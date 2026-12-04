@@ -202,8 +202,8 @@ bb.av:                                            ; preds = %bb.au, %bb.at, %bb.
 bb.aw:                                            ; preds = %bb.ae, %bb.av
   %.2287 = phi ptr [ %i.ei, %bb.av ], [ null, %bb.ae ]
   %i.ej = add nuw i64 %.0291405, 1                ; 2 uses
-  %5 = icmp ult i64 %i.ej, %i.aw
-  br i1 %5, label %.lr.ph.peel.newph, label %.thread396, !llvm.loop !73
+  %exitcond.not = icmp eq i64 %i.ej, %i.aw
+  br i1 %exitcond.not, label %.thread396, label %.lr.ph.peel.newph, !llvm.loop !73
 
 bb.ax:                                            ; preds = %bb.j
   %.not413 = icmp eq i64 %i.aw, 0
@@ -606,8 +606,8 @@ bb.n:                                             ; preds = %bb.l
   %i.ar = add i64 %i.aq, -1
   %i.as = udiv i64 %i.ar, %i.ae                   ; 3 uses
   %i.at = mul i64 %i.as, %i.ae                    ; 2 uses
-  %reass.sub = sub i64 %i.as, %i.ai               ; 3 uses
-  %i.au = add i64 %reass.sub, 1                   ; 3 uses
+  %reass.sub = sub i64 %i.as, %i.ai               ; 4 uses
+  %i.au = add i64 %reass.sub, 1                   ; 2 uses
   %i.av = icmp eq i64 %i.aj, %i.at
   %spec.store.select = select i1 %i.av, i64 -1, i64 %i.at ; 2 uses
   %.not389 = icmp ult i64 %3, %i.ae
@@ -634,7 +634,7 @@ bb.n:                                             ; preds = %bb.l
   br label %bb.o
 
 bb.o:                                             ; preds = %.lr.ph, %bb.bd
-  %.0344471 = phi i64 [ 0, %.lr.ph ], [ %i.ep, %bb.bd ] ; 4 uses
+  %.0344471 = phi i64 [ 0, %.lr.ph ], [ %i.ep, %bb.bd ] ; 5 uses
   %i.bg = load i64, ptr %i.l, align 8, !tbaa !44  ; 2 uses
   %i.bh = mul i64 %i.bg, %.0344471
   %i.bi = add i64 %i.bh, %i.aj                    ; 2 uses
@@ -897,9 +897,9 @@ bb.bc:                                            ; preds = %bb.bb, %bb.ba
   br label %bb.bd
 
 bb.bd:                                            ; preds = %bb.ab, %bb.p, %bb.aq, %bb.bc, %bb.ad, %bb.ap
-  %i.ep = add nuw i64 %.0344471, 1                ; 2 uses
-  %5 = icmp ult i64 %i.ep, %i.au
-  br i1 %5, label %bb.o, label %.thread462, !llvm.loop !76
+  %i.ep = add nuw i64 %.0344471, 1
+  %exitcond.not = icmp eq i64 %.0344471, %reass.sub
+  br i1 %exitcond.not, label %.thread462, label %bb.o, !llvm.loop !76
 
 .thread421:                                       ; preds = %bb.n
   br i1 %.not480, label %.thread462, label %.lr.ph474

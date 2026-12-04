@@ -204,7 +204,7 @@ bb.a:
   %i.a = icmp sgt i32 %1, 2
   %i.b = add nsw i32 %1, -3
   %i.c = shl nuw i32 1, %i.b
-  %i.d = select i1 %i.a, i32 %i.c, i32 1          ; 7 uses
+  %i.d = select i1 %i.a, i32 %i.c, i32 1          ; 8 uses
   switch i32 %2, label %bb.d [
     i32 1, label %.preheader58
     i32 2, label %.preheader59
@@ -267,15 +267,26 @@ bb.c:                                             ; preds = %switch.early.test
 
 bb.d:                                             ; preds = %bb.a
   %i.r = add nsw i32 %2, -3                       ; 2 uses
-  %i.s = shl nuw i32 1, %i.r                      ; 4 uses
+  %i.s = shl nuw i32 1, %i.r
+  %3 = freeze i32 %i.s                            ; 6 uses
   %i.t = icmp sgt i32 %i.d, 0
-  br i1 %i.t, label %.preheader57.lr.ph.a, label %.loopexit
+  br i1 %i.t, label %.preheader57.lr.ph, label %._crit_edge85.loopexit111.a
 
-.preheader57.lr.ph.a:                             ; preds = %bb.d
-  %.not = icmp ne i32 %i.r, 31
-  tail call void @llvm.assume(i1 %.not)
-  %smax = tail call i32 @llvm.smax.i32(i32 %i.s, i32 1) ; 3 uses
-  %i.u = sext i32 %i.s to i64
+.preheader57.lr.ph:                               ; preds = %bb.d
+  %.not = icmp eq i32 %i.r, 31
+  br i1 %.not, label %.preheader57.preheader, label %.preheader57.lr.ph.a
+
+.preheader57.preheader:                           ; preds = %.preheader57.lr.ph
+  %4 = add nsw i32 %i.d, -1
+  %5 = tail call i32 @llvm.umax.i32(i32 %3, i32 1)
+  %6 = udiv i32 %4, %5
+  %7 = add nuw nsw i32 %6, 1
+  %8 = mul i32 %3, %7
+  br label %._crit_edge85.loopexit111.a
+
+.preheader57.lr.ph.a:                             ; preds = %.preheader57.lr.ph
+  %smax = tail call i32 @llvm.smax.i32(i32 %3, i32 1) ; 3 uses
+  %i.u = sext i32 %3 to i64
   %i.v = zext nneg i32 %i.d to i64
   %wide.trip.count124 = zext nneg i32 %smax to i64 ; 2 uses
   br label %.preheader57.us.us
@@ -303,8 +314,8 @@ bb.f:                                             ; preds = %bb.e
 
 ._crit_edge.us.us:                                ; preds = %bb.f, %._crit_edge.us.us.split.loop.exit139
   %.0.lcssa.us.us = phi i32 [ %i.x, %._crit_edge.us.us.split.loop.exit139 ], [ %smax, %bb.f ]
-  %i.y = icmp eq i32 %.0.lcssa.us.us, %i.s
-  br i1 %i.y, label %._crit_edge85.loopexit111.a, label %.preheader.us.us.preheader
+  %i.y = icmp eq i32 %.0.lcssa.us.us, %3
+  br i1 %i.y, label %._crit_edge85.loopexit111, label %.preheader.us.us.preheader
 
 .preheader.us.us.preheader:                       ; preds = %._crit_edge.us.us
   %invariant.gep143 = getelementptr i8, ptr %0, i64 %indvars.iv131
@@ -328,23 +339,27 @@ bb.g:                                             ; preds = %.preheader.us.us
 
 ._crit_edge80.us.us:                              ; preds = %bb.g, %._crit_edge80.us.us.split.loop.exit141
   %.1.lcssa.us.us = phi i32 [ %i.aa, %._crit_edge80.us.us.split.loop.exit141 ], [ %smax, %bb.g ]
-  %i.ab = icmp eq i32 %.1.lcssa.us.us, %i.s
-  br i1 %i.ab, label %._crit_edge85.loopexit111.a, label %bb.h
+  %i.ab = icmp eq i32 %.1.lcssa.us.us, %3
+  br i1 %i.ab, label %._crit_edge85.loopexit111, label %bb.h
 
 bb.h:                                             ; preds = %._crit_edge80.us.us
   %indvars.iv.next132 = add nsw i64 %indvars.iv131, %i.u ; 3 uses
   %i.ac = icmp slt i64 %indvars.iv.next132, %i.v
-  br i1 %i.ac, label %.preheader57.us.us, label %._crit_edge85.loopexit111.a, !llvm.loop !5
+  br i1 %i.ac, label %.preheader57.us.us, label %._crit_edge85.loopexit111, !llvm.loop !5
 
-._crit_edge85.loopexit111.a:                      ; preds = %._crit_edge80.us.us, %._crit_edge.us.us, %bb.h
+._crit_edge85.loopexit111:                        ; preds = %._crit_edge80.us.us, %._crit_edge.us.us, %bb.h
   %.2.lcssa.ph.in = phi i64 [ %indvars.iv131, %._crit_edge.us.us ], [ %indvars.iv131, %._crit_edge80.us.us ], [ %indvars.iv.next132, %bb.h ]
   %.2.lcssa.ph = trunc i64 %.2.lcssa.ph.in to i32
-  %i.ad = icmp eq i32 %i.d, %.2.lcssa.ph
+  br label %._crit_edge85.loopexit111.a
+
+._crit_edge85.loopexit111.a:                      ; preds = %._crit_edge85.loopexit111, %.preheader57.preheader, %bb.d
+  %.2.lcssa = phi i32 [ 0, %bb.d ], [ %8, %.preheader57.preheader ], [ %.2.lcssa.ph, %._crit_edge85.loopexit111 ]
+  %i.ad = icmp eq i32 %.2.lcssa, %i.d
   %i.ae = zext i1 %i.ad to i32
   br label %.loopexit
 
-.loopexit:                                        ; preds = %bb.c, %switch.early.test, %switch.early.test, %.lr.ph, %.lr.ph69, %bb.b, %bb.d, %._crit_edge85.loopexit111.a, %.preheader59, %.preheader58
-  %.048 = phi i32 [ 1, %bb.b ], [ 1, %.preheader59 ], [ %i.ae, %._crit_edge85.loopexit111.a ], [ 1, %.preheader58 ], [ 0, %bb.d ], [ 0, %.lr.ph69 ], [ 0, %switch.early.test ], [ 0, %switch.early.test ], [ 0, %.lr.ph ], [ 1, %bb.c ]
+.loopexit:                                        ; preds = %bb.c, %switch.early.test, %switch.early.test, %.lr.ph, %.lr.ph69, %bb.b, %.preheader59, %.preheader58, %._crit_edge85.loopexit111.a
+  %.048 = phi i32 [ %i.ae, %._crit_edge85.loopexit111.a ], [ 1, %.preheader59 ], [ 1, %bb.b ], [ 1, %.preheader58 ], [ 0, %.lr.ph69 ], [ 0, %switch.early.test ], [ 0, %switch.early.test ], [ 0, %.lr.ph ], [ 1, %bb.c ]
   ret i32 %.048
 }
 
@@ -553,7 +568,7 @@ bb.k:                                             ; preds = %bb.i
   %i.cw = icmp sgt i32 %.val107, 2
   %i.cx = add nsw i32 %.val107, -3
   %i.cy = shl nuw i32 1, %i.cx
-  %i.cz = select i1 %i.cw, i32 %i.cy, i32 1       ; 7 uses
+  %i.cz = select i1 %i.cw, i32 %i.cy, i32 1       ; 8 uses
   switch i32 %i.cs, label %bb.m [
     i32 1, label %.preheader58.i
     i32 2, label %.preheader59.i
@@ -614,15 +629,26 @@ bb.l:                                             ; preds = %switch.early.test.i
 
 bb.m:                                             ; preds = %bb.k
   %i.dn = add nsw i32 %i.cs, -3                   ; 2 uses
-  %i.do = shl nuw i32 1, %i.dn                    ; 4 uses
+  %i.do = shl nuw i32 1, %i.dn
+  %4 = freeze i32 %i.do                           ; 6 uses
   %i.dp = icmp sgt i32 %i.cz, 0
-  br i1 %i.dp, label %.preheader57.lr.ph.i.a, label %Abs_GiaCheckTruth.exit
+  br i1 %i.dp, label %.preheader57.lr.ph.i, label %._crit_edge85.i
 
-.preheader57.lr.ph.i.a:                           ; preds = %bb.m
-  %.not.i = icmp ne i32 %i.dn, 31
-  tail call void @llvm.assume(i1 %.not.i)
-  %smax.i = tail call i32 @llvm.smax.i32(i32 %i.do, i32 1) ; 3 uses
-  %i.dq = sext i32 %i.do to i64
+.preheader57.lr.ph.i:                             ; preds = %bb.m
+  %.not.i = icmp eq i32 %i.dn, 31
+  br i1 %.not.i, label %.preheader57.preheader.i, label %.preheader57.lr.ph.i.a
+
+.preheader57.preheader.i:                         ; preds = %.preheader57.lr.ph.i
+  %5 = add nsw i32 %i.cz, -1
+  %6 = tail call i32 @llvm.umax.i32(i32 %4, i32 1)
+  %7 = udiv i32 %5, %6
+  %8 = add nuw nsw i32 %7, 1
+  %9 = mul i32 %8, %4
+  br label %._crit_edge85.i
+
+.preheader57.lr.ph.i.a:                           ; preds = %.preheader57.lr.ph.i
+  %smax.i = tail call i32 @llvm.smax.i32(i32 %4, i32 1) ; 3 uses
+  %i.dq = sext i32 %4 to i64
   %i.dr = zext nneg i32 %i.cz to i64
   %wide.trip.count124.i = zext nneg i32 %smax.i to i64 ; 2 uses
   br label %.preheader57.us.us.i
@@ -650,7 +676,7 @@ bb.o:                                             ; preds = %bb.n
 
 ._crit_edge.us.us.i:                              ; preds = %bb.o, %._crit_edge.us.us.split.loop.exit139.i
   %.0.lcssa.us.us.i = phi i32 [ %i.dt, %._crit_edge.us.us.split.loop.exit139.i ], [ %smax.i, %bb.o ]
-  %i.du = icmp eq i32 %.0.lcssa.us.us.i, %i.do
+  %i.du = icmp eq i32 %.0.lcssa.us.us.i, %4
   br i1 %i.du, label %._crit_edge85.loopexit111.i, label %.preheader.us.us.i
 
 .preheader.us.us.i:                               ; preds = %._crit_edge.us.us.i, %bb.p
@@ -671,7 +697,7 @@ bb.p:                                             ; preds = %.preheader.us.us.i
 
 ._crit_edge80.us.us.i:                            ; preds = %bb.p, %._crit_edge80.us.us.split.loop.exit141.i
   %.1.lcssa.us.us.i = phi i32 [ %i.dw, %._crit_edge80.us.us.split.loop.exit141.i ], [ %smax.i, %bb.p ]
-  %i.dx = icmp eq i32 %.1.lcssa.us.us.i, %i.do
+  %i.dx = icmp eq i32 %.1.lcssa.us.us.i, %4
   br i1 %i.dx, label %._crit_edge85.loopexit111.i, label %bb.q
 
 bb.q:                                             ; preds = %._crit_edge80.us.us.i
@@ -682,11 +708,15 @@ bb.q:                                             ; preds = %._crit_edge80.us.us
 ._crit_edge85.loopexit111.i:                      ; preds = %bb.q, %._crit_edge80.us.us.i, %._crit_edge.us.us.i
   %.2.lcssa.ph.in.i = phi i64 [ %indvars.iv131.i, %._crit_edge.us.us.i ], [ %indvars.iv131.i, %._crit_edge80.us.us.i ], [ %indvars.iv.next132.i, %bb.q ]
   %.2.lcssa.ph.i = trunc i64 %.2.lcssa.ph.in.i to i32
-  %4 = icmp ne i32 %i.cz, %.2.lcssa.ph.i
+  br label %._crit_edge85.i
+
+._crit_edge85.i:                                  ; preds = %._crit_edge85.loopexit111.i, %.preheader57.preheader.i, %bb.m
+  %.2.lcssa.i = phi i32 [ 0, %bb.m ], [ %9, %.preheader57.preheader.i ], [ %.2.lcssa.ph.i, %._crit_edge85.loopexit111.i ]
+  %10 = icmp ne i32 %.2.lcssa.i, %i.cz
   br label %Abs_GiaCheckTruth.exit
 
-Abs_GiaCheckTruth.exit:                           ; preds = %.lr.ph.i, %switch.early.test.i, %switch.early.test.i, %bb.l, %.lr.ph69.i, %.preheader59.i, %.preheader58.i, %bb.m, %._crit_edge85.loopexit111.i
-  %.048.i = phi i1 [ %.not54.i.not, %.lr.ph69.i ], [ false, %.preheader59.i ], [ %4, %._crit_edge85.loopexit111.i ], [ false, %.preheader58.i ], [ true, %bb.m ], [ true, %.lr.ph.i ], [ true, %switch.early.test.i ], [ true, %switch.early.test.i ], [ false, %bb.l ] ; 2 uses
+Abs_GiaCheckTruth.exit:                           ; preds = %.lr.ph.i, %switch.early.test.i, %switch.early.test.i, %bb.l, %.lr.ph69.i, %.preheader59.i, %.preheader58.i, %._crit_edge85.i
+  %.048.i = phi i1 [ %10, %._crit_edge85.i ], [ false, %.preheader59.i ], [ %.not54.i.not, %.lr.ph69.i ], [ false, %.preheader58.i ], [ true, %.lr.ph.i ], [ true, %switch.early.test.i ], [ true, %switch.early.test.i ], [ false, %bb.l ] ; 2 uses
   br i1 %.not96, label %bb.v, label %bb.r
 
 bb.r:                                             ; preds = %Abs_GiaCheckTruth.exit
@@ -1087,6 +1117,9 @@ declare i32 @llvm.smin.i32(i32, i32) #23
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare range(i32 -1, 2) i32 @llvm.scmp.i32.i32(i32, i32) #23
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umax.i32(i32, i32) #23
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smax.i32(i32, i32) #23

@@ -205,18 +205,21 @@ bb.c:                                             ; preds = %bb.b
   br label %raw_getlength.exit
 
 raw_getlength.exit:                               ; preds = %bb.b, %bb.c
-  %.0.i = phi i64 [ %i.g, %bb.b ], [ %i.l, %bb.c ] ; 3 uses
+  %.0.i = phi i64 [ %i.g, %bb.b ], [ %i.l, %bb.c ] ; 4 uses
   %i.m = icmp sgt i64 %.0.i, 0
   br i1 %i.m, label %.lr.ph76, label %.critedge.thread.thread
 
 .lr.ph76:                                         ; preds = %raw_getlength.exit
-  %i.n = add i64 %i.c, -1
+  %i.n = add i64 %i.c, -1                         ; 2 uses
   br label %bb.d
 
 bb.d:                                             ; preds = %.lr.ph76, %.critedge
+  %indvars.iv = phi i64 [ %.0.i, %.lr.ph76 ], [ %indvars.iv.next, %.critedge ] ; 2 uses
   %.04475 = phi i64 [ 0, %.lr.ph76 ], [ %i.af, %.critedge ] ; 3 uses
   %.04574 = phi i64 [ 0, %.lr.ph76 ], [ %i.p, %.critedge ] ; 3 uses
   %.04673 = phi ptr [ null, %.lr.ph76 ], [ %i.s, %.critedge ] ; 2 uses
+  %umin = tail call i64 @llvm.umin.i64(i64 %indvars.iv, i64 134217728)
+  %2 = add i64 %i.n, %umin
   %i.o = sub i64 %.0.i, %.04475
   %i.p = tail call i64 @llvm.umin.i64(i64 %i.o, i64 134217728) ; 8 uses
   %.not = icmp eq i64 %i.p, %.04574
@@ -252,15 +255,15 @@ bb.i:                                             ; preds = %bb.h
   br label %.critedge.thread
 
 bb.j:                                             ; preds = %bb.h
-  %i.aa = add i64 %i.n, %i.p                      ; 2 uses
-  %2 = udiv i64 %i.aa, %i.c
+  %i.aa = add i64 %i.n, %i.p
   %.not78 = icmp ugt i64 %i.c, %i.aa
   br i1 %.not78, label %.critedge, label %.lr.ph
 
 bb.k:                                             ; preds = %.lr.ph
   %i.ab = add nuw i64 %.04372, 1                  ; 2 uses
-  %3 = icmp ult i64 %i.ab, %2
-  br i1 %3, label %.lr.ph, label %.critedge, !llvm.loop !28
+  %3 = udiv i64 %2, %i.c
+  %exitcond.not = icmp eq i64 %i.ab, %3
+  br i1 %exitcond.not, label %.critedge, label %.lr.ph, !llvm.loop !28
 
 .lr.ph:                                           ; preds = %bb.j, %bb.k
   %.04372 = phi i64 [ %i.ab, %bb.k ], [ 0, %bb.j ] ; 2 uses
@@ -277,6 +280,7 @@ bb.l:                                             ; preds = %.lr.ph
 .critedge:                                        ; preds = %bb.k, %bb.j
   %i.af = add i64 %.04475, 134217728              ; 2 uses
   %i.ag = icmp slt i64 %i.af, %.0.i
+  %indvars.iv.next = add i64 %indvars.iv, -134217728
   br i1 %i.ag, label %bb.d, label %.critedge.thread, !llvm.loop !29
 
 .critedge.thread:                                 ; preds = %.critedge, %bb.l, %bb.i, %bb.g

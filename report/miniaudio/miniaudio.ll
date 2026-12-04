@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
 ma_dr_wav_get_bytes_per_pcm_frame.exit:           ; preds = %bb.g, %bb.h
   %.09.i = phi i32 [ %.0.i55, %bb.h ], [ 0, %bb.g ] ; 2 uses
   %i.af = zext i16 %i.f to i32                    ; 2 uses
-  %i.ag = udiv i32 %.09.i, %i.af                  ; 9 uses
+  %i.ag = udiv i32 %.09.i, %i.af                  ; 8 uses
   %i.ah = icmp samesign ult i32 %.09.i, %i.af
   br i1 %i.ah, label %bb.k, label %.preheader68
 
@@ -215,8 +215,8 @@ ma_dr_wav_get_bytes_per_pcm_frame.exit:           ; preds = %bb.g, %bb.h
 
 .lr.ph82:                                         ; preds = %.preheader68
   %i.ai = zext nneg i32 %i.ag to i64
-  %i.aj = udiv i32 4096, %i.ag
-  %i.ak = zext nneg i32 %i.aj to i64              ; 12 uses
+  %i.aj = udiv i32 4096, %i.ag                    ; 3 uses
+  %i.ak = zext nneg i32 %i.aj to i64              ; 15 uses
   %i.al = mul nuw nsw i64 %i.ak, %i.ai
   %.not83 = icmp samesign ugt i32 %i.ag, 4096
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -225,20 +225,18 @@ ma_dr_wav_get_bytes_per_pcm_frame.exit:           ; preds = %bb.g, %bb.h
   %min.iters.check123 = icmp ugt i32 %i.ag, 512
   %n.vec125 = and i64 %i.ak, 8184                 ; 3 uses
   %cmp.n132 = icmp eq i64 %n.vec125, %i.ak
-  %umax139 = tail call i64 @llvm.umax.i64(i64 %i.ak, i64 1) ; 3 uses
-  %xtraiter = and i64 %umax139, 1
-  %3 = icmp ugt i32 %i.ag, 2048
-  %unroll_iter = and i64 %umax139, 8190
+  %xtraiter = and i64 %i.ak, 1
+  %3 = icmp eq i32 %i.aj, 1
+  %unroll_iter = and i64 %i.ak, 8190
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
-  %lcmp.mod140 = trunc i64 %umax139 to i1
-  %umax = tail call i64 @llvm.umax.i64(i64 %i.ak, i64 1) ; 3 uses
+  %lcmp.mod140 = trunc i32 %i.aj to i1
   %min.iters.check105 = icmp ugt i32 %i.ag, 1024
   %min.iters.check106 = icmp ugt i32 %i.ag, 256
-  %i.ap = and i64 %umax, 12
-  %n.vec108 = and i64 %umax, 8176                 ; 4 uses
+  %i.ap = and i64 %i.ak, 12
+  %n.vec108 = and i64 %i.ak, 8176                 ; 4 uses
   %cmp.n115 = icmp eq i64 %n.vec108, %i.ak
   %min.epilog.iters.check = icmp eq i64 %i.ap, 0
-  %n.vec116 = and i64 %umax, 8188                 ; 3 uses
+  %n.vec116 = and i64 %i.ak, 8188                 ; 3 uses
   %cmp.n120 = icmp eq i64 %n.vec116, %i.ak
   %min.iters.check = icmp ugt i32 %i.ag, 1024
   %n.vec = and i64 %i.ak, 8188                    ; 3 uses
@@ -364,8 +362,8 @@ middle.block:                                     ; preds = %vector.body
   %i.bk = call i16 @llvm.bswap.i16(i16 %i.bj)
   store i16 %i.bk, ptr %i.bi, align 2, !tbaa !122
   %i.bl = add nuw nsw i64 %.0.i74, 1              ; 2 uses
-  %4 = icmp samesign ult i64 %i.bl, %i.ak
-  br i1 %4, label %.lr.ph75, label %ma_dr_wav_write_raw.exit, !llvm.loop !2852
+  %exitcond92.not = icmp eq i64 %i.bl, %i.ak
+  br i1 %exitcond92.not, label %ma_dr_wav_write_raw.exit, label %.lr.ph75, !llvm.loop !2852
 
 .lr.ph73:                                         ; preds = %.lr.ph73.preheader, %.lr.ph73
   %.0.i5372 = phi i64 [ %i.bx, %.lr.ph73 ], [ 0, %.lr.ph73.preheader ] ; 3 uses
@@ -397,8 +395,8 @@ middle.block:                                     ; preds = %vector.body
   %i.ca = call i32 @llvm.bswap.i32(i32 %i.bz)
   store i32 %i.ca, ptr %i.by, align 4, !tbaa !118
   %i.cb = add nuw nsw i64 %.0.i5271, 1            ; 2 uses
-  %5 = icmp samesign ult i64 %i.cb, %i.ak
-  br i1 %5, label %.lr.ph, label %ma_dr_wav_write_raw.exit, !llvm.loop !2853
+  %exitcond.not = icmp eq i64 %i.cb, %i.ak
+  br i1 %exitcond.not, label %ma_dr_wav_write_raw.exit, label %.lr.ph, !llvm.loop !2853
 
 .lr.ph77:                                         ; preds = %.lr.ph77.preheader134, %.lr.ph77
   %.0.i5476 = phi i64 [ %i.cf, %.lr.ph77 ], [ %.0.i5476.ph, %.lr.ph77.preheader134 ] ; 2 uses
@@ -407,8 +405,8 @@ middle.block:                                     ; preds = %vector.body
   %i.ce = call i64 @llvm.bswap.i64(i64 %i.cd)
   store i64 %i.ce, ptr %i.cc, align 8, !tbaa !164
   %i.cf = add nuw nsw i64 %.0.i5476, 1            ; 2 uses
-  %6 = icmp samesign ult i64 %i.cf, %i.ak
-  br i1 %6, label %.lr.ph77, label %ma_dr_wav_write_raw.exit, !llvm.loop !2854
+  %exitcond93.not = icmp eq i64 %i.cf, %i.ak
+  br i1 %exitcond93.not, label %ma_dr_wav_write_raw.exit, label %.lr.ph77, !llvm.loop !2854
 
 ma_dr_wav__bswap_samples.exit:                    ; preds = %bb.i
   br i1 %.not83, label %.thread, label %ma_dr_wav_write_raw.exit

@@ -204,8 +204,8 @@ scalar.ph:                                        ; preds = %scalar.ph, %scalar.
 
 _RINvXs2_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB6_3ZipINtNtNtBc_5slice4iter7IterMutfEINtB10_4IterfEEINtB6_7ZipImplBX_B1s_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQfRfENCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal16vec_fmadd_scalar0E0EB3i_.exit: ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %middle.block, %._crit_edge127
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  %2 = icmp ult i64 %i.bu, %i.l
-  br i1 %2, label %bb.d, label %.loopexit
+  %exitcond191.not = icmp eq i64 %i.bu, %i.l
+  br i1 %exitcond191.not, label %.loopexit, label %bb.d
 
 bb.j:                                             ; preds = %.lr.ph126, %_RINvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash14online_softmax19online_softmax_stepNCNCNvNtB4_6causal17causal_decode_f3200EB8_.exit
   %.sroa.013.0125 = phi i64 [ 0, %.lr.ph126 ], [ %i.el, %_RINvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash14online_softmax19online_softmax_stepNCNCNvNtB4_6causal17causal_decode_f3200EB8_.exit ] ; 4 uses
@@ -583,7 +583,7 @@ bb.b:                                             ; preds = %bb.a
   %i.f = load ptr, ptr %0, align 8, !nonnull !5, !align !9, !noundef !5
   %i.g = load i64, ptr %i.f, align 8, !noundef !5 ; 2 uses
   %i.h = mul i64 %i.g, %1
-  %i.i = udiv i64 %i.h, %i.d                      ; 2 uses
+  %i.i = udiv i64 %i.h, %i.d                      ; 3 uses
   %i.j = add i64 %1, 1
   %i.k = mul i64 %i.g, %i.j
   %i.l = udiv i64 %i.k, %i.d                      ; 2 uses
@@ -673,14 +673,16 @@ bb.c:                                             ; preds = %bb.a
   br label %bb.d
 
 bb.d:                                             ; preds = %.split134, %_RINvXs2_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB6_3ZipINtNtNtBc_5slice4iter7IterMutfEINtB10_4IterfEEINtB6_7ZipImplBX_B1s_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQfRfENCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal16vec_fmadd_scalar0E0EB3i_.exit
+  %indvars.iv.in = phi i64 [ %i.i, %.split134 ], [ %indvars.iv, %_RINvXs2_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB6_3ZipINtNtNtBc_5slice4iter7IterMutfEINtB10_4IterfEEINtB6_7ZipImplBX_B1s_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQfRfENCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal16vec_fmadd_scalar0E0EB3i_.exit ]
   %.sroa.012.0135 = phi i64 [ %i.i, %.split134 ], [ %i.cf, %_RINvXs2_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB6_3ZipINtNtNtBc_5slice4iter7IterMutfEINtB10_4IterfEEINtB6_7ZipImplBX_B1s_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQfRfENCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal16vec_fmadd_scalar0E0EB3i_.exit ] ; 4 uses
+  %indvars.iv = add i64 %indvars.iv.in, 1         ; 2 uses
   %i.cf = add nuw i64 %.sroa.012.0135, 1          ; 2 uses
   %i.cg = load i64, ptr %i.bb, align 8, !noundef !5
   %i.ch = inttoptr i64 %i.cg to ptr
   %i.ci = load i64, ptr %i.r, align 8, !noundef !5 ; 11 uses
   %i.cj = mul i64 %i.ci, %.sroa.012.0135
   %i.ck = getelementptr inbounds nuw [4 x i8], ptr %i.ch, i64 %i.cj ; 3 uses
-  %i.cl = load i64, ptr %i.aa, align 8, !noundef !5 ; 3 uses
+  %i.cl = load i64, ptr %i.aa, align 8, !noundef !5 ; 4 uses
   %i.cm = icmp eq i64 %i.cl, 0
   br i1 %i.cm, label %bb.f, label %bb.e
 
@@ -688,7 +690,7 @@ bb.d:                                             ; preds = %.split134, %_RINvXs
   ret void
 
 bb.e:                                             ; preds = %bb.d
-  %i.cn = udiv i64 %.sroa.012.0135, %i.cl         ; 4 uses
+  %i.cn = udiv i64 %.sroa.012.0135, %i.cl         ; 5 uses
   %i.co = urem i64 %.sroa.012.0135, %i.cl         ; 3 uses
   %i.cp = load float, ptr %i.bd, align 4, !noundef !5 ; 2 uses
   %i.cq = fcmp ogt float %i.cp, 0.000000e+00
@@ -750,16 +752,20 @@ bb.m:                                             ; preds = %bb.k
 .split:                                           ; preds = %bb.k
   %i.dm = getelementptr inbounds nuw [4 x i8], ptr %i.y, i64 %i.dj ; 5 uses
   tail call void @_RNvXs_NtNtCsf3Ta7LF998c_4core5slice10specializeSfINtB4_8SpecFillfE9spec_fillCs3NyA1pFSltE_9candle_nn(ptr noalias nofree noundef nonnull align 4 %i.u, i64 noundef %i.s, float noundef 0.000000e+00)
-  %i.dn = load i64, ptr %i.bn, align 8, !noundef !5
+  %i.dn = load i64, ptr %i.bn, align 8, !noundef !5 ; 2 uses
   %i.do = add nuw i64 %i.co, 1
   %i.dp = add i64 %i.do, %i.dn
-  %i.dq = load i64, ptr %i.am, align 8, !noundef !5
+  %i.dq = load i64, ptr %i.am, align 8, !noundef !5 ; 2 uses
   %i.dr = tail call i64 @llvm.umin.i64(i64 %i.dp, i64 %i.dq) ; 2 uses
   %.not137 = icmp eq i64 %i.dr, 0
   br i1 %.not137, label %._crit_edge132, label %.lr.ph131
 
 .lr.ph131:                                        ; preds = %.split
   %.not138 = icmp eq i64 %i.ci, 0
+  %2 = add i64 %i.dn, %indvars.iv
+  %3 = mul nuw i64 %i.cl, %i.cn
+  %4 = sub i64 %2, %3
+  %umin = tail call i64 @llvm.umin.i64(i64 %i.dq, i64 %4)
   %xtraiter = and i64 %i.ci, 3                    ; 3 uses
   %i.ds = icmp ult i64 %i.ci, 4
   %unroll_iter = and i64 %i.ci, -4
@@ -886,14 +892,14 @@ scalar.ph:                                        ; preds = %scalar.ph, %scalar.
 
 _RINvXs2_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB6_3ZipINtNtNtBc_5slice4iter7IterMutfEINtB10_4IterfEEINtB6_7ZipImplBX_B1s_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQfRfENCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal16vec_fmadd_scalar0E0EB3i_.exit: ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %middle.block, %._crit_edge132
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  %2 = icmp ult i64 %i.cf, %i.l
-  br i1 %2, label %bb.d, label %.loopexit
+  %exitcond194.not = icmp eq i64 %i.cf, %i.l
+  br i1 %exitcond194.not, label %.loopexit, label %bb.d
 
 bb.n:                                             ; preds = %.lr.ph131, %_RINvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash14online_softmax19online_softmax_stepNCNCNvNtB4_6causal18causal_prefill_f3200EB8_.exit
   %.sroa.015.0130 = phi i64 [ 0, %.lr.ph131 ], [ %i.fk, %_RINvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash14online_softmax19online_softmax_stepNCNCNvNtB4_6causal18causal_prefill_f3200EB8_.exit ] ; 4 uses
   %.sroa.0.0129 = phi float [ -inf, %.lr.ph131 ], [ %.sroa.0.1, %_RINvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash14online_softmax19online_softmax_stepNCNCNvNtB4_6causal18causal_prefill_f3200EB8_.exit ] ; 4 uses
   %.sroa.051.0128 = phi float [ 0.000000e+00, %.lr.ph131 ], [ %.sroa.051.1, %_RINvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash14online_softmax19online_softmax_stepNCNCNvNtB4_6causal18causal_prefill_f3200EB8_.exit ] ; 2 uses
-  %i.fk = add nuw i64 %.sroa.015.0130, 1          ; 2 uses
+  %i.fk = add nuw i64 %.sroa.015.0130, 1          ; 3 uses
   %i.fl = load float, ptr %i.bd, align 4, !noundef !5
   %i.fm = fcmp ogt float %i.fl, 0.000000e+00
   br i1 %i.fm, label %bb.o, label %bb.p
@@ -924,7 +930,7 @@ bb.q:                                             ; preds = %bb.p
 
 bb.r:                                             ; preds = %bb.p
   %i.fz = getelementptr inbounds nuw [4 x i8], ptr %i.ak, i64 %i.fu ; 5 uses
-  %i.ga = icmp ult i64 %i.fk, %i.dr               ; 3 uses
+  %i.ga = icmp ult i64 %i.fk, %i.dr               ; 2 uses
   br i1 %i.ga, label %bb.t, label %bb.s
 
 bb.s:                                             ; preds = %bb.u, %bb.r
@@ -1241,7 +1247,8 @@ bb.ai:                                            ; preds = %bb.af
 _RINvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash14online_softmax19online_softmax_stepNCNCNvNtB4_6causal18causal_prefill_f3200EB8_.exit: ; preds = %bb.ah, %._crit_edge127, %_RNCNCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal18causal_prefill_f3200Bb_.exit
   %.sroa.051.1 = phi float [ %i.ja, %_RNCNCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal18causal_prefill_f3200Bb_.exit ], [ %i.jo, %._crit_edge127 ], [ %i.jo, %bb.ah ] ; 2 uses
   %.sroa.0.1 = phi float [ %.sroa.0.0129, %_RNCNCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal18causal_prefill_f3200Bb_.exit ], [ %i.hr, %._crit_edge127 ], [ %i.hr, %bb.ah ]
-  br i1 %i.ga, label %bb.n, label %._crit_edge132
+  %exitcond193.not = icmp eq i64 %i.fk, %umin
+  br i1 %exitcond193.not, label %._crit_edge132, label %bb.n
 
 bb.aj:                                            ; preds = %bb.z
   %i.kj = add i64 %i.hu, %i.hs                    ; 3 uses
@@ -1520,8 +1527,8 @@ scalar.ph:                                        ; preds = %scalar.ph, %scalar.
 
 _RINvXs2_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB6_3ZipINtNtNtBc_5slice4iter7IterMutfEINtB10_4IterfEEINtB6_7ZipImplBX_B1s_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQfRfENCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal16vec_fmadd_scalar0E0EB3i_.exit: ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %middle.block, %._crit_edge127
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  %2 = icmp ult i64 %i.bm, %i.l
-  br i1 %2, label %bb.d, label %.loopexit
+  %exitcond193.not = icmp eq i64 %i.bm, %i.l
+  br i1 %exitcond193.not, label %.loopexit, label %bb.d
 
 bb.j:                                             ; preds = %.lr.ph126, %_RINvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash14online_softmax19online_softmax_stepNCNCNvNtB4_6causal22causal_decode_f32_lean00EB8_.exit
   %.sroa.011.0125 = phi i64 [ 0, %.lr.ph126 ], [ %i.dw, %_RINvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash14online_softmax19online_softmax_stepNCNCNvNtB4_6causal22causal_decode_f32_lean00EB8_.exit ] ; 3 uses
@@ -1881,7 +1888,7 @@ bb.b:                                             ; preds = %bb.a
   %i.f = load ptr, ptr %0, align 8, !nonnull !5, !align !9, !noundef !5
   %i.g = load i64, ptr %i.f, align 8, !noundef !5 ; 2 uses
   %i.h = mul i64 %i.g, %1
-  %i.i = udiv i64 %i.h, %i.d                      ; 2 uses
+  %i.i = udiv i64 %i.h, %i.d                      ; 3 uses
   %i.j = add i64 %1, 1
   %i.k = mul i64 %i.g, %i.j
   %i.l = udiv i64 %i.k, %i.d                      ; 2 uses
@@ -1963,14 +1970,16 @@ bb.c:                                             ; preds = %bb.a
   br label %bb.d
 
 bb.d:                                             ; preds = %.split129, %_RINvXs2_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB6_3ZipINtNtNtBc_5slice4iter7IterMutfEINtB10_4IterfEEINtB6_7ZipImplBX_B1s_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQfRfENCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal16vec_fmadd_scalar0E0EB3i_.exit
+  %indvars.iv.in = phi i64 [ %i.i, %.split129 ], [ %indvars.iv, %_RINvXs2_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB6_3ZipINtNtNtBc_5slice4iter7IterMutfEINtB10_4IterfEEINtB6_7ZipImplBX_B1s_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQfRfENCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal16vec_fmadd_scalar0E0EB3i_.exit ]
   %.sroa.08.0130 = phi i64 [ %i.i, %.split129 ], [ %i.bx, %_RINvXs2_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB6_3ZipINtNtNtBc_5slice4iter7IterMutfEINtB10_4IterfEEINtB6_7ZipImplBX_B1s_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQfRfENCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal16vec_fmadd_scalar0E0EB3i_.exit ] ; 4 uses
+  %indvars.iv = add i64 %indvars.iv.in, 1         ; 2 uses
   %i.bx = add nuw i64 %.sroa.08.0130, 1           ; 2 uses
   %i.by = load i64, ptr %i.bb, align 8, !noundef !5
   %i.bz = inttoptr i64 %i.by to ptr
   %i.ca = load i64, ptr %i.r, align 8, !noundef !5 ; 11 uses
   %i.cb = mul i64 %i.ca, %.sroa.08.0130
   %i.cc = getelementptr inbounds nuw [4 x i8], ptr %i.bz, i64 %i.cb ; 3 uses
-  %i.cd = load i64, ptr %i.aa, align 8, !noundef !5 ; 3 uses
+  %i.cd = load i64, ptr %i.aa, align 8, !noundef !5 ; 4 uses
   %i.ce = icmp eq i64 %i.cd, 0
   br i1 %i.ce, label %bb.f, label %bb.e
 
@@ -1978,7 +1987,7 @@ bb.d:                                             ; preds = %.split129, %_RINvXs
   ret void
 
 bb.e:                                             ; preds = %bb.d
-  %i.cf = udiv i64 %.sroa.08.0130, %i.cd          ; 3 uses
+  %i.cf = udiv i64 %.sroa.08.0130, %i.cd          ; 4 uses
   %i.cg = urem i64 %.sroa.08.0130, %i.cd          ; 2 uses
   %i.ch = load i64, ptr %i.bd, align 8, !noundef !5 ; 2 uses
   %i.ci = icmp eq i64 %i.ch, 0
@@ -2023,16 +2032,20 @@ bb.k:                                             ; preds = %bb.i
 .split:                                           ; preds = %bb.i
   %i.cv = getelementptr inbounds nuw [4 x i8], ptr %i.y, i64 %i.cs ; 5 uses
   tail call void @_RNvXs_NtNtCsf3Ta7LF998c_4core5slice10specializeSfINtB4_8SpecFillfE9spec_fillCs3NyA1pFSltE_9candle_nn(ptr noalias nofree noundef nonnull align 4 %i.u, i64 noundef %i.s, float noundef 0.000000e+00)
-  %i.cw = load i64, ptr %i.bj, align 8, !noundef !5
+  %i.cw = load i64, ptr %i.bj, align 8, !noundef !5 ; 2 uses
   %i.cx = add nuw i64 %i.cg, 1
   %i.cy = add i64 %i.cx, %i.cw
-  %i.cz = load i64, ptr %i.am, align 8, !noundef !5
+  %i.cz = load i64, ptr %i.am, align 8, !noundef !5 ; 2 uses
   %i.da = tail call i64 @llvm.umin.i64(i64 %i.cy, i64 %i.cz) ; 2 uses
   %.not132 = icmp eq i64 %i.da, 0
   br i1 %.not132, label %._crit_edge127, label %.lr.ph126
 
 .lr.ph126:                                        ; preds = %.split
   %.not133 = icmp eq i64 %i.ca, 0
+  %2 = add i64 %i.cw, %indvars.iv
+  %3 = mul nuw i64 %i.cd, %i.cf
+  %4 = sub i64 %2, %3
+  %umin = tail call i64 @llvm.umin.i64(i64 %i.cz, i64 %4)
   %xtraiter = and i64 %i.ca, 3                    ; 3 uses
   %i.db = icmp ult i64 %i.ca, 4
   %unroll_iter = and i64 %i.ca, -4
@@ -2159,14 +2172,14 @@ scalar.ph:                                        ; preds = %scalar.ph, %scalar.
 
 _RINvXs2_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB6_3ZipINtNtNtBc_5slice4iter7IterMutfEINtB10_4IterfEEINtB6_7ZipImplBX_B1s_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQfRfENCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal16vec_fmadd_scalar0E0EB3i_.exit: ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %middle.block, %._crit_edge127
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  %2 = icmp ult i64 %i.bx, %i.l
-  br i1 %2, label %bb.d, label %.loopexit
+  %exitcond191.not = icmp eq i64 %i.bx, %i.l
+  br i1 %exitcond191.not, label %.loopexit, label %bb.d
 
 bb.l:                                             ; preds = %.lr.ph126, %_RINvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash14online_softmax19online_softmax_stepNCNCNvNtB4_6causal23causal_prefill_f32_lean00EB8_.exit
   %.sroa.011.0125 = phi i64 [ 0, %.lr.ph126 ], [ %i.et, %_RINvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash14online_softmax19online_softmax_stepNCNCNvNtB4_6causal23causal_prefill_f32_lean00EB8_.exit ] ; 3 uses
   %.sroa.0.0124 = phi float [ -inf, %.lr.ph126 ], [ %.sroa.0.1, %_RINvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash14online_softmax19online_softmax_stepNCNCNvNtB4_6causal23causal_prefill_f32_lean00EB8_.exit ] ; 4 uses
   %.sroa.046.0123 = phi float [ 0.000000e+00, %.lr.ph126 ], [ %.sroa.046.1, %_RINvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash14online_softmax19online_softmax_stepNCNCNvNtB4_6causal23causal_prefill_f32_lean00EB8_.exit ] ; 2 uses
-  %i.et = add nuw i64 %.sroa.011.0125, 1          ; 2 uses
+  %i.et = add nuw i64 %.sroa.011.0125, 1          ; 3 uses
   %i.eu = load i64, ptr %i.ap, align 8, !noundef !5 ; 2 uses
   %i.ev = mul i64 %i.eu, %.sroa.011.0125
   %i.ew = add i64 %i.ev, %i.ck                    ; 5 uses
@@ -2183,7 +2196,7 @@ bb.m:                                             ; preds = %bb.l
 
 bb.n:                                             ; preds = %bb.l
   %i.fb = getelementptr inbounds nuw [4 x i8], ptr %i.ak, i64 %i.ew ; 5 uses
-  %i.fc = icmp ult i64 %i.et, %i.da               ; 3 uses
+  %i.fc = icmp ult i64 %i.et, %i.da               ; 2 uses
   br i1 %i.fc, label %bb.p, label %bb.o
 
 bb.o:                                             ; preds = %bb.q, %bb.n
@@ -2487,7 +2500,8 @@ bb.ac:                                            ; preds = %bb.z
 _RINvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash14online_softmax19online_softmax_stepNCNCNvNtB4_6causal23causal_prefill_f32_lean00EB8_.exit: ; preds = %bb.ab, %._crit_edge122, %_RNCNCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal23causal_prefill_f32_lean00Bb_.exit
   %.sroa.046.1 = phi float [ %i.hw, %_RNCNCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal23causal_prefill_f32_lean00Bb_.exit ], [ %i.ik, %._crit_edge122 ], [ %i.ik, %bb.ab ] ; 2 uses
   %.sroa.0.1 = phi float [ %.sroa.0.0124, %_RNCNCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal23causal_prefill_f32_lean00Bb_.exit ], [ %i.fo, %._crit_edge122 ], [ %i.fo, %bb.ab ]
-  br i1 %i.fc, label %bb.l, label %._crit_edge127
+  %exitcond190.not = icmp eq i64 %i.et, %umin
+  br i1 %exitcond190.not, label %._crit_edge127, label %bb.l
 
 bb.ad:                                            ; preds = %bb.t
   %i.jf = add i64 %i.fr, %i.fp                    ; 3 uses
@@ -2748,8 +2762,8 @@ scalar.ph:                                        ; preds = %scalar.ph, %scalar.
 
 _RINvXs2_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB6_3ZipINtNtNtBc_5slice4iter7IterMutfEINtB10_4IterfEEINtB6_7ZipImplBX_B1s_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQfRfENCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal16vec_fmadd_scalar0E0EB3i_.exit: ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %middle.block, %._crit_edge109
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  %2 = icmp ult i64 %i.be, %i.l
-  br i1 %2, label %bb.d, label %.loopexit
+  %exitcond162.not = icmp eq i64 %i.be, %i.l
+  br i1 %exitcond162.not, label %.loopexit, label %bb.d
 
 bb.h:                                             ; preds = %.lr.ph108, %_RINvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash14online_softmax19online_softmax_stepNCNCNvNtB4_6causal29causal_decode_f32_interleaved00EB8_.exit
   %.sroa.011.0107 = phi i64 [ 0, %.lr.ph108 ], [ %i.dl, %_RINvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash14online_softmax19online_softmax_stepNCNCNvNtB4_6causal29causal_decode_f32_interleaved00EB8_.exit ] ; 2 uses
@@ -3152,7 +3166,7 @@ bb.d:                                             ; preds = %bb.b
 
 bb.e:                                             ; preds = %bb.d, %_RINvXs2_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB6_3ZipINtNtNtBc_5slice4iter7IterMutfEINtB10_4IterfEEINtB6_7ZipImplBX_B1s_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQfRfENCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal16vec_fmadd_scalar0E0EB3i_.exit71
   %.sroa.034.0163 = phi i64 [ %i.n, %bb.d ], [ %i.ch, %_RINvXs2_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB6_3ZipINtNtNtBc_5slice4iter7IterMutfEINtB10_4IterfEEINtB6_7ZipImplBX_B1s_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQfRfENCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal16vec_fmadd_scalar0E0EB3i_.exit71 ] ; 3 uses
-  %i.ch = add nuw i64 %.sroa.034.0163, 1          ; 2 uses
+  %i.ch = add i64 %.sroa.034.0163, 1              ; 2 uses
   %i.ci = load i64, ptr %i.aw, align 8, !noundef !5
   %i.cj = inttoptr i64 %i.ci to ptr
   %i.ck = shl i64 %.sroa.034.0163, 1              ; 3 uses
@@ -3452,8 +3466,8 @@ scalar.ph:                                        ; preds = %scalar.ph, %scalar.
 
 _RINvXs2_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB6_3ZipINtNtNtBc_5slice4iter7IterMutfEINtB10_4IterfEEINtB6_7ZipImplBX_B1s_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQfRfENCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal16vec_fmadd_scalar0E0EB3i_.exit71: ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %middle.block, %_RINvXs2_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB6_3ZipINtNtNtBc_5slice4iter7IterMutfEINtB10_4IterfEEINtB6_7ZipImplBX_B1s_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQfRfENCNvNtNtNtCs3NyA1pFSltE_9candle_nn9attention9cpu_flash6causal16vec_fmadd_scalar0E0EB3i_.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  %2 = icmp ult i64 %i.ch, %i.q
-  br i1 %2, label %bb.e, label %.loopexit
+  %exitcond200.not = icmp eq i64 %i.ch, %i.q
+  br i1 %exitcond200.not, label %.loopexit, label %bb.e
 
 bb.j:                                             ; preds = %.lr.ph159, %bb.x
   %.sroa.02.0157 = phi float [ -inf, %.lr.ph159 ], [ %.sroa.02.1, %bb.x ] ; 4 uses

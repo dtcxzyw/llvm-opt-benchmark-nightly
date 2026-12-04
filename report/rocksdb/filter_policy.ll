@@ -205,20 +205,21 @@ bb.l:                                             ; preds = %bb.a, %_ZNSt6vector
 }
 
 ; Function Attrs: mustprogress uwtable
-define internal noundef range(i64 0, 4294901762) i64 @_ZN7rocksdb12_GLOBAL__N_122LegacyBloomBitsBuilder21ApproximateNumEntriesEm(ptr noundef nonnull align 8 dereferenceable(56) %0, i64 noundef %1) unnamed_addr #2 align 2 {
+define internal noundef range(i64 0, 4294967296) i64 @_ZN7rocksdb12_GLOBAL__N_122LegacyBloomBitsBuilder21ApproximateNumEntriesEm(ptr noundef nonnull align 8 dereferenceable(56) %0, i64 noundef %1) unnamed_addr #2 align 2 {
 bb.a:
   %i.a = shl i64 %1, 3
   %.sroa.speculated = tail call i64 @llvm.umin.i64(i64 %i.a, i64 4294901760)
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.c = load i32, ptr %i.b, align 8, !tbaa !120
+  %2 = tail call i32 @llvm.umax.i32(i32 %i.c, i32 1)
   %.lhs.trunc = trunc nuw i64 %.sroa.speculated to i32
-  %i.d = udiv i32 %.lhs.trunc, %i.c
+  %i.d = udiv i32 %.lhs.trunc, %2
   %.zext = zext i32 %i.d to i64
   %i.e = add nuw nsw i64 %.zext, 1
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %bb.c
-  %indvars.iv = phi i64 [ %i.e, %bb.a ], [ %indvars.iv.next, %bb.c ] ; 3 uses
+  %indvars.iv = phi i64 [ %i.e, %bb.a ], [ %indvars.iv.next, %bb.c ] ; 4 uses
   %i.f = load ptr, ptr %0, align 8, !tbaa !42
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 72
   %i.h = load ptr, ptr %i.g, align 8
@@ -227,8 +228,8 @@ bb.b:                                             ; preds = %bb.a, %bb.c
   br i1 %.not8, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %indvars.iv.next = add nsw i64 %indvars.iv, -1  ; 2 uses
-  %.not = icmp eq i64 %indvars.iv.next, 0
+  %.not = icmp eq i64 %indvars.iv, 1
+  %indvars.iv.next = add nsw i64 %indvars.iv, -1
   br i1 %.not, label %bb.d, label %bb.b, !llvm.loop !556
 
 bb.d:                                             ; preds = %bb.b, %bb.c
@@ -631,15 +632,15 @@ _ZN7rocksdb6ribbon31SerializableInterleavedSolutionINS0_23StandardRehasherAdapte
 
 .lr.ph.preheader.i.i.i.preheader:                 ; preds = %.noexc80
   %i.mt = add nsw i64 %i.mp, -1                   ; 2 uses
+  %11 = shl nuw nsw i64 %i.mp, 4                  ; 2 uses
+  %scevgep = getelementptr i8, ptr %i.mc, i64 %11
+  %scevgep454 = getelementptr i8, ptr %i.mr, i64 %11
   %min.iters.check460 = icmp ult i32 %.val54.fr132.i.i, 4
   %n.vec462 = and i64 %i.mp, 60                   ; 3 uses
   %cmp.n475 = icmp eq i64 %n.vec462, %i.mp
   %min.iters.check = icmp ult i32 %.val54.fr132.i.i, 8
   %i.mu = trunc nsw i64 %i.mt to i32
   %i.mv = icmp ugt i64 %i.mt, 4294967295
-  %11 = shl nuw nsw i64 %i.mp, 4                  ; 2 uses
-  %12 = getelementptr i8, ptr %i.mr, i64 %11
-  %13 = getelementptr i8, ptr %i.mc, i64 %11
   %n.vec = and i64 %i.mp, 56                      ; 3 uses
   %cmp.n = icmp eq i64 %n.vec, %i.mp
   %xtraiter = and i64 %i.mp, 3                    ; 2 uses
@@ -756,9 +757,9 @@ vector.memcheck:                                  ; preds = %vector.scevcheck
   %i.op = zext i32 %i.ol to i64
   %i.oq = shl nuw nsw i64 %i.op, 4                ; 2 uses
   %i.or = getelementptr i8, ptr %i.mc, i64 %i.oq
-  %i.os = getelementptr i8, ptr %13, i64 %i.oq
+  %i.os = getelementptr i8, ptr %scevgep, i64 %i.oq
   %bound0 = icmp ult ptr %i.mr, %i.os
-  %bound1 = icmp ult ptr %i.or, %12
+  %bound1 = icmp ult ptr %i.or, %scevgep454
   %found.conflict = and i1 %bound0, %bound1
   br i1 %found.conflict, label %scalar.ph.preheader, label %vector.body
 
@@ -871,15 +872,15 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   %i.qu = load ptr, ptr %i.bb, align 8
   %i.qv = load ptr, ptr %i.ch, align 8
   %i.qw = add nsw i64 %wide.trip.count.i61.i.i, -1 ; 2 uses
+  %12 = shl nuw nsw i64 %wide.trip.count.i61.i.i, 4 ; 2 uses
+  %scevgep487 = getelementptr i8, ptr %i.mc, i64 %12
+  %scevgep488 = getelementptr i8, ptr %i.mr, i64 %12
   %min.iters.check508 = icmp ult i32 %i.qs, 4
   %n.vec510 = and i64 %wide.trip.count.i61.i.i, 4294967292 ; 3 uses
   %cmp.n527 = icmp eq i64 %n.vec510, %wide.trip.count.i61.i.i
   %min.iters.check486 = icmp ult i32 %i.qs, 8
   %i.qx = trunc i64 %i.qw to i32
   %i.qy = icmp ugt i64 %i.qw, 4294967295
-  %14 = shl nuw nsw i64 %wide.trip.count.i61.i.i, 4 ; 2 uses
-  %15 = getelementptr i8, ptr %i.mr, i64 %14
-  %invariant.gep = getelementptr i8, ptr %i.mc, i64 %14
   %n.vec492 = and i64 %wide.trip.count.i61.i.i, 4294967288 ; 3 uses
   %cmp.n505 = icmp eq i64 %n.vec492, %wide.trip.count.i61.i.i
   %xtraiter597 = and i64 %wide.trip.count.i61.i.i, 3 ; 2 uses
@@ -1000,9 +1001,9 @@ vector.memcheck487:                               ; preds = %vector.scevcheck477
   %i.sr = zext i32 %i.sn to i64
   %i.ss = shl nuw nsw i64 %i.sr, 4                ; 2 uses
   %i.st = getelementptr i8, ptr %i.mc, i64 %i.ss
-  %gep = getelementptr i8, ptr %invariant.gep, i64 %i.ss
+  %gep = getelementptr i8, ptr %scevgep487, i64 %i.ss
   %bound0488 = icmp ult ptr %i.mr, %gep
-  %bound1489 = icmp ult ptr %i.st, %15
+  %bound1489 = icmp ult ptr %i.st, %scevgep488
   %found.conflict490 = and i1 %bound0488, %bound1489
   br i1 %found.conflict490, label %.lr.ph90.i.i.preheader, label %vector.body493
 
@@ -1404,6 +1405,9 @@ declare double @llvm.sqrt.f64(double) #4
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umax.i64(i64, i64) #4
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umax.i32(i32, i32) #4
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(errnomem: write)
 declare double @ldexp(double, i32) local_unnamed_addr #36

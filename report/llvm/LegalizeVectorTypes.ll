@@ -205,23 +205,19 @@ bb.q:                                             ; preds = %_ZN4llvm3EVT11getVe
   store i32 0, ptr %i.dj, align 8, !tbaa !204
   %i.dk = getelementptr inbounds nuw i8, ptr %19, i64 12 ; 3 uses
   store i32 3, ptr %i.dk, align 4, !tbaa !205
+  %31 = udiv i32 %.sroa.0.0.extract.trunc.i249301303307, %.0.i.i ; 2 uses
   %.not321 = icmp ugt i32 %.0.i.i, %.sroa.0.0.extract.trunc.i249301303307
   br i1 %.not321, label %.preheader, label %.lr.ph315
 
 .lr.ph315:                                        ; preds = %bb.q
-  %31 = udiv i32 %.sroa.0.0.extract.trunc.i249301303307, %.0.i.i
   %i.dl = trunc i64 %.0.i.i.i.i to i32
   %.sroa.211.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %9, i64 8
   %.sroa.24.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %10, i64 8
   %i.dm = zext i32 %31 to i64
   br label %bb.r
 
-.preheader.loopexit:                              ; preds = %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit
-  %32 = trunc nuw i64 %indvars.iv.next330 to i32
-  br label %.preheader
-
-.preheader:                                       ; preds = %.preheader.loopexit, %bb.q
-  %.0.lcssa = phi i32 [ 0, %bb.q ], [ %32, %.preheader.loopexit ] ; 2 uses
+.preheader:                                       ; preds = %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit, %bb.q
+  %.0.lcssa = phi i32 [ 0, %bb.q ], [ %31, %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit ] ; 2 uses
   %i.dn = udiv i32 %.sroa.0.0.extract.trunc.i, %.0.i.i ; 2 uses
   %i.do = icmp ult i32 %.0.lcssa, %i.dn
   br i1 %i.do, label %.lr.ph318, label %._crit_edge319
@@ -269,9 +265,9 @@ bb.t:                                             ; preds = %bb.r
   br label %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit
 
 _ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit: ; preds = %bb.s, %bb.t
-  %indvars.iv.next330 = add nuw nsw i64 %indvars.iv329, 1 ; 3 uses
-  %33 = icmp samesign ult i64 %indvars.iv.next330, %i.dm
-  br i1 %33, label %bb.r, label %.preheader.loopexit, !llvm.loop !690
+  %indvars.iv.next330 = add nuw nsw i64 %indvars.iv329, 1 ; 2 uses
+  %exitcond333.not = icmp eq i64 %indvars.iv.next330, %i.dm
+  br i1 %exitcond333.not, label %.preheader, label %bb.r, !llvm.loop !690
 
 .lr.ph318:                                        ; preds = %.preheader, %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit260
   %.1317 = phi i32 [ %i.em, %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit260 ], [ %.0.lcssa, %.preheader ]
@@ -304,9 +300,9 @@ bb.v:                                             ; preds = %.lr.ph318
   br label %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit260
 
 _ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit260: ; preds = %bb.u, %bb.v
-  %i.em = add nuw i32 %.1317, 1                   ; 2 uses
-  %34 = icmp ult i32 %i.em, %i.dn
-  br i1 %34, label %.lr.ph318, label %._crit_edge319, !llvm.loop !691
+  %i.em = add i32 %.1317, 1                       ; 2 uses
+  %exitcond334.not = icmp eq i32 %i.em, %i.dn
+  br i1 %exitcond334.not, label %._crit_edge319, label %.lr.ph318, !llvm.loop !691
 
 ._crit_edge319:                                   ; preds = %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit260, %.preheader
   %i.en = load ptr, ptr %i.n, align 8, !tbaa !60, !nonnull !61, !align !62
@@ -709,22 +705,18 @@ _ZN4llvm3EVT11getVectorVTERNS_11LLVMContextES0_NS_12ElementCountE.exit: ; preds 
   store i32 0, ptr %i.bv, align 8, !tbaa !204
   %i.bw = getelementptr inbounds nuw i8, ptr %10, i64 12 ; 3 uses
   store i32 3, ptr %i.bw, align 4, !tbaa !205
+  %15 = udiv i32 %.sroa.0.0.extract.trunc.i104120124, %.0.i.i ; 2 uses
   %.not = icmp ugt i32 %.0.i.i, %.sroa.0.0.extract.trunc.i104120124
   br i1 %.not, label %.preheader, label %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZN4llvm3EVT11getVectorVTERNS_11LLVMContextES0_NS_12ElementCountE.exit
-  %15 = udiv i32 %.sroa.0.0.extract.trunc.i104120124, %.0.i.i
   %.sroa.211.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %4, i64 8
   %.sroa.24.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.bx = zext i32 %15 to i64
   br label %bb.j
 
-.preheader.loopexit:                              ; preds = %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit
-  %16 = trunc nuw i64 %indvars.iv.next to i32
-  br label %.preheader
-
-.preheader:                                       ; preds = %.preheader.loopexit, %_ZN4llvm3EVT11getVectorVTERNS_11LLVMContextES0_NS_12ElementCountE.exit
-  %.0.lcssa = phi i32 [ 0, %_ZN4llvm3EVT11getVectorVTERNS_11LLVMContextES0_NS_12ElementCountE.exit ], [ %16, %.preheader.loopexit ] ; 2 uses
+.preheader:                                       ; preds = %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit, %_ZN4llvm3EVT11getVectorVTERNS_11LLVMContextES0_NS_12ElementCountE.exit
+  %.0.lcssa = phi i32 [ 0, %_ZN4llvm3EVT11getVectorVTERNS_11LLVMContextES0_NS_12ElementCountE.exit ], [ %15, %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit ] ; 2 uses
   %i.by = udiv i32 %.sroa.0.0.extract.trunc.i, %.0.i.i ; 2 uses
   %i.bz = icmp ult i32 %.0.lcssa, %i.by
   br i1 %i.bz, label %.lr.ph128, label %._crit_edge
@@ -772,9 +764,9 @@ bb.l:                                             ; preds = %bb.j
   br label %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit
 
 _ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit: ; preds = %bb.k, %bb.l
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 3 uses
-  %17 = icmp samesign ult i64 %indvars.iv.next, %i.bx
-  br i1 %17, label %bb.j, label %.preheader.loopexit, !llvm.loop !697
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.bx
+  br i1 %exitcond.not, label %.preheader, label %bb.j, !llvm.loop !697
 
 .lr.ph128:                                        ; preds = %.preheader, %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit115
   %.1127 = phi i32 [ %i.cx, %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit115 ], [ %.0.lcssa, %.preheader ]
@@ -807,9 +799,9 @@ bb.n:                                             ; preds = %.lr.ph128
   br label %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit115
 
 _ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit115: ; preds = %bb.m, %bb.n
-  %i.cx = add nuw i32 %.1127, 1                   ; 2 uses
-  %18 = icmp ult i32 %i.cx, %i.by
-  br i1 %18, label %.lr.ph128, label %._crit_edge, !llvm.loop !698
+  %i.cx = add i32 %.1127, 1                       ; 2 uses
+  %exitcond131.not = icmp eq i32 %i.cx, %i.by
+  br i1 %exitcond131.not, label %._crit_edge, label %.lr.ph128, !llvm.loop !698
 
 ._crit_edge:                                      ; preds = %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit115, %.preheader
   %i.cy = load ptr, ptr %i.q, align 8, !tbaa !60, !nonnull !61, !align !62
@@ -1212,8 +1204,8 @@ _ZN4llvm11SmallVectorINS_7SDValueELj16EEC2Em.exit: ; preds = %_ZNK4llvm3EVT20get
   store ptr %.fca.0.extract42, ptr %i.fe, align 8, !tbaa !44
   %.sroa.450.0..sroa_idx.3 = getelementptr inbounds nuw i8, ptr %i.fd, i64 56
   store i32 %.fca.1.extract43, ptr %.sroa.450.0..sroa_idx.3, align 8, !tbaa !45
-  %19 = icmp samesign ult i64 %indvars.iv.next298.3, %i.do
-  br i1 %19, label %.lr.ph265.new, label %._crit_edge266, !llvm.loop !736
+  %exitcond301.not.3 = icmp eq i64 %indvars.iv.next298.3, %i.do
+  br i1 %exitcond301.not.3, label %._crit_edge266, label %.lr.ph265.new, !llvm.loop !736
 
 ._crit_edge266:                                   ; preds = %.prol.loopexit, %.lr.ph265.new, %.preheader
   store ptr %.pre305, ptr %17, align 8, !tbaa !195
@@ -1415,8 +1407,8 @@ bb.x:                                             ; preds = %_ZNK4llvm3EVT20getV
   %.sroa.4.0..sroa_idx.3 = getelementptr inbounds nuw i8, ptr %i.hn, i64 56
   store i32 %.fca.1.extract7, ptr %.sroa.4.0..sroa_idx.3, align 8, !tbaa !45
   %indvars.iv.next301.3 = add nuw nsw i64 %indvars.iv300, 4 ; 2 uses
-  %20 = icmp samesign ult i64 %indvars.iv.next301.3, %i.hd
-  br i1 %20, label %.lr.ph280.new, label %.loopexit, !llvm.loop !739
+  %exitcond306.not.3 = icmp eq i64 %indvars.iv.next301.3, %i.hd
+  br i1 %exitcond306.not.3, label %.loopexit, label %.lr.ph280.new, !llvm.loop !739
 
 .loopexit:                                        ; preds = %.prol.loopexit335, %.lr.ph280.new, %bb.x, %_ZNK4llvm3EVT20getVectorNumElementsEv.exit218
   %i.hp = phi ptr [ %.lcssa243, %_ZNK4llvm3EVT20getVectorNumElementsEv.exit218 ], [ %.pre309, %bb.x ], [ %.pre309, %.lr.ph280.new ], [ %.pre309, %.prol.loopexit335 ]

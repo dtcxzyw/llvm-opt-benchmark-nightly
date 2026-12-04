@@ -204,13 +204,13 @@ bb.w:                                             ; preds = %.preheader, %._crit
   %i.cf = add i64 %i.ce, %i.aj
   %i.cg = udiv i64 %i.cf, %i.ai
   %i.ch = trunc i64 %i.cg to i32
-  %i.ci = add i32 %.0334431.i, %i.ch              ; 2 uses
-  %i.cj = icmp ult i32 %.0334431.i, %i.ci
+  %i.ci = add i32 %.0334431.i, %i.ch
+  %12 = freeze i32 %i.ci                          ; 3 uses
+  %i.cj = icmp ult i32 %.0334431.i, %12
   br i1 %i.cj, label %.lr.ph.preheader.i, label %._crit_edge.i
 
 .lr.ph.preheader.i:                               ; preds = %bb.w
   %i.ck = zext i32 %.0334431.i to i64
-  %12 = zext i32 %i.ci to i64
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i, %.lr.ph.preheader.i
@@ -240,19 +240,16 @@ bb.w:                                             ; preds = %.preheader, %._crit
   %i.cy = getelementptr inbounds nuw i8, ptr %.1331425.i, i64 %i.cv ; 2 uses
   %i.cz = getelementptr inbounds nuw i8, ptr %.1329426.i, i64 %i.co ; 2 uses
   %i.da = sub nuw i64 %.0326427.i, %i.cl
-  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 3 uses
-  %13 = icmp samesign ult i64 %indvars.iv.next.i, %12
-  br i1 %13, label %.lr.ph.i, label %._crit_edge.loopexit.i, !llvm.loop !38
+  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
+  %lftr.wideiv.i = trunc i64 %indvars.iv.next.i to i32
+  %exitcond.not.i = icmp eq i32 %12, %lftr.wideiv.i
+  br i1 %exitcond.not.i, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !38
 
-._crit_edge.loopexit.i:                           ; preds = %.lr.ph.i
-  %14 = trunc nuw i64 %indvars.iv.next.i to i32
-  br label %._crit_edge.i
-
-._crit_edge.i:                                    ; preds = %._crit_edge.loopexit.i, %bb.w
-  %.1335.lcssa.i = phi i32 [ %.0334431.i, %bb.w ], [ %14, %._crit_edge.loopexit.i ] ; 10 uses
-  %.1333.lcssa.i = phi ptr [ %.0332432.i, %bb.w ], [ %i.cx, %._crit_edge.loopexit.i ]
-  %.1331.lcssa.i = phi ptr [ %.0330433.i, %bb.w ], [ %i.cy, %._crit_edge.loopexit.i ]
-  %.1329.lcssa.i = phi ptr [ %.0328434.i, %bb.w ], [ %i.cz, %._crit_edge.loopexit.i ]
+._crit_edge.i:                                    ; preds = %.lr.ph.i, %bb.w
+  %.1335.lcssa.i = phi i32 [ %.0334431.i, %bb.w ], [ %12, %.lr.ph.i ] ; 10 uses
+  %.1333.lcssa.i = phi ptr [ %.0332432.i, %bb.w ], [ %i.cx, %.lr.ph.i ]
+  %.1331.lcssa.i = phi ptr [ %.0330433.i, %bb.w ], [ %i.cy, %.lr.ph.i ]
+  %.1329.lcssa.i = phi ptr [ %.0328434.i, %bb.w ], [ %i.cz, %.lr.ph.i ]
   %indvars.iv.next536.i = add nuw nsw i64 %indvars.iv535.i, 1 ; 2 uses
   %exitcond.not.i.a = icmp eq i64 %indvars.iv.next536.i, %wide.trip.count.i
   br i1 %exitcond.not.i.a, label %bb.x, label %bb.w, !llvm.loop !39

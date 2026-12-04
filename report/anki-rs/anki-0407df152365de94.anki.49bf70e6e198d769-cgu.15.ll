@@ -1,9 +1,9 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/anki-rs/original/anki-0407df152365de94.anki.49bf70e6e198d769-cgu.15?download=true
 inline.NumInlined: 4530
 inline.NumDeleted: 1604
-loop-unroll.NumCompletelyUnrolled: 19
+loop-unroll.NumCompletelyUnrolled: 14
 loop-unroll.NumRuntimeUnrolled: 8
-loop-unroll.NumUnrolled: 27
+loop-unroll.NumUnrolled: 22
 begin_hunk_0_@"_ZN3zip5write60_$LT$impl$u20$zip..write..zip_writer..ZipWriter$LT$W$GT$$GT$10abort_file17h60b4561b8f069b93E":bb.a
   %i.aq = load i64, ptr %i.ap, align 8, !range !41, !noundef !40
   %.not56 = icmp eq i64 %i.aq, -9223372036854775808
@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %bb.f
 .noexc27:                                         ; preds = %bb.h
   %i.bg = extractvalue { i64, ptr } %i.bf, 0
   %i.bh = extractvalue { i64, ptr } %i.bf, 1      ; 2 uses
-  %i.bi = ptrtoint ptr %i.bh to i64               ; 4 uses
+  %i.bi = ptrtoint ptr %i.bh to i64               ; 5 uses
   %i.bj = trunc nuw i64 %i.bg to i1
   %i.bk = insertelement <2 x i64> <i64 poison, i64 undef>, i64 %i.bi, i64 0
   br i1 %i.bj, label %bb.cs, label %bb.i
@@ -399,17 +399,18 @@ bb.w:                                             ; preds = %bb.v
   %i.da = getelementptr inbounds nuw i8, ptr %i.af, i64 64
   %i.db = load i16, ptr %i.da, align 8, !alias.scope !1963, !noundef !40 ; 3 uses
   %i.dc = icmp ugt i16 %i.db, 1
-  %.pre250.i = load i64, ptr %i.bm, align 8, !noalias !1964 ; 4 uses
+  %.pre250.i = load i64, ptr %i.bm, align 8, !noalias !1964 ; 5 uses
   br i1 %i.dc, label %bb.x, label %bb.y
 
 bb.x:                                             ; preds = %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h155aa8008e550a6bE.exit.i"
   %i.dd = icmp sgt i64 %.pre250.i, -1
   call void @llvm.assume(i1 %i.dd)
-  %i.de = zext i16 %i.db to i64                   ; 8 uses
-  %i.df = add i64 %.pre250.i, %i.cw
+  %i.de = zext i16 %i.db to i64                   ; 7 uses
+  %i.df = add i64 %.pre250.i, %i.cw               ; 2 uses
   %i.dg = urem i64 %i.df, %i.de                   ; 2 uses
+  %5 = udiv i64 %i.df, %i.de                      ; 2 uses
   %i.dh = icmp eq i64 %i.dg, 0
-  br i1 %i.dh, label %bb.y, label %5
+  br i1 %i.dh, label %bb.y, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
 
 bb.y:                                             ; preds = %bb.ac, %bb.x, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h155aa8008e550a6bE.exit.i"
   %i.di = phi i64 [ %.pre250.i, %bb.x ], [ %.pre.i, %bb.ac ], [ %.pre250.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h155aa8008e550a6bE.exit.i" ] ; 3 uses
@@ -421,41 +422,23 @@ bb.y:                                             ; preds = %bb.ac, %bb.x, %"_ZN
   invoke fastcc void @_ZN3zip5types11ZipFileData22initialize_local_block17hb9ba992954de7836E(ptr noalias noundef align 8 captures(address) dereferenceable(208) %i.s, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %2, i64 noundef %3, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(72) %i.af, ptr noalias noundef readonly align 8 captures(address) dereferenceable(24) %i.ab, i64 noundef %i.bi, i16 noundef %i.bv, i16 %i.bx, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.dk, i64 noundef %i.di)
           to label %bb.ad unwind label %.thread201.i
 
-5:                                                ; preds = %bb.x
-  %6 = sub nuw nsw i64 %i.de, %i.dg               ; 3 uses
-  %7 = icmp samesign ult i64 %6, 6
-  br i1 %7, label %8, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-8:                                                ; preds = %5
-  %9 = add nuw nsw i64 %6, %i.de                  ; 3 uses
-  %10 = icmp samesign ult i64 %9, 6
-  br i1 %10, label %11, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-11:                                               ; preds = %8
-  %12 = add nuw nsw i64 %9, %i.de                 ; 3 uses
-  %13 = icmp samesign ult i64 %12, 6
-  br i1 %13, label %14, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-14:                                               ; preds = %11
-  %15 = add nuw nsw i64 %12, %i.de                ; 3 uses
-  %16 = icmp samesign ult i64 %15, 6
-  br i1 %16, label %17, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-17:                                               ; preds = %14
-  %18 = add nuw nsw i64 %15, %i.de                ; 3 uses
-  %19 = icmp samesign ult i64 %18, 6
-  br i1 %19, label %20, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-20:                                               ; preds = %17
-  %21 = add nuw nsw i64 %18, %i.de                ; 3 uses
-  %22 = icmp samesign ult i64 %21, 6
-  %23 = add nuw nsw i64 %21, %i.de
-  %spec.select = select i1 %22, i64 %23, i64 %21
-  br label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i: ; preds = %20, %17, %14, %11, %8, %5
-  %.sroa.014.0.i.lcssa = phi i64 [ %6, %5 ], [ %9, %8 ], [ %12, %11 ], [ %15, %14 ], [ %18, %17 ], [ %spec.select, %20 ]
-  %i.dl = add nsw i64 %.sroa.014.0.i.lcssa, -4    ; 4 uses
+_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i: ; preds = %bb.x
+  %6 = sub nuw nsw i64 %i.de, %i.dg
+  %7 = add i64 %3, %i.bi
+  %8 = add i64 %7, %.pre250.i                     ; 2 uses
+  %umax.i = call i64 @llvm.umax.i64(i64 %6, i64 6)
+  %.neg.i = xor i64 %5, -1
+  %.neg265.i = mul i64 %.neg.i, %i.de
+  %9 = add nuw nsw i64 %i.de, 29
+  %10 = add i64 %9, %8
+  %11 = add i64 %10, %umax.i
+  %12 = add i64 %11, %.neg265.i
+  %13 = udiv i64 %12, %i.de
+  %14 = add nuw i64 %5, 1
+  %15 = add nuw i64 %14, %13
+  %16 = mul i64 %15, %i.de
+  %reass.sub = sub i64 %16, %8
+  %i.dl = add i64 %reass.sub, -34                 ; 4 uses
   call void @_RNvCsiGVaDesi5rv_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #52, !noalias !1986
   %i.dm = call noundef ptr @_RNvCsiGVaDesi5rv_7___rustc19___rust_alloc_zeroed(i64 noundef range(i64 -65536, 65537) %i.dl, i64 noundef range(i64 1, -9223372036854775807) 1) #52, !noalias !1986 ; 3 uses
   %i.dn = icmp eq ptr %i.dm, null
@@ -858,7 +841,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
 
 bb.h:                                             ; preds = %bb.f
   %i.bp = getelementptr inbounds nuw i8, ptr %1, i64 112 ; 2 uses
-  %.val.i = load i64, ptr %i.bp, align 8, !alias.scope !2121, !noundef !40 ; 4 uses
+  %.val.i = load i64, ptr %i.bp, align 8, !alias.scope !2121, !noundef !40 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ak), !noalias !2123
   store i64 0, ptr %i.ak, align 8, !noalias !2123
   %i.bq = getelementptr inbounds nuw i8, ptr %i.ak, i64 8 ; 7 uses
@@ -1025,7 +1008,7 @@ bb.t:                                             ; preds = %"_ZN44_$LT$$RF$T$u2
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o), !noalias !2126
   %i.cx = add i64 %.val.i, 30
   %i.cy = getelementptr inbounds nuw i8, ptr %i.ag, i64 16
-  %i.cz = load i64, ptr %i.cy, align 8, !noalias !2123, !noundef !40 ; 2 uses
+  %i.cz = load i64, ptr %i.cy, align 8, !noalias !2123, !noundef !40 ; 3 uses
   %i.da = icmp sgt i64 %i.cz, -1
   call void @llvm.assume(i1 %i.da)
   %i.db = add i64 %i.cx, %i.cz                    ; 2 uses
@@ -1059,17 +1042,18 @@ bb.x:                                             ; preds = %bb.w
 "_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h155aa8008e550a6bE.exit.i": ; preds = %bb.x, %bb.w
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ag), !noalias !2123
   %i.dh = icmp ugt i16 %.sroa.13.0.copyload, 1
-  %.pre262.i = load i64, ptr %i.br, align 8, !noalias !2123 ; 4 uses
+  %.pre262.i = load i64, ptr %i.br, align 8, !noalias !2123 ; 5 uses
   br i1 %i.dh, label %bb.y, label %bb.z
 
 bb.y:                                             ; preds = %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h155aa8008e550a6bE.exit.i"
   %i.di = icmp sgt i64 %.pre262.i, -1
   call void @llvm.assume(i1 %i.di)
-  %i.dj = zext i16 %.sroa.13.0.copyload to i64    ; 8 uses
-  %i.dk = add i64 %.pre262.i, %i.db
+  %i.dj = zext i16 %.sroa.13.0.copyload to i64    ; 7 uses
+  %i.dk = add i64 %.pre262.i, %i.db               ; 2 uses
   %i.dl = urem i64 %i.dk, %i.dj                   ; 2 uses
+  %4 = udiv i64 %i.dk, %i.dj                      ; 2 uses
   %i.dm = icmp eq i64 %i.dl, 0
-  br i1 %i.dm, label %bb.z, label %4
+  br i1 %i.dm, label %bb.z, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
 
 bb.z:                                             ; preds = %bb.av, %bb.y, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h155aa8008e550a6bE.exit.i"
   %i.dn = phi i64 [ %.pre262.i, %bb.y ], [ %.pre.i, %bb.av ], [ %.pre262.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h155aa8008e550a6bE.exit.i" ] ; 8 uses
@@ -1335,41 +1319,23 @@ bb.aq:                                            ; preds = %bb.ap, %bb.am
   %i.gf = icmp eq i64 %i.dz, 0
   br i1 %i.gf, label %.thread198.i, label %common.resume.sink.split.i.i
 
-4:                                                ; preds = %bb.y
-  %5 = sub nuw nsw i64 %i.dj, %i.dl               ; 3 uses
-  %6 = icmp samesign ult i64 %5, 6
-  br i1 %6, label %7, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-7:                                                ; preds = %4
-  %8 = add nuw nsw i64 %5, %i.dj                  ; 3 uses
-  %9 = icmp samesign ult i64 %8, 6
-  br i1 %9, label %10, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-10:                                               ; preds = %7
-  %11 = add nuw nsw i64 %8, %i.dj                 ; 3 uses
-  %12 = icmp samesign ult i64 %11, 6
-  br i1 %12, label %13, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-13:                                               ; preds = %10
-  %14 = add nuw nsw i64 %11, %i.dj                ; 3 uses
-  %15 = icmp samesign ult i64 %14, 6
-  br i1 %15, label %16, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-16:                                               ; preds = %13
-  %17 = add nuw nsw i64 %14, %i.dj                ; 3 uses
-  %18 = icmp samesign ult i64 %17, 6
-  br i1 %18, label %19, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-19:                                               ; preds = %16
-  %20 = add nuw nsw i64 %17, %i.dj                ; 3 uses
-  %21 = icmp samesign ult i64 %20, 6
-  %22 = add nuw nsw i64 %20, %i.dj
-  %spec.select = select i1 %21, i64 %22, i64 %20
-  br label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i: ; preds = %19, %16, %13, %10, %7, %4
-  %.sroa.014.0.i.lcssa = phi i64 [ %5, %4 ], [ %8, %7 ], [ %11, %10 ], [ %14, %13 ], [ %17, %16 ], [ %spec.select, %19 ]
-  %i.gg = add nsw i64 %.sroa.014.0.i.lcssa, -4    ; 4 uses
+_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i: ; preds = %bb.y
+  %5 = sub nuw nsw i64 %i.dj, %i.dl
+  %6 = add i64 %i.cz, %.val.i
+  %7 = add i64 %6, %.pre262.i                     ; 2 uses
+  %umax.i = call i64 @llvm.umax.i64(i64 %5, i64 6)
+  %.neg.i = xor i64 %4, -1
+  %.neg279.i = mul i64 %.neg.i, %i.dj
+  %8 = add nuw nsw i64 %i.dj, 29
+  %9 = add i64 %8, %7
+  %10 = add i64 %9, %umax.i
+  %11 = add i64 %10, %.neg279.i
+  %12 = udiv i64 %11, %i.dj
+  %13 = add nuw i64 %4, 1
+  %14 = add nuw i64 %13, %12
+  %15 = mul i64 %14, %i.dj
+  %reass.sub = sub i64 %15, %7
+  %i.gg = add i64 %reass.sub, -34                 ; 4 uses
   call void @_RNvCsiGVaDesi5rv_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #52, !noalias !2155
   %i.gh = call noundef ptr @_RNvCsiGVaDesi5rv_7___rustc19___rust_alloc_zeroed(i64 noundef range(i64 -65536, 65537) %i.gg, i64 noundef range(i64 1, -9223372036854775807) 1) #52, !noalias !2155 ; 3 uses
   %i.gi = icmp eq ptr %i.gh, null
@@ -1772,7 +1738,7 @@ bb.i:                                             ; preds = %bb.z, %.invoke.i, %
 
 bb.j:                                             ; preds = %bb.g
   %i.bm = getelementptr inbounds nuw i8, ptr %1, i64 112 ; 2 uses
-  %.val165.i = load i64, ptr %i.bm, align 8, !alias.scope !2295, !noundef !40 ; 4 uses
+  %.val165.i = load i64, ptr %i.bm, align 8, !alias.scope !2295, !noundef !40 ; 5 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.ac, i8 0, i64 20, i1 false), !noalias !2298
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ab), !noalias !2298
   store i64 0, ptr %i.ab, align 8, !noalias !2298
@@ -1821,7 +1787,7 @@ _ZN3zip5types20Zip64ExtraFieldBlock9maybe_new17h812924f17aa4d21aE.exit.thread.i:
   %i.ca = getelementptr inbounds nuw i8, ptr %i.ah, i64 8
   %.val166.i = load ptr, ptr %i.ca, align 8, !alias.scope !2296, !nonnull !40, !noundef !40
   %i.cb = getelementptr inbounds nuw i8, ptr %i.ah, i64 16
-  %.val167.i = load i64, ptr %i.cb, align 8, !alias.scope !2296, !noundef !40 ; 9 uses
+  %.val167.i = load i64, ptr %i.cb, align 8, !alias.scope !2296, !noundef !40 ; 10 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !2301)
   call void @llvm.experimental.noalias.scope.decl(metadata !2302)
   %i.cc = icmp slt i64 %.val167.i, 0
@@ -1956,17 +1922,18 @@ bb.x:                                             ; preds = %bb.w
   %i.dc = getelementptr inbounds nuw i8, ptr %i.ag, i64 64
   %i.dd = load i16, ptr %i.dc, align 8, !alias.scope !2297, !noundef !40 ; 3 uses
   %i.de = icmp ugt i16 %i.dd, 1
-  %.pre275.i = load i64, ptr %i.bo, align 8, !noalias !2298 ; 4 uses
+  %.pre275.i = load i64, ptr %i.bo, align 8, !noalias !2298 ; 5 uses
   br i1 %i.de, label %bb.y, label %bb.z
 
 bb.y:                                             ; preds = %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h155aa8008e550a6bE.exit.i"
   %i.df = icmp sgt i64 %.pre275.i, -1
   call void @llvm.assume(i1 %i.df)
-  %i.dg = zext i16 %i.dd to i64                   ; 8 uses
-  %i.dh = add i64 %.pre275.i, %i.cy
+  %i.dg = zext i16 %i.dd to i64                   ; 7 uses
+  %i.dh = add i64 %.pre275.i, %i.cy               ; 2 uses
   %i.di = urem i64 %i.dh, %i.dg                   ; 2 uses
+  %4 = udiv i64 %i.dh, %i.dg                      ; 2 uses
   %i.dj = icmp eq i64 %i.di, 0
-  br i1 %i.dj, label %bb.z, label %4
+  br i1 %i.dj, label %bb.z, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
 
 bb.z:                                             ; preds = %bb.ae, %bb.y, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h155aa8008e550a6bE.exit.i"
   %i.dk = phi i64 [ %.pre275.i, %bb.y ], [ %.pre.i, %bb.ae ], [ %.pre275.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h155aa8008e550a6bE.exit.i" ] ; 3 uses
@@ -1983,41 +1950,23 @@ bb.z:                                             ; preds = %bb.ae, %bb.y, %"_ZN
 bb.aa:                                            ; preds = %bb.h
   unreachable
 
-4:                                                ; preds = %bb.y
-  %5 = sub nuw nsw i64 %i.dg, %i.di               ; 3 uses
-  %6 = icmp samesign ult i64 %5, 6
-  br i1 %6, label %7, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-7:                                                ; preds = %4
-  %8 = add nuw nsw i64 %5, %i.dg                  ; 3 uses
-  %9 = icmp samesign ult i64 %8, 6
-  br i1 %9, label %10, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-10:                                               ; preds = %7
-  %11 = add nuw nsw i64 %8, %i.dg                 ; 3 uses
-  %12 = icmp samesign ult i64 %11, 6
-  br i1 %12, label %13, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-13:                                               ; preds = %10
-  %14 = add nuw nsw i64 %11, %i.dg                ; 3 uses
-  %15 = icmp samesign ult i64 %14, 6
-  br i1 %15, label %16, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-16:                                               ; preds = %13
-  %17 = add nuw nsw i64 %14, %i.dg                ; 3 uses
-  %18 = icmp samesign ult i64 %17, 6
-  br i1 %18, label %19, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-19:                                               ; preds = %16
-  %20 = add nuw nsw i64 %17, %i.dg                ; 3 uses
-  %21 = icmp samesign ult i64 %20, 6
-  %22 = add nuw nsw i64 %20, %i.dg
-  %spec.select = select i1 %21, i64 %22, i64 %20
-  br label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i: ; preds = %19, %16, %13, %10, %7, %4
-  %.sroa.014.0.i.lcssa = phi i64 [ %5, %4 ], [ %8, %7 ], [ %11, %10 ], [ %14, %13 ], [ %17, %16 ], [ %spec.select, %19 ]
-  %i.dn = add nsw i64 %.sroa.014.0.i.lcssa, -4    ; 4 uses
+_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i: ; preds = %bb.y
+  %5 = sub nuw nsw i64 %i.dg, %i.di
+  %6 = add i64 %.val167.i, %.val165.i
+  %7 = add i64 %6, %.pre275.i                     ; 2 uses
+  %umax.i = call i64 @llvm.umax.i64(i64 %5, i64 6)
+  %.neg.i = xor i64 %4, -1
+  %.neg289.i = mul i64 %.neg.i, %i.dg
+  %8 = add nuw nsw i64 %i.dg, 29
+  %9 = add i64 %8, %7
+  %10 = add i64 %9, %umax.i
+  %11 = add i64 %10, %.neg289.i
+  %12 = udiv i64 %11, %i.dg
+  %13 = add nuw i64 %4, 1
+  %14 = add nuw i64 %13, %12
+  %15 = mul i64 %14, %i.dg
+  %reass.sub = sub i64 %15, %7
+  %i.dn = add i64 %reass.sub, -34                 ; 4 uses
   call void @_RNvCsiGVaDesi5rv_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #52, !noalias !2321
   %i.do = call noundef ptr @_RNvCsiGVaDesi5rv_7___rustc19___rust_alloc_zeroed(i64 noundef range(i64 -65536, 65537) %i.dn, i64 noundef range(i64 1, -9223372036854775807) 1) #52, !noalias !2321 ; 3 uses
   %i.dp = icmp eq ptr %i.do, null
@@ -2420,7 +2369,7 @@ bb.j:                                             ; preds = %bb.h
 bb.k:                                             ; preds = %bb.j
   %i.bn = extractvalue { i64, ptr } %i.bm, 0
   %i.bo = extractvalue { i64, ptr } %i.bm, 1      ; 2 uses
-  %i.bp = ptrtoint ptr %i.bo to i64               ; 4 uses
+  %i.bp = ptrtoint ptr %i.bo to i64               ; 5 uses
   %i.bq = trunc nuw i64 %i.bn to i1
   %i.br = insertelement <2 x i64> <i64 poison, i64 undef>, i64 %i.bp, i64 0
   br i1 %i.bq, label %.critedge.i, label %bb.m
@@ -2485,7 +2434,7 @@ _ZN3zip5types20Zip64ExtraFieldBlock9maybe_new17h812924f17aa4d21aE.exit.thread.i:
   %i.cg = getelementptr inbounds nuw i8, ptr %i.ah, i64 8
   %.val.i = load ptr, ptr %i.cg, align 8, !alias.scope !2475, !nonnull !40, !noundef !40
   %i.ch = getelementptr inbounds nuw i8, ptr %i.ah, i64 16
-  %.val164.i = load i64, ptr %i.ch, align 8, !alias.scope !2475, !noundef !40 ; 9 uses
+  %.val164.i = load i64, ptr %i.ch, align 8, !alias.scope !2475, !noundef !40 ; 10 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !2480)
   call void @llvm.experimental.noalias.scope.decl(metadata !2481)
   %i.ci = icmp slt i64 %.val164.i, 0
@@ -2620,17 +2569,18 @@ bb.aa:                                            ; preds = %bb.z
   %i.di = getelementptr inbounds nuw i8, ptr %i.ag, i64 64
   %i.dj = load i16, ptr %i.di, align 8, !alias.scope !2476, !noundef !40 ; 3 uses
   %i.dk = icmp ugt i16 %i.dj, 1
-  %.pre273.i = load i64, ptr %i.bu, align 8, !noalias !2477 ; 4 uses
+  %.pre273.i = load i64, ptr %i.bu, align 8, !noalias !2477 ; 5 uses
   br i1 %i.dk, label %bb.ab, label %bb.ac
 
 bb.ab:                                            ; preds = %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h155aa8008e550a6bE.exit.i"
   %i.dl = icmp sgt i64 %.pre273.i, -1
   call void @llvm.assume(i1 %i.dl)
-  %i.dm = zext i16 %i.dj to i64                   ; 8 uses
-  %i.dn = add i64 %.pre273.i, %i.de
+  %i.dm = zext i16 %i.dj to i64                   ; 7 uses
+  %i.dn = add i64 %.pre273.i, %i.de               ; 2 uses
   %i.do = urem i64 %i.dn, %i.dm                   ; 2 uses
+  %4 = udiv i64 %i.dn, %i.dm                      ; 2 uses
   %i.dp = icmp eq i64 %i.do, 0
-  br i1 %i.dp, label %bb.ac, label %4
+  br i1 %i.dp, label %bb.ac, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
 
 bb.ac:                                            ; preds = %bb.ah, %bb.ab, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h155aa8008e550a6bE.exit.i"
   %i.dq = phi i64 [ %.pre273.i, %bb.ab ], [ %.pre.i, %bb.ah ], [ %.pre273.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h155aa8008e550a6bE.exit.i" ] ; 3 uses
@@ -2647,41 +2597,23 @@ bb.ac:                                            ; preds = %bb.ah, %bb.ab, %"_Z
 bb.ad:                                            ; preds = %bb.i
   unreachable
 
-4:                                                ; preds = %bb.ab
-  %5 = sub nuw nsw i64 %i.dm, %i.do               ; 3 uses
-  %6 = icmp samesign ult i64 %5, 6
-  br i1 %6, label %7, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-7:                                                ; preds = %4
-  %8 = add nuw nsw i64 %5, %i.dm                  ; 3 uses
-  %9 = icmp samesign ult i64 %8, 6
-  br i1 %9, label %10, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-10:                                               ; preds = %7
-  %11 = add nuw nsw i64 %8, %i.dm                 ; 3 uses
-  %12 = icmp samesign ult i64 %11, 6
-  br i1 %12, label %13, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-13:                                               ; preds = %10
-  %14 = add nuw nsw i64 %11, %i.dm                ; 3 uses
-  %15 = icmp samesign ult i64 %14, 6
-  br i1 %15, label %16, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-16:                                               ; preds = %13
-  %17 = add nuw nsw i64 %14, %i.dm                ; 3 uses
-  %18 = icmp samesign ult i64 %17, 6
-  br i1 %18, label %19, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-19:                                               ; preds = %16
-  %20 = add nuw nsw i64 %17, %i.dm                ; 3 uses
-  %21 = icmp samesign ult i64 %20, 6
-  %22 = add nuw nsw i64 %20, %i.dm
-  %spec.select = select i1 %21, i64 %22, i64 %20
-  br label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i: ; preds = %19, %16, %13, %10, %7, %4
-  %.sroa.014.0.i.lcssa = phi i64 [ %5, %4 ], [ %8, %7 ], [ %11, %10 ], [ %14, %13 ], [ %17, %16 ], [ %spec.select, %19 ]
-  %i.dt = add nsw i64 %.sroa.014.0.i.lcssa, -4    ; 4 uses
+_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i: ; preds = %bb.ab
+  %5 = sub nuw nsw i64 %i.dm, %i.do
+  %6 = add i64 %.val164.i, %i.bp
+  %7 = add i64 %6, %.pre273.i                     ; 2 uses
+  %umax.i = call i64 @llvm.umax.i64(i64 %5, i64 6)
+  %.neg.i = xor i64 %4, -1
+  %.neg287.i = mul i64 %.neg.i, %i.dm
+  %8 = add nuw nsw i64 %i.dm, 29
+  %9 = add i64 %8, %7
+  %10 = add i64 %9, %umax.i
+  %11 = add i64 %10, %.neg287.i
+  %12 = udiv i64 %11, %i.dm
+  %13 = add nuw i64 %4, 1
+  %14 = add nuw i64 %13, %12
+  %15 = mul i64 %14, %i.dm
+  %reass.sub = sub i64 %15, %7
+  %i.dt = add i64 %reass.sub, -34                 ; 4 uses
   call void @_RNvCsiGVaDesi5rv_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #52, !noalias !2500
   %i.du = call noundef ptr @_RNvCsiGVaDesi5rv_7___rustc19___rust_alloc_zeroed(i64 noundef range(i64 -65536, 65537) %i.dt, i64 noundef range(i64 1, -9223372036854775807) 1) #52, !noalias !2500 ; 3 uses
   %i.dv = icmp eq ptr %i.du, null
@@ -3084,7 +3016,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
 
 bb.h:                                             ; preds = %bb.f
   %i.be = getelementptr inbounds nuw i8, ptr %1, i64 112 ; 2 uses
-  %.val164.i = load i64, ptr %i.be, align 8, !alias.scope !2627, !noundef !40 ; 4 uses
+  %.val164.i = load i64, ptr %i.be, align 8, !alias.scope !2627, !noundef !40 ; 5 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.ab, i8 0, i64 20, i1 false), !noalias !2629
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aa), !noalias !2629
   store i64 0, ptr %i.aa, align 8, !noalias !2629
@@ -3273,17 +3205,18 @@ bb.v:                                             ; preds = %bb.u
   %i.cu = getelementptr inbounds nuw i8, ptr %i.af, i64 64
   %i.cv = load i16, ptr %i.cu, align 8, !alias.scope !2628, !noundef !40 ; 3 uses
   %i.cw = icmp ugt i16 %i.cv, 1
-  %.pre252.i = load i64, ptr %i.bg, align 8, !noalias !2629 ; 4 uses
+  %.pre252.i = load i64, ptr %i.bg, align 8, !noalias !2629 ; 5 uses
   br i1 %i.cw, label %bb.w, label %bb.x
 
 bb.w:                                             ; preds = %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h155aa8008e550a6bE.exit.i"
   %i.cx = icmp sgt i64 %.pre252.i, -1
   call void @llvm.assume(i1 %i.cx)
-  %i.cy = zext i16 %i.cv to i64                   ; 8 uses
-  %i.cz = add i64 %.pre252.i, %i.cq
+  %i.cy = zext i16 %i.cv to i64                   ; 7 uses
+  %i.cz = add i64 %.pre252.i, %i.cq               ; 2 uses
   %i.da = urem i64 %i.cz, %i.cy                   ; 2 uses
+  %5 = udiv i64 %i.cz, %i.cy                      ; 2 uses
   %i.db = icmp eq i64 %i.da, 0
-  br i1 %i.db, label %bb.x, label %5
+  br i1 %i.db, label %bb.x, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
 
 bb.x:                                             ; preds = %bb.ab, %bb.w, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h155aa8008e550a6bE.exit.i"
   %i.dc = phi i64 [ %.pre252.i, %bb.w ], [ %.pre.i, %bb.ab ], [ %.pre252.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h155aa8008e550a6bE.exit.i" ] ; 3 uses
@@ -3295,41 +3228,23 @@ bb.x:                                             ; preds = %bb.ab, %bb.w, %"_ZN
   invoke fastcc void @_ZN3zip5types11ZipFileData22initialize_local_block17hb9ba992954de7836E(ptr noalias noundef align 8 captures(address) dereferenceable(208) %i.s, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %2, i64 noundef %3, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(72) %i.af, ptr noalias noundef readonly align 8 captures(address) dereferenceable(24) %i.ab, i64 noundef %.val164.i, i16 noundef %i.bp, i16 %i.br, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.de, i64 noundef %i.dc)
           to label %bb.ac unwind label %.thread203.i
 
-5:                                                ; preds = %bb.w
-  %6 = sub nuw nsw i64 %i.cy, %i.da               ; 3 uses
-  %7 = icmp samesign ult i64 %6, 6
-  br i1 %7, label %8, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-8:                                                ; preds = %5
-  %9 = add nuw nsw i64 %6, %i.cy                  ; 3 uses
-  %10 = icmp samesign ult i64 %9, 6
-  br i1 %10, label %11, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-11:                                               ; preds = %8
-  %12 = add nuw nsw i64 %9, %i.cy                 ; 3 uses
-  %13 = icmp samesign ult i64 %12, 6
-  br i1 %13, label %14, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-14:                                               ; preds = %11
-  %15 = add nuw nsw i64 %12, %i.cy                ; 3 uses
-  %16 = icmp samesign ult i64 %15, 6
-  br i1 %16, label %17, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-17:                                               ; preds = %14
-  %18 = add nuw nsw i64 %15, %i.cy                ; 3 uses
-  %19 = icmp samesign ult i64 %18, 6
-  br i1 %19, label %20, label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-20:                                               ; preds = %17
-  %21 = add nuw nsw i64 %18, %i.cy                ; 3 uses
-  %22 = icmp samesign ult i64 %21, 6
-  %23 = add nuw nsw i64 %21, %i.cy
-  %spec.select = select i1 %22, i64 %23, i64 %21
-  br label %_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i
-
-_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i: ; preds = %20, %17, %14, %11, %8, %5
-  %.sroa.014.0.i.lcssa = phi i64 [ %6, %5 ], [ %9, %8 ], [ %12, %11 ], [ %15, %14 ], [ %18, %17 ], [ %spec.select, %20 ]
-  %i.df = add nsw i64 %.sroa.014.0.i.lcssa, -4    ; 4 uses
+_ZN4core5alloc6layout6Layout6repeat17h70634feba4742ac7E.exit.i.i.i: ; preds = %bb.w
+  %6 = sub nuw nsw i64 %i.cy, %i.da
+  %7 = add i64 %.val164.i, %3
+  %8 = add i64 %7, %.pre252.i                     ; 2 uses
+  %umax.i = call i64 @llvm.umax.i64(i64 %6, i64 6)
+  %.neg.i = xor i64 %5, -1
+  %.neg267.i = mul i64 %.neg.i, %i.cy
+  %9 = add nuw nsw i64 %i.cy, 29
+  %10 = add i64 %9, %8
+  %11 = add i64 %10, %umax.i
+  %12 = add i64 %11, %.neg267.i
+  %13 = udiv i64 %12, %i.cy
+  %14 = add nuw i64 %5, 1
+  %15 = add nuw i64 %14, %13
+  %16 = mul i64 %15, %i.cy
+  %reass.sub = sub i64 %16, %8
+  %i.df = add i64 %reass.sub, -34                 ; 4 uses
   call void @_RNvCsiGVaDesi5rv_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #52, !noalias !2651
   %i.dg = call noundef ptr @_RNvCsiGVaDesi5rv_7___rustc19___rust_alloc_zeroed(i64 noundef range(i64 -65536, 65537) %i.df, i64 noundef range(i64 1, -9223372036854775807) 1) #52, !noalias !2651 ; 3 uses
   %i.dh = icmp eq ptr %i.dg, null

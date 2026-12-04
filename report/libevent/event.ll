@@ -204,9 +204,10 @@ bb.f:                                             ; preds = %.lr.ph
   %i.p = load i32, ptr getelementptr inbounds nuw (i8, ptr @global_debug_map, i64 8), align 8 ; 3 uses
   %i.q = load ptr, ptr @global_debug_map, align 8 ; 2 uses
   %i.r = zext i32 %i.p to i64
+  %.rhs.trunc.i = tail call i32 @llvm.umax.i32(i32 %i.p, i32 1)
   %i.s = trunc i64 %i.o to i32
   %i.t = lshr i32 %i.s, 6
-  %i.u = urem i32 %i.t, %i.p
+  %i.u = urem i32 %i.t, %.rhs.trunc.i
   %narrow = add nuw nsw i32 %i.u, 1               ; 2 uses
   %i.v = icmp ult i32 %narrow, %i.p
   br i1 %i.v, label %.lr.ph38, label %event_debug_map_HT_NEXT_RMV.exit

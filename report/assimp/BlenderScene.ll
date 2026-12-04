@@ -205,8 +205,8 @@ bb.q:                                             ; preds = %bb.o
   tail call void @_ZNK6Assimp7Blender9Structure7ConvertINS0_5MFaceEEEvRT_RKNS0_12FileDatabaseE(ptr noundef nonnull align 8 dereferenceable(120) %i.h, ptr noundef nonnull align 8 dereferenceable(40) %.04558, ptr noundef nonnull align 8 dereferenceable(232) %3)
   %i.ch = add nuw i64 %.059, 1                    ; 2 uses
   %i.ci = getelementptr inbounds nuw i8, ptr %.04558, i64 40
-  %6 = icmp ult i64 %i.ch, %i.bk
-  br i1 %6, label %.lr.ph, label %._crit_edge, !llvm.loop !1232
+  %exitcond.not = icmp eq i64 %i.ch, %i.bk
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1232
 
 _ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50: ; preds = %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge, %_ZNK6Assimp7Blender9Structure9_allocateINS0_5MFaceEEEPT_RNS0_6vectorIS4_EERm.exit
   %i.cj = phi ptr [ %.pre61, %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge ], [ %i.bv, %_ZNK6Assimp7Blender9Structure9_allocateINS0_5MFaceEEEPT_RNS0_6vectorIS4_EERm.exit ]
@@ -609,8 +609,8 @@ bb.q:                                             ; preds = %bb.o
   tail call void @_ZNK6Assimp7Blender9Structure7ConvertINS0_6MTFaceEEEvRT_RKNS0_12FileDatabaseE(ptr noundef nonnull align 8 dereferenceable(120) %i.h, ptr noundef nonnull align 8 dereferenceable(56) %.04558, ptr noundef nonnull align 8 dereferenceable(232) %3)
   %i.ch = add nuw i64 %.059, 1                    ; 2 uses
   %i.ci = getelementptr inbounds nuw i8, ptr %.04558, i64 56
-  %6 = icmp ult i64 %i.ch, %i.bk
-  br i1 %6, label %.lr.ph, label %._crit_edge, !llvm.loop !1246
+  %exitcond.not = icmp eq i64 %i.ch, %i.bk
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1246
 
 _ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50: ; preds = %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge, %_ZNK6Assimp7Blender9Structure9_allocateINS0_6MTFaceEEEPT_RNS0_6vectorIS4_EERm.exit
   %i.cj = phi ptr [ %.pre61, %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge ], [ %i.bv, %_ZNK6Assimp7Blender9Structure9_allocateINS0_6MTFaceEEEPT_RNS0_6vectorIS4_EERm.exit ]
@@ -1013,8 +1013,8 @@ bb.q:                                             ; preds = %bb.o
   tail call void @_ZNK6Assimp7Blender9Structure7ConvertINS0_5TFaceEEEvRT_RKNS0_12FileDatabaseE(ptr noundef nonnull align 8 dereferenceable(120) %i.h, ptr noundef nonnull align 8 dereferenceable(72) %.04558, ptr noundef nonnull align 8 dereferenceable(232) %3)
   %i.ch = add nuw i64 %.059, 1                    ; 2 uses
   %i.ci = getelementptr inbounds nuw i8, ptr %.04558, i64 72
-  %6 = icmp ult i64 %i.ch, %i.bk
-  br i1 %6, label %.lr.ph, label %._crit_edge, !llvm.loop !1258
+  %exitcond.not = icmp eq i64 %i.ch, %i.bk
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1258
 
 _ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50: ; preds = %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge, %_ZNK6Assimp7Blender9Structure9_allocateINS0_5TFaceEEEPT_RNS0_6vectorIS4_EERm.exit
   %i.cj = phi ptr [ %.pre61, %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge ], [ %i.bv, %_ZNK6Assimp7Blender9Structure9_allocateINS0_5TFaceEEEPT_RNS0_6vectorIS4_EERm.exit ]
@@ -1417,8 +1417,8 @@ bb.q:                                             ; preds = %bb.o
   tail call void @_ZNK6Assimp7Blender9Structure7ConvertINS0_5MVertEEEvRT_RKNS0_12FileDatabaseE(ptr noundef nonnull align 8 dereferenceable(120) %i.h, ptr noundef nonnull align 8 dereferenceable(56) %.04558, ptr noundef nonnull align 8 dereferenceable(232) %3)
   %i.ch = add nuw i64 %.059, 1                    ; 2 uses
   %i.ci = getelementptr inbounds nuw i8, ptr %.04558, i64 56
-  %6 = icmp ult i64 %i.ch, %i.bk
-  br i1 %6, label %.lr.ph, label %._crit_edge, !llvm.loop !1273
+  %exitcond.not = icmp eq i64 %i.ch, %i.bk
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1273
 
 _ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50: ; preds = %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge, %_ZNK6Assimp7Blender9Structure9_allocateINS0_5MVertEEEPT_RNS0_6vectorIS4_EERm.exit
   %i.cj = phi ptr [ %.pre61, %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge ], [ %i.bv, %_ZNK6Assimp7Blender9Structure9_allocateINS0_5MVertEEEPT_RNS0_6vectorIS4_EERm.exit ]
@@ -1821,8 +1821,8 @@ bb.q:                                             ; preds = %bb.o
   tail call void @_ZNK6Assimp7Blender9Structure7ConvertINS0_5MEdgeEEEvRT_RKNS0_12FileDatabaseE(ptr noundef nonnull align 8 dereferenceable(120) %i.h, ptr noundef nonnull align 8 dereferenceable(32) %.04558, ptr noundef nonnull align 8 dereferenceable(232) %3)
   %i.ch = add nuw i64 %.059, 1                    ; 2 uses
   %i.ci = getelementptr inbounds nuw i8, ptr %.04558, i64 32
-  %6 = icmp ult i64 %i.ch, %i.bk
-  br i1 %6, label %.lr.ph, label %._crit_edge, !llvm.loop !1288
+  %exitcond.not = icmp eq i64 %i.ch, %i.bk
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1288
 
 _ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50: ; preds = %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge, %_ZNK6Assimp7Blender9Structure9_allocateINS0_5MEdgeEEEPT_RNS0_6vectorIS4_EERm.exit
   %i.cj = phi ptr [ %.pre61, %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge ], [ %i.bv, %_ZNK6Assimp7Blender9Structure9_allocateINS0_5MEdgeEEEPT_RNS0_6vectorIS4_EERm.exit ]
@@ -2225,8 +2225,8 @@ bb.q:                                             ; preds = %bb.o
   tail call void @_ZNK6Assimp7Blender9Structure7ConvertINS0_5MLoopEEEvRT_RKNS0_12FileDatabaseE(ptr noundef nonnull align 8 dereferenceable(120) %i.h, ptr noundef nonnull align 8 dereferenceable(24) %.04558, ptr noundef nonnull align 8 dereferenceable(232) %3)
   %i.ch = add nuw i64 %.059, 1                    ; 2 uses
   %i.ci = getelementptr inbounds nuw i8, ptr %.04558, i64 24
-  %6 = icmp ult i64 %i.ch, %i.bk
-  br i1 %6, label %.lr.ph, label %._crit_edge, !llvm.loop !1302
+  %exitcond.not = icmp eq i64 %i.ch, %i.bk
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1302
 
 _ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50: ; preds = %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge, %_ZNK6Assimp7Blender9Structure9_allocateINS0_5MLoopEEEPT_RNS0_6vectorIS4_EERm.exit
   %i.cj = phi ptr [ %.pre61, %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge ], [ %i.bv, %_ZNK6Assimp7Blender9Structure9_allocateINS0_5MLoopEEEPT_RNS0_6vectorIS4_EERm.exit ]
@@ -2629,8 +2629,8 @@ bb.q:                                             ; preds = %bb.o
   tail call void @_ZNK6Assimp7Blender9Structure7ConvertINS0_7MLoopUVEEEvRT_RKNS0_12FileDatabaseE(ptr noundef nonnull align 8 dereferenceable(120) %i.h, ptr noundef nonnull align 8 dereferenceable(32) %.04558, ptr noundef nonnull align 8 dereferenceable(232) %3)
   %i.ch = add nuw i64 %.059, 1                    ; 2 uses
   %i.ci = getelementptr inbounds nuw i8, ptr %.04558, i64 32
-  %6 = icmp ult i64 %i.ch, %i.bk
-  br i1 %6, label %.lr.ph, label %._crit_edge, !llvm.loop !1315
+  %exitcond.not = icmp eq i64 %i.ch, %i.bk
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1315
 
 _ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50: ; preds = %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge, %_ZNK6Assimp7Blender9Structure9_allocateINS0_7MLoopUVEEEPT_RNS0_6vectorIS4_EERm.exit
   %i.cj = phi ptr [ %.pre61, %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge ], [ %i.bv, %_ZNK6Assimp7Blender9Structure9_allocateINS0_7MLoopUVEEEPT_RNS0_6vectorIS4_EERm.exit ]
@@ -3033,8 +3033,8 @@ bb.q:                                             ; preds = %bb.o
   tail call void @_ZNK6Assimp7Blender9Structure7ConvertINS0_8MLoopColEEEvRT_RKNS0_12FileDatabaseE(ptr noundef nonnull align 8 dereferenceable(120) %i.h, ptr noundef nonnull align 8 dereferenceable(24) %.04558, ptr noundef nonnull align 8 dereferenceable(232) %3)
   %i.ch = add nuw i64 %.059, 1                    ; 2 uses
   %i.ci = getelementptr inbounds nuw i8, ptr %.04558, i64 24
-  %6 = icmp ult i64 %i.ch, %i.bk
-  br i1 %6, label %.lr.ph, label %._crit_edge, !llvm.loop !1329
+  %exitcond.not = icmp eq i64 %i.ch, %i.bk
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1329
 
 _ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50: ; preds = %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge, %_ZNK6Assimp7Blender9Structure9_allocateINS0_8MLoopColEEEPT_RNS0_6vectorIS4_EERm.exit
   %i.cj = phi ptr [ %.pre61, %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge ], [ %i.bv, %_ZNK6Assimp7Blender9Structure9_allocateINS0_8MLoopColEEEPT_RNS0_6vectorIS4_EERm.exit ]
@@ -3437,8 +3437,8 @@ bb.q:                                             ; preds = %bb.o
   tail call void @_ZNK6Assimp7Blender9Structure7ConvertINS0_5MPolyEEEvRT_RKNS0_12FileDatabaseE(ptr noundef nonnull align 8 dereferenceable(120) %i.h, ptr noundef nonnull align 8 dereferenceable(32) %.04558, ptr noundef nonnull align 8 dereferenceable(232) %3)
   %i.ch = add nuw i64 %.059, 1                    ; 2 uses
   %i.ci = getelementptr inbounds nuw i8, ptr %.04558, i64 32
-  %6 = icmp ult i64 %i.ch, %i.bk
-  br i1 %6, label %.lr.ph, label %._crit_edge, !llvm.loop !1342
+  %exitcond.not = icmp eq i64 %i.ch, %i.bk
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1342
 
 _ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50: ; preds = %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge, %_ZNK6Assimp7Blender9Structure9_allocateINS0_5MPolyEEEPT_RNS0_6vectorIS4_EERm.exit
   %i.cj = phi ptr [ %.pre61, %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge ], [ %i.bv, %_ZNK6Assimp7Blender9Structure9_allocateINS0_5MPolyEEEPT_RNS0_6vectorIS4_EERm.exit ]
@@ -3841,8 +3841,8 @@ bb.q:                                             ; preds = %bb.o
   tail call void @_ZNK6Assimp7Blender9Structure7ConvertINS0_8MTexPolyEEEvRT_RKNS0_12FileDatabaseE(ptr noundef nonnull align 8 dereferenceable(120) %i.h, ptr noundef nonnull align 8 dereferenceable(32) %.04558, ptr noundef nonnull align 8 dereferenceable(232) %3)
   %i.ch = add nuw i64 %.059, 1                    ; 2 uses
   %i.ci = getelementptr inbounds nuw i8, ptr %.04558, i64 32
-  %6 = icmp ult i64 %i.ch, %i.bk
-  br i1 %6, label %.lr.ph, label %._crit_edge, !llvm.loop !1356
+  %exitcond.not = icmp eq i64 %i.ch, %i.bk
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1356
 
 _ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50: ; preds = %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge, %_ZNK6Assimp7Blender9Structure9_allocateINS0_8MTexPolyEEEPT_RNS0_6vectorIS4_EERm.exit
   %i.cj = phi ptr [ %.pre61, %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge ], [ %i.bv, %_ZNK6Assimp7Blender9Structure9_allocateINS0_8MTexPolyEEEPT_RNS0_6vectorIS4_EERm.exit ]
@@ -4245,8 +4245,8 @@ bb.t:                                             ; preds = %bb.r
   tail call void @_ZNK6Assimp7Blender9Structure7ConvertINS0_11MDeformVertEEEvRT_RKNS0_12FileDatabaseE(ptr noundef nonnull align 8 dereferenceable(120) %i.p, ptr noundef nonnull align 8 dereferenceable(48) %.04563, ptr noundef nonnull align 8 dereferenceable(232) %3)
   %i.cx = add nuw i64 %.064, 1                    ; 2 uses
   %i.cy = getelementptr inbounds nuw i8, ptr %.04563, i64 48
-  %6 = icmp ult i64 %i.cx, %i.bs
-  br i1 %6, label %.lr.ph, label %._crit_edge, !llvm.loop !1372
+  %exitcond.not = icmp eq i64 %i.cx, %i.bs
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1372
 
 _ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit55: ; preds = %._crit_edge, %_ZNK6Assimp7Blender9Structure9_allocateINS0_11MDeformVertEEEPT_RNS0_6vectorIS4_EERm.exit
   %i.cz = load ptr, ptr %1, align 8
@@ -4649,8 +4649,8 @@ bb.q:                                             ; preds = %bb.o
   tail call void @_ZNK6Assimp7Blender9Structure7ConvertINS0_4MColEEEvRT_RKNS0_12FileDatabaseE(ptr noundef nonnull align 8 dereferenceable(120) %i.h, ptr noundef nonnull align 8 dereferenceable(24) %.04558, ptr noundef nonnull align 8 dereferenceable(232) %3)
   %i.ch = add nuw i64 %.059, 1                    ; 2 uses
   %i.ci = getelementptr inbounds nuw i8, ptr %.04558, i64 24
-  %6 = icmp ult i64 %i.ch, %i.bk
-  br i1 %6, label %.lr.ph, label %._crit_edge, !llvm.loop !1386
+  %exitcond.not = icmp eq i64 %i.ch, %i.bk
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1386
 
 _ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50: ; preds = %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge, %_ZNK6Assimp7Blender9Structure9_allocateINS0_4MColEEEPT_RNS0_6vectorIS4_EERm.exit
   %i.cj = phi ptr [ %.pre61, %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge ], [ %i.bv, %_ZNK6Assimp7Blender9Structure9_allocateINS0_4MColEEEPT_RNS0_6vectorIS4_EERm.exit ]
@@ -5053,8 +5053,8 @@ bb.q:                                             ; preds = %bb.o
   tail call void @_ZNK6Assimp7Blender9Structure7ConvertINS0_13MDeformWeightEEEvRT_RKNS0_12FileDatabaseE(ptr noundef nonnull align 8 dereferenceable(120) %i.h, ptr noundef nonnull align 8 dereferenceable(24) %.04558, ptr noundef nonnull align 8 dereferenceable(232) %3)
   %i.ch = add nuw i64 %.059, 1                    ; 2 uses
   %i.ci = getelementptr inbounds nuw i8, ptr %.04558, i64 24
-  %6 = icmp ult i64 %i.ch, %i.bk
-  br i1 %6, label %.lr.ph, label %._crit_edge, !llvm.loop !1439
+  %exitcond.not = icmp eq i64 %i.ch, %i.bk
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1439
 
 _ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50: ; preds = %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge, %_ZNK6Assimp7Blender9Structure9_allocateINS0_13MDeformWeightEEEPT_RNS0_6vectorIS4_EERm.exit
   %i.cj = phi ptr [ %.pre61, %._crit_edge._ZN6Assimp12StreamReaderILb1ELb1EE13SetCurrentPosEm.exit50_crit_edge ], [ %i.bv, %_ZNK6Assimp7Blender9Structure9_allocateINS0_13MDeformWeightEEEPT_RNS0_6vectorIS4_EERm.exit ]

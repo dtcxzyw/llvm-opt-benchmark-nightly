@@ -202,8 +202,8 @@ bb.f:                                             ; preds = %.lr.ph82, %bb.f
   %i.at = add i64 %i.as, %1
   call fastcc void @H5Z__nbit_decompress_one_atomic(ptr noundef %0, i64 noundef %i.at, ptr noundef %2, ptr noundef %3, ptr noundef %4, ptr noundef %7)
   %indvars.iv.next93 = add nuw nsw i64 %indvars.iv92, 1 ; 2 uses
-  %8 = icmp samesign ult i64 %indvars.iv.next93, %i.ar
-  br i1 %8, label %bb.f, label %H5Z__nbit_decompress_one_nooptype.exit, !llvm.loop !38
+  %exitcond98.not = icmp eq i64 %indvars.iv.next93, %i.ar
+  br i1 %exitcond98.not, label %H5Z__nbit_decompress_one_nooptype.exit, label %bb.f, !llvm.loop !38
 
 bb.g:                                             ; preds = %bb.b
   %i.au = zext i32 %i.l to i64
@@ -235,8 +235,8 @@ bb.i:                                             ; preds = %bb.h
 bb.j:                                             ; preds = %bb.h
   store i32 %i.l, ptr %6, align 4, !tbaa !17
   %indvars.iv.next90 = add nuw nsw i64 %indvars.iv89, 1 ; 2 uses
-  %9 = icmp samesign ult i64 %indvars.iv.next90, %i.az
-  br i1 %9, label %bb.h, label %H5Z__nbit_decompress_one_nooptype.exit, !llvm.loop !39
+  %exitcond93.not = icmp eq i64 %indvars.iv.next90, %i.az
+  br i1 %exitcond93.not, label %H5Z__nbit_decompress_one_nooptype.exit, label %bb.h, !llvm.loop !39
 
 bb.k:                                             ; preds = %bb.b
   %i.bh = zext i32 %i.l to i64
@@ -268,8 +268,8 @@ bb.m:                                             ; preds = %bb.l
 bb.n:                                             ; preds = %bb.l
   store i32 %i.l, ptr %6, align 4, !tbaa !17
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %10 = icmp samesign ult i64 %indvars.iv.next, %i.bm
-  br i1 %10, label %bb.l, label %H5Z__nbit_decompress_one_nooptype.exit, !llvm.loop !40
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.bm
+  br i1 %exitcond.not, label %H5Z__nbit_decompress_one_nooptype.exit, label %bb.l, !llvm.loop !40
 
 bb.o:                                             ; preds = %bb.b
   %i.bu = add i32 %i.g, 3
@@ -672,8 +672,8 @@ bb.c:                                             ; preds = %.lr.ph74, %bb.c
   %i.ag = add i64 %i.af, %1
   call fastcc void @H5Z__nbit_compress_one_atomic(ptr noundef %0, i64 noundef %i.ag, ptr noundef %2, ptr noundef %3, ptr noundef %4, ptr noundef %7)
   %indvars.iv.next85 = add nuw nsw i64 %indvars.iv84, 1 ; 2 uses
-  %8 = icmp samesign ult i64 %indvars.iv.next85, %i.ae
-  br i1 %8, label %bb.c, label %H5Z__nbit_compress_one_nooptype.exit, !llvm.loop !44
+  %exitcond90.not = icmp eq i64 %indvars.iv.next85, %i.ae
+  br i1 %exitcond90.not, label %H5Z__nbit_compress_one_nooptype.exit, label %bb.c, !llvm.loop !44
 
 bb.d:                                             ; preds = %bb.a
   %i.ah = zext i32 %i.f to i64
@@ -695,8 +695,8 @@ bb.e:                                             ; preds = %.lr.ph72, %bb.e
   tail call fastcc void @H5Z__nbit_compress_one_array(ptr noundef %0, i64 noundef %i.ao, ptr noundef %2, ptr noundef %3, ptr noundef %4, ptr noundef nonnull %5, ptr noundef %6)
   store i32 %i.f, ptr %6, align 4, !tbaa !17
   %indvars.iv.next82 = add nuw nsw i64 %indvars.iv81, 1 ; 2 uses
-  %9 = icmp samesign ult i64 %indvars.iv.next82, %i.am
-  br i1 %9, label %bb.e, label %H5Z__nbit_compress_one_nooptype.exit, !llvm.loop !45
+  %exitcond85.not = icmp eq i64 %indvars.iv.next82, %i.am
+  br i1 %exitcond85.not, label %H5Z__nbit_compress_one_nooptype.exit, label %bb.e, !llvm.loop !45
 
 bb.f:                                             ; preds = %bb.a
   %i.ap = zext i32 %i.f to i64
@@ -718,8 +718,8 @@ bb.g:                                             ; preds = %.lr.ph, %bb.g
   tail call fastcc void @H5Z__nbit_compress_one_compound(ptr noundef %0, i64 noundef %i.aw, ptr noundef %2, ptr noundef %3, ptr noundef %4, ptr noundef nonnull %5, ptr noundef %6)
   store i32 %i.f, ptr %6, align 4, !tbaa !17
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %10 = icmp samesign ult i64 %indvars.iv.next, %i.au
-  br i1 %10, label %bb.g, label %H5Z__nbit_compress_one_nooptype.exit, !llvm.loop !46
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.au
+  br i1 %exitcond.not, label %H5Z__nbit_compress_one_nooptype.exit, label %bb.g, !llvm.loop !46
 
 bb.h:                                             ; preds = %bb.a
   %i.ax = add i32 %i.a, 3

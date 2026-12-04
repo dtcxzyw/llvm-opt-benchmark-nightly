@@ -205,8 +205,8 @@ bb.pr:                                            ; preds = %bb.pr, %.lr.ph570.i
   %.0.i349.i = select i1 %.not.i347.i, i16 %i.ciu, i16 %i.cit
   store i16 %.0.i349.i, ptr %.095.i569.i, align 2, !tbaa !60
   %i.civ = add nuw nsw i32 %.2.i567.i, 1          ; 2 uses
-  %9 = icmp slt i32 %i.civ, %i.cfz
-  br i1 %9, label %bb.pr, label %dng_blit.exit.i, !llvm.loop !2
+  %exitcond670.not.i = icmp eq i32 %i.civ, %i.cfz
+  br i1 %exitcond670.not.i, label %dng_blit.exit.i, label %bb.pr, !llvm.loop !2
 
 bb.ps:                                            ; preds = %bb.ps, %.lr.ph566.i
   %.0.i565.i = phi ptr [ %.4574.i, %.lr.ph566.i ], [ %i.ciw, %bb.ps ] ; 3 uses
@@ -237,8 +237,8 @@ bb.ps:                                            ; preds = %bb.ps, %.lr.ph566.i
   %i.cjq = trunc nuw i16 %i.cjp to i8
   store i8 %i.cjq, ptr %.0.i565.i, align 1, !tbaa !67
   %i.cjr = add nuw nsw i32 %.3.i563.i, 1          ; 2 uses
-  %10 = icmp slt i32 %i.cjr, %i.cfz
-  br i1 %10, label %bb.ps, label %dng_blit.exit.i, !llvm.loop !3
+  %exitcond669.not.i = icmp eq i32 %i.cjr, %i.cfz
+  br i1 %exitcond669.not.i, label %dng_blit.exit.i, label %bb.ps, !llvm.loop !3
 
 dng_blit.exit.i:                                  ; preds = %bb.ps, %bb.pr, %.preheader485.i, %.preheader486.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #16
@@ -641,7 +641,8 @@ bb.qz:                                            ; preds = %thread-pre-split, %
   br i1 %i.ddl, label %bb.ra, label %bb.rk
 
 bb.ra:                                            ; preds = %bb.qz
-  %i.ddm = load i32, ptr %i.at, align 4, !tbaa !56 ; 5 uses
+  %i.ddm = load i32, ptr %i.at, align 4, !tbaa !56
+  %.fr3827 = freeze i32 %i.ddm                    ; 5 uses
   %i.ddn = load ptr, ptr %i.l, align 8, !tbaa !72 ; 2 uses
   %.not815 = icmp eq ptr %i.ddn, null
   br i1 %.not815, label %bb.rb, label %bb.rc
@@ -660,17 +661,17 @@ bb.rc:                                            ; preds = %bb.ra, %bb.rb
   br i1 %.not816, label %bb.re, label %bb.rd
 
 bb.rd:                                            ; preds = %bb.rc
-  %i.ddu = udiv i32 %i.dds, %i.ddm
+  %i.ddu = udiv i32 %i.dds, %.fr3827
   %spec.select831 = call i32 @llvm.umax.i32(i32 %i.ddu, i32 1)
   br label %bb.re
 
 bb.re:                                            ; preds = %bb.rd, %bb.rc
   %.2724 = phi i32 [ %spec.select831, %bb.rd ], [ %i.dds, %bb.rc ] ; 4 uses
-  %.0699 = phi i32 [ 1, %bb.rd ], [ %i.ddm, %bb.rc ] ; 15 uses
+  %.0699 = phi i32 [ 1, %bb.rd ], [ %.fr3827, %bb.rc ] ; 15 uses
   %i.ddv = load i32, ptr %i.dp, align 8, !tbaa !65 ; 2 uses
   %i.ddw = mul i32 %i.ddv, %.2724                 ; 7 uses
-  %i.ddx = udiv i32 %.2724, %i.ddm
-  %spec.select832 = call i32 @llvm.umax.i32(i32 %i.ddx, i32 1) ; 3 uses
+  %i.ddx = udiv i32 %.2724, %.fr3827
+  %spec.select832 = call i32 @llvm.umax.i32(i32 %i.ddx, i32 1) ; 4 uses
   %i.ddy = mul i32 %i.ddv, %.0699                 ; 5 uses
   %i.ddz = zext i32 %i.ddw to i64
   %i.dea = call noalias ptr @av_malloc(i64 noundef %i.ddz) #16 ; 31 uses
@@ -704,10 +705,11 @@ bb.rg:                                            ; preds = %bb.rf, %bb.rf
   %i.dej = icmp slt i32 %i.ddy, 1
   %i.dek = sext i32 %.1726 to i64                 ; 2 uses
   %i.del = sext i32 %.0699 to i64                 ; 8 uses
-  %i.dem = zext i32 %spec.select832 to i64        ; 6 uses
+  %i.dem = zext nneg i32 %spec.select832 to i64   ; 4 uses
   %i.den = sext i32 %i.ddy to i64                 ; 3 uses
   %wide.trip.count1998 = zext i32 %.0699 to i64   ; 8 uses
   %wide.trip.count2009 = zext nneg i32 %i.ddy to i64
+  %wide.trip.count2008 = zext i32 %spec.select832 to i64 ; 2 uses
   %i.deo = sub nsw i64 0, %i.dek                  ; 2 uses
   %i.dep = sub i64 %i.deb, %i.ddq                 ; 2 uses
   %i.deq = xor i32 %.0699, -1
@@ -738,8 +740,8 @@ bb.rg:                                            ; preds = %bb.rf, %bb.rf
   %n.vec3115 = and i64 %i.det, 8589934584         ; 3 uses
   %i.dey = add nsw i64 %n.vec3115, %i.del
   %cmp.n3122 = icmp eq i64 %i.det, %n.vec3115
-  %xtraiter3817 = and i64 %i.dem, 1
-  %unroll_iter3821 = and i64 %i.dem, 4294967294
+  %xtraiter3817 = and i64 %wide.trip.count2008, 1
+  %unroll_iter3821 = and i64 %wide.trip.count2008, 4294967294
   %lcmp.mod3819.not = icmp eq i64 %xtraiter3817, 0
   %lcmp.mod3820 = trunc i32 %spec.select832 to i1
   br label %.preheader934
@@ -918,7 +920,7 @@ vec.epilog.middle.block3121:                      ; preds = %vec.epilog.vector.b
   br i1 %i.dej, label %._crit_edge1644.split, label %.preheader913.preheader
 
 .preheader913.preheader:                          ; preds = %.preheader932
-  %i.dgq = udiv i32 %.2724, %i.ddm
+  %i.dgq = udiv i32 %.2724, %.fr3827
   %i.dgr = icmp ult i32 %i.dgq, 2
   br label %.preheader913
 
@@ -1217,7 +1219,7 @@ vec.epilog.middle.block3194:                      ; preds = %vec.epilog.vector.b
   br i1 %i.dhu, label %._crit_edge1633.split, label %.preheader914.preheader
 
 .preheader914.preheader:                          ; preds = %.preheader935
-  %i.dkb = udiv i32 %.2724, %i.ddm
+  %i.dkb = udiv i32 %.2724, %.fr3827
   %i.dkc = icmp ult i32 %i.dkb, 4
   br label %.preheader914
 

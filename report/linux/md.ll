@@ -205,8 +205,8 @@ bb.bg:                                            ; preds = %bb.bf
   %.0210.i = phi i32 [ %i.dw, %.lr.ph.i149 ], [ 0, %.thread191.i ]
   tail call void (ptr, ptr, ...) @seq_printf(ptr noundef %0, ptr noundef @.str.357) #29
   %i.dw = add nuw nsw i32 %.0210.i, 1             ; 2 uses
-  %3 = icmp samesign ult i32 %i.dw, %i.du
-  br i1 %3, label %.lr.ph.i149, label %._crit_edge.i150, !llvm.loop !360
+  %exitcond.not.i = icmp eq i32 %i.dw, %i.du
+  br i1 %exitcond.not.i, label %._crit_edge.i150, label %.lr.ph.i149, !llvm.loop !360
 
 ._crit_edge.i150:                                 ; preds = %.lr.ph.i149
   tail call void (ptr, ptr, ...) @seq_printf(ptr noundef %0, ptr noundef @.str.358) #29
@@ -214,14 +214,15 @@ bb.bg:                                            ; preds = %bb.bf
   br i1 %i.dx, label %.lr.ph213.i.preheader, label %._crit_edge214.i
 
 .lr.ph213.i.preheader:                            ; preds = %._crit_edge.i150, %._crit_edge.thread.i153
+  %smax.i = tail call i32 @llvm.smax.i32(i32 %i.dv, i32 1)
   br label %.lr.ph213.i
 
-.lr.ph213.i:                                      ; preds = %.lr.ph213.i.preheader, %.lr.ph213.i
+.lr.ph213.i:                                      ; preds = %.lr.ph213.i, %.lr.ph213.i.preheader
   %.1211.i = phi i32 [ %i.dy, %.lr.ph213.i ], [ 0, %.lr.ph213.i.preheader ]
   tail call void (ptr, ptr, ...) @seq_printf(ptr noundef %0, ptr noundef @.str.359) #29
   %i.dy = add nuw nsw i32 %.1211.i, 1             ; 2 uses
-  %4 = icmp slt i32 %i.dy, %i.dv
-  br i1 %4, label %.lr.ph213.i, label %._crit_edge214.i, !llvm.loop !361
+  %exitcond222.not.i = icmp eq i32 %i.dy, %smax.i
+  br i1 %exitcond222.not.i, label %._crit_edge214.i, label %.lr.ph213.i, !llvm.loop !361
 
 ._crit_edge214.i:                                 ; preds = %.lr.ph213.i, %._crit_edge.i150
   tail call void (ptr, ptr, ...) @seq_printf(ptr noundef %0, ptr noundef @.str.360) #29

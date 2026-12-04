@@ -205,8 +205,8 @@ bb.ag:                                            ; preds = %._crit_edge.thread.
   store i8 %i.cs, ptr %.sroa.0.0.lcssa28.i.i, align 1, !noalias !2337
   %i.dc = add nuw i64 %storemerge.lcssa27.i.i, 1  ; 3 uses
   store i64 %i.dc, ptr %i.bi, align 8
-  %4 = icmp ult i64 %i.cd, %.sroa.0.0.i.i.i
-  br i1 %4, label %_RNvXs3_NtNtNtCscI6d9CVNmLh_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterhEINtBZ_11ChunksExacthEEINtB5_7ZipImplBW_B1o_E4nextCsjjpCCFGI3ul_14lance_encoding.exit, label %_RNvXs3_NtNtNtCscI6d9CVNmLh_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterhEINtBZ_11ChunksExacthEEINtB5_7ZipImplBW_B1o_E4nextCsjjpCCFGI3ul_14lance_encoding.exit.thread
+  %exitcond.not = icmp eq i64 %i.cd, %.sroa.0.0.i.i.i
+  br i1 %exitcond.not, label %_RNvXs3_NtNtNtCscI6d9CVNmLh_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterhEINtBZ_11ChunksExacthEEINtB5_7ZipImplBW_B1o_E4nextCsjjpCCFGI3ul_14lance_encoding.exit.thread, label %_RNvXs3_NtNtNtCscI6d9CVNmLh_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterhEINtBZ_11ChunksExacthEEINtB5_7ZipImplBW_B1o_E4nextCsjjpCCFGI3ul_14lance_encoding.exit
 
 bb.ah:                                            ; preds = %bb.af
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m)
@@ -609,8 +609,8 @@ bb.z:                                             ; preds = %._crit_edge.thread.
   store i32 %i.cf, ptr %.sroa.0.0.lcssa28.i.i, align 4, !noalias !2465
   %i.cy = add nuw nsw i64 %storemerge.lcssa27.i.i, 1
   store i64 %i.cy, ptr %i.bi, align 8
-  %4 = icmp samesign ult i64 %i.bp, %.sroa.0.0.i.i.i
-  br i1 %4, label %_RNvXs3_NtNtNtCscI6d9CVNmLh_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItermEINtBZ_11ChunksExacthEEINtB5_7ZipImplBW_B1o_E4nextCsjjpCCFGI3ul_14lance_encoding.exit, label %_RNvXs3_NtNtNtCscI6d9CVNmLh_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItermEINtBZ_11ChunksExacthEEINtB5_7ZipImplBW_B1o_E4nextCsjjpCCFGI3ul_14lance_encoding.exit.thread
+  %exitcond.not = icmp eq i64 %i.bp, %.sroa.0.0.i.i.i
+  br i1 %exitcond.not, label %_RNvXs3_NtNtNtCscI6d9CVNmLh_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItermEINtBZ_11ChunksExacthEEINtB5_7ZipImplBW_B1o_E4nextCsjjpCCFGI3ul_14lance_encoding.exit.thread, label %_RNvXs3_NtNtNtCscI6d9CVNmLh_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItermEINtBZ_11ChunksExacthEEINtB5_7ZipImplBW_B1o_E4nextCsjjpCCFGI3ul_14lance_encoding.exit
 
 bb.aa:                                            ; preds = %bb.y
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
@@ -1013,8 +1013,8 @@ bb.ad:                                            ; preds = %._crit_edge.thread.
   store i16 %i.cq, ptr %.sroa.0.0.lcssa28.i.i, align 2, !noalias !2600
   %i.dp = add nuw nsw i64 %storemerge.lcssa27.i.i, 1 ; 3 uses
   store i64 %i.dp, ptr %i.bj, align 8
-  %4 = icmp samesign ult i64 %i.cb, %.sroa.0.0.i.i.i
-  br i1 %4, label %_RNvXs3_NtNtNtCscI6d9CVNmLh_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItertEINtBZ_11ChunksExacthEEINtB5_7ZipImplBW_B1o_E4nextCsjjpCCFGI3ul_14lance_encoding.exit, label %_RNvXs3_NtNtNtCscI6d9CVNmLh_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItertEINtBZ_11ChunksExacthEEINtB5_7ZipImplBW_B1o_E4nextCsjjpCCFGI3ul_14lance_encoding.exit.thread
+  %exitcond.not = icmp eq i64 %i.cb, %.sroa.0.0.i.i.i
+  br i1 %exitcond.not, label %_RNvXs3_NtNtNtCscI6d9CVNmLh_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItertEINtBZ_11ChunksExacthEEINtB5_7ZipImplBW_B1o_E4nextCsjjpCCFGI3ul_14lance_encoding.exit.thread, label %_RNvXs3_NtNtNtCscI6d9CVNmLh_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItertEINtBZ_11ChunksExacthEEINtB5_7ZipImplBW_B1o_E4nextCsjjpCCFGI3ul_14lance_encoding.exit
 
 bb.ae:                                            ; preds = %bb.ac
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l)
@@ -1417,8 +1417,8 @@ bb.z:                                             ; preds = %._crit_edge.thread.
   store i64 %i.cf, ptr %.sroa.0.0.lcssa28.i.i, align 8, !noalias !2729
   %i.cy = add nuw nsw i64 %storemerge.lcssa27.i.i, 1
   store i64 %i.cy, ptr %i.bi, align 8
-  %4 = icmp samesign ult i64 %i.bp, %.sroa.0.0.i.i.i
-  br i1 %4, label %_RNvXs3_NtNtNtCscI6d9CVNmLh_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IteryEINtBZ_11ChunksExacthEEINtB5_7ZipImplBW_B1o_E4nextCsjjpCCFGI3ul_14lance_encoding.exit, label %_RNvXs3_NtNtNtCscI6d9CVNmLh_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IteryEINtBZ_11ChunksExacthEEINtB5_7ZipImplBW_B1o_E4nextCsjjpCCFGI3ul_14lance_encoding.exit.thread
+  %exitcond.not = icmp eq i64 %i.bp, %.sroa.0.0.i.i.i
+  br i1 %exitcond.not, label %_RNvXs3_NtNtNtCscI6d9CVNmLh_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IteryEINtBZ_11ChunksExacthEEINtB5_7ZipImplBW_B1o_E4nextCsjjpCCFGI3ul_14lance_encoding.exit.thread, label %_RNvXs3_NtNtNtCscI6d9CVNmLh_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IteryEINtBZ_11ChunksExacthEEINtB5_7ZipImplBW_B1o_E4nextCsjjpCCFGI3ul_14lance_encoding.exit
 
 bb.aa:                                            ; preds = %bb.y
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
@@ -1821,7 +1821,7 @@ bb.v:                                             ; preds = %bb.u, %bb.al
   %i.bf = phi i64 [ 0, %bb.u ], [ %i.ck, %bb.al ] ; 4 uses
   %.sroa.0111.0185 = phi i64 [ 0, %bb.u ], [ %i.bg, %bb.al ]
   %.sroa.019.0184 = phi i64 [ 0, %bb.u ], [ %i.cl, %bb.al ] ; 4 uses
-  %i.bg = add nuw nsw i64 %.sroa.0111.0185, 1     ; 2 uses
+  %i.bg = add nuw i64 %.sroa.0111.0185, 1         ; 2 uses
   %i.bh = invoke noundef i64 @_RNvXNtCs4ytUTZt2Gw9_11arrow_array5arrayINtNtCs40k4W9msRzi_5alloc4sync3ArcDNtB2_5ArrayEL_EB1a_3len(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(16) %i.i)
           to label %bb.y unwind label %.body136.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
@@ -1974,8 +1974,8 @@ bb.al:                                            ; preds = %._crit_edge, %bb.ah
   store i64 %i.ck, ptr %i.av, align 8, !alias.scope !40716
   %i.cl = add i64 %.sroa.0.0.i133, %.sroa.019.0184
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
-  %3 = icmp ult i64 %i.bg, %.sroa.0.0.i129
-  br i1 %3, label %bb.v, label %bb.w
+  %exitcond.not = icmp eq i64 %i.bg, %.sroa.0.0.i129
+  br i1 %exitcond.not, label %bb.w, label %bb.v
 
 _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc3vec3VecINtNtB4_3pin3PinINtNtBG_5boxed3BoxDNtNtNtB4_6future6future6Futurep6OutputINtNtB4_6result6ResultNtNtCsjjpCCFGI3ul_14lance_encoding7encoder11EncodedPageNtNtCs63DIHKhvmTb_10lance_core5error5ErrorENtNtB4_6marker4SendEL_EEEEB2J_.exit: ; preds = %bb.ag, %_RNvXso_NtCs40k4W9msRzi_5alloc3vecINtB5_3VecINtNtCscI6d9CVNmLh_4core3pin3PinINtNtB7_5boxed3BoxDNtNtNtBK_6future6future6Futurep6OutputINtNtBK_6result6ResultNtNtCsjjpCCFGI3ul_14lance_encoding7encoder11EncodedPageNtNtCs63DIHKhvmTb_10lance_core5error5ErrorENtNtBK_6marker4SendEL_EEENtNtNtBK_3ops4drop4Drop4dropB2w_.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
@@ -2378,8 +2378,8 @@ _RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VechE15append_elementsCsjjpCCFGI3ul_14la
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.hd, ptr nonnull readonly align 1 %i.gu, i64 %.sroa.08.0.i.i, i1 false), !noalias !85626
   %i.he = add i64 %i.hc, %.sroa.08.0.i.i          ; 3 uses
   store i64 %i.he, ptr %i.gf, align 8, !noalias !85591
-  %3 = icmp ult i64 %i.go, %i.cv
-  br i1 %3, label %.lr.ph207.split.us.split.i.i, label %._crit_edge208.i.i
+  %exitcond278.not.i.i = icmp eq i64 %i.go, %i.cv
+  br i1 %exitcond278.not.i.i, label %._crit_edge208.i.i, label %.lr.ph207.split.us.split.i.i
 
 ._crit_edge208.i.i:                               ; preds = %_RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VechE15append_elementsCsjjpCCFGI3ul_14lance_encoding.exit90.i.i, %_RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VechE15append_elementsCsjjpCCFGI3ul_14lance_encoding.exit90.us.i.i, %.lr.ph207.split.us.i.i, %_RNvMs4_NtCs40k4W9msRzi_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsjjpCCFGI3ul_14lance_encoding.exit.i.i
   %.sroa.5103.0.copyload.i.i = phi i64 [ %i.he, %_RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VechE15append_elementsCsjjpCCFGI3ul_14lance_encoding.exit90.us.i.i ], [ 0, %.lr.ph207.split.us.i.i ], [ 0, %_RNvMs4_NtCs40k4W9msRzi_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsjjpCCFGI3ul_14lance_encoding.exit.i.i ], [ %i.jx, %_RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VechE15append_elementsCsjjpCCFGI3ul_14lance_encoding.exit90.i.i ] ; 3 uses
@@ -2654,8 +2654,8 @@ _RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VechE15append_elementsCsjjpCCFGI3ul_14la
   %i.jw = phi i64 [ %i.js, %bb.cl ], [ %i.jc, %_RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VechE7reserveCsjjpCCFGI3ul_14lance_encoding.exit.i86.i.i ]
   %i.jx = add i64 %i.jw, %.sroa.08.0.i.i          ; 3 uses
   store i64 %i.jx, ptr %i.gf, align 8, !noalias !85591
-  %4 = icmp ult i64 %i.ho, %i.cv
-  br i1 %4, label %.lr.ph.i.i, label %._crit_edge208.i.i
+  %exitcond.not.i.i = icmp eq i64 %i.ho, %i.cv
+  br i1 %exitcond.not.i.i, label %._crit_edge208.i.i, label %.lr.ph.i.i
 
 bb.cm:                                            ; preds = %.split210.us.i.i, %bb.bs, %bb.bc
   unreachable

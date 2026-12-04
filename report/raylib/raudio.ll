@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
 drwav_get_bytes_per_pcm_frame.exit:               ; preds = %bb.f, %bb.g
   %.09.i = phi i32 [ %.0.i54, %bb.g ], [ 0, %bb.f ] ; 2 uses
   %i.ae = zext i16 %i.g to i32                    ; 2 uses
-  %i.af = udiv i32 %.09.i, %i.ae                  ; 9 uses
+  %i.af = udiv i32 %.09.i, %i.ae                  ; 8 uses
   %i.ag = icmp samesign ult i32 %.09.i, %i.ae
   br i1 %i.ag, label %bb.j, label %.preheader67
 
@@ -215,8 +215,8 @@ drwav_get_bytes_per_pcm_frame.exit:               ; preds = %bb.f, %bb.g
 
 .lr.ph81:                                         ; preds = %.preheader67
   %i.ah = zext nneg i32 %i.af to i64
-  %i.ai = udiv i32 4096, %i.af
-  %i.aj = zext nneg i32 %i.ai to i64              ; 12 uses
+  %i.ai = udiv i32 4096, %i.af                    ; 3 uses
+  %i.aj = zext nneg i32 %i.ai to i64              ; 15 uses
   %i.ak = mul nuw nsw i64 %i.aj, %i.ah
   %.not82 = icmp samesign ugt i32 %i.af, 4096
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -225,20 +225,18 @@ drwav_get_bytes_per_pcm_frame.exit:               ; preds = %bb.f, %bb.g
   %min.iters.check121 = icmp ugt i32 %i.af, 512
   %n.vec123 = and i64 %i.aj, 8184                 ; 3 uses
   %cmp.n130 = icmp eq i64 %n.vec123, %i.aj
-  %umax137 = tail call i64 @llvm.umax.i64(i64 %i.aj, i64 1) ; 3 uses
-  %xtraiter = and i64 %umax137, 1
-  %3 = icmp ugt i32 %i.af, 2048
-  %unroll_iter = and i64 %umax137, 8190
+  %xtraiter = and i64 %i.aj, 1
+  %3 = icmp eq i32 %i.ai, 1
+  %unroll_iter = and i64 %i.aj, 8190
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
-  %lcmp.mod138 = trunc i64 %umax137 to i1
-  %umax = tail call i64 @llvm.umax.i64(i64 %i.aj, i64 1) ; 3 uses
+  %lcmp.mod138 = trunc i32 %i.ai to i1
   %min.iters.check103 = icmp ugt i32 %i.af, 1024
   %min.iters.check104 = icmp ugt i32 %i.af, 256
-  %i.ao = and i64 %umax, 12
-  %n.vec106 = and i64 %umax, 8176                 ; 4 uses
+  %i.ao = and i64 %i.aj, 12
+  %n.vec106 = and i64 %i.aj, 8176                 ; 4 uses
   %cmp.n113 = icmp eq i64 %n.vec106, %i.aj
   %min.epilog.iters.check = icmp eq i64 %i.ao, 0
-  %n.vec114 = and i64 %umax, 8188                 ; 3 uses
+  %n.vec114 = and i64 %i.aj, 8188                 ; 3 uses
   %cmp.n118 = icmp eq i64 %n.vec114, %i.aj
   %min.iters.check = icmp ugt i32 %i.af, 1024
   %n.vec = and i64 %i.aj, 8188                    ; 3 uses
@@ -364,8 +362,8 @@ middle.block:                                     ; preds = %vector.body
   %i.bj = call i16 @llvm.bswap.i16(i16 %i.bi)
   store i16 %i.bj, ptr %i.bh, align 2
   %i.bk = add nuw nsw i64 %.0.i73, 1              ; 2 uses
-  %4 = icmp samesign ult i64 %i.bk, %i.aj
-  br i1 %4, label %.lr.ph74, label %drwav_write_raw.exit, !llvm.loop !855
+  %exitcond91.not = icmp eq i64 %i.bk, %i.aj
+  br i1 %exitcond91.not, label %drwav_write_raw.exit, label %.lr.ph74, !llvm.loop !855
 
 .lr.ph72:                                         ; preds = %.lr.ph72.preheader, %.lr.ph72
   %.0.i5271 = phi i64 [ %i.bw, %.lr.ph72 ], [ 0, %.lr.ph72.preheader ] ; 3 uses
@@ -397,8 +395,8 @@ middle.block:                                     ; preds = %vector.body
   %i.bz = call i32 @llvm.bswap.i32(i32 %i.by)
   store i32 %i.bz, ptr %i.bx, align 4
   %i.ca = add nuw nsw i64 %.0.i5170, 1            ; 2 uses
-  %5 = icmp samesign ult i64 %i.ca, %i.aj
-  br i1 %5, label %.lr.ph, label %drwav_write_raw.exit, !llvm.loop !856
+  %exitcond.not = icmp eq i64 %i.ca, %i.aj
+  br i1 %exitcond.not, label %drwav_write_raw.exit, label %.lr.ph, !llvm.loop !856
 
 .lr.ph76:                                         ; preds = %.lr.ph76.preheader132, %.lr.ph76
   %.0.i5375 = phi i64 [ %i.ce, %.lr.ph76 ], [ %.0.i5375.ph, %.lr.ph76.preheader132 ] ; 2 uses
@@ -407,8 +405,8 @@ middle.block:                                     ; preds = %vector.body
   %i.cd = call i64 @llvm.bswap.i64(i64 %i.cc)
   store i64 %i.cd, ptr %i.cb, align 8
   %i.ce = add nuw nsw i64 %.0.i5375, 1            ; 2 uses
-  %6 = icmp samesign ult i64 %i.ce, %i.aj
-  br i1 %6, label %.lr.ph76, label %drwav_write_raw.exit, !llvm.loop !857
+  %exitcond92.not = icmp eq i64 %i.ce, %i.aj
+  br i1 %exitcond92.not, label %drwav_write_raw.exit, label %.lr.ph76, !llvm.loop !857
 
 drwav__bswap_samples.exit:                        ; preds = %bb.h
   br i1 %.not82, label %.thread, label %drwav_write_raw.exit
@@ -811,6 +809,7 @@ bb.l:                                             ; preds = %.epil.preheader991.
   br i1 %i.cv, label %.preheader641.preheader, label %.thread618
 
 .preheader641.preheader:                          ; preds = %.preheader642
+  %6 = add nsw i32 %i.r, -1
   %i.dq = sext i32 %i.r to i64                    ; 2 uses
   %wide.trip.count760 = zext nneg i32 %2 to i64
   %wide.trip.count765 = zext nneg i32 %2 to i64
@@ -1213,7 +1212,7 @@ bb.aw:                                            ; preds = %bb.au
 
 bb.ax:                                            ; preds = %.preheader641, %._crit_edge682
   %indvars.iv778 = phi i64 [ 0, %.preheader641 ], [ %indvars.iv.next779, %._crit_edge682 ] ; 4 uses
-  %.0279697 = phi i32 [ 0, %.preheader641 ], [ %.1280.lcssa, %._crit_edge682 ] ; 5 uses
+  %.0279697 = phi i32 [ 0, %.preheader641 ], [ %.1280.lcssa, %._crit_edge682 ] ; 6 uses
   br i1 %brmerge734, label %.loopexit639, label %.lr.ph673
 
 .lr.ph673:                                        ; preds = %bb.ax, %bb.bz
@@ -1447,7 +1446,16 @@ bb.bz:                                            ; preds = %bb.by, %.lr.ph673
   br i1 %i.nx, label %.preheader637.lr.ph, label %._crit_edge682
 
 .preheader637.lr.ph:                              ; preds = %.loopexit639
-  br i1 %i.ce, label %.preheader637.lr.ph.split.us, label %.preheader637
+  br i1 %i.ce, label %.preheader637.lr.ph.split.us, label %.preheader637.preheader
+
+.preheader637.preheader:                          ; preds = %.preheader637.lr.ph
+  %7 = add nsw i32 %.0279697, 1
+  %8 = xor i32 %.0279697, -1
+  %9 = add i32 %i.ac, %8
+  %10 = freeze i32 %9
+  %umin = call i32 @llvm.umin.i32(i32 %10, i32 %6)
+  %11 = add i32 %7, %umin
+  br label %._crit_edge682
 
 .preheader637.lr.ph.split.us:                     ; preds = %.preheader637.lr.ph
   br i1 %i.dp, label %.preheader637.us.us, label %.preheader637.us
@@ -1850,16 +1858,6 @@ bb.in:                                            ; preds = %bb.in, %.lr.ph41.i.
   %i.aje = select i1 %i.ajc, i1 %i.ajd, i1 false
   br i1 %i.aje, label %.preheader637.us, label %._crit_edge682
 
-.preheader637:                                    ; preds = %.preheader637.lr.ph, %.preheader637
-  %.1280680 = phi i32 [ %7, %.preheader637 ], [ %.0279697, %.preheader637.lr.ph ]
-  %.3308679 = phi i32 [ %6, %.preheader637 ], [ 0, %.preheader637.lr.ph ]
-  %6 = add nuw nsw i32 %.3308679, 1               ; 2 uses
-  %7 = add nsw i32 %.1280680, 1                   ; 3 uses
-  %8 = icmp slt i32 %6, %i.r
-  %9 = icmp slt i32 %7, %i.ac
-  %10 = select i1 %8, i1 %9, i1 false
-  br i1 %10, label %.preheader637, label %._crit_edge682
-
 ._crit_edge76.i403:                               ; preds = %.thread66.i402.us.us.us, %bb.ep
   store i32 21, ptr %i.dl, align 4
   br label %codebook_decode_scalar_raw.exit432.thread581
@@ -1904,8 +1902,8 @@ bb.ip:                                            ; preds = %.thread.i
   store i32 21, ptr %i.dl, align 4
   br label %.thread618
 
-._crit_edge682:                                   ; preds = %.preheader637, %._crit_edge676.split.us687, %._crit_edge676.split.us.us.us, %.loopexit639
-  %.1280.lcssa = phi i32 [ %.0279697, %.loopexit639 ], [ %i.ajb, %._crit_edge676.split.us687 ], [ %i.wx, %._crit_edge676.split.us.us.us ], [ %7, %.preheader637 ] ; 2 uses
+._crit_edge682:                                   ; preds = %._crit_edge676.split.us687, %._crit_edge676.split.us.us.us, %.preheader637.preheader, %.loopexit639
+  %.1280.lcssa = phi i32 [ %.0279697, %.loopexit639 ], [ %11, %.preheader637.preheader ], [ %i.wx, %._crit_edge676.split.us.us.us ], [ %i.ajb, %._crit_edge676.split.us687 ] ; 2 uses
   %indvars.iv.next779 = add nuw nsw i64 %indvars.iv778, 1
   %i.ajj = icmp slt i32 %.1280.lcssa, %i.ac
   br i1 %i.ajj, label %bb.ax, label %._crit_edge701

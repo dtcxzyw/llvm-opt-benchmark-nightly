@@ -204,7 +204,7 @@ bb.k:                                             ; preds = %bb.a
   %i.cc = add i32 %i.bt, -1
   %i.cd = add i32 %i.cc, %i.cb                    ; 2 uses
   %i.ce = udiv i32 %i.cd, %i.bt
-  %.sroa.speculated739 = call i32 @llvm.umin.i32(i32 %i.ce, i32 2147483647) ; 4 uses
+  %.sroa.speculated739 = call i32 @llvm.umin.i32(i32 %i.ce, i32 2147483647) ; 3 uses
   %i.cf = mul nsw i32 %.sroa.speculated739, %i.bt
   %i.cg = zext i32 %i.cf to i64                   ; 2 uses
   %i.ch = ashr exact i64 %i.bz, 5
@@ -526,7 +526,7 @@ _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE12empla
   br i1 %i.id, label %bb.af, label %._crit_edge889, !llvm.loop !271
 
 ._crit_edge889:                                   ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE12emplace_backIJRA1_KcEEERS5_DpOT_.exit, %._crit_edge
-  %i.ie = zext nneg i32 %.sroa.speculated739 to i64 ; 13 uses
+  %i.ie = zext nneg i32 %.sroa.speculated739 to i64 ; 17 uses
   %i.if = mul nuw nsw i64 %i.ie, 72
   %i.ig = add nuw nsw i64 %i.if, 8
   %i.ih = call noalias noundef nonnull ptr @_Znam(i64 noundef %i.ig) #26 ; 5 uses
@@ -637,7 +637,6 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.al
   %i.kd = getelementptr inbounds nuw i8, ptr %0, i64 444
   %i.ke = getelementptr inbounds nuw i8, ptr %0, i64 464
   %i.kf = and i64 %i.bs, 2147483647               ; 4 uses
-  %10 = zext nneg i32 %.sroa.speculated739 to i64 ; 4 uses
   %wide.trip.count = and i64 %i.bs, 2147483647
   br label %bb.an
 
@@ -1040,8 +1039,8 @@ bb.cf:                                            ; preds = %.lr.ph921
   %.lcssa919 = phi ptr [ %.promoted, %.lr.ph926 ], [ %i.yh, %bb.cf ], [ %i.yc, %.lr.ph921 ]
   store ptr %.lcssa919, ptr %i.xz, align 8
   %indvars.iv.next1007 = add nuw nsw i64 %indvars.iv1006, 1 ; 2 uses
-  %11 = icmp samesign ult i64 %indvars.iv.next1007, %i.ie
-  br i1 %11, label %.lr.ph926, label %._crit_edge927, !llvm.loop !278
+  %exitcond1016.not = icmp eq i64 %indvars.iv.next1007, %i.ie
+  br i1 %exitcond1016.not, label %._crit_edge927, label %.lr.ph926, !llvm.loop !278
 
 ._crit_edge927:                                   ; preds = %.critedge
   %i.yj = add nuw nsw i64 %indvars.iv1015, 1      ; 4 uses
@@ -1111,8 +1110,8 @@ bb.cj:                                            ; preds = %bb.cg, %bb.ci
   %i.zk = add i32 %i.zj, %i.zi
   %i.zl = call i32 @llvm.smax.i32(i32 %.0318928, i32 %i.zk) ; 6 uses
   %indvars.iv.next1010 = add nuw nsw i64 %indvars.iv1009, 1 ; 2 uses
-  %12 = icmp samesign ult i64 %indvars.iv.next1010, %10
-  br i1 %12, label %.lr.ph931, label %.lr.ph935.preheader, !llvm.loop !279
+  %exitcond1021.not = icmp eq i64 %indvars.iv.next1010, %i.ie
+  br i1 %exitcond1021.not, label %.lr.ph935.preheader, label %.lr.ph931, !llvm.loop !279
 
 .lr.ph935:                                        ; preds = %.lr.ph935.preheader, %_ZNSt6vectorIN8GUITable4CellESaIS1_EE9push_backERKS1_.exit
   %indvars.iv1012 = phi i64 [ %indvars.iv.next1013, %_ZNSt6vectorIN8GUITable4CellESaIS1_EE9push_backERKS1_.exit ], [ 0, %.lr.ph935.preheader ] ; 2 uses
@@ -1264,8 +1263,8 @@ _ZNSt6vectorIN8GUITable4CellESaIS1_EE17_M_realloc_insertIJRKS1_EEEvN9__gnu_cxx17
 _ZNSt6vectorIN8GUITable4CellESaIS1_EE9push_backERKS1_.exit: ; preds = %_ZNSt6vectorIN8GUITable4CellESaIS1_EE17_M_realloc_insertIJRKS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i, %bb.cp
   store i32 %.sink.i, ptr %i.zm, align 8, !tbaa !369
   %indvars.iv.next1013 = add nuw nsw i64 %indvars.iv1012, 1 ; 2 uses
-  %13 = icmp samesign ult i64 %indvars.iv.next1013, %i.ie
-  br i1 %13, label %.lr.ph935, label %.loopexit824, !llvm.loop !284
+  %exitcond1026.not = icmp eq i64 %indvars.iv.next1013, %i.ie
+  br i1 %exitcond1026.not, label %.loopexit824, label %.lr.ph935, !llvm.loop !284
 
 .lr.ph917.preheader:                              ; preds = %bb.cu
   %i.abd = trunc nuw nsw i64 %i.ok to i32
@@ -1370,8 +1369,8 @@ bb.cu:                                            ; preds = %.thread802, %bb.ct,
   %i.acy = add i32 %i.acx, %i.acw
   %i.acz = call i32 @llvm.smax.i32(i32 %.0315912, i32 %i.acy) ; 6 uses
   %indvars.iv.next1001 = add nuw nsw i64 %indvars.iv1000, 1 ; 2 uses
-  %14 = icmp samesign ult i64 %indvars.iv.next1001, %10
-  br i1 %14, label %.lr.ph914, label %.lr.ph917.preheader, !llvm.loop !285
+  %exitcond1006.not = icmp eq i64 %indvars.iv.next1001, %i.ie
+  br i1 %exitcond1006.not, label %.lr.ph917.preheader, label %.lr.ph914, !llvm.loop !285
 
 ._crit_edge918:                                   ; preds = %_ZNSt6vectorIN8GUITable4CellESaIS1_EE9push_backERKS1_.exit529, %.preheader836
   %i.ada = load ptr, ptr %i.jj, align 8, !tbaa !100
@@ -1528,8 +1527,8 @@ _ZNSt6vectorIN8GUITable4CellESaIS1_EE17_M_realloc_insertIJRKS1_EEEvN9__gnu_cxx17
 _ZNSt6vectorIN8GUITable4CellESaIS1_EE9push_backERKS1_.exit529: ; preds = %_ZNSt6vectorIN8GUITable4CellESaIS1_EE17_M_realloc_insertIJRKS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i526, %bb.cz
   store i32 %.sink.i512, ptr %i.add, align 8, !tbaa !369
   %indvars.iv.next1004 = add nuw nsw i64 %indvars.iv1003, 1 ; 2 uses
-  %15 = icmp samesign ult i64 %indvars.iv.next1004, %i.ie
-  br i1 %15, label %.lr.ph917, label %._crit_edge918, !llvm.loop !289
+  %exitcond1011.not = icmp eq i64 %indvars.iv.next1004, %i.ie
+  br i1 %exitcond1011.not, label %._crit_edge918, label %.lr.ph917, !llvm.loop !289
 
 bb.dc:                                            ; preds = %.thread800
   br i1 %i.ob, label %.preheader837, label %bb.dk
@@ -1695,8 +1694,8 @@ _ZNSt6vectorISt4pairIN5video6SColorEiESaIS3_EE17_M_realloc_insertIJRS2_iEEEvN9__
 _ZNSt6vectorISt4pairIN5video6SColorEiESaIS3_EE12emplace_backIJRS2_iEEERS3_DpOT_.exit: ; preds = %bb.dg, %_ZNSt6vectorISt4pairIN5video6SColorEiESaIS3_EE17_M_realloc_insertIJRS2_iEEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i, %bb.de
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #27
   %indvars.iv.next998 = add nuw nsw i64 %indvars.iv997, 1 ; 2 uses
-  %16 = icmp samesign ult i64 %indvars.iv.next998, %10
-  br i1 %16, label %bb.dd, label %.loopexit824, !llvm.loop !295
+  %exitcond1001.not = icmp eq i64 %indvars.iv.next998, %i.ie
+  br i1 %exitcond1001.not, label %.loopexit824, label %bb.dd, !llvm.loop !295
 
 bb.dk:                                            ; preds = %bb.dc
   br i1 %brmerge11811196, label %bb.dl, label %.loopexit824
@@ -1881,8 +1880,8 @@ _ZNSt6vectorIN8GUITable4CellESaIS1_EE17_M_realloc_insertIJRKS1_EEEvN9__gnu_cxx17
 _ZNSt6vectorIN8GUITable4CellESaIS1_EE9push_backERKS1_.exit556: ; preds = %_ZNSt6vectorIN8GUITable4CellESaIS1_EE17_M_realloc_insertIJRKS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i553, %bb.dv
   store i32 %i.ahh, ptr %i.agt, align 8, !tbaa !369
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %17 = icmp samesign ult i64 %indvars.iv.next, %10
-  br i1 %17, label %.lr.ph909, label %.loopexit824, !llvm.loop !299
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.ie
+  br i1 %exitcond.not, label %.loopexit824, label %.lr.ph909, !llvm.loop !299
 
 .loopexit824:                                     ; preds = %_ZNSt6vectorIN8GUITable4CellESaIS1_EE9push_backERKS1_.exit556, %_ZNSt6vectorISt4pairIN5video6SColorEiESaIS3_EE12emplace_backIJRS2_iEEERS3_DpOT_.exit, %_ZNSt6vectorIN8GUITable4CellESaIS1_EE9push_backERKS1_.exit, %._crit_edge927, %._crit_edge927.thread, %.preheader823.jt0, %.preheader823.jt1, %.preheader823.jt2, %.preheader823.jt3, %bb.dq, %.preheader837, %_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEE5clearEv.exit, %bb.dk
   %indvars.iv.next1016.pre-phi = phi i64 [ %i.ok, %_ZNSt6vectorISt4pairIN5video6SColorEiESaIS3_EE12emplace_backIJRS2_iEEERS3_DpOT_.exit ], [ %i.oj, %._crit_edge927.thread ], [ %i.yj, %._crit_edge927 ], [ %i.ok, %bb.dq ], [ %i.ok, %.preheader837 ], [ %i.yj, %_ZNSt6vectorIN8GUITable4CellESaIS1_EE9push_backERKS1_.exit ], [ %i.ok, %_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEE5clearEv.exit ], [ %i.ok, %bb.dk ], [ %i.yp, %.preheader823.jt0 ], [ %i.yo, %.preheader823.jt1 ], [ %i.yn, %.preheader823.jt2 ], [ %i.ym, %.preheader823.jt3 ], [ %i.ok, %_ZNSt6vectorIN8GUITable4CellESaIS1_EE9push_backERKS1_.exit556 ] ; 2 uses
@@ -2049,8 +2048,8 @@ _ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIP
 
 _ZNSt6vectorIiSaIiEE9push_backERKi.exit:          ; preds = %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i, %bb.eg
   %indvars.iv.next1018 = add nuw nsw i64 %indvars.iv1017, 1 ; 2 uses
-  %18 = icmp samesign ult i64 %indvars.iv.next1018, %i.ie
-  br i1 %18, label %bb.ec, label %.loopexit817, !llvm.loop !301
+  %exitcond1035.not = icmp eq i64 %indvars.iv.next1018, %i.ie
+  br i1 %exitcond1035.not, label %.loopexit817, label %bb.ec, !llvm.loop !301
 
 .loopexit817:                                     ; preds = %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
   %i.alf = getelementptr inbounds nuw i8, ptr %0, i64 369
@@ -2182,8 +2181,8 @@ bb.es:                                            ; preds = %.epil.preheader
 
 .loopexit814:                                     ; preds = %.loopexit814.loopexit.unr-lcssa, %bb.es, %.epil.preheader, %bb.em, %bb.el
   %indvars.iv.next1026 = add nuw nsw i64 %indvars.iv1025, 1 ; 2 uses
-  %19 = icmp samesign ult i64 %indvars.iv.next1026, %i.ie
-  br i1 %19, label %bb.ek, label %._crit_edge946, !llvm.loop !303
+  %exitcond1045.not = icmp eq i64 %indvars.iv.next1026, %i.ie
+  br i1 %exitcond1045.not, label %._crit_edge946, label %bb.ek, !llvm.loop !303
 
 ._crit_edge951:                                   ; preds = %_ZNSt3setIiSt4lessIiESaIiEE6insertERKi.exit, %._crit_edge946.thread
   %i.amx = phi ptr [ %i.alp, %._crit_edge946.thread ], [ %i.alu, %_ZNSt3setIiSt4lessIiESaIiEE6insertERKi.exit ]
@@ -2267,8 +2266,8 @@ _ZNSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE10_M_insert_IRKiNS5_11_Alloc_nod
 
 _ZNSt3setIiSt4lessIiESaIiEE6insertERKi.exit:      ; preds = %.noexc566, %bb.ew, %bb.et
   %indvars.iv.next1029 = add nuw nsw i64 %indvars.iv1028, 1 ; 2 uses
-  %20 = icmp samesign ult i64 %indvars.iv.next1029, %i.ie
-  br i1 %20, label %bb.et, label %._crit_edge951, !llvm.loop !304
+  %exitcond1050.not = icmp eq i64 %indvars.iv.next1029, %i.ie
+  br i1 %exitcond1050.not, label %._crit_edge951, label %bb.et, !llvm.loop !304
 
 bb.ey:                                            ; preds = %._crit_edge951
   %i.anw = load ptr, ptr %i.amx, align 8, !tbaa !100

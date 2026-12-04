@@ -205,13 +205,14 @@ bb.a:
 
 .preheader71.us.us:                               ; preds = %.preheader71.us.us.preheader, %._crit_edge80.split.us.us.us
   %indvars.iv112 = phi i64 [ 0, %.preheader71.us.us.preheader ], [ %indvars.iv.next113, %._crit_edge80.split.us.us.us ] ; 2 uses
-  %.083.us.us = phi i64 [ 0, %.preheader71.us.us.preheader ], [ %indvars.iv.next110, %._crit_edge80.split.us.us.us ]
+  %.083.us.us = phi i32 [ 0, %.preheader71.us.us.preheader ], [ %10, %._crit_edge80.split.us.us.us ] ; 2 uses
+  %9 = sext i32 %.083.us.us to i64
+  %10 = add i32 %.083.us.us, %i.h                 ; 2 uses
   %invariant.gep = getelementptr inbounds nuw i8, ptr %0, i64 %indvars.iv112 ; 3 uses
   br label %.preheader70.us.us.us
 
 .preheader70.us.us.us:                            ; preds = %._crit_edge77.us.us.us, %.preheader71.us.us
-  %indvars.iv109 = phi i64 [ %indvars.iv.next110, %._crit_edge77.us.us.us ], [ %.083.us.us, %.preheader71.us.us ] ; 2 uses
-  %.06378.us.us.us = phi i32 [ %9, %._crit_edge77.us.us.us ], [ 0, %.preheader71.us.us ]
+  %indvars.iv109 = phi i64 [ %indvars.iv.next110, %._crit_edge77.us.us.us ], [ %9, %.preheader71.us.us ] ; 2 uses
   %i.aq = getelementptr inbounds [8 x i8], ptr %7, i64 %indvars.iv109 ; 3 uses
   br i1 %i.ap, label %.epil.preheader, label %.preheader70.us.us.us.new
 
@@ -282,9 +283,9 @@ bb.f:                                             ; preds = %.epil.preheader
 
 ._crit_edge77.us.us.us:                           ; preds = %.epil.preheader, %bb.f, %._crit_edge77.us.us.us.unr-lcssa
   %indvars.iv.next110 = add nsw i64 %indvars.iv109, 1 ; 2 uses
-  %9 = add nuw nsw i32 %.06378.us.us.us, 1        ; 2 uses
-  %10 = icmp slt i32 %9, %i.h
-  br i1 %10, label %.preheader70.us.us.us, label %._crit_edge80.split.us.us.us, !llvm.loop !104
+  %lftr.wideiv = trunc i64 %indvars.iv.next110 to i32
+  %exitcond114.not = icmp eq i32 %10, %lftr.wideiv
+  br i1 %exitcond114.not, label %._crit_edge80.split.us.us.us, label %.preheader70.us.us.us, !llvm.loop !104
 
 ._crit_edge80.split.us.us.us:                     ; preds = %._crit_edge77.us.us.us
   %indvars.iv.next113 = add nuw nsw i64 %indvars.iv112, %i.ao ; 2 uses
@@ -410,8 +411,8 @@ bb.k:                                             ; preds = %.epil.preheader145
 ._crit_edge94.split.us.us:                        ; preds = %._crit_edge94.split.us.us.loopexit, %.preheader68.us
   %.3.lcssa.us = phi i32 [ %.296.us, %.preheader68.us ], [ %i.dk, %._crit_edge94.split.us.us.loopexit ]
   %i.dl = add nuw nsw i32 %.26795.us, 1           ; 2 uses
-  %11 = icmp slt i32 %i.dl, %i.e
-  br i1 %11, label %.preheader68.us, label %._crit_edge97, !llvm.loop !108
+  %exitcond130.not = icmp eq i32 %i.dl, %i.e
+  br i1 %exitcond130.not, label %._crit_edge97, label %.preheader68.us, !llvm.loop !108
 
 ._crit_edge97:                                    ; preds = %._crit_edge94.split.us.us, %.preheader69
   ret void

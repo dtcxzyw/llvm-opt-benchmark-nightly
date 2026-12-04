@@ -205,11 +205,12 @@ bb.m:                                             ; preds = %.noexc447
           to label %_ZNK2cv11_InputArray6getMatEi.exit450 unwind label %bb.x
 
 _ZNK2cv11_InputArray6getMatEi.exit450:            ; preds = %bb.l, %bb.m
-  %i.x = load i32, ptr %20, align 8, !tbaa !30    ; 4 uses
-  %i.y = and i32 %i.x, 31                         ; 12 uses
-  %i.z = lshr i32 %i.x, 5                         ; 3 uses
+  %i.x = load i32, ptr %20, align 8, !tbaa !30
+  %.fr798 = freeze i32 %i.x                       ; 4 uses
+  %i.y = and i32 %.fr798, 31                      ; 12 uses
+  %i.z = lshr i32 %.fr798, 5                      ; 3 uses
   %i.aa = and i32 %i.z, 127                       ; 14 uses
-  %i.ab = add nuw nsw i32 %i.aa, 1                ; 25 uses
+  %i.ab = add nuw nsw i32 %i.aa, 1                ; 26 uses
   %i.ac = shl nuw nsw i32 %i.y, 2
   %i.ad = zext nneg i32 %i.ac to i64
   %i.ae = lshr i64 1275511473185297, %i.ad        ; 2 uses
@@ -612,7 +613,7 @@ bb.cb:                                            ; preds = %bb.ca
   %i.jx = shl nuw nsw i32 %i.ab, 1
   %i.jy = zext nneg i32 %i.jx to i64
   %i.jz = getelementptr inbounds nuw [8 x i8], ptr %i.em, i64 %i.jy ; 8 uses
-  %i.ka = and i32 %i.x, 30
+  %i.ka = and i32 %.fr798, 30
   %or.cond19 = icmp eq i32 %i.ka, 10              ; 2 uses
   %spec.select433 = select i1 %or.cond19, i64 -4611686018427387904, i64 -1073741824 ; 3 uses
   %spec.select434 = select i1 %or.cond19, i64 9223372036854775807, i64 2147483647 ; 3 uses
@@ -877,7 +878,7 @@ bb.cu:                                            ; preds = %bb.cs, %bb.ct
 
 .split.preheader:                                 ; preds = %.loopexit
   %xtraiter946 = and i64 %i.dz, 1
-  %i.mm = and i32 %i.x, 4064
+  %i.mm = and i32 %.fr798, 4064
   %i.mn = icmp eq i32 %i.mm, 0
   br i1 %i.mn, label %.split.epil.preheader, label %.split.preheader.new
 
@@ -1280,10 +1281,10 @@ bb.fe:                                            ; preds = %bb.fd
   %i.wc = getelementptr inbounds nuw i8, ptr %42, i64 40
   %i.wd = load i64, ptr %i.wc, align 8, !tbaa !107
   %.fr = freeze i64 %i.wd
-  %i.we = trunc i64 %.fr to i32                   ; 7 uses
+  %i.we = trunc i64 %.fr to i32                   ; 8 uses
   %i.wf = or disjoint i32 %i.aa, 1024
   %i.wg = udiv i32 %i.wf, %i.ab
-  %.sroa.speculated545 = call i32 @llvm.smin.i32(i32 %i.wg, i32 %i.we) ; 2 uses
+  %.sroa.speculated545 = call i32 @llvm.smin.i32(i32 %i.wg, i32 %i.we) ; 4 uses
   %i.wh = and i64 %i.ae, 15
   %i.wi = zext nneg i32 %i.ab to i64
   %i.wj = mul nuw nsw i64 %i.wh, %i.wi            ; 2 uses
@@ -1295,10 +1296,7 @@ bb.fe:                                            ; preds = %bb.fd
   br i1 %i.wn, label %.split660.us, label %.split660
 
 .split660.us:                                     ; preds = %bb.fe
-  %i.wo = or disjoint i32 %i.aa, 1024
-  %43 = udiv i32 %i.wo, %i.ab
-  %smin727 = call i32 @llvm.smin.i32(i32 %43, i32 %i.we)
-  %44 = zext nneg i32 %smin727 to i64             ; 2 uses
+  %i.wo = or disjoint i32 %i.aa, 1024             ; 2 uses
   br i1 %i.dy, label %.split660.us.split.us, label %.split660.us.split
 
 .split660.us.split.us:                            ; preds = %.split660.us, %._crit_edge659.split.us.us.us
@@ -1309,7 +1307,7 @@ bb.fe:                                            ; preds = %bb.fd
 
 .preheader.us.us:                                 ; preds = %.split660.us.split.us, %bb.ff
   %indvars.iv728 = phi i64 [ %indvars.iv.next729, %bb.ff ], [ 0, %.split660.us.split.us ] ; 3 uses
-  %i.wr = trunc nuw i64 %indvars.iv728 to i32
+  %i.wr = trunc nuw i64 %indvars.iv728 to i32     ; 2 uses
   %i.ws = sub nsw i32 %i.we, %i.wr
   %.sroa.speculated.us.us.us = call i32 @llvm.smin.i32(i32 %.sroa.speculated545, i32 %i.ws)
   %i.wt = load ptr, ptr %i.b, align 8, !tbaa !102
@@ -1319,9 +1317,12 @@ bb.fe:                                            ; preds = %bb.fd
           to label %bb.ff unwind label %.loopexit.split-lp.split.us.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.ff:                                            ; preds = %.preheader.us.us
-  %indvars.iv.next729 = add nuw nsw i64 %indvars.iv728, %44 ; 2 uses
-  %45 = trunc nuw i64 %indvars.iv.next729 to i32
+  %43 = udiv i32 %i.wo, %i.ab
+  %smin727 = call i32 @llvm.smin.i32(i32 %43, i32 %i.we)
+  %44 = zext nneg i32 %smin727 to i64
+  %45 = add nuw nsw i32 %.sroa.speculated545, %i.wr
   %i.ww = icmp slt i32 %45, %i.we
+  %indvars.iv.next729 = add nuw nsw i64 %indvars.iv728, %44
   br i1 %i.ww, label %.preheader.us.us, label %._crit_edge659.split.us.us.us, !llvm.loop !87
 
 ._crit_edge659.split.us.us.us:                    ; preds = %bb.ff
@@ -1337,7 +1338,7 @@ bb.ff:                                            ; preds = %.preheader.us.us
 
 .preheader.us:                                    ; preds = %.split660.us.split, %bb.fg
   %indvars.iv725 = phi i64 [ %indvars.iv.next726, %bb.fg ], [ 0, %.split660.us.split ] ; 3 uses
-  %i.xb = trunc nuw i64 %indvars.iv725 to i32
+  %i.xb = trunc nuw i64 %indvars.iv725 to i32     ; 2 uses
   %i.xc = sub nsw i32 %i.we, %i.xb
   %.sroa.speculated.us663 = call i32 @llvm.smin.i32(i32 %.sroa.speculated545, i32 %i.xc) ; 2 uses
   %i.xd = mul nsw i32 %.sroa.speculated.us663, %i.ab
@@ -1349,9 +1350,12 @@ bb.ff:                                            ; preds = %.preheader.us.us
           to label %bb.fg unwind label %.loopexit.split-lp.split.us.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.fg:                                            ; preds = %.preheader.us
-  %indvars.iv.next726 = add nuw nsw i64 %indvars.iv725, %44 ; 2 uses
-  %46 = trunc nuw i64 %indvars.iv.next726 to i32
-  %i.xh = icmp slt i32 %46, %i.we
+  %46 = udiv i32 %i.wo, %i.ab
+  %smin = call i32 @llvm.smin.i32(i32 %46, i32 %i.we)
+  %47 = zext nneg i32 %smin to i64
+  %48 = add nuw nsw i32 %.sroa.speculated545, %i.xb
+  %i.xh = icmp slt i32 %48, %i.we
+  %indvars.iv.next726 = add nuw nsw i64 %indvars.iv725, %47
   br i1 %i.xh, label %.preheader.us, label %._crit_edge659.split.us664, !llvm.loop !87
 
 ._crit_edge659.split.us664:                       ; preds = %bb.fg

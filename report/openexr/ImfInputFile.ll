@@ -204,7 +204,7 @@ bb.g:                                             ; preds = %bb.c
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !121
   %i.r = tail call noundef i32 @_ZNK7Imf_3_414TiledInputFile9tileYSizeEv(ptr noundef nonnull align 8 dereferenceable(32) %i.q)
   %i.s = udiv i32 %i.o, %i.r                      ; 3 uses
-  %i.t = sub nsw i32 %.sroa.speculated77, %.sroa.023.4.extract.trunc
+  %i.t = sub i32 %.sroa.speculated77, %.sroa.023.4.extract.trunc
   %i.u = load ptr, ptr %i.p, align 8, !tbaa !121
   %i.v = tail call noundef i32 @_ZNK7Imf_3_414TiledInputFile9tileYSizeEv(ptr noundef nonnull align 8 dereferenceable(32) %i.u)
   %i.w = udiv i32 %i.t, %i.v                      ; 3 uses
@@ -285,9 +285,9 @@ bb.n:                                             ; preds = %.critedge, %bb.j
 
 ._crit_edge:                                      ; preds = %bb.q, %bb.n
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #25
-  %i.az = add nsw i32 %.098, 1
-  %.not.not = icmp slt i32 %.098, %i.w
-  br i1 %.not.not, label %bb.j, label %.loopexit, !llvm.loop !213
+  %i.az = add i32 %.098, 1
+  %exitcond.not = icmp eq i32 %.098, %i.w
+  br i1 %exitcond.not, label %.loopexit, label %bb.j, !llvm.loop !213
 
 .lr.ph:                                           ; preds = %bb.n, %bb.q
   %.sroa.055.096 = phi ptr [ %i.bg, %bb.q ], [ %i.ax, %bb.n ] ; 4 uses

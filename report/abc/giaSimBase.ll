@@ -205,12 +205,11 @@ bb.b:                                             ; preds = %.preheader43, %Vec_
   %i.m = getelementptr i8, ptr %i.l, i64 4
   %.val26 = load i32, ptr %i.m, align 4, !tbaa !61
   %i.n = urem i32 %i.k, %.val26                   ; 2 uses
-  %1 = add nuw i32 %i.n, 1
   %i.o = icmp ult i32 %i.n, 2147483647
   br i1 %i.o, label %.lr.ph46, label %.preheader.preheader
 
 .lr.ph46:                                         ; preds = %bb.b, %Gia_RsbFindNodeToRemove.exit
-  %.045 = phi i32 [ %i.aq, %Gia_RsbFindNodeToRemove.exit ], [ 0, %bb.b ]
+  %.045 = phi i32 [ %i.aq, %Gia_RsbFindNodeToRemove.exit ], [ 0, %bb.b ] ; 2 uses
   %i.p = load ptr, ptr %i.a, align 8, !tbaa !138
   %i.q = getelementptr i8, ptr %i.p, i64 4
   %.val.i = load i32, ptr %i.q, align 4, !tbaa !61 ; 4 uses
@@ -282,9 +281,9 @@ Gia_RsbRemovalCost.exit.loopexit.i:               ; preds = %bb.e
 Gia_RsbFindNodeToRemove.exit:                     ; preds = %Gia_RsbRemovalCost.exit.loopexit.i, %.lr.ph46, %.lr.ph.i
   %.014.lcssa.i = phi i32 [ -1, %.lr.ph46 ], [ 0, %.lr.ph.i ], [ %spec.select.i, %Gia_RsbRemovalCost.exit.loopexit.i ]
   tail call void @Gia_RsbUpdateRemove(ptr noundef %0, i32 noundef %.014.lcssa.i)
-  %i.aq = add nuw nsw i32 %.045, 1                ; 2 uses
-  %2 = icmp slt i32 %i.aq, %1
-  br i1 %2, label %.lr.ph46, label %.preheader.preheader, !llvm.loop !465
+  %i.aq = add nuw nsw i32 %.045, 1
+  %exitcond.not = icmp eq i32 %.045, %i.n
+  br i1 %exitcond.not, label %.preheader.preheader, label %.lr.ph46, !llvm.loop !465
 
 .preheader.preheader:                             ; preds = %Gia_RsbFindNodeToRemove.exit, %bb.b
   br label %.preheader

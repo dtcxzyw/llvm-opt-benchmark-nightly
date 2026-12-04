@@ -205,7 +205,7 @@ _ZNK5clang4Type6castAsINS_10VectorTypeEEEPKT_v.exit: ; preds = %bb.a, %bb.b
   %i.ao = load ptr, ptr %i.an, align 8, !tbaa !501, !nonnull !34, !align !502
   %.sroa.0.0.copyload.i215 = load i64, ptr %i.r, align 16, !tbaa !33
   %i.ap = call noundef i32 @_ZNK5clang10ASTContext11getIntWidthENS_8QualTypeE(ptr noundef nonnull align 8 dereferenceable(23904) %i.ao, i64 %.sroa.0.0.copyload.i215) #21 ; 3 uses
-  %i.aq = udiv i32 128, %i.ap                     ; 3 uses
+  %i.aq = udiv i32 128, %i.ap                     ; 2 uses
   %i.ar = mul i32 %i.ap, %i.am
   %i.as = lshr i32 %i.ar, 7                       ; 2 uses
   %.not = icmp eq i32 %i.as, 0
@@ -343,6 +343,9 @@ _ZNK5clang4Type6castAsINS_10VectorTypeEEEPKT_v.exit: ; preds = %bb.a, %bb.b
   %i.fq = getelementptr inbounds nuw i8, ptr %61, i64 8 ; 2 uses
   %i.fr = getelementptr inbounds nuw i8, ptr %61, i64 12
   %i.fs = getelementptr inbounds nuw i8, ptr %62, i64 8 ; 2 uses
+  %90 = add nsw i32 %i.aq, -1
+  %91 = lshr i32 %90, 1
+  %92 = add nuw i32 %91, 1                        ; 2 uses
   br label %bb.c
 
 ._crit_edge374:                                   ; preds = %._crit_edge, %_ZNK5clang4Type6castAsINS_10VectorTypeEEEPKT_v.exit
@@ -355,13 +358,21 @@ _ZNK5clang4Type6castAsINS_10VectorTypeEEEPKT_v.exit: ; preds = %bb.a, %bb.b
 
 bb.c:                                             ; preds = %.lr.ph373, %._crit_edge
   %.0209372 = phi i32 [ 0, %.lr.ph373 ], [ %i.aoc, %._crit_edge ] ; 2 uses
-  %.0210371 = phi i32 [ 0, %.lr.ph373 ], [ %.3.lcssa, %._crit_edge ] ; 2 uses
+  %.0210371 = phi i32 [ 0, %.lr.ph373 ], [ %.3.lcssa, %._crit_edge ] ; 3 uses
   %i.ft = mul nuw i32 %.0209372, %i.aq            ; 2 uses
-  br i1 %.not375, label %._crit_edge, label %.lr.ph
+  br i1 %.not375, label %._crit_edge, label %.lr.ph.preheader
 
-.lr.ph:                                           ; preds = %bb.c, %bb.er
-  %.0208366 = phi i32 [ %i.aob, %bb.er ], [ 0, %bb.c ] ; 2 uses
-  %.1365 = phi i32 [ %.2, %bb.er ], [ %.0210371, %bb.c ] ; 11 uses
+.lr.ph.preheader:                                 ; preds = %bb.c
+  %93 = add i32 %92, %.0210371                    ; 3 uses
+  br label %.lr.ph
+
+.lr.ph369.preheader:                              ; preds = %bb.er
+  %94 = add i32 %92, %93                          ; 2 uses
+  br label %.lr.ph369
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.er
+  %.0208366 = phi i32 [ %i.aob, %bb.er ], [ 0, %.lr.ph.preheader ] ; 2 uses
+  %.1365 = phi i32 [ %.2, %bb.er ], [ %.0210371, %.lr.ph.preheader ] ; 11 uses
   %i.fu = add nuw i32 %.0208366, %i.ft            ; 20 uses
   switch i8 %i.s, label %bb.eq [
     i8 0, label %bb.d
@@ -764,19 +775,19 @@ bb.eq:                                            ; preds = %.lr.ph
 
 bb.er:                                            ; preds = %_ZN4llvm5APIntD2Ev.exit223, %_ZN4llvm5APIntD2Ev.exit235, %_ZN4llvm5APIntD2Ev.exit247, %_ZN4llvm5APIntD2Ev.exit259, %_ZN4llvm5APIntD2Ev.exit271, %_ZN4llvm5APIntD2Ev.exit283, %_ZN4llvm5APIntD2Ev.exit295, %_ZN4llvm5APIntD2Ev.exit307, %_ZN4llvm5APIntD2Ev.exit323, %_ZN4llvm5APIntD2Ev.exit344
   %.2 = add i32 %.1365, 1                         ; 2 uses
-  %i.aob = add nuw nsw i32 %.0208366, 2           ; 2 uses
-  %90 = icmp samesign ult i32 %i.aob, %i.aq
-  br i1 %90, label %.lr.ph, label %.lr.ph369, !llvm.loop !4397
+  %i.aob = add nuw nsw i32 %.0208366, 2
+  %exitcond.not = icmp eq i32 %.2, %93
+  br i1 %exitcond.not, label %.lr.ph369.preheader, label %.lr.ph, !llvm.loop !4397
 
 ._crit_edge:                                      ; preds = %bb.kg, %bb.c
-  %.3.lcssa = phi i32 [ %.0210371, %bb.c ], [ %.4, %bb.kg ]
+  %.3.lcssa = phi i32 [ %.0210371, %bb.c ], [ %94, %bb.kg ]
   %i.aoc = add nuw nsw i32 %.0209372, 1           ; 2 uses
   %exitcond.not.a = icmp eq i32 %i.aoc, %i.as
   br i1 %exitcond.not.a, label %._crit_edge374, label %bb.c, !llvm.loop !4398
 
-.lr.ph369:                                        ; preds = %bb.er, %bb.kg
-  %.0368 = phi i32 [ %i.bwk, %bb.kg ], [ 0, %bb.er ] ; 2 uses
-  %.3367 = phi i32 [ %.4, %bb.kg ], [ %.2, %bb.er ] ; 11 uses
+.lr.ph369:                                        ; preds = %.lr.ph369.preheader, %bb.kg
+  %.0368 = phi i32 [ %i.bwk, %bb.kg ], [ 0, %.lr.ph369.preheader ] ; 2 uses
+  %.3367 = phi i32 [ %.4, %bb.kg ], [ %93, %.lr.ph369.preheader ] ; 11 uses
   %i.aod = add nuw i32 %.0368, %i.ft              ; 20 uses
   switch i8 %i.s, label %bb.kf [
     i8 0, label %bb.es
@@ -1179,9 +1190,9 @@ bb.kf:                                            ; preds = %.lr.ph369
 
 bb.kg:                                            ; preds = %_ZN4llvm5APIntD2Ev.exit361, %_ZN4llvm5APIntD2Ev.exit378, %_ZN4llvm5APIntD2Ev.exit395, %_ZN4llvm5APIntD2Ev.exit412, %_ZN4llvm5APIntD2Ev.exit429, %_ZN4llvm5APIntD2Ev.exit446, %_ZN4llvm5APIntD2Ev.exit463, %_ZN4llvm5APIntD2Ev.exit480, %_ZN4llvm5APIntD2Ev.exit506, %_ZN4llvm5APIntD2Ev.exit537
   %.4 = add i32 %.3367, 1                         ; 2 uses
-  %i.bwk = add nuw nsw i32 %.0368, 2              ; 2 uses
-  %91 = icmp samesign ult i32 %i.bwk, %i.aq
-  br i1 %91, label %.lr.ph369, label %._crit_edge, !llvm.loop !4499
+  %i.bwk = add nuw nsw i32 %.0368, 2
+  %exitcond377.not = icmp eq i32 %.4, %94
+  br i1 %exitcond377.not, label %._crit_edge, label %.lr.ph369, !llvm.loop !4499
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
@@ -1584,8 +1595,8 @@ bb.bv:                                            ; preds = %bb.bu
 _ZN4llvm5APIntD2Ev.exit163:                       ; preds = %_ZN4llvm5APIntD2Ev.exit162, %bb.bu, %bb.bv
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #21
   %i.wp = add nuw i32 %.06098, 1                  ; 2 uses
-  %17 = icmp ult i32 %i.wp, %i.ch
-  br i1 %17, label %bb.s, label %._crit_edge, !llvm.loop !7791
+  %exitcond.not = icmp eq i32 %i.wp, %i.ch
+  br i1 %exitcond.not, label %._crit_edge, label %bb.s, !llvm.loop !7791
 
 bb.bw:                                            ; preds = %bb.b, %_ZN4llvm5APIntD2Ev.exit75
   %i.wq = load i32, ptr %i.p, align 8, !tbaa !642

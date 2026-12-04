@@ -204,8 +204,8 @@ _ZNSt6vectorIlSaIlEEC2EmRKS0_.exit:               ; preds = %_ZSt6fill_nIPlmlET_
   %i.be = add nsw i64 %i.bd, 1
   store i64 %i.be, ptr %i.bc, align 8, !tbaa !13
   %i.bf = add nuw i64 %.06176, 4                  ; 2 uses
-  %8 = icmp ult i64 %i.bf, %i.s
-  br i1 %8, label %.lr.ph.new, label %._crit_edge, !llvm.loop !117
+  %exitcond.not.3 = icmp eq i64 %i.bf, %i.s
+  br i1 %exitcond.not.3, label %._crit_edge, label %.lr.ph.new, !llvm.loop !117
 
 ._crit_edge80:                                    ; preds = %bb.d, %._crit_edge
   tail call void @__kmpc_end_critical(ptr nonnull @2, i32 %i.af, ptr nonnull @.gomp_critical_user_.var)
@@ -383,8 +383,8 @@ bb.o:                                             ; preds = %._crit_edge87
   %i.dv = getelementptr inbounds [8 x i8], ptr %i.cx, i64 %i.dt
   store i64 %i.dp, ptr %i.dv, align 8, !tbaa !13
   %i.dw = add nuw i64 %.05788, 2                  ; 2 uses
-  %9 = icmp ult i64 %i.dw, %i.s
-  br i1 %9, label %.lr.ph90.new, label %._crit_edge91, !llvm.loop !121
+  %exitcond101.not.1 = icmp eq i64 %i.dw, %i.s
+  br i1 %exitcond101.not.1, label %._crit_edge91, label %.lr.ph90.new, !llvm.loop !121
 
 bb.p:                                             ; preds = %._crit_edge91
   %i.dx = tail call i32 @__kmpc_master(ptr nonnull @2, i32 %i.af)
@@ -787,8 +787,8 @@ scalar.ph.preheader:                              ; preds = %.lr.ph320, %middle.
   %i.bt = add nsw i64 %i.bs, 1
   store i64 %i.bt, ptr %i.br, align 8, !tbaa !13
   %i.bu = add nuw i64 %.0146317, 4                ; 2 uses
-  %14 = icmp ult i64 %i.bu, %i.u
-  br i1 %14, label %.lr.ph.new, label %._crit_edge, !llvm.loop !128
+  %exitcond.not.3 = icmp eq i64 %i.bu, %i.u
+  br i1 %exitcond.not.3, label %._crit_edge, label %.lr.ph.new, !llvm.loop !128
 
 ._crit_edge321:                                   ; preds = %scalar.ph, %middle.block
   %i.bv = add nsw i32 %i.ai, 1                    ; 2 uses
@@ -1103,7 +1103,7 @@ bb.n:                                             ; preds = %._crit_edge324
 
 bb.o:                                             ; preds = %.lr.ph329, %bb.z
   %indvars.iv = phi i64 [ 0, %.lr.ph329 ], [ %indvars.iv.next, %bb.z ] ; 4 uses
-  %.0142326 = phi i64 [ 0, %.lr.ph329 ], [ %.2, %bb.z ] ; 2 uses
+  %.0142326 = phi i64 [ 0, %.lr.ph329 ], [ %.2, %bb.z ] ; 3 uses
   %i.gp = load ptr, ptr %5, align 8, !tbaa !33    ; 2 uses
   %i.gq = getelementptr inbounds nuw [8 x i8], ptr %i.gp, i64 %indvars.iv
   %i.gr = load i64, ptr %i.gq, align 8, !tbaa !13 ; 2 uses
@@ -1116,6 +1116,8 @@ bb.o:                                             ; preds = %.lr.ph329, %bb.z
   %i.gx = udiv i64 %i.gv, %i.gw
   %i.gy = add i64 %.0142326, %i.gt
   %i.gz = sub i64 %i.gy, %i.gr
+  %14 = add i64 %.0142326, 1
+  %umax = tail call i64 @llvm.umax.i64(i64 %i.gx, i64 %14) ; 2 uses
   %i.ha = trunc nuw nsw i64 %indvars.iv to i32
   %i.hb = trunc nuw nsw i64 %indvars.iv to i32
   br label %bb.p
@@ -1252,12 +1254,12 @@ _ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIP
 
 _ZN5faiss12_GLOBAL__N_17ToWriteIiE3addEii.exit:   ; preds = %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i7.i, %bb.v
   %i.iv = add i64 %.0140, 1
-  %i.iw = add i64 %.1143, 1                       ; 3 uses
-  %15 = icmp ult i64 %i.iw, %i.gx
-  br i1 %15, label %bb.p, label %bb.z, !llvm.loop !136
+  %i.iw = add i64 %.1143, 1                       ; 2 uses
+  %exitcond385.not = icmp eq i64 %i.iw, %umax
+  br i1 %exitcond385.not, label %bb.z, label %bb.p, !llvm.loop !136
 
 bb.z:                                             ; preds = %bb.p, %_ZN5faiss12_GLOBAL__N_17ToWriteIiE3addEii.exit
-  %.2 = phi i64 [ %i.gz, %bb.p ], [ %i.iw, %_ZN5faiss12_GLOBAL__N_17ToWriteIiE3addEii.exit ]
+  %.2 = phi i64 [ %i.gz, %bb.p ], [ %umax, %_ZN5faiss12_GLOBAL__N_17ToWriteIiE3addEii.exit ]
   %i.ix = load i32, ptr %2, align 4, !tbaa !20
   %i.iy = sext i32 %i.ix to i64
   %i.iz = icmp slt i64 %indvars.iv.next, %i.iy
@@ -1660,8 +1662,8 @@ _ZNSt6vectorIlSaIlEEC2EmRKS0_.exit:               ; preds = %_ZSt6fill_nIPlmlET_
   %i.bd = add nsw i64 %i.bc, 1
   store i64 %i.bd, ptr %i.bb, align 8, !tbaa !13
   %i.be = add nuw i64 %.0146316, 4                ; 2 uses
-  %14 = icmp ult i64 %i.be, %i.s
-  br i1 %14, label %.lr.ph.new, label %._crit_edge, !llvm.loop !158
+  %exitcond.not.3 = icmp eq i64 %i.be, %i.s
+  br i1 %exitcond.not.3, label %._crit_edge, label %.lr.ph.new, !llvm.loop !158
 
 ._crit_edge320:                                   ; preds = %bb.d
   %i.bf = add nsw i64 %i.bu, 1                    ; 3 uses
@@ -1929,7 +1931,7 @@ bb.n:                                             ; preds = %._crit_edge323
 
 bb.o:                                             ; preds = %.lr.ph328, %bb.z
   %.0141326 = phi i64 [ 0, %.lr.ph328 ], [ %i.fj, %bb.z ] ; 4 uses
-  %.0142325 = phi i64 [ 0, %.lr.ph328 ], [ %.2, %bb.z ] ; 2 uses
+  %.0142325 = phi i64 [ 0, %.lr.ph328 ], [ %.2, %bb.z ] ; 3 uses
   %i.fg = load ptr, ptr %5, align 8, !tbaa !33    ; 2 uses
   %i.fh = getelementptr inbounds nuw [8 x i8], ptr %i.fg, i64 %.0141326
   %i.fi = load i64, ptr %i.fh, align 8, !tbaa !13 ; 2 uses
@@ -1942,6 +1944,8 @@ bb.o:                                             ; preds = %.lr.ph328, %bb.z
   %i.fp = udiv i64 %i.fn, %i.fo
   %i.fq = add i64 %.0142325, %i.fl
   %i.fr = sub i64 %i.fq, %i.fi
+  %14 = add i64 %.0142325, 1
+  %umax = tail call i64 @llvm.umax.i64(i64 %i.fp, i64 %14) ; 2 uses
   br label %bb.p
 
 bb.p:                                             ; preds = %_ZN5faiss12_GLOBAL__N_17ToWriteIlE3addEll.exit, %bb.o
@@ -2076,12 +2080,12 @@ _ZNSt6vectorIlSaIlEE17_M_realloc_insertIJRKlEEEvN9__gnu_cxx17__normal_iteratorIP
 
 _ZN5faiss12_GLOBAL__N_17ToWriteIlE3addEll.exit:   ; preds = %_ZNSt6vectorIlSaIlEE17_M_realloc_insertIJRKlEEEvN9__gnu_cxx17__normal_iteratorIPlS1_EEDpOT_.exit.i7.i, %bb.v
   %i.hl = add i64 %.0140, 1
-  %i.hm = add i64 %.1143, 1                       ; 3 uses
-  %15 = icmp ult i64 %i.hm, %i.fp
-  br i1 %15, label %bb.p, label %bb.z, !llvm.loop !165
+  %i.hm = add i64 %.1143, 1                       ; 2 uses
+  %exitcond384.not = icmp eq i64 %i.hm, %umax
+  br i1 %exitcond384.not, label %bb.z, label %bb.p, !llvm.loop !165
 
 bb.z:                                             ; preds = %bb.p, %_ZN5faiss12_GLOBAL__N_17ToWriteIlE3addEll.exit
-  %.2 = phi i64 [ %i.fr, %bb.p ], [ %i.hm, %_ZN5faiss12_GLOBAL__N_17ToWriteIlE3addEll.exit ]
+  %.2 = phi i64 [ %i.fr, %bb.p ], [ %umax, %_ZN5faiss12_GLOBAL__N_17ToWriteIlE3addEll.exit ]
   %i.hn = load i64, ptr %2, align 8, !tbaa !13
   %i.ho = icmp slt i64 %i.fj, %i.hn
   br i1 %i.ho, label %bb.o, label %._crit_edge329, !llvm.loop !166

@@ -205,10 +205,10 @@ bb.h:                                             ; preds = %bb.g
   %i.br = shl i64 %i.bo, 3                        ; 12 uses
   %i.bs = add i64 %i.bp, -1                       ; 2 uses
   %i.bt = add i64 %i.bs, %i.bo
-  %i.bu = udiv i64 %i.bt, %i.bo                   ; 3 uses
+  %i.bu = udiv i64 %i.bt, %i.bo                   ; 4 uses
   %i.bv = add i64 %i.bq, -1                       ; 2 uses
   %i.bw = add i64 %i.bv, %i.bo
-  %i.bx = udiv i64 %i.bw, %i.bo                   ; 2 uses
+  %i.bx = udiv i64 %i.bw, %i.bo                   ; 3 uses
   %i.by = add i64 %i.bs, %i.br                    ; 2 uses
   %i.bz = udiv i64 %i.by, %i.br                   ; 3 uses
   %i.ca = add i64 %i.bv, %i.br                    ; 2 uses
@@ -260,19 +260,22 @@ _ZNSt3__16vectorIjNS_9allocatorIjEEE6resizeEm.exit.i: ; preds = %bb.k, %bb.j, %b
   %i.cv = phi ptr [ %.0.i.us.i, %._crit_edge102.us.i ], [ null, %.preheader81.lr.ph.i ]
   %i.cw = phi ptr [ %i.ec, %._crit_edge102.us.i ], [ null, %.preheader81.lr.ph.i ]
   %i.cx = phi ptr [ %i.ed, %._crit_edge102.us.i ], [ null, %.preheader81.lr.ph.i ]
+  %indvars.iv127.i = phi i64 [ %indvars.iv.next128.i, %._crit_edge102.us.i ], [ 8, %.preheader81.lr.ph.i ] ; 2 uses
   %.061104.us.i = phi i64 [ %i.fh, %._crit_edge102.us.i ], [ 0, %.preheader81.lr.ph.i ] ; 3 uses
   %.062103.us.i = phi i64 [ %.2.lcssa.us.i, %._crit_edge102.us.i ], [ 1, %.preheader81.lr.ph.i ]
   %i.cy = mul i64 %.061104.us.i, %i.bz
   %i.cz = shl i64 %.061104.us.i, 3                ; 3 uses
   %i.da = add i64 %i.cz, 8
-  %.sroa.speculated66.us.i = call i64 @llvm.umin.i64(i64 %i.da, i64 %i.bx) ; 2 uses
+  %.sroa.speculated66.us.i = call i64 @llvm.umin.i64(i64 %i.da, i64 %i.bx)
   %i.db = icmp ult i64 %i.cz, %.sroa.speculated66.us.i
+  %umin129.i = call i64 @llvm.umin.i64(i64 %indvars.iv127.i, i64 %i.bx)
   br label %bb.l
 
 bb.l:                                             ; preds = %._crit_edge.us.i, %.preheader81.us.i
   %i.dc = phi ptr [ %i.cv, %.preheader81.us.i ], [ %.0.i.us.i, %._crit_edge.us.i ] ; 6 uses
   %i.dd = phi ptr [ %i.cw, %.preheader81.us.i ], [ %i.ec, %._crit_edge.us.i ] ; 6 uses
   %i.de = phi ptr [ %i.cx, %.preheader81.us.i ], [ %i.ed, %._crit_edge.us.i ] ; 3 uses
+  %indvars.iv.i = phi i64 [ 8, %.preheader81.us.i ], [ %indvars.iv.next.i, %._crit_edge.us.i ] ; 2 uses
   %.060101.us.i = phi i64 [ 0, %.preheader81.us.i ], [ %i.fg, %._crit_edge.us.i ] ; 4 uses
   %.1100.us.i = phi i64 [ %.062103.us.i, %.preheader81.us.i ], [ %.2.lcssa.us.i, %._crit_edge.us.i ] ; 2 uses
   %i.df = add i64 %.060101.us.i, %i.cy            ; 3 uses
@@ -349,27 +352,28 @@ _ZNSt3__16vectorImNS_9allocatorImEEE9push_backB8nn180100ERKm.exit.us.i: ; preds 
   %i.ei = getelementptr i8, ptr %i.eh, i64 4
   store i32 %i.ef, ptr %i.ei, align 4, !tbaa !295
   %i.ej = shl i64 %.060101.us.i, 3                ; 5 uses
-  %37 = add i64 %i.ej, 8
-  %.sroa.speculated.us.i = call i64 @llvm.umin.i64(i64 %37, i64 %i.bu) ; 4 uses
   br i1 %.not119.i, label %._crit_edge.us.i, label %.preheader80.lr.ph.us.i
 
 .preheader80.lr.ph.us.i:                          ; preds = %_ZNSt3__16vectorImNS_9allocatorImEEE9push_backB8nn180100ERKm.exit.us.i
+  %37 = add i64 %i.ej, 8
+  %.sroa.speculated.us.i = call i64 @llvm.umin.i64(i64 %37, i64 %i.bu)
   %i.ek = getelementptr [4 x i8], ptr %i.eg, i64 %i.ce
   %i.el = icmp ult i64 %i.ej, %.sroa.speculated.us.i
   %or.cond.i = and i1 %i.db, %i.el
   br i1 %or.cond.i, label %.preheader80.us.us.us.i.preheader, label %._crit_edge.us.i
 
 .preheader80.us.us.us.i.preheader:                ; preds = %.preheader80.lr.ph.us.i
+  %umin.i = call i64 @llvm.umin.i64(i64 %indvars.iv.i, i64 %i.bu) ; 3 uses
   %i.em = shl i64 %.060101.us.i, 3
-  %i.en = sub i64 %.sroa.speculated.us.i, %i.em   ; 2 uses
+  %i.en = sub i64 %umin.i, %i.em                  ; 2 uses
   %min.iters.check = icmp ult i64 %i.en, 8
-  %i.eo = and i64 %.sroa.speculated.us.i, 7       ; 2 uses
+  %i.eo = and i64 %umin.i, 7                      ; 2 uses
   %n.vec = sub nuw i64 %i.en, %i.eo               ; 3 uses
   %i.ep = add i64 %i.ej, %n.vec
   %cmp.n = icmp eq i64 %i.eo, 0
   br label %.preheader80.us.us.us.i
 
-.preheader80.us.us.us.i:                          ; preds = %.preheader80.us.us.us.i.preheader, %._crit_edge90.split.us.us.us.us.i
+.preheader80.us.us.us.i:                          ; preds = %._crit_edge90.split.us.us.us.us.i, %.preheader80.us.us.us.i.preheader
   %.05993.us.us.us.i = phi i64 [ %i.ff, %._crit_edge90.split.us.us.us.us.i ], [ 0, %.preheader80.us.us.us.i.preheader ] ; 2 uses
   %.292.us.us.us.i = phi i64 [ %.lcssa706, %._crit_edge90.split.us.us.us.us.i ], [ %i.ee, %.preheader80.us.us.us.i.preheader ]
   %i.eq = mul i64 %.05993.us.us.us.i, %i.cc
@@ -421,14 +425,14 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.fc = getelementptr [4 x i8], ptr %i.et, i64 %.087.us.us.us.us.i
   store i32 %i.fb, ptr %i.fc, align 4, !tbaa !295
   %i.fd = add nuw i64 %.087.us.us.us.us.i, 1      ; 2 uses
-  %38 = icmp ult i64 %i.fd, %.sroa.speculated.us.i
-  br i1 %38, label %scalar.ph, label %._crit_edge.us.us.us.us.i, !llvm.loop !730
+  %exitcond.not.i = icmp eq i64 %i.fd, %umin.i
+  br i1 %exitcond.not.i, label %._crit_edge.us.us.us.us.i, label %scalar.ph, !llvm.loop !730
 
 ._crit_edge.us.us.us.us.i:                        ; preds = %scalar.ph, %middle.block
   %.lcssa706 = phi i64 [ %i.eu, %middle.block ], [ %i.fa, %scalar.ph ] ; 3 uses
   %i.fe = add nuw i64 %.05889.us.us.us.us.i, 1    ; 2 uses
-  %39 = icmp ult i64 %i.fe, %.sroa.speculated66.us.i
-  br i1 %39, label %.preheader.us.us.us.us.i, label %._crit_edge90.split.us.us.us.us.i, !llvm.loop !731
+  %exitcond130.not.i = icmp eq i64 %i.fe, %umin129.i
+  br i1 %exitcond130.not.i, label %._crit_edge90.split.us.us.us.us.i, label %.preheader.us.us.us.us.i, !llvm.loop !731
 
 ._crit_edge90.split.us.us.us.us.i:                ; preds = %._crit_edge.us.us.us.us.i
   %i.ff = add nuw i64 %.05993.us.us.us.i, 1       ; 2 uses
@@ -437,14 +441,16 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
 
 ._crit_edge.us.i:                                 ; preds = %._crit_edge90.split.us.us.us.us.i, %.preheader80.lr.ph.us.i, %_ZNSt3__16vectorImNS_9allocatorImEEE9push_backB8nn180100ERKm.exit.us.i
   %.2.lcssa.us.i = phi i64 [ %i.ee, %_ZNSt3__16vectorImNS_9allocatorImEEE9push_backB8nn180100ERKm.exit.us.i ], [ %i.ee, %.preheader80.lr.ph.us.i ], [ %.lcssa706, %._crit_edge90.split.us.us.us.us.i ] ; 3 uses
-  %i.fg = add nuw nsw i64 %.060101.us.i, 1        ; 2 uses
-  %40 = icmp samesign ult i64 %i.fg, %i.bz
-  br i1 %40, label %bb.l, label %._crit_edge102.us.i, !llvm.loop !733
+  %i.fg = add nuw i64 %.060101.us.i, 1            ; 2 uses
+  %indvars.iv.next.i = add i64 %indvars.iv.i, 8
+  %exitcond132.not.i = icmp eq i64 %i.fg, %i.bz
+  br i1 %exitcond132.not.i, label %._crit_edge102.us.i, label %bb.l, !llvm.loop !733
 
 ._crit_edge102.us.i:                              ; preds = %._crit_edge.us.i
-  %i.fh = add nuw nsw i64 %.061104.us.i, 1        ; 2 uses
-  %41 = icmp samesign ult i64 %i.fh, %i.cb
-  br i1 %41, label %.preheader81.us.i, label %_ZN3jxl12_GLOBAL__N_130ComputePermutationForStreamingEmmmmRNSt3__16vectorIjNS1_9allocatorIjEEEERNS2_ImNS3_ImEEEE.exit, !llvm.loop !734
+  %i.fh = add nuw i64 %.061104.us.i, 1            ; 2 uses
+  %indvars.iv.next128.i = add i64 %indvars.iv127.i, 8
+  %exitcond133.not.i = icmp eq i64 %i.fh, %i.cb
+  br i1 %exitcond133.not.i, label %_ZN3jxl12_GLOBAL__N_130ComputePermutationForStreamingEmmmmRNSt3__16vectorIjNS1_9allocatorIjEEEERNS2_ImNS3_ImEEEE.exit, label %.preheader81.us.i, !llvm.loop !734
 
 .split.us.i:                                      ; preds = %bb.m
   call void @_ZNKSt3__16vectorImNS_9allocatorImEEE20__throw_length_errorB8nn180100Ev(ptr noundef nonnull align 8 dereferenceable(24) %24) #31

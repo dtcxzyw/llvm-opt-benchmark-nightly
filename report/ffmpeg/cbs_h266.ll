@@ -205,8 +205,7 @@ bb.ll:                                            ; preds = %bb.lh, %bb.lg
   br i1 %.not1992.i, label %.preheader1847.i, label %iter.check1986
 
 iter.check1986:                                   ; preds = %bb.ll, %bb.lj
-  %i.ayz = zext i16 %i.axo to i64                 ; 4 uses
-  %umax = call i64 @llvm.umax.i64(i64 %i.ayz, i64 1) ; 3 uses
+  %i.ayz = zext i16 %i.axo to i64                 ; 6 uses
   %min.iters.check1971 = icmp ult i16 %i.axo, 4
   br i1 %min.iters.check1971, label %.lr.ph1934.i.preheader, label %vector.main.loop.iter.check1972
 
@@ -215,8 +214,8 @@ vector.main.loop.iter.check1972:                  ; preds = %iter.check1986
   br i1 %min.iters.check1973, label %vec.epilog.ph1990, label %vector.ph1974
 
 vector.ph1974:                                    ; preds = %vector.main.loop.iter.check1972
-  %i.aza = and i64 %umax, 12
-  %n.vec1975 = and i64 %umax, 65520               ; 4 uses
+  %i.aza = and i64 %i.ayz, 12
+  %n.vec1975 = and i64 %i.ayz, 65520              ; 4 uses
   br label %vector.body1976
 
 vector.body1976:                                  ; preds = %vector.ph1974, %vector.body1976
@@ -246,7 +245,7 @@ vec.epilog.iter.check1987:                        ; preds = %middle.block1983
 vec.epilog.ph1990:                                ; preds = %vector.main.loop.iter.check1972, %vec.epilog.iter.check1987
   %vec.epilog.resume.val1991 = phi i64 [ %n.vec1975, %vec.epilog.iter.check1987 ], [ 0, %vector.main.loop.iter.check1972 ]
   %bc.merge.rdx1992 = phi i16 [ %i.azg, %vec.epilog.iter.check1987 ], [ 0, %vector.main.loop.iter.check1972 ]
-  %n.vec1993 = and i64 %umax, 65532               ; 3 uses
+  %n.vec1993 = and i64 %i.ayz, 65532              ; 3 uses
   %i.azh = insertelement <4 x i16> <i16 poison, i16 0, i16 0, i16 0>, i16 %bc.merge.rdx1992, i64 0
   br label %vec.epilog.vector.body1994
 
@@ -347,8 +346,8 @@ vec.epilog.middle.block1966:                      ; preds = %vec.epilog.vector.b
   %i.baa = load i16, ptr %i.azz, align 2, !tbaa !54
   %i.bab = add i16 %i.baa, %.014241932.i          ; 2 uses
   %indvars.iv.next2082.i = add nuw nsw i64 %indvars.iv2081.i, 1 ; 2 uses
-  %3 = icmp samesign ult i64 %indvars.iv.next2082.i, %i.ayz
-  br i1 %3, label %.lr.ph1934.i, label %.preheader1847.i, !llvm.loop !663
+  %exitcond.not = icmp eq i64 %indvars.iv.next2082.i, %i.ayz
+  br i1 %exitcond.not, label %.preheader1847.i, label %.lr.ph1934.i, !llvm.loop !663
 
 .lr.ph1938.i:                                     ; preds = %.lr.ph1938.i.preheader, %.lr.ph1938.i
   %indvars.iv2083.i = phi i64 [ %indvars.iv.next2084.i, %.lr.ph1938.i ], [ %indvars.iv2083.i.ph, %.lr.ph1938.i.preheader ] ; 2 uses
@@ -357,8 +356,8 @@ vec.epilog.middle.block1966:                      ; preds = %vec.epilog.vector.b
   %i.bad = load i16, ptr %i.bac, align 2, !tbaa !54
   %i.bae = add i16 %i.bad, %.014221937.i          ; 2 uses
   %indvars.iv.next2084.i = add nuw nsw i64 %indvars.iv2083.i, 1 ; 2 uses
-  %4 = icmp samesign ult i64 %indvars.iv.next2084.i, %i.azm
-  br i1 %4, label %.lr.ph1938.i, label %._crit_edge1939.i, !llvm.loop !664
+  %exitcond2086.not.i = icmp eq i64 %indvars.iv.next2084.i, %i.azm
+  br i1 %exitcond2086.not.i, label %._crit_edge1939.i, label %.lr.ph1938.i, !llvm.loop !664
 
 ._crit_edge1939.i:                                ; preds = %.lr.ph1938.i, %middle.block1950, %vec.epilog.middle.block1966, %.preheader1847.i
   %.01422.lcssa.i = phi i16 [ 0, %.preheader1847.i ], [ %i.azy, %vec.epilog.middle.block1966 ], [ %i.azt, %middle.block1950 ], [ %i.bae, %.lr.ph1938.i ] ; 3 uses
@@ -761,8 +760,8 @@ vec.epilog.scalar.ph2021:                         ; preds = %vec.epilog.scalar.p
   %i.bjl = load i16, ptr %i.bjk, align 2, !tbaa !54
   %i.bjm = add i16 %i.bjl, %.31979.i              ; 2 uses
   %indvars.iv.next2099.i = add nuw nsw i64 %indvars.iv2098.i, 1 ; 2 uses
-  %5 = icmp samesign ult i64 %indvars.iv.next2099.i, %.pre2143.i.a
-  br i1 %5, label %.lr.ph1980.i, label %iter.check2085, !llvm.loop !679
+  %exitcond2103.not.i = icmp eq i64 %indvars.iv.next2099.i, %.pre2143.i.a
+  br i1 %exitcond2103.not.i, label %iter.check2085, label %.lr.ph1980.i, !llvm.loop !679
 
 iter.check2085:                                   ; preds = %.lr.ph1980.i, %middle.block2049, %vec.epilog.middle.block2065, %.preheader1843.i
   %.3.lcssa.i = phi i16 [ 0, %.preheader1843.i ], [ %i.bjf, %vec.epilog.middle.block2065 ], [ %i.bja, %middle.block2049 ], [ %i.bjm, %.lr.ph1980.i ]
@@ -854,8 +853,8 @@ vec.epilog.scalar.ph2087:                         ; preds = %vec.epilog.scalar.p
   %i.bkm = load i16, ptr %gep2388.i, align 2, !tbaa !54
   %i.bkn = add i16 %i.bkm, %.01984.i              ; 2 uses
   %indvars.iv.next2101.i = add nuw nsw i64 %indvars.iv2100.i, 1
-  %.not1692.not.i = icmp samesign ult i64 %indvars.iv2100.i, %i.bjy
-  br i1 %.not1692.not.i, label %vec.epilog.scalar.ph2087, label %.loopexit2119, !llvm.loop !682
+  %exitcond2107.not.i = icmp eq i64 %indvars.iv2100.i, %i.bjy
+  br i1 %exitcond2107.not.i, label %.loopexit2119, label %vec.epilog.scalar.ph2087, !llvm.loop !682
 
 .loopexit2119:                                    ; preds = %vec.epilog.scalar.ph2087, %vec.epilog.middle.block2098, %middle.block2082
   %.lcssa1751 = phi i16 [ %i.bkl, %vec.epilog.middle.block2098 ], [ %i.bkg, %middle.block2082 ], [ %i.bkn, %vec.epilog.scalar.ph2087 ]
@@ -1258,8 +1257,8 @@ vec.epilog.middle.block2364:                      ; preds = %vec.epilog.vector.b
   %i.wf = load i16, ptr %i.we, align 2, !tbaa !54
   %i.wg = add i16 %i.wf, %.012051839              ; 2 uses
   %indvars.iv.next1988 = add nuw nsw i64 %indvars.iv1987, 1 ; 2 uses
-  %3 = icmp samesign ult i64 %indvars.iv.next1988, %i.vn
-  br i1 %3, label %.lr.ph1840, label %._crit_edge1841, !llvm.loop !774
+  %exitcond1990.not = icmp eq i64 %indvars.iv.next1988, %i.vn
+  br i1 %exitcond1990.not, label %._crit_edge1841, label %.lr.ph1840, !llvm.loop !774
 
 ._crit_edge1841:                                  ; preds = %.lr.ph1840, %middle.block2348, %vec.epilog.middle.block2364, %.preheader1751
   %.01205.lcssa = phi i16 [ 0, %.preheader1751 ], [ %i.vz, %vec.epilog.middle.block2364 ], [ %i.vu, %middle.block2348 ], [ %i.wg, %.lr.ph1840 ] ; 3 uses
@@ -1662,8 +1661,8 @@ vec.epilog.scalar.ph2417:                         ; preds = %vec.epilog.scalar.p
   %i.afc = load i16, ptr %i.afb, align 2, !tbaa !54
   %i.afd = add i16 %i.afc, %.31881                ; 2 uses
   %indvars.iv.next2003 = add nuw nsw i64 %indvars.iv2002, 1 ; 2 uses
-  %4 = icmp samesign ult i64 %indvars.iv.next2003, %.pre2034.a
-  br i1 %4, label %.lr.ph1882, label %iter.check2479, !llvm.loop !789
+  %exitcond2007.not = icmp eq i64 %indvars.iv.next2003, %.pre2034.a
+  br i1 %exitcond2007.not, label %iter.check2479, label %.lr.ph1882, !llvm.loop !789
 
 iter.check2479:                                   ; preds = %.lr.ph1882, %middle.block2444, %vec.epilog.middle.block2460, %.preheader1747
   %.3.lcssa = phi i16 [ 0, %.preheader1747 ], [ %i.aew, %vec.epilog.middle.block2460 ], [ %i.aer, %middle.block2444 ], [ %i.afd, %.lr.ph1882 ]
@@ -1755,8 +1754,8 @@ vec.epilog.scalar.ph2481:                         ; preds = %vec.epilog.scalar.p
   %i.agd = load i16, ptr %gep2216, align 2, !tbaa !54
   %i.age = add i16 %i.agd, %.01886                ; 2 uses
   %indvars.iv.next2005 = add nuw nsw i64 %indvars.iv2004, 1
-  %.not1452.not = icmp samesign ult i64 %indvars.iv2004, %i.afp
-  br i1 %.not1452.not, label %vec.epilog.scalar.ph2481, label %.loopexit2496, !llvm.loop !792
+  %exitcond2011.not = icmp eq i64 %indvars.iv2004, %i.afp
+  br i1 %exitcond2011.not, label %.loopexit2496, label %vec.epilog.scalar.ph2481, !llvm.loop !792
 
 .loopexit2496:                                    ; preds = %vec.epilog.scalar.ph2481, %vec.epilog.middle.block2492, %middle.block2476
   %.lcssa2234 = phi i16 [ %i.agc, %vec.epilog.middle.block2492 ], [ %i.afx, %middle.block2476 ], [ %i.age, %vec.epilog.scalar.ph2481 ]

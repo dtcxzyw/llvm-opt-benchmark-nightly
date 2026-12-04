@@ -1,8 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/ruff-rs/original/ruff_graph-16977beae1024313.ruff_graph.63996861029cb498-cgu.01?download=true
 inline.NumInlined: 161
 inline.NumDeleted: 90
-loop-unroll.NumCompletelyUnrolled: 1
-loop-unroll.NumUnrolled: 1
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-unknown-linux-gnu"
@@ -176,7 +174,7 @@ bb.f:                                             ; preds = %bb.ai, %bb.ah, %.in
 
 bb.g:                                             ; preds = %.noexc26
   %i.be = getelementptr i8, ptr %i.ba, i64 24
-  %.val.i = load i64, ptr %i.be, align 8, !noalias !74, !noundef !4 ; 2 uses
+  %.val.i = load i64, ptr %i.be, align 8, !noalias !74, !noundef !4 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ac), !noalias !71
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.ac, i8 0, i64 20, i1 false), !noalias !71
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ab), !noalias !71
@@ -366,20 +364,21 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECs
   %i.cu = getelementptr inbounds nuw i8, ptr %i.ag, i64 48
   %i.cv = load i16, ptr %i.cu, align 8, !alias.scope !70, !noundef !4 ; 4 uses
   %i.cw = icmp ugt i16 %i.cv, 1
-  %.pre264.i = load i64, ptr %i.bg, align 8, !noalias !71 ; 6 uses
+  %.pre264.i = load i64, ptr %i.bg, align 8, !noalias !71 ; 7 uses
   br i1 %i.cw, label %bb.w, label %bb.x
 
 bb.w:                                             ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECs8yaccCKGz54_10ruff_graph.exit.i
   %i.cx = icmp sgt i64 %.pre264.i, -1
   call void @llvm.assume(i1 %i.cx)
-  %i.cy = zext i16 %i.cv to i64                   ; 8 uses
-  %i.cz = add i64 %.pre264.i, %i.cr
+  %i.cy = zext i16 %i.cv to i64                   ; 7 uses
+  %i.cz = add i64 %.pre264.i, %i.cr               ; 2 uses
   %i.da = urem i64 %i.cz, %i.cy                   ; 2 uses
+  %5 = udiv i64 %i.cz, %i.cy                      ; 2 uses
   %i.db = icmp eq i64 %i.da, 0
-  br i1 %i.db, label %bb.x, label %5
+  br i1 %i.db, label %bb.x, label %bb.z
 
-bb.x:                                             ; preds = %bb.aj, %21, %bb.w, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECs8yaccCKGz54_10ruff_graph.exit.i
-  %i.dc = phi i64 [ %.pre264.i, %21 ], [ %.pre.i, %bb.aj ], [ %.pre264.i, %bb.w ], [ %.pre264.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECs8yaccCKGz54_10ruff_graph.exit.i ] ; 3 uses
+bb.x:                                             ; preds = %bb.aj, %bb.z, %bb.w, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECs8yaccCKGz54_10ruff_graph.exit.i
+  %i.dc = phi i64 [ %.pre264.i, %bb.z ], [ %.pre.i, %bb.aj ], [ %.pre264.i, %bb.w ], [ %.pre264.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECs8yaccCKGz54_10ruff_graph.exit.i ] ; 3 uses
   %i.dd = icmp sgt i64 %i.dc, -1
   call void @llvm.assume(i1 %i.dd)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.u), !noalias !71
@@ -390,47 +389,30 @@ bb.x:                                             ; preds = %bb.aj, %21, %bb.w, 
 bb.y:                                             ; preds = %bb.ae
   unreachable
 
-5:                                                ; preds = %bb.w
-  %6 = sub nuw nsw i64 %i.cy, %i.da               ; 3 uses
-  %7 = icmp samesign ult i64 %6, 6
-  br i1 %7, label %8, label %21
+bb.z:                                             ; preds = %bb.w
+  %6 = sub nuw nsw i64 %i.cy, %i.da
+  %7 = add i64 %.val.i, %3
+  %8 = add i64 %7, %.pre264.i                     ; 2 uses
+  %umax.i = call i64 @llvm.umax.i64(i64 %6, i64 6)
+  %.neg.i = xor i64 %5, -1
+  %.neg276.i = mul i64 %.neg.i, %i.cy
+  %9 = add nuw nsw i64 %i.cy, 29
+  %10 = add i64 %9, %8
+  %11 = add i64 %10, %umax.i
+  %12 = add i64 %11, %.neg276.i
+  %13 = udiv i64 %12, %i.cy
+  %14 = add nuw i64 %5, 1
+  %i.df = add nuw i64 %14, %13
+  %15 = mul i64 %i.df, %i.cy
+  %reass.sub = sub i64 %15, %8                    ; 2 uses
+  %16 = add i64 %reass.sub, -30
+  %i.dg = add nuw i64 %16, %.pre264.i
+  %17 = icmp ugt i64 %i.dg, 65535
+  br i1 %17, label %bb.x, label %bb.aa
 
-8:                                                ; preds = %5
-  %9 = add nuw nsw i64 %6, %i.cy                  ; 3 uses
-  %10 = icmp samesign ult i64 %9, 6
-  br i1 %10, label %11, label %21
-
-11:                                               ; preds = %8
-  %12 = add nuw nsw i64 %9, %i.cy                 ; 3 uses
-  %13 = icmp samesign ult i64 %12, 6
-  br i1 %13, label %14, label %21
-
-14:                                               ; preds = %11
-  %15 = add nuw nsw i64 %12, %i.cy                ; 3 uses
-  %16 = icmp samesign ult i64 %15, 6
-  br i1 %16, label %17, label %21
-
-17:                                               ; preds = %14
-  %18 = add nuw nsw i64 %15, %i.cy                ; 3 uses
-  %19 = icmp samesign ult i64 %18, 6
-  br i1 %19, label %bb.z, label %21
-
-bb.z:                                             ; preds = %17
-  %i.df = add nuw nsw i64 %18, %i.cy              ; 3 uses
-  %20 = icmp samesign ult i64 %i.df, 6
-  %i.dg = add nuw nsw i64 %i.df, %i.cy
-  %spec.select = select i1 %20, i64 %i.dg, i64 %i.df
-  br label %21
-
-21:                                               ; preds = %bb.z, %17, %14, %11, %8, %5
-  %.sroa.018.0.i.lcssa = phi i64 [ %6, %5 ], [ %9, %8 ], [ %12, %11 ], [ %15, %14 ], [ %18, %17 ], [ %spec.select, %bb.z ] ; 2 uses
-  %22 = add nuw i64 %.sroa.018.0.i.lcssa, %.pre264.i
-  %23 = icmp ugt i64 %22, 65535
-  br i1 %23, label %bb.x, label %bb.aa
-
-bb.aa:                                            ; preds = %21
+bb.aa:                                            ; preds = %bb.z
   call void @llvm.lifetime.start.p0(ptr nonnull %i.w), !noalias !71
-  %i.dh = add nsw i64 %.sroa.018.0.i.lcssa, -4    ; 2 uses
+  %i.dh = add i64 %reass.sub, -34                 ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !82)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !83
   invoke void @_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCs8yaccCKGz54_10ruff_graph(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.e, i64 noundef range(i64 -65536, 65537) %i.dh, i1 noundef zeroext true, i64 noundef 1, i64 noundef 1)
@@ -833,10 +815,10 @@ declare void @llvm.experimental.noalias.scope.decl(metadata) #16
 declare i8 @llvm.umax.i8(i8, i8) #17
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i16 @llvm.umax.i16(i16, i16) #17
+declare i64 @llvm.umax.i64(i64, i64) #17
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umax.i64(i64, i64) #17
+declare i16 @llvm.umax.i16(i16, i16) #17
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #17

@@ -205,8 +205,8 @@ _ZNSt6vectorISt10unique_ptrIN4LIEF5MachO19IndirectBindingInfoESt14default_delete
 
 bb.l:                                             ; preds = %bb.h, %_ZNSt6vectorISt10unique_ptrIN4LIEF5MachO19IndirectBindingInfoESt14default_deleteIS3_EESaIS6_EE17_M_realloc_insertIJS6_EEEvN9__gnu_cxx17__normal_iteratorIPS6_S8_EEDpOT_.exit
   %i.dx = add nuw nsw i64 %.0120, 1               ; 2 uses
-  %.not60 = icmp samesign ult i64 %i.dx, %i.ao
-  br i1 %.not60, label %bb.e, label %.loopexit, !llvm.loop !1962
+  %exitcond.not = icmp eq i64 %i.dx, %i.ao
+  br i1 %exitcond.not, label %.loopexit, label %bb.e, !llvm.loop !1962
 
 .loopexit:                                        ; preds = %bb.l, %.thread, %bb.d, %.lr.ph124
   %i.dy = getelementptr inbounds nuw i8, ptr %.sroa.474.0123, i64 8
@@ -609,8 +609,8 @@ _ZNSt6vectorISt10unique_ptrIN4LIEF5MachO19IndirectBindingInfoESt14default_delete
 
 bb.l:                                             ; preds = %bb.h, %_ZNSt6vectorISt10unique_ptrIN4LIEF5MachO19IndirectBindingInfoESt14default_deleteIS3_EESaIS6_EE17_M_realloc_insertIJS6_EEEvN9__gnu_cxx17__normal_iteratorIPS6_S8_EEDpOT_.exit
   %i.dx = add nuw nsw i64 %.0120, 1               ; 2 uses
-  %.not60 = icmp samesign ult i64 %i.dx, %i.ao
-  br i1 %.not60, label %bb.e, label %.loopexit, !llvm.loop !2672
+  %exitcond.not = icmp eq i64 %i.dx, %i.ao
+  br i1 %exitcond.not, label %.loopexit, label %bb.e, !llvm.loop !2672
 
 .loopexit:                                        ; preds = %bb.l, %.thread, %bb.d, %.lr.ph124
   %i.dy = getelementptr inbounds nuw i8, ptr %.sroa.474.0123, i64 8

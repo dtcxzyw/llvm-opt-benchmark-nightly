@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.g
   %i.fp = lshr i64 %i.fo, 3
   %i.fq = getelementptr inbounds nuw i8, ptr %0, i64 %i.fp ; 2 uses
   %i.fr = getelementptr inbounds i8, ptr %i.fq, i64 -7
-  %i.fs = udiv i64 56, %i.fm                      ; 5 uses
+  %i.fs = udiv i64 56, %i.fm                      ; 7 uses
   %i.ft = udiv i64 %3, %i.fs
   %i.fu = icmp ule i64 %i.fs, %3
   %i.fv = icmp ugt i64 %i.fo, 63
@@ -213,6 +213,8 @@ bb.i:                                             ; preds = %bb.g
   br i1 %i.fw, label %.preheader.i35.preheader, label %._crit_edge.i28
 
 .preheader.i35.preheader:                         ; preds = %bb.i
+  %5 = trunc nuw nsw i64 %i.fs to i32
+  %6 = mul i32 %4, %5
   %min.iters.check = icmp ugt i32 %4, 14
   %n.vec = and i64 %i.fs, 60                      ; 5 uses
   %broadcast.splatinsert = insertelement <2 x i32> poison, i32 %4, i64 0
@@ -225,17 +227,17 @@ bb.i:                                             ; preds = %bb.g
   %cmp.n = icmp eq i64 %i.fs, %n.vec
   br label %.preheader.i35
 
-.preheader.i35:                                   ; preds = %.preheader.i35.preheader, %.loopexit
-  %.096.i = phi ptr [ %i.gw, %.loopexit ], [ %0, %.preheader.i35.preheader ] ; 2 uses
-  %.07095.i = phi i64 [ %i.hb, %.loopexit ], [ 0, %.preheader.i35.preheader ]
-  %.07194.i = phi i32 [ %i.ha, %.loopexit ], [ 0, %.preheader.i35.preheader ] ; 3 uses
-  %.07493.i = phi i64 [ %.lcssa72, %.loopexit ], [ 0, %.preheader.i35.preheader ] ; 3 uses
-  %.07792.i = phi i64 [ %i.gz, %.loopexit ], [ 0, %.preheader.i35.preheader ] ; 2 uses
+.preheader.i35:                                   ; preds = %.loopexit, %.preheader.i35.preheader
+  %.096.i = phi ptr [ %0, %.preheader.i35.preheader ], [ %i.gw, %.loopexit ] ; 2 uses
+  %.07095.i = phi i64 [ 0, %.preheader.i35.preheader ], [ %i.hb, %.loopexit ]
+  %.07194.i = phi i32 [ 0, %.preheader.i35.preheader ], [ %i.ha, %.loopexit ] ; 4 uses
+  %.07493.i = phi i64 [ 0, %.preheader.i35.preheader ], [ %7, %.loopexit ] ; 4 uses
+  %.07792.i = phi i64 [ 0, %.preheader.i35.preheader ], [ %i.gz, %.loopexit ] ; 2 uses
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.preheader.i35
-  %i.gb = add nuw nsw i32 %.07194.i, %i.fy        ; 2 uses
-  %i.gc = add i64 %.07493.i, %n.vec               ; 2 uses
+  %i.gb = add nuw nsw i32 %.07194.i, %i.fy
+  %i.gc = add i64 %.07493.i, %n.vec
   %i.gd = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.07792.i, i64 0
   %broadcast.splatinsert76 = insertelement <2 x i32> poison, i32 %.07194.i, i64 0
   %broadcast.splat77 = shufflevector <2 x i32> %broadcast.splatinsert76, <2 x i32> poison, <2 x i32> zeroinitializer
@@ -280,7 +282,7 @@ scalar.ph.preheader:                              ; preds = %.preheader.i35, %mi
 
 ._crit_edge.i28:                                  ; preds = %.loopexit, %bb.i
   %.077.lcssa.i = phi i64 [ 0, %bb.i ], [ %i.gz, %.loopexit ] ; 2 uses
-  %.074.lcssa.i = phi i64 [ 0, %bb.i ], [ %.lcssa72, %.loopexit ] ; 2 uses
+  %.074.lcssa.i = phi i64 [ 0, %bb.i ], [ %7, %.loopexit ] ; 2 uses
   %.071.lcssa.i = phi i32 [ 0, %bb.i ], [ %i.ha, %.loopexit ] ; 2 uses
   %.0.lcssa.i = phi ptr [ %0, %bb.i ], [ %i.gw, %.loopexit ] ; 2 uses
   %i.gr = sub nsw i32 63, %4
@@ -289,17 +291,17 @@ scalar.ph.preheader:                              ; preds = %.preheader.i35, %mi
   br i1 %i.gs, label %.lr.ph.i29, label %._crit_edge105.i
 
 .loopexit:                                        ; preds = %scalar.ph, %middle.block
-  %.lcssa72 = phi i64 [ %i.gc, %middle.block ], [ %i.hf, %scalar.ph ] ; 2 uses
-  %.lcssa71 = phi i64 [ %i.gq, %middle.block ], [ %i.hl, %scalar.ph ] ; 2 uses
-  %.lcssa70 = phi i32 [ %i.gb, %middle.block ], [ %i.hm, %scalar.ph ] ; 2 uses
-  store i64 %.lcssa71, ptr %.096.i, align 1
-  %i.gu = sdiv i32 %.lcssa70, 8                   ; 2 uses
+  %.lcssa72 = phi i64 [ %i.gq, %middle.block ], [ %i.hl, %scalar.ph ] ; 2 uses
+  %7 = add i64 %.07493.i, %i.fs                   ; 2 uses
+  %8 = add i32 %.07194.i, %6                      ; 2 uses
+  store i64 %.lcssa72, ptr %.096.i, align 1
+  %i.gu = sdiv i32 %8, 8                          ; 2 uses
   %i.gv = sext i32 %i.gu to i64
   %i.gw = getelementptr inbounds i8, ptr %.096.i, i64 %i.gv ; 3 uses
   %i.gx = shl nsw i32 %i.gu, 3
   %i.gy = zext nneg i32 %i.gx to i64
-  %i.gz = lshr i64 %.lcssa71, %i.gy               ; 2 uses
-  %i.ha = and i32 %.lcssa70, 7                    ; 2 uses
+  %i.gz = lshr i64 %.lcssa72, %i.gy               ; 2 uses
+  %i.ha = and i32 %8, 7                           ; 2 uses
   %i.hb = add nuw i64 %.07095.i, 1                ; 2 uses
   %i.hc = icmp ult i64 %i.hb, %i.ft
   %i.hd = icmp ult ptr %i.gw, %i.fr
@@ -311,17 +313,17 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %.17290.i = phi i32 [ %i.hm, %scalar.ph ], [ %.17290.i.ph, %scalar.ph.preheader ] ; 2 uses
   %.17589.i = phi i64 [ %i.hf, %scalar.ph ], [ %.17589.i.ph, %scalar.ph.preheader ] ; 2 uses
   %.17888.i = phi i64 [ %i.hl, %scalar.ph ], [ %.17888.i.ph, %scalar.ph.preheader ]
-  %i.hf = add i64 %.17589.i, 1                    ; 2 uses
+  %i.hf = add i64 %.17589.i, 1
   %i.hg = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %.17589.i
   %i.hh = load i32, ptr %i.hg, align 4, !tbaa !25
   %i.hi = zext i32 %i.hh to i64
   %i.hj = zext nneg i32 %.17290.i to i64
   %i.hk = shl i64 %i.hi, %i.hj
   %i.hl = or i64 %i.hk, %.17888.i                 ; 2 uses
-  %i.hm = add nsw i32 %.17290.i, %4               ; 2 uses
+  %i.hm = add nsw i32 %.17290.i, %4
   %i.hn = add nuw nsw i64 %.06991.i, 1            ; 2 uses
-  %5 = icmp samesign ult i64 %i.hn, %i.fs
-  br i1 %5, label %scalar.ph, label %.loopexit, !llvm.loop !67
+  %exitcond.not.i35 = icmp eq i64 %i.hn, %i.fs
+  br i1 %exitcond.not.i35, label %.loopexit, label %scalar.ph, !llvm.loop !67
 
 .lr.ph.i29:                                       ; preds = %._crit_edge.i28, %bb.m
   %.1103.i = phi ptr [ %.2.i, %bb.m ], [ %.0.lcssa.i, %._crit_edge.i28 ] ; 9 uses
@@ -724,7 +726,7 @@ bb.e:                                             ; preds = %ZS_bitpackEncodeEdg
   %i.hm = tail call i64 @llvm.usub.sat.i64(i64 range(i64 0, 2305843009213693952) %i.hl, i64 7)
   %i.hn = getelementptr inbounds nuw i8, ptr %0, i64 %i.hm ; 4 uses
   %i.ho = getelementptr inbounds nuw i8, ptr %0, i64 %i.hl
-  %i.hp = and i64 %i.hi, 4294967295               ; 9 uses
+  %i.hp = and i64 %i.hi, 4294967295               ; 10 uses
   %i.hq = icmp samesign ult i64 %i.hp, 57
   br i1 %i.hq, label %bb.f, label %.lr.ph.i19
 
@@ -738,7 +740,7 @@ bb.e:                                             ; preds = %ZS_bitpackEncodeEdg
 bb.f:                                             ; preds = %bb.e
   %.rhs.trunc.i = trunc i32 %4 to i8              ; 2 uses
   %i.hu = udiv i8 56, %.rhs.trunc.i
-  %.zext.i = zext nneg i8 %i.hu to i64            ; 5 uses
+  %.zext.i = zext nneg i8 %i.hu to i64            ; 8 uses
   %i.hv = urem i64 %3, %.zext.i
   %i.hw = sub nuw i64 %3, %i.hv
   %.not123.i = icmp ult i64 %3, %.zext.i
@@ -747,6 +749,7 @@ bb.f:                                             ; preds = %bb.e
 .preheader93.lr.ph.i:                             ; preds = %bb.f
   %notmask.i.i = shl nsw i64 -1, %i.hp
   %i.hx = xor i64 %notmask.i.i, -1                ; 2 uses
+  %6 = mul nuw nsw i64 %i.hp, %.zext.i
   %min.iters.check = icmp ugt i8 %.rhs.trunc.i, 14
   %n.vec = and i64 %.zext.i, 60                   ; 4 uses
   %broadcast.splatinsert = insertelement <2 x i64> poison, i64 %i.hp, i64 0
@@ -761,11 +764,12 @@ bb.f:                                             ; preds = %bb.e
   br label %.preheader93.i
 
 .preheader93.i:                                   ; preds = %ZS_BitCStreamFF_flush.exit.i, %.preheader93.lr.ph.i
+  %indvars.iv.i = phi i64 [ %.zext.i, %.preheader93.lr.ph.i ], [ %indvars.iv.next.i, %ZS_BitCStreamFF_flush.exit.i ] ; 2 uses
   %.034111.i = phi i64 [ 0, %.preheader93.lr.ph.i ], [ %i.ib, %ZS_BitCStreamFF_flush.exit.i ] ; 5 uses
-  %.sroa.24.0110.i = phi i64 [ 0, %.preheader93.lr.ph.i ], [ %.sroa.24.5.i, %ZS_BitCStreamFF_flush.exit.i ] ; 4 uses
+  %.sroa.24.0110.i = phi i64 [ 0, %.preheader93.lr.ph.i ], [ %.sroa.24.5.i, %ZS_BitCStreamFF_flush.exit.i ] ; 5 uses
   %.sroa.45.0109.i = phi ptr [ %0, %.preheader93.lr.ph.i ], [ %.sroa.45.3.i, %ZS_BitCStreamFF_flush.exit.i ] ; 4 uses
   %.sroa.0.0108.i = phi i64 [ 0, %.preheader93.lr.ph.i ], [ %.sroa.0.5.i, %ZS_BitCStreamFF_flush.exit.i ] ; 3 uses
-  %i.ib = add i64 %.034111.i, %.zext.i            ; 5 uses
+  %i.ib = add i64 %.034111.i, %.zext.i            ; 4 uses
   %i.ic = icmp ult i64 %.034111.i, %i.ib
   br i1 %i.ic, label %.lr.ph104.i.preheader, label %._crit_edge.i
 
@@ -774,7 +778,7 @@ bb.f:                                             ; preds = %bb.e
 
 vector.ph:                                        ; preds = %.lr.ph104.i.preheader
   %i.id = add i64 %.034111.i, %n.vec
-  %i.ie = add i64 %.sroa.24.0110.i, %i.hy         ; 2 uses
+  %i.ie = add i64 %.sroa.24.0110.i, %i.hy
   %i.if = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.0108.i, i64 0
   %broadcast.splatinsert48 = insertelement <2 x i64> poison, i64 %.sroa.24.0110.i, i64 0
   %broadcast.splat49 = shufflevector <2 x i64> %broadcast.splatinsert48, <2 x i64> poison, <2 x i32> zeroinitializer
@@ -806,7 +810,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
 middle.block:                                     ; preds = %vector.body
   %bin.rdx = or <2 x i64> %i.io, %i.in
   %i.iq = tail call i64 @llvm.vector.reduce.or.v2i64(<2 x i64> %bin.rdx) ; 2 uses
-  br i1 %cmp.n, label %._crit_edge.i, label %.lr.ph104.i.preheader119
+  br i1 %cmp.n, label %._crit_edge.loopexit.i, label %.lr.ph104.i.preheader119
 
 .lr.ph104.i.preheader119:                         ; preds = %.lr.ph104.i.preheader, %middle.block
   %.033103.i.ph = phi i64 [ %.034111.i, %.lr.ph104.i.preheader ], [ %i.id, %middle.block ]
@@ -881,9 +885,14 @@ scalar.ph53.preheader:                            ; preds = %.lr.ph119.i, %middl
   %.sroa.0.2116.i.ph = phi i64 [ %.sroa.0.0.lcssa.i, %.lr.ph119.i ], [ %i.jk, %middle.block74 ]
   br label %scalar.ph53
 
-._crit_edge.i:                                    ; preds = %.lr.ph104.i, %middle.block, %.preheader93.i
-  %.sroa.0.1.lcssa.i = phi i64 [ %.sroa.0.0108.i, %.preheader93.i ], [ %i.iq, %middle.block ], [ %i.jv, %.lr.ph104.i ] ; 3 uses
-  %.sroa.24.1.lcssa.i = phi i64 [ %.sroa.24.0110.i, %.preheader93.i ], [ %i.ie, %middle.block ], [ %i.jw, %.lr.ph104.i ] ; 4 uses
+._crit_edge.loopexit.i:                           ; preds = %.lr.ph104.i, %middle.block
+  %.lcssa40 = phi i64 [ %i.iq, %middle.block ], [ %i.jv, %.lr.ph104.i ]
+  %7 = add i64 %.sroa.24.0110.i, %6
+  br label %._crit_edge.i
+
+._crit_edge.i:                                    ; preds = %._crit_edge.loopexit.i, %.preheader93.i
+  %.sroa.0.1.lcssa.i = phi i64 [ %.sroa.0.0108.i, %.preheader93.i ], [ %.lcssa40, %._crit_edge.loopexit.i ] ; 3 uses
+  %.sroa.24.1.lcssa.i = phi i64 [ %.sroa.24.0110.i, %.preheader93.i ], [ %7, %._crit_edge.loopexit.i ] ; 4 uses
   %.not.i.i = icmp ult ptr %.sroa.45.0109.i, %i.hn
   br i1 %.not.i.i, label %bb.g, label %ZS_BitCStreamFF_flush.exit.i
 
@@ -901,6 +910,7 @@ ZS_BitCStreamFF_flush.exit.i:                     ; preds = %bb.g, %._crit_edge.
   %.sroa.45.3.i = phi ptr [ %i.jm, %bb.g ], [ %.sroa.45.0109.i, %._crit_edge.i ] ; 2 uses
   %.sroa.24.5.i = phi i64 [ %i.jn, %bb.g ], [ %.sroa.24.1.lcssa.i, %._crit_edge.i ] ; 2 uses
   %i.jq = icmp ult i64 %i.ib, %i.hw
+  %indvars.iv.next.i = add i64 %indvars.iv.i, %.zext.i
   br i1 %i.jq, label %.preheader93.i, label %.preheader.i21, !llvm.loop !94
 
 .lr.ph104.i:                                      ; preds = %.lr.ph104.i.preheader119, %.lr.ph104.i
@@ -912,10 +922,10 @@ ZS_BitCStreamFF_flush.exit.i:                     ; preds = %bb.g, %._crit_edge.
   %i.jt = and i64 %i.js, %i.hx
   %i.ju = shl i64 %i.jt, %.sroa.24.1102.i
   %i.jv = or i64 %i.ju, %.sroa.0.1101.i           ; 2 uses
-  %i.jw = add i64 %.sroa.24.1102.i, %i.hp         ; 2 uses
+  %i.jw = add i64 %.sroa.24.1102.i, %i.hp
   %i.jx = add nuw i64 %.033103.i, 1               ; 2 uses
-  %6 = icmp ult i64 %i.jx, %i.ib
-  br i1 %6, label %.lr.ph104.i, label %._crit_edge.i, !llvm.loop !95
+  %exitcond128.not.i = icmp eq i64 %i.jx, %indvars.iv.i
+  br i1 %exitcond128.not.i, label %._crit_edge.loopexit.i, label %.lr.ph104.i, !llvm.loop !95
 
 scalar.ph53:                                      ; preds = %scalar.ph53.preheader, %scalar.ph53
   %.1118.i = phi i64 [ %i.ke, %scalar.ph53 ], [ %.1118.i.ph, %scalar.ph53.preheader ] ; 2 uses
@@ -1318,46 +1328,40 @@ ZL_readLE64_N.exit.i29:                           ; preds = %.lr.ph.i.i36, %.lr.
 .preheader.lr.ph.i:                               ; preds = %ZL_readLE64_N.exit.i29
   %i.ho = trunc nuw nsw i64 %i.gb to i32
   %i.hp = mul nsw i32 %4, %i.ho
-  %xtraiter = and i64 %i.gb, 3                    ; 3 uses
-  %5 = icmp ugt i32 %4, 14
-  %unroll_iter = and i64 %i.gb, 60
+  %xtraiter = and i64 %i.gb, 3                    ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
-  %lcmp.mod154 = icmp ne i64 %xtraiter, 0
+  %5 = icmp ugt i32 %4, 14
   br label %.preheader.i30
 
 .preheader.i30:                                   ; preds = %bb.o, %.preheader.lr.ph.i
   %.076133.i = phi i64 [ 0, %.preheader.lr.ph.i ], [ %i.jj, %bb.o ]
   %.077132.i = phi i32 [ 0, %.preheader.lr.ph.i ], [ %i.hz, %bb.o ]
-  %.078131.i = phi i64 [ 0, %.preheader.lr.ph.i ], [ %.lcssa145, %bb.o ] ; 2 uses
+  %.078131.i = phi i64 [ 0, %.preheader.lr.ph.i ], [ %6, %bb.o ] ; 3 uses
   %.082130.i = phi i64 [ %i.hn, %.preheader.lr.ph.i ], [ %i.ji, %bb.o ] ; 2 uses
   %.086129.i = phi ptr [ %2, %.preheader.lr.ph.i ], [ %i.hy, %bb.o ]
-  br i1 %5, label %.epil.preheader, label %.preheader.i30.new
+  %6 = add i64 %.078131.i, %i.gb                  ; 4 uses
+  br i1 %lcmp.mod.not, label %.prol.loopexit, label %bb.m
 
-.unr-lcssa:                                       ; preds = %.preheader.i30.new
-  br i1 %lcmp.mod.not, label %.epilog-lcssa, label %.epil.preheader
-
-.epil.preheader:                                  ; preds = %.unr-lcssa, %.preheader.i30
-  %.179127.i.epil.init = phi i64 [ %.078131.i, %.preheader.i30 ], [ %i.ir, %.unr-lcssa ]
-  %.183126.i.epil.init = phi i64 [ %.082130.i, %.preheader.i30 ], [ %i.iu, %.unr-lcssa ]
-  tail call void @llvm.assume(i1 %lcmp.mod154)
-  br label %bb.m
-
-bb.m:                                             ; preds = %bb.m, %.epil.preheader
-  %.179127.i.epil = phi i64 [ %.179127.i.epil.init, %.epil.preheader ], [ %i.hs, %bb.m ] ; 2 uses
-  %.183126.i.epil = phi i64 [ %.183126.i.epil.init, %.epil.preheader ], [ %i.hu, %bb.m ] ; 2 uses
-  %epil.iter = phi i64 [ 0, %.epil.preheader ], [ %epil.iter.next, %bb.m ]
+bb.m:                                             ; preds = %.preheader.i30, %bb.m
+  %.179127.i.epil = phi i64 [ %i.hs, %bb.m ], [ %.078131.i, %.preheader.i30 ] ; 2 uses
+  %.183126.i.epil = phi i64 [ %i.hu, %bb.m ], [ %.082130.i, %.preheader.i30 ] ; 2 uses
+  %epil.iter = phi i64 [ %epil.iter.next, %bb.m ], [ 0, %.preheader.i30 ]
   %i.hq = and i64 %.183126.i.epil, %i.gd
   %i.hr = trunc i64 %i.hq to i32
   %i.hs = add i64 %.179127.i.epil, 1              ; 2 uses
   %i.ht = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.179127.i.epil
   store i32 %i.hr, ptr %i.ht, align 4, !tbaa !25
-  %i.hu = lshr i64 %.183126.i.epil, %i.a
+  %i.hu = lshr i64 %.183126.i.epil, %i.a          ; 2 uses
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %.epilog-lcssa, label %bb.m, !llvm.loop !144
+  br i1 %epil.iter.cmp.not, label %.prol.loopexit, label %bb.m, !llvm.loop !144
 
-.epilog-lcssa:                                    ; preds = %bb.m, %.unr-lcssa
-  %.lcssa145 = phi i64 [ %i.ir, %.unr-lcssa ], [ %i.hs, %bb.m ] ; 3 uses
+.prol.loopexit:                                   ; preds = %bb.m, %.preheader.i30
+  %.179127.i.unr = phi i64 [ %.078131.i, %.preheader.i30 ], [ %i.hs, %bb.m ]
+  %.183126.i.unr = phi i64 [ %.082130.i, %.preheader.i30 ], [ %i.hu, %bb.m ]
+  br i1 %5, label %.epilog-lcssa, label %.preheader.i30.new
+
+.epilog-lcssa:                                    ; preds = %.preheader.i30.new, %.prol.loopexit
   %i.hv = add nsw i32 %.077132.i, %i.hp           ; 2 uses
   %i.hw = sdiv i32 %i.hv, 8
   %i.hx = sext i32 %i.hw to i64
@@ -1366,37 +1370,35 @@ bb.m:                                             ; preds = %bb.m, %.epil.prehea
   %i.ia = icmp ult ptr %i.hy, %i.gf
   br i1 %i.ia, label %bb.o, label %bb.n, !prof !30
 
-.preheader.i30.new:                               ; preds = %.preheader.i30, %.preheader.i30.new
-  %.179127.i = phi i64 [ %i.ir, %.preheader.i30.new ], [ %.078131.i, %.preheader.i30 ] ; 5 uses
-  %.183126.i.a = phi i64 [ %i.iu, %.preheader.i30.new ], [ %.082130.i, %.preheader.i30 ] ; 2 uses
-  %niter = phi i64 [ %niter.next.3, %.preheader.i30.new ], [ 0, %.preheader.i30 ]
-  %i.ib = and i64 %.183126.i.a, %i.gd
+.preheader.i30.new:                               ; preds = %.prol.loopexit, %.preheader.i30.new
+  %.183126.i.a = phi i64 [ %i.ir, %.preheader.i30.new ], [ %.179127.i.unr, %.prol.loopexit ] ; 5 uses
+  %niter = phi i64 [ %i.iu, %.preheader.i30.new ], [ %.183126.i.unr, %.prol.loopexit ] ; 2 uses
+  %i.ib = and i64 %niter, %i.gd
   %i.ic = trunc nuw i64 %i.ib to i32
-  %i.id = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.179127.i
+  %i.id = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.183126.i.a
   store i32 %i.ic, ptr %i.id, align 4, !tbaa !25
-  %i.ie = lshr i64 %.183126.i.a, %i.a             ; 2 uses
+  %i.ie = lshr i64 %niter, %i.a                   ; 2 uses
   %i.if = and i64 %i.ie, %i.gd
   %i.ig = trunc nuw i64 %i.if to i32
-  %i.ih = getelementptr [4 x i8], ptr %0, i64 %.179127.i
+  %i.ih = getelementptr [4 x i8], ptr %0, i64 %.183126.i.a
   %i.ii = getelementptr i8, ptr %i.ih, i64 4
   store i32 %i.ig, ptr %i.ii, align 4, !tbaa !25
   %i.ij = lshr i64 %i.ie, %i.a                    ; 2 uses
   %i.ik = and i64 %i.ij, %i.gd
   %i.il = trunc nuw i64 %i.ik to i32
-  %i.im = getelementptr [4 x i8], ptr %0, i64 %.179127.i
+  %i.im = getelementptr [4 x i8], ptr %0, i64 %.183126.i.a
   %i.in = getelementptr i8, ptr %i.im, i64 8
   store i32 %i.il, ptr %i.in, align 4, !tbaa !25
   %i.io = lshr i64 %i.ij, %i.a                    ; 2 uses
   %i.ip = and i64 %i.io, %i.gd
   %i.iq = trunc nuw i64 %i.ip to i32
-  %i.ir = add i64 %.179127.i, 4                   ; 3 uses
-  %i.is = getelementptr [4 x i8], ptr %0, i64 %.179127.i
+  %i.ir = add i64 %.183126.i.a, 4                 ; 2 uses
+  %i.is = getelementptr [4 x i8], ptr %0, i64 %.183126.i.a
   %i.it = getelementptr i8, ptr %i.is, i64 12
   store i32 %i.iq, ptr %i.it, align 4, !tbaa !25
-  %i.iu = lshr i64 %i.io, %i.a                    ; 2 uses
-  %niter.next.3 = add i64 %niter, 4               ; 2 uses
-  %niter.ncmp.3.not = icmp eq i64 %niter.next.3, %unroll_iter
-  br i1 %niter.ncmp.3.not, label %.unr-lcssa, label %.preheader.i30.new, !llvm.loop !145
+  %i.iu = lshr i64 %i.io, %i.a
+  %niter.ncmp.3.not = icmp eq i64 %i.ir, %6
+  br i1 %niter.ncmp.3.not, label %.epilog-lcssa, label %.preheader.i30.new, !llvm.loop !145
 
 bb.n:                                             ; preds = %.epilog-lcssa
   %i.iv = ptrtoint ptr %i.ge to i64
@@ -1429,13 +1431,13 @@ bb.o:                                             ; preds = %.epilog-lcssa
   %i.jh = zext nneg i32 %i.hz to i64
   %i.ji = lshr i64 %.val98.i, %i.jh               ; 2 uses
   %i.jj = add nuw i64 %.076133.i, 1               ; 2 uses
-  %6 = icmp ult i64 %i.jj, %i.gc
-  br i1 %6, label %.preheader.i30, label %.loopexit117.i, !llvm.loop !147
+  %exitcond151.not.i = icmp eq i64 %i.jj, %i.gc
+  br i1 %exitcond151.not.i, label %.loopexit117.i, label %.preheader.i30, !llvm.loop !147
 
 .loopexit117.i:                                   ; preds = %bb.o, %ZL_readLE64_N.exit.i29, %.loopexit116.i
   %.187.i = phi ptr [ %2, %ZL_readLE64_N.exit.i29 ], [ %i.hy, %.loopexit116.i ], [ %i.hy, %bb.o ]
   %.385.i = phi i64 [ %i.hn, %ZL_readLE64_N.exit.i29 ], [ %i.jg, %.loopexit116.i ], [ %i.ji, %bb.o ]
-  %.280.i = phi i64 [ 0, %ZL_readLE64_N.exit.i29 ], [ %.lcssa145, %.loopexit116.i ], [ %.lcssa145, %bb.o ] ; 2 uses
+  %.280.i = phi i64 [ 0, %ZL_readLE64_N.exit.i29 ], [ %6, %.loopexit116.i ], [ %6, %bb.o ] ; 2 uses
   %.1.i = phi i32 [ 0, %ZL_readLE64_N.exit.i29 ], [ %i.hz, %.loopexit116.i ], [ %i.hz, %bb.o ]
   %i.jk = sub nsw i32 63, %4
   %i.jl = icmp ult i64 %.280.i, %1
@@ -1838,7 +1840,7 @@ ZS_BitDStreamFF_reload.exit.i:                    ; preds = %bb.k, %bb.j, %bb.i
   %.sroa.42.5.i = phi ptr [ %.sroa.42.3.i, %bb.j ], [ %i.hp, %bb.k ], [ %i.hp, %bb.i ] ; 3 uses
   %.sroa.17.6.i = phi i64 [ %.sroa.17.4.i, %bb.j ], [ %i.hy, %bb.k ], [ %i.hr, %bb.i ] ; 3 uses
   %.sroa.0.5.i = phi i64 [ %.sroa.0.4.i, %bb.j ], [ %i.ia, %bb.k ], [ %i.hs, %bb.i ] ; 3 uses
-  %i.ib = and i64 %i.a, 4294967295                ; 11 uses
+  %i.ib = and i64 %i.a, 4294967295                ; 10 uses
   %i.ic = icmp samesign ult i64 %i.ib, 58
   br i1 %i.ic, label %bb.l, label %.lr.ph.i19
 
@@ -1855,7 +1857,7 @@ ZS_BitDStreamFF_reload.exit.i:                    ; preds = %bb.k, %bb.j, %bb.i
 bb.l:                                             ; preds = %ZS_BitDStreamFF_reload.exit.i
   %.rhs.trunc.i = trunc i32 %4 to i8              ; 2 uses
   %i.ij = udiv i8 57, %.rhs.trunc.i
-  %.zext.i = zext nneg i8 %i.ij to i64            ; 4 uses
+  %.zext.i = zext nneg i8 %i.ij to i64            ; 7 uses
   %i.ik = urem i64 %1, %.zext.i
   %i.il = sub nuw i64 %1, %i.ik
   %.not121.i = icmp ult i64 %1, %.zext.i
@@ -1867,18 +1869,19 @@ bb.l:                                             ; preds = %ZS_BitDStreamFF_rel
   %i.in = xor i64 %notmask.i.i.i, -1              ; 5 uses
   %i.io = getelementptr inbounds i8, ptr %.sroa.59.0.i, i64 -1 ; 2 uses
   %i.ip = ptrtoint ptr %i.io to i64
+  %5 = mul nuw nsw i64 %i.ib, %.zext.i
   %xtraiter = and i64 %.zext.i, 3                 ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   %i.iq = icmp ugt i8 %.rhs.trunc.i, 14
-  %5 = shl nuw nsw i64 %i.ib, 2
   br label %.preheader94.i
 
 .preheader94.i:                                   ; preds = %ZS_BitDStreamFF_reload.exit46.i, %.preheader94.lr.ph.i
+  %indvars.iv.i = phi i64 [ %.zext.i, %.preheader94.lr.ph.i ], [ %indvars.iv.next.i, %ZS_BitDStreamFF_reload.exit46.i ] ; 2 uses
   %.036111.i = phi i64 [ 0, %.preheader94.lr.ph.i ], [ %i.ir, %ZS_BitDStreamFF_reload.exit46.i ] ; 4 uses
   %.sroa.0.0110.i = phi i64 [ %.sroa.0.5.i, %.preheader94.lr.ph.i ], [ %.sroa.0.6.i, %ZS_BitDStreamFF_reload.exit46.i ] ; 3 uses
-  %.sroa.17.0109.i = phi i64 [ %.sroa.17.6.i, %.preheader94.lr.ph.i ], [ %.sroa.17.8.i, %ZS_BitDStreamFF_reload.exit46.i ] ; 3 uses
+  %.sroa.17.0109.i = phi i64 [ %.sroa.17.6.i, %.preheader94.lr.ph.i ], [ %.sroa.17.8.i, %ZS_BitDStreamFF_reload.exit46.i ] ; 2 uses
   %.sroa.42.0108.i = phi ptr [ %.sroa.42.5.i, %.preheader94.lr.ph.i ], [ %.sroa.42.7.i, %ZS_BitDStreamFF_reload.exit46.i ] ; 2 uses
-  %i.ir = add i64 %.036111.i, %.zext.i            ; 5 uses
+  %i.ir = add i64 %.036111.i, %.zext.i            ; 4 uses
   %i.is = icmp ult i64 %.036111.i, %i.ir
   br i1 %i.is, label %.lr.ph105.i.preheader, label %._crit_edge.i
 
@@ -1886,27 +1889,23 @@ bb.l:                                             ; preds = %ZS_BitDStreamFF_rel
   br i1 %lcmp.mod.not, label %.lr.ph105.i.prol.loopexit, label %.lr.ph105.i.prol
 
 .lr.ph105.i.prol:                                 ; preds = %.lr.ph105.i.preheader, %.lr.ph105.i.prol
-  %.035104.i.prol = phi i64 [ %i.iw, %.lr.ph105.i.prol ], [ %.036111.i, %.lr.ph105.i.preheader ] ; 2 uses
-  %.sroa.0.1103.i.prol.a = phi i64 [ %i.iu, %.lr.ph105.i.prol ], [ %.sroa.0.0110.i, %.lr.ph105.i.preheader ] ; 2 uses
-  %.sroa.17.1102.i.prol = phi i64 [ %6, %.lr.ph105.i.prol ], [ %.sroa.17.0109.i, %.lr.ph105.i.preheader ]
+  %.sroa.0.1103.i.prol.a = phi i64 [ %i.iw, %.lr.ph105.i.prol ], [ %.036111.i, %.lr.ph105.i.preheader ] ; 2 uses
+  %.sroa.17.1102.i.prol = phi i64 [ %i.iu, %.lr.ph105.i.prol ], [ %.sroa.0.0110.i, %.lr.ph105.i.preheader ] ; 2 uses
   %prol.iter = phi i64 [ %prol.iter.next, %.lr.ph105.i.prol ], [ 0, %.lr.ph105.i.preheader ]
-  %i.it = and i64 %.sroa.0.1103.i.prol.a, %i.in
-  %i.iu = lshr i64 %.sroa.0.1103.i.prol.a, %i.ib  ; 3 uses
-  %6 = add i64 %.sroa.17.1102.i.prol, %i.ib       ; 3 uses
-  %i.iv = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.035104.i.prol
+  %i.it = and i64 %.sroa.17.1102.i.prol, %i.in
+  %i.iu = lshr i64 %.sroa.17.1102.i.prol, %i.ib   ; 3 uses
+  %i.iv = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.sroa.0.1103.i.prol.a
   store i64 %i.it, ptr %i.iv, align 8, !tbaa !27
-  %i.iw = add nuw i64 %.035104.i.prol, 1          ; 2 uses
+  %i.iw = add nuw i64 %.sroa.0.1103.i.prol.a, 1   ; 2 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %xtraiter
   br i1 %prol.iter.cmp.not, label %.lr.ph105.i.prol.loopexit, label %.lr.ph105.i.prol, !llvm.loop !174
 
 .lr.ph105.i.prol.loopexit:                        ; preds = %.lr.ph105.i.prol, %.lr.ph105.i.preheader
-  %.035104.i.unr = phi i64 [ %.036111.i, %.lr.ph105.i.preheader ], [ %i.iw, %.lr.ph105.i.prol ]
-  %.sroa.0.1103.i.unr = phi i64 [ %.sroa.0.0110.i, %.lr.ph105.i.preheader ], [ %i.iu, %.lr.ph105.i.prol ]
-  %.sroa.17.1102.i.unr = phi i64 [ %.sroa.17.0109.i, %.lr.ph105.i.preheader ], [ %6, %.lr.ph105.i.prol ]
-  %.lcssa82.unr = phi i64 [ poison, %.lr.ph105.i.preheader ], [ %i.iu, %.lr.ph105.i.prol ]
-  %.lcssa.unr = phi i64 [ poison, %.lr.ph105.i.preheader ], [ %6, %.lr.ph105.i.prol ]
-  br i1 %i.iq, label %._crit_edge.i, label %.lr.ph105.i
+  %.sroa.17.1102.i.unr = phi i64 [ poison, %.lr.ph105.i.preheader ], [ %i.iu, %.lr.ph105.i.prol ]
+  %.lcssa82.unr = phi i64 [ %.036111.i, %.lr.ph105.i.preheader ], [ %i.iw, %.lr.ph105.i.prol ]
+  %.lcssa.unr = phi i64 [ %.sroa.0.0110.i, %.lr.ph105.i.preheader ], [ %i.iu, %.lr.ph105.i.prol ]
+  br i1 %i.iq, label %._crit_edge.loopexit.i, label %.lr.ph105.i
 
 .preheader.i21:                                   ; preds = %ZS_BitDStreamFF_reload.exit46.i, %bb.l
   %.sroa.42.0.lcssa.i = phi ptr [ %.sroa.42.5.i, %bb.l ], [ %.sroa.42.7.i, %ZS_BitDStreamFF_reload.exit46.i ]
@@ -1924,9 +1923,14 @@ bb.l:                                             ; preds = %ZS_BitDStreamFF_rel
   %i.jb = ptrtoint ptr %i.ja to i64
   br label %bb.p
 
-._crit_edge.i:                                    ; preds = %.lr.ph105.i.prol.loopexit, %.lr.ph105.i, %.preheader94.i
-  %.sroa.17.1.lcssa.i = phi i64 [ %.sroa.17.0109.i, %.preheader94.i ], [ %.lcssa.unr, %.lr.ph105.i.prol.loopexit ], [ %7, %.lr.ph105.i ] ; 4 uses
-  %.sroa.0.1.lcssa.i = phi i64 [ %.sroa.0.0110.i, %.preheader94.i ], [ %.lcssa82.unr, %.lr.ph105.i.prol.loopexit ], [ %i.ka, %.lr.ph105.i ]
+._crit_edge.loopexit.i:                           ; preds = %.lr.ph105.i, %.lr.ph105.i.prol.loopexit
+  %.lcssa = phi i64 [ %.sroa.17.1102.i.unr, %.lr.ph105.i.prol.loopexit ], [ %i.ka, %.lr.ph105.i ]
+  %6 = add i64 %.sroa.17.0109.i, %5
+  br label %._crit_edge.i
+
+._crit_edge.i:                                    ; preds = %._crit_edge.loopexit.i, %.preheader94.i
+  %.sroa.17.1.lcssa.i = phi i64 [ %.sroa.17.0109.i, %.preheader94.i ], [ %6, %._crit_edge.loopexit.i ] ; 4 uses
+  %.sroa.0.1.lcssa.i = phi i64 [ %.sroa.0.0110.i, %.preheader94.i ], [ %.lcssa, %._crit_edge.loopexit.i ]
   %i.jc = lshr i64 %.sroa.17.1.lcssa.i, 3
   %i.jd = getelementptr inbounds nuw i8, ptr %.sroa.42.0108.i, i64 %i.jc ; 6 uses
   %i.je = icmp ult ptr %i.jd, %.sroa.59.0.i
@@ -1957,35 +1961,34 @@ ZS_BitDStreamFF_reload.exit46.i:                  ; preds = %bb.o, %bb.n, %bb.m
   %.sroa.17.8.i = phi i64 [ %.sroa.17.1.lcssa.i, %bb.n ], [ %i.jk, %bb.o ], [ %i.jf, %bb.m ] ; 2 uses
   %.sroa.0.6.i = phi i64 [ %.sroa.0.1.lcssa.i, %bb.n ], [ %i.jm, %bb.o ], [ %i.jg, %bb.m ] ; 2 uses
   %i.jn = icmp ult i64 %i.ir, %i.il
+  %indvars.iv.next.i = add i64 %indvars.iv.i, %.zext.i
   br i1 %i.jn, label %.preheader94.i, label %.preheader.i21, !llvm.loop !175
 
 .lr.ph105.i:                                      ; preds = %.lr.ph105.i.prol.loopexit, %.lr.ph105.i
-  %.035104.i = phi i64 [ %i.kd, %.lr.ph105.i ], [ %.035104.i.unr, %.lr.ph105.i.prol.loopexit ] ; 5 uses
-  %.sroa.0.1103.i.a = phi i64 [ %i.ka, %.lr.ph105.i ], [ %.sroa.0.1103.i.unr, %.lr.ph105.i.prol.loopexit ] ; 2 uses
-  %.sroa.17.1102.i = phi i64 [ %7, %.lr.ph105.i ], [ %.sroa.17.1102.i.unr, %.lr.ph105.i.prol.loopexit ]
-  %i.jo = and i64 %.sroa.0.1103.i.a, %i.in
-  %i.jp = lshr i64 %.sroa.0.1103.i.a, %i.ib       ; 2 uses
-  %i.jq = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.035104.i
+  %.sroa.0.1103.i.a = phi i64 [ %i.kd, %.lr.ph105.i ], [ %.lcssa82.unr, %.lr.ph105.i.prol.loopexit ] ; 5 uses
+  %.sroa.17.1102.i = phi i64 [ %i.ka, %.lr.ph105.i ], [ %.lcssa.unr, %.lr.ph105.i.prol.loopexit ] ; 2 uses
+  %i.jo = and i64 %.sroa.17.1102.i, %i.in
+  %i.jp = lshr i64 %.sroa.17.1102.i, %i.ib        ; 2 uses
+  %i.jq = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.sroa.0.1103.i.a
   store i64 %i.jo, ptr %i.jq, align 8, !tbaa !27
   %i.jr = and i64 %i.jp, %i.in
   %i.js = lshr i64 %i.jp, %i.ib                   ; 2 uses
-  %i.jt = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.035104.i
+  %i.jt = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.sroa.0.1103.i.a
   %i.ju = getelementptr inbounds nuw i8, ptr %i.jt, i64 8
   store i64 %i.jr, ptr %i.ju, align 8, !tbaa !27
   %i.jv = and i64 %i.js, %i.in
   %i.jw = lshr i64 %i.js, %i.ib                   ; 2 uses
-  %i.jx = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.035104.i
+  %i.jx = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.sroa.0.1103.i.a
   %i.jy = getelementptr inbounds nuw i8, ptr %i.jx, i64 16
   store i64 %i.jv, ptr %i.jy, align 8, !tbaa !27
   %i.jz = and i64 %i.jw, %i.in
   %i.ka = lshr i64 %i.jw, %i.ib                   ; 2 uses
-  %7 = add i64 %5, %.sroa.17.1102.i               ; 2 uses
-  %i.kb = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.035104.i
+  %i.kb = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.sroa.0.1103.i.a
   %i.kc = getelementptr inbounds nuw i8, ptr %i.kb, i64 24
   store i64 %i.jz, ptr %i.kc, align 8, !tbaa !27
-  %i.kd = add nuw i64 %.035104.i, 4               ; 2 uses
-  %8 = icmp ult i64 %i.kd, %i.ir
-  br i1 %8, label %.lr.ph105.i, label %._crit_edge.i, !llvm.loop !176
+  %i.kd = add nuw i64 %.sroa.0.1103.i.a, 4        ; 2 uses
+  %exitcond126.not.i.3 = icmp eq i64 %i.kd, %indvars.iv.i
+  br i1 %exitcond126.not.i.3, label %._crit_edge.loopexit.i, label %.lr.ph105.i, !llvm.loop !176
 
 bb.p:                                             ; preds = %ZS_BitDStreamFF_reload.exit55.i, %.lr.ph120.i
   %.1119.i = phi i64 [ %.036.lcssa.i, %.lr.ph120.i ], [ %i.kt, %ZS_BitDStreamFF_reload.exit55.i ] ; 2 uses

@@ -202,13 +202,14 @@ bb.l:                                             ; preds = %bb.k
   %i.bw = add i32 %spec.select.i, 3
   %i.bx = zext nneg i32 %.038.i to i64            ; 2 uses
   %i.by = add nuw nsw i64 %i.bx, 51
-  %zext = zext i8 %i.bu to i64
+  %zext = zext i8 %i.bu to i64                    ; 2 uses
   br label %bb.m
 
 bb.m:                                             ; preds = %._crit_edge58.i, %.lr.ph62.i
   %indvars.iv69.i = phi i64 [ 0, %.lr.ph62.i ], [ %indvars.iv.next70.i, %._crit_edge58.i ] ; 3 uses
+  %indvars73.i = trunc i64 %indvars.iv69.i to i32
   store i32 538976288, ptr %i.b, align 16
-  %i.bz = icmp samesign ult i64 %indvars.iv69.i, 52
+  %i.bz = icmp samesign ult i32 %indvars73.i, 52
   br i1 %i.bz, label %.lr.ph57.preheader.i, label %._crit_edge58.i
 
 .lr.ph57.preheader.i:                             ; preds = %bb.m
@@ -216,7 +217,7 @@ bb.m:                                             ; preds = %._crit_edge58.i, %.
   br label %.lr.ph57.i
 
 .lr.ph57.i:                                       ; preds = %._crit_edge.i, %.lr.ph57.preheader.i
-  %indvars.iv71.i = phi i64 [ %indvars.iv69.i, %.lr.ph57.preheader.i ], [ %indvars.iv.next72.i.a, %._crit_edge.i ] ; 2 uses
+  %indvars.iv71.i = phi i64 [ %indvars.iv69.i, %.lr.ph57.preheader.i ], [ %indvars.iv.next72.i, %._crit_edge.i ] ; 3 uses
   %.055.i = phi i32 [ 4, %.lr.ph57.preheader.i ], [ %.1.lcssa.i, %._crit_edge.i ] ; 3 uses
   %.03653.i = phi i32 [ 0, %.lr.ph57.preheader.i ], [ %i.ct, %._crit_edge.i ]
   %i.cb = zext i32 %.055.i to i64                 ; 2 uses
@@ -247,10 +248,11 @@ bb.m:                                             ; preds = %._crit_edge58.i, %.
 ._crit_edge.i:                                    ; preds = %.lr.ph.preheader.i, %.lr.ph57.i
   %.1.lcssa.i = phi i32 [ %i.ci, %.lr.ph57.i ], [ %i.cs, %.lr.ph.preheader.i ] ; 2 uses
   %i.ct = add nuw nsw i32 %.03653.i, 1            ; 2 uses
-  %indvars.iv.next72.i.a = add nuw nsw i64 %indvars.iv71.i, %i.ca ; 2 uses
+  %indvars.iv.next72.i.a = add nuw nsw i64 %indvars.iv71.i, %zext
   %i.cu = icmp samesign ult i32 %i.ct, %.038.i
   %i.cv = icmp samesign ult i64 %indvars.iv.next72.i.a, 52
   %i.cw = select i1 %i.cu, i1 %i.cv, i1 false
+  %indvars.iv.next72.i = add nuw nsw i64 %indvars.iv71.i, %i.ca
   br i1 %i.cw, label %.lr.ph57.i, label %._crit_edge58.i, !llvm.loop !14
 
 ._crit_edge58.i:                                  ; preds = %._crit_edge.i, %bb.m
@@ -263,8 +265,8 @@ bb.m:                                             ; preds = %._crit_edge58.i, %.
   %i.db = zext i32 %i.cx to i64
   %i.dc = call i64 %i.da(ptr noundef %0, ptr noundef nonnull %i.b, i64 noundef %i.db) #14, !inline_history !12 ; 0 uses
   %indvars.iv.next70.i = add nuw nsw i64 %indvars.iv69.i, 1 ; 2 uses
-  %3 = icmp samesign ult i64 %indvars.iv.next70.i, %zext
-  br i1 %3, label %bb.m, label %help_cmdlist.exit, !llvm.loop !15
+  %exitcond74.not.i = icmp eq i64 %indvars.iv.next70.i, %zext
+  br i1 %exitcond74.not.i, label %help_cmdlist.exit, label %bb.m, !llvm.loop !15
 
 help_cmdlist.exit:                                ; preds = %._crit_edge58.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #15
@@ -395,8 +397,8 @@ bb.u:                                             ; preds = %bb.t
   %i.fc = zext i32 %i.ey to i64
   %i.fd = call i64 %i.fb(ptr noundef %0, ptr noundef nonnull %i.a, i64 noundef %i.fc) #14, !inline_history !17 ; 0 uses
   %i.fe = add nuw i32 %.14471.i, 1                ; 2 uses
-  %4 = icmp ult i32 %i.fe, %i.du
-  br i1 %4, label %.lr.ph73.i, label %help_builtins.exit, !llvm.loop !19
+  %exitcond77.not.i = icmp eq i32 %i.fe, %i.du
+  br i1 %exitcond77.not.i, label %help_builtins.exit, label %.lr.ph73.i, !llvm.loop !19
 
 help_builtins.exit:                               ; preds = %.critedge.i, %help_allcmds.exit, %._crit_edge.i28, %bb.r
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #15

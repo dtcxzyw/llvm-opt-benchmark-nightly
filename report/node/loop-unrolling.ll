@@ -61,7 +61,7 @@ bb.d:                                             ; preds = %_ZNK2v88internal8co
   %i.q = mul i32 %2, 50
   %i.r = add i32 %i.q, 50                         ; 2 uses
   %i.s = udiv i32 %i.r, %i.p
-  %.sroa.speculated = tail call i32 @llvm.umin.i32(i32 %i.s, i32 5) ; 10 uses
+  %.sroa.speculated = tail call i32 @llvm.umin.i32(i32 %i.s, i32 5) ; 9 uses
   %i.t = icmp ult i32 %i.r, %i.p
   br i1 %i.t, label %bb.cf, label %bb.e
 
@@ -98,7 +98,7 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not369414, label %.preheader379, label %.lr.ph417
 
 .lr.ph417:                                        ; preds = %._crit_edge
-  %i.ah = zext nneg i32 %i.u to i64               ; 2 uses
+  %i.ah = zext nneg i32 %i.u to i64               ; 4 uses
   %i.ai = shl nuw nsw i64 %i.ah, 3                ; 3 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %5, i64 24 ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 6 uses
@@ -106,8 +106,7 @@ bb.e:                                             ; preds = %bb.d
   %i.am = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.an = add nuw nsw i32 %.sroa.speculated, 2    ; 2 uses
   %i.ao = shl nuw nsw i32 %i.an, 3
-  %10 = zext nneg i32 %i.ao to i64                ; 3 uses
-  %i.ap = zext nneg i32 %.sroa.speculated to i64  ; 2 uses
+  %i.ap = zext nneg i32 %i.ao to i64              ; 3 uses
   br label %bb.h
 
 .lr.ph:                                           ; preds = %bb.e, %_ZN2v88internal8compiler8IrOpcode17IsGraphTerminatorENS2_5ValueE.exit
@@ -207,8 +206,8 @@ _ZNK2v88internal8compiler4Node7InputAtEi.exit:    ; preds = %bb.j, %bb.k
 
 ._crit_edge410:                                   ; preds = %_ZN2v88internal8compiler4Edge8UpdateToEPNS1_4NodeE.exit, %.lr.ph412
   %i.ce = add nuw nsw i32 %.0193411, 1            ; 2 uses
-  %11 = icmp samesign ult i32 %i.ce, %.sroa.speculated
-  br i1 %11, label %.lr.ph412, label %.loopexit386, !llvm.loop !14
+  %exitcond460.not = icmp eq i32 %i.ce, %.sroa.speculated
+  br i1 %exitcond460.not, label %.loopexit386, label %.lr.ph412, !llvm.loop !14
 
 .lr.ph409:                                        ; preds = %.lr.ph412, %_ZN2v88internal8compiler4Edge8UpdateToEPNS1_4NodeE.exit
   %.sroa.6357.0407.sink = phi ptr [ %i.cf, %_ZN2v88internal8compiler4Edge8UpdateToEPNS1_4NodeE.exit ], [ %i.cd, %.lr.ph412 ] ; 8 uses
@@ -382,15 +381,15 @@ bb.ab:                                            ; preds = %bb.aa
   br label %bb.ac
 
 .lr.ph396:                                        ; preds = %.lr.ph396.preheader, %.lr.ph396
-  %indvars.iv = phi i64 [ 1, %.lr.ph396.preheader ], [ %indvars.iv.next, %.lr.ph396 ] ; 4 uses
+  %indvars.iv = phi i64 [ 1, %.lr.ph396.preheader ], [ %indvars.iv.next, %.lr.ph396 ] ; 3 uses
   %i.ev = trunc i64 %indvars.iv to i32
   %i.ew = add i32 %i.ev, -1
   %i.ex = call noundef ptr @_ZN2v88internal8compiler10NodeCopier3mapEPNS1_4NodeEj(ptr noundef nonnull align 8 dereferenceable(20) %9, ptr noundef nonnull %i.bj, i32 noundef %i.ew) #7
   %i.ey = getelementptr inbounds nuw [8 x i8], ptr %i.ep, i64 %indvars.iv
   store ptr %i.ex, ptr %i.ey, align 8
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
-  %.not371.not = icmp samesign ult i64 %indvars.iv, %i.ap
-  br i1 %.not371.not, label %.lr.ph396, label %._crit_edge397, !llvm.loop !15
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
+  %exitcond454.not = icmp eq i64 %indvars.iv.next, %i.ah
+  br i1 %exitcond454.not, label %._crit_edge397, label %.lr.ph396, !llvm.loop !15
 
 bb.ac:                                            ; preds = %_ZN2v88internal8compiler4Node12ReplaceInputEiPS2_.exit, %.lr.ph405
   %.sroa.0345.0404 = phi ptr [ %i.eu, %.lr.ph405 ], [ %.sroa.6.0403, %_ZN2v88internal8compiler4Node12ReplaceInputEiPS2_.exit ] ; 3 uses
@@ -504,18 +503,18 @@ bb.al:                                            ; preds = %bb.ak, %bb.aj
   %i.hd = load i64, ptr %i.aj, align 8
   %i.he = load i64, ptr %i.ak, align 8            ; 2 uses
   %i.hf = sub i64 %i.hd, %i.he
-  %i.hg = icmp ult i64 %i.hf, %10
+  %i.hg = icmp ult i64 %i.hf, %i.ap
   br i1 %i.hg, label %bb.am, label %.lr.ph400.preheader, !prof !13
 
 bb.am:                                            ; preds = %bb.al
-  call preserve_mostcc void @_ZN2v88internal4Zone6ExpandEm(ptr noundef nonnull align 8 dereferenceable(64) %5, i64 noundef %10) #7
+  call preserve_mostcc void @_ZN2v88internal4Zone6ExpandEm(ptr noundef nonnull align 8 dereferenceable(64) %5, i64 noundef %i.ap) #7
   %.pre.i.i229 = load i64, ptr %i.ak, align 8
   br label %.lr.ph400.preheader
 
 .lr.ph400.preheader:                              ; preds = %bb.am, %bb.al
   %i.hh = phi i64 [ %.pre.i.i229, %bb.am ], [ %i.he, %bb.al ] ; 2 uses
   %i.hi = inttoptr i64 %i.hh to ptr               ; 4 uses
-  %i.hj = add i64 %i.hh, %10
+  %i.hj = add i64 %i.hh, %i.ap
   store i64 %i.hj, ptr %i.ak, align 8
   store ptr %i.fh, ptr %i.hi, align 8
   br label %.lr.ph400
@@ -565,15 +564,15 @@ bb.ao:                                            ; preds = %_ZN2v88internal8com
   br label %_ZN2v88internal8compiler4Node12ReplaceInputEiPS2_.exit
 
 .lr.ph400:                                        ; preds = %.lr.ph400.preheader, %.lr.ph400
-  %indvars.iv454 = phi i64 [ 1, %.lr.ph400.preheader ], [ %indvars.iv.next455, %.lr.ph400 ] ; 4 uses
+  %indvars.iv454 = phi i64 [ 1, %.lr.ph400.preheader ], [ %indvars.iv.next455, %.lr.ph400 ] ; 3 uses
   %i.ib = trunc i64 %indvars.iv454 to i32
   %i.ic = add i32 %i.ib, -1
   %i.id = call noundef ptr @_ZN2v88internal8compiler10NodeCopier3mapEPNS1_4NodeEj(ptr noundef nonnull align 8 dereferenceable(20) %9, ptr noundef nonnull %i.fh, i32 noundef %i.ic) #7
   %i.ie = getelementptr inbounds nuw [8 x i8], ptr %i.hi, i64 %indvars.iv454
   store ptr %i.id, ptr %i.ie, align 8
-  %indvars.iv.next455 = add nuw nsw i64 %indvars.iv454, 1
-  %.not373.not = icmp samesign ult i64 %indvars.iv454, %i.ap
-  br i1 %.not373.not, label %.lr.ph400, label %._crit_edge401, !llvm.loop !18
+  %indvars.iv.next455 = add nuw nsw i64 %indvars.iv454, 1 ; 2 uses
+  %exitcond459.not = icmp eq i64 %indvars.iv.next455, %i.ah
+  br i1 %exitcond459.not, label %._crit_edge401, label %.lr.ph400, !llvm.loop !18
 
 .loopexit381:                                     ; preds = %.lr.ph.i.i.i.i.i, %.preheader380, %..loopexit_crit_edge21.i.i.i.i.i, %bb.af
   %.not202 = icmp eq ptr %i.fh, %i.es
@@ -636,8 +635,8 @@ _ZN2v88internal8compiler4Node12ReplaceInputEiPS2_.exit: ; preds = %bb.as, %bb.ar
   %i.iz = call noundef ptr @_ZN2v88internal8compiler10NodeCopier3mapEPNS1_4NodeEj(ptr noundef nonnull align 8 dereferenceable(20) %9, ptr noundef nonnull %i.bj, i32 noundef %.0189392) #7
   call void @_ZN2v88internal8compiler4Node4KillEv(ptr noundef nonnull align 8 dereferenceable(32) %i.iz) #7
   %i.ja = add nuw nsw i32 %.0189392, 1            ; 2 uses
-  %12 = icmp samesign ult i32 %i.ja, %.sroa.speculated
-  br i1 %12, label %.lr.ph393, label %.loopexit386, !llvm.loop !19
+  %exitcond.not = icmp eq i32 %i.ja, %.sroa.speculated
+  br i1 %exitcond.not, label %.loopexit386, label %.lr.ph393, !llvm.loop !19
 
 .loopexit386:                                     ; preds = %.lr.ph393, %_ZN2v88internal8compiler4Node12ReplaceInputEiPS2_.exit, %._crit_edge410, %._crit_edge397, %_ZNK2v88internal8compiler4Node7InputAtEi.exit, %_ZNK2v88internal8compiler4Node4Uses14const_iteratordeEv.exit, %_ZNK2v88internal8compiler4Node7InputAtEi.exit219
   %.sroa.0360.0 = load ptr, ptr %.sroa.0360.0415, align 8 ; 2 uses
@@ -916,8 +915,8 @@ _ZNK2v88internal8compiler4Node10InputCountEv.exit283: ; preds = %bb.bk, %bb.bl
   %i.nj = call noundef ptr @_ZN2v88internal8compiler21CommonOperatorBuilder5MergeEi(ptr noundef nonnull align 8 dereferenceable(16) %4, i32 noundef %i.ni) #7
   call void @_ZN2v88internal8compiler14NodeProperties8ChangeOpEPNS1_4NodeEPKNS1_8OperatorE(ptr noundef %i.mz, ptr noundef %i.nj) #7
   %i.nk = add nuw nsw i32 %.0186422, 1            ; 2 uses
-  %13 = icmp samesign ult i32 %i.nk, %.sroa.speculated
-  br i1 %13, label %.lr.ph423, label %.preheader377, !llvm.loop !22
+  %exitcond464.not = icmp eq i32 %i.nk, %.sroa.speculated
+  br i1 %exitcond464.not, label %.preheader377, label %.lr.ph423, !llvm.loop !22
 
 ._crit_edge439:                                   ; preds = %.loopexit, %.preheader377
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #7
@@ -1195,8 +1194,8 @@ bb.cc:                                            ; preds = %.lr.ph432, %bb.cc
   %i.rx = call noundef ptr @_ZN2v88internal8compiler21CommonOperatorBuilder16ResizeMergeOrPhiEPKNS1_8OperatorEi(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef %i.rw, i32 noundef %i.og) #7
   call void @_ZN2v88internal8compiler14NodeProperties8ChangeOpEPNS1_4NodeEPKNS1_8OperatorE(ptr noundef %i.rv, ptr noundef %i.rx) #7
   %i.ry = add nuw nsw i32 %.0183431, 1            ; 2 uses
-  %14 = icmp samesign ult i32 %i.ry, %.sroa.speculated
-  br i1 %14, label %bb.cc, label %.loopexit376, !llvm.loop !25
+  %exitcond470.not = icmp eq i32 %i.ry, %.sroa.speculated
+  br i1 %exitcond470.not, label %.loopexit376, label %bb.cc, !llvm.loop !25
 
 .loopexit376:                                     ; preds = %bb.cc, %_ZNK2v88internal8compiler4Node4Uses14const_iteratordeEv.exit284
   %i.rz = load ptr, ptr %i.nt, align 8
@@ -1252,8 +1251,8 @@ bb.ce:                                            ; preds = %_ZN2v88internal8com
 
 _ZN2v88internal8compiler4Node12ReplaceInputEiPS2_.exit329: ; preds = %_ZN2v88internal8compiler4Node11GetInputPtrEi.exit.i327, %_ZN2v88internal8compiler4Node11GetInputPtrEi.exit.thread.i322, %bb.ce
   %i.sv = add nuw nsw i32 %.0433, 1               ; 2 uses
-  %15 = icmp samesign ult i32 %i.sv, %.sroa.speculated
-  br i1 %15, label %.lr.ph434, label %.loopexit, !llvm.loop !26
+  %exitcond471.not = icmp eq i32 %i.sv, %.sroa.speculated
+  br i1 %exitcond471.not, label %.loopexit, label %.lr.ph434, !llvm.loop !26
 
 .loopexit:                                        ; preds = %_ZN2v88internal8compiler4Node12ReplaceInputEiPS2_.exit329, %.loopexit376
   %.sroa.0330.0 = load ptr, ptr %.sroa.0330.0437, align 8 ; 2 uses

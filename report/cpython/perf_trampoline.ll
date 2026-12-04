@@ -204,7 +204,7 @@ round_up.exit:                                    ; preds = %_PyAnnotateMemoryMa
 .lr.ph.epil:                                      ; preds = %.lr.ph.epil, %.lr.ph.epil.preheader
   %.042.epil = phi i64 [ %i.w, %.lr.ph.epil ], [ %.042.epil.init, %.lr.ph.epil.preheader ] ; 2 uses
   %epil.iter = phi i64 [ %epil.iter.next, %.lr.ph.epil ], [ 0, %.lr.ph.epil.preheader ]
-  %i.u = mul nuw nsw i64 %.042.epil, %.1.i41
+  %i.u = mul i64 %.042.epil, %.1.i41
   %i.v = getelementptr i8, ptr %i.a, i64 %i.u
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.v, ptr nonnull align 8 @_Py_trampoline_func_start, i64 sub (i64 ptrtoint (ptr @_Py_trampoline_func_end to i64), i64 ptrtoint (ptr @_Py_trampoline_func_start to i64)), i1 false)
   %i.w = add nuw nsw i64 %.042.epil, 1
@@ -220,19 +220,19 @@ round_up.exit:                                    ; preds = %_PyAnnotateMemoryMa
 .lr.ph:                                           ; preds = %.lr.ph, %.lr.ph.preheader.new
   %.042 = phi i64 [ 0, %.lr.ph.preheader.new ], [ %i.ak, %.lr.ph ] ; 5 uses
   %niter = phi i64 [ 0, %.lr.ph.preheader.new ], [ %niter.next.3, %.lr.ph ]
-  %i.z = mul nuw nsw i64 %.042, %.1.i41
+  %i.z = mul i64 %.042, %.1.i41
   %i.aa = getelementptr i8, ptr %i.a, i64 %i.z
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.aa, ptr nonnull align 8 @_Py_trampoline_func_start, i64 sub (i64 ptrtoint (ptr @_Py_trampoline_func_end to i64), i64 ptrtoint (ptr @_Py_trampoline_func_start to i64)), i1 false)
   %i.ab = or disjoint i64 %.042, 1
-  %i.ac = mul nuw nsw i64 %i.ab, %.1.i41
+  %i.ac = mul i64 %i.ab, %.1.i41
   %i.ad = getelementptr i8, ptr %i.a, i64 %i.ac
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ad, ptr nonnull align 8 @_Py_trampoline_func_start, i64 sub (i64 ptrtoint (ptr @_Py_trampoline_func_end to i64), i64 ptrtoint (ptr @_Py_trampoline_func_start to i64)), i1 false)
   %i.ae = or disjoint i64 %.042, 2
-  %i.af = mul nuw nsw i64 %i.ae, %.1.i41
+  %i.af = mul i64 %i.ae, %.1.i41
   %i.ag = getelementptr i8, ptr %i.a, i64 %i.af
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ag, ptr nonnull align 8 @_Py_trampoline_func_start, i64 sub (i64 ptrtoint (ptr @_Py_trampoline_func_end to i64), i64 ptrtoint (ptr @_Py_trampoline_func_start to i64)), i1 false)
   %i.ah = or disjoint i64 %.042, 3
-  %i.ai = mul nuw nsw i64 %i.ah, %.1.i41
+  %i.ai = mul i64 %i.ah, %.1.i41
   %i.aj = getelementptr i8, ptr %i.a, i64 %i.ai
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.aj, ptr nonnull align 8 @_Py_trampoline_func_start, i64 sub (i64 ptrtoint (ptr @_Py_trampoline_func_end to i64), i64 ptrtoint (ptr @_Py_trampoline_func_start to i64)), i1 false)
   %i.ak = add nuw nsw i64 %.042, 4                ; 2 uses

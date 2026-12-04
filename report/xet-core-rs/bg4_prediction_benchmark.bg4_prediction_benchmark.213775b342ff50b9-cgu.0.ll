@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %bb.d
   %i.gn = getelementptr i8, ptr %i.w, i64 %.sroa.0.063.i
   %scevgep.i = getelementptr i8, ptr %i.s, i64 %.idx.i
   %i.go = shl nuw nsw i64 %..i.i.i, 2             ; 2 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.gn, ptr align 4 %scevgep.i, i64 range(i64 0, 257) %i.go, i1 false), !alias.scope !85, !noalias !86
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.gn, ptr align 4 %scevgep.i, i64 %i.go, i1 false), !alias.scope !85, !noalias !86
   %i.gp = add nsw i64 %..i.i.i, -1
   %xtraiter = and i64 %..i.i.i, 7                 ; 3 uses
   %i.gq = icmp ult i64 %i.gp, 7

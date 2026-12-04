@@ -205,7 +205,7 @@ bb.ae:                                            ; preds = %bb.ad
 
 array_index.exit:                                 ; preds = %bb.ad
   %i.dl = trunc nuw i64 %i.dg to i32              ; 2 uses
-  %i.dm = sub i32 %i.di, %i.dl                    ; 2 uses
+  %i.dm = sub i32 %i.di, %i.dl                    ; 3 uses
   %i.dn = icmp sgt i32 %i.dm, 1
   br i1 %i.dn, label %.lr.ph143.preheader, label %.loopexit
 
@@ -218,17 +218,20 @@ array_index.exit:                                 ; preds = %bb.ad
   %i.dp = getelementptr inbounds nuw [40 x i8], ptr %.0101150, i64 %indvars.iv
   %i.dq = load i32, ptr %i.dp, align 8
   %i.dr = icmp ult i32 %i.dq, %.lcssa
-  br i1 %i.dr, label %bb.af, label %.critedge
+  br i1 %i.dr, label %bb.af, label %.critedge.split.loop.exit
 
 bb.af:                                            ; preds = %.lr.ph143
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 3 uses
-  %3 = icmp samesign ult i64 %indvars.iv.next, %i.do
-  br i1 %3, label %.lr.ph143, label %.critedge, !llvm.loop !59
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.do
+  br i1 %exitcond.not, label %.critedge, label %.lr.ph143, !llvm.loop !59
 
-.critedge:                                        ; preds = %.lr.ph143, %bb.af
-  %.097.lcssa.ph.in = phi i64 [ %indvars.iv, %.lr.ph143 ], [ %indvars.iv.next, %bb.af ]
-  %.097.lcssa.ph = trunc i64 %.097.lcssa.ph.in to i32 ; 2 uses
-  %i.ds = icmp sgt i32 %.097.lcssa.ph, 1
+.critedge.split.loop.exit:                        ; preds = %.lr.ph143
+  %3 = trunc nuw nsw i64 %indvars.iv to i32
+  br label %.critedge
+
+.critedge:                                        ; preds = %bb.af, %.critedge.split.loop.exit
+  %.097.lcssa = phi i32 [ %3, %.critedge.split.loop.exit ], [ %i.dm, %bb.af ] ; 2 uses
+  %i.ds = icmp sgt i32 %.097.lcssa, 1
   br i1 %i.ds, label %.lr.ph147, label %.loopexit
 
 .lr.ph147:                                        ; preds = %.critedge
@@ -236,7 +239,7 @@ bb.af:                                            ; preds = %.lr.ph143
   br label %bb.ag
 
 bb.ag:                                            ; preds = %.lr.ph147, %bb.ag
-  %.in = phi i32 [ %.097.lcssa.ph, %.lr.ph147 ], [ %i.du, %bb.ag ] ; 2 uses
+  %.in = phi i32 [ %.097.lcssa, %.lr.ph147 ], [ %i.du, %bb.ag ] ; 2 uses
   %i.du = add nsw i32 %.in, -1
   tail call fastcc void @remove_mapping(ptr noundef %0, i32 noundef %i.dt)
   %i.dv = icmp samesign ugt i32 %.in, 2

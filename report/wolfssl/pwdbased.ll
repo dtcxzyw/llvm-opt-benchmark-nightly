@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.h
 .lr.ph279.preheader:                              ; preds = %.lr.ph.epil, %.lr.ph279.preheader.unr-lcssa
   %i.au = zext i32 %i.y to i64                    ; 2 uses
   %xtraiter380 = and i64 %i.au, 1
-  %11 = icmp ult i32 %i.y, 2
+  %11 = icmp eq i32 %i.y, 1
   br i1 %11, label %.lr.ph279.epil.preheader, label %.lr.ph279.preheader.new
 
 .lr.ph279.preheader.new:                          ; preds = %.lr.ph279.preheader
@@ -290,8 +290,8 @@ bb.i:                                             ; preds = %bb.h
   %wide.trip.count.i204 = zext nneg i32 %i.ce to i64 ; 6 uses
   %.not298 = icmp ugt i32 %.fr, %i.aa
   %i.cj = zext nneg i32 %i.l to i64               ; 4 uses
-  %12 = zext i32 %i.ae to i64
   %brmerge = or i1 %.not298, %.not60.i
+  %wide.trip.count323 = zext i32 %i.ae to i64
   %i.ck = sub nsw i64 %i.aj, %i.cj
   %i.cl = add nsw i64 %i.ci, -8                   ; 3 uses
   %i.cm = lshr i64 %i.cl, 3
@@ -694,8 +694,8 @@ ByteReverseWords64.exit209:                       ; preds = %ByteReverseWords64.
 
 ._crit_edge:                                      ; preds = %._crit_edge.unr-lcssa, %.epil.preheader
   %indvars.iv.next316 = add nuw nsw i64 %indvars.iv315, 1 ; 2 uses
-  %13 = icmp samesign ult i64 %indvars.iv.next316, %12
-  br i1 %13, label %.lr.ph285, label %._crit_edge288.split, !llvm.loop !44
+  %exitcond324.not = icmp eq i64 %indvars.iv.next316, %wide.trip.count323
+  br i1 %exitcond324.not, label %._crit_edge288.split, label %.lr.ph285, !llvm.loop !44
 
 ._crit_edge288.split:                             ; preds = %._crit_edge, %ByteReverseWords64.exit209
   br i1 %i.ch, label %.preheader.i228, label %bb.r

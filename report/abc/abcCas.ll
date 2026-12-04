@@ -205,7 +205,10 @@ middle.block153:                                  ; preds = %vector.body148
   br i1 %i.w, label %.lr.ph.i.split.us, label %.lr.ph.i.split.preheader
 
 .lr.ph.i.split.preheader:                         ; preds = %.lr.ph.i
-  %invariant.op = add i64 %i.f, %i.c
+  %2 = shl nuw nsw i64 %i.f, 3                    ; 2 uses
+  %3 = shl nsw i64 %i.c, 3                        ; 2 uses
+  %invariant.gep174 = getelementptr i8, ptr %0, i64 %2
+  %invariant.gep175 = getelementptr i8, ptr %0, i64 %2
   %min.iters.check94 = icmp slt i32 %i.y, 4
   %n.vec96 = and i64 %wide.trip.count57.i.i, 2147483644
   %exitcond160.not.i.i = icmp slt i32 %i.y, 2
@@ -550,17 +553,18 @@ bb.l:                                             ; preds = %bb.j
   %i.gd = sext i32 %.fr156 to i64                 ; 5 uses
   %i.ge = sext i32 %i.fw to i64                   ; 2 uses
   %i.gf = zext nneg i32 %i.fz to i64              ; 4 uses
-  %wide.trip.count.i28.i = zext nneg i32 %smax.i27.i to i64 ; 5 uses
-  %2 = shl nsw i64 %i.gb, 3
-  %umax = tail call i64 @llvm.umax.i64(i64 %i.gd, i64 1)
+  %wide.trip.count.i28.i = zext nneg i32 %smax.i27.i to i64 ; 4 uses
   %smax = tail call i64 @llvm.smax.i64(i64 %i.gd, i64 %i.gf)
   %i.gg = icmp slt i32 %.fr156, %i.fz
   %umin = zext i1 %i.gg to i64                    ; 2 uses
   %i.gh = or disjoint i64 %umin, %i.gd
   %i.gi = sub i64 %smax, %i.gh
-  %min.iters.check131 = icmp slt i32 %i.fw, 4
-  %invariant.op168 = add i64 %i.ge, %wide.trip.count.i28.i
-  %invariant.op170 = add i64 %i.gf, %wide.trip.count.i28.i
+  %umax = tail call i64 @llvm.umax.i64(i64 %i.gd, i64 1)
+  %4 = shl nuw nsw i64 %i.gf, 3
+  %5 = shl nuw nsw i64 %wide.trip.count.i28.i, 3  ; 2 uses
+  %6 = shl nsw i64 %i.gb, 3
+  %7 = shl nsw i64 %i.ge, 3
+  %min.iters.check132 = icmp slt i32 %i.fw, 50
   %stride.check = icmp slt i32 %.fr156, 0
   %n.vec133 = and i64 %wide.trip.count.i28.i, 2147483644
   %xtraiter = and i64 %wide.trip.count.i28.i, 1
@@ -573,37 +577,39 @@ bb.l:                                             ; preds = %bb.j
 .preheader120.us.us.i.i:                          ; preds = %._crit_edge124.us.us.i.i, %.preheader120.us.us.preheader.i.i
   %indvar = phi i64 [ %indvar.next, %._crit_edge124.us.us.i.i ], [ 0, %.preheader120.us.us.preheader.i.i ] ; 2 uses
   %.1125.us.us.i.i = phi ptr [ %i.hi, %._crit_edge124.us.us.i.i ], [ %i.i, %.preheader120.us.us.preheader.i.i ] ; 3 uses
-  %i.gk = mul i64 %2, %indvar                     ; 2 uses
+  %i.gk = mul i64 %6, %indvar                     ; 2 uses
   %invariant.gep.i29.i = getelementptr [8 x i8], ptr %.1125.us.us.i.i, i64 %i.ge ; 2 uses
   %invariant.gep167.i.i = getelementptr [8 x i8], ptr %.1125.us.us.i.i, i64 %i.gf ; 2 uses
+  %gep = getelementptr i8, ptr %invariant.gep174, i64 %i.gk
+  %8 = getelementptr i8, ptr %gep, i64 24
+  %9 = getelementptr i8, ptr %8, i64 %3
+  %invariant.gep = getelementptr i8, ptr %9, i64 %7
+  %invariant.gep169 = getelementptr i8, ptr %invariant.gep, i64 %5
+  %gep176 = getelementptr i8, ptr %invariant.gep175, i64 %i.gk
+  %10 = getelementptr i8, ptr %gep176, i64 24
+  %11 = getelementptr i8, ptr %10, i64 %3
+  %invariant.gep171 = getelementptr i8, ptr %11, i64 %4
+  %invariant.gep172 = getelementptr i8, ptr %invariant.gep171, i64 %5
   br label %.preheader119.us.us.i.i
 
 .preheader119.us.us.i.i:                          ; preds = %._crit_edge.us.us.i.i, %.preheader120.us.us.i.i
   %indvars.iv146.i.i = phi i64 [ %indvars.iv.next147.i.i, %._crit_edge.us.us.i.i ], [ 0, %.preheader120.us.us.i.i ] ; 3 uses
   %gep.i30.i = getelementptr [8 x i8], ptr %invariant.gep.i29.i, i64 %indvars.iv146.i.i ; 4 uses
   %gep168.i.i = getelementptr [8 x i8], ptr %invariant.gep167.i.i, i64 %indvars.iv146.i.i ; 4 uses
-  br i1 %min.iters.check131, label %scalar.ph130.preheader, label %vector.memcheck
+  br i1 %min.iters.check132, label %scalar.ph130.preheader, label %vector.memcheck
 
 scalar.ph130.preheader:                           ; preds = %vector.memcheck, %.preheader119.us.us.i.i
   br i1 %i.gj, label %scalar.ph130.epil.preheader, label %scalar.ph130
 
 vector.memcheck:                                  ; preds = %.preheader119.us.us.i.i
   %i.gl = udiv i64 %i.gi, %umax
-  %3 = add i64 %i.gl, %umin
-  %4 = mul i64 %3, %i.gd
-  %.reass = add i64 %4, %invariant.op             ; 2 uses
-  %.reass169 = add i64 %.reass, %invariant.op168
-  %5 = shl i64 %.reass169, 3
-  %6 = getelementptr i8, ptr %0, i64 %5
-  %7 = getelementptr i8, ptr %6, i64 24
-  %8 = getelementptr i8, ptr %7, i64 %i.gk
-  %.reass171 = add i64 %.reass, %invariant.op170
+  %.reass171 = add i64 %i.gl, %umin
   %i.gm = shl i64 %.reass171, 3
-  %9 = getelementptr i8, ptr %0, i64 %i.gm
-  %i.gn = getelementptr i8, ptr %9, i64 24
-  %i.go = getelementptr i8, ptr %i.gn, i64 %i.gk
+  %12 = mul i64 %i.gm, %i.gd                      ; 2 uses
+  %i.gn = getelementptr i8, ptr %invariant.gep169, i64 %12
+  %i.go = getelementptr i8, ptr %invariant.gep172, i64 %12
   %bound0 = icmp ult ptr %invariant.gep.i29.i, %i.go
-  %bound1 = icmp ult ptr %invariant.gep167.i.i, %8
+  %bound1 = icmp ult ptr %invariant.gep167.i.i, %i.gn
   %found.conflict = and i1 %bound0, %bound1
   %i.gp = or i1 %found.conflict, %stride.check
   br i1 %i.gp, label %scalar.ph130.preheader, label %vector.body134

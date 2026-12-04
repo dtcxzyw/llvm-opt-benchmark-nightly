@@ -205,13 +205,13 @@ bb.g:                                             ; preds = %bb.f, %bb.d, %mbedt
   br label %.preheader88
 
 .preheader88.us.preheader:                        ; preds = %.preheader88.lr.ph
-  %scevgep = getelementptr i8, ptr %i.g, i64 %i.l
-  %min.iters.check202 = icmp samesign ult i32 %i.k, 4
   %3 = add i64 %i.at, -1
   %4 = mul i64 %3, %i.l
-  %5 = getelementptr i8, ptr %.062, i64 %4
-  %bound0204 = icmp ult ptr %i.g, %5
-  %bound1205 = icmp ult ptr %.062, %scevgep
+  %scevgep = getelementptr i8, ptr %.062, i64 %4
+  %scevgep204 = getelementptr i8, ptr %i.g, i64 %i.l
+  %min.iters.check205 = icmp samesign ult i32 %i.k, 4
+  %bound0204 = icmp ult ptr %i.g, %scevgep
+  %bound1205 = icmp ult ptr %.062, %scevgep204
   %found.conflict206 = and i1 %bound0204, %bound1205
   %n.vec208 = and i64 %i.l, 4                     ; 2 uses
   %cmp.n215 = icmp eq i64 %n.vec208, %i.l
@@ -223,7 +223,7 @@ bb.g:                                             ; preds = %bb.f, %bb.d, %mbedt
   %.0104.us = phi i64 [ %i.co, %bb.h ], [ 1, %.preheader88.us.preheader ]
   %.161103.us = phi i64 [ %i.cm, %bb.h ], [ %.060, %.preheader88.us.preheader ]
   %.163102.us = phi ptr [ %i.cn, %bb.h ], [ %.062, %.preheader88.us.preheader ] ; 7 uses
-  %brmerge = select i1 %min.iters.check202, i1 true, i1 %found.conflict206
+  %brmerge = select i1 %min.iters.check205, i1 true, i1 %found.conflict206
   br i1 %brmerge, label %scalar.ph.preheader, label %vector.body209
 
 vector.body209:                                   ; preds = %.preheader88.us
@@ -294,8 +294,8 @@ bb.h:                                             ; preds = %.mbedtls_xor_no_sim
   %i.cm = sub i64 %.161103.us, %i.l               ; 2 uses
   %i.cn = getelementptr inbounds nuw i8, ptr %.163102.us, i64 %i.l ; 2 uses
   %i.co = add nuw i64 %.0104.us, 1                ; 2 uses
-  %6 = icmp ult i64 %i.co, %i.at
-  br i1 %6, label %.preheader88.us, label %._crit_edge, !llvm.loop !28
+  %exitcond122.not = icmp eq i64 %i.co, %i.at
+  br i1 %exitcond122.not, label %._crit_edge, label %.preheader88.us, !llvm.loop !28
 
 .mbedtls_xor_no_simd.exit_crit_edge.us:           ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %vector.body209
   %i.cp = call i32 @mbedtls_cipher_update(ptr noundef nonnull %0, ptr noundef nonnull %i.g, i64 noundef %i.l, ptr noundef nonnull %i.g, ptr noundef nonnull %i.a) #9 ; 2 uses
@@ -415,9 +415,9 @@ bb.j:                                             ; preds = %mbedtls_xor_no_simd
   %i.dw = sub i64 %.161103, %i.l                  ; 2 uses
   %i.dx = getelementptr inbounds nuw i8, ptr %.163102, i64 %i.l ; 2 uses
   %i.dy = add nuw i64 %.0104, 1                   ; 2 uses
-  %7 = icmp ult i64 %i.dy, %i.at
+  %exitcond120.not = icmp eq i64 %i.dy, %i.at
   %indvar.next = add i64 %indvar, 1
-  br i1 %7, label %.preheader88, label %._crit_edge, !llvm.loop !28
+  br i1 %exitcond120.not, label %._crit_edge, label %.preheader88, !llvm.loop !28
 
 ._crit_edge:                                      ; preds = %bb.j, %bb.h, %bb.g
   %.163.lcssa = phi ptr [ %.062, %bb.g ], [ %i.cn, %bb.h ], [ %i.dx, %bb.j ]

@@ -205,8 +205,8 @@ eval_lpc_spectrum.exit26.loopexit.us.i.i.i:       ; preds = %eval_lpc_spectrum.e
   %gep45.i.i.i = getelementptr [4 x i8], ptr %invariant.gep44.i.i.i, i64 %i.xs
   store float %i.xr, ptr %gep45.i.i.i, align 4, !tbaa !47
   %indvars.iv.next37.i.i.i = add nuw nsw i64 %indvars.iv36.i.i.i, 1 ; 2 uses
-  %4 = icmp samesign ult i64 %indvars.iv.next37.i.i.i, %i.vf
-  br i1 %4, label %.lr.ph.preheader.i.us.i.i.i, label %dec_lpc_spectrum_inv.exit.i, !llvm.loop !84
+  %exitcond40.not.i.i.i = icmp eq i64 %indvars.iv.next37.i.i.i, %i.vf
+  br i1 %exitcond40.not.i.i.i, label %dec_lpc_spectrum_inv.exit.i, label %.lr.ph.preheader.i.us.i.i.i, !llvm.loop !84
 
 eval_lpc_spectrum.exit.loopexit.us.i.i.i.unr-lcssa: ; preds = %.lr.ph.i.us.i.i.i
   br i1 %lcmp.mod199.not.not, label %.lr.ph.i.us.i.i.i.epil.preheader, label %eval_lpc_spectrum.exit.loopexit.us.i.i.i
@@ -264,8 +264,8 @@ eval_lpc_spectrum.exit.i.i.i:                     ; preds = %.lr.ph.i.i112.i, %e
   %i.zc = extractelement <2 x float> %i.yz, i64 1
   store float %i.zc, ptr %gep.i.i.i, align 4, !tbaa !47
   %indvars.iv.next.i.i114.i = add nuw nsw i64 %indvars.iv.i.i113.i, 1 ; 2 uses
-  %5 = icmp samesign ult i64 %indvars.iv.next.i.i114.i, %i.vf
-  br i1 %5, label %eval_lpc_spectrum.exit.i.i.i, label %dec_lpc_spectrum_inv.exit.i, !llvm.loop !84
+  %exitcond.not.i.i115.i = icmp eq i64 %indvars.iv.next.i.i114.i, %i.vf
+  br i1 %exitcond.not.i.i115.i, label %dec_lpc_spectrum_inv.exit.i, label %eval_lpc_spectrum.exit.i.i.i, !llvm.loop !84
 
 eval_lpcenv_2parts.exit.sink.split.i.i:           ; preds = %.lr.ph.i.i24.i.i, %.lr.ph.i.i.i.i
   %.sink59.i.i = phi ptr [ %i.uw, %.lr.ph.i.i24.i.i ], [ %i.uf, %.lr.ph.i.i.i.i ] ; 3 uses
@@ -668,7 +668,8 @@ bb.h:                                             ; preds = %.preheader91, %._cr
 
 .preheader90:                                     ; preds = %bb.h
   %i.bi = lshr i32 %i.bb, 3                       ; 2 uses
-  %i.bj = zext nneg i32 %i.bi to i64
+  %1 = add nuw nsw i32 %i.bi, 1
+  %i.bj = zext nneg i32 %1 to i64
   br label %bb.i
 
 .preheader:                                       ; preds = %bb.i
@@ -677,13 +678,14 @@ bb.h:                                             ; preds = %.preheader91, %._cr
 
 .lr.ph.preheader:                                 ; preds = %.preheader
   %i.bl = zext nneg i32 %i.be to i64
-  %i.bm = zext nneg i32 %i.bi to i64
+  %umax = call i32 @llvm.umax.i32(i32 %i.bi, i32 2)
+  %i.bm = zext nneg i32 %umax to i64
   br label %.lr.ph
 
 bb.i:                                             ; preds = %.preheader90, %bb.i
-  %indvars.iv101 = phi i64 [ 0, %.preheader90 ], [ %indvars.iv.next102, %bb.i ] ; 4 uses
-  %indvars.iv101.tr = trunc nuw nsw i64 %indvars.iv101 to i32
-  %i.bn = shl nuw nsw i32 %indvars.iv101.tr, 1
+  %indvars.iv101 = phi i64 [ 0, %.preheader90 ], [ %indvars.iv.next102, %bb.i ] ; 3 uses
+  %indvars.iv101.tr = trunc i64 %indvars.iv101 to i32
+  %i.bn = shl i32 %indvars.iv101.tr, 1
   %i.bo = or disjoint i32 %i.bn, 1
   %i.bp = uitofp nsz nneg i32 %i.bo to double
   %i.bq = fmul nnan nsz double %i.bd, %i.bp
@@ -691,9 +693,9 @@ bb.i:                                             ; preds = %.preheader90, %bb.i
   %i.bs = fptrunc nsz double %i.br to float
   %i.bt = getelementptr inbounds nuw [4 x i8], ptr %i.bg, i64 %indvars.iv101
   store float %i.bs, ptr %i.bt, align 4, !tbaa !47
-  %indvars.iv.next102 = add nuw nsw i64 %indvars.iv101, 1
-  %.not75.not = icmp samesign ult i64 %indvars.iv101, %i.bj
-  br i1 %.not75.not, label %bb.i, label %.preheader, !llvm.loop !131
+  %indvars.iv.next102 = add nuw nsw i64 %indvars.iv101, 1 ; 2 uses
+  %exitcond104.not = icmp eq i64 %indvars.iv.next102, %i.bj
+  br i1 %exitcond104.not, label %.preheader, label %bb.i, !llvm.loop !131
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
   %indvars.iv104 = phi i64 [ 1, %.lr.ph.preheader ], [ %indvars.iv.next105, %.lr.ph ] ; 3 uses
@@ -703,8 +705,8 @@ bb.i:                                             ; preds = %.preheader90, %bb.i
   %i.bx = getelementptr inbounds [4 x i8], ptr %i.bg, i64 %i.bw
   store float %i.bv, ptr %i.bx, align 4, !tbaa !47
   %indvars.iv.next105 = add nuw nsw i64 %indvars.iv104, 1 ; 2 uses
-  %1 = icmp samesign ult i64 %indvars.iv.next105, %i.bm
-  br i1 %1, label %.lr.ph, label %._crit_edge, !llvm.loop !132
+  %exitcond109.not = icmp eq i64 %indvars.iv.next105, %i.bm
+  br i1 %exitcond109.not, label %._crit_edge, label %.lr.ph, !llvm.loop !132
 
 ._crit_edge:                                      ; preds = %.lr.ph, %.preheader
   %indvars.iv.next108 = add nuw nsw i64 %indvars.iv107, 1 ; 2 uses
@@ -1105,6 +1107,9 @@ bb.f:                                             ; preds = %scalar.ph
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare float @llvm.fabs.f32(float) #6
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umax.i32(i32, i32) #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x double> @llvm.cos.v4f64(<4 x double>) #6

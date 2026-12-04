@@ -204,7 +204,7 @@ bb.a:
   %i.n = getelementptr i8, ptr %1, i64 24
   %i.o = load i64, ptr %i.n, align 8              ; 2 uses
   %i.p = udiv i64 %i.m, %i.o
-  %i.q = trunc i64 %i.p to i32                    ; 4 uses
+  %i.q = trunc i64 %i.p to i32                    ; 6 uses
   %i.r = add i32 %.0.lcssa, 3
   %i.s = add i32 %.061.lcssa, 1
   %i.t = mul i32 %i.s, %i.q
@@ -262,6 +262,7 @@ bb.d:                                             ; preds = %bb.b
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph100, %._crit_edge94
+  %indvars.iv112 = phi i32 [ %i.q, %.lr.ph100 ], [ %indvars.iv.next113, %._crit_edge94 ] ; 3 uses
   %.198 = phi i32 [ %.062105, %.lr.ph100 ], [ %i.bk, %._crit_edge94 ] ; 2 uses
   %.06597 = phi i32 [ 0, %.lr.ph100 ], [ %i.bc, %._crit_edge94 ]
   %.06696 = phi i32 [ 0, %.lr.ph100 ], [ %.167.lcssa, %._crit_edge94 ] ; 3 uses
@@ -276,13 +277,12 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.e, %bb.f
   %i.bb = call i32 (ptr, ...) @_printk(ptr noundef @.str.153, i32 noundef %.0.lcssa, i32 noundef %i.ax) #28 ; 0 uses
-  %i.bc = add i32 %.06597, %i.q                   ; 3 uses
+  %i.bc = add i32 %.06597, %i.q                   ; 2 uses
   %i.bd = icmp slt i32 %.06696, %i.bc
   br i1 %i.bd, label %.lr.ph93.preheader, label %._crit_edge94
 
 .lr.ph93.preheader:                               ; preds = %bb.g
   %i.be = sext i32 %.06696 to i64
-  %2 = sext i32 %i.bc to i64
   br label %.lr.ph93
 
 .lr.ph93:                                         ; preds = %.lr.ph93.preheader, %bb.j
@@ -302,17 +302,15 @@ bb.i:                                             ; preds = %.lr.ph93
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.h, %bb.i
-  %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 3 uses
-  %3 = icmp slt i64 %indvars.iv.next, %2
-  br i1 %3, label %.lr.ph93, label %._crit_edge94.loopexit, !llvm.loop !155
+  %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
+  %lftr.wideiv = trunc i64 %indvars.iv.next to i32
+  %exitcond.not = icmp eq i32 %indvars.iv112, %lftr.wideiv
+  br i1 %exitcond.not, label %._crit_edge94, label %.lr.ph93, !llvm.loop !155
 
-._crit_edge94.loopexit:                           ; preds = %bb.j
-  %4 = trunc nsw i64 %indvars.iv.next to i32
-  br label %._crit_edge94
-
-._crit_edge94:                                    ; preds = %._crit_edge94.loopexit, %bb.g
-  %.167.lcssa = phi i32 [ %.06696, %bb.g ], [ %4, %._crit_edge94.loopexit ]
+._crit_edge94:                                    ; preds = %bb.j, %bb.g
+  %.167.lcssa = phi i32 [ %.06696, %bb.g ], [ %indvars.iv112, %bb.j ]
   %i.bk = add i32 %.198, 1                        ; 2 uses
+  %indvars.iv.next113 = add i32 %indvars.iv112, %i.q
   %exitcond.not.a = icmp eq i32 %i.bk, %i.au
   br i1 %exitcond.not.a, label %._crit_edge101.loopexit, label %bb.e, !llvm.loop !156
 

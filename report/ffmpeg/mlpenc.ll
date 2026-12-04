@@ -205,9 +205,6 @@ bb.oo:                                            ; preds = %bb.oo, %.epil.prehe
 
 bb.op:                                            ; preds = %.loopexit43.i.i, %.lr.ph51.i.i
   %indvars.iv78.i.i = phi i64 [ 0, %.lr.ph51.i.i ], [ %indvars.iv.next79.i.i, %.loopexit43.i.i ] ; 5 uses
-  %6 = mul nuw nsw i64 %indvars.iv78.i.i, 26456
-  %7 = mul nuw nsw i64 %indvars.iv78.i.i, 26456
-  %8 = add nuw i64 %7, 9704
   %i.cht = mul nuw nsw i64 %indvars.iv78.i.i, 26456
   %i.chu = load i32, ptr %i.cby, align 16, !tbaa !229
   %indvars.iv.next79.i.i = add nuw nsw i64 %indvars.iv78.i.i, 1 ; 4 uses
@@ -230,14 +227,17 @@ bb.op:                                            ; preds = %.loopexit43.i.i, %.
   br i1 %.not53.i.i, label %.split.i.i221, label %.split.us.preheader.i.i
 
 .split.us.preheader.i.i:                          ; preds = %bb.op
+  %.neg1032 = mul i64 %indvars.iv78.i.i, -26456
+  %.neg1033 = add i64 %.neg1032, -9704
+  %6 = mul nuw nsw i64 %indvars.iv78.i.i, 26456
   %wide.trip.count61.i.i = zext i16 %i.cif to i64 ; 5 uses
+  %.neg.neg = mul nuw nsw i64 %i.cib, 26456
+  %.neg1034 = add i64 %.neg.neg, %.neg1033
   %.neg.a = mul nsw i64 %i.cib, -26456
-  %op.rdx1047.a = add nsw i64 %.neg.a, -16753
-  %op.rdx1048.a = add i64 %op.rdx1047.a, %6
+  %op.rdx1047.a = add nsw i64 %6, -16753
+  %op.rdx1048.a = add i64 %op.rdx1047.a, %.neg.a
   %diff.check1018 = icmp ult i64 %op.rdx1048.a, 31
   %min.iters.check1000 = icmp ult i16 %i.cif, 8
-  %.neg1031 = mul nsw i64 %i.cib, -26456
-  %invariant.op = add i64 %.neg1031, -1
   %n.vec1004 = and i64 %wide.trip.count61.i.i, 65528 ; 3 uses
   %cmp.n1011 = icmp eq i64 %n.vec1004, %wide.trip.count61.i.i
   %xtraiter1161 = and i64 %wide.trip.count61.i.i, 3 ; 2 uses
@@ -287,7 +287,7 @@ middle.block1026:                                 ; preds = %vector.body1021
   br i1 %cmp.n1027, label %.lr.ph46.us.i.i, label %.lr.ph.us.i.i.preheader
 
 .lr.ph.us.i.i.preheader:                          ; preds = %.lr.ph.us.preheader.i.i, %middle.block1026
-  %indvars.iv.i.i218.ph = phi i64 [ %n.vec1020, %middle.block1026 ], [ 0, %.lr.ph.us.preheader.i.i ] ; 3 uses
+  %indvars.iv.i.i218.ph = phi i64 [ 0, %.lr.ph.us.preheader.i.i ], [ %n.vec1020, %middle.block1026 ] ; 3 uses
   %xtraiter1159 = and i64 %wide.trip.count.i.i217, 3 ; 2 uses
   %lcmp.mod1160.not = icmp eq i64 %xtraiter1159, 0
   br i1 %lcmp.mod1160.not, label %.lr.ph.us.i.i.prol.loopexit, label %.lr.ph.us.i.i.prol
@@ -342,9 +342,8 @@ middle.block1026:                                 ; preds = %vector.body1021
 
 vector.memcheck1001:                              ; preds = %.lr.ph46.us.i.i
   %i.cjm = shl nuw nsw i64 %.039.us.shrunk.i.i, 2
-  %9 = sub i64 %8, %i.cjm
-  %.reass = add i64 %9, %invariant.op
-  %diff.check1002 = icmp ult i64 %.reass, 31
+  %.reass = add i64 %.neg1034, %i.cjm
+  %diff.check1002 = icmp ugt i64 %.reass, -32
   br i1 %diff.check1002, label %scalar.ph999.preheader, label %vector.body1005
 
 vector.body1005:                                  ; preds = %vector.memcheck1001, %vector.body1005
@@ -470,7 +469,7 @@ middle.block994:                                  ; preds = %vector.body989
   br i1 %cmp.n995, label %.loopexit.loopexit.i.i, label %.lr.ph.i.i223.preheader
 
 .lr.ph.i.i223.preheader:                          ; preds = %.lr.ph.preheader.i.i, %middle.block994
-  %indvars.iv68.i.i.ph = phi i64 [ %n.vec988, %middle.block994 ], [ 0, %.lr.ph.preheader.i.i ] ; 3 uses
+  %indvars.iv68.i.i.ph = phi i64 [ 0, %.lr.ph.preheader.i.i ], [ %n.vec988, %middle.block994 ] ; 3 uses
   %xtraiter1164 = and i64 %wide.trip.count71.i.i, 3 ; 2 uses
   %lcmp.mod1165.not = icmp eq i64 %xtraiter1164, 0
   br i1 %lcmp.mod1165.not, label %.lr.ph.i.i223.prol.loopexit, label %.lr.ph.i.i223.prol

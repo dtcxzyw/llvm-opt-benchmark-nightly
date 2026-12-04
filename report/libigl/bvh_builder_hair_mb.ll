@@ -205,11 +205,11 @@ bb.b:                                             ; preds = %bb.a
   %i.p = getelementptr inbounds nuw i8, ptr %i.h, i64 16
   %i.q = load ptr, ptr %i.p, align 8, !nonnull !35, !align !37
   %i.r = load i64, ptr %i.q, align 8              ; 2 uses
-  %i.s = udiv i64 %i.o, %i.r
+  %i.s = udiv i64 %i.o, %i.r                      ; 2 uses
   %i.t = add i64 %i.s, %i.j                       ; 2 uses
   %i.u = add i64 %i.c, 1
   %i.v = mul i64 %i.n, %i.u
-  %i.w = udiv i64 %i.v, %i.r
+  %i.w = udiv i64 %i.v, %i.r                      ; 2 uses
   %i.x = add i64 %i.w, %i.j                       ; 2 uses
   %i.y = icmp ult i64 %i.t, %i.x
   br i1 %i.y, label %.lr.ph.i.i.i, label %_ZZN6embree12parallel_forImZNS_24parallel_reduce_internalImNS_11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEEEZNKS_5SetMB8primInfoINS_4sse225VirtualRecalculatePrimRefEEEKS7_RKT_RKNS_12LinearSpace3IS4_EEEUlRKNS_5rangeImEEE_FKS6_RSO_SP_EEET0_SC_SC_SC_SC_RKSR_RKT1_RKT2_EUlmE_EEvSC_ST_ENKUlSM_E_clESM_.exit
@@ -228,7 +228,6 @@ bb.b:                                             ; preds = %bb.a
   br label %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i
 
 _ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i: ; preds = %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i, %.lr.ph.i.i.i
-  %3 = phi i64 [ 0, %.lr.ph.i.i.i ], [ %4, %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i ]
   %.094.i.i.i = phi i64 [ %i.t, %.lr.ph.i.i.i ], [ %i.dx, %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i ] ; 2 uses
   %i.aj = phi <4 x float> [ splat (float +inf), %.lr.ph.i.i.i ], [ %i.df, %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i ]
   %i.ak = phi <4 x float> [ splat (float -inf), %.lr.ph.i.i.i ], [ %i.dg, %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i ]
@@ -328,7 +327,6 @@ _ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvR
   %i.dm = select i1 %i.dl, float %i.ap, float %.sroa.053.0.vec.extract.i.i.i ; 2 uses
   %i.dn = fcmp olt float %i.aq, %.sroa.053.4.vec.extract.i.i.i
   %i.do = select i1 %i.dn, float %.sroa.053.4.vec.extract.i.i.i, float %i.aq ; 2 uses
-  %4 = add i64 %3, 1                              ; 2 uses
   %i.dp = zext i32 %i.cm to i64
   %i.dq = add i64 %i.ar, %i.dp                    ; 2 uses
   %i.dr = zext i32 %i.cp to i64                   ; 2 uses
@@ -338,22 +336,26 @@ _ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvR
   %i.dv = select <2 x i1> %i.du, <2 x float> %.sroa.0.0.copyload.i6.i.i.i, <2 x float> %i.at ; 2 uses
   %i.dw = call i64 @llvm.umax.i64(i64 %i.as, i64 %i.dr) ; 2 uses
   %i.dx = add nuw i64 %.094.i.i.i, 1              ; 2 uses
-  %5 = icmp ult i64 %i.dx, %i.x
-  br i1 %5, label %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i, label %_ZZN6embree12parallel_forImZNS_24parallel_reduce_internalImNS_11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEEEZNKS_5SetMB8primInfoINS_4sse225VirtualRecalculatePrimRefEEEKS7_RKT_RKNS_12LinearSpace3IS4_EEEUlRKNS_5rangeImEEE_FKS6_RSO_SP_EEET0_SC_SC_SC_SC_RKSR_RKT1_RKT2_EUlmE_EEvSC_ST_ENKUlSM_E_clESM_.exit, !llvm.loop !13
+  %exitcond.not.i.i = icmp eq i64 %i.dx, %i.x
+  br i1 %exitcond.not.i.i, label %_ZZNK6embree5SetMB8primInfoINS_4sse225VirtualRecalculatePrimRefEEEKS0_RKT_RKNS_12LinearSpace3INS_6Vec3faEEEENKUlRKNS_5rangeImEEE_clESG_.exit.loopexit.i.i, label %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i, !llvm.loop !13
 
-_ZZN6embree12parallel_forImZNS_24parallel_reduce_internalImNS_11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEEEZNKS_5SetMB8primInfoINS_4sse225VirtualRecalculatePrimRefEEEKS7_RKT_RKNS_12LinearSpace3IS4_EEEUlRKNS_5rangeImEEE_FKS6_RSO_SP_EEET0_SC_SC_SC_SC_RKSR_RKT1_RKT2_EUlmE_EEvSC_ST_ENKUlSM_E_clESM_.exit: ; preds = %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i, %bb.b
-  %.sroa.16.0.i.i = phi i64 [ 0, %bb.b ], [ %4, %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i ]
-  %.lcssa85.i.i.i = phi i64 [ 0, %bb.b ], [ %i.dw, %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i ]
-  %.lcssa83.i.i.i = phi i64 [ 0, %bb.b ], [ %i.dq, %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i ]
-  %.lcssa81.i.i.i = phi float [ 0.000000e+00, %bb.b ], [ %i.do, %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i ]
-  %.lcssa79.i.i.i = phi float [ 1.000000e+00, %bb.b ], [ %i.dm, %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i ]
-  %.lcssa77.i.i.i = phi <4 x float> [ splat (float -inf), %bb.b ], [ %i.dk, %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i ]
-  %.lcssa75.i.i.i = phi <4 x float> [ splat (float +inf), %bb.b ], [ %i.dj, %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i ]
-  %.lcssa73.i.i.i = phi <4 x float> [ splat (float -inf), %bb.b ], [ %i.di, %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i ]
-  %.lcssa71.i.i.i = phi <4 x float> [ splat (float +inf), %bb.b ], [ %i.dh, %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i ]
-  %.lcssa69.i.i.i = phi <4 x float> [ splat (float -inf), %bb.b ], [ %i.dg, %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i ]
-  %.lcssa.i.i.i = phi <4 x float> [ splat (float +inf), %bb.b ], [ %i.df, %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i ]
-  %i.dy = phi <2 x float> [ <float 0.000000e+00, float 1.000000e+00>, %bb.b ], [ %i.dv, %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i ]
+_ZZNK6embree5SetMB8primInfoINS_4sse225VirtualRecalculatePrimRefEEEKS0_RKT_RKNS_12LinearSpace3INS_6Vec3faEEEENKUlRKNS_5rangeImEEE_clESG_.exit.loopexit.i.i: ; preds = %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i.i.i
+  %3 = sub i64 %i.w, %i.s
+  br label %_ZZN6embree12parallel_forImZNS_24parallel_reduce_internalImNS_11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEEEZNKS_5SetMB8primInfoINS_4sse225VirtualRecalculatePrimRefEEEKS7_RKT_RKNS_12LinearSpace3IS4_EEEUlRKNS_5rangeImEEE_FKS6_RSO_SP_EEET0_SC_SC_SC_SC_RKSR_RKT1_RKT2_EUlmE_EEvSC_ST_ENKUlSM_E_clESM_.exit
+
+_ZZN6embree12parallel_forImZNS_24parallel_reduce_internalImNS_11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEEEZNKS_5SetMB8primInfoINS_4sse225VirtualRecalculatePrimRefEEEKS7_RKT_RKNS_12LinearSpace3IS4_EEEUlRKNS_5rangeImEEE_FKS6_RSO_SP_EEET0_SC_SC_SC_SC_RKSR_RKT1_RKT2_EUlmE_EEvSC_ST_ENKUlSM_E_clESM_.exit: ; preds = %bb.b, %_ZZNK6embree5SetMB8primInfoINS_4sse225VirtualRecalculatePrimRefEEEKS0_RKT_RKNS_12LinearSpace3INS_6Vec3faEEEENKUlRKNS_5rangeImEEE_clESG_.exit.loopexit.i.i
+  %.sroa.16.0.i.i = phi i64 [ 0, %bb.b ], [ %3, %_ZZNK6embree5SetMB8primInfoINS_4sse225VirtualRecalculatePrimRefEEEKS0_RKT_RKNS_12LinearSpace3INS_6Vec3faEEEENKUlRKNS_5rangeImEEE_clESG_.exit.loopexit.i.i ]
+  %.lcssa85.i.i.i = phi i64 [ 0, %bb.b ], [ %i.dw, %_ZZNK6embree5SetMB8primInfoINS_4sse225VirtualRecalculatePrimRefEEEKS0_RKT_RKNS_12LinearSpace3INS_6Vec3faEEEENKUlRKNS_5rangeImEEE_clESG_.exit.loopexit.i.i ]
+  %.lcssa83.i.i.i = phi i64 [ 0, %bb.b ], [ %i.dq, %_ZZNK6embree5SetMB8primInfoINS_4sse225VirtualRecalculatePrimRefEEEKS0_RKT_RKNS_12LinearSpace3INS_6Vec3faEEEENKUlRKNS_5rangeImEEE_clESG_.exit.loopexit.i.i ]
+  %.lcssa81.i.i.i = phi float [ 0.000000e+00, %bb.b ], [ %i.do, %_ZZNK6embree5SetMB8primInfoINS_4sse225VirtualRecalculatePrimRefEEEKS0_RKT_RKNS_12LinearSpace3INS_6Vec3faEEEENKUlRKNS_5rangeImEEE_clESG_.exit.loopexit.i.i ]
+  %.lcssa79.i.i.i = phi float [ 1.000000e+00, %bb.b ], [ %i.dm, %_ZZNK6embree5SetMB8primInfoINS_4sse225VirtualRecalculatePrimRefEEEKS0_RKT_RKNS_12LinearSpace3INS_6Vec3faEEEENKUlRKNS_5rangeImEEE_clESG_.exit.loopexit.i.i ]
+  %.lcssa77.i.i.i = phi <4 x float> [ splat (float -inf), %bb.b ], [ %i.dk, %_ZZNK6embree5SetMB8primInfoINS_4sse225VirtualRecalculatePrimRefEEEKS0_RKT_RKNS_12LinearSpace3INS_6Vec3faEEEENKUlRKNS_5rangeImEEE_clESG_.exit.loopexit.i.i ]
+  %.lcssa75.i.i.i = phi <4 x float> [ splat (float +inf), %bb.b ], [ %i.dj, %_ZZNK6embree5SetMB8primInfoINS_4sse225VirtualRecalculatePrimRefEEEKS0_RKT_RKNS_12LinearSpace3INS_6Vec3faEEEENKUlRKNS_5rangeImEEE_clESG_.exit.loopexit.i.i ]
+  %.lcssa73.i.i.i = phi <4 x float> [ splat (float -inf), %bb.b ], [ %i.di, %_ZZNK6embree5SetMB8primInfoINS_4sse225VirtualRecalculatePrimRefEEEKS0_RKT_RKNS_12LinearSpace3INS_6Vec3faEEEENKUlRKNS_5rangeImEEE_clESG_.exit.loopexit.i.i ]
+  %.lcssa71.i.i.i = phi <4 x float> [ splat (float +inf), %bb.b ], [ %i.dh, %_ZZNK6embree5SetMB8primInfoINS_4sse225VirtualRecalculatePrimRefEEEKS0_RKT_RKNS_12LinearSpace3INS_6Vec3faEEEENKUlRKNS_5rangeImEEE_clESG_.exit.loopexit.i.i ]
+  %.lcssa69.i.i.i = phi <4 x float> [ splat (float -inf), %bb.b ], [ %i.dg, %_ZZNK6embree5SetMB8primInfoINS_4sse225VirtualRecalculatePrimRefEEEKS0_RKT_RKNS_12LinearSpace3INS_6Vec3faEEEENKUlRKNS_5rangeImEEE_clESG_.exit.loopexit.i.i ]
+  %.lcssa.i.i.i = phi <4 x float> [ splat (float +inf), %bb.b ], [ %i.df, %_ZZNK6embree5SetMB8primInfoINS_4sse225VirtualRecalculatePrimRefEEEKS0_RKT_RKNS_12LinearSpace3INS_6Vec3faEEEENKUlRKNS_5rangeImEEE_clESG_.exit.loopexit.i.i ]
+  %i.dy = phi <2 x float> [ <float 0.000000e+00, float 1.000000e+00>, %bb.b ], [ %i.dv, %_ZZNK6embree5SetMB8primInfoINS_4sse225VirtualRecalculatePrimRefEEEKS0_RKT_RKNS_12LinearSpace3INS_6Vec3faEEEENKUlRKNS_5rangeImEEE_clESG_.exit.loopexit.i.i ]
   %i.dz = getelementptr inbounds nuw i8, ptr %i.h, i64 24
   %i.ea = load ptr, ptr %i.dz, align 8, !nonnull !35, !align !48
   %i.eb = getelementptr inbounds nuw i8, ptr %i.ea, i64 8064
@@ -756,8 +758,8 @@ bb.d:                                             ; preds = %.lr.ph, %bb.d
   %i.bv = load <2 x float>, ptr %i.bu, align 16
   store <2 x float> %i.bv, ptr %i.bt, align 16
   %i.bw = add nuw i64 %.03038, 1                  ; 2 uses
-  %2 = icmp ult i64 %i.bw, %i.ao
-  br i1 %2, label %bb.d, label %.loopexit, !llvm.loop !2314
+  %exitcond.not = icmp eq i64 %i.bw, %i.ao
+  br i1 %exitcond.not, label %.loopexit, label %bb.d, !llvm.loop !2314
 
 .loopexit37:                                      ; preds = %.loopexit, %bb.b, %bb.a
   ret void
@@ -1160,9 +1162,9 @@ _ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvR
   %.sroa.029.1.i = phi <4 x float> [ %i.dg, %bb.d ], [ %.sroa.029.0100.i, %_ZNK6embree9PrimRefMB18time_range_overlapERKNS_4BBoxIfEE.exit.i ], [ %i.dg, %bb.c ], [ %.sroa.029.0100.i, %bb.b ] ; 2 uses
   %.sroa.46.1.i = phi float [ %i.dp, %bb.d ], [ %.sroa.46.0101.i, %_ZNK6embree9PrimRefMB18time_range_overlapERKNS_4BBoxIfEE.exit.i ], [ %i.dp, %bb.c ], [ %.sroa.46.0101.i, %bb.b ] ; 2 uses
   %i.dv = phi <2 x float> [ %.sroa.0.0.copyload.i.i.i, %bb.d ], [ %i.ab, %_ZNK6embree9PrimRefMB18time_range_overlapERKNS_4BBoxIfEE.exit.i ], [ %i.ab, %bb.c ], [ %i.ab, %bb.b ] ; 2 uses
-  %i.dw = add nuw i64 %.0102.i, 1                 ; 2 uses
-  %4 = icmp ult i64 %i.dw, %i.p
-  br i1 %4, label %bb.b, label %_ZZN6embree4sse227HeuristicMBlurTemporalSplitINS_9PrimRefMBENS0_25VirtualRecalculatePrimRefELm2EE5splitERKNS0_8BinSplitILm32EEERKNS_5SetMBERS9_SC_ENKUlRKNS_5rangeImEEE0_clESG_.exit, !llvm.loop !30
+  %i.dw = add i64 %.0102.i, 1                     ; 2 uses
+  %exitcond.not = icmp eq i64 %i.dw, %i.p
+  br i1 %exitcond.not, label %_ZZN6embree4sse227HeuristicMBlurTemporalSplitINS_9PrimRefMBENS0_25VirtualRecalculatePrimRefELm2EE5splitERKNS0_8BinSplitILm32EEERKNS_5SetMBERS9_SC_ENKUlRKNS_5rangeImEEE0_clESG_.exit, label %bb.b, !llvm.loop !30
 
 _ZZN6embree4sse227HeuristicMBlurTemporalSplitINS_9PrimRefMBENS0_25VirtualRecalculatePrimRefELm2EE5splitERKNS0_8BinSplitILm32EEERKNS_5SetMBERS9_SC_ENKUlRKNS_5rangeImEEE0_clESG_.exit: ; preds = %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i, %bb.a
   %.sroa.43.0.lcssa.i = phi float [ 1.000000e+00, %bb.a ], [ %.sroa.43.1.i, %_ZN6embree11PrimInfoMBTINS_5LBBoxINS_6Vec3faEEEE11add_primrefINS_9PrimRefMBEEEvRKT_.exit.i ]
@@ -1565,8 +1567,8 @@ bb.d:                                             ; preds = %.lr.ph, %bb.d
   %i.bv = load <2 x float>, ptr %i.bu, align 16
   store <2 x float> %i.bv, ptr %i.bt, align 16
   %i.bw = add nuw i64 %.03038, 1                  ; 2 uses
-  %2 = icmp ult i64 %i.bw, %i.ao
-  br i1 %2, label %bb.d, label %.loopexit, !llvm.loop !2347
+  %exitcond.not = icmp eq i64 %i.bw, %i.ao
+  br i1 %exitcond.not, label %.loopexit, label %bb.d, !llvm.loop !2347
 
 .loopexit37:                                      ; preds = %.loopexit, %bb.b, %bb.a
   ret void
@@ -1969,8 +1971,8 @@ bb.c:                                             ; preds = %bb.c, %.lr.ph.i.i.i
   %i.bp = call noundef <4 x float> @llvm.x86.sse.max.ps(<4 x float> %i.am, <4 x float> %i.bo) ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #11, !noalias !2404
   %i.bq = add nuw i64 %.015.i.i.i.i, 1            ; 2 uses
-  %3 = icmp ult i64 %i.bq, %i.y
-  br i1 %3, label %bb.c, label %_ZZN6embree12parallel_forImZNS_24parallel_reduce_internalImNS_5LBBoxINS_6Vec3faEEEZNKS_5SetMB12linearBoundsINS_4sse225VirtualRecalculatePrimRefEEES4_RKT_EUlRKNS_5rangeImEEE_ZNKS6_IS8_EES4_SB_EUlRKS4_SI_E_EET0_S9_S9_S9_S9_RKSK_RKT1_RKT2_EUlmE_EEvS9_SM_ENKUlSF_E_clESF_.exit.i, !llvm.loop !2
+  %exitcond.not.i.i.i = icmp eq i64 %i.bq, %i.y
+  br i1 %exitcond.not.i.i.i, label %_ZZN6embree12parallel_forImZNS_24parallel_reduce_internalImNS_5LBBoxINS_6Vec3faEEEZNKS_5SetMB12linearBoundsINS_4sse225VirtualRecalculatePrimRefEEES4_RKT_EUlRKNS_5rangeImEEE_ZNKS6_IS8_EES4_SB_EUlRKS4_SI_E_EET0_S9_S9_S9_S9_RKSK_RKT1_RKT2_EUlmE_EEvS9_SM_ENKUlSF_E_clESF_.exit.i, label %bb.c, !llvm.loop !2
 
 _ZZN6embree12parallel_forImZNS_24parallel_reduce_internalImNS_5LBBoxINS_6Vec3faEEEZNKS_5SetMB12linearBoundsINS_4sse225VirtualRecalculatePrimRefEEES4_RKT_EUlRKNS_5rangeImEEE_ZNKS6_IS8_EES4_SB_EUlRKS4_SI_E_EET0_S9_S9_S9_S9_RKSK_RKT1_RKT2_EUlmE_EEvS9_SM_ENKUlSF_E_clESF_.exit.i: ; preds = %bb.c, %bb.b
   %.lcssa14.i.i.i.i = phi <4 x float> [ splat (float -inf), %bb.b ], [ %i.bp, %bb.c ]
@@ -2373,8 +2375,8 @@ bb.c:                                             ; preds = %bb.c, %.lr.ph.i.i.i
   %i.bp = call noundef <4 x float> @llvm.x86.sse.max.ps(<4 x float> %i.an, <4 x float> %i.bo) ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #11, !noalias !2521
   %i.bq = add nuw i64 %.015.i.i.i.i, 1            ; 2 uses
-  %3 = icmp ult i64 %i.bq, %i.y
-  br i1 %3, label %bb.c, label %_ZZN6embree12parallel_forImZNS_24parallel_reduce_internalImNS_5LBBoxINS_6Vec3faEEEZNKS_5SetMB12linearBoundsINS_4sse225VirtualRecalculatePrimRefEEES4_RKT_RKNS_12LinearSpace3IS3_EEEUlRKNS_5rangeImEEE_ZNKS6_IS8_EES4_SB_SF_EUlRKS4_SM_E_EET0_S9_S9_S9_S9_RKSO_RKT1_RKT2_EUlmE_EEvS9_SQ_ENKUlSJ_E_clESJ_.exit.i, !llvm.loop !3
+  %exitcond.not.i.i.i = icmp eq i64 %i.bq, %i.y
+  br i1 %exitcond.not.i.i.i, label %_ZZN6embree12parallel_forImZNS_24parallel_reduce_internalImNS_5LBBoxINS_6Vec3faEEEZNKS_5SetMB12linearBoundsINS_4sse225VirtualRecalculatePrimRefEEES4_RKT_RKNS_12LinearSpace3IS3_EEEUlRKNS_5rangeImEEE_ZNKS6_IS8_EES4_SB_SF_EUlRKS4_SM_E_EET0_S9_S9_S9_S9_RKSO_RKT1_RKT2_EUlmE_EEvS9_SQ_ENKUlSJ_E_clESJ_.exit.i, label %bb.c, !llvm.loop !3
 
 _ZZN6embree12parallel_forImZNS_24parallel_reduce_internalImNS_5LBBoxINS_6Vec3faEEEZNKS_5SetMB12linearBoundsINS_4sse225VirtualRecalculatePrimRefEEES4_RKT_RKNS_12LinearSpace3IS3_EEEUlRKNS_5rangeImEEE_ZNKS6_IS8_EES4_SB_SF_EUlRKS4_SM_E_EET0_S9_S9_S9_S9_RKSO_RKT1_RKT2_EUlmE_EEvS9_SQ_ENKUlSJ_E_clESJ_.exit.i: ; preds = %bb.c, %bb.b
   %.lcssa14.i.i.i.i = phi <4 x float> [ splat (float -inf), %bb.b ], [ %i.bp, %bb.c ]

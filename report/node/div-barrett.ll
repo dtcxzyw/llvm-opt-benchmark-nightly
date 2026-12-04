@@ -204,7 +204,7 @@ declare void @_ZN2v86bigint3AddENS0_8RWDigitsENS0_6DigitsES2_(ptr, i32, ptr, i32
 declare noundef i64 @_ZN2v86bigint17AddAndReturnCarryENS0_8RWDigitsENS0_6DigitsES2_(ptr, i32, ptr, i32, ptr, i32) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress nounwind uwtable
-define hidden void @_ZN2v86bigint13ProcessorImpl13DivideBarrettENS0_8RWDigitsES2_NS0_6DigitsES3_(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr %1, i32 %2, ptr %3, i32 %4, ptr nofree noundef byval(%"class.v8::bigint::Digits") align 8 captures(none) %5, ptr nofree noundef byval(%"class.v8::bigint::Digits") align 8 captures(none) %6) local_unnamed_addr #0 align 2 !guid !27 {
+define hidden void @_ZN2v86bigint13ProcessorImpl13DivideBarrettENS0_8RWDigitsES2_NS0_6DigitsES3_(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr %1, i32 %2, ptr %3, i32 %4, ptr nofree noundef byval(%"class.v8::bigint::Digits") align 8 captures(none) %5, ptr nofree noundef byval(%"class.v8::bigint::Digits") align 8 captures(none) %6) local_unnamed_addr #0 align 2 !guid !25 {
 bb.a:
   %7 = alloca %"class.v8::bigint::RWDigits", align 8 ; 3 uses
   %8 = alloca %"class.v8::bigint::Digits", align 8 ; 3 uses
@@ -312,8 +312,8 @@ bb.e:                                             ; preds = %bb.d
   %i.ax = shl nuw nsw i64 %i.aw, 3
   %i.ay = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %i.ax) #11 ; 11 uses
   %i.az = add i32 %i.av, -1
-  %i.ba = mul i32 %i.az, %i.c                     ; 3 uses
-  %i.bb = zext i32 %i.ba to i64                   ; 2 uses
+  %i.ba = mul i32 %i.az, %i.c                     ; 4 uses
+  %i.bb = zext i32 %i.ba to i64                   ; 3 uses
   %i.bc = getelementptr inbounds nuw [8 x i8], ptr %.sroa.0285.0, i64 %i.bb ; 2 uses
   %i.bd = sub i32 %.sroa.5286.1, %i.ba            ; 2 uses
   %.sroa.speculated.i137 = tail call i32 @llvm.umin.i32(i32 %i.y, i32 %i.bd) ; 5 uses
@@ -379,7 +379,7 @@ middle.block:                                     ; preds = %vector.body
 
 _ZN2v86bigint5PutAtENS0_8RWDigitsENS0_6DigitsEj.exit: ; preds = %.preheader.i, %.lr.ph18.preheader.i
   %i.bt = add i32 %i.c, 1                         ; 8 uses
-  %i.bu = zext i32 %i.bt to i64                   ; 5 uses
+  %i.bu = zext i32 %i.bt to i64                   ; 2 uses
   %i.bv = shl nuw nsw i64 %i.bu, 3
   %i.bw = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %i.bv) #11 ; 6 uses
   %i.bx = zext i32 %i.c to i64                    ; 3 uses
@@ -400,62 +400,37 @@ _ZN2v86bigint5PutAtENS0_8RWDigitsENS0_6DigitsEj.exit: ; preds = %.preheader.i, %
   br i1 %i.cb, label %_ZN2v86bigint13ScratchDigitsD2Ev.exit208, label %bb.f
 
 bb.f:                                             ; preds = %_ZN2v86bigint5PutAtENS0_8RWDigitsENS0_6DigitsEj.exit
-  %16 = getelementptr [8 x i8], ptr %1, i64 %i.bb ; 3 uses
-  %i.cc = sub i32 %2, %i.ba                       ; 4 uses
-  %.sroa.speculated = tail call i32 @llvm.umin.i32(i32 %i.cc, i32 %i.bt)
+  %i.cc = sub i32 %2, %i.ba                       ; 3 uses
+  %.sroa.speculated = tail call i32 @llvm.umin.i32(i32 %i.cc, i32 %i.bt) ; 2 uses
   %.not313 = icmp eq i32 %.sroa.speculated, 0
-  br i1 %.not313, label %.preheader, label %.lr.ph.preheader
+  br i1 %.not313, label %.lr.ph306.preheader.a, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %bb.f
+  %16 = getelementptr [8 x i8], ptr %1, i64 %i.bb
   %i.cd = tail call i32 @llvm.umin.i32(i32 %i.cc, i32 %i.bt)
   %umin = zext i32 %i.cd to i64
   %i.ce = shl nuw nsw i64 %umin, 3
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %16, ptr nonnull align 4 %i.bw, i64 %i.ce, i1 false)
-  br label %.preheader
+  br label %.lr.ph306.preheader.a
 
-.preheader:                                       ; preds = %.lr.ph.preheader, %bb.f
-  %17 = icmp ult i32 %i.bt, %i.cc
-  br i1 %17, label %.lr.ph306.preheader.a, label %._crit_edge
+.lr.ph306.preheader.a:                            ; preds = %.lr.ph.preheader, %bb.f
+  %min.iters.check331 = icmp ult i32 %i.bt, %i.cc
+  br i1 %min.iters.check331, label %vector.body334, label %._crit_edge
 
-.lr.ph306.preheader.a:                            ; preds = %.preheader
-  %18 = zext i32 %i.cc to i64                     ; 2 uses
-  %19 = sub nsw i64 %18, %i.bu                    ; 3 uses
-  %min.iters.check331 = icmp ult i64 %19, 4
-  br i1 %min.iters.check331, label %.lr.ph306.preheader353, label %vector.ph332
+vector.body334:                                   ; preds = %.lr.ph306.preheader.a
+  %17 = add nuw nsw i64 %i.bu, %i.bb
+  %18 = shl nuw nsw i64 %17, 3
+  %i.cf = getelementptr i8, ptr %1, i64 %18
+  %19 = xor i32 %i.ba, -1
+  %20 = add i32 %2, %19
+  %21 = sub i32 %20, %.sroa.speculated
+  %22 = zext i32 %21 to i64
+  %23 = shl nuw nsw i64 %22, 3
+  %index.next336 = add nuw nsw i64 %23, 8
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.cf, i8 0, i64 %index.next336, i1 false)
+  br label %._crit_edge
 
-vector.ph332:                                     ; preds = %.lr.ph306.preheader.a
-  %n.vec333 = and i64 %19, -4                     ; 3 uses
-  %20 = add nsw i64 %n.vec333, %i.bu
-  %invariant.gep = getelementptr [8 x i8], ptr %16, i64 %i.bu
-  br label %vector.body334
-
-vector.body334:                                   ; preds = %vector.body334, %vector.ph332
-  %index335 = phi i64 [ 0, %vector.ph332 ], [ %index.next336, %vector.body334 ] ; 2 uses
-  %gep = getelementptr [8 x i8], ptr %invariant.gep, i64 %index335 ; 2 uses
-  %i.cf = getelementptr inbounds nuw i8, ptr %gep, i64 16
-  store <2 x i64> zeroinitializer, ptr %gep, align 4
-  store <2 x i64> zeroinitializer, ptr %i.cf, align 4
-  %index.next336 = add nuw i64 %index335, 4       ; 2 uses
-  %21 = icmp eq i64 %index.next336, %n.vec333
-  br i1 %21, label %middle.block337, label %vector.body334, !llvm.loop !22
-
-middle.block337:                                  ; preds = %vector.body334
-  %cmp.n338 = icmp eq i64 %19, %n.vec333
-  br i1 %cmp.n338, label %._crit_edge, label %.lr.ph306.preheader353
-
-.lr.ph306.preheader353:                           ; preds = %.lr.ph306.preheader.a, %middle.block337
-  %indvars.iv.ph = phi i64 [ %i.bu, %.lr.ph306.preheader.a ], [ %20, %middle.block337 ]
-  br label %.lr.ph306
-
-.lr.ph306:                                        ; preds = %.lr.ph306.preheader353, %.lr.ph306
-  %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph306 ], [ %indvars.iv.ph, %.lr.ph306.preheader353 ] ; 2 uses
-  %22 = getelementptr inbounds nuw [8 x i8], ptr %16, i64 %indvars.iv
-  store i64 0, ptr %22, align 4
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %23 = icmp samesign ult i64 %indvars.iv.next, %18
-  br i1 %23, label %.lr.ph306, label %._crit_edge, !llvm.loop !23
-
-._crit_edge:                                      ; preds = %.lr.ph306, %middle.block337, %.preheader
+._crit_edge:                                      ; preds = %vector.body334, %.lr.ph306.preheader.a
   %i.cg = add i32 %i.av, -2                       ; 2 uses
   %i.ch = icmp slt i32 %i.cg, 0
   br i1 %i.ch, label %.lr.ph.i187.preheader, label %.lr.ph.preheader.i146.lr.ph
@@ -527,7 +502,7 @@ vector.body344:                                   ; preds = %vector.body344, %ve
   store <2 x i64> %wide.load347, ptr %i.cw, align 4
   %index.next348 = add nuw i64 %index345, 4       ; 2 uses
   %i.cx = icmp eq i64 %index.next348, %n.vec343
-  br i1 %i.cx, label %middle.block349, label %vector.body344, !llvm.loop !24
+  br i1 %i.cx, label %middle.block349, label %vector.body344, !llvm.loop !22
 
 middle.block349:                                  ; preds = %vector.body344
   %cmp.n350 = icmp eq i64 %n.vec343, %wide.trip.count.i162
@@ -561,7 +536,7 @@ middle.block349:                                  ; preds = %vector.body344
   store i64 %.0.copyload.i.i.i165, ptr %i.dh, align 4
   %indvars.iv.next.i166 = add nuw nsw i64 %indvars.iv.i164, 1 ; 2 uses
   %exitcond.not.i167 = icmp eq i64 %indvars.iv.next.i166, %wide.trip.count.i162
-  br i1 %exitcond.not.i167, label %.preheader.i168, label %.lr.ph.i163, !llvm.loop !25
+  br i1 %exitcond.not.i167, label %.preheader.i168, label %.lr.ph.i163, !llvm.loop !23
 
 _ZN2v86bigint5PutAtENS0_8RWDigitsENS0_6DigitsEj.exit171: ; preds = %.preheader.i168, %.lr.ph18.preheader.i169
   tail call void @_ZN2v86bigint13ProcessorImpl13DivideBarrettENS0_8RWDigitsES2_NS0_6DigitsES3_S3_S2_(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr nonnull %i.bw, i32 %i.bt, ptr nonnull %i.bz, i32 %i.c, ptr noundef nonnull byval(%"class.v8::bigint::Digits") align 8 %11, ptr noundef nonnull byval(%"class.v8::bigint::Digits") align 8 %6, ptr noundef nonnull byval(%"class.v8::bigint::Digits") align 8 %12, ptr noundef nonnull byval(%"class.v8::bigint::RWDigits") align 8 %13)
@@ -584,7 +559,7 @@ bb.g:                                             ; preds = %_ZN2v86bigint5PutAt
 _ZN2v86bigint5PutAtENS0_8RWDigitsENS0_6DigitsEj.exit186: ; preds = %.preheader.i183, %.lr.ph18.preheader.i184
   %indvars.iv.next318 = add nsw i64 %indvars.iv317, -1
   %i.dl = icmp eq i64 %indvars.iv317, 0
-  br i1 %i.dl, label %.lr.ph.i187.preheader, label %.lr.ph.preheader.i146, !llvm.loop !26
+  br i1 %i.dl, label %.lr.ph.i187.preheader, label %.lr.ph.preheader.i146, !llvm.loop !24
 
 .lr.ph.i187:                                      ; preds = %.lr.ph.i187.lr.ph, %.lr.ph311
   %indvars.i328 = phi i32 [ %indvars.i325, %.lr.ph.i187.lr.ph ], [ %indvars.i, %.lr.ph311 ]
@@ -722,14 +697,12 @@ attributes #12 = { builtin nounwind }
 !17 = distinct !{!17, !7, !19}
 !18 = !{i64 3602310974461847604}
 !19 = !{!"llvm.loop.peeled.count", i32 1}
-!20 = distinct !{!20, !7, !28, !29}
-!21 = distinct !{!21, !7, !29, !28}
-!22 = distinct !{!22, !7, !28, !29}
-!23 = distinct !{!23, !7, !29, !28}
-!24 = distinct !{!24, !7, !28, !29}
-!25 = distinct !{!25, !7, !29, !28}
-!26 = distinct !{!26, !7}
-!27 = !{i64 504022818664171518}
-!28 = !{!"llvm.loop.isvectorized", i32 1}
-!29 = !{!"llvm.loop.unroll.runtime.disable"}
+!20 = distinct !{!20, !7, !26, !27}
+!21 = distinct !{!21, !7, !27, !26}
+!22 = distinct !{!22, !7, !26, !27}
+!23 = distinct !{!23, !7, !27, !26}
+!24 = distinct !{!24, !7}
+!25 = !{i64 504022818664171518}
+!26 = !{!"llvm.loop.isvectorized", i32 1}
+!27 = !{!"llvm.loop.unroll.runtime.disable"}
 end_hunk_0

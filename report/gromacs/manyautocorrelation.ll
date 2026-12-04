@@ -204,12 +204,12 @@ bb.c:                                             ; preds = %bb.b
   %i.i = sext i32 %i.d to i64                     ; 2 uses
   %i.j = udiv i64 %i.h, %i.i                      ; 2 uses
   %i.k = trunc i64 %i.j to i32
-  %i.l = add nsw i32 %i.e, 1
+  %i.l = add i32 %i.e, 1
   %i.m = sext i32 %i.l to i64
   %i.n = mul i64 %i.g, %i.m
   %i.o = udiv i64 %i.n, %i.i
-  %.sroa.speculated = tail call i64 @llvm.umin.i64(i64 %i.o, i64 %i.g) ; 2 uses
-  %i.p = trunc i64 %.sroa.speculated to i32
+  %.sroa.speculated = tail call i64 @llvm.umin.i64(i64 %i.o, i64 %i.g)
+  %i.p = trunc i64 %.sroa.speculated to i32       ; 2 uses
   %i.q = load i64, ptr %3, align 8, !tbaa !16
   %i.r = trunc i64 %i.q to i32
   %i.s = invoke noundef i32 @_Z15gmx_fft_init_1dPP7gmx_fftii(ptr noundef nonnull %i.a, i32 noundef %i.r, i32 noundef 1)
@@ -293,13 +293,11 @@ _ZNSt6vectorIfSaIfEE6resizeEmRKf.exit47:          ; preds = %_ZSt8_DestroyIPffEv
 
 .preheader56.preheader:                           ; preds = %_ZNSt6vectorIfSaIfEE6resizeEmRKf.exit47
   %sext = shl i64 %i.j, 32
-  %8 = ashr exact i64 %sext, 32
-  %sext91 = shl i64 %.sroa.speculated, 32
-  %i.as = ashr exact i64 %sext91, 32
+  %i.as = ashr exact i64 %sext, 32
   br label %.preheader56
 
 .preheader56:                                     ; preds = %.preheader56.preheader, %._crit_edge63
-  %indvars.iv = phi i64 [ %8, %.preheader56.preheader ], [ %indvars.iv.next, %._crit_edge63 ] ; 3 uses
+  %indvars.iv = phi i64 [ %i.as, %.preheader56.preheader ], [ %indvars.iv.next, %._crit_edge63 ] ; 3 uses
   %i.at = load i64, ptr %4, align 8, !tbaa !16    ; 13 uses
   %.not = icmp eq i64 %i.at, 0
   %.pre72 = load ptr, ptr %6, align 8, !tbaa !25  ; 17 uses
@@ -702,8 +700,9 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
 
 ._crit_edge63:                                    ; preds = %vec.epilog.scalar.ph.prol.loopexit, %vec.epilog.scalar.ph, %.preheader
   %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
-  %9 = icmp slt i64 %indvars.iv.next, %i.as
-  br i1 %9, label %.preheader56, label %._crit_edge65, !llvm.loop !88
+  %lftr.wideiv = trunc i64 %indvars.iv.next to i32
+  %exitcond72.not = icmp eq i32 %lftr.wideiv, %i.p
+  br i1 %exitcond72.not, label %._crit_edge65, label %.preheader56, !llvm.loop !88
 
 vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.ph.prol.loopexit, %vec.epilog.scalar.ph
   %.061 = phi i64 [ %i.ju, %vec.epilog.scalar.ph ], [ %.061.unr, %vec.epilog.scalar.ph.prol.loopexit ] ; 10 uses

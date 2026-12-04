@@ -205,7 +205,7 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   %i.aa = tail call ptr @ggml_backend_alloc_ctx_tensors_from_buft(ptr noundef %i.l, ptr noundef %i.z)
   %i.ab = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   store ptr %i.aa, ptr %i.ab, align 8, !tbaa !32
-  %i.ac = udiv i64 %4, %5                         ; 4 uses
+  %i.ac = udiv i64 %4, %5                         ; 5 uses
   %.not52 = icmp samesign ugt i64 %5, %4
   br i1 %.not52, label %_ZNSt6vectorIlSaIlEE6resizeEm.exit, label %bb.m
 
@@ -219,12 +219,11 @@ _ZNSt6vectorIlSaIlEE6resizeEm.exit:               ; preds = %bb.l, %bb.m
 
 .lr.ph:                                           ; preds = %_ZNSt6vectorIlSaIlEE6resizeEm.exit
   %i.ad = load ptr, ptr %i.g, align 8, !tbaa !33  ; 2 uses
-  %7 = tail call i64 @llvm.smax.i64(i64 %i.ac, i64 1) ; 2 uses
-  %min.iters.check = icmp slt i64 %i.ac, 4
+  %min.iters.check = icmp ult i64 %i.ac, 4
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph
-  %n.vec = and i64 %7, 9223372036854775804        ; 3 uses
+  %n.vec = and i64 %i.ac, 9223372036854775804     ; 3 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -241,7 +240,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.ag, label %middle.block, label %vector.body, !llvm.loop !149
 
 middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %7, %n.vec
+  %cmp.n = icmp eq i64 %i.ac, %n.vec
   br i1 %cmp.n, label %._crit_edge, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.lr.ph, %middle.block
@@ -256,8 +255,8 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.ah = getelementptr inbounds nuw [8 x i8], ptr %i.ad, i64 %.046
   store i64 %.046, ptr %i.ah, align 8, !tbaa !23
   %i.ai = add nuw nsw i64 %.046, 1                ; 2 uses
-  %8 = icmp slt i64 %i.ai, %i.ac
-  br i1 %8, label %scalar.ph, label %._crit_edge, !llvm.loop !150
+  %exitcond.not = icmp eq i64 %i.ai, %i.ac
+  br i1 %exitcond.not, label %._crit_edge, label %scalar.ph, !llvm.loop !150
 }
 
 ; Function Attrs: noreturn
@@ -660,8 +659,8 @@ bb.s:                                             ; preds = %bb.q, %bb.p
   %i.aw = mul i64 %i.at, %.052.us
   tail call void @ggml_backend_tensor_set(ptr noundef nonnull %1, ptr noundef %i.av, i64 noundef %i.aw, i64 noundef %i.at)
   %i.ax = add nuw nsw i64 %.052.us, 1             ; 2 uses
-  %4 = icmp slt i64 %i.ax, %i.s
-  br i1 %4, label %.lr.ph.split.us, label %._crit_edge, !llvm.loop !157
+  %exitcond54.not = icmp eq i64 %i.ax, %i.s
+  br i1 %exitcond54.not, label %._crit_edge, label %.lr.ph.split.us, !llvm.loop !157
 
 bb.t:                                             ; preds = %bb.s
   tail call void (ptr, i32, ptr, ...) @ggml_abort(ptr noundef nonnull @.str, i32 noundef 179, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.16) #27
@@ -693,8 +692,8 @@ bb.t:                                             ; preds = %bb.s
   %i.bp = mul i64 %i.bm, %.052
   tail call void @ggml_backend_tensor_set(ptr noundef nonnull %2, ptr noundef %i.bo, i64 noundef %i.bp, i64 noundef %i.bm)
   %i.bq = add nuw nsw i64 %.052, 1                ; 2 uses
-  %5 = icmp slt i64 %i.bq, %i.s
-  br i1 %5, label %.lr.ph.split, label %._crit_edge, !llvm.loop !157
+  %exitcond.not = icmp eq i64 %i.bq, %i.s
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph.split, !llvm.loop !157
 }
 
 declare zeroext i1 @ggml_is_contiguous(ptr noundef) local_unnamed_addr #4
@@ -850,8 +849,8 @@ bb.f:                                             ; preds = %bb.e
   %i.ce = getelementptr inbounds nuw i8, ptr %3, i64 %i.cd
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.ce, ptr align 1 %i.cc, i64 %i.ca, i1 false)
   %i.cf = add nuw nsw i64 %.037, 1                ; 2 uses
-  %5 = icmp slt i64 %i.cf, %i.i
-  br i1 %5, label %.lr.ph.split, label %._crit_edge, !llvm.loop !158
+  %exitcond.not = icmp eq i64 %i.cf, %i.i
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph.split, !llvm.loop !158
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
@@ -1253,9 +1252,6 @@ declare i64 @llvm.umax.i64(i64, i64) #15
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #15
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.smax.i64(i64, i64) #15
 
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { noreturn "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }

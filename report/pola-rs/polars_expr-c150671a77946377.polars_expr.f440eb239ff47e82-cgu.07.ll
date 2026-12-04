@@ -205,8 +205,8 @@ bb.t:                                             ; preds = %._crit_edge
 
 _RINvNtCscgRAwXFJnXP_4core10intrinsics25typed_swap_nonoverlappingINtNtNtCslFlrwjHoTci_14polars_compute7rolling15quantile_filter5BlockRSNtNtCs2mZqlW55729_12polars_utils7float164pf16EECskY9G75ZWc4U_11polars_expr.exit: ; preds = %._crit_edge
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !dbg !15639
-  %.not.not = icmp samesign ult i64 %.sroa.010.0123, %i.ae, !dbg !15640
-  br i1 %.not.not, label %bb.p, label %.loopexit111, !dbg !15572
+  %exitcond135.not = icmp eq i64 %.sroa.010.0123, %i.ae, !dbg !15640
+  br i1 %exitcond135.not, label %.loopexit111, label %bb.p, !dbg !15572
 
 .lr.ph121:                                        ; preds = %.loopexit110, %_RNvXs_NtCs8774dFTUdNv_12polars_arrow8pushableINtNtCsgZ49sUHp3tW_5alloc3vec3VecNtNtCs2mZqlW55729_12polars_utils7float164pf16EINtB4_8PushableB1e_E4pushCskY9G75ZWc4U_11polars_expr.exit
   %.sroa.012.0120 = phi i64 [ %i.ib, %_RNvXs_NtCs8774dFTUdNv_12polars_arrow8pushableINtNtCsgZ49sUHp3tW_5alloc3vec3VecNtNtCs2mZqlW55729_12polars_utils7float164pf16EINtB4_8PushableB1e_E4pushCskY9G75ZWc4U_11polars_expr.exit ], [ 0, %.loopexit110 ] ; 18 uses
@@ -609,8 +609,8 @@ bb.aa:                                            ; preds = %._crit_edge
 
 _RINvNtCscgRAwXFJnXP_4core10intrinsics25typed_swap_nonoverlappingINtNtNtCslFlrwjHoTci_14polars_compute7rolling15quantile_filter5BlockRSdEECskY9G75ZWc4U_11polars_expr.exit: ; preds = %._crit_edge
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !dbg !16944
-  %.not.not = icmp samesign ult i64 %.sroa.010.0130, %i.ae, !dbg !16945
-  br i1 %.not.not, label %bb.w, label %.loopexit116, !dbg !16816
+  %exitcond144.not = icmp eq i64 %.sroa.010.0130, %i.ae, !dbg !16945
+  br i1 %exitcond144.not, label %.loopexit116, label %bb.w, !dbg !16816
 
 .lr.ph128:                                        ; preds = %.loopexit115, %_RNvXs_NtCs8774dFTUdNv_12polars_arrow8pushableINtNtCsgZ49sUHp3tW_5alloc3vec3VecdEINtB4_8PushabledE4pushCskY9G75ZWc4U_11polars_expr.exit
   %.sroa.012.0127 = phi i64 [ %i.kp, %_RNvXs_NtCs8774dFTUdNv_12polars_arrow8pushableINtNtCsgZ49sUHp3tW_5alloc3vec3VecdEINtB4_8PushabledE4pushCskY9G75ZWc4U_11polars_expr.exit ], [ 0, %.loopexit115 ] ; 18 uses
@@ -1013,8 +1013,8 @@ bb.aa:                                            ; preds = %._crit_edge
 
 _RINvNtCscgRAwXFJnXP_4core10intrinsics25typed_swap_nonoverlappingINtNtNtCslFlrwjHoTci_14polars_compute7rolling15quantile_filter5BlockRSfEECskY9G75ZWc4U_11polars_expr.exit: ; preds = %._crit_edge
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !dbg !18253
-  %.not.not = icmp samesign ult i64 %.sroa.010.0130, %i.ae, !dbg !18254
-  br i1 %.not.not, label %bb.w, label %.loopexit116, !dbg !18125
+  %exitcond144.not = icmp eq i64 %.sroa.010.0130, %i.ae, !dbg !18254
+  br i1 %exitcond144.not, label %.loopexit116, label %bb.w, !dbg !18125
 
 .lr.ph128:                                        ; preds = %.loopexit115, %_RNvXs_NtCs8774dFTUdNv_12polars_arrow8pushableINtNtCsgZ49sUHp3tW_5alloc3vec3VecfEINtB4_8PushablefE4pushCskY9G75ZWc4U_11polars_expr.exit
   %.sroa.012.0127 = phi i64 [ %i.kp, %_RNvXs_NtCs8774dFTUdNv_12polars_arrow8pushableINtNtCsgZ49sUHp3tW_5alloc3vec3VecfEINtB4_8PushablefE4pushCskY9G75ZWc4U_11polars_expr.exit ], [ 0, %.loopexit115 ] ; 18 uses

@@ -204,21 +204,19 @@ bb.n:                                             ; preds = %bb.m, %bb.l
 .lr.ph696:                                        ; preds = %.preheader644
   %.not736 = icmp samesign ugt i32 %i.fz, 2048
   %i.ew = getelementptr i8, ptr %i.dj, i64 52     ; 2 uses
+  %6 = zext nneg i32 %i.fz to i64                 ; 2 uses
   br i1 %.not736, label %.preheader643.thread917, label %.lr.ph693.us.preheader
 
 .lr.ph693.us.preheader:                           ; preds = %.lr.ph696
-  %.rhs.trunc = trunc nuw i32 %i.fz to i16
-  %6 = udiv i16 2048, %.rhs.trunc
-  %7 = zext nneg i16 %6 to i64                    ; 3 uses
-  %wide.trip.count = zext nneg i32 %i.fz to i64
+  %7 = udiv i32 2048, %i.fz
+  %wide.trip.count = zext nneg i32 %7 to i64      ; 3 uses
   %min.iters.check = icmp ugt i32 %i.fz, 256
-  %n.vec = and i64 %7, 4088                       ; 3 uses
-  %cmp.n = icmp ne i64 %n.vec, %7
+  %n.vec = and i64 %wide.trip.count, 4088         ; 3 uses
+  %cmp.n = icmp ne i64 %n.vec, %wide.trip.count
   br label %.lr.ph693.us
 
 .preheader643.thread917:                          ; preds = %.lr.ph696
-  %8 = zext nneg i32 %i.fz to i64
-  %i.ex = shl nuw nsw i64 %8, 2
+  %i.ex = shl nuw nsw i64 %6, 2
   call void @llvm.memset.p0.i64(ptr align 4 %i.ew, i8 0, i64 %i.ex, i1 false), !tbaa !77
   br label %.lr.ph699
 
@@ -275,15 +273,15 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.ft = fcmp nsz ogt float %.0428691.us, %i.fs
   %.0428..us = select nsz i1 %i.ft, float %.0428691.us, float %i.fs ; 2 uses
   %indvars.iv.next768 = add nuw nsw i64 %indvars.iv767, 1 ; 2 uses
-  %9 = icmp samesign ult i64 %indvars.iv.next768, %7
-  br i1 %9, label %scalar.ph, label %._crit_edge.us, !llvm.loop !104
+  %exitcond.not = icmp eq i64 %indvars.iv.next768, %wide.trip.count
+  br i1 %exitcond.not, label %._crit_edge.us, label %scalar.ph, !llvm.loop !104
 
 ._crit_edge.us:                                   ; preds = %scalar.ph, %middle.block
   %.0428..us.lcssa = phi float [ %i.fp, %middle.block ], [ %.0428..us, %scalar.ph ]
   %i.fu = getelementptr inbounds nuw [4 x i8], ptr %i.ew, i64 %indvars.iv770
   store float %.0428..us.lcssa, ptr %i.fu, align 4, !tbaa !77
   %indvars.iv.next771 = add nuw nsw i64 %indvars.iv770, 1 ; 2 uses
-  %exitcond.not.a = icmp eq i64 %indvars.iv.next771, %wide.trip.count
+  %exitcond.not.a = icmp eq i64 %indvars.iv.next771, %6
   br i1 %exitcond.not.a, label %.lr.ph699, label %.lr.ph693.us, !llvm.loop !105
 
 bb.o:                                             ; preds = %.lr.ph, %bb.o
@@ -294,7 +292,7 @@ bb.o:                                             ; preds = %.lr.ph, %bb.o
   %i.fy = getelementptr inbounds nuw i8, ptr %i.eu, i64 %indvars.iv
   store i8 %i.fx, ptr %i.fy, align 1, !tbaa !61
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %i.fz = load i32, ptr %i.dt, align 4, !tbaa !171 ; 8 uses
+  %i.fz = load i32, ptr %i.dt, align 4, !tbaa !171 ; 7 uses
   %i.ga = sext i32 %i.fz to i64
   %i.gb = icmp slt i64 %indvars.iv.next, %i.ga
   br i1 %i.gb, label %bb.o, label %.preheader644, !llvm.loop !106

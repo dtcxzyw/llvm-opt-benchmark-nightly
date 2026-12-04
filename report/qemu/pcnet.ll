@@ -1,9 +1,9 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/qemu/original/pcnet?download=true
 inline.NumInlined: 117
 inline.NumDeleted: 27
-loop-unroll.NumCompletelyUnrolled: 4
+loop-unroll.NumCompletelyUnrolled: 2
 loop-unroll.NumRuntimeUnrolled: 2
-loop-unroll.NumUnrolled: 6
+loop-unroll.NumUnrolled: 4
 begin_hunk_0_@pcnet_receive:bb.a
   %i.qp = or disjoint i32 %i.qo, %i.ql
   store i32 %i.qp, ptr %3, align 4
@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.a, %bb.b, %bb.c
 }
 
 ; Function Attrs: nounwind sspstrong uwtable
-define internal fastcc void @pcnet_rdte_poll(ptr nofree noundef captures(none) initializes((8324, 8328)) %0) unnamed_addr #0 {
+define internal fastcc void @pcnet_rdte_poll(ptr nofree noundef captures(none) initializes((8324, 8328), (8348, 8352), (8356, 8360)) %0) unnamed_addr #0 {
 bb.a:
   %1 = alloca %struct.anon, align 8               ; 6 uses
   %2 = alloca %struct.anon, align 8               ; 7 uses
@@ -224,81 +224,102 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8244
   %i.d = load i32, ptr %i.c, align 4              ; 5 uses
   %.not = icmp eq i32 %i.d, 0
-  br i1 %.not, label %bb.l, label %pcnet_rdra_addr.exit
+  br i1 %.not, label %bb.l, label %11
 
-pcnet_rdra_addr.exit:                             ; preds = %bb.a
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 8412
-  %12 = load i16, ptr %11, align 4                ; 4 uses
-  %13 = zext i16 %12 to i32                       ; 4 uses
-  %14 = icmp eq i16 %12, 0
-  %15 = getelementptr inbounds nuw i8, ptr %0, i64 8420
-  %16 = load i16, ptr %15, align 4
-  %17 = zext i16 %16 to i32                       ; 9 uses
-  %i.e = sub nsw i32 %17, %13
-  %18 = select i1 %14, i32 0, i32 %i.e
+11:                                               ; preds = %bb.a
+  %12 = getelementptr inbounds nuw i8, ptr %0, i64 8412
+  %13 = load i16, ptr %12, align 4                ; 3 uses
+  %14 = zext i16 %13 to i32                       ; 5 uses
+  %15 = icmp eq i16 %13, 0
+  %16 = getelementptr inbounds nuw i8, ptr %0, i64 8420
+  %17 = load i16, ptr %16, align 4                ; 2 uses
+  %18 = zext i16 %17 to i32                       ; 13 uses
+  br i1 %15, label %.lr.ph.i, label %pcnet_rdra_addr.exit
+
+.lr.ph.i:                                         ; preds = %11
+  %19 = tail call i32 @llvm.umax.i32(i32 %18, i32 1) ; 2 uses
+  %20 = icmp eq i16 %17, 0                        ; 2 uses
+  %umin.i.neg102 = sext i1 %20 to i32
+  %.neg94 = sub nsw i32 %umin.i.neg102, %18
+  %21 = add nsw i32 %.neg94, %19
+  %22 = udiv i32 %21, %19
+  %23 = select i1 %20, i32 2, i32 1
+  %24 = add i32 %23, %22
+  %25 = mul i32 %24, %18
+  br label %pcnet_rdra_addr.exit
+
+pcnet_rdra_addr.exit:                             ; preds = %11, %.lr.ph.i
+  %.0.lcssa.i = phi i32 [ %25, %.lr.ph.i ], [ %14, %11 ]
+  %i.e = sub nsw i32 %18, %.0.lcssa.i
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8564 ; 6 uses
   %i.g = load i16, ptr %i.f, align 4              ; 2 uses
   %i.h = and i16 %i.g, 255
   %.not.i = icmp eq i16 %i.h, 0
   %i.i = select i1 %.not.i, i32 3, i32 4          ; 4 uses
-  %i.j = shl nsw i32 %18, %i.i                    ; 3 uses
+  %i.j = shl i32 %i.e, %i.i                       ; 2 uses
   %i.k = add i32 %i.j, %i.d                       ; 2 uses
-  %i.l = zext i32 %i.k to i64                     ; 2 uses
-  %i.m = add nsw i32 %13, -1                      ; 3 uses
-  %i.n = icmp ult i16 %12, 2
+  %i.l = zext i32 %i.k to i64                     ; 3 uses
+  %i.m = add nsw i32 %14, -1                      ; 2 uses
+  %i.n = icmp ult i16 %13, 2
   br i1 %i.n, label %.lr.ph.i72, label %pcnet_rdra_addr.exit74
 
 .lr.ph.i72:                                       ; preds = %pcnet_rdra_addr.exit
-  %i.o = add nsw i32 %i.m, %17                    ; 3 uses
-  %i.p = icmp slt i32 %i.o, 1
-  %i.q = add nsw i32 %i.o, %17                    ; 2 uses
-  %19 = icmp slt i32 %i.q, 1
-  %spec.select = select i1 %19, i32 %i.q, i32 %i.o
-  %.06.i73.lcssa = select i1 %i.p, i32 %spec.select, i32 %i.m
-  %i.r = sub nsw i32 0, %.06.i73.lcssa
-  %i.s = shl nsw i32 %i.r, %i.i                   ; 2 uses
-  %i.t = add i32 %i.s, %i.d                       ; 2 uses
+  %i.o = add nsw i32 %i.m, %18                    ; 3 uses
+  %smax.i73 = tail call i32 @llvm.smax.i32(i32 %i.o, i32 1)
+  %i.p = icmp slt i32 %i.o, 1                     ; 2 uses
+  %umin.i74.neg103 = sext i1 %i.p to i32
+  %.neg96 = sub nsw i32 %smax.i73, %i.o
+  %i.q = add nsw i32 %.neg96, %umin.i74.neg103
+  %26 = tail call i32 @llvm.umax.i32(i32 %18, i32 1) ; 2 uses
+  %27 = udiv i32 %i.q, %26
+  %spec.select = select i1 %i.p, i32 -2, i32 -1
+  %.neg104 = sub i32 %spec.select, %27
+  %.neg105 = mul i32 %.neg104, %18
+  %i.r = sub nsw i32 %18, %14
+  %.neg99 = add nsw i32 %i.r, 1
+  %28 = add i32 %.neg99, %.neg105
+  %i.s = shl i32 %28, %i.i
+  %i.t = add i32 %i.s, %i.d
   %i.u = zext i32 %i.t to i64
-  %i.v = or disjoint i32 %13, -2
-  br label %.lr.ph.i77
+  %i.v = or disjoint i32 %14, -2
+  br label %.lr.ph.i77.2
 
 pcnet_rdra_addr.exit74:                           ; preds = %pcnet_rdra_addr.exit
-  %i.w = sub nsw i32 %17, %i.m
-  %i.x = shl nsw i32 %i.w, %i.i                   ; 3 uses
-  %i.y = add i32 %i.x, %i.d                       ; 3 uses
+  %i.w = sub nsw i32 %18, %i.m
+  %i.x = shl nsw i32 %i.w, %i.i
+  %i.y = add i32 %i.x, %i.d
   %i.z = zext i32 %i.y to i64                     ; 2 uses
-  %i.aa = add nsw i32 %13, -2                     ; 2 uses
-  %i.ab = icmp eq i16 %12, 2
-  br i1 %i.ab, label %.lr.ph.i77, label %pcnet_rdra_addr.exit79
+  %i.aa = add nsw i32 %14, -2                     ; 2 uses
+  %i.ab = icmp eq i32 %i.aa, 0
+  br i1 %i.ab, label %.lr.ph.i77.1, label %pcnet_rdra_addr.exit79
 
-.lr.ph.i77:                                       ; preds = %pcnet_rdra_addr.exit74, %.lr.ph.i72
-  %20 = phi i32 [ %i.v, %.lr.ph.i72 ], [ %i.aa, %pcnet_rdra_addr.exit74 ]
-  %21 = phi i64 [ %i.u, %.lr.ph.i72 ], [ %i.z, %pcnet_rdra_addr.exit74 ] ; 3 uses
-  %22 = phi i32 [ %i.t, %.lr.ph.i72 ], [ %i.y, %pcnet_rdra_addr.exit74 ] ; 3 uses
-  %23 = phi i32 [ %i.s, %.lr.ph.i72 ], [ %i.x, %pcnet_rdra_addr.exit74 ] ; 3 uses
-  %24 = add nsw i32 %20, %17                      ; 3 uses
-  %25 = icmp slt i32 %24, 1
-  br i1 %25, label %.lr.ph.i77.1, label %pcnet_rdra_addr.exit79
+.lr.ph.i77.1:                                     ; preds = %pcnet_rdra_addr.exit74
+  %.pre115 = tail call i32 @llvm.umax.i32(i32 %18, i32 1)
+  br label %.lr.ph.i77.2
 
-.lr.ph.i77.1:                                     ; preds = %.lr.ph.i77
-  %26 = add nsw i32 %24, %17                      ; 3 uses
-  %27 = icmp slt i32 %26, 1
-  br i1 %27, label %.lr.ph.i77.2, label %pcnet_rdra_addr.exit79
-
-.lr.ph.i77.2:                                     ; preds = %.lr.ph.i77.1
-  %i.ac = add nsw i32 %26, %17                    ; 3 uses
-  %i.ad = icmp slt i32 %i.ac, 1
-  %i.ae = add nsw i32 %i.ac, %17
-  %spec.select104 = select i1 %i.ad, i32 %i.ae, i32 %i.ac
+.lr.ph.i77.2:                                     ; preds = %.lr.ph.i77.1, %.lr.ph.i72
+  %.pre-phi = phi i32 [ %.pre115, %.lr.ph.i77.1 ], [ %26, %.lr.ph.i72 ]
+  %29 = phi i32 [ 0, %.lr.ph.i77.1 ], [ %i.v, %.lr.ph.i72 ] ; 2 uses
+  %30 = phi i64 [ %i.z, %.lr.ph.i77.1 ], [ %i.u, %.lr.ph.i72 ]
+  %i.ac = add nsw i32 %29, %18                    ; 3 uses
+  %smax.i79 = tail call i32 @llvm.smax.i32(i32 %i.ac, i32 1)
+  %i.ad = icmp slt i32 %i.ac, 1                   ; 2 uses
+  %umin.i80.neg106 = sext i1 %i.ad to i32
+  %umin.i80 = zext i1 %i.ad to i32
+  %.neg101 = sub nsw i32 %smax.i79, %i.ac
+  %31 = add nsw i32 %.neg101, %umin.i80.neg106
+  %32 = udiv i32 %31, %.pre-phi
+  %33 = add i32 %32, 1
+  %i.ae = add i32 %33, %umin.i80
+  %34 = mul i32 %i.ae, %18
+  %35 = add i32 %34, %29
   br label %pcnet_rdra_addr.exit79
 
-pcnet_rdra_addr.exit79:                           ; preds = %.lr.ph.i77.2, %.lr.ph.i77, %.lr.ph.i77.1, %pcnet_rdra_addr.exit74
-  %28 = phi i64 [ %i.z, %pcnet_rdra_addr.exit74 ], [ %21, %.lr.ph.i77 ], [ %21, %.lr.ph.i77.2 ], [ %21, %.lr.ph.i77.1 ] ; 2 uses
-  %29 = phi i32 [ %i.y, %pcnet_rdra_addr.exit74 ], [ %22, %.lr.ph.i77 ], [ %22, %.lr.ph.i77.2 ], [ %22, %.lr.ph.i77.1 ]
-  %30 = phi i32 [ %i.x, %pcnet_rdra_addr.exit74 ], [ %23, %.lr.ph.i77 ], [ %23, %.lr.ph.i77.2 ], [ %23, %.lr.ph.i77.1 ]
-  %.0.lcssa.i75 = phi i32 [ %i.aa, %pcnet_rdra_addr.exit74 ], [ %24, %.lr.ph.i77 ], [ %26, %.lr.ph.i77.1 ], [ %spec.select104, %.lr.ph.i77.2 ]
-  %i.af = sub nsw i32 %17, %.0.lcssa.i75
-  %i.ag = shl nsw i32 %i.af, %i.i                 ; 2 uses
+pcnet_rdra_addr.exit79:                           ; preds = %pcnet_rdra_addr.exit74, %.lr.ph.i77.2
+  %36 = phi i64 [ %30, %.lr.ph.i77.2 ], [ %i.z, %pcnet_rdra_addr.exit74 ] ; 4 uses
+  %.0.lcssa.i76 = phi i32 [ %35, %.lr.ph.i77.2 ], [ %i.aa, %pcnet_rdra_addr.exit74 ]
+  %i.af = sub nsw i32 %18, %.0.lcssa.i76
+  %i.ag = shl i32 %i.af, %i.i                     ; 2 uses
   %i.ah = add i32 %i.ag, %i.d                     ; 2 uses
   %i.ai = zext i32 %i.ah to i64                   ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #10
@@ -374,7 +395,7 @@ bb.f:                                             ; preds = %bb.e
   %i.bo = load ptr, ptr %i.bn, align 8
   %i.bp = getelementptr inbounds nuw i8, ptr %0, i64 13000
   %i.bq = load ptr, ptr %i.bp, align 8
-  call void %i.bo(ptr noundef %i.bq, i64 noundef range(i64 0, 4294967296) %28, ptr noundef nonnull %4, i32 noundef 8, i32 noundef 0) #10, !inline_history !10
+  call void %i.bo(ptr noundef %i.bq, i64 noundef range(i64 0, 4294967296) %36, ptr noundef nonnull %4, i32 noundef 8, i32 noundef 0) #10, !inline_history !10
   %i.br = load i32, ptr %4, align 8
   %i.bs = and i32 %i.br, 16777215
   store i32 %i.bs, ptr %7, align 4
@@ -394,7 +415,7 @@ bb.g:                                             ; preds = %bb.e
   %i.ca = load ptr, ptr %i.bz, align 8
   %i.cb = getelementptr inbounds nuw i8, ptr %0, i64 13000
   %i.cc = load ptr, ptr %i.cb, align 8
-  call void %i.ca(ptr noundef %i.cc, i64 noundef range(i64 0, 4294967296) %28, ptr noundef nonnull %7, i32 noundef 16, i32 noundef 0) #10, !inline_history !10
+  call void %i.ca(ptr noundef %i.cc, i64 noundef range(i64 0, 4294967296) %36, ptr noundef nonnull %7, i32 noundef 16, i32 noundef 0) #10, !inline_history !10
   %i.cd = load i16, ptr %i.f, align 4             ; 3 uses
   %i.ce = and i16 %i.cd, 255
   %i.cf = icmp eq i16 %i.ce, 3
@@ -419,7 +440,7 @@ pcnet_rmd_load.exit82:                            ; preds = %.pcnet_rmd_load.exi
   %i.cn = icmp ne i32 %i.cm, 0
   %i.co = select i1 %i.cl, i1 true, i1 %i.cn      ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #10
-  %i.cp = icmp eq i32 %30, %i.j
+  %i.cp = icmp eq i64 %36, %i.l
   %or.cond = select i1 %i.co, i1 true, i1 %i.cp
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #10
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %8, i8 0, i64 16, i1 false), !annotation !9
@@ -482,7 +503,8 @@ pcnet_rmd_load.exit84:                            ; preds = %.pcnet_rmd_load.exi
   %or.cond69 = select i1 %i.ds, i1 true, i1 %i.dt
   store i32 %i.k, ptr %i.b, align 4
   %i.du = getelementptr inbounds nuw i8, ptr %0, i64 8320
-  %i.dv = select i1 %or.cond, i32 0, i32 %29
+  %37 = trunc nuw i64 %36 to i32
+  %i.dv = select i1 %or.cond, i32 0, i32 %37
   store i32 %i.dv, ptr %i.du, align 4
   %i.dw = getelementptr inbounds nuw i8, ptr %0, i64 8340
   %i.dx = select i1 %or.cond69, i32 0, i32 %i.ah
@@ -885,7 +907,13 @@ declare i32 @llvm.smin.i32(i32, i32) #8
 declare i32 @llvm.bswap.i32(i32) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.smax.i32(i32, i32) #8
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.umin.i32(i32, i32) #8
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umax.i32(i32, i32) #8
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #1

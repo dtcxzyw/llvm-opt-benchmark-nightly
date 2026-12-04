@@ -206,8 +206,9 @@ bb.ez:                                            ; preds = %_ZL13gmx_snew_implI
   %i.atm = load i32, ptr %i.ath, align 8, !tbaa !61, !llvm.access.group !502
   %i.atn = call i32 @llvm.smin.i32(i32 %i.atl, i32 %i.atm) ; 4 uses
   %i.ato = getelementptr inbounds nuw i8, ptr %i.abn, i64 4
-  %i.atp = load i32, ptr %i.ato, align 4, !tbaa !57, !llvm.access.group !502 ; 5 uses
-  %i.atq = shl nsw i32 %i.atp, 5                  ; 3 uses
+  %i.atp = load i32, ptr %i.ato, align 4, !tbaa !57, !llvm.access.group !502
+  %.fr91.i.i = freeze i32 %i.atp                  ; 6 uses
+  %i.atq = shl i32 %.fr91.i.i, 5                  ; 6 uses
   %i.atr = getelementptr inbounds nuw i8, ptr %i.atg, i64 32 ; 4 uses
   %i.ats = load ptr, ptr %i.atr, align 8, !tbaa !149, !llvm.access.group !502
   %i.att = load ptr, ptr %i.ats, align 8, !tbaa !112, !llvm.access.group !502
@@ -231,7 +232,7 @@ bb.fb:                                            ; preds = %.noexc177.i, %.lr.p
   %indvars.iv81.i.i = phi i64 [ 0, %.lr.ph.i.i ], [ %indvars.iv.next82.i.i, %.noexc177.i ] ; 3 uses
   %i.aty = load ptr, ptr %i.atr, align 8, !tbaa !149, !llvm.access.group !502
   %i.atz = load i32, ptr %i.atv, align 8, !tbaa !151, !llvm.access.group !502
-  %i.aua = sdiv i32 %i.atz, %i.atp
+  %i.aua = sdiv i32 %i.atz, %.fr91.i.i
   %i.aub = sext i32 %i.aua to i64
   %i.auc = invoke noundef ptr @_Z11save_callocPKcS0_imm(ptr noundef nonnull @.str.256, ptr noundef nonnull @.str.134, i32 noundef 338, i64 noundef range(i64 -2147483648, 2147483648) %i.aub, i64 noundef 4)
           to label %.noexc.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !llvm.access.group !502
@@ -241,7 +242,7 @@ bb.fb:                                            ; preds = %.noexc177.i, %.lr.p
   store ptr %i.auc, ptr %i.aud, align 8, !tbaa !112, !llvm.access.group !502
   %i.aue = load ptr, ptr %i.atx, align 8, !tbaa !150, !llvm.access.group !502
   %i.auf = load i32, ptr %i.atv, align 8, !tbaa !151, !llvm.access.group !502
-  %i.aug = sdiv i32 %i.auf, %i.atp
+  %i.aug = sdiv i32 %i.auf, %.fr91.i.i
   %i.auh = sext i32 %i.aug to i64
   %i.aui = invoke noundef ptr @_Z11save_callocPKcS0_imm(ptr noundef nonnull @.str.257, ptr noundef nonnull @.str.134, i32 noundef 339, i64 noundef range(i64 -2147483648, 2147483648) %i.auh, i64 noundef 4)
           to label %.noexc177.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !llvm.access.group !502
@@ -259,7 +260,7 @@ bb.fc:                                            ; preds = %bb.ez
   %i.aum = getelementptr inbounds nuw i8, ptr %i.atg, i64 20 ; 2 uses
   store i32 %i.aul, ptr %i.aum, align 4, !tbaa !148, !llvm.access.group !502
   %i.aun = getelementptr inbounds nuw i8, ptr %i.atg, i64 24 ; 4 uses
-  %i.auo = load i32, ptr %i.aun, align 8, !tbaa !151, !llvm.access.group !502 ; 3 uses
+  %i.auo = load i32, ptr %i.aun, align 8, !tbaa !151, !llvm.access.group !502 ; 5 uses
   %.not6573.i.i = icmp slt i32 %i.aul, %i.auo
   br i1 %.not6573.i.i, label %.loopexit.i.i305, label %.lr.ph75.i.i
 
@@ -275,7 +276,7 @@ bb.fc:                                            ; preds = %bb.ez
 .lr.ph71.us.i.i:                                  ; preds = %._crit_edge72.us.i.i, %.lr.ph71.us.preheader.i.i
   %i.aur = phi i32 [ %i.aus, %._crit_edge72.us.i.i ], [ %i.auo, %.lr.ph71.us.preheader.i.i ]
   %i.aus = add nsw i32 %i.aur, %i.atq             ; 4 uses
-  %i.aut = sdiv i32 %i.aus, %i.atp                ; 3 uses
+  %i.aut = sdiv i32 %i.aus, %.fr91.i.i            ; 3 uses
   %i.auu = sext i32 %i.aut to i64                 ; 2 uses
   br label %bb.fd
 
@@ -298,7 +299,7 @@ bb.fd:                                            ; preds = %._crit_edge.us.i.i,
 .noexc179.i:                                      ; preds = %.noexc178.i
   store ptr %i.avc, ptr %i.ava, align 8, !tbaa !112, !llvm.access.group !502
   %i.avd = load i32, ptr %i.aun, align 8, !tbaa !151, !llvm.access.group !502
-  %i.ave = sdiv i32 %i.avd, %i.atp                ; 3 uses
+  %i.ave = sdiv i32 %i.avd, %.fr91.i.i            ; 3 uses
   %i.avf = icmp slt i32 %i.ave, %i.aut
   br i1 %i.avf, label %.lr.ph.us.i.i, label %._crit_edge.us.i.i
 
@@ -333,17 +334,27 @@ bb.fd:                                            ; preds = %._crit_edge.us.i.i,
   %.not65.us.i.i = icmp slt i32 %i.avt, %i.aus
   br i1 %.not65.us.i.i, label %.loopexit.i.i305, label %.lr.ph71.us.i.i, !llvm.loop !509
 
-.lr.ph75.split.i.i:                               ; preds = %.lr.ph75.i.i, %.lr.ph75.split.i.i
-  %45 = phi i32 [ %i.avu, %.lr.ph75.split.i.i ], [ %i.auo, %.lr.ph75.i.i ]
-  %i.avu = add nsw i32 %45, %i.atq                ; 3 uses
-  %.not65.i.i = icmp slt i32 %i.aul, %i.avu
-  br i1 %.not65.i.i, label %..loopexit67_crit_edge.split.i.i, label %.lr.ph75.split.i.i, !llvm.loop !509
-
-..loopexit67_crit_edge.split.i.i:                 ; preds = %.lr.ph75.split.i.i
+.lr.ph75.split.i.i:                               ; preds = %.lr.ph75.i.i
+  %45 = add i32 %i.auo, %i.atq
+  %46 = add i32 %i.aul, 1
+  %smax.i.i = call i32 @llvm.smax.i32(i32 %45, i32 %46)
+  %47 = sub i32 %smax.i.i, %i.auo                 ; 2 uses
+  %48 = icmp ne i32 %47, %i.atq                   ; 2 uses
+  %umin.i.neg201.i = sext i1 %48 to i32
+  %umin.i.i = zext i1 %48 to i32
+  %.neg190.i = sub i32 %47, %i.atq
+  %49 = add i32 %.neg190.i, %umin.i.neg201.i
+  %umax.i.i = call i32 @llvm.umax.i32(i32 %i.atq, i32 1)
+  %50 = udiv i32 %49, %umax.i.i
+  %51 = add i32 %50, %umin.i.i
+  %52 = shl i32 %51, 5
+  %53 = add i32 %52, 32
+  %54 = mul i32 %53, %.fr91.i.i
+  %i.avu = add i32 %54, %i.auo
   store i32 %i.avu, ptr %i.aun, align 8, !tbaa !151, !llvm.access.group !502
   br label %.loopexit.i.i305
 
-.loopexit.i.i305:                                 ; preds = %._crit_edge72.us.i.i, %.noexc177.i, %..loopexit67_crit_edge.split.i.i, %bb.fc, %bb.fa
+.loopexit.i.i305:                                 ; preds = %._crit_edge72.us.i.i, %.noexc177.i, %.lr.ph75.split.i.i, %bb.fc, %bb.fa
   %i.avv = icmp sgt i32 %i.anw, -1
   br i1 %i.avv, label %_ZL6set_hbP16HydrogenBondDataiiiii.exit.i.i, label %_ZL6add_ffP16HydrogenBondDataiiiii.exit.i
 
@@ -744,6 +755,9 @@ declare i32 @llvm.smax.i32(i32, i32) #14
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare double @llvm.sqrt.f64(double) #14
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umax.i32(i32, i32) #14
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.vector.reduce.add.v8i32(<8 x i32>) #14

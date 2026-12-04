@@ -205,10 +205,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit58.i: ; preds = %b
 
 _ZNSt6vectorIS_IS_IN2cv6Point_IfEESaIS2_EESaIS4_EESaIS6_EE17_S_check_init_lenEmRKS7_.exit.i.i: ; preds = %bb.n
   %i.ae = sub nuw nsw i32 %i.e, %i.b
-  %i.af = udiv i32 %i.ae, %i.v                    ; 2 uses
+  %i.af = udiv i32 %i.ae, %i.v
   %i.ag = add nuw nsw i32 %i.af, 1                ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #31
-  %i.ah = zext nneg i32 %i.ag to i64              ; 3 uses
+  %i.ah = zext nneg i32 %i.ag to i64              ; 4 uses
   %i.ai = mul nuw nsw i64 %i.ah, 24               ; 6 uses
   %i.aj = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ai) #34
           to label %.lr.ph.preheader.i.i.i.i.i61.i unwind label %bb.ag ; 4 uses
@@ -299,13 +299,12 @@ bb.z:                                             ; preds = %bb.y
   %i.bf = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.bg = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
   %i.bh = getelementptr inbounds nuw i8, ptr %3, i64 16
-  %14 = zext nneg i32 %i.af to i64
   %.pre.i = load ptr, ptr %10, align 8, !tbaa !204
   br label %.preheader.i
 
 .preheader.i:                                     ; preds = %._crit_edge.i, %.preheader.lr.ph.i
   %i.bi = phi ptr [ %.pre.i, %.preheader.lr.ph.i ], [ %i.dq, %._crit_edge.i ] ; 2 uses
-  %indvars.iv.i = phi i64 [ 0, %.preheader.lr.ph.i ], [ %indvars.iv.next.i, %._crit_edge.i ] ; 5 uses
+  %indvars.iv.i = phi i64 [ 0, %.preheader.lr.ph.i ], [ %indvars.iv.next.i, %._crit_edge.i ] ; 4 uses
   %i.bj = getelementptr inbounds nuw [24 x i8], ptr %i.bi, i64 %indvars.iv.i ; 2 uses
   %i.bk = getelementptr inbounds nuw i8, ptr %i.bj, i64 8
   %i.bl = load ptr, ptr %i.bk, align 8, !tbaa !98
@@ -497,9 +496,9 @@ bb.ak:                                            ; preds = %bb.aj
 
 ._crit_edge.i:                                    ; preds = %_ZNSt6vectorIS_IN2cv6Point_IiEESaIS2_EESaIS4_EE9push_backERKS4_.exit.i, %.preheader.i
   %i.dq = phi ptr [ %i.bi, %.preheader.i ], [ %i.gu, %_ZNSt6vectorIS_IN2cv6Point_IiEESaIS2_EESaIS4_EE9push_backERKS4_.exit.i ]
-  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1
-  %.not47.not.i = icmp samesign ult i64 %indvars.iv.i, %14
-  br i1 %.not47.not.i, label %.preheader.i, label %._crit_edge106.i, !llvm.loop !516
+  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
+  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %i.ah
+  br i1 %exitcond.not.i, label %._crit_edge106.i, label %.preheader.i, !llvm.loop !516
 
 .lr.ph.i:                                         ; preds = %.preheader.i, %_ZNSt6vectorIS_IN2cv6Point_IiEESaIS2_EESaIS4_EE9push_backERKS4_.exit.i
   %i.dr = phi ptr [ %i.gy, %_ZNSt6vectorIS_IN2cv6Point_IiEESaIS2_EESaIS4_EE9push_backERKS4_.exit.i ], [ %i.bm, %.preheader.i ]

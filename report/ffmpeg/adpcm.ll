@@ -205,6 +205,7 @@ bb.ll:                                            ; preds = %bb.lk, %bb.lj, %bb.
 
 .lr.ph2966.us.preheader:                          ; preds = %.lr.ph2972
   %i.fii = udiv i32 %.1903, %i.kh
+  %umax = tail call i32 @llvm.umax.i32(i32 %i.fii, i32 1)
   br label %.lr.ph2966.us
 
 .lr.ph2966.us:                                    ; preds = %.lr.ph2966.us.preheader, %..critedge1906_crit_edge.us
@@ -312,9 +313,9 @@ bb.lq:                                            ; preds = %bb.lo
 .split2958.us2983:                                ; preds = %.thread2707.us2980, %.thread2707.us.us.27
   %.us-phi2959.us = phi ptr [ %i.fkc, %.thread2707.us.us.27 ], [ %.sroa.02375.133.us2981, %.thread2707.us2980 ] ; 4 uses
   %.us-phi2960.us = phi ptr [ %i.fkd, %.thread2707.us.us.27 ], [ %i.fjx, %.thread2707.us2980 ]
-  %i.fke = add nuw nsw i32 %.014642964.us, 1      ; 2 uses
-  %.not1787.us = icmp samesign ult i32 %i.fke, %i.fii
-  br i1 %.not1787.us, label %bb.lm, label %..critedge1906_crit_edge.us, !llvm.loop !157
+  %i.fke = add nuw i32 %.014642964.us, 1          ; 2 uses
+  %exitcond3771.not = icmp eq i32 %i.fke, %umax
+  br i1 %exitcond3771.not, label %..critedge1906_crit_edge.us, label %bb.lm, !llvm.loop !157
 
 ..critedge1906_crit_edge.us:                      ; preds = %.split2958.us2983
   %indvars.iv.next3772 = add nuw nsw i64 %indvars.iv3771, 1 ; 2 uses
