@@ -90,7 +90,7 @@ bb.h:                                             ; preds = %bb.c, %bb.b
 .lr.ph.split.us:                                  ; preds = %bb.h
   %sext99 = shl i64 %i.f, 32                      ; 3 uses
   %i.af = ashr exact i64 %sext99, 32              ; 5 uses
-  %sext100 = shl i64 %i.d, 32                     ; 2 uses
+  %sext100 = shl i64 %i.d, 32                     ; 3 uses
   %i.ag = ashr exact i64 %sext100, 32             ; 3 uses
   %i.ah = icmp sgt i64 %i.ag, 0
   %i.ai = icmp sgt i64 %i.af, 0
@@ -109,20 +109,21 @@ bb.h:                                             ; preds = %bb.c, %bb.b
   %i.ar = shl i64 %i.f, 32
   %i.as = ashr exact i64 %i.ar, 32
   %wide.trip.count110 = and i64 %1, 2147483647
-  %i.at = ashr exact i64 %sext99, 29
-  %i.au = ashr exact i64 %sext99, 29              ; 2 uses
-  %min.iters.check147 = icmp ugt i64 %i.af, 7
-  %ident.check139.not = icmp eq i64 %i.an, 1
-  %or.cond164 = select i1 %min.iters.check147, i1 %ident.check139.not, i1 false
+  %i.at = ashr exact i64 %sext99, 29              ; 2 uses
+  %i.au = ashr exact i64 %sext100, 29
+  %4 = ashr exact i64 %sext100, 29
   %i.av = add nuw nsw i64 %i.ag, 2305843009213693951
   %i.aw = mul i64 %i.ao, %i.av
   %i.ax = shl i64 %i.aw, 3
-  %i.ay = getelementptr i8, ptr %i.am, i64 %i.ax
+  %5 = ashr exact i64 %sext99, 29
+  %i.ay = getelementptr i8, ptr %i.al, i64 %i.at
   %i.az = getelementptr i8, ptr %i.ay, i64 %i.au
-  %4 = ashr exact i64 %sext100, 29                ; 2 uses
-  %i.ba = getelementptr i8, ptr %i.al, i64 %i.au
-  %i.bb = getelementptr i8, ptr %i.ba, i64 %4
-  %5 = getelementptr i8, ptr %i.bb, i64 -8
+  %6 = getelementptr i8, ptr %i.az, i64 -8
+  %i.ba = getelementptr i8, ptr %i.am, i64 %i.ax
+  %i.bb = getelementptr i8, ptr %i.ba, i64 %i.at
+  %min.iters.check152 = icmp ugt i64 %i.af, 7
+  %ident.check141.not = icmp eq i64 %i.an, 1
+  %or.cond169 = select i1 %min.iters.check152, i1 %ident.check141.not, i1 false
   %.mask163 = and i64 %i.ao, 1152921504606846976
   %stride.check152 = icmp ne i64 %.mask163, 0
   %i.bc = and i64 %i.f, 3                         ; 2 uses
@@ -132,16 +133,16 @@ bb.h:                                             ; preds = %bb.c, %bb.b
 
 .preheader.i.i.i.i.i.i.i.i.i.i.preheader.us:      ; preds = %.preheader.i.i.i.i.i.i.i.i.i.i.preheader.us.preheader, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELin1ELb0EEaSINS_9TransposeIKNS0_IKS2_Lin1ELin1ELb0EEEEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.us
   %indvars.iv107 = phi i64 [ 0, %.preheader.i.i.i.i.i.i.i.i.i.i.preheader.us.preheader ], [ %indvars.iv.next108, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELin1ELb0EEaSINS_9TransposeIKNS0_IKS2_Lin1ELin1ELb0EEEEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.us ] ; 5 uses
-  %i.bd = mul i64 %i.at, %indvars.iv107
+  %i.bd = mul i64 %5, %indvars.iv107
   %i.be = mul nsw i64 %indvars.iv107, %i.aq
   %i.bf = getelementptr inbounds [8 x i8], ptr %i.al, i64 %i.be ; 2 uses
   %i.bg = mul nsw i64 %indvars.iv107, %i.as
   %i.bh = getelementptr inbounds [8 x i8], ptr %i.am, i64 %i.bg ; 2 uses
-  %6 = getelementptr i8, ptr %i.az, i64 %i.bd
-  %7 = mul nsw i64 %indvars.iv107, %4
-  %i.bi = getelementptr i8, ptr %5, i64 %7
-  %bound0149 = icmp ult ptr %i.bh, %i.bi
-  %bound1150 = icmp ult ptr %i.bf, %6
+  %7 = mul i64 %4, %indvars.iv107
+  %scevgep149 = getelementptr i8, ptr %6, i64 %7
+  %i.bi = getelementptr i8, ptr %i.bb, i64 %i.bd
+  %bound0149 = icmp ult ptr %i.bh, %scevgep149
+  %bound1150 = icmp ult ptr %i.bf, %i.bi
   %found.conflict151 = and i1 %bound0149, %bound1150
   %i.bj = or i1 %found.conflict151, %stride.check152
   br label %.preheader.i.i.i.i.i.i.i.i.i.i.us
@@ -151,7 +152,7 @@ bb.h:                                             ; preds = %bb.c, %bb.b
   %i.bk = mul nsw i64 %.0810.i.i.i.i.i.i.i.i.i.i.us, %i.ao
   %i.bl = getelementptr [8 x i8], ptr %i.bh, i64 %i.bk ; 6 uses
   %invariant.gep.i.i.i.i.i.i.i.i.i.i.us = getelementptr [8 x i8], ptr %i.bf, i64 %.0810.i.i.i.i.i.i.i.i.i.i.us ; 6 uses
-  %or.cond164.not = xor i1 %or.cond164, true
+  %or.cond164.not = xor i1 %or.cond169, true
   %brmerge = select i1 %or.cond164.not, i1 true, i1 %i.bj
   br i1 %brmerge, label %scalar.ph146.preheader, label %vector.body155
 
@@ -238,7 +239,7 @@ _ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELin1ELb0EEaSINS_9Tran
   br i1 %exitcond111.not, label %._crit_edge, label %.preheader.i.i.i.i.i.i.i.i.i.i.preheader.us, !llvm.loop !29
 
 .lr.ph.split:                                     ; preds = %.thread
-  %sext99127 = shl i64 %i.q, 32                   ; 2 uses
+  %sext99127 = shl i64 %i.q, 32                   ; 3 uses
   %i.cp = ashr exact i64 %sext99127, 32           ; 5 uses
   %sext100128 = shl i64 %i.c, 32                  ; 2 uses
   %i.cq = ashr exact i64 %sext100128, 32          ; 4 uses
@@ -262,20 +263,21 @@ _ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELin1ELb0EEaSINS_9Tran
   %factor.op.mul = mul i64 %i.cz, %i.cw
   %factor.op.mul132 = mul i64 %i.da, %i.cy
   %i.db = ashr exact i64 %sext100128, 29
-  %8 = mul i64 %i.cy, %i.cq
-  %9 = shl i64 %8, 3
+  %8 = ashr exact i64 %sext99127, 29              ; 2 uses
+  %9 = ashr exact i64 %sext99127, 29
   %i.dc = add nuw nsw i64 %i.cq, 2305843009213693951
   %i.dd = mul i64 %i.cy, %i.dc
   %i.de = shl i64 %i.dd, 3
+  %10 = mul i64 %i.cy, %i.cq
+  %11 = shl i64 %10, 3
+  %12 = getelementptr i8, ptr %i.cv, i64 %i.db
+  %13 = getelementptr i8, ptr %12, i64 %8
+  %i.df = getelementptr i8, ptr %13, i64 -8
+  %i.dg = getelementptr i8, ptr %i.cx, i64 %i.de
+  %i.dh = getelementptr i8, ptr %i.dg, i64 %8
   %min.iters.check = icmp ugt i64 %i.cp, 7
   %ident.check.not = icmp eq i64 %i.cw, 1
-  %or.cond165 = select i1 %min.iters.check, i1 %ident.check.not, i1 false
-  %10 = ashr exact i64 %sext99127, 29             ; 3 uses
-  %i.df = getelementptr i8, ptr %i.cx, i64 %i.de
-  %i.dg = getelementptr i8, ptr %i.df, i64 %10
-  %i.dh = getelementptr i8, ptr %i.cv, i64 %i.db
-  %11 = getelementptr i8, ptr %i.dh, i64 %10
-  %12 = getelementptr i8, ptr %11, i64 -8
+  %or.cond170 = select i1 %min.iters.check, i1 %ident.check.not, i1 false
   %.mask = and i64 %i.cy, 1152921504606846976
   %stride.check = icmp ne i64 %.mask, 0
   %i.di = and i64 %i.q, 3                         ; 2 uses
@@ -288,17 +290,17 @@ _ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELin1ELb0EEaSINS_9Tran
 
 .preheader.i.i.i.i.i.i.i.i.i.i47.preheader:       ; preds = %.preheader.i.i.i.i.i.i.i.i.i.i47.preheader.preheader, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELin1ELb0EEaSINS_9TransposeIKNS0_IKS2_Lin1ELin1ELb0EEEEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit103
   %indvars.iv = phi i64 [ 0, %.preheader.i.i.i.i.i.i.i.i.i.i47.preheader.preheader ], [ %indvars.iv.next, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELin1ELb0EEaSINS_9TransposeIKNS0_IKS2_Lin1ELin1ELb0EEEEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit103 ] ; 5 uses
-  %i.dj = mul i64 %9, %indvars.iv
+  %i.dj = mul i64 %11, %indvars.iv
   %.reass = mul i64 %indvars.iv, %factor.op.mul
   %i.dk = getelementptr inbounds [8 x i8], ptr %i.cv, i64 %.reass
   %.reass133 = mul i64 %indvars.iv, %factor.op.mul132
   %i.dl = getelementptr inbounds [8 x i8], ptr %i.cx, i64 %.reass133 ; 2 uses
-  %13 = getelementptr i8, ptr %i.dg, i64 %i.dj
-  %14 = mul i64 %indvars.iv, %10                  ; 2 uses
+  %14 = mul i64 %9, %indvars.iv                   ; 2 uses
+  %scevgep = getelementptr i8, ptr %i.df, i64 %14
   %i.dm = getelementptr i8, ptr %i.cv, i64 %14
-  %i.dn = getelementptr i8, ptr %12, i64 %14
-  %bound0 = icmp ult ptr %i.dl, %i.dn
-  %bound1 = icmp ult ptr %i.dm, %13
+  %i.dn = getelementptr i8, ptr %i.dh, i64 %i.dj
+  %bound0 = icmp ult ptr %i.dl, %scevgep
+  %bound1 = icmp ult ptr %i.dm, %i.dn
   %found.conflict = and i1 %bound0, %bound1
   %i.do = or i1 %found.conflict, %stride.check
   br label %.preheader.i.i.i.i.i.i.i.i.i.i47
@@ -308,7 +310,7 @@ _ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELin1ELb0EEaSINS_9Tran
   %i.dp = mul nsw i64 %.0810.i.i.i.i.i.i.i.i.i.i48, %i.cy
   %i.dq = getelementptr [8 x i8], ptr %i.dl, i64 %i.dp ; 6 uses
   %invariant.gep.i.i.i.i.i.i.i.i.i.i49 = getelementptr [8 x i8], ptr %i.dk, i64 %.0810.i.i.i.i.i.i.i.i.i.i48 ; 6 uses
-  %or.cond165.not = xor i1 %or.cond165, true
+  %or.cond165.not = xor i1 %or.cond170, true
   %brmerge171 = select i1 %or.cond165.not, i1 true, i1 %i.do
   br i1 %brmerge171, label %scalar.ph.preheader, label %vector.body
 

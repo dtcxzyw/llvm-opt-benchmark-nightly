@@ -205,8 +205,8 @@ bb.ao:                                            ; preds = %.loopexit625.i.i, %
   %.not914.i.i = icmp eq i32 %i.il, 0
   %i.je = getelementptr i8, ptr %i.ip, i64 192
   %i.jf = getelementptr inbounds nuw i8, ptr %i.hs, i64 96
-  %i.jg = and i64 %i.ij, 4294967295
-  %wide.trip.count.i.i = and i64 %i.ig, 4294967295
+  %i.jg = and i64 %i.ig, 4294967295
+  %wide.trip.count.i.i = and i64 %i.ij, 4294967295
   br label %bb.bc
 
 bb.ap:                                            ; preds = %.lr.ph.i19.i
@@ -609,8 +609,8 @@ bb.cl:                                            ; preds = %_RINvNtCs3oUPovFnLW
   br label %bb.hc
 
 ._RINvNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table20place_explicit_linesNCNvB2_11build_tables2_0EB8_.exit.loopexit_crit_edge.i.i: ; preds = %_RINvNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table18prioritize_strokesNCNvB2_11build_tables3_0EB8_.exit.i.i
-  %2 = icmp samesign ult i64 %indvars.iv.next1154.i.i, %.pre-phi.i
-  br i1 %2, label %.lr.ph898.i.i, label %.preheader.i.i
+  %exitcond1161.not.i.i = icmp eq i64 %indvars.iv.next1154.i.i, %.pre-phi.i
+  br i1 %exitcond1161.not.i.i, label %.preheader.i.i, label %.lr.ph898.i.i
 
 .preheader.i.i:                                   ; preds = %._RINvNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table20place_explicit_linesNCNvB2_11build_tables2_0EB8_.exit.loopexit_crit_edge.i.i, %.lr.ph900.i.i
   %.not923.i.i = icmp eq i32 %i.il, 1
@@ -620,6 +620,7 @@ bb.cl:                                            ; preds = %_RINvNtCs3oUPovFnLW
 .lr.ph903.preheader.i.i:                          ; preds = %.preheader.i.i
   %i.qz = add nuw nsw i64 %i.ij, 4294967295
   %i.ra = and i64 %i.qz, 4294967295
+  %umax.i = call i64 @llvm.umax.i64(i64 %i.ra, i64 1)
   br label %.lr.ph903.i.i
 
 .lr.ph898.i.i:                                    ; preds = %._RINvNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table20place_explicit_linesNCNvB2_11build_tables2_0EB8_.exit.loopexit_crit_edge.i.i, %.lr.ph898.preheader.i.i
@@ -1022,8 +1023,8 @@ _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs1xwejQucwHj
   br label %_RINvNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table18prioritize_strokesNCNvB2_11build_tables4_0EB8_.exit.i.i
 
 _RINvNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table18prioritize_strokesNCNvB2_11build_tables4_0EB8_.exit.i.i: ; preds = %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs1xwejQucwHj_5alloc4sync3ArcINtNtNtCsdaEETE4DqmE_13typst_library9visualize6stroke6StrokeNtNtNtB1C_6layout3abs3AbsEEEECs8jFhWeO2DFb_9typst_pdf.exit14.i.i.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs1xwejQucwHj_5alloc4sync3ArcINtNtNtCsdaEETE4DqmE_13typst_library9visualize6stroke6StrokeNtNtNtB1C_6layout3abs3AbsEEEECs8jFhWeO2DFb_9typst_pdf.exit.i.i.i, %.split.i.i.i, %bb.ff, %bb.fe, %_RINvMsm_NtCs3oUPovFnLWP_4core5arrayATmmEj2_7try_mapINtNtNtB8_3ops9try_trait17NeverShortCircuitjENCINvMBQ_BN_10wrap_mut_1By_NCINvMs0_NtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context4gridINtB26_9GridCellsNtNtB28_5table13TableCellDataE18cells_disjoint_mutKBC_E0E0EB2c_.exit.i.i.i
-  %3 = icmp samesign ult i64 %indvars.iv.next1157.i.i, %i.ra
-  br i1 %3, label %bb.ev, label %..loopexit604_crit_edge.i.i
+  %exitcond1182.not.i = icmp eq i64 %indvars.iv.next1157.i.i, %umax.i
+  br i1 %exitcond1182.not.i, label %..loopexit604_crit_edge.i.i, label %bb.ev
 
 bb.fx:                                            ; preds = %_RINvNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table18prioritize_strokesNCNvB2_11build_tables3_0EB8_.exit.i.i, %.lr.ph898.i.i
   %indvars.iv1150.i.i = phi i64 [ 0, %.lr.ph898.i.i ], [ %indvars.iv.next1151.i.i, %_RINvNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table18prioritize_strokesNCNvB2_11build_tables3_0EB8_.exit.i.i ] ; 2 uses
@@ -1330,8 +1331,8 @@ bb.hb:                                            ; preds = %_RNvXsp_NtCs1xwejQu
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table11HeaderCellsEEB1g_.exit59.i: ; preds = %bb.hb, %_RNvXsp_NtCs1xwejQucwHj_5alloc3vecINtB5_3VecNtNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table11HeaderCellsENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropBN_.exit.i48.i, %bb.cl
   call void @llvm.lifetime.end.p0(ptr nonnull %i.t), !noalias !20658
-  %4 = icmp samesign ult i64 %indvars.iv.next1148.i.i, %i.lr
-  br i1 %4, label %bb.cl, label %._crit_edge883.i.i
+  %exitcond1153.not.i.i = icmp eq i64 %indvars.iv.next1148.i.i, %i.lr
+  br i1 %exitcond1153.not.i.i, label %._crit_edge883.i.i, label %bb.cl
 
 bb.hc:                                            ; preds = %_RINvNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table20resolve_cell_headersNvMNtNtCsdaEETE4DqmE_13typst_library3pdf13accessibilityNtB1e_16TableHeaderScope13refers_to_rowEB8_.exit.i.i, %.lr.ph879.i.i
   %.pre.i.i205.i.i = phi ptr [ inttoptr (i64 8 to ptr), %.lr.ph879.i.i ], [ %.pre.i.i2051181.i.i, %_RINvNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table20resolve_cell_headersNvMNtNtCsdaEETE4DqmE_13typst_library3pdf13accessibilityNtB1e_16TableHeaderScope13refers_to_rowEB8_.exit.i.i ] ; 10 uses
@@ -1734,7 +1735,7 @@ bb.ir:                                            ; preds = %_RNvXsp_NtCs1xwejQu
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table11HeaderCellsEEB1g_.exit.i: ; preds = %bb.ir, %_RNvXsp_NtCs1xwejQucwHj_5alloc3vecINtB5_3VecNtNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table11HeaderCellsENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropBN_.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !noalias !20658
-  %exitcond1141.not.i.i = icmp eq i64 %indvars.iv.next1139.i.i, %wide.trip.count.i.i
+  %exitcond1141.not.i.i = icmp eq i64 %indvars.iv.next1139.i.i, %i.jg
   br i1 %exitcond1141.not.i.i, label %.preheader613.i.i, label %bb.bc
 
 bb.is:                                            ; preds = %_RINvNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table20resolve_cell_headersNvMNtNtCsdaEETE4DqmE_13typst_library3pdf13accessibilityNtB1e_16TableHeaderScope16refers_to_columnEB8_.exit.i.i, %.lr.ph860.i.i
@@ -2137,8 +2138,8 @@ _RINvNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table20resolve_cell_headersNvMN
   %.pre.i.i2741171.i.i = phi ptr [ %.pre.i.i274.i.i, %bb.iw ], [ %.pre.i.i2741166.i.i, %bb.jw ], [ %i.axv, %_RINvNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table23resolve_cell_header_idsNvMNtNtCsdaEETE4DqmE_13typst_library3pdf13accessibilityNtB1h_16TableHeaderScope16refers_to_columnEB8_.exit.i.i.i ], [ %.pre.i.i2741167.i.i, %_RINvNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table23resolve_cell_header_idsNvMNtNtCsdaEETE4DqmE_13typst_library3pdf13accessibilityNtB1h_16TableHeaderScope16refers_to_columnEB8_.exit.thread.i.i.i ], [ %.pre.i.i274.i.i, %bb.iz ], [ %.pre.i.i2741166.i.i, %_RNvXsf_NtNtCs3oUPovFnLWP_4core5slice3cmpNtNtNtNtCsidf7BFzONoc_6krilla11interchange7tagging3tag5TagIdNtB5_13SliceContains14slice_containsCs8jFhWeO2DFb_9typst_pdf.exit.i262.i.i ]
   %i.bbq = phi i64 [ %i.asu, %bb.iw ], [ %i.axx, %bb.jw ], [ %i.asu, %_RINvNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table23resolve_cell_header_idsNvMNtNtCsdaEETE4DqmE_13typst_library3pdf13accessibilityNtB1h_16TableHeaderScope16refers_to_columnEB8_.exit.i.i.i ], [ %i.axr, %_RINvNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table23resolve_cell_header_idsNvMNtNtCsdaEETE4DqmE_13typst_library3pdf13accessibilityNtB1h_16TableHeaderScope16refers_to_columnEB8_.exit.thread.i.i.i ], [ %i.asu, %bb.iz ], [ %i.axx, %_RNvXsf_NtNtCs3oUPovFnLWP_4core5slice3cmpNtNtNtNtCsidf7BFzONoc_6krilla11interchange7tagging3tag5TagIdNtB5_13SliceContains14slice_containsCs8jFhWeO2DFb_9typst_pdf.exit.i262.i.i ]
   %i.bbr = phi i64 [ %i.asv, %bb.iw ], [ %i.axy, %bb.jw ], [ %i.axu, %_RINvNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table23resolve_cell_header_idsNvMNtNtCsdaEETE4DqmE_13typst_library3pdf13accessibilityNtB1h_16TableHeaderScope16refers_to_columnEB8_.exit.i.i.i ], [ %i.axs, %_RINvNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table23resolve_cell_header_idsNvMNtNtCsdaEETE4DqmE_13typst_library3pdf13accessibilityNtB1h_16TableHeaderScope16refers_to_columnEB8_.exit.thread.i.i.i ], [ %i.asv, %bb.iz ], [ %i.axy, %_RNvXsf_NtNtCs3oUPovFnLWP_4core5slice3cmpNtNtNtNtCsidf7BFzONoc_6krilla11interchange7tagging3tag5TagIdNtB5_13SliceContains14slice_containsCs8jFhWeO2DFb_9typst_pdf.exit.i262.i.i ]
-  %5 = icmp samesign ult i64 %indvars.iv.next.i.i, %i.jg
-  br i1 %5, label %bb.is, label %._crit_edge861.i.i
+  %exitcond1138.not.i.i = icmp eq i64 %indvars.iv.next.i.i, %wide.trip.count.i.i
+  br i1 %exitcond1138.not.i.i, label %._crit_edge861.i.i, label %bb.is
 
 bb.ki:                                            ; preds = %bb.av, %bb.aq
   call void @_RNvNtCs3oUPovFnLWP_4core6option13unwrap_failed(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @519) #42

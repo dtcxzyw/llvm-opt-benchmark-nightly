@@ -205,7 +205,8 @@ bb.f:                                             ; preds = %_ZNK5clang6interp10
   %i.ad = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %5, i64 24
   %i.af = getelementptr i8, ptr %i.q, i64 32
-  %i.ag = udiv i32 %i.u, %i.x                     ; 3 uses
+  %7 = call i32 @llvm.umax.i32(i32 %i.x, i32 1)
+  %i.ag = udiv i32 %i.u, %7                       ; 3 uses
   %i.ah = icmp slt i32 %i.ag, 1
   br i1 %i.ah, label %.critedge, label %.lr.ph
 
@@ -607,6 +608,9 @@ declare i16 @llvm.ctlz.i16(i16, i1 immarg) #13
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare i8 @llvm.ctlz.i8(i8, i1 immarg) #13
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umax.i32(i32, i32) #16
 
 attributes #0 = { mustprogress noinline nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

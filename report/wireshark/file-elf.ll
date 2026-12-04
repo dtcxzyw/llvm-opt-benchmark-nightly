@@ -202,20 +202,20 @@ bb.a:
   %i.u = alloca i32, align 4                      ; 6 uses
   %i.v = alloca i32, align 4                      ; 4 uses
   %4 = alloca %struct._segment_info_t, align 8    ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #5
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.j) #5
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.k) #5
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.l) #5
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.m) #5
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.n) #5
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.o) #5
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.p) #5
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.q) #5
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.r) #5
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.s) #5
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.t) #5
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.u) #5
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.v) #5
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.j) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.k) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.l) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.m) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.n) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.o) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.p) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.q) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.r) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.s) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.t) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.u) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.v) #6
   %i.w = tail call i32 @tvb_captured_length(ptr noundef %0)
   %i.x = icmp ult i32 %i.w, 52
   br i1 %i.x, label %bb.gi, label %bb.b
@@ -375,7 +375,7 @@ bb.r:                                             ; preds = %bb.q, %bb.p
   br i1 %i.di, label %value_guard.exit, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit:                                 ; preds = %bb.r
@@ -388,7 +388,7 @@ value_guard.exit:                                 ; preds = %bb.r
   br i1 %i.do, label %value_guard.exit943, label %bb.t
 
 bb.t:                                             ; preds = %value_guard.exit
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit943:                              ; preds = %value_guard.exit
@@ -410,7 +410,7 @@ value_guard.exit943:                              ; preds = %value_guard.exit
   %i.ee = add i32 %i.ed, %i.dx
   %i.ef = zext i32 %i.ee to i64
   %i.eg = mul nuw nsw i64 %i.ef, 24
-  %i.eh = call noalias ptr @wmem_alloc(ptr noundef %i.ec, i64 noundef %i.eg) #7 ; 15 uses
+  %i.eh = call noalias ptr @wmem_alloc(ptr noundef %i.ec, i64 noundef %i.eg) #8 ; 15 uses
   store i64 0, ptr %i.eh, align 8
   %i.ei = zext nneg i32 %i.cd to i64
   %i.ej = getelementptr i8, ptr %i.eh, i64 8
@@ -612,7 +612,7 @@ bb.an:                                            ; preds = %bb.am
   br i1 %i.ii, label %value_guard.exit945, label %bb.ao
 
 bb.ao:                                            ; preds = %bb.an
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit945:                              ; preds = %bb.an
@@ -620,7 +620,7 @@ value_guard.exit945:                              ; preds = %bb.an
   br i1 %i.ij, label %value_guard.exit946, label %bb.ap
 
 bb.ap:                                            ; preds = %value_guard.exit945
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit946:                              ; preds = %value_guard.exit945
@@ -687,7 +687,7 @@ bb.as:                                            ; preds = %bb.ar
   br i1 %i.jf, label %value_guard.exit948, label %bb.at
 
 bb.at:                                            ; preds = %bb.as
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit948:                              ; preds = %bb.as
@@ -700,7 +700,7 @@ bb.au:                                            ; preds = %bb.ar
   br i1 %i.jf, label %value_guard.exit949, label %bb.av
 
 bb.av:                                            ; preds = %bb.au
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit949:                              ; preds = %bb.au
@@ -717,7 +717,7 @@ bb.aw:                                            ; preds = %value_guard.exit949
   br i1 %i.jo, label %value_guard.exit950, label %bb.ax
 
 bb.ax:                                            ; preds = %bb.aw
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit950:                              ; preds = %bb.aw
@@ -837,7 +837,7 @@ bb.bl:                                            ; preds = %bb.bk
   br i1 %i.ld, label %value_guard.exit952, label %bb.bm
 
 bb.bm:                                            ; preds = %bb.bl
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit952:                              ; preds = %bb.bl
@@ -850,7 +850,7 @@ bb.bn:                                            ; preds = %bb.bk
   br i1 %i.ld, label %value_guard.exit953, label %bb.bo
 
 bb.bo:                                            ; preds = %bb.bn
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit953:                              ; preds = %bb.bn
@@ -867,7 +867,7 @@ bb.bp:                                            ; preds = %value_guard.exit953
   br i1 %i.lm, label %value_guard.exit954, label %bb.bq
 
 bb.bq:                                            ; preds = %bb.bp
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit954:                              ; preds = %bb.bp
@@ -989,7 +989,7 @@ bb.cb:                                            ; preds = %bb.ca, %bb.bz
   br i1 %or.cond17, label %bb.cc, label %.loopexit
 
 bb.cc:                                            ; preds = %bb.cb
-  %i.oj = add i64 %.1889, %.28841104              ; 14 uses
+  %i.oj = add i64 %.1889, %.28841104              ; 13 uses
   %i.ok = zext i32 %.48791105 to i64
   %i.ol = getelementptr [24 x i8], ptr %i.eh, i64 %i.ok ; 3 uses
   store i64 %.1891, ptr %i.ol, align 8
@@ -997,12 +997,12 @@ bb.cc:                                            ; preds = %bb.cb
   store i64 %.1889, ptr %i.om, align 8
   %i.on = getelementptr i8, ptr %i.ol, i64 16
   store ptr %i.lp, ptr %i.on, align 8
-  %i.oo = add i32 %.48791105, 1                   ; 14 uses
+  %i.oo = add i32 %.48791105, 1                   ; 13 uses
   %i.op = icmp ult i64 %.1891, 2147483648
   br i1 %i.op, label %value_guard.exit955, label %bb.cd
 
 bb.cd:                                            ; preds = %bb.cc
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit955:                              ; preds = %bb.cc
@@ -1011,7 +1011,7 @@ value_guard.exit955:                              ; preds = %bb.cc
   br i1 %i.or, label %value_guard.exit956, label %bb.ce
 
 bb.ce:                                            ; preds = %value_guard.exit955
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit956:                              ; preds = %value_guard.exit955
@@ -1023,10 +1023,10 @@ value_guard.exit956:                              ; preds = %value_guard.exit955
   br i1 %i.ow, label %.lr.ph.i, label %bb.da
 
 .lr.ph.i:                                         ; preds = %value_guard.exit956
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #5
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #6
   store ptr null, ptr %i.f, align 8
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #5
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #5
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #6
   br label %bb.cf
 
 value_guard.exit165.i:                            ; preds = %value_guard.exit164.i
@@ -1067,7 +1067,7 @@ bb.ch:                                            ; preds = %bb.cg, %bb.cf
   br i1 %i.pk, label %bb.cj, label %bb.ci
 
 bb.ci:                                            ; preds = %.thread.i
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 .thread217.i:                                     ; preds = %bb.ch
@@ -1232,7 +1232,7 @@ bb.cu:                                            ; preds = %bb.ct
   br i1 %i.sw, label %value_guard.exit162.i, label %bb.cv
 
 bb.cv:                                            ; preds = %bb.cu
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit162.i:                            ; preds = %bb.cu
@@ -1246,7 +1246,7 @@ value_guard.exit162.i:                            ; preds = %bb.cu
   br i1 %i.td, label %value_guard.exit163.i, label %bb.cw
 
 bb.cw:                                            ; preds = %value_guard.exit162.i
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit163.i:                            ; preds = %value_guard.exit162.i
@@ -1261,7 +1261,7 @@ bb.cx:                                            ; preds = %value_guard.exit163
   br i1 %i.th, label %value_guard.exit164.i, label %bb.cy
 
 bb.cy:                                            ; preds = %bb.cx
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit164.i:                            ; preds = %bb.cx
@@ -1273,7 +1273,7 @@ value_guard.exit164.i:                            ; preds = %bb.cx
   br i1 %i.tm, label %value_guard.exit165.i, label %bb.cz, !llvm.loop !8
 
 bb.cz:                                            ; preds = %value_guard.exit164.i
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 ._crit_edge.i:                                    ; preds = %value_guard.exit165.i, %.._crit_edge.i_crit_edge
@@ -1290,9 +1290,9 @@ dissect_eh_frame.exit.sink.split:                 ; preds = %bb.co, %._crit_edge
 
 dissect_eh_frame.exit:                            ; preds = %dissect_eh_frame.exit.sink.split, %._crit_edge.i
   %.0154.i = phi i32 [ %.4.i, %._crit_edge.i ], [ %.0154.i.ph, %dissect_eh_frame.exit.sink.split ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #5
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #5
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #5
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #6
   %i.to = add nuw nsw i64 %.1889, %.1891
   %i.tp = trunc nuw i64 %i.to to i32
   %.not938 = icmp eq i32 %.0154.i, %i.tp
@@ -1304,7 +1304,7 @@ bb.da:                                            ; preds = %value_guard.exit956
   br i1 %i.tr, label %value_guard.exit960, label %bb.ei
 
 value_guard.exit960:                              ; preds = %bb.da
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #5
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #6
   %i.ts = load i32, ptr @hf_elf_eh_frame_hdr_version, align 4
   %i.tt = call ptr @proto_tree_add_item(ptr noundef %i.ou, i32 noundef %i.ts, ptr noundef %0, i32 noundef range(i32 0, -2147483648) %i.oq, i32 noundef 1, i32 noundef range(i32 -2147483648, 1) %.0900) ; 0 uses
   %i.tu = add nuw i32 %i.oq, 1                    ; 5 uses
@@ -1470,9 +1470,9 @@ get_dwarf_extension_length.exit117.i:             ; preds = %bb.ds, %bb.dr, %bb.
   br i1 %i.vn, label %bb.dt, label %bb.du
 
 bb.dt:                                            ; preds = %get_dwarf_extension_length.exit117.i
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #5
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #6
   %i.vo = call i32 @tvb_get_varint(ptr noundef %0, i32 noundef %i.vm, i32 noundef 10, ptr noundef nonnull %i.d, i32 noundef 2)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #5
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #6
   br label %bb.dv
 
 bb.du:                                            ; preds = %get_dwarf_extension_length.exit117.i
@@ -1581,9 +1581,9 @@ bb.ed:                                            ; preds = %bb.ec, %bb.eb, %bb.
   ]
 
 bb.ee:                                            ; preds = %bb.ed
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #5
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #6
   %i.ww = call i32 @tvb_get_varint(ptr noundef %0, i32 noundef %i.wv, i32 noundef 10, ptr noundef nonnull %i.e, i32 noundef 2)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #5
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #6
   br label %bb.ef
 
 .preheader.i:                                     ; preds = %bb.ed, %.preheader.i
@@ -1611,7 +1611,7 @@ bb.ef:                                            ; preds = %dissect_leb128.exit
   br i1 %i.xh, label %value_guard.exit.i, label %bb.eg
 
 bb.eg:                                            ; preds = %bb.ef
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit.i:                               ; preds = %bb.ef
@@ -1645,7 +1645,7 @@ bb.eh:                                            ; preds = %bb.eh, %.lr.ph.i961
 
 dissect_eh_frame_hdr.exit:                        ; preds = %bb.eh, %value_guard.exit.i
   %.0.lcssa.i = phi i32 [ %i.wv, %value_guard.exit.i ], [ %i.xv, %bb.eh ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #5
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #6
   %i.xz = add nuw nsw i64 %.1889, %.1891
   %i.ya = trunc nuw i64 %i.xz to i32
   %.not937 = icmp eq i32 %.0.lcssa.i, %i.ya
@@ -1675,7 +1675,7 @@ value_guard.exit969:                              ; preds = %value_guard.exit969
   %i.yf = trunc nuw i64 %indvars.iv1160 to i32
   %i.yg = call ptr (ptr, ptr, i32, i32, i32, ptr, ptr, ...) @proto_tree_add_subtree_format(ptr noundef %i.ou, ptr noundef %0, i32 noundef %.08681098, i32 noundef %i.yd, i32 noundef %i.ye, ptr noundef nonnull %i.m, ptr noundef @.str.669, i32 noundef %i.yf) ; 4 uses
   %i.yh = load ptr, ptr %i.m, align 8
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #5
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #6
   br i1 %i.bg, label %bb.ek, label %bb.ep
 
 bb.ek:                                            ; preds = %value_guard.exit969
@@ -1722,7 +1722,7 @@ bb.ep:                                            ; preds = %value_guard.exit969
   br i1 %i.yy, label %value_guard.exit.i970, label %bb.eq
 
 bb.eq:                                            ; preds = %bb.ep
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit.i970:                            ; preds = %bb.ep
@@ -1768,14 +1768,14 @@ bb.ew:                                            ; preds = %bb.ev, %bb.eo
   br i1 %i.zm, label %dissect_dynamic.exit, label %bb.ex
 
 bb.ex:                                            ; preds = %bb.ew
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 dissect_dynamic.exit:                             ; preds = %bb.ew
   %i.zn = trunc nuw nsw i64 %i.zl to i32
   %i.zo = call ptr @rval_to_str_const(i32 noundef %i.zn, ptr noundef @dynamic_tag_rvals, ptr noundef @.str.657)
   call void (ptr, ptr, ...) @proto_item_append_text(ptr noundef %i.yh, ptr noundef @.str.666, ptr noundef %i.zo)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #5
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #6
   %i.zp = mul nuw nsw i64 %indvars.iv1160, %.0867
   %i.zq = add nuw i64 %i.zp, %.1891
   %i.zr = trunc i64 %i.zq to i32
@@ -1794,7 +1794,7 @@ value_guard.exit968:                              ; preds = %dissect_dynamic.exi
 
 bb.ez:                                            ; preds = %bb.ei
   %i.zu = icmp eq i32 %i.kq, 2
-  switch i32 %i.kq, label %5 [
+  switch i32 %i.kq, label %value_guard.exit978.preheader [
     i32 11, label %bb.fa
     i32 2, label %bb.fa
     i32 3, label %value_guard.exit977.preheader
@@ -1830,7 +1830,7 @@ value_guard.exit973:                              ; preds = %value_guard.exit973
   %i.aae = load ptr, ptr %i.m, align 8            ; 2 uses
   %i.aaf = load i32, ptr %i.s, align 4
   %i.aag = trunc i32 %i.aaf to i16                ; 2 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #5
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
   %i.aah = load i32, ptr @hf_elf_symbol_table_name_index, align 4
   %i.aai = call ptr @proto_tree_add_item(ptr noundef %i.aad, i32 noundef %i.aah, ptr noundef %0, i32 noundef %.18691090, i32 noundef 4, i32 noundef range(i32 -2147483648, 1) %.0900)
   br i1 %.not.i974, label %bb.fe, label %bb.fb
@@ -1843,7 +1843,7 @@ bb.fb:                                            ; preds = %value_guard.exit973
   br i1 %i.aam, label %value_guard.exit.i975, label %bb.fc
 
 bb.fc:                                            ; preds = %bb.fb
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit.i975:                            ; preds = %bb.fb
@@ -1898,7 +1898,7 @@ bb.fg:                                            ; preds = %bb.ff
   br i1 %i.abs, label %value_guard.exit.i.i, label %bb.fh
 
 bb.fh:                                            ; preds = %bb.fg
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit.i.i:                             ; preds = %bb.fg
@@ -1910,7 +1910,7 @@ value_guard.exit.i.i:                             ; preds = %bb.fg
   br i1 %i.abx, label %get_section_name_offset.exit.i, label %bb.fi
 
 bb.fi:                                            ; preds = %value_guard.exit.i.i
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 get_section_name_offset.exit.i:                   ; preds = %value_guard.exit.i.i
@@ -1965,7 +1965,7 @@ bb.fn:                                            ; preds = %bb.fm
   br i1 %i.acz, label %value_guard.exit.i143.i, label %bb.fo
 
 bb.fo:                                            ; preds = %bb.fn
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit.i143.i:                          ; preds = %bb.fn
@@ -1977,7 +1977,7 @@ value_guard.exit.i143.i:                          ; preds = %bb.fn
   br i1 %i.ade, label %get_section_name_offset.exit146.i, label %bb.fp
 
 bb.fp:                                            ; preds = %value_guard.exit.i143.i
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 get_section_name_offset.exit146.i:                ; preds = %value_guard.exit.i143.i
@@ -2027,7 +2027,7 @@ dissect_symbol_table.exit:                        ; preds = %get_section_name_of
   %i.adw = call ptr @val_to_str_const(i32 noundef %i.ads, ptr noundef @symbol_table_info_bind_vals, ptr noundef @.str.657)
   %i.adx = call ptr @val_to_str_ext_const(i32 noundef %i.adu, ptr noundef @symbol_table_info_type_vals_ext, ptr noundef @.str.657)
   call void (ptr, ptr, ...) @proto_item_append_text(ptr noundef %i.aae, ptr noundef @.str.693, ptr noundef %i.adw, ptr noundef %i.adx)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #5
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
   %i.ady = mul nuw nsw i64 %indvars.iv1154, %.0867
   %i.adz = add nuw i64 %i.ady, %.1891
   %i.aea = trunc i64 %i.adz to i32
@@ -2059,38 +2059,37 @@ value_guard.exit977:                              ; preds = %value_guard.exit977
   %i.aek = icmp slt i32 %i.aei, %i.zw
   br i1 %i.aek, label %value_guard.exit977, label %.loopexit, !llvm.loop !13
 
-5:                                                ; preds = %bb.ez
-  %6 = icmp ugt i64 %.0867, 1
-  br i1 %6, label %value_guard.exit978.preheader, label %.loopexit
-
-value_guard.exit978.preheader:                    ; preds = %5
-  %7 = udiv i64 %.1889, %.0867
+value_guard.exit978.preheader:                    ; preds = %bb.ez
+  %5 = icmp ult i64 %.0867, 2
   %.not9321092 = icmp ugt i64 %.0867, %.1889
-  br i1 %.not9321092, label %.loopexit, label %value_guard.exit980.preheader
+  %or.cond1329 = select i1 %5, i1 true, i1 %.not9321092
+  br i1 %or.cond1329, label %.loopexit, label %value_guard.exit980.preheader
 
 value_guard.exit980.preheader:                    ; preds = %value_guard.exit978.preheader
+  %6 = udiv i64 %.1889, %.0867
   %i.ael = trunc nuw nsw i64 %.0867 to i32        ; 2 uses
+  %7 = call i64 @llvm.umax.i64(i64 %6, i64 1)
   br label %value_guard.exit980
 
 value_guard.exit980:                              ; preds = %value_guard.exit980.preheader, %value_guard.exit980
   %indvars.iv1157 = phi i64 [ 1, %value_guard.exit980.preheader ], [ %indvars.iv.next1158, %value_guard.exit980 ] ; 3 uses
   %.31094 = phi i32 [ %i.oq, %value_guard.exit980.preheader ], [ %i.aep, %value_guard.exit980 ] ; 2 uses
   %i.aem = load i32, ptr @hf_elf_entry_bytes, align 4
-  %i.aen = trunc nuw nsw i64 %indvars.iv1157 to i32
+  %i.aen = trunc nuw i64 %indvars.iv1157 to i32
   %i.aeo = call ptr (ptr, i32, ptr, i32, i32, ptr, ptr, ...) @proto_tree_add_bytes_format(ptr noundef %i.ou, i32 noundef %i.aem, ptr noundef %0, i32 noundef %.31094, i32 noundef %i.ael, ptr noundef null, ptr noundef @.str.671, i32 noundef %i.aen) ; 0 uses
   %i.aep = add i32 %.31094, %i.ael
-  %indvars.iv.next1158 = add nuw nsw i64 %indvars.iv1157, 1
-  %.not932.not = icmp samesign ugt i64 %7, %indvars.iv1157
-  br i1 %.not932.not, label %value_guard.exit980, label %.loopexit, !llvm.loop !14
+  %indvars.iv.next1158 = add nuw i64 %indvars.iv1157, 1
+  %exitcond = icmp eq i64 %indvars.iv1157, %7
+  br i1 %exitcond, label %.loopexit, label %value_guard.exit980, !llvm.loop !14
 
 .loopexit.sink.split:                             ; preds = %dissect_eh_frame_hdr.exit, %dissect_eh_frame.exit
   %i.aeq = load ptr, ptr %i.k, align 8
   %i.aer = call ptr @expert_add_info(ptr noundef %1, ptr noundef %i.aeq, ptr noundef @ei_invalid_segment_size) ; 0 uses
   br label %.loopexit
 
-.loopexit:                                        ; preds = %value_guard.exit977, %value_guard.exit972, %value_guard.exit980, %value_guard.exit968, %.loopexit.sink.split, %value_guard.exit977.preheader, %value_guard.exit972.preheader, %value_guard.exit978.preheader, %value_guard.exit968.preheader, %dissect_eh_frame.exit, %bb.ej, %5, %bb.fa, %dissect_eh_frame_hdr.exit, %bb.cb
-  %.3885 = phi i64 [ %i.oj, %value_guard.exit980 ], [ %i.oj, %dissect_eh_frame.exit ], [ %i.oj, %value_guard.exit972 ], [ %i.oj, %dissect_eh_frame_hdr.exit ], [ %.28841104, %bb.cb ], [ %i.oj, %bb.ej ], [ %i.oj, %value_guard.exit968.preheader ], [ %i.oj, %bb.fa ], [ %i.oj, %value_guard.exit978.preheader ], [ %i.oj, %value_guard.exit972.preheader ], [ %i.oj, %5 ], [ %i.oj, %value_guard.exit977.preheader ], [ %i.oj, %.loopexit.sink.split ], [ %i.oj, %value_guard.exit968 ], [ %i.oj, %value_guard.exit977 ] ; 2 uses
-  %.5880 = phi i32 [ %i.oo, %value_guard.exit980 ], [ %i.oo, %dissect_eh_frame.exit ], [ %i.oo, %value_guard.exit972 ], [ %i.oo, %dissect_eh_frame_hdr.exit ], [ %.48791105, %bb.cb ], [ %i.oo, %bb.ej ], [ %i.oo, %value_guard.exit968.preheader ], [ %i.oo, %bb.fa ], [ %i.oo, %value_guard.exit978.preheader ], [ %i.oo, %value_guard.exit972.preheader ], [ %i.oo, %5 ], [ %i.oo, %value_guard.exit977.preheader ], [ %i.oo, %.loopexit.sink.split ], [ %i.oo, %value_guard.exit968 ], [ %i.oo, %value_guard.exit977 ] ; 2 uses
+.loopexit:                                        ; preds = %value_guard.exit977, %value_guard.exit972, %value_guard.exit980, %value_guard.exit968, %.loopexit.sink.split, %value_guard.exit977.preheader, %value_guard.exit972.preheader, %value_guard.exit968.preheader, %dissect_eh_frame.exit, %bb.ej, %value_guard.exit978.preheader, %bb.fa, %dissect_eh_frame_hdr.exit, %bb.cb
+  %.3885 = phi i64 [ %i.oj, %value_guard.exit980 ], [ %i.oj, %dissect_eh_frame.exit ], [ %i.oj, %value_guard.exit972 ], [ %i.oj, %dissect_eh_frame_hdr.exit ], [ %.28841104, %bb.cb ], [ %i.oj, %bb.ej ], [ %i.oj, %value_guard.exit968.preheader ], [ %i.oj, %bb.fa ], [ %i.oj, %value_guard.exit968 ], [ %i.oj, %value_guard.exit972.preheader ], [ %i.oj, %value_guard.exit978.preheader ], [ %i.oj, %value_guard.exit977.preheader ], [ %i.oj, %.loopexit.sink.split ], [ %i.oj, %value_guard.exit977 ] ; 2 uses
+  %.5880 = phi i32 [ %i.oo, %value_guard.exit980 ], [ %i.oo, %dissect_eh_frame.exit ], [ %i.oo, %value_guard.exit972 ], [ %i.oo, %dissect_eh_frame_hdr.exit ], [ %.48791105, %bb.cb ], [ %i.oo, %bb.ej ], [ %i.oo, %value_guard.exit968.preheader ], [ %i.oo, %bb.fa ], [ %i.oo, %value_guard.exit968 ], [ %i.oo, %value_guard.exit972.preheader ], [ %i.oo, %value_guard.exit978.preheader ], [ %i.oo, %value_guard.exit977.preheader ], [ %i.oo, %.loopexit.sink.split ], [ %i.oo, %value_guard.exit977 ] ; 2 uses
   %.not927.wide = icmp eq i32 %i.ki, 0
   br i1 %.not927.wide, label %._crit_edge, label %bb.bd, !llvm.loop !15
 
@@ -2200,7 +2199,7 @@ bb.fz:                                            ; preds = %.lr.ph1117
   br i1 %i.afw, label %value_guard.exit982, label %bb.ga
 
 bb.ga:                                            ; preds = %bb.fz
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit982:                              ; preds = %bb.fz
@@ -2228,7 +2227,7 @@ bb.gc:                                            ; preds = %bb.gb
   br i1 %i.agj, label %value_guard.exit983, label %bb.gd
 
 bb.gd:                                            ; preds = %bb.gc
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit983:                              ; preds = %bb.gc
@@ -2270,7 +2269,7 @@ bb.gf:                                            ; preds = %._crit_edge1118
   br i1 %i.ahe, label %value_guard.exit984, label %bb.gg
 
 bb.gg:                                            ; preds = %bb.gf
-  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #6
+  call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.679, ptr noundef @.str.680, i32 noundef 768, ptr noundef @.str.681, ptr noundef @.str.682) #7
   unreachable
 
 value_guard.exit984:                              ; preds = %bb.gf
@@ -2306,20 +2305,20 @@ bb.gh:                                            ; preds = %value_guard.exit984
 
 bb.gi:                                            ; preds = %bb.b, %bb.a, %bb.gh
   %.0 = phi i32 [ %i.ahy, %bb.gh ], [ 0, %bb.a ], [ 0, %bb.b ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.v) #5
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.u) #5
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.t) #5
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.s) #5
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.r) #5
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.q) #5
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.p) #5
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.o) #5
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.n) #5
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.m) #5
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.l) #5
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.k) #5
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #5
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #5
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.v) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.u) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.t) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.s) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.r) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.q) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.p) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.o) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.n) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.m) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.l) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.k) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #6
   ret i32 %.0
 }
 
@@ -2483,14 +2482,18 @@ declare ptr @val_to_str_const(i32 noundef, ptr noundef, ptr noundef) local_unnam
 ; Function Attrs: null_pointer_is_valid
 declare ptr @val_to_str_ext_const(i32 noundef, ptr noundef, ptr noundef) local_unnamed_addr #2
 
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.umax.i64(i64, i64) #5
+
 attributes #0 = { null_pointer_is_valid sspstrong uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "probe-stack"="inline-asm" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #2 = { null_pointer_is_valid "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #3 = { null_pointer_is_valid allocsize(1) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #4 = { noreturn null_pointer_is_valid "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #5 = { nounwind }
-attributes #6 = { noreturn }
-attributes #7 = { allocsize(1) }
+attributes #5 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #6 = { nounwind }
+attributes #7 = { noreturn }
+attributes #8 = { allocsize(1) }
 
 !llvm.module.flags = !{!0, !1, !2, !3, !4}
 !llvm.ident = !{!5}

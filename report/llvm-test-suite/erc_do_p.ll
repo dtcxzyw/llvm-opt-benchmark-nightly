@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %bb.e
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
-  %i.fg = shl nsw i32 %i.ex, 2
+  %i.fg = shl i32 %i.ex, 2
   %i.fh = icmp sgt i32 %i.ex, 0
   br i1 %i.fh, label %.lr.ph198, label %._crit_edge199.split
 
@@ -252,9 +252,10 @@ bb.h:                                             ; preds = %bb.g, %bb.f
 
 .lr.ph.preheader:                                 ; preds = %.lr.ph198
   %i.gu = shl i32 %i.eu, 2
-  %smax.a = tail call i32 @llvm.smax.i32(i32 %i.gu, i32 1)
-  %i.gv = zext nneg i32 %i.fg to i64
-  %wide.trip.count = zext nneg i32 %smax.a to i64
+  %smax = tail call i32 @llvm.smax.i32(i32 %i.gu, i32 1)
+  %smax.a = tail call i32 @llvm.smax.i32(i32 %i.fg, i32 1)
+  %i.gv = zext nneg i32 %smax.a to i64
+  %wide.trip.count = zext nneg i32 %smax to i64
   %i.gw = getelementptr nuw i8, ptr %i.es, i64 34
   %i.gx = getelementptr nuw i8, ptr %i.es, i64 36
   %i.gy = getelementptr nuw i8, ptr %i.es, i64 38
@@ -657,8 +658,8 @@ buildPredblockRegionYUV.exit:                     ; preds = %.preheader.preheade
 
 ._crit_edge:                                      ; preds = %.loopexit
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %3 = icmp samesign ult i64 %indvars.iv.next, %i.gv
-  br i1 %3, label %.lr.ph, label %._crit_edge199.split, !llvm.loop !228
+  %exitcond219.not = icmp eq i64 %indvars.iv.next, %i.gv
+  br i1 %exitcond219.not, label %._crit_edge199.split, label %.lr.ph, !llvm.loop !228
 
 ._crit_edge199.split:                             ; preds = %._crit_edge, %.lr.ph198, %bb.h
   call void @free(ptr noundef %i.es) #23

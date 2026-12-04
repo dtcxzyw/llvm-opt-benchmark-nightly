@@ -205,23 +205,30 @@ bb.e:                                             ; preds = %bb.b, %bb.d
   %i.p = add i32 %.sroa.0.0, %2                   ; 2 uses
   %i.q = zext i32 %i.p to i64
   %i.r = zext i32 %2 to i64
-  %i.s = udiv i8 8, %1
+  %i.s = udiv i8 8, %1                            ; 2 uses
   %.not.i22 = icmp ugt i8 %1, 8
   br i1 %.not.i22, label %._crit_edge.split, label %.lr.ph27.split.split
 
 .lr.ph27.split.split:                             ; preds = %.lr.ph27.split
   %i.t = icmp eq i32 %i.p, 0
-  br i1 %i.t, label %bb.h, label %.lr.ph
+  br i1 %i.t, label %bb.h, label %.lr.ph.preheader
+
+.lr.ph.preheader:                                 ; preds = %.lr.ph27.split.split
+  %5 = add nsw i8 %i.s, -1
+  %6 = zext i8 %5 to i64
+  %7 = add nuw nsw i64 %6, 1
+  br label %.lr.ph
 
 ..loopexit_crit_edge:                             ; preds = %bb.k
   %i.u = icmp eq ptr %i.w, %i.n
   br i1 %i.u, label %._crit_edge.split, label %.lr.ph
 
-.lr.ph:                                           ; preds = %.lr.ph27.split.split, %..loopexit_crit_edge
-  %i.v = phi i64 [ %i.an, %..loopexit_crit_edge ], [ 0, %.lr.ph27.split.split ]
-  %.sroa.01.026 = phi i64 [ %i.ao, %..loopexit_crit_edge ], [ 0, %.lr.ph27.split.split ]
-  %.sroa.03.025 = phi ptr [ %i.w, %..loopexit_crit_edge ], [ %3, %.lr.ph27.split.split ] ; 2 uses
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %..loopexit_crit_edge
+  %i.v = phi i64 [ %i.an, %..loopexit_crit_edge ], [ 0, %.lr.ph.preheader ]
+  %.sroa.01.026 = phi i64 [ %8, %..loopexit_crit_edge ], [ 0, %.lr.ph.preheader ] ; 2 uses
+  %.sroa.03.025 = phi ptr [ %i.w, %..loopexit_crit_edge ], [ %3, %.lr.ph.preheader ] ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %.sroa.03.025, i64 1 ; 2 uses
+  %8 = add i64 %7, %.sroa.01.026
   br label %bb.g
 
 ._crit_edge.split:                                ; preds = %..loopexit_crit_edge, %.lr.ph27.split, %bb.e
@@ -277,9 +284,9 @@ _RNvMsG_NtCs4wP2HXfJTCR_5alloc3vecINtB5_3VechE8push_mutCsa5QsYiPB8Gl_5image.exit
 
 bb.k:                                             ; preds = %_RNvMsG_NtCs4wP2HXfJTCR_5alloc3vecINtB5_3VechE8push_mutCsa5QsYiPB8Gl_5image.exit, %bb.g
   %i.an = phi i64 [ %i.am, %_RNvMsG_NtCs4wP2HXfJTCR_5alloc3vecINtB5_3VechE8push_mutCsa5QsYiPB8Gl_5image.exit ], [ %i.x, %bb.g ] ; 2 uses
-  %i.ao = add i64 %.sroa.01.124, 1                ; 2 uses
-  %.not.i.not = icmp samesign ult i8 %.sroa.5.023, %i.s
-  br i1 %.not.i.not, label %bb.g, label %..loopexit_crit_edge
+  %i.ao = add i64 %.sroa.01.124, 1
+  %exitcond.not = icmp eq i8 %.sroa.5.023, %i.s
+  br i1 %exitcond.not, label %..loopexit_crit_edge, label %bb.g
 
 bb.l:                                             ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
   %i.ap = landingpad { ptr, i32 }

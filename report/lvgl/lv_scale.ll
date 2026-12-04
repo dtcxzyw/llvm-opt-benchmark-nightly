@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #7
   call void @lv_draw_label_dsc_init(ptr noundef nonnull %9) #7
   %i.g = getelementptr inbounds nuw i8, ptr %9, i64 24 ; 2 uses
-  store ptr %i.b, ptr %i.g, align 8, !tbaa !111
+  store ptr %i.b, ptr %i.g, align 8, !tbaa !110
   call void @lv_obj_init_draw_label_dsc(ptr noundef nonnull %0, i32 noundef 131072, ptr noundef nonnull %9) #7
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #7
   call void @lv_draw_line_dsc_init(ptr noundef nonnull %10) #7
@@ -297,9 +297,9 @@ scale_is_major_tick.exit.thread:                  ; preds = %scale_is_major_tick
   %i.be = load i32, ptr %i.t, align 4, !tbaa !25
   %i.bf = load i32, ptr %i.u, align 8, !tbaa !26
   %i.bg = call i32 @lv_map(i32 noundef %.06782, i32 noundef 0, i32 noundef %i.s, i32 noundef %i.be, i32 noundef %i.bf) #7 ; 6 uses
-  store i32 %.06782, ptr %i.v, align 4, !tbaa !112
-  store i32 %i.bg, ptr %i.w, align 8, !tbaa !113
-  store ptr %i.b, ptr %i.g, align 8, !tbaa !111
+  store i32 %.06782, ptr %i.v, align 4, !tbaa !111
+  store i32 %i.bg, ptr %i.w, align 8, !tbaa !112
+  store ptr %i.b, ptr %i.g, align 8, !tbaa !110
   %i.bh = call ptr @lv_ll_get_tail(ptr noundef nonnull %i.x) #7 ; 2 uses
   %.not80 = icmp eq ptr %i.bh, null
   br i1 %.not80, label %.loopexit, label %.lr.ph
@@ -361,7 +361,7 @@ bb.n:                                             ; preds = %bb.l
 
 bb.o:                                             ; preds = %bb.n, %bb.m
   %.sink.i = phi i8 [ %i.bv, %bb.m ], [ %i.by, %bb.n ]
-  store i8 %.sink.i, ptr %i.z, align 4, !tbaa !114
+  store i8 %.sink.i, ptr %i.z, align 4, !tbaa !113
   %i.bz = call i32 @lv_style_get_prop(ptr noundef nonnull %i.bn, i8 noundef zeroext 102, ptr noundef nonnull %8) #7
   %i.ca = icmp eq i32 %i.bz, 1
   br i1 %i.ca, label %bb.p, label %bb.q
@@ -378,7 +378,7 @@ bb.q:                                             ; preds = %bb.o
 
 bb.r:                                             ; preds = %bb.q, %bb.p
   %.sroa.0.0.extract.trunc.i29.sink.i = phi i32 [ %i.cb, %bb.p ], [ %.sroa.0.0.extract.trunc.i29.i, %bb.q ]
-  store i32 %.sroa.0.0.extract.trunc.i29.sink.i, ptr %i.aa, align 8, !tbaa !115
+  store i32 %.sroa.0.0.extract.trunc.i29.sink.i, ptr %i.aa, align 8, !tbaa !114
   %i.ce = call i32 @lv_style_get_prop(ptr noundef nonnull %i.bn, i8 noundef zeroext 77, ptr noundef nonnull %8) #7
   %i.cf = icmp eq i32 %i.ce, 1
   br i1 %i.cf, label %bb.s, label %bb.t
@@ -405,11 +405,11 @@ bb.v:                                             ; preds = %bb.h
   %i.ck = call ptr @lv_obj_get_style_prop(ptr noundef nonnull %0, i32 noundef 131072, i8 noundef zeroext 84) #7
   %i.cl = ptrtoint ptr %i.ck to i64
   %i.cm = trunc i64 %i.cl to i8
-  store i8 %i.cm, ptr %i.z, align 4, !tbaa !114
+  store i8 %i.cm, ptr %i.z, align 4, !tbaa !113
   %i.cn = call ptr @lv_obj_get_style_prop(ptr noundef nonnull %0, i32 noundef 131072, i8 noundef zeroext 102) #7
   %i.co = ptrtoint ptr %i.cn to i64
   %.sroa.0.0.extract.trunc.i31.i = trunc i64 %i.co to i32
-  store i32 %.sroa.0.0.extract.trunc.i31.i, ptr %i.aa, align 8, !tbaa !115
+  store i32 %.sroa.0.0.extract.trunc.i31.i, ptr %i.aa, align 8, !tbaa !114
   %i.cp = call ptr @lv_obj_get_style_prop(ptr noundef nonnull %0, i32 noundef 131072, i8 noundef zeroext 77) #7
   store ptr %i.cp, ptr %i.ab, align 8, !tbaa !72
   br label %scale_set_indicator_label_properties.exit
@@ -580,7 +580,7 @@ bb.aj:                                            ; preds = %bb.ai, %bb.ah
   ]
 
 bb.ak:                                            ; preds = %bb.aj
-  %i.fc = load i32, ptr %i.aa, align 8, !tbaa !115
+  %i.fc = load i32, ptr %i.aa, align 8, !tbaa !114
   %i.fd = add nsw i32 %i.ek, -15
   %i.fe = add i32 %.sroa.0.0.extract.trunc.i87.i, %.sroa.0.0.extract.trunc.i88.i
   %i.ff = add i32 %i.fe, %i.fc
@@ -588,7 +588,7 @@ bb.ak:                                            ; preds = %bb.aj
   br label %bb.am
 
 bb.al:                                            ; preds = %bb.aj
-  %i.fh = load i32, ptr %i.aa, align 8, !tbaa !115
+  %i.fh = load i32, ptr %i.aa, align 8, !tbaa !114
   %i.fi = add i32 %i.ec, %i.ek
   %i.fj = add i32 %i.fi, %.sroa.0.0.extract.trunc.i88.i
   %i.fk = add i32 %i.fj, %i.fh
@@ -608,22 +608,23 @@ bb.am:                                            ; preds = %bb.al, %bb.ak, %bb.
   br i1 %.not81.i, label %bb.ap, label %bb.an
 
 bb.an:                                            ; preds = %bb.am
-  %i.fq = add nsw i32 %i.fa, %i.fp                ; 2 uses
+  %i.fq = add i32 %i.fa, %i.fp                    ; 4 uses
   %i.fr = and i32 %.sroa.0.0.extract.trunc.i85.i, 524288
   %.not82.i = icmp eq i32 %i.fr, 0
-  br i1 %.not82.i, label %bb.ap, label %.preheader.i
+  br i1 %.not82.i, label %bb.ap, label %bb.ao
 
-.preheader.i:                                     ; preds = %bb.an, %.preheader.i
-  %.0.i = phi i32 [ %16, %.preheader.i ], [ %i.fq, %bb.an ] ; 5 uses
-  %15 = icmp sgt i32 %.0.i, 3600
-  %16 = add nsw i32 %.0.i, -3600
-  br i1 %15, label %.preheader.i, label %bb.ao, !llvm.loop !109
-
-bb.ao:                                            ; preds = %.preheader.i
-  %i.fs = add i32 %.0.i, -901
+bb.ao:                                            ; preds = %bb.an
+  %15 = add i32 %i.fq, 3599
+  %smin.i = call i32 @llvm.smin.i32(i32 %i.fq, i32 3600)
+  %16 = sub i32 %15, %smin.i
+  %.fr.i = freeze i32 %16                         ; 2 uses
+  %17 = urem i32 %.fr.i, 3600
+  %.neg.i = sub i32 %17, %.fr.i
+  %18 = add i32 %.neg.i, %i.fq                    ; 3 uses
+  %i.fs = add i32 %18, -901
   %or.cond.i = icmp ult i32 %i.fs, 1499
-  %i.ft = add nuw nsw i32 %.0.i, 1800
-  %spec.select.i = select i1 %or.cond.i, i32 %i.ft, i32 %.0.i
+  %i.ft = add nuw nsw i32 %18, 1800
+  %spec.select.i = select i1 %or.cond.i, i32 %i.ft, i32 %18
   br label %bb.ap
 
 bb.ap:                                            ; preds = %bb.ao, %bb.an, %bb.am
@@ -647,8 +648,8 @@ bb.ar:                                            ; preds = %bb.aq
   %i.fx = call i32 @lv_area_get_height(ptr noundef nonnull %2) #7
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #7
   call void @lv_draw_image_dsc_init(ptr noundef nonnull %7) #7
-  store ptr %i.fv, ptr %i.al, align 8, !tbaa !119
-  store i32 %.178.i, ptr %i.am, align 8, !tbaa !120
+  store ptr %i.fv, ptr %i.al, align 8, !tbaa !118
+  store i32 %.178.i, ptr %i.am, align 8, !tbaa !119
   %i.fy = insertelement <2 x i32> poison, i32 %i.fw, i64 0
   %i.fz = insertelement <2 x i32> %i.fy, i32 %i.fx, i64 1
   %i.ga = sdiv <2 x i32> %i.fz, splat (i32 2)
@@ -686,16 +687,16 @@ bb.aw:                                            ; preds = %bb.av
   store i64 %i.ge, ptr %i.as, align 8, !tbaa !28
   %i.gf = call i64 @lv_point_to_precise(ptr noundef nonnull %14) #7
   store i64 %i.gf, ptr %i.at, align 8, !tbaa !28
-  store i32 %.06782, ptr %i.au, align 4, !tbaa !121
-  store i32 %i.bg, ptr %i.av, align 8, !tbaa !122
+  store i32 %.06782, ptr %i.au, align 4, !tbaa !120
+  store i32 %i.bg, ptr %i.av, align 8, !tbaa !121
   br label %bb.ay
 
 bb.ax:                                            ; preds = %bb.av
   store i64 %i.ge, ptr %i.ao, align 8, !tbaa !28
   %i.gg = call i64 @lv_point_to_precise(ptr noundef nonnull %14) #7
   store i64 %i.gg, ptr %i.ap, align 8, !tbaa !28
-  store i32 %.06782, ptr %i.aq, align 4, !tbaa !121
-  store i32 %i.bg, ptr %i.ar, align 8, !tbaa !122
+  store i32 %.06782, ptr %i.aq, align 4, !tbaa !120
+  store i32 %i.bg, ptr %i.ar, align 8, !tbaa !121
   br label %bb.ay
 
 bb.ay:                                            ; preds = %bb.ax, %bb.aw
@@ -705,7 +706,7 @@ bb.ay:                                            ; preds = %bb.ax, %bb.aw
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #7
   %i.gh = add nuw nsw i32 %.06782, 1              ; 2 uses
   %exitcond.not = icmp eq i32 %i.gh, %i.r
-  br i1 %exitcond.not, label %._crit_edge, label %bb.e, !llvm.loop !110
+  br i1 %exitcond.not, label %._crit_edge, label %bb.e, !llvm.loop !109
 
 ._crit_edge:                                      ; preds = %bb.ay, %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #7
@@ -794,7 +795,7 @@ bb.j:                                             ; preds = %bb.h
 bb.k:                                             ; preds = %bb.j, %bb.i
   %.sink = phi i8 [ %i.o, %bb.i ], [ %i.r, %bb.j ]
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 108
-  store i8 %.sink, ptr %i.s, align 4, !tbaa !123
+  store i8 %.sink, ptr %i.s, align 4, !tbaa !122
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #7
   br label %bb.m
 
@@ -808,7 +809,7 @@ bb.l:                                             ; preds = %bb.a
   %i.x = ptrtoint ptr %i.w to i64
   %i.y = trunc i64 %i.x to i8
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 108
-  store i8 %i.y, ptr %i.z, align 4, !tbaa !123
+  store i8 %i.y, ptr %i.z, align 4, !tbaa !122
   %i.aa = tail call ptr @lv_obj_get_style_prop(ptr noundef %0, i32 noundef range(i32 0, 327681) %3, i8 noundef zeroext 75) #7
   %i.ab = ptrtoint ptr %i.aa to i64
   %.sroa.0.0.extract.trunc.i30 = trunc i64 %i.ab to i32
@@ -1211,9 +1212,9 @@ bb.a:
   %i.c = shufflevector <2 x i32> %i.b, <2 x i32> poison, <2 x i32> <i32 1, i32 0>
   store <2 x i32> %i.c, ptr %4, align 8, !tbaa !28
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i32 536870911, ptr %i.d, align 8, !tbaa !124
+  store i32 536870911, ptr %i.d, align 8, !tbaa !123
   %i.e = getelementptr inbounds nuw i8, ptr %4, i64 12
-  store i32 0, ptr %i.e, align 4, !tbaa !125
+  store i32 0, ptr %i.e, align 4, !tbaa !124
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #7
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 64
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !73   ; 2 uses
@@ -1253,7 +1254,7 @@ bb.e:                                             ; preds = %bb.d, %bb.d
   %i.p = sdiv i32 %i.n, 2
   %i.q = add nsw i32 %i.p, %i.m
   %i.r = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i32 %i.q, ptr %i.r, align 4, !tbaa !124
+  store i32 %i.q, ptr %i.r, align 4, !tbaa !123
   %i.s = icmp eq i32 %i.l, 1
   %i.t = getelementptr inbounds nuw i8, ptr %2, i64 4
   %i.u = load i32, ptr %i.t, align 4, !tbaa !40   ; 2 uses
@@ -1270,7 +1271,7 @@ bb.f:                                             ; preds = %bb.e
   %i.aa = load i32, ptr %i.v, align 4, !tbaa !40
   %i.ab = add nsw i32 %i.y, %i.aa
   %i.ac = getelementptr inbounds nuw i8, ptr %3, i64 12
-  store i32 %i.ab, ptr %i.ac, align 4, !tbaa !125
+  store i32 %i.ab, ptr %i.ac, align 4, !tbaa !124
   br label %bb.l
 
 bb.g:                                             ; preds = %bb.e
@@ -1279,7 +1280,7 @@ bb.g:                                             ; preds = %bb.e
   %.sroa.0.0.extract.trunc.i56 = trunc i64 %i.ae to i32
   %i.af = sub nsw i32 %i.u, %.sroa.0.0.extract.trunc.i56 ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %3, i64 12
-  store i32 %i.af, ptr %i.ag, align 4, !tbaa !125
+  store i32 %i.af, ptr %i.ag, align 4, !tbaa !124
   %i.ah = load i32, ptr %i.v, align 4, !tbaa !40
   %i.ai = sub nsw i32 %i.af, %i.ah
   %i.aj = getelementptr inbounds nuw i8, ptr %3, i64 4
@@ -1298,7 +1299,7 @@ bb.h:                                             ; preds = %bb.d, %bb.d
   %i.aq = sdiv i32 %i.an, 2
   %i.ar = add nsw i32 %i.aq, %i.al
   %i.as = getelementptr inbounds nuw i8, ptr %3, i64 12
-  store i32 %i.ar, ptr %i.as, align 4, !tbaa !125
+  store i32 %i.ar, ptr %i.as, align 4, !tbaa !124
   %i.at = icmp eq i32 %i.l, 2
   %i.au = load i32, ptr %2, align 4, !tbaa !39    ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
@@ -1317,7 +1318,7 @@ bb.i:                                             ; preds = %bb.h
   %i.bd = ptrtoint ptr %i.bc to i64
   %.sroa.0.0.extract.trunc.i58 = trunc i64 %i.bd to i32
   %i.be = sub nsw i32 %i.bb, %.sroa.0.0.extract.trunc.i58
-  store i32 %i.be, ptr %i.av, align 4, !tbaa !124
+  store i32 %i.be, ptr %i.av, align 4, !tbaa !123
   br label %bb.l
 
 bb.j:                                             ; preds = %bb.h
@@ -1333,7 +1334,7 @@ bb.j:                                             ; preds = %bb.h
   %i.bm = ptrtoint ptr %i.bl to i64
   %.sroa.0.0.extract.trunc.i60 = trunc i64 %i.bm to i32
   %i.bn = add nsw i32 %i.bk, %.sroa.0.0.extract.trunc.i60
-  store i32 %i.bn, ptr %i.av, align 4, !tbaa !124
+  store i32 %i.bn, ptr %i.av, align 4, !tbaa !123
   br label %bb.l
 
 bb.k:                                             ; preds = %bb.d, %bb.d
@@ -1352,10 +1353,10 @@ bb.k:                                             ; preds = %bb.d, %bb.d
   store i32 %i.bv, ptr %i.bw, align 4, !tbaa !75
   %i.bx = add nsw i32 %i.bq, %i.bp
   %i.by = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i32 %i.bx, ptr %i.by, align 4, !tbaa !124
+  store i32 %i.bx, ptr %i.by, align 4, !tbaa !123
   %i.bz = add nsw i32 %i.bv, %i.bu
   %i.ca = getelementptr inbounds nuw i8, ptr %3, i64 12
-  store i32 %i.bz, ptr %i.ca, align 4, !tbaa !125
+  store i32 %i.bz, ptr %i.ca, align 4, !tbaa !124
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.d, %bb.j, %bb.i, %bb.k, %bb.f, %bb.g
@@ -1375,6 +1376,9 @@ declare void @lv_draw_layer(ptr noundef, ptr noundef, ptr noundef) local_unnamed
 declare void @lv_text_get_size_attributes(ptr noundef, ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #2
 
 declare i32 @lv_array_push_back(ptr noundef, ptr noundef) local_unnamed_addr #2
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.smin.i32(i32, i32) #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smax.i32(i32, i32) #6
@@ -1502,20 +1506,19 @@ attributes #7 = { nounwind }
 !107 = !{!100, !9, i64 88}
 !108 = distinct !{!108, !30}
 !109 = distinct !{!109, !30}
-!110 = distinct !{!110, !30}
-!111 = !{!71, !56, i64 24}
-!112 = !{!71, !6, i64 12}
-!113 = !{!71, !6, i64 16}
-!114 = !{!71, !5, i64 140}
-!115 = !{!71, !6, i64 96}
-!116 = !{!"", !6, i64 0, !6, i64 1, !6, i64 2, !6, i64 4, !6, i64 6, !6, i64 8, !6, i64 10}
-!117 = !{!"p1 _ZTS20_lv_draw_image_sup_t", !9, i64 0}
-!118 = !{!"_lv_draw_image_dsc_t", !59, i64 0, !9, i64 64, !116, i64 72, !6, i64 84, !6, i64 88, !6, i64 92, !6, i64 96, !6, i64 100, !6, i64 104, !38, i64 108, !57, i64 116, !5, i64 119, !5, i64 120, !6, i64 121, !15, i64 121, !15, i64 121, !9, i64 128, !117, i64 136, !14, i64 144, !9, i64 160}
-!119 = !{!118, !9, i64 64}
-!120 = !{!118, !6, i64 88}
-!121 = !{!60, !6, i64 12}
-!122 = !{!60, !6, i64 16}
-!123 = !{!60, !5, i64 108}
-!124 = !{!14, !6, i64 8}
-!125 = !{!14, !6, i64 12}
+!110 = !{!71, !56, i64 24}
+!111 = !{!71, !6, i64 12}
+!112 = !{!71, !6, i64 16}
+!113 = !{!71, !5, i64 140}
+!114 = !{!71, !6, i64 96}
+!115 = !{!"", !6, i64 0, !6, i64 1, !6, i64 2, !6, i64 4, !6, i64 6, !6, i64 8, !6, i64 10}
+!116 = !{!"p1 _ZTS20_lv_draw_image_sup_t", !9, i64 0}
+!117 = !{!"_lv_draw_image_dsc_t", !59, i64 0, !9, i64 64, !115, i64 72, !6, i64 84, !6, i64 88, !6, i64 92, !6, i64 96, !6, i64 100, !6, i64 104, !38, i64 108, !57, i64 116, !5, i64 119, !5, i64 120, !6, i64 121, !15, i64 121, !15, i64 121, !9, i64 128, !116, i64 136, !14, i64 144, !9, i64 160}
+!118 = !{!117, !9, i64 64}
+!119 = !{!117, !6, i64 88}
+!120 = !{!60, !6, i64 12}
+!121 = !{!60, !6, i64 16}
+!122 = !{!60, !5, i64 108}
+!123 = !{!14, !6, i64 8}
+!124 = !{!14, !6, i64 12}
 end_hunk_1

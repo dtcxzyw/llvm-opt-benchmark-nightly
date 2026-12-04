@@ -205,7 +205,8 @@ _vp_remove_floor.exit:                            ; preds = %.preheader.i429, %.
   %i.afd = load i32, ptr %i.cr, align 8           ; 6 uses
   %i.afe = load ptr, ptr %i.aai, align 8          ; 4 uses
   %i.aff = getelementptr inbounds nuw i8, ptr %i.afe, i64 512
-  %i.afg = load i32, ptr %i.aff, align 8          ; 4 uses
+  %i.afg = load i32, ptr %i.aff, align 8
+  %.fr = freeze i32 %i.afg                        ; 7 uses
   %i.afh = getelementptr inbounds nuw i8, ptr %i.afe, i64 508
   %i.afi = load i32, ptr %i.afh, align 4
   %spec.select.i437 = call i32 @llvm.smin.i32(i32 %i.afi, i32 %i.afd) ; 7 uses
@@ -269,18 +270,36 @@ middle.block764:                                  ; preds = %vector.body760
   br i1 %i.afv, label %.preheader85.i, label %.lr.ph.i442
 
 .preheader85.i:                                   ; preds = %.lr.ph.i442.prol.loopexit, %.lr.ph.i442, %middle.block764, %.preheader87.i
-  %.073.lcssa.i = phi i32 [ 0, %.preheader87.i ], [ %spec.select.i437, %middle.block764 ], [ %spec.select.i437, %.lr.ph.i442 ], [ %spec.select.i437, %.lr.ph.i442.prol.loopexit ] ; 3 uses
-  %i.afw = add nsw i32 %.073.lcssa.i, %i.afg      ; 3 uses
+  %.073.lcssa.i = phi i32 [ 0, %.preheader87.i ], [ %spec.select.i437, %middle.block764 ], [ %spec.select.i437, %.lr.ph.i442 ], [ %spec.select.i437, %.lr.ph.i442.prol.loopexit ] ; 7 uses
+  %i.afw = add nsw i32 %.073.lcssa.i, %.fr        ; 2 uses
   %.not83102.i = icmp sgt i32 %i.afw, %i.afd
   br i1 %.not83102.i, label %.loopexit86.i, label %.preheader84.lr.ph.i
 
 .preheader84.lr.ph.i:                             ; preds = %.preheader85.i
-  %i.afx = icmp sgt i32 %i.afg, 0
+  %i.afx = icmp sgt i32 %.fr, 0
   %i.afy = getelementptr inbounds nuw i8, ptr %i.afe, i64 520
-  br i1 %i.afx, label %.preheader84.us.preheader.i, label %.preheader84.i
+  br i1 %i.afx, label %.preheader84.us.preheader.i, label %.preheader84.i.preheader
+
+.preheader84.i.preheader:                         ; preds = %.preheader84.lr.ph.i
+  %1 = shl i32 %.fr, 1                            ; 2 uses
+  %2 = add i32 %.073.lcssa.i, %1                  ; 2 uses
+  %3 = add i32 %i.afd, 1                          ; 2 uses
+  %smax = call i32 @llvm.smax.i32(i32 %2, i32 %3)
+  %4 = icmp slt i32 %2, %3                        ; 2 uses
+  %umin.neg = sext i1 %4 to i32
+  %5 = select i1 %4, i32 2, i32 1
+  %6 = add i32 %smax, %umin.neg
+  %7 = add i32 %.073.lcssa.i, %1
+  %8 = sub i32 %6, %7
+  %umax = call i32 @llvm.umax.i32(i32 %.fr, i32 1)
+  %9 = udiv i32 %8, %umax
+  %10 = add i32 %5, %9
+  %11 = mul i32 %.fr, %10
+  %12 = add i32 %.073.lcssa.i, %11
+  br label %.loopexit86.i
 
 .preheader84.us.preheader.i:                      ; preds = %.preheader84.lr.ph.i
-  %i.afz = zext nneg i32 %i.afg to i64            ; 6 uses
+  %i.afz = zext nneg i32 %.fr to i64              ; 6 uses
   %i.aga = zext nneg i32 %i.afw to i64            ; 2 uses
   %i.agb = sext i32 %i.afd to i64
   %i.agc = add nsw i64 %i.aga, -1
@@ -288,18 +307,22 @@ middle.block764:                                  ; preds = %vector.body760
 
 .preheader84.us.i:                                ; preds = %.loopexit.us.i, %.preheader84.us.preheader.i
   %indvar.a = phi i64 [ %indvar.next.a, %.loopexit.us.i ], [ 0, %.preheader84.us.preheader.i ] ; 2 uses
+  %indvar = phi i32 [ %indvar.next, %.loopexit.us.i ], [ 0, %.preheader84.us.preheader.i ] ; 2 uses
   %indvars.iv139.i = phi i64 [ %indvars.iv.next140.i, %.loopexit.us.i ], [ %i.aga, %.preheader84.us.preheader.i ] ; 5 uses
   %.174103.us.i = phi i32 [ %i.aji, %.loopexit.us.i ], [ %.073.lcssa.i, %.preheader84.us.preheader.i ] ; 2 uses
-  %i.agd = sext i32 %.174103.us.i to i64          ; 5 uses
+  %13 = mul i32 %.fr, %indvar
+  %14 = add i32 %.073.lcssa.i, %13
+  %15 = sext i32 %14 to i64                       ; 2 uses
+  %16 = mul i64 %indvar.a, %i.afz
+  %17 = add i64 %i.agc, %16
+  %18 = sub i64 %17, %15
+  %i.agd = sext i32 %.174103.us.i to i64          ; 3 uses
   %i.age = icmp sgt i64 %indvars.iv139.i, %i.agd
   br i1 %i.age, label %.lr.ph91.us.i.preheader, label %.preheader.us.i
 
 .lr.ph91.us.i.preheader:                          ; preds = %.preheader84.us.i
-  %1 = mul i64 %indvar.a, %i.afz
-  %2 = add i64 %i.agc, %1
-  %3 = sub i64 %indvars.iv139.i, %i.agd
-  %i.agf = sub i64 %2, %i.agd
-  %xtraiter785 = and i64 %3, 3                    ; 2 uses
+  %i.agf = sub i64 %indvars.iv139.i, %15
+  %xtraiter785 = and i64 %i.agf, 3                ; 2 uses
   %lcmp.mod786.not = icmp eq i64 %xtraiter785, 0
   br i1 %lcmp.mod786.not, label %.lr.ph91.us.i.prol.loopexit, label %.lr.ph91.us.i.prol
 
@@ -320,7 +343,7 @@ middle.block764:                                  ; preds = %vector.body760
   %.lcssa773.unr = phi float [ poison, %.lr.ph91.us.i.preheader ], [ %i.agj, %.lr.ph91.us.i.prol ]
   %indvars.iv126.i.unr = phi i64 [ %i.agd, %.lr.ph91.us.i.preheader ], [ %indvars.iv.next127.i.prol, %.lr.ph91.us.i.prol ]
   %.090.us.i.unr = phi float [ 0.000000e+00, %.lr.ph91.us.i.preheader ], [ %i.agj, %.lr.ph91.us.i.prol ]
-  %i.agk = icmp ult i64 %i.agf, 3
+  %i.agk = icmp ult i64 %18, 3
   br i1 %i.agk, label %.preheader.us.i, label %.lr.ph91.us.i
 
 .lr.ph91.us.i:                                    ; preds = %.lr.ph91.us.i.prol.loopexit, %.lr.ph91.us.i
@@ -468,6 +491,7 @@ bb.bh:                                            ; preds = %bb.bg, %bb.be
   %indvars.iv.next140.i = add nuw nsw i64 %indvars.iv139.i, %i.afz ; 2 uses
   %.not83.us.i = icmp sgt i64 %indvars.iv.next140.i, %i.agb
   %i.aji = trunc nuw nsw i64 %indvars.iv139.i to i32 ; 2 uses
+  %indvar.next = add i32 %indvar, 1
   %indvar.next.a = add i64 %indvar.a, 1
   br i1 %.not83.us.i, label %.loopexit86.i, label %.preheader84.us.i, !llvm.loop !34
 
@@ -505,14 +529,8 @@ bb.bh:                                            ; preds = %bb.bg, %bb.be
   %exitcond.not.i445.3 = icmp eq i64 %indvars.iv.next.i444.3, %wide.trip.count.i441
   br i1 %exitcond.not.i445.3, label %.preheader85.i, label %.lr.ph.i442, !llvm.loop !4345
 
-.preheader84.i:                                   ; preds = %.preheader84.lr.ph.i, %.preheader84.i
-  %4 = phi i32 [ %5, %.preheader84.i ], [ %i.afw, %.preheader84.lr.ph.i ] ; 2 uses
-  %5 = add nsw i32 %4, %i.afg                     ; 2 uses
-  %.not83.i = icmp sgt i32 %5, %i.afd
-  br i1 %.not83.i, label %.loopexit86.i, label %.preheader84.i, !llvm.loop !34
-
-.loopexit86.i:                                    ; preds = %.preheader84.i, %.loopexit.us.i, %.preheader85.i, %_vp_remove_floor.exit
-  %.275.i = phi i32 [ 0, %_vp_remove_floor.exit ], [ %.073.lcssa.i, %.preheader85.i ], [ %i.aji, %.loopexit.us.i ], [ %4, %.preheader84.i ] ; 2 uses
+.loopexit86.i:                                    ; preds = %.loopexit.us.i, %.preheader84.i.preheader, %.preheader85.i, %_vp_remove_floor.exit
+  %.275.i = phi i32 [ 0, %_vp_remove_floor.exit ], [ %.073.lcssa.i, %.preheader85.i ], [ %12, %.preheader84.i.preheader ], [ %i.aji, %.loopexit.us.i ] ; 2 uses
   %i.aka = icmp slt i32 %.275.i, %i.afd
   br i1 %i.aka, label %.lr.ph120.preheader.i, label %_vp_noise_normalize.exit
 

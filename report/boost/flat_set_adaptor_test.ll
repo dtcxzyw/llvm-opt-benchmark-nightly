@@ -205,9 +205,9 @@ _ZN5boost7movelib13op_merge_leftIPiNS_9container3dtl23flat_tree_value_compareISt
 define linkonce_odr hidden void @_ZN5boost7movelib15detail_adaptive24op_merge_right_step_onceIPiNS_9container3dtl23flat_tree_value_compareISt4lessIiEiNS_11move_detail8identityIiEEEENS0_7move_opEEEvT_NS0_9iter_sizeISE_E4typeESH_T0_T1_(ptr noundef %0, i64 noundef %1, i64 noundef %2) local_unnamed_addr #1 comdat {
 bb.a:
   %i.a = ptrtoaddr ptr %0 to i64                  ; 7 uses
-  %i.b = shl i64 %2, 1                            ; 8 uses
+  %i.b = shl i64 %2, 1                            ; 10 uses
   %i.c = urem i64 %1, %i.b                        ; 3 uses
-  %i.d = udiv i64 %1, %i.b                        ; 2 uses
+  %i.d = udiv i64 %1, %i.b
   %i.e = sub nuw i64 %1, %i.c                     ; 4 uses
   %.not = icmp ugt i64 %i.c, %2
   %i.f = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %i.e ; 4 uses
@@ -518,7 +518,7 @@ _ZN5boost7movelib14op_merge_rightIPiNS_9container3dtl23flat_tree_value_compareIS
 
 .lr.ph.i.i.i63.preheader:                         ; preds = %.lr.ph.i45
   %.02541.i48196.le = ptrtoaddr ptr %.02541.i48 to i64 ; 2 uses
-  %i.cz = udiv i64 %1, %i.b                       ; 2 uses
+  %i.cz = udiv i64 %1, %i.b
   %i.da = shl nuw i64 %i.cz, 1
   %i.db = add i64 %i.da, 4611686018427387902
   %i.dc = mul i64 %2, %i.db
@@ -530,11 +530,12 @@ _ZN5boost7movelib14op_merge_rightIPiNS_9container3dtl23flat_tree_value_compareIS
   %i.dh = add i64 %i.dg, %.02541.i48196.le        ; 2 uses
   %i.di = lshr i64 %i.dh, 2
   %i.dj = add nuw nsw i64 %i.di, 1                ; 2 uses
-  %min.iters.check202 = icmp ult i64 %i.dh, 348
+  %min.iters.check202 = icmp ult i64 %i.dh, 364
   br i1 %min.iters.check202, label %.lr.ph.i.i.i63.preheader269, label %vector.memcheck203
 
 vector.memcheck203:                               ; preds = %.lr.ph.i.i.i63.preheader
-  %i.dk = shl i64 %i.cz, 3
+  %3 = udiv i64 %1, %i.b
+  %i.dk = shl i64 %3, 3
   %.neg264.a = sub nuw nsw i64 -4, %i.dk
   %.neg265 = mul i64 %.neg264.a, %2
   %i.dl = sub i64 %.neg265, %i.a
@@ -613,7 +614,8 @@ bb.e:                                             ; preds = %.lr.ph.i45
   br i1 %or.cond.i58, label %_ZN5boost7movelib14op_merge_rightIPiNS_9container3dtl23flat_tree_value_compareISt4lessIiEiNS_11move_detail8identityIiEEEENS0_7move_opEEEvT_SD_SD_SD_T0_T1_.exit67, label %.lr.ph.i.i30.i59.preheader
 
 .lr.ph.i.i30.i59.preheader:                       ; preds = %._crit_edge.i53.loopexit
-  %i.ek = shl i64 %i.d, 3
+  %4 = udiv i64 %1, %i.b
+  %i.ek = shl i64 %4, 3
   %i.el = add i64 %i.ek, -4
   %i.em = mul i64 %2, %i.el
   %i.en = add i64 %i.em, %i.a
@@ -623,7 +625,7 @@ bb.e:                                             ; preds = %.lr.ph.i45
   %i.eq = add i64 %i.ep, %.024..i51221.le         ; 2 uses
   %i.er = lshr i64 %i.eq, 2
   %i.es = add nuw nsw i64 %i.er, 1                ; 2 uses
-  %min.iters.check223 = icmp ult i64 %i.eq, 348
+  %min.iters.check223 = icmp ult i64 %i.eq, 364
   br i1 %min.iters.check223, label %.lr.ph.i.i30.i59.preheader270, label %vector.memcheck224
 
 vector.memcheck224:                               ; preds = %.lr.ph.i.i30.i59.preheader
@@ -696,9 +698,9 @@ _ZN5boost7movelib14op_merge_rightIPiNS_9container3dtl23flat_tree_value_compareIS
 define linkonce_odr hidden void @_ZN5boost7movelib15detail_adaptive24op_merge_right_step_onceIPiNS_9container3dtl23flat_tree_value_compareISt4lessIiEiNS_11move_detail8identityIiEEEENS0_7swap_opEEEvT_NS0_9iter_sizeISE_E4typeESH_T0_T1_(ptr noundef %0, i64 noundef %1, i64 noundef %2) local_unnamed_addr #1 comdat {
 bb.a:
   %i.a = ptrtoaddr ptr %0 to i64                  ; 8 uses
-  %i.b = shl i64 %2, 1                            ; 9 uses
+  %i.b = shl i64 %2, 1                            ; 11 uses
   %i.c = urem i64 %1, %i.b                        ; 3 uses
-  %i.d = udiv i64 %1, %i.b                        ; 2 uses
+  %i.d = udiv i64 %1, %i.b
   %i.e = sub nuw i64 %1, %i.c                     ; 4 uses
   %.not = icmp ugt i64 %i.c, %2
   %i.f = getelementptr [4 x i8], ptr %0, i64 %i.e ; 5 uses
@@ -719,7 +721,7 @@ bb.b:                                             ; preds = %bb.a
   %i.n = sub i64 %i.m, %i.l                       ; 2 uses
   %i.o = lshr exact i64 %i.n, 2
   %i.p = add nuw nsw i64 %i.o, 1                  ; 2 uses
-  %min.iters.check = icmp ult i64 %i.n, 380
+  %min.iters.check = icmp ult i64 %i.n, 396
   br i1 %min.iters.check, label %.lr.ph.i.i.preheader339, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph.i.i.preheader
@@ -1024,11 +1026,11 @@ _ZN5boost7movelib7swap_opclIPiS3_EET0_NS0_10backward_tET_S6_S4_.exit: ; preds = 
   %i.dl = shl nuw nsw i64 %i.dk, 3                ; 2 uses
   %i.dm = add nsw i64 %i.dl, -8
   %i.dn = mul i64 %2, %i.dm
-  %3 = getelementptr i8, ptr %0, i64 %i.dn
-  %4 = add nsw i64 %i.dl, -4
-  %5 = mul i64 %2, %4
-  %i.do = getelementptr i8, ptr %0, i64 %5
-  %bound0298 = icmp ult ptr %3, %i.di
+  %3 = add nsw i64 %i.dl, -4
+  %4 = mul i64 %2, %3
+  %5 = getelementptr i8, ptr %0, i64 %i.dn
+  %i.do = getelementptr i8, ptr %0, i64 %4
+  %bound0298 = icmp ult ptr %5, %i.di
   %bound1299 = icmp ult ptr %i.do, %i.dj
   %found.conflict300 = and i1 %bound0298, %bound1299
   br i1 %found.conflict300, label %.lr.ph.i.i30.i58.us, label %vector.body303
@@ -1108,7 +1110,7 @@ _ZN5boost7movelib14op_merge_rightIPiNS_9container3dtl23flat_tree_value_compareIS
 
 .lr.ph.i.i.i62.preheader:                         ; preds = %.lr.ph.i45
   %.02541.i48225.le = ptrtoaddr ptr %.02541.i48 to i64 ; 2 uses
-  %i.er = udiv i64 %1, %i.b                       ; 3 uses
+  %i.er = udiv i64 %1, %i.b
   %i.es = shl nuw i64 %i.er, 1
   %i.et = add i64 %i.es, 4611686018427387902
   %i.eu = mul i64 %2, %i.et
@@ -1120,33 +1122,34 @@ _ZN5boost7movelib14op_merge_rightIPiNS_9container3dtl23flat_tree_value_compareIS
   %i.ez = add i64 %i.ey, %.02541.i48225.le        ; 2 uses
   %i.fa = lshr i64 %i.ez, 2
   %i.fb = add nuw nsw i64 %i.fa, 1                ; 2 uses
-  %min.iters.check231 = icmp ult i64 %i.ez, 252
+  %min.iters.check231 = icmp ult i64 %i.ez, 268
   br i1 %min.iters.check231, label %.lr.ph.i.i.i62.preheader324, label %vector.memcheck232
 
 vector.memcheck232:                               ; preds = %.lr.ph.i.i.i62.preheader
-  %i.fc = shl nuw i64 %i.er, 1
+  %6 = udiv i64 %1, %i.b                          ; 2 uses
+  %i.fc = shl nuw i64 %6, 1
   %i.fd = add i64 %i.fc, 4611686018427387902
   %i.fe = mul i64 %2, %i.fd
   %i.ff = shl i64 %i.fe, 2
   %i.fg = add i64 %i.ff, %i.a
-  %6 = mul i64 %indvar226, %i.dd
-  %reass.sub321 = sub i64 %6, %i.fg
-  %7 = add i64 %reass.sub321, -4
-  %i.fh = add i64 %7, %.02541.i48225.le
-  %8 = and i64 %i.fh, -4                          ; 2 uses
-  %i.fi = sub nuw nsw i64 -4, %8
-  %9 = getelementptr i8, ptr %.02541.i48, i64 %i.fi
-  %10 = shl i64 %i.er, 3
-  %11 = or disjoint i64 %10, 4
-  %12 = mul i64 %2, %11
-  %13 = add i64 %12, -4
+  %7 = shl i64 %6, 3
+  %8 = or disjoint i64 %7, 4
+  %9 = mul i64 %2, %8
+  %i.fh = add i64 %9, -4
+  %10 = mul i64 %indvar226, %i.dd
+  %i.fi = sub i64 %10, %i.fg
+  %11 = add i64 %i.fi, -4
+  %12 = add i64 %11, %.02541.i48225.le
+  %13 = and i64 %12, -4                           ; 2 uses
+  %14 = sub nuw nsw i64 -4, %13
+  %15 = getelementptr i8, ptr %.02541.i48, i64 %14
   %i.fj = mul i64 %indvar226, %i.dc
-  %i.fk = add i64 %13, %i.fj
+  %i.fk = add i64 %i.fh, %i.fj
   %i.fl = shl i64 %indvar228, 2
-  %i.fm = add i64 %i.fl, %8
+  %i.fm = add i64 %i.fl, %13
   %i.fn = sub i64 %i.fk, %i.fm
   %i.fo = getelementptr i8, ptr %0, i64 %i.fn
-  %bound0233 = icmp ult ptr %9, %.043.i46
+  %bound0233 = icmp ult ptr %15, %.043.i46
   %bound1234 = icmp ult ptr %i.fo, %.02541.i48
   %found.conflict235 = and i1 %bound0233, %bound1234
   br i1 %found.conflict235, label %.lr.ph.i.i.i62.preheader324, label %vector.ph236
@@ -1235,7 +1238,8 @@ bb.k:                                             ; preds = %bb.j, %bb.i
   br i1 %or.cond.i57, label %_ZN5boost7movelib14op_merge_rightIPiNS_9container3dtl23flat_tree_value_compareISt4lessIiEiNS_11move_detail8identityIiEEEENS0_7swap_opEEEvT_SD_SD_SD_T0_T1_.exit66, label %.lr.ph.i.i30.i58.preheader
 
 .lr.ph.i.i30.i58.preheader:                       ; preds = %._crit_edge.i52.loopexit
-  %i.gj = shl i64 %i.d, 3
+  %16 = udiv i64 %1, %i.b
+  %i.gj = shl i64 %16, 3
   %i.gk = add i64 %i.gj, -4
   %i.gl = mul i64 %2, %i.gk
   %i.gm = add i64 %i.gl, %i.a
@@ -1250,21 +1254,21 @@ bb.k:                                             ; preds = %bb.j, %bb.i
 
 vector.memcheck262:                               ; preds = %.lr.ph.i.i30.i58.preheader
   %i.gs = shl i64 %i.d, 3                         ; 2 uses
-  %i.gt = add i64 %i.gs, -4
-  %i.gu = mul i64 %2, %i.gt
-  %i.gv = add i64 %i.gu, %i.a
+  %17 = add i64 %i.gs, -4
+  %18 = mul i64 %2, %17
+  %i.gt = add i64 %18, %i.a
+  %19 = or disjoint i64 %i.gs, 4
+  %i.gu = mul i64 %2, %19
+  %i.gv = add i64 %i.gu, -8
   %i.gw = mul i64 %indvar226, %i.dd
-  %reass.sub319 = sub i64 %i.gw, %i.gv
+  %reass.sub319 = sub i64 %i.gw, %i.gt
   %i.gx = add i64 %reass.sub319, -4
   %i.gy = add i64 %i.gx, %.1.i50259.le
   %i.gz = and i64 %i.gy, -4                       ; 2 uses
   %i.ha = sub nuw nsw i64 -4, %i.gz
   %i.hb = getelementptr i8, ptr %.1.i50, i64 %i.ha
-  %14 = or disjoint i64 %i.gs, 4
-  %15 = mul i64 %2, %14
-  %16 = add i64 %15, -8
   %i.hc = mul i64 %indvar226, %i.dc
-  %i.hd = add i64 %16, %i.hc
+  %i.hd = add i64 %i.gv, %i.hc
   %i.he = shl i64 %indvar228, 2
   %i.hf = add i64 %i.he, %i.gz
   %i.hg = sub i64 %i.hd, %i.hf

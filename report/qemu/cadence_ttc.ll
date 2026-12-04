@@ -48,7 +48,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind sspstrong uwtable
 define internal void @do_qemu_init_cadence_ttc_register_types() #0 {
 bb.a:
-  tail call void @register_module_init(ptr noundef nonnull @cadence_ttc_register_types, i32 noundef 4) #6
+  tail call void @register_module_init(ptr noundef nonnull @cadence_ttc_register_types, i32 noundef 4) #7
   ret void
 }
 
@@ -57,7 +57,7 @@ declare void @register_module_init(ptr noundef, i32 noundef) local_unnamed_addr 
 ; Function Attrs: nounwind sspstrong uwtable
 define internal void @cadence_ttc_register_types() #0 {
 bb.a:
-  %i.a = tail call ptr @type_register_static(ptr noundef nonnull @cadence_ttc_info) #6 ; 0 uses
+  %i.a = tail call ptr @type_register_static(ptr noundef nonnull @cadence_ttc_info) #7 ; 0 uses
   ret void
 }
 
@@ -66,18 +66,18 @@ declare ptr @type_register_static(ptr noundef) local_unnamed_addr #1
 ; Function Attrs: nounwind sspstrong uwtable
 define internal void @cadence_ttc_init(ptr noundef %0) #0 {
 bb.a:
-  %i.a = tail call ptr @object_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str, ptr noundef nonnull @.str.4, i32 noundef 45, ptr noundef nonnull @__func__.CADENCE_TTC) #6 ; 2 uses
+  %i.a = tail call ptr @object_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str, ptr noundef nonnull @.str.4, i32 noundef 45, ptr noundef nonnull @__func__.CADENCE_TTC) #7 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 816 ; 2 uses
-  tail call void @memory_region_init_io(ptr noundef nonnull %i.b, ptr noundef %0, ptr noundef nonnull @cadence_ttc_ops, ptr noundef %i.a, ptr noundef nonnull @.str.3, i64 noundef 4096) #6
-  %i.c = tail call ptr @object_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.9, i32 noundef 20, ptr noundef nonnull @__func__.SYS_BUS_DEVICE) #6
-  tail call void @sysbus_init_mmio(ptr noundef %i.c, ptr noundef nonnull %i.b) #6
+  tail call void @memory_region_init_io(ptr noundef nonnull %i.b, ptr noundef %0, ptr noundef nonnull @cadence_ttc_ops, ptr noundef %i.a, ptr noundef nonnull @.str.3, i64 noundef 4096) #7
+  %i.c = tail call ptr @object_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.9, i32 noundef 20, ptr noundef nonnull @__func__.SYS_BUS_DEVICE) #7
+  tail call void @sysbus_init_mmio(ptr noundef %i.c, ptr noundef nonnull %i.b) #7
   ret void
 }
 
 ; Function Attrs: nounwind sspstrong uwtable
 define internal void @cadence_ttc_class_init(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 {
 bb.a:
-  %i.a = tail call ptr @object_class_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str.10, ptr noundef nonnull @.str.11, i32 noundef 78, ptr noundef nonnull @__func__.DEVICE_CLASS) #6 ; 2 uses
+  %i.a = tail call ptr @object_class_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str.10, ptr noundef nonnull @.str.11, i32 noundef 78, ptr noundef nonnull @__func__.DEVICE_CLASS) #7 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 168
   store ptr @vmstate_cadence_ttc, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 144
@@ -182,7 +182,7 @@ bb.i:                                             ; preds = %bb.a, %bb.a, %bb.a
   store i32 0, ptr %i.x, align 8
   %i.z = getelementptr inbounds nuw i8, ptr %i.d, i64 64
   %i.aa = load ptr, ptr %i.z, align 8
-  tail call void @qemu_set_irq(ptr noundef %i.aa, i32 noundef 0) #6
+  tail call void @qemu_set_irq(ptr noundef %i.aa, i32 noundef 0) #7
   br label %cadence_ttc_read_imp.exit
 
 bb.j:                                             ; preds = %bb.a, %bb.a, %bb.a
@@ -317,7 +317,7 @@ bb.l:                                             ; preds = %bb.a, %bb.a, %bb.a,
   %i.ag = and i32 %i.af, %i.ad
   %i.ah = icmp ne i32 %i.ag, 0
   %i.ai = zext i1 %i.ah to i32
-  tail call void @qemu_set_irq(ptr noundef %i.ab, i32 noundef %i.ai) #6
+  tail call void @qemu_set_irq(ptr noundef %i.ab, i32 noundef %i.ai) #7
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.a, %bb.l
@@ -336,16 +336,17 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.e = load i16, ptr %i.d, align 8
-  %i.f = zext i16 %i.e to i64
+  %.fr107 = freeze i16 %i.e
+  %i.f = zext i16 %.fr107 to i64
   %i.g = shl nuw nsw i64 %i.f, 16
   %i.h = add nuw nsw i64 %i.g, 65536
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %i.i = phi i64 [ %i.h, %bb.b ], [ 4294967296, %bb.a ] ; 20 uses
+  %i.i = phi i64 [ %i.h, %bb.b ], [ 4294967296, %bb.a ] ; 21 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
   %i.k = load i64, ptr %i.j, align 8              ; 2 uses
-  %i.l = tail call i64 @qemu_clock_get_ns(i32 noundef 1) #6 ; 3 uses
+  %i.l = tail call i64 @qemu_clock_get_ns(i32 noundef 1) #7 ; 3 uses
   store i64 %i.l, ptr %i.j, align 8
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
   %i.n = load i32, ptr %i.m, align 8
@@ -416,16 +417,16 @@ cadence_timer_get_steps.exit:                     ; preds = %.lr.ph25.i, %._crit
   %i.aq = udiv i64 %.2.i, %.118.lcssa.i           ; 2 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 2 uses
   %i.as = load i32, ptr %i.ar, align 4
-  %i.at = zext i32 %i.as to i64                   ; 20 uses
+  %i.at = zext i32 %i.as to i64                   ; 21 uses
   %i.au = load i32, ptr %i.a, align 8             ; 2 uses
   %i.av = and i32 %i.au, 4
   %.not52 = icmp eq i32 %i.av, 0
   %i.aw = sub i64 0, %i.aq
-  %i.ax = select i1 %.not52, i64 %i.aq, i64 %i.aw
-  %i.ay = add i64 %i.ax, %i.at                    ; 22 uses
+  %i.ax = select i1 %.not52, i64 %i.aq, i64 %i.aw ; 2 uses
+  %i.ay = add i64 %i.ax, %i.at                    ; 23 uses
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 26
   %i.ba = icmp sgt i64 %i.ay, %i.at
-  %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 13 uses
+  %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 12 uses
   %.fr = freeze i1 %i.ba
   %i.bc = load i16, ptr %i.az, align 2
   %i.bd = zext i16 %i.bc to i64
@@ -625,39 +626,39 @@ is_between.exit64.2:                              ; preds = %is_between.exit61.t
   %i.em = icmp sgt i64 %i.ay, -1
   %.not53 = icmp slt i64 %i.ay, %i.i
   %or.cond58 = select i1 %i.em, i1 %.not53, i1 false
-  br i1 %or.cond58, label %.preheader, label %bb.j
+  %.pre = load i32, ptr %i.bb, align 8            ; 2 uses
+  br i1 %or.cond58, label %bb.k, label %bb.j
 
 bb.j:                                             ; preds = %.split.us
   %i.en = and i32 %i.au, 2
   %.not54 = icmp eq i32 %i.en, 0
   %i.eo = select i1 %.not54, i32 16, i32 1
-  %1 = load i32, ptr %i.bb, align 8
-  %i.ep = or i32 %1, %i.eo
+  %i.ep = or i32 %.pre, %i.eo                     ; 2 uses
   store i32 %i.ep, ptr %i.bb, align 8
-  br label %.preheader
+  br label %bb.k
 
-.preheader:                                       ; preds = %.split.us, %bb.j
-  br label %2
-
-2:                                                ; preds = %.preheader, %2
-  %.0 = phi i64 [ %4, %2 ], [ %i.ay, %.preheader ] ; 3 uses
-  %3 = icmp slt i64 %.0, 0
-  %4 = add nsw i64 %.0, %i.i
-  br i1 %3, label %2, label %bb.k, !llvm.loop !8
-
-bb.k:                                             ; preds = %2
-  %i.eq = urem i64 %.0, %i.i
+bb.k:                                             ; preds = %.split.us, %bb.j
+  %1 = phi i32 [ %.pre, %.split.us ], [ %i.ep, %bb.j ]
+  %smax = tail call i64 @llvm.smax.i64(i64 %i.ay, i64 0)
+  %2 = add nuw i64 %i.i, %smax
+  %3 = xor i64 %i.ay, -1
+  %4 = add i64 %2, %3
+  %.fr108 = freeze i64 %4                         ; 2 uses
+  %5 = urem i64 %.fr108, %i.i
+  %6 = sub nuw i64 %.fr108, %5
+  %7 = add i64 %i.ax, %6
+  %8 = add i64 %7, %i.at
+  %i.eq = urem i64 %8, %i.i
   %i.er = trunc nuw i64 %i.eq to i32
   store i32 %i.er, ptr %i.ar, align 4
   %i.es = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.et = load ptr, ptr %i.es, align 8
-  %5 = load i32, ptr %i.bb, align 8
   %i.eu = getelementptr inbounds nuw i8, ptr %0, i64 36
   %i.ev = load i32, ptr %i.eu, align 4
-  %i.ew = and i32 %i.ev, %5
+  %i.ew = and i32 %i.ev, %1
   %i.ex = icmp ne i32 %i.ew, 0
   %i.ey = zext i1 %i.ex to i32
-  tail call void @qemu_set_irq(ptr noundef %i.et, i32 noundef %i.ey) #6
+  tail call void @qemu_set_irq(ptr noundef %i.et, i32 noundef %i.ey) #7
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %bb.d
@@ -673,7 +674,7 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @__assert_fail(ptr noundef nonnull @.str.6, ptr noundef nonnull @.str.7, i32 noundef 127, ptr noundef nonnull @__PRETTY_FUNCTION__.cadence_timer_run) #7
+  tail call void @__assert_fail(ptr noundef nonnull @.str.6, ptr noundef nonnull @.str.7, i32 noundef 127, ptr noundef nonnull @__PRETTY_FUNCTION__.cadence_timer_run) #8
   unreachable
 
 bb.c:                                             ; preds = %bb.a
@@ -795,7 +796,7 @@ cadence_timer_get_ns.exit:                        ; preds = %bb.l, %bb.m
   %i.bm = sext i32 %i.bl to i64
   %i.bn = udiv i64 %.0.i28, %i.bm
   %i.bo = add i64 %i.bn, %i.bb
-  tail call void @timer_mod(ptr noundef %i.bc, i64 noundef %i.bo) #6
+  tail call void @timer_mod(ptr noundef %i.bc, i64 noundef %i.bo) #7
   br label %bb.n
 
 bb.n:                                             ; preds = %cadence_timer_get_ns.exit, %bb.d
@@ -814,43 +815,43 @@ declare void @qemu_set_irq(ptr noundef, i32 noundef) local_unnamed_addr #1
 ; Function Attrs: nounwind sspstrong uwtable
 define internal void @cadence_ttc_realize(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 {
 bb.a:
-  %i.a = tail call ptr @object_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str, ptr noundef nonnull @.str.4, i32 noundef 45, ptr noundef nonnull @__func__.CADENCE_TTC) #6 ; 12 uses
+  %i.a = tail call ptr @object_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str, ptr noundef nonnull @.str.4, i32 noundef 45, ptr noundef nonnull @__func__.CADENCE_TTC) #7 ; 12 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 1088 ; 3 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(72) %i.b, i8 noundef 0, i64 noundef 72, i1 noundef false) #6
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(72) %i.b, i8 noundef 0, i64 noundef 72, i1 noundef false) #7
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 1096
   store i32 133000000, ptr %i.c, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 1104
   store i32 33, ptr %i.d, align 8
-  %i.e = tail call noalias dereferenceable_or_null(48) ptr @g_malloc0(i64 noundef 48) #8 ; 2 uses
-  tail call void @timer_init_full(ptr noundef %i.e, ptr noundef null, i32 noundef 1, i32 noundef 1, i32 noundef 0, ptr noundef nonnull @cadence_timer_tick, ptr noundef nonnull %i.b) #6
+  %i.e = tail call noalias dereferenceable_or_null(48) ptr @g_malloc0(i64 noundef 48) #9 ; 2 uses
+  tail call void @timer_init_full(ptr noundef %i.e, ptr noundef null, i32 noundef 1, i32 noundef 1, i32 noundef 0, ptr noundef nonnull @cadence_timer_tick, ptr noundef nonnull %i.b) #7
   store ptr %i.e, ptr %i.b, align 8
-  %i.f = tail call ptr @object_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.9, i32 noundef 20, ptr noundef nonnull @__func__.SYS_BUS_DEVICE) #6
+  %i.f = tail call ptr @object_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.9, i32 noundef 20, ptr noundef nonnull @__func__.SYS_BUS_DEVICE) #7
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 1152
-  tail call void @sysbus_init_irq(ptr noundef %i.f, ptr noundef nonnull %i.g) #6
+  tail call void @sysbus_init_irq(ptr noundef %i.f, ptr noundef nonnull %i.g) #7
   %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 1160 ; 3 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.h, i8 noundef 0, i64 noundef 72, i1 noundef false) #6
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.h, i8 noundef 0, i64 noundef 72, i1 noundef false) #7
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 1168
   store i32 133000000, ptr %i.i, align 8
   %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 1176
   store i32 33, ptr %i.j, align 8
-  %i.k = tail call noalias dereferenceable_or_null(48) ptr @g_malloc0(i64 noundef 48) #8 ; 2 uses
-  tail call void @timer_init_full(ptr noundef %i.k, ptr noundef null, i32 noundef 1, i32 noundef 1, i32 noundef 0, ptr noundef nonnull @cadence_timer_tick, ptr noundef nonnull %i.h) #6
+  %i.k = tail call noalias dereferenceable_or_null(48) ptr @g_malloc0(i64 noundef 48) #9 ; 2 uses
+  tail call void @timer_init_full(ptr noundef %i.k, ptr noundef null, i32 noundef 1, i32 noundef 1, i32 noundef 0, ptr noundef nonnull @cadence_timer_tick, ptr noundef nonnull %i.h) #7
   store ptr %i.k, ptr %i.h, align 8
-  %i.l = tail call ptr @object_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.9, i32 noundef 20, ptr noundef nonnull @__func__.SYS_BUS_DEVICE) #6
+  %i.l = tail call ptr @object_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.9, i32 noundef 20, ptr noundef nonnull @__func__.SYS_BUS_DEVICE) #7
   %i.m = getelementptr inbounds nuw i8, ptr %i.a, i64 1224
-  tail call void @sysbus_init_irq(ptr noundef %i.l, ptr noundef nonnull %i.m) #6
+  tail call void @sysbus_init_irq(ptr noundef %i.l, ptr noundef nonnull %i.m) #7
   %i.n = getelementptr inbounds nuw i8, ptr %i.a, i64 1232 ; 3 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.n, i8 noundef 0, i64 noundef 72, i1 noundef false) #6
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.n, i8 noundef 0, i64 noundef 72, i1 noundef false) #7
   %i.o = getelementptr inbounds nuw i8, ptr %i.a, i64 1240
   store i32 133000000, ptr %i.o, align 8
   %i.p = getelementptr inbounds nuw i8, ptr %i.a, i64 1248
   store i32 33, ptr %i.p, align 8
-  %i.q = tail call noalias dereferenceable_or_null(48) ptr @g_malloc0(i64 noundef 48) #8 ; 2 uses
-  tail call void @timer_init_full(ptr noundef %i.q, ptr noundef null, i32 noundef 1, i32 noundef 1, i32 noundef 0, ptr noundef nonnull @cadence_timer_tick, ptr noundef nonnull %i.n) #6
+  %i.q = tail call noalias dereferenceable_or_null(48) ptr @g_malloc0(i64 noundef 48) #9 ; 2 uses
+  tail call void @timer_init_full(ptr noundef %i.q, ptr noundef null, i32 noundef 1, i32 noundef 1, i32 noundef 0, ptr noundef nonnull @cadence_timer_tick, ptr noundef nonnull %i.n) #7
   store ptr %i.q, ptr %i.n, align 8
-  %i.r = tail call ptr @object_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.9, i32 noundef 20, ptr noundef nonnull @__func__.SYS_BUS_DEVICE) #6
+  %i.r = tail call ptr @object_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.9, i32 noundef 20, ptr noundef nonnull @__func__.SYS_BUS_DEVICE) #7
   %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 1296
-  tail call void @sysbus_init_irq(ptr noundef %i.r, ptr noundef nonnull %i.s) #6
+  tail call void @sysbus_init_irq(ptr noundef %i.r, ptr noundef nonnull %i.s) #7
   ret void
 }
 
@@ -872,7 +873,7 @@ bb.a:
   %i.h = and i32 %i.g, %i.e
   %i.i = icmp ne i32 %i.h, 0
   %i.j = zext i1 %i.i to i32
-  tail call void @qemu_set_irq(ptr noundef %i.c, i32 noundef %i.j) #6
+  tail call void @qemu_set_irq(ptr noundef %i.c, i32 noundef %i.j) #7
   ret i32 0
 }
 
@@ -901,18 +902,22 @@ declare void @timer_init_full(ptr noundef, ptr noundef, i32 noundef, i32 noundef
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.abs.i64(i64, i1 immarg) #4
 
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.smax.i64(i64, i64) #5
+
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #5
+declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #6
 
 attributes #0 = { nounwind sspstrong uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
 attributes #1 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
 attributes #2 = { noreturn nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
 attributes #3 = { allocsize(0) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
 attributes #4 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #5 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #6 = { nounwind }
-attributes #7 = { noreturn nounwind }
-attributes #8 = { nounwind allocsize(0) }
+attributes #5 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #6 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
+attributes #7 = { nounwind }
+attributes #8 = { noreturn nounwind }
+attributes #9 = { nounwind allocsize(0) }
 
 !llvm.module.flags = !{!0, !1, !2, !3, !4, !5}
 !llvm.ident = !{!6}
@@ -924,7 +929,6 @@ attributes #8 = { nounwind allocsize(0) }
 !4 = !{i32 7, !"uwtable", i32 2}
 !5 = !{i32 7, !"debug-info-assignment-tracking", i1 true}
 !6 = !{!"Ubuntu clang version 24.0.0 (++20260815081758+83e1178daa12-1~exp1~20260815201912.1788)"}
-!7 = distinct !{!7, !9}
-!8 = distinct !{!8, !9}
-!9 = !{!"llvm.loop.mustprogress"}
+!7 = distinct !{!7, !8}
+!8 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

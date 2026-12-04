@@ -204,7 +204,7 @@ bb.a:
   %i.ab = udiv i64 %i.aa, %i.y
   %.sroa.speculated171 = tail call i64 @llvm.umin.i64(i64 %i.ab, i64 %i.t) ; 7 uses
   %i.ac = lshr i64 %i.p, %i.k                     ; 2 uses
-  %i.ad = mul i64 %i.ac, %i.c                     ; 11 uses
+  %i.ad = mul i64 %i.ac, %i.c                     ; 13 uses
   %i.ae = add i64 %i.c, 1                         ; 2 uses
   %i.af = mul i64 %i.ac, %i.ae
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 112
@@ -215,7 +215,7 @@ bb.a:
   %i.al = add nsw i64 %i.ak, -1                   ; 2 uses
   %i.am = add i64 %i.al, %i.ah
   %i.an = udiv i64 %i.am, %i.ak
-  %.sroa.speculated = tail call i64 @llvm.umin.i64(i64 %i.an, i64 %i.af) ; 7 uses
+  %.sroa.speculated = tail call i64 @llvm.umin.i64(i64 %i.an, i64 %i.af) ; 9 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 480
   %.sroa.0.0.copyload.i = load i64, ptr %i.ao, align 8, !tbaa !33
   %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 488
@@ -491,7 +491,7 @@ bb.j:                                             ; preds = %.critedge88
   %i.gu = load i64, ptr %i.gt, align 8, !tbaa !85 ; 4 uses
   %i.gv = getelementptr inbounds nuw i8, ptr %0, i64 536
   %i.gw = load i64, ptr %i.gv, align 8, !tbaa !86 ; 4 uses
-  %i.gx = sub i64 %.sroa.speculated, %i.ad        ; 5 uses
+  %i.gx = sub i64 %.sroa.speculated, %i.ad        ; 4 uses
   %i.gy = shl i64 %i.d, 1                         ; 2 uses
   %i.gz = add i64 %i.gy, -1
   %i.ha = mul i64 %i.ba, %i.gz                    ; 3 uses
@@ -537,8 +537,9 @@ bb.l:                                             ; preds = %bb.k
   %i.ia = getelementptr inbounds nuw i8, ptr %i.hd, i64 16
   %i.ib = load i64, ptr %i.ia, align 8, !tbaa !93, !alias.scope !213 ; 3 uses
   %i.ic = shl i64 %i.ba, 2                        ; 3 uses
+  %.neg = add i64 %i.ad, 1
   %xtraiter214 = and i64 %i.gx, 1
-  %4 = icmp ult i64 %i.gx, 2
+  %4 = icmp eq i64 %.sroa.speculated, %.neg
   br i1 %4, label %.epil.preheader213, label %.lr.ph.i106.new
 
 .lr.ph.i106.new:                                  ; preds = %.lr.ph.i106
@@ -616,7 +617,7 @@ bb.n:                                             ; preds = %.critedge90
   %i.jp = add i64 %i.jo, %i.jm                    ; 4 uses
   %i.jq = getelementptr inbounds nuw i8, ptr %0, i64 536
   %i.jr = load i64, ptr %i.jq, align 8, !tbaa !86 ; 4 uses
-  %i.js = sub i64 %.sroa.speculated, %i.ad        ; 5 uses
+  %i.js = sub i64 %.sroa.speculated, %i.ad        ; 4 uses
   %i.jt = shl i64 %i.d, 1
   %i.ju = mul i64 %i.ba, %i.jt                    ; 4 uses
   %i.jv = getelementptr inbounds nuw i8, ptr %0, i64 288
@@ -661,8 +662,9 @@ bb.p:                                             ; preds = %bb.o
   %i.ku = getelementptr inbounds nuw i8, ptr %i.jx, i64 16
   %i.kv = load i64, ptr %i.ku, align 8, !tbaa !93, !alias.scope !214 ; 3 uses
   %i.kw = shl i64 %i.ba, 2                        ; 3 uses
+  %.neg228 = add i64 %i.ad, 1
   %xtraiter221 = and i64 %i.js, 1
-  %5 = icmp ult i64 %i.js, 2
+  %5 = icmp eq i64 %.sroa.speculated, %.neg228
   br i1 %5, label %.epil.preheader219, label %.lr.ph.i114.new
 
 .lr.ph.i114.new:                                  ; preds = %.lr.ph.i114

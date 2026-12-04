@@ -206,7 +206,7 @@ bb.bm:                                            ; preds = %sqlite3_malloc64.ex
   %i.ne = shl i32 %i.mj, 5
   %i.nf = add i32 %i.ne, -384
   %i.ng = add nsw i32 %i.mj, -35
-  %i.nh = add nsw i32 %i.mj, -4                   ; 3 uses
+  %i.nh = add i32 %i.mj, -4                       ; 3 uses
   %i.ni = add i32 %i.mj, -5
   %i.nj = zext nneg i32 %spec.select.i to i64
   %invariant.gep.i = getelementptr inbounds nuw i8, ptr %i.ji, i64 %i.nj
@@ -355,7 +355,7 @@ bb.cc:                                            ; preds = %getLocalPayload.exi
 bb.cd:                                            ; preds = %bb.cc
   %i.pv = sub nuw i32 %.0187.i, %spec.select.i.i  ; 2 uses
   %i.pw = add i32 %i.ni, %i.pv
-  %i.px = udiv i32 %i.pw, %i.nh                   ; 4 uses
+  %i.px = udiv i32 %i.pw, %i.nh                   ; 5 uses
   %i.py = add nuw nsw i32 %spec.select.i.i, %.3147.i ; 2 uses
   %i.pz = add nuw nsw i32 %i.py, 4
   %i.qa = icmp sgt i32 %i.pz, %i.mj
@@ -381,7 +381,7 @@ sqlite3_malloc64.exit183.thread.i:                ; preds = %bb.ce
   br label %.thread220
 
 sqlite3_malloc64.exit183.i:                       ; preds = %bb.ce
-  %i.qj = sext i32 %i.px to i64                   ; 2 uses
+  %i.qj = sext i32 %i.px to i64
   %i.qk = shl nsw i64 %i.qj, 2
   %i.ql = call fastcc ptr @sqlite3Malloc(i64 noundef %i.qk), !inline_history !12666 ; 3 uses
   %i.qm = getelementptr inbounds nuw i8, ptr %i.nl, i64 16 ; 3 uses
@@ -396,10 +396,14 @@ bb.cf:                                            ; preds = %sqlite3_malloc64.ex
   %i.qr = call i32 @llvm.bswap.i32(i32 %i.qq)
   store i32 %i.qr, ptr %i.ql, align 4, !tbaa !2802
   %i.qs = icmp sgt i32 %i.px, 1
-  br i1 %i.qs, label %.lr.ph.i, label %.thread201.i
+  br i1 %i.qs, label %.lr.ph.preheader.i, label %.thread201.i
 
-.lr.ph.i:                                         ; preds = %bb.cf, %bb.cj
-  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %bb.cj ], [ 1, %bb.cf ] ; 3 uses
+.lr.ph.preheader.i:                               ; preds = %bb.cf
+  %wide.trip.count.i = zext nneg i32 %i.px to i64
+  br label %.lr.ph.i
+
+.lr.ph.i:                                         ; preds = %bb.cj, %.lr.ph.preheader.i
+  %indvars.iv.i = phi i64 [ 1, %.lr.ph.preheader.i ], [ %indvars.iv.next.i, %bb.cj ] ; 3 uses
   %i.qt = load ptr, ptr %i.qm, align 8, !tbaa !5869
   %i.qu = getelementptr [4 x i8], ptr %i.qt, i64 %indvars.iv.i
   %i.qv = getelementptr i8, ptr %i.qu, i64 -4
@@ -467,8 +471,8 @@ sqlite3PagerUnref.exit.i:                         ; preds = %.lr.ph.i
 bb.cj:                                            ; preds = %bb.ci, %bb.ch
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #58
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
-  %1 = icmp slt i64 %indvars.iv.next.i, %i.qj
-  br i1 %1, label %.lr.ph.i, label %.thread201.i, !llvm.loop !12669
+  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i
+  br i1 %exitcond.not.i, label %.thread201.i, label %.lr.ph.i, !llvm.loop !12669
 
 .thread201.i:                                     ; preds = %bb.cj, %bb.cf, %bb.cc, %bb.bq
   %indvars.iv.next256.i = add nuw nsw i64 %indvars.iv255.i, 1 ; 2 uses

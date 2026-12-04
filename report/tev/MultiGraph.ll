@@ -205,10 +205,14 @@ bb.b:                                             ; preds = %bb.a
   %i.aq = getelementptr inbounds nuw i8, ptr %0, i64 304 ; 2 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 240 ; 2 uses
   %.fr = freeze i1 %i.am
-  br i1 %.fr, label %.lr.ph.us, label %.lr.ph161.split
+  br i1 %.fr, label %.lr.ph.us.preheader, label %.lr.ph161.split
 
-.lr.ph.us:                                        ; preds = %.lr.ph161, %._crit_edge.us
-  %.0159.us = phi i64 [ %i.cj, %._crit_edge.us ], [ 0, %.lr.ph161 ] ; 4 uses
+.lr.ph.us.preheader:                              ; preds = %.lr.ph161
+  %umax = call i64 @llvm.umax.i64(i64 %i.al, i64 1)
+  br label %.lr.ph.us
+
+.lr.ph.us:                                        ; preds = %.lr.ph.us.preheader, %._crit_edge.us
+  %.0159.us = phi i64 [ %i.cj, %._crit_edge.us ], [ 0, %.lr.ph.us.preheader ] ; 4 uses
   call void @nvgBeginPath(ptr noundef %1)
   %i.as = load i32, ptr %i.a, align 8, !tbaa !87
   %i.at = sitofp i32 %i.as to float
@@ -244,8 +248,8 @@ bb.c:                                             ; preds = %.lr.ph.us, %bb.c
   %i.bs = call float @llvm.fmuladd.f32(float %i.bp, float %i.br, float %i.bo)
   call void @nvgLineTo(ptr noundef %1, float noundef %i.bm, float noundef %i.bs)
   %i.bt = add nuw i64 %.0105158.us, 1             ; 2 uses
-  %7 = icmp ult i64 %i.bt, %i.al
-  br i1 %7, label %bb.c, label %._crit_edge.us, !llvm.loop !234
+  %exitcond.not = icmp eq i64 %i.bt, %umax
+  br i1 %exitcond.not, label %._crit_edge.us, label %bb.c, !llvm.loop !234
 
 ._crit_edge.us:                                   ; preds = %bb.c
   %i.bu = load ptr, ptr %i.aq, align 8, !tbaa !91

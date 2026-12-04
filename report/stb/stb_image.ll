@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %.preheader100, %bb.
   %i.ab = xor i32 %i.y, -1
   %i.ac = add i32 %i.w, %i.ab
   %i.ad = add i32 %i.ac, %i.aa                    ; 2 uses
-  %i.ae = udiv i32 %i.ad, %i.aa                   ; 6 uses
+  %i.ae = udiv i32 %i.ad, %i.aa                   ; 7 uses
   %i.af = getelementptr inbounds nuw i8, ptr %i.v, i64 4
   %i.ag = load i32, ptr %i.af, align 4, !tbaa !54
   %i.ah = getelementptr inbounds nuw [4 x i8], ptr @__const.stbi__create_png_image.yorig, i64 %indvars.iv112
@@ -246,11 +246,12 @@ bb.g:                                             ; preds = %bb.f
   %factor.op.mul = mul i32 %i.c, %i.bd
   %i.be = sext i32 %i.aa to i64                   ; 3 uses
   %i.bf = sext i32 %i.y to i64                    ; 3 uses
-  %i.bg = zext nneg i32 %i.ae to i64              ; 3 uses
+  %i.bg = zext nneg i32 %i.ae to i64
   %i.bh = zext nneg i32 %i.ao to i64
-  %xtraiter = and i64 %i.bg, 1
+  %wide.trip.count = zext nneg i32 %i.ae to i64   ; 2 uses
+  %xtraiter = and i64 %wide.trip.count, 1
   %i.bi = icmp eq i32 %i.ae, 1
-  %unroll_iter = and i64 %i.bg, 2147483646
+  %unroll_iter = and i64 %wide.trip.count, 2147483646
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   %lcmp.mod121 = trunc i32 %i.ae to i1
   br label %.preheader
@@ -313,8 +314,8 @@ bb.g:                                             ; preds = %bb.f
 
 ._crit_edge:                                      ; preds = %._crit_edge.unr-lcssa, %.epil.preheader
   %indvars.iv.next110 = add nuw nsw i64 %indvars.iv109, 1 ; 2 uses
-  %7 = icmp samesign ult i64 %indvars.iv.next110, %i.bh
-  br i1 %7, label %.preheader, label %._crit_edge103.split, !llvm.loop !488
+  %exitcond113.not = icmp eq i64 %indvars.iv.next110, %i.bh
+  br i1 %exitcond113.not, label %._crit_edge103.split, label %.preheader, !llvm.loop !488
 
 ._crit_edge103.split:                             ; preds = %._crit_edge, %.preheader99
   tail call void @free(ptr noundef %.pre) #37

@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %_ZNK8rational11is_u
 _ZNK8rational10get_uint64Ev.exit:                 ; preds = %bb.e
   %i.t = trunc i64 %i.s to i32
   %i.u = urem i32 %i.t, %1                        ; 2 uses
-  %i.v = sub nuw i32 %1, %i.u                     ; 2 uses
+  %i.v = sub i32 %1, %i.u                         ; 2 uses
   %.not.i = icmp eq i32 %i.u, 0
   br i1 %.not.i, label %_ZNK8rational10get_uint64Ev.exit..lr.ph25.i_crit_edge, label %.lr.ph.i
 
@@ -222,6 +222,7 @@ _ZNK8rational10get_uint64Ev.exit..lr.ph25.i_crit_edge: ; preds = %_ZNK8rational1
 .lr.ph25.i:                                       ; preds = %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE9push_backEPS0_.exit.i, %_ZNK8rational10get_uint64Ev.exit..lr.ph25.i_crit_edge
   %.pre-phi = phi i64 [ %.pre164, %_ZNK8rational10get_uint64Ev.exit..lr.ph25.i_crit_edge ], [ %i.x, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE9push_backEPS0_.exit.i ]
   %i.z = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
+  %umax = call i64 @llvm.umax.i64(i64 %.pre-phi, i64 1)
   br label %bb.j
 
 bb.f:                                             ; preds = %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE9push_backEPS0_.exit.i, %.lr.ph.i
@@ -321,8 +322,8 @@ _ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE9push_backEPS0
   %i.bk = add i32 %i.bf, 1
   store i32 %i.bk, ptr %i.bh, align 4, !tbaa !143
   %indvars.iv.next29.i = add nuw nsw i64 %indvars.iv28.i, 1 ; 2 uses
-  %10 = icmp samesign ult i64 %indvars.iv.next29.i, %.pre-phi
-  br i1 %10, label %bb.j, label %_ZN15bit_blaster_tplI11blaster_cfgE14mk_rotate_leftEjPKP4exprjR10ref_vectorIS2_11ast_managerE.exit, !llvm.loop !11
+  %exitcond162.not = icmp eq i64 %indvars.iv.next29.i, %umax
+  br i1 %exitcond162.not, label %_ZN15bit_blaster_tplI11blaster_cfgE14mk_rotate_leftEjPKP4exprjR10ref_vectorIS2_11ast_managerE.exit, label %bb.j, !llvm.loop !11
 
 _ZNK8rational11is_unsignedEv.exit.thread:         ; preds = %bb.c, %.noexc, %_ZNK8rational11is_unsignedEv.exit, %bb.b
   %.not = icmp eq i32 %1, 0                       ; 2 uses
@@ -725,7 +726,7 @@ bb.a:
   %i.a = urem i32 %3, %1
   %i.b = sub nuw i32 %1, %i.a
   %i.c = urem i32 %i.b, %1                        ; 2 uses
-  %i.d = sub nuw i32 %1, %i.c                     ; 2 uses
+  %i.d = sub i32 %1, %i.c                         ; 2 uses
   %.not.i = icmp eq i32 %i.c, 0
   br i1 %.not.i, label %..lr.ph25.i_crit_edge, label %.lr.ph.i
 
@@ -742,6 +743,7 @@ bb.a:
 .lr.ph25.i:                                       ; preds = %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE9push_backEPS0_.exit.i, %..lr.ph25.i_crit_edge
   %.pre-phi = phi i64 [ %.pre, %..lr.ph25.i_crit_edge ], [ %i.f, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE9push_backEPS0_.exit.i ]
   %i.h = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
+  %umax = tail call i64 @llvm.umax.i64(i64 %.pre-phi, i64 1)
   br label %bb.f
 
 bb.b:                                             ; preds = %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE9push_backEPS0_.exit.i, %.lr.ph.i
@@ -835,8 +837,8 @@ _ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE9push_backEPS0
   %i.as = add i32 %i.an, 1
   store i32 %i.as, ptr %i.ap, align 4, !tbaa !143
   %indvars.iv.next29.i = add nuw nsw i64 %indvars.iv28.i, 1 ; 2 uses
-  %5 = icmp samesign ult i64 %indvars.iv.next29.i, %.pre-phi
-  br i1 %5, label %bb.f, label %_ZN15bit_blaster_tplI11blaster_cfgE14mk_rotate_leftEjPKP4exprjR10ref_vectorIS2_11ast_managerE.exit, !llvm.loop !11
+  %exitcond.not = icmp eq i64 %indvars.iv.next29.i, %umax
+  br i1 %exitcond.not, label %_ZN15bit_blaster_tplI11blaster_cfgE14mk_rotate_leftEjPKP4exprjR10ref_vectorIS2_11ast_managerE.exit, label %bb.f, !llvm.loop !11
 
 _ZN15bit_blaster_tplI11blaster_cfgE14mk_rotate_leftEjPKP4exprjR10ref_vectorIS2_11ast_managerE.exit: ; preds = %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE9push_backEPS0_.exit22.i
   ret void
@@ -1238,6 +1240,9 @@ declare i32 @llvm.umax.i32(i32, i32) #18
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.umin.i32(i32, i32) #18
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.umax.i64(i64, i64) #18
 
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }

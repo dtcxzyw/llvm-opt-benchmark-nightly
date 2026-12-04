@@ -205,17 +205,17 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 4676
   %i.e = load i32, ptr %i.d, align 4, !tbaa !120  ; 2 uses
   %i.f = udiv i32 %i.c, %i.e                      ; 4 uses
-  %i.g = add nsw i32 %3, 1
-  %i.h = mul nsw i32 %i.b, %i.g
-  %i.i = udiv i32 %i.h, %i.e                      ; 4 uses
+  %i.g = add i32 %3, 1
+  %i.h = mul i32 %i.b, %i.g
+  %i.i = udiv i32 %i.h, %i.e                      ; 6 uses
   %i.j = getelementptr inbounds nuw i8, ptr %6, i64 16
   %i.k = load i32, ptr %i.j, align 8, !tbaa !137  ; 2 uses
   %i.l = mul nsw i32 %i.k, %4
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 4680
   %i.n = load i32, ptr %i.m, align 8, !tbaa !121  ; 2 uses
   %i.o = udiv i32 %i.l, %i.n                      ; 5 uses
-  %i.p = add nsw i32 %4, 1
-  %i.q = mul nsw i32 %i.k, %i.p
+  %i.p = add i32 %4, 1
+  %i.q = mul i32 %i.k, %i.p
   %i.r = udiv i32 %i.q, %i.n                      ; 3 uses
   %i.s = getelementptr inbounds nuw i8, ptr %6, i64 32
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !139
@@ -277,7 +277,6 @@ bb.f:                                             ; preds = %bb.e
 
 .preheader181.lr.ph.split.us:                     ; preds = %.preheader181.lr.ph
   %i.aw = load ptr, ptr %1, align 8, !tbaa !66    ; 6 uses
-  %8 = sext i32 %i.i to i64                       ; 2 uses
   %i.ax = sext i32 %i.f to i64
   br label %.preheader181.us
 
@@ -538,8 +537,9 @@ coeff_unpack_golomb.exit136.us:                   ; preds = %bb.p, %dirac_get_se
 
 .critedge.us:                                     ; preds = %coeff_unpack_golomb.exit136.us
   %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
-  %9 = icmp slt i64 %indvars.iv.next, %8
-  br i1 %9, label %.backedge291.backedge, label %._crit_edge.us
+  %lftr.wideiv = trunc i64 %indvars.iv.next to i32
+  %exitcond.not = icmp eq i32 %i.i, %lftr.wideiv
+  br i1 %exitcond.not, label %._crit_edge.us, label %.backedge291.backedge
 
 .backedge291.backedge:                            ; preds = %.critedge.us, %.critedge.us.thread
   %.be386 = phi i32 [ %.val113.us, %.critedge.us ], [ %.val114.us, %.critedge.us.thread ]
@@ -548,8 +548,9 @@ coeff_unpack_golomb.exit136.us:                   ; preds = %bb.p, %dirac_get_se
 
 .critedge.us.thread:                              ; preds = %bb.k
   %indvars.iv.next287 = add nsw i64 %indvars.iv, 1 ; 2 uses
-  %10 = icmp slt i64 %indvars.iv.next287, %8
-  br i1 %10, label %.backedge291.backedge, label %._crit_edge.us.thread
+  %lftr.wideiv292 = trunc i64 %indvars.iv.next287 to i32
+  %exitcond.not293 = icmp eq i32 %i.i, %lftr.wideiv292
+  br i1 %exitcond.not293, label %._crit_edge.us.thread, label %.backedge291.backedge
 
 ._crit_edge.us.thread:                            ; preds = %.critedge.us.thread, %._crit_edge.us
   %i.gi = phi i32 [ %.val113.us, %._crit_edge.us ], [ %.val114.us, %.critedge.us.thread ]
@@ -557,9 +558,9 @@ coeff_unpack_golomb.exit136.us:                   ; preds = %bb.p, %dirac_get_se
   %.pn.in = load i32, ptr %i.u, align 8, !tbaa !135
   %.pn = sext i32 %.pn.in to i64
   %i.gj = getelementptr inbounds i8, ptr %.095217.us, i64 %.pn
-  %i.gk = add nsw i32 %.089219.us, 1              ; 2 uses
-  %11 = icmp slt i32 %i.gk, %i.r
-  br i1 %11, label %.preheader181.us, label %.loopexit, !llvm.loop !270
+  %i.gk = add i32 %.089219.us, 1                  ; 2 uses
+  %exitcond262.not = icmp eq i32 %i.gk, %i.r
+  br i1 %exitcond262.not, label %.loopexit, label %.preheader181.us, !llvm.loop !270
 
 ._crit_edge.us:                                   ; preds = %.critedge.us
   %i.gl = load i32, ptr %i.av, align 8, !tbaa !135
@@ -580,7 +581,6 @@ coeff_unpack_golomb.exit136.us:                   ; preds = %bb.p, %dirac_get_se
   %i.gr = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.gs = load i32, ptr %i.gr, align 8, !tbaa !68 ; 8 uses
   %i.gt = load ptr, ptr %1, align 8, !tbaa !66    ; 6 uses
-  %12 = sext i32 %i.i to i64                      ; 2 uses
   %i.gu = sext i32 %i.f to i64
   br label %.preheader.us
 
@@ -841,8 +841,9 @@ coeff_unpack_golomb.exit178.us:                   ; preds = %bb.z, %dirac_get_se
 
 .critedge111.us:                                  ; preds = %coeff_unpack_golomb.exit178.us
   %indvars.iv.next263 = add nsw i64 %indvars.iv262, 1 ; 2 uses
-  %13 = icmp slt i64 %indvars.iv.next263, %12
-  br i1 %13, label %.backedge.backedge, label %._crit_edge.us224
+  %lftr.wideiv266 = trunc i64 %indvars.iv.next263 to i32
+  %exitcond267.not = icmp eq i32 %i.i, %lftr.wideiv266
+  br i1 %exitcond267.not, label %._crit_edge.us224, label %.backedge.backedge
 
 .backedge.backedge:                               ; preds = %.critedge111.us, %.critedge111.us.thread
   %.be = phi i32 [ %.val.us, %.critedge111.us ], [ %.val112.us, %.critedge111.us.thread ]
@@ -851,16 +852,17 @@ coeff_unpack_golomb.exit178.us:                   ; preds = %bb.z, %dirac_get_se
 
 .critedge111.us.thread:                           ; preds = %bb.u
   %indvars.iv.next263288 = add nsw i64 %indvars.iv262, 1 ; 2 uses
-  %14 = icmp slt i64 %indvars.iv.next263288, %12
-  br i1 %14, label %.backedge.backedge, label %._crit_edge.us224.thread
+  %lftr.wideiv266295 = trunc i64 %indvars.iv.next263288 to i32
+  %exitcond267.not296 = icmp eq i32 %i.i, %lftr.wideiv266295
+  br i1 %exitcond267.not296, label %._crit_edge.us224.thread, label %.backedge.backedge
 
 ._crit_edge.us224.thread:                         ; preds = %.critedge111.us.thread, %._crit_edge.us224
   %i.mf = phi i32 [ %.val.us, %._crit_edge.us224 ], [ %.val112.us, %.critedge111.us.thread ]
   %.3.us = phi ptr [ %i.mk, %._crit_edge.us224 ], [ null, %.critedge111.us.thread ]
   %i.mg = getelementptr inbounds i8, ptr %.196221.us, i64 %i.gp
-  %i.mh = add nsw i32 %.190223.us, 1              ; 2 uses
-  %15 = icmp slt i32 %i.mh, %i.r
-  br i1 %15, label %.preheader.us, label %.loopexit, !llvm.loop !272
+  %i.mh = add i32 %.190223.us, 1                  ; 2 uses
+  %exitcond268.not = icmp eq i32 %i.mh, %i.r
+  br i1 %exitcond268.not, label %.loopexit, label %.preheader.us, !llvm.loop !272
 
 ._crit_edge.us224:                                ; preds = %.critedge111.us
   %i.mi = load i32, ptr %i.gq, align 8, !tbaa !135

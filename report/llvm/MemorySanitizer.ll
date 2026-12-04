@@ -205,7 +205,7 @@ bb.a:
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !426, !nonnull !63, !align !225
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 80
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !249
-  %i.g = tail call i8 @_ZNK4llvm10DataLayout15getABITypeAlignEPNS_4TypeE(ptr noundef nonnull align 8 dereferenceable(912) %i.b, ptr noundef %i.f) #25 ; 4 uses
+  %i.g = tail call i8 @_ZNK4llvm10DataLayout15getABITypeAlignEPNS_4TypeE(ptr noundef nonnull align 8 dereferenceable(912) %i.b, ptr noundef %i.f) #25 ; 3 uses
   %i.h = load ptr, ptr %i.c, align 8, !tbaa !426, !nonnull !63, !align !225
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 80
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !249
@@ -503,18 +503,18 @@ _ZN12_GLOBAL__N_122MemorySanitizerVisitor14originToIntptrERN4llvm9IRBuilderINS1_
   store i16 257, ptr %i.eq, align 8
   %i.er = call noundef ptr @_ZN4llvm13IRBuilderBase17CreatePointerCastEPNS_5ValueEPNS_4TypeERKNS_5TwineE(ptr noundef nonnull align 8 dereferenceable(88) %1, ptr noundef %3, ptr noundef %i.ep, ptr noundef nonnull align 8 dereferenceable(34) %20) ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %20) #25
-  %i.es = udiv i32 %i.ci, %i.o                    ; 2 uses
+  %i.es = udiv i32 %i.ci, %i.o                    ; 3 uses
   %.not105 = icmp ugt i32 %i.o, %i.ci
   br i1 %.not105, label %.loopexit97, label %bb.m
 
 bb.m:                                             ; preds = %_ZN12_GLOBAL__N_122MemorySanitizerVisitor14originToIntptrERN4llvm9IRBuilderINS1_14ConstantFolderENS1_24IRBuilderDefaultInserterEEEPNS1_5ValueE.exit
   %i.et = getelementptr inbounds nuw i8, ptr %21, i64 32
-  %i.eu = lshr i32 %i.o, 2                        ; 3 uses
+  %i.eu = lshr i32 %i.o, 2
   %.sroa.087.0.insert.ext.peel = zext i8 %6 to i16
   %.sroa.087.0.insert.insert.peel = or disjoint i16 %.sroa.087.0.insert.ext.peel, 256
   %i.ev = call noundef ptr @_ZN4llvm13IRBuilderBase18CreateAlignedStoreEPNS_5ValueES2_NS_10MaybeAlignEb(ptr noundef nonnull align 8 dereferenceable(88) %1, ptr noundef %.0.i, ptr noundef %i.er, i16 %.sroa.087.0.insert.insert.peel, i1 noundef zeroext false) ; 0 uses
-  %23 = icmp samesign ugt i32 %i.es, 1
-  br i1 %23, label %.peel.next, label %.loopexit97
+  %exitcond.peel.not = icmp eq i32 %i.es, 1
+  br i1 %exitcond.peel.not, label %.loopexit97.loopexit, label %.peel.next
 
 .peel.next:                                       ; preds = %bb.m
   %.sroa.087.0.insert.ext = zext i8 %i.g to i16
@@ -522,24 +522,26 @@ bb.m:                                             ; preds = %_ZN12_GLOBAL__N_122
   br label %bb.n
 
 bb.n:                                             ; preds = %.peel.next, %bb.n
-  %.071100 = phi i32 [ 1, %.peel.next ], [ %i.fb, %bb.n ] ; 2 uses
-  %.07298 = phi i32 [ %i.eu, %.peel.next ], [ %24, %bb.n ]
+  %.07298 = phi i32 [ 1, %.peel.next ], [ %i.fb, %bb.n ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #25
   %i.ew = load ptr, ptr %i.c, align 8, !tbaa !426, !nonnull !63, !align !225
   %i.ex = getelementptr inbounds nuw i8, ptr %i.ew, i64 80
   %i.ey = load ptr, ptr %i.ex, align 8, !tbaa !249
   store i16 257, ptr %i.et, align 8
-  %i.ez = call noundef ptr @_ZN4llvm13IRBuilderBase18CreateConstGEP1_32EPNS_4TypeEPNS_5ValueEjRKNS_5TwineE(ptr noundef nonnull align 8 dereferenceable(88) %1, ptr noundef %i.ey, ptr noundef %i.er, i32 noundef %.071100, ptr noundef nonnull align 8 dereferenceable(34) %21)
+  %i.ez = call noundef ptr @_ZN4llvm13IRBuilderBase18CreateConstGEP1_32EPNS_4TypeEPNS_5ValueEjRKNS_5TwineE(ptr noundef nonnull align 8 dereferenceable(88) %1, ptr noundef %i.ey, ptr noundef %i.er, i32 noundef %.07298, ptr noundef nonnull align 8 dereferenceable(34) %21)
   call void @llvm.lifetime.end.p0(ptr nonnull %21) #25
   %i.fa = call noundef ptr @_ZN4llvm13IRBuilderBase18CreateAlignedStoreEPNS_5ValueES2_NS_10MaybeAlignEb(ptr noundef nonnull align 8 dereferenceable(88) %1, ptr noundef %.0.i, ptr noundef %i.ez, i16 %.sroa.087.0.insert.insert, i1 noundef zeroext false) ; 0 uses
-  %24 = add i32 %.07298, %i.eu                    ; 2 uses
-  %i.fb = add nuw nsw i32 %.071100, 1             ; 2 uses
-  %25 = icmp samesign ult i32 %i.fb, %i.es
-  br i1 %25, label %bb.n, label %.loopexit97, !llvm.loop !1012
+  %i.fb = add nuw i32 %.07298, 1                  ; 2 uses
+  %exitcond.not = icmp eq i32 %i.fb, %i.es
+  br i1 %exitcond.not, label %.loopexit97.loopexit, label %bb.n, !llvm.loop !1012
 
-.loopexit97:                                      ; preds = %bb.n, %bb.m, %_ZN12_GLOBAL__N_122MemorySanitizerVisitor14originToIntptrERN4llvm9IRBuilderINS1_14ConstantFolderENS1_24IRBuilderDefaultInserterEEEPNS1_5ValueE.exit, %bb.g
-  %.1 = phi i32 [ 0, %bb.g ], [ 0, %_ZN12_GLOBAL__N_122MemorySanitizerVisitor14originToIntptrERN4llvm9IRBuilderINS1_14ConstantFolderENS1_24IRBuilderDefaultInserterEEEPNS1_5ValueE.exit ], [ %i.eu, %bb.m ], [ %24, %bb.n ] ; 2 uses
-  %.sroa.016.1 = phi i8 [ %6, %bb.g ], [ %6, %_ZN12_GLOBAL__N_122MemorySanitizerVisitor14originToIntptrERN4llvm9IRBuilderINS1_14ConstantFolderENS1_24IRBuilderDefaultInserterEEEPNS1_5ValueE.exit ], [ %i.g, %bb.m ], [ %i.g, %bb.n ]
+.loopexit97.loopexit:                             ; preds = %bb.n, %bb.m
+  %23 = mul i32 %i.es, %i.eu
+  br label %.loopexit97
+
+.loopexit97:                                      ; preds = %.loopexit97.loopexit, %_ZN12_GLOBAL__N_122MemorySanitizerVisitor14originToIntptrERN4llvm9IRBuilderINS1_14ConstantFolderENS1_24IRBuilderDefaultInserterEEEPNS1_5ValueE.exit, %bb.g
+  %.1 = phi i32 [ 0, %bb.g ], [ 0, %_ZN12_GLOBAL__N_122MemorySanitizerVisitor14originToIntptrERN4llvm9IRBuilderINS1_14ConstantFolderENS1_24IRBuilderDefaultInserterEEEPNS1_5ValueE.exit ], [ %23, %.loopexit97.loopexit ] ; 2 uses
+  %.sroa.016.1 = phi i8 [ %6, %bb.g ], [ %6, %_ZN12_GLOBAL__N_122MemorySanitizerVisitor14originToIntptrERN4llvm9IRBuilderINS1_14ConstantFolderENS1_24IRBuilderDefaultInserterEEEPNS1_5ValueE.exit ], [ %i.g, %.loopexit97.loopexit ]
   %i.fc = add i32 %i.ci, 3
   %i.fd = lshr i32 %i.fc, 2                       ; 2 uses
   %i.fe = icmp ult i32 %.1, %i.fd
