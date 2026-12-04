@@ -204,8 +204,8 @@ bb.a:
   %.sroa.084.4.vec.extract = extractelement <2 x float> %0, i64 1
   %i.a = fpext nsz float %1 to double
   %sincos39.i = tail call nsz { double, double } @llvm.sincos.f64(double %i.a) ; 2 uses
-  %sin40.i = extractvalue { double, double } %sincos39.i, 0 ; 4 uses
-  %cos41.i = extractvalue { double, double } %sincos39.i, 1 ; 4 uses
+  %sin40.i = extractvalue { double, double } %sincos39.i, 0 ; 3 uses
+  %cos41.i = extractvalue { double, double } %sincos39.i, 1 ; 3 uses
   %i.b = fneg nsz double %sin40.i
   %i.c = fneg nsz double %cos41.i
   %i.d = fpext nsz float %.sroa.084.0.vec.extract to double
@@ -219,7 +219,7 @@ bb.a:
   %i.f = insertelement <2 x double> poison, double %cos38.i, i64 0
   %i.g = shufflevector <2 x double> %i.f, <2 x double> poison, <2 x i32> zeroinitializer
   %i.h = insertelement <2 x double> poison, double %cos41.i, i64 0
-  %i.i = insertelement <2 x double> %i.h, double %sin40.i, i64 1 ; 2 uses
+  %i.i = insertelement <2 x double> %i.h, double %sin40.i, i64 1 ; 3 uses
   %i.j = fmul nsz <2 x double> %i.g, %i.i
   %i.k = fptrunc nsz <2 x double> %i.j to <2 x float> ; 7 uses
   %i.l = fptrunc nsz double %sin37.i to float     ; 3 uses
@@ -255,9 +255,7 @@ bb.a:
   %i.ap = fmul nsz <2 x double> %i.am, %i.ao
   %i.aq = insertelement <2 x double> poison, double %i.o, i64 0
   %i.ar = shufflevector <2 x double> %i.aq, <2 x double> poison, <2 x i32> zeroinitializer
-  %10 = insertelement <2 x double> poison, double %cos41.i, i64 0
-  %11 = insertelement <2 x double> %10, double %sin40.i, i64 1
-  %i.as = tail call nsz <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ar, <2 x double> %11, <2 x double> %i.ap)
+  %i.as = tail call nsz <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ar, <2 x double> %i.i, <2 x double> %i.ap)
   %i.at = fptrunc nsz <2 x double> %i.as to <2 x float> ; 8 uses
   %i.au = tail call nsz <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.at, <2 x float> zeroinitializer, <2 x float> %i.ak) ; 4 uses
   %i.av = tail call nsz <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.at, <2 x float> zeroinitializer, <2 x float> %i.ah) ; 4 uses
@@ -352,39 +350,53 @@ _ZNK4core8CMatrix4IfE18getRotationRadiansEv.exit: ; preds = %bb.b, %bb.c
   %i.dt = fptrunc nsz double %i.ds to float       ; 2 uses
   %i.du = fneg nsz float %i.dt
   %i.dv = fptrunc nsz double %.0.i.i.i to float
-  %sin.i24 = extractvalue { double, double } %.025.i.i.i, 0 ; 4 uses
-  %cos.i25 = extractvalue { double, double } %.025.i.i.i, 1 ; 4 uses
+  %sin.i24 = extractvalue { double, double } %.025.i.i.i, 0 ; 3 uses
+  %cos.i25 = extractvalue { double, double } %.025.i.i.i, 1 ; 3 uses
   %i.dw = fpext nsz float %i.du to double
   %sincos36.i26 = tail call nsz { double, double } @llvm.sincos.f64(double %i.dw) ; 2 uses
   %sin37.i27 = extractvalue { double, double } %sincos36.i26, 0 ; 3 uses
   %cos38.i28 = extractvalue { double, double } %sincos36.i26, 1 ; 4 uses
   %i.dx = fpext nsz float %i.dv to double
   %sincos39.i29 = tail call nsz { double, double } @llvm.sincos.f64(double %i.dx) ; 2 uses
-  %sin40.i30 = extractvalue { double, double } %sincos39.i29, 0 ; 5 uses
-  %cos41.i31 = extractvalue { double, double } %sincos39.i29, 1 ; 5 uses
+  %sin40.i30 = extractvalue { double, double } %sincos39.i29, 0 ; 4 uses
+  %cos41.i31 = extractvalue { double, double } %sincos39.i29, 1 ; 4 uses
   %i.dy = fmul nsz double %cos38.i28, %cos41.i31
   %i.dz = fptrunc nsz double %i.dy to float
   %i.ea = fmul nsz double %cos38.i28, %sin40.i30
   %i.eb = fptrunc nsz double %i.ea to float       ; 2 uses
   %i.ec = fptrunc nsz double %sin37.i27 to float  ; 2 uses
-  %i.ed = fmul nsz double %sin37.i27, %sin.i24    ; 2 uses
-  %i.ee = fmul nsz double %sin37.i27, %cos.i25    ; 2 uses
+  %i.ed = fmul nsz double %sin37.i27, %sin.i24
+  %i.ee = fmul nsz double %sin37.i27, %cos.i25
   %i.ef = fneg nsz double %sin40.i30
-  %12 = fmul nsz double %cos.i25, %i.ef
-  %13 = tail call nsz double @llvm.fmuladd.f64(double %i.ed, double %cos41.i31, double %12)
-  %14 = fptrunc nsz double %13 to float           ; 2 uses
-  %15 = fmul nsz double %cos.i25, %cos41.i31
-  %16 = tail call nsz double @llvm.fmuladd.f64(double %i.ed, double %sin40.i30, double %15)
-  %i.eg = fptrunc nsz double %16 to float         ; 2 uses
+  %10 = insertelement <2 x double> poison, double %cos.i25, i64 0
+  %11 = shufflevector <2 x double> %10, <2 x double> poison, <2 x i32> zeroinitializer
+  %12 = insertelement <2 x double> poison, double %i.ef, i64 0
+  %13 = insertelement <2 x double> %12, double %cos41.i31, i64 1
+  %14 = fmul nsz <2 x double> %11, %13
+  %15 = insertelement <2 x double> poison, double %i.ed, i64 0
+  %16 = shufflevector <2 x double> %15, <2 x double> poison, <2 x i32> zeroinitializer
+  %17 = insertelement <2 x double> poison, double %cos41.i31, i64 0
+  %18 = insertelement <2 x double> %17, double %sin40.i30, i64 1 ; 2 uses
+  %19 = tail call nsz <2 x double> @llvm.fmuladd.v2f64(<2 x double> %16, <2 x double> %18, <2 x double> %14) ; 2 uses
+  %20 = extractelement <2 x double> %19, i64 0
+  %21 = fptrunc nsz double %20 to float           ; 2 uses
+  %22 = extractelement <2 x double> %19, i64 1
+  %i.eg = fptrunc nsz double %22 to float         ; 2 uses
   %i.eh = fmul nsz double %cos38.i28, %sin.i24
   %i.ei = fptrunc nsz double %i.eh to float       ; 2 uses
-  %17 = fmul nsz double %sin.i24, %sin40.i30
-  %18 = tail call nsz double @llvm.fmuladd.f64(double %i.ee, double %cos41.i31, double %17)
-  %19 = fptrunc nsz double %18 to float           ; 2 uses
-  %20 = fneg nsz double %cos41.i31
-  %21 = fmul nsz double %sin.i24, %20
-  %22 = tail call nsz double @llvm.fmuladd.f64(double %i.ee, double %sin40.i30, double %21)
-  %i.ej = fptrunc nsz double %22 to float         ; 2 uses
+  %23 = fneg nsz double %cos41.i31
+  %24 = insertelement <2 x double> poison, double %sin.i24, i64 0
+  %25 = shufflevector <2 x double> %24, <2 x double> poison, <2 x i32> zeroinitializer
+  %26 = insertelement <2 x double> poison, double %sin40.i30, i64 0
+  %27 = insertelement <2 x double> %26, double %23, i64 1
+  %28 = fmul nsz <2 x double> %25, %27
+  %29 = insertelement <2 x double> poison, double %i.ee, i64 0
+  %30 = shufflevector <2 x double> %29, <2 x double> poison, <2 x i32> zeroinitializer
+  %31 = tail call nsz <2 x double> @llvm.fmuladd.v2f64(<2 x double> %30, <2 x double> %18, <2 x double> %28) ; 2 uses
+  %32 = extractelement <2 x double> %31, i64 0
+  %33 = fptrunc nsz double %32 to float           ; 2 uses
+  %34 = extractelement <2 x double> %31, i64 1
+  %i.ej = fptrunc nsz double %34 to float         ; 2 uses
   %i.ek = fmul nsz double %cos38.i28, %cos.i25
   %i.el = fptrunc nsz double %i.ek to float       ; 2 uses
   %i.em = tail call nsz float @llvm.fabs.f32(float %i.dt)
@@ -419,7 +431,7 @@ bb.f:                                             ; preds = %bb.e
   %i.fa = call nsz noundef float @llvm.fabs.f32(float %i.ez)
   %i.fb = fcmp nsz ugt float %i.fa, 1.000000e-03
   %i.fc = extractelement <2 x float> %i.x, i64 0
-  %i.fd = fsub nsz float %i.fc, %14
+  %i.fd = fsub nsz float %i.fc, %21
   %i.fe = call nsz float @llvm.fabs.f32(float %i.fd)
   %i.ff = fcmp nsz ugt float %i.fe, 1.000000e-03
   %or.cond = select i1 %i.fb, i1 true, i1 %i.ff
@@ -437,7 +449,7 @@ bb.h:                                             ; preds = %bb.g
   %i.fl = call nsz noundef float @llvm.fabs.f32(float %i.fk)
   %i.fm = fcmp nsz ugt float %i.fl, 1.000000e-03
   %i.fn = extractelement <2 x float> %i.at, i64 0
-  %i.fo = fsub nsz float %i.fn, %19
+  %i.fo = fsub nsz float %i.fn, %33
   %i.fp = call nsz float @llvm.fabs.f32(float %i.fo)
   %i.fq = fcmp nsz ugt float %i.fp, 1.000000e-03
   %or.cond94 = select i1 %i.fm, i1 true, i1 %i.fq
@@ -556,7 +568,7 @@ bb.x:                                             ; preds = %bb.w
   %i.gy = call nsz noundef float @llvm.fabs.f32(float %i.gx)
   %i.gz = fcmp nsz ugt float %i.gy, f0x3727C5AC
   %i.ha = extractelement <2 x float> %i.x, i64 0
-  %i.hb = fsub nsz float %i.ha, %14
+  %i.hb = fsub nsz float %i.ha, %21
   %i.hc = call nsz float @llvm.fabs.f32(float %i.hb)
   %i.hd = fcmp nsz ugt float %i.hc, f0x3727C5AC
   %or.cond98 = select i1 %i.gz, i1 true, i1 %i.hd
@@ -574,7 +586,7 @@ bb.z:                                             ; preds = %bb.y
   %i.hj = call nsz noundef float @llvm.fabs.f32(float %i.hi)
   %i.hk = fcmp nsz ugt float %i.hj, f0x3727C5AC
   %i.hl = extractelement <2 x float> %i.at, i64 0
-  %i.hm = fsub nsz float %i.hl, %19
+  %i.hm = fsub nsz float %i.hl, %33
   %i.hn = call nsz float @llvm.fabs.f32(float %i.hm)
   %i.ho = fcmp nsz ugt float %i.hn, f0x3727C5AC
   %or.cond102 = select i1 %i.hk, i1 true, i1 %i.ho
@@ -907,9 +919,6 @@ _ZNSt14_Function_base13_Base_managerIPFvRN4core8CMatrix4IfEENS1_8vector3dIfEEEE1
   ret i1 false
 }
 
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare double @llvm.fmuladd.f64(double, double, double) #11
-
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable
 define internal void @"_ZNSt17_Function_handlerIFvRN4core8CMatrix4IfEERKNS0_8vector3dIfEEEZL22CATCH2_INTERNAL_TEST_4vE3$_0E9_M_invokeERKSt9_Any_dataS3_S7_"(ptr nofree nonnull readnone align 8 captures(none) %0, ptr nofree noundef nonnull writeonly align 4 captures(none) dereferenceable(64) initializes((0, 12), (16, 28), (32, 44)) %1, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(12) %2) #13 align 2 {
 bb.a:
@@ -928,8 +937,8 @@ bb.a:
   %i.g = load float, ptr %i.f, align 4, !tbaa !64
   %i.h = fpext nsz float %i.g to double
   %sincos39.i.i.i.i = tail call nsz { double, double } @llvm.sincos.f64(double %i.h) ; 2 uses
-  %sin40.i.i.i.i = extractvalue { double, double } %sincos39.i.i.i.i, 0 ; 5 uses
-  %cos41.i.i.i.i = extractvalue { double, double } %sincos39.i.i.i.i, 1 ; 5 uses
+  %sin40.i.i.i.i = extractvalue { double, double } %sincos39.i.i.i.i, 0 ; 4 uses
+  %cos41.i.i.i.i = extractvalue { double, double } %sincos39.i.i.i.i, 1 ; 4 uses
   %i.i = fmul nsz double %cos38.i.i.i.i, %cos41.i.i.i.i
   %i.j = fptrunc nsz double %i.i to float
   store float %i.j, ptr %1, align 4, !tbaa !19
@@ -953,7 +962,7 @@ bb.a:
   %i.z = insertelement <2 x double> poison, double %i.q, i64 0
   %i.aa = shufflevector <2 x double> %i.z, <2 x double> poison, <2 x i32> zeroinitializer
   %i.ab = insertelement <2 x double> poison, double %cos41.i.i.i.i, i64 0
-  %i.ac = insertelement <2 x double> %i.ab, double %sin40.i.i.i.i, i64 1
+  %i.ac = insertelement <2 x double> %i.ab, double %sin40.i.i.i.i, i64 1 ; 2 uses
   %i.ad = tail call nsz <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.aa, <2 x double> %i.ac, <2 x double> %i.y)
   %i.ae = fptrunc nsz <2 x double> %i.ad to <2 x float>
   store <2 x float> %i.ae, ptr %i.t, align 4, !tbaa !19
@@ -970,9 +979,7 @@ bb.a:
   %i.ao = fmul nsz <2 x double> %i.al, %i.an
   %i.ap = insertelement <2 x double> poison, double %i.r, i64 0
   %i.aq = shufflevector <2 x double> %i.ap, <2 x double> poison, <2 x i32> zeroinitializer
-  %3 = insertelement <2 x double> poison, double %cos41.i.i.i.i, i64 0
-  %4 = insertelement <2 x double> %3, double %sin40.i.i.i.i, i64 1
-  %i.ar = tail call nsz <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.aq, <2 x double> %4, <2 x double> %i.ao)
+  %i.ar = tail call nsz <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.aq, <2 x double> %i.ac, <2 x double> %i.ao)
   %i.as = fptrunc nsz <2 x double> %i.ar to <2 x float>
   store <2 x float> %i.as, ptr %i.ai, align 4, !tbaa !19
   %i.at = fmul nsz double %cos.i.i.i.i, %cos38.i.i.i.i
@@ -1273,10 +1280,10 @@ declare <2 x float> @llvm.fmuladd.v2f32(<2 x float>, <2 x float>, <2 x float>) #
 declare <2 x float> @llvm.fabs.v2f32(<2 x float>) #11
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x float> @llvm.sqrt.v2f32(<2 x float>) #11
+declare <2 x double> @llvm.fmuladd.v2f64(<2 x double>, <2 x double>, <2 x double>) #11
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x double> @llvm.fmuladd.v2f64(<2 x double>, <2 x double>, <2 x double>) #11
+declare <2 x float> @llvm.sqrt.v2f32(<2 x float>) #11
 
 attributes #0 = { "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress uwtable "min-legal-vector-width"="64" "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }

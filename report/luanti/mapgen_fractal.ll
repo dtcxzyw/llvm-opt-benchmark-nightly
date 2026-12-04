@@ -202,7 +202,7 @@ bb.e:                                             ; preds = %bb.w, %.lr.ph
   %.0294316 = phi float [ 0.000000e+00, %.lr.ph ], [ %.2, %bb.w ] ; 7 uses
   %.1303315 = phi float [ %.0302, %.lr.ph ], [ %.2, %bb.w ] ; 20 uses
   %.1309312 = phi float [ %.0308, %.lr.ph ], [ %.1301, %bb.w ] ; 52 uses
-  %i.be = phi <2 x float> [ %i.aw, %.lr.ph ], [ %i.jv, %bb.w ] ; 40 uses
+  %i.be = phi <2 x float> [ %i.aw, %.lr.ph ], [ %i.jv, %bb.w ] ; 42 uses
   switch i16 %i.bb, label %bb.f [
     i16 9, label %bb.t
     i16 2, label %bb.g
@@ -325,7 +325,7 @@ bb.j:                                             ; preds = %bb.e
   br label %bb.w
 
 bb.k:                                             ; preds = %bb.e
-  %i.ew = extractelement <2 x float> %i.be, i64 0 ; 5 uses
+  %i.ew = extractelement <2 x float> %i.be, i64 0 ; 4 uses
   %i.ex = tail call nsz noundef float @llvm.fabs.f32(float %i.ew)
   %i.ey = fcmp nsz olt float %i.ex, f0x3089705F
   br i1 %i.ey, label %bb.l, label %bb.m
@@ -346,26 +346,29 @@ bb.l:                                             ; preds = %bb.k
 
 bb.m:                                             ; preds = %bb.k
   %i.fk = fmul nsz float %.1309312, 2.000000e+00
-  %foldExtExtBinop = fmul nsz <2 x float> %i.be, %i.be
-  %i.fl = extractelement <2 x float> %foldExtExtBinop, i64 0 ; 2 uses
-  %i.fm = extractelement <2 x float> %i.be, i64 1 ; 7 uses
+  %foldExtExtBinop = fmul nsz <2 x float> %i.be, %i.be ; 2 uses
+  %i.fl = extractelement <2 x float> %foldExtExtBinop, i64 0
+  %i.fm = extractelement <2 x float> %i.be, i64 1 ; 5 uses
   %i.fn = tail call nsz float @llvm.fmuladd.f32(float %i.fm, float %i.fm, float %i.fl)
   %i.fo = tail call nsz noundef float @llvm.sqrt.f32(float %i.fn)
   %i.fp = fneg nsz float %i.fm
   %i.fq = fmul nsz float %i.fm, %i.fp
+  %4 = fdiv nsz float %i.fk, %i.fo                ; 2 uses
   %i.fr = tail call nsz float @llvm.fmuladd.f32(float %.1309312, float %.1309312, float %i.fq)
   %i.fs = fneg nsz float %i.ew
-  %4 = tail call nsz float @llvm.fmuladd.f32(float %i.fs, float %i.ew, float %i.fr)
-  %5 = fadd nsz float %.0288, %4
-  %6 = fneg nsz float %i.fl
-  %7 = fdiv nsz float %i.fk, %i.fo                ; 2 uses
-  %8 = tail call nsz float @llvm.fmuladd.f32(float %i.fm, float %i.fm, float %6)
-  %i.ft = fmul nsz float %7, 2.000000e+00
+  %5 = insertelement <2 x float> %i.be, float %i.fs, i64 0
+  %6 = insertelement <2 x float> poison, float %i.fr, i64 0
+  %7 = fneg nsz <2 x float> %foldExtExtBinop
+  %8 = shufflevector <2 x float> %6, <2 x float> %7, <2 x i32> <i32 0, i32 2>
+  %9 = tail call nsz <2 x float> @llvm.fmuladd.v2f32(<2 x float> %5, <2 x float> %i.be, <2 x float> %8) ; 2 uses
+  %10 = extractelement <2 x float> %9, i64 0
+  %11 = fadd nsz float %.0288, %10
+  %i.ft = fmul nsz float %4, 2.000000e+00
   %i.fu = fmul nsz float %i.fm, %i.ft
   %i.fv = insertelement <2 x float> poison, float %i.fu, i64 0
-  %i.fw = insertelement <2 x float> %i.fv, float %7, i64 1
-  %9 = insertelement <2 x float> %i.be, float %8, i64 1
-  %i.fx = tail call nsz <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.fw, <2 x float> %9, <2 x float> %i.ax)
+  %i.fw = insertelement <2 x float> %i.fv, float %4, i64 1
+  %12 = shufflevector <2 x float> %i.be, <2 x float> %9, <2 x i32> <i32 0, i32 3>
+  %i.fx = tail call nsz <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.fw, <2 x float> %12, <2 x float> %i.ax)
   br label %bb.w
 
 bb.n:                                             ; preds = %bb.e
@@ -502,7 +505,7 @@ bb.v:                                             ; preds = %bb.t
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.u, %bb.v, %bb.r, %bb.s, %bb.o, %bb.p, %bb.l, %bb.m, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f
-  %.1301 = phi nsz float [ %i.bo, %bb.f ], [ %i.hy, %bb.s ], [ %i.cj, %bb.g ], [ %i.dd, %bb.h ], [ %i.dy, %bb.i ], [ %i.er, %bb.j ], [ %i.ff, %bb.l ], [ %5, %bb.m ], [ %i.gf, %bb.o ], [ %i.gt, %bb.p ], [ %i.hf, %bb.r ], [ %i.ix, %bb.u ], [ %i.jo, %bb.v ] ; 3 uses
+  %.1301 = phi nsz float [ %i.bo, %bb.f ], [ %i.hy, %bb.s ], [ %i.cj, %bb.g ], [ %i.dd, %bb.h ], [ %i.dy, %bb.i ], [ %i.er, %bb.j ], [ %i.ff, %bb.l ], [ %11, %bb.m ], [ %i.gf, %bb.o ], [ %i.gt, %bb.p ], [ %i.hf, %bb.r ], [ %i.ix, %bb.u ], [ %i.jo, %bb.v ] ; 3 uses
   %.2 = phi nsz float [ %i.bz, %bb.f ], [ %.0294316, %bb.s ], [ %i.cu, %bb.g ], [ %i.do, %bb.h ], [ %i.ej, %bb.i ], [ %.0294316, %bb.j ], [ %.0294316, %bb.l ], [ %.0294316, %bb.m ], [ %.0294316, %bb.o ], [ %.0294316, %bb.p ], [ %.0294316, %bb.r ], [ %i.jd, %bb.u ], [ %i.ju, %bb.v ] ; 4 uses
   %i.jv = phi <2 x float> [ %i.bw, %bb.f ], [ %i.ij, %bb.s ], [ %i.cr, %bb.g ], [ %i.dl, %bb.h ], [ %i.eg, %bb.i ], [ %i.ev, %bb.j ], [ %i.fj, %bb.l ], [ %i.fx, %bb.m ], [ %i.gk, %bb.o ], [ %i.gz, %bb.p ], [ %i.hp, %bb.r ], [ %i.ja, %bb.u ], [ %i.jr, %bb.v ] ; 4 uses
   %foldExtExtBinop330 = fmul nsz <2 x float> %i.jv, %i.jv

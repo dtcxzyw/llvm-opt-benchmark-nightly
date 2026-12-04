@@ -205,7 +205,7 @@ begin_hunk_0_@_ZN2cv13RHO_HEST_REFC6refineEv:bb.a
   %i.tz = shufflevector <2 x float> %i.om, <2 x float> poison, <3 x i32> <i32 1, i32 poison, i32 poison>
   %i.ua = insertelement <3 x float> %i.tz, float %i.se, i64 1
   %i.ub = insertelement <3 x float> %i.ua, float %i.nw, i64 2
-  %1 = shufflevector <2 x float> %i.ss, <2 x float> %i.td, <3 x i32> <i32 0, i32 2, i32 3>
+  %1 = shufflevector <2 x float> %i.ss, <2 x float> %i.td, <3 x i32> <i32 0, i32 1, i32 3>
   %i.uc = tail call <3 x float> @llvm.fmuladd.v3f32(<3 x float> %i.ub, <3 x float> %1, <3 x float> %i.ty)
   %i.ud = load <3 x float>, ptr %i.jf, align 4, !tbaa !76 ; 5 uses
   %i.ue = load float, ptr %i.jg, align 4, !tbaa !76
@@ -608,7 +608,7 @@ bb.f:                                             ; preds = %.lr.ph.split.us
   %i.bd = shufflevector <2 x float> %i.aw, <2 x float> %i.au, <2 x i32> <i32 0, i32 3>
   %i.be = fadd <2 x float> %i.bd, %i.bc
   %i.bf = load <2 x float>, ptr %i.ah, align 4, !tbaa !76
-  %i.bg = select i1 %i.ar, float %i.as, float 0.000000e+00 ; 9 uses
+  %i.bg = select i1 %i.ar, float %i.as, float 0.000000e+00 ; 6 uses
   %i.bh = insertelement <2 x float> poison, float %i.bg, i64 0 ; 3 uses
   %i.bi = shufflevector <2 x float> %i.bh, <2 x float> poison, <2 x i32> zeroinitializer ; 4 uses
   %i.bj = fmul <2 x float> %i.be, %i.bi           ; 2 uses
@@ -661,9 +661,6 @@ bb.h:                                             ; preds = %bb.g, %bb.f
 
 bb.i:                                             ; preds = %bb.h
   %i.ct = load float, ptr %5, align 4, !tbaa !76
-  %8 = extractelement <4 x float> %i.bu, i64 0    ; 4 uses
-  %9 = tail call float @llvm.fmuladd.f32(float %8, float %8, float %i.ct)
-  store float %9, ptr %5, align 4, !tbaa !76
   %i.cu = load <2 x float>, ptr %i.l, align 4, !tbaa !76
   %i.cv = shufflevector <4 x float> %i.bu, <4 x float> poison, <2 x i32> <i32 1, i32 1> ; 3 uses
   %i.cw = shufflevector <4 x float> %i.bu, <4 x float> poison, <2 x i32> <i32 0, i32 1> ; 4 uses
@@ -673,11 +670,7 @@ bb.i:                                             ; preds = %bb.h
   %i.cz = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.cw, <2 x float> %i.bi, <2 x float> %i.cy)
   store <2 x float> %i.cz, ptr %i.m, align 4, !tbaa !76
   %i.da = load float, ptr %i.n, align 4, !tbaa !76
-  %10 = tail call float @llvm.fmuladd.f32(float %i.bg, float %i.bg, float %i.da)
-  store float %10, ptr %i.n, align 4, !tbaa !76
   %i.db = load float, ptr %i.o, align 4, !tbaa !76
-  %11 = tail call float @llvm.fmuladd.f32(float %8, float %8, float %i.db)
-  store float %11, ptr %i.o, align 4, !tbaa !76
   %i.dc = load <2 x float>, ptr %i.p, align 4, !tbaa !76
   %i.dd = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.cv, <2 x float> %i.cw, <2 x float> %i.dc)
   store <2 x float> %i.dd, ptr %i.p, align 4, !tbaa !76
@@ -685,8 +678,22 @@ bb.i:                                             ; preds = %bb.h
   %i.df = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.cw, <2 x float> %i.bi, <2 x float> %i.de)
   store <2 x float> %i.df, ptr %i.q, align 4, !tbaa !76
   %i.dg = load float, ptr %i.r, align 4, !tbaa !76
-  %12 = tail call float @llvm.fmuladd.f32(float %i.bg, float %i.bg, float %i.dg)
-  store float %12, ptr %i.r, align 4, !tbaa !76
+  %8 = shufflevector <4 x float> %i.bu, <4 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 0>
+  %9 = insertelement <4 x float> poison, float %i.bg, i64 0
+  %10 = shufflevector <4 x float> %i.bu, <4 x float> %9, <4 x i32> <i32 0, i32 4, i32 0, i32 4> ; 2 uses
+  %11 = insertelement <4 x float> poison, float %i.ct, i64 0
+  %12 = insertelement <4 x float> %11, float %i.da, i64 1
+  %13 = insertelement <4 x float> %12, float %i.db, i64 2
+  %14 = insertelement <4 x float> %13, float %i.dg, i64 3
+  %15 = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %10, <4 x float> %10, <4 x float> %14) ; 4 uses
+  %16 = extractelement <4 x float> %15, i64 0
+  store float %16, ptr %5, align 4, !tbaa !76
+  %17 = extractelement <4 x float> %15, i64 1
+  store float %17, ptr %i.n, align 4, !tbaa !76
+  %18 = extractelement <4 x float> %15, i64 2
+  store float %18, ptr %i.o, align 4, !tbaa !76
+  %19 = extractelement <4 x float> %15, i64 3
+  store float %19, ptr %i.r, align 4, !tbaa !76
   %i.dh = load <4 x float>, ptr %i.s, align 4, !tbaa !76
   %i.di = shufflevector <2 x float> %i.bh, <2 x float> poison, <4 x i32> <i32 0, i32 poison, i32 poison, i32 poison>
   %i.dj = shufflevector <4 x float> %i.bu, <4 x float> %i.di, <4 x i32> <i32 2, i32 2, i32 4, i32 0>
@@ -705,8 +712,7 @@ bb.i:                                             ; preds = %bb.h
   %i.dt = fadd float %i.dr, %i.ds
   store float %i.dt, ptr %i.u, align 4, !tbaa !76
   %i.du = load <4 x float>, ptr %i.v, align 4, !tbaa !76
-  %13 = shufflevector <4 x float> %i.bu, <4 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 0>
-  %i.dv = insertelement <4 x float> %13, float %i.bg, i64 2
+  %i.dv = insertelement <4 x float> %8, float %i.bg, i64 2
   %i.dw = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.dv, <4 x float> %i.bz, <4 x float> %i.du)
   store <4 x float> %i.dw, ptr %i.v, align 4, !tbaa !76
   %i.dx = load <2 x float>, ptr %i.w, align 4, !tbaa !76

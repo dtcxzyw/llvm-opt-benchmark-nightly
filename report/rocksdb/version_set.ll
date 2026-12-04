@@ -205,32 +205,28 @@ bb.b:                                             ; preds = %.lr.ph40, %._crit_e
 .lr.ph:                                           ; preds = %bb.b, %bb.e
   %.134 = phi i32 [ %.3.ph, %bb.e ], [ %.02437, %bb.b ] ; 4 uses
   %.sroa.027.033 = phi ptr [ %i.au, %bb.e ], [ %i.u, %bb.b ] ; 2 uses
-  %i.y = load ptr, ptr %.sroa.027.033, align 8, !tbaa !351 ; 5 uses
+  %i.y = load ptr, ptr %.sroa.027.033, align 8, !tbaa !351 ; 4 uses
   %i.z = tail call noundef zeroext i1 @_ZN7rocksdb7Version27MaybeInitializeFileMetaDataERKNS_11ReadOptionsEPNS_12FileMetaDataE(ptr noundef nonnull align 16 dereferenceable(5369) %0, ptr noundef nonnull align 8 dereferenceable(192) %1, ptr noundef %i.y)
   br i1 %i.z, label %bb.c, label %bb.e
 
 bb.c:                                             ; preds = %.lr.ph
-  %2 = getelementptr inbounds nuw i8, ptr %i.y, i64 24
-  %3 = getelementptr inbounds nuw i8, ptr %i.y, i64 152
+  %2 = getelementptr inbounds nuw i8, ptr %i.y, <4 x i64> <i64 24, i64 152, i64 160, i64 136>
   %i.aa = getelementptr inbounds nuw i8, ptr %i.y, i64 136
   %i.ab = getelementptr inbounds nuw i8, ptr %i.y, i64 144
-  %4 = load i64, ptr %2, align 8, !tbaa !535
-  %5 = load <2 x i64>, ptr %3, align 8, !tbaa !537
-  %i.ac = load i64, ptr %i.aa, align 8, !tbaa !1048
-  %6 = load i64, ptr %i.ab, align 8, !tbaa !1046  ; 2 uses
-  %7 = sub i64 %i.ac, %6                          ; 2 uses
+  %3 = tail call <4 x i64> @llvm.masked.gather.v4i64.v4p0(<4 x ptr> align 8 %2, <4 x i1> splat (i1 true), <4 x i64> poison), !tbaa !537
+  %4 = load <4 x i64>, ptr %i.aa, align 8, !tbaa !537
+  %i.ac = load i64, ptr %i.ab, align 8, !tbaa !1046
+  %5 = shufflevector <4 x i64> %4, <4 x i64> <i64 0, i64 0, i64 0, i64 poison>, <4 x i32> <i32 4, i32 5, i32 6, i32 1>
+  %6 = sub <4 x i64> %3, %5                       ; 2 uses
   %i.ad = load <4 x i64>, ptr %i.e, align 8, !tbaa !537
-  %8 = insertelement <4 x i64> poison, i64 %4, i64 0
-  %9 = shufflevector <2 x i64> %5, <2 x i64> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %10 = shufflevector <4 x i64> %8, <4 x i64> %9, <4 x i32> <i32 0, i32 4, i32 5, i32 poison>
-  %11 = insertelement <4 x i64> %10, i64 %7, i64 3
-  %i.ae = add <4 x i64> %i.ad, %11
+  %i.ae = add <4 x i64> %i.ad, %6
   store <4 x i64> %i.ae, ptr %i.e, align 8, !tbaa !537
   %i.af = load <4 x i64>, ptr %i.f, align 8, !tbaa !537
-  %i.ag = insertelement <4 x i64> <i64 poison, i64 poison, i64 poison, i64 1>, i64 %6, i64 0
-  %12 = insertelement <4 x i64> %i.ag, i64 %7, i64 1
-  %13 = shufflevector <4 x i64> %12, <4 x i64> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 3>
-  %i.ah = add <4 x i64> %i.af, %13
+  %7 = shufflevector <4 x i64> %6, <4 x i64> <i64 poison, i64 poison, i64 poison, i64 1>, <4 x i32> <i32 poison, i32 3, i32 poison, i32 7>
+  %i.ag = insertelement <4 x i64> poison, i64 %i.ac, i64 0
+  %8 = shufflevector <4 x i64> %i.ag, <4 x i64> poison, <4 x i32> <i32 0, i32 poison, i32 0, i32 poison>
+  %9 = shufflevector <4 x i64> %8, <4 x i64> %7, <4 x i32> <i32 0, i32 5, i32 2, i32 7>
+  %i.ah = add <4 x i64> %i.af, %9
   store <4 x i64> %i.ah, ptr %i.f, align 8, !tbaa !537
   %i.ai = load ptr, ptr %i.g, align 16, !tbaa !513
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ai, i64 64
@@ -573,26 +569,26 @@ define void @_ZN7rocksdb18VersionStorageInfo22UpdateAccumulatedStatsEPNS_12FileM
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 4152 ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 152
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 136
-  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 144
+  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 144 ; 2 uses
   %i.e = load i64, ptr %i.a, align 8, !tbaa !535
-  %i.f = load <2 x i64>, ptr %2, align 8, !tbaa !537
-  %3 = load i64, ptr %i.c, align 8, !tbaa !1048
-  %4 = load i64, ptr %i.d, align 8, !tbaa !1046   ; 2 uses
-  %5 = sub i64 %3, %4                             ; 2 uses
-  %6 = load <4 x i64>, ptr %i.b, align 8, !tbaa !537
-  %7 = insertelement <4 x i64> poison, i64 %i.e, i64 0
-  %8 = shufflevector <2 x i64> %i.f, <2 x i64> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %9 = shufflevector <4 x i64> %7, <4 x i64> %8, <4 x i32> <i32 0, i32 4, i32 5, i32 poison>
-  %10 = insertelement <4 x i64> %9, i64 %5, i64 3
-  %i.g = add <4 x i64> %6, %10
+  %2 = tail call <4 x i64> @llvm.masked.load.v4i64.p0(ptr nonnull align 8 %i.c, <4 x i1> <i1 true, i1 false, i1 false, i1 true>, <4 x i64> poison), !tbaa !537
+  %i.f = load <2 x i64>, ptr %i.d, align 8, !tbaa !537
+  %3 = load <1 x i64>, ptr %i.d, align 8
+  %4 = shufflevector <2 x i64> %i.f, <2 x i64> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 0> ; 2 uses
+  %5 = insertelement <4 x i64> %4, i64 %i.e, i64 0
+  %6 = shufflevector <4 x i64> %2, <4 x i64> poison, <4 x i32> <i32 3, i32 0, i32 poison, i32 poison>
+  %7 = shufflevector <4 x i64> %5, <4 x i64> %6, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  %8 = shufflevector <4 x i64> %4, <4 x i64> <i64 0, i64 0, i64 0, i64 poison>, <4 x i32> <i32 4, i32 5, i32 6, i32 3>
+  %9 = sub <4 x i64> %7, %8                       ; 2 uses
+  %10 = load <4 x i64>, ptr %i.b, align 8, !tbaa !537
+  %i.g = add <4 x i64> %10, %9
   store <4 x i64> %i.g, ptr %i.b, align 8, !tbaa !537
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 4184 ; 2 uses
   %i.i = load <4 x i64>, ptr %i.h, align 8, !tbaa !537
-  %11 = insertelement <4 x i64> <i64 poison, i64 poison, i64 poison, i64 1>, i64 %4, i64 0
-  %12 = insertelement <4 x i64> %11, i64 %5, i64 1
-  %13 = shufflevector <4 x i64> %12, <4 x i64> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 3>
+  %11 = shufflevector <4 x i64> %9, <4 x i64> <i64 poison, i64 poison, i64 poison, i64 1>, <4 x i32> <i32 poison, i32 3, i32 poison, i32 7>
+  %12 = shufflevector <1 x i64> %3, <1 x i64> poison, <4 x i32> <i32 0, i32 poison, i32 0, i32 poison>
+  %13 = shufflevector <4 x i64> %12, <4 x i64> %11, <4 x i32> <i32 0, i32 5, i32 2, i32 7>
   %i.j = add <4 x i64> %i.i, %13
   store <4 x i64> %i.j, ptr %i.h, align 8, !tbaa !537
   ret void
@@ -994,6 +990,9 @@ declare i32 @llvm.vector.reduce.add.v4i32(<4 x i32>) #12
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
 declare <3 x i64> @llvm.masked.load.v3i64.p0(ptr captures(none), <3 x i1>, <3 x i64>) #38
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
+declare <4 x i64> @llvm.masked.load.v4i64.p0(ptr captures(none), <4 x i1>, <4 x i64>) #38
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x i64> @llvm.umax.v4i64(<4 x i64>, <4 x i64>) #12

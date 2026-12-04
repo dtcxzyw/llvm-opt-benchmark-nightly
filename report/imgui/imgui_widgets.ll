@@ -205,15 +205,16 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #41
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #41
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %10, ptr noundef nonnull align 4 dereferenceable(16) %0, i64 16, i1 false), !tbaa.struct !236
-  %i.g = icmp eq i32 %2, 1                        ; 4 uses
-  %.sroa.059.0 = select i1 %i.g, float 0.000000e+00, float %7
-  %.sroa.661.0 = select i1 %i.g, float %7, float 0.000000e+00
-  %13 = load <4 x float>, ptr %10, align 16, !tbaa !190 ; 2 uses
-  %14 = insertelement <4 x float> poison, float %.sroa.059.0, i64 0
-  %15 = insertelement <4 x float> %14, float %.sroa.661.0, i64 1
-  %i.h = shufflevector <4 x float> %15, <4 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1> ; 2 uses
-  %i.i = fsub <4 x float> %13, %i.h
-  %i.j = fadd <4 x float> %13, %i.h
+  %i.g = icmp eq i32 %2, 1                        ; 3 uses
+  %13 = insertelement <2 x i1> poison, i1 %i.g, i64 0
+  %14 = shufflevector <2 x i1> %13, <2 x i1> poison, <2 x i32> zeroinitializer
+  %15 = insertelement <2 x float> <float 0.000000e+00, float poison>, float %7, i64 1
+  %16 = insertelement <2 x float> <float poison, float 0.000000e+00>, float %7, i64 0
+  %17 = select <2 x i1> %14, <2 x float> %15, <2 x float> %16
+  %i.h = shufflevector <2 x float> %17, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1> ; 2 uses
+  %18 = load <4 x float>, ptr %10, align 16, !tbaa !190 ; 2 uses
+  %i.i = fsub <4 x float> %18, %i.h
+  %i.j = fadd <4 x float> %18, %i.h
   %i.k = shufflevector <4 x float> %i.i, <4 x float> %i.j, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
   store <4 x float> %i.k, ptr %10, align 16, !tbaa !190
   %i.l = call noundef zeroext i1 @_ZN5ImGui14ButtonBehaviorERK6ImRectjPbS3_i(ptr noundef nonnull align 4 dereferenceable(16) %10, i32 noundef %1, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, i32 noundef 6144) ; 0 uses
@@ -616,8 +617,8 @@ bb.ai:                                            ; preds = %bb.ag, %bb.ah
 bb.aj:                                            ; preds = %bb.ai
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #41
   %i.he = shufflevector <2 x float> %i.fw, <2 x float> poison, <2 x i32> <i32 1, i32 1>
-  %41 = shufflevector <2 x float> %i.gv, <2 x float> poison, <2 x i32> <i32 poison, i32 0>
-  %42 = insertelement <2 x float> %41, float %i.gw, i64 0
+  %41 = insertelement <2 x float> poison, float %i.gw, i64 0
+  %42 = shufflevector <2 x float> %41, <2 x float> %i.gv, <2 x i32> <i32 0, i32 2>
   %i.hf = fmul <2 x float> %i.he, %42
   %i.hg = shufflevector <2 x float> %i.fw, <2 x float> poison, <2 x i32> zeroinitializer
   %i.hh = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.hg, <2 x float> %i.gv, <2 x float> %i.hf)

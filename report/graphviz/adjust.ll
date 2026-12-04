@@ -205,10 +205,10 @@ bb.h:                                             ; preds = %bb.g
 
 .lr.ph89:                                         ; preds = %bb.h
   %i.ca = fneg double %i.by
-  %i.cb = insertelement <2 x double> poison, double %i.ca, i64 0
-  %i.cc = insertelement <2 x double> %i.cb, double %i.bx, i64 1
-  %i.cd = insertelement <2 x double> poison, double %i.bx, i64 0
-  %i.ce = insertelement <2 x double> %i.cd, double %i.by, i64 1
+  %i.cb = insertelement <2 x double> poison, double %i.bx, i64 0
+  %i.cc = insertelement <2 x double> %i.cb, double %i.by, i64 1
+  %i.cd = insertelement <2 x double> poison, double %i.ca, i64 0
+  %i.ce = insertelement <2 x double> %i.cd, double %i.bx, i64 1
   br label %bb.i
 
 bb.i:                                             ; preds = %.lr.ph89, %bb.i
@@ -220,9 +220,9 @@ bb.i:                                             ; preds = %.lr.ph89, %bb.i
   %i.cj = load <2 x double>, ptr %i.ci, align 8, !tbaa !34
   %i.ck = fsub <2 x double> %i.cj, %i.bw          ; 2 uses
   %i.cl = shufflevector <2 x double> %i.ck, <2 x double> poison, <2 x i32> <i32 1, i32 1>
-  %i.cm = fmul <2 x double> %i.cl, %i.cc
+  %i.cm = fmul <2 x double> %i.cl, %i.ce
   %i.cn = shufflevector <2 x double> %i.ck, <2 x double> poison, <2 x i32> zeroinitializer
-  %i.co = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.cn, <2 x double> %i.ce, <2 x double> %i.cm)
+  %i.co = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.cn, <2 x double> %i.cc, <2 x double> %i.cm)
   %i.cp = fadd <2 x double> %i.bw, %i.co
   store <2 x double> %i.cp, ptr %i.ci, align 8, !tbaa !34
   %i.cq = tail call ptr @agnxtnode(ptr noundef %0, ptr noundef nonnull %.287) #21 ; 2 uses

@@ -171,20 +171,29 @@ bb.k:                                             ; preds = %bb.c
   %i.bs = fmul float %11, 2.500000e-01
   %i.bt = fmul float %11, %i.bs                   ; 3 uses
   %i.bu = fmul float %i.bt, -2.000000e+00
-  %14 = fmul float %10, %10
-  %15 = tail call float @llvm.fmuladd.f32(float %8, float %8, float %14)
-  %16 = fmul float %15, %i.bt                     ; 3 uses
-  %17 = fmul float %9, %10
-  %18 = tail call float @llvm.fmuladd.f32(float %7, float %8, float %17)
-  %19 = fmul float %18, %i.bu                     ; 2 uses
+  %14 = insertelement <2 x float> poison, float %10, i64 0
+  %15 = shufflevector <2 x float> %14, <2 x float> poison, <2 x i32> zeroinitializer
+  %16 = insertelement <2 x float> poison, float %9, i64 0
+  %17 = insertelement <2 x float> %16, float %10, i64 1
+  %18 = fmul <2 x float> %15, %17
+  %19 = insertelement <2 x float> poison, float %8, i64 0
+  %20 = shufflevector <2 x float> %19, <2 x float> poison, <2 x i32> zeroinitializer
+  %21 = insertelement <2 x float> poison, float %7, i64 0
+  %22 = insertelement <2 x float> %21, float %8, i64 1
+  %23 = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %20, <2 x float> %22, <2 x float> %18)
+  %24 = insertelement <2 x float> poison, float %i.bu, i64 0
+  %25 = insertelement <2 x float> %24, float %i.bt, i64 1
+  %26 = fmul <2 x float> %23, %25                 ; 2 uses
   %i.bv = fmul float %9, %9
   %i.bw = tail call float @llvm.fmuladd.f32(float %7, float %7, float %i.bv)
   %i.bx = fmul float %i.bw, %i.bt
-  %i.by = fmul float %16, 7.500000e-01            ; 3 uses
-  %i.bz = fsub float %19, %16
+  %27 = extractelement <2 x float> %26, i64 1     ; 3 uses
+  %i.by = fmul float %27, 7.500000e-01            ; 3 uses
+  %28 = extractelement <2 x float> %26, i64 0     ; 2 uses
+  %i.bz = fsub float %28, %27
   %i.ca = fmul float %i.bz, f0x3F5DB3D7           ; 5 uses
-  %i.cb = fmul float %19, -5.000000e-01
-  %i.cc = tail call float @llvm.fmuladd.f32(float %16, float 2.500000e-01, float %i.cb)
+  %i.cb = fmul float %28, -5.000000e-01
+  %i.cc = tail call float @llvm.fmuladd.f32(float %27, float 2.500000e-01, float %i.cb)
   %i.cd = fadd float %i.bx, %i.cc                 ; 3 uses
   %i.ce = fsub float %i.by, %i.cd                 ; 2 uses
   %i.cf = fmul float %i.ce, %i.ce
@@ -409,20 +418,29 @@ bb.a:
   %i.a = fmul float %8, 2.500000e-01
   %i.b = fmul float %8, %i.a                      ; 3 uses
   %i.c = fmul float %i.b, -2.000000e+00
-  %11 = fmul float %7, %7
-  %12 = tail call float @llvm.fmuladd.f32(float %5, float %5, float %11)
-  %13 = fmul float %12, %i.b                      ; 3 uses
-  %14 = fmul float %6, %7
-  %15 = tail call float @llvm.fmuladd.f32(float %4, float %5, float %14)
-  %16 = fmul float %15, %i.c                      ; 2 uses
+  %11 = insertelement <2 x float> poison, float %7, i64 0
+  %12 = shufflevector <2 x float> %11, <2 x float> poison, <2 x i32> zeroinitializer
+  %13 = insertelement <2 x float> poison, float %6, i64 0
+  %14 = insertelement <2 x float> %13, float %7, i64 1
+  %15 = fmul <2 x float> %12, %14
+  %16 = insertelement <2 x float> poison, float %5, i64 0
+  %17 = shufflevector <2 x float> %16, <2 x float> poison, <2 x i32> zeroinitializer
+  %18 = insertelement <2 x float> poison, float %4, i64 0
+  %19 = insertelement <2 x float> %18, float %5, i64 1
+  %20 = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %17, <2 x float> %19, <2 x float> %15)
+  %21 = insertelement <2 x float> poison, float %i.c, i64 0
+  %22 = insertelement <2 x float> %21, float %i.b, i64 1
+  %23 = fmul <2 x float> %20, %22                 ; 2 uses
   %i.d = fmul float %6, %6
   %i.e = tail call float @llvm.fmuladd.f32(float %4, float %4, float %i.d)
   %i.f = fmul float %i.e, %i.b
-  %i.g = fmul float %13, 7.500000e-01             ; 3 uses
-  %i.h = fsub float %16, %13
+  %24 = extractelement <2 x float> %23, i64 1     ; 3 uses
+  %i.g = fmul float %24, 7.500000e-01             ; 3 uses
+  %25 = extractelement <2 x float> %23, i64 0     ; 2 uses
+  %i.h = fsub float %25, %24
   %i.i = fmul float %i.h, f0x3F5DB3D7             ; 5 uses
-  %i.j = fmul float %16, -5.000000e-01
-  %i.k = tail call float @llvm.fmuladd.f32(float %13, float 2.500000e-01, float %i.j)
+  %i.j = fmul float %25, -5.000000e-01
+  %i.k = tail call float @llvm.fmuladd.f32(float %24, float 2.500000e-01, float %i.j)
   %i.l = fadd float %i.f, %i.k                    ; 3 uses
   %i.m = fsub float %i.g, %i.l                    ; 2 uses
   %i.n = fmul float %i.m, %i.m
@@ -825,10 +843,10 @@ declare i8 @llvm.smin.i8(i8, i8) #5
 declare float @llvm.sqrt.f32(float) #5
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare float @llvm.vector.reduce.fadd.v2f32(float, <2 x float>) #5
+declare <2 x float> @llvm.fmuladd.v2f32(<2 x float>, <2 x float>, <2 x float>) #5
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x float> @llvm.fmuladd.v2f32(<2 x float>, <2 x float>, <2 x float>) #5
+declare float @llvm.vector.reduce.fadd.v2f32(float, <2 x float>) #5
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x float> @llvm.fmuladd.v4f32(<4 x float>, <4 x float>, <4 x float>) #5

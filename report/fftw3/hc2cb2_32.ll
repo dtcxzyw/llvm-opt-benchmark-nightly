@@ -200,8 +200,6 @@ begin_hunk_0_@hc2cb2_32:bb.a
   %i.wy = fneg <2 x double> %i.wx
   %i.wz = shufflevector <2 x double> %i.wx, <2 x double> %i.wy, <2 x i32> <i32 1, i32 2>
   %i.xa = shufflevector <2 x double> %i.eg, <2 x double> poison, <2 x i32> <i32 1, i32 0> ; 2 uses
-  %shift1544 = shufflevector <2 x double> %i.ds, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %foldExtExtBinop1545 = fadd <2 x double> %shift1544, %i.eg ; 2 uses
   %i.xb = shufflevector <2 x double> %i.ri, <2 x double> %i.rv, <2 x i32> <i32 0, i32 3>
   %i.xc = shufflevector <2 x double> %i.rv, <2 x double> %i.ri, <2 x i32> <i32 0, i32 3>
   %i.xd = fsub <2 x double> %i.xb, %i.xc
@@ -225,12 +223,14 @@ begin_hunk_0_@hc2cb2_32:bb.a
   %i.xv = extractelement <2 x double> %i.xu, i64 0 ; 2 uses
   %i.xw = extractelement <2 x double> %i.xu, i64 1 ; 2 uses
   %i.xx = fsub double %i.xv, %i.xw                ; 2 uses
-  %9 = fadd double %i.xv, %i.xw                   ; 2 uses
   %i.xy = fmul <2 x double> %i.xr, splat (double f0xBFEF6297CFF75CB0)
   %i.xz = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.xs, <2 x double> splat (double f0x3FC8F8B83C69A60B), <2 x double> %i.xy) ; 2 uses
   %i.ya = extractelement <2 x double> %i.xz, i64 0 ; 2 uses
   %i.yb = extractelement <2 x double> %i.xz, i64 1 ; 2 uses
-  %i.yc = fadd double %i.ya, %i.yb                ; 2 uses
+  %9 = fadd double %i.ya, %i.yb                   ; 2 uses
+  %shift1544 = shufflevector <2 x double> %i.ds, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
+  %foldExtExtBinop1545 = fadd <2 x double> %shift1544, %i.eg ; 2 uses
+  %i.yc = fadd double %i.xv, %i.xw                ; 2 uses
   %i.yd = fsub double %i.ya, %i.yb                ; 2 uses
   %shift1547 = shufflevector <2 x double> %i.eg, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
   %foldExtExtBinop1548 = fsub <2 x double> %i.ds, %shift1547
@@ -421,8 +421,8 @@ begin_hunk_0_@hc2cb2_32:bb.a
   %i.ady = shufflevector <2 x double> %i.abd, <2 x double> poison, <2 x i32> <i32 1, i32 0>
   %i.adz = shufflevector <2 x double> %i.up, <2 x double> %foldExtExtBinop1538, <2 x i32> <i32 0, i32 2>
   %i.aea = fmul <2 x double> %i.ady, %i.adz
-  %10 = extractelement <2 x double> %i.zm, i64 1  ; 2 uses
-  %11 = extractelement <2 x double> %i.zm, i64 0  ; 2 uses
+  %10 = shufflevector <2 x double> %i.zm, <2 x double> poison, <2 x i32> <i32 1, i32 1>
+  %11 = shufflevector <2 x double> %i.zm, <2 x double> poison, <2 x i32> zeroinitializer
   %i.aeb = fsub <2 x double> %i.ua, %i.ui         ; 3 uses
   %i.aec = shufflevector <2 x double> %i.er, <2 x double> %i.el, <2 x i32> <i32 1, i32 2>
   %i.aed = shufflevector <2 x double> %i.el, <2 x double> %i.er, <2 x i32> <i32 1, i32 2>
@@ -545,42 +545,46 @@ begin_hunk_0_@hc2cb2_32:bb.a
   %i.ahv = extractelement <2 x double> %foldExtExtBinop1575, i64 1 ; 2 uses
   %i.ahw = fadd double %i.ahv, %i.ye              ; 2 uses
   %i.ahx = fsub double %i.ahv, %i.ye              ; 2 uses
-  %i.ahy = fsub double %i.aht, %i.yc              ; 2 uses
+  %i.ahy = fsub double %i.aht, %9                 ; 2 uses
   %i.ahz = fsub double %i.ahw, %i.xx              ; 2 uses
   %i.aia = fneg double %i.ahz
   %i.aib = fmul double %i.vs, %i.aia
   %i.aic = tail call double @llvm.fmuladd.f64(double %i.vo, double %i.ahy, double %i.aib)
   %i.aid = fmul double %i.vo, %i.ahz
   %i.aie = tail call double @llvm.fmuladd.f64(double %i.vs, double %i.ahy, double %i.aid)
-  %i.aif = fadd double %i.ahu, %9                 ; 2 uses
+  %i.aif = fadd double %i.ahu, %i.yc              ; 2 uses
   %i.aig = fsub double %i.ahx, %i.yd              ; 2 uses
   %i.aih = fneg double %i.aig
   %i.aii = fmul double %i.vt, %i.aih
   %i.aij = tail call double @llvm.fmuladd.f64(double %i.vp, double %i.aif, double %i.aii)
   %i.aik = fmul double %i.vt, %i.aif
   %i.ail = tail call double @llvm.fmuladd.f64(double %i.vp, double %i.aig, double %i.aik)
-  %i.aim = fadd double %i.aht, %i.yc              ; 2 uses
+  %i.aim = fadd double %i.aht, %9                 ; 2 uses
   %i.ain = fadd double %i.ahw, %i.xx              ; 2 uses
   %i.aio = fneg double %i.ain
-  %i.aip = fsub double %i.ahu, %9                 ; 2 uses
+  %i.aip = fsub double %i.ahu, %i.yc              ; 2 uses
   %i.aiq = fadd double %i.ahx, %i.yd              ; 2 uses
   %i.air = fneg double %i.aiq
+  %12 = insertelement <2 x double> poison, double %i.air, i64 0
+  %13 = insertelement <2 x double> %12, double %i.aip, i64 1
+  %14 = insertelement <2 x double> poison, double %i.aip, i64 0
+  %15 = insertelement <2 x double> %14, double %i.aiq, i64 1
   %i.ais = fmul double %i.abk, %i.aio
   %i.ait = tail call double @llvm.fmuladd.f64(double %i.abg, double %i.aim, double %i.ais)
   %i.aiu = fmul double %i.abg, %i.ain
   %i.aiv = tail call double @llvm.fmuladd.f64(double %i.abk, double %i.aim, double %i.aiu)
-  %12 = fmul double %10, %i.air
-  %13 = tail call double @llvm.fmuladd.f64(double %11, double %i.aip, double %12)
-  %14 = fmul double %10, %i.aip
-  %15 = tail call double @llvm.fmuladd.f64(double %11, double %i.aiq, double %14)
+  %16 = fmul <2 x double> %10, %13
+  %17 = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %11, <2 x double> %15, <2 x double> %16) ; 2 uses
+  %18 = extractelement <2 x double> %17, i64 0
+  %19 = extractelement <2 x double> %17, i64 1
   store double %i.aic, ptr %i.gq, align 8, !tbaa !13
   store double %i.aie, ptr %i.at, align 8, !tbaa !13
   store double %i.aij, ptr %i.gb, align 8, !tbaa !13
   store double %i.ail, ptr %i.v, align 8, !tbaa !13
   store double %i.ait, ptr %i.gy, align 8, !tbaa !13
   store double %i.aiv, ptr %i.bf, align 8, !tbaa !13
-  store double %13, ptr %i.gi, align 8, !tbaa !13
-  store double %15, ptr %i.ah, align 8, !tbaa !13
+  store double %18, ptr %i.gi, align 8, !tbaa !13
+  store double %19, ptr %i.ah, align 8, !tbaa !13
   store double %i.afe, ptr %i.cb, align 8, !tbaa !13
   store double %i.aff, ptr %i.fw, align 8, !tbaa !13
   store double %i.afn, ptr %i.cz, align 8, !tbaa !13

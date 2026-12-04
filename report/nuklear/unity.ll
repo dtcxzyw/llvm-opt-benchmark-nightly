@@ -205,7 +205,7 @@ bb.a:
 ; Function Attrs: nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
 define i32 @stbtt_PackFontRangesGatherRects(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef captures(none) %2, i32 noundef %3, ptr nofree noundef writeonly captures(none) %4) local_unnamed_addr #19 {
 bb.a:
-  %5 = alloca %struct.stbtt__csctx, align 8       ; 9 uses
+  %5 = alloca %struct.stbtt__csctx, align 8       ; 6 uses
   %i.a = icmp sgt i32 %3, 0
   br i1 %i.a, label %.lr.ph92, label %._crit_edge93
 
@@ -216,10 +216,7 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 36 ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 76
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 24
-  %7 = getelementptr inbounds nuw i8, ptr %5, i64 32
-  %8 = getelementptr inbounds nuw i8, ptr %5, i64 28
-  %i.h = getelementptr inbounds nuw i8, ptr %5, i64 36
+  %i.h = getelementptr inbounds nuw i8, ptr %5, i64 24
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 20
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 60
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 32
@@ -365,15 +362,11 @@ bb.m:                                             ; preds = %bb.l
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %5, i8 0, i64 56, i1 false)
   store i32 1, ptr %5, align 8
   %i.cl = call fastcc i32 @stbtt__run_charstring(ptr noundef nonnull readonly %1, i32 noundef %i.ca, ptr noundef %5)
-  %.not17.i.i = icmp eq i32 %i.cl, 0              ; 4 uses
-  %9 = load i32, ptr %6, align 8
-  %10 = select i1 %.not17.i.i, i32 0, i32 %9
-  %11 = load i32, ptr %7, align 8
-  %12 = select i1 %.not17.i.i, i32 0, i32 %11
-  %13 = load i32, ptr %8, align 4
-  %14 = select i1 %.not17.i.i, i32 0, i32 %13
-  %15 = load i32, ptr %i.h, align 4
-  %16 = select i1 %.not17.i.i, i32 0, i32 %15
+  %.not17.i.i = icmp eq i32 %i.cl, 0
+  %6 = load <4 x i32>, ptr %i.h, align 8
+  %7 = insertelement <4 x i1> poison, i1 %.not17.i.i, i64 0
+  %8 = shufflevector <4 x i1> %7, <4 x i1> poison, <4 x i32> zeroinitializer
+  %9 = select <4 x i1> %8, <4 x i32> zeroinitializer, <4 x i32> %6
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #50
   %i.cm = load <2 x i32>, ptr %i.e, align 4, !tbaa !55
   %.pre104.pre.pre = load i32, ptr %i.bg, align 8, !tbaa !316
@@ -443,63 +436,33 @@ bb.s:                                             ; preds = %bb.r, %bb.q
 
 bb.t:                                             ; preds = %bb.s
   %i.dw = zext nneg i32 %.023.i.i to i64
-  %17 = getelementptr inbounds nuw i8, ptr %i.cs, i64 %i.dw ; 8 uses
-  %18 = getelementptr inbounds nuw i8, ptr %17, i64 2
-  %.val42.i = load i8, ptr %18, align 1, !tbaa !56
-  %19 = getelementptr i8, ptr %17, i64 3
-  %.val43.i = load i8, ptr %19, align 1, !tbaa !56
-  %20 = zext i8 %.val42.i to i16
-  %21 = shl nuw i16 %20, 8
-  %22 = zext i8 %.val43.i to i16
-  %23 = or disjoint i16 %21, %22
-  %24 = sext i16 %23 to i32
-  %25 = getelementptr inbounds nuw i8, ptr %17, i64 4
-  %.val40.i = load i8, ptr %25, align 1, !tbaa !56
-  %26 = getelementptr i8, ptr %17, i64 5
-  %.val41.i = load i8, ptr %26, align 1, !tbaa !56
-  %27 = zext i8 %.val40.i to i16
-  %28 = shl nuw i16 %27, 8
-  %29 = zext i8 %.val41.i to i16
-  %30 = or disjoint i16 %28, %29
-  %31 = sext i16 %30 to i32
-  %32 = getelementptr inbounds nuw i8, ptr %17, i64 6
-  %.val38.i = load i8, ptr %32, align 1, !tbaa !56
-  %i.dx = getelementptr i8, ptr %17, i64 7
-  %.val39.i = load i8, ptr %i.dx, align 1, !tbaa !56
-  %33 = zext i8 %.val38.i to i16
-  %34 = shl nuw i16 %33, 8
-  %35 = zext i8 %.val39.i to i16
-  %36 = or disjoint i16 %34, %35
-  %37 = sext i16 %36 to i32
-  %i.dy = getelementptr inbounds nuw i8, ptr %17, i64 8
-  %.val.i63 = load i8, ptr %i.dy, align 1, !tbaa !56
-  %38 = getelementptr i8, ptr %17, i64 9
-  %.val37.i = load i8, ptr %38, align 1, !tbaa !56
-  %39 = zext i8 %.val.i63 to i16
-  %40 = shl nuw i16 %39, 8
-  %41 = zext i8 %.val37.i to i16
-  %42 = or disjoint i16 %40, %41
-  %43 = sext i16 %42 to i32
+  %i.dx = getelementptr inbounds nuw i8, ptr %i.cs, i64 %i.dw
+  %i.dy = getelementptr inbounds nuw i8, ptr %i.dx, i64 2
+  %10 = load <8 x i8>, ptr %i.dy, align 1, !tbaa !56 ; 2 uses
+  %11 = shufflevector <8 x i8> %10, <8 x i8> poison, <4 x i32> <i32 0, i32 4, i32 2, i32 6>
+  %12 = zext <4 x i8> %11 to <4 x i16>
+  %13 = shl nuw <4 x i16> %12, splat (i16 8)
+  %14 = shufflevector <8 x i8> %10, <8 x i8> poison, <4 x i32> <i32 1, i32 5, i32 3, i32 7>
+  %15 = zext <4 x i8> %14 to <4 x i16>
+  %16 = or disjoint <4 x i16> %13, %15
+  %17 = sext <4 x i16> %16 to <4 x i32>
   br label %stbtt_GetGlyphBox.exit
 
 stbtt_GetGlyphBox.exit:                           ; preds = %bb.t, %bb.m
   %.pre104.pre = phi i32 [ %.pre104.pre116, %bb.t ], [ %.pre104.pre.pre, %bb.m ] ; 2 uses
-  %.077 = phi i32 [ %24, %bb.t ], [ %10, %bb.m ]
-  %.076 = phi i32 [ %31, %bb.t ], [ %12, %bb.m ]
-  %.075 = phi i32 [ %37, %bb.t ], [ %14, %bb.m ]
-  %.074 = phi i32 [ %43, %bb.t ], [ %16, %bb.m ]
+  %18 = phi <4 x i32> [ %17, %bb.t ], [ %9, %bb.m ] ; 3 uses
   %i.dz = phi <2 x i32> [ %i.bq, %bb.t ], [ %i.cm, %bb.m ] ; 2 uses
-  %44 = sub nsw i32 0, %.074
-  %45 = sub nsw i32 0, %.076
-  %46 = insertelement <2 x i32> poison, i32 %.077, i64 0
-  %47 = insertelement <2 x i32> %46, i32 %44, i64 1
-  %i.ea = sitofp <2 x i32> %47 to <2 x float>
+  %19 = shufflevector <4 x i32> %18, <4 x i32> poison, <2 x i32> <i32 2, i32 3>
+  %20 = sub nsw <2 x i32> zeroinitializer, %19    ; 2 uses
+  %21 = shufflevector <4 x i32> %18, <4 x i32> poison, <2 x i32> <i32 0, i32 poison>
+  %22 = shufflevector <2 x i32> %21, <2 x i32> %20, <2 x i32> <i32 0, i32 3>
+  %i.ea = sitofp <2 x i32> %22 to <2 x float>
   %i.eb = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.ea, <2 x float> %i.cj, <2 x float> zeroinitializer)
   %i.ec = call <2 x float> @llvm.floor.v2f32(<2 x float> %i.eb)
   %i.ed = fptosi <2 x float> %i.ec to <2 x i32>
-  %48 = insertelement <2 x i32> poison, i32 %.075, i64 0
-  %49 = insertelement <2 x i32> %48, i32 %45, i64 1
-  %i.ee = sitofp <2 x i32> %49 to <2 x float>
+  %23 = shufflevector <4 x i32> %18, <4 x i32> poison, <2 x i32> <i32 1, i32 poison>
+  %24 = shufflevector <2 x i32> %23, <2 x i32> %20, <2 x i32> <i32 0, i32 2>
+  %i.ee = sitofp <2 x i32> %24 to <2 x float>
   %i.ef = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.ee, <2 x float> %i.cj, <2 x float> zeroinitializer)
   %i.eg = call <2 x float> @llvm.ceil.v2f32(<2 x float> %i.ef)
   %i.eh = fptosi <2 x float> %i.eg to <2 x i32>
@@ -902,6 +865,7 @@ stbtt__ray_intersect_bezier.exit.i:               ; preds = %bb.am, %.thread21.i
 
 stbtt__compute_crossings_x.exit:                  ; preds = %.thread.i
   %i.ki = icmp eq i32 %.9.i.fr, 0
+  %10 = insertelement <2 x float> poison, float %i.du, i64 0
   br label %.lr.ph530
 
 .lr.ph530:                                        ; preds = %stbtt__compute_crossings_x.exit, %.thread
@@ -938,8 +902,7 @@ bb.ao:                                            ; preds = %bb.an
   %i.lc = insertelement <2 x float> %i.km, float %i.dk, i64 0
   %i.ld = fsub <2 x float> %i.lb, %i.lc           ; 5 uses
   %i.le = insertelement <2 x float> %i.km, float %i.kw, i64 1
-  %10 = shufflevector <2 x float> %i.km, <2 x float> poison, <2 x i32> <i32 poison, i32 0>
-  %11 = insertelement <2 x float> %10, float %i.du, i64 0
+  %11 = shufflevector <2 x float> %10, <2 x float> %i.km, <2 x i32> <i32 0, i32 2>
   %i.lf = fsub <2 x float> %i.le, %11             ; 5 uses
   %i.lg = fneg <2 x float> %i.lf
   %i.lh = shufflevector <2 x float> %i.ld, <2 x float> %i.lg, <2 x i32> <i32 0, i32 2>
@@ -1066,13 +1029,14 @@ bb.aw:                                            ; preds = %bb.av
   %sqrtf = call float @sqrtf(float noundef %i.oq) #50 ; 2 uses
   %i.os = fneg float %i.og
   %i.ot = fmul float %i.ob, 2.000000e+00
-  %12 = fsub float %i.os, %sqrtf
-  %13 = fsub float %sqrtf, %i.og
-  %i.ou = insertelement <2 x float> poison, float %i.ot, i64 0
-  %14 = shufflevector <2 x float> %i.ou, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.ov = insertelement <2 x float> poison, float %12, i64 0
-  %15 = insertelement <2 x float> %i.ov, float %13, i64 1
-  %i.ow = fdiv <2 x float> %15, %14               ; 2 uses
+  %12 = insertelement <2 x float> poison, float %i.os, i64 0
+  %13 = insertelement <2 x float> %12, float %sqrtf, i64 1
+  %14 = insertelement <2 x float> poison, float %sqrtf, i64 0
+  %i.ou = insertelement <2 x float> %14, float %i.og, i64 1
+  %15 = fsub <2 x float> %13, %i.ou
+  %i.ov = insertelement <2 x float> poison, float %i.ot, i64 0
+  %16 = shufflevector <2 x float> %i.ov, <2 x float> poison, <2 x i32> zeroinitializer
+  %i.ow = fdiv <2 x float> %15, %16               ; 2 uses
   %i.ox = extractelement <2 x float> %i.ow, i64 0
   %i.oy = extractelement <2 x float> %i.ow, i64 1
   br label %stbtt__solve_cubic.exit

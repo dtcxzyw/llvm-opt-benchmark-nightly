@@ -205,19 +205,17 @@ bb.q:                                             ; preds = %bb.p
 
 bb.r:                                             ; preds = %bb.p, %bb.q
   %.0 = phi nsz float [ %i.fa, %bb.q ], [ %i.et, %bb.p ]
-  %i.fb = phi <2 x float> [ %i.ex, %bb.q ], [ %i.ev, %bb.p ] ; 4 uses
-  %i.fc = phi <2 x float> [ %i.ev, %bb.q ], [ %i.ex, %bb.p ] ; 4 uses
-  %i.fd = phi <2 x float> [ %i.ez, %bb.q ], [ %i.ey, %bb.p ]
-  %i.fe = phi <2 x float> [ %i.ey, %bb.q ], [ %i.ez, %bb.p ]
+  %i.fb = phi <2 x float> [ %i.ex, %bb.q ], [ %i.ev, %bb.p ] ; 2 uses
+  %i.fc = phi <2 x float> [ %i.ev, %bb.q ], [ %i.ex, %bb.p ] ; 2 uses
+  %i.fd = phi <2 x float> [ %i.ez, %bb.q ], [ %i.ey, %bb.p ] ; 2 uses
+  %i.fe = phi <2 x float> [ %i.ey, %bb.q ], [ %i.ez, %bb.p ] ; 2 uses
   %sincos.i = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %.0) ; 2 uses
   %sin.i = extractvalue { float, float } %sincos.i, 0 ; 2 uses
   %cos.i = extractvalue { float, float } %sincos.i, 1 ; 2 uses
-  %13 = shufflevector <2 x float> %i.fb, <2 x float> %i.fc, <2 x i32> <i32 0, i32 3>
   %i.ff = fmul reassoc nsz arcp contract afn <2 x float> %i.fc, %i.fc ; 3 uses
-  %i.fg = fmul reassoc nsz arcp contract afn <2 x float> %i.fe, %13
-  %14 = shufflevector <2 x float> %i.fc, <2 x float> %i.fb, <2 x i32> <i32 0, i32 3>
+  %i.fg = fmul reassoc nsz arcp contract afn <2 x float> %i.fe, %i.fe
   %i.fh = fmul reassoc nsz arcp contract afn <2 x float> %i.fb, %i.fb ; 3 uses
-  %i.fi = fmul reassoc nsz arcp contract afn <2 x float> %i.fd, %14
+  %i.fi = fmul reassoc nsz arcp contract afn <2 x float> %i.fd, %i.fd
   %.not.i129 = icmp eq i64 %i.cv, 0
   br i1 %.not.i129, label %_fill_mask.exit, label %.lr.ph.i
 

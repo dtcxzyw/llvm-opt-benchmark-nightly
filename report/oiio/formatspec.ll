@@ -205,7 +205,7 @@ bb.a:
   %83 = alloca %"class.OpenImageIO::v3_1::basic_string_view", align 8 ; 3 uses
   %84 = alloca %"class.OpenImageIO::v3_1::basic_string_view", align 8 ; 3 uses
   %85 = alloca %"class.OpenImageIO::v3_1::basic_string_view", align 8 ; 3 uses
-  %i.c = alloca [6 x i32], align 16               ; 5 uses
+  %i.c = alloca [6 x i32], align 16               ; 6 uses
   %86 = alloca %"class.OpenImageIO::v3_1::basic_string_view", align 8 ; 3 uses
   %87 = alloca %"class.OpenImageIO::v3_1::basic_string_view", align 8 ; 3 uses
   %88 = alloca %"class.OpenImageIO::v3_1::basic_string_view", align 8 ; 3 uses
@@ -213,7 +213,7 @@ bb.a:
   %89 = alloca %"class.OpenImageIO::v3_1::basic_string_view", align 8 ; 3 uses
   %90 = alloca %"class.OpenImageIO::v3_1::basic_string_view", align 8 ; 3 uses
   %91 = alloca %"class.OpenImageIO::v3_1::basic_string_view", align 8 ; 3 uses
-  %i.e = alloca [6 x i32], align 16               ; 5 uses
+  %i.e = alloca [6 x i32], align 16               ; 6 uses
   %92 = alloca %"class.OpenImageIO::v3_1::basic_string_view", align 8 ; 3 uses
   %.sroa.0670.0.extract.trunc = trunc i64 %3 to i8 ; 25 uses
   %.sroa.52.0.extract.shift = lshr i64 %3, 8
@@ -616,17 +616,27 @@ _ZN11OpenImageIO4v3_1eqERKNS0_8TypeDescENS1_8BASETYPEE.exit437.thread: ; preds =
 bb.am:                                            ; preds = %_ZN11OpenImageIO4v3_1eqENS0_17basic_string_viewIcSt11char_traitsIcEEES4_.exit434._crit_edge, %_ZN11OpenImageIO4v3_1eqERKNS0_8TypeDescENS1_8BASETYPEE.exit437.thread
   %i.vi = phi i64 [ %.pre1111, %_ZN11OpenImageIO4v3_1eqENS0_17basic_string_viewIcSt11char_traitsIcEEES4_.exit434._crit_edge ], [ %.pre1112, %_ZN11OpenImageIO4v3_1eqERKNS0_8TypeDescENS1_8BASETYPEE.exit437.thread ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #39
-  %i.vj = getelementptr inbounds nuw i8, ptr %i.c, i64 8
+  %i.vj = getelementptr inbounds nuw i8, ptr %i.c, i64 4
   %i.vk = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %93 = load <4 x i32>, ptr %0, align 8
-  %i.vl = load <2 x i32>, ptr %0, align 8, !tbaa !84
-  store <2 x i32> %i.vl, ptr %i.c, align 16, !tbaa !84
-  %94 = load <4 x i32>, ptr %i.vk, align 8, !tbaa !84 ; 2 uses
-  %95 = shufflevector <4 x i32> %93, <4 x i32> %94, <4 x i32> <i32 poison, i32 0, i32 1, i32 4>
-  %i.vm = insertelement <4 x i32> %95, i32 0, i64 0
-  %96 = add <4 x i32> %i.vm, <i32 0, i32 -1, i32 -1, i32 -1>
-  %97 = add <4 x i32> %94, %96
-  store <4 x i32> %97, ptr %i.vj, align 8, !tbaa !84
+  %93 = load i32, ptr %i.vk, align 8, !tbaa !677  ; 2 uses
+  %94 = getelementptr inbounds nuw i8, ptr %0, i64 12
+  %i.vl = load <2 x i32>, ptr %0, align 8, !tbaa !84 ; 2 uses
+  %95 = load i32, ptr %0, align 8, !tbaa !675
+  store i32 %95, ptr %i.c, align 16, !tbaa !84
+  %96 = load <2 x i32>, ptr %94, align 4, !tbaa !84
+  %97 = add <2 x i32> %i.vl, splat (i32 -1)
+  %98 = add <2 x i32> %97, %96
+  %99 = shufflevector <2 x i32> %i.vl, <2 x i32> poison, <4 x i32> <i32 1, i32 poison, i32 poison, i32 poison>
+  %i.vm = insertelement <4 x i32> %99, i32 %93, i64 1
+  %100 = shufflevector <2 x i32> %98, <2 x i32> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %101 = shufflevector <4 x i32> %i.vm, <4 x i32> %100, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  store <4 x i32> %101, ptr %i.vj, align 4, !tbaa !84
+  %102 = getelementptr inbounds nuw i8, ptr %i.c, i64 20
+  %103 = getelementptr inbounds nuw i8, ptr %0, i64 20
+  %104 = load i32, ptr %103, align 4, !tbaa !669
+  %105 = add i32 %93, -1
+  %106 = add i32 %105, %104
+  store i32 %106, ptr %102, align 4, !tbaa !84
   %i.vn = load ptr, ptr %1, align 8, !tbaa !714
   store ptr %i.vn, ptr %86, align 8, !tbaa !714
   %i.vo = getelementptr inbounds nuw i8, ptr %86, i64 8
@@ -768,17 +778,27 @@ _ZN11OpenImageIO4v3_1eqERKNS0_8TypeDescENS1_8BASETYPEE.exit455.thread: ; preds =
 bb.ao:                                            ; preds = %_ZN11OpenImageIO4v3_1eqERKNS0_8TypeDescENS1_8BASETYPEE.exit455.thread, %_ZN11OpenImageIO4v3_1eqENS0_17basic_string_viewIcSt11char_traitsIcEEES4_.exit452
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #39
   %i.xq = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
-  %i.xr = getelementptr inbounds nuw i8, ptr %i.e, i64 8
+  %i.xr = getelementptr inbounds nuw i8, ptr %i.e, i64 4
   %i.xs = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %98 = load <4 x i32>, ptr %i.xq, align 8
-  %i.xt = load <2 x i32>, ptr %i.xq, align 8, !tbaa !84
-  store <2 x i32> %i.xt, ptr %i.e, align 16, !tbaa !84
-  %99 = load <4 x i32>, ptr %i.xs, align 8, !tbaa !84 ; 2 uses
-  %100 = shufflevector <4 x i32> %98, <4 x i32> %99, <4 x i32> <i32 poison, i32 0, i32 1, i32 4>
-  %i.xu = insertelement <4 x i32> %100, i32 0, i64 0
-  %101 = add <4 x i32> %i.xu, <i32 0, i32 -1, i32 -1, i32 -1>
-  %102 = add <4 x i32> %99, %101
-  store <4 x i32> %102, ptr %i.xr, align 8, !tbaa !84
+  %107 = load i32, ptr %i.xs, align 8, !tbaa !703 ; 2 uses
+  %108 = getelementptr inbounds nuw i8, ptr %0, i64 36
+  %i.xt = load <2 x i32>, ptr %i.xq, align 8, !tbaa !84 ; 2 uses
+  %109 = load i32, ptr %i.xq, align 8, !tbaa !701
+  store i32 %109, ptr %i.e, align 16, !tbaa !84
+  %110 = load <2 x i32>, ptr %108, align 4, !tbaa !84
+  %111 = add <2 x i32> %i.xt, splat (i32 -1)
+  %112 = add <2 x i32> %111, %110
+  %113 = shufflevector <2 x i32> %i.xt, <2 x i32> poison, <4 x i32> <i32 1, i32 poison, i32 poison, i32 poison>
+  %i.xu = insertelement <4 x i32> %113, i32 %107, i64 1
+  %114 = shufflevector <2 x i32> %112, <2 x i32> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %115 = shufflevector <4 x i32> %i.xu, <4 x i32> %114, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  store <4 x i32> %115, ptr %i.xr, align 4, !tbaa !84
+  %116 = getelementptr inbounds nuw i8, ptr %i.e, i64 20
+  %117 = getelementptr inbounds nuw i8, ptr %0, i64 44
+  %118 = load i32, ptr %117, align 4, !tbaa !741
+  %119 = add i32 %107, -1
+  %120 = add i32 %119, %118
+  store i32 %120, ptr %116, align 4, !tbaa !84
   %i.xv = load ptr, ptr %1, align 8, !tbaa !714
   store ptr %i.xv, ptr %92, align 8, !tbaa !714
   %i.xw = getelementptr inbounds nuw i8, ptr %92, i64 8

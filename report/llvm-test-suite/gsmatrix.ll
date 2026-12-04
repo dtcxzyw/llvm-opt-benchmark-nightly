@@ -203,7 +203,7 @@ bb.d:                                             ; preds = %.sink.split, %bb.c
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable
 define dso_local range(i32 -23, 1) i32 @gs_bbox_transform_inverse(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef writeonly captures(none) %2) local_unnamed_addr #3 !guid !41 {
 bb.a:
-  %i.a = load <2 x float>, ptr %0, align 4, !tbaa !10 ; 3 uses
+  %i.a = load <2 x float>, ptr %0, align 4, !tbaa !10 ; 4 uses
   %i.b = fpext <2 x float> %i.a to <2 x double>   ; 4 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.d = load i64, ptr %i.c, align 8, !tbaa !12   ; 2 uses
@@ -313,24 +313,30 @@ bb.g:                                             ; preds = %bb.a
 
 .thread.i49:                                      ; preds = %bb.f, %bb.e
   %.sroa.6.0.ph.ph = phi float [ %i.au, %bb.e ], [ %i.bi, %bb.f ]
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 12
+  %4 = load float, ptr %3, align 4, !tbaa !43
+  %5 = extractelement <2 x float> %i.a, i64 1
+  %6 = fsub float %4, %5
   %i.ci = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %3 = load <2 x float>, ptr %i.ci, align 4, !tbaa !10
-  %4 = fsub <2 x float> %3, %i.a                  ; 3 uses
+  %7 = load float, ptr %i.ci, align 4, !tbaa !44
+  %8 = extractelement <2 x float> %i.a, i64 0
+  %9 = fsub float %7, %8                          ; 2 uses
   %i.cj = fpext float %i.r to double
   %i.ck = insertelement <2 x float> %i.ad, float %i.i, i64 1
   %i.cl = fpext <2 x float> %i.ck to <2 x double> ; 2 uses
-  %i.cm = insertelement <2 x float> %4, float %i.i, i64 1
+  %10 = insertelement <2 x float> poison, float %9, i64 0
+  %i.cm = insertelement <2 x float> %10, float %i.i, i64 1
   %i.cn = fpext <2 x float> %i.cm to <2 x double>
-  %5 = shufflevector <2 x float> %4, <2 x float> poison, <2 x i32> <i32 poison, i32 0>
-  %i.co = insertelement <2 x float> %5, float %i.m, i64 0
+  %11 = insertelement <2 x float> poison, float %i.m, i64 0
+  %i.co = insertelement <2 x float> %11, float %9, i64 1
   %i.cp = fpext <2 x float> %i.co to <2 x double> ; 2 uses
   %i.cq = insertelement <2 x double> %i.cl, double 0.000000e+00, i64 1
   %i.cr = insertelement <2 x double> poison, double %i.cj, i64 0
   %i.cs = shufflevector <2 x double> %i.cr, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
   %i.ct = fpext float %i.k to double
-  %i.cu = insertelement <2 x float> poison, float %i.k, i64 1
-  %6 = shufflevector <2 x float> %i.cu, <2 x float> %4, <2 x i32> <i32 3, i32 1>
-  %i.cv = fpext <2 x float> %6 to <2 x double>    ; 2 uses
+  %i.cu = insertelement <2 x float> poison, float %6, i64 0
+  %12 = insertelement <2 x float> %i.cu, float %i.k, i64 1
+  %i.cv = fpext <2 x float> %12 to <2 x double>   ; 2 uses
   %i.cw = fneg double %i.ct
   %i.cx = insertelement <2 x double> <double -0.000000e+00, double poison>, double %i.cw, i64 1
   %i.cy = fmul <2 x double> %i.cx, %i.cp
@@ -381,7 +387,7 @@ gs_point_transform_inverse.exit:                  ; preds = %bb.b, %bb.h
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable
-define dso_local noundef i32 @gs_point_transform2fixed(ptr nofree noundef readonly captures(none) %0, double noundef %1, double noundef %2, ptr nofree noundef writeonly captures(none) initializes((0, 16)) %3) local_unnamed_addr #3 !guid !42 {
+define dso_local noundef i32 @gs_point_transform2fixed(ptr nofree noundef readonly captures(none) %0, double noundef %1, double noundef %2, ptr nofree noundef writeonly captures(none) initializes((0, 16)) %3) local_unnamed_addr #3 !guid !45 {
 bb.a:
   %i.a = load float, ptr %0, align 8, !tbaa !25
   %i.b = fpext float %i.a to double
@@ -389,7 +395,7 @@ bb.a:
   %i.d = fmul double %i.c, 4.096000e+03
   %i.e = fptosi double %i.d to i64
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 96
-  %i.g = load i64, ptr %i.f, align 8, !tbaa !43
+  %i.g = load i64, ptr %i.f, align 8, !tbaa !46
   %i.h = add nsw i64 %i.g, %i.e                   ; 2 uses
   store i64 %i.h, ptr %3, align 8, !tbaa !27
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 48
@@ -399,7 +405,7 @@ bb.a:
   %i.m = fmul double %i.l, 4.096000e+03
   %i.n = fptosi double %i.m to i64
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 104
-  %i.p = load i64, ptr %i.o, align 8, !tbaa !44
+  %i.p = load i64, ptr %i.o, align 8, !tbaa !47
   %i.q = add nsw i64 %i.p, %i.n                   ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   store i64 %i.q, ptr %i.r, align 8, !tbaa !29
@@ -443,7 +449,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable
-define dso_local noundef i32 @gs_distance_transform2fixed(ptr nofree noundef readonly captures(none) %0, double noundef %1, double noundef %2, ptr nofree noundef writeonly captures(none) initializes((0, 16)) %3) local_unnamed_addr #3 !guid !45 {
+define dso_local noundef i32 @gs_distance_transform2fixed(ptr nofree noundef readonly captures(none) %0, double noundef %1, double noundef %2, ptr nofree noundef writeonly captures(none) initializes((0, 16)) %3) local_unnamed_addr #3 !guid !48 {
 bb.a:
   %i.a = load float, ptr %0, align 8, !tbaa !25
   %i.b = fpext float %i.a to double
@@ -567,8 +573,11 @@ attributes #6 = { nounwind }
 !39 = !{i64 -1465732541988002438}
 !40 = !{i64 5078953745688401932}
 !41 = !{i64 841786913568315072}
-!42 = !{i64 6524887529194032472}
-!43 = !{!24, !11, i64 96}
-!44 = !{!24, !11, i64 104}
-!45 = !{i64 4771331705576736462}
+!42 = !{!"gs_rect_s", !21, i64 0, !21, i64 8}
+!43 = !{!42, !9, i64 12}
+!44 = !{!42, !9, i64 8}
+!45 = !{i64 6524887529194032472}
+!46 = !{!24, !11, i64 96}
+!47 = !{!24, !11, i64 104}
+!48 = !{i64 4771331705576736462}
 end_hunk_0

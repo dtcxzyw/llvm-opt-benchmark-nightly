@@ -205,14 +205,13 @@ bb.ej:                                            ; preds = %.lr.ph660
   %i.atn = shufflevector <2 x float> %i.arq, <2 x float> %i.arr, <8 x i32> <i32 0, i32 2, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.ato = shufflevector <8 x float> %i.atn, <8 x float> %i.ath, <8 x i32> <i32 0, i32 0, i32 0, i32 1, i32 1, i32 1, i32 8, i32 8>
   %i.atp = call <8 x float> @llvm.fmuladd.v8f32(<8 x float> %i.atm, <8 x float> %i.ato, <8 x float> %i.atj)
-  %29 = shufflevector <3 x float> %i.ass, <3 x float> poison, <8 x i32> <i32 poison, i32 poison, i32 2, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
-  %30 = shufflevector <4 x float> %i.asv, <4 x float> poison, <8 x i32> <i32 0, i32 3, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
-  %31 = shufflevector <8 x float> %30, <8 x float> %29, <8 x i32> <i32 0, i32 1, i32 10, i32 0, i32 1, i32 10, i32 0, i32 1>
+  %29 = shufflevector <4 x float> %i.asv, <4 x float> poison, <3 x i32> <i32 0, i32 3, i32 poison>
+  %30 = shufflevector <3 x float> %29, <3 x float> %i.ass, <8 x i32> <i32 0, i32 1, i32 5, i32 0, i32 1, i32 5, i32 0, i32 1>
   %i.atq = insertelement <8 x float> poison, float %i.ark, i64 0
   %i.atr = insertelement <8 x float> %i.atq, float %i.arn, i64 1
   %i.ats = insertelement <8 x float> %i.atr, float %i.arv, i64 2
   %i.att = shufflevector <8 x float> %i.ats, <8 x float> poison, <8 x i32> <i32 0, i32 0, i32 0, i32 1, i32 1, i32 1, i32 2, i32 2>
-  %i.atu = call <8 x float> @llvm.fmuladd.v8f32(<8 x float> %31, <8 x float> %i.att, <8 x float> %i.atp)
+  %i.atu = call <8 x float> @llvm.fmuladd.v8f32(<8 x float> %30, <8 x float> %i.att, <8 x float> %i.atp)
   store <8 x float> %i.atu, ptr %i.r, align 16, !tbaa !68
   %i.atv = fmul float %i.asu, %i.art
   %i.atw = extractelement <2 x float> %i.ars, i64 0

@@ -204,8 +204,8 @@ bb.b:                                             ; preds = %bb.a
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %3, i64 8
   %.pre = load double, ptr %.phi.trans.insert, align 8, !tbaa !83
   %.pre44 = load double, ptr %3, align 8, !tbaa !83
-  %i.r = insertelement <2 x double> poison, double %i.p, i64 0
-  %i.s = insertelement <2 x double> %i.r, double %i.o, i64 1
+  %i.r = insertelement <2 x double> poison, double %i.o, i64 0
+  %i.s = insertelement <2 x double> %i.r, double %i.p, i64 1
   br label %bb.g
 
 bb.c:                                             ; preds = %bb.b
@@ -239,8 +239,8 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d
-  %i.ad = insertelement <2 x double> poison, double %i.w, i64 0
-  %i.ae = insertelement <2 x double> %i.ad, double %i.v, i64 1
+  %i.ad = insertelement <2 x double> poison, double %i.v, i64 0
+  %i.ae = insertelement <2 x double> %i.ad, double %i.w, i64 1
   %i.af = fdiv <2 x double> %i.ae, splat (double 1.000000e+03)
   %i.ag = fdiv double %i.y, 1.000000e+03
   br label %bb.g
@@ -254,19 +254,21 @@ bb.g:                                             ; preds = %.thread, %bb.f
   %i.al = call double @cos(double noundef %i.ai) #11 ; 2 uses
   %i.am = call double @sin(double noundef %i.ah) #11 ; 2 uses
   %i.an = call double @cos(double noundef %i.ah) #11 ; 2 uses
-  %i.ao = fneg double %i.ak
+  %5 = fneg double %i.ak
+  %6 = extractelement <2 x double> %i.aj, i64 0
+  %i.ao = fneg double %6
   %i.ap = insertelement <2 x double> poison, double %i.an, i64 0
   %i.aq = insertelement <2 x double> %i.ap, double %i.am, i64 1 ; 2 uses
-  %i.ar = insertelement <2 x double> poison, double %i.ao, i64 0
+  %i.ar = insertelement <2 x double> poison, double %5, i64 0
   %i.as = shufflevector <2 x double> %i.ar, <2 x double> poison, <2 x i32> zeroinitializer
   %i.at = fmul <2 x double> %i.aq, %i.as
-  %i.au = insertelement <2 x double> %i.aj, double %i.am, i64 0
-  %5 = fneg <2 x double> %i.aj
-  %6 = shufflevector <2 x double> %5, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %i.av = insertelement <2 x double> %6, double %i.an, i64 1
-  %i.aw = fmul <2 x double> %i.au, %i.av
-  %7 = shufflevector <2 x double> %i.aj, <2 x double> poison, <2 x i32> zeroinitializer
-  %i.ax = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.at, <2 x double> %7, <2 x double> %i.aw)
+  %i.au = insertelement <2 x double> poison, double %i.am, i64 0
+  %7 = shufflevector <2 x double> %i.au, <2 x double> %i.aj, <2 x i32> <i32 0, i32 2>
+  %8 = insertelement <2 x double> poison, double %i.ao, i64 0
+  %i.av = insertelement <2 x double> %8, double %i.an, i64 1
+  %i.aw = fmul <2 x double> %7, %i.av
+  %9 = shufflevector <2 x double> %i.aj, <2 x double> poison, <2 x i32> <i32 1, i32 1>
+  %i.ax = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.at, <2 x double> %9, <2 x double> %i.aw)
   %i.ay = insertelement <2 x double> poison, double %i.al, i64 0
   %i.az = shufflevector <2 x double> %i.ay, <2 x double> poison, <2 x i32> zeroinitializer
   %i.ba = fmul <2 x double> %i.az, %i.aq
@@ -274,7 +276,7 @@ bb.g:                                             ; preds = %.thread, %bb.f
   %i.bc = shufflevector <2 x double> %i.bb, <2 x double> poison, <2 x i32> zeroinitializer
   %i.bd = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ba, <2 x double> %i.bc, <2 x double> %i.ax)
   %i.be = fmul double %.sroa.18.1, %i.ak
-  %i.bf = extractelement <2 x double> %i.aj, i64 0
+  %i.bf = extractelement <2 x double> %i.aj, i64 1
   %i.bg = call double @llvm.fmuladd.f64(double %i.al, double %i.bf, double %i.be)
   %i.bh = call i32 @proj_errno_restore(ptr noundef nonnull %1, i32 noundef %i.d) ; 0 uses
   store <2 x double> %i.bd, ptr %0, align 8, !tbaa !85

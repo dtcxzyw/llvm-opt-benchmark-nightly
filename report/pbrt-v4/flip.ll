@@ -204,14 +204,15 @@ bb.i:                                             ; preds = %bb.g
 
 bb.j:                                             ; preds = %bb.i, %bb.h
   %i.x = phi float [ %i.v, %bb.h ], [ %i.w, %bb.i ]
+  %.sroa.18.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.y = tail call float @llvm.fmuladd.f32(float %i.r, float 1.160000e+02, float -1.600000e+01)
   store float %i.y, ptr %0, align 4, !tbaa !12
   %i.z = fsub float %i.l, %i.r
-  %3 = fsub float %i.r, %i.x
-  %4 = insertelement <2 x float> poison, float %i.z, i64 0
-  %5 = insertelement <2 x float> %4, float %3, i64 1
-  %6 = fmul <2 x float> %5, <float 5.000000e+02, float 2.000000e+02>
-  store <2 x float> %6, ptr %.sroa.10.0..sroa_idx, align 4, !tbaa !15
+  %3 = fmul float %i.z, 5.000000e+02
+  store float %3, ptr %.sroa.10.0..sroa_idx, align 4, !tbaa !13
+  %4 = fsub float %i.r, %i.x
+  %5 = fmul float %4, 2.000000e+02
+  store float %5, ptr %.sroa.18.0..sroa_idx, align 4, !tbaa !14
   ret ptr %0
 }
 
@@ -614,7 +615,7 @@ _ZN11flip_detail5imageC2ERKS0_.exit:              ; preds = %.lr.ph.i.i.i.i.i.i,
   %.sroa.0.0.copyload.i = load float, ptr %.sroa.027.031, align 4, !tbaa !15
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.027.031, i64 4 ; 3 uses
   %.sroa.4.0.copyload.i = load float, ptr %.sroa.4.0..sroa_idx.i, align 4, !tbaa !15
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.027.031, i64 8
+  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.027.031, i64 8 ; 2 uses
   %i.ae = fdiv float %.sroa.4.0.copyload.i, 5.000000e+02
   %.sroa.5.0.copyload.i = load float, ptr %.sroa.5.0..sroa_idx.i, align 4, !tbaa !15
   %i.af = insertelement <2 x float> poison, float %.sroa.0.0.copyload.i, i64 0
@@ -712,11 +713,11 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   %i.cm = tail call float @llvm.fmuladd.f32(float %i.cf, float 1.160000e+02, float -1.600000e+01)
   store float %i.cm, ptr %.sroa.027.031, align 4, !tbaa !12
   %i.cn = fsub float %i.ca, %i.cf
-  %3 = fsub float %i.cf, %i.cl
-  %4 = insertelement <2 x float> poison, float %i.cn, i64 0
-  %5 = insertelement <2 x float> %4, float %3, i64 1
-  %6 = fmul <2 x float> %5, <float 5.000000e+02, float 2.000000e+02>
-  store <2 x float> %6, ptr %.sroa.4.0..sroa_idx.i, align 4, !tbaa !15
+  %3 = fmul float %i.cn, 5.000000e+02
+  store float %3, ptr %.sroa.4.0..sroa_idx.i, align 4, !tbaa !13
+  %4 = fsub float %i.cf, %i.cl
+  %5 = fmul float %4, 2.000000e+02
+  store float %5, ptr %.sroa.5.0..sroa_idx.i, align 4, !tbaa !14
   %i.co = getelementptr inbounds nuw i8, ptr %.sroa.027.031, i64 12 ; 2 uses
   %.not = icmp eq ptr %i.co, %i.v
   br i1 %.not, label %.lr.ph.i, label %.lr.ph
@@ -1119,7 +1120,7 @@ bb.e:                                             ; preds = %_ZN11flip_detailL11
 _ZN11flip_detailL11sRGB2LinearEf.exit2.i:         ; preds = %bb.e, %bb.d
   %.0.i1.i = phi float [ %i.r, %bb.d ], [ %i.u, %bb.e ] ; 3 uses
   store float %.0.i1.i, ptr %i.o, align 4, !tbaa !13
-  %i.v = getelementptr inbounds nuw i8, ptr %.sroa.0119.0125, i64 8
+  %i.v = getelementptr inbounds nuw i8, ptr %.sroa.0119.0125, i64 8 ; 2 uses
   %i.w = load float, ptr %i.v, align 4, !tbaa !14 ; 3 uses
   %i.x = fcmp ugt float %i.w, 4.045000e-02
   br i1 %i.x, label %bb.g, label %bb.f
@@ -1151,15 +1152,15 @@ _ZN11flip_detail6color314sRGB2LinearRGBEv.exit:   ; preds = %bb.f, %bb.g
   %i.an = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.am, <2 x float> <float f0x3E38C803, float f0x3F734B9E>, <2 x float> %i.ak)
   %i.ao = fdiv <2 x float> %i.an, <float f0x3F734F49, float f0x3F8B6116> ; 2 uses
   %i.ap = tail call float @llvm.fmuladd.f32(float %i.ah, float 1.160000e+02, float -1.600000e+01)
-  store float %i.ap, ptr %.sroa.0119.0125, align 4, !tbaa !12
   %10 = extractelement <2 x float> %i.ao, i64 0
   %11 = fsub float %10, %i.ah
+  %12 = fmul float %11, 5.000000e+02
   %i.aq = extractelement <2 x float> %i.ao, i64 1
   %i.ar = fsub float %i.ah, %i.aq
-  %12 = insertelement <2 x float> poison, float %11, i64 0
-  %13 = insertelement <2 x float> %12, float %i.ar, i64 1
-  %14 = fmul <2 x float> %13, <float 5.000000e+02, float 2.000000e+02>
-  store <2 x float> %14, ptr %i.o, align 4, !tbaa !15
+  %13 = fmul float %i.ar, 2.000000e+02
+  store float %i.ap, ptr %.sroa.0119.0125, align 4, !tbaa !12
+  store float %12, ptr %i.o, align 4, !tbaa !13
+  store float %13, ptr %i.v, align 4, !tbaa !14
   %i.as = getelementptr inbounds nuw i8, ptr %.sroa.0119.0125, i64 12 ; 2 uses
   %.not = icmp eq ptr %i.as, %i.d
   br i1 %.not, label %._crit_edge, label %.lr.ph
@@ -1303,7 +1304,7 @@ bb.n:                                             ; preds = %_ZN11flip_detailL11
 _ZN11flip_detailL11sRGB2LinearEf.exit2.i58:       ; preds = %bb.n, %bb.m
   %.0.i1.i59 = phi float [ %i.ck, %bb.m ], [ %i.cn, %bb.n ] ; 3 uses
   store float %.0.i1.i59, ptr %i.ch, align 4, !tbaa !13
-  %i.co = getelementptr inbounds nuw i8, ptr %.sroa.0112.0127, i64 8
+  %i.co = getelementptr inbounds nuw i8, ptr %.sroa.0112.0127, i64 8 ; 2 uses
   %i.cp = load float, ptr %i.co, align 4, !tbaa !14 ; 3 uses
   %i.cq = fcmp ugt float %i.cp, 4.045000e-02
   br i1 %i.cq, label %bb.p, label %bb.o
@@ -1335,15 +1336,15 @@ _ZN11flip_detail6color314sRGB2LinearRGBEv.exit61: ; preds = %bb.o, %bb.p
   %i.dg = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.df, <2 x float> <float f0x3E38C803, float f0x3F734B9E>, <2 x float> %i.dd)
   %i.dh = fdiv <2 x float> %i.dg, <float f0x3F734F49, float f0x3F8B6116> ; 2 uses
   %i.di = tail call float @llvm.fmuladd.f32(float %i.da, float 1.160000e+02, float -1.600000e+01)
-  store float %i.di, ptr %.sroa.0112.0127, align 4, !tbaa !12
-  %15 = extractelement <2 x float> %i.dh, i64 0
-  %16 = fsub float %15, %i.da
+  %14 = extractelement <2 x float> %i.dh, i64 0
+  %15 = fsub float %14, %i.da
+  %16 = fmul float %15, 5.000000e+02
   %i.dj = extractelement <2 x float> %i.dh, i64 1
   %i.dk = fsub float %i.da, %i.dj
-  %17 = insertelement <2 x float> poison, float %16, i64 0
-  %18 = insertelement <2 x float> %17, float %i.dk, i64 1
-  %19 = fmul <2 x float> %18, <float 5.000000e+02, float 2.000000e+02>
-  store <2 x float> %19, ptr %i.ch, align 4, !tbaa !15
+  %17 = fmul float %i.dk, 2.000000e+02
+  store float %i.di, ptr %.sroa.0112.0127, align 4, !tbaa !12
+  store float %16, ptr %i.ch, align 4, !tbaa !13
+  store float %17, ptr %i.co, align 4, !tbaa !14
   %i.dl = getelementptr inbounds nuw i8, ptr %.sroa.0112.0127, i64 12 ; 2 uses
   %.not122 = icmp eq ptr %i.dl, %i.h
   br i1 %.not122, label %._crit_edge130, label %.lr.ph129

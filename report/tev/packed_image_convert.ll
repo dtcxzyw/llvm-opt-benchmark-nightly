@@ -205,12 +205,17 @@ bb.ej:                                            ; preds = %_ZN3jxl21Rec2408Ton
   %i.bnr = fmul float %i.bnp, %i.bnq              ; 3 uses
   %i.bns = fmul float %i.bnq, 3.000000e+00        ; 2 uses
   %i.bnt = fneg float %i.bns
-  %43 = call float @llvm.fmuladd.f32(float %i.bnr, float 2.000000e+00, float %i.bnt)
-  %44 = fadd float %43, 1.000000e+00
-  %45 = call float @llvm.fmuladd.f32(float %i.bnq, float -2.000000e+00, float %i.bnr)
-  %46 = fadd float %i.bnp, %45
-  %i.bnu = fmul float %46, f0x3F189E06
-  %i.bnv = call float @llvm.fmuladd.f32(float %44, float f0x3ECEC3F3, float %i.bnu)
+  %43 = insertelement <2 x float> poison, float %i.bnr, i64 0
+  %44 = insertelement <2 x float> %43, float %i.bnq, i64 1
+  %45 = insertelement <2 x float> poison, float %i.bnt, i64 0
+  %46 = insertelement <2 x float> %45, float %i.bnr, i64 1
+  %47 = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %44, <2 x float> <float 2.000000e+00, float -2.000000e+00>, <2 x float> %46)
+  %48 = insertelement <2 x float> <float 1.000000e+00, float poison>, float %i.bnp, i64 1
+  %49 = fadd <2 x float> %48, %47                 ; 2 uses
+  %50 = extractelement <2 x float> %49, i64 1
+  %i.bnu = fmul float %50, f0x3F189E06
+  %51 = extractelement <2 x float> %49, i64 0
+  %i.bnv = call float @llvm.fmuladd.f32(float %51, float f0x3ECEC3F3, float %i.bnu)
   %i.bnw = call float @llvm.fmuladd.f32(float %i.bnr, float -2.000000e+00, float %i.bns)
   %i.bnx = call noundef float @llvm.fmuladd.f32(float %i.bnw, float f0x3F1A4151, float %i.bnv)
   br label %bb.ek
@@ -456,11 +461,12 @@ _ZN3jxlL12ToneMapPixelERK16JxlColorEncodingPKfPh.exit.i: ; preds = %bb.er, %bb.e
   %i.bux = select i1 %i.but, float 0.000000e+00, float %i.buw
   %i.buy = call i64 @lroundf(float noundef %i.bux) #19
   %i.buz = trunc i64 %i.buy to i8
-  %47 = fsub float %i.bui, %i.bum
-  %48 = fsub float %i.bum, %i.bur
-  %i.bva = insertelement <2 x float> poison, float %47, i64 0
-  %i.bvb = insertelement <2 x float> %i.bva, float %48, i64 1
-  %i.bvc = fmul <2 x float> %i.bvb, <float 5.000000e+02, float 2.000000e+02> ; 3 uses
+  %52 = insertelement <2 x float> poison, float %i.bui, i64 0
+  %53 = insertelement <2 x float> %52, float %i.bum, i64 1
+  %i.bva = insertelement <2 x float> poison, float %i.bum, i64 0
+  %i.bvb = insertelement <2 x float> %i.bva, float %i.bur, i64 1
+  %54 = fsub <2 x float> %53, %i.bvb
+  %i.bvc = fmul <2 x float> %54, <float 5.000000e+02, float 2.000000e+02> ; 3 uses
   %i.bvd = fcmp olt <2 x float> %i.bvc, splat (float -1.280000e+02)
   %i.bve = fcmp ogt <2 x float> %i.bvc, splat (float 1.270000e+02)
   %i.bvf = select <2 x i1> %i.bve, <2 x float> splat (float 1.270000e+02), <2 x float> %i.bvc
@@ -861,6 +867,9 @@ declare <4 x double> @llvm.fmuladd.v4f64(<4 x double>, <4 x double>, <4 x double
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x double> @llvm.fmuladd.v2f64(<2 x double>, <2 x double>, <2 x double>) #7
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <2 x float> @llvm.fmuladd.v2f32(<2 x float>, <2 x float>, <2 x float>) #7
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x float> @llvm.fabs.v2f32(<2 x float>) #7

@@ -205,8 +205,8 @@ bb.a:
   %i.p = tail call double @cos(double noundef %i.o) #31 ; 4 uses
   %i.q = tail call double @sin(double noundef %i.o) #31 ; 3 uses
   %i.r = extractelement <2 x double> %i.n, i64 1  ; 2 uses
-  %i.s = tail call double @cos(double noundef %i.r) #31 ; 5 uses
-  %i.t = tail call double @sin(double noundef %i.r) #31 ; 5 uses
+  %i.s = tail call double @cos(double noundef %i.r) #31 ; 4 uses
+  %i.t = tail call double @sin(double noundef %i.r) #31 ; 4 uses
   %i.u = fmul double %i.p, %i.s
   %i.v = fptrunc double %i.u to float             ; 3 uses
   store float %i.v, ptr %0, align 4, !tbaa !28
@@ -229,7 +229,7 @@ bb.a:
   %i.ak = insertelement <2 x double> poison, double %i.ab, i64 0
   %i.al = shufflevector <2 x double> %i.ak, <2 x double> poison, <2 x i32> zeroinitializer
   %i.am = insertelement <2 x double> poison, double %i.s, i64 0
-  %i.an = insertelement <2 x double> %i.am, double %i.t, i64 1
+  %i.an = insertelement <2 x double> %i.am, double %i.t, i64 1 ; 2 uses
   %i.ao = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.al, <2 x double> %i.an, <2 x double> %i.aj)
   %i.ap = fptrunc <2 x double> %i.ao to <2 x float> ; 2 uses
   store <2 x float> %i.ap, ptr %i.ae, align 4, !tbaa !28
@@ -246,9 +246,7 @@ bb.a:
   %i.az = fmul <2 x double> %i.aw, %i.ay
   %i.ba = insertelement <2 x double> poison, double %i.ac, i64 0
   %i.bb = shufflevector <2 x double> %i.ba, <2 x double> poison, <2 x i32> zeroinitializer
-  %2 = insertelement <2 x double> poison, double %i.s, i64 0
-  %3 = insertelement <2 x double> %2, double %i.t, i64 1
-  %i.bc = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.bb, <2 x double> %3, <2 x double> %i.az)
+  %i.bc = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.bb, <2 x double> %i.an, <2 x double> %i.az)
   %i.bd = fptrunc <2 x double> %i.bc to <2 x float> ; 2 uses
   store <2 x float> %i.bd, ptr %i.at, align 4, !tbaa !28
   %i.be = fmul double %i.j, %i.p

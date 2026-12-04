@@ -200,7 +200,7 @@ bb.bp:                                            ; preds = %bb.bo
   br i1 %.not564619, label %.loopexit616, label %.lr.ph622
 
 .lr.ph622:                                        ; preds = %bb.bp
-  %i.hf = load double, ptr %i.n, align 8          ; 2 uses
+  %i.hf = load double, ptr %i.n, align 8
   %i.hg = load double, ptr %i.o, align 8          ; 2 uses
   %i.hh = load double, ptr %i.d, align 8          ; 2 uses
   %i.hi = load double, ptr %i.m, align 8
@@ -211,9 +211,8 @@ bb.bp:                                            ; preds = %bb.bo
   %i.hn = fdiv <2 x double> %i.hk, %i.hm          ; 2 uses
   %i.ho = add nuw i32 %i.he, 1
   %wide.trip.count = zext i32 %i.ho to i64
-  %26 = insertelement <2 x double> poison, double %i.hi, i64 0 ; 2 uses
-  %i.hp = insertelement <2 x double> poison, double %i.hf, i64 1
-  %i.hq = insertelement <2 x double> poison, double %i.hf, i64 1
+  %i.hp = insertelement <2 x double> poison, double %i.hi, i64 0 ; 2 uses
+  %i.hq = insertelement <2 x double> poison, double %i.hf, i64 1 ; 2 uses
   br label %bb.bq
 
 bb.bq:                                            ; preds = %.lr.ph622, %bb.bv
@@ -227,8 +226,8 @@ bb.bq:                                            ; preds = %.lr.ph622, %bb.bv
 bb.br:                                            ; preds = %bb.bq
   %i.hu = getelementptr inbounds nuw [8 x i8], ptr %i.z, i64 %indvars.iv643 ; 3 uses
   %i.hv = load double, ptr %i.hu, align 8, !tbaa !14 ; 3 uses
-  %i.hw = insertelement <2 x double> %26, double %i.hv, i64 1
-  %i.hx = insertelement <2 x double> %i.hp, double %i.hv, i64 0
+  %i.hw = insertelement <2 x double> %i.hp, double %i.hv, i64 1
+  %i.hx = insertelement <2 x double> %i.hq, double %i.hv, i64 0
   %i.hy = fdiv <2 x double> %i.hw, %i.hx
   %i.hz = fcmp ogt <2 x double> %i.hy, %i.hn      ; 2 uses
   %i.ia = extractelement <2 x i1> %i.hz, i64 0
@@ -245,7 +244,7 @@ bb.bs:                                            ; preds = %bb.br
   br label %.sink.split680
 
 bb.bt:                                            ; preds = %bb.br
-  %i.ih = insertelement <2 x double> %26, double %i.hs, i64 1
+  %i.ih = insertelement <2 x double> %i.hp, double %i.hs, i64 1
   %i.ii = insertelement <2 x double> %i.hq, double %i.hs, i64 0
   %i.ij = fdiv <2 x double> %i.ih, %i.ii
   %i.ik = fcmp ogt <2 x double> %i.ij, %i.hn
@@ -309,8 +308,8 @@ bb.bw:                                            ; preds = %.loopexit616
   %i.jo = fdiv <2 x double> %i.jl, %i.jn
   %i.jp = add nuw i32 %i.jf, 1
   %wide.trip.count649 = zext i32 %i.jp to i64
-  %i.jq = insertelement <2 x double> poison, double %i.jj, i64 1
-  %i.jr = insertelement <2 x double> poison, double %i.jg, i64 0
+  %i.jq = insertelement <2 x double> poison, double %i.jg, i64 0
+  %i.jr = insertelement <2 x double> poison, double %i.jj, i64 1
   br label %bb.bx
 
 bb.bx:                                            ; preds = %.lr.ph626, %bb.ca
@@ -323,8 +322,8 @@ bb.bx:                                            ; preds = %.lr.ph626, %bb.ca
 bb.by:                                            ; preds = %bb.bx
   %i.jv = getelementptr inbounds nuw [8 x i8], ptr %i.ab, i64 %indvars.iv646 ; 3 uses
   %i.jw = load double, ptr %i.jv, align 8, !tbaa !14 ; 3 uses
-  %i.jx = insertelement <2 x double> %i.jq, double %i.jw, i64 0
-  %i.jy = insertelement <2 x double> %i.jr, double %i.jw, i64 1
+  %i.jx = insertelement <2 x double> %i.jr, double %i.jw, i64 0
+  %i.jy = insertelement <2 x double> %i.jq, double %i.jw, i64 1
   %i.jz = fdiv <2 x double> %i.jx, %i.jy
   %i.ka = fcmp ogt <2 x double> %i.jz, %i.jo      ; 2 uses
   %i.kb = extractelement <2 x i1> %i.ka, i64 0

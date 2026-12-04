@@ -50,7 +50,6 @@ bb.a:
   %i.ag = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.ah = getelementptr inbounds nuw i8, ptr %1, i64 48
   %i.ai = getelementptr inbounds nuw i8, ptr %1, i64 56
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 60
   %.070.1 = getelementptr i8, ptr %1, i64 64
   %i.aj = getelementptr i8, ptr %1, i64 72
   %i.ak = getelementptr i8, ptr %1, i64 80
@@ -143,18 +142,17 @@ bb.a:
   %i.db = or disjoint <2 x i32> %i.cz, %i.da      ; 2 uses
   store <2 x i32> %i.db, ptr %i.ah, align 4, !tbaa !8
   %i.dc = load i32, ptr %1, align 4, !tbaa !8     ; 2 uses
-  %3 = shl nuw nsw i32 %i.cp, 9
-  %4 = lshr i32 %i.dc, 7
-  %5 = or i32 %4, %3
-  %6 = and i32 %5, 65535                          ; 2 uses
-  store i32 %6, ptr %i.ai, align 4, !tbaa !8
-  %7 = shl i32 %i.dc, 9
-  %8 = lshr i32 %i.at, 7                          ; 2 uses
-  %.masked77 = and i32 %7, 65024
-  %9 = or disjoint i32 %.masked77, %8             ; 2 uses
-  store i32 %9, ptr %2, align 4, !tbaa !8
-  %10 = insertelement <8 x i32> poison, i32 %6, i64 0 ; 2 uses
-  %11 = insertelement <8 x i32> %10, i32 %8, i64 1
+  %2 = insertelement <2 x i32> poison, i32 %i.cp, i64 0
+  %3 = insertelement <2 x i32> %2, i32 %i.dc, i64 1
+  %4 = shl <2 x i32> %3, splat (i32 9)
+  %5 = insertelement <2 x i32> poison, i32 %i.dc, i64 0
+  %6 = insertelement <2 x i32> %5, i32 %i.at, i64 1
+  %7 = lshr <2 x i32> %6, splat (i32 7)           ; 2 uses
+  %8 = and <2 x i32> %4, <i32 -1, i32 65024>
+  %9 = or <2 x i32> %7, %8                        ; 2 uses
+  %10 = and <2 x i32> %9, <i32 65535, i32 -1>     ; 3 uses
+  store <2 x i32> %10, ptr %i.ai, align 4, !tbaa !8
+  %11 = shufflevector <2 x i32> %10, <2 x i32> %7, <8 x i32> <i32 0, i32 3, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.dd = shufflevector <2 x i32> %i.bw, <2 x i32> poison, <8 x i32> <i32 0, i32 1, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.de = shufflevector <8 x i32> %11, <8 x i32> %i.dd, <8 x i32> <i32 0, i32 1, i32 8, i32 9, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.df = shufflevector <2 x i32> %i.cs, <2 x i32> poison, <8 x i32> <i32 0, i32 1, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
@@ -162,7 +160,7 @@ bb.a:
   %i.dh = shufflevector <2 x i32> %i.cz, <2 x i32> poison, <8 x i32> <i32 0, i32 1, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.di = shufflevector <8 x i32> %i.dg, <8 x i32> %i.dh, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 8, i32 9>
   %i.dj = shl nuw nsw <8 x i32> %i.di, splat (i32 9)
-  %12 = insertelement <8 x i32> %10, i32 %9, i64 1
+  %12 = shufflevector <2 x i32> %10, <2 x i32> %9, <8 x i32> <i32 0, i32 3, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.dk = shufflevector <2 x i32> %i.bx, <2 x i32> poison, <8 x i32> <i32 0, i32 1, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.dl = shufflevector <8 x i32> %12, <8 x i32> %i.dk, <8 x i32> <i32 0, i32 1, i32 8, i32 9, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.dm = shufflevector <2 x i32> %i.ct, <2 x i32> poison, <8 x i32> <i32 0, i32 1, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>

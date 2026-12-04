@@ -205,7 +205,7 @@ bb.aa:                                            ; preds = %bb.y
   %i.pf = getelementptr inbounds nuw i8, ptr %.val.i24, i64 264
   %i.pg = load float, ptr %i.pf, align 8, !tbaa !12 ; 2 uses
   %i.ph = fadd reassoc nsz arcp contract afn float %i.pe, %i.pg
-  %i.pi = fmul reassoc nsz arcp contract afn float %i.ph, f0x3EAAAAAB ; 4 uses
+  %i.pi = fmul reassoc nsz arcp contract afn float %i.ph, f0x3EAAAAAB ; 5 uses
   %i.pj = getelementptr inbounds nuw i8, ptr %i.w, i64 288
   %i.pk = load i32, ptr %i.pj, align 8, !tbaa !302
   %.not.i.i25 = icmp eq i32 %i.pk, 0
@@ -231,11 +231,12 @@ bb.ac:                                            ; preds = %bb.ab
   %i.pv = load i32, ptr %i.pu, align 4, !tbaa !304
   %.not31.i.i = icmp eq i32 %i.pv, 0
   %i.pw = insertelement <2 x float> poison, float %i.pi, i64 0
-  %i.px = shufflevector <2 x float> %i.pw, <2 x float> poison, <2 x i32> zeroinitializer ; 2 uses
+  %i.px = shufflevector <2 x float> %i.pw, <2 x float> poison, <2 x i32> zeroinitializer
   br i1 %.not31.i.i, label %compute_wb_factors.exit.i, label %.preheader3.preheader.i.i
 
 .preheader3.preheader.i.i:                        ; preds = %bb.ac
-  %i.py = insertelement <2 x float> %i.px, float %i.pg, i64 0
+  %7 = insertelement <2 x float> poison, float %i.pg, i64 0
+  %i.py = insertelement <2 x float> %7, float %i.pi, i64 1
   br label %compute_wb_factors.exit.i
 
 compute_wb_factors.exit.i:                        ; preds = %.preheader3.preheader.i.i, %bb.ac, %bb.ab, %.preheader.i.i

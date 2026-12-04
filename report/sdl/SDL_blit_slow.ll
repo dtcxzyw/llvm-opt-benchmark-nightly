@@ -202,12 +202,12 @@ bb.z:                                             ; preds = %bb.y
 
 bb.aa:                                            ; preds = %bb.t, %bb.y, %bb.w, %bb.u, %bb.z, %bb.x, %bb.v
   %.sroa.32.0 = phi float [ 1.000000e+00, %bb.y ], [ %i.ro, %bb.v ], [ 1.000000e+00, %bb.w ], [ %i.tk, %bb.x ], [ 1.000000e+00, %bb.u ], [ %i.tv, %bb.z ], [ 0.000000e+00, %bb.t ] ; 4 uses
-  %.sroa.12.0 = phi float [ %i.tn, %bb.y ], [ %i.rb, %bb.v ], [ %i.sc, %bb.w ], [ %i.sc, %bb.x ], [ %i.rb, %bb.u ], [ %i.tn, %bb.z ], [ 0.000000e+00, %bb.t ] ; 3 uses
+  %.sroa.12.0 = phi float [ %i.tn, %bb.y ], [ %i.rb, %bb.v ], [ %i.sc, %bb.w ], [ %i.sc, %bb.x ], [ %i.rb, %bb.u ], [ %i.tn, %bb.z ], [ 0.000000e+00, %bb.t ] ; 5 uses
   %i.tw = phi <2 x float> [ %i.tt, %bb.y ], [ %i.rh, %bb.v ], [ %i.su, %bb.w ], [ %i.su, %bb.x ], [ %i.rh, %bb.u ], [ %i.tt, %bb.z ], [ zeroinitializer, %bb.t ] ; 3 uses
   %i.tx = lshr i32 %i.qu, 20
   %i.ty = and i32 %i.tx, 15
   %i.tz = shufflevector <2 x float> %i.tw, <2 x float> poison, <2 x i32> <i32 1, i32 0> ; 4 uses
-  %i.ua = insertelement <2 x float> <float poison, float 1.000000e+00>, float %.sroa.12.0, i64 0 ; 4 uses
+  %i.ua = insertelement <2 x float> <float poison, float 1.000000e+00>, float %.sroa.12.0, i64 0 ; 2 uses
   switch i32 %i.ty, label %bb.ag [
     i32 1, label %bb.ah
     i32 2, label %bb.ab
@@ -218,7 +218,8 @@ bb.aa:                                            ; preds = %bb.t, %bb.y, %bb.w,
   ]
 
 bb.ab:                                            ; preds = %bb.aa
-  %i.ub = insertelement <2 x float> %i.ua, float %.sroa.32.0, i64 1
+  %10 = insertelement <2 x float> poison, float %.sroa.12.0, i64 0
+  %i.ub = insertelement <2 x float> %10, float %.sroa.32.0, i64 1
   br label %bb.ah
 
 bb.ac:                                            ; preds = %bb.aa
@@ -230,7 +231,8 @@ bb.ad:                                            ; preds = %bb.aa
   br label %bb.ah
 
 bb.ae:                                            ; preds = %bb.aa
-  %i.ue = insertelement <2 x float> %i.ua, float %.sroa.32.0, i64 1
+  %11 = insertelement <2 x float> poison, float %.sroa.12.0, i64 0
+  %i.ue = insertelement <2 x float> %11, float %.sroa.32.0, i64 1
   br label %bb.ah
 
 bb.af:                                            ; preds = %bb.aa

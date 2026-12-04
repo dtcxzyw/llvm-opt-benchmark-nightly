@@ -204,18 +204,19 @@ _ZN10aiVector3tIfEdVEf.exit.i.i364:               ; preds = %_ZNK10aiVector3tIfE
   br label %bb.cn
 
 bb.cn:                                            ; preds = %_ZNK10aiVector3tIfE5EqualERKS0_f.exit137.thread.i, %_ZN10aiVector3tIfEdVEf.exit.i.i364
-  %.sroa.015.3.i = phi <2 x float> [ %i.yy, %_ZNK10aiVector3tIfE5EqualERKS0_f.exit137.thread.i ], [ %i.zh, %_ZN10aiVector3tIfEdVEf.exit.i.i364 ] ; 7 uses
+  %.sroa.015.3.i = phi <2 x float> [ %i.yy, %_ZNK10aiVector3tIfE5EqualERKS0_f.exit137.thread.i ], [ %i.zh, %_ZN10aiVector3tIfEdVEf.exit.i.i364 ] ; 6 uses
   %.sroa.31.3.i = phi float [ %.sroa.31.2.i, %_ZNK10aiVector3tIfE5EqualERKS0_f.exit137.thread.i ], [ %i.zi, %_ZN10aiVector3tIfEdVEf.exit.i.i364 ] ; 5 uses
   %.sroa.0802.4.vec.extract = extractelement <2 x float> %.sroa.0.1.i, i64 1
-  %.sroa.0796.4.vec.extract = extractelement <2 x float> %.sroa.015.3.i, i64 1 ; 2 uses
+  %.sroa.0796.4.vec.extract = extractelement <2 x float> %.sroa.015.3.i, i64 1 ; 3 uses
   %.sroa.0796.0.vec.extract = extractelement <2 x float> %.sroa.015.3.i, i64 0 ; 2 uses
   %.sroa.0802.0.vec.extract = extractelement <2 x float> %.sroa.0.1.i, i64 0
-  %20 = shufflevector <2 x float> %.sroa.015.3.i, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %21 = insertelement <2 x float> %20, float %.sroa.31.3.i, i64 1
-  %22 = fneg <2 x float> %21
-  %23 = shufflevector <2 x float> %.sroa.0.1.i, <2 x float> poison, <2 x i32> <i32 poison, i32 0>
-  %i.zj = insertelement <2 x float> %23, float %.sroa.13.1.i, i64 0
-  %i.zk = fmul <2 x float> %i.zj, %22
+  %20 = fneg float %.sroa.0796.4.vec.extract
+  %21 = fneg float %.sroa.31.3.i
+  %22 = shufflevector <2 x float> %.sroa.0.1.i, <2 x float> poison, <2 x i32> <i32 poison, i32 0>
+  %23 = insertelement <2 x float> %22, float %.sroa.13.1.i, i64 0
+  %24 = insertelement <2 x float> poison, float %20, i64 0
+  %i.zj = insertelement <2 x float> %24, float %21, i64 1
+  %i.zk = fmul <2 x float> %23, %i.zj
   %i.zl = shufflevector <2 x float> %.sroa.0.1.i, <2 x float> %.sroa.015.3.i, <2 x i32> <i32 1, i32 2>
   %i.zm = insertelement <2 x float> poison, float %.sroa.31.3.i, i64 0
   %i.zn = insertelement <2 x float> %i.zm, float %.sroa.13.1.i, i64 1

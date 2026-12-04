@@ -205,11 +205,15 @@ bb.me:                                            ; preds = %bb.md
   %.9.i.fr.i.us.us.i = freeze i32 %.9.i.i.us.us.i ; 2 uses
   %indvars.iv.next.i.i.us.us.i = add nuw nsw i64 %indvars.iv.i.i.us.us.i, 1 ; 2 uses
   %exitcond.not.i.i.us.us.i = icmp eq i64 %indvars.iv.next.i.i.us.us.i, %wide.trip.count.i.i.i156
-  br i1 %exitcond.not.i.i.us.us.i, label %.lr.ph490.i.us.us.i, label %bb.lm
+  br i1 %exitcond.not.i.i.us.us.i, label %.lr.ph490.i.us.us.i.preheader, label %bb.lm
 
-.lr.ph490.i.us.us.i:                              ; preds = %.thread.i.i.us.us.i, %.thread.i.us.us.i
-  %indvars.iv497.i.us.us.i = phi i64 [ %indvars.iv.next498.i.us.us.i, %.thread.i.us.us.i ], [ 0, %.thread.i.i.us.us.i ] ; 4 uses
-  %.0428489.i.us.us.i = phi float [ %.9.i.us.us.i, %.thread.i.us.us.i ], [ 9.999990e+05, %.thread.i.i.us.us.i ] ; 10 uses
+.lr.ph490.i.us.us.i.preheader:                    ; preds = %.thread.i.i.us.us.i
+  %10 = insertelement <2 x float> poison, float %i.bsa, i64 0
+  br label %.lr.ph490.i.us.us.i
+
+.lr.ph490.i.us.us.i:                              ; preds = %.lr.ph490.i.us.us.i.preheader, %.thread.i.us.us.i
+  %indvars.iv497.i.us.us.i = phi i64 [ %indvars.iv.next498.i.us.us.i, %.thread.i.us.us.i ], [ 0, %.lr.ph490.i.us.us.i.preheader ] ; 4 uses
+  %.0428489.i.us.us.i = phi float [ %.9.i.us.us.i, %.thread.i.us.us.i ], [ 9.999990e+05, %.lr.ph490.i.us.us.i.preheader ] ; 10 uses
   %i.byo = getelementptr inbounds nuw [14 x i8], ptr %.pre.pre.i.i, i64 %indvars.iv497.i.us.us.i ; 5 uses
   %i.byp = load <2 x i16>, ptr %i.byo, align 2
   %i.byq = sitofp <2 x i16> %i.byp to <2 x float>
@@ -421,13 +425,14 @@ bb.mq:                                            ; preds = %bb.mp
   %sqrtf.i.us.us.i = call float @sqrtf(float noundef %i.cel) #39 ; 2 uses
   %i.cen = fneg float %i.ced
   %i.ceo = fmul float %i.cau, 2.000000e+00
-  %10 = fsub float %i.cen, %sqrtf.i.us.us.i
-  %11 = fsub float %sqrtf.i.us.us.i, %i.ced
-  %i.cep = insertelement <2 x float> poison, float %i.ceo, i64 0
-  %12 = shufflevector <2 x float> %i.cep, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.ceq = insertelement <2 x float> poison, float %10, i64 0
-  %13 = insertelement <2 x float> %i.ceq, float %11, i64 1
-  %i.cer = fdiv <2 x float> %13, %12              ; 2 uses
+  %11 = insertelement <2 x float> poison, float %i.cen, i64 0
+  %12 = insertelement <2 x float> %11, float %sqrtf.i.us.us.i, i64 1
+  %13 = insertelement <2 x float> poison, float %sqrtf.i.us.us.i, i64 0
+  %i.cep = insertelement <2 x float> %13, float %i.ced, i64 1
+  %14 = fsub <2 x float> %12, %i.cep
+  %i.ceq = insertelement <2 x float> poison, float %i.ceo, i64 0
+  %15 = shufflevector <2 x float> %i.ceq, <2 x float> poison, <2 x i32> zeroinitializer
+  %i.cer = fdiv <2 x float> %14, %15              ; 2 uses
   %i.ces = extractelement <2 x float> %i.cer, i64 0
   %i.cet = extractelement <2 x float> %i.cer, i64 1
   br label %stbtt__solve_cubic.exit.i.us.us.i
@@ -569,9 +574,8 @@ bb.nc:                                            ; preds = %bb.nb
   %i.cia = insertelement <2 x float> %i.byr, float %i.brr, i64 0
   %i.cib = fsub <2 x float> %i.chz, %i.cia        ; 5 uses
   %i.cic = insertelement <2 x float> %i.byr, float %i.chu, i64 1
-  %14 = shufflevector <2 x float> %i.byr, <2 x float> poison, <2 x i32> <i32 poison, i32 0>
-  %15 = insertelement <2 x float> %14, float %i.bsa, i64 0
-  %i.cid = fsub <2 x float> %i.cic, %15           ; 5 uses
+  %16 = shufflevector <2 x float> %10, <2 x float> %i.byr, <2 x i32> <i32 0, i32 2>
+  %i.cid = fsub <2 x float> %i.cic, %16           ; 5 uses
   %i.cie = fneg <2 x float> %i.cid
   %i.cif = shufflevector <2 x float> %i.cib, <2 x float> %i.cie, <2 x i32> <i32 0, i32 2>
   %i.cig = fmul <2 x float> %i.cib, %i.cif

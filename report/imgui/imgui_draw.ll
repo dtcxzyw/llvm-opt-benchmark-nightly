@@ -205,10 +205,10 @@ _ZN8ImVectorI6ImVec2E7reserveEi.exit:             ; preds = %_ZNK10ImDrawList27_
   %i.aw = fsub float %5, %4
   %i.ax = fneg float %i.au
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 4 uses
-  %i.ay = insertelement <2 x float> poison, float %i.ax, i64 0
-  %i.az = insertelement <2 x float> %i.ay, float %i.at, i64 1
-  %i.ba = insertelement <2 x float> poison, float %i.at, i64 0
-  %i.bb = insertelement <2 x float> %i.ba, float %i.au, i64 1
+  %i.ay = insertelement <2 x float> poison, float %i.at, i64 0
+  %i.az = insertelement <2 x float> %i.ay, float %i.au, i64 1
+  %i.ba = insertelement <2 x float> poison, float %i.ax, i64 0
+  %i.bb = insertelement <2 x float> %i.ba, float %i.at, i64 1
   br label %bb.i
 
 bb.h:                                             ; preds = %_ZN8ImVectorI6ImVec2E9push_backERKS0_.exit
@@ -227,9 +227,9 @@ bb.i:                                             ; preds = %_ZN8ImVectorI6ImVec
   %i.bk = insertelement <2 x float> %i.bj, float %i.bh, i64 1
   %i.bl = fmul <2 x float> %i.bk, %i.bi           ; 2 uses
   %i.bm = shufflevector <2 x float> %i.bl, <2 x float> poison, <2 x i32> <i32 1, i32 1>
-  %i.bn = fmul <2 x float> %i.bm, %i.az
+  %i.bn = fmul <2 x float> %i.bm, %i.bb
   %i.bo = shufflevector <2 x float> %i.bl, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.bp = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.bo, <2 x float> %i.bb, <2 x float> %i.bn)
+  %i.bp = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.bo, <2 x float> %i.az, <2 x float> %i.bn)
   %i.bq = load <2 x float>, ptr %1, align 4, !tbaa !29
   %i.br = fadd <2 x float> %i.bq, %i.bp
   %i.bs = load i32, ptr %i.ai, align 4, !tbaa !99
@@ -632,10 +632,10 @@ bb.a:
   %i.f = sext i32 %1 to i64
   %i.g = getelementptr inbounds [20 x i8], ptr %i.b, i64 %i.f
   %i.h = fneg float %5
-  %i.i = insertelement <2 x float> poison, float %i.h, i64 0
-  %i.j = insertelement <2 x float> %i.i, float %4, i64 1
-  %i.k = insertelement <2 x float> poison, float %4, i64 0
-  %i.l = insertelement <2 x float> %i.k, float %5, i64 1
+  %i.i = insertelement <2 x float> poison, float %4, i64 0
+  %i.j = insertelement <2 x float> %i.i, float %5, i64 1
+  %i.k = insertelement <2 x float> poison, float %i.h, i64 0
+  %i.l = insertelement <2 x float> %i.k, float %4, i64 1
   br label %bb.b
 
 ._crit_edge:                                      ; preds = %bb.b, %bb.a
@@ -647,9 +647,9 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.n = load <2 x float>, ptr %3, align 4, !tbaa !29
   %i.o = fsub <2 x float> %i.m, %i.n              ; 2 uses
   %i.p = shufflevector <2 x float> %i.o, <2 x float> poison, <2 x i32> <i32 1, i32 1>
-  %i.q = fmul <2 x float> %i.p, %i.j
+  %i.q = fmul <2 x float> %i.p, %i.l
   %i.r = shufflevector <2 x float> %i.o, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.s = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.r, <2 x float> %i.l, <2 x float> %i.q)
+  %i.s = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.r, <2 x float> %i.j, <2 x float> %i.q)
   %i.t = load <2 x float>, ptr %6, align 4, !tbaa !29
   %i.u = fadd <2 x float> %i.t, %i.s
   store <2 x float> %i.u, ptr %.018, align 4, !tbaa !29

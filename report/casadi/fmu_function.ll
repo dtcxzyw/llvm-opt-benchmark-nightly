@@ -205,7 +205,7 @@ middle.block:                                     ; preds = %vector.body
 
 _ZSt4fillIPddEvT_S1_RKT0_.exit:                   ; preds = %.lr.ph.i.i.i, %middle.block, %bb.ai, %._crit_edge
   %.0320 = phi ptr [ %4, %._crit_edge ], [ %i.by, %bb.ai ], [ %i.by, %middle.block ], [ %i.by, %.lr.ph.i.i.i ] ; 5 uses
-  %.0124 = phi ptr [ null, %._crit_edge ], [ %4, %bb.ai ], [ %4, %middle.block ], [ %4, %.lr.ph.i.i.i ] ; 4 uses
+  %.0124 = phi ptr [ null, %._crit_edge ], [ %4, %bb.ai ], [ %4, %middle.block ], [ %4, %.lr.ph.i.i.i ] ; 6 uses
   br i1 %.1131.lcssa, label %bb.aj, label %.loopexit347
 
 bb.aj:                                            ; preds = %_ZSt4fillIPddEvT_S1_RKT0_.exit
@@ -402,8 +402,9 @@ bb.aq:                                            ; preds = %bb.aq, %.lr.ph366.n
   br i1 %i.fr, label %bb.ak, label %.loopexit347, !llvm.loop !516
 
 .loopexit347:                                     ; preds = %.loopexit346, %_ZSt4fillIPdiEvT_S1_RKT0_.exit205, %_ZSt4fillIPddEvT_S1_RKT0_.exit
-  %.1321 = phi ptr [ %.0320, %_ZSt4fillIPddEvT_S1_RKT0_.exit ], [ %i.ct, %_ZSt4fillIPdiEvT_S1_RKT0_.exit205 ], [ %i.ct, %.loopexit346 ] ; 9 uses
+  %.1321 = phi ptr [ %.0320, %_ZSt4fillIPddEvT_S1_RKT0_.exit ], [ %i.ct, %_ZSt4fillIPdiEvT_S1_RKT0_.exit205 ], [ %i.ct, %.loopexit346 ] ; 10 uses
   %i.fs = phi <2 x ptr> [ splat (ptr null), %_ZSt4fillIPddEvT_S1_RKT0_.exit ], [ %i.df, %_ZSt4fillIPdiEvT_S1_RKT0_.exit205 ], [ %i.df, %.loopexit346 ] ; 4 uses
+  %20 = insertelement <2 x ptr> <ptr poison, ptr null>, ptr %.0124, i64 0
   br i1 %.1129.lcssa, label %bb.ar, label %_ZSt4fillIPddEvT_S1_RKT0_.exit210
 
 bb.ar:                                            ; preds = %.loopexit347
@@ -414,6 +415,8 @@ bb.ar:                                            ; preds = %.loopexit347
   %.idx341 = shl i64 %i.fw, 3                     ; 2 uses
   %i.fx = getelementptr inbounds i8, ptr %.1321, i64 %.idx341
   %.not6.i.i.i206 = icmp eq i64 %i.fw, 0
+  %21 = insertelement <2 x ptr> poison, ptr %.0124, i64 0
+  %22 = insertelement <2 x ptr> %21, ptr %.1321, i64 1 ; 3 uses
   br i1 %.not6.i.i.i206, label %_ZSt4fillIPddEvT_S1_RKT0_.exit210, label %.lr.ph.i.i.i207.preheader
 
 .lr.ph.i.i.i207.preheader:                        ; preds = %bb.ar
@@ -460,9 +463,10 @@ _ZSt4fillIPddEvT_S1_RKT0_.exit210:                ; preds = %.lr.ph.i.i.i207, %m
   %.0130.lcssa501510526 = phi i1 [ %.1131.lcssa, %.loopexit347 ], [ %.1131.lcssa, %bb.ar ], [ false, %bb.r ], [ %.1131.lcssa, %middle.block563 ], [ %.1131.lcssa, %.lr.ph.i.i.i207 ]
   %.0132.lcssa500511525 = phi i1 [ %.1133.lcssa, %.loopexit347 ], [ %.1133.lcssa, %bb.ar ], [ false, %bb.r ], [ %.1133.lcssa, %middle.block563 ], [ %.1133.lcssa, %.lr.ph.i.i.i207 ]
   %.0134.lcssa499512524 = phi i1 [ %.1135.lcssa, %.loopexit347 ], [ %.1135.lcssa, %bb.ar ], [ false, %bb.r ], [ %.1135.lcssa, %middle.block563 ], [ %.1135.lcssa, %.lr.ph.i.i.i207 ] ; 2 uses
-  %.0124513523 = phi ptr [ %.0124, %.loopexit347 ], [ %.0124, %bb.ar ], [ null, %bb.r ], [ %.0124, %middle.block563 ], [ %.0124, %.lr.ph.i.i.i207 ] ; 8 uses
+  %.0124513523 = phi ptr [ %.0124, %.loopexit347 ], [ %.0124, %bb.ar ], [ null, %bb.r ], [ %.0124, %middle.block563 ], [ %.0124, %.lr.ph.i.i.i207 ] ; 7 uses
   %.2322 = phi ptr [ %.1321, %.loopexit347 ], [ %i.fv, %bb.ar ], [ %4, %bb.r ], [ %i.fv, %middle.block563 ], [ %i.fv, %.lr.ph.i.i.i207 ] ; 3 uses
-  %.0123 = phi ptr [ null, %.loopexit347 ], [ %.1321, %bb.ar ], [ null, %bb.r ], [ %.1321, %middle.block563 ], [ %.1321, %.lr.ph.i.i.i207 ] ; 8 uses
+  %.0123 = phi ptr [ null, %.loopexit347 ], [ %.1321, %bb.ar ], [ null, %bb.r ], [ %.1321, %middle.block563 ], [ %.1321, %.lr.ph.i.i.i207 ] ; 7 uses
+  %23 = phi <2 x ptr> [ %20, %.loopexit347 ], [ %22, %bb.ar ], [ splat (ptr null), %bb.r ], [ %22, %middle.block563 ], [ %22, %.lr.ph.i.i.i207 ]
   %i.gh = phi <2 x ptr> [ %i.fs, %.loopexit347 ], [ %i.fs, %bb.ar ], [ splat (ptr null), %bb.r ], [ %i.fs, %middle.block563 ], [ %i.fs, %.lr.ph.i.i.i207 ] ; 3 uses
   %i.gi = getelementptr inbounds nuw i8, ptr %0, i64 1776 ; 3 uses
   %i.gj = load i64, ptr %i.gi, align 8, !tbaa !184 ; 2 uses
@@ -533,10 +537,7 @@ bb.au:                                            ; preds = %bb.at, %bb.as
   br i1 %i.hv, label %.peel.next.preheader, label %._crit_edge380
 
 .peel.next.preheader:                             ; preds = %bb.au
-  %20 = insertelement <4 x ptr> poison, ptr %.0124513523, i64 0
-  %21 = insertelement <4 x ptr> %20, ptr %.0123, i64 1
-  %22 = shufflevector <2 x ptr> %i.gh, <2 x ptr> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %23 = shufflevector <4 x ptr> %21, <4 x ptr> %22, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  %24 = shufflevector <2 x ptr> %23, <2 x ptr> %i.gh, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
   br label %.peel.next
 
 ._crit_edge380:                                   ; preds = %bb.ax, %bb.au, %_ZSt4fillIPddEvT_S1_RKT0_.exit210
@@ -575,7 +576,7 @@ bb.av:                                            ; preds = %.peel.next
   %i.ik = getelementptr inbounds nuw i8, ptr %i.ii, i64 80
   store ptr %2, ptr %i.ik, align 8, !tbaa !266
   %i.il = getelementptr inbounds nuw i8, ptr %i.ii, i64 96
-  store <4 x ptr> %23, ptr %i.il, align 8, !tbaa !247
+  store <4 x ptr> %24, ptr %i.il, align 8, !tbaa !247
   %i.im = getelementptr inbounds nuw i8, ptr %i.ii, i64 152
   store ptr %.0318377, ptr %i.im, align 8, !tbaa !269
   %i.in = load i64, ptr %i.go, align 8, !tbaa !245 ; 2 uses

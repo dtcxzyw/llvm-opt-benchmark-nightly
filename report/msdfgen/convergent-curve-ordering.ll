@@ -78,8 +78,8 @@ bb.g:                                             ; preds = %bb.f
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
-  %i.ao = phi <2 x double> [ %i.an, %bb.g ], [ %i.u, %bb.f ] ; 7 uses
-  %i.ap = phi <2 x double> [ %i.am, %bb.g ], [ zeroinitializer, %bb.f ] ; 5 uses
+  %i.ao = phi <2 x double> [ %i.an, %bb.g ], [ %i.u, %bb.f ] ; 9 uses
+  %i.ap = phi <2 x double> [ %i.am, %bb.g ], [ zeroinitializer, %bb.f ] ; 7 uses
   %i.aq = extractelement <2 x double> %i.ao, i64 1 ; 3 uses
   %i.ar = extractelement <2 x double> %i.ao, i64 0 ; 3 uses
   %i.as = icmp samesign ugt i32 %2, 2
@@ -99,8 +99,8 @@ bb.i:                                             ; preds = %bb.h
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.h
-  %i.bd = phi <2 x double> [ %i.bc, %bb.i ], [ %i.ac, %bb.h ] ; 6 uses
-  %i.be = phi <2 x double> [ %i.bb, %bb.i ], [ zeroinitializer, %bb.h ] ; 4 uses
+  %i.bd = phi <2 x double> [ %i.bc, %bb.i ], [ %i.ac, %bb.h ] ; 8 uses
+  %i.be = phi <2 x double> [ %i.bb, %bb.i ], [ zeroinitializer, %bb.h ] ; 6 uses
   %i.bf = extractelement <2 x double> %i.bd, i64 1 ; 3 uses
   %i.bg = extractelement <2 x double> %i.bd, i64 0 ; 2 uses
   %i.bh = insertelement <2 x i32> poison, i32 %1, i64 0
@@ -115,6 +115,8 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   %i.bq = select i1 %i.bn, i1 true, i1 %i.bp
   %i.br = extractelement <2 x double> %i.bk, i64 1 ; 2 uses
   %i.bs = extractelement <2 x double> %i.bl, i64 1 ; 2 uses
+  %3 = shufflevector <2 x double> %i.bd, <2 x double> %i.ap, <2 x i32> <i32 1, i32 3>
+  %4 = shufflevector <2 x double> %i.bd, <2 x double> %i.ap, <2 x i32> <i32 0, i32 2>
   %i.bt = extractelement <2 x double> %i.ap, i64 0 ; 3 uses
   %i.bu = extractelement <2 x double> %i.ap, i64 1 ; 3 uses
   br i1 %i.bq, label %bb.k, label %bb.s
@@ -123,6 +125,8 @@ bb.k:                                             ; preds = %bb.j
   %i.bv = fcmp une double %i.br, 0.000000e+00
   %i.bw = fcmp une double %i.bs, 0.000000e+00
   %i.bx = select i1 %i.bv, i1 true, i1 %i.bw
+  %5 = shufflevector <2 x double> %i.ao, <2 x double> %i.be, <2 x i32> <i32 1, i32 3>
+  %6 = shufflevector <2 x double> %i.ao, <2 x double> %i.be, <2 x i32> <i32 0, i32 2>
   %i.by = extractelement <2 x double> %i.be, i64 0 ; 2 uses
   %i.bz = extractelement <2 x double> %i.be, i64 1 ; 3 uses
   br i1 %i.bx, label %bb.l, label %bb.s
@@ -217,17 +221,19 @@ bb.r:                                             ; preds = %bb.p
   br label %bb.af
 
 bb.s:                                             ; preds = %bb.k, %bb.j
-  %.sroa.16279.2 = phi double [ %i.aq, %bb.j ], [ %i.bf, %bb.k ] ; 5 uses
-  %.sroa.0277.2 = phi double [ %i.ar, %bb.j ], [ %i.bg, %bb.k ] ; 5 uses
-  %.sroa.14276.1 = phi double [ %i.bu, %bb.j ], [ %i.bz, %bb.k ] ; 5 uses
-  %.sroa.0275.1 = phi double [ %i.bt, %bb.j ], [ %i.by, %bb.k ] ; 5 uses
+  %.sroa.16279.2 = phi double [ %i.aq, %bb.j ], [ %i.bf, %bb.k ] ; 4 uses
+  %.sroa.0277.2 = phi double [ %i.ar, %bb.j ], [ %i.bg, %bb.k ] ; 4 uses
+  %.sroa.14276.1 = phi double [ %i.bu, %bb.j ], [ %i.bz, %bb.k ] ; 4 uses
+  %.sroa.0275.1 = phi double [ %i.bt, %bb.j ], [ %i.by, %bb.k ] ; 4 uses
   %.sroa.14.0 = phi double [ %i.bs, %bb.j ], [ %i.bo, %bb.k ] ; 2 uses
   %.sroa.0268.0 = phi double [ %i.br, %bb.j ], [ %i.bm, %bb.k ] ; 2 uses
   %.sroa.16.2 = phi double [ %i.bf, %bb.j ], [ %i.aq, %bb.k ] ; 2 uses
   %.sroa.0262.2 = phi double [ %i.bg, %bb.j ], [ %i.ar, %bb.k ] ; 2 uses
   %.0208 = phi i32 [ 1, %bb.j ], [ -1, %bb.k ]    ; 5 uses
-  %i.el = phi <2 x double> [ %i.bd, %bb.j ], [ %i.ao, %bb.k ] ; 3 uses
-  %i.em = phi <2 x double> [ %i.be, %bb.j ], [ %i.ap, %bb.k ] ; 4 uses
+  %7 = phi <2 x double> [ %4, %bb.j ], [ %6, %bb.k ]
+  %i.el = phi <2 x double> [ %i.bd, %bb.j ], [ %i.ao, %bb.k ]
+  %8 = phi <2 x double> [ %3, %bb.j ], [ %5, %bb.k ] ; 2 uses
+  %i.em = phi <2 x double> [ %i.be, %bb.j ], [ %i.ap, %bb.k ] ; 5 uses
   %i.en = fcmp une double %.sroa.0268.0, 0.000000e+00
   %i.eo = fcmp une double %.sroa.14.0, 0.000000e+00
   %i.ep = select i1 %i.en, i1 true, i1 %i.eo
@@ -310,28 +316,30 @@ bb.ab:                                            ; preds = %bb.z
   br label %bb.af
 
 bb.ac:                                            ; preds = %bb.s
-  %3 = fmul double %.sroa.16279.2, %.sroa.16279.2
-  %4 = tail call double @llvm.fmuladd.f64(double %.sroa.0277.2, double %.sroa.0277.2, double %3)
-  %sqrt.i254 = tail call noundef double @llvm.sqrt.f64(double %4)
-  %sqrt309 = tail call double @llvm.sqrt.f64(double %sqrt.i254)
-  %5 = extractelement <2 x double> %i.em, i64 0
-  %6 = fneg double %5                             ; 2 uses
-  %7 = fmul double %.sroa.16279.2, %6
-  %8 = extractelement <2 x double> %i.em, i64 1   ; 2 uses
-  %9 = tail call noundef double @llvm.fmuladd.f64(double %.sroa.0277.2, double %8, double %7)
-  %10 = fneg double %.sroa.0262.2
-  %11 = shufflevector <2 x double> %i.el, <2 x double> poison, <2 x i32> <i32 1, i32 poison> ; 2 uses
-  %12 = insertelement <2 x double> %11, double %.sroa.14276.1, i64 1
-  %i.gi = insertelement <2 x double> %11, double %10, i64 1
-  %i.gj = fmul <2 x double> %12, %i.gi
-  %13 = insertelement <2 x double> %i.el, double %.sroa.0275.1, i64 1
-  %14 = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %13, <2 x double> %i.el, <2 x double> %i.gj) ; 2 uses
-  %15 = extractelement <2 x double> %14, i64 0
-  %sqrt.i255 = tail call noundef double @llvm.sqrt.f64(double %15)
-  %sqrt = tail call double @llvm.sqrt.f64(double %sqrt.i255)
-  %i.gk = extractelement <2 x double> %14, i64 1
-  %16 = fmul double %i.gk, %sqrt
-  %i.gl = tail call double @llvm.fmuladd.f64(double %sqrt309, double %9, double %16) ; 3 uses
+  %9 = extractelement <2 x double> %i.em, i64 0
+  %10 = fneg double %9                            ; 2 uses
+  %11 = insertelement <2 x double> poison, double %.sroa.16279.2, i64 0
+  %12 = shufflevector <2 x double> %11, <2 x double> poison, <2 x i32> zeroinitializer
+  %13 = insertelement <2 x double> poison, double %10, i64 0
+  %14 = insertelement <2 x double> %13, double %.sroa.16279.2, i64 1
+  %15 = fmul <2 x double> %12, %14
+  %16 = insertelement <2 x double> poison, double %.sroa.0277.2, i64 0
+  %17 = shufflevector <2 x double> %16, <2 x double> poison, <2 x i32> zeroinitializer
+  %18 = shufflevector <2 x double> %i.em, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
+  %19 = insertelement <2 x double> %18, double %.sroa.0277.2, i64 1
+  %20 = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %17, <2 x double> %19, <2 x double> %15) ; 2 uses
+  %21 = fneg double %.sroa.0262.2
+  %i.gi = insertelement <2 x double> %8, double %21, i64 1
+  %i.gj = fmul <2 x double> %8, %i.gi
+  %22 = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %7, <2 x double> %i.el, <2 x double> %i.gj) ; 2 uses
+  %23 = shufflevector <2 x double> %20, <2 x double> %22, <2 x i32> <i32 1, i32 2>
+  %24 = tail call <2 x double> @llvm.sqrt.v2f64(<2 x double> %23)
+  %25 = tail call <2 x double> @llvm.sqrt.v2f64(<2 x double> %24) ; 2 uses
+  %foldExtExtBinop320 = fmul <2 x double> %22, %25
+  %26 = extractelement <2 x double> %foldExtExtBinop320, i64 1
+  %i.gk = extractelement <2 x double> %20, i64 0
+  %27 = extractelement <2 x double> %25, i64 0
+  %i.gl = tail call double @llvm.fmuladd.f64(double %27, double %i.gk, double %26) ; 3 uses
   %i.gm = fcmp oeq double %i.gl, 0.000000e+00
   br i1 %i.gm, label %bb.ae, label %bb.ad
 
@@ -344,8 +352,9 @@ bb.ad:                                            ; preds = %bb.ac
   br label %bb.af
 
 bb.ae:                                            ; preds = %bb.ac
-  %i.gr = fmul double %.sroa.14276.1, %6
-  %i.gs = tail call noundef double @llvm.fmuladd.f64(double %.sroa.0275.1, double %8, double %i.gr) ; 2 uses
+  %i.gr = fmul double %.sroa.14276.1, %10
+  %28 = extractelement <2 x double> %i.em, i64 1
+  %i.gs = tail call noundef double @llvm.fmuladd.f64(double %.sroa.0275.1, double %28, double %i.gr) ; 2 uses
   %i.gt = fcmp ogt double %i.gs, 0.000000e+00
   %i.gu = zext i1 %i.gt to i32
   %i.gv = fcmp olt double %i.gs, 0.000000e+00
@@ -677,9 +686,6 @@ bb.p:                                             ; preds = %._crit_edge, %bb.a,
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #5
   ret i32 %.032
 }
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare double @llvm.sqrt.f64(double) #2
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #4

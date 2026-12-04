@@ -205,9 +205,9 @@ bb.a:
   %i.i = getelementptr inbounds [4 x i8], ptr %3, i64 %i.h
   %i.j = load float, ptr %i.i, align 4, !tbaa !64 ; 2 uses
   %i.k = fneg float %i.j
-  %i.l = insertelement <2 x float> poison, float %i.j, i64 0
-  %i.m = shufflevector <2 x float> %i.l, <2 x float> poison, <2 x i32> zeroinitializer ; 2 uses
-  %i.n = insertelement <2 x float> %i.m, float %i.k, i64 1
+  %i.l = insertelement <2 x float> poison, float %i.j, i64 0 ; 2 uses
+  %i.m = shufflevector <2 x float> %i.l, <2 x float> poison, <2 x i32> zeroinitializer
+  %i.n = insertelement <2 x float> %i.l, float %i.k, i64 1
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %bb.b

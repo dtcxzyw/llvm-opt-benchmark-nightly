@@ -205,7 +205,7 @@ bb.a:
   %i.e = fmul float %i.b, %i.d                    ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %6, i64 32
   %i.g = load float, ptr %i.f, align 4, !tbaa !126 ; 5 uses
-  %i.h = fmul float %i.e, %i.g                    ; 9 uses
+  %i.h = fmul float %i.e, %i.g                    ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11)
   %i.i = tail call float @llvm.fabs.f32(float %i.h)
   %i.j = fcmp ugt float %i.i, f0x03C80000
@@ -458,11 +458,12 @@ _ZN3gmxL15invertBoxMatrixEPA3_KfPA3_f.exit:       ; preds = %bb.a
   %i.fl = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   %i.fm = load <2 x float>, ptr %i.fk, align 4, !tbaa !126
   %i.fn = insertelement <2 x float> poison, float %i.h, i64 0
-  %i.fo = shufflevector <2 x float> %i.fn, <2 x float> poison, <2 x i32> zeroinitializer ; 2 uses
+  %i.fo = shufflevector <2 x float> %i.fn, <2 x float> poison, <2 x i32> zeroinitializer
   %i.fp = fmul <2 x float> %i.fo, %i.fm
   %i.fq = load <2 x float>, ptr %i.fl, align 8, !tbaa !126
-  %20 = insertelement <2 x float> %i.fo, float %i.ff, i64 0
-  %i.fr = shufflevector <2 x float> %20, <2 x float> poison, <4 x i32> <i32 0, i32 0, i32 1, i32 1>
+  %20 = insertelement <4 x float> poison, float %i.ff, i64 0
+  %21 = insertelement <4 x float> %20, float %i.h, i64 1
+  %i.fr = shufflevector <4 x float> %21, <4 x float> poison, <4 x i32> <i32 0, i32 0, i32 1, i32 1>
   %i.fs = shufflevector <2 x float> %i.fp, <2 x float> %i.fq, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
   %i.ft = fmul <4 x float> %i.fr, %i.fs
   %i.fu = insertelement <4 x float> poison, float %i.u, i64 0

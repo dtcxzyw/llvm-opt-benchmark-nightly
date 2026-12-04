@@ -205,6 +205,7 @@ bb.g:                                             ; preds = %bb.d
   %i.cn = uitofp nneg i32 %i.cm to float          ; 2 uses
   %i.co = insertelement <2 x float> poison, float %i.cn, i64 0
   %i.cp = shufflevector <2 x float> %i.co, <2 x float> poison, <2 x i32> zeroinitializer
+  %8 = insertelement <2 x float> poison, float %i.cn, i64 1
   br label %bb.h
 
 ._crit_edge:                                      ; preds = %bb.h
@@ -221,7 +222,7 @@ bb.h:                                             ; preds = %.lr.ph69, %bb.h
   %i.cu = getelementptr inbounds nuw i8, ptr %i.ct, i64 24
   %i.cv = load ptr, ptr %i.cu, align 8, !tbaa !78 ; 2 uses
   %i.cw = trunc nuw nsw i64 %indvars.iv79 to i32
-  %i.cx = uitofp nneg i32 %i.cw to float
+  %i.cx = uitofp nneg i32 %i.cw to float          ; 2 uses
   %i.cy = getelementptr inbounds nuw i8, ptr %i.cv, i64 16
   %i.cz = load <4 x float>, ptr %i.cv, align 4, !tbaa !35 ; 3 uses
   %i.da = load <2 x float>, ptr %i.cy, align 4, !tbaa !35 ; 2 uses
@@ -231,11 +232,11 @@ bb.h:                                             ; preds = %.lr.ph69, %bb.h
   %i.de = fmul <2 x float> %i.dd, %i.cp
   %i.df = shufflevector <4 x float> %i.cz, <4 x float> poison, <2 x i32> <i32 0, i32 3>
   %i.dg = insertelement <2 x float> poison, float %i.cx, i64 0
-  %i.dh = shufflevector <2 x float> %i.dg, <2 x float> poison, <2 x i32> zeroinitializer ; 2 uses
+  %i.dh = shufflevector <2 x float> %i.dg, <2 x float> poison, <2 x i32> zeroinitializer
   %i.di = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.df, <2 x float> %i.dh, <2 x float> %i.de)
   %i.dj = shufflevector <2 x float> %i.db, <2 x float> %i.da, <2 x i32> <i32 0, i32 3>
   %i.dk = fadd <2 x float> %i.dj, %i.di
-  %i.dl = insertelement <2 x float> %i.dh, float %i.cn, i64 1
+  %i.dl = insertelement <2 x float> %8, float %i.cx, i64 0
   %i.dm = fsub <2 x float> %i.dk, %i.dl
   %i.dn = getelementptr inbounds nuw [8 x i8], ptr %i.cl, i64 %indvars.iv79
   store <2 x float> %i.dm, ptr %i.dn, align 4, !tbaa !35

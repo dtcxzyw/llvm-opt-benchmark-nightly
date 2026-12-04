@@ -205,13 +205,7 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 36
   %i.f = load i16, ptr %i.e, align 4, !noundef !8
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %2 = load i16, ptr %i.g, align 8, !range !24, !noundef !8
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 26
-  %4 = load i16, ptr %3, align 2
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 28
-  %6 = load i16, ptr %5, align 4, !range !24, !noundef !8
-  %7 = getelementptr inbounds nuw i8, ptr %1, i64 30
-  %8 = load i16, ptr %7, align 2
+  %2 = load <4 x i16>, ptr %i.g, align 8          ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.i = load i16, ptr %i.h, align 8, !range !24, !noundef !8
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 34
@@ -324,10 +318,8 @@ bb.h:                                             ; preds = %.noexc
 bb.i:                                             ; preds = %bb.h
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(24) %i.d, i64 24, i1 false)
-  %9 = trunc nuw i16 %2 to i1
-  %. = select i1 %9, i16 %4, i16 0
-  %10 = trunc nuw i16 %6 to i1
-  %.sroa.020.0 = select i1 %10, i16 %8, i16 0
+  %3 = trunc <4 x i16> %2 to <4 x i1>
+  %4 = shufflevector <4 x i1> %3, <4 x i1> poison, <2 x i32> <i32 0, i32 2>
   %i.at = trunc nuw i16 %i.i to i1
   %.sroa.021.0 = select i1 %i.at, i16 %i.k, i16 0
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -335,9 +327,9 @@ bb.i:                                             ; preds = %bb.h
   %i.av = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i16 %i.f, ptr %i.av, align 8
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 50
-  store i16 %., ptr %i.aw, align 2
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 52
-  store i16 %.sroa.020.0, ptr %11, align 4
+  %5 = shufflevector <4 x i16> %2, <4 x i16> poison, <2 x i32> <i32 1, i32 3>
+  %6 = select <2 x i1> %4, <2 x i16> %5, <2 x i16> zeroinitializer
+  store <2 x i16> %6, ptr %i.aw, align 2
   %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 54
   store i16 %.sroa.021.0, ptr %i.ax, align 2
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)

@@ -204,10 +204,11 @@ bb.a:
   %i.b = fmul float %4, 2.000000e+00
   %i.c = fmul float %4, %i.b
   %i.d = insertelement <2 x float> poison, float %4, i64 0
-  %i.e = shufflevector <2 x float> %i.d, <2 x float> poison, <2 x i32> zeroinitializer ; 8 uses
+  %i.e = shufflevector <2 x float> %i.d, <2 x float> poison, <2 x i32> zeroinitializer ; 7 uses
   %i.f = fmul <2 x float> %i.e, <float -3.000000e+00, float 3.000000e+00>
   %i.g = fmul <2 x float> %i.e, <float 4.000000e+00, float -5.000000e+00>
-  %i.h = insertelement <2 x float> %i.e, float %i.a, i64 0
+  %5 = insertelement <2 x float> poison, float %i.a, i64 0
+  %i.h = insertelement <2 x float> %5, float %4, i64 1
   %i.i = fmul <2 x float> %i.e, %i.h              ; 2 uses
   %i.j = fneg <2 x float> %i.i
   %i.k = insertelement <2 x float> %i.j, float %i.c, i64 0
