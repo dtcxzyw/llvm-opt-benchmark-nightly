@@ -202,21 +202,22 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not7.i, label %pss_params_fromdata.exit.thread, label %pss_params_fromdata.exit
 
 pss_params_fromdata.exit:                         ; preds = %bb.d, %bb.e, %bb.b
-  %i.m = and i32 %1, 3
+  %i.m = and i32 %1, 3                            ; 2 uses
+  %.not20 = icmp eq i32 %i.m, 0
   %.not20.a = icmp eq i32 %i.m, 0
-  br i1 %.not20.a, label %pss_params_fromdata.exit.thread, label %bb.f
+  br i1 %.not20, label %pss_params_fromdata.exit.thread, label %bb.f
 
 bb.f:                                             ; preds = %pss_params_fromdata.exit
   %i.n = and i32 %1, 1
   %i.o = call i32 @ossl_rsa_fromdata(ptr noundef nonnull %0, ptr noundef %2, i32 noundef %i.n) #5
   %i.p = icmp ne i32 %i.o, 0
-  %3 = zext i1 %i.p to i32
   br label %pss_params_fromdata.exit.thread
 
 pss_params_fromdata.exit.thread:                  ; preds = %bb.e, %bb.c, %pss_params_fromdata.exit, %bb.f, %bb.a
-  %.018.shrunk = phi i32 [ %3, %bb.f ], [ 0, %bb.a ], [ 1, %pss_params_fromdata.exit ], [ 0, %bb.c ], [ 0, %bb.e ]
+  %.018.shrunk = phi i1 [ %i.p, %bb.f ], [ false, %bb.a ], [ %.not20.a, %pss_params_fromdata.exit ], [ false, %bb.c ], [ false, %bb.e ]
+  %.018 = zext i1 %.018.shrunk to i32
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #5
-  ret i32 %.018.shrunk
+  ret i32 %.018
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable

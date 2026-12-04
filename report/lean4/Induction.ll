@@ -204,8 +204,7 @@ bb.cd:                                            ; preds = %bb.cc
   br label %lean_dec_ref.exit389
 
 lean_dec_ref.exit389:                             ; preds = %bb.cb, %bb.cc, %bb.cd
-  %2 = icmp eq i8 %i.ds, 0
-  %.0254. = select i1 %2, i8 %i.dk, i8 0
+  %.0254. = lshr i8 %i.dk, %i.ds
   br label %lean_dec_ref.exit399
 
 bb.ce:                                            ; preds = %lean_obj_tag.exit463
@@ -546,8 +545,7 @@ bb.ef:                                            ; preds = %bb.ee
   br label %lean_dec_ref.exit377
 
 lean_dec_ref.exit377:                             ; preds = %bb.ed, %bb.ee, %bb.ef
-  %3 = icmp eq i8 %i.gn, 0
-  %.0253. = select i1 %3, i8 %i.gf, i8 0
+  %.0253. = lshr i8 %i.gf, %i.gn
   br label %lean_dec_ref.exit399
 
 bb.eg:                                            ; preds = %lean_obj_tag.exit481

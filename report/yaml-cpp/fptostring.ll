@@ -202,11 +202,11 @@ bb.f:                                             ; preds = %bb.a, %bb.e
   br i1 %i.cj, label %bb.g, label %bb.i
 
 bb.g:                                             ; preds = %bb.f
-  %2 = and i64 %i.cd, 4294967295
-  %3 = icmp ne i64 %2, 0
-  %4 = trunc i32 %0 to i1
-  %5 = xor i1 %4, true
-  %i.ck = or i1 %3, %5
+  %2 = trunc i32 %0 to i1
+  %3 = xor i1 %2, true
+  %4 = and i64 %i.cd, 4294967295
+  %5 = icmp ne i64 %4, 0
+  %i.ck = or i1 %5, %3
   %i.cl = zext i1 %i.ck to i32
   %i.cm = or i32 %i.ci, %i.cl
   %i.cn = icmp eq i32 %i.cm, 0
@@ -233,12 +233,12 @@ bb.j:                                             ; preds = %bb.i
   %i.cy = zext nneg i32 %i.cx to i64
   %i.cz = shl i64 4294967295, %i.cy
   %i.da = and i64 %i.cz, %i.cs
-  %6 = icmp eq i64 %i.da, 0
-  %7 = and i32 %0, 1
-  %.not188.not = icmp eq i32 %7, 0
-  %narrow = select i1 %.not188.not, i1 %6, i1 false
-  %8 = zext i1 %narrow to i32
-  %i.db = or i32 %.sroa.0.0.insert.ext.i137, %8
+  %.fr = freeze i64 %i.da
+  %6 = icmp eq i64 %.fr, 0
+  %7 = zext i1 %6 to i32
+  %8 = and i32 %0, 1
+  %9 = lshr i32 %7, %8
+  %i.db = or i32 %9, %.sroa.0.0.insert.ext.i137
   %.not111 = icmp eq i32 %i.db, 0
   br i1 %.not111, label %bb.k, label %_ZN4YAML3jkj9dragonbox28remove_trailing_zeros_traitsINS1_6policy13trailing_zero8remove_tENS1_16ieee754_binary32EjiE21remove_trailing_zerosERjRi.exit127
 
@@ -511,11 +511,12 @@ bb.j:                                             ; preds = %bb.i
   %i.dq = shl i64 %i.dl, %i.cc
   %i.dr = lshr i64 %i.dk, %i.dn
   %i.ds = or i64 %i.dr, %i.dq
-  %2 = icmp eq i64 %i.ds, 0
-  %.not185.not = icmp eq i8 %i.bm, 0
-  %narrow = select i1 %.not185.not, i1 %2, i1 false
-  %i.dt = zext i1 %narrow to i32
-  %i.du = or i32 %.sroa.04.0.insert.ext.i, %i.dt
+  %.fr = freeze i64 %i.ds
+  %.not185.not = icmp eq i64 %.fr, 0
+  %2 = zext i1 %.not185.not to i32
+  %i.dt = zext nneg i8 %i.bm to i32
+  %3 = lshr i32 %2, %i.dt
+  %i.du = or i32 %3, %.sroa.04.0.insert.ext.i
   %.not95 = icmp eq i32 %i.du, 0
   br i1 %.not95, label %bb.k, label %_ZN4YAML3jkj9dragonbox28remove_trailing_zeros_traitsINS1_6policy13trailing_zero8remove_tENS1_16ieee754_binary64EmiE21remove_trailing_zerosERmRi.exit108
 

@@ -205,14 +205,12 @@ bb.a:
   %i.b = ptrtoint ptr %2 to i64
   %i.c = sub i64 %i.b, %i.a                       ; 2 uses
   %i.d = and i64 %i.c, 8
-  %3 = icmp eq i64 %i.d, 0                        ; 2 uses
-  %i.e = lshr exact i64 %i.c, 4                   ; 2 uses
+  %i.e = lshr i64 %i.c, 4                         ; 2 uses
   %i.f = icmp samesign ult i64 %i.e, %1
-  %.sroa.4.0 = select i1 %3, i64 %i.e, i64 undef
-  %narrow = select i1 %3, i1 %i.f, i1 false
-  %.sroa.0.0 = zext i1 %narrow to i64
+  %.2 = zext i1 %i.f to i64
+  %.sroa.0.0 = lshr i64 %.2, %i.d
   %i.g = insertvalue { i64, i64 } poison, i64 %.sroa.0.0, 0
-  %i.h = insertvalue { i64, i64 } %i.g, i64 %.sroa.4.0, 1
+  %i.h = insertvalue { i64, i64 } %i.g, i64 %i.e, 1
   ret { i64, i64 } %i.h
 }
 

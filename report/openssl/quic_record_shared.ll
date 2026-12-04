@@ -130,7 +130,7 @@ ossl_qrl_enc_level_set_get.exit:
   %i.g = icmp eq ptr %.0.i, null
   %i.h = icmp eq ptr %i.f, null
   %or.cond = select i1 %i.g, i1 true, i1 %i.h
-  %10 = zext i8 %8 to i64                         ; 3 uses
+  %10 = zext nneg i8 %8 to i32
   %i.i = icmp ugt i8 %8, 1
   %or.cond4 = or i1 %i.i, %or.cond
   %i.j = icmp ugt i32 %9, 1
@@ -174,8 +174,9 @@ bb.d:                                             ; preds = %._crit_edge
 
 bb.e:                                             ; preds = %.thread, %._crit_edge
   %i.q = getelementptr inbounds nuw i8, ptr %i.e, i64 104
-  %.not110 = icmp eq i32 %9, 0                    ; 3 uses
-  %11 = select i1 %.not110, i64 %10, i64 0        ; 4 uses
+  %.not110 = icmp eq i32 %9, 0                    ; 2 uses
+  %11 = lshr i32 %10, %9                          ; 3 uses
+  %12 = zext nneg i32 %11 to i64                  ; 3 uses
   %i.r = tail call i32 @ossl_qrl_get_suite_hdr_prot_key_len(i32 noundef %4) #5 ; 2 uses
   %i.s = zext i32 %i.r to i64                     ; 2 uses
   %i.t = icmp eq i32 %i.r, 0
@@ -217,8 +218,9 @@ bb.j:                                             ; preds = %bb.h, %bb.g
   store i32 %i.aa, ptr %i.ab, align 4, !tbaa !30
   %i.ac = getelementptr inbounds nuw i8, ptr %i.e, i64 88
   store i64 0, ptr %i.ac, align 8, !tbaa !24
+  %13 = zext nneg i8 %8 to i64
   %i.ad = getelementptr inbounds nuw i8, ptr %i.e, i64 80
-  store i64 %10, ptr %i.ad, align 8, !tbaa !19
+  store i64 %13, ptr %i.ad, align 8, !tbaa !19
   %i.ae = trunc nuw nsw i32 %9 to i8
   %i.af = getelementptr inbounds nuw i8, ptr %i.e, i64 105
   store i8 %i.ae, ptr %i.af, align 1, !tbaa !25
@@ -227,7 +229,7 @@ bb.j:                                             ; preds = %bb.h, %bb.g
   br i1 %.not111, label %bb.s, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  %i.ah = call fastcc i32 @el_setup_keyslot(ptr noundef nonnull %0, i32 noundef %3, i64 noundef %11, ptr noundef %6, i64 noundef %7)
+  %i.ah = call fastcc i32 @el_setup_keyslot(ptr noundef nonnull %0, i32 noundef %3, i64 noundef %12, ptr noundef %6, i64 noundef %7)
   %.not112 = icmp eq i32 %i.ah, 0
   br i1 %.not112, label %bb.s, label %bb.l
 
@@ -245,8 +247,9 @@ bb.n:                                             ; preds = %bb.m
   br i1 %.not110, label %bb.o, label %bb.q
 
 bb.o:                                             ; preds = %bb.n
-  %12 = xor i64 %10, 1
-  %i.al = call fastcc i32 @el_setup_keyslot(ptr noundef nonnull %0, i32 noundef 3, i64 noundef %12, ptr noundef nonnull %i.a, i64 noundef %7)
+  %14 = xor i32 %11, 1
+  %15 = zext nneg i32 %14 to i64
+  %i.al = call fastcc i32 @el_setup_keyslot(ptr noundef nonnull %0, i32 noundef 3, i64 noundef %15, ptr noundef nonnull %i.a, i64 noundef %7)
   %.not115 = icmp eq i32 %i.al, 0
   br i1 %.not115, label %bb.s, label %bb.p
 
@@ -282,7 +285,7 @@ bb.s:                                             ; preds = %bb.q, %bb.p, %bb.o,
 bb.t:                                             ; preds = %bb.s
   call void @llvm.assume(i1 %i.c)
   %i.aq = getelementptr inbounds nuw i8, ptr %i.e, i64 48
-  %i.ar = getelementptr inbounds nuw [8 x i8], ptr %i.aq, i64 %11 ; 2 uses
+  %i.ar = getelementptr inbounds nuw [8 x i8], ptr %i.aq, i64 %12 ; 2 uses
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !26 ; 2 uses
   %.not.i = icmp eq ptr %i.as, null
   br i1 %.not.i, label %el_teardown_keyslot.exit, label %bb.u
@@ -294,7 +297,7 @@ bb.u:                                             ; preds = %bb.t
 
 el_teardown_keyslot.exit:                         ; preds = %bb.t, %bb.u
   %i.at = getelementptr inbounds nuw i8, ptr %i.e, i64 106
-  %i.au = getelementptr inbounds nuw [16 x i8], ptr %i.at, i64 %11
+  %i.au = getelementptr inbounds nuw [16 x i8], ptr %i.at, i64 %12
   call void @OPENSSL_cleanse(ptr noundef nonnull %i.au, i64 noundef 16) #5
   br label %bb.v
 
@@ -303,10 +306,11 @@ bb.v:                                             ; preds = %el_teardown_keyslot
   br i1 %.not119, label %bb.y, label %bb.w
 
 bb.w:                                             ; preds = %bb.v
-  %13 = xor i64 %11, 1                            ; 2 uses
+  %16 = xor i32 %11, 1
+  %17 = zext nneg i32 %16 to i64                  ; 2 uses
   call void @llvm.assume(i1 %i.c)
   %i.av = getelementptr inbounds nuw i8, ptr %i.e, i64 48
-  %i.aw = getelementptr inbounds nuw [8 x i8], ptr %i.av, i64 %13 ; 2 uses
+  %i.aw = getelementptr inbounds nuw [8 x i8], ptr %i.av, i64 %17 ; 2 uses
   %i.ax = load ptr, ptr %i.aw, align 8, !tbaa !26 ; 2 uses
   %.not.i123 = icmp eq ptr %i.ax, null
   br i1 %.not.i123, label %el_teardown_keyslot.exit124, label %bb.x
@@ -318,7 +322,7 @@ bb.x:                                             ; preds = %bb.w
 
 el_teardown_keyslot.exit124:                      ; preds = %bb.w, %bb.x
   %i.ay = getelementptr inbounds nuw i8, ptr %i.e, i64 106
-  %i.az = getelementptr inbounds nuw [16 x i8], ptr %i.ay, i64 %13
+  %i.az = getelementptr inbounds nuw [16 x i8], ptr %i.ay, i64 %17
   call void @OPENSSL_cleanse(ptr noundef nonnull %i.az, i64 noundef 16) #5
   br label %bb.y
 

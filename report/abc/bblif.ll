@@ -205,15 +205,15 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %.val, i64 %i.g
   %i.i = add nuw nsw i32 %.039, 1                 ; 2 uses
   %i.j = getelementptr i8, ptr %i.h, i64 8
-  %.val30 = load i32, ptr %i.j, align 4           ; 3 uses
-  %1 = and i32 %.val30, 1
-  %.not.i = icmp eq i32 %1, 0
-  %i.k = lshr exact i32 %.val30, 1
+  %.val30 = load i32, ptr %i.j, align 4
+  %.8.val.fr.i = freeze i32 %.val30               ; 3 uses
+  %1 = and i32 %.8.val.fr.i, 1
+  %i.k = lshr i32 %.8.val.fr.i, 1
   %.lobit.i = and i32 %i.k, 1
   %i.l = xor i32 %.lobit.i, 1
-  %2 = select i1 %.not.i, i32 %i.l, i32 0
+  %2 = lshr i32 %i.l, %1
   %i.m = add nuw nsw i32 %2, %.02338              ; 2 uses
-  %i.n = lshr i32 %.val30, 2
+  %i.n = lshr i32 %.8.val.fr.i, 2
   %i.o = and i32 %i.n, 1073741820
   %narrow.i = add nuw nsw i32 %.02537, 12
   %i.p = add nuw nsw i32 %narrow.i, %i.o          ; 2 uses
@@ -616,10 +616,15 @@ bb.b:                                             ; preds = %.lr.ph, %bb.n
 
 bb.c:                                             ; preds = %bb.b
   %i.k = getelementptr i8, ptr %i.j, i64 8        ; 5 uses
-  %.val31 = load i32, ptr %i.k, align 4           ; 3 uses
-  %i.l = and i32 %.val31, 3
-  %.not24.not = icmp eq i32 %i.l, 0
-  br i1 %.not24.not, label %bb.d, label %bb.f
+  %.val31 = load i32, ptr %i.k, align 4
+  %.8.val.fr.i = freeze i32 %.val31               ; 4 uses
+  %1 = and i32 %.8.val.fr.i, 1
+  %2 = lshr i32 %.8.val.fr.i, 1
+  %i.l = and i32 %2, 1
+  %3 = xor i32 %i.l, 1
+  %4 = lshr i32 %3, %1
+  %.not24.not = icmp eq i32 %4, 0
+  br i1 %.not24.not, label %bb.f, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.m = getelementptr inbounds nuw i8, ptr %i.j, i64 4
@@ -634,7 +639,7 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d, %bb.c
-  %.val32 = phi i32 [ %.val32.pre, %bb.e ], [ %.val31, %bb.d ], [ %.val31, %bb.c ] ; 3 uses
+  %.val32 = phi i32 [ %.val32.pre, %bb.e ], [ %.8.val.fr.i, %bb.d ], [ %.8.val.fr.i, %bb.c ] ; 3 uses
   %.1 = phi i32 [ 0, %bb.e ], [ %.038, %bb.d ], [ %.038, %bb.c ] ; 2 uses
   %i.r = and i32 %.val32, 1
   %.not25 = icmp eq i32 %i.r, 0
@@ -731,13 +736,13 @@ bb.a:
 define range(i32 0, 2) i32 @Bbl_ObjIsLut(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #14 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 8
-  %.val = load i32, ptr %i.a, align 4             ; 2 uses
-  %1 = and i32 %.val, 1
-  %.not.i = icmp eq i32 %1, 0
-  %i.b = lshr exact i32 %.val, 1
+  %.val = load i32, ptr %i.a, align 4
+  %.8.val.fr.i = freeze i32 %.val                 ; 2 uses
+  %1 = and i32 %.8.val.fr.i, 1
+  %i.b = lshr i32 %.8.val.fr.i, 1
   %.lobit.i = and i32 %i.b, 1
   %i.c = xor i32 %.lobit.i, 1
-  %2 = select i1 %.not.i, i32 %i.c, i32 0
+  %2 = lshr i32 %i.c, %1
   ret i32 %2
 }
 
@@ -964,8 +969,9 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph89, %select.unfold
   %.04487 = phi ptr [ %.val.i, %.lr.ph89 ], [ %i.ar, %select.unfold ] ; 10 uses
   %i.j = getelementptr i8, ptr %.04487, i64 8     ; 4 uses
-  %.val.i57 = load i32, ptr %i.j, align 4         ; 2 uses
-  %i.k = and i32 %.val.i57, 1
+  %.val.i57 = load i32, ptr %i.j, align 4
+  %.8.val.fr.i.i = freeze i32 %.val.i57           ; 2 uses
+  %i.k = and i32 %.8.val.fr.i.i, 1
   %.not52 = icmp eq i32 %i.k, 0
   br i1 %.not52, label %bb.d, label %bb.c
 
@@ -975,7 +981,7 @@ bb.c:                                             ; preds = %bb.b
   br label %select.unfold
 
 bb.d:                                             ; preds = %bb.b
-  %i.n = and i32 %.val.i57, 2
+  %i.n = and i32 %.8.val.fr.i.i, 2
   %.not53 = icmp eq i32 %i.n, 0
   br i1 %.not53, label %bb.f, label %bb.e
 

@@ -205,11 +205,10 @@ bb.o:                                             ; preds = %sqlite3PagerRef.exi
   store i16 %.sink25.i, ptr %i.bj, align 2, !tbaa !1375
   %i.bk = getelementptr inbounds nuw i8, ptr %0, i64 12
   store i16 %.sink.i, ptr %i.bk, align 4, !tbaa !1376
-  %.not23.i = icmp eq i8 %i.ax, 0
   %.not24.i = trunc i8 %i.az to i1
   %narrow.i = or i1 %.not.i, %.not24.i
-  %narrow31.i = and i1 %.not23.i, %narrow.i
-  %2 = zext i1 %narrow31.i to i8
+  %spec.select.i = zext i1 %narrow.i to i8
+  %2 = lshr i8 %spec.select.i, %i.ax
   %i.bl = getelementptr inbounds nuw i8, ptr %0, i64 7
   store i8 %2, ptr %i.bl, align 1, !tbaa !1362
   %i.bm = getelementptr inbounds nuw i8, ptr %0, i64 2
@@ -612,11 +611,10 @@ bb.a:
   store i16 %.sink25.i, ptr %i.ax, align 2, !tbaa !1375
   %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 12
   store i16 %.sink.i, ptr %i.ay, align 4, !tbaa !1376
-  %.not23.i = icmp eq i8 %i.ak, 0
   %.not24.i = trunc i8 %i.am to i1
   %narrow.i = or i1 %.not.i, %.not24.i
-  %narrow31.i = select i1 %.not23.i, i1 %narrow.i, i1 false
-  %2 = zext i1 %narrow31.i to i8
+  %spec.select.i = zext i1 %narrow.i to i8
+  %2 = lshr i8 %spec.select.i, %i.ak
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 7
   store i8 %2, ptr %i.az, align 1, !tbaa !1362
   store i8 %i.f, ptr %i.e, align 8, !tbaa !1353
@@ -1019,11 +1017,10 @@ bb.bq:                                            ; preds = %bb.bp
   %.29.i.i = select i1 %.not.i.i524, i64 52, i64 60
   %not..not.i.i = xor i1 %.not.i.i524, true
   %.30.i.i = zext i1 %not..not.i.i to i8
-  %.not23.i.i = icmp eq i8 %i.ux, 0
   %.not24.i.i = trunc i8 %i.uy to i1
   %narrow.i.i = or i1 %.not.i.i524, %.not24.i.i
-  %narrow31.i.i = select i1 %.not23.i.i, i1 %narrow.i.i, i1 false
-  %5 = zext i1 %narrow31.i.i to i8
+  %spec.select.i.i = zext i1 %narrow.i.i to i8
+  %5 = lshr i8 %spec.select.i.i, %i.ux
   %i.vd = zext nneg i32 %.0456.lcssa to i64
   %i.ve = add nuw i32 %.1426.lcssa872877, 1       ; 2 uses
   %wide.trip.count755 = zext i32 %i.ve to i64
@@ -1426,11 +1423,10 @@ bb.a:
   store i16 %.sink25.i.i, ptr %i.bp, align 2, !tbaa !1375
   %i.bq = getelementptr inbounds nuw i8, ptr %i.o, i64 12
   store i16 %.sink.i.i, ptr %i.bq, align 4, !tbaa !1376
-  %.not23.i.i = icmp eq i8 %i.bc, 0
   %.not24.i.i = trunc i8 %i.be to i1
   %narrow.i.i = or i1 %.not.i.i, %.not24.i.i
-  %narrow31.i.i = select i1 %.not23.i.i, i1 %narrow.i.i, i1 false
-  %4 = zext i1 %narrow31.i.i to i8
+  %spec.select.i.i = zext i1 %narrow.i.i to i8
+  %4 = lshr i8 %spec.select.i.i, %i.bc
   %i.br = getelementptr inbounds nuw i8, ptr %i.o, i64 7
   store i8 %4, ptr %i.br, align 1, !tbaa !1362
   store i8 %i.y, ptr %i.x, align 8, !tbaa !1353

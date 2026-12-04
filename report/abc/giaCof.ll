@@ -205,17 +205,20 @@ Vec_PtrAlloc.exit:                                ; preds = %bb.a, %bb.b
   br i1 %.not, label %.critedge, label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph
-  %.val16 = load i32, ptr %i.o, align 4           ; 4 uses
-  %i.p = and i32 %.val16, 241
+  %.val16 = load i32, ptr %i.o, align 4
+  %.0.val.fr.i = freeze i32 %.val16               ; 4 uses
+  %i.p = and i32 %.0.val.fr.i, 241
   %narrow.i.not = icmp eq i32 %i.p, 1
   br i1 %narrow.i.not, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %.not.i18 = trunc i32 %.val16 to i1
-  %i.q = and i32 %.val16, 240
-  %2 = icmp eq i32 %i.q, 0
-  %narrow.i19.not = or i1 %2, %.not.i18
-  br i1 %narrow.i19.not, label %bb.f, label %bb.e
+  %2 = and i32 %.0.val.fr.i, 1
+  %i.q = and i32 %.0.val.fr.i, 240
+  %3 = icmp ne i32 %i.q, 0
+  %4 = zext i1 %3 to i32
+  %5 = lshr i32 %4, %2
+  %.not14 = icmp eq i32 %5, 0
+  br i1 %.not14, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   tail call void @Cof_ManInsertEntry_rec(ptr noundef nonnull %i.a, ptr noundef nonnull %i.o, i32 noundef %1)
@@ -225,7 +228,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
 
 bb.f:                                             ; preds = %bb.d, %bb.e
   %i.r = phi i32 [ %i.m, %bb.d ], [ %.pre, %bb.e ] ; 2 uses
-  %.val15 = phi i32 [ %.val16, %bb.d ], [ %.val15.pre, %bb.e ] ; 2 uses
+  %.val15 = phi i32 [ %.0.val.fr.i, %bb.d ], [ %.val15.pre, %bb.e ] ; 2 uses
   %i.s = lshr i32 %.val15, 4
   %i.t = and i32 %i.s, 15
   %i.u = lshr i32 %.val15, 8
@@ -233,7 +236,7 @@ bb.f:                                             ; preds = %bb.d, %bb.e
   %narrow2.i = add nuw nsw i32 %narrow.i20, %i.u
   %i.v = add nuw nsw i32 %narrow2.i, %i.t         ; 2 uses
   %i.w = icmp slt i32 %i.v, %i.r
-  br i1 %i.w, label %.lr.ph, label %.critedge, !llvm.loop !1
+  br i1 %i.w, label %.lr.ph, label %.critedge, !llvm.loop !80
 
 .critedge:                                        ; preds = %.lr.ph, %bb.f, %Vec_PtrAlloc.exit
   ret ptr %i.a
@@ -357,7 +360,7 @@ Cof_ObjLevel.exit:                                ; preds = %bb.a, %._crit_edge.
   %i.am = getelementptr inbounds i8, ptr %.val.i.i.i.i, i64 %i.al
   %i.an = load i32, ptr %i.am, align 4, !tbaa !47 ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i32 0, ptr %i.ao, align 4, !tbaa !83
+  store i32 0, ptr %i.ao, align 4, !tbaa !84
   %i.ap = getelementptr i8, ptr %0, i64 40        ; 3 uses
   %.val101 = load ptr, ptr %i.ap, align 8, !tbaa !42
   %i.aq = ptrtoint ptr %1 to i64
@@ -371,7 +374,7 @@ Cof_ObjLevel.exit:                                ; preds = %bb.a, %._crit_edge.
   %i.ay = getelementptr inbounds [4 x i8], ptr %i.aw, i64 %i.ax
   store i32 %i.au, ptr %i.ay, align 4, !tbaa !47
   %i.az = getelementptr inbounds nuw i8, ptr %1, i64 20
-  store i32 %2, ptr %i.az, align 4, !tbaa !84
+  store i32 %2, ptr %i.az, align 4, !tbaa !85
   %i.ba = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   %i.bb = load i32, ptr %i.ba, align 8, !tbaa !65
   %i.bc = icmp slt i32 %i.an, %i.bb
@@ -452,7 +455,7 @@ bb.p:                                             ; preds = %bb.o
 
 bb.q:                                             ; preds = %bb.p
   %i.co = getelementptr inbounds nuw i8, ptr %i.ca, i64 20
-  %i.cp = load i32, ptr %i.co, align 4, !tbaa !84
+  %i.cp = load i32, ptr %i.co, align 4, !tbaa !85
   %.val83 = load i64, ptr %i.cm, align 4          ; 2 uses
   %i.cq = trunc i64 %.val83 to i32
   %i.cr = lshr i32 %i.cq, 29
@@ -481,7 +484,7 @@ bb.s:                                             ; preds = %bb.r, %bb.q
 
 bb.t:                                             ; preds = %bb.s
   %i.dc = getelementptr inbounds nuw i8, ptr %i.cg, i64 20
-  %i.dd = load i32, ptr %i.dc, align 4, !tbaa !84
+  %i.dd = load i32, ptr %i.dc, align 4, !tbaa !85
   %i.de = lshr i64 %.val84, 61
   %i.df = trunc nuw nsw i64 %i.de to i32
   %i.dg = and i32 %i.df, 1
@@ -510,7 +513,7 @@ bb.w:                                             ; preds = %bb.v
   %.val91 = load i32, ptr %i.a, align 8, !tbaa !55
   store i32 %.val91, ptr %i.bu, align 4, !tbaa !50
   %i.dt = getelementptr inbounds nuw i8, ptr %i.bs, i64 20
-  store i32 %i.dr, ptr %i.dt, align 4, !tbaa !84
+  store i32 %i.dr, ptr %i.dt, align 4, !tbaa !85
   %.val94 = load ptr, ptr %0, align 8, !tbaa !15
   %.val95 = load i32, ptr %i.ci, align 4, !tbaa !49 ; 7 uses
   %i.du = getelementptr i8, ptr %.val94, i64 160
@@ -623,7 +626,7 @@ Cof_ObjLevel.exit121:                             ; preds = %bb.w, %._crit_edge.
   %i.ff = getelementptr inbounds [4 x i8], ptr %i.fd, i64 %i.fe ; 2 uses
   %i.fg = load i32, ptr %i.ff, align 4, !tbaa !47
   %i.fh = getelementptr inbounds nuw i8, ptr %i.bs, i64 16
-  store i32 %i.fg, ptr %i.fh, align 4, !tbaa !83
+  store i32 %i.fg, ptr %i.fh, align 4, !tbaa !84
   %.val100 = load ptr, ptr %i.ap, align 8, !tbaa !42
   %i.fi = ptrtoint ptr %i.bs to i64
   %i.fj = ptrtoint ptr %.val100 to i64
@@ -640,14 +643,14 @@ bb.aj:                                            ; preds = %bb.v, %bb.o, %bb.n,
   %i.fp = load i32, ptr %i.bg, align 4            ; 2 uses
   %i.fq = lshr i32 %i.fp, 8
   %i.fr = icmp samesign ult i32 %i.fo, %i.fq
-  br i1 %i.fr, label %bb.n, label %.critedge2, !llvm.loop !80
+  br i1 %i.fr, label %bb.n, label %.critedge2, !llvm.loop !81
 
 .critedge2:                                       ; preds = %bb.aj, %.lr.ph131
   %.2.lcssa = phi i32 [ %.1129, %.lr.ph131 ], [ %.3, %bb.aj ] ; 2 uses
   %i.fs = getelementptr inbounds nuw i8, ptr %i.bg, i64 16
   %.069 = load i32, ptr %i.fs, align 4, !tbaa !47 ; 2 uses
   %.not = icmp eq i32 %.069, 0
-  br i1 %.not, label %.critedge.loopexit, label %.lr.ph131, !llvm.loop !81
+  br i1 %.not, label %.critedge.loopexit, label %.lr.ph131, !llvm.loop !82
 
 .critedge.loopexit:                               ; preds = %.critedge2
   %.pre = load ptr, ptr %i.av, align 8, !tbaa !54
@@ -662,7 +665,7 @@ bb.aj:                                            ; preds = %bb.v, %bb.o, %bb.n,
   %i.fv = load i32, ptr %i.ba, align 8, !tbaa !65
   %i.fw = sext i32 %i.fv to i64
   %i.fx = icmp slt i64 %indvars.iv.next, %i.fw
-  br i1 %i.fx, label %.lr.ph135, label %._crit_edge, !llvm.loop !82
+  br i1 %i.fx, label %.lr.ph135, label %._crit_edge, !llvm.loop !83
 
 ._crit_edge:                                      ; preds = %.critedge, %Cof_ObjLevel.exit
   %.072.lcssa = phi i32 [ 0, %Cof_ObjLevel.exit ], [ %.1.lcssa, %.critedge ]
@@ -855,103 +858,38 @@ declare noundef i32 @printf(ptr noundef readonly captures(none), ...) local_unna
 
 ; Function Attrs: nounwind uwtable
 define void @Cof_ManPrintHighFanout(ptr nofree noundef captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
-  %3 = tail call noalias dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #27 ; 5 uses
-  %4 = add i32 %1, -1
-  %or.cond.i.i = icmp ult i32 %4, 7
-  %spec.store.select.i.i = select i1 %or.cond.i.i, i32 8, i32 %1 ; 3 uses
-  %5 = getelementptr inbounds nuw i8, ptr %3, i64 4 ; 2 uses
-  store i32 0, ptr %5, align 4, !tbaa !60
-  store i32 %spec.store.select.i.i, ptr %3, align 8, !tbaa !61
-  %.not.i.i = icmp eq i32 %spec.store.select.i.i, 0
-  br i1 %.not.i.i, label %Vec_PtrAlloc.exit.i, label %6
+Vec_PtrAlloc.exit.i:
+  %2 = tail call ptr @Cof_ManCollectHighFanout(ptr noundef %0, i32 noundef %1) ; 3 uses
+  %i.a = getelementptr i8, ptr %2, i64 4
+  %.val = load i32, ptr %i.a, align 4, !tbaa !60  ; 2 uses
+  %3 = icmp sgt i32 %.val, 0
+  %i.b = getelementptr i8, ptr %2, i64 8
+  %.val9 = load ptr, ptr %i.b, align 8, !tbaa !62 ; 3 uses
+  br i1 %3, label %.lr.ph, label %.critedge
 
-6:                                                ; preds = %2
-  %7 = sext i32 %spec.store.select.i.i to i64
-  %8 = shl nsw i64 %7, 3
-  %9 = tail call noalias ptr @malloc(i64 noundef %8) #27
-  br label %Vec_PtrAlloc.exit.i
-
-Vec_PtrAlloc.exit.i:                              ; preds = %6, %2
-  %10 = phi ptr [ %9, %6 ], [ null, %2 ]          ; 2 uses
-  %i.a = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
-  store ptr %10, ptr %i.a, align 8, !tbaa !62
-  %11 = getelementptr i8, ptr %0, i64 40
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
-  %12 = load i32, ptr %i.b, align 8, !tbaa !41    ; 2 uses
-  %13 = icmp sgt i32 %12, 0
-  br i1 %13, label %.lr.ph.i, label %.critedge
-
-.lr.ph.i:                                         ; preds = %Vec_PtrAlloc.exit.i, %23
-  %14 = phi i32 [ %24, %23 ], [ %12, %Vec_PtrAlloc.exit.i ]
-  %.022.i = phi i32 [ %28, %23 ], [ 0, %Vec_PtrAlloc.exit.i ] ; 2 uses
-  %.val.i = load ptr, ptr %11, align 8, !tbaa !42 ; 2 uses
-  %15 = zext nneg i32 %.022.i to i64
-  %16 = getelementptr inbounds nuw [4 x i8], ptr %.val.i, i64 %15 ; 3 uses
-  %.not.i = icmp eq ptr %.val.i, null
-  br i1 %.not.i, label %Cof_ManCollectHighFanout.exit, label %17
-
-17:                                               ; preds = %.lr.ph.i
-  %.val16.i = load i32, ptr %16, align 4          ; 4 uses
-  %18 = and i32 %.val16.i, 241
-  %narrow.i.not.i = icmp eq i32 %18, 1
-  br i1 %narrow.i.not.i, label %22, label %19
-
-19:                                               ; preds = %17
-  %.not.i18.i = trunc i32 %.val16.i to i1
-  %20 = and i32 %.val16.i, 240
-  %21 = icmp eq i32 %20, 0
-  %narrow.i19.not.i = or i1 %21, %.not.i18.i
-  br i1 %narrow.i19.not.i, label %23, label %22
-
-22:                                               ; preds = %19, %17
-  tail call void @Cof_ManInsertEntry_rec(ptr noundef nonnull %3, ptr noundef nonnull %16, i32 noundef %1)
-  %.val15.pre.i = load i32, ptr %16, align 4
-  %.pre.i = load i32, ptr %i.b, align 8, !tbaa !41
-  br label %23
-
-23:                                               ; preds = %22, %19
-  %24 = phi i32 [ %14, %19 ], [ %.pre.i, %22 ]    ; 2 uses
-  %.val15.i = phi i32 [ %.val16.i, %19 ], [ %.val15.pre.i, %22 ] ; 2 uses
-  %25 = lshr i32 %.val15.i, 4
-  %26 = and i32 %25, 15
-  %27 = lshr i32 %.val15.i, 8
-  %narrow.i20.i = add nuw nsw i32 %.022.i, 6
-  %narrow2.i.i = add nuw nsw i32 %narrow.i20.i, %27
-  %28 = add nuw nsw i32 %narrow2.i.i, %26         ; 2 uses
-  %29 = icmp slt i32 %28, %24
-  br i1 %29, label %.lr.ph.i, label %Cof_ManCollectHighFanout.exit, !llvm.loop !1
-
-Cof_ManCollectHighFanout.exit:                    ; preds = %.lr.ph.i, %23
-  %.val.pre = load i32, ptr %5, align 4, !tbaa !60 ; 2 uses
-  %.pre.pre = load ptr, ptr %i.a, align 8, !tbaa !62 ; 3 uses
-  %30 = icmp sgt i32 %.val.pre, 0
-  br i1 %30, label %.lr.ph, label %.critedge
-
-.lr.ph:                                           ; preds = %Cof_ManCollectHighFanout.exit
-  %wide.trip.count = zext nneg i32 %.val.pre to i64
+.lr.ph:                                           ; preds = %Vec_PtrAlloc.exit.i
+  %wide.trip.count = zext nneg i32 %.val to i64
   br label %bb.a
 
 bb.a:                                             ; preds = %.lr.ph, %bb.a
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.a ] ; 2 uses
-  %i.c = getelementptr inbounds nuw [8 x i8], ptr %.pre.pre, i64 %indvars.iv
+  %i.c = getelementptr inbounds nuw [8 x i8], ptr %.val9, i64 %indvars.iv
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !63
   tail call void @Cof_ManPrintHighFanoutOne(ptr noundef %0, ptr noundef %i.d)
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %.critedge.thread, label %bb.a, !llvm.loop !85
+  br i1 %exitcond.not, label %.critedge.thread, label %bb.a, !llvm.loop !1
 
-.critedge:                                        ; preds = %Vec_PtrAlloc.exit.i, %Cof_ManCollectHighFanout.exit
-  %.pre19 = phi ptr [ %.pre.pre, %Cof_ManCollectHighFanout.exit ], [ %10, %Vec_PtrAlloc.exit.i ] ; 2 uses
-  %.not.i10 = icmp eq ptr %.pre19, null
+.critedge:                                        ; preds = %Vec_PtrAlloc.exit.i
+  %.not.i10 = icmp eq ptr %.val9, null
   br i1 %.not.i10, label %Vec_PtrFree.exit, label %.critedge.thread
 
 .critedge.thread:                                 ; preds = %bb.a, %.critedge
-  %.pre1922 = phi ptr [ %.pre19, %.critedge ], [ %.pre.pre, %bb.a ]
-  tail call void @free(ptr noundef nonnull %.pre1922) #28
+  tail call void @free(ptr noundef nonnull %.val9) #28
   br label %Vec_PtrFree.exit
 
 Vec_PtrFree.exit:                                 ; preds = %.critedge, %.critedge.thread
-  tail call void @free(ptr noundef nonnull %3) #28
+  tail call void @free(ptr noundef nonnull %2) #28
   ret void
 }
 
@@ -1354,7 +1292,7 @@ bb.b:                                             ; preds = %bb.a
 Abc_Clock.exit:                                   ; preds = %bb.a, %bb.b
   %.0.i.neg = phi i64 [ %.neg17, %bb.b ], [ 1, %bb.a ]
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #28
-  %i.f = call ptr @Cof_ManCreateLogicSimple(ptr noundef %0) ; 8 uses
+  %i.f = call ptr @Cof_ManCreateLogicSimple(ptr noundef %0) ; 9 uses
   %i.g = call i32 @Gia_ManLevelNum(ptr noundef %0) #28
   %i.h = add nsw i32 %i.g, 1                      ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 64
@@ -1371,13 +1309,13 @@ bb.c:                                             ; preds = %Abc_Clock.exit
   %i.n = getelementptr inbounds nuw i8, ptr %i.f, i64 48 ; 2 uses
   %i.o = load i32, ptr %i.n, align 8, !tbaa !41   ; 2 uses
   %i.p = icmp sgt i32 %i.o, 0
-  br i1 %i.p, label %.lr.ph.i.i, label %Cof_ManResetTravId.exit.a
+  br i1 %i.p, label %.lr.ph.i.i, label %Cof_ManResetTravId.exit
 
 .lr.ph.i.i:                                       ; preds = %bb.c
   %i.q = getelementptr i8, ptr %i.f, i64 40
   %.val.i.i = load ptr, ptr %i.q, align 8, !tbaa !42 ; 2 uses
   %.not.i.i = icmp eq ptr %.val.i.i, null
-  br i1 %.not.i.i, label %Cof_ManResetTravId.exit.a, label %.lr.ph.split.i.i
+  br i1 %.not.i.i, label %Cof_ManResetTravId.exit, label %.lr.ph.split.i.i
 
 .lr.ph.split.i.i:                                 ; preds = %.lr.ph.i.i, %.lr.ph.split.i.i
   %.08.i.i = phi i32 [ %i.x, %.lr.ph.split.i.i ], [ 0, %.lr.ph.i.i ] ; 2 uses
@@ -1393,13 +1331,43 @@ bb.c:                                             ; preds = %Abc_Clock.exit
   %narrow2.i.i.i = add nuw nsw i32 %narrow.i.i.i, %i.w
   %i.x = add nuw nsw i32 %narrow2.i.i.i, %i.v     ; 2 uses
   %i.y = icmp slt i32 %i.x, %i.o
-  br i1 %i.y, label %.lr.ph.split.i.i, label %Cof_ManResetTravId.exit.a, !llvm.loop !0
+  br i1 %i.y, label %.lr.ph.split.i.i, label %Cof_ManResetTravId.exit, !llvm.loop !0
 
-Cof_ManResetTravId.exit.a:                        ; preds = %.lr.ph.split.i.i, %bb.c, %.lr.ph.i.i
+Cof_ManResetTravId.exit:                          ; preds = %.lr.ph.split.i.i, %bb.c, %.lr.ph.i.i
   %4 = getelementptr inbounds nuw i8, ptr %i.f, i64 32
   store i32 1, ptr %4, align 8, !tbaa !55
   call void @Gia_ManHashStart(ptr noundef %0) #28
-  call void @Cof_ManPrintHighFanout(ptr noundef nonnull %i.f, i32 noundef %1)
+  %5 = call ptr @Cof_ManCollectHighFanout(ptr noundef nonnull %i.f, i32 noundef %1) ; 3 uses
+  %6 = getelementptr i8, ptr %5, i64 4
+  %.val.i = load i32, ptr %6, align 4, !tbaa !60  ; 2 uses
+  %7 = icmp sgt i32 %.val.i, 0
+  %8 = getelementptr i8, ptr %5, i64 8
+  %.val9.i = load ptr, ptr %8, align 8, !tbaa !62 ; 3 uses
+  br i1 %7, label %.lr.ph.i, label %.critedge.i
+
+.lr.ph.i:                                         ; preds = %Cof_ManResetTravId.exit
+  %wide.trip.count.i = zext nneg i32 %.val.i to i64
+  br label %9
+
+9:                                                ; preds = %9, %.lr.ph.i
+  %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %9 ] ; 2 uses
+  %10 = getelementptr inbounds nuw [8 x i8], ptr %.val9.i, i64 %indvars.iv.i
+  %11 = load ptr, ptr %10, align 8, !tbaa !63
+  call void @Cof_ManPrintHighFanoutOne(ptr noundef nonnull %i.f, ptr noundef %11)
+  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
+  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i
+  br i1 %exitcond.not.i, label %.critedge.thread.i, label %9, !llvm.loop !1
+
+.critedge.i:                                      ; preds = %Cof_ManResetTravId.exit
+  %.not.i.i14 = icmp eq ptr %.val9.i, null
+  br i1 %.not.i.i14, label %Cof_ManResetTravId.exit.a, label %.critedge.thread.i
+
+.critedge.thread.i:                               ; preds = %9, %.critedge.i
+  call void @free(ptr noundef nonnull %.val9.i) #28
+  br label %Cof_ManResetTravId.exit.a
+
+Cof_ManResetTravId.exit.a:                        ; preds = %.critedge.i, %.critedge.thread.i
+  call void @free(ptr noundef nonnull %5) #28
   call void @Gia_ManHashStop(ptr noundef %0) #28
   call void (i32, ptr, ...) @Abc_Print(i32 poison, ptr noundef nonnull @.str.21, ptr noundef nonnull @.str.22)
   %i.z = load i32, ptr %i.n, align 8, !tbaa !41
@@ -1802,9 +1770,9 @@ attributes #31 = { cold noreturn nounwind }
 !80 = distinct !{!80, !52}
 !81 = distinct !{!81, !52}
 !82 = distinct !{!82, !52}
-!83 = !{!48, !7, i64 16}
-!84 = !{!48, !7, i64 20}
-!85 = distinct !{!85, !52}
+!83 = distinct !{!83, !52}
+!84 = !{!48, !7, i64 16}
+!85 = !{!48, !7, i64 20}
 !86 = distinct !{!86, !52}
 !87 = distinct !{!87, !52}
 !88 = distinct !{!88, !52}

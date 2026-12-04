@@ -202,9 +202,8 @@ bb.b:                                             ; preds = %bb.a
   %.not = icmp eq i32 %0, 0
   %.not22 = icmp eq i32 %2, 0
   %i.e = or i32 %2, %0
-  %or.cond.not = icmp eq i32 %i.e, 0
   %i.f = xor i32 %1, 1
-  %spec.select = select i1 %or.cond.not, i32 %i.f, i32 0
+  %spec.select = lshr i32 %i.f, %i.e
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 3 uses
   store i32 %spec.select, ptr %i.g, align 8, !tbaa !22
   %i.h = load ptr, ptr @ir_protected_f, align 8, !tbaa !19
@@ -418,9 +417,9 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 32 ; 2 uses
   store ptr null, ptr %i.c, align 8, !tbaa !25
-  %.not = icmp eq i32 %0, 0                       ; 2 uses
+  %.not = icmp eq i32 %0, 0
   %i.d = xor i32 %1, 1
-  %spec.select = select i1 %.not, i32 %i.d, i32 0
+  %spec.select = lshr i32 %i.d, %0
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 3 uses
   store i32 %spec.select, ptr %i.e, align 8, !tbaa !22
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 16

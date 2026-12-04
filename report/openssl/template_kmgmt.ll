@@ -202,10 +202,9 @@ bb.b:                                             ; preds = %bb.a
   %i.c = icmp ne ptr %1, null
   %narrow = and i1 %.not16, %i.c
   %narrow18 = or i1 %narrow, %.not15
+  %.014 = zext i1 %narrow18 to i32
   %3 = and i32 %2, 3
-  %.not17 = icmp eq i32 %3, 0
-  %narrow19 = and i1 %.not17, %narrow18
-  %spec.select = zext i1 %narrow19 to i32
+  %spec.select = lshr i32 %.014, %3
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b

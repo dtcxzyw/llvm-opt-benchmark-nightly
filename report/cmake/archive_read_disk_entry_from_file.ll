@@ -202,8 +202,8 @@ bb.bb:                                            ; preds = %bb.ay
 
 .lr.ph.i.i:                                       ; preds = %bb.bb, %.thread.i.i
   %i.cz = phi i32 [ %i.dl, %.thread.i.i ], [ %i.cv, %bb.bb ] ; 2 uses
-  %.06296.i.i = phi i32 [ %i.do, %.thread.i.i ], [ 0, %bb.bb ]
-  %.16695.i.i = phi i32 [ %spec.select.i.i, %.thread.i.i ], [ 1, %bb.bb ]
+  %.06296.i.i = phi i32 [ %.166.fr.i.i, %.thread.i.i ], [ 1, %bb.bb ]
+  %.16695.i.i = phi i32 [ %i.do, %.thread.i.i ], [ 0, %bb.bb ]
   %.06794.i.i = phi ptr [ %i.dp, %.thread.i.i ], [ %i.cu, %bb.bb ] ; 4 uses
   %i.da = getelementptr inbounds nuw i8, ptr %.06794.i.i, i64 40 ; 2 uses
   %i.db = load i32, ptr %i.da, align 8, !tbaa !37 ; 3 uses
@@ -237,15 +237,16 @@ bb.be:                                            ; preds = %bb.bd
   %i.dl = phi i32 [ %i.cz, %bb.bd ], [ %.pre104.i.i, %bb.be ], [ %i.cz, %.lr.ph.i.i ] ; 3 uses
   %i.dm = phi i32 [ %i.db, %bb.bd ], [ %.pre.i.i, %bb.be ], [ %i.db, %.lr.ph.i.i ]
   %i.dn = and i32 %i.dm, 1
-  %.not78.i.i = icmp eq i32 %i.dn, 0
-  %spec.select.i.i = select i1 %.not78.i.i, i32 %.16695.i.i, i32 0 ; 2 uses
-  %i.do = add nuw nsw i32 %.06296.i.i, 1          ; 2 uses
+  %5 = and i32 %.06296.i.i, 1
+  %spec.select.i.i = lshr i32 %5, %i.dn
+  %i.do = add nuw nsw i32 %.16695.i.i, 1          ; 2 uses
   %i.dp = getelementptr inbounds nuw i8, ptr %.06794.i.i, i64 56
+  %.166.fr.i.i = freeze i32 %spec.select.i.i      ; 2 uses
   %i.dq = icmp slt i32 %i.do, %i.dl
   br i1 %i.dq, label %.lr.ph.i.i, label %._crit_edge.i.i, !llvm.loop !25
 
 ._crit_edge.i.i:                                  ; preds = %.thread.i.i
-  %i.dr = icmp eq i32 %spec.select.i.i, 0
+  %i.dr = icmp eq i32 %.166.fr.i.i, 0
   br i1 %i.dr, label %setup_sparse_fiemap.exit.i, label %._crit_edge.thread.i.i
 
 ._crit_edge.thread.i.i:                           ; preds = %._crit_edge.i.i, %bb.bb

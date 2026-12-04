@@ -202,9 +202,9 @@ bb.f:                                             ; preds = %jbd2_journal_check_
   %i.aa = and i64 %3, 39
   %i.ab = or disjoint i64 %i.aa, 16
   %.039 = select i1 %.not41, i64 %3, i64 %i.ab    ; 3 uses
-  %i.ac = and i64 %.039, 16
-  %.not42 = icmp eq i64 %i.ac, 0                  ; 2 uses
-  %.038 = select i1 %.not42, i64 %1, i64 0        ; 2 uses
+  %i.ac = and i64 %.039, 16                       ; 2 uses
+  %.not42 = icmp eq i64 %i.ac, 0
+  %.038 = lshr i64 %1, %i.ac                      ; 2 uses
   %.not44 = icmp samesign ult i64 %.039, 32
   br i1 %.not44, label %bb.k, label %bb.g
 

@@ -204,8 +204,9 @@ lean_nat_lt.exit:                                 ; preds = %bb.d, %bb.c, %bb.b
   %i.f = getelementptr i8, ptr %i.b, i64 8
   %.val = load i64, ptr %i.f, align 8, !tbaa !15
   %.mask = and i64 %.val, 9223372036854775807     ; 2 uses
-  %.not = icmp eq i64 %.mask, 0
-  br i1 %.not, label %bb.e, label %bb.l
+  %1 = icmp ne i64 %.mask, 0                      ; 2 uses
+  %2 = zext i1 %1 to i8
+  br i1 %1, label %bb.l, label %bb.e
 
 bb.e:                                             ; preds = %lean_nat_lt.exit
   %i.g = load i32, ptr %i.b, align 8, !tbaa !12   ; 3 uses
@@ -263,7 +264,7 @@ bb.o:                                             ; preds = %bb.n
   br label %lean_dec_ref.exit
 
 lean_dec_ref.exit:                                ; preds = %bb.m, %bb.n, %bb.o
-  %. = xor i8 %i.m, 1
+  %. = lshr i8 %2, %i.m
   br label %lean_dec_ref.exit23
 
 lean_dec_ref.exit23:                              ; preds = %bb.k, %bb.j, %bb.i, %lean_dec_ref.exit

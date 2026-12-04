@@ -204,12 +204,14 @@ bb.e:                                             ; preds = %bb.d
   %i.am = load i32, ptr %i.al, align 4, !tbaa !24
   %i.an = sext i32 %i.am to i64
   %i.ao = getelementptr inbounds [4 x i8], ptr %i.ae, i64 %i.an
-  %.val56 = load i32, ptr %i.ao, align 4          ; 2 uses
-  %i.ap = and i32 %.val56, 3
-  %.not1.i = icmp ne i32 %i.ap, 0
-  %7 = icmp ult i32 %.val56, 16
-  %narrow.i.not = or i1 %7, %.not1.i
-  br i1 %narrow.i.not, label %bb.g, label %bb.f
+  %.val56 = load i32, ptr %i.ao, align 4
+  %.0.val.fr.i = freeze i32 %.val56               ; 2 uses
+  %i.ap = and i32 %.0.val.fr.i, 3
+  %7 = icmp ugt i32 %.0.val.fr.i, 15
+  %8 = zext i1 %7 to i32
+  %9 = lshr i32 %8, %i.ap
+  %.not46 = icmp eq i32 %9, 0
+  br i1 %.not46, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.aq = call i32 @Emb_ManComputeDistance_old(ptr noundef nonnull %0, ptr noundef nonnull %i.ae)
@@ -286,12 +288,14 @@ bb.k:                                             ; preds = %Abc_Clock.exit63, %
   %i.bx = sext i32 %i.bw to i64
   %i.by = sub nsw i64 0, %i.bx
   %i.bz = getelementptr inbounds [4 x i8], ptr %i.bu, i64 %i.by
-  %.val55 = load i32, ptr %i.bz, align 4          ; 2 uses
-  %i.ca = and i32 %.val55, 3
-  %.not1.i64 = icmp ne i32 %i.ca, 0
-  %8 = icmp ult i32 %.val55, 16
-  %narrow.i65.not = or i1 %8, %.not1.i64
-  br i1 %narrow.i65.not, label %bb.m, label %bb.l
+  %.val55 = load i32, ptr %i.bz, align 4
+  %.0.val.fr.i64 = freeze i32 %.val55             ; 2 uses
+  %i.ca = and i32 %.0.val.fr.i64, 3
+  %10 = icmp ugt i32 %.0.val.fr.i64, 15
+  %11 = zext i1 %10 to i32
+  %12 = lshr i32 %11, %i.ca
+  %.not45 = icmp eq i32 %12, 0
+  br i1 %.not45, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
   %i.cb = call i32 @Emb_ManComputeDistance_old(ptr noundef nonnull %0, ptr noundef nonnull %i.bu)
@@ -367,12 +371,14 @@ bb.r:                                             ; preds = %bb.q
   %.val47 = load ptr, ptr %i.b, align 8, !tbaa !63
   %i.df = zext i32 %i.de to i64
   %i.dg = getelementptr inbounds nuw [4 x i8], ptr %.val47, i64 %i.df ; 2 uses
-  %.val54 = load i32, ptr %i.dg, align 4          ; 2 uses
-  %i.dh = and i32 %.val54, 3
-  %.not1.i70 = icmp ne i32 %i.dh, 0
-  %9 = icmp ult i32 %.val54, 16
-  %narrow.i71.not = or i1 %9, %.not1.i70
-  br i1 %narrow.i71.not, label %bb.t, label %bb.s
+  %.val54 = load i32, ptr %i.dg, align 4
+  %.0.val.fr.i69 = freeze i32 %.val54             ; 2 uses
+  %i.dh = and i32 %.0.val.fr.i69, 3
+  %13 = icmp ugt i32 %.0.val.fr.i69, 15
+  %14 = zext i1 %13 to i32
+  %15 = lshr i32 %14, %i.dh
+  %.not44 = icmp eq i32 %15, 0
+  br i1 %.not44, label %bb.t, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
   %i.di = call i32 @Emb_ManComputeDistance_old(ptr noundef nonnull %0, ptr noundef nonnull %i.dg)
@@ -775,12 +781,14 @@ bb.b:                                             ; preds = %.critedge
 bb.c:                                             ; preds = %bb.b
   %i.m = zext i32 %i.k to i64                     ; 2 uses
   %i.n = getelementptr inbounds nuw [4 x i8], ptr %.val9, i64 %i.m
-  %.0.val = load i32, ptr %i.n, align 4           ; 2 uses
-  %i.o = and i32 %.0.val, 3
-  %.not1.i = icmp ne i32 %i.o, 0
-  %1 = icmp ult i32 %.0.val, 16
-  %narrow.i.not = or i1 %1, %.not1.i
-  br i1 %narrow.i.not, label %.critedge.backedge, label %bb.d
+  %.0.val = load i32, ptr %i.n, align 4
+  %.0.val.fr.i = freeze i32 %.0.val               ; 2 uses
+  %i.o = and i32 %.0.val.fr.i, 3
+  %1 = icmp ugt i32 %.0.val.fr.i, 15
+  %2 = zext i1 %1 to i32
+  %3 = lshr i32 %2, %i.o
+  %.not8 = icmp eq i32 %3, 0
+  br i1 %.not8, label %.critedge.backedge, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.p = getelementptr inbounds nuw [4 x i8], ptr %.val9, i64 %i.m
@@ -1040,12 +1048,14 @@ bb.f:                                             ; preds = %.critedge.i
 bb.g:                                             ; preds = %bb.f
   %i.ci = zext i32 %i.cg to i64                   ; 2 uses
   %i.cj = getelementptr inbounds nuw [4 x i8], ptr %.val9.i, i64 %i.ci
-  %.0.val.i = load i32, ptr %i.cj, align 4        ; 2 uses
-  %i.ck = and i32 %.0.val.i, 3
-  %.not1.i.i = icmp ne i32 %i.ck, 0
-  %2 = icmp ult i32 %.0.val.i, 16
-  %narrow.i.not.i = or i1 %2, %.not1.i.i
-  br i1 %narrow.i.not.i, label %.critedge.i.backedge, label %Emb_ManRandomVertex.exit
+  %.0.val.i = load i32, ptr %i.cj, align 4
+  %.0.val.fr.i.i = freeze i32 %.0.val.i           ; 2 uses
+  %i.ck = and i32 %.0.val.fr.i.i, 3
+  %2 = icmp ugt i32 %.0.val.fr.i.i, 15
+  %3 = zext i1 %2 to i32
+  %4 = lshr i32 %3, %i.ck
+  %.not8.i = icmp eq i32 %4, 0
+  br i1 %.not8.i, label %.critedge.i.backedge, label %Emb_ManRandomVertex.exit
 
 .critedge.i.backedge:                             ; preds = %bb.g, %bb.f, %.critedge.i
   br label %.critedge.i

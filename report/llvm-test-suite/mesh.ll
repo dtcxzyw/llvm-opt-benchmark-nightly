@@ -205,11 +205,12 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.ab, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %bb.g
-  %5 = trunc i32 %i.ad to i1
+  %5 = and i32 %i.ad, 1
   %i.ag = and i32 %i.af, 1
-  %6 = sub nsw i32 0, %i.ag
-  %7 = select i1 %5, i32 -1, i32 %6
-  %spec.select.i = add nsw i32 %7, %.02237.i
+  %6 = xor i32 %i.ag, 1
+  %7 = lshr i32 %6, %5
+  %sext34.i = add i32 %.02237.i, -1
+  %spec.select.i = add i32 %sext34.i, %7
   br label %.thread.i
 
 bb.i:                                             ; preds = %bb.g
@@ -221,9 +222,12 @@ bb.i:                                             ; preds = %bb.g
   br i1 %narrow.i.not.i, label %bb.j, label %.thread.i
 
 bb.j:                                             ; preds = %bb.i
-  %8 = or i32 %i.af, %i.ad
-  %i.al = and i32 %8, 1
-  %spec.select28.i = sub nsw i32 %.02237.i, %i.al
+  %8 = and i32 %i.ad, 1
+  %i.al = and i32 %i.af, 1
+  %9 = xor i32 %i.al, 1
+  %10 = lshr i32 %9, %8
+  %sext.i = add i32 %.02237.i, -1
+  %spec.select28.i = add i32 %sext.i, %10
   br label %.thread.i
 
 bb.k:                                             ; preds = %bb.f
@@ -626,11 +630,11 @@ _ZNSt6vectorIiSaIiEE6resizeEm.exit413:            ; preds = %bb.ba, %bb.az, %_ZN
 .lr.ph633:                                        ; preds = %_ZNSt6vectorIiSaIiEE6resizeEm.exit413
   %i.ip = getelementptr inbounds nuw i8, ptr %0, i64 1328
   %i.iq = getelementptr inbounds nuw i8, ptr %0, i64 1336
-  %i.ir = getelementptr inbounds nuw i8, ptr %0, i64 1376 ; 2 uses
+  %i.ir = getelementptr inbounds nuw i8, ptr %0, i64 1368 ; 2 uses
   %i.is = getelementptr inbounds nuw i8, ptr %0, i64 1352 ; 4 uses
-  %i.it = getelementptr inbounds nuw i8, ptr %0, i64 1384 ; 2 uses
-  %i.iu = getelementptr inbounds nuw i8, ptr %0, i64 1368 ; 2 uses
-  %i.iv = getelementptr inbounds nuw i8, ptr %0, i64 1392 ; 2 uses
+  %i.it = getelementptr inbounds nuw i8, ptr %0, i64 1392 ; 2 uses
+  %i.iu = getelementptr inbounds nuw i8, ptr %0, i64 1376 ; 2 uses
+  %i.iv = getelementptr inbounds nuw i8, ptr %0, i64 1384 ; 2 uses
   br label %bb.bb
 
 .lr.ph638:                                        ; preds = %bb.bk
@@ -639,10 +643,10 @@ _ZNSt6vectorIiSaIiEE6resizeEm.exit413:            ; preds = %bb.ba, %bb.az, %_ZN
   store ptr %i.in, ptr %i.im, align 8, !tbaa !227
   %i.iw = getelementptr inbounds nuw i8, ptr %0, i64 1328
   %i.ix = getelementptr inbounds nuw i8, ptr %0, i64 1336
-  %i.iy = getelementptr inbounds nuw i8, ptr %0, i64 1392 ; 2 uses
-  %i.iz = getelementptr inbounds nuw i8, ptr %0, i64 1368 ; 2 uses
-  %i.ja = getelementptr inbounds nuw i8, ptr %0, i64 1376 ; 2 uses
-  %i.jb = getelementptr inbounds nuw i8, ptr %0, i64 1384 ; 2 uses
+  %i.iy = getelementptr inbounds nuw i8, ptr %0, i64 1384 ; 2 uses
+  %i.iz = getelementptr inbounds nuw i8, ptr %0, i64 1376 ; 2 uses
+  %i.ja = getelementptr inbounds nuw i8, ptr %0, i64 1392 ; 2 uses
+  %i.jb = getelementptr inbounds nuw i8, ptr %0, i64 1368 ; 2 uses
   %i.jc = getelementptr inbounds nuw i8, ptr %0, i64 1352
   br label %bb.bl
 
@@ -661,7 +665,7 @@ bb.bc:                                            ; preds = %bb.bb
   %i.ji = load i32, ptr %i.jh, align 4, !tbaa !17 ; 2 uses
   %i.jj = load ptr, ptr %i.iq, align 8, !tbaa !225
   %i.jk = getelementptr inbounds nuw [4 x i8], ptr %i.jj, i64 %indvars.iv647.a
-  %i.jl = load i32, ptr %i.jk, align 4, !tbaa !17 ; 2 uses
+  %i.jl = load i32, ptr %i.jk, align 4, !tbaa !17 ; 3 uses
   %i.jm = and i32 %i.ji, -2147483647
   %i.jn = icmp eq i32 %i.jm, 1                    ; 2 uses
   %i.jo = and i32 %i.jl, -2147483647
@@ -670,7 +674,7 @@ bb.bc:                                            ; preds = %bb.bb
   br i1 %narrow.i, label %bb.bd, label %bb.be
 
 bb.bd:                                            ; preds = %bb.bc
-  %i.jq = load ptr, ptr %i.ir, align 8, !tbaa !234
+  %i.jq = load ptr, ptr %i.iu, align 8, !tbaa !234
   %i.jr = getelementptr inbounds nuw [4 x i8], ptr %i.jq, i64 %indvars.iv647.a
   %i.js = load i32, ptr %i.jr, align 4, !tbaa !17
   %i.jt = load ptr, ptr %i.is, align 8, !tbaa !226 ; 3 uses
@@ -682,7 +686,7 @@ bb.bd:                                            ; preds = %bb.bc
   %i.jz = icmp sgt i32 %i.jy, 0
   %i.ka = zext i1 %i.jz to i32
   %spec.select388 = add nsw i32 %i.jw, %i.ka
-  %i.kb = load ptr, ptr %i.iv, align 8, !tbaa !236
+  %i.kb = load ptr, ptr %i.it, align 8, !tbaa !236
   %i.kc = getelementptr inbounds nuw [4 x i8], ptr %i.kb, i64 %indvars.iv647.a
   %i.kd = load i32, ptr %i.kc, align 4, !tbaa !17
   %i.ke = sext i32 %i.kd to i64                   ; 2 uses
@@ -701,13 +705,14 @@ bb.bd:                                            ; preds = %bb.bc
   br i1 %or.cond, label %.sink.split711.a, label %bb.bk
 
 bb.be:                                            ; preds = %bb.bc
-  %i.kp = and i32 %i.ji, 1
-  %9 = icmp eq i32 %i.kp, 0                       ; 2 uses
-  %narrow.i414 = and i1 %9, %i.jp
-  br i1 %narrow.i414, label %bb.bf, label %bb.bg
+  %i.kp = and i32 %i.ji, 1                        ; 2 uses
+  %11 = zext i1 %i.jp to i32
+  %12 = lshr i32 %11, %i.kp
+  %.not377 = icmp eq i32 %12, 0
+  br i1 %.not377, label %bb.bg, label %bb.bf
 
 bb.bf:                                            ; preds = %bb.be
-  %i.kq = load ptr, ptr %i.iu, align 8, !tbaa !233
+  %i.kq = load ptr, ptr %i.ir, align 8, !tbaa !233
   %i.kr = getelementptr inbounds nuw [4 x i8], ptr %i.kq, i64 %indvars.iv647.a
   %i.ks = load i32, ptr %i.kr, align 4, !tbaa !17
   %i.kt = load ptr, ptr %i.is, align 8, !tbaa !226 ; 3 uses
@@ -719,7 +724,7 @@ bb.bf:                                            ; preds = %bb.be
   %i.kz = icmp sgt i32 %i.ky, 0
   %i.la = zext i1 %i.kz to i32
   %spec.select389 = add nsw i32 %i.kw, %i.la
-  %i.lb = load ptr, ptr %i.iv, align 8, !tbaa !236
+  %i.lb = load ptr, ptr %i.it, align 8, !tbaa !236
   %i.lc = getelementptr inbounds nuw [4 x i8], ptr %i.lb, i64 %indvars.iv647.a
   %i.ld = load i32, ptr %i.lc, align 4, !tbaa !17
   %i.le = sext i32 %i.ld to i64                   ; 2 uses
@@ -738,13 +743,13 @@ bb.bf:                                            ; preds = %bb.be
   br i1 %or.cond390, label %.sink.split711.a, label %bb.bk
 
 bb.bg:                                            ; preds = %bb.be
-  %.not378614 = trunc i32 %i.jl to i1             ; 2 uses
+  %.not378614 = trunc i32 %i.jl to i1
   %not.615 = xor i1 %i.jn, true
   %.not378 = or i1 %not.615, %.not378614
   br i1 %.not378, label %bb.bi, label %bb.bh
 
 bb.bh:                                            ; preds = %bb.bg
-  %i.lp = load ptr, ptr %i.ir, align 8, !tbaa !234
+  %i.lp = load ptr, ptr %i.iu, align 8, !tbaa !234
   %i.lq = getelementptr inbounds nuw [4 x i8], ptr %i.lp, i64 %indvars.iv647.a
   %i.lr = load i32, ptr %i.lq, align 4, !tbaa !17
   %i.ls = load ptr, ptr %i.is, align 8, !tbaa !226 ; 3 uses
@@ -756,7 +761,7 @@ bb.bh:                                            ; preds = %bb.bg
   %i.ly = icmp sgt i32 %i.lx, 0
   %i.lz = zext i1 %i.ly to i32
   %spec.select391 = add nsw i32 %i.lv, %i.lz
-  %i.ma = load ptr, ptr %i.it, align 8, !tbaa !235
+  %i.ma = load ptr, ptr %i.iv, align 8, !tbaa !235
   %i.mb = getelementptr inbounds nuw [4 x i8], ptr %i.ma, i64 %indvars.iv647.a
   %i.mc = load i32, ptr %i.mb, align 4, !tbaa !17
   %i.md = sext i32 %i.mc to i64                   ; 2 uses
@@ -775,12 +780,14 @@ bb.bh:                                            ; preds = %bb.bg
   br i1 %or.cond392, label %.sink.split711.a, label %bb.bk
 
 bb.bi:                                            ; preds = %bb.bg
-  %not.617 = xor i1 %9, true
-  %.not379 = or i1 %not.617, %.not378614
+  %13 = and i32 %i.jl, 1
+  %14 = xor i32 %13, 1
+  %15 = lshr i32 %14, %i.kp
+  %.not379 = icmp eq i32 %15, 0
   br i1 %.not379, label %bb.bk, label %bb.bj
 
 bb.bj:                                            ; preds = %bb.bi
-  %i.mo = load ptr, ptr %i.iu, align 8, !tbaa !233
+  %i.mo = load ptr, ptr %i.ir, align 8, !tbaa !233
   %i.mp = getelementptr inbounds nuw [4 x i8], ptr %i.mo, i64 %indvars.iv647.a
   %i.mq = load i32, ptr %i.mp, align 4, !tbaa !17
   %i.mr = load ptr, ptr %i.is, align 8, !tbaa !226 ; 3 uses
@@ -792,7 +799,7 @@ bb.bj:                                            ; preds = %bb.bi
   %i.mx = icmp sgt i32 %i.mw, 0
   %i.my = zext i1 %i.mx to i32
   %spec.select393 = add nsw i32 %i.mu, %i.my
-  %i.mz = load ptr, ptr %i.it, align 8, !tbaa !235
+  %i.mz = load ptr, ptr %i.iv, align 8, !tbaa !235
   %i.na = getelementptr inbounds nuw [4 x i8], ptr %i.mz, i64 %indvars.iv647.a
   %i.nb = load i32, ptr %i.na, align 4, !tbaa !17
   %i.nc = sext i32 %i.nb to i64                   ; 2 uses
@@ -844,7 +851,7 @@ bb.bm:                                            ; preds = %bb.bl
   %i.oa = load i32, ptr %i.nz, align 4, !tbaa !17 ; 2 uses
   %i.ob = load ptr, ptr %i.ix, align 8, !tbaa !225
   %i.oc = getelementptr inbounds nuw [4 x i8], ptr %i.ob, i64 %indvars.iv651.a
-  %i.od = load i32, ptr %i.oc, align 4, !tbaa !17 ; 2 uses
+  %i.od = load i32, ptr %i.oc, align 4, !tbaa !17 ; 3 uses
   %i.oe = and i32 %i.oa, -2147483647
   %i.of = icmp eq i32 %i.oe, 1                    ; 2 uses
   %i.og = and i32 %i.od, -2147483647
@@ -853,25 +860,28 @@ bb.bm:                                            ; preds = %bb.bl
   br i1 %narrow.i415, label %bb.bq, label %bb.bn
 
 bb.bn:                                            ; preds = %bb.bm
-  %i.oi = and i32 %i.oa, 1
-  %10 = icmp eq i32 %i.oi, 0                      ; 2 uses
-  %narrow.i416 = and i1 %10, %i.oh
-  br i1 %narrow.i416, label %bb.bq, label %bb.bo
+  %i.oi = and i32 %i.oa, 1                        ; 2 uses
+  %16 = zext i1 %i.oh to i32
+  %17 = lshr i32 %16, %i.oi
+  %.not367 = icmp eq i32 %17, 0
+  br i1 %.not367, label %bb.bo, label %bb.bq
 
 bb.bo:                                            ; preds = %bb.bn
-  %.not368611 = trunc i32 %i.od to i1             ; 2 uses
+  %.not368611 = trunc i32 %i.od to i1
   %not. = xor i1 %i.of, true
   %.not368 = or i1 %not., %.not368611
   br i1 %.not368, label %bb.bp, label %bb.bq
 
 bb.bp:                                            ; preds = %bb.bo
-  %not.613 = xor i1 %10, true
-  %.not369 = or i1 %not.613, %.not368611
+  %18 = and i32 %i.od, 1
+  %19 = xor i32 %18, 1
+  %20 = lshr i32 %19, %i.oi
+  %.not369 = icmp eq i32 %20, 0
   br i1 %.not369, label %.thread574, label %bb.bq
 
 bb.bq:                                            ; preds = %bb.bp, %bb.bo, %bb.bn, %bb.bm
-  %.sink.in = phi ptr [ %i.jb, %bb.bm ], [ %i.iy, %bb.bo ], [ %i.jb, %bb.bn ], [ %i.iy, %bb.bp ]
-  %.sink714.in = phi ptr [ %i.iz, %bb.bm ], [ %i.iz, %bb.bo ], [ %i.ja, %bb.bn ], [ %i.ja, %bb.bp ]
+  %.sink.in = phi ptr [ %i.iy, %bb.bm ], [ %i.ja, %bb.bo ], [ %i.iy, %bb.bn ], [ %i.ja, %bb.bp ]
+  %.sink714.in = phi ptr [ %i.jb, %bb.bm ], [ %i.jb, %bb.bo ], [ %i.iz, %bb.bn ], [ %i.iz, %bb.bp ]
   %.sink = load ptr, ptr %.sink.in, align 8, !tbaa !259
   %i.oj = getelementptr inbounds nuw [4 x i8], ptr %.sink, i64 %indvars.iv651.a
   %.sink713 = load i32, ptr %i.oj, align 4, !tbaa !17 ; 2 uses
@@ -1052,11 +1062,12 @@ bb.ce:                                            ; preds = %bb.cd
   br i1 %i.qt, label %bb.cf, label %bb.cg
 
 bb.cf:                                            ; preds = %bb.ce
-  %11 = trunc i32 %i.qv to i1
+  %21 = and i32 %i.qv, 1
   %i.qy = and i32 %i.qx, 1
-  %12 = sub nsw i32 0, %i.qy
-  %13 = select i1 %11, i32 -1, i32 %12
-  %spec.select.i437 = add nsw i32 %13, %.02237.i426
+  %22 = xor i32 %i.qy, 1
+  %23 = lshr i32 %22, %21
+  %sext34.i436 = add i32 %.02237.i426, -1
+  %spec.select.i437 = add i32 %sext34.i436, %23
   br label %.thread.i429
 
 bb.cg:                                            ; preds = %bb.ce
@@ -1068,9 +1079,12 @@ bb.cg:                                            ; preds = %bb.ce
   br i1 %narrow.i.not.i435, label %bb.ch, label %.thread.i429
 
 bb.ch:                                            ; preds = %bb.cg
-  %14 = or i32 %i.qx, %i.qv
-  %i.rd = and i32 %14, 1
-  %spec.select28.i436 = sub nsw i32 %.02237.i426, %i.rd
+  %24 = and i32 %i.qv, 1
+  %i.rd = and i32 %i.qx, 1
+  %25 = xor i32 %i.rd, 1
+  %26 = lshr i32 %25, %24
+  %sext.i434 = add i32 %.02237.i426, -1
+  %spec.select28.i435 = add i32 %sext.i434, %26
   br label %.thread.i429
 
 bb.ci:                                            ; preds = %bb.cd
@@ -1092,7 +1106,7 @@ bb.cl:                                            ; preds = %bb.cj
   br label %.thread.i429
 
 .thread.i429:                                     ; preds = %bb.cl, %bb.ck, %bb.ci, %bb.ch, %bb.cg, %bb.cf
-  %.130.i430 = phi i32 [ %.02237.i426, %bb.ck ], [ %.02237.i426, %bb.cl ], [ %.02237.i426, %bb.ci ], [ %spec.select28.i436, %bb.ch ], [ %.02237.i426, %bb.cg ], [ %spec.select.i437, %bb.cf ] ; 3 uses
+  %.130.i430 = phi i32 [ %.02237.i426, %bb.ck ], [ %.02237.i426, %bb.cl ], [ %.02237.i426, %bb.ci ], [ %spec.select28.i435, %bb.ch ], [ %.02237.i426, %bb.cg ], [ %spec.select.i437, %bb.cf ] ; 3 uses
   %.124.i431 = phi i32 [ %i.rh, %bb.ck ], [ %i.ri, %bb.cl ], [ %.02336.i427, %bb.ci ], [ %.02336.i427, %bb.ch ], [ %.02336.i427, %bb.cg ], [ %.02336.i427, %bb.cf ] ; 2 uses
   %indvars.iv.next.i432 = add i64 %indvars.iv.i425, 1 ; 2 uses
   %i.rj = and i64 %indvars.iv.next.i432, 4294967295
@@ -1467,9 +1481,11 @@ bb.n:                                             ; preds = %bb.m
   %i.cs = load ptr, ptr %i.ck, align 8, !tbaa !225
   %i.ct = getelementptr inbounds nuw [4 x i8], ptr %i.cs, i64 %indvars.iv482 ; 2 uses
   %i.cu = load i32, ptr %i.ct, align 4, !tbaa !17
-  %10 = trunc i32 %i.cr to i1
-  %.not402435 = trunc i32 %i.cu to i1
-  %.not402 = select i1 %10, i1 true, i1 %.not402435
+  %10 = and i32 %i.cr, 1
+  %11 = and i32 %i.cu, 1
+  %12 = xor i32 %11, 1
+  %13 = lshr i32 %12, %10
+  %.not402 = icmp eq i32 %13, 0
   br i1 %.not402, label %bb.p, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
@@ -1872,11 +1888,12 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.q, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %4 = trunc i32 %i.s to i1
+  %4 = and i32 %i.s, 1
   %i.v = and i32 %i.u, 1
-  %5 = sub nsw i32 0, %i.v
-  %6 = select i1 %4, i32 -1, i32 %5
-  %spec.select = add nsw i32 %6, %.02237
+  %5 = xor i32 %i.v, 1
+  %6 = lshr i32 %5, %4
+  %sext34 = add i32 %.02237, -1
+  %spec.select = add i32 %sext34, %6
   br label %.thread
 
 bb.e:                                             ; preds = %bb.c
@@ -1888,9 +1905,12 @@ bb.e:                                             ; preds = %bb.c
   br i1 %narrow.i.not, label %bb.f, label %.thread
 
 bb.f:                                             ; preds = %bb.e
-  %7 = or i32 %i.u, %i.s
-  %i.aa = and i32 %7, 1
-  %spec.select28 = sub nsw i32 %.02237, %i.aa
+  %7 = and i32 %i.s, 1
+  %i.aa = and i32 %i.u, 1
+  %8 = xor i32 %i.aa, 1
+  %9 = lshr i32 %8, %7
+  %sext = add i32 %.02237, -1
+  %spec.select28 = add i32 %sext, %9
   br label %.thread
 
 bb.g:                                             ; preds = %bb.b

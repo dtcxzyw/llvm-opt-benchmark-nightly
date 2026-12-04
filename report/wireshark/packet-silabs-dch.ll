@@ -202,11 +202,13 @@ get_phy_mode_id.exit.i:                           ; preds = %bb.ah, %bb.ag
 
 bb.ai:                                            ; preds = %get_phy_mode_id.exit.i
   %i.cx = call zeroext i8 @tvb_get_uint8(ptr noundef %i.ae, i32 noundef 1)
-  %4 = icmp ne i8 %i.cx, 0
+  %.fr60.i.i = freeze i8 %i.cx
+  %4 = icmp eq i8 %.fr60.i.i, 0
+  %5 = zext i1 %4 to i32
   br label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ai, %get_phy_mode_id.exit.i
-  %.not59.i.i = phi i1 [ false, %get_phy_mode_id.exit.i ], [ %4, %bb.ai ] ; 3 uses
+  %.fr.i.i = phi i32 [ 1, %get_phy_mode_id.exit.i ], [ %5, %bb.ai ] ; 3 uses
   %i.cy = icmp eq i8 %.1.i.i, 2
   br i1 %i.cy, label %decode_wisun_phr_type.exit.thread.i.i, label %bb.ak
 
@@ -223,29 +225,31 @@ decode_wisun_phr_type.exit.i.i:                   ; preds = %bb.ak
   %i.de = call noundef i16 @llvm.bitreverse.i16(i16 range(i16 0, -31) %i.dd)
   %i.df = lshr exact i16 %i.de, 5
   %i.dg = zext nneg i16 %i.df to i32
-  %i.dh = icmp eq i32 %i.ci, %i.dg                ; 2 uses
-  %spec.select.i.i.i = select i1 %i.dh, i32 7, i32 0
-  %.not.i162.i = select i1 %i.dh, i1 true, i1 %.not59.i.i
+  %i.dh = icmp eq i32 %i.ci, %i.dg
+  %spec.select.i.i.i = select i1 %i.dh, i32 7, i32 0 ; 2 uses
+  %6 = lshr i32 %.fr.i.i, %spec.select.i.i.i
+  %.not.i162.i = icmp eq i32 %6, 0
   br i1 %.not.i162.i, label %bb.am, label %bb.al
 
 decode_wisun_phr_type.exit.thread74.i.i:          ; preds = %bb.ak
-  br i1 %.not59.i.i, label %.thread78.i.i, label %decode_wisun_phr_type.exit70.i.i
+  %.not77.i.i = icmp eq i32 %.fr.i.i, 0
+  br i1 %.not77.i.i, label %.thread78.i.i, label %decode_wisun_phr_type.exit70.i.i
 
 decode_wisun_phr_type.exit.thread.i.i:            ; preds = %bb.aj
   %i.di = call zeroext i16 @tvb_get_uint16(ptr noundef %i.ae, i32 noundef 1, i32 noundef -2147483648) ; 2 uses
   %.not.i.i.i = trunc i16 %i.di to i1
   %i.dj = icmp eq i32 %i.ci, 2
-  %or.cond20.i.i.i = and i1 %i.dj, %.not.i.i.i    ; 2 uses
+  %or.cond20.i.i.i = and i1 %i.dj, %.not.i.i.i
   %.0.i.i.i = select i1 %or.cond20.i.i.i, i32 18, i32 0
   %i.dk = add i32 %i.ci, -2
   %i.dl = and i16 %i.di, -32
   %i.dm = call noundef i16 @llvm.bitreverse.i16(i16 range(i16 0, -31) %i.dl)
   %i.dn = zext nneg i16 %i.dm to i32
-  %i.do = icmp eq i32 %i.dk, %i.dn                ; 2 uses
-  %.1.i.i.i = select i1 %i.do, i32 6, i32 %.0.i.i.i
-  %5 = or i1 %or.cond20.i.i.i, %i.do
-  %.not72.i.i = select i1 %5, i1 true, i1 %.not59.i.i
-  br i1 %.not72.i.i, label %bb.am, label %.thread.i.i
+  %i.do = icmp eq i32 %i.dk, %i.dn
+  %.1.i.i.i = select i1 %i.do, i32 6, i32 %.0.i.i.i ; 2 uses
+  %7 = lshr i32 %.fr.i.i, %.1.i.i.i
+  %.not73.i.i = icmp eq i32 %7, 0
+  br i1 %.not73.i.i, label %bb.am, label %.thread.i.i
 
 .thread.i.i:                                      ; preds = %decode_wisun_phr_type.exit.thread.i.i
   %i.dp = call zeroext i16 @tvb_get_uint16(ptr noundef %i.ae, i32 noundef 2, i32 noundef -2147483648) ; 2 uses

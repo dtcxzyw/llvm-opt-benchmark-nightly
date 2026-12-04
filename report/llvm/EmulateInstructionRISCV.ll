@@ -203,12 +203,14 @@ bb.a:
   %i.d = load ptr, ptr %i.c, align 8
   %.0.i.i.i = select i1 %.not.i.i.i, ptr %i.d, ptr %1
   %i.e = getelementptr inbounds nuw i8, ptr %.0.i.i.i, i64 20
-  %i.f = load i8, ptr %i.e, align 4               ; 2 uses
-  %2 = and i8 %i.f, 7
-  %3 = icmp eq i8 %2, 0
-  %i.g = lshr i8 %i.f, 3
+  %i.f = load i8, ptr %i.e, align 4
+  %.fr64 = freeze i8 %i.f                         ; 2 uses
+  %2 = and i8 %.fr64, 7
+  %i.g = lshr i8 %.fr64, 3
   %.lobit = and i8 %i.g, 1
-  %narrow = select i1 %3, i8 %.lobit, i8 0        ; 4 uses
+  %3 = zext nneg i8 %.lobit to i64
+  %4 = zext nneg i8 %2 to i64
+  %.0 = lshr i64 %3, %4                           ; 4 uses
   br i1 %.not.i.i.i, label %_ZNK4llvm7APFloat10isDenormalEv.exit.i, label %.split.i
 
 .split.i:                                         ; preds = %bb.a
@@ -236,11 +238,12 @@ _ZNK4llvm7APFloat8isNormalEv.exit:                ; preds = %.split.i, %_ZNK4llv
 bb.b:                                             ; preds = %_ZNK4llvm7APFloat8isNormalEv.exit
   %i.r = lshr i8 %i.m, 2
   %i.s = and i8 %i.r, 2
-  %spec.select2764 = or disjoint i8 %i.s, %narrow
+  %5 = zext nneg i8 %i.s to i64
+  %spec.select27 = or disjoint i64 %.0, %5
   br label %_ZNK4llvm7APFloat8isNormalEv.exit.thread
 
 _ZNK4llvm7APFloat8isNormalEv.exit.thread:         ; preds = %.split.i, %_ZNK4llvm7APFloat10isDenormalEv.exit.i, %bb.b, %_ZNK4llvm7APFloat8isNormalEv.exit
-  %.1.in = phi i8 [ %narrow, %_ZNK4llvm7APFloat8isNormalEv.exit ], [ %spec.select2764, %bb.b ], [ %narrow, %_ZNK4llvm7APFloat10isDenormalEv.exit.i ], [ %narrow, %.split.i ] ; 3 uses
+  %.1 = phi i64 [ %.0, %_ZNK4llvm7APFloat8isNormalEv.exit ], [ %spec.select27, %bb.b ], [ %.0, %_ZNK4llvm7APFloat10isDenormalEv.exit.i ], [ %.0, %.split.i ] ; 3 uses
   %i.t = load ptr, ptr %1, align 8, !tbaa !46
   %.not.i = icmp eq ptr %i.t, @_ZN4llvm11APFloatBase18semPPCDoubleDoubleE
   br i1 %.not.i, label %_ZNK4llvm7APFloat10isDenormalEv.exit, label %.split
@@ -262,12 +265,12 @@ bb.c:                                             ; preds = %.split, %_ZNK4llvm7
   %i.z = load i8, ptr %i.y, align 4
   %i.aa = lshr i8 %i.z, 1
   %i.ab = and i8 %i.aa, 4
-  %spec.select2865 = or i8 %i.ab, %.1.in
+  %6 = zext nneg i8 %i.ab to i64
+  %spec.select28 = or i64 %.1, %6
   br label %bb.d
 
 bb.d:                                             ; preds = %.split, %bb.c, %_ZNK4llvm7APFloat10isDenormalEv.exit
-  %.2.in = phi i8 [ %.1.in, %_ZNK4llvm7APFloat10isDenormalEv.exit ], [ %spec.select2865, %bb.c ], [ %.1.in, %.split ]
-  %.2 = zext nneg i8 %.2.in to i64                ; 2 uses
+  %.2 = phi i64 [ %.1, %_ZNK4llvm7APFloat10isDenormalEv.exit ], [ %spec.select28, %bb.c ], [ %.1, %.split ] ; 2 uses
   %i.ac = load ptr, ptr %1, align 8, !tbaa !46
   %.not.i.i.i.i = icmp eq ptr %i.ac, @_ZN4llvm11APFloatBase18semPPCDoubleDoubleE ; 2 uses
   %i.ad = load ptr, ptr %i.c, align 8
@@ -670,12 +673,14 @@ bb.a:
   %i.d = load ptr, ptr %i.c, align 8
   %.0.i.i.i = select i1 %.not.i.i.i, ptr %i.d, ptr %1
   %i.e = getelementptr inbounds nuw i8, ptr %.0.i.i.i, i64 20
-  %i.f = load i8, ptr %i.e, align 4               ; 2 uses
-  %2 = and i8 %i.f, 7
-  %3 = icmp eq i8 %2, 0
-  %i.g = lshr i8 %i.f, 3
+  %i.f = load i8, ptr %i.e, align 4
+  %.fr64 = freeze i8 %i.f                         ; 2 uses
+  %2 = and i8 %.fr64, 7
+  %i.g = lshr i8 %.fr64, 3
   %.lobit = and i8 %i.g, 1
-  %narrow = select i1 %3, i8 %.lobit, i8 0        ; 4 uses
+  %3 = zext nneg i8 %.lobit to i64
+  %4 = zext nneg i8 %2 to i64
+  %.0 = lshr i64 %3, %4                           ; 4 uses
   br i1 %.not.i.i.i, label %_ZNK4llvm7APFloat10isDenormalEv.exit.i, label %.split.i
 
 .split.i:                                         ; preds = %bb.a
@@ -703,11 +708,12 @@ _ZNK4llvm7APFloat8isNormalEv.exit:                ; preds = %.split.i, %_ZNK4llv
 bb.b:                                             ; preds = %_ZNK4llvm7APFloat8isNormalEv.exit
   %i.r = lshr i8 %i.m, 2
   %i.s = and i8 %i.r, 2
-  %spec.select2764 = or disjoint i8 %i.s, %narrow
+  %5 = zext nneg i8 %i.s to i64
+  %spec.select27 = or disjoint i64 %.0, %5
   br label %_ZNK4llvm7APFloat8isNormalEv.exit.thread
 
 _ZNK4llvm7APFloat8isNormalEv.exit.thread:         ; preds = %.split.i, %_ZNK4llvm7APFloat10isDenormalEv.exit.i, %bb.b, %_ZNK4llvm7APFloat8isNormalEv.exit
-  %.1.in = phi i8 [ %narrow, %_ZNK4llvm7APFloat8isNormalEv.exit ], [ %spec.select2764, %bb.b ], [ %narrow, %_ZNK4llvm7APFloat10isDenormalEv.exit.i ], [ %narrow, %.split.i ] ; 3 uses
+  %.1 = phi i64 [ %.0, %_ZNK4llvm7APFloat8isNormalEv.exit ], [ %spec.select27, %bb.b ], [ %.0, %_ZNK4llvm7APFloat10isDenormalEv.exit.i ], [ %.0, %.split.i ] ; 3 uses
   %i.t = load ptr, ptr %1, align 8, !tbaa !46
   %.not.i = icmp eq ptr %i.t, @_ZN4llvm11APFloatBase18semPPCDoubleDoubleE
   br i1 %.not.i, label %_ZNK4llvm7APFloat10isDenormalEv.exit, label %.split
@@ -729,12 +735,12 @@ bb.c:                                             ; preds = %.split, %_ZNK4llvm7
   %i.z = load i8, ptr %i.y, align 4
   %i.aa = lshr i8 %i.z, 1
   %i.ab = and i8 %i.aa, 4
-  %spec.select2865 = or i8 %i.ab, %.1.in
+  %6 = zext nneg i8 %i.ab to i64
+  %spec.select28 = or i64 %.1, %6
   br label %bb.d
 
 bb.d:                                             ; preds = %.split, %bb.c, %_ZNK4llvm7APFloat10isDenormalEv.exit
-  %.2.in = phi i8 [ %.1.in, %_ZNK4llvm7APFloat10isDenormalEv.exit ], [ %spec.select2865, %bb.c ], [ %.1.in, %.split ]
-  %.2 = zext nneg i8 %.2.in to i64                ; 2 uses
+  %.2 = phi i64 [ %.1, %_ZNK4llvm7APFloat10isDenormalEv.exit ], [ %spec.select28, %bb.c ], [ %.1, %.split ] ; 2 uses
   %i.ac = load ptr, ptr %1, align 8, !tbaa !46
   %.not.i.i.i.i = icmp eq ptr %i.ac, @_ZN4llvm11APFloatBase18semPPCDoubleDoubleE ; 2 uses
   %i.ad = load ptr, ptr %i.c, align 8
