@@ -205,7 +205,6 @@ bb.a:
   %1 = alloca %"struct.std::pair", align 8        ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #28
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 2 uses
-  store i8 0, ptr %i.a, align 4
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.c = load i32, ptr %0, align 4, !tbaa !245    ; 2 uses
   store i32 %i.c, ptr %1, align 8, !tbaa !245
@@ -215,14 +214,16 @@ bb.a:
   store ptr %i.e, ptr %i.b, align 8, !tbaa !301
   store ptr null, ptr %i.d, align 8, !tbaa !301
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
-  %i.g = load i8, ptr %i.f, align 4               ; 2 uses
+  %i.g = load i8, ptr %i.f, align 4               ; 3 uses
+  %2 = and i8 %i.g, 2
+  store i8 %2, ptr %i.a, align 4
+  %3 = and i8 %i.g, 3
   %i.h = and i8 %i.g, -4                          ; 2 uses
   store i8 %i.h, ptr %i.f, align 4
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store i32 0, ptr %i.i, align 8, !tbaa !242
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 20 ; 2 uses
-  store i8 0, ptr %i.k, align 4
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
   store ptr null, ptr %i.l, align 8, !tbaa !241
   %i.m = load i32, ptr %i.j, align 8, !tbaa !245
@@ -231,7 +232,10 @@ bb.a:
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !301
   store ptr null, ptr %i.n, align 8, !tbaa !301
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 2 uses
-  %i.q = load i8, ptr %i.p, align 4               ; 2 uses
+  %i.q = load i8, ptr %i.p, align 4               ; 3 uses
+  %4 = and i8 %i.q, 2
+  store i8 %4, ptr %i.k, align 4
+  %5 = and i8 %i.q, 3
   %i.r = and i8 %i.q, -4                          ; 2 uses
   store i8 %i.r, ptr %i.p, align 4
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 32
@@ -313,9 +317,8 @@ bb.a:
   store ptr %i.e, ptr %i.bq, align 8, !tbaa !301
   store ptr %i.bp, ptr %i.b, align 8, !tbaa !301
   %i.br = getelementptr inbounds nuw i8, ptr %.sroa.03.0.lcssa, i64 4
-  %2 = and i8 %i.bo, -4
-  %i.bs = and i8 %i.g, 3
-  %i.bt = or disjoint i8 %i.bs, %2
+  %i.bs = and i8 %i.bo, -4
+  %i.bt = or disjoint i8 %3, %i.bs
   store i8 %i.bt, ptr %i.br, align 4
   %i.bu = and i8 %i.bo, 3
   store i8 %i.bu, ptr %i.a, align 4
@@ -326,9 +329,8 @@ bb.a:
   store ptr %i.o, ptr %i.bw, align 8, !tbaa !301
   store ptr %i.bm, ptr %i.l, align 8, !tbaa !301
   %i.bx = getelementptr inbounds nuw i8, ptr %.sroa.03.0.lcssa, i64 20
-  %3 = and i8 %i.bl, -4
-  %i.by = and i8 %i.q, 3
-  %i.bz = or disjoint i8 %i.by, %3
+  %i.by = and i8 %i.bl, -4
+  %i.bz = or disjoint i8 %5, %i.by
   store i8 %i.bz, ptr %i.bx, align 4
   %i.ca = and i8 %i.bl, 3
   store i8 %i.ca, ptr %i.k, align 4

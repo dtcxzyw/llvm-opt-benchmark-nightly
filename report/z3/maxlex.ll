@@ -202,7 +202,6 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 20 ; 2 uses
-  store i8 0, ptr %i.f, align 4
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 2 uses
   %i.h = load i32, ptr %i.e, align 8, !tbaa !16   ; 2 uses
   store i32 %i.h, ptr %i.d, align 16, !tbaa !16
@@ -212,13 +211,17 @@ bb.a:
   store ptr %i.j, ptr %i.g, align 8, !tbaa !51
   store ptr null, ptr %i.i, align 8, !tbaa !51
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 2 uses
-  %i.l = load i8, ptr %i.k, align 4               ; 2 uses
+  %i.l = load i8, ptr %i.k, align 4               ; 3 uses
+  %3 = and i8 %i.l, 2
+  store i8 %3, ptr %i.f, align 4
+  %4 = and i8 %i.l, 3
   %i.m = and i8 %i.l, -4
   store i8 %i.m, ptr %i.k, align 4
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 3 uses
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   store i32 0, ptr %i.n, align 16, !tbaa !21
-  %i.p = getelementptr inbounds nuw i8, ptr %2, i64 36
+  %i.p = getelementptr inbounds nuw i8, ptr %2, i64 36 ; 2 uses
+  store i8 0, ptr %i.p, align 4
   %i.q = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 2 uses
   store ptr null, ptr %i.q, align 8, !tbaa !20
   %i.r = load i32, ptr %i.o, align 8, !tbaa !16
@@ -228,6 +231,7 @@ bb.a:
   store ptr null, ptr %i.s, align 8, !tbaa !51
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 36 ; 2 uses
   %i.v = load i8, ptr %i.u, align 4               ; 2 uses
+  %5 = and i8 %i.v, 3
   %i.w = and i8 %i.v, -4
   store i8 %i.w, ptr %i.u, align 4
   %i.x = getelementptr inbounds nuw i8, ptr %2, i64 48
@@ -273,9 +277,8 @@ _ZN3opt4softaSEOS0_.exit:                         ; preds = %bb.a, %bb.b, %bb.c
   store ptr %i.an, ptr %i.g, align 8, !tbaa !51
   %i.ao = getelementptr inbounds nuw i8, ptr %1, i64 20 ; 2 uses
   %i.ap = load i8, ptr %i.ao, align 4             ; 2 uses
-  %3 = and i8 %i.ap, -4
-  %i.aq = and i8 %i.l, 3
-  %i.ar = or disjoint i8 %i.aq, %3
+  %i.aq = and i8 %i.ap, -4
+  %i.ar = or disjoint i8 %4, %i.aq
   store i8 %i.ar, ptr %i.ao, align 4
   %i.as = and i8 %i.ap, 3
   store i8 %i.as, ptr %i.f, align 4
@@ -289,9 +292,8 @@ _ZN3opt4softaSEOS0_.exit:                         ; preds = %bb.a, %bb.b, %bb.c
   store ptr %i.aw, ptr %i.q, align 8, !tbaa !51
   %i.ax = getelementptr inbounds nuw i8, ptr %1, i64 36 ; 2 uses
   %i.ay = load i8, ptr %i.ax, align 4             ; 2 uses
-  %4 = and i8 %i.ay, -4
-  %i.az = and i8 %i.v, 3
-  %i.ba = or disjoint i8 %i.az, %4
+  %i.az = and i8 %i.ay, -4
+  %i.ba = or disjoint i8 %5, %i.az
   store i8 %i.ba, ptr %i.ax, align 4
   %i.bb = and i8 %i.ay, 3
   store i8 %i.bb, ptr %i.p, align 4
