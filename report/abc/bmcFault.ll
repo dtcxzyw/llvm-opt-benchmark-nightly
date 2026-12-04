@@ -205,7 +205,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.e = lshr i32 %i.c, 1
-  %i.f = add nuw i32 %i.e, %2                     ; 3 uses
+  %i.f = add nuw i32 %i.e, %2                     ; 2 uses
   %i.g = add nuw nsw i32 %i.c, 1
   %i.h = lshr i32 %i.g, 1
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 4 ; 3 uses
@@ -216,7 +216,7 @@ bb.b:                                             ; preds = %bb.a
   %i.n = getelementptr inbounds nuw i8, ptr %i.a, i64 12
   %i.o = zext nneg i32 %2 to i64
   %i.p = zext nneg i32 %i.h to i64
-  %i.q = add nuw i32 %i.f, 1
+  %i.q = add nuw i32 %i.f, 1                      ; 2 uses
   %wide.trip.count = zext i32 %i.q to i64
   %invariant.gep = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.p
   br label %bb.c
@@ -277,8 +277,7 @@ bb.c:                                             ; preds = %bb.b, %bb.c
 
 bb.d:                                             ; preds = %bb.c
   call fastcc void @Cnf_AddCardinConstrRange(ptr noundef %0, ptr noundef nonnull %1, i32 noundef %2, i32 noundef %i.f, ptr noundef %4)
-  %5 = add nuw nsw i32 %i.f, 1
-  call fastcc void @Cnf_AddCardinConstrRange(ptr noundef %0, ptr noundef nonnull %1, i32 noundef %5, i32 noundef %3, ptr noundef %4)
+  call fastcc void @Cnf_AddCardinConstrRange(ptr noundef %0, ptr noundef nonnull %1, i32 noundef %i.q, i32 noundef %3, ptr noundef %4)
   call fastcc void @Cnf_AddCardinConstrMerge(ptr noundef %0, ptr noundef nonnull %1, i32 noundef %2, i32 noundef %3, i32 noundef 1, ptr noundef %4)
   br label %bb.e
 

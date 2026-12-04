@@ -205,7 +205,7 @@ bb.o:                                             ; preds = %_ZN6LibRaw11ph1_bit
   br i1 %i.gr, label %.preheader122, label %.preheader126, !llvm.loop !180
 
 bb.p:                                             ; preds = %.preheader126, %._crit_edge
-  %indvars.iv210 = phi i64 [ %indvars.iv208, %.preheader126 ], [ %indvars.iv.next211, %._crit_edge ] ; 7 uses
+  %indvars.iv210 = phi i64 [ %indvars.iv208, %.preheader126 ], [ %indvars.iv.next211, %._crit_edge ] ; 12 uses
   br i1 %.not118, label %.thread, label %bb.q
 
 .thread:                                          ; preds = %bb.p
@@ -243,10 +243,9 @@ bb.s:                                             ; preds = %.thread, %bb.r, %bb
 .lr.ph:                                           ; preds = %bb.s
   %i.hi = and i64 %indvars.iv210, 1
   %i.hj = xor i64 %i.hi, %i.av
-  %2 = trunc nuw nsw i64 %indvars.iv210 to i32    ; 8 uses
   %i.hk = trunc i64 %indvars.iv210 to i1
   %i.hl = load ptr, ptr %i.aj, align 8, !tbaa !73
-  %.fr = freeze ptr %i.hl                         ; 9 uses
+  %.fr = freeze ptr %i.hl                         ; 7 uses
   %.not101 = icmp ne ptr %.fr, null               ; 6 uses
   %i.hm = load ptr, ptr %i.h, align 8, !tbaa !107 ; 2 uses
   %.not102 = icmp eq ptr %i.hm, null
@@ -255,7 +254,7 @@ bb.s:                                             ; preds = %.thread, %bb.r, %bb
   %i.ho = select i1 %i.hk, i64 %i.hn, i64 0       ; 5 uses
   %wide.trip.count206 = zext nneg i32 %i.hg to i64 ; 6 uses
   %invariant.gep265 = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.ho ; 6 uses
-  br i1 %.not102, label %.lr.ph.split.us, label %.lr.ph.split.preheader
+  br i1 %.not102, label %.lr.ph.split.us.split.preheader.a, label %.lr.ph.split.preheader
 
 .lr.ph.split.preheader:                           ; preds = %.lr.ph
   %i.hp = load i32, ptr %invariant.gep265, align 4, !tbaa !8
@@ -269,9 +268,9 @@ bb.t:                                             ; preds = %.lr.ph.split.prehea
   %i.ht = load i16, ptr %i.j, align 2, !tbaa !72
   %i.hu = zext i16 %i.ht to i32
   %i.hv = mul nuw nsw i32 %.087146, %i.hu
-  %3 = add i32 %i.hv, %2
-  %4 = zext i32 %3 to i64
-  %i.hw = getelementptr inbounds nuw [2 x i8], ptr %.fr, i64 %4
+  %2 = zext nneg i32 %i.hv to i64
+  %3 = getelementptr inbounds nuw [2 x i8], ptr %.fr, i64 %indvars.iv210
+  %i.hw = getelementptr inbounds nuw [2 x i8], ptr %3, i64 %2
   store i16 %i.hs, ptr %i.hw, align 2, !tbaa !74
   br label %bb.u
 
@@ -318,9 +317,9 @@ bb.x:                                             ; preds = %.lr.ph.split.peel.n
   %i.it = load i16, ptr %i.j, align 2, !tbaa !72
   %i.iu = zext i16 %i.it to i32
   %i.iv = mul nuw nsw i32 %.087146, %i.iu
-  %5 = add i32 %i.iv, %2
-  %6 = zext i32 %5 to i64
-  %i.iw = getelementptr inbounds nuw [2 x i8], ptr %.fr, i64 %6
+  %4 = zext nneg i32 %i.iv to i64
+  %5 = getelementptr inbounds nuw [2 x i8], ptr %.fr, i64 %indvars.iv210
+  %i.iw = getelementptr inbounds nuw [2 x i8], ptr %5, i64 %4
   store i16 %i.is, ptr %i.iw, align 2, !tbaa !74
   br label %bb.y
 
@@ -368,9 +367,9 @@ bb.ab:                                            ; preds = %.lr.ph.split.peel.n
   %i.ju = load i16, ptr %i.j, align 2, !tbaa !72
   %i.jv = zext i16 %i.ju to i32
   %i.jw = mul nuw nsw i32 %.087146, %i.jv
-  %7 = add i32 %i.jw, %2
-  %8 = zext i32 %7 to i64
-  %i.jx = getelementptr inbounds nuw [2 x i8], ptr %.fr, i64 %8
+  %6 = zext nneg i32 %i.jw to i64
+  %7 = getelementptr inbounds nuw [2 x i8], ptr %.fr, i64 %indvars.iv210
+  %i.jx = getelementptr inbounds nuw [2 x i8], ptr %7, i64 %6
   store i16 %i.jt, ptr %i.jx, align 2, !tbaa !74
   br label %bb.ac
 
@@ -417,9 +416,9 @@ bb.af:                                            ; preds = %.lr.ph.split.peel.n
   %i.ku = load i16, ptr %i.j, align 2, !tbaa !72
   %i.kv = zext i16 %i.ku to i32
   %i.kw = mul nuw nsw i32 %.087146, %i.kv
-  %9 = add i32 %i.kw, %2
-  %10 = zext i32 %9 to i64
-  %i.kx = getelementptr inbounds nuw [2 x i8], ptr %.fr, i64 %10
+  %8 = zext nneg i32 %i.kw to i64
+  %9 = getelementptr inbounds nuw [2 x i8], ptr %.fr, i64 %indvars.iv210
+  %i.kx = getelementptr inbounds nuw [2 x i8], ptr %9, i64 %8
   store i16 %i.kt, ptr %i.kx, align 2, !tbaa !74
   br label %bb.ag
 
@@ -455,21 +454,13 @@ bb.ai:                                            ; preds = %bb.ah, %bb.ag
 
 .lr.ph.split.peel.next189:                        ; preds = %bb.ai
   %invariant.gep261 = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.ho
+  %10 = getelementptr inbounds nuw [2 x i8], ptr %.fr, i64 %indvars.iv210
   br label %.lr.ph.split
 
-.lr.ph.split.us:                                  ; preds = %.lr.ph
-  br i1 %.not101, label %.lr.ph.split.us.split.preheader.a, label %.lr.ph.split.us.split.us.preheader
+.lr.ph.split.us.split.preheader.a:                ; preds = %.lr.ph
+  br i1 %.not101, label %.lr.ph.split.us.split.preheader, label %.lr.ph.split.us.split.us.preheader
 
-.lr.ph.split.us.split.preheader.a:                ; preds = %.lr.ph.split.us
-  %xtraiter = and i64 %wide.trip.count206, 1
-  %11 = icmp eq i32 %i.hg, 1
-  br i1 %11, label %.lr.ph.split.us.split.epil.preheader, label %.lr.ph.split.us.split.preheader.new
-
-.lr.ph.split.us.split.preheader.new:              ; preds = %.lr.ph.split.us.split.preheader.a
-  %unroll_iter = and i64 %wide.trip.count206, 2147483646
-  br label %.lr.ph.split.us.split
-
-.lr.ph.split.us.split.us.preheader:               ; preds = %.lr.ph.split.us
+.lr.ph.split.us.split.us.preheader:               ; preds = %.lr.ph.split.us.split.preheader.a
   %min.iters.check = icmp ult i32 %i.hg, 8
   br i1 %min.iters.check, label %.lr.ph.split.us.split.us.preheader277, label %vector.ph
 
@@ -503,6 +494,16 @@ middle.block:                                     ; preds = %vector.body
   %.285138.us.us.ph = phi i32 [ %.184, %.lr.ph.split.us.split.us.preheader ], [ %i.lv, %middle.block ]
   br label %.lr.ph.split.us.split.us
 
+.lr.ph.split.us.split.preheader:                  ; preds = %.lr.ph.split.us.split.preheader.a
+  %11 = getelementptr inbounds nuw [2 x i8], ptr %.fr, i64 %indvars.iv210 ; 3 uses
+  %xtraiter = and i64 %wide.trip.count206, 1
+  %12 = icmp eq i32 %i.hg, 1
+  br i1 %12, label %.lr.ph.split.us.split.epil.preheader, label %.lr.ph.split.us.split.preheader.new
+
+.lr.ph.split.us.split.preheader.new:              ; preds = %.lr.ph.split.us.split.preheader
+  %unroll_iter = and i64 %wide.trip.count206, 2147483646
+  br label %.lr.ph.split.us.split
+
 .lr.ph.split.us.split.us:                         ; preds = %.lr.ph.split.us.split.us.preheader277, %.lr.ph.split.us.split.us
   %indvars.iv198 = phi i64 [ %indvars.iv.next199, %.lr.ph.split.us.split.us ], [ %indvars.iv198.ph, %.lr.ph.split.us.split.us.preheader277 ] ; 2 uses
   %.285138.us.us = phi i32 [ %i.lx, %.lr.ph.split.us.split.us ], [ %.285138.us.us.ph, %.lr.ph.split.us.split.us.preheader277 ]
@@ -529,9 +530,8 @@ bb.aj:                                            ; preds = %.lr.ph.split.us.spl
   %i.md = load i16, ptr %i.j, align 2, !tbaa !72
   %i.me = zext i16 %i.md to i32
   %i.mf = mul nuw nsw i32 %.087146, %i.me
-  %12 = add i32 %i.mf, %2
-  %i.mg = zext i32 %12 to i64
-  %i.mh = getelementptr inbounds nuw [2 x i8], ptr %.fr, i64 %i.mg
+  %i.mg = zext nneg i32 %i.mf to i64
+  %i.mh = getelementptr inbounds nuw [2 x i8], ptr %11, i64 %i.mg
   store i16 %i.mc, ptr %i.mh, align 2, !tbaa !74
   br label %.lr.ph.split.us.split.1
 
@@ -549,9 +549,8 @@ bb.ak:                                            ; preds = %.lr.ph.split.us.spl
   %i.mn = load i16, ptr %i.j, align 2, !tbaa !72
   %i.mo = zext i16 %i.mn to i32
   %i.mp = mul nuw nsw i32 %.087146, %i.mo
-  %13 = add i32 %i.mp, %2
-  %i.mq = zext i32 %13 to i64
-  %i.mr = getelementptr inbounds nuw [2 x i8], ptr %.fr, i64 %i.mq
+  %i.mq = zext nneg i32 %i.mp to i64
+  %i.mr = getelementptr inbounds nuw [2 x i8], ptr %11, i64 %i.mq
   store i16 %i.mm, ptr %i.mr, align 2, !tbaa !74
   br label %bb.al
 
@@ -578,9 +577,8 @@ bb.am:                                            ; preds = %.lr.ph.split
   %i.my = load i16, ptr %i.j, align 2, !tbaa !72
   %i.mz = zext i16 %i.my to i32
   %i.na = mul nuw nsw i32 %.087146, %i.mz
-  %14 = add i32 %i.na, %2
-  %i.nb = zext i32 %14 to i64
-  %i.nc = getelementptr inbounds nuw [2 x i8], ptr %.fr, i64 %i.nb
+  %i.nb = zext nneg i32 %i.na to i64
+  %i.nc = getelementptr inbounds nuw [2 x i8], ptr %10, i64 %i.nb
   store i16 %i.mx, ptr %i.nc, align 2, !tbaa !74
   br label %bb.an
 
@@ -628,9 +626,9 @@ bb.ap:                                            ; preds = %bb.ao, %bb.an
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %._crit_edge, label %.lr.ph.split.us.split.epil.preheader
 
-.lr.ph.split.us.split.epil.preheader:             ; preds = %._crit_edge.loopexit.unr-lcssa, %.lr.ph.split.us.split.preheader.a
-  %indvars.iv203.epil.init = phi i64 [ 0, %.lr.ph.split.us.split.preheader.a ], [ %indvars.iv.next204.1, %._crit_edge.loopexit.unr-lcssa ] ; 2 uses
-  %.285138.us.epil.init = phi i32 [ %.184, %.lr.ph.split.us.split.preheader.a ], [ %i.mj, %._crit_edge.loopexit.unr-lcssa ]
+.lr.ph.split.us.split.epil.preheader:             ; preds = %._crit_edge.loopexit.unr-lcssa, %.lr.ph.split.us.split.preheader
+  %indvars.iv203.epil.init = phi i64 [ 0, %.lr.ph.split.us.split.preheader ], [ %indvars.iv.next204.1, %._crit_edge.loopexit.unr-lcssa ] ; 2 uses
+  %.285138.us.epil.init = phi i32 [ %.184, %.lr.ph.split.us.split.preheader ], [ %i.mj, %._crit_edge.loopexit.unr-lcssa ]
   %lcmp.mod286 = trunc i32 %i.hg to i1
   call void @llvm.assume(i1 %lcmp.mod286)
   %gep266.epil = getelementptr inbounds nuw [4 x i8], ptr %invariant.gep265, i64 %indvars.iv203.epil.init
@@ -645,9 +643,8 @@ bb.aq:                                            ; preds = %.lr.ph.split.us.spl
   %i.oh = load i16, ptr %i.j, align 2, !tbaa !72
   %i.oi = zext i16 %i.oh to i32
   %i.oj = mul nuw nsw i32 %.087146, %i.oi
-  %15 = add i32 %i.oj, %2
-  %i.ok = zext i32 %15 to i64
-  %i.ol = getelementptr inbounds nuw [2 x i8], ptr %.fr, i64 %i.ok
+  %i.ok = zext nneg i32 %i.oj to i64
+  %i.ol = getelementptr inbounds nuw [2 x i8], ptr %11, i64 %i.ok
   store i16 %i.og, ptr %i.ol, align 2, !tbaa !74
   br label %._crit_edge
 

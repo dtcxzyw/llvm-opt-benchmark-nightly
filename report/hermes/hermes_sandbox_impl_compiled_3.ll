@@ -202,7 +202,6 @@ bb.bb:                                            ; preds = %bb.az, %bb.ay, %bb.
   br i1 %i.le, label %bb.bc, label %.loopexit1863
 
 bb.bc:                                            ; preds = %.loopexit1864
-  %3 = add nuw nsw i32 %i.em, 283000
   %.val1633 = load ptr, ptr %i.d, align 8, !tbaa !12
   %i.lf = getelementptr inbounds nuw i8, ptr %.val1633, i64 %i.ed
   %.0.copyload.i1816 = load i32, ptr %i.lf, align 1 ; 2 uses
@@ -210,15 +209,15 @@ bb.bc:                                            ; preds = %.loopexit1864
   %i.lg = zext i32 %.0.copyload.i1816 to i64      ; 2 uses
   %i.lh = zext nneg i32 %.6 to i64
   %i.li = zext i8 %.0.copyload.i1815 to i64
+  %3 = zext nneg i32 %i.em to i64
   br label %bb.bd
 
 bb.bd:                                            ; preds = %bb.bg, %bb.bc
   %indvars.iv1889 = phi i64 [ %indvars.iv.next1890, %bb.bg ], [ %i.lh, %bb.bc ] ; 2 uses
-  %4 = trunc nuw nsw i64 %indvars.iv1889 to i32
-  %5 = add i32 %3, %4
-  %6 = zext i32 %5 to i64
   %.val1735 = load ptr, ptr %i.d, align 8, !tbaa !12
-  %i.lj = getelementptr inbounds nuw i8, ptr %.val1735, i64 %6
+  %4 = getelementptr inbounds nuw i8, ptr %.val1735, i64 %indvars.iv1889
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 %3
+  %i.lj = getelementptr inbounds nuw i8, ptr %5, i64 283000
   %.0.copyload.i1817 = load i8, ptr %i.lj, align 1 ; 2 uses
   tail call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(i8 %.0.copyload.i1817) #8, !srcloc !21
   %i.lk = zext i8 %.0.copyload.i1817 to i32

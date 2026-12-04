@@ -204,9 +204,8 @@ bb.q:                                             ; preds = %bb.p
   %i.ec = load ptr, ptr %i.eb, align 8, !tbaa !236
   %i.ed = load i16, ptr %i.bx, align 2, !tbaa !237
   %i.ee = zext i16 %i.ed to i64
-  %4 = add nuw i64 %i.ds, %i.ee
-  %5 = and i64 %4, 4294967295
-  %i.ef = getelementptr inbounds nuw [4 x i8], ptr %i.ec, i64 %5 ; 2 uses
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %i.ec, i64 %i.ds
+  %i.ef = getelementptr inbounds nuw [4 x i8], ptr %4, i64 %i.ee ; 2 uses
   %i.eg = load i16, ptr %i.ef, align 2, !tbaa !239 ; 2 uses
   %i.eh = icmp slt i16 %i.eg, 0
   br i1 %i.eh, label %bb.r, label %bb.s
