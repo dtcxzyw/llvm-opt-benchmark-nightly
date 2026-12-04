@@ -58,10 +58,9 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.k
 
 bb.f:                                             ; preds = %bb.e, %bb.d, %bb.c
-  %.lcssa40 = phi ptr [ @.str, %bb.c ], [ @.str.1, %bb.d ], [ @.str.2, %bb.e ]
+  %.lcssa40 = phi i64 [ 17, %bb.c ], [ 16, %bb.d ], [ 2, %bb.e ]
   %.lcssa = phi ptr [ %i.f, %bb.c ], [ %i.g, %bb.d ], [ %i.h, %bb.e ]
-  %1 = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.lcssa40) #14
-  %i.j = getelementptr inbounds nuw i8, ptr %.lcssa, i64 %1
+  %i.j = getelementptr inbounds nuw i8, ptr %.lcssa, i64 %.lcssa40
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %.critedge

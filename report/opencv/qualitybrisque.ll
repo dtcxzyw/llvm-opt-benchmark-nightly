@@ -204,7 +204,7 @@ define internal fastcc void @_ZN12_GLOBAL__N_121ComputeBrisqueFeatureERKN2cv3Mat
 .preheader209:
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
   %3 = alloca %"class.std::allocator", align 1    ; 3 uses
-  %4 = alloca %"class.cv::Mat", align 8           ; 9 uses
+  %4 = alloca %"class.cv::Mat", align 8           ; 8 uses
   %5 = alloca %"class.cv::Mat", align 8           ; 14 uses
   %6 = alloca %"class.cv::_InputArray", align 8   ; 8 uses
   %7 = alloca %"class.cv::_OutputArray", align 8  ; 7 uses
@@ -246,7 +246,6 @@ define internal fastcc void @_ZN12_GLOBAL__N_121ComputeBrisqueFeatureERKN2cv3Mat
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #22
   call void @_ZN2cv3MatC1ERKS0_(ptr noundef nonnull align 8 dereferenceable(208) %4, ptr noundef nonnull align 8 dereferenceable(208) %1)
-  %40 = getelementptr inbounds nuw i8, ptr %4, i64 12
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.e = getelementptr inbounds nuw i8, ptr %6, i64 16
   %i.f = getelementptr inbounds nuw i8, ptr %6, i64 20
@@ -348,13 +347,10 @@ bb.b:                                             ; preds = %.preheader209, %bb.
   %i.co = phi ptr [ null, %.preheader209 ], [ %i.ow, %bb.z ] ; 17 uses
   %i.cp = phi ptr [ null, %.preheader209 ], [ %i.ox, %bb.z ] ; 3 uses
   %exitcond315.not = phi i1 [ false, %.preheader209 ], [ true, %bb.z ]
-  %.037248 = phi double [ 0.000000e+00, %.preheader209 ], [ 1.000000e+00, %bb.z ]
-  %i.cq = load <2 x i32>, ptr %40, align 4
-  %exp2 = call double @exp2(double %.037248)
-  %41 = load i32, ptr %i.d, align 8, !tbaa !62
-  %42 = insertelement <2 x i32> %i.cq, i32 %41, i64 1
-  %i.cr = sitofp <2 x i32> %42 to <2 x double>
-  %i.cs = insertelement <2 x double> poison, double %exp2, i64 0
+  %.037248 = phi double [ 1.000000e+00, %.preheader209 ], [ 2.000000e+00, %bb.z ]
+  %i.cq = load <2 x i32>, ptr %i.d, align 8, !tbaa !36
+  %i.cr = sitofp <2 x i32> %i.cq to <2 x double>
+  %i.cs = insertelement <2 x double> poison, double %.037248, i64 0
   %i.ct = shufflevector <2 x double> %i.cs, <2 x double> poison, <2 x i32> zeroinitializer
   %i.cu = fdiv <2 x double> %i.cr, %i.ct
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #22
@@ -368,8 +364,13 @@ bb.b:                                             ; preds = %.preheader209, %bb.
   store i64 0, ptr %i.i, align 8
   store i32 33619968, ptr %7, align 8, !tbaa !48
   store ptr %5, ptr %i.h, align 8, !tbaa !49
-  %i.cv = fptosi <2 x double> %i.cu to <2 x i32>
-  %.sroa.0201.0.insert.insert = bitcast <2 x i32> %i.cv to i64
+  %i.cv = fptosi <2 x double> %i.cu to <2 x i32>  ; 2 uses
+  %40 = extractelement <2 x i32> %i.cv, i64 0
+  %41 = zext i32 %40 to i64
+  %.sroa.5.0.insert.shift = shl nuw i64 %41, 32
+  %42 = extractelement <2 x i32> %i.cv, i64 1
+  %43 = zext i32 %42 to i64
+  %.sroa.0201.0.insert.insert = or disjoint i64 %.sroa.5.0.insert.shift, %43
   invoke void @_ZN2cv6resizeERKNS_11_InputArrayERKNS_12_OutputArrayENS_5Size_IiEEddi(ptr noundef nonnull align 8 dereferenceable(24) %6, ptr noundef nonnull align 8 dereferenceable(24) %7, i64 %.sroa.0201.0.insert.insert, double noundef 0.000000e+00, double noundef 0.000000e+00, i32 noundef 2)
           to label %bb.c unwind label %bb.aa
 
@@ -772,7 +773,7 @@ bb.ar:                                            ; preds = %bb.aq, %bb.ap
           to label %.preheader203 unwind label %.loopexit
 
 .preheader203:                                    ; preds = %bb.ar
-  %i.gf = load i32, ptr %i.bv, align 8, !tbaa !62 ; 2 uses
+  %i.gf = load i32, ptr %i.bv, align 8, !tbaa !63 ; 2 uses
   %i.gg = icmp sgt i32 %i.gf, 0
   br i1 %i.gg, label %.preheader.lr.ph, label %._crit_edge218.split
 
@@ -947,7 +948,7 @@ bb.av:                                            ; preds = %._crit_edge218.spli
   call void @llvm.lifetime.end.p0(ptr nonnull %39) #22
   call void @llvm.lifetime.end.p0(ptr nonnull %38) #22
   call void @llvm.lifetime.end.p0(ptr nonnull %37) #22
-  %i.ie = load i32, ptr %i.cl, align 8, !tbaa !62 ; 4 uses
+  %i.ie = load i32, ptr %i.cl, align 8, !tbaa !63 ; 4 uses
   %i.if = icmp sgt i32 %i.ie, 0
   %i.ig = load i32, ptr %i.cm, align 4, !tbaa !64 ; 4 uses
   br i1 %i.if, label %.preheader.lr.ph.i, label %._crit_edge97.i
@@ -1350,7 +1351,7 @@ bb.a:
   %11 = alloca %"class.cv::Mat", align 8          ; 13 uses
   %12 = alloca %"class.cv::Mat", align 8          ; 12 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !62
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !63
   %i.c = icmp sgt i32 %i.b, 0
   br i1 %i.c, label %.lr.ph41, label %._crit_edge42
 
@@ -1464,7 +1465,7 @@ _ZNK2cv3Mat3rowEi.exit25:                         ; preds = %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #22
   call void @_ZN2cv3MatD1Ev(ptr noundef nonnull align 8 dead_on_return(208) dereferenceable(208) %10) #22
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #22
-  %i.bh = load i32, ptr %i.a, align 8, !tbaa !62
+  %i.bh = load i32, ptr %i.a, align 8, !tbaa !63
   %i.bi = icmp slt i32 %i.aa, %i.bh
   br i1 %i.bi, label %bb.b, label %._crit_edge42, !llvm.loop !104
 
@@ -1726,7 +1727,7 @@ declare void @_ZN2cv6divideERKNS_11_InputArrayES2_RKNS_12_OutputArrayEdi(ptr nou
 define internal fastcc void @_ZN12_GLOBAL__N_17AGGDfitERKN2cv3MatERdS4_S4_(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(208) %0, ptr nofree noundef nonnull align 8 captures(none) dereferenceable(8) %1, ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(8) %2, ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(8) %3) unnamed_addr #13 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !62   ; 4 uses
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !63   ; 4 uses
   %i.c = icmp sgt i32 %i.b, 0
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 12
   %i.e = load i32, ptr %i.d, align 4, !tbaa !64   ; 4 uses
@@ -2043,8 +2044,6 @@ declare i64 @llvm.umax.i64(i64, i64) #14
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #14
 
-declare double @exp2(double) local_unnamed_addr
-
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+sse3,+x87" "tune-cpu"="generic" }
 attributes #1 = { nobuiltin allocsize(0) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+sse3,+x87" "tune-cpu"="generic" }
 attributes #2 = { nobuiltin nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+sse3,+x87" "tune-cpu"="generic" }
@@ -2079,9 +2078,9 @@ attributes #25 = { builtin nounwind }
 !0 = distinct !{null, null, null, null, null, null}
 !1 = distinct !{ptr @_ZNSt12__shared_ptrIN2cv2ml3SVMELN9__gnu_cxx12_Lock_policyE2EED2Ev, null, null}
 !2 = distinct !{ptr @_ZN2cv7quality14QualityBRISQUED1Ev, null, ptr @_ZNSt12__shared_ptrIN2cv2ml3SVMELN9__gnu_cxx12_Lock_policyE2EED2Ev, null, null}
-!3 = distinct !{!3, !63}
-!4 = distinct !{!4, !63}
-!5 = distinct !{!5, !63}
+!3 = distinct !{!3, !62}
+!4 = distinct !{!4, !62}
+!5 = distinct !{!5, !62}
 !6 = !{i32 8, !"PIC Level", i32 2}
 !7 = !{i32 7, !"uwtable", i32 2}
 !8 = !{!"Ubuntu clang version 24.0.0 (++20260807082003+f3bd40ce6ba5-1~exp1~20260807082012.1771)"}
@@ -2138,8 +2137,8 @@ attributes #25 = { builtin nounwind }
 !59 = !{!"double", !10, i64 0}
 !60 = !{!59, !59, i64 0}
 !61 = !{!55, !11, i64 0}
-!62 = !{!55, !11, i64 8}
-!63 = !{!"llvm.loop.mustprogress"}
+!62 = !{!"llvm.loop.mustprogress"}
+!63 = !{!55, !11, i64 8}
 !64 = !{!55, !11, i64 12}
 !65 = distinct !{!65, i1 true, !"_ZN12_GLOBAL__N_17computeERKN2cv3PtrINS0_2ml3SVMEEERKNS0_3MatES9_"}
 !66 = distinct !{!66, !65, !"_ZN12_GLOBAL__N_17computeERKN2cv3PtrINS0_2ml3SVMEEERKNS0_3MatES9_: argument 0"}
@@ -2166,11 +2165,11 @@ attributes #25 = { builtin nounwind }
 !87 = !{!84}
 !88 = !{!86}
 !89 = !{!31, !31, i64 0}
-!90 = distinct !{!90, !63}
-!91 = distinct !{!91, !63}
+!90 = distinct !{!90, !62}
+!91 = distinct !{!91, !62}
 !92 = distinct !{!92, !96}
-!93 = distinct !{!93, !63}
-!94 = distinct !{!94, !63}
+!93 = distinct !{!93, !62}
+!94 = distinct !{!94, !62}
 !95 = !{!53, !11, i64 0}
 !96 = !{!"llvm.loop.unroll.disable"}
 !97 = distinct !{null}
@@ -2180,8 +2179,8 @@ attributes #25 = { builtin nounwind }
 !101 = distinct !{!101, !100, !"_ZNK2cv3Mat3rowEi: argument 0"}
 !102 = distinct !{!102, i1 true, !"_ZNK2cv3Mat3rowEi"}
 !103 = distinct !{!103, !102, !"_ZNK2cv3Mat3rowEi: argument 0"}
-!104 = distinct !{!104, !63}
-!105 = distinct !{!105, !63}
+!104 = distinct !{!104, !62}
+!105 = distinct !{!105, !62}
 !106 = !{!99}
 !107 = !{!"_ZTSN2cv5RangeE", !11, i64 0, !11, i64 4}
 !108 = !{!107, !11, i64 0}

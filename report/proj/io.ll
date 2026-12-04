@@ -206,10 +206,6 @@ begin_hunk_0
 @_ZN5osgeo4proj2cs13AxisDirection2UPE = external global %"class.osgeo::proj::cs::AxisDirection", align 8
 @.str.228 = private unnamed_addr constant [19 x i8] c"ellipsoidal height\00", align 1
 @.str.230 = private unnamed_addr constant [13 x i8] c"vertical_crs\00", align 1
-@.str.231 = private unnamed_addr constant [10 x i8] c"NAVD88 - \00", align 1
-@.str.232 = private unnamed_addr constant [12 x i8] c"NAVD88 via \00", align 1
-@.str.233 = private unnamed_addr constant [17 x i8] c"NAVD88 height - \00", align 1
-@.str.234 = private unnamed_addr constant [24 x i8] c"NAVD88 height (ftUS) - \00", align 1
 @.str.236 = private unnamed_addr constant [6 x i8] c"Geoid\00", align 1
 @.str.238 = private unnamed_addr constant [2 x i8] c" \00", align 1
 @.str.239 = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
@@ -612,11 +608,6 @@ begin_hunk_1
 @.str.785 = private unnamed_addr constant [13 x i8] c"end of input\00", align 1
 @.str.786 = private unnamed_addr constant [23 x i8] c"'[', '{', or a literal\00", align 1
 @.str.787 = private unnamed_addr constant [14 x i8] c"unknown token\00", align 1
-@.str.788 = private unnamed_addr constant [27 x i8] c"http://opengis.net/def/crs\00", align 1
-@.str.789 = private unnamed_addr constant [28 x i8] c"https://opengis.net/def/crs\00", align 1
-@.str.790 = private unnamed_addr constant [31 x i8] c"http://www.opengis.net/def/crs\00", align 1
-@.str.791 = private unnamed_addr constant [32 x i8] c"https://www.opengis.net/def/crs\00", align 1
-@.str.792 = private unnamed_addr constant [24 x i8] c"www.opengis.net/def/crs\00", align 1
 @.str.794 = private unnamed_addr constant [20 x i8] c"invalid OGC CRS URL\00", align 1
 @.str.795 = private unnamed_addr constant [32 x i8] c"invalid WMS AUTO CRS definition\00", align 1
 @.str.796 = private unnamed_addr constant [51 x i8] c"invalid WMS AUTO CRS definition: invalid longitude\00", align 1
@@ -1019,14 +1010,13 @@ bb.db:                                            ; preds = %bb.da
   br label %bb.dz
 
 bb.dc:                                            ; preds = %.critedge.1, %.critedge.preheader
-  %.lcssa = phi ptr [ @.str.260, %.critedge.preheader ], [ @.str.261, %.critedge.1 ]
+  %.lcssa = phi i64 [ 29, %.critedge.preheader ], [ 43, %.critedge.1 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #41
   %i.if = load ptr, ptr %14, align 8, !tbaa !526
   %i.ig = call noundef nonnull align 8 dereferenceable(16) ptr @_ZNK5osgeo4proj9operation15SingleOperation6methodEv(ptr noundef nonnull align 8 dereferenceable(16) %i.if) #45
   %i.ih = load ptr, ptr %i.ig, align 8, !tbaa !449
   %i.ii = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNK5osgeo4proj6common16IdentifiedObject7nameStrB5cxx11Ev(ptr noundef nonnull align 8 dereferenceable(40) %i.ih) #45
-  %39 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.lcssa) #45
-  invoke void @_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6substrEmm(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %15, ptr noundef nonnull align 8 dereferenceable(32) %i.ii, i64 noundef %39, i64 noundef -1)
+  invoke void @_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6substrEmm(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %15, ptr noundef nonnull align 8 dereferenceable(32) %i.ii, i64 noundef %.lcssa, i64 noundef -1)
           to label %bb.dd unwind label %bb.do
 
 bb.dd:                                            ; preds = %bb.dc
@@ -1429,7 +1419,7 @@ bb.ej:                                            ; preds = %bb.ei
   %i.pu = getelementptr inbounds nuw i8, ptr %41, i64 8 ; 14 uses
   store i64 0, ptr %i.pu, align 8, !tbaa !164
   store i8 0, ptr %i.pt, align 8, !tbaa !166
-  %i.pv = load i64, ptr %i.pr, align 8, !tbaa !164 ; 7 uses
+  %i.pv = load i64, ptr %i.pr, align 8, !tbaa !164 ; 5 uses
   %i.pw = load ptr, ptr %40, align 8              ; 8 uses
   %i.px = icmp ult i64 %i.pv, 9
   br i1 %i.px, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6resizeEm.exit.thread, label %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit
@@ -1450,28 +1440,16 @@ _ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_trait
   %i.qg = icmp ne i64 %i.qf, 0
   %i.qh = zext i1 %i.qg to i32
   %i.qi = icmp eq i32 %i.qh, 0
-  br i1 %i.qi, label %100, label %.critedge428
+  br i1 %i.qi, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i, label %.critedge428
 
-100:                                              ; preds = %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.3, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.2, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.1, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit
-  %.lcssa = phi ptr [ @.str.231, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit ], [ @.str.232, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.1 ], [ @.str.233, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.2 ], [ @.str.234, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.3 ]
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i: ; preds = %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.1, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.2, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.3
+  %.lcssa = phi i64 [ 9, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit ], [ 11, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.1 ], [ 16, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.2 ], [ 23, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.3 ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %42) #41
-  %101 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.lcssa) #45 ; 4 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !1512)
-  %102 = icmp ugt i64 %101, %i.pv
-  br i1 %102, label %103, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i
-
-103:                                              ; preds = %100
-  invoke void (ptr, ...) @_ZSt24__throw_out_of_range_fmtPKcz(ptr noundef nonnull @.str.688, ptr noundef nonnull @.str.912, i64 noundef %101, i64 noundef %i.pv) #42
-          to label %.noexc586 unwind label %bb.eu, !noalias !1512
-
-.noexc586:                                        ; preds = %103
-  unreachable
-
-_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i: ; preds = %100
   %i.qj = getelementptr inbounds nuw i8, ptr %42, i64 16 ; 9 uses
   store ptr %i.qj, ptr %42, align 8, !tbaa !160, !alias.scope !1512
-  %i.qk = getelementptr inbounds nuw i8, ptr %i.pw, i64 %101 ; 2 uses
-  %i.ql = sub nuw i64 %i.pv, %101                 ; 4 uses
+  %i.qk = getelementptr inbounds nuw i8, ptr %i.pw, i64 %.lcssa ; 2 uses
+  %i.ql = sub nuw i64 %i.pv, %.lcssa              ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #41, !noalias !1512
   store i64 %i.ql, ptr %i.b, align 8, !tbaa !165, !noalias !1512
   %i.qm = icmp ugt i64 %i.ql, 15
@@ -1597,7 +1575,7 @@ bb.et:                                            ; preds = %_ZNSt7__cxx1112basi
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6resizeEmc(ptr noundef nonnull align 8 dereferenceable(32) %41, i64 noundef %i.rn, i8 noundef signext 0)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6resizeEm.exit unwind label %bb.ev
 
-bb.eu:                                            ; preds = %.noexc10.i.i, %103
+bb.eu:                                            ; preds = %.noexc10.i.i
   %i.ro = landingpad { ptr, i32 }
           cleanup
   call void @llvm.lifetime.end.p0(ptr nonnull %42) #41
@@ -1622,7 +1600,7 @@ _ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_trait
   %i.rx = icmp ne i64 %i.rw, 0
   %i.ry = zext i1 %i.rx to i32
   %i.rz = icmp eq i32 %i.ry, 0
-  br i1 %i.rz, label %100, label %.critedge428.1
+  br i1 %i.rz, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i, label %.critedge428.1
 
 .critedge428.1:                                   ; preds = %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.1
   %i.sa = icmp ult i64 %i.pv, 16
@@ -1633,7 +1611,7 @@ _ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_trait
   %i.sc = icmp ne i128 %i.sb, 42769607483637001784267530930224513358
   %i.sd = zext i1 %i.sc to i32
   %i.se = icmp eq i32 %i.sd, 0
-  br i1 %i.se, label %100, label %.critedge428.2
+  br i1 %i.se, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i, label %.critedge428.2
 
 .critedge428.2:                                   ; preds = %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.2
   %i.sf = icmp ult i64 %i.pv, 23
@@ -1649,7 +1627,7 @@ _ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_trait
   %i.sm = icmp ne i128 %i.sl, 0
   %i.sn = zext i1 %i.sm to i32
   %i.so = icmp eq i32 %i.sn, 0
-  br i1 %i.so, label %100, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6resizeEm.exit
+  br i1 %i.so, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6resizeEm.exit
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6resizeEm.exit: ; preds = %.critedge428, %.critedge428.1, %.critedge428.2, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.3, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit591, %bb.et
   %.pr1432 = load i64, ptr %i.pu, align 8, !tbaa !164
@@ -2052,7 +2030,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #41
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %5, i8 0, i64 24, i1 false)
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  %i.f = load i64, ptr %i.e, align 8, !tbaa !164  ; 8 uses
+  %i.f = load i64, ptr %i.e, align 8, !tbaa !164  ; 6 uses
   %i.g = load ptr, ptr %1, align 8                ; 11 uses
   %i.h = icmp ult i64 %i.f, 26
   br i1 %i.h, label %.critedge.3, label %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit
@@ -2067,29 +2045,17 @@ _ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_trait
   %i.o = icmp ne i128 %i.n, 0
   %i.p = zext i1 %i.o to i32
   %i.q = icmp eq i32 %i.p, 0
-  br i1 %i.q, label %22, label %.critedge
+  br i1 %i.q, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i, label %.critedge
 
-22:                                               ; preds = %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.4, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.3, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.2, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.1, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit
-  %.lcssa265 = phi ptr [ @.str.788, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit ], [ @.str.789, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.1 ], [ @.str.790, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.2 ], [ @.str.791, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.3 ], [ @.str.792, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.4 ]
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i: ; preds = %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.1, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.2, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.3, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.4
+  %.lcssa265 = phi i64 [ 26, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit ], [ 27, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.1 ], [ 30, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.2 ], [ 31, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.3 ], [ 23, %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.4 ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #41
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #41
-  %23 = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.lcssa265) #45 ; 4 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2266)
-  %24 = icmp ugt i64 %23, %i.f
-  br i1 %24, label %25, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i
-
-25:                                               ; preds = %22
-  invoke void (ptr, ...) @_ZSt24__throw_out_of_range_fmtPKcz(ptr noundef nonnull @.str.688, ptr noundef nonnull @.str.912, i64 noundef %23, i64 noundef %i.f) #42
-          to label %.noexc unwind label %bb.e, !noalias !2266
-
-.noexc:                                           ; preds = %25
-  unreachable
-
-_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i: ; preds = %22
   %i.r = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 7 uses
   store ptr %i.r, ptr %7, align 8, !tbaa !160, !alias.scope !2266
-  %i.s = getelementptr inbounds nuw i8, ptr %i.g, i64 %23 ; 2 uses
-  %i.t = sub nuw i64 %i.f, %23                    ; 4 uses
+  %i.s = getelementptr inbounds nuw i8, ptr %i.g, i64 %.lcssa265 ; 2 uses
+  %i.t = sub nuw i64 %i.f, %.lcssa265             ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #41, !noalias !2266
   store i64 %i.t, ptr %i.c, align 8, !tbaa !165, !noalias !2266
   %i.u = icmp ugt i64 %i.t, 15
@@ -2118,7 +2084,7 @@ bb.b:                                             ; preds = %._crit_edge.i.i.i
   br label %bb.d
 
 bb.c:                                             ; preds = %._crit_edge.i.i.i
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.x, ptr align 1 %i.s, i64 %i.t, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.x, ptr nonnull align 1 %i.s, i64 %i.t, i1 false)
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b, %._crit_edge.i.i.i
@@ -2154,7 +2120,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
   call void @_ZdlPvm(ptr noundef %.pre, i64 noundef %i.am) #44
   br label %.loopexit229
 
-bb.e:                                             ; preds = %.noexc10.i.i, %25
+bb.e:                                             ; preds = %.noexc10.i.i
   %i.an = landingpad { ptr, i32 }
           cleanup
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit103
@@ -2192,7 +2158,7 @@ _ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_trait
   %i.ba = icmp ne i128 %i.az, 0
   %i.bb = zext i1 %i.ba to i32
   %i.bc = icmp eq i32 %i.bb, 0
-  br i1 %i.bc, label %22, label %.critedge.1
+  br i1 %i.bc, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i, label %.critedge.1
 
 .critedge.1:                                      ; preds = %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.1
   %i.bd = icmp ult i64 %i.f, 30
@@ -2208,7 +2174,7 @@ _ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_trait
   %i.bk = icmp ne i128 %i.bj, 0
   %i.bl = zext i1 %i.bk to i32
   %i.bm = icmp eq i32 %i.bl, 0
-  br i1 %i.bm, label %22, label %.critedge.2
+  br i1 %i.bm, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i, label %.critedge.2
 
 .critedge.2:                                      ; preds = %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.2
   %i.bn = icmp eq i64 %i.f, 30
@@ -2224,7 +2190,7 @@ _ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_trait
   %i.bu = icmp ne i128 %i.bt, 0
   %i.bv = zext i1 %i.bu to i32
   %i.bw = icmp eq i32 %i.bv, 0
-  br i1 %i.bw, label %22, label %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.4
+  br i1 %i.bw, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i, label %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.4
 
 .critedge.3:                                      ; preds = %bb.a
   %i.bx = icmp samesign ult i64 %i.f, 23
@@ -2240,7 +2206,7 @@ _ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_trait
   %i.ce = icmp ne i128 %i.cd, 0
   %i.cf = zext i1 %i.ce to i32
   %i.cg = icmp eq i32 %i.cf, 0
-  br i1 %i.cg, label %22, label %.loopexit229.thread
+  br i1 %i.cg, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i, label %.loopexit229.thread
 
 .loopexit229.thread:                              ; preds = %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc.exit.4, %.critedge.3
   %i.ch = getelementptr inbounds nuw i8, ptr %5, i64 8
