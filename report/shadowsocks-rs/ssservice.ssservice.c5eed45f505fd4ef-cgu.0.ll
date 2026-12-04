@@ -205,13 +205,13 @@ thread-pre-split:                                 ; preds = %bb.a
   br label %bb.k
 
 bb.k:                                             ; preds = %thread-pre-split, %..loopexit97_crit_edge
-  %i.aw = phi i32 [ %.pr, %thread-pre-split ], [ %i.ac, %..loopexit97_crit_edge ] ; 3 uses
+  %i.aw = phi i32 [ %.pr, %thread-pre-split ], [ %i.ac, %..loopexit97_crit_edge ] ; 4 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !30620)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !30621)
   %i.ax = load i32, ptr %i.e, align 4, !alias.scope !30620, !noundef !177 ; 2 uses
   %i.ay = zext i32 %i.ax to i64                   ; 4 uses
-  %i.az = zext i32 %i.aw to i64                   ; 4 uses
-  %i.ba = add nuw nsw i64 %i.az, 1                ; 6 uses
+  %i.az = zext i32 %i.aw to i64                   ; 3 uses
+  %i.ba = add nuw nsw i64 %i.az, 1                ; 5 uses
   %i.bb = icmp samesign uge i64 %i.ba, %i.ay
   %i.bc = icmp ult i32 %i.aw, 720
   %or.cond.i = and i1 %i.bc, %i.bb
@@ -408,6 +408,8 @@ _RNvNtCsl4v216RJbSI_19brotli_decompressor10bit_reader18BrotliSafeReadBits.exit.i
 .lr.ph52.preheader.i:                             ; preds = %._crit_edge43.i
   %i.dn = getelementptr i8, ptr %6, i64 %.idx.i
   %scevgep.i = getelementptr i8, ptr %i.dn, i64 258
+  %9 = add nuw nsw i32 %i.aw, 1
+  %10 = zext nneg i32 %9 to i64                   ; 2 uses
   br label %.lr.ph52.i
 
 .lr.ph52.i:                                       ; preds = %._crit_edge48.i, %.lr.ph52.preheader.i
@@ -415,7 +417,7 @@ _RNvNtCsl4v216RJbSI_19brotli_decompressor10bit_reader18BrotliSafeReadBits.exit.i
   %.sroa.011.049.i = phi ptr [ %i.n, %.lr.ph52.preheader.i ], [ %i.do, %._crit_edge48.i ] ; 2 uses
   %i.do = getelementptr inbounds nuw i8, ptr %.sroa.011.049.i, i64 2 ; 2 uses
   %i.dp = add nuw nsw i64 %indvars.iv76.i, 1      ; 2 uses
-  %exitcond79.i = icmp eq i64 %indvars.iv76.i, %i.ba
+  %exitcond79.i = icmp eq i64 %indvars.iv76.i, %10
   br i1 %exitcond79.i, label %bb.ad, label %bb.ac, !prof !186
 
 bb.ac:                                            ; preds = %.lr.ph52.i
@@ -428,7 +430,7 @@ bb.ac:                                            ; preds = %.lr.ph52.i
   br label %bb.af
 
 bb.ad:                                            ; preds = %.lr.ph52.i
-  %i.dt = add nuw nsw i64 %i.az, 2
+  %i.dt = add nuw nsw i64 %10, 1
   tail call void @_RNvNtNtCsf3Ta7LF998c_4core5slice5index16slice_index_fail(i64 noundef %i.dt, i64 noundef %i.ba, i64 noundef 720, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @427) #62, !noalias !30622
   unreachable
 
@@ -831,21 +833,9 @@ _RNvXsu_NtCsgCecv3eZDcN_5alloc4syncINtB5_3ArcNtNtNtNtNtNtNtCs8UFHSMUhzWe_19shado
   %.sroa.3.sroa.4.0.copyload.i = load i16, ptr %.sroa.3.sroa.4.0..sroa.3.0..sroa_idx.sroa_idx.i, align 2, !noalias !68189 ; 3 uses
   %i.gu = lshr i16 %.sroa.3.sroa.4.0.copyload.i, 8
   %.sroa.3.sroa.6.0..sroa.3.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 2 uses
-  %.sroa.3.sroa.6.0.copyload.i = load i8, ptr %.sroa.3.sroa.6.0..sroa.3.0..sroa_idx.sroa_idx.i, align 8, !noalias !68189
-  %.sroa.3.sroa.7.0..sroa.3.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 97
-  %.sroa.3.sroa.7.0.copyload.i = load i8, ptr %.sroa.3.sroa.7.0..sroa.3.0..sroa_idx.sroa_idx.i, align 1, !noalias !68189
-  %.sroa.3.sroa.8.0..sroa.3.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 98
-  %.sroa.3.sroa.8.0.copyload.i = load i8, ptr %.sroa.3.sroa.8.0..sroa.3.0..sroa_idx.sroa_idx.i, align 2, !noalias !68189
-  %.sroa.3.sroa.9.0..sroa.3.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 99
-  %.sroa.3.sroa.9.0.copyload.i = load i8, ptr %.sroa.3.sroa.9.0..sroa.3.0..sroa_idx.sroa_idx.i, align 1, !noalias !68189
-  %.sroa.3.sroa.10.0..sroa.3.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 100
-  %.sroa.3.sroa.10.0.copyload.i = load i8, ptr %.sroa.3.sroa.10.0..sroa.3.0..sroa_idx.sroa_idx.i, align 4, !noalias !68189
-  %.sroa.3.sroa.11.0..sroa.3.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 101
-  %.sroa.3.sroa.11.0.copyload.i = load i8, ptr %.sroa.3.sroa.11.0..sroa.3.0..sroa_idx.sroa_idx.i, align 1, !noalias !68189
-  %.sroa.3.sroa.12.0..sroa.3.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 102 ; 2 uses
-  %.sroa.3.sroa.12.0.copyload.i = load i8, ptr %.sroa.3.sroa.12.0..sroa.3.0..sroa_idx.sroa_idx.i, align 2, !noalias !68189
-  %.sroa.3.sroa.13.0..sroa.3.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 103 ; 2 uses
-  %.sroa.3.sroa.13.0.copyload.i = load i8, ptr %.sroa.3.sroa.13.0..sroa.3.0..sroa_idx.sroa_idx.i, align 1, !noalias !68189
+  %.sroa.3.sroa.12.0..sroa.3.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 102
+  %.sroa.3.sroa.13.0..sroa.3.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 103
+  %2 = load <8 x i8>, ptr %.sroa.3.sroa.6.0..sroa.3.0..sroa_idx.sroa_idx.i, align 8, !noalias !68189 ; 2 uses
   %.sroa.3.sroa.14.0..sroa.3.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 2 uses
   %.sroa.3.sroa.14.0.copyload.i = load i32, ptr %.sroa.3.sroa.14.0..sroa.3.0..sroa_idx.sroa_idx.i, align 8, !noalias !68189
   %.sroa.3.sroa.16.0..sroa.3.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 116 ; 2 uses
@@ -1248,19 +1238,16 @@ bb.cy:                                            ; preds = %bb.cx
 _RNvMsi_NtNtCsf3Ta7LF998c_4core3net7ip_addrNtB5_8Ipv6Addr14to_ipv4_mapped.exit138.i: ; preds = %bb.cy
   %.sroa.3.sroa.4.0.copyload.masked.i = and i16 %.sroa.3.sroa.4.0.copyload.i, 255
   %i.um = or i16 %i.gu, %.sroa.3.sroa.4.0.copyload.masked.i
-  %or.cond5.i127.i = icmp eq i16 %i.um, 0
-  %2 = or i8 %.sroa.3.sroa.7.0.copyload.i, %.sroa.3.sroa.6.0.copyload.i
-  %or.cond8.i128.i = icmp eq i8 %2, 0
-  %or.cond29.i129.i = select i1 %or.cond5.i127.i, i1 %or.cond8.i128.i, i1 false
-  %3 = or i8 %.sroa.3.sroa.9.0.copyload.i, %.sroa.3.sroa.8.0.copyload.i
-  %or.cond11.i130.i = icmp eq i8 %3, 0
-  %or.cond30.i131.i = select i1 %or.cond29.i129.i, i1 %or.cond11.i130.i, i1 false
-  %4 = or i8 %.sroa.3.sroa.11.0.copyload.i, %.sroa.3.sroa.10.0.copyload.i
-  %or.cond14.i132.i = icmp eq i8 %4, 0
-  %or.cond31.i133.i = select i1 %or.cond30.i131.i, i1 %or.cond14.i132.i, i1 false
-  %5 = and i8 %.sroa.3.sroa.13.0.copyload.i, %.sroa.3.sroa.12.0.copyload.i
-  %or.cond17.i134.i = icmp eq i8 %5, -1
-  %or.cond32.i135.i = select i1 %or.cond31.i133.i, i1 %or.cond17.i134.i, i1 false
+  %or.cond8.i128.i = icmp eq i16 %i.um, 0
+  %3 = shufflevector <8 x i8> %2, <8 x i8> poison, <4 x i32> <i32 1, i32 3, i32 5, i32 7> ; 2 uses
+  %4 = shufflevector <8 x i8> %2, <8 x i8> poison, <4 x i32> <i32 0, i32 2, i32 4, i32 6> ; 2 uses
+  %5 = or <4 x i8> %3, %4
+  %6 = and <4 x i8> %3, %4
+  %7 = shufflevector <4 x i8> %5, <4 x i8> %6, <4 x i32> <i32 0, i32 1, i32 2, i32 7>
+  %.fr = freeze <4 x i8> %7
+  %.fr.scalar = bitcast <4 x i8> %.fr to i32
+  %or.cond17.i134.i = icmp eq i32 %.fr.scalar, -16777216
+  %or.cond32.i135.i = select i1 %or.cond17.i134.i, i1 %or.cond8.i128.i, i1 false
   br i1 %or.cond32.i135.i, label %_RNvMNtNtCsf3Ta7LF998c_4core3net11socket_addrNtB2_10SocketAddr3new.exit145.i, label %.critedge450.i
 
 .thread669.i:                                     ; preds = %_RNvMNtNtCsf3Ta7LF998c_4core3net11socket_addrNtB2_10SocketAddr3new.exit169.i, %bb.cz, %.critedge450.i, %_RNvMNtNtCsf3Ta7LF998c_4core3net11socket_addrNtB2_10SocketAddr3new.exit145.i, %bb.cx, %bb.cw

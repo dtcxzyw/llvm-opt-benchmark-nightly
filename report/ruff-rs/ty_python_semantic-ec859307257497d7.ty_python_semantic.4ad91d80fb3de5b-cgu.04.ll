@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %_RNCNvMs4_NtNtCsoTR
 ; Function Attrs: nonlazybind uwtable
 define internal fastcc void @_RINvNvMs4_NtNtCsoTR8nlGN3X_18ty_python_semantic5types8relationNtB8_19DisjointnessChecker15check_type_pair16nontrivial_checkNCNvMs4_B8_BY_15check_type_pairsj_0EBc_(ptr dead_on_unwind noalias noundef nonnull writable align 8 captures(none) dereferenceable(16) %0, ptr %.8.val, i8 %.72.val, ptr noalias noundef nonnull readonly align 8 captures(none) dead_on_return dereferenceable(64) %1) unnamed_addr #2 personality ptr @rust_eh_personality !guid !10378 {
 bb.a:
-  %i.a = alloca [40 x i8], align 8                ; 8 uses
+  %i.a = alloca [40 x i8], align 8                ; 5 uses
   %i.b = alloca [12 x i8], align 4                ; 4 uses
   %i.c = alloca [12 x i8], align 4                ; 4 uses
   %i.d = alloca [80 x i8], align 8                ; 4 uses
@@ -227,10 +227,8 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !10379)
   %i.k = load ptr, ptr %1, align 8, !alias.scope !10379, !nonnull !45, !align !46, !noundef !45 ; 3 uses
-  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %2 = load ptr, ptr %i.l, align 8, !alias.scope !10379, !nonnull !45, !noundef !45 ; 5 uses
+  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %3 = load ptr, ptr %i.m, align 8, !alias.scope !10379, !nonnull !45, !align !46, !noundef !45 ; 5 uses
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.o = load ptr, ptr %i.n, align 8, !alias.scope !10379, !nonnull !45, !align !49, !noundef !45
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !noalias !10380
@@ -242,13 +240,14 @@ bb.c:                                             ; preds = %bb.a
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.t = load ptr, ptr %i.s, align 8, !alias.scope !10379, !nonnull !45, !align !49, !noundef !45
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 48
-  %i.v = load ptr, ptr %i.u, align 8, !alias.scope !10379, !nonnull !45, !align !49, !noundef !45
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 56
-  %5 = load ptr, ptr %4, align 8, !alias.scope !10379, !nonnull !45, !align !49, !noundef !45
+  %2 = load <2 x ptr>, ptr %i.l, align 8, !alias.scope !10379
+  %i.v = load ptr, ptr %i.m, align 8, !alias.scope !10379, !nonnull !45, !align !46, !noundef !45 ; 4 uses
+  %3 = load ptr, ptr %i.l, align 8, !alias.scope !10379, !nonnull !45, !noundef !45 ; 4 uses
+  %4 = load <2 x ptr>, ptr %i.u, align 8, !alias.scope !10379
   %i.w = getelementptr i8, ptr %i.k, i64 32
   %.val.i = load ptr, ptr %i.w, align 8, !noalias !10381, !nonnull !45, !align !46, !noundef !45 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !10380
-  call void @_RNvMs8_NtNtCsoTR8nlGN3X_18ty_python_semantic5types6cyclicINtB5_13CycleDetectorNtNtB7_8relation10IsDisjointTNtB7_4TypeB1H_ENtNtB7_11constraints13ConstraintSetKj1_E11begin_visitB9_(ptr noalias noundef nonnull sret([40 x i8]) align 8 captures(none) dereferenceable(40) %i.e, ptr noundef nonnull align 8 %.val.i, ptr noundef nonnull %2, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(272) %3, ptr noalias noundef nonnull readonly align 4 captures(address) dereferenceable(32) %i.g), !noalias !10382
+  call void @_RNvMs8_NtNtCsoTR8nlGN3X_18ty_python_semantic5types6cyclicINtB5_13CycleDetectorNtNtB7_8relation10IsDisjointTNtB7_4TypeB1H_ENtNtB7_11constraints13ConstraintSetKj1_E11begin_visitB9_(ptr noalias noundef nonnull sret([40 x i8]) align 8 captures(none) dereferenceable(40) %i.e, ptr noundef nonnull align 8 %.val.i, ptr noundef nonnull %3, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(272) %i.v, ptr noalias noundef nonnull readonly align 4 captures(address) dereferenceable(32) %i.g), !noalias !10382
   %i.x = load i32, ptr %i.e, align 8, !range !52, !noalias !10383, !noundef !45
   switch i32 %i.x, label %default.unreachable [
     i32 0, label %bb.d
@@ -275,23 +274,18 @@ bb.f:                                             ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !10386
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !10386
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.b, ptr noundef nonnull align 4 dereferenceable(12) %i.t, i64 12, i1 false), !noalias !10387
-  call void @_RNvMs6_NtNtCsoTR8nlGN3X_18ty_python_semantic5types8instanceNtB5_20ProtocolInstanceType9interface(ptr noalias noundef nonnull sret([12 x i8]) align 4 captures(address) dereferenceable(12) %i.c, ptr noalias noundef nonnull readonly align 4 captures(none) dereferenceable(12) %i.b, ptr noundef nonnull %2, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(272) %3), !noalias !10387
+  call void @_RNvMs6_NtNtCsoTR8nlGN3X_18ty_python_semantic5types8instanceNtB5_20ProtocolInstanceType9interface(ptr noalias noundef nonnull sret([12 x i8]) align 4 captures(address) dereferenceable(12) %i.c, ptr noalias noundef nonnull readonly align 4 captures(none) dereferenceable(12) %i.b, ptr noundef nonnull %3, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(272) %i.v), !noalias !10387
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !10386
-  call void @_RNvMs4_NtNtCsoTR8nlGN3X_18ty_python_semantic5types14protocol_classNtB5_21ProtocolInterfaceView7members(ptr noalias noundef nonnull sret([80 x i8]) align 8 captures(none) dereferenceable(80) %i.d, ptr noalias noundef nonnull readonly align 4 captures(none) dereferenceable(12) %i.c, ptr noundef nonnull %2, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(272) %3), !noalias !10387
+  call void @_RNvMs4_NtNtCsoTR8nlGN3X_18ty_python_semantic5types14protocol_classNtB5_21ProtocolInterfaceView7members(ptr noalias noundef nonnull sret([80 x i8]) align 8 captures(none) dereferenceable(80) %i.d, ptr noalias noundef nonnull readonly align 4 captures(none) dereferenceable(12) %i.c, ptr noundef nonnull %3, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(272) %i.v), !noalias !10387
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !10386
   %i.aa = getelementptr inbounds nuw i8, ptr %i.k, i64 8
   %i.ab = load ptr, ptr %i.aa, align 8, !noalias !10387, !nonnull !45, !align !46, !noundef !45
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !10386
-  store ptr %i.v, ptr %i.a, align 8, !noalias !10386
-  %6 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store ptr %2, ptr %6, align 8, !noalias !10386
-  %7 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store ptr %3, ptr %7, align 8, !noalias !10386
-  %8 = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store ptr %5, ptr %8, align 8, !noalias !10386
+  %5 = shufflevector <2 x ptr> %2, <2 x ptr> %4, <4 x i32> <i32 2, i32 0, i32 1, i32 3>
+  store <4 x ptr> %5, ptr %i.a, align 8, !noalias !10386
   %i.ac = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   store ptr %i.k, ptr %i.ac, align 8, !noalias !10386
-  call void @_RINvXs_NtNtCsoTR8nlGN3X_18ty_python_semantic5types11constraintsINtNtNtNtCs4NRVxsYgnAr_4core4iter8adapters3map3MapINtNtNtNtCscdodAO9FK5_5alloc11collections5btree3map4IterNtNtCskLngH8kgpZI_15ruff_python_ast4name4NameNtNtB7_14protocol_class18ProtocolMemberDataENCNvMs4_B3s_NtB3s_21ProtocolInterfaceView7members0EINtB5_28IteratorConstraintsExtensionNtB3s_14ProtocolMemberE8when_anyNCNCNCNvMs4_NtB7_8relationNtB6f_19DisjointnessChecker15check_type_pairsj_000EB9_(ptr noalias noundef nonnull sret([16 x i8]) align 8 captures(none) dereferenceable(16) %i.f, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(80) %i.d, ptr noundef nonnull %2, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(272) %3, ptr noundef nonnull align 8 %i.ab, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(40) %i.a), !noalias !10388
+  call void @_RINvXs_NtNtCsoTR8nlGN3X_18ty_python_semantic5types11constraintsINtNtNtNtCs4NRVxsYgnAr_4core4iter8adapters3map3MapINtNtNtNtCscdodAO9FK5_5alloc11collections5btree3map4IterNtNtCskLngH8kgpZI_15ruff_python_ast4name4NameNtNtB7_14protocol_class18ProtocolMemberDataENCNvMs4_B3s_NtB3s_21ProtocolInterfaceView7members0EINtB5_28IteratorConstraintsExtensionNtB3s_14ProtocolMemberE8when_anyNCNCNCNvMs4_NtB7_8relationNtB6f_19DisjointnessChecker15check_type_pairsj_000EB9_(ptr noalias noundef nonnull sret([16 x i8]) align 8 captures(none) dereferenceable(16) %i.f, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(80) %i.d, ptr noundef nonnull %3, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(272) %i.v, ptr noundef nonnull align 8 %i.ab, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(40) %i.a), !noalias !10388
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10386
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !10386
   call void @_RNvMs8_NtNtCsoTR8nlGN3X_18ty_python_semantic5types6cyclicINtB5_13CycleDetectorNtNtB7_8relation10IsDisjointTNtB7_4TypeB1H_ENtNtB7_11constraints13ConstraintSetKj1_E12finish_visitB9_(ptr noalias noundef nonnull sret([16 x i8]) align 8 captures(none) dereferenceable(16) %0, ptr noundef nonnull align 8 %.val.i, ptr noalias noundef nonnull readonly align 4 captures(none) dereferenceable(32) %i.z, ptr noalias noundef nonnull readonly align 8 captures(address) dereferenceable(16) %i.f), !noalias !10389

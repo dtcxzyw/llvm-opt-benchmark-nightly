@@ -205,7 +205,7 @@ bb.a:
   %i.a = alloca i32, align 4                      ; 10 uses
   %i.b = alloca i32, align 4                      ; 8 uses
   %i.c = alloca i32, align 4                      ; 10 uses
-  %2 = alloca %struct.TripleDistances, align 8    ; 5 uses
+  %2 = alloca %struct.TripleDistances, align 16   ; 4 uses
   %3 = alloca %struct.Triple, align 16            ; 5 uses
   %i.d = alloca i32, align 4                      ; 4 uses
   %4 = alloca %struct.Triple, align 16            ; 5 uses
@@ -497,7 +497,6 @@ _ZNK9hb_iter_tI13hb_zip_iter_tI14hb_iota_iter_tIjjE10hb_array_tIKN2OT10AxisRecor
   %i.de = load i32, ptr @_hb_NullPool, align 16   ; 3 uses
   %i.df = getelementptr inbounds nuw i8, ptr %1, i64 2712
   %i.dg = getelementptr inbounds nuw i8, ptr %1, i64 2416
-  %8 = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.dh = getelementptr inbounds nuw i8, ptr %1, i64 2304
   %i.di = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.dj = getelementptr inbounds nuw i8, ptr %1, i64 93
@@ -729,20 +728,20 @@ bb.aa:                                            ; preds = %_ZNK12hb_hashmap_tI
   %i.hd = load <2 x i32>, ptr %i.gx, align 1, !tbaa !64
   %i.he = call <2 x i32> @llvm.bswap.v2i32(<2 x i32> %i.hd)
   %i.hf = sitofp <2 x i32> %i.he to <2 x float>
-  %i.hg = fmul nnan <2 x float> %i.hf, splat (float f0x37800000) ; 2 uses
-  %i.hh = extractelement <2 x float> %i.hg, i64 0 ; 5 uses
+  %i.hg = fmul nnan <2 x float> %i.hf, splat (float f0x37800000) ; 4 uses
+  %i.hh = extractelement <2 x float> %i.hg, i64 0 ; 4 uses
   %i.hi = fcmp ole float %i.hh, %i.hc
   %.sroa.speculated7.i.i = select i1 %i.hi, float %i.hh, float %i.hc
   %i.hj = extractelement <2 x float> %i.hg, i64 1 ; 2 uses
   %i.hk = fcmp oge float %i.hh, %i.hj
   %.sroa.speculated.i.i = select i1 %i.hk, float %i.hh, float %i.hj
-  %9 = fpext float %.sroa.speculated7.i.i to double
-  %10 = fpext float %i.hh to double               ; 2 uses
-  %11 = fpext float %.sroa.speculated.i.i to double
-  %12 = fsub double %10, %9
-  %13 = fsub double %11, %10
-  store double %12, ptr %2, align 8
-  store double %13, ptr %8, align 8
+  %8 = insertelement <2 x float> poison, float %.sroa.speculated7.i.i, i64 0
+  %9 = shufflevector <2 x float> %8, <2 x float> %i.hg, <2 x i32> <i32 0, i32 2>
+  %10 = fpext <2 x float> %9 to <2 x double>
+  %11 = insertelement <2 x float> %i.hg, float %.sroa.speculated.i.i, i64 1
+  %12 = fpext <2 x float> %11 to <2 x double>
+  %13 = fsub <2 x double> %12, %10
+  store <2 x double> %13, ptr %2, align 16
   %i.hl = mul i32 %.val.i222, -1640531535
   %i.hm = call noundef zeroext i1 @_ZN12hb_hashmap_tIj15TripleDistancesLb0EE13set_with_hashIRKjS0_EEbOT_jOT0_b(ptr noundef nonnull align 8 dereferenceable(48) %i.dg, ptr noundef nonnull align 4 dereferenceable(4) %i.c, i32 noundef %i.hl, ptr noundef nonnull align 8 dereferenceable(16) %2, i1 noundef zeroext true) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #10

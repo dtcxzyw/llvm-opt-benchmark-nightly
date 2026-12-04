@@ -204,10 +204,9 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph69:                                         ; preds = %bb.b
   %i.p = sitofp i32 %i.f to double                ; 2 uses
-  %i.q = insertelement <2 x double> poison, double %i.p, i64 0 ; 3 uses
+  %i.q = insertelement <2 x double> poison, double %i.p, i64 0 ; 2 uses
   %i.r = shufflevector <2 x double> %i.q, <2 x double> poison, <2 x i32> zeroinitializer
-  %2 = shufflevector <2 x double> %i.q, <2 x double> poison, <4 x i32> zeroinitializer
-  %i.s = shufflevector <2 x double> %i.q, <2 x double> poison, <4 x i32> zeroinitializer
+  %i.s = shufflevector <2 x double> %i.q, <2 x double> poison, <4 x i32> zeroinitializer ; 2 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph69, %rgb_to_cmyk.exit61
@@ -256,7 +255,7 @@ rgb_to_cmyk.exit61:                               ; preds = %bb.c, %bb.d
   %i.az = insertelement <4 x double> %i.ay, double %..i57, i64 3
   %i.ba = shufflevector <4 x double> %i.ax, <4 x double> %i.az, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
   %i.bb = fneg <4 x double> %i.ba
-  %i.bc = tail call <4 x double> @llvm.fmuladd.v4f64(<4 x double> %i.bb, <4 x double> %2, <4 x double> %i.s)
+  %i.bc = tail call <4 x double> @llvm.fmuladd.v4f64(<4 x double> %i.bb, <4 x double> %i.s, <4 x double> %i.s)
   %i.bd = fadd <4 x double> %i.bc, splat (double 5.000000e-01)
   %i.be = fptoui <4 x double> %i.bd to <4 x i8>
   store <4 x i8> %i.be, ptr %.068, align 1, !tbaa !33
@@ -290,7 +289,7 @@ bb.e:                                             ; preds = %bb.a
   %i.bw = insertelement <2 x i8> poison, i8 %i.bk, i64 0
   %i.bx = insertelement <2 x i8> %i.bw, i8 %i.bo, i64 1
   %i.by = uitofp <2 x i8> %i.bx to <2 x double>
-  %i.bz = insertelement <2 x double> poison, double %i.bv, i64 0 ; 3 uses
+  %i.bz = insertelement <2 x double> poison, double %i.bv, i64 0 ; 2 uses
   %i.ca = shufflevector <2 x double> %i.bz, <2 x double> poison, <2 x i32> zeroinitializer
   %i.cb = fdiv <2 x double> %i.by, %i.ca
   %i.cc = fsub <2 x double> splat (double 1.000000e+00), %i.cb ; 3 uses
@@ -326,9 +325,8 @@ rgb_to_cmyk.exit:                                 ; preds = %.lr.ph, %bb.f
   %i.cy = insertelement <4 x double> %i.cx, double %..i, i64 3
   %i.cz = shufflevector <4 x double> %i.cw, <4 x double> %i.cy, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
   %i.da = fneg <4 x double> %i.cz
-  %3 = shufflevector <2 x double> %i.bz, <2 x double> poison, <4 x i32> zeroinitializer
-  %i.db = shufflevector <2 x double> %i.bz, <2 x double> poison, <4 x i32> zeroinitializer
-  %i.dc = tail call <4 x double> @llvm.fmuladd.v4f64(<4 x double> %i.da, <4 x double> %3, <4 x double> %i.db)
+  %i.db = shufflevector <2 x double> %i.bz, <2 x double> poison, <4 x i32> zeroinitializer ; 2 uses
+  %i.dc = tail call <4 x double> @llvm.fmuladd.v4f64(<4 x double> %i.da, <4 x double> %i.db, <4 x double> %i.db)
   %i.dd = fadd <4 x double> %i.dc, splat (double 5.000000e-01)
   %i.de = fptoui <4 x double> %i.dd to <4 x i8>
   store <4 x i8> %i.de, ptr %.165, align 1, !tbaa !33
@@ -731,10 +729,9 @@ bb.d:                                             ; preds = %bb.c
 
 .lr.ph110:                                        ; preds = %bb.d
   %i.aa = sitofp i32 %i.d to double               ; 2 uses
-  %i.ab = insertelement <2 x double> poison, double %i.aa, i64 0 ; 3 uses
+  %i.ab = insertelement <2 x double> poison, double %i.aa, i64 0 ; 2 uses
   %i.ac = shufflevector <2 x double> %i.ab, <2 x double> poison, <2 x i32> zeroinitializer
-  %2 = shufflevector <2 x double> %i.ab, <2 x double> poison, <4 x i32> zeroinitializer
-  %i.ad = shufflevector <2 x double> %i.ab, <2 x double> poison, <4 x i32> zeroinitializer
+  %i.ad = shufflevector <2 x double> %i.ab, <2 x double> poison, <4 x i32> zeroinitializer ; 2 uses
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph110, %rgb_to_cmyk.exit100
@@ -838,7 +835,7 @@ rgb_to_cmyk.exit100:                              ; preds = %bb.k, %bb.l
   %i.co = insertelement <4 x double> %i.cn, double %..i96, i64 3
   %i.cp = shufflevector <4 x double> %i.cm, <4 x double> %i.co, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
   %i.cq = fneg <4 x double> %i.cp
-  %i.cr = tail call <4 x double> @llvm.fmuladd.v4f64(<4 x double> %i.cq, <4 x double> %2, <4 x double> %i.ad)
+  %i.cr = tail call <4 x double> @llvm.fmuladd.v4f64(<4 x double> %i.cq, <4 x double> %i.ad, <4 x double> %i.ad)
   %i.cs = fadd <4 x double> %i.cr, splat (double 5.000000e-01)
   %i.ct = fptoui <4 x double> %i.cs to <4 x i8>
   store <4 x i8> %i.ct, ptr %.090107, align 1, !tbaa !33
@@ -930,7 +927,7 @@ bb.s:                                             ; preds = %bb.r, %bb.q
   %i.es = insertelement <2 x i8> poison, i8 %i.ek, i64 0
   %i.et = insertelement <2 x i8> %i.es, i8 %i.en, i64 1
   %i.eu = uitofp <2 x i8> %i.et to <2 x double>
-  %i.ev = insertelement <2 x double> poison, double %i.er, i64 0 ; 3 uses
+  %i.ev = insertelement <2 x double> poison, double %i.er, i64 0 ; 2 uses
   %i.ew = shufflevector <2 x double> %i.ev, <2 x double> poison, <2 x i32> zeroinitializer
   %i.ex = fdiv <2 x double> %i.eu, %i.ew
   %i.ey = fsub <2 x double> splat (double 1.000000e+00), %i.ex ; 3 uses
@@ -966,9 +963,8 @@ rgb_to_cmyk.exit:                                 ; preds = %bb.s, %bb.t
   %i.fu = insertelement <4 x double> %i.ft, double %..i, i64 3
   %i.fv = shufflevector <4 x double> %i.fs, <4 x double> %i.fu, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
   %i.fw = fneg <4 x double> %i.fv
-  %3 = shufflevector <2 x double> %i.ev, <2 x double> poison, <4 x i32> zeroinitializer
-  %i.fx = shufflevector <2 x double> %i.ev, <2 x double> poison, <4 x i32> zeroinitializer
-  %i.fy = tail call <4 x double> @llvm.fmuladd.v4f64(<4 x double> %i.fw, <4 x double> %3, <4 x double> %i.fx)
+  %i.fx = shufflevector <2 x double> %i.ev, <2 x double> poison, <4 x i32> zeroinitializer ; 2 uses
+  %i.fy = tail call <4 x double> @llvm.fmuladd.v4f64(<4 x double> %i.fw, <4 x double> %i.fx, <4 x double> %i.fx)
   %i.fz = fadd <4 x double> %i.fy, splat (double 5.000000e-01)
   %i.ga = fptoui <4 x double> %i.fz to <4 x i8>
   store <4 x i8> %i.ga, ptr %.191103, align 1, !tbaa !33
@@ -1371,10 +1367,9 @@ bb.d:                                             ; preds = %bb.c
 
 .lr.ph67:                                         ; preds = %bb.d
   %i.aa = sitofp i32 %i.d to double               ; 2 uses
-  %i.ab = insertelement <2 x double> poison, double %i.aa, i64 0 ; 3 uses
+  %i.ab = insertelement <2 x double> poison, double %i.aa, i64 0 ; 2 uses
   %i.ac = shufflevector <2 x double> %i.ab, <2 x double> poison, <2 x i32> zeroinitializer
-  %2 = shufflevector <2 x double> %i.ab, <2 x double> poison, <4 x i32> zeroinitializer
-  %i.ad = shufflevector <2 x double> %i.ab, <2 x double> poison, <4 x i32> zeroinitializer
+  %i.ad = shufflevector <2 x double> %i.ab, <2 x double> poison, <4 x i32> zeroinitializer ; 2 uses
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph67, %rgb_to_cmyk.exit57
@@ -1420,7 +1415,7 @@ rgb_to_cmyk.exit57:                               ; preds = %bb.e, %bb.f
   %i.bg = insertelement <4 x double> %i.bf, double %..i53, i64 3
   %i.bh = shufflevector <4 x double> %i.be, <4 x double> %i.bg, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
   %i.bi = fneg <4 x double> %i.bh
-  %i.bj = tail call <4 x double> @llvm.fmuladd.v4f64(<4 x double> %i.bi, <4 x double> %2, <4 x double> %i.ad)
+  %i.bj = tail call <4 x double> @llvm.fmuladd.v4f64(<4 x double> %i.bi, <4 x double> %i.ad, <4 x double> %i.ad)
   %i.bk = fadd <4 x double> %i.bj, splat (double 5.000000e-01)
   %i.bl = fptoui <4 x double> %i.bk to <4 x i8>
   store <4 x i8> %i.bl, ptr %.066, align 1, !tbaa !33
@@ -1458,7 +1453,7 @@ bb.g:                                             ; preds = %bb.c
   %i.cg = insertelement <2 x i8> poison, i8 %i.bs, i64 0
   %i.ch = insertelement <2 x i8> %i.cg, i8 %i.bx, i64 1
   %i.ci = uitofp <2 x i8> %i.ch to <2 x double>
-  %i.cj = insertelement <2 x double> poison, double %i.cf, i64 0 ; 3 uses
+  %i.cj = insertelement <2 x double> poison, double %i.cf, i64 0 ; 2 uses
   %i.ck = shufflevector <2 x double> %i.cj, <2 x double> poison, <2 x i32> zeroinitializer
   %i.cl = fdiv <2 x double> %i.ci, %i.ck
   %i.cm = fsub <2 x double> splat (double 1.000000e+00), %i.cl ; 3 uses
@@ -1494,9 +1489,8 @@ rgb_to_cmyk.exit:                                 ; preds = %.lr.ph, %bb.h
   %i.di = insertelement <4 x double> %i.dh, double %..i, i64 3
   %i.dj = shufflevector <4 x double> %i.dg, <4 x double> %i.di, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
   %i.dk = fneg <4 x double> %i.dj
-  %3 = shufflevector <2 x double> %i.cj, <2 x double> poison, <4 x i32> zeroinitializer
-  %i.dl = shufflevector <2 x double> %i.cj, <2 x double> poison, <4 x i32> zeroinitializer
-  %i.dm = tail call <4 x double> @llvm.fmuladd.v4f64(<4 x double> %i.dk, <4 x double> %3, <4 x double> %i.dl)
+  %i.dl = shufflevector <2 x double> %i.cj, <2 x double> poison, <4 x i32> zeroinitializer ; 2 uses
+  %i.dm = tail call <4 x double> @llvm.fmuladd.v4f64(<4 x double> %i.dk, <4 x double> %i.dl, <4 x double> %i.dl)
   %i.dn = fadd <4 x double> %i.dm, splat (double 5.000000e-01)
   %i.do = fptoui <4 x double> %i.dn to <4 x i8>
   store <4 x i8> %i.do, ptr %.162, align 1, !tbaa !33

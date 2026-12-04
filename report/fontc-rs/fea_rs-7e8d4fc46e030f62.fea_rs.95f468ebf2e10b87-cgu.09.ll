@@ -204,13 +204,7 @@ _RINvMNtCsf3Ta7LF998c_4core6optionINtB3_6OptionRNtNtNtNtCscScJTt9VrQp_6fea_rs7co
   %i.i = load <4 x i32>, ptr %i.h, align 4
   %i.j = select i1 %i.g, <4 x i32> %i.i, <4 x i32> zeroinitializer
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %2 = load i16, ptr %i.k, align 4, !range !412, !noundef !5
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 34
-  %4 = load i16, ptr %3, align 2
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 36
-  %6 = load i16, ptr %5, align 4, !range !412, !noundef !5
-  %7 = getelementptr inbounds nuw i8, ptr %1, i64 38
-  %8 = load i16, ptr %7, align 2
+  %2 = load <4 x i16>, ptr %i.k, align 4          ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.m = load i16, ptr %i.l, align 4, !range !412, !noundef !5
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 42
@@ -240,11 +234,9 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.w = trunc nuw i16 %i.q to i1
   %.sroa.016.0 = select i1 %i.w, i16 %i.s, i16 0
   %i.x = trunc nuw i16 %i.m to i1
-  %.sroa.012.0 = select i1 %i.x, i16 %i.o, i16 0
-  %9 = trunc nuw i16 %6 to i1
-  %.sroa.08.0 = select i1 %9, i16 %8, i16 0
-  %10 = trunc nuw i16 %2 to i1
-  %.sroa.04.0 = select i1 %10, i16 %4, i16 0
+  %.sroa.08.0 = select i1 %i.x, i16 %i.o, i16 0
+  %3 = trunc <4 x i16> %2 to <4 x i1>
+  %4 = shufflevector <4 x i1> %3, <4 x i1> poison, <2 x i32> <i32 0, i32 2>
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 95
   %.sroa.025.0.copyload = load i8, ptr %i.y, align 1
   %i.z = trunc nuw i8 %.sroa.025.0.copyload to i1
@@ -282,11 +274,11 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 64
   store i16 %i.at, ptr %i.au, align 4
   %i.av = getelementptr inbounds nuw i8, ptr %0, i64 66
-  store i16 %.sroa.04.0, ptr %i.av, align 2
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 68
-  store i16 %.sroa.08.0, ptr %11, align 4
+  %5 = shufflevector <4 x i16> %2, <4 x i16> poison, <2 x i32> <i32 1, i32 3>
+  %6 = select <2 x i1> %4, <2 x i16> %5, <2 x i16> zeroinitializer
+  store <2 x i16> %6, ptr %i.av, align 2
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 70
-  store i16 %.sroa.012.0, ptr %i.aw, align 2
+  store i16 %.sroa.08.0, ptr %i.aw, align 2
   %i.ax = getelementptr inbounds nuw i8, ptr %i.a, i64 72
   %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.az = load <8 x i16>, ptr %i.ax, align 4

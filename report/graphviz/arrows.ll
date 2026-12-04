@@ -204,7 +204,7 @@ bb.a:
   %i.o = extractelement <2 x double> %i.l, i64 1
   %.0298 = select i1 %or.cond307, double 0.000000e+00, double %i.o
   %i.p = insertelement <2 x double> poison, double %2, i64 0 ; 2 uses
-  %i.q = insertelement <2 x double> %i.p, double %3, i64 1 ; 3 uses
+  %i.q = insertelement <2 x double> %i.p, double %3, i64 1 ; 4 uses
   %i.r = fneg <2 x double> %i.q                   ; 3 uses
   %i.s = insertelement <2 x double> poison, double %.0, i64 0
   %i.t = shufflevector <2 x double> %i.s, <2 x double> poison, <2 x i32> zeroinitializer
@@ -218,9 +218,7 @@ bb.a:
   %i.ab = insertelement <2 x double> poison, double %0, i64 0
   %i.ac = insertelement <2 x double> %i.ab, double %1, i64 1 ; 4 uses
   %i.ad = fadd <2 x double> %i.ac, %i.q           ; 3 uses
-  %12 = insertelement <2 x double> poison, double %2, i64 0
-  %13 = insertelement <2 x double> %12, double %3, i64 1
-  %i.ae = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %13, <2 x double> splat (double 5.000000e-01), <2 x double> %i.ac) ; 3 uses
+  %i.ae = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.q, <2 x double> splat (double 5.000000e-01), <2 x double> %i.ac) ; 3 uses
   %i.af = extractelement <2 x double> %i.v, i64 0 ; 3 uses
   %i.ag = fneg double %i.af
   %i.ah = extractelement <2 x double> %i.v, i64 1 ; 3 uses

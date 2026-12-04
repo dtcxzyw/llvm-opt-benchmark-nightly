@@ -206,8 +206,8 @@ bb.a:
   %i.f = alloca [8 x i8], align 8                 ; 4 uses
   %i.g = alloca [8 x i8], align 8                 ; 4 uses
   %i.h = alloca [16 x i8], align 8                ; 7 uses
-  %i.i = alloca [16 x i8], align 8                ; 8 uses
-  store ptr %3, ptr %i.i, align 8
+  %i.i = alloca [16 x i8], align 16               ; 9 uses
+  store ptr %3, ptr %i.i, align 16
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 8 ; 7 uses
   store ptr %4, ptr %i.j, align 8
   store ptr %5, ptr %i.h, align 8
@@ -360,18 +360,17 @@ bb.m:                                             ; preds = %bb.l, %bb.k
 
 .lr.ph.i.i.i.i.i.i.i.i.i.i:                       ; preds = %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h107fddb7923238e0E.exit.i.i.i.i.i.i.i", %"_ZN4core4iter8adapters3map8map_fold28_$u7b$$u7b$closure$u7d$$u7d$17h44f296a275df623aE.exit.i.i.i.i.i.i.i.i.i.i"
   %i.bd = phi i64 [ %i.bt, %"_ZN4core4iter8adapters3map8map_fold28_$u7b$$u7b$closure$u7d$$u7d$17h44f296a275df623aE.exit.i.i.i.i.i.i.i.i.i.i" ], [ 0, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h107fddb7923238e0E.exit.i.i.i.i.i.i.i" ] ; 2 uses
-  %i.be = phi ptr [ %9, %"_ZN4core4iter8adapters3map8map_fold28_$u7b$$u7b$closure$u7d$$u7d$17h44f296a275df623aE.exit.i.i.i.i.i.i.i.i.i.i" ], [ %.promoted.i.i.i.i.i.i.i.i.i.i, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h107fddb7923238e0E.exit.i.i.i.i.i.i.i" ] ; 3 uses
-  %7 = load ptr, ptr %i.be, align 8, !noalias !47180, !nonnull !168, !noundef !168
-  %i.bf = getelementptr inbounds nuw i8, ptr %i.be, i64 8
-  %8 = load ptr, ptr %i.bf, align 8, !noalias !47180, !nonnull !168, !noundef !168
-  %9 = getelementptr inbounds nuw i8, ptr %i.be, i64 16 ; 3 uses
-  %.val5.i.i.i.i.i.i.i.i.i.i.i.i.a = load ptr, ptr %i.i, align 8, !noalias !47181, !nonnull !168, !noundef !168 ; 3 uses
-  %.val6.i.i.i.i.i.i.i.i.i.i.i.i = load ptr, ptr %i.j, align 8, !noalias !47181 ; 4 uses
-  %.val.i.i.i.i.i.i.i.i.i.i.i.i.i.i = load i64, ptr %.val5.i.i.i.i.i.i.i.i.i.i.i.i.a, align 8, !noalias !47181, !noundef !168 ; 2 uses
+  %i.be = phi ptr [ %i.bf, %"_ZN4core4iter8adapters3map8map_fold28_$u7b$$u7b$closure$u7d$$u7d$17h44f296a275df623aE.exit.i.i.i.i.i.i.i.i.i.i" ], [ %.promoted.i.i.i.i.i.i.i.i.i.i, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h107fddb7923238e0E.exit.i.i.i.i.i.i.i" ] ; 2 uses
+  %i.bf = getelementptr inbounds nuw i8, ptr %i.be, i64 16 ; 3 uses
+  %7 = load <2 x ptr>, ptr %i.be, align 8, !noalias !47180
+  %8 = load <2 x ptr>, ptr %i.i, align 16, !noalias !47181
+  %.val5.i.i.i.i.i.i.i.i.i.i.i.i.a = load ptr, ptr %i.j, align 8, !noalias !47181 ; 3 uses
+  %.val6.i.i.i.i.i.i.i.i.i.i.i.i = load ptr, ptr %i.i, align 16, !noalias !47181, !nonnull !168, !noundef !168 ; 2 uses
+  %.val.i.i.i.i.i.i.i.i.i.i.i.i.i.i = load i64, ptr %.val6.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !47181, !noundef !168 ; 2 uses
   %i.bg = icmp ne i64 %.val.i.i.i.i.i.i.i.i.i.i.i.i.i.i, 0
   call void @llvm.assume(i1 %i.bg)
   %i.bh = add i64 %.val.i.i.i.i.i.i.i.i.i.i.i.i.i.i, 1 ; 2 uses
-  store i64 %i.bh, ptr %.val5.i.i.i.i.i.i.i.i.i.i.i.i.a, align 8, !noalias !47181
+  store i64 %i.bh, ptr %.val6.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !47181
   %i.bi = icmp eq i64 %i.bh, 0
   br i1 %i.bi, label %bb.n, label %_ZN5alloc2rc10RcInnerPtr10inc_strong17h41c23a9b09e3f58cE.exit.i.i.i.i.i.i.i.i.i.i.i.i.i, !prof !170
 
@@ -380,15 +379,15 @@ bb.n:                                             ; preds = %.lr.ph.i.i.i.i.i.i.
   unreachable
 
 _ZN5alloc2rc10RcInnerPtr10inc_strong17h41c23a9b09e3f58cE.exit.i.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i
-  %.not.i.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq ptr %.val6.i.i.i.i.i.i.i.i.i.i.i.i, null
+  %.not.i.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq ptr %.val5.i.i.i.i.i.i.i.i.i.i.i.i.a, null
   br i1 %.not.i.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.q, label %bb.o
 
 bb.o:                                             ; preds = %_ZN5alloc2rc10RcInnerPtr10inc_strong17h41c23a9b09e3f58cE.exit.i.i.i.i.i.i.i.i.i.i.i.i.i
-  %.val.i2.i.i.i.i.i.i.i.i.i.i.i.i.i = load i64, ptr %.val6.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !47181, !noundef !168 ; 2 uses
+  %.val.i2.i.i.i.i.i.i.i.i.i.i.i.i.i = load i64, ptr %.val5.i.i.i.i.i.i.i.i.i.i.i.i.a, align 8, !noalias !47181, !noundef !168 ; 2 uses
   %i.bj = icmp ne i64 %.val.i2.i.i.i.i.i.i.i.i.i.i.i.i.i, 0
   call void @llvm.assume(i1 %i.bj)
   %i.bk = add i64 %.val.i2.i.i.i.i.i.i.i.i.i.i.i.i.i, 1 ; 2 uses
-  store i64 %i.bk, ptr %.val6.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !47181
+  store i64 %i.bk, ptr %.val5.i.i.i.i.i.i.i.i.i.i.i.i.a, align 8, !noalias !47181
   %i.bl = icmp eq i64 %i.bk, 0
   br i1 %i.bl, label %bb.p, label %bb.q, !prof !170
 
@@ -429,24 +428,19 @@ bb.t:                                             ; preds = %bb.s
   unreachable
 
 "_ZN4core4iter8adapters3map8map_fold28_$u7b$$u7b$closure$u7d$$u7d$17h44f296a275df623aE.exit.i.i.i.i.i.i.i.i.i.i": ; preds = %bb.s, %_ZN5alloc2rc10RcInnerPtr10inc_strong17h41c23a9b09e3f58cE.exit.i8.i.i.i.i.i.i.i.i.i.i.i.i
-  %i.bs = getelementptr inbounds nuw [48 x i8], ptr %i.aw, i64 %i.bd ; 6 uses
-  store ptr %7, ptr %i.bs, align 8, !noalias !47182
-  %.sroa.44.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.bs, i64 8
-  store ptr %.val5.i.i.i.i.i.i.i.i.i.i.i.i.a, ptr %.sroa.44.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !47182
-  %.sroa.55.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.bs, i64 16
-  store ptr %.val6.i.i.i.i.i.i.i.i.i.i.i.i, ptr %.sroa.55.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !47182
-  %.sroa.66.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.bs, i64 24
-  store ptr %8, ptr %.sroa.66.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !47182
+  %i.bs = getelementptr inbounds nuw [48 x i8], ptr %i.aw, i64 %i.bd ; 3 uses
+  %9 = shufflevector <2 x ptr> %7, <2 x ptr> %8, <4 x i32> <i32 0, i32 2, i32 3, i32 1>
+  store <4 x ptr> %9, ptr %i.bs, align 8, !noalias !47182
   %.sroa.77.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.bs, i64 32
   store ptr %.val.i.i.i.i.i.i.i.i.i.i.i.i, ptr %.sroa.77.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !47182
   %.sroa.88.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.bs, i64 40
   store ptr %.val4.i.i.i.i.i.i.i.i.i.i.i.i, ptr %.sroa.88.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !47182
   %i.bt = add i64 %i.bd, 1                        ; 2 uses
-  %.not.i.i.i.i.i.i.i.i.i.i = icmp eq ptr %9, %i.bb
+  %.not.i.i.i.i.i.i.i.i.i.i = icmp eq ptr %i.bf, %i.bb
   br i1 %.not.i.i.i.i.i.i.i.i.i.i, label %._crit_edge.i.i.i.i.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.i
 
 ._crit_edge.i.i.i.i.i.i.i.i.i.i:                  ; preds = %"_ZN4core4iter8adapters3map8map_fold28_$u7b$$u7b$closure$u7d$$u7d$17h44f296a275df623aE.exit.i.i.i.i.i.i.i.i.i.i"
-  store ptr %9, ptr %i.bc, align 8, !alias.scope !47179, !noalias !47178
+  store ptr %i.bf, ptr %i.bc, align 8, !alias.scope !47179, !noalias !47178
   br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$14extend_trusted17hc59c470bfdf06c57E.exit.i.i.i.i.i.i"
 
 "_ZN5alloc3vec16Vec$LT$T$C$A$GT$14extend_trusted17hc59c470bfdf06c57E.exit.i.i.i.i.i.i": ; preds = %._crit_edge.i.i.i.i.i.i.i.i.i.i, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h107fddb7923238e0E.exit.i.i.i.i.i.i.i"
@@ -479,7 +473,7 @@ bb.w:                                             ; preds = %"_ZN5alloc3vec16Vec
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !47173
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
-  %i.bx = load ptr, ptr %i.i, align 8, !nonnull !168, !noundef !168
+  %i.bx = load ptr, ptr %i.i, align 16, !nonnull !168, !noundef !168
   %i.by = load ptr, ptr %i.j, align 8, !noundef !168
   %i.bz = invoke fastcc noundef nonnull ptr @"_ZN101_$LT$nickel_lang_core..eval..value..NickelValue$u20$as$u20$nickel_lang_core..closurize..Closurize$GT$18closurize_as_btype17h4ef9455c6a8130f6E"(ptr noundef nonnull %i.ah, ptr noalias noundef nonnull align 1 %1, ptr noundef nonnull %i.bx, ptr noundef %i.by, i64 noundef 0, ptr undef)
           to label %bb.z unwind label %bb.y       ; 2 uses
@@ -523,7 +517,7 @@ bb.ab:                                            ; preds = %bb.z
 "_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hdcdd944deda88889E.exit": ; preds = %bb.g, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17h67e578ae5e3c8fdfE.exit.i", %bb.h
   tail call void @llvm.experimental.noalias.scope.decl(metadata !47187)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !47188)
-  %i.ch = load ptr, ptr %i.i, align 8, !alias.scope !47189, !nonnull !168, !noundef !168 ; 2 uses
+  %i.ch = load ptr, ptr %i.i, align 16, !alias.scope !47189, !nonnull !168, !noundef !168 ; 2 uses
   %i.ci = load i64, ptr %i.ch, align 8, !noalias !47189, !noundef !168
   %i.cj = add i64 %i.ci, -1                       ; 2 uses
   store i64 %i.cj, ptr %i.ch, align 8, !noalias !47189

@@ -204,9 +204,9 @@ bb.a:
   %4 = alloca %struct.PyStatus, align 8           ; 7 uses
   %5 = alloca %struct.PyStatus, align 8           ; 7 uses
   %6 = alloca %struct.PyInterpreterConfig, align 4 ; 7 uses
-  %7 = alloca %struct.PyStatus, align 8           ; 8 uses
-  %8 = alloca %struct.PyStatus, align 8           ; 8 uses
-  %9 = alloca %struct.PyStatus, align 8           ; 8 uses
+  %7 = alloca %struct.PyStatus, align 8           ; 7 uses
+  %8 = alloca %struct.PyStatus, align 8           ; 7 uses
+  %9 = alloca %struct.PyStatus, align 8           ; 7 uses
   %10 = alloca %struct.PyStatus, align 8          ; 14 uses
   %11 = alloca %struct.PyStatus, align 8          ; 4 uses
   %12 = alloca %struct.PyStatus, align 8          ; 4 uses
@@ -345,10 +345,8 @@ bb.j:                                             ; preds = %bb.i
   call fastcc void @init_interp_settings(ptr dead_on_unwind noalias writable align 8 %7, ptr noundef %i.ac, ptr noundef nonnull %6), !noalias !651
   %i.ad = load <2 x i32>, ptr %7, align 8, !noalias !651
   %.sroa.0.0.copyload15.i = load i32, ptr %7, align 8, !tbaa !10, !noalias !651
-  %.sroa.20.i.sroa.14.0..sroa.20.0..sroa_idx26.i.sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 8
-  %.sroa.20.i.sroa.20.0..sroa.20.0..sroa_idx26.i.sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 16
-  %.sroa.20.i.sroa.14.0.copyload143 = load ptr, ptr %.sroa.20.i.sroa.14.0..sroa.20.0..sroa_idx26.i.sroa_idx, align 8, !tbaa !469, !noalias !651
-  %.sroa.20.i.sroa.20.0.copyload148 = load ptr, ptr %.sroa.20.i.sroa.20.0..sroa.20.0..sroa_idx26.i.sroa_idx, align 8, !tbaa !469, !noalias !651
+  %.sroa.20.i.sroa.20.0..sroa.20.0..sroa_idx26.i.sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 8
+  %15 = load <2 x ptr>, ptr %.sroa.20.i.sroa.20.0..sroa.20.0..sroa_idx26.i.sroa_idx, align 8, !tbaa !469, !noalias !651
   %.sroa.20.i.sroa.26.0..sroa.20.0..sroa_idx26.i.sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 24
   %i.ae = load <2 x i32>, ptr %.sroa.20.i.sroa.26.0..sroa.20.0..sroa_idx26.i.sroa_idx, align 8, !noalias !651
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #22, !noalias !651
@@ -361,10 +359,8 @@ bb.k:                                             ; preds = %bb.j
   call void @_PyObject_InitState(ptr dead_on_unwind nonnull writable sret(%struct.PyStatus) align 8 %8, ptr noundef %i.af) #22, !noalias !651
   %i.ag = load <2 x i32>, ptr %8, align 8, !noalias !651
   %.sroa.0.0.copyload17.i = load i32, ptr %8, align 8, !tbaa !10, !noalias !651
-  %.sroa.20.i.sroa.14.0..sroa.20.0..sroa_idx28.i.sroa_idx = getelementptr inbounds nuw i8, ptr %8, i64 8
-  %.sroa.20.i.sroa.20.0..sroa.20.0..sroa_idx28.i.sroa_idx = getelementptr inbounds nuw i8, ptr %8, i64 16
-  %.sroa.20.i.sroa.14.0.copyload144 = load ptr, ptr %.sroa.20.i.sroa.14.0..sroa.20.0..sroa_idx28.i.sroa_idx, align 8, !tbaa !469, !noalias !651
-  %.sroa.20.i.sroa.20.0.copyload149 = load ptr, ptr %.sroa.20.i.sroa.20.0..sroa.20.0..sroa_idx28.i.sroa_idx, align 8, !tbaa !469, !noalias !651
+  %.sroa.20.i.sroa.20.0..sroa.20.0..sroa_idx28.i.sroa_idx = getelementptr inbounds nuw i8, ptr %8, i64 8
+  %16 = load <2 x ptr>, ptr %.sroa.20.i.sroa.20.0..sroa.20.0..sroa_idx28.i.sroa_idx, align 8, !tbaa !469, !noalias !651
   %.sroa.20.i.sroa.26.0..sroa.20.0..sroa_idx28.i.sroa_idx = getelementptr inbounds nuw i8, ptr %8, i64 24
   %i.ah = load <2 x i32>, ptr %.sroa.20.i.sroa.26.0..sroa.20.0..sroa_idx28.i.sroa_idx, align 8, !noalias !651
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #22, !noalias !651
@@ -382,10 +378,8 @@ bb.m:                                             ; preds = %bb.l
   call void @_PyTraceMalloc_Init(ptr dead_on_unwind nonnull writable sret(%struct.PyStatus) align 8 %9) #22, !noalias !651
   %i.al = load <2 x i32>, ptr %9, align 8, !noalias !651
   %.sroa.0.0.copyload19.i = load i32, ptr %9, align 8, !tbaa !10, !noalias !651
-  %.sroa.20.i.sroa.14.0..sroa.20.0..sroa_idx30.i.sroa_idx = getelementptr inbounds nuw i8, ptr %9, i64 8
-  %.sroa.20.i.sroa.20.0..sroa.20.0..sroa_idx30.i.sroa_idx = getelementptr inbounds nuw i8, ptr %9, i64 16
-  %.sroa.20.i.sroa.14.0.copyload145 = load ptr, ptr %.sroa.20.i.sroa.14.0..sroa.20.0..sroa_idx30.i.sroa_idx, align 8, !tbaa !469, !noalias !651
-  %.sroa.20.i.sroa.20.0.copyload150 = load ptr, ptr %.sroa.20.i.sroa.20.0..sroa.20.0..sroa_idx30.i.sroa_idx, align 8, !tbaa !469, !noalias !651
+  %.sroa.20.i.sroa.20.0..sroa.20.0..sroa_idx30.i.sroa_idx = getelementptr inbounds nuw i8, ptr %9, i64 8
+  %17 = load <2 x ptr>, ptr %.sroa.20.i.sroa.20.0..sroa.20.0..sroa_idx30.i.sroa_idx, align 8, !tbaa !469, !noalias !651
   %.sroa.20.i.sroa.26.0..sroa.20.0..sroa_idx30.i.sroa_idx = getelementptr inbounds nuw i8, ptr %9, i64 24
   %i.am = load <2 x i32>, ptr %.sroa.20.i.sroa.26.0..sroa.20.0..sroa_idx30.i.sroa_idx, align 8, !noalias !651
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #22, !noalias !651
@@ -399,19 +393,16 @@ bb.n:                                             ; preds = %bb.m
   br i1 %i.ap, label %pycore_create_interpreter.exit.thread202, label %bb.o
 
 pycore_create_interpreter.exit.thread202:         ; preds = %bb.k, %bb.m, %bb.l, %bb.j, %bb.n
-  %.sroa.22.0.ph = phi ptr [ @__func__.pycore_create_interpreter, %bb.n ], [ %.sroa.20.i.sroa.14.0.copyload143, %bb.j ], [ @__func__.pycore_create_interpreter, %bb.l ], [ %.sroa.20.i.sroa.14.0.copyload145, %bb.m ], [ %.sroa.20.i.sroa.14.0.copyload144, %bb.k ]
-  %.sroa.25.0.ph = phi ptr [ @.str.157, %bb.n ], [ %.sroa.20.i.sroa.20.0.copyload148, %bb.j ], [ @.str.156, %bb.l ], [ %.sroa.20.i.sroa.20.0.copyload150, %bb.m ], [ %.sroa.20.i.sroa.20.0.copyload149, %bb.k ]
   %i.aq = phi <2 x i32> [ <i32 1, i32 0>, %bb.n ], [ %i.ad, %bb.j ], [ <i32 1, i32 0>, %bb.l ], [ %i.al, %bb.m ], [ %i.ag, %bb.k ]
   %i.ar = phi <2 x i32> [ zeroinitializer, %bb.n ], [ %i.ae, %bb.j ], [ zeroinitializer, %bb.l ], [ %i.am, %bb.m ], [ %i.ah, %bb.k ]
+  %18 = phi <2 x ptr> [ <ptr @__func__.pycore_create_interpreter, ptr @.str.157>, %bb.n ], [ %15, %bb.j ], [ <ptr @__func__.pycore_create_interpreter, ptr @.str.156>, %bb.l ], [ %17, %bb.m ], [ %16, %bb.k ]
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #22, !noalias !651
-  %15 = insertelement <2 x ptr> poison, ptr %.sroa.22.0.ph, i64 0
-  %16 = insertelement <2 x ptr> %15, ptr %.sroa.25.0.ph, i64 1
   br label %pycore_create_interpreter.exit.thread
 
 pycore_create_interpreter.exit.thread:            ; preds = %bb.i, %bb.f, %bb.g, %bb.h, %pycore_create_interpreter.exit.thread202
   %i.as = phi <2 x i32> [ %i.aq, %pycore_create_interpreter.exit.thread202 ], [ %i.x, %bb.i ], [ %i.k, %bb.f ], [ <i32 1, i32 0>, %bb.g ], [ %i.t, %bb.h ]
   %i.at = phi <2 x i32> [ %i.ar, %pycore_create_interpreter.exit.thread202 ], [ %i.z, %bb.i ], [ %i.m, %bb.f ], [ zeroinitializer, %bb.g ], [ %i.v, %bb.h ]
-  %i.au = phi <2 x ptr> [ %16, %pycore_create_interpreter.exit.thread202 ], [ %i.y, %bb.i ], [ %i.l, %bb.f ], [ <ptr @__func__.pycore_create_interpreter, ptr @.str.155>, %bb.g ], [ %i.u, %bb.h ]
+  %i.au = phi <2 x ptr> [ %18, %pycore_create_interpreter.exit.thread202 ], [ %i.y, %bb.i ], [ %i.l, %bb.f ], [ <ptr @__func__.pycore_create_interpreter, ptr @.str.155>, %bb.g ], [ %i.u, %bb.h ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #22, !noalias !651
   store <2 x i32> %i.as, ptr %0, align 8
   %.sroa.18.0..sroa_idx70 = getelementptr inbounds nuw i8, ptr %0, i64 8

@@ -205,43 +205,31 @@ _RNvMs2_NtNtCsEhZmuQNqkz_11ruff_linter8checkers3astNtB5_7Checker16any_rule_enabl
   %i.o = alloca [24 x i8], align 8                ; 6 uses
   %i.p = alloca [48 x i8], align 8                ; 7 uses
   %i.q = getelementptr i8, ptr %0, i64 1024       ; 18 uses
-  %.val32 = load ptr, ptr %i.q, align 8, !nonnull !27, !align !28, !noundef !27 ; 7 uses
-  %i.r = getelementptr inbounds nuw i8, ptr %.val32, i64 184 ; 3 uses
+  %.val32 = load ptr, ptr %i.q, align 8, !nonnull !27, !align !28, !noundef !27 ; 5 uses
+  %i.r = getelementptr inbounds nuw i8, ptr %.val32, i64 184 ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %.val32, i64 160
-  %i.t = getelementptr inbounds nuw i8, ptr %.val32, i64 112
-  %i.u = getelementptr inbounds nuw i8, ptr %.val32, i64 104
-  %i.v = getelementptr inbounds nuw i8, ptr %.val32, i64 192
-  %1 = getelementptr inbounds nuw i8, ptr %.val32, i64 128
-  %i.w = load i64, ptr %1, align 8, !alias.scope !8370, !noalias !8371, !noundef !27
-  %2 = load <2 x i64>, ptr %i.s, align 8, !alias.scope !8370, !noalias !8371 ; 2 uses
-  %3 = load <2 x i64>, ptr %i.u, align 8, !alias.scope !8370, !noalias !8371 ; 2 uses
-  %i.x = load <2 x i64>, ptr %i.r, align 8, !alias.scope !8370, !noalias !8371 ; 2 uses
-  %4 = shufflevector <2 x i64> %i.x, <2 x i64> %2, <7 x i32> <i32 0, i32 3, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
-  %5 = shufflevector <2 x i64> %2, <2 x i64> %3, <7 x i32> <i32 poison, i32 poison, i32 0, i32 3, i32 poison, i32 poison, i32 poison>
-  %6 = shufflevector <7 x i64> %4, <7 x i64> %5, <7 x i32> <i32 0, i32 1, i32 9, i32 10, i32 poison, i32 poison, i32 poison>
-  %7 = shufflevector <2 x i64> %3, <2 x i64> %i.x, <7 x i32> <i32 poison, i32 poison, i32 poison, i32 poison, i32 0, i32 3, i32 poison>
-  %8 = shufflevector <7 x i64> %6, <7 x i64> %7, <7 x i32> <i32 0, i32 1, i32 2, i32 3, i32 11, i32 12, i32 poison>
-  %9 = insertelement <7 x i64> poison, i64 %i.w, i64 6
-  %10 = shufflevector <7 x i64> %8, <7 x i64> %9, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 2, i32 13>
-  %11 = and <8 x i64> %10, <i64 4611686018427387904, i64 192, i64 1125899906842624, i64 137438953472, i64 1125899906842624, i64 8, i64 2147483648, i64 549755813888> ; 2 uses
-  %12 = getelementptr inbounds nuw i8, ptr %.val32, i64 120
-  %i.y = load <2 x i64>, ptr %i.r, align 8, !alias.scope !8370, !noalias !8371
+  %i.t = getelementptr inbounds nuw i8, ptr %.val32, i64 104
+  %i.u = getelementptr inbounds nuw i8, ptr %.val32, i64 192
+  %i.v = getelementptr inbounds nuw i8, ptr %.val32, i64 120 ; 2 uses
+  %1 = load <2 x i64>, ptr %i.r, align 8, !alias.scope !8370, !noalias !8371
+  %i.w = load i64, ptr %i.u, align 8, !alias.scope !8370, !noalias !8371, !noundef !27
+  %2 = load i64, ptr %i.r, align 8, !alias.scope !8370, !noalias !8371, !noundef !27
+  %3 = and i64 %2, 4611686018427387904
+  %i.x = load <2 x i64>, ptr %i.s, align 8, !alias.scope !8370, !noalias !8371
+  %4 = load <2 x i64>, ptr %i.t, align 8, !alias.scope !8370, !noalias !8371
+  %i.y = load <2 x i64>, ptr %i.v, align 8, !alias.scope !8370, !noalias !8371
   %i.z = load i64, ptr %i.v, align 8, !alias.scope !8370, !noalias !8371, !noundef !27
-  %13 = load i64, ptr %i.r, align 8, !alias.scope !8370, !noalias !8371, !noundef !27
-  %14 = load <2 x i64>, ptr %i.t, align 8, !alias.scope !8370, !noalias !8371
-  %15 = load i64, ptr %12, align 8, !alias.scope !8370, !noalias !8371, !noundef !27
-  %16 = shufflevector <2 x i64> %i.y, <2 x i64> %14, <4 x i32> <i32 1, i32 3, i32 0, i32 2>
-  %17 = and <4 x i64> %16, <i64 536870912, i64 4294967296, i64 262144, i64 8589934592>
-  %18 = and i64 %13, 256
-  %i.aa = or i64 %15, %i.z
+  %5 = shufflevector <2 x i64> %i.y, <2 x i64> %1, <8 x i32> <i32 poison, i32 poison, i32 poison, i32 poison, i32 3, i32 1, i32 0, i32 2>
+  %6 = shufflevector <2 x i64> %i.x, <2 x i64> poison, <8 x i32> <i32 1, i32 0, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
+  %7 = shufflevector <8 x i64> %6, <8 x i64> %5, <8 x i32> <i32 0, i32 1, i32 poison, i32 poison, i32 12, i32 13, i32 14, i32 15>
+  %8 = shufflevector <2 x i64> %4, <2 x i64> poison, <8 x i32> <i32 1, i32 0, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
+  %9 = shufflevector <8 x i64> %7, <8 x i64> %8, <12 x i32> <i32 0, i32 1, i32 8, i32 9, i32 4, i32 1, i32 5, i32 4, i32 6, i32 7, i32 8, i32 7>
+  %10 = and <12 x i64> %9, <i64 192, i64 1125899906842624, i64 137438953472, i64 1125899906842624, i64 8, i64 2147483648, i64 549755813888, i64 536870912, i64 4294967296, i64 262144, i64 8589934592, i64 256>
+  %i.aa = or i64 %i.z, %i.w
   %i.ab = and i64 %i.aa, 70368744177664
-  %19 = shufflevector <8 x i64> %11, <8 x i64> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
-  %rdx.op = or disjoint <4 x i64> %19, %17
-  %20 = shufflevector <4 x i64> %rdx.op, <4 x i64> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 poison, i32 poison, i32 poison, i32 poison>
-  %21 = shufflevector <8 x i64> %20, <8 x i64> %11, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 12, i32 13, i32 14, i32 15>
-  %i.ac = tail call i64 @llvm.vector.reduce.or.v8i64(<8 x i64> %21)
-  %op.rdx = or i64 %i.ac, %18
-  %op.rdx140 = or i64 %op.rdx, %i.ab
+  %i.ac = tail call i64 @llvm.vector.reduce.or.v12i64(<12 x i64> %10)
+  %op.rdx = or disjoint i64 %i.ac, %3
+  %op.rdx140 = or disjoint i64 %op.rdx, %i.ab
   %.not121 = icmp eq i64 %op.rdx140, 0
   br i1 %.not121, label %.loopexit, label %bb.a
 
@@ -644,7 +632,7 @@ declare i64 @llvm.umax.i64(i64, i64) #28
 declare i8 @llvm.usub.sat.i8(i8, i8) #28
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.vector.reduce.or.v8i64(<8 x i64>) #28
+declare i64 @llvm.vector.reduce.or.v12i64(<12 x i64>) #28
 
 attributes #0 = { inlinehint nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #1 = { nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
