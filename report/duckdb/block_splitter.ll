@@ -205,7 +205,7 @@ _ZN13duckdb_brotliL8FastLog2Em.exit.i.i:          ; preds = %bb.aj, %bb.ai
   %.2133.i.i = phi i64 [ %i.iq, %.loopexit129.i.i ], [ 256, %_ZN13duckdb_brotliL8FastLog2Em.exit.i.i ]
   %i.iq = add nsw i64 %.2133.i.i, -1              ; 4 uses
   %invariant.gep.i.i = getelementptr [4 x i8], ptr %i.cs, i64 %i.iq
-  %i.ir = mul i64 %i.iq, %.1179.i
+  %i.ir = mul nuw nsw i64 %i.iq, %.1179.i
   %i.is = getelementptr [8 x i8], ptr %i.hm, i64 %i.ir
   br label %bb.ak
 
@@ -608,7 +608,7 @@ _ZN13duckdb_brotliL8FastLog2Em.exit.i.i87:        ; preds = %bb.ds, %bb.dr
   %.2133.i.i91 = phi i64 [ %i.bes, %.loopexit129.i.i97 ], [ 704, %_ZN13duckdb_brotliL8FastLog2Em.exit.i.i87 ]
   %i.bes = add nsw i64 %.2133.i.i91, -1           ; 4 uses
   %invariant.gep.i.i92 = getelementptr [4 x i8], ptr %i.ahl, i64 %i.bes
-  %i.bet = mul i64 %i.bes, %.1180.i
+  %i.bet = mul nuw nsw i64 %i.bes, %.1180.i
   %i.beu = getelementptr [8 x i8], ptr %i.bdn, i64 %i.bet
   br label %bb.dt
 
@@ -1011,7 +1011,7 @@ _ZN13duckdb_brotliL8FastLog2Em.exit.i.i262:       ; preds = %bb.hj, %bb.hi
   %.2133.i.i266 = phi i64 [ %i.cyj, %.loopexit129.i.i272 ], [ 544, %_ZN13duckdb_brotliL8FastLog2Em.exit.i.i262 ]
   %i.cyj = add nsw i64 %.2133.i.i266, -1          ; 4 uses
   %invariant.gep.i.i267 = getelementptr [4 x i8], ptr %i.cbd, i64 %i.cyj
-  %i.cyk = mul i64 %i.cyj, %.1180.i260
+  %i.cyk = mul nuw nsw i64 %i.cyj, %.1180.i260
   %i.cyl = getelementptr [8 x i8], ptr %i.cxf, i64 %i.cyk
   br label %bb.hk
 

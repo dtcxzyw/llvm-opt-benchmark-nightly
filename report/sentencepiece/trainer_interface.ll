@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.a, %._crit_edge
   %.sroa.052.061 = phi i32 [ %i.bg, %bb.j ], [ %i.s, %.lr.ph.preheader ] ; 3 uses
   %i.v = tail call noundef range(i32 0, 33) i32 @llvm.cttz.i32(i32 %.sroa.052.061, i1 true)
   %i.w = zext nneg i32 %i.v to i64
-  %i.x = add nuw i64 %.04962, %i.w                ; 4 uses
+  %i.x = add nuw nsw i64 %.04962, %i.w            ; 4 uses
   %i.y = getelementptr inbounds nuw [24 x i8], ptr %2, i64 %i.x ; 2 uses
   %i.z = load i64, ptr %0, align 8
   %i.aa = lshr i64 %i.z, 8
@@ -233,7 +233,7 @@ bb.d:                                             ; preds = %.lr.ph
 
 bb.e:                                             ; preds = %.lr.ph
   %i.as = and i64 %i.d, %i.aj
-  %.not.i = icmp ult i64 %i.as, %i.x
+  %.not.i = icmp samesign ult i64 %i.as, %i.x
   br i1 %.not.i, label %bb.f, label %bb.h, !prof !69
 
 bb.f:                                             ; preds = %bb.e
@@ -636,7 +636,7 @@ bb.c:                                             ; preds = %bb.a, %._crit_edge
   %.sroa.052.061 = phi i32 [ %i.bg, %bb.j ], [ %i.s, %.lr.ph.preheader ] ; 3 uses
   %i.v = tail call noundef range(i32 0, 33) i32 @llvm.cttz.i32(i32 %.sroa.052.061, i1 true)
   %i.w = zext nneg i32 %i.v to i64
-  %i.x = add nuw i64 %.04962, %i.w                ; 4 uses
+  %i.x = add nuw nsw i64 %.04962, %i.w            ; 4 uses
   %i.y = getelementptr inbounds nuw [16 x i8], ptr %2, i64 %i.x ; 2 uses
   %i.z = load i64, ptr %0, align 8
   %i.aa = lshr i64 %i.z, 8
@@ -664,7 +664,7 @@ bb.d:                                             ; preds = %.lr.ph
 
 bb.e:                                             ; preds = %.lr.ph
   %i.as = and i64 %i.d, %i.aj
-  %.not.i = icmp ult i64 %i.as, %i.x
+  %.not.i = icmp samesign ult i64 %i.as, %i.x
   br i1 %.not.i, label %bb.f, label %bb.h, !prof !69
 
 bb.f:                                             ; preds = %bb.e
@@ -929,7 +929,7 @@ bb.c:                                             ; preds = %bb.a, %._crit_edge
   %.sroa.052.061 = phi i32 [ %i.ec, %bb.t ], [ %i.s, %.lr.ph.preheader ] ; 3 uses
   %i.v = tail call noundef range(i32 0, 33) i32 @llvm.cttz.i32(i32 %.sroa.052.061, i1 true)
   %i.w = zext nneg i32 %i.v to i64
-  %i.x = add nuw i64 %.04962, %i.w                ; 4 uses
+  %i.x = add nuw nsw i64 %.04962, %i.w            ; 4 uses
   %i.y = getelementptr inbounds nuw [40 x i8], ptr %2, i64 %i.x ; 6 uses
   %i.z = load i64, ptr %0, align 8
   %i.aa = lshr i64 %i.z, 8
@@ -1065,7 +1065,7 @@ bb.m:                                             ; preds = %_ZN4absl12lts_20260
 
 bb.n:                                             ; preds = %_ZN4absl12lts_2026052613hash_internal15MixingHashState18combine_contiguousES2_PKhm.exit
   %i.db = and i64 %.0.i.i, %i.d
-  %.not.i = icmp ult i64 %i.db, %i.x
+  %.not.i = icmp samesign ult i64 %i.db, %i.x
   br i1 %.not.i, label %bb.o, label %bb.q, !prof !69
 
 bb.o:                                             ; preds = %bb.n
@@ -1468,7 +1468,7 @@ bb.c:                                             ; preds = %bb.a, %._crit_edge
   %.sroa.052.061 = phi i32 [ %i.dz, %bb.t ], [ %i.s, %.lr.ph.preheader ] ; 3 uses
   %i.v = tail call noundef range(i32 0, 33) i32 @llvm.cttz.i32(i32 %.sroa.052.061, i1 true)
   %i.w = zext nneg i32 %i.v to i64
-  %i.x = add nuw i64 %.04962, %i.w                ; 4 uses
+  %i.x = add nuw nsw i64 %.04962, %i.w            ; 4 uses
   %i.y = getelementptr inbounds nuw [32 x i8], ptr %2, i64 %i.x ; 5 uses
   %i.z = load i64, ptr %0, align 8
   %i.aa = lshr i64 %i.z, 8
@@ -1604,7 +1604,7 @@ bb.m:                                             ; preds = %_ZN4absl12lts_20260
 
 bb.n:                                             ; preds = %_ZN4absl12lts_2026052613hash_internal15MixingHashState18combine_contiguousES2_PKhm.exit
   %i.db = and i64 %.0.i.i, %i.d
-  %.not.i = icmp ult i64 %i.db, %i.x
+  %.not.i = icmp samesign ult i64 %i.db, %i.x
   br i1 %.not.i, label %bb.o, label %bb.q, !prof !69
 
 bb.o:                                             ; preds = %bb.n

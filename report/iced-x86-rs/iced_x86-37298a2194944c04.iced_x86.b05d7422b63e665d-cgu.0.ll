@@ -205,7 +205,7 @@ _RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory10a
   %i.ad = phi i64 [ %.pre, %bb.g ], [ %i.ak, %_RNvMsG_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VecNtNtCsf8MNnN4IDbl_8iced_x864info10UsedMemoryE8push_mutBJ_.exit ] ; 3 uses
   %.pn2 = phi i64 [ 0, %bb.g ], [ %.sroa.01.0, %_RNvMsG_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VecNtNtCsf8MNnN4IDbl_8iced_x864info10UsedMemoryE8push_mutBJ_.exit ]
   %.sroa.03.01 = phi i32 [ 0, %bb.g ], [ %i.ae, %_RNvMsG_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VecNtNtCsf8MNnN4IDbl_8iced_x864info10UsedMemoryE8push_mutBJ_.exit ]
-  %.sroa.01.0 = sub i64 %.pn2, %i.y               ; 2 uses
+  %.sroa.01.0 = sub nsw i64 %.pn2, %i.y           ; 2 uses
   %i.ae = add nuw nsw i32 %.sroa.03.01, 1         ; 2 uses
   %i.af = and i64 %.sroa.01.0, %i.i
   tail call void @llvm.experimental.noalias.scope.decl(metadata !5212)
@@ -608,7 +608,7 @@ _RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory10a
   %.sroa.021.028.us = phi i32 [ %i.bl, %_RNvMsG_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VecNtNtCsf8MNnN4IDbl_8iced_x864info10UsedMemoryE8push_mutBJ_.exit59.us ], [ 2, %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory10add_memory.exit39.us.preheader ]
   %i.bl = add nuw i32 %.sroa.021.028.us, 1        ; 2 uses
   %.pre43 = load i64, ptr %i.aq, align 8, !range !22, !alias.scope !5322
-  %i.bm = sub i64 %.sroa.015.029.us, %i.ap        ; 2 uses
+  %i.bm = sub nuw nsw i64 %.sroa.015.029.us, %i.ap ; 2 uses
   %i.bn = and i64 %i.bm, %i.i
   tail call void @llvm.experimental.noalias.scope.decl(metadata !5322)
   %i.bo = icmp eq i64 %i.bk, %.pre43
@@ -641,7 +641,7 @@ _RNvMsG_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VecNtNtCsf8MNnN4IDbl_8iced_x864info10Us
   store i8 %i.g, ptr %.sroa.119.0..sroa_idx.us, align 1, !noalias !5322
   %i.br = add i64 %i.bk, 1                        ; 3 uses
   store i64 %i.br, ptr %i.ar, align 8, !alias.scope !5322
-  %i.bs = sub i64 %.sroa.09.330.us, %i.ap         ; 3 uses
+  %i.bs = sub nuw nsw i64 %.sroa.09.330.us, %i.ap ; 3 uses
   %i.bt = and i64 %i.bs, %i.i
   tail call void @llvm.experimental.noalias.scope.decl(metadata !5324)
   %i.bu = load i64, ptr %i.aq, align 8, !range !22, !alias.scope !5324, !noundef !21

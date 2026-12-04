@@ -205,10 +205,10 @@ vector.body2692:                                  ; preds = %vector.body2692, %v
   %i.fv = fmul <2 x double> %broadcast.splat2691, %i.fu
   %i.fw = getelementptr inbounds nuw [8 x i8], ptr %i.dq, i64 %i.fp
   store <2 x double> %i.fv, ptr %i.fw, align 8, !tbaa !116
-  %i.fx = sub i64 %i.fo, %i.p
+  %i.fx = sub nsw i64 %i.fo, %i.p
   %i.fy = getelementptr inbounds nuw [8 x i8], ptr %i.dg, i64 %i.fx
   %wide.load2697 = load <2 x double>, ptr %i.fy, align 8, !tbaa !116
-  %i.fz = sub i64 %i.fo, %i.df
+  %i.fz = sub nsw i64 %i.fo, %i.df
   %i.ga = getelementptr inbounds nuw [8 x i8], ptr %i.dg, i64 %i.fz
   %wide.load2698 = load <2 x double>, ptr %i.ga, align 8, !tbaa !116
   %i.gb = fadd <2 x double> %wide.load2697, %wide.load2698
@@ -245,10 +245,10 @@ middle.block2701:                                 ; preds = %vector.body2692
   %i.gn = fmul double %i.i, %i.gm
   %i.go = getelementptr inbounds nuw [8 x i8], ptr %i.dq, i64 %.212131577
   store double %i.gn, ptr %i.go, align 8, !tbaa !116
-  %i.gp = sub i64 %.012071579, %i.p
+  %i.gp = sub nsw i64 %.012071579, %i.p
   %i.gq = getelementptr inbounds nuw [8 x i8], ptr %i.dg, i64 %i.gp
   %i.gr = load double, ptr %i.gq, align 8, !tbaa !116
-  %i.gs = sub i64 %.012071579, %i.df
+  %i.gs = sub nsw i64 %.012071579, %i.df
   %i.gt = getelementptr inbounds nuw [8 x i8], ptr %i.dg, i64 %i.gs
   %i.gu = load double, ptr %i.gt, align 8, !tbaa !116
   %i.gv = fadd double %i.gr, %i.gu
@@ -651,7 +651,7 @@ middle.block2823:                                 ; preds = %vector.body2812
   %i.qu = getelementptr [8 x i8], ptr %i.le, i64 %.212091615 ; 2 uses
   %i.qv = getelementptr i8, ptr %i.qu, i64 -8
   %i.qw = load double, ptr %i.qv, align 8, !tbaa !116
-  %i.qx = sub i64 %.212091615, %i.ol
+  %i.qx = sub nsw i64 %.212091615, %i.ol
   %i.qy = getelementptr inbounds nuw [8 x i8], ptr %i.le, i64 %i.qx
   %i.qz = load double, ptr %i.qy, align 8, !tbaa !116
   %i.ra = fadd double %i.qw, %i.qz
@@ -661,9 +661,9 @@ middle.block2823:                                 ; preds = %vector.body2812
   %i.re = load double, ptr %i.rd, align 8, !tbaa !116
   %i.rf = tail call double @llvm.fmuladd.f64(double %i.h, double %i.rc, double %i.re)
   store double %i.rf, ptr %i.rd, align 8, !tbaa !116
-  %i.rg = add i64 %.612171613, %i.p               ; 2 uses
+  %i.rg = add nsw i64 %.612171613, %i.p           ; 2 uses
   %i.rh = add nuw nsw i32 %.212051614, 1          ; 2 uses
-  %.21209 = add i64 %.212091615, %i.p             ; 2 uses
+  %.21209 = add nsw i64 %.212091615, %i.p         ; 2 uses
   %exitcond1713.not = icmp eq i32 %i.rh, %i.v
   br i1 %exitcond1713.not, label %._crit_edge1618, label %.lr.ph1617, !llvm.loop !275
 
@@ -801,9 +801,9 @@ middle.block2856:                                 ; preds = %vector.body2847
   %i.ue = load double, ptr %i.ud, align 8, !tbaa !116
   %i.uf = tail call double @llvm.fmuladd.f64(double %i.h, double %i.uc, double %i.ue)
   store double %i.uf, ptr %i.ud, align 8, !tbaa !116
-  %i.ug = add i64 %.712181622, %i.p               ; 2 uses
+  %i.ug = add nsw i64 %.712181622, %i.p           ; 2 uses
   %i.uh = add nuw nsw i32 %.312061623, 1          ; 2 uses
-  %.31210 = add i64 %.312101624, %i.p             ; 2 uses
+  %.31210 = add nsw i64 %.312101624, %i.p         ; 2 uses
   %exitcond1714.not = icmp eq i32 %i.uh, %i.v
   br i1 %exitcond1714.not, label %._crit_edge1627, label %.lr.ph1626, !llvm.loop !280
 

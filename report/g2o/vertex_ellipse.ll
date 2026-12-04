@@ -205,10 +205,9 @@ _ZN5Eigen8internal13first_alignedILi16EflEET1_PKT0_S2_.exit.i.i.i.i.i.i.i.i.i.i.
   %i.ci = sub nsw i64 0, %i.ch
   %i.cj = and i64 %i.ci, 3
   %i.ck = call i64 @llvm.smin.i64(i64 %i.cj, i64 %i.cd) ; 8 uses
-  %i.cl = sub i64 %i.cd, %i.ck                    ; 3 uses
-  %11 = sdiv i64 %i.cl, 4                         ; 2 uses
-  %12 = shl nsw i64 %11, 2                        ; 2 uses
-  %i.cm = add i64 %12, %i.ck                      ; 2 uses
+  %i.cl = sub nsw i64 %i.cd, %i.ck                ; 4 uses
+  %11 = and i64 %i.cl, -4
+  %i.cm = add i64 %11, %i.ck                      ; 2 uses
   %i.cn = icmp sgt i64 %i.ck, 0
   br i1 %i.cn, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.preheader.i67, label %_ZN5Eigen8internal31unaligned_dense_assignment_loopILb0EE3runINS0_31generic_dense_assignment_kernelINS0_9evaluatorINS_5BlockINS6_INS_6MatrixIfLi2ELi2ELi0ELi2ELi2EEELi2ELi1ELb1EEELin1ELi1ELb0EEEEENS5_INS_14CwiseNullaryOpINS0_18scalar_constant_opIfEENS7_IfLin1ELi1ELi0ELi2ELi1EEEEEEENS0_9assign_opIffEELi0EEEEEvRT_ll.exit.i.i.i.i.i.i.i.i.i.i.i.i60
 
@@ -239,12 +238,13 @@ _ZN5Eigen8internal31unaligned_dense_assignment_loopILb0EE3runINS0_31generic_dens
   br i1 %i.cx, label %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i.i.preheader.i62, label %_ZN5Eigen9DenseBaseINS_5BlockINS1_INS_6MatrixIfLi2ELi2ELi0ELi2ELi2EEELi2ELi1ELb1EEELin1ELi1ELb0EEEE7setZeroEv.exit68
 
 .lr.ph.i17.i.i.i.i.i.i.i.i.i.i.i.preheader.i62:   ; preds = %._crit_edge.i.i.i.i.i.i.i.i.i.i.i.i61
-  %i.cy = shl i64 %11, 4
+  %i.cy = shl i64 %i.cl, 2
+  %12 = and i64 %i.cy, -16
   %i.cz = shl nuw i64 %i.ck, 2
-  %i.da = getelementptr i8, ptr %i.cf, i64 %i.cy
+  %i.da = getelementptr i8, ptr %i.cf, i64 %12
   %scevgep1.i63 = getelementptr i8, ptr %i.da, i64 %i.cz
-  %13 = sub i64 %i.cl, %12
-  %14 = shl nuw i64 %13, 2
+  %13 = shl i64 %i.cl, 2
+  %14 = and i64 %13, 12
   call void @llvm.memset.p0.i64(ptr align 4 %scevgep1.i63, i8 0, i64 %14, i1 false), !tbaa !17
   br label %_ZN5Eigen9DenseBaseINS_5BlockINS1_INS_6MatrixIfLi2ELi2ELi0ELi2ELi2EEELi2ELi1ELb1EEELin1ELi1ELb0EEEE7setZeroEv.exit68
 

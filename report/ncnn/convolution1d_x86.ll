@@ -205,8 +205,8 @@ _ZN4ncnn3MatD2Ev.exit.i:                          ; preds = %._crit_edge634.spli
   %i.aga = and i32 %i.afz, 1
   %i.agb = and i32 %i.afu, 1
   %i.agc = add nuw nsw i32 %i.agb, %i.afy
-  %i.agd = add nuw i32 %i.agc, %i.aga
-  %i.age = zext i32 %i.agd to i64
+  %i.agd = add nuw nsw i32 %i.agc, %i.aga
+  %i.age = zext nneg i32 %i.agd to i64
   %.reass638.i = mul i64 %factor.op.mul637.i, %i.age ; 2 uses
   %i.agf = getelementptr i8, ptr %i.oe, i64 %.reass638.i ; 8 uses
   br i1 %i.xj, label %.preheader473.lr.ph.i, label %.preheader475.i

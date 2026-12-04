@@ -205,19 +205,19 @@ bb.n:                                             ; preds = %bb.k, %_RINvNtCskKL
   br i1 %i.am, label %bb.o, label %_RNvMs6_NtCskKLDkoKarTP_4core3numm15overflowing_pow.exit.i26.i.i, !dbg !11320
 
 _RNvMs6_NtCskKLDkoKarTP_4core3numm15overflowing_pow.exit.i26.i.i: ; preds = %bb.n
-  %..i.i.i.i = tail call noundef range(i32 0, 7) i32 @llvm.umin.i32(i32 %.sroa.0.068.i.i, i32 6), !dbg !11321 ; 2 uses
-  %3 = mul nuw nsw i32 %..i.i.i.i, %..i.i.i.i, !dbg !11322 ; 2 uses
-  %.not.i27.i.i = icmp eq i32 %.sroa.0.068.i.i, 0, !dbg !11323
-  br i1 %.not.i27.i.i, label %.loopexit62.i.i, label %.lr.ph.i30.i.i.preheader, !dbg !11324
+  %.not.i27.i.i = icmp eq i32 %.sroa.0.068.i.i, 0, !dbg !11321
+  br i1 %.not.i27.i.i, label %.loopexit62.i.i, label %.lr.ph.i30.i.i.preheader, !dbg !11322
 
 .lr.ph.i30.i.i.preheader:                         ; preds = %_RNvMs6_NtCskKLDkoKarTP_4core3numm15overflowing_pow.exit.i26.i.i
-  %xtraiter = and i32 %3, 5, !dbg !11324          ; 3 uses
-  %i.an = icmp ult i32 %.sroa.0.068.i.i, 3, !dbg !11324
-  br i1 %i.an, label %.lr.ph.i30.i.i.epil.preheader, label %.lr.ph.i30.i.i.preheader.new, !dbg !11324
+  %..i.i.i.i = tail call noundef range(i32 0, 7) i32 @llvm.umin.i32(i32 %.sroa.0.068.i.i, i32 6), !dbg !11323 ; 2 uses
+  %3 = mul nuw nsw i32 %..i.i.i.i, %..i.i.i.i, !dbg !11324 ; 2 uses
+  %xtraiter = and i32 %3, 5, !dbg !11322          ; 3 uses
+  %i.an = icmp ult i32 %.sroa.0.068.i.i, 3, !dbg !11322
+  br i1 %i.an, label %.lr.ph.i30.i.i.epil.preheader, label %.lr.ph.i30.i.i.preheader.new, !dbg !11322
 
 .lr.ph.i30.i.i.preheader.new:                     ; preds = %.lr.ph.i30.i.i.preheader
-  %unroll_iter = and i32 %3, 56, !dbg !11324
-  br label %.lr.ph.i30.i.i, !dbg !11324
+  %unroll_iter = and i32 %3, 56, !dbg !11322
+  br label %.lr.ph.i30.i.i, !dbg !11322
 
 .lr.ph.i30.i.i:                                   ; preds = %.lr.ph.i30.i.i, %.lr.ph.i30.i.i.preheader.new
   %niter = phi i32 [ 0, %.lr.ph.i30.i.i.preheader.new ], [ %niter.next.7, %.lr.ph.i30.i.i ]
@@ -229,9 +229,9 @@ _RNvMs6_NtCskKLDkoKarTP_4core3numm15overflowing_pow.exit.i26.i.i: ; preds = %bb.
   tail call void @llvm.x86.sse2.pause(), !dbg !11325, !noalias !11242
   tail call void @llvm.x86.sse2.pause(), !dbg !11325, !noalias !11242
   tail call void @llvm.x86.sse2.pause(), !dbg !11325, !noalias !11242
-  %niter.next.7 = add i32 %niter, 8, !dbg !11324  ; 2 uses
-  %niter.ncmp.7 = icmp eq i32 %niter.next.7, %unroll_iter, !dbg !11324
-  br i1 %niter.ncmp.7, label %.loopexit62.i.i.loopexit.unr-lcssa, label %.lr.ph.i30.i.i, !dbg !11324
+  %niter.next.7 = add i32 %niter, 8, !dbg !11322  ; 2 uses
+  %niter.ncmp.7 = icmp eq i32 %niter.next.7, %unroll_iter, !dbg !11322
+  br i1 %niter.ncmp.7, label %.loopexit62.i.i.loopexit.unr-lcssa, label %.lr.ph.i30.i.i, !dbg !11322
 
 bb.o:                                             ; preds = %bb.n
   br i1 %i.y, label %bb.p, label %._crit_edge.i.i, !dbg !11326
@@ -260,20 +260,20 @@ _RNvMs1_NtNtNtCsG258MDvU3F_3std4sync4mpmc4listINtB5_7ChannelNtNtCs2NzvFoTxuAy_2r
   br label %bb.t, !dbg !11292
 
 .loopexit62.i.i.loopexit.unr-lcssa:               ; preds = %.lr.ph.i30.i.i
-  %lcmp.mod.not = icmp eq i32 %xtraiter, 0, !dbg !11324
-  br i1 %lcmp.mod.not, label %.loopexit62.i.i, label %.lr.ph.i30.i.i.epil.preheader, !dbg !11324
+  %lcmp.mod.not = icmp eq i32 %xtraiter, 0, !dbg !11322
+  br i1 %lcmp.mod.not, label %.loopexit62.i.i, label %.lr.ph.i30.i.i.epil.preheader, !dbg !11322
 
 .lr.ph.i30.i.i.epil.preheader:                    ; preds = %.loopexit62.i.i.loopexit.unr-lcssa, %.lr.ph.i30.i.i.preheader
-  %lcmp.mod58 = icmp ne i32 %xtraiter, 0, !dbg !11324
-  tail call void @llvm.assume(i1 %lcmp.mod58), !dbg !11324
-  br label %.lr.ph.i30.i.i.epil, !dbg !11324
+  %lcmp.mod58 = icmp ne i32 %xtraiter, 0, !dbg !11322
+  tail call void @llvm.assume(i1 %lcmp.mod58), !dbg !11322
+  br label %.lr.ph.i30.i.i.epil, !dbg !11322
 
 .lr.ph.i30.i.i.epil:                              ; preds = %.lr.ph.i30.i.i.epil, %.lr.ph.i30.i.i.epil.preheader
   %epil.iter = phi i32 [ 0, %.lr.ph.i30.i.i.epil.preheader ], [ %epil.iter.next, %.lr.ph.i30.i.i.epil ]
   tail call void @llvm.x86.sse2.pause(), !dbg !11325, !noalias !11242
-  %epil.iter.next = add i32 %epil.iter, 1, !dbg !11324 ; 2 uses
-  %epil.iter.cmp.not = icmp eq i32 %epil.iter.next, %xtraiter, !dbg !11324
-  br i1 %epil.iter.cmp.not, label %.loopexit62.i.i, label %.lr.ph.i30.i.i.epil, !dbg !11324, !llvm.loop !11008
+  %epil.iter.next = add i32 %epil.iter, 1, !dbg !11322 ; 2 uses
+  %epil.iter.cmp.not = icmp eq i32 %epil.iter.next, %xtraiter, !dbg !11322
+  br i1 %epil.iter.cmp.not, label %.loopexit62.i.i, label %.lr.ph.i30.i.i.epil, !dbg !11322, !llvm.loop !11008
 
 .loopexit62.i.i:                                  ; preds = %.loopexit62.i.i.loopexit.unr-lcssa, %.lr.ph.i30.i.i.epil, %_RNvMs6_NtCskKLDkoKarTP_4core3numm15overflowing_pow.exit.i26.i.i
   %i.aq = add i32 %.sroa.0.068.i.i, 1, !dbg !11334
@@ -676,12 +676,12 @@ _RNvMs6_NtCskKLDkoKarTP_4core3numm15overflowing_pow.exit.i19.i.i: ; preds = %bb.
   br i1 %niter69.ncmp.7, label %.backedge.i.i.loopexit55.unr-lcssa, label %.lr.ph.i23.i.i, !dbg !12219
 
 _RNvMs6_NtCskKLDkoKarTP_4core3numm15overflowing_pow.exit.i31.i.i: ; preds = %bb.l
-  %..i.i.i.i = call noundef range(i32 0, 7) i32 @llvm.umin.i32(i32 %.sroa.0.048.i.i, i32 6), !dbg !12238 ; 2 uses
-  %2 = mul nuw nsw i32 %..i.i.i.i, %..i.i.i.i, !dbg !12239 ; 2 uses
-  %.not.i32.i.i = icmp eq i32 %.sroa.0.048.i.i, 0, !dbg !12240
+  %.not.i32.i.i = icmp eq i32 %.sroa.0.048.i.i, 0, !dbg !12238
   br i1 %.not.i32.i.i, label %.backedge.i.i, label %.lr.ph.i35.i.i.preheader, !dbg !12221
 
 .lr.ph.i35.i.i.preheader:                         ; preds = %_RNvMs6_NtCskKLDkoKarTP_4core3numm15overflowing_pow.exit.i31.i.i
+  %..i.i.i.i = call noundef range(i32 0, 7) i32 @llvm.umin.i32(i32 %.sroa.0.048.i.i, i32 6), !dbg !12239 ; 2 uses
+  %2 = mul nuw nsw i32 %..i.i.i.i, %..i.i.i.i, !dbg !12240 ; 2 uses
   %xtraiter = and i32 %2, 5, !dbg !12221          ; 3 uses
   %i.as = icmp ult i32 %.sroa.0.048.i.i, 3, !dbg !12221
   br i1 %i.as, label %.lr.ph.i35.i.i.epil.preheader, label %.lr.ph.i35.i.i.preheader.new, !dbg !12221
@@ -1084,15 +1084,15 @@ begin_hunk_2_@llvm.umin.i32
 !435 = distinct !DISubprogram(name: "atomic_store<usize, false>", linkageName: "_RINvNtNtCskKLDkoKarTP_4core4sync6atomic12atomic_storejKb0_ECs2NzvFoTxuAy_2rg", scope: !612, file: !610, line: 3981, type: !550, scopeLine: 3981, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
 !436 = distinct !DISubprogram(name: "atomic_store<*mut std::sync::mpmc::list::Block<rg::haystack::Haystack>, false>", linkageName: "_RINvNtNtCskKLDkoKarTP_4core4sync6atomic12atomic_storeOINtNtNtNtCsG258MDvU3F_3std4sync4mpmc4list5BlockNtNtCs2NzvFoTxuAy_2rg8haystack8HaystackEKb0_EB1F_", scope: !612, file: !610, line: 3981, type: !550, scopeLine: 3981, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
 !437 = distinct !DISubprogram(name: "atomic_compare_exchange_weak<usize>", linkageName: "_RINvNtNtCskKLDkoKarTP_4core4sync6atomic28atomic_compare_exchange_weakjECs2NzvFoTxuAy_2rg", scope: !612, file: !610, line: 4136, type: !550, scopeLine: 4136, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
-!438 = distinct !DISubprogram(name: "min<u32>", linkageName: "_RNvYmNtNtCskKLDkoKarTP_4core3cmp3Ord3minCs2NzvFoTxuAy_2rg", scope: !880, file: !763, line: 1133, type: !550, scopeLine: 1133, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
-!439 = distinct !DISubprogram(name: "spin_light", linkageName: "_RNvMs1_NtNtNtCsG258MDvU3F_3std4sync4mpmc5utilsNtB5_7Backoff10spin_light", scope: !871, file: !869, line: 113, type: !550, scopeLine: 113, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
-!440 = distinct !DISubprogram(name: "wrapping_pow", linkageName: "_RNvMs6_NtCskKLDkoKarTP_4core3numm12wrapping_pow", scope: !874, file: !746, line: 2997, type: !550, scopeLine: 2997, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
-!441 = distinct !DISubprogram(name: "pow", linkageName: "_RNvMs6_NtCskKLDkoKarTP_4core3numm3pow", scope: !874, file: !746, line: 3664, type: !550, scopeLine: 3664, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
-!442 = distinct !DILexicalBlock(scope: !439, file: !869, line: 114, column: 9)
-!443 = distinct !DISubprogram(name: "lt", linkageName: "_RNvXs10_NtNtCskKLDkoKarTP_4core3cmp5implsmNtB8_10PartialOrd2lt", scope: !872, file: !763, line: 2192, type: !550, scopeLine: 2192, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
-!444 = distinct !DISubprogram(name: "spec_next<u32>", linkageName: "_RNvXs3_NtNtCskKLDkoKarTP_4core4iter5rangeINtNtNtB9_3ops5range5RangemENtB5_17RangeIteratorImpl9spec_nextCs2NzvFoTxuAy_2rg", scope: !816, file: !813, line: 1099, type: !550, scopeLine: 1099, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
-!445 = distinct !DISubprogram(name: "next<u32>", linkageName: "_RNvXs4_NtNtCskKLDkoKarTP_4core4iter5rangeINtNtNtB9_3ops5range5RangemENtNtNtB7_6traits8iterator8Iterator4nextCs2NzvFoTxuAy_2rg", scope: !815, file: !813, line: 1184, type: !550, scopeLine: 1184, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
-!446 = distinct !DILexicalBlock(scope: !442, file: !869, line: 115, column: 9)
+!438 = distinct !DISubprogram(name: "lt", linkageName: "_RNvXs10_NtNtCskKLDkoKarTP_4core3cmp5implsmNtB8_10PartialOrd2lt", scope: !872, file: !763, line: 2192, type: !550, scopeLine: 2192, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
+!439 = distinct !DISubprogram(name: "spec_next<u32>", linkageName: "_RNvXs3_NtNtCskKLDkoKarTP_4core4iter5rangeINtNtNtB9_3ops5range5RangemENtB5_17RangeIteratorImpl9spec_nextCs2NzvFoTxuAy_2rg", scope: !816, file: !813, line: 1099, type: !550, scopeLine: 1099, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
+!440 = distinct !DISubprogram(name: "next<u32>", linkageName: "_RNvXs4_NtNtCskKLDkoKarTP_4core4iter5rangeINtNtNtB9_3ops5range5RangemENtNtNtB7_6traits8iterator8Iterator4nextCs2NzvFoTxuAy_2rg", scope: !815, file: !813, line: 1184, type: !550, scopeLine: 1184, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
+!441 = distinct !DISubprogram(name: "spin_light", linkageName: "_RNvMs1_NtNtNtCsG258MDvU3F_3std4sync4mpmc5utilsNtB5_7Backoff10spin_light", scope: !871, file: !869, line: 113, type: !550, scopeLine: 113, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
+!442 = distinct !DILexicalBlock(scope: !441, file: !869, line: 114, column: 9)
+!443 = distinct !DILexicalBlock(scope: !442, file: !869, line: 115, column: 9)
+!444 = distinct !DISubprogram(name: "min<u32>", linkageName: "_RNvYmNtNtCskKLDkoKarTP_4core3cmp3Ord3minCs2NzvFoTxuAy_2rg", scope: !881, file: !763, line: 1133, type: !550, scopeLine: 1133, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
+!445 = distinct !DISubprogram(name: "wrapping_pow", linkageName: "_RNvMs6_NtCskKLDkoKarTP_4core3numm12wrapping_pow", scope: !874, file: !746, line: 2997, type: !550, scopeLine: 2997, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
+!446 = distinct !DISubprogram(name: "pow", linkageName: "_RNvMs6_NtCskKLDkoKarTP_4core3numm3pow", scope: !874, file: !746, line: 3664, type: !550, scopeLine: 3664, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
 !447 = distinct !DISubprogram(name: "_mm_pause", linkageName: "_RNvNtNtNtCskKLDkoKarTP_4core9core_arch3x864sse29__mm_pause", scope: !671, file: !668, line: 22, type: !550, scopeLine: 22, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
 !448 = distinct !DISubprogram(name: "spin_loop", linkageName: "_RNvNtCskKLDkoKarTP_4core4hint9spin_loop", scope: !588, file: !587, line: 270, type: !550, scopeLine: 270, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
 !449 = distinct !DISubprogram(name: "atomic_store<*mut (), false>", linkageName: "_RINvNtNtCskKLDkoKarTP_4core4sync6atomic12atomic_storeOuKb0_ECs2NzvFoTxuAy_2rg", scope: !612, file: !610, line: 3981, type: !550, scopeLine: 3981, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
@@ -1495,8 +1495,8 @@ begin_hunk_3_@llvm.umin.i32
 !877 = !DILexicalBlockFile(scope: !427, file: !593, discriminator: 0)
 !878 = !DILexicalBlockFile(scope: !429, file: !689, discriminator: 0)
 !879 = !DINamespace(name: "Slot", scope: !732)
-!880 = !DINamespace(name: "Ord", scope: !764)
-!881 = !DILexicalBlockFile(scope: !446, file: !869, discriminator: 2)
+!880 = !DILexicalBlockFile(scope: !443, file: !869, discriminator: 2)
+!881 = !DINamespace(name: "Ord", scope: !764)
 !882 = !DINamespace(name: "Parser", scope: !865)
 !883 = !DINamespace(name: "char", scope: !552)
 !884 = !DIFile(filename: "library/core/src/convert/num.rs", directory: "/rustc/bff8e12ff5e6bcd53dfb1dbccdcec80a60a856ed", checksumkind: CSK_MD5, checksum: "5fc60b46a750df9a1dbdbe6e752282ed")
@@ -1899,15 +1899,15 @@ begin_hunk_4_@llvm.umin.i32
 !10984 = distinct !DILocation(line: 234, column: 35, scope: !10983, inlinedAt: !10917)
 !10985 = distinct !DILocation(line: 3191, column: 21, scope: !10982, inlinedAt: !10984)
 !10986 = distinct !DILocation(line: 254, column: 29, scope: !10983, inlinedAt: !10917)
-!10987 = distinct !DILocation(line: 114, column: 36, scope: !439, inlinedAt: !10986)
-!10988 = distinct !DILocation(line: 115, column: 26, scope: !442, inlinedAt: !10986)
-!10989 = distinct !DILocation(line: 3668, column: 22, scope: !441, inlinedAt: !10988)
-!10990 = distinct !DILocation(line: 2998, column: 31, scope: !440, inlinedAt: !10989)
-!10991 = distinct !DILocation(line: 3622, column: 49, scope: !419, inlinedAt: !10990)
-!10992 = distinct !DILocation(line: 115, column: 18, scope: !881, inlinedAt: !10986)
-!10993 = distinct !DILocation(line: 1185, column: 14, scope: !445, inlinedAt: !10992)
-!10994 = distinct !DILocation(line: 1100, column: 12, scope: !444, inlinedAt: !10993)
-!10995 = distinct !DILocation(line: 116, column: 13, scope: !446, inlinedAt: !10986)
+!10987 = distinct !DILocation(line: 115, column: 18, scope: !880, inlinedAt: !10986)
+!10988 = distinct !DILocation(line: 1185, column: 14, scope: !440, inlinedAt: !10987)
+!10989 = distinct !DILocation(line: 1100, column: 12, scope: !439, inlinedAt: !10988)
+!10990 = distinct !DILocation(line: 114, column: 36, scope: !441, inlinedAt: !10986)
+!10991 = distinct !DILocation(line: 115, column: 26, scope: !442, inlinedAt: !10986)
+!10992 = distinct !DILocation(line: 3668, column: 22, scope: !446, inlinedAt: !10991)
+!10993 = distinct !DILocation(line: 2998, column: 31, scope: !445, inlinedAt: !10992)
+!10994 = distinct !DILocation(line: 3622, column: 49, scope: !419, inlinedAt: !10993)
+!10995 = distinct !DILocation(line: 116, column: 13, scope: !443, inlinedAt: !10986)
 !10996 = distinct !DILocation(line: 287, column: 13, scope: !448, inlinedAt: !10995)
 !10997 = distinct !DISubprogram(name: "unwrap<alloc::boxed::Box<std::sync::mpmc::list::Block<rg::haystack::Haystack>, alloc::alloc::Global>>", linkageName: "_RNvMNtCskKLDkoKarTP_4core6optionINtB2_6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxINtNtNtNtCsG258MDvU3F_3std4sync4mpmc4list5BlockNtNtCs2NzvFoTxuAy_2rg8haystack8HaystackEEE6unwrapB25_", scope: !608, file: !605, line: 1013, type: !550, scopeLine: 1013, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !549)
 !10998 = distinct !DILocation(line: 243, column: 67, scope: !10983, inlinedAt: !10917)
@@ -2233,10 +2233,10 @@ begin_hunk_4_@llvm.umin.i32
 !11318 = !DILocation(line: 231, column: 28, scope: !10936, inlinedAt: !10917)
 !11319 = !DILocation(line: 4186, column: 17, scope: !437, inlinedAt: !10985)
 !11320 = !DILocation(line: 234, column: 13, scope: !10983, inlinedAt: !10917)
-!11321 = !DILocation(line: 1138, column: 5, scope: !438, inlinedAt: !10987)
-!11322 = !DILocation(line: 3242, column: 26, scope: !414, inlinedAt: !10991)
-!11323 = !DILocation(line: 2192, column: 50, scope: !443, inlinedAt: !10994)
-!11324 = !DILocation(line: 1100, column: 12, scope: !444, inlinedAt: !10993)
+!11321 = !DILocation(line: 2192, column: 50, scope: !438, inlinedAt: !10989)
+!11322 = !DILocation(line: 1100, column: 12, scope: !439, inlinedAt: !10988)
+!11323 = !DILocation(line: 1138, column: 5, scope: !444, inlinedAt: !10990)
+!11324 = !DILocation(line: 3242, column: 26, scope: !414, inlinedAt: !10994)
 !11325 = !DILocation(line: 25, column: 14, scope: !447, inlinedAt: !10996)
 !11326 = !DILocation(line: 242, column: 24, scope: !10983, inlinedAt: !10917)
 !11327 = !DILocation(line: 1014, column: 15, scope: !10997, inlinedAt: !10998)
@@ -2639,9 +2639,9 @@ begin_hunk_5_@llvm.umin.i32
 !11834 = distinct !DILocation(line: 287, column: 13, scope: !423, inlinedAt: !11833)
 !11835 = distinct !{!11835, !875}
 !11836 = distinct !DILocation(line: 360, column: 29, scope: !11826, inlinedAt: !11805)
-!11837 = distinct !DILocation(line: 115, column: 18, scope: !881, inlinedAt: !11836)
-!11838 = distinct !DILocation(line: 1185, column: 14, scope: !445, inlinedAt: !11837)
-!11839 = distinct !DILocation(line: 116, column: 13, scope: !446, inlinedAt: !11836)
+!11837 = distinct !DILocation(line: 115, column: 18, scope: !880, inlinedAt: !11836)
+!11838 = distinct !DILocation(line: 1185, column: 14, scope: !440, inlinedAt: !11837)
+!11839 = distinct !DILocation(line: 116, column: 13, scope: !443, inlinedAt: !11836)
 !11840 = distinct !DILocation(line: 287, column: 13, scope: !448, inlinedAt: !11839)
 !11841 = distinct !{!11841, !875}
 !11842 = distinct !DILocation(line: 1769, column: 13, scope: !11808, inlinedAt: !11827)
@@ -2664,12 +2664,12 @@ begin_hunk_5_@llvm.umin.i32
 !11859 = distinct !DILocation(line: 3668, column: 22, scope: !421, inlinedAt: !11858)
 !11860 = distinct !DILocation(line: 2998, column: 31, scope: !420, inlinedAt: !11859)
 !11861 = distinct !DILocation(line: 3622, column: 49, scope: !419, inlinedAt: !11860)
-!11862 = distinct !DILocation(line: 114, column: 36, scope: !439, inlinedAt: !11836)
-!11863 = distinct !DILocation(line: 115, column: 26, scope: !442, inlinedAt: !11836)
-!11864 = distinct !DILocation(line: 3668, column: 22, scope: !441, inlinedAt: !11863)
-!11865 = distinct !DILocation(line: 2998, column: 31, scope: !440, inlinedAt: !11864)
-!11866 = distinct !DILocation(line: 3622, column: 49, scope: !419, inlinedAt: !11865)
-!11867 = distinct !DILocation(line: 1100, column: 12, scope: !444, inlinedAt: !11838)
+!11862 = distinct !DILocation(line: 1100, column: 12, scope: !439, inlinedAt: !11838)
+!11863 = distinct !DILocation(line: 114, column: 36, scope: !441, inlinedAt: !11836)
+!11864 = distinct !DILocation(line: 115, column: 26, scope: !442, inlinedAt: !11836)
+!11865 = distinct !DILocation(line: 3668, column: 22, scope: !446, inlinedAt: !11864)
+!11866 = distinct !DILocation(line: 2998, column: 31, scope: !445, inlinedAt: !11865)
+!11867 = distinct !DILocation(line: 3622, column: 49, scope: !419, inlinedAt: !11866)
 !11868 = distinct !DILocation(line: 345, column: 45, scope: !11826, inlinedAt: !11805)
 !11869 = distinct !DILocation(line: 80, column: 34, scope: !426, inlinedAt: !11868)
 !11870 = distinct !DILocation(line: 1769, column: 13, scope: !424, inlinedAt: !11869)
@@ -3023,7 +3023,7 @@ begin_hunk_5_@llvm.umin.i32
 !12218 = !DILocation(line: 4002, column: 24, scope: !29, inlinedAt: !11828)
 !12219 = !DILocation(line: 1100, column: 12, scope: !411, inlinedAt: !11832)
 !12220 = !DILocation(line: 25, column: 14, scope: !422, inlinedAt: !11834)
-!12221 = !DILocation(line: 1100, column: 12, scope: !444, inlinedAt: !11838)
+!12221 = !DILocation(line: 1100, column: 12, scope: !439, inlinedAt: !11838)
 !12222 = !DILocation(line: 25, column: 14, scope: !447, inlinedAt: !11840)
 !12223 = !DILocation(line: 4002, column: 24, scope: !217, inlinedAt: !11842)
 !12224 = !DILocation(line: 0, scope: !11815, inlinedAt: !11805)
@@ -3040,9 +3040,9 @@ begin_hunk_5_@llvm.umin.i32
 !12235 = !DILocation(line: 127, column: 12, scope: !409, inlinedAt: !11830)
 !12236 = !DILocation(line: 2192, column: 50, scope: !410, inlinedAt: !11857)
 !12237 = !DILocation(line: 3242, column: 26, scope: !414, inlinedAt: !11861)
-!12238 = !DILocation(line: 1138, column: 5, scope: !438, inlinedAt: !11862)
-!12239 = !DILocation(line: 3242, column: 26, scope: !414, inlinedAt: !11866)
-!12240 = !DILocation(line: 2192, column: 50, scope: !443, inlinedAt: !11867)
+!12238 = !DILocation(line: 2192, column: 50, scope: !438, inlinedAt: !11862)
+!12239 = !DILocation(line: 1138, column: 5, scope: !444, inlinedAt: !11863)
+!12240 = !DILocation(line: 3242, column: 26, scope: !414, inlinedAt: !11867)
 !12241 = !DILocation(line: 344, column: 24, scope: !11826, inlinedAt: !11805)
 !12242 = !DILocation(line: 4002, column: 24, scope: !217, inlinedAt: !11870)
 !12243 = !DILocation(line: 38, column: 17, scope: !877, inlinedAt: !11873)

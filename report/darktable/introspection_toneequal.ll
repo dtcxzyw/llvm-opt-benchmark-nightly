@@ -205,7 +205,7 @@ declare i32 @pthread_mutex_unlock(ptr noundef) local_unnamed_addr #5
 ; Function Attrs: inlinehint nofree norecurse nosync nounwind memory(argmem: readwrite, inaccessiblemem: readwrite) uwtable
 define internal fastcc void @luminance_mask(ptr noalias nofree noundef readonly captures(none) %0, ptr noalias nofree noundef nonnull writeonly captures(none) %1, i64 noundef range(i64 -2147483648, 2147483648) %2, i64 noundef range(i64 -2147483648, 2147483648) %3, i32 noundef %4, float noundef %5, float noundef nofpclass(nan inf nzero sub nnorm) %6, float noundef %7) unnamed_addr #23 {
 bb.a:
-  %i.a = shl i64 %2, 2
+  %i.a = shl nsw i64 %2, 2
   %i.b = mul i64 %i.a, %3                         ; 21 uses
   switch i32 %4, label %.loopexit [
     i32 0, label %.preheader
@@ -608,7 +608,7 @@ bb.a:
   %i.j = fmul reassoc nnan nsz arcp contract afn float %i.i, 2.500000e-01
   %i.k = fptoui float %i.j to i64                 ; 19 uses
   %i.l = mul i64 %i.h, %i.k                       ; 29 uses
-  %i.m = mul i64 %2, %1                           ; 14 uses
+  %i.m = mul nsw i64 %2, %1                       ; 14 uses
   %i.n = shl i64 %i.l, 2                          ; 2 uses
   %i.o = tail call ptr @dt_alloc_aligned(i64 noundef %i.n) #28 ; 14 uses
   call void @llvm.assume(i1 true) [ "align"(ptr %i.o, i64 64) ]
