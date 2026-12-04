@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not48, label %bb.j, label %.thread
 
 .thread:                                          ; preds = %bb.b, %bb.a, %bb.c
-  %.057 = phi ptr [ @.str.358, %bb.c ], [ @.str.357, %bb.b ], [ @.str.356, %bb.a ]
+  %.057 = phi ptr [ @.str.358, %bb.c ], [ @.str.357, %bb.b ], [ @.str.356, %bb.a ] ; 2 uses
   %i.e = call ptr @cvd_open(ptr noundef nonnull %0, ptr noundef nonnull %i.a) #23 ; 4 uses
   %i.f = icmp eq ptr %i.e, null
   br i1 %i.f, label %bb.d, label %bb.e
@@ -231,8 +231,10 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.f
   %i.o = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.m) #29
   %i.p = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.j) #29
-  %i.q = add i64 %i.o, 26
-  %i.r = add i64 %i.q, %i.p
+  %1 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.057) #29
+  %2 = add i64 %i.o, 23
+  %i.q = add i64 %2, %i.p
+  %i.r = add i64 %i.q, %1
   %i.s = call noalias ptr @calloc(i64 noundef 1, i64 noundef %i.r) #26 ; 3 uses
   %i.t = icmp eq ptr %i.s, null
   br i1 %i.t, label %bb.h, label %bb.i

@@ -205,7 +205,7 @@ bb.a:
   %4 = alloca %struct.bezier, align 8             ; 8 uses
   %5 = alloca %struct.colorsegs_t, align 8        ; 16 uses
   %6 = alloca %struct.bezier, align 8             ; 38 uses
-  %7 = alloca %struct.agxbuf, align 8             ; 17 uses
+  %7 = alloca %struct.agxbuf, align 8             ; 22 uses
   %8 = alloca %struct.corners_t, align 8          ; 32 uses
   %9 = alloca %struct.anon.12, align 8            ; 18 uses
   %10 = alloca %struct.points_t, align 8          ; 16 uses
@@ -608,47 +608,52 @@ bb.in:                                            ; preds = %multicolor.exit.thr
   %i.ady = zext i8 %i.adx to i32                  ; 4 uses
   %i.adz = and i32 %i.ady, 1
   %.not436.i = icmp eq i32 %i.adz, 0
-  br i1 %.not436.i, label %bb.io, label %agxblen.exit.i.i.i
+  br i1 %.not436.i, label %bb.io, label %19
 
 bb.io:                                            ; preds = %bb.in
   %i.aea = and i32 %i.ady, 2
   %.not437.i = icmp eq i32 %i.aea, 0
-  br i1 %.not437.i, label %bb.ip, label %agxblen.exit.i.i.i
+  br i1 %.not437.i, label %bb.ip, label %19
 
 bb.ip:                                            ; preds = %bb.io
   %i.aeb = and i32 %i.ady, 8
   %.not438.i = icmp eq i32 %i.aeb, 0
-  br i1 %.not438.i, label %bb.iq, label %agxblen.exit.i.i.i
+  br i1 %.not438.i, label %bb.iq, label %19
 
 bb.iq:                                            ; preds = %bb.ip
   %i.aec = and i32 %i.ady, 4
   %.not439.i = icmp eq i32 %i.aec, 0
-  br i1 %.not439.i, label %.thread.i, label %agxblen.exit.i.i.i
+  br i1 %.not439.i, label %.thread.i, label %19
 
 .thread.i:                                        ; preds = %bb.iq
   %i.aed = load ptr, ptr @E_fillcolor, align 8, !tbaa !165
   %i.aee = call ptr @late_nnstring(ptr noundef nonnull %1, ptr noundef %i.aed, ptr noundef %.0379.i) #27
   br label %bb.jf
 
-agxblen.exit.i.i.i:                               ; preds = %bb.in, %bb.io, %bb.ip, %bb.iq
-  %.str.17.sink.i = phi ptr [ @.str.15, %bb.in ], [ @.str.19, %bb.ip ], [ @.str.17, %bb.io ], [ @.str.21, %bb.iq ] ; 3 uses
+19:                                               ; preds = %bb.iq, %bb.ip, %bb.io, %bb.in
+  %.str.17.sink.i = phi ptr [ @.str.15, %bb.in ], [ @.str.19, %bb.ip ], [ @.str.17, %bb.io ], [ @.str.21, %bb.iq ] ; 4 uses
   %.0400.i = phi ptr [ @.str.16, %bb.in ], [ @.str.20, %bb.ip ], [ @.str.18, %bb.io ], [ @.str.22, %bb.iq ] ; 2 uses
-  %i.aef = getelementptr inbounds nuw i8, ptr %7, i64 31 ; 10 uses
+  %20 = call i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %.str.17.sink.i) #31 ; 7 uses
+  %21 = icmp eq i64 %20, 0
+  br i1 %21, label %agxbput.exit.i.preheader, label %agxblen.exit.i.i.i
+
+agxblen.exit.i.i.i:                               ; preds = %19
+  %i.aef = getelementptr inbounds nuw i8, ptr %7, i64 31 ; 4 uses
   %.val.i.i.i.i = load i8, ptr %i.aef, align 1, !tbaa !14 ; 3 uses
   %.not.i.i.i.i = icmp eq i8 %.val.i.i.i.i, -1    ; 2 uses
   %i.aeg = zext i8 %.val.i.i.i.i to i64
-  %i.aeh = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 2 uses
+  %i.aeh = getelementptr inbounds nuw i8, ptr %7, i64 16
   %i.aei = load i64, ptr %i.aeh, align 8
-  %i.aej = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 9 uses
+  %i.aej = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 4 uses
   %i.aek = load i64, ptr %i.aej, align 8
   %.0.i30.i.i.i = select i1 %.not.i.i.i.i, i64 %i.aei, i64 31
   %.0.i24.i.i.i = select i1 %.not.i.i.i.i, i64 %i.aek, i64 %i.aeg
   %i.ael = sub i64 %.0.i30.i.i.i, %.0.i24.i.i.i
-  %19 = icmp ult i64 %i.ael, 7
-  br i1 %19, label %bb.ir, label %bb.is
+  %22 = icmp ugt i64 %20, %i.ael
+  br i1 %22, label %bb.ir, label %bb.is
 
 bb.ir:                                            ; preds = %agxblen.exit.i.i.i
-  call fastcc void @agxbmore(ptr noundef nonnull %7, i64 noundef 7)
+  call fastcc void @agxbmore(ptr noundef nonnull %7, i64 noundef %20)
   %.val.i25.pre.i.i.i = load i8, ptr %i.aef, align 1, !tbaa !14
   br label %bb.is
 
@@ -660,9 +665,10 @@ bb.is:                                            ; preds = %bb.ir, %agxblen.exi
 bb.it:                                            ; preds = %bb.is
   %i.aem = zext i8 %.val.i25.i.i.i to i64
   %i.aen = getelementptr inbounds nuw i8, ptr %7, i64 %i.aem
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.aen, ptr noundef nonnull readonly align 1 dereferenceable(7) %.str.17.sink.i, i64 7, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.aen, ptr nonnull readonly align 1 %.str.17.sink.i, i64 %20, i1 false)
+  %23 = trunc i64 %20 to i8
   %i.aeo = load i8, ptr %i.aef, align 1, !tbaa !14
-  %i.aep = add i8 %i.aeo, 7
+  %i.aep = add i8 %i.aeo, %23
   store i8 %i.aep, ptr %i.aef, align 1, !tbaa !14
   br label %agxbput.exit.i.preheader
 
@@ -670,13 +676,13 @@ bb.iu:                                            ; preds = %bb.is
   %i.aeq = load i64, ptr %i.aej, align 8, !tbaa !14
   %i.aer = load ptr, ptr %7, align 8, !tbaa !14
   %i.aes = getelementptr inbounds nuw i8, ptr %i.aer, i64 %i.aeq
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.aes, ptr noundef nonnull readonly align 1 dereferenceable(7) %.str.17.sink.i, i64 7, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.aes, ptr nonnull readonly align 1 %.str.17.sink.i, i64 %20, i1 false)
   %i.aet = load i64, ptr %i.aej, align 8, !tbaa !14
-  %i.aeu = add i64 %i.aet, 7
+  %i.aeu = add i64 %i.aet, %20
   store i64 %i.aeu, ptr %i.aej, align 8, !tbaa !14
   br label %agxbput.exit.i.preheader
 
-agxbput.exit.i.preheader:                         ; preds = %bb.iu, %bb.it
+agxbput.exit.i.preheader:                         ; preds = %bb.iu, %bb.it, %19
   br label %agxbput.exit.i
 
 agxbput.exit.i:                                   ; preds = %agxbput.exit.i.preheader, %bb.jd
@@ -688,7 +694,8 @@ agxbput.exit.i:                                   ; preds = %agxbput.exit.i.preh
   ]
 
 bb.iv:                                            ; preds = %agxbput.exit.i
-  %.val.i.i120 = load i8, ptr %i.aef, align 1, !tbaa !14 ; 3 uses
+  %24 = getelementptr inbounds nuw i8, ptr %7, i64 31 ; 6 uses
+  %.val.i.i120 = load i8, ptr %24, align 1, !tbaa !14 ; 3 uses
   switch i8 %.val.i.i120, label %agxblen.exit.i.i11.i [
     i8 -1, label %bb.iw
     i8 31, label %agxbclear.exit.thread.i.i
@@ -699,8 +706,10 @@ agxblen.exit.i.i11.i:                             ; preds = %bb.iv
   br label %agxbsizeof.exit.i.i10.i
 
 bb.iw:                                            ; preds = %bb.iv
-  %i.aex = load i64, ptr %i.aej, align 8, !tbaa !14
-  %i.aey = load i64, ptr %i.aeh, align 8, !tbaa !14
+  %25 = getelementptr inbounds nuw i8, ptr %7, i64 8
+  %i.aex = load i64, ptr %25, align 8, !tbaa !14
+  %26 = getelementptr inbounds nuw i8, ptr %7, i64 16
+  %i.aey = load i64, ptr %26, align 8, !tbaa !14
   br label %agxbsizeof.exit.i.i10.i
 
 agxbsizeof.exit.i.i10.i:                          ; preds = %bb.iw, %agxblen.exit.i.i11.i
@@ -711,7 +720,7 @@ agxbsizeof.exit.i.i10.i:                          ; preds = %bb.iw, %agxblen.exi
 
 bb.ix:                                            ; preds = %agxbsizeof.exit.i.i10.i
   call fastcc void @agxbmore(ptr noundef nonnull %7, i64 noundef 1)
-  %.val.i15.pre.i.i.i = load i8, ptr %i.aef, align 1, !tbaa !14
+  %.val.i15.pre.i.i.i = load i8, ptr %24, align 1, !tbaa !14
   br label %bb.iy
 
 bb.iy:                                            ; preds = %bb.ix, %agxbsizeof.exit.i.i10.i
@@ -723,20 +732,21 @@ bb.iz:                                            ; preds = %bb.iy
   %i.aez = zext i8 %.val.i15.i.i.i to i64
   %i.afa = getelementptr inbounds nuw i8, ptr %7, i64 %i.aez
   store i8 0, ptr %i.afa, align 1, !tbaa !14
-  %i.afb = load i8, ptr %i.aef, align 1, !tbaa !14
+  %i.afb = load i8, ptr %24, align 1, !tbaa !14
   %i.afc = add i8 %i.afb, 1                       ; 2 uses
-  store i8 %i.afc, ptr %i.aef, align 1, !tbaa !14
+  store i8 %i.afc, ptr %24, align 1, !tbaa !14
   br label %agxbputc.exit.i.i
 
 bb.ja:                                            ; preds = %bb.iy
-  %i.afd = load i64, ptr %i.aej, align 8, !tbaa !14
+  %27 = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 3 uses
+  %i.afd = load i64, ptr %27, align 8, !tbaa !14
   %i.afe = load ptr, ptr %7, align 8, !tbaa !14
   %i.aff = getelementptr inbounds nuw i8, ptr %i.afe, i64 %i.afd
   store i8 0, ptr %i.aff, align 1, !tbaa !14
-  %i.afg = load i64, ptr %i.aej, align 8, !tbaa !14
+  %i.afg = load i64, ptr %27, align 8, !tbaa !14
   %i.afh = add i64 %i.afg, 1
-  store i64 %i.afh, ptr %i.aej, align 8, !tbaa !14
-  %.val.i6.pr.i.i = load i8, ptr %i.aef, align 1, !tbaa !14
+  store i64 %i.afh, ptr %27, align 8, !tbaa !14
+  %.val.i6.pr.i.i = load i8, ptr %24, align 1, !tbaa !14
   br label %agxbputc.exit.i.i
 
 agxbputc.exit.i.i:                                ; preds = %bb.ja, %bb.iz
@@ -745,11 +755,12 @@ agxbputc.exit.i.i:                                ; preds = %bb.ja, %bb.iz
   br i1 %.not.i7.i.i, label %bb.jb, label %agxbclear.exit.thread.i.i
 
 agxbclear.exit.thread.i.i:                        ; preds = %agxbputc.exit.i.i, %bb.iv
-  store i8 0, ptr %i.aef, align 1, !tbaa !14
+  store i8 0, ptr %24, align 1, !tbaa !14
   br label %default_pencolor.exit
 
 bb.jb:                                            ; preds = %agxbputc.exit.i.i
-  store i64 0, ptr %i.aej, align 8, !tbaa !14
+  %28 = getelementptr inbounds nuw i8, ptr %7, i64 8
+  store i64 0, ptr %28, align 8, !tbaa !14
   %i.afi = load ptr, ptr %7, align 8, !tbaa !14
   br label %default_pencolor.exit
 

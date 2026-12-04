@@ -204,8 +204,9 @@ bb.cs:                                            ; preds = %bb.cq
   unreachable
 
 _ZL17getZeroCostOpNamet.exit:                     ; preds = %bb.cq, %bb.cr
-  %.0.i244 = phi ptr [ @.str.47, %bb.cr ], [ @.str.46, %bb.cq ]
-  %i.zh = call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cout, ptr noundef nonnull %.0.i244, i64 noundef 3) #16 ; 0 uses
+  %.0.i244 = phi ptr [ @.str.47, %bb.cr ], [ @.str.46, %bb.cq ] ; 2 uses
+  %0 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0.i244) #16
+  %i.zh = call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cout, ptr noundef nonnull %.0.i244, i64 noundef %0) #16 ; 0 uses
   br label %bb.cu
 
 bb.ct:                                            ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit
@@ -251,8 +252,9 @@ bb.cz:                                            ; preds = %bb.cx
   unreachable
 
 _ZL17getZeroCostOpNamet.exit247:                  ; preds = %bb.cx, %bb.cy
-  %.0.i246 = phi ptr [ @.str.47, %bb.cy ], [ @.str.46, %bb.cx ]
-  %i.zx = call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cout, ptr noundef nonnull %.0.i246, i64 noundef 3) #16 ; 0 uses
+  %.0.i246 = phi ptr [ @.str.47, %bb.cy ], [ @.str.46, %bb.cx ] ; 2 uses
+  %1 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0.i246) #16
+  %i.zx = call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cout, ptr noundef nonnull %.0.i246, i64 noundef %1) #16 ; 0 uses
   br label %.thread250
 
 bb.da:                                            ; preds = %bb.cw

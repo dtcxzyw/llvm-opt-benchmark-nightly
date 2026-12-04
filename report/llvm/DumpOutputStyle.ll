@@ -205,11 +205,12 @@ bb.d:                                             ; preds = %bb.b
   br i1 %i.az, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit, label %_ZN4llvm5ErrorD2Ev.exit
 
 _ZN4llvm5ErrorD2Ev.exit:                          ; preds = %bb.d, %bb.c, %.split
-  %.str.99..str.100 = phi ptr [ @.str.100, %bb.d ], [ @.str.100, %bb.c ], [ @.str.99, %.split ]
+  %.str.99..str.100 = phi ptr [ @.str.100, %bb.d ], [ @.str.100, %bb.c ], [ @.str.99, %.split ] ; 2 uses
+  %79 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.str.99..str.100) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %58)
   store ptr %.str.99..str.100, ptr %58, align 8
   %i.bf = getelementptr inbounds nuw i8, ptr %58, i64 8
-  store i64 3, ptr %i.bf, align 8
+  store i64 %79, ptr %i.bf, align 8
   %i.bg = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 3 uses
   call void @_ZN4llvm3pdb11LinePrinter6IndentEj(ptr noundef nonnull align 8 dereferenceable(176) %i.bg, i32 noundef 4) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %56) #25

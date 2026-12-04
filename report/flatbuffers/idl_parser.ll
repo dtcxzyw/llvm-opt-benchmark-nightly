@@ -205,8 +205,9 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   br i1 %i.ii, label %bb.au, label %.critedge332
 
 bb.au:                                            ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit472
-  %.str.160..str.61 = phi ptr [ @.str.61, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit472 ], [ @.str.160, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit ]
-  %i.ij = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.hq, i64 noundef 0, i64 noundef %i.hs, ptr noundef nonnull %.str.160..str.61, i64 noundef 1) ; 0 uses
+  %.str.160..str.61 = phi ptr [ @.str.61, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit472 ], [ @.str.160, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit ] ; 2 uses
+  %24 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.str.160..str.61) #32
+  %i.ij = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.hq, i64 noundef 0, i64 noundef %i.hs, ptr noundef nonnull %.str.160..str.61, i64 noundef %24) ; 0 uses
   %i.ik = load i32, ptr %i.r, align 4, !tbaa !228
   %i.il = icmp eq i32 %i.aq, %i.ik
   br i1 %i.il, label %bb.av, label %.critedge332

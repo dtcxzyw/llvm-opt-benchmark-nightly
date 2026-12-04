@@ -204,8 +204,9 @@ bb.e:                                             ; preds = %bb.d
   unreachable
 
 "_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit": ; preds = %bb.a, %bb.b, %bb.c, %bb.d
-  %.0.i = phi ptr [ @.str.920, %bb.b ], [ @.str.921, %bb.c ], [ @.str.919, %bb.a ], [ @.str.922, %bb.d ]
-  %i.g = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull %.0.i, i64 noundef 4) #24 ; 0 uses
+  %.0.i = phi ptr [ @.str.920, %bb.b ], [ @.str.921, %bb.c ], [ @.str.919, %bb.a ], [ @.str.922, %bb.d ] ; 2 uses
+  %2 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0.i) #24
+  %i.g = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull %.0.i, i64 noundef %2) #24 ; 0 uses
   %i.h = and i8 %.sroa.8.0.extract.trunc, 2
   %i.i = icmp ne i8 %i.h, 0                       ; 2 uses
   %i.j = or i32 %.sroa.8.0.extract.shift, %1      ; 6 uses
@@ -234,8 +235,9 @@ bb.i:                                             ; preds = %bb.h
   unreachable
 
 "_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit35": ; preds = %"_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit", %bb.f, %bb.g, %bb.h
-  %.0.i30 = phi ptr [ @.str.920, %bb.f ], [ @.str.921, %bb.g ], [ @.str.919, %"_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit" ], [ @.str.922, %bb.h ]
-  %i.o = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull %.0.i30, i64 noundef 4) #24 ; 0 uses
+  %.0.i30 = phi ptr [ @.str.920, %bb.f ], [ @.str.921, %bb.g ], [ @.str.919, %"_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit" ], [ @.str.922, %bb.h ] ; 2 uses
+  %3 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0.i30) #24
+  %i.o = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull %.0.i30, i64 noundef %3) #24 ; 0 uses
   %i.p = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull @.str.376, i64 noundef 3) #24 ; 0 uses
   %i.q = and i8 %.sroa.8.0.extract.trunc, 4
   %i.r = icmp ne i8 %i.q, 0                       ; 2 uses
@@ -264,8 +266,9 @@ bb.m:                                             ; preds = %bb.l
   unreachable
 
 "_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit43": ; preds = %"_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit35", %bb.j, %bb.k, %bb.l
-  %.0.i38 = phi ptr [ @.str.920, %bb.j ], [ @.str.921, %bb.k ], [ @.str.919, %"_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit35" ], [ @.str.922, %bb.l ]
-  %i.w = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull %.0.i38, i64 noundef 4) #24 ; 0 uses
+  %.0.i38 = phi ptr [ @.str.920, %bb.j ], [ @.str.921, %bb.k ], [ @.str.919, %"_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit35" ], [ @.str.922, %bb.l ] ; 2 uses
+  %4 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0.i38) #24
+  %i.w = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull %.0.i38, i64 noundef %4) #24 ; 0 uses
   %i.x = and i8 %.sroa.8.0.extract.trunc, 8
   %i.y = icmp ne i8 %i.x, 0                       ; 2 uses
   %i.z = and i32 %i.j, 8
@@ -293,8 +296,9 @@ bb.q:                                             ; preds = %bb.p
   unreachable
 
 "_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit51": ; preds = %"_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit43", %bb.n, %bb.o, %bb.p
-  %.0.i46 = phi ptr [ @.str.920, %bb.n ], [ @.str.921, %bb.o ], [ @.str.919, %"_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit43" ], [ @.str.922, %bb.p ]
-  %i.ad = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull %.0.i46, i64 noundef 4) #24 ; 0 uses
+  %.0.i46 = phi ptr [ @.str.920, %bb.n ], [ @.str.921, %bb.o ], [ @.str.919, %"_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit43" ], [ @.str.922, %bb.p ] ; 2 uses
+  %5 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0.i46) #24
+  %i.ad = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull %.0.i46, i64 noundef %5) #24 ; 0 uses
   %i.ae = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull @.str.376, i64 noundef 3) #24 ; 0 uses
   %i.af = and i8 %.sroa.8.0.extract.trunc, 16
   %i.ag = icmp ne i8 %i.af, 0                     ; 2 uses
@@ -323,8 +327,9 @@ bb.u:                                             ; preds = %bb.t
   unreachable
 
 "_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit59": ; preds = %"_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit51", %bb.r, %bb.s, %bb.t
-  %.0.i54 = phi ptr [ @.str.920, %bb.r ], [ @.str.921, %bb.s ], [ @.str.919, %"_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit51" ], [ @.str.922, %bb.t ]
-  %i.al = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull %.0.i54, i64 noundef 4) #24 ; 0 uses
+  %.0.i54 = phi ptr [ @.str.920, %bb.r ], [ @.str.921, %bb.s ], [ @.str.919, %"_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit51" ], [ @.str.922, %bb.t ] ; 2 uses
+  %6 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0.i54) #24
+  %i.al = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull %.0.i54, i64 noundef %6) #24 ; 0 uses
   %i.am = and i8 %.sroa.8.0.extract.trunc, 32
   %i.an = icmp ne i8 %i.am, 0                     ; 2 uses
   %i.ao = and i32 %i.j, 32
@@ -352,8 +357,9 @@ bb.y:                                             ; preds = %bb.x
   unreachable
 
 "_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit67": ; preds = %"_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit59", %bb.v, %bb.w, %bb.x
-  %.0.i62 = phi ptr [ @.str.920, %bb.v ], [ @.str.921, %bb.w ], [ @.str.919, %"_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit59" ], [ @.str.922, %bb.x ]
-  %i.as = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull %.0.i62, i64 noundef 4) #24 ; 0 uses
+  %.0.i62 = phi ptr [ @.str.920, %bb.v ], [ @.str.921, %bb.w ], [ @.str.919, %"_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit59" ], [ @.str.922, %bb.x ] ; 2 uses
+  %7 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0.i62) #24
+  %i.as = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull %.0.i62, i64 noundef %7) #24 ; 0 uses
   %i.at = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull @.str.376, i64 noundef 3) #24 ; 0 uses
   %i.au = and i8 %.sroa.8.0.extract.trunc, 64
   %i.av = icmp ne i8 %i.au, 0                     ; 2 uses
@@ -382,8 +388,9 @@ bb.ac:                                            ; preds = %bb.ab
   unreachable
 
 "_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit75": ; preds = %"_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit67", %bb.z, %bb.aa, %bb.ab
-  %.0.i70 = phi ptr [ @.str.920, %bb.z ], [ @.str.921, %bb.aa ], [ @.str.919, %"_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit67" ], [ @.str.922, %bb.ab ]
-  %i.ba = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull %.0.i70, i64 noundef 4) #24 ; 0 uses
+  %.0.i70 = phi ptr [ @.str.920, %bb.z ], [ @.str.921, %bb.aa ], [ @.str.919, %"_ZZN2v88internal8compiler10turboshaftlsERSoNS2_9OpEffectsEENK3$_0clEbb.exit67" ], [ @.str.922, %bb.ab ] ; 2 uses
+  %8 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0.i70) #24
+  %i.ba = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull %.0.i70, i64 noundef %8) #24 ; 0 uses
   %i.bb = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull @.str.376, i64 noundef 3) #24 ; 0 uses
   %i.bc = and i32 %1, 65536
   %.not27 = icmp eq i32 %i.bc, 0

@@ -205,8 +205,9 @@ _ZN5clang7CodeGen28ConstantAggregateBuilderBase6addIntEPN4llvm11IntegerTypeEmb.e
   %i.ew = load i32, ptr %i.ev, align 8, !tbaa !676, !noalias !1661
   %i.ex = zext nneg i32 %i.ew to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN12_GLOBAL__N_115CGObjCCommonMac22GenerateConstantStringEPKN5clang13StringLiteralE, i64 %i.ex
-  %switch.load = load ptr, ptr %switch.gep, align 8
-  call void @_ZN4llvm12GlobalObject10setSectionENS_9StringRefE(ptr noundef nonnull align 8 dereferenceable(60) %i.er, ptr nonnull %switch.load, i64 45) #28, !noalias !1661
+  %switch.load = load ptr, ptr %switch.gep, align 8 ; 2 uses
+  %7 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %switch.load) #28, !noalias !1661
+  call void @_ZN4llvm12GlobalObject10setSectionENS_9StringRefE(ptr noundef nonnull align 8 dereferenceable(60) %i.er, ptr nonnull %switch.load, i64 %7) #28, !noalias !1661
   store ptr %i.er, ptr %i.ao, align 8, !tbaa !1267, !noalias !1661
   %i.ey = getelementptr inbounds nuw i8, ptr %i.er, i64 24
   %i.ez = load ptr, ptr %i.ey, align 8, !tbaa !1274, !noalias !1661

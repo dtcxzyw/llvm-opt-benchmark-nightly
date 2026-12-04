@@ -202,15 +202,16 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr dso_local void @_ZN9EmitCFunc7emitIQWEPK7AstNode(ptr noundef nonnull align 8 dereferenceable(392) %0, ptr noundef %1) local_unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #20
+  %2 = alloca i64, align 8                        ; 6 uses
+  %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #20
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 72
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !32
   %i.c = tail call noundef ptr @_ZNK12AstNodeDType12skipRefIterpEbbb(ptr noundef nonnull align 8 dereferenceable(162) %i.b, i1 noundef zeroext true, i1 noundef zeroext true, i1 noundef zeroext true)
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 72 ; 5 uses
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !32   ; 3 uses
   %.not.i.i = icmp eq ptr %i.e, null
-  br i1 %.not.i.i, label %_ZNK12AstNodeDType8charIQWNEv.exit.a, label %bb.b
+  br i1 %.not.i.i, label %_ZNK12AstNodeDType8charIQWNEv.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !12
@@ -229,18 +230,18 @@ _ZNK7AstNode8isStringEv.exit.i:                   ; preds = %bb.b
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 164
   %.sroa.0.0.copyload.i.i.i.i = load i8, ptr %i.o, align 4, !tbaa !108
   %i.p = icmp eq i8 %.sroa.0.0.copyload.i.i.i.i, 13
-  br i1 %i.p, label %_ZNK12AstNodeDType8charIQWNEv.exit.a, label %_ZNK7AstNode8isStringEv.exit.thread.i
+  br i1 %i.p, label %_ZNK12AstNodeDType8charIQWNEv.exit, label %_ZNK7AstNode8isStringEv.exit.thread.i
 
 _ZNK7AstNode8isStringEv.exit.thread.i:            ; preds = %_ZNK7AstNode8isStringEv.exit.i, %bb.b
   %.pr.i = load ptr, ptr %i.d, align 8, !tbaa !32 ; 4 uses
   %.not.i.i.i = icmp eq ptr %.pr.i, null
-  br i1 %.not.i.i.i, label %_ZNK12AstNodeDType8charIQWNEv.exit.a, label %_ZNK7AstNode6isWideEv.exit.i
+  br i1 %.not.i.i.i, label %_ZNK12AstNodeDType8charIQWNEv.exit, label %_ZNK7AstNode6isWideEv.exit.i
 
 _ZNK7AstNode6isWideEv.exit.i:                     ; preds = %_ZNK7AstNode8isStringEv.exit.thread.i
   %i.q = getelementptr inbounds nuw i8, ptr %.pr.i, i64 152
   %i.r = load i32, ptr %i.q, align 8, !tbaa !36
   %i.s = icmp sgt i32 %i.r, 64
-  br i1 %i.s, label %_ZNK12AstNodeDType8charIQWNEv.exit.a, label %bb.c
+  br i1 %i.s, label %_ZNK12AstNodeDType8charIQWNEv.exit, label %bb.c
 
 bb.c:                                             ; preds = %_ZNK7AstNode6isWideEv.exit.i
   %i.t = load ptr, ptr %.pr.i, align 8, !tbaa !12
@@ -259,12 +260,12 @@ _ZNK7AstNode8isDoubleEv.exit.i:                   ; preds = %bb.c
   %i.ac = getelementptr inbounds nuw i8, ptr %i.ab, i64 164
   %.sroa.0.0.copyload.i.i.i3.i = load i8, ptr %i.ac, align 4, !tbaa !108
   %i.ad = icmp eq i8 %.sroa.0.0.copyload.i.i.i3.i, 10
-  br i1 %i.ad, label %_ZNK12AstNodeDType8charIQWNEv.exit.a, label %_ZNK7AstNode8isDoubleEv.exit.thread.i
+  br i1 %i.ad, label %_ZNK12AstNodeDType8charIQWNEv.exit, label %_ZNK7AstNode8isDoubleEv.exit.thread.i
 
 _ZNK7AstNode8isDoubleEv.exit.thread.i:            ; preds = %_ZNK7AstNode8isDoubleEv.exit.i, %bb.c
   %.pr7.i = load ptr, ptr %i.d, align 8, !tbaa !32 ; 2 uses
   %.not.i.i4.i = icmp eq ptr %.pr7.i, null
-  br i1 %.not.i.i4.i, label %_ZNK12AstNodeDType8charIQWNEv.exit.a, label %_ZNK7AstNode6isQuadEv.exit.i
+  br i1 %.not.i.i4.i, label %_ZNK12AstNodeDType8charIQWNEv.exit, label %_ZNK7AstNode6isQuadEv.exit.i
 
 _ZNK7AstNode6isQuadEv.exit.i:                     ; preds = %_ZNK7AstNode8isDoubleEv.exit.thread.i
   %i.ae = getelementptr inbounds nuw i8, ptr %.pr7.i, i64 152
@@ -273,53 +274,85 @@ _ZNK7AstNode6isQuadEv.exit.i:                     ; preds = %_ZNK7AstNode8isDoub
   %i.ag = add i32 %.fr9.i, -33
   %spec.select.i.i = icmp ult i32 %i.ag, 32
   %spec.select.i = select i1 %spec.select.i.i, ptr @.str.102, ptr @.str.103
+  br label %_ZNK12AstNodeDType8charIQWNEv.exit
+
+_ZNK12AstNodeDType8charIQWNEv.exit:               ; preds = %bb.a, %_ZNK7AstNode8isStringEv.exit.i, %_ZNK7AstNode8isStringEv.exit.thread.i, %_ZNK7AstNode6isWideEv.exit.i, %_ZNK7AstNode8isDoubleEv.exit.i, %_ZNK7AstNode8isDoubleEv.exit.thread.i, %_ZNK7AstNode6isQuadEv.exit.i
+  %4 = phi ptr [ @.str.99, %_ZNK7AstNode8isStringEv.exit.i ], [ @.str.100, %_ZNK7AstNode6isWideEv.exit.i ], [ @.str.101, %_ZNK7AstNode8isDoubleEv.exit.i ], [ @.str.103, %bb.a ], [ %spec.select.i, %_ZNK7AstNode6isQuadEv.exit.i ], [ @.str.103, %_ZNK7AstNode8isDoubleEv.exit.thread.i ], [ @.str.103, %_ZNK7AstNode8isStringEv.exit.thread.i ] ; 3 uses
+  %5 = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 7 uses
+  store ptr %5, ptr %3, align 8, !tbaa !40
+  %6 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %4) #20 ; 4 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #20
+  store i64 %6, ptr %2, align 8, !tbaa !105
+  %7 = icmp ugt i64 %6, 15
+  br i1 %7, label %.noexc.i, label %._crit_edge.i.i
+
+.noexc.i:                                         ; preds = %_ZNK12AstNodeDType8charIQWNEv.exit
+  %8 = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull align 8 dereferenceable(8) %2, i64 noundef 0) ; 2 uses
+  store ptr %8, ptr %3, align 8, !tbaa !19
+  %9 = load i64, ptr %2, align 8, !tbaa !105
+  store i64 %9, ptr %5, align 8, !tbaa !20
+  br label %._crit_edge.i.i
+
+._crit_edge.i.i:                                  ; preds = %.noexc.i, %_ZNK12AstNodeDType8charIQWNEv.exit
+  %10 = phi ptr [ %8, %.noexc.i ], [ %5, %_ZNK12AstNodeDType8charIQWNEv.exit ] ; 2 uses
+  switch i64 %6, label %13 [
+    i64 1, label %11
+    i64 0, label %_ZNK12AstNodeDType8charIQWNEv.exit.a
+  ]
+
+11:                                               ; preds = %._crit_edge.i.i
+  %12 = load i8, ptr %4, align 1, !tbaa !20
+  store i8 %12, ptr %10, align 1, !tbaa !20
   br label %_ZNK12AstNodeDType8charIQWNEv.exit.a
 
-_ZNK12AstNodeDType8charIQWNEv.exit.a:             ; preds = %bb.a, %_ZNK7AstNode8isStringEv.exit.i, %_ZNK7AstNode8isStringEv.exit.thread.i, %_ZNK7AstNode6isWideEv.exit.i, %_ZNK7AstNode8isDoubleEv.exit.i, %_ZNK7AstNode8isDoubleEv.exit.thread.i, %_ZNK7AstNode6isQuadEv.exit.i
-  %3 = phi ptr [ @.str.99, %_ZNK7AstNode8isStringEv.exit.i ], [ @.str.100, %_ZNK7AstNode6isWideEv.exit.i ], [ @.str.101, %_ZNK7AstNode8isDoubleEv.exit.i ], [ @.str.103, %bb.a ], [ %spec.select.i, %_ZNK7AstNode6isQuadEv.exit.i ], [ @.str.103, %_ZNK7AstNode8isDoubleEv.exit.thread.i ], [ @.str.103, %_ZNK7AstNode8isStringEv.exit.thread.i ]
-  %i.ah = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 7 uses
-  store ptr %i.ah, ptr %2, align 8, !tbaa !40
-  %4 = load i8, ptr %3, align 1, !tbaa !20
-  store i8 %4, ptr %i.ah, align 8, !tbaa !20
-  %i.ai = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 1, ptr %i.ai, align 8, !tbaa !18
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 17
-  store i8 0, ptr %5, align 1, !tbaa !20
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.aj = load ptr, ptr %6, align 8, !tbaa !50
-  invoke void @_ZN14V3OutFormatter5putnsEPK7AstNodePKc(ptr noundef nonnull align 8 dereferenceable(132) %i.aj, ptr noundef null, ptr noundef nonnull %i.ah)
+13:                                               ; preds = %._crit_edge.i.i
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %10, ptr nonnull align 1 %4, i64 %6, i1 false)
+  br label %_ZNK12AstNodeDType8charIQWNEv.exit.a
+
+_ZNK12AstNodeDType8charIQWNEv.exit.a:             ; preds = %13, %11, %._crit_edge.i.i
+  %14 = load i64, ptr %2, align 8, !tbaa !105     ; 2 uses
+  %i.ah = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i64 %14, ptr %i.ah, align 8, !tbaa !18
+  %15 = load ptr, ptr %3, align 8, !tbaa !19
+  %i.ai = getelementptr inbounds nuw i8, ptr %15, i64 %14
+  store i8 0, ptr %i.ai, align 1, !tbaa !20
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #20
+  %16 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %17 = load ptr, ptr %16, align 8, !tbaa !50
+  %i.aj = load ptr, ptr %3, align 8, !tbaa !19
+  invoke void @_ZN14V3OutFormatter5putnsEPK7AstNodePKc(ptr noundef nonnull align 8 dereferenceable(132) %17, ptr noundef null, ptr noundef %i.aj)
           to label %_ZN21EmitCBaseVisitorConst4putsERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit unwind label %bb.d
 
 _ZN21EmitCBaseVisitorConst4putsERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit: ; preds = %_ZNK12AstNodeDType8charIQWNEv.exit.a
-  %i.ak = load ptr, ptr %2, align 8, !tbaa !19    ; 2 uses
-  %i.al = icmp eq ptr %i.ak, %i.ah
+  %i.ak = load ptr, ptr %3, align 8, !tbaa !19    ; 2 uses
+  %i.al = icmp eq ptr %i.ak, %5
   br i1 %i.al, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: ; preds = %_ZN21EmitCBaseVisitorConst4putsERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
-  %i.am = load i64, ptr %i.ah, align 8, !tbaa !20
+  %i.am = load i64, ptr %5, align 8, !tbaa !20
   %i.an = add i64 %i.am, 1
   call void @_ZdlPvm(ptr noundef %i.ak, i64 noundef %i.an) #21
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZN21EmitCBaseVisitorConst4putsERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #20
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #20
   ret void
 
 bb.d:                                             ; preds = %_ZNK12AstNodeDType8charIQWNEv.exit.a
   %i.ao = landingpad { ptr, i32 }
           cleanup
-  %i.ap = load ptr, ptr %2, align 8, !tbaa !19    ; 2 uses
-  %i.aq = icmp eq ptr %i.ap, %i.ah
+  %i.ap = load ptr, ptr %3, align 8, !tbaa !19    ; 2 uses
+  %i.aq = icmp eq ptr %i.ap, %5
   br i1 %i.aq, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit8, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i6
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i6: ; preds = %bb.d
-  %i.ar = load i64, ptr %i.ah, align 8, !tbaa !20
+  %i.ar = load i64, ptr %5, align 8, !tbaa !20
   %i.as = add i64 %i.ar, 1
   call void @_ZdlPvm(ptr noundef %i.ap, i64 noundef %i.as) #21
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit8
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit8: ; preds = %bb.d, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i6
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #20
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #20
   resume { ptr, i32 } %i.ao
 }
 

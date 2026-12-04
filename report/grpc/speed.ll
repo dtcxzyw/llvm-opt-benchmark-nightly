@@ -202,17 +202,18 @@ bb.bh:                                            ; preds = %_ZNSt14_Function_ba
   br label %.body
 
 bb.bi:                                            ; preds = %bb.bh, %_ZNSt14_Function_baseD2Ev.exit
-  %.str.57..str.58 = phi ptr [ @.str.58, %bb.bh ], [ @.str.57, %_ZNSt14_Function_baseD2Ev.exit ]
+  %.str.57..str.58 = phi ptr [ @.str.58, %bb.bh ], [ @.str.57, %_ZNSt14_Function_baseD2Ev.exit ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #27
   call void @llvm.experimental.noalias.scope.decl(metadata !838)
   %i.dv = load ptr, ptr %1, align 8, !tbaa !35, !noalias !838
   %i.dw = load i64, ptr %i.r, align 8, !tbaa !33, !noalias !838 ; 3 uses
+  %13 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.str.57..str.58) #27, !noalias !838 ; 3 uses
   %i.dx = getelementptr inbounds nuw i8, ptr %12, i64 16 ; 6 uses
   store ptr %i.dx, ptr %12, align 8, !tbaa !31, !alias.scope !839
   %i.dy = getelementptr inbounds nuw i8, ptr %12, i64 8 ; 3 uses
   store i64 0, ptr %i.dy, align 8, !tbaa !33, !alias.scope !839
   store i8 0, ptr %i.dx, align 8, !tbaa !34, !alias.scope !839
-  %i.dz = add i64 %i.dw, 5
+  %i.dz = add i64 %13, %i.dw
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEm(ptr noundef nonnull align 8 dereferenceable(32) %12, i64 noundef %i.dz)
           to label %bb.bj unwind label %bb.bk
 
@@ -228,8 +229,8 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.ex
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKcm.exit.i.i: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i.i.i
   %i.ee = load i64, ptr %i.dy, align 8, !tbaa !33, !alias.scope !839
-  %13 = add i64 %i.ee, -4611686018427387899
-  %i.ef = icmp ult i64 %13, 5
+  %14 = sub i64 4611686018427387903, %i.ee
+  %i.ef = icmp ult i64 %14, %13
   br i1 %i.ef, label %.invoke.i.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i10.i.i
 
 .invoke.i.i:                                      ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKcm.exit.i.i, %bb.bj
@@ -240,7 +241,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKcm.exit.i.i: ; pr
   unreachable
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i10.i.i: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKcm.exit.i.i
-  %i.eg = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcm(ptr noundef nonnull align 8 dereferenceable(32) %12, ptr noundef nonnull %.str.57..str.58, i64 noundef 5)
+  %i.eg = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcm(ptr noundef nonnull align 8 dereferenceable(32) %12, ptr noundef nonnull %.str.57..str.58, i64 noundef %13)
           to label %_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EERKS8_PKS5_.exit unwind label %bb.bk ; 0 uses
 
 bb.bk:                                            ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i10.i.i, %.invoke.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i.i.i, %bb.bi

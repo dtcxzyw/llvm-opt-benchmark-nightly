@@ -205,42 +205,46 @@ bb.d:                                             ; preds = %bb.b
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit
 
 _ZN4llvm11raw_ostreamlsEPKc.exit:                 ; preds = %bb.c, %bb.d
-  %.0.i.i = phi ptr [ %i.k, %bb.c ], [ %1, %bb.d ] ; 4 uses
+  %.0.i.i = phi ptr [ %i.k, %bb.c ], [ %1, %bb.d ] ; 5 uses
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 136
   %.val = load i32, ptr %i.n, align 8, !tbaa !60
   %i.o = zext nneg i32 %.val to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN12_GLOBAL__N_112ARMAsmParser19validateInstructionERN4llvm6MCInstERKNS1_15SmallVectorImplISt10unique_ptrINS1_18MCParsedAsmOperandESt14default_deleteIS6_EEEEj.379, i64 %i.o
-  %switch.load = load ptr, ptr %switch.gep, align 8 ; 2 uses
+  %switch.load = load ptr, ptr %switch.gep, align 8 ; 3 uses
+  %3 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %switch.load) #29 ; 5 uses
   %i.p = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 24
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !107
   %i.r = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 32 ; 3 uses
-  %i.s = load ptr, ptr %i.r, align 8, !tbaa !108  ; 2 uses
+  %i.s = load ptr, ptr %i.r, align 8, !tbaa !108  ; 3 uses
   %i.t = ptrtoint ptr %i.q to i64
   %i.u = ptrtoint ptr %i.s to i64
   %i.v = sub i64 %i.t, %i.u
-  %3 = icmp ult i64 %i.v, 2
-  br i1 %3, label %bb.e, label %bb.f
+  %4 = icmp ugt i64 %3, %i.v
+  br i1 %4, label %bb.e, label %5
 
 bb.e:                                             ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit
-  %i.w = tail call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %.0.i.i, ptr noundef nonnull %switch.load, i64 noundef 2) #29 ; 2 uses
+  %i.w = tail call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %.0.i.i, ptr noundef nonnull %switch.load, i64 noundef %3) #29 ; 2 uses
   %.phi.trans.insert596 = getelementptr inbounds nuw i8, ptr %i.w, i64 32
   %.pre597 = load ptr, ptr %.phi.trans.insert596, align 8, !tbaa !108
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit108
 
-bb.f:                                             ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit
-  %4 = load i16, ptr %switch.load, align 1
-  store i16 %4, ptr %i.s, align 1
+5:                                                ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit
+  %.not.i2.i106 = icmp eq i64 %3, 0
+  br i1 %.not.i2.i106, label %_ZN4llvm11raw_ostreamlsEPKc.exit108, label %bb.f
+
+bb.f:                                             ; preds = %5
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.s, ptr nonnull align 1 %switch.load, i64 %3, i1 false)
   %i.x = load ptr, ptr %i.r, align 8, !tbaa !108
-  %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 2 ; 2 uses
+  %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 %3 ; 2 uses
   store ptr %i.y, ptr %i.r, align 8, !tbaa !108
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit108
 
-_ZN4llvm11raw_ostreamlsEPKc.exit108:              ; preds = %bb.e, %bb.f
-  %5 = phi ptr [ %.pre597, %bb.e ], [ %i.y, %bb.f ] ; 2 uses
-  %.0.i.i107 = phi ptr [ %i.w, %bb.e ], [ %.0.i.i, %bb.f ] ; 3 uses
+_ZN4llvm11raw_ostreamlsEPKc.exit108:              ; preds = %bb.e, %5, %bb.f
+  %6 = phi ptr [ %.pre597, %bb.e ], [ %i.y, %bb.f ], [ %i.s, %5 ] ; 2 uses
+  %.0.i.i107 = phi ptr [ %i.w, %bb.e ], [ %.0.i.i, %bb.f ], [ %.0.i.i, %5 ] ; 3 uses
   %i.z = getelementptr inbounds nuw i8, ptr %.0.i.i107, i64 24
   %i.aa = load ptr, ptr %i.z, align 8, !tbaa !107
-  %i.ab = icmp eq ptr %i.aa, %5
+  %i.ab = icmp eq ptr %i.aa, %6
   br i1 %i.ab, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit108
@@ -249,7 +253,7 @@ bb.g:                                             ; preds = %_ZN4llvm11raw_ostre
 
 bb.h:                                             ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit108
   %i.ad = getelementptr inbounds nuw i8, ptr %.0.i.i107, i64 32 ; 2 uses
-  store i8 62, ptr %5, align 1
+  store i8 62, ptr %6, align 1
   %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !108
   %i.af = getelementptr inbounds nuw i8, ptr %i.ae, i64 1
   store ptr %i.af, ptr %i.ad, align 8, !tbaa !108
@@ -652,7 +656,8 @@ bb.g:                                             ; preds = %_ZN12_GLOBAL__N_112
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #29
   %i.bn = and i64 %i.ar, 4294967295
   %switch.gep1528 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN12_GLOBAL__N_112ARMAsmParser19validateInstructionERN4llvm6MCInstERKNS1_15SmallVectorImplISt10unique_ptrINS1_18MCParsedAsmOperandESt14default_deleteIS6_EEEEj.379, i64 %i.bn
-  %switch.load1529 = load ptr, ptr %switch.gep1528, align 8
+  %switch.load1529 = load ptr, ptr %switch.gep1528, align 8 ; 2 uses
+  %96 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %switch.load1529) #29
   %i.bo = getelementptr inbounds nuw i8, ptr %8, i64 32
   store i8 3, ptr %i.bo, align 8, !tbaa !84, !alias.scope !1193
   %i.bp = getelementptr inbounds nuw i8, ptr %8, i64 33
@@ -661,7 +666,7 @@ bb.g:                                             ; preds = %_ZN12_GLOBAL__N_112
   %i.bq = getelementptr inbounds nuw i8, ptr %8, i64 16
   store ptr %switch.load1529, ptr %i.bq, align 8, !tbaa !60, !alias.scope !1193
   %i.br = getelementptr inbounds nuw i8, ptr %8, i64 24
-  store i64 2, ptr %i.br, align 8, !tbaa !60, !alias.scope !1193
+  store i64 %96, ptr %i.br, align 8, !tbaa !60, !alias.scope !1193
   store ptr %8, ptr %7, align 8, !tbaa !60, !alias.scope !1194
   %i.bs = getelementptr inbounds nuw i8, ptr %7, i64 16
   store ptr @.str.951, ptr %i.bs, align 8, !tbaa !60, !alias.scope !1194

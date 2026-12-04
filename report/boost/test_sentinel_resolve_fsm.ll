@@ -204,7 +204,7 @@ begin_hunk_0_@main:bb.a
   %228 = alloca %"struct.boost::redis::address", align 8 ; 14 uses
   %229 = alloca [6 x %"struct.boost::redis::detail::log_message"], align 8 ; 29 uses
   %230 = alloca %"struct.boost::source_location", align 8 ; 7 uses
-  %i.bu = alloca i64, align 8                     ; 5 uses
+  %i.bu = alloca i64, align 8                     ; 6 uses
   %i.bv = alloca i64, align 8                     ; 5 uses
   %i.bw = alloca i64, align 8                     ; 5 uses
   %i.bx = alloca i64, align 8                     ; 5 uses
@@ -607,7 +607,7 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   br label %.noexc.i67.i
 
 .noexc.i67.i:                                     ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.i, %bb.be
-  %i.ra = phi ptr [ @.str.101, %bb.be ], [ %spec.select.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.i ]
+  %i.ra = phi ptr [ @.str.101, %bb.be ], [ %spec.select.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.i ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %244) #26
   store i32 7, ptr %244, align 8, !tbaa !233
   %i.rb = getelementptr inbounds nuw i8, ptr %244, i64 8 ; 6 uses
@@ -674,18 +674,42 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   %i.ry = getelementptr inbounds nuw i8, ptr %244, i64 120 ; 2 uses
   store i32 7, ptr %i.ry, align 8, !tbaa !233
   %i.rz = getelementptr inbounds nuw i8, ptr %244, i64 128 ; 6 uses
-  %i.sa = getelementptr inbounds nuw i8, ptr %244, i64 144 ; 6 uses
+  %i.sa = getelementptr inbounds nuw i8, ptr %244, i64 144 ; 7 uses
   store ptr %i.sa, ptr %i.rz, align 8, !tbaa !18
+  %263 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.ra) #26 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bu) #26
-  store i64 70, ptr %i.bu, align 8, !tbaa !20
-  %263 = invoke noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %i.rz, ptr noundef nonnull align 8 dereferenceable(8) %i.bu, i64 noundef 0)
-          to label %.noexc80.i.a unwind label %bb.bt ; 2 uses
+  store i64 %263, ptr %i.bu, align 8, !tbaa !20
+  %264 = icmp ugt i64 %263, 15
+  br i1 %264, label %.noexc.i79.i, label %._crit_edge.i.i78.i
 
-.noexc80.i.a:                                     ; preds = %.noexc.i79.i.a
-  store ptr %263, ptr %i.rz, align 8, !tbaa !22
-  %i.sb = load i64, ptr %i.bu, align 8, !tbaa !20 ; 3 uses
-  store i64 %i.sb, ptr %i.sa, align 8, !tbaa !23
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(70) %263, ptr noundef nonnull align 1 dereferenceable(70) %i.ra, i64 70, i1 false)
+.noexc.i79.i:                                     ; preds = %.noexc.i79.i.a
+  %265 = invoke noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %i.rz, ptr noundef nonnull align 8 dereferenceable(8) %i.bu, i64 noundef 0)
+          to label %.noexc80.i unwind label %bb.bt ; 2 uses
+
+.noexc80.i:                                       ; preds = %.noexc.i79.i
+  store ptr %265, ptr %i.rz, align 8, !tbaa !22
+  %266 = load i64, ptr %i.bu, align 8, !tbaa !20
+  store i64 %266, ptr %i.sa, align 8, !tbaa !23
+  br label %._crit_edge.i.i78.i
+
+._crit_edge.i.i78.i:                              ; preds = %.noexc80.i, %.noexc.i79.i.a
+  %267 = phi ptr [ %265, %.noexc80.i ], [ %i.sa, %.noexc.i79.i.a ] ; 2 uses
+  switch i64 %263, label %270 [
+    i64 1, label %268
+    i64 0, label %.noexc80.i.a
+  ]
+
+268:                                              ; preds = %._crit_edge.i.i78.i
+  %269 = load i8, ptr %i.ra, align 1, !tbaa !23
+  store i8 %269, ptr %267, align 1, !tbaa !23
+  br label %.noexc80.i.a
+
+270:                                              ; preds = %._crit_edge.i.i78.i
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %267, ptr nonnull align 1 %i.ra, i64 %263, i1 false)
+  br label %.noexc80.i.a
+
+.noexc80.i.a:                                     ; preds = %270, %268, %._crit_edge.i.i78.i
+  %i.sb = load i64, ptr %i.bu, align 8, !tbaa !20 ; 2 uses
   %i.sc = getelementptr inbounds nuw i8, ptr %244, i64 136
   store i64 %i.sb, ptr %i.sc, align 8, !tbaa !24
   %i.sd = load ptr, ptr %i.rz, align 8, !tbaa !22
@@ -876,7 +900,7 @@ bb.bs:                                            ; preds = %.noexc.i75.i
           cleanup
   br label %bb.bv
 
-bb.bt:                                            ; preds = %.noexc.i79.i.a
+bb.bt:                                            ; preds = %.noexc.i79.i
   %i.ue = landingpad { ptr, i32 }
           cleanup
   br label %bb.bv

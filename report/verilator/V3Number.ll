@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #30
   %i.av = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 107 uses
   store ptr %i.av, ptr %6, align 8, !tbaa !25
-  %i.aw = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 82 uses
+  %i.aw = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 83 uses
   store i64 0, ptr %i.aw, align 8, !tbaa !28
   store i8 0, ptr %i.av, align 8, !tbaa !29
   %i.ax = load i8, ptr %.sroa.0860.1.lcssa, align 1, !tbaa !29
@@ -608,7 +608,7 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
           to label %bb.gi unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.gi:                                            ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit591.thread
-  br i1 %i.aqw, label %_ZNK8V3Number6isAnyXEv.exit.invoke.invoke, label %bb.gj
+  br i1 %i.aqw, label %_ZNK8V3Number6isAllZEv.exit.thread956.invoke, label %bb.gj
 
 bb.gj:                                            ; preds = %bb.gi
   %i.aqx = getelementptr inbounds nuw i8, ptr %1, i64 36
@@ -637,7 +637,7 @@ tailrecurse.preheader.i.preheader.i:              ; preds = %.preheader.i
 bb.gk:                                            ; preds = %_ZNK8V3Number6bitIsZEi.exit.i612
   %i.are = add nuw nsw i32 %.0510.i, 1            ; 2 uses
   %exitcond.not.i616 = icmp eq i32 %i.are, %.fr.i.i606
-  br i1 %exitcond.not.i616, label %_ZNK8V3Number6isAnyXEv.exit.invoke.invoke, label %tailrecurse.preheader.i.i609, !llvm.loop !4
+  br i1 %exitcond.not.i616, label %_ZNK8V3Number6isAllZEv.exit.thread956.invoke, label %tailrecurse.preheader.i.i609, !llvm.loop !4
 
 tailrecurse.preheader.i.i609:                     ; preds = %bb.gk, %tailrecurse.preheader.i.preheader.i
   %.0510.i = phi i32 [ %i.are, %bb.gk ], [ 0, %tailrecurse.preheader.i.preheader.i ] ; 3 uses
@@ -663,11 +663,16 @@ _ZNK8V3Number6bitIsZEi.exit.i612:                 ; preds = %tailrecurse.prehead
   br i1 %.not.i615, label %.lr.ph.i624, label %bb.gk
 
 _ZNK8V3Number6isAllZEv.exit:                      ; preds = %.preheader.i
-  br i1 %i.arb, label %_ZNK8V3Number6isAnyXEv.exit.invoke.invoke, label %_ZNK8V3Number6isAllZEv.exit..lr.ph.i624_crit_edge
+  br i1 %i.arb, label %_ZNK8V3Number6isAllZEv.exit.thread956.invoke, label %_ZNK8V3Number6isAllZEv.exit..lr.ph.i624_crit_edge
 
 _ZNK8V3Number6isAllZEv.exit..lr.ph.i624_crit_edge: ; preds = %_ZNK8V3Number6isAllZEv.exit
   %.pre1362 = load ptr, ptr %1, align 8
   br label %.lr.ph.i624
+
+_ZNK8V3Number6isAllZEv.exit.thread956.invoke:     ; preds = %bb.gk, %_ZNK8V3Number6isAllZEv.exit, %bb.gi
+  %25 = phi ptr [ @.str.38, %bb.gi ], [ @.str.39, %_ZNK8V3Number6isAllZEv.exit ], [ @.str.39, %bb.gk ]
+  %26 = load i64, ptr %i.aw, align 8, !tbaa !28
+  br label %_ZNK8V3Number6isAnyXEv.exit.invoke.invoke
 
 .lr.ph.i624:                                      ; preds = %tailrecurse.preheader.i.i609, %_ZNK8V3Number6bitIsZEi.exit.i612, %_ZNK8V3Number6isAllZEv.exit..lr.ph.i624_crit_edge
   %i.arq = phi ptr [ %.pre1362, %_ZNK8V3Number6isAllZEv.exit..lr.ph.i624_crit_edge ], [ %i.ard, %_ZNK8V3Number6bitIsZEi.exit.i612 ], [ %i.ard, %tailrecurse.preheader.i.i609 ]
@@ -695,17 +700,24 @@ _ZNK8V3Number6bitIsXEi.exit.i630:                 ; preds = %_ZNK12V3NumberData3
   %i.asa = zext i32 %.sroa.4.0.copyload.i.i.i632 to i64
   %i.asb = and i64 %i.ary, %i.asa
   %.not.i633 = icmp eq i64 %i.asb, 0
-  br i1 %.not.i633, label %_ZNK8V3Number6bitIsXEi.exit.thread.i634, label %_ZNK8V3Number6isAnyXEv.exit.invoke.invoke
+  br i1 %.not.i633, label %_ZNK8V3Number6bitIsXEi.exit.thread.i634, label %_ZNK8V3Number6isAnyXEv.exit.invoke
 
 _ZNK8V3Number6bitIsXEi.exit.thread.i634:          ; preds = %_ZNK8V3Number6bitIsXEi.exit.i630, %_ZNK12V3NumberData3numEv.exit.i.i627
   %i.asc = add nuw nsw i32 %.059.i, 1             ; 2 uses
   %exitcond.not.i635 = icmp eq i32 %i.asc, %.fr.i.i606
   br i1 %exitcond.not.i635, label %.preheader.i1299, label %_ZNK12V3NumberData3numEv.exit.i.i627, !llvm.loop !5
 
-_ZNK8V3Number6isAnyXEv.exit.invoke.invoke:        ; preds = %bb.gk, %_ZNK8V3Number6bitIsXEi.exit.i630, %_ZNK8V3Number6bitIsZEi.exit.i1305, %bb.gi, %_ZNK8V3Number6isAllZEv.exit
-  %25 = phi ptr [ @.str.41, %_ZNK8V3Number6bitIsZEi.exit.i1305 ], [ @.str.38, %bb.gi ], [ @.str.39, %_ZNK8V3Number6isAllZEv.exit ], [ @.str.40, %_ZNK8V3Number6bitIsXEi.exit.i630 ], [ @.str.39, %bb.gk ]
-  %26 = load i64, ptr %i.aw, align 8, !tbaa !28
-  %i.asd = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %6, i64 noundef 0, i64 noundef %26, ptr noundef nonnull %25, i64 noundef 1)
+_ZNK8V3Number6isAnyXEv.exit.invoke:               ; preds = %_ZNK8V3Number6bitIsXEi.exit.i630, %_ZNK8V3Number6bitIsZEi.exit.i1305
+  %27 = phi ptr [ @.str.41, %_ZNK8V3Number6bitIsZEi.exit.i1305 ], [ @.str.40, %_ZNK8V3Number6bitIsXEi.exit.i630 ] ; 2 uses
+  %28 = load i64, ptr %i.aw, align 8, !tbaa !28
+  %29 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %27) #30
+  br label %_ZNK8V3Number6isAnyXEv.exit.invoke.invoke
+
+_ZNK8V3Number6isAnyXEv.exit.invoke.invoke:        ; preds = %_ZNK8V3Number6isAllZEv.exit.thread956.invoke, %_ZNK8V3Number6isAnyXEv.exit.invoke
+  %30 = phi i64 [ %28, %_ZNK8V3Number6isAnyXEv.exit.invoke ], [ %26, %_ZNK8V3Number6isAllZEv.exit.thread956.invoke ]
+  %31 = phi ptr [ %27, %_ZNK8V3Number6isAnyXEv.exit.invoke ], [ %25, %_ZNK8V3Number6isAllZEv.exit.thread956.invoke ]
+  %32 = phi i64 [ %29, %_ZNK8V3Number6isAnyXEv.exit.invoke ], [ 1, %_ZNK8V3Number6isAllZEv.exit.thread956.invoke ]
+  %i.asd = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %6, i64 noundef 0, i64 noundef %30, ptr noundef nonnull %31, i64 noundef %32)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit605 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 .preheader.i1299:                                 ; preds = %_ZNK8V3Number6bitIsXEi.exit.thread.i634, %.lr.ph.i624
@@ -744,7 +756,7 @@ _ZNK8V3Number6bitIsZEi.exit.i1305:                ; preds = %tailrecurse.prehead
   %i.ast = zext i32 %.sroa.4.0.copyload.i.i1307 to i64
   %i.asu = and i64 %i.asr, %i.ast
   %.not.i1308 = icmp eq i64 %i.asu, 0
-  br i1 %.not.i1308, label %_ZNK8V3Number6bitIsZEi.exit.thread.i1309, label %_ZNK8V3Number6isAnyXEv.exit.invoke.invoke
+  br i1 %.not.i1308, label %_ZNK8V3Number6bitIsZEi.exit.thread.i1309, label %_ZNK8V3Number6isAnyXEv.exit.invoke
 
 _ZNK8V3Number6bitIsZEi.exit.thread.i1309:         ; preds = %_ZNK8V3Number6bitIsZEi.exit.i1305, %tailrecurse.preheader.i.i
   %i.asv = add nuw nsw i32 %.059.i1302, 1         ; 2 uses

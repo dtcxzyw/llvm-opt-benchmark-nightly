@@ -202,7 +202,7 @@ define dso_local void @_Z19collisionMoveSimpleP11EnvironmentP8IGameDefRKN4core8a
 bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
   %i.b = alloca ptr, align 8                      ; 4 uses
-  %i.c = alloca i64, align 8                      ; 5 uses
+  %i.c = alloca i64, align 8                      ; 6 uses
   %13 = alloca %class.ScopeProfiler, align 8      ; 8 uses
   %14 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %15 = alloca %"class.core::aabbox3d", align 4   ; 13 uses
@@ -222,19 +222,43 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   br label %.noexc.i.a
 
 .noexc.i.a:                                       ; preds = %bb.c, %bb.b
-  %.not = phi ptr [ @.str, %bb.b ], [ @.str.1, %bb.c ]
-  %i.i = getelementptr inbounds nuw i8, ptr %14, i64 16 ; 6 uses
+  %.not = phi ptr [ @.str, %bb.b ], [ @.str.1, %bb.c ] ; 3 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %14, i64 16 ; 7 uses
   store ptr %i.i, ptr %14, align 8, !tbaa !27
+  %16 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.not) #6 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #6
-  store i64 29, ptr %i.c, align 8, !tbaa !29
-  %16 = invoke noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %14, ptr noundef nonnull align 8 dereferenceable(8) %i.c, i64 noundef 0)
-          to label %.noexc.a unwind label %bb.f   ; 2 uses
+  store i64 %16, ptr %i.c, align 8, !tbaa !29
+  %17 = icmp ugt i64 %16, 15
+  br i1 %17, label %.noexc.i, label %._crit_edge.i.i
 
-.noexc.a:                                         ; preds = %.noexc.i.a
-  store ptr %16, ptr %14, align 8, !tbaa !31
-  %i.j = load i64, ptr %i.c, align 8, !tbaa !29   ; 3 uses
-  store i64 %i.j, ptr %i.i, align 8, !tbaa !32
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(29) %16, ptr noundef nonnull align 1 dereferenceable(29) %.not, i64 29, i1 false)
+.noexc.i:                                         ; preds = %.noexc.i.a
+  %18 = invoke noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %14, ptr noundef nonnull align 8 dereferenceable(8) %i.c, i64 noundef 0)
+          to label %.noexc unwind label %bb.f     ; 2 uses
+
+.noexc:                                           ; preds = %.noexc.i
+  store ptr %18, ptr %14, align 8, !tbaa !31
+  %19 = load i64, ptr %i.c, align 8, !tbaa !29
+  store i64 %19, ptr %i.i, align 8, !tbaa !32
+  br label %._crit_edge.i.i
+
+._crit_edge.i.i:                                  ; preds = %.noexc, %.noexc.i.a
+  %20 = phi ptr [ %18, %.noexc ], [ %i.i, %.noexc.i.a ] ; 2 uses
+  switch i64 %16, label %23 [
+    i64 1, label %21
+    i64 0, label %.noexc.a
+  ]
+
+21:                                               ; preds = %._crit_edge.i.i
+  %22 = load i8, ptr %.not, align 1, !tbaa !32
+  store i8 %22, ptr %20, align 1, !tbaa !32
+  br label %.noexc.a
+
+23:                                               ; preds = %._crit_edge.i.i
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %20, ptr nonnull align 1 %.not, i64 %16, i1 false)
+  br label %.noexc.a
+
+.noexc.a:                                         ; preds = %23, %21, %._crit_edge.i.i
+  %i.j = load i64, ptr %i.c, align 8, !tbaa !29   ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %14, i64 8
   store i64 %i.j, ptr %i.k, align 8, !tbaa !33
   %i.l = load ptr, ptr %14, align 8, !tbaa !31
@@ -288,7 +312,7 @@ _ZNK4core8vector3dIfEeqERKS1_.exit:               ; preds = %bb.e
   %or.cond815 = select i1 %or.cond814, i1 %i.ae, i1 false
   br i1 %or.cond815, label %.critedge417, label %.critedge
 
-bb.f:                                             ; preds = %.noexc.i.a
+bb.f:                                             ; preds = %.noexc.i
   %i.af = landingpad { ptr, i32 }
           cleanup
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit437
@@ -691,9 +715,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.a,
 ; Function Attrs: mustprogress uwtable
 define dso_local noundef zeroext i1 @_Z28collision_check_intersectionP11EnvironmentP8IGameDefRKN4core8aabbox3dIfEERKNS3_8vector3dIfEEP12ActiveObjectb(ptr noundef %0, ptr noundef %1, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(24) %2, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(12) %3, ptr noundef %4, i1 noundef zeroext %5) local_unnamed_addr #8 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = alloca i64, align 8                      ; 5 uses
+  %i.a = alloca i64, align 8                      ; 6 uses
   %6 = alloca %class.ScopeProfiler, align 8       ; 8 uses
-  %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
+  %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %8 = alloca %"class.std::vector.4", align 8     ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #6
   %i.b = load ptr, ptr @g_profiler, align 8, !tbaa !22
@@ -710,22 +734,47 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   br label %.noexc.i.a
 
 .noexc.i.a:                                       ; preds = %bb.c, %bb.b
-  %.not = phi ptr [ @.str.4, %bb.b ], [ @.str.5, %bb.c ]
-  %i.f = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 6 uses
+  %.not = phi ptr [ @.str.4, %bb.b ], [ @.str.5, %bb.c ] ; 3 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 7 uses
   store ptr %i.f, ptr %7, align 8, !tbaa !27
+  %9 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.not) #6 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
-  store i64 38, ptr %i.a, align 8, !tbaa !29
-  %9 = invoke noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %7, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0)
-          to label %.noexc.a unwind label %bb.e   ; 3 uses
+  store i64 %9, ptr %i.a, align 8, !tbaa !29
+  %10 = icmp ugt i64 %9, 15
+  br i1 %10, label %.noexc.i, label %._crit_edge.i.i
 
-.noexc.a:                                         ; preds = %.noexc.i.a
-  store ptr %9, ptr %7, align 8, !tbaa !31
-  %i.g = load i64, ptr %i.a, align 8, !tbaa !29   ; 3 uses
-  store i64 %i.g, ptr %i.f, align 8, !tbaa !32
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(38) %9, ptr noundef nonnull align 1 dereferenceable(38) %.not, i64 38, i1 false)
-  %10 = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store i64 %i.g, ptr %10, align 8, !tbaa !33
-  %i.h = getelementptr inbounds nuw i8, ptr %9, i64 %i.g
+.noexc.i:                                         ; preds = %.noexc.i.a
+  %11 = invoke noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %7, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0)
+          to label %.noexc unwind label %bb.e     ; 2 uses
+
+.noexc:                                           ; preds = %.noexc.i
+  store ptr %11, ptr %7, align 8, !tbaa !31
+  %12 = load i64, ptr %i.a, align 8, !tbaa !29
+  store i64 %12, ptr %i.f, align 8, !tbaa !32
+  br label %._crit_edge.i.i
+
+._crit_edge.i.i:                                  ; preds = %.noexc, %.noexc.i.a
+  %13 = phi ptr [ %11, %.noexc ], [ %i.f, %.noexc.i.a ] ; 2 uses
+  switch i64 %9, label %16 [
+    i64 1, label %14
+    i64 0, label %.noexc.a
+  ]
+
+14:                                               ; preds = %._crit_edge.i.i
+  %15 = load i8, ptr %.not, align 1, !tbaa !32
+  store i8 %15, ptr %13, align 1, !tbaa !32
+  br label %.noexc.a
+
+16:                                               ; preds = %._crit_edge.i.i
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %13, ptr nonnull align 1 %.not, i64 %9, i1 false)
+  br label %.noexc.a
+
+.noexc.a:                                         ; preds = %16, %14, %._crit_edge.i.i
+  %i.g = load i64, ptr %i.a, align 8, !tbaa !29   ; 2 uses
+  %17 = getelementptr inbounds nuw i8, ptr %7, i64 8
+  store i64 %i.g, ptr %17, align 8, !tbaa !33
+  %18 = load ptr, ptr %7, align 8, !tbaa !31
+  %i.h = getelementptr inbounds nuw i8, ptr %18, i64 %i.g
   store i8 0, ptr %i.h, align 1, !tbaa !32
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
   invoke void @_ZN13ScopeProfilerC1EP8ProfilerRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE17ScopeProfilerType13TimePrecision(ptr noundef nonnull align 8 dereferenceable(50) %6, ptr noundef %i.b, ptr noundef nonnull align 8 dereferenceable(32) %7, i8 noundef zeroext 2, i8 noundef signext 2)
@@ -794,7 +843,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   %i.az = invoke fastcc noundef zeroext i1 @_ZL19add_area_node_boxesN4core8vector3dIsEES1_P8IGameDefP11EnvironmentRSt6vectorIN12_GLOBAL__N_119NearbyCollisionInfoESaIS8_EE(i48 %.sroa.0.0.insert.insert.i100, i48 %.sroa.0.0.insert.insert.i120, ptr noundef %1, ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(24) %8)
           to label %bb.g unwind label %bb.j
 
-bb.e:                                             ; preds = %.noexc.i.a
+bb.e:                                             ; preds = %.noexc.i
   %i.ba = landingpad { ptr, i32 }
           cleanup
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit123

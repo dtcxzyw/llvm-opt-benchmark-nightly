@@ -204,10 +204,11 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   br label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit, %bb.c
-  %i.bf = phi ptr [ @.str.168, %bb.c ], [ %spec.select, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit ]
+  %i.bf = phi ptr [ @.str.168, %bb.c ], [ %spec.select, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit ] ; 2 uses
   %i.bg = getelementptr inbounds nuw i8, ptr %0, i64 558
   %i.bh = load i64, ptr %i.c, align 8, !tbaa !28
-  %i.bi = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.a, i64 noundef 0, i64 noundef %i.bh, ptr noundef nonnull %i.bf, i64 noundef 8) #18 ; 0 uses
+  %6 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.bf) #18
+  %i.bi = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.a, i64 noundef 0, i64 noundef %i.bh, ptr noundef nonnull %i.bf, i64 noundef %6) #18 ; 0 uses
   %i.bj = getelementptr inbounds nuw i8, ptr %1, i64 44
   %i.bk = load i32, ptr %i.bj, align 4, !tbaa !36 ; 2 uses
   %i.bl = icmp eq i32 %i.bk, 3

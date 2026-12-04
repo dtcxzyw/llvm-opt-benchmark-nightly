@@ -202,8 +202,9 @@ bb.bk:                                            ; preds = %_ZNSt7__cxx1112basi
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr dso_local void @_ZN11flatbuffers3php12PhpGenerator9GenMethodB5cxx11ERKNS_8FieldDefE(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull align 8 dereferenceable(312) %1) local_unnamed_addr #7 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
+  %2 = alloca i64, align 8                        ; 6 uses
   %i.a = alloca i64, align 8                      ; 6 uses
-  %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
+  %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 200
   %i.c = load i32, ptr %i.b, align 8, !tbaa !195  ; 3 uses
   %i.d = add i32 %i.c, -1
@@ -211,13 +212,13 @@ bb.a:
   br i1 %i.e, label %bb.b, label %bb.f
 
 bb.b:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #23
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #23
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1645)
   %i.f = zext nneg i32 %i.c to i64
   %i.g = getelementptr inbounds nuw [8 x i8], ptr @_ZZN11flatbuffers3php12PhpGenerator12GenTypeBasicB5cxx11ERKNS_4TypeEE9ctypename, i64 %i.f
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !200, !noalias !1645 ; 4 uses
-  %i.i = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 7 uses
-  store ptr %i.i, ptr %2, align 8, !tbaa !12, !alias.scope !1645
+  %i.i = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 7 uses
+  store ptr %i.i, ptr %3, align 8, !tbaa !12, !alias.scope !1645
   %i.j = icmp eq ptr %i.h, null
   br i1 %i.j, label %.noexc.i, label %bb.c
 
@@ -233,8 +234,8 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.l, label %.noexc.i.i, label %._crit_edge.i.i.i
 
 .noexc.i.i:                                       ; preds = %bb.c
-  %i.m = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) ; 2 uses
-  store ptr %i.m, ptr %2, align 8, !tbaa !18, !alias.scope !1645
+  %i.m = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) ; 2 uses
+  store ptr %i.m, ptr %3, align 8, !tbaa !18, !alias.scope !1645
   %i.n = load i64, ptr %i.a, align 8, !tbaa !23, !noalias !1645
   store i64 %i.n, ptr %i.i, align 8, !tbaa !13, !alias.scope !1645
   br label %._crit_edge.i.i.i
@@ -257,18 +258,18 @@ bb.e:                                             ; preds = %._crit_edge.i.i.i
 
 _ZN11flatbuffers3php12PhpGenerator12GenTypeBasicB5cxx11ERKNS_4TypeE.exit: ; preds = %._crit_edge.i.i.i, %bb.d, %bb.e
   %i.q = load i64, ptr %i.a, align 8, !tbaa !23, !noalias !1645 ; 2 uses
-  %i.r = getelementptr inbounds nuw i8, ptr %2, i64 8
+  %i.r = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i64 %i.q, ptr %i.r, align 8, !tbaa !20, !alias.scope !1645
-  %i.s = load ptr, ptr %2, align 8, !tbaa !18, !alias.scope !1645
+  %i.s = load ptr, ptr %3, align 8, !tbaa !18, !alias.scope !1645
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 %i.q
   store i8 0, ptr %i.t, align 1, !tbaa !13
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #23, !noalias !1645
-  invoke void @_ZN11flatbuffers11ConvertCaseERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_4CaseES8_(ptr dead_on_unwind writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull align 8 dereferenceable(32) %2, i32 noundef 1, i32 noundef 3)
+  invoke void @_ZN11flatbuffers11ConvertCaseERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_4CaseES8_(ptr dead_on_unwind writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull align 8 dereferenceable(32) %3, i32 noundef 1, i32 noundef 3)
           to label %.critedge24 unwind label %bb.g
 
 bb.f:                                             ; preds = %bb.a
   %i.u = icmp eq i32 %i.c, 15
-  br i1 %i.u, label %_ZN11flatbuffers8IsStructERKNS_4TypeE.exit, label %_ZN11flatbuffers8IsStructERKNS_4TypeE.exit.thread.a
+  br i1 %i.u, label %_ZN11flatbuffers8IsStructERKNS_4TypeE.exit, label %_ZN11flatbuffers8IsStructERKNS_4TypeE.exit.thread
 
 _ZN11flatbuffers8IsStructERKNS_4TypeE.exit:       ; preds = %bb.f
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 208
@@ -277,21 +278,53 @@ _ZN11flatbuffers8IsStructERKNS_4TypeE.exit:       ; preds = %bb.f
   %i.y = load i8, ptr %i.x, align 8, !tbaa !185, !range !57, !noundef !26
   %i.z = trunc nuw i8 %i.y to i1
   %spec.select = select i1 %i.z, ptr @.str.145, ptr @.str.146
+  br label %_ZN11flatbuffers8IsStructERKNS_4TypeE.exit.thread
+
+_ZN11flatbuffers8IsStructERKNS_4TypeE.exit.thread: ; preds = %_ZN11flatbuffers8IsStructERKNS_4TypeE.exit, %bb.f
+  %4 = phi ptr [ @.str.146, %bb.f ], [ %spec.select, %_ZN11flatbuffers8IsStructERKNS_4TypeE.exit ] ; 3 uses
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
+  store ptr %5, ptr %0, align 8, !tbaa !12
+  %6 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %4) #23 ; 4 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #23
+  store i64 %6, ptr %2, align 8, !tbaa !23
+  %7 = icmp ugt i64 %6, 15
+  br i1 %7, label %.noexc.i25, label %._crit_edge.i.i
+
+.noexc.i25:                                       ; preds = %_ZN11flatbuffers8IsStructERKNS_4TypeE.exit.thread
+  %8 = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %2, i64 noundef 0) ; 2 uses
+  store ptr %8, ptr %0, align 8, !tbaa !18
+  %9 = load i64, ptr %2, align 8, !tbaa !23
+  store i64 %9, ptr %5, align 8, !tbaa !13
+  br label %._crit_edge.i.i
+
+._crit_edge.i.i:                                  ; preds = %.noexc.i25, %_ZN11flatbuffers8IsStructERKNS_4TypeE.exit.thread
+  %10 = phi ptr [ %8, %.noexc.i25 ], [ %5, %_ZN11flatbuffers8IsStructERKNS_4TypeE.exit.thread ] ; 2 uses
+  switch i64 %6, label %13 [
+    i64 1, label %11
+    i64 0, label %_ZN11flatbuffers8IsStructERKNS_4TypeE.exit.thread.a
+  ]
+
+11:                                               ; preds = %._crit_edge.i.i
+  %12 = load i8, ptr %4, align 1, !tbaa !13
+  store i8 %12, ptr %10, align 1, !tbaa !13
   br label %_ZN11flatbuffers8IsStructERKNS_4TypeE.exit.thread.a
 
-_ZN11flatbuffers8IsStructERKNS_4TypeE.exit.thread.a: ; preds = %_ZN11flatbuffers8IsStructERKNS_4TypeE.exit, %bb.f
-  %3 = phi ptr [ @.str.146, %bb.f ], [ %spec.select, %_ZN11flatbuffers8IsStructERKNS_4TypeE.exit ]
-  %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  store ptr %i.aa, ptr %0, align 8, !tbaa !12
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %i.aa, ptr noundef nonnull align 1 dereferenceable(6) %3, i64 6, i1 false)
-  %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 6, ptr %i.ab, align 8, !tbaa !20
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 22
-  store i8 0, ptr %4, align 2, !tbaa !13
+13:                                               ; preds = %._crit_edge.i.i
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %10, ptr nonnull align 1 %4, i64 %6, i1 false)
+  br label %_ZN11flatbuffers8IsStructERKNS_4TypeE.exit.thread.a
+
+_ZN11flatbuffers8IsStructERKNS_4TypeE.exit.thread.a: ; preds = %._crit_edge.i.i, %11, %13
+  %14 = load i64, ptr %2, align 8, !tbaa !23      ; 2 uses
+  %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i64 %14, ptr %i.aa, align 8, !tbaa !20
+  %15 = load ptr, ptr %0, align 8, !tbaa !18
+  %i.ab = getelementptr inbounds nuw i8, ptr %15, i64 %14
+  store i8 0, ptr %i.ab, align 1, !tbaa !13
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #23
   br label %.critedge21
 
 .critedge24:                                      ; preds = %_ZN11flatbuffers3php12PhpGenerator12GenTypeBasicB5cxx11ERKNS_4TypeE.exit
-  %i.ac = load ptr, ptr %2, align 8, !tbaa !18    ; 2 uses
+  %i.ac = load ptr, ptr %3, align 8, !tbaa !18    ; 2 uses
   %i.ad = icmp eq ptr %i.ac, %i.i
   br i1 %i.ad, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
 
@@ -302,7 +335,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %.critedge24, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #23
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #23
   br label %.critedge21
 
 .critedge21:                                      ; preds = %_ZN11flatbuffers8IsStructERKNS_4TypeE.exit.thread.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
@@ -311,7 +344,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %.crit
 bb.g:                                             ; preds = %_ZN11flatbuffers3php12PhpGenerator12GenTypeBasicB5cxx11ERKNS_4TypeE.exit
   %i.ag = landingpad { ptr, i32 }
           cleanup
-  %i.ah = load ptr, ptr %2, align 8, !tbaa !18    ; 2 uses
+  %i.ah = load ptr, ptr %3, align 8, !tbaa !18    ; 2 uses
   %i.ai = icmp eq ptr %i.ah, %i.i
   br i1 %i.ai, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit28, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i26
 
@@ -322,7 +355,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i26
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit28
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit28: ; preds = %bb.g, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i26
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #23
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #23
   resume { ptr, i32 } %i.ag
 }
 

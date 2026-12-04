@@ -205,9 +205,10 @@ bb.bd:                                            ; preds = %"_ZZN12_GLOBAL__N_1
   br label %_ZL24isParenthesizedADLCalleePKN5clang8CallExprE.exit
 
 _ZL24isParenthesizedADLCalleePKN5clang8CallExprE.exit: ; preds = %bb.ay, %_ZNK5clang9NamedDecl16isCXXClassMemberEv.exit.i, %bb.bd
-  %.str.57.sink = phi ptr [ @.str.57, %bb.bd ], [ @.str.56, %_ZNK5clang9NamedDecl16isCXXClassMemberEv.exit.i ], [ @.str.56, %bb.ay ] ; 2 uses
+  %.str.57.sink = phi ptr [ @.str.57, %bb.bd ], [ @.str.56, %_ZNK5clang9NamedDecl16isCXXClassMemberEv.exit.i ], [ @.str.56, %bb.ay ] ; 3 uses
   %i.ho = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.hp = load ptr, ptr %i.ho, align 8, !tbaa !580, !nonnull !139, !align !140 ; 3 uses
+  %25 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.str.57.sink) #27 ; 5 uses
   %i.hq = getelementptr inbounds nuw i8, ptr %i.hp, i64 24
   %i.hr = load ptr, ptr %i.hq, align 8, !tbaa !567
   %i.hs = getelementptr inbounds nuw i8, ptr %i.hp, i64 32 ; 3 uses
@@ -215,22 +216,25 @@ _ZL24isParenthesizedADLCalleePKN5clang8CallExprE.exit: ; preds = %bb.ay, %_ZNK5c
   %i.hu = ptrtoint ptr %i.hr to i64
   %i.hv = ptrtoint ptr %i.ht to i64
   %i.hw = sub i64 %i.hu, %i.hv
-  %25 = icmp ult i64 %i.hw, 2
-  br i1 %25, label %bb.be, label %bb.bf
+  %26 = icmp ugt i64 %25, %i.hw
+  br i1 %26, label %bb.be, label %27
 
 bb.be:                                            ; preds = %_ZL24isParenthesizedADLCalleePKN5clang8CallExprE.exit
-  %i.hx = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %i.hp, ptr noundef nonnull %.str.57.sink, i64 noundef 2) #27 ; 0 uses
+  %i.hx = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %i.hp, ptr noundef nonnull %.str.57.sink, i64 noundef %25) #27 ; 0 uses
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit1459
 
-bb.bf:                                            ; preds = %_ZL24isParenthesizedADLCalleePKN5clang8CallExprE.exit
-  %26 = load i16, ptr %.str.57.sink, align 1
-  store i16 %26, ptr %i.ht, align 1
+27:                                               ; preds = %_ZL24isParenthesizedADLCalleePKN5clang8CallExprE.exit
+  %.not.i2.i = icmp eq i64 %25, 0
+  br i1 %.not.i2.i, label %_ZN4llvm11raw_ostreamlsEPKc.exit1459, label %bb.bf
+
+bb.bf:                                            ; preds = %27
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ht, ptr nonnull align 1 %.str.57.sink, i64 %25, i1 false)
   %i.hy = load ptr, ptr %i.hs, align 8, !tbaa !568
-  %i.hz = getelementptr inbounds nuw i8, ptr %i.hy, i64 2
+  %i.hz = getelementptr inbounds nuw i8, ptr %i.hy, i64 %25
   store ptr %i.hz, ptr %i.hs, align 8, !tbaa !568
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit1459
 
-_ZN4llvm11raw_ostreamlsEPKc.exit1459:             ; preds = %bb.be, %bb.bf
+_ZN4llvm11raw_ostreamlsEPKc.exit1459:             ; preds = %bb.be, %27, %bb.bf
   %i.ia = getelementptr inbounds nuw i8, ptr %i.h, i64 16 ; 2 uses
   %i.ib = load i32, ptr %i.ia, align 8, !tbaa !1160 ; 4 uses
   %i.ic = getelementptr inbounds nuw i8, ptr %i.h, i64 40 ; 2 uses
