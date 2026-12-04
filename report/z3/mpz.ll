@@ -205,16 +205,14 @@ _ZN11mpz_managerILb1EE7big_remERK3mpzS3_RS1_.exit.i: ; preds = %bb.bj, %bb.bi, %
   %.pre197 = load i32, ptr %6, align 8, !tbaa !36
   %.pre198 = load i32, ptr %7, align 8, !tbaa !36
   %.pre199 = load i8, ptr %i.cw, align 4          ; 2 uses
-  %.pre200 = load i8, ptr %i.cy, align 4          ; 2 uses
+  %.pre200 = load i8, ptr %i.cy, align 4
   %.pre201 = load i32, ptr %10, align 8, !tbaa !36
   %.pre202 = load i8, ptr %i.de, align 4
-  %.pre208 = and i8 %.pre199, 1
-  %.pre210 = and i8 %.pre200, 1
+  %.pre210 = and i8 %.pre199, 1
   br label %_ZN11mpz_managerILb1EE3remERK3mpzS3_RS1_.exit
 
 _ZN11mpz_managerILb1EE3remERK3mpzS3_RS1_.exit:    ; preds = %bb.bg, %_ZN11mpz_managerILb1EE7big_remERK3mpzS3_RS1_.exit.i
-  %.pre-phi211 = phi i8 [ 0, %bb.bg ], [ %.pre210, %_ZN11mpz_managerILb1EE7big_remERK3mpzS3_RS1_.exit.i ] ; 2 uses
-  %.pre-phi209 = phi i8 [ 0, %bb.bg ], [ %.pre208, %_ZN11mpz_managerILb1EE7big_remERK3mpzS3_RS1_.exit.i ]
+  %.pre-phi211 = phi i8 [ 0, %bb.bg ], [ %.pre210, %_ZN11mpz_managerILb1EE7big_remERK3mpzS3_RS1_.exit.i ]
   %i.hw = phi i8 [ %i.hr, %bb.bg ], [ %.pre202, %_ZN11mpz_managerILb1EE7big_remERK3mpzS3_RS1_.exit.i ] ; 2 uses
   %i.hx = phi i32 [ %i.hp, %bb.bg ], [ %.pre201, %_ZN11mpz_managerILb1EE7big_remERK3mpzS3_RS1_.exit.i ] ; 3 uses
   %i.hy = phi i8 [ %i.he, %bb.bg ], [ %.pre200, %_ZN11mpz_managerILb1EE7big_remERK3mpzS3_RS1_.exit.i ] ; 2 uses
@@ -226,11 +224,10 @@ _ZN11mpz_managerILb1EE3remERK3mpzS3_RS1_.exit:    ; preds = %bb.bg, %_ZN11mpz_ma
   %i.id = load ptr, ptr %i.cz, align 8, !tbaa !44 ; 2 uses
   store ptr %i.id, ptr %i.cx, align 8, !tbaa !44
   %i.ie = and i8 %i.hz, 2
-  %i.if = and i8 %i.hy, 2
-  %i.ig = and i8 %i.hz, -4
-  %11 = or disjoint i8 %i.if, %i.ig
-  %i.ih = and i8 %i.hy, -4
-  %i.ii = or disjoint i8 %11, %.pre-phi211        ; 3 uses
+  %i.if = and i8 %i.hz, -4
+  %i.ig = and i8 %i.hy, -4
+  %i.ih = and i8 %i.hy, 3
+  %i.ii = or disjoint i8 %i.ih, %i.if             ; 3 uses
   store i8 %i.ii, ptr %i.cw, align 4
   store i32 %i.hx, ptr %7, align 8, !tbaa !36
   store i32 %i.ib, ptr %10, align 8, !tbaa !36
@@ -240,15 +237,14 @@ _ZN11mpz_managerILb1EE3remERK3mpzS3_RS1_.exit:    ; preds = %bb.bg, %_ZN11mpz_ma
   %i.ik = and i8 %i.hw, -4
   %i.il = or disjoint i8 %i.ik, %i.ie
   %i.im = and i8 %i.hw, 3
-  %i.in = or disjoint i8 %i.ih, %i.im             ; 2 uses
+  %i.in = or disjoint i8 %i.im, %i.ig             ; 2 uses
   store i8 %i.in, ptr %i.cy, align 4
-  %i.io = or disjoint i8 %i.il, %.pre-phi209
+  %i.io = or disjoint i8 %i.il, %.pre-phi211
   store i8 %i.io, ptr %i.de, align 4
   %i.ip = icmp eq i32 %i.hx, 0
   br i1 %i.ip, label %._crit_edge191, label %bb.bf, !llvm.loop !152
 
 ._crit_edge191:                                   ; preds = %_ZN11mpz_managerILb1EE3remERK3mpzS3_RS1_.exit, %.preheader.._crit_edge191_crit_edge
-  %.pre-phi = phi i8 [ 1, %.preheader.._crit_edge191_crit_edge ], [ %.pre-phi211, %_ZN11mpz_managerILb1EE3remERK3mpzS3_RS1_.exit ]
   %i.iq = phi i8 [ %i.fn, %.preheader.._crit_edge191_crit_edge ], [ %i.ii, %_ZN11mpz_managerILb1EE3remERK3mpzS3_RS1_.exit ] ; 2 uses
   %i.ir = phi ptr [ %.pre204, %.preheader.._crit_edge191_crit_edge ], [ %i.id, %_ZN11mpz_managerILb1EE3remERK3mpzS3_RS1_.exit ]
   %i.is = phi i32 [ %.pre203, %.preheader.._crit_edge191_crit_edge ], [ %i.ia, %_ZN11mpz_managerILb1EE3remERK3mpzS3_RS1_.exit ]
@@ -261,14 +257,13 @@ _ZN11mpz_managerILb1EE3remERK3mpzS3_RS1_.exit:    ; preds = %bb.bg, %_ZN11mpz_ma
   store ptr %i.iv, ptr %i.cx, align 8, !tbaa !44
   %i.iw = getelementptr inbounds nuw i8, ptr %3, i64 4 ; 2 uses
   %i.ix = load i8, ptr %i.iw, align 4             ; 2 uses
-  %i.iy = and i8 %i.iq, 2
-  %i.iz = and i8 %i.ix, -4
-  %12 = or disjoint i8 %i.iy, %i.iz
-  %i.ja = and i8 %i.iq, -4
-  %i.jb = or disjoint i8 %12, %.pre-phi
+  %i.iy = and i8 %i.ix, -4
+  %i.iz = and i8 %i.iq, -4
+  %i.ja = and i8 %i.iq, 3
+  %i.jb = or disjoint i8 %i.ja, %i.iy
   store i8 %i.jb, ptr %i.iw, align 4
   %i.jc = and i8 %i.ix, 3
-  %i.jd = or disjoint i8 %i.ja, %i.jc
+  %i.jd = or disjoint i8 %i.iz, %i.jc
   store i8 %i.jd, ptr %i.cw, align 4
   br label %_ZN11mpz_managerILb1EE3setER3mpzj.exit102
 
@@ -379,7 +374,7 @@ _ZN11mpz_managerILb1EE3remERK3mpzS3_RS1_.exit105: ; preds = %._crit_edge.thread,
   %i.kz = load i8, ptr %i.da, align 4             ; 2 uses
   %i.la = and i8 %i.kz, -4
   %i.lb = and i8 %i.kz, 3
-  %i.lc = or disjoint i8 %i.ku, %i.lb             ; 2 uses
+  %i.lc = or disjoint i8 %i.lb, %i.ku             ; 2 uses
   store i8 %i.lc, ptr %i.cy, align 4
   %i.ld = and i8 %i.kr, 3
   %i.le = or disjoint i8 %i.la, %i.ld
@@ -782,7 +777,7 @@ define weak_odr hidden noundef zeroext i1 @_ZN11mpz_managerILb1EE4rootER3mpzj(pt
 bb.a:
   %3 = alloca %class.mpz, align 8                 ; 18 uses
   %4 = alloca %class.mpz, align 8                 ; 18 uses
-  %5 = alloca %class.mpz, align 8                 ; 22 uses
+  %5 = alloca %class.mpz, align 8                 ; 21 uses
   %6 = alloca %class.mpz, align 8                 ; 8 uses
   %7 = alloca %class.mpz, align 8                 ; 6 uses
   %8 = alloca %class.mpz, align 8                 ; 6 uses
@@ -1185,7 +1180,6 @@ bb.an:                                            ; preds = %bb.al
 
 bb.ao:                                            ; preds = %bb.an
   %i.hi = load i32, ptr %3, align 8, !tbaa !36
-  store i32 %i.hi, ptr %5, align 8, !tbaa !36
   store i32 %i.hh, ptr %3, align 8, !tbaa !36
   %i.hj = load ptr, ptr %i.h, align 8, !tbaa !44
   %i.hk = load ptr, ptr %i.d, align 8, !tbaa !44
@@ -1203,7 +1197,6 @@ bb.ao:                                            ; preds = %bb.an
 
 bb.ap:                                            ; preds = %bb.an
   %i.ht = load i32, ptr %4, align 8, !tbaa !36
-  store i32 %i.ht, ptr %5, align 8, !tbaa !36
   store i32 %i.hh, ptr %4, align 8, !tbaa !36
   %i.hu = load ptr, ptr %i.h, align 8, !tbaa !44
   %i.hv = load ptr, ptr %i.f, align 8, !tbaa !44
@@ -1220,8 +1213,10 @@ bb.ap:                                            ; preds = %bb.an
   br label %bb.aq
 
 bb.aq:                                            ; preds = %bb.ap, %bb.ao
+  %.sink40 = phi i32 [ %i.hi, %bb.ao ], [ %i.ht, %bb.ap ]
   %.sink40.a = phi ptr [ %i.hk, %bb.ao ], [ %i.hv, %bb.ap ]
   %.sink = phi i8 [ %i.hq, %bb.ao ], [ %i.ib, %bb.ap ]
+  store i32 %.sink40, ptr %5, align 8, !tbaa !36
   store ptr %.sink40.a, ptr %i.h, align 8, !tbaa !44
   store i8 %.sink, ptr %i.g, align 4
   br label %.preheader, !llvm.loop !208
@@ -1624,16 +1619,14 @@ _ZN11mpz_managerILb0EE7big_remERK3mpzS3_RS1_.exit.i: ; preds = %bb.bj, %bb.bi, %
   %.pre197 = load i32, ptr %6, align 8, !tbaa !36
   %.pre198 = load i32, ptr %7, align 8, !tbaa !36
   %.pre199 = load i8, ptr %i.cw, align 4          ; 2 uses
-  %.pre200 = load i8, ptr %i.cy, align 4          ; 2 uses
+  %.pre200 = load i8, ptr %i.cy, align 4
   %.pre201 = load i32, ptr %10, align 8, !tbaa !36
   %.pre202 = load i8, ptr %i.de, align 4
-  %.pre208 = and i8 %.pre199, 1
-  %.pre210 = and i8 %.pre200, 1
+  %.pre210 = and i8 %.pre199, 1
   br label %_ZN11mpz_managerILb0EE3remERK3mpzS3_RS1_.exit
 
 _ZN11mpz_managerILb0EE3remERK3mpzS3_RS1_.exit:    ; preds = %bb.bg, %_ZN11mpz_managerILb0EE7big_remERK3mpzS3_RS1_.exit.i
-  %.pre-phi211 = phi i8 [ 0, %bb.bg ], [ %.pre210, %_ZN11mpz_managerILb0EE7big_remERK3mpzS3_RS1_.exit.i ] ; 2 uses
-  %.pre-phi209 = phi i8 [ 0, %bb.bg ], [ %.pre208, %_ZN11mpz_managerILb0EE7big_remERK3mpzS3_RS1_.exit.i ]
+  %.pre-phi211 = phi i8 [ 0, %bb.bg ], [ %.pre210, %_ZN11mpz_managerILb0EE7big_remERK3mpzS3_RS1_.exit.i ]
   %i.ib = phi i8 [ %i.hr, %bb.bg ], [ %.pre202, %_ZN11mpz_managerILb0EE7big_remERK3mpzS3_RS1_.exit.i ] ; 2 uses
   %i.ic = phi i32 [ %i.hp, %bb.bg ], [ %.pre201, %_ZN11mpz_managerILb0EE7big_remERK3mpzS3_RS1_.exit.i ] ; 3 uses
   %i.id = phi i8 [ %i.he, %bb.bg ], [ %.pre200, %_ZN11mpz_managerILb0EE7big_remERK3mpzS3_RS1_.exit.i ] ; 2 uses
@@ -1645,11 +1638,10 @@ _ZN11mpz_managerILb0EE3remERK3mpzS3_RS1_.exit:    ; preds = %bb.bg, %_ZN11mpz_ma
   %i.ii = load ptr, ptr %i.cz, align 8, !tbaa !44 ; 2 uses
   store ptr %i.ii, ptr %i.cx, align 8, !tbaa !44
   %i.ij = and i8 %i.ie, 2
-  %i.ik = and i8 %i.id, 2
-  %i.il = and i8 %i.ie, -4
-  %11 = or disjoint i8 %i.ik, %i.il
-  %i.im = and i8 %i.id, -4
-  %i.in = or disjoint i8 %11, %.pre-phi211        ; 3 uses
+  %i.ik = and i8 %i.ie, -4
+  %i.il = and i8 %i.id, -4
+  %i.im = and i8 %i.id, 3
+  %i.in = or disjoint i8 %i.im, %i.ik             ; 3 uses
   store i8 %i.in, ptr %i.cw, align 4
   store i32 %i.ic, ptr %7, align 8, !tbaa !36
   store i32 %i.ig, ptr %10, align 8, !tbaa !36
@@ -1659,15 +1651,14 @@ _ZN11mpz_managerILb0EE3remERK3mpzS3_RS1_.exit:    ; preds = %bb.bg, %_ZN11mpz_ma
   %i.ip = and i8 %i.ib, -4
   %i.iq = or disjoint i8 %i.ip, %i.ij
   %i.ir = and i8 %i.ib, 3
-  %i.is = or disjoint i8 %i.im, %i.ir             ; 2 uses
+  %i.is = or disjoint i8 %i.ir, %i.il             ; 2 uses
   store i8 %i.is, ptr %i.cy, align 4
-  %i.it = or disjoint i8 %i.iq, %.pre-phi209
+  %i.it = or disjoint i8 %i.iq, %.pre-phi211
   store i8 %i.it, ptr %i.de, align 4
   %i.iu = icmp eq i32 %i.ic, 0
   br i1 %i.iu, label %._crit_edge191, label %bb.bf, !llvm.loop !238
 
 ._crit_edge191:                                   ; preds = %_ZN11mpz_managerILb0EE3remERK3mpzS3_RS1_.exit, %.preheader.._crit_edge191_crit_edge
-  %.pre-phi = phi i8 [ 1, %.preheader.._crit_edge191_crit_edge ], [ %.pre-phi211, %_ZN11mpz_managerILb0EE3remERK3mpzS3_RS1_.exit ]
   %i.iv = phi i8 [ %i.fn, %.preheader.._crit_edge191_crit_edge ], [ %i.in, %_ZN11mpz_managerILb0EE3remERK3mpzS3_RS1_.exit ] ; 2 uses
   %i.iw = phi ptr [ %.pre204, %.preheader.._crit_edge191_crit_edge ], [ %i.ii, %_ZN11mpz_managerILb0EE3remERK3mpzS3_RS1_.exit ]
   %i.ix = phi i32 [ %.pre203, %.preheader.._crit_edge191_crit_edge ], [ %i.if, %_ZN11mpz_managerILb0EE3remERK3mpzS3_RS1_.exit ]
@@ -1680,14 +1671,13 @@ _ZN11mpz_managerILb0EE3remERK3mpzS3_RS1_.exit:    ; preds = %bb.bg, %_ZN11mpz_ma
   store ptr %i.ja, ptr %i.cx, align 8, !tbaa !44
   %i.jb = getelementptr inbounds nuw i8, ptr %3, i64 4 ; 2 uses
   %i.jc = load i8, ptr %i.jb, align 4             ; 2 uses
-  %i.jd = and i8 %i.iv, 2
-  %i.je = and i8 %i.jc, -4
-  %12 = or disjoint i8 %i.jd, %i.je
-  %i.jf = and i8 %i.iv, -4
-  %i.jg = or disjoint i8 %12, %.pre-phi
+  %i.jd = and i8 %i.jc, -4
+  %i.je = and i8 %i.iv, -4
+  %i.jf = and i8 %i.iv, 3
+  %i.jg = or disjoint i8 %i.jf, %i.jd
   store i8 %i.jg, ptr %i.jb, align 4
   %i.jh = and i8 %i.jc, 3
-  %i.ji = or disjoint i8 %i.jf, %i.jh
+  %i.ji = or disjoint i8 %i.je, %i.jh
   store i8 %i.ji, ptr %i.cw, align 4
   br label %_ZN11mpz_managerILb0EE3setER3mpzj.exit102
 
@@ -1803,7 +1793,7 @@ _ZN11mpz_managerILb0EE3remERK3mpzS3_RS1_.exit105: ; preds = %._crit_edge.thread,
   %i.lj = load i8, ptr %i.da, align 4             ; 2 uses
   %i.lk = and i8 %i.lj, -4
   %i.ll = and i8 %i.lj, 3
-  %i.lm = or disjoint i8 %i.le, %i.ll             ; 2 uses
+  %i.lm = or disjoint i8 %i.ll, %i.le             ; 2 uses
   store i8 %i.lm, ptr %i.cy, align 4
   %i.ln = and i8 %i.lb, 3
   %i.lo = or disjoint i8 %i.lk, %i.ln
@@ -2206,7 +2196,7 @@ define weak_odr hidden noundef zeroext i1 @_ZN11mpz_managerILb0EE4rootER3mpzj(pt
 bb.a:
   %3 = alloca %class.mpz, align 8                 ; 18 uses
   %4 = alloca %class.mpz, align 8                 ; 18 uses
-  %5 = alloca %class.mpz, align 8                 ; 22 uses
+  %5 = alloca %class.mpz, align 8                 ; 21 uses
   %6 = alloca %class.mpz, align 8                 ; 8 uses
   %7 = alloca %class.mpz, align 8                 ; 6 uses
   %8 = alloca %class.mpz, align 8                 ; 6 uses
@@ -2609,7 +2599,6 @@ bb.an:                                            ; preds = %bb.al
 
 bb.ao:                                            ; preds = %bb.an
   %i.hi = load i32, ptr %3, align 8, !tbaa !36
-  store i32 %i.hi, ptr %5, align 8, !tbaa !36
   store i32 %i.hh, ptr %3, align 8, !tbaa !36
   %i.hj = load ptr, ptr %i.h, align 8, !tbaa !44
   %i.hk = load ptr, ptr %i.d, align 8, !tbaa !44
@@ -2627,7 +2616,6 @@ bb.ao:                                            ; preds = %bb.an
 
 bb.ap:                                            ; preds = %bb.an
   %i.ht = load i32, ptr %4, align 8, !tbaa !36
-  store i32 %i.ht, ptr %5, align 8, !tbaa !36
   store i32 %i.hh, ptr %4, align 8, !tbaa !36
   %i.hu = load ptr, ptr %i.h, align 8, !tbaa !44
   %i.hv = load ptr, ptr %i.f, align 8, !tbaa !44
@@ -2644,8 +2632,10 @@ bb.ap:                                            ; preds = %bb.an
   br label %bb.aq
 
 bb.aq:                                            ; preds = %bb.ap, %bb.ao
+  %.sink40 = phi i32 [ %i.hi, %bb.ao ], [ %i.ht, %bb.ap ]
   %.sink40.a = phi ptr [ %i.hk, %bb.ao ], [ %i.hv, %bb.ap ]
   %.sink = phi i8 [ %i.hq, %bb.ao ], [ %i.ib, %bb.ap ]
+  store i32 %.sink40, ptr %5, align 8, !tbaa !36
   store ptr %.sink40.a, ptr %i.h, align 8, !tbaa !44
   store i8 %.sink, ptr %i.g, align 4
   br label %.preheader, !llvm.loop !294

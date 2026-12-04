@@ -205,15 +205,11 @@ _ZN13mpzzp_manager2ltERK3mpzS2_.exit66._crit_edge: ; preds = %_ZN13mpzzp_manager
   %.pre77 = load i32, ptr %3, align 8, !tbaa !52
   %.pre78 = load i32, ptr %i.k, align 8, !tbaa !52
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %3, i64 4
-  %.pre79 = load i8, ptr %.phi.trans.insert, align 4 ; 2 uses
-  %.pre80 = load i8, ptr %i.l, align 4            ; 2 uses
-  %.pre81 = and i8 %.pre79, 1
-  %.pre82 = and i8 %.pre80, 1
+  %.pre79 = load i8, ptr %.phi.trans.insert, align 4
+  %.pre80 = load i8, ptr %i.l, align 4
   br label %bb.am
 
 bb.am:                                            ; preds = %_ZN13mpzzp_manager2ltERK3mpzS2_.exit66._crit_edge, %.split72
-  %.pre-phi83 = phi i8 [ %.pre82, %_ZN13mpzzp_manager2ltERK3mpzS2_.exit66._crit_edge ], [ 0, %.split72 ]
-  %.pre-phi = phi i8 [ %.pre81, %_ZN13mpzzp_manager2ltERK3mpzS2_.exit66._crit_edge ], [ 0, %.split72 ]
   %i.eg = phi i8 [ %.pre80, %_ZN13mpzzp_manager2ltERK3mpzS2_.exit66._crit_edge ], [ %i.du, %.split72 ] ; 2 uses
   %i.eh = phi i8 [ %.pre79, %_ZN13mpzzp_manager2ltERK3mpzS2_.exit66._crit_edge ], [ %i.dy, %.split72 ] ; 2 uses
   %i.ei = phi i32 [ %.pre78, %_ZN13mpzzp_manager2ltERK3mpzS2_.exit66._crit_edge ], [ %i.eb, %.split72 ]
@@ -226,15 +222,13 @@ bb.am:                                            ; preds = %_ZN13mpzzp_manager2
   store ptr %i.em, ptr %i.ek, align 8, !tbaa !62
   store ptr %i.el, ptr %i.m, align 8, !tbaa !62
   %i.en = getelementptr inbounds nuw i8, ptr %3, i64 4
-  %11 = and i8 %i.eh, 2
-  %i.eo = and i8 %i.eg, 2
-  %i.ep = and i8 %i.eh, -4
-  %12 = or disjoint i8 %i.eo, %i.ep
-  %i.eq = and i8 %i.eg, -4
-  %i.er = or disjoint i8 %i.eq, %11
-  %13 = or disjoint i8 %12, %.pre-phi83
-  store i8 %13, ptr %i.en, align 4
-  %i.es = or disjoint i8 %i.er, %.pre-phi
+  %i.eo = and i8 %i.eh, -4
+  %i.ep = and i8 %i.eg, -4
+  %i.eq = and i8 %i.eg, 3
+  %i.er = or disjoint i8 %i.eq, %i.eo
+  store i8 %i.er, ptr %i.en, align 4
+  %11 = and i8 %i.eh, 3
+  %i.es = or disjoint i8 %i.ep, %11
   store i8 %i.es, ptr %i.l, align 4
   br label %bb.ap
 
