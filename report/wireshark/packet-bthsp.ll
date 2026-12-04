@@ -204,17 +204,17 @@ bb.a:
   %i.k = alloca i32, align 4                      ; 4 uses
   %i.l = alloca i32, align 4                      ; 4 uses
   %i.m = alloca ptr, align 8                      ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
   store i32 0, ptr %i.a, align 4
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #10
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #10
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #10
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #10
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #10
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #10
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #10
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #10
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #10
+  call void @llvm.lifetime.start.p0(ptr nonnull %4) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #9
   %i.n = getelementptr i8, ptr %1, i64 368
   %i.o = load ptr, ptr %i.n, align 8
   %i.p = tail call ptr @wmem_list_tail(ptr noundef %i.o)
@@ -317,9 +317,9 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   br label %.thread318
 
 bb.j:                                             ; preds = %bb.f
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.j) #10
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.k) #10
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.l) #10
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.j) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.k) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.l) #9
   store i32 1, ptr %i.j, align 4
   store i32 3, ptr %i.k, align 4
   %i.bc = lshr i32 %i.am, 1
@@ -491,9 +491,9 @@ bb.ad:                                            ; preds = %bb.ac
   br label %.thread320
 
 .thread320:                                       ; preds = %.thread320.sink.split, %bb.o, %bb.p, %bb.t, %bb.s, %bb.r, %bb.q, %bb.m, %bb.l, %bb.k, %bb.j
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.l) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.k) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.l) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.k) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #9
   %.pre = load i32, ptr %i.a, align 4
   br label %.thread318
 
@@ -643,7 +643,7 @@ bb.aq:                                            ; preds = %bb.ap, %bb.ao
   store i32 0, ptr %i.fe, align 16
   store ptr null, ptr %i.ff, align 8
   %i.ge = call ptr @wmem_file_scope()
-  %i.gf = call noalias dereferenceable_or_null(64) ptr @wmem_alloc(ptr noundef %i.ge, i64 noundef 64) #11 ; 11 uses
+  %i.gf = call noalias dereferenceable_or_null(64) ptr @wmem_alloc(ptr noundef %i.ge, i64 noundef 64) #10 ; 11 uses
   %i.gg = load i32, ptr %i.b, align 4
   store i32 %i.gg, ptr %i.gf, align 8
   %i.gh = load i32, ptr %i.c, align 4
@@ -681,7 +681,7 @@ bb.as:                                            ; preds = %bb.aq, %bb.ar
   %i.gz = call ptr @wmem_file_scope()
   %i.ha = load i32, ptr %i.gy, align 8
   %i.hb = zext i32 %i.ha to i64
-  %i.hc = call noalias ptr @wmem_alloc(ptr noundef %i.gz, i64 noundef %i.hb) #11 ; 2 uses
+  %i.hc = call noalias ptr @wmem_alloc(ptr noundef %i.gz, i64 noundef %i.hb) #10 ; 2 uses
   %i.hd = getelementptr i8, ptr %i.gf, i64 32
   store ptr %i.hc, ptr %i.hd, align 8
   %i.he = getelementptr i8, ptr %i.gf, i64 40
@@ -997,7 +997,7 @@ bb.bw:                                            ; preds = %bb.bv
   %i.mi = getelementptr i8, ptr %1, i64 416
   %i.mj = load ptr, ptr %i.mi, align 8
   %i.mk = zext i32 %i.mh to i64                   ; 5 uses
-  %i.ml = call noalias ptr @wmem_alloc(ptr noundef %i.mj, i64 noundef %i.mk) #11 ; 5 uses
+  %i.ml = call noalias ptr @wmem_alloc(ptr noundef %i.mj, i64 noundef %i.mk) #10 ; 5 uses
   %i.mm = load i32, ptr %i.mb, align 8
   %i.mn = icmp eq i32 %i.mm, 1
   br i1 %i.mn, label %bb.bx, label %.preheader339.preheader
@@ -1016,7 +1016,7 @@ bb.bx:                                            ; preds = %bb.bw
   %i.my = select i1 %i.mx, i64 0, i64 %i.mw       ; 2 uses
   %i.mz = icmp ne i64 %i.my, -1
   call void @llvm.assume(i1 %i.mz)
-  %i.na = call ptr @__memcpy_chk(ptr noundef %i.ms, ptr noundef %i.mu, i64 noundef range(i64 0, 4294967296) %i.mv, i64 noundef %i.my) #10, !alias.scope !26 ; 0 uses
+  %i.na = call ptr @__memcpy_chk(ptr noundef %i.ms, ptr noundef %i.mu, i64 noundef range(i64 0, 4294967296) %i.mv, i64 noundef %i.my) #9, !alias.scope !26 ; 0 uses
   %i.nb = getelementptr i8, ptr %i.lh, i64 40
   %i.nc = load ptr, ptr %i.nb, align 8            ; 2 uses
   %.not299 = icmp eq ptr %i.nc, null
@@ -1049,7 +1049,7 @@ bb.by:                                            ; preds = %.preheader339
   %i.np = select i1 %i.no, i64 0, i64 %i.nn       ; 2 uses
   %i.nq = icmp ne i64 %i.np, -1
   call void @llvm.assume(i1 %i.nq)
-  %i.nr = call ptr @__memcpy_chk(ptr noundef %i.nj, ptr noundef %i.nl, i64 noundef range(i64 0, 4294967296) %i.nm, i64 noundef %i.np) #10, !alias.scope !27 ; 0 uses
+  %i.nr = call ptr @__memcpy_chk(ptr noundef %i.nj, ptr noundef %i.nl, i64 noundef range(i64 0, 4294967296) %i.nm, i64 noundef %i.np) #9, !alias.scope !27 ; 0 uses
   %i.ns = getelementptr i8, ptr %.2272349, i64 40
   %i.nt = load ptr, ptr %i.ns, align 8            ; 2 uses
   %.not300 = icmp eq ptr %i.nt, null
@@ -1080,7 +1080,7 @@ bb.bz:                                            ; preds = %.critedge13
   %i.om = select i1 %i.ol, i64 0, i64 %i.ok       ; 2 uses
   %i.on = icmp ne i64 %i.om, -1
   call void @llvm.assume(i1 %i.on)
-  %i.oo = call ptr @__memcpy_chk(ptr noundef %i.oe, ptr noundef %i.oi, i64 noundef range(i64 0, 4294967296) %i.oj, i64 noundef %i.om) #10, !alias.scope !28 ; 0 uses
+  %i.oo = call ptr @__memcpy_chk(ptr noundef %i.oe, ptr noundef %i.oi, i64 noundef range(i64 0, 4294967296) %i.oj, i64 noundef %i.om) #9, !alias.scope !28 ; 0 uses
   br label %.critedge311
 
 .critedge310:                                     ; preds = %.critedge13
@@ -1095,7 +1095,7 @@ bb.bz:                                            ; preds = %.critedge13
   %i.ox = select i1 %i.ow, i64 0, i64 %i.ov       ; 2 uses
   %i.oy = icmp ne i64 %i.ox, -1
   call void @llvm.assume(i1 %i.oy)
-  %i.oz = call ptr @__memcpy_chk(ptr noundef %i.or, ptr noundef %i.ot, i64 noundef range(i64 0, 4294967296) %i.ou, i64 noundef %i.ox) #10, !alias.scope !29 ; 0 uses
+  %i.oz = call ptr @__memcpy_chk(ptr noundef %i.or, ptr noundef %i.ot, i64 noundef range(i64 0, 4294967296) %i.ou, i64 noundef %i.ox) #9, !alias.scope !29 ; 0 uses
   br label %.critedge311
 
 .critedge311:                                     ; preds = %bb.by, %bb.bz, %.critedge310, %bb.bx
@@ -1174,7 +1174,7 @@ bb.ce:                                            ; preds = %bb.cd
   br label %proto_item_set_generated.exit314
 
 proto_item_set_generated.exit314:                 ; preds = %bb.cc, %bb.cd, %bb.ce
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.m) #10
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.m) #9
   %i.qe = load i32, ptr @hf_fragment, align 4
   %i.qf = getelementptr i8, ptr %1, i64 416
   %i.qg = load ptr, ptr %i.qf, align 8
@@ -1183,21 +1183,21 @@ proto_item_set_generated.exit314:                 ; preds = %bb.cc, %bb.cd, %bb.
   %i.qj = load ptr, ptr %i.m, align 8
   call void (ptr, i32, ptr, ...) @col_append_fstr(ptr noundef %i.qi, i32 noundef 25, ptr noundef @.str.74, ptr noundef %i.qj)
   %i.qk = call i32 @tvb_captured_length(ptr noundef %0)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.m) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.m) #9
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.lr.ph356, %.preheader, %proto_item_set_generated.exit314, %._crit_edge, %bb.ag
   %.0277 = phi i32 [ %i.ek, %bb.ag ], [ %i.qk, %proto_item_set_generated.exit314 ], [ %i.pr, %._crit_edge ], [ 0, %.preheader ], [ %i.pt, %.lr.ph356 ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
   ret i32 %.0277
 }
 
@@ -1309,7 +1309,7 @@ declare ptr @add_new_data_source(ptr noundef, ptr noundef, ptr noundef) local_un
 define internal fastcc i32 @dissect_at_command(ptr noundef %0, ptr noundef %1, ptr noundef %2, i32 noundef %3, i32 noundef %4, i32 noundef %5) unnamed_addr #0 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
   %i.b = tail call i32 @tvb_reported_length_remaining(ptr noundef %0, i32 noundef %3) ; 10 uses
   %i.c = icmp slt i32 %i.b, 1
   br i1 %i.c, label %bb.b, label %bb.c
@@ -1335,7 +1335,7 @@ bb.d:                                             ; preds = %bb.c
   %i.h = load ptr, ptr %i.g, align 8
   %i.i = add nuw i32 %i.b, 1
   %i.j = sext i32 %i.i to i64                     ; 2 uses
-  %i.k = tail call noalias ptr @wmem_alloc(ptr noundef %i.h, i64 noundef %i.j) #11 ; 3 uses
+  %i.k = tail call noalias ptr @wmem_alloc(ptr noundef %i.h, i64 noundef %i.j) #10 ; 3 uses
   %i.l = zext nneg i32 %i.b to i64                ; 3 uses
   %i.m = tail call ptr @tvb_memcpy(ptr noundef %0, ptr noundef %i.k, i32 noundef %3, i64 noundef %i.l) ; 0 uses
   %i.n = getelementptr i8, ptr %i.k, i64 %i.l
@@ -1348,7 +1348,7 @@ bb.e:                                             ; preds = %._crit_edge621, %bb
   %.0381 = phi ptr [ null, %._crit_edge621 ], [ %i.k, %bb.d ] ; 2 uses
   %i.o = getelementptr i8, ptr %1, i64 416        ; 2 uses
   %i.p = load ptr, ptr %i.o, align 8
-  %i.q = tail call noalias ptr @wmem_alloc(ptr noundef %i.p, i64 noundef %.pre-phi625) #11 ; 13 uses
+  %i.q = tail call noalias ptr @wmem_alloc(ptr noundef %i.p, i64 noundef %.pre-phi625) #10 ; 13 uses
   %i.r = tail call ptr @tvb_memcpy(ptr noundef %0, ptr noundef %i.q, i32 noundef %3, i64 noundef %.pre-phi627) ; 0 uses
   %i.s = getelementptr i8, ptr %i.q, i64 %.pre-phi627
   store i8 0, ptr %i.s, align 1
@@ -1365,11 +1365,11 @@ bb.e:                                             ; preds = %._crit_edge621, %bb
   %i.w = phi ptr [ %i.ai, %.lr.ph.split.us ], [ %i.q, %.lr.ph ]
   %i.x = phi i64 [ %i.ah, %.lr.ph.split.us ], [ 0, %.lr.ph ]
   %.0376535.us = phi i32 [ %i.ag, %.lr.ph.split.us ], [ 0, %.lr.ph ]
-  %i.y = tail call signext i8 @g_ascii_toupper(i8 noundef signext %i.v) #12
+  %i.y = tail call signext i8 @g_ascii_toupper(i8 noundef signext %i.v) #11
   store i8 %i.y, ptr %i.w, align 1
   %i.z = getelementptr i8, ptr %.0381, i64 %i.x   ; 3 uses
   %i.aa = load i8, ptr %i.z, align 1
-  %i.ab = tail call signext i8 @g_ascii_toupper(i8 noundef signext %i.aa) #12 ; 3 uses
+  %i.ab = tail call signext i8 @g_ascii_toupper(i8 noundef signext %i.aa) #11 ; 3 uses
   store i8 %i.ab, ptr %i.z, align 1
   %i.ac = zext i8 %i.ab to i64
   %i.ad = getelementptr [2 x i8], ptr %i.u, i64 %i.ac
@@ -1389,7 +1389,7 @@ bb.e:                                             ; preds = %._crit_edge621, %bb
   %i.ak = phi i8 [ %i.aq, %.lr.ph.split ], [ %i.t, %.lr.ph ]
   %i.al = phi ptr [ %i.ap, %.lr.ph.split ], [ %i.q, %.lr.ph ]
   %.0376535 = phi i32 [ %i.an, %.lr.ph.split ], [ 0, %.lr.ph ]
-  %i.am = tail call signext i8 @g_ascii_toupper(i8 noundef signext %i.ak) #12
+  %i.am = tail call signext i8 @g_ascii_toupper(i8 noundef signext %i.ak) #11
   store i8 %i.am, ptr %i.al, align 1
   %i.an = add i32 %.0376535, 1                    ; 2 uses
   %i.ao = sext i32 %i.an to i64
@@ -1548,12 +1548,10 @@ bb.k:                                             ; preds = %.lr.ph542
   br i1 %.not425.5, label %.thread450, label %bb.l
 
 bb.l:                                             ; preds = %.preheader513.5, %.preheader513.4, %.preheader513.3, %.preheader513.2, %.preheader513.1, %.preheader513.preheader
-  %.lcssa608 = phi ptr [ @.str.84, %.preheader513.preheader ], [ @.str.86, %.preheader513.1 ], [ @.str.88, %.preheader513.2 ], [ @.str.90, %.preheader513.3 ], [ @.str.91, %.preheader513.4 ], [ @.str.93, %.preheader513.5 ]
+  %.lcssa608 = phi i32 [ 4, %.preheader513.preheader ], [ 4, %.preheader513.1 ], [ 5, %.preheader513.2 ], [ 5, %.preheader513.3 ], [ 4, %.preheader513.4 ], [ 2, %.preheader513.5 ]
   %.0372554.lcssa = phi ptr [ @at_cmds, %.preheader513.preheader ], [ getelementptr inbounds nuw (i8, ptr @at_cmds, i64 32), %.preheader513.1 ], [ getelementptr inbounds nuw (i8, ptr @at_cmds, i64 64), %.preheader513.2 ], [ getelementptr inbounds nuw (i8, ptr @at_cmds, i64 96), %.preheader513.3 ], [ getelementptr inbounds nuw (i8, ptr @at_cmds, i64 128), %.preheader513.4 ], [ getelementptr inbounds nuw (i8, ptr @at_cmds, i64 160), %.preheader513.5 ] ; 3 uses
   %i.ci = load i32, ptr @hf_at_cmd, align 4
-  %6 = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.lcssa608) #13
-  %7 = trunc i64 %6 to i32
-  %i.cj = tail call ptr @proto_tree_add_item(ptr noundef %i.au, i32 noundef %i.ci, ptr noundef %0, i32 noundef %.1386, i32 noundef %7, i32 noundef 0) ; 3 uses
+  %i.cj = tail call ptr @proto_tree_add_item(ptr noundef %i.au, i32 noundef %i.ci, ptr noundef %0, i32 noundef %.1386, i32 noundef %.lcssa608, i32 noundef 0) ; 3 uses
   %i.ck = getelementptr i8, ptr %.0372554.lcssa, i64 8
   %i.cl = load ptr, ptr %i.ck, align 8
   tail call void (ptr, ptr, ...) @proto_item_append_text(ptr noundef %i.cj, ptr noundef @.str.77, ptr noundef %i.cl)
@@ -1956,7 +1954,7 @@ bb.bb:                                            ; preds = %bb.ba
 
 proto_item_set_generated.exit:                    ; preds = %bb.bb, %bb.ba, %bb.az, %bb.ay, %bb.b
   %.0 = phi i32 [ %i.d, %bb.b ], [ %.7392507, %bb.ay ], [ %.7392507, %bb.az ], [ %.7392507, %bb.ba ], [ %.7392507, %bb.bb ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
   ret i32 %.0
 }
 
@@ -1984,9 +1982,6 @@ declare ptr @g_strstr_len(ptr noundef, i64 noundef, ptr noundef) local_unnamed_a
 ; Function Attrs: null_pointer_is_valid
 declare i32 @g_str_has_prefix(ptr noundef, ptr noundef) local_unnamed_addr #2
 
-; Function Attrs: mustprogress nocallback nofree nosync nounwind null_pointer_is_valid willreturn memory(argmem: read)
-declare i64 @strlen(ptr noundef captures(none)) local_unnamed_addr #6
-
 ; Function Attrs: null_pointer_is_valid
 declare void @proto_item_append_text(ptr noundef, ptr noundef, ...) local_unnamed_addr #2
 
@@ -2003,7 +1998,7 @@ declare i32 @g_strcmp0(ptr noundef, ptr noundef) local_unnamed_addr #2
 declare void @proto_item_set_len(ptr noundef, i32 noundef) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind null_pointer_is_valid sspstrong willreturn memory(none) uwtable
-define internal noundef zeroext i1 @check_vgs(i32 noundef %0, i16 noundef zeroext %1) #7 {
+define internal noundef zeroext i1 @check_vgs(i32 noundef %0, i16 noundef zeroext %1) #6 {
 bb.a:
   %i.a = icmp eq i32 %0, 2
   %i.b = icmp eq i16 %1, 61
@@ -2044,13 +2039,13 @@ check_vgs.exit:                                   ; preds = %bb.a, %bb.b
   br i1 %or.cond, label %bb.c, label %bb.e
 
 bb.c:                                             ; preds = %check_vgs.exit
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #10
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #9
   %i.g = sext i32 %8 to i64
   %i.h = call zeroext i1 @ws_buftou32(ptr noundef %6, i64 noundef %i.g, ptr noundef nonnull %i.b, ptr noundef nonnull %i.a) ; 0 uses
   %i.i = load i32, ptr %i.a, align 4              ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
   %i.j = load i32, ptr @hf_vgs, align 4
   %i.k = call ptr @proto_tree_add_uint(ptr noundef %2, i32 noundef %i.j, ptr noundef %0, i32 noundef %3, i32 noundef %8, i32 noundef %i.i)
   %i.l = icmp ugt i32 %i.i, 15
@@ -2065,7 +2060,7 @@ bb.e:                                             ; preds = %bb.c, %bb.d, %check
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind null_pointer_is_valid sspstrong willreturn memory(none) uwtable
-define internal noundef zeroext i1 @check_vgm(i32 noundef %0, i16 noundef zeroext %1) #7 {
+define internal noundef zeroext i1 @check_vgm(i32 noundef %0, i16 noundef zeroext %1) #6 {
 bb.a:
   %i.a = icmp eq i32 %0, 2
   %i.b = icmp eq i16 %1, 61
@@ -2106,13 +2101,13 @@ check_vgm.exit:                                   ; preds = %bb.a, %bb.b
   br i1 %or.cond, label %bb.c, label %bb.e
 
 bb.c:                                             ; preds = %check_vgm.exit
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #10
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #9
   %i.g = sext i32 %8 to i64
   %i.h = call zeroext i1 @ws_buftou32(ptr noundef %6, i64 noundef %i.g, ptr noundef nonnull %i.b, ptr noundef nonnull %i.a) ; 0 uses
   %i.i = load i32, ptr %i.a, align 4              ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
   %i.j = load i32, ptr @hf_vgm, align 4
   %i.k = call ptr @proto_tree_add_uint(ptr noundef %2, i32 noundef %i.j, ptr noundef %0, i32 noundef %3, i32 noundef %8, i32 noundef %i.i)
   %i.l = icmp ugt i32 %i.i, 15
@@ -2127,7 +2122,7 @@ bb.e:                                             ; preds = %bb.c, %bb.d, %check
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind null_pointer_is_valid sspstrong willreturn memory(none) uwtable
-define internal noundef zeroext i1 @check_ckpd(i32 noundef %0, i16 noundef zeroext %1) #7 {
+define internal noundef zeroext i1 @check_ckpd(i32 noundef %0, i16 noundef zeroext %1) #6 {
 bb.a:
   %i.a = icmp eq i32 %0, 2
   %i.b = icmp eq i16 %1, 61
@@ -2148,13 +2143,13 @@ bb.a:
   br i1 %or.cond, label %bb.b, label %bb.d
 
 bb.b:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #10
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #9
   %i.e = sext i32 %8 to i64
   %i.f = call zeroext i1 @ws_buftou32(ptr noundef %6, i64 noundef %i.e, ptr noundef nonnull %i.b, ptr noundef nonnull %i.a) ; 0 uses
   %i.g = load i32, ptr %i.a, align 4              ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
   %i.h = load i32, ptr @hf_ckpd, align 4
   %i.i = call ptr @proto_tree_add_uint(ptr noundef %2, i32 noundef %i.h, ptr noundef %0, i32 noundef %3, i32 noundef %8, i32 noundef %i.g)
   %.not13 = icmp eq i32 %i.g, 200
@@ -2169,7 +2164,7 @@ bb.d:                                             ; preds = %bb.b, %bb.c, %bb.a
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind null_pointer_is_valid sspstrong willreturn memory(none) uwtable
-define internal noundef zeroext i1 @check_only_ag_role(i32 noundef %0, i16 noundef zeroext %1) #7 {
+define internal noundef zeroext i1 @check_only_ag_role(i32 noundef %0, i16 noundef zeroext %1) #6 {
 bb.a:
   %i.a = icmp eq i32 %0, 1
   %i.b = icmp eq i16 %1, 3338
@@ -2178,7 +2173,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind null_pointer_is_valid sspstrong willreturn memory(none) uwtable
-define internal noundef zeroext i1 @dissect_no_parameter(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1, ptr nofree readnone captures(none) %2, i32 %3, i32 %4, i16 zeroext %5, ptr nofree readnone captures(none) %6, i32 %7, i32 %8, ptr nofree readnone captures(none) %9) #7 {
+define internal noundef zeroext i1 @dissect_no_parameter(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1, ptr nofree readnone captures(none) %2, i32 %3, i32 %4, i16 zeroext %5, ptr nofree readnone captures(none) %6, i32 %7, i32 %8, ptr nofree readnone captures(none) %9) #6 {
 bb.a:
   ret i1 false
 }
@@ -2187,10 +2182,10 @@ bb.a:
 declare zeroext i1 @ws_buftou32(ptr noundef, i64 noundef, ptr noundef, ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.smax.i32(i32, i32) #8
+declare i32 @llvm.smax.i32(i32, i32) #7
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #9
+declare void @llvm.assume(i1 noundef) #8
 
 attributes #0 = { null_pointer_is_valid sspstrong uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "probe-stack"="inline-asm" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
@@ -2198,14 +2193,12 @@ attributes #2 = { null_pointer_is_valid "no-trapping-math"="true" "stack-protect
 attributes #3 = { null_pointer_is_valid allocsize(1) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #4 = { nocallback nofree nosync nounwind null_pointer_is_valid memory(argmem: readwrite) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { mustprogress nofree nosync nounwind null_pointer_is_valid willreturn memory(none) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { mustprogress nocallback nofree nosync nounwind null_pointer_is_valid willreturn memory(argmem: read) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { mustprogress nofree norecurse nosync nounwind null_pointer_is_valid sspstrong willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "probe-stack"="inline-asm" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #8 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #9 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #10 = { nounwind }
-attributes #11 = { allocsize(1) }
-attributes #12 = { nounwind willreturn memory(none) }
-attributes #13 = { nounwind willreturn memory(read) }
+attributes #6 = { mustprogress nofree norecurse nosync nounwind null_pointer_is_valid sspstrong willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "probe-stack"="inline-asm" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #7 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #8 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #9 = { nounwind }
+attributes #10 = { allocsize(1) }
+attributes #11 = { nounwind willreturn memory(none) }
 
 !llvm.module.flags = !{!0, !1, !2, !3, !4}
 !llvm.ident = !{!5}

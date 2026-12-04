@@ -204,17 +204,16 @@ bb.x:                                             ; preds = %.preheader.1
   br i1 %i.bt, label %bb.ai, label %bb.bx
 
 bb.y:                                             ; preds = %.preheader.1, %.preheader.preheader
-  %.lcssa = phi ptr [ @.str.7, %.preheader.preheader ], [ @.str.8, %.preheader.1 ]
+  %.lcssa.neg = phi i64 [ -3, %.preheader.preheader ], [ -2, %.preheader.1 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #20
   %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.bv = load i64, ptr %i.bu, align 8, !tbaa !20 ; 2 uses
-  %20 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.lcssa) #22
-  %21 = sub i64 %i.bv, %20
+  %20 = add i64 %.lcssa.neg, %i.bv
   call void @llvm.experimental.noalias.scope.decl(metadata !71)
   %i.bw = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 10 uses
   store ptr %i.bw, ptr %11, align 8, !tbaa !19, !alias.scope !71
   %i.bx = load ptr, ptr %2, align 8, !tbaa !25, !noalias !71 ; 2 uses
-  %spec.select.i.i.i = call noundef i64 @llvm.umin.i64(i64 %21, i64 %i.bv) ; 4 uses
+  %spec.select.i.i.i = call noundef i64 @llvm.umin.i64(i64 %20, i64 %i.bv) ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #20, !noalias !71
   store i64 %spec.select.i.i.i, ptr %i.b, align 8, !tbaa !34, !noalias !71
   %i.by = icmp ugt i64 %spec.select.i.i.i, 15
@@ -617,7 +616,6 @@ attributes #18 = { builtin allocsize(0) }
 attributes #19 = { builtin nounwind }
 attributes #20 = { nounwind }
 attributes #21 = { noreturn }
-attributes #22 = { nounwind willreturn memory(read) }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}

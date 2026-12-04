@@ -204,13 +204,12 @@ strmatch.exit178:                                 ; preds = %.lr.ph.i167.prehead
   br i1 %narrow.i177.not, label %.lr.ph.i167.preheader.1thread-pre-split, label %bb.s
 
 bb.s:                                             ; preds = %strmatch.exit178.3, %strmatch.exit178.2, %strmatch.exit178.1, %strmatch.exit178
-  %.lcssa293 = phi ptr [ @constants, %strmatch.exit178 ], [ getelementptr inbounds nuw (i8, ptr @constants, i64 16), %strmatch.exit178.1 ], [ getelementptr inbounds nuw (i8, ptr @constants, i64 32), %strmatch.exit178.2 ], [ getelementptr inbounds nuw (i8, ptr @constants, i64 48), %strmatch.exit178.3 ]
-  %.lcssa291.a = phi ptr [ @.str.59, %strmatch.exit178 ], [ @.str.60, %strmatch.exit178.1 ], [ @.str.61, %strmatch.exit178.2 ], [ @.str.62, %strmatch.exit178.3 ]
-  %2 = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.lcssa291.a) #16
-  %i.cg = getelementptr inbounds nuw i8, ptr %i.au, i64 %2
+  %.lcssa291.a = phi ptr [ @constants, %strmatch.exit178 ], [ getelementptr inbounds nuw (i8, ptr @constants, i64 16), %strmatch.exit178.1 ], [ getelementptr inbounds nuw (i8, ptr @constants, i64 32), %strmatch.exit178.2 ], [ getelementptr inbounds nuw (i8, ptr @constants, i64 48), %strmatch.exit178.3 ]
+  %.lcssa291 = phi i64 [ 1, %strmatch.exit178 ], [ 2, %strmatch.exit178.1 ], [ 3, %strmatch.exit178.2 ], [ 9, %strmatch.exit178.3 ]
+  %i.cg = getelementptr inbounds nuw i8, ptr %i.au, i64 %.lcssa291
   store ptr %i.cg, ptr %i.d, align 8, !tbaa !33
   store i8 0, ptr %i.c, align 8, !tbaa !40
-  %i.ch = getelementptr inbounds nuw i8, ptr %.lcssa293, i64 8
+  %i.ch = getelementptr inbounds nuw i8, ptr %.lcssa291.a, i64 8
   %i.ci = load double, ptr %i.ch, align 8, !tbaa !74
   store double %i.ci, ptr %i.at, align 8, !tbaa !41
   store ptr %i.c, ptr %0, align 8, !tbaa !20

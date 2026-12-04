@@ -205,7 +205,7 @@ bb.ad:                                            ; preds = %.preheader.10
 
 .critedge:                                        ; preds = %.preheader.10, %.preheader.9, %.preheader.8, %.preheader.7, %.preheader.6, %.preheader.5, %.preheader.4, %.preheader.3, %.preheader.2, %.preheader.1, %.preheader.preheader
   %.lcssa131 = phi i64 [ 0, %.preheader.preheader ], [ 1, %.preheader.1 ], [ 2, %.preheader.2 ], [ 3, %.preheader.3 ], [ 4, %.preheader.4 ], [ 5, %.preheader.5 ], [ 6, %.preheader.6 ], [ 7, %.preheader.7 ], [ 8, %.preheader.8 ], [ 9, %.preheader.9 ], [ 10, %.preheader.10 ]
-  %.lcssa = phi ptr [ @.str.11, %.preheader.preheader ], [ @.str.12, %.preheader.1 ], [ @.str.13, %.preheader.2 ], [ @.str.14, %.preheader.3 ], [ @.str.15, %.preheader.4 ], [ @.str.16, %.preheader.5 ], [ @.str.17, %.preheader.6 ], [ @.str.18, %.preheader.7 ], [ @.str.19, %.preheader.8 ], [ @.str.20, %.preheader.9 ], [ @.str.21, %.preheader.10 ] ; 3 uses
+  %.lcssa = phi i64 [ 4, %.preheader.preheader ], [ 3, %.preheader.1 ], [ 5, %.preheader.2 ], [ 3, %.preheader.3 ], [ 6, %.preheader.4 ], [ 2, %.preheader.5 ], [ 5, %.preheader.6 ], [ 3, %.preheader.7 ], [ 3, %.preheader.8 ], [ 3, %.preheader.9 ], [ 5, %.preheader.10 ] ; 4 uses
   %i.ci = getelementptr inbounds nuw i8, ptr @__const._ZL7xvgrstrRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPK16gmx_output_env_tPci.symc, i64 %.lcssa131
   %i.cj = load i8, ptr %i.ci, align 1, !tbaa !16  ; 2 uses
   %i.ck = load ptr, ptr %0, align 8, !tbaa !15
@@ -242,13 +242,11 @@ bb.ah:                                            ; preds = %bb.af
   br label %bb.al
 
 bb.ai:                                            ; preds = %bb.af
-  %4 = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.lcssa) #26
-  %i.cy = tail call ptr @strncat(ptr noundef nonnull dereferenceable(1) %i.ct, ptr noundef nonnull %i.cl, i64 noundef %4) #22 ; 0 uses
-  %5 = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.lcssa) #26 ; 2 uses
-  %i.cz = trunc i64 %5 to i32
-  %i.da = add i32 %.0113128, %i.cz                ; 3 uses
+  %i.cy = tail call ptr @strncat(ptr noundef nonnull dereferenceable(1) %i.ct, ptr noundef nonnull dereferenceable(1) %i.cl, i64 noundef %.lcssa) #22 ; 0 uses
+  %i.cz = trunc nuw nsw i64 %.lcssa to i32
+  %i.da = add nsw i32 %.0113128, %i.cz            ; 3 uses
   %i.db = load ptr, ptr %0, align 8, !tbaa !15
-  %i.dc = getelementptr i8, ptr %i.db, i64 %5
+  %i.dc = getelementptr i8, ptr %i.db, i64 %.lcssa
   %i.dd = getelementptr i8, ptr %i.dc, i64 %i.l
   %i.de = load i8, ptr %i.dd, align 1, !tbaa !16
   %.not121 = icmp eq i8 %i.de, 32
@@ -269,8 +267,7 @@ bb.ak:                                            ; preds = %bb.aj, %bb.ai
   br label %bb.al
 
 bb.al:                                            ; preds = %bb.ak, %bb.ah, %bb.ag
-  %6 = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.lcssa) #26
-  %i.dk = trunc i64 %6 to i32
+  %i.dk = trunc nuw nsw i64 %.lcssa to i32
   %i.dl = add i32 %i.k, %i.dk
   %i.dm = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %2) #26
   %i.dn = trunc i64 %i.dm to i32
