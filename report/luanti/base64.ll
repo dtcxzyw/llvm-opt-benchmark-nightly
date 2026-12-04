@@ -120,7 +120,7 @@ bb.e:                                             ; preds = %.lr.ph30
   %i.ac = icmp eq i32 %i.k, %i.w
   br label %.loopexit
 
-.loopexit:                                        ; preds = %.lr.ph30, %_ZL9is_base64h.exit._crit_edge, %._crit_edge31, %bb.d, %bb.b, %bb.c
+.loopexit:                                        ; preds = %.lr.ph30, %._crit_edge31, %bb.d, %bb.b, %bb.c, %_ZL9is_base64h.exit._crit_edge
   %.120 = phi i1 [ false, %bb.b ], [ false, %_ZL9is_base64h.exit._crit_edge ], [ true, %bb.d ], [ false, %bb.c ], [ %i.ac, %._crit_edge31 ], [ false, %.lr.ph30 ]
   ret i1 %.120
 }

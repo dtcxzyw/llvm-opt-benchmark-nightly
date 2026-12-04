@@ -205,10 +205,10 @@ bb.cf:                                            ; preds = %bb.ce
   br i1 %or.cond388.1, label %bb.cg, label %.critedge27
 
 bb.cg:                                            ; preds = %bb.cf
-  %i.ik = shl i32 %i.ig, 3
+  %i.ik = shl nsw i32 %i.ig, 3
   %i.il = zext nneg i8 %i.ii to i32
   %i.im = add nsw i32 %i.ik, -48
-  %i.in = add i32 %i.im, %i.il
+  %i.in = add nsw i32 %i.im, %i.il
   br label %.critedge27
 
 .critedge27:                                      ; preds = %bb.cg, %bb.cf, %bb.ce, %bb.cd, %bb.cc

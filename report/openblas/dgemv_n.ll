@@ -204,7 +204,7 @@ begin_hunk_0_@dgemv_n:bb.a
   store double %i.acu, ptr %.0316.lcssa, align 8, !tbaa !9
   br label %bb.s
 
-bb.s:                                             ; preds = %bb.o, %.loopexit, %.loopexit397, %.loopexit402, %bb.a
+bb.s:                                             ; preds = %.loopexit, %.loopexit397, %.loopexit402, %bb.o, %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #7
   ret i32 0
 }

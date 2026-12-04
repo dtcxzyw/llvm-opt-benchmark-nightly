@@ -205,7 +205,7 @@ _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECsa5QsYiPB8Gl_5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   br label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc6borrow3CoweEECsa5QsYiPB8Gl_5image.exit
 
-_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc6borrow3CoweEECsa5QsYiPB8Gl_5image.exit: ; preds = %bb.n, %bb.m, %bb.j, %bb.i, %bb.h, %bb.e, %bb.a, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECsa5QsYiPB8Gl_5image.exit
+_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc6borrow3CoweEECsa5QsYiPB8Gl_5image.exit: ; preds = %bb.n, %bb.m, %bb.j, %bb.i, %bb.h, %bb.e, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECsa5QsYiPB8Gl_5image.exit, %bb.a
   ret void
 
 bb.e:                                             ; preds = %bb.a

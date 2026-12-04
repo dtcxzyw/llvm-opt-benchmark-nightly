@@ -205,7 +205,7 @@ bb.s:                                             ; preds = %bb.p
   %.62 = select i1 %.not58, i64 29, i64 30
   br label %bb.t
 
-bb.t:                                             ; preds = %bb.p, %bb.s, %bb.r, %bb.o, %bb.q
+bb.t:                                             ; preds = %bb.s, %bb.r, %bb.p, %bb.o, %bb.q
   %.051 = phi i64 [ 27, %bb.o ], [ 27, %bb.q ], [ 26, %bb.p ], [ %., %bb.r ], [ %.62, %bb.s ] ; 2 uses
   %.not60 = icmp eq ptr %1, null
   br i1 %.not60, label %bb.v, label %bb.u

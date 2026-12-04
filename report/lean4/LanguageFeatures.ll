@@ -205,7 +205,7 @@ bb.bi:                                            ; preds = %.split292, %lean_na
   br i1 %.not.i232, label %bb.bj, label %lean_del_object.exit233
 
 bb.bj:                                            ; preds = %bb.bi
-  tail call void @lean_free_object(ptr noundef %.0147) #10
+  tail call void @lean_free_object(ptr noundef nonnull %.0147) #10
   br label %lean_del_object.exit233
 
 lean_del_object.exit233:                          ; preds = %bb.bi, %bb.bj

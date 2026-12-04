@@ -205,7 +205,7 @@ bb.ie:                                            ; preds = %bb.hf
     i32 1, label %bb.ii
   ]
 
-bb.if:                                            ; preds = %bb.ia, %bb.ie
+bb.if:                                            ; preds = %bb.ie, %bb.ia
   %i.cbb = load i32, ptr %i.t, align 8, !tbaa !48 ; 4 uses
   %i.cbc = load i32, ptr %i.s, align 8, !tbaa !47 ; 4 uses
   %i.cbd = load ptr, ptr %4, align 8, !tbaa !45   ; 4 uses
@@ -305,7 +305,7 @@ get_vlc2.exit225.i:                               ; preds = %bb.ih, %get_vlc2.ex
   store i32 %i.cdz, ptr %i.t, align 8, !tbaa !48
   br label %bb.im
 
-bb.ii:                                            ; preds = %bb.ia, %bb.ie
+bb.ii:                                            ; preds = %bb.ie, %bb.ia
   %i.cea = load i32, ptr %i.t, align 8, !tbaa !48 ; 3 uses
   %i.ceb = load i32, ptr %i.s, align 8, !tbaa !47 ; 2 uses
   %i.cec = load ptr, ptr %4, align 8, !tbaa !45   ; 2 uses

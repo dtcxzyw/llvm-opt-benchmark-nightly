@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %bb.f
   tail call void @_ZN3smt12theory_arithINS_6mi_extEE23quasi_base_row2base_rowEj(ptr noundef nonnull align 8 dereferenceable(1640) %0, i32 noundef %i.w)
   br label %bb.h
 
-bb.h:                                             ; preds = %bb.f, %bb.g
+bb.h:                                             ; preds = %bb.g, %bb.f
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 864 ; 3 uses
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 872 ; 4 uses
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !971  ; 3 uses
@@ -608,7 +608,7 @@ bb.g:                                             ; preds = %bb.f
   tail call void @_ZN3smt12theory_arithINS_6mi_extEE23quasi_base_row2base_rowEj(ptr noundef nonnull align 8 dereferenceable(1640) %0, i32 noundef %i.w)
   br label %bb.h
 
-bb.h:                                             ; preds = %bb.f, %bb.g
+bb.h:                                             ; preds = %bb.g, %bb.f
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 864 ; 3 uses
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 872 ; 4 uses
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !971  ; 3 uses
@@ -1011,7 +1011,7 @@ bb.m:                                             ; preds = %bb.l
   tail call void @_ZN3smt12theory_arithINS_5i_extEE23quasi_base_row2base_rowEj(ptr noundef nonnull align 8 dereferenceable(1544) %0, i32 noundef %i.ce)
   br label %bb.n
 
-bb.n:                                             ; preds = %bb.l, %bb.m
+bb.n:                                             ; preds = %bb.m, %bb.l
   %i.cf = getelementptr inbounds nuw i8, ptr %0, i64 800 ; 3 uses
   %i.cg = getelementptr inbounds nuw i8, ptr %0, i64 808 ; 4 uses
   %i.ch = load ptr, ptr %i.cg, align 8, !tbaa !971 ; 3 uses
@@ -1414,7 +1414,7 @@ bb.m:                                             ; preds = %bb.l
   tail call void @_ZN3smt12theory_arithINS_5i_extEE23quasi_base_row2base_rowEj(ptr noundef nonnull align 8 dereferenceable(1544) %0, i32 noundef %i.ce)
   br label %bb.n
 
-bb.n:                                             ; preds = %bb.l, %bb.m
+bb.n:                                             ; preds = %bb.m, %bb.l
   %i.cf = getelementptr inbounds nuw i8, ptr %0, i64 800 ; 3 uses
   %i.cg = getelementptr inbounds nuw i8, ptr %0, i64 808 ; 4 uses
   %i.ch = load ptr, ptr %i.cg, align 8, !tbaa !971 ; 3 uses
@@ -1817,7 +1817,7 @@ bb.g:                                             ; preds = %bb.f
   tail call void @_ZN3smt12theory_arithINS_7inf_extEE23quasi_base_row2base_rowEj(ptr noundef nonnull align 8 dereferenceable(1736) %0, i32 noundef %i.w)
   br label %bb.h
 
-bb.h:                                             ; preds = %bb.f, %bb.g
+bb.h:                                             ; preds = %bb.g, %bb.f
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 928 ; 3 uses
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 936 ; 4 uses
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !971  ; 3 uses
@@ -2220,7 +2220,7 @@ bb.g:                                             ; preds = %bb.f
   tail call void @_ZN3smt12theory_arithINS_7inf_extEE23quasi_base_row2base_rowEj(ptr noundef nonnull align 8 dereferenceable(1736) %0, i32 noundef %i.w)
   br label %bb.h
 
-bb.h:                                             ; preds = %bb.f, %bb.g
+bb.h:                                             ; preds = %bb.g, %bb.f
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 928 ; 3 uses
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 936 ; 4 uses
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !971  ; 3 uses

@@ -205,6 +205,7 @@ bb.cn:                                            ; preds = %bb.cm, %bb.cf, %bb.
   br i1 %i.hz, label %bb.co, label %.thread552
 
 bb.co:                                            ; preds = %bb.ca, %bb.cn, %.thread604
+  %.5350636703 = phi ptr [ null, %bb.ca ], [ %.5350636705745, %bb.cn ], [ %.0345.ph, %.thread604 ] ; 6 uses
   %.5326640703 = phi i32 [ %.5326640, %bb.ca ], [ %.5326640704746, %bb.cn ], [ %.5326640, %.thread604 ] ; 6 uses
   %.5320641701 = phi i32 [ %.5320641, %bb.ca ], [ %.5320641702747, %bb.cn ], [ %.5320641, %.thread604 ] ; 5 uses
   %.5314642699 = phi i32 [ %.5314642, %bb.ca ], [ %.5314642700748, %bb.cn ], [ %.5314642, %.thread604 ] ; 4 uses
@@ -215,7 +216,6 @@ bb.co:                                            ; preds = %bb.ca, %bb.cn, %.th
   %.7274647689 = phi double [ %.7274647, %bb.ca ], [ %.7274647690753, %bb.cn ], [ %.7274647, %.thread604 ] ; 3 uses
   %.7648687 = phi i32 [ %.7648, %bb.ca ], [ %.7648688754, %bb.cn ], [ %.7648, %.thread604 ] ; 2 uses
   %.5649685 = phi ptr [ %.5649, %bb.ca ], [ %.5649686755, %bb.cn ], [ %.5649, %.thread604 ] ; 10 uses
-  %.5350637 = phi ptr [ null, %bb.ca ], [ %.5350636705745, %bb.cn ], [ %.0345.ph, %.thread604 ] ; 6 uses
   %i.ia = icmp sgt i32 %.7648687, 0
   br i1 %i.ia, label %bb.cp, label %bb.di
 
@@ -308,7 +308,7 @@ bb.dh:                                            ; preds = %bb.dg, %bb.cz, %bb.
 
 bb.di:                                            ; preds = %bb.bu, %bb.co, %bb.dh, %bb.ct
   %.5650 = phi ptr [ %.0256, %bb.bu ], [ %.5649685, %bb.co ], [ %.5649685, %bb.dh ], [ null, %bb.ct ]
-  %.5350639 = phi ptr [ %.0345.ph, %bb.bu ], [ %.5350637, %bb.co ], [ %.5350637, %bb.dh ], [ %.5350637, %bb.ct ]
+  %.5350639 = phi ptr [ %.0345.ph, %bb.bu ], [ %.5350636703, %bb.co ], [ %.5350636703, %bb.dh ], [ %.5350636703, %bb.ct ]
   invoke void @_ZNK6icu_789VTimeZone11writeFooterERNS_9VTZWriterER10UErrorCode(ptr nonnull align 8 poison, ptr noundef nonnull align 8 dereferenceable(8) %1, ptr noundef nonnull align 4 dereferenceable(4) %4)
           to label %.thread552 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp
 
@@ -319,8 +319,8 @@ bb.di:                                            ; preds = %bb.bu, %bb.co, %bb.
   br i1 %i.it, label %.thread662, label %.thread656
 
 .thread656:                                       ; preds = %bb.db, %bb.dh, %.thread552
-  %.6661 = phi ptr [ %.6, %.thread552 ], [ %.5649685, %bb.db ], [ %.5649685, %bb.dh ] ; 2 uses
-  %.6351659 = phi ptr [ %.6351, %.thread552 ], [ %.5350637, %bb.db ], [ %.5350637, %bb.dh ]
+  %.6661 = phi ptr [ %.6, %.thread552 ], [ %.5649685, %bb.dh ], [ %.5649685, %bb.db ] ; 2 uses
+  %.6351659 = phi ptr [ %.6351, %.thread552 ], [ %.5350636703, %bb.dh ], [ %.5350636703, %bb.db ]
   %i.iu = load ptr, ptr %.6661, align 8, !tbaa !24
   %i.iv = getelementptr inbounds nuw i8, ptr %i.iu, i64 8
   %i.iw = load ptr, ptr %i.iv, align 8
@@ -328,7 +328,7 @@ bb.di:                                            ; preds = %bb.bu, %bb.co, %bb.
   br label %.thread662
 
 .thread662:                                       ; preds = %bb.ct, %.thread656, %.thread552
-  %.6351660 = phi ptr [ %.6351659, %.thread656 ], [ %.6351, %.thread552 ], [ %.5350637, %bb.ct ] ; 3 uses
+  %.6351660 = phi ptr [ %.6351659, %.thread656 ], [ %.6351, %.thread552 ], [ %.5350636703, %bb.ct ] ; 3 uses
   %i.ix = icmp eq ptr %.6351660, null
   br i1 %i.ix, label %.thread578, label %bb.dj
 

@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %._crit_edge
   %i.ba = shl nuw nsw i32 %i.az, 16
   br label %bb.f
 
-bb.f:                                             ; preds = %._crit_edge, %bb.e
+bb.f:                                             ; preds = %bb.e, %._crit_edge
   %.0 = phi i32 [ %i.ba, %bb.e ], [ 0, %._crit_edge ]
   %i.bb = getelementptr inbounds nuw i8, ptr %i.o, i64 1
   %i.bc = load i8, ptr %i.bb, align 1, !tbaa !15
@@ -214,7 +214,7 @@ bb.f:                                             ; preds = %._crit_edge, %bb.e
   %i.bf = or disjoint i32 %i.be, %.0
   br label %bb.g
 
-bb.g:                                             ; preds = %._crit_edge, %bb.f
+bb.g:                                             ; preds = %bb.f, %._crit_edge
   %.1 = phi i32 [ %i.bf, %bb.f ], [ 0, %._crit_edge ]
   %i.bg = load i8, ptr %i.o, align 1, !tbaa !15
   %i.bh = zext i8 %i.bg to i32

@@ -205,7 +205,7 @@ bb.ab:                                            ; preds = %bb.z
   store i8 %i.by, ptr %i.as, align 1, !alias.scope !322, !noalias !320
   br label %bb.ak
 
-bb.ac:                                            ; preds = %bb.u, %.invoke.i, %bb.an, %bb.al
+bb.ac:                                            ; preds = %.invoke.i, %bb.an, %bb.al, %bb.u
   %i.co = load i8, ptr %i.au, align 4, !range !10, !noalias !321, !noundef !6
   %i.cp = trunc nuw i8 %i.co to i1
   br i1 %i.cp, label %bb.aq, label %bb.ao

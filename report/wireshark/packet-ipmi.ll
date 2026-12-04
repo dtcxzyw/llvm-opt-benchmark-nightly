@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %._crit_edge._crit_e
   store i8 %i.aj, ptr %i.ak, align 1
   br label %bb.d
 
-bb.d:                                             ; preds = %._crit_edge, %bb.c
+bb.d:                                             ; preds = %bb.c, %._crit_edge
   %i.al = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.t)
   %i.am = and i8 %i.al, 63
   %narrow = add nuw nsw i8 %i.am, 32

@@ -205,7 +205,7 @@ bb.q:                                             ; preds = %bb.o
   %i.cj = icmp eq i32 %.pre, 0
   br i1 %i.cj, label %.critedge, label %_ZN10duckdb_re23DFA5Workq4markEv.exit
 
-_ZN10duckdb_re23DFA5Workq4markEv.exit:            ; preds = %.thread, %bb.g, %bb.g, %bb.g, %bb.g, %bb.g, %bb.f, %bb.e, %bb.d, %bb.q, %bb.p, %bb.m, %bb.n, %bb.k, %_ZN10LogMessageD2Ev.exit
+_ZN10duckdb_re23DFA5Workq4markEv.exit:            ; preds = %.thread, %bb.f, %bb.e, %bb.d, %bb.q, %bb.p, %bb.m, %bb.n, %bb.k, %bb.g, %bb.g, %bb.g, %bb.g, %bb.g, %_ZN10LogMessageD2Ev.exit
   %.3 = phi ptr [ %.040, %bb.q ], [ %.040, %bb.p ], [ %.040, %_ZN10LogMessageD2Ev.exit ], [ %.040, %bb.g ], [ %.040, %bb.g ], [ %.040, %bb.g ], [ %.040, %bb.g ], [ %.040, %bb.g ], [ %i.bx, %bb.m ], [ %i.cf, %bb.n ], [ %.040, %bb.k ], [ %.040, %bb.d ], [ %.040, %bb.e ], [ %.040, %bb.f ], [ %.040, %.thread ]
   %i.ck = getelementptr inbounds nuw i8, ptr %.3, i64 4 ; 2 uses
   %i.cl = load ptr, ptr %i.d, align 8, !tbaa !116

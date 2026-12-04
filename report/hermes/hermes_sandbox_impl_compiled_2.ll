@@ -204,7 +204,7 @@ bb.r:                                             ; preds = %bb.q, %bb.o
   %i.cg = add nsw i32 %i.cf, %i.ce
   %i.ch = add nsw i32 %i.cg, %.0622
   %i.ci = shl nsw i32 %i.ch, 4
-  %i.cj = add i32 %.0620, %i.ci
+  %i.cj = add nsw i32 %.0620, %i.ci
   br label %bb.au
 
 bb.s:                                             ; preds = %bb.d

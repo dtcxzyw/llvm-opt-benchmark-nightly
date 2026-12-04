@@ -204,7 +204,7 @@ bb.de:                                            ; preds = %bb.dd
   store i8 %i.qf, ptr %.9385, align 1, !tbaa !17
   br label %bb.df
 
-bb.df:                                            ; preds = %bb.dd, %bb.de
+bb.df:                                            ; preds = %bb.de, %bb.dd
   %.14 = phi ptr [ %i.qg, %bb.de ], [ %.9385, %bb.dd ] ; 2 uses
   %i.qh = lshr i32 %i.qd, 8
   %i.qi = trunc i32 %i.qh to i8
@@ -212,7 +212,7 @@ bb.df:                                            ; preds = %bb.dd, %bb.de
   store i8 %i.qi, ptr %.14, align 1, !tbaa !17
   br label %bb.dg
 
-bb.dg:                                            ; preds = %bb.dd, %bb.df
+bb.dg:                                            ; preds = %bb.df, %bb.dd
   %.15 = phi ptr [ %i.qj, %bb.df ], [ %.9385, %bb.dd ] ; 2 uses
   %i.qk = trunc i32 %i.qd to i8
   %i.ql = getelementptr inbounds nuw i8, ptr %.15, i64 1

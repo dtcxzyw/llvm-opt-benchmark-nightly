@@ -205,7 +205,7 @@ _ZN6vectorIjLb0EjED2Ev.exit1126:                  ; preds = %.body466, %bb.aiy
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #29
   br label %.loopexit.split-lp3011.loopexit.split-lp
 
-.thread2844:                                      ; preds = %bb.aiw, %bb.aiw, %bb.aix, %bb.ai, %_ZN6vectorIjLb0EjE3endEv.exit454, %bb.z, %.lr.ph5458.split, %_ZN10polynomial7manager6degreeEPKNS_10polynomialEj.exit452
+.thread2844:                                      ; preds = %bb.aix, %bb.aiw, %bb.aiw, %bb.ai, %_ZN6vectorIjLb0EjE3endEv.exit454, %bb.z, %.lr.ph5458.split, %_ZN10polynomial7manager6degreeEPKNS_10polynomialEj.exit452
   %i.gca = getelementptr inbounds nuw i8, ptr %.02385457, i64 4 ; 2 uses
   %.not343 = icmp eq ptr %i.gca, %i.fp
   br i1 %.not343, label %.loopexit3008, label %.lr.ph5458.splitthread-pre-split, !llvm.loop !759

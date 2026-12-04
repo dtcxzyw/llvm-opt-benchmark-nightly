@@ -205,7 +205,7 @@ bb.eb:                                            ; preds = %_RNvMNtCsj8vhLppEnl
   invoke fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameterEBH_(ptr noalias noundef align 8 dereferenceable(72) %i.ak) #50
           to label %common.resume unwind label %bb.w
 
-bb.ec:                                            ; preds = %bb.dl, %bb.dj, %.thread525
+bb.ec:                                            ; preds = %bb.dl, %.thread525, %bb.dj
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ac)
   %.sroa.0486.0.copyload = load i32, ptr %i.bj, align 8 ; 2 uses
   %.sroa.4487.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bj, i64 4

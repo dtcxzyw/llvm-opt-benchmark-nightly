@@ -205,7 +205,7 @@ bb.l:                                             ; preds = %bb.k
   %i.ch = invoke fastcc noundef nonnull align 8 ptr @_RNvMNtNtCs3oUPovFnLWP_4core4cell4lazyINtB2_8LazyCelljNCNvCsibhcYuwTAtB_13typst_realize7verdict0E11really_initBT_(ptr noundef nonnull align 8 %i.ah)
           to label %bb.m unwind label %.thread140.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !2788
 
-bb.m:                                             ; preds = %bb.k, %bb.l
+bb.m:                                             ; preds = %bb.l, %bb.k
   %.sroa.022.0.us.us.i = phi ptr [ %i.bp, %bb.k ], [ %i.ch, %bb.l ]
   %i.ci = load i64, ptr %.sroa.022.0.us.us.i, align 8, !noundef !10
   %i.cj = sub i64 %i.ci, %.sroa.15.0.us.us.i      ; 2 uses

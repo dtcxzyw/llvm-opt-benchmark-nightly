@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.c
     i32 4538, label %get_partition_operator.exit
   ]
 
-get_partition_operator.exit:                      ; preds = %bb.d, %bb.d, %bb.d, %bb.d, %bb.d, %bb.d, %bb.d, %bb.d, %bb.d, %bb.d, %bb.d, %bb.c
+get_partition_operator.exit:                      ; preds = %bb.d, %bb.c, %bb.d, %bb.d, %bb.d, %bb.d, %bb.d, %bb.d, %bb.d, %bb.d, %bb.d, %bb.d
   %i.aa = load i32, ptr %3, align 4
   %i.ab = icmp eq i32 %i.aa, 7
   br i1 %i.ab, label %bb.g, label %bb.e

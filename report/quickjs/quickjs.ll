@@ -205,8 +205,8 @@ bb.x:                                             ; preds = %JS_FreeValue.exit72
   br i1 %i.cu, label %bb.m, label %JS_FreeValue.exit
 
 JS_FreeValue.exit:                                ; preds = %bb.x, %.peel.next, %bb.m, %.thread115, %.lr.ph, %bb.k, %bb.l, %.preheader, %bb.r, %bb.q, %.loopexit105, %bb.p, %bb.o, %.loopexit, %bb.c, %bb.d, %.loopexit106
-  %i.cv = phi i32 [ %i.q, %bb.d ], [ %.pre108, %bb.c ], [ %i.p, %.loopexit105 ], [ %i.p, %bb.p ], [ %i.p, %.loopexit106 ], [ %i.p, %bb.q ], [ %i.p, %bb.r ], [ %i.p, %.loopexit ], [ %i.p, %bb.o ], [ 0, %.preheader ], [ 1, %bb.l ], [ %i.r, %.thread115 ], [ %i.p, %.lr.ph ], [ %i.p, %bb.k ], [ %i.p, %bb.m ], [ %i.p, %.peel.next ], [ %i.p, %bb.x ]
-  %.2 = phi i32 [ 0, %bb.d ], [ -1, %bb.c ], [ %.184.lcssa101, %.loopexit105 ], [ -1, %bb.p ], [ -1, %.loopexit106 ], [ %.184.lcssa101, %bb.q ], [ %.184.lcssa101, %bb.r ], [ -1, %.loopexit ], [ -1, %bb.o ], [ 1, %.preheader ], [ 1, %bb.l ], [ %spec.select128, %.thread115 ], [ -1, %.lr.ph ], [ 0, %bb.k ], [ 0, %bb.x ], [ -1, %.peel.next ], [ 1, %bb.m ]
+  %i.cv = phi i32 [ %i.q, %bb.d ], [ %.pre108, %bb.c ], [ %i.p, %.loopexit105 ], [ %i.p, %bb.p ], [ %i.p, %.loopexit106 ], [ %i.p, %bb.q ], [ %i.p, %bb.r ], [ %i.p, %.loopexit ], [ %i.p, %bb.o ], [ 0, %.preheader ], [ %i.p, %.lr.ph ], [ %i.r, %.thread115 ], [ 1, %bb.l ], [ %i.p, %bb.k ], [ %i.p, %bb.m ], [ %i.p, %.peel.next ], [ %i.p, %bb.x ]
+  %.2 = phi i32 [ 0, %bb.d ], [ -1, %bb.c ], [ %.184.lcssa101, %.loopexit105 ], [ -1, %bb.p ], [ -1, %.loopexit106 ], [ %.184.lcssa101, %bb.q ], [ %.184.lcssa101, %bb.r ], [ -1, %.loopexit ], [ -1, %bb.o ], [ 1, %.preheader ], [ -1, %.lr.ph ], [ %spec.select128, %.thread115 ], [ 1, %bb.l ], [ 0, %bb.k ], [ 0, %bb.x ], [ -1, %.peel.next ], [ 1, %bb.m ]
   %i.cw = load ptr, ptr %i.a, align 8, !tbaa !487
   tail call fastcc void @js_free_prop_enum(ptr noundef %0, ptr noundef %i.cw, i32 noundef %i.cv)
   br label %bb.y
@@ -609,7 +609,7 @@ bb.z:                                             ; preds = %.lr.ph.split
   tail call void @abort() #50
   unreachable
 
-.split27.us:                                      ; preds = %bb.f, %.lr.ph.split.split.split.split, %.lr.ph.split.split.split.split.us, %.lr.ph.split.split.split.split.us52
+.split27.us:                                      ; preds = %bb.f, %.lr.ph.split.split.split.split.us, %.lr.ph.split.split.split.split, %.lr.ph.split.split.split.split.us52
   tail call void @abort() #50
   unreachable
 

@@ -205,7 +205,7 @@ _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECsa5QsYiPB8Gl_5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !404
   br label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCsvKatKEpids_3gif6reader7decoder19DecodingFormatErrorECsa5QsYiPB8Gl_5image.exit
 
-_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCsvKatKEpids_3gif6reader7decoder19DecodingFormatErrorECsa5QsYiPB8Gl_5image.exit: ; preds = %bb.h, %bb.g, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECsa5QsYiPB8Gl_5image.exit
+_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCsvKatKEpids_3gif6reader7decoder19DecodingFormatErrorECsa5QsYiPB8Gl_5image.exit: ; preds = %bb.h, %bb.g, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECsa5QsYiPB8Gl_5image.exit, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a
   ret void
 
 bb.e:                                             ; preds = %bb.a

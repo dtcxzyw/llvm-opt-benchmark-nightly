@@ -202,13 +202,13 @@ bb.g:                                             ; preds = %bb.f
   store i8 %i.c, ptr %i.r, align 1
   br label %bb.h
 
-bb.h:                                             ; preds = %bb.f, %bb.g
+bb.h:                                             ; preds = %bb.g, %bb.f
   %.4.us = phi ptr [ %i.s, %bb.g ], [ %i.r, %bb.f ] ; 2 uses
   %i.t = getelementptr inbounds nuw i8, ptr %.4.us, i64 1
   store i8 %i.c, ptr %.4.us, align 1
   br label %bb.i
 
-bb.i:                                             ; preds = %bb.f, %bb.h
+bb.i:                                             ; preds = %bb.h, %bb.f
   %.5.us = phi ptr [ %i.t, %bb.h ], [ %i.r, %bb.f ]
   store i8 %i.c, ptr %.5.us, align 1
   br label %bb.j

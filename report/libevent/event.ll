@@ -204,7 +204,7 @@ event_queue_remove_active_later.exit:             ; preds = %bb.d, %bb.e
   %.pre = load i16, ptr %i.a, align 8
   br label %bb.f
 
-bb.f:                                             ; preds = %bb.b, %event_queue_remove_active_later.exit
+bb.f:                                             ; preds = %event_queue_remove_active_later.exit, %bb.b
   %i.v = phi i16 [ %i.b, %bb.b ], [ %.pre, %event_queue_remove_active_later.exit ] ; 2 uses
   %.0 = phi i32 [ 1, %bb.b ], [ 0, %event_queue_remove_active_later.exit ] ; 6 uses
   %i.w = and i16 %i.v, 8

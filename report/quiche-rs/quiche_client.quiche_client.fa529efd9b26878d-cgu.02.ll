@@ -205,7 +205,7 @@ bb.yz:                                            ; preds = %bb.yw
   %i.bgm = icmp eq i8 %i.bgj, 2, !dbg !28977
   br i1 %i.bgm, label %bb.zb, label %bb.za, !dbg !28977
 
-bb.za:                                            ; preds = %bb.yw, %bb.yz, %bb.yy
+bb.za:                                            ; preds = %bb.yz, %bb.yw, %bb.yy
   %i.bgn = load i64, ptr %i.vm, align 16, !dbg !28978, !range !3339, !noundef !2431
   %.not1556 = icmp eq i64 %i.bgn, -1, !dbg !28978
   br i1 %.not1556, label %bb.zb, label %bb.zc, !dbg !28979

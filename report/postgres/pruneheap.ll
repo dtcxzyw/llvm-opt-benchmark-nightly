@@ -204,7 +204,7 @@ HeapTupleHeaderGetUpdateXid.exit73:               ; preds = %bb.o, %bb.p
   %i.bq = icmp eq i32 %i.bp, 32768
   br i1 %i.bq, label %.lr.ph, label %HeapTupleHeaderIsHotUpdated.exit.thread
 
-HeapTupleHeaderIsHotUpdated.exit.thread:          ; preds = %HeapTupleHeaderGetXmin.exit, %HeapTupleHeaderGetUpdateXid.exit73, %bb.m, %bb.l, %HeapTupleHeaderGetUpdateXid.exit, %bb.d, %bb.e, %bb.b, %bb.b, %bb.c
+HeapTupleHeaderIsHotUpdated.exit.thread:          ; preds = %HeapTupleHeaderGetXmin.exit, %HeapTupleHeaderGetUpdateXid.exit73, %bb.m, %bb.l, %HeapTupleHeaderGetUpdateXid.exit, %bb.d, %bb.e, %bb.c, %bb.b, %bb.b
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond, label %._crit_edge, label %bb.b, !llvm.loop !27

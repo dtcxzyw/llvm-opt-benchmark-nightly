@@ -205,8 +205,8 @@ bb.i:                                             ; preds = %._crit_edge.i.i.i.i
   %i.ev = getelementptr [8 x i8], ptr %i.di, i64 %i.eu
   %i.ew = shl nuw nsw i64 %.03550.i.i.i.i.i.i.i.i.i.i.i.i, 3
   %scevgep.i = getelementptr i8, ptr %i.ev, i64 %i.ew
-  %i.ex = shl i64 %i.en, 3
-  %i.ey = and i64 %i.ex, -16
+  %i.ex = shl nsw i64 %i.en, 3
+  %i.ey = and i64 %i.ex, 9223372036854775792
   call void @llvm.memset.p0.i64(ptr align 16 %scevgep.i, i8 0, i64 %i.ey, i1 false), !tbaa !52
   br label %.preheader.i.i.i.i.i.i.i.i.i.i.i.i
 
