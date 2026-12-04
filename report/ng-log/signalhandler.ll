@@ -1,0 +1,1015 @@
+Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/ng-log/original/signalhandler?download=true
+inline.NumInlined: 201
+inline.NumDeleted: 113
+loop-unroll.NumCompletelyUnrolled: 18
+loop-unroll.NumUnrolled: 20
+begin_hunk_0_@_ZN5nglog12_GLOBAL__N_120FailureSignalHandlerEiP9siginfo_tPv:bb.a
+  store i8 48, ptr %.ptr.3.i.i, align 1, !tbaa !33
+  %exitcond277.4.not.i.i = icmp eq i64 %.sroa.5.0.idx.i.i, 252
+  br i1 %exitcond277.4.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit33.i.i, label %bb.bt
+
+.sink.split:                                      ; preds = %.thread379.i.i, %.thread75.i
+  %.sink35.sroa.phi = phi ptr [ %.sink35.sroa.gep, %.thread75.i ], [ %.sink35.sroa.gep90, %.thread379.i.i ]
+  %.sink34.sroa.phi = phi ptr [ %.sink34.sroa.gep, %.thread75.i ], [ %.sink34.sroa.gep89, %.thread379.i.i ]
+  %.sink.sroa.phi = phi ptr [ %.sink.sroa.gep, %.thread75.i ], [ %.sink.sroa.gep88, %.thread379.i.i ]
+  %.sroa.5.0.idx362368373378383.i.i.ph = phi i64 [ 12, %.thread75.i ], [ 4, %.thread379.i.i ]
+  store i8 40, ptr %.sink35.sroa.phi, align 1, !tbaa !33
+  store i8 64, ptr %.sink34.sroa.phi, align 2, !tbaa !33
+  store i8 48, ptr %.sink.sroa.phi, align 1, !tbaa !33
+  br label %bb.bt
+
+bb.bt:                                            ; preds = %.sink.split, %bb.bs
+  %.sroa.5.0.idx362368373378383.i.i = phi i64 [ %.sroa.5.0.idx.i.i, %bb.bs ], [ %.sroa.5.0.idx362368373378383.i.i.ph, %.sink.split ] ; 2 uses
+  %i.fl = getelementptr inbounds nuw i8, ptr %i.a, i64 %.sroa.5.0.idx362368373378383.i.i
+  %.ptr.4.i.i = getelementptr inbounds nuw i8, ptr %i.fl, i64 4
+  store i8 120, ptr %.ptr.4.i.i, align 1, !tbaa !33
+  br label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit33.i.i
+
+_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit33.i.i: ; preds = %bb.bt, %bb.bs, %bb.br, %bb.bq, %bb.bp, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit23.i.i
+  %.sroa.5.0.idx363.i.i = phi i64 [ %.sroa.5.0.idx.i.i, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit23.i.i ], [ %.sroa.5.0.idx362368373378383.i.i, %bb.bt ], [ 255, %bb.bp ], [ 252, %bb.bs ], [ 254, %bb.bq ], [ 253, %bb.br ]
+  %.0.lcssa.i31.i.i = phi i64 [ 0, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit23.i.i ], [ 5, %bb.bt ], [ 1, %bb.bp ], [ 4, %bb.bs ], [ 2, %bb.bq ], [ 3, %bb.br ]
+  %i.fm = add nuw nsw i64 %.0.lcssa.i31.i.i, %.sroa.5.0.idx363.i.i ; 4 uses
+  %.ptr206.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.fm ; 3 uses
+  %i.fn = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
+  %i.fo = call i64 @llvm.usub.sat.i64(i64 256, i64 %i.fm) ; 3 uses
+  %exitcond281.not.i.i49 = icmp ugt i64 %i.fm, 255
+  br i1 %exitcond281.not.i.i49, label %split.i36.i.i, label %.lr.ph52
+
+.lr.ph52:                                         ; preds = %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit33.i.i
+  %i.fp = load ptr, ptr %i.fn, align 8, !tbaa !33
+  %i.fq = ptrtoint ptr %i.fp to i64
+  br label %bb.bv
+
+bb.bu:                                            ; preds = %bb.bv
+  %i.fr = lshr i64 %.015.i34.i.i51, 4
+  %exitcond281.not.i.i = icmp eq i64 %indvars.iv.next279.i.i, %i.fo
+  br i1 %exitcond281.not.i.i, label %split.i36.i.i, label %bb.bv
+
+bb.bv:                                            ; preds = %.lr.ph52, %bb.bu
+  %.015.i34.i.i51 = phi i64 [ %i.fq, %.lr.ph52 ], [ %i.fr, %bb.bu ] ; 3 uses
+  %indvars.iv278.i.i50 = phi i64 [ 0, %.lr.ph52 ], [ %indvars.iv.next279.i.i, %bb.bu ] ; 2 uses
+  %i.fs = getelementptr inbounds nuw i8, ptr %.ptr206.i.i, i64 %indvars.iv278.i.i50
+  %i.ft = and i64 %.015.i34.i.i51, 15             ; 3 uses
+  %i.fu = icmp samesign ult i64 %i.ft, 10
+  %i.fv = or disjoint i64 %i.ft, 48
+  %i.fw = add nuw nsw i64 %i.ft, 87
+  %i.fx = select i1 %i.fu, i64 %i.fv, i64 %i.fw
+  %i.fy = trunc nuw nsw i64 %i.fx to i8
+  store i8 %i.fy, ptr %i.fs, align 1, !tbaa !33
+  %indvars.iv.next279.i.i = add nuw nsw i64 %indvars.iv278.i.i50, 1 ; 3 uses
+  %i.fz = icmp ult i64 %.015.i34.i.i51, 16
+  br i1 %i.fz, label %split.i36.i.i, label %bb.bu
+
+split.i36.i.i:                                    ; preds = %bb.bu, %bb.bv, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit33.i.i
+  %.pre-phi.i37.i.i = phi i64 [ %i.fo, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit33.i.i ], [ %i.fo, %bb.bu ], [ %indvars.iv.next279.i.i, %bb.bv ] ; 3 uses
+  %i.ga = and i64 %.pre-phi.i37.i.i, 4294967294
+  %.not.i10.i = icmp eq i64 %i.ga, 0
+  br i1 %.not.i10.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit50.i.i, label %.lr.ph.i.i.preheader.i39.i.i
+
+.lr.ph.i.i.preheader.i39.i.i:                     ; preds = %split.i36.i.i
+  %i.gb = getelementptr i8, ptr %.ptr206.i.i, i64 %.pre-phi.i37.i.i
+  %.012.i.i.i40.i.i = getelementptr i8, ptr %i.gb, i64 -1
+  br label %.lr.ph.i.i.i41.i.i
+
+.lr.ph.i.i.i41.i.i:                               ; preds = %.lr.ph.i.i.i41.i.i, %.lr.ph.i.i.preheader.i39.i.i
+  %.014.i.i.i42.i.i = phi ptr [ %.0.i.i.i44.i.i, %.lr.ph.i.i.i41.i.i ], [ %.012.i.i.i40.i.i, %.lr.ph.i.i.preheader.i39.i.i ] ; 3 uses
+  %.0913.i.i.i43.i.i = phi ptr [ %i.ge, %.lr.ph.i.i.i41.i.i ], [ %.ptr206.i.i, %.lr.ph.i.i.preheader.i39.i.i ] ; 3 uses
+  %i.gc = load i8, ptr %.0913.i.i.i43.i.i, align 1, !tbaa !33
+  %i.gd = load i8, ptr %.014.i.i.i42.i.i, align 1, !tbaa !33
+  store i8 %i.gd, ptr %.0913.i.i.i43.i.i, align 1, !tbaa !33
+  store i8 %i.gc, ptr %.014.i.i.i42.i.i, align 1, !tbaa !33
+  %i.ge = getelementptr inbounds nuw i8, ptr %.0913.i.i.i43.i.i, i64 1 ; 2 uses
+  %.0.i.i.i44.i.i = getelementptr inbounds i8, ptr %.014.i.i.i42.i.i, i64 -1 ; 2 uses
+  %i.gf = icmp ult ptr %i.ge, %.0.i.i.i44.i.i
+  br i1 %i.gf, label %.lr.ph.i.i.i41.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit50.i.i, !llvm.loop !0
+
+_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit50.i.i: ; preds = %.lr.ph.i.i.i41.i.i, %split.i36.i.i
+  %.add203.i.i = add nuw nsw i64 %.pre-phi.i37.i.i, %i.fm ; 3 uses
+  %i.gg = icmp samesign ult i64 %.add203.i.i, 256
+  br i1 %i.gg, label %bb.bw, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit55.i.i
+
+bb.bw:                                            ; preds = %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit50.i.i
+  %.ptr207.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 %.add203.i.i
+  store i8 41, ptr %.ptr207.i.i, align 1, !tbaa !33
+  br label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit55.i.i, !llvm.loop !1
+
+_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit55.i.i: ; preds = %bb.bw, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit50.i.i
+  %.0.lcssa.i53.i.i = phi i64 [ 0, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit50.i.i ], [ 1, %bb.bw ]
+  %.add204.i.i = add nuw nsw i64 %.0.lcssa.i53.i.i, %.add203.i.i ; 5 uses
+  %smax282.i.i = call i64 @llvm.smax.i64(i64 %.add204.i.i, i64 256)
+  %i.gh = sub i64 %smax282.i.i, %.add204.i.i      ; 16 uses
+  %exitcond283.not.i.i = icmp sgt i64 %.add204.i.i, 255
+  br i1 %exitcond283.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i, label %bb.bx
+
+bb.bx:                                            ; preds = %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit55.i.i
+  %.ptr209.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 %.add204.i.i ; 17 uses
+  store i8 32, ptr %.ptr209.i.i, align 1, !tbaa !33
+  %exitcond283.1.not.i.i = icmp eq i64 %i.gh, 1
+  br i1 %exitcond283.1.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i, label %bb.by
+
+bb.by:                                            ; preds = %bb.bx
+  %.ptr209.1.i.i = getelementptr inbounds nuw i8, ptr %.ptr209.i.i, i64 1
+  store i8 114, ptr %.ptr209.1.i.i, align 1, !tbaa !33
+  %exitcond283.2.not.i.i = icmp eq i64 %i.gh, 2
+  br i1 %exitcond283.2.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i, label %bb.bz
+
+bb.bz:                                            ; preds = %bb.by
+  %.ptr209.2.i.i = getelementptr inbounds nuw i8, ptr %.ptr209.i.i, i64 2
+  store i8 101, ptr %.ptr209.2.i.i, align 1, !tbaa !33
+  %exitcond283.3.not.i.i = icmp eq i64 %i.gh, 3
+  br i1 %exitcond283.3.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i, label %bb.ca
+
+bb.ca:                                            ; preds = %bb.bz
+  %.ptr209.3.i.i = getelementptr inbounds nuw i8, ptr %.ptr209.i.i, i64 3
+  store i8 99, ptr %.ptr209.3.i.i, align 1, !tbaa !33
+  %exitcond283.4.not.i.i = icmp eq i64 %i.gh, 4
+  br i1 %exitcond283.4.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i, label %bb.cb
+
+bb.cb:                                            ; preds = %bb.ca
+  %.ptr209.4.i.i = getelementptr inbounds nuw i8, ptr %.ptr209.i.i, i64 4
+  store i8 101, ptr %.ptr209.4.i.i, align 1, !tbaa !33
+  %exitcond283.5.not.i.i = icmp eq i64 %i.gh, 5
+  br i1 %exitcond283.5.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i, label %bb.cc
+
+bb.cc:                                            ; preds = %bb.cb
+  %.ptr209.5.i.i = getelementptr inbounds nuw i8, ptr %.ptr209.i.i, i64 5
+  store i8 105, ptr %.ptr209.5.i.i, align 1, !tbaa !33
+  %exitcond283.6.not.i.i = icmp eq i64 %i.gh, 6
+  br i1 %exitcond283.6.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i, label %bb.cd
+
+bb.cd:                                            ; preds = %bb.cc
+  %.ptr209.6.i.i = getelementptr inbounds nuw i8, ptr %.ptr209.i.i, i64 6
+  store i8 118, ptr %.ptr209.6.i.i, align 1, !tbaa !33
+  %exitcond283.7.not.i.i = icmp eq i64 %i.gh, 7
+  br i1 %exitcond283.7.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i, label %bb.ce
+
+bb.ce:                                            ; preds = %bb.cd
+  %.ptr209.7.i.i = getelementptr inbounds nuw i8, ptr %.ptr209.i.i, i64 7
+  store i8 101, ptr %.ptr209.7.i.i, align 1, !tbaa !33
+  %exitcond283.8.not.i.i = icmp eq i64 %i.gh, 8
+  br i1 %exitcond283.8.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i, label %bb.cf
+
+bb.cf:                                            ; preds = %bb.ce
+  %.ptr209.8.i.i = getelementptr inbounds nuw i8, ptr %.ptr209.i.i, i64 8
+  store i8 100, ptr %.ptr209.8.i.i, align 1, !tbaa !33
+  %exitcond283.9.not.i.i = icmp eq i64 %i.gh, 9
+  br i1 %exitcond283.9.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i, label %bb.cg
+
+bb.cg:                                            ; preds = %bb.cf
+  %.ptr209.9.i.i = getelementptr inbounds nuw i8, ptr %.ptr209.i.i, i64 9
+  store i8 32, ptr %.ptr209.9.i.i, align 1, !tbaa !33
+  %exitcond283.10.not.i.i = icmp eq i64 %i.gh, 10
+  br i1 %exitcond283.10.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i, label %bb.ch
+
+bb.ch:                                            ; preds = %bb.cg
+  %.ptr209.10.i.i = getelementptr inbounds nuw i8, ptr %.ptr209.i.i, i64 10
+  store i8 98, ptr %.ptr209.10.i.i, align 1, !tbaa !33
+  %exitcond283.11.not.i.i = icmp eq i64 %i.gh, 11
+  br i1 %exitcond283.11.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i, label %bb.ci
+
+bb.ci:                                            ; preds = %bb.ch
+  %.ptr209.11.i.i = getelementptr inbounds nuw i8, ptr %.ptr209.i.i, i64 11
+  store i8 121, ptr %.ptr209.11.i.i, align 1, !tbaa !33
+  %exitcond283.12.not.i.i = icmp eq i64 %i.gh, 12
+  br i1 %exitcond283.12.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i, label %bb.cj
+
+bb.cj:                                            ; preds = %bb.ci
+  %.ptr209.12.i.i = getelementptr inbounds nuw i8, ptr %.ptr209.i.i, i64 12
+  store i8 32, ptr %.ptr209.12.i.i, align 1, !tbaa !33
+  %exitcond283.13.not.i.i = icmp eq i64 %i.gh, 13
+  br i1 %exitcond283.13.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i, label %bb.ck
+
+bb.ck:                                            ; preds = %bb.cj
+  %.ptr209.13.i.i = getelementptr inbounds nuw i8, ptr %.ptr209.i.i, i64 13
+  store i8 80, ptr %.ptr209.13.i.i, align 1, !tbaa !33
+  %exitcond283.14.not.i.i = icmp eq i64 %i.gh, 14
+  br i1 %exitcond283.14.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i, label %bb.cl
+
+bb.cl:                                            ; preds = %bb.ck
+  %.ptr209.14.i.i = getelementptr inbounds nuw i8, ptr %.ptr209.i.i, i64 14
+  store i8 73, ptr %.ptr209.14.i.i, align 1, !tbaa !33
+  %exitcond283.15.not.i.i = icmp eq i64 %i.gh, 15
+  br i1 %exitcond283.15.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i, label %bb.cm
+
+bb.cm:                                            ; preds = %bb.cl
+  %.ptr209.15.i.i = getelementptr inbounds nuw i8, ptr %.ptr209.i.i, i64 15
+  store i8 68, ptr %.ptr209.15.i.i, align 1, !tbaa !33
+  %exitcond283.16.not.i.i = icmp eq i64 %i.gh, 16
+  br i1 %exitcond283.16.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i, label %bb.cn
+
+bb.cn:                                            ; preds = %bb.cm
+  %.ptr209.16.i.i = getelementptr inbounds nuw i8, ptr %.ptr209.i.i, i64 16
+  store i8 32, ptr %.ptr209.16.i.i, align 1, !tbaa !33
+  br label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i
+
+_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i: ; preds = %bb.cn, %bb.cm, %bb.cl, %bb.ck, %bb.cj, %bb.ci, %bb.ch, %bb.cg, %bb.cf, %bb.ce, %bb.cd, %bb.cc, %bb.cb, %bb.ca, %bb.bz, %bb.by, %bb.bx, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit55.i.i
+  %.0.lcssa.i58.i.i = phi i64 [ 0, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit55.i.i ], [ 17, %bb.cn ], [ 1, %bb.bx ], [ 16, %bb.cm ], [ 2, %bb.by ], [ 9, %bb.cf ], [ 3, %bb.bz ], [ 15, %bb.cl ], [ 4, %bb.ca ], [ 12, %bb.ci ], [ 5, %bb.cb ], [ 14, %bb.ck ], [ 6, %bb.cc ], [ 10, %bb.cg ], [ 7, %bb.cd ], [ 13, %bb.cj ], [ 8, %bb.ce ], [ 11, %bb.ch ]
+  %i.gi = add i64 %.0.lcssa.i58.i.i, %.add204.i.i ; 4 uses
+  %.ptr213.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.gi ; 3 uses
+  %i.gj = call i32 @getpid() #20
+  %i.gk = call i64 @llvm.usub.sat.i64(i64 256, i64 %i.gi) ; 3 uses
+  %exitcond288.not.i.i56 = icmp ugt i64 %i.gi, 255
+  br i1 %exitcond288.not.i.i56, label %split.i63.i.i, label %.lr.ph59
+
+.lr.ph59:                                         ; preds = %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i
+  %i.gl = sext i32 %i.gj to i64
+  br label %bb.cp
+
+bb.co:                                            ; preds = %bb.cp
+  %exitcond288.not.i.i = icmp eq i64 %indvars.iv.next285.i.i, %i.gk
+  br i1 %exitcond288.not.i.i, label %split.i63.i.i, label %bb.cp
+
+bb.cp:                                            ; preds = %.lr.ph59, %bb.co
+  %.015.i61.i.i58 = phi i64 [ %i.gl, %.lr.ph59 ], [ %i.go, %bb.co ] ; 3 uses
+  %indvars.iv284.i.i57 = phi i64 [ 0, %.lr.ph59 ], [ %indvars.iv.next285.i.i, %bb.co ] ; 2 uses
+  %i.gm = getelementptr inbounds nuw i8, ptr %.ptr213.i.i, i64 %indvars.iv284.i.i57
+  %i.gn = urem i64 %.015.i61.i.i58, 10
+  %i.go = udiv i64 %.015.i61.i.i58, 10
+  %i.gp = trunc nuw nsw i64 %i.gn to i8
+  %i.gq = or disjoint i8 %i.gp, 48
+  store i8 %i.gq, ptr %i.gm, align 1, !tbaa !33
+  %indvars.iv.next285.i.i = add nuw nsw i64 %indvars.iv284.i.i57, 1 ; 3 uses
+  %i.gr = icmp ult i64 %.015.i61.i.i58, 10
+  br i1 %i.gr, label %split.i63.i.i, label %bb.co
+
+split.i63.i.i:                                    ; preds = %bb.co, %bb.cp, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i
+  %.pre-phi.i64.i.i = phi i64 [ %i.gk, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i ], [ %i.gk, %bb.co ], [ %indvars.iv.next285.i.i, %bb.cp ] ; 3 uses
+  %i.gs = and i64 %.pre-phi.i64.i.i, 4294967294
+  %.not336.i.i = icmp eq i64 %i.gs, 0
+  br i1 %.not336.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit77.i.i, label %.lr.ph.i.i.preheader.i66.i.i
+
+.lr.ph.i.i.preheader.i66.i.i:                     ; preds = %split.i63.i.i
+  %i.gt = getelementptr i8, ptr %.ptr213.i.i, i64 %.pre-phi.i64.i.i
+  %.012.i.i.i67.i.i = getelementptr i8, ptr %i.gt, i64 -1
+  br label %.lr.ph.i.i.i68.i.i
+
+.lr.ph.i.i.i68.i.i:                               ; preds = %.lr.ph.i.i.i68.i.i, %.lr.ph.i.i.preheader.i66.i.i
+  %.014.i.i.i69.i.i = phi ptr [ %.0.i.i.i71.i.i, %.lr.ph.i.i.i68.i.i ], [ %.012.i.i.i67.i.i, %.lr.ph.i.i.preheader.i66.i.i ] ; 3 uses
+  %.0913.i.i.i70.i.i = phi ptr [ %i.gw, %.lr.ph.i.i.i68.i.i ], [ %.ptr213.i.i, %.lr.ph.i.i.preheader.i66.i.i ] ; 3 uses
+  %i.gu = load i8, ptr %.0913.i.i.i70.i.i, align 1, !tbaa !33
+  %i.gv = load i8, ptr %.014.i.i.i69.i.i, align 1, !tbaa !33
+  store i8 %i.gv, ptr %.0913.i.i.i70.i.i, align 1, !tbaa !33
+  store i8 %i.gu, ptr %.014.i.i.i69.i.i, align 1, !tbaa !33
+  %i.gw = getelementptr inbounds nuw i8, ptr %.0913.i.i.i70.i.i, i64 1 ; 2 uses
+  %.0.i.i.i71.i.i = getelementptr inbounds i8, ptr %.014.i.i.i69.i.i, i64 -1 ; 2 uses
+  %i.gx = icmp ult ptr %i.gw, %.0.i.i.i71.i.i
+  br i1 %i.gx, label %.lr.ph.i.i.i68.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit77.i.i, !llvm.loop !0
+
+_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit77.i.i: ; preds = %.lr.ph.i.i.i68.i.i, %split.i63.i.i
+  %.add210.i.i = add i64 %.pre-phi.i64.i.i, %i.gi ; 4 uses
+  %.ptr214.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 %.add210.i.i ; 6 uses
+  %i.gy = call i64 @llvm.usub.sat.i64(i64 256, i64 %.add210.i.i) ; 5 uses
+  %exitcond290.not.i.i = icmp ugt i64 %.add210.i.i, 255
+  br i1 %exitcond290.not.i.i, label %bb.cw, label %bb.cq
+
+bb.cq:                                            ; preds = %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit77.i.i
+  store i8 32, ptr %.ptr214.i.i, align 1, !tbaa !33
+  %exitcond290.1.not.i.i = icmp eq i64 %i.gy, 1
+  br i1 %exitcond290.1.not.i.i, label %bb.cw, label %bb.cr
+
+bb.cr:                                            ; preds = %bb.cq
+  %i.gz = getelementptr inbounds nuw i8, ptr %.ptr214.i.i, i64 1
+  store i8 40, ptr %i.gz, align 1, !tbaa !33
+  %exitcond290.2.not.i.i = icmp eq i64 %i.gy, 2
+  br i1 %exitcond290.2.not.i.i, label %bb.cw, label %bb.cs
+
+bb.cs:                                            ; preds = %bb.cr
+  %i.ha = getelementptr inbounds nuw i8, ptr %.ptr214.i.i, i64 2
+  store i8 84, ptr %i.ha, align 1, !tbaa !33
+  %exitcond290.3.not.i.i = icmp eq i64 %i.gy, 3
+  br i1 %exitcond290.3.not.i.i, label %bb.cw, label %bb.ct
+
+bb.ct:                                            ; preds = %bb.cs
+  %i.hb = getelementptr inbounds nuw i8, ptr %.ptr214.i.i, i64 3
+  store i8 73, ptr %i.hb, align 1, !tbaa !33
+  %exitcond290.4.not.i.i = icmp eq i64 %i.gy, 4
+  br i1 %exitcond290.4.not.i.i, label %bb.cw, label %bb.cu
+
+bb.cu:                                            ; preds = %bb.ct
+  %i.hc = getelementptr inbounds nuw i8, ptr %.ptr214.i.i, i64 4
+  store i8 68, ptr %i.hc, align 1, !tbaa !33
+  %exitcond290.5.not.i.i = icmp eq i64 %i.gy, 5
+  br i1 %exitcond290.5.not.i.i, label %bb.cw, label %bb.cv
+
+bb.cv:                                            ; preds = %bb.cu
+  %i.hd = getelementptr inbounds nuw i8, ptr %.ptr214.i.i, i64 5
+  store i8 32, ptr %i.hd, align 1, !tbaa !33
+  br label %bb.cw
+
+bb.cw:                                            ; preds = %bb.cv, %bb.cu, %bb.ct, %bb.cs, %bb.cr, %bb.cq, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit77.i.i
+  %.0.lcssa.i80.i.i = phi i64 [ 0, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit77.i.i ], [ 6, %bb.cv ], [ 1, %bb.cq ], [ 5, %bb.cu ], [ 2, %bb.cr ], [ 4, %bb.ct ], [ 3, %bb.cs ]
+  %.add211.i.i = add i64 %.0.lcssa.i80.i.i, %.add210.i.i ; 4 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %4) #20
+  call void @_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEC1Ev(ptr noundef nonnull align 8 dereferenceable(112) %4)
+  %i.he = load ptr, ptr %4, align 8, !tbaa !11
+  %i.hf = getelementptr i8, ptr %i.he, i64 -24    ; 2 uses
+  %i.hg = load i64, ptr %i.hf, align 8
+  %i.hh = getelementptr inbounds i8, ptr %4, i64 %i.hg
+  %i.hi = getelementptr inbounds nuw i8, ptr %i.hh, i64 24 ; 2 uses
+  %i.hj = load i32, ptr %i.hi, align 8, !tbaa !58
+  %i.hk = or i32 %i.hj, 512
+  store i32 %i.hk, ptr %i.hi, align 8, !tbaa !59
+  %i.hl = load i64, ptr %i.hf, align 8
+  %i.hm = getelementptr inbounds i8, ptr %4, i64 %i.hl
+  %i.hn = getelementptr inbounds nuw i8, ptr %i.hm, i64 24 ; 2 uses
+  %i.ho = load i32, ptr %i.hn, align 8, !tbaa !58
+  %i.hp = and i32 %i.ho, -75
+  %i.hq = or disjoint i32 %i.hp, 8
+  store i32 %i.hq, ptr %i.hn, align 8, !tbaa !59
+  %i.hr = tail call i64 @pthread_self() #21       ; 2 uses
+  %i.hs = icmp eq i64 %i.hr, 0
+  br i1 %i.hs, label %bb.cx, label %bb.cy
+
+bb.cx:                                            ; preds = %bb.cw
+  %i.ht = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %4, ptr noundef nonnull @.str.19, i64 noundef 36)
+          to label %_ZStlsIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_NSt6thread2idE.exit.i.i unwind label %bb.ep ; 0 uses
+
+bb.cy:                                            ; preds = %bb.cw
+  %i.hu = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSo9_M_insertImEERSoT_(ptr noundef nonnull align 8 dereferenceable(8) %4, i64 noundef %i.hr)
+          to label %_ZStlsIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_NSt6thread2idE.exit.i.i unwind label %bb.ep ; 0 uses
+
+_ZStlsIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_NSt6thread2idE.exit.i.i: ; preds = %bb.cy, %bb.cx
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #20
+  call void @llvm.experimental.noalias.scope.decl(metadata !60)
+  call void @llvm.experimental.noalias.scope.decl(metadata !61)
+  %i.hv = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 6 uses
+  store ptr %i.hv, ptr %5, align 8, !tbaa !63, !alias.scope !64
+  %i.hw = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store i64 0, ptr %i.hw, align 8, !tbaa !66, !alias.scope !64
+  store i8 0, ptr %i.hv, align 8, !tbaa !33, !alias.scope !64
+  %i.hx = getelementptr inbounds nuw i8, ptr %4, i64 48
+  %i.hy = load ptr, ptr %i.hx, align 8, !tbaa !17, !noalias !64 ; 3 uses
+  %.not.i.not.i.i.i.i = icmp eq ptr %i.hy, null
+  %i.hz = getelementptr inbounds nuw i8, ptr %4, i64 32
+  %i.ia = load ptr, ptr %i.hz, align 8, !noalias !64 ; 2 uses
+  %i.ib = icmp ugt ptr %i.hy, %i.ia
+  %.08.i.i.i.i.i = select i1 %i.ib, ptr %i.hy, ptr %i.ia ; 2 uses
+  %.not5.i.i.i.i = icmp eq ptr %.08.i.i.i.i.i, null
+  %.not.i.i.i.i = select i1 %.not.i.not.i.i.i.i, i1 true, i1 %.not5.i.i.i.i
+  br i1 %.not.i.i.i.i, label %bb.db, label %bb.cz
+
+bb.cz:                                            ; preds = %_ZStlsIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_NSt6thread2idE.exit.i.i
+  %i.ic = getelementptr inbounds nuw i8, ptr %4, i64 40
+  %i.id = load ptr, ptr %i.ic, align 8, !tbaa !18, !noalias !64 ; 2 uses
+  %i.ie = ptrtoint ptr %.08.i.i.i.i.i to i64
+  %i.if = ptrtoint ptr %i.id to i64
+  %i.ig = sub i64 %i.ie, %i.if
+  %i.ih = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %5, i64 noundef 0, i64 noundef 0, ptr noundef %i.id, i64 noundef %i.ig)
+          to label %_ZNKSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv.exit.i.i unwind label %bb.da ; 0 uses
+
+bb.da:                                            ; preds = %bb.db, %bb.cz
+  %i.ii = landingpad { ptr, i32 }
+          cleanup
+  %i.ij = load ptr, ptr %5, align 8, !tbaa !67, !alias.scope !64 ; 2 uses
+  %i.ik = icmp eq ptr %i.ij, %i.hv
+  br i1 %i.ik, label %.body.i.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i
+
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i: ; preds = %bb.da
+  %i.il = load i64, ptr %i.hv, align 8, !tbaa !33, !alias.scope !64
+  %i.im = add i64 %i.il, 1
+  call void @_ZdlPvm(ptr noundef %i.ij, i64 noundef %i.im) #22
+  br label %.body.i.i
+
+bb.db:                                            ; preds = %_ZStlsIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_NSt6thread2idE.exit.i.i
+  %i.in = getelementptr inbounds nuw i8, ptr %4, i64 80
+  invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull align 8 dereferenceable(32) %i.in)
+          to label %_ZNKSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv.exit.i.i unwind label %bb.da
+
+_ZNKSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv.exit.i.i: ; preds = %bb.db, %bb.cz
+  %i.io = load ptr, ptr %5, align 8, !tbaa !67    ; 4 uses
+  %i.ip = load i8, ptr %i.io, align 1, !tbaa !33  ; 2 uses
+  %.not9.i85.i.i = icmp eq i8 %i.ip, 0
+  br i1 %.not9.i85.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit90.i.i, label %.lr.ph.i86.preheader.i.i
+
+.lr.ph.i86.preheader.i.i:                         ; preds = %_ZNKSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv.exit.i.i
+  %smax291.i.i = call i64 @llvm.smax.i64(i64 %.add211.i.i, i64 256)
+  %i.iq = sub i64 %smax291.i.i, %.add211.i.i      ; 4 uses
+  %invariant.gep.i.i = getelementptr i8, ptr %i.a, i64 %.add211.i.i
+  %exitcond292.not.i.i63 = icmp eq i64 %i.iq, 0
+  br i1 %exitcond292.not.i.i63, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit90.i.i, label %.lr.ph65
+
+.lr.ph.i86.i.i:                                   ; preds = %.lr.ph65
+  %exitcond292.not.i.i = icmp eq i64 %i.is, %i.iq
+  br i1 %exitcond292.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit90.i.i, label %.lr.ph65, !llvm.loop !1
+
+.lr.ph65:                                         ; preds = %.lr.ph.i86.preheader.i.i, %.lr.ph.i86.i.i
+  %.010.i87.i.i64 = phi i64 [ %i.is, %.lr.ph.i86.i.i ], [ 0, %.lr.ph.i86.preheader.i.i ] ; 2 uses
+  %i.ir = phi i8 [ %i.iu, %.lr.ph.i86.i.i ], [ %i.ip, %.lr.ph.i86.preheader.i.i ]
+  %gep.i.i = getelementptr i8, ptr %invariant.gep.i.i, i64 %.010.i87.i.i64
+  store i8 %i.ir, ptr %gep.i.i, align 1, !tbaa !33
+  %i.is = add nuw nsw i64 %.010.i87.i.i64, 1      ; 4 uses
+  %i.it = getelementptr inbounds nuw i8, ptr %i.io, i64 %i.is
+  %i.iu = load i8, ptr %i.it, align 1, !tbaa !33  ; 2 uses
+  %.not.i89.i.i = icmp eq i8 %i.iu, 0
+  br i1 %.not.i89.i.i, label %._ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit90.i.i.loopexit_crit_edge, label %.lr.ph.i86.i.i, !llvm.loop !1
+
+._ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit90.i.i.loopexit_crit_edge: ; preds = %.lr.ph65
+  br label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit90.i.i, !llvm.loop !1
+
+_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit90.i.i: ; preds = %.lr.ph.i86.i.i, %.lr.ph.i86.preheader.i.i, %._ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit90.i.i.loopexit_crit_edge, %_ZNKSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv.exit.i.i
+  %.0.lcssa.i88.i.i = phi i64 [ 0, %_ZNKSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv.exit.i.i ], [ %i.is, %._ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit90.i.i.loopexit_crit_edge ], [ %i.iq, %.lr.ph.i86.preheader.i.i ], [ %i.iq, %.lr.ph.i86.i.i ]
+  %i.iv = add i64 %.0.lcssa.i88.i.i, %.add211.i.i ; 4 uses
+  %.ptr220.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.iv ; 5 uses
+  %i.iw = icmp eq ptr %i.io, %i.hv
+  br i1 %i.iw, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
+
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i: ; preds = %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit90.i.i
+  %i.ix = load i64, ptr %i.hv, align 8, !tbaa !33
+  %i.iy = add i64 %i.ix, 1
+  call void @_ZdlPvm(ptr noundef nonnull %i.io, i64 noundef %i.iy) #22
+  br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i
+
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i: ; preds = %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit90.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #20
+  %i.iz = call i64 (i64, ...) @syscall(i64 noundef 186) #20
+  %i.ja = call i64 @llvm.usub.sat.i64(i64 256, i64 %i.iv) ; 4 uses
+  %exitcond294.not.i.i = icmp ugt i64 %i.iv, 255
+  br i1 %exitcond294.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit95.i.i, label %bb.dc
+
+bb.dc:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i
+  store i8 32, ptr %.ptr220.i.i, align 1, !tbaa !33
+  %exitcond294.1.not.i.i = icmp eq i64 %i.ja, 1
+  br i1 %exitcond294.1.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit95.i.i, label %bb.dd
+
+bb.dd:                                            ; preds = %bb.dc
+  %i.jb = getelementptr inbounds nuw i8, ptr %.ptr220.i.i, i64 1
+  store i8 76, ptr %i.jb, align 1, !tbaa !33
+  %exitcond294.2.not.i.i = icmp eq i64 %i.ja, 2
+  br i1 %exitcond294.2.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit95.i.i, label %bb.de
+
+bb.de:                                            ; preds = %bb.dd
+  %i.jc = getelementptr inbounds nuw i8, ptr %.ptr220.i.i, i64 2
+  store i8 87, ptr %i.jc, align 1, !tbaa !33
+  %exitcond294.3.not.i.i = icmp eq i64 %i.ja, 3
+  br i1 %exitcond294.3.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit95.i.i, label %bb.df
+
+bb.df:                                            ; preds = %bb.de
+  %i.jd = getelementptr inbounds nuw i8, ptr %.ptr220.i.i, i64 3
+  store i8 80, ptr %i.jd, align 1, !tbaa !33
+  %exitcond294.4.not.i.i = icmp eq i64 %i.ja, 4
+  br i1 %exitcond294.4.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit95.i.i, label %bb.dg
+
+bb.dg:                                            ; preds = %bb.df
+  %i.je = getelementptr inbounds nuw i8, ptr %.ptr220.i.i, i64 4
+  store i8 32, ptr %i.je, align 1, !tbaa !33
+  br label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit95.i.i
+
+_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit95.i.i: ; preds = %bb.dg, %bb.df, %bb.de, %bb.dd, %bb.dc, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i
+  %.0.lcssa.i93.i.i = phi i64 [ 0, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i ], [ 5, %bb.dg ], [ 1, %bb.dc ], [ 4, %bb.df ], [ 2, %bb.dd ], [ 3, %bb.de ]
+  %.add217.i.i = add nuw nsw i64 %.0.lcssa.i93.i.i, %i.iv ; 4 uses
+  %.ptr221.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 %.add217.i.i ; 3 uses
+  %i.jf = call i64 @llvm.usub.sat.i64(i64 256, i64 %.add217.i.i) ; 3 uses
+  %exitcond299.not.i.i68 = icmp ugt i64 %.add217.i.i, 255
+  br i1 %exitcond299.not.i.i68, label %split.i98.i.i, label %.lr.ph71
+
+bb.dh:                                            ; preds = %.lr.ph71
+  %exitcond299.not.i.i = icmp eq i64 %indvars.iv.next296.i.i, %i.jf
+  br i1 %exitcond299.not.i.i, label %split.i98.i.i, label %.lr.ph71
+
+.lr.ph71:                                         ; preds = %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit95.i.i, %bb.dh
+  %.015.i96.i.i70 = phi i64 [ %i.ji, %bb.dh ], [ %i.iz, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit95.i.i ] ; 3 uses
+  %indvars.iv295.i.i69 = phi i64 [ %indvars.iv.next296.i.i, %bb.dh ], [ 0, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit95.i.i ] ; 2 uses
+  %i.jg = getelementptr inbounds nuw i8, ptr %.ptr221.i.i, i64 %indvars.iv295.i.i69
+  %i.jh = urem i64 %.015.i96.i.i70, 10
+  %i.ji = udiv i64 %.015.i96.i.i70, 10
+  %i.jj = trunc nuw nsw i64 %i.jh to i8
+  %i.jk = or disjoint i8 %i.jj, 48
+  store i8 %i.jk, ptr %i.jg, align 1, !tbaa !33
+  %indvars.iv.next296.i.i = add nuw nsw i64 %indvars.iv295.i.i69, 1 ; 3 uses
+  %i.jl = icmp ult i64 %.015.i96.i.i70, 10
+  br i1 %i.jl, label %split.i98.i.i, label %bb.dh
+
+split.i98.i.i:                                    ; preds = %bb.dh, %.lr.ph71, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit95.i.i
+  %.pre-phi.i99.i.i = phi i64 [ %i.jf, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit95.i.i ], [ %i.jf, %bb.dh ], [ %indvars.iv.next296.i.i, %.lr.ph71 ] ; 3 uses
+  %i.jm = and i64 %.pre-phi.i99.i.i, 4294967294
+  %.not337.i.i = icmp eq i64 %i.jm, 0
+  br i1 %.not337.i.i, label %.loopexit231.i.i, label %.lr.ph.i.i.preheader.i101.i.i
+
+.lr.ph.i.i.preheader.i101.i.i:                    ; preds = %split.i98.i.i
+  %i.jn = getelementptr i8, ptr %.ptr221.i.i, i64 %.pre-phi.i99.i.i
+  %.012.i.i.i102.i.i = getelementptr i8, ptr %i.jn, i64 -1
+  br label %.lr.ph.i.i.i103.i.i
+
+.lr.ph.i.i.i103.i.i:                              ; preds = %.lr.ph.i.i.i103.i.i, %.lr.ph.i.i.preheader.i101.i.i
+  %.014.i.i.i104.i.i = phi ptr [ %.0.i.i.i106.i.i, %.lr.ph.i.i.i103.i.i ], [ %.012.i.i.i102.i.i, %.lr.ph.i.i.preheader.i101.i.i ] ; 3 uses
+  %.0913.i.i.i105.i.i = phi ptr [ %i.jq, %.lr.ph.i.i.i103.i.i ], [ %.ptr221.i.i, %.lr.ph.i.i.preheader.i101.i.i ] ; 3 uses
+  %i.jo = load i8, ptr %.0913.i.i.i105.i.i, align 1, !tbaa !33
+  %i.jp = load i8, ptr %.014.i.i.i104.i.i, align 1, !tbaa !33
+  store i8 %i.jp, ptr %.0913.i.i.i105.i.i, align 1, !tbaa !33
+  store i8 %i.jo, ptr %.014.i.i.i104.i.i, align 1, !tbaa !33
+  %i.jq = getelementptr inbounds nuw i8, ptr %.0913.i.i.i105.i.i, i64 1 ; 2 uses
+  %.0.i.i.i106.i.i = getelementptr inbounds i8, ptr %.014.i.i.i104.i.i, i64 -1 ; 2 uses
+  %i.jr = icmp ult ptr %i.jq, %.0.i.i.i106.i.i
+  br i1 %i.jr, label %.lr.ph.i.i.i103.i.i, label %.loopexit231.i.i, !llvm.loop !0
+
+.loopexit231.i.i:                                 ; preds = %.lr.ph.i.i.i103.i.i, %split.i98.i.i
+  %.add218.i.i = add nuw nsw i64 %.pre-phi.i99.i.i, %.add217.i.i ; 4 uses
+  %exitcond301.not.i.i = icmp sgt i64 %.add218.i.i, 255
+  br i1 %exitcond301.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit117.i.i, label %bb.di
+
+bb.di:                                            ; preds = %.loopexit231.i.i
+  %.ptr223.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 %.add218.i.i ; 2 uses
+  store i8 41, ptr %.ptr223.i.i, align 1, !tbaa !33
+  %exitcond301.1.not.i.i = icmp eq i64 %.add218.i.i, 255
+  br i1 %exitcond301.1.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit117.i.i, label %bb.dj
+
+bb.dj:                                            ; preds = %bb.di
+  %.ptr223.1.i.i = getelementptr inbounds nuw i8, ptr %.ptr223.i.i, i64 1
+  store i8 32, ptr %.ptr223.1.i.i, align 1, !tbaa !33
+  br label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit117.i.i
+
+_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit117.i.i: ; preds = %bb.dj, %bb.di, %.loopexit231.i.i
+  %.0.lcssa.i115.i.i = phi i64 [ 0, %.loopexit231.i.i ], [ 2, %bb.dj ], [ 1, %bb.di ]
+  %i.js = add nuw nsw i64 %.0.lcssa.i115.i.i, %.add218.i.i ; 4 uses
+  %.ptr227.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.js ; 9 uses
+  %i.jt = call i64 @llvm.usub.sat.i64(i64 256, i64 %i.js) ; 8 uses
+  %exitcond303.not.i.i = icmp ugt i64 %i.js, 255
+  br i1 %exitcond303.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit122.i.i, label %bb.dk
+
+bb.dk:                                            ; preds = %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit117.i.i
+  store i8 102, ptr %.ptr227.i.i, align 1, !tbaa !33
+  %exitcond303.1.not.i.i = icmp eq i64 %i.jt, 1
+  br i1 %exitcond303.1.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit122.i.i, label %bb.dl
+
+bb.dl:                                            ; preds = %bb.dk
+  %i.ju = getelementptr inbounds nuw i8, ptr %.ptr227.i.i, i64 1
+  store i8 114, ptr %i.ju, align 1, !tbaa !33
+  %exitcond303.2.not.i.i = icmp eq i64 %i.jt, 2
+  br i1 %exitcond303.2.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit122.i.i, label %bb.dm
+
+bb.dm:                                            ; preds = %bb.dl
+  %i.jv = getelementptr inbounds nuw i8, ptr %.ptr227.i.i, i64 2
+  store i8 111, ptr %i.jv, align 1, !tbaa !33
+  %exitcond303.3.not.i.i = icmp eq i64 %i.jt, 3
+  br i1 %exitcond303.3.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit122.i.i, label %bb.dn
+
+bb.dn:                                            ; preds = %bb.dm
+  %i.jw = getelementptr inbounds nuw i8, ptr %.ptr227.i.i, i64 3
+  store i8 109, ptr %i.jw, align 1, !tbaa !33
+  %exitcond303.4.not.i.i = icmp eq i64 %i.jt, 4
+  br i1 %exitcond303.4.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit122.i.i, label %bb.do
+
+bb.do:                                            ; preds = %bb.dn
+  %i.jx = getelementptr inbounds nuw i8, ptr %.ptr227.i.i, i64 4
+  store i8 32, ptr %i.jx, align 1, !tbaa !33
+  %exitcond303.5.not.i.i = icmp eq i64 %i.jt, 5
+  br i1 %exitcond303.5.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit122.i.i, label %bb.dp
+
+bb.dp:                                            ; preds = %bb.do
+  %i.jy = getelementptr inbounds nuw i8, ptr %.ptr227.i.i, i64 5
+  store i8 80, ptr %i.jy, align 1, !tbaa !33
+  %exitcond303.6.not.i.i = icmp eq i64 %i.jt, 6
+  br i1 %exitcond303.6.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit122.i.i, label %bb.dq
+
+bb.dq:                                            ; preds = %bb.dp
+  %i.jz = getelementptr inbounds nuw i8, ptr %.ptr227.i.i, i64 6
+  store i8 73, ptr %i.jz, align 1, !tbaa !33
+  %exitcond303.7.not.i.i = icmp eq i64 %i.jt, 7
+  br i1 %exitcond303.7.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit122.i.i, label %bb.dr
+
+bb.dr:                                            ; preds = %bb.dq
+  %i.ka = getelementptr inbounds nuw i8, ptr %.ptr227.i.i, i64 7
+  store i8 68, ptr %i.ka, align 1, !tbaa !33
+  %exitcond303.8.not.i.i = icmp eq i64 %i.jt, 8
+  br i1 %exitcond303.8.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit122.i.i, label %bb.ds
+
+bb.ds:                                            ; preds = %bb.dr
+  %i.kb = getelementptr inbounds nuw i8, ptr %.ptr227.i.i, i64 8
+  store i8 32, ptr %i.kb, align 1, !tbaa !33
+  br label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit122.i.i
+
+_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit122.i.i: ; preds = %bb.ds, %bb.dr, %bb.dq, %bb.dp, %bb.do, %bb.dn, %bb.dm, %bb.dl, %bb.dk, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit117.i.i
+  %.0.lcssa.i120.i.i = phi i64 [ 0, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit117.i.i ], [ 9, %bb.ds ], [ 1, %bb.dk ], [ 8, %bb.dr ], [ 2, %bb.dl ], [ 5, %bb.do ], [ 3, %bb.dm ], [ 7, %bb.dq ], [ 4, %bb.dn ], [ 6, %bb.dp ]
+  %.add224.i.i = add nuw nsw i64 %.0.lcssa.i120.i.i, %i.js ; 4 uses
+  %.ptr228.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 %.add224.i.i ; 3 uses
+  %i.kc = call i64 @llvm.usub.sat.i64(i64 256, i64 %.add224.i.i) ; 3 uses
+  %exitcond308.not.i.i75 = icmp ugt i64 %.add224.i.i, 255
+  br i1 %exitcond308.not.i.i75, label %split.i125.i.i, label %.lr.ph78
+
+.lr.ph78:                                         ; preds = %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit122.i.i
+  %i.kd = load i32, ptr %i.fn, align 8, !tbaa !33
+  %i.ke = sext i32 %i.kd to i64
+  br label %bb.du
+
+bb.dt:                                            ; preds = %bb.du
+  %exitcond308.not.i.i = icmp eq i64 %indvars.iv.next305.i.i, %i.kc
+  br i1 %exitcond308.not.i.i, label %split.i125.i.i, label %bb.du
+
+bb.du:                                            ; preds = %.lr.ph78, %bb.dt
+  %.015.i123.i.i77 = phi i64 [ %i.ke, %.lr.ph78 ], [ %i.kh, %bb.dt ] ; 3 uses
+  %indvars.iv304.i.i76 = phi i64 [ 0, %.lr.ph78 ], [ %indvars.iv.next305.i.i, %bb.dt ] ; 2 uses
+  %i.kf = getelementptr inbounds nuw i8, ptr %.ptr228.i.i, i64 %indvars.iv304.i.i76
+  %i.kg = urem i64 %.015.i123.i.i77, 10
+  %i.kh = udiv i64 %.015.i123.i.i77, 10
+  %i.ki = trunc nuw nsw i64 %i.kg to i8
+  %i.kj = or disjoint i8 %i.ki, 48
+  store i8 %i.kj, ptr %i.kf, align 1, !tbaa !33
+  %indvars.iv.next305.i.i = add nuw nsw i64 %indvars.iv304.i.i76, 1 ; 3 uses
+  %i.kk = icmp ult i64 %.015.i123.i.i77, 10
+  br i1 %i.kk, label %split.i125.i.i, label %bb.dt
+
+split.i125.i.i:                                   ; preds = %bb.dt, %bb.du, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit122.i.i
+end_hunk_0
+begin_hunk_1_@kill
+
+; Function Attrs: nounwind
+declare i32 @getpid() local_unnamed_addr #3
+
+; Function Attrs: nounwind
+declare i32 @sched_yield() local_unnamed_addr #3
+
+; Function Attrs: mustprogress uwtable
+define internal fastcc void @_ZN5nglog12_GLOBAL__N_118DumpStackFrameInfoEPKcPv(ptr nofree noundef readonly captures(none) %0, ptr noundef %1) unnamed_addr #0 {
+bb.a:
+  %i.a = alloca [1024 x i8], align 16             ; 4 uses
+  %i.b = alloca [1024 x i8], align 16             ; 15 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #20
+  %i.c = getelementptr inbounds i8, ptr %1, i64 -1
+  %i.d = call noundef zeroext i1 @_ZN5nglog5tools9SymbolizeEPvPcmNS0_16SymbolizeOptionsE(ptr noundef nonnull %i.c, ptr noundef nonnull %i.a, i64 noundef 1024, i32 noundef 0)
+  %spec.select = select i1 %i.d, ptr %i.a, ptr @.str.22 ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #20
+  %i.e = load i8, ptr %0, align 1, !tbaa !33      ; 2 uses
+  %.not9.i = icmp eq i8 %i.e, 0
+  br i1 %.not9.i, label %.thread, label %.lr.ph.i.preheader
+
+.thread:                                          ; preds = %bb.a
+  store i8 64, ptr %i.b, align 16, !tbaa !33
+  br label %bb.c
+
+.lr.ph.i:                                         ; preds = %.lr.ph.i.preheader
+  %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.t
+  store i8 %i.v, ptr %i.f, align 1, !tbaa !33
+  %i.g = or disjoint i64 %.010.i82, 2             ; 4 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 %i.g
+  %i.i = load i8, ptr %i.h, align 1, !tbaa !33    ; 2 uses
+  %.not.i.1 = icmp eq i8 %i.i, 0
+  br i1 %.not.i.1, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit, label %.lr.ph.i.1, !llvm.loop !1
+
+.lr.ph.i.1:                                       ; preds = %.lr.ph.i
+  %i.j = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.g
+  store i8 %i.i, ptr %i.j, align 2, !tbaa !33
+  %i.k = or disjoint i64 %.010.i82, 3             ; 4 uses
+  %i.l = getelementptr inbounds nuw i8, ptr %0, i64 %i.k
+  %i.m = load i8, ptr %i.l, align 1, !tbaa !33    ; 2 uses
+  %.not.i.2 = icmp eq i8 %i.m, 0
+  br i1 %.not.i.2, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit, label %.lr.ph.i.2, !llvm.loop !1
+
+.lr.ph.i.2:                                       ; preds = %.lr.ph.i.1
+  %i.n = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.k
+  store i8 %i.m, ptr %i.n, align 1, !tbaa !33
+  %i.o = add nuw nsw i64 %.010.i82, 4             ; 4 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 %i.o
+  %i.q = load i8, ptr %i.p, align 1, !tbaa !33    ; 2 uses
+  %.not.i.3 = icmp eq i8 %i.q, 0
+  br i1 %.not.i.3, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit, label %.lr.ph.i.3, !llvm.loop !1
+
+.lr.ph.i.3:                                       ; preds = %.lr.ph.i.2
+  %exitcond.not.3 = icmp eq i64 %i.o, 1024
+  br i1 %exitcond.not.3, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit9, label %.lr.ph.i.preheader, !llvm.loop !1
+
+.lr.ph.i.preheader:                               ; preds = %bb.a, %.lr.ph.i.3
+  %.010.i82 = phi i64 [ %i.o, %.lr.ph.i.3 ], [ 0, %bb.a ] ; 6 uses
+  %i.r = phi i8 [ %i.q, %.lr.ph.i.3 ], [ %i.e, %bb.a ]
+  %i.s = getelementptr inbounds nuw i8, ptr %i.b, i64 %.010.i82
+  store i8 %i.r, ptr %i.s, align 4, !tbaa !33
+  %i.t = or disjoint i64 %.010.i82, 1             ; 4 uses
+  %i.u = getelementptr inbounds nuw i8, ptr %0, i64 %i.t
+  %i.v = load i8, ptr %i.u, align 1, !tbaa !33    ; 2 uses
+  %.not.i = icmp eq i8 %i.v, 0
+  br i1 %.not.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit, label %.lr.ph.i, !llvm.loop !1
+
+_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit: ; preds = %.lr.ph.i.2, %.lr.ph.i.1, %.lr.ph.i, %.lr.ph.i.preheader
+  %.010.i82.lcssa = phi i64 [ %.010.i82, %.lr.ph.i.preheader ], [ %i.t, %.lr.ph.i ], [ %i.g, %.lr.ph.i.1 ], [ %i.k, %.lr.ph.i.2 ]
+  %.lcssa94 = phi i64 [ %i.t, %.lr.ph.i.preheader ], [ %i.g, %.lr.ph.i ], [ %i.k, %.lr.ph.i.1 ], [ %i.o, %.lr.ph.i.2 ] ; 4 uses
+  %exitcond55.not = icmp samesign ugt i64 %.010.i82.lcssa, 1022
+  br i1 %exitcond55.not, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit9, label %bb.b
+
+bb.b:                                             ; preds = %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit
+  %.ptr = getelementptr inbounds nuw i8, ptr %i.b, i64 %.lcssa94 ; 2 uses
+  store i8 64, ptr %.ptr, align 1, !tbaa !33
+  %exitcond55.1.not = icmp eq i64 %.lcssa94, 1023
+  br i1 %exitcond55.1.not, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit9, label %bb.c
+
+bb.c:                                             ; preds = %.thread, %bb.b
+  %.0.lcssa.i7480 = phi i64 [ 0, %.thread ], [ %.lcssa94, %bb.b ]
+  %.ptr7579 = phi ptr [ %i.b, %.thread ], [ %.ptr, %bb.b ]
+  %i.w = getelementptr inbounds nuw i8, ptr %.ptr7579, i64 1
+  store i8 32, ptr %i.w, align 1, !tbaa !33
+  br label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit9
+
+_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit9: ; preds = %.lr.ph.i.3, %bb.c, %bb.b, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit
+  %.0.lcssa.i69 = phi i64 [ %.lcssa94, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit ], [ %.0.lcssa.i7480, %bb.c ], [ 1023, %bb.b ], [ 1024, %.lr.ph.i.3 ]
+  %.0.lcssa.i7 = phi i64 [ 0, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit ], [ 2, %bb.c ], [ 1, %bb.b ], [ 0, %.lr.ph.i.3 ]
+  %.add = add nuw nsw i64 %.0.lcssa.i7, %.0.lcssa.i69 ; 5 uses
+  %.ptr48.ptr = getelementptr inbounds nuw i8, ptr %i.b, i64 %.add ; 6 uses
+  %i.x = ptrtoint ptr %1 to i64
+  %i.y = icmp samesign ult i64 %.add, 1024
+  br i1 %i.y, label %bb.d, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit.i
+
+bb.d:                                             ; preds = %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit9
+  store i8 48, ptr %.ptr48.ptr, align 1, !tbaa !33
+  %.not = icmp eq i64 %.add, 1023
+  br i1 %.not, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit.i, label %bb.e
+
+bb.e:                                             ; preds = %bb.d
+  %i.z = getelementptr inbounds nuw i8, ptr %.ptr48.ptr, i64 1
+  store i8 120, ptr %i.z, align 1, !tbaa !33
+  br label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit.i
+
+_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit.i: ; preds = %bb.e, %bb.d, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit9
+  %.0.lcssa.i.i = phi i64 [ 0, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit9 ], [ 2, %bb.e ], [ 1, %bb.d ] ; 2 uses
+  %.add46 = add nuw nsw i64 %.0.lcssa.i.i, %.add  ; 5 uses
+  %.ptr49.ptr = getelementptr inbounds nuw i8, ptr %i.b, i64 %.add46 ; 2 uses
+  %smax = call i64 @llvm.smax.i64(i64 %.add46, i64 1024)
+  %i.aa = sub i64 %smax, %.add46                  ; 4 uses
+  %invariant.gep = getelementptr i8, ptr %i.b, i64 %.add46
+  %exitcond56.not83 = icmp eq i64 %i.aa, 0
+  br i1 %exitcond56.not83, label %split.i.i, label %.lr.ph
+
+bb.f:                                             ; preds = %.lr.ph
+  %i.ab = lshr i64 %.015.i.i85, 4
+  %exitcond56.not = icmp eq i64 %indvars.iv.next.i, %i.aa
+  br i1 %exitcond56.not, label %split.i.i, label %.lr.ph
+
+.lr.ph:                                           ; preds = %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit.i, %bb.f
+  %.015.i.i85 = phi i64 [ %i.ab, %bb.f ], [ %i.x, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit.i ] ; 3 uses
+  %indvars.iv.i84 = phi i64 [ %indvars.iv.next.i, %bb.f ], [ 0, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit.i ] ; 2 uses
+  %gep = getelementptr i8, ptr %invariant.gep, i64 %indvars.iv.i84
+  %i.ac = and i64 %.015.i.i85, 15                 ; 3 uses
+  %i.ad = icmp samesign ult i64 %i.ac, 10
+  %i.ae = or disjoint i64 %i.ac, 48
+  %i.af = add nuw nsw i64 %i.ac, 87
+  %i.ag = select i1 %i.ad, i64 %i.ae, i64 %i.af
+  %i.ah = trunc nuw nsw i64 %i.ag to i8
+  store i8 %i.ah, ptr %gep, align 1, !tbaa !33
+  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i84, 1 ; 3 uses
+  %i.ai = icmp ult i64 %.015.i.i85, 16
+  br i1 %i.ai, label %split.i.i, label %bb.f
+
+split.i.i:                                        ; preds = %bb.f, %.lr.ph, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit.i
+  %.pre-phi.i.i = phi i64 [ %i.aa, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit.i ], [ %i.aa, %bb.f ], [ %indvars.iv.next.i, %.lr.ph ] ; 4 uses
+  %i.aj = and i64 %.pre-phi.i.i, 4294967294
+  %.not.i10 = icmp eq i64 %i.aj, 0
+  br i1 %.not.i10, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit.i, label %.lr.ph.i.i.preheader.i.i
+
+.lr.ph.i.i.preheader.i.i:                         ; preds = %split.i.i
+  %i.ak = getelementptr i8, ptr %.ptr49.ptr, i64 %.pre-phi.i.i
+  %.012.i.i.i.i = getelementptr i8, ptr %i.ak, i64 -1
+  br label %.lr.ph.i.i.i.i
+
+.lr.ph.i.i.i.i:                                   ; preds = %.lr.ph.i.i.i.i, %.lr.ph.i.i.preheader.i.i
+  %.014.i.i.i.i = phi ptr [ %.0.i.i.i.i, %.lr.ph.i.i.i.i ], [ %.012.i.i.i.i, %.lr.ph.i.i.preheader.i.i ] ; 3 uses
+  %.0913.i.i.i.i = phi ptr [ %i.an, %.lr.ph.i.i.i.i ], [ %.ptr49.ptr, %.lr.ph.i.i.preheader.i.i ] ; 3 uses
+  %i.al = load i8, ptr %.0913.i.i.i.i, align 1, !tbaa !33
+  %i.am = load i8, ptr %.014.i.i.i.i, align 1, !tbaa !33
+  store i8 %i.am, ptr %.0913.i.i.i.i, align 1, !tbaa !33
+  store i8 %i.al, ptr %.014.i.i.i.i, align 1, !tbaa !33
+  %i.an = getelementptr inbounds nuw i8, ptr %.0913.i.i.i.i, i64 1 ; 2 uses
+  %.0.i.i.i.i = getelementptr inbounds i8, ptr %.014.i.i.i.i, i64 -1 ; 2 uses
+  %i.ao = icmp ult ptr %i.an, %.0.i.i.i.i
+  br i1 %i.ao, label %.lr.ph.i.i.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit.i, !llvm.loop !0
+
+_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit.i: ; preds = %.lr.ph.i.i.i.i, %split.i.i
+  %.ptr49.add = add nuw nsw i64 %.pre-phi.i.i, %.add46 ; 2 uses
+  %.ptr48.add = add nuw nsw i64 %.add, 18         ; 2 uses
+  %i.ap = icmp samesign ult i64 %.ptr49.add, %.ptr48.add
+  br i1 %i.ap, label %bb.g, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter20AppendHexWithPaddingEmi.exit
+
+bb.g:                                             ; preds = %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit.i
+  %i.aq = add i64 %.0.lcssa.i.i, %.pre-phi.i.i    ; 4 uses
+  %gepdiff = sub i64 18, %i.aq                    ; 2 uses
+  %i.ar = getelementptr inbounds i8, ptr %.ptr48.ptr, i64 %gepdiff ; 2 uses
+  %i.as = icmp sgt i64 %i.aq, 1
+  br i1 %i.as, label %bb.h, label %bb.i, !prof !76
+
+bb.h:                                             ; preds = %bb.g
+  call void @llvm.memmove.p0.p0.i64(ptr nonnull align 1 %i.ar, ptr nonnull align 1 %.ptr48.ptr, i64 %i.aq, i1 false)
+  br label %_ZSt4copyIPcS0_ET0_T_S2_S1_.exit.i
+
+bb.i:                                             ; preds = %bb.g
+  %i.at = icmp eq i64 %i.aq, 1
+  br i1 %i.at, label %bb.j, label %_ZSt4copyIPcS0_ET0_T_S2_S1_.exit.i
+
+bb.j:                                             ; preds = %bb.i
+  %i.au = load i8, ptr %.ptr48.ptr, align 1, !tbaa !33
+  store i8 %i.au, ptr %i.ar, align 1, !tbaa !33
+  br label %_ZSt4copyIPcS0_ET0_T_S2_S1_.exit.i
+
+_ZSt4copyIPcS0_ET0_T_S2_S1_.exit.i:               ; preds = %bb.j, %bb.i, %bb.h
+  call void @llvm.memset.p0.i64(ptr nonnull align 1 %.ptr48.ptr, i8 32, i64 %gepdiff, i1 false)
+  br label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter20AppendHexWithPaddingEmi.exit
+
+_ZN5nglog12_GLOBAL__N_116MinimalFormatter20AppendHexWithPaddingEmi.exit: ; preds = %_ZSt4copyIPcS0_ET0_T_S2_S1_.exit.i, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit.i
+  %.sroa.4.0.idx = phi i64 [ %.ptr48.add, %_ZSt4copyIPcS0_ET0_T_S2_S1_.exit.i ], [ %.ptr49.add, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit.i ] ; 3 uses
+  %i.av = icmp slt i64 %.sroa.4.0.idx, 1024
+  br i1 %i.av, label %bb.k, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit15
+
+bb.k:                                             ; preds = %_ZN5nglog12_GLOBAL__N_116MinimalFormatter20AppendHexWithPaddingEmi.exit
+  %.ptr52 = getelementptr inbounds nuw i8, ptr %i.b, i64 %.sroa.4.0.idx
+  store i8 32, ptr %.ptr52, align 1, !tbaa !33
+  br label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit15, !llvm.loop !1
+
+_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit15: ; preds = %bb.k, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter20AppendHexWithPaddingEmi.exit
+  %.0.lcssa.i13 = phi i64 [ 0, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter20AppendHexWithPaddingEmi.exit ], [ 1, %bb.k ]
+  %i.aw = add i64 %.0.lcssa.i13, %.sroa.4.0.idx   ; 4 uses
+  %i.ax = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.aw ; 2 uses
+  %i.ay = load i8, ptr %spec.select, align 1, !tbaa !33 ; 2 uses
+  %.not9.i16 = icmp eq i8 %i.ay, 0
+  br i1 %.not9.i16, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit21, label %.lr.ph.i17.preheader
+
+.lr.ph.i17.preheader:                             ; preds = %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit15
+  %i.az = call i64 @llvm.usub.sat.i64(i64 1024, i64 %i.aw) ; 3 uses
+  %exitcond58.not88 = icmp ugt i64 %i.aw, 1023
+  br i1 %exitcond58.not88, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit21, label %.lr.ph90
+
+.lr.ph.i17:                                       ; preds = %.lr.ph90
+  %exitcond58.not = icmp eq i64 %i.bc, %i.az
+  br i1 %exitcond58.not, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit21, label %.lr.ph90, !llvm.loop !1
+
+.lr.ph90:                                         ; preds = %.lr.ph.i17.preheader, %.lr.ph.i17
+  %.010.i1889 = phi i64 [ %i.bc, %.lr.ph.i17 ], [ 0, %.lr.ph.i17.preheader ] ; 2 uses
+  %i.ba = phi i8 [ %i.be, %.lr.ph.i17 ], [ %i.ay, %.lr.ph.i17.preheader ]
+  %i.bb = getelementptr inbounds nuw i8, ptr %i.ax, i64 %.010.i1889
+  store i8 %i.ba, ptr %i.bb, align 1, !tbaa !33
+  %i.bc = add nuw nsw i64 %.010.i1889, 1          ; 4 uses
+  %i.bd = getelementptr inbounds nuw i8, ptr %spec.select, i64 %i.bc
+  %i.be = load i8, ptr %i.bd, align 1, !tbaa !33  ; 2 uses
+  %.not.i20 = icmp eq i8 %i.be, 0
+  br i1 %.not.i20, label %._ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit21.loopexit_crit_edge, label %.lr.ph.i17, !llvm.loop !1
+
+._ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit21.loopexit_crit_edge: ; preds = %.lr.ph90
+  br label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit21, !llvm.loop !1
+
+_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit21: ; preds = %.lr.ph.i17, %.lr.ph.i17.preheader, %._ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit21.loopexit_crit_edge, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit15
+  %.0.lcssa.i19 = phi i64 [ 0, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit15 ], [ %i.bc, %._ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit21.loopexit_crit_edge ], [ %i.az, %.lr.ph.i17.preheader ], [ %i.az, %.lr.ph.i17 ] ; 2 uses
+  %i.bf = add nuw nsw i64 %.0.lcssa.i19, %i.aw    ; 2 uses
+  %i.bg = icmp samesign ult i64 %i.bf, 1024
+  br i1 %i.bg, label %bb.l, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit26
+
+bb.l:                                             ; preds = %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit21
+  %i.bh = getelementptr inbounds nuw i8, ptr %i.ax, i64 %.0.lcssa.i19
+  store i8 10, ptr %i.bh, align 1, !tbaa !33
+  br label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit26, !llvm.loop !1
+
+_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit26: ; preds = %bb.l, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit21
+  %.0.lcssa.i24 = phi i64 [ 0, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit21 ], [ 1, %bb.l ]
+  %i.bi = load ptr, ptr @_ZN5nglog12_GLOBAL__N_116g_failure_writerE, align 8, !tbaa !35
+  %i.bj = add nuw nsw i64 %i.bf, %.0.lcssa.i24
+  call void %i.bi(ptr noundef nonnull %i.b, i64 noundef %i.bj)
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #20
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #20
+  ret void
+}
+
+declare hidden noundef i32 @_ZN5nglog5tools13GetStackTraceEPPvii(ptr noundef, i32 noundef, i32 noundef) local_unnamed_addr #1
+
+declare void @_ZN5nglog19FlushLogFilesUnsafeENS_11LogSeverityE(i32 noundef) local_unnamed_addr #1
+
+; Function Attrs: nounwind
+declare i64 @time(ptr noundef) local_unnamed_addr #3
+
+; Function Attrs: mustprogress uwtable
+declare void @_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEC1Ev(ptr noundef nonnull align 8 dereferenceable(112)) unnamed_addr #0 align 2
+
+; Function Attrs: nounwind
+declare i64 @syscall(i64 noundef, ...) local_unnamed_addr #3
+
+; Function Attrs: mustprogress nounwind uwtable
+declare void @_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEED1Ev(ptr noundef nonnull align 8 dereferenceable(112)) unnamed_addr #2 align 2
+
+declare void @_ZNSt9basic_iosIcSt11char_traitsIcEE4initEPSt15basic_streambufIcS1_E(ptr noundef nonnull align 8 dereferenceable(264), ptr noundef) local_unnamed_addr #1
+
+declare noundef nonnull align 8 dereferenceable(8) ptr @_ZNSo9_M_insertImEERSoT_(ptr noundef nonnull align 8 dereferenceable(8), i64 noundef) local_unnamed_addr #1
+
+; Function Attrs: mustprogress nofree nosync nounwind willreturn memory(none)
+declare i64 @pthread_self() local_unnamed_addr #14
+
+declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32), i64 noundef, i64 noundef, ptr noundef, i64 noundef) local_unnamed_addr #1
+
+declare void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef nonnull align 8 dereferenceable(32)) local_unnamed_addr #1
+
+declare hidden noundef zeroext i1 @_ZN5nglog5tools9SymbolizeEPvPcmNS0_16SymbolizeOptionsE(ptr noundef, ptr noundef, i64 noundef, i32 noundef) local_unnamed_addr #1
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
+declare void @llvm.memmove.p0.p0.i64(ptr writeonly captures(none), ptr readonly captures(none), i64, i1 immarg) #4
+
+; Function Attrs: mustprogress nofree uwtable
+define internal void @_ZN5nglog12_GLOBAL__N_113WriteToStderrEPKcm(ptr nofree noundef readonly captures(none) %0, i64 noundef %1) #15 {
+bb.a:
+  %i.a = load ptr, ptr @stderr, align 8, !tbaa !78
+  %i.b = tail call i32 @fileno(ptr noundef %i.a) #20
+  %i.c = tail call i64 @write(i32 noundef %i.b, ptr noundef %0, i64 noundef %1) ; 0 uses
+  ret void
+}
+
+; Function Attrs: nofree
+declare noundef i64 @write(i32 noundef, ptr noundef readonly captures(none), i64 noundef) local_unnamed_addr #16
+
+; Function Attrs: nofree nounwind
+declare noundef i32 @fileno(ptr noundef captures(none)) local_unnamed_addr #17
+
+; Function Attrs: nounwind
+declare void @_ZNSt8ios_baseC2Ev(ptr noundef nonnull align 8 dereferenceable(216)) unnamed_addr #3
+
+declare noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8), ptr noundef, i64 noundef) local_unnamed_addr #1
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
+declare void @llvm.experimental.noalias.scope.decl(metadata) #18
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.smax.i64(i64, i64) #19
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.usub.sat.i64(i64, i64) #19
+
+attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #1 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #2 = { mustprogress nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #3 = { nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #4 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
+attributes #5 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
+attributes #6 = { noinline noreturn nounwind uwtable "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #7 = { cold nofree noreturn }
+attributes #8 = { mustprogress nofree norecurse nosync nounwind willreturn memory(write, argmem: none, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #9 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #10 = { inlinehint mustprogress nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #11 = { inlinehint nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #12 = { nobuiltin nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #13 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #14 = { mustprogress nofree nosync nounwind willreturn memory(none) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #15 = { mustprogress nofree uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #16 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #17 = { nofree nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #18 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
+attributes #19 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #20 = { nounwind }
+attributes #21 = { nounwind willreturn memory(none) }
+attributes #22 = { builtin nounwind }
+attributes #23 = { noreturn nounwind }
+
+!llvm.module.flags = !{!2, !3}
+!llvm.ident = !{!4}
+!llvm.errno.tbaa = !{!9}
+
+!0 = distinct !{!0, !34}
+!1 = distinct !{!1, !34}
+!2 = !{i32 8, !"PIC Level", i32 2}
+!3 = !{i32 7, !"uwtable", i32 2}
+!4 = !{!"Ubuntu clang version 24.0.0 (++20260903081701+7ece48b9e5bb-1~exp1~20260903201841.1826)"}
+!5 = !{!"Simple C++ TBAA"}
+!6 = !{!"omnipotent char", !5, i64 0}
+!7 = !{!"int", !6, i64 0}
+!8 = !{!"__libc_errno", !7, i64 0}
+!9 = !{!8, !7, i64 0}
+!10 = !{!"vtable pointer", !5, i64 0}
+!11 = !{!10, !10, i64 0}
+!12 = !{!"any pointer", !6, i64 0}
+!13 = !{!"p1 omnipotent char", !12, i64 0}
+!14 = !{!"p1 _ZTSNSt6locale5_ImplE", !12, i64 0}
+!15 = !{!"_ZTSSt6locale", !14, i64 0}
+!16 = !{!"_ZTSSt15basic_streambufIcSt11char_traitsIcEE", !13, i64 8, !13, i64 16, !13, i64 24, !13, i64 32, !13, i64 40, !13, i64 48, !15, i64 56}
+!17 = !{!16, !13, i64 40}
+!18 = !{!16, !13, i64 32}
+!19 = !{!16, !13, i64 48}
+!20 = !{!"_ZTSSo"}
+!21 = !{!"_ZTSN5nglog12base_logging12LogStreamBufE", !16, i64 0}
+!22 = !{!"long", !6, i64 0}
+!23 = !{!"p1 _ZTSN5nglog10LogMessage9LogStreamE", !12, i64 0}
+!24 = !{!"_ZTSN5nglog10LogMessage9LogStreamE", !20, i64 0, !21, i64 8, !22, i64 72, !23, i64 80}
+!25 = !{!24, !22, i64 72}
+!26 = !{!24, !23, i64 80}
+!27 = !{!"_ZTSSt13_Ios_Fmtflags", !6, i64 0}
+!28 = !{!"_ZTSSt12_Ios_Iostate", !6, i64 0}
+!29 = !{!"p1 _ZTSNSt8ios_base14_Callback_listE", !12, i64 0}
+!30 = !{!"_ZTSNSt8ios_base6_WordsE", !12, i64 0, !22, i64 8}
+!31 = !{!"p1 _ZTSNSt8ios_base6_WordsE", !12, i64 0}
+!32 = !{!"_ZTSSt8ios_base", !22, i64 8, !22, i64 16, !27, i64 24, !28, i64 28, !28, i64 32, !29, i64 40, !30, i64 48, !6, i64 64, !7, i64 192, !31, i64 200, !15, i64 208}
+!33 = !{!6, !6, i64 0}
+!34 = !{!"llvm.loop.mustprogress"}
+!35 = !{!12, !12, i64 0}
+!36 = !{ptr @_ZN5nglog10LogMessage9LogStreamD1Ev}
+!37 = !{!"p1 _ZTSSo", !12, i64 0}
+!38 = !{!"bool", !6, i64 0}
+!39 = !{!"p1 _ZTSSt15basic_streambufIcSt11char_traitsIcEE", !12, i64 0}
+!40 = !{!"p1 _ZTSSt5ctypeIcE", !12, i64 0}
+!41 = !{!"p1 _ZTSSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE", !12, i64 0}
+!42 = !{!"p1 _ZTSSt7num_getIcSt19istreambuf_iteratorIcSt11char_traitsIcEEE", !12, i64 0}
+!43 = !{!"_ZTSSt9basic_iosIcSt11char_traitsIcEE", !32, i64 0, !37, i64 216, !6, i64 224, !38, i64 225, !39, i64 232, !40, i64 240, !41, i64 248, !42, i64 256}
+!44 = !{!43, !37, i64 216}
+!45 = !{!43, !6, i64 224}
+!46 = !{!43, !38, i64 225}
+!47 = distinct !{!47, !34}
+!48 = distinct !{!48, !34}
+!49 = distinct !{null, null}
+!50 = distinct !{!50, i1 true, !"_ZNKSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv"}
+!51 = distinct !{!51, !50, !"_ZNKSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv: argument 0"}
+!52 = distinct !{!52, i1 true, !"_ZNKSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEE3strEv"}
+!53 = distinct !{!53, !52, !"_ZNKSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEE3strEv: argument 0"}
+!54 = distinct !{!54, !34}
+!55 = !{!7, !7, i64 0}
+!56 = !{i8 0, i8 2}
+!57 = !{}
+!58 = !{!32, !27, i64 24}
+!59 = !{!27, !27, i64 0}
+!60 = !{!51}
+end_hunk_1
