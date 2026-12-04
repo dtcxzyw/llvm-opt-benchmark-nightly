@@ -205,7 +205,7 @@ default.unreachable:                              ; preds = %bb.a
 
 bb.b:                                             ; preds = %bb.a
   %i.c = icmp ult ptr %.val, inttoptr (i64 180388626432 to ptr)
-  %i.d = and i64 %i.a, 1095216660480
+  %i.d = and i64 %i.a, -4294967296
   %i.e = icmp ne i64 %i.d, 1095216660480
   tail call void @llvm.assume(i1 %i.c)
   tail call void @llvm.assume(i1 %i.e)
@@ -608,7 +608,7 @@ bb.k:                                             ; preds = %tailrecurse
   store i64 %i.cm, ptr %i.ce, align 8, !noalias !38089
   call fastcc void @_RNvXs3_NtNtCscI6d9CVNmLh_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCsc85D0lJ81Z_16lance_datafusion(ptr noalias noundef align 8 dereferenceable(72) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.ce, i64 noundef 8)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ce), !noalias !38089
-  %i.do = trunc i128 %i.ck to i1
+  %i.do = trunc nuw i128 %i.ck to i1
   br i1 %i.do, label %bb.bi, label %bb.bj
 
 bb.l:                                             ; preds = %tailrecurse
@@ -1011,7 +1011,7 @@ bb.l:                                             ; preds = %bb.i
 bb.m:                                             ; preds = %bb.g
   %i.ak = lshr i64 %i.x, 32
   %i.al = icmp ult ptr %i.v, inttoptr (i64 180388626432 to ptr)
-  %switch.idx.cast.i.i.i = trunc i64 %i.ak to i8
+  %switch.idx.cast.i.i.i = trunc nuw i64 %i.ak to i8
   %spec.select.i.i.i = select i1 %i.al, i8 %switch.idx.cast.i.i.i, i8 -1 ; 2 uses
   %i.am = icmp ne i8 %spec.select.i.i.i, -1
   tail call void @llvm.assume(i1 %i.am)
@@ -1137,7 +1137,7 @@ bb.i:                                             ; preds = %bb.g
 bb.j:                                             ; preds = %bb.f
   %i.ad = lshr i64 %i.r, 32
   %i.ae = icmp ult ptr %i.p, inttoptr (i64 180388626432 to ptr)
-  %switch.idx.cast.i.i = trunc i64 %i.ad to i8
+  %switch.idx.cast.i.i = trunc nuw i64 %i.ad to i8
   %spec.select.i.i = select i1 %i.ae, i8 %switch.idx.cast.i.i, i8 -1 ; 2 uses
   %i.af = icmp ne i8 %spec.select.i.i, -1
   call void @llvm.assume(i1 %i.af)
@@ -1540,10 +1540,10 @@ default.unreachable:                              ; preds = %bb.b
   unreachable
 
 bb.c:                                             ; preds = %bb.b
-  %i.ap = lshr i64 %i.an, 32
+  %i.ap = lshr i64 %i.an, 32                      ; 2 uses
   %i.aq = icmp ult ptr %i.am, inttoptr (i64 180388626432 to ptr)
-  %switch.idx.cast.i.i.i.i = trunc i64 %i.ap to i8 ; 2 uses
-  %i.ar = icmp ne i8 %switch.idx.cast.i.i.i.i, -1
+  %switch.idx.cast.i.i.i.i = trunc nuw i64 %i.ap to i8
+  %i.ar = icmp ne i64 %i.ap, 255
   call void @llvm.assume(i1 %i.aq)
   call void @llvm.assume(i1 %i.ar)
   br label %_RNvMs3_NtNtCsgczF5crJ4sT_3std2io5errorNtB5_5Error4kind.exit.i
@@ -1946,7 +1946,7 @@ bb.n:                                             ; preds = %bb.l
 bb.o:                                             ; preds = %bb.j
   %i.bd = lshr i64 %i.aq, 32
   %i.be = icmp ult ptr %i.ao, inttoptr (i64 180388626432 to ptr)
-  %switch.idx.cast.i.i.i = trunc i64 %i.bd to i8
+  %switch.idx.cast.i.i.i = trunc nuw i64 %i.bd to i8
   %spec.select.i.i.i = select i1 %i.be, i8 %switch.idx.cast.i.i.i, i8 -1 ; 2 uses
   %i.bf = icmp ne i8 %spec.select.i.i.i, -1
   call void @llvm.assume(i1 %i.bf)
@@ -2349,7 +2349,7 @@ bb.h:                                             ; preds = %bb.e
 bb.i:                                             ; preds = %bb.c
   %i.u = lshr i64 %i.h, 32
   %i.v = icmp ult ptr %i.f, inttoptr (i64 180388626432 to ptr)
-  %switch.idx.cast.i.i = trunc i64 %i.u to i8
+  %switch.idx.cast.i.i = trunc nuw i64 %i.u to i8
   %spec.select.i.i = select i1 %i.v, i8 %switch.idx.cast.i.i, i8 -1 ; 2 uses
   %i.w = icmp ne i8 %spec.select.i.i, -1
   tail call void @llvm.assume(i1 %i.w)

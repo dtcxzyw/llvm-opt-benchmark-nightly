@@ -205,7 +205,7 @@ bb.w:                                             ; preds = %bb.w, %bb.v
   %indvars.iv.i.i.i = phi i64 [ 0, %bb.v ], [ %indvars.iv.next.i.i.i.3, %bb.w ] ; 6 uses
   %i.en = getelementptr inbounds nuw [4 x i8], ptr %i.el, i64 %indvars.iv.i.i.i ; 3 uses
   store i16 0, ptr %i.en, align 2, !tbaa !31
-  %i.eo = trunc i64 %indvars.iv.i.i.i to i8
+  %i.eo = trunc nuw nsw i64 %indvars.iv.i.i.i to i8
   %i.ep = getelementptr inbounds nuw i8, ptr %i.en, i64 2
   store i8 %i.eo, ptr %i.ep, align 2, !tbaa !32
   %i.eq = getelementptr inbounds nuw i8, ptr %i.en, i64 3
@@ -213,7 +213,7 @@ bb.w:                                             ; preds = %bb.w, %bb.v
   %indvars.iv.next.i.i.i = or disjoint i64 %indvars.iv.i.i.i, 1 ; 2 uses
   %i.er = getelementptr inbounds nuw [4 x i8], ptr %i.el, i64 %indvars.iv.next.i.i.i ; 3 uses
   store i16 0, ptr %i.er, align 2, !tbaa !31
-  %i.es = trunc i64 %indvars.iv.next.i.i.i to i8
+  %i.es = trunc nuw nsw i64 %indvars.iv.next.i.i.i to i8
   %i.et = getelementptr inbounds nuw i8, ptr %i.er, i64 2
   store i8 %i.es, ptr %i.et, align 2, !tbaa !32
   %i.eu = getelementptr inbounds nuw i8, ptr %i.er, i64 3
@@ -221,7 +221,7 @@ bb.w:                                             ; preds = %bb.w, %bb.v
   %indvars.iv.next.i.i.i.1 = or disjoint i64 %indvars.iv.i.i.i, 2 ; 2 uses
   %i.ev = getelementptr inbounds nuw [4 x i8], ptr %i.el, i64 %indvars.iv.next.i.i.i.1 ; 3 uses
   store i16 0, ptr %i.ev, align 2, !tbaa !31
-  %i.ew = trunc i64 %indvars.iv.next.i.i.i.1 to i8
+  %i.ew = trunc nuw nsw i64 %indvars.iv.next.i.i.i.1 to i8
   %i.ex = getelementptr inbounds nuw i8, ptr %i.ev, i64 2
   store i8 %i.ew, ptr %i.ex, align 2, !tbaa !32
   %i.ey = getelementptr inbounds nuw i8, ptr %i.ev, i64 3
@@ -229,7 +229,7 @@ bb.w:                                             ; preds = %bb.w, %bb.v
   %indvars.iv.next.i.i.i.2 = or disjoint i64 %indvars.iv.i.i.i, 3 ; 2 uses
   %i.ez = getelementptr inbounds nuw [4 x i8], ptr %i.el, i64 %indvars.iv.next.i.i.i.2 ; 3 uses
   store i16 0, ptr %i.ez, align 2, !tbaa !31
-  %i.fa = trunc i64 %indvars.iv.next.i.i.i.2 to i8
+  %i.fa = trunc nuw nsw i64 %indvars.iv.next.i.i.i.2 to i8
   %i.fb = getelementptr inbounds nuw i8, ptr %i.ez, i64 2
   store i8 %i.fa, ptr %i.fb, align 2, !tbaa !32
   %i.fc = getelementptr inbounds nuw i8, ptr %i.ez, i64 3
@@ -294,7 +294,7 @@ bb.ab:                                            ; preds = %bb.ah, %.new
   br i1 %i.fx, label %bb.ac, label %bb.ad
 
 bb.ac:                                            ; preds = %bb.ab
-  %i.fy = trunc i64 %indvars.iv.i.i to i8
+  %i.fy = trunc nuw i64 %indvars.iv.i.i to i8
   %i.fz = add i32 %.06781.i.i, -1
   %i.ga = zext i32 %.06781.i.i to i64
   %i.gb = getelementptr inbounds nuw [4 x i8], ptr %i.fj, i64 %i.ga
@@ -327,7 +327,7 @@ bb.af:                                            ; preds = %bb.ae
   br label %bb.ah
 
 bb.ag:                                            ; preds = %bb.ae
-  %i.gj = trunc i64 %indvars.iv.next.i.i to i8
+  %i.gj = trunc nuw i64 %indvars.iv.next.i.i to i8
   %i.gk = add i32 %.168.i.i, -1
   %i.gl = zext i32 %.168.i.i to i64
   %i.gm = getelementptr inbounds nuw [4 x i8], ptr %i.fj, i64 %i.gl
@@ -368,7 +368,7 @@ bb.ai:                                            ; preds = %.epil.preheader
   br label %.preheader79.i.i.preheader.epilog-lcssa
 
 bb.aj:                                            ; preds = %.epil.preheader
-  %i.gt = trunc i64 %indvars.iv.i.i.epil.init to i8
+  %i.gt = trunc nuw i64 %indvars.iv.i.i.epil.init to i8
   %i.gu = add i32 %.06781.i.i.epil.init, -1
   %i.gv = zext i32 %.06781.i.i.epil.init to i64
   %i.gw = getelementptr inbounds nuw [4 x i8], ptr %i.fj, i64 %i.gv
@@ -398,7 +398,7 @@ bb.aj:                                            ; preds = %.epil.preheader
   br i1 %i.hb, label %.lr.ph.i109.i, label %._crit_edge.i.i
 
 .lr.ph.i109.i:                                    ; preds = %.preheader79.i.i
-  %i.hc = trunc i64 %indvars.iv90.i.i to i8       ; 3 uses
+  %i.hc = trunc nuw i64 %indvars.iv90.i.i to i8   ; 3 uses
   %i.hd = icmp eq i16 %i.ha, 1
   br i1 %i.hd, label %.epil.preheader184, label %.lr.ph.i109.i.new
 
@@ -801,7 +801,7 @@ bb.ba:                                            ; preds = %bb.ba, %bb.az
   %indvars.iv.i99.i.i = phi i64 [ 0, %bb.az ], [ %indvars.iv.next.i100.i.i.3, %bb.ba ] ; 6 uses
   %i.nf = getelementptr inbounds nuw [4 x i8], ptr %i.nd, i64 %indvars.iv.i99.i.i ; 3 uses
   store i16 0, ptr %i.nf, align 2, !tbaa !31
-  %i.ng = trunc i64 %indvars.iv.i99.i.i to i8
+  %i.ng = trunc nuw nsw i64 %indvars.iv.i99.i.i to i8
   %i.nh = getelementptr inbounds nuw i8, ptr %i.nf, i64 2
   store i8 %i.ng, ptr %i.nh, align 2, !tbaa !32
   %i.ni = getelementptr inbounds nuw i8, ptr %i.nf, i64 3
@@ -809,7 +809,7 @@ bb.ba:                                            ; preds = %bb.ba, %bb.az
   %indvars.iv.next.i100.i.i = or disjoint i64 %indvars.iv.i99.i.i, 1 ; 2 uses
   %i.nj = getelementptr inbounds nuw [4 x i8], ptr %i.nd, i64 %indvars.iv.next.i100.i.i ; 3 uses
   store i16 0, ptr %i.nj, align 2, !tbaa !31
-  %i.nk = trunc i64 %indvars.iv.next.i100.i.i to i8
+  %i.nk = trunc nuw nsw i64 %indvars.iv.next.i100.i.i to i8
   %i.nl = getelementptr inbounds nuw i8, ptr %i.nj, i64 2
   store i8 %i.nk, ptr %i.nl, align 2, !tbaa !32
   %i.nm = getelementptr inbounds nuw i8, ptr %i.nj, i64 3
@@ -817,7 +817,7 @@ bb.ba:                                            ; preds = %bb.ba, %bb.az
   %indvars.iv.next.i100.i.i.1 = or disjoint i64 %indvars.iv.i99.i.i, 2 ; 2 uses
   %i.nn = getelementptr inbounds nuw [4 x i8], ptr %i.nd, i64 %indvars.iv.next.i100.i.i.1 ; 3 uses
   store i16 0, ptr %i.nn, align 2, !tbaa !31
-  %i.no = trunc i64 %indvars.iv.next.i100.i.i.1 to i8
+  %i.no = trunc nuw nsw i64 %indvars.iv.next.i100.i.i.1 to i8
   %i.np = getelementptr inbounds nuw i8, ptr %i.nn, i64 2
   store i8 %i.no, ptr %i.np, align 2, !tbaa !32
   %i.nq = getelementptr inbounds nuw i8, ptr %i.nn, i64 3
@@ -825,7 +825,7 @@ bb.ba:                                            ; preds = %bb.ba, %bb.az
   %indvars.iv.next.i100.i.i.2 = or disjoint i64 %indvars.iv.i99.i.i, 3 ; 2 uses
   %i.nr = getelementptr inbounds nuw [4 x i8], ptr %i.nd, i64 %indvars.iv.next.i100.i.i.2 ; 3 uses
   store i16 0, ptr %i.nr, align 2, !tbaa !31
-  %i.ns = trunc i64 %indvars.iv.next.i100.i.i.2 to i8
+  %i.ns = trunc nuw nsw i64 %indvars.iv.next.i100.i.i.2 to i8
   %i.nt = getelementptr inbounds nuw i8, ptr %i.nr, i64 2
   store i8 %i.ns, ptr %i.nt, align 2, !tbaa !32
   %i.nu = getelementptr inbounds nuw i8, ptr %i.nr, i64 3
@@ -1228,7 +1228,7 @@ bb.m:                                             ; preds = %bb.s, %.new
   br i1 %i.cp, label %bb.n, label %bb.o
 
 bb.n:                                             ; preds = %bb.m
-  %i.cq = trunc i64 %indvars.iv.i.i to i8
+  %i.cq = trunc nuw i64 %indvars.iv.i.i to i8
   %i.cr = add i32 %.06781.i.i, -1
   %i.cs = zext i32 %.06781.i.i to i64
   %i.ct = getelementptr inbounds nuw [4 x i8], ptr %i.ca, i64 %i.cs
@@ -1261,7 +1261,7 @@ bb.q:                                             ; preds = %bb.p
   br label %bb.s
 
 bb.r:                                             ; preds = %bb.p
-  %i.db = trunc i64 %indvars.iv.next.i.i to i8
+  %i.db = trunc nuw i64 %indvars.iv.next.i.i to i8
   %i.dc = add i32 %.168.i.i, -1
   %i.dd = zext i32 %.168.i.i to i64
   %i.de = getelementptr inbounds nuw [4 x i8], ptr %i.ca, i64 %i.dd
@@ -1302,7 +1302,7 @@ bb.t:                                             ; preds = %.epil.preheader
   br label %.preheader79.i.i.preheader.epilog-lcssa
 
 bb.u:                                             ; preds = %.epil.preheader
-  %i.dl = trunc i64 %indvars.iv.i.i.epil.init to i8
+  %i.dl = trunc nuw i64 %indvars.iv.i.i.epil.init to i8
   %i.dm = add i32 %.06781.i.i.epil.init, -1
   %i.dn = zext i32 %.06781.i.i.epil.init to i64
   %i.do = getelementptr inbounds nuw [4 x i8], ptr %i.ca, i64 %i.dn
@@ -1332,7 +1332,7 @@ bb.u:                                             ; preds = %.epil.preheader
   br i1 %i.dt, label %.lr.ph.i.i, label %._crit_edge.i.i
 
 .lr.ph.i.i:                                       ; preds = %.preheader79.i.i
-  %i.du = trunc i64 %indvars.iv90.i.i to i8       ; 3 uses
+  %i.du = trunc nuw i64 %indvars.iv90.i.i to i8   ; 3 uses
   %i.dv = icmp eq i16 %i.ds, 1
   br i1 %i.dv, label %.epil.preheader162, label %.lr.ph.i.i.new
 
@@ -1735,7 +1735,7 @@ bb.c:                                             ; preds = %bb.i, %.new
   br i1 %i.q, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %i.r = trunc i64 %indvars.iv to i8
+  %i.r = trunc nuw i64 %indvars.iv to i8
   %i.s = add i32 %.06781, -1
   %i.t = zext i32 %.06781 to i64
   %i.u = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %i.t
@@ -1768,7 +1768,7 @@ bb.g:                                             ; preds = %bb.f
   br label %bb.i
 
 bb.h:                                             ; preds = %bb.f
-  %i.ac = trunc i64 %indvars.iv.next to i8
+  %i.ac = trunc nuw i64 %indvars.iv.next to i8
   %i.ad = add i32 %.168, -1
   %i.ae = zext i32 %.168 to i64
   %i.af = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %i.ae
@@ -1809,7 +1809,7 @@ bb.j:                                             ; preds = %.epil.preheader
   br label %.preheader79.preheader.epilog-lcssa
 
 bb.k:                                             ; preds = %.epil.preheader
-  %i.am = trunc i64 %indvars.iv.epil.init to i8
+  %i.am = trunc nuw i64 %indvars.iv.epil.init to i8
   %i.an = add i32 %.06781.epil.init, -1
   %i.ao = zext i32 %.06781.epil.init to i64
   %i.ap = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %i.ao
@@ -1839,7 +1839,7 @@ bb.k:                                             ; preds = %.epil.preheader
   br i1 %i.au, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %.preheader79
-  %i.av = trunc i64 %indvars.iv90 to i8           ; 3 uses
+  %i.av = trunc nuw i64 %indvars.iv90 to i8       ; 3 uses
   %i.aw = icmp eq i16 %i.at, 1
   br i1 %i.aw, label %.epil.preheader4, label %.lr.ph.new
 

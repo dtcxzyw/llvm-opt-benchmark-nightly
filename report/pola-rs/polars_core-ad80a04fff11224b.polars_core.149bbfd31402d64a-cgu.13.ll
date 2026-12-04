@@ -204,7 +204,7 @@ _RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5
           cleanup
   br label %bb.y, !dbg !194165
 
-bb.j:                                             ; preds = %bb.g, %.noexc
+bb.j:                                             ; preds = %.noexc, %bb.g
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !dbg !194166
   store i8 6, ptr %i.g, align 8, !dbg !194167, !alias.scope !194085
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !dbg !194168
@@ -303,15 +303,15 @@ bb.v:                                             ; preds = %_RNvYINtNtNtCs8774d
   %i.cn = load i128, ptr %i.cm, align 16, !dbg !194195, !noalias !194084, !noundef !3468
   br label %bb.w, !dbg !194196
 
-bb.w:                                             ; preds = %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i, %bb.i, %bb.v
-  %i.co = phi i64 [ 1, %bb.v ], [ 0, %bb.i ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ]
-  %.sroa.435.5.ph86 = phi ptr [ %.sroa.435.3, %bb.v ], [ %spec.select, %bb.i ], [ %.sroa.435.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ] ; 2 uses
-  %.sroa.736.3.ph84 = phi ptr [ %.sroa.736.2, %bb.v ], [ %.sroa.736.0, %bb.i ], [ %.sroa.736.2, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ] ; 2 uses
-  %.sroa.11.6.ph82 = phi ptr [ %.sroa.11.4, %bb.v ], [ %.sroa.11.2, %bb.i ], [ %.sroa.11.4, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ] ; 2 uses
-  %.sroa.18.5.ph78 = phi i64 [ %.sroa.18.3, %bb.v ], [ %.sroa.18.1, %bb.i ], [ %.sroa.18.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ] ; 2 uses
-  %.sroa.20.5.ph76 = phi i64 [ %.sroa.20.3, %bb.v ], [ %.sroa.20.1, %bb.i ], [ %.sroa.20.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ] ; 2 uses
-  %.sroa.22.6.ph74 = phi i64 [ %.sroa.22.4, %bb.v ], [ %.sroa.22.2, %bb.i ], [ %.sroa.22.4, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ] ; 2 uses
-  %.sroa.04.0 = phi i128 [ %i.cn, %bb.v ], [ 0, %bb.i ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ], !dbg !194197
+bb.w:                                             ; preds = %bb.i, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i, %bb.v
+  %i.co = phi i64 [ 1, %bb.v ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ], [ 0, %bb.i ]
+  %.sroa.435.5.ph86 = phi ptr [ %.sroa.435.3, %bb.v ], [ %.sroa.435.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ], [ %spec.select, %bb.i ] ; 2 uses
+  %.sroa.736.3.ph84 = phi ptr [ %.sroa.736.2, %bb.v ], [ %.sroa.736.2, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ], [ %.sroa.736.0, %bb.i ] ; 2 uses
+  %.sroa.11.6.ph82 = phi ptr [ %.sroa.11.4, %bb.v ], [ %.sroa.11.4, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ], [ %.sroa.11.2, %bb.i ] ; 2 uses
+  %.sroa.18.5.ph78 = phi i64 [ %.sroa.18.3, %bb.v ], [ %.sroa.18.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ], [ %.sroa.18.1, %bb.i ] ; 2 uses
+  %.sroa.20.5.ph76 = phi i64 [ %.sroa.20.3, %bb.v ], [ %.sroa.20.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ], [ %.sroa.20.1, %bb.i ] ; 2 uses
+  %.sroa.22.6.ph74 = phi i64 [ %.sroa.22.4, %bb.v ], [ %.sroa.22.4, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ], [ %.sroa.22.2, %bb.i ] ; 2 uses
+  %.sroa.04.0 = phi i128 [ %i.cn, %bb.v ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ], [ 0, %bb.i ], !dbg !194197
   %i.cp = getelementptr inbounds nuw [16 x i8], ptr %i.s, i64 %i.ak, !dbg !194198
   store i128 %.sroa.04.0, ptr %i.cp, align 16, !dbg !194199
   %i.cq = icmp samesign ult i64 %i.ak, 576460752303423488, !dbg !194200
@@ -614,7 +614,7 @@ bb.k:                                             ; preds = %.noexc19
           cleanup
   br label %.thread90.loopexit.split-lp
 
-bb.l:                                             ; preds = %bb.g, %.noexc
+bb.l:                                             ; preds = %.noexc, %bb.g
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !dbg !194493
   store i8 6, ptr %i.h, align 8, !dbg !194494, !alias.scope !194397
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !dbg !194495
@@ -715,15 +715,15 @@ bb.x:                                             ; preds = %_RNvYINtNtNtCs8774d
   %i.dd = load i128, ptr %i.dc, align 16, !dbg !194522, !noalias !194396, !noundef !3468
   br label %bb.y, !dbg !194523
 
-bb.y:                                             ; preds = %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i, %bb.i, %bb.x
-  %i.de = phi i64 [ 1, %bb.x ], [ 0, %bb.i ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ]
-  %.sroa.537.5.ph86 = phi ptr [ %.sroa.537.3, %bb.x ], [ %spec.select, %bb.i ], [ %.sroa.537.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ] ; 2 uses
-  %.sroa.8.3.ph84 = phi ptr [ %.sroa.8.2, %bb.x ], [ %.sroa.8.0, %bb.i ], [ %.sroa.8.2, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ] ; 2 uses
-  %.sroa.12.6.ph82 = phi ptr [ %.sroa.12.4, %bb.x ], [ %.sroa.12.2, %bb.i ], [ %.sroa.12.4, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ] ; 2 uses
-  %.sroa.19.5.ph78 = phi i64 [ %.sroa.19.3, %bb.x ], [ %.sroa.19.1, %bb.i ], [ %.sroa.19.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ] ; 2 uses
-  %.sroa.21.5.ph76 = phi i64 [ %.sroa.21.3, %bb.x ], [ %.sroa.21.1, %bb.i ], [ %.sroa.21.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ] ; 2 uses
-  %.sroa.23.6.ph74 = phi i64 [ %.sroa.23.4, %bb.x ], [ %.sroa.23.2, %bb.i ], [ %.sroa.23.4, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ] ; 2 uses
-  %.sroa.04.0 = phi i128 [ %i.dd, %bb.x ], [ 0, %bb.i ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ], !dbg !194524
+bb.y:                                             ; preds = %bb.i, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i, %bb.x
+  %i.de = phi i64 [ 1, %bb.x ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ], [ 0, %bb.i ]
+  %.sroa.537.5.ph86 = phi ptr [ %.sroa.537.3, %bb.x ], [ %.sroa.537.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ], [ %spec.select, %bb.i ] ; 2 uses
+  %.sroa.8.3.ph84 = phi ptr [ %.sroa.8.2, %bb.x ], [ %.sroa.8.2, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ], [ %.sroa.8.0, %bb.i ] ; 2 uses
+  %.sroa.12.6.ph82 = phi ptr [ %.sroa.12.4, %bb.x ], [ %.sroa.12.4, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ], [ %.sroa.12.2, %bb.i ] ; 2 uses
+  %.sroa.19.5.ph78 = phi i64 [ %.sroa.19.3, %bb.x ], [ %.sroa.19.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ], [ %.sroa.19.1, %bb.i ] ; 2 uses
+  %.sroa.21.5.ph76 = phi i64 [ %.sroa.21.3, %bb.x ], [ %.sroa.21.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ], [ %.sroa.21.1, %bb.i ] ; 2 uses
+  %.sroa.23.6.ph74 = phi i64 [ %.sroa.23.4, %bb.x ], [ %.sroa.23.4, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ], [ %.sroa.23.2, %bb.i ] ; 2 uses
+  %.sroa.04.0 = phi i128 [ %i.dd, %bb.x ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ], [ 0, %bb.i ], !dbg !194524
   %i.df = getelementptr inbounds nuw [16 x i8], ptr %i.t, i64 %i.ak, !dbg !194525
   store i128 %.sroa.04.0, ptr %i.df, align 16, !dbg !194526
   %i.dg = icmp samesign ult i64 %i.ak, 576460752303423488, !dbg !194527
@@ -1126,7 +1126,7 @@ _RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5
           cleanup
   br label %bb.y, !dbg !196557
 
-bb.j:                                             ; preds = %bb.g, %.noexc
+bb.j:                                             ; preds = %.noexc, %bb.g
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !dbg !196558
   store i8 11, ptr %i.g, align 8, !dbg !196559, !alias.scope !196477
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !dbg !196560
@@ -1225,15 +1225,15 @@ bb.v:                                             ; preds = %_RNvYINtNtNtCs8774d
   %i.cn = load i128, ptr %i.cm, align 16, !dbg !196587, !noalias !196476, !noundef !3468
   br label %bb.w, !dbg !196588
 
-bb.w:                                             ; preds = %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i, %bb.i, %bb.v
-  %i.co = phi i64 [ 1, %bb.v ], [ 0, %bb.i ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ]
-  %.sroa.435.5.ph86 = phi ptr [ %.sroa.435.3, %bb.v ], [ %spec.select, %bb.i ], [ %.sroa.435.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ] ; 2 uses
-  %.sroa.736.3.ph84 = phi ptr [ %.sroa.736.2, %bb.v ], [ %.sroa.736.0, %bb.i ], [ %.sroa.736.2, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ] ; 2 uses
-  %.sroa.11.6.ph82 = phi ptr [ %.sroa.11.4, %bb.v ], [ %.sroa.11.2, %bb.i ], [ %.sroa.11.4, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ] ; 2 uses
-  %.sroa.18.5.ph78 = phi i64 [ %.sroa.18.3, %bb.v ], [ %.sroa.18.1, %bb.i ], [ %.sroa.18.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ] ; 2 uses
-  %.sroa.20.5.ph76 = phi i64 [ %.sroa.20.3, %bb.v ], [ %.sroa.20.1, %bb.i ], [ %.sroa.20.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ] ; 2 uses
-  %.sroa.22.6.ph74 = phi i64 [ %.sroa.22.4, %bb.v ], [ %.sroa.22.2, %bb.i ], [ %.sroa.22.4, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ] ; 2 uses
-  %.sroa.04.0 = phi i128 [ %i.cn, %bb.v ], [ 0, %bb.i ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ], !dbg !196589
+bb.w:                                             ; preds = %bb.i, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i, %bb.v
+  %i.co = phi i64 [ 1, %bb.v ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ], [ 0, %bb.i ]
+  %.sroa.435.5.ph86 = phi ptr [ %.sroa.435.3, %bb.v ], [ %.sroa.435.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ], [ %spec.select, %bb.i ] ; 2 uses
+  %.sroa.736.3.ph84 = phi ptr [ %.sroa.736.2, %bb.v ], [ %.sroa.736.2, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ], [ %.sroa.736.0, %bb.i ] ; 2 uses
+  %.sroa.11.6.ph82 = phi ptr [ %.sroa.11.4, %bb.v ], [ %.sroa.11.4, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ], [ %.sroa.11.2, %bb.i ] ; 2 uses
+  %.sroa.18.5.ph78 = phi i64 [ %.sroa.18.3, %bb.v ], [ %.sroa.18.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ], [ %.sroa.18.1, %bb.i ] ; 2 uses
+  %.sroa.20.5.ph76 = phi i64 [ %.sroa.20.3, %bb.v ], [ %.sroa.20.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ], [ %.sroa.20.1, %bb.i ] ; 2 uses
+  %.sroa.22.6.ph74 = phi i64 [ %.sroa.22.4, %bb.v ], [ %.sroa.22.4, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ], [ %.sroa.22.2, %bb.i ] ; 2 uses
+  %.sroa.04.0 = phi i128 [ %i.cn, %bb.v ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i ], [ 0, %bb.i ], !dbg !196589
   %i.cp = getelementptr inbounds nuw [16 x i8], ptr %i.s, i64 %i.ak, !dbg !196590
   store i128 %.sroa.04.0, ptr %i.cp, align 16, !dbg !196591
   %i.cq = icmp samesign ult i64 %i.ak, 576460752303423488, !dbg !196592
@@ -1536,7 +1536,7 @@ bb.k:                                             ; preds = %.noexc19
           cleanup
   br label %.thread90.loopexit.split-lp
 
-bb.l:                                             ; preds = %bb.g, %.noexc
+bb.l:                                             ; preds = %.noexc, %bb.g
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !dbg !196885
   store i8 11, ptr %i.h, align 8, !dbg !196886, !alias.scope !196789
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !dbg !196887
@@ -1637,15 +1637,15 @@ bb.x:                                             ; preds = %_RNvYINtNtNtCs8774d
   %i.dd = load i128, ptr %i.dc, align 16, !dbg !196914, !noalias !196788, !noundef !3468
   br label %bb.y, !dbg !196915
 
-bb.y:                                             ; preds = %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i, %bb.i, %bb.x
-  %i.de = phi i64 [ 1, %bb.x ], [ 0, %bb.i ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ]
-  %.sroa.537.5.ph86 = phi ptr [ %.sroa.537.3, %bb.x ], [ %spec.select, %bb.i ], [ %.sroa.537.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ] ; 2 uses
-  %.sroa.8.3.ph84 = phi ptr [ %.sroa.8.2, %bb.x ], [ %.sroa.8.0, %bb.i ], [ %.sroa.8.2, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ] ; 2 uses
-  %.sroa.12.6.ph82 = phi ptr [ %.sroa.12.4, %bb.x ], [ %.sroa.12.2, %bb.i ], [ %.sroa.12.4, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ] ; 2 uses
-  %.sroa.19.5.ph78 = phi i64 [ %.sroa.19.3, %bb.x ], [ %.sroa.19.1, %bb.i ], [ %.sroa.19.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ] ; 2 uses
-  %.sroa.21.5.ph76 = phi i64 [ %.sroa.21.3, %bb.x ], [ %.sroa.21.1, %bb.i ], [ %.sroa.21.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ] ; 2 uses
-  %.sroa.23.6.ph74 = phi i64 [ %.sroa.23.4, %bb.x ], [ %.sroa.23.2, %bb.i ], [ %.sroa.23.4, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ] ; 2 uses
-  %.sroa.04.0 = phi i128 [ %i.dd, %bb.x ], [ 0, %bb.i ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ], !dbg !196916
+bb.y:                                             ; preds = %bb.i, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i, %bb.x
+  %i.de = phi i64 [ 1, %bb.x ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ], [ 0, %bb.i ]
+  %.sroa.537.5.ph86 = phi ptr [ %.sroa.537.3, %bb.x ], [ %.sroa.537.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ], [ %spec.select, %bb.i ] ; 2 uses
+  %.sroa.8.3.ph84 = phi ptr [ %.sroa.8.2, %bb.x ], [ %.sroa.8.2, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ], [ %.sroa.8.0, %bb.i ] ; 2 uses
+  %.sroa.12.6.ph82 = phi ptr [ %.sroa.12.4, %bb.x ], [ %.sroa.12.4, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ], [ %.sroa.12.2, %bb.i ] ; 2 uses
+  %.sroa.19.5.ph78 = phi i64 [ %.sroa.19.3, %bb.x ], [ %.sroa.19.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ], [ %.sroa.19.1, %bb.i ] ; 2 uses
+  %.sroa.21.5.ph76 = phi i64 [ %.sroa.21.3, %bb.x ], [ %.sroa.21.3, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ], [ %.sroa.21.1, %bb.i ] ; 2 uses
+  %.sroa.23.6.ph74 = phi i64 [ %.sroa.23.4, %bb.x ], [ %.sroa.23.4, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ], [ %.sroa.23.2, %bb.i ] ; 2 uses
+  %.sroa.04.0 = phi i128 [ %i.dd, %bb.x ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCs1LHh8CLbVkQ_11polars_core.exit.i.i.i.i ], [ 0, %bb.i ], !dbg !196916
   %i.df = getelementptr inbounds nuw [16 x i8], ptr %i.t, i64 %i.ak, !dbg !196917
   store i128 %.sroa.04.0, ptr %i.df, align 16, !dbg !196918
   %i.dg = icmp samesign ult i64 %i.ak, 576460752303423488, !dbg !196919

@@ -205,7 +205,7 @@ bb.a:
   br i1 %i.m, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.n = trunc nuw i64 %i.i to i8
+  %i.n = trunc nuw nsw i64 %i.i to i8
   %i.o = add nuw nsw i8 %i.n, 48
   br label %_ZN6duckdb16TimeToStringCast15FormatTwoDigitsEPci.exit
 

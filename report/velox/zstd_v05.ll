@@ -87,7 +87,7 @@ bb.d:                                             ; preds = %bb.j, %.new
   br i1 %i.r, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
-  %i.s = trunc i64 %indvars.iv to i8
+  %i.s = trunc nuw i64 %indvars.iv to i8
   %i.t = add i32 %.06983, -1
   %i.u = zext i32 %.06983 to i64
   %i.v = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %i.u
@@ -120,7 +120,7 @@ bb.h:                                             ; preds = %bb.g
   br label %bb.j
 
 bb.i:                                             ; preds = %bb.g
-  %i.ad = trunc i64 %indvars.iv.next to i8
+  %i.ad = trunc nuw i64 %indvars.iv.next to i8
   %i.ae = add i32 %.170, -1
   %i.af = zext i32 %.170 to i64
   %i.ag = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %i.af
@@ -161,7 +161,7 @@ bb.k:                                             ; preds = %.epil.preheader
   br label %.preheader81.preheader.epilog-lcssa
 
 bb.l:                                             ; preds = %.epil.preheader
-  %i.an = trunc i64 %indvars.iv.epil.init to i8
+  %i.an = trunc nuw i64 %indvars.iv.epil.init to i8
   %i.ao = add i32 %.06983.epil.init, -1
   %i.ap = zext i32 %.06983.epil.init to i64
   %i.aq = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %i.ap
@@ -191,7 +191,7 @@ bb.l:                                             ; preds = %.epil.preheader
   br i1 %i.av, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %.preheader81
-  %i.aw = trunc i64 %indvars.iv92 to i8           ; 3 uses
+  %i.aw = trunc nuw i64 %indvars.iv92 to i8       ; 3 uses
   %i.ax = icmp eq i16 %i.au, 1
   br i1 %i.ax, label %.epil.preheader110, label %.lr.ph.new
 
@@ -594,7 +594,7 @@ bb.g:                                             ; preds = %bb.m, %.new
   br i1 %i.aa, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %bb.g
-  %i.ab = trunc i64 %indvars.iv.i to i8
+  %i.ab = trunc nuw i64 %indvars.iv.i to i8
   %i.ac = add i32 %.06983.i, -1
   %i.ad = zext i32 %.06983.i to i64
   %i.ae = getelementptr inbounds nuw [4 x i8], ptr %i.k, i64 %i.ad
@@ -627,7 +627,7 @@ bb.k:                                             ; preds = %bb.j
   br label %bb.m
 
 bb.l:                                             ; preds = %bb.j
-  %i.am = trunc i64 %indvars.iv.next.i to i8
+  %i.am = trunc nuw i64 %indvars.iv.next.i to i8
   %i.an = add i32 %.170.i, -1
   %i.ao = zext i32 %.170.i to i64
   %i.ap = getelementptr inbounds nuw [4 x i8], ptr %i.k, i64 %i.ao
@@ -668,7 +668,7 @@ bb.n:                                             ; preds = %.epil.preheader
   br label %.preheader81.i.preheader.epilog-lcssa
 
 bb.o:                                             ; preds = %.epil.preheader
-  %i.aw = trunc i64 %indvars.iv.i.epil.init to i8
+  %i.aw = trunc nuw i64 %indvars.iv.i.epil.init to i8
   %i.ax = add i32 %.06983.i.epil.init, -1
   %i.ay = zext i32 %.06983.i.epil.init to i64
   %i.az = getelementptr inbounds nuw [4 x i8], ptr %i.k, i64 %i.ay
@@ -698,7 +698,7 @@ bb.o:                                             ; preds = %.epil.preheader
   br i1 %i.be, label %.lr.ph.i, label %._crit_edge.i
 
 .lr.ph.i:                                         ; preds = %.preheader81.i
-  %i.bf = trunc i64 %indvars.iv92.i to i8         ; 3 uses
+  %i.bf = trunc nuw i64 %indvars.iv92.i to i8     ; 3 uses
   %i.bg = icmp eq i16 %i.bd, 1
   br i1 %i.bg, label %.epil.preheader35, label %.lr.ph.i.new
 
@@ -1101,7 +1101,7 @@ bb.i:                                             ; preds = %bb.o, %.new
   br i1 %i.av, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %bb.i
-  %i.aw = trunc i64 %indvars.iv.i.i.i to i8
+  %i.aw = trunc nuw i64 %indvars.iv.i.i.i to i8
   %i.ax = add i32 %.06983.i.i.i, -1
   %i.ay = zext i32 %.06983.i.i.i to i64
   %i.az = getelementptr inbounds nuw [4 x i8], ptr %i.ag, i64 %i.ay
@@ -1134,7 +1134,7 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.o
 
 bb.n:                                             ; preds = %bb.l
-  %i.bh = trunc i64 %indvars.iv.next.i.i.i to i8
+  %i.bh = trunc nuw i64 %indvars.iv.next.i.i.i to i8
   %i.bi = add i32 %.170.i.i.i, -1
   %i.bj = zext i32 %.170.i.i.i to i64
   %i.bk = getelementptr inbounds nuw [4 x i8], ptr %i.ag, i64 %i.bj
@@ -1175,7 +1175,7 @@ bb.p:                                             ; preds = %.epil.preheader
   br label %.preheader81.i.i.i.preheader.epilog-lcssa
 
 bb.q:                                             ; preds = %.epil.preheader
-  %i.br = trunc i64 %indvars.iv.i.i.i.epil.init to i8
+  %i.br = trunc nuw i64 %indvars.iv.i.i.i.epil.init to i8
   %i.bs = add i32 %.06983.i.i.i.epil.init, -1
   %i.bt = zext i32 %.06983.i.i.i.epil.init to i64
   %i.bu = getelementptr inbounds nuw [4 x i8], ptr %i.ag, i64 %i.bt
@@ -1205,7 +1205,7 @@ bb.q:                                             ; preds = %.epil.preheader
   br i1 %i.bz, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %.preheader81.i.i.i
-  %i.ca = trunc i64 %indvars.iv92.i.i.i to i8     ; 3 uses
+  %i.ca = trunc nuw i64 %indvars.iv92.i.i.i to i8 ; 3 uses
   %i.cb = icmp eq i16 %i.by, 1
   br i1 %i.cb, label %.epil.preheader32, label %.lr.ph.i.i.i.new
 

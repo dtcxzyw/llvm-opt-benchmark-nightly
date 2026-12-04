@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %bb.l
 
 bb.i:                                             ; preds = %.preheader216, %bb.l
   %indvars.iv = phi i64 [ 0, %.preheader216 ], [ %indvars.iv.next, %bb.l ] ; 3 uses
-  %i.bg = trunc i64 %indvars.iv to i8             ; 2 uses
+  %i.bg = trunc nuw i64 %indvars.iv to i8         ; 2 uses
   %i.bh = load i8, ptr %i.bc, align 8, !tbaa !20078, !range !20092, !noundef !1340
   %i.bi = trunc nuw i8 %i.bh to i1
   br i1 %i.bi, label %_ZNK5boost16cpp_regex_traitsIcE9translateEcb.exit, label %_ZNK5boost16cpp_regex_traitsIcE9translateEcb.exit.thread
@@ -372,7 +372,7 @@ bb.p:                                             ; preds = %bb.o
 
 .preheader214:                                    ; preds = %_ZStssIcSt11char_traitsIcESaIcEEDTclsr8__detailE21__char_traits_cmp_catIT0_ELi0EEERKNSt7__cxx1112basic_stringIT_S3_T1_EESB_.exit, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit134
   %indvars.iv248 = phi i64 [ %indvars.iv.next249, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit134 ], [ 0, %_ZStssIcSt11char_traitsIcESaIcEEDTclsr8__detailE21__char_traits_cmp_catIT0_ELi0EEERKNSt7__cxx1112basic_stringIT_S3_T1_EESB_.exit ] ; 3 uses
-  %i.em = trunc i64 %indvars.iv248 to i8
+  %i.em = trunc nuw i64 %indvars.iv248 to i8
   store i8 %i.em, ptr %i.a, align 1, !tbaa !19683
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #39
   %i.en = load ptr, ptr %i.cl, align 8, !tbaa !20102, !nonnull !1340, !align !19738
@@ -611,7 +611,7 @@ bb.aa:                                            ; preds = %bb.y, %bb.z, %._cri
 bb.ab:                                            ; preds = %.preheader212, %_ZNK5boost16cpp_regex_traitsIcE7isctypeEcj.exit.thread200
   %indvars.iv252 = phi i64 [ 0, %.preheader212 ], [ %indvars.iv.next253, %_ZNK5boost16cpp_regex_traitsIcE7isctypeEcj.exit.thread200 ] ; 8 uses
   %i.ho = load ptr, ptr %i.hg, align 8, !tbaa !20102, !nonnull !1340, !align !19738 ; 3 uses
-  %i.hp = trunc i64 %indvars.iv252 to i8          ; 3 uses
+  %i.hp = trunc nuw i64 %indvars.iv252 to i8      ; 3 uses
   br i1 %.not.i150, label %bb.ad, label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab
@@ -677,7 +677,7 @@ bb.ai:                                            ; preds = %bb.ah
   %.not36.i = icmp ne i16 %i.io, 0
   %i.ip = add i8 %i.hp, -14
   %switch39.i = icmp ult i8 %i.ip, -4
-  %or.cond = and i1 %.not36.i, %switch39.i
+  %or.cond = select i1 %.not36.i, i1 %switch39.i, i1 false
   br i1 %or.cond, label %_ZNK5boost16cpp_regex_traitsIcE7isctypeEcj.exit.thread, label %_ZNK5boost16cpp_regex_traitsIcE7isctypeEcj.exit.thread200
 
 _ZNK5boost16cpp_regex_traitsIcE7isctypeEcj.exit.thread: ; preds = %bb.ai, %bb.ag, %_ZN5boost13re_detail_50012is_separatorIcEEbT_.exit.thread.i, %bb.ac, %bb.ad
@@ -747,7 +747,7 @@ bb.am:                                            ; preds = %bb.ak, %bb.al, %.lo
 bb.an:                                            ; preds = %.preheader210, %_ZNK5boost16cpp_regex_traitsIcE7isctypeEcj.exit165.thread
   %indvars.iv256 = phi i64 [ 0, %.preheader210 ], [ %indvars.iv.next257, %_ZNK5boost16cpp_regex_traitsIcE7isctypeEcj.exit165.thread ] ; 8 uses
   %i.jm = load ptr, ptr %i.je, align 8, !tbaa !20102, !nonnull !1340, !align !19738 ; 3 uses
-  %i.jn = trunc i64 %indvars.iv256 to i8          ; 3 uses
+  %i.jn = trunc nuw i64 %indvars.iv256 to i8      ; 3 uses
   br i1 %.not.i151, label %bb.ap, label %bb.ao
 
 bb.ao:                                            ; preds = %bb.an
@@ -813,7 +813,7 @@ bb.au:                                            ; preds = %bb.at
   %.not36.i163 = icmp ne i16 %i.km, 0
   %i.kn = add i8 %i.jn, -14
   %switch39.i164 = icmp ult i8 %i.kn, -4
-  %or.cond207 = and i1 %.not36.i163, %switch39.i164
+  %or.cond207 = select i1 %.not36.i163, i1 %switch39.i164, i1 false
   br i1 %or.cond207, label %_ZNK5boost16cpp_regex_traitsIcE7isctypeEcj.exit165.thread, label %_ZNK5boost16cpp_regex_traitsIcE7isctypeEcj.exit165.thread204
 
 _ZNK5boost16cpp_regex_traitsIcE7isctypeEcj.exit165.thread204: ; preds = %bb.at, %bb.au
@@ -967,7 +967,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit173: ; preds = %bb
 .preheader209:                                    ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit170, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit177
   %indvars.iv260 = phi i64 [ %indvars.iv.next261, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit177 ], [ 0, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit170 ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #39
-  %i.mg = trunc i64 %indvars.iv260 to i8
+  %i.mg = trunc nuw i64 %indvars.iv260 to i8
   store i8 %i.mg, ptr %i.b, align 1, !tbaa !19683
   store i8 0, ptr %i.ky, align 1, !tbaa !19683
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #39
@@ -1370,7 +1370,7 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.j, %bb.n
   %indvars.iv529 = phi i64 [ 0, %bb.j ], [ %indvars.iv.next530, %bb.n ] ; 3 uses
-  %i.ay = trunc i64 %indvars.iv529 to i8          ; 2 uses
+  %i.ay = trunc nuw i64 %indvars.iv529 to i8      ; 2 uses
   br i1 %i.aw, label %bb.l, label %_ZNK5boost16cpp_regex_traitsIcE9translateEcb.exit
 
 bb.l:                                             ; preds = %bb.k
@@ -1761,7 +1761,7 @@ bb.an:                                            ; preds = %bb.am
 bb.ao:                                            ; preds = %bb.an, %_ZNK5boost16cpp_regex_traitsIcE7isctypeEcj.exit.thread
   %indvars.iv525 = phi i64 [ 0, %bb.an ], [ %indvars.iv.next526, %_ZNK5boost16cpp_regex_traitsIcE7isctypeEcj.exit.thread ] ; 7 uses
   %i.gn = load ptr, ptr %i.gk, align 8, !tbaa !20102, !nonnull !1340, !align !19738 ; 3 uses
-  %i.go = trunc i64 %indvars.iv525 to i8          ; 3 uses
+  %i.go = trunc nuw i64 %indvars.iv525 to i8      ; 3 uses
   %i.gp = load i32, ptr %i.gl, align 8, !tbaa !20101 ; 5 uses
   %i.gq = and i32 %i.gp, 32518                    ; 2 uses
   %.not.i264 = icmp eq i32 %i.gq, 0
@@ -1836,7 +1836,7 @@ bb.av:                                            ; preds = %bb.au
   %.not36.i = icmp ne i16 %i.hv, 0
   %i.hw = add i8 %i.go, -14
   %switch39.i = icmp ult i8 %i.hw, -4
-  %or.cond332 = and i1 %.not36.i, %switch39.i
+  %or.cond332 = select i1 %.not36.i, i1 %switch39.i, i1 false
   br i1 %or.cond332, label %_ZNK5boost16cpp_regex_traitsIcE7isctypeEcj.exit.thread, label %_ZNK5boost16cpp_regex_traitsIcE7isctypeEcj.exit.thread321
 
 _ZNK5boost16cpp_regex_traitsIcE7isctypeEcj.exit.thread321: ; preds = %bb.au, %bb.av
@@ -1872,7 +1872,7 @@ bb.ay:                                            ; preds = %bb.ax
 bb.az:                                            ; preds = %bb.ay, %_ZNK5boost16cpp_regex_traitsIcE7isctypeEcj.exit279.thread325
   %indvars.iv521 = phi i64 [ 0, %bb.ay ], [ %indvars.iv.next522, %_ZNK5boost16cpp_regex_traitsIcE7isctypeEcj.exit279.thread325 ] ; 7 uses
   %i.ih = load ptr, ptr %i.ie, align 8, !tbaa !20102, !nonnull !1340, !align !19738 ; 3 uses
-  %i.ii = trunc i64 %indvars.iv521 to i8          ; 3 uses
+  %i.ii = trunc nuw i64 %indvars.iv521 to i8      ; 3 uses
   %i.ij = load i32, ptr %i.if, align 8, !tbaa !20101 ; 5 uses
   %i.ik = and i32 %i.ij, 32518                    ; 2 uses
   %.not.i265 = icmp eq i32 %i.ik, 0
@@ -1947,7 +1947,7 @@ bb.bg:                                            ; preds = %bb.bf
   %.not36.i277 = icmp ne i16 %i.jp, 0
   %i.jq = add i8 %i.ii, -14
   %switch39.i278 = icmp ult i8 %i.jq, -4
-  %or.cond333 = and i1 %.not36.i277, %switch39.i278
+  %or.cond333 = select i1 %.not36.i277, i1 %switch39.i278, i1 false
   br i1 %or.cond333, label %_ZNK5boost16cpp_regex_traitsIcE7isctypeEcj.exit279.thread, label %_ZNK5boost16cpp_regex_traitsIcE7isctypeEcj.exit279.thread325
 
 _ZNK5boost16cpp_regex_traitsIcE7isctypeEcj.exit279.thread: ; preds = %bb.bg, %bb.be, %_ZN5boost13re_detail_50012is_separatorIcEEbT_.exit.thread.i271, %bb.ba, %bb.bb
@@ -1993,7 +1993,7 @@ bb.bl:                                            ; preds = %bb.bk
 bb.bm:                                            ; preds = %bb.bl, %bb.bq
   %indvars.iv517 = phi i64 [ 0, %bb.bl ], [ %indvars.iv.next518, %bb.bq ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #39
-  %i.ke = trunc i64 %indvars.iv517 to i8
+  %i.ke = trunc nuw i64 %indvars.iv517 to i8
   store i8 %i.ke, ptr %i.a, align 1, !tbaa !19683
   %i.kf = load ptr, ptr %0, align 8, !tbaa !20067
   %i.kg = invoke noundef ptr @_ZN5boost13re_detail_50016re_is_set_memberIPccNS_12regex_traitsIcNS_16cpp_regex_traitsIcEEEEjEET_S7_S7_PKNS0_11re_set_longIT2_EERKNS0_10regex_dataIT0_T1_EEb(ptr noundef nonnull %i.a, ptr noundef nonnull %i.kc, ptr noundef nonnull %.0206421, ptr noundef nonnull align 8 dereferenceable(402) %i.kf, i1 noundef zeroext %i.kd)
@@ -2119,7 +2119,7 @@ bb.bu:                                            ; preds = %bb.bt
 
 bb.bv:                                            ; preds = %bb.bu, %bb.by
   %indvars.iv513 = phi i64 [ 0, %bb.bu ], [ %indvars.iv.next514, %bb.by ] ; 3 uses
-  %i.ly = trunc i64 %indvars.iv513 to i8          ; 2 uses
+  %i.ly = trunc nuw i64 %indvars.iv513 to i8      ; 2 uses
   br i1 %i.lv, label %bb.bw, label %_ZNK5boost16cpp_regex_traitsIcE9translateEcb.exit290
 
 bb.bw:                                            ; preds = %bb.bv

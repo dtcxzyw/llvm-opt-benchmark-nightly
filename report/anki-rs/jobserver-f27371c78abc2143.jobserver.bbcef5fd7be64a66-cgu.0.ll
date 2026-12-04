@@ -202,7 +202,7 @@ bb.k:                                             ; preds = %bb.h
   br i1 %i.w, label %.thread, label %._crit_edge
 
 bb.l:                                             ; preds = %bb.d
-  %i.x = and i64 %i.h, 1095216660480
+  %i.x = and i64 %i.h, -4294967296
   %i.y = icmp eq i64 %i.x, 150323855360
   br i1 %i.y, label %.thread, label %._crit_edge
 
@@ -269,7 +269,7 @@ bb.e:                                             ; preds = %bb.a
 
 bb.f:                                             ; preds = %bb.c
   %i.i = lshr i64 %i.a, 32
-  %spec.select.i = trunc i64 %i.i to i8
+  %spec.select.i = trunc nuw i64 %i.i to i8
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 1
   store i8 %spec.select.i, ptr %i.j, align 1
   br label %bb.h
@@ -323,7 +323,7 @@ bb.e:                                             ; preds = %bb.a
 
 bb.f:                                             ; preds = %bb.c
   %i.i = lshr i64 %i.a, 32
-  %spec.select.i = trunc i64 %i.i to i8
+  %spec.select.i = trunc nuw i64 %i.i to i8
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 1
   store i8 %spec.select.i, ptr %i.j, align 1
   br label %bb.h
@@ -388,7 +388,7 @@ bb.d:                                             ; preds = %bb.a
 
 bb.e:                                             ; preds = %bb.b
   %i.g = lshr i64 %i.b, 32
-  %spec.select.i.i = trunc i64 %i.g to i8
+  %spec.select.i.i = trunc nuw i64 %i.g to i8
   br label %bb.h
 
 bb.f:                                             ; preds = %bb.a
@@ -791,7 +791,7 @@ bb.e:                                             ; preds = %bb.a
 
 bb.f:                                             ; preds = %bb.c
   %i.k = lshr i64 %i.c, 32
-  %spec.select.i.i = trunc i64 %i.k to i8
+  %spec.select.i.i = trunc nuw i64 %i.k to i8
   %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 1
   store i8 %spec.select.i.i, ptr %i.l, align 1
   br label %_ZN3std2io5error14repr_bitpacked11decode_repr17h16f975e4484cdb2cE.exit

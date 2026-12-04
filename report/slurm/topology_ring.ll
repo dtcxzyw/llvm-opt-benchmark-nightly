@@ -202,7 +202,7 @@ bb.h:                                             ; preds = %.lr.ph71, %.loopexi
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.j, %.lr.ph.i52
-  %indvars.iv.i53 = phi i64 [ 0, %.lr.ph.i52 ], [ %indvars.iv.next.i54, %bb.j ] ; 3 uses
+  %indvars.iv.i53 = phi i64 [ 0, %.lr.ph.i52 ], [ %indvars.iv.next.i54, %bb.j ] ; 4 uses
   %i.bc = getelementptr inbounds nuw [4 x i8], ptr %i.bb, i64 %indvars.iv.i53
   %i.bd = load i32, ptr %i.bc, align 4
   %i.be = icmp eq i32 %i.bd, %i.au
@@ -214,11 +214,11 @@ bb.j:                                             ; preds = %bb.i
   br i1 %exitcond.not.i55, label %.critedge, label %bb.i, !llvm.loop !20
 
 _get_ring_pos.exit:                               ; preds = %bb.i
-  %4 = trunc i64 %indvars.iv.i53 to i16           ; 2 uses
-  %.not49 = icmp eq i16 %4, -1
+  %.not49 = icmp eq i64 %indvars.iv.i53, 65535
   br i1 %.not49, label %.critedge, label %bb.k
 
 bb.k:                                             ; preds = %_get_ring_pos.exit
+  %4 = trunc nuw i64 %indvars.iv.i53 to i16
   %i.bf = zext nneg i32 %.065 to i64
   %i.bg = getelementptr inbounds nuw [2 x i8], ptr %i.i, i64 %i.bf
   %i.bh = load i16, ptr %i.bg, align 2

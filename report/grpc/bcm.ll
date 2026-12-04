@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.h
 bb.e:                                             ; preds = %bb.c, %bb.h
   %.038 = phi i64 [ 0, %bb.c ], [ %i.fn, %bb.h ]  ; 3 uses
   %i.fn = add nuw nsw i64 %.038, 1                ; 3 uses
-  %i.fo = trunc nuw i64 %i.fn to i8
+  %i.fo = trunc nuw nsw i64 %i.fn to i8
   store i8 %i.fo, ptr %i.ec, align 1, !tbaa !82
   %i.fp = trunc nuw nsw i64 %.038 to i32
   %i.fq = shl nuw nsw i32 1, %i.fp
@@ -423,7 +423,7 @@ bb.c:                                             ; preds = %bb.a, %_ZL5chainPhP
   %.012 = phi i64 [ 0, %bb.a ], [ %i.au, %_ZL5chainPhPKhjjS1_S_.exit ] ; 3 uses
   %i.ad = shl nuw nsw i64 %.012, 4
   %i.ae = getelementptr inbounds nuw i8, ptr %i.f, i64 %i.ad ; 3 uses
-  %i.af = trunc nuw i64 %.012 to i8               ; 2 uses
+  %i.af = trunc nuw nsw i64 %.012 to i8           ; 2 uses
   store i8 %i.af, ptr %i.o, align 1, !tbaa !82
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #36
   %i.ag = call i32 @SHA256_Init(ptr noundef nonnull %5) #36 ; 0 uses
@@ -441,7 +441,7 @@ bb.c:                                             ; preds = %bb.a, %_ZL5chainPhP
 
 bb.d:                                             ; preds = %bb.d, %bb.c
   %.013.i = phi i64 [ 0, %bb.c ], [ %i.at, %bb.d ] ; 2 uses
-  %i.am = trunc nuw i64 %.013.i to i8
+  %i.am = trunc nuw nsw i64 %.013.i to i8
   store i8 %i.am, ptr %i.q, align 1, !tbaa !82
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #36
   %i.an = call i32 @SHA256_Init(ptr noundef nonnull %4) #36 ; 0 uses
@@ -750,7 +750,7 @@ bb.b:                                             ; preds = %bb.f
 bb.c:                                             ; preds = %bb.a, %bb.f
   %.030 = phi i64 [ 0, %bb.a ], [ %i.r, %bb.f ]   ; 3 uses
   %i.r = add nuw nsw i64 %.030, 1                 ; 3 uses
-  %i.s = trunc nuw i64 %i.r to i8
+  %i.s = trunc nuw nsw i64 %i.r to i8
   store i8 %i.s, ptr %i.o, align 1, !tbaa !82
   %i.t = trunc nuw nsw i64 %.030 to i32
   %i.u = shl nuw nsw i32 1, %i.t
@@ -1153,7 +1153,7 @@ bb.a:
 
 .preheader:                                       ; preds = %bb.a, %bb.c
   %indvars.iv20 = phi i64 [ 0, %bb.a ], [ %indvars.iv.next21, %bb.c ] ; 3 uses
-  %i.m = trunc i64 %indvars.iv20 to i8
+  %i.m = trunc nuw i64 %indvars.iv20 to i8
   %i.n = getelementptr inbounds nuw [5120 x i8], ptr %0, i64 %indvars.iv20
   br label %BORINGSSL_keccak_absorb.exit
 
@@ -1167,7 +1167,7 @@ bb.c:                                             ; preds = %_ZN5mldsa12_GLOBAL_
 
 BORINGSSL_keccak_absorb.exit:                     ; preds = %_ZN5mldsa12_GLOBAL__N_126scalar_from_keccak_vartimeEPNS0_6scalarEPKh.exit, %.preheader
   %indvars.iv = phi i64 [ 0, %.preheader ], [ %indvars.iv.next, %_ZN5mldsa12_GLOBAL__N_126scalar_from_keccak_vartimeEPNS0_6scalarEPKh.exit ] ; 3 uses
-  %i.o = trunc i64 %indvars.iv to i8
+  %i.o = trunc nuw nsw i64 %indvars.iv to i8
   %i.p = getelementptr inbounds nuw [1024 x i8], ptr %i.n, i64 %indvars.iv
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #36
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(192) %i.i, i8 0, i64 192, i1 false)
@@ -1570,7 +1570,7 @@ bb.m:                                             ; preds = %bb.l
   br i1 %i.aqo, label %bb.n, label %.loopexit.i.i
 
 bb.n:                                             ; preds = %bb.m
-  %i.aqp = trunc i64 %indvars.iv.1.i.i to i8
+  %i.aqp = trunc nuw i64 %indvars.iv.1.i.i to i8
   %i.aqq = add nsw i32 %.117.1.i.i, 1
   %i.aqr = sext i32 %.117.1.i.i to i64
   %i.aqs = getelementptr inbounds i8, ptr %i.aqj, i64 %i.aqr
@@ -1590,7 +1590,7 @@ bb.p:                                             ; preds = %bb.o
   br i1 %i.aqv, label %bb.q, label %.loopexit.i.i
 
 bb.q:                                             ; preds = %bb.p
-  %i.aqw = trunc i64 %indvars.iv.next.1.i.i to i8
+  %i.aqw = trunc nuw i64 %indvars.iv.next.1.i.i to i8
   %i.aqx = add nsw i32 %.2.1.i.i, 1
   %i.aqy = sext i32 %.2.1.i.i to i64
   %i.aqz = getelementptr inbounds i8, ptr %i.aqj, i64 %i.aqy
@@ -1622,7 +1622,7 @@ bb.t:                                             ; preds = %bb.s
   br i1 %i.are, label %bb.u, label %.loopexit.i.i
 
 bb.u:                                             ; preds = %bb.t
-  %i.arf = trunc i64 %indvars.iv.2.i.i to i8
+  %i.arf = trunc nuw i64 %indvars.iv.2.i.i to i8
   %i.arg = add nsw i32 %.117.2.i.i, 1
   %i.arh = sext i32 %.117.2.i.i to i64
   %i.ari = getelementptr inbounds i8, ptr %i.aqj, i64 %i.arh
@@ -1642,7 +1642,7 @@ bb.w:                                             ; preds = %bb.v
   br i1 %i.arl, label %bb.x, label %.loopexit.i.i
 
 bb.x:                                             ; preds = %bb.w
-  %i.arm = trunc i64 %indvars.iv.next.2.i.i to i8
+  %i.arm = trunc nuw i64 %indvars.iv.next.2.i.i to i8
   %i.arn = add nsw i32 %.2.2.i.i, 1
   %i.aro = sext i32 %.2.2.i.i to i64
   %i.arp = getelementptr inbounds i8, ptr %i.aqj, i64 %i.aro
@@ -1674,7 +1674,7 @@ bb.aa:                                            ; preds = %bb.z
   br i1 %i.aru, label %bb.ab, label %.loopexit.i.i
 
 bb.ab:                                            ; preds = %bb.aa
-  %i.arv = trunc i64 %indvars.iv.3.i.i to i8
+  %i.arv = trunc nuw i64 %indvars.iv.3.i.i to i8
   %i.arw = add nsw i32 %.117.3.i.i, 1
   %i.arx = sext i32 %.117.3.i.i to i64
   %i.ary = getelementptr inbounds i8, ptr %i.aqj, i64 %i.arx
@@ -1694,7 +1694,7 @@ bb.ad:                                            ; preds = %bb.ac
   br i1 %i.asb, label %bb.ae, label %.loopexit.i.i
 
 bb.ae:                                            ; preds = %bb.ad
-  %i.asc = trunc i64 %indvars.iv.next.3.i.i to i8
+  %i.asc = trunc nuw i64 %indvars.iv.next.3.i.i to i8
   %i.asd = add nsw i32 %.2.3.i.i, 1
   %i.ase = sext i32 %.2.3.i.i to i64
   %i.asf = getelementptr inbounds i8, ptr %i.aqj, i64 %i.ase
@@ -1726,7 +1726,7 @@ bb.ah:                                            ; preds = %bb.ag
   br i1 %i.ask, label %bb.ai, label %.loopexit.i.i
 
 bb.ai:                                            ; preds = %bb.ah
-  %i.asl = trunc i64 %indvars.iv.4.i.i to i8
+  %i.asl = trunc nuw i64 %indvars.iv.4.i.i to i8
   %i.asm = add nsw i32 %.117.4.i.i, 1
   %i.asn = sext i32 %.117.4.i.i to i64
   %i.aso = getelementptr inbounds i8, ptr %i.aqj, i64 %i.asn
@@ -1746,7 +1746,7 @@ bb.ak:                                            ; preds = %bb.aj
   br i1 %i.asr, label %bb.al, label %.loopexit.i.i
 
 bb.al:                                            ; preds = %bb.ak
-  %i.ass = trunc i64 %indvars.iv.next.4.i.i to i8
+  %i.ass = trunc nuw i64 %indvars.iv.next.4.i.i to i8
   %i.ast = add nsw i32 %.2.4.i.i, 1
   %i.asu = sext i32 %.2.4.i.i to i64
   %i.asv = getelementptr inbounds i8, ptr %i.aqj, i64 %i.asu
@@ -1778,7 +1778,7 @@ bb.ao:                                            ; preds = %bb.an
   br i1 %i.ata, label %bb.ap, label %.loopexit.i.i
 
 bb.ap:                                            ; preds = %bb.ao
-  %i.atb = trunc i64 %indvars.iv.5.i.i to i8
+  %i.atb = trunc nuw i64 %indvars.iv.5.i.i to i8
   %i.atc = add nsw i32 %.117.5.i.i, 1
   %i.atd = sext i32 %.117.5.i.i to i64
   %i.ate = getelementptr inbounds i8, ptr %i.aqj, i64 %i.atd
@@ -1798,7 +1798,7 @@ bb.ar:                                            ; preds = %bb.aq
   br i1 %i.ath, label %bb.as, label %.loopexit.i.i
 
 bb.as:                                            ; preds = %bb.ar
-  %i.ati = trunc i64 %indvars.iv.next.5.i.i to i8
+  %i.ati = trunc nuw i64 %indvars.iv.next.5.i.i to i8
   %i.atj = add nsw i32 %.2.5.i.i, 1
   %i.atk = sext i32 %.2.5.i.i to i64
   %i.atl = getelementptr inbounds i8, ptr %i.aqj, i64 %i.atk
@@ -1828,7 +1828,7 @@ bb.av:                                            ; preds = %bb.au
   unreachable
 
 bb.aw:                                            ; preds = %bb.av
-  %i.atp = trunc i64 %indvars.iv.i.i209 to i8
+  %i.atp = trunc nuw i64 %indvars.iv.i.i209 to i8
   %i.atq = add nsw i32 %.117.i.i, 1
   %i.atr = sext i32 %.117.i.i to i64
   %i.ats = getelementptr inbounds i8, ptr %i.aqj, i64 %i.atr
@@ -1848,7 +1848,7 @@ bb.ay:                                            ; preds = %bb.ax
   br i1 %i.atv, label %bb.az, label %.loopexit.i.i
 
 bb.az:                                            ; preds = %bb.ay
-  %i.atw = trunc i64 %indvars.iv.next.i.i210 to i8
+  %i.atw = trunc nuw i64 %indvars.iv.next.i.i210 to i8
   %i.atx = add nsw i32 %.2.i.i, 1
   %i.aty = sext i32 %.2.i.i to i64
   %i.atz = getelementptr inbounds i8, ptr %i.aqj, i64 %i.aty
@@ -2251,7 +2251,7 @@ bb.a:
 
 .preheader:                                       ; preds = %bb.a, %_ZN5mlkem12_GLOBAL__N_126scalar_from_keccak_vartimeEPNS0_6scalarEP19BORINGSSL_keccak_st.exit.2
   %indvars.iv22 = phi i64 [ 0, %bb.a ], [ %indvars.iv.next23, %_ZN5mlkem12_GLOBAL__N_126scalar_from_keccak_vartimeEPNS0_6scalarEP19BORINGSSL_keccak_st.exit.2 ] ; 3 uses
-  %i.m = trunc i64 %indvars.iv22 to i8            ; 3 uses
+  %i.m = trunc nuw nsw i64 %indvars.iv22 to i8    ; 3 uses
   %i.n = getelementptr inbounds nuw [1536 x i8], ptr %0, i64 %indvars.iv22 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #36
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(192) %i.i, i8 0, i64 192, i1 false)
@@ -2654,7 +2654,7 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph, %bb.b
   %.013 = phi i64 [ %i.e, %.lr.ph ], [ %i.n, %bb.b ] ; 2 uses
-  %i.g = trunc nuw i64 %.013 to i8
+  %i.g = trunc nuw nsw i64 %.013 to i8
   store i8 %i.g, ptr %i.f, align 1, !tbaa !82
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #36
   %i.h = call i32 @SHA256_Init(ptr noundef nonnull %6) #36 ; 0 uses
@@ -3057,7 +3057,7 @@ bb.r:                                             ; preds = %bb.q
   br i1 %i.arn, label %bb.s, label %.loopexit.i.i
 
 bb.s:                                             ; preds = %bb.r
-  %i.aro = trunc i64 %indvars.iv.1.i.i to i8
+  %i.aro = trunc nuw i64 %indvars.iv.1.i.i to i8
   %i.arp = add nsw i32 %.117.1.i.i, 1
   %i.arq = sext i32 %.117.1.i.i to i64
   %i.arr = getelementptr inbounds i8, ptr %i.ari, i64 %i.arq
@@ -3077,7 +3077,7 @@ bb.u:                                             ; preds = %bb.t
   br i1 %i.aru, label %bb.v, label %.loopexit.i.i
 
 bb.v:                                             ; preds = %bb.u
-  %i.arv = trunc i64 %indvars.iv.next.1.i.i to i8
+  %i.arv = trunc nuw i64 %indvars.iv.next.1.i.i to i8
   %i.arw = add nsw i32 %.2.1.i.i, 1
   %i.arx = sext i32 %.2.1.i.i to i64
   %i.ary = getelementptr inbounds i8, ptr %i.ari, i64 %i.arx
@@ -3109,7 +3109,7 @@ bb.y:                                             ; preds = %bb.x
   br i1 %i.asd, label %bb.z, label %.loopexit.i.i
 
 bb.z:                                             ; preds = %bb.y
-  %i.ase = trunc i64 %indvars.iv.2.i.i to i8
+  %i.ase = trunc nuw i64 %indvars.iv.2.i.i to i8
   %i.asf = add nsw i32 %.117.2.i.i, 1
   %i.asg = sext i32 %.117.2.i.i to i64
   %i.ash = getelementptr inbounds i8, ptr %i.ari, i64 %i.asg
@@ -3129,7 +3129,7 @@ bb.ab:                                            ; preds = %bb.aa
   br i1 %i.ask, label %bb.ac, label %.loopexit.i.i
 
 bb.ac:                                            ; preds = %bb.ab
-  %i.asl = trunc i64 %indvars.iv.next.2.i.i to i8
+  %i.asl = trunc nuw i64 %indvars.iv.next.2.i.i to i8
   %i.asm = add nsw i32 %.2.2.i.i, 1
   %i.asn = sext i32 %.2.2.i.i to i64
   %i.aso = getelementptr inbounds i8, ptr %i.ari, i64 %i.asn
@@ -3161,7 +3161,7 @@ bb.af:                                            ; preds = %bb.ae
   br i1 %i.ast, label %bb.ag, label %.loopexit.i.i
 
 bb.ag:                                            ; preds = %bb.af
-  %i.asu = trunc i64 %indvars.iv.3.i.i to i8
+  %i.asu = trunc nuw i64 %indvars.iv.3.i.i to i8
   %i.asv = add nsw i32 %.117.3.i.i, 1
   %i.asw = sext i32 %.117.3.i.i to i64
   %i.asx = getelementptr inbounds i8, ptr %i.ari, i64 %i.asw
@@ -3181,7 +3181,7 @@ bb.ai:                                            ; preds = %bb.ah
   br i1 %i.ata, label %bb.aj, label %.loopexit.i.i
 
 bb.aj:                                            ; preds = %bb.ai
-  %i.atb = trunc i64 %indvars.iv.next.3.i.i to i8
+  %i.atb = trunc nuw i64 %indvars.iv.next.3.i.i to i8
   %i.atc = add nsw i32 %.2.3.i.i, 1
   %i.atd = sext i32 %.2.3.i.i to i64
   %i.ate = getelementptr inbounds i8, ptr %i.ari, i64 %i.atd
@@ -3213,7 +3213,7 @@ bb.am:                                            ; preds = %bb.al
   br i1 %i.atj, label %bb.an, label %.loopexit.i.i
 
 bb.an:                                            ; preds = %bb.am
-  %i.atk = trunc i64 %indvars.iv.4.i.i to i8
+  %i.atk = trunc nuw i64 %indvars.iv.4.i.i to i8
   %i.atl = add nsw i32 %.117.4.i.i, 1
   %i.atm = sext i32 %.117.4.i.i to i64
   %i.atn = getelementptr inbounds i8, ptr %i.ari, i64 %i.atm
@@ -3233,7 +3233,7 @@ bb.ap:                                            ; preds = %bb.ao
   br i1 %i.atq, label %bb.aq, label %.loopexit.i.i
 
 bb.aq:                                            ; preds = %bb.ap
-  %i.atr = trunc i64 %indvars.iv.next.4.i.i to i8
+  %i.atr = trunc nuw i64 %indvars.iv.next.4.i.i to i8
   %i.ats = add nsw i32 %.2.4.i.i, 1
   %i.att = sext i32 %.2.4.i.i to i64
   %i.atu = getelementptr inbounds i8, ptr %i.ari, i64 %i.att
@@ -3265,7 +3265,7 @@ bb.at:                                            ; preds = %bb.as
   br i1 %i.atz, label %bb.au, label %.loopexit.i.i
 
 bb.au:                                            ; preds = %bb.at
-  %i.aua = trunc i64 %indvars.iv.5.i.i to i8
+  %i.aua = trunc nuw i64 %indvars.iv.5.i.i to i8
   %i.aub = add nsw i32 %.117.5.i.i, 1
   %i.auc = sext i32 %.117.5.i.i to i64
   %i.aud = getelementptr inbounds i8, ptr %i.ari, i64 %i.auc
@@ -3285,7 +3285,7 @@ bb.aw:                                            ; preds = %bb.av
   br i1 %i.aug, label %bb.ax, label %.loopexit.i.i
 
 bb.ax:                                            ; preds = %bb.aw
-  %i.auh = trunc i64 %indvars.iv.next.5.i.i to i8
+  %i.auh = trunc nuw i64 %indvars.iv.next.5.i.i to i8
   %i.aui = add nsw i32 %.2.5.i.i, 1
   %i.auj = sext i32 %.2.5.i.i to i64
   %i.auk = getelementptr inbounds i8, ptr %i.ari, i64 %i.auj
@@ -3317,7 +3317,7 @@ bb.ba:                                            ; preds = %bb.az
   br i1 %i.aup, label %bb.bb, label %.loopexit.i.i
 
 bb.bb:                                            ; preds = %bb.ba
-  %i.auq = trunc i64 %indvars.iv.6.i.i to i8
+  %i.auq = trunc nuw i64 %indvars.iv.6.i.i to i8
   %i.aur = add nsw i32 %.117.6.i.i, 1
   %i.aus = sext i32 %.117.6.i.i to i64
   %i.aut = getelementptr inbounds i8, ptr %i.ari, i64 %i.aus
@@ -3337,7 +3337,7 @@ bb.bd:                                            ; preds = %bb.bc
   br i1 %i.auw, label %bb.be, label %.loopexit.i.i
 
 bb.be:                                            ; preds = %bb.bd
-  %i.aux = trunc i64 %indvars.iv.next.6.i.i to i8
+  %i.aux = trunc nuw i64 %indvars.iv.next.6.i.i to i8
   %i.auy = add nsw i32 %.2.6.i.i, 1
   %i.auz = sext i32 %.2.6.i.i to i64
   %i.ava = getelementptr inbounds i8, ptr %i.ari, i64 %i.auz
@@ -3369,7 +3369,7 @@ bb.bh:                                            ; preds = %bb.bg
   br i1 %i.avf, label %bb.bi, label %.loopexit.i.i
 
 bb.bi:                                            ; preds = %bb.bh
-  %i.avg = trunc i64 %indvars.iv.7.i.i to i8
+  %i.avg = trunc nuw i64 %indvars.iv.7.i.i to i8
   %i.avh = add nsw i32 %.117.7.i.i, 1
   %i.avi = sext i32 %.117.7.i.i to i64
   %i.avj = getelementptr inbounds i8, ptr %i.ari, i64 %i.avi
@@ -3389,7 +3389,7 @@ bb.bk:                                            ; preds = %bb.bj
   br i1 %i.avm, label %bb.bl, label %.loopexit.i.i
 
 bb.bl:                                            ; preds = %bb.bk
-  %i.avn = trunc i64 %indvars.iv.next.7.i.i to i8
+  %i.avn = trunc nuw i64 %indvars.iv.next.7.i.i to i8
   %i.avo = add nsw i32 %.2.7.i.i, 1
   %i.avp = sext i32 %.2.7.i.i to i64
   %i.avq = getelementptr inbounds i8, ptr %i.ari, i64 %i.avp
@@ -3419,7 +3419,7 @@ bb.bo:                                            ; preds = %bb.bn
   unreachable
 
 bb.bp:                                            ; preds = %bb.bo
-  %i.avu = trunc i64 %indvars.iv.i.i242 to i8
+  %i.avu = trunc nuw i64 %indvars.iv.i.i242 to i8
   %i.avv = add nsw i32 %.117.i.i, 1
   %i.avw = sext i32 %.117.i.i to i64
   %i.avx = getelementptr inbounds i8, ptr %i.ari, i64 %i.avw
@@ -3439,7 +3439,7 @@ bb.br:                                            ; preds = %bb.bq
   br i1 %i.awa, label %bb.bs, label %.loopexit.i.i
 
 bb.bs:                                            ; preds = %bb.br
-  %i.awb = trunc i64 %indvars.iv.next.i.i243 to i8
+  %i.awb = trunc nuw i64 %indvars.iv.next.i.i243 to i8
   %i.awc = add nsw i32 %.2.i.i, 1
   %i.awd = sext i32 %.2.i.i to i64
   %i.awe = getelementptr inbounds i8, ptr %i.ari, i64 %i.awd
@@ -3842,7 +3842,7 @@ bb.a:
 
 .preheader:                                       ; preds = %bb.a, %bb.c
   %indvars.iv20 = phi i64 [ 0, %bb.a ], [ %indvars.iv.next21, %bb.c ] ; 3 uses
-  %i.m = trunc i64 %indvars.iv20 to i8
+  %i.m = trunc nuw i64 %indvars.iv20 to i8
   %i.n = getelementptr inbounds nuw [7168 x i8], ptr %0, i64 %indvars.iv20
   br label %BORINGSSL_keccak_absorb.exit
 
@@ -3856,7 +3856,7 @@ bb.c:                                             ; preds = %_ZN5mldsa12_GLOBAL_
 
 BORINGSSL_keccak_absorb.exit:                     ; preds = %_ZN5mldsa12_GLOBAL__N_126scalar_from_keccak_vartimeEPNS0_6scalarEPKh.exit, %.preheader
   %indvars.iv = phi i64 [ 0, %.preheader ], [ %indvars.iv.next, %_ZN5mldsa12_GLOBAL__N_126scalar_from_keccak_vartimeEPNS0_6scalarEPKh.exit ] ; 3 uses
-  %i.o = trunc i64 %indvars.iv to i8
+  %i.o = trunc nuw nsw i64 %indvars.iv to i8
   %i.p = getelementptr inbounds nuw [1024 x i8], ptr %i.n, i64 %indvars.iv
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #36
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(192) %i.i, i8 0, i64 192, i1 false)
@@ -4259,7 +4259,7 @@ bb.a:
 
 .preheader:                                       ; preds = %bb.a, %bb.c
   %indvars.iv22 = phi i64 [ 0, %bb.a ], [ %indvars.iv.next23, %bb.c ] ; 3 uses
-  %i.m = trunc i64 %indvars.iv22 to i8
+  %i.m = trunc nuw i64 %indvars.iv22 to i8
   %i.n = getelementptr inbounds nuw [2048 x i8], ptr %0, i64 %indvars.iv22
   br label %BORINGSSL_keccak_absorb.exit
 
@@ -4273,7 +4273,7 @@ bb.c:                                             ; preds = %_ZN5mlkem12_GLOBAL_
 
 BORINGSSL_keccak_absorb.exit:                     ; preds = %_ZN5mlkem12_GLOBAL__N_126scalar_from_keccak_vartimeEPNS0_6scalarEP19BORINGSSL_keccak_st.exit, %.preheader
   %indvars.iv = phi i64 [ 0, %.preheader ], [ %indvars.iv.next, %_ZN5mlkem12_GLOBAL__N_126scalar_from_keccak_vartimeEPNS0_6scalarEP19BORINGSSL_keccak_st.exit ] ; 3 uses
-  %i.o = trunc i64 %indvars.iv to i8
+  %i.o = trunc nuw nsw i64 %indvars.iv to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #36
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(192) %i.i, i8 0, i64 192, i1 false)
   store i32 2, ptr %2, align 8, !tbaa !322

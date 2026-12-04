@@ -128,7 +128,7 @@ default.unreachable:                              ; preds = %bb.d
 
 bb.e:                                             ; preds = %bb.d
   %i.i = icmp ult ptr %.val2.i, inttoptr (i64 188978561024 to ptr)
-  %i.j = and i64 %i.g, 1095216660480
+  %i.j = and i64 %i.g, -4294967296
   %i.k = icmp ne i64 %i.j, 1095216660480
   tail call void @llvm.assume(i1 %i.i)
   tail call void @llvm.assume(i1 %i.k)
@@ -273,10 +273,10 @@ bb.c:                                             ; preds = %bb.b
   br label %_RNvMs1_NtNtCs8Chj7Szqq0n_4core2io5errorNtB5_5Error4kind.exit
 
 bb.d:                                             ; preds = %bb.b
-  %i.m = lshr i64 %i.e, 32
+  %i.m = lshr i64 %i.e, 32                        ; 2 uses
   %i.n = icmp ult ptr %.val, inttoptr (i64 188978561024 to ptr)
-  %switch.idx.cast.i.i.i = trunc i64 %i.m to i8   ; 2 uses
-  %i.o = icmp ne i8 %switch.idx.cast.i.i.i, -1
+  %switch.idx.cast.i.i.i = trunc nuw i64 %i.m to i8
+  %i.o = icmp ne i64 %i.m, 255
   tail call void @llvm.assume(i1 %i.n)
   tail call void @llvm.assume(i1 %i.o)
   br label %_RNvMs1_NtNtCs8Chj7Szqq0n_4core2io5errorNtB5_5Error4kind.exit

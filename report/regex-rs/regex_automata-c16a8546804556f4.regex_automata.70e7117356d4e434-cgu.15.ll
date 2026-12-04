@@ -202,7 +202,7 @@ bb.d:                                             ; preds = %bb.c
   %i.h = icmp ult ptr %i.d, inttoptr (i64 188978561024 to ptr), !dbg !17537
     #dbg_value(i8 poison, !5450, !DIExpression(), !17477)
     #dbg_value(ptr poison, !5459, !DIExpression(), !17478)
-  %i.i = and i64 %i.f, 1095216660480, !dbg !17538
+  %i.i = and i64 %i.f, -4294967296, !dbg !17538
   %i.j = icmp ne i64 %i.i, 1095216660480, !dbg !17538
   tail call void @llvm.assume(i1 %i.h), !dbg !17539
   tail call void @llvm.assume(i1 %i.j), !dbg !17539
@@ -290,7 +290,7 @@ bb.d:                                             ; preds = %bb.c
   %i.h = icmp ult ptr %i.d, inttoptr (i64 188978561024 to ptr), !dbg !17650
     #dbg_value(i8 poison, !5450, !DIExpression(), !17591)
     #dbg_value(ptr poison, !5459, !DIExpression(), !17592)
-  %i.i = and i64 %i.f, 1095216660480, !dbg !17651
+  %i.i = and i64 %i.f, -4294967296, !dbg !17651
   %i.j = icmp ne i64 %i.i, 1095216660480, !dbg !17651
   tail call void @llvm.assume(i1 %i.h), !dbg !17652
   tail call void @llvm.assume(i1 %i.j), !dbg !17652

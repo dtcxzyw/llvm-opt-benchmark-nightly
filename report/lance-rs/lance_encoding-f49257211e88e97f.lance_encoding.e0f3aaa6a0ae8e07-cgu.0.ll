@@ -205,7 +205,7 @@ default.unreachable:                              ; preds = %bb.a
 
 bb.b:                                             ; preds = %bb.a
   %i.c = icmp ult ptr %.val, inttoptr (i64 180388626432 to ptr)
-  %i.d = and i64 %i.a, 1095216660480
+  %i.d = and i64 %i.a, -4294967296
   %i.e = icmp ne i64 %i.d, 1095216660480
   tail call void @llvm.assume(i1 %i.c)
   tail call void @llvm.assume(i1 %i.e)
@@ -608,10 +608,10 @@ default.unreachable:                              ; preds = %bb.a
   unreachable
 
 bb.b:                                             ; preds = %bb.a
-  %i.h = lshr i64 %i.f, 32
+  %i.h = lshr i64 %i.f, 32                        ; 2 uses
   %i.i = icmp ult ptr %1, inttoptr (i64 180388626432 to ptr)
-  %switch.idx.cast.i.i.i = trunc i64 %i.h to i8   ; 2 uses
-  %i.j = icmp ne i8 %switch.idx.cast.i.i.i, -1
+  %switch.idx.cast.i.i.i = trunc nuw i64 %i.h to i8
+  %i.j = icmp ne i64 %i.h, 255
   tail call void @llvm.assume(i1 %i.i)
   tail call void @llvm.assume(i1 %i.j)
   br label %_RNvMs3_NtNtCsgczF5crJ4sT_3std2io5errorNtB5_5Error4kind.exit
@@ -1014,7 +1014,7 @@ _RNvXs_NtNtCsgczF5crJ4sT_3std2io5implsQINtNtCs40k4W9msRzi_5alloc3vec3VechENtB6_5
 bb.ap:                                            ; preds = %_RNvYINtNtNtCskOWKGULsqwM_4zstd6stream4read7DecoderINtNtNtNtCsgczF5crJ4sT_3std2io8buffered9bufreader9BufReaderINtNtNtCscI6d9CVNmLh_4core2io6cursor6CursorRShEEENtBT_4Read8read_bufCsjjpCCFGI3ul_14lance_encoding.exit.thread.i.i.i.i.i
   %i.er = lshr i64 %i.dz, 32
   %i.es = icmp ult ptr %.sroa.0.0.i.i13.i.i.i.i.i, inttoptr (i64 180388626432 to ptr)
-  %switch.idx.cast.i.i.i.i.i.i.i = trunc i64 %i.er to i8
+  %switch.idx.cast.i.i.i.i.i.i.i = trunc nuw i64 %i.er to i8
   %spec.select.i.i.i.i.i.i.i = select i1 %i.es, i8 %switch.idx.cast.i.i.i.i.i.i.i, i8 -1 ; 2 uses
   %i.et = icmp ne i8 %spec.select.i.i.i.i.i.i.i, -1
   call void @llvm.assume(i1 %i.et)
@@ -1417,7 +1417,7 @@ bb.h:                                             ; preds = %bb.e
 bb.i:                                             ; preds = %bb.c
   %i.u = lshr i64 %i.h, 32
   %i.v = icmp ult ptr %i.f, inttoptr (i64 180388626432 to ptr)
-  %switch.idx.cast.i.i = trunc i64 %i.u to i8
+  %switch.idx.cast.i.i = trunc nuw i64 %i.u to i8
   %spec.select.i.i = select i1 %i.v, i8 %switch.idx.cast.i.i, i8 -1 ; 2 uses
   %i.w = icmp ne i8 %spec.select.i.i, -1
   tail call void @llvm.assume(i1 %i.w)

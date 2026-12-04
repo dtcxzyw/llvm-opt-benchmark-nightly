@@ -204,7 +204,7 @@ default.unreachable:                              ; preds = %bb.d
 
 bb.e:                                             ; preds = %bb.d
   %i.i = icmp ult ptr %.val2.i.i.i, inttoptr (i64 184683593728 to ptr)
-  %i.j = and i64 %i.g, 1095216660480
+  %i.j = and i64 %i.g, -4294967296
   %i.k = icmp ne i64 %i.j, 1095216660480
   tail call void @llvm.assume(i1 %i.i)
   tail call void @llvm.assume(i1 %i.k)
@@ -321,7 +321,7 @@ default.unreachable:                              ; preds = %bb.a
 
 bb.b:                                             ; preds = %bb.a
   %i.d = icmp ult ptr %.0.val, inttoptr (i64 184683593728 to ptr)
-  %i.e = and i64 %i.b, 1095216660480
+  %i.e = and i64 %i.b, -4294967296
   %i.f = icmp ne i64 %i.e, 1095216660480
   tail call void @llvm.assume(i1 %i.d)
   tail call void @llvm.assume(i1 %i.f)
@@ -724,10 +724,10 @@ bb.b:                                             ; preds = %bb.a
           to label %_RNvMs1_NtNtCsgxBkk5gSRhY_4core2io5errorNtB5_5Error4kind.exit unwind label %.body.thread17, !inline_history !1883
 
 bb.c:                                             ; preds = %bb.a
-  %i.o = lshr i64 %i.g, 32
+  %i.o = lshr i64 %i.g, 32                        ; 2 uses
   %i.p = icmp ult ptr %1, inttoptr (i64 184683593728 to ptr)
-  %switch.idx.cast.i.i.i = trunc i64 %i.o to i8   ; 2 uses
-  %i.q = icmp ne i8 %switch.idx.cast.i.i.i, -1
+  %switch.idx.cast.i.i.i = trunc nuw i64 %i.o to i8
+  %i.q = icmp ne i64 %i.o, 255
   tail call void @llvm.assume(i1 %i.p)
   tail call void @llvm.assume(i1 %i.q)
   br label %_RNvMs1_NtNtCsgxBkk5gSRhY_4core2io5errorNtB5_5Error4kind.exit
@@ -794,10 +794,10 @@ bb.k:                                             ; preds = %bb.j
           to label %_RNvMs1_NtNtCsgxBkk5gSRhY_4core2io5errorNtB5_5Error4kind.exit12 unwind label %.body.thread17, !inline_history !1883
 
 bb.l:                                             ; preds = %bb.j
-  %i.ab = lshr i64 %i.g, 32
+  %i.ab = lshr i64 %i.g, 32                       ; 2 uses
   %i.ac = icmp ult ptr %1, inttoptr (i64 184683593728 to ptr)
-  %switch.idx.cast.i.i.i8 = trunc i64 %i.ab to i8 ; 2 uses
-  %i.ad = icmp ne i8 %switch.idx.cast.i.i.i8, -1
+  %switch.idx.cast.i.i.i8 = trunc nuw i64 %i.ab to i8
+  %i.ad = icmp ne i64 %i.ab, 255
   tail call void @llvm.assume(i1 %i.ac)
   tail call void @llvm.assume(i1 %i.ad)
   br label %_RNvMs1_NtNtCsgxBkk5gSRhY_4core2io5errorNtB5_5Error4kind.exit12

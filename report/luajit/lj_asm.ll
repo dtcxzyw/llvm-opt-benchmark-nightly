@@ -205,7 +205,7 @@ bb.dh:                                            ; preds = %bb.dg
   br i1 %i.aax, label %bb.di, label %bb.dj
 
 bb.di:                                            ; preds = %bb.dh
-  %i.aay = trunc i64 %i.aar to i8
+  %i.aay = trunc nsw i64 %i.aar to i8
   %i.aaz = getelementptr inbounds i8, ptr %i.aav, i64 -1 ; 2 uses
   store i8 %i.aay, ptr %i.aaz, align 1, !tbaa !25
   br label %emit_rmro.exit.i
@@ -608,7 +608,7 @@ bb.sk:                                            ; preds = %bb.sj
   br i1 %i.cte, label %bb.sl, label %bb.sm
 
 bb.sl:                                            ; preds = %bb.sk
-  %i.ctf = trunc i64 %i.csz to i8
+  %i.ctf = trunc nsw i64 %i.csz to i8
   %i.ctg = getelementptr i8, ptr %i.crv, i64 -3   ; 2 uses
   store i8 %i.ctf, ptr %i.ctg, align 1, !tbaa !25
   br label %emit_rmro.exit.i1211
@@ -1011,7 +1011,7 @@ bb.anw:                                           ; preds = %bb.anv
   br i1 %i.gid, label %bb.anx, label %bb.any
 
 bb.anx:                                           ; preds = %bb.anw
-  %i.gie = trunc i64 %i.ghy to i8
+  %i.gie = trunc nsw i64 %i.ghy to i8
   %i.gif = getelementptr inbounds i8, ptr %.046.i.i56.i.i, i64 -1 ; 2 uses
   store i8 %i.gie, ptr %i.gif, align 1, !tbaa !25
   br label %emit_rmro.exit.i436
@@ -1414,7 +1414,7 @@ bb.m:                                             ; preds = %bb.l
   br i1 %i.bi, label %bb.n, label %bb.o
 
 bb.n:                                             ; preds = %bb.m
-  %i.bj = trunc i64 %i.bb to i8
+  %i.bj = trunc nsw i64 %i.bb to i8
   %i.bk = getelementptr inbounds i8, ptr %i.bg, i64 -1 ; 2 uses
   store i8 %i.bj, ptr %i.bk, align 1, !tbaa !25
   br label %emit_rmro.exit
@@ -1533,7 +1533,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.m, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %i.n = trunc i64 %i.f to i8
+  %i.n = trunc nsw i64 %i.f to i8
   %i.o = getelementptr inbounds i8, ptr %i.k, i64 -1 ; 2 uses
   store i8 %i.n, ptr %i.o, align 1, !tbaa !25
   br label %bb.f

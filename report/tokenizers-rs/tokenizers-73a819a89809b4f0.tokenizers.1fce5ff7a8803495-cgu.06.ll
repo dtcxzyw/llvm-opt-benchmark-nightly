@@ -205,7 +205,7 @@ _RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VechE15append_elementsCs2JiOgHzbbc7_10tok
 bb.h:                                             ; preds = %.lr.ph.i.i
   %i.ay = lshr i64 %i.n, 32
   %i.az = icmp ult ptr %i.m, inttoptr (i64 180388626432 to ptr)
-  %switch.idx.cast.i.i.i.i = trunc i64 %i.ay to i8
+  %switch.idx.cast.i.i.i.i = trunc nuw i64 %i.ay to i8
   %spec.select.i.i.i.i = select i1 %i.az, i8 %switch.idx.cast.i.i.i.i, i8 -1 ; 2 uses
   %i.ba = icmp ne i8 %spec.select.i.i.i.i, -1
   call void @llvm.assume(i1 %i.ba)
@@ -484,7 +484,7 @@ _RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VechE15append_elementsCs2JiOgHzbbc7_10tok
 bb.h:                                             ; preds = %.lr.ph.i.i
   %i.ay = lshr i64 %i.n, 32
   %i.az = icmp ult ptr %i.m, inttoptr (i64 180388626432 to ptr)
-  %switch.idx.cast.i.i.i.i = trunc i64 %i.ay to i8
+  %switch.idx.cast.i.i.i.i = trunc nuw i64 %i.ay to i8
   %spec.select.i.i.i.i = select i1 %i.az, i8 %switch.idx.cast.i.i.i.i, i8 -1 ; 2 uses
   %i.ba = icmp ne i8 %spec.select.i.i.i.i, -1
   call void @llvm.assume(i1 %i.ba)
@@ -887,7 +887,7 @@ default.unreachable:                              ; preds = %bb.a
 
 bb.b:                                             ; preds = %bb.a
   %i.c = icmp ult ptr %.val, inttoptr (i64 180388626432 to ptr)
-  %i.d = and i64 %i.a, 1095216660480
+  %i.d = and i64 %i.a, -4294967296
   %i.e = icmp ne i64 %i.d, 1095216660480
   tail call void @llvm.assume(i1 %i.c)
   tail call void @llvm.assume(i1 %i.e)

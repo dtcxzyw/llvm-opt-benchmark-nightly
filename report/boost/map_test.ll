@@ -205,7 +205,7 @@ _ZNSt8multimapIiiSt4lessIiESaISt4pairIKiiEEE5clearEv.exit: ; preds = %.loopexit3
 
 bb.aj:                                            ; preds = %_ZNSt8multimapIiiSt4lessIiESaISt4pairIKiiEEE5clearEv.exit, %bb.ao
   %indvars.iv412 = phi i64 [ 0, %_ZNSt8multimapIiiSt4lessIiESaISt4pairIKiiEEE5clearEv.exit ], [ %indvars.iv.next413, %bb.ao ] ; 9 uses
-  %i.ed = trunc i64 %indvars.iv412 to i16         ; 2 uses
+  %i.ed = trunc nuw i64 %indvars.iv412 to i16     ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #26
   %i.ee = invoke noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #29
           to label %.noexc175 unwind label %bb.ap, !noalias !2899 ; 3 uses
@@ -608,7 +608,7 @@ _ZNSt8multimapIiiSt4lessIiESaISt4pairIKiiEEE5clearEv.exit: ; preds = %.loopexit3
 
 bb.aj:                                            ; preds = %_ZNSt8multimapIiiSt4lessIiESaISt4pairIKiiEEE5clearEv.exit, %bb.ao
   %indvars.iv413 = phi i64 [ 0, %_ZNSt8multimapIiiSt4lessIiESaISt4pairIKiiEEE5clearEv.exit ], [ %indvars.iv.next414, %bb.ao ] ; 9 uses
-  %i.ed = trunc i64 %indvars.iv413 to i16         ; 2 uses
+  %i.ed = trunc nuw i64 %indvars.iv413 to i16     ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #26
   %i.ee = invoke noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #27
           to label %.noexc175 unwind label %bb.ap, !noalias !3992 ; 3 uses
@@ -1011,7 +1011,7 @@ _ZNSt8multimapIiiSt4lessIiESaISt4pairIKiiEEE5clearEv.exit: ; preds = %bb.ax
 bb.az:                                            ; preds = %_ZNSt8multimapIiiSt4lessIiESaISt4pairIKiiEEE5clearEv.exit, %bb.bg
   %indvars.iv454 = phi i64 [ 0, %_ZNSt8multimapIiiSt4lessIiESaISt4pairIKiiEEE5clearEv.exit ], [ %indvars.iv.next455, %bb.bg ] ; 9 uses
   %i.fu = trunc nuw nsw i64 %indvars.iv454 to i32 ; 2 uses
-  %i.fv = trunc i64 %indvars.iv454 to i16         ; 2 uses
+  %i.fv = trunc nuw i64 %indvars.iv454 to i16     ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %22) #26
   %i.fw = load atomic i8, ptr @_ZGVZN5boost9container3dtl17singleton_defaultINS1_25shared_adaptive_node_poolILm32ELm256ELm2ELm1ELm8EEEE8instanceEvE3obj acquire, align 8, !noalias !5219
   %i.fx = icmp eq i8 %i.fw, 0
@@ -1414,7 +1414,7 @@ _ZNSt8multimapIiiSt4lessIiESaISt4pairIKiiEEE5clearEv.exit: ; preds = %.loopexit3
 
 bb.al:                                            ; preds = %_ZNSt8multimapIiiSt4lessIiESaISt4pairIKiiEEE5clearEv.exit, %bb.aq
   %indvars.iv422 = phi i64 [ 0, %_ZNSt8multimapIiiSt4lessIiESaISt4pairIKiiEEE5clearEv.exit ], [ %indvars.iv.next423, %bb.aq ] ; 9 uses
-  %i.et = trunc i64 %indvars.iv422 to i16         ; 2 uses
+  %i.et = trunc nuw i64 %indvars.iv422 to i16     ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #26
   %i.eu = invoke noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #27
           to label %.noexc185 unwind label %bb.ar, !noalias !7374 ; 3 uses
@@ -1817,7 +1817,7 @@ _ZNSt8multimapIiiSt4lessIiESaISt4pairIKiiEEE5clearEv.exit: ; preds = %.loopexit3
 
 bb.al:                                            ; preds = %_ZNSt8multimapIiiSt4lessIiESaISt4pairIKiiEEE5clearEv.exit, %bb.aq
   %indvars.iv422 = phi i64 [ 0, %_ZNSt8multimapIiiSt4lessIiESaISt4pairIKiiEEE5clearEv.exit ], [ %indvars.iv.next423, %bb.aq ] ; 9 uses
-  %i.et = trunc i64 %indvars.iv422 to i16         ; 2 uses
+  %i.et = trunc nuw i64 %indvars.iv422 to i16     ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #26
   %i.eu = invoke noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #27
           to label %.noexc185 unwind label %bb.ar, !noalias !8499 ; 3 uses
@@ -2220,7 +2220,7 @@ _ZNSt8multimapIiiSt4lessIiESaISt4pairIKiiEEE5clearEv.exit: ; preds = %.loopexit3
 
 bb.al:                                            ; preds = %_ZNSt8multimapIiiSt4lessIiESaISt4pairIKiiEEE5clearEv.exit, %bb.aq
   %indvars.iv422 = phi i64 [ 0, %_ZNSt8multimapIiiSt4lessIiESaISt4pairIKiiEEE5clearEv.exit ], [ %indvars.iv.next423, %bb.aq ] ; 9 uses
-  %i.et = trunc i64 %indvars.iv422 to i16         ; 2 uses
+  %i.et = trunc nuw i64 %indvars.iv422 to i16     ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #26
   %i.eu = invoke noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #27
           to label %.noexc185 unwind label %bb.ar, !noalias !10476 ; 3 uses

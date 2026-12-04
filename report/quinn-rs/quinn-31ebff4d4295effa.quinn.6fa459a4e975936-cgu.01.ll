@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.c
   %i.e = icmp ult ptr %.0.val, inttoptr (i64 188978561024 to ptr), !dbg !7734
     #dbg_value(i8 poison, !5432, !DIExpression(), !7707)
     #dbg_value(ptr poison, !5458, !DIExpression(), !7708)
-  %i.f = and i64 %i.c, 1095216660480, !dbg !7735
+  %i.f = and i64 %i.c, -4294967296, !dbg !7735
   %i.g = icmp ne i64 %i.f, 1095216660480, !dbg !7735
   tail call void @llvm.assume(i1 %i.e), !dbg !7736
   tail call void @llvm.assume(i1 %i.g), !dbg !7736
@@ -607,14 +607,14 @@ bb.bm:                                            ; preds = %bb.bl
           to label %_RNvMs1_NtNtCskKLDkoKarTP_4core2io5errorNtB5_5Error4kind.exit.i unwind label %bb.bq, !dbg !19235, !noalias !18573, !inline_history !17364
 
 bb.bn:                                            ; preds = %bb.bl
-  %i.ii = lshr i64 %i.ia, 32, !dbg !19236
+  %i.ii = lshr i64 %i.ia, 32, !dbg !19236         ; 2 uses
     #dbg_value(i64 %i.ii, !18689, !DIExpression(DW_OP_LLVM_convert, 64, DW_ATE_unsigned, DW_OP_LLVM_convert, 32, DW_ATE_unsigned, DW_OP_stack_value), !17365)
     #dbg_value(i64 %i.ii, !5328, !DIExpression(DW_OP_LLVM_convert, 64, DW_ATE_unsigned, DW_OP_LLVM_convert, 32, DW_ATE_unsigned, DW_OP_stack_value), !17367)
   %i.ij = icmp ult ptr %i.hz, inttoptr (i64 188978561024 to ptr), !dbg !19237
-  %switch.idx.cast.i.i.i.i = trunc i64 %i.ii to i8 ; 2 uses
+  %switch.idx.cast.i.i.i.i = trunc nuw i64 %i.ii to i8
     #dbg_value(i8 poison, !18726, !DIExpression(), !17372)
     #dbg_value(ptr poison, !18734, !DIExpression(), !17373)
-  %i.ik = icmp ne i8 %switch.idx.cast.i.i.i.i, -1, !dbg !19238
+  %i.ik = icmp ne i64 %i.ii, 255, !dbg !19238
   call void @llvm.assume(i1 %i.ij), !dbg !19239
   call void @llvm.assume(i1 %i.ik), !dbg !19239
   br label %_RNvMs1_NtNtCskKLDkoKarTP_4core2io5errorNtB5_5Error4kind.exit.i, !dbg !19240
@@ -674,7 +674,7 @@ bb.bt:                                            ; preds = %bb.bs
   %i.ir = icmp ult ptr %i.hz, inttoptr (i64 188978561024 to ptr), !dbg !19252
     #dbg_value(i8 poison, !5432, !DIExpression(), !17397)
     #dbg_value(ptr poison, !5458, !DIExpression(), !17398)
-  %i.is = and i64 %i.ia, 1095216660480, !dbg !19253
+  %i.is = and i64 %i.ia, -4294967296, !dbg !19253
   %i.it = icmp ne i64 %i.is, 1095216660480, !dbg !19253
   call void @llvm.assume(i1 %i.ir), !dbg !19254
   call void @llvm.assume(i1 %i.it), !dbg !19254

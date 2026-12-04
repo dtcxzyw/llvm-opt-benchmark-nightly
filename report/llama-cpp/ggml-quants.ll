@@ -205,7 +205,7 @@ bb.p:                                             ; preds = %.preheader353.i.us
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.p, %.preheader353.i.us, %bb.o
-  %i.yk = trunc i16 %.sroa.7.0.extract.shift.us to i1
+  %i.yk = trunc nuw i16 %.sroa.7.0.extract.shift.us to i1
   br i1 %i.yk, label %.preheader358.preheader.i.us, label %.preheader353.i.us.1
 
 .preheader353.i.us.1:                             ; preds = %bb.q
@@ -608,7 +608,7 @@ bb.n:                                             ; preds = %.preheader329.i.us
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.n, %.preheader329.i.us, %bb.m
-  %i.vf = trunc i16 %.sroa.7.0.extract.shift.us to i1
+  %i.vf = trunc nuw i16 %.sroa.7.0.extract.shift.us to i1
   br i1 %i.vf, label %.preheader334.preheader.i.us, label %.preheader329.i.us.1
 
 .preheader329.i.us.1:                             ; preds = %bb.o

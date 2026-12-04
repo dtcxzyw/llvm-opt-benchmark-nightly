@@ -205,7 +205,7 @@ _ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit: ; pr
 
 bb.i:                                             ; preds = %_ZNSt6bitsetILm256EE9referenceaSEb.exit.i, %_ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit
   %indvars.iv.i = phi i64 [ 0, %_ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit ], [ %indvars.iv.next.i, %_ZNSt6bitsetILm256EE9referenceaSEb.exit.i ] ; 4 uses
-  %i.bl = trunc i64 %indvars.iv.i to i8
+  %i.bl = trunc nuw i64 %indvars.iv.i to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #43
   store ptr %0, ptr %1, align 8, !tbaa !3154
   store i8 %i.bl, ptr %i.bj, align 8, !tbaa !3155
@@ -608,7 +608,7 @@ _ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit: ; pr
 
 bb.i:                                             ; preds = %_ZNSt6bitsetILm256EE9referenceaSEb.exit.i, %_ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit
   %indvars.iv.i = phi i64 [ 0, %_ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit ], [ %indvars.iv.next.i, %_ZNSt6bitsetILm256EE9referenceaSEb.exit.i ] ; 4 uses
-  %i.bl = trunc i64 %indvars.iv.i to i8
+  %i.bl = trunc nuw i64 %indvars.iv.i to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #43
   store ptr %0, ptr %1, align 8, !tbaa !3161
   store i8 %i.bl, ptr %i.bj, align 8, !tbaa !3162
@@ -1011,7 +1011,7 @@ _ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit: ; pr
 
 bb.i:                                             ; preds = %_ZNSt6bitsetILm256EE9referenceaSEb.exit.i, %_ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit
   %indvars.iv.i = phi i64 [ 0, %_ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit ], [ %indvars.iv.next.i, %_ZNSt6bitsetILm256EE9referenceaSEb.exit.i ] ; 4 uses
-  %i.bl = trunc i64 %indvars.iv.i to i8
+  %i.bl = trunc nuw i64 %indvars.iv.i to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #43
   store ptr %0, ptr %1, align 8, !tbaa !3167
   store i8 %i.bl, ptr %i.bj, align 8, !tbaa !3168
@@ -1414,7 +1414,7 @@ _ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit: ; pr
 
 bb.i:                                             ; preds = %_ZNSt6bitsetILm256EE9referenceaSEb.exit.i, %_ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit
   %indvars.iv.i = phi i64 [ 0, %_ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit ], [ %indvars.iv.next.i, %_ZNSt6bitsetILm256EE9referenceaSEb.exit.i ] ; 4 uses
-  %i.bl = trunc i64 %indvars.iv.i to i8
+  %i.bl = trunc nuw i64 %indvars.iv.i to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #43
   store ptr %0, ptr %1, align 8, !tbaa !3171
   store i8 %i.bl, ptr %i.bj, align 8, !tbaa !3172
