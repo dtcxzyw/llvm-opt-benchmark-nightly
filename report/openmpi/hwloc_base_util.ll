@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %.lr.ph
 .lr.ph:                                           ; preds = %switch.lookup, %bb.c
   %i.i = phi ptr [ %i.h, %bb.c ], [ %i.e, %switch.lookup ] ; 2 uses
   %.020 = phi i64 [ %i.f, %bb.c ], [ 0, %switch.lookup ]
-  %i.j = tail call i32 @strncmp(ptr noundef nonnull dereferenceable(1) %i.i, ptr noundef nonnull dereferenceable(3) %switch.load, i64 noundef 2) #11
+  %i.j = tail call i32 @strncmp(ptr noundef nonnull dereferenceable(1) %i.i, ptr noundef nonnull dereferenceable(1) %switch.load, i64 noundef 2) #11
   %i.k = icmp eq i32 %i.j, 0
   br i1 %i.k, label %bb.d, label %bb.c
 

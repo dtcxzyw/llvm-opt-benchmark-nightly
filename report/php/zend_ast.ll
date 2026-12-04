@@ -202,7 +202,7 @@ smart_str_alloc.exit856:                          ; preds = %bb.ve, %bb.vf
   br label %.loopexit1830
 
 .loopexit1830:                                    ; preds = %bb.b, %.loopexit1830.loopexit
-  %.2751 = phi ptr [ @.str.66, %.loopexit1830.loopexit ], [ @.str.67, %bb.b ] ; 2 uses
+  %.2751 = phi ptr [ @.str.66, %.loopexit1830.loopexit ], [ @.str.67, %bb.b ] ; 4 uses
   %i.cjh = icmp samesign ugt i32 %.tr18242096, 240
   br i1 %i.cjh, label %bb.vg, label %.critedge851
 
@@ -237,6 +237,7 @@ smart_str_appendc_ex.exit1759:                    ; preds = %bb.vh, %bb.vi
   %i.cjs = getelementptr inbounds nuw i8, ptr %.02093, i64 8
   %i.cjt = load ptr, ptr %i.cjs, align 8, !tbaa !72
   tail call fastcc void @zend_ast_export_ex(ptr noundef %0, ptr noundef %i.cjt, i32 noundef 241, i32 noundef %3)
+  %4 = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.2751) #16 ; 3 uses
   %i.cju = load ptr, ptr %0, align 8, !tbaa !117  ; 3 uses
   %.not.i882 = icmp eq ptr %i.cju, null
   br i1 %.not.i882, label %bb.vk, label %bb.vj, !prof !22
@@ -244,13 +245,13 @@ smart_str_appendc_ex.exit1759:                    ; preds = %bb.vh, %bb.vi
 bb.vj:                                            ; preds = %smart_str_appendc_ex.exit1759
   %i.cjv = getelementptr inbounds nuw i8, ptr %i.cju, i64 16
   %i.cjw = load i64, ptr %i.cjv, align 8, !tbaa !64 ; 2 uses
-  %i.cjx = add i64 %i.cjw, 2                      ; 3 uses
+  %i.cjx = add i64 %i.cjw, %4                     ; 3 uses
   %i.cjy = load i64, ptr %i.a, align 8, !tbaa !118
   %.not12.i883 = icmp ult i64 %i.cjx, %i.cjy
   br i1 %.not12.i883, label %bb.vl, label %bb.vk, !prof !112
 
 bb.vk:                                            ; preds = %bb.vj, %smart_str_appendc_ex.exit1759
-  %.0.i884 = phi i64 [ 2, %smart_str_appendc_ex.exit1759 ], [ %i.cjx, %bb.vj ] ; 2 uses
+  %.0.i884 = phi i64 [ %4, %smart_str_appendc_ex.exit1759 ], [ %i.cjx, %bb.vj ] ; 2 uses
   tail call void @smart_str_erealloc(ptr noundef nonnull %0, i64 noundef %.0.i884) #14
   %.pre2657 = load ptr, ptr %0, align 8, !tbaa !117 ; 2 uses
   %.phi.trans.insert2658 = getelementptr inbounds nuw i8, ptr %.pre2657, i64 16
@@ -263,8 +264,7 @@ bb.vl:                                            ; preds = %bb.vk, %bb.vj
   %.1.i885 = phi i64 [ %i.cjx, %bb.vj ], [ %.0.i884, %bb.vk ] ; 2 uses
   %i.ckb = getelementptr inbounds nuw i8, ptr %i.cka, i64 24
   %i.ckc = getelementptr inbounds nuw i8, ptr %i.ckb, i64 %i.cjz
-  %4 = load i16, ptr %.2751, align 1
-  store i16 %4, ptr %i.ckc, align 1
+  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.ckc, ptr nonnull align 1 %.2751, i64 %4, i1 false)
   %i.ckd = load ptr, ptr %0, align 8, !tbaa !117  ; 2 uses
   %i.cke = getelementptr inbounds nuw i8, ptr %i.ckd, i64 16
   store i64 %.1.i885, ptr %i.cke, align 8, !tbaa !64
@@ -292,6 +292,7 @@ smart_str_appendc_ex.exit1764:                    ; preds = %bb.vl, %bb.vm
   %i.ckm = getelementptr inbounds nuw i8, ptr %.02093, i64 8
   %i.ckn = load ptr, ptr %i.ckm, align 8, !tbaa !72
   tail call fastcc void @zend_ast_export_ex(ptr noundef %0, ptr noundef %i.ckn, i32 noundef 241, i32 noundef %3)
+  %5 = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.2751) #16 ; 3 uses
   %i.cko = load ptr, ptr %0, align 8, !tbaa !117  ; 3 uses
   %.not.i = icmp eq ptr %i.cko, null
   br i1 %.not.i, label %bb.vo, label %bb.vn, !prof !22
@@ -299,13 +300,13 @@ smart_str_appendc_ex.exit1764:                    ; preds = %bb.vl, %bb.vm
 bb.vn:                                            ; preds = %.critedge851
   %i.ckp = getelementptr inbounds nuw i8, ptr %i.cko, i64 16
   %i.ckq = load i64, ptr %i.ckp, align 8, !tbaa !64 ; 2 uses
-  %i.ckr = add i64 %i.ckq, 2                      ; 3 uses
+  %i.ckr = add i64 %i.ckq, %5                     ; 3 uses
   %i.cks = load i64, ptr %i.a, align 8, !tbaa !118
   %.not12.i = icmp ult i64 %i.ckr, %i.cks
   br i1 %.not12.i, label %smart_str_alloc.exit, label %bb.vo, !prof !112
 
 bb.vo:                                            ; preds = %bb.vn, %.critedge851
-  %.0.i = phi i64 [ 2, %.critedge851 ], [ %i.ckr, %bb.vn ] ; 2 uses
+  %.0.i = phi i64 [ %5, %.critedge851 ], [ %i.ckr, %bb.vn ] ; 2 uses
   tail call void @smart_str_erealloc(ptr noundef nonnull %0, i64 noundef %.0.i) #14
   %.pre2653 = load ptr, ptr %0, align 8, !tbaa !117 ; 2 uses
   %.phi.trans.insert2654 = getelementptr inbounds nuw i8, ptr %.pre2653, i64 16
@@ -318,8 +319,7 @@ smart_str_alloc.exit:                             ; preds = %bb.vn, %bb.vo
   %.1.i = phi i64 [ %i.ckr, %bb.vn ], [ %.0.i, %bb.vo ]
   %i.ckv = getelementptr inbounds nuw i8, ptr %i.cku, i64 24
   %i.ckw = getelementptr inbounds nuw i8, ptr %i.ckv, i64 %i.ckt
-  %5 = load i16, ptr %.2751, align 1
-  store i16 %5, ptr %i.ckw, align 1
+  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.ckw, ptr nonnull align 1 %.2751, i64 %5, i1 false)
   %i.ckx = load ptr, ptr %0, align 8, !tbaa !117
   %i.cky = getelementptr inbounds nuw i8, ptr %i.ckx, i64 16
   store i64 %.1.i, ptr %i.cky, align 8, !tbaa !64

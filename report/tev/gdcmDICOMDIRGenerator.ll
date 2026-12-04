@@ -202,7 +202,7 @@ _ZN4gdcm9AttributeILt4ELt5168ELx8ELi1EE3SetERKNS_7DataSetE.exit: ; preds = %_ZNK
   %i.ba = trunc i8 %i.az to i1
   %i.bb = load ptr, ptr %i.u, align 8
   %i.bc = select i1 %i.ba, ptr %i.bb, ptr %i.v
-  %i.bd = call i32 @strcmp(ptr noundef nonnull dereferenceable(7) %.0.i.ph, ptr noundef nonnull dereferenceable(1) %i.bc) #24
+  %i.bd = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %.0.i.ph, ptr noundef nonnull dereferenceable(1) %i.bc) #24
   %i.be = icmp eq i32 %i.bd, 0
   br i1 %i.be, label %bb.t, label %bb.af
 
