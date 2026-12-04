@@ -36,14 +36,14 @@ bb.a:
 define ptr @OSSL_PARAM_dup(ptr nofree noundef readonly captures(address_is_null) %0) local_unnamed_addr #2 {
 bb.a:
   %1 = alloca [2 x %struct.OSSL_PARAM_BUF], align 16 ; 13 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %1) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %1) #7
   %i.a = icmp eq ptr %0, null
   br i1 %i.a, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @ERR_new() #8
-  tail call void @ERR_set_debug(ptr noundef nonnull @.str, i32 noundef 113, ptr noundef nonnull @__func__.OSSL_PARAM_dup) #8
-  tail call void (i32, i32, ptr, ...) @ERR_set_error(i32 noundef 15, i32 noundef 786690, ptr noundef null) #8
+  tail call void @ERR_new() #7
+  tail call void @ERR_set_debug(ptr noundef nonnull @.str, i32 noundef 113, ptr noundef nonnull @__func__.OSSL_PARAM_dup) #7
+  tail call void (i32, i32, ptr, ...) @ERR_set_error(i32 noundef 15, i32 noundef 786690, ptr noundef null) #7
   br label %bb.n
 
 bb.c:                                             ; preds = %bb.a
@@ -57,7 +57,7 @@ bb.c:                                             ; preds = %bb.a
   %.03450.us.i = phi ptr [ %i.v, %bb.e ], [ %0, %bb.c ] ; 4 uses
   %i.c = getelementptr inbounds nuw i8, ptr %.03450.us.i, i64 16
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !14
-  %i.e = tail call i32 @CRYPTO_secure_allocated(ptr noundef %i.d) #8
+  %i.e = tail call i32 @CRYPTO_secure_allocated(ptr noundef %i.d) #7
   %i.f = getelementptr inbounds nuw i8, ptr %.03450.us.i, i64 8
   %i.g = load i32, ptr %i.f, align 8, !tbaa !15   ; 2 uses
   %i.h = and i32 %i.g, -2
@@ -113,7 +113,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.g
   %i.ae = load ptr, ptr %1, align 16, !tbaa !19
-  tail call void @CRYPTO_free(ptr noundef %i.ae, ptr noundef nonnull @.str, i32 noundef 133) #8
+  tail call void @CRYPTO_free(ptr noundef %i.ae, ptr noundef nonnull @.str, i32 noundef 133) #7
   br label %bb.n
 
 bb.i:                                             ; preds = %bb.g, %bb.f
@@ -130,7 +130,7 @@ bb.i:                                             ; preds = %bb.g, %bb.f
   %.03450.us.us.i = phi ptr [ %i.az, %bb.k ], [ %0, %.lr.ph.i12 ] ; 4 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %.03450.us.us.i, i64 16
   %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !14
-  %i.aj = tail call i32 @CRYPTO_secure_allocated(ptr noundef %i.ai) #8
+  %i.aj = tail call i32 @CRYPTO_secure_allocated(ptr noundef %i.ai) #7
   %i.ak = getelementptr inbounds nuw i8, ptr %.03450.us.us.i, i64 8
   %i.al = load i32, ptr %i.ak, align 8, !tbaa !15 ; 2 uses
   %i.am = and i32 %i.al, -2
@@ -163,7 +163,7 @@ bb.k:                                             ; preds = %bb.j, %.lr.ph.split
   %.03549.us53.i = phi ptr [ %i.bw, %.thread45.us.i ], [ %i.af, %.lr.ph.i12 ] ; 3 uses
   %i.ba = getelementptr inbounds nuw i8, ptr %.03450.us52.i, i64 16 ; 3 uses
   %i.bb = load ptr, ptr %i.ba, align 8, !tbaa !14
-  %i.bc = tail call i32 @CRYPTO_secure_allocated(ptr noundef %i.bb) #8
+  %i.bc = tail call i32 @CRYPTO_secure_allocated(ptr noundef %i.bb) #7
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.03549.us53.i, ptr noundef nonnull align 8 dereferenceable(40) %.03450.us52.i, i64 40, i1 false), !tbaa.struct !24
   %i.bd = sext i32 %i.bc to i64
   %i.be = getelementptr inbounds [32 x i8], ptr %1, i64 %i.bd
@@ -226,7 +226,7 @@ ossl_param_dup.exit13:                            ; preds = %.thread45.us.i, %bb
 
 bb.n:                                             ; preds = %ossl_param_dup.exit, %ossl_param_dup.exit13, %bb.h, %bb.b
   %.0 = phi ptr [ null, %bb.b ], [ %i.af, %ossl_param_dup.exit13 ], [ null, %bb.h ], [ null, %ossl_param_dup.exit ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %1) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %1) #7
   ret ptr %.0
 }
 
@@ -252,9 +252,9 @@ bb.a:
   br i1 %i.d, label %ossl_size_add.exit, label %bb.b
 
 ossl_size_add.exit:                               ; preds = %bb.a
-  tail call void @ERR_new() #8
-  tail call void @ERR_set_debug(ptr noundef nonnull @.str, i32 noundef range(i32 41, 44) 41, ptr noundef null) #8
-  tail call void (i32, i32, ptr, ...) @ERR_set_error(i32 noundef 15, i32 noundef 127, ptr noundef null) #8
+  tail call void @ERR_new() #7
+  tail call void @ERR_set_debug(ptr noundef nonnull @.str, i32 noundef range(i32 41, 44) 41, ptr noundef null) #7
+  tail call void (i32, i32, ptr, ...) @ERR_set_error(i32 noundef 15, i32 noundef 127, ptr noundef null) #7
   br label %.critedge
 
 bb.b:                                             ; preds = %bb.a
@@ -264,9 +264,9 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.f, label %ossl_size_mul.exit, label %ossl_size_mul.exit.thread
 
 ossl_size_mul.exit.thread:                        ; preds = %bb.b
-  tail call void @ERR_new() #8
-  tail call void @ERR_set_debug(ptr noundef nonnull @.str, i32 noundef range(i32 41, 44) 43, ptr noundef null) #8
-  tail call void (i32, i32, ptr, ...) @ERR_set_error(i32 noundef 15, i32 noundef 127, ptr noundef null) #8
+  tail call void @ERR_new() #7
+  tail call void @ERR_set_debug(ptr noundef nonnull @.str, i32 noundef range(i32 41, 44) 43, ptr noundef null) #7
+  tail call void (i32, i32, ptr, ...) @ERR_set_error(i32 noundef 15, i32 noundef 127, ptr noundef null) #7
   br label %.critedge
 
 ossl_size_mul.exit:                               ; preds = %bb.b
@@ -274,11 +274,11 @@ ossl_size_mul.exit:                               ; preds = %bb.b
   br i1 %.not, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %ossl_size_mul.exit
-  %i.g = tail call noalias ptr @CRYPTO_secure_zalloc(i64 noundef %.0.i3.i, ptr noundef nonnull @.str, i32 noundef 46) #8
+  %i.g = tail call noalias ptr @CRYPTO_secure_zalloc(i64 noundef %.0.i3.i, ptr noundef nonnull @.str, i32 noundef 46) #7
   br label %bb.e
 
 bb.d:                                             ; preds = %ossl_size_mul.exit
-  %i.h = tail call noalias ptr @CRYPTO_zalloc(i64 noundef %.0.i3.i, ptr noundef nonnull @.str, i32 noundef 46) #8
+  %i.h = tail call noalias ptr @CRYPTO_zalloc(i64 noundef %.0.i3.i, ptr noundef nonnull @.str, i32 noundef 46) #7
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
@@ -310,8 +310,8 @@ define noalias ptr @OSSL_PARAM_merge(ptr noundef %0, ptr noundef %1) local_unnam
 bb.a:
   %i.a = alloca [129 x ptr], align 16             ; 7 uses
   %i.b = alloca [129 x ptr], align 16             ; 7 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #7
   %i.c = icmp eq ptr %0, null                     ; 2 uses
   %i.d = icmp eq ptr %1, null                     ; 2 uses
   %or.cond = and i1 %i.c, %i.d
@@ -371,11 +371,11 @@ bb.b:                                             ; preds = %bb.a
   br i1 %or.cond3, label %.loopexit.sink.split, label %bb.c
 
 bb.c:                                             ; preds = %.loopexit82
-  call void @qsort(ptr noundef nonnull %i.a, i64 noundef %.155, i64 noundef 8, ptr noundef nonnull @compare_params) #8
-  call void @qsort(ptr noundef nonnull %i.b, i64 noundef %.1, i64 noundef 8, ptr noundef nonnull @compare_params) #8
+  call void @qsort(ptr noundef nonnull %i.a, i64 noundef %.155, i64 noundef 8, ptr noundef nonnull @compare_params) #7
+  call void @qsort(ptr noundef nonnull %i.b, i64 noundef %.1, i64 noundef 8, ptr noundef nonnull @compare_params) #7
   %i.x = add nuw nsw i64 %.155, 1
   %i.y = add nuw nsw i64 %i.x, %.1
-  %i.z = call noalias ptr @CRYPTO_calloc(i64 noundef %i.y, i64 noundef 40, ptr noundef nonnull @.str, i32 noundef 192) #8 ; 6 uses
+  %i.z = call noalias ptr @CRYPTO_calloc(i64 noundef %i.y, i64 noundef 40, ptr noundef nonnull @.str, i32 noundef 192) #7 ; 6 uses
   %i.aa = icmp eq ptr %i.z, null
   br i1 %i.aa, label %.loopexit, label %.preheader80
 
@@ -425,7 +425,7 @@ bb.c:                                             ; preds = %.loopexit82
 bb.d:                                             ; preds = %.lr.ph98
   %i.ao = load ptr, ptr %i.ai, align 8, !tbaa !12
   %i.ap = load ptr, ptr %i.aj, align 8, !tbaa !12
-  %i.aq = call i32 @OPENSSL_strcasecmp(ptr noundef %i.ao, ptr noundef %i.ap) #8 ; 2 uses
+  %i.aq = call i32 @OPENSSL_strcasecmp(ptr noundef %i.ao, ptr noundef %i.ap) #7 ; 2 uses
   %i.ar = icmp eq i32 %i.aq, 0
   br i1 %i.ar, label %bb.e, label %bb.f
 
@@ -463,20 +463,19 @@ bb.i:                                             ; preds = %bb.g, %bb.h, %bb.e
 .loopexit.sink.split:                             ; preds = %.loopexit82, %bb.a
   %.sink127 = phi i32 [ 165, %bb.a ], [ 183, %.loopexit82 ]
   %.sink = phi i32 [ 786690, %bb.a ], [ 131, %.loopexit82 ]
-  tail call void @ERR_new() #8
-  tail call void @ERR_set_debug(ptr noundef nonnull @.str, i32 noundef %.sink127, ptr noundef nonnull @__func__.OSSL_PARAM_merge) #8
-  tail call void (i32, i32, ptr, ...) @ERR_set_error(i32 noundef 15, i32 noundef %.sink, ptr noundef null) #8
+  tail call void @ERR_new() #7
+  tail call void @ERR_set_debug(ptr noundef nonnull @.str, i32 noundef %.sink127, ptr noundef nonnull @__func__.OSSL_PARAM_merge) #7
+  tail call void (i32, i32, ptr, ...) @ERR_set_error(i32 noundef 15, i32 noundef %.sink, ptr noundef null) #7
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.preheader78, %.lr.ph106, %.loopexit.sink.split, %.preheader, %bb.c
   %.066 = phi ptr [ null, %.loopexit.sink.split ], [ %i.z, %.lr.ph106 ], [ null, %bb.c ], [ %i.z, %.preheader ], [ %i.z, %.preheader78 ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #8
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
   ret ptr %.066
 }
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #6
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #4
 
 ; Function Attrs: nounwind uwtable
 define internal i32 @compare_params(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #2 {
@@ -485,7 +484,7 @@ bb.a:
   %i.b = load ptr, ptr %1, align 8, !tbaa !29
   %i.c = load ptr, ptr %i.a, align 8, !tbaa !12
   %i.d = load ptr, ptr %i.b, align 8, !tbaa !12
-  %i.e = tail call i32 @OPENSSL_strcasecmp(ptr noundef %i.c, ptr noundef %i.d) #8
+  %i.e = tail call i32 @OPENSSL_strcasecmp(ptr noundef %i.c, ptr noundef %i.d) #7
   ret i32 %i.e
 }
 
@@ -520,11 +519,11 @@ bb.c:                                             ; preds = %bb.b
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !14
   %i.h = getelementptr inbounds nuw i8, ptr %.0, i64 24
   %i.i = load i64, ptr %i.h, align 8, !tbaa !13
-  tail call void @CRYPTO_secure_clear_free(ptr noundef %i.g, i64 noundef %i.i, ptr noundef nonnull @.str, i32 noundef 241) #8
+  tail call void @CRYPTO_secure_clear_free(ptr noundef %i.g, i64 noundef %i.i, ptr noundef nonnull @.str, i32 noundef 241) #7
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  tail call void @CRYPTO_free(ptr noundef nonnull %0, ptr noundef nonnull @.str, i32 noundef 242) #8
+  tail call void @CRYPTO_free(ptr noundef nonnull %0, ptr noundef nonnull @.str, i32 noundef 242) #7
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.a
@@ -557,7 +556,7 @@ bb.c:                                             ; preds = %bb.b
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !14
   %i.h = getelementptr inbounds nuw i8, ptr %.0, i64 24
   %i.i = load i64, ptr %i.h, align 8, !tbaa !13
-  tail call void @CRYPTO_secure_clear_free(ptr noundef %i.g, i64 noundef %i.i, ptr noundef nonnull @.str, i32 noundef 254) #8
+  tail call void @CRYPTO_secure_clear_free(ptr noundef %i.g, i64 noundef %i.i, ptr noundef nonnull @.str, i32 noundef 254) #7
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
@@ -568,11 +567,11 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   br i1 %switch, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
-  tail call void @OPENSSL_cleanse(ptr noundef nonnull %0, i64 noundef %i.k) #8
+  tail call void @OPENSSL_cleanse(ptr noundef nonnull %0, i64 noundef %i.k) #7
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.d, %bb.e
-  tail call void @CRYPTO_free(ptr noundef nonnull %0, ptr noundef nonnull @.str, i32 noundef 257) #8
+  tail call void @CRYPTO_free(ptr noundef nonnull %0, ptr noundef nonnull @.str, i32 noundef 257) #7
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.a
@@ -588,7 +587,7 @@ declare noalias ptr @CRYPTO_secure_zalloc(i64 noundef, ptr noundef, i32 noundef)
 declare noalias ptr @CRYPTO_zalloc(i64 noundef, ptr noundef, i32 noundef) local_unnamed_addr #4
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare { i64, i1 } @llvm.uadd.with.overflow.i64(i64, i64) #7
+declare { i64, i1 } @llvm.uadd.with.overflow.i64(i64, i64) #6
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -596,9 +595,8 @@ attributes #2 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-mat
 attributes #3 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #4 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #6 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #8 = { nounwind }
+attributes #6 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #7 = { nounwind }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}

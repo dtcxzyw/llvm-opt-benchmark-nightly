@@ -37,7 +37,7 @@ bb.a:
   br label %bb.b
 
 ._crit_edge:                                      ; preds = %bb.b, %.preheader313
-  tail call void @b2ParallelFor(ptr noundef nonnull %0, ptr noundef nonnull @b2SensorTask, i32 noundef %i.c, i32 noundef 16, ptr noundef nonnull %0) #9
+  tail call void @b2ParallelFor(ptr noundef nonnull %0, ptr noundef nonnull @b2SensorTask, i32 noundef %i.c, i32 noundef 16, ptr noundef nonnull %0) #8
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 2208 ; 2 uses
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !65   ; 3 uses
   %i.k = load i32, ptr %i.e, align 8, !tbaa !119
@@ -48,7 +48,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.b ] ; 2 uses
   %i.m = load ptr, ptr %i.h, align 8, !tbaa !65
   %i.n = getelementptr inbounds nuw [16 x i8], ptr %i.m, i64 %indvars.iv
-  tail call void @b2SetBitCountAndClear(ptr noundef %i.n, i32 noundef %i.c) #9
+  tail call void @b2SetBitCountAndClear(ptr noundef %i.n, i32 noundef %i.c) #8
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.o = load i32, ptr %i.e, align 8, !tbaa !119
   %i.p = sext i32 %i.o to i64
@@ -76,7 +76,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %indvars.iv339 = phi i64 [ %indvars.iv.next340, %.lr.ph317 ], [ 1, %._crit_edge ] ; 2 uses
   %i.ab = load ptr, ptr %i.i, align 8, !tbaa !65
   %i.ac = getelementptr inbounds nuw [16 x i8], ptr %i.ab, i64 %indvars.iv339
-  tail call void @b2InPlaceUnion(ptr noundef %i.j, ptr noundef nonnull %i.ac) #9
+  tail call void @b2InPlaceUnion(ptr noundef %i.j, ptr noundef nonnull %i.ac) #8
   %indvars.iv.next340 = add nuw nsw i64 %indvars.iv339, 1 ; 2 uses
   %i.ad = load i32, ptr %i.e, align 8, !tbaa !119
   %i.ae = sext i32 %i.ad to i64
@@ -185,7 +185,7 @@ bb.g:                                             ; preds = %bb.f
   %i.ck = load ptr, ptr %i.cb, align 8, !tbaa !93
   %i.cl = sext i32 %i.cg to i64
   %i.cm = sext i32 %i.cj to i64
-  %i.cn = tail call ptr @b2GrowAlloc(ptr noundef %i.ck, i64 noundef %i.cl, i64 noundef %i.cm) #9 ; 2 uses
+  %i.cn = tail call ptr @b2GrowAlloc(ptr noundef %i.ck, i64 noundef %i.cl, i64 noundef %i.cm) #8 ; 2 uses
   %i.co = load i32, ptr %i.aa, align 8, !tbaa !85
   %i.cp = sext i32 %i.co to i64
   %i.cq = getelementptr inbounds [16 x i8], ptr %i.z, i64 %i.cp ; 3 uses
@@ -243,7 +243,7 @@ bb.k:                                             ; preds = %bb.j
   %i.dl = shl nsw i32 %spec.select307, 4
   %i.dm = sext i32 %i.di to i64
   %i.dn = sext i32 %i.dl to i64
-  %i.do = tail call ptr @b2GrowAlloc(ptr noundef %.pre355, i64 noundef %i.dm, i64 noundef %i.dn) #9 ; 2 uses
+  %i.do = tail call ptr @b2GrowAlloc(ptr noundef %.pre355, i64 noundef %i.dm, i64 noundef %i.dn) #8 ; 2 uses
   store ptr %i.do, ptr %i.w, align 8, !tbaa !123
   store i32 %spec.select307, ptr %i.y, align 4, !tbaa !122
   %.pre356 = load i32, ptr %i.x, align 8, !tbaa !121
@@ -308,7 +308,7 @@ bb.p:                                             ; preds = %bb.o
   %i.eo = load ptr, ptr %i.ef, align 8, !tbaa !93
   %i.ep = sext i32 %i.ek to i64
   %i.eq = sext i32 %i.en to i64
-  %i.er = tail call ptr @b2GrowAlloc(ptr noundef %i.eo, i64 noundef %i.ep, i64 noundef %i.eq) #9 ; 2 uses
+  %i.er = tail call ptr @b2GrowAlloc(ptr noundef %i.eo, i64 noundef %i.ep, i64 noundef %i.eq) #8 ; 2 uses
   %i.es = load i32, ptr %i.aa, align 8, !tbaa !85
   %i.et = sext i32 %i.es to i64
   %i.eu = getelementptr inbounds [16 x i8], ptr %i.z, i64 %i.et ; 3 uses
@@ -363,7 +363,7 @@ bb.s:                                             ; preds = %bb.r
   %i.fp = shl nsw i32 %spec.select309, 4
   %i.fq = sext i32 %i.fm to i64
   %i.fr = sext i32 %i.fp to i64
-  %i.fs = tail call ptr @b2GrowAlloc(ptr noundef %.pre, i64 noundef %i.fq, i64 noundef %i.fr) #9 ; 2 uses
+  %i.fs = tail call ptr @b2GrowAlloc(ptr noundef %.pre, i64 noundef %i.fq, i64 noundef %i.fr) #8 ; 2 uses
   store ptr %i.fs, ptr %i.w, align 8, !tbaa !123
   store i32 %spec.select309, ptr %i.y, align 4, !tbaa !122
   %.pre351 = load i32, ptr %i.x, align 8, !tbaa !121
@@ -439,7 +439,7 @@ bb.v:                                             ; preds = %.lr.ph325
   %i.gv = load ptr, ptr %i.go, align 8, !tbaa !93
   %i.gw = sext i32 %i.gr to i64
   %i.gx = sext i32 %i.gu to i64
-  %i.gy = tail call ptr @b2GrowAlloc(ptr noundef %i.gv, i64 noundef %i.gw, i64 noundef %i.gx) #9 ; 2 uses
+  %i.gy = tail call ptr @b2GrowAlloc(ptr noundef %i.gv, i64 noundef %i.gw, i64 noundef %i.gx) #8 ; 2 uses
   %i.gz = load i32, ptr %i.aa, align 8, !tbaa !85
   %i.ha = sext i32 %i.gz to i64
   %i.hb = getelementptr inbounds [16 x i8], ptr %i.z, i64 %i.ha ; 3 uses
@@ -500,7 +500,7 @@ bb.x:                                             ; preds = %.lr.ph327
   %i.hy = shl nsw i32 %spec.select311, 4
   %i.hz = sext i32 %i.hv to i64
   %i.ia = sext i32 %i.hy to i64
-  %i.ib = tail call ptr @b2GrowAlloc(ptr noundef %.pre372, i64 noundef %i.hz, i64 noundef %i.ia) #9 ; 2 uses
+  %i.ib = tail call ptr @b2GrowAlloc(ptr noundef %.pre372, i64 noundef %i.hz, i64 noundef %i.ia) #8 ; 2 uses
   store ptr %i.ib, ptr %i.w, align 8, !tbaa !123
   store i32 %spec.select311, ptr %i.y, align 4, !tbaa !122
   %.pre373 = load i32, ptr %i.x, align 8, !tbaa !121
@@ -640,7 +640,7 @@ bb.d:                                             ; preds = %bb.c
   %i.ar = shl nsw i32 %spec.select, 3
   %i.as = sext i32 %i.ao to i64
   %i.at = sext i32 %i.ar to i64
-  %i.au = call ptr @b2GrowAlloc(ptr noundef %.pre, i64 noundef %i.as, i64 noundef %i.at) #9 ; 2 uses
+  %i.au = call ptr @b2GrowAlloc(ptr noundef %.pre, i64 noundef %i.as, i64 noundef %i.at) #8 ; 2 uses
   store ptr %i.au, ptr %i.y, align 8, !tbaa !84
   store i32 %spec.select, ptr %i.ad, align 4, !tbaa !97
   %.pre150 = load i32, ptr %i.z, align 8, !tbaa !82
@@ -687,10 +687,10 @@ bb.h:                                             ; preds = %bb.g
   br label %bb.q
 
 bb.i:                                             ; preds = %bb.f
-  %i.bq = call { <2 x float>, <2 x float> } @b2GetBodyTransformQuick(ptr noundef nonnull %3, ptr noundef nonnull %i.ai) #9 ; 2 uses
+  %i.bq = call { <2 x float>, <2 x float> } @b2GetBodyTransformQuick(ptr noundef nonnull %3, ptr noundef nonnull %i.ai) #8 ; 2 uses
   %i.br = extractvalue { <2 x float>, <2 x float> } %i.bq, 0
   %i.bs = extractvalue { <2 x float>, <2 x float> } %i.bq, 1
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #8
   store ptr %3, ptr %5, align 8, !tbaa !106
   store ptr %i.d, ptr %i.j, align 8, !tbaa !134
   store ptr %i.r, ptr %i.k, align 8, !tbaa !107
@@ -703,15 +703,15 @@ bb.i:                                             ; preds = %bb.f
   %.sroa.6.0.copyload = load <2 x float>, ptr %.sroa.6.0..sroa_idx, align 8, !tbaa !109 ; 3 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %i.w, i64 120 ; 3 uses
   %i.bv = load i64, ptr %i.bu, align 8, !tbaa !135
-  %i.bw = call i64 @b2DynamicTree_Query(ptr noundef nonnull %i.e, <2 x float> %.sroa.026.0.copyload, <2 x float> %.sroa.6.0.copyload, i64 noundef %i.bv, ptr noundef nonnull @b2SensorQueryCallback, ptr noundef nonnull %5) #9 ; 0 uses
+  %i.bw = call i64 @b2DynamicTree_Query(ptr noundef nonnull %i.e, <2 x float> %.sroa.026.0.copyload, <2 x float> %.sroa.6.0.copyload, i64 noundef %i.bv, ptr noundef nonnull @b2SensorQueryCallback, ptr noundef nonnull %5) #8 ; 0 uses
   %i.bx = load i64, ptr %i.bu, align 8, !tbaa !135
-  %i.by = call i64 @b2DynamicTree_Query(ptr noundef nonnull %i.n, <2 x float> %.sroa.026.0.copyload, <2 x float> %.sroa.6.0.copyload, i64 noundef %i.bx, ptr noundef nonnull @b2SensorQueryCallback, ptr noundef nonnull %5) #9 ; 0 uses
+  %i.by = call i64 @b2DynamicTree_Query(ptr noundef nonnull %i.n, <2 x float> %.sroa.026.0.copyload, <2 x float> %.sroa.6.0.copyload, i64 noundef %i.bx, ptr noundef nonnull @b2SensorQueryCallback, ptr noundef nonnull %5) #8 ; 0 uses
   %i.bz = load i64, ptr %i.bu, align 8, !tbaa !135
-  %i.ca = call i64 @b2DynamicTree_Query(ptr noundef nonnull %i.o, <2 x float> %.sroa.026.0.copyload, <2 x float> %.sroa.6.0.copyload, i64 noundef %i.bz, ptr noundef nonnull @b2SensorQueryCallback, ptr noundef nonnull %5) #9 ; 0 uses
+  %i.ca = call i64 @b2DynamicTree_Query(ptr noundef nonnull %i.o, <2 x float> %.sroa.026.0.copyload, <2 x float> %.sroa.6.0.copyload, i64 noundef %i.bz, ptr noundef nonnull @b2SensorQueryCallback, ptr noundef nonnull %5) #8 ; 0 uses
   %i.cb = load ptr, ptr %i.y, align 8, !tbaa !84
   %i.cc = load i32, ptr %i.z, align 8, !tbaa !82
   %i.cd = sext i32 %i.cc to i64
-  call void @qsort(ptr noundef %i.cb, i64 noundef %i.cd, i64 noundef 8, ptr noundef nonnull @b2CompareVisitors) #9
+  call void @qsort(ptr noundef %i.cb, i64 noundef %i.cd, i64 noundef 8, ptr noundef nonnull @b2CompareVisitors) #8
   %i.ce = load i32, ptr %i.z, align 8, !tbaa !82  ; 4 uses
   %i.cf = load ptr, ptr %i.y, align 8, !tbaa !84  ; 12 uses
   %i.cg = icmp sgt i32 %i.ce, 0
@@ -876,7 +876,7 @@ bb.p:                                             ; preds = %bb.o
   br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.n, %.loopexit.sink.split, %._crit_edge126.thread, %.preheader
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #8
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.g, %bb.h, %.loopexit
@@ -927,7 +927,7 @@ bb.a:
   %i.q = load i32, ptr %i.p, align 4, !tbaa !138
   %i.r = sext i32 %i.q to i64
   %i.s = shl nsw i64 %i.r, 3
-  tail call void @b2Free(ptr noundef %i.o, i64 noundef %i.s) #9
+  tail call void @b2Free(ptr noundef %i.o, i64 noundef %i.s) #8
   %i.t = getelementptr inbounds nuw i8, ptr %i.f, i64 16 ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.f, i8 0, i64 16, i1 false)
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !83
@@ -935,14 +935,14 @@ bb.a:
   %i.w = load i32, ptr %i.v, align 4, !tbaa !139
   %i.x = sext i32 %i.w to i64
   %i.y = shl nsw i64 %i.x, 3
-  tail call void @b2Free(ptr noundef %i.u, i64 noundef %i.y) #9
+  tail call void @b2Free(ptr noundef %i.u, i64 noundef %i.y) #8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.t, i8 0, i64 16, i1 false)
   %i.z = load ptr, ptr %i.g, align 8, !tbaa !84
   %i.aa = getelementptr inbounds nuw i8, ptr %i.f, i64 44
   %i.ab = load i32, ptr %i.aa, align 4, !tbaa !97
   %i.ac = sext i32 %i.ab to i64
   %i.ad = shl nsw i64 %i.ac, 3
-  tail call void @b2Free(ptr noundef %i.z, i64 noundef %i.ad) #9
+  tail call void @b2Free(ptr noundef %i.z, i64 noundef %i.ad) #8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.g, i8 0, i64 16, i1 false)
   %i.ae = load ptr, ptr %i.a, align 8, !tbaa !69  ; 2 uses
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 2184 ; 3 uses
@@ -999,7 +999,7 @@ bb.c:                                             ; preds = %bb.b
   %i.bk = load ptr, ptr %i.bd, align 8, !tbaa !93
   %i.bl = sext i32 %i.bg to i64
   %i.bm = sext i32 %i.bj to i64
-  %i.bn = tail call ptr @b2GrowAlloc(ptr noundef %i.bk, i64 noundef %i.bl, i64 noundef %i.bm) #9 ; 2 uses
+  %i.bn = tail call ptr @b2GrowAlloc(ptr noundef %i.bk, i64 noundef %i.bl, i64 noundef %i.bm) #8 ; 2 uses
   %i.bo = load i32, ptr %i.n, align 8, !tbaa !85
   %i.bp = sext i32 %i.bo to i64
   %i.bq = getelementptr inbounds [16 x i8], ptr %i.m, i64 %i.bp ; 3 uses
@@ -1169,7 +1169,7 @@ bb.h:                                             ; preds = %bb.g
   %.sroa.09.0.insert.ext = and i64 %i.ap, 4294967295
   %i.av = or disjoint i64 %.sroa.5.0.insert.shift, %.sroa.09.0.insert.ext
   %.sroa.09.0.insert.insert = or disjoint i64 %i.av, %.sroa.412.0.insert.shift
-  %i.aw = tail call zeroext i1 %i.aj(i64 %.sroa.011.0.insert.insert, i64 %.sroa.09.0.insert.insert, ptr noundef %i.at) #9
+  %i.aw = tail call zeroext i1 %i.aj(i64 %.sroa.011.0.insert.insert, i64 %.sroa.09.0.insert.insert, ptr noundef %i.at) #8
   br i1 %i.aw, label %..critedge_crit_edge, label %bb.l
 
 ..critedge_crit_edge:                             ; preds = %bb.h
@@ -1178,16 +1178,16 @@ bb.h:                                             ; preds = %bb.g
 
 .critedge:                                        ; preds = %..critedge_crit_edge, %bb.g, %bb.f
   %i.ax = phi i32 [ %.pre, %..critedge_crit_edge ], [ %i.o, %bb.g ], [ %i.o, %bb.f ]
-  %i.ay = tail call { <2 x float>, <2 x float> } @b2GetBodyTransform(ptr noundef nonnull %i.f, i32 noundef %i.ax) #9 ; 2 uses
+  %i.ay = tail call { <2 x float>, <2 x float> } @b2GetBodyTransform(ptr noundef nonnull %i.f, i32 noundef %i.ax) #8 ; 2 uses
   %i.az = extractvalue { <2 x float>, <2 x float> } %i.ay, 0
   %i.ba = extractvalue { <2 x float>, <2 x float> } %i.ay, 1 ; 2 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #9
-  call void @b2MakeShapeDistanceProxy(ptr dead_on_unwind nonnull writable sret(%struct.b2ShapeProxy) align 4 %3, ptr noundef nonnull %i.c) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #8
+  call void @b2MakeShapeDistanceProxy(ptr dead_on_unwind nonnull writable sret(%struct.b2ShapeProxy) align 4 %3, ptr noundef nonnull %i.c) #8
   %i.bb = getelementptr inbounds nuw i8, ptr %3, i64 72
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #9
-  call void @b2MakeShapeDistanceProxy(ptr dead_on_unwind nonnull writable sret(%struct.b2ShapeProxy) align 4 %4, ptr noundef nonnull %i.j) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %4) #8
+  call void @b2MakeShapeDistanceProxy(ptr dead_on_unwind nonnull writable sret(%struct.b2ShapeProxy) align 4 %4, ptr noundef nonnull %i.j) #8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(72) %i.bb, ptr noundef nonnull align 4 dereferenceable(72) %4, i64 72, i1 false), !tbaa.struct !144
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #8
   %i.bc = getelementptr inbounds nuw i8, ptr %3, i64 144
   %i.bd = getelementptr inbounds nuw i8, ptr %2, i64 32
   %i.be = load <2 x float>, ptr %i.bd, align 8
@@ -1215,10 +1215,10 @@ bb.h:                                             ; preds = %bb.g
   store <2 x float> %i.bo, ptr %.sroa.4.0..sroa_idx, align 4, !tbaa !109
   %i.by = getelementptr inbounds nuw i8, ptr %3, i64 160
   store i8 1, ptr %i.by, align 4, !tbaa !147
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #8
   store i64 0, ptr %5, align 8
-  call void @llvm.lifetime.start.p0(ptr nonnull %6) #9
-  call void @b2ShapeDistance(ptr dead_on_unwind nonnull writable sret(%struct.b2DistanceOutput) align 4 %6, ptr noundef nonnull %3, ptr noundef nonnull %5, ptr noundef null, i32 noundef 0) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %6) #8
+  call void @b2ShapeDistance(ptr dead_on_unwind nonnull writable sret(%struct.b2DistanceOutput) align 4 %6, ptr noundef nonnull %3, ptr noundef nonnull %5, ptr noundef null, i32 noundef 0) #8
   %i.bz = getelementptr inbounds nuw i8, ptr %6, i64 24
   %i.ca = load float, ptr %i.bz, align 4, !tbaa !149
   %i.cb = fcmp uge float %i.ca, f0x35A00000
@@ -1244,7 +1244,7 @@ bb.j:                                             ; preds = %bb.i
   %i.cn = shl nsw i32 %i.cm, 3
   %i.co = sext i32 %i.cj to i64
   %i.cp = sext i32 %i.cn to i64
-  %i.cq = call ptr @b2GrowAlloc(ptr noundef %.pre.i, i64 noundef %i.co, i64 noundef %i.cp) #9 ; 2 uses
+  %i.cq = call ptr @b2GrowAlloc(ptr noundef %.pre.i, i64 noundef %i.co, i64 noundef %i.cp) #8 ; 2 uses
   store ptr %i.cq, ptr %i.ce, align 8, !tbaa !150
   store i32 %i.cm, ptr %i.cg, align 4, !tbaa !94
   %.pre17.i = load i32, ptr %i.cf, align 8, !tbaa !94
@@ -1266,20 +1266,19 @@ b2EmplaceHelper.exit:                             ; preds = %bb.i, %bb.j
   br label %bb.k
 
 bb.k:                                             ; preds = %.critedge, %b2EmplaceHelper.exit
-  call void @llvm.lifetime.end.p0(ptr nonnull %6) #9
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #9
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %6) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #8
   br label %bb.l
 
 bb.l:                                             ; preds = %.split, %bb.k, %bb.b, %bb.c, %b2ShouldShapesCollide.exit, %bb.h, %bb.a
   ret i1 true
 }
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #4
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define internal range(i32 -1, 2) i32 @b2CompareVisitors(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #5 {
+define internal range(i32 -1, 2) i32 @b2CompareVisitors(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #4 {
 bb.a:
   %i.a = load i32, ptr %0, align 4, !tbaa !90
   %i.b = load i32, ptr %1, align 4, !tbaa !90
@@ -1293,26 +1292,25 @@ declare { <2 x float>, <2 x float> } @b2GetBodyTransform(ptr noundef, i32 nounde
 declare void @b2MakeShapeDistanceProxy(ptr dead_on_unwind writable sret(%struct.b2ShapeProxy) align 4, ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #6
+declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #5
 
 declare void @b2ShapeDistance(ptr dead_on_unwind writable sret(%struct.b2DistanceOutput) align 4, ptr noundef, ptr noundef, ptr noundef, i32 noundef) local_unnamed_addr #2
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.cttz.i64(i64, i1 immarg) #7
+declare i64 @llvm.cttz.i64(i64, i1 immarg) #6
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #8
+declare void @llvm.assume(i1 noundef) #7
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #2 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #3 = { nounwind uwtable "min-legal-vector-width"="64" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #4 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #5 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #7 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #8 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #9 = { nounwind }
+attributes #4 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #5 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
+attributes #6 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #7 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #8 = { nounwind }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}

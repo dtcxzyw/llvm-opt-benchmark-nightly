@@ -85,15 +85,15 @@ bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
   %2 = alloca %struct.openapi_resp_single_t, align 8 ; 8 uses
   %3 = alloca %struct.data_parser_dump_cli_ctxt_t, align 8 ; 8 uses
-  tail call void @slurm_init(ptr noundef null) #10
-  tail call void @parse_command_line(i32 noundef %0, ptr noundef %1) #10
+  tail call void @slurm_init(ptr noundef null) #9
+  tail call void @parse_command_line(i32 noundef %0, ptr noundef %1) #9
   %i.b = load i32, ptr @params, align 8
   %i.c = icmp eq i32 %i.b, 0
   br i1 %i.c, label %bb.b, label %bb.e
 
 bb.b:                                             ; preds = %bb.a
   store i16 0, ptr @req, align 2
-  %i.d = tail call i32 @slurm_reset_statistics(ptr noundef nonnull @req) #10 ; 2 uses
+  %i.d = tail call i32 @slurm_reset_statistics(ptr noundef nonnull @req) #9 ; 2 uses
   %i.e = icmp eq i32 %i.d, 0
   br i1 %i.e, label %bb.c, label %bb.d
 
@@ -102,12 +102,12 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.aq
 
 bb.d:                                             ; preds = %bb.b
-  tail call void @slurm_perror(ptr noundef nonnull @.str.1) #10
+  tail call void @slurm_perror(ptr noundef nonnull @.str.1) #9
   br label %bb.aq
 
 bb.e:                                             ; preds = %bb.a
   store i16 1, ptr @req, align 2
-  %i.f = tail call i32 @slurm_get_statistics(ptr noundef nonnull @buf, ptr noundef nonnull @req) #10 ; 2 uses
+  %i.f = tail call i32 @slurm_get_statistics(ptr noundef nonnull @buf, ptr noundef nonnull @req) #9 ; 2 uses
   %i.g = icmp eq i32 %i.f, 0
   br i1 %i.g, label %bb.f, label %bb.ap
 
@@ -116,7 +116,7 @@ bb.f:                                             ; preds = %bb.e
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 212
   %i.j = load i32, ptr %i.i, align 4
   %i.k = zext i32 %i.j to i64
-  %i.l = tail call ptr @slurm_xcalloc(i64 noundef %i.k, i64 noundef 48, i1 noundef zeroext true, i1 noundef zeroext false, ptr noundef nonnull @.str.61, i32 noundef 351, ptr noundef nonnull @__func__._sort_rpc) #10
+  %i.l = tail call ptr @slurm_xcalloc(i64 noundef %i.k, i64 noundef 48, i1 noundef zeroext true, i1 noundef zeroext false, ptr noundef nonnull @.str.61, i32 noundef 351, ptr noundef nonnull @__func__._sort_rpc) #9
   store ptr %i.l, ptr @types, align 8
   %i.m = load ptr, ptr @buf, align 8              ; 3 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 212
@@ -129,7 +129,7 @@ bb.f:                                             ; preds = %bb.e
   %i.p = getelementptr inbounds nuw i8, ptr %.lcssa40.i, i64 280
   %i.q = load i32, ptr %i.p, align 8
   %i.r = zext i32 %i.q to i64
-  %i.s = tail call ptr @slurm_xcalloc(i64 noundef %i.r, i64 noundef 48, i1 noundef zeroext true, i1 noundef zeroext false, ptr noundef nonnull @.str.61, i32 noundef 367, ptr noundef nonnull @__func__._sort_rpc) #10
+  %i.s = tail call ptr @slurm_xcalloc(i64 noundef %i.r, i64 noundef 48, i1 noundef zeroext true, i1 noundef zeroext false, ptr noundef nonnull @.str.61, i32 noundef 367, ptr noundef nonnull @__func__._sort_rpc) #9
   store ptr %i.s, ptr @users, align 8
   %i.t = load ptr, ptr @buf, align 8              ; 3 uses
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 280
@@ -321,23 +321,23 @@ _sort_rpc.exit:                                   ; preds = %._crit_edge45.i, %s
   %i.ep = getelementptr inbounds nuw i8, ptr %.lcssa.i, i64 212
   %i.eq = load i32, ptr %i.ep, align 4
   %i.er = zext i32 %i.eq to i64
-  tail call void @qsort(ptr noundef %i.eo, i64 noundef %i.er, i64 noundef 48, ptr noundef nonnull %.034.i) #10
+  tail call void @qsort(ptr noundef %i.eo, i64 noundef %i.er, i64 noundef 48, ptr noundef nonnull %.034.i) #9
   %i.es = load ptr, ptr @users, align 8
   %i.et = load ptr, ptr @buf, align 8
   %i.eu = getelementptr inbounds nuw i8, ptr %i.et, i64 280
   %i.ev = load i32, ptr %i.eu, align 8
   %i.ew = zext i32 %i.ev to i64
-  tail call void @qsort(ptr noundef %i.es, i64 noundef %i.ew, i64 noundef 48, ptr noundef nonnull %.034.i) #10
+  tail call void @qsort(ptr noundef %i.es, i64 noundef %i.ew, i64 noundef 48, ptr noundef nonnull %.034.i) #9
   %i.ex = load ptr, ptr getelementptr inbounds nuw (i8, ptr @params, i64 32), align 8 ; 2 uses
   %.not = icmp eq ptr %i.ex, null
   br i1 %.not, label %bb.r, label %bb.m
 
 bb.m:                                             ; preds = %_sort_rpc.exit
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #10
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #9
   %i.ey = getelementptr inbounds nuw i8, ptr %2, i64 24
   %i.ez = load ptr, ptr @buf, align 8
   store ptr %i.ez, ptr %i.ey, align 8
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #10
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #9
   store i32 463606195, ptr %3, align 8
   %i.fa = getelementptr inbounds nuw i8, ptr %3, i64 4
   %i.fb = getelementptr inbounds nuw i8, ptr %3, i64 8
@@ -346,25 +346,25 @@ bb.m:                                             ; preds = %_sort_rpc.exit
   store i32 0, ptr %i.fa, align 4
   %i.fe = load ptr, ptr getelementptr inbounds nuw (i8, ptr @params, i64 40), align 8
   store ptr %i.fe, ptr %i.fd, align 8
-  %i.ff = tail call ptr @data_parser_cli_meta(i32 noundef %0, ptr noundef %1, ptr noundef nonnull %i.ex) #10 ; 2 uses
+  %i.ff = tail call ptr @data_parser_cli_meta(i32 noundef %0, ptr noundef %1, ptr noundef nonnull %i.ex) #9 ; 2 uses
   store ptr %i.ff, ptr %2, align 8
   %i.fg = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
-  %i.fh = tail call ptr @list_create(ptr noundef nonnull @free_openapi_resp_error) #10 ; 2 uses
+  %i.fh = tail call ptr @list_create(ptr noundef nonnull @free_openapi_resp_error) #9 ; 2 uses
   store ptr %i.fh, ptr %i.fg, align 8
   store ptr %i.fh, ptr %i.fb, align 8
   %i.fi = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 3 uses
-  %i.fj = tail call ptr @list_create(ptr noundef nonnull @free_openapi_resp_warning) #10 ; 2 uses
+  %i.fj = tail call ptr @list_create(ptr noundef nonnull @free_openapi_resp_warning) #9 ; 2 uses
   store ptr %i.fj, ptr %i.fi, align 8
   store ptr %i.fj, ptr %i.fc, align 8
   %i.fk = load ptr, ptr getelementptr inbounds nuw (i8, ptr @params, i64 32), align 8
   %i.fl = load ptr, ptr getelementptr inbounds nuw (i8, ptr @params, i64 40), align 8
-  %i.fm = call i32 @data_parser_dump_cli_stdout(i32 noundef 263, ptr noundef nonnull %2, i32 noundef 32, ptr noundef null, ptr noundef %i.fk, ptr noundef %i.fl, ptr noundef nonnull %3, ptr noundef %i.ff) #10
+  %i.fm = call i32 @data_parser_dump_cli_stdout(i32 noundef 263, ptr noundef nonnull %2, i32 noundef 32, ptr noundef null, ptr noundef %i.fk, ptr noundef %i.fl, ptr noundef nonnull %3, ptr noundef %i.ff) #9
   %i.fn = load ptr, ptr %i.fi, align 8            ; 2 uses
   %.not26 = icmp eq ptr %i.fn, null
   br i1 %.not26, label %bb.o, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  call void @list_destroy(ptr noundef nonnull %i.fn) #10
+  call void @list_destroy(ptr noundef nonnull %i.fn) #9
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.n, %bb.m
@@ -374,15 +374,15 @@ bb.o:                                             ; preds = %bb.n, %bb.m
   br i1 %.not27, label %bb.q, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  call void @list_destroy(ptr noundef nonnull %i.fo) #10
+  call void @list_destroy(ptr noundef nonnull %i.fo) #9
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.p, %bb.o
   store ptr null, ptr %i.fg, align 8
   %i.fp = load ptr, ptr %2, align 8
-  call void @free_openapi_resp_meta(ptr noundef %i.fp) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #10
+  call void @free_openapi_resp_meta(ptr noundef %i.fp) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #9
   br label %_print_stats.exit
 
 bb.r:                                             ; preds = %_sort_rpc.exit
@@ -397,13 +397,13 @@ bb.s:                                             ; preds = %bb.r
 bb.t:                                             ; preds = %bb.r
   %puts55.i = tail call i32 @puts(ptr nonnull dereferenceable(1) @str.3) ; 0 uses
   %i.fr = load ptr, ptr @buf, align 8
-  %i.fs = tail call ptr @slurm_ctime2(ptr noundef %i.fr) #10
+  %i.fs = tail call ptr @slurm_ctime2(ptr noundef %i.fr) #9
   %i.ft = load ptr, ptr @buf, align 8
   %i.fu = load i64, ptr %i.ft, align 8
   %i.fv = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.5, ptr noundef %i.fs, i64 noundef %i.fu) ; 0 uses
   %i.fw = load ptr, ptr @buf, align 8
   %i.fx = getelementptr inbounds nuw i8, ptr %i.fw, i64 8
-  %i.fy = tail call ptr @slurm_ctime2(ptr noundef nonnull %i.fx) #10
+  %i.fy = tail call ptr @slurm_ctime2(ptr noundef nonnull %i.fx) #9
   %i.fz = load ptr, ptr @buf, align 8
   %i.ga = getelementptr inbounds nuw i8, ptr %i.fz, i64 8
   %i.gb = load i64, ptr %i.ga, align 8
@@ -456,7 +456,7 @@ bb.t:                                             ; preds = %bb.r
   %i.hv = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.17, i32 noundef %i.hu) ; 0 uses
   %i.hw = load ptr, ptr @buf, align 8
   %i.hx = getelementptr inbounds nuw i8, ptr %i.hw, i64 112
-  %i.hy = tail call ptr @slurm_ctime2(ptr noundef nonnull %i.hx) #10
+  %i.hy = tail call ptr @slurm_ctime2(ptr noundef nonnull %i.hx) #9
   %i.hz = load ptr, ptr @buf, align 8
   %i.ia = getelementptr inbounds nuw i8, ptr %i.hz, i64 112
   %i.ib = load i64, ptr %i.ia, align 8
@@ -539,7 +539,7 @@ bb.x:                                             ; preds = %bb.w, %bb.v
 .lr.ph.i29:                                       ; preds = %bb.x, %.lr.ph.i29
   %indvars.iv.i30 = phi i64 [ %indvars.iv.next.i31, %.lr.ph.i29 ], [ 0, %bb.x ] ; 3 uses
   %i.kg = trunc i64 %indvars.iv.i30 to i16
-  %i.kh = tail call ptr @schedule_exit2string(i16 noundef zeroext %i.kg) #10
+  %i.kh = tail call ptr @schedule_exit2string(i16 noundef zeroext %i.kg) #9
   %i.ki = load ptr, ptr @buf, align 8
   %i.kj = getelementptr inbounds nuw i8, ptr %i.ki, i64 64
   %i.kk = load ptr, ptr %i.kj, align 8
@@ -584,7 +584,7 @@ bb.x:                                             ; preds = %bb.w, %bb.v
   br i1 %i.lo, label %bb.y, label %bb.z
 
 bb.y:                                             ; preds = %._crit_edge.i32
-  %i.lp = tail call ptr @slurm_ctime2(ptr noundef nonnull %i.lm) #10
+  %i.lp = tail call ptr @slurm_ctime2(ptr noundef nonnull %i.lm) #9
   %i.lq = load ptr, ptr @buf, align 8
   %i.lr = getelementptr inbounds nuw i8, ptr %i.lq, i64 200
   %i.ls = load i64, ptr %i.lr, align 8
@@ -697,7 +697,7 @@ bb.ai:                                            ; preds = %bb.ah, %bb.ag
 .lr.ph84.i:                                       ; preds = %bb.ai, %.lr.ph84.i
   %indvars.iv115.i = phi i64 [ %indvars.iv.next116.i, %.lr.ph84.i ], [ 0, %bb.ai ] ; 3 uses
   %i.of = trunc i64 %indvars.iv115.i to i16
-  %i.og = tail call ptr @bf_exit2string(i16 noundef zeroext %i.of) #10
+  %i.og = tail call ptr @bf_exit2string(i16 noundef zeroext %i.of) #9
   %i.oh = load ptr, ptr @buf, align 8
   %i.oi = getelementptr inbounds nuw i8, ptr %i.oh, i64 152
   %i.oj = load ptr, ptr %i.oi, align 8
@@ -734,7 +734,7 @@ bb.ai:                                            ; preds = %bb.ah, %bb.ag
   %i.pc = getelementptr inbounds nuw [48 x i8], ptr %i.pb, i64 %indvars.iv118.i
   %i.pd = load i32, ptr %i.pc, align 8
   %i.pe = trunc i32 %i.pd to i16
-  %i.pf = tail call ptr @rpc_num2string(i16 noundef zeroext %i.pe) #10 ; 2 uses
+  %i.pf = tail call ptr @rpc_num2string(i16 noundef zeroext %i.pe) #9 ; 2 uses
   %i.pg = load ptr, ptr @types, align 8
   %i.ph = getelementptr inbounds nuw [48 x i8], ptr %i.pg, i64 %indvars.iv118.i ; 8 uses
   %i.pi = load i32, ptr %i.ph, align 8            ; 2 uses
@@ -792,11 +792,11 @@ bb.am:                                            ; preds = %._crit_edge90.threa
 
 .lr.ph94.i:                                       ; preds = %bb.am, %.lr.ph94.i
   %indvars.iv121.i = phi i64 [ %indvars.iv.next122.i, %.lr.ph94.i ], [ 0, %bb.am ] ; 3 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
   %i.ql = load ptr, ptr @users, align 8
   %i.qm = getelementptr inbounds nuw [48 x i8], ptr %i.ql, i64 %indvars.iv121.i
   %i.qn = load i32, ptr %i.qm, align 8
-  %i.qo = call ptr @uid_to_string(i32 noundef %i.qn) #10 ; 2 uses
+  %i.qo = call ptr @uid_to_string(i32 noundef %i.qn) #9 ; 2 uses
   store ptr %i.qo, ptr %i.a, align 8
   %i.qp = load ptr, ptr @users, align 8
   %i.qq = getelementptr inbounds nuw [48 x i8], ptr %i.qp, i64 %indvars.iv121.i ; 4 uses
@@ -808,8 +808,8 @@ bb.am:                                            ; preds = %._crit_edge90.threa
   %i.qw = getelementptr inbounds nuw i8, ptr %i.qq, i64 8
   %i.qx = load i64, ptr %i.qw, align 8
   %i.qy = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.55, ptr noundef %i.qo, i32 noundef %i.qr, i32 noundef %i.qt, i64 noundef %i.qv, i64 noundef %i.qx) ; 0 uses
-  call void @slurm_xfree(ptr noundef nonnull %i.a) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
+  call void @slurm_xfree(ptr noundef nonnull %i.a) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
   %indvars.iv.next122.i = add nuw nsw i64 %indvars.iv121.i, 1 ; 2 uses
   %i.qz = load ptr, ptr @buf, align 8
   %i.ra = getelementptr inbounds nuw i8, ptr %i.qz, i64 280
@@ -846,7 +846,7 @@ bb.an:                                            ; preds = %._crit_edge95.i
   %i.rm = getelementptr inbounds nuw [4 x i8], ptr %i.rl, i64 %indvars.iv124.i
   %i.rn = load i32, ptr %i.rm, align 4
   %i.ro = trunc i32 %i.rn to i16
-  %i.rp = call ptr @rpc_num2string(i16 noundef zeroext %i.ro) #10
+  %i.rp = call ptr @rpc_num2string(i16 noundef zeroext %i.ro) #9
   %i.rq = load ptr, ptr @buf, align 8             ; 2 uses
   %i.rr = getelementptr inbounds nuw i8, ptr %i.rq, i64 320
   %i.rs = load ptr, ptr %i.rr, align 8
@@ -887,7 +887,7 @@ bb.ao:                                            ; preds = %._crit_edge99.i
   %i.sk = load ptr, ptr %i.sj, align 8
   %i.sl = getelementptr inbounds nuw [8 x i8], ptr %i.sk, i64 %indvars.iv127.i
   %i.sm = load ptr, ptr %i.sl, align 8
-  %i.sn = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.sm) #11
+  %i.sn = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.sm) #10
   %i.so = trunc i64 %i.sn to i32                  ; 2 uses
   %i.sp = load i8, ptr getelementptr inbounds nuw (i8, ptr @params, i64 8), align 8, !range !18, !noundef !19
   %i.sq = trunc nuw i8 %i.sp to i1
@@ -900,7 +900,7 @@ bb.ao:                                            ; preds = %._crit_edge99.i
   %i.su = getelementptr inbounds nuw [4 x i8], ptr %i.st, i64 %indvars.iv127.i
   %i.sv = load i32, ptr %i.su, align 4
   %i.sw = trunc i32 %i.sv to i16
-  %i.sx = call ptr @rpc_num2string(i16 noundef zeroext %i.sw) #10
+  %i.sx = call ptr @rpc_num2string(i16 noundef zeroext %i.sw) #9
   %i.sy = load ptr, ptr @buf, align 8
   %i.sz = getelementptr inbounds nuw i8, ptr %i.sy, i64 352
   %i.ta = load ptr, ptr %i.sz, align 8
@@ -918,18 +918,18 @@ bb.ao:                                            ; preds = %._crit_edge99.i
 _print_stats.exit:                                ; preds = %.lr.ph103.i, %bb.ao, %._crit_edge99.i, %bb.s, %bb.q
   %.0 = phi i32 [ %i.fm, %bb.q ], [ -1, %bb.s ], [ 0, %bb.ao ], [ 0, %._crit_edge99.i ], [ 0, %.lr.ph103.i ]
   %i.tk = load ptr, ptr @buf, align 8
-  call void @slurm_free_stats_response_msg(ptr noundef %i.tk) #10
-  call void @slurm_xfree(ptr noundef nonnull @types) #10
-  call void @slurm_xfree(ptr noundef nonnull @users) #10
+  call void @slurm_free_stats_response_msg(ptr noundef %i.tk) #9
+  call void @slurm_xfree(ptr noundef nonnull @types) #9
+  call void @slurm_xfree(ptr noundef nonnull @users) #9
   br label %bb.aq
 
 bb.ap:                                            ; preds = %bb.e
-  tail call void @slurm_perror(ptr noundef nonnull @.str.2) #10
+  tail call void @slurm_perror(ptr noundef nonnull @.str.2) #9
   br label %bb.aq
 
 bb.aq:                                            ; preds = %_print_stats.exit, %bb.ap, %bb.c, %bb.d
   %.1 = phi i32 [ 0, %bb.c ], [ %i.d, %bb.d ], [ %.0, %_print_stats.exit ], [ %i.f, %bb.ap ]
-  call void @exit(i32 noundef %.1) #12
+  call void @exit(i32 noundef %.1) #11
   unreachable
 }
 
@@ -1030,17 +1030,16 @@ bb.a:
   ret i32 %.0
 }
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #7
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #2
 
 ; Function Attrs: nofree nounwind
-declare noundef i32 @puts(ptr noundef readonly captures(none)) local_unnamed_addr #8
+declare noundef i32 @puts(ptr noundef readonly captures(none)) local_unnamed_addr #7
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare range(i32 -1, 2) i32 @llvm.ucmp.i32.i32(i32, i32) #9
+declare range(i32 -1, 2) i32 @llvm.ucmp.i32.i32(i32, i32) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare range(i32 -1, 2) i32 @llvm.ucmp.i32.i64(i64, i64) #9
+declare range(i32 -1, 2) i32 @llvm.ucmp.i32.i64(i64, i64) #8
 
 attributes #0 = { noreturn nounwind uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
@@ -1049,12 +1048,11 @@ attributes #3 = { nofree nounwind "frame-pointer"="all" "no-trapping-math"="true
 attributes #4 = { nofree noreturn nounwind "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #6 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { nofree "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #8 = { nofree nounwind }
-attributes #9 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #10 = { nounwind }
-attributes #11 = { nounwind willreturn memory(read) }
-attributes #12 = { noreturn nounwind }
+attributes #7 = { nofree nounwind }
+attributes #8 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #9 = { nounwind }
+attributes #10 = { nounwind willreturn memory(read) }
+attributes #11 = { noreturn nounwind }
 
 !llvm.module.flags = !{!0, !1, !2, !3, !4, !5, !6}
 !llvm.ident = !{!7}

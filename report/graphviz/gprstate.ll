@@ -27,7 +27,7 @@ bb.a:
 ; Function Attrs: mustprogress nofree nounwind willreturn memory(argmem: write, inaccessiblemem: readwrite, errnomem: write) uwtable
 define void @initGPRState(ptr nofree noundef writeonly captures(none) initializes((64, 72)) %0) local_unnamed_addr #1 {
 bb.a:
-  %i.a = tail call noalias dereferenceable_or_null(12) ptr @strdup(ptr noundef nonnull @.str) #15
+  %i.a = tail call noalias dereferenceable_or_null(12) ptr @strdup(ptr noundef nonnull @.str) #13
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 64
   store ptr %i.a, ptr %i.b, align 8, !tbaa !21
   ret void
@@ -39,12 +39,12 @@ declare noalias ptr @strdup(ptr noundef readonly captures(none)) local_unnamed_a
 ; Function Attrs: nounwind uwtable
 define noalias noundef ptr @openGPRState(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #3 {
 bb.a:
-  %i.a = tail call noalias dereferenceable_or_null(456) ptr @calloc(i64 noundef 1, i64 noundef 456) #16 ; 7 uses
+  %i.a = tail call noalias dereferenceable_or_null(456) ptr @calloc(i64 noundef 1, i64 noundef 456) #14 ; 7 uses
   %.not = icmp eq ptr %i.a, null
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  tail call void (i32, ptr, ...) @error(i32 noundef 2, ptr noundef nonnull @.str.1) #15
+  tail call void (i32, ptr, ...) @error(i32 noundef 2, ptr noundef nonnull @.str.1) #13
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
@@ -88,7 +88,7 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  tail call void (i32, ptr, ...) @error(i32 noundef 2, ptr noundef nonnull @.str.2, ptr noundef %1) #15
+  tail call void (i32, ptr, ...) @error(i32 noundef 2, ptr noundef nonnull @.str.2, ptr noundef %1) #13
   br label %bsearch.exit
 
 bb.c:                                             ; preds = %bb.a
@@ -96,7 +96,7 @@ bb.c:                                             ; preds = %bb.a
   br i1 %.not11, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  tail call void (i32, ptr, ...) @error(i32 noundef 2, ptr noundef nonnull @.str.3) #15
+  tail call void (i32, ptr, ...) @error(i32 noundef 2, ptr noundef nonnull @.str.3) #13
   br label %bsearch.exit
 
 bb.e:                                             ; preds = %bb.c
@@ -113,7 +113,7 @@ bb.e:                                             ; preds = %bb.c
   %i.g = shl i64 %i.f, 4                          ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.g
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !30
-  %i.j = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(1) %i.i) #17 ; 2 uses
+  %i.j = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(1) %i.i) #15 ; 2 uses
   %i.k = icmp slt i32 %i.j, 0
   br i1 %i.k, label %bb.h, label %bb.f
 
@@ -132,7 +132,7 @@ bb.h:                                             ; preds = %bb.g, %.lr.ph.i
   br i1 %i.m, label %.lr.ph.i, label %.loopexit, !llvm.loop !41
 
 .loopexit:                                        ; preds = %bb.h, %bb.e
-  tail call void (i32, ptr, ...) @error(i32 noundef 2, ptr noundef nonnull @.str.4, ptr noundef nonnull %1) #15
+  tail call void (i32, ptr, ...) @error(i32 noundef 2, ptr noundef nonnull @.str.4, ptr noundef nonnull %1) #13
   br label %bsearch.exit
 
 bsearch.exit.loopexit:                            ; preds = %bb.f
@@ -149,12 +149,12 @@ define internal i32 @bindingcmpf(ptr nofree noundef readonly captures(none) %0, 
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !30
   %i.b = load ptr, ptr %1, align 8, !tbaa !30
-  %i.c = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.a, ptr noundef nonnull dereferenceable(1) %i.b) #17
+  %i.c = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.a, ptr noundef nonnull dereferenceable(1) %i.b) #15
   ret i32 %i.c
 }
 
-; Function Attrs: nofree nounwind uwtable
-define void @addBindings(ptr nofree noundef writeonly captures(none) %0, ptr nofree noundef readonly captures(address_is_null) %1) local_unnamed_addr #8 {
+; Function Attrs: nounwind uwtable
+define void @addBindings(ptr nofree noundef writeonly captures(none) %0, ptr nofree noundef readonly captures(address_is_null) %1) local_unnamed_addr #3 {
 bb.a:
   %.not28 = icmp eq ptr %1, null
   br i1 %.not28, label %.critedge.thread, label %.lr.ph.preheader
@@ -188,12 +188,12 @@ bb.b:                                             ; preds = %.critedge
 
 bb.c:                                             ; preds = %bb.b
   %i.h = load ptr, ptr @stderr, align 8, !tbaa !44
-  %i.i = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.h, ptr noundef nonnull @.str.5, i64 noundef range(i64 1, 0) %.02229.lcssa, i64 noundef 16) #18 ; 0 uses
-  tail call fastcc void @graphviz_exit() #19
+  %i.i = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.h, ptr noundef nonnull @.str.5, i64 noundef range(i64 1, 0) %.02229.lcssa, i64 noundef 16) #16 ; 0 uses
+  tail call fastcc void @graphviz_exit() #17
   unreachable
 
 bb.d:                                             ; preds = %bb.b
-  %i.j = tail call noalias ptr @calloc(i64 noundef range(i64 1, 0) %.02229.lcssa, i64 noundef 16) #16 ; 4 uses
+  %i.j = tail call noalias ptr @calloc(i64 noundef range(i64 1, 0) %.02229.lcssa, i64 noundef 16) #14 ; 4 uses
   %i.k = icmp eq ptr %i.j, null
   br i1 %i.k, label %bb.e, label %gv_calloc.exit.preheader
 
@@ -205,8 +205,8 @@ gv_calloc.exit.preheader:                         ; preds = %bb.d
 bb.e:                                             ; preds = %bb.d
   %i.m = load ptr, ptr @stderr, align 8, !tbaa !44
   %i.n = shl nuw i64 %.02229.lcssa, 4
-  %i.o = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.m, ptr noundef nonnull @.str.6, i64 noundef %i.n) #18 ; 0 uses
-  tail call fastcc void @graphviz_exit() #19
+  %i.o = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.m, ptr noundef nonnull @.str.6, i64 noundef %i.n) #16 ; 0 uses
+  tail call fastcc void @graphviz_exit() #17
   unreachable
 
 .lr.ph36:                                         ; preds = %gv_calloc.exit.preheader, %gv_calloc.exit
@@ -230,7 +230,7 @@ gv_calloc.exit:                                   ; preds = %bb.f, %.lr.ph36
   br i1 %.not25, label %gv_calloc.exit._crit_edge, label %.lr.ph36, !llvm.loop !42
 
 gv_calloc.exit._crit_edge:                        ; preds = %gv_calloc.exit, %gv_calloc.exit.preheader
-  tail call void @qsort(ptr noundef nonnull %i.j, i64 noundef %.02229.lcssa, i64 noundef 16, ptr noundef nonnull @bindingcmpf) #15
+  tail call void @qsort(ptr noundef nonnull %i.j, i64 noundef %.02229.lcssa, i64 noundef 16, ptr noundef nonnull @bindingcmpf) #13
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 192
   store ptr %i.j, ptr %i.u, align 8, !tbaa !27
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 200
@@ -241,8 +241,7 @@ gv_calloc.exit._crit_edge:                        ; preds = %gv_calloc.exit, %gv
   ret void
 }
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #9
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #5
 
 ; Function Attrs: nounwind uwtable
 define void @closeGPRState(ptr noundef %0) local_unnamed_addr #3 {
@@ -268,33 +267,33 @@ bb.a:
 .lr.ph:                                           ; preds = %.preheader30, %.lr.ph
   %.033 = phi i64 [ %i.j, %.lr.ph ], [ 0, %.preheader30 ] ; 2 uses
   %i.e = load ptr, ptr %i.a, align 8, !tbaa !24
-  %i.f = tail call i64 @gv_list_get_(ptr noundef nonnull byval(%struct.list_t_) align 8 %i.a, i64 noundef %.033) #15
+  %i.f = tail call i64 @gv_list_get_(ptr noundef nonnull byval(%struct.list_t_) align 8 %i.a, i64 noundef %.033) #13
   %i.g = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %i.f
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !50
-  %i.i = tail call i32 @agclose(ptr noundef %i.h) #15 ; 0 uses
+  %i.i = tail call i32 @agclose(ptr noundef %i.h) #13 ; 0 uses
   %i.j = add nuw i64 %.033, 1                     ; 2 uses
   %.val29 = load i64, ptr %i.b, align 8, !tbaa !49 ; 2 uses
   %i.k = icmp ult i64 %i.j, %.val29
   br i1 %i.k, label %.lr.ph, label %.preheader, !llvm.loop !46
 
 ._crit_edge:                                      ; preds = %bb.e, %.preheader30, %.preheader
-  tail call void @gv_list_clear_(ptr noundef nonnull %i.a, i64 noundef 8) #15
-  tail call void @gv_list_free_(ptr noundef nonnull %i.a) #15
+  tail call void @gv_list_clear_(ptr noundef nonnull %i.a, i64 noundef 8) #13
+  tail call void @gv_list_free_(ptr noundef nonnull %i.a) #13
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 120
   %i.m = load i32, ptr %i.l, align 8, !tbaa !23
   store i32 %i.m, ptr @name_used, align 4, !tbaa !22
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !21
-  tail call void @free(ptr noundef %i.o) #15
+  tail call void @free(ptr noundef %i.o) #13
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !51
-  tail call void @free(ptr noundef %i.q) #15
-  tail call void @free(ptr noundef nonnull %0) #15
+  tail call void @free(ptr noundef %i.q) #13
+  tail call void @free(ptr noundef nonnull %0) #13
   br label %bb.f
 
 bb.b:                                             ; preds = %.lr.ph36, %bb.e
   %.02535 = phi i64 [ 0, %.lr.ph36 ], [ %i.y, %bb.e ] ; 2 uses
-  %i.r = tail call i64 @gv_list_get_(ptr noundef nonnull byval(%struct.list_t_) align 8 %i.a, i64 noundef %.02535) #15 ; 2 uses
+  %i.r = tail call i64 @gv_list_get_(ptr noundef nonnull byval(%struct.list_t_) align 8 %i.a, i64 noundef %.02535) #13 ; 2 uses
   %i.s = load ptr, ptr %i.d, align 8, !tbaa !52   ; 2 uses
   %magicptr = ptrtoint ptr %i.s to i64
   switch i64 %magicptr, label %bb.d [
@@ -306,14 +305,14 @@ bb.c:                                             ; preds = %bb.b
   %i.t = load ptr, ptr %i.a, align 8, !tbaa !24
   %i.u = getelementptr inbounds nuw [8 x i8], ptr %i.t, i64 %i.r
   %.0.copyload = load ptr, ptr %i.u, align 8
-  tail call void @free(ptr noundef %.0.copyload) #15
+  tail call void @free(ptr noundef %.0.copyload) #13
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.b
   %i.v = load ptr, ptr %i.a, align 8, !tbaa !24
   %i.w = getelementptr inbounds nuw [8 x i8], ptr %i.v, i64 %i.r
   %i.x = load ptr, ptr %i.w, align 8, !tbaa !50
-  tail call void %i.s(ptr noundef %i.x) #15
+  tail call void %i.s(ptr noundef %i.x) #13
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.b, %bb.d, %bb.c
@@ -331,27 +330,27 @@ declare i32 @agclose(ptr noundef) local_unnamed_addr #5
 declare hidden i64 @gv_list_get_(ptr noundef byval(%struct.list_t_) align 8, i64 noundef) local_unnamed_addr #5
 
 ; Function Attrs: mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite)
-declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #10
+declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #8
 
 declare hidden void @gv_list_clear_(ptr noundef, i64 noundef) local_unnamed_addr #5
 
 declare hidden void @gv_list_free_(ptr noundef) local_unnamed_addr #5
 
 ; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read)
-declare i32 @strcmp(ptr noundef captures(none), ptr noundef captures(none)) local_unnamed_addr #11
+declare i32 @strcmp(ptr noundef captures(none), ptr noundef captures(none)) local_unnamed_addr #9
 
 ; Function Attrs: nofree nounwind
-declare noundef i32 @fprintf(ptr noundef captures(none), ptr noundef readonly captures(none), ...) local_unnamed_addr #12
+declare noundef i32 @fprintf(ptr noundef captures(none), ptr noundef readonly captures(none), ...) local_unnamed_addr #10
 
 ; Function Attrs: cold inlinehint nofree noreturn nounwind uwtable
-define internal fastcc void @graphviz_exit() unnamed_addr #13 {
+define internal fastcc void @graphviz_exit() unnamed_addr #11 {
 bb.a:
-  tail call void @exit(i32 noundef 1) #20
+  tail call void @exit(i32 noundef 1) #18
   unreachable
 }
 
 ; Function Attrs: nofree noreturn nounwind
-declare void @exit(i32 noundef) local_unnamed_addr #14
+declare void @exit(i32 noundef) local_unnamed_addr #12
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress nofree nounwind willreturn memory(argmem: write, inaccessiblemem: readwrite, errnomem: write) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -361,19 +360,17 @@ attributes #4 = { mustprogress nofree nounwind willreturn allockind("alloc,zeroe
 attributes #5 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #6 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #7 = { mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #8 = { nofree nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #9 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #10 = { mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #11 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #12 = { nofree nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #13 = { cold inlinehint nofree noreturn nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #14 = { nofree noreturn nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #15 = { nounwind }
-attributes #16 = { nounwind allocsize(0,1) }
-attributes #17 = { nounwind willreturn memory(read) }
-attributes #18 = { cold nounwind }
-attributes #19 = { noreturn }
-attributes #20 = { cold noreturn nounwind }
+attributes #8 = { mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #9 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #10 = { nofree nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #11 = { cold inlinehint nofree noreturn nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #12 = { nofree noreturn nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #13 = { nounwind }
+attributes #14 = { nounwind allocsize(0,1) }
+attributes #15 = { nounwind willreturn memory(read) }
+attributes #16 = { cold nounwind }
+attributes #17 = { noreturn }
+attributes #18 = { cold noreturn nounwind }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}

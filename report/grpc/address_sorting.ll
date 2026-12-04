@@ -16,7 +16,7 @@ bb.a:
   %i.a = load ptr, ptr @g_current_source_addr_factory, align 8, !tbaa !11 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !13
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !15
-  %i.d = tail call zeroext i1 %i.c(ptr noundef nonnull %i.a, ptr noundef %0, ptr noundef %1) #9, !inline_history !0
+  %i.d = tail call zeroext i1 %i.c(ptr noundef nonnull %i.a, ptr noundef %0, ptr noundef %1) #8, !inline_history !0
   ret i1 %i.d
 }
 
@@ -39,14 +39,14 @@ bb.a:
   br i1 %i.b, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @abort() #10
+  tail call void @abort() #9
   unreachable
 
 bb.c:                                             ; preds = %bb.a
   %i.c = load ptr, ptr %i.a, align 8, !tbaa !13
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !19
-  tail call void %i.e(ptr noundef nonnull %i.a) #9
+  tail call void %i.e(ptr noundef nonnull %i.a) #8
   store ptr %0, ptr @g_current_source_addr_factory, align 8, !tbaa !11
   ret void
 }
@@ -62,13 +62,13 @@ bb.a:
   br i1 %.not, label %._crit_edge, label %.lr.ph
 
 ._crit_edge:                                      ; preds = %sanity_check_private_fields_are_unused.exit, %bb.a
-  tail call void @qsort(ptr noundef %0, i64 noundef %1, i64 noundef 296, ptr noundef nonnull @rfc_6724_compare) #9
+  tail call void @qsort(ptr noundef %0, i64 noundef %1, i64 noundef 296, ptr noundef nonnull @rfc_6724_compare) #8
   ret void
 
 .lr.ph:                                           ; preds = %bb.a, %sanity_check_private_fields_are_unused.exit
   %.016 = phi i64 [ %i.m, %sanity_check_private_fields_are_unused.exit ], [ 0, %bb.a ] ; 3 uses
   %i.a = getelementptr inbounds nuw [296 x i8], ptr %0, i64 %.016 ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(136) %2, i8 0, i64 136, i1 false)
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 144 ; 2 uses
   %bcmp.i = call i32 @bcmp(ptr noundef nonnull dereferenceable(136) %2, ptr noundef nonnull readonly dereferenceable(136) %i.b, i64 136)
@@ -88,16 +88,16 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.g, label %bb.d, label %sanity_check_private_fields_are_unused.exit
 
 bb.d:                                             ; preds = %bb.c, %bb.b, %.lr.ph
-  tail call void @abort() #10
+  tail call void @abort() #9
   unreachable
 
 sanity_check_private_fields_are_unused.exit:      ; preds = %bb.c
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #8
   store i64 %.016, ptr %i.c, align 8, !tbaa !24
   %i.h = load ptr, ptr @g_current_source_addr_factory, align 8, !tbaa !11 ; 2 uses
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !13
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !15
-  %i.k = tail call zeroext i1 %i.j(ptr noundef nonnull %i.h, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #9, !inline_history !0
+  %i.k = tail call zeroext i1 %i.j(ptr noundef nonnull %i.h, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #8, !inline_history !0
   %i.l = zext i1 %i.k to i8
   store i8 %i.l, ptr %i.e, align 8, !tbaa !25
   %i.m = add nuw i64 %.016, 1                     ; 2 uses
@@ -111,7 +111,6 @@ declare void @llvm.lifetime.start.p0(ptr captures(none)) #3
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #3
 
-; Function Attrs: nofree
 declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #4
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: read) uwtable
@@ -514,16 +513,16 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @abort() #10
+  tail call void @abort() #9
   unreachable
 
 bb.c:                                             ; preds = %bb.a
-  %i.b = tail call ptr (...) @address_sorting_create_source_addr_factory_for_current_platform() #9
+  %i.b = tail call ptr (...) @address_sorting_create_source_addr_factory_for_current_platform() #8
   store ptr %i.b, ptr @g_current_source_addr_factory, align 8, !tbaa !11
   ret void
 }
 
-declare ptr @address_sorting_create_source_addr_factory_for_current_platform(...) local_unnamed_addr #6
+declare ptr @address_sorting_create_source_addr_factory_for_current_platform(...) local_unnamed_addr #4
 
 ; Function Attrs: nounwind uwtable
 define void @address_sorting_shutdown() local_unnamed_addr #0 {
@@ -533,20 +532,20 @@ bb.a:
   br i1 %i.b, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @abort() #10
+  tail call void @abort() #9
   unreachable
 
 bb.c:                                             ; preds = %bb.a
   %i.c = load ptr, ptr %i.a, align 8, !tbaa !13
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !19
-  tail call void %i.e(ptr noundef nonnull %i.a) #9
+  tail call void %i.e(ptr noundef nonnull %i.a) #8
   store ptr null, ptr @g_current_source_addr_factory, align 8, !tbaa !11
   ret void
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #7
+declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #6
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
 define internal fastcc range(i32 -3, 4) i32 @compare_dest_scope(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) unnamed_addr #1 {
@@ -767,19 +766,18 @@ bb.l:                                             ; preds = %bb.a, %bb.b, %bb.c,
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
-declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #8
+declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #7
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #2 = { cold nofree noreturn nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #3 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #4 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #4 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { nofree norecurse nosync nounwind memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #8 = { nocallback nofree nosync nounwind willreturn memory(argmem: read) }
-attributes #9 = { nounwind }
-attributes #10 = { noreturn nounwind }
+attributes #6 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
+attributes #7 = { nocallback nofree nosync nounwind willreturn memory(argmem: read) }
+attributes #8 = { nounwind }
+attributes #9 = { noreturn nounwind }
 
 !llvm.module.flags = !{!1, !2}
 !llvm.ident = !{!3}

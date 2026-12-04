@@ -205,10 +205,10 @@ bb.ak:                                            ; preds = %bb.aj
   %i.cr = sext i32 %.6195 to i64                  ; 2 uses
   %i.cs = getelementptr inbounds i8, ptr @d2utable, i64 %i.cr
   %i.ct = load i8, ptr %i.cs, align 1, !tbaa !24
-  %i.cu = zext i8 %i.ct to i32
+  %i.cu = zext i8 %i.ct to i32                    ; 2 uses
   %i.cv = add nsw i64 %i.cr, -46
   %i.cw = icmp ult i64 %i.cv, 4
-  br i1 %i.cw, label %bb.al, label %.thread280.thread
+  br i1 %i.cw, label %bb.al, label %bb.an
 
 bb.al:                                            ; preds = %.thread, %bb.ak
   %i.cx = phi i32 [ %i.cq, %.thread ], [ %i.cu, %bb.ak ]
@@ -224,9 +224,7 @@ bb.al:                                            ; preds = %.thread, %bb.ak
   %i.dc = icmp slt i32 %.6195, 50
   br i1 %i.dc, label %.thread280.thread, label %bb.am
 
-.thread280.thread:                                ; preds = %bb.ak, %.thread280
-  %.2198376 = phi ptr [ %.2198, %.thread280 ], [ null, %bb.ak ]
-  %.2202374 = phi ptr [ %.2202, %.thread280 ], [ %i.a, %bb.ak ]
+.thread280.thread:                                ; preds = %.thread280
   %i.dd = sext i32 %.6195 to i64
   %i.de = getelementptr inbounds i8, ptr @d2utable, i64 %i.dd
   %i.df = load i8, ptr %i.de, align 1, !tbaa !24
@@ -238,12 +236,12 @@ bb.am:                                            ; preds = %.thread280
   %i.di = udiv i32 %i.dh, 3
   br label %bb.an
 
-bb.an:                                            ; preds = %bb.am, %.thread280.thread
-  %.2198375 = phi ptr [ %.2198376, %.thread280.thread ], [ %.2198, %bb.am ] ; 2 uses
-  %.2202373 = phi ptr [ %.2202374, %.thread280.thread ], [ %.2202, %bb.am ] ; 2 uses
-  %3 = phi i32 [ %i.dg, %.thread280.thread ], [ %i.di, %bb.am ]
+bb.an:                                            ; preds = %bb.ak, %.thread280.thread, %bb.am
+  %.2198293 = phi ptr [ %.2198, %bb.am ], [ %.2198, %.thread280.thread ], [ null, %bb.ak ] ; 2 uses
+  %.2202291 = phi ptr [ %.2202, %bb.am ], [ %.2202, %.thread280.thread ], [ %i.a, %bb.ak ] ; 2 uses
+  %3 = phi i32 [ %i.di, %bb.am ], [ %i.dg, %.thread280.thread ], [ %i.cu, %bb.ak ]
   %i.dj = zext nneg i32 %3 to i64                 ; 2 uses
-  %i.dk = getelementptr inbounds nuw [2 x i8], ptr %.2202373, i64 %i.dj
+  %i.dk = getelementptr inbounds nuw [2 x i8], ptr %.2202291, i64 %i.dj
   %i.dl = getelementptr inbounds i8, ptr %i.dk, i64 -2
   %.idx = shl nuw nsw i64 %i.dj, 1
   %i.dm = add nsw i64 %.idx, -2                   ; 2 uses
@@ -300,7 +298,7 @@ bb.at:                                            ; preds = %bb.ap
 
 bb.au:                                            ; preds = %bb.at
   store i32 0, ptr %i.b, align 4, !tbaa !23
-  call fastcc void @decSetCoeff(ptr noundef nonnull %0, ptr noundef nonnull %2, ptr noundef nonnull %.2202373, i32 noundef %.6195, ptr noundef %i.b, ptr noundef %i.c)
+  call fastcc void @decSetCoeff(ptr noundef nonnull %0, ptr noundef nonnull %2, ptr noundef %.2202291, i32 noundef %.6195, ptr noundef %i.b, ptr noundef %i.c)
   br label %.sink.split389
 
 bb.av:                                            ; preds = %bb.at
@@ -327,11 +325,11 @@ bb.ax:                                            ; preds = %bb.aw, %bb.av
   br label %bb.ay
 
 bb.ay:                                            ; preds = %.sink.split389, %bb.aw
-  %.not254 = icmp eq ptr %.2198375, null
+  %.not254 = icmp eq ptr %.2198293, null
   br i1 %.not254, label %.thread285, label %bb.az
 
 bb.az:                                            ; preds = %bb.ay
-  call void @free(ptr noundef nonnull %.2198375) #19
+  call void @free(ptr noundef nonnull %.2198293) #19
   br label %.thread285
 
 .thread285:                                       ; preds = %._crit_edge, %bb.ac, %bb.z, %._crit_edge319, %bb.u, %bb.t, %bb.s, %bb.az, %bb.ay
@@ -734,8 +732,9 @@ bb.aw:                                            ; preds = %._crit_edge
 bb.ax:                                            ; preds = %bb.aw, %bb.av
   %i.fo = phi i32 [ %i.fl, %bb.av ], [ %i.fn, %bb.aw ] ; 5 uses
   %i.fp = shl nuw nsw i32 %i.fo, 1
-  %.idx564 = zext nneg i32 %i.fp to i64           ; 2 uses
-  %.add565 = add nuw nsw i64 %.idx564, 8          ; 2 uses
+  %narrow568 = add nuw nsw i32 %i.fp, 10
+  %.idx564 = zext nneg i32 %narrow568 to i64      ; 2 uses
+  %.add565 = add nsw i64 %.idx564, -2             ; 2 uses
   %.ptr568 = getelementptr inbounds nuw i8, ptr %2, i64 %.add565
   %i.fq = load i16, ptr %.ptr568, align 2, !tbaa !21 ; 2 uses
   %i.fr = zext i16 %i.fq to i32                   ; 4 uses
@@ -747,7 +746,7 @@ bb.ax:                                            ; preds = %bb.aw, %bb.av
 
 bb.ay:                                            ; preds = %bb.ax
   %i.fv = getelementptr inbounds nuw i8, ptr %2, i64 %.idx564
-  %i.fw = getelementptr inbounds nuw i8, ptr %i.fv, i64 6
+  %i.fw = getelementptr inbounds i8, ptr %i.fv, i64 -4
   %i.fx = load i16, ptr %i.fw, align 2, !tbaa !21
   %i.fy = zext i16 %i.fx to i32
   %.not560 = icmp ne i32 %i.fo, 2
@@ -1150,7 +1149,7 @@ bb.ac:                                            ; preds = %bb.ab, %bb.aa
   br i1 %i.eg, label %bb.ad, label %bb.af
 
 bb.ad:                                            ; preds = %bb.ac
-  %i.eh = shl nuw i32 %i.ef, 1
+  %i.eh = shl nuw nsw i32 %i.ef, 1
   %i.ei = add nuw i32 %i.eh, 10
   %i.ej = zext nneg i32 %i.ei to i64
   %i.ek = call noalias ptr @malloc(i64 noundef %i.ej) #20 ; 3 uses

@@ -71,7 +71,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   store i8 1, ptr @H5G_init_g, align 1, !tbaa !9
-  %i.f = tail call i32 @H5G__init_package() #7
+  %i.f = tail call i32 @H5G__init_package() #5
   %i.g = icmp slt i32 %i.f, 0
   br i1 %i.g, label %bb.c, label %._crit_edge
 
@@ -86,7 +86,7 @@ bb.c:                                             ; preds = %bb.b
   store i8 0, ptr @H5G_init_g, align 1, !tbaa !9
   %i.h = load i64, ptr @H5E_FUNC_g, align 8, !tbaa !14
   %i.i = load i64, ptr @H5E_CANTINIT_g, align 8, !tbaa !14
-  %i.j = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G_link_to_info, i32 noundef 192, i64 noundef %i.h, i64 noundef %i.i, ptr noundef nonnull @.str.1) #7 ; 0 uses
+  %i.j = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G_link_to_info, i32 noundef 192, i64 noundef %i.h, i64 noundef %i.i, ptr noundef nonnull @.str.1) #5 ; 0 uses
   br label %bb.s
 
 bb.d:                                             ; preds = %._crit_edge, %bb.a
@@ -123,20 +123,20 @@ bb.f:                                             ; preds = %bb.e
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.z = load i64, ptr %i.y, align 8, !tbaa !23
   %i.aa = getelementptr inbounds nuw i8, ptr %2, i64 24
-  %i.ab = tail call i32 @H5VL_native_addr_to_token(ptr noundef %i.x, i32 noundef 1, i64 noundef %i.z, ptr noundef nonnull %i.aa) #7
+  %i.ab = tail call i32 @H5VL_native_addr_to_token(ptr noundef %i.x, i32 noundef 1, i64 noundef %i.z, ptr noundef nonnull %i.aa) #5
   %i.ac = icmp slt i32 %i.ab, 0
   br i1 %i.ac, label %bb.g, label %bb.s
 
 bb.g:                                             ; preds = %bb.f
   %i.ad = load i64, ptr @H5E_LINK_g, align 8, !tbaa !14
   %i.ae = load i64, ptr @H5E_CANTSERIALIZE_g, align 8, !tbaa !14
-  %i.af = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G_link_to_info, i32 noundef 210, i64 noundef %i.ad, i64 noundef %i.ae, ptr noundef nonnull @.str.2) #7 ; 0 uses
+  %i.af = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G_link_to_info, i32 noundef 210, i64 noundef %i.ad, i64 noundef %i.ae, ptr noundef nonnull @.str.2) #5 ; 0 uses
   br label %bb.s
 
 bb.h:                                             ; preds = %bb.e
   %i.ag = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !23
-  %i.ai = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.ah) #8
+  %i.ai = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.ah) #6
   %i.aj = add i64 %i.ai, 1
   %i.ak = getelementptr inbounds nuw i8, ptr %2, i64 24
   store i64 %i.aj, ptr %i.ak, align 8, !tbaa !23
@@ -150,11 +150,11 @@ bb.i:                                             ; preds = %bb.e
 bb.j:                                             ; preds = %bb.i
   %i.am = load i64, ptr @H5E_LINK_g, align 8, !tbaa !14
   %i.an = load i64, ptr @H5E_BADTYPE_g, align 8, !tbaa !14
-  %i.ao = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G_link_to_info, i32 noundef 224, i64 noundef %i.am, i64 noundef %i.an, ptr noundef nonnull @.str.3) #7 ; 0 uses
+  %i.ao = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G_link_to_info, i32 noundef 224, i64 noundef %i.am, i64 noundef %i.an, ptr noundef nonnull @.str.3) #5 ; 0 uses
   br label %bb.s
 
 bb.k:                                             ; preds = %bb.i
-  %i.ap = tail call ptr @H5L_find_class(i32 noundef %i.w) #7 ; 2 uses
+  %i.ap = tail call ptr @H5L_find_class(i32 noundef %i.w) #5 ; 2 uses
   %.not = icmp eq ptr %i.ap, null
   br i1 %.not, label %bb.r, label %bb.l
 
@@ -165,8 +165,8 @@ bb.l:                                             ; preds = %bb.k
   br i1 %.not48, label %bb.r, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #7
-  %i.as = call i32 @H5_user_cb_prepare(ptr noundef nonnull %3) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #5
+  %i.as = call i32 @H5_user_cb_prepare(ptr noundef nonnull %3) #5
   %i.at = icmp slt i32 %i.as, 0
   br i1 %i.at, label %.thread, label %bb.n
 
@@ -178,8 +178,8 @@ bb.n:                                             ; preds = %bb.m
   %i.ay = load ptr, ptr %i.ax, align 8, !tbaa !23
   %i.az = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.ba = load i64, ptr %i.az, align 8, !tbaa !23
-  %i.bb = call i64 %i.au(ptr noundef %i.aw, ptr noundef %i.ay, i64 noundef %i.ba, ptr noundef null, i64 noundef 0) #7 ; 2 uses
-  %i.bc = call i32 @H5_user_cb_restore(ptr noundef nonnull %3) #7
+  %i.bb = call i64 %i.au(ptr noundef %i.aw, ptr noundef %i.ay, i64 noundef %i.ba, ptr noundef null, i64 noundef 0) #5 ; 2 uses
+  %i.bc = call i32 @H5_user_cb_restore(ptr noundef nonnull %3) #5
   %i.bd = icmp slt i32 %i.bc, 0
   br i1 %i.bd, label %.thread, label %bb.o
 
@@ -188,19 +188,19 @@ bb.n:                                             ; preds = %bb.m
   %.sink = phi i32 [ 237, %bb.m ], [ 245, %bb.n ]
   %i.be = load i64, ptr @H5E_LIB_g, align 8, !tbaa !14
   %i.bf = load i64, ptr %H5E_CANTSET_g.sink, align 8, !tbaa !14
-  %i.bg = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G_link_to_info, i32 noundef %.sink, i64 noundef %i.be, i64 noundef %i.bf, ptr noundef nonnull @.str.4) #7 ; 0 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #7
+  %i.bg = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G_link_to_info, i32 noundef %.sink, i64 noundef %i.be, i64 noundef %i.bf, ptr noundef nonnull @.str.4) #5 ; 0 uses
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #5
   br label %bb.s
 
 bb.o:                                             ; preds = %bb.n
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #5
   %i.bh = icmp slt i64 %i.bb, 0
   br i1 %i.bh, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %bb.o
   %i.bi = load i64, ptr @H5E_LINK_g, align 8, !tbaa !14
   %i.bj = load i64, ptr @H5E_CALLBACK_g, align 8, !tbaa !14
-  %i.bk = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G_link_to_info, i32 noundef 248, i64 noundef %i.bi, i64 noundef %i.bj, ptr noundef nonnull @.str.5) #7 ; 0 uses
+  %i.bk = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G_link_to_info, i32 noundef 248, i64 noundef %i.bi, i64 noundef %i.bj, ptr noundef nonnull @.str.5) #5 ; 0 uses
   br label %bb.s
 
 bb.q:                                             ; preds = %bb.o
@@ -246,7 +246,7 @@ bb.a:
   %6 = alloca %struct.H5O_loc_t, align 8          ; 10 uses
   %7 = alloca %struct.H5O_stab_t, align 16        ; 5 uses
   %i.b = alloca i64, align 8                      ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #5
   %i.c = load i8, ptr @H5G_init_g, align 1, !tbaa !9, !range !10, !noundef !11
   %i.d = trunc nuw i8 %i.c to i1
   %i.e = load i8, ptr @H5_libterm_g, align 1, !range !10
@@ -256,19 +256,19 @@ bb.a:
   br i1 %i.h, label %bb.b, label %bb.ag, !prof !12
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @H5G__ent_reset(ptr noundef %5) #7
+  tail call void @H5G__ent_reset(ptr noundef %5) #5
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 24
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !24   ; 2 uses
-  %i.k = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.j) #8
+  %i.k = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.j) #6
   %i.l = add i64 %i.k, 1
-  %i.m = call i32 @H5HL_insert(ptr noundef %0, ptr noundef %1, i64 noundef %i.l, ptr noundef nonnull %i.j, ptr noundef nonnull %i.a) #7
+  %i.m = call i32 @H5HL_insert(ptr noundef %0, ptr noundef %1, i64 noundef %i.l, ptr noundef nonnull %i.j, ptr noundef nonnull %i.a) #5
   %i.n = icmp slt i32 %i.m, 0
   br i1 %i.n, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
   %i.o = load i64, ptr @H5E_SYM_g, align 8, !tbaa !14
   %i.p = load i64, ptr @H5E_CANTINSERT_g, align 8, !tbaa !14
-  %i.q = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_ent, i32 noundef 291, i64 noundef %i.o, i64 noundef %i.p, ptr noundef nonnull @.str.6) #7 ; 0 uses
+  %i.q = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_ent, i32 noundef 291, i64 noundef %i.o, i64 noundef %i.p, ptr noundef nonnull @.str.6) #5 ; 0 uses
   br label %bb.ag
 
 bb.d:                                             ; preds = %bb.b
@@ -301,16 +301,16 @@ bb.g:                                             ; preds = %bb.f
   br label %bb.aa
 
 bb.h:                                             ; preds = %bb.e
-  call void @llvm.lifetime.start.p0(ptr nonnull %6) #7
-  call void @llvm.lifetime.start.p0(ptr nonnull %7) #7
-  %i.y = call i32 @H5O_loc_reset(ptr noundef nonnull %6) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %6) #5
+  call void @llvm.lifetime.start.p0(ptr nonnull %7) #5
+  %i.y = call i32 @H5O_loc_reset(ptr noundef nonnull %6) #5
   %i.z = icmp slt i32 %i.y, 0
   br i1 %i.z, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
   %i.aa = load i64, ptr @H5E_SYM_g, align 8, !tbaa !14
   %i.ab = load i64, ptr @H5E_CANTRESET_g, align 8, !tbaa !14
-  %i.ac = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_ent, i32 noundef 333, i64 noundef %i.aa, i64 noundef %i.ab, ptr noundef nonnull @.str.7) #7 ; 0 uses
+  %i.ac = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_ent, i32 noundef 333, i64 noundef %i.aa, i64 noundef %i.ab, ptr noundef nonnull @.str.7) #5 ; 0 uses
   br label %.thread
 
 bb.j:                                             ; preds = %bb.h
@@ -319,36 +319,36 @@ bb.j:                                             ; preds = %bb.h
   %i.ae = load i64, ptr %i.ad, align 8, !tbaa !23
   %i.af = getelementptr inbounds nuw i8, ptr %6, i64 8
   store i64 %i.ae, ptr %i.af, align 8, !tbaa !25
-  %i.ag = call ptr @H5O_protect(ptr noundef nonnull %6, i32 noundef 128, i1 noundef zeroext false) #7 ; 6 uses
+  %i.ag = call ptr @H5O_protect(ptr noundef nonnull %6, i32 noundef 128, i1 noundef zeroext false) #5 ; 6 uses
   %i.ah = icmp eq ptr %i.ag, null
   br i1 %i.ah, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %bb.j
   %i.ai = load i64, ptr @H5E_SYM_g, align 8, !tbaa !14
   %i.aj = load i64, ptr @H5E_CANTPROTECT_g, align 8, !tbaa !14
-  %i.ak = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_ent, i32 noundef 339, i64 noundef %i.ai, i64 noundef %i.aj, ptr noundef nonnull @.str.8) #7 ; 0 uses
+  %i.ak = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_ent, i32 noundef 339, i64 noundef %i.ai, i64 noundef %i.aj, ptr noundef nonnull @.str.8) #5 ; 0 uses
   br label %.thread
 
 bb.l:                                             ; preds = %bb.j
-  %i.al = call i32 @H5O_msg_exists_oh(ptr noundef nonnull %i.ag, i32 noundef 17) #7 ; 2 uses
+  %i.al = call i32 @H5O_msg_exists_oh(ptr noundef nonnull %i.ag, i32 noundef 17) #5 ; 2 uses
   %i.am = icmp slt i32 %i.al, 0
   br i1 %i.am, label %bb.m, label %bb.p
 
 bb.m:                                             ; preds = %bb.l
-  %i.an = call i32 @H5O_unprotect(ptr noundef nonnull %6, ptr noundef nonnull %i.ag, i32 noundef 0) #7
+  %i.an = call i32 @H5O_unprotect(ptr noundef nonnull %6, ptr noundef nonnull %i.ag, i32 noundef 0) #5
   %i.ao = icmp slt i32 %i.an, 0
   br i1 %i.ao, label %bb.n, label %bb.o
 
 bb.n:                                             ; preds = %bb.m
   %i.ap = load i64, ptr @H5E_SYM_g, align 8, !tbaa !14
   %i.aq = load i64, ptr @H5E_CANTUNPROTECT_g, align 8, !tbaa !14
-  %i.ar = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_ent, i32 noundef 344, i64 noundef %i.ap, i64 noundef %i.aq, ptr noundef nonnull @.str.9) #7 ; 0 uses
+  %i.ar = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_ent, i32 noundef 344, i64 noundef %i.ap, i64 noundef %i.aq, ptr noundef nonnull @.str.9) #5 ; 0 uses
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.m, %bb.n
   %i.as = load i64, ptr @H5E_SYM_g, align 8, !tbaa !14
   %i.at = load i64, ptr @H5E_NOTFOUND_g, align 8, !tbaa !14
-  %i.au = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_ent, i32 noundef 345, i64 noundef %i.as, i64 noundef %i.at, ptr noundef nonnull @.str.10) #7 ; 0 uses
+  %i.au = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_ent, i32 noundef 345, i64 noundef %i.as, i64 noundef %i.at, ptr noundef nonnull @.str.10) #5 ; 0 uses
   br label %.thread
 
 bb.p:                                             ; preds = %bb.l
@@ -356,25 +356,25 @@ bb.p:                                             ; preds = %bb.l
   br i1 %.not, label %bb.v, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  %i.av = call ptr @H5O_msg_read_oh(ptr noundef %0, ptr noundef nonnull %i.ag, i32 noundef 17, ptr noundef nonnull %7) #7
+  %i.av = call ptr @H5O_msg_read_oh(ptr noundef %0, ptr noundef nonnull %i.ag, i32 noundef 17, ptr noundef nonnull %7) #5
   %i.aw = icmp eq ptr %i.av, null
   br i1 %i.aw, label %bb.r, label %bb.u
 
 bb.r:                                             ; preds = %bb.q
-  %i.ax = call i32 @H5O_unprotect(ptr noundef nonnull %6, ptr noundef nonnull %i.ag, i32 noundef 0) #7
+  %i.ax = call i32 @H5O_unprotect(ptr noundef nonnull %6, ptr noundef nonnull %i.ag, i32 noundef 0) #5
   %i.ay = icmp slt i32 %i.ax, 0
   br i1 %i.ay, label %bb.s, label %bb.t
 
 bb.s:                                             ; preds = %bb.r
   %i.az = load i64, ptr @H5E_SYM_g, align 8, !tbaa !14
   %i.ba = load i64, ptr @H5E_CANTUNPROTECT_g, align 8, !tbaa !14
-  %i.bb = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_ent, i32 noundef 352, i64 noundef %i.az, i64 noundef %i.ba, ptr noundef nonnull @.str.9) #7 ; 0 uses
+  %i.bb = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_ent, i32 noundef 352, i64 noundef %i.az, i64 noundef %i.ba, ptr noundef nonnull @.str.9) #5 ; 0 uses
   br label %bb.t
 
 bb.t:                                             ; preds = %bb.r, %bb.s
   %i.bc = load i64, ptr @H5E_SYM_g, align 8, !tbaa !14
   %i.bd = load i64, ptr @H5E_CANTGET_g, align 8, !tbaa !14
-  %i.be = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_ent, i32 noundef 353, i64 noundef %i.bc, i64 noundef %i.bd, ptr noundef nonnull @.str.11) #7 ; 0 uses
+  %i.be = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_ent, i32 noundef 353, i64 noundef %i.bc, i64 noundef %i.bd, ptr noundef nonnull @.str.11) #5 ; 0 uses
   br label %.thread
 
 bb.u:                                             ; preds = %bb.q
@@ -389,24 +389,24 @@ bb.v:                                             ; preds = %bb.p
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.v, %bb.u
-  %i.bh = call i32 @H5O_unprotect(ptr noundef nonnull %6, ptr noundef nonnull %i.ag, i32 noundef 0) #7
+  %i.bh = call i32 @H5O_unprotect(ptr noundef nonnull %6, ptr noundef nonnull %i.ag, i32 noundef 0) #5
   %i.bi = icmp slt i32 %i.bh, 0
   br i1 %i.bi, label %bb.x, label %bb.y
 
 bb.x:                                             ; preds = %bb.w
   %i.bj = load i64, ptr @H5E_SYM_g, align 8, !tbaa !14
   %i.bk = load i64, ptr @H5E_CANTUNPROTECT_g, align 8, !tbaa !14
-  %i.bl = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_ent, i32 noundef 366, i64 noundef %i.bj, i64 noundef %i.bk, ptr noundef nonnull @.str.9) #7 ; 0 uses
+  %i.bl = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_ent, i32 noundef 366, i64 noundef %i.bj, i64 noundef %i.bk, ptr noundef nonnull @.str.9) #5 ; 0 uses
   br label %.thread
 
 .thread:                                          ; preds = %bb.i, %bb.k, %bb.o, %bb.t, %bb.x
-  call void @llvm.lifetime.end.p0(ptr nonnull %7) #7
-  call void @llvm.lifetime.end.p0(ptr nonnull %6) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %7) #5
+  call void @llvm.lifetime.end.p0(ptr nonnull %6) #5
   br label %bb.ag
 
 bb.y:                                             ; preds = %bb.w
-  call void @llvm.lifetime.end.p0(ptr nonnull %7) #7
-  call void @llvm.lifetime.end.p0(ptr nonnull %6) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %7) #5
+  call void @llvm.lifetime.end.p0(ptr nonnull %6) #5
   br label %bb.aa
 
 bb.z:                                             ; preds = %bb.e
@@ -421,19 +421,19 @@ bb.aa:                                            ; preds = %bb.y, %bb.f, %bb.g,
   br label %bb.ag
 
 bb.ab:                                            ; preds = %bb.d
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #5
   %i.bp = getelementptr inbounds nuw i8, ptr %2, i64 32
   %i.bq = load ptr, ptr %i.bp, align 8, !tbaa !23 ; 2 uses
-  %i.br = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.bq) #8
+  %i.br = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.bq) #6
   %i.bs = add i64 %i.br, 1
-  %i.bt = call i32 @H5HL_insert(ptr noundef %0, ptr noundef %1, i64 noundef %i.bs, ptr noundef nonnull %i.bq, ptr noundef nonnull %i.b) #7
+  %i.bt = call i32 @H5HL_insert(ptr noundef %0, ptr noundef %1, i64 noundef %i.bs, ptr noundef nonnull %i.bq, ptr noundef nonnull %i.b) #5
   %i.bu = icmp slt i32 %i.bt, 0
   br i1 %i.bu, label %bb.ac, label %bb.ad
 
 bb.ac:                                            ; preds = %bb.ab
   %i.bv = load i64, ptr @H5E_SYM_g, align 8, !tbaa !14
   %i.bw = load i64, ptr @H5E_CANTINIT_g, align 8, !tbaa !14
-  %i.bx = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_ent, i32 noundef 379, i64 noundef %i.bv, i64 noundef %i.bw, ptr noundef nonnull @.str.12) #7 ; 0 uses
+  %i.bx = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_ent, i32 noundef 379, i64 noundef %i.bv, i64 noundef %i.bw, ptr noundef nonnull @.str.12) #5 ; 0 uses
   br label %bb.ae
 
 bb.ad:                                            ; preds = %bb.ab
@@ -445,18 +445,18 @@ bb.ad:                                            ; preds = %bb.ab
 
 bb.ae:                                            ; preds = %bb.ad, %bb.ac
   %.2 = phi i32 [ -1, %bb.ac ], [ 0, %bb.ad ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #5
   br label %bb.ag
 
 bb.af:                                            ; preds = %bb.d
   %i.ca = load i64, ptr @H5E_SYM_g, align 8, !tbaa !14
   %i.cb = load i64, ptr @H5E_BADVALUE_g, align 8, !tbaa !14
-  %i.cc = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_ent, i32 noundef 389, i64 noundef %i.ca, i64 noundef %i.cb, ptr noundef nonnull @.str.13) #7 ; 0 uses
+  %i.cc = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_ent, i32 noundef 389, i64 noundef %i.ca, i64 noundef %i.cb, ptr noundef nonnull @.str.13) #5 ; 0 uses
   br label %bb.ag
 
 bb.ag:                                            ; preds = %.thread, %bb.a, %bb.aa, %bb.af, %bb.c, %bb.ae
   %.3 = phi i32 [ -1, %bb.c ], [ -1, %bb.af ], [ 0, %bb.aa ], [ -1, %.thread ], [ 0, %bb.a ], [ %.2, %bb.ae ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #5
   ret i32 %.3
 }
 
@@ -497,7 +497,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.i = load i64, ptr @H5E_SYM_g, align 8, !tbaa !14
   %i.j = load i64, ptr @H5E_UNSUPPORTED_g, align 8, !tbaa !14
-  %i.k = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_loc, i32 noundef 423, i64 noundef %i.i, i64 noundef %i.j, ptr noundef nonnull @.str.14) #7 ; 0 uses
+  %i.k = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_loc, i32 noundef 423, i64 noundef %i.i, i64 noundef %i.j, ptr noundef nonnull @.str.14) #5 ; 0 uses
   br label %bb.h
 
 bb.d:                                             ; preds = %bb.b
@@ -507,14 +507,14 @@ bb.d:                                             ; preds = %bb.b
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !51
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !24
-  %i.r = tail call i32 @H5G_name_set(ptr noundef %i.m, ptr noundef %i.o, ptr noundef %i.q) #7
+  %i.r = tail call i32 @H5G_name_set(ptr noundef %i.m, ptr noundef %i.o, ptr noundef %i.q) #5
   %i.s = icmp slt i32 %i.r, 0
   br i1 %i.s, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
   %i.t = load i64, ptr @H5E_SYM_g, align 8, !tbaa !14
   %i.u = load i64, ptr @H5E_CANTINIT_g, align 8, !tbaa !14
-  %i.v = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_loc, i32 noundef 427, i64 noundef %i.t, i64 noundef %i.u, ptr noundef nonnull @.str.15) #7 ; 0 uses
+  %i.v = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_to_loc, i32 noundef 427, i64 noundef %i.t, i64 noundef %i.u, ptr noundef nonnull @.str.15) #5 ; 0 uses
   br label %bb.h
 
 bb.f:                                             ; preds = %bb.d
@@ -542,8 +542,8 @@ bb.h:                                             ; preds = %bb.c, %bb.e, %bb.g,
 
 declare i32 @H5G_name_set(ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #2
 
-; Function Attrs: nofree nounwind uwtable
-define noundef i32 @H5G__link_sort_table(ptr nofree noundef readonly captures(none) %0, i32 noundef %1, i32 noundef %2) local_unnamed_addr #4 {
+; Function Attrs: nounwind uwtable
+define noundef i32 @H5G__link_sort_table(ptr nofree noundef readonly captures(none) %0, i32 noundef %1, i32 noundef %2) local_unnamed_addr #0 {
 bb.a:
   %i.a = load i8, ptr @H5G_init_g, align 1, !tbaa !9, !range !10, !noundef !11
   %i.b = trunc nuw i8 %i.a to i1
@@ -584,40 +584,39 @@ bb.g:                                             ; preds = %bb.f
   %H5G__link_cmp_corder_inc.sink = phi ptr [ @H5G__link_cmp_name_inc, %bb.d ], [ @H5G__link_cmp_corder_dec, %bb.g ], [ @H5G__link_cmp_name_dec, %bb.e ], [ @H5G__link_cmp_corder_inc, %bb.f ]
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !29
-  tail call void @qsort(ptr noundef %i.k, i64 noundef %i.g, i64 noundef 48, ptr noundef nonnull %H5G__link_cmp_corder_inc.sink) #7
+  tail call void @qsort(ptr noundef %i.k, i64 noundef %i.g, i64 noundef 48, ptr noundef nonnull %H5G__link_cmp_corder_inc.sink) #5
   br label %bb.h
 
 bb.h:                                             ; preds = %.sink.split, %bb.f, %bb.d, %bb.b, %bb.a
   ret i32 0
 }
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #5
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define internal i32 @H5G__link_cmp_name_inc(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #6 {
+define internal i32 @H5G__link_cmp_name_inc(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #4 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !24
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !24
-  %i.e = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.b, ptr noundef nonnull dereferenceable(1) %i.d) #8
+  %i.e = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.b, ptr noundef nonnull dereferenceable(1) %i.d) #6
   ret i32 %i.e
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define internal i32 @H5G__link_cmp_name_dec(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #6 {
+define internal i32 @H5G__link_cmp_name_dec(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #4 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !24
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !24
-  %i.e = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.b, ptr noundef nonnull dereferenceable(1) %i.d) #8
+  %i.e = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.b, ptr noundef nonnull dereferenceable(1) %i.d) #6
   ret i32 %i.e
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define internal range(i32 -1, 2) i32 @H5G__link_cmp_corder_inc(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #6 {
+define internal range(i32 -1, 2) i32 @H5G__link_cmp_corder_inc(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #4 {
 bb.a:
   %i.a = load i8, ptr @H5G_init_g, align 1, !tbaa !9, !range !10, !noundef !11
   %i.b = trunc nuw i8 %i.a to i1
@@ -646,7 +645,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b, %bb.a
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define internal range(i32 -1, 2) i32 @H5G__link_cmp_corder_dec(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #6 {
+define internal range(i32 -1, 2) i32 @H5G__link_cmp_corder_dec(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #4 {
 bb.a:
   %i.a = load i8, ptr @H5G_init_g, align 1, !tbaa !9, !range !10, !noundef !11
   %i.b = trunc nuw i8 %i.a to i1
@@ -714,7 +713,7 @@ bb.c:                                             ; preds = %bb.b
   %.01519.us = phi i64 [ %i.r, %.lr.ph.split.us ], [ %1, %.lr.ph.split.us.preheader ] ; 2 uses
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !29
   %i.p = getelementptr inbounds nuw [48 x i8], ptr %i.o, i64 %.01519.us
-  %i.q = tail call i32 %3(ptr noundef %i.p, ptr noundef %4) #7 ; 2 uses
+  %i.q = tail call i32 %3(ptr noundef %i.p, ptr noundef %4) #5 ; 2 uses
   %i.r = add nuw i64 %.01519.us, 1                ; 2 uses
   %i.s = load i64, ptr %0, align 8, !tbaa !28
   %i.t = icmp ult i64 %i.r, %i.s
@@ -726,7 +725,7 @@ bb.c:                                             ; preds = %bb.b
   %.01519 = phi i64 [ %i.z, %.lr.ph.split ], [ %1, %.lr.ph.split.preheader ] ; 2 uses
   %i.u = load ptr, ptr %i.m, align 8, !tbaa !29
   %i.v = getelementptr inbounds nuw [48 x i8], ptr %i.u, i64 %.01519
-  %i.w = tail call i32 %3(ptr noundef %i.v, ptr noundef %4) #7 ; 2 uses
+  %i.w = tail call i32 %3(ptr noundef %i.v, ptr noundef %4) #5 ; 2 uses
   %i.x = load i64, ptr %2, align 8, !tbaa !14
   %i.y = add i64 %i.x, 1
   store i64 %i.y, ptr %2, align 8, !tbaa !14
@@ -745,7 +744,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %.critedge
   %i.ad = load i64, ptr @H5E_SYM_g, align 8, !tbaa !14
   %i.ae = load i64, ptr @H5E_CANTNEXT_g, align 8, !tbaa !14
-  %i.af = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_iterate_table, i32 noundef 529, i64 noundef %i.ad, i64 noundef %i.ae, ptr noundef nonnull @.str.16) #7 ; 0 uses
+  %i.af = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_iterate_table, i32 noundef 529, i64 noundef %i.ad, i64 noundef %i.ae, ptr noundef nonnull @.str.16) #5 ; 0 uses
   br label %.critedge.thread
 
 .critedge.thread:                                 ; preds = %.thread, %bb.c, %.critedge, %bb.d, %bb.a
@@ -783,20 +782,20 @@ bb.d:                                             ; preds = %.lr.ph, %bb.c
   %.089 = phi i64 [ 0, %.lr.ph ], [ %i.i, %bb.c ] ; 2 uses
   %i.l = load ptr, ptr %i.h, align 8, !tbaa !29
   %i.m = getelementptr inbounds nuw [48 x i8], ptr %i.l, i64 %.089
-  %i.n = tail call i32 @H5O_msg_reset(i32 noundef 6, ptr noundef %i.m) #7
+  %i.n = tail call i32 @H5O_msg_reset(i32 noundef 6, ptr noundef %i.m) #5
   %i.o = icmp slt i32 %i.n, 0
   br i1 %i.o, label %bb.e, label %bb.c
 
 bb.e:                                             ; preds = %bb.d
   %i.p = load i64, ptr @H5E_SYM_g, align 8, !tbaa !14
   %i.q = load i64, ptr @H5E_CANTFREE_g, align 8, !tbaa !14
-  %i.r = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_release_table, i32 noundef 560, i64 noundef %i.p, i64 noundef %i.q, ptr noundef nonnull @.str.17) #7 ; 0 uses
+  %i.r = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_release_table, i32 noundef 560, i64 noundef %i.p, i64 noundef %i.q, ptr noundef nonnull @.str.17) #5 ; 0 uses
   br label %bb.f
 
 ._crit_edge:                                      ; preds = %bb.c
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !29
-  %i.u = tail call ptr @H5MM_xfree(ptr noundef %i.t) #7 ; 0 uses
+  %i.u = tail call ptr @H5MM_xfree(ptr noundef %i.t) #5 ; 0 uses
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.b, %._crit_edge, %bb.a
@@ -824,15 +823,15 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 24
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !24
-  %i.g = tail call ptr @H5G_build_fullpath_refstr_str(ptr noundef nonnull %1, ptr noundef %i.f) #7 ; 3 uses
-  %i.h = tail call i32 @H5G_name_replace(ptr noundef %2, i32 noundef 1, ptr noundef %0, ptr noundef %i.g, ptr noundef null, ptr noundef null) #7
+  %i.g = tail call ptr @H5G_build_fullpath_refstr_str(ptr noundef nonnull %1, ptr noundef %i.f) #5 ; 3 uses
+  %i.h = tail call i32 @H5G_name_replace(ptr noundef %2, i32 noundef 1, ptr noundef %0, ptr noundef %i.g, ptr noundef null, ptr noundef null) #5
   %i.i = icmp slt i32 %i.h, 0
   br i1 %i.i, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
   %i.j = load i64, ptr @H5E_SYM_g, align 8, !tbaa !14
   %i.k = load i64, ptr @H5E_CANTDELETE_g, align 8, !tbaa !14
-  %i.l = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_name_replace, i32 noundef 597, i64 noundef %i.j, i64 noundef %i.k, ptr noundef nonnull @.str.18) #7 ; 0 uses
+  %i.l = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5G__link_name_replace, i32 noundef 597, i64 noundef %i.j, i64 noundef %i.k, ptr noundef nonnull @.str.18) #5 ; 0 uses
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.b, %bb.c
@@ -841,7 +840,7 @@ bb.d:                                             ; preds = %bb.b, %bb.c
   br i1 %.not11, label %.thread, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.m = tail call i32 @H5RS_decr(ptr noundef nonnull %i.g) #7 ; 0 uses
+  %i.m = tail call i32 @H5RS_decr(ptr noundef nonnull %i.g) #5 ; 0 uses
   br label %.thread
 
 .thread:                                          ; preds = %bb.d, %bb.e, %bb.a
@@ -862,11 +861,9 @@ attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-mat
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #2 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #3 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #4 = { nofree nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "warn-stack-size"="16384" }
-attributes #5 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "warn-stack-size"="16384" }
-attributes #7 = { nounwind }
-attributes #8 = { nounwind willreturn memory(read) }
+attributes #4 = { mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "warn-stack-size"="16384" }
+attributes #5 = { nounwind }
+attributes #6 = { nounwind willreturn memory(read) }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}

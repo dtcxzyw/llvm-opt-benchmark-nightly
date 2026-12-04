@@ -78,7 +78,7 @@ bb.a:
   br i1 %.not.i.i, label %bb.b, label %_ZN4llvm13ManagedStaticISt6vectorIN4mlir7GenInfoESaIS3_EENS_14object_creatorIS5_EENS_14object_deleterIS5_EEEptEv.exit
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @_ZNK4llvm17ManagedStaticBase21RegisterManagedStaticEPFPvvEPFvS1_E(ptr noundef nonnull align 8 dereferenceable(24) @_ZL17generatorRegistry, ptr noundef nonnull @_ZN4llvm14object_creatorISt6vectorIN4mlir7GenInfoESaIS3_EEE4callEv, ptr noundef nonnull @_ZN4llvm14object_deleterISt6vectorIN4mlir7GenInfoESaIS3_EEE4callEPv) #14
+  tail call void @_ZNK4llvm17ManagedStaticBase21RegisterManagedStaticEPFPvvEPFvS1_E(ptr noundef nonnull align 8 dereferenceable(24) @_ZL17generatorRegistry, ptr noundef nonnull @_ZN4llvm14object_creatorISt6vectorIN4mlir7GenInfoESaIS3_EEE4callEv, ptr noundef nonnull @_ZN4llvm14object_deleterISt6vectorIN4mlir7GenInfoESaIS3_EEE4callEPv) #13
   br label %_ZN4llvm13ManagedStaticISt6vectorIN4mlir7GenInfoESaIS3_EENS_14object_creatorIS5_EENS_14object_deleterIS5_EEEptEv.exit
 
 _ZN4llvm13ManagedStaticISt6vectorIN4mlir7GenInfoESaIS3_EENS_14object_creatorIS5_EENS_14object_deleterIS5_EEEptEv.exit: ; preds = %bb.a, %bb.b
@@ -103,7 +103,7 @@ bb.c:                                             ; preds = %_ZN4llvm13ManagedSt
   br i1 %.not.i.i.not.i.i, label %_ZNSt8functionIFbRKN4llvm12RecordKeeperERNS0_11raw_ostreamEEEC2ERKS7_.exit.i, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.k = call noundef zeroext i1 %i.j(ptr noundef nonnull align 8 dereferenceable(32) %6, ptr noundef nonnull align 8 dereferenceable(32) %5, i32 noundef 2) #14, !inline_history !38 ; 0 uses
+  %i.k = call noundef zeroext i1 %i.j(ptr noundef nonnull align 8 dereferenceable(32) %6, ptr noundef nonnull align 8 dereferenceable(32) %5, i32 noundef 2) #13, !inline_history !38 ; 0 uses
   %i.l = getelementptr inbounds nuw i8, ptr %5, i64 24
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !20
   %i.n = load ptr, ptr %i.i, align 8, !tbaa !18
@@ -166,7 +166,7 @@ bb.a:
   br i1 %.not.i, label %bb.b, label %_ZN4llvm13ManagedStaticISt6vectorIN4mlir7GenInfoESaIS3_EENS_14object_creatorIS5_EENS_14object_deleterIS5_EEEdeEv.exit
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @_ZNK4llvm17ManagedStaticBase21RegisterManagedStaticEPFPvvEPFvS1_E(ptr noundef nonnull align 8 dereferenceable(24) @_ZL17generatorRegistry, ptr noundef nonnull @_ZN4llvm14object_creatorISt6vectorIN4mlir7GenInfoESaIS3_EEE4callEv, ptr noundef nonnull @_ZN4llvm14object_deleterISt6vectorIN4mlir7GenInfoESaIS3_EEE4callEPv) #14
+  tail call void @_ZNK4llvm17ManagedStaticBase21RegisterManagedStaticEPFPvvEPFvS1_E(ptr noundef nonnull align 8 dereferenceable(24) @_ZL17generatorRegistry, ptr noundef nonnull @_ZN4llvm14object_creatorISt6vectorIN4mlir7GenInfoESaIS3_EEE4callEv, ptr noundef nonnull @_ZN4llvm14object_deleterISt6vectorIN4mlir7GenInfoESaIS3_EEE4callEPv) #13
   br label %_ZN4llvm13ManagedStaticISt6vectorIN4mlir7GenInfoESaIS3_EENS_14object_creatorIS5_EENS_14object_deleterIS5_EEEdeEv.exit
 
 _ZN4llvm13ManagedStaticISt6vectorIN4mlir7GenInfoESaIS3_EENS_14object_creatorIS5_EENS_14object_deleterIS5_EEEdeEv.exit: ; preds = %bb.a, %bb.b
@@ -199,7 +199,7 @@ bb.c:                                             ; preds = %.lr.ph, %_ZN4llvm2c
   %.sroa.0.0.copyload.i9 = load ptr, ptr %i.p, align 8, !tbaa !14
   %.sroa.2.0..sroa_idx.i10 = getelementptr inbounds nuw i8, ptr %.sroa.014.018, i64 24
   %.sroa.2.0.copyload.i11 = load i64, ptr %.sroa.2.0..sroa_idx.i10, align 8, !tbaa !16
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #14
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #13
   store ptr %.sroa.0.0.copyload.i, ptr %2, align 8, !tbaa !14
   store i64 %.sroa.2.0.copyload.i, ptr %.sroa.22.0..sroa_idx.i.i.i, align 8, !tbaa !16
   store ptr %.sroa.0.0.copyload.i9, ptr %i.k, align 8, !tbaa !14
@@ -252,8 +252,8 @@ _ZN4llvm2cl6parserIPKN4mlir7GenInfoEE16addLiteralOptionIS5_EEvNS_9StringRefERKT_
   %i.aj = add i32 %i.ai, 1
   store i32 %i.aj, ptr %i.d, align 8, !tbaa !25
   %i.ak = load ptr, ptr %i.a, align 8, !tbaa !46, !nonnull !34, !align !47
-  call void @_ZN4llvm2cl16AddLiteralOptionERNS0_6OptionENS_9StringRefE(ptr noundef nonnull align 8 dereferenceable(120) %i.ak, ptr %.sroa.0.0.copyload.i, i64 %.sroa.2.0.copyload.i) #14
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #14
+  call void @_ZN4llvm2cl16AddLiteralOptionERNS0_6OptionENS_9StringRefE(ptr noundef nonnull align 8 dereferenceable(120) %i.ak, ptr %.sroa.0.0.copyload.i, i64 %.sroa.2.0.copyload.i) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #13
   %i.al = getelementptr inbounds nuw i8, ptr %.sroa.014.018, i64 64 ; 2 uses
   %.not = icmp eq ptr %i.al, %i.j
   br i1 %.not, label %._crit_edge, label %bb.c
@@ -277,11 +277,11 @@ bb.b:                                             ; preds = %bb.a
   %i.d = zext i32 %i.b to i64
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !24
-  tail call void @qsort(ptr noundef %i.f, i64 noundef %i.d, i64 noundef 56, ptr noundef nonnull @"_ZZNK4mlir13GenNameParser15printOptionInfoERKN4llvm2cl6OptionEmEN3$_08__invokeEPKNS2_6parserIPKNS_7GenInfoEE10OptionInfoESE_") #14
+  tail call void @qsort(ptr noundef %i.f, i64 noundef %i.d, i64 noundef 56, ptr noundef nonnull @"_ZZNK4mlir13GenNameParser15printOptionInfoERKN4llvm2cl6OptionEmEN3$_08__invokeEPKNS2_6parserIPKNS_7GenInfoEE10OptionInfoESE_") #13
   br label %_ZN4llvm14array_pod_sortIPNS_2cl6parserIPKN4mlir7GenInfoEE10OptionInfoEEEvT_SA_PFiPKNSt15iterator_traitsISA_E10value_typeESF_E.exit
 
 _ZN4llvm14array_pod_sortIPNS_2cl6parserIPKN4mlir7GenInfoEE10OptionInfoEEEvT_SA_PFiPKNSt15iterator_traitsISA_E10value_typeESF_E.exit: ; preds = %bb.a, %bb.b
-  tail call void @_ZNK4llvm2cl19generic_parser_base15printOptionInfoERKNS0_6OptionEm(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(120) %1, i64 noundef %2) #14
+  tail call void @_ZNK4llvm2cl19generic_parser_base15printOptionInfoERKNS0_6OptionEm(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(120) %1, i64 noundef %2) #13
   ret void
 }
 
@@ -298,11 +298,11 @@ bb.a:
   br i1 %i.d, label %_ZN4llvm2cl6parserIPKN4mlir7GenInfoEED2Ev.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @free(ptr noundef %i.b) #14, !inline_history !35
+  tail call void @free(ptr noundef %i.b) #13, !inline_history !35
   br label %_ZN4llvm2cl6parserIPKN4mlir7GenInfoEED2Ev.exit
 
 _ZN4llvm2cl6parserIPKN4mlir7GenInfoEED2Ev.exit:   ; preds = %bb.a, %bb.b
-  tail call void @_ZdlPvm(ptr noundef nonnull %0, i64 noundef 480) #15
+  tail call void @_ZdlPvm(ptr noundef nonnull %0, i64 noundef 480) #14
   ret void
 }
 
@@ -375,7 +375,7 @@ bb.a:
 _ZN4llvm9StringRef13compareMemoryEPKcS2_m.exit.i.i: ; preds = %bb.a
   %.val = load ptr, ptr %1, align 8, !tbaa !14
   %i.e = load ptr, ptr %0, align 8, !tbaa !50
-  %i.f = tail call i32 @memcmp(ptr noundef %i.e, ptr noundef readonly %.val, i64 noundef %.sroa.speculated.i.i) #16
+  %i.f = tail call i32 @memcmp(ptr noundef %i.e, ptr noundef readonly %.val, i64 noundef %.sroa.speculated.i.i) #15
   %.fr.i.i = freeze i32 %i.f                      ; 2 uses
   %.not.not.i.i = icmp eq i32 %.fr.i.i, 0
   %.inv.i.i = icmp sgt i32 %.fr.i.i, -1
@@ -410,7 +410,7 @@ bb.a:
   br i1 %i.d, label %_ZN4llvm11SmallVectorINS_2cl6parserIPKN4mlir7GenInfoEE10OptionInfoELj8EED2Ev.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @free(ptr noundef %i.b) #14
+  tail call void @free(ptr noundef %i.b) #13
   br label %_ZN4llvm11SmallVectorINS_2cl6parserIPKN4mlir7GenInfoEE10OptionInfoELj8EED2Ev.exit
 
 _ZN4llvm11SmallVectorINS_2cl6parserIPKN4mlir7GenInfoEE10OptionInfoELj8EED2Ev.exit: ; preds = %bb.a, %bb.b
@@ -428,11 +428,11 @@ bb.a:
   br i1 %i.d, label %_ZN4llvm2cl6parserIPKN4mlir7GenInfoEED2Ev.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @free(ptr noundef %i.b) #14, !inline_history !35
+  tail call void @free(ptr noundef %i.b) #13, !inline_history !35
   br label %_ZN4llvm2cl6parserIPKN4mlir7GenInfoEED2Ev.exit
 
 _ZN4llvm2cl6parserIPKN4mlir7GenInfoEED2Ev.exit:   ; preds = %bb.a, %bb.b
-  tail call void @_ZdlPvm(ptr noundef nonnull %0, i64 noundef 480) #15
+  tail call void @_ZdlPvm(ptr noundef nonnull %0, i64 noundef 480) #14
   ret void
 }
 
@@ -456,7 +456,7 @@ bb.a:
   br i1 %i.g, label %bb.b, label %_ZNKSt6vectorIN4mlir7GenInfoESaIS1_EE12_M_check_lenEmPKc.exit
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @_ZSt20__throw_length_errorPKc(ptr noundef nonnull @.str) #17
+  tail call void @_ZSt20__throw_length_errorPKc(ptr noundef nonnull @.str) #16
   unreachable
 
 _ZNKSt6vectorIN4mlir7GenInfoESaIS1_EE12_M_check_lenEmPKc.exit: ; preds = %bb.a
@@ -473,7 +473,7 @@ _ZNKSt6vectorIN4mlir7GenInfoESaIS1_EE12_M_check_lenEmPKc.exit: ; preds = %bb.a
 
 bb.c:                                             ; preds = %_ZNKSt6vectorIN4mlir7GenInfoESaIS1_EE12_M_check_lenEmPKc.exit
   %i.o = shl nuw nsw i64 %i.l, 6
-  %i.p = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.o) #18
+  %i.p = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.o) #17
   br label %_ZNSt12_Vector_baseIN4mlir7GenInfoESaIS1_EE11_M_allocateEm.exit
 
 _ZNSt12_Vector_baseIN4mlir7GenInfoESaIS1_EE11_M_allocateEm.exit: ; preds = %_ZNKSt6vectorIN4mlir7GenInfoESaIS1_EE12_M_check_lenEmPKc.exit, %bb.c
@@ -493,7 +493,7 @@ _ZNSt12_Vector_baseIN4mlir7GenInfoESaIS1_EE11_M_allocateEm.exit: ; preds = %_ZNK
   br i1 %.not.i.i.not.i, label %_ZNSt8functionIFbRKN4llvm12RecordKeeperERNS0_11raw_ostreamEEEC2ERKS7_.exit, label %bb.d
 
 bb.d:                                             ; preds = %_ZNSt12_Vector_baseIN4mlir7GenInfoESaIS1_EE11_M_allocateEm.exit
-  %i.u = call noundef zeroext i1 %i.t(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull align 8 dereferenceable(32) %4, i32 noundef 2) #14, !inline_history !51 ; 0 uses
+  %i.u = call noundef zeroext i1 %i.t(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull align 8 dereferenceable(32) %4, i32 noundef 2) #13, !inline_history !51 ; 0 uses
   %i.v = getelementptr inbounds nuw i8, ptr %4, i64 24
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !20
   %i.x = load ptr, ptr %i.s, align 8, !tbaa !18
@@ -605,7 +605,7 @@ bb.e:                                             ; preds = %_ZNSt6vectorIN4mlir
   %i.ba = load ptr, ptr %i.az, align 8, !tbaa !12
   %i.bb = ptrtoint ptr %i.ba to i64
   %i.bc = sub i64 %i.bb, %i.e
-  call void @_ZdlPvm(ptr noundef nonnull %i.c, i64 noundef %i.bc) #15
+  call void @_ZdlPvm(ptr noundef nonnull %i.c, i64 noundef %i.bc) #14
   br label %_ZNSt12_Vector_baseIN4mlir7GenInfoESaIS1_EE13_M_deallocateEPS1_m.exit
 
 _ZNSt12_Vector_baseIN4mlir7GenInfoESaIS1_EE13_M_deallocateEPS1_m.exit: ; preds = %_ZNSt6vectorIN4mlir7GenInfoESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit30, %bb.e
@@ -630,7 +630,7 @@ declare void @_ZNK4llvm17ManagedStaticBase21RegisterManagedStaticEPFPvvEPFvS1_E(
 ; Function Attrs: mustprogress nounwind uwtable
 define linkonce_odr hidden noundef ptr @_ZN4llvm14object_creatorISt6vectorIN4mlir7GenInfoESaIS3_EEE4callEv() #0 comdat align 2 {
 bb.a:
-  %i.a = tail call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #18 ; 2 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #17 ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, i8 0, i64 24, i1 false)
   ret ptr %i.a
 }
@@ -657,7 +657,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %.lr.ph.i.i.i
   %i.g = getelementptr inbounds nuw i8, ptr %.05.i.i.i, i64 32 ; 2 uses
-  %i.h = tail call noundef zeroext i1 %i.f(ptr noundef nonnull align 8 dereferenceable(32) %i.g, ptr noundef nonnull align 8 dereferenceable(32) %i.g, i32 noundef 3) #14, !inline_history !65 ; 0 uses
+  %i.h = tail call noundef zeroext i1 %i.f(ptr noundef nonnull align 8 dereferenceable(32) %i.g, ptr noundef nonnull align 8 dereferenceable(32) %i.g, i32 noundef 3) #13, !inline_history !65 ; 0 uses
   br label %_ZSt8_DestroyIN4mlir7GenInfoEEvPT_.exit.i.i.i
 
 _ZSt8_DestroyIN4mlir7GenInfoEEvPT_.exit.i.i.i:    ; preds = %bb.c, %.lr.ph.i.i.i
@@ -680,11 +680,11 @@ bb.d:                                             ; preds = %_ZSt8_DestroyIPN4ml
   %i.m = ptrtoint ptr %i.l to i64
   %i.n = ptrtoint ptr %i.j to i64
   %i.o = sub i64 %i.m, %i.n
-  tail call void @_ZdlPvm(ptr noundef nonnull %i.j, i64 noundef %i.o) #15
+  tail call void @_ZdlPvm(ptr noundef nonnull %i.j, i64 noundef %i.o) #14
   br label %_ZNSt6vectorIN4mlir7GenInfoESaIS1_EED2Ev.exit
 
 _ZNSt6vectorIN4mlir7GenInfoESaIS1_EED2Ev.exit:    ; preds = %_ZSt8_DestroyIPN4mlir7GenInfoEEvT_S3_.exit.i, %bb.d
-  tail call void @_ZdlPvm(ptr noundef nonnull %0, i64 noundef 24) #15
+  tail call void @_ZdlPvm(ptr noundef nonnull %0, i64 noundef 24) #14
   br label %bb.e
 
 bb.e:                                             ; preds = %_ZNSt6vectorIN4mlir7GenInfoESaIS1_EED2Ev.exit, %bb.a
@@ -724,9 +724,9 @@ declare void @_ZN4llvm2cl18GenericOptionValue6anchorEv(ptr noundef nonnull align
 define linkonce_odr void @_ZN4llvm23SmallVectorTemplateBaseINS_2cl6parserIPKN4mlir7GenInfoEE10OptionInfoELb0EE4growEm(ptr noundef nonnull align 8 dereferenceable(16) %0, i64 noundef %1) local_unnamed_addr #0 comdat align 2 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #14
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #13
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.c = call noundef ptr @_ZN4llvm15SmallVectorBaseIjE13mallocForGrowEPvmmRm(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull %i.b, i64 noundef %1, i64 noundef 56, ptr noundef nonnull align 8 dereferenceable(8) %i.a) #14 ; 2 uses
+  %i.c = call noundef ptr @_ZN4llvm15SmallVectorBaseIjE13mallocForGrowEPvmmRm(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull %i.b, i64 noundef %1, i64 noundef 56, ptr noundef nonnull align 8 dereferenceable(8) %i.a) #13 ; 2 uses
   %i.d = load ptr, ptr %0, align 8, !tbaa !24     ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.f = load i32, ptr %i.e, align 8, !tbaa !25   ; 2 uses
@@ -762,7 +762,7 @@ _ZN4llvm23SmallVectorTemplateBaseINS_2cl6parserIPKN4mlir7GenInfoEE10OptionInfoEL
   br i1 %i.p, label %_ZN4llvm23SmallVectorTemplateBaseINS_2cl6parserIPKN4mlir7GenInfoEE10OptionInfoELb0EE21takeAllocationForGrowEPS8_m.exit, label %bb.b
 
 bb.b:                                             ; preds = %_ZN4llvm23SmallVectorTemplateBaseINS_2cl6parserIPKN4mlir7GenInfoEE10OptionInfoELb0EE19moveElementsForGrowEPS8_.exit
-  call void @free(ptr noundef %i.n) #14
+  call void @free(ptr noundef %i.n) #13
   br label %_ZN4llvm23SmallVectorTemplateBaseINS_2cl6parserIPKN4mlir7GenInfoEE10OptionInfoELb0EE21takeAllocationForGrowEPS8_m.exit
 
 _ZN4llvm23SmallVectorTemplateBaseINS_2cl6parserIPKN4mlir7GenInfoEE10OptionInfoELb0EE21takeAllocationForGrowEPS8_m.exit: ; preds = %_ZN4llvm23SmallVectorTemplateBaseINS_2cl6parserIPKN4mlir7GenInfoEE10OptionInfoELb0EE19moveElementsForGrowEPS8_.exit, %bb.b
@@ -770,23 +770,22 @@ _ZN4llvm23SmallVectorTemplateBaseINS_2cl6parserIPKN4mlir7GenInfoEE10OptionInfoEL
   %i.q = trunc i64 %i.o to i32
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 12
   store i32 %i.q, ptr %i.r, align 4, !tbaa !26
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #13
   ret void
 }
 
 declare noundef ptr @_ZN4llvm15SmallVectorBaseIjE13mallocForGrowEPvmmRm(ptr noundef nonnull align 8 dereferenceable(16), ptr noundef, i64 noundef, i64 noundef, ptr noundef nonnull align 8 dereferenceable(8)) local_unnamed_addr #2
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #11
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #2
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umax.i64(i64, i64) #12
+declare i64 @llvm.umax.i64(i64, i64) #11
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umin.i64(i64, i64) #12
+declare i64 @llvm.umin.i64(i64, i64) #11
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
-declare void @llvm.experimental.noalias.scope.decl(metadata) #13
+declare void @llvm.experimental.noalias.scope.decl(metadata) #12
 
 attributes #0 = { mustprogress nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
@@ -799,14 +798,13 @@ attributes #7 = { nobuiltin nounwind "no-trapping-math"="true" "stack-protector-
 attributes #8 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
 attributes #9 = { noreturn "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #10 = { nobuiltin allocsize(0) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #11 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #12 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #13 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
-attributes #14 = { nounwind }
-attributes #15 = { builtin nounwind }
-attributes #16 = { nounwind willreturn memory(read) }
-attributes #17 = { noreturn nounwind }
-attributes #18 = { builtin nounwind allocsize(0) }
+attributes #11 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #12 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
+attributes #13 = { nounwind }
+attributes #14 = { builtin nounwind }
+attributes #15 = { nounwind willreturn memory(read) }
+attributes #16 = { noreturn nounwind }
+attributes #17 = { builtin nounwind allocsize(0) }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}

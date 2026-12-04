@@ -204,7 +204,7 @@ bb.o:                                             ; preds = %bb.k
 
 bb.p:                                             ; preds = %bb.hj, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesECseyIfFeUOWMb_17polars_mem_engine.exit241, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesECseyIfFeUOWMb_17polars_mem_engine.exit256, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc3vec3VecNtNtCs2mZqlW55729_12polars_utils6pl_str10PlSmallStrEEECseyIfFeUOWMb_17polars_mem_engine.exit, %bb.bc, %bb.ad, %bb.o
   %cond210 = phi i1 [ false, %bb.o ], [ false, %bb.ad ], [ false, %bb.hj ], [ true, %bb.bc ], [ false, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc3vec3VecNtNtCs2mZqlW55729_12polars_utils6pl_str10PlSmallStrEEECseyIfFeUOWMb_17polars_mem_engine.exit ], [ false, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesECseyIfFeUOWMb_17polars_mem_engine.exit256 ], [ false, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesECseyIfFeUOWMb_17polars_mem_engine.exit241 ], !dbg !41352
-  %.sroa.073.2 = phi i8 [ 1, %bb.o ], [ 1, %bb.ad ], [ 1, %bb.hj ], [ 0, %bb.bc ], [ 1, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc3vec3VecNtNtCs2mZqlW55729_12polars_utils6pl_str10PlSmallStrEEECseyIfFeUOWMb_17polars_mem_engine.exit ], [ 1, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesECseyIfFeUOWMb_17polars_mem_engine.exit256 ], [ 1, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesECseyIfFeUOWMb_17polars_mem_engine.exit241 ], !dbg !41352 ; 6 uses
+  %.sroa.073.2 = phi i8 [ 1, %bb.o ], [ 1, %bb.ad ], [ 1, %bb.hj ], [ 0, %bb.bc ], [ 1, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc3vec3VecNtNtCs2mZqlW55729_12polars_utils6pl_str10PlSmallStrEEECseyIfFeUOWMb_17polars_mem_engine.exit ], [ 1, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesECseyIfFeUOWMb_17polars_mem_engine.exit256 ], [ 1, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesECseyIfFeUOWMb_17polars_mem_engine.exit241 ], !dbg !41352 ; 5 uses
   %.sroa.070.2 = phi i8 [ 1, %bb.o ], [ 1, %bb.ad ], [ 1, %bb.hj ], [ 0, %bb.bc ], [ %.sroa.070.5, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc3vec3VecNtNtCs2mZqlW55729_12polars_utils6pl_str10PlSmallStrEEECseyIfFeUOWMb_17polars_mem_engine.exit ], [ %.sroa.066.17, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesECseyIfFeUOWMb_17polars_mem_engine.exit256 ], [ 1, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesECseyIfFeUOWMb_17polars_mem_engine.exit241 ], !dbg !41352 ; 3 uses
   %.sroa.068.2 = phi i8 [ 1, %bb.o ], [ 1, %bb.ad ], [ 1, %bb.hj ], [ 1, %bb.bc ], [ %.sroa.068.5, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc3vec3VecNtNtCs2mZqlW55729_12polars_utils6pl_str10PlSmallStrEEECseyIfFeUOWMb_17polars_mem_engine.exit ], [ %.sroa.066.17, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesECseyIfFeUOWMb_17polars_mem_engine.exit256 ], [ 1, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesECseyIfFeUOWMb_17polars_mem_engine.exit241 ], !dbg !41352 ; 2 uses
   %.sroa.066.2 = phi i8 [ 1, %bb.o ], [ 1, %bb.ad ], [ 1, %bb.hj ], [ 1, %bb.bc ], [ %.sroa.066.5, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc3vec3VecNtNtCs2mZqlW55729_12polars_utils6pl_str10PlSmallStrEEECseyIfFeUOWMb_17polars_mem_engine.exit ], [ %.sroa.066.17, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesECseyIfFeUOWMb_17polars_mem_engine.exit256 ], [ 1, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesECseyIfFeUOWMb_17polars_mem_engine.exit241 ], !dbg !41352 ; 2 uses
@@ -607,7 +607,7 @@ bb.gq:                                            ; preds = %_RINvNtCscgRAwXFJnX
   call fastcc void @_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VecNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesEECseyIfFeUOWMb_17polars_mem_engine(ptr noalias noundef align 8 dereferenceable(24) %3), !dbg !41353
   br label %bb.gr, !dbg !41353
 
-bb.gr:                                            ; preds = %.thread465, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtCs2mZqlW55729_12polars_utils6pl_str10PlSmallStrEECseyIfFeUOWMb_17polars_mem_engine.exit297, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VecNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesEECseyIfFeUOWMb_17polars_mem_engine.exit302, %9, %bb.gq
+bb.gr:                                            ; preds = %.thread465, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtCs2mZqlW55729_12polars_utils6pl_str10PlSmallStrEECseyIfFeUOWMb_17polars_mem_engine.exit297, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VecNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesEECseyIfFeUOWMb_17polars_mem_engine.exit302, %bb.gq
   ret void, !dbg !41793
 
 bb.gs:                                            ; preds = %bb.gd
@@ -1010,10 +1010,6 @@ bb.iy:                                            ; preds = %bb.ix
           cleanup
   br label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtCs2mZqlW55729_12polars_utils6pl_str10PlSmallStrEECseyIfFeUOWMb_17polars_mem_engine.exit294
 
-9:                                                ; preds = %bb.jb
-  %10 = trunc nuw i8 %.sroa.073.2 to i1, !dbg !41353
-  br i1 %10, label %bb.jd, label %bb.gr, !dbg !41353
-
 bb.iz:                                            ; preds = %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtCs2mZqlW55729_12polars_utils6pl_str10PlSmallStrEECseyIfFeUOWMb_17polars_mem_engine.exit297
   invoke void @_RNvXso_NtCsgZ49sUHp3tW_5alloc3vecINtB5_3VecNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCseyIfFeUOWMb_17polars_mem_engine(ptr noalias noundef nonnull align 8 dereferenceable(24) %4)
           to label %bb.jb unwind label %bb.ja, !dbg !41894
@@ -1026,7 +1022,7 @@ bb.ja:                                            ; preds = %bb.iz
 
 bb.jb:                                            ; preds = %bb.iz
   invoke void @_RNvXs1_NtCsgZ49sUHp3tW_5alloc7raw_vecINtB5_6RawVecNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCseyIfFeUOWMb_17polars_mem_engine(ptr noalias noundef nonnull align 8 dereferenceable(24) %4)
-          to label %9 unwind label %bb.gp, !dbg !41896
+          to label %bb.jd unwind label %bb.gp, !dbg !41896
 
 bb.jc:                                            ; preds = %bb.ja
   %i.sa = landingpad { ptr, i32 }
@@ -1034,7 +1030,7 @@ bb.jc:                                            ; preds = %bb.ja
   call void @_RNvNtCscgRAwXFJnXP_4core9panicking16panic_in_cleanup() #37, !dbg !41894
   unreachable, !dbg !41894
 
-bb.jd:                                            ; preds = %9
+bb.jd:                                            ; preds = %bb.jb
   invoke void @_RNvXso_NtCsgZ49sUHp3tW_5alloc3vecINtB5_3VecNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCseyIfFeUOWMb_17polars_mem_engine(ptr noalias noundef nonnull align 8 dereferenceable(24) %3)
           to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VecNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesEECseyIfFeUOWMb_17polars_mem_engine.exit302 unwind label %bb.je, !dbg !41897
 

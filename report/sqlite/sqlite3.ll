@@ -206,12 +206,11 @@ sqlite3_mutex_enter.exit:                         ; preds = %bb.c, %bb.d
   br i1 %or.cond.not, label %bb.e, label %.thread
 
 bb.e:                                             ; preds = %sqlite3_mutex_enter.exit
-  %5 = zext nneg i32 %3 to i64
-  %i.j = zext nneg i32 %2 to i64
-  %6 = add nuw nsw i64 %5, %i.j
+  %narrow = add nuw i32 %3, %2
+  %i.j = zext i32 %narrow to i64
   %i.k = load i32, ptr %0, align 8, !tbaa !1203
   %i.l = sext i32 %i.k to i64
-  %i.m = icmp sgt i64 %6, %i.l
+  %i.m = icmp sgt i64 %i.j, %i.l
   br i1 %i.m, label %.thread, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
@@ -614,8 +613,7 @@ sqlite3_free.exit54:                              ; preds = %bb.bi, %bb.bq, %sql
   ret i32 %.6
 }
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #30
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #28
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
 define internal i32 @fts3CompareElemByTerm(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #13 {
@@ -1018,19 +1016,34 @@ fts3ContentColumns.exit:                          ; preds = %.lr.ph63.i, %._crit
   %i.afu = icmp eq ptr %i.aft, null
   br i1 %i.afu, label %sqlite3_stricmp.exit.thread, label %.preheader.i374
 
-.preheader.i374:                                  ; preds = %.lr.ph832, %14
-  %.013.i.i = phi ptr [ %15, %14 ], [ %.3211, %.lr.ph832 ] ; 2 uses
-  %.012.i.i = phi ptr [ %16, %14 ], [ %i.aft, %.lr.ph832 ] ; 2 uses
+.preheader.i374:                                  ; preds = %.lr.ph832, %15
+  %.013.i.i = phi ptr [ %16, %15 ], [ %.3211, %.lr.ph832 ] ; 2 uses
+  %.012.i.i = phi ptr [ %17, %15 ], [ %i.aft, %.lr.ph832 ] ; 2 uses
   %i.afv = load i8, ptr %.013.i.i, align 1, !tbaa !729 ; 3 uses
   %i.afw = load i8, ptr %.012.i.i, align 1, !tbaa !729 ; 2 uses
   %i.afx = icmp eq i8 %i.afv, %i.afw
-  br i1 %i.afx, label %bb.fm, label %7
+  br i1 %i.afx, label %7, label %bb.fm
+
+7:                                                ; preds = %.preheader.i374
+  %8 = icmp eq i8 %i.afv, 0
+  br i1 %8, label %.critedge.preheader, label %15
 
 bb.fm:                                            ; preds = %.preheader.i374
-  %i.afy = icmp eq i8 %i.afv, 0
-  br i1 %i.afy, label %.critedge.preheader, label %14
+  %9 = zext i8 %i.afv to i64
+  %10 = getelementptr inbounds nuw i8, ptr @sqlite3UpperToLower, i64 %9
+  %11 = load i8, ptr %10, align 1, !tbaa !729
+  %12 = zext i8 %i.afw to i64
+  %13 = getelementptr inbounds nuw i8, ptr @sqlite3UpperToLower, i64 %12
+  %14 = load i8, ptr %13, align 1, !tbaa !729
+  %i.afy = icmp eq i8 %11, %14
+  br i1 %i.afy, label %15, label %sqlite3_stricmp.exit.thread
 
-.critedge.preheader:                              ; preds = %bb.fm
+15:                                               ; preds = %bb.fm, %7
+  %16 = getelementptr inbounds nuw i8, ptr %.013.i.i, i64 1
+  %17 = getelementptr inbounds nuw i8, ptr %.012.i.i, i64 1
+  br label %.preheader.i374
+
+.critedge.preheader:                              ; preds = %7
   %i.afz = trunc nuw nsw i64 %indvars.iv941 to i32
   %i.aga = icmp samesign ugt i32 %.0.i75.i, %i.afz
   br i1 %i.aga, label %.critedge.preheader861, label %.critedge._crit_edge
@@ -1049,26 +1062,11 @@ bb.fm:                                            ; preds = %.preheader.i374
   call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %scevgep, ptr noundef nonnull align 8 dereferenceable(1) %scevgep945, i64 %i.agi, i1 false), !tbaa !737
   br label %.critedge._crit_edge
 
-7:                                                ; preds = %.preheader.i374
-  %8 = zext i8 %i.afv to i64
-  %9 = getelementptr inbounds nuw i8, ptr @sqlite3UpperToLower, i64 %8
-  %10 = load i8, ptr %9, align 1, !tbaa !729
-  %11 = zext i8 %i.afw to i64
-  %12 = getelementptr inbounds nuw i8, ptr @sqlite3UpperToLower, i64 %11
-  %13 = load i8, ptr %12, align 1, !tbaa !729
-  %.not.i.i375 = icmp eq i8 %10, %13
-  br i1 %.not.i.i375, label %14, label %sqlite3_stricmp.exit.thread
-
-14:                                               ; preds = %7, %bb.fm
-  %15 = getelementptr inbounds nuw i8, ptr %.013.i.i, i64 1
-  %16 = getelementptr inbounds nuw i8, ptr %.012.i.i, i64 1
-  br label %.preheader.i374
-
 .critedge._crit_edge:                             ; preds = %.critedge.preheader861, %.critedge.preheader
   %i.agj = add nsw i32 %.0.i75.i, -1
   br label %thread-pre-split.thread
 
-sqlite3_stricmp.exit.thread:                      ; preds = %7, %.lr.ph832
+sqlite3_stricmp.exit.thread:                      ; preds = %bb.fm, %.lr.ph832
   %indvars.iv.next942 = add nuw nsw i64 %indvars.iv941, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next942, %i.afa
   br i1 %exitcond.not, label %thread-pre-split.thread, label %.lr.ph832, !llvm.loop !5991

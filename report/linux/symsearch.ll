@@ -72,12 +72,12 @@ symbol_count.exit:                                ; preds = %is_valid_name.exit.
   %i.t = zext i32 %.07.lcssa.i to i64             ; 3 uses
   %i.u = shl nuw nsw i64 %i.t, 4
   %i.v = or disjoint i64 %i.u, 8
-  %i.w = tail call noalias ptr @malloc(i64 noundef range(i64 8, 68719476729) %i.v) #10 ; 4 uses
+  %i.w = tail call noalias ptr @malloc(i64 noundef range(i64 8, 68719476729) %i.v) #9 ; 4 uses
   %.not.i11 = icmp eq ptr %i.w, null
   br i1 %.not.i11, label %bb.d, label %xmalloc.exit
 
 bb.d:                                             ; preds = %symbol_count.exit
-  tail call void @exit(i32 noundef 1) #11
+  tail call void @exit(i32 noundef 1) #10
   unreachable
 
 xmalloc.exit:                                     ; preds = %symbol_count.exit
@@ -229,8 +229,8 @@ is_valid_name.exit.thread26.i:                    ; preds = %bb.m, %bb.l, %.lr.p
   br i1 %i.ca, label %.split.us.i, label %bb.n
 
 .split.us.i:                                      ; preds = %is_valid_name.exit.thread26.i, %is_valid_name.exit.thread26.us.i
-  tail call void (i1, ptr, ...) @modpost_log(i1 noundef zeroext true, ptr noundef nonnull @.str, ptr noundef nonnull @__func__.symsearch_populate) #12
-  tail call void @exit(i32 noundef 1) #11
+  tail call void (i1, ptr, ...) @modpost_log(i1 noundef zeroext true, ptr noundef nonnull @.str, ptr noundef nonnull @__func__.symsearch_populate) #11
+  tail call void @exit(i32 noundef 1) #10
   unreachable
 
 bb.n:                                             ; preds = %is_valid_name.exit.thread26.i
@@ -277,12 +277,12 @@ is_valid_name.exit.thread.i19:                    ; preds = %get_secindex.exit.i
   br i1 %i.cv, label %.lr.ph.split.split.i, label %._crit_edge.i, !llvm.loop !24
 
 bb.q:                                             ; preds = %._crit_edge.i
-  tail call void (i1, ptr, ...) @modpost_log(i1 noundef zeroext true, ptr noundef nonnull @.str, ptr noundef nonnull @__func__.symsearch_populate) #12
-  tail call void @exit(i32 noundef 1) #11
+  tail call void (i1, ptr, ...) @modpost_log(i1 noundef zeroext true, ptr noundef nonnull @.str, ptr noundef nonnull @__func__.symsearch_populate) #11
+  tail call void @exit(i32 noundef 1) #10
   unreachable
 
 symsearch_populate.exit:                          ; preds = %._crit_edge.i
-  tail call void @qsort(ptr noundef nonnull %i.y, i64 noundef %i.t, i64 noundef 16, ptr noundef nonnull @syminfo_compare) #12
+  tail call void @qsort(ptr noundef nonnull %i.y, i64 noundef %i.t, i64 noundef 16, ptr noundef nonnull @syminfo_compare) #11
   %i.cw = load ptr, ptr %i.x, align 8, !tbaa !17  ; 2 uses
   %i.cx = getelementptr inbounds nuw i8, ptr %i.cw, i64 8 ; 3 uses
   %i.cy = icmp ugt i32 %.07.lcssa.i, 1
@@ -384,7 +384,6 @@ symsearch_fixup.exit:                             ; preds = %symsearch_fixup.exi
   ret void
 }
 
-; Function Attrs: nofree
 declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #1
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
@@ -434,7 +433,7 @@ define dso_local void @symsearch_finish(ptr nofree noundef captures(none) %0) lo
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !17
-  tail call void @free(ptr noundef %i.b) #12
+  tail call void @free(ptr noundef %i.b) #11
   store ptr null, ptr %i.a, align 8, !tbaa !17
   ret void
 }
@@ -559,24 +558,23 @@ declare noalias noundef ptr @malloc(i64 noundef) local_unnamed_addr #6
 ; Function Attrs: nofree noreturn nounwind
 declare void @exit(i32 noundef) local_unnamed_addr #7
 
-declare void @modpost_log(i1 noundef zeroext, ptr noundef, ...) local_unnamed_addr #8
+declare void @modpost_log(i1 noundef zeroext, ptr noundef, ...) local_unnamed_addr #1
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #9
+declare void @llvm.assume(i1 noundef) #8
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #1 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #1 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #2 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #3 = { mustprogress nounwind willreturn memory(readwrite, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #4 = { mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { nofree norecurse nosync nounwind memory(read, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #6 = { mustprogress nofree nounwind willreturn allockind("alloc,uninitialized") allocsize(0) memory(inaccessiblemem: readwrite, errnomem: write) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #7 = { nofree noreturn nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #8 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #9 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #10 = { nounwind allocsize(0) }
-attributes #11 = { cold noreturn nounwind }
-attributes #12 = { nounwind }
+attributes #8 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #9 = { nounwind allocsize(0) }
+attributes #10 = { cold noreturn nounwind }
+attributes #11 = { nounwind }
 
 !llvm.module.flags = !{!0, !1, !2}
 !llvm.ident = !{!3}

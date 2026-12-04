@@ -33,7 +33,7 @@ bb.a:
 
 bb.b:                                             ; preds = %._crit_edge
   %i.f = mul i64 %i.d, 48
-  %i.g = tail call ptr @ares_malloc(i64 noundef %i.f) #8 ; 11 uses
+  %i.g = tail call ptr @ares_malloc(i64 noundef %i.f) #7 ; 11 uses
   %.not49 = icmp eq ptr %i.g, null
   br i1 %.not49, label %._crit_edge.thread, label %.preheader
 
@@ -53,8 +53,8 @@ bb.c:                                             ; preds = %.preheader, %bb.j
   %i.l = getelementptr inbounds nuw i8, ptr %.14358, i64 24
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !16   ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.j, i64 12
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #7
   %i.o = load i16, ptr %i.m, align 2, !tbaa !19   ; 2 uses
   switch i16 %i.o, label %bb.j [
     i16 2, label %bb.e
@@ -68,7 +68,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   %i.p = phi i32 [ 28, %bb.d ], [ 16, %bb.c ]     ; 2 uses
   store i32 %i.p, ptr %i.b, align 4, !tbaa !25
   %i.q = zext nneg i16 %i.o to i32
-  %i.r = call i32 @ares_socket_open(ptr noundef nonnull %i.a, ptr noundef %0, i32 noundef %i.q, i32 noundef 2, i32 noundef 17) #8
+  %i.r = call i32 @ares_socket_open(ptr noundef nonnull %i.a, ptr noundef %0, i32 noundef %i.q, i32 noundef 2, i32 noundef 17) #7
   switch i32 %i.r, label %.loopexit [
     i32 12, label %bb.j
     i32 0, label %bb.f
@@ -76,7 +76,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
 
 bb.f:                                             ; preds = %bb.e
   %i.s = load i32, ptr %i.a, align 4, !tbaa !25
-  %i.t = call i32 @ares_socket_connect(ptr noundef %0, i32 noundef %i.s, i32 noundef 0, ptr noundef nonnull %i.m, i32 noundef %i.p) #8
+  %i.t = call i32 @ares_socket_connect(ptr noundef %0, i32 noundef %i.s, i32 noundef 0, ptr noundef nonnull %i.m, i32 noundef %i.p) #7
   %or.cond.i = icmp ugt i32 %i.t, 1
   br i1 %or.cond.i, label %.sink.split, label %bb.g
 
@@ -88,30 +88,30 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.g
   %i.w = load i32, ptr %i.a, align 4, !tbaa !25
   %i.x = load ptr, ptr %i.i, align 8, !tbaa !44
-  %i.y = call i32 %i.u(i32 noundef %i.w, ptr noundef nonnull %i.n, ptr noundef nonnull %i.b, ptr noundef %i.x) #8, !inline_history !22
+  %i.y = call i32 %i.u(i32 noundef %i.w, ptr noundef nonnull %i.n, ptr noundef nonnull %i.b, ptr noundef %i.x) #7, !inline_history !22
   %.not19.i = icmp eq i32 %i.y, 0
   br i1 %.not19.i, label %.sink.split, label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
   %i.z = load i32, ptr %i.a, align 4, !tbaa !25
-  call void @ares_socket_close(ptr noundef nonnull %0, i32 noundef %i.z) #8
+  call void @ares_socket_close(ptr noundef nonnull %0, i32 noundef %i.z) #7
   br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.e, %bb.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #8
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
   br label %._crit_edge.thread.sink.split
 
 .sink.split:                                      ; preds = %bb.h, %bb.f
   %.ph = phi i32 [ 0, %bb.f ], [ 1, %bb.h ]
   %i.aa = load i32, ptr %i.a, align 4, !tbaa !25
-  call void @ares_socket_close(ptr noundef %0, i32 noundef %i.aa) #8
+  call void @ares_socket_close(ptr noundef %0, i32 noundef %i.aa) #7
   br label %bb.j
 
 bb.j:                                             ; preds = %.sink.split, %bb.c, %bb.e
   %i.ab = phi i32 [ 0, %bb.e ], [ 0, %bb.c ], [ %.ph, %.sink.split ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #8
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
   %i.ac = getelementptr inbounds nuw i8, ptr %i.j, i64 8
   store i32 %i.ab, ptr %i.ac, align 8, !tbaa !20
   %i.ad = add nuw i64 %.057, 1
@@ -120,7 +120,7 @@ bb.j:                                             ; preds = %.sink.split, %bb.c,
   br i1 %exitcond.not, label %bb.k, label %bb.c
 
 bb.k:                                             ; preds = %bb.j
-  call void @qsort(ptr noundef nonnull %i.g, i64 noundef %i.d, i64 noundef 48, ptr noundef nonnull @rfc6724_compare) #8
+  call void @qsort(ptr noundef nonnull %i.g, i64 noundef %i.d, i64 noundef 48, ptr noundef nonnull @rfc6724_compare) #7
   %i.af = load ptr, ptr %i.g, align 8, !tbaa !14  ; 3 uses
   store ptr %i.af, ptr %i.c, align 8, !tbaa !24
   %.not64 = icmp eq i64 %.04154, 0
@@ -196,7 +196,7 @@ bb.k:                                             ; preds = %bb.j
 
 ._crit_edge.thread.sink.split:                    ; preds = %.loopexit, %._crit_edge62
   %.044.ph = phi i32 [ 0, %._crit_edge62 ], [ 4, %.loopexit ]
-  call void @ares_free(ptr noundef nonnull %i.g) #8
+  call void @ares_free(ptr noundef nonnull %i.g) #7
   br label %._crit_edge.thread
 
 ._crit_edge.thread:                               ; preds = %._crit_edge.thread.sink.split, %bb.a, %bb.b, %._crit_edge
@@ -211,11 +211,10 @@ declare ptr @ares_malloc(i64 noundef) local_unnamed_addr #2
 
 declare void @ares_free(ptr noundef) local_unnamed_addr #2
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #3
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #2
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define internal i32 @rfc6724_compare(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #4 {
+define internal i32 @rfc6724_compare(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #3 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load i32, ptr %i.a, align 8, !tbaa !20   ; 3 uses
@@ -618,7 +617,7 @@ declare i32 @ares_socket_connect(ptr noundef, i32 noundef, i32 noundef, ptr noun
 declare void @ares_socket_close(ptr noundef, i32 noundef) local_unnamed_addr #2
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: read) uwtable
-define internal fastcc i64 @common_prefix_len(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) unnamed_addr #5 {
+define internal fastcc i64 @common_prefix_len(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) unnamed_addr #4 {
 bb.a:
   %i.a = load i8, ptr %0, align 1, !tbaa !21      ; 2 uses
   %i.b = load i8, ptr %1, align 1, !tbaa !21      ; 2 uses
@@ -789,20 +788,19 @@ bb.i:                                             ; preds = %bb.h, %bb.g, %bb.f,
 }
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.bswap.i32(i32) #6
+declare i32 @llvm.bswap.i32(i32) #5
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #7
+declare void @llvm.assume(i1 noundef) #6
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #2 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #3 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #4 = { nofree norecurse nosync nounwind memory(read, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #5 = { nofree norecurse nosync nounwind memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #7 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #8 = { nounwind }
+attributes #3 = { nofree norecurse nosync nounwind memory(read, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #4 = { nofree norecurse nosync nounwind memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #5 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #6 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #7 = { nounwind }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}

@@ -42,12 +42,12 @@ bb.a:
   %7 = alloca %struct.JPEGReadContext, align 8    ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store volatile i32 0, ptr %i.a, align 4, !tbaa !50
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #17
-  call void @llvm.lifetime.start.p0(ptr nonnull %6) #17
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #16
+  call void @llvm.lifetime.start.p0(ptr nonnull %6) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   store volatile ptr null, ptr %i.b, align 8, !tbaa !51
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #17
-  call void @llvm.lifetime.start.p0(ptr nonnull %7) #17
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #16
+  call void @llvm.lifetime.start.p0(ptr nonnull %7) #16
   %i.d = icmp eq ptr %0, null
   %i.e = icmp eq i64 %1, 0
   %or.cond = or i1 %i.d, %i.e
@@ -62,21 +62,21 @@ bb.b:                                             ; preds = %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %7, i64 64
   store i64 %1, ptr %i.h, align 8, !tbaa !15
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(656) %5, i8 0, i64 656, i1 false)
-  %i.i = call ptr @jpeg_std_error(ptr noundef nonnull %6) #17
+  %i.i = call ptr @jpeg_std_error(ptr noundef nonnull %6) #16
   store volatile ptr %i.i, ptr %5, align 8, !tbaa !38
   store ptr @my_error_exit, ptr %6, align 8, !tbaa !52
   %i.j = getelementptr inbounds nuw i8, ptr %6, i64 168
-  %i.k = call i32 @_setjmp(ptr noundef nonnull %i.j) #18
+  %i.k = call i32 @_setjmp(ptr noundef nonnull %i.j) #17
   %.not = icmp eq i32 %i.k, 0
   br i1 %.not, label %bb.c, label %.loopexit
 
 .loopexit:                                        ; preds = %.lr.ph, %bb.h, %bb.f, %bb.g, %bb.e, %bb.b, %bb.l
-  call void @MetadataFree(ptr noundef %4) #17
-  call void @jpeg_destroy_decompress(ptr noundef nonnull %5) #17
+  call void @MetadataFree(ptr noundef %4) #16
+  call void @jpeg_destroy_decompress(ptr noundef nonnull %5) #16
   br label %bb.o
 
 bb.c:                                             ; preds = %bb.b
-  call void @jpeg_CreateDecompress(ptr noundef nonnull %5, i32 noundef 80, i64 noundef 656) #17
+  call void @jpeg_CreateDecompress(ptr noundef nonnull %5, i32 noundef 80, i64 noundef 656) #16
   %i.l = getelementptr inbounds nuw i8, ptr %5, i64 40
   store volatile ptr %7, ptr %i.l, align 8, !tbaa !41
   %i.m = getelementptr inbounds nuw i8, ptr %7, i64 16
@@ -94,17 +94,17 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not40, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  call void @jpeg_save_markers(ptr noundef nonnull %5, i32 noundef 225, i32 noundef 65535) #17
-  call void @jpeg_save_markers(ptr noundef nonnull %5, i32 noundef 226, i32 noundef 65535) #17
+  call void @jpeg_save_markers(ptr noundef nonnull %5, i32 noundef 225, i32 noundef 65535) #16
+  call void @jpeg_save_markers(ptr noundef nonnull %5, i32 noundef 226, i32 noundef 65535) #16
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
-  %i.r = call i32 @jpeg_read_header(ptr noundef nonnull %5, i32 noundef 1) #17 ; 0 uses
+  %i.r = call i32 @jpeg_read_header(ptr noundef nonnull %5, i32 noundef 1) #16 ; 0 uses
   %i.s = getelementptr inbounds nuw i8, ptr %5, i64 64
   store volatile i32 2, ptr %i.s, align 8, !tbaa !58
   %i.t = getelementptr inbounds nuw i8, ptr %5, i64 100
   store volatile i32 1, ptr %i.t, align 4, !tbaa !59
-  %i.u = call i32 @jpeg_start_decompress(ptr noundef nonnull %5) #17 ; 0 uses
+  %i.u = call i32 @jpeg_start_decompress(ptr noundef nonnull %5) #16 ; 0 uses
   %i.v = getelementptr inbounds nuw i8, ptr %5, i64 148 ; 2 uses
   %i.w = load volatile i32, ptr %i.v, align 4, !tbaa !60
   %.not41 = icmp eq i32 %i.w, 3
@@ -127,13 +127,13 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.f
   %i.ai = sext i32 %i.aa to i64                   ; 2 uses
-  %i.aj = call i32 @ImgIoUtilCheckSizeArgumentsOverflow(i64 noundef %i.af, i64 noundef %i.ai) #17
+  %i.aj = call i32 @ImgIoUtilCheckSizeArgumentsOverflow(i64 noundef %i.af, i64 noundef %i.ai) #16
   %.not43 = icmp eq i32 %i.aj, 0
   br i1 %.not43, label %.loopexit, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.ak = mul nsw i64 %i.af, %i.ai
-  %i.al = call noalias ptr @malloc(i64 noundef %i.ak) #19
+  %i.al = call noalias ptr @malloc(i64 noundef %i.ak) #18
   store volatile ptr %i.al, ptr %i.b, align 8, !tbaa !51
   %.0..0..0..0. = load volatile ptr, ptr %i.b, align 8, !tbaa !51
   %i.am = icmp eq ptr %.0..0..0..0., null
@@ -149,7 +149,7 @@ bb.i:                                             ; preds = %bb.h
   br i1 %i.aq, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.i, %bb.j
-  %i.ar = call i32 @jpeg_read_scanlines(ptr noundef nonnull %5, ptr noundef nonnull %i.c, i32 noundef 1) #17
+  %i.ar = call i32 @jpeg_read_scanlines(ptr noundef nonnull %5, ptr noundef nonnull %i.c, i32 noundef 1) #16
   %.not46 = icmp eq i32 %i.ar, 1
   br i1 %.not46, label %bb.j, label %.loopexit
 
@@ -174,18 +174,18 @@ bb.k:                                             ; preds = %._crit_edge
 
 bb.l:                                             ; preds = %bb.k
   %i.ay = load ptr, ptr @stderr, align 8, !tbaa !44
-  %fwrite = call i64 @fwrite(ptr nonnull @.str, i64 32, i64 1, ptr %i.ay) #20 ; 0 uses
+  %fwrite = call i64 @fwrite(ptr nonnull @.str, i64 32, i64 1, ptr %i.ay) #19 ; 0 uses
   br label %.loopexit
 
 bb.m:                                             ; preds = %bb.k, %._crit_edge
-  %i.az = call i32 @jpeg_finish_decompress(ptr noundef nonnull %5) #17 ; 0 uses
-  call void @jpeg_destroy_decompress(ptr noundef nonnull %5) #17
+  %i.az = call i32 @jpeg_finish_decompress(ptr noundef nonnull %5) #16 ; 0 uses
+  call void @jpeg_destroy_decompress(ptr noundef nonnull %5) #16
   %i.ba = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   store i32 %i.y, ptr %i.ba, align 8, !tbaa !66
   %i.bb = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 2 uses
   store i32 %i.aa, ptr %i.bb, align 4, !tbaa !67
   %.0..0..0..0.5 = load volatile ptr, ptr %i.b, align 8, !tbaa !51
-  %i.bc = call i32 @WebPPictureImportRGB(ptr noundef %2, ptr noundef %.0..0..0..0.5, i32 noundef %i.ag) #17
+  %i.bc = call i32 @WebPPictureImportRGB(ptr noundef %2, ptr noundef %.0..0..0..0.5, i32 noundef %i.ag) #16
   store volatile i32 %i.bc, ptr %i.a, align 4, !tbaa !50
   %.0..0..0..0.17 = load volatile i32, ptr %i.a, align 4, !tbaa !50
   %.not45 = icmp eq i32 %.0..0..0..0.17, 0
@@ -194,22 +194,22 @@ bb.m:                                             ; preds = %bb.k, %._crit_edge
 bb.n:                                             ; preds = %bb.m
   store i32 0, ptr %i.ba, align 8, !tbaa !66
   store i32 0, ptr %i.bb, align 4, !tbaa !67
-  call void @MetadataFree(ptr noundef %4) #17
+  call void @MetadataFree(ptr noundef %4) #16
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.m, %bb.n, %.loopexit
   %.0..0..0..0.6 = load volatile ptr, ptr %i.b, align 8, !tbaa !51
-  call void @free(ptr noundef %.0..0..0..0.6) #17
+  call void @free(ptr noundef %.0..0..0..0.6) #16
   %.0..0..0..0.18 = load volatile i32, ptr %i.a, align 4, !tbaa !50
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.a, %bb.o
   %.0 = phi i32 [ %.0..0..0..0.18, %bb.o ], [ 0, %bb.a ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %7) #17
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #17
+  call void @llvm.lifetime.end.p0(ptr nonnull %7) #16
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
-  call void @llvm.lifetime.end.p0(ptr nonnull %6) #17
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #17
+  call void @llvm.lifetime.end.p0(ptr nonnull %6) #16
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   ret i32 %.0
 }
@@ -229,11 +229,11 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 40
   %i.c = load i32, ptr %i.b, align 8, !tbaa !70
   %i.d = load ptr, ptr @stderr, align 8, !tbaa !44
-  %fwrite = tail call i64 @fwrite(ptr nonnull @.str.1, i64 15, i64 1, ptr %i.d) #20 ; 0 uses
+  %fwrite = tail call i64 @fwrite(ptr nonnull @.str.1, i64 15, i64 1, ptr %i.d) #19 ; 0 uses
   %i.e = load ptr, ptr %0, align 8, !tbaa !69
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !71
-  tail call void %i.g(ptr noundef nonnull %0) #17
+  tail call void %i.g(ptr noundef nonnull %0) #16
   switch i32 %i.c, label %bb.c [
     i32 43, label %bb.b
     i32 36, label %bb.b
@@ -241,12 +241,12 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a, %bb.a
   %i.h = load ptr, ptr @stderr, align 8, !tbaa !44
-  %fwrite7 = tail call i64 @fwrite(ptr nonnull @.str.2, i64 55, i64 1, ptr %i.h) #20 ; 0 uses
+  %fwrite7 = tail call i64 @fwrite(ptr nonnull @.str.2, i64 55, i64 1, ptr %i.h) #19 ; 0 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 168
-  tail call void @longjmp(ptr noundef nonnull %i.i, i32 noundef 1) #21
+  tail call void @longjmp(ptr noundef nonnull %i.i, i32 noundef 1) #20
   unreachable
 }
 
@@ -275,7 +275,7 @@ define internal fastcc range(i32 0, 2) i32 @ExtractMetadataFromJPEG(ptr nofree n
 bb.a:
   %2 = alloca [255 x %struct.ICCPSegment], align 16 ; 9 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #17
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(6120) %2, i8 0, i64 6120, i1 false)
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 400 ; 2 uses
   %.066111.i = load ptr, ptr %i.b, align 8, !tbaa !75 ; 3 uses
@@ -331,7 +331,7 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d
   %i.ad = load ptr, ptr @stderr, align 8, !tbaa !44
   %i.ae = trunc nuw i64 %i.aa to i32
-  %i.af = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.ad, ptr noundef nonnull @.str.6, i32 noundef %i.ae, i32 noundef %i.w, i32 noundef %i.z) #22 ; 0 uses
+  %i.af = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.ad, ptr noundef nonnull @.str.6, i32 noundef %i.ae, i32 noundef %i.w, i32 noundef %i.z) #21 ; 0 uses
   br label %.loopexit.sink.split
 
 bb.f:                                             ; preds = %bb.d
@@ -344,7 +344,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.g
   %i.ah = load ptr, ptr @stderr, align 8, !tbaa !44
-  %i.ai = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.ah, ptr noundef nonnull @.str.7, i32 noundef %.074113.i, i32 noundef %i.z) #22 ; 0 uses
+  %i.ai = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.ah, ptr noundef nonnull @.str.7, i32 noundef %.074113.i, i32 noundef %i.z) #21 ; 0 uses
   br label %.loopexit.sink.split
 
 bb.i:                                             ; preds = %bb.g, %bb.f
@@ -358,7 +358,7 @@ bb.i:                                             ; preds = %bb.g, %bb.f
 
 bb.j:                                             ; preds = %bb.i
   %i.an = load ptr, ptr @stderr, align 8, !tbaa !44
-  %i.ao = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.an, ptr noundef nonnull @.str.8, i32 noundef %i.w) #22 ; 0 uses
+  %i.ao = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.an, ptr noundef nonnull @.str.8, i32 noundef %i.w) #21 ; 0 uses
   br label %.loopexit.sink.split
 
 bb.k:                                             ; preds = %bb.i
@@ -392,7 +392,7 @@ bb.m:                                             ; preds = %._crit_edge.i
 
 bb.n:                                             ; preds = %bb.m
   %i.av = load ptr, ptr @stderr, align 8, !tbaa !44
-  %i.aw = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.av, ptr noundef nonnull @.str.9, i32 noundef %.273.i, i32 noundef %.3.i) #22 ; 0 uses
+  %i.aw = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.av, ptr noundef nonnull @.str.9, i32 noundef %.273.i, i32 noundef %.3.i) #21 ; 0 uses
   br label %.loopexit.sink.split
 
 bb.o:                                             ; preds = %bb.m
@@ -401,13 +401,13 @@ bb.o:                                             ; preds = %bb.m
 
 bb.p:                                             ; preds = %bb.o
   %i.ax = load ptr, ptr @stderr, align 8, !tbaa !44
-  %i.ay = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.ax, ptr noundef nonnull @.str.10, i32 noundef %.273.i, i32 noundef %.377.i) #22 ; 0 uses
+  %i.ay = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.ax, ptr noundef nonnull @.str.10, i32 noundef %.273.i, i32 noundef %.377.i) #21 ; 0 uses
   br label %.loopexit.sink.split
 
 bb.q:                                             ; preds = %bb.o
   %i.az = zext nneg i32 %.377.i to i64            ; 3 uses
-  call void @qsort(ptr noundef nonnull %2, i64 noundef %i.az, i64 noundef 24, ptr noundef nonnull @CompareICCPSegments) #17
-  %i.ba = call noalias ptr @malloc(i64 noundef %.2.i) #19 ; 2 uses
+  call void @qsort(ptr noundef nonnull %2, i64 noundef %i.az, i64 noundef 24, ptr noundef nonnull @CompareICCPSegments) #16
+  %i.ba = call noalias ptr @malloc(i64 noundef %.2.i) #18 ; 2 uses
   store ptr %i.ba, ptr %i.a, align 8, !tbaa !84
   %i.bb = icmp eq ptr %i.ba, null
   br i1 %i.bb, label %.loopexit.sink.split, label %.lr.ph124.preheader.i
@@ -475,7 +475,7 @@ bb.q:                                             ; preds = %bb.o
 
 .loopexit47:                                      ; preds = %.loopexit47.loopexit, %._crit_edge.i
   %.03160 = phi ptr [ %.03160.pre, %.loopexit47.loopexit ], [ %.066111.i, %._crit_edge.i ] ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #17
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #16
   %.not3861 = icmp eq ptr %.03160, null
   br i1 %.not3861, label %.loopexit, label %.preheader.preheader
 
@@ -519,13 +519,13 @@ bb.t:                                             ; preds = %bb.s
 bb.u:                                             ; preds = %bb.t
   %i.cv = getelementptr inbounds nuw i8, ptr %i.ck, i64 6
   %i.cw = add nsw i64 %i.ci, -6
-  %i.cx = call i32 @MetadataCopy(ptr noundef nonnull %i.cv, i64 noundef %i.cw, ptr noundef nonnull %1) #17
+  %i.cx = call i32 @MetadataCopy(ptr noundef nonnull %i.cv, i64 noundef %i.cw, ptr noundef nonnull %1) #16
   %.not41.not = icmp eq i32 %i.cx, 0
   br i1 %.not41.not, label %.loopexit, label %.critedge
 
 bb.v:                                             ; preds = %bb.t
   %i.cy = load ptr, ptr @stderr, align 8, !tbaa !44
-  %i.cz = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.cy, ptr noundef nonnull @.str.5, ptr noundef nonnull @.str.3) #22 ; 0 uses
+  %i.cz = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.cy, ptr noundef nonnull @.str.5, ptr noundef nonnull @.str.3) #21 ; 0 uses
   br label %.critedge
 
 .critedge:                                        ; preds = %bb.v, %bb.u, %bb.r, %bb.s
@@ -559,13 +559,13 @@ bb.y:                                             ; preds = %bb.x
 
 bb.z:                                             ; preds = %bb.y
   %i.dp = load ptr, ptr @stderr, align 8, !tbaa !44
-  %i.dq = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.dp, ptr noundef nonnull @.str.5, ptr noundef nonnull @.str.4) #22 ; 0 uses
+  %i.dq = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.dp, ptr noundef nonnull @.str.5, ptr noundef nonnull @.str.4) #21 ; 0 uses
   br label %.critedge.1
 
 bb.aa:                                            ; preds = %bb.y
   %i.dr = getelementptr inbounds nuw i8, ptr %i.de, i64 29
   %i.ds = add nsw i64 %i.dc, -29
-  %i.dt = call i32 @MetadataCopy(ptr noundef nonnull %i.dr, i64 noundef %i.ds, ptr noundef nonnull %i.cb) #17
+  %i.dt = call i32 @MetadataCopy(ptr noundef nonnull %i.dr, i64 noundef %i.ds, ptr noundef nonnull %i.cb) #16
   %.not41.not.1 = icmp eq i32 %i.dt, 0
   br i1 %.not41.not.1, label %.loopexit, label %.critedge.1
 
@@ -576,7 +576,7 @@ bb.aa:                                            ; preds = %bb.y
 
 .loopexit.sink.split:                             ; preds = %bb.j, %bb.h, %bb.p, %bb.n, %bb.q, %bb.e, %bb.a
   %.7.ph = phi i32 [ 1, %bb.a ], [ 0, %bb.e ], [ 0, %bb.q ], [ 0, %bb.n ], [ 0, %bb.p ], [ 0, %bb.h ], [ 0, %bb.j ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #17
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #16
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.critedge.1, %bb.u, %bb.aa, %.loopexit.sink.split, %.loopexit47
@@ -622,7 +622,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 40
   store i32 36, ptr %i.b, align 8, !tbaa !86
   %i.c = load ptr, ptr %i.a, align 8, !tbaa !87
-  tail call void %i.c(ptr noundef nonnull %0) #17
+  tail call void %i.c(ptr noundef nonnull %0) #16
   ret i32 0
 }
 
@@ -654,11 +654,10 @@ declare void @jpeg_save_markers(ptr noundef, i32 noundef, i32 noundef) local_unn
 
 declare i32 @MetadataCopy(ptr noundef, i64 noundef, ptr noundef) local_unnamed_addr #3
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #12
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define internal i32 @CompareICCPSegments(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #13 {
+define internal i32 @CompareICCPSegments(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #12 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.b = load i32, ptr %i.a, align 8, !tbaa !46
@@ -672,16 +671,16 @@ bb.a:
 declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #1
 
 ; Function Attrs: nofree nounwind
-declare noundef i64 @fwrite(ptr noundef readonly captures(none), i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #14
+declare noundef i64 @fwrite(ptr noundef readonly captures(none), i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #13
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umin.i64(i64, i64) #15
+declare i64 @llvm.umin.i64(i64, i64) #14
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.smax.i32(i32, i32) #15
+declare i32 @llvm.smax.i32(i32, i32) #14
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #16
+declare void @llvm.assume(i1 noundef) #15
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
@@ -695,17 +694,16 @@ attributes #8 = { mustprogress nounwind willreturn allockind("free") memory(argm
 attributes #9 = { noreturn nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #10 = { mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #11 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #12 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #13 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #14 = { nofree nounwind }
-attributes #15 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #16 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #17 = { nounwind }
-attributes #18 = { nounwind returns_twice }
-attributes #19 = { nounwind allocsize(0) }
-attributes #20 = { cold }
-attributes #21 = { noreturn nounwind }
-attributes #22 = { cold nounwind }
+attributes #12 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #13 = { nofree nounwind }
+attributes #14 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #15 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #16 = { nounwind }
+attributes #17 = { nounwind returns_twice }
+attributes #18 = { nounwind allocsize(0) }
+attributes #19 = { cold }
+attributes #20 = { noreturn nounwind }
+attributes #21 = { cold nounwind }
 
 !llvm.module.flags = !{!0, !1, !2}
 !llvm.ident = !{!3}

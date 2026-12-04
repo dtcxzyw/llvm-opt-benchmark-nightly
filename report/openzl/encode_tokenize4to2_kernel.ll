@@ -22,7 +22,7 @@ bb.a:
   br i1 %i.b, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  tail call void (ptr, ptr, i32, ptr, ...) @ZL_LOG_func(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.ZS_tokenize4to2_encode, i32 noundef 142, ptr noundef nonnull @.str.1) #9
+  tail call void (ptr, ptr, i32, ptr, ...) @ZL_LOG_func(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.ZS_tokenize4to2_encode, i32 noundef 142, ptr noundef nonnull @.str.1) #8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -30,17 +30,17 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   br i1 %i.c, label %bb.y, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  call void @llvm.lifetime.start.p0(ptr nonnull %7) #9
-  call void @ZL_estimateCardinality_fixed(ptr dead_on_unwind nonnull writable sret(%struct.ZL_CardinalityEstimate) align 8 %7, ptr noundef %4, i64 noundef range(i64 1, 0) %5, i64 noundef 4, i64 noundef 65536) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %7) #8
+  call void @ZL_estimateCardinality_fixed(ptr dead_on_unwind nonnull writable sret(%struct.ZL_CardinalityEstimate) align 8 %7, ptr noundef %4, i64 noundef range(i64 1, 0) %5, i64 noundef 4, i64 noundef 65536) #8
   %i.d = getelementptr inbounds nuw i8, ptr %7, i64 16
   %i.e = load i64, ptr %i.d, align 8, !tbaa !20
   %i.f = trunc i64 %i.e to i32
   %i.g = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.f, i1 false) ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %7) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %7) #8
   %i.h = sub nuw nsw i32 33, %i.g                 ; 2 uses
   %i.i = zext nneg i32 %i.h to i64                ; 2 uses
   %i.j = shl nuw nsw i64 8, %i.i
-  %i.k = call noalias ptr @calloc(i64 noundef 1, i64 noundef %i.j) #10 ; 13 uses
+  %i.k = call noalias ptr @calloc(i64 noundef 1, i64 noundef %i.j) #9 ; 13 uses
   %i.l = add nuw nsw i32 %i.g, 31
   %i.m = zext nneg i32 %i.l to i64                ; 3 uses
   %notmask.i = shl nsw i32 -1, %i.h
@@ -165,7 +165,7 @@ insertSymbol.exit:                                ; preds = %bb.j, %bb.k, %bb.m,
 
 bb.o:                                             ; preds = %writeAlphabet.exit
   %i.bj = zext i32 %.sroa.0.3 to i64              ; 2 uses
-  call void @qsort(ptr noundef %2, i64 noundef %i.bj, i64 noundef 4, ptr noundef nonnull @cmp4) #9
+  call void @qsort(ptr noundef %2, i64 noundef %i.bj, i64 noundef 4, ptr noundef nonnull @cmp4) #8
   %.not = icmp eq i32 %.sroa.0.3, 0
   br i1 %.not, label %.preheader.preheader, label %.lr.ph
 
@@ -310,13 +310,13 @@ insertSymbol.exit53:                              ; preds = %bb.r, %bb.s, %bb.u,
 
 .loopexit:                                        ; preds = %insertSymbol.exit53, %writeAlphabet.exit
   %.sroa.0.2 = phi i32 [ %.sroa.0.3, %writeAlphabet.exit ], [ %.sroa.0.4, %insertSymbol.exit53 ] ; 2 uses
-  call void @free(ptr noundef %i.k) #9
+  call void @free(ptr noundef %i.k) #8
   %i.dz = load i32, ptr @ZL_g_logLevel, align 4, !tbaa !11
   %i.ea = icmp sgt i32 %i.dz, 255
   br i1 %i.ea, label %bb.w, label %bb.x
 
 bb.w:                                             ; preds = %.loopexit
-  call void (ptr, ptr, i32, ptr, ...) @ZL_LOG_func(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.ZS_tokenize4to2_encode, i32 noundef 185, ptr noundef nonnull @.str.2, i32 noundef %.sroa.0.2) #9
+  call void (ptr, ptr, i32, ptr, ...) @ZL_LOG_func(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.ZS_tokenize4to2_encode, i32 noundef 185, ptr noundef nonnull @.str.2, i32 noundef %.sroa.0.2) #8
   br label %bb.x
 
 bb.x:                                             ; preds = %.loopexit, %bb.w
@@ -339,11 +339,10 @@ declare noalias noundef ptr @calloc(i64 noundef, i64 noundef) local_unnamed_addr
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #2
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #4
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #1
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define internal range(i32 -1, 2) i32 @cmp4(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #5 {
+define internal range(i32 -1, 2) i32 @cmp4(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #4 {
 bb.a:
   %i.a = load i32, ptr %0, align 4, !tbaa !11
   %i.b = load i32, ptr %1, align 4, !tbaa !11
@@ -352,30 +351,29 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite)
-declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #6
+declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #5
 
 declare void @ZL_estimateCardinality_fixed(ptr dead_on_unwind writable sret(%struct.ZL_CardinalityEstimate) align 8, ptr noundef, i64 noundef, i64 noundef, i64 noundef) local_unnamed_addr #1
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.ctlz.i32(i32, i1 immarg) #7
+declare i32 @llvm.ctlz.i32(i32, i1 immarg) #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.fshl.i64(i64, i64, i64) #8
+declare i64 @llvm.fshl.i64(i64, i64, i64) #7
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare range(i32 -1, 2) i32 @llvm.ucmp.i32.i32(i32, i32) #8
+declare range(i32 -1, 2) i32 @llvm.ucmp.i32.i32(i32, i32) #7
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #2 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #3 = { mustprogress nofree nounwind willreturn allockind("alloc,zeroed") allocsize(0,1) memory(inaccessiblemem: readwrite, errnomem: write) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #4 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #5 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #8 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #9 = { nounwind }
-attributes #10 = { nounwind allocsize(0,1) }
+attributes #4 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #5 = { mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #6 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #7 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #8 = { nounwind }
+attributes #9 = { nounwind allocsize(0,1) }
 
 !llvm.module.flags = !{!0, !1, !2, !3, !4}
 !llvm.ident = !{!5}

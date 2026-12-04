@@ -134,7 +134,7 @@ bb.a:
 define ptr @mqs_version_string() local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 3 uses
-  %i.b = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef @mqs_version_str, i64 noundef 255, ptr noundef @.str) #7
+  %i.b = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef @mqs_version_str, i64 noundef 255, ptr noundef @.str) #6
   store i32 %i.b, ptr %i.a, align 4
   %i.c = load i32, ptr %i.a, align 4
   %i.d = sext i32 %i.c to i64
@@ -537,7 +537,7 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   %59 = getelementptr inbounds nuw %struct.communicator_t, ptr %i.fx, i32 0, i32 4
   %60 = getelementptr inbounds nuw %struct.mqs_communicator, ptr %59, i32 0, i32 3
   %i.fy = getelementptr inbounds nuw [64 x i8], ptr %60, i64 0, i64 0
-  %i.fz = call i64 @strlen(ptr noundef %i.fy) #8
+  %i.fz = call i64 @strlen(ptr noundef %i.fy) #7
   store i64 %i.fz, ptr %i.s, align 8
   %i.ga = load ptr, ptr %i.g, align 8
   %61 = getelementptr inbounds nuw %struct.communicator_t, ptr %i.ga, i32 0, i32 4
@@ -940,13 +940,13 @@ bb.r:                                             ; preds = %bb.q
   %70 = getelementptr inbounds nuw %struct.mqs_pending_operation, ptr %i.gt, i32 0, i32 5
   %i.gu = load i64, ptr %70, align 8
   %i.gv = trunc i64 %i.gu to i32
-  %i.gw = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef %i.gs, i64 noundef 64, ptr noundef @.str.56, i32 noundef %i.gv) #7 ; 0 uses
+  %i.gw = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef %i.gs, i64 noundef 64, ptr noundef @.str.56, i32 noundef %i.gv) #6 ; 0 uses
   %i.gx = load ptr, ptr %i.d, align 8
   %71 = getelementptr inbounds nuw %struct.mqs_pending_operation, ptr %i.gx, i32 0, i32 12
   %i.gy = getelementptr inbounds nuw [5 x [64 x i8]], ptr %71, i64 0, i64 2
   %i.gz = getelementptr inbounds nuw [64 x i8], ptr %i.gy, i64 0, i64 0
   %i.ha = getelementptr inbounds nuw [64 x i8], ptr %i.q, i64 0, i64 0
-  %i.hb = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef %i.gz, i64 noundef 64, ptr noundef @.str.57, ptr noundef %i.ha) #7 ; 0 uses
+  %i.hb = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef %i.gz, i64 noundef 64, ptr noundef @.str.57, ptr noundef %i.ha) #6 ; 0 uses
   br label %bb.t
 
 bb.s:                                             ; preds = %bb.q
@@ -955,7 +955,7 @@ bb.s:                                             ; preds = %bb.q
   %i.he = getelementptr inbounds nuw [64 x i8], ptr %i.q, i64 0, i64 %i.hd
   store i8 0, ptr %i.he, align 1
   %i.hf = getelementptr inbounds nuw [64 x i8], ptr %i.q, i64 0, i64 0
-  %i.hg = call i64 @strlen(ptr noundef %i.hf) #8
+  %i.hg = call i64 @strlen(ptr noundef %i.hf) #7
   store i64 %i.hg, ptr %i.s, align 8
   %i.hh = getelementptr inbounds nuw [64 x i8], ptr %i.q, i64 0, i64 0
   %i.hi = load i64, ptr %i.s, align 8
@@ -994,7 +994,7 @@ bb.u:                                             ; preds = %bb.t
   %i.ic = getelementptr inbounds nuw [5 x [64 x i8]], ptr %76, i64 0, i64 0
   %i.id = getelementptr inbounds nuw [64 x i8], ptr %i.ic, i64 0, i64 0
   %i.ie = load i64, ptr %i.h, align 8
-  %i.if = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef %i.id, i64 noundef 64, ptr noundef @.str.58, i64 noundef %i.ie) #7 ; 0 uses
+  %i.if = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef %i.id, i64 noundef 64, ptr noundef @.str.58, i64 noundef %i.ie) #6 ; 0 uses
   %i.ig = load ptr, ptr %i.b, align 8
   %i.ih = load i64, ptr %i.h, align 8
   %i.ii = load ptr, ptr %i.g, align 8
@@ -1062,7 +1062,7 @@ bb.w:                                             ; preds = %bb.v
   %i.jq = getelementptr inbounds nuw [5 x [64 x i8]], ptr %92, i64 0, i64 0
   %i.jr = getelementptr inbounds nuw [64 x i8], ptr %i.jq, i64 0, i64 0
   %i.js = load i64, ptr %i.h, align 8
-  %i.jt = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef %i.jr, i64 noundef 64, ptr noundef @.str.59, i64 noundef %i.js) #7 ; 0 uses
+  %i.jt = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef %i.jr, i64 noundef 64, ptr noundef @.str.59, i64 noundef %i.js) #6 ; 0 uses
   %i.ju = load ptr, ptr %i.b, align 8
   %i.jv = load i64, ptr %i.h, align 8
   %i.jw = load ptr, ptr %i.g, align 8
@@ -1155,7 +1155,7 @@ bb.z:                                             ; preds = %bb.v
   %i.ls = getelementptr inbounds nuw [5 x [64 x i8]], ptr %117, i64 0, i64 0
   %i.lt = getelementptr inbounds nuw [64 x i8], ptr %i.ls, i64 0, i64 0
   %i.lu = load i64, ptr %i.h, align 8
-  %i.lv = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef %i.lt, i64 noundef 64, ptr noundef @.str.60, i64 noundef %i.lu) #7 ; 0 uses
+  %i.lv = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef %i.lt, i64 noundef 64, ptr noundef @.str.60, i64 noundef %i.lu) #6 ; 0 uses
   br label %bb.aa
 
 bb.aa:                                            ; preds = %bb.z, %bb.y
@@ -1171,7 +1171,7 @@ bb.ac:                                            ; preds = %bb.ab
   %118 = getelementptr inbounds nuw %struct.mqs_pending_operation, ptr %i.ly, i32 0, i32 12
   %i.lz = getelementptr inbounds nuw [5 x [64 x i8]], ptr %118, i64 0, i64 1
   %i.ma = getelementptr inbounds nuw [64 x i8], ptr %i.lz, i64 0, i64 0
-  %i.mb = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef %i.ma, i64 noundef 64, ptr noundef @.str.61) #7 ; 0 uses
+  %i.mb = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef %i.ma, i64 noundef 64, ptr noundef @.str.61) #6 ; 0 uses
   br label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac, %bb.ab
@@ -1574,8 +1574,7 @@ bb.ak:                                            ; preds = %bb.aj, %bb.l, %bb.g
 ; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read)
 declare i64 @strlen(ptr noundef captures(none)) local_unnamed_addr #5
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #6
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #2
 
 ; Function Attrs: noinline nounwind optnone uwtable
 define internal i32 @compare_comms(ptr noundef %0, ptr noundef %1) #0 {
@@ -1956,9 +1955,8 @@ attributes #2 = { "frame-pointer"="all" "no-trapping-math"="true" "stack-protect
 attributes #3 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
 attributes #4 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #5 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { nofree "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { nounwind }
-attributes #8 = { nounwind willreturn memory(read) }
+attributes #6 = { nounwind }
+attributes #7 = { nounwind willreturn memory(read) }
 
 !llvm.module.flags = !{!0, !1, !2, !3, !4}
 !llvm.ident = !{!5}

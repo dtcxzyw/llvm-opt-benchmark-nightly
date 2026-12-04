@@ -11,7 +11,7 @@ bb.a:
   %i.a = alloca [2 x i32], align 8                ; 4 uses
   %i.b = sext i32 %0 to i64                       ; 3 uses
   %i.c = mul nsw i64 %i.b, 12
-  %i.d = tail call noalias ptr @malloc(i64 noundef %i.c) #8 ; 18 uses
+  %i.d = tail call noalias ptr @malloc(i64 noundef %i.c) #7 ; 18 uses
   %.not.not = icmp eq i32 %0, 0
   br i1 %.not.not, label %.loopexit.thread, label %.lr.ph
 
@@ -23,7 +23,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.b ] ; 4 uses
   %.074 = phi i32 [ 0, %.lr.ph ], [ %i.r, %bb.b ] ; 3 uses
   %indvars96 = trunc i64 %indvars.iv to i32
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   %i.e = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %indvars.iv
   %i.f = load double, ptr %i.e, align 8, !tbaa !9
   %i.g = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %indvars.iv
@@ -35,12 +35,12 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   store <2 x i32> %i.l, ptr %i.a, align 8, !tbaa !7
   %i.m = sext i32 %.074 to i64
   %i.n = getelementptr inbounds [4 x i8], ptr %i.d, i64 %i.m
-  call void @hsfc2d(ptr noundef nonnull %i.a, i32 noundef 2, ptr noundef %i.n) #9
+  call void @hsfc2d(ptr noundef nonnull %i.a, i32 noundef 2, ptr noundef %i.n) #8
   %i.o = add i32 %.074, 2
   %i.p = zext i32 %i.o to i64
   %i.q = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.p
   store i32 %indvars96, ptr %i.q, align 4, !tbaa !7
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.r = add i32 %.074, 3
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
@@ -121,7 +121,7 @@ bb.c:                                             ; preds = %._crit_edge
   br i1 %niter.ncmp.1, label %.lr.ph87.preheader.loopexit109.unr-lcssa, label %.lr.ph78, !llvm.loop !15
 
 .loopexit.thread:                                 ; preds = %bb.a
-  tail call void @qsort(ptr noundef %i.d, i64 noundef %i.b, i64 noundef 12, ptr noundef nonnull @ui2comp) #9
+  tail call void @qsort(ptr noundef %i.d, i64 noundef %i.b, i64 noundef 12, ptr noundef nonnull @ui2comp) #8
   br label %._crit_edge88
 
 .lr.ph87.preheader.loopexit.unr-lcssa:            ; preds = %.lr.ph82
@@ -159,7 +159,7 @@ bb.c:                                             ; preds = %._crit_edge
   br label %.lr.ph87.preheader
 
 .lr.ph87.preheader:                               ; preds = %.lr.ph78.epil.preheader, %.lr.ph87.preheader.loopexit109.unr-lcssa, %.lr.ph82.epil.preheader, %.lr.ph87.preheader.loopexit.unr-lcssa, %bb.c
-  call void @qsort(ptr noundef nonnull %i.d, i64 noundef %i.b, i64 noundef 12, ptr noundef nonnull @ui2comp) #9
+  call void @qsort(ptr noundef nonnull %i.d, i64 noundef %i.b, i64 noundef 12, ptr noundef nonnull @ui2comp) #8
   %min.iters.check = icmp ult i32 %0, 17
   br i1 %min.iters.check, label %.lr.ph87.preheader108, label %vector.scevcheck
 
@@ -268,7 +268,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %exitcond99.not.1, label %._crit_edge88, label %.lr.ph87, !llvm.loop !17
 
 ._crit_edge88:                                    ; preds = %.lr.ph87.prol.loopexit, %.lr.ph87, %.loopexit.thread
-  call void @free(ptr noundef %i.d) #9
+  call void @free(ptr noundef %i.d) #8
   ret void
 }
 
@@ -283,11 +283,10 @@ declare void @hsfc2d(ptr noundef, i32 noundef, ptr noundef) local_unnamed_addr #
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #4
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define internal range(i32 -1, 2) i32 @ui2comp(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #5 !guid !19 {
+define internal range(i32 -1, 2) i32 @ui2comp(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #4 !guid !19 {
 bb.a:
   %i.a = load i32, ptr %0, align 4, !tbaa !7      ; 2 uses
   %i.b = load i32, ptr %1, align 4, !tbaa !7      ; 2 uses
@@ -318,7 +317,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c, %bb.b
 }
 
 ; Function Attrs: mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite)
-declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #6
+declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #5
 
 ; Function Attrs: nounwind uwtable
 define dso_local void @hsfc3sort(i32 noundef %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef readonly captures(none) %2, ptr nofree noundef readonly captures(none) %3, i32 noundef %4, ptr nofree noundef writeonly captures(none) %5, i32 noundef %6) local_unnamed_addr #0 !guid !26 {
@@ -326,7 +325,7 @@ bb.a:
   %i.a = alloca [3 x i32], align 8                ; 5 uses
   %i.b = sext i32 %0 to i64                       ; 3 uses
   %i.c = shl nsw i64 %i.b, 4
-  %i.d = tail call noalias ptr @malloc(i64 noundef %i.c) #8 ; 21 uses
+  %i.d = tail call noalias ptr @malloc(i64 noundef %i.c) #7 ; 21 uses
   %.not.not = icmp eq i32 %0, 0
   br i1 %.not.not, label %.loopexit.thread, label %.lr.ph
 
@@ -339,7 +338,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.b ] ; 5 uses
   %.0102 = phi i32 [ 0, %.lr.ph ], [ %i.w, %bb.b ] ; 3 uses
   %indvars132 = trunc i64 %indvars.iv to i32
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   %i.f = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %indvars.iv
   %i.g = load double, ptr %i.f, align 8, !tbaa !9
   %i.h = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %indvars.iv
@@ -356,12 +355,12 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   store i32 %i.q, ptr %i.e, align 8, !tbaa !7
   %i.r = sext i32 %.0102 to i64
   %i.s = getelementptr inbounds [4 x i8], ptr %i.d, i64 %i.r
-  call void @hsfc3d(ptr noundef nonnull %i.a, i32 noundef 3, ptr noundef %i.s) #9
+  call void @hsfc3d(ptr noundef nonnull %i.a, i32 noundef 3, ptr noundef %i.s) #8
   %i.t = or disjoint i32 %.0102, 3
   %i.u = zext i32 %i.t to i64
   %i.v = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.u
   store i32 %indvars132, ptr %i.v, align 4, !tbaa !7
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.w = add i32 %.0102, 4
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
@@ -487,7 +486,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %niter.ncmp.1, label %.lr.ph119.preheader.loopexit150.unr-lcssa, label %.lr.ph106, !llvm.loop !23
 
 .loopexit.thread:                                 ; preds = %bb.a
-  tail call void @qsort(ptr noundef %i.d, i64 noundef %i.b, i64 noundef 16, ptr noundef nonnull @ui3comp) #9
+  tail call void @qsort(ptr noundef %i.d, i64 noundef %i.b, i64 noundef 16, ptr noundef nonnull @ui3comp) #8
   br label %._crit_edge120
 
 .lr.ph119.preheader.loopexit.unr-lcssa:           ; preds = %.lr.ph114
@@ -546,7 +545,7 @@ bb.d:                                             ; preds = %bb.c
   br label %.lr.ph119.preheader
 
 .lr.ph119.preheader:                              ; preds = %.lr.ph106.epil.preheader, %.lr.ph119.preheader.loopexit150.unr-lcssa, %.lr.ph110.epil.preheader, %.lr.ph119.preheader.loopexit149.unr-lcssa, %.lr.ph114.epil.preheader, %.lr.ph119.preheader.loopexit.unr-lcssa, %bb.d
-  call void @qsort(ptr noundef nonnull %i.d, i64 noundef %i.b, i64 noundef 16, ptr noundef nonnull @ui3comp) #9
+  call void @qsort(ptr noundef nonnull %i.d, i64 noundef %i.b, i64 noundef 16, ptr noundef nonnull @ui3comp) #8
   %min.iters.check = icmp ult i32 %0, 17
   br i1 %min.iters.check, label %.lr.ph119.preheader148, label %vector.scevcheck
 
@@ -655,14 +654,14 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %exitcond136.not.1, label %._crit_edge120, label %.lr.ph119, !llvm.loop !25
 
 ._crit_edge120:                                   ; preds = %.lr.ph119.prol.loopexit, %.lr.ph119, %.loopexit.thread
-  call void @free(ptr noundef %i.d) #9
+  call void @free(ptr noundef %i.d) #8
   ret void
 }
 
 declare void @hsfc3d(ptr noundef, i32 noundef, ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define internal range(i32 -1, 2) i32 @ui3comp(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #5 !guid !27 {
+define internal range(i32 -1, 2) i32 @ui3comp(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #4 !guid !27 {
 bb.a:
   %i.a = load i32, ptr %0, align 4, !tbaa !7      ; 2 uses
   %i.b = load i32, ptr %1, align 4, !tbaa !7      ; 2 uses
@@ -706,18 +705,17 @@ bb.g:                                             ; preds = %bb.d, %bb.e, %bb.f,
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #7
+declare void @llvm.assume(i1 noundef) #6
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #2 = { mustprogress nofree nounwind willreturn allockind("alloc,uninitialized") allocsize(0) memory(inaccessiblemem: readwrite, errnomem: write) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #3 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #4 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #5 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #8 = { nounwind allocsize(0) }
-attributes #9 = { nounwind }
+attributes #4 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #5 = { mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #6 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #7 = { nounwind allocsize(0) }
+attributes #8 = { nounwind }
 
 !llvm.module.flags = !{!0, !1, !2}
 !llvm.ident = !{!3}

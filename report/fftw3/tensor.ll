@@ -21,12 +21,12 @@ bb.a:
   br i1 %i.a, label %bb.b, label %.thread
 
 .thread:                                          ; preds = %bb.a
-  tail call void @bench_assertion_failed(ptr noundef nonnull @.str, i32 noundef 28, ptr noundef nonnull @.str.1) #8
-  %i.b = tail call ptr @bench_malloc(i64 noundef 16) #8
+  tail call void @bench_assertion_failed(ptr noundef nonnull @.str, i32 noundef 28, ptr noundef nonnull @.str.1) #7
+  %i.b = tail call ptr @bench_malloc(i64 noundef 16) #7
   br label %bb.d
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = tail call ptr @bench_malloc(i64 noundef 16) #8 ; 2 uses
+  %i.c = tail call ptr @bench_malloc(i64 noundef 16) #7 ; 2 uses
   %i.d = add nsw i32 %0, -1
   %or.cond = icmp ult i32 %i.d, 2147483646
   br i1 %or.cond, label %bb.c, label %bb.d
@@ -34,7 +34,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.e = zext nneg i32 %0 to i64
   %i.f = mul nuw nsw i64 %i.e, 12
-  %i.g = tail call ptr @bench_malloc(i64 noundef %i.f) #8
+  %i.g = tail call ptr @bench_malloc(i64 noundef %i.f) #7
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.b, %.thread, %bb.c
@@ -55,8 +55,8 @@ define dso_local void @tensor_destroy(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !12
-  tail call void @bench_free0(ptr noundef %i.b) #8
-  tail call void @bench_free(ptr noundef %0) #8
+  tail call void @bench_free0(ptr noundef %i.b) #7
+  tail call void @bench_free(ptr noundef %0) #7
   ret void
 }
 
@@ -172,7 +172,7 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @bench_assertion_failed(ptr noundef nonnull @.str.2, i32 noundef 75, ptr noundef nonnull @.str.1) #8
+  tail call void @bench_assertion_failed(ptr noundef nonnull @.str.2, i32 noundef 75, ptr noundef nonnull @.str.1) #7
   %.pre = load i32, ptr %0, align 8, !tbaa !13
   br label %bb.c
 
@@ -182,7 +182,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   br i1 %i.c, label %.lr.ph, label %._crit_edge.thread
 
 ._crit_edge.thread:                               ; preds = %bb.c
-  %i.d = tail call ptr @bench_malloc(i64 noundef 16) #8
+  %i.d = tail call ptr @bench_malloc(i64 noundef 16) #7
   br label %mktensor.exit
 
 .lr.ph:                                           ; preds = %bb.c
@@ -201,7 +201,7 @@ bb.d:                                             ; preds = %.lr.ph, %bb.f
   br i1 %i.j, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  tail call void @bench_assertion_failed(ptr noundef nonnull @.str.3, i32 noundef 77, ptr noundef nonnull @.str.1) #8
+  tail call void @bench_assertion_failed(ptr noundef nonnull @.str.3, i32 noundef 77, ptr noundef nonnull @.str.1) #7
   %.pre39 = load ptr, ptr %i.e, align 8, !tbaa !12 ; 2 uses
   %.pre40 = load i32, ptr %0, align 8, !tbaa !13
   %.phi.trans.insert = getelementptr inbounds nuw [12 x i8], ptr %.pre39, i64 %indvars.iv
@@ -221,7 +221,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   br i1 %i.p, label %bb.d, label %._crit_edge, !llvm.loop !24
 
 ._crit_edge:                                      ; preds = %bb.f
-  %i.q = tail call ptr @bench_malloc(i64 noundef 16) #8 ; 2 uses
+  %i.q = tail call ptr @bench_malloc(i64 noundef 16) #7 ; 2 uses
   %i.r = add nsw i32 %spec.select, -1
   %or.cond.i = icmp ult i32 %i.r, 2147483646
   br i1 %or.cond.i, label %bb.g, label %mktensor.exit
@@ -229,7 +229,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
 bb.g:                                             ; preds = %._crit_edge
   %i.s = zext nneg i32 %spec.select to i64
   %i.t = mul nuw nsw i64 %i.s, 12
-  %i.u = tail call ptr @bench_malloc(i64 noundef %i.t) #8
+  %i.u = tail call ptr @bench_malloc(i64 noundef %i.t) #7
   br label %mktensor.exit
 
 mktensor.exit:                                    ; preds = %._crit_edge.thread, %._crit_edge, %bb.g
@@ -285,7 +285,7 @@ bb.k:                                             ; preds = %._crit_edge32
   %i.an = load ptr, ptr %i.w, align 8, !tbaa !12
   %i.ao = load i32, ptr %i.v, align 8, !tbaa !13
   %i.ap = sext i32 %i.ao to i64
-  tail call void @qsort(ptr noundef %i.an, i64 noundef %i.ap, i64 noundef 12, ptr noundef nonnull @dimcmp) #8
+  tail call void @qsort(ptr noundef %i.an, i64 noundef %i.ap, i64 noundef 12, ptr noundef nonnull @dimcmp) #7
   br label %._crit_edge32.thread
 
 ._crit_edge32.thread:                             ; preds = %mktensor.exit, %bb.k, %._crit_edge32
@@ -295,11 +295,10 @@ bb.k:                                             ; preds = %._crit_edge32
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #3
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #4
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #1
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define internal i32 @dimcmp(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #5 {
+define internal i32 @dimcmp(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #4 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.b = load i32, ptr %i.a, align 4, !tbaa !20   ; 2 uses
@@ -343,7 +342,7 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @bench_assertion_failed(ptr noundef nonnull @.str.4, i32 noundef 99, ptr noundef nonnull @.str.1) #8
+  tail call void @bench_assertion_failed(ptr noundef nonnull @.str.4, i32 noundef 99, ptr noundef nonnull @.str.1) #7
   %.pr = load i32, ptr %0, align 8, !tbaa !13
   br label %bb.c
 
@@ -382,7 +381,7 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @bench_assertion_failed(ptr noundef nonnull @.str.4, i32 noundef 109, ptr noundef nonnull @.str.1) #8
+  tail call void @bench_assertion_failed(ptr noundef nonnull @.str.4, i32 noundef 109, ptr noundef nonnull @.str.1) #7
   %.pr = load i32, ptr %0, align 8, !tbaa !13
   br label %bb.c
 
@@ -512,7 +511,7 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @bench_assertion_failed(ptr noundef nonnull @.str.4, i32 noundef 143, ptr noundef nonnull @.str.1) #8
+  tail call void @bench_assertion_failed(ptr noundef nonnull @.str.4, i32 noundef 143, ptr noundef nonnull @.str.1) #7
   %.pre = load i32, ptr %0, align 8, !tbaa !13
   br label %bb.c
 
@@ -577,7 +576,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not15, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b, %bb.a
-  %i.c = tail call ptr @bench_malloc(i64 noundef 16) #8 ; 3 uses
+  %i.c = tail call ptr @bench_malloc(i64 noundef 16) #7 ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   store ptr null, ptr %i.d, align 8, !tbaa !12
   store i32 2147483647, ptr %i.c, align 8, !tbaa !13
@@ -589,12 +588,12 @@ bb.d:                                             ; preds = %bb.b
   br i1 %i.f, label %bb.e, label %.thread.i
 
 .thread.i:                                        ; preds = %bb.d
-  tail call void @bench_assertion_failed(ptr noundef nonnull @.str, i32 noundef 28, ptr noundef nonnull @.str.1) #8
-  %i.g = tail call ptr @bench_malloc(i64 noundef 16) #8
+  tail call void @bench_assertion_failed(ptr noundef nonnull @.str, i32 noundef 28, ptr noundef nonnull @.str.1) #7
+  %i.g = tail call ptr @bench_malloc(i64 noundef 16) #7
   br label %mktensor.exit
 
 bb.e:                                             ; preds = %bb.d
-  %i.h = tail call ptr @bench_malloc(i64 noundef 16) #8 ; 2 uses
+  %i.h = tail call ptr @bench_malloc(i64 noundef 16) #7 ; 2 uses
   %i.i = add nsw i32 %i.e, -1
   %or.cond.i = icmp ult i32 %i.i, 2147483646
   br i1 %or.cond.i, label %bb.f, label %mktensor.exit
@@ -602,7 +601,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.e
   %i.j = zext nneg i32 %i.e to i64
   %i.k = mul nuw nsw i64 %i.j, 12
-  %i.l = tail call ptr @bench_malloc(i64 noundef %i.k) #8
+  %i.l = tail call ptr @bench_malloc(i64 noundef %i.k) #7
   br label %mktensor.exit
 
 mktensor.exit:                                    ; preds = %.thread.i, %bb.e, %bb.f
@@ -758,7 +757,7 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @bench_assertion_failed(ptr noundef nonnull @.str.4, i32 noundef 207, ptr noundef nonnull @.str.1) #8
+  tail call void @bench_assertion_failed(ptr noundef nonnull @.str.4, i32 noundef 207, ptr noundef nonnull @.str.1) #7
   %.pre = load i32, ptr %0, align 8, !tbaa !13
   br label %bb.c
 
@@ -880,7 +879,7 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @bench_assertion_failed(ptr noundef nonnull @.str.4, i32 noundef 208, ptr noundef nonnull @.str.1) #8
+  tail call void @bench_assertion_failed(ptr noundef nonnull @.str.4, i32 noundef 208, ptr noundef nonnull @.str.1) #7
   %.pre = load i32, ptr %0, align 8, !tbaa !13
   br label %bb.c
 
@@ -1002,12 +1001,12 @@ bb.a:
   br i1 %i.b, label %bb.b, label %.thread.i
 
 .thread.i:                                        ; preds = %bb.a
-  tail call void @bench_assertion_failed(ptr noundef nonnull @.str, i32 noundef 28, ptr noundef nonnull @.str.1) #8
-  %i.c = tail call ptr @bench_malloc(i64 noundef 16) #8
+  tail call void @bench_assertion_failed(ptr noundef nonnull @.str, i32 noundef 28, ptr noundef nonnull @.str.1) #7
+  %i.c = tail call ptr @bench_malloc(i64 noundef 16) #7
   br label %mktensor.exit
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = tail call ptr @bench_malloc(i64 noundef 16) #8 ; 2 uses
+  %i.d = tail call ptr @bench_malloc(i64 noundef 16) #7 ; 2 uses
   %i.e = add nsw i32 %i.a, -1
   %or.cond.i = icmp ult i32 %i.e, 2147483646
   br i1 %or.cond.i, label %bb.c, label %mktensor.exit
@@ -1015,7 +1014,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.f = zext nneg i32 %i.a to i64
   %i.g = mul nuw nsw i64 %i.f, 12
-  %i.h = tail call ptr @bench_malloc(i64 noundef %i.g) #8
+  %i.h = tail call ptr @bench_malloc(i64 noundef %i.g) #7
   br label %mktensor.exit
 
 mktensor.exit:                                    ; preds = %.thread.i, %bb.b, %bb.c
@@ -1101,7 +1100,7 @@ bb.a:
   br i1 %or.cond, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @bench_assertion_failed(ptr noundef nonnull @.str.5, i32 noundef 222, ptr noundef nonnull @.str.1) #8
+  tail call void @bench_assertion_failed(ptr noundef nonnull @.str.5, i32 noundef 222, ptr noundef nonnull @.str.1) #7
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -1109,12 +1108,12 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   br i1 %i.c, label %bb.d, label %.thread.i
 
 .thread.i:                                        ; preds = %bb.c
-  tail call void @bench_assertion_failed(ptr noundef nonnull @.str, i32 noundef 28, ptr noundef nonnull @.str.1) #8
-  %i.d = tail call ptr @bench_malloc(i64 noundef 16) #8
+  tail call void @bench_assertion_failed(ptr noundef nonnull @.str, i32 noundef 28, ptr noundef nonnull @.str.1) #7
+  %i.d = tail call ptr @bench_malloc(i64 noundef 16) #7
   br label %mktensor.exit.thread
 
 bb.d:                                             ; preds = %bb.c
-  %i.e = tail call ptr @bench_malloc(i64 noundef 16) #8 ; 5 uses
+  %i.e = tail call ptr @bench_malloc(i64 noundef 16) #7 ; 5 uses
   %i.f = add nsw i32 %2, -1
   %or.cond.i = icmp ult i32 %i.f, 2147483646
   br i1 %or.cond.i, label %.lr.ph.preheader.i, label %mktensor.exit.thread
@@ -1129,7 +1128,7 @@ mktensor.exit.thread:                             ; preds = %.thread.i, %bb.d
 .lr.ph.preheader.i:                               ; preds = %bb.d
   %i.h = zext nneg i32 %2 to i64
   %i.i = mul nuw nsw i64 %i.h, 12
-  %i.j = tail call ptr @bench_malloc(i64 noundef %i.i) #8 ; 6 uses
+  %i.j = tail call ptr @bench_malloc(i64 noundef %i.i) #7 ; 6 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   store ptr %i.j, ptr %i.k, align 8, !tbaa !12
   store i32 %2, ptr %i.e, align 8, !tbaa !13
@@ -1204,12 +1203,12 @@ bb.a:
   br i1 %i.b, label %bb.b, label %.thread.i.i
 
 .thread.i.i:                                      ; preds = %bb.a
-  tail call void @bench_assertion_failed(ptr noundef nonnull @.str, i32 noundef 28, ptr noundef nonnull @.str.1) #8
-  %i.c = tail call ptr @bench_malloc(i64 noundef 16) #8
+  tail call void @bench_assertion_failed(ptr noundef nonnull @.str, i32 noundef 28, ptr noundef nonnull @.str.1) #7
+  %i.c = tail call ptr @bench_malloc(i64 noundef 16) #7
   br label %mktensor.exit.i
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = tail call ptr @bench_malloc(i64 noundef 16) #8 ; 2 uses
+  %i.d = tail call ptr @bench_malloc(i64 noundef 16) #7 ; 2 uses
   %i.e = add nsw i32 %i.a, -1
   %or.cond.i.i = icmp ult i32 %i.e, 2147483646
   br i1 %or.cond.i.i, label %bb.c, label %mktensor.exit.i
@@ -1217,7 +1216,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.f = zext nneg i32 %i.a to i64
   %i.g = mul nuw nsw i64 %i.f, 12
-  %i.h = tail call ptr @bench_malloc(i64 noundef %i.g) #8
+  %i.h = tail call ptr @bench_malloc(i64 noundef %i.g) #7
   br label %mktensor.exit.i
 
 mktensor.exit.i:                                  ; preds = %bb.c, %bb.b, %.thread.i.i
@@ -1386,23 +1385,22 @@ bb.e:                                             ; preds = %bb.e, %.epil.prehea
 }
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.smin.i32(i32, i32) #6
+declare i32 @llvm.smin.i32(i32, i32) #5
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.smax.i32(i32, i32) #6
+declare i32 @llvm.smax.i32(i32, i32) #5
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #7
+declare void @llvm.assume(i1 noundef) #6
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="icelake-server" }
 attributes #1 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="icelake-server" }
 attributes #2 = { nofree norecurse nosync nounwind memory(read, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="icelake-server" }
 attributes #3 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #4 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="icelake-server" }
-attributes #5 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="icelake-server" }
-attributes #6 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #7 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #8 = { nounwind }
+attributes #4 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="icelake-server" }
+attributes #5 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #6 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #7 = { nounwind }
 
 !llvm.module.flags = !{!1, !2, !3}
 !llvm.ident = !{!4}

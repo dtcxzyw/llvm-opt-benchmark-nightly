@@ -205,14 +205,14 @@ bb.r:                                             ; preds = %bb.q
   %i.cf = landingpad { ptr, i32 }
           catch ptr null
   %i.cg = extractvalue { ptr, i32 } %i.cf, 0
-  call void @__clang_call_terminate(ptr %i.cg) #25
+  call void @__clang_call_terminate(ptr %i.cg) #24
   unreachable
 
 bb.s:                                             ; preds = %.loopexit424
   %i.ch = landingpad { ptr, i32 }
           catch ptr null
   %i.ci = extractvalue { ptr, i32 } %i.ch, 0
-  call void @__clang_call_terminate(ptr %i.ci) #25
+  call void @__clang_call_terminate(ptr %i.ci) #24
   unreachable
 
 _ZN18ImDrawListSplitterD2Ev.exit.i:               ; preds = %bb.q, %bb.p
@@ -229,7 +229,7 @@ bb.u:                                             ; preds = %bb.t
   %i.cl = landingpad { ptr, i32 }
           catch ptr null
   %i.cm = extractvalue { ptr, i32 } %i.cl, 0
-  call void @__clang_call_terminate(ptr %i.cm) #25
+  call void @__clang_call_terminate(ptr %i.cm) #24
   unreachable
 
 _ZN8ImVectorI29ImGuiTableReconcileColumnDataED2Ev.exit.i: ; preds = %bb.t, %_ZN18ImDrawListSplitterD2Ev.exit.i
@@ -246,7 +246,7 @@ bb.w:                                             ; preds = %bb.v
   %i.cp = landingpad { ptr, i32 }
           catch ptr null
   %i.cq = extractvalue { ptr, i32 } %i.cp, 0
-  call void @__clang_call_terminate(ptr %i.cq) #25
+  call void @__clang_call_terminate(ptr %i.cq) #24
   unreachable
 
 _ZN18ImGuiTableTempDataD2Ev.exit:                 ; preds = %_ZN8ImVectorI29ImGuiTableReconcileColumnDataED2Ev.exit.i, %bb.v
@@ -649,14 +649,14 @@ bb.d:                                             ; preds = %bb.c
   %i.d = landingpad { ptr, i32 }
           catch ptr null
   %i.e = extractvalue { ptr, i32 } %i.d, 0
-  tail call void @__clang_call_terminate(ptr %i.e) #25
+  tail call void @__clang_call_terminate(ptr %i.e) #24
   unreachable
 
 bb.e:                                             ; preds = %bb.a
   %i.f = landingpad { ptr, i32 }
           catch ptr null
   %i.g = extractvalue { ptr, i32 } %i.f, 0
-  tail call void @__clang_call_terminate(ptr %i.g) #25
+  tail call void @__clang_call_terminate(ptr %i.g) #24
   unreachable
 
 _ZN18ImDrawListSplitterD2Ev.exit:                 ; preds = %bb.b, %bb.c
@@ -673,7 +673,7 @@ bb.g:                                             ; preds = %bb.f
   %i.j = landingpad { ptr, i32 }
           catch ptr null
   %i.k = extractvalue { ptr, i32 } %i.j, 0
-  tail call void @__clang_call_terminate(ptr %i.k) #25
+  tail call void @__clang_call_terminate(ptr %i.k) #24
   unreachable
 
 _ZN8ImVectorI29ImGuiTableReconcileColumnDataED2Ev.exit: ; preds = %_ZN18ImDrawListSplitterD2Ev.exit, %bb.f
@@ -690,7 +690,7 @@ bb.i:                                             ; preds = %bb.h
   %i.n = landingpad { ptr, i32 }
           catch ptr null
   %i.o = extractvalue { ptr, i32 } %i.n, 0
-  tail call void @__clang_call_terminate(ptr %i.o) #25
+  tail call void @__clang_call_terminate(ptr %i.o) #24
   unreachable
 
 _ZN8ImVectorI20ImGuiTableHeaderDataED2Ev.exit:    ; preds = %_ZN8ImVectorI29ImGuiTableReconcileColumnDataED2Ev.exit, %bb.h
@@ -1093,7 +1093,7 @@ bb.i:                                             ; preds = %bb.h
   %i.r = load i32, ptr %i.q, align 8, !tbaa !464
   %spec.select.i = tail call noundef i32 @llvm.usub.sat.i32(i32 %i.r, i32 1)
   %i.s = trunc i32 %spec.select.i to i16          ; 2 uses
-  %i.t = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %0) #26
+  %i.t = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %0) #25
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 %i.t
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 1
   tail call void @_ZN15ImGuiTextBuffer6appendEPKcS1_(ptr noundef nonnull align 8 dereferenceable(16) %i.q, ptr noundef nonnull %0, ptr noundef nonnull %i.v)
@@ -1496,7 +1496,7 @@ _ZN5ImGui18TableGetColumnNameEPK10ImGuiTablei.exit.us: ; preds = %bb.aa, %bb.z, 
 bb.ab:                                            ; preds = %.lr.ph.us, %bb.ad
   %.0167227.us = phi float [ %i.na, %.lr.ph.us ], [ %i.lf, %bb.ad ] ; 2 uses
   %.0168226.us = phi ptr [ %.1.i187.us, %.lr.ph.us ], [ %i.lv, %bb.ad ] ; 3 uses
-  %i.jy = call noundef ptr @strchr(ptr noundef nonnull dereferenceable(1) %.0168226.us, i32 noundef 10) #26 ; 2 uses
+  %i.jy = call noundef ptr @strchr(ptr noundef nonnull dereferenceable(1) %.0168226.us, i32 noundef 10) #25 ; 2 uses
   %i.jz = icmp eq ptr %i.jy, null
   %spec.select.us = select i1 %i.jz, ptr %i.iu, ptr %i.jy ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #4
@@ -1899,7 +1899,7 @@ bb.m:                                             ; preds = %bb.l
   %i.cl = landingpad { ptr, i32 }
           catch ptr null
   %i.cm = extractvalue { ptr, i32 } %i.cl, 0
-  tail call void @__clang_call_terminate(ptr %i.cm) #25
+  tail call void @__clang_call_terminate(ptr %i.cm) #24
   unreachable
 
 _ZN13ImChunkStreamI18ImGuiTableSettingsED2Ev.exit: ; preds = %._crit_edge, %bb.l
@@ -1990,7 +1990,7 @@ bb.c:                                             ; preds = %bb.b
   %i.c = landingpad { ptr, i32 }
           catch ptr null
   %i.d = extractvalue { ptr, i32 } %i.c, 0
-  tail call void @__clang_call_terminate(ptr %i.d) #25
+  tail call void @__clang_call_terminate(ptr %i.d) #24
   unreachable
 
 _ZN8ImVectorIcED2Ev.exit:                         ; preds = %bb.a, %bb.b
@@ -2393,14 +2393,14 @@ bb.j:                                             ; preds = %bb.i
   %i.ai = landingpad { ptr, i32 }
           catch ptr null
   %i.aj = extractvalue { ptr, i32 } %i.ai, 0
-  call void @__clang_call_terminate(ptr %i.aj) #25
+  call void @__clang_call_terminate(ptr %i.aj) #24
   unreachable
 
 bb.k:                                             ; preds = %bb.g
   %i.ak = landingpad { ptr, i32 }
           catch ptr null
   %i.al = extractvalue { ptr, i32 } %i.ak, 0
-  call void @__clang_call_terminate(ptr %i.al) #25
+  call void @__clang_call_terminate(ptr %i.al) #24
   unreachable
 
 _ZN18ImDrawListSplitterD2Ev.exit.i:               ; preds = %bb.i, %bb.h
@@ -2417,7 +2417,7 @@ bb.m:                                             ; preds = %bb.l
   %i.ao = landingpad { ptr, i32 }
           catch ptr null
   %i.ap = extractvalue { ptr, i32 } %i.ao, 0
-  call void @__clang_call_terminate(ptr %i.ap) #25
+  call void @__clang_call_terminate(ptr %i.ap) #24
   unreachable
 
 _ZN15ImGuiOldColumnsD2Ev.exit:                    ; preds = %_ZN18ImDrawListSplitterD2Ev.exit.i, %bb.l
@@ -2464,14 +2464,14 @@ bb.d:                                             ; preds = %bb.c
   %i.d = landingpad { ptr, i32 }
           catch ptr null
   %i.e = extractvalue { ptr, i32 } %i.d, 0
-  tail call void @__clang_call_terminate(ptr %i.e) #25
+  tail call void @__clang_call_terminate(ptr %i.e) #24
   unreachable
 
 bb.e:                                             ; preds = %bb.a
   %i.f = landingpad { ptr, i32 }
           catch ptr null
   %i.g = extractvalue { ptr, i32 } %i.f, 0
-  tail call void @__clang_call_terminate(ptr %i.g) #25
+  tail call void @__clang_call_terminate(ptr %i.g) #24
   unreachable
 
 _ZN18ImDrawListSplitterD2Ev.exit:                 ; preds = %bb.b, %bb.c
@@ -2488,7 +2488,7 @@ bb.g:                                             ; preds = %bb.f
   %i.j = landingpad { ptr, i32 }
           catch ptr null
   %i.k = extractvalue { ptr, i32 } %i.j, 0
-  tail call void @__clang_call_terminate(ptr %i.k) #25
+  tail call void @__clang_call_terminate(ptr %i.k) #24
   unreachable
 
 _ZN8ImVectorI18ImGuiOldColumnDataED2Ev.exit:      ; preds = %_ZN18ImDrawListSplitterD2Ev.exit, %bb.f
@@ -2891,7 +2891,7 @@ bb.f:                                             ; preds = %.critedge, %bb.e, %
 define linkonce_odr hidden void @__clang_call_terminate(ptr noundef %0) local_unnamed_addr #18 comdat {
 bb.a:
   %i.a = tail call ptr @__cxa_begin_catch(ptr %0) #4 ; 0 uses
-  tail call void @_ZSt9terminatev() #25
+  tail call void @_ZSt9terminatev() #24
   unreachable
 }
 
@@ -2908,11 +2908,10 @@ declare void @_ZN5ImGui15RenderCheckMarkEP10ImDrawList6ImVec2jf(ptr noundef, <2 
 
 declare void @_ZN5ImGui11EndDisabledEv() local_unnamed_addr #2
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #20
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #2
 
 ; Function Attrs: nounwind
-declare i32 @__isoc23_sscanf(ptr noundef, ptr noundef, ...) local_unnamed_addr #21
+declare i32 @__isoc23_sscanf(ptr noundef, ptr noundef, ...) local_unnamed_addr #20
 
 declare noundef ptr @_Z14ImStrSkipBlankPKc(ptr noundef) local_unnamed_addr #2
 
@@ -2925,7 +2924,7 @@ declare noundef i32 @_ZNK12ImGuiStorage6GetIntEji(ptr noundef nonnull align 8 de
 declare noundef ptr @_ZN12ImGuiStorage9GetIntRefEji(ptr noundef nonnull align 8 dereferenceable(16), i32 noundef, i32 noundef) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr void @_ZN10ImGuiTableD2Ev(ptr noundef nonnull align 8 dead_on_return(592) dereferenceable(592) %0) unnamed_addr #22 comdat align 2 personality ptr @__gxx_personality_v0 {
+define linkonce_odr void @_ZN10ImGuiTableD2Ev(ptr noundef nonnull align 8 dead_on_return(592) dereferenceable(592) %0) unnamed_addr #21 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !273
@@ -2946,7 +2945,7 @@ bb.d:                                             ; preds = %bb.c
   %i.e = landingpad { ptr, i32 }
           catch ptr null
   %i.f = extractvalue { ptr, i32 } %i.e, 0
-  tail call void @__clang_call_terminate(ptr %i.f) #25
+  tail call void @__clang_call_terminate(ptr %i.f) #24
   unreachable
 
 _ZN8ImVectorI25ImGuiTableColumnSortSpecsED2Ev.exit: ; preds = %bb.b, %bb.c
@@ -2963,7 +2962,7 @@ bb.f:                                             ; preds = %bb.e
   %i.i = landingpad { ptr, i32 }
           catch ptr null
   %i.j = extractvalue { ptr, i32 } %i.i, 0
-  tail call void @__clang_call_terminate(ptr %i.j) #25
+  tail call void @__clang_call_terminate(ptr %i.j) #24
   unreachable
 
 _ZN8ImVectorI22ImGuiTableInstanceDataED2Ev.exit:  ; preds = %_ZN8ImVectorI25ImGuiTableColumnSortSpecsED2Ev.exit, %bb.e
@@ -2980,7 +2979,7 @@ bb.h:                                             ; preds = %bb.g
   %i.m = landingpad { ptr, i32 }
           catch ptr null
   %i.n = extractvalue { ptr, i32 } %i.m, 0
-  tail call void @__clang_call_terminate(ptr %i.n) #25
+  tail call void @__clang_call_terminate(ptr %i.n) #24
   unreachable
 
 _ZN15ImGuiTextBufferD2Ev.exit:                    ; preds = %_ZN8ImVectorI22ImGuiTableInstanceDataED2Ev.exit, %bb.g
@@ -2990,14 +2989,14 @@ bb.i:                                             ; preds = %bb.a
   %i.o = landingpad { ptr, i32 }
           catch ptr null
   %i.p = extractvalue { ptr, i32 } %i.o, 0
-  tail call void @__clang_call_terminate(ptr %i.p) #25
+  tail call void @__clang_call_terminate(ptr %i.p) #24
   unreachable
 }
 
 declare void @_ZN12ImGuiStorage6SetIntEji(ptr noundef nonnull align 8 dereferenceable(16), i32 noundef, i32 noundef) local_unnamed_addr #2
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
-declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #23
+declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #22
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smin.i32(i32, i32) #12
@@ -3018,7 +3017,7 @@ declare i32 @llvm.umax.i32(i32, i32) #12
 declare i32 @llvm.usub.sat.i32(i32, i32) #12
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #24
+declare void @llvm.assume(i1 noundef) #23
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare float @llvm.vector.reduce.fadd.v2f32(float, <2 x float>) #12
@@ -3055,13 +3054,12 @@ attributes #16 = { mustprogress nofree norecurse nosync nounwind willreturn memo
 attributes #17 = { mustprogress nocallback nofree nosync nounwind willreturn memory(errnomem: write) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #18 = { noinline noreturn nounwind uwtable "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #19 = { cold nofree noreturn }
-attributes #20 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #21 = { nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #22 = { mustprogress nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #23 = { nocallback nofree nosync nounwind willreturn memory(argmem: read) }
-attributes #24 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #25 = { noreturn nounwind }
-attributes #26 = { nounwind willreturn memory(read) }
+attributes #20 = { nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #21 = { mustprogress nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #22 = { nocallback nofree nosync nounwind willreturn memory(argmem: read) }
+attributes #23 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #24 = { noreturn nounwind }
+attributes #25 = { nounwind willreturn memory(read) }
 
 !llvm.module.flags = !{!9, !10}
 !llvm.ident = !{!11}
