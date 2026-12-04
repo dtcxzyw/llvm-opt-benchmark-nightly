@@ -205,7 +205,7 @@ Wlc_ObjIsSignedFanin01.exit3142:                  ; preds = %bb.fa, %Wlc_ObjFani
 
 bb.ff:                                            ; preds = %Wlc_ObjIsSignedFanin01.exit3142
   %.not2623 = icmp eq i16 %.shrunk.i3124, 0
-  %.pre5941 = load i32, ptr %i.cb, align 4, !tbaa !40 ; 4 uses
+  %.pre5941 = load i32, ptr %i.cb, align 4, !tbaa !40 ; 5 uses
   br i1 %.not2623, label %bb.fh, label %bb.fg
 
 bb.fg:                                            ; preds = %bb.ff
@@ -225,9 +225,13 @@ bb.fi:                                            ; preds = %bb.fh
   %i.aph = load i32, ptr %i.ca, align 8, !tbaa !38 ; 4 uses
   %i.api = shl nsw i32 %i.aph, 1                  ; 2 uses
   %.not4951 = icmp slt i32 %i.rk, %i.api
-  br i1 %.not4951, label %bb.fm, label %bb.fj
+  %.not.i.i.not = icmp sgt i32 %i.aph, %i.rk      ; 2 uses
+  br i1 %.not4951, label %bb.fm, label %2
 
-bb.fj:                                            ; preds = %bb.fi
+2:                                                ; preds = %bb.fi
+  br i1 %.not.i.i.not, label %Vec_IntGrow.exit.i3144, label %bb.fj
+
+bb.fj:                                            ; preds = %2
   %i.apj = load ptr, ptr %i.cd, align 8, !tbaa !39 ; 2 uses
   %.not9.i.i3152 = icmp eq ptr %i.apj, null
   %i.apk = zext nneg i32 %i.rl to i64
@@ -243,7 +247,6 @@ bb.fl:                                            ; preds = %bb.fj
   br label %Vec_IntGrow.exit.sink.split.i
 
 bb.fm:                                            ; preds = %bb.fi
-  %.not.i.i.not = icmp sgt i32 %i.aph, %i.rk
   br i1 %.not.i.i.not, label %Vec_IntGrow.exit.i3144, label %bb.fn
 
 bb.fn:                                            ; preds = %bb.fm
@@ -275,14 +278,14 @@ Vec_IntGrow.exit.sink.split.i:                    ; preds = %bb.fp, %bb.fq, %bb.
   %.pre5942 = load i32, ptr %i.cb, align 4, !tbaa !40
   br label %Vec_IntGrow.exit.i3144
 
-Vec_IntGrow.exit.i3144:                           ; preds = %Vec_IntGrow.exit.sink.split.i, %bb.fn, %bb.fm
-  %2 = phi i32 [ %.pre5942, %Vec_IntGrow.exit.sink.split.i ], [ %.pre5941, %bb.fn ], [ %.pre5941, %bb.fm ] ; 2 uses
-  %.not4953 = icmp sgt i32 %2, %i.rk
+Vec_IntGrow.exit.i3144:                           ; preds = %Vec_IntGrow.exit.sink.split.i, %bb.fn, %bb.fm, %2
+  %3 = phi i32 [ %.pre5942, %Vec_IntGrow.exit.sink.split.i ], [ %.pre5941, %bb.fn ], [ %.pre5941, %bb.fm ], [ %.pre5941, %2 ] ; 2 uses
+  %.not4953 = icmp sgt i32 %3, %i.rk
   br i1 %.not4953, label %Vec_IntFillExtra.exit.sink.split, label %.lr.ph.i3145
 
 .lr.ph.i3145:                                     ; preds = %Vec_IntGrow.exit.i3144
   %i.apu = load ptr, ptr %i.cd, align 8, !tbaa !39 ; 2 uses
-  %i.apv = sext i32 %2 to i64                     ; 4 uses
+  %i.apv = sext i32 %3 to i64                     ; 4 uses
   %wide.trip.count.i3146 = zext nneg i32 %i.rl to i64 ; 2 uses
   %i.apw = sub nsw i64 %wide.trip.count.i3146, %i.apv ; 3 uses
   %min.iters.check6782 = icmp ult i64 %i.apw, 8
