@@ -202,8 +202,9 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.f = getelementptr i8, ptr %0, i64 4
-  %i.g = load i32, ptr %i.f, align 4              ; 2 uses
-  %i.h = and i32 %i.g, 2                          ; 2 uses
+  %i.g = load i32, ptr %i.f, align 4
+  %.fr = freeze i32 %i.g                          ; 2 uses
+  %i.h = and i32 %.fr, 2                          ; 2 uses
   %.lobit = lshr exact i32 %i.h, 1
   %i.i = getelementptr i8, ptr %.val, i64 320
   %i.j = load volatile i32, ptr %i.i, align 4
@@ -211,9 +212,8 @@ bb.c:                                             ; preds = %bb.a
   br i1 %.not15, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %.not13.not = icmp eq i32 %i.h, 0
-  %spec.select = and i32 %i.g, 1
-  %.0 = select i1 %.not13.not, i32 %spec.select, i32 0
+  %spec.select = and i32 %.fr, 1
+  %.0 = lshr i32 %spec.select, %i.h
   %i.k = getelementptr i8, ptr %.val, i64 324
   %i.l = load volatile i32, ptr %i.k, align 4
   %.not16 = icmp eq i32 %i.l, %.0
