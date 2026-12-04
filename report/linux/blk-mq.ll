@@ -204,7 +204,7 @@ bb.j:                                             ; preds = %bb.i, %blk_mq_get_h
   br i1 %i.bh, label %.preheader.i, label %blk_mq_alloc_rq_map.exit.thread
 
 .preheader.i:                                     ; preds = %.loopexit.i, %.preheader.lr.ph.i
-  %.068116.i = phi i32 [ 0, %.preheader.lr.ph.i ], [ %.169.lcssa.i, %.loopexit.i ] ; 3 uses
+  %.068116.i = phi i32 [ 0, %.preheader.lr.ph.i ], [ %.169.lcssa.i, %.loopexit.i ] ; 4 uses
   %.078115.i = phi i64 [ %i.bd, %.preheader.lr.ph.i ], [ %i.ck, %.loopexit.i ] ; 5 uses
   %i.bi = icmp ult i64 %.078115.i, 32768
   br i1 %i.bi, label %bb.k, label %.critedge.i
@@ -292,14 +292,14 @@ bb.o:                                             ; preds = %alloc_pages_node_no
   %i.cp = load i64, ptr @page_offset_base, align 8
   %i.cq = add i64 %i.co, %i.cp
   %i.cr = inttoptr i64 %i.cq to ptr
+  %3 = add i32 %i.ch, %.068116.i                  ; 2 uses
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.r, %.lr.ph.preheader.i
-  %.169114.i = phi i32 [ %3, %bb.r ], [ %.068116.i, %.lr.ph.preheader.i ] ; 2 uses
-  %.070113.i = phi i32 [ %i.dd, %bb.r ], [ 0, %.lr.ph.preheader.i ]
+  %.070113.i = phi i32 [ %i.dd, %bb.r ], [ %.068116.i, %.lr.ph.preheader.i ] ; 2 uses
   %.073112.i = phi ptr [ %i.dc, %bb.r ], [ %i.cr, %.lr.ph.preheader.i ] ; 4 uses
   %i.cs = load ptr, ptr %i.ac, align 8
-  %i.ct = zext i32 %.169114.i to i64              ; 2 uses
+  %i.ct = zext i32 %.070113.i to i64              ; 2 uses
   %i.cu = getelementptr [8 x i8], ptr %i.cs, i64 %i.ct
   store ptr %.073112.i, ptr %i.cu, align 8
   %i.cv = load ptr, ptr %0, align 8
@@ -323,10 +323,9 @@ bb.r:                                             ; preds = %bb.p, %.lr.ph.i
   %i.db = getelementptr i8, ptr %.073112.i, i64 128
   store volatile i32 0, ptr %i.db, align 8
   %i.dc = getelementptr i8, ptr %.073112.i, i64 %i.bc
-  %3 = add i32 %.169114.i, 1                      ; 2 uses
-  %i.dd = add nuw i32 %.070113.i, 1               ; 2 uses
-  %4 = icmp ult i32 %i.dd, %i.ch
-  br i1 %4, label %.lr.ph.i, label %.loopexit.i, !llvm.loop !259
+  %i.dd = add i32 %.070113.i, 1                   ; 2 uses
+  %exitcond.not.i = icmp eq i32 %i.dd, %3
+  br i1 %exitcond.not.i, label %.loopexit.i, label %.lr.ph.i, !llvm.loop !259
 
 .loopexit:                                        ; preds = %bb.o, %bb.n, %bb.q
   tail call void @blk_mq_free_rqs(ptr noundef %0, ptr noundef nonnull %i.w, i32 noundef %1) #24

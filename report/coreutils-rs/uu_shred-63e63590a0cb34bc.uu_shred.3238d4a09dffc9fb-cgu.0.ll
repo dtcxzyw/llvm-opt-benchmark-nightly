@@ -157,9 +157,9 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 320
   br label %bb.b
 
-bb.b:                                             ; preds = %2, %bb.a
-  %.sroa.0.041.i.i.i = phi i64 [ 0, %bb.a ], [ %4, %2 ] ; 3 uses
-  %.sroa.05.040.i.i.i = phi i64 [ %i.f, %bb.a ], [ %i.y, %2 ] ; 2 uses
+bb.b:                                             ; preds = %_RINvXs1_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters3zipINtB6_3ZipQINtNtNtBc_5slice4iter14ChunksExactMuthEQINtB11_4ItermEEINtB6_7ZipImplBX_B1B_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQShRmENCNvMs3_NtCskqYlSTCc3RA_9rand_core5blockINtB3r_8BlockRngNtNtNtCs7g3JyErIm42_4rand4rngs6thread13ReseedingCoreE10fill_bytes0E0ECs4jkuqUqsG0h_8uu_shred.exit.i.i.i, %bb.a
+  %.sroa.0.041.i.i.i = phi i64 [ 0, %bb.a ], [ %3, %_RINvXs1_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters3zipINtB6_3ZipQINtNtNtBc_5slice4iter14ChunksExactMuthEQINtB11_4ItermEEINtB6_7ZipImplBX_B1B_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQShRmENCNvMs3_NtCskqYlSTCc3RA_9rand_core5blockINtB3r_8BlockRngNtNtNtCs7g3JyErIm42_4rand4rngs6thread13ReseedingCoreE10fill_bytes0E0ECs4jkuqUqsG0h_8uu_shred.exit.i.i.i ] ; 3 uses
+  %.sroa.05.040.i.i.i = phi i64 [ %i.f, %bb.a ], [ %i.y, %_RINvXs1_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters3zipINtB6_3ZipQINtNtNtBc_5slice4iter14ChunksExactMuthEQINtB11_4ItermEEINtB6_7ZipImplBX_B1B_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQShRmENCNvMs3_NtCskqYlSTCc3RA_9rand_core5blockINtB3r_8BlockRngNtNtNtCs7g3JyErIm42_4rand4rngs6thread13ReseedingCoreE10fill_bytes0E0ECs4jkuqUqsG0h_8uu_shred.exit.i.i.i ] ; 2 uses
   %i.i = icmp ugt i64 %.sroa.05.040.i.i.i, 63
   br i1 %i.i, label %bb.c, label %bb.e
 
@@ -183,17 +183,17 @@ bb.e:                                             ; preds = %_RNvXNtNtCs7g3JyErI
   %.idx.i.i.i = shl nuw nsw i64 %.sroa.05.2.i.i.i, 2 ; 3 uses
   %.zext38.i.i.i = lshr exact i64 %i.l, 2
   %i.n = sub nuw nsw i64 64, %.sroa.05.2.i.i.i
-  %..i.i.i.i.i = tail call noundef i64 @llvm.umin.i64(i64 %i.n, i64 %.zext38.i.i.i) ; 4 uses
+  %..i.i.i.i.i = tail call noundef i64 @llvm.umin.i64(i64 %i.n, i64 %.zext38.i.i.i) ; 5 uses
   %scevgep.i.i.i = getelementptr nuw i8, ptr %i.d, i64 %.idx.i.i.i
-  %umax.i.i.i = tail call i64 @llvm.umax.i64(i64 %..i.i.i.i.i, i64 1) ; 3 uses
-  %1 = shl nuw nsw i64 %umax.i.i.i, 2
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.m, ptr noundef nonnull align 4 dereferenceable(1) %scevgep.i.i.i, i64 range(i64 0, 257) %1, i1 false), !noalias !50
-  %xtraiter = and i64 %umax.i.i.i, 7              ; 3 uses
-  %i.o = icmp samesign ult i64 %..i.i.i.i.i, 8
+  %1 = shl nuw nsw i64 %..i.i.i.i.i, 2            ; 2 uses
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.m, ptr nonnull align 4 %scevgep.i.i.i, i64 %1, i1 false), !noalias !50
+  %2 = add nsw i64 %..i.i.i.i.i, -1
+  %xtraiter = and i64 %..i.i.i.i.i, 7             ; 3 uses
+  %i.o = icmp ult i64 %2, 7
   br i1 %i.o, label %.lr.ph.i.i.i.i.i.epil.preheader, label %.new
 
 .new:                                             ; preds = %bb.e
-  %unroll_iter = and i64 %umax.i.i.i, 8
+  %unroll_iter = and i64 %..i.i.i.i.i, 8
   br label %.lr.ph.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %.lr.ph.i.i.i.i.i, %.new
@@ -244,15 +244,12 @@ _RINvXs1_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters3zipINtB6_3ZipQINtNtNtBc_5slice4
   %.sroa.0.036.add.i.i.i.lcssa = phi i64 [ %.sroa.0.036.add.i.i.i.7, %_RINvXs1_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters3zipINtB6_3ZipQINtNtNtBc_5slice4iter14ChunksExactMuthEQINtB11_4ItermEEINtB6_7ZipImplBX_B1B_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQShRmENCNvMs3_NtCskqYlSTCc3RA_9rand_core5blockINtB3r_8BlockRngNtNtNtCs7g3JyErIm42_4rand4rngs6thread13ReseedingCoreE10fill_bytes0E0ECs4jkuqUqsG0h_8uu_shred.exit.i.i.i.unr-lcssa ], [ %.sroa.0.036.add.i.i.i.epil, %.lr.ph.i.i.i.i.i.epil ]
   %i.y = add nuw nsw i64 %..i.i.i.i.i, %.sroa.05.2.i.i.i ; 2 uses
   %i.z = icmp samesign eq i64 %.sroa.0.036.add.i.i.i.lcssa, 256
-  br i1 %i.z, label %2, label %_RNvXCskqYlSTCc3RA_9rand_coreNtNtNtCs7g3JyErIm42_4rand4rngs6thread9ThreadRngNtB2_3Rng10fill_bytesCs4jkuqUqsG0h_8uu_shred.exit.i
+  %3 = add nuw nsw i64 %1, %.sroa.0.041.i.i.i     ; 2 uses
+  %4 = icmp samesign ult i64 %3, 32
+  %or.cond.i.i.i = select i1 %i.z, i1 %4, i1 false
+  br i1 %or.cond.i.i.i, label %bb.b, label %_RNvXCskqYlSTCc3RA_9rand_coreNtNtNtCs7g3JyErIm42_4rand4rngs6thread9ThreadRngNtB2_3Rng10fill_bytesCs4jkuqUqsG0h_8uu_shred.exit.i
 
-2:                                                ; preds = %_RINvXs1_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters3zipINtB6_3ZipQINtNtNtBc_5slice4iter14ChunksExactMuthEQINtB11_4ItermEEINtB6_7ZipImplBX_B1B_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQShRmENCNvMs3_NtCskqYlSTCc3RA_9rand_core5blockINtB3r_8BlockRngNtNtNtCs7g3JyErIm42_4rand4rngs6thread13ReseedingCoreE10fill_bytes0E0ECs4jkuqUqsG0h_8uu_shred.exit.i.i.i
-  %3 = shl nuw nsw i64 %..i.i.i.i.i, 2
-  %4 = add nuw nsw i64 %3, %.sroa.0.041.i.i.i     ; 2 uses
-  %5 = icmp samesign ult i64 %4, 32
-  br i1 %5, label %bb.b, label %_RNvXCskqYlSTCc3RA_9rand_coreNtNtNtCs7g3JyErIm42_4rand4rngs6thread9ThreadRngNtB2_3Rng10fill_bytesCs4jkuqUqsG0h_8uu_shred.exit.i
-
-_RNvXCskqYlSTCc3RA_9rand_coreNtNtNtCs7g3JyErIm42_4rand4rngs6thread9ThreadRngNtB2_3Rng10fill_bytesCs4jkuqUqsG0h_8uu_shred.exit.i: ; preds = %2, %_RINvXs1_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters3zipINtB6_3ZipQINtNtNtBc_5slice4iter14ChunksExactMuthEQINtB11_4ItermEEINtB6_7ZipImplBX_B1B_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQShRmENCNvMs3_NtCskqYlSTCc3RA_9rand_core5blockINtB3r_8BlockRngNtNtNtCs7g3JyErIm42_4rand4rngs6thread13ReseedingCoreE10fill_bytes0E0ECs4jkuqUqsG0h_8uu_shred.exit.i.i.i
+_RNvXCskqYlSTCc3RA_9rand_coreNtNtNtCs7g3JyErIm42_4rand4rngs6thread9ThreadRngNtB2_3Rng10fill_bytesCs4jkuqUqsG0h_8uu_shred.exit.i: ; preds = %_RINvXs1_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters3zipINtB6_3ZipQINtNtNtBc_5slice4iter14ChunksExactMuthEQINtB11_4ItermEEINtB6_7ZipImplBX_B1B_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQShRmENCNvMs3_NtCskqYlSTCc3RA_9rand_core5blockINtB3r_8BlockRngNtNtNtCs7g3JyErIm42_4rand4rngs6thread13ReseedingCoreE10fill_bytes0E0ECs4jkuqUqsG0h_8uu_shred.exit.i.i.i
   %.sroa.6.0.extract.trunc.i.i.i.i.i = trunc nuw nsw i64 %i.y to i32
   store i32 %.sroa.6.0.extract.trunc.i.i.i.i.i, ptr %i.d, align 4, !alias.scope !51, !noalias !52
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %.sroa.0.i.i, ptr noundef nonnull align 4 dereferenceable(16) @97, i64 16, i1 false), !noalias !50
@@ -655,7 +652,7 @@ bb.p:                                             ; preds = %bb.o, %bb.n
 .lr.ph.i.i.preheader.i:                           ; preds = %bb.p
   %scevgep.i = getelementptr i8, ptr %i.aq, i64 %.idx.i
   %i.bb = shl nuw nsw i64 %..i.i.i, 2             ; 2 uses
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %i.aw, ptr align 4 %scevgep.i, i64 range(i64 0, 257) %i.bb, i1 false), !alias.scope !1409, !noalias !1410
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %i.aw, ptr align 4 %scevgep.i, i64 %i.bb, i1 false), !alias.scope !1409, !noalias !1410
   %xtraiter = and i64 %..i.i.i, 7                 ; 3 uses
   %i.bc = icmp samesign ult i64 %..i.i.i, 8
   br i1 %i.bc, label %.lr.ph.i.i.i.epil.preheader, label %.lr.ph.i.i.preheader.i.new

@@ -205,16 +205,12 @@ _ZN2cv10AutoBufferIaLm1032EEC2Em.exit:            ; preds = %bb.c, %bb.d
   %.sroa.speculated82.us = call i32 @llvm.smin.i32(i32 %i.cl, i32 %i.cn) ; 3 uses
   call void @llvm.memcpy.p0.p0.i64(ptr align 32 %i.ar, ptr align 1 %i.bo, i64 %i.k, i1 false)
   %i.co = icmp sgt i32 %.sroa.speculated82.us, 0
-  br i1 %i.co, label %.lr.ph92.us.us.preheader, label %.lr.ph99.split.us.._crit_edge97.split.us.us_crit_edge
-
-.lr.ph99.split.us.._crit_edge97.split.us.us_crit_edge: ; preds = %.lr.ph99.split.us
-  %.pre = sext i32 %.sroa.speculated82.us to i64
-  br label %._crit_edge97.split.us.us
+  br i1 %i.co, label %.lr.ph92.us.us.preheader, label %._crit_edge97.split.us.us
 
 .lr.ph92.us.us.preheader:                         ; preds = %.lr.ph99.split.us
   %i.cp = mul i64 %i.bt, %i.bu
   %i.cq = getelementptr inbounds nuw i8, ptr %i.br, i64 %i.cp
-  %i.cr = zext nneg i32 %.sroa.speculated82.us to i64 ; 2 uses
+  %i.cr = zext nneg i32 %.sroa.speculated82.us to i64
   br label %.lr.ph92.us.us
 
 .lr.ph92.us.us:                                   ; preds = %.lr.ph92.us.us.preheader, %._crit_edge.us.us
@@ -293,12 +289,12 @@ scalar.ph134:                                     ; preds = %scalar.ph134.prehea
   store i32 %.sroa.speculated.us.us, ptr %i.dz, align 4, !tbaa !44
   %indvars.iv.next108 = add nuw nsw i64 %indvars.iv107, 1 ; 2 uses
   %i.ea = getelementptr inbounds nuw i8, ptr %.06393.us.us, i64 %i.ah
-  %3 = icmp samesign ult i64 %indvars.iv.next108, %i.cr
-  br i1 %3, label %.lr.ph92.us.us, label %._crit_edge97.split.us.us, !llvm.loop !131
+  %exitcond113.not = icmp eq i64 %indvars.iv.next108, %i.cr
+  br i1 %exitcond113.not, label %._crit_edge97.split.us.us, label %.lr.ph92.us.us, !llvm.loop !131
 
-._crit_edge97.split.us.us:                        ; preds = %._crit_edge.us.us, %.lr.ph99.split.us.._crit_edge97.split.us.us_crit_edge
-  %.pre-phi = phi i64 [ %.pre, %.lr.ph99.split.us.._crit_edge97.split.us.us_crit_edge ], [ %i.cr, %._crit_edge.us.us ]
-  %i.eb = add i64 %.06498.us, %.pre-phi           ; 2 uses
+._crit_edge97.split.us.us:                        ; preds = %._crit_edge.us.us, %.lr.ph99.split.us
+  %3 = sext i32 %.sroa.speculated82.us to i64
+  %i.eb = add i64 %.06498.us, %3                  ; 2 uses
   %i.ec = icmp ult i64 %i.eb, %i.ag
   br i1 %i.ec, label %.lr.ph99.split.us, label %._crit_edge, !llvm.loop !132
 
@@ -356,14 +352,10 @@ _ZN2cv10AutoBufferIaLm1032EED2Ev.exit:            ; preds = %._crit_edge, %bb.e
   %.sroa.speculated82 = call i32 @llvm.smin.i32(i32 %i.fi, i32 %i.fk) ; 4 uses
   call void @llvm.memcpy.p0.p0.i64(ptr align 32 %i.ar, ptr align 1 %i.eq, i64 %i.k, i1 false)
   %i.fl = icmp sgt i32 %.sroa.speculated82, 0
-  br i1 %i.fl, label %.lr.ph96.preheader, label %.lr.ph99.split.._crit_edge97.split_crit_edge
-
-.lr.ph99.split.._crit_edge97.split_crit_edge:     ; preds = %.lr.ph99.split
-  %.pre110 = sext i32 %.sroa.speculated82 to i64
-  br label %._crit_edge97.split
+  br i1 %i.fl, label %.lr.ph96.preheader, label %._crit_edge97.split
 
 .lr.ph96.preheader:                               ; preds = %.lr.ph99.split
-  %i.fm = zext nneg i32 %.sroa.speculated82 to i64 ; 6 uses
+  %i.fm = zext nneg i32 %.sroa.speculated82 to i64 ; 4 uses
   %min.iters.check = icmp ult i32 %.sroa.speculated82, 4
   br i1 %min.iters.check, label %.lr.ph96.preheader152, label %vector.memcheck
 
@@ -435,12 +427,12 @@ middle.block:                                     ; preds = %vector.body
   %i.gq = getelementptr inbounds nuw [4 x i8], ptr %i.ez, i64 %indvars.iv
   store i32 %.sroa.speculated, ptr %i.gq, align 4, !tbaa !44
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %4 = icmp samesign ult i64 %indvars.iv.next, %i.fm
-  br i1 %4, label %.lr.ph96, label %._crit_edge97.split, !llvm.loop !138
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.fm
+  br i1 %exitcond.not, label %._crit_edge97.split, label %.lr.ph96, !llvm.loop !138
 
-._crit_edge97.split:                              ; preds = %.lr.ph96, %middle.block, %.lr.ph99.split.._crit_edge97.split_crit_edge
-  %.pre-phi111 = phi i64 [ %.pre110, %.lr.ph99.split.._crit_edge97.split_crit_edge ], [ %i.fm, %middle.block ], [ %i.fm, %.lr.ph96 ]
-  %i.gr = add i64 %.06498, %.pre-phi111           ; 2 uses
+._crit_edge97.split:                              ; preds = %.lr.ph96, %middle.block, %.lr.ph99.split
+  %4 = sext i32 %.sroa.speculated82 to i64
+  %i.gr = add i64 %.06498, %4                     ; 2 uses
   %i.gs = icmp ult i64 %i.gr, %i.ag
   br i1 %i.gs, label %.lr.ph99.split, label %._crit_edge, !llvm.loop !132
 }

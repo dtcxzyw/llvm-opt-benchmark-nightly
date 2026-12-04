@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.g
   %i.x = add nsw i32 %i.o, -1
   %i.y = add nuw nsw i32 %i.x, %i.r
   %i.z = udiv i32 %i.y, %i.o
-  %i.aa = mul nsw i32 %i.z, %i.w                  ; 6 uses
+  %i.aa = mul nsw i32 %i.z, %i.w                  ; 3 uses
   %i.ab = add nsw i32 %i.aa, -1025
   %or.cond = icmp ult i32 %i.ab, -1024
   br i1 %or.cond, label %bb.j, label %_ZNSt3__16vectorIxNS_9allocatorIxEEE18__construct_at_endEm.exit.i
@@ -222,7 +222,7 @@ _ZNSt3__16vectorIxNS_9allocatorIxEEE18__construct_at_endEm.exit.i: ; preds = %bb
   %i.af = getelementptr inbounds nuw i8, ptr %i.ae, i64 48
   %i.ag = load ptr, ptr %i.af, align 8
   %i.ah = tail call noundef i64 %i.ag(ptr noundef nonnull align 8 dereferenceable(8) %i.ad)
-  %i.ai = zext nneg i32 %i.aa to i64              ; 2 uses
+  %i.ai = zext nneg i32 %i.aa to i64              ; 5 uses
   %i.aj = shl nuw nsw i64 %i.ai, 3                ; 4 uses
   %i.ak = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.aj) #15 ; 6 uses
   tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.ak, i8 0, i64 %i.aj, i1 false), !tbaa !165
@@ -233,11 +233,7 @@ _ZNSt3__16vectorIxNS_9allocatorIxEEE18__construct_at_endEm.exit.i: ; preds = %bb
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ao, i64 32
   %i.aq = load ptr, ptr %i.ap, align 8
   %i.ar = invoke noundef i32 %i.aq(ptr noundef nonnull align 8 dereferenceable(8) %i.al, i64 noundef %i.an, i32 noundef 0)
-          to label %.lr.ph.preheader unwind label %.loopexit.split-lp195.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
-
-.lr.ph.preheader:                                 ; preds = %_ZNSt3__16vectorIxNS_9allocatorIxEEE18__construct_at_endEm.exit.i
-  %3 = zext nneg i32 %i.aa to i64
-  br label %.lr.ph
+          to label %.lr.ph unwind label %.loopexit.split-lp195.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 ._crit_edge:                                      ; preds = %bb.k
   %i.as = shl nuw nsw i64 %i.ai, 2                ; 6 uses
@@ -254,14 +250,10 @@ _ZNSt3__16vectorIjNS_9allocatorIjEEE18__construct_at_endEm.exit.i: ; preds = %._
   %i.az = getelementptr inbounds nuw i8, ptr %i.ay, i64 32
   %i.ba = load ptr, ptr %i.az, align 8
   %i.bb = invoke noundef i32 %i.ba(ptr noundef nonnull align 8 dereferenceable(8) %i.av, i64 noundef %i.ax, i32 noundef 0)
-          to label %.lr.ph201.preheader unwind label %_ZNSt3__128__exception_guard_exceptionsINS_6vectorIhNS_9allocatorIhEEE16__destroy_vectorEED2B8ne180100Ev.exit.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
+          to label %.lr.ph201 unwind label %_ZNSt3__128__exception_guard_exceptionsINS_6vectorIhNS_9allocatorIhEEE16__destroy_vectorEED2B8ne180100Ev.exit.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-.lr.ph201.preheader:                              ; preds = %_ZNSt3__16vectorIjNS_9allocatorIjEEE18__construct_at_endEm.exit.i
-  %4 = zext nneg i32 %i.aa to i64
-  br label %.lr.ph201
-
-.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.k
-  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.k ] ; 2 uses
+.lr.ph:                                           ; preds = %_ZNSt3__16vectorIxNS_9allocatorIxEEE18__construct_at_endEm.exit.i, %bb.k
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.k ], [ 0, %_ZNSt3__16vectorIxNS_9allocatorIxEEE18__construct_at_endEm.exit.i ] ; 2 uses
   %i.bc = invoke noundef i32 @_ZN6LibRaw4get4Ev(ptr noundef nonnull align 8 dereferenceable(768512) %0)
           to label %bb.k unwind label %.loopexit.split-lp195.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -270,8 +262,8 @@ bb.k:                                             ; preds = %.lr.ph
   %i.be = getelementptr inbounds nuw [8 x i8], ptr %i.ak, i64 %indvars.iv
   store i64 %i.bd, ptr %i.be, align 8, !tbaa !165
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %5 = icmp samesign ult i64 %indvars.iv.next, %3
-  br i1 %5, label %.lr.ph, label %._crit_edge, !llvm.loop !86
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.ai
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !86
 
 .loopexit.split-lp195.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.lr.ph, %._crit_edge, %_ZNSt3__16vectorIxNS_9allocatorIxEEE18__construct_at_endEm.exit.i
   %lpad.loopexit.split-lp = landingpad { ptr, i32 }
@@ -280,8 +272,8 @@ bb.k:                                             ; preds = %.lr.ph
 
 bb.l:                                             ; preds = %bb.m
   %indvars.iv.next221 = add nuw nsw i64 %indvars.iv220, 1 ; 2 uses
-  %6 = icmp samesign ult i64 %indvars.iv.next221, %4
-  br i1 %6, label %.lr.ph201, label %._crit_edge202, !llvm.loop !87
+  %exitcond224.not = icmp eq i64 %indvars.iv.next221, %i.ai
+  br i1 %exitcond224.not, label %._crit_edge202, label %.lr.ph201, !llvm.loop !87
 
 ._crit_edge202:                                   ; preds = %bb.l
   %i.bf = load i32, ptr %i.e, align 4, !tbaa !160
@@ -292,8 +284,8 @@ bb.l:                                             ; preds = %bb.m
   %i.bk = icmp samesign ugt i64 %i.bj, 715827882
   br i1 %i.bk, label %.invoke, label %bb.n
 
-.lr.ph201:                                        ; preds = %.lr.ph201.preheader, %bb.l
-  %indvars.iv220 = phi i64 [ 0, %.lr.ph201.preheader ], [ %indvars.iv.next221, %bb.l ] ; 3 uses
+.lr.ph201:                                        ; preds = %_ZNSt3__16vectorIjNS_9allocatorIjEEE18__construct_at_endEm.exit.i, %bb.l
+  %indvars.iv220 = phi i64 [ %indvars.iv.next221, %bb.l ], [ 0, %_ZNSt3__16vectorIjNS_9allocatorIjEEE18__construct_at_endEm.exit.i ] ; 3 uses
   %i.bl = invoke noundef i32 @_ZN6LibRaw4get4Ev(ptr noundef nonnull align 8 dereferenceable(768512) %0)
           to label %bb.m unwind label %_ZNSt3__128__exception_guard_exceptionsINS_6vectorIhNS_9allocatorIhEEE16__destroy_vectorEED2B8ne180100Ev.exit.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
@@ -425,7 +417,6 @@ _ZNSt3__128__exception_guard_exceptionsINS_6vectorIhNS_9allocatorIhEEE16__destro
   %i.dq = getelementptr inbounds nuw i8, ptr %2, i64 96
   %i.dr = getelementptr inbounds nuw i8, ptr %2, i64 40
   %i.ds = getelementptr inbounds nuw i8, ptr %2, i64 48
-  %7 = zext nneg i32 %i.aa to i64
   br label %bb.r
 
 .preheader:                                       ; preds = %_ZN24LibRaw_LjpegDecompressorD2Ev.exit
@@ -828,8 +819,8 @@ bb.au:                                            ; preds = %_ZNSt3__16vectorI9H
 _ZN24LibRaw_LjpegDecompressorD2Ev.exit:           ; preds = %_ZNSt3__16vectorI9HuffTableNS_9allocatorIS1_EEED2B8ne180100Ev.exit.i, %bb.au
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #13
   %indvars.iv.next228 = add nuw nsw i64 %indvars.iv227, 1 ; 2 uses
-  %8 = icmp samesign ult i64 %indvars.iv.next228, %7
-  br i1 %8, label %bb.r, label %.preheader, !llvm.loop !100
+  %exitcond234.not = icmp eq i64 %indvars.iv.next228, %i.ai
+  br i1 %exitcond234.not, label %.preheader, label %bb.r, !llvm.loop !100
 
 bb.av:                                            ; preds = %.loopexit.split-lp185.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.w
   %.pn80.pn = phi { ptr, i32 } [ %lpad.loopexit.split-lp304, %.loopexit.split-lp185.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %i.eu, %bb.w ]

@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.h
 bb.j:                                             ; preds = %bb.g
   %i.r = add nsw i32 %i.f, -1
   %i.s = add nuw i32 %i.r, %i.l                   ; 2 uses
-  %i.t = udiv i32 %i.s, %i.f                      ; 5 uses
+  %i.t = udiv i32 %i.s, %i.f                      ; 4 uses
   %i.u = icmp samesign ugt i32 %i.t, 1
   br i1 %i.u, label %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_check_init_lenEmRKS6_.exit.i, label %bb.k, !prof !413
 
@@ -216,7 +216,7 @@ bb.k:                                             ; preds = %bb.j
 
 _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_check_init_lenEmRKS6_.exit.i: ; preds = %bb.j, %bb.k
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #29
-  %i.x = zext i32 %i.t to i64                     ; 5 uses
+  %i.x = zext i32 %i.t to i64                     ; 6 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %10, i8 0, i64 24, i1 false)
   %.not.i.i.i.i = icmp ugt i32 %i.f, %i.s
   br i1 %.not.i.i.i.i, label %.loopexit38, label %_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EEC2EmRKS6_.exit.i
@@ -373,11 +373,7 @@ _ZNSt14_Function_baseD2Ev.exit:                   ; preds = %bb.p, %bb.q
 
 .preheader:                                       ; preds = %_ZNSt14_Function_baseD2Ev.exit
   %i.bt = icmp sgt i32 %i.t, 0
-  br i1 %i.bt, label %.lr.ph.preheader, label %._crit_edge
-
-.lr.ph.preheader:                                 ; preds = %.preheader
-  %14 = zext nneg i32 %i.t to i64
-  br label %.lr.ph
+  br i1 %i.bt, label %.lr.ph, label %._crit_edge
 
 ._crit_edge:                                      ; preds = %_ZN11OpenImageIO4v3_14SHA16appendENS0_17basic_string_viewIcSt11char_traitsIcEEE.exit32, %.preheader
   %i.bu = load ptr, ptr %2, align 8, !tbaa !344
@@ -419,8 +415,8 @@ bb.w:                                             ; preds = %_ZNSt14_Function_ba
           cleanup
   br label %bb.z
 
-.lr.ph:                                           ; preds = %.lr.ph.preheader, %_ZN11OpenImageIO4v3_14SHA16appendENS0_17basic_string_viewIcSt11char_traitsIcEEE.exit32
-  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %_ZN11OpenImageIO4v3_14SHA16appendENS0_17basic_string_viewIcSt11char_traitsIcEEE.exit32 ] ; 2 uses
+.lr.ph:                                           ; preds = %.preheader, %_ZN11OpenImageIO4v3_14SHA16appendENS0_17basic_string_viewIcSt11char_traitsIcEEE.exit32
+  %indvars.iv = phi i64 [ %indvars.iv.next, %_ZN11OpenImageIO4v3_14SHA16appendENS0_17basic_string_viewIcSt11char_traitsIcEEE.exit32 ], [ 0, %.preheader ] ; 2 uses
   %i.ce = load ptr, ptr %10, align 8, !tbaa !515
   %i.cf = getelementptr inbounds nuw [32 x i8], ptr %i.ce, i64 %indvars.iv ; 2 uses
   %i.cg = load ptr, ptr %i.cf, align 8, !tbaa !405
@@ -431,8 +427,8 @@ bb.w:                                             ; preds = %_ZNSt14_Function_ba
 
 _ZN11OpenImageIO4v3_14SHA16appendENS0_17basic_string_viewIcSt11char_traitsIcEEE.exit32: ; preds = %.lr.ph
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %15 = icmp samesign ult i64 %indvars.iv.next, %14
-  br i1 %15, label %.lr.ph, label %._crit_edge, !llvm.loop !985
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.x
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !985
 
 _ZN11OpenImageIO4v3_14SHA16appendENS0_17basic_string_viewIcSt11char_traitsIcEEE.exit: ; preds = %._crit_edge
   invoke void @_ZN11OpenImageIO4v3_14SHA16digestB5cxx11Ev(ptr dead_on_unwind writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull align 8 dereferenceable(9) %13)

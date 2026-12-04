@@ -205,14 +205,13 @@ bb.bu:                                            ; preds = %._crit_edge145.us.i
   %i.nh = load ptr, ptr %i.ng, align 8, !tbaa !151
   %i.ni = getelementptr inbounds nuw i8, ptr %i.nh, i64 60
   %i.nj = load i32, ptr %i.ni, align 4, !tbaa !198
-  %i.nk = sext i32 %i.nj to i64
-  br label %.preheader.i.i.i
-
-.preheader.i.i.i:                                 ; preds = %.preheader.i.i.i, %.preheader.lr.ph.split.split.i.i.i
-  %.097149.i.i.i = phi i64 [ 0, %.preheader.lr.ph.split.split.i.i.i ], [ %2, %.preheader.i.i.i ]
-  %2 = add nsw i64 %.097149.i.i.i, %i.nk          ; 3 uses
-  %3 = icmp slt i64 %2, %i.lx
-  br i1 %3, label %.preheader.i.i.i, label %._crit_edge151.i.i.i, !llvm.loop !481
+  %i.nk = sext i32 %i.nj to i64                   ; 2 uses
+  %2 = add nsw i64 %i.lx, -1
+  %3 = tail call i64 @llvm.umax.i64(i64 %i.nk, i64 1)
+  %4 = udiv i64 %2, %3
+  %5 = add nuw nsw i64 %4, 1
+  %6 = mul nsw i64 %5, %i.nk
+  br label %._crit_edge151.i.i.i
 
 .split.us.i.i.i:                                  ; preds = %.preheader.lr.ph.split.i.i.i, %._crit_edge145.us.i.i.i
   %i.nl = getelementptr inbounds nuw i8, ptr %i.hq, i64 8
@@ -224,9 +223,9 @@ bb.bu:                                            ; preds = %._crit_edge145.us.i
   %i.nn = trunc nsw i64 %indvars.iv.next169.i.i.i to i32
   br label %._crit_edge151.i.i.i
 
-._crit_edge151.i.i.i:                             ; preds = %.preheader.i.i.i, %._crit_edge151.loopexit.i.i.i, %.preheader122.i.i.i
-  %.097.lcssa.i.i.i = phi i64 [ 0, %.preheader122.i.i.i ], [ %i.nc, %._crit_edge151.loopexit.i.i.i ], [ %2, %.preheader.i.i.i ]
-  %.096.lcssa.i.i.i = phi i32 [ 0, %.preheader122.i.i.i ], [ %i.nn, %._crit_edge151.loopexit.i.i.i ], [ 0, %.preheader.i.i.i ]
+._crit_edge151.i.i.i:                             ; preds = %._crit_edge151.loopexit.i.i.i, %.preheader.lr.ph.split.split.i.i.i, %.preheader122.i.i.i
+  %.097.lcssa.i.i.i = phi i64 [ 0, %.preheader122.i.i.i ], [ %6, %.preheader.lr.ph.split.split.i.i.i ], [ %i.nc, %._crit_edge151.loopexit.i.i.i ]
+  %.096.lcssa.i.i.i = phi i32 [ 0, %.preheader122.i.i.i ], [ 0, %.preheader.lr.ph.split.split.i.i.i ], [ %i.nn, %._crit_edge151.loopexit.i.i.i ]
   %i.no = icmp sgt i64 %.097.lcssa.i.i.i, %i.lx
   br i1 %i.no, label %bb.bw, label %bb.bv
 

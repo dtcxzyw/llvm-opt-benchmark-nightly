@@ -1,8 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/openssl/original/ciphercommon?download=true
 inline.NumInlined: 6
 inline.NumDeleted: 5
-loop-unroll.NumCompletelyUnrolled: 1
-loop-unroll.NumUnrolled: 1
 begin_hunk_0_@ossl_cipher_common_set_ctx_params:bb.a
 bb.p:                                             ; preds = %bb.o
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 160
@@ -204,7 +202,7 @@ define range(i32 0, 2) i32 @ossl_cipher_generic_block_update(ptr noundef %0, ptr
 bb.a:
   %i.a = alloca ptr, align 8                      ; 6 uses
   %i.b = alloca i64, align 8                      ; 9 uses
-  store ptr %4, ptr %i.a, align 8, !tbaa !51
+  store ptr %4, ptr %i.a, align 8, !tbaa !49
   store i64 %5, ptr %i.b, align 8, !tbaa !20
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 88
   %i.d = load i64, ptr %i.c, align 8, !tbaa !22   ; 14 uses
@@ -250,8 +248,8 @@ bb.f:                                             ; preds = %bb.d
 
 bb.g:                                             ; preds = %bb.f
   %i.n = urem i64 %5, %i.d
-  %i.o = sub nuw i64 %i.d, %i.n                   ; 12 uses
-  %i.p = add i64 %i.o, %5                         ; 8 uses
+  %i.o = sub nuw i64 %i.d, %i.n                   ; 6 uses
+  %i.p = add i64 %i.o, %5                         ; 5 uses
   %i.q = icmp ult i64 %3, %i.p
   br i1 %i.q, label %bb.h, label %bb.i
 
@@ -273,129 +271,18 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.i
   %i.s = add nsw i64 %i.o, -1                     ; 2 uses
-  %i.t = trunc i64 %i.s to i8                     ; 4 uses
+  %i.t = trunc i64 %i.s to i8                     ; 2 uses
   %i.u = icmp eq i32 %i.i, 768
-  br i1 %i.u, label %bb.l, label %.preheader
+  br i1 %i.u, label %bb.l, label %vector.main.loop.iter.check
 
-.preheader:                                       ; preds = %bb.k
-  %6 = icmp ult i64 %5, %i.p
-  br i1 %6, label %iter.check, label %.loopexit
+vector.main.loop.iter.check:                      ; preds = %bb.k
+  %min.iters.check150 = icmp ult i64 %5, %i.p
+  br i1 %min.iters.check150, label %vector.body.7, label %.loopexit
 
-iter.check:                                       ; preds = %.preheader
-  %min.iters.check = icmp ult i64 %i.o, 8
-  br i1 %min.iters.check, label %.lr.ph.preheader, label %vector.main.loop.iter.check
-
-vector.main.loop.iter.check:                      ; preds = %iter.check
-  %min.iters.check150 = icmp ult i64 %i.o, 32
-  br i1 %min.iters.check150, label %vec.epilog.ph, label %vector.ph
-
-vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %7 = and i64 %i.o, 24
-  %n.vec = and i64 %i.o, 480                      ; 10 uses
-  %8 = add i64 %5, %n.vec
-  %broadcast.splatinsert = insertelement <16 x i8> poison, i8 %i.t, i64 0
-  %broadcast.splat = shufflevector <16 x i8> %broadcast.splatinsert, <16 x i8> poison, <16 x i32> zeroinitializer ; 16 uses
-  %9 = getelementptr inbounds nuw i8, ptr %1, i64 %5 ; 2 uses
-  %10 = getelementptr inbounds nuw i8, ptr %9, i64 16
-  store <16 x i8> %broadcast.splat, ptr %9, align 1, !tbaa !13
-  store <16 x i8> %broadcast.splat, ptr %10, align 1, !tbaa !13
-  %11 = icmp eq i64 %n.vec, 32
-  br i1 %11, label %middle.block, label %vector.body.1
-
-vector.body.1:                                    ; preds = %vector.ph
-  %12 = getelementptr inbounds nuw i8, ptr %1, i64 %5 ; 2 uses
-  %13 = getelementptr inbounds nuw i8, ptr %12, i64 32
-  %14 = getelementptr inbounds nuw i8, ptr %12, i64 48
-  store <16 x i8> %broadcast.splat, ptr %13, align 1, !tbaa !13
-  store <16 x i8> %broadcast.splat, ptr %14, align 1, !tbaa !13
-  %15 = icmp eq i64 %n.vec, 64
-  br i1 %15, label %middle.block, label %vector.body.2
-
-vector.body.2:                                    ; preds = %vector.body.1
-  %16 = getelementptr inbounds nuw i8, ptr %1, i64 %5 ; 2 uses
-  %17 = getelementptr inbounds nuw i8, ptr %16, i64 64
-  %18 = getelementptr inbounds nuw i8, ptr %16, i64 80
-  store <16 x i8> %broadcast.splat, ptr %17, align 1, !tbaa !13
-  store <16 x i8> %broadcast.splat, ptr %18, align 1, !tbaa !13
-  %19 = icmp eq i64 %n.vec, 96
-  br i1 %19, label %middle.block, label %vector.body.3
-
-vector.body.3:                                    ; preds = %vector.body.2
-  %20 = getelementptr inbounds nuw i8, ptr %1, i64 %5 ; 2 uses
-  %21 = getelementptr inbounds nuw i8, ptr %20, i64 96
-  %22 = getelementptr inbounds nuw i8, ptr %20, i64 112
-  store <16 x i8> %broadcast.splat, ptr %21, align 1, !tbaa !13
-  store <16 x i8> %broadcast.splat, ptr %22, align 1, !tbaa !13
-  %23 = icmp eq i64 %n.vec, 128
-  br i1 %23, label %middle.block, label %vector.body.4
-
-vector.body.4:                                    ; preds = %vector.body.3
-  %24 = getelementptr inbounds nuw i8, ptr %1, i64 %5 ; 2 uses
-  %25 = getelementptr inbounds nuw i8, ptr %24, i64 128
-  %26 = getelementptr inbounds nuw i8, ptr %24, i64 144
-  store <16 x i8> %broadcast.splat, ptr %25, align 1, !tbaa !13
-  store <16 x i8> %broadcast.splat, ptr %26, align 1, !tbaa !13
-  %27 = icmp eq i64 %n.vec, 160
-  br i1 %27, label %middle.block, label %vector.body.5
-
-vector.body.5:                                    ; preds = %vector.body.4
-  %28 = getelementptr inbounds nuw i8, ptr %1, i64 %5 ; 2 uses
-  %29 = getelementptr inbounds nuw i8, ptr %28, i64 160
-  %30 = getelementptr inbounds nuw i8, ptr %28, i64 176
-  store <16 x i8> %broadcast.splat, ptr %29, align 1, !tbaa !13
-  store <16 x i8> %broadcast.splat, ptr %30, align 1, !tbaa !13
-  %31 = icmp eq i64 %n.vec, 192
-  br i1 %31, label %middle.block, label %vector.body.6
-
-vector.body.6:                                    ; preds = %vector.body.5
-  %32 = getelementptr inbounds nuw i8, ptr %1, i64 %5 ; 2 uses
-  %33 = getelementptr inbounds nuw i8, ptr %32, i64 192
-  %34 = getelementptr inbounds nuw i8, ptr %32, i64 208
-  store <16 x i8> %broadcast.splat, ptr %33, align 1, !tbaa !13
-  store <16 x i8> %broadcast.splat, ptr %34, align 1, !tbaa !13
-  %35 = icmp eq i64 %n.vec, 224
-  br i1 %35, label %middle.block, label %vector.body.7
-
-vector.body.7:                                    ; preds = %vector.body.6
-  %i.v = getelementptr inbounds nuw i8, ptr %1, i64 %5 ; 2 uses
-  %36 = getelementptr inbounds nuw i8, ptr %i.v, i64 224
-  %37 = getelementptr inbounds nuw i8, ptr %i.v, i64 240
-  store <16 x i8> %broadcast.splat, ptr %36, align 1, !tbaa !13
-  store <16 x i8> %broadcast.splat, ptr %37, align 1, !tbaa !13
-  br label %middle.block
-
-middle.block:                                     ; preds = %vector.body.7, %vector.body.6, %vector.body.5, %vector.body.4, %vector.body.3, %vector.body.2, %vector.body.1, %vector.ph
-  %cmp.n = icmp eq i64 %i.o, %n.vec
-  br i1 %cmp.n, label %.loopexit, label %vec.epilog.iter.check
-
-vec.epilog.iter.check:                            ; preds = %middle.block
-  %min.epilog.iters.check = icmp eq i64 %7, 0
-  br i1 %min.epilog.iters.check, label %.lr.ph.preheader, label %vec.epilog.ph, !prof !52
-
-vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
-  %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
-  %n.vec151 = and i64 %i.o, 504                   ; 3 uses
-  %38 = add i64 %5, %n.vec151
-  %broadcast.splatinsert152 = insertelement <8 x i8> poison, i8 %i.t, i64 0
-  %broadcast.splat153 = shufflevector <8 x i8> %broadcast.splatinsert152, <8 x i8> poison, <8 x i32> zeroinitializer
-  %39 = getelementptr inbounds nuw i8, ptr %1, i64 %5
-  br label %vec.epilog.vector.body
-
-vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
-  %index154 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next155, %vec.epilog.vector.body ] ; 2 uses
-  %40 = getelementptr inbounds nuw i8, ptr %39, i64 %index154
-  store <8 x i8> %broadcast.splat153, ptr %40, align 1, !tbaa !13
-  %index.next155 = add nuw i64 %index154, 8       ; 2 uses
-  %41 = icmp eq i64 %index.next155, %n.vec151
-  br i1 %41, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !49
-
-vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
-  %cmp.n156 = icmp eq i64 %i.o, %n.vec151
-  br i1 %cmp.n156, label %.loopexit, label %.lr.ph.preheader
-
-.lr.ph.preheader:                                 ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
-  %.0139.ph = phi i64 [ %5, %iter.check ], [ %8, %vec.epilog.iter.check ], [ %38, %vec.epilog.middle.block ]
-  br label %.lr.ph
+vector.body.7:                                    ; preds = %vector.main.loop.iter.check
+  %i.v = getelementptr i8, ptr %1, i64 %5
+  tail call void @llvm.memset.p0.i64(ptr align 1 %i.v, i8 %i.t, i64 %i.o, i1 false), !tbaa !13
+  br label %.loopexit
 
 bb.l:                                             ; preds = %bb.k
   %i.w = icmp samesign ugt i64 %i.o, 1
@@ -413,17 +300,9 @@ bb.n:                                             ; preds = %bb.m, %bb.l
   store i8 %i.t, ptr %i.aa, align 1, !tbaa !13
   br label %.loopexit
 
-.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
-  %.0139 = phi i64 [ %43, %.lr.ph ], [ %.0139.ph, %.lr.ph.preheader ] ; 2 uses
-  %42 = getelementptr inbounds nuw i8, ptr %1, i64 %.0139
-  store i8 %i.t, ptr %42, align 1, !tbaa !13
-  %43 = add nuw i64 %.0139, 1                     ; 2 uses
-  %44 = icmp ult i64 %43, %i.p
-  br i1 %44, label %.lr.ph, label %.loopexit, !llvm.loop !50
-
-.loopexit:                                        ; preds = %.lr.ph, %middle.block, %vec.epilog.middle.block, %bb.n, %.preheader, %bb.f
-  %45 = phi i64 [ %5, %bb.f ], [ %i.p, %bb.n ], [ %i.p, %.preheader ], [ %i.p, %middle.block ], [ %i.p, %vec.epilog.middle.block ], [ %i.p, %.lr.ph ] ; 3 uses
-  %i.ab = urem i64 %45, %i.d
+.loopexit:                                        ; preds = %bb.n, %vector.main.loop.iter.check, %vector.body.7, %bb.f
+  %6 = phi i64 [ %5, %bb.f ], [ %i.p, %vector.body.7 ], [ %i.p, %vector.main.loop.iter.check ], [ %i.p, %bb.n ] ; 3 uses
+  %i.ab = urem i64 %6, %i.d
   %.not123 = icmp eq i64 %i.ab, 0
   br i1 %.not123, label %bb.p, label %bb.o
 
@@ -438,7 +317,7 @@ bb.p:                                             ; preds = %.loopexit
   %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !29
   %i.ae = getelementptr inbounds nuw i8, ptr %i.ad, i64 8
   %i.af = load ptr, ptr %i.ae, align 8, !tbaa !35
-  %i.ag = tail call i32 %i.af(ptr noundef nonnull %0, ptr noundef %1, ptr noundef nonnull %4, i64 noundef %45) #7
+  %i.ag = tail call i32 %i.af(ptr noundef nonnull %0, ptr noundef %1, ptr noundef nonnull %4, i64 noundef %6) #7
   %.not124 = icmp eq i32 %i.ag, 0
   br i1 %.not124, label %bb.q, label %bb.r
 
@@ -463,7 +342,7 @@ bb.s:                                             ; preds = %bb.r
   br label %bb.t
 
 bb.t:                                             ; preds = %bb.s, %bb.r
-  store i64 %45, ptr %2, align 8, !tbaa !20
+  store i64 %6, ptr %2, align 8, !tbaa !20
   %i.al = load i8, ptr %i.e, align 4
   %i.am = and i8 %i.al, 2
   %.not126 = icmp eq i8 %i.am, 0
@@ -599,7 +478,7 @@ bb.ao:                                            ; preds = %bb.an
   %i.bx = load ptr, ptr %i.bw, align 8, !tbaa !29
   %i.by = getelementptr inbounds nuw i8, ptr %i.bx, i64 8
   %i.bz = load ptr, ptr %i.by, align 8, !tbaa !35
-  %i.ca = load ptr, ptr %i.a, align 8, !tbaa !51
+  %i.ca = load ptr, ptr %i.a, align 8, !tbaa !49
   %i.cb = call i32 %i.bz(ptr noundef nonnull %0, ptr noundef %.097, ptr noundef %i.ca, i64 noundef %.1) #7
   %.not117 = icmp eq i32 %i.cb, 0
   br i1 %.not117, label %bb.ap, label %bb.aq
@@ -611,9 +490,9 @@ bb.ap:                                            ; preds = %bb.ao
   br label %.critedge
 
 bb.aq:                                            ; preds = %bb.ao
-  %i.cc = load ptr, ptr %i.a, align 8, !tbaa !51
+  %i.cc = load ptr, ptr %i.a, align 8, !tbaa !49
   %i.cd = getelementptr inbounds nuw i8, ptr %i.cc, i64 %.1
-  store ptr %i.cd, ptr %i.a, align 8, !tbaa !51
+  store ptr %i.cd, ptr %i.a, align 8, !tbaa !49
   %i.ce = load i64, ptr %i.b, align 8, !tbaa !20
   %i.cf = sub i64 %i.ce, %.1                      ; 2 uses
   store i64 %i.cf, ptr %i.b, align 8, !tbaa !20
@@ -908,7 +787,7 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.j
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 144
-  %i.p = load i32, ptr %i.o, align 8, !tbaa !55
+  %i.p = load i32, ptr %i.o, align 8, !tbaa !50
   %.not44 = icmp eq i32 %i.p, 0
   br i1 %.not44, label %bb.n, label %bb.l
 
@@ -929,7 +808,7 @@ bb.m:                                             ; preds = %bb.l
 bb.n:                                             ; preds = %bb.m, %bb.k
   %i.v = phi i64 [ %i.u, %bb.m ], [ %5, %bb.k ]   ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 152
-  %i.x = load i64, ptr %i.w, align 8, !tbaa !56   ; 2 uses
+  %i.x = load i64, ptr %i.w, align 8, !tbaa !51   ; 2 uses
   %.not46 = icmp ult i64 %i.v, %i.x
   br i1 %.not46, label %bb.r, label %bb.o, !prof !38
 
@@ -1047,7 +926,7 @@ bb.i:                                             ; preds = %bb.a, %bb.h, %bb.g,
 define range(i32 0, 2) i32 @ossl_cipher_common_get_ctx_params(ptr noundef %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #1 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !58   ; 2 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !53   ; 2 uses
   %.not = icmp eq ptr %i.b, null
   br i1 %.not, label %bb.c, label %bb.b
 
@@ -1060,7 +939,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b, %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !59   ; 2 uses
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !54   ; 2 uses
   %.not32 = icmp eq ptr %i.g, null
   br i1 %.not32, label %bb.e, label %bb.d
 
@@ -1075,7 +954,7 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %i.n = load ptr, ptr %i.m, align 8, !tbaa !60   ; 2 uses
+  %i.n = load ptr, ptr %i.m, align 8, !tbaa !55   ; 2 uses
   %.not34 = icmp eq ptr %i.n, null
   br i1 %.not34, label %bb.g, label %bb.f
 
@@ -1088,7 +967,7 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.f, %bb.e
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %i.s = load ptr, ptr %i.r, align 8, !tbaa !61   ; 2 uses
+  %i.s = load ptr, ptr %i.r, align 8, !tbaa !56   ; 2 uses
   %.not36 = icmp eq ptr %i.s, null
   br i1 %.not36, label %bb.i, label %bb.h
 
@@ -1102,7 +981,7 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.h, %bb.g
   %i.x = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %i.y = load ptr, ptr %i.x, align 8, !tbaa !62   ; 2 uses
+  %i.y = load ptr, ptr %i.x, align 8, !tbaa !57   ; 2 uses
   %.not38 = icmp eq ptr %i.y, null
   br i1 %.not38, label %bb.k, label %bb.j
 
@@ -1114,7 +993,7 @@ bb.j:                                             ; preds = %bb.i
   br i1 %.not39, label %.sink.split, label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i
-  %i.ac = load ptr, ptr %1, align 8, !tbaa !63    ; 2 uses
+  %i.ac = load ptr, ptr %1, align 8, !tbaa !58    ; 2 uses
   %.not40 = icmp eq ptr %i.ac, null
   br i1 %.not40, label %bb.m, label %bb.l
 
@@ -1127,7 +1006,7 @@ bb.l:                                             ; preds = %bb.k
 
 bb.m:                                             ; preds = %bb.l, %bb.k
   %i.ag = getelementptr inbounds nuw i8, ptr %1, i64 48
-  %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !64 ; 2 uses
+  %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !59 ; 2 uses
   %.not42 = icmp eq ptr %i.ah, null
   br i1 %.not42, label %bb.o, label %bb.n
 
@@ -1350,7 +1229,7 @@ bb.q:                                             ; preds = %bb.p, %bb.n, %bb.l,
   %i.bq = getelementptr inbounds nuw i8, ptr %.04165.i, i64 40 ; 2 uses
   %i.br = load ptr, ptr %i.bq, align 8, !tbaa !12 ; 2 uses
   %.not44.i = icmp eq ptr %i.br, null
-  br i1 %.not44.i, label %.loopexit, label %bb.c, !llvm.loop !65
+  br i1 %.not44.i, label %.loopexit, label %bb.c, !llvm.loop !60
 
 cipher_generic_get_ctx_params_decoder.exit:       ; preds = %bb.f, %bb.g, %bb.i, %bb.j, %bb.l, %bb.n, %bb.p
   %.sink.i = phi i32 [ 280, %bb.n ], [ 269, %bb.l ], [ 258, %bb.j ], [ 247, %bb.i ], [ 235, %bb.g ], [ 226, %bb.f ], [ 291, %bb.p ]
@@ -1540,7 +1419,7 @@ bb.q:                                             ; preds = %bb.p, %bb.n, %bb.l,
   %i.bc = getelementptr inbounds nuw i8, ptr %.03651.i, i64 40 ; 2 uses
   %i.bd = load ptr, ptr %i.bc, align 8, !tbaa !12 ; 2 uses
   %.not39.i = icmp eq ptr %i.bd, null
-  br i1 %.not39.i, label %bb.r, label %bb.c, !llvm.loop !66
+  br i1 %.not39.i, label %bb.r, label %bb.c, !llvm.loop !61
 
 cipher_generic_set_ctx_params_decoder.exit:       ; preds = %bb.d, %bb.f, %bb.l, %bb.n, %bb.p
   %.sink.i = phi i32 [ 390, %bb.n ], [ 379, %bb.l ], [ 352, %bb.f ], [ 341, %bb.d ], [ 405, %bb.p ]
@@ -1712,22 +1591,17 @@ attributes #7 = { nounwind }
 !46 = !{!41, !21, i64 32}
 !47 = !{!41, !21, i64 8}
 !48 = !{!30, !8, i64 0}
-!49 = distinct !{!49, !15, !53, !54}
-!50 = distinct !{!50, !15, !54, !53}
-!51 = !{!9, !9, i64 0}
-!52 = !{!"branch_weights", i32 8, i32 24}
-!53 = !{!"llvm.loop.isvectorized", i32 1}
-!54 = !{!"llvm.loop.unroll.runtime.disable"}
-!55 = !{!18, !5, i64 144}
-!56 = !{!18, !10, i64 152}
-!57 = !{!"ossl_cipher_get_ctx_param_list_st", !21, i64 0, !21, i64 8, !21, i64 16, !21, i64 24, !21, i64 32, !21, i64 40, !21, i64 48}
-!58 = !{!57, !21, i64 8}
-!59 = !{!57, !21, i64 16}
-!60 = !{!57, !21, i64 32}
-!61 = !{!57, !21, i64 40}
-!62 = !{!57, !21, i64 24}
-!63 = !{!57, !21, i64 0}
-!64 = !{!57, !21, i64 48}
-!65 = distinct !{!65, !15}
-!66 = distinct !{!66, !15}
+!49 = !{!9, !9, i64 0}
+!50 = !{!18, !5, i64 144}
+!51 = !{!18, !10, i64 152}
+!52 = !{!"ossl_cipher_get_ctx_param_list_st", !21, i64 0, !21, i64 8, !21, i64 16, !21, i64 24, !21, i64 32, !21, i64 40, !21, i64 48}
+!53 = !{!52, !21, i64 8}
+!54 = !{!52, !21, i64 16}
+!55 = !{!52, !21, i64 32}
+!56 = !{!52, !21, i64 40}
+!57 = !{!52, !21, i64 24}
+!58 = !{!52, !21, i64 0}
+!59 = !{!52, !21, i64 48}
+!60 = distinct !{!60, !15}
+!61 = distinct !{!61, !15}
 end_hunk_0

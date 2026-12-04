@@ -205,7 +205,8 @@ _ZN4llvm11raw_ostreamlsEPKc.exit:                 ; preds = %bb.d, %bb.e
   %i.dg = getelementptr inbounds nuw i8, ptr %i.de, i64 24
   %i.dh = load i32, ptr %i.dg, align 8, !tbaa !168
   %i.di = zext i32 %i.dh to i64
-  %i.dj = urem i64 %i.di, %.sroa.2.0.copyload.i   ; 5 uses
+  %i.dj = urem i64 %i.di, %.sroa.2.0.copyload.i   ; 6 uses
+  %4 = trunc nuw i64 %i.dj to i32
   %i.dk = getelementptr inbounds nuw i8, ptr %i.de, i64 28
   %i.dl = load i32, ptr %i.dk, align 4, !tbaa !123
   %i.dm = zext i32 %i.dl to i64
@@ -422,16 +423,12 @@ bb.w:                                             ; preds = %bb.v
   br label %_ZNK4llvm3mca18BottleneckAnalysis16printInstructionERNS_21formatted_raw_ostreamERKNS_6MCInstEb.exit
 
 _ZNK4llvm3mca18BottleneckAnalysis16printInstructionERNS_21formatted_raw_ostreamERKNS_6MCInstEb.exit: ; preds = %bb.u, %bb.v, %bb.w
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 3 uses
-  %4 = icmp samesign ult i64 %indvars.iv.next, %i.dj
-  br i1 %4, label %.lr.ph, label %._crit_edge.loopexit, !llvm.loop !295
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.dj
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !295
 
-._crit_edge.loopexit:                             ; preds = %_ZNK4llvm3mca18BottleneckAnalysis16printInstructionERNS_21formatted_raw_ostreamERKNS_6MCInstEb.exit
-  %5 = trunc nuw i64 %indvars.iv.next to i32
-  br label %._crit_edge
-
-._crit_edge:                                      ; preds = %._crit_edge.loopexit, %.preheader182
-  %.058.lcssa = phi i32 [ 0, %.preheader182 ], [ %5, %._crit_edge.loopexit ] ; 2 uses
+._crit_edge:                                      ; preds = %_ZNK4llvm3mca18BottleneckAnalysis16printInstructionERNS_21formatted_raw_ostreamERKNS_6MCInstEb.exit, %.preheader182
+  %.058.lcssa = phi i32 [ 0, %.preheader182 ], [ %4, %_ZNK4llvm3mca18BottleneckAnalysis16printInstructionERNS_21formatted_raw_ostreamERKNS_6MCInstEb.exit ] ; 2 uses
   %i.hg = load ptr, ptr %i.dz, align 8, !tbaa !144
   %i.hh = load ptr, ptr %i.eb, align 8, !tbaa !145 ; 2 uses
   %i.hi = ptrtoint ptr %i.hg to i64

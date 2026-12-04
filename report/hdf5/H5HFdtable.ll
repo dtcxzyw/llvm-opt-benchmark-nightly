@@ -204,7 +204,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
 .lr.ph:                                           ; preds = %bb.e
   %i.aa = zext i32 %i.g to i64                    ; 5 uses
   %i.ab = zext i32 %.032 to i64                   ; 4 uses
-  %i.ac = zext i32 %i.l to i64                    ; 3 uses
+  %i.ac = zext i32 %i.l to i64                    ; 5 uses
   %i.ad = sub nsw i64 %i.ac, %i.ab
   %xtraiter = and i64 %i.ad, 3                    ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
@@ -218,23 +218,22 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   %i.af = load i64, ptr %i.ae, align 8, !tbaa !24
   %i.ag = mul i64 %i.af, %i.aa
   %i.ah = add i64 %i.ag, %.140.prol               ; 3 uses
-  %indvars.iv.next.prol = add nuw nsw i64 %indvars.iv.prol, 1 ; 3 uses
+  %indvars.iv.next.prol = add nuw nsw i64 %indvars.iv.prol, 1 ; 2 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %xtraiter
   br i1 %prol.iter.cmp.not, label %.prol.loopexit, label %.prol.preheader, !llvm.loop !38
 
 .prol.loopexit:                                   ; preds = %.prol.preheader, %.lr.ph
-  %indvars.iv.unr = phi i64 [ %i.ab, %.lr.ph ], [ %indvars.iv.next.prol, %.prol.preheader ]
-  %.140.unr.a = phi i64 [ %.0, %.lr.ph ], [ %i.ah, %.prol.preheader ]
-  %.lcssa.unr = phi i64 [ poison, %.lr.ph ], [ %i.ah, %.prol.preheader ]
-  %indvars.iv.next.lcssa.unr = phi i64 [ poison, %.lr.ph ], [ %indvars.iv.next.prol, %.prol.preheader ]
+  %.140.unr.a = phi i64 [ poison, %.lr.ph ], [ %i.ah, %.prol.preheader ]
+  %.lcssa.unr = phi i64 [ %i.ab, %.lr.ph ], [ %indvars.iv.next.prol, %.prol.preheader ]
+  %indvars.iv.next.lcssa.unr = phi i64 [ %.0, %.lr.ph ], [ %i.ah, %.prol.preheader ]
   %i.ai = sub nsw i64 %i.ab, %i.ac
   %i.aj = icmp ugt i64 %i.ai, -4
   br i1 %i.aj, label %._crit_edge, label %.lr.ph.new
 
 .lr.ph.new:                                       ; preds = %.prol.loopexit, %.lr.ph.new
-  %indvars.iv = phi i64 [ %indvars.iv.next.3, %.lr.ph.new ], [ %indvars.iv.unr, %.prol.loopexit ] ; 5 uses
-  %.140 = phi i64 [ %i.bc, %.lr.ph.new ], [ %.140.unr.a, %.prol.loopexit ]
+  %indvars.iv = phi i64 [ %indvars.iv.next.3, %.lr.ph.new ], [ %.lcssa.unr, %.prol.loopexit ] ; 5 uses
+  %.140 = phi i64 [ %i.bc, %.lr.ph.new ], [ %indvars.iv.next.lcssa.unr, %.prol.loopexit ]
   %i.ak = getelementptr inbounds nuw [8 x i8], ptr %i.y, i64 %indvars.iv
   %i.al = load i64, ptr %i.ak, align 8, !tbaa !24
   %i.am = mul i64 %i.al, %i.aa
@@ -254,13 +253,13 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   %i.ba = load i64, ptr %i.az, align 8, !tbaa !24
   %i.bb = mul i64 %i.ba, %i.aa
   %i.bc = add i64 %i.bb, %i.ax                    ; 2 uses
-  %indvars.iv.next.3 = add nuw nsw i64 %indvars.iv, 4 ; 3 uses
-  %4 = icmp samesign ult i64 %indvars.iv.next.3, %i.ac
-  br i1 %4, label %.lr.ph.new, label %._crit_edge, !llvm.loop !39
+  %indvars.iv.next.3 = add nuw nsw i64 %indvars.iv, 4 ; 2 uses
+  %exitcond.not.3 = icmp eq i64 %indvars.iv.next.3, %i.ac
+  br i1 %exitcond.not.3, label %._crit_edge, label %.lr.ph.new, !llvm.loop !39
 
 ._crit_edge:                                      ; preds = %.prol.loopexit, %.lr.ph.new, %.._crit_edge_crit_edge
-  %.133.lcssa = phi i64 [ %i.z, %.._crit_edge_crit_edge ], [ %indvars.iv.next.lcssa.unr, %.prol.loopexit ], [ %indvars.iv.next.3, %.lr.ph.new ]
-  %.1.lcssa = phi i64 [ %.0, %.._crit_edge_crit_edge ], [ %.lcssa.unr, %.prol.loopexit ], [ %i.bc, %.lr.ph.new ]
+  %.133.lcssa = phi i64 [ %i.z, %.._crit_edge_crit_edge ], [ %i.ac, %.lr.ph.new ], [ %i.ac, %.prol.loopexit ]
+  %.1.lcssa = phi i64 [ %.0, %.._crit_edge_crit_edge ], [ %.140.unr.a, %.prol.loopexit ], [ %i.bc, %.lr.ph.new ]
   %i.bd = getelementptr inbounds nuw [8 x i8], ptr %i.y, i64 %.133.lcssa
   %i.be = load i64, ptr %i.bd, align 8, !tbaa !24
   %i.bf = add nuw i32 %i.m, 1

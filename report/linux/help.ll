@@ -204,8 +204,8 @@ bb.g:                                             ; preds = %bb.f, %get_term_dim
   %i.w = sext i32 %.031 to i64                    ; 2 uses
   %i.x = add nsw i64 %i.w, -1
   %i.y = add i64 %i.x, %i.v
-  %i.z = udiv i64 %i.y, %i.w                      ; 3 uses
-  %i.aa = trunc i64 %i.z to i32                   ; 2 uses
+  %i.z = udiv i64 %i.y, %i.w                      ; 2 uses
+  %i.aa = trunc i64 %i.z to i32
   %i.ab = icmp sgt i32 %i.aa, 0
   br i1 %i.ab, label %.lr.ph47, label %._crit_edge48
 
@@ -216,9 +216,8 @@ bb.g:                                             ; preds = %bb.f, %get_term_dim
 
 .lr.ph.us.preheader:                              ; preds = %.lr.ph47
   %i.ae = add nsw i32 %.031, -1
-  %i.af = and i64 %i.z, 2147483647                ; 2 uses
+  %i.af = and i64 %i.z, 2147483647                ; 3 uses
   %i.ag = zext nneg i32 %i.ae to i64
-  %3 = and i64 %i.z, 2147483647
   %wide.trip.count = zext nneg i32 %.031 to i64
   br label %.lr.ph.us
 
@@ -254,19 +253,16 @@ bb.i:                                             ; preds = %bb.h
   %i.as = load ptr, ptr @stdout, align 8, !tbaa !26
   %i.at = call i32 @putc(i32 noundef 10, ptr noundef %i.as), !inline_history !0 ; 0 uses
   %indvars.iv.next52 = add nuw nsw i64 %indvars.iv51, 1 ; 2 uses
-  %4 = icmp samesign ult i64 %indvars.iv.next52, %3
-  br i1 %4, label %.lr.ph.us, label %._crit_edge48, !llvm.loop !44
+  %exitcond56.not = icmp eq i64 %indvars.iv.next52, %i.af
+  br i1 %exitcond56.not, label %._crit_edge48, label %.lr.ph.us, !llvm.loop !44
 
-.lr.ph47.split:                                   ; preds = %.lr.ph47, %.lr.ph47.split
-  %.03045 = phi i32 [ %5, %.lr.ph47.split ], [ 0, %.lr.ph47 ]
+.lr.ph47.split:                                   ; preds = %.lr.ph47
   %i.au = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.16) ; 0 uses
   %i.av = load ptr, ptr @stdout, align 8, !tbaa !26
   %i.aw = call i32 @putc(i32 noundef 10, ptr noundef %i.av), !inline_history !0 ; 0 uses
-  %5 = add nuw nsw i32 %.03045, 1                 ; 2 uses
-  %6 = icmp slt i32 %5, %i.aa
-  br i1 %6, label %.lr.ph47.split, label %._crit_edge48, !llvm.loop !44
+  br label %._crit_edge48
 
-._crit_edge48:                                    ; preds = %.lr.ph47.split, %._crit_edge.us, %bb.g
+._crit_edge48:                                    ; preds = %._crit_edge.us, %.lr.ph47.split, %bb.g
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #25
   ret void
 }
