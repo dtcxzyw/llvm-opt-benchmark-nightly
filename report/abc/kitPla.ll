@@ -1,9 +1,8 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/abc/original/kitPla?download=true
 inline.NumInlined: 58
 inline.NumDeleted: 21
-loop-unroll.NumCompletelyUnrolled: 1
 loop-unroll.NumRuntimeUnrolled: 9
-loop-unroll.NumUnrolled: 10
+loop-unroll.NumUnrolled: 9
 begin_hunk_0_@Kit_PlaFromIsop:bb.a
   %.not9.i10.i55 = icmp eq ptr %.pre96, null
   %i.ce = zext nneg i32 %spec.select.i53 to i64   ; 2 uses
@@ -205,45 +204,22 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.e, label %.lr.ph.i.i.a, label %bb.r
 
 .lr.ph.i.i.a:                                     ; preds = %bb.a, %bb.b
-  %i.f = phi ptr [ @.str.1, %bb.b ], [ @.str, %bb.a ] ; 3 uses
-  %i.g = getelementptr inbounds nuw i8, ptr %3, i64 4 ; 12 uses
+  %i.f = phi ptr [ @.str.1, %bb.b ], [ @.str, %bb.a ] ; 2 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %3, i64 4 ; 7 uses
   store i32 0, ptr %i.g, align 4, !tbaa !27
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 15 uses
-  %5 = load i8, ptr %i.f, align 1, !tbaa !13
-  %6 = load i32, ptr %3, align 8, !tbaa !28
-  %7 = icmp eq i32 %6, 0
-  %8 = load ptr, ptr %4, align 8, !tbaa !29       ; 3 uses
-  br i1 %7, label %9, label %Vec_StrPush.exit.i.i.a
+  %4 = tail call i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %i.f) #17 ; 2 uses
+  %5 = trunc i64 %4 to i32
+  %6 = icmp sgt i32 %5, 0
+  br i1 %6, label %Vec_StrGrow.exit11.sink.split.i.i.i.a, label %Vec_StrPush.exit.i.i.2.Vec_StrPush.exit_crit_edge
 
-9:                                                ; preds = %.lr.ph.i.i.a
-  %.not9.i.i.i.i = icmp eq ptr %8, null
-  br i1 %.not9.i.i.i.i, label %12, label %10
-
-10:                                               ; preds = %9
-  %11 = tail call dereferenceable_or_null(16) ptr @realloc(ptr noundef nonnull %8, i64 noundef 16) #15
-  %.pre9.i.i.pre = load i32, ptr %i.g, align 4, !tbaa !27
-  br label %Vec_StrGrow.exit11.sink.split.i.i.i.a
-
-12:                                               ; preds = %9
-  %13 = tail call noalias dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #16
-  br label %Vec_StrGrow.exit11.sink.split.i.i.i.a
-
-Vec_StrGrow.exit11.sink.split.i.i.i.a:            ; preds = %12, %10
-  %.pre9.i.i = phi i32 [ 0, %12 ], [ %.pre9.i.i.pre, %10 ]
-  %14 = phi ptr [ %13, %12 ], [ %11, %10 ]        ; 2 uses
-  store ptr %14, ptr %4, align 8, !tbaa !29
-  store i32 16, ptr %3, align 8, !tbaa !28
+Vec_StrGrow.exit11.sink.split.i.i.i.a:            ; preds = %.lr.ph.i.i.a
+  %7 = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 6 uses
+  %wide.trip.count.i.i = and i64 %4, 2147483647
   br label %Vec_StrPush.exit.i.i.a
 
-Vec_StrPush.exit.i.i.a:                           ; preds = %.lr.ph.i.i.a, %Vec_StrGrow.exit11.sink.split.i.i.i.a
-  %15 = phi i32 [ %.pre9.i.i, %Vec_StrGrow.exit11.sink.split.i.i.i.a ], [ 0, %.lr.ph.i.i.a ] ; 2 uses
-  %16 = phi ptr [ %14, %Vec_StrGrow.exit11.sink.split.i.i.i.a ], [ %8, %.lr.ph.i.i.a ]
-  %17 = add nsw i32 %15, 1
-  store i32 %17, ptr %i.g, align 4, !tbaa !27
-  %18 = sext i32 %15 to i64
-  %19 = getelementptr inbounds i8, ptr %16, i64 %18
-  store i8 %5, ptr %19, align 1, !tbaa !13
-  %i.h = getelementptr inbounds nuw i8, ptr %i.f, i64 1
+Vec_StrPush.exit.i.i.a:                           ; preds = %Vec_StrPush.exit.i.i.2, %Vec_StrGrow.exit11.sink.split.i.i.i.a
+  %indvars.iv.i.i = phi i64 [ 0, %Vec_StrGrow.exit11.sink.split.i.i.i.a ], [ %indvars.iv.next.i.i, %Vec_StrPush.exit.i.i.2 ] ; 2 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %i.f, i64 %indvars.iv.i.i
   %i.i = load i8, ptr %i.h, align 1, !tbaa !13
   %i.j = load i32, ptr %i.g, align 4, !tbaa !27   ; 7 uses
   %i.k = load i32, ptr %3, align 8, !tbaa !28
@@ -251,192 +227,143 @@ Vec_StrPush.exit.i.i.a:                           ; preds = %.lr.ph.i.i.a, %Vec_
   br i1 %i.l, label %bb.c, label %.Vec_StrPush.exit_crit_edge.i.i.1
 
 .Vec_StrPush.exit_crit_edge.i.i.1:                ; preds = %Vec_StrPush.exit.i.i.a
-  %.pre.i.i.1 = load ptr, ptr %4, align 8, !tbaa !29
-  br label %Vec_StrPush.exit.i.i.1
+  %.pre.i.i.1 = load ptr, ptr %7, align 8, !tbaa !29
+  br label %Vec_StrPush.exit.i.i.2
 
 bb.c:                                             ; preds = %Vec_StrPush.exit.i.i.a
   %i.m = icmp slt i32 %i.j, 16
-  br i1 %i.m, label %bb.d, label %20
-
-20:                                               ; preds = %bb.c
-  %21 = icmp samesign ult i32 %i.j, 1073741823
-  %22 = shl nuw nsw i32 %i.j, 1
-  %spec.select.i.i.i.1 = select i1 %21, i32 %22, i32 2147483647 ; 4 uses
-  %.not.i9.i.i.i.1 = icmp samesign ult i32 %i.j, %spec.select.i.i.i.1
-  %.pre8.i.i.1 = load ptr, ptr %4, align 8, !tbaa !29 ; 3 uses
-  br i1 %.not.i9.i.i.i.1, label %23, label %Vec_StrPush.exit.i.i.1
-
-23:                                               ; preds = %20
-  %.not9.i10.i.i.i.1 = icmp eq ptr %.pre8.i.i.1, null
-  %24 = zext nneg i32 %spec.select.i.i.i.1 to i64 ; 2 uses
-  br i1 %.not9.i10.i.i.i.1, label %27, label %25
-
-25:                                               ; preds = %23
-  %26 = tail call ptr @realloc(ptr noundef nonnull %.pre8.i.i.1, i64 noundef %24) #15
-  br label %Vec_StrGrow.exit11.sink.split.i.i.i.1
-
-27:                                               ; preds = %23
-  %28 = tail call noalias ptr @malloc(i64 noundef %24) #16
-  br label %Vec_StrGrow.exit11.sink.split.i.i.i.1
+  br i1 %i.m, label %bb.d, label %bb.g
 
 bb.d:                                             ; preds = %bb.c
-  %i.n = load ptr, ptr %4, align 8, !tbaa !29     ; 2 uses
+  %i.n = load ptr, ptr %7, align 8, !tbaa !29     ; 2 uses
   %.not9.i.i.i.i.1 = icmp eq ptr %i.n, null
   br i1 %.not9.i.i.i.i.1, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.o = tail call dereferenceable_or_null(16) ptr @realloc(ptr noundef nonnull %i.n, i64 noundef 16) #15
-  br label %Vec_StrGrow.exit11.sink.split.i.i.i.1
+  br label %Vec_StrGrow.exit11.sink.split.i.i.i.2
 
 bb.f:                                             ; preds = %bb.d
   %i.p = tail call noalias dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #16
-  br label %Vec_StrGrow.exit11.sink.split.i.i.i.1
+  br label %Vec_StrGrow.exit11.sink.split.i.i.i.2
 
-Vec_StrGrow.exit11.sink.split.i.i.i.1:            ; preds = %bb.f, %bb.e, %27, %25
-  %29 = phi ptr [ %i.p, %bb.f ], [ %i.o, %bb.e ], [ %26, %25 ], [ %28, %27 ] ; 2 uses
-  %spec.select.sink.i.i.i.1 = phi i32 [ 16, %bb.f ], [ 16, %bb.e ], [ %spec.select.i.i.i.1, %25 ], [ %spec.select.i.i.i.1, %27 ]
-  store ptr %29, ptr %4, align 8, !tbaa !29
-  store i32 %spec.select.sink.i.i.i.1, ptr %3, align 8, !tbaa !28
-  %.pre9.i.i.1 = load i32, ptr %i.g, align 4, !tbaa !27
-  br label %Vec_StrPush.exit.i.i.1
-
-Vec_StrPush.exit.i.i.1:                           ; preds = %Vec_StrGrow.exit11.sink.split.i.i.i.1, %20, %.Vec_StrPush.exit_crit_edge.i.i.1
-  %30 = phi i32 [ %i.j, %.Vec_StrPush.exit_crit_edge.i.i.1 ], [ %i.j, %20 ], [ %.pre9.i.i.1, %Vec_StrGrow.exit11.sink.split.i.i.i.1 ] ; 2 uses
-  %31 = phi ptr [ %.pre.i.i.1, %.Vec_StrPush.exit_crit_edge.i.i.1 ], [ %.pre8.i.i.1, %20 ], [ %29, %Vec_StrGrow.exit11.sink.split.i.i.i.1 ]
-  %32 = add nsw i32 %30, 1
-  store i32 %32, ptr %i.g, align 4, !tbaa !27
-  %33 = sext i32 %30 to i64
-  %34 = getelementptr inbounds i8, ptr %31, i64 %33
-  store i8 %i.i, ptr %34, align 1, !tbaa !13
-  %35 = getelementptr inbounds nuw i8, ptr %i.f, i64 2
-  %36 = load i8, ptr %35, align 1, !tbaa !13
-  %37 = load i32, ptr %i.g, align 4, !tbaa !27    ; 7 uses
-  %38 = load i32, ptr %3, align 8, !tbaa !28
-  %39 = icmp eq i32 %37, %38
-  br i1 %39, label %40, label %.Vec_StrPush.exit_crit_edge.i.i.2
-
-.Vec_StrPush.exit_crit_edge.i.i.2:                ; preds = %Vec_StrPush.exit.i.i.1
-  %.pre.i.i.2 = load ptr, ptr %4, align 8, !tbaa !29
-  br label %Vec_StrPush.exit.i.i.2
-
-40:                                               ; preds = %Vec_StrPush.exit.i.i.1
-  %41 = icmp slt i32 %37, 16
-  br i1 %41, label %46, label %bb.g
-
-bb.g:                                             ; preds = %40
-  %i.q = icmp samesign ult i32 %37, 1073741823
-  %i.r = shl nuw nsw i32 %37, 1
+bb.g:                                             ; preds = %bb.c
+  %i.q = icmp samesign ult i32 %i.j, 1073741823
+  %i.r = shl nuw nsw i32 %i.j, 1
   %spec.select.i.i.i.2 = select i1 %i.q, i32 %i.r, i32 2147483647 ; 4 uses
-  %.not.i9.i.i.i.2 = icmp samesign ult i32 %37, %spec.select.i.i.i.2
-  %.pre8.i.i.2 = load ptr, ptr %4, align 8, !tbaa !29 ; 3 uses
+  %.not.i9.i.i.i.2 = icmp samesign ult i32 %i.j, %spec.select.i.i.i.2
+  %.pre8.i.i.2 = load ptr, ptr %7, align 8, !tbaa !29 ; 3 uses
   br i1 %.not.i9.i.i.i.2, label %bb.h, label %Vec_StrPush.exit.i.i.2
 
 bb.h:                                             ; preds = %bb.g
   %.not9.i10.i.i.i.2 = icmp eq ptr %.pre8.i.i.2, null
   %i.s = zext nneg i32 %spec.select.i.i.i.2 to i64 ; 2 uses
-  br i1 %.not9.i10.i.i.i.2, label %44, label %42
+  br i1 %.not9.i10.i.i.i.2, label %bb.j, label %bb.i
 
-42:                                               ; preds = %bb.h
-  %43 = tail call ptr @realloc(ptr noundef nonnull %.pre8.i.i.2, i64 noundef %i.s) #15
+bb.i:                                             ; preds = %bb.h
+  %i.t = tail call ptr @realloc(ptr noundef nonnull %.pre8.i.i.2, i64 noundef %i.s) #15
   br label %Vec_StrGrow.exit11.sink.split.i.i.i.2
 
-44:                                               ; preds = %bb.h
-  %45 = tail call noalias ptr @malloc(i64 noundef %i.s) #16
+bb.j:                                             ; preds = %bb.h
+  %i.u = tail call noalias ptr @malloc(i64 noundef %i.s) #16
   br label %Vec_StrGrow.exit11.sink.split.i.i.i.2
 
-46:                                               ; preds = %40
-  %47 = load ptr, ptr %4, align 8, !tbaa !29      ; 2 uses
-  %.not9.i.i.i.i.2 = icmp eq ptr %47, null
-  br i1 %.not9.i.i.i.i.2, label %bb.j, label %bb.i
-
-bb.i:                                             ; preds = %46
-  %i.t = tail call dereferenceable_or_null(16) ptr @realloc(ptr noundef nonnull %47, i64 noundef 16) #15
-  br label %Vec_StrGrow.exit11.sink.split.i.i.i.2
-
-bb.j:                                             ; preds = %46
-  %i.u = tail call noalias dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #16
-  br label %Vec_StrGrow.exit11.sink.split.i.i.i.2
-
-Vec_StrGrow.exit11.sink.split.i.i.i.2:            ; preds = %bb.j, %bb.i, %44, %42
-  %i.v = phi ptr [ %i.u, %bb.j ], [ %i.t, %bb.i ], [ %43, %42 ], [ %45, %44 ] ; 2 uses
-  %spec.select.sink.i.i.i.2 = phi i32 [ 16, %bb.j ], [ 16, %bb.i ], [ %spec.select.i.i.i.2, %42 ], [ %spec.select.i.i.i.2, %44 ]
-  store ptr %i.v, ptr %4, align 8, !tbaa !29
+Vec_StrGrow.exit11.sink.split.i.i.i.2:            ; preds = %bb.j, %bb.i, %bb.f, %bb.e
+  %i.v = phi ptr [ %i.p, %bb.f ], [ %i.o, %bb.e ], [ %i.t, %bb.i ], [ %i.u, %bb.j ] ; 2 uses
+  %spec.select.sink.i.i.i.2 = phi i32 [ 16, %bb.f ], [ 16, %bb.e ], [ %spec.select.i.i.i.2, %bb.i ], [ %spec.select.i.i.i.2, %bb.j ]
+  store ptr %i.v, ptr %7, align 8, !tbaa !29
   store i32 %spec.select.sink.i.i.i.2, ptr %3, align 8, !tbaa !28
   %.pre9.i.i.2 = load i32, ptr %i.g, align 4, !tbaa !27
   br label %Vec_StrPush.exit.i.i.2
 
-Vec_StrPush.exit.i.i.2:                           ; preds = %Vec_StrGrow.exit11.sink.split.i.i.i.2, %bb.g, %.Vec_StrPush.exit_crit_edge.i.i.2
-  %i.w = phi i32 [ %37, %.Vec_StrPush.exit_crit_edge.i.i.2 ], [ %37, %bb.g ], [ %.pre9.i.i.2, %Vec_StrGrow.exit11.sink.split.i.i.i.2 ] ; 2 uses
-  %i.x = phi ptr [ %.pre.i.i.2, %.Vec_StrPush.exit_crit_edge.i.i.2 ], [ %.pre8.i.i.2, %bb.g ], [ %i.v, %Vec_StrGrow.exit11.sink.split.i.i.i.2 ]
+Vec_StrPush.exit.i.i.2:                           ; preds = %Vec_StrGrow.exit11.sink.split.i.i.i.2, %bb.g, %.Vec_StrPush.exit_crit_edge.i.i.1
+  %i.w = phi i32 [ %i.j, %.Vec_StrPush.exit_crit_edge.i.i.1 ], [ %i.j, %bb.g ], [ %.pre9.i.i.2, %Vec_StrGrow.exit11.sink.split.i.i.i.2 ] ; 2 uses
+  %i.x = phi ptr [ %.pre.i.i.1, %.Vec_StrPush.exit_crit_edge.i.i.1 ], [ %.pre8.i.i.2, %bb.g ], [ %i.v, %Vec_StrGrow.exit11.sink.split.i.i.i.2 ]
   %i.y = add nsw i32 %i.w, 1
   store i32 %i.y, ptr %i.g, align 4, !tbaa !27
   %i.z = sext i32 %i.w to i64
   %i.aa = getelementptr inbounds i8, ptr %i.x, i64 %i.z
-  store i8 %36, ptr %i.aa, align 1, !tbaa !13
+  store i8 %i.i, ptr %i.aa, align 1, !tbaa !13
+  %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1 ; 2 uses
+  %i.ab = icmp eq i64 %indvars.iv.next.i.i, %wide.trip.count.i.i
+  br i1 %i.ab, label %Vec_StrAppend.exit, label %Vec_StrPush.exit.i.i.a, !llvm.loop !47
+
+Vec_StrAppend.exit:                               ; preds = %Vec_StrPush.exit.i.i.2
   %.pr = load i32, ptr %i.g, align 4, !tbaa !27   ; 7 uses
-  %48 = load i32, ptr %3, align 8, !tbaa !28
-  %i.ab = icmp eq i32 %.pr, %48
-  br i1 %i.ab, label %bb.k, label %Vec_StrPush.exit.i.i.2.Vec_StrPush.exit_crit_edge
+  %8 = load i32, ptr %3, align 8, !tbaa !28
+  %9 = icmp eq i32 %.pr, %8
+  br i1 %9, label %bb.k, label %Vec_StrPush.exit
 
-Vec_StrPush.exit.i.i.2.Vec_StrPush.exit_crit_edge: ; preds = %Vec_StrPush.exit.i.i.2
-  %.pre = load ptr, ptr %4, align 8, !tbaa !29
-  br label %Vec_StrPush.exit
+Vec_StrPush.exit.i.i.2.Vec_StrPush.exit_crit_edge: ; preds = %.lr.ph.i.i.a
+  %10 = load i32, ptr %3, align 8, !tbaa !28
+  %11 = icmp eq i32 %10, 0
+  br i1 %11, label %.thread, label %Vec_StrPush.exit
 
-bb.k:                                             ; preds = %Vec_StrPush.exit.i.i.2
+bb.k:                                             ; preds = %Vec_StrAppend.exit
   %i.ac = icmp slt i32 %.pr, 16
   br i1 %i.ac, label %.thread, label %bb.n
 
-.thread:                                          ; preds = %bb.k
-  %i.ad = load ptr, ptr %4, align 8, !tbaa !29    ; 2 uses
+.thread:                                          ; preds = %Vec_StrPush.exit.i.i.2.Vec_StrPush.exit_crit_edge, %bb.k
+  %12 = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
+  %i.ad = load ptr, ptr %12, align 8, !tbaa !29   ; 2 uses
   %.not9.i.i = icmp eq ptr %i.ad, null
   br i1 %.not9.i.i, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %.thread
   %i.ae = tail call dereferenceable_or_null(16) ptr @realloc(ptr noundef nonnull %i.ad, i64 noundef 16) #15
-  br label %Vec_StrGrow.exit11.sink.split.i
+  br label %Vec_StrGrow.exit.i
 
 bb.m:                                             ; preds = %.thread
   %i.af = tail call noalias dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #16
+  br label %Vec_StrGrow.exit.i
+
+Vec_StrGrow.exit.i:                               ; preds = %bb.m, %bb.l
+  %13 = phi ptr [ %i.ae, %bb.l ], [ %i.af, %bb.m ]
+  store ptr %13, ptr %12, align 8, !tbaa !29
   br label %Vec_StrGrow.exit11.sink.split.i
 
 bb.n:                                             ; preds = %bb.k
   %i.ag = icmp samesign ult i32 %.pr, 1073741823
   %i.ah = shl nuw nsw i32 %.pr, 1
-  %spec.select.i = select i1 %i.ag, i32 %i.ah, i32 2147483647 ; 4 uses
+  %spec.select.i = select i1 %i.ag, i32 %i.ah, i32 2147483647 ; 3 uses
   %.not.i9.i = icmp samesign ult i32 %.pr, %spec.select.i
-  %.pre24 = load ptr, ptr %4, align 8, !tbaa !29  ; 3 uses
   br i1 %.not.i9.i, label %bb.o, label %Vec_StrPush.exit
 
 bb.o:                                             ; preds = %bb.n
-  %.not9.i10.i = icmp eq ptr %.pre24, null
+  %14 = load ptr, ptr %7, align 8, !tbaa !29      ; 2 uses
+  %.not9.i10.i = icmp eq ptr %14, null
   %i.ai = zext nneg i32 %spec.select.i to i64     ; 2 uses
   br i1 %.not9.i10.i, label %bb.q, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  %i.aj = tail call ptr @realloc(ptr noundef nonnull %.pre24, i64 noundef %i.ai) #15
-  br label %Vec_StrGrow.exit11.sink.split.i
+  %i.aj = tail call ptr @realloc(ptr noundef nonnull %14, i64 noundef %i.ai) #15
+  br label %15
 
 bb.q:                                             ; preds = %bb.o
   %i.ak = tail call noalias ptr @malloc(i64 noundef %i.ai) #16
+  br label %15
+
+15:                                               ; preds = %bb.q, %bb.p
+  %16 = phi ptr [ %i.aj, %bb.p ], [ %i.ak, %bb.q ]
+  store ptr %16, ptr %7, align 8, !tbaa !29
   br label %Vec_StrGrow.exit11.sink.split.i
 
-Vec_StrGrow.exit11.sink.split.i:                  ; preds = %bb.p, %bb.q, %bb.l, %bb.m
-  %49 = phi ptr [ %i.af, %bb.m ], [ %i.ae, %bb.l ], [ %i.aj, %bb.p ], [ %i.ak, %bb.q ] ; 2 uses
-  %spec.select.sink.i = phi i32 [ 16, %bb.m ], [ 16, %bb.l ], [ %spec.select.i, %bb.p ], [ %spec.select.i, %bb.q ]
-  store ptr %49, ptr %4, align 8, !tbaa !29
+Vec_StrGrow.exit11.sink.split.i:                  ; preds = %15, %Vec_StrGrow.exit.i
+  %spec.select.sink.i = phi i32 [ %spec.select.i, %15 ], [ 16, %Vec_StrGrow.exit.i ]
   store i32 %spec.select.sink.i, ptr %3, align 8, !tbaa !28
   %.pre25 = load i32, ptr %i.g, align 4, !tbaa !27
   br label %Vec_StrPush.exit
 
-Vec_StrPush.exit:                                 ; preds = %Vec_StrPush.exit.i.i.2.Vec_StrPush.exit_crit_edge, %bb.n, %Vec_StrGrow.exit11.sink.split.i
-  %50 = phi i32 [ %.pr, %Vec_StrPush.exit.i.i.2.Vec_StrPush.exit_crit_edge ], [ %.pr, %bb.n ], [ %.pre25, %Vec_StrGrow.exit11.sink.split.i ] ; 2 uses
-  %51 = phi ptr [ %.pre, %Vec_StrPush.exit.i.i.2.Vec_StrPush.exit_crit_edge ], [ %.pre24, %bb.n ], [ %49, %Vec_StrGrow.exit11.sink.split.i ]
-  %i.al = add nsw i32 %50, 1
+Vec_StrPush.exit:                                 ; preds = %Vec_StrPush.exit.i.i.2.Vec_StrPush.exit_crit_edge, %Vec_StrAppend.exit, %bb.n, %Vec_StrGrow.exit11.sink.split.i
+  %17 = phi i32 [ 0, %Vec_StrPush.exit.i.i.2.Vec_StrPush.exit_crit_edge ], [ %.pr, %Vec_StrAppend.exit ], [ %.pr, %bb.n ], [ %.pre25, %Vec_StrGrow.exit11.sink.split.i ] ; 2 uses
+  %18 = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
+  %19 = load ptr, ptr %18, align 8, !tbaa !29
+  %i.al = add nsw i32 %17, 1
   store i32 %i.al, ptr %i.g, align 4, !tbaa !27
-  %i.am = sext i32 %50 to i64
-  %i.an = getelementptr inbounds i8, ptr %51, i64 %i.am
+  %i.am = sext i32 %17 to i64
+  %i.an = getelementptr inbounds i8, ptr %19, i64 %i.am
   store i8 0, ptr %i.an, align 1, !tbaa !13
-  %.val22 = load ptr, ptr %4, align 8, !tbaa !29
+  %.val22 = load ptr, ptr %18, align 8, !tbaa !29
   br label %Kit_PlaComplement.exit
 
 bb.r:                                             ; preds = %bb.a, %bb.b
@@ -521,14 +448,14 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph.us.new
   %i.f = getelementptr inbounds nuw [8 x i8], ptr @Kit_PlaToTruth6.Truth, i64 %indvars.iv43
-  %i.g = load i64, ptr %i.f, align 16, !tbaa !50
+  %i.g = load i64, ptr %i.f, align 16, !tbaa !51
   %i.h = xor i64 %i.g, -1
   %i.i = and i64 %.02636.us, %i.h
   br label %bb.d
 
 bb.c:                                             ; preds = %.lr.ph.us.new
   %i.j = getelementptr inbounds nuw [8 x i8], ptr @Kit_PlaToTruth6.Truth, i64 %indvars.iv43
-  %i.k = load i64, ptr %i.j, align 16, !tbaa !50
+  %i.k = load i64, ptr %i.j, align 16, !tbaa !51
   %i.l = and i64 %i.k, %.02636.us
   br label %bb.d
 
@@ -545,14 +472,14 @@ bb.d:                                             ; preds = %bb.c, %bb.b, %.lr.p
 
 bb.e:                                             ; preds = %bb.d
   %i.p = getelementptr inbounds nuw [8 x i8], ptr @Kit_PlaToTruth6.Truth, i64 %indvars.iv.next44
-  %i.q = load i64, ptr %i.p, align 8, !tbaa !50
+  %i.q = load i64, ptr %i.p, align 8, !tbaa !51
   %i.r = xor i64 %i.q, -1
   %i.s = and i64 %.127.us, %i.r
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.d
   %i.t = getelementptr inbounds nuw [8 x i8], ptr @Kit_PlaToTruth6.Truth, i64 %indvars.iv.next44
-  %i.u = load i64, ptr %i.t, align 8, !tbaa !50
+  %i.u = load i64, ptr %i.t, align 8, !tbaa !51
   %i.v = and i64 %i.u, %.127.us
   br label %bb.g
 
@@ -562,7 +489,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e, %bb.d
   %indvars.iv.next.1 = add nsw i64 %indvars.iv, 2 ; 2 uses
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %._crit_edge.us.unr-lcssa, label %.lr.ph.us.new, !llvm.loop !47
+  br i1 %niter.ncmp.1, label %._crit_edge.us.unr-lcssa, label %.lr.ph.us.new, !llvm.loop !48
 
 ._crit_edge.us.unr-lcssa:                         ; preds = %bb.g
   br i1 %lcmp.mod.not, label %._crit_edge.us, label %.epil.preheader
@@ -581,14 +508,14 @@ bb.g:                                             ; preds = %bb.f, %bb.e, %bb.d
 
 bb.h:                                             ; preds = %.epil.preheader
   %i.y = getelementptr inbounds nuw [8 x i8], ptr @Kit_PlaToTruth6.Truth, i64 %indvars.iv43.epil.init
-  %i.z = load i64, ptr %i.y, align 8, !tbaa !50
+  %i.z = load i64, ptr %i.y, align 8, !tbaa !51
   %i.aa = xor i64 %i.z, -1
   %i.ab = and i64 %.02636.us.epil.init, %i.aa
   br label %._crit_edge.us
 
 bb.i:                                             ; preds = %.epil.preheader
   %i.ac = getelementptr inbounds nuw [8 x i8], ptr @Kit_PlaToTruth6.Truth, i64 %indvars.iv43.epil.init
-  %i.ad = load i64, ptr %i.ac, align 8, !tbaa !50
+  %i.ad = load i64, ptr %i.ac, align 8, !tbaa !51
   %i.ae = and i64 %i.ad, %.02636.us.epil.init
   br label %._crit_edge.us
 
@@ -600,7 +527,7 @@ bb.i:                                             ; preds = %.epil.preheader
   %i.ah = getelementptr inbounds i8, ptr %0, i64 %i.ag
   %i.ai = load i8, ptr %i.ah, align 1, !tbaa !13
   %.not.us = icmp eq i8 %i.ai, 0
-  br i1 %.not.us, label %.preheader, label %.lr.ph.us, !llvm.loop !48
+  br i1 %.not.us, label %.preheader, label %.lr.ph.us, !llvm.loop !49
 
 .preheader:                                       ; preds = %._crit_edge.us, %bb.a
   %.us-phi = phi i64 [ -1, %bb.a ], [ %i.af, %._crit_edge.us ] ; 2 uses
@@ -728,9 +655,9 @@ bb.d:                                             ; preds = %Kit_TruthAnd.exit.u
   ]
 
 select.unfold.preheader.i51.us:                   ; preds = %bb.d
-  %.val.us = load ptr, ptr %i.s, align 8, !tbaa !80
+  %.val.us = load ptr, ptr %i.s, align 8, !tbaa !81
   %i.ad = getelementptr inbounds nuw [8 x i8], ptr %.val.us, i64 %indvars.iv
-  %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !81 ; 6 uses
+  %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !82 ; 6 uses
   br i1 %min.iters.check169, label %select.unfold.i52.us.preheader, label %vector.memcheck170
 
 select.unfold.i52.us.preheader:                   ; preds = %vector.memcheck170, %select.unfold.preheader.i51.us
@@ -763,22 +690,22 @@ vector.body176:                                   ; preds = %vector.memcheck170,
   %i.an = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %i.am ; 2 uses
   %i.ao = getelementptr inbounds i8, ptr %i.an, i64 -12 ; 2 uses
   %i.ap = getelementptr inbounds i8, ptr %i.an, i64 -28 ; 2 uses
-  %wide.load178 = load <4 x i32>, ptr %i.ao, align 4, !tbaa !21, !alias.scope !82, !noalias !83
-  %wide.load179 = load <4 x i32>, ptr %i.ap, align 4, !tbaa !21, !alias.scope !82, !noalias !83
+  %wide.load178 = load <4 x i32>, ptr %i.ao, align 4, !tbaa !21, !alias.scope !83, !noalias !84
+  %wide.load179 = load <4 x i32>, ptr %i.ap, align 4, !tbaa !21, !alias.scope !83, !noalias !84
   %i.aq = getelementptr inbounds nuw [4 x i8], ptr %i.ae, i64 %i.am ; 2 uses
   %i.ar = getelementptr inbounds i8, ptr %i.aq, i64 -12
   %i.as = getelementptr inbounds i8, ptr %i.aq, i64 -28
-  %wide.load180 = load <4 x i32>, ptr %i.ar, align 4, !tbaa !21, !alias.scope !83
-  %wide.load181 = load <4 x i32>, ptr %i.as, align 4, !tbaa !21, !alias.scope !83
+  %wide.load180 = load <4 x i32>, ptr %i.ar, align 4, !tbaa !21, !alias.scope !84
+  %wide.load181 = load <4 x i32>, ptr %i.as, align 4, !tbaa !21, !alias.scope !84
   %i.at = xor <4 x i32> %wide.load180, splat (i32 -1)
   %i.au = xor <4 x i32> %wide.load181, splat (i32 -1)
   %i.av = and <4 x i32> %wide.load178, %i.at
   %i.aw = and <4 x i32> %wide.load179, %i.au
-  store <4 x i32> %i.av, ptr %i.ao, align 4, !tbaa !21, !alias.scope !82, !noalias !83
-  store <4 x i32> %i.aw, ptr %i.ap, align 4, !tbaa !21, !alias.scope !82, !noalias !83
+  store <4 x i32> %i.av, ptr %i.ao, align 4, !tbaa !21, !alias.scope !83, !noalias !84
+  store <4 x i32> %i.aw, ptr %i.ap, align 4, !tbaa !21, !alias.scope !83, !noalias !84
   %index.next182 = add nuw i64 %index177, 8       ; 2 uses
   %i.ax = icmp eq i64 %index.next182, %n.vec175
-  br i1 %i.ax, label %Kit_TruthAnd.exit.us75, label %vector.body176, !llvm.loop !54
+  br i1 %i.ax, label %Kit_TruthAnd.exit.us75, label %vector.body176, !llvm.loop !55
 
 select.unfold.i52.us:                             ; preds = %select.unfold.i52.us.prol.loopexit, %select.unfold.i52.us
   %indvars.iv.i53.us = phi i64 [ %indvars.iv.next.i54.us.1, %select.unfold.i52.us ], [ %indvars.iv.i53.us.unr, %select.unfold.i52.us.prol.loopexit ] ; 3 uses
@@ -799,12 +726,12 @@ select.unfold.i52.us:                             ; preds = %select.unfold.i52.u
   %i.bj = and i32 %i.bf, %i.bi
   store i32 %i.bj, ptr %i.be, align 4, !tbaa !21
   %i.bk = icmp sgt i64 %indvars.iv.i53.us, 2
-  br i1 %i.bk, label %select.unfold.i52.us, label %Kit_TruthAnd.exit.us75, !llvm.loop !55
+  br i1 %i.bk, label %select.unfold.i52.us, label %Kit_TruthAnd.exit.us75, !llvm.loop !56
 
 select.unfold.preheader.i49.us:                   ; preds = %bb.d
-  %.val45.us = load ptr, ptr %i.s, align 8, !tbaa !80
+  %.val45.us = load ptr, ptr %i.s, align 8, !tbaa !81
   %i.bl = getelementptr inbounds nuw [8 x i8], ptr %.val45.us, i64 %indvars.iv
-  %i.bm = load ptr, ptr %i.bl, align 8, !tbaa !81 ; 8 uses
+  %i.bm = load ptr, ptr %i.bl, align 8, !tbaa !82 ; 8 uses
   br i1 %min.iters.check146, label %select.unfold.i.us.preheader, label %vector.memcheck147
 
 select.unfold.i.us.preheader:                     ; preds = %vector.memcheck147, %select.unfold.preheader.i49.us
@@ -822,7 +749,7 @@ select.unfold.i.us.prol:                          ; preds = %select.unfold.i.us.
   store i32 %i.br, ptr %i.bn, align 4, !tbaa !21
   %prol.iter212.next = add i64 %prol.iter212, 1   ; 2 uses
   %prol.iter212.cmp.not = icmp eq i64 %prol.iter212.next, %xtraiter210
-  br i1 %prol.iter212.cmp.not, label %select.unfold.i.us.prol.loopexit, label %select.unfold.i.us.prol, !llvm.loop !56
+  br i1 %prol.iter212.cmp.not, label %select.unfold.i.us.prol.loopexit, label %select.unfold.i.us.prol, !llvm.loop !57
 
 select.unfold.i.us.prol.loopexit:                 ; preds = %select.unfold.i.us.prol, %select.unfold.i.us.preheader
   %indvars.iv.i.us.unr = phi i64 [ %i.p, %select.unfold.i.us.preheader ], [ %indvars.iv.next.i.us.prol, %select.unfold.i.us.prol ]
@@ -842,20 +769,20 @@ vector.body153:                                   ; preds = %vector.memcheck147,
   %i.bv = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %i.bu ; 2 uses
   %i.bw = getelementptr inbounds i8, ptr %i.bv, i64 -12 ; 2 uses
   %i.bx = getelementptr inbounds i8, ptr %i.bv, i64 -28 ; 2 uses
-  %wide.load155 = load <4 x i32>, ptr %i.bw, align 4, !tbaa !21, !alias.scope !84, !noalias !85
-  %wide.load156 = load <4 x i32>, ptr %i.bx, align 4, !tbaa !21, !alias.scope !84, !noalias !85
+  %wide.load155 = load <4 x i32>, ptr %i.bw, align 4, !tbaa !21, !alias.scope !85, !noalias !86
+  %wide.load156 = load <4 x i32>, ptr %i.bx, align 4, !tbaa !21, !alias.scope !85, !noalias !86
   %i.by = getelementptr inbounds nuw [4 x i8], ptr %i.bm, i64 %i.bu ; 2 uses
   %i.bz = getelementptr inbounds i8, ptr %i.by, i64 -12
   %i.ca = getelementptr inbounds i8, ptr %i.by, i64 -28
-  %wide.load157 = load <4 x i32>, ptr %i.bz, align 4, !tbaa !21, !alias.scope !85
-  %wide.load158 = load <4 x i32>, ptr %i.ca, align 4, !tbaa !21, !alias.scope !85
+  %wide.load157 = load <4 x i32>, ptr %i.bz, align 4, !tbaa !21, !alias.scope !86
+  %wide.load158 = load <4 x i32>, ptr %i.ca, align 4, !tbaa !21, !alias.scope !86
   %i.cb = and <4 x i32> %wide.load157, %wide.load155
   %i.cc = and <4 x i32> %wide.load158, %wide.load156
-  store <4 x i32> %i.cb, ptr %i.bw, align 4, !tbaa !21, !alias.scope !84, !noalias !85
-  store <4 x i32> %i.cc, ptr %i.bx, align 4, !tbaa !21, !alias.scope !84, !noalias !85
+  store <4 x i32> %i.cb, ptr %i.bw, align 4, !tbaa !21, !alias.scope !85, !noalias !86
+  store <4 x i32> %i.cc, ptr %i.bx, align 4, !tbaa !21, !alias.scope !85, !noalias !86
   %index.next159 = add nuw i64 %index154, 8       ; 2 uses
   %i.cd = icmp eq i64 %index.next159, %n.vec152
-  br i1 %i.cd, label %Kit_TruthAnd.exit.us75, label %vector.body153, !llvm.loop !60
+  br i1 %i.cd, label %Kit_TruthAnd.exit.us75, label %vector.body153, !llvm.loop !61
 
 select.unfold.i.us:                               ; preds = %select.unfold.i.us.prol.loopexit, %select.unfold.i.us
   %indvars.iv.i.us = phi i64 [ %indvars.iv.next.i.us.3, %select.unfold.i.us ], [ %indvars.iv.i.us.unr, %select.unfold.i.us.prol.loopexit ] ; 5 uses
@@ -888,12 +815,12 @@ select.unfold.i.us:                               ; preds = %select.unfold.i.us.
   %i.cx = and i32 %i.cw, %i.cu
   store i32 %i.cx, ptr %i.ct, align 4, !tbaa !21
   %i.cy = icmp sgt i64 %indvars.iv.i.us, 4
-  br i1 %i.cy, label %select.unfold.i.us, label %Kit_TruthAnd.exit.us75, !llvm.loop !61
+  br i1 %i.cy, label %select.unfold.i.us, label %Kit_TruthAnd.exit.us75, !llvm.loop !62
 
 Kit_TruthAnd.exit.us75:                           ; preds = %vector.body176, %select.unfold.i52.us.prol.loopexit, %select.unfold.i52.us, %vector.body153, %select.unfold.i.us.prol.loopexit, %select.unfold.i.us, %bb.d
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %select.unfold.i57.us.preheader, label %bb.d, !llvm.loop !62
+  br i1 %exitcond.not, label %select.unfold.i57.us.preheader, label %bb.d, !llvm.loop !63
 
 select.unfold.i57.us.preheader:                   ; preds = %Kit_TruthAnd.exit.us75
   %brmerge = select i1 %min.iters.check123, i1 true, i1 %found.conflict127
@@ -914,7 +841,7 @@ select.unfold.i57.us.prol:                        ; preds = %select.unfold.i57.u
   store i32 %i.dd, ptr %i.cz, align 4, !tbaa !21
   %prol.iter215.next = add i64 %prol.iter215, 1   ; 2 uses
   %prol.iter215.cmp.not = icmp eq i64 %prol.iter215.next, %xtraiter213
-  br i1 %prol.iter215.cmp.not, label %select.unfold.i57.us.prol.loopexit, label %select.unfold.i57.us.prol, !llvm.loop !63
+  br i1 %prol.iter215.cmp.not, label %select.unfold.i57.us.prol.loopexit, label %select.unfold.i57.us.prol, !llvm.loop !64
 
 select.unfold.i57.us.prol.loopexit:               ; preds = %select.unfold.i57.us.prol, %select.unfold.i57.us.preheader202
   %indvars.iv.i58.us.unr = phi i64 [ %i.p, %select.unfold.i57.us.preheader202 ], [ %indvars.iv.next.i59.us.prol, %select.unfold.i57.us.prol ]
@@ -927,20 +854,20 @@ vector.body130:                                   ; preds = %select.unfold.i57.u
   %i.dg = getelementptr inbounds nuw [4 x i8], ptr %4, i64 %i.df ; 2 uses
   %i.dh = getelementptr inbounds i8, ptr %i.dg, i64 -12 ; 2 uses
   %i.di = getelementptr inbounds i8, ptr %i.dg, i64 -28 ; 2 uses
-  %wide.load132 = load <4 x i32>, ptr %i.dh, align 4, !tbaa !21, !alias.scope !86, !noalias !87
-  %wide.load133 = load <4 x i32>, ptr %i.di, align 4, !tbaa !21, !alias.scope !86, !noalias !87
+  %wide.load132 = load <4 x i32>, ptr %i.dh, align 4, !tbaa !21, !alias.scope !87, !noalias !88
+  %wide.load133 = load <4 x i32>, ptr %i.di, align 4, !tbaa !21, !alias.scope !87, !noalias !88
   %i.dj = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %i.df ; 2 uses
   %i.dk = getelementptr inbounds i8, ptr %i.dj, i64 -12
   %i.dl = getelementptr inbounds i8, ptr %i.dj, i64 -28
-  %wide.load134 = load <4 x i32>, ptr %i.dk, align 4, !tbaa !21, !alias.scope !87
-  %wide.load135 = load <4 x i32>, ptr %i.dl, align 4, !tbaa !21, !alias.scope !87
+  %wide.load134 = load <4 x i32>, ptr %i.dk, align 4, !tbaa !21, !alias.scope !88
+  %wide.load135 = load <4 x i32>, ptr %i.dl, align 4, !tbaa !21, !alias.scope !88
   %i.dm = or <4 x i32> %wide.load134, %wide.load132
   %i.dn = or <4 x i32> %wide.load135, %wide.load133
-  store <4 x i32> %i.dm, ptr %i.dh, align 4, !tbaa !21, !alias.scope !86, !noalias !87
-  store <4 x i32> %i.dn, ptr %i.di, align 4, !tbaa !21, !alias.scope !86, !noalias !87
+  store <4 x i32> %i.dm, ptr %i.dh, align 4, !tbaa !21, !alias.scope !87, !noalias !88
+  store <4 x i32> %i.dn, ptr %i.di, align 4, !tbaa !21, !alias.scope !87, !noalias !88
   %index.next136 = add nuw i64 %index131, 8       ; 2 uses
   %i.do = icmp eq i64 %index.next136, %n.vec129
-  br i1 %i.do, label %Kit_TruthOr.exit.loopexit.us, label %vector.body130, !llvm.loop !67
+  br i1 %i.do, label %Kit_TruthOr.exit.loopexit.us, label %vector.body130, !llvm.loop !68
 
 select.unfold.i57.us:                             ; preds = %select.unfold.i57.us.prol.loopexit, %select.unfold.i57.us
   %indvars.iv.i58.us = phi i64 [ %indvars.iv.next.i59.us.3, %select.unfold.i57.us ], [ %indvars.iv.i58.us.unr, %select.unfold.i57.us.prol.loopexit ] ; 5 uses
@@ -973,13 +900,13 @@ select.unfold.i57.us:                             ; preds = %select.unfold.i57.u
   %i.ei = or i32 %i.eh, %i.ef
   store i32 %i.ei, ptr %i.ee, align 4, !tbaa !21
   %i.ej = icmp sgt i64 %indvars.iv.i58.us, 4
-  br i1 %i.ej, label %select.unfold.i57.us, label %Kit_TruthOr.exit.loopexit.us, !llvm.loop !68
+  br i1 %i.ej, label %select.unfold.i57.us, label %Kit_TruthOr.exit.loopexit.us, !llvm.loop !69
 
 Kit_TruthOr.exit.loopexit.us:                     ; preds = %vector.body130, %select.unfold.i57.us.prol.loopexit, %select.unfold.i57.us
   %i.ek = getelementptr inbounds nuw i8, ptr %.04168.us, i64 %i.c
   %i.el = add nuw nsw i32 %.03970.us, 1           ; 2 uses
   %i.em = icmp slt i32 %i.el, %i.m
-  br i1 %i.em, label %select.unfold.preheader.i47.us, label %.loopexit, !llvm.loop !69
+  br i1 %i.em, label %select.unfold.preheader.i47.us, label %.loopexit, !llvm.loop !70
 
 .lr.ph71.split:                                   ; preds = %.lr.ph71
   br i1 %i.h, label %Kit_TruthNot.exit, label %select.unfold.preheader.i47.preheader
@@ -1023,7 +950,7 @@ select.unfold.i57.prol:                           ; preds = %select.unfold.i57.p
   store i32 %i.ew, ptr %i.es, align 4, !tbaa !21
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %select.unfold.i57.prol.loopexit, label %select.unfold.i57.prol, !llvm.loop !70
+  br i1 %prol.iter.cmp.not, label %select.unfold.i57.prol.loopexit, label %select.unfold.i57.prol, !llvm.loop !71
 
 select.unfold.i57.prol.loopexit:                  ; preds = %select.unfold.i57.prol, %select.unfold.i57.preheader
   %indvars.iv.i58.unr = phi i64 [ %i.p, %select.unfold.i57.preheader ], [ %indvars.iv.next.i59.prol, %select.unfold.i57.prol ]
@@ -1036,20 +963,20 @@ vector.body:                                      ; preds = %select.unfold.prehe
   %i.ez = getelementptr inbounds nuw [4 x i8], ptr %4, i64 %i.ey ; 2 uses
   %i.fa = getelementptr inbounds i8, ptr %i.ez, i64 -12 ; 2 uses
   %i.fb = getelementptr inbounds i8, ptr %i.ez, i64 -28 ; 2 uses
-  %wide.load = load <4 x i32>, ptr %i.fa, align 4, !tbaa !21, !alias.scope !88, !noalias !89
-  %wide.load111 = load <4 x i32>, ptr %i.fb, align 4, !tbaa !21, !alias.scope !88, !noalias !89
+  %wide.load = load <4 x i32>, ptr %i.fa, align 4, !tbaa !21, !alias.scope !89, !noalias !90
+  %wide.load111 = load <4 x i32>, ptr %i.fb, align 4, !tbaa !21, !alias.scope !89, !noalias !90
   %i.fc = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %i.ey ; 2 uses
   %i.fd = getelementptr inbounds i8, ptr %i.fc, i64 -12
   %i.fe = getelementptr inbounds i8, ptr %i.fc, i64 -28
-  %wide.load112 = load <4 x i32>, ptr %i.fd, align 4, !tbaa !21, !alias.scope !89
-  %wide.load113 = load <4 x i32>, ptr %i.fe, align 4, !tbaa !21, !alias.scope !89
+  %wide.load112 = load <4 x i32>, ptr %i.fd, align 4, !tbaa !21, !alias.scope !90
+  %wide.load113 = load <4 x i32>, ptr %i.fe, align 4, !tbaa !21, !alias.scope !90
   %i.ff = or <4 x i32> %wide.load112, %wide.load
   %i.fg = or <4 x i32> %wide.load113, %wide.load111
-  store <4 x i32> %i.ff, ptr %i.fa, align 4, !tbaa !21, !alias.scope !88, !noalias !89
-  store <4 x i32> %i.fg, ptr %i.fb, align 4, !tbaa !21, !alias.scope !88, !noalias !89
+  store <4 x i32> %i.ff, ptr %i.fa, align 4, !tbaa !21, !alias.scope !89, !noalias !90
+  store <4 x i32> %i.fg, ptr %i.fb, align 4, !tbaa !21, !alias.scope !89, !noalias !90
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.fh = icmp eq i64 %index.next, %n.vec
-  br i1 %i.fh, label %Kit_TruthOr.exit.loopexit, label %vector.body, !llvm.loop !74
+  br i1 %i.fh, label %Kit_TruthOr.exit.loopexit, label %vector.body, !llvm.loop !75
 
 select.unfold.i57:                                ; preds = %select.unfold.i57.prol.loopexit, %select.unfold.i57
   %indvars.iv.i58 = phi i64 [ %indvars.iv.next.i59.3, %select.unfold.i57 ], [ %indvars.iv.i58.unr, %select.unfold.i57.prol.loopexit ] ; 5 uses
@@ -1082,13 +1009,13 @@ select.unfold.i57:                                ; preds = %select.unfold.i57.p
   %i.gb = or i32 %i.ga, %i.fy
   store i32 %i.gb, ptr %i.fx, align 4, !tbaa !21
   %i.gc = icmp sgt i64 %indvars.iv.i58, 4
-  br i1 %i.gc, label %select.unfold.i57, label %Kit_TruthOr.exit.loopexit, !llvm.loop !75
+  br i1 %i.gc, label %select.unfold.i57, label %Kit_TruthOr.exit.loopexit, !llvm.loop !76
 
 Kit_TruthOr.exit.loopexit:                        ; preds = %vector.body, %select.unfold.i57.prol.loopexit, %select.unfold.i57
   %i.gd = getelementptr inbounds i8, ptr %.04168, i64 %i.c
   %i.ge = add nuw nsw i32 %.03970, 1              ; 2 uses
   %i.gf = icmp slt i32 %i.ge, %i.m
-  br i1 %i.gf, label %select.unfold.preheader.i47, label %.loopexit, !llvm.loop !69
+  br i1 %i.gf, label %select.unfold.preheader.i47, label %.loopexit, !llvm.loop !70
 
 .loopexit:                                        ; preds = %Kit_TruthOr.exit.loopexit, %Kit_TruthOr.exit.loopexit.us
   %.us-phi = phi i8 [ %i.aa, %Kit_TruthOr.exit.loopexit.us ], [ %i.er, %Kit_TruthOr.exit.loopexit ]
@@ -1120,7 +1047,7 @@ vector.body190:                                   ; preds = %vector.body190, %ve
   store <4 x i32> %i.gn, ptr %i.gl, align 4, !tbaa !21
   %index.next194 = add nuw i64 %index191, 8       ; 2 uses
   %i.go = icmp eq i64 %index.next194, %n.vec189
-  br i1 %i.go, label %Kit_TruthNot.exit, label %vector.body190, !llvm.loop !76
+  br i1 %i.go, label %Kit_TruthNot.exit, label %vector.body190, !llvm.loop !77
 
 select.unfold.i62:                                ; preds = %select.unfold.preheader.i61, %select.unfold.i62
   %indvars.iv.i63 = phi i64 [ %indvars.iv.next.i64, %select.unfold.i62 ], [ %i.gi, %select.unfold.preheader.i61 ] ; 2 uses
@@ -1130,7 +1057,7 @@ select.unfold.i62:                                ; preds = %select.unfold.prehe
   %i.gr = xor i32 %i.gq, -1
   store i32 %i.gr, ptr %i.gp, align 4, !tbaa !21
   %i.gs = icmp samesign ugt i64 %indvars.iv.i63, 1
-  br i1 %i.gs, label %select.unfold.i62, label %Kit_TruthNot.exit, !llvm.loop !77
+  br i1 %i.gs, label %select.unfold.i62, label %Kit_TruthNot.exit, !llvm.loop !78
 
 Kit_TruthNot.exit:                                ; preds = %vector.body190, %select.unfold.i62, %.lr.ph71.split, %.lr.ph71.split.us, %Kit_TruthClear.exit, %.loopexit, %bb.b
   ret void
@@ -1220,45 +1147,46 @@ attributes #17 = { nounwind willreturn memory(read) }
 !46 = distinct !{!46, !14}
 !47 = distinct !{!47, !14}
 !48 = distinct !{!48, !14}
-!49 = !{!"long", !9, i64 0}
-!50 = !{!49, !49, i64 0}
-!51 = distinct !{!51, i1 false, !"LVerDomain"}
-!52 = distinct !{!52, !51}
-!53 = distinct !{!53, !51}
-!54 = distinct !{!54, !14, !22, !23}
-!55 = distinct !{!55, !14, !22}
-!56 = distinct !{!56, !15}
-!57 = distinct !{!57, i1 false, !"LVerDomain"}
-!58 = distinct !{!58, !57}
-!59 = distinct !{!59, !57}
-!60 = distinct !{!60, !14, !22, !23}
-!61 = distinct !{!61, !14, !22}
-!62 = distinct !{!62, !14}
-!63 = distinct !{!63, !15}
-!64 = distinct !{!64, i1 false, !"LVerDomain"}
-!65 = distinct !{!65, !64}
-!66 = distinct !{!66, !64}
-!67 = distinct !{!67, !14, !22, !23}
-!68 = distinct !{!68, !14, !22}
-!69 = distinct !{!69, !14}
-!70 = distinct !{!70, !15}
-!71 = distinct !{!71, i1 false, !"LVerDomain"}
-!72 = distinct !{!72, !71}
-!73 = distinct !{!73, !71}
-!74 = distinct !{!74, !14, !22, !23}
-!75 = distinct !{!75, !14, !22}
-!76 = distinct !{!76, !14, !22, !23}
-!77 = distinct !{!77, !14, !23, !22}
-!78 = !{!"any p2 pointer", !16, i64 0}
-!79 = !{!"Vec_Ptr_t_", !10, i64 0, !10, i64 4, !78, i64 8}
-!80 = !{!79, !78, i64 8}
-!81 = !{!16, !16, i64 0}
-!82 = !{!52}
+!49 = distinct !{!49, !14}
+!50 = !{!"long", !9, i64 0}
+!51 = !{!50, !50, i64 0}
+!52 = distinct !{!52, i1 false, !"LVerDomain"}
+!53 = distinct !{!53, !52}
+!54 = distinct !{!54, !52}
+!55 = distinct !{!55, !14, !22, !23}
+!56 = distinct !{!56, !14, !22}
+!57 = distinct !{!57, !15}
+!58 = distinct !{!58, i1 false, !"LVerDomain"}
+!59 = distinct !{!59, !58}
+!60 = distinct !{!60, !58}
+!61 = distinct !{!61, !14, !22, !23}
+!62 = distinct !{!62, !14, !22}
+!63 = distinct !{!63, !14}
+!64 = distinct !{!64, !15}
+!65 = distinct !{!65, i1 false, !"LVerDomain"}
+!66 = distinct !{!66, !65}
+!67 = distinct !{!67, !65}
+!68 = distinct !{!68, !14, !22, !23}
+!69 = distinct !{!69, !14, !22}
+!70 = distinct !{!70, !14}
+!71 = distinct !{!71, !15}
+!72 = distinct !{!72, i1 false, !"LVerDomain"}
+!73 = distinct !{!73, !72}
+!74 = distinct !{!74, !72}
+!75 = distinct !{!75, !14, !22, !23}
+!76 = distinct !{!76, !14, !22}
+!77 = distinct !{!77, !14, !22, !23}
+!78 = distinct !{!78, !14, !23, !22}
+!79 = !{!"any p2 pointer", !16, i64 0}
+!80 = !{!"Vec_Ptr_t_", !10, i64 0, !10, i64 4, !79, i64 8}
+!81 = !{!80, !79, i64 8}
+!82 = !{!16, !16, i64 0}
 !83 = !{!53}
-!84 = !{!58}
+!84 = !{!54}
 !85 = !{!59}
-!86 = !{!65}
+!86 = !{!60}
 !87 = !{!66}
-!88 = !{!72}
+!88 = !{!67}
 !89 = !{!73}
+!90 = !{!74}
 end_hunk_0

@@ -204,7 +204,7 @@ bb.a:
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 12 uses
   store ptr %i.a, ptr %0, align 8, !tbaa !36
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 11 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 10 uses
   store i64 0, ptr %i.b, align 8, !tbaa !39
   store i8 0, ptr %i.a, align 8, !tbaa !40
   %i.c = load i32, ptr %1, align 8, !tbaa !73
@@ -226,25 +226,14 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.e, label %bb.d, label %bb.f
 
 bb.d:                                             ; preds = %bb.c
-  br i1 %cond.i, label %bb.e, label %_ZNK4Type9is_signedEv.exit
+  br i1 %cond.i, label %bb.e, label %_ZNK4Type9is_signedEv.exit17
 
 bb.e:                                             ; preds = %bb.d
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.h = load i32, ptr %i.g, align 8, !tbaa !74
   %switch.tableidx = add i32 %i.h, -6             ; 2 uses
   %i.i = icmp ult i32 %switch.tableidx, 8
-  br i1 %i.i, label %switch.lookup, label %_ZNK4Type9is_signedEv.exit
-
-switch.lookup:                                    ; preds = %bb.e
-  %3 = zext nneg i32 %switch.tableidx to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK4Type16printf_directiveB5cxx11Ev, i64 %3
-  %switch.load = load ptr, ptr %switch.gep, align 8
-  br label %_ZNK4Type9is_signedEv.exit
-
-_ZNK4Type9is_signedEv.exit:                       ; preds = %bb.d, %switch.lookup, %bb.e
-  %4 = phi ptr [ %switch.load, %switch.lookup ], [ @.str.71, %bb.e ], [ @.str.72, %bb.d ]
-  %5 = load i64, ptr %i.b, align 8, !tbaa !39
-  br label %.invoke
+  br i1 %i.i, label %switch.lookup82, label %_ZNK4Type9is_signedEv.exit17
 
 bb.f:                                             ; preds = %bb.c
   br i1 %cond.i, label %bb.g, label %_ZNK4Type9is_signedEv.exit17
@@ -256,22 +245,25 @@ bb.g:                                             ; preds = %bb.f
   %i.l = icmp ult i32 %switch.tableidx81, 8
   br i1 %i.l, label %switch.lookup82, label %_ZNK4Type9is_signedEv.exit17
 
-switch.lookup82:                                  ; preds = %bb.g
-  %i.m = zext nneg i32 %switch.tableidx81 to i64
-  %switch.gep83 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK4Type16printf_directiveB5cxx11Ev.1, i64 %i.m
+switch.lookup82:                                  ; preds = %bb.g, %bb.e
+  %switch.tableidx83.sink = phi i32 [ %switch.tableidx, %bb.e ], [ %switch.tableidx81, %bb.g ]
+  %switch.table._ZNK4Type16printf_directiveB5cxx11Ev.1.sink = phi ptr [ @switch.table._ZNK4Type16printf_directiveB5cxx11Ev, %bb.e ], [ @switch.table._ZNK4Type16printf_directiveB5cxx11Ev.1, %bb.g ]
+  %i.m = zext nneg i32 %switch.tableidx83.sink to i64
+  %switch.gep83 = getelementptr inbounds nuw [8 x i8], ptr %switch.table._ZNK4Type16printf_directiveB5cxx11Ev.1.sink, i64 %i.m
   %switch.load84 = load ptr, ptr %switch.gep83, align 8
   br label %_ZNK4Type9is_signedEv.exit17
 
-_ZNK4Type9is_signedEv.exit17:                     ; preds = %bb.f, %switch.lookup82, %bb.g
-  %6 = phi ptr [ %switch.load84, %switch.lookup82 ], [ @.str.73, %bb.g ], [ @.str.74, %bb.f ]
+_ZNK4Type9is_signedEv.exit17:                     ; preds = %switch.lookup82, %bb.f, %bb.g, %bb.d, %bb.e
+  %.sink = phi ptr [ @.str.71, %bb.e ], [ @.str.72, %bb.d ], [ @.str.74, %bb.f ], [ @.str.73, %bb.g ], [ %switch.load84, %switch.lookup82 ] ; 2 uses
   %i.n = load i64, ptr %i.b, align 8, !tbaa !39
+  %3 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.sink) #29
   br label %.invoke
 
-.invoke:                                          ; preds = %bb.a, %_ZNK4Type9is_signedEv.exit, %_ZNK4Type9is_signedEv.exit17
-  %7 = phi i64 [ %5, %_ZNK4Type9is_signedEv.exit ], [ %i.n, %_ZNK4Type9is_signedEv.exit17 ], [ 0, %bb.a ]
-  %8 = phi ptr [ %4, %_ZNK4Type9is_signedEv.exit ], [ %6, %_ZNK4Type9is_signedEv.exit17 ], [ @.str.75, %bb.a ]
-  %9 = phi i64 [ 4, %_ZNK4Type9is_signedEv.exit ], [ 2, %_ZNK4Type9is_signedEv.exit17 ], [ 5, %bb.a ]
-  %i.o = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef 0, i64 noundef %7, ptr noundef nonnull %8, i64 noundef %9)
+.invoke:                                          ; preds = %_ZNK4Type9is_signedEv.exit17, %bb.a
+  %4 = phi i64 [ 0, %bb.a ], [ %i.n, %_ZNK4Type9is_signedEv.exit17 ]
+  %5 = phi ptr [ @.str.75, %bb.a ], [ %.sink, %_ZNK4Type9is_signedEv.exit17 ]
+  %6 = phi i64 [ 5, %bb.a ], [ %3, %_ZNK4Type9is_signedEv.exit17 ]
+  %i.o = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef 0, i64 noundef %4, ptr noundef nonnull %5, i64 noundef %6)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.h:                                             ; preds = %bb.a, %bb.a
