@@ -205,8 +205,8 @@ _RNCINvMNtCs1xwejQucwHj_5alloc5sliceSINtNtB7_4sync3ArcNtNtCs8frGy5WneL6_4fish5ev
   br label %.thread59
 
 .thread59:                                        ; preds = %_RNCINvMNtCs1xwejQucwHj_5alloc5sliceSINtNtB7_4sync3ArcNtNtCs8frGy5WneL6_4fish5event12EventHandlerE7sort_byNCNvBR_5print0E0BT_.exit109, %bb.ba, %bb.bf, %._crit_edge.i18.i.i.i94, %._crit_edge.i.i.i.i107, %.split56, %.loopexit.i15.i.i.i92, %.split55, %.loopexit.i.i.i.i105, %.split54, %.split53, %.split52, %.split62.thread
-  %i.nu = phi ptr [ %i.ll, %.split62.thread ], [ %i.li, %bb.bf ], [ %i.li, %bb.ba ], [ %i.li, %.split52 ], [ %i.li, %.split53 ], [ %i.li, %.split54 ], [ %i.li, %.loopexit.i.i.i.i105 ], [ %i.li, %.split55 ], [ %i.li, %.loopexit.i15.i.i.i92 ], [ %i.li, %.split56 ], [ %i.li, %._crit_edge.i.i.i.i107 ], [ %i.li, %._crit_edge.i18.i.i.i94 ], [ %i.li, %_RNCINvMNtCs1xwejQucwHj_5alloc5sliceSINtNtB7_4sync3ArcNtNtCs8frGy5WneL6_4fish5event12EventHandlerE7sort_byNCNvBR_5print0E0BT_.exit109 ]
-  %i.nv = phi ptr [ %i.li, %.split62.thread ], [ %i.ll, %bb.bf ], [ %i.ll, %bb.ba ], [ %i.ll, %.split52 ], [ %i.ll, %.split53 ], [ %i.ll, %.split54 ], [ %i.ll, %.loopexit.i.i.i.i105 ], [ %i.ll, %.split55 ], [ %i.ll, %.loopexit.i15.i.i.i92 ], [ %i.ll, %.split56 ], [ %i.ll, %._crit_edge.i.i.i.i107 ], [ %i.ll, %._crit_edge.i18.i.i.i94 ], [ %i.ll, %_RNCINvMNtCs1xwejQucwHj_5alloc5sliceSINtNtB7_4sync3ArcNtNtCs8frGy5WneL6_4fish5event12EventHandlerE7sort_byNCNvBR_5print0E0BT_.exit109 ]
+  %i.nu = phi ptr [ %i.ll, %.split62.thread ], [ %i.li, %bb.bf ], [ %i.li, %bb.ba ], [ %i.li, %._crit_edge.i18.i.i.i94 ], [ %i.li, %._crit_edge.i.i.i.i107 ], [ %i.li, %.split56 ], [ %i.li, %.loopexit.i15.i.i.i92 ], [ %i.li, %.split55 ], [ %i.li, %.loopexit.i.i.i.i105 ], [ %i.li, %.split54 ], [ %i.li, %.split53 ], [ %i.li, %.split52 ], [ %i.li, %_RNCINvMNtCs1xwejQucwHj_5alloc5sliceSINtNtB7_4sync3ArcNtNtCs8frGy5WneL6_4fish5event12EventHandlerE7sort_byNCNvBR_5print0E0BT_.exit109 ]
+  %i.nv = phi ptr [ %i.li, %.split62.thread ], [ %i.ll, %bb.bf ], [ %i.ll, %bb.ba ], [ %i.ll, %._crit_edge.i18.i.i.i94 ], [ %i.ll, %._crit_edge.i.i.i.i107 ], [ %i.ll, %.split56 ], [ %i.ll, %.loopexit.i15.i.i.i92 ], [ %i.ll, %.split55 ], [ %i.ll, %.loopexit.i.i.i.i105 ], [ %i.ll, %.split54 ], [ %i.ll, %.split53 ], [ %i.ll, %.split52 ], [ %i.ll, %_RNCINvMNtCs1xwejQucwHj_5alloc5sliceSINtNtB7_4sync3ArcNtNtCs8frGy5WneL6_4fish5event12EventHandlerE7sort_byNCNvBR_5print0E0BT_.exit109 ]
   %i.nw = load i64, ptr %i.lj, align 8
   store i64 %i.nw, ptr %1, align 8
   %i.nx = getelementptr inbounds nuw i8, ptr %1, i64 8
@@ -609,7 +609,7 @@ bb.ab:                                            ; preds = %.lr.ph.i11.i.i.i.i
   %i.db = icmp eq i32 %.val15.i13.i.i.i.i, %.val16.i14.i.i.i.i
   br i1 %i.db, label %bb.ab, label %.loopexit.i15.i.i.i.i
 
-_RNCINvMNtCs1xwejQucwHj_5alloc5sliceSINtNtB7_4sync3ArcNtNtCs8frGy5WneL6_4fish5event12EventHandlerE7sort_byNCNvBR_5print0E0BT_.exit.i: ; preds = %bb.n, %.loopexit.i15.i.i.i.i, %._crit_edge.i18.i.i.i.i, %bb.z, %bb.y, %bb.x, %bb.w, %bb.v, %bb.t, %bb.s, %.loopexit.i.i.i.i.i, %._crit_edge.i.i.i.i.i, %bb.o, %bb.m
+_RNCINvMNtCs1xwejQucwHj_5alloc5sliceSINtNtB7_4sync3ArcNtNtCs8frGy5WneL6_4fish5event12EventHandlerE7sort_byNCNvBR_5print0E0BT_.exit.i: ; preds = %.loopexit.i15.i.i.i.i, %._crit_edge.i18.i.i.i.i, %bb.z, %bb.y, %bb.x, %bb.w, %bb.v, %bb.t, %bb.s, %.loopexit.i.i.i.i.i, %._crit_edge.i.i.i.i.i, %bb.o, %bb.n, %bb.m
   %.sroa.0.0.i.i.i.i = phi i1 [ %i.be, %bb.o ], [ %i.az, %bb.m ], [ false, %bb.v ], [ %i.cx, %._crit_edge.i18.i.i.i.i ], [ %i.bo, %._crit_edge.i.i.i.i.i ], [ %.not7.i.i.i.i, %bb.t ], [ false, %bb.n ], [ %i.cg, %bb.x ], [ %i.ci, %bb.y ], [ true, %bb.w ], [ %i.bx, %bb.s ], [ %i.cn, %bb.z ], [ %i.bp, %.loopexit.i.i.i.i.i ], [ %i.cy, %.loopexit.i15.i.i.i.i ] ; 4 uses
   %.val5.i = load ptr, ptr %i.ar, align 8, !alias.scope !2115, !nonnull !10, !noundef !10 ; 19 uses
   %i.dc = getelementptr inbounds nuw i8, ptr %.val5.i, i64 40

@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void (i64, ptr, ...) @rb_raise(i64 noundef %i.e, ptr noundef nonnull @.str.174) #42
   unreachable
 
-bb.d:                                             ; preds = %bb.a, %bb.b
+bb.d:                                             ; preds = %bb.b, %bb.a
   %i.f = icmp eq i64 %1, 0
   %i.g = and i64 %1, 7
   %i.h = icmp ne i64 %i.g, 0

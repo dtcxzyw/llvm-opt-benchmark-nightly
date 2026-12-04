@@ -205,7 +205,7 @@ bb.j:                                             ; preds = %bb.h
   store ptr %i.cs, ptr %i.bu, align 8, !alias.scope !3497
   br label %_RNvXs0_NvNtNtNtCs844E4pPEVZX_17influxdb3_catalog6format7records5typessb_1__NtB5_23ColumnIdentifierEncoderINtNtCs87O7Q65ve1k_7bitcode5coder7EncoderNtB7_16ColumnIdentifierE6encode.exit.i
 
-_RNvXs0_NvNtNtNtCs844E4pPEVZX_17influxdb3_catalog6format7records5typessb_1__NtB5_23ColumnIdentifierEncoderINtNtCs87O7Q65ve1k_7bitcode5coder7EncoderNtB7_16ColumnIdentifierE6encode.exit.i: ; preds = %bb.h, %bb.j, %bb.i
+_RNvXs0_NvNtNtNtCs844E4pPEVZX_17influxdb3_catalog6format7records5typessb_1__NtB5_23ColumnIdentifierEncoderINtNtCs87O7Q65ve1k_7bitcode5coder7EncoderNtB7_16ColumnIdentifierE6encode.exit.i: ; preds = %bb.j, %bb.i, %bb.h
   %i.ct = icmp eq ptr %i.cb, %i.ca
   br i1 %i.ct, label %_RINvXs0_NvNtNtNtCs844E4pPEVZX_17influxdb3_catalog6format7records5typessb_1__NtB6_23ColumnIdentifierEncoderINtNtCs87O7Q65ve1k_7bitcode5coder7EncoderNtB8_16ColumnIdentifierE15encode_vectoredINtNtNtCs4NRVxsYgnAr_4core5slice4iter4IterB2l_EEBe_.exit.loopexit, label %bb.h
 

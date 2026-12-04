@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %._crit_edge
   %i.ah = xor i64 %i.ag, %.038.lcssa
   br label %bb.c
 
-bb.c:                                             ; preds = %._crit_edge, %bb.b
+bb.c:                                             ; preds = %bb.b, %._crit_edge
   %.1 = phi i64 [ %i.ah, %bb.b ], [ %.038.lcssa, %._crit_edge ]
   %i.ai = getelementptr inbounds nuw i8, ptr %.0.lcssa, i64 5
   %i.aj = load i8, ptr %i.ai, align 1, !tbaa !26
@@ -214,7 +214,7 @@ bb.c:                                             ; preds = %._crit_edge, %bb.b
   %i.am = xor i64 %i.al, %.1
   br label %bb.d
 
-bb.d:                                             ; preds = %._crit_edge, %bb.c
+bb.d:                                             ; preds = %bb.c, %._crit_edge
   %.2 = phi i64 [ %i.am, %bb.c ], [ %.038.lcssa, %._crit_edge ]
   %i.an = getelementptr inbounds nuw i8, ptr %.0.lcssa, i64 4
   %i.ao = load i8, ptr %i.an, align 1, !tbaa !26
@@ -223,7 +223,7 @@ bb.d:                                             ; preds = %._crit_edge, %bb.c
   %i.ar = xor i64 %i.aq, %.2
   br label %bb.e
 
-bb.e:                                             ; preds = %._crit_edge, %bb.d
+bb.e:                                             ; preds = %bb.d, %._crit_edge
   %.3 = phi i64 [ %i.ar, %bb.d ], [ %.038.lcssa, %._crit_edge ]
   %i.as = getelementptr inbounds nuw i8, ptr %.0.lcssa, i64 3
   %i.at = load i8, ptr %i.as, align 1, !tbaa !26
@@ -232,7 +232,7 @@ bb.e:                                             ; preds = %._crit_edge, %bb.d
   %i.aw = xor i64 %i.av, %.3
   br label %bb.f
 
-bb.f:                                             ; preds = %._crit_edge, %bb.e
+bb.f:                                             ; preds = %bb.e, %._crit_edge
   %.4 = phi i64 [ %i.aw, %bb.e ], [ %.038.lcssa, %._crit_edge ]
   %i.ax = getelementptr inbounds nuw i8, ptr %.0.lcssa, i64 2
   %i.ay = load i8, ptr %i.ax, align 1, !tbaa !26
@@ -241,7 +241,7 @@ bb.f:                                             ; preds = %._crit_edge, %bb.e
   %i.bb = xor i64 %i.ba, %.4
   br label %bb.g
 
-bb.g:                                             ; preds = %._crit_edge, %bb.f
+bb.g:                                             ; preds = %bb.f, %._crit_edge
   %.5 = phi i64 [ %i.bb, %bb.f ], [ %.038.lcssa, %._crit_edge ]
   %i.bc = getelementptr inbounds nuw i8, ptr %.0.lcssa, i64 1
   %i.bd = load i8, ptr %i.bc, align 1, !tbaa !26
@@ -250,7 +250,7 @@ bb.g:                                             ; preds = %._crit_edge, %bb.f
   %i.bg = xor i64 %i.bf, %.5
   br label %bb.h
 
-bb.h:                                             ; preds = %._crit_edge, %bb.g
+bb.h:                                             ; preds = %bb.g, %._crit_edge
   %.6 = phi i64 [ %i.bg, %bb.g ], [ %.038.lcssa, %._crit_edge ]
   %i.bh = load i8, ptr %.0.lcssa, align 1, !tbaa !26
   %i.bi = zext i8 %i.bh to i64

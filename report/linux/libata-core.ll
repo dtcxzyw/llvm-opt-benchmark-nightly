@@ -205,7 +205,7 @@ bb.a:
 ata_dev_enabled.exit:                             ; preds = %bb.a
   br label %ata_dev_enabled.exit.thread
 
-ata_dev_enabled.exit.thread:                      ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %ata_dev_enabled.exit
+ata_dev_enabled.exit.thread:                      ; preds = %bb.a, %ata_dev_enabled.exit, %bb.a, %bb.a, %bb.a, %bb.a
   %i.i = phi ptr [ %i.g, %bb.a ], [ null, %ata_dev_enabled.exit ], [ %i.g, %bb.a ], [ %i.g, %bb.a ], [ %i.g, %bb.a ], [ %i.g, %bb.a ]
   ret ptr %i.i
 }

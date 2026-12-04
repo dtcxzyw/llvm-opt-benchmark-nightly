@@ -204,7 +204,7 @@ bb.ad:                                            ; preds = %bb.ac
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #25
   br label %bb.ae
 
-bb.ae:                                            ; preds = %bb.ad, %bb.w
+bb.ae:                                            ; preds = %bb.w, %bb.ad
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #25
   %i.bs = getelementptr inbounds nuw i8, ptr %.sroa.0132.0, i64 292
   %i.bt = load i32, ptr %i.bs, align 4, !tbaa !83 ; 2 uses

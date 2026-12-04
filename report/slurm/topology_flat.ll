@@ -19,12 +19,12 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind uwtable
 define dso_local noundef i32 @init() local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call i32 @slurm_get_log_level() #7
+  %i.a = tail call i32 @slurm_get_log_level() #6
   %i.b = icmp sgt i32 %i.a, 3
   br i1 %i.b, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  tail call void (i32, ptr, ...) @slurm_log_var(i32 noundef 4, ptr noundef nonnull @.str, ptr noundef nonnull @plugin_type, ptr noundef nonnull @__func__.init, ptr noundef nonnull @plugin_name) #7
+  tail call void (i32, ptr, ...) @slurm_log_var(i32 noundef 4, ptr noundef nonnull @.str, ptr noundef nonnull @plugin_type, ptr noundef nonnull @__func__.init, ptr noundef nonnull @plugin_name) #6
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -74,7 +74,7 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define dso_local i32 @topology_p_eval_node(ptr noundef %0, i32 noundef %1) local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call i32 @common_test_node(ptr noundef %0, i32 noundef %1) #7
+  %i.a = tail call i32 @common_test_node(ptr noundef %0, i32 noundef %1) #6
   ret i32 %i.a
 }
 
@@ -83,7 +83,7 @@ declare i32 @common_test_node(ptr noundef, i32 noundef) local_unnamed_addr #1
 ; Function Attrs: nounwind uwtable
 define dso_local i32 @topology_p_eval_nodes(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call i32 @common_topo_choose_nodes(ptr noundef %0) #7
+  %i.a = tail call i32 @common_topo_choose_nodes(ptr noundef %0) #6
   ret i32 %i.a
 }
 
@@ -100,7 +100,7 @@ define dso_local noundef i32 @topology_p_get_rank(ptr noundef %0, ptr nofree nou
 bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
   %i.b = alloca i32, align 4                      ; 7 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
   store ptr null, ptr %1, align 8
   store i32 0, ptr %2, align 4
   %.not = icmp eq ptr %3, null
@@ -114,24 +114,24 @@ bb.b:                                             ; preds = %bb.a
   br i1 %or.cond.not, label %bb.c, label %bb.g
 
 bb.c:                                             ; preds = %bb.b
-  %i.e = tail call i32 @slurm_bit_set_count(ptr noundef nonnull %0) #7 ; 3 uses
+  %i.e = tail call i32 @slurm_bit_set_count(ptr noundef nonnull %0) #6 ; 3 uses
   %.not31 = icmp eq i32 %i.e, 0
   br i1 %.not31, label %bb.g, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.f = zext i32 %i.e to i64                     ; 4 uses
-  %i.g = tail call ptr @slurm_xcalloc(i64 noundef %i.f, i64 noundef 16, i1 noundef zeroext true, i1 noundef zeroext false, ptr noundef nonnull @.str.1, i32 noundef 155, ptr noundef nonnull @__func__.topology_p_get_rank) #7 ; 4 uses
+  %i.g = tail call ptr @slurm_xcalloc(i64 noundef %i.f, i64 noundef 16, i1 noundef zeroext true, i1 noundef zeroext false, ptr noundef nonnull @.str.1, i32 noundef 155, ptr noundef nonnull @__func__.topology_p_get_rank) #6 ; 4 uses
   store ptr %i.g, ptr %i.a, align 8
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #6
   store i32 0, ptr %i.b, align 4
-  %i.h = call ptr @next_node_bitmap(ptr noundef nonnull %0, ptr noundef nonnull %i.b) #7
+  %i.h = call ptr @next_node_bitmap(ptr noundef nonnull %0, ptr noundef nonnull %i.b) #6
   %.not3234 = icmp eq ptr %i.h, null
   br i1 %.not3234, label %._crit_edge, label %.lr.ph
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.d
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #7
-  call void @qsort(ptr noundef %i.g, i64 noundef %i.f, i64 noundef 16, ptr noundef nonnull @_sort_by_name) #7
-  %i.i = call ptr @slurm_xcalloc(i64 noundef %i.f, i64 noundef 4, i1 noundef zeroext true, i1 noundef zeroext false, ptr noundef nonnull @.str.1, i32 noundef 164, ptr noundef nonnull @__func__.topology_p_get_rank) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #6
+  call void @qsort(ptr noundef %i.g, i64 noundef %i.f, i64 noundef 16, ptr noundef nonnull @_sort_by_name) #6
+  %i.i = call ptr @slurm_xcalloc(i64 noundef %i.f, i64 noundef 4, i1 noundef zeroext true, i1 noundef zeroext false, ptr noundef nonnull @.str.1, i32 noundef 164, ptr noundef nonnull @__func__.topology_p_get_rank) #6
   store ptr %i.i, ptr %1, align 8
   br label %bb.f
 
@@ -152,13 +152,13 @@ bb.d:                                             ; preds = %bb.c
   %i.t = add i32 %.02535, 1
   %i.u = add nsw i32 %i.m, 1
   store i32 %i.u, ptr %i.b, align 4
-  %i.v = call ptr @next_node_bitmap(ptr noundef nonnull %0, ptr noundef nonnull %i.b) #7
+  %i.v = call ptr @next_node_bitmap(ptr noundef nonnull %0, ptr noundef nonnull %i.b) #6
   %.not32 = icmp eq ptr %i.v, null
   br i1 %.not32, label %._crit_edge, label %.lr.ph, !llvm.loop !8
 
 bb.e:                                             ; preds = %bb.f
   store i32 %i.e, ptr %2, align 4
-  call void @slurm_xfree(ptr noundef nonnull %i.a) #7
+  call void @slurm_xfree(ptr noundef nonnull %i.a) #6
   br label %bb.g
 
 bb.f:                                             ; preds = %._crit_edge, %bb.f
@@ -175,7 +175,7 @@ bb.f:                                             ; preds = %._crit_edge, %bb.f
   br i1 %exitcond.not, label %bb.e, label %bb.f, !llvm.loop !9
 
 bb.g:                                             ; preds = %bb.c, %bb.a, %bb.b, %bb.e
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
   ret i32 0
 }
 
@@ -191,8 +191,7 @@ declare ptr @next_node_bitmap(ptr noundef, ptr noundef) local_unnamed_addr #1
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #5
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #6
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
 define internal i32 @_sort_by_name(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #0 {
@@ -201,7 +200,7 @@ bb.a:
   %i.b = load ptr, ptr %i.a, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.d = load ptr, ptr %i.c, align 8
-  %i.e = tail call i32 @strnatcmp(ptr noundef %i.b, ptr noundef %i.d) #7
+  %i.e = tail call i32 @strnatcmp(ptr noundef %i.b, ptr noundef %i.d) #6
   ret i32 %i.e
 }
 
@@ -222,7 +221,7 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define dso_local i32 @topology_p_get_node_addr(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr nofree noundef readnone captures(none) %3) local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call i32 @common_topo_get_node_addr(ptr noundef %0, ptr noundef %1, ptr noundef %2) #7
+  %i.a = tail call i32 @common_topo_get_node_addr(ptr noundef %0, ptr noundef %1, ptr noundef %2) #6
   ret i32 %i.a
 }
 
@@ -231,7 +230,7 @@ declare i32 @common_topo_get_node_addr(ptr noundef, ptr noundef, ptr noundef) lo
 ; Function Attrs: nounwind uwtable
 define dso_local i32 @topology_p_split_hostlist(ptr noundef %0, ptr noundef %1, ptr noundef %2, i16 noundef zeroext %3, ptr nofree noundef readnone captures(none) %4) local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call i32 @common_topo_split_hostlist_treewidth(ptr noundef %0, ptr noundef %1, ptr noundef %2, i16 noundef zeroext %3) #7
+  %i.a = tail call i32 @common_topo_split_hostlist_treewidth(ptr noundef %0, ptr noundef %1, ptr noundef %2, i16 noundef zeroext %3) #6
   ret i32 %i.a
 }
 
@@ -247,7 +246,7 @@ bb.a:
   ]
 
 bb.b:                                             ; preds = %bb.a
-  %i.a = tail call ptr @slurm_xcalloc(i64 noundef 1, i64 noundef 16, i1 noundef zeroext true, i1 noundef zeroext false, ptr noundef nonnull @.str.1, i32 noundef 206, ptr noundef nonnull @__func__.topology_p_get) #7 ; 2 uses
+  %i.a = tail call ptr @slurm_xcalloc(i64 noundef 1, i64 noundef 16, i1 noundef zeroext true, i1 noundef zeroext false, ptr noundef nonnull @.str.1, i32 noundef 206, ptr noundef nonnull @__func__.topology_p_get) #6 ; 2 uses
   store ptr %i.a, ptr %1, align 8
   store ptr null, ptr %i.a, align 8
   %i.b = load ptr, ptr %1, align 8
@@ -264,7 +263,7 @@ bb.d:                                             ; preds = %bb.a
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.a
-  %i.d = tail call i32 (ptr, ...) @slurm_error(ptr noundef nonnull @.str.2, i32 noundef %0) #7 ; 0 uses
+  %i.d = tail call i32 (ptr, ...) @slurm_error(ptr noundef nonnull @.str.2, i32 noundef %0) #6 ; 0 uses
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d, %bb.c, %bb.b
@@ -342,8 +341,7 @@ attributes #2 = { mustprogress nofree norecurse nosync nounwind willreturn memor
 attributes #3 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #4 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #6 = { nofree "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { nounwind }
+attributes #6 = { nounwind }
 
 !llvm.module.flags = !{!0, !1, !2, !3, !4, !5, !6}
 !llvm.ident = !{!7}

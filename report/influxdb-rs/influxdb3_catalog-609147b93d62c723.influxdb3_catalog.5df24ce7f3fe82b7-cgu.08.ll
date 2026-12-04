@@ -205,7 +205,7 @@ bb.j:                                             ; preds = %bb.a, %bb.bg, %bb.c
           cleanup
   br label %.thread90
 
-bb.k:                                             ; preds = %bb.g, %bb.i, %bb.h
+bb.k:                                             ; preds = %bb.i, %bb.h, %bb.g
   %.sroa.6.0.i = phi i16 [ %i.ax, %bb.i ], [ undef, %bb.h ], [ undef, %bb.g ]
   %.sroa.4.0.i = phi i16 [ %i.av, %bb.i ], [ %i.at, %bb.h ], [ undef, %bb.g ]
   %.sroa.0.0.i = phi i16 [ 2, %bb.i ], [ 1, %bb.h ], [ 0, %bb.g ]

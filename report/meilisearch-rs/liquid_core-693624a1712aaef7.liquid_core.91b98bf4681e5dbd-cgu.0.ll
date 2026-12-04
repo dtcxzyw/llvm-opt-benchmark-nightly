@@ -205,10 +205,9 @@ bb.es:                                            ; preds = %"_ZN63_$LT$alloc..a
   br i1 %i.mt, label %"_ZN67_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..clone..Clone$GT$5clone17hd2df9fdc10c89dc5E.exit.i.i", label %.lr.ph.i.i.i.i.preheader
 
 .lr.ph.i.i.i.i.preheader:                         ; preds = %"_ZN5alloc7raw_vec20RawVecInner$LT$A$GT$16with_capacity_in17h2acf4673a1afc302E.exit.i.i.i.i"
-  %4 = and i64 %.val2.i.i, 9223372036854775807
-  %i.mu = add i64 %.val2.i.i, -1
-  %i.mv = call i64 @llvm.umin.i64(i64 %4, i64 %i.mu) ; 2 uses
-  %min.iters.check = icmp samesign ult i64 %i.mv, 8
+  %i.mu = add nsw i64 %.val2.i.i, -1
+  %i.mv = call i64 @llvm.umin.i64(i64 %.val2.i.i, i64 %i.mu) ; 2 uses
+  %min.iters.check = icmp ult i64 %i.mv, 8
   br i1 %min.iters.check, label %.lr.ph.i.i.i.i.preheader53, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.i.i.preheader
@@ -302,7 +301,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
 
 bb.et:                                            ; preds = %.lr.ph.i.i.i.i
   %i.pc = add nsw i64 %.sroa.10.021.i.i.i.i, -1   ; 2 uses
-  %i.pd = add nuw nsw i64 %.sroa.7.022.i.i.i.i, 1
+  %i.pd = add nuw i64 %.sroa.7.022.i.i.i.i, 1
   %i.pe = getelementptr inbounds nuw i8, ptr %.sroa.014.023.i.i.i.i, i64 2
   %.val.i.i.i.i = load i8, ptr %.sroa.014.023.i.i.i.i, align 1, !range !52, !alias.scope !8298, !noalias !8301, !noundef !8
   %i.pf = getelementptr i8, ptr %.sroa.014.023.i.i.i.i, i64 1
@@ -705,7 +704,7 @@ bb.b:                                             ; preds = %bb.a
   tail call fastcc void @"_ZN4core3ptr42drop_in_place$LT$std..io..error..Error$GT$17hcacf76e9f129423eE"(ptr nonnull %.val)
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.a, %bb.a, %bb.d, %bb.b
+bb.c:                                             ; preds = %bb.d, %bb.b, %bb.a, %bb.a
   ret void
 
 bb.d:                                             ; preds = %bb.a
@@ -1108,7 +1107,7 @@ bb.a:
   %i.c = load i64, ptr %0, align 8, !range !23, !noundef !8 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !15911)
   %i.d = shl nuw i64 %i.c, 1                      ; 2 uses
-  %i.e = tail call i64 @llvm.umax.i64(i64 %i.d, i64 4) ; 4 uses
+  %i.e = tail call i64 @llvm.umax.i64(i64 %i.d, i64 4) ; 3 uses
   %i.f = shl i64 %i.e, 1                          ; 2 uses
   %i.g = or i64 %i.f, %i.e
   %or.cond.i.i.not = icmp sgt i64 %i.g, -1
@@ -1156,8 +1155,6 @@ bb.e:                                             ; preds = %"_ZN5alloc7raw_vec2
   %i.q = load ptr, ptr %i.m, align 8, !noalias !15911, !nonnull !8, !noundef !8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !15911
   store ptr %i.q, ptr %i.h, align 8, !alias.scope !15911
-  %2 = icmp sgt i64 %i.e, -1
-  tail call void @llvm.assume(i1 %2)
   store i64 %i.e, ptr %0, align 8, !alias.scope !15911
   ret void
 }

@@ -204,7 +204,7 @@ bb.ai:                                            ; preds = %bb.o, %.loopexit, %
   %indvars.iv.next235 = add nsw i64 %indvars.iv234, 1
   br label %bb.f
 
-.thread121:                                       ; preds = %bb.ab, %bb.f, %bb.ai, %bb.c
+.thread121:                                       ; preds = %bb.ab, %bb.ai, %bb.f, %bb.c
   %.5 = phi i1 [ %.074186, %bb.c ], [ %.175, %bb.f ], [ %.276, %bb.ai ], [ %.175, %bb.ab ] ; 2 uses
   %i.ig = load i32, ptr %i.g, align 8, !tbaa !62  ; 2 uses
   %i.ih = icmp sgt i32 %i.ig, 0

@@ -205,7 +205,7 @@ bb.p:                                             ; preds = %.lr.ph91
 bb.q:                                             ; preds = %.lr.ph91
   br label %_RNCNvMNtNtNtCscScJTt9VrQp_6fea_rs7compile6tables4gdefNtB4_11GdefBuilder20build_lig_caret_lists_0Ba_.exit.i8.i.1
 
-_RNCNvMNtNtNtCscScJTt9VrQp_6fea_rs7compile6tables4gdefNtB4_11GdefBuilder20build_lig_caret_lists_0Ba_.exit.i8.i.1: ; preds = %.lr.ph91, %bb.q, %bb.p
+_RNCNvMNtNtNtCscScJTt9VrQp_6fea_rs7compile6tables4gdefNtB4_11GdefBuilder20build_lig_caret_lists_0Ba_.exit.i8.i.1: ; preds = %bb.q, %bb.p, %.lr.ph91
   %.sroa.0.0.i.i9.i.1 = phi i32 [ %i.am, %bb.p ], [ %i.an, %bb.q ], [ %i.ao, %.lr.ph91 ]
   %i.as = load i16, ptr %i.ar, align 8, !range !9, !alias.scope !887, !noundef !4
   switch i16 %i.as, label %_RNCNvMNtNtNtCscScJTt9VrQp_6fea_rs7compile6tables4gdefNtB4_11GdefBuilder20build_lig_caret_lists_0Ba_.exit.i8.i.1.unreachabledefault [
@@ -584,7 +584,7 @@ bb.at:                                            ; preds = %.lr.ph86
 bb.au:                                            ; preds = %.lr.ph86
   br label %_RNCNvMNtNtNtCscScJTt9VrQp_6fea_rs7compile6tables4gdefNtB4_11GdefBuilder20build_lig_caret_lists_0Ba_.exit.i8.i
 
-_RNCNvMNtNtNtCscScJTt9VrQp_6fea_rs7compile6tables4gdefNtB4_11GdefBuilder20build_lig_caret_lists_0Ba_.exit.i8.i: ; preds = %.lr.ph86, %bb.au, %bb.at
+_RNCNvMNtNtNtCscScJTt9VrQp_6fea_rs7compile6tables4gdefNtB4_11GdefBuilder20build_lig_caret_lists_0Ba_.exit.i8.i: ; preds = %bb.au, %bb.at, %.lr.ph86
   %.sroa.0.0.i.i9.i = phi i32 [ %i.ex, %bb.au ], [ %i.ey, %bb.at ], [ %i.ez, %.lr.ph86 ]
   %i.fd = load i16, ptr %i.fc, align 8, !range !9, !alias.scope !887, !noundef !4
   switch i16 %i.fd, label %default.unreachable [

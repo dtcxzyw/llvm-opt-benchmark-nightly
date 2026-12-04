@@ -57,10 +57,10 @@ target triple = "x86_64-pc-linux-gnu"
 define { i32, i64 } @ZL_ContextClustering_encode(ptr nofree noundef captures(none) %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #0 {
 bb.a:
   %2 = alloca %struct.ZL_ErrorContext, align 8    ; 5 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #16
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #14
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, i8 0, i64 24, i1 false)
-  %i.b = tail call ptr @ZL_NULL_getOperationContext(ptr noundef null) #17
+  %i.b = tail call ptr @ZL_NULL_getOperationContext(ptr noundef null) #15
   store ptr %i.b, ptr %2, align 8, !tbaa !20
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 264 ; 3 uses
   %i.d = load i64, ptr %i.c, align 8, !tbaa !23   ; 2 uses
@@ -76,10 +76,10 @@ bb.a:
   br i1 %i.k, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.l = call { i32, ptr } (ptr, ptr, ptr, ptr, i32, i32, ptr, ...) @ZL_E_create(ptr noundef nonnull @ZL_ContextClustering_encode.__zl_static_error_info, ptr noundef nonnull %2, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.2, i32 noundef 18, i32 noundef 1, ptr noundef nonnull @.str.3, ptr noundef nonnull @.str.4) #16 ; 2 uses
+  %i.l = call { i32, ptr } (ptr, ptr, ptr, ptr, i32, i32, ptr, ...) @ZL_E_create(ptr noundef nonnull @ZL_ContextClustering_encode.__zl_static_error_info, ptr noundef nonnull %2, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.2, i32 noundef 18, i32 noundef 1, ptr noundef nonnull @.str.3, ptr noundef nonnull @.str.4) #14 ; 2 uses
   %i.m = extractvalue { i32, ptr } %i.l, 0        ; 2 uses
   %i.n = extractvalue { i32, ptr } %i.l, 1        ; 2 uses
-  call void (i32, ptr, ptr, ...) @ZL_E_appendToMessage(i32 %i.m, ptr %i.n, ptr noundef nonnull @.str.5) #16
+  call void (i32, ptr, ptr, ...) @ZL_E_appendToMessage(i32 %i.m, ptr %i.n, ptr noundef nonnull @.str.5) #14
   %i.o = ptrtoint ptr %i.n to i64
   br label %bb.d
 
@@ -102,7 +102,7 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c, %bb.b
   %.sroa.010.0 = phi i32 [ %i.m, %bb.b ], [ 0, %bb.c ]
   %.sroa.4.0 = phi i64 [ %i.o, %bb.b ], [ 0, %bb.c ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #16
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #14
   %.fca.0.insert = insertvalue { i32, i64 } poison, i32 %.sroa.010.0, 0
   %.fca.1.insert = insertvalue { i32, i64 } %.fca.0.insert, i64 %.sroa.4.0, 1
   ret { i32, i64 } %.fca.1.insert
@@ -134,10 +134,10 @@ bb.a:
   %i.b = ptrtoaddr ptr %4 to i64                  ; 2 uses
   %i.c = alloca [256 x i8], align 16              ; 17 uses
   %8 = alloca %struct.ZL_ErrorContext, align 8    ; 6 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %8) #16
+  call void @llvm.lifetime.start.p0(ptr nonnull %8) #14
   %i.d = getelementptr inbounds nuw i8, ptr %8, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.d, i8 0, i64 24, i1 false)
-  %i.e = tail call ptr @ZL_NULL_getOperationContext(ptr noundef null) #17
+  %i.e = tail call ptr @ZL_NULL_getOperationContext(ptr noundef null) #15
   store ptr %i.e, ptr %8, align 8, !tbaa !20
   switch i32 %7, label %bb.e [
     i32 0, label %bb.b
@@ -146,7 +146,7 @@ bb.a:
   ]
 
 bb.b:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #16
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #14
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(256) %i.c, i8 0, i64 256, i1 false)
   %.not.i = icmp ne ptr %3, null
   %i.f = icmp ult ptr %3, %4
@@ -278,7 +278,7 @@ ZL_ContextClustering_identity.exit:               ; preds = %.preheader.i
   store i64 %i.bt, ptr %i.ca, align 8, !tbaa !27
   %i.cb = getelementptr inbounds nuw i8, ptr %0, i64 264
   store i64 %.0.i, ptr %i.cb, align 8, !tbaa !23
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #16
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #14
   br label %bb.f
 
 bb.c:                                             ; preds = %bb.a
@@ -290,7 +290,7 @@ bb.d:                                             ; preds = %bb.a
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.a
-  %i.cc = call { i32, ptr } (ptr, ptr, ptr, ptr, i32, i32, ptr, ...) @ZL_E_create(ptr noundef nonnull @ZL_cluster.__zl_static_error_info, ptr noundef nonnull %8, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.6, i32 noundef 55, i32 noundef 1, ptr noundef nonnull @.str.3, ptr noundef nonnull @.str.4) #16
+  %i.cc = call { i32, ptr } (ptr, ptr, ptr, ptr, i32, i32, ptr, ...) @ZL_E_create(ptr noundef nonnull @ZL_cluster.__zl_static_error_info, ptr noundef nonnull %8, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.6, i32 noundef 55, i32 noundef 1, ptr noundef nonnull @.str.3, ptr noundef nonnull @.str.4) #14
   br label %.sink.split
 
 bb.f:                                             ; preds = %bb.d, %bb.c, %ZL_ContextClustering_identity.exit
@@ -300,21 +300,21 @@ bb.f:                                             ; preds = %bb.d, %bb.c, %ZL_Co
   br i1 %i.cf, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
-  %i.cg = call { i32, ptr } (ptr, ptr, ptr, ptr, i32, i32, ptr, ...) @ZL_E_create(ptr noundef nonnull @ZL_cluster.__zl_static_error_info.7, ptr noundef nonnull %8, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.6, i32 noundef 58, i32 noundef 1, ptr noundef nonnull @.str.3, ptr noundef nonnull @.str.4) #16
+  %i.cg = call { i32, ptr } (ptr, ptr, ptr, ptr, i32, i32, ptr, ...) @ZL_E_create(ptr noundef nonnull @ZL_cluster.__zl_static_error_info.7, ptr noundef nonnull %8, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.6, i32 noundef 58, i32 noundef 1, ptr noundef nonnull @.str.3, ptr noundef nonnull @.str.4) #14
   br label %.sink.split
 
 .sink.split:                                      ; preds = %bb.e, %bb.g
   %.sink = phi { i32, ptr } [ %i.cg, %bb.g ], [ %i.cc, %bb.e ] ; 2 uses
   %i.ch = extractvalue { i32, ptr } %.sink, 0     ; 2 uses
   %i.ci = extractvalue { i32, ptr } %.sink, 1     ; 2 uses
-  call void (i32, ptr, ptr, ...) @ZL_E_appendToMessage(i32 %i.ch, ptr %i.ci, ptr noundef nonnull @.str.5) #16
+  call void (i32, ptr, ptr, ...) @ZL_E_appendToMessage(i32 %i.ch, ptr %i.ci, ptr noundef nonnull @.str.5) #14
   %i.cj = ptrtoint ptr %i.ci to i64
   br label %bb.h
 
 bb.h:                                             ; preds = %.sink.split, %bb.f
   %.sroa.019.0 = phi i32 [ 0, %bb.f ], [ %i.ch, %.sink.split ]
   %.sroa.6.0 = phi i64 [ 0, %bb.f ], [ %i.cj, %.sink.split ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %8) #16
+  call void @llvm.lifetime.end.p0(ptr nonnull %8) #14
   %.fca.0.insert = insertvalue { i32, i64 } poison, i32 %.sroa.019.0, 0
   %.fca.1.insert = insertvalue { i32, i64 } %.fca.0.insert, i64 %.sroa.6.0, 1
   ret { i32, i64 } %.fca.1.insert
@@ -324,7 +324,7 @@ bb.h:                                             ; preds = %.sink.split, %bb.f
 define void @ZL_ContextClustering_identity(ptr nofree noundef writeonly captures(none) %0, ptr nofree readonly captures(address) %1, ptr nofree readnone captures(address) %2) local_unnamed_addr #5 {
 bb.a:
   %i.a = alloca [256 x i8], align 16              ; 17 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #14
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(256) %i.a, i8 0, i64 256, i1 false)
   %.not = icmp ne ptr %1, null
   %i.b = icmp ult ptr %1, %2
@@ -458,7 +458,7 @@ bb.b:                                             ; preds = %.preheader
   store i64 %i.br, ptr %i.by, align 8, !tbaa !27
   %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 264
   store i64 %.0, ptr %i.bz, align 8, !tbaa !23
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #16
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
   ret void
 }
 
@@ -475,17 +475,17 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.d, label %bb.c, label %.thread
 
 bb.c:                                             ; preds = %bb.b
-  tail call void (ptr, ptr, i32, ptr, ...) @ZL_LOG_func(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZL_ContextClustering_greedy, i32 noundef 339, ptr noundef nonnull @.str.8, ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.10, ptr noundef nonnull @.str.11, ptr noundef nonnull @.str.12, i64 noundef %6, i64 noundef 256) #16
+  tail call void (ptr, ptr, i32, ptr, ...) @ZL_LOG_func(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZL_ContextClustering_greedy, i32 noundef 339, ptr noundef nonnull @.str.8, ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.10, ptr noundef nonnull @.str.11, ptr noundef nonnull @.str.12, i64 noundef %6, i64 noundef 256) #14
   %.pr = load i32, ptr @ZL_g_logLevel, align 4, !tbaa !28
   %i.e = icmp sgt i32 %.pr, 0
   br i1 %i.e, label %bb.d, label %.thread
 
 bb.d:                                             ; preds = %bb.c
-  tail call void (ptr, ptr, i32, ptr, ptr, ...) @ZL_LOG_func_if_nonempty(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZL_ContextClustering_greedy, i32 noundef 339, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.14, ptr noundef nonnull @.str.4) #16
+  tail call void (ptr, ptr, i32, ptr, ptr, ...) @ZL_LOG_func_if_nonempty(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZL_ContextClustering_greedy, i32 noundef 339, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.14, ptr noundef nonnull @.str.4) #14
   br label %.thread
 
 .thread:                                          ; preds = %bb.b, %bb.c, %bb.d
-  tail call void @abort() #18
+  tail call void @abort() #16
   unreachable
 
 bb.e:                                             ; preds = %bb.a
@@ -493,7 +493,7 @@ bb.e:                                             ; preds = %bb.a
   %i.g = zext i32 %i.f to i64
   %i.h = mul nuw nsw i64 %i.g, 1040
   %i.i = or disjoint i64 %i.h, 8
-  %i.j = tail call noalias ptr @malloc(i64 noundef %i.i) #19 ; 10 uses
+  %i.j = tail call noalias ptr @malloc(i64 noundef %i.i) #17 ; 10 uses
   %.not = icmp eq ptr %i.j, null
   br i1 %.not, label %bb.f, label %bb.i, !prof !62
 
@@ -503,17 +503,17 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.l, label %bb.g, label %.thread250
 
 bb.g:                                             ; preds = %bb.f
-  tail call void (ptr, ptr, i32, ptr, ...) @ZL_LOG_func(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZL_ContextClustering_greedy, i32 noundef 342, ptr noundef nonnull @.str.15, ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.16, ptr noundef nonnull @.str.17, ptr noundef nonnull @.str.18, ptr noundef null, ptr noundef null) #16
+  tail call void (ptr, ptr, i32, ptr, ...) @ZL_LOG_func(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZL_ContextClustering_greedy, i32 noundef 342, ptr noundef nonnull @.str.15, ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.16, ptr noundef nonnull @.str.17, ptr noundef nonnull @.str.18, ptr noundef null, ptr noundef null) #14
   %.pr249 = load i32, ptr @ZL_g_logLevel, align 4, !tbaa !28
   %i.m = icmp sgt i32 %.pr249, 0
   br i1 %i.m, label %bb.h, label %.thread250
 
 bb.h:                                             ; preds = %bb.g
-  tail call void (ptr, ptr, i32, ptr, ptr, ...) @ZL_LOG_func_if_nonempty(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZL_ContextClustering_greedy, i32 noundef 342, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.14, ptr noundef nonnull @.str.4) #16
+  tail call void (ptr, ptr, i32, ptr, ptr, ...) @ZL_LOG_func_if_nonempty(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZL_ContextClustering_greedy, i32 noundef 342, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.14, ptr noundef nonnull @.str.4) #14
   br label %.thread250
 
 .thread250:                                       ; preds = %bb.f, %bb.g, %bb.h
-  tail call void @abort() #18
+  tail call void @abort() #16
   unreachable
 
 bb.i:                                             ; preds = %bb.e
@@ -544,17 +544,17 @@ bb.j:                                             ; preds = %bb.i
   br i1 %i.y, label %bb.k, label %.thread.i
 
 bb.k:                                             ; preds = %bb.j
-  tail call void (ptr, ptr, i32, ptr, ...) @ZL_LOG_func(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZS_Histograms_computeO1, i32 noundef 230, ptr noundef nonnull @.str.8, ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.28, ptr noundef nonnull @.str.29, ptr noundef nonnull @.str.30, i64 noundef %i.t, i64 noundef %i.q) #16
+  tail call void (ptr, ptr, i32, ptr, ...) @ZL_LOG_func(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZS_Histograms_computeO1, i32 noundef 230, ptr noundef nonnull @.str.8, ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.28, ptr noundef nonnull @.str.29, ptr noundef nonnull @.str.30, i64 noundef %i.t, i64 noundef %i.q) #14
   %.pr.i = load i32, ptr @ZL_g_logLevel, align 4, !tbaa !28
   %i.z = icmp sgt i32 %.pr.i, 0
   br i1 %i.z, label %bb.l, label %.thread.i
 
 bb.l:                                             ; preds = %bb.k
-  tail call void (ptr, ptr, i32, ptr, ptr, ...) @ZL_LOG_func_if_nonempty(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZS_Histograms_computeO1, i32 noundef 230, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.14, ptr noundef nonnull @.str.4) #16
+  tail call void (ptr, ptr, i32, ptr, ptr, ...) @ZL_LOG_func_if_nonempty(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZS_Histograms_computeO1, i32 noundef 230, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.14, ptr noundef nonnull @.str.4) #14
   br label %.thread.i
 
 .thread.i:                                        ; preds = %bb.l, %bb.k, %bb.j
-  tail call void @abort() #18
+  tail call void @abort() #16
   unreachable
 
 .unr-lcssa:                                       ; preds = %bb.n
@@ -632,17 +632,17 @@ bb.o:                                             ; preds = %.epilog-lcssa
   br i1 %i.aw, label %bb.p, label %.thread2.i
 
 bb.p:                                             ; preds = %bb.o
-  tail call void (ptr, ptr, i32, ptr, ...) @ZL_LOG_func(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZS_Histograms_computeO1, i32 noundef 234, ptr noundef nonnull @.str.31, ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.32) #16
+  tail call void (ptr, ptr, i32, ptr, ...) @ZL_LOG_func(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZS_Histograms_computeO1, i32 noundef 234, ptr noundef nonnull @.str.31, ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.32) #14
   %.pr1.i = load i32, ptr @ZL_g_logLevel, align 4, !tbaa !28
   %i.ax = icmp sgt i32 %.pr1.i, 0
   br i1 %i.ax, label %bb.q, label %.thread2.i
 
 bb.q:                                             ; preds = %bb.p
-  tail call void (ptr, ptr, i32, ptr, ptr, ...) @ZL_LOG_func_if_nonempty(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZS_Histograms_computeO1, i32 noundef 234, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.14, ptr noundef nonnull @.str.4) #16
+  tail call void (ptr, ptr, i32, ptr, ptr, ...) @ZL_LOG_func_if_nonempty(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZS_Histograms_computeO1, i32 noundef 234, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.14, ptr noundef nonnull @.str.4) #14
   br label %.thread2.i
 
 .thread2.i:                                       ; preds = %bb.q, %bb.p, %bb.o
-  tail call void @abort() #18
+  tail call void @abort() #16
   unreachable
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i, %.lr.ph.i.preheader.new
@@ -998,7 +998,7 @@ ZS_Histograms_computeO1.exit:                     ; preds = %scalar.ph401, %midd
   %i.ho = getelementptr inbounds nuw i8, ptr %i.j, i64 4
   store i32 %i.fq, ptr %i.ho, align 4, !tbaa !28
   store i32 %.lcssa396, ptr %i.j, align 8, !tbaa !28
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #14
   %i.hp = shl nuw nsw i64 %i.fr, 2
   %i.hq = add nuw nsw i64 %i.hp, 4
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.a, i8 -1, i64 %i.hq, i1 false), !tbaa !28
@@ -1231,7 +1231,7 @@ bb.ai:                                            ; preds = %bb.ad, %bb.ac, %ZS_
 bb.aj:                                            ; preds = %bb.ab
   %i.lq = shl nuw nsw i64 %i.hx, 3
   %i.lr = mul i64 %i.lq, %i.hx
-  %i.ls = tail call noalias ptr @malloc(i64 noundef %i.lr) #19 ; 5 uses
+  %i.ls = tail call noalias ptr @malloc(i64 noundef %i.lr) #17 ; 5 uses
   %.not198 = icmp eq ptr %i.ls, null
   br i1 %.not198, label %bb.ak, label %.preheader269, !prof !62
 
@@ -1241,17 +1241,17 @@ bb.ak:                                            ; preds = %bb.aj
   br i1 %i.lu, label %bb.al, label %.thread252
 
 bb.al:                                            ; preds = %bb.ak
-  tail call void (ptr, ptr, i32, ptr, ...) @ZL_LOG_func(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZL_ContextClustering_greedy, i32 noundef 391, ptr noundef nonnull @.str.15, ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.19, ptr noundef nonnull @.str.17, ptr noundef nonnull @.str.18, ptr noundef null, ptr noundef null) #16
+  tail call void (ptr, ptr, i32, ptr, ...) @ZL_LOG_func(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZL_ContextClustering_greedy, i32 noundef 391, ptr noundef nonnull @.str.15, ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.19, ptr noundef nonnull @.str.17, ptr noundef nonnull @.str.18, ptr noundef null, ptr noundef null) #14
   %.pr251 = load i32, ptr @ZL_g_logLevel, align 4, !tbaa !28
   %i.lv = icmp sgt i32 %.pr251, 0
   br i1 %i.lv, label %bb.am, label %.thread252
 
 bb.am:                                            ; preds = %bb.al
-  tail call void (ptr, ptr, i32, ptr, ptr, ...) @ZL_LOG_func_if_nonempty(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZL_ContextClustering_greedy, i32 noundef 391, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.14, ptr noundef nonnull @.str.4) #16
+  tail call void (ptr, ptr, i32, ptr, ptr, ...) @ZL_LOG_func_if_nonempty(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZL_ContextClustering_greedy, i32 noundef 391, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.14, ptr noundef nonnull @.str.4) #14
   br label %.thread252
 
 .thread252:                                       ; preds = %bb.ak, %bb.al, %bb.am
-  tail call void @abort() #18
+  tail call void @abort() #16
   unreachable
 
 .preheader269:                                    ; preds = %bb.aj, %.loopexit268
@@ -1654,7 +1654,7 @@ bb.bg:                                            ; preds = %bb.bc, %ZS_combineL
   br i1 %exitcond342.not, label %.loopexit264, label %bb.bc, !llvm.loop !59
 
 ._crit_edge:                                      ; preds = %.loopexit264
-  tail call void @free(ptr noundef %i.ls) #16
+  tail call void @free(ptr noundef %i.ls) #14
   br label %._crit_edge349
 
 ._crit_edge349:                                   ; preds = %bb.ab, %._crit_edge
@@ -1766,7 +1766,7 @@ bb.bq:                                            ; preds = %bb.bp, %bb.bo
 bb.br:                                            ; preds = %bb.bv
   %fwrite203 = tail call i64 @fwrite(ptr nonnull @.str.26, i64 2, i64 1, ptr %i.up) ; 0 uses
   %i.vk = tail call i32 @fclose(ptr noundef %i.up) ; 0 uses
-  tail call void @free(ptr noundef nonnull %i.j) #16
+  tail call void @free(ptr noundef nonnull %i.j) #14
   %i.vl = load i32, ptr @ZL_g_logLevel, align 4, !tbaa !28
   %i.vm = icmp sgt i32 %i.vl, 255
   br i1 %i.vm, label %bb.bw, label %bb.bx
@@ -1783,12 +1783,12 @@ bb.bt:                                            ; preds = %bb.bs
   %i.vr = load i8, ptr %i.vq, align 1, !tbaa !24
   %i.vs = zext i8 %i.vr to i32
   %i.vt = trunc nuw i64 %indvars.iv344 to i32
-  %i.vu = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.up, ptr noundef nonnull @.str.24, i32 noundef %i.vt, i32 noundef %i.vs) #16 ; 0 uses
+  %i.vu = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.up, ptr noundef nonnull @.str.24, i32 noundef %i.vt, i32 noundef %i.vs) #14 ; 0 uses
   br label %bb.bv
 
 bb.bu:                                            ; preds = %bb.bs
   %i.vv = trunc nuw i64 %indvars.iv344 to i32
-  %i.vw = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.up, ptr noundef nonnull @.str.25, i32 noundef %i.vv, i32 noundef %i.vo) #16 ; 0 uses
+  %i.vw = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.up, ptr noundef nonnull @.str.25, i32 noundef %i.vv, i32 noundef %i.vo) #14 ; 0 uses
   br label %bb.bv
 
 bb.bv:                                            ; preds = %bb.bt, %bb.bu
@@ -1800,19 +1800,19 @@ bb.bv:                                            ; preds = %bb.bt, %bb.bu
 bb.bw:                                            ; preds = %bb.br
   %i.vx = lshr i64 %.4185, 3
   %i.vy = trunc i64 %i.vx to i32
-  tail call void (ptr, ptr, i32, ptr, ...) @ZL_LOG_func(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZL_ContextClustering_greedy, i32 noundef 487, ptr noundef nonnull @.str.27, i32 noundef %i.vy) #16
+  tail call void (ptr, ptr, i32, ptr, ...) @ZL_LOG_func(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.ZL_ContextClustering_greedy, i32 noundef 487, ptr noundef nonnull @.str.27, i32 noundef %i.vy) #14
   br label %bb.bx
 
 bb.bx:                                            ; preds = %bb.br, %bb.bw
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #16
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
   ret void
 }
 
-; Function Attrs: nofree nounwind uwtable
-define void @ZL_ContextClustering_prune(ptr nofree noundef writeonly captures(none) %0, ptr %1, ptr %2, i32 noundef %3, i64 noundef %4) local_unnamed_addr #6 {
+; Function Attrs: nounwind uwtable
+define void @ZL_ContextClustering_prune(ptr nofree noundef writeonly captures(none) %0, ptr %1, ptr %2, i32 noundef %3, i64 noundef %4) local_unnamed_addr #0 {
 bb.a:
   %5 = alloca [256 x %struct.ContextSize], align 16 ; 16 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #16
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #14
   %i.a = add i32 %3, 1
   %i.b = zext i32 %3 to i64
   %i.c = add nuw nsw i64 %i.b, 1                  ; 2 uses
@@ -2043,7 +2043,7 @@ bb.c:                                             ; preds = %.unr-lcssa, %.prehe
 
 bb.d:                                             ; preds = %.critedge
   %i.bz = zext i32 %i.bf to i64
-  call void @qsort(ptr noundef nonnull %5, i64 noundef %i.bz, i64 noundef 8, ptr noundef nonnull @ContextSize_cmp) #16
+  call void @qsort(ptr noundef nonnull %5, i64 noundef %i.bz, i64 noundef 8, ptr noundef nonnull @ContextSize_cmp) #14
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(256) %0, i8 0, i64 256, i1 false)
   %i.ca = add nsw i64 %4, -1                      ; 2 uses
   %.not79 = icmp eq i64 %i.ca, 0
@@ -2078,15 +2078,14 @@ bb.e:                                             ; preds = %.lr.ph75
   %.044.lcssa.sink = phi i64 [ %i.bo, %bb.c ], [ 1, %bb.d ], [ %i.cm, %._crit_edge.loopexit ]
   %i.cn = getelementptr inbounds nuw i8, ptr %0, i64 256
   store i64 %.044.lcssa.sink, ptr %i.cn, align 8, !tbaa !27
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #16
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #14
   ret void
 }
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #7
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #4
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define internal i32 @ContextSize_cmp(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #8 {
+define internal i32 @ContextSize_cmp(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #6 {
 bb.a:
   %i.a = load i32, ptr %1, align 4, !tbaa !32
   %i.b = load i32, ptr %0, align 4, !tbaa !32
@@ -2099,43 +2098,43 @@ declare void @ZL_LOG_func(ptr noundef, ptr noundef, i32 noundef, ptr noundef, ..
 declare void @ZL_LOG_func_if_nonempty(ptr noundef, ptr noundef, i32 noundef, ptr noundef, ptr noundef, ...) local_unnamed_addr #4
 
 ; Function Attrs: cold nofree noreturn nounwind
-declare void @abort() local_unnamed_addr #9
+declare void @abort() local_unnamed_addr #7
 
 ; Function Attrs: mustprogress nofree nounwind willreturn allockind("alloc,uninitialized") allocsize(0) memory(inaccessiblemem: readwrite, errnomem: write)
-declare noalias noundef ptr @malloc(i64 noundef) local_unnamed_addr #10
+declare noalias noundef ptr @malloc(i64 noundef) local_unnamed_addr #8
 
 ; Function Attrs: mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite)
-declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #11
+declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #9
 
 ; Function Attrs: nofree nounwind
-declare noalias noundef ptr @fopen(ptr noundef readonly captures(none), ptr noundef readonly captures(none)) local_unnamed_addr #12
+declare noalias noundef ptr @fopen(ptr noundef readonly captures(none), ptr noundef readonly captures(none)) local_unnamed_addr #10
 
 ; Function Attrs: nofree nounwind
-declare noundef i32 @fprintf(ptr noundef captures(none), ptr noundef readonly captures(none), ...) local_unnamed_addr #12
+declare noundef i32 @fprintf(ptr noundef captures(none), ptr noundef readonly captures(none), ...) local_unnamed_addr #10
 
 ; Function Attrs: nofree nounwind
-declare noundef i32 @fclose(ptr noundef captures(none)) local_unnamed_addr #12
+declare noundef i32 @fclose(ptr noundef captures(none)) local_unnamed_addr #10
 
 ; Function Attrs: nofree nounwind
-declare noundef i64 @fwrite(ptr noundef readonly captures(none), i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #13
+declare noundef i64 @fwrite(ptr noundef readonly captures(none), i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #11
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umin.i32(i32, i32) #14
+declare i32 @llvm.umin.i32(i32, i32) #12
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umax.i32(i32, i32) #14
+declare i32 @llvm.umax.i32(i32, i32) #12
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umax.i64(i64, i64) #14
+declare i64 @llvm.umax.i64(i64, i64) #12
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.smin.i64(i64, i64) #14
+declare i64 @llvm.smin.i64(i64, i64) #12
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.vector.reduce.add.v4i32(<4 x i32>) #14
+declare i32 @llvm.vector.reduce.add.v4i32(<4 x i32>) #12
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #15
+declare void @llvm.assume(i1 noundef) #13
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
@@ -2143,20 +2142,18 @@ attributes #2 = { nocallback nofree nosync nounwind willreturn memory(argmem: wr
 attributes #3 = { mustprogress nofree nosync nounwind willreturn memory(none) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #4 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { nofree nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #8 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #9 = { cold nofree noreturn nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #10 = { mustprogress nofree nounwind willreturn allockind("alloc,uninitialized") allocsize(0) memory(inaccessiblemem: readwrite, errnomem: write) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #11 = { mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #12 = { nofree nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #13 = { nofree nounwind }
-attributes #14 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #15 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #16 = { nounwind }
-attributes #17 = { nounwind willreturn memory(none) }
-attributes #18 = { noreturn nounwind }
-attributes #19 = { nounwind allocsize(0) }
+attributes #6 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #7 = { cold nofree noreturn nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #8 = { mustprogress nofree nounwind willreturn allockind("alloc,uninitialized") allocsize(0) memory(inaccessiblemem: readwrite, errnomem: write) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #9 = { mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #10 = { nofree nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #11 = { nofree nounwind }
+attributes #12 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #13 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #14 = { nounwind }
+attributes #15 = { nounwind willreturn memory(none) }
+attributes #16 = { noreturn nounwind }
+attributes #17 = { nounwind allocsize(0) }
 
 !llvm.module.flags = !{!3, !4, !5, !6, !7}
 !llvm.ident = !{!8}

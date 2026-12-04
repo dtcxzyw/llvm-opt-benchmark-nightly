@@ -205,7 +205,7 @@ bb.eh:                                            ; preds = %bb.ed
   call void @llvm.lifetime.end.p0(ptr nonnull %80) #14
   br label %bb.ej
 
-_ZN5Eigen9DenseBaseINS_12ArrayWrapperINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEEEEdVERKd.exit: ; preds = %.lr.ph.i.i.i.i.i.i.i, %middle.block3742, %bb.b, %._crit_edge.i.i.i.i.i.i, %bb.ee, %bb.cv
+_ZN5Eigen9DenseBaseINS_12ArrayWrapperINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEEEEdVERKd.exit: ; preds = %.lr.ph.i.i.i.i.i.i.i, %middle.block3742, %._crit_edge.i.i.i.i.i.i, %bb.b, %bb.ee, %bb.cv
   %i.dgq = sext i32 %3 to i64                     ; 2 uses
   invoke void @_ZN3igl6sparseIN5Eigen6MatrixIiLin1ELi1ELi0ELin1ELi1EEES3_NS2_IdLin1ELi1ELi0ELin1ELi1EEEdEEvRKT_RKT0_RKT1_mmRNS1_12SparseMatrixIT2_Li0EiEE(ptr noundef nonnull align 8 dereferenceable(16) %61, ptr noundef nonnull align 8 dereferenceable(16) %62, ptr noundef nonnull align 8 dereferenceable(16) %63, i64 noundef %i.dgq, i64 noundef %i.dgq, ptr noundef nonnull align 8 dereferenceable(72) %4)
           to label %bb.ei unwind label %bb.ef
@@ -608,7 +608,7 @@ bb.db:                                            ; preds = %bb.cy
   call void @llvm.lifetime.end.p0(ptr nonnull %40) #14
   br label %bb.dd
 
-_ZN5Eigen9DenseBaseINS_12ArrayWrapperINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEEEEdVERKd.exit: ; preds = %.lr.ph.i.i.i.i.i.i.i, %middle.block3549, %bb.b, %._crit_edge.i.i.i.i.i.i, %bb.cz, %bb.cl
+_ZN5Eigen9DenseBaseINS_12ArrayWrapperINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEEEEdVERKd.exit: ; preds = %.lr.ph.i.i.i.i.i.i.i, %middle.block3549, %._crit_edge.i.i.i.i.i.i, %bb.b, %bb.cz, %bb.cl
   %i.cst = sext i32 %3 to i64                     ; 2 uses
   invoke void @_ZN3igl6sparseIN5Eigen6MatrixIiLin1ELi1ELi0ELin1ELi1EEES3_NS2_IdLin1ELi1ELi0ELin1ELi1EEEdEEvRKT_RKT0_RKT1_mmRNS1_12SparseMatrixIT2_Li0EiEE(ptr noundef nonnull align 8 dereferenceable(16) %27, ptr noundef nonnull align 8 dereferenceable(16) %28, ptr noundef nonnull align 8 dereferenceable(16) %29, i64 noundef %i.cst, i64 noundef %i.cst, ptr noundef nonnull align 8 dereferenceable(72) %4)
           to label %bb.dc unwind label %bb.i
@@ -1011,7 +1011,7 @@ bb.eh:                                            ; preds = %bb.ed
   call void @llvm.lifetime.end.p0(ptr nonnull %80) #14
   br label %bb.ej
 
-_ZN5Eigen9DenseBaseINS_12ArrayWrapperINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEEEEdVERKd.exit: ; preds = %.lr.ph.i.i.i.i.i.i.i, %middle.block3742, %bb.b, %._crit_edge.i.i.i.i.i.i, %bb.ee, %bb.cv
+_ZN5Eigen9DenseBaseINS_12ArrayWrapperINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEEEEdVERKd.exit: ; preds = %.lr.ph.i.i.i.i.i.i.i, %middle.block3742, %._crit_edge.i.i.i.i.i.i, %bb.b, %bb.ee, %bb.cv
   %i.dgq = sext i32 %3 to i64                     ; 2 uses
   invoke void @_ZN3igl6sparseIN5Eigen6MatrixIiLin1ELi1ELi0ELin1ELi1EEES3_NS2_IdLin1ELi1ELi0ELin1ELi1EEEdEEvRKT_RKT0_RKT1_mmRNS1_12SparseMatrixIT2_Li0EiEE(ptr noundef nonnull align 8 dereferenceable(16) %61, ptr noundef nonnull align 8 dereferenceable(16) %62, ptr noundef nonnull align 8 dereferenceable(16) %63, i64 noundef %i.dgq, i64 noundef %i.dgq, ptr noundef nonnull align 8 dereferenceable(72) %4)
           to label %bb.ei unwind label %bb.ef

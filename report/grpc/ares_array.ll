@@ -12,7 +12,7 @@ bb.a:
   br i1 %i.a, label %bb.d, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = tail call ptr @ares_malloc_zero(i64 noundef 48) #9 ; 4 uses
+  %i.b = tail call ptr @ares_malloc_zero(i64 noundef 48) #7 ; 4 uses
   %i.c = icmp eq ptr %i.b, null
   br i1 %i.c, label %bb.d, label %bb.c
 
@@ -109,8 +109,8 @@ bb.d:                                             ; preds = %bb.a, %bb.b, %bb.c
   ret ptr %.0
 }
 
-; Function Attrs: nofree nounwind uwtable
-define range(i32 0, 3) i32 @ares_array_sort(ptr nofree noundef readonly captures(address_is_null) %0, ptr nofree noundef captures(address_is_null) %1) local_unnamed_addr #4 {
+; Function Attrs: nounwind uwtable
+define range(i32 0, 3) i32 @ares_array_sort(ptr nofree noundef readonly captures(address_is_null) %0, ptr noundef captures(address_is_null) %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = icmp eq ptr %0, null
   %i.b = icmp eq ptr %1, null
@@ -132,7 +132,7 @@ bb.c:                                             ; preds = %bb.b
   %i.k = load i64, ptr %i.j, align 8, !tbaa !11   ; 2 uses
   %i.l = mul i64 %i.k, %i.i
   %i.m = getelementptr inbounds nuw i8, ptr %i.g, i64 %i.l
-  tail call void @qsort(ptr noundef %i.m, i64 noundef %i.d, i64 noundef %i.k, ptr noundef nonnull %1) #9
+  tail call void @qsort(ptr noundef %i.m, i64 noundef %i.d, i64 noundef %i.k, ptr noundef nonnull %1) #7
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.b, %bb.a, %bb.c
@@ -140,8 +140,7 @@ bb.d:                                             ; preds = %bb.b, %bb.a, %bb.c
   ret i32 %.0
 }
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #5
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
 define void @ares_array_destroy(ptr noundef %0) local_unnamed_addr #0 {
@@ -175,7 +174,7 @@ ares_array_at.exit:                               ; preds = %ares_array_at.exit.
   %i.l = load i64, ptr %i.g, align 8, !tbaa !11
   %i.m = mul i64 %i.k, %i.l
   %i.n = getelementptr inbounds nuw i8, ptr %i.i, i64 %i.m
-  tail call void %i.h(ptr noundef %i.n) #9
+  tail call void %i.h(ptr noundef %i.n) #7
   %i.o = add nuw i64 %.010, 1                     ; 2 uses
   %i.p = load i64, ptr %i.c, align 8, !tbaa !13
   %i.q = icmp ult i64 %i.o, %i.p
@@ -184,8 +183,8 @@ ares_array_at.exit:                               ; preds = %ares_array_at.exit.
 .loopexit:                                        ; preds = %ares_array_at.exit, %.preheader, %bb.b
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !14
-  tail call void @ares_free(ptr noundef %i.s) #9
-  tail call void @ares_free(ptr noundef nonnull %0) #9
+  tail call void @ares_free(ptr noundef %i.s) #7
+  tail call void @ares_free(ptr noundef nonnull %0) #7
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %.loopexit
@@ -234,7 +233,7 @@ bb.e:                                             ; preds = %bb.d, %bb.b
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.s = load i64, ptr %i.r, align 8, !tbaa !13
   store i64 %i.s, ptr %1, align 8, !tbaa !19
-  tail call void @ares_free(ptr noundef nonnull %0) #9
+  tail call void @ares_free(ptr noundef nonnull %0) #7
   br label %ares_array_move.exit
 
 ares_array_move.exit:                             ; preds = %bb.c, %bb.a, %bb.e
@@ -257,7 +256,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.e, label %bb.f, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.f = tail call i64 @ares_round_up_pow2(i64 noundef %1) #9
+  %i.f = tail call i64 @ares_round_up_pow2(i64 noundef %1) #7
   %spec.store.select = tail call i64 @llvm.umax.i64(i64 %i.f, i64 4) ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.h = load i64, ptr %i.g, align 8, !tbaa !16   ; 2 uses
@@ -271,7 +270,7 @@ bb.d:                                             ; preds = %bb.c
   %i.l = load i64, ptr %i.k, align 8, !tbaa !11   ; 2 uses
   %i.m = mul i64 %i.l, %i.h
   %i.n = mul i64 %i.l, %spec.store.select
-  %i.o = tail call ptr @ares_realloc_zero(ptr noundef %i.j, i64 noundef %i.m, i64 noundef %i.n) #9 ; 2 uses
+  %i.o = tail call ptr @ares_realloc_zero(ptr noundef %i.j, i64 noundef %i.m, i64 noundef %i.n) #7 ; 2 uses
   %i.p = icmp eq ptr %i.o, null
   br i1 %i.p, label %bb.f, label %bb.e
 
@@ -307,7 +306,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.f, label %ares_array_move.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.g = tail call i64 @ares_round_up_pow2(i64 noundef %i.e) #9
+  %i.g = tail call i64 @ares_round_up_pow2(i64 noundef %i.e) #7
   %spec.store.select.i = tail call i64 @llvm.umax.i64(i64 %i.g, i64 4) ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 3 uses
   %i.i = load i64, ptr %i.h, align 8, !tbaa !16   ; 3 uses
@@ -321,7 +320,7 @@ bb.e:                                             ; preds = %bb.d
   %i.m = load i64, ptr %i.l, align 8, !tbaa !11   ; 2 uses
   %i.n = mul i64 %i.m, %i.i
   %i.o = mul i64 %i.m, %spec.store.select.i
-  %i.p = tail call ptr @ares_realloc_zero(ptr noundef %i.k, i64 noundef %i.n, i64 noundef %i.o) #9 ; 2 uses
+  %i.p = tail call ptr @ares_realloc_zero(ptr noundef %i.k, i64 noundef %i.n, i64 noundef %i.o) #7 ; 2 uses
   %i.q = icmp eq ptr %i.p, null
   br i1 %i.q, label %ares_array_move.exit, label %bb.f
 
@@ -424,7 +423,7 @@ ares_array_move.exit:                             ; preds = %bb.l, %bb.e, %bb.c,
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #6
+declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #4
 
 ; Function Attrs: nounwind uwtable
 define range(i32 0, 16) i32 @ares_array_insert_last(ptr nofree noundef writeonly captures(address_is_null) %0, ptr nofree noundef captures(address_is_null) %1) local_unnamed_addr #0 {
@@ -454,7 +453,7 @@ bb.a:
 define range(i32 0, 16) i32 @ares_array_insertdata_at(ptr nofree noundef captures(address_is_null) %0, i64 noundef %1, ptr nofree noundef readonly captures(none) %2) local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
   store ptr null, ptr %i.a, align 8, !tbaa !17
   %i.b = call i32 @ares_array_insert_at(ptr noundef nonnull %i.a, ptr noundef %0, i64 noundef %1) ; 2 uses
   %.not = icmp eq i32 %i.b, 0
@@ -468,7 +467,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
   ret i32 %i.b
 }
 
@@ -479,7 +478,7 @@ declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr no
 define range(i32 0, 16) i32 @ares_array_insertdata_last(ptr nofree noundef captures(address_is_null) %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
   store ptr null, ptr %i.a, align 8, !tbaa !17
   %i.b = icmp eq ptr %0, null
   br i1 %i.b, label %ares_array_insert_last.exit, label %bb.b
@@ -503,7 +502,7 @@ bb.c:                                             ; preds = %ares_array_insert_l
   br label %bb.d
 
 bb.d:                                             ; preds = %ares_array_insert_last.exit, %bb.c
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
   ret i32 %i.e
 }
 
@@ -511,7 +510,7 @@ bb.d:                                             ; preds = %ares_array_insert_l
 define range(i32 0, 16) i32 @ares_array_insertdata_first(ptr nofree noundef captures(address_is_null) %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
   store ptr null, ptr %i.a, align 8, !tbaa !17
   %i.b = icmp eq ptr %0, null
   br i1 %i.b, label %ares_array_insert_last.exit, label %bb.b
@@ -535,7 +534,7 @@ bb.c:                                             ; preds = %ares_array_insert_l
   br label %bb.d
 
 bb.d:                                             ; preds = %ares_array_insert_last.exit, %bb.c
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
   ret i32 %i.e
 }
 
@@ -656,7 +655,7 @@ ares_array_at_const.exit:                         ; preds = %bb.a, %bb.b, %ares_
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define range(i32 0, 3) i32 @ares_array_claim_at(ptr nofree noundef writeonly captures(address_is_null) %0, i64 noundef %1, ptr nofree noundef captures(address_is_null) %2, i64 noundef %3) local_unnamed_addr #7 {
+define range(i32 0, 3) i32 @ares_array_claim_at(ptr nofree noundef writeonly captures(address_is_null) %0, i64 noundef %1, ptr nofree noundef captures(address_is_null) %2, i64 noundef %3) local_unnamed_addr #5 {
 bb.a:
   %i.a = icmp eq ptr %2, null
   br i1 %i.a, label %ares_array_move.exit.thread, label %bb.b
@@ -775,7 +774,7 @@ bb.c:                                             ; preds = %ares_array_at.exit
   br i1 %.not, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  tail call void %i.n(ptr noundef nonnull %i.l) #9
+  tail call void %i.n(ptr noundef nonnull %i.l) #7
   %.pre = load i64, ptr %i.b, align 8, !tbaa !13
   br label %bb.e
 
@@ -866,7 +865,7 @@ bb.c:                                             ; preds = %ares_array_at.exit.
   br i1 %.not.i, label %.thread, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  tail call void %i.m(ptr noundef nonnull %i.k) #9, !inline_history !18
+  tail call void %i.m(ptr noundef nonnull %i.k) #7, !inline_history !18
   %.pre.i = load i64, ptr %i.b, align 8, !tbaa !13 ; 2 uses
   %.not.i13.i.not = icmp eq i64 %.pre.i, 0
   br i1 %.not.i13.i.not, label %ares_array_remove_at.exit, label %.thread
@@ -917,7 +916,7 @@ bb.b:                                             ; preds = %ares_array_at.exit.
   br i1 %.not.i, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  tail call void %i.p(ptr noundef nonnull %i.n) #9, !inline_history !18
+  tail call void %i.p(ptr noundef nonnull %i.n) #7, !inline_history !18
   %.pre.i = load i64, ptr %i.b, align 8, !tbaa !13
   br label %bb.d
 
@@ -981,18 +980,16 @@ ares_array_remove_at.exit:                        ; preds = %bb.a, %bb.i, %bb.h,
 declare void @llvm.memmove.p0.p0.i64(ptr writeonly captures(none), ptr readonly captures(none), i64, i1 immarg) #1
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umax.i64(i64, i64) #8
+declare i64 @llvm.umax.i64(i64, i64) #6
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #2 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #3 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #4 = { nofree nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #5 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #7 = { mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #8 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #9 = { nounwind }
+attributes #4 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
+attributes #5 = { mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #6 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #7 = { nounwind }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}

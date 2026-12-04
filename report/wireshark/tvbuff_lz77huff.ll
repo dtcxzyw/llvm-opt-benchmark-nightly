@@ -37,11 +37,11 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   store volatile i32 0, ptr %i.d, align 4
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #9
-  call void @llvm.lifetime.start.p0(ptr nonnull %6) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %6) #8
   call void @except_setup_try(ptr noundef nonnull %5, ptr noundef nonnull %6, ptr noundef @tvb_uncompress_lz77huff.catch_spec, i64 noundef 1)
   %i.h = getelementptr inbounds nuw i8, ptr %6, i64 48
-  %i.i = call i32 @_setjmp(ptr noundef nonnull %i.h) #10
+  %i.i = call i32 @_setjmp(ptr noundef nonnull %i.h) #9
   %.not = icmp eq i32 %i.i, 0
   %i.j = getelementptr inbounds nuw i8, ptr %6, i64 16
   %.sink = select i1 %.not, ptr null, ptr %i.j
@@ -71,7 +71,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.o, label %bb.e, label %bb.ai
 
 bb.e:                                             ; preds = %bb.d
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %4) #8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(8200) %4, i8 0, i64 8200, i1 false)
   %.not.i = icmp eq ptr %0, null
   %i.p = add i32 %2, -16777217
@@ -80,7 +80,7 @@ bb.e:                                             ; preds = %bb.d
   br i1 %or.cond, label %do_uncompress.exit, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #8
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 14 uses
   br label %bb.g
 
@@ -293,11 +293,11 @@ bb.s:                                             ; preds = %bb.r, %.lr.ph
   br i1 %exitcond85.not.i.i, label %.loopexit95.i, label %bb.o, !llvm.loop !10
 
 PrefixCodeTreeRebuild.exit.thread.i:              ; preds = %bb.o, %bb.s, %bb.q, %bb.h
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #8
   br label %do_uncompress.exit
 
 .loopexit95.i:                                    ; preds = %._crit_edge, %.critedge.thread.i.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #8
   %i.dg = add i32 %1, 256
   %i.dh = call zeroext i16 @tvb_get_letohs(ptr noundef nonnull %0, i32 noundef %i.dg)
   %i.di = zext i16 %i.dh to i32
@@ -368,11 +368,11 @@ bb.v:                                             ; preds = %bb.u
   br i1 %i.eo, label %bb.w, label %bb.x
 
 bb.w:                                             ; preds = %bb.v
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   %i.ep = trunc nuw i16 %i.em to i8
   store i8 %i.ep, ptr %i.a, align 1
   %i.eq = call zeroext i1 @wmem_array_append(ptr noundef %i.g, ptr noundef nonnull %i.a, i32 noundef 1) ; 0 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   br label %.loopexit.i.backedge
 
 bb.x:                                             ; preds = %bb.v
@@ -510,7 +510,7 @@ bb.ah:                                            ; preds = %bitstring_skip.exit
 
 do_uncompress.exit:                               ; preds = %bb.y, %bb.ac, %bb.ae, %bitstring_skip.exit.i, %bb.ah, %bitstring_skip.exit.i.i, %bb.e, %PrefixCodeTreeRebuild.exit.thread.i
   %.036.i = phi i8 [ 0, %bb.e ], [ 0, %bitstring_skip.exit.i.i ], [ 0, %PrefixCodeTreeRebuild.exit.thread.i ], [ 0, %bb.ac ], [ 0, %bb.ae ], [ 0, %bitstring_skip.exit.i ], [ 1, %bb.y ], [ 0, %bb.ah ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #8
   store volatile i8 %.036.i, ptr %i.b, align 1
   br label %bb.ai
 
@@ -544,7 +544,7 @@ bb.am:                                            ; preds = %bb.al
 
 bb.an:                                            ; preds = %bb.am
   %.0..0..0..0.15 = load volatile ptr, ptr %i.c, align 8
-  call void @except_rethrow(ptr noundef %.0..0..0..0.15) #11
+  call void @except_rethrow(ptr noundef %.0..0..0..0.15) #10
   unreachable
 
 bb.ao:                                            ; preds = %bb.am, %bb.al
@@ -552,8 +552,8 @@ bb.ao:                                            ; preds = %bb.am, %bb.al
   %i.gz = load volatile ptr, ptr %i.gy, align 8
   call void @except_free(ptr noundef %i.gz)
   %i.ha = call ptr @except_pop()                  ; 0 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %6) #9
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %6) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   %.0..0..0..0.23 = load volatile i8, ptr %i.b, align 1, !range !15, !noundef !16
@@ -563,9 +563,9 @@ bb.ao:                                            ; preds = %bb.am, %bb.al
 bb.ap:                                            ; preds = %bb.ao
   %i.hc = call i32 @wmem_array_get_count(ptr noundef %i.g) ; 3 uses
   %i.hd = zext i32 %i.hc to i64                   ; 2 uses
-  %i.he = call noalias ptr @g_malloc(i64 noundef %i.hd) #12 ; 2 uses
+  %i.he = call noalias ptr @g_malloc(i64 noundef %i.hd) #11 ; 2 uses
   %i.hf = call ptr @wmem_array_get_raw(ptr noundef %i.g)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef align 1 %i.he, ptr noundef align 1 %i.hf, i64 noundef range(i64 0, 4294967296) %i.hd, i1 noundef false) #9
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef align 1 %i.he, ptr noundef align 1 %i.hf, i64 noundef range(i64 0, 4294967296) %i.hd, i1 noundef false) #8
   %i.hg = call ptr @tvb_new_real_data(ptr noundef %i.he, i32 noundef %i.hc, i32 noundef %i.hc) ; 2 uses
   call void @tvb_set_free_cb(ptr noundef %i.hg, ptr noundef @g_free)
   br label %bb.aq
@@ -661,11 +661,11 @@ declare zeroext i1 @wmem_array_grow(ptr noundef, i32 noundef) local_unnamed_addr
 ; Function Attrs: null_pointer_is_valid
 declare ptr @wmem_array_index(ptr noundef, i32 noundef) local_unnamed_addr #3
 
-; Function Attrs: nofree null_pointer_is_valid
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #7
+; Function Attrs: null_pointer_is_valid
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind null_pointer_is_valid sspstrong willreturn memory(argmem: read) uwtable
-define internal range(i32 -1, 2) i32 @compare_symbols(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #8 {
+define internal range(i32 -1, 2) i32 @compare_symbols(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #7 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 2
   %i.b = load i16, ptr %i.a, align 2              ; 2 uses
@@ -704,12 +704,11 @@ attributes #3 = { null_pointer_is_valid "no-trapping-math"="true" "stack-protect
 attributes #4 = { nounwind null_pointer_is_valid returns_twice "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { noreturn null_pointer_is_valid "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #6 = { null_pointer_is_valid allocsize(0) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { nofree null_pointer_is_valid "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #8 = { mustprogress nofree norecurse nosync nounwind null_pointer_is_valid sspstrong willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "probe-stack"="inline-asm" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #9 = { nounwind }
-attributes #10 = { nounwind returns_twice }
-attributes #11 = { noreturn }
-attributes #12 = { allocsize(0) }
+attributes #7 = { mustprogress nofree norecurse nosync nounwind null_pointer_is_valid sspstrong willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "probe-stack"="inline-asm" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #8 = { nounwind }
+attributes #9 = { nounwind returns_twice }
+attributes #10 = { noreturn }
+attributes #11 = { allocsize(0) }
 
 !llvm.module.flags = !{!0, !1, !2, !3, !4}
 !llvm.ident = !{!5}

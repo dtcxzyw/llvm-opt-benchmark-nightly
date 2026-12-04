@@ -205,7 +205,7 @@ bb.o:                                             ; preds = %bb.e
   br i1 %switch.i, label %bb.p, label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc6borrow3CowSmEECsjjpCCFGI3ul_14lance_encoding.exit
 
 bb.p:                                             ; preds = %.thread
-  %i.be = shl nuw i64 %.sroa.0159.0, 2
+  %i.be = shl nuw nsw i64 %.sroa.0159.0, 2
   call void @_RNvCs9hJ03s5DiqP_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.10.0, i64 noundef %i.be, i64 noundef range(i64 1, -9223372036854775807) 4) #63
   br label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc6borrow3CowSmEECsjjpCCFGI3ul_14lance_encoding.exit
 
@@ -368,7 +368,7 @@ bb.af:                                            ; preds = %bb.ac
   br i1 %switch.i150, label %bb.ag, label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc6borrow3CowSmEECsjjpCCFGI3ul_14lance_encoding.exit151
 
 bb.ag:                                            ; preds = %bb.af
-  %i.cd = shl nuw i64 %.sroa.0159.0, 2
+  %i.cd = shl nuw nsw i64 %.sroa.0159.0, 2
   tail call void @_RNvCs9hJ03s5DiqP_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.10.0, i64 noundef %i.cd, i64 noundef range(i64 1, -9223372036854775807) 4) #63
   br label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc6borrow3CowSmEECsjjpCCFGI3ul_14lance_encoding.exit151
 
@@ -425,7 +425,7 @@ bb.ak:                                            ; preds = %bb.aj, %bb.am
   br i1 %switch.i154, label %bb.al, label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc6borrow3CowSmEECsjjpCCFGI3ul_14lance_encoding.exit155
 
 bb.al:                                            ; preds = %bb.ak
-  %i.ck = shl nuw i64 %.sroa.0159.0, 2
+  %i.ck = shl nuw nsw i64 %.sroa.0159.0, 2
   call void @_RNvCs9hJ03s5DiqP_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.10.0, i64 noundef %i.ck, i64 noundef range(i64 1, -9223372036854775807) 4) #63
   br label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc6borrow3CowSmEECsjjpCCFGI3ul_14lance_encoding.exit155
 
@@ -828,7 +828,7 @@ bb.o:                                             ; preds = %bb.e
   br i1 %switch.i, label %bb.p, label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc6borrow3CowSyEECsjjpCCFGI3ul_14lance_encoding.exit
 
 bb.p:                                             ; preds = %.thread
-  %i.be = shl nuw i64 %.sroa.0157.0, 3
+  %i.be = shl nuw nsw i64 %.sroa.0157.0, 3
   call void @_RNvCs9hJ03s5DiqP_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.10.0, i64 noundef %i.be, i64 noundef range(i64 1, -9223372036854775807) 8) #63, !noalias !1282
   br label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc6borrow3CowSyEECsjjpCCFGI3ul_14lance_encoding.exit
 
@@ -990,7 +990,7 @@ bb.af:                                            ; preds = %bb.ac
   br i1 %switch.i148, label %bb.ag, label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc6borrow3CowSyEECsjjpCCFGI3ul_14lance_encoding.exit149
 
 bb.ag:                                            ; preds = %bb.af
-  %i.cc = shl nuw i64 %.sroa.0157.0, 3
+  %i.cc = shl nuw nsw i64 %.sroa.0157.0, 3
   tail call void @_RNvCs9hJ03s5DiqP_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.10.0, i64 noundef %i.cc, i64 noundef range(i64 1, -9223372036854775807) 8) #63, !noalias !1290
   br label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc6borrow3CowSyEECsjjpCCFGI3ul_14lance_encoding.exit149
 
@@ -1047,7 +1047,7 @@ bb.ak:                                            ; preds = %bb.aj, %bb.am
   br i1 %switch.i152, label %bb.al, label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc6borrow3CowSyEECsjjpCCFGI3ul_14lance_encoding.exit153
 
 bb.al:                                            ; preds = %bb.ak
-  %i.cj = shl nuw i64 %.sroa.0157.0, 3
+  %i.cj = shl nuw nsw i64 %.sroa.0157.0, 3
   call void @_RNvCs9hJ03s5DiqP_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.10.0, i64 noundef %i.cj, i64 noundef range(i64 1, -9223372036854775807) 8) #63, !noalias !1297
   br label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc6borrow3CowSyEECsjjpCCFGI3ul_14lance_encoding.exit153
 
@@ -1450,7 +1450,7 @@ bb.o:                                             ; preds = %bb.n
 
 bb.p:                                             ; preds = %bb.n
   %i.md = invoke noundef i64 @_RNvXNtCs4ytUTZt2Gw9_11arrow_array5arrayINtNtCs40k4W9msRzi_5alloc4sync3ArcDNtB2_5ArrayEL_EB1a_3len(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(16) %i.lt)
-          to label %bb.q unwind label %bb.h, !noalias !58499 ; 9 uses
+          to label %bb.q unwind label %bb.h, !noalias !58499 ; 8 uses
 
 bb.q:                                             ; preds = %bb.p
   %i.me = shl i64 %i.md, 1                        ; 5 uses
@@ -1469,8 +1469,6 @@ bb.s:                                             ; preds = %bb.r
   br i1 %i.mi, label %.invoke.i, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
-  %3 = icmp sgt i64 %i.md, -1
-  call void @llvm.assume(i1 %3)
   %i.mj = ptrtoint ptr %i.mh to i64
   br label %bb.u
 
@@ -1873,7 +1871,7 @@ bb.abb:                                           ; preds = %bb.aba
 
 bb.abc:                                           ; preds = %bb.aba
   %i.buc = invoke noundef i64 @_RNvXNtCs4ytUTZt2Gw9_11arrow_array5arrayINtNtCs40k4W9msRzi_5alloc4sync3ArcDNtB2_5ArrayEL_EB1a_3len(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(16) %i.bts)
-          to label %bb.abd unwind label %bb.aau, !noalias !59023 ; 9 uses
+          to label %bb.abd unwind label %bb.aau, !noalias !59023 ; 8 uses
 
 bb.abd:                                           ; preds = %bb.abc
   %i.bud = shl i64 %i.buc, 1                      ; 5 uses
@@ -1892,8 +1890,6 @@ bb.abf:                                           ; preds = %bb.abe
   br i1 %i.buh, label %.invoke.i484, label %bb.abg
 
 bb.abg:                                           ; preds = %bb.abf
-  %4 = icmp sgt i64 %i.buc, -1
-  call void @llvm.assume(i1 %4)
   %i.bui = ptrtoint ptr %i.bug to i64
   br label %bb.abh
 

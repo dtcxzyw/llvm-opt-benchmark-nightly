@@ -48,7 +48,7 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 define dso_local void @mm_memdump(ptr noundef %0, ptr noundef %1) local_unnamed_addr #3 {
 bb.a:
   %2 = alloca %struct.mm_memdump_priv_s, align 8  ; 11 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #8
   %i.a = load i32, ptr %1, align 4                ; 6 uses
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(256) %i.b, i8 0, i64 256, i1 false)
@@ -59,11 +59,11 @@ bb.a:
   ]
 
 bb.b:                                             ; preds = %bb.a
-  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str) #10
+  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str) #9
   br label %bb.l
 
 bb.c:                                             ; preds = %bb.a
-  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.1) #10
+  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.1) #9
   br label %bb.l
 
 bb.d:                                             ; preds = %bb.a
@@ -76,13 +76,13 @@ bb.e:                                             ; preds = %bb.d
   br i1 %i.c, label %.thread, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.e = tail call ptr @nxsched_get_tcb(i32 noundef %i.a) #10 ; 4 uses
+  %i.e = tail call ptr @nxsched_get_tcb(i32 noundef %i.a) #9 ; 4 uses
   %i.f = icmp eq ptr %i.e, null
   br i1 %i.f, label %.thread, label %bb.g
 
 .thread:                                          ; preds = %bb.e, %bb.f
   %.023 = phi ptr [ @.str.3, %bb.f ], [ @.str.2, %bb.e ]
-  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.4, ptr noundef nonnull %.023) #10
+  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.4, ptr noundef nonnull %.023) #9
   br label %bb.l
 
 bb.g:                                             ; preds = %bb.f
@@ -91,7 +91,7 @@ bb.g:                                             ; preds = %bb.f
   %i.i = load ptr, ptr %i.h, align 8
   %i.j = getelementptr inbounds nuw i8, ptr %i.e, i64 184
   %i.k = load i64, ptr %i.j, align 8
-  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.5, ptr noundef %i.i, i64 noundef %i.k, ptr noundef nonnull %i.g) #10
+  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.5, ptr noundef %i.i, i64 noundef %i.k, ptr noundef nonnull %i.g) #9
   br label %bb.l
 
 bb.h:                                             ; preds = %bb.d
@@ -102,20 +102,20 @@ bb.h:                                             ; preds = %bb.d
   ]
 
 bb.i:                                             ; preds = %bb.h
-  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.6) #10
+  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.6) #9
   br label %bb.l
 
 bb.j:                                             ; preds = %bb.h
-  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.7, i32 noundef 30) #10
+  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.7, i32 noundef 30) #9
   br label %bb.l
 
 bb.k:                                             ; preds = %bb.h
-  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.8) #10
+  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.8) #9
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.h, %.thread, %bb.g, %bb.c, %bb.i, %bb.k, %bb.j, %bb.b
-  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.10, ptr noundef nonnull @.str.11, i32 noundef 19, ptr noundef nonnull @.str.12) #10
-  call void @mm_foreach(ptr noundef %0, ptr noundef nonnull @memdump_handler, ptr noundef nonnull %2) #10
+  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.10, ptr noundef nonnull @.str.11, i32 noundef 19, ptr noundef nonnull @.str.12) #9
+  call void @mm_foreach(ptr noundef %0, ptr noundef nonnull @memdump_handler, ptr noundef nonnull %2) #9
   %i.l = icmp eq i32 %i.a, -5
   br i1 %i.l, label %bb.m, label %bb.o
 
@@ -144,7 +144,7 @@ bb.n:                                             ; preds = %bb.n, %.lr.ph.i
   %i.y = load i64, ptr %i.s, align 8
   %i.z = and i64 %i.y, -4
   %i.aa = getelementptr inbounds nuw i8, ptr %i.r, i64 16
-  call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.24, i64 noundef %i.z, i64 noundef 16, i32 noundef 19, ptr noundef nonnull %i.aa) #10
+  call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.24, i64 noundef %i.z, i64 noundef 16, i32 noundef 19, ptr noundef nonnull %i.aa) #9
   %i.ab = add nuw nsw i64 %.010.i, 1              ; 2 uses
   %i.ac = load i64, ptr %i.m, align 8             ; 2 uses
   %i.ad = icmp ult i64 %i.ab, %i.ac
@@ -161,13 +161,13 @@ memdump_dump_biggestnodes.exit:                   ; preds = %bb.m, %._crit_edge.
   br label %bb.o
 
 bb.o:                                             ; preds = %memdump_dump_biggestnodes.exit, %bb.l
-  call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.14, ptr noundef nonnull @.str.15) #10
+  call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.14, ptr noundef nonnull @.str.15) #9
   %i.ag = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.ah = load i32, ptr %i.ag, align 8
   %i.ai = getelementptr inbounds nuw i8, ptr %2, i64 12
   %i.aj = load i32, ptr %i.ai, align 4
-  call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.16, i32 noundef %i.ah, i32 noundef %i.aj) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #9
+  call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.16, i32 noundef %i.ah, i32 noundef %i.aj) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #8
   ret void
 }
 
@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.f, label %bb.c, label %bb.d, !prof !9
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @__assert(ptr noundef nonnull @.str.17, i32 noundef 179, ptr noundef nonnull @.str.18) #11
+  tail call void @__assert(ptr noundef nonnull @.str.17, i32 noundef 179, ptr noundef nonnull @.str.18) #10
   unreachable
 
 bb.d:                                             ; preds = %bb.b
@@ -226,7 +226,7 @@ bb.e:                                             ; preds = %bb.d
   %i.o = load i64, ptr %i.b, align 8
   %i.p = and i64 %i.o, -4
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 16
-  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.24, i64 noundef %i.p, i64 noundef 16, i32 noundef 19, ptr noundef nonnull %i.q) #10
+  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.24, i64 noundef %i.p, i64 noundef 16, i32 noundef 19, ptr noundef nonnull %i.q) #9
   br label %memdump_record_biggest.exit
 
 bb.f:                                             ; preds = %bb.d
@@ -255,7 +255,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %i.ae = load i64, ptr %i.b, align 8
   %i.af = and i64 %i.ae, -4
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 16
-  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.24, i64 noundef %i.af, i64 noundef 16, i32 noundef 19, ptr noundef nonnull %i.ag) #10
+  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.24, i64 noundef %i.af, i64 noundef 16, i32 noundef 19, ptr noundef nonnull %i.ag) #9
   br label %memdump_record_biggest.exit
 
 bb.i:                                             ; preds = %bb.d
@@ -289,7 +289,7 @@ bb.k:                                             ; preds = %bb.i
 bb.l:                                             ; preds = %bb.k, %.thread.i
   %i.at = phi i64 [ %i.ai, %.thread.i ], [ %i.ar, %bb.k ]
   %i.au = getelementptr inbounds nuw i8, ptr %1, i64 16
-  tail call void @qsort(ptr noundef nonnull %i.au, i64 noundef %i.at, i64 noundef 8, ptr noundef nonnull @memdump_record_comare) #10
+  tail call void @qsort(ptr noundef nonnull %i.au, i64 noundef %i.at, i64 noundef 8, ptr noundef nonnull @memdump_record_comare) #9
   br label %memdump_record_biggest.exit
 
 bb.m:                                             ; preds = %bb.a
@@ -302,7 +302,7 @@ bb.n:                                             ; preds = %bb.m
   br i1 %i.ax, label %bb.o, label %bb.p, !prof !9
 
 bb.o:                                             ; preds = %bb.n
-  tail call void @__assert(ptr noundef nonnull @.str.17, i32 noundef 209, ptr noundef nonnull @.str.19) #11
+  tail call void @__assert(ptr noundef nonnull @.str.17, i32 noundef 209, ptr noundef nonnull @.str.19) #10
   unreachable
 
 bb.p:                                             ; preds = %bb.n
@@ -314,7 +314,7 @@ bb.p:                                             ; preds = %bb.n
   br i1 %.not43, label %bb.r, label %bb.q, !prof !10
 
 bb.q:                                             ; preds = %bb.p
-  tail call void @__assert(ptr noundef nonnull @.str.17, i32 noundef 210, ptr noundef nonnull @.str.20) #11
+  tail call void @__assert(ptr noundef nonnull @.str.17, i32 noundef 210, ptr noundef nonnull @.str.20) #10
   unreachable
 
 bb.r:                                             ; preds = %bb.p
@@ -325,7 +325,7 @@ bb.r:                                             ; preds = %bb.p
   br i1 %.not44, label %bb.s, label %bb.t, !prof !9
 
 bb.s:                                             ; preds = %bb.r
-  tail call void @__assert(ptr noundef nonnull @.str.17, i32 noundef 211, ptr noundef nonnull @.str.21) #11
+  tail call void @__assert(ptr noundef nonnull @.str.17, i32 noundef 211, ptr noundef nonnull @.str.21) #10
   unreachable
 
 bb.t:                                             ; preds = %bb.r
@@ -341,7 +341,7 @@ bb.u:                                             ; preds = %bb.t
   br i1 %.not48, label %.critedge, label %bb.v, !prof !10
 
 bb.v:                                             ; preds = %bb.u
-  tail call void @__assert(ptr noundef nonnull @.str.17, i32 noundef 213, ptr noundef nonnull @.str.22) #11
+  tail call void @__assert(ptr noundef nonnull @.str.17, i32 noundef 213, ptr noundef nonnull @.str.22) #10
   unreachable
 
 .critedge:                                        ; preds = %bb.u
@@ -354,7 +354,7 @@ bb.v:                                             ; preds = %bb.u
   br i1 %spec.select, label %bb.w, label %.critedge47, !prof !9
 
 bb.w:                                             ; preds = %.critedge
-  tail call void @__assert(ptr noundef nonnull @.str.17, i32 noundef 216, ptr noundef nonnull @.str.23) #11
+  tail call void @__assert(ptr noundef nonnull @.str.17, i32 noundef 216, ptr noundef nonnull @.str.23) #10
   unreachable
 
 .critedge47:                                      ; preds = %bb.t, %.critedge
@@ -367,7 +367,7 @@ bb.w:                                             ; preds = %.critedge
   %i.bu = trunc i64 %i.d to i32
   %i.bv = add i32 %i.bt, %i.bu
   store i32 %i.bv, ptr %i.bs, align 4
-  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.24, i64 noundef %i.d, i64 noundef 8, i32 noundef 19, ptr noundef nonnull %i.bf) #10
+  tail call void (i32, ptr, ...) @syslog(i32 noundef 6, ptr noundef nonnull @.str.24, i64 noundef %i.d, i64 noundef 8, i32 noundef 19, ptr noundef nonnull %i.bf) #9
   br label %memdump_record_biggest.exit
 
 memdump_record_biggest.exit:                      ; preds = %bb.l, %bb.k, %bb.j, %bb.d, %bb.g, %bb.h, %bb.m, %.critedge47, %bb.e
@@ -377,11 +377,11 @@ memdump_record_biggest.exit:                      ; preds = %bb.l, %bb.k, %bb.j,
 ; Function Attrs: noredzone noreturn optsize
 declare dso_local void @__assert(ptr noundef, i32 noundef, ptr noundef) local_unnamed_addr #6
 
-; Function Attrs: nofree noredzone optsize
-declare dso_local void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #7
+; Function Attrs: noredzone optsize
+declare dso_local void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #5
 
 ; Function Attrs: mustprogress nofree norecurse noredzone nosync nounwind optsize willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define internal range(i32 -1, 2) i32 @memdump_record_comare(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #8 {
+define internal range(i32 -1, 2) i32 @memdump_record_comare(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #7 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8
   %i.b = load ptr, ptr %1, align 8
@@ -403,11 +403,10 @@ attributes #3 = { noredzone nounwind optsize uwtable "min-legal-vector-width"="0
 attributes #4 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #5 = { noredzone optsize "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+rdrnd,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #6 = { noredzone noreturn optsize "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+rdrnd,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { nofree noredzone optsize "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+rdrnd,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #8 = { mustprogress nofree norecurse noredzone nosync nounwind optsize willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+rdrnd,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #9 = { nounwind }
-attributes #10 = { noredzone nounwind optsize }
-attributes #11 = { noredzone noreturn nounwind optsize }
+attributes #7 = { mustprogress nofree norecurse noredzone nosync nounwind optsize willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+rdrnd,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #8 = { nounwind }
+attributes #9 = { noredzone nounwind optsize }
+attributes #10 = { noredzone noreturn nounwind optsize }
 
 !llvm.module.flags = !{!0, !1, !2, !3, !4, !5}
 !llvm.ident = !{!6}

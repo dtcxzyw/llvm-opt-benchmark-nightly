@@ -44,7 +44,7 @@ upb_Arena_Malloc.exit.thread:                     ; preds = %bb.b
   br label %.preheader
 
 upb_Arena_Malloc.exit:                            ; preds = %bb.b
-  %i.i = tail call ptr @_upb_Arena_SlowMalloc_dont_copy_me__upb_internal_use_only(ptr noundef nonnull %2, i64 noundef %i.b) #12 ; 2 uses
+  %i.i = tail call ptr @_upb_Arena_SlowMalloc_dont_copy_me__upb_internal_use_only(ptr noundef nonnull %2, i64 noundef %i.b) #11 ; 2 uses
   %.not = icmp eq ptr %i.i, null
   br i1 %.not, label %bb.c, label %.preheader
 
@@ -85,7 +85,7 @@ middle.block:                                     ; preds = %vector.body
   br label %.lr.ph
 
 ._crit_edge:                                      ; preds = %.lr.ph, %middle.block, %.preheader
-  tail call void @qsort(ptr noundef nonnull %.0.i25, i64 noundef %1, i64 noundef 8, ptr noundef nonnull @_upb_EnumValueDef_Compare) #12
+  tail call void @qsort(ptr noundef nonnull %.0.i25, i64 noundef %1, i64 noundef 8, ptr noundef nonnull @_upb_EnumValueDef_Compare) #11
   br label %bb.c
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader27, %.lr.ph
@@ -108,7 +108,6 @@ declare void @llvm.lifetime.start.p0(ptr captures(none)) #2
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #2
 
-; Function Attrs: nofree
 declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
@@ -169,11 +168,11 @@ define hidden ptr @upb_EnumValueDef_Name(ptr nofree noundef readonly captures(no
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !25
-  %i.c = tail call ptr @_upb_DefBuilder_FullToShort(ptr noundef %i.b) #12
+  %i.c = tail call ptr @_upb_DefBuilder_FullToShort(ptr noundef %i.b) #11
   ret ptr %i.c
 }
 
-declare ptr @_upb_DefBuilder_FullToShort(ptr noundef) local_unnamed_addr #6
+declare ptr @_upb_DefBuilder_FullToShort(ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
 define hidden i32 @upb_EnumValueDef_Number(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #5 !guid !39 {
@@ -188,7 +187,7 @@ define hidden i32 @upb_EnumValueDef_Index(ptr noundef %0) local_unnamed_addr #1 
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !24
-  %i.c = tail call ptr @upb_EnumDef_Value(ptr noundef %i.b, i32 noundef 0) #12
+  %i.c = tail call ptr @upb_EnumDef_Value(ptr noundef %i.b, i32 noundef 0) #11
   %i.d = ptrtoint ptr %0 to i64
   %i.e = ptrtoint ptr %i.c to i64
   %i.f = sub i64 %i.d, %i.e
@@ -197,7 +196,7 @@ bb.a:
   ret i32 %i.h
 }
 
-declare ptr @upb_EnumDef_Value(ptr noundef, i32 noundef) local_unnamed_addr #6
+declare ptr @upb_EnumDef_Value(ptr noundef, i32 noundef) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
 define hidden ptr @_upb_EnumValueDefs_New(ptr noundef %0, ptr noundef %1, i32 noundef %2, ptr nofree noundef readonly captures(none) %3, ptr noundef %4, ptr noundef %5, ptr nofree noundef writeonly captures(none) %6) local_unnamed_addr #1 !guid !42 {
@@ -213,7 +212,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.e, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @_upb_DefBuilder_OomErr(ptr noundef %0) #13
+  tail call void @_upb_DefBuilder_OomErr(ptr noundef %0) #12
   unreachable
 
 bb.d:                                             ; preds = %bb.b
@@ -236,12 +235,12 @@ upb_Arena_Malloc.exit.thread.i.i:                 ; preds = %bb.d
   br label %.lr.ph
 
 upb_Arena_Malloc.exit.i.i:                        ; preds = %bb.d
-  %i.o = tail call ptr @_upb_Arena_SlowMalloc_dont_copy_me__upb_internal_use_only(ptr noundef nonnull %i.h, i64 noundef %i.f) #12 ; 2 uses
+  %i.o = tail call ptr @_upb_Arena_SlowMalloc_dont_copy_me__upb_internal_use_only(ptr noundef nonnull %i.h, i64 noundef %i.f) #11 ; 2 uses
   %.not.i.i = icmp eq ptr %i.o, null
   br i1 %.not.i.i, label %bb.e, label %.lr.ph
 
 bb.e:                                             ; preds = %upb_Arena_Malloc.exit.i.i
-  tail call void @_upb_DefBuilder_OomErr(ptr noundef nonnull %0) #13
+  tail call void @_upb_DefBuilder_OomErr(ptr noundef nonnull %0) #12
   unreachable
 
 _upb_DefBuilder_AllocCounted.exit:                ; preds = %bb.a
@@ -277,27 +276,27 @@ bb.f:                                             ; preds = %.lr.ph, %bb.r
   br i1 %.not35.i, label %bb.m, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #12
-  call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(ptr nonnull @google__protobuf__EnumValueOptions_msg_init) #12, !srcloc !58
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #11
+  call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(ptr nonnull @google__protobuf__EnumValueOptions_msg_init) #11, !srcloc !58
   %i.ac = getelementptr inbounds nuw i8, ptr %i.x, i64 32
   %i.ad = load i64, ptr %i.ac, align 1
   %i.ae = inttoptr i64 %i.ad to ptr
   %i.af = load ptr, ptr %i.p, align 8, !tbaa !59
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
-  %i.ag = call i32 @upb_Encode(ptr noundef %i.ae, ptr noundef nonnull @google__protobuf__EnumValueOptions_msg_init, i32 noundef 0, ptr noundef %i.af, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #12 ; 0 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #11
+  %i.ag = call i32 @upb_Encode(ptr noundef %i.ae, ptr noundef nonnull @google__protobuf__EnumValueOptions_msg_init, i32 noundef 0, ptr noundef %i.af, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #11 ; 0 uses
   %i.ah = load ptr, ptr %i.a, align 8, !tbaa !22  ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #12
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #11
   %.not.i = icmp eq ptr %i.ah, null
   br i1 %.not.i, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %bb.g
-  call void @_upb_DefBuilder_OomErr(ptr noundef nonnull %0) #13
+  call void @_upb_DefBuilder_OomErr(ptr noundef nonnull %0) #12
   unreachable
 
 bb.i:                                             ; preds = %bb.g
   %i.ai = load i64, ptr %i.b, align 8, !tbaa !60
   %i.aj = load ptr, ptr %0, align 8, !tbaa !61
-  %i.ak = call ptr @_upb_DefPool_GeneratedExtensionRegistry(ptr noundef %i.aj) #12
+  %i.ak = call ptr @_upb_DefPool_GeneratedExtensionRegistry(ptr noundef %i.aj) #11
   %.val.i = load ptr, ptr %i.q, align 8, !tbaa !52 ; 5 uses
   call void @llvm.assume(i1 %i.u)
   %.val.i.i.i.i.i = load ptr, ptr %.val.i, align 8, !tbaa !10 ; 4 uses
@@ -316,25 +315,25 @@ upb_Arena_Malloc.exit.thread.i.i.i.i:             ; preds = %bb.i
   br label %bb.j
 
 upb_Arena_Malloc.exit.i.i.i.i:                    ; preds = %bb.i
-  %i.ar = call ptr @_upb_Arena_SlowMalloc_dont_copy_me__upb_internal_use_only(ptr noundef nonnull %.val.i, i64 noundef %i.s) #12 ; 2 uses
+  %i.ar = call ptr @_upb_Arena_SlowMalloc_dont_copy_me__upb_internal_use_only(ptr noundef nonnull %.val.i, i64 noundef %i.s) #11 ; 2 uses
   %.not.i.i.i.i = icmp eq ptr %i.ar, null
   br i1 %.not.i.i.i.i, label %bb.k, label %bb.j, !prof !62
 
 bb.j:                                             ; preds = %upb_Arena_Malloc.exit.i.i.i.i, %upb_Arena_Malloc.exit.thread.i.i.i.i
   %.0.i3.i.i.i.i = phi ptr [ %.val.i.i.i.i.i, %upb_Arena_Malloc.exit.thread.i.i.i.i ], [ %i.ar, %upb_Arena_Malloc.exit.i.i.i.i ] ; 4 uses
   call void @llvm.memset.p0.i64(ptr nonnull align 8 %.0.i3.i.i.i.i, i8 0, i64 %i.s, i1 false)
-  %i.as = call i32 @upb_Decode(ptr noundef nonnull %i.ah, i64 noundef %i.ai, ptr noundef nonnull %.0.i3.i.i.i.i, ptr noundef nonnull @google__protobuf__EnumValueOptions_msg_init, ptr noundef %i.ak, i32 noundef 0, ptr noundef nonnull %.val.i) #12
+  %i.as = call i32 @upb_Decode(ptr noundef nonnull %i.ah, i64 noundef %i.ai, ptr noundef nonnull %.0.i3.i.i.i.i, ptr noundef nonnull @google__protobuf__EnumValueOptions_msg_init, ptr noundef %i.ak, i32 noundef 0, ptr noundef nonnull %.val.i) #11
   %.not10.i.i = icmp eq i32 %i.as, 0
   br i1 %.not10.i.i, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %upb_Arena_Malloc.exit.i.i.i.i
   store ptr null, ptr %i.y, align 8, !tbaa !21
-  call void @_upb_DefBuilder_OomErr(ptr noundef nonnull %0) #13
+  call void @_upb_DefBuilder_OomErr(ptr noundef nonnull %0) #12
   unreachable
 
 bb.l:                                             ; preds = %bb.j
   store ptr %.0.i3.i.i.i.i, ptr %i.y, align 8, !tbaa !21
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #12
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #11
   br label %bb.n
 
 bb.m:                                             ; preds = %bb.f
@@ -344,11 +343,11 @@ bb.m:                                             ; preds = %bb.f
 
 bb.n:                                             ; preds = %bb.m, %bb.l
   %i.au = phi ptr [ %i.at, %bb.m ], [ %.0.i3.i.i.i.i, %bb.l ]
-  call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(ptr nonnull @google__protobuf__FeatureSet_msg_init) #12, !srcloc !58
+  call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(ptr nonnull @google__protobuf__FeatureSet_msg_init) #11, !srcloc !58
   %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 16
   %i.aw = load i64, ptr %i.av, align 1
   %i.ax = inttoptr i64 %i.aw to ptr
-  %i.ay = call ptr @_upb_DefBuilder_DoResolveFeatures(ptr noundef nonnull %0, ptr noundef %4, ptr noundef %i.ax, i1 noundef zeroext false) #12
+  %i.ay = call ptr @_upb_DefBuilder_DoResolveFeatures(ptr noundef nonnull %0, ptr noundef %4, ptr noundef %i.ax, i1 noundef zeroext false) #11
   %i.az = getelementptr inbounds nuw i8, ptr %i.y, i64 8
   store ptr %i.ay, ptr %i.az, align 8, !tbaa !23
   %i.ba = getelementptr inbounds nuw i8, ptr %i.x, i64 16
@@ -357,31 +356,31 @@ bb.n:                                             ; preds = %bb.m, %bb.l
   %.sroa.9.0.copyload16.i.i = load i64, ptr %.sroa.9.0..sroa_idx15.i.i, align 1
   %i.bb = getelementptr inbounds nuw i8, ptr %i.y, i64 16
   store ptr %5, ptr %i.bb, align 8, !tbaa !24
-  %i.bc = call ptr @_upb_DefBuilder_MakeFullName(ptr noundef nonnull %0, ptr noundef %1, ptr %.sroa.013.0.copyload14.i.i, i64 %.sroa.9.0.copyload16.i.i) #12 ; 3 uses
+  %i.bc = call ptr @_upb_DefBuilder_MakeFullName(ptr noundef nonnull %0, ptr noundef %1, ptr %.sroa.013.0.copyload14.i.i, i64 %.sroa.9.0.copyload16.i.i) #11 ; 3 uses
   %i.bd = getelementptr inbounds nuw i8, ptr %i.y, i64 24
   store ptr %i.bc, ptr %i.bd, align 8, !tbaa !25
   %i.be = getelementptr inbounds nuw i8, ptr %i.x, i64 12
   %i.bf = load i32, ptr %i.be, align 1
   %i.bg = getelementptr inbounds nuw i8, ptr %i.y, i64 32 ; 2 uses
   store i32 %i.bf, ptr %i.bg, align 8, !tbaa !20
-  %i.bh = call i64 @_upb_DefType_Pack(ptr noundef nonnull %i.y, i32 noundef 3) #12
-  %i.bi = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.bc) #14
+  %i.bh = call i64 @_upb_DefType_Pack(ptr noundef nonnull %i.y, i32 noundef 3) #11
+  %i.bi = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.bc) #13
   %i.bj = load ptr, ptr %0, align 8, !tbaa !61
   %i.bk = load ptr, ptr %i.v, align 8, !tbaa !63
-  %i.bl = call zeroext i1 @_upb_DefPool_InsertSym(ptr noundef %i.bj, ptr nonnull %i.bc, i64 %i.bi, i64 %i.bh, ptr noundef %i.bk) #12
+  %i.bl = call zeroext i1 @_upb_DefPool_InsertSym(ptr noundef %i.bj, ptr nonnull %i.bc, i64 %i.bi, i64 %i.bh, ptr noundef %i.bk) #11
   br i1 %i.bl, label %_upb_DefBuilder_Add.exit.i, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  call void @_upb_DefBuilder_FailJmp(ptr noundef nonnull %0) #13
+  call void @_upb_DefBuilder_FailJmp(ptr noundef nonnull %0) #12
   unreachable
 
 _upb_DefBuilder_Add.exit.i:                       ; preds = %bb.n
   %i.bm = load ptr, ptr %i.q, align 8, !tbaa !52
-  %i.bn = call zeroext i1 @_upb_EnumDef_Insert(ptr noundef %5, ptr noundef nonnull %i.y, ptr noundef %i.bm) #12
+  %i.bn = call zeroext i1 @_upb_EnumDef_Insert(ptr noundef %5, ptr noundef nonnull %i.y, ptr noundef %i.bm) #11
   br i1 %i.bn, label %create_enumvaldef.exit, label %bb.p
 
 bb.p:                                             ; preds = %_upb_DefBuilder_Add.exit.i
-  call void @_upb_DefBuilder_OomErr(ptr noundef nonnull %0) #13
+  call void @_upb_DefBuilder_OomErr(ptr noundef nonnull %0) #12
   unreachable
 
 create_enumvaldef.exit:                           ; preds = %_upb_DefBuilder_Add.exit.i
@@ -399,57 +398,56 @@ bb.r:                                             ; preds = %bb.q, %create_enumv
   br i1 %exitcond.not, label %._crit_edge, label %bb.f, !llvm.loop !41
 }
 
-declare ptr @_upb_Arena_SlowMalloc_dont_copy_me__upb_internal_use_only(ptr noundef, i64 noundef) local_unnamed_addr #6
+declare ptr @_upb_Arena_SlowMalloc_dont_copy_me__upb_internal_use_only(ptr noundef, i64 noundef) local_unnamed_addr #3
 
 ; Function Attrs: noreturn
-declare void @_upb_DefBuilder_OomErr(ptr noundef) local_unnamed_addr #7
+declare void @_upb_DefBuilder_OomErr(ptr noundef) local_unnamed_addr #6
 
-declare ptr @_upb_DefPool_GeneratedExtensionRegistry(ptr noundef) local_unnamed_addr #6
+declare ptr @_upb_DefPool_GeneratedExtensionRegistry(ptr noundef) local_unnamed_addr #3
 
-declare ptr @_upb_DefBuilder_MakeFullName(ptr noundef, ptr noundef, ptr, i64) local_unnamed_addr #6
+declare ptr @_upb_DefBuilder_MakeFullName(ptr noundef, ptr noundef, ptr, i64) local_unnamed_addr #3
 
-declare i64 @_upb_DefType_Pack(ptr noundef, i32 noundef) local_unnamed_addr #6
+declare i64 @_upb_DefType_Pack(ptr noundef, i32 noundef) local_unnamed_addr #3
 
-declare zeroext i1 @_upb_EnumDef_Insert(ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #6
+declare zeroext i1 @_upb_EnumDef_Insert(ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #3
 
-declare i32 @upb_Encode(ptr noundef, ptr noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #6
+declare i32 @upb_Encode(ptr noundef, ptr noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #8
+declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #7
 
-declare i32 @upb_Decode(ptr noundef, i64 noundef, ptr noundef, ptr noundef, ptr noundef, i32 noundef, ptr noundef) local_unnamed_addr #6
+declare i32 @upb_Decode(ptr noundef, i64 noundef, ptr noundef, ptr noundef, ptr noundef, i32 noundef, ptr noundef) local_unnamed_addr #3
 
-declare ptr @_upb_DefBuilder_DoResolveFeatures(ptr noundef, ptr noundef, ptr noundef, i1 noundef zeroext) local_unnamed_addr #6
+declare ptr @_upb_DefBuilder_DoResolveFeatures(ptr noundef, ptr noundef, ptr noundef, i1 noundef zeroext) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read)
-declare i64 @strlen(ptr noundef captures(none)) local_unnamed_addr #9
+declare i64 @strlen(ptr noundef captures(none)) local_unnamed_addr #8
 
-declare zeroext i1 @_upb_DefPool_InsertSym(ptr noundef, ptr, i64, i64, ptr noundef) local_unnamed_addr #6
+declare zeroext i1 @_upb_DefPool_InsertSym(ptr noundef, ptr, i64, i64, ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: noreturn
-declare void @_upb_DefBuilder_FailJmp(ptr noundef) local_unnamed_addr #7
+declare void @_upb_DefBuilder_FailJmp(ptr noundef) local_unnamed_addr #6
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #10
+declare void @llvm.assume(i1 noundef) #9
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare range(i32 -1, 2) i32 @llvm.ucmp.i32.i32(i32, i32) #11
+declare range(i32 -1, 2) i32 @llvm.ucmp.i32.i32(i32, i32) #10
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #2 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #3 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #3 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #4 = { mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { noreturn "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #8 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #9 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #10 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #11 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #12 = { nounwind }
-attributes #13 = { noreturn nounwind }
-attributes #14 = { nounwind willreturn memory(read) }
+attributes #6 = { noreturn "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #7 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
+attributes #8 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #9 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #10 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #11 = { nounwind }
+attributes #12 = { noreturn nounwind }
+attributes #13 = { nounwind willreturn memory(read) }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}

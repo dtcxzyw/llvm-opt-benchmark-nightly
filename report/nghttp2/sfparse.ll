@@ -90,8 +90,8 @@ bb.c:                                             ; preds = %bb.a
   tail call void @__assert_fail(ptr noundef nonnull @.str, ptr noundef nonnull @.str.1, i32 noundef 955, ptr noundef nonnull @__PRETTY_FUNCTION__.sfparse_parser_param) #6
   unreachable
 
-bb.d:                                             ; preds = %bb.a, %parser_skip_inner_list.exit.thread
-  %i.h = phi i32 [ %i.b, %bb.a ], [ %i.g, %parser_skip_inner_list.exit.thread ]
+bb.d:                                             ; preds = %parser_skip_inner_list.exit.thread, %bb.a
+  %i.h = phi i32 [ %i.g, %parser_skip_inner_list.exit.thread ], [ %i.b, %bb.a ]
   %.val41 = load ptr, ptr %0, align 8, !tbaa !17  ; 3 uses
   %i.i = getelementptr i8, ptr %0, i64 8
   %.val42 = load ptr, ptr %i.i, align 8, !tbaa !18 ; 9 uses

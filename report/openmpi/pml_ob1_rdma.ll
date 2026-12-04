@@ -128,7 +128,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.e, %bb.d, %bb.c
   %i.at = getelementptr inbounds nuw i8, ptr %i.w, i64 16
   %i.au = load ptr, ptr %i.at, align 8, !tbaa !38
-  %i.av = tail call ptr %i.al(ptr noundef nonnull %i.y, ptr noundef %i.au, ptr noundef %1, i64 noundef %2, i32 noundef 2) #7 ; 2 uses
+  %i.av = tail call ptr %i.al(ptr noundef nonnull %i.y, ptr noundef %i.au, ptr noundef %1, i64 noundef %2, i32 noundef 2) #5 ; 2 uses
   %i.aw = icmp eq ptr %i.av, null
   %.pre = load i8, ptr getelementptr inbounds nuw (i8, ptr @mca_pml_ob1, i64 232), align 8, !tbaa !30, !range !31 ; 2 uses
   br i1 %i.aw, label %bb.h, label %bb.g
@@ -177,7 +177,7 @@ bb.k:                                             ; preds = %bb.j
 
 bb.l:                                             ; preds = %bb.j
   %i.bq = sext i32 %.157 to i64                   ; 2 uses
-  tail call void @qsort(ptr noundef %3, i64 noundef %i.bq, i64 noundef 24, ptr noundef nonnull @mca_pml_ob1_com_btl_comp) #7
+  tail call void @qsort(ptr noundef %3, i64 noundef %i.bq, i64 noundef 24, ptr noundef nonnull @mca_pml_ob1_com_btl_comp) #5
   %i.br = icmp sgt i32 %.157, 0
   br i1 %i.br, label %.lr.ph.i, label %._crit_edge.i
 
@@ -365,8 +365,8 @@ mca_bml_base_btl_array_get_next.exit:             ; preds = %mca_bml_base_btl_ar
   br i1 %i.as, label %mca_bml_base_btl_array_get_next.exit, label %._crit_edge31, !llvm.loop !62
 }
 
-; Function Attrs: nofree nounwind uwtable
-define range(i64 -2147483648, 2147483648) i64 @mca_pml_ob1_rdma_pipeline_btls(ptr nofree noundef captures(none) %0, i64 noundef %1, ptr noundef %2) local_unnamed_addr #2 {
+; Function Attrs: nounwind uwtable
+define range(i64 -2147483648, 2147483648) i64 @mca_pml_ob1_rdma_pipeline_btls(ptr nofree noundef captures(none) %0, i64 noundef %1, ptr noundef %2) local_unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 184
   %.val35 = load i64, ptr %i.a, align 8, !tbaa !15 ; 5 uses
@@ -508,7 +508,7 @@ mca_bml_base_btl_array_get_next.exit.us62:        ; preds = %.lr.ph.split.split,
   br i1 %i.bi, label %mca_bml_base_btl_array_get_next.exit.us62, label %.thread, !llvm.loop !64
 
 .thread:                                          ; preds = %mca_bml_base_btl_array_get_next.exit.us62, %.lr.ph.split.split.us, %bb.a
-  tail call void @qsort(ptr noundef %2, i64 noundef 0, i64 noundef 24, ptr noundef nonnull @mca_pml_ob1_com_btl_comp) #7
+  tail call void @qsort(ptr noundef %2, i64 noundef 0, i64 noundef 24, ptr noundef nonnull @mca_pml_ob1_com_btl_comp) #5
   br label %._crit_edge.i
 
 ._crit_edge44:                                    ; preds = %mca_bml_base_btl_array_get_next.exit, %mca_bml_base_btl_array_get_next.exit.us54, %._crit_edge.us
@@ -524,7 +524,7 @@ bb.g:                                             ; preds = %._crit_edge44
 
 bb.h:                                             ; preds = %._crit_edge44
   %i.bl = sext i32 %.031.lcssa to i64             ; 3 uses
-  tail call void @qsort(ptr noundef %2, i64 noundef %i.bl, i64 noundef 24, ptr noundef nonnull @mca_pml_ob1_com_btl_comp) #7
+  tail call void @qsort(ptr noundef %2, i64 noundef %i.bl, i64 noundef 24, ptr noundef nonnull @mca_pml_ob1_com_btl_comp) #5
   %i.bm = icmp sgt i32 %.031.lcssa, 0
   br i1 %i.bm, label %.lr.ph.i, label %._crit_edge.i
 
@@ -612,25 +612,22 @@ mca_bml_base_btl_array_get_next.exit:             ; preds = %.lr.ph.split.split,
   br i1 %i.cv, label %mca_bml_base_btl_array_get_next.exit, label %._crit_edge44, !llvm.loop !64
 }
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #3
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #2
 
-declare i32 @mca_pml_ob1_com_btl_comp(ptr noundef, ptr noundef) #4
+declare i32 @mca_pml_ob1_com_btl_comp(ptr noundef, ptr noundef) #2
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umin.i64(i64, i64) #5
+declare i64 @llvm.umin.i64(i64, i64) #3
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #6
+declare void @llvm.assume(i1 noundef) #4
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nofree norecurse nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: write, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #2 = { nofree nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #3 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #4 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #5 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #6 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #7 = { nounwind }
+attributes #2 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #3 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #4 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #5 = { nounwind }
 
 !llvm.module.flags = !{!1, !2}
 !llvm.ident = !{!3}

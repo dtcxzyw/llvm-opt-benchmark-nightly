@@ -42,7 +42,7 @@ default.unreachable6:                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.c
   br label %bb.g
 
-bb.f:                                             ; preds = %bb.c, %bb.d
+bb.f:                                             ; preds = %bb.d, %bb.c
   %i.b = trunc i32 %1 to i8
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 4
   store i8 %i.b, ptr %i.c, align 4

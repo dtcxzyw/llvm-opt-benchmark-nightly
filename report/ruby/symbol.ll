@@ -202,7 +202,7 @@ bb.p:                                             ; preds = %bb.h
   tail call void (i64, ptr, ...) @rb_name_error(i64 noundef %0, ptr noundef nonnull @.str.4, i32 noundef 8, ptr noundef %i.an, i64 noundef %0) #21
   unreachable
 
-bb.q:                                             ; preds = %bb.d, %bb.o, %bb.b
+bb.q:                                             ; preds = %bb.o, %bb.d, %bb.b
   %.0 = phi i64 [ %0, %bb.d ], [ 146, %bb.b ], [ %i.al, %bb.o ]
   ret i64 %.0
 }

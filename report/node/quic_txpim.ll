@@ -10,7 +10,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind uwtable
 define dso_local noalias ptr @ossl_quic_txpim_new() local_unnamed_addr #0 !guid !32 {
 bb.a:
-  %i.a = tail call noalias ptr @CRYPTO_zalloc(i64 noundef 24, ptr noundef nonnull @.str, i32 noundef 36) #11
+  %i.a = tail call noalias ptr @CRYPTO_zalloc(i64 noundef 24, ptr noundef nonnull @.str, i32 noundef 36) #9
   ret ptr %i.a
 }
 
@@ -33,14 +33,14 @@ bb.b:                                             ; preds = %bb.a
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !25   ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %.09.i, i64 144
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !26
-  tail call void @CRYPTO_free(ptr noundef %i.f, ptr noundef nonnull @.str, i32 noundef 51) #11
-  tail call void @CRYPTO_free(ptr noundef nonnull %.09.i, ptr noundef nonnull @.str, i32 noundef 52) #11
+  tail call void @CRYPTO_free(ptr noundef %i.f, ptr noundef nonnull @.str, i32 noundef 51) #9
+  tail call void @CRYPTO_free(ptr noundef nonnull %.09.i, ptr noundef nonnull @.str, i32 noundef 52) #9
   %.not.i = icmp eq ptr %i.d, null
   br i1 %.not.i, label %free_list.exit, label %.lr.ph.i, !llvm.loop !33
 
 free_list.exit:                                   ; preds = %.lr.ph.i, %bb.b
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false)
-  tail call void @CRYPTO_free(ptr noundef nonnull %0, ptr noundef nonnull @.str, i32 noundef 65) #11
+  tail call void @CRYPTO_free(ptr noundef nonnull %0, ptr noundef nonnull @.str, i32 noundef 65) #9
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %free_list.exit
@@ -57,7 +57,7 @@ bb.a:
   br i1 %.not.i, label %bb.b, label %bb.g
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = tail call noalias ptr @CRYPTO_zalloc(i64 noundef 176, ptr noundef nonnull @.str, i32 noundef 99) #11 ; 8 uses
+  %i.b = tail call noalias ptr @CRYPTO_zalloc(i64 noundef 176, ptr noundef nonnull @.str, i32 noundef 99) #9 ; 8 uses
   %i.c = icmp eq ptr %i.b, null
   br i1 %i.c, label %txpim_get_free.exit, label %bb.c
 
@@ -236,7 +236,7 @@ bb.c:                                             ; preds = %bb.b
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 144 ; 2 uses
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !26
   %i.m = shl nuw nsw i64 %spec.store.select26, 5
-  %i.n = tail call ptr @CRYPTO_realloc(ptr noundef %i.l, i64 noundef %i.m, ptr noundef nonnull @.str, i32 noundef 173) #11 ; 3 uses
+  %i.n = tail call ptr @CRYPTO_realloc(ptr noundef %i.l, i64 noundef %i.m, ptr noundef nonnull @.str, i32 noundef 173) #9 ; 3 uses
   %i.o = icmp eq ptr %i.n, null
   br i1 %i.o, label %bb.f, label %bb.d
 
@@ -269,8 +269,8 @@ declare ptr @CRYPTO_realloc(ptr noundef, i64 noundef, ptr noundef, i32 noundef) 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #5
 
-; Function Attrs: nofree nounwind uwtable
-define dso_local ptr @ossl_quic_txpim_pkt_get_chunks(ptr nofree noundef captures(none) %0) local_unnamed_addr #6 !guid !50 {
+; Function Attrs: nounwind uwtable
+define dso_local ptr @ossl_quic_txpim_pkt_get_chunks(ptr nofree noundef captures(none) %0) local_unnamed_addr #0 !guid !50 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 3 uses
   %i.b = load i8, ptr %i.a, align 8
@@ -283,7 +283,7 @@ bb.b:                                             ; preds = %bb.a
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !26
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 152
   %i.g = load i64, ptr %i.f, align 8, !tbaa !30
-  tail call void @qsort(ptr noundef %i.e, i64 noundef %i.g, i64 noundef 32, ptr noundef nonnull @compare) #11
+  tail call void @qsort(ptr noundef %i.e, i64 noundef %i.g, i64 noundef 32, ptr noundef nonnull @compare) #9
   %i.h = load i8, ptr %i.a, align 8
   %i.i = and i8 %i.h, -2
   store i8 %i.i, ptr %i.a, align 8
@@ -295,11 +295,10 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   ret ptr %i.k
 }
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #7
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #1
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define internal range(i32 -1, 2) i32 @compare(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #8 !guid !51 {
+define internal range(i32 -1, 2) i32 @compare(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #6 !guid !51 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !tbaa !53     ; 2 uses
   %i.b = load i64, ptr %1, align 8, !tbaa !53     ; 2 uses
@@ -329,7 +328,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c, %bb.b,
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define dso_local i64 @ossl_quic_txpim_pkt_get_num_chunks(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #8 !guid !55 {
+define dso_local i64 @ossl_quic_txpim_pkt_get_num_chunks(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #6 !guid !55 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 152
   %i.b = load i64, ptr %i.a, align 8, !tbaa !30
@@ -337,7 +336,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define dso_local i64 @ossl_quic_txpim_get_in_use(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #8 !guid !56 {
+define dso_local i64 @ossl_quic_txpim_get_in_use(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #6 !guid !56 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.b = load i64, ptr %i.a, align 8, !tbaa !31
@@ -345,10 +344,10 @@ bb.a:
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #9
+declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #7
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umin.i64(i64, i64) #10
+declare i64 @llvm.umin.i64(i64, i64) #8
 
 attributes #0 = { nounwind uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -356,12 +355,10 @@ attributes #2 = { mustprogress nofree norecurse nosync nounwind willreturn memor
 attributes #3 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #4 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #6 = { nofree nounwind uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { nofree "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #8 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #9 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #10 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #11 = { nounwind }
+attributes #6 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #7 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
+attributes #8 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #9 = { nounwind }
 
 !llvm.module.flags = !{!0, !1, !2, !3}
 !llvm.ident = !{!4}

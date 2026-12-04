@@ -41,13 +41,13 @@ declare void @llvm.lifetime.start.p0(ptr captures(none)) #1
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 
-; Function Attrs: nofree nounwind uwtable
+; Function Attrs: nounwind uwtable
 define hidden void @PrepareMapToPalette(ptr nofree noundef readonly captures(none) %0, i32 noundef %1, ptr noundef %2, ptr nofree noundef writeonly captures(none) %3) local_unnamed_addr #2 {
 bb.a:
   %i.a = zext i32 %1 to i64                       ; 3 uses
   %i.b = shl nuw nsw i64 %i.a, 2
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %2, ptr align 4 %0, i64 %i.b, i1 false)
-  tail call void @qsort(ptr noundef %2, i64 noundef %i.a, i64 noundef 4, ptr noundef nonnull @PaletteCompareColorsForQsort) #10
+  tail call void @qsort(ptr noundef %2, i64 noundef %i.a, i64 noundef 4, ptr noundef nonnull @PaletteCompareColorsForQsort) #8
   %.not = icmp eq i32 %1, 0
   br i1 %.not, label %._crit_edge, label %.lr.ph
 
@@ -93,7 +93,6 @@ SearchColorNoIdx.exit:                            ; preds = %.lr.ph, %SearchColo
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #1
 
-; Function Attrs: nofree
 declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
@@ -106,14 +105,14 @@ bb.a:
   ret i32 %i.b
 }
 
-; Function Attrs: nofree nounwind uwtable
+; Function Attrs: nounwind uwtable
 define hidden i32 @GetColorPalette(ptr nofree noundef readonly captures(none) %0, ptr noundef %1) local_unnamed_addr #2 {
 bb.a:
   %i.a = alloca [1024 x i8], align 16             ; 8 uses
   %i.b = alloca [1024 x i32], align 16            ; 7 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(1024) %i.a, i8 0, i64 1024, i1 false)
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #10
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(4096) %i.b, i8 0, i64 4096, i1 false)
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.d = load i32, ptr %i.c, align 8, !tbaa !16   ; 2 uses
@@ -249,13 +248,13 @@ bb.g:                                             ; preds = %bb.f, %.preheader.1
 
 bb.h:                                             ; preds = %bb.g
   %i.ba = sext i32 %.5.1 to i64
-  tail call void @qsort(ptr noundef nonnull %1, i64 noundef %i.ba, i64 noundef 4, ptr noundef nonnull @PaletteCompareColorsForQsort) #10
+  tail call void @qsort(ptr noundef nonnull %1, i64 noundef %i.ba, i64 noundef 4, ptr noundef nonnull @PaletteCompareColorsForQsort) #8
   br label %.loopexit65
 
 .loopexit65:                                      ; preds = %._crit_edge.us, %._crit_edge87, %bb.h
   %.352 = phi i32 [ %.043.lcssa, %._crit_edge87 ], [ %.5.1, %bb.h ], [ 257, %._crit_edge.us ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   ret i32 %.352
 }
 
@@ -263,7 +262,7 @@ bb.h:                                             ; preds = %bb.g
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #5
 
 ; Function Attrs: nounwind uwtable
-define hidden range(i32 0, 2) i32 @PaletteSort(i32 noundef %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef readonly captures(none) %2, i32 noundef %3, ptr nofree noundef captures(none) %4) local_unnamed_addr #6 {
+define hidden range(i32 0, 2) i32 @PaletteSort(i32 noundef %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef readonly captures(none) %2, i32 noundef %3, ptr nofree noundef captures(none) %4) local_unnamed_addr #2 {
 bb.a:
   %i.a = alloca [256 x i32], align 16             ; 7 uses
   %i.b = alloca [256 x i32], align 16             ; 11 uses
@@ -521,15 +520,15 @@ bb.k:                                             ; preds = %bb.j
   br i1 %exitcond52.not.i, label %PaletteSortMinimizeDeltas.exit, label %.preheader.i, !llvm.loop !27
 
 bb.l:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #10
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #10
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #8
   %i.em = icmp ult i32 %3, 2
   br i1 %i.em, label %PaletteSortModifiedZeng.exit, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
   %i.en = mul i32 %3, %3
   %i.eo = zext i32 %i.en to i64
-  %i.ep = tail call ptr @WebPSafeCalloc(i64 noundef %i.eo, i64 noundef 4) #10 ; 24 uses
+  %i.ep = tail call ptr @WebPSafeCalloc(i64 noundef %i.eo, i64 noundef 4) #8 ; 24 uses
   %i.eq = icmp eq ptr %i.ep, null
   br i1 %i.eq, label %PaletteSortModifiedZeng.exit, label %bb.n
 
@@ -537,14 +536,14 @@ bb.n:                                             ; preds = %bb.m
   %i.er = getelementptr inbounds nuw i8, ptr %1, i64 72
   %i.es = load ptr, ptr %i.er, align 8, !tbaa !18 ; 2 uses
   %i.et = load i32, ptr %i.es, align 4, !tbaa !9
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(1024) %i.a, i8 0, i64 1024, i1 false)
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #10
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #8
   %i.eu = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 5 uses
   %i.ev = load i32, ptr %i.eu, align 8, !tbaa !16
   %i.ew = shl nsw i32 %i.ev, 1
   %i.ex = sext i32 %i.ew to i64
-  %i.ey = tail call ptr @WebPSafeMalloc(i64 noundef %i.ex, i64 noundef 4) #10 ; 4 uses
+  %i.ey = tail call ptr @WebPSafeMalloc(i64 noundef %i.ex, i64 noundef 4) #8 ; 4 uses
   %i.ez = icmp eq ptr %i.ey, null
   br i1 %i.ez, label %bb.ab, label %bb.o
 
@@ -553,7 +552,7 @@ bb.o:                                             ; preds = %bb.n
   %i.fb = zext i32 %3 to i64                      ; 14 uses
   %i.fc = shl nuw nsw i64 %i.fb, 2
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.b, ptr noundef nonnull readonly align 4 dereferenceable(1) %2, i64 %i.fc, i1 false)
-  call void @qsort(ptr noundef nonnull %i.b, i64 noundef %i.fb, i64 noundef 4, ptr noundef nonnull @PaletteCompareColorsForQsort) #10
+  call void @qsort(ptr noundef nonnull %i.b, i64 noundef %i.fb, i64 noundef 4, ptr noundef nonnull @PaletteCompareColorsForQsort) #8
   %i.fd = load i32, ptr %i.b, align 16, !tbaa !9
   br label %.lr.ph.i.i.i
 
@@ -800,15 +799,15 @@ PrepareMapToPalette.exit.i.i:                     ; preds = %bb.aa, %bb.t, %.pre
   br i1 %i.jc, label %.preheader.i.i, label %.loopexit120.i, !llvm.loop !29
 
 bb.ab:                                            ; preds = %bb.n
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
-  tail call void @WebPSafeFree(ptr noundef nonnull %i.ep) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
+  tail call void @WebPSafeFree(ptr noundef nonnull %i.ep) #8
   br label %PaletteSortModifiedZeng.exit
 
 .loopexit120.i:                                   ; preds = %PrepareMapToPalette.exit.i.i, %.preheader.lr.ph.i.i, %PrepareMapToPalette.exit.preheader.i.i
-  call void @WebPSafeFree(ptr noundef nonnull %i.ey) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
+  call void @WebPSafeFree(ptr noundef nonnull %i.ey) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   %i.jd = add nsw i64 %i.fb, -1                   ; 4 uses
   %min.iters.check = icmp ult i32 %3, 8
   %i.je = trunc i64 %i.jd to i32
@@ -1208,7 +1207,7 @@ bb.ak:                                            ; preds = %bb.ak, %.lr.ph140.i
 
 .lr.ph148.preheader.i:                            ; preds = %._crit_edge.thread.i, %CoOccurrenceFindMax.exit.i
   %.293.i = phi i32 [ 0, %CoOccurrenceFindMax.exit.i ], [ %.192.i, %._crit_edge.thread.i ] ; 3 uses
-  call void @WebPSafeFree(ptr noundef nonnull %i.ep) #10
+  call void @WebPSafeFree(ptr noundef nonnull %i.ep) #8
   %xtraiter119 = and i64 %i.fb, 1
   %i.qa = icmp eq i64 %i.jd, 0
   br i1 %i.qa, label %.lr.ph148.i.epil.preheader, label %.lr.ph148.preheader.i.new
@@ -1271,8 +1270,8 @@ PaletteSortModifiedZeng.exit.loopexit.unr-lcssa:  ; preds = %.lr.ph148.i
 
 PaletteSortModifiedZeng.exit:                     ; preds = %.lr.ph148.i.epil.preheader, %PaletteSortModifiedZeng.exit.loopexit.unr-lcssa, %bb.l, %bb.m, %bb.ab
   %.0.i = phi i32 [ 0, %bb.ab ], [ 1, %bb.l ], [ 0, %bb.m ], [ 1, %PaletteSortModifiedZeng.exit.loopexit.unr-lcssa ], [ 1, %.lr.ph148.i.epil.preheader ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #8
   br label %PaletteSortMinimizeDeltas.exit
 
 PaletteSortMinimizeDeltas.exit:                   ; preds = %bb.k, %bb.i, %PaletteHasNonMonotonousDeltas.exit.i, %bb.a, %bb.c, %bb.d, %PaletteSortModifiedZeng.exit
@@ -1280,38 +1279,36 @@ PaletteSortMinimizeDeltas.exit:                   ; preds = %bb.k, %bb.i, %Palet
   ret i32 %.0
 }
 
-declare ptr @WebPSafeCalloc(i64 noundef, i64 noundef) local_unnamed_addr #7
+declare ptr @WebPSafeCalloc(i64 noundef, i64 noundef) local_unnamed_addr #3
 
-declare void @WebPSafeFree(ptr noundef) local_unnamed_addr #7
+declare void @WebPSafeFree(ptr noundef) local_unnamed_addr #3
 
-declare ptr @WebPSafeMalloc(i64 noundef, i64 noundef) local_unnamed_addr #7
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umin.i32(i32, i32) #8
+declare ptr @WebPSafeMalloc(i64 noundef, i64 noundef) local_unnamed_addr #3
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umax.i32(i32, i32) #8
+declare i32 @llvm.umin.i32(i32, i32) #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.vector.reduce.add.v4i32(<4 x i32>) #8
+declare i32 @llvm.umax.i32(i32, i32) #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i8 @llvm.vector.reduce.or.v4i8(<4 x i8>) #8
+declare i32 @llvm.vector.reduce.add.v4i32(<4 x i32>) #6
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i8 @llvm.vector.reduce.or.v4i8(<4 x i8>) #6
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #9
+declare void @llvm.assume(i1 noundef) #7
 
 attributes #0 = { nofree norecurse nosync nounwind memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #2 = { nofree nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #3 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #2 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #3 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #4 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #6 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #8 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #9 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #10 = { nounwind }
+attributes #6 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #7 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #8 = { nounwind }
 
 !llvm.module.flags = !{!1, !2}
 !llvm.ident = !{!3}

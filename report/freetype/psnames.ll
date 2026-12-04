@@ -27,7 +27,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind uwtable
 define internal ptr @psnames_get_service(ptr nofree readnone captures(none) %0, ptr noundef %1) #0 {
 bb.a:
-  %i.a = tail call ptr @ft_service_list_lookup(ptr noundef nonnull @pscmaps_services, ptr noundef %1) #10
+  %i.a = tail call ptr @ft_service_list_lookup(ptr noundef nonnull @pscmaps_services, ptr noundef %1) #9
   ret ptr %i.a
 }
 
@@ -411,7 +411,7 @@ bb.a:
   %.sroa.16 = alloca i32, align 4                 ; 4 uses
   %.sroa.18 = alloca i32, align 16                ; 4 uses
   %.sroa.20 = alloca i32, align 4                 ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0103)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6104)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.9)
@@ -446,7 +446,7 @@ bb.a:
   store i32 0, ptr %i.b, align 8, !tbaa !18
   %i.c = add i32 %2, 10
   %i.d = zext i32 %i.c to i64                     ; 2 uses
-  %i.e = call ptr @ft_mem_qrealloc(ptr noundef %0, i64 noundef 8, i64 noundef 0, i64 noundef %i.d, ptr noundef null, ptr noundef nonnull %i.a) #10 ; 3 uses
+  %i.e = call ptr @ft_mem_qrealloc(ptr noundef %0, i64 noundef 8, i64 noundef 0, i64 noundef %i.d, ptr noundef null, ptr noundef nonnull %i.a) #9 ; 3 uses
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 4 uses
   store ptr %i.e, ptr %i.f, align 8, !tbaa !19
   %i.g = load i32, ptr %i.a, align 4, !tbaa !20   ; 2 uses
@@ -469,7 +469,7 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph, %bb.s
   %.095 = phi ptr [ %i.e, %.lr.ph ], [ %.2, %bb.s ] ; 6 uses
   %.05193 = phi i32 [ 0, %.lr.ph ], [ %i.au, %bb.s ] ; 4 uses
-  %i.i = call ptr %3(ptr noundef %5, i32 noundef %.05193) #10 ; 15 uses
+  %i.i = call ptr %3(ptr noundef %5, i32 noundef %.05193) #9 ; 15 uses
   %.not58 = icmp eq ptr %i.i, null
   br i1 %.not58, label %bb.s, label %bb.c
 
@@ -479,27 +479,27 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not59, label %bb.s, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.k = call i32 @strcmp(ptr noundef nonnull dereferenceable(6) @ft_extra_glyph_names, ptr noundef nonnull readonly dereferenceable(1) %i.i) #11
+  %i.k = call i32 @strcmp(ptr noundef nonnull dereferenceable(6) @ft_extra_glyph_names, ptr noundef nonnull readonly dereferenceable(1) %i.i) #10
   %i.l = icmp eq i32 %i.k, 0
   br i1 %i.l, label %bb.m, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.m = call i32 @strcmp(ptr noundef nonnull dereferenceable(6) getelementptr inbounds nuw (i8, ptr @ft_extra_glyph_names, i64 6), ptr noundef nonnull readonly dereferenceable(1) %i.i) #11
+  %i.m = call i32 @strcmp(ptr noundef nonnull dereferenceable(6) getelementptr inbounds nuw (i8, ptr @ft_extra_glyph_names, i64 6), ptr noundef nonnull readonly dereferenceable(1) %i.i) #10
   %i.n = icmp eq i32 %i.m, 0
   br i1 %i.n, label %bb.m, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.o = call i32 @strcmp(ptr noundef nonnull dereferenceable(9) getelementptr inbounds nuw (i8, ptr @ft_extra_glyph_names, i64 12), ptr noundef nonnull readonly dereferenceable(1) %i.i) #11
+  %i.o = call i32 @strcmp(ptr noundef nonnull dereferenceable(9) getelementptr inbounds nuw (i8, ptr @ft_extra_glyph_names, i64 12), ptr noundef nonnull readonly dereferenceable(1) %i.i) #10
   %i.p = icmp eq i32 %i.o, 0
   br i1 %i.p, label %bb.m, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.q = call i32 @strcmp(ptr noundef nonnull dereferenceable(7) getelementptr inbounds nuw (i8, ptr @ft_extra_glyph_names, i64 21), ptr noundef nonnull readonly dereferenceable(1) %i.i) #11
+  %i.q = call i32 @strcmp(ptr noundef nonnull dereferenceable(7) getelementptr inbounds nuw (i8, ptr @ft_extra_glyph_names, i64 21), ptr noundef nonnull readonly dereferenceable(1) %i.i) #10
   %i.r = icmp eq i32 %i.q, 0
   br i1 %i.r, label %bb.m, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.s = call i32 @strcmp(ptr noundef nonnull dereferenceable(7) getelementptr inbounds nuw (i8, ptr @ft_extra_glyph_names, i64 28), ptr noundef nonnull readonly dereferenceable(1) %i.i) #11
+  %i.s = call i32 @strcmp(ptr noundef nonnull dereferenceable(7) getelementptr inbounds nuw (i8, ptr @ft_extra_glyph_names, i64 28), ptr noundef nonnull readonly dereferenceable(1) %i.i) #10
   %i.t = icmp eq i32 %i.s, 0
   br i1 %i.t, label %bb.m, label %sub_0
 
@@ -530,22 +530,22 @@ sub_2:                                            ; preds = %sub_1
   br i1 %i.af, label %bb.m, label %bb.i
 
 bb.i:                                             ; preds = %.tail
-  %i.ag = call i32 @strcmp(ptr noundef nonnull dereferenceable(15) getelementptr inbounds nuw (i8, ptr @ft_extra_glyph_names, i64 38), ptr noundef nonnull readonly dereferenceable(1) %i.i) #11
+  %i.ag = call i32 @strcmp(ptr noundef nonnull dereferenceable(15) getelementptr inbounds nuw (i8, ptr @ft_extra_glyph_names, i64 38), ptr noundef nonnull readonly dereferenceable(1) %i.i) #10
   %i.ah = icmp eq i32 %i.ag, 0
   br i1 %i.ah, label %bb.m, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %i.ai = call i32 @strcmp(ptr noundef nonnull dereferenceable(6) getelementptr inbounds nuw (i8, ptr @ft_extra_glyph_names, i64 53), ptr noundef nonnull readonly dereferenceable(1) %i.i) #11
+  %i.ai = call i32 @strcmp(ptr noundef nonnull dereferenceable(6) getelementptr inbounds nuw (i8, ptr @ft_extra_glyph_names, i64 53), ptr noundef nonnull readonly dereferenceable(1) %i.i) #10
   %i.aj = icmp eq i32 %i.ai, 0
   br i1 %i.aj, label %bb.m, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  %i.ak = call i32 @strcmp(ptr noundef nonnull dereferenceable(13) getelementptr inbounds nuw (i8, ptr @ft_extra_glyph_names, i64 59), ptr noundef nonnull readonly dereferenceable(1) %i.i) #11
+  %i.ak = call i32 @strcmp(ptr noundef nonnull dereferenceable(13) getelementptr inbounds nuw (i8, ptr @ft_extra_glyph_names, i64 59), ptr noundef nonnull readonly dereferenceable(1) %i.i) #10
   %i.al = icmp eq i32 %i.ak, 0
   br i1 %i.al, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  %i.am = call i32 @strcmp(ptr noundef nonnull dereferenceable(13) getelementptr inbounds nuw (i8, ptr @ft_extra_glyph_names, i64 72), ptr noundef nonnull readonly dereferenceable(1) %i.i) #11
+  %i.am = call i32 @strcmp(ptr noundef nonnull dereferenceable(13) getelementptr inbounds nuw (i8, ptr @ft_extra_glyph_names, i64 72), ptr noundef nonnull readonly dereferenceable(1) %i.i) #10
   %i.an = icmp eq i32 %i.am, 0
   br i1 %i.an, label %bb.m, label %ps_check_extra_glyph_name.exit
 
@@ -625,7 +625,7 @@ bb.q:                                             ; preds = %ps_check_extra_glyp
   br i1 %.not61, label %bb.s, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
-  call void %4(ptr noundef %5, ptr noundef nonnull %i.i) #10
+  call void %4(ptr noundef %5, ptr noundef nonnull %i.i) #9
   br label %bb.s
 
 bb.s:                                             ; preds = %bb.q, %bb.r, %bb.c, %bb.b
@@ -780,7 +780,7 @@ bb.al:                                            ; preds = %bb.ak, %bb.aj
   br i1 %i.ce, label %bb.am, label %bb.an
 
 bb.am:                                            ; preds = %bb.al
-  call void @ft_mem_free(ptr noundef %0, ptr noundef %i.by) #10
+  call void @ft_mem_free(ptr noundef %0, ptr noundef %i.by) #9
   store ptr null, ptr %i.f, align 8, !tbaa !19
   %i.cf = load i32, ptr %i.a, align 4, !tbaa !20  ; 2 uses
   %.not57 = icmp eq i32 %i.cf, 0
@@ -794,14 +794,14 @@ bb.an:                                            ; preds = %bb.al
   br i1 %i.ch, label %bb.ao, label %._crit_edge
 
 bb.ao:                                            ; preds = %bb.an
-  %i.cj = call ptr @ft_mem_qrealloc(ptr noundef %0, i64 noundef 8, i64 noundef %i.d, i64 noundef %i.ci, ptr noundef %i.by, ptr noundef nonnull %i.a) #10 ; 2 uses
+  %i.cj = call ptr @ft_mem_qrealloc(ptr noundef %0, i64 noundef 8, i64 noundef %i.d, i64 noundef %i.ci, ptr noundef %i.by, ptr noundef nonnull %i.a) #9 ; 2 uses
   store ptr %i.cj, ptr %i.f, align 8, !tbaa !19
   store i32 0, ptr %i.a, align 4, !tbaa !20
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %bb.an, %bb.ao
   %i.ck = phi ptr [ %i.cj, %bb.ao ], [ %i.by, %bb.an ]
-  call void @qsort(ptr noundef %i.ck, i64 noundef %i.ci, i64 noundef 8, ptr noundef nonnull @compare_uni_maps) #10
+  call void @qsort(ptr noundef %i.ck, i64 noundef %i.ci, i64 noundef 8, ptr noundef nonnull @compare_uni_maps) #9
   %.pre.pre = load i32, ptr %i.a, align 4, !tbaa !20
   br label %bb.ap
 
@@ -832,7 +832,7 @@ bb.aq:                                            ; preds = %bb.ap, %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.24)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.27)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.30)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
   ret i32 %i.cl
 }
 
@@ -1030,11 +1030,10 @@ declare hidden ptr @ft_mem_qrealloc(ptr noundef, i64 noundef, i64 noundef, i64 n
 
 declare hidden void @ft_mem_free(ptr noundef, ptr noundef) local_unnamed_addr #6
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #7
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #6
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define internal range(i32 -1, 2) i32 @compare_uni_maps(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #8 {
+define internal range(i32 -1, 2) i32 @compare_uni_maps(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #7 {
 bb.a:
   %i.a = load i32, ptr %0, align 4, !tbaa !22     ; 3 uses
   %i.b = and i32 %i.a, 2147483647                 ; 3 uses
@@ -1067,7 +1066,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d, %bb.c,
 }
 
 ; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read)
-declare i32 @strcmp(ptr noundef captures(none), ptr noundef captures(none)) local_unnamed_addr #9
+declare i32 @strcmp(ptr noundef captures(none), ptr noundef captures(none)) local_unnamed_addr #8
 
 declare hidden ptr @ft_service_list_lookup(ptr noundef, ptr noundef) local_unnamed_addr #6
 
@@ -1078,11 +1077,10 @@ attributes #3 = { nofree norecurse nosync nounwind memory(read, argmem: readwrit
 attributes #4 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #6 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #8 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #9 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #10 = { nounwind }
-attributes #11 = { nounwind willreturn memory(read) }
+attributes #7 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #8 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #9 = { nounwind }
+attributes #10 = { nounwind willreturn memory(read) }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}

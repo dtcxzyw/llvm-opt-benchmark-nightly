@@ -205,7 +205,7 @@ bb.ak:                                            ; preds = %bb.ai
   %i.ey = or disjoint i32 %i.ex, 2
   br label %bb.al
 
-bb.al:                                            ; preds = %bb.ai, %bb.ak, %bb.aj
+bb.al:                                            ; preds = %bb.ak, %bb.aj, %bb.ai
   %.pn88.i = phi i32 [ %i.et, %bb.aj ], [ %i.ey, %bb.ak ], [ 8192, %bb.ai ]
   %.sroa.032.2.i = add i32 %.pn88.i, %.sroa.032.129.i
   %i.ez = icmp eq ptr %i.ek, %i.bz
@@ -608,7 +608,7 @@ bb.aj:                                            ; preds = %bb.ah
   %i.es = or disjoint i32 %i.er, 2
   br label %bb.ak
 
-bb.ak:                                            ; preds = %bb.ah, %bb.aj, %bb.ai
+bb.ak:                                            ; preds = %bb.aj, %bb.ai, %bb.ah
   %.pn88.i.i = phi i32 [ %i.en, %bb.ai ], [ %i.es, %bb.aj ], [ 8192, %bb.ah ]
   %.sroa.032.2.i.i = add i32 %.pn88.i.i, %.sroa.032.135.i.i
   %i.et = icmp eq ptr %i.eg, %i.cl

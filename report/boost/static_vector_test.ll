@@ -205,7 +205,7 @@ bb.s:                                             ; preds = %bb.q, %bb.p, %bb.o
 vector.ph48:                                      ; preds = %.lr.ph.i.preheader.i25
   %n.vec49 = and i64 %i.al, -8                    ; 3 uses
   %i.am = and i64 %i.al, 7
-  %i.an = shl i64 %n.vec49, 2
+  %i.an = shl nsw i64 %n.vec49, 2
   %i.ao = getelementptr i8, ptr %1, i64 %i.an
   br label %vector.body50
 
@@ -608,7 +608,7 @@ bb.t:                                             ; preds = %bb.r, %bb.q, %bb.p
 vector.ph61:                                      ; preds = %.lr.ph.i.preheader.i36
   %n.vec62 = and i64 %i.bs, -8                    ; 3 uses
   %i.bt = and i64 %i.bs, 7
-  %i.bu = shl i64 %n.vec62, 2
+  %i.bu = shl nsw i64 %n.vec62, 2
   %i.bv = getelementptr i8, ptr %2, i64 %i.bu
   br label %vector.body63
 
@@ -1011,7 +1011,7 @@ bb.be:                                            ; preds = %bb.bc
 vector.ph378:                                     ; preds = %.lr.ph.i.preheader.i127
   %n.vec379 = and i64 %i.no, -8                   ; 3 uses
   %i.np = and i64 %i.no, 7
-  %i.nq = shl i64 %n.vec379, 2
+  %i.nq = shl nsw i64 %n.vec379, 2
   %i.nr = getelementptr i8, ptr %8, i64 %i.nq
   br label %vector.body380
 

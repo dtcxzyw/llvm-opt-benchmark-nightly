@@ -204,7 +204,7 @@ bb.g:                                             ; preds = %bb.e
   %i.al = load i64, ptr %i.m, align 8, !noalias !160, !noundef !4
   br label %_RNvXs5_NtCsgv7xG79AfeB_12string_cache4atomINtB5_4AtomNtCsbN1FUDjLgAL_9web_atoms15PrefixStaticSetENtNtNtCskKLDkoKarTP_4core3ops5deref5Deref5derefCsj1ugBVjDER0_8xml5ever.exit.i.i.us.i.us
 
-_RNvXs5_NtCsgv7xG79AfeB_12string_cache4atomINtB5_4AtomNtCsbN1FUDjLgAL_9web_atoms15PrefixStaticSetENtNtNtCskKLDkoKarTP_4core3ops5deref5Deref5derefCsj1ugBVjDER0_8xml5ever.exit.i.i.us.i.us: ; preds = %bb.e, %bb.g, %bb.f
+_RNvXs5_NtCsgv7xG79AfeB_12string_cache4atomINtB5_4AtomNtCsbN1FUDjLgAL_9web_atoms15PrefixStaticSetENtNtNtCskKLDkoKarTP_4core3ops5deref5Deref5derefCsj1ugBVjDER0_8xml5ever.exit.i.i.us.i.us: ; preds = %bb.g, %bb.f, %bb.e
   %.sroa.4.0.i.i.i.us.i.us = phi i64 [ %i.al, %bb.g ], [ %i.aj, %bb.f ], [ %i.j, %bb.e ] ; 2 uses
   %.sroa.0.0.i.i.i.us.i.us = phi ptr [ %i.ak, %bb.g ], [ %i.ai, %bb.f ], [ %i.k, %bb.e ]
   %i.am = trunc i64 %i.ag to i8

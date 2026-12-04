@@ -206,12 +206,12 @@ _RNCNvNtCs8frGy5WneL6_4fish5event13fire_internals2_0B5_.exit.i: ; preds = %bb.ad
   %.not20.i = icmp eq i32 %i.ft, 0
   br i1 %.not20.i, label %_RNCNvNtCs8frGy5WneL6_4fish5event13fire_internals2_0B5_.exit.thread.i, label %_RNCNvNtCs8frGy5WneL6_4fish5event13fire_internals2_0B5_.exit.thread18.i
 
-_RNCNvNtCs8frGy5WneL6_4fish5event13fire_internals2_0B5_.exit.thread.i: ; preds = %bb.ad, %bb.ad, %bb.ad, %bb.ad, %bb.ak, %_RNCNvNtCs8frGy5WneL6_4fish5event13fire_internals2_0B5_.exit.i, %.split.i, %bb.ac
+_RNCNvNtCs8frGy5WneL6_4fish5event13fire_internals2_0B5_.exit.thread.i: ; preds = %bb.ak, %_RNCNvNtCs8frGy5WneL6_4fish5event13fire_internals2_0B5_.exit.i, %.split.i, %bb.ad, %bb.ad, %bb.ad, %bb.ad, %bb.ac
   %.sroa.0.1.i = phi i64 [ %i.gj, %bb.ak ], [ %.sroa.0.035.i, %_RNCNvNtCs8frGy5WneL6_4fish5event13fire_internals2_0B5_.exit.i ], [ %.sroa.0.035.i, %.split.i ], [ %.sroa.0.035.i, %bb.ac ], [ %.sroa.0.035.i, %bb.ad ], [ %.sroa.0.035.i, %bb.ad ], [ %.sroa.0.035.i, %bb.ad ], [ %.sroa.0.035.i, %bb.ad ]
   %.not.i = icmp eq i64 %i.fg, 0
   br i1 %.not.i, label %._crit_edge.i, label %bb.ab
 
-_RNCNvNtCs8frGy5WneL6_4fish5event13fire_internals2_0B5_.exit.thread18.i: ; preds = %bb.ad, %_RNCNvNtCs8frGy5WneL6_4fish5event13fire_internals2_0B5_.exit.i, %.split.i
+_RNCNvNtCs8frGy5WneL6_4fish5event13fire_internals2_0B5_.exit.thread18.i: ; preds = %_RNCNvNtCs8frGy5WneL6_4fish5event13fire_internals2_0B5_.exit.i, %.split.i, %bb.ad
   %i.fu = getelementptr inbounds nuw i8, ptr %i.fl, i64 72
   store atomic i8 1, ptr %i.fu monotonic, align 8
   %i.fv = load ptr, ptr %i.fk, align 8, !nonnull !10, !noundef !10 ; 2 uses

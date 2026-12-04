@@ -205,7 +205,7 @@ _RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecNtNtNtCs7ewmRfXve8r_4http6header3map3
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.preheader
   %n.vec = and i64 %i.s, -8                       ; 4 uses
-  %i.t = shl i64 %n.vec, 2
+  %i.t = shl nsw i64 %n.vec, 2
   %i.u = getelementptr i8, ptr %i.q, i64 %i.t     ; 3 uses
   %i.v = or disjoint i64 %n.vec, 1
   br label %vector.body
@@ -608,7 +608,7 @@ bb.ag:                                            ; preds = %bb.af
   store i8 0, ptr %i.di, align 8, !noalias !43705
   br label %bb.ah
 
-bb.ah:                                            ; preds = %bb.af, %bb.ag
+bb.ah:                                            ; preds = %bb.ag, %bb.af
   %i.ee = load i64, ptr %i.dh, align 8, !noalias !43708, !noundef !80 ; 2 uses
   %i.ef = icmp ult i64 %i.ee, 9223372036854775807
   br i1 %i.ef, label %_RNvMst_NtCsf3Ta7LF998c_4core4cellINtB5_7RefCellINtNtB7_6option6OptionNtNtNtCsczhfDQ1qNkX_5tokio7runtime9scheduler6HandleEE6borrowCsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i, label %bb.ai, !prof !89

@@ -119,14 +119,14 @@ bb.a:
   br i1 %or.cond, label %bb.b, label %.critedge, !prof !55
 
 .critedge:                                        ; preds = %bb.a
-  tail call void @_serverAssert(ptr noundef nonnull @.str, ptr noundef nonnull @.str.1, i32 noundef 118) #17
-  tail call void @abort() #18
+  tail call void @_serverAssert(ptr noundef nonnull @.str, ptr noundef nonnull @.str.1, i32 noundef 118) #16
+  tail call void @abort() #17
   unreachable
 
 bb.b:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #17
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
   store i64 0, ptr %i.a, align 8, !tbaa !24
-  %i.e = call ptr @zcalloc_usable(i64 noundef 6232, ptr noundef nonnull %i.a) #17 ; 12 uses
+  %i.e = call ptr @zcalloc_usable(i64 noundef 6232, ptr noundef nonnull %i.a) #16 ; 12 uses
   %i.f = load i64, ptr %i.a, align 8, !tbaa !24
   %i.g = getelementptr inbounds nuw i8, ptr %i.e, i64 24 ; 8 uses
   %i.h = load i64, ptr %i.g, align 8, !tbaa !29
@@ -134,13 +134,13 @@ bb.b:                                             ; preds = %bb.a
   store i64 %i.i, ptr %i.g, align 8, !tbaa !29
   %i.j = sext i32 %1 to i64
   %i.k = mul nsw i64 %i.j, 40                     ; 2 uses
-  %i.l = call ptr @zcalloc_usable(i64 noundef %i.k, ptr noundef nonnull %i.a) #17
+  %i.l = call ptr @zcalloc_usable(i64 noundef %i.k, ptr noundef nonnull %i.a) #16
   store ptr %i.l, ptr %i.e, align 8, !tbaa !30
   %i.m = load i64, ptr %i.a, align 8, !tbaa !24
   %i.n = load i64, ptr %i.g, align 8, !tbaa !29
   %i.o = add i64 %i.n, %i.m
   store i64 %i.o, ptr %i.g, align 8, !tbaa !29
-  %i.p = call ptr @zcalloc_usable(i64 noundef %i.k, ptr noundef nonnull %i.a) #17
+  %i.p = call ptr @zcalloc_usable(i64 noundef %i.k, ptr noundef nonnull %i.a) #16
   %i.q = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   store ptr %i.p, ptr %i.q, align 8, !tbaa !30
   %i.r = load i64, ptr %i.a, align 8, !tbaa !24
@@ -149,7 +149,7 @@ bb.b:                                             ; preds = %bb.a
   store i64 %i.t, ptr %i.g, align 8, !tbaa !29
   %i.u = zext nneg i32 %0 to i64
   %i.v = mul nuw nsw i64 %i.u, 24
-  %i.w = call ptr @zcalloc_usable(i64 noundef %i.v, ptr noundef nonnull %i.a) #17
+  %i.w = call ptr @zcalloc_usable(i64 noundef %i.v, ptr noundef nonnull %i.a) #16
   %i.x = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   store ptr %i.w, ptr %i.x, align 8, !tbaa !31
   %i.y = load i64, ptr %i.a, align 8, !tbaa !24
@@ -174,7 +174,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.d
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #17
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #16
   ret ptr %i.e
 
 bb.d:                                             ; preds = %bb.b, %bb.d
@@ -185,7 +185,7 @@ bb.d:                                             ; preds = %bb.b, %bb.d
   %i.am = load double, ptr %i.ab, align 8, !tbaa !56
   %i.an = trunc nuw nsw i64 %i.aj to i32
   %i.ao = sitofp i32 %i.an to double
-  %i.ap = call double @pow(double noundef %i.am, double noundef %i.ao) #17, !tbaa !15
+  %i.ap = call double @pow(double noundef %i.am, double noundef %i.ao) #16, !tbaa !15
   %i.aq = fadd double %i.al, %i.ap                ; 2 uses
   %i.ar = getelementptr inbounds nuw [8 x i8], ptr %i.ag, i64 %indvars.iv
   store double %i.aq, ptr %i.ar, align 8, !tbaa !34
@@ -195,7 +195,7 @@ bb.d:                                             ; preds = %bb.b, %bb.d
   %i.au = load double, ptr %i.ad, align 8, !tbaa !57
   %i.av = trunc nuw nsw i64 %indvars.iv to i32
   %i.aw = uitofp nneg i32 %i.av to double
-  %i.ax = call double @pow(double noundef %i.au, double noundef %i.aw) #17, !tbaa !15
+  %i.ax = call double @pow(double noundef %i.au, double noundef %i.aw) #16, !tbaa !15
   %i.ay = getelementptr inbounds nuw [8 x i8], ptr %i.ai, i64 %indvars.iv
   store double %i.ax, ptr %i.ay, align 8, !tbaa !34
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
@@ -217,17 +217,17 @@ declare double @pow(double noundef, double noundef) local_unnamed_addr #5
 define dso_local void @chkTopKRelease(ptr noundef %0) local_unnamed_addr #2 !guid !59 {
 .preheader:
   %i.a = alloca i64, align 8                      ; 8 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #17
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 8 uses
   %i.c = load ptr, ptr %0, align 8, !tbaa !30
-  call void @zfree_usable(ptr noundef %i.c, ptr noundef nonnull %i.a) #17
+  call void @zfree_usable(ptr noundef %i.c, ptr noundef nonnull %i.a) #16
   %i.d = load i64, ptr %i.a, align 8, !tbaa !24
   %i.e = load i64, ptr %i.b, align 8, !tbaa !29
   %i.f = sub i64 %i.e, %i.d
   store i64 %i.f, ptr %i.b, align 8, !tbaa !29
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !30
-  call void @zfree_usable(ptr noundef %i.h, ptr noundef nonnull %i.a) #17
+  call void @zfree_usable(ptr noundef %i.h, ptr noundef nonnull %i.a) #16
   %i.i = load i64, ptr %i.a, align 8, !tbaa !24
   %i.j = load i64, ptr %i.b, align 8, !tbaa !29
   %i.k = sub i64 %i.j, %i.i
@@ -244,13 +244,13 @@ define dso_local void @chkTopKRelease(ptr noundef %0) local_unnamed_addr #2 !gui
 ._crit_edge:                                      ; preds = %bb.h, %.preheader
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !31
-  call void @zfree_usable(ptr noundef %i.q, ptr noundef nonnull %i.a) #17
+  call void @zfree_usable(ptr noundef %i.q, ptr noundef nonnull %i.a) #16
   %i.r = load i64, ptr %i.a, align 8, !tbaa !24
   %i.s = load i64, ptr %i.b, align 8, !tbaa !29
   %i.t = sub i64 %i.s, %i.r
   store i64 %i.t, ptr %i.b, align 8, !tbaa !29
-  call void @zfree(ptr noundef nonnull %0) #17
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #17
+  call void @zfree(ptr noundef nonnull %0) #16
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #16
   ret void
 
 bb.a:                                             ; preds = %.lr.ph, %bb.h
@@ -313,7 +313,7 @@ sdsAllocSize.exit:                                ; preds = %bb.b, %bb.c, %bb.d,
   %i.as = load i64, ptr %i.b, align 8, !tbaa !29
   %i.at = sub i64 %i.as, %.0.i
   store i64 %i.at, ptr %i.b, align 8, !tbaa !29
-  call void @sdsfree(ptr noundef nonnull %i.y) #17
+  call void @sdsfree(ptr noundef nonnull %i.y) #16
   %.pre = load i32, ptr %i.l, align 8, !tbaa !32
   br label %bb.h
 
@@ -335,7 +335,7 @@ declare void @zfree(ptr noundef) local_unnamed_addr #3
 define dso_local void @generateItemFpAndIdxs(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.fpAndIdx) align 8 captures(none) initializes((0, 18)) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef readonly captures(none) %2, i32 noundef %3) local_unnamed_addr #6 !guid !60 {
 .critedge:
   %i.a = sext i32 %3 to i64
-  %i.b = tail call i64 @XXH3_64bits_withSeed(ptr noundef captures(none) %2, i64 noundef %i.a, i64 noundef 0) #19 ; 3 uses
+  %i.b = tail call i64 @XXH3_64bits_withSeed(ptr noundef captures(none) %2, i64 noundef %i.a, i64 noundef 0) #18 ; 3 uses
   %i.c = trunc i64 %i.b to i16
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i16 %i.c, ptr %i.d, align 8, !tbaa !40
@@ -627,7 +627,7 @@ bb.d:                                             ; preds = %.critedge
   %i.u = add i64 %spec.select.1, -16
   %i.v = uitofp i64 %i.u to double
   %i.w = fdiv double %i.t, %i.v
-  %i.x = tail call i32 @rand() #17
+  %i.x = tail call i32 @rand() #16
   %i.y = sitofp i32 %i.x to double
   %i.z = fdiv double %i.y, f0x41DFFFFFFFC00000
   %i.aa = fcmp ult double %i.z, %i.w
@@ -819,7 +819,7 @@ bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 4144
   %i.c = getelementptr inbounds nuw [8 x i8], ptr %i.b, i64 %i.a
   %i.d = load double, ptr %i.c, align 8, !tbaa !34
-  %i.e = tail call i32 @rand() #17
+  %i.e = tail call i32 @rand() #16
   %i.f = sitofp i32 %i.e to double
   %i.g = fdiv double %i.f, f0x41DFFFFFFFC00000
   %i.h = fcmp olt double %i.g, %i.d
@@ -839,7 +839,7 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c
   %i.p = uitofp i64 %2 to double
   %i.q = fdiv double %i.p, %i.m
-  %i.r = tail call i32 @rand() #17
+  %i.r = tail call i32 @rand() #16
   %i.s = sitofp i32 %i.r to double
   %i.t = fdiv double %i.s, f0x41DFFFFFFFC00000
   %i.u = fcmp olt double %i.t, %i.q
@@ -903,10 +903,10 @@ bb.b:                                             ; preds = %bb.a
   %i.c = load i64, ptr %i.b, align 8, !tbaa !44
   %i.d = add i64 %i.c, %3
   store i64 %i.d, ptr %i.b, align 8, !tbaa !44
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #17
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #16
   tail call void @llvm.experimental.noalias.scope.decl(metadata !71)
   %i.e = sext i32 %2 to i64                       ; 5 uses
-  %i.f = tail call i64 @XXH3_64bits_withSeed(ptr noundef readonly captures(none) %1, i64 noundef %i.e, i64 noundef 0) #19, !noalias !71 ; 4 uses
+  %i.f = tail call i64 @XXH3_64bits_withSeed(ptr noundef readonly captures(none) %1, i64 noundef %i.e, i64 noundef 0) #18, !noalias !71 ; 4 uses
   %i.g = trunc i64 %i.f to i16                    ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %5, i64 16
   store i16 %i.g, ptr %i.h, align 8, !tbaa !40, !alias.scope !71
@@ -1163,7 +1163,7 @@ bb.x:                                             ; preds = %bb.w
   %i.ds = getelementptr inbounds nuw i8, ptr %0, i64 4144
   %i.dt = getelementptr inbounds nuw [8 x i8], ptr %i.ds, i64 %i.dr
   %i.du = load double, ptr %i.dt, align 8, !tbaa !34
-  %i.dv = tail call i32 @rand() #17
+  %i.dv = tail call i32 @rand() #16
   %i.dw = sitofp i32 %i.dv to double
   %i.dx = fdiv double %i.dw, f0x41DFFFFFFFC00000
   %i.dy = fcmp olt double %i.dx, %i.du
@@ -1182,7 +1182,7 @@ bb.y:                                             ; preds = %bb.w
 bb.z:                                             ; preds = %bb.y
   %i.ef = uitofp i64 %3 to double
   %i.eg = fdiv double %i.ef, %i.ec
-  %i.eh = tail call i32 @rand() #17
+  %i.eh = tail call i32 @rand() #16
   %i.ei = sitofp i32 %i.eh to double
   %i.ej = fdiv double %i.ei, f0x41DFFFFFFFC00000
   %i.ek = fcmp olt double %i.ej, %i.eg
@@ -1294,7 +1294,7 @@ bb.ad:                                            ; preds = %checkLobbyEntries.e
   br i1 %i.gf, label %chkHeapifyDown.exit, label %bb.ae
 
 bb.ae:                                            ; preds = %bb.ad
-  %i.gg = tail call i64 @XXH3_64bits_withSeed(ptr noundef captures(none) %1, i64 noundef %i.e, i64 noundef 1919) #19 ; 2 uses
+  %i.gg = tail call i64 @XXH3_64bits_withSeed(ptr noundef captures(none) %1, i64 noundef %i.e, i64 noundef 1919) #18 ; 2 uses
   %i.gh = getelementptr inbounds nuw i8, ptr %0, i64 6224 ; 2 uses
   %i.gi = load i32, ptr %i.gh, align 8, !tbaa !32 ; 3 uses
   %i.gj = icmp sgt i32 %i.gi, 0
@@ -1515,7 +1515,7 @@ bb.bd:                                            ; preds = %sdsAllocSize.exit, 
   store i64 %i.ge, ptr %i.fv, align 8, !tbaa !22
   %i.jn = getelementptr inbounds nuw i8, ptr %i.fv, i64 16
   store i64 %i.gg, ptr %i.jn, align 8, !tbaa !72
-  %i.jo = tail call ptr @sdsnewlen(ptr noundef %1, i64 noundef %i.e) #17 ; 6 uses
+  %i.jo = tail call ptr @sdsnewlen(ptr noundef %1, i64 noundef %i.e) #16 ; 6 uses
   %i.jp = load ptr, ptr %i.fu, align 8, !tbaa !31 ; 8 uses
   %i.jq = getelementptr inbounds nuw i8, ptr %i.jp, i64 8 ; 2 uses
   store ptr %i.jo, ptr %i.jq, align 8, !tbaa !35
@@ -1643,7 +1643,7 @@ bb.bp:                                            ; preds = %._crit_edge46.i141,
 
 chkHeapifyDown.exit:                              ; preds = %.thread157, %select.unfold, %bb.t, %bb.v, %bb.bp, %._crit_edge.i136, %sdsAllocSize.exit134, %bb.aw, %._crit_edge.i, %bb.ap, %chkCheckExistInHeap.exit, %bb.ad, %checkLobbyEntries.exit
   %.0 = phi ptr [ null, %bb.ad ], [ null, %checkLobbyEntries.exit ], [ %i.iq, %bb.bp ], [ null, %bb.aw ], [ null, %chkCheckExistInHeap.exit ], [ null, %bb.ap ], [ null, %._crit_edge.i ], [ %i.iq, %sdsAllocSize.exit134 ], [ %i.iq, %._crit_edge.i136 ], [ null, %bb.v ], [ null, %bb.t ], [ null, %select.unfold ], [ null, %.thread157 ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #17
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #16
   br label %bb.bq
 
 bb.bq:                                            ; preds = %bb.a, %chkHeapifyDown.exit
@@ -1669,22 +1669,21 @@ bb.a:
   %i.b = load i32, ptr %i.a, align 8, !tbaa !32
   %i.c = sext i32 %i.b to i64
   %i.d = mul nsw i64 %i.c, 24
-  %i.e = tail call noalias ptr @zmalloc(i64 noundef %i.d) #20 ; 3 uses
+  %i.e = tail call noalias ptr @zmalloc(i64 noundef %i.d) #19 ; 3 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !31
   %i.h = load i32, ptr %i.a, align 8, !tbaa !32
   %i.i = sext i32 %i.h to i64                     ; 2 uses
   %i.j = mul nsw i64 %i.i, 24
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 8 %i.e, ptr align 8 %i.g, i64 %i.j, i1 false)
-  tail call void @qsort(ptr noundef %i.e, i64 noundef %i.i, i64 noundef 24, ptr noundef nonnull @cmpchkHeapBucket) #17
+  tail call void @qsort(ptr noundef %i.e, i64 noundef %i.i, i64 noundef 24, ptr noundef nonnull @cmpchkHeapBucket) #16
   ret ptr %i.e
 }
 
 ; Function Attrs: allocsize(0)
 declare noalias ptr @zmalloc(i64 noundef) local_unnamed_addr #12
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #13
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
 define dso_local i64 @chkTopKGetMemoryUsage(ptr nofree noundef readonly captures(address_is_null) %0) local_unnamed_addr #9 !guid !75 {
@@ -1703,19 +1702,19 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.ctpop.i32(i32) #14
+declare i32 @llvm.ctpop.i32(i32) #13
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umin.i64(i64, i64) #14
+declare i64 @llvm.umin.i64(i64, i64) #13
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
-declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #15
+declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #14
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
-declare void @llvm.experimental.noalias.scope.decl(metadata) #16
+declare void @llvm.experimental.noalias.scope.decl(metadata) #15
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare range(i32 -1, 2) i32 @llvm.ucmp.i32.i64(i64, i64) #14
+declare range(i32 -1, 2) i32 @llvm.ucmp.i32.i64(i64, i64) #13
 
 attributes #0 = { nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
@@ -1730,14 +1729,13 @@ attributes #9 = { mustprogress nofree norecurse nosync nounwind willreturn memor
 attributes #10 = { nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #11 = { nounwind "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #12 = { allocsize(0) "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #13 = { nofree "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #14 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #15 = { nocallback nofree nosync nounwind willreturn memory(argmem: read) }
-attributes #16 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
-attributes #17 = { nounwind }
-attributes #18 = { noreturn nounwind }
-attributes #19 = { nounwind willreturn memory(read) }
-attributes #20 = { nounwind allocsize(0) }
+attributes #13 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #14 = { nocallback nofree nosync nounwind willreturn memory(argmem: read) }
+attributes #15 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
+attributes #16 = { nounwind }
+attributes #17 = { noreturn nounwind }
+attributes #18 = { nounwind willreturn memory(read) }
+attributes #19 = { nounwind allocsize(0) }
 
 !llvm.module.flags = !{!3, !4, !5, !6, !7, !8, !9, !10}
 !llvm.ident = !{!11}

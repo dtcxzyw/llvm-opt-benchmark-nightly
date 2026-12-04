@@ -205,7 +205,7 @@ _ZN4core3ops8function6FnOnce9call_once17h81ce3427c3faf5f7E.exit.i.i.i.i.i: ; pre
   %i.ao = icmp eq ptr %i.an, null
   br i1 %i.ao, label %"_ZN3std6thread5local17LocalKey$LT$T$GT$8try_with17h4dbda1fb562ac13eE.exit.i.i.i.i", label %_ZN4core3ops8function6FnOnce9call_once17h81ce3427c3faf5f7E.exit.thread2.i.i.i.i.i
 
-_ZN4core3ops8function6FnOnce9call_once17h81ce3427c3faf5f7E.exit.thread2.i.i.i.i.i: ; preds = %"_ZN4core3ptr121drop_in_place$LT$core..option..Option$LT$alloc..boxed..Box$LT$tokio..runtime..scheduler..current_thread..Core$GT$$GT$$GT$17hd00661ea5ddf940fE.exit15.i.i.i", %.noexc
+_ZN4core3ops8function6FnOnce9call_once17h81ce3427c3faf5f7E.exit.thread2.i.i.i.i.i: ; preds = %.noexc, %"_ZN4core3ptr121drop_in_place$LT$core..option..Option$LT$alloc..boxed..Box$LT$tokio..runtime..scheduler..current_thread..Core$GT$$GT$$GT$17hd00661ea5ddf940fE.exit15.i.i.i"
   %.sroa.0.0.i.i4.i.i.i.i.i = phi ptr [ %i.an, %.noexc ], [ %i.w, %"_ZN4core3ptr121drop_in_place$LT$core..option..Option$LT$alloc..boxed..Box$LT$tokio..runtime..scheduler..current_thread..Core$GT$$GT$$GT$17hd00661ea5ddf940fE.exit15.i.i.i" ] ; 2 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i4.i.i.i.i.i, i64 68 ; 2 uses
   %i.aq = load i8, ptr %i.ap, align 1, !range !34, !noalias !12058, !noundef !16
@@ -215,7 +215,7 @@ _ZN4core3ops8function6FnOnce9call_once17h81ce3427c3faf5f7E.exit.thread2.i.i.i.i.
   store i8 -128, ptr %i.ar, align 1, !noalias !12058
   br label %"_ZN3std6thread5local17LocalKey$LT$T$GT$8try_with17h4dbda1fb562ac13eE.exit.i.i.i.i"
 
-"_ZN3std6thread5local17LocalKey$LT$T$GT$8try_with17h4dbda1fb562ac13eE.exit.i.i.i.i": ; preds = %"_ZN4core3ptr121drop_in_place$LT$core..option..Option$LT$alloc..boxed..Box$LT$tokio..runtime..scheduler..current_thread..Core$GT$$GT$$GT$17hd00661ea5ddf940fE.exit15.i.i.i", %_ZN4core3ops8function6FnOnce9call_once17h81ce3427c3faf5f7E.exit.thread2.i.i.i.i.i, %.noexc
+"_ZN3std6thread5local17LocalKey$LT$T$GT$8try_with17h4dbda1fb562ac13eE.exit.i.i.i.i": ; preds = %_ZN4core3ops8function6FnOnce9call_once17h81ce3427c3faf5f7E.exit.thread2.i.i.i.i.i, %.noexc, %"_ZN4core3ptr121drop_in_place$LT$core..option..Option$LT$alloc..boxed..Box$LT$tokio..runtime..scheduler..current_thread..Core$GT$$GT$$GT$17hd00661ea5ddf940fE.exit15.i.i.i"
   %.sroa.3.0.i.i.i.i.i = phi i8 [ %i.as, %_ZN4core3ops8function6FnOnce9call_once17h81ce3427c3faf5f7E.exit.thread2.i.i.i.i.i ], [ undef, %.noexc ], [ undef, %"_ZN4core3ptr121drop_in_place$LT$core..option..Option$LT$alloc..boxed..Box$LT$tokio..runtime..scheduler..current_thread..Core$GT$$GT$$GT$17hd00661ea5ddf940fE.exit15.i.i.i" ]
   %i.at = phi i8 [ %i.aq, %_ZN4core3ops8function6FnOnce9call_once17h81ce3427c3faf5f7E.exit.thread2.i.i.i.i.i ], [ 2, %.noexc ], [ %i.am, %"_ZN4core3ptr121drop_in_place$LT$core..option..Option$LT$alloc..boxed..Box$LT$tokio..runtime..scheduler..current_thread..Core$GT$$GT$$GT$17hd00661ea5ddf940fE.exit15.i.i.i" ] ; 3 uses
   store i8 %i.at, ptr %i.d, align 1, !noalias !12056
@@ -618,7 +618,7 @@ _ZN4core3ops8function6FnOnce9call_once17h81ce3427c3faf5f7E.exit.i.i.i.i.i: ; pre
   %i.ao = icmp eq ptr %i.an, null
   br i1 %i.ao, label %"_ZN3std6thread5local17LocalKey$LT$T$GT$8try_with17h9159db364dd69c54E.exit.i.i.i.i", label %_ZN4core3ops8function6FnOnce9call_once17h81ce3427c3faf5f7E.exit.thread2.i.i.i.i.i
 
-_ZN4core3ops8function6FnOnce9call_once17h81ce3427c3faf5f7E.exit.thread2.i.i.i.i.i: ; preds = %"_ZN4core3ptr121drop_in_place$LT$core..option..Option$LT$alloc..boxed..Box$LT$tokio..runtime..scheduler..current_thread..Core$GT$$GT$$GT$17hd00661ea5ddf940fE.exit15.i.i.i", %.noexc
+_ZN4core3ops8function6FnOnce9call_once17h81ce3427c3faf5f7E.exit.thread2.i.i.i.i.i: ; preds = %.noexc, %"_ZN4core3ptr121drop_in_place$LT$core..option..Option$LT$alloc..boxed..Box$LT$tokio..runtime..scheduler..current_thread..Core$GT$$GT$$GT$17hd00661ea5ddf940fE.exit15.i.i.i"
   %.sroa.0.0.i.i4.i.i.i.i.i = phi ptr [ %i.an, %.noexc ], [ %i.w, %"_ZN4core3ptr121drop_in_place$LT$core..option..Option$LT$alloc..boxed..Box$LT$tokio..runtime..scheduler..current_thread..Core$GT$$GT$$GT$17hd00661ea5ddf940fE.exit15.i.i.i" ] ; 2 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i4.i.i.i.i.i, i64 68 ; 2 uses
   %i.aq = load i8, ptr %i.ap, align 1, !range !34, !noalias !12115, !noundef !16
@@ -628,7 +628,7 @@ _ZN4core3ops8function6FnOnce9call_once17h81ce3427c3faf5f7E.exit.thread2.i.i.i.i.
   store i8 -128, ptr %i.ar, align 1, !noalias !12115
   br label %"_ZN3std6thread5local17LocalKey$LT$T$GT$8try_with17h9159db364dd69c54E.exit.i.i.i.i"
 
-"_ZN3std6thread5local17LocalKey$LT$T$GT$8try_with17h9159db364dd69c54E.exit.i.i.i.i": ; preds = %"_ZN4core3ptr121drop_in_place$LT$core..option..Option$LT$alloc..boxed..Box$LT$tokio..runtime..scheduler..current_thread..Core$GT$$GT$$GT$17hd00661ea5ddf940fE.exit15.i.i.i", %_ZN4core3ops8function6FnOnce9call_once17h81ce3427c3faf5f7E.exit.thread2.i.i.i.i.i, %.noexc
+"_ZN3std6thread5local17LocalKey$LT$T$GT$8try_with17h9159db364dd69c54E.exit.i.i.i.i": ; preds = %_ZN4core3ops8function6FnOnce9call_once17h81ce3427c3faf5f7E.exit.thread2.i.i.i.i.i, %.noexc, %"_ZN4core3ptr121drop_in_place$LT$core..option..Option$LT$alloc..boxed..Box$LT$tokio..runtime..scheduler..current_thread..Core$GT$$GT$$GT$17hd00661ea5ddf940fE.exit15.i.i.i"
   %.sroa.3.0.i.i.i.i.i = phi i8 [ %i.as, %_ZN4core3ops8function6FnOnce9call_once17h81ce3427c3faf5f7E.exit.thread2.i.i.i.i.i ], [ undef, %.noexc ], [ undef, %"_ZN4core3ptr121drop_in_place$LT$core..option..Option$LT$alloc..boxed..Box$LT$tokio..runtime..scheduler..current_thread..Core$GT$$GT$$GT$17hd00661ea5ddf940fE.exit15.i.i.i" ]
   %i.at = phi i8 [ %i.aq, %_ZN4core3ops8function6FnOnce9call_once17h81ce3427c3faf5f7E.exit.thread2.i.i.i.i.i ], [ 2, %.noexc ], [ %i.am, %"_ZN4core3ptr121drop_in_place$LT$core..option..Option$LT$alloc..boxed..Box$LT$tokio..runtime..scheduler..current_thread..Core$GT$$GT$$GT$17hd00661ea5ddf940fE.exit15.i.i.i" ] ; 3 uses
   store i8 %i.at, ptr %i.d, align 1, !noalias !12113

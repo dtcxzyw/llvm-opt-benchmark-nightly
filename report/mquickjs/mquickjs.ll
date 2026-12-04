@@ -204,7 +204,7 @@ bb.ax:                                            ; preds = %find_own_property.e
   store i64 %.0192294, ptr %i.fu, align 8, !tbaa !51
   br label %.thread
 
-.critedge:                                        ; preds = %find_own_property.exit, %bb.au, %bb.av
+.critedge:                                        ; preds = %bb.au, %find_own_property.exit, %bb.av
   %i.fv = load ptr, ptr %i.ex, align 8, !tbaa !36
   store ptr %i.fv, ptr %i.ey, align 8, !tbaa !39
   store i64 %.0172297, ptr %11, align 8, !tbaa !40

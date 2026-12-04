@@ -17,7 +17,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
 define noalias noundef ptr @wmem_array_sized_new(ptr noundef %0, i64 noundef %1, i32 noundef %2) local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call noalias dereferenceable_or_null(40) ptr @wmem_alloc(ptr noundef %0, i64 noundef 40) #12 ; 7 uses
+  %i.a = tail call noalias dereferenceable_or_null(40) ptr @wmem_alloc(ptr noundef %0, i64 noundef 40) #10 ; 7 uses
   store ptr %0, ptr %i.a, align 8
   %i.b = getelementptr i8, ptr %i.a, i64 16
   store i64 %1, ptr %i.b, align 8
@@ -30,7 +30,7 @@ bb.a:
   store i8 0, ptr %i.f, align 8
   %i.g = zext i32 %i.d to i64
   %i.h = mul i64 %1, %i.g
-  %i.i = tail call noalias ptr @wmem_alloc(ptr noundef %0, i64 noundef %i.h) #12
+  %i.i = tail call noalias ptr @wmem_alloc(ptr noundef %0, i64 noundef %i.h) #10
   %i.j = getelementptr i8, ptr %i.a, i64 8
   store ptr %i.i, ptr %i.j, align 8
   ret ptr %i.a
@@ -42,7 +42,7 @@ declare noalias ptr @wmem_alloc(ptr noundef, i64 noundef) local_unnamed_addr #1
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
 define noalias noundef ptr @wmem_array_new(ptr noundef %0, i64 noundef %1) local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call noalias dereferenceable_or_null(40) ptr @wmem_alloc(ptr noundef %0, i64 noundef 40) #12 ; 7 uses
+  %i.a = tail call noalias dereferenceable_or_null(40) ptr @wmem_alloc(ptr noundef %0, i64 noundef 40) #10 ; 7 uses
   store ptr %0, ptr %i.a, align 8
   %i.b = getelementptr i8, ptr %i.a, i64 16
   store i64 %1, ptr %i.b, align 8
@@ -52,7 +52,7 @@ bb.a:
   store i32 1, ptr %i.d, align 4
   %i.e = getelementptr i8, ptr %i.a, i64 32
   store i8 0, ptr %i.e, align 8
-  %i.f = tail call noalias ptr @wmem_alloc(ptr noundef %0, i64 noundef %1) #12
+  %i.f = tail call noalias ptr @wmem_alloc(ptr noundef %0, i64 noundef %1) #10
   %i.g = getelementptr i8, ptr %i.a, i64 8
   store ptr %i.f, ptr %i.g, align 8
   ret ptr %i.a
@@ -109,7 +109,7 @@ bb.h:                                             ; preds = %bb.f
   %i.q = load ptr, ptr %0, align 8
   %i.r = getelementptr i8, ptr %0, i64 8          ; 2 uses
   %i.s = load ptr, ptr %i.r, align 8
-  %i.t = tail call ptr @wmem_realloc(ptr noundef %i.q, ptr noundef %i.s, i64 noundef %i.p) #13 ; 2 uses
+  %i.t = tail call ptr @wmem_realloc(ptr noundef %i.q, ptr noundef %i.s, i64 noundef %i.p) #11 ; 2 uses
   %i.u = icmp eq ptr %i.t, null
   %i.v = icmp ne i64 %i.p, 0
   %or.cond = and i1 %i.v, %i.u
@@ -159,7 +159,7 @@ bb.b:                                             ; preds = %bb.a
   %i.i = load i64, ptr %i.h, align 8              ; 2 uses
   %i.j = mul i64 %i.i, %i.g
   %i.k = getelementptr i8, ptr %i.d, i64 %i.j
-  tail call void @llvm.memset.p0.i64(ptr noundef align 1 %i.k, i8 noundef 0, i64 noundef %i.i, i1 noundef false) #14
+  tail call void @llvm.memset.p0.i64(ptr noundef align 1 %i.k, i8 noundef 0, i64 noundef %i.i, i1 noundef false) #12
   br label %wmem_array_write_null_terminator.exit
 
 wmem_array_write_null_terminator.exit:            ; preds = %bb.a, %bb.b
@@ -177,7 +177,7 @@ bb.a:
   %i.f = load i32, ptr %i.e, align 8
   %i.g = zext i32 %i.f to i64
   %i.h = mul i64 %i.d, %i.g
-  tail call void @llvm.memset.p0.i64(ptr noundef align 1 %i.b, i8 noundef 0, i64 noundef %i.h, i1 noundef false) #14
+  tail call void @llvm.memset.p0.i64(ptr noundef align 1 %i.b, i8 noundef 0, i64 noundef %i.h, i1 noundef false) #12
   ret void
 }
 
@@ -199,7 +199,7 @@ bb.b:                                             ; preds = %bb.a
   %i.j = getelementptr i8, ptr %i.c, i64 %i.i
   %i.k = zext i32 %2 to i64
   %i.l = mul i64 %i.h, %i.k
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef align 1 %i.j, ptr noundef align 1 %1, i64 noundef %i.l, i1 noundef false) #14
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef align 1 %i.j, ptr noundef align 1 %1, i64 noundef %i.l, i1 noundef false) #12
   %i.m = load i32, ptr %i.d, align 8
   %i.n = add i32 %i.m, %2
   store i32 %i.n, ptr %i.d, align 8
@@ -219,7 +219,7 @@ bb.d:                                             ; preds = %bb.c
   %i.v = load i64, ptr %i.g, align 8              ; 2 uses
   %i.w = mul i64 %i.v, %i.u
   %i.x = getelementptr i8, ptr %i.s, i64 %i.w
-  tail call void @llvm.memset.p0.i64(ptr noundef align 1 %i.x, i8 noundef 0, i64 noundef %i.v, i1 noundef false) #14
+  tail call void @llvm.memset.p0.i64(ptr noundef align 1 %i.x, i8 noundef 0, i64 noundef %i.v, i1 noundef false) #12
   br label %wmem_array_write_null_terminator.exit
 
 wmem_array_write_null_terminator.exit:            ; preds = %bb.d, %bb.c, %bb.b, %bb.a
@@ -236,7 +236,7 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b, !prof !10
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @g_assertion_message_expr(ptr noundef null, ptr noundef @.str.1, i32 noundef 160, ptr noundef @__func__.wmem_array_index, ptr noundef @.str.5) #15
+  tail call void @g_assertion_message_expr(ptr noundef null, ptr noundef @.str.1, i32 noundef 160, ptr noundef @__func__.wmem_array_index, ptr noundef @.str.5) #13
   unreachable
 
 bb.c:                                             ; preds = %bb.a
@@ -269,7 +269,7 @@ bb.b:                                             ; preds = %bb.a
   %i.g = load i64, ptr %i.f, align 8              ; 2 uses
   %i.h = mul i64 %i.g, %i.e
   %i.i = getelementptr i8, ptr %i.d, i64 %i.h
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef align 1 %2, ptr noundef align 1 %i.i, i64 noundef %i.g, i1 noundef false) #14
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef align 1 %2, ptr noundef align 1 %i.i, i64 noundef %i.g, i1 noundef false) #12
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -277,8 +277,8 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   ret i32 %.0
 }
 
-; Function Attrs: nofree null_pointer_is_valid sspstrong uwtable
-define void @wmem_array_sort(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef captures(none) %1) local_unnamed_addr #7 {
+; Function Attrs: null_pointer_is_valid sspstrong uwtable
+define void @wmem_array_sort(ptr nofree noundef readonly captures(none) %0, ptr noundef captures(none) %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8
@@ -291,11 +291,11 @@ bb.a:
   ret void
 }
 
-; Function Attrs: nofree null_pointer_is_valid
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #8
+; Function Attrs: null_pointer_is_valid
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind null_pointer_is_valid sspstrong willreturn memory(argmem: read) uwtable
-define ptr @wmem_array_get_raw(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #9 {
+define ptr @wmem_array_get_raw(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #7 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8
@@ -303,7 +303,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind null_pointer_is_valid sspstrong willreturn memory(argmem: read) uwtable
-define i32 @wmem_array_get_count(ptr nofree noundef readonly captures(address_is_null) %0) local_unnamed_addr #9 {
+define i32 @wmem_array_get_count(ptr nofree noundef readonly captures(address_is_null) %0) local_unnamed_addr #7 {
 bb.a:
   %i.a = icmp eq ptr %0, null
   br i1 %i.a, label %bb.c, label %bb.b
@@ -319,7 +319,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind null_pointer_is_valid sspstrong willreturn memory(argmem: read) uwtable
-define ptr @wmem_array_get_allocator(ptr nofree noundef readonly captures(address_is_null) %0) local_unnamed_addr #9 {
+define ptr @wmem_array_get_allocator(ptr nofree noundef readonly captures(address_is_null) %0) local_unnamed_addr #7 {
 bb.a:
   %i.a = icmp eq ptr %0, null
   br i1 %i.a, label %bb.c, label %bb.b
@@ -353,7 +353,7 @@ bb.b:                                             ; preds = %bb.a
   %i.k = load ptr, ptr %0, align 8
   %i.l = getelementptr i8, ptr %0, i64 8
   %i.m = load ptr, ptr %i.l, align 8
-  %i.n = tail call ptr @wmem_realloc(ptr noundef %i.k, ptr noundef %i.m, i64 noundef %i.j) #13
+  %i.n = tail call ptr @wmem_realloc(ptr noundef %i.k, ptr noundef %i.m, i64 noundef %i.j) #11
   %i.o = load ptr, ptr %0, align 8
   tail call void @wmem_free(ptr noundef %i.o, ptr noundef nonnull %0)
   br label %bb.c
@@ -382,10 +382,10 @@ bb.a:
 declare i32 @llvm.umax.i32(i32, i32) #2
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #10
+declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #8
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
-declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #11
+declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #9
 
 attributes #0 = { null_pointer_is_valid sspstrong uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "probe-stack"="inline-asm" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { null_pointer_is_valid allocsize(1) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -394,15 +394,13 @@ attributes #3 = { null_pointer_is_valid "no-trapping-math"="true" "stack-protect
 attributes #4 = { null_pointer_is_valid allocsize(2) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { nofree norecurse nosync nounwind null_pointer_is_valid sspstrong memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "probe-stack"="inline-asm" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #6 = { noreturn null_pointer_is_valid "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { nofree null_pointer_is_valid sspstrong uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "probe-stack"="inline-asm" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #8 = { nofree null_pointer_is_valid "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #9 = { mustprogress nofree norecurse nosync nounwind null_pointer_is_valid sspstrong willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "probe-stack"="inline-asm" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #10 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #11 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #12 = { allocsize(1) }
-attributes #13 = { allocsize(2) }
-attributes #14 = { nounwind }
-attributes #15 = { noreturn }
+attributes #7 = { mustprogress nofree norecurse nosync nounwind null_pointer_is_valid sspstrong willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "probe-stack"="inline-asm" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #8 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
+attributes #9 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
+attributes #10 = { allocsize(1) }
+attributes #11 = { allocsize(2) }
+attributes #12 = { nounwind }
+attributes #13 = { noreturn }
 
 !llvm.module.flags = !{!0, !1, !2, !3, !4}
 !llvm.ident = !{!5}

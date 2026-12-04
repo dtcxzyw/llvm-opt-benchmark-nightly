@@ -13,7 +13,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind uwtable
 define dso_local ptr @ossl_ml_common_pkcs8_fmt_order(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3) local_unnamed_addr #0 !guid !18 {
 bb.a:
-  %i.a = tail call noalias ptr @CRYPTO_zalloc(i64 noundef 112, ptr noundef nonnull @.str.1, i32 noundef 45) #5 ; 20 uses
+  %i.a = tail call noalias ptr @CRYPTO_zalloc(i64 noundef 112, ptr noundef nonnull @.str.1, i32 noundef 45) #4 ; 20 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %bb.q, label %.preheader47.preheader
 
@@ -52,14 +52,14 @@ bb.a:
 .preheader:                                       ; preds = %.preheader47.preheader, %.loopexit
   %.039 = phi i32 [ %.1, %.loopexit ], [ 0, %.preheader47.preheader ] ; 5 uses
   %.0 = phi ptr [ %i.y, %.loopexit ], [ %3, %.preheader47.preheader ] ; 2 uses
-  %i.t = tail call i64 @strspn(ptr noundef nonnull %.0, ptr noundef nonnull @.str) #6
+  %i.t = tail call i64 @strspn(ptr noundef nonnull %.0, ptr noundef nonnull @.str) #5
   %i.u = getelementptr inbounds nuw i8, ptr %.0, i64 %i.t ; 9 uses
   %i.v = load i8, ptr %i.u, align 1, !tbaa !20
   %i.w = icmp eq i8 %i.v, 0
   br i1 %i.w, label %bb.o, label %bb.b
 
 bb.b:                                             ; preds = %.preheader
-  %i.x = tail call i64 @strcspn(ptr noundef nonnull %i.u, ptr noundef nonnull @.str) #6 ; 7 uses
+  %i.x = tail call i64 @strcspn(ptr noundef nonnull %i.u, ptr noundef nonnull @.str) #5 ; 7 uses
   %i.y = getelementptr inbounds nuw i8, ptr %i.u, i64 %i.x
   %i.z = load i32, ptr %i.c, align 8, !tbaa !16
   %i.aa = icmp sgt i32 %i.z, 0
@@ -68,7 +68,7 @@ bb.b:                                             ; preds = %.preheader
 bb.c:                                             ; preds = %bb.b
   %i.ab = load ptr, ptr %i.a, align 8, !tbaa !19
   %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !25
-  %i.ad = tail call i32 @OPENSSL_strncasecmp(ptr noundef %i.ac, ptr noundef nonnull %i.u, i64 noundef %i.x) #5
+  %i.ad = tail call i32 @OPENSSL_strncasecmp(ptr noundef %i.ac, ptr noundef nonnull %i.u, i64 noundef %i.x) #4
   %.not = icmp eq i32 %i.ad, 0
   br i1 %.not, label %bb.d, label %bb.e
 
@@ -87,7 +87,7 @@ bb.e:                                             ; preds = %bb.b, %bb.c
 bb.f:                                             ; preds = %bb.e
   %i.ai = load ptr, ptr %i.e, align 8, !tbaa !19
   %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !25
-  %i.ak = tail call i32 @OPENSSL_strncasecmp(ptr noundef %i.aj, ptr noundef nonnull %i.u, i64 noundef %i.x) #5
+  %i.ak = tail call i32 @OPENSSL_strncasecmp(ptr noundef %i.aj, ptr noundef nonnull %i.u, i64 noundef %i.x) #4
   %.not.1 = icmp eq i32 %i.ak, 0
   br i1 %.not.1, label %bb.d, label %bb.g
 
@@ -99,7 +99,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
 bb.h:                                             ; preds = %bb.g
   %i.an = load ptr, ptr %i.h, align 8, !tbaa !19
   %i.ao = load ptr, ptr %i.an, align 8, !tbaa !25
-  %i.ap = tail call i32 @OPENSSL_strncasecmp(ptr noundef %i.ao, ptr noundef nonnull %i.u, i64 noundef %i.x) #5
+  %i.ap = tail call i32 @OPENSSL_strncasecmp(ptr noundef %i.ao, ptr noundef nonnull %i.u, i64 noundef %i.x) #4
   %.not.2 = icmp eq i32 %i.ap, 0
   br i1 %.not.2, label %bb.d, label %bb.i
 
@@ -111,7 +111,7 @@ bb.i:                                             ; preds = %bb.h, %bb.g
 bb.j:                                             ; preds = %bb.i
   %i.as = load ptr, ptr %i.k, align 8, !tbaa !19
   %i.at = load ptr, ptr %i.as, align 8, !tbaa !25
-  %i.au = tail call i32 @OPENSSL_strncasecmp(ptr noundef %i.at, ptr noundef nonnull %i.u, i64 noundef %i.x) #5
+  %i.au = tail call i32 @OPENSSL_strncasecmp(ptr noundef %i.at, ptr noundef nonnull %i.u, i64 noundef %i.x) #4
   %.not.3 = icmp eq i32 %i.au, 0
   br i1 %.not.3, label %bb.d, label %bb.k
 
@@ -123,7 +123,7 @@ bb.k:                                             ; preds = %bb.j, %bb.i
 bb.l:                                             ; preds = %bb.k
   %i.ax = load ptr, ptr %i.n, align 8, !tbaa !19
   %i.ay = load ptr, ptr %i.ax, align 8, !tbaa !25
-  %i.az = tail call i32 @OPENSSL_strncasecmp(ptr noundef %i.ay, ptr noundef nonnull %i.u, i64 noundef %i.x) #5
+  %i.az = tail call i32 @OPENSSL_strncasecmp(ptr noundef %i.ay, ptr noundef nonnull %i.u, i64 noundef %i.x) #4
   %.not.4 = icmp eq i32 %i.az, 0
   br i1 %.not.4, label %bb.d, label %bb.m
 
@@ -135,7 +135,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k
 bb.n:                                             ; preds = %bb.m
   %i.bc = load ptr, ptr %i.q, align 8, !tbaa !19
   %i.bd = load ptr, ptr %i.bc, align 8, !tbaa !25
-  %i.be = tail call i32 @OPENSSL_strncasecmp(ptr noundef %i.bd, ptr noundef nonnull %i.u, i64 noundef %i.x) #5
+  %i.be = tail call i32 @OPENSSL_strncasecmp(ptr noundef %i.bd, ptr noundef nonnull %i.u, i64 noundef %i.x) #4
   %.not.5 = icmp eq i32 %i.be, 0
   br i1 %.not.5, label %bb.d, label %.loopexit
 
@@ -149,15 +149,15 @@ bb.o:                                             ; preds = %.preheader
   br i1 %i.bg, label %bb.p, label %.thread
 
 bb.p:                                             ; preds = %bb.o
-  tail call void @CRYPTO_free(ptr noundef nonnull %i.a, ptr noundef nonnull @.str.1, i32 noundef 82) #5
-  tail call void @ERR_new() #5
-  tail call void @ERR_set_debug(ptr noundef nonnull @.str.1, i32 noundef 83, ptr noundef nonnull @__func__.ossl_ml_common_pkcs8_fmt_order) #5
-  tail call void (i32, i32, ptr, ...) @ERR_set_error(i32 noundef 57, i32 noundef 245, ptr noundef nonnull @.str.2, ptr noundef %0, ptr noundef %2) #5
+  tail call void @CRYPTO_free(ptr noundef nonnull %i.a, ptr noundef nonnull @.str.1, i32 noundef 82) #4
+  tail call void @ERR_new() #4
+  tail call void @ERR_set_debug(ptr noundef nonnull @.str.1, i32 noundef 83, ptr noundef nonnull @__func__.ossl_ml_common_pkcs8_fmt_order) #4
+  tail call void (i32, i32, ptr, ...) @ERR_set_error(i32 noundef 57, i32 noundef 245, ptr noundef nonnull @.str.2, ptr noundef %0, ptr noundef %2) #4
   br label %bb.q
 
 .thread:                                          ; preds = %.loopexit, %bb.o
   %.246 = phi i32 [ %.039, %bb.o ], [ %.1, %.loopexit ]
-  tail call void @qsort(ptr noundef nonnull %i.a, i64 noundef 6, i64 noundef 16, ptr noundef nonnull @pref_cmp) #5
+  tail call void @qsort(ptr noundef nonnull %i.a, i64 noundef 6, i64 noundef 16, ptr noundef nonnull @pref_cmp) #4
   %i.bh = sext i32 %.246 to i64
   %i.bi = getelementptr inbounds [16 x i8], ptr %i.a, i64 %i.bh
   store ptr null, ptr %i.bi, align 8, !tbaa !19
@@ -186,11 +186,10 @@ declare void @ERR_set_debug(ptr noundef, i32 noundef, ptr noundef) local_unnamed
 
 declare void @ERR_set_error(i32 noundef, i32 noundef, ptr noundef, ...) local_unnamed_addr #1
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #3
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #1
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define internal i32 @pref_cmp(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #4 !guid !27 {
+define internal i32 @pref_cmp(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #3 !guid !27 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load i32, ptr %i.a, align 8, !tbaa !16   ; 3 uses
@@ -208,10 +207,9 @@ bb.a:
 attributes #0 = { nounwind uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #2 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #3 = { nofree "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #4 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #5 = { nounwind }
-attributes #6 = { nounwind willreturn memory(read) }
+attributes #3 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #4 = { nounwind }
+attributes #5 = { nounwind willreturn memory(read) }
 
 !llvm.module.flags = !{!0, !1, !2, !3}
 !llvm.ident = !{!4}

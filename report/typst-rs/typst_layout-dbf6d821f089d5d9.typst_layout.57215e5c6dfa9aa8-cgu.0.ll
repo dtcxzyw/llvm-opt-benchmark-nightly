@@ -205,7 +205,7 @@ bb.dw:                                            ; preds = %bb.du
 bb.dx:                                            ; preds = %bb.du
   br label %bb.dy
 
-bb.dy:                                            ; preds = %bb.du, %bb.dx, %bb.dw
+bb.dy:                                            ; preds = %bb.dx, %bb.dw, %bb.du
   %.sroa.0141.0.i = phi double [ 0.000000e+00, %bb.dw ], [ %spec.store.select20.i, %bb.dx ], [ %i.nc, %bb.du ]
   %i.pd = fadd double %.sroa.7124.0.copyload, %.sroa.0141.0.i ; 2 uses
   %.inv168.i = fcmp ord double %i.pd, 0.000000e+00
@@ -608,7 +608,7 @@ bb.at:                                            ; preds = %bb.au
   invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtNtCs1xwejQucwHj_5alloc3vec9into_iter8IntoIterTRNtNtNtCs7tN9tvpkfrg_12typst_layout4flow7collect11PlacedChildNtNtNtCsdaEETE4DqmE_13typst_library6layout5frame5FrameEEEB1x_(ptr noalias nofree noundef align 8 dereferenceable(32) %i.f) #53
           to label %bb.z unwind label %bb.aq
 
-bb.au:                                            ; preds = %bb.ag, %bb.ar, %bb.as
+bb.au:                                            ; preds = %bb.ar, %bb.as, %bb.ag
   %.sroa.089.0 = phi double [ 0.000000e+00, %bb.ar ], [ %i.gx, %bb.as ], [ %spec.store.select13, %bb.ag ]
   %.sroa.48.0..sroa.04.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.04.0.copyload, i64 8
   %.sroa.59.0..sroa.04.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.04.0.copyload, i64 16
@@ -666,7 +666,7 @@ bb.ay:                                            ; preds = %bb.az
   invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtNtCs1xwejQucwHj_5alloc3vec9into_iter8IntoIterTRNtNtNtCs7tN9tvpkfrg_12typst_layout4flow7collect11PlacedChildNtNtNtCsdaEETE4DqmE_13typst_library6layout5frame5FrameEEEB1x_(ptr noalias nofree noundef align 8 dereferenceable(32) %i.i) #53
           to label %bb.z unwind label %bb.aq
 
-bb.az:                                            ; preds = %bb.y, %bb.aw, %bb.ax
+bb.az:                                            ; preds = %bb.aw, %bb.ax, %bb.y
   %.sroa.058.0 = phi double [ 0.000000e+00, %bb.aw ], [ %i.hu, %bb.ax ], [ %spec.store.select18, %bb.y ]
   %.sroa.4.0..sroa.0.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload, i64 8
   %.sroa.53.0..sroa.0.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload, i64 16

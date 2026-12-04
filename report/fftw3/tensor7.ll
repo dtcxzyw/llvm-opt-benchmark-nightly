@@ -12,18 +12,18 @@ define dso_local range(i32 -1, 2) i32 @fftw_dimcmp(ptr nofree noundef readonly c
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load i64, ptr %i.a, align 8, !tbaa !14
-  %i.c = tail call i64 @fftw_iabs(i64 noundef %i.b) #7 ; 3 uses
+  %i.c = tail call i64 @fftw_iabs(i64 noundef %i.b) #6 ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.e = load i64, ptr %i.d, align 8, !tbaa !14
-  %i.f = tail call i64 @fftw_iabs(i64 noundef %i.e) #7 ; 3 uses
+  %i.f = tail call i64 @fftw_iabs(i64 noundef %i.e) #6 ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.h = load i64, ptr %i.g, align 8, !tbaa !15
-  %i.i = tail call i64 @fftw_iabs(i64 noundef %i.h) #7 ; 3 uses
+  %i.i = tail call i64 @fftw_iabs(i64 noundef %i.h) #6 ; 3 uses
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.k = load i64, ptr %i.j, align 8, !tbaa !15
-  %i.l = tail call i64 @fftw_iabs(i64 noundef %i.k) #7 ; 3 uses
-  %i.m = tail call i64 @fftw_imin(i64 noundef %i.c, i64 noundef %i.i) #7 ; 2 uses
-  %i.n = tail call i64 @fftw_imin(i64 noundef %i.f, i64 noundef %i.l) #7 ; 2 uses
+  %i.l = tail call i64 @fftw_iabs(i64 noundef %i.k) #6 ; 3 uses
+  %i.m = tail call i64 @fftw_imin(i64 noundef %i.c, i64 noundef %i.i) #6 ; 2 uses
+  %i.n = tail call i64 @fftw_imin(i64 noundef %i.f, i64 noundef %i.l) #6 ; 2 uses
   %.not = icmp eq i64 %i.m, %i.n
   br i1 %.not, label %bb.c, label %bb.b
 
@@ -163,7 +163,7 @@ bb.c:                                             ; preds = %bb.c, %.epil.prehea
 
 ._crit_edge.i:                                    ; preds = %._crit_edge.i.loopexit.unr-lcssa, %bb.c, %bb.a
   %.0.lcssa.i = phi i32 [ 0, %bb.a ], [ %spec.select.i.7, %._crit_edge.i.loopexit.unr-lcssa ], [ %spec.select.i.epil, %bb.c ]
-  %i.am = tail call ptr @fftw_mktensor(i32 noundef %.0.lcssa.i) #7 ; 4 uses
+  %i.am = tail call ptr @fftw_mktensor(i32 noundef %.0.lcssa.i) #6 ; 4 uses
   %i.an = load i32, ptr %0, align 8, !tbaa !18    ; 2 uses
   %i.ao = icmp sgt i32 %i.an, 0
   br i1 %i.ao, label %.lr.ph24.i, label %really_compress.exit
@@ -206,7 +206,7 @@ really_compress.exit:                             ; preds = %bb.f, %._crit_edge.
 bb.g:                                             ; preds = %really_compress.exit
   %i.bc = getelementptr inbounds nuw i8, ptr %i.am, i64 8
   %i.bd = zext nneg i32 %i.ba to i64
-  tail call void @qsort(ptr noundef nonnull %i.bc, i64 noundef %i.bd, i64 noundef 24, ptr noundef nonnull @fftw_dimcmp) #7
+  tail call void @qsort(ptr noundef nonnull %i.bc, i64 noundef %i.bd, i64 noundef 24, ptr noundef nonnull @fftw_dimcmp) #6
   br label %canonicalize.exit
 
 canonicalize.exit:                                ; preds = %really_compress.exit, %bb.g
@@ -216,12 +216,12 @@ canonicalize.exit:                                ; preds = %really_compress.exi
 ; Function Attrs: nounwind uwtable
 define dso_local ptr @fftw_tensor_compress_contiguous(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call i64 @fftw_tensor_sz(ptr noundef %0) #7
+  %i.a = tail call i64 @fftw_tensor_sz(ptr noundef %0) #6
   %i.b = icmp eq i64 %i.a, 0
   br i1 %i.b, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = tail call ptr @fftw_mktensor(i32 noundef 2147483647) #7
+  %i.c = tail call ptr @fftw_mktensor(i32 noundef 2147483647) #6
   br label %canonicalize.exit
 
 bb.c:                                             ; preds = %bb.a
@@ -323,7 +323,7 @@ bb.e:                                             ; preds = %bb.e, %.epil.prehea
 
 ._crit_edge.i:                                    ; preds = %._crit_edge.i.loopexit.unr-lcssa, %bb.e, %bb.c
   %.0.lcssa.i = phi i32 [ 0, %bb.c ], [ %spec.select.i.7, %._crit_edge.i.loopexit.unr-lcssa ], [ %spec.select.i.epil, %bb.e ]
-  %i.ap = tail call ptr @fftw_mktensor(i32 noundef %.0.lcssa.i) #7 ; 8 uses
+  %i.ap = tail call ptr @fftw_mktensor(i32 noundef %.0.lcssa.i) #6 ; 8 uses
   %i.aq = load i32, ptr %0, align 8, !tbaa !18    ; 2 uses
   %i.ar = icmp sgt i32 %i.aq, 0
   br i1 %i.ar, label %.lr.ph24.i, label %really_compress.exit
@@ -366,7 +366,7 @@ really_compress.exit:                             ; preds = %bb.h, %._crit_edge.
 bb.i:                                             ; preds = %really_compress.exit
   %i.bf = getelementptr inbounds nuw i8, ptr %i.ap, i64 8 ; 6 uses
   %i.bg = zext nneg i32 %i.bd to i64
-  tail call void @qsort(ptr noundef nonnull %i.bf, i64 noundef %i.bg, i64 noundef 24, ptr noundef nonnull @compare_by_istride) #7
+  tail call void @qsort(ptr noundef nonnull %i.bf, i64 noundef %i.bg, i64 noundef 24, ptr noundef nonnull @compare_by_istride) #6
   %i.bh = load i32, ptr %i.ap, align 8, !tbaa !18 ; 3 uses
   %i.bi = icmp sgt i32 %i.bh, 1
   br i1 %i.bi, label %.lr.ph.preheader, label %._crit_edge
@@ -475,7 +475,7 @@ strides_contig.exit.thread.epil:                  ; preds = %strides_contig.exit
 
 ._crit_edge:                                      ; preds = %strides_contig.exit.thread.epil, %._crit_edge.loopexit.unr-lcssa, %bb.i
   %.0.lcssa = phi i32 [ 1, %bb.i ], [ %i.cp, %._crit_edge.loopexit.unr-lcssa ], [ %i.df, %strides_contig.exit.thread.epil ]
-  %i.dg = tail call ptr @fftw_mktensor(i32 noundef %.0.lcssa) #7 ; 4 uses
+  %i.dg = tail call ptr @fftw_mktensor(i32 noundef %.0.lcssa) #6 ; 4 uses
   %i.dh = getelementptr inbounds nuw i8, ptr %i.dg, i64 8 ; 4 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.dh, ptr noundef nonnull align 8 dereferenceable(24) %i.bf, i64 24, i1 false), !tbaa.struct !22
   %i.di = load i32, ptr %i.ap, align 8, !tbaa !18 ; 2 uses
@@ -535,14 +535,14 @@ bb.k:                                             ; preds = %bb.j, %strides_cont
   br i1 %i.ek, label %.lr.ph57, label %._crit_edge58, !llvm.loop !26
 
 ._crit_edge58:                                    ; preds = %bb.k, %._crit_edge
-  tail call void @fftw_tensor_destroy(ptr noundef nonnull %i.ap) #7
+  tail call void @fftw_tensor_destroy(ptr noundef nonnull %i.ap) #6
   %i.el = load i32, ptr %i.dg, align 8, !tbaa !18 ; 2 uses
   %i.em = icmp sgt i32 %i.el, 1
   br i1 %i.em, label %bb.l, label %canonicalize.exit
 
 bb.l:                                             ; preds = %._crit_edge58
   %i.en = zext nneg i32 %i.el to i64
-  tail call void @qsort(ptr noundef nonnull %i.dh, i64 noundef %i.en, i64 noundef 24, ptr noundef nonnull @fftw_dimcmp) #7
+  tail call void @qsort(ptr noundef nonnull %i.dh, i64 noundef %i.en, i64 noundef 24, ptr noundef nonnull @fftw_dimcmp) #6
   br label %canonicalize.exit
 
 canonicalize.exit:                                ; preds = %bb.l, %._crit_edge58, %really_compress.exit, %bb.b
@@ -554,35 +554,34 @@ declare i64 @fftw_tensor_sz(ptr noundef) local_unnamed_addr #1
 
 declare ptr @fftw_mktensor(i32 noundef) local_unnamed_addr #1
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #2
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
 define internal range(i32 -1, 2) i32 @compare_by_istride(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load i64, ptr %i.a, align 8, !tbaa !14
-  %i.c = tail call i64 @fftw_iabs(i64 noundef %i.b) #7
+  %i.c = tail call i64 @fftw_iabs(i64 noundef %i.b) #6
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.e = load i64, ptr %i.d, align 8, !tbaa !14
-  %i.f = tail call i64 @fftw_iabs(i64 noundef %i.e) #7
+  %i.f = tail call i64 @fftw_iabs(i64 noundef %i.e) #6
   %.0.i = tail call i32 @llvm.scmp.i32.i64(i64 %i.f, i64 %i.c)
   ret i32 %.0.i
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
-declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #3
+declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #2
 
 declare void @fftw_tensor_destroy(ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
 define dso_local void @fftw_tensor_split(ptr noundef %0, ptr nofree noundef writeonly captures(none) initializes((0, 8)) %1, i32 noundef %2, ptr nofree noundef writeonly captures(none) initializes((0, 8)) %3) local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call ptr @fftw_tensor_copy_sub(ptr noundef %0, i32 noundef 0, i32 noundef %2) #7
+  %i.a = tail call ptr @fftw_tensor_copy_sub(ptr noundef %0, i32 noundef 0, i32 noundef %2) #6
   store ptr %i.a, ptr %1, align 8, !tbaa !28
   %i.b = load i32, ptr %0, align 8, !tbaa !18
   %i.c = sub nsw i32 %i.b, %2
-  %i.d = tail call ptr @fftw_tensor_copy_sub(ptr noundef nonnull %0, i32 noundef %2, i32 noundef %i.c) #7
+  %i.d = tail call ptr @fftw_tensor_copy_sub(ptr noundef nonnull %0, i32 noundef %2, i32 noundef %i.c) #6
   store ptr %i.d, ptr %3, align 8, !tbaa !28
   ret void
 }
@@ -590,7 +589,7 @@ bb.a:
 declare ptr @fftw_tensor_copy_sub(ptr noundef, i32 noundef, i32 noundef) local_unnamed_addr #1
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: read) uwtable
-define dso_local range(i32 0, 2) i32 @fftw_tensor_equal(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #4 {
+define dso_local range(i32 0, 2) i32 @fftw_tensor_equal(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #3 {
 bb.a:
   %i.a = load i32, ptr %0, align 8, !tbaa !18     ; 4 uses
   %i.b = load i32, ptr %1, align 8, !tbaa !18
@@ -649,9 +648,9 @@ bb.f:                                             ; preds = %bb.e
 ; Function Attrs: nounwind uwtable
 define dso_local range(i32 0, 2) i32 @fftw_tensor_inplace_locations(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call ptr @fftw_tensor_append(ptr noundef %0, ptr noundef %1) #7 ; 3 uses
-  %i.b = tail call ptr @fftw_tensor_copy_inplace(ptr noundef %i.a, i32 noundef 0) #7 ; 2 uses
-  %i.c = tail call ptr @fftw_tensor_copy_inplace(ptr noundef %i.a, i32 noundef 1) #7 ; 2 uses
+  %i.a = tail call ptr @fftw_tensor_append(ptr noundef %0, ptr noundef %1) #6 ; 3 uses
+  %i.b = tail call ptr @fftw_tensor_copy_inplace(ptr noundef %i.a, i32 noundef 0) #6 ; 2 uses
+  %i.c = tail call ptr @fftw_tensor_copy_inplace(ptr noundef %i.a, i32 noundef 1) #6 ; 2 uses
   %i.d = tail call ptr @fftw_tensor_compress_contiguous(ptr noundef %i.b) ; 3 uses
   %i.e = tail call ptr @fftw_tensor_compress_contiguous(ptr noundef %i.c) ; 3 uses
   %i.f = load i32, ptr %i.d, align 8, !tbaa !18   ; 4 uses
@@ -705,8 +704,8 @@ bb.f:                                             ; preds = %bb.e
 
 fftw_tensor_equal.exit:                           ; preds = %bb.c, %bb.d, %bb.e, %bb.f, %bb.a, %bb.b, %.preheader.i
   %.1.i = phi i32 [ 1, %bb.b ], [ 0, %bb.a ], [ 1, %.preheader.i ], [ 0, %bb.f ], [ 1, %bb.c ], [ 0, %bb.d ], [ 0, %bb.e ]
-  tail call void @fftw_tensor_destroy(ptr noundef %i.a) #7
-  tail call void @fftw_tensor_destroy4(ptr noundef %i.b, ptr noundef %i.c, ptr noundef nonnull %i.d, ptr noundef nonnull %i.e) #7
+  tail call void @fftw_tensor_destroy(ptr noundef %i.a) #6
+  tail call void @fftw_tensor_destroy4(ptr noundef %i.b, ptr noundef %i.c, ptr noundef nonnull %i.d, ptr noundef nonnull %i.e) #6
   ret i32 %.1.i
 }
 
@@ -717,19 +716,18 @@ declare ptr @fftw_tensor_copy_inplace(ptr noundef, i32 noundef) local_unnamed_ad
 declare void @fftw_tensor_destroy4(ptr noundef, ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare range(i32 -1, 2) i32 @llvm.scmp.i32.i64(i64, i64) #5
+declare range(i32 -1, 2) i32 @llvm.scmp.i32.i64(i64, i64) #4
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #6
+declare void @llvm.assume(i1 noundef) #5
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="icelake-server" }
 attributes #1 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="icelake-server" }
-attributes #2 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="icelake-server" }
-attributes #3 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #4 = { nofree norecurse nosync nounwind memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="icelake-server" }
-attributes #5 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #6 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #7 = { nounwind }
+attributes #2 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
+attributes #3 = { nofree norecurse nosync nounwind memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="icelake-server" }
+attributes #4 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #5 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #6 = { nounwind }
 
 !llvm.module.flags = !{!3, !4, !5}
 !llvm.ident = !{!6}

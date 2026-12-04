@@ -205,7 +205,7 @@ vector.ph:                                        ; preds = %bb.ai
   %i.ev = icmp eq i64 %i.eu, 0
   %i.ew = select i1 %i.ev, i64 4, i64 %i.eu
   %n.vec = sub nsw i64 %i.et, %i.ew               ; 3 uses
-  %i.ex = shl i64 %n.vec, 3
+  %i.ex = shl nsw i64 %n.vec, 3
   %i.ey = getelementptr i8, ptr %i.dn, i64 %i.ex
   br label %vector.body
 
@@ -608,7 +608,7 @@ vector.ph143:                                     ; preds = %bb.bj
   %i.jt = icmp eq i64 %i.js, 0
   %i.ju = select i1 %i.jt, i64 4, i64 %i.js
   %n.vec144 = sub nsw i64 %i.jr, %i.ju            ; 3 uses
-  %i.jv = shl i64 %n.vec144, 3
+  %i.jv = shl nsw i64 %n.vec144, 3
   %i.jw = getelementptr i8, ptr %i.ik, i64 %i.jv
   br label %vector.body145
 

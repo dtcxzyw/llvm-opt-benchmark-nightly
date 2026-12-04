@@ -202,8 +202,8 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not25, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  tail call void @_TIFFfreeExt(ptr noundef nonnull %0, ptr noundef nonnull %i.k) #11
-  tail call void @_TIFFfreeExt(ptr noundef nonnull %0, ptr noundef nonnull %i.i) #11
+  tail call void @_TIFFfreeExt(ptr noundef nonnull %0, ptr noundef nonnull %i.k) #10
+  tail call void @_TIFFfreeExt(ptr noundef nonnull %0, ptr noundef nonnull %i.i) #10
   %.pre = load i64, ptr %i.c, align 8, !tbaa !29
   br label %bb.f
 
@@ -216,7 +216,7 @@ bb.f:                                             ; preds = %bb.c, %bb.d, %bb.e,
 
 ._crit_edge:                                      ; preds = %bb.f
   %.pre28 = load ptr, ptr %i.a, align 8, !tbaa !28
-  tail call void @_TIFFfreeExt(ptr noundef nonnull %0, ptr noundef %.pre28) #11
+  tail call void @_TIFFfreeExt(ptr noundef nonnull %0, ptr noundef %.pre28) #10
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
   br label %bb.g
 
@@ -230,7 +230,7 @@ bb.g:                                             ; preds = %._crit_edge, %bb.b,
   br i1 %.not23, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %bb.g
-  tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str, ptr noundef nonnull @.str.1) #11
+  tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str, ptr noundef nonnull @.str.1) #10
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
@@ -266,12 +266,12 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.f = zext i32 %2 to i64
   %i.g = add i64 %i.e, %i.f
-  %i.h = tail call ptr @_TIFFCheckRealloc(ptr noundef nonnull %0, ptr noundef nonnull %i.c, i64 noundef %i.g, i64 noundef 8, ptr noundef nonnull @_TIFFMergeFields.reason) #11
+  %i.h = tail call ptr @_TIFFCheckRealloc(ptr noundef nonnull %0, ptr noundef nonnull %i.c, i64 noundef %i.g, i64 noundef 8, ptr noundef nonnull @_TIFFMergeFields.reason) #10
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.b, %bb.a
   %i.i = zext i32 %2 to i64
-  %i.j = tail call ptr @_TIFFCheckMalloc(ptr noundef nonnull %0, i64 noundef %i.i, i64 noundef 8, ptr noundef nonnull @_TIFFMergeFields.reason) #11
+  %i.j = tail call ptr @_TIFFCheckMalloc(ptr noundef nonnull %0, i64 noundef %i.i, i64 noundef 8, ptr noundef nonnull @_TIFFMergeFields.reason) #10
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
@@ -293,7 +293,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
 bb.f:                                             ; preds = %bb.e
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 1240
   store i64 0, ptr %i.l, align 8, !tbaa !29
-  tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef nonnull %0, ptr noundef nonnull @_TIFFMergeFields.module, ptr noundef nonnull @.str.2) #11
+  tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef nonnull %0, ptr noundef nonnull @_TIFFMergeFields.module, ptr noundef nonnull @.str.2) #10
   br label %bb.j
 
 bb.g:                                             ; preds = %.lr.ph, %TIFFFindField.exit.thread
@@ -356,7 +356,7 @@ TIFFFindField.exit.thread:                        ; preds = %bb.h, %TIFFFindFiel
 ._crit_edge:                                      ; preds = %TIFFFindField.exit.thread, %.preheader
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 1240
   %i.af = load i64, ptr %i.ae, align 8, !tbaa !29
-  tail call void @qsort(ptr noundef nonnull %storemerge, i64 noundef %i.af, i64 noundef 8, ptr noundef nonnull @tagCompare) #11
+  tail call void @qsort(ptr noundef nonnull %storemerge, i64 noundef %i.af, i64 noundef 8, ptr noundef nonnull @tagCompare) #10
   br label %bb.j
 
 bb.j:                                             ; preds = %._crit_edge, %bb.f
@@ -480,11 +480,10 @@ bb.l:                                             ; preds = %bb.c, %bb.d, %bb.e,
   ret ptr %.0
 }
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #5
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define internal i32 @tagCompare(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #6 {
+define internal i32 @tagCompare(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #5 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !30     ; 2 uses
   %i.b = load ptr, ptr %1, align 8, !tbaa !30     ; 2 uses
@@ -515,10 +514,10 @@ bb.e:                                             ; preds = %bb.d, %bb.c, %bb.b
 }
 
 ; Function Attrs: nofree nounwind uwtable
-define dso_local void @_TIFFPrintFieldInfo(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef captures(none) %1) local_unnamed_addr #7 {
+define dso_local void @_TIFFPrintFieldInfo(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef captures(none) %1) local_unnamed_addr #6 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !47
-  %i.b = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %1, ptr noundef nonnull @.str.3, ptr noundef %i.a) #11 ; 0 uses
+  %i.b = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %1, ptr noundef nonnull @.str.3, ptr noundef %i.a) #10 ; 0 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 1240 ; 2 uses
   %i.d = load i64, ptr %i.c, align 8, !tbaa !29
   %.not19 = icmp eq i64 %i.d, 0
@@ -557,7 +556,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.ab = select i1 %.not17, ptr @.str.6, ptr @.str.5
   %i.ac = getelementptr inbounds nuw i8, ptr %i.i, i64 24
   %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !32
-  %i.ae = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %1, ptr noundef nonnull @.str.4, i32 noundef %.018, i64 noundef %i.k, i32 noundef %i.n, i32 noundef %i.q, i32 noundef %i.s, i32 noundef %i.v, ptr noundef nonnull %i.y, ptr noundef nonnull %i.ab, ptr noundef %i.ad) #11 ; 0 uses
+  %i.ae = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %1, ptr noundef nonnull @.str.4, i32 noundef %.018, i64 noundef %i.k, i32 noundef %i.n, i32 noundef %i.q, i32 noundef %i.s, i32 noundef %i.v, ptr noundef nonnull %i.y, ptr noundef nonnull %i.ab, ptr noundef %i.ad) #10 ; 0 uses
   %i.af = add i32 %.018, 1                        ; 2 uses
   %i.ag = zext i32 %i.af to i64                   ; 2 uses
   %i.ah = load i64, ptr %i.c, align 8, !tbaa !29
@@ -569,7 +568,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
 }
 
 ; Function Attrs: nofree nounwind
-declare noundef i32 @fprintf(ptr noundef captures(none), ptr noundef readonly captures(none), ...) local_unnamed_addr #8
+declare noundef i32 @fprintf(ptr noundef captures(none), ptr noundef readonly captures(none), ...) local_unnamed_addr #7
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
 define dso_local range(i32 0, 9) i32 @TIFFDataWidth(i32 noundef %0) local_unnamed_addr #0 {
@@ -639,7 +638,7 @@ bb.c:                                             ; preds = %bb.b, %switch.looku
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #9
+declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #8
 
 ; Function Attrs: nounwind uwtable
 define dso_local ptr @TIFFFieldWithTag(ptr noundef %0, i32 noundef %1) local_unnamed_addr #1 {
@@ -695,7 +694,7 @@ TIFFFindField.exit:                               ; preds = %.lr.ph.i.us.i
   br label %TIFFFindField.exit.thread9
 
 TIFFFindField.exit.thread:                        ; preds = %bb.c, %TIFFFindField.exit.thread12
-  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.7, ptr noundef nonnull @.str.8, i32 noundef %1) #11
+  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.7, ptr noundef nonnull @.str.8, i32 noundef %1) #10
   br label %TIFFFindField.exit.thread9
 
 TIFFFindField.exit.thread9:                       ; preds = %bb.b, %TIFFFindField.exit, %TIFFFindField.exit.thread
@@ -716,7 +715,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !32
-  %i.e = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.d, ptr noundef nonnull readonly dereferenceable(1) %1) #12
+  %i.e = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.d, ptr noundef nonnull readonly dereferenceable(1) %1) #11
   %i.f = icmp eq i32 %i.e, 0
   br i1 %i.f, label %_TIFFFindFieldByName.exit.thread10, label %bb.c
 
@@ -739,7 +738,7 @@ bb.d:                                             ; preds = %bb.c
   %i.l = load ptr, ptr %.08.i.i, align 8, !tbaa !30 ; 3 uses
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 24
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !32
-  %i.o = tail call i32 @strcmp(ptr noundef nonnull readonly dereferenceable(1) %1, ptr noundef nonnull dereferenceable(1) %i.n) #12
+  %i.o = tail call i32 @strcmp(ptr noundef nonnull readonly dereferenceable(1) %1, ptr noundef nonnull dereferenceable(1) %i.n) #11
   %.not.i.i.i = icmp eq i32 %i.o, 0
   br i1 %.not.i.i.i, label %_TIFFFindFieldByName.exit, label %tagNameCompare.exit.thread5.i.i
 
@@ -757,7 +756,7 @@ _TIFFFindFieldByName.exit:                        ; preds = %.lr.ph.i.i
   br label %_TIFFFindFieldByName.exit.thread10
 
 _TIFFFindFieldByName.exit.thread:                 ; preds = %bb.c, %_TIFFFindFieldByName.exit.thread13
-  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.10, ptr noundef %1) #11
+  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.10, ptr noundef %1) #10
   br label %_TIFFFindFieldByName.exit.thread10
 
 _TIFFFindFieldByName.exit.thread10:               ; preds = %bb.b, %_TIFFFindFieldByName.exit, %_TIFFFindFieldByName.exit.thread
@@ -943,12 +942,12 @@ TIFFFindField.exit.thread:                        ; preds = %bb.c, %bb.d, %TIFFF
 ; Function Attrs: nounwind uwtable
 define dso_local ptr @_TIFFCreateAnonField(ptr noundef %0, i32 noundef %1, i32 noundef %2) local_unnamed_addr #1 {
 bb.a:
-  %i.a = tail call ptr @_TIFFmallocExt(ptr noundef %0, i64 noundef 40) #11 ; 15 uses
+  %i.a = tail call ptr @_TIFFmallocExt(ptr noundef %0, i64 noundef 40) #10 ; 15 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %bb.f, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @_TIFFmemset(ptr noundef nonnull %i.a, i32 noundef 0, i64 noundef 40) #11
+  tail call void @_TIFFmemset(ptr noundef nonnull %i.a, i32 noundef 0, i64 noundef 40) #10
   store i32 %1, ptr %i.a, align 8, !tbaa !39
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 4
   store i16 -3, ptr %i.c, align 4, !tbaa !41
@@ -979,18 +978,18 @@ bb.c:                                             ; preds = %bb.b, %switch.looku
   store i8 1, ptr %i.k, align 2, !tbaa !43
   %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 23
   store i8 1, ptr %i.l, align 1, !tbaa !44
-  %i.m = tail call ptr @_TIFFmallocExt(ptr noundef %0, i64 noundef 32) #11 ; 3 uses
+  %i.m = tail call ptr @_TIFFmallocExt(ptr noundef %0, i64 noundef 32) #10 ; 3 uses
   %i.n = icmp eq ptr %i.m, null
   br i1 %i.n, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  tail call void @_TIFFfreeExt(ptr noundef %0, ptr noundef nonnull %i.a) #11
+  tail call void @_TIFFfreeExt(ptr noundef %0, ptr noundef nonnull %i.a) #10
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.c
   %i.o = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   store ptr null, ptr %i.o, align 8, !tbaa !46
-  %i.p = tail call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.m, i64 noundef 32, ptr noundef nonnull @.str.11, i32 noundef %1) #11 ; 0 uses
+  %i.p = tail call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.m, i64 noundef 32, ptr noundef nonnull @.str.11, i32 noundef %1) #10 ; 0 uses
   %i.q = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   store ptr %i.m, ptr %i.q, align 8, !tbaa !32
   br label %bb.f
@@ -1005,7 +1004,7 @@ declare ptr @_TIFFmallocExt(ptr noundef, i64 noundef) local_unnamed_addr #3
 declare void @_TIFFmemset(ptr noundef, i32 noundef, i64 noundef) local_unnamed_addr #3
 
 ; Function Attrs: nofree nounwind
-declare noundef i32 @snprintf(ptr noalias noundef writeonly captures(none), i64 noundef, ptr noundef readonly captures(none), ...) local_unnamed_addr #8
+declare noundef i32 @snprintf(ptr noalias noundef writeonly captures(none), i64 noundef, ptr noundef readonly captures(none), ...) local_unnamed_addr #7
 
 ; Function Attrs: nounwind uwtable
 define dso_local range(i32 -1, 1) i32 @TIFFMergeFieldInfo(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2) local_unnamed_addr #1 {
@@ -1019,12 +1018,12 @@ bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 1288 ; 2 uses
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !50
   %i.e = add i64 %i.b, 1
-  %i.f = tail call ptr @_TIFFCheckRealloc(ptr noundef nonnull %0, ptr noundef %i.d, i64 noundef %i.e, i64 noundef 24, ptr noundef nonnull @TIFFMergeFieldInfo.reason) #11 ; 2 uses
+  %i.f = tail call ptr @_TIFFCheckRealloc(ptr noundef nonnull %0, ptr noundef %i.d, i64 noundef %i.e, i64 noundef 24, ptr noundef nonnull @TIFFMergeFieldInfo.reason) #10 ; 2 uses
   store ptr %i.f, ptr %i.c, align 8, !tbaa !50
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  %i.g = tail call ptr @_TIFFCheckMalloc(ptr noundef nonnull %0, i64 noundef 1, i64 noundef 24, ptr noundef nonnull @TIFFMergeFieldInfo.reason) #11 ; 2 uses
+  %i.g = tail call ptr @_TIFFCheckMalloc(ptr noundef nonnull %0, i64 noundef 1, i64 noundef 24, ptr noundef nonnull @TIFFMergeFieldInfo.reason) #10 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 1288
   store ptr %i.g, ptr %i.h, align 8, !tbaa !50
   br label %bb.d
@@ -1035,7 +1034,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   br i1 %.not100, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
-  tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFMergeFieldInfo.module, ptr noundef nonnull @.str.2) #11
+  tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFMergeFieldInfo.module, ptr noundef nonnull @.str.2) #10
   br label %bb.t
 
 bb.f:                                             ; preds = %bb.d
@@ -1050,7 +1049,7 @@ bb.f:                                             ; preds = %bb.d
   %i.o = getelementptr inbounds nuw i8, ptr %i.m, i64 8
   store i32 %2, ptr %i.o, align 8, !tbaa !37
   %i.p = zext i32 %2 to i64                       ; 2 uses
-  %i.q = tail call ptr @_TIFFCheckMalloc(ptr noundef nonnull %0, i64 noundef %i.p, i64 noundef 40, ptr noundef nonnull @TIFFMergeFieldInfo.reason) #11 ; 4 uses
+  %i.q = tail call ptr @_TIFFCheckMalloc(ptr noundef nonnull %0, i64 noundef %i.p, i64 noundef 40, ptr noundef nonnull @TIFFMergeFieldInfo.reason) #10 ; 4 uses
   %i.r = load ptr, ptr %i.j, align 8, !tbaa !50
   %i.s = getelementptr inbounds nuw [24 x i8], ptr %i.r, i64 %i.k
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 16
@@ -1063,7 +1062,7 @@ bb.f:                                             ; preds = %bb.d
   br i1 %.not110, label %._crit_edge, label %.lr.ph
 
 bb.g:                                             ; preds = %bb.f
-  tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFMergeFieldInfo.module, ptr noundef nonnull @.str.2) #11
+  tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFMergeFieldInfo.module, ptr noundef nonnull @.str.2) #10
   br label %bb.t
 
 .lr.ph:                                           ; preds = %.preheader, %_TIFFSetGetType.exit
@@ -1084,7 +1083,7 @@ bb.g:                                             ; preds = %bb.f
 split:                                            ; preds = %.lr.ph
   %i.aa = sext i16 %i.x to i32
   %i.ab = sext i16 %.pre to i32
-  tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFMergeFieldInfo.module, ptr noundef nonnull @.str.12, i32 noundef %i.aa, i32 noundef %i.ab) #11
+  tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFMergeFieldInfo.module, ptr noundef nonnull @.str.12, i32 noundef %i.aa, i32 noundef %i.ab) #10
   br label %bb.t
 
 bb.h:                                             ; preds = %.lr.ph
@@ -1102,7 +1101,7 @@ bb.i:                                             ; preds = %bb.h
 bb.j:                                             ; preds = %bb.i
   %i.ag = sext i16 %i.x to i32
   %i.ah = sext i16 %.pre to i32
-  tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFMergeFieldInfo.module, ptr noundef nonnull @.str.13, i32 noundef %i.ag, i32 noundef %i.ah) #11
+  tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFMergeFieldInfo.module, ptr noundef nonnull @.str.13, i32 noundef %i.ag, i32 noundef %i.ah) #10
   br label %bb.t
 
 bb.k:                                             ; preds = %bb.h, %bb.i
@@ -1205,7 +1204,7 @@ _TIFFSetGetType.exit:                             ; preds = %_TIFFSetGetType.exi
   br i1 %.not102, label %bb.s, label %bb.t
 
 bb.s:                                             ; preds = %._crit_edge
-  tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFMergeFieldInfo.module, ptr noundef nonnull @.str.1) #11
+  tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFMergeFieldInfo.module, ptr noundef nonnull @.str.1) #10
   br label %bb.t
 
 bb.t:                                             ; preds = %._crit_edge, %bb.s, %bb.j, %split, %bb.g, %bb.e
@@ -1237,7 +1236,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 2 uses
   %i.b = load i16, ptr %i.a, align 8, !tbaa !62
-  %i.c = tail call i32 @TIFFIsCODECConfigured(i16 noundef zeroext %i.b) #11
+  %i.c = tail call i32 @TIFFIsCODECConfigured(i16 noundef zeroext %i.b) #10
   %.not = icmp eq i32 %i.c, 0
   br i1 %.not, label %bb.p, label %bb.c
 
@@ -1327,21 +1326,20 @@ bb.p:                                             ; preds = %switch.lookup, %bb.
 declare i32 @TIFFIsCODECConfigured(i16 noundef zeroext) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read)
-declare i32 @strcmp(ptr noundef captures(none), ptr noundef captures(none)) local_unnamed_addr #10
+declare i32 @strcmp(ptr noundef captures(none), ptr noundef captures(none)) local_unnamed_addr #9
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #2 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #3 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #4 = { nofree norecurse nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #5 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { nofree nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #8 = { nofree nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #9 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #10 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #11 = { nounwind }
-attributes #12 = { nounwind willreturn memory(read) }
+attributes #5 = { mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #6 = { nofree nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #7 = { nofree nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #8 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
+attributes #9 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #10 = { nounwind }
+attributes #11 = { nounwind willreturn memory(read) }
 
 !llvm.module.flags = !{!0, !1, !2}
 !llvm.ident = !{!3}

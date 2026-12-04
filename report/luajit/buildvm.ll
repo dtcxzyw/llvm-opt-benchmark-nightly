@@ -205,14 +205,14 @@ bb.ak:                                            ; preds = %bb.aj
   %i.eb = or i32 %i.ea, %i.bi
   br label %bb.al
 
-bb.al:                                            ; preds = %bb.aj, %bb.ak
+bb.al:                                            ; preds = %bb.ak, %bb.aj
   %.0195 = phi i32 [ %i.eb, %bb.ak ], [ %i.bi, %bb.aj ]
   %i.ec = getelementptr i8, ptr %i.bl, i64 -4
   %i.ed = load i32, ptr %i.ec, align 4, !tbaa !40
   %i.ee = or i32 %i.ed, %.0195
   br label %bb.am
 
-bb.am:                                            ; preds = %bb.aj, %bb.al
+bb.am:                                            ; preds = %bb.al, %bb.aj
   %.1196 = phi i32 [ %i.ee, %bb.al ], [ %i.bi, %bb.aj ]
   %i.ef = icmp slt i32 %.1196, 8
   br i1 %i.ef, label %bb.an, label %.thread243.backedge

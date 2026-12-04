@@ -205,7 +205,7 @@ bb.n:                                             ; preds = %.sink.split, %drmp3
   %i.kk = sub nuw nsw i32 16, %.01825.i223.lcssa
   %i.kl = lshr i32 %.lcssa479, %i.kk
   %i.km = or i32 %i.kl, %.lcssa480
-  %i.kn = shl i32 %i.km, 5
+  %i.kn = shl nsw i32 %i.km, 5
   br label %drmp3_bs_get_bits.exit227
 
 drmp3_bs_get_bits.exit227:                        ; preds = %bb.n, %._crit_edge.i216
@@ -608,8 +608,8 @@ add_entry.exit66:                                 ; preds = %bb.h, %bb.i
   ret i32 %.2
 }
 
-; Function Attrs: nofree nounwind uwtable
-define internal fastcc void @compute_sorted_huffman(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef readonly captures(none) %2) unnamed_addr #9 {
+; Function Attrs: nounwind uwtable
+define internal fastcc void @compute_sorted_huffman(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef readonly captures(none) %2) unnamed_addr #8 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 27 ; 4 uses
   %i.b = load i8, ptr %i.a, align 1
@@ -965,8 +965,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   ret i32 %.014
 }
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #59
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #54
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
 define internal range(i32 -1, 2) i32 @point_compare(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) #16 {

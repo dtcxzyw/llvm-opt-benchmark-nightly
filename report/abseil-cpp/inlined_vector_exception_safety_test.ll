@@ -205,7 +205,7 @@ bb.p:                                             ; preds = %bb.k
   br i1 %.not.i29, label %_ZN4absl12lts_2026052623inlined_vector_internal21AllocationTransactionISaIN7testing13ThrowingValueILNS3_8TypeSpecE0EEEEED2Ev.exit30, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  %i.af = shl i64 %.sroa.10.043, 2
+  %i.af = shl nuw nsw i64 %.sroa.10.043, 2
   tail call void @_ZdlPvm(ptr noundef nonnull %.sroa.032.046, i64 noundef %i.af) #28
   br label %_ZN4absl12lts_2026052623inlined_vector_internal21AllocationTransactionISaIN7testing13ThrowingValueILNS3_8TypeSpecE0EEEEED2Ev.exit30
 

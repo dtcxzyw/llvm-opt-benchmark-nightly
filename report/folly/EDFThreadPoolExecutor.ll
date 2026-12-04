@@ -205,7 +205,7 @@ bb.r:                                             ; preds = %.0.si.unfold.false,
     i32 2, label %.thread48.loopexit
   ]
 
-.thread:                                          ; preds = %bb.r, %bb.r, %bb.b
+.thread:                                          ; preds = %bb.b, %bb.r, %bb.r
   %.32847 = phi i64 [ %.227, %bb.r ], [ %.227, %bb.r ], [ %.02558, %bb.b ] ; 2 uses
   %.23146 = phi i64 [ %.130, %bb.r ], [ %.130, %bb.r ], [ %.02957, %bb.b ]
   %i.bb = add nuw nsw i64 %.02459, 1              ; 2 uses

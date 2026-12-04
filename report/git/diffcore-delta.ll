@@ -135,14 +135,14 @@ bb.j:                                             ; preds = %bb.h
   br i1 %.not, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %._crit_edge
-  tail call void @free(ptr noundef %.161) #8
+  tail call void @free(ptr noundef %.161) #7
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %._crit_edge
   br i1 %.not78, label %bb.m, label %bb.n
 
 bb.m:                                             ; preds = %bb.l
-  tail call void @free(ptr noundef %.159) #8
+  tail call void @free(ptr noundef %.159) #7
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.m, %bb.l
@@ -159,8 +159,8 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 64
   %i.d = load i64, ptr %i.c, align 8, !tbaa !30
   %i.e = trunc i64 %i.d to i32                    ; 3 uses
-  %i.f = tail call i32 @diff_filespec_is_binary(ptr noundef %0, ptr noundef %1) #8
-  %i.g = tail call ptr @xmalloc(i64 noundef 4104) #8 ; 6 uses
+  %i.f = tail call i32 @diff_filespec_is_binary(ptr noundef %0, ptr noundef %1) #7
+  %i.g = tail call ptr @xmalloc(i64 noundef 4104) #7 ; 6 uses
   store i32 9, ptr %i.g, align 4, !tbaa !18
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 4
   store i32 341, ptr %i.h, align 4, !tbaa !18
@@ -279,7 +279,7 @@ bb.i:                                             ; preds = %._crit_edge.thread
   %i.av = zext nneg i32 %i.au to i64
   %i.aw = shl nuw i64 1, %i.av
   %i.ax = getelementptr inbounds nuw i8, ptr %.2, i64 8
-  tail call void @qsort(ptr noundef nonnull %i.ax, i64 noundef %i.aw, i64 noundef 8, ptr noundef nonnull @spanhash_cmp) #8
+  tail call void @qsort(ptr noundef nonnull %i.ax, i64 noundef %i.aw, i64 noundef 8, ptr noundef nonnull @spanhash_cmp) #7
   br label %sane_qsort.exit
 
 sane_qsort.exit:                                  ; preds = %._crit_edge.thread, %bb.i
@@ -337,13 +337,13 @@ bb.b:                                             ; preds = %._crit_edge
   br i1 %i.u, label %bb.c, label %st_mult.exit35.i
 
 bb.c:                                             ; preds = %bb.b
-  tail call void (ptr, ...) @die(ptr noundef nonnull @.str.1, i64 noundef 8, i64 noundef range(i64 -2147483648, 2147483648) %i.t) #9
+  tail call void (ptr, ...) @die(ptr noundef nonnull @.str.1, i64 noundef 8, i64 noundef range(i64 -2147483648, 2147483648) %i.t) #8
   unreachable
 
 st_mult.exit35.i:                                 ; preds = %bb.b
   %i.v = shl nuw nsw i64 %i.t, 3                  ; 2 uses
   %i.w = or disjoint i64 %i.v, 8
-  %i.x = tail call ptr @xmalloc(i64 noundef %i.w) #8 ; 4 uses
+  %i.x = tail call ptr @xmalloc(i64 noundef %i.w) #7 ; 4 uses
   %i.y = load i32, ptr %0, align 4, !tbaa !18     ; 2 uses
   %i.z = add nsw i32 %i.y, 1                      ; 3 uses
   store i32 %i.z, ptr %i.x, align 4, !tbaa !18
@@ -408,7 +408,7 @@ bb.f:                                             ; preds = %.thread.i, %bb.d
   br i1 %exitcond.not.i, label %spanhash_rehash.exit, label %bb.d, !llvm.loop !32
 
 spanhash_rehash.exit:                             ; preds = %bb.f, %st_mult.exit35.i
-  tail call void @free(ptr noundef nonnull %0) #8
+  tail call void @free(ptr noundef nonnull %0) #7
   br label %bb.g
 
 .lr.ph:                                           ; preds = %.lr.ph56
@@ -475,20 +475,19 @@ bb.e:                                             ; preds = %bb.c, %bb.d, %bb.b
 ; Function Attrs: noreturn
 declare void @die(ptr noundef, ...) local_unnamed_addr #5
 
-; Function Attrs: nofree
-declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #6
+declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #2
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.fshl.i32(i32, i32, i32) #7
+declare i32 @llvm.fshl.i32(i32, i32, i32) #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare range(i32 -1, 2) i32 @llvm.ucmp.i32.i32(i32, i32) #7
+declare range(i32 -1, 2) i32 @llvm.ucmp.i32.i32(i32, i32) #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umin.i32(i32, i32) #7
+declare i32 @llvm.umin.i32(i32, i32) #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.usub.sat.i32(i32, i32) #7
+declare i32 @llvm.usub.sat.i32(i32, i32) #6
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -496,10 +495,9 @@ attributes #2 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "t
 attributes #3 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
 attributes #4 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { noreturn "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #8 = { nounwind }
-attributes #9 = { noreturn nounwind }
+attributes #6 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #7 = { nounwind }
+attributes #8 = { noreturn nounwind }
 
 !llvm.module.flags = !{!0, !1, !2, !3, !4, !5}
 !llvm.ident = !{!6}

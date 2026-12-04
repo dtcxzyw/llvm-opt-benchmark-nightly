@@ -205,7 +205,6 @@ vorbis_book_clear.exit:                           ; preds = %bb.x, %bb.y
   ret i32 %.0
 }
 
-; Function Attrs: nofree
 declare void @qsort(ptr noundef, i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #49
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
@@ -608,8 +607,8 @@ round_hypot.exit:                                 ; preds = %bb.t, %bb.v, %bb.w,
   ret ptr %i.x
 }
 
-; Function Attrs: nofree nounwind uwtable
-define dso_local ptr @_vp_quantize_couple_sort(ptr nofree noundef captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef readonly captures(none) %2, ptr nofree noundef readonly captures(none) %3) local_unnamed_addr #13 !guid !4005 {
+; Function Attrs: nounwind uwtable
+define dso_local ptr @_vp_quantize_couple_sort(ptr nofree noundef captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef readonly captures(none) %2, ptr nofree noundef readonly captures(none) %3) local_unnamed_addr #0 !guid !4005 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8
@@ -960,8 +959,8 @@ bb.a:
   ret i32 %i.j
 }
 
-; Function Attrs: nofree nounwind uwtable
-define dso_local void @_vp_noise_normalize_sort(ptr nofree noundef readonly captures(none) %0, ptr noundef %1, ptr nofree noundef writeonly captures(none) %2) local_unnamed_addr #13 !guid !4012 {
+; Function Attrs: nounwind uwtable
+define dso_local void @_vp_noise_normalize_sort(ptr nofree noundef readonly captures(none) %0, ptr noundef %1, ptr nofree noundef writeonly captures(none) %2) local_unnamed_addr #0 !guid !4012 {
 bb.a:
   %i.a = load i32, ptr %0, align 8                ; 4 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -1364,8 +1363,8 @@ bb.i:                                             ; preds = %bb.h
 ; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: write)
 declare double @frexp(double noundef, ptr noundef captures(none)) local_unnamed_addr #55
 
-; Function Attrs: nofree nounwind uwtable
-define dso_local range(i32 -1, 1) i32 @vorbis_lpc_to_lsp(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef writeonly captures(none) %1, i32 noundef %2) local_unnamed_addr #13 !guid !4105 {
+; Function Attrs: nounwind uwtable
+define dso_local range(i32 -1, 1) i32 @vorbis_lpc_to_lsp(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef writeonly captures(none) %1, i32 noundef %2) local_unnamed_addr #0 !guid !4105 {
 bb.a:
   %i.a = add nsw i32 %2, 1
   %i.b = ashr i32 %i.a, 1                         ; 19 uses
@@ -1768,8 +1767,8 @@ bb.bb:                                            ; preds = %floor1_free_info.ex
   ret ptr %.083
 }
 
-; Function Attrs: nofree nounwind uwtable
-define internal noalias noundef ptr @floor1_look(ptr nofree readnone captures(none) %0, ptr noundef %1) #13 !guid !4192 {
+; Function Attrs: nounwind uwtable
+define internal noalias noundef ptr @floor1_look(ptr nofree readnone captures(none) %0, ptr noundef %1) #0 !guid !4192 {
 bb.a:
   %i.a = alloca [65 x ptr], align 16              ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #62
@@ -2172,7 +2171,7 @@ attributes #45 = { mustprogress nofree norecurse nosync nounwind willreturn memo
 attributes #46 = { nounwind memory(readwrite, argmem: read, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #47 = { nofree norecurse nosync nounwind memory(argmem: read, errnomem: write) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #48 = { nofree nounwind memory(readwrite, argmem: read, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #49 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #49 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #50 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
 attributes #51 = { inlinehint nofree norecurse nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #52 = { nofree nounwind memory(write, inaccessiblemem: readwrite, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }

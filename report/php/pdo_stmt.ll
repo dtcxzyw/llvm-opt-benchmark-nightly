@@ -204,7 +204,7 @@ bb.o:                                             ; preds = %bb.n, %bb.m, %bb.k
 bb.p:                                             ; preds = %bb.o
   br label %.critedge.sink.split.i
 
-.critedge.sink.split.i:                           ; preds = %bb.o, %bb.p, %bb.l, %pdo_stmt_free_default_fetch_mode.exit
+.critedge.sink.split.i:                           ; preds = %bb.p, %bb.o, %bb.l, %pdo_stmt_free_default_fetch_mode.exit
   %.str.48.sink.i = phi ptr [ @.str.46, %bb.l ], [ @.str.48, %bb.p ], [ @.str.45, %pdo_stmt_free_default_fetch_mode.exit ], [ @.str.45, %bb.o ]
   tail call void (i32, ptr, ...) @zend_argument_value_error(i32 noundef %2, ptr noundef nonnull %.str.48.sink.i) #15
   br label %.critedge

@@ -204,7 +204,7 @@ lean_inc.exit3627:                                ; preds = %bb.ej, %bb.ei, %bb.
   store ptr inttoptr (i64 1 to ptr), ptr %i.jf, align 8, !tbaa !14
   %i.jg = getelementptr inbounds nuw i8, ptr %i.ja, i64 48
   store i8 0, ptr %i.jg, align 8, !tbaa !18
-  %i.jh = tail call ptr @l___private_Lean_Elab_ConfigEval_DeriveEvalConfigItem_0__Lean_Elab_ConfigEval_HandlerTrie_insert(ptr noundef %.0260410352, ptr noundef nonnull %i.ja, ptr noundef %i.bj)
+  %i.jh = tail call ptr @l___private_Lean_Elab_ConfigEval_DeriveEvalConfigItem_0__Lean_Elab_ConfigEval_HandlerTrie_insert(ptr noundef nonnull %.0260410352, ptr noundef nonnull %i.ja, ptr noundef %i.bj)
   %i.ji = zext i8 %.02774 to i64
   %i.jj = shl nuw nsw i64 %i.ji, 1
   %i.jk = or disjoint i64 %i.jj, 1
@@ -607,7 +607,7 @@ bb.bnq:                                           ; preds = %bb.bnp
   br label %lean_dec.exit3716.thread5828
 
 lean_dec.exit3716.thread5828:                     ; preds = %lean_inc_ref.exit5549, %bb.bno, %bb.bnp, %bb.bnq
-  %i.clz = tail call ptr @lean_apply_12(ptr noundef nonnull %i.cac, ptr noundef nonnull inttoptr (i64 1 to ptr), ptr noundef %.0260410352, ptr noundef nonnull %i.cld, ptr noundef %i.dm, ptr noundef %10, ptr noundef nonnull %11, ptr noundef %12, ptr noundef nonnull %13, ptr noundef %14, ptr noundef nonnull %15, ptr noundef %16, ptr noundef nonnull inttoptr (i64 1 to ptr)) #7
+  %i.clz = tail call ptr @lean_apply_12(ptr noundef nonnull %i.cac, ptr noundef nonnull inttoptr (i64 1 to ptr), ptr noundef nonnull %.0260410352, ptr noundef nonnull %i.cld, ptr noundef %i.dm, ptr noundef %10, ptr noundef nonnull %11, ptr noundef %12, ptr noundef nonnull %13, ptr noundef %14, ptr noundef nonnull %15, ptr noundef %16, ptr noundef nonnull inttoptr (i64 1 to ptr)) #7
   br label %lean_dec.exit3716.thread5842
 
 bb.bnr:                                           ; preds = %lean_obj_tag.exit4790

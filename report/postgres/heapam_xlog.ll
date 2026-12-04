@@ -202,7 +202,7 @@ bb.ch:                                            ; preds = %bb.a
   tail call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 1273, ptr noundef nonnull @__func__.heap2_redo) #6
   unreachable
 
-bb.ci:                                            ; preds = %bb.a, %bb.cg, %heap_xlog_lock_updated.exit, %heap_xlog_multi_insert.exit, %heap_xlog_prune_freeze.exit
+bb.ci:                                            ; preds = %bb.cg, %heap_xlog_lock_updated.exit, %heap_xlog_multi_insert.exit, %heap_xlog_prune_freeze.exit, %bb.a
   ret void
 }
 

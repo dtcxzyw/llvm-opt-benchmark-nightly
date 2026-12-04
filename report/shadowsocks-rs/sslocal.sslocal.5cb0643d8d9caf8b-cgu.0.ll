@@ -205,7 +205,7 @@ bb.o:                                             ; preds = %bb.n
   store i8 0, ptr %i.bl, align 8, !noalias !38549
   br label %bb.p
 
-bb.p:                                             ; preds = %bb.n, %bb.o
+bb.p:                                             ; preds = %bb.o, %bb.n
   %i.ca = load i8, ptr %i.bm, align 4, !range !148, !noalias !38549, !noundef !145 ; 2 uses
   %i.cb = trunc nuw i8 %i.ca to i1
   %i.cc = load i8, ptr %i.bn, align 1, !noalias !38549 ; 4 uses
@@ -237,7 +237,7 @@ _RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsc
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !38549
   br label %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.thread.i.i.i.i.i.i
 
-_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.thread.i.i.i.i.i.i: ; preds = %bb.n, %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.i.i.i.i.i.i
+_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.thread.i.i.i.i.i.i: ; preds = %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.i.i.i.i.i.i, %bb.n
   %.sroa.03.06.i42.off8.i.i.i.i.i.i = phi i8 [ %i.ca, %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.i.i.i.i.i.i ], [ 0, %bb.n ]
   %.sroa.03.06.i42.off16.i.i.i.i.i.i = phi i8 [ %i.cc, %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.i.i.i.i.i.i ], [ 0, %bb.n ]
   store i8 %.sroa.03.06.i42.off16.i.i.i.i.i.i, ptr %i.bp, align 1, !noalias !38549
@@ -640,7 +640,7 @@ bb.o:                                             ; preds = %bb.n
   store i8 0, ptr %i.bo, align 8, !noalias !38722
   br label %bb.p
 
-bb.p:                                             ; preds = %bb.n, %bb.o
+bb.p:                                             ; preds = %bb.o, %bb.n
   %i.ci = load i8, ptr %i.bp, align 4, !range !148, !noalias !38722, !noundef !145 ; 2 uses
   %i.cj = trunc nuw i8 %i.ci to i1
   %i.ck = load i8, ptr %i.bq, align 1, !noalias !38722 ; 4 uses
@@ -672,7 +672,7 @@ _RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsc
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !38722
   br label %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.thread.i.i.i.i.i.i
 
-_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.thread.i.i.i.i.i.i: ; preds = %bb.n, %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.i.i.i.i.i.i
+_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.thread.i.i.i.i.i.i: ; preds = %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.i.i.i.i.i.i, %bb.n
   %.sroa.03.06.i43.off8.i.i.i.i.i.i = phi i8 [ %i.ci, %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.i.i.i.i.i.i ], [ 0, %bb.n ]
   %.sroa.03.06.i43.off16.i.i.i.i.i.i = phi i8 [ %i.ck, %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.i.i.i.i.i.i ], [ 0, %bb.n ]
   store i8 %.sroa.03.06.i43.off16.i.i.i.i.i.i, ptr %i.bs, align 1, !noalias !38722
@@ -1075,7 +1075,7 @@ bb.o:                                             ; preds = %bb.n
   store i8 0, ptr %i.bo, align 8, !noalias !38898
   br label %bb.p
 
-bb.p:                                             ; preds = %bb.n, %bb.o
+bb.p:                                             ; preds = %bb.o, %bb.n
   %i.ci = load i8, ptr %i.bp, align 4, !range !148, !noalias !38898, !noundef !145 ; 2 uses
   %i.cj = trunc nuw i8 %i.ci to i1
   %i.ck = load i8, ptr %i.bq, align 1, !noalias !38898 ; 4 uses
@@ -1107,7 +1107,7 @@ _RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsc
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !38898
   br label %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.thread.i.i.i.i.i.i
 
-_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.thread.i.i.i.i.i.i: ; preds = %bb.n, %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.i.i.i.i.i.i
+_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.thread.i.i.i.i.i.i: ; preds = %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.i.i.i.i.i.i, %bb.n
   %.sroa.03.06.i43.off8.i.i.i.i.i.i = phi i8 [ %i.ci, %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.i.i.i.i.i.i ], [ 0, %bb.n ]
   %.sroa.03.06.i43.off16.i.i.i.i.i.i = phi i8 [ %i.ck, %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtB4_4task4poll4PollNtNtNtCsczhfDQ1qNkX_5tokio4task4coop16RestoreOnPendingENtNtNtCs5Xr050g3D4S_3std6thread5local11AccessErrorE9unwrap_orCs7XnEB7DeNXr_7sslocal.exit.i.i.i.i.i.i ], [ 0, %bb.n ]
   store i8 %.sroa.03.06.i43.off16.i.i.i.i.i.i, ptr %i.bs, align 1, !noalias !38898
@@ -1510,7 +1510,7 @@ bb.h:                                             ; preds = %bb.g
   store i8 0, ptr %i.bm, align 8, !noalias !41411
   br label %bb.i
 
-bb.i:                                             ; preds = %bb.g, %bb.h
+bb.i:                                             ; preds = %bb.h, %bb.g
   %i.bs = load i64, ptr %i.bl, align 8, !noalias !41413, !noundef !145 ; 2 uses
   %i.bt = icmp ult i64 %i.bs, 9223372036854775807
   br i1 %i.bt, label %_RNvMst_NtCsf3Ta7LF998c_4core4cellINtB5_7RefCellINtNtB7_6option6OptionNtNtNtCsczhfDQ1qNkX_5tokio7runtime9scheduler6HandleEE6borrowCs7XnEB7DeNXr_7sslocal.exit.i.i.i.i.i.i.i.i, label %bb.j, !prof !157
@@ -1913,7 +1913,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtCscVsx2cUGvkQ_12futures_util6futu
   store ptr %i.mu, ptr %i.mq, align 8, !noalias !42507
   br label %_RNvXs1_NtNtCscVsx2cUGvkQ_12futures_util6future10maybe_doneINtB5_9MaybeDoneNCNCNCNvMs2_NtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local13loadbalancing13ping_balancerNtB1m_19PingBalancerContext3new000ENtNtNtCsf3Ta7LF998c_4core6future6future6Future4pollCs7XnEB7DeNXr_7sslocal.exit.i
 
-_RNvXs1_NtNtCscVsx2cUGvkQ_12futures_util6future10maybe_doneINtB5_9MaybeDoneNCNCNCNvMs2_NtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local13loadbalancing13ping_balancerNtB1m_19PingBalancerContext3new000ENtNtNtCsf3Ta7LF998c_4core6future6future6Future4pollCs7XnEB7DeNXr_7sslocal.exit.i: ; preds = %bb.cs, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtCscVsx2cUGvkQ_12futures_util6future10maybe_done9MaybeDoneNCNCNCNvMs2_NtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local13loadbalancing13ping_balancerNtB1P_19PingBalancerContext3new000EECs7XnEB7DeNXr_7sslocal.exit.i.i
+_RNvXs1_NtNtCscVsx2cUGvkQ_12futures_util6future10maybe_doneINtB5_9MaybeDoneNCNCNCNvMs2_NtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local13loadbalancing13ping_balancerNtB1m_19PingBalancerContext3new000ENtNtNtCsf3Ta7LF998c_4core6future6future6Future4pollCs7XnEB7DeNXr_7sslocal.exit.i: ; preds = %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtCscVsx2cUGvkQ_12futures_util6future10maybe_done9MaybeDoneNCNCNCNvMs2_NtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local13loadbalancing13ping_balancerNtB1P_19PingBalancerContext3new000EECs7XnEB7DeNXr_7sslocal.exit.i.i, %bb.cs
   %i.nd = icmp eq ptr %i.mo, %i.ml
   br i1 %i.nd, label %._crit_edge.i, label %bb.cs
 
@@ -2316,7 +2316,7 @@ _RNvXs_NtNtCsaI3lGUjttVO_5hyper4body8incomingNtB4_8IncomingNtCs5l619knmsFQ_9http
   %i.dg = icmp eq i64 %.sroa.8.081.i.i, 0
   br i1 %i.dg, label %.thread.i.i, label %bb.ae
 
-.thread.i.i:                                      ; preds = %bb.aa, %_RNvXs_NtNtCsaI3lGUjttVO_5hyper4body8incomingNtB4_8IncomingNtCs5l619knmsFQ_9http_body4Body9size_hint.exit.i.i
+.thread.i.i:                                      ; preds = %_RNvXs_NtNtCsaI3lGUjttVO_5hyper4body8incomingNtB4_8IncomingNtCs5l619knmsFQ_9http_body4Body9size_hint.exit.i.i, %bb.aa
   %i.dh = load i8, ptr %i.ap, align 8, !range !155, !noalias !44600, !noundef !145
   %switch.tableidx = add nsw i8 %i.dh, -1         ; 3 uses
   %i.di = icmp ult i8 %switch.tableidx, 7
@@ -2719,7 +2719,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtCscVsx2cUGvkQ_12futures_util6futu
   store i8 %i.nu, ptr %.sroa.4.0..sroa.0.0..val.sroa_idx.i.i, align 1, !noalias !55480
   br label %_RNvXs1_NtNtCscVsx2cUGvkQ_12futures_util6future10maybe_doneINtB5_9MaybeDoneNCNvMNtCslxdWNweD0x2_11shadowsocks6pluginNtB1f_6Plugin12wait_started0ENtNtNtCsf3Ta7LF998c_4core6future6future6Future4pollCs7XnEB7DeNXr_7sslocal.exit.i
 
-_RNvXs1_NtNtCscVsx2cUGvkQ_12futures_util6future10maybe_doneINtB5_9MaybeDoneNCNvMNtCslxdWNweD0x2_11shadowsocks6pluginNtB1f_6Plugin12wait_started0ENtNtNtCsf3Ta7LF998c_4core6future6future6Future4pollCs7XnEB7DeNXr_7sslocal.exit.i: ; preds = %.lr.ph.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtCscVsx2cUGvkQ_12futures_util6future10maybe_done9MaybeDoneNCNvMNtCslxdWNweD0x2_11shadowsocks6pluginNtB1I_6Plugin12wait_started0EECs7XnEB7DeNXr_7sslocal.exit.i.i
+_RNvXs1_NtNtCscVsx2cUGvkQ_12futures_util6future10maybe_doneINtB5_9MaybeDoneNCNvMNtCslxdWNweD0x2_11shadowsocks6pluginNtB1f_6Plugin12wait_started0ENtNtNtCsf3Ta7LF998c_4core6future6future6Future4pollCs7XnEB7DeNXr_7sslocal.exit.i: ; preds = %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtCscVsx2cUGvkQ_12futures_util6future10maybe_done9MaybeDoneNCNvMNtCslxdWNweD0x2_11shadowsocks6pluginNtB1I_6Plugin12wait_started0EECs7XnEB7DeNXr_7sslocal.exit.i.i, %.lr.ph.i
   %i.ob = icmp eq ptr %i.nr, %i.np
   br i1 %i.ob, label %._crit_edge.i, label %.lr.ph.i
 
@@ -3122,7 +3122,7 @@ _RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecNtNtNtCs7ewmRfXve8r_4http6header3map3
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.preheader
   %n.vec = and i64 %i.s, -8                       ; 4 uses
-  %i.t = shl i64 %n.vec, 2
+  %i.t = shl nsw i64 %n.vec, 2
   %i.u = getelementptr i8, ptr %i.q, i64 %i.t     ; 3 uses
   %i.v = or disjoint i64 %n.vec, 1
   br label %vector.body
