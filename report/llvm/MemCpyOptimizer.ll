@@ -205,7 +205,7 @@ bb.q:                                             ; preds = %bb.p, %bb.o
   %.0173 = phi ptr [ null, %bb.o ], [ %spec.select.i.i117, %bb.p ] ; 2 uses
   %.093 = phi ptr [ %i.fz, %bb.o ], [ %i.gc, %bb.p ] ; 3 uses
   store ptr %.093, ptr %11, align 8, !tbaa !74
-  %i.gf = trunc i16 %.sroa.8.0.extract.shift to i1
+  %i.gf = trunc nuw i16 %.sroa.8.0.extract.shift to i1
   br i1 %i.gf, label %bb.r, label %bb.s
 
 bb.r:                                             ; preds = %bb.q
@@ -608,7 +608,7 @@ bb.o:                                             ; preds = %bb.n
   store i16 257, ptr %i.dv, align 8
   %i.dw = call noundef ptr @_ZN4llvm13IRBuilderBase12CreatePtrAddEPNS_5ValueES2_RKNS_5TwineENS_14GEPNoWrapFlagsE(ptr noundef nonnull align 8 dereferenceable(88) %4, ptr noundef %i.dn, ptr noundef %i.du, ptr noundef nonnull align 8 dereferenceable(34) %5, i32 0) ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #19
-  %i.dx = trunc i16 %.sroa.6.0.extract.shift to i1
+  %i.dx = trunc nuw i16 %.sroa.6.0.extract.shift to i1
   br i1 %i.dx, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %bb.o
@@ -1011,11 +1011,12 @@ bb.q:                                             ; preds = %bb.p
   %i.ez = getelementptr inbounds nuw i8, ptr %i.ey, i64 32
   %i.fa = load ptr, ptr %i.ez, align 8, !tbaa !88
   %i.fb = call noundef ptr @_ZNK4llvm5Value17stripPointerCastsEv(ptr noundef nonnull align 8 dereferenceable(24) %i.fa) #19
+  %.sroa.062.0.insert.insert = and i16 %i.eo, 511
   %i.fc = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.fd = load ptr, ptr %i.fc, align 8, !tbaa !289
   %i.fe = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.ff = load ptr, ptr %i.fe, align 8, !tbaa !262
-  %i.fg = call i8 @_ZN4llvm26getOrEnforceKnownAlignmentEPNS_5ValueENS_10MaybeAlignERKNS_10DataLayoutEPKNS_11InstructionEPNS_15AssumptionCacheEPKNS_13DominatorTreeE(ptr noundef %i.fb, i16 %i.eo, ptr noundef nonnull align 8 dereferenceable(912) %i.a, ptr noundef nonnull %1, ptr noundef %i.fd, ptr noundef %i.ff) #19
+  %i.fg = call i8 @_ZN4llvm26getOrEnforceKnownAlignmentEPNS_5ValueENS_10MaybeAlignERKNS_10DataLayoutEPKNS_11InstructionEPNS_15AssumptionCacheEPKNS_13DominatorTreeE(ptr noundef %i.fb, i16 %.sroa.062.0.insert.insert, ptr noundef nonnull align 8 dereferenceable(912) %i.a, ptr noundef nonnull %1, ptr noundef %i.fd, ptr noundef %i.ff) #19
   %i.fh = icmp ult i8 %i.fg, %.sroa.062.0.extract.trunc
   br i1 %i.fh, label %.critedge, label %bb.r
 

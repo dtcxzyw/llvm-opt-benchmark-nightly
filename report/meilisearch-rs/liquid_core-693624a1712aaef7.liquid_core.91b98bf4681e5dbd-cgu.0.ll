@@ -205,7 +205,8 @@ _ZN4time16offset_date_time14OffsetDateTime17checked_to_offset17h3927e3f3c3b27d89
   br i1 %.not, label %bb.e, label %_ZN4time16offset_date_time14OffsetDateTime17checked_to_offset17h3927e3f3c3b27d89E.exit.thread, !prof !25
 
 bb.e:                                             ; preds = %_ZN4time16offset_date_time14OffsetDateTime17checked_to_offset17h3927e3f3c3b27d89E.exit
-  store i64 %.sroa.0.sroa.0.sroa.0.0.in, ptr %0, align 4
+  %.sroa.0.sroa.0.0.insert.ext = and i64 %.sroa.0.sroa.0.sroa.0.0.in, 72057594037927935
+  store i64 %.sroa.0.sroa.0.0.insert.ext, ptr %0, align 4
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i32 %.sroa.7.0, ptr %.sroa.4.0..sroa_idx, align 4
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 12

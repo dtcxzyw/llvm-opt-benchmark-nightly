@@ -205,7 +205,7 @@ bb.ac:                                            ; preds = %.lr.ph.i.i.i.i.i.i6
 
 _ZN4llvm9all_equalIRNS_11SmallVectorIN4mlir6linalg6TypeFnELj12EEEEEbOT_.exit.i.i: ; preds = %.lr.ph.i.i.i.i.i.i65.i, %.loopexit.i.i, %bb.aa, %"_ZN4mlir5Block4walkILNS_9WalkOrderE1ENS_15ForwardIteratorEZN12_GLOBAL__N_126getCastTypeForMatmulLikeOpENS_6linalg9GenericOpEE3$_0NS_15CastOpInterfaceENS_10WalkResultEEET3_OT1_.exit._ZN4llvm9all_equalIRNS_11SmallVectorIN4mlir6linalg6TypeFnELj12EEEEEbOT_.exit_crit_edge.i.i"
   %i.dz = phi ptr [ %.pre.i.i, %"_ZN4mlir5Block4walkILNS_9WalkOrderE1ENS_15ForwardIteratorEZN12_GLOBAL__N_126getCastTypeForMatmulLikeOpENS_6linalg9GenericOpEE3$_0NS_15CastOpInterfaceENS_10WalkResultEEET3_OT1_.exit._ZN4llvm9all_equalIRNS_11SmallVectorIN4mlir6linalg6TypeFnELj12EEEEEbOT_.exit_crit_edge.i.i" ], [ %.pre2.i.i, %bb.aa ], [ %.pre2.i.i, %.loopexit.i.i ], [ %.pre2.i.i, %.lr.ph.i.i.i.i.i.i65.i ] ; 2 uses
-  %.sroa.3.0.i.i = phi i64 [ 0, %"_ZN4mlir5Block4walkILNS_9WalkOrderE1ENS_15ForwardIteratorEZN12_GLOBAL__N_126getCastTypeForMatmulLikeOpENS_6linalg9GenericOpEE3$_0NS_15CastOpInterfaceENS_10WalkResultEEET3_OT1_.exit._ZN4llvm9all_equalIRNS_11SmallVectorIN4mlir6linalg6TypeFnELj12EEEEEbOT_.exit_crit_edge.i.i" ], [ 4294967296, %bb.aa ], [ %i.dy, %.loopexit.i.i ], [ 0, %.lr.ph.i.i.i.i.i.i65.i ] ; 5 uses
+  %.sroa.3.0.i.i = phi i64 [ 0, %"_ZN4mlir5Block4walkILNS_9WalkOrderE1ENS_15ForwardIteratorEZN12_GLOBAL__N_126getCastTypeForMatmulLikeOpENS_6linalg9GenericOpEE3$_0NS_15CastOpInterfaceENS_10WalkResultEEET3_OT1_.exit._ZN4llvm9all_equalIRNS_11SmallVectorIN4mlir6linalg6TypeFnELj12EEEEEbOT_.exit_crit_edge.i.i" ], [ 4294967296, %bb.aa ], [ %i.dy, %.loopexit.i.i ], [ 0, %.lr.ph.i.i.i.i.i.i65.i ] ; 4 uses
   %i.ea = icmp eq ptr %i.dz, %i.ch
   br i1 %i.ea, label %_ZN12_GLOBAL__N_126getCastTypeForMatmulLikeOpEN4mlir6linalg9GenericOpE.exit.i, label %bb.ad
 
@@ -261,13 +261,14 @@ bb.ag:                                            ; preds = %_ZN12_GLOBAL__N_126
 
 bb.ah:                                            ; preds = %bb.ag
   %.sroa.039.0.copyload.i = load ptr, ptr %23, align 8, !noalias !210
+  %.sroa.085.0.insert.insert94.i = and i64 %.sroa.3.0.i.i, -1090921693185
   call void @llvm.lifetime.start.p0(ptr nonnull %25) #17, !noalias !210
   call void @_ZN4mlir6detail27IndexingMapOpInterfaceTraitINS_6linalg9GenericOpEE20getIndexingMapsArrayEv(ptr dead_on_unwind nonnull writable sret(%"class.llvm::SmallVector.274") align 8 %25, ptr noundef nonnull align 1 dereferenceable(1) %23), !noalias !210
   %i.eo = load ptr, ptr %25, align 8, !tbaa !16, !noalias !210
   %i.ep = getelementptr inbounds nuw i8, ptr %25, i64 8
   %i.eq = load i32, ptr %i.ep, align 8, !tbaa !34, !noalias !210
   %i.er = zext i32 %i.eq to i64
-  %i.es = call fastcc { ptr, ptr } @_ZN12_GLOBAL__N_124replaceWithMatmulVariantIN4mlir6linalg10ContractOpEEENS2_8LinalgOpERNS1_12RewriterBaseENS2_9GenericOpESt8optionalINS2_6TypeFnEEN4llvm8ArrayRefINS1_9AffineMapEEE(ptr noundef nonnull align 8 dereferenceable(40) %1, ptr %.sroa.039.0.copyload.i, i64 %.sroa.3.0.i.i, ptr %i.eo, i64 %i.er), !noalias !210 ; 2 uses
+  %i.es = call fastcc { ptr, ptr } @_ZN12_GLOBAL__N_124replaceWithMatmulVariantIN4mlir6linalg10ContractOpEEENS2_8LinalgOpERNS1_12RewriterBaseENS2_9GenericOpESt8optionalINS2_6TypeFnEEN4llvm8ArrayRefINS1_9AffineMapEEE(ptr noundef nonnull align 8 dereferenceable(40) %1, ptr %.sroa.039.0.copyload.i, i64 %.sroa.085.0.insert.insert94.i, ptr %i.eo, i64 %i.er), !noalias !210 ; 2 uses
   %i.et = extractvalue { ptr, ptr } %i.es, 0
   %i.eu = extractvalue { ptr, ptr } %i.es, 1
   store ptr %i.et, ptr %0, align 8, !alias.scope !210
@@ -334,7 +335,8 @@ bb.an:                                            ; preds = %bb.am
 
 bb.ao:                                            ; preds = %bb.an
   %.sroa.034.0.copyload.i = load ptr, ptr %23, align 8, !noalias !210
-  call fastcc void @_ZN12_GLOBAL__N_121specializeLinalgMmt4DERN4mlir12RewriterBaseENS0_6linalg9GenericOpESt8optionalINS3_6TypeFnEERNS3_21ContractionDimensionsE(ptr dead_on_unwind noalias writable align 8 %0, ptr noundef nonnull align 8 dereferenceable(40) %1, ptr %.sroa.034.0.copyload.i, i64 %.sroa.3.0.i.i, ptr noundef nonnull align 8 dereferenceable(96) %27)
+  %.sroa.085.0.insert.insert91.i = and i64 %.sroa.3.0.i.i, -1090921693185
+  call fastcc void @_ZN12_GLOBAL__N_121specializeLinalgMmt4DERN4mlir12RewriterBaseENS0_6linalg9GenericOpESt8optionalINS3_6TypeFnEERNS3_21ContractionDimensionsE(ptr dead_on_unwind noalias writable align 8 %0, ptr noundef nonnull align 8 dereferenceable(40) %1, ptr %.sroa.034.0.copyload.i, i64 %.sroa.085.0.insert.insert91.i, ptr noundef nonnull align 8 dereferenceable(96) %27)
   br label %bb.bh
 
 bb.ap:                                            ; preds = %bb.am
@@ -474,14 +476,15 @@ bb.az:                                            ; preds = %bb.ay
   %i.hr = load i64, ptr %i.b, align 8, !tbaa !81, !noalias !210
   %.not56.i = icmp eq i64 %i.hr, 0
   %.sroa.01.0.copyload.i = load ptr, ptr %23, align 8, !noalias !210 ; 2 uses
+  %.sroa.085.0.insert.insert.i = and i64 %.sroa.3.0.i.i, -1090921693185 ; 2 uses
   br i1 %.not56.i, label %bb.bb, label %bb.ba
 
 bb.ba:                                            ; preds = %bb.az
-  %i.hs = call fastcc { ptr, ptr } @_ZN12_GLOBAL__N_124replaceWithMatmulVariantIN4mlir6linalg13BatchMatmulOpEEENS2_8LinalgOpERNS1_12RewriterBaseENS2_9GenericOpESt8optionalINS2_6TypeFnEEN4llvm8ArrayRefINS1_9AffineMapEEE(ptr noundef nonnull align 8 dereferenceable(40) %1, ptr %.sroa.01.0.copyload.i, i64 %.sroa.3.0.i.i, ptr nonnull %i.ho, i64 3), !noalias !210
+  %i.hs = call fastcc { ptr, ptr } @_ZN12_GLOBAL__N_124replaceWithMatmulVariantIN4mlir6linalg13BatchMatmulOpEEENS2_8LinalgOpERNS1_12RewriterBaseENS2_9GenericOpESt8optionalINS2_6TypeFnEEN4llvm8ArrayRefINS1_9AffineMapEEE(ptr noundef nonnull align 8 dereferenceable(40) %1, ptr %.sroa.01.0.copyload.i, i64 %.sroa.085.0.insert.insert.i, ptr nonnull %i.ho, i64 3), !noalias !210
   br label %bb.bc
 
 bb.bb:                                            ; preds = %bb.az
-  %i.ht = call fastcc { ptr, ptr } @_ZN12_GLOBAL__N_124replaceWithMatmulVariantIN4mlir6linalg8MatmulOpEEENS2_8LinalgOpERNS1_12RewriterBaseENS2_9GenericOpESt8optionalINS2_6TypeFnEEN4llvm8ArrayRefINS1_9AffineMapEEE(ptr noundef nonnull align 8 dereferenceable(40) %1, ptr %.sroa.01.0.copyload.i, i64 %.sroa.3.0.i.i, ptr nonnull %i.ho, i64 3), !noalias !210
+  %i.ht = call fastcc { ptr, ptr } @_ZN12_GLOBAL__N_124replaceWithMatmulVariantIN4mlir6linalg8MatmulOpEEENS2_8LinalgOpERNS1_12RewriterBaseENS2_9GenericOpESt8optionalINS2_6TypeFnEEN4llvm8ArrayRefINS1_9AffineMapEEE(ptr noundef nonnull align 8 dereferenceable(40) %1, ptr %.sroa.01.0.copyload.i, i64 %.sroa.085.0.insert.insert.i, ptr nonnull %i.ho, i64 3), !noalias !210
   br label %bb.bc
 
 bb.bc:                                            ; preds = %bb.bb, %bb.ba

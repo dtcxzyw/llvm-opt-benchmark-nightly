@@ -205,8 +205,8 @@ bb.n:                                             ; preds = %bb.a
   br label %_RNvMs8_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_15RecoveryContext9from_kind.exit
 
 bb.o:                                             ; preds = %bb.a
-  %3 = trunc nuw i16 %.sroa.4.0.extract.shift.i37 to i1
-  %.17.i40 = select i1 %3, i32 65536, i32 131072
+  %switch.selectcmp.i40 = icmp eq i16 %.sroa.4.0.extract.shift.i37, 0
+  %.17.i40 = select i1 %switch.selectcmp.i40, i32 131072, i32 65536
   br label %_RNvMs8_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_15RecoveryContext9from_kind.exit
 
 bb.p:                                             ; preds = %bb.a
@@ -247,8 +247,8 @@ bb.y:                                             ; preds = %bb.w
   %.19.i = select i1 %i.az, i32 536870912, i32 268435456
   br label %_RNvMs8_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_15RecoveryContext9from_kind.exit
 
-_RNvMs8_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_15RecoveryContext9from_kind.exit: ; preds = %bb.v, %bb.a, %bb.c, %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %bb.i, %bb.j, %bb.k, %bb.l, %bb.m, %bb.n, %bb.p, %bb.q, %bb.r, %bb.s, %bb.t, %bb.u, %bb.o, %bb.x, %bb.y
-  %.sroa.08.0.i = phi i32 [ %spec.select306, %bb.v ], [ 2, %bb.c ], [ 4, %bb.d ], [ 8, %bb.e ], [ 16, %bb.f ], [ 32, %bb.g ], [ %.16.i, %bb.u ], [ %.15.i, %bb.n ], [ 256, %bb.i ], [ 512, %bb.j ], [ 1024, %bb.k ], [ 2048, %bb.l ], [ 4096, %bb.m ], [ %..i41, %bb.h ], [ 1, %bb.a ], [ %.18.i.a, %bb.x ], [ 262144, %bb.p ], [ 524288, %bb.q ], [ 1048576, %bb.r ], [ 2097152, %bb.s ], [ 4194304, %bb.t ], [ %.17.i40, %bb.o ], [ %.19.i, %bb.y ]
+_RNvMs8_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_15RecoveryContext9from_kind.exit: ; preds = %bb.v, %bb.a, %bb.c, %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %bb.i, %bb.j, %bb.k, %bb.l, %bb.m, %bb.n, %bb.o, %bb.p, %bb.q, %bb.r, %bb.s, %bb.t, %bb.u, %bb.x, %bb.y
+  %.sroa.08.0.i = phi i32 [ %spec.select306, %bb.v ], [ 2, %bb.c ], [ 4, %bb.d ], [ 8, %bb.e ], [ 16, %bb.f ], [ 32, %bb.g ], [ %.16.i, %bb.u ], [ %.15.i, %bb.n ], [ 256, %bb.i ], [ 512, %bb.j ], [ 1024, %bb.k ], [ 2048, %bb.l ], [ 4096, %bb.m ], [ %..i41, %bb.h ], [ 1, %bb.a ], [ %.17.i40, %bb.o ], [ 262144, %bb.p ], [ 524288, %bb.q ], [ 1048576, %bb.r ], [ 2097152, %bb.s ], [ 4194304, %bb.t ], [ %.19.i, %bb.y ], [ %.18.i.a, %bb.x ]
   %i.ba = or i32 %.sroa.08.0.i, %i.ar
   store i32 %i.ba, ptr %i.aq, align 8
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %0, i64 432 ; 10 uses
@@ -256,12 +256,12 @@ _RNvMs8_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_15RecoveryContext9from_ki
   %.not.i = icmp samesign ult i16 %1, 256         ; 2 uses
   %..i = select i1 %.not.i, i64 6, i64 9
   %i.bc = trunc i16 %1 to i1
-  %i.bd = trunc nuw i16 %.sroa.4.0.extract.shift.i37 to i1 ; 3 uses
+  %i.bd = trunc nuw i16 %.sroa.4.0.extract.shift.i37 to i1 ; 2 uses
   %.46.i = select i1 %i.bd, i64 10, i64 7
   %.sroa.015.0.i = select i1 %i.bc, i64 39, i64 %.46.i
-  %i.be = icmp eq i16 %.sroa.4.0.extract.shift.i37, 0
+  %i.be = icmp eq i16 %.sroa.4.0.extract.shift.i37, 0 ; 2 uses
   %.32.i = select i1 %i.bd, i64 21, i64 24
-  %.35.i = select i1 %i.bd, i64 23, i64 21
+  %.35.i = select i1 %i.be, i64 21, i64 23
   %i.bf = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 22 uses
   %i.bg = getelementptr inbounds nuw i8, ptr %0, i64 116 ; 15 uses
   %i.bh = getelementptr inbounds nuw i8, ptr %0, i64 192 ; 7 uses
@@ -664,7 +664,7 @@ bb.bz:                                            ; preds = %bb.bs
   br label %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit
 
 _RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit: ; preds = %bb.bg, %bb.bh, %bb.bh, %bb.bh, %bb.az, %bb.bc, %bb.bd, %bb.be, %bb.bf, %bb.bi, %bb.bj, %bb.bk, %bb.bn, %bb.bo, %bb.bp, %bb.bq, %bb.br, %bb.bt, %bb.bu, %bb.bv, %bb.bm, %bb.bx, %bb.by, %bb.bz
-  %.sroa.07.0.i = phi i8 [ %.sroa.07.2.i, %bb.bt ], [ 0, %bb.az ], [ %i.hj, %bb.bq ], [ %.28.i, %bb.bp ], [ %.27.i, %bb.bo ], [ %.26.i, %bb.bn ], [ %.25.i, %bb.bk ], [ %.24.i, %bb.bj ], [ %i.hc, %bb.bi ], [ %i.hb, %bb.bf ], [ 0, %bb.bh ], [ %i.ha, %bb.be ], [ %spec.select48.i, %bb.bx ], [ 0, %bb.bg ], [ %.33.i, %bb.bu ], [ %switch.select41.i, %bb.by ], [ %.17.i, %bb.bd ], [ %..i34, %bb.bc ], [ %spec.select.i33.a, %bb.bm ], [ %.42.i, %bb.bz ], [ 0, %bb.br ], [ %.34.i, %bb.bv ], [ 0, %bb.bh ], [ 0, %bb.bh ] ; 2 uses
+  %.sroa.07.0.i = phi i8 [ %.sroa.07.2.i, %bb.bt ], [ 0, %bb.az ], [ %i.hj, %bb.bq ], [ %.28.i, %bb.bp ], [ %.27.i, %bb.bo ], [ %.26.i, %bb.bn ], [ %.25.i, %bb.bk ], [ %.24.i, %bb.bj ], [ %i.hc, %bb.bi ], [ %i.hb, %bb.bf ], [ %spec.select48.i, %bb.bx ], [ %i.ha, %bb.be ], [ %switch.select41.i, %bb.by ], [ 0, %bb.bg ], [ %.42.i, %bb.bz ], [ %spec.select.i33.a, %bb.bm ], [ %.17.i, %bb.bd ], [ %..i34, %bb.bc ], [ 0, %bb.bh ], [ 0, %bb.bh ], [ 0, %bb.br ], [ %.34.i, %bb.bv ], [ %.33.i, %bb.bu ], [ 0, %bb.bh ] ; 2 uses
   %.not = icmp ne i8 %.sroa.07.0.i, 2
   %i.hw = and i8 %.sroa.07.0.i, 1
   %i.hx = icmp eq i8 %i.hw, 0
@@ -1067,7 +1067,7 @@ bb.a:
   %i.j = alloca [88 x i8], align 8                ; 5 uses
   %i.k = alloca [88 x i8], align 8                ; 5 uses
   %i.l = alloca [24 x i8], align 8                ; 9 uses
-  %.not = icmp eq i8 %4, 2                        ; 4 uses
+  %.not = icmp eq i8 %4, 2                        ; 3 uses
   br i1 %.not, label %bb.i, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -1358,10 +1358,10 @@ _RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninit.exit: ; preds = %_RNvMs_NtCsb6FL
   %.sroa.48.0.insert.shift = shl nuw nsw i16 %.sroa.48.0.insert.ext, 8
   %.sroa.07.0.insert.insert = or disjoint i16 %.sroa.48.0.insert.shift, 15
   tail call void @llvm.experimental.noalias.scope.decl(metadata !10208)
-  %i.ck = getelementptr inbounds nuw i8, ptr %1, i64 440 ; 6 uses
-  %i.cl = load i32, ptr %i.ck, align 8, !alias.scope !10208, !noundef !17 ; 4 uses
-  %5 = trunc i8 %4 to i1                          ; 3 uses
-  %.17.i = select i1 %5, i32 65536, i32 131072
+  %i.ck = getelementptr inbounds nuw i8, ptr %1, i64 440 ; 5 uses
+  %i.cl = load i32, ptr %i.ck, align 8, !alias.scope !10208, !noundef !17 ; 3 uses
+  %switch.selectcmp.i = icmp eq i8 %4, 0
+  %.17.i = select i1 %switch.selectcmp.i, i32 131072, i32 65536
   %.sroa.08.0.i = select i1 %.not, i32 32768, i32 %.17.i
   %i.cm = or i32 %i.cl, %.sroa.08.0.i
   store i32 %i.cm, ptr %i.ck, align 8, !alias.scope !10208
@@ -1369,7 +1369,6 @@ _RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninit.exit: ; preds = %_RNvMs_NtCsb6FL
   %i.cn = getelementptr inbounds nuw i8, ptr %1, i64 140 ; 5 uses
   %i.co = getelementptr inbounds nuw i8, ptr %1, i64 112 ; 8 uses
   %i.cp = getelementptr inbounds nuw i8, ptr %1, i64 116 ; 6 uses
-  %.35.i.i = select i1 %5, i64 23, i64 21
   %i.cq = getelementptr inbounds nuw i8, ptr %1, i64 436 ; 3 uses
   %i.cr = getelementptr inbounds nuw i8, ptr %1, i64 144 ; 8 uses
   %i.cs = getelementptr inbounds nuw i8, ptr %1, i64 136 ; 4 uses
@@ -1556,32 +1555,35 @@ _RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtCskLngH8kgpZI_15ruff_python_ast5t
   br i1 %i.ez, label %.noexc24, label %bb.ab
 
 bb.ab:                                            ; preds = %.noexc21.thread
-  br i1 %.not, label %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.a, label %.split
+  switch i8 %4, label %.noexc24.thread [
+    i8 2, label %.split
+    i8 0, label %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.a
+  ]
 
 .split:                                           ; preds = %bb.ab
-  %6 = icmp eq i64 %.35.i.i, %i.ey
-  br i1 %6, label %.noexc24.thread199, label %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.thread
-
-.noexc24.thread199:                               ; preds = %.split
-  store i32 %i.cl, ptr %i.ck, align 8, !alias.scope !10208
-  br label %bb.am
-
-_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.a: ; preds = %bb.ab
   switch i8 %i.ev, label %bb.ac [
-    i8 85, label %.noexc24.thread
-    i8 24, label %.noexc24.thread
+    i8 85, label %.noexc24.thread199
+    i8 24, label %.noexc24.thread199
     i8 27, label %.noexc55.thread
   ]
 
-.noexc24.thread:                                  ; preds = %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.a, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.a
+.noexc24.thread199:                               ; preds = %.split, %.split
   store i32 %i.cl, ptr %i.ck, align 8, !alias.scope !10208
   br label %bb.ao
 
-_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.thread: ; preds = %.split
+_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.a: ; preds = %bb.ab
+  br label %.noexc24.thread
+
+.noexc24.thread:                                  ; preds = %bb.ab, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.a
+  %.sroa.010.0.i.i = phi i64 [ 21, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.a ], [ 23, %bb.ab ]
+  %5 = icmp eq i64 %.sroa.010.0.i.i, %i.ey
+  br i1 %5, label %.noexc24, label %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.thread
+
+_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.thread: ; preds = %.noexc24.thread
   %i.fa = icmp eq i8 %i.ev, 27
   br i1 %i.fa, label %.noexc55.thread, label %bb.ac
 
-bb.ac:                                            ; preds = %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.a, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.thread
+bb.ac:                                            ; preds = %.split, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.thread
   %i.fb = zext nneg i8 %i.ev to i128
   %i.fc = shl nuw nsw i128 1, %i.fb
   %i.fd = and i128 %i.fc, 159695473993633670366850187295
@@ -1593,7 +1595,7 @@ bb.ac:                                            ; preds = %_RNvMs7_NtCsb6FLkjZ
   %spec.select23.i55.i = icmp ult i8 %i.ff, 4
   br i1 %spec.select23.i55.i, label %.noexc55.thread, label %bb.ad, !prof !74
 
-.noexc24:                                         ; preds = %.noexc21.thread, %bb.aj
+.noexc24:                                         ; preds = %.noexc21.thread, %.noexc24.thread, %bb.aj
   store i32 %i.cl, ptr %i.ck, align 8, !alias.scope !10208
   br i1 %.not, label %bb.ao, label %bb.am
 
@@ -1671,7 +1673,7 @@ _RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtCskLngH8kgpZI_15ruff_python_ast5t
   store i32 %i.fy, ptr %.phi.trans.insert.i, align 8, !alias.scope !10227
   br label %.noexc28.backedge
 
-.noexc55.thread:                                  ; preds = %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.a, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.thread, %.split135, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind15is_list_element.exit64.i.thread
+.noexc55.thread:                                  ; preds = %.split, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.thread, %.split135, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind15is_list_element.exit64.i.thread
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !10226
   store i8 25, ptr %i.cw, align 1, !noalias !10226
   store i8 %i.ev, ptr %i.cx, align 2, !noalias !10226
@@ -1736,8 +1738,9 @@ bb.al:                                            ; preds = %bb.ai
   invoke fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtCskLngH8kgpZI_15ruff_python_ast9generated7PatternEECsb6FLkjZuKG_18ruff_python_parser(ptr noalias noundef align 8 dereferenceable(24) %i.l) #44
           to label %bb.aq unwind label %bb.ap
 
-bb.am:                                            ; preds = %.noexc24.thread199, %.noexc24
-  %..i = select i1 %5, i8 23, i8 21               ; 2 uses
+bb.am:                                            ; preds = %.noexc24
+  %6 = trunc nuw i8 %4 to i1
+  %..i = select i1 %6, i8 23, i8 21               ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !10236)
   %i.gh = invoke fastcc noundef zeroext i1 @_RNvMs_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB4_6Parser3eat(ptr noalias noundef nonnull align 8 dereferenceable(464) %1, i8 noundef range(i8 7, 88) %..i)
           to label %.noexc32 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
@@ -1762,7 +1765,7 @@ bb.an:                                            ; preds = %.noexc32
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !10236
   br label %bb.ao
 
-bb.ao:                                            ; preds = %.noexc24.thread, %.noexc24, %.noexc32, %.noexc33
+bb.ao:                                            ; preds = %.noexc24.thread199, %.noexc24, %.noexc32, %.noexc33
   %.val = load i32, ptr %i.cq, align 4, !noundef !17 ; 2 uses
   %.sroa.0.0.i31 = tail call i32 @llvm.umin.i32(i32 %.val, i32 %3)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(24) %i.l, i64 24, i1 false)
@@ -2165,7 +2168,7 @@ bb.b:                                             ; preds = %._crit_edge.i.i, %_
   %i.aq = zext nneg i32 %i.ap to i64              ; 4 uses
   %switch.gep = getelementptr inbounds nuw [2 x i8], ptr @switch.table._RNvMs_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB4_6Parser39is_enclosing_list_element_or_terminator, i64 %i.aq
   %switch.load = load i16, ptr %switch.gep, align 2 ; 2 uses
-  %.sroa.4.0.extract.shift.i.i = lshr i16 %switch.load, 8 ; 5 uses
+  %.sroa.4.0.extract.shift.i.i = lshr i16 %switch.load, 8 ; 4 uses
   br i1 %i.b, label %_RNvXs0_NtCs3kOHrDoa4ON_8bitflags4iterINtB5_4IterNtNtCsb6FLkjZuKG_18ruff_python_parser6parser15RecoveryContextENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextBO_.exit.thread11, label %bb.d
 
 default.unreachable:                              ; preds = %bb.v
@@ -2267,8 +2270,11 @@ bb.o:                                             ; preds = %bb.d
   br i1 %.not148, label %bb.y, label %bb.x
 
 bb.p:                                             ; preds = %bb.d
-  %.not16.i.i = icmp eq i16 %.sroa.4.0.extract.shift.i.i, 2
-  br i1 %.not16.i.i, label %1, label %bb.z
+  %trunc.i = trunc nuw nsw i16 %.sroa.4.0.extract.shift.i.i to i8
+  switch i8 %trunc.i, label %bb.z [
+    i8 2, label %0
+    i8 0, label %1
+  ]
 
 bb.q:                                             ; preds = %bb.d
   br i1 %brmerge118, label %_RNvXs0_NtCs3kOHrDoa4ON_8bitflags4iterINtB5_4IterNtNtCsb6FLkjZuKG_18ruff_python_parser6parser15RecoveryContextENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextBO_.exit.thread11, label %switch.early.test86
@@ -2304,7 +2310,7 @@ bb.t:                                             ; preds = %bb.d, %bb.d
   ]
 
 bb.u:                                             ; preds = %bb.d
-  %i.av = trunc i16 %.sroa.4.0.extract.shift.i.i to i1
+  %i.av = trunc nuw i16 %.sroa.4.0.extract.shift.i.i to i1
   %.32.i.i = select i1 %i.av, i64 21, i64 24
   %i.aw = icmp eq i64 %.32.i.i, %i.a
   %brmerge.reass = or i1 %i.aw, %invariant.op
@@ -2322,7 +2328,7 @@ bb.w:                                             ; preds = %bb.d
   %i.ax = shl nuw nsw i64 1, %i.aq
   %i.ay = and i64 %i.ax, 3249247530
   %.not = icmp eq i64 %i.ay, 0
-  %i.az = trunc i16 %.sroa.4.0.extract.shift.i.i to i1
+  %i.az = trunc nuw i16 %.sroa.4.0.extract.shift.i.i to i1
   %.46.i.i = select i1 %i.az, i64 10, i64 7
   %.sroa.015.0.i.i = select i1 %.not, i64 %.46.i.i, i64 39
   %i.ba = icmp eq i64 %.sroa.015.0.i.i, %i.a
@@ -2343,18 +2349,20 @@ switch.early.test125:                             ; preds = %bb.x
 bb.y:                                             ; preds = %bb.o
   br i1 %brmerge116, label %_RNvXs0_NtCs3kOHrDoa4ON_8bitflags4iterINtB5_4IterNtNtCsb6FLkjZuKG_18ruff_python_parser6parser15RecoveryContextENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextBO_.exit.thread11, label %.backedge.backedge
 
-bb.z:                                             ; preds = %bb.p
-  %0 = trunc nuw i16 %.sroa.4.0.extract.shift.i.i to i1
-  %.35.i.i = select i1 %0, i64 23, i64 21
-  %i.bb = icmp eq i64 %.35.i.i, %i.a
-  %brmerge117 = or i1 %i.bb, %.not90
-  br i1 %brmerge117, label %_RNvXs0_NtCs3kOHrDoa4ON_8bitflags4iterINtB5_4IterNtNtCsb6FLkjZuKG_18ruff_python_parser6parser15RecoveryContextENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextBO_.exit.thread11, label %switch.early.test85
-
-1:                                                ; preds = %bb.p
+0:                                                ; preds = %bb.p
   switch i8 %.140.val, label %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread98 [
     i8 85, label %_RNvXs0_NtCs3kOHrDoa4ON_8bitflags4iterINtB5_4IterNtNtCsb6FLkjZuKG_18ruff_python_parser6parser15RecoveryContextENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextBO_.exit.thread11
     i8 24, label %_RNvXs0_NtCs3kOHrDoa4ON_8bitflags4iterINtB5_4IterNtNtCsb6FLkjZuKG_18ruff_python_parser6parser15RecoveryContextENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextBO_.exit.thread11
   ]
+
+1:                                                ; preds = %bb.p
+  br label %bb.z
+
+bb.z:                                             ; preds = %1, %bb.p
+  %.sroa.010.0.i.i = phi i64 [ 21, %1 ], [ 23, %bb.p ]
+  %i.bb = icmp eq i64 %.sroa.010.0.i.i, %i.a
+  %brmerge117 = or i1 %i.bb, %.not90
+  br i1 %brmerge117, label %_RNvXs0_NtCs3kOHrDoa4ON_8bitflags4iterINtB5_4IterNtNtCsb6FLkjZuKG_18ruff_python_parser6parser15RecoveryContextENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextBO_.exit.thread11, label %switch.early.test85
 
 bb.aa:                                            ; preds = %bb.v
   br i1 %switch.selectcmp40.i.i, label %_RNvXs0_NtCs3kOHrDoa4ON_8bitflags4iterINtB5_4IterNtNtCsb6FLkjZuKG_18ruff_python_parser6parser15RecoveryContextENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextBO_.exit.thread11, label %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit
@@ -2394,8 +2402,8 @@ switch.hole_check131:                             ; preds = %bb.k
 switch.hole_check141:                             ; preds = %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread112
   br i1 %brmerge147, label %_RNvXs0_NtCs3kOHrDoa4ON_8bitflags4iterINtB5_4IterNtNtCsb6FLkjZuKG_18ruff_python_parser6parser15RecoveryContextENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextBO_.exit.thread11, label %.backedge.backedge
 
-_RNvXs0_NtCs3kOHrDoa4ON_8bitflags4iterINtB5_4IterNtNtCsb6FLkjZuKG_18ruff_python_parser6parser15RecoveryContextENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextBO_.exit.thread11: ; preds = %switch.early.test84, %switch.hole_check141, %switch.hole_check131, %switch.hole_check, %switch.early.test126, %switch.early.test126, %switch.early.test126, %switch.early.test126, %switch.early.test126, %bb.ab, %switch.early.test125, %switch.early.test125, %switch.early.test125, %switch.early.test125, %switch.early.test125, %bb.x, %switch.early.test124, %switch.early.test124, %switch.early.test124, %switch.early.test124, %switch.early.test124, %bb.s, %switch.early.test123, %switch.early.test123, %switch.early.test123, %switch.early.test123, %switch.early.test123, %bb.r, %bb.g, %switch.early.test122, %switch.early.test122, %switch.early.test122, %switch.early.test122, %switch.early.test122, %bb.f, %bb.q, %bb.z, %bb.y, %bb.l, %bb.l, %bb.l, %bb.l, %bb.l, %bb.l, %bb.l, %bb.i, %bb.i, %bb.i, %bb.h, %bb.h, %bb.h, %switch.early.test86, %switch.early.test86, %switch.early.test86, %switch.early.test86, %switch.early.test86, %switch.early.test85, %switch.early.test85, %switch.early.test85, %switch.early.test85, %switch.early.test85, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread98, %bb.af, %switch.early.test, %switch.early.test, %switch.early.test, %switch.early.test, %switch.early.test, %bb.ae, %bb.u, %bb.ah, %bb.ah, %bb.ah, %bb.ah, %bb.ah, %bb.ac, %bb.ac, %1, %1, %bb.t, %bb.t, %bb.ag, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread100, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread101, %bb.aa, %bb.m, %bb.n, %bb.w, %.split.i, %._crit_edge.i.i, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit, %.split46, %.split49, %.split59, %.split61
-  %i.bc = phi i1 [ true, %bb.ac ], [ true, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit ], [ true, %.split61 ], [ true, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread ], [ true, %.split59 ], [ true, %bb.t ], [ true, %switch.early.test122 ], [ true, %bb.h ], [ true, %bb.i ], [ true, %bb.ag ], [ true, %switch.early.test86 ], [ true, %bb.l ], [ true, %bb.i ], [ true, %switch.early.test85 ], [ true, %.split49 ], [ true, %bb.ah ], [ true, %switch.early.test86 ], [ true, %.split46 ], [ true, %switch.early.test86 ], [ true, %bb.h ], [ true, %bb.l ], [ true, %bb.ac ], [ false, %._crit_edge.i.i ], [ true, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread100 ], [ true, %.split.i ], [ true, %switch.early.test124 ], [ true, %bb.u ], [ true, %bb.y ], [ true, %1 ], [ true, %bb.ah ], [ true, %switch.early.test126 ], [ true, %switch.early.test126 ], [ true, %switch.early.test126 ], [ true, %switch.early.test126 ], [ true, %switch.hole_check ], [ true, %switch.early.test125 ], [ true, %switch.early.test125 ], [ true, %bb.w ], [ true, %bb.t ], [ true, %switch.early.test124 ], [ true, %switch.early.test123 ], [ true, %bb.q ], [ true, %bb.n ], [ true, %bb.m ], [ true, %bb.l ], [ true, %bb.i ], [ true, %bb.h ], [ true, %bb.g ], [ true, %switch.early.test122 ], [ true, %switch.early.test126 ], [ true, %switch.early.test125 ], [ true, %bb.aa ], [ true, %bb.z ], [ true, %1 ], [ true, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread101 ], [ true, %switch.early.test86 ], [ true, %switch.early.test84 ], [ true, %switch.early.test123 ], [ true, %switch.early.test123 ], [ true, %switch.early.test123 ], [ true, %bb.ab ], [ true, %switch.early.test125 ], [ true, %switch.early.test125 ], [ true, %bb.x ], [ true, %switch.early.test124 ], [ true, %bb.l ], [ true, %bb.ah ], [ true, %switch.early.test ], [ true, %bb.ah ], [ true, %bb.ah ], [ true, %switch.early.test123 ], [ true, %bb.l ], [ true, %bb.l ], [ true, %bb.l ], [ true, %bb.ae ], [ true, %switch.early.test ], [ true, %switch.early.test ], [ true, %switch.early.test ], [ true, %switch.early.test ], [ true, %bb.af ], [ true, %switch.hole_check131 ], [ true, %switch.early.test124 ], [ true, %switch.early.test124 ], [ true, %bb.s ], [ true, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread98 ], [ true, %switch.early.test85 ], [ true, %switch.early.test85 ], [ true, %switch.early.test85 ], [ true, %switch.early.test85 ], [ true, %switch.early.test86 ], [ true, %bb.f ], [ true, %switch.early.test122 ], [ true, %switch.early.test122 ], [ true, %switch.early.test122 ], [ true, %bb.r ], [ true, %switch.hole_check141 ]
+_RNvXs0_NtCs3kOHrDoa4ON_8bitflags4iterINtB5_4IterNtNtCsb6FLkjZuKG_18ruff_python_parser6parser15RecoveryContextENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextBO_.exit.thread11: ; preds = %switch.early.test84, %switch.hole_check141, %switch.hole_check131, %switch.hole_check, %switch.early.test126, %switch.early.test126, %switch.early.test126, %switch.early.test126, %switch.early.test126, %bb.ab, %switch.early.test125, %switch.early.test125, %switch.early.test125, %switch.early.test125, %switch.early.test125, %bb.x, %switch.early.test124, %switch.early.test124, %switch.early.test124, %switch.early.test124, %switch.early.test124, %bb.s, %switch.early.test123, %switch.early.test123, %switch.early.test123, %switch.early.test123, %switch.early.test123, %bb.r, %bb.g, %switch.early.test122, %switch.early.test122, %switch.early.test122, %switch.early.test122, %switch.early.test122, %bb.f, %bb.q, %bb.z, %bb.y, %bb.l, %bb.l, %bb.l, %bb.l, %bb.l, %bb.l, %bb.l, %bb.i, %bb.i, %bb.i, %bb.h, %bb.h, %bb.h, %switch.early.test86, %switch.early.test86, %switch.early.test86, %switch.early.test86, %switch.early.test86, %switch.early.test85, %switch.early.test85, %switch.early.test85, %switch.early.test85, %switch.early.test85, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread98, %bb.af, %switch.early.test, %switch.early.test, %switch.early.test, %switch.early.test, %switch.early.test, %bb.ae, %bb.u, %bb.ah, %bb.ah, %bb.ah, %bb.ah, %bb.ah, %bb.ac, %bb.ac, %0, %0, %bb.t, %bb.t, %bb.ag, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread100, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread101, %bb.aa, %bb.m, %bb.n, %bb.w, %.split.i, %._crit_edge.i.i, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit, %.split46, %.split49, %.split59, %.split61
+  %i.bc = phi i1 [ true, %bb.ac ], [ true, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit ], [ true, %.split61 ], [ true, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread ], [ true, %.split59 ], [ true, %bb.t ], [ true, %switch.early.test122 ], [ true, %bb.h ], [ true, %bb.i ], [ true, %bb.ag ], [ true, %switch.early.test86 ], [ true, %bb.l ], [ true, %bb.i ], [ true, %switch.early.test85 ], [ true, %.split49 ], [ true, %bb.ah ], [ true, %switch.early.test86 ], [ true, %.split46 ], [ true, %switch.early.test86 ], [ true, %bb.h ], [ true, %bb.l ], [ true, %switch.early.test126 ], [ false, %._crit_edge.i.i ], [ true, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread100 ], [ true, %.split.i ], [ true, %switch.early.test124 ], [ true, %bb.u ], [ true, %bb.y ], [ true, %0 ], [ true, %bb.ah ], [ true, %switch.early.test126 ], [ true, %switch.early.test126 ], [ true, %switch.early.test126 ], [ true, %switch.early.test126 ], [ true, %switch.hole_check ], [ true, %switch.early.test125 ], [ true, %switch.early.test125 ], [ true, %bb.w ], [ true, %bb.t ], [ true, %switch.early.test124 ], [ true, %switch.early.test123 ], [ true, %bb.q ], [ true, %bb.n ], [ true, %bb.m ], [ true, %bb.l ], [ true, %bb.i ], [ true, %bb.h ], [ true, %bb.g ], [ true, %switch.early.test122 ], [ true, %bb.ac ], [ true, %switch.early.test125 ], [ true, %bb.aa ], [ true, %bb.z ], [ true, %0 ], [ true, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread101 ], [ true, %switch.early.test86 ], [ true, %switch.early.test84 ], [ true, %switch.early.test123 ], [ true, %switch.early.test123 ], [ true, %switch.early.test123 ], [ true, %bb.ab ], [ true, %switch.early.test125 ], [ true, %switch.early.test125 ], [ true, %bb.x ], [ true, %switch.early.test124 ], [ true, %bb.l ], [ true, %bb.ah ], [ true, %switch.early.test ], [ true, %bb.ah ], [ true, %bb.ah ], [ true, %switch.early.test123 ], [ true, %bb.l ], [ true, %bb.l ], [ true, %bb.l ], [ true, %bb.ae ], [ true, %switch.early.test ], [ true, %switch.early.test ], [ true, %switch.early.test ], [ true, %switch.early.test ], [ true, %bb.af ], [ true, %switch.hole_check131 ], [ true, %switch.early.test124 ], [ true, %switch.early.test124 ], [ true, %bb.s ], [ true, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread98 ], [ true, %switch.early.test85 ], [ true, %switch.early.test85 ], [ true, %switch.early.test85 ], [ true, %switch.early.test85 ], [ true, %switch.early.test86 ], [ true, %bb.f ], [ true, %switch.early.test122 ], [ true, %switch.early.test122 ], [ true, %switch.early.test122 ], [ true, %bb.r ], [ true, %switch.hole_check141 ]
   ret i1 %i.bc
 
 _RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41: ; preds = %bb.t, %bb.m, %bb.n, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit
@@ -2440,7 +2448,7 @@ switch.early.test84:                              ; preds = %bb.af
   %brmerge154 = select i1 %.not153, i1 true, i1 %switch.lobit139.not
   br i1 %brmerge154, label %.backedge.backedge, label %_RNvXs0_NtCs3kOHrDoa4ON_8bitflags4iterINtB5_4IterNtNtCsb6FLkjZuKG_18ruff_python_parser6parser15RecoveryContextENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextBO_.exit.thread11
 
-_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread98: ; preds = %1
+_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread98: ; preds = %0
   br i1 %.not90, label %_RNvXs0_NtCs3kOHrDoa4ON_8bitflags4iterINtB5_4IterNtNtCsb6FLkjZuKG_18ruff_python_parser6parser15RecoveryContextENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextBO_.exit.thread11, label %switch.early.test85
 
 switch.early.test85:                              ; preds = %bb.z, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind18is_list_terminator.exit.thread41.thread98

@@ -204,7 +204,11 @@ bb.a:
   %i.b = tail call i16 @_ZN5clang6interp8CompilerINS0_15ByteCodeEmitterEE12visitVarDeclEPKNS_7VarDeclEPKNS_4ExprEb(ptr noundef nonnull align 8 dereferenceable(936) %0, ptr noundef nonnull %1, ptr noundef %i.a, i1 noundef zeroext true) ; 3 uses
   %i.c = and i16 %i.b, 256
   %.not30 = icmp eq i16 %i.c, 0
-  br i1 %.not30, label %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit.thread28, label %bb.b
+  br i1 %.not30, label %2, label %bb.b
+
+2:                                                ; preds = %bb.a
+  %3 = and i16 %i.b, 255
+  br label %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit.thread28
 
 bb.b:                                             ; preds = %bb.a
   %i.d = trunc i16 %i.b to i1
@@ -268,8 +272,8 @@ _ZN5clang6interp5Block10invokeDtorEv.exit:        ; preds = %bb.e, %bb.f
   store i8 0, ptr %i.aj, align 1, !tbaa !689
   br label %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit.thread28
 
-_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit.thread28: ; preds = %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit, %_ZN5clang6interp5Block10invokeDtorEv.exit, %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit.thread, %bb.c, %bb.a, %bb.b
-  %.sroa.4.0 = phi i16 [ 257, %bb.b ], [ %i.b, %bb.a ], [ 256, %bb.c ], [ 256, %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit.thread ], [ 256, %_ZN5clang6interp5Block10invokeDtorEv.exit ], [ 256, %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit ]
+_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit.thread28: ; preds = %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit, %_ZN5clang6interp5Block10invokeDtorEv.exit, %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit.thread, %bb.c, %bb.b, %2
+  %.sroa.4.0 = phi i16 [ %3, %2 ], [ 257, %bb.b ], [ 256, %bb.c ], [ 256, %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit.thread ], [ 256, %_ZN5clang6interp5Block10invokeDtorEv.exit ], [ 256, %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit ]
   ret i16 %.sroa.4.0
 }
 
@@ -672,7 +676,11 @@ bb.a:
   %i.b = tail call i16 @_ZN5clang6interp8CompilerINS0_11EvalEmitterEE12visitVarDeclEPKNS_7VarDeclEPKNS_4ExprEb(ptr noundef nonnull align 8 dereferenceable(1408) %0, ptr noundef nonnull %1, ptr noundef %i.a, i1 noundef zeroext true) ; 3 uses
   %i.c = and i16 %i.b, 256
   %.not30 = icmp eq i16 %i.c, 0
-  br i1 %.not30, label %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit.thread28, label %bb.b
+  br i1 %.not30, label %2, label %bb.b
+
+2:                                                ; preds = %bb.a
+  %3 = and i16 %i.b, 255
+  br label %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit.thread28
 
 bb.b:                                             ; preds = %bb.a
   %i.d = trunc i16 %i.b to i1
@@ -736,8 +744,8 @@ _ZN5clang6interp5Block10invokeDtorEv.exit:        ; preds = %bb.e, %bb.f
   store i8 0, ptr %i.aj, align 1, !tbaa !689
   br label %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit.thread28
 
-_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit.thread28: ; preds = %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit, %_ZN5clang6interp5Block10invokeDtorEv.exit, %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit.thread, %bb.c, %bb.a, %bb.b
-  %.sroa.4.0 = phi i16 [ 257, %bb.b ], [ %i.b, %bb.a ], [ 256, %bb.c ], [ 256, %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit.thread ], [ 256, %_ZN5clang6interp5Block10invokeDtorEv.exit ], [ 256, %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit ]
+_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit.thread28: ; preds = %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit, %_ZN5clang6interp5Block10invokeDtorEv.exit, %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit.thread, %bb.c, %bb.b, %2
+  %.sroa.4.0 = phi i16 [ %3, %2 ], [ 257, %bb.b ], [ 256, %bb.c ], [ 256, %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit.thread ], [ 256, %_ZN5clang6interp5Block10invokeDtorEv.exit ], [ 256, %_ZN5clang6interp7Context23shouldBeGloballyIndexedEPKNS_9ValueDeclE.exit ]
   ret i16 %.sroa.4.0
 }
 

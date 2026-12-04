@@ -202,8 +202,9 @@ _ZNSt12__shared_ptrIN12lldb_private6ModuleELN9__gnu_cxx12_Lock_policyE2EED2Ev.ex
   %i.ak = or i64 %i.ai, %i.aj                     ; 2 uses
   %i.al = lshr i64 %.sroa.041.0, 32
   %i.am = icmp slt i64 %.sroa.041.0, 0            ; 2 uses
-  %i.an = and i64 %.sroa.9.0, 2147483648
-  %.not58 = icmp ne i64 %i.an, 0                  ; 2 uses
+  %5 = shl i64 %.sroa.9.0, 1
+  %i.an = and i64 %5, 4294967296                  ; 2 uses
+  %.not58.not = icmp eq i64 %i.an, 0
   %i.ao = load ptr, ptr %i.a, align 8, !tbaa !108 ; 5 uses
   %.not = icmp eq ptr %i.ao, null
   %i.ap = load i32, ptr %i.b, align 4
@@ -233,7 +234,7 @@ bb.n:                                             ; preds = %bb.m
 
 .thread55:                                        ; preds = %bb.n
   %.sroa.0.0.extract.trunc = trunc nuw nsw i64 %i.aj to i32
-  %.0.i27 = select i1 %.not58, i32 %.sroa.0.0.extract.trunc, i32 -1
+  %.0.i27 = select i1 %.not58.not, i32 -1, i32 %.sroa.0.0.extract.trunc
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ao, i64 8
   store i32 %.0.i27, ptr %i.ay, align 4, !tbaa !44
   %i.az = icmp ugt i32 %.pr, 3
@@ -256,8 +257,9 @@ bb.n:                                             ; preds = %bb.m
   %i.bg = select i1 %narrow, i32 2, i32 1
   %i.bh = zext i1 %narrow to i32
   %.1 = select i1 %i.am, i32 %i.bg, i32 %i.bh
-  %5 = zext i1 %.not58 to i32
-  %.2 = add nuw nsw i32 %.1, %5
+  %.sroa.2.0.insert.shift.i13.lobit = lshr exact i64 %i.an, 32
+  %6 = trunc nuw nsw i64 %.sroa.2.0.insert.shift.i13.lobit to i32
+  %.2 = add nuw nsw i32 %.1, %6
   call void @_ZN12lldb_private15instrumentation12InstrumenterD1Ev(ptr noundef nonnull align 8 dead_on_return(17) dereferenceable(17) %3) #18
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #18
   ret i32 %.2
