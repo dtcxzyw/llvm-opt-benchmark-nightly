@@ -1,0 +1,48 @@
+diff --git a/llvm/lib/Transforms/Scalar/ConstraintElimination.cpp b/llvm/lib/Transforms/Scalar/ConstraintElimination.cpp
+index 20438f01f837f..933fbb4723dd5 100644
+--- a/llvm/lib/Transforms/Scalar/ConstraintElimination.cpp
++++ b/llvm/lib/Transforms/Scalar/ConstraintElimination.cpp
+@@ -1843,8 +1843,13 @@ void State::addInfoFor(BasicBlock &BB) {
+       // when simplifying uses of the min/max intrinsics.
+       if (!isGuaranteedNotToBePoison(&I))
+         break;
+-      [[fallthrough]];
++      WorkList.push_back(FactOrCheck::getInstFact(DT.getNode(&BB), &I));
++      break;
+     case Intrinsic::abs:
++      // The facts queued for abs hold for every non-poison operand
++      // (llvm.abs(INT_MIN) is poison when is_int_min_poison is set).
++      if (!isGuaranteedNotToBePoison(I.getOperand(0)))
++        break;
+       WorkList.push_back(FactOrCheck::getInstFact(DT.getNode(&BB), &I));
+       break;
+     }
+diff --git a/llvm/test/Transforms/ConstraintElimination/abs-poison-operand.ll b/llvm/test/Transforms/ConstraintElimination/abs-poison-operand.ll
+new file mode 100644
+index 0000000000000..65f8d21ae93cd
+--- /dev/null
++++ b/llvm/test/Transforms/ConstraintElimination/abs-poison-operand.ll
+@@ -0,0 +1,23 @@
++; RUN: opt -passes=constraint-elimination -S < %s | FileCheck %s
++
++declare i8 @llvm.abs.i8(i8, i1 immarg)
++declare { i8, i1 } @llvm.sadd.with.overflow.i8(i8, i8)
++
++define i1 @abs_poison_operand_folds_unrelated_flag(i8 noundef %x) {
++; CHECK-LABEL: @abs_poison_operand_folds_unrelated_flag(
++; CHECK-NOT: ret i1 false
++; CHECK: ret i1 %ov
++  %xp1 = add nsw i8 %x, 1
++  %abs = call i8 @llvm.abs.i8(i8 %xp1, i1 false)
++  %wo = call { i8, i1 } @llvm.sadd.with.overflow.i8(i8 %x, i8 1)
++  %ov = extractvalue { i8, i1 } %wo, 1
++  ret i1 %ov
++}
++
++define i1 @abs_fact_poison_free_operand(i8 noundef %x) {
++; CHECK-LABEL: @abs_fact_poison_free_operand(
++; CHECK: ret i1 true
++  %a = call i8 @llvm.abs.i8(i8 %x, i1 true)
++  %c = icmp sge i8 %a, %x
++  ret i1 %c
++}
