@@ -205,8 +205,7 @@ _RNvMs1_NtCsoTR8nlGN3X_18ty_python_semantic5placeNtB5_10Provenance2or.exit.i: ; 
   %i.aj = getelementptr inbounds nuw i8, ptr %i.b, i64 64
   %i.ak = load ptr, ptr %i.aj, align 8, !alias.scope !19135, !nonnull !109, !noundef !109 ; 2 uses
   %i.al = load i8, ptr %i.ak, align 1, !range !111, !noalias !19136, !noundef !109
-  %3 = icmp eq i8 %i.y, 0
-  %.sroa.01.0.i = select i1 %3, i8 %i.al, i8 0
+  %.sroa.01.0.i = lshr i8 %i.al, %i.y
   store i8 %.sroa.01.0.i, ptr %i.ak, align 1, !noalias !19136
   store i32 %i.aa, ptr %0, align 4, !alias.scope !19134
   %.sroa.02.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 4
