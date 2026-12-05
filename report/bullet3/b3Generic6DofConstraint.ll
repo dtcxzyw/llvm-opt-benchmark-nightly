@@ -204,12 +204,13 @@ bb.a:
   %i.bf = fadd float %i.be, %i.bd
   %i.bg = shufflevector <2 x float> <float 1.000000e+00, float poison>, <2 x float> %foldExtExtBinop143, <2 x i32> <i32 0, i32 2>
   %i.bh = insertelement <2 x float> poison, float %i.bf, i64 0
-  %i.bi = fsub <2 x float> %i.bc, %i.ax           ; 2 uses
+  %i.bi = fsub <2 x float> %i.bc, %i.ax           ; 3 uses
   %i.bj = fadd <2 x float> %i.bc, %i.ax           ; 2 uses
-  %i.bk = shufflevector <2 x float> %i.bi, <2 x float> %i.bj, <4 x i32> <i32 0, i32 3, i32 3, i32 3> ; 3 uses
+  %i.bk = shufflevector <2 x float> %i.bi, <2 x float> %i.bj, <4 x i32> <i32 0, i32 3, i32 3, i32 3> ; 2 uses
   %i.bl = extractelement <2 x float> %i.az, i64 0 ; 2 uses
   %i.bm = fadd float %i.bl, %i.be
-  %4 = shufflevector <2 x float> %i.bj, <2 x float> %i.bi, <4 x i32> <i32 1, i32 poison, i32 2, i32 2> ; 2 uses
+  %4 = shufflevector <2 x float> %i.bj, <2 x float> %i.bi, <4 x i32> <i32 1, i32 poison, i32 2, i32 poison>
+  %5 = shufflevector <2 x float> %i.bi, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 0> ; 2 uses
   %foldExtExtBinop145 = fadd <2 x float> %i.bc, %i.ax ; 3 uses
   %i.bn = shufflevector <2 x float> %foldExtExtBinop145, <2 x float> poison, <4 x i32> <i32 0, i32 poison, i32 poison, i32 poison>
   %i.bo = shufflevector <2 x float> %foldExtExtBinop145, <2 x float> poison, <4 x i32> <i32 0, i32 poison, i32 poison, i32 poison>
@@ -266,7 +267,7 @@ bb.a:
   %i.dj = insertelement <4 x float> %i.p, float %i.df, i64 2
   %i.dk = insertelement <4 x float> %i.q, float %i.cz, i64 2
   %i.dl = insertelement <4 x float> %i.r, float %i.di, i64 2
-  %i.dm = shufflevector <4 x float> %i.dl, <4 x float> %i.bk, <4 x i32> <i32 0, i32 0, i32 2, i32 4>
+  %i.dm = shufflevector <4 x float> %i.dl, <4 x float> %5, <4 x i32> <i32 0, i32 0, i32 2, i32 4>
   %i.dn = insertelement <4 x float> %i.cp, float %i.df, i64 1
   %i.do = shufflevector <4 x float> %i.dn, <4 x float> %i.cl, <4 x i32> <i32 0, i32 1, i32 4, i32 poison>
   %i.dp = shufflevector <4 x float> %i.do, <4 x float> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 0> ; 2 uses
@@ -276,7 +277,7 @@ bb.a:
   %i.dt = insertelement <4 x float> poison, float %i.df, i64 0
   %i.du = shufflevector <2 x float> %i.cj, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
   %i.dv = shufflevector <4 x float> %i.dt, <4 x float> %i.du, <4 x i32> <i32 0, i32 4, i32 5, i32 poison> ; 2 uses
-  %i.dw = insertelement <4 x float> %4, float %i.di, i64 0
+  %i.dw = insertelement <4 x float> %5, float %i.di, i64 0
   %i.dx = shufflevector <2 x float> %i.cq, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison> ; 2 uses
   %i.dy = shufflevector <4 x float> %i.dw, <4 x float> %i.dx, <4 x i32> <i32 0, i32 4, i32 5, i32 3>
   %i.dz = fmul float %i.ai, %i.at                 ; 2 uses

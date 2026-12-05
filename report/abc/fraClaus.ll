@@ -205,12 +205,12 @@ define void @transpose32a(ptr nofree noundef captures(none) %0) local_unnamed_ad
   %i.el = xor <2 x i32> %i.ej, %i.ek
   %i.em = shufflevector <2 x i32> %i.el, <2 x i32> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
   %i.en = shufflevector <4 x i32> %i.em, <4 x i32> %i.ea, <4 x i32> <i32 0, i32 1, i32 6, i32 7> ; 2 uses
-  %i.eo = and <4 x i32> %i.en, <i32 252645135, i32 252645135, i32 poison, i32 poison>
+  %i.eo = and <4 x i32> %i.en, <i32 252645135, i32 252645135, i32 4, i32 4> ; 2 uses
   %i.ep = shl nuw <4 x i32> %i.en, <i32 252645135, i32 252645135, i32 4, i32 4>
-  %i.eq = shufflevector <4 x i32> %i.eo, <4 x i32> %i.ep, <4 x i32> <i32 0, i32 1, i32 6, i32 7> ; 2 uses
+  %i.eq = shufflevector <4 x i32> %i.eo, <4 x i32> %i.ep, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
   %i.er = xor <4 x i32> %i.eh, %i.eq
   store <4 x i32> %i.er, ptr %i.ad, align 4, !tbaa !48
-  %i.es = shufflevector <4 x i32> %i.cy, <4 x i32> %i.eq, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  %i.es = shufflevector <4 x i32> %i.cy, <4 x i32> %i.eo, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
   %i.et = shl nuw <4 x i32> %i.es, splat (i32 4)
   %i.eu = shufflevector <2 x i32> %i.cs, <2 x i32> %i.ei, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
   %i.ev = xor <4 x i32> %i.eu, %i.et              ; 4 uses

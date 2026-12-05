@@ -205,8 +205,8 @@ _ZNSt6vectorIPKN5Eigen6MatrixIdLi3ELi3ELi0ELi3ELi3EEESaIS4_EE9push_backERKS4_.ex
   %i.fz = getelementptr inbounds nuw i8, ptr %i.fu, i64 16
   %i.ga = load <4 x double>, ptr %i.fw, align 8, !tbaa !127 ; 8 uses
   %i.gb = shufflevector <4 x double> %i.ga, <4 x double> poison, <4 x i32> <i32 3, i32 2, i32 0, i32 1> ; 2 uses
-  %i.gc = load <2 x double>, ptr %i.fz, align 8, !tbaa !127 ; 3 uses
-  %i.gd = shufflevector <2 x double> %i.gc, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1> ; 3 uses
+  %i.gc = load <2 x double>, ptr %i.fz, align 8, !tbaa !127 ; 2 uses
+  %i.gd = shufflevector <2 x double> %i.gc, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1> ; 4 uses
   %i.ge = shufflevector <4 x double> %i.ga, <4 x double> %i.gd, <4 x i32> <i32 0, i32 3, i32 4, i32 5>
   %i.gf = fneg <4 x double> %i.ge
   %i.gg = shufflevector <2 x double> %i.fy, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 1, i32 1> ; 2 uses
@@ -214,12 +214,12 @@ _ZNSt6vectorIPKN5Eigen6MatrixIdLi3ELi3ELi0ELi3ELi3EEESaIS4_EE9push_backERKS4_.ex
   %i.gi = shufflevector <4 x double> %i.ga, <4 x double> %i.gh, <4 x i32> <i32 2, i32 5, i32 poison, i32 3>
   %i.gj = extractelement <2 x double> %i.gc, i64 0
   %i.gk = extractelement <2 x double> %i.fy, i64 0
-  %i.gl = load <2 x double>, ptr %i.fx, align 8, !tbaa !127 ; 4 uses
+  %i.gl = load <2 x double>, ptr %i.fx, align 8, !tbaa !127 ; 3 uses
   %i.gm = load double, ptr %i.fv, align 8, !tbaa !127
   %i.gn = shufflevector <2 x double> %i.gl, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison> ; 2 uses
-  %i.go = shufflevector <4 x double> %i.gi, <4 x double> %i.gn, <4 x i32> <i32 0, i32 1, i32 5, i32 3>
+  %i.go = shufflevector <4 x double> %i.gi, <4 x double> %i.gn, <4 x i32> <i32 0, i32 1, i32 5, i32 3> ; 2 uses
   %i.gp = fmul <4 x double> %i.go, %i.gf
-  %7 = shufflevector <2 x double> %i.gl, <2 x double> %i.gc, <4 x i32> <i32 1, i32 2, i32 poison, i32 poison>
+  %7 = shufflevector <4 x double> %i.go, <4 x double> %i.gd, <4 x i32> <i32 2, i32 4, i32 poison, i32 poison>
   %i.gq = shufflevector <4 x double> %7, <4 x double> %i.gg, <4 x i32> <i32 0, i32 1, i32 6, i32 poison>
   %i.gr = shufflevector <4 x double> %i.gq, <4 x double> %i.ga, <4 x i32> <i32 0, i32 1, i32 2, i32 4>
   %i.gs = tail call <4 x double> @llvm.fmuladd.v4f64(<4 x double> %i.gr, <4 x double> %i.gb, <4 x double> %i.gp) ; 2 uses

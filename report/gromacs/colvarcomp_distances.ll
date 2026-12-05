@@ -205,10 +205,11 @@ begin_hunk_0_@_ZNK19rotation_derivative20calc_derivative_implILb0ELb1ELb0EEEvRA4
   %i.lj = shufflevector <4 x double> %i.li, <4 x double> poison, <4 x i32> <i32 0, i32 2, i32 1, i32 3>
   store <4 x double> %i.lj, ptr %.sroa.4342.0..sroa_idx, align 8, !tbaa !97
   %i.lk = load <2 x double>, ptr %i.kq, align 8, !tbaa !97 ; 3 uses
+  %5 = shufflevector <2 x double> %i.lk, <2 x double> poison, <2 x i32> <i32 1, i32 0>
   %i.ll = shufflevector <6 x double> %i.av, <6 x double> poison, <4 x i32> <i32 2, i32 0, i32 4, i32 2>
-  %5 = shufflevector <2 x double> %i.lk, <2 x double> poison, <4 x i32> <i32 1, i32 0, i32 poison, i32 poison> ; 2 uses
-  %i.lm = shufflevector <4 x double> %i.ga, <4 x double> %5, <4 x i32> <i32 0, i32 5, i32 poison, i32 poison>
-  %i.ln = shufflevector <4 x double> %i.lm, <4 x double> %5, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  %6 = shufflevector <2 x double> %5, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison> ; 2 uses
+  %i.lm = shufflevector <4 x double> %i.ga, <4 x double> %6, <4 x i32> <i32 0, i32 5, i32 poison, i32 poison>
+  %i.ln = shufflevector <4 x double> %i.lm, <4 x double> %6, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
   %i.lo = fmul <4 x double> %i.ll, %i.ln
   %i.lp = insertelement <4 x double> poison, double %i.aw, i64 0
   %i.lq = insertelement <4 x double> %i.lp, double %i.ax, i64 1

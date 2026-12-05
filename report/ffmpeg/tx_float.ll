@@ -204,8 +204,8 @@ bb.a:
   %i.ab = fsub nsz <4 x float> %i.y, %i.z
   %i.ac = shufflevector <4 x float> %i.aa, <4 x float> %i.ab, <4 x i32> <i32 3, i32 5, i32 6, i32 0> ; 4 uses
   %i.ad = fadd nsz <4 x float> %i.x, %i.ac        ; 4 uses
-  %i.ae = fsub nsz <4 x float> %i.x, %i.ac        ; 2 uses
-  %i.af = shufflevector <4 x float> %i.ad, <4 x float> %i.ae, <4 x i32> <i32 0, i32 1, i32 2, i32 7> ; 2 uses
+  %i.ae = fsub nsz <4 x float> %i.x, %i.ac        ; 3 uses
+  %i.af = shufflevector <4 x float> %i.ad, <4 x float> %i.ae, <4 x i32> <i32 0, i32 1, i32 2, i32 7>
   %foldExtExtBinop = fadd nsz <4 x float> %i.x, %i.ac ; 2 uses
   %i.ag = extractelement <4 x float> %foldExtExtBinop, i64 3 ; 2 uses
   store float %i.ag, ptr %1, align 4, !tbaa !28
@@ -216,7 +216,7 @@ bb.a:
   %i.aj = insertelement <2 x float> poison, float %i.a, i64 0 ; 2 uses
   %i.ak = insertelement <2 x float> %i.aj, float %i.q, i64 1
   %i.al = shufflevector <2 x float> %i.aj, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.am = shufflevector <4 x float> %i.af, <4 x float> %i.x, <4 x i32> <i32 3, i32 4, i32 5, i32 6>
+  %i.am = shufflevector <4 x float> %i.ae, <4 x float> %i.x, <4 x i32> <i32 3, i32 4, i32 5, i32 6>
   %i.an = shufflevector <4 x float> %i.ac, <4 x float> <float 0.000000e+00, float poison, float poison, float poison>, <4 x i32> <i32 4, i32 0, i32 1, i32 2>
   %i.ao = fsub <4 x float> %i.am, %i.an           ; 4 uses
   %i.ap = shufflevector <4 x float> %i.ae, <4 x float> %i.ao, <4 x i32> <i32 3, i32 5, i32 6, i32 7>
@@ -619,7 +619,7 @@ bb.a:
   %i.y = shufflevector <2 x float> %i.p, <2 x float> %i.u, <2 x i32> <i32 1, i32 3>
   %i.z = shufflevector <2 x float> %i.q, <2 x float> %i.x, <2 x i32> <i32 1, i32 3>
   %i.aa = fsub nsz <2 x float> %i.y, %i.z         ; 4 uses
-  %4 = shufflevector <2 x float> %i.t, <2 x float> %i.x, <2 x i32> <i32 1, i32 3>
+  %4 = shufflevector <2 x float> %i.x, <2 x float> %i.t, <2 x i32> <i32 3, i32 1>
   %i.ab = fadd nsz <2 x float> %i.u, %4           ; 3 uses
   %i.ac = shufflevector <2 x float> %i.x, <2 x float> %i.p, <2 x i32> <i32 0, i32 2>
   %i.ad = shufflevector <2 x float> %i.v, <2 x float> %i.q, <2 x i32> <i32 0, i32 2>
@@ -1022,7 +1022,7 @@ bb.b:                                             ; preds = %bb.f
   %i.cf = load <2 x float>, ptr %i.ab, align 4, !tbaa !24 ; 4 uses
   %i.cg = shufflevector <2 x float> %i.bu, <2 x float> %i.cf, <2 x i32> <i32 1, i32 3>
   %i.ch = fsub nsz <2 x float> %i.bw, %i.cg       ; 4 uses
-  %5 = shufflevector <2 x float> %i.cb, <2 x float> %i.cf, <2 x i32> <i32 1, i32 3>
+  %5 = shufflevector <2 x float> %i.cf, <2 x float> %i.cb, <2 x i32> <i32 3, i32 1>
   %i.ci = fadd nsz <2 x float> %i.cc, %5          ; 3 uses
   %i.cj = shufflevector <2 x float> %i.cf, <2 x float> %i.bt, <2 x i32> <i32 0, i32 2>
   %i.ck = fsub nsz <2 x float> %i.cj, %i.by       ; 4 uses

@@ -205,6 +205,10 @@ bb.a:
   %i.m = select <2 x i1> %i.l, <2 x float> %i.k, <2 x float> %i.i ; 2 uses
   %i.n = shufflevector <2 x float> %i.m, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
   %i.o = fptrunc double %i.g to float
+  %2 = shufflevector <2 x float> %i.m, <2 x float> poison, <2 x i32> <i32 poison, i32 0>
+  %3 = insertelement <2 x float> %2, float %i.o, i64 0
+  %4 = shufflevector <2 x float> %3, <2 x float> poison, <4 x i32> <i32 0, i32 0, i32 0, i32 1>
+  %5 = fmul <4 x float> %4, <float 1.000000e+00, float 1.000000e+00, float 1.000000e+00, float f0x34000000>
   %i.p = shufflevector <2 x float> %i.j, <2 x float> %i.h, <4 x i32> <i32 0, i32 1, i32 poison, i32 2>
   %i.q = shufflevector <2 x float> %i.h, <2 x float> %i.j, <4 x i32> <i32 0, i32 1, i32 poison, i32 2>
   %i.r = load <2 x float>, ptr %i.b, align 4, !tbaa !46 ; 2 uses
@@ -220,10 +224,6 @@ bb.a:
   %i.aa = fmul <4 x float> %i.z, <float f0x34000000, float f0x34000000, float f0x34000000, float -0.000000e+00> ; 2 uses
   %i.ab = shufflevector <4 x float> %i.aa, <4 x float> poison, <2 x i32> <i32 1, i32 2>
   %i.ac = fadd <2 x float> %i.r, %i.ab
-  %2 = shufflevector <2 x float> %i.m, <2 x float> poison, <2 x i32> <i32 poison, i32 0>
-  %3 = insertelement <2 x float> %2, float %i.o, i64 0
-  %4 = shufflevector <2 x float> %3, <2 x float> poison, <4 x i32> <i32 0, i32 0, i32 0, i32 1>
-  %5 = fmul <4 x float> %4, <float 1.000000e+00, float 1.000000e+00, float 1.000000e+00, float f0x34000000>
   %i.ad = shufflevector <2 x float> %i.u, <2 x float> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
   %i.ae = shufflevector <4 x float> %i.p, <4 x float> %i.ad, <4 x i32> <i32 0, i32 1, i32 5, i32 3>
   %i.af = fadd <4 x float> %i.ae, %i.aa
@@ -626,6 +626,10 @@ bb.a:
   %i.o = select <2 x i1> %i.n, <2 x float> %i.m, <2 x float> %i.k ; 2 uses
   %i.p = shufflevector <2 x float> %i.o, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
   %i.q = fptrunc double %i.i to float
+  %2 = shufflevector <2 x float> %i.o, <2 x float> poison, <2 x i32> <i32 poison, i32 0>
+  %3 = insertelement <2 x float> %2, float %i.q, i64 0
+  %4 = shufflevector <2 x float> %3, <2 x float> poison, <4 x i32> <i32 0, i32 0, i32 0, i32 1>
+  %5 = fmul <4 x float> %4, <float 1.000000e+00, float 1.000000e+00, float 1.000000e+00, float f0x34000000>
   %i.r = shufflevector <2 x float> %i.l, <2 x float> %i.j, <4 x i32> <i32 0, i32 1, i32 poison, i32 2>
   %i.s = shufflevector <2 x float> %i.j, <2 x float> %i.l, <4 x i32> <i32 0, i32 1, i32 poison, i32 2>
   %i.t = load <2 x float>, ptr %i.d, align 4, !tbaa !46 ; 2 uses
@@ -641,10 +645,6 @@ bb.a:
   %i.ac = fmul <4 x float> %i.ab, <float f0x34000000, float f0x34000000, float f0x34000000, float -0.000000e+00> ; 2 uses
   %i.ad = shufflevector <4 x float> %i.ac, <4 x float> poison, <2 x i32> <i32 1, i32 2>
   %i.ae = fadd <2 x float> %i.t, %i.ad
-  %2 = shufflevector <2 x float> %i.o, <2 x float> poison, <2 x i32> <i32 poison, i32 0>
-  %3 = insertelement <2 x float> %2, float %i.q, i64 0
-  %4 = shufflevector <2 x float> %3, <2 x float> poison, <4 x i32> <i32 0, i32 0, i32 0, i32 1>
-  %5 = fmul <4 x float> %4, <float 1.000000e+00, float 1.000000e+00, float 1.000000e+00, float f0x34000000>
   %i.af = shufflevector <2 x float> %i.w, <2 x float> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
   %i.ag = shufflevector <4 x float> %i.r, <4 x float> %i.af, <4 x i32> <i32 0, i32 1, i32 5, i32 3>
   %i.ah = fadd <4 x float> %i.ag, %i.ac

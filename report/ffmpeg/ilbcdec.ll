@@ -205,16 +205,15 @@ bb.a:
   %i.fz = lshr i32 %i.fy, 13
   %i.ga = trunc i32 %i.fz to i16
   store i16 %i.ga, ptr %i.fk, align 2, !tbaa !39
-  %i.gb = shufflevector <2 x i32> %i.fm, <2 x i32> poison, <5 x i32> <i32 0, i32 1, i32 poison, i32 poison, i32 poison>
+  %i.gb = shufflevector <2 x i32> %i.fm, <2 x i32> poison, <5 x i32> <i32 0, i32 1, i32 poison, i32 poison, i32 poison> ; 2 uses
   %i.gc = shufflevector <5 x i32> %i.fp, <5 x i32> %i.gb, <8 x i32> <i32 3, i32 4, i32 5, i32 6, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.gd = shufflevector <4 x i32> %i.fn, <4 x i32> poison, <8 x i32> <i32 poison, i32 poison, i32 poison, i32 poison, i32 3, i32 3, i32 2, i32 1>
-  %i.ge = shufflevector <8 x i32> %i.gc, <8 x i32> %i.gd, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 12, i32 13, i32 14, i32 15> ; 2 uses
+  %i.ge = shufflevector <8 x i32> %i.gc, <8 x i32> %i.gd, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 12, i32 13, i32 14, i32 15>
   %i.gf = add <8 x i32> %i.ge, <i32 0, i32 0, i32 0, i32 0, i32 4096, i32 4096, i32 4096, i32 4096> ; 2 uses
   %i.gg = shufflevector <8 x i32> %i.gf, <8 x i32> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 poison, i32 poison, i32 poison, i32 poison>
-  %4 = shufflevector <5 x i32> %i.fp, <5 x i32> poison, <8 x i32> <i32 poison, i32 poison, i32 2, i32 3, i32 4, i32 poison, i32 poison, i32 poison>
   %i.gh = shufflevector <4 x i32> %i.fq, <4 x i32> %i.fn, <8 x i32> <i32 poison, i32 poison, i32 poison, i32 poison, i32 0, i32 6, i32 5, i32 4>
-  %5 = shufflevector <8 x i32> %4, <8 x i32> %i.ge, <8 x i32> <i32 2, i32 3, i32 4, i32 10, i32 poison, i32 poison, i32 poison, i32 poison>
-  %i.gi = sub <8 x i32> %i.gg, %5                 ; 2 uses
+  %4 = shufflevector <5 x i32> %i.fp, <5 x i32> %i.gb, <8 x i32> <i32 2, i32 3, i32 4, i32 5, i32 poison, i32 poison, i32 poison, i32 poison>
+  %i.gi = sub <8 x i32> %i.gg, %4                 ; 2 uses
   %i.gj = add <8 x i32> %i.gf, %i.gh              ; 2 uses
   %i.gk = shufflevector <8 x i32> %i.gj, <8 x i32> poison, <8 x i32> <i32 4, i32 5, i32 6, i32 7, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.gl = shufflevector <8 x i32> %i.gj, <8 x i32> poison, <8 x i32> <i32 4, i32 5, i32 6, i32 7, i32 poison, i32 poison, i32 poison, i32 poison>

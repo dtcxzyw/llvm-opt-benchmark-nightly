@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.aq = phi <2 x float> [ %i.ap, %bb.b ], [ %i.z, %bb.a ] ; 2 uses
   %i.ar = load <2 x float>, ptr %1, align 4, !tbaa !35
   %i.as = insertelement <2 x float> %i.aq, float %i.v, i64 0
-  %i.at = fsub nsz <2 x float> %i.ar, %i.as       ; 5 uses
+  %i.at = fsub nsz <2 x float> %i.ar, %i.as       ; 4 uses
   %i.au = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.av = load float, ptr %i.au, align 4, !tbaa !82
   %i.aw = extractelement <2 x float> %i.aq, i64 0
@@ -213,8 +213,8 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   br i1 %i.ay, label %bb.d, label %bb.g
 
 bb.d:                                             ; preds = %bb.c
-  %i.az = fmul nsz <2 x float> %i.at, <float poison, float 0.000000e+00> ; 3 uses
-  %i.ba = shufflevector <2 x float> %i.at, <2 x float> %i.az, <2 x i32> <i32 0, i32 3>
+  %i.az = fmul nsz <2 x float> %i.at, <float poison, float 0.000000e+00> ; 2 uses
+  %i.ba = shufflevector <2 x float> %i.at, <2 x float> %i.az, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.bb = extractelement <2 x float> %i.az, i64 1 ; 3 uses
   %i.bc = fmul ninf nsz float %i.bb, %i.bb
   %i.bd = extractelement <2 x float> %i.at, i64 0 ; 3 uses
@@ -225,7 +225,6 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.bh, label %bb.e, label %bb.g
 
 bb.e:                                             ; preds = %bb.d
-  %5 = shufflevector <2 x float> %i.at, <2 x float> %i.az, <2 x i32> <i32 0, i32 3>
   %i.bi = fcmp nsz oeq float %i.bf, 0.000000e+00
   br i1 %i.bi, label %_ZN4core8vector3dIfE9normalizeEv.exit, label %bb.f
 
@@ -244,7 +243,7 @@ bb.f:                                             ; preds = %bb.e
   br label %_ZN4core8vector3dIfE9normalizeEv.exit
 
 _ZN4core8vector3dIfE9normalizeEv.exit:            ; preds = %bb.e, %bb.f
-  %.sroa.055.0 = phi nsz <2 x float> [ %5, %bb.e ], [ %i.bq, %bb.f ] ; 2 uses
+  %.sroa.055.0 = phi nsz <2 x float> [ %i.ba, %bb.e ], [ %i.bq, %bb.f ] ; 2 uses
   %.sroa.13.0 = phi nsz float [ %i.ax, %bb.e ], [ %i.bt, %bb.f ]
   %.sroa.055.0.vec.extract60 = extractelement <2 x float> %.sroa.055.0, i64 0
   %i.bu = fmul nsz float %2, %.sroa.055.0.vec.extract60

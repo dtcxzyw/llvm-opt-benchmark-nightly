@@ -204,9 +204,9 @@ bb.au:                                            ; preds = %bb.at
   %i.rc = getelementptr inbounds nuw i8, ptr %i.kq, i64 8350
   %i.rd = load <5 x i16>, ptr getelementptr inbounds nuw (i8, ptr @intrapred_luma8x8.PredPel, i64 8), align 8, !tbaa !145
   %i.re = load i16, ptr getelementptr inbounds nuw (i8, ptr @intrapred_luma8x8.PredPel, i64 8), align 8, !tbaa !145
-  %i.rf = zext <5 x i16> %i.rd to <5 x i32>       ; 5 uses
+  %i.rf = zext <5 x i16> %i.rd to <5 x i32>       ; 6 uses
   %i.rg = zext i16 %i.re to i32                   ; 4 uses
-  %i.rh = shufflevector <5 x i32> %i.rf, <5 x i32> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 poison, i32 poison, i32 poison> ; 2 uses
+  %i.rh = shufflevector <5 x i32> %i.rf, <5 x i32> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 poison, i32 poison, i32 poison>
   %i.ri = shufflevector <8 x i32> %i.pf, <8 x i32> poison, <8 x i32> <i32 2, i32 3, i32 4, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.rj = shufflevector <8 x i32> %i.rh, <8 x i32> %i.ri, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 8, i32 9, i32 10>
   %i.rk = add nuw nsw i32 %i.rg, 2
@@ -267,8 +267,10 @@ bb.au:                                            ; preds = %bb.at
   store i16 %i.sx, ptr %i.qs, align 2, !tbaa !145
   store i16 %i.sx, ptr %i.qt, align 4, !tbaa !145
   %i.sy = add nuw nsw <8 x i32> %i.rj, splat (i32 1)
-  %9 = shufflevector <8 x i32> %i.rh, <8 x i32> %i.pf, <8 x i32> <i32 1, i32 2, i32 3, i32 4, i32 10, i32 11, i32 12, i32 13>
-  %i.sz = add nuw nsw <8 x i32> %i.sy, %9
+  %9 = shufflevector <5 x i32> %i.rf, <5 x i32> poison, <8 x i32> <i32 1, i32 2, i32 3, i32 4, i32 poison, i32 poison, i32 poison, i32 poison>
+  %10 = shufflevector <8 x i32> %i.pf, <8 x i32> poison, <8 x i32> <i32 2, i32 3, i32 4, i32 5, i32 poison, i32 poison, i32 poison, i32 poison>
+  %11 = shufflevector <8 x i32> %9, <8 x i32> %10, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 8, i32 9, i32 10, i32 11>
+  %i.sz = add nuw nsw <8 x i32> %i.sy, %11
   %i.ta = lshr <8 x i32> %i.sz, splat (i32 1)     ; 2 uses
   %i.tb = trunc nuw <8 x i32> %i.ta to <8 x i16>  ; 7 uses
   %i.tc = shufflevector <8 x i16> %i.tb, <8 x i16> poison, <2 x i32> <i32 0, i32 1> ; 2 uses

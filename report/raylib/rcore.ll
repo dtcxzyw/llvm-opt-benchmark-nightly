@@ -205,7 +205,7 @@ bb.a:
   %i.ci = shufflevector <4 x float> %i.ch, <4 x float> poison, <2 x i32> <i32 0, i32 poison>
   %i.cj = insertelement <2 x float> %i.ci, float %i.be, i64 1
   %i.ck = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.cd, <2 x float> zeroinitializer, <2 x float> %i.cj) ; 2 uses
-  %i.cl = fadd <2 x float> %i.ck, <float poison, float 0.000000e+00> ; 3 uses
+  %i.cl = fadd <2 x float> %i.ck, <float -0.000000e+00, float 0.000000e+00> ; 4 uses
   %i.cm = shufflevector <2 x float> %i.ck, <2 x float> %i.cl, <2 x i32> <i32 0, i32 3>
   %i.cn = extractelement <2 x float> %i.cl, i64 1
   %i.co = shufflevector <2 x float> %i.ax, <2 x float> poison, <2 x i32> <i32 poison, i32 0>
@@ -253,15 +253,16 @@ bb.a:
   %i.ee = extractelement <2 x float> %i.ce, i64 0
   %i.ef = fmul float %i.ee, %i.f
   %i.eg = tail call float @llvm.fmuladd.f32(float %i.c, float %i.dr, float %i.ef)
-  %i.eh = shufflevector <2 x float> %i.cm, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison> ; 2 uses
-  %i.ei = shufflevector <4 x float> %i.eh, <4 x float> %i.ed, <2 x i32> <i32 1, i32 6>
+  %i.eh = shufflevector <2 x float> %i.cm, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %2 = shufflevector <2 x float> %i.cl, <2 x float> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
+  %i.ei = shufflevector <4 x float> %2, <4 x float> %i.ed, <2 x i32> <i32 1, i32 6>
   %i.ej = insertelement <2 x float> %i.de, float %i.eg, i64 1
   %i.ek = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.ei, <2 x float> zeroinitializer, <2 x float> %i.ej)
   %i.el = shufflevector <4 x float> %i.dn, <4 x float> poison, <2 x i32> <i32 3, i32 0>
   %i.em = fadd <2 x float> %i.el, %i.ek           ; 3 uses
-  %i.en = fmul <2 x float> %i.em, <float poison, float 0.000000e+00>
+  %i.en = fmul <2 x float> %i.em, <float 1.000000e+00, float 0.000000e+00> ; 2 uses
   %i.eo = shufflevector <4 x float> %i.dn, <4 x float> <float poison, float poison, float -0.000000e+00, float -0.000000e+00>, <4 x i32> <i32 3, i32 3, i32 6, i32 7>
-  %i.ep = shufflevector <2 x float> %i.em, <2 x float> %i.en, <4 x i32> <i32 0, i32 3, i32 poison, i32 poison> ; 2 uses
+  %i.ep = shufflevector <2 x float> %i.em, <2 x float> %i.en, <4 x i32> <i32 0, i32 3, i32 poison, i32 poison>
   %i.eq = shufflevector <4 x float> %i.dj, <4 x float> %i.ep, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
   %i.er = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.eo, <4 x float> zeroinitializer, <4 x float> %i.eq)
   %i.es = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.bz, <4 x float> zeroinitializer, <4 x float> %i.er) ; 2 uses
@@ -281,9 +282,9 @@ bb.a:
   %i.fg = shufflevector <2 x float> %i.fd, <2 x float> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
   %i.fh = shufflevector <2 x float> %i.ea, <2 x float> %i.fd, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
   %i.fi = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.ff, <4 x float> zeroinitializer, <4 x float> %i.fh) ; 2 uses
-  %i.fj = fmul <4 x float> %i.bw, %i.ew
+  %i.fj = fmul <4 x float> %i.bw, %i.ew           ; 2 uses
   %i.fk = fadd <4 x float> %i.bw, %i.ew           ; 2 uses
-  %i.fl = shufflevector <4 x float> %i.fj, <4 x float> %i.fk, <4 x i32> <i32 0, i32 1, i32 2, i32 7> ; 2 uses
+  %i.fl = shufflevector <4 x float> %i.fj, <4 x float> %i.fk, <4 x i32> <i32 0, i32 1, i32 2, i32 7>
   %i.fm = fadd <4 x float> %i.fl, %i.es
   %i.fn = shufflevector <4 x float> %i.fi, <4 x float> %i.fg, <4 x i32> <i32 0, i32 1, i32 2, i32 5> ; 3 uses
   %i.fo = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.fn, <4 x float> zeroinitializer, <4 x float> %i.fm)
@@ -298,7 +299,8 @@ bb.a:
   store <4 x float> %i.fp, ptr %0, align 4
   store <4 x float> %i.fw, ptr %.sroa.723.0..sroa_idx, align 4
   %.sroa.1127.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.fx = shufflevector <4 x float> %i.fl, <4 x float> %i.ep, <4 x i32> <i32 0, i32 1, i32 2, i32 5>
+  %3 = shufflevector <2 x float> %i.en, <2 x float> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
+  %i.fx = shufflevector <4 x float> %i.fj, <4 x float> %3, <4 x i32> <i32 0, i32 1, i32 2, i32 5>
   %i.fy = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.fq, <4 x float> zeroinitializer, <4 x float> %i.fx) ; 2 uses
   %i.fz = fadd <4 x float> %i.fn, %i.fy
   %i.ga = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.am, <4 x float> zeroinitializer, <4 x float> %i.fz)

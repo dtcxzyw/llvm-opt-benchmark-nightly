@@ -205,9 +205,9 @@ bb.ay:                                            ; preds = %bb.aw
   %i.aue = load i32, ptr %i.aud, align 16, !tbaa !185 ; 5 uses
   %i.auf = sext i32 %i.aue to i64
   %i.aug = getelementptr [88 x i8], ptr %i.auc, i64 %i.auf ; 8 uses
-  %i.auh = load <4 x float>, ptr %i.y, align 16, !tbaa !26 ; 4 uses
-  %i.aui = fadd <4 x float> %i.auh, <float -1.200000e+01, float -4.000000e+00, float -0.000000e+00, float -0.000000e+00> ; 3 uses
-  %i.auj = shufflevector <4 x float> %i.aui, <4 x float> %i.auh, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %i.auh = load <4 x float>, ptr %i.y, align 16, !tbaa !26 ; 3 uses
+  %i.aui = fadd <4 x float> %i.auh, <float -1.200000e+01, float -4.000000e+00, float -0.000000e+00, float -0.000000e+00> ; 2 uses
+  %i.auj = shufflevector <4 x float> %i.aui, <4 x float> %i.auh, <4 x i32> <i32 0, i32 1, i32 6, i32 7> ; 3 uses
   store <4 x float> %i.auj, ptr %i.aug, align 4, !tbaa !26
   %i.auk = getelementptr inbounds nuw i8, ptr %i.aug, i64 16
   %i.aul = load <4 x float>, ptr %i.cf, align 16, !tbaa !26 ; 4 uses
@@ -238,11 +238,10 @@ bb.ay:                                            ; preds = %bb.aw
   store i32 %i.ave, ptr %i.aud, align 16, !tbaa !185
   %i.avf = load <4 x float>, ptr %i.avd, align 4, !tbaa !26 ; 4 uses
   %i.avg = load <4 x float>, ptr %i.auz, align 4, !tbaa !26 ; 3 uses
-  %12 = shufflevector <4 x float> %i.aui, <4 x float> %i.auh, <4 x i32> <i32 0, i32 1, i32 6, i32 7> ; 2 uses
-  %i.avh = fadd nsz <4 x float> %12, %i.avg
+  %i.avh = fadd nsz <4 x float> %i.auj, %i.avg
   %i.avi = fadd nsz <4 x float> %i.avh, %i.avf
   store <4 x float> %i.avi, ptr %i.y, align 16, !tbaa !26
-  %i.avj = fsub nsz <4 x float> %12, %i.avf
+  %i.avj = fsub nsz <4 x float> %i.auj, %i.avf
   store <4 x float> %i.avj, ptr %i.ck, align 8, !tbaa !26
   %i.avk = getelementptr inbounds nuw i8, ptr %i.auz, i64 16
   %i.avl = getelementptr inbounds nuw i8, ptr %i.avd, i64 16

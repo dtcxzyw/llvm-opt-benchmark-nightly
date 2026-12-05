@@ -205,8 +205,8 @@ bb.a:
   %foldExtExtBinop = fsub <2 x double> %i.ci, %shift ; 2 uses
   %i.cp = shufflevector <2 x double> %foldExtExtBinop, <2 x double> %i.bw, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.cq = fsub <2 x double> %i.ci, %i.cp
-  %i.cr = fadd <2 x double> %i.ci, %i.cp          ; 2 uses
-  %i.cs = shufflevector <2 x double> %i.cq, <2 x double> %i.cr, <2 x i32> <i32 0, i32 3> ; 3 uses
+  %i.cr = fadd <2 x double> %i.ci, %i.cp          ; 3 uses
+  %i.cs = shufflevector <2 x double> %i.cq, <2 x double> %i.cr, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.ct = extractelement <2 x double> %i.cr, i64 1
   %foldExtExtBinop593 = fsub <2 x double> %i.cs, %i.bw
   %foldExtExtBinop595 = fsub <2 x double> %i.ci, %foldExtExtBinop593
@@ -237,7 +237,7 @@ bb.a:
   %i.dl = fadd <2 x double> %i.dk, %i.df          ; 2 uses
   %i.dm = fsub <2 x double> %i.dk, %i.df
   %i.dn = shufflevector <2 x double> %i.dl, <2 x double> %i.dm, <2 x i32> <i32 0, i32 3>
-  %i.do = insertelement <2 x double> %i.cs, double %i.dc, i64 0 ; 2 uses
+  %i.do = insertelement <2 x double> %i.cr, double %i.dc, i64 0 ; 2 uses
   %i.dp = fadd <2 x double> %i.do, %i.dj          ; 2 uses
   %i.dq = fsub <2 x double> %i.do, %i.dj
   %i.dr = shufflevector <2 x double> %i.dp, <2 x double> %i.dq, <2 x i32> <i32 0, i32 3>
@@ -640,8 +640,8 @@ begin_hunk_1_@_Z12orient3dslowPdS_S_S_:bb.a
   %foldExtExtBinop1846 = fsub <2 x double> %i.oy, %i.kq ; 2 uses
   %i.pf = shufflevector <2 x double> %foldExtExtBinop1846, <2 x double> %i.os, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.pg = fsub <2 x double> %i.oy, %i.pf
-  %i.ph = fadd <2 x double> %i.oy, %i.pf          ; 2 uses
-  %i.pi = shufflevector <2 x double> %i.pg, <2 x double> %i.ph, <2 x i32> <i32 0, i32 3> ; 3 uses
+  %i.ph = fadd <2 x double> %i.oy, %i.pf          ; 3 uses
+  %i.pi = shufflevector <2 x double> %i.pg, <2 x double> %i.ph, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.pj = extractelement <2 x double> %i.ph, i64 1
   %foldExtExtBinop1848 = fsub <2 x double> %i.pi, %i.os
   %foldExtExtBinop1850 = fsub <2 x double> %i.oy, %foldExtExtBinop1848
@@ -672,7 +672,7 @@ begin_hunk_1_@_Z12orient3dslowPdS_S_S_:bb.a
   %i.qb = fadd <2 x double> %i.qa, %i.pv          ; 2 uses
   %i.qc = fsub <2 x double> %i.qa, %i.pv
   %i.qd = shufflevector <2 x double> %i.qb, <2 x double> %i.qc, <2 x i32> <i32 0, i32 3>
-  %i.qe = insertelement <2 x double> %i.pi, double %i.ps, i64 0 ; 2 uses
+  %i.qe = insertelement <2 x double> %i.ph, double %i.ps, i64 0 ; 2 uses
   %i.qf = fadd <2 x double> %i.qe, %i.pz          ; 2 uses
   %i.qg = fsub <2 x double> %i.qe, %i.pz
   %i.qh = shufflevector <2 x double> %i.qf, <2 x double> %i.qg, <2 x i32> <i32 0, i32 3>
@@ -800,8 +800,8 @@ begin_hunk_1_@_Z12orient3dslowPdS_S_S_:bb.a
   %foldExtExtBinop1872 = fsub <2 x double> %i.uj, %shift1871 ; 2 uses
   %i.uq = shufflevector <2 x double> %foldExtExtBinop1872, <2 x double> %i.ud, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.ur = fsub <2 x double> %i.uj, %i.uq
-  %i.us = fadd <2 x double> %i.uj, %i.uq          ; 2 uses
-  %i.ut = shufflevector <2 x double> %i.ur, <2 x double> %i.us, <2 x i32> <i32 0, i32 3> ; 3 uses
+  %i.us = fadd <2 x double> %i.uj, %i.uq          ; 3 uses
+  %i.ut = shufflevector <2 x double> %i.ur, <2 x double> %i.us, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.uu = extractelement <2 x double> %i.us, i64 1
   %foldExtExtBinop1874 = fsub <2 x double> %i.ut, %i.ud
   %foldExtExtBinop1876 = fsub <2 x double> %i.uj, %foldExtExtBinop1874
@@ -832,7 +832,7 @@ begin_hunk_1_@_Z12orient3dslowPdS_S_S_:bb.a
   %i.vm = fadd <2 x double> %i.vl, %i.vg          ; 2 uses
   %i.vn = fsub <2 x double> %i.vl, %i.vg
   %i.vo = shufflevector <2 x double> %i.vm, <2 x double> %i.vn, <2 x i32> <i32 0, i32 3>
-  %i.vp = insertelement <2 x double> %i.ut, double %i.vd, i64 0 ; 2 uses
+  %i.vp = insertelement <2 x double> %i.us, double %i.vd, i64 0 ; 2 uses
   %i.vq = fadd <2 x double> %i.vp, %i.vk          ; 2 uses
   %i.vr = fsub <2 x double> %i.vp, %i.vk
   %i.vs = shufflevector <2 x double> %i.vq, <2 x double> %i.vr, <2 x i32> <i32 0, i32 3>
@@ -947,8 +947,8 @@ begin_hunk_1_@_Z12orient3dslowPdS_S_S_:bb.a
   %foldExtExtBinop1898 = fsub <2 x double> %i.zh, %shift1897 ; 2 uses
   %i.zo = shufflevector <2 x double> %foldExtExtBinop1898, <2 x double> %i.jk, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.zp = fsub <2 x double> %i.zh, %i.zo
-  %i.zq = fadd <2 x double> %i.zh, %i.zo          ; 2 uses
-  %i.zr = shufflevector <2 x double> %i.zp, <2 x double> %i.zq, <2 x i32> <i32 0, i32 3> ; 3 uses
+  %i.zq = fadd <2 x double> %i.zh, %i.zo          ; 3 uses
+  %i.zr = shufflevector <2 x double> %i.zp, <2 x double> %i.zq, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.zs = extractelement <2 x double> %i.zq, i64 1
   %foldExtExtBinop1900 = fsub <2 x double> %i.zr, %i.jk
   %foldExtExtBinop1902 = fsub <2 x double> %i.zh, %foldExtExtBinop1900
@@ -980,7 +980,7 @@ begin_hunk_1_@_Z12orient3dslowPdS_S_S_:bb.a
   %i.aal = fadd <2 x double> %i.aak, %i.aaf       ; 2 uses
   %i.aam = fsub <2 x double> %i.aak, %i.aaf
   %i.aan = shufflevector <2 x double> %i.aal, <2 x double> %i.aam, <2 x i32> <i32 0, i32 3>
-  %i.aao = insertelement <2 x double> %i.zr, double %i.aac, i64 0 ; 2 uses
+  %i.aao = insertelement <2 x double> %i.zq, double %i.aac, i64 0 ; 2 uses
   %i.aap = fadd <2 x double> %i.aao, %i.aaj       ; 2 uses
   %i.aaq = fsub <2 x double> %i.aao, %i.aaj
   %i.aar = shufflevector <2 x double> %i.aap, <2 x double> %i.aaq, <2 x i32> <i32 0, i32 3>
@@ -1383,8 +1383,8 @@ begin_hunk_2_@_Z12incircleslowPdS_S_S_:bb.a
   %foldExtExtBinop2025 = fsub <2 x double> %i.ok, %i.kc ; 2 uses
   %i.or = shufflevector <2 x double> %foldExtExtBinop2025, <2 x double> %i.oe, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.os = fsub <2 x double> %i.ok, %i.or
-  %i.ot = fadd <2 x double> %i.ok, %i.or          ; 2 uses
-  %i.ou = shufflevector <2 x double> %i.os, <2 x double> %i.ot, <2 x i32> <i32 0, i32 3> ; 3 uses
+  %i.ot = fadd <2 x double> %i.ok, %i.or          ; 3 uses
+  %i.ou = shufflevector <2 x double> %i.os, <2 x double> %i.ot, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.ov = extractelement <2 x double> %i.ot, i64 1
   %foldExtExtBinop2027 = fsub <2 x double> %i.ou, %i.oe
   %foldExtExtBinop2029 = fsub <2 x double> %i.ok, %foldExtExtBinop2027
@@ -1415,7 +1415,7 @@ begin_hunk_2_@_Z12incircleslowPdS_S_S_:bb.a
   %i.pn = fadd <2 x double> %i.pm, %i.ph          ; 2 uses
   %i.po = fsub <2 x double> %i.pm, %i.ph
   %i.pp = shufflevector <2 x double> %i.pn, <2 x double> %i.po, <2 x i32> <i32 0, i32 3>
-  %i.pq = insertelement <2 x double> %i.ou, double %i.pe, i64 0 ; 2 uses
+  %i.pq = insertelement <2 x double> %i.ot, double %i.pe, i64 0 ; 2 uses
   %i.pr = fadd <2 x double> %i.pq, %i.pl          ; 2 uses
   %i.ps = fsub <2 x double> %i.pq, %i.pl
   %i.pt = shufflevector <2 x double> %i.pr, <2 x double> %i.ps, <2 x i32> <i32 0, i32 3>
@@ -1543,8 +1543,8 @@ begin_hunk_2_@_Z12incircleslowPdS_S_S_:bb.a
   %foldExtExtBinop2051 = fsub <2 x double> %i.tv, %shift2050 ; 2 uses
   %i.uc = shufflevector <2 x double> %foldExtExtBinop2051, <2 x double> %i.tp, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.ud = fsub <2 x double> %i.tv, %i.uc
-  %i.ue = fadd <2 x double> %i.tv, %i.uc          ; 2 uses
-  %i.uf = shufflevector <2 x double> %i.ud, <2 x double> %i.ue, <2 x i32> <i32 0, i32 3> ; 3 uses
+  %i.ue = fadd <2 x double> %i.tv, %i.uc          ; 3 uses
+  %i.uf = shufflevector <2 x double> %i.ud, <2 x double> %i.ue, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.ug = extractelement <2 x double> %i.ue, i64 1
   %foldExtExtBinop2053 = fsub <2 x double> %i.uf, %i.tp
   %foldExtExtBinop2055 = fsub <2 x double> %i.tv, %foldExtExtBinop2053
@@ -1575,7 +1575,7 @@ begin_hunk_2_@_Z12incircleslowPdS_S_S_:bb.a
   %i.uy = fadd <2 x double> %i.ux, %i.us          ; 2 uses
   %i.uz = fsub <2 x double> %i.ux, %i.us
   %i.va = shufflevector <2 x double> %i.uy, <2 x double> %i.uz, <2 x i32> <i32 0, i32 3>
-  %i.vb = insertelement <2 x double> %i.uf, double %i.up, i64 0 ; 2 uses
+  %i.vb = insertelement <2 x double> %i.ue, double %i.up, i64 0 ; 2 uses
   %i.vc = fadd <2 x double> %i.vb, %i.uw          ; 2 uses
   %i.vd = fsub <2 x double> %i.vb, %i.uw
   %i.ve = shufflevector <2 x double> %i.vc, <2 x double> %i.vd, <2 x i32> <i32 0, i32 3>
@@ -1690,8 +1690,8 @@ begin_hunk_2_@_Z12incircleslowPdS_S_S_:bb.a
   %foldExtExtBinop2077 = fsub <2 x double> %i.yt, %shift2076 ; 2 uses
   %i.za = shufflevector <2 x double> %foldExtExtBinop2077, <2 x double> %i.iw, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.zb = fsub <2 x double> %i.yt, %i.za
-  %i.zc = fadd <2 x double> %i.yt, %i.za          ; 2 uses
-  %i.zd = shufflevector <2 x double> %i.zb, <2 x double> %i.zc, <2 x i32> <i32 0, i32 3> ; 3 uses
+  %i.zc = fadd <2 x double> %i.yt, %i.za          ; 3 uses
+  %i.zd = shufflevector <2 x double> %i.zb, <2 x double> %i.zc, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.ze = extractelement <2 x double> %i.zc, i64 1
   %foldExtExtBinop2079 = fsub <2 x double> %i.zd, %i.iw
   %foldExtExtBinop2081 = fsub <2 x double> %i.yt, %foldExtExtBinop2079
@@ -1723,7 +1723,7 @@ begin_hunk_2_@_Z12incircleslowPdS_S_S_:bb.a
   %i.zx = fadd <2 x double> %i.zw, %i.zr          ; 2 uses
   %i.zy = fsub <2 x double> %i.zw, %i.zr
   %i.zz = shufflevector <2 x double> %i.zx, <2 x double> %i.zy, <2 x i32> <i32 0, i32 3>
-  %i.aaa = insertelement <2 x double> %i.zd, double %i.zo, i64 0 ; 2 uses
+  %i.aaa = insertelement <2 x double> %i.zc, double %i.zo, i64 0 ; 2 uses
   %i.aab = fadd <2 x double> %i.aaa, %i.zv        ; 2 uses
   %i.aac = fsub <2 x double> %i.aaa, %i.zv
   %i.aad = shufflevector <2 x double> %i.aab, <2 x double> %i.aac, <2 x i32> <i32 0, i32 3>
@@ -2126,8 +2126,8 @@ begin_hunk_3_@_Z12insphereslowPdS_S_S_S_:bb.a
   %foldExtExtBinop = fsub <2 x double> %i.lw, %shift ; 2 uses
   %i.md = shufflevector <2 x double> %foldExtExtBinop, <2 x double> %i.hq, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.me = fsub <2 x double> %i.lw, %i.md
-  %i.mf = fadd <2 x double> %i.lw, %i.md          ; 2 uses
-  %i.mg = shufflevector <2 x double> %i.me, <2 x double> %i.mf, <2 x i32> <i32 0, i32 3> ; 3 uses
+  %i.mf = fadd <2 x double> %i.lw, %i.md          ; 3 uses
+  %i.mg = shufflevector <2 x double> %i.me, <2 x double> %i.mf, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.mh = extractelement <2 x double> %i.mf, i64 1
   %foldExtExtBinop3992 = fsub <2 x double> %i.mg, %i.hq
   %foldExtExtBinop3994 = fsub <2 x double> %i.lw, %foldExtExtBinop3992
@@ -2159,7 +2159,7 @@ begin_hunk_3_@_Z12insphereslowPdS_S_S_S_:bb.a
   %i.na = fadd <2 x double> %i.mz, %i.mu          ; 2 uses
   %i.nb = fsub <2 x double> %i.mz, %i.mu
   %i.nc = shufflevector <2 x double> %i.na, <2 x double> %i.nb, <2 x i32> <i32 0, i32 3>
-  %i.nd = insertelement <2 x double> %i.mg, double %i.mr, i64 0 ; 2 uses
+  %i.nd = insertelement <2 x double> %i.mf, double %i.mr, i64 0 ; 2 uses
   %i.ne = fadd <2 x double> %i.nd, %i.my          ; 2 uses
   %i.nf = fsub <2 x double> %i.nd, %i.my
   %i.ng = shufflevector <2 x double> %i.ne, <2 x double> %i.nf, <2 x i32> <i32 0, i32 3>
@@ -2251,8 +2251,8 @@ begin_hunk_3_@_Z12insphereslowPdS_S_S_S_:bb.a
   %foldExtExtBinop4016 = fsub <2 x double> %i.py, %shift4015 ; 2 uses
   %i.qf = shufflevector <2 x double> %foldExtExtBinop4016, <2 x double> %i.ps, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.qg = fsub <2 x double> %i.py, %i.qf
-  %i.qh = fadd <2 x double> %i.py, %i.qf          ; 2 uses
-  %i.qi = shufflevector <2 x double> %i.qg, <2 x double> %i.qh, <2 x i32> <i32 0, i32 3> ; 3 uses
+  %i.qh = fadd <2 x double> %i.py, %i.qf          ; 3 uses
+  %i.qi = shufflevector <2 x double> %i.qg, <2 x double> %i.qh, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.qj = extractelement <2 x double> %i.qh, i64 1
   %foldExtExtBinop4018 = fsub <2 x double> %i.qi, %i.ps
   %foldExtExtBinop4020 = fsub <2 x double> %i.py, %foldExtExtBinop4018
@@ -2283,7 +2283,7 @@ begin_hunk_3_@_Z12insphereslowPdS_S_S_S_:bb.a
   %i.rb = fadd <2 x double> %i.ra, %i.qv          ; 2 uses
   %i.rc = fsub <2 x double> %i.ra, %i.qv
   %i.rd = shufflevector <2 x double> %i.rb, <2 x double> %i.rc, <2 x i32> <i32 0, i32 3>
-  %i.re = insertelement <2 x double> %i.qi, double %i.qs, i64 0 ; 2 uses
+  %i.re = insertelement <2 x double> %i.qh, double %i.qs, i64 0 ; 2 uses
   %i.rf = fadd <2 x double> %i.re, %i.qz          ; 2 uses
   %i.rg = fsub <2 x double> %i.re, %i.qz
   %i.rh = shufflevector <2 x double> %i.rf, <2 x double> %i.rg, <2 x i32> <i32 0, i32 3>
@@ -2686,8 +2686,8 @@ begin_hunk_4_@_Z12insphereslowPdS_S_S_S_:bb.a
   %foldExtExtBinop4171 = fsub <2 x double> %i.aia, %shift4170 ; 2 uses
   %i.aih = shufflevector <2 x double> %foldExtExtBinop4171, <2 x double> %i.adh, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.aii = fsub <2 x double> %i.aia, %i.aih
-  %i.aij = fadd <2 x double> %i.aia, %i.aih       ; 2 uses
-  %i.aik = shufflevector <2 x double> %i.aii, <2 x double> %i.aij, <2 x i32> <i32 0, i32 3> ; 3 uses
+  %i.aij = fadd <2 x double> %i.aia, %i.aih       ; 3 uses
+  %i.aik = shufflevector <2 x double> %i.aii, <2 x double> %i.aij, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.ail = extractelement <2 x double> %i.aij, i64 1
   %foldExtExtBinop4173 = fsub <2 x double> %i.aik, %i.adh
   %foldExtExtBinop4175 = fsub <2 x double> %i.aia, %foldExtExtBinop4173
@@ -2719,7 +2719,7 @@ begin_hunk_4_@_Z12insphereslowPdS_S_S_S_:bb.a
   %i.aje = fadd <2 x double> %i.ajd, %i.aiy       ; 2 uses
   %i.ajf = fsub <2 x double> %i.ajd, %i.aiy
   %i.ajg = shufflevector <2 x double> %i.aje, <2 x double> %i.ajf, <2 x i32> <i32 0, i32 3>
-  %i.ajh = insertelement <2 x double> %i.aik, double %i.aiv, i64 0 ; 2 uses
+  %i.ajh = insertelement <2 x double> %i.aij, double %i.aiv, i64 0 ; 2 uses
   %i.aji = fadd <2 x double> %i.ajh, %i.ajc       ; 2 uses
   %i.ajj = fsub <2 x double> %i.ajh, %i.ajc
   %i.ajk = shufflevector <2 x double> %i.aji, <2 x double> %i.ajj, <2 x i32> <i32 0, i32 3>
@@ -2848,8 +2848,8 @@ begin_hunk_4_@_Z12insphereslowPdS_S_S_S_:bb.a
   %foldExtExtBinop4215 = fsub <2 x double> %i.anj, %shift4214 ; 2 uses
   %i.anq = shufflevector <2 x double> %foldExtExtBinop4215, <2 x double> %i.kh, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.anr = fsub <2 x double> %i.anj, %i.anq
-  %i.ans = fadd <2 x double> %i.anj, %i.anq       ; 2 uses
-  %i.ant = shufflevector <2 x double> %i.anr, <2 x double> %i.ans, <2 x i32> <i32 0, i32 3> ; 3 uses
+  %i.ans = fadd <2 x double> %i.anj, %i.anq       ; 3 uses
+  %i.ant = shufflevector <2 x double> %i.anr, <2 x double> %i.ans, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.anu = extractelement <2 x double> %i.ans, i64 1
   %foldExtExtBinop4217 = fsub <2 x double> %i.ant, %i.kh
   %foldExtExtBinop4219 = fsub <2 x double> %i.anj, %foldExtExtBinop4217
@@ -2973,7 +2973,7 @@ begin_hunk_4_@_Z12insphereslowPdS_S_S_S_:bb.a
   %i.ari = fadd <2 x double> %i.arh, %i.arc       ; 2 uses
   %i.arj = fsub <2 x double> %i.arh, %i.arc
   %i.ark = shufflevector <2 x double> %i.ari, <2 x double> %i.arj, <2 x i32> <i32 0, i32 3>
-  %i.arl = insertelement <2 x double> %i.ant, double %i.aqz, i64 0 ; 2 uses
+  %i.arl = insertelement <2 x double> %i.ans, double %i.aqz, i64 0 ; 2 uses
   %i.arm = fadd <2 x double> %i.arl, %i.arg       ; 2 uses
   %i.arn = fsub <2 x double> %i.arl, %i.arg
   %i.aro = shufflevector <2 x double> %i.arm, <2 x double> %i.arn, <2 x i32> <i32 0, i32 3>
@@ -3077,8 +3077,8 @@ begin_hunk_4_@_Z12insphereslowPdS_S_S_S_:bb.a
   %foldExtExtBinop4266 = fsub <2 x double> %i.aui, %shift4265 ; 2 uses
   %i.aup = shufflevector <2 x double> %foldExtExtBinop4266, <2 x double> %i.auc, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.auq = fsub <2 x double> %i.aui, %i.aup
-  %i.aur = fadd <2 x double> %i.aui, %i.aup       ; 2 uses
-  %i.aus = shufflevector <2 x double> %i.auq, <2 x double> %i.aur, <2 x i32> <i32 0, i32 3> ; 3 uses
+  %i.aur = fadd <2 x double> %i.aui, %i.aup       ; 3 uses
+  %i.aus = shufflevector <2 x double> %i.auq, <2 x double> %i.aur, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.aut = extractelement <2 x double> %i.aur, i64 1
   %foldExtExtBinop4268 = fsub <2 x double> %i.aus, %i.auc
   %foldExtExtBinop4270 = fsub <2 x double> %i.aui, %foldExtExtBinop4268
@@ -3109,7 +3109,7 @@ begin_hunk_4_@_Z12insphereslowPdS_S_S_S_:bb.a
   %i.avl = fadd <2 x double> %i.avk, %i.avf       ; 2 uses
   %i.avm = fsub <2 x double> %i.avk, %i.avf
   %i.avn = shufflevector <2 x double> %i.avl, <2 x double> %i.avm, <2 x i32> <i32 0, i32 3>
-  %i.avo = insertelement <2 x double> %i.aus, double %i.avc, i64 0 ; 2 uses
+  %i.avo = insertelement <2 x double> %i.aur, double %i.avc, i64 0 ; 2 uses
   %i.avp = fadd <2 x double> %i.avo, %i.avj       ; 2 uses
   %i.avq = fsub <2 x double> %i.avo, %i.avj
   %i.avr = shufflevector <2 x double> %i.avp, <2 x double> %i.avq, <2 x i32> <i32 0, i32 3>
@@ -3228,8 +3228,8 @@ begin_hunk_4_@_Z12insphereslowPdS_S_S_S_:bb.a
   %foldExtExtBinop4291 = fsub <2 x double> %i.azq, %i.jd ; 2 uses
   %i.azx = shufflevector <2 x double> %foldExtExtBinop4291, <2 x double> %i.jf, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.azy = fsub <2 x double> %i.azq, %i.azx
-  %i.azz = fadd <2 x double> %i.azq, %i.azx       ; 2 uses
-  %i.baa = shufflevector <2 x double> %i.azy, <2 x double> %i.azz, <2 x i32> <i32 0, i32 3> ; 3 uses
+  %i.azz = fadd <2 x double> %i.azq, %i.azx       ; 3 uses
+  %i.baa = shufflevector <2 x double> %i.azy, <2 x double> %i.azz, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.bab = extractelement <2 x double> %i.azz, i64 1
   %foldExtExtBinop4293 = fsub <2 x double> %i.baa, %i.jf
   %foldExtExtBinop4295 = fsub <2 x double> %i.azq, %foldExtExtBinop4293
@@ -3295,7 +3295,7 @@ begin_hunk_4_@_Z12insphereslowPdS_S_S_S_:bb.a
   %i.bbt = fadd <2 x double> %i.bbs, %i.bbn       ; 2 uses
   %i.bbu = fsub <2 x double> %i.bbs, %i.bbn
   %i.bbv = shufflevector <2 x double> %i.bbt, <2 x double> %i.bbu, <2 x i32> <i32 0, i32 3>
-  %i.bbw = insertelement <2 x double> %i.baa, double %i.bbk, i64 0 ; 2 uses
+  %i.bbw = insertelement <2 x double> %i.azz, double %i.bbk, i64 0 ; 2 uses
   %i.bbx = fadd <2 x double> %i.bbw, %i.bbr       ; 2 uses
   %i.bby = fsub <2 x double> %i.bbw, %i.bbr
   %i.bbz = shufflevector <2 x double> %i.bbx, <2 x double> %i.bby, <2 x i32> <i32 0, i32 3>

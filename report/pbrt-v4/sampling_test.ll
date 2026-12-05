@@ -205,12 +205,11 @@ _ZN4pstd5arrayIN4pbrt6Point3IfEELi3EEC2ESt16initializer_listIS3_E.exit: ; preds 
   %i.fa = shufflevector <4 x float> %i.ew, <4 x float> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.fb = shufflevector <8 x float> %i.ez, <8 x float> %i.fa, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 8, i32 9, i32 10, i32 11>
   %i.fc = shufflevector <2 x float> %i.dj, <2 x float> poison, <3 x i32> <i32 0, i32 1, i32 poison>
-  %i.fd = insertelement <8 x float> poison, float %i.eu, i64 0 ; 2 uses
-  %12 = shufflevector <8 x float> %i.fd, <8 x float> poison, <3 x i32> <i32 poison, i32 poison, i32 0>
+  %i.fd = insertelement <8 x float> poison, float %i.eu, i64 0
+  %12 = shufflevector <8 x float> %i.fd, <8 x float> poison, <3 x i32> zeroinitializer ; 2 uses
   %i.fe = shufflevector <3 x float> %i.fc, <3 x float> %12, <8 x i32> <i32 1, i32 5, i32 0, i32 5, i32 0, i32 1, i32 0, i32 1>
   %i.ff = fsub <8 x float> %i.fb, %i.fe           ; 3 uses
-  %13 = shufflevector <8 x float> %i.fd, <8 x float> poison, <3 x i32> zeroinitializer
-  %i.fg = fsub <3 x float> %i.eq, %13             ; 2 uses
+  %i.fg = fsub <3 x float> %i.eq, %12             ; 2 uses
   %i.fh = fsub float %i.er, %i.eu
   %i.fi = shufflevector <8 x float> %i.ff, <8 x float> poison, <3 x i32> <i32 2, i32 6, i32 4> ; 2 uses
   %i.fj = fmul <3 x float> %i.fi, %i.fi
