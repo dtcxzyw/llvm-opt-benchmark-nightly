@@ -185,7 +185,7 @@ bb.c:                                             ; preds = %bb.b
   %i.ae = getelementptr inbounds nuw i8, ptr %14, i64 16 ; 2 uses
   %i.af = getelementptr inbounds nuw i8, ptr %11, i64 24 ; 4 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %10, i64 48 ; 4 uses
-  %i.ah = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 7 uses
+  %i.ah = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 8 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 4 uses
   br label %bb.l
 
@@ -588,7 +588,13 @@ bb.az:                                            ; preds = %_ZN5vcpkg7details19
 bb.ba:                                            ; preds = %bb.az
   %i.ib = load ptr, ptr %10, align 8, !tbaa !20   ; 2 uses
   %i.ic = icmp eq ptr %i.ib, %i.ah
-  br i1 %i.ic, label %_ZN5vcpkg9ExpectedTINS_12FileContentsENS_15LocalizedStringEED2Ev.exit114, label %_ZN5vcpkg9ExpectedTINS_12FileContentsENS_15LocalizedStringEED2Ev.exit114.sink.split
+  br i1 %i.ic, label %_ZN5vcpkg9ExpectedTINS_12FileContentsENS_15LocalizedStringEED2Ev.exit114, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i112
+
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i112: ; preds = %bb.ba
+  %20 = load i64, ptr %i.ah, align 8, !tbaa !21
+  %21 = add i64 %20, 1
+  call void @_ZdlPvm(ptr noundef %i.ib, i64 noundef %21) #18
+  br label %_ZN5vcpkg9ExpectedTINS_12FileContentsENS_15LocalizedStringEED2Ev.exit114
 
 bb.bb:                                            ; preds = %bb.az
   %i.id = load ptr, ptr %.sroa.gep, align 8, !tbaa !20 ; 2 uses
@@ -606,14 +612,13 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i108: ; preds
   %i.ii = icmp eq ptr %i.ih, %i.ah
   br i1 %i.ii, label %_ZN5vcpkg9ExpectedTINS_12FileContentsENS_15LocalizedStringEED2Ev.exit114, label %_ZN5vcpkg9ExpectedTINS_12FileContentsENS_15LocalizedStringEED2Ev.exit114.sink.split
 
-_ZN5vcpkg9ExpectedTINS_12FileContentsENS_15LocalizedStringEED2Ev.exit114.sink.split: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i108, %bb.ba
-  %.sink = phi ptr [ %i.ib, %bb.ba ], [ %i.ih, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i108 ]
+_ZN5vcpkg9ExpectedTINS_12FileContentsENS_15LocalizedStringEED2Ev.exit114.sink.split: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i108
   %i.ij = load i64, ptr %i.ah, align 8, !tbaa !21
   %i.ik = add i64 %i.ij, 1
-  call void @_ZdlPvm(ptr noundef %.sink, i64 noundef %i.ik) #18
+  call void @_ZdlPvm(ptr noundef %i.ih, i64 noundef %i.ik) #18
   br label %_ZN5vcpkg9ExpectedTINS_12FileContentsENS_15LocalizedStringEED2Ev.exit114
 
-_ZN5vcpkg9ExpectedTINS_12FileContentsENS_15LocalizedStringEED2Ev.exit114: ; preds = %_ZN5vcpkg9ExpectedTINS_12FileContentsENS_15LocalizedStringEED2Ev.exit114.sink.split, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i108, %bb.ba
+_ZN5vcpkg9ExpectedTINS_12FileContentsENS_15LocalizedStringEED2Ev.exit114: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i108, %bb.ba, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i112, %_ZN5vcpkg9ExpectedTINS_12FileContentsENS_15LocalizedStringEED2Ev.exit114.sink.split
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #16
   %i.il = load ptr, ptr %9, align 8, !tbaa !20    ; 2 uses
   %i.im = icmp eq ptr %i.il, %i.ai

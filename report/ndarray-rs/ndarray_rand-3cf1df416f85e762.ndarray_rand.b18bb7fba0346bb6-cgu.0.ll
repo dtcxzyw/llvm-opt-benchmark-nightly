@@ -65,7 +65,7 @@ bb.f:                                             ; preds = %_RNvMs_NtCs7oa1TTAs
   %i.p = getelementptr inbounds nuw i8, ptr %i.a, i64 %.sroa.0.07.i.i ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !51), !noalias !52
   tail call void @llvm.experimental.noalias.scope.decl(metadata !53), !noalias !52
-  %i.q = and i64 %i.o, 60
+  %i.q = and i64 %i.o, 60                         ; 3 uses
   %i.r = getelementptr inbounds nuw i8, ptr %i.p, i64 %i.q
   %i.s = and i64 %i.o, 3                          ; 3 uses
   %.zext.i.i.i = lshr i64 %i.o, 2                 ; 2 uses
@@ -86,6 +86,7 @@ bb.f:                                             ; preds = %_RNvMs_NtCs7oa1TTAs
   br label %.lr.ph.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %.lr.ph.i.i.i.i.i, %.lr.ph.i.i.preheader.i.i.i.new
+  %.sroa.1020.0.i.i.i = phi i64 [ %i.q, %.lr.ph.i.i.preheader.i.i.i.new ], [ %1, %.lr.ph.i.i.i.i.i ]
   %.sroa.0.025.i.idx.i.i = phi i64 [ %.idx.i.i, %.lr.ph.i.i.preheader.i.i.i.new ], [ %.sroa.0.025.i.add.i.i.7, %.lr.ph.i.i.i.i.i ] ; 9 uses
   %niter = phi i64 [ 0, %.lr.ph.i.i.preheader.i.i.i.new ], [ %niter.next.7, %.lr.ph.i.i.i.i.i ]
   %i.w = icmp ne i64 %.sroa.0.025.i.idx.i.i, 256
@@ -102,6 +103,7 @@ bb.f:                                             ; preds = %_RNvMs_NtCs7oa1TTAs
   tail call void @llvm.assume(i1 %i.ab), !noalias !52
   %i.ac = icmp ne i64 %.sroa.0.025.i.idx.i.i, 232
   tail call void @llvm.assume(i1 %i.ac), !noalias !52
+  %1 = add nsw i64 %.sroa.1020.0.i.i.i, -32       ; 2 uses
   %i.ad = icmp ne i64 %.sroa.0.025.i.idx.i.i, 228
   tail call void @llvm.assume(i1 %i.ad), !noalias !52
   %.sroa.0.025.i.add.i.i.7 = add nuw nsw i64 %.sroa.0.025.i.idx.i.i, 32 ; 3 uses
@@ -114,14 +116,19 @@ _RINvXs1_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB6_3ZipQINtNtNtBc_5slice4
   br i1 %lcmp.mod.not, label %_RINvXs1_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB6_3ZipQINtNtNtBc_5slice4iter14ChunksExactMuthEQINtB11_4ItermEEINtB6_7ZipImplBX_B1B_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQShRmENCINvNtCs7oa1TTAsp9O_9rand_core5impls15fill_via_chunksmE0E0ECsff4sLDHaqoY_12ndarray_rand.exit.i.i.i, label %.lr.ph.i.i.i.i.i.epil.preheader
 
 .lr.ph.i.i.i.i.i.epil.preheader:                  ; preds = %_RINvXs1_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB6_3ZipQINtNtNtBc_5slice4iter14ChunksExactMuthEQINtB11_4ItermEEINtB6_7ZipImplBX_B1B_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQShRmENCINvNtCs7oa1TTAsp9O_9rand_core5impls15fill_via_chunksmE0E0ECsff4sLDHaqoY_12ndarray_rand.exit.i.i.i.loopexit.unr-lcssa, %.lr.ph.i.i.preheader.i.i.i
+  %.sroa.1020.0.i.i.i.epil.init = phi i64 [ %i.q, %.lr.ph.i.i.preheader.i.i.i ], [ %1, %_RINvXs1_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB6_3ZipQINtNtNtBc_5slice4iter14ChunksExactMuthEQINtB11_4ItermEEINtB6_7ZipImplBX_B1B_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQShRmENCINvNtCs7oa1TTAsp9O_9rand_core5impls15fill_via_chunksmE0E0ECsff4sLDHaqoY_12ndarray_rand.exit.i.i.i.loopexit.unr-lcssa ]
   %.sroa.0.025.i.idx.i.i.epil.init = phi i64 [ %.idx.i.i, %.lr.ph.i.i.preheader.i.i.i ], [ %.sroa.0.025.i.add.i.i.7, %_RINvXs1_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB6_3ZipQINtNtNtBc_5slice4iter14ChunksExactMuthEQINtB11_4ItermEEINtB6_7ZipImplBX_B1B_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQShRmENCINvNtCs7oa1TTAsp9O_9rand_core5impls15fill_via_chunksmE0E0ECsff4sLDHaqoY_12ndarray_rand.exit.i.i.i.loopexit.unr-lcssa ]
   %lcmp.mod8 = icmp ne i64 %xtraiter, 0
   tail call void @llvm.assume(i1 %lcmp.mod8)
   br label %.lr.ph.i.i.i.i.i.epil
 
 .lr.ph.i.i.i.i.i.epil:                            ; preds = %.lr.ph.i.i.i.i.i.epil, %.lr.ph.i.i.i.i.i.epil.preheader
+  %.sroa.1020.0.i.i.i.epil = phi i64 [ %2, %.lr.ph.i.i.i.i.i.epil ], [ %.sroa.1020.0.i.i.i.epil.init, %.lr.ph.i.i.i.i.i.epil.preheader ] ; 2 uses
   %.sroa.0.025.i.idx.i.i.epil = phi i64 [ %.sroa.0.025.i.add.i.i.epil, %.lr.ph.i.i.i.i.i.epil ], [ %.sroa.0.025.i.idx.i.i.epil.init, %.lr.ph.i.i.i.i.i.epil.preheader ] ; 2 uses
   %epil.iter = phi i64 [ %epil.iter.next, %.lr.ph.i.i.i.i.i.epil ], [ 0, %.lr.ph.i.i.i.i.i.epil.preheader ]
+  %.not.i.i.i.i.i.i.i.epil = icmp ne i64 %.sroa.1020.0.i.i.i.epil, 0
+  tail call void @llvm.assume(i1 %.not.i.i.i.i.i.i.i.epil), !noalias !52
+  %2 = add nsw i64 %.sroa.1020.0.i.i.i.epil, -4
   %i.ae = icmp ne i64 %.sroa.0.025.i.idx.i.i.epil, 256
   tail call void @llvm.assume(i1 %i.ae), !noalias !52
   %.sroa.0.025.i.add.i.i.epil = add nuw nsw i64 %.sroa.0.025.i.idx.i.i.epil, 4 ; 2 uses

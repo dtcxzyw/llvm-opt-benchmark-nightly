@@ -202,7 +202,7 @@ bb.aa:                                            ; preds = %bb.c, %_ZNSt12_Vect
     i8 1, label %bb.ab
     i8 2, label %bb.ad
     i8 3, label %bb.af
-    i8 8, label %bb.ag
+    i8 8, label %.sink.split.sink.split.sink.split
   ]
 
 bb.ab:                                            ; preds = %bb.aa
@@ -210,7 +210,7 @@ bb.ab:                                            ; preds = %bb.aa
   %i.he = getelementptr inbounds nuw i8, ptr %i.hd, i64 16
   %i.hf = load ptr, ptr %i.he, align 8, !tbaa !74
   invoke void @_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorS5_blmdSaNS9_14adl_serializerESC_IhSaIhEEvEEESt10_Select1stISH_ESt4lessIS5_ESaISH_EE8_M_eraseEPSt13_Rb_tree_nodeISH_E(ptr noundef nonnull align 8 dereferenceable(48) %i.hd, ptr noundef %i.hf)
-          to label %.sink.split.sink.split unwind label %bb.ac, !inline_history !151
+          to label %_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorS5_blmdSaNS9_14adl_serializerESC_IhSaIhEEvEEESt10_Select1stISH_ESt4lessIS5_ESaISH_EED2Ev.exit unwind label %bb.ac, !inline_history !151
 
 bb.ac:                                            ; preds = %bb.ab
   %i.hg = landingpad { ptr, i32 }
@@ -218,6 +218,10 @@ bb.ac:                                            ; preds = %bb.ab
   %i.hh = extractvalue { ptr, i32 } %i.hg, 0
   call void @__clang_call_terminate(ptr %i.hh) #25, !inline_history !151
   unreachable
+
+_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorS5_blmdSaNS9_14adl_serializerESC_IhSaIhEEvEEESt10_Select1stISH_ESt4lessIS5_ESaISH_EED2Ev.exit: ; preds = %bb.ab
+  %4 = load ptr, ptr %0, align 8, !tbaa !17
+  br label %.sink.split
 
 bb.ad:                                            ; preds = %bb.aa
   %i.hi = load ptr, ptr %0, align 8, !tbaa !17    ; 3 uses
@@ -269,32 +273,41 @@ _ZSt8_DestroyIPN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx
 _ZSt8_DestroyIPN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS1_14adl_serializerES4_IhSaIhEEvEESE_EvT_SG_RSaIT0_E.exit.i: ; preds = %_ZSt8_DestroyIPN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS1_14adl_serializerES4_IhSaIhEEvEESE_EvT_SG_RSaIT0_E.exit.loopexit.i, %bb.ad
   %i.hx = phi ptr [ %.pre.i, %_ZSt8_DestroyIPN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS1_14adl_serializerES4_IhSaIhEEvEESE_EvT_SG_RSaIT0_E.exit.loopexit.i ], [ %i.hj, %bb.ad ] ; 2 uses
   %.not.i.i.i195 = icmp eq ptr %i.hx, null
-  br i1 %.not.i.i.i195, label %.sink.split.sink.split, label %.sink.split.sink.split.sink.split
+  br i1 %.not.i.i.i195, label %_ZNSt6vectorIN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapS_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS1_14adl_serializerES_IhSaIhEEvEESaISD_EED2Ev.exit197, label %5
+
+5:                                                ; preds = %_ZSt8_DestroyIPN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS1_14adl_serializerES4_IhSaIhEEvEESE_EvT_SG_RSaIT0_E.exit.i
+  call void @_ZdlPv(ptr noundef nonnull %i.hx) #27, !inline_history !153
+  br label %_ZNSt6vectorIN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapS_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS1_14adl_serializerES_IhSaIhEEvEESaISD_EED2Ev.exit197
+
+_ZNSt6vectorIN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapS_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS1_14adl_serializerES_IhSaIhEEvEESaISD_EED2Ev.exit197: ; preds = %_ZSt8_DestroyIPN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS1_14adl_serializerES4_IhSaIhEEvEESE_EvT_SG_RSaIT0_E.exit.i, %5
+  %6 = load ptr, ptr %0, align 8, !tbaa !17
+  br label %.sink.split
 
 bb.af:                                            ; preds = %bb.aa
   %i.hy = load ptr, ptr %0, align 8, !tbaa !17    ; 3 uses
   %i.hz = load ptr, ptr %i.hy, align 8, !tbaa !45 ; 2 uses
   %i.ia = getelementptr inbounds nuw i8, ptr %i.hy, i64 16
   %i.ib = icmp eq ptr %i.hz, %i.ia
-  br i1 %i.ib, label %.sink.split, label %.sink.split.sink.split.sink.split
+  br i1 %i.ib, label %.sink.split, label %bb.ag
 
-bb.ag:                                            ; preds = %bb.aa
-  %4 = load ptr, ptr %0, align 8, !tbaa !17       ; 2 uses
-  %i.ic = load ptr, ptr %4, align 8, !tbaa !61    ; 2 uses
-  %.not.i.i.i = icmp eq ptr %i.ic, null
-  br i1 %.not.i.i.i, label %.sink.split, label %.sink.split.sink.split.sink.split
+bb.ag:                                            ; preds = %bb.af
+  call void @_ZdlPv(ptr noundef %i.hz) #27
+  %i.ic = load ptr, ptr %0, align 8, !tbaa !17
+  br label %.sink.split
 
-.sink.split.sink.split.sink.split:                ; preds = %bb.ag, %bb.af, %_ZSt8_DestroyIPN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS1_14adl_serializerES4_IhSaIhEEvEESE_EvT_SG_RSaIT0_E.exit.i
-  %.sink249 = phi ptr [ %i.hz, %bb.af ], [ %i.hx, %_ZSt8_DestroyIPN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS1_14adl_serializerES4_IhSaIhEEvEESE_EvT_SG_RSaIT0_E.exit.i ], [ %i.ic, %bb.ag ]
-  call void @_ZdlPv(ptr noundef %.sink249) #27
-  br label %.sink.split.sink.split
+.sink.split.sink.split.sink.split:                ; preds = %bb.aa
+  %7 = load ptr, ptr %0, align 8, !tbaa !17       ; 2 uses
+  %8 = load ptr, ptr %7, align 8, !tbaa !61       ; 2 uses
+  %.not.i.i.i = icmp eq ptr %8, null
+  br i1 %.not.i.i.i, label %.sink.split, label %.sink.split.sink.split
 
-.sink.split.sink.split:                           ; preds = %.sink.split.sink.split.sink.split, %_ZSt8_DestroyIPN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS1_14adl_serializerES4_IhSaIhEEvEESE_EvT_SG_RSaIT0_E.exit.i, %bb.ab
+.sink.split.sink.split:                           ; preds = %.sink.split.sink.split.sink.split
+  call void @_ZdlPv(ptr noundef nonnull %8) #27
   %.pre153 = load ptr, ptr %0, align 8, !tbaa !17
   br label %.sink.split
 
-.sink.split:                                      ; preds = %.sink.split.sink.split, %bb.af, %bb.ag
-  %.sink = phi ptr [ %4, %bb.ag ], [ %i.hy, %bb.af ], [ %.pre153, %.sink.split.sink.split ]
+.sink.split:                                      ; preds = %bb.af, %.sink.split.sink.split.sink.split, %.sink.split.sink.split, %bb.ag, %_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorS5_blmdSaNS9_14adl_serializerESC_IhSaIhEEvEEESt10_Select1stISH_ESt4lessIS5_ESaISH_EED2Ev.exit, %_ZNSt6vectorIN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapS_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS1_14adl_serializerES_IhSaIhEEvEESaISD_EED2Ev.exit197
+  %.sink = phi ptr [ %7, %.sink.split.sink.split.sink.split ], [ %4, %_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorS5_blmdSaNS9_14adl_serializerESC_IhSaIhEEvEEESt10_Select1stISH_ESt4lessIS5_ESaISH_EED2Ev.exit ], [ %6, %_ZNSt6vectorIN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapS_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS1_14adl_serializerES_IhSaIhEEvEESaISD_EED2Ev.exit197 ], [ %i.ic, %bb.ag ], [ %.pre153, %.sink.split.sink.split ], [ %i.hy, %bb.af ]
   call void @_ZdlPv(ptr noundef %.sink) #27
   br label %bb.ah
 
@@ -435,13 +448,13 @@ bb.a:
 
 _ZNK8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvE16assert_invariantEb.exit.i: ; preds = %.thread19.sink.split.i.i, %.lr.ph
   invoke void @_ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvE10json_value7destroyENS0_6detail7value_tE(ptr noundef nonnull align 8 dereferenceable(8) %i.e, i8 noundef zeroext %i.d)
-          to label %_ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvED2Ev.exit unwind label %bb.b, !inline_history !153
+          to label %_ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvED2Ev.exit unwind label %bb.b, !inline_history !154
 
 bb.b:                                             ; preds = %_ZNK8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvE16assert_invariantEb.exit.i
   %i.l = landingpad { ptr, i32 }
           catch ptr null
   %i.m = extractvalue { ptr, i32 } %i.l, 0
-  tail call void @__clang_call_terminate(ptr %i.m) #25, !inline_history !153
+  tail call void @__clang_call_terminate(ptr %i.m) #25, !inline_history !154
   unreachable
 
 _ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvED2Ev.exit: ; preds = %_ZNK8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvE16assert_invariantEb.exit.i
@@ -844,5 +857,6 @@ attributes #29 = { nounwind willreturn memory(read) }
 !150 = distinct !{!150, !56}
 !151 = distinct !{ptr @_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorS5_blmdSaNS9_14adl_serializerESC_IhSaIhEEvEEESt10_Select1stISH_ESt4lessIS5_ESaISH_EED2Ev, null}
 !152 = distinct !{ptr @_ZNSt6vectorIN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapS_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS1_14adl_serializerES_IhSaIhEEvEESaISD_EED2Ev, ptr @_ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvED2Ev, null, ptr @_ZSt8_DestroyIPN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS1_14adl_serializerES4_IhSaIhEEvEEEvT_SG_, null, ptr @_ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvE4dataD2Ev}
-!153 = distinct !{ptr @_ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvED2Ev, null, ptr @_ZSt8_DestroyIPN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS1_14adl_serializerES4_IhSaIhEEvEEEvT_SG_, null, ptr @_ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvE4dataD2Ev}
+!153 = !{ptr @_ZNSt6vectorIN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapS_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS1_14adl_serializerES_IhSaIhEEvEESaISD_EED2Ev}
+!154 = distinct !{ptr @_ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvED2Ev, null, ptr @_ZSt8_DestroyIPN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS1_14adl_serializerES4_IhSaIhEEvEEEvT_SG_, null, ptr @_ZN8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvE4dataD2Ev}
 end_hunk_1

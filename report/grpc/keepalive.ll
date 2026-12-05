@@ -204,7 +204,7 @@ bb.dx:                                            ; preds = %bb.j
 
 _ZN4absl12lts_202505126StatusD2Ev.exit.i149.i.i.i.i: ; preds = %bb.dx
   %i.ko = add i8 %.pr.i.i.i.i, 1
-  %switch.i154.i.i.i.i = icmp ult i8 %i.ko, 2
+  %switch.i154.i.i.i.i = icmp ult i8 %i.ko, 2     ; 2 uses
   br i1 %switch.i154.i.i.i.i, label %.noexc2.i.i.i.i, label %bb.dy, !prof !232
 
 bb.dy:                                            ; preds = %_ZN4absl12lts_202505126StatusD2Ev.exit.i149.i.i.i.i
@@ -332,6 +332,7 @@ bb.eh:                                            ; preds = %bb.eg, %bb.ef, %bb.
 _ZN4absl12lts_202505126StatusD2Ev.exit.i1.i.i.i:  ; preds = %_ZSt26__throw_bad_variant_accessb.exit.i.i.invoke.i.i.i.i
   %i.lp = landingpad { ptr, i32 }
           cleanup
+  call void @llvm.assume(i1 %switch.i154.i.i.i.i)
   br label %_ZN4absl12lts_202505126StatusD2Ev.exit.i.thread.i.i.i
 
 bb.ei:                                            ; preds = %bb.eh, %_ZN9grpc_core9Timestamp3NowEv.exit.i.i167.i.i.i.i, %bb.eb

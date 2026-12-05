@@ -204,12 +204,13 @@ bb.a:
   br i1 %.not, label %_RNvMs6_NtCs5kzjBmDVxDj_21iceoryx2_bb_container3vecINtB5_7MetaVecINtNtCs8Chj7Szqq0n_4core6option6OptionjENtNtCs3stRo7scs5B_22iceoryx2_bb_elementary15relocatable_ptr25GenericRelocatablePointerE10clear_implCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 6 uses
   %i.c = load i64, ptr %i.b, align 8, !alias.scope !240, !noundef !5 ; 6 uses
   %.not.i = icmp eq i64 %i.c, 0
   br i1 %.not.i, label %_RNvMs6_NtCs5kzjBmDVxDj_21iceoryx2_bb_container3vecINtB5_7MetaVecINtNtCs8Chj7Szqq0n_4core6option6OptionjENtNtCs3stRo7scs5B_22iceoryx2_bb_elementary15relocatable_ptr25GenericRelocatablePointerE10clear_implCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common.exit, label %.lr.ph.i.preheader
 
 .lr.ph.i.preheader:                               ; preds = %bb.b
+  %1 = ptrtoint ptr %0 to i64
   %xtraiter = and i64 %i.c, 3                     ; 3 uses
   %i.d = icmp ult i64 %i.c, 4
   br i1 %i.d, label %.lr.ph.i.epil.preheader, label %.lr.ph.i.preheader.new
@@ -219,19 +220,25 @@ bb.b:                                             ; preds = %bb.a
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i, %.lr.ph.i.preheader.new
-  %i.e = phi i64 [ %i.c, %.lr.ph.i.preheader.new ], [ %i.j, %.lr.ph.i ]
+  %i.e = phi i64 [ %i.c, %.lr.ph.i.preheader.new ], [ %i.j, %.lr.ph.i ] ; 4 uses
   %niter = phi i64 [ 0, %.lr.ph.i.preheader.new ], [ %niter.next.3, %.lr.ph.i ]
   %i.f = load atomic i64, ptr %0 monotonic, align 8, !alias.scope !241 ; 0 uses
+  %2 = add i64 %i.e, -1
+  store i64 %2, ptr %i.b, align 8, !alias.scope !242
   %i.g = load atomic i64, ptr %0 monotonic, align 8, !alias.scope !241 ; 0 uses
+  %3 = add i64 %i.e, -2
+  store i64 %3, ptr %i.b, align 8, !alias.scope !242
   %i.h = load atomic i64, ptr %0 monotonic, align 8, !alias.scope !241 ; 0 uses
+  %4 = add i64 %i.e, -3
+  store i64 %4, ptr %i.b, align 8, !alias.scope !242
   %i.i = load atomic i64, ptr %0 monotonic, align 8, !alias.scope !241 ; 0 uses
   %i.j = add i64 %i.e, -4                         ; 3 uses
+  store i64 %i.j, ptr %i.b, align 8, !alias.scope !242
   %niter.next.3 = add nuw i64 %niter, 4           ; 2 uses
   %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter
   br i1 %niter.ncmp.3, label %_RNvMs6_NtCs5kzjBmDVxDj_21iceoryx2_bb_container3vecINtB5_7MetaVecINtNtCs8Chj7Szqq0n_4core6option6OptionjENtNtCs3stRo7scs5B_22iceoryx2_bb_elementary15relocatable_ptr25GenericRelocatablePointerE10clear_implCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common.exit.loopexit.unr-lcssa, label %.lr.ph.i
 
 _RNvMs6_NtCs5kzjBmDVxDj_21iceoryx2_bb_container3vecINtB5_7MetaVecINtNtCs8Chj7Szqq0n_4core6option6OptionjENtNtCs3stRo7scs5B_22iceoryx2_bb_elementary15relocatable_ptr25GenericRelocatablePointerE10clear_implCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common.exit.loopexit.unr-lcssa: ; preds = %.lr.ph.i
-  store i64 %i.j, ptr %i.b, align 8, !alias.scope !242
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %_RNvMs6_NtCs5kzjBmDVxDj_21iceoryx2_bb_container3vecINtB5_7MetaVecINtNtCs8Chj7Szqq0n_4core6option6OptionjENtNtCs3stRo7scs5B_22iceoryx2_bb_elementary15relocatable_ptr25GenericRelocatablePointerE10clear_implCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common.exit, label %.lr.ph.i.epil.preheader
 
@@ -242,19 +249,23 @@ _RNvMs6_NtCs5kzjBmDVxDj_21iceoryx2_bb_container3vecINtB5_7MetaVecINtNtCs8Chj7Szq
   br label %.lr.ph.i.epil
 
 .lr.ph.i.epil:                                    ; preds = %.lr.ph.i.epil, %.lr.ph.i.epil.preheader
-  %i.k = phi i64 [ %i.m, %.lr.ph.i.epil ], [ %.epil.init, %.lr.ph.i.epil.preheader ]
-  %epil.iter = phi i64 [ %epil.iter.next, %.lr.ph.i.epil ], [ 0, %.lr.ph.i.epil.preheader ]
-  %i.l = load atomic i64, ptr %0 monotonic, align 8, !alias.scope !241 ; 0 uses
+  %i.k = phi i64 [ %.epil.init, %.lr.ph.i.epil.preheader ], [ %i.m, %.lr.ph.i.epil ] ; 2 uses
+  %epil.iter = phi i64 [ 0, %.lr.ph.i.epil.preheader ], [ %epil.iter.next, %.lr.ph.i.epil ]
+  %i.l = load atomic i64, ptr %0 monotonic, align 8, !alias.scope !241
+  %5 = add i64 %i.l, %1
+  %6 = inttoptr i64 %5 to ptr
+  %7 = getelementptr [16 x i8], ptr %6, i64 %i.k
+  %8 = getelementptr i8, ptr %7, i64 -16
+  %9 = load i64, ptr %8, align 8
   %i.m = add i64 %i.k, -1                         ; 2 uses
+  store i64 %i.m, ptr %i.b, align 8, !alias.scope !242
+  %10 = icmp ult i64 %9, 2
+  tail call void @llvm.assume(i1 %10)
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %_RNvMs6_NtCs5kzjBmDVxDj_21iceoryx2_bb_container3vecINtB5_7MetaVecINtNtCs8Chj7Szqq0n_4core6option6OptionjENtNtCs3stRo7scs5B_22iceoryx2_bb_elementary15relocatable_ptr25GenericRelocatablePointerE10clear_implCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common.exit.loopexit.epilog-lcssa, label %.lr.ph.i.epil, !llvm.loop !239
+  br i1 %epil.iter.cmp.not, label %_RNvMs6_NtCs5kzjBmDVxDj_21iceoryx2_bb_container3vecINtB5_7MetaVecINtNtCs8Chj7Szqq0n_4core6option6OptionjENtNtCs3stRo7scs5B_22iceoryx2_bb_elementary15relocatable_ptr25GenericRelocatablePointerE10clear_implCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common.exit, label %.lr.ph.i.epil, !llvm.loop !239
 
-_RNvMs6_NtCs5kzjBmDVxDj_21iceoryx2_bb_container3vecINtB5_7MetaVecINtNtCs8Chj7Szqq0n_4core6option6OptionjENtNtCs3stRo7scs5B_22iceoryx2_bb_elementary15relocatable_ptr25GenericRelocatablePointerE10clear_implCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common.exit.loopexit.epilog-lcssa: ; preds = %.lr.ph.i.epil
-  store i64 %i.m, ptr %i.b, align 8, !alias.scope !242
-  br label %_RNvMs6_NtCs5kzjBmDVxDj_21iceoryx2_bb_container3vecINtB5_7MetaVecINtNtCs8Chj7Szqq0n_4core6option6OptionjENtNtCs3stRo7scs5B_22iceoryx2_bb_elementary15relocatable_ptr25GenericRelocatablePointerE10clear_implCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common.exit
-
-_RNvMs6_NtCs5kzjBmDVxDj_21iceoryx2_bb_container3vecINtB5_7MetaVecINtNtCs8Chj7Szqq0n_4core6option6OptionjENtNtCs3stRo7scs5B_22iceoryx2_bb_elementary15relocatable_ptr25GenericRelocatablePointerE10clear_implCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common.exit: ; preds = %_RNvMs6_NtCs5kzjBmDVxDj_21iceoryx2_bb_container3vecINtB5_7MetaVecINtNtCs8Chj7Szqq0n_4core6option6OptionjENtNtCs3stRo7scs5B_22iceoryx2_bb_elementary15relocatable_ptr25GenericRelocatablePointerE10clear_implCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common.exit.loopexit.epilog-lcssa, %_RNvMs6_NtCs5kzjBmDVxDj_21iceoryx2_bb_container3vecINtB5_7MetaVecINtNtCs8Chj7Szqq0n_4core6option6OptionjENtNtCs3stRo7scs5B_22iceoryx2_bb_elementary15relocatable_ptr25GenericRelocatablePointerE10clear_implCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common.exit.loopexit.unr-lcssa, %bb.b, %bb.a
+_RNvMs6_NtCs5kzjBmDVxDj_21iceoryx2_bb_container3vecINtB5_7MetaVecINtNtCs8Chj7Szqq0n_4core6option6OptionjENtNtCs3stRo7scs5B_22iceoryx2_bb_elementary15relocatable_ptr25GenericRelocatablePointerE10clear_implCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common.exit: ; preds = %_RNvMs6_NtCs5kzjBmDVxDj_21iceoryx2_bb_container3vecINtB5_7MetaVecINtNtCs8Chj7Szqq0n_4core6option6OptionjENtNtCs3stRo7scs5B_22iceoryx2_bb_elementary15relocatable_ptr25GenericRelocatablePointerE10clear_implCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common.exit.loopexit.unr-lcssa, %.lr.ph.i.epil, %bb.b, %bb.a
   ret void
 }
 

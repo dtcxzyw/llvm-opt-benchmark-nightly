@@ -204,6 +204,7 @@ _ZNK4llvm12dwarf_linker8parallel11CompileUnit4findEPKNS_19DWARFDebugInfoEntryENS
   %i.ai = load ptr, ptr %i.g, align 8, !tbaa !38, !nonnull !39, !align !40
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !156, !nonnull !39, !noundef !39 ; 2 uses
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !527)
   %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 16
   %i.am = load ptr, ptr %i.al, align 8, !tbaa !175, !noalias !527, !nonnull !39, !noundef !39
   %i.an = getelementptr inbounds nuw i8, ptr %i.ai, i64 408

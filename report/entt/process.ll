@@ -202,7 +202,13 @@ bb.g:                                             ; preds = %_ZN7testing7Message
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !61   ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.n, i64 16 ; 2 uses
   %i.q = icmp eq ptr %i.o, %i.p
-  br i1 %i.q, label %_ZN4entt13basic_processIN4test8internal10empty_typeESaIvEED2Ev.exit.sink.split, label %_ZN4entt13basic_processIN4test8internal10empty_typeESaIvEED2Ev.exit.sink.split.sink.split
+  br i1 %i.q, label %_ZN4entt13basic_processIN4test8internal10empty_typeESaIvEED2Ev.exit.sink.split, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i206
+
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i206: ; preds = %bb.g
+  %5 = load i64, ptr %i.p, align 8, !tbaa !62
+  %6 = add i64 %5, 1
+  call void @_ZdlPvm(ptr noundef %i.o, i64 noundef %6) #21
+  br label %_ZN4entt13basic_processIN4test8internal10empty_typeESaIvEED2Ev.exit.sink.split
 
 bb.h:                                             ; preds = %bb.b
   %i.r = landingpad { ptr, i32 }
@@ -252,17 +258,14 @@ bb.l:                                             ; preds = %.critedge98
   %i.ac = icmp eq ptr %i.aa, %i.ab
   br i1 %i.ac, label %_ZN4entt13basic_processIN4test8internal10empty_typeESaIvEED2Ev.exit.sink.split, label %_ZN4entt13basic_processIN4test8internal10empty_typeESaIvEED2Ev.exit.sink.split.sink.split
 
-_ZN4entt13basic_processIN4test8internal10empty_typeESaIvEED2Ev.exit.sink.split.sink.split: ; preds = %bb.l, %bb.g
-  %.sink550.in = phi ptr [ %i.p, %bb.g ], [ %i.ab, %bb.l ]
-  %.sink548 = phi ptr [ %i.o, %bb.g ], [ %i.aa, %bb.l ]
-  %.sink.ph = phi ptr [ %i.n, %bb.g ], [ %i.z, %bb.l ]
-  %.sink550 = load i64, ptr %.sink550.in, align 8, !tbaa !62
+_ZN4entt13basic_processIN4test8internal10empty_typeESaIvEED2Ev.exit.sink.split.sink.split: ; preds = %bb.l
+  %.sink550 = load i64, ptr %i.ab, align 8, !tbaa !62
   %i.ad = add i64 %.sink550, 1
-  call void @_ZdlPvm(ptr noundef %.sink548, i64 noundef %i.ad) #21
+  call void @_ZdlPvm(ptr noundef %i.aa, i64 noundef %i.ad) #21
   br label %_ZN4entt13basic_processIN4test8internal10empty_typeESaIvEED2Ev.exit.sink.split
 
-_ZN4entt13basic_processIN4test8internal10empty_typeESaIvEED2Ev.exit.sink.split: ; preds = %_ZN4entt13basic_processIN4test8internal10empty_typeESaIvEED2Ev.exit.sink.split.sink.split, %bb.l, %bb.g
-  %.sink = phi ptr [ %i.n, %bb.g ], [ %i.z, %bb.l ], [ %.sink.ph, %_ZN4entt13basic_processIN4test8internal10empty_typeESaIvEED2Ev.exit.sink.split.sink.split ]
+_ZN4entt13basic_processIN4test8internal10empty_typeESaIvEED2Ev.exit.sink.split: ; preds = %bb.l, %bb.g, %_ZN4entt13basic_processIN4test8internal10empty_typeESaIvEED2Ev.exit.sink.split.sink.split, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i206
+  %.sink = phi ptr [ %i.n, %bb.g ], [ %i.n, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i206 ], [ %i.z, %_ZN4entt13basic_processIN4test8internal10empty_typeESaIvEED2Ev.exit.sink.split.sink.split ], [ %i.z, %bb.l ]
   call void @_ZdlPvm(ptr noundef nonnull %.sink, i64 noundef 32) #21
   br label %_ZN4entt13basic_processIN4test8internal10empty_typeESaIvEED2Ev.exit
 

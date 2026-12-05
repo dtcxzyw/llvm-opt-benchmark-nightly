@@ -205,11 +205,11 @@ bb.r:                                             ; preds = %bb.q, %bb.p
   call void @llvm.assume(i1 %i.bv)
   %i.bw = add i32 %i.bu, -1
   store i32 %i.bw, ptr %i.bt, align 4, !tbaa !28
-  %i.bx = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 2 uses
-  %10 = load ptr, ptr %i.bx, align 16, !tbaa !25  ; 5 uses
+  %i.bx = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 3 uses
   br i1 %0, label %bb.s, label %bb.t
 
 bb.s:                                             ; preds = %bb.r
+  %10 = load ptr, ptr %i.bx, align 16, !tbaa !25  ; 3 uses
   %i.by = getelementptr inbounds nuw i8, ptr %10, i64 8
   %i.bz = load ptr, ptr %i.by, align 8, !tbaa !25
   %i.ca = getelementptr inbounds nuw i8, ptr %10, i64 16
@@ -221,11 +221,12 @@ bb.s:                                             ; preds = %bb.r
   br label %bb.u
 
 bb.t:                                             ; preds = %bb.r
-  %i.cd = load i32, ptr %10, align 4, !tbaa !28   ; 2 uses
+  %11 = load ptr, ptr %i.bx, align 16, !tbaa !25  ; 2 uses
+  %i.cd = load i32, ptr %11, align 4, !tbaa !28   ; 2 uses
   %i.ce = icmp ne i32 %i.cd, 0
   call void @llvm.assume(i1 %i.ce)
   %i.cf = add i32 %i.cd, -1
-  store i32 %i.cf, ptr %10, align 4, !tbaa !28
+  store i32 %i.cf, ptr %11, align 4, !tbaa !28
   br label %bb.u
 
 bb.u:                                             ; preds = %bb.t, %bb.s

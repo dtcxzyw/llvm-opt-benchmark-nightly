@@ -205,6 +205,8 @@ _RNvXs2_NtNtCsbvkFyIu7lgC_4core5array4iterINtB5_8IntoIterNtNtCsjyY8HP3IvQ6_12obj
   call void @llvm.experimental.noalias.scope.decl(metadata !885)
   call void @llvm.experimental.noalias.scope.decl(metadata !886)
   store i64 1, ptr %i.f, align 8, !alias.scope !887
+  %4 = icmp eq i64 %i.av, 0
+  call void @llvm.assume(i1 %4)
   %.sroa.016.0.copyload17 = load i64, ptr %.sroa.5.0..sroa_idx, align 8, !alias.scope !888 ; 2 uses
   %.not = icmp eq i64 %.sroa.016.0.copyload17, -9223372036854775808
   br i1 %.not, label %_RNvXs2_NtNtCsbvkFyIu7lgC_4core5array4iterINtB5_8IntoIterNtNtCsjyY8HP3IvQ6_12object_store4path4PathKj1_ENtNtNtNtB9_4iter6traits8iterator8Iterator4nextCs7p2uQeJxui2_9deltalake.exit.thread, label %.lr.ph
@@ -355,7 +357,7 @@ _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs6Po7BT7Nknu_5alloc6string6Str
 _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCsjyY8HP3IvQ6_12object_store4path4PathECs7p2uQeJxui2_9deltalake.exit: ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs6Po7BT7Nknu_5alloc6string6StringECs7p2uQeJxui2_9deltalake.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
   %i.au = load i64, ptr %.sroa.4.0..sroa_idx, align 8, !alias.scope !892, !noundef !27 ; 4 uses
-  %i.av = load i64, ptr %i.f, align 8, !alias.scope !892, !noundef !27
+  %i.av = load i64, ptr %i.f, align 8, !alias.scope !892, !noundef !27 ; 2 uses
   %.not.i.i = icmp eq i64 %i.au, %i.av
   br i1 %.not.i.i, label %_RNvXs2_NtNtCsbvkFyIu7lgC_4core5array4iterINtB5_8IntoIterNtNtCsjyY8HP3IvQ6_12object_store4path4PathKj1_ENtNtNtNtB9_4iter6traits8iterator8Iterator4nextCs7p2uQeJxui2_9deltalake.exit.thread, label %_RNvXs2_NtNtCsbvkFyIu7lgC_4core5array4iterINtB5_8IntoIterNtNtCsjyY8HP3IvQ6_12object_store4path4PathKj1_ENtNtNtNtB9_4iter6traits8iterator8Iterator4nextCs7p2uQeJxui2_9deltalake.exit
 

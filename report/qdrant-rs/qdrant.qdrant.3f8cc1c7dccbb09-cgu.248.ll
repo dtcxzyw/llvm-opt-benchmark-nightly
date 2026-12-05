@@ -204,7 +204,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringEC
 
 .preheader.i.i.i.i.i.i:                           ; preds = %bb.an, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i.i.i
   %.sroa.17.1.i.i.i.i.i.i = phi i64 [ %i.gg, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i.i.i ], [ 0, %bb.an ]
-  %i.ft = phi ptr [ %.sroa.0.2.i.i.i.i.i.i, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i.i.i ], [ %i.fl, %bb.an ] ; 6 uses
+  %i.ft = phi ptr [ %.sroa.0.2.i.i.i.i.i.i, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i.i.i ], [ %i.fl, %bb.an ] ; 7 uses
   %.sroa.01.0.i.i.i.i.i.i.i = phi i64 [ %i.gh, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i.i.i ], [ %storemerge.i.i, %bb.an ]
   %i.fu = ptrtoint ptr %i.ft to i64
   %i.fv = icmp eq ptr %i.ft, %i.fn
@@ -226,9 +226,10 @@ _RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8
 _RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit14.i.i.i.i.i.i.i.i.i: ; preds = %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit12.i.i.i.i.i.i.i.i.i
   %i.gc = icmp ne ptr %i.ga, %i.fn
   call void @llvm.assume(i1 %i.gc)
+  %4 = getelementptr inbounds nuw i8, ptr %i.ft, i64 3
   %i.gd = icmp samesign ugt i8 %i.fx, -17
-  %spec.select.v = select i1 %i.gd, i64 4, i64 3
-  %spec.select = getelementptr inbounds nuw i8, ptr %i.ft, i64 %spec.select.v
+  %5 = getelementptr inbounds nuw i8, ptr %i.ft, i64 4
+  %spec.select = select i1 %i.gd, ptr %5, ptr %4
   br label %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i.i.i
 
 _RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i.i.i: ; preds = %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit14.i.i.i.i.i.i.i.i.i, %bb.at, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit12.i.i.i.i.i.i.i.i.i
@@ -631,7 +632,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc6borrow3CoweEEC
 
 .preheader.i.i.i.i:                               ; preds = %.lr.ph.i.i.i.i3, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i7
   %.sroa.17.1.i.i.i.i = phi i64 [ %i.gr, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i7 ], [ 0, %.lr.ph.i.i.i.i3 ]
-  %i.ge = phi ptr [ %.sroa.030.2.i.i.i.i, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i7 ], [ %i.fx, %.lr.ph.i.i.i.i3 ] ; 6 uses
+  %i.ge = phi ptr [ %.sroa.030.2.i.i.i.i, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i7 ], [ %i.fx, %.lr.ph.i.i.i.i3 ] ; 7 uses
   %.sroa.01.0.i.i.i.i.i = phi i64 [ %i.gs, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i7 ], [ %.sroa.0.051.i.i.i.i, %.lr.ph.i.i.i.i3 ]
   %i.gf = ptrtoint ptr %i.ge to i64
   %i.gg = icmp eq ptr %i.ge, %i.fz
@@ -653,9 +654,10 @@ _RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8
 _RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit14.i.i.i.i.i.i.i6: ; preds = %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit12.i.i.i.i.i.i.i4
   %i.gn = icmp ne ptr %i.gl, %i.fz
   call void @llvm.assume(i1 %i.gn)
+  %5 = getelementptr inbounds nuw i8, ptr %i.ge, i64 3
   %i.go = icmp samesign ugt i8 %i.gi, -17
-  %spec.select.v = select i1 %i.go, i64 4, i64 3
-  %spec.select = getelementptr inbounds nuw i8, ptr %i.ge, i64 %spec.select.v
+  %6 = getelementptr inbounds nuw i8, ptr %i.ge, i64 4
+  %spec.select = select i1 %i.go, ptr %6, ptr %5
   br label %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i7
 
 _RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i7: ; preds = %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit14.i.i.i.i.i.i.i6, %bb.ap, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit12.i.i.i.i.i.i.i4
@@ -1048,7 +1050,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringEC
 
 .preheader.i.i.i.i.i:                             ; preds = %bb.bx, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i.i
   %.sroa.17.1.i.i.i.i.i = phi i64 [ %i.ma, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i.i ], [ 0, %bb.bx ]
-  %i.ln = phi ptr [ %.sroa.0.2.i.i.i.i.i, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i.i ], [ %i.lf, %bb.bx ] ; 6 uses
+  %i.ln = phi ptr [ %.sroa.0.2.i.i.i.i.i, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i.i ], [ %i.lf, %bb.bx ] ; 7 uses
   %.sroa.01.0.i.i.i.i.i.i = phi i64 [ %i.mb, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i.i ], [ %storemerge.i8, %bb.bx ]
   %i.lo = ptrtoint ptr %i.ln to i64
   %i.lp = icmp eq ptr %i.ln, %i.lh
@@ -1070,13 +1072,14 @@ _RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8
 _RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit14.i.i.i.i.i.i.i.i: ; preds = %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit12.i.i.i.i.i.i.i.i
   %i.lw = icmp ne ptr %i.lu, %i.lh
   call void @llvm.assume(i1 %i.lw)
+  %7 = getelementptr inbounds nuw i8, ptr %i.ln, i64 3
   %i.lx = icmp samesign ugt i8 %i.lr, -17
-  %spec.select100.v = select i1 %i.lx, i64 4, i64 3
-  %spec.select100 = getelementptr inbounds nuw i8, ptr %i.ln, i64 %spec.select100.v
+  %8 = getelementptr inbounds nuw i8, ptr %i.ln, i64 4
+  %spec.select114 = select i1 %i.lx, ptr %8, ptr %7
   br label %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i.i
 
 _RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit16.i.i.i.i.i.i.i.i: ; preds = %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit14.i.i.i.i.i.i.i.i, %bb.cd, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit12.i.i.i.i.i.i.i.i
-  %.sroa.0.2.i.i.i.i.i = phi ptr [ %i.lu, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit12.i.i.i.i.i.i.i.i ], [ %i.lq, %bb.cd ], [ %spec.select100, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit14.i.i.i.i.i.i.i.i ] ; 3 uses
+  %.sroa.0.2.i.i.i.i.i = phi ptr [ %i.lu, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit12.i.i.i.i.i.i.i.i ], [ %i.lq, %bb.cd ], [ %spec.select114, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsl8OoimOLbh_6qdrant.exit14.i.i.i.i.i.i.i.i ] ; 3 uses
   %i.ly = ptrtoint ptr %.sroa.0.2.i.i.i.i.i to i64
   %i.lz = sub i64 %i.ly, %i.lo
   %i.ma = add i64 %i.lz, %.sroa.17.1.i.i.i.i.i    ; 2 uses

@@ -202,7 +202,7 @@ bb.ah:                                            ; preds = %bb.ag
 
 RB_SYMBOL_P.exit.preheader.i.i:                   ; preds = %RB_SYMBOL_P.exit.preheader.i.i.preheader, %RCLASS_EXT_READABLE.exit60.i.i
   %.0279.i.i = phi i64 [ %i.ht, %RCLASS_EXT_READABLE.exit60.i.i ], [ %.0.i17.i, %RB_SYMBOL_P.exit.preheader.i.i.preheader ] ; 3 uses
-  %i.fp = inttoptr i64 %.0279.i.i to ptr          ; 15 uses
+  %i.fp = inttoptr i64 %.0279.i.i to ptr          ; 17 uses
   %i.fq = load i64, ptr %i.fp, align 8, !tbaa !300 ; 2 uses
   %i.fr = and i64 %i.fq, 31
   %i.fs = icmp eq i64 %i.fr, 28
@@ -234,6 +234,9 @@ bb.ak:                                            ; preds = %RCLASS_PRIME_CLASSE
   br i1 %.not.i37.i.i, label %.split.i.i.i, label %bb.al
 
 .split.i.i.i:                                     ; preds = %bb.ak
+  %4 = load i64, ptr %i.fp, align 8, !tbaa !300
+  %5 = and i64 %4, 65536
+  %.not.i.i.i.i.i.i = icmp eq i64 %5, 0           ; 0 uses
   %i.gb = getelementptr i8, ptr %i.fp, i64 24
   br label %RCLASS_EXT_READABLE.exit.i.i
 
@@ -333,6 +336,9 @@ bb.au:                                            ; preds = %RCLASS_PRIME_CLASSE
   br i1 %.not.i43.i.i, label %.split.i54.i.i, label %bb.av
 
 .split.i54.i.i:                                   ; preds = %bb.au
+  %6 = load i64, ptr %i.fp, align 8, !tbaa !300
+  %7 = and i64 %6, 65536
+  %.not.i.i.i.i55.i.i = icmp eq i64 %7, 0         ; 0 uses
   %i.hf = getelementptr i8, ptr %i.fp, i64 24
   br label %RCLASS_EXT_READABLE.exit60.i.i
 

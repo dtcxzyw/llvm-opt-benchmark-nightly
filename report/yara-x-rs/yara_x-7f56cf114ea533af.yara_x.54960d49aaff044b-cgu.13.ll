@@ -205,7 +205,7 @@ bb.a:
   %i.c = alloca [32 x i8], align 8                ; 9 uses
   %i.d = alloca [80 x i8], align 8                ; 6 uses
   %i.e = alloca [48 x i8], align 8                ; 4 uses
-  %i.f = alloca [48 x i8], align 8
+  %i.f = alloca [48 x i8], align 8                ; 3 uses
   %i.g = alloca [24 x i8], align 8                ; 6 uses
   %i.h = alloca [24 x i8], align 8                ; 6 uses
   %i.i = alloca [24 x i8], align 8                ; 10 uses
@@ -255,6 +255,11 @@ bb.c:                                             ; preds = %bb.a
           to label %.thread44 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .thread44:                                        ; preds = %bb.c
+  %.sroa.537.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 32
+  %.sroa.537.0.copyload = load i64, ptr %.sroa.537.0..sroa_idx, align 8
+  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 40
+  %.sroa.7.0.copyload = load i64, ptr %.sroa.7.0..sroa_idx, align 8
+  %3 = icmp ult i64 %.sroa.537.0.copyload, %.sroa.7.0.copyload ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   invoke void @_RINvNtNtNtCskKLDkoKarTP_4core4iter8adapters3zip3zipINtNtNtB8_5slice4iter4IterNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir6ExprIdEIBO_NtNtCsfF8zpZz1lvn_13yara_x_parser3ast4ExprEEB1j_(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(address) dereferenceable(48) %i.e, ptr noundef nonnull %.cast, ptr noundef nonnull %i.aa, ptr noundef nonnull %i.n, ptr noundef nonnull %i.q)
           to label %bb.d unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
@@ -657,7 +662,7 @@ bb.a:
   %i.b = alloca [32 x i8], align 8                ; 9 uses
   %i.c = alloca [80 x i8], align 8                ; 6 uses
   %i.d = alloca [48 x i8], align 8                ; 4 uses
-  %i.e = alloca [48 x i8], align 8
+  %i.e = alloca [48 x i8], align 8                ; 3 uses
   %i.f = alloca [24 x i8], align 8                ; 6 uses
   %i.g = alloca [24 x i8], align 8                ; 6 uses
   %i.h = alloca [24 x i8], align 8                ; 10 uses
@@ -705,6 +710,11 @@ bb.c:                                             ; preds = %bb.a
           to label %.thread42 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .thread42:                                        ; preds = %bb.c
+  %.sroa.537.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 32
+  %.sroa.537.0.copyload = load i64, ptr %.sroa.537.0..sroa_idx, align 8
+  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 40
+  %.sroa.7.0.copyload = load i64, ptr %.sroa.7.0..sroa_idx, align 8
+  %3 = icmp ult i64 %.sroa.537.0.copyload, %.sroa.7.0.copyload ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   invoke void @_RINvNtNtNtCskKLDkoKarTP_4core4iter8adapters3zip3zipINtNtNtB8_5slice4iter4IterNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir6ExprIdEIBO_NtNtCsfF8zpZz1lvn_13yara_x_parser3ast4ExprEEB1j_(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(address) dereferenceable(48) %i.d, ptr noundef nonnull %.cast, ptr noundef nonnull %i.x, ptr noundef nonnull %i.k, ptr noundef nonnull %i.n)
           to label %bb.d unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
@@ -840,7 +850,7 @@ bb.a:
   %i.b = alloca [32 x i8], align 8                ; 9 uses
   %i.c = alloca [80 x i8], align 8                ; 6 uses
   %i.d = alloca [48 x i8], align 8                ; 4 uses
-  %i.e = alloca [48 x i8], align 8
+  %i.e = alloca [48 x i8], align 8                ; 3 uses
   %i.f = alloca [24 x i8], align 8                ; 6 uses
   %i.g = alloca [24 x i8], align 8                ; 6 uses
   %i.h = alloca [24 x i8], align 8                ; 10 uses
@@ -888,6 +898,11 @@ bb.c:                                             ; preds = %bb.a
           to label %.thread42 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .thread42:                                        ; preds = %bb.c
+  %.sroa.537.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 32
+  %.sroa.537.0.copyload = load i64, ptr %.sroa.537.0..sroa_idx, align 8
+  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 40
+  %.sroa.7.0.copyload = load i64, ptr %.sroa.7.0..sroa_idx, align 8
+  %3 = icmp ult i64 %.sroa.537.0.copyload, %.sroa.7.0.copyload ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   invoke void @_RINvNtNtNtCskKLDkoKarTP_4core4iter8adapters3zip3zipINtNtNtB8_5slice4iter4IterNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir6ExprIdEIBO_NtNtCsfF8zpZz1lvn_13yara_x_parser3ast4ExprEEB1j_(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(address) dereferenceable(48) %i.d, ptr noundef nonnull %.cast, ptr noundef nonnull %i.x, ptr noundef nonnull %i.k, ptr noundef nonnull %i.n)
           to label %bb.d unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
@@ -1024,7 +1039,7 @@ bb.a:
   %i.c = alloca [32 x i8], align 8                ; 9 uses
   %i.d = alloca [80 x i8], align 8                ; 6 uses
   %i.e = alloca [48 x i8], align 8                ; 4 uses
-  %i.f = alloca [48 x i8], align 8
+  %i.f = alloca [48 x i8], align 8                ; 3 uses
   %i.g = alloca [24 x i8], align 8                ; 6 uses
   %i.h = alloca [24 x i8], align 8                ; 6 uses
   %i.i = alloca [24 x i8], align 8                ; 10 uses
@@ -1074,6 +1089,11 @@ bb.c:                                             ; preds = %bb.a
           to label %.thread44 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .thread44:                                        ; preds = %bb.c
+  %.sroa.537.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 32
+  %.sroa.537.0.copyload = load i64, ptr %.sroa.537.0..sroa_idx, align 8
+  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 40
+  %.sroa.7.0.copyload = load i64, ptr %.sroa.7.0..sroa_idx, align 8
+  %3 = icmp ult i64 %.sroa.537.0.copyload, %.sroa.7.0.copyload ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   invoke void @_RINvNtNtNtCskKLDkoKarTP_4core4iter8adapters3zip3zipINtNtNtB8_5slice4iter4IterNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir6ExprIdEIBO_NtNtCsfF8zpZz1lvn_13yara_x_parser3ast4ExprEEB1j_(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(address) dereferenceable(48) %i.e, ptr noundef nonnull %.cast, ptr noundef nonnull %i.aa, ptr noundef nonnull %i.n, ptr noundef nonnull %i.q)
           to label %bb.d unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
@@ -1476,7 +1496,7 @@ bb.a:
   %i.c = alloca [32 x i8], align 8                ; 9 uses
   %i.d = alloca [80 x i8], align 8                ; 6 uses
   %i.e = alloca [48 x i8], align 8                ; 4 uses
-  %i.f = alloca [48 x i8], align 8
+  %i.f = alloca [48 x i8], align 8                ; 3 uses
   %i.g = alloca [24 x i8], align 8                ; 6 uses
   %i.h = alloca [24 x i8], align 8                ; 6 uses
   %i.i = alloca [24 x i8], align 8                ; 10 uses
@@ -1526,6 +1546,11 @@ bb.c:                                             ; preds = %bb.a
           to label %.thread44 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .thread44:                                        ; preds = %bb.c
+  %.sroa.537.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 32
+  %.sroa.537.0.copyload = load i64, ptr %.sroa.537.0..sroa_idx, align 8
+  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 40
+  %.sroa.7.0.copyload = load i64, ptr %.sroa.7.0..sroa_idx, align 8
+  %3 = icmp ult i64 %.sroa.537.0.copyload, %.sroa.7.0.copyload ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   invoke void @_RINvNtNtNtCskKLDkoKarTP_4core4iter8adapters3zip3zipINtNtNtB8_5slice4iter4IterNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir6ExprIdEIBO_NtNtCsfF8zpZz1lvn_13yara_x_parser3ast4ExprEEB1j_(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(address) dereferenceable(48) %i.e, ptr noundef nonnull %.cast, ptr noundef nonnull %i.aa, ptr noundef nonnull %i.n, ptr noundef nonnull %i.q)
           to label %bb.d unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp

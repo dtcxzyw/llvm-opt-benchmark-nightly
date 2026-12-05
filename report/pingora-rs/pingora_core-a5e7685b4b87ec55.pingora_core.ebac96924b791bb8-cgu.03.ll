@@ -205,6 +205,7 @@ define hidden noundef nonnull align 8 ptr @_RINvMs4_NtCsjCbDjdVFjRH_9once_cell4s
 bb.a:
   %i.a = load atomic ptr, ptr %0 acquire, align 8
   %.not = icmp eq ptr %i.a, inttoptr (i64 2 to ptr)
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
   br i1 %.not, label %bb.c, label %bb.b, !prof !13
 
 bb.b:                                             ; preds = %bb.a
@@ -212,7 +213,6 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
   ret ptr %2
 }
 
@@ -237,6 +237,7 @@ define hidden noundef nonnull align 4 ptr @_RINvMs4_NtCsjCbDjdVFjRH_9once_cell4s
 bb.a:
   %i.a = load atomic ptr, ptr %0 acquire, align 8
   %.not = icmp eq ptr %i.a, inttoptr (i64 2 to ptr)
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
   br i1 %.not, label %bb.c, label %bb.b, !prof !13
 
 bb.b:                                             ; preds = %bb.a
@@ -244,7 +245,6 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
   ret ptr %2
 }
 
@@ -253,6 +253,7 @@ define hidden noundef nonnull align 4 ptr @_RINvMs4_NtCsjCbDjdVFjRH_9once_cell4s
 bb.a:
   %i.a = load atomic ptr, ptr %0 acquire, align 8
   %.not = icmp eq ptr %i.a, inttoptr (i64 2 to ptr)
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
   br i1 %.not, label %bb.c, label %bb.b, !prof !13
 
 bb.b:                                             ; preds = %bb.a
@@ -260,7 +261,6 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
   ret ptr %2
 }
 
@@ -269,6 +269,7 @@ define hidden noundef nonnull align 4 ptr @_RINvMs4_NtCsjCbDjdVFjRH_9once_cell4s
 bb.a:
   %i.a = load atomic ptr, ptr %0 acquire, align 8
   %.not = icmp eq ptr %i.a, inttoptr (i64 2 to ptr)
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
   br i1 %.not, label %bb.c, label %bb.b, !prof !13
 
 bb.b:                                             ; preds = %bb.a
@@ -276,7 +277,6 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
   ret ptr %2
 }
 
@@ -285,6 +285,7 @@ define hidden noundef nonnull align 8 ptr @_RINvMs4_NtCsjCbDjdVFjRH_9once_cell4s
 bb.a:
   %i.a = load atomic ptr, ptr %0 acquire, align 8
   %.not = icmp eq ptr %i.a, inttoptr (i64 2 to ptr)
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
   br i1 %.not, label %bb.c, label %bb.b, !prof !13
 
 bb.b:                                             ; preds = %bb.a
@@ -292,7 +293,6 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
   ret ptr %2
 }
 
@@ -695,12 +695,20 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
   %i.h = load atomic ptr, ptr %i.g acquire, align 8, !noalias !1573
   %.not.i = icmp eq ptr %i.h, inttoptr (i64 2 to ptr)
-  %i.i = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
-  br i1 %.not.i, label %_RINvMs4_NtCsjCbDjdVFjRH_9once_cell4syncINtB6_8OnceCellINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCskKLDkoKarTP_4core3any6TypeIdjEEE15get_or_try_initNCINvB2_11get_or_initNCNvMNtNtCskeugdADtBsi_12pingora_core7modules4httpNtB3B_11HttpModules9build_ctxs_0E0NtNvMs4_B6_IBC_pE11get_or_init4VoidEB3F_.exit, label %bb.b, !prof !13
+  %i.i = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 3 uses
+  br i1 %.not.i, label %._RINvMs4_NtCsjCbDjdVFjRH_9once_cell4syncINtB6_8OnceCellINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCskKLDkoKarTP_4core3any6TypeIdjEEE15get_or_try_initNCINvB2_11get_or_initNCNvMNtNtCskeugdADtBsi_12pingora_core7modules4httpNtB3B_11HttpModules9build_ctxs_0E0NtNvMs4_B6_IBC_pE11get_or_init4VoidEB3F_.exit_crit_edge, label %bb.b, !prof !13
+
+._RINvMs4_NtCsjCbDjdVFjRH_9once_cell4syncINtB6_8OnceCellINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCskKLDkoKarTP_4core3any6TypeIdjEEE15get_or_try_initNCINvB2_11get_or_initNCNvMNtNtCskeugdADtBsi_12pingora_core7modules4httpNtB3B_11HttpModules9build_ctxs_0E0NtNvMs4_B6_IBC_pE11get_or_init4VoidEB3F_.exit_crit_edge: ; preds = %bb.a
+  %.pre = load ptr, ptr %i.i, align 8
+  br label %_RINvMs4_NtCsjCbDjdVFjRH_9once_cell4syncINtB6_8OnceCellINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCskKLDkoKarTP_4core3any6TypeIdjEEE15get_or_try_initNCINvB2_11get_or_initNCNvMNtNtCskeugdADtBsi_12pingora_core7modules4httpNtB3B_11HttpModules9build_ctxs_0E0NtNvMs4_B6_IBC_pE11get_or_init4VoidEB3F_.exit
 
 bb.b:                                             ; preds = %bb.a
   invoke void @_RINvMs2_NtCsjCbDjdVFjRH_9once_cell3impINtB6_8OnceCellINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCskKLDkoKarTP_4core3any6TypeIdjEEE10initializeNCINvMs4_NtB8_4syncINtB3e_8OnceCellBP_E11get_or_initNCNvMNtNtCskeugdADtBsi_12pingora_core7modules4httpNtB40_11HttpModules9build_ctxs_0E0NtNvMs4_B3e_IB3p_pE11get_or_init4VoidEB44_(ptr noundef nonnull align 8 %i.g, ptr noundef nonnull align 8 %1, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.a)
-          to label %_RINvMs4_NtCsjCbDjdVFjRH_9once_cell4syncINtB6_8OnceCellINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCskKLDkoKarTP_4core3any6TypeIdjEEE15get_or_try_initNCINvB2_11get_or_initNCNvMNtNtCskeugdADtBsi_12pingora_core7modules4httpNtB3B_11HttpModules9build_ctxs_0E0NtNvMs4_B6_IBC_pE11get_or_init4VoidEB3F_.exit unwind label %bb.c
+          to label %.noexc unwind label %bb.c
+
+.noexc:                                           ; preds = %bb.b
+  %2 = load ptr, ptr %i.i, align 8, !noalias !1573, !noundef !7
+  br label %_RINvMs4_NtCsjCbDjdVFjRH_9once_cell4syncINtB6_8OnceCellINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCskKLDkoKarTP_4core3any6TypeIdjEEE15get_or_try_initNCINvB2_11get_or_initNCNvMNtNtCskeugdADtBsi_12pingora_core7modules4httpNtB3B_11HttpModules9build_ctxs_0E0NtNvMs4_B6_IBC_pE11get_or_init4VoidEB3F_.exit
 
 bb.c:                                             ; preds = %bb.b
   %i.j = landingpad { ptr, i32 }
@@ -708,9 +716,9 @@ bb.c:                                             ; preds = %bb.b
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VecINtNtBG_5boxed3BoxDNtNtNtCskeugdADtBsi_12pingora_core7modules4http10HttpModuleNtNtB4_6marker4SendNtB2q_4SyncEL_EEEB1x_(ptr noalias nofree noundef align 8 dereferenceable(24) %i.a) #29
           to label %bb.g unwind label %bb.f
 
-_RINvMs4_NtCsjCbDjdVFjRH_9once_cell4syncINtB6_8OnceCellINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCskKLDkoKarTP_4core3any6TypeIdjEEE15get_or_try_initNCINvB2_11get_or_initNCNvMNtNtCskeugdADtBsi_12pingora_core7modules4httpNtB3B_11HttpModules9build_ctxs_0E0NtNvMs4_B6_IBC_pE11get_or_init4VoidEB3F_.exit: ; preds = %bb.b, %bb.a
-  %2 = load ptr, ptr %i.i, align 8
-  %i.k = atomicrmw add ptr %2, i64 1 monotonic, align 8
+_RINvMs4_NtCsjCbDjdVFjRH_9once_cell4syncINtB6_8OnceCellINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCskKLDkoKarTP_4core3any6TypeIdjEEE15get_or_try_initNCINvB2_11get_or_initNCNvMNtNtCskeugdADtBsi_12pingora_core7modules4httpNtB3B_11HttpModules9build_ctxs_0E0NtNvMs4_B6_IBC_pE11get_or_init4VoidEB3F_.exit: ; preds = %._RINvMs4_NtCsjCbDjdVFjRH_9once_cell4syncINtB6_8OnceCellINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCskKLDkoKarTP_4core3any6TypeIdjEEE15get_or_try_initNCINvB2_11get_or_initNCNvMNtNtCskeugdADtBsi_12pingora_core7modules4httpNtB3B_11HttpModules9build_ctxs_0E0NtNvMs4_B6_IBC_pE11get_or_init4VoidEB3F_.exit_crit_edge, %.noexc
+  %3 = phi ptr [ %.pre, %._RINvMs4_NtCsjCbDjdVFjRH_9once_cell4syncINtB6_8OnceCellINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCskKLDkoKarTP_4core3any6TypeIdjEEE15get_or_try_initNCINvB2_11get_or_initNCNvMNtNtCskeugdADtBsi_12pingora_core7modules4httpNtB3B_11HttpModules9build_ctxs_0E0NtNvMs4_B6_IBC_pE11get_or_init4VoidEB3F_.exit_crit_edge ], [ %2, %.noexc ]
+  %i.k = atomicrmw add ptr %3, i64 1 monotonic, align 8
   %i.l = icmp slt i64 %i.k, 0
   br i1 %i.l, label %bb.e, label %bb.d
 

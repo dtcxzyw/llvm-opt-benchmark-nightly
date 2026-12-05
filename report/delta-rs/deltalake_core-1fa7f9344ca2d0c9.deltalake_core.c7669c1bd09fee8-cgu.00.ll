@@ -205,7 +205,7 @@ bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !32080)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !32081)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !32082
-  %i.j = getelementptr inbounds nuw i8, ptr %1, i64 192 ; 2 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %1, i64 192 ; 3 uses
   %.promoted.i.i = load ptr, ptr %i.j, align 8, !alias.scope !32083 ; 3 uses
   %.not.i6.i.i = icmp eq ptr %.promoted.i.i, null
   br i1 %.not.i6.i.i, label %.loopexit, label %.lr.ph.i.i
@@ -262,6 +262,8 @@ _RNvXs1_NtNtNtCsbvkFyIu7lgC_4core4iter8adapters7flattenINtB5_7FlatMapINtNtNtBb_5
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(88) %.sroa.7.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(88) %i.v, i64 88, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !32082
   store i64 %i.r, ptr %i.h, align 8
+  %.val = load ptr, ptr %i.j, align 8, !noundef !105
+  %.not.i.i7 = icmp eq ptr %.val, null            ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   invoke void @_RNvMs4_NtCs6Po7BT7Nknu_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCs14kWLkQVSKO_14deltalake_core(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.d, i64 noundef 4, i1 noundef zeroext false, i64 noundef 8, i64 noundef 96)
           to label %.noexc9 unwind label %bb.i
@@ -664,11 +666,11 @@ bb.o:                                             ; preds = %bb.n
   br i1 %i.bv, label %bb.p, label %.loopexit.i.i
 
 bb.p:                                             ; preds = %bb.o, %.split.i.i.i.i.i, %bb.m
+  %2 = getelementptr inbounds nuw i8, ptr %.val.i.i, i64 %i.bq
   %i.bw = icmp samesign eq i64 %i.bq, %.val1.i.i
   br i1 %i.bw, label %.loopexit19.thread.i.i, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  %2 = getelementptr inbounds nuw i8, ptr %.val.i.i, i64 %i.bq
   %i.bx = load i8, ptr %2, align 1, !noalias !35186, !noundef !105 ; 3 uses
   %i.by = icmp sgt i8 %i.bx, -1
   br i1 %i.by, label %.loopexit.i.i.i, label %_RNvXs2J_NtNtCsbvkFyIu7lgC_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs14kWLkQVSKO_14deltalake_core.exit12.i.i.i.i.i

@@ -202,7 +202,7 @@ bb.o:                                             ; preds = %bb.n, %SpinLockAcqu
   %i.cm = load ptr, ptr @MyLogicalRepWorker, align 8
   %i.cn = getelementptr inbounds nuw i8, ptr %i.cm, i64 44
   %i.co = load i32, ptr %i.cn, align 4
-  %i.cp = call ptr @table_open(i32 noundef %i.co, i32 noundef 3) #9 ; 7 uses
+  %i.cp = call ptr @table_open(i32 noundef %i.co, i32 noundef 3) #9 ; 8 uses
   %i.cq = load ptr, ptr @WalReceiverFunctions, align 8
   %i.cr = getelementptr inbounds nuw i8, ptr %i.cq, i64 120
   %i.cs = load ptr, ptr %i.cr, align 8
@@ -305,7 +305,6 @@ bb.z:                                             ; preds = %bb.y, %bb.x
   %i.ek = load i32, ptr %i.dz, align 8
   %i.el = call i32 @check_enable_rls(i32 noundef %i.ek, i32 noundef 0, i1 noundef zeroext false) #9
   %i.em = icmp eq i32 %i.el, 2
-  %7 = getelementptr inbounds nuw i8, ptr %i.cp, i64 56 ; 3 uses
   br i1 %i.em, label %bb.aa, label %bb.ab
 
 bb.aa:                                            ; preds = %bb.z
@@ -313,6 +312,7 @@ bb.aa:                                            ; preds = %bb.z
   %i.eo = call i32 @errcode(i32 noundef 1088) #9  ; 0 uses
   %i.ep = call i32 @GetUserId() #9
   %i.eq = call ptr @GetUserNameFromId(i32 noundef %i.ep, i1 noundef zeroext true) #9
+  %7 = getelementptr inbounds nuw i8, ptr %i.cp, i64 56
   %i.er = load ptr, ptr %7, align 8
   %i.es = getelementptr inbounds nuw i8, ptr %i.er, i64 4
   %i.et = call i32 (ptr, ...) @errmsg(ptr noundef nonnull @.str.9, ptr noundef %i.eq, ptr noundef nonnull %i.es) #9 ; 0 uses
@@ -324,11 +324,12 @@ bb.ab:                                            ; preds = %bb.z
   call void @PushActiveSnapshot(ptr noundef %i.eu) #9
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #9
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #9
-  %i.ev = load ptr, ptr %7, align 8
+  %8 = getelementptr inbounds nuw i8, ptr %i.cp, i64 56 ; 2 uses
+  %i.ev = load ptr, ptr %8, align 8
   %i.ew = getelementptr inbounds nuw i8, ptr %i.ev, i64 68
   %i.ex = load i32, ptr %i.ew, align 4
   %i.ey = call ptr @get_namespace_name(i32 noundef %i.ex) #9 ; 9 uses
-  %i.ez = load ptr, ptr %7, align 8
+  %i.ez = load ptr, ptr %8, align 8
   %i.fa = getelementptr inbounds nuw i8, ptr %i.ez, i64 4 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #9
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9

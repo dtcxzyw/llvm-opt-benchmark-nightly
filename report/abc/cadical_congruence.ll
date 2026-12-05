@@ -205,7 +205,8 @@ _ZNSt6vectorIiSaIiEE9push_backERKi.exit107:       ; preds = %bb.ay, %_ZNSt6vecto
   %i.jw = ptrtoint ptr %i.ju to i64
   %i.jx = ptrtoint ptr %i.jv to i64
   %i.jy = sub i64 %i.jw, %i.jx                    ; 2 uses
-  %i.jz = icmp ult i64 %i.jy, 5
+  %9 = ashr exact i64 %i.jy, 2
+  %i.jz = icmp ult i64 %9, 2
   br i1 %i.jz, label %bb.bd, label %bb.be
 
 bb.bd:                                            ; preds = %_ZNSt6vectorIiSaIiEE9push_backERKi.exit107
@@ -557,7 +558,8 @@ _ZNSt6vectorIiSaIiEE9push_backEOi.exit154:        ; preds = %bb.bx, %_ZNSt6vecto
   %i.om = ptrtoint ptr %i.ok to i64
   %i.on = ptrtoint ptr %i.ol to i64
   %i.oo = sub i64 %i.om, %i.on                    ; 2 uses
-  %i.op = icmp ult i64 %i.oo, 5
+  %10 = ashr exact i64 %i.oo, 2
+  %i.op = icmp ult i64 %10, 2
   br i1 %i.op, label %bb.cc, label %bb.cd
 
 bb.cc:                                            ; preds = %_ZNSt6vectorIiSaIiEE9push_backEOi.exit154

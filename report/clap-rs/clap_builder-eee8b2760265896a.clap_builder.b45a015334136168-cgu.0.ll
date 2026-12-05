@@ -205,11 +205,11 @@ bb.ab:                                            ; preds = %bb.aa
   br i1 %i.fq, label %bb.ac, label %.loopexit150
 
 bb.ac:                                            ; preds = %bb.ab, %.split.i.i.i.peel86, %_RNvXsv_NtNtCsj6eKBz9Db1c_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher4next.exit.i.peel.peel
+  %3 = getelementptr inbounds nuw i8, ptr %.sroa.1257.0.copyload, i64 %i.fl
   %i.fr = icmp samesign eq i64 %i.fl, %.sroa.1358.0.copyload
   br i1 %i.fr, label %_RNvXsv_NtNtCsj6eKBz9Db1c_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit.peel, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
-  %3 = getelementptr inbounds nuw i8, ptr %.sroa.1257.0.copyload, i64 %i.fl
   %i.fs = load i8, ptr %3, align 1, !noalias !356, !noundef !10 ; 3 uses
   %i.ft = icmp sgt i8 %i.fs, -1
   br i1 %i.ft, label %_RNvXsv_NtNtCsj6eKBz9Db1c_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit.peel, label %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit12.i.i.i.peel87
@@ -237,8 +237,8 @@ _RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8
 .loopexit151.peel:                                ; preds = %bb.t
   br i1 %i.dp, label %_RNvXsv_NtNtCsj6eKBz9Db1c_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit.peel, label %.loopexit
 
-_RNvXsv_NtNtCsj6eKBz9Db1c_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit.peel: ; preds = %.loopexit151.peel, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit16.i.i.i.peel89, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit14.i.i.i.peel88, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit12.i.i.i.peel87, %bb.ad, %bb.ac, %bb.w
-  %.fr63.i145.peel = phi i64 [ %.sroa.1358.0.copyload, %.loopexit151.peel ], [ %.sroa.1358.0.copyload, %bb.ac ], [ %.fr63.i115, %bb.w ], [ %i.fl, %bb.ad ], [ %i.fl, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit12.i.i.i.peel87 ], [ %i.fl, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit14.i.i.i.peel88 ], [ %i.fl, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit16.i.i.i.peel89 ] ; 6 uses
+_RNvXsv_NtNtCsj6eKBz9Db1c_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit.peel: ; preds = %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit12.i.i.i.peel87, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit14.i.i.i.peel88, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit16.i.i.i.peel89, %bb.ad, %.loopexit151.peel, %bb.ac, %bb.w
+  %.fr63.i145.peel = phi i64 [ %.sroa.1358.0.copyload, %.loopexit151.peel ], [ %.sroa.1358.0.copyload, %bb.ac ], [ %.fr63.i115, %bb.w ], [ %i.fl, %bb.ad ], [ %i.fl, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit16.i.i.i.peel89 ], [ %i.fl, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit14.i.i.i.peel88 ], [ %i.fl, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit12.i.i.i.peel87 ] ; 6 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !357)
   %i.gc = load i64, ptr %i.b, align 8, !range !11, !alias.scope !358, !noundef !10 ; 3 uses
   %i.gd = icmp ugt i64 %.fr63.i145.peel, %i.gc
@@ -415,11 +415,11 @@ bb.ao:                                            ; preds = %bb.an
   br i1 %i.ix, label %bb.ap, label %.loopexit150
 
 bb.ap:                                            ; preds = %bb.ao, %.split.i.i.i, %_RNvXsv_NtNtCsj6eKBz9Db1c_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher4next.exit.i.peel
+  %4 = getelementptr inbounds nuw i8, ptr %.sroa.1257.0.copyload, i64 %.fr63.i
   %i.iy = icmp samesign eq i64 %.fr63.i, %.sroa.1358.0.copyload
   br i1 %i.iy, label %_RNvXsv_NtNtCsj6eKBz9Db1c_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit, label %bb.aq
 
 bb.aq:                                            ; preds = %bb.ap
-  %4 = getelementptr inbounds nuw i8, ptr %.sroa.1257.0.copyload, i64 %.fr63.i
   %i.iz = load i8, ptr %4, align 1, !noalias !356, !noundef !10 ; 3 uses
   %i.ja = icmp sgt i8 %i.iz, -1
   br i1 %i.ja, label %_RNvXsv_NtNtCsj6eKBz9Db1c_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit, label %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit12.i.i.i
@@ -458,7 +458,7 @@ _RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8
   unreachable
 
 _RNvXsv_NtNtCsj6eKBz9Db1c_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit: ; preds = %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit16.i.i.i, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit14.i.i.i, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit12.i.i.i, %bb.aq, %bb.ap
-  %.fr63.i145 = phi i64 [ %.fr63.i, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit14.i.i.i ], [ %.sroa.1358.0.copyload, %bb.ap ], [ %.fr63.i, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit16.i.i.i ], [ %.fr63.i, %bb.aq ], [ %.fr63.i, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit12.i.i.i ] ; 3 uses
+  %.fr63.i145 = phi i64 [ %.sroa.1358.0.copyload, %bb.ap ], [ %.fr63.i, %bb.aq ], [ %.fr63.i, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit12.i.i.i ], [ %.fr63.i, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit14.i.i.i ], [ %.fr63.i, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder.exit16.i.i.i ] ; 3 uses
   %i.jj = getelementptr inbounds nuw i8, ptr %1, i64 %.sroa.04.0117
   %gepdiff = sub nuw nsw i64 %.fr63.i145, %.sroa.04.0117 ; 4 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !350)
@@ -861,7 +861,7 @@ bb.om:                                            ; preds = %_RNvMsG_NtCs4wP2HXf
   br label %bb.on
 
 bb.on:                                            ; preds = %bb.oq, %bb.om
-  %i.ccy = phi ptr [ %i.cdd, %bb.oq ], [ %.sroa.6.0.i.i.i, %bb.om ] ; 3 uses
+  %i.ccy = phi ptr [ %i.cdd, %bb.oq ], [ %.sroa.6.0.i.i.i, %bb.om ] ; 4 uses
   %i.ccz = phi ptr [ %i.cdc, %bb.oq ], [ %.sroa.0.0.i.i.i10, %bb.om ] ; 4 uses
   %i.cda = icmp eq ptr %i.ccz, %i.ccq
   br i1 %i.cda, label %_RNvMs_NtNtCsfu0rQaTkGUu_12clap_builder6parser9validatorNtB4_9Conflicts9with_args.exit.i, label %bb.oo
@@ -883,6 +883,7 @@ bb.oq:                                            ; preds = %bb.oo
   br i1 %cond.i.i.i.not.i.i.i.i.i.i.i.i, label %bb.on, label %_RNvXs0_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3mapINtB5_3MapINtNtB7_6filter6FilterINtNtNtCsfu0rQaTkGUu_12clap_builder4util8flat_map4IterNtNtB1n_2id2IdNtNtNtNtB1p_6parser7matches11matched_arg10MatchedArgENCNvMs_NtB2u_9validatorNtB3m_9Conflicts9with_args0ENCB3h_s_0ENtNtNtB9_6traits8iterator8Iterator4nextB1p_.exit.i.i.i
 
 _RNvXs0_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3mapINtB5_3MapINtNtB7_6filter6FilterINtNtNtCsfu0rQaTkGUu_12clap_builder4util8flat_map4IterNtNtB1n_2id2IdNtNtNtNtB1p_6parser7matches11matched_arg10MatchedArgENCNvMs_NtB2u_9validatorNtB3m_9Conflicts9with_args0ENCB3h_s_0ENtNtNtB9_6traits8iterator8Iterator4nextB1p_.exit.i.i.i: ; preds = %bb.oq
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.ccy) ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ee), !noalias !10564
   %.val3.i.i.i.i = load ptr, ptr %i.ccz, align 8, !noalias !10565 ; 3 uses
   %i.cdg = getelementptr i8, ptr %i.ccz, i64 8

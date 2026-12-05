@@ -205,25 +205,30 @@ _ZSt22__uninitialized_move_aIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcE
 
 .lr.ph.i.i.i.i.i69:                               ; preds = %_ZSt22__uninitialized_move_aIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_SaIS5_EET0_T_S9_S8_RT1_.exit, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i.i.i.i.i
   %.010.i.i.i.i.i = phi i64 [ %i.bv, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i.i.i.i.i ], [ %i.aw, %_ZSt22__uninitialized_move_aIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_SaIS5_EET0_T_S9_S8_RT1_.exit ] ; 2 uses
-  %.069.i.i.i.i.i = phi ptr [ %i.ay, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i.i.i.i.i ], [ %i.x, %_ZSt22__uninitialized_move_aIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_SaIS5_EET0_T_S9_S8_RT1_.exit ] ; 6 uses
-  %.078.i.i.i.i.i = phi ptr [ %5, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i.i.i.i.i ], [ %i.ad, %_ZSt22__uninitialized_move_aIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_SaIS5_EET0_T_S9_S8_RT1_.exit ] ; 7 uses
-  %5 = getelementptr inbounds i8, ptr %.078.i.i.i.i.i, i64 -32 ; 5 uses
-  %i.ay = getelementptr inbounds i8, ptr %.069.i.i.i.i.i, i64 -32 ; 5 uses
-  %6 = load ptr, ptr %i.ay, align 8, !tbaa !65    ; 6 uses
-  %i.az = getelementptr inbounds i8, ptr %.069.i.i.i.i.i, i64 -16 ; 4 uses
-  %7 = icmp eq ptr %6, %i.az
-  %i.ba = load ptr, ptr %5, align 8, !tbaa !65    ; 6 uses
-  %i.bb = getelementptr inbounds i8, ptr %.078.i.i.i.i.i, i64 -16 ; 6 uses
-  %i.bc = icmp eq ptr %i.ba, %i.bb                ; 2 uses
-  br i1 %7, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i.i.i.i
+  %.069.i.i.i.i.i = phi ptr [ %i.az, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i.i.i.i.i ], [ %i.x, %_ZSt22__uninitialized_move_aIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_SaIS5_EET0_T_S9_S8_RT1_.exit ] ; 6 uses
+  %.078.i.i.i.i.i = phi ptr [ %i.ay, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i.i.i.i.i ], [ %i.ad, %_ZSt22__uninitialized_move_aIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_SaIS5_EET0_T_S9_S8_RT1_.exit ] ; 8 uses
+  %i.ay = getelementptr inbounds i8, ptr %.078.i.i.i.i.i, i64 -32 ; 6 uses
+  %i.az = getelementptr inbounds i8, ptr %.069.i.i.i.i.i, i64 -32 ; 5 uses
+  %i.ba = load ptr, ptr %i.az, align 8, !tbaa !65 ; 6 uses
+  %i.bb = getelementptr inbounds i8, ptr %.069.i.i.i.i.i, i64 -16 ; 4 uses
+  %i.bc = icmp eq ptr %i.ba, %i.bb
+  br i1 %i.bc, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i.i.i.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i: ; preds = %.lr.ph.i.i.i.i.i69
-  br i1 %i.bc, label %bb.h, label %.thread.i.i.i.i.i.i
+  %5 = getelementptr inbounds i8, ptr %.069.i.i.i.i.i, i64 -24
+  %6 = load ptr, ptr %i.ay, align 8, !tbaa !65    ; 3 uses
+  %7 = getelementptr inbounds i8, ptr %.078.i.i.i.i.i, i64 -16 ; 3 uses
+  %8 = icmp eq ptr %6, %7
+  br i1 %8, label %bb.h, label %.thread.i.i.i.i.i.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i.i.i.i: ; preds = %.lr.ph.i.i.i.i.i69
-  br i1 %i.bc, label %bb.h, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i.i.i.i.i.i
+  %9 = load ptr, ptr %i.ay, align 8, !tbaa !65    ; 3 uses
+  %10 = getelementptr inbounds i8, ptr %.078.i.i.i.i.i, i64 -16 ; 4 uses
+  %11 = icmp eq ptr %9, %10
+  br i1 %11, label %bb.h, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i.i.i.i.i.i
 
 bb.h:                                             ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i.i.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i
+  %12 = phi ptr [ %9, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i.i.i.i ], [ %6, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i ] ; 3 uses
   %i.bd = getelementptr inbounds i8, ptr %.078.i.i.i.i.i, i64 -24 ; 2 uses
   %i.be = load i64, ptr %i.bd, align 8, !tbaa !61 ; 3 uses
   %i.bf = icmp ult i64 %i.be, 16
@@ -238,57 +243,57 @@ bb.i:                                             ; preds = %bb.h
   ]
 
 bb.j:                                             ; preds = %bb.i
-  %i.bg = load i8, ptr %i.ba, align 1, !tbaa !56
-  store i8 %i.bg, ptr %6, align 1, !tbaa !56
+  %i.bg = load i8, ptr %12, align 1, !tbaa !56
+  store i8 %i.bg, ptr %i.ba, align 1, !tbaa !56
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i.i.i.i.i
 
 bb.k:                                             ; preds = %bb.i
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %6, ptr align 1 %i.ba, i64 %i.be, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ba, ptr align 1 %12, i64 %i.be, i1 false)
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i.i.i.i.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i.i.i.i.i: ; preds = %bb.k, %bb.j, %bb.i
   %i.bh = load i64, ptr %i.bd, align 8, !tbaa !61 ; 2 uses
   %i.bi = getelementptr inbounds i8, ptr %.069.i.i.i.i.i, i64 -24
   store i64 %i.bh, ptr %i.bi, align 8, !tbaa !61
-  %i.bj = load ptr, ptr %i.ay, align 8, !tbaa !65
+  %i.bj = load ptr, ptr %i.az, align 8, !tbaa !65
   %i.bk = getelementptr inbounds nuw i8, ptr %i.bj, i64 %i.bh
   store i8 0, ptr %i.bk, align 1, !tbaa !56
-  %.pre.i.i.i.i.i.i = load ptr, ptr %5, align 8, !tbaa !65
+  %.pre.i.i.i.i.i.i = load ptr, ptr %i.ay, align 8, !tbaa !65
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i.i.i.i.i
 
 .thread.i.i.i.i.i.i:                              ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i
-  %8 = getelementptr inbounds i8, ptr %.069.i.i.i.i.i, i64 -24
-  store ptr %i.ba, ptr %i.ay, align 8, !tbaa !65
+  store ptr %6, ptr %i.az, align 8, !tbaa !65
   %i.bl = getelementptr inbounds i8, ptr %.078.i.i.i.i.i, i64 -24
   %i.bm = load i64, ptr %i.bl, align 8, !tbaa !61
-  store i64 %i.bm, ptr %8, align 8, !tbaa !61
-  %i.bn = load i64, ptr %i.bb, align 8, !tbaa !56
-  store i64 %i.bn, ptr %i.az, align 8, !tbaa !56
+  store i64 %i.bm, ptr %5, align 8, !tbaa !61
+  %i.bn = load i64, ptr %7, align 8, !tbaa !56
+  store i64 %i.bn, ptr %i.bb, align 8, !tbaa !56
   br label %bb.m
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i.i.i.i.i.i: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i.i.i.i
-  %i.bo = load i64, ptr %i.az, align 8, !tbaa !56
-  store ptr %i.ba, ptr %i.ay, align 8, !tbaa !65
+  %i.bo = load i64, ptr %i.bb, align 8, !tbaa !56
+  store ptr %9, ptr %i.az, align 8, !tbaa !65
   %i.bp = getelementptr inbounds i8, ptr %.078.i.i.i.i.i, i64 -24
   %i.bq = load i64, ptr %i.bp, align 8, !tbaa !61
   %i.br = getelementptr inbounds i8, ptr %.069.i.i.i.i.i, i64 -24
   store i64 %i.bq, ptr %i.br, align 8, !tbaa !61
-  %i.bs = load i64, ptr %i.bb, align 8, !tbaa !56
-  store i64 %i.bs, ptr %i.az, align 8, !tbaa !56
-  %.not.i.i.i.i.i.i = icmp eq ptr %6, null
+  %i.bs = load i64, ptr %10, align 8, !tbaa !56
+  store i64 %i.bs, ptr %i.bb, align 8, !tbaa !56
+  %.not.i.i.i.i.i.i = icmp eq ptr %i.ba, null
   br i1 %.not.i.i.i.i.i.i, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i.i.i.i.i.i
-  store ptr %6, ptr %5, align 8, !tbaa !65
-  store i64 %i.bo, ptr %i.bb, align 8, !tbaa !56
+  store ptr %i.ba, ptr %i.ay, align 8, !tbaa !65
+  store i64 %i.bo, ptr %10, align 8, !tbaa !56
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i.i.i.i.i
 
 bb.m:                                             ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i.i.i.i.i.i, %.thread.i.i.i.i.i.i
-  store ptr %i.bb, ptr %5, align 8, !tbaa !65
+  %13 = phi ptr [ %7, %.thread.i.i.i.i.i.i ], [ %10, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i.i.i.i.i.i ] ; 2 uses
+  store ptr %13, ptr %i.ay, align 8, !tbaa !65
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i.i.i.i.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i.i.i.i.i: ; preds = %bb.m, %bb.l, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i.i.i.i.i, %bb.h
-  %i.bt = phi ptr [ %.pre.i.i.i.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i.i.i.i.i ], [ %6, %bb.l ], [ %i.bb, %bb.m ], [ %i.ba, %bb.h ]
+  %i.bt = phi ptr [ %.pre.i.i.i.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i.i.i.i.i ], [ %i.ba, %bb.l ], [ %13, %bb.m ], [ %12, %bb.h ]
   %i.bu = getelementptr inbounds i8, ptr %.078.i.i.i.i.i, i64 -24
   store i64 0, ptr %i.bu, align 8, !tbaa !61
   store i8 0, ptr %i.bt, align 1, !tbaa !56

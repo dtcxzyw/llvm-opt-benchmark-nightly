@@ -204,7 +204,7 @@ bb.cq:                                            ; preds = %bb.cr, %.preheader1
   %indvars.iv.i = phi i64 [ 0, %.preheader177.i ], [ %indvars.iv.next.i, %bb.cr ] ; 3 uses
   %gep.i = getelementptr [4 x i8], ptr %invariant.gep.i, i64 %indvars.iv.i
   %i.si = load i32, ptr %gep.i, align 4, !tbaa !18
-  %i.sj = icmp eq i32 %i.si, %i.ai
+  %i.sj = icmp eq i32 %i.si, %i.ai                ; 2 uses
   br i1 %i.sj, label %._crit_edge189.loopexit.i, label %bb.cr
 
 bb.cr:                                            ; preds = %bb.cq
@@ -214,6 +214,7 @@ bb.cr:                                            ; preds = %bb.cq
 
 ._crit_edge189.loopexit.i:                        ; preds = %bb.cr, %bb.cq
   %.pre-phi255 = phi i64 [ %wide.trip.count.i, %bb.cr ], [ %indvars.iv.i, %bb.cq ]
+  tail call void @llvm.assume(i1 %i.sj)
   %i.sk = getelementptr inbounds nuw i8, ptr %.0138202.i, i64 64
   %i.sl = load i32, ptr %i.sk, align 8, !tbaa !101
   %i.sm = sext i32 %i.sl to i64
@@ -291,7 +292,7 @@ bb.cy:                                            ; preds = %bb.cz, %.preheader.
   %indvars.iv234.i = phi i64 [ 0, %.preheader.i ], [ %indvars.iv.next235.i, %bb.cz ] ; 3 uses
   %gep280.i = getelementptr [4 x i8], ptr %invariant.gep279.i, i64 %indvars.iv234.i
   %i.tn = load i32, ptr %gep280.i, align 4, !tbaa !18
-  %i.to = icmp eq i32 %i.tn, %i.ai
+  %i.to = icmp eq i32 %i.tn, %i.ai                ; 2 uses
   br i1 %i.to, label %._crit_edge208.loopexit.i, label %bb.cz
 
 bb.cz:                                            ; preds = %bb.cy
@@ -301,6 +302,7 @@ bb.cz:                                            ; preds = %bb.cy
 
 ._crit_edge208.loopexit.i:                        ; preds = %bb.cz, %bb.cy
   %.pre-phi = phi i64 [ %wide.trip.count237.i, %bb.cz ], [ %indvars.iv234.i, %bb.cy ]
+  tail call void @llvm.assume(i1 %i.to)
   %i.tp = load i32, ptr %i.ta, align 4, !tbaa !102
   %i.tq = getelementptr inbounds nuw i8, ptr %.0216.i, i64 96
   %i.tr = load ptr, ptr %i.tq, align 8, !tbaa !98
@@ -703,6 +705,8 @@ bb.a:
   tail call void @llvm.assume(i1 %i.c)
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !115  ; 3 uses
+  %2 = zext nneg i32 %i.b to i64
+  %3 = getelementptr inbounds nuw [48 x i8], ptr %i.e, i64 %2
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.g = load i32, ptr %i.f, align 8, !tbaa !100
   %i.h = icmp sgt i32 %i.g, -1
@@ -934,8 +938,6 @@ zend_ssa_remove_uses_of_phi_sources.exit:         ; preds = %zend_ssa_remove_use
 zend_ssa_remove_phi_from_block.exit:              ; preds = %.lr.ph.i, %zend_ssa_remove_uses_of_phi_sources.exit
   %.0.lcssa.i = phi ptr [ %i.cp, %zend_ssa_remove_uses_of_phi_sources.exit ], [ %i.cr, %.lr.ph.i ]
   %.lcssa.i = phi ptr [ %i.cq, %zend_ssa_remove_uses_of_phi_sources.exit ], [ %i.cs, %.lr.ph.i ]
-  %2 = zext nneg i32 %i.b to i64
-  %3 = getelementptr inbounds nuw [48 x i8], ptr %i.e, i64 %2
   %i.ct = load ptr, ptr %.lcssa.i, align 8, !tbaa !104
   store ptr %i.ct, ptr %.0.lcssa.i, align 8, !tbaa !103
   %i.cu = getelementptr inbounds nuw i8, ptr %3, i64 16

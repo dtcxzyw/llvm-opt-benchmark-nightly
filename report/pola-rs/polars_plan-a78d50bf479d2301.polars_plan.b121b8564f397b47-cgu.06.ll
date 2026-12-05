@@ -204,18 +204,19 @@ bb.b:                                             ; preds = %bb.a
   %.promoted.i.i.i.i = load i64, ptr %i.ab, align 8, !alias.scope !140494 ; 2 uses
   %.promoted53.i.i.i.i = load i64, ptr %i.ac, align 16, !alias.scope !140494 ; 2 uses
   %i.ad = icmp ult i64 %.promoted.i.i.i.i, %.promoted53.i.i.i.i, !dbg !140722
-  %.phi.trans.insert88.i.i.i.i = getelementptr inbounds nuw i8, ptr %1, i64 136 ; 4 uses
   br i1 %i.ad, label %.._crit_edge_crit_edge.i.i.i.i, label %.lr.ph.i.i.i.i, !dbg !140722
 
 .._crit_edge_crit_edge.i.i.i.i:                   ; preds = %bb.b
+  %.phi.trans.insert88.i.i.i.i = getelementptr inbounds nuw i8, ptr %1, i64 136
   %.pre89.i.i.i.i = load i64, ptr %.phi.trans.insert88.i.i.i.i, align 8, !dbg !140723, !alias.scope !140494
   br label %._crit_edge.i.i.i.i, !dbg !140722
 
 .lr.ph.i.i.i.i:                                   ; preds = %bb.b
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 136 ; 3 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 104
   %i.af = load i64, ptr %i.ae, align 8, !alias.scope !140494, !noundef !3483 ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %1, i64 144 ; 3 uses
-  %.promoted55.i.i.i.i = load i64, ptr %.phi.trans.insert88.i.i.i.i, align 8, !alias.scope !140494
+  %.promoted55.i.i.i.i = load i64, ptr %2, align 8, !alias.scope !140494
   %i.ah = add i64 %.promoted55.i.i.i.i, 1, !dbg !140724 ; 6 uses
   %i.ai = icmp ult i64 %i.ah, %i.af, !dbg !140724
   br i1 %i.ai, label %bb.c, label %_RINvNtNtNtCscgRAwXFJnXP_4core4iter8adapters5chain17and_then_or_clearINtNtB4_3map3MapNtNtNtCs1LHh8CLbVkQ_11polars_core6series8iterator10SeriesIterNCNCNCNvNtNtNtNtCsfcROwRM8ZtH_11polars_plan5plans5aexpr10predicates11column_expr26aexpr_to_column_predicatess_000ENtNtB1q_6scalar6ScalarNvYB14_NtNtNtB6_6traits8iterator8Iterator4nextEB2z_.exit.thread4, !dbg !140724
@@ -224,7 +225,7 @@ bb.c:                                             ; preds = %.lr.ph.i.i.i.i
   %.promoted56.i.i.i.i = load i64, ptr %i.ag, align 16, !alias.scope !140494
   %i.aj = sub i64 %.promoted56.i.i.i.i, %.promoted53.i.i.i.i, !dbg !140725 ; 2 uses
   store i64 %i.aj, ptr %i.ag, align 16, !dbg !140725, !alias.scope !140494
-  store i64 %i.ah, ptr %.phi.trans.insert88.i.i.i.i, align 8, !dbg !140726, !alias.scope !140494
+  store i64 %i.ah, ptr %2, align 8, !dbg !140726, !alias.scope !140494
   store i64 0, ptr %i.ab, align 8, !dbg !140727, !alias.scope !140494
   %i.ak = getelementptr inbounds nuw [16 x i8], ptr %i.aa, i64 %i.ah, !dbg !140728 ; 2 uses
   %i.al = load ptr, ptr %i.ak, align 8, !dbg !140729, !noalias !140496, !nonnull !3483, !noundef !3483
@@ -627,7 +628,7 @@ bb.cr:                                            ; preds = %bb.al
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.peel.next.i.i.i
   %i.rc = phi i64 [ %i.rd, %.peel.next.i.i.i ], [ %i.ah, %.lr.ph.preheader ]
   %i.rd = add nuw i64 %i.rc, 1, !dbg !140724      ; 5 uses
-  store i64 %i.rd, ptr %.phi.trans.insert88.i.i.i.i, align 8, !dbg !140726, !alias.scope !140494
+  store i64 %i.rd, ptr %2, align 8, !dbg !140726, !alias.scope !140494
   %i.re = getelementptr inbounds nuw [16 x i8], ptr %i.aa, i64 %i.rd, !dbg !140728 ; 2 uses
   %i.rf = load ptr, ptr %i.re, align 8, !dbg !140729, !noalias !140496, !nonnull !3483, !noundef !3483
   %i.rg = getelementptr inbounds nuw i8, ptr %i.re, i64 8, !dbg !140729

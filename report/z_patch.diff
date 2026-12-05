@@ -1,0 +1,43 @@
+diff --git a/llvm/lib/Passes/PassBuilderPipelines.cpp b/llvm/lib/Passes/PassBuilderPipelines.cpp
+index f25f73529b549a..5e05976b1b9397 100644
+--- a/llvm/lib/Passes/PassBuilderPipelines.cpp
++++ b/llvm/lib/Passes/PassBuilderPipelines.cpp
+@@ -1251,11 +1251,6 @@ void PassBuilder::addVectorPasses(OptimizationLevel Level,
+   FPM.addPass(LoopVectorizePass(
+       LoopVectorizeOptions(!PTO.LoopInterleaving, !PTO.LoopVectorization)));
+ 
+-  // Drop dereferenceable assumes after vectorization, as they are no longer
+-  // needed and can inhibit further optimization.
+-  if (!isLTOPreLink(LTOPhase))
+-    FPM.addPass(DropUnnecessaryAssumesPass(/*DropDereferenceable=*/true));
+-
+   FPM.addPass(InferAlignmentPass());
+   if (isFullLTOPostLink(LTOPhase)) {
+     // The vectorizer may have significantly shortened a loop body; unroll
+@@ -1470,12 +1465,6 @@ PassBuilder::buildModuleOptimizationPipeline(OptimizationLevel Level,
+ 
+   FunctionPassManager OptimizePM;
+ 
+-  // Only drop unnecessary assumes post-inline and post-link, as otherwise
+-  // additional uses of the affected value may be introduced through inlining
+-  // and CSE.
+-  if (!isLTOPreLink(LTOPhase))
+-    OptimizePM.addPass(DropUnnecessaryAssumesPass());
+-
+   // Scheduling LoopVersioningLICM when inlining is over, because after that
+   // we may see more accurate aliasing. Reason to run this late is that too
+   // early versioning may prevent further inlining due to increase of code
+@@ -1576,6 +1565,13 @@ PassBuilder::buildModuleOptimizationPipeline(OptimizationLevel Level,
+   OptimizePM.addPass(
+       TailCallElimPass(/*UpdateFunctionEntryCount=*/isInstrumentedPGOUse()));
+ 
++  // Drop assumes that no longer provide useful information. Run this before the
++  // final SimplifyCFG, so that blocks which only contained such assumes (and
++  // their operands) are cleaned up.
++  if (!isLTOPreLink(LTOPhase))
++    OptimizePM.addPass(
++        DropUnnecessaryAssumesPass(/*DropDereferenceable=*/true));
++
+   // LoopSink (and other loop passes since the last simplifyCFG) might have
+   // resulted in single-entry-single-exit or empty blocks. Clean up the CFG.
+   OptimizePM.addPass(

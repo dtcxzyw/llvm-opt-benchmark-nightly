@@ -205,11 +205,11 @@ FCxtrans.exit.lr.ph:                              ; preds = %.lr.ph.split, %._cr
   %i.y = fsub reassoc nsz arcp contract afn float %i.x, %i.c
   %i.z = tail call reassoc nsz arcp contract afn float @llvm.round.f32(float %i.y)
   %i.aa = fptosi float %i.z to i32
-  %spec.select = tail call i32 @llvm.smax.i32(i32 %i.aa, i32 0) ; 2 uses
+  %spec.select = tail call i32 @llvm.smax.i32(i32 %i.aa, i32 0) ; 3 uses
   %i.ab = fadd reassoc nsz arcp contract afn float %i.x, %i.c
   %i.ac = tail call reassoc nsz arcp contract afn float @llvm.round.f32(float %i.ab)
   %i.ad = fptosi float %i.ac to i32
-  %i.ae = tail call i32 @llvm.smin.i32(i32 %i.ad, i32 %i.i) ; 2 uses
+  %i.ae = tail call i32 @llvm.smin.i32(i32 %i.ad, i32 %i.i) ; 3 uses
   %.reass120 = add i32 %invariant.op119, %i.v
   %i.af = srem i32 %.reass120, 6
   %i.ag = sext i32 %i.af to i64
@@ -252,6 +252,10 @@ FCxtrans.exit:                                    ; preds = %FCxtrans.exit.prehe
   br i1 %.not7783, label %.preheader.us, label %.preheader.lr.ph.split
 
 .preheader.us:                                    ; preds = %FCxtrans.exit, %.preheader.us
+  %.06092.us = phi i32 [ %7, %.preheader.us ], [ %spec.select, %FCxtrans.exit ] ; 2 uses
+  %7 = add nuw nsw i32 %.06092.us, 1
+  %.not76.us.not = icmp slt i32 %.06092.us, %i.ae
+  tail call void @llvm.assume(i1 %.not76.us.not)
   br label %.preheader.us
 
 .preheader.lr.ph.split:                           ; preds = %FCxtrans.exit

@@ -205,9 +205,9 @@ bb.m:                                             ; preds = %compute_color.exit.
   %i.dt = load ptr, ptr %i.a, align 8, !tbaa !41
   %i.du = getelementptr inbounds nuw i8, ptr %i.dt, i64 56
   %i.dv = load ptr, ptr %i.du, align 8, !tbaa !49
-  %i.dw = load i32, ptr %i.ds, align 8, !tbaa !70 ; 2 uses
+  %i.dw = load i32, ptr %i.ds, align 8, !tbaa !70 ; 4 uses
   %i.dx = getelementptr inbounds nuw i8, ptr %i.ds, i64 4
-  %i.dy = load i32, ptr %i.dx, align 4, !tbaa !68 ; 2 uses
+  %i.dy = load i32, ptr %i.dx, align 4, !tbaa !68 ; 4 uses
   %i.dz = getelementptr inbounds nuw i8, ptr %i.ds, i64 8
   %i.ea = load i32, ptr %i.dz, align 8, !tbaa !71 ; 2 uses
   %i.eb = getelementptr inbounds nuw i8, ptr %i.ds, i64 12
@@ -223,6 +223,10 @@ bb.m:                                             ; preds = %compute_color.exit.
   br i1 %.not6780.i.i, label %.preheader.us.i.i, label %.preheader.lr.ph.split.i.i
 
 .preheader.us.i.i:                                ; preds = %bb.m, %.preheader.us.i.i
+  %.06496.us.i.i = phi i32 [ %1, %.preheader.us.i.i ], [ %i.dw, %bb.m ] ; 2 uses
+  %1 = add nsw i32 %.06496.us.i.i, 1
+  %.not.us.not.i.i = icmp slt i32 %.06496.us.i.i, %i.dy
+  tail call void @llvm.assume(i1 %.not.us.not.i.i)
   br label %.preheader.us.i.i
 
 .preheader.lr.ph.split.i.i:                       ; preds = %bb.m
@@ -238,6 +242,10 @@ bb.m:                                             ; preds = %compute_color.exit.
   br label %.preheader.i.i
 
 .preheader.us110.i.i:                             ; preds = %.preheader.lr.ph.split.i.i, %.preheader.us110.i.i
+  %.06496.us115.i.i = phi i32 [ %2, %.preheader.us110.i.i ], [ %i.dw, %.preheader.lr.ph.split.i.i ] ; 2 uses
+  %2 = add nsw i32 %.06496.us115.i.i, 1
+  %.not.us116.not.i.i = icmp slt i32 %.06496.us115.i.i, %i.dy
+  tail call void @llvm.assume(i1 %.not.us116.not.i.i)
   br label %.preheader.us110.i.i
 
 .preheader.i.i:                                   ; preds = %._crit_edge87.split.i.i, %.preheader.preheader.i.i

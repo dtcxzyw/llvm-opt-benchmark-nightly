@@ -205,12 +205,12 @@ bb.ao:                                            ; preds = %bb.al
 bb.ap:                                            ; preds = %bb.al
   %i.gk = add i8 %i.ch, 123
   %i.gl = icmp ult i8 %i.gk, -6
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 3 uses
-  %8 = load ptr, ptr %7, align 8, !tbaa !92, !nonnull !79, !align !93 ; 3 uses
   br i1 %i.gl, label %bb.ar, label %bb.aq
 
 bb.aq:                                            ; preds = %bb.ap
   %i.gm = getelementptr inbounds i8, ptr %2, i64 -16
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %8 = load ptr, ptr %7, align 8, !tbaa !92, !nonnull !79, !align !93
   %i.gn = tail call noundef nonnull align 8 dereferenceable(36) ptr @_ZN4llvh11raw_ostreamlsEPKc(ptr noundef nonnull align 8 dereferenceable(36) %8, ptr noundef nonnull @.str.14) ; 0 uses
   tail call void @_ZN6hermes9IRPrinter17printFunctionNameEPNS_8FunctionENS0_19PrintFunctionParamsE(ptr noundef nonnull align 8 dereferenceable(208) %0, ptr noundef nonnull %i.gm, i32 noundef 0)
   br label %_ZN4llvh11raw_ostreamlsEPKc.exit68
@@ -220,12 +220,16 @@ bb.ar:                                            ; preds = %bb.ap
   br i1 %.not156, label %bb.as, label %bb.at
 
 bb.as:                                            ; preds = %bb.ar
-  %i.go = tail call noundef nonnull align 8 dereferenceable(36) ptr @_ZN4llvh11raw_ostreamlsEPKc(ptr noundef nonnull align 8 dereferenceable(36) %8, ptr noundef nonnull @.str.14) ; 0 uses
+  %9 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %10 = load ptr, ptr %9, align 8, !tbaa !92, !nonnull !79, !align !93
+  %i.go = tail call noundef nonnull align 8 dereferenceable(36) ptr @_ZN4llvh11raw_ostreamlsEPKc(ptr noundef nonnull align 8 dereferenceable(36) %10, ptr noundef nonnull @.str.14) ; 0 uses
   tail call void @_ZN6hermes9IRPrinter15printScopeLabelEPNS_9ScopeDescE(ptr noundef nonnull align 8 dereferenceable(208) %0, ptr noundef nonnull %2)
   br label %_ZN4llvh11raw_ostreamlsEPKc.exit68
 
 bb.at:                                            ; preds = %bb.ar
-  %i.gp = tail call noundef nonnull align 8 dereferenceable(36) ptr @_ZN4llvh11raw_ostreamlsEPKc(ptr noundef nonnull align 8 dereferenceable(36) %8, ptr noundef nonnull @.str.5) ; 0 uses
+  %11 = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 3 uses
+  %12 = load ptr, ptr %11, align 8, !tbaa !92, !nonnull !79, !align !93
+  %i.gp = tail call noundef nonnull align 8 dereferenceable(36) ptr @_ZN4llvh11raw_ostreamlsEPKc(ptr noundef nonnull align 8 dereferenceable(36) %12, ptr noundef nonnull @.str.5) ; 0 uses
   tail call void @_ZN6hermes9IRPrinter17printVariableNameEPNS_8VariableE(ptr noundef nonnull align 8 dereferenceable(208) %0, ptr noundef nonnull %2)
   %i.gq = getelementptr inbounds nuw i8, ptr %1, i64 56
   %i.gr = load ptr, ptr %i.gq, align 8, !tbaa !126
@@ -244,7 +248,7 @@ bb.au:                                            ; preds = %bb.at
   %.sroa.0.0.copyload.i110 = load ptr, ptr %i.gz, align 8, !tbaa !110
   %.sroa.2.0..sroa_idx.i111 = getelementptr inbounds nuw i8, ptr %i.gz, i64 8
   %.sroa.2.0.copyload.i112 = load i64, ptr %.sroa.2.0..sroa_idx.i111, align 8, !tbaa !61
-  %i.ha = load ptr, ptr %7, align 8, !tbaa !92, !nonnull !79, !align !93
+  %i.ha = load ptr, ptr %11, align 8, !tbaa !92, !nonnull !79, !align !93
   %i.hb = tail call noundef nonnull align 8 dereferenceable(36) ptr @_ZN4llvh11raw_ostreamlsEPKc(ptr noundef nonnull align 8 dereferenceable(36) %i.ha, ptr noundef nonnull @.str.17)
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #15
   call void @_ZN6hermes9IRPrinter8quoteStrB5cxx11EN4llvh9StringRefE(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %6, ptr noundef nonnull align 8 dereferenceable(208) %0, ptr %.sroa.0.0.copyload.i110, i64 %.sroa.2.0.copyload.i112)
@@ -268,7 +272,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit117: ; preds = %bb
   br label %bb.av
 
 bb.av:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit117, %bb.at
-  %i.hl = load ptr, ptr %7, align 8, !tbaa !92, !nonnull !79, !align !93
+  %i.hl = load ptr, ptr %11, align 8, !tbaa !92, !nonnull !79, !align !93
   %i.hm = call noundef nonnull align 8 dereferenceable(36) ptr @_ZN4llvh11raw_ostreamlsEPKc(ptr noundef nonnull align 8 dereferenceable(36) %i.hl, ptr noundef nonnull @.str.6) ; 0 uses
   br label %_ZN4llvh11raw_ostreamlsEPKc.exit68
 

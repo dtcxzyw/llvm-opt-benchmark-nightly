@@ -204,7 +204,11 @@ bb.f:                                             ; preds = %bb.g, %bb.e
           cleanup                                 ; 2 uses
   %i.bb = load ptr, ptr %4, align 8, !tbaa !49, !alias.scope !129 ; 2 uses
   %i.bc = icmp eq ptr %i.bb, %i.o
-  br i1 %i.bc, label %.body, label %.body.sink.split
+  br i1 %i.bc, label %.body, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
+
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i: ; preds = %bb.f
+  call void @_ZdlPv(ptr noundef %i.bb) #23
+  br label %.body
 
 bb.g:                                             ; preds = %_ZN4YAML6detail13memory_holder11create_nodeEv.exit
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_(ptr noundef nonnull align 8 dereferenceable(32) %4, ptr noundef nonnull align 8 dereferenceable(32) %i.t)
@@ -288,14 +292,12 @@ bb.j:                                             ; preds = %.noexc, %_ZNKSt7__c
   %i.cd = icmp eq ptr %i.cc, %i.o
   br i1 %i.cd, label %.body, label %.body.sink.split
 
-.body.sink.split:                                 ; preds = %bb.j, %bb.f
-  %.sink = phi ptr [ %i.bb, %bb.f ], [ %i.cc, %bb.j ]
-  %.pn.ph = phi { ptr, i32 } [ %i.ba, %bb.f ], [ %i.cb, %bb.j ]
-  call void @_ZdlPv(ptr noundef %.sink) #23
+.body.sink.split:                                 ; preds = %bb.j
+  call void @_ZdlPv(ptr noundef %i.cc) #23
   br label %.body
 
-.body:                                            ; preds = %.body.sink.split, %bb.j, %bb.f
-  %.pn = phi { ptr, i32 } [ %i.ba, %bb.f ], [ %i.cb, %bb.j ], [ %.pn.ph, %.body.sink.split ]
+.body:                                            ; preds = %bb.j, %bb.f, %.body.sink.split, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
+  %.pn = phi { ptr, i32 } [ %i.ba, %bb.f ], [ %i.cb, %.body.sink.split ], [ %i.ba, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i ], [ %i.cb, %bb.j ]
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #22
   br label %bb.k
 

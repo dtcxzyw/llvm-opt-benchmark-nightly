@@ -205,7 +205,7 @@ bb.z:                                             ; preds = %bb.am
 
 _ZN5boost9container4test24CheckEqualPairContainersINS0_13flat_multimapIiiSt4lessIiEvEESt8multimapIiiS5_SaISt4pairIKiiEEEEEbRKT_RKT0_.exit: ; preds = %_ZN5boost9container4test24CheckEqualPairContainersINS0_13flat_multimapIiiSt4lessIiEvEESt8multimapIiiS5_SaISt4pairIKiiEEEEEbRKT_RKT0_.exit.preheader, %bb.z
   %i.fp = phi i64 [ %i.ib, %bb.z ], [ %i.en, %_ZN5boost9container4test24CheckEqualPairContainersINS0_13flat_multimapIiiSt4lessIiEvEESt8multimapIiiS5_SaISt4pairIKiiEEEEEbRKT_RKT0_.exit.preheader ] ; 10 uses
-  %i.fq = phi ptr [ %i.ic, %bb.z ], [ %i.ep, %_ZN5boost9container4test24CheckEqualPairContainersINS0_13flat_multimapIiiSt4lessIiEvEESt8multimapIiiS5_SaISt4pairIKiiEEEEEbRKT_RKT0_.exit.preheader ] ; 11 uses
+  %i.fq = phi ptr [ %i.ic, %bb.z ], [ %i.ep, %_ZN5boost9container4test24CheckEqualPairContainersINS0_13flat_multimapIiiSt4lessIiEvEESt8multimapIiiS5_SaISt4pairIKiiEEEEEbRKT_RKT0_.exit.preheader ] ; 13 uses
   %indvars.iv = phi i64 [ %indvars.iv.next, %bb.z ], [ 0, %_ZN5boost9container4test24CheckEqualPairContainersINS0_13flat_multimapIiiSt4lessIiEvEESt8multimapIiiS5_SaISt4pairIKiiEEEEEbRKT_RKT0_.exit.preheader ] ; 4 uses
   %i.fr = getelementptr inbounds nuw [8 x i8], ptr %15, i64 %indvars.iv ; 7 uses
   %.not12.i.i.i.i = icmp eq i64 %i.fp, 0          ; 3 uses
@@ -296,6 +296,7 @@ bb.ae:                                            ; preds = %_ZN5boost9container
   br i1 %.not.i.i.i5.i.i110, label %bb.af, label %bb.ag
 
 bb.af:                                            ; preds = %bb.ae
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.fq) ]
   store i32 %i.gd, ptr %i.gq, align 4, !tbaa !499, !noalias !5738
   %i.gw = getelementptr inbounds nuw i8, ptr %i.gq, i64 4
   %i.gx = load i32, ptr %i.gu, align 4, !tbaa !499, !noalias !5738
@@ -310,6 +311,7 @@ bb.ag:                                            ; preds = %bb.ae
   %i.hb = sub i64 %i.ha, %i.gz
   %i.hc = ashr exact i64 %i.hb, 3                 ; 2 uses
   %i.hd = getelementptr inbounds i8, ptr %i.gc, i64 -8 ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.fq) ]
   %i.he = load <2 x i32>, ptr %i.hd, align 4, !tbaa !499, !noalias !5738
   store <2 x i32> %i.he, ptr %i.gc, align 4, !tbaa !499, !noalias !5738
   %i.hf = add i64 %i.fp, 1
@@ -712,7 +714,7 @@ bb.z:                                             ; preds = %bb.am
 
 _ZN5boost9container4test24CheckEqualPairContainersINS0_13flat_multimapIiiSt4lessIiESaISt4pairIiiEEEESt8multimapIiiS5_SaIS6_IKiiEEEEEbRKT_RKT0_.exit: ; preds = %_ZN5boost9container4test24CheckEqualPairContainersINS0_13flat_multimapIiiSt4lessIiESaISt4pairIiiEEEESt8multimapIiiS5_SaIS6_IKiiEEEEEbRKT_RKT0_.exit.preheader, %bb.z
   %i.fp = phi i64 [ %i.ib, %bb.z ], [ %i.en, %_ZN5boost9container4test24CheckEqualPairContainersINS0_13flat_multimapIiiSt4lessIiESaISt4pairIiiEEEESt8multimapIiiS5_SaIS6_IKiiEEEEEbRKT_RKT0_.exit.preheader ] ; 10 uses
-  %i.fq = phi ptr [ %i.ic, %bb.z ], [ %i.ep, %_ZN5boost9container4test24CheckEqualPairContainersINS0_13flat_multimapIiiSt4lessIiESaISt4pairIiiEEEESt8multimapIiiS5_SaIS6_IKiiEEEEEbRKT_RKT0_.exit.preheader ] ; 11 uses
+  %i.fq = phi ptr [ %i.ic, %bb.z ], [ %i.ep, %_ZN5boost9container4test24CheckEqualPairContainersINS0_13flat_multimapIiiSt4lessIiESaISt4pairIiiEEEESt8multimapIiiS5_SaIS6_IKiiEEEEEbRKT_RKT0_.exit.preheader ] ; 13 uses
   %indvars.iv = phi i64 [ %indvars.iv.next, %bb.z ], [ 0, %_ZN5boost9container4test24CheckEqualPairContainersINS0_13flat_multimapIiiSt4lessIiESaISt4pairIiiEEEESt8multimapIiiS5_SaIS6_IKiiEEEEEbRKT_RKT0_.exit.preheader ] ; 4 uses
   %i.fr = getelementptr inbounds nuw [8 x i8], ptr %15, i64 %indvars.iv ; 7 uses
   %.not12.i.i.i.i = icmp eq i64 %i.fp, 0          ; 3 uses
@@ -803,6 +805,7 @@ bb.ae:                                            ; preds = %_ZN5boost9container
   br i1 %.not.i.i.i5.i.i110, label %bb.af, label %bb.ag
 
 bb.af:                                            ; preds = %bb.ae
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.fq) ]
   store i32 %i.gd, ptr %i.gq, align 4, !tbaa !499, !noalias !9117
   %i.gw = getelementptr inbounds nuw i8, ptr %i.gq, i64 4
   %i.gx = load i32, ptr %i.gu, align 4, !tbaa !499, !noalias !9117
@@ -817,6 +820,7 @@ bb.ag:                                            ; preds = %bb.ae
   %i.hb = sub i64 %i.ha, %i.gz
   %i.hc = ashr exact i64 %i.hb, 3                 ; 2 uses
   %i.hd = getelementptr inbounds i8, ptr %i.gc, i64 -8 ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.fq) ]
   %i.he = load <2 x i32>, ptr %i.hd, align 4, !tbaa !499, !noalias !9117
   store <2 x i32> %i.he, ptr %i.gc, align 4, !tbaa !499, !noalias !9117
   %i.hf = add i64 %i.fp, 1
@@ -1219,7 +1223,7 @@ bb.z:                                             ; preds = %bb.am
 
 _ZN5boost9container4test24CheckEqualPairContainersINS0_13flat_multimapIiiSt4lessIiENS0_13new_allocatorISt4pairIiiEEEEESt8multimapIiiS5_SaIS7_IKiiEEEEEbRKT_RKT0_.exit: ; preds = %_ZN5boost9container4test24CheckEqualPairContainersINS0_13flat_multimapIiiSt4lessIiENS0_13new_allocatorISt4pairIiiEEEEESt8multimapIiiS5_SaIS7_IKiiEEEEEbRKT_RKT0_.exit.preheader, %bb.z
   %i.fp = phi i64 [ %i.ib, %bb.z ], [ %i.en, %_ZN5boost9container4test24CheckEqualPairContainersINS0_13flat_multimapIiiSt4lessIiENS0_13new_allocatorISt4pairIiiEEEEESt8multimapIiiS5_SaIS7_IKiiEEEEEbRKT_RKT0_.exit.preheader ] ; 10 uses
-  %i.fq = phi ptr [ %i.ic, %bb.z ], [ %i.ep, %_ZN5boost9container4test24CheckEqualPairContainersINS0_13flat_multimapIiiSt4lessIiENS0_13new_allocatorISt4pairIiiEEEEESt8multimapIiiS5_SaIS7_IKiiEEEEEbRKT_RKT0_.exit.preheader ] ; 11 uses
+  %i.fq = phi ptr [ %i.ic, %bb.z ], [ %i.ep, %_ZN5boost9container4test24CheckEqualPairContainersINS0_13flat_multimapIiiSt4lessIiENS0_13new_allocatorISt4pairIiiEEEEESt8multimapIiiS5_SaIS7_IKiiEEEEEbRKT_RKT0_.exit.preheader ] ; 13 uses
   %indvars.iv = phi i64 [ %indvars.iv.next, %bb.z ], [ 0, %_ZN5boost9container4test24CheckEqualPairContainersINS0_13flat_multimapIiiSt4lessIiENS0_13new_allocatorISt4pairIiiEEEEESt8multimapIiiS5_SaIS7_IKiiEEEEEbRKT_RKT0_.exit.preheader ] ; 4 uses
   %i.fr = getelementptr inbounds nuw [8 x i8], ptr %15, i64 %indvars.iv ; 7 uses
   %.not12.i.i.i.i = icmp eq i64 %i.fp, 0          ; 3 uses
@@ -1310,6 +1314,7 @@ bb.ae:                                            ; preds = %_ZN5boost9container
   br i1 %.not.i.i.i5.i.i110, label %bb.af, label %bb.ag
 
 bb.af:                                            ; preds = %bb.ae
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.fq) ]
   store i32 %i.gd, ptr %i.gq, align 4, !tbaa !499, !noalias !11682
   %i.gw = getelementptr inbounds nuw i8, ptr %i.gq, i64 4
   %i.gx = load i32, ptr %i.gu, align 4, !tbaa !499, !noalias !11682
@@ -1324,6 +1329,7 @@ bb.ag:                                            ; preds = %bb.ae
   %i.hb = sub i64 %i.ha, %i.gz
   %i.hc = ashr exact i64 %i.hb, 3                 ; 2 uses
   %i.hd = getelementptr inbounds i8, ptr %i.gc, i64 -8 ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.fq) ]
   %i.he = load <2 x i32>, ptr %i.hd, align 4, !tbaa !499, !noalias !11682
   store <2 x i32> %i.he, ptr %i.gc, align 4, !tbaa !499, !noalias !11682
   %i.hf = add i64 %i.fp, 1

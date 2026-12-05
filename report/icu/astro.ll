@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void @ucln_i18n_registerCleanup_78(i32 noundef 11, ptr noundef nonnull @_ZL22calendar_astro_cleanupv)
   %i.e = tail call noundef ptr @_ZN6icu_787UMemorynwEm(i64 noundef 16) #15 ; 7 uses
   %i.f = icmp eq ptr %i.e, null
-  br i1 %i.f, label %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit.thread14, label %bb.d
+  br i1 %i.f, label %.thread.i, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   invoke void @_ZN6icu_7813CalendarCacheC1EiR10UErrorCode(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i32 noundef 32, ptr noundef nonnull align 4 dereferenceable(4) %2)
@@ -213,6 +213,10 @@ bb.e:                                             ; preds = %bb.d
   %i.g = load i32, ptr %2, align 4, !tbaa !25
   %i.h = icmp slt i32 %i.g, 1
   br i1 %i.h, label %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit.thread, label %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit
+
+.thread.i:                                        ; preds = %bb.c
+  store ptr null, ptr %0, align 8, !tbaa !28
+  br label %.sink.split
 
 bb.f:                                             ; preds = %bb.d
   %i.i = landingpad { ptr, i32 }
@@ -225,9 +229,6 @@ _ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit: ; preds = %bb.e
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 8
   %i.l = load ptr, ptr %i.k, align 8
   tail call void %i.l(ptr noundef nonnull align 8 dereferenceable(16) %i.e) #15, !inline_history !29
-  br label %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit.thread14
-
-_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit.thread14: ; preds = %bb.c, %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit
   store ptr null, ptr %0, align 8, !tbaa !28
   br label %.sink.split
 
@@ -238,8 +239,8 @@ _ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit.thread: ; preds =
   %i.p = tail call i32 @uhash_igeti_78(ptr noundef %i.o, i32 noundef %1)
   br label %.sink.split
 
-.sink.split:                                      ; preds = %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit.thread14, %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit.thread
-  %.0.ph = phi i32 [ 0, %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit.thread14 ], [ %i.p, %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit.thread ]
+.sink.split:                                      ; preds = %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit, %.thread.i, %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit.thread
+  %.0.ph = phi i32 [ %i.p, %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit.thread ], [ 0, %.thread.i ], [ 0, %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit ]
   tail call void @umtx_unlock_78(ptr noundef nonnull @_ZL6ccLock)
   br label %bb.g
 
@@ -271,7 +272,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void @ucln_i18n_registerCleanup_78(i32 noundef 11, ptr noundef nonnull @_ZL22calendar_astro_cleanupv)
   %i.e = tail call noundef ptr @_ZN6icu_787UMemorynwEm(i64 noundef 16) #15 ; 7 uses
   %i.f = icmp eq ptr %i.e, null
-  br i1 %i.f, label %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit.thread13, label %bb.d
+  br i1 %i.f, label %.thread.i, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   invoke void @_ZN6icu_7813CalendarCacheC1EiR10UErrorCode(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i32 noundef 32, ptr noundef nonnull align 4 dereferenceable(4) %3)
@@ -282,6 +283,10 @@ bb.e:                                             ; preds = %bb.d
   %i.g = load i32, ptr %3, align 4, !tbaa !25
   %i.h = icmp slt i32 %i.g, 1
   br i1 %i.h, label %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit.thread, label %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit
+
+.thread.i:                                        ; preds = %bb.c
+  store ptr null, ptr %0, align 8, !tbaa !28
+  br label %.sink.split
 
 bb.f:                                             ; preds = %bb.d
   %i.i = landingpad { ptr, i32 }
@@ -294,9 +299,6 @@ _ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit: ; preds = %bb.e
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 8
   %i.l = load ptr, ptr %i.k, align 8
   tail call void %i.l(ptr noundef nonnull align 8 dereferenceable(16) %i.e) #15, !inline_history !29
-  br label %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit.thread13
-
-_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit.thread13: ; preds = %bb.c, %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit
   store ptr null, ptr %0, align 8, !tbaa !28
   br label %.sink.split
 
@@ -307,7 +309,7 @@ _ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit.thread: ; preds =
   %i.p = tail call i32 @uhash_iputi_78(ptr noundef %i.o, i32 noundef %1, i32 noundef %2, ptr noundef nonnull %3) ; 0 uses
   br label %.sink.split
 
-.sink.split:                                      ; preds = %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit.thread13, %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit.thread
+.sink.split:                                      ; preds = %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit, %.thread.i, %_ZN6icu_7813CalendarCache11createCacheEPPS0_R10UErrorCode.exit.thread
   tail call void @umtx_unlock_78(ptr noundef nonnull @_ZL6ccLock)
   br label %bb.g
 

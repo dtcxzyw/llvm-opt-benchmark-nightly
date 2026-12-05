@@ -205,10 +205,11 @@ _ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58.thread.loopex
 _ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58.thread: ; preds = %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58.thread.loopexit, %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58.thread73, %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58
   %i.bf = phi ptr [ %i.ax, %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58.thread.loopexit ], [ %i.ar, %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58.thread73 ], [ %i.ai, %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58 ] ; 2 uses
   %i.bg = phi ptr [ %i.ay, %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58.thread.loopexit ], [ %i.aq, %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58.thread73 ], [ %i.ah, %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58 ] ; 2 uses
-  %.pre-phi126 = phi i64 [ %.pre125, %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58.thread.loopexit ], [ %i.ab, %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58.thread73 ], [ %i.ab, %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58 ]
-  %.pre-phi114 = phi i64 [ %.pre113, %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58.thread.loopexit ], [ %i.o, %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58.thread73 ], [ %i.o, %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58 ]
+  %.pre-phi126 = phi i64 [ %.pre125, %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58.thread.loopexit ], [ %i.ab, %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58.thread73 ], [ %i.ab, %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58 ] ; 2 uses
+  %.pre-phi114 = phi i64 [ %.pre113, %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58.thread.loopexit ], [ %i.o, %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58.thread73 ], [ %i.o, %_ZNK6duckdb8SkipLessISt4pairImNS_10interval_tEEEclERKS3_S6_.exit58 ] ; 2 uses
   %i.bh = icmp sle i64 %.pre-phi114, %.pre-phi126
   tail call void @llvm.assume(i1 %i.bh)
+  %3 = icmp slt i64 %.pre-phi114, %.pre-phi126    ; 0 uses
   %i.bi = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.bj = load ptr, ptr %i.bi, align 8, !tbaa !1864, !nonnull !543, !align !580 ; 2 uses
   %i.bk = getelementptr inbounds nuw i8, ptr %i.bj, i64 8 ; 2 uses

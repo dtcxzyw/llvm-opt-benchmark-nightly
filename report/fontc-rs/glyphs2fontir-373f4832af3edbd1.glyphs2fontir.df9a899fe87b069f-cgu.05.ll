@@ -202,9 +202,12 @@ define hidden void @_RINvXs1i_NtCsbDKHzkXHCUM_9hashbrown3mapINtB7_7HashMapNtNtCs
 _RNvXs1_NtNtNtCsf3Ta7LF998c_4core4iter8adapters7flattenINtB5_7FlatMapINtNtNtBb_5slice4iter4IterNtNtCs3v5ql5U6hxj_6fontir2ir9ComponentEINtNtBb_6option6OptionTNtNtCsgdm2QMcbaeA_10fontdrasil5types9GlyphNameB2u_EENCNvNtCsjceHdiZFn9b_13glyphs2fontir6source31update_bracket_glyph_components0ENtNtNtB9_6traits8iterator8Iterator9size_hintB3q_.exit:
   %i.a = alloca [40 x i8], align 8                ; 5 uses
   %i.b = alloca [136 x i8], align 8               ; 9 uses
-  %i.c = alloca [136 x i8], align 8               ; 4 uses
+  %i.c = alloca [136 x i8], align 8               ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(136) %i.c, ptr noundef nonnull readonly align 8 dereferenceable(136) %1, i64 136, i1 false), !alias.scope !260
+  %2 = getelementptr inbounds nuw i8, ptr %i.c, i64 96
+  %.val = load ptr, ptr %2, align 8, !noundef !4
+  %.not.i.i6 = icmp eq ptr %.val, null            ; 0 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 32
   invoke void @_RINvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_8RawTableTNtNtCsgdm2QMcbaeA_10fontdrasil5types9GlyphNameBQ_EE7reserveNCINvNtB8_3map11make_hasherBQ_BQ_NtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateE0ECsjceHdiZFn9b_13glyphs2fontir(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %0, i64 noundef 0, ptr noundef nonnull align 8 %i.d)
           to label %bb.a unwind label %bb.i

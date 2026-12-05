@@ -205,7 +205,7 @@ bb.s:                                             ; preds = %bb.r
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #28
   call void @llvm.experimental.noalias.scope.decl(metadata !679)
   call void @llvm.experimental.noalias.scope.decl(metadata !680)
-  %i.bq = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 7 uses
+  %i.bq = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 8 uses
   store ptr %i.bq, ptr %11, align 8, !tbaa !95, !alias.scope !681
   %i.br = getelementptr inbounds nuw i8, ptr %11, i64 8 ; 2 uses
   store i64 0, ptr %i.br, align 8, !tbaa !73, !alias.scope !681
@@ -235,7 +235,13 @@ bb.u:                                             ; preds = %bb.v, %bb.t
           cleanup                                 ; 2 uses
   %i.ce = load ptr, ptr %11, align 8, !tbaa !74, !alias.scope !681 ; 2 uses
   %i.cf = icmp eq ptr %i.ce, %i.bq
-  br i1 %i.cf, label %.body, label %.body.sink.split
+  br i1 %i.cf, label %.body, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
+
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i: ; preds = %bb.u
+  %19 = load i64, ptr %i.bq, align 8, !tbaa !75, !alias.scope !681
+  %20 = add i64 %19, 1
+  call void @_ZdlPvm(ptr noundef %i.ce, i64 noundef %20) #29
+  br label %.body
 
 bb.v:                                             ; preds = %bb.s
   %i.cg = getelementptr inbounds nuw i8, ptr %8, i64 96
@@ -303,16 +309,14 @@ bb.z:                                             ; preds = %_ZSteqIcSt11char_tr
   %i.cy = icmp eq ptr %i.cx, %i.bq
   br i1 %i.cy, label %.body, label %.body.sink.split
 
-.body.sink.split:                                 ; preds = %bb.z, %bb.u
-  %.sink = phi ptr [ %i.ce, %bb.u ], [ %i.cx, %bb.z ]
-  %.pn38.ph = phi { ptr, i32 } [ %i.cd, %bb.u ], [ %i.cw, %bb.z ]
+.body.sink.split:                                 ; preds = %bb.z
   %i.cz = load i64, ptr %i.bq, align 8, !tbaa !75
   %i.da = add i64 %i.cz, 1
-  call void @_ZdlPvm(ptr noundef %.sink, i64 noundef %i.da) #29
+  call void @_ZdlPvm(ptr noundef %i.cx, i64 noundef %i.da) #29
   br label %.body
 
-.body:                                            ; preds = %.body.sink.split, %bb.z, %bb.u
-  %.pn38 = phi { ptr, i32 } [ %i.cd, %bb.u ], [ %i.cw, %bb.z ], [ %.pn38.ph, %.body.sink.split ]
+.body:                                            ; preds = %bb.z, %bb.u, %.body.sink.split, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
+  %.pn38 = phi { ptr, i32 } [ %i.cd, %bb.u ], [ %i.cw, %.body.sink.split ], [ %i.cd, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i ], [ %i.cw, %bb.z ]
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #28
   br label %bb.aq
 
@@ -460,7 +464,7 @@ bb.am:                                            ; preds = %bb.al
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #28
   call void @llvm.experimental.noalias.scope.decl(metadata !683)
   call void @llvm.experimental.noalias.scope.decl(metadata !684)
-  %i.el = getelementptr inbounds nuw i8, ptr %16, i64 16 ; 7 uses
+  %i.el = getelementptr inbounds nuw i8, ptr %16, i64 16 ; 8 uses
   store ptr %i.el, ptr %16, align 8, !tbaa !95, !alias.scope !685
   %i.em = getelementptr inbounds nuw i8, ptr %16, i64 8 ; 2 uses
   store i64 0, ptr %i.em, align 8, !tbaa !73, !alias.scope !685
@@ -490,7 +494,13 @@ bb.ao:                                            ; preds = %bb.ap, %bb.an
           cleanup                                 ; 2 uses
   %i.ez = load ptr, ptr %16, align 8, !tbaa !74, !alias.scope !685 ; 2 uses
   %i.fa = icmp eq ptr %i.ez, %i.el
-  br i1 %i.fa, label %.body106, label %.body106.sink.split
+  br i1 %i.fa, label %.body106, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i103
+
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i103: ; preds = %bb.ao
+  %21 = load i64, ptr %i.el, align 8, !tbaa !75, !alias.scope !685
+  %22 = add i64 %21, 1
+  call void @_ZdlPvm(ptr noundef %i.ez, i64 noundef %22) #29
+  br label %.body106
 
 bb.ap:                                            ; preds = %bb.am
   %i.fb = getelementptr inbounds nuw i8, ptr %14, i64 96
@@ -565,16 +575,14 @@ bb.at:                                            ; preds = %_ZSteqIcSt11char_tr
   %i.fz = icmp eq ptr %i.fy, %i.el
   br i1 %i.fz, label %.body106, label %.body106.sink.split
 
-.body106.sink.split:                              ; preds = %bb.at, %bb.ao
-  %.sink199 = phi ptr [ %i.ez, %bb.ao ], [ %i.fy, %bb.at ]
-  %.pn46.ph = phi { ptr, i32 } [ %i.ey, %bb.ao ], [ %i.fx, %bb.at ]
+.body106.sink.split:                              ; preds = %bb.at
   %i.ga = load i64, ptr %i.el, align 8, !tbaa !75
   %i.gb = add i64 %i.ga, 1
-  call void @_ZdlPvm(ptr noundef %.sink199, i64 noundef %i.gb) #29
+  call void @_ZdlPvm(ptr noundef %i.fy, i64 noundef %i.gb) #29
   br label %.body106
 
-.body106:                                         ; preds = %.body106.sink.split, %bb.at, %bb.ao
-  %.pn46 = phi { ptr, i32 } [ %i.ey, %bb.ao ], [ %i.fx, %bb.at ], [ %.pn46.ph, %.body106.sink.split ]
+.body106:                                         ; preds = %bb.at, %bb.ao, %.body106.sink.split, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i103
+  %.pn46 = phi { ptr, i32 } [ %i.ey, %bb.ao ], [ %i.fx, %.body106.sink.split ], [ %i.ey, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i103 ], [ %i.fx, %bb.at ]
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #28
   br label %bb.bf
 
@@ -977,7 +985,7 @@ bb.b:                                             ; preds = %bb.a
           to label %.noexc unwind label %bb.k, !noalias !1141
 
 .noexc:                                           ; preds = %bb.b
-  %i.f = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 14 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 15 uses
   store ptr %i.f, ptr %4, align 8, !tbaa !95, !alias.scope !1141
   %i.g = load ptr, ptr %3, align 8, !tbaa !74, !noalias !1141 ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
@@ -1002,7 +1010,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
   br label %bb.d
 
 bb.d:                                             ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i, %bb.c
-  %i.o = phi ptr [ %i.f, %bb.c ], [ %i.g, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i ] ; 5 uses
+  %i.o = phi ptr [ %i.f, %bb.c ], [ %i.g, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i ] ; 6 uses
   %i.p = phi i64 [ %i.k, %bb.c ], [ %.pre.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i ] ; 6 uses
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
   store i64 %i.p, ptr %i.q, align 8, !tbaa !73, !alias.scope !1141
@@ -1012,15 +1020,16 @@ bb.d:                                             ; preds = %_ZNKSt7__cxx1112bas
   store i8 %i.t, ptr %i.r, align 8, !tbaa !1143, !alias.scope !1141
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #28, !noalias !1141
   %i.u = load ptr, ptr %0, align 8, !tbaa !74     ; 6 uses
-  %5 = icmp eq ptr %i.u, %i.a
-  %i.v = icmp eq ptr %i.o, %i.f                   ; 2 uses
-  br i1 %5, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i
+  %i.v = icmp eq ptr %i.u, %i.a
+  br i1 %i.v, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i: ; preds = %bb.d
-  br i1 %i.v, label %bb.e, label %.thread.i
+  %5 = icmp eq ptr %i.o, %i.f
+  br i1 %5, label %bb.e, label %.thread.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i: ; preds = %bb.d
-  br i1 %i.v, label %bb.e, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i
+  %6 = icmp eq ptr %i.o, %i.f
+  br i1 %6, label %bb.e, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i
 
 bb.e:                                             ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i
   %i.w = icmp ult i64 %i.p, 16

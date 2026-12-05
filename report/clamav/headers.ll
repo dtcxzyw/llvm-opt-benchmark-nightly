@@ -190,7 +190,9 @@ define void @_ZN10MainHeader5ResetEv(ptr nofree noundef nonnull align 8 captures
 _ZN10MainHeaderD2Ev.exit:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 72
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %0, i8 0, i64 72, i1 false)
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !37
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !37   ; 2 uses
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 88
+  %2 = icmp eq ptr %i.b, %1                       ; 0 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 80
   store i64 0, ptr %i.c, align 8, !tbaa !38
   store i32 0, ptr %i.b, align 4, !tbaa !40

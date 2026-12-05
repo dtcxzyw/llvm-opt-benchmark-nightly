@@ -204,6 +204,7 @@ bb.fe:                                            ; preds = %._crit_edge.i
 
 .thread444.i:                                     ; preds = %.thread357.i
   %i.pl = getelementptr inbounds nuw [8 x i8], ptr %i.nr, i64 %i.oe
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 1168
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !2262
   %i.pm = getelementptr inbounds nuw i8, ptr %i.c, i64 24 ; 3 uses
   store i64 0, ptr %i.pm, align 8, !noalias !2262
@@ -225,6 +226,7 @@ bb.ff:                                            ; preds = %.thread357.thread.i
 bb.fg:                                            ; preds = %bb.fe
   %i.pt = load ptr, ptr %i.nu, align 8, !alias.scope !2264, !noalias !2186, !nonnull !8, !noundef !8 ; 4 uses
   %i.pu = getelementptr inbounds nuw [8 x i8], ptr %i.pt, i64 %i.pi ; 3 uses
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 1168 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !2262
   %i.pv = getelementptr inbounds nuw i8, ptr %i.c, i64 24 ; 7 uses
   store i64 0, ptr %i.pv, align 8, !noalias !2262
@@ -278,13 +280,13 @@ bb.fi:                                            ; preds = %_RINvCsdhoN4pTjS9m_
 _RNvMsc_CsdhoN4pTjS9m_8smallvecINtB5_8SmallVecAINtNtCs4wP2HXfJTCR_5alloc4sync3ArcINtNtCs9RFwvXNxPyg_16hickory_resolver11name_server10NameServerNtNtNtCs5MfxasYgTEl_11hickory_net7runtime13tokio_runtime20TokioRuntimeProviderEEj2_E10triple_mutCsi17nFaBu4HY_10ech_client.exit.i.i.i.i: ; preds = %.thread444.i, %bb.fg, %_RINvCsdhoN4pTjS9m_8smallvec10infallibleuECsi17nFaBu4HY_10ech_client.exit.i.i.i.i, %bb.fi
   %i.qh = phi ptr [ %i.pw, %bb.fi ], [ %i.pw, %_RINvCsdhoN4pTjS9m_8smallvec10infallibleuECsi17nFaBu4HY_10ech_client.exit.i.i.i.i ], [ %i.pw, %bb.fg ], [ %i.pn, %.thread444.i ] ; 5 uses
   %i.qi = phi ptr [ %i.pv, %bb.fi ], [ %i.pv, %_RINvCsdhoN4pTjS9m_8smallvec10infallibleuECsi17nFaBu4HY_10ech_client.exit.i.i.i.i ], [ %i.pv, %bb.fg ], [ %i.pm, %.thread444.i ] ; 2 uses
+  %5 = phi ptr [ %4, %bb.fi ], [ %4, %_RINvCsdhoN4pTjS9m_8smallvec10infallibleuECsi17nFaBu4HY_10ech_client.exit.i.i.i.i ], [ %4, %bb.fg ], [ %3, %.thread444.i ]
   %i.qj = phi ptr [ %i.pu, %bb.fi ], [ %i.pu, %_RINvCsdhoN4pTjS9m_8smallvec10infallibleuECsi17nFaBu4HY_10ech_client.exit.i.i.i.i ], [ %i.pu, %bb.fg ], [ %i.pl, %.thread444.i ] ; 3 uses
   %.sink13.i.i232448.i = phi ptr [ %i.pt, %bb.fi ], [ %i.pt, %_RINvCsdhoN4pTjS9m_8smallvec10infallibleuECsi17nFaBu4HY_10ech_client.exit.i.i.i.i ], [ %i.pt, %bb.fg ], [ %i.nr, %.thread444.i ] ; 2 uses
   %i.qk = phi i64 [ %.pre.i.i.i, %bb.fi ], [ %.pre.i.i.i.i, %_RINvCsdhoN4pTjS9m_8smallvec10infallibleuECsi17nFaBu4HY_10ech_client.exit.i.i.i.i ], [ 0, %bb.fg ], [ 0, %.thread444.i ] ; 3 uses
   %.sink12.i.i.i.i.i = phi ptr [ %i.qg, %bb.fi ], [ %i.pw, %_RINvCsdhoN4pTjS9m_8smallvec10infallibleuECsi17nFaBu4HY_10ech_client.exit.i.i.i.i ], [ %i.pw, %bb.fg ], [ %i.pn, %.thread444.i ]
   %.sink11.i.i.i.i.i = phi ptr [ %i.pw, %bb.fi ], [ %i.pv, %_RINvCsdhoN4pTjS9m_8smallvec10infallibleuECsi17nFaBu4HY_10ech_client.exit.i.i.i.i ], [ %i.pv, %bb.fg ], [ %i.pm, %.thread444.i ] ; 2 uses
   %.sink.i14.i.i.i.i = phi i64 [ %.pre.i.i.i.i, %bb.fi ], [ 2, %_RINvCsdhoN4pTjS9m_8smallvec10infallibleuECsi17nFaBu4HY_10ech_client.exit.i.i.i.i ], [ 2, %bb.fg ], [ 2, %.thread444.i ] ; 3 uses
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 1168
   %i.ql = icmp ult i64 %i.qk, %.sink.i14.i.i.i.i
   br i1 %i.ql, label %.lr.ph.i.i.i.i, label %._crit_edge.i.i.i.i
 
@@ -417,7 +419,7 @@ bb.fv:                                            ; preds = %.body.i.i.i
   unreachable
 
 .loopexit365.i:                                   ; preds = %_RNvMsc_CsdhoN4pTjS9m_8smallvecINtB5_8SmallVecAINtNtCs4wP2HXfJTCR_5alloc4sync3ArcINtNtCs9RFwvXNxPyg_16hickory_resolver11name_server10NameServerNtNtNtCs5MfxasYgTEl_11hickory_net7runtime13tokio_runtime20TokioRuntimeProviderEEj2_E4pushCsi17nFaBu4HY_10ech_client.exit.i.i.i.i, %bb.ft, %._crit_edge.i.i.i.i
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull align 8 dereferenceable(32) %i.c, i64 32, i1 false), !noalias !2186
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull align 8 dereferenceable(32) %i.c, i64 32, i1 false), !noalias !2186
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !2262
   %i.ro = invoke { i64, i32 } @_RNvMNtCsaKJjC64KgbL_3std4timeNtB2_7Instant3now()
           to label %.else.i unwind label %bb.du, !noalias !2187 ; 2 uses
@@ -820,18 +822,17 @@ define internal fastcc { i64, i64 } @_RNvMsc_CsdhoN4pTjS9m_8smallvecINtB5_8Small
 _RNvMsc_CsdhoN4pTjS9m_8smallvecINtB5_8SmallVecAINtNtCs4wP2HXfJTCR_5alloc4sync3ArcINtNtCs9RFwvXNxPyg_16hickory_resolver11name_server10NameServerNtNtNtCs5MfxasYgTEl_11hickory_net7runtime13tokio_runtime20TokioRuntimeProviderEEj2_E10triple_mutCsi17nFaBu4HY_10ech_client.exit:
   %i.a = alloca [16 x i8], align 8                ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 4 uses
-  %i.c = load i64, ptr %i.b, align 8, !noundef !8 ; 6 uses
+  %i.c = load i64, ptr %i.b, align 8, !noundef !8 ; 3 uses
   %i.d = icmp ult i64 %i.c, 3                     ; 2 uses
-  %i.e = icmp ugt i64 %i.c, 2                     ; 2 uses
+  %i.e = icmp ugt i64 %i.c, 2                     ; 3 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.h = load ptr, ptr %i.g, align 8, !nonnull !8
   %.sink12.i = select i1 %i.e, ptr %i.h, ptr %i.f ; 4 uses
-  %.sink.i = tail call i64 @llvm.umax.i64(i64 %i.c, i64 2) ; 2 uses
-  %.val = load i64, ptr %i.f, align 8
-  %.val71 = load i64, ptr %i.b, align 8
-  %2 = select i1 %i.e, i64 %.val, i64 %.val71     ; 5 uses
-  %.not = icmp ult i64 %1, %2
+  %.sink11.i = select i1 %i.e, ptr %i.f, ptr %i.b
+  %.sink.i = select i1 %i.e, i64 %i.c, i64 2      ; 5 uses
+  %.val71 = load i64, ptr %.sink11.i, align 8, !noundef !8 ; 5 uses
+  %.not = icmp ult i64 %1, %.val71
   br i1 %.not, label %bb.a, label %bb.b, !prof !28
 
 bb.a:                                             ; preds = %_RNvMsc_CsdhoN4pTjS9m_8smallvecINtB5_8SmallVecAINtNtCs4wP2HXfJTCR_5alloc4sync3ArcINtNtCs9RFwvXNxPyg_16hickory_resolver11name_server10NameServerNtNtNtCs5MfxasYgTEl_11hickory_net7runtime13tokio_runtime20TokioRuntimeProviderEEj2_E10triple_mutCsi17nFaBu4HY_10ech_client.exit
@@ -843,7 +844,7 @@ bb.b:                                             ; preds = %_RNvMsc_CsdhoN4pTjS
   br i1 %i.i, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %.not45 = icmp eq i64 %i.c, %1
+  %.not45 = icmp eq i64 %1, %.sink.i
   br i1 %.not45, label %bb.l, label %bb.e
 
 bb.d:                                             ; preds = %bb.b
@@ -858,7 +859,7 @@ _RINvCsdhoN4pTjS9m_8smallvec12layout_arrayINtNtCs4wP2HXfJTCR_5alloc4sync3ArcINtN
   br i1 %i.d, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %_RINvCsdhoN4pTjS9m_8smallvec12layout_arrayINtNtCs4wP2HXfJTCR_5alloc4sync3ArcINtNtCs9RFwvXNxPyg_16hickory_resolver11name_server10NameServerNtNtNtCs5MfxasYgTEl_11hickory_net7runtime13tokio_runtime20TokioRuntimeProviderEEECsi17nFaBu4HY_10ech_client.exit
-  %or.cond66 = icmp ult i64 %i.c, 1152921504606846976
+  %or.cond66 = icmp ult i64 %.sink.i, 1152921504606846976
   br i1 %or.cond66, label %_RINvCsdhoN4pTjS9m_8smallvec12layout_arrayINtNtCs4wP2HXfJTCR_5alloc4sync3ArcINtNtCs9RFwvXNxPyg_16hickory_resolver11name_server10NameServerNtNtNtCs5MfxasYgTEl_11hickory_net7runtime13tokio_runtime20TokioRuntimeProviderEEECsi17nFaBu4HY_10ech_client.exit47, label %bb.l, !prof !2676
 
 bb.g:                                             ; preds = %_RINvCsdhoN4pTjS9m_8smallvec12layout_arrayINtNtCs4wP2HXfJTCR_5alloc4sync3ArcINtNtCs9RFwvXNxPyg_16hickory_resolver11name_server10NameServerNtNtNtCs5MfxasYgTEl_11hickory_net7runtime13tokio_runtime20TokioRuntimeProviderEEECsi17nFaBu4HY_10ech_client.exit
@@ -876,23 +877,23 @@ _RINvCsdhoN4pTjS9m_8smallvec12layout_arrayINtNtCs4wP2HXfJTCR_5alloc4sync3ArcINtN
 bb.h:                                             ; preds = %_RINvCsdhoN4pTjS9m_8smallvec12layout_arrayINtNtCs4wP2HXfJTCR_5alloc4sync3ArcINtNtCs9RFwvXNxPyg_16hickory_resolver11name_server10NameServerNtNtNtCs5MfxasYgTEl_11hickory_net7runtime13tokio_runtime20TokioRuntimeProviderEEECsi17nFaBu4HY_10ech_client.exit47, %bb.i
   %.sroa.031.0 = phi ptr [ %i.k, %bb.i ], [ %i.n, %_RINvCsdhoN4pTjS9m_8smallvec12layout_arrayINtNtCs4wP2HXfJTCR_5alloc4sync3ArcINtNtCs9RFwvXNxPyg_16hickory_resolver11name_server10NameServerNtNtNtCs5MfxasYgTEl_11hickory_net7runtime13tokio_runtime20TokioRuntimeProviderEEECsi17nFaBu4HY_10ech_client.exit47 ]
   store i64 1, ptr %0, align 8
-  store i64 %2, ptr %i.f, align 8
+  store i64 %.val71, ptr %i.f, align 8
   %.sroa.540.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %.sroa.031.0, ptr %.sroa.540.0..sroa_idx, align 8
   store i64 %1, ptr %i.b, align 8
   br label %bb.l
 
 bb.i:                                             ; preds = %bb.g
-  %i.p = shl nuw nsw i64 %2, 3
+  %i.p = shl nuw nsw i64 %.val71, 3
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.k, ptr nonnull align 8 %.sink12.i, i64 %i.p, i1 false)
   br label %bb.h
 
 bb.j:                                             ; preds = %bb.d
   store i64 0, ptr %0, align 8
-  %i.q = shl nuw nsw i64 %2, 3
+  %i.q = shl nuw nsw i64 %.val71, 3
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.f, ptr nonnull align 8 %.sink12.i, i64 %i.q, i1 false)
-  store i64 %2, ptr %i.b, align 8
-  %or.cond.i = icmp ult i64 %i.c, 1152921504606846976
+  store i64 %.val71, ptr %i.b, align 8
+  %or.cond.i = icmp ult i64 %.sink.i, 1152921504606846976
   br i1 %or.cond.i, label %_RINvCsdhoN4pTjS9m_8smallvec10deallocateINtNtCs4wP2HXfJTCR_5alloc4sync3ArcINtNtCs9RFwvXNxPyg_16hickory_resolver11name_server10NameServerNtNtNtCs5MfxasYgTEl_11hickory_net7runtime13tokio_runtime20TokioRuntimeProviderEEECsi17nFaBu4HY_10ech_client.exit, label %bb.k, !prof !2676
 
 bb.k:                                             ; preds = %bb.j
@@ -920,7 +921,7 @@ bb.a:
   %i.a = alloca [16 x i8], align 8                ; 4 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 3 uses
   %i.c = load i64, ptr %i.b, align 8, !alias.scope !2684, !noundef !8 ; 5 uses
-  %i.d = icmp ugt i64 %i.c, 2                     ; 3 uses
+  %i.d = icmp ugt i64 %i.c, 2                     ; 4 uses
   br i1 %i.d, label %_RNvMsc_CsdhoN4pTjS9m_8smallvecINtB5_8SmallVecANtNtNtCsj6eKBz9Db1c_4core3net7ip_addr6IpAddrj2_E6tripleCsi17nFaBu4HY_10ech_client.exit, label %_RNvMsc_CsdhoN4pTjS9m_8smallvecINtB5_8SmallVecANtNtNtCsj6eKBz9Db1c_4core3net7ip_addr6IpAddrj2_E6tripleCsi17nFaBu4HY_10ech_client.exit.thread
 
 _RNvMsc_CsdhoN4pTjS9m_8smallvecINtB5_8SmallVecANtNtNtCsj6eKBz9Db1c_4core3net7ip_addr6IpAddrj2_E6tripleCsi17nFaBu4HY_10ech_client.exit: ; preds = %bb.a
@@ -949,7 +950,7 @@ _RNvMsc_CsdhoN4pTjS9m_8smallvecINtB5_8SmallVecANtNtNtCsj6eKBz9Db1c_4core3net7ip_
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 1
   %i.r = select i1 %i.d, i64 %.pre, i64 %i.c      ; 5 uses
   %.sink12.i.i = select i1 %i.d, ptr %i.p, ptr %i.q ; 4 uses
-  %.sink.i.i = tail call i64 @llvm.umax.i64(i64 %i.c, i64 2) ; 3 uses
+  %.sink.i.i = select i1 %i.d, i64 %i.c, i64 2    ; 3 uses
   %.not.i = icmp ult i64 %i.l, %i.r
   br i1 %.not.i, label %bb.b, label %bb.c, !prof !28
 
@@ -1352,10 +1353,10 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.c = load i64, ptr %i.b, align 8, !noundef !8 ; 6 uses
   %i.d = icmp ugt i64 %i.c, 2
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   br i1 %i.d, label %bb.f, label %_RNvXsp_CsdhoN4pTjS9m_8smallvecINtB5_8SmallVecAINtNtCs4wP2HXfJTCR_5alloc4sync3ArcINtNtCs9RFwvXNxPyg_16hickory_resolver11name_server10NameServerNtNtNtCs5MfxasYgTEl_11hickory_net7runtime13tokio_runtime20TokioRuntimeProviderEEj2_EINtNtNtCsj6eKBz9Db1c_4core3ops5index8IndexMutNtNtB3H_5range9RangeFullE9index_mutCsi17nFaBu4HY_10ech_client.exit
 
 _RNvXsp_CsdhoN4pTjS9m_8smallvecINtB5_8SmallVecAINtNtCs4wP2HXfJTCR_5alloc4sync3ArcINtNtCs9RFwvXNxPyg_16hickory_resolver11name_server10NameServerNtNtNtCs5MfxasYgTEl_11hickory_net7runtime13tokio_runtime20TokioRuntimeProviderEEj2_EINtNtNtCsj6eKBz9Db1c_4core3ops5index8IndexMutNtNtB3H_5range9RangeFullE9index_mutCsi17nFaBu4HY_10ech_client.exit: ; preds = %bb.a
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.e = icmp eq i64 %i.c, 0
   br i1 %i.e, label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueSINtNtCs4wP2HXfJTCR_5alloc4sync3ArcINtNtCs9RFwvXNxPyg_16hickory_resolver11name_server10NameServerNtNtNtCs5MfxasYgTEl_11hickory_net7runtime13tokio_runtime20TokioRuntimeProviderEEECsi17nFaBu4HY_10ech_client.exit, label %.lr.ph.i
 
@@ -1416,9 +1417,10 @@ bb.e:                                             ; preds = %bb.d
   unreachable
 
 bb.f:                                             ; preds = %bb.a
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.v = load ptr, ptr %i.u, align 8, !nonnull !8, !noundef !8
-  %i.w = load i64, ptr %1, align 8, !noundef !8
+  %i.w = load i64, ptr %2, align 8, !noundef !8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i64 %i.c, ptr %i.a, align 8
   %i.x = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 3 uses

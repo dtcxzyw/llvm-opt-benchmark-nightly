@@ -205,11 +205,13 @@ vector.ph:                                        ; preds = %.lr.ph60.split.us
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
+  %vec.ind = phi <4 x i64> [ <i64 0, i64 1, i64 2, i64 3>, %vector.ph ], [ %vec.ind.next, %vector.body ]
   %i.ak = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %index ; 2 uses
   %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 16
   store <4 x float> splat (float +qnan), ptr %i.ak, align 4, !tbaa !58
   store <4 x float> splat (float +qnan), ptr %i.al, align 4, !tbaa !58
   %index.next = add nuw i64 %index, 8             ; 2 uses
+  %vec.ind.next = add nuw <4 x i64> %vec.ind, splat (i64 8)
   %i.am = icmp eq i64 %index.next, %n.vec
   br i1 %i.am, label %middle.block, label %vector.body, !llvm.loop !111
 
@@ -612,11 +614,13 @@ vector.ph660:                                     ; preds = %.lr.ph60.split.us.i
 
 vector.body662:                                   ; preds = %vector.body662, %vector.ph660
   %index663 = phi i64 [ 0, %vector.ph660 ], [ %index.next664, %vector.body662 ] ; 2 uses
+  %vec.ind = phi <4 x i64> [ <i64 0, i64 1, i64 2, i64 3>, %vector.ph660 ], [ %vec.ind.next, %vector.body662 ]
   %i.abx = getelementptr inbounds nuw [4 x i8], ptr %i.abd, i64 %index663 ; 2 uses
   %i.aby = getelementptr inbounds nuw i8, ptr %i.abx, i64 16
   store <4 x float> splat (float +qnan), ptr %i.abx, align 32, !tbaa !58, !alias.scope !171
   store <4 x float> splat (float +qnan), ptr %i.aby, align 16, !tbaa !58, !alias.scope !171
   %index.next664 = add nuw i64 %index663, 8       ; 2 uses
+  %vec.ind.next = add nuw <4 x i64> %vec.ind, splat (i64 8)
   %i.abz = icmp eq i64 %index.next664, %n.vec661
   br i1 %i.abz, label %middle.block665, label %vector.body662, !llvm.loop !150
 
@@ -782,11 +786,13 @@ vector.ph670:                                     ; preds = %.lr.ph60.split.us.i
 
 vector.body672:                                   ; preds = %vector.body672, %vector.ph670
   %index673 = phi i64 [ 0, %vector.ph670 ], [ %index.next674, %vector.body672 ] ; 2 uses
+  %vec.ind679 = phi <4 x i64> [ <i64 0, i64 1, i64 2, i64 3>, %vector.ph670 ], [ %vec.ind.next684, %vector.body672 ]
   %i.aea = getelementptr inbounds nuw [4 x i8], ptr %i.adg, i64 %index673 ; 2 uses
   %i.aeb = getelementptr inbounds nuw i8, ptr %i.aea, i64 16
   store <4 x float> splat (float +qnan), ptr %i.aea, align 32, !tbaa !58, !alias.scope !172
   store <4 x float> splat (float +qnan), ptr %i.aeb, align 16, !tbaa !58, !alias.scope !172
   %index.next674 = add nuw i64 %index673, 8       ; 2 uses
+  %vec.ind.next684 = add nuw <4 x i64> %vec.ind679, splat (i64 8)
   %i.aec = icmp eq i64 %index.next674, %n.vec671
   br i1 %i.aec, label %middle.block675, label %vector.body672, !llvm.loop !154
 

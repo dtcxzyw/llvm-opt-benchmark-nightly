@@ -204,6 +204,7 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
 define void @_ZN11duckdb_zstd15COVER_best_waitEPNS_12COVER_best_sE(ptr nofree noundef readonly captures(address_is_null) %0) local_unnamed_addr #0 !guid !129 {
 .loopexit:
+  %.not = icmp eq ptr %0, null                    ; 0 uses
   ret void
 }
 

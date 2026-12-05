@@ -202,9 +202,10 @@ bb.ah:                                            ; preds = %bb.ag, %bb.af, %bb.
   %.val15.i.i.i.i = load i8, ptr %i.bm, align 1, !alias.scope !711, !noundef !6
   %i.bn = getelementptr i8, ptr %i.bm, i64 1
   %.val16.i.i.i.i = load i8, ptr %i.bn, align 1, !alias.scope !711
-  %.not = icmp ult i8 %i.bl, %.val15.i.i.i.i
+  %2 = icmp uge i8 %i.bl, %.val15.i.i.i.i
   %i.bo = icmp ugt i8 %i.bl, %.val16.i.i.i.i
-  %i.bp = select i1 %.not, i1 true, i1 %i.bo
+  %not..i.i.i.i = xor i1 %2, true
+  %i.bp = select i1 %not..i.i.i.i, i1 true, i1 %i.bo
   br i1 %i.bp, label %_RNvNtCseHGitgXwwIO_13unicode_width6tables44starts_non_ideographic_text_presentation_seq.exit.thread.i.i, label %_RNCNvNtCseHGitgXwwIO_13unicode_width6tables9str_width0CskIqAKC4t9Ft_2yr.exit
 
 .lr.ph.i.i.i.i:                                   ; preds = %.lr.ph.i.i.i.i, %bb.ah
@@ -607,8 +608,10 @@ bb.h:                                             ; preds = %bb.a, %bb.g, %bb.f,
   %i.f = getelementptr i8, ptr %i.e, i64 1
   %.val16.i = load i8, ptr %i.f, align 1, !alias.scope !1160
   %.not = icmp uge i8 %i.d, %.val15.i
-  %1 = icmp ule i8 %i.d, %.val16.i
-  %.not7 = select i1 %.not, i1 %1, i1 false
+  %1 = icmp ugt i8 %i.d, %.val16.i
+  %not..i = xor i1 %.not, true
+  %.not7 = select i1 %not..i, i1 true, i1 %1
+  %2 = xor i1 %.not7, true
   br label %bb.i
 
 .lr.ph.i:                                         ; preds = %bb.h, %.lr.ph.i
@@ -627,7 +630,7 @@ bb.h:                                             ; preds = %bb.a, %bb.g, %bb.f,
   br i1 %i.n, label %.lr.ph.i, label %._crit_edge.i
 
 bb.i:                                             ; preds = %bb.a, %._crit_edge.i
-  %.sroa.0.0 = phi i1 [ %.not7, %._crit_edge.i ], [ false, %bb.a ]
+  %.sroa.0.0 = phi i1 [ %2, %._crit_edge.i ], [ false, %bb.a ]
   ret i1 %.sroa.0.0
 }
 

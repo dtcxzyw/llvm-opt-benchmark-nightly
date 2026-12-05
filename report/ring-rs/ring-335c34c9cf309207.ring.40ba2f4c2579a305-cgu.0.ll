@@ -205,7 +205,7 @@ _RNvMs5_NtCs1xwejQucwHj_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs5yxA
 .lr.ph.i.i.i40:                                   ; preds = %.noexc.i, %.noexc12.i
   %i.am = phi ptr [ %i.at, %.noexc12.i ], [ %i.ag, %.noexc.i ]
   %i.an = phi i64 [ %i.au, %.noexc12.i ], [ 4, %.noexc.i ] ; 3 uses
-  %i.ao = phi i64 [ %i.ax, %.noexc12.i ], [ 1, %.noexc.i ] ; 4 uses
+  %i.ao = phi i64 [ %i.ax, %.noexc12.i ], [ 1, %.noexc.i ] ; 5 uses
   %.pn.i.i.i = phi { ptr, i64 } [ %i.ay, %.noexc12.i ], [ %i.ak, %.noexc.i ]
   %i.ap = phi ptr [ %i.az, %.noexc12.i ], [ %i.al, %.noexc.i ]
   %i.aq = extractvalue { ptr, i64 } %.pn.i.i.i, 1
@@ -270,6 +270,8 @@ bb.q:                                             ; preds = %.loopexit.split-lp.
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !4270
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !4270
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f)
+  %4 = icmp ne i64 %i.ao, 576460752303423487
+  tail call void @llvm.assume(i1 %4)
   %i.bc = icmp eq i64 %i.ax, 2
   br i1 %i.bc, label %bb.r, label %.loopexit98, !prof !4280
 
@@ -672,10 +674,12 @@ _RINvXsi_NtNtNtCs3oUPovFnLWP_4core4iter8adapters3zipINtB6_3ZipINtNtB8_7step_by6S
   %.sroa.04.0.epil = getelementptr inbounds nuw i8, ptr %.sroa.04.0.pn.epil, i64 8 ; 3 uses
   %i.au = ptrtoint ptr %.sroa.10.0.epil to i64
   %i.av = sub nuw i64 %i.o, %i.au
-  %.not.i.i.i.i.i.epil = icmp ugt i64 %i.av, 248
-  %i.aw = getelementptr inbounds nuw i8, ptr %.sroa.10.0.epil, i64 248
+  %.not.i.i.i.i.i.epil = icmp ugt i64 %i.av, 248  ; 2 uses
+  %i.aw = getelementptr inbounds nuw i8, ptr %.sroa.10.0.epil, i64 248 ; 2 uses
+  %.sroa.0.0.i.i.i.i.i.epil = select i1 %.not.i.i.i.i.i.epil, ptr %i.aw, ptr null
   %i.ax = getelementptr inbounds nuw i8, ptr %.sroa.10.0.epil, i64 256
   %storemerge.i.i.i.i.i.epil = select i1 %.not.i.i.i.i.i.epil, ptr %i.ax, ptr %i.m
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0.i.i.i.i.i.epil) ]
   %i.ay = icmp ne ptr %.sroa.04.0.epil, %i.n
   tail call void @llvm.assume(i1 %i.ay)
   %.val.i.epil = load i64, ptr %.sroa.04.0.epil, align 8, !noalias !4706, !noundef !15
@@ -1078,11 +1082,11 @@ bb.n:                                             ; preds = %bb.m
   br i1 %i.bp, label %bb.o, label %.split.us161.i.i.i
 
 bb.o:                                             ; preds = %bb.n, %.split.i.i.us.i.i.i, %.lr.ph.i.i.i
+  %1 = getelementptr inbounds nuw i8, ptr %.val.i.i, i64 %i.bk
   %i.bq = icmp samesign eq i64 %i.bk, %.val1.i.i
   br i1 %i.bq, label %_RNvXsv_NtNtCs3oUPovFnLWP_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit.i.i, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  %1 = getelementptr inbounds nuw i8, ptr %.val.i.i, i64 %i.bk
   %i.br = load i8, ptr %1, align 1, !noalias !6325, !noundef !15 ; 3 uses
   %i.bs = icmp sgt i8 %i.br, -1
   br i1 %i.bs, label %.loopexit42.split.us.i.i.i, label %_RNvXs2J_NtNtCs3oUPovFnLWP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs5yxAJGbRKSL_4ring.exit12.i.i.us.i.i.i

@@ -204,7 +204,11 @@ bb.m:                                             ; preds = %.noexc.i.i
           cleanup                                 ; 2 uses
   %i.as = load ptr, ptr %2, align 8               ; 2 uses
   %i.at = icmp eq ptr %i.as, %i.c
-  br i1 %i.at, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit12, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit12.sink.split
+  br i1 %i.at, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit12, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i10
+
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i10: ; preds = %bb.m
+  call void @_ZdlPv(ptr noundef %i.as) #18
+  br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit12
 
 bb.n:                                             ; preds = %bb.k
   %i.au = landingpad { ptr, i32 }
@@ -214,14 +218,12 @@ bb.n:                                             ; preds = %bb.k
   %i.aw = icmp eq ptr %i.av, %i.p
   br i1 %i.aw, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit12, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit12.sink.split
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit12.sink.split: ; preds = %bb.n, %bb.m
-  %.sink = phi ptr [ %i.as, %bb.m ], [ %i.av, %bb.n ]
-  %.pn6.ph = phi { ptr, i32 } [ %i.ar, %bb.m ], [ %i.au, %bb.n ]
-  call void @_ZdlPv(ptr noundef %.sink) #18
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit12.sink.split: ; preds = %bb.n
+  call void @_ZdlPv(ptr noundef %i.av) #18
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit12
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit12: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit12.sink.split, %bb.n, %bb.m
-  %.pn6 = phi { ptr, i32 } [ %i.ar, %bb.m ], [ %i.au, %bb.n ], [ %.pn6.ph, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit12.sink.split ]
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit12: ; preds = %bb.n, %bb.m, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit12.sink.split, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i10
+  %.pn6 = phi { ptr, i32 } [ %i.ar, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i10 ], [ %i.au, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit12.sink.split ], [ %i.ar, %bb.m ], [ %i.au, %bb.n ]
   resume { ptr, i32 } %.pn6
 }
 

@@ -204,7 +204,8 @@ bb.l:                                             ; preds = %view_state_add_regi
 bb.m:                                             ; preds = %bb.m, %.lr.ph47.split
   %i.cb = phi i64 [ %.promoted.us59, %.lr.ph47.split ], [ %i.cd, %bb.m ]
   %i.cc = add nsw i64 %i.cb, 1
-  %i.cd = srem i64 %i.cc, %i.ca
+  %i.cd = srem i64 %i.cc, %i.ca                   ; 2 uses
+  store i64 %i.cd, ptr inttoptr (i64 16 to ptr), align 16, !tbaa !23
   br label %bb.m
 
 ._crit_edge48:                                    ; preds = %._crit_edge43.us, %bb.a

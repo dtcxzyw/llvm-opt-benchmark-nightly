@@ -204,7 +204,7 @@ bb.h:                                             ; preds = %.split152, %.split1
   br i1 %.not, label %.thread, label %.lr.ph168
 
 .lr.ph168:                                        ; preds = %.preheader
-  %i.ay = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 7 uses
+  %i.ay = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 8 uses
   %i.az = getelementptr inbounds nuw i8, ptr %9, i64 8
   %i.ba = getelementptr inbounds nuw i8, ptr %7, i64 48
   %i.bb = getelementptr inbounds nuw i8, ptr %7, i64 32
@@ -281,7 +281,13 @@ bb.n:                                             ; preds = %bb.o, %bb.m
           cleanup                                 ; 2 uses
   %i.cf = load ptr, ptr %9, align 8, !tbaa !52, !alias.scope !105 ; 2 uses
   %i.cg = icmp eq ptr %i.cf, %i.ay
-  br i1 %i.cg, label %.body, label %.body.sink.split
+  br i1 %i.cg, label %.body, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
+
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i: ; preds = %bb.n
+  %20 = load i64, ptr %i.ay, align 8, !tbaa !17, !alias.scope !105
+  %21 = add i64 %20, 1
+  call void @_ZdlPvm(ptr noundef %i.cf, i64 noundef %21) #22
+  br label %.body
 
 bb.o:                                             ; preds = %bb.l
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_(ptr noundef nonnull align 8 dereferenceable(32) %9, ptr noundef nonnull align 8 dereferenceable(32) %i.bd)
@@ -381,16 +387,14 @@ bb.w:                                             ; preds = %bb.v, %bb.u
   %i.di = icmp eq ptr %i.dh, %i.ay
   br i1 %i.di, label %.body, label %.body.sink.split
 
-.body.sink.split:                                 ; preds = %bb.w, %bb.n
-  %.sink = phi ptr [ %i.cf, %bb.n ], [ %i.dh, %bb.w ]
-  %.pn68.pn.ph = phi { ptr, i32 } [ %i.ce, %bb.n ], [ %.pn68, %bb.w ]
+.body.sink.split:                                 ; preds = %bb.w
   %i.dj = load i64, ptr %i.ay, align 8, !tbaa !17
   %i.dk = add i64 %i.dj, 1
-  call void @_ZdlPvm(ptr noundef %.sink, i64 noundef %i.dk) #22
+  call void @_ZdlPvm(ptr noundef %i.dh, i64 noundef %i.dk) #22
   br label %.body
 
-.body:                                            ; preds = %.body.sink.split, %bb.w, %bb.n
-  %.pn68.pn = phi { ptr, i32 } [ %i.ce, %bb.n ], [ %.pn68, %bb.w ], [ %.pn68.pn.ph, %.body.sink.split ]
+.body:                                            ; preds = %bb.w, %bb.n, %.body.sink.split, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
+  %.pn68.pn = phi { ptr, i32 } [ %i.ce, %bb.n ], [ %.pn68, %.body.sink.split ], [ %i.ce, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i ], [ %.pn68, %bb.w ]
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #19
   br label %bb.x
 
@@ -793,6 +797,7 @@ _ZStneIcSt11char_traitsIcEEbRKSt19istreambuf_iteratorIT_T0_ES7_.exit: ; preds = 
   %.sroa.045.2.lcssa = phi ptr [ %.sroa.045.2.peel, %_ZStneIcSt11char_traitsIcEEbRKSt19istreambuf_iteratorIT_T0_ES7_.exit.peel ], [ %.sroa.045.2.peel, %_ZNSt15basic_streambufIcSt11char_traitsIcEE5sgetcEv.exit.thread.i.i6.i.i.peel ], [ %.sroa.045.2, %_ZStneIcSt11char_traitsIcEEbRKSt19istreambuf_iteratorIT_T0_ES7_.exit ] ; 8 uses
   %.sroa.11.0.lcssa = phi i32 [ %2, %_ZStneIcSt11char_traitsIcEEbRKSt19istreambuf_iteratorIT_T0_ES7_.exit.peel ], [ %2, %_ZNSt15basic_streambufIcSt11char_traitsIcEE5sgetcEv.exit.thread.i.i6.i.i.peel ], [ -1, %_ZStneIcSt11char_traitsIcEEbRKSt19istreambuf_iteratorIT_T0_ES7_.exit ] ; 3 uses
   %.013.lcssa = phi i64 [ 0, %_ZStneIcSt11char_traitsIcEEbRKSt19istreambuf_iteratorIT_T0_ES7_.exit.peel ], [ 0, %_ZNSt15basic_streambufIcSt11char_traitsIcEE5sgetcEv.exit.thread.i.i6.i.i.peel ], [ %.013, %_ZStneIcSt11char_traitsIcEEbRKSt19istreambuf_iteratorIT_T0_ES7_.exit ] ; 10 uses
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 8
   %.not.i.i.i.i15.peel = icmp ne ptr %.sroa.045.2.lcssa, null
   %i.cc = icmp eq i32 %.sroa.11.0.lcssa, -1       ; 2 uses
   %or.cond.i.i.i.i16.peel = select i1 %.not.i.i.i.i15.peel, i1 %i.cc, i1 false
@@ -1195,7 +1200,6 @@ _ZNSt19istreambuf_iteratorIcSt11char_traitsIcEEppEv.exit36.peel.backedge: ; pred
 
 _ZZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructISt19istreambuf_iteratorIcS2_EEEvT_S8_St18input_iterator_tagEN6_GuardD2Ev.exit: ; preds = %bb.z, %.thr_comm, %.split, %.thr_comm.peel, %.split.peel, %bb.i
   %.1.lcssa61 = phi i64 [ %.013.lcssa, %bb.i ], [ %.013.lcssa, %.split.peel ], [ %.013.lcssa, %.thr_comm.peel ], [ %.1, %.split ], [ %.1, %.thr_comm ], [ %.1, %bb.z ] ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %.1.lcssa61, ptr %5, align 8, !tbaa !50
   %i.hr = load ptr, ptr %0, align 8, !tbaa !52
   %i.hs = getelementptr inbounds nuw i8, ptr %i.hr, i64 %.1.lcssa61

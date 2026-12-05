@@ -204,9 +204,15 @@ _RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCseGv2Kiwi7Ac_3std3ffi6os_str8OsSt
   %i.af = icmp eq i64 %i.ac, %i.y
   br i1 %i.af, label %.loopexit, label %.lr.ph.i.i
 
-.body.sink.split:                                 ; preds = %bb.u, %bb.q, %bb.j
-  %.pn.ph = phi { ptr, i32 } [ %i.at, %bb.j ], [ %i.bl, %bb.q ], [ %i.bq, %bb.u ]
-  call void @_RNvCs7Pmzcgb9ET7_7___rustc14___rust_dealloc(ptr noundef nonnull %i.as, i64 noundef %.sroa.0.0, i64 noundef range(i64 1, -9223372036854775807) 1) #28, !noalias !16
+.body.sink.split.sink.split:                      ; preds = %bb.u, %bb.q
+  %.pn.ph.ph = phi { ptr, i32 } [ %i.bl, %bb.q ], [ %i.bq, %bb.u ]
+  %0 = icmp ne i64 %.sroa.0.0, 0
+  call void @llvm.assume(i1 %0)
+  br label %.body.sink.split
+
+.body.sink.split:                                 ; preds = %.body.sink.split.sink.split, %bb.j
+  %.pn.ph = phi { ptr, i32 } [ %i.at, %bb.j ], [ %.pn.ph.ph, %.body.sink.split.sink.split ]
+  call void @_RNvCs7Pmzcgb9ET7_7___rustc14___rust_dealloc(ptr noundef nonnull %i.as, i64 noundef %.sroa.9.sroa.6.0.a, i64 noundef range(i64 1, -9223372036854775807) 1) #28, !noalias !16
   br label %.body
 
 .body:                                            ; preds = %.body.sink.split, %bb.q, %bb.u, %bb.j
@@ -251,9 +257,11 @@ _RNvXs4_NtNtCs8bmpqCyVStp_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCseGv2Kiwi7Ac
   %.sroa.5.0.pn = phi ptr [ %.sroa.5.0, %bb.d ], [ %i.z, %.loopexit ] ; 4 uses
   %.sroa.5.1 = getelementptr inbounds nuw i8, ptr %.sroa.5.0.pn, i64 24 ; 5 uses
   %.sroa.9.sroa.6.0.in = getelementptr inbounds nuw i8, ptr %.sroa.5.0.pn, i64 16
-  %.sroa.9.sroa.6.0.a = load i64, ptr %.sroa.9.sroa.6.0.in, align 8, !noalias !16 ; 2 uses
-  %.sroa.0.0 = load i64, ptr %.sroa.5.0.pn, align 8, !noalias !16 ; 6 uses
-  %.not11 = icmp eq i64 %.sroa.0.0, -1
+  %.sroa.9.sroa.6.0 = load i64, ptr %.sroa.9.sroa.6.0.in, align 8, !noalias !16 ; 2 uses
+  %.sroa.9.sroa.6.0.a = load i64, ptr %.sroa.5.0.pn, align 8, !noalias !16 ; 6 uses
+  %.sroa.9.sroa.0.0.in = getelementptr inbounds nuw i8, ptr %.sroa.5.0.pn, i64 8
+  %.sroa.0.0 = load i64, ptr %.sroa.9.sroa.0.0.in, align 8, !noalias !16 ; 2 uses
+  %.not11 = icmp eq i64 %.sroa.9.sroa.6.0.a, -1
   br i1 %.not11, label %_RNvXs4_NtNtCs8bmpqCyVStp_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCseGv2Kiwi7Ac_3std3ffi6os_str8OsStringENtNtNtNtCs7Pmzcgb9ET7_4core4iter6traits8iterator8Iterator4nextCs2bY0lTlZCcA_7con_ron.exit.thread, label %bb.i
 
 .loopexit:                                        ; preds = %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCseGv2Kiwi7Ac_3std3ffi6os_str8OsStringECs2bY0lTlZCcA_7con_ron.exit.i.i, %bb.e
@@ -263,17 +271,15 @@ _RNvXs4_NtNtCs8bmpqCyVStp_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCseGv2Kiwi7Ac
   br i1 %or.cond, label %_RNvXs4_NtNtCs8bmpqCyVStp_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCseGv2Kiwi7Ac_3std3ffi6os_str8OsStringENtNtNtNtCs7Pmzcgb9ET7_4core4iter6traits8iterator8Iterator4nextCs2bY0lTlZCcA_7con_ron.exit.thread, label %_RNvXs4_NtNtCs8bmpqCyVStp_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCseGv2Kiwi7Ac_3std3ffi6os_str8OsStringENtNtNtNtCs7Pmzcgb9ET7_4core4iter6traits8iterator8Iterator4nextCs2bY0lTlZCcA_7con_ron.exit
 
 bb.i:                                             ; preds = %_RNvXs4_NtNtCs8bmpqCyVStp_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCseGv2Kiwi7Ac_3std3ffi6os_str8OsStringENtNtNtNtCs7Pmzcgb9ET7_4core4iter6traits8iterator8Iterator4nextCs2bY0lTlZCcA_7con_ron.exit
-  %.sroa.9.sroa.0.0.in = getelementptr inbounds nuw i8, ptr %.sroa.5.0.pn, i64 8
-  %.sroa.9.sroa.0.0 = load i64, ptr %.sroa.9.sroa.0.0.in, align 8, !noalias !16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !6117
-  %i.as = inttoptr i64 %.sroa.9.sroa.0.0 to ptr   ; 3 uses
-  invoke void @_RNvNtNtCs7Pmzcgb9ET7_4core3str8converts9from_utf8(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.i, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.as, i64 noundef %.sroa.9.sroa.6.0.a)
+  %i.as = inttoptr i64 %.sroa.0.0 to ptr          ; 3 uses
+  invoke void @_RNvNtNtCs7Pmzcgb9ET7_4core3str8converts9from_utf8(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.i, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.as, i64 noundef %.sroa.9.sroa.6.0)
           to label %bb.k unwind label %bb.j, !noalias !6117
 
 bb.j:                                             ; preds = %bb.i
   %i.at = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %i.au = icmp eq i64 %.sroa.0.0, 0
+  %i.au = icmp eq i64 %.sroa.9.sroa.6.0.a, 0
   br i1 %i.au, label %.body, label %.body.sink.split
 
 bb.k:                                             ; preds = %bb.i
@@ -337,17 +343,17 @@ bb.p:                                             ; preds = %bb.o
 bb.q:                                             ; preds = %bb.p
   %i.bl = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %i.bm = icmp eq i64 %.sroa.0.0, 0
-  br i1 %i.bm, label %.body, label %.body.sink.split
+  %i.bm = icmp eq i64 %.sroa.9.sroa.6.0.a, 0
+  br i1 %i.bm, label %.body, label %.body.sink.split.sink.split
 
 bb.r:                                             ; preds = %bb.o, %bb.p
   %i.bn = load ptr, ptr %i.r, align 8, !alias.scope !6121, !nonnull !16, !noundef !16
   %i.bo = getelementptr inbounds nuw [24 x i8], ptr %i.bn, i64 %i.bi ; 3 uses
-  store i64 %.sroa.0.0, ptr %i.bo, align 8
+  store i64 %.sroa.9.sroa.6.0.a, ptr %i.bo, align 8
   %.sroa.573.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bo, i64 8
   store ptr %i.as, ptr %.sroa.573.0..sroa_idx, align 8
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bo, i64 16
-  store i64 %.sroa.9.sroa.6.0.a, ptr %.sroa.7.0..sroa_idx, align 8
+  store i64 %.sroa.9.sroa.6.0, ptr %.sroa.7.0..sroa_idx, align 8
   %i.bp = add i64 %i.bi, 1
   store i64 %i.bp, ptr %i.s, align 8, !alias.scope !6121
   br label %bb.c
@@ -362,8 +368,8 @@ bb.t:                                             ; preds = %bb.bn, %bb.s
 bb.u:                                             ; preds = %bb.n, %bb.s
   %i.bq = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %i.br = icmp eq i64 %.sroa.0.0, 0
-  br i1 %i.br, label %.body, label %.body.sink.split
+  %i.br = icmp eq i64 %.sroa.9.sroa.6.0.a, 0
+  br i1 %i.br, label %.body, label %.body.sink.split.sink.split
 
 bb.v:                                             ; preds = %bb.bl, %bb.bm
   %i.bs = landingpad { ptr, i32 }

@@ -204,12 +204,11 @@ bb.w:                                             ; preds = %.lr.ph.i.i
   br i1 %i.en, label %bb.aa, label %.lr.ph.i.i
 
 .lr.ph:                                           ; preds = %bb.v
-  %.sroa.0.0.i.i39 = call noundef range(i64 0, -9223372036854775808) i64 @llvm.umin.i64(i64 range(i64 1, -9223372036854775808) %i.ee, i64 %i.ec) ; 2 uses
+  %.sroa.0.0.i.i39 = call noundef range(i64 0, -9223372036854775808) i64 @llvm.umin.i64(i64 range(i64 1, -9223372036854775808) %i.ee, i64 %i.ec) ; 3 uses
   %i.eo = getelementptr inbounds nuw i8, ptr %i.ed, i64 %.sroa.0.0.i.i39
   br label %bb.y
 
 bb.x:                                             ; preds = %bb.y
-  %3 = add nsw i64 %.sroa.03.0.i.i313, -1
   %i.ep = icmp eq ptr %i.ed, %i.er
   br i1 %i.ep, label %.loopexit.i40, label %bb.y
 
@@ -217,9 +216,15 @@ bb.y:                                             ; preds = %.lr.ph, %bb.x
   %.sroa.03.0.i.i313 = phi i64 [ %.sroa.0.0.i.i39, %.lr.ph ], [ %3, %bb.x ] ; 2 uses
   %i.eq = phi ptr [ %i.eo, %.lr.ph ], [ %i.er, %bb.x ]
   %i.er = getelementptr inbounds i8, ptr %i.eq, i64 -1 ; 3 uses
+  %3 = add nsw i64 %.sroa.03.0.i.i313, -1         ; 2 uses
   %.val.i10.i = load i8, ptr %i.er, align 1, !alias.scope !797, !noalias !799, !noundef !9
   %i.es = icmp eq i8 %.val.i10.i, 10
-  br i1 %i.es, label %.thread84, label %bb.x
+  br i1 %i.es, label %4, label %bb.x
+
+4:                                                ; preds = %bb.y
+  %5 = icmp ult i64 %3, %.sroa.0.0.i.i39
+  call void @llvm.assume(i1 %5)
+  br label %.thread84
 
 bb.z:                                             ; preds = %.lr.ph.i.i
   %i.et = icmp samesign ult i64 %.sroa.02.08.i.i, %i.ee
@@ -235,8 +240,8 @@ bb.z:                                             ; preds = %.lr.ph.i.i
 bb.aa:                                            ; preds = %bb.w
   br i1 %i.eg, label %.thread84, label %.thread88
 
-.thread84:                                        ; preds = %bb.aa, %bb.y, %bb.z
-  %.sroa.6.0.i87 = phi i64 [ %.sroa.03.0.i.i313, %bb.y ], [ %i.eu, %bb.z ], [ %i.ee, %bb.aa ] ; 3 uses
+.thread84:                                        ; preds = %bb.aa, %bb.z, %4
+  %.sroa.6.0.i87 = phi i64 [ %.sroa.03.0.i.i313, %4 ], [ %i.eu, %bb.z ], [ %i.ee, %bb.aa ] ; 3 uses
   invoke void @_RINvMNtCsuxFxh2mtOX_5bytes5bytesNtB3_5Bytes5sliceINtNtNtCs4NRVxsYgnAr_4core3ops5range7RangeTojEECsjWl3uGiVprL_18influxdb3_commands(ptr noalias noundef nonnull sret([32 x i8]) align 8 captures(address) dereferenceable(32) %i.m, ptr noundef nonnull align 8 %i.o, i64 noundef %.sroa.6.0.i87)
           to label %bb.av unwind label %.thread81
 

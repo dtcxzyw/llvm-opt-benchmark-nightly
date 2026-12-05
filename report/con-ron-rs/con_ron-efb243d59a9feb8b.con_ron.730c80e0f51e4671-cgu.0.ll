@@ -205,11 +205,11 @@ _RNCNCNvNtCs9SoWnvuPPXN_7con_ron8schedule3run00B7_.exit: ; preds = %bb.le, %bb.a
 ; Function Attrs: noinline nonlazybind uwtable
 define void @_RINvNtNtCseGv2Kiwi7Ac_3std3sys9backtrace28___rust_begin_short_backtraceNCNvNtCs9SoWnvuPPXN_7con_ron8schedule10run_worker0uEB1d_(i32 noundef %0) unnamed_addr #7 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [16 x i8], align 8                ; 5 uses
+  %i.a = alloca [16 x i8], align 8                ; 6 uses
   %i.b = alloca [16 x i8], align 8                ; 6 uses
-  %i.c = alloca [8 x i8], align 8                 ; 9 uses
-  %i.d = alloca [32 x i8], align 8                ; 12 uses
-  %i.e = alloca [8192 x i8], align 1              ; 6 uses
+  %i.c = alloca [8 x i8], align 8                 ; 10 uses
+  %i.d = alloca [32 x i8], align 8                ; 13 uses
+  %i.e = alloca [8192 x i8], align 1              ; 7 uses
   %i.f = alloca [4 x i8], align 4                 ; 7 uses
   %.not.i = icmp eq i32 %0, -1
   br i1 %.not.i, label %_RNCNvNtCs9SoWnvuPPXN_7con_ron8schedule10run_worker0B5_.exit, label %bb.b
@@ -242,7 +242,7 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %.noexc.i, %.noexc7.i
   %i.m = phi ptr [ %i.al, %.noexc7.i ], [ %i.l, %.noexc.i ] ; 6 uses
-  %i.n = ptrtoint ptr %i.m to i64                 ; 4 uses
+  %i.n = ptrtoint ptr %i.m to i64                 ; 5 uses
   %i.o = and i64 %i.n, 3
   switch i64 %i.o, label %default.unreachable [
     i64 2, label %bb.c
@@ -268,25 +268,25 @@ bb.c:                                             ; preds = %.lr.ph.i.i.i.i.i
 
 .split5.i.i.i.i.i:                                ; preds = %.lr.ph.i.i.i.i.i
   %i.v = lshr i64 %i.n, 32
-  %i.w = icmp ult ptr %i.m, inttoptr (i64 188978561024 to ptr) ; 2 uses
+  %i.w = icmp ult ptr %i.m, inttoptr (i64 188978561024 to ptr) ; 3 uses
   %switch.idx.cast.i.i.i.i.i.i.i.i = trunc i64 %i.v to i8
   %spec.select.i.i.i.i.i.i.i.i = select i1 %i.w, i8 %switch.idx.cast.i.i.i.i.i.i.i.i, i8 -1 ; 2 uses
   %i.x = icmp ne i8 %spec.select.i.i.i.i.i.i.i.i, -1
   call void @llvm.assume(i1 %i.x)
   %i.y = icmp eq i8 %spec.select.i.i.i.i.i.i.i.i, 35
-  br i1 %i.y, label %bb.e, label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs9SoWnvuPPXN_7con_ron.exit.i.i.sink.split
+  br i1 %i.y, label %bb.e, label %bb.i
 
 .split6.i.i.i.i.i:                                ; preds = %.lr.ph.i.i.i.i.i
   %i.z = getelementptr inbounds nuw i8, ptr %i.m, i64 16
   %i.aa = load i8, ptr %i.z, align 8, !range !34, !noundef !6
   %i.ab = icmp eq i8 %i.aa, 35
-  br i1 %i.ab, label %.thread8.i.i.i.i.i, label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs9SoWnvuPPXN_7con_ron.exit.i.i.sink.split
+  br i1 %i.ab, label %.thread8.i.i.i.i.i, label %.thread28.i
 
 .split.i.i.i.i.i:                                 ; preds = %.lr.ph.i.i.i.i.i
   %i.ac = getelementptr i8, ptr %i.m, i64 31
   %i.ad = load i8, ptr %i.ac, align 8, !range !34, !noundef !6
   %i.ae = icmp eq i8 %i.ad, 35
-  br i1 %i.ae, label %bb.f, label %bb.i
+  br i1 %i.ae, label %bb.f, label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs9SoWnvuPPXN_7con_ron.exit.i.i.sink.split
 
 ._crit_edge.i.i.i.i.i:                            ; preds = %.noexc7.i, %.noexc.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !2165
@@ -305,7 +305,7 @@ bb.d:                                             ; preds = %._crit_edge.i.i.i.i
   br label %.outer.i.i.i.i.i
 
 _RNvMs1_NtNtCs7Pmzcgb9ET7_4core2io5errorNtB5_5Error14is_interrupted.exit.i.i.i.i.i: ; preds = %.noexc.i.i.i.i.i
-  br i1 %i.u, label %.thread8.i.i.i.i.i, label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs9SoWnvuPPXN_7con_ron.exit.i.i.sink.split
+  br i1 %i.u, label %.thread8.i.i.i.i.i, label %.thread28.i
 
 .thread8.i.i.i.i.i:                               ; preds = %_RNvMs1_NtNtCs7Pmzcgb9ET7_4core2io5errorNtB5_5Error14is_interrupted.exit.i.i.i.i.i, %.split6.i.i.i.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !2166
@@ -353,32 +353,43 @@ bb.h:                                             ; preds = %bb.g
   call void @_RNvNtCs7Pmzcgb9ET7_4core9panicking16panic_in_cleanup() #46
   unreachable
 
-.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.noexc6.i, %bb.f, %.outer.i.i.i.i.i, %bb.i
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.noexc6.i, %bb.f, %.outer.i.i.i.i.i, %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs9SoWnvuPPXN_7con_ron.exit.i.i.sink.split
   %lpad.loopexit.split-lp69 = landingpad { ptr, i32 }
           cleanup
   br label %.loopexit.split-lp.loopexit.split-lp.i
 
-bb.i:                                             ; preds = %.split.i.i.i.i.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !2165
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !2165
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !2165
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !2171
-  %1 = getelementptr i8, ptr %i.m, i64 -1         ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %1) ]
-  %2 = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
-  store ptr %1, ptr %2, align 8, !alias.scope !2172, !noalias !2171
-  store i8 3, ptr %i.a, align 8, !alias.scope !2172, !noalias !2171
-  invoke void @_RNvXsd_NtNtCs7Pmzcgb9ET7_4core2io5errorNtB5_11CustomOwnerNtNtNtB9_3ops4drop4Drop4drop(ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %2)
-          to label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs9SoWnvuPPXN_7con_ron.exit.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !2171
-
-_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs9SoWnvuPPXN_7con_ron.exit.i.i.sink.split: ; preds = %.split5.i.i.i.i.i, %.split6.i.i.i.i.i, %_RNvMs1_NtNtCs7Pmzcgb9ET7_4core2io5errorNtB5_5Error14is_interrupted.exit.i.i.i.i.i
+.thread28.i:                                      ; preds = %_RNvMs1_NtNtCs7Pmzcgb9ET7_4core2io5errorNtB5_5Error14is_interrupted.exit.i.i.i.i.i, %.split6.i.i.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !2165
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !2165
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !2165
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !2171
   br label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs9SoWnvuPPXN_7con_ron.exit.i.i
 
-_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs9SoWnvuPPXN_7con_ron.exit.i.i: ; preds = %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs9SoWnvuPPXN_7con_ron.exit.i.i.sink.split, %bb.i
+bb.i:                                             ; preds = %.split5.i.i.i.i.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !2165
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !2165
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !2165
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !2171
+  %1 = and i64 %i.n, 1095216660480
+  %2 = icmp ne i64 %1, 1095216660480
+  call void @llvm.assume(i1 %i.w)
+  call void @llvm.assume(i1 %2)
+  br label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs9SoWnvuPPXN_7con_ron.exit.i.i
+
+_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs9SoWnvuPPXN_7con_ron.exit.i.i.sink.split: ; preds = %.split.i.i.i.i.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !2165
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !2165
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !2165
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !2171
+  %3 = getelementptr i8, ptr %i.m, i64 -1         ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %3) ]
+  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
+  store ptr %3, ptr %4, align 8, !alias.scope !2172, !noalias !2171
+  store i8 3, ptr %i.a, align 8, !alias.scope !2172, !noalias !2171
+  invoke void @_RNvXsd_NtNtCs7Pmzcgb9ET7_4core2io5errorNtB5_11CustomOwnerNtNtNtB9_3ops4drop4Drop4drop(ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %4)
+          to label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs9SoWnvuPPXN_7con_ron.exit.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !2171
+
+_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs9SoWnvuPPXN_7con_ron.exit.i.i: ; preds = %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs9SoWnvuPPXN_7con_ron.exit.i.i.sink.split, %bb.i, %.thread28.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !2171
   br label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueINtNtB4_6result6ResultyNtNtNtB4_2io5error5ErrorEECs9SoWnvuPPXN_7con_ron.exit.i
 
@@ -781,11 +792,11 @@ bb.aj:                                            ; preds = %bb.ai
   br i1 %i.gr, label %bb.ak, label %.split.us160.i
 
 bb.ak:                                            ; preds = %bb.aj, %.split.i.i.us.i, %.lr.ph.i10
+  %4 = getelementptr inbounds nuw i8, ptr %i.el, i64 %i.gm
   %i.gs = icmp samesign eq i64 %i.gm, %i.en
   br i1 %i.gs, label %_RNvXsv_NtNtCs7Pmzcgb9ET7_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit, label %bb.al
 
 bb.al:                                            ; preds = %bb.ak
-  %4 = getelementptr inbounds nuw i8, ptr %i.el, i64 %i.gm
   %i.gt = load i8, ptr %4, align 1, !noalias !6472, !noundef !6 ; 3 uses
   %i.gu = icmp sgt i8 %i.gt, -1
   br i1 %i.gu, label %_RNvXsv_NtNtCs7Pmzcgb9ET7_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit.sink.split, label %_RNvXs2J_NtNtCs7Pmzcgb9ET7_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs9SoWnvuPPXN_7con_ron.exit12.i.i.us.i
@@ -1079,7 +1090,7 @@ bb.bc:                                            ; preds = %bb.bb, %bb.ba, %.sp
   %i.le = icmp ult i64 %i.ld, %i.ho
   br i1 %i.le, label %.lr.ph.split.us.i.i4, label %_RNvXsv_NtNtCs7Pmzcgb9ET7_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit
 
-_RNvXsv_NtNtCs7Pmzcgb9ET7_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit.sink.split: ; preds = %.lr.ph.i.i7, %bb.ap, %_RNvXs2J_NtNtCs7Pmzcgb9ET7_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs9SoWnvuPPXN_7con_ron.exit16.i.i.us.i, %_RNvXs2J_NtNtCs7Pmzcgb9ET7_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs9SoWnvuPPXN_7con_ron.exit14.i.i.us.i, %_RNvXs2J_NtNtCs7Pmzcgb9ET7_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs9SoWnvuPPXN_7con_ron.exit12.i.i.us.i, %bb.al
+_RNvXsv_NtNtCs7Pmzcgb9ET7_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit.sink.split: ; preds = %bb.ap, %.lr.ph.i.i7, %_RNvXs2J_NtNtCs7Pmzcgb9ET7_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs9SoWnvuPPXN_7con_ron.exit16.i.i.us.i, %_RNvXs2J_NtNtCs7Pmzcgb9ET7_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs9SoWnvuPPXN_7con_ron.exit14.i.i.us.i, %_RNvXs2J_NtNtCs7Pmzcgb9ET7_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs9SoWnvuPPXN_7con_ron.exit12.i.i.us.i, %bb.al
   br label %_RNvXsv_NtNtCs7Pmzcgb9ET7_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit
 
 _RNvXsv_NtNtCs7Pmzcgb9ET7_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit: ; preds = %bb.au, %.preheader36.i.i.preheader, %.preheader36.i.i, %bb.bc, %.preheader.i18.us.i.preheader, %.preheader.i18.us.i, %bb.aq, %bb.ab, %_RNvXsv_NtNtCs7Pmzcgb9ET7_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit.sink.split, %.preheader.i18.i, %bb.az, %bb.ar, %bb.ap, %bb.ae, %bb.ak, %.preheader.i9, %bb.am

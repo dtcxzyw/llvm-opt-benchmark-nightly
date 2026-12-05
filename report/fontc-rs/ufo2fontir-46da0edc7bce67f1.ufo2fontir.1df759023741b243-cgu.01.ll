@@ -204,6 +204,8 @@ bb.aq:                                            ; preds = %bb.ao
 
 ._crit_edge.i:                                    ; preds = %bb.bu
   call void @llvm.lifetime.start.p0(ptr nonnull %i.v), !noalias !2574
+  %3 = icmp ult i64 %i.gy, 576460752303423488
+  call void @llvm.assume(i1 %3)
   %i.eu = icmp eq i64 %i.gq, 0
   br i1 %i.eu, label %bb.ch, label %bb.ci
 
@@ -460,7 +462,7 @@ bb.bu:                                            ; preds = %bb.br, %bb.bq
   store i64 0, ptr %i.gw, align 8, !noalias !2574
   %i.gx = getelementptr inbounds nuw i8, ptr %i.gw, i64 8
   store ptr %i.gm, ptr %i.gx, align 8, !noalias !2574
-  %i.gy = add i64 %i.gq, 1
+  %i.gy = add i64 %i.gq, 1                        ; 2 uses
   store i64 %i.gy, ptr %i.cu, align 8, !alias.scope !2590, !noalias !2574
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !2574
   call void @llvm.lifetime.end.p0(ptr nonnull %i.aa), !noalias !2574

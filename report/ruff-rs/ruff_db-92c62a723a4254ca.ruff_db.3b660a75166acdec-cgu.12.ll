@@ -202,10 +202,11 @@ _RINvYNtCshFWUtO0bu8g_6camino14Utf8ComponentsNtNtNtNtCs4NRVxsYgnAr_4core4iter6tr
   %i.w = load i8, ptr %i.a, align 8, !range !8, !noalias !1251, !noundef !7
   %cond = icmp eq i8 %i.w, -1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !1249
+  %. = select i1 %cond, i1 true, i1 false
   br label %_RINvXNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iteratorNtCshFWUtO0bu8g_6camino14Utf8ComponentsINtB3_10SpecIterEqBN_E12spec_iter_eqNCINvNvNtB3_8Iterator5eq_by7compareNtBP_13Utf8ComponentB2z_NCINvYBN_B27_2eqBN_E0E0ECs56aZGHL6Dc6_7ruff_db.exit
 
 _RINvXNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iteratorNtCshFWUtO0bu8g_6camino14Utf8ComponentsINtB3_10SpecIterEqBN_E12spec_iter_eqNCINvNvNtB3_8Iterator5eq_by7compareNtBP_13Utf8ComponentB2z_NCINvYBN_B27_2eqBN_E0E0ECs56aZGHL6Dc6_7ruff_db.exit: ; preds = %.loopexit.i.i.i, %_RINvYNtCshFWUtO0bu8g_6camino14Utf8ComponentsNtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator12try_for_eachNCINvNvBI_12iter_compare7compareB3_NtB5_13Utf8ComponentuNCINvNvBG_5eq_by7compareB2o_B2o_NCINvYB3_BG_2eqB3_E0E0E0INtNtNtBO_3ops12control_flow11ControlFlowIB3E_uNtNtBO_3cmp8OrderingEEECs56aZGHL6Dc6_7ruff_db.exit.i.i.i
-  %i.x = phi i1 [ false, %_RINvYNtCshFWUtO0bu8g_6camino14Utf8ComponentsNtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator12try_for_eachNCINvNvBI_12iter_compare7compareB3_NtB5_13Utf8ComponentuNCINvNvBG_5eq_by7compareB2o_B2o_NCINvYB3_BG_2eqB3_E0E0E0INtNtNtBO_3ops12control_flow11ControlFlowIB3E_uNtNtBO_3cmp8OrderingEEECs56aZGHL6Dc6_7ruff_db.exit.i.i.i ], [ %cond, %.loopexit.i.i.i ]
+  %i.x = phi i1 [ false, %_RINvYNtCshFWUtO0bu8g_6camino14Utf8ComponentsNtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator12try_for_eachNCINvNvBI_12iter_compare7compareB3_NtB5_13Utf8ComponentuNCINvNvBG_5eq_by7compareB2o_B2o_NCINvYB3_BG_2eqB3_E0E0E0INtNtNtBO_3ops12control_flow11ControlFlowIB3E_uNtNtBO_3cmp8OrderingEEECs56aZGHL6Dc6_7ruff_db.exit.i.i.i ], [ %., %.loopexit.i.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f)
   ret i1 %i.x

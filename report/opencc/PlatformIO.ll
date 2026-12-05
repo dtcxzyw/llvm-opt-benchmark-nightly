@@ -108,7 +108,14 @@ _ZN6opencc5tools12_GLOBAL__N_115ParentDirectoryERKNSt7__cxx1112basic_stringIcSt1
   %.pre = load i64, ptr %i.r, align 8, !tbaa !15
   %i.u = icmp eq i64 %.pre, 4611686018427387903
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 8
-  br i1 %i.u, label %.invoke.invoke, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i
+  br i1 %i.u, label %3, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i
+
+3:                                                ; preds = %_ZN6opencc5tools12_GLOBAL__N_115ParentDirectoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
+  invoke void @_ZSt20__throw_length_errorPKc(ptr noundef nonnull @.str.8) #15
+          to label %.noexc unwind label %bb.n
+
+.noexc:                                           ; preds = %3
+  unreachable
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i: ; preds = %_ZN6opencc5tools12_GLOBAL__N_115ParentDirectoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread, %_ZN6opencc5tools12_GLOBAL__N_115ParentDirectoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
   %i.w = phi ptr [ %i.p, %_ZN6opencc5tools12_GLOBAL__N_115ParentDirectoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread ], [ %i.v, %_ZN6opencc5tools12_GLOBAL__N_115ParentDirectoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit ] ; 2 uses
@@ -131,9 +138,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit29: ; preds = %_
   %i.ae = icmp slt i64 %i.ad, 0
   br i1 %i.ae, label %.invoke.invoke, label %_ZNSt6vectorIcSaIcEE17_S_check_init_lenEmRKS0_.exit.i.i
 
-.invoke.invoke:                                   ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit29, %_ZN6opencc5tools12_GLOBAL__N_115ParentDirectoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
-  %3 = phi ptr [ @.str.8, %_ZN6opencc5tools12_GLOBAL__N_115ParentDirectoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit ], [ @.str.8, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit ], [ @.str.9, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit29 ]
-  invoke void @_ZSt20__throw_length_errorPKc(ptr noundef nonnull %3) #15
+.invoke.invoke:                                   ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit29, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit
+  %4 = phi ptr [ @.str.8, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit ], [ @.str.9, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit29 ]
+  invoke void @_ZSt20__throw_length_errorPKc(ptr noundef nonnull %4) #15
           to label %.invoke.cont unwind label %bb.n
 
 .invoke.cont:                                     ; preds = %.invoke.invoke
@@ -214,7 +221,7 @@ bb.m:                                             ; preds = %bb.l
   %i.au = icmp eq i32 %i.at, -1
   br i1 %i.au, label %_ZNSt6vectorIcSaIcEED2Ev.exit, label %bb.o
 
-bb.n:                                             ; preds = %.invoke.invoke, %_ZNSt12_Vector_baseIcSaIcEE11_M_allocateEm.exit.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i26, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i
+bb.n:                                             ; preds = %.invoke.invoke, %_ZNSt12_Vector_baseIcSaIcEE11_M_allocateEm.exit.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i26, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i, %3
   %i.av = landingpad { ptr, i32 }
           cleanup
   br label %.body

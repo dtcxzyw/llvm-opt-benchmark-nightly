@@ -205,10 +205,14 @@ bb.c:                                             ; preds = %bb.b
   %i.k = load i32, ptr %i.j, align 8, !tbaa !154, !noalias !1445
   %i.l = getelementptr inbounds nuw i8, ptr %i.e, i64 608
   %i.m = load i32, ptr %i.l, align 8, !tbaa !155, !noalias !1445
-  %i.n = mul nsw i32 %i.m, %i.k                   ; 5 uses
+  %i.n = mul nsw i32 %i.m, %i.k                   ; 6 uses
+  %4 = getelementptr inbounds nuw i8, ptr %i.e, i64 612
+  %5 = load i32, ptr %4, align 4, !tbaa !156, !noalias !1445 ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %i.e, i64 48
   %i.p = load i32, ptr %i.o, align 8, !tbaa !157, !noalias !1445
   %i.q = ashr i32 %i.p, 1                         ; 4 uses
+  %6 = icmp sgt i32 %i.n, -1
+  tail call void @llvm.assume(i1 %6)
   %i.r = icmp ne i32 %i.q, 0
   tail call void @llvm.assume(i1 %i.r)
   %i.s = icmp sge i32 %i.q, %i.n
@@ -219,8 +223,6 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.v, label %.lr.ph, label %.loopexit
 
 .lr.ph:                                           ; preds = %bb.c
-  %4 = getelementptr inbounds nuw i8, ptr %i.e, i64 612
-  %5 = load i32, ptr %4, align 4, !tbaa !156, !noalias !1445 ; 2 uses
   %i.w = add nsw i32 %i.a, -2                     ; 2 uses
   %i.x = icmp samesign ult i32 %i.w, %i.n
   %i.y = zext nneg i32 %i.w to i64                ; 3 uses

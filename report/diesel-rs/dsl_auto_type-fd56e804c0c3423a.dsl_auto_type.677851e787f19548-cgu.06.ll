@@ -202,10 +202,11 @@ bb.c:                                             ; preds = %bb.a
   %.val14.i.i = load ptr, ptr %i.p, align 8, !alias.scope !1318, !noalias !1315, !nonnull !13, !align !12, !noundef !13
   %i.q = getelementptr i8, ptr %i.p, i64 8
   %.val15.i.i = load i8, ptr %i.q, align 8, !alias.scope !1318, !noalias !1315
-  %i.r = tail call noundef range(i8 -1, 2) i8 @_RNvXs4_NtCs91tTATF2stA_3syn8lifetimeNtB5_8LifetimeNtNtCscI6d9CVNmLh_4core3cmp3Ord3cmp(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %.val14.i.i, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.o), !noalias !1319
+  %i.r = tail call noundef range(i8 -1, 2) i8 @_RNvXs4_NtCs91tTATF2stA_3syn8lifetimeNtB5_8LifetimeNtNtCscI6d9CVNmLh_4core3cmp3Ord3cmp(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %.val14.i.i, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.o), !noalias !1319 ; 2 uses
   %i.s = icmp eq i8 %i.r, 0
-  %3 = icmp eq i8 %.val15.i.i, 1
-  %4 = select i1 %i.s, i1 %3, i1 false
+  %3 = add nsw i8 %.val15.i.i, -1
+  %spec.select.i.i.i.i = select i1 %i.s, i8 %3, i8 %i.r
+  %4 = icmp eq i8 %spec.select.i.i.i.i, 0
   br i1 %4, label %bb.e, label %.sink.split.i
 
 .lr.ph.i.i:                                       ; preds = %bb.c, %.lr.ph.i.i
@@ -248,10 +249,11 @@ bb.d:                                             ; preds = %bb.a
   %.val14.i15.i = load ptr, ptr %i.ak, align 8, !alias.scope !1320, !noalias !1315, !nonnull !13, !align !12, !noundef !13
   %i.al = getelementptr i8, ptr %i.ak, i64 8
   %.val15.i16.i = load i8, ptr %i.al, align 8, !alias.scope !1320, !noalias !1315
-  %i.am = tail call noundef range(i8 -1, 2) i8 @_RNvXsC_CsiD8eKn5yFCp_11proc_macro2NtB5_5IdentNtNtCscI6d9CVNmLh_4core3cmp3Ord3cmp(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %.val14.i15.i, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.aj), !noalias !1321
+  %i.am = tail call noundef range(i8 -1, 2) i8 @_RNvXsC_CsiD8eKn5yFCp_11proc_macro2NtB5_5IdentNtNtCscI6d9CVNmLh_4core3cmp3Ord3cmp(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %.val14.i15.i, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.aj), !noalias !1321 ; 2 uses
   %i.an = icmp eq i8 %i.am, 0
-  %5 = icmp eq i8 %.val15.i16.i, 1
-  %6 = select i1 %i.an, i1 %5, i1 false
+  %5 = add nsw i8 %.val15.i16.i, -1
+  %spec.select.i.i.i17.i = select i1 %i.an, i8 %5, i8 %i.am
+  %6 = icmp eq i8 %spec.select.i.i.i17.i, 0
   br i1 %6, label %bb.j, label %.sink.split.i
 
 .lr.ph.i7.i:                                      ; preds = %bb.d, %.lr.ph.i7.i

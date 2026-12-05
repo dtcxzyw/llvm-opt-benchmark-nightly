@@ -204,7 +204,7 @@ bb.a:
   %57 = alloca %"class.Imf_3_4::TypedAttribute.51", align 8 ; 7 uses
   %58 = alloca %"class.Imf_3_4::PreviewImage", align 8 ; 7 uses
   %59 = alloca %"class.std::vector.52", align 8   ; 12 uses
-  %60 = alloca %"class.std::__cxx11::basic_string", align 8 ; 15 uses
+  %60 = alloca %"class.std::__cxx11::basic_string", align 8 ; 16 uses
   %61 = alloca %"class.Imf_3_4::TypedAttribute.57", align 8 ; 7 uses
   %62 = alloca %"class.Imf_3_4::TypedAttribute.58", align 8 ; 7 uses
   %i.i = alloca i32, align 4                      ; 5 uses
@@ -238,7 +238,7 @@ bb.b:                                             ; preds = %bb.a
   %i.p = getelementptr inbounds nuw i8, ptr %63, i64 48
   %i.q = getelementptr inbounds nuw i8, ptr %63, i64 56
   %i.r = getelementptr inbounds nuw i8, ptr %59, i64 8
-  %i.s = getelementptr inbounds nuw i8, ptr %60, i64 16 ; 11 uses
+  %i.s = getelementptr inbounds nuw i8, ptr %60, i64 16 ; 12 uses
   %i.t = getelementptr inbounds nuw i8, ptr %60, i64 8 ; 6 uses
   %i.u = getelementptr inbounds nuw i8, ptr %59, i64 16
   %i.v = getelementptr inbounds nuw i8, ptr %44, i64 16
@@ -641,18 +641,22 @@ bb.hq:                                            ; preds = %bb.hp, %bb.ho, %._c
   %i.pk = getelementptr inbounds nuw [32 x i8], ptr %i.pj, i64 %indvars.iv ; 9 uses
   %i.pl = load ptr, ptr %i.pk, align 8, !tbaa !46 ; 6 uses
   %i.pm = getelementptr inbounds nuw i8, ptr %i.pk, i64 16 ; 4 uses
-  %66 = icmp eq ptr %i.pl, %i.pm
-  %67 = load ptr, ptr %60, align 8, !tbaa !46     ; 6 uses
-  %i.pn = icmp eq ptr %67, %i.s                   ; 2 uses
-  br i1 %66, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i
+  %i.pn = icmp eq ptr %i.pl, %i.pm
+  br i1 %i.pn, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i: ; preds = %bb.hq
-  br i1 %i.pn, label %bb.hr, label %.thread.i
+  %66 = getelementptr inbounds nuw i8, ptr %i.pk, i64 8
+  %67 = load ptr, ptr %60, align 8, !tbaa !46     ; 3 uses
+  %68 = icmp eq ptr %67, %i.s
+  br i1 %68, label %bb.hr, label %.thread.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i: ; preds = %bb.hq
-  br i1 %i.pn, label %bb.hr, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i
+  %69 = load ptr, ptr %60, align 8, !tbaa !46     ; 3 uses
+  %70 = icmp eq ptr %69, %i.s
+  br i1 %70, label %bb.hr, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i
 
 bb.hr:                                            ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i
+  %71 = phi ptr [ %69, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i ], [ %67, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i ] ; 3 uses
   %i.po = load i64, ptr %i.t, align 8, !tbaa !47  ; 3 uses
   %i.pp = icmp ult i64 %i.po, 16
   call void @llvm.assume(i1 %i.pp)
@@ -666,12 +670,12 @@ bb.hs:                                            ; preds = %bb.hr
   ]
 
 bb.ht:                                            ; preds = %bb.hs
-  %i.pq = load i8, ptr %67, align 1, !tbaa !26
+  %i.pq = load i8, ptr %71, align 1, !tbaa !26
   store i8 %i.pq, ptr %i.pl, align 1, !tbaa !26
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i
 
 bb.hu:                                            ; preds = %bb.hs
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.pl, ptr align 1 %67, i64 %i.po, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.pl, ptr align 1 %71, i64 %i.po, i1 false)
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i: ; preds = %bb.hu, %bb.ht, %bb.hs
@@ -685,17 +689,16 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i: ; p
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit
 
 .thread.i:                                        ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i
-  %68 = getelementptr inbounds nuw i8, ptr %i.pk, i64 8
   store ptr %67, ptr %i.pk, align 8, !tbaa !46
   %i.pv = load i64, ptr %i.t, align 8, !tbaa !47
-  store i64 %i.pv, ptr %68, align 8, !tbaa !47
+  store i64 %i.pv, ptr %66, align 8, !tbaa !47
   %i.pw = load i64, ptr %i.s, align 8, !tbaa !26
   store i64 %i.pw, ptr %i.pm, align 8, !tbaa !26
   br label %bb.hw
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i
   %i.px = load i64, ptr %i.pm, align 8, !tbaa !26
-  store ptr %67, ptr %i.pk, align 8, !tbaa !46
+  store ptr %69, ptr %i.pk, align 8, !tbaa !46
   %i.py = load i64, ptr %i.t, align 8, !tbaa !47
   %i.pz = getelementptr inbounds nuw i8, ptr %i.pk, i64 8
   store i64 %i.py, ptr %i.pz, align 8, !tbaa !47
@@ -714,7 +717,7 @@ bb.hw:                                            ; preds = %_ZNKSt7__cxx1112bas
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit: ; preds = %bb.hr, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i, %bb.hv, %bb.hw
-  %i.qb = phi ptr [ %.pre.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i ], [ %i.pl, %bb.hv ], [ %i.s, %bb.hw ], [ %67, %bb.hr ]
+  %i.qb = phi ptr [ %.pre.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i ], [ %i.pl, %bb.hv ], [ %i.s, %bb.hw ], [ %71, %bb.hr ]
   store i64 0, ptr %i.t, align 8, !tbaa !47
   store i8 0, ptr %i.qb, align 1, !tbaa !26
   %i.qc = load ptr, ptr %60, align 8, !tbaa !46   ; 2 uses

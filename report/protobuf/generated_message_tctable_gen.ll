@@ -205,10 +205,13 @@ bb.d:                                             ; preds = %bb.a, %_ZN4absl12lt
 define noundef zeroext i1 @_ZN6google8protobuf8internal33IsFieldTypeEligibleForFastParsingEPKNS0_15FieldDescriptorE(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #4 !guid !120 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 3
-  %i.b = load i8, ptr %i.a, align 1
-  %i.c = and i8 %i.b, 24
+  %i.b = load i8, ptr %i.a, align 1               ; 2 uses
+  %1 = and i8 %i.b, 16
+  %.not = icmp eq i8 %1, 0
+  %i.c = and i8 %i.b, 8
   %or.cond.a = icmp eq i8 %i.c, 0
-  br i1 %or.cond.a, label %bb.b, label %_ZNK6google8protobuf15FieldDescriptor21real_containing_oneofEv.exit
+  %or.cond = and i1 %.not, %or.cond.a
+  br i1 %or.cond, label %bb.b, label %_ZNK6google8protobuf15FieldDescriptor21real_containing_oneofEv.exit
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 56
@@ -611,10 +614,13 @@ bb.av:                                            ; preds = %_ZN6google8protobuf
   %.val.i = load i8, ptr %i.jb, align 1
   %i.jg = load ptr, ptr %i.je, align 8, !tbaa !111 ; 7 uses
   %i.jh = getelementptr inbounds nuw i8, ptr %i.jg, i64 3
-  %i.ji = load i8, ptr %i.jh, align 1
-  %i.jj = and i8 %i.ji, 24
+  %i.ji = load i8, ptr %i.jh, align 1             ; 2 uses
+  %14 = and i8 %i.ji, 16
+  %.not.i.i.i82 = icmp eq i8 %14, 0
+  %i.jj = and i8 %i.ji, 8
   %or.cond.a = icmp eq i8 %i.jj, 0
-  br i1 %or.cond.a, label %bb.aw, label %_ZN6google8protobuf8internal12_GLOBAL__N_129IsFieldEligibleForFastParsingERKNS1_17TailCallTableInfo14FieldEntryInfoERKNS3_12FieldOptionsERKNS3_14MessageOptionsE.exit.thread.i
+  %or.cond = and i1 %.not.i.i.i82, %or.cond.a
+  br i1 %or.cond, label %bb.aw, label %_ZN6google8protobuf8internal12_GLOBAL__N_129IsFieldEligibleForFastParsingERKNS1_17TailCallTableInfo14FieldEntryInfoERKNS3_12FieldOptionsERKNS3_14MessageOptionsE.exit.thread.i
 
 bb.aw:                                            ; preds = %bb.av
   %i.jk = getelementptr inbounds nuw i8, ptr %i.jg, i64 56

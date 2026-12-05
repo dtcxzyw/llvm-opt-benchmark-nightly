@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %_RNvXs2J_NtNtCskKLD
   %switch.selectcmp6.i.i.i = icmp eq i32 %spec.select.i.ph.i, 45
   %switch.select7.i.i.i = select i1 %switch.selectcmp6.i.i.i, i32 45, i32 95
   %.sroa.0.0.i.i.i = select i1 %or.cond5.i.i.i, i32 %spec.select.i.i.i, i32 %switch.select7.i.i.i
-  %i.ar = tail call i64 @_RNvXs6_NtNtCs9XvERIT2X68_9itertools8adaptors8coalesceINtB5_22DedupPred2CoalescePredNCNvMNtCs607s0NAIaWN_7segment9json_pathNtB1o_8JsonPath8filenames_0EINtB5_17CoalescePredicateccE13coalesce_pairB1q_(ptr noalias nofree noundef nonnull %i.c, i32 noundef range(i32 0, 1114112) %.sroa.01.0.i, i32 noundef range(i32 0, 1114112) %.sroa.0.0.i.i.i), !noalias !11195 ; 2 uses
+  %i.ar = tail call i64 @_RNvXs6_NtNtCs9XvERIT2X68_9itertools8adaptors8coalesceINtB5_22DedupPred2CoalescePredNCNvMNtCs607s0NAIaWN_7segment9json_pathNtB1o_8JsonPath8filenames_0EINtB5_17CoalescePredicateccE13coalesce_pairB1q_(ptr noalias nofree noundef nonnull %i.c, i32 noundef range(i32 0, 1114112) %.sroa.01.0.i, i32 noundef range(i32 0, 1114112) %.sroa.0.0.i.i.i), !noalias !11195 ; 3 uses
   %.sroa.04.0.extract.trunc.i.i.i = trunc i64 %i.ar to i32 ; 2 uses
   %.sroa.4.0.extract.shift.i.i.i = lshr i64 %i.ar, 32
   %.sroa.4.0.extract.trunc.i.i.i = trunc nuw i64 %.sroa.4.0.extract.shift.i.i.i to i32 ; 2 uses
@@ -213,6 +213,8 @@ bb.d:                                             ; preds = %_RNvXs2J_NtNtCskKLD
   br i1 %.not.i.i.i, label %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters3map12map_try_foldcccINtNtBa_6result6ResultccENCNvMNtCs607s0NAIaWN_7segment9json_pathNtB1w_8JsonPath8filename0NCNvXs0_NtNtCs9XvERIT2X68_9itertools8adaptors8coalesceINtB2B_10CoalesceByINtB4_3MapNtNtNtBa_3str4iter5CharsB1r_EINtB2B_22DedupPred2CoalescePredNCB1t_s_0ENtB2B_7NoCountENtNtNtB8_6traits8iterator8Iterator4next0E0B1y_.exit.i, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
+  %4 = icmp ult i64 %i.ar, 4785074604081152
+  tail call void @llvm.assume(i1 %4)
   %i.as = load ptr, ptr %3, align 8, !noalias !11195, !nonnull !5, !align !27, !noundef !5
   store i32 %.sroa.4.0.extract.trunc.i.i.i, ptr %i.as, align 4, !noalias !11195
   br label %_RINvYNtNtNtCskKLDkoKarTP_4core3str4iter5CharsNtNtNtNtB9_4iter6traits8iterator8Iterator8try_foldcNCINvNtNtBN_8adapters3map12map_try_foldcccINtNtB9_6result6ResultccENCNvMNtCs607s0NAIaWN_7segment9json_pathNtB2G_8JsonPath8filename0NCNvXs0_NtNtCs9XvERIT2X68_9itertools8adaptors8coalesceINtB3L_10CoalesceByINtB1B_3MapB3_B2B_EINtB3L_22DedupPred2CoalescePredNCB2D_s_0ENtB3L_7NoCountEBH_4next0E0B2c_EB2I_.exit

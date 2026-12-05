@@ -205,7 +205,7 @@ _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters5chain5ChainIN
   %.sroa.4.046.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %.pn7.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %_RNCINvNtNtNtCscI6d9CVNmLh_4core4iter8adapters6filter15filter_try_foldINtNtCs40k4W9msRzi_5alloc6borrow3CowNtNtNtCs1akgR21QTtx_7roaring6bitmap9container9ContainerEINtNtNtB1a_3vec13in_place_drop11InPlaceDropB1F_EINtNtBa_6result6ResultB2z_zENCINvNtB1J_8multiops16try_multi_or_refNtNtBa_7convert10InfallibleINtNtB6_3map3MapINtNtB6_10filter_map9FilterMapINtNtNtBa_5slice4iter4IterRNtNtCsbjTsVCnQnhv_12lance_select4mask16RowAddrSelectionENCNvMs4_B63_B61_9union_all0ENcNtIB3m_RNtB1J_13RoaringBitmapB4p_E2Ok0EEs0_0NCINvB4T_12map_try_foldB15_B1F_B2z_B3l_NCB3P_s1_0NCINvNtB2E_16in_place_collect24write_in_place_with_dropB1F_E0E0E0B65_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.ji, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters5chain5ChainINtNtBG_3map3MapINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterRNtNtCs1akgR21QTtx_7roaring6bitmap13RoaringBitmapENcNtINtNtB4_6result6ResultB2h_NtNtB4_7convert10InfallibleE2Ok0EIB1e_INtNtBG_10filter_map9FilterMapINtNtNtB4_5slice4iter4IterRNtNtCsbjTsVCnQnhv_12lance_select4mask16RowAddrSelectionENCNvMs4_B58_B56_9union_all0EB35_EEEB5a_.exit73.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ] ; 10 uses
   %.sroa.030.0.copyload.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = load i64, ptr %i.jn, align 8, !noalias !5954 ; 4 uses
   %.sroa.431.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.jn, i64 8
-  %.sroa.431.0.copyload.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = load ptr, ptr %.sroa.431.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !5954 ; 11 uses
+  %.sroa.431.0.copyload.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = load ptr, ptr %.sroa.431.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !5954 ; 12 uses
   %.sroa.5.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.jn, i64 16
   %.sroa.5.0.copyload.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = load i64, ptr %.sroa.5.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !5954 ; 4 uses
   %.sroa.6.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.jn, i64 24 ; 2 uses
@@ -232,7 +232,12 @@ default.unreachable.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %.con
   unreachable
 
 bb.cd:                                            ; preds = %.cont20.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
-  br i1 %.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %.cont16.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.sink.split, label %.cont16.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
+  br i1 %.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %.then.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %.cont16.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
+
+.then.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i:  ; preds = %bb.cd
+  %.sroa.gep7.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %.sroa.431.0.copyload.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, i64 24
+  %.then.val.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = load i64, ptr %.sroa.gep7.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !5954, !noundef !11
+  br label %.cont16.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
 
 bb.ce:                                            ; preds = %.cont20.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
   br i1 %.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %.cont16.thread35.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %.cont16.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
@@ -240,13 +245,13 @@ bb.ce:                                            ; preds = %.cont20.i.i.i.i.i.i
 bb.cf:                                            ; preds = %.cont20.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
   br i1 %.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %.cont16.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.sink.split, label %.cont16.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
 
-.cont16.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.sink.split: ; preds = %bb.cf, %bb.cd
+.cont16.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.sink.split: ; preds = %bb.cf
   %.sroa.gep.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %.sroa.431.0.copyload.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, i64 24
   %.then.val14.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = load i64, ptr %.sroa.gep.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !5954, !noundef !11
   br label %.cont16.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
 
-.cont16.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %.cont16.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.sink.split, %bb.cf, %bb.cd
-  %.sroa.0.0.in.in.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.6.0.copyload.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %bb.cd ], [ %.sroa.6.0.copyload.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %bb.cf ], [ %.then.val14.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.cont16.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.sink.split ]
+.cont16.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %bb.cf, %.cont16.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.sink.split, %bb.cd, %.then.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
+  %.sroa.0.0.in.in.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.6.0.copyload.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %bb.cd ], [ %.then.val.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.then.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.then.val14.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.cont16.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.sink.split ], [ %.sroa.6.0.copyload.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %bb.cf ]
   %.sroa.0.0.in.i.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq i64 %.sroa.0.0.in.in.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, 0
   br i1 %.sroa.0.0.in.i.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.cm, label %bb.cg
 
@@ -649,7 +654,7 @@ bb.e:                                             ; preds = %.lr.ph
 
 .lr.ph:                                           ; preds = %.preheader.i.i.i.i.i.i.i, %bb.e
   %.sroa.0.03.i.i.i.i.i.i.i.i.i304 = phi ptr [ %i.bo, %bb.e ], [ %i.bi, %.preheader.i.i.i.i.i.i.i ] ; 2 uses
-  %.sroa.8.0.i.i.i.i.i.i.i.i.i303 = phi i64 [ %i.bp, %bb.e ], [ 0, %.preheader.i.i.i.i.i.i.i ] ; 2 uses
+  %.sroa.8.0.i.i.i.i.i.i.i.i.i303 = phi i64 [ %i.bp, %bb.e ], [ 0, %.preheader.i.i.i.i.i.i.i ] ; 3 uses
   %.val6.i.i.i.i.i.i.i.i.i = load i32, ptr %.sroa.0.03.i.i.i.i.i.i.i.i.i304, align 4, !noalias !7133, !noundef !11
   %i.br = call noundef range(i8 -1, 2) i8 @llvm.ucmp.i8.i32(i32 %.val16.i.i.i.i, i32 %.val6.i.i.i.i.i.i.i.i.i)
   switch i8 %i.br, label %bb.f [
@@ -676,6 +681,8 @@ bb.g:                                             ; preds = %._crit_edge305
   br label %.preheader.i.i.i.i.i.i.i
 
 bb.h:                                             ; preds = %.lr.ph
+  %2 = icmp samesign ult i64 %.sroa.8.0.i.i.i.i.i.i.i.i.i303, 11
+  call void @llvm.assume(i1 %2)
   %i.by = icmp eq i64 %.sroa.8.0.ph.i.i.i.i, 0
   br i1 %i.by, label %bb.i, label %bb.j
 

@@ -34,7 +34,7 @@ define hidden { i64, i64 } @_RINvNtCsfNFcxEHTA3o_9rand_core5impls15fill_via_chun
 bb.a:
   %i.a = alloca [4 x i8], align 4                 ; 4 uses
   %i.b = alloca [4 x i8], align 4                 ; 4 uses
-  %i.c = and i64 %3, 9223372036854775804
+  %i.c = and i64 %3, 9223372036854775804          ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 %i.c
   %i.e = and i64 %3, 3                            ; 4 uses
   %i.f = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %1 ; 2 uses
@@ -44,11 +44,13 @@ bb.a:
   br i1 %.not.i.i, label %.loopexit, label %_RNvXs0_NtNtNtCsgxBkk5gSRhY_4core4iter6traits8iteratorQINtNtNtBb_5slice4iter14ChunksExactMuthENtB5_8Iterator4nextCs54uEYnqmHDA_13signal_crypto.exit.i.i
 
 _RNvXs0_NtNtNtCsgxBkk5gSRhY_4core4iter6traits8iteratorQINtNtNtBb_5slice4iter14ChunksExactMuthENtB5_8Iterator4nextCs54uEYnqmHDA_13signal_crypto.exit.i.i: ; preds = %bb.a, %_RNvXs0_NtNtNtCsgxBkk5gSRhY_4core4iter6traits8iteratorQINtNtNtBb_5slice4iter14ChunksExactMuthENtB5_8Iterator4nextCs54uEYnqmHDA_13signal_crypto.exit.i.i
+  %.sroa.1024.0 = phi i64 [ %4, %_RNvXs0_NtNtNtCsgxBkk5gSRhY_4core4iter6traits8iteratorQINtNtNtBb_5slice4iter14ChunksExactMuthENtB5_8Iterator4nextCs54uEYnqmHDA_13signal_crypto.exit.i.i ], [ %i.c, %bb.a ]
   %.sroa.7.0 = phi ptr [ %i.i, %_RNvXs0_NtNtNtCsgxBkk5gSRhY_4core4iter6traits8iteratorQINtNtNtBb_5slice4iter14ChunksExactMuthENtB5_8Iterator4nextCs54uEYnqmHDA_13signal_crypto.exit.i.i ], [ %2, %bb.a ] ; 2 uses
   %.sroa.0.029 = phi ptr [ %i.k, %_RNvXs0_NtNtNtCsgxBkk5gSRhY_4core4iter6traits8iteratorQINtNtNtBb_5slice4iter14ChunksExactMuthENtB5_8Iterator4nextCs54uEYnqmHDA_13signal_crypto.exit.i.i ], [ %0, %bb.a ] ; 3 uses
   %.sroa.01.04.i.i = phi i64 [ %i.h, %_RNvXs0_NtNtNtCsgxBkk5gSRhY_4core4iter6traits8iteratorQINtNtNtBb_5slice4iter14ChunksExactMuthENtB5_8Iterator4nextCs54uEYnqmHDA_13signal_crypto.exit.i.i ], [ 0, %bb.a ]
   %i.h = add nuw nsw i64 %.sroa.01.04.i.i, 1      ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %.sroa.7.0, i64 4
+  %4 = add nsw i64 %.sroa.1024.0, -4
   %i.j = icmp ne ptr %.sroa.0.029, %i.f
   call void @llvm.assume(i1 %i.j)
   %i.k = getelementptr inbounds nuw i8, ptr %.sroa.0.029, i64 4 ; 2 uses

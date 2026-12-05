@@ -122,7 +122,7 @@ _ZN4absl12lts_2025051212log_internal9DieIfNullIRKPN6google8protobuf2io7PrinterEE
   br i1 %.not31, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZN4absl12lts_2025051212log_internal9DieIfNullIRKPN6google8protobuf2io7PrinterEEET_PKciSC_OSA_.exit
-  %i.j = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 7 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 8 uses
   %i.k = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %4, i64 8
   %.sroa.4.0..sroa_idx.i.i.i.i11 = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
@@ -188,7 +188,13 @@ bb.h:                                             ; preds = %bb.g
           cleanup                                 ; 2 uses
   %i.ad = load ptr, ptr %6, align 8, !tbaa !37, !alias.scope !64 ; 2 uses
   %i.ae = icmp eq ptr %i.ad, %i.j
-  br i1 %i.ae, label %.body9, label %.body9.sink.split
+  br i1 %i.ae, label %.body9, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
+
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i: ; preds = %bb.h
+  %7 = load i64, ptr %i.j, align 8, !tbaa !32, !alias.scope !64
+  %8 = add i64 %7, 1
+  call void @_ZdlPvm(ptr noundef %i.ad, i64 noundef %8) #22
+  br label %.body9
 
 bb.i:                                             ; preds = %bb.g
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #20, !noalias !64
@@ -247,16 +253,14 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.m,
   %.not = icmp eq ptr %i.aw, %i.i
   br i1 %.not, label %._crit_edge, label %bb.g
 
-.body9.sink.split:                                ; preds = %.body12, %bb.h
-  %.sink = phi ptr [ %i.ad, %bb.h ], [ %i.ai, %.body12 ]
-  %.pn.ph = phi { ptr, i32 } [ %i.ac, %bb.h ], [ %i.ah, %.body12 ]
+.body9.sink.split:                                ; preds = %.body12
   %i.ax = load i64, ptr %i.j, align 8, !tbaa !32
   %i.ay = add i64 %i.ax, 1
-  call void @_ZdlPvm(ptr noundef %.sink, i64 noundef %i.ay) #22
+  call void @_ZdlPvm(ptr noundef %i.ai, i64 noundef %i.ay) #22
   br label %.body9
 
-.body9:                                           ; preds = %.body9.sink.split, %.body12, %bb.h
-  %.pn = phi { ptr, i32 } [ %i.ac, %bb.h ], [ %i.ah, %.body12 ], [ %.pn.ph, %.body9.sink.split ]
+.body9:                                           ; preds = %.body12, %bb.h, %.body9.sink.split, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
+  %.pn = phi { ptr, i32 } [ %i.ac, %bb.h ], [ %i.ah, %.body9.sink.split ], [ %i.ac, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i ], [ %i.ah, %.body12 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #20
   br label %.body
 

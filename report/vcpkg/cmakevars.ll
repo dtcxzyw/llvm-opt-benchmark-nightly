@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %bb.g, %.noexc.i.i.i
 
 bb.i:                                             ; preds = %"_ZN5vcpkg4Util6filterINS_4SpanIKNS_11PackageSpecEEEZNKS_9CMakeVars12_GLOBAL__N_123TripletCMakeVarProvider18load_dep_info_varsES5_NS_7TripletEE3$_0EESt6vectorINSt5decayIDTdecldtclsr3stdE7declvalIRKT_EE5beginEEE4typeESaISI_EESF_T0_.exit"
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #21
-  %i.ag = getelementptr inbounds nuw i8, ptr %18, i64 16 ; 7 uses
+  %i.ag = getelementptr inbounds nuw i8, ptr %18, i64 16 ; 8 uses
   store ptr %i.ag, ptr %18, align 8, !tbaa !37, !alias.scope !254
   %i.ah = getelementptr inbounds nuw i8, ptr %18, i64 8 ; 2 uses
   store i64 0, ptr %i.ah, align 8, !tbaa !41, !alias.scope !254
@@ -227,7 +227,13 @@ _ZN5vcpkg7Strings6appendIJNS_11PackageSpecEEEERNSt7__cxx1112basic_stringIcSt11ch
           cleanup                                 ; 2 uses
   %i.ak = load ptr, ptr %18, align 8, !tbaa !40, !alias.scope !254 ; 2 uses
   %i.al = icmp eq ptr %i.ak, %i.ag
-  br i1 %i.al, label %.body, label %.body.sink.split
+  br i1 %i.al, label %.body, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
+
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i: ; preds = %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+  %26 = load i64, ptr %i.ag, align 8, !tbaa !42, !alias.scope !254
+  %27 = add i64 %26, 1
+  call void @_ZdlPvm(ptr noundef %i.ak, i64 noundef %27) #24
+  br label %.body
 
 bb.j:                                             ; preds = %_ZN5vcpkg7Strings6appendIJNS_11PackageSpecEEEERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_DpRKT_.exit.i.i
   %i.am = load i64, ptr %i.ah, align 8, !tbaa !41, !alias.scope !254
@@ -630,16 +636,14 @@ bb.an:                                            ; preds = %_ZN5vcpkg7Strings4j
   %i.er = icmp eq ptr %i.eq, %i.ag
   br i1 %i.er, label %.body, label %.body.sink.split
 
-.body.sink.split:                                 ; preds = %bb.an, %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-  %.sink = phi ptr [ %i.ak, %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %i.eq, %bb.an ]
-  %.pn.ph = phi { ptr, i32 } [ %lpad.loopexit.split-lp143, %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %i.ep, %bb.an ]
+.body.sink.split:                                 ; preds = %bb.an
   %i.es = load i64, ptr %i.ag, align 8, !tbaa !42
   %i.et = add i64 %i.es, 1
-  call void @_ZdlPvm(ptr noundef %.sink, i64 noundef %i.et) #24
+  call void @_ZdlPvm(ptr noundef %i.eq, i64 noundef %i.et) #24
   br label %.body
 
-.body:                                            ; preds = %.body.sink.split, %bb.an, %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-  %.pn = phi { ptr, i32 } [ %lpad.loopexit.split-lp143, %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %i.ep, %bb.an ], [ %.pn.ph, %.body.sink.split ]
+.body:                                            ; preds = %bb.an, %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %.body.sink.split, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
+  %.pn = phi { ptr, i32 } [ %lpad.loopexit.split-lp143, %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %i.ep, %.body.sink.split ], [ %lpad.loopexit.split-lp143, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i ], [ %i.ep, %bb.an ]
   call void @llvm.lifetime.end.p0(ptr nonnull %18) #21
   br label %bb.bf
 

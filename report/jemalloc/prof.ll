@@ -89,6 +89,9 @@ atomic_load_p.exit:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
 define hidden noalias noundef ptr @je_prof_tctx_create(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #3 {
 bb.a:
+  %1 = getelementptr i8, ptr %0, i64 920
+  %.val = load i8, ptr %1, align 8, !tbaa !25
+  %2 = icmp ult i8 %.val, 3                       ; 0 uses
   ret ptr null
 }
 
@@ -165,9 +168,9 @@ bb.d:                                             ; preds = %bb.c
   br label %prof_thr_uid_alloc.exit
 
 prof_thr_uid_alloc.exit:                          ; preds = %bb.c, %bb.d
-  %i.g = load i64, ptr @next_thr_uid, align 8, !tbaa !25 ; 2 uses
+  %i.g = load i64, ptr @next_thr_uid, align 8, !tbaa !26 ; 2 uses
   %i.h = add i64 %i.g, 1
-  store i64 %i.h, ptr @next_thr_uid, align 8, !tbaa !25
+  store i64 %i.h, ptr @next_thr_uid, align 8, !tbaa !26
   store atomic i8 0, ptr getelementptr inbounds nuw (i8, ptr @next_thr_uid_mtx, i64 64) monotonic, align 8
   %i.i = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @next_thr_uid_mtx, i64 72)) #9 ; 0 uses
   %i.j = tail call i32 @pthread_mutex_trylock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @prof_thread_active_init_mtx, i64 72)) #9
@@ -251,12 +254,12 @@ define hidden ptr @je_prof_tdata_reinit(ptr noundef %0, ptr noundef %1) local_un
 bb.a:
   %i.a = alloca [16 x i8], align 16               ; 4 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.c = load i64, ptr %i.b, align 8, !tbaa !33
+  %i.c = load i64, ptr %i.b, align 8, !tbaa !34
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.e = load i64, ptr %i.d, align 8, !tbaa !34
+  %i.e = load i64, ptr %i.d, align 8, !tbaa !35
   %i.f = add i64 %i.e, 1
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 116
-  %i.h = load i8, ptr %i.g, align 4, !tbaa !35, !range !23, !noundef !24
+  %i.h = load i8, ptr %i.g, align 4, !tbaa !36, !range !23, !noundef !24
   %i.i = trunc nuw i8 %i.h to i1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 96
@@ -576,15 +579,16 @@ attributes #9 = { nounwind }
 !22 = !{!21, !21, i64 0}
 !23 = !{i8 0, i8 2}
 !24 = !{}
-!25 = !{!12, !12, i64 0}
-!26 = !{!"p1 _ZTS14malloc_mutex_s", !15, i64 0}
-!27 = !{!"p1 _ZTS12prof_tdata_s", !15, i64 0}
-!28 = !{!"", !27, i64 0, !27, i64 8}
-!29 = !{!"", !12, i64 0, !12, i64 8, !9, i64 16, !9, i64 20, !15, i64 24, !15, i64 32, !15, i64 40}
-!30 = !{!"prof_cnt_s", !12, i64 0, !12, i64 8, !12, i64 16, !12, i64 24, !12, i64 32, !12, i64 40, !12, i64 48, !12, i64 56}
-!31 = !{!"any p2 pointer", !15, i64 0}
-!32 = !{!"prof_tdata_s", !26, i64 0, !12, i64 8, !12, i64 16, !28, i64 24, !12, i64 40, !29, i64 48, !8, i64 96, !21, i64 112, !21, i64 113, !21, i64 114, !21, i64 115, !21, i64 116, !21, i64 117, !21, i64 118, !30, i64 120, !31, i64 184}
-!33 = !{!32, !12, i64 8}
-!34 = !{!32, !12, i64 16}
-!35 = !{!32, !21, i64 116}
+!25 = !{!8, !8, i64 0}
+!26 = !{!12, !12, i64 0}
+!27 = !{!"p1 _ZTS14malloc_mutex_s", !15, i64 0}
+!28 = !{!"p1 _ZTS12prof_tdata_s", !15, i64 0}
+!29 = !{!"", !28, i64 0, !28, i64 8}
+!30 = !{!"", !12, i64 0, !12, i64 8, !9, i64 16, !9, i64 20, !15, i64 24, !15, i64 32, !15, i64 40}
+!31 = !{!"prof_cnt_s", !12, i64 0, !12, i64 8, !12, i64 16, !12, i64 24, !12, i64 32, !12, i64 40, !12, i64 48, !12, i64 56}
+!32 = !{!"any p2 pointer", !15, i64 0}
+!33 = !{!"prof_tdata_s", !27, i64 0, !12, i64 8, !12, i64 16, !29, i64 24, !12, i64 40, !30, i64 48, !8, i64 96, !21, i64 112, !21, i64 113, !21, i64 114, !21, i64 115, !21, i64 116, !21, i64 117, !21, i64 118, !31, i64 120, !32, i64 184}
+!34 = !{!33, !12, i64 8}
+!35 = !{!33, !12, i64 16}
+!36 = !{!33, !21, i64 116}
 end_hunk_0

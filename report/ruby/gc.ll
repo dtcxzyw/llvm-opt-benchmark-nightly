@@ -205,7 +205,7 @@ bb.a:
   br i1 %i.f, label %bb.ai, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.g = inttoptr i64 %0 to ptr                   ; 20 uses
+  %i.g = inttoptr i64 %0 to ptr                   ; 21 uses
   %i.h = load i64, ptr %i.g, align 8, !tbaa !622  ; 9 uses
   %i.i = trunc i64 %i.h to i32
   %i.j = and i32 %i.i, 31                         ; 2 uses
@@ -282,6 +282,9 @@ bb.h:                                             ; preds = %RCLASS_PRIME_CLASSE
   br i1 %.not.i.i, label %.split.i.i, label %bb.i
 
 .split.i.i:                                       ; preds = %bb.h
+  %1 = load i64, ptr %i.g, align 8, !tbaa !622
+  %2 = and i64 %1, 65536
+  %.not.i.i.i.i.i = icmp eq i64 %2, 0             ; 0 uses
   %i.y = getelementptr i8, ptr %i.g, i64 24
   br label %RICLASS_OWNS_M_TBL_P.exit
 
@@ -638,7 +641,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 define internal fastcc ptr @RCLASS_EXT_READABLE(i64 noundef %0) unnamed_addr #6 !guid !1022 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 4 uses
-  %i.b = inttoptr i64 %0 to ptr                   ; 7 uses
+  %i.b = inttoptr i64 %0 to ptr                   ; 8 uses
   %i.c = load i64, ptr %i.b, align 8, !tbaa !622
   %i.d = and i64 %i.c, 65536
   %.not.i = icmp eq i64 %i.d, 0
@@ -660,6 +663,9 @@ bb.b:                                             ; preds = %RCLASS_PRIME_CLASSE
   br i1 %.not, label %.split, label %bb.c
 
 .split:                                           ; preds = %bb.b
+  %1 = load i64, ptr %i.b, align 8, !tbaa !622
+  %2 = and i64 %1, 65536
+  %.not.i.i.i = icmp eq i64 %2, 0                 ; 0 uses
   %i.j = getelementptr i8, ptr %i.b, i64 24
   br label %bb.g
 

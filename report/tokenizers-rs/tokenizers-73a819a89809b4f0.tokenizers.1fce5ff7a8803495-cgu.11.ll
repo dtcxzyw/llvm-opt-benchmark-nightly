@@ -205,10 +205,11 @@ bb.ak:                                            ; preds = %bb.ab, %bb.aa, %bb.
 
 bb.al:                                            ; preds = %bb.ak
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !320
+  %.not = xor i1 %i.dn, true
   %i.do = load i64, ptr %i.at, align 8
-  %2 = icmp ne i64 %i.do, 0
-  %or.cond.not = select i1 %i.dn, i1 true, i1 %2
-  br i1 %or.cond.not, label %bb.ac, label %.invoke.i
+  %2 = icmp eq i64 %i.do, 0
+  %or.cond.not = select i1 %.not, i1 %2, i1 false
+  br i1 %or.cond.not, label %.invoke.i, label %bb.ac
 
 bb.am:                                            ; preds = %bb.aj, %bb.ai, %bb.ag, %bb.af
   %.sroa.0.05.i9.i = phi i64 [ 1, %bb.af ], [ 2, %bb.ag ], [ 3, %bb.ai ], [ 4, %bb.aj ]
