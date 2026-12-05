@@ -205,7 +205,7 @@ imdct_step3_inner_s_loop.exit.loopexit:           ; preds = %bb.s
   %i.tl = getelementptr inbounds i8, ptr %.pn416474, i64 -8 ; 2 uses
   %i.tm = load <2 x float>, ptr %.0386473, align 4, !tbaa !64 ; 2 uses
   %i.tn = load <2 x float>, ptr %i.tl, align 4, !tbaa !64 ; 2 uses
-  %i.to = fsub <2 x float> %i.tm, %i.tn           ; 2 uses
+  %i.to = fsub <2 x float> %i.tm, %i.tn           ; 3 uses
   %i.tp = fadd <2 x float> %i.tm, %i.tn           ; 3 uses
   %i.tq = shufflevector <2 x float> %i.to, <2 x float> %i.tp, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.tr = load <2 x float>, ptr %.0387472, align 4, !tbaa !64 ; 2 uses
@@ -215,11 +215,11 @@ imdct_step3_inner_s_loop.exit.loopexit:           ; preds = %bb.s
   %i.tv = fmul <2 x float> %i.tt, %i.tu
   %i.tw = shufflevector <2 x float> %i.tr, <2 x float> poison, <2 x i32> <i32 1, i32 1>
   %i.tx = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.tw, <2 x float> %i.tq, <2 x float> %i.tv) ; 3 uses
-  %i.ty = shufflevector <2 x float> %i.tp, <2 x float> %i.to, <2 x i32> <i32 0, i32 3> ; 3 uses
+  %i.ty = shufflevector <2 x float> %i.tp, <2 x float> %i.to, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.tz = fadd <2 x float> %i.ty, %i.tx
   store <2 x float> %i.tz, ptr %.0386473, align 4, !tbaa !64
   %i.ua = shufflevector <2 x float> %i.ty, <2 x float> %i.tx, <2 x i32> <i32 0, i32 3>
-  %i.ub = shufflevector <2 x float> %i.tx, <2 x float> %i.ty, <2 x i32> <i32 0, i32 3>
+  %i.ub = shufflevector <2 x float> %i.tx, <2 x float> %i.to, <2 x i32> <i32 0, i32 3>
   %i.uc = fsub <2 x float> %i.ua, %i.ub
   store <2 x float> %i.uc, ptr %i.tl, align 4, !tbaa !64
   %i.ud = getelementptr inbounds nuw i8, ptr %.0386473, i64 8 ; 2 uses

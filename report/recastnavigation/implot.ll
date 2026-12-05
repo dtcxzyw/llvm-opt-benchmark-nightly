@@ -205,9 +205,9 @@ bb.p:                                             ; preds = %_ZN6ImPlotL8FitPoin
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #31
   %i.cs = shufflevector <2 x float> %i.cm, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1> ; 2 uses
   %i.ct = insertelement <4 x float> poison, float %i.ce, i64 0
-  %i.cu = shufflevector <4 x float> %i.ct, <4 x float> poison, <4 x i32> <i32 poison, i32 poison, i32 0, i32 0>
-  %i.cv = shufflevector <4 x float> %i.cs, <4 x float> %i.cu, <4 x i32> <i32 0, i32 1, i32 6, i32 7> ; 3 uses
-  %i.cw = shufflevector <4 x float> %i.cs, <4 x float> %i.cv, <4 x i32> <i32 6, i32 6, i32 0, i32 1> ; 2 uses
+  %i.cu = shufflevector <4 x float> %i.ct, <4 x float> poison, <4 x i32> <i32 poison, i32 poison, i32 0, i32 0> ; 2 uses
+  %i.cv = shufflevector <4 x float> %i.cs, <4 x float> %i.cu, <4 x i32> <i32 0, i32 1, i32 6, i32 7> ; 2 uses
+  %i.cw = shufflevector <4 x float> %i.cs, <4 x float> %i.cu, <4 x i32> <i32 6, i32 6, i32 0, i32 1> ; 2 uses
   %i.cx = fsub <4 x float> %i.cv, %i.cw
   %i.cy = fadd <4 x float> %i.cv, %i.cw
   %i.cz = shufflevector <4 x float> %i.cx, <4 x float> %i.cy, <4 x i32> <i32 0, i32 1, i32 6, i32 7>

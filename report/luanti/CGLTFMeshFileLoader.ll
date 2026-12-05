@@ -205,9 +205,9 @@ bb.a:
   %i.co = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.cn, <4 x float> zeroinitializer, <4 x float> %i.cm) ; 2 uses
   %i.cp = shufflevector <2 x float> %i.x, <2 x float> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
   %i.cq = shufflevector <4 x float> %i.cp, <4 x float> <float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float poison>, <4 x i32> <i32 4, i32 5, i32 6, i32 1> ; 2 uses
-  %i.cr = fmul <4 x float> %i.cq, %i.as
+  %i.cr = fmul <4 x float> %i.cq, %i.as           ; 2 uses
   %i.cs = fadd <4 x float> %i.cq, %i.as           ; 2 uses
-  %i.ct = shufflevector <4 x float> %i.cr, <4 x float> %i.cs, <4 x i32> <i32 0, i32 1, i32 2, i32 7> ; 2 uses
+  %i.ct = shufflevector <4 x float> %i.cr, <4 x float> %i.cs, <4 x i32> <i32 0, i32 1, i32 2, i32 7>
   %i.cu = fmul float %i.bn, 0.000000e+00          ; 2 uses
   %i.cv = shufflevector <2 x float> %i.x, <2 x float> <float poison, float -0.000000e+00>, <4 x i32> <i32 1, i32 1, i32 1, i32 3>
   %i.cw = insertelement <4 x float> poison, float %i.aq, i64 2
@@ -229,7 +229,7 @@ bb.a:
   %i.dl = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.dk, <4 x float> zeroinitializer, <4 x float> %i.dj)
   store <4 x float> %i.dl, ptr %i.de, align 4, !tbaa !412, !alias.scope !964
   %i.dm = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.dn = insertelement <4 x float> %i.ct, float %i.cu, i64 3
+  %i.dn = insertelement <4 x float> %i.cr, float %i.cu, i64 3
   %i.do = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.df, <4 x float> zeroinitializer, <4 x float> %i.dn) ; 2 uses
   %i.dp = fsub <4 x float> %i.do, %i.di
   %i.dq = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.dk, <4 x float> zeroinitializer, <4 x float> %i.dp)

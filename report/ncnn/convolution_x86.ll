@@ -205,9 +205,9 @@ _ZL13activation_ssfiRKN4ncnn3MatE.exit629.thread2997: ; preds = %.preheader2570.
   %i.eis = insertelement <8 x float> poison, float %.11896.43177, i64 4
   %i.eit = shufflevector <2 x float> %i.ein, <2 x float> poison, <8 x i32> <i32 0, i32 1, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.eiu = shufflevector <8 x float> %i.eis, <8 x float> %i.eit, <8 x i32> <i32 poison, i32 poison, i32 poison, i32 poison, i32 4, i32 8, i32 9, i32 poison>
-  %i.eiv = insertelement <8 x float> %i.eiu, float %.01895.7, i64 7
+  %i.eiv = insertelement <8 x float> %i.eiu, float %.01895.7, i64 7 ; 2 uses
   %i.eiw = shufflevector <4 x float> %i.eic, <4 x float> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 poison, i32 poison, i32 poison, i32 poison> ; 2 uses
-  %i.eix = shufflevector <8 x float> %i.eiw, <8 x float> %i.eiv, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 12, i32 13, i32 14, i32 15> ; 2 uses
+  %i.eix = shufflevector <8 x float> %i.eiw, <8 x float> %i.eiv, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 12, i32 13, i32 14, i32 15>
   br i1 %i.eir, label %bb.cj, label %_ZL13activation_ssfiRKN4ncnn3MatE.exit629.7
 
 _ZL13activation_ssfiRKN4ncnn3MatE.exit629.thread3006: ; preds = %.preheader2570.preheader
@@ -447,7 +447,7 @@ bb.ci:                                            ; preds = %bb.ch
   br label %_ZL13activation_ssfiRKN4ncnn3MatE.exit629.7
 
 bb.cj:                                            ; preds = %_ZL13activation_ssfiRKN4ncnn3MatE.exit629.thread2997
-  %i.eot = insertelement <8 x float> %i.eix, float %i.eip, i64 7
+  %i.eot = insertelement <8 x float> %i.eiv, float %i.eip, i64 7
   %i.eou = shufflevector <8 x float> %i.eiw, <8 x float> %i.eot, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 12, i32 13, i32 14, i32 15>
   br label %_ZL13activation_ssfiRKN4ncnn3MatE.exit629.7
 

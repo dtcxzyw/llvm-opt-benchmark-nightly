@@ -205,7 +205,7 @@ bb.v:                                             ; preds = %bb.u
   %i.jv = insertelement <4 x i1> poison, i1 %i.jt, i64 0
   %i.jw = shufflevector <4 x i1> %i.jv, <4 x i1> poison, <4 x i32> zeroinitializer
   %i.jx = shufflevector <2 x float> %i.iq, <2 x float> %i.jb, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
-  %9 = shufflevector <2 x float> %i.jb, <2 x float> %i.iq, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
+  %9 = shufflevector <2 x float> %i.iq, <2 x float> %i.jb, <4 x i32> <i32 2, i32 3, i32 0, i32 1>
   %i.jy = select <4 x i1> %i.jw, <4 x float> %i.jx, <4 x float> %9
   store <4 x float> %i.jy, ptr %i.jr, align 8, !tbaa !30
   store i32 %.49.i.i140, ptr %i.ju, align 8, !tbaa !121
@@ -433,7 +433,7 @@ bb.af:                                            ; preds = %bb.ae
   %i.oa = insertelement <4 x i1> poison, i1 %i.ny, i64 0
   %i.ob = shufflevector <4 x i1> %i.oa, <4 x i1> poison, <4 x i32> zeroinitializer
   %i.oc = shufflevector <2 x float> %i.nf, <2 x float> %i.ng, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
-  %10 = shufflevector <2 x float> %i.ng, <2 x float> %i.nf, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
+  %10 = shufflevector <2 x float> %i.nf, <2 x float> %i.ng, <4 x i32> <i32 2, i32 3, i32 0, i32 1>
   %i.od = select <4 x i1> %i.ob, <4 x float> %i.oc, <4 x float> %10
   store <4 x float> %i.od, ptr %i.nw, align 8, !tbaa !30
   store i32 %.49.i.i154, ptr %i.nz, align 8, !tbaa !121
@@ -606,7 +606,7 @@ bb.am:                                            ; preds = %bb.al
   %i.rk = insertelement <4 x i1> poison, i1 %i.ri, i64 0
   %i.rl = shufflevector <4 x i1> %i.rk, <4 x i1> poison, <4 x i32> zeroinitializer
   %i.rm = shufflevector <2 x float> %i.ql, <2 x float> %i.qq, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
-  %11 = shufflevector <2 x float> %i.qq, <2 x float> %i.ql, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
+  %11 = shufflevector <2 x float> %i.ql, <2 x float> %i.qq, <4 x i32> <i32 2, i32 3, i32 0, i32 1>
   %i.rn = select <4 x i1> %i.rl, <4 x float> %i.rm, <4 x float> %11
   store <4 x float> %i.rn, ptr %i.rg, align 8, !tbaa !30
   store i32 %.49.i120.i, ptr %i.rj, align 8, !tbaa !121
@@ -773,7 +773,7 @@ bb.at:                                            ; preds = %bb.as
   %i.uo = insertelement <4 x i1> poison, i1 %i.um, i64 0
   %i.up = shufflevector <4 x i1> %i.uo, <4 x i1> poison, <4 x i32> zeroinitializer
   %i.uq = shufflevector <2 x float> %i.ts, <2 x float> %i.tu, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
-  %12 = shufflevector <2 x float> %i.tu, <2 x float> %i.ts, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
+  %12 = shufflevector <2 x float> %i.ts, <2 x float> %i.tu, <4 x i32> <i32 2, i32 3, i32 0, i32 1>
   %i.ur = select <4 x i1> %i.up, <4 x float> %i.uq, <4 x float> %12
   store <4 x float> %i.ur, ptr %i.uk, align 8, !tbaa !30
   store i32 %.49.i.i169, ptr %i.un, align 8, !tbaa !121
@@ -1157,7 +1157,7 @@ bb.bh:                                            ; preds = %bb.bg
   %i.abv = insertelement <4 x i1> poison, i1 %i.abt, i64 0
   %i.abw = shufflevector <4 x i1> %i.abv, <4 x i1> poison, <4 x i32> zeroinitializer
   %i.abx = shufflevector <2 x float> %i.aaz, <2 x float> %i.yt, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
-  %13 = shufflevector <2 x float> %i.yt, <2 x float> %i.aaz, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
+  %13 = shufflevector <2 x float> %i.aaz, <2 x float> %i.yt, <4 x i32> <i32 2, i32 3, i32 0, i32 1>
   %i.aby = select <4 x i1> %i.abw, <4 x float> %i.abx, <4 x float> %13
   %i.abz = shufflevector <4 x float> %i.aby, <4 x float> poison, <4 x i32> <i32 2, i32 3, i32 0, i32 1>
   store <4 x float> %i.abz, ptr %i.abr, align 8, !tbaa !30
@@ -1338,7 +1338,7 @@ bb.bo:                                            ; preds = %bb.bn
   %i.afk = insertelement <4 x i1> poison, i1 %i.afi, i64 0
   %i.afl = shufflevector <4 x i1> %i.afk, <4 x i1> poison, <4 x i32> zeroinitializer
   %i.afm = shufflevector <2 x float> %i.aeo, <2 x float> %i.aci, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
-  %14 = shufflevector <2 x float> %i.aci, <2 x float> %i.aeo, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
+  %14 = shufflevector <2 x float> %i.aeo, <2 x float> %i.aci, <4 x i32> <i32 2, i32 3, i32 0, i32 1>
   %i.afn = select <4 x i1> %i.afl, <4 x float> %i.afm, <4 x float> %14
   %i.afo = shufflevector <4 x float> %i.afn, <4 x float> poison, <4 x i32> <i32 2, i32 3, i32 0, i32 1>
   store <4 x float> %i.afo, ptr %i.afg, align 8, !tbaa !30
@@ -1597,7 +1597,7 @@ bb.i:                                             ; preds = %bb.h
   %i.ea = insertelement <4 x i1> poison, i1 %i.dy, i64 0
   %i.eb = shufflevector <4 x i1> %i.ea, <4 x i1> poison, <4 x i32> zeroinitializer
   %i.ec = shufflevector <2 x float> %i.bx, <2 x float> %i.dd, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
-  %8 = shufflevector <2 x float> %i.dd, <2 x float> %i.bx, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
+  %8 = shufflevector <2 x float> %i.bx, <2 x float> %i.dd, <4 x i32> <i32 2, i32 3, i32 0, i32 1>
   %i.ed = select <4 x i1> %i.eb, <4 x float> %i.ec, <4 x float> %8
   store <4 x float> %i.ed, ptr %i.dw, align 8, !tbaa !30
   store i32 %.49.i91, ptr %i.dz, align 8, !tbaa !121

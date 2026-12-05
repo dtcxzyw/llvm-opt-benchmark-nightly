@@ -200,9 +200,9 @@ begin_hunk_0_@ff_dct32_float:bb.a
   %i.mb = insertelement <4 x float> %i.ma, float %i.lz, i64 3 ; 2 uses
   %i.mc = shufflevector <4 x float> %i.jz, <4 x float> <float f0xBF3504F3, float poison, float poison, float poison>, <4 x i32> <i32 4, i32 3, i32 2, i32 poison>
   %i.md = insertelement <4 x float> %i.mc, float %i.kd, i64 3 ; 2 uses
-  %i.me = fmul nsz <4 x float> %i.mb, %i.md       ; 2 uses
+  %i.me = fmul nsz <4 x float> %i.mb, %i.md       ; 3 uses
   %i.mf = fadd nsz <4 x float> %i.mb, %i.md       ; 3 uses
-  %i.mg = shufflevector <4 x float> %i.me, <4 x float> %i.mf, <4 x i32> <i32 0, i32 5, i32 6, i32 7> ; 2 uses
+  %i.mg = shufflevector <4 x float> %i.me, <4 x float> %i.mf, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
   %i.mh = extractelement <4 x float> %i.mf, i64 3
   %i.mi = fadd nsz float %i.lh, %i.mh             ; 2 uses
   %i.mj = shufflevector <4 x float> %foldExtExtBinop634, <4 x float> %i.mf, <4 x i32> <i32 0, i32 7, i32 poison, i32 poison>
@@ -221,7 +221,7 @@ begin_hunk_0_@ff_dct32_float:bb.a
   %i.mu = fadd nsz <4 x float> %i.mq, %i.mt       ; 4 uses
   %i.mv = fsub nsz <4 x float> %i.mq, %i.mt
   %i.mw = shufflevector <4 x float> %i.mu, <4 x float> %i.mv, <4 x i32> <i32 0, i32 1, i32 2, i32 7> ; 2 uses
-  %2 = shufflevector <4 x float> %i.mu, <4 x float> <float poison, float poison, float poison, float 1.000000e+00>, <4 x i32> <i32 2, i32 poison, i32 poison, i32 7>
+  %2 = shufflevector <4 x float> <float poison, float poison, float poison, float 1.000000e+00>, <4 x float> %i.mu, <4 x i32> <i32 6, i32 poison, i32 poison, i32 3>
   %i.mx = fsub nsz <4 x float> %i.kv, %i.jq
   %i.my = shufflevector <4 x float> %i.mx, <4 x float> poison, <4 x i32> <i32 2, i32 3, i32 poison, i32 poison>
   %i.mz = shufflevector <4 x float> %2, <4 x float> %i.my, <4 x i32> <i32 0, i32 4, i32 5, i32 3>
@@ -255,7 +255,7 @@ begin_hunk_0_@ff_dct32_float:bb.a
   %i.nw = fadd nsz float %i.np, %i.mp
   %i.nx = shufflevector <4 x float> %i.nu, <4 x float> %i.mu, <4 x i32> <i32 3, i32 2, i32 4, i32 0>
   %i.ny = insertelement <4 x float> %i.mu, float %i.nw, i64 0
-  %i.nz = shufflevector <4 x float> %i.ny, <4 x float> %i.mg, <4 x i32> <i32 0, i32 1, i32 0, i32 4>
+  %i.nz = shufflevector <4 x float> %i.ny, <4 x float> %i.me, <4 x i32> <i32 0, i32 1, i32 0, i32 4>
   %i.oa = fadd nsz <4 x float> %i.nx, %i.nz
   store <4 x float> %i.oa, ptr %i.by, align 4, !tbaa !10
   %i.ob = shufflevector <4 x float> %i.nl, <4 x float> %i.nj, <4 x i32> <i32 3, i32 7, i32 6, i32 poison>

@@ -205,7 +205,7 @@ bb.a:
   %i.cn = fptrunc nsz <2 x double> %i.cm to <2 x float>
   %i.co = fpext nsz <2 x float> %i.cn to <2 x double> ; 5 uses
   %i.cp = shufflevector <2 x double> %i.co, <2 x double> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
-  %4 = shufflevector <4 x double> <double 4.375000e+00, double poison, double poison, double 4.375000e+00>, <4 x double> %i.cp, <4 x i32> <i32 0, i32 5, i32 poison, i32 3>
+  %4 = shufflevector <4 x double> <double 4.375000e+00, double poison, double -0.000000e+00, double 4.375000e+00>, <4 x double> %i.cp, <4 x i32> <i32 0, i32 5, i32 2, i32 3>
   %i.cq = shufflevector <2 x double> %i.co, <2 x double> poison, <2 x i32> <i32 1, i32 1>
   %i.cr = call nsz <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.cq, <2 x double> splat (double f0x3C91A62633145C07), <2 x double> %i.ck) ; 2 uses
   %i.cs = shufflevector <2 x double> %i.cr, <2 x double> poison, <4 x i32> <i32 1, i32 poison, i32 poison, i32 poison>
@@ -214,9 +214,9 @@ bb.a:
   %i.cv = shufflevector <2 x double> %i.co, <2 x double> poison, <2 x i32> zeroinitializer
   %i.cw = call nsz <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.cv, <2 x double> splat (double f0x3C91A62633145C07), <2 x double> %i.ck) ; 2 uses
   %i.cx = shufflevector <2 x double> %i.cl, <2 x double> %i.cw, <4 x i32> <i32 1, i32 0, i32 2, i32 0> ; 2 uses
-  %i.cy = fadd nsz <4 x double> %i.cx, %4
-  %i.cz = shufflevector <4 x double> %i.cy, <4 x double> %i.cx, <4 x i32> <i32 0, i32 1, i32 6, i32 3> ; 2 uses
-  %i.da = shufflevector <4 x double> %i.cs, <4 x double> %i.cz, <4 x i32> <i32 0, i32 4, i32 poison, i32 poison>
+  %i.cy = fadd nsz <4 x double> %i.cx, %4         ; 2 uses
+  %i.cz = shufflevector <4 x double> %i.cy, <4 x double> %i.cx, <4 x i32> <i32 0, i32 1, i32 6, i32 3>
+  %i.da = shufflevector <4 x double> %i.cs, <4 x double> %i.cy, <4 x i32> <i32 0, i32 4, i32 poison, i32 poison>
   %i.db = shufflevector <2 x double> %i.cu, <2 x double> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
   %i.dc = shufflevector <4 x double> %i.da, <4 x double> %i.db, <4 x i32> <i32 0, i32 1, i32 5, i32 poison>
   %i.dd = shufflevector <4 x double> %i.dc, <4 x double> %i.ct, <4 x i32> <i32 0, i32 1, i32 2, i32 4>

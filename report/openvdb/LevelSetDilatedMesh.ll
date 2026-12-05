@@ -205,9 +205,9 @@ bb.w:                                             ; preds = %bb.a
   %i.io = shufflevector <4 x float> %i.in, <4 x float> poison, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.ip = load <2 x float>, ptr %i.il, align 4, !tbaa !1180 ; 2 uses
   %i.iq = fsub <2 x float> %i.io, %i.ip           ; 2 uses
-  %i.ir = fadd <2 x float> %i.io, %i.ip           ; 2 uses
+  %i.ir = fadd <2 x float> %i.io, %i.ip           ; 4 uses
   %i.is = shufflevector <2 x float> %i.iq, <2 x float> %i.ir, <2 x i32> <i32 1, i32 2> ; 5 uses
-  %i.it = shufflevector <2 x float> %i.iq, <2 x float> %i.ir, <2 x i32> <i32 0, i32 3> ; 5 uses
+  %i.it = shufflevector <2 x float> %i.iq, <2 x float> %i.ir, <2 x i32> <i32 0, i32 3> ; 3 uses
   %i.iu = fcmp olt <2 x float> %i.is, %i.it       ; 2 uses
   store i32 %i.b, ptr %i.ij, align 8, !tbaa !5241
   %i.iv = fdiv float 1.000000e+00, %i.c           ; 2 uses
@@ -217,7 +217,7 @@ bb.w:                                             ; preds = %bb.a
   br i1 %i.ix, label %bb.x, label %bb.y
 
 bb.x:                                             ; preds = %bb.w
-  %i.iy = shufflevector <2 x float> %i.is, <2 x float> %i.it, <2 x i32> <i32 0, i32 3>
+  %i.iy = shufflevector <2 x float> %i.is, <2 x float> %i.ir, <2 x i32> <i32 0, i32 3>
   %i.iz = shufflevector <2 x float> %i.it, <2 x float> %i.is, <2 x i32> <i32 0, i32 3>
   %i.ja = select <2 x i1> %i.iu, <2 x float> %i.iy, <2 x float> %i.iz
   %i.jb = fadd <2 x float> %i.ja, <float -5.000000e-04, float 5.000000e-04> ; 2 uses
@@ -234,7 +234,7 @@ bb.x:                                             ; preds = %bb.w
 bb.y:                                             ; preds = %bb.w
   %i.jk = fadd nnan ninf float %i.c, -1.000000e+00
   %i.jl = fmul nnan float %i.jk, 5.000000e-01
-  %i.jm = shufflevector <2 x float> %i.is, <2 x float> %i.it, <2 x i32> <i32 0, i32 3>
+  %i.jm = shufflevector <2 x float> %i.is, <2 x float> %i.ir, <2 x i32> <i32 0, i32 3>
   %i.jn = shufflevector <2 x float> %i.it, <2 x float> %i.is, <2 x i32> <i32 0, i32 3>
   %i.jo = select <2 x i1> %i.iu, <2 x float> %i.jm, <2 x float> %i.jn
   %i.jp = insertelement <2 x float> poison, float %i.jl, i64 0
