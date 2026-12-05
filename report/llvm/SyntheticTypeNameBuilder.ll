@@ -204,22 +204,29 @@ bb.c:                                             ; preds = %bb.b
   store ptr %i.m, ptr %3, align 8, !tbaa !157
   store ptr %i.n, ptr %i.a, align 8, !tbaa !158
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #21
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.n) ]
-  br label %_ZNK4llvm12dwarf_linker8parallel11CompileUnit4findEPKNS_19DWARFDebugInfoEntryENS_8ArrayRefINS_5dwarf9AttributeEEE.exit7.a
+  %.not.i2 = icmp eq ptr %i.n, null
+  br i1 %.not.i2, label %_ZNK4llvm12dwarf_linker8parallel11CompileUnit4findEPKNS_19DWARFDebugInfoEntryENS_8ArrayRefINS_5dwarf9AttributeEEE.exit7, label %_ZNK4llvm12dwarf_linker8parallel11CompileUnit4findEPKNS_19DWARFDebugInfoEntryENS_8ArrayRefINS_5dwarf9AttributeEEE.exit7.a
 
-_ZNK4llvm12dwarf_linker8parallel11CompileUnit4findEPKNS_19DWARFDebugInfoEntryENS_8ArrayRefINS_5dwarf9AttributeEEE.exit7.a: ; preds = %bb.c, %.thread
+_ZNK4llvm12dwarf_linker8parallel11CompileUnit4findEPKNS_19DWARFDebugInfoEntryENS_8ArrayRefINS_5dwarf9AttributeEEE.exit7.a: ; preds = %.thread, %bb.c
   %i.o = phi ptr [ %2, %.thread ], [ %i.n, %bb.c ] ; 2 uses
   %i.p = phi ptr [ %1, %.thread ], [ %i.m, %bb.c ]
-  %6 = getelementptr inbounds nuw i8, ptr %i.o, i64 16
-  %7 = load ptr, ptr %6, align 8, !tbaa !166, !noalias !314, !nonnull !151, !noundef !151
-  %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 408
+  %i.q = getelementptr inbounds nuw i8, ptr %i.o, i64 16
+  %i.r = load ptr, ptr %i.q, align 8, !tbaa !166, !noalias !314 ; 2 uses
+  %.not18.i3 = icmp eq ptr %i.r, null
+  br i1 %.not18.i3, label %_ZNK4llvm12dwarf_linker8parallel11CompileUnit4findEPKNS_19DWARFDebugInfoEntryENS_8ArrayRefINS_5dwarf9AttributeEEE.exit7, label %6
+
+6:                                                ; preds = %_ZNK4llvm12dwarf_linker8parallel11CompileUnit4findEPKNS_19DWARFDebugInfoEntryENS_8ArrayRefINS_5dwarf9AttributeEEE.exit7.a
+  %7 = getelementptr inbounds nuw i8, ptr %i.p, i64 408
   %8 = load i64, ptr %i.o, align 8, !tbaa !178, !noalias !314
-  %i.r = load ptr, ptr %i.q, align 8, !tbaa !130, !noalias !314
-  call void @_ZNK4llvm28DWARFAbbreviationDeclaration17getAttributeValueEmNS_5dwarf9AttributeERKNS_9DWARFUnitE(ptr dead_on_unwind nonnull writable sret(%"class.std::optional.74") align 8 %5, ptr noundef nonnull align 8 dereferenceable(160) %7, i64 noundef %8, i16 noundef zeroext 3, ptr noundef nonnull align 8 dereferenceable(448) %i.r) #21
+  %9 = load ptr, ptr %7, align 8, !tbaa !130, !noalias !314
+  call void @_ZNK4llvm28DWARFAbbreviationDeclaration17getAttributeValueEmNS_5dwarf9AttributeERKNS_9DWARFUnitE(ptr dead_on_unwind nonnull writable sret(%"class.std::optional.74") align 8 %5, ptr noundef nonnull align 8 dereferenceable(160) %i.r, i64 noundef %8, i16 noundef zeroext 3, ptr noundef nonnull align 8 dereferenceable(448) %9) #21
+  br label %_ZNK4llvm12dwarf_linker8parallel11CompileUnit4findEPKNS_19DWARFDebugInfoEntryENS_8ArrayRefINS_5dwarf9AttributeEEE.exit7
+
+_ZNK4llvm12dwarf_linker8parallel11CompileUnit4findEPKNS_19DWARFDebugInfoEntryENS_8ArrayRefINS_5dwarf9AttributeEEE.exit7: ; preds = %6, %bb.c, %_ZNK4llvm12dwarf_linker8parallel11CompileUnit4findEPKNS_19DWARFDebugInfoEntryENS_8ArrayRefINS_5dwarf9AttributeEEE.exit7.a
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #21
   br label %_ZNK4llvm19DWARFDebugInfoEntry6getTagEv.exit.thread.sink.split
 
-_ZNK4llvm19DWARFDebugInfoEntry6getTagEv.exit.thread.sink.split: ; preds = %_ZNK4llvm19DWARFDebugInfoEntry6getTagEv.exit, %_ZNK4llvm12dwarf_linker8parallel11CompileUnit4findEPKNS_19DWARFDebugInfoEntryENS_8ArrayRefINS_5dwarf9AttributeEEE.exit7.a
+_ZNK4llvm19DWARFDebugInfoEntry6getTagEv.exit.thread.sink.split: ; preds = %_ZNK4llvm19DWARFDebugInfoEntry6getTagEv.exit, %_ZNK4llvm12dwarf_linker8parallel11CompileUnit4findEPKNS_19DWARFDebugInfoEntryENS_8ArrayRefINS_5dwarf9AttributeEEE.exit7
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(16) %3, i64 16, i1 false)
   br label %_ZNK4llvm19DWARFDebugInfoEntry6getTagEv.exit.thread
 

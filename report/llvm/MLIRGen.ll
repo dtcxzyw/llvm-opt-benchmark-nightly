@@ -204,7 +204,7 @@ bb.a:
   %15 = alloca %"class.mlir::ValueRange", align 8 ; 4 uses
   %16 = alloca %"class.mlir::ValueRange", align 8 ; 5 uses
   %17 = alloca %"class.mlir::pdll::ast::RangeType", align 8 ; 4 uses
-  %i.b = alloca ptr, align 8                      ; 3 uses
+  %i.b = alloca ptr, align 8                      ; 4 uses
   %18 = alloca %"class.llvm::SmallVector.114", align 8 ; 6 uses
   %19 = alloca %"class.mlir::ValueRange", align 8 ; 3 uses
   store ptr %2, ptr %i.b, align 8, !tbaa !116
@@ -478,38 +478,44 @@ bb.o:                                             ; preds = %bb.n
   call void @llvm.lifetime.end.p0(ptr nonnull %7)
   %spec.select.i.i = select i1 %i.dr, ptr %.sroa.0.0.copyload.i16, ptr null ; 2 uses
   store ptr %spec.select.i.i, ptr %17, align 8
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %spec.select.i.i) ]
-  %20 = call ptr @_ZNK4mlir4pdll3ast9RangeType14getElementTypeEv(ptr noundef nonnull align 8 dereferenceable(8) %17) #14, !inline_history !405 ; 2 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %8)
-  store ptr %20, ptr %8, align 8
-  %21 = call ptr @_ZNK4mlir4pdll3ast4Type9getTypeIDEv(ptr noundef nonnull align 8 dereferenceable(8) %8) #14
-  %i.ds = icmp eq ptr %21, @_ZN4mlir6detail14TypeIDResolverINS_4pdll3ast6detail16ValueTypeStorageEvE2idE
-  call void @llvm.lifetime.end.p0(ptr nonnull %8)
-  br i1 %i.ds, label %bb.p, label %bb.q
+  %i.ds = icmp eq ptr %spec.select.i.i, null
+  br i1 %i.ds, label %bb.r, label %20
 
-bb.p:                                             ; preds = %bb.o
+20:                                               ; preds = %bb.o
+  %21 = call ptr @_ZNK4mlir4pdll3ast9RangeType14getElementTypeEv(ptr noundef nonnull align 8 dereferenceable(8) %17) #14, !inline_history !405 ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %8)
+  store ptr %21, ptr %8, align 8
+  %22 = call ptr @_ZNK4mlir4pdll3ast4Type9getTypeIDEv(ptr noundef nonnull align 8 dereferenceable(8) %8) #14
+  %23 = icmp eq ptr %22, @_ZN4mlir6detail14TypeIDResolverINS_4pdll3ast6detail16ValueTypeStorageEvE2idE
+  call void @llvm.lifetime.end.p0(ptr nonnull %8)
+  br i1 %23, label %bb.p, label %bb.q
+
+bb.p:                                             ; preds = %20
   %i.dt = call fastcc ptr @"_ZZN12_GLOBAL__N_17CodeGen20genNonInitializerVarEPKN4mlir4pdll3ast12VariableDeclENS1_8LocationEENK3$_0clEv"(ptr noundef nonnull align 8 dereferenceable(16) %10), !inline_history !405
   %i.du = call ptr @_ZN4mlir3pdl10OperandsOp6createERNS_9OpBuilderENS_8LocationENS_4TypeENS_5ValueE(ptr noundef nonnull align 8 dereferenceable(80) %1, ptr %i.cf, ptr %i.ci, ptr %i.dt) #14, !inline_history !405
+  %24 = getelementptr inbounds i8, ptr %i.du, i64 -16
   br label %bb.r
 
-bb.q:                                             ; preds = %bb.o
+bb.q:                                             ; preds = %20
   call void @llvm.lifetime.start.p0(ptr nonnull %9)
-  store ptr %20, ptr %9, align 8
+  store ptr %21, ptr %9, align 8
   %i.dv = call ptr @_ZNK4mlir4pdll3ast4Type9getTypeIDEv(ptr noundef nonnull align 8 dereferenceable(8) %9) #14
   %i.dw = icmp eq ptr %i.dv, @_ZN4mlir6detail14TypeIDResolverINS_4pdll3ast6detail15TypeTypeStorageEvE2idE
   call void @llvm.lifetime.end.p0(ptr nonnull %9)
-  call void @llvm.assume(i1 %i.dw)
-  %22 = call ptr @_ZN4mlir3pdl7TypesOp6createERNS_9OpBuilderENS_8LocationENS_4TypeENS_9ArrayAttrE(ptr noundef nonnull align 8 dereferenceable(80) %1, ptr %i.cf, ptr %i.ci, ptr null) #14, !inline_history !405
+  br i1 %i.dw, label %25, label %bb.r
+
+25:                                               ; preds = %bb.q
+  %26 = call ptr @_ZN4mlir3pdl7TypesOp6createERNS_9OpBuilderENS_8LocationENS_4TypeENS_9ArrayAttrE(ptr noundef nonnull align 8 dereferenceable(80) %1, ptr %i.cf, ptr %i.ci, ptr null) #14, !inline_history !405
+  %27 = getelementptr inbounds i8, ptr %26, i64 -16
   br label %bb.r
 
-bb.r:                                             ; preds = %bb.q, %bb.p
-  %.pn = phi ptr [ %i.du, %bb.p ], [ %22, %bb.q ]
-  %.sroa.038.1.i = getelementptr inbounds i8, ptr %.pn, i64 -16
+bb.r:                                             ; preds = %bb.p, %bb.q, %25, %bb.o
+  %.sroa.038.3.i = phi ptr [ undef, %bb.o ], [ %24, %bb.p ], [ %27, %25 ], [ undef, %bb.q ]
   call void @llvm.lifetime.end.p0(ptr nonnull %17) #14
   br label %_ZN12_GLOBAL__N_17CodeGen20genNonInitializerVarEPKN4mlir4pdll3ast12VariableDeclENS1_8LocationE.exit
 
 _ZN12_GLOBAL__N_17CodeGen20genNonInitializerVarEPKN4mlir4pdll3ast12VariableDeclENS1_8LocationE.exit: ; preds = %.thread, %bb.i, %bb.k, %bb.m, %bb.r
-  %.sroa.038.4.i = phi ptr [ %i.cn, %bb.i ], [ %i.cr, %bb.k ], [ %i.cw, %bb.m ], [ %.sroa.038.1.i, %bb.r ], [ %i.dp, %.thread ] ; 2 uses
+  %.sroa.038.4.i = phi ptr [ %i.cn, %bb.i ], [ %i.cr, %bb.k ], [ %i.cw, %bb.m ], [ %.sroa.038.3.i, %bb.r ], [ %i.dp, %.thread ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %14)
@@ -521,7 +527,8 @@ _ZN12_GLOBAL__N_17CodeGen20genNonInitializerVarEPKN4mlir4pdll3ast12VariableDeclE
   br i1 %.not.i, label %bb.t, label %bb.s, !prof !93
 
 bb.s:                                             ; preds = %_ZN12_GLOBAL__N_17CodeGen20genNonInitializerVarEPKN4mlir4pdll3ast12VariableDeclENS1_8LocationE.exit
-  call void @_ZN4llvm23SmallVectorTemplateBaseIN4mlir5ValueELb1EE15growAndPushBackES2_(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr nonnull %.sroa.038.4.i)
+  call void @_ZN4llvm23SmallVectorTemplateBaseIN4mlir5ValueELb1EE15growAndPushBackES2_(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr %.sroa.038.4.i)
+  %.pre44 = load ptr, ptr %i.b, align 8, !tbaa !116
   br label %_ZN4llvm23SmallVectorTemplateBaseIN4mlir5ValueELb1EE9push_backES2_.exit
 
 bb.t:                                             ; preds = %_ZN12_GLOBAL__N_17CodeGen20genNonInitializerVarEPKN4mlir4pdll3ast12VariableDeclENS1_8LocationE.exit
@@ -535,6 +542,7 @@ bb.t:                                             ; preds = %_ZN12_GLOBAL__N_17C
   br label %_ZN4llvm23SmallVectorTemplateBaseIN4mlir5ValueELb1EE9push_backES2_.exit
 
 _ZN4llvm23SmallVectorTemplateBaseIN4mlir5ValueELb1EE9push_backES2_.exit: ; preds = %bb.t, %bb.s, %_ZN4llvm11SmallVectorIN4mlir5ValueELj6EED2Ev.exit
+  %28 = phi ptr [ %2, %bb.t ], [ %.pre44, %bb.s ], [ %2, %_ZN4llvm11SmallVectorIN4mlir5ValueELj6EED2Ev.exit ]
   %i.ee = load ptr, ptr %0, align 8, !tbaa !89
   %i.ef = load i32, ptr %i.be, align 8, !tbaa !90
   %i.eg = zext i32 %i.ef to i64
@@ -542,7 +550,7 @@ _ZN4llvm23SmallVectorTemplateBaseIN4mlir5ValueELb1EE9push_backES2_.exit: ; preds
   %i.eh = load i64, ptr %19, align 8
   %i.ei = getelementptr inbounds nuw i8, ptr %19, i64 8
   %i.ej = load i64, ptr %i.ei, align 8
-  call fastcc void @_ZN12_GLOBAL__N_17CodeGen19applyVarConstraintsEPKN4mlir4pdll3ast12VariableDeclENS1_10ValueRangeE(ptr noundef nonnull align 8 dereferenceable(80) %1, ptr noundef nonnull %2, i64 %i.eh, i64 %i.ej)
+  call fastcc void @_ZN12_GLOBAL__N_17CodeGen19applyVarConstraintsEPKN4mlir4pdll3ast12VariableDeclENS1_10ValueRangeE(ptr noundef nonnull align 8 dereferenceable(80) %1, ptr noundef %28, i64 %i.eh, i64 %i.ej)
   %i.ek = getelementptr inbounds nuw i8, ptr %1, i64 56
   %i.el = load ptr, ptr %i.ek, align 8, !tbaa !74
   %i.em = call { ptr, i8 } @_ZN4llvm12DenseMapBaseINS_8DenseMapIPKN4mlir4pdll3ast12VariableDeclEPNS_18ScopedHashTableValIS7_NS_11SmallVectorINS2_5ValueELj6EEEEENS_12DenseMapInfoIS7_vEENS_6detail12DenseMapPairIS7_SD_EEEES7_SD_SF_SI_E24lookupOrInsertIntoBucketIRKS7_JEEESt4pairIPSI_bEOT_DpOT0_(ptr noundef nonnull align 8 dereferenceable(32) %i.c, ptr noundef nonnull align 8 dereferenceable(8) %i.b)

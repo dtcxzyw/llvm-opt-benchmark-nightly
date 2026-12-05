@@ -1,0 +1,45 @@
+diff --git a/llvm/lib/Transforms/InstCombine/InstCombineCalls.cpp b/llvm/lib/Transforms/InstCombine/InstCombineCalls.cpp
+index 25a6d58782f4c..897ae63807d9c 100644
+--- a/llvm/lib/Transforms/InstCombine/InstCombineCalls.cpp
++++ b/llvm/lib/Transforms/InstCombine/InstCombineCalls.cpp
+@@ -4214,6 +4214,40 @@ Instruction *InstCombinerImpl::visitCallInst(CallInst &CI) {
+       return eraseInstFromFunction(*II);
+     }
+ 
++    if (auto *Phi = dyn_cast<PHINode>(IIOperand)) {
++      BasicBlock *PossibleTrueBB = nullptr;
++      for (auto [BB, Val] : zip(Phi->blocks(), Phi->incoming_values())) {
++        if (!match(&Val, m_Zero())) {
++          if (PossibleTrueBB) {
++            PossibleTrueBB = nullptr;
++            break;
++          }
++          PossibleTrueBB = BB;
++        }
++      }
++      if (PossibleTrueBB) {
++        bool Changed = false;
++        for (PHINode &PhiI : II->getParent()->phis()) {
++          Value *IncomingValue = PhiI.getIncomingValueForBlock(PossibleTrueBB);
++          if (IncomingValue == &PhiI)
++            continue;
++
++          for (Use &U : make_early_inc_range(PhiI.uses())) {
++            auto *User = cast<Instruction>(U.getUser());
++            if (isValidAssumeForContext(II, User, &DT) ||
++                !DT.dominates(IncomingValue, U))
++              continue;
++
++            Worklist.push(User);
++            replaceUse(U, IncomingValue);
++            Changed = true;
++          }
++        }
++        if (Changed)
++          return II;
++      }
++    }
++
+     // Update the cache of affected values for this assumption (we might be
+     // here because we just simplified the condition).
+     AC.updateAffectedValues(cast<AssumeInst>(II));

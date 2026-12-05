@@ -205,13 +205,11 @@ _ZL21denormalizeSimpleFlagN4llvm12function_refIFvRKNS_5TwineEEEEjNS_3opt6Option1
 
 bb.gh:                                            ; preds = %_ZL21denormalizeSimpleFlagN4llvm12function_refIFvRKNS_5TwineEEEEjNS_3opt6Option11OptionClassEjz.exit3504, %"_ZZL29makeBooleanOptionDenormalizerbENK3$_0clEN4llvm12function_refIFvRKNS0_5TwineEEEEjNS0_3opt6Option11OptionClassEjb.exit3500"
   %i.alp = getelementptr inbounds nuw i8, ptr %0, i64 2288
-  %i.alq = load i32, ptr %i.alp, align 8, !tbaa !409 ; 2 uses
+  %i.alq = load i32, ptr %i.alp, align 8, !tbaa !409
   %.not2493 = icmp eq i32 %i.alq, 0
   br i1 %.not2493, label %bb.gk, label %bb.gi
 
 bb.gi:                                            ; preds = %bb.gh
-  %461 = icmp eq i32 %i.alq, 1
-  call void @llvm.assume(i1 %461)
   %i.alr = call noundef nonnull align 8 dereferenceable(216) ptr @_ZN5clang17getDriverOptTableEv() #25
   %i.als = getelementptr inbounds nuw i8, ptr %i.alr, i64 8
   %i.alt = load ptr, ptr %i.als, align 8, !tbaa !347
@@ -240,7 +238,7 @@ _ZL21denormalizeSimpleEnumIN4llvm17KCFIHashAlgorithmEEvNS0_12function_refIFvRKNS
   call void @llvm.lifetime.end.p0(ptr nonnull %306) #25
   br label %bb.gk
 
-bb.gk:                                            ; preds = %_ZL21denormalizeSimpleEnumIN4llvm17KCFIHashAlgorithmEEvNS0_12function_refIFvRKNS0_5TwineEEEEjNS0_3opt6Option11OptionClassEjT_.exit, %bb.gh
+bb.gk:                                            ; preds = %bb.gh, %_ZL21denormalizeSimpleEnumIN4llvm17KCFIHashAlgorithmEEvNS0_12function_refIFvRKNS0_5TwineEEEEjNS0_3opt6Option11OptionClassEjT_.exit
   %i.amb = load i64, ptr %i.acl, align 8
   %i.amc = and i64 %i.amb, 549755813888
   %.not2494 = icmp eq i64 %i.amc, 0
@@ -643,13 +641,11 @@ bb.bg:                                            ; preds = %bb.bf
 
 bb.bh:                                            ; preds = %"_ZZL29makeBooleanOptionDenormalizerbENK3$_0clEN4llvm12function_refIFvRKNS0_5TwineEEEEjNS0_3opt6Option11OptionClassEjb.exit2864", %bb.be
   %i.ls = getelementptr inbounds nuw i8, ptr %0, i64 964
-  %i.lt = load i32, ptr %i.ls, align 4, !tbaa !517 ; 2 uses
+  %i.lt = load i32, ptr %i.ls, align 4, !tbaa !517
   %.not2294 = icmp eq i32 %i.lt, 0
   br i1 %.not2294, label %bb.bk, label %bb.bi
 
 bb.bi:                                            ; preds = %bb.bh
-  %409 = icmp eq i32 %i.lt, 1
-  call void @llvm.assume(i1 %409)
   %i.lu = call noundef nonnull align 8 dereferenceable(216) ptr @_ZN5clang17getDriverOptTableEv() #25
   %i.lv = getelementptr inbounds nuw i8, ptr %i.lu, i64 8
   %i.lw = load ptr, ptr %i.lv, align 8, !tbaa !347
@@ -678,7 +674,7 @@ _ZL21denormalizeSimpleEnumIN5clang15LangOptionsBase20GPUDefaultStreamKindEEvN4ll
   call void @llvm.lifetime.end.p0(ptr nonnull %317) #25
   br label %bb.bk
 
-bb.bk:                                            ; preds = %_ZL21denormalizeSimpleEnumIN5clang15LangOptionsBase20GPUDefaultStreamKindEEvN4llvm12function_refIFvRKNS3_5TwineEEEEjNS3_3opt6Option11OptionClassEjT_.exit, %bb.bh
+bb.bk:                                            ; preds = %bb.bh, %_ZL21denormalizeSimpleEnumIN5clang15LangOptionsBase20GPUDefaultStreamKindEEvN4llvm12function_refIFvRKNS3_5TwineEEEEjNS3_3opt6Option11OptionClassEjT_.exit
   %i.me = load i64, ptr %i.fy, align 8            ; 2 uses
   %i.mf = and i64 %i.me, 4294967296
   %.not2295 = icmp eq i64 %i.mf, 0
@@ -1081,13 +1077,11 @@ _ZL21denormalizeSimpleEnumIjEvN4llvm12function_refIFvRKNS0_5TwineEEEEjNS0_3opt6O
 
 bb.uw:                                            ; preds = %_ZL21denormalizeSimpleEnumIjEvN4llvm12function_refIFvRKNS0_5TwineEEEEjNS0_3opt6Option11OptionClassEjT_.exit4174, %bb.uu
   %i.dgr = load i16, ptr %i.tc, align 8
-  %i.dgs = and i16 %i.dgr, 3                      ; 2 uses
+  %i.dgs = and i16 %i.dgr, 3
   %.not2504 = icmp eq i16 %i.dgs, 0
   br i1 %.not2504, label %bb.uy, label %.lr.ph.i.i.i4175
 
 .lr.ph.i.i.i4175:                                 ; preds = %bb.uw
-  %410 = icmp eq i16 %i.dgs, 1
-  call void @llvm.assume(i1 %410)
   call void @llvm.lifetime.start.p0(ptr nonnull %133) #25
   %i.dgt = call noundef nonnull align 8 dereferenceable(216) ptr @_ZN5clang17getDriverOptTableEv() #25
   %i.dgu = getelementptr inbounds nuw i8, ptr %i.dgt, i64 8
@@ -1490,13 +1484,11 @@ _ZL16lookupStrInTablej.exit.i.i:                  ; preds = %bb.lx, %bb.lw
 
 "_ZZL29makeBooleanOptionDenormalizerbENK3$_0clEN4llvm12function_refIFvRKNS0_5TwineEEEEjNS0_3opt6Option11OptionClassEjb.exit.i89": ; preds = %_ZL16lookupStrInTablej.exit.i.i, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit.i88
   %i.bna = getelementptr inbounds nuw i8, ptr %i.bmi, i64 360
-  %i.bnb = load i32, ptr %i.bna, align 8, !tbaa !557 ; 2 uses
+  %i.bnb = load i32, ptr %i.bna, align 8, !tbaa !557
   %.not.i90 = icmp eq i32 %i.bnb, 0
   br i1 %.not.i90, label %bb.ma, label %bb.ly
 
 bb.ly:                                            ; preds = %"_ZZL29makeBooleanOptionDenormalizerbENK3$_0clEN4llvm12function_refIFvRKNS0_5TwineEEEEjNS0_3opt6Option11OptionClassEjb.exit.i89"
-  %347 = icmp eq i32 %i.bnb, 1
-  call void @llvm.assume(i1 %347)
   %i.bnc = call noundef nonnull align 8 dereferenceable(216) ptr @_ZN5clang17getDriverOptTableEv() #25
   %i.bnd = getelementptr inbounds nuw i8, ptr %i.bnc, i64 8
   %i.bne = load ptr, ptr %i.bnd, align 8, !tbaa !347
@@ -1899,13 +1891,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i16
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit166.i234: ; preds = %_ZL17denormalizeStringINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEvN4llvm12function_refIFvRKNS6_5TwineEEEEjNS6_3opt6Option11OptionClassEjT_.exit163.i, %bb.aai, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i164.i
   %i.fdg = getelementptr inbounds nuw i8, ptr %i.evd, i64 4
-  %i.fdh = load i32, ptr %i.fdg, align 4, !tbaa !611 ; 2 uses
+  %i.fdh = load i32, ptr %i.fdg, align 4, !tbaa !611
   %.not99.i = icmp eq i32 %i.fdh, 1
   br i1 %.not99.i, label %bb.aap, label %bb.aan
 
 bb.aan:                                           ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit166.i234
-  %348 = icmp eq i32 %i.fdh, 2
-  call void @llvm.assume(i1 %348)
   %i.fdi = call noundef nonnull align 8 dereferenceable(216) ptr @_ZN5clang17getDriverOptTableEv() #25
   %i.fdj = getelementptr inbounds nuw i8, ptr %i.fdi, i64 8
   %i.fdk = load ptr, ptr %i.fdj, align 8, !tbaa !347

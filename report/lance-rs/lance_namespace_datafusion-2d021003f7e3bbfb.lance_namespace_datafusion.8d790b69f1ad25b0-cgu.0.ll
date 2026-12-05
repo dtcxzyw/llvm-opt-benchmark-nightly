@@ -205,39 +205,51 @@ _RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !41712
   %.sroa.020.0.copyload = load ptr, ptr %i.d, align 8, !noalias !41748, !nonnull !136, !noundef !136 ; 5 uses
   %.sroa.421.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %.sroa.421.0.copyload = load i64, ptr %.sroa.421.0..sroa_idx, align 8, !noalias !41748 ; 4 uses
+  %.sroa.421.0.copyload = load i64, ptr %.sroa.421.0..sroa_idx, align 8, !noalias !41748 ; 3 uses
   %.sroa.623.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   %.sroa.623.0.copyload = load i64, ptr %.sroa.623.0..sroa_idx, align 8, !noalias !41748
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !41708
+  %2 = add i64 %.sroa.421.0.copyload, 1           ; 2 uses
   %.val3.i.i.i = load <16 x i8>, ptr %.sroa.020.0.copyload, align 16, !noalias !41749
   %i.cp = icmp eq i64 %.sroa.421.0.copyload, 0
-  br i1 %i.cp, label %_RNvXsE_NtCsfKiFC1ztrmh_9hashbrown3mapINtB5_7HashMapNtNtCs40k4W9msRzi_5alloc6string6StringuNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateENtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12IntoIterator9into_iterCsc93vp1BCDlY_26lance_namespace_datafusion.exit, label %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a
+  br i1 %i.cp, label %_RNvXsE_NtCsfKiFC1ztrmh_9hashbrown3mapINtB5_7HashMapNtNtCs40k4W9msRzi_5alloc6string6StringuNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateENtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12IntoIterator9into_iterCsc93vp1BCDlY_26lance_namespace_datafusion.exit, label %3
 
-_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a: ; preds = %_RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12FromIteratorB14_E9from_iterINtNtNtB1O_8adapters3map3MapINtNtCs5q0wOX0Zf7d_7dashmap4iter4IterB14_INtNtB18_4sync3ArcDNtNtCs5q7AjagIPjV_18datafusion_catalog6schema14SchemaProviderEL_EENCNvXs1_NtCsc93vp1BCDlY_26lance_namespace_datafusion7catalogNtB5y_20LanceCatalogProviderNtNtB4q_7catalog15CatalogProvider12schema_names0EEB5A_.exit
-  %2 = mul i64 %.sroa.421.0.copyload, 24          ; 2 uses
-  %i.cq = add i64 %2, 24
-  %3 = icmp ult i64 %i.cq, -15
-  call void @llvm.assume(i1 %3)
-  %i.cr = and i64 %2, -16                         ; 2 uses
-  %4 = add i64 %i.cr, 32                          ; 2 uses
+3:                                                ; preds = %_RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12FromIteratorB14_E9from_iterINtNtNtB1O_8adapters3map3MapINtNtCs5q0wOX0Zf7d_7dashmap4iter4IterB14_INtNtB18_4sync3ArcDNtNtCs5q7AjagIPjV_18datafusion_catalog6schema14SchemaProviderEL_EENCNvXs1_NtCsc93vp1BCDlY_26lance_namespace_datafusion7catalogNtB5y_20LanceCatalogProviderNtNtB4q_7catalog15CatalogProvider12schema_names0EEB5A_.exit
+  %4 = call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %2, i64 24) ; 2 uses
+  %5 = extractvalue { i64, i1 } %4, 1
+  br i1 %5, label %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i, label %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a, !prof !139
+
+_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a: ; preds = %3
+  %6 = extractvalue { i64, i1 } %4, 0
+  %i.cq = add nuw i64 %6, 8
+  %i.cr = and i64 %i.cq, -16                      ; 3 uses
   %i.cs = add i64 %.sroa.421.0.copyload, 17
-  %i.ct = add i64 %i.cs, %4                       ; 3 uses
-  %5 = icmp uge i64 %i.ct, %4
-  call void @llvm.assume(i1 %5)
-  %i.cu = icmp ult i64 %i.ct, 9223372036854775793
-  call void @llvm.assume(i1 %i.cu)
-  %6 = sub i64 -32, %i.cr
-  %7 = getelementptr inbounds i8, ptr %.sroa.020.0.copyload, i64 %6
+  %i.ct = add i64 %i.cs, %i.cr                    ; 3 uses
+  %i.cu = icmp ult i64 %i.ct, %i.cr
+  br i1 %i.cu, label %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i, label %7, !prof !139
+
+7:                                                ; preds = %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a
+  %8 = icmp ugt i64 %i.ct, 9223372036854775792
+  br i1 %8, label %9, label %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i
+
+9:                                                ; preds = %7
+  br label %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i
+
+_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i: ; preds = %9, %7, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a, %3
+  %.sroa.9.0.i.i.i = phi i64 [ %i.cr, %7 ], [ undef, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a ], [ undef, %9 ], [ undef, %3 ]
+  %.sroa.7.0.i.i.i = phi i64 [ %i.ct, %7 ], [ undef, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a ], [ undef, %9 ], [ undef, %3 ]
+  %.sroa.0.0.i.i.i = phi i64 [ 16, %7 ], [ 0, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a ], [ 0, %9 ], [ 0, %3 ]
+  %10 = sub nsw i64 0, %.sroa.9.0.i.i.i
+  %11 = getelementptr inbounds i8, ptr %.sroa.020.0.copyload, i64 %10
   br label %_RNvXsE_NtCsfKiFC1ztrmh_9hashbrown3mapINtB5_7HashMapNtNtCs40k4W9msRzi_5alloc6string6StringuNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateENtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12IntoIterator9into_iterCsc93vp1BCDlY_26lance_namespace_datafusion.exit
 
-_RNvXsE_NtCsfKiFC1ztrmh_9hashbrown3mapINtB5_7HashMapNtNtCs40k4W9msRzi_5alloc6string6StringuNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateENtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12IntoIterator9into_iterCsc93vp1BCDlY_26lance_namespace_datafusion.exit: ; preds = %_RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12FromIteratorB14_E9from_iterINtNtNtB1O_8adapters3map3MapINtNtCs5q0wOX0Zf7d_7dashmap4iter4IterB14_INtNtB18_4sync3ArcDNtNtCs5q7AjagIPjV_18datafusion_catalog6schema14SchemaProviderEL_EENCNvXs1_NtCsc93vp1BCDlY_26lance_namespace_datafusion7catalogNtB5y_20LanceCatalogProviderNtNtB4q_7catalog15CatalogProvider12schema_names0EEB5A_.exit, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a
-  %.sroa.511.0.i.i = phi ptr [ undef, %_RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12FromIteratorB14_E9from_iterINtNtNtB1O_8adapters3map3MapINtNtCs5q0wOX0Zf7d_7dashmap4iter4IterB14_INtNtB18_4sync3ArcDNtNtCs5q7AjagIPjV_18datafusion_catalog6schema14SchemaProviderEL_EENCNvXs1_NtCsc93vp1BCDlY_26lance_namespace_datafusion7catalogNtB5y_20LanceCatalogProviderNtNtB4q_7catalog15CatalogProvider12schema_names0EEB5A_.exit ], [ %7, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a ]
-  %.sroa.410.0.i.i = phi i64 [ undef, %_RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12FromIteratorB14_E9from_iterINtNtNtB1O_8adapters3map3MapINtNtCs5q0wOX0Zf7d_7dashmap4iter4IterB14_INtNtB18_4sync3ArcDNtNtCs5q7AjagIPjV_18datafusion_catalog6schema14SchemaProviderEL_EENCNvXs1_NtCsc93vp1BCDlY_26lance_namespace_datafusion7catalogNtB5y_20LanceCatalogProviderNtNtB4q_7catalog15CatalogProvider12schema_names0EEB5A_.exit ], [ %i.ct, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a ]
-  %.sink.i.i.i = phi i64 [ 0, %_RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12FromIteratorB14_E9from_iterINtNtNtB1O_8adapters3map3MapINtNtCs5q0wOX0Zf7d_7dashmap4iter4IterB14_INtNtB18_4sync3ArcDNtNtCs5q7AjagIPjV_18datafusion_catalog6schema14SchemaProviderEL_EENCNvXs1_NtCsc93vp1BCDlY_26lance_namespace_datafusion7catalogNtB5y_20LanceCatalogProviderNtNtB4q_7catalog15CatalogProvider12schema_names0EEB5A_.exit ], [ 16, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a ]
+_RNvXsE_NtCsfKiFC1ztrmh_9hashbrown3mapINtB5_7HashMapNtNtCs40k4W9msRzi_5alloc6string6StringuNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateENtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12IntoIterator9into_iterCsc93vp1BCDlY_26lance_namespace_datafusion.exit: ; preds = %_RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12FromIteratorB14_E9from_iterINtNtNtB1O_8adapters3map3MapINtNtCs5q0wOX0Zf7d_7dashmap4iter4IterB14_INtNtB18_4sync3ArcDNtNtCs5q7AjagIPjV_18datafusion_catalog6schema14SchemaProviderEL_EENCNvXs1_NtCsc93vp1BCDlY_26lance_namespace_datafusion7catalogNtB5y_20LanceCatalogProviderNtNtB4q_7catalog15CatalogProvider12schema_names0EEB5A_.exit, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i
+  %.sroa.511.0.i.i = phi ptr [ %11, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i ], [ undef, %_RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12FromIteratorB14_E9from_iterINtNtNtB1O_8adapters3map3MapINtNtCs5q0wOX0Zf7d_7dashmap4iter4IterB14_INtNtB18_4sync3ArcDNtNtCs5q7AjagIPjV_18datafusion_catalog6schema14SchemaProviderEL_EENCNvXs1_NtCsc93vp1BCDlY_26lance_namespace_datafusion7catalogNtB5y_20LanceCatalogProviderNtNtB4q_7catalog15CatalogProvider12schema_names0EEB5A_.exit ]
+  %.sroa.410.0.i.i = phi i64 [ %.sroa.7.0.i.i.i, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i ], [ undef, %_RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12FromIteratorB14_E9from_iterINtNtNtB1O_8adapters3map3MapINtNtCs5q0wOX0Zf7d_7dashmap4iter4IterB14_INtNtB18_4sync3ArcDNtNtCs5q7AjagIPjV_18datafusion_catalog6schema14SchemaProviderEL_EENCNvXs1_NtCsc93vp1BCDlY_26lance_namespace_datafusion7catalogNtB5y_20LanceCatalogProviderNtNtB4q_7catalog15CatalogProvider12schema_names0EEB5A_.exit ]
+  %.sink.i.i.i = phi i64 [ %.sroa.0.0.i.i.i, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i ], [ 0, %_RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12FromIteratorB14_E9from_iterINtNtNtB1O_8adapters3map3MapINtNtCs5q0wOX0Zf7d_7dashmap4iter4IterB14_INtNtB18_4sync3ArcDNtNtCs5q7AjagIPjV_18datafusion_catalog6schema14SchemaProviderEL_EENCNvXs1_NtCsc93vp1BCDlY_26lance_namespace_datafusion7catalogNtB5y_20LanceCatalogProviderNtNtB4q_7catalog15CatalogProvider12schema_names0EEB5A_.exit ]
   %i.cv = getelementptr inbounds nuw i8, ptr %.sroa.020.0.copyload, i64 16
   %i.cw = icmp sgt <16 x i8> %.val3.i.i.i, splat (i8 -1)
-  %8 = getelementptr i8, ptr %.sroa.020.0.copyload, i64 %.sroa.421.0.copyload
-  %i.cx = getelementptr i8, ptr %8, i64 1
+  %i.cx = getelementptr inbounds nuw i8, ptr %.sroa.020.0.copyload, i64 %2
   store i64 %.sink.i.i.i, ptr %i.e, align 8
   %.sroa.48.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   store i64 %.sroa.410.0.i.i, ptr %.sroa.48.0..sroa_idx, align 8
@@ -640,39 +652,51 @@ _RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !42642
   %.sroa.020.0.copyload = load ptr, ptr %i.d, align 8, !noalias !42678, !nonnull !136, !noundef !136 ; 5 uses
   %.sroa.421.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %.sroa.421.0.copyload = load i64, ptr %.sroa.421.0..sroa_idx, align 8, !noalias !42678 ; 4 uses
+  %.sroa.421.0.copyload = load i64, ptr %.sroa.421.0..sroa_idx, align 8, !noalias !42678 ; 3 uses
   %.sroa.623.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   %.sroa.623.0.copyload = load i64, ptr %.sroa.623.0..sroa_idx, align 8, !noalias !42678
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !42638
+  %2 = add i64 %.sroa.421.0.copyload, 1           ; 2 uses
   %.val3.i.i.i = load <16 x i8>, ptr %.sroa.020.0.copyload, align 16, !noalias !42679
   %i.cp = icmp eq i64 %.sroa.421.0.copyload, 0
-  br i1 %i.cp, label %_RNvXsE_NtCsfKiFC1ztrmh_9hashbrown3mapINtB5_7HashMapNtNtCs40k4W9msRzi_5alloc6string6StringuNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateENtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12IntoIterator9into_iterCsc93vp1BCDlY_26lance_namespace_datafusion.exit, label %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a
+  br i1 %i.cp, label %_RNvXsE_NtCsfKiFC1ztrmh_9hashbrown3mapINtB5_7HashMapNtNtCs40k4W9msRzi_5alloc6string6StringuNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateENtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12IntoIterator9into_iterCsc93vp1BCDlY_26lance_namespace_datafusion.exit, label %3
 
-_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a: ; preds = %_RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12FromIteratorB14_E9from_iterINtNtNtB1O_8adapters3map3MapINtNtCs5q0wOX0Zf7d_7dashmap4iter4IterB14_INtNtB18_4sync3ArcDNtNtCs5q7AjagIPjV_18datafusion_catalog7catalog15CatalogProviderEL_EENCNvXs_NtCsc93vp1BCDlY_26lance_namespace_datafusion7catalogNtB5z_24LanceCatalogProviderListNtB4o_19CatalogProviderList13catalog_names0EEB5B_.exit
-  %2 = mul i64 %.sroa.421.0.copyload, 24          ; 2 uses
-  %i.cq = add i64 %2, 24
-  %3 = icmp ult i64 %i.cq, -15
-  call void @llvm.assume(i1 %3)
-  %i.cr = and i64 %2, -16                         ; 2 uses
-  %4 = add i64 %i.cr, 32                          ; 2 uses
+3:                                                ; preds = %_RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12FromIteratorB14_E9from_iterINtNtNtB1O_8adapters3map3MapINtNtCs5q0wOX0Zf7d_7dashmap4iter4IterB14_INtNtB18_4sync3ArcDNtNtCs5q7AjagIPjV_18datafusion_catalog7catalog15CatalogProviderEL_EENCNvXs_NtCsc93vp1BCDlY_26lance_namespace_datafusion7catalogNtB5z_24LanceCatalogProviderListNtB4o_19CatalogProviderList13catalog_names0EEB5B_.exit
+  %4 = call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %2, i64 24) ; 2 uses
+  %5 = extractvalue { i64, i1 } %4, 1
+  br i1 %5, label %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i, label %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a, !prof !139
+
+_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a: ; preds = %3
+  %6 = extractvalue { i64, i1 } %4, 0
+  %i.cq = add nuw i64 %6, 8
+  %i.cr = and i64 %i.cq, -16                      ; 3 uses
   %i.cs = add i64 %.sroa.421.0.copyload, 17
-  %i.ct = add i64 %i.cs, %4                       ; 3 uses
-  %5 = icmp uge i64 %i.ct, %4
-  call void @llvm.assume(i1 %5)
-  %i.cu = icmp ult i64 %i.ct, 9223372036854775793
-  call void @llvm.assume(i1 %i.cu)
-  %6 = sub i64 -32, %i.cr
-  %7 = getelementptr inbounds i8, ptr %.sroa.020.0.copyload, i64 %6
+  %i.ct = add i64 %i.cs, %i.cr                    ; 3 uses
+  %i.cu = icmp ult i64 %i.ct, %i.cr
+  br i1 %i.cu, label %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i, label %7, !prof !139
+
+7:                                                ; preds = %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a
+  %8 = icmp ugt i64 %i.ct, 9223372036854775792
+  br i1 %8, label %9, label %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i
+
+9:                                                ; preds = %7
+  br label %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i
+
+_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i: ; preds = %9, %7, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a, %3
+  %.sroa.9.0.i.i.i = phi i64 [ %i.cr, %7 ], [ undef, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a ], [ undef, %9 ], [ undef, %3 ]
+  %.sroa.7.0.i.i.i = phi i64 [ %i.ct, %7 ], [ undef, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a ], [ undef, %9 ], [ undef, %3 ]
+  %.sroa.0.0.i.i.i = phi i64 [ 16, %7 ], [ 0, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a ], [ 0, %9 ], [ 0, %3 ]
+  %10 = sub nsw i64 0, %.sroa.9.0.i.i.i
+  %11 = getelementptr inbounds i8, ptr %.sroa.020.0.copyload, i64 %10
   br label %_RNvXsE_NtCsfKiFC1ztrmh_9hashbrown3mapINtB5_7HashMapNtNtCs40k4W9msRzi_5alloc6string6StringuNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateENtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12IntoIterator9into_iterCsc93vp1BCDlY_26lance_namespace_datafusion.exit
 
-_RNvXsE_NtCsfKiFC1ztrmh_9hashbrown3mapINtB5_7HashMapNtNtCs40k4W9msRzi_5alloc6string6StringuNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateENtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12IntoIterator9into_iterCsc93vp1BCDlY_26lance_namespace_datafusion.exit: ; preds = %_RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12FromIteratorB14_E9from_iterINtNtNtB1O_8adapters3map3MapINtNtCs5q0wOX0Zf7d_7dashmap4iter4IterB14_INtNtB18_4sync3ArcDNtNtCs5q7AjagIPjV_18datafusion_catalog7catalog15CatalogProviderEL_EENCNvXs_NtCsc93vp1BCDlY_26lance_namespace_datafusion7catalogNtB5z_24LanceCatalogProviderListNtB4o_19CatalogProviderList13catalog_names0EEB5B_.exit, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a
-  %.sroa.511.0.i.i = phi ptr [ undef, %_RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12FromIteratorB14_E9from_iterINtNtNtB1O_8adapters3map3MapINtNtCs5q0wOX0Zf7d_7dashmap4iter4IterB14_INtNtB18_4sync3ArcDNtNtCs5q7AjagIPjV_18datafusion_catalog7catalog15CatalogProviderEL_EENCNvXs_NtCsc93vp1BCDlY_26lance_namespace_datafusion7catalogNtB5z_24LanceCatalogProviderListNtB4o_19CatalogProviderList13catalog_names0EEB5B_.exit ], [ %7, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a ]
-  %.sroa.410.0.i.i = phi i64 [ undef, %_RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12FromIteratorB14_E9from_iterINtNtNtB1O_8adapters3map3MapINtNtCs5q0wOX0Zf7d_7dashmap4iter4IterB14_INtNtB18_4sync3ArcDNtNtCs5q7AjagIPjV_18datafusion_catalog7catalog15CatalogProviderEL_EENCNvXs_NtCsc93vp1BCDlY_26lance_namespace_datafusion7catalogNtB5z_24LanceCatalogProviderListNtB4o_19CatalogProviderList13catalog_names0EEB5B_.exit ], [ %i.ct, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a ]
-  %.sink.i.i.i = phi i64 [ 0, %_RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12FromIteratorB14_E9from_iterINtNtNtB1O_8adapters3map3MapINtNtCs5q0wOX0Zf7d_7dashmap4iter4IterB14_INtNtB18_4sync3ArcDNtNtCs5q7AjagIPjV_18datafusion_catalog7catalog15CatalogProviderEL_EENCNvXs_NtCsc93vp1BCDlY_26lance_namespace_datafusion7catalogNtB5z_24LanceCatalogProviderListNtB4o_19CatalogProviderList13catalog_names0EEB5B_.exit ], [ 16, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.a ]
+_RNvXsE_NtCsfKiFC1ztrmh_9hashbrown3mapINtB5_7HashMapNtNtCs40k4W9msRzi_5alloc6string6StringuNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateENtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12IntoIterator9into_iterCsc93vp1BCDlY_26lance_namespace_datafusion.exit: ; preds = %_RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12FromIteratorB14_E9from_iterINtNtNtB1O_8adapters3map3MapINtNtCs5q0wOX0Zf7d_7dashmap4iter4IterB14_INtNtB18_4sync3ArcDNtNtCs5q7AjagIPjV_18datafusion_catalog7catalog15CatalogProviderEL_EENCNvXs_NtCsc93vp1BCDlY_26lance_namespace_datafusion7catalogNtB5z_24LanceCatalogProviderListNtB4o_19CatalogProviderList13catalog_names0EEB5B_.exit, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i
+  %.sroa.511.0.i.i = phi ptr [ %11, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i ], [ undef, %_RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12FromIteratorB14_E9from_iterINtNtNtB1O_8adapters3map3MapINtNtCs5q0wOX0Zf7d_7dashmap4iter4IterB14_INtNtB18_4sync3ArcDNtNtCs5q7AjagIPjV_18datafusion_catalog7catalog15CatalogProviderEL_EENCNvXs_NtCsc93vp1BCDlY_26lance_namespace_datafusion7catalogNtB5z_24LanceCatalogProviderListNtB4o_19CatalogProviderList13catalog_names0EEB5B_.exit ]
+  %.sroa.410.0.i.i = phi i64 [ %.sroa.7.0.i.i.i, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i ], [ undef, %_RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12FromIteratorB14_E9from_iterINtNtNtB1O_8adapters3map3MapINtNtCs5q0wOX0Zf7d_7dashmap4iter4IterB14_INtNtB18_4sync3ArcDNtNtCs5q7AjagIPjV_18datafusion_catalog7catalog15CatalogProviderEL_EENCNvXs_NtCsc93vp1BCDlY_26lance_namespace_datafusion7catalogNtB5z_24LanceCatalogProviderListNtB4o_19CatalogProviderList13catalog_names0EEB5B_.exit ]
+  %.sink.i.i.i = phi i64 [ %.sroa.0.0.i.i.i, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i ], [ 0, %_RINvXs7_NtNtNtCsgczF5crJ4sT_3std11collections4hash3setINtB6_7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12FromIteratorB14_E9from_iterINtNtNtB1O_8adapters3map3MapINtNtCs5q0wOX0Zf7d_7dashmap4iter4IterB14_INtNtB18_4sync3ArcDNtNtCs5q7AjagIPjV_18datafusion_catalog7catalog15CatalogProviderEL_EENCNvXs_NtCsc93vp1BCDlY_26lance_namespace_datafusion7catalogNtB5z_24LanceCatalogProviderListNtB4o_19CatalogProviderList13catalog_names0EEB5B_.exit ]
   %i.cv = getelementptr inbounds nuw i8, ptr %.sroa.020.0.copyload, i64 16
   %i.cw = icmp sgt <16 x i8> %.val3.i.i.i, splat (i8 -1)
-  %8 = getelementptr i8, ptr %.sroa.020.0.copyload, i64 %.sroa.421.0.copyload
-  %i.cx = getelementptr i8, ptr %8, i64 1
+  %i.cx = getelementptr inbounds nuw i8, ptr %.sroa.020.0.copyload, i64 %2
   store i64 %.sink.i.i.i, ptr %i.e, align 8
   %.sroa.48.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   store i64 %.sroa.410.0.i.i, ptr %.sroa.48.0..sroa_idx, align 8

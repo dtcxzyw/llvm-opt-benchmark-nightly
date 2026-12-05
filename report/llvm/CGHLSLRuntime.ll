@@ -205,8 +205,8 @@ _ZN4llvm8dyn_castINS_13IntrinsicInstENS_11InstructionEEEDcPT0_.exit.thread: ; pr
   %i.v = getelementptr inbounds i8, ptr %.sroa.0.0.sink, i64 -24
   br label %bb.e
 
-bb.e:                                             ; preds = %bb.a, %.split.loop.exit26.loopexit.split.loop.exit
-  %.3 = phi ptr [ %i.v, %.split.loop.exit26.loopexit.split.loop.exit ], [ null, %bb.a ]
+bb.e:                                             ; preds = %.split.loop.exit26.loopexit.split.loop.exit, %bb.a
+  %.3 = phi ptr [ null, %bb.a ], [ %i.v, %.split.loop.exit26.loopexit.split.loop.exit ]
   ret ptr %.3
 }
 

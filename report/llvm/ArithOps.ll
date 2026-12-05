@@ -205,11 +205,12 @@ _ZN4mlir9OpOperand6assignENS_5ValueE.exit123:     ; preds = %_ZN4mlir6detail13IR
   %i.jn = call noundef ptr @_ZN4mlir6detail12OpResultImpl21getNextResultAtOffsetEl(ptr noundef nonnull align 8 dereferenceable(16) %i.jm, i64 noundef 0) #25
   %i.jo = ptrtoint ptr %i.jn to i64
   %i.jp = or i64 %i.jo, 4
+  br label %unreachable
+
+unreachable:                                      ; preds = %.critedge50, %_ZN4mlir9OpOperand6assignENS_5ValueE.exit123
+  %.sroa.0181.3 = phi i64 [ %i.jp, %_ZN4mlir9OpOperand6assignENS_5ValueE.exit123 ], [ undef, %.critedge50 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %51) #25
   br label %bb.dy
-
-unreachable:                                      ; preds = %.critedge50
-  unreachable
 
 .critedge7:                                       ; preds = %_ZN4mlir12matchPatternINS_6detail30constant_int_predicate_matcherEEEbNS_9AttributeERKT_.exit93.thread, %bb.as
   call void @llvm.lifetime.start.p0(ptr nonnull %52) #25
@@ -613,8 +614,8 @@ bb.dx:                                            ; preds = %_ZNSt14_Optional_ba
   call void @llvm.lifetime.end.p0(ptr nonnull %52) #25
   br label %bb.dy
 
-bb.dy:                                            ; preds = %bb.dx, %.thread210, %.thread208, %bb.ah, %bb.z, %.thread205, %_ZN4mlir9OpOperand6assignENS_5ValueE.exit123, %bb.ar, %bb.ak, %_ZL16getBoolAttributeN4mlir4TypeEb.exit
-  %.sroa.0181.5 = phi i64 [ %i.ba, %_ZL16getBoolAttributeN4mlir4TypeEb.exit ], [ %i.fl, %bb.ak ], [ %i.hc, %bb.ar ], [ %i.jp, %_ZN4mlir9OpOperand6assignENS_5ValueE.exit123 ], [ 0, %.thread205 ], [ %.sroa.020.7.i.i, %bb.dx ], [ %i.ej, %bb.ah ], [ %i.dg, %bb.z ], [ %i.ve, %.thread208 ], [ 0, %.thread210 ]
+bb.dy:                                            ; preds = %bb.dx, %.thread210, %.thread208, %bb.ah, %bb.z, %.thread205, %unreachable, %bb.ar, %bb.ak, %_ZL16getBoolAttributeN4mlir4TypeEb.exit
+  %.sroa.0181.5 = phi i64 [ %i.ba, %_ZL16getBoolAttributeN4mlir4TypeEb.exit ], [ %i.fl, %bb.ak ], [ %i.hc, %bb.ar ], [ %.sroa.0181.3, %unreachable ], [ 0, %.thread205 ], [ %.sroa.020.7.i.i, %bb.dx ], [ %i.ej, %bb.ah ], [ %i.dg, %bb.z ], [ %i.ve, %.thread208 ], [ 0, %.thread210 ]
   ret i64 %.sroa.0181.5
 }
 

@@ -205,14 +205,9 @@ bb.qi:                                            ; preds = %bb.qh
   %i.elp = and i32 %.024.i.i490, 31
   %i.elq = lshr i32 %i.elo, %i.elp
   %i.elr = trunc i32 %i.elq to i1
-  br i1 %i.elr, label %.lr.ph.i.i500.a, label %.loopexit.i491, !prof !318
+  br i1 %i.elr, label %.lr.ph.i.i500, label %.loopexit.i491, !prof !318
 
-.lr.ph.i.i500.a:                                  ; preds = %bb.qi, %.lr.ph.i.i500.a
-  %45 = phi ptr [ %i.elu, %.lr.ph.i.i500.a ], [ %i.ell, %bb.qi ]
-  %.025.i.i501 = phi i32 [ %.0.i.i502, %.lr.ph.i.i500.a ], [ %.024.i.i490, %bb.qi ]
-  %46 = load i32, ptr %45, align 4, !tbaa !303, !noalias !868
-  %47 = icmp ne i32 %i.ela, %46
-  call void @llvm.assume(i1 %47)
+.lr.ph.i.i500.a:                                  ; preds = %.lr.ph.i.i500
   %i.els = add nuw i32 %.025.i.i501, 1
   %.0.i.i502 = and i32 %i.els, %i.eli             ; 3 uses
   %i.elt = zext i32 %.0.i.i502 to i64             ; 2 uses
@@ -223,7 +218,14 @@ bb.qi:                                            ; preds = %bb.qh
   %i.ely = and i32 %.0.i.i502, 31
   %i.elz = lshr i32 %i.elx, %i.ely
   %i.ema = trunc i32 %i.elz to i1
-  br i1 %i.ema, label %.lr.ph.i.i500.a, label %.loopexit.i491, !prof !319, !llvm.loop !503
+  br i1 %i.ema, label %.lr.ph.i.i500, label %.loopexit.i491, !prof !319, !llvm.loop !503
+
+.lr.ph.i.i500:                                    ; preds = %bb.qi, %.lr.ph.i.i500.a
+  %45 = phi ptr [ %i.elu, %.lr.ph.i.i500.a ], [ %i.ell, %bb.qi ]
+  %.025.i.i501 = phi i32 [ %.0.i.i502, %.lr.ph.i.i500.a ], [ %.024.i.i490, %bb.qi ]
+  %46 = load i32, ptr %45, align 4, !tbaa !303, !noalias !868
+  %47 = icmp eq i32 %i.ela, %46
+  br i1 %47, label %bb.ql, label %.lr.ph.i.i500.a, !prof !245
 
 .loopexit.i491:                                   ; preds = %.lr.ph.i.i500.a, %bb.qi, %bb.qh
   %.lcssa30.sink.i.ph.i492 = phi ptr [ %i.ell, %bb.qi ], [ null, %bb.qh ], [ %i.elu, %.lr.ph.i.i500.a ]
@@ -300,7 +302,7 @@ _ZN4llvm12DenseMapBaseINS_8DenseMapIjjNS_12DenseMapInfoIjvEENS_6detail12DenseMap
   store i32 %i.eko, ptr %i.enx, align 4, !tbaa !303, !noalias !868
   br label %bb.ql
 
-bb.ql:                                            ; preds = %_ZN4llvm12DenseMapBaseINS_8DenseMapIjjNS_12DenseMapInfoIjvEENS_6detail12DenseMapPairIjjEEEEjjS3_S6_E22findBucketForInsertionIjEEPS6_RKT_SA_.exit.i, %bb.qg, %.lr.ph750
+bb.ql:                                            ; preds = %.lr.ph.i.i500, %_ZN4llvm12DenseMapBaseINS_8DenseMapIjjNS_12DenseMapInfoIjvEENS_6detail12DenseMapPairIjjEEEEjjS3_S6_E22findBucketForInsertionIjEEPS6_RKT_SA_.exit.i, %bb.qg, %.lr.ph750
   %indvars.iv.next878 = add nuw nsw i64 %indvars.iv877, 1 ; 2 uses
   %.not62 = icmp eq i64 %indvars.iv.next878, %i.ekn
   br i1 %.not62, label %._crit_edge751, label %.lr.ph750, !llvm.loop !508

@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/llvm/original/AMDGPUPromoteAlloca?download=true
-inline.NumInlined: 5003
-inline.NumDeleted: 2610
+inline.NumInlined: 5002
+inline.NumDeleted: 2609
 loop-unroll.NumCompletelyUnrolled: 3
 loop-unroll.NumRuntimeUnrolled: 3
 loop-unroll.NumUnrolled: 6
@@ -204,6 +204,8 @@ $_ZN4llvm13IRBuilderBase19CreateInsertElementEPNS_5ValueES2_mRKNS_5TwineE = comd
 $_ZN4llvm13IRBuilderBase20CreateExtractElementEPNS_5ValueEmRKNS_5TwineE = comdat any
 
 $_ZN4llvm13IRBuilderBase19CreateShuffleVectorEPNS_5ValueENS_8ArrayRefIiEERKNS_5TwineE = comdat any
+
+$_ZN4llvm13IRBuilderBase7getIntNEjm = comdat any
 
 $_ZN4llvm13IRBuilderBase17CreateSExtOrTruncEPNS_5ValueEPNS_4TypeERKNS_5TwineE = comdat any
 
@@ -607,7 +609,7 @@ bb.a:
   %9 = alloca %"class.llvm::Twine", align 8       ; 5 uses
   %10 = alloca %"class.llvm::Twine", align 8      ; 4 uses
   %11 = alloca %"class.llvm::Twine", align 8      ; 4 uses
-  %12 = alloca %"class.llvm::IRBuilder.591", align 8 ; 45 uses
+  %12 = alloca %"class.llvm::IRBuilder.591", align 8 ; 46 uses
   %13 = alloca %"class.llvm::InstSimplifyFolder", align 8 ; 11 uses
   %14 = alloca %"class.llvm::Twine", align 8      ; 4 uses
   %15 = alloca %"class.llvm::Twine", align 8      ; 4 uses
@@ -623,7 +625,7 @@ bb.a:
   %25 = alloca %"class.llvm::Twine", align 8      ; 4 uses
   %26 = alloca %"class.llvm::Twine", align 8      ; 4 uses
   %27 = alloca %"class.llvm::Twine", align 8      ; 4 uses
-  %i.a = alloca ptr, align 8                      ; 8 uses
+  %i.a = alloca ptr, align 8                      ; 10 uses
   %28 = alloca %"class.llvm::SmallVector.592", align 8 ; 12 uses
   %29 = alloca %"class.llvm::Twine", align 8      ; 4 uses
   %30 = alloca %"class.llvm::Twine", align 8      ; 4 uses
@@ -692,7 +694,7 @@ bb.a:
   %i.ak = getelementptr inbounds nuw i8, ptr %12, i64 88 ; 3 uses
   %i.al = getelementptr inbounds nuw i8, ptr %12, i64 176 ; 3 uses
   store ptr null, ptr %12, align 8, !tbaa !235
-  %i.am = getelementptr inbounds nuw i8, ptr %12, i64 32 ; 4 uses
+  %i.am = getelementptr inbounds nuw i8, ptr %12, i64 32 ; 3 uses
   store ptr %i.ac, ptr %i.am, align 8, !tbaa !236
   %i.an = getelementptr inbounds nuw i8, ptr %12, i64 40 ; 9 uses
   store ptr %i.ak, ptr %i.an, align 8, !tbaa !238
@@ -1095,14 +1097,29 @@ _ZN4llvm13IRBuilderBase19CreateInsertElementEPNS_5ValueES2_S2_RKNS_5TwineE.exit3
 bb.bc:                                            ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #20
   %i.ms = getelementptr inbounds i8, ptr %.val2, i64 -32
-  %i.mt = load ptr, ptr %i.ms, align 8, !tbaa !172 ; 2 uses
-  %.pre.pre.i.i.i.i = load i8, ptr %i.mt, align 8, !tbaa !105
-  %i.mu = icmp eq i8 %.pre.pre.i.i.i.i, 14        ; 2 uses
-  br i1 %i.mu, label %_ZN4llvm3isaIJNS_13IntrinsicInstEEPKNS_5ValueEEEbRKT0_.exit.i.i.i.i.i.i.i.i.i.i.i.i.a, label %bb.br
+  %i.mt = load ptr, ptr %i.ms, align 8, !tbaa !172 ; 4 uses
+  %i.mu = icmp eq ptr %i.mt, null
+  br i1 %i.mu, label %42, label %36
 
-_ZN4llvm3isaIJNS_13IntrinsicInstEEPKNS_5ValueEEEbRKT0_.exit.i.i.i.i.i.i.i.i.i.i.i.i.a: ; preds = %bb.bc
+36:                                               ; preds = %bb.bc
+  %37 = load i8, ptr %i.mt, align 8, !tbaa !105
+  %38 = icmp eq i8 %37, 14
+  br i1 %38, label %_ZN4llvm3isaIJNS_13IntrinsicInstEEPKNS_5ValueEEEbRKT0_.exit.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.br
+
+_ZN4llvm3isaIJNS_13IntrinsicInstEEPKNS_5ValueEEEbRKT0_.exit.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %36
+  %39 = getelementptr inbounds nuw i8, ptr %i.mt, i64 32
+  %40 = load i32, ptr %39, align 8
+  %41 = and i32 %40, 8192
+  %.not.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq i32 %41, 0
+  br i1 %.not.i.i.i.i.i.i.i.i.i.i.i.i, label %_ZN4llvm3isaIJNS_13IntrinsicInstEEPKNS_5ValueEEEbRKT0_.exit.i.i.i.i.i.i.i.i325.i.i.thread.i.i, label %_ZN4llvm3isaIJNS_13IntrinsicInstEEPKNS_5ValueEEEbRKT0_.exit.i.i.i.i.i.i.i.i.i.i.i.i.a
+
+_ZN4llvm3isaIJNS_13IntrinsicInstEEPKNS_5ValueEEEbRKT0_.exit.i.i.i.i.i.i.i.i325.i.i.thread.i.i: ; preds = %_ZN4llvm3isaIJNS_13IntrinsicInstEEPKNS_5ValueEEEbRKT0_.exit.i.i.i.i.i.i.i.i.i.i.i.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #20
+  br label %_ZL25promoteAllocaUserToVectorPN4llvm11InstructionERKNS_10DataLayoutERN12_GLOBAL__N_114AllocaAnalysisEjjNS_12function_refIFPNS_5ValueEvEEE.exit.i.i.i
+
+_ZN4llvm3isaIJNS_13IntrinsicInstEEPKNS_5ValueEEEbRKT0_.exit.i.i.i.i.i.i.i.i.i.i.i.i.a: ; preds = %_ZN4llvm3isaIJNS_13IntrinsicInstEEPKNS_5ValueEEEbRKT0_.exit.i.i.i.i.i.i.i.i.i.i.i.i
   %i.mv = getelementptr inbounds nuw i8, ptr %i.mt, i64 36
-  %i.mw = load i32, ptr %i.mv, align 4, !tbaa !209 ; 2 uses
+  %i.mw = load i32, ptr %i.mv, align 4, !tbaa !209 ; 3 uses
   switch i32 %i.mw, label %_ZN4llvm14CastIsPossibleINS_10MemSetInstEPNS_11InstructionEvE10isPossibleERKS3_.exit.i.i.i.i.i.i [
     i32 255, label %bb.bd
     i32 258, label %bb.bd
@@ -1306,15 +1323,15 @@ bb.bq:                                            ; preds = %bb.bi, %._crit_edge
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #20
   br label %_ZL25promoteAllocaUserToVectorPN4llvm11InstructionERKNS_10DataLayoutERN12_GLOBAL__N_114AllocaAnalysisEjjNS_12function_refIFPNS_5ValueEvEEE.exit.i.i.i
 
-bb.br:                                            ; preds = %bb.bc
+bb.br:                                            ; preds = %36
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #20
-  br label %_ZN4llvm14CastIsPossibleINS_13IntrinsicInstEPNS_11InstructionEvE10isPossibleERKS3_.exit.i.i.i.i.i.i
+  br label %_ZL25promoteAllocaUserToVectorPN4llvm11InstructionERKNS_10DataLayoutERN12_GLOBAL__N_114AllocaAnalysisEjjNS_12function_refIFPNS_5ValueEvEEE.exit.i.i.i
 
 _ZN4llvm14CastIsPossibleINS_10MemSetInstEPNS_11InstructionEvE10isPossibleERKS3_.exit.i.i.i.i.i.i: ; preds = %_ZN4llvm3isaIJNS_13IntrinsicInstEEPKNS_5ValueEEEbRKT0_.exit.i.i.i.i.i.i.i.i.i.i.i.i.a
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #20
   %i.ql = and i32 %i.mw, -3
   %switch.selectcmp.i.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq i32 %i.ql, 260
-  br i1 %switch.selectcmp.i.i.i.i.i.i.i.i.i.i.i.i.i, label %_ZN4llvm8dyn_castINS_10MemSetInstENS_11InstructionEEEDcPT0_.exit.i.i.i.i, label %_ZN4llvm14CastIsPossibleINS_13IntrinsicInstEPNS_11InstructionEvE10isPossibleERKS3_.exit.i.i.i.i.i.i
+  br i1 %switch.selectcmp.i.i.i.i.i.i.i.i.i.i.i.i.i, label %_ZN4llvm8dyn_castINS_10MemSetInstENS_11InstructionEEEDcPT0_.exit.i.i.i.i, label %_ZN4llvm8dyn_castINS_13IntrinsicInstENS_11InstructionEEEDcPT0_.exit.i.i.i.i
 
 _ZN4llvm8dyn_castINS_10MemSetInstENS_11InstructionEEEDcPT0_.exit.i.i.i.i: ; preds = %_ZN4llvm14CastIsPossibleINS_10MemSetInstEPNS_11InstructionEvE10isPossibleERKS3_.exit.i.i.i.i.i.i
   %i.qm = getelementptr inbounds nuw i8, ptr %.val2, i64 4
@@ -1397,8 +1414,15 @@ bb.bw:                                            ; preds = %bb.bv, %bb.bu, %_ZN
   call void @llvm.lifetime.end.p0(ptr nonnull %34) #20
   br label %_ZL25promoteAllocaUserToVectorPN4llvm11InstructionERKNS_10DataLayoutERN12_GLOBAL__N_114AllocaAnalysisEjjNS_12function_refIFPNS_5ValueEvEEE.exit.i.i.i
 
-_ZN4llvm14CastIsPossibleINS_13IntrinsicInstEPNS_11InstructionEvE10isPossibleERKS3_.exit.i.i.i.i.i.i: ; preds = %_ZN4llvm14CastIsPossibleINS_10MemSetInstEPNS_11InstructionEvE10isPossibleERKS3_.exit.i.i.i.i.i.i, %bb.br
-  call void @llvm.assume(i1 %i.mu)
+42:                                               ; preds = %bb.bc
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #20
+  br label %_ZL25promoteAllocaUserToVectorPN4llvm11InstructionERKNS_10DataLayoutERN12_GLOBAL__N_114AllocaAnalysisEjjNS_12function_refIFPNS_5ValueEvEEE.exit.i.i.i
+
+_ZN4llvm8dyn_castINS_13IntrinsicInstENS_11InstructionEEEDcPT0_.exit.i.i.i.i: ; preds = %_ZN4llvm14CastIsPossibleINS_10MemSetInstEPNS_11InstructionEvE10isPossibleERKS3_.exit.i.i.i.i.i.i
+  %43 = icmp eq i32 %i.mw, 300
+  br i1 %43, label %_ZN4llvm14CastIsPossibleINS_13IntrinsicInstEPNS_11InstructionEvE10isPossibleERKS3_.exit.i.i.i.i.i.i, label %_ZL25promoteAllocaUserToVectorPN4llvm11InstructionERKNS_10DataLayoutERN12_GLOBAL__N_114AllocaAnalysisEjjNS_12function_refIFPNS_5ValueEvEEE.exit.i.i.i
+
+_ZN4llvm14CastIsPossibleINS_13IntrinsicInstEPNS_11InstructionEvE10isPossibleERKS3_.exit.i.i.i.i.i.i: ; preds = %_ZN4llvm8dyn_castINS_13IntrinsicInstENS_11InstructionEEEDcPT0_.exit.i.i.i.i
   %i.ry = load ptr, ptr %i.aa, align 8, !tbaa !100
   %i.rz = getelementptr inbounds nuw i8, ptr %i.ry, i64 8
   %i.sa = load i32, ptr %i.rz, align 8
@@ -1414,17 +1438,15 @@ bb.bx:                                            ; preds = %_ZN4llvm14CastIsPos
 _ZNK4llvm8TypeSizecvmEv.exit336.i.i.i.i:          ; preds = %_ZN4llvm14CastIsPossibleINS_13IntrinsicInstEPNS_11InstructionEvE10isPossibleERKS3_.exit.i.i.i.i.i.i
   %.fca.0.extract.i.i.i.i = extractvalue { i64, i8 } %i.sb, 0
   %i.sd = lshr i32 %i.sa, 8
-  %36 = load ptr, ptr %i.am, align 8, !tbaa !315, !nonnull !34, !align !46
-  %37 = call noundef ptr @_ZN4llvm4Type9getIntNTyERNS_11LLVMContextEj(ptr noundef nonnull align 8 dereferenceable(8) %36, i32 noundef %i.sd) #20
-  %38 = call noundef ptr @_ZN4llvm11ConstantInt3getEPNS_11IntegerTypeEmbb(ptr noundef %37, i64 noundef %.fca.0.extract.i.i.i.i, i1 noundef zeroext false, i1 noundef zeroext false) #20
-  call void @_ZN4llvm5Value18replaceAllUsesWithEPS0_(ptr noundef nonnull align 8 dereferenceable(24) %.val2, ptr noundef %38) #20
+  %44 = call noundef ptr @_ZN4llvm13IRBuilderBase7getIntNEjm(ptr noundef nonnull align 8 dereferenceable(88) %12, i32 noundef %i.sd, i64 noundef %.fca.0.extract.i.i.i.i)
+  call void @_ZN4llvm5Value18replaceAllUsesWithEPS0_(ptr noundef nonnull align 8 dereferenceable(24) %.val2, ptr noundef %44) #20
   br label %_ZL25promoteAllocaUserToVectorPN4llvm11InstructionERKNS_10DataLayoutERN12_GLOBAL__N_114AllocaAnalysisEjjNS_12function_refIFPNS_5ValueEvEEE.exit.i.i.i
 
 bb.by:                                            ; preds = %bb.a
   unreachable
 
-_ZL25promoteAllocaUserToVectorPN4llvm11InstructionERKNS_10DataLayoutERN12_GLOBAL__N_114AllocaAnalysisEjjNS_12function_refIFPNS_5ValueEvEEE.exit.i.i.i: ; preds = %_ZN4llvm13IRBuilderBase19CreateInsertElementEPNS_5ValueES2_S2_RKNS_5TwineE.exit.i.i.i.i, %_ZNK4llvm8TypeSizecvmEv.exit336.i.i.i.i, %bb.bw, %bb.bq, %_ZN4llvm13IRBuilderBase19CreateInsertElementEPNS_5ValueES2_S2_RKNS_5TwineE.exit314.i.i.i.i, %_ZNK4llvm8TypeSizecvmEv.exit279.i.i.i.i, %bb.ai, %bb.ad, %._crit_edge77.i.i.i.i, %_ZN4llvm13IRBuilderBase20CreateExtractElementEPNS_5ValueES2_RKNS_5TwineE.exit.i.i.i.i, %.critedge.i.i.i.i
-  %.8.i.i.i.i = phi ptr [ %i.pl, %bb.bq ], [ null, %bb.ad ], [ null, %_ZNK4llvm8TypeSizecvmEv.exit336.i.i.i.i ], [ %i.rx, %bb.bw ], [ null, %_ZN4llvm13IRBuilderBase20CreateExtractElementEPNS_5ValueES2_RKNS_5TwineE.exit.i.i.i.i ], [ null, %._crit_edge77.i.i.i.i ], [ null, %.critedge.i.i.i.i ], [ %i.ix, %bb.ai ], [ %.1.i310.i.i.i.i, %_ZN4llvm13IRBuilderBase19CreateInsertElementEPNS_5ValueES2_S2_RKNS_5TwineE.exit314.i.i.i.i ], [ %i.jo, %_ZNK4llvm8TypeSizecvmEv.exit279.i.i.i.i ], [ %.1.i287.i.i.i.i, %_ZN4llvm13IRBuilderBase19CreateInsertElementEPNS_5ValueES2_S2_RKNS_5TwineE.exit.i.i.i.i ] ; 4 uses
+_ZL25promoteAllocaUserToVectorPN4llvm11InstructionERKNS_10DataLayoutERN12_GLOBAL__N_114AllocaAnalysisEjjNS_12function_refIFPNS_5ValueEvEEE.exit.i.i.i: ; preds = %_ZN4llvm13IRBuilderBase19CreateInsertElementEPNS_5ValueES2_S2_RKNS_5TwineE.exit.i.i.i.i, %_ZNK4llvm8TypeSizecvmEv.exit336.i.i.i.i, %_ZN4llvm8dyn_castINS_13IntrinsicInstENS_11InstructionEEEDcPT0_.exit.i.i.i.i, %42, %bb.bw, %bb.br, %bb.bq, %_ZN4llvm3isaIJNS_13IntrinsicInstEEPKNS_5ValueEEEbRKT0_.exit.i.i.i.i.i.i.i.i325.i.i.thread.i.i, %_ZN4llvm13IRBuilderBase19CreateInsertElementEPNS_5ValueES2_S2_RKNS_5TwineE.exit314.i.i.i.i, %_ZNK4llvm8TypeSizecvmEv.exit279.i.i.i.i, %bb.ai, %bb.ad, %._crit_edge77.i.i.i.i, %_ZN4llvm13IRBuilderBase20CreateExtractElementEPNS_5ValueES2_RKNS_5TwineE.exit.i.i.i.i, %.critedge.i.i.i.i
+  %.8.i.i.i.i = phi ptr [ null, %_ZNK4llvm8TypeSizecvmEv.exit336.i.i.i.i ], [ null, %bb.ad ], [ %i.pl, %bb.bq ], [ %i.rx, %bb.bw ], [ null, %bb.br ], [ null, %_ZN4llvm8dyn_castINS_13IntrinsicInstENS_11InstructionEEEDcPT0_.exit.i.i.i.i ], [ null, %_ZN4llvm13IRBuilderBase20CreateExtractElementEPNS_5ValueES2_RKNS_5TwineE.exit.i.i.i.i ], [ null, %._crit_edge77.i.i.i.i ], [ null, %.critedge.i.i.i.i ], [ %i.ix, %bb.ai ], [ %.1.i310.i.i.i.i, %_ZN4llvm13IRBuilderBase19CreateInsertElementEPNS_5ValueES2_S2_RKNS_5TwineE.exit314.i.i.i.i ], [ null, %42 ], [ %i.jo, %_ZNK4llvm8TypeSizecvmEv.exit279.i.i.i.i ], [ null, %_ZN4llvm3isaIJNS_13IntrinsicInstEEPKNS_5ValueEEEbRKT0_.exit.i.i.i.i.i.i.i.i325.i.i.thread.i.i ], [ %.1.i287.i.i.i.i, %_ZN4llvm13IRBuilderBase19CreateInsertElementEPNS_5ValueES2_S2_RKNS_5TwineE.exit.i.i.i.i ] ; 4 uses
   call void @_ZN4llvm24IRBuilderDefaultInserterD1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.al) #20
   call void @_ZN4llvm15IRBuilderFolderD2Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %i.aw) #20
   call void @_ZN4llvm15IRBuilderFolderD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(88) %i.ak) #20
@@ -1825,6 +1847,15 @@ _ZN4llvm13IRBuilderBase19CreateShuffleVectorEPNS_5ValueES2_NS_8ArrayRefIiEERKNS_
 declare noundef ptr @_ZN4llvm13IRBuilderBase17CreateVectorSplatEjPNS_5ValueERKNS_5TwineE(ptr noundef nonnull align 8 dereferenceable(88), i32 noundef, ptr noundef, ptr noundef nonnull align 8 dereferenceable(34)) local_unnamed_addr #6
 
 declare noundef ptr @_ZN4llvm13IRBuilderBase17CreateVectorSplatENS_12ElementCountEPNS_5ValueERKNS_5TwineE(ptr noundef nonnull align 8 dereferenceable(88), i64, ptr noundef, ptr noundef nonnull align 8 dereferenceable(34)) local_unnamed_addr #6
+
+; Function Attrs: mustprogress nounwind uwtable
+define linkonce_odr hidden noundef ptr @_ZN4llvm13IRBuilderBase7getIntNEjm(ptr noundef nonnull align 8 dereferenceable(88) %0, i32 noundef %1, i64 noundef %2) local_unnamed_addr #3 comdat align 2 {
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 32
+  %5 = load ptr, ptr %4, align 8, !tbaa !315, !nonnull !34, !align !46
+  %6 = tail call noundef ptr @_ZN4llvm4Type9getIntNTyERNS_11LLVMContextEj(ptr noundef nonnull align 8 dereferenceable(8) %5, i32 noundef %1) #20
+  %7 = tail call noundef ptr @_ZN4llvm11ConstantInt3getEPNS_11IntegerTypeEmbb(ptr noundef %6, i64 noundef %2, i1 noundef zeroext false, i1 noundef zeroext false) #20
+  ret ptr %7
+}
 
 ; Function Attrs: mustprogress nounwind uwtable
 define linkonce_odr hidden noundef ptr @_ZN4llvm13IRBuilderBase17CreateSExtOrTruncEPNS_5ValueEPNS_4TypeERKNS_5TwineE(ptr noundef nonnull align 8 dereferenceable(88) %0, ptr noundef %1, ptr noundef %2, ptr noundef nonnull align 8 dereferenceable(34) %3) local_unnamed_addr #3 comdat align 2 {

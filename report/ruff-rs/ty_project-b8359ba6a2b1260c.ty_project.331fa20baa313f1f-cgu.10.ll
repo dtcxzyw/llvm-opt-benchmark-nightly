@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 bb.e:                                             ; preds = %bb.d
   %i.f = getelementptr inbounds nuw i8, ptr %.8.val, i64 16
   %i.g = load i64, ptr %i.f, align 8, !range !41, !invariant.load !28
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef range(i64 1, 0) %i.d, i64 noundef range(i64 1, 536870913) %i.g) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef range(i64 1, 0) %i.d, i64 noundef range(i64 1, 536870913) %i.g) #34
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtNtCs56aZGHL6Dc6_7ruff_db6system14walk_directory17IgnoreIncrementalEL_EECs4o81Y09oZk1_10ty_project.exit
 
 bb.f:                                             ; preds = %bb.c
@@ -218,7 +218,7 @@ bb.f:                                             ; preds = %bb.c
 bb.g:                                             ; preds = %bb.f
   %i.l = getelementptr inbounds nuw i8, ptr %.8.val, i64 16
   %i.m = load i64, ptr %i.l, align 8, !range !41, !invariant.load !28
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef range(i64 1, 0) %i.j, i64 noundef range(i64 1, 536870913) %i.m) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef range(i64 1, 0) %i.j, i64 noundef range(i64 1, 536870913) %i.m) #34
   br label %_RNvXs8_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxDNtNtNtCs56aZGHL6Dc6_7ruff_db6system14walk_directory17IgnoreIncrementalEL_ENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs4o81Y09oZk1_10ty_project.exit4.i
 
 _RNvXs8_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxDNtNtNtCs56aZGHL6Dc6_7ruff_db6system14walk_directory17IgnoreIncrementalEL_ENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs4o81Y09oZk1_10ty_project.exit4.i: ; preds = %bb.g, %bb.f
@@ -241,11 +241,11 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c
   %i.b = landingpad { ptr, i32 }
           cleanup
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef 544, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef 544, i64 noundef 8) #34
   resume { ptr, i32 } %i.b
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtNtCs4o81Y09oZk1_10ty_project8metadata7options7OptionsEEB1f_.exit: ; preds = %bb.c
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef 544, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef 544, i64 noundef 8) #34
   br label %bb.b
 }
 
@@ -307,11 +307,11 @@ bb.h:                                             ; preds = %_RINvNtCs4NRVxsYgnA
 
 bb.i:                                             ; preds = %bb.h, %.body.i.i
   %eh.lpad-body.i = phi { ptr, i32 } [ %i.h, %bb.h ], [ %eh.lpad-body.i.i, %.body.i.i ]
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef 568, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef 568, i64 noundef 8) #34
   resume { ptr, i32 } %eh.lpad-body.i
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxTNtNtNtCs56aZGHL6Dc6_7ruff_db6system4path13SystemPathBufNtNtNtCs4o81Y09oZk1_10ty_project8metadata7options7OptionsEEEB29_.exit: ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs56aZGHL6Dc6_7ruff_db6system4path13SystemPathBufECs4o81Y09oZk1_10ty_project.exit.i.i
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef 568, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef 568, i64 noundef 8) #34
   br label %bb.b
 }
 
@@ -534,7 +534,7 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.f
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val3.i) ]
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val3.i, i64 noundef range(i64 1, 0) %.val4.i, i64 noundef 1) #33, !noalias !287
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val3.i, i64 noundef range(i64 1, 0) %.val4.i, i64 noundef 1) #34, !noalias !287
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs56aZGHL6Dc6_7ruff_db10diagnostic17DiagnosticMessageEECs4o81Y09oZk1_10ty_project.exit.i
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs56aZGHL6Dc6_7ruff_db10diagnostic4SpanECs4o81Y09oZk1_10ty_project.exit.i: ; preds = %bb.e, %bb.d, %bb.c
@@ -549,7 +549,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs56aZGHL6Dc6_7ruff_db10diagnostic4S
 
 bb.h:                                             ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs56aZGHL6Dc6_7ruff_db10diagnostic4SpanECs4o81Y09oZk1_10ty_project.exit.i
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val.i) ]
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i, i64 noundef range(i64 1, 0) %.val2.i, i64 noundef 1) #33, !noalias !288
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i, i64 noundef range(i64 1, 0) %.val2.i, i64 noundef 1) #34, !noalias !288
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs56aZGHL6Dc6_7ruff_db10diagnostic17DiagnosticMessageEECs4o81Y09oZk1_10ty_project.exit6.i
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs56aZGHL6Dc6_7ruff_db10diagnostic17DiagnosticMessageEECs4o81Y09oZk1_10ty_project.exit.i: ; preds = %bb.g, %bb.f
@@ -952,7 +952,7 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph.i
   %.val.i.i = load ptr, ptr %i.b, align 8, !alias.scope !481, !nonnull !28, !noundef !28
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i, i64 noundef range(i64 1, 0) %.val1.i.i, i64 noundef 1) #33, !noalias !481
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i, i64 noundef range(i64 1, 0) %.val1.i.i, i64 noundef 1) #34, !noalias !481
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxeEECs4o81Y09oZk1_10ty_project.exit.i
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxeEECs4o81Y09oZk1_10ty_project.exit.i: ; preds = %bb.b, %.lr.ph.i
@@ -961,7 +961,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxeEECs4
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueSINtNtCscdodAO9FK5_5alloc5boxed3BoxeEECs4o81Y09oZk1_10ty_project.exit: ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxeEECs4o81Y09oZk1_10ty_project.exit.i
   %i.g = shl nuw nsw i64 %.8.val, 4
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef range(i64 1, 0) %i.g, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef range(i64 1, 0) %i.g, i64 noundef 8) #34
   br label %_RNvXs8_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxSIBx_eEENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs4o81Y09oZk1_10ty_project.exit4
 
 _RNvXs8_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxSIBx_eEENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs4o81Y09oZk1_10ty_project.exit4: ; preds = %bb.a, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueSINtNtCscdodAO9FK5_5alloc5boxed3BoxeEECs4o81Y09oZk1_10ty_project.exit
@@ -987,7 +987,7 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph.i
   %.val8.i = load ptr, ptr %i.b, align 8, !alias.scope !489, !nonnull !28, !noundef !28
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val8.i, i64 noundef range(i64 1, 0) %.val9.i, i64 noundef 1) #33, !noalias !491
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val8.i, i64 noundef range(i64 1, 0) %.val9.i, i64 noundef 1) #34, !noalias !491
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_glob10ModuleGlobECs4o81Y09oZk1_10ty_project.exit.i
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_glob10ModuleGlobECs4o81Y09oZk1_10ty_project.exit.i: ; preds = %bb.b, %.lr.ph.i
@@ -996,7 +996,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11m
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueSNtNtCsfDzkztWVnn_18ty_module_resolver11module_glob10ModuleGlobECs4o81Y09oZk1_10ty_project.exit: ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_glob10ModuleGlobECs4o81Y09oZk1_10ty_project.exit.i
   %i.g = mul nuw nsw i64 %.8.val, 24
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef range(i64 1, 0) %i.g, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef range(i64 1, 0) %i.g, i64 noundef 8) #34
   br label %_RNvXs8_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxSNtNtCsfDzkztWVnn_18ty_module_resolver11module_glob10ModuleGlobENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs4o81Y09oZk1_10ty_project.exit4
 
 _RNvXs8_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxSNtNtCsfDzkztWVnn_18ty_module_resolver11module_glob10ModuleGlobENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs4o81Y09oZk1_10ty_project.exit4: ; preds = %bb.a, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueSNtNtCsfDzkztWVnn_18ty_module_resolver11module_glob10ModuleGlobECs4o81Y09oZk1_10ty_project.exit
@@ -1013,7 +1013,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %.val = load ptr, ptr %0, align 8, !nonnull !28, !noundef !28
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val, i64 noundef range(i64 1, 0) %.val1, i64 noundef 1) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val, i64 noundef range(i64 1, 0) %.val1, i64 noundef 1) #34
   br label %_RNvXs8_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxeENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs4o81Y09oZk1_10ty_project.exit
 
 _RNvXs8_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxeENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs4o81Y09oZk1_10ty_project.exit: ; preds = %bb.a, %bb.b
@@ -1364,7 +1364,7 @@ bb.d:                                             ; preds = %bb.c
   %i.g = getelementptr inbounds nuw i8, ptr %.val2.i.i, i64 16
   %i.h = load i64, ptr %i.g, align 8, !range !41, !invariant.load !28, !noalias !554
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val.i.i) ]
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i, i64 noundef range(i64 1, 0) %i.e, i64 noundef range(i64 1, 536870913) %i.h) #33, !noalias !554
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i, i64 noundef range(i64 1, 0) %i.e, i64 noundef range(i64 1, 536870913) %i.h) #34, !noalias !554
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxDINtNtNtB4_3ops8function2FnuEp6OutputNtNtNtCs98D8VPWzHuM_14regex_automata4meta5regex5CacheNtNtB4_6marker4SendNtNtNtB4_5panic11unwind_safe13RefUnwindSafeNtB2W_10UnwindSafeNtB2D_4SyncEL_EECs4o81Y09oZk1_10ty_project.exit.i.i
 
 bb.e:                                             ; preds = %bb.b
@@ -1378,7 +1378,7 @@ bb.e:                                             ; preds = %bb.b
 bb.f:                                             ; preds = %bb.e
   %i.m = getelementptr inbounds nuw i8, ptr %.val2.i.i, i64 16
   %i.n = load i64, ptr %i.m, align 8, !range !41, !invariant.load !28, !noalias !554
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i, i64 noundef range(i64 1, 0) %i.k, i64 noundef range(i64 1, 536870913) %i.n) #33, !noalias !554
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i, i64 noundef range(i64 1, 0) %i.k, i64 noundef range(i64 1, 536870913) %i.n) #34, !noalias !554
   br label %.body.i.i
 
 .body.i.i:                                        ; preds = %bb.f, %bb.e
@@ -1434,11 +1434,11 @@ bb.l:                                             ; preds = %_RINvNtCs4NRVxsYgnA
 
 bb.m:                                             ; preds = %bb.l, %.body3.i.i
   %eh.lpad-body.i = phi { ptr, i32 } [ %i.u, %bb.l ], [ %.pn.i.i, %.body3.i.i ]
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef 1448, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef 1448, i64 noundef 8) #34
   resume { ptr, i32 } %eh.lpad-body.i
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxINtNtNtNtCs98D8VPWzHuM_14regex_automata4util4pool5inner4PoolNtNtNtB1i_4meta5regex5CacheIBC_DINtNtNtB4_3ops8function2FnuEp6OutputB27_NtNtB4_6marker4SendNtNtNtB4_5panic11unwind_safe13RefUnwindSafeNtB3C_10UnwindSafeNtB3j_4SyncEL_EEEECs4o81Y09oZk1_10ty_project.exit: ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecINtNtNtNtCs98D8VPWzHuM_14regex_automata4util4pool5inner9CacheLineINtNtNtNtCs2AWtUsOyxgP_3std4sync6poison5mutex5MutexIBC_INtNtBG_5boxed3BoxNtNtNtB1g_4meta5regex5CacheEEEEEECs4o81Y09oZk1_10ty_project.exit.i.i
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef 1448, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef 1448, i64 noundef 8) #34
   ret void
 }
 
@@ -1841,7 +1841,7 @@ bb.d:                                             ; preds = %bb.a
 bb.e:                                             ; preds = %bb.d
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 168
   %.val.i.i.i = load ptr, ptr %i.q, align 8, !alias.scope !625, !nonnull !28, !noundef !28
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i.i, i64 noundef range(i64 1, 0) %.val1.i.i.i, i64 noundef 1) #33, !noalias !625
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i.i, i64 noundef range(i64 1, 0) %.val1.i.i.i, i64 noundef 1) #34, !noalias !625
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxeEECs4o81Y09oZk1_10ty_project.exit.i.i
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxeEECs4o81Y09oZk1_10ty_project.exit.i.i: ; preds = %bb.e, %bb.d
@@ -2244,11 +2244,11 @@ bb.g:                                             ; preds = %_RINvNtCs4NRVxsYgnA
 bb.h:                                             ; preds = %bb.g
   %i.q = landingpad { ptr, i32 }
           cleanup
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val17, i64 noundef 544, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val17, i64 noundef 544, i64 noundef 8) #34
   br label %.body22
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtNtCs4o81Y09oZk1_10ty_project8metadata7options7OptionsEEB1f_.exit.i: ; preds = %bb.g
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val17, i64 noundef 544, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val17, i64 noundef 544, i64 noundef 8) #34
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtNtCs4o81Y09oZk1_10ty_project8metadata7options7OptionsEEEB1B_.exit
 
 .body22:                                          ; preds = %bb.h, %.body
@@ -2285,11 +2285,11 @@ bb.l:                                             ; preds = %bb.k
 bb.m:                                             ; preds = %bb.l
   %i.v = landingpad { ptr, i32 }
           cleanup
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val15, i64 noundef 544, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val15, i64 noundef 544, i64 noundef 8) #34
   br label %.body25
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtNtCs4o81Y09oZk1_10ty_project8metadata7options7OptionsEEB1f_.exit.i24: ; preds = %bb.l
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val15, i64 noundef 544, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val15, i64 noundef 544, i64 noundef 8) #34
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtNtCs4o81Y09oZk1_10ty_project8metadata7options7OptionsEEEB1B_.exit27
 
 .body25:                                          ; preds = %bb.m, %bb.i
@@ -2330,11 +2330,11 @@ bb.q:                                             ; preds = %bb.p
 bb.r:                                             ; preds = %bb.q
   %i.ac = landingpad { ptr, i32 }
           cleanup
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val, i64 noundef 544, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val, i64 noundef 544, i64 noundef 8) #34
   br label %.body29
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtNtCs4o81Y09oZk1_10ty_project8metadata7options7OptionsEEB1f_.exit.i28: ; preds = %bb.q
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val, i64 noundef 544, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val, i64 noundef 544, i64 noundef 8) #34
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtNtCs4o81Y09oZk1_10ty_project8metadata7options7OptionsEEEB1B_.exit31
 
 .body29:                                          ; preds = %bb.r, %bb.n
@@ -2437,7 +2437,7 @@ bb.b:                                             ; preds = %bb.a
   %i.n = getelementptr i8, ptr %i.l, i64 %i.m     ; 2 uses
   %i.o = shl nuw nsw i64 %i.i, 3
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.n) ]
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %i.n, i64 noundef range(i64 1, 0) %i.o, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %i.n, i64 noundef range(i64 1, 0) %i.o, i64 noundef 8) #34
   br label %_RNvXsc_NtNtCsb80QtQtK5z0_6bitvec5boxed3opsNtB7_6BitBoxNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs4o81Y09oZk1_10ty_project.exit
 
 _RNvXsc_NtNtCsb80QtQtK5z0_6bitvec5boxed3opsNtB7_6BitBoxNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs4o81Y09oZk1_10ty_project.exit: ; preds = %bb.a, %bb.b
@@ -2492,7 +2492,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.d = getelementptr inbounds nuw i8, ptr %.val, i64 8
   %.val.i.i.i.i = load ptr, ptr %i.d, align 8, !alias.scope !734, !nonnull !28, !noundef !28
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i.i.i, i64 noundef range(i64 1, 0) %.val1.i.i.i.i, i64 noundef 1) #33, !noalias !734
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i.i.i, i64 noundef range(i64 1, 0) %.val1.i.i.i.i, i64 noundef 1) #34, !noalias !734
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtCscvBHLZPbXnS_10serde_json5error9ErrorImplEECs4o81Y09oZk1_10ty_project.exit
 
 bb.d:                                             ; preds = %bb.a
@@ -2504,11 +2504,11 @@ bb.d:                                             ; preds = %bb.a
 bb.e:                                             ; preds = %bb.d
   %i.f = landingpad { ptr, i32 }
           cleanup
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val, i64 noundef 40, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val, i64 noundef 40, i64 noundef 8) #34
   resume { ptr, i32 } %i.f
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtCscvBHLZPbXnS_10serde_json5error9ErrorImplEECs4o81Y09oZk1_10ty_project.exit: ; preds = %bb.a, %bb.b, %bb.c, %bb.d
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val, i64 noundef 40, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val, i64 noundef 40, i64 noundef 8) #34
   ret void
 }
 
@@ -2766,7 +2766,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs44bUZaa7qIB_5regex8regexset6stri
 
 bb.j:                                             ; preds = %.lr.ph.i.i
   %.val8.i.i = load ptr, ptr %i.x, align 8, !alias.scope !803, !nonnull !28, !noundef !28
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val8.i.i, i64 noundef range(i64 1, 0) %.val9.i.i, i64 noundef 1) #33, !noalias !805
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val8.i.i, i64 noundef range(i64 1, 0) %.val9.i.i, i64 noundef 1) #34, !noalias !805
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_glob10ModuleGlobECs4o81Y09oZk1_10ty_project.exit.i.i
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_glob10ModuleGlobECs4o81Y09oZk1_10ty_project.exit.i.i: ; preds = %bb.j, %.lr.ph.i.i
@@ -2775,7 +2775,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11m
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueSNtNtCsfDzkztWVnn_18ty_module_resolver11module_glob10ModuleGlobECs4o81Y09oZk1_10ty_project.exit.i: ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_glob10ModuleGlobECs4o81Y09oZk1_10ty_project.exit.i.i
   %i.ac = mul nuw nsw i64 %.val1, 24
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val, i64 noundef range(i64 1, 0) %i.ac, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val, i64 noundef range(i64 1, 0) %i.ac, i64 noundef 8) #34
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxSNtNtCsfDzkztWVnn_18ty_module_resolver11module_glob10ModuleGlobEECs4o81Y09oZk1_10ty_project.exit
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxSNtNtCsfDzkztWVnn_18ty_module_resolver11module_glob10ModuleGlobEECs4o81Y09oZk1_10ty_project.exit: ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs44bUZaa7qIB_5regex8regexset6string8RegexSetECs4o81Y09oZk1_10ty_project.exit, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueSNtNtCsfDzkztWVnn_18ty_module_resolver11module_glob10ModuleGlobECs4o81Y09oZk1_10ty_project.exit.i
@@ -3103,11 +3103,11 @@ bb.k:                                             ; preds = %_RINvNtCs4NRVxsYgnA
 
 bb.l:                                             ; preds = %bb.k, %bb.h, %.body.i.i.i
   %eh.lpad-body.i.i = phi { ptr, i32 } [ %i.o, %bb.k ], [ %i.l, %bb.h ], [ %eh.lpad-body.i.i.i, %.body.i.i.i ]
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef 80, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef 80, i64 noundef 8) #34
   resume { ptr, i32 } %eh.lpad-body.i.i
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtCsfp3zoMtR5VJ_12notify_types5event20EventAttributesInnerEECs4o81Y09oZk1_10ty_project.exit.i: ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECs4o81Y09oZk1_10ty_project.exit.i2.i.i.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCscdodAO9FK5_5alloc6string6StringEECs4o81Y09oZk1_10ty_project.exit.i.i.i
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef 80, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef 80, i64 noundef 8) #34
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtCsfp3zoMtR5VJ_12notify_types5event20EventAttributesInnerEEECs4o81Y09oZk1_10ty_project.exit
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtCsfp3zoMtR5VJ_12notify_types5event20EventAttributesInnerEEECs4o81Y09oZk1_10ty_project.exit: ; preds = %bb.a, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtCsfp3zoMtR5VJ_12notify_types5event20EventAttributesInnerEECs4o81Y09oZk1_10ty_project.exit.i
@@ -3243,7 +3243,7 @@ bb.f:                                             ; preds = %bb.e
   %i.l = getelementptr inbounds nuw i8, ptr %.val1.i.i.i.i, i64 16
   %i.m = load i64, ptr %i.l, align 8, !range !41, !invariant.load !28
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val.i.i.i.i) ]
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i.i.i, i64 noundef range(i64 1, 0) %i.j, i64 noundef range(i64 1, 536870913) %i.m) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i.i.i, i64 noundef range(i64 1, 0) %i.j, i64 noundef range(i64 1, 536870913) %i.m) #34
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtNtCs2AWtUsOyxgP_3std2io5error6CustomEECs4o81Y09oZk1_10ty_project.exit.i.i.i
 
 bb.g:                                             ; preds = %bb.d
@@ -3257,15 +3257,15 @@ bb.g:                                             ; preds = %bb.d
 bb.h:                                             ; preds = %bb.g
   %i.r = getelementptr inbounds nuw i8, ptr %.val1.i.i.i.i, i64 16
   %i.s = load i64, ptr %i.r, align 8, !range !41, !invariant.load !28
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i.i.i, i64 noundef range(i64 1, 0) %i.p, i64 noundef range(i64 1, 536870913) %i.s) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i.i.i, i64 noundef range(i64 1, 0) %i.p, i64 noundef range(i64 1, 536870913) %i.s) #34
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %i.f, i64 noundef 24, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %i.f, i64 noundef 24, i64 noundef 8) #34
   resume { ptr, i32 } %i.n
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtNtCs2AWtUsOyxgP_3std2io5error6CustomEECs4o81Y09oZk1_10ty_project.exit.i.i.i: ; preds = %bb.f, %bb.e
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %i.f, i64 noundef 24, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %i.f, i64 noundef 24, i64 noundef 8) #34
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCs2AWtUsOyxgP_3std2io5error14repr_bitpacked4ReprECs4o81Y09oZk1_10ty_project.exit
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCs2AWtUsOyxgP_3std2io5error14repr_bitpacked4ReprECs4o81Y09oZk1_10ty_project.exit: ; preds = %bb.a, %bb.a, %bb.b, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtNtCs2AWtUsOyxgP_3std2io5error6CustomEECs4o81Y09oZk1_10ty_project.exit.i.i.i
@@ -3335,12 +3335,12 @@ bb.f:                                             ; preds = %.lr.ph15
 
 .body.thread.i:                                   ; preds = %bb.d, %.body.i.i
   %i.l = mul nuw nsw i64 %.8.val, 24
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef range(i64 1, 0) %i.l, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef range(i64 1, 0) %i.l, i64 noundef 8) #34
   resume { ptr, i32 } %eh.lpad-body.i.i
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueSNtNtNtCs56aZGHL6Dc6_7ruff_db6system4path13SystemPathBufECs4o81Y09oZk1_10ty_project.exit.i: ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs56aZGHL6Dc6_7ruff_db6system4path13SystemPathBufECs4o81Y09oZk1_10ty_project.exit.i.i
   %i.m = mul nuw nsw i64 %.8.val, 24
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef range(i64 1, 0) %i.m, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef range(i64 1, 0) %i.m, i64 noundef 8) #34
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxSNtNtNtCs56aZGHL6Dc6_7ruff_db6system4path13SystemPathBufEECs4o81Y09oZk1_10ty_project.exit
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxSNtNtNtCs56aZGHL6Dc6_7ruff_db6system4path13SystemPathBufEECs4o81Y09oZk1_10ty_project.exit: ; preds = %bb.a, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueSNtNtNtCs56aZGHL6Dc6_7ruff_db6system4path13SystemPathBufECs4o81Y09oZk1_10ty_project.exit.i
@@ -3537,7 +3537,7 @@ bb.d:                                             ; preds = %bb.c
   %i.e = getelementptr inbounds nuw i8, ptr %.8.val, i64 16
   %i.f = load i64, ptr %i.e, align 8, !range !41, !invariant.load !28
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.0.val) ]
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef range(i64 1, 0) %i.c, i64 noundef range(i64 1, 536870913) %i.f) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef range(i64 1, 0) %i.c, i64 noundef range(i64 1, 536870913) %i.f) #34
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtCsgNynMj4ykPw_6notify8PathsMutEL_EECs4o81Y09oZk1_10ty_project.exit
 
 bb.e:                                             ; preds = %bb.b
@@ -3551,7 +3551,7 @@ bb.e:                                             ; preds = %bb.b
 bb.f:                                             ; preds = %bb.e
   %i.k = getelementptr inbounds nuw i8, ptr %.8.val, i64 16
   %i.l = load i64, ptr %i.k, align 8, !range !41, !invariant.load !28
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef range(i64 1, 0) %i.i, i64 noundef range(i64 1, 536870913) %i.l) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef range(i64 1, 0) %i.i, i64 noundef range(i64 1, 536870913) %i.l) #34
   br label %_RNvXs8_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxDNtCsgNynMj4ykPw_6notify8PathsMutEL_ENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs4o81Y09oZk1_10ty_project.exit4.i
 
 _RNvXs8_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxDNtCsgNynMj4ykPw_6notify8PathsMutEL_ENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs4o81Y09oZk1_10ty_project.exit4.i: ; preds = %bb.f, %bb.e
@@ -3748,11 +3748,11 @@ bb.o:                                             ; preds = %_RINvNtCs4NRVxsYgnA
 
 bb.p:                                             ; preds = %bb.o, %bb.l, %bb.i
   %eh.lpad-body.i = phi { ptr, i32 } [ %i.t, %bb.o ], [ %i.q, %bb.l ], [ %.pn2.i.i, %bb.i ]
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef 184, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef 184, i64 noundef 8) #34
   resume { ptr, i32 } %eh.lpad-body.i
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtNtCs4o81Y09oZk1_10ty_project8metadata7options16OptionDiagnosticEEB1f_.exit: ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtCs56aZGHL6Dc6_7ruff_db10diagnostic13SubDiagnosticEECs4o81Y09oZk1_10ty_project.exit.i.i
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef 184, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.0.val, i64 noundef 184, i64 noundef 8) #34
   ret void
 }
 
@@ -4151,7 +4151,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtCs3AS159VDs7t_7globset7GlobSetECs4o81Y
 
 bb.e:                                             ; preds = %.lr.ph.i.i.i.i
   %.val.i.i.i.i.i = load ptr, ptr %i.m, align 8, !alias.scope !978, !nonnull !28, !noundef !28
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i.i.i.i, i64 noundef range(i64 1, 0) %.val1.i.i.i.i.i, i64 noundef 1) #33, !noalias !978
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i.i.i.i, i64 noundef range(i64 1, 0) %.val1.i.i.i.i.i, i64 noundef 1) #34, !noalias !978
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxeEECs4o81Y09oZk1_10ty_project.exit.i.i.i.i
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxeEECs4o81Y09oZk1_10ty_project.exit.i.i.i.i: ; preds = %bb.e, %.lr.ph.i.i.i.i
@@ -4160,7 +4160,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxeEECs4
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueSINtNtCscdodAO9FK5_5alloc5boxed3BoxeEECs4o81Y09oZk1_10ty_project.exit.i.i.i: ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxeEECs4o81Y09oZk1_10ty_project.exit.i.i.i.i
   %i.r = shl nuw nsw i64 %.val6.i.i, 4
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i, i64 noundef range(i64 1, 0) %i.r, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i, i64 noundef range(i64 1, 0) %i.r, i64 noundef 8) #34
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxSIBC_eEEECs4o81Y09oZk1_10ty_project.exit.i.i
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxSIBC_eEEECs4o81Y09oZk1_10ty_project.exit.i.i: ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueSINtNtCscdodAO9FK5_5alloc5boxed3BoxeEECs4o81Y09oZk1_10ty_project.exit.i.i.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtCs3AS159VDs7t_7globset7GlobSetECs4o81Y09oZk1_10ty_project.exit.i.i
@@ -4187,7 +4187,7 @@ bb.f:                                             ; preds = %_RINvNtCs4NRVxsYgnA
   %i.ah = getelementptr i8, ptr %i.af, i64 %i.ag  ; 2 uses
   %i.ai = shl nuw nsw i64 %i.ac, 3
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.ah) ]
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %i.ah, i64 noundef range(i64 1, 0) %i.ai, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %i.ah, i64 noundef range(i64 1, 0) %i.ai, i64 noundef 8) #34
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsb80QtQtK5z0_6bitvec5boxed6BitBoxECs4o81Y09oZk1_10ty_project.exit.i.i
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsb80QtQtK5z0_6bitvec5boxed6BitBoxECs4o81Y09oZk1_10ty_project.exit.i.i: ; preds = %bb.f, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxSIBC_eEEECs4o81Y09oZk1_10ty_project.exit.i.i
@@ -4590,18 +4590,33 @@ bb.b:                                             ; preds = %bb.a
   %.sroa.539.0.copyload = load i64, ptr %.sroa.539.0..sroa_idx, align 8
   %.val4.i.i.i = load <16 x i8>, ptr %.sroa.036.0.copyload, align 16, !noalias !1223
   %i.r = icmp eq i64 %.sroa.437.0.copyload, 0
-  br i1 %i.r, label %bb.e, label %_RNvMs1_NtCs8bMtf1JxJvX_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i
+  br i1 %i.r, label %bb.e, label %2
 
-_RNvMs1_NtCs8bMtf1JxJvX_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i: ; preds = %bb.b
-  %2 = mul i64 %.sroa.437.0.copyload, 144         ; 2 uses
-  %3 = add i64 %2, 144                            ; 2 uses
-  %4 = add i64 %.sroa.437.0.copyload, 17
-  %5 = add i64 %4, %3                             ; 3 uses
-  %6 = icmp uge i64 %5, %3
-  call void @llvm.assume(i1 %6)
-  %7 = icmp ult i64 %5, 9223372036854775793
-  call void @llvm.assume(i1 %7)
-  %i.s = sub i64 -144, %2
+2:                                                ; preds = %bb.b
+  %3 = add i64 %.sroa.437.0.copyload, 1
+  %4 = call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %3, i64 144) ; 2 uses
+  %5 = extractvalue { i64, i1 } %4, 1
+  br i1 %5, label %_RNvMs1_NtCs8bMtf1JxJvX_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i, label %6, !prof !33
+
+6:                                                ; preds = %2
+  %7 = extractvalue { i64, i1 } %4, 0             ; 3 uses
+  %8 = add i64 %.sroa.437.0.copyload, 17
+  %9 = add i64 %8, %7                             ; 3 uses
+  %10 = icmp ult i64 %9, %7
+  br i1 %10, label %_RNvMs1_NtCs8bMtf1JxJvX_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i, label %11, !prof !33
+
+11:                                               ; preds = %6
+  %12 = icmp ugt i64 %9, 9223372036854775792
+  br i1 %12, label %13, label %_RNvMs1_NtCs8bMtf1JxJvX_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i
+
+13:                                               ; preds = %11
+  br label %_RNvMs1_NtCs8bMtf1JxJvX_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i
+
+_RNvMs1_NtCs8bMtf1JxJvX_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i: ; preds = %13, %11, %6, %2
+  %.sroa.9.0.i.i.i = phi i64 [ undef, %6 ], [ undef, %2 ], [ undef, %13 ], [ %7, %11 ]
+  %.sroa.7.0.i.i.i = phi i64 [ undef, %6 ], [ undef, %2 ], [ undef, %13 ], [ %9, %11 ]
+  %.sroa.0.0.i.i.i = phi i64 [ 0, %6 ], [ 0, %2 ], [ 0, %13 ], [ 16, %11 ]
+  %i.s = sub nsw i64 0, %.sroa.9.0.i.i.i
   %i.t = getelementptr inbounds i8, ptr %.sroa.036.0.copyload, i64 %i.s
   br label %bb.e
 
@@ -4616,9 +4631,9 @@ bb.d:                                             ; preds = %bb.e
   br label %bb.c
 
 bb.e:                                             ; preds = %_RNvMs1_NtCs8bMtf1JxJvX_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i, %bb.b
-  %.sroa.510.0.i.i = phi ptr [ undef, %bb.b ], [ %i.t, %_RNvMs1_NtCs8bMtf1JxJvX_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i ]
-  %.sroa.49.0.i.i = phi i64 [ undef, %bb.b ], [ %5, %_RNvMs1_NtCs8bMtf1JxJvX_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i ]
-  %.sink.i.i.i = phi i64 [ 0, %bb.b ], [ 16, %_RNvMs1_NtCs8bMtf1JxJvX_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i ]
+  %.sroa.510.0.i.i = phi ptr [ %i.t, %_RNvMs1_NtCs8bMtf1JxJvX_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i ], [ undef, %bb.b ]
+  %.sroa.49.0.i.i = phi i64 [ %.sroa.7.0.i.i.i, %_RNvMs1_NtCs8bMtf1JxJvX_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i ], [ undef, %bb.b ]
+  %.sink.i.i.i = phi i64 [ %.sroa.0.0.i.i.i, %_RNvMs1_NtCs8bMtf1JxJvX_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i ], [ 0, %bb.b ]
   %i.v = getelementptr inbounds nuw i8, ptr %.sroa.036.0.copyload, i64 16
   %i.w = icmp sgt <16 x i8> %.val4.i.i.i, splat (i8 -1)
   %i.x = getelementptr i8, ptr %.sroa.036.0.copyload, i64 %.sroa.437.0.copyload
@@ -5021,7 +5036,7 @@ bb.ll:                                            ; preds = %bb.mg, %bb.lk
 .noexc625:                                        ; preds = %_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninit.exit
   %i.akz = landingpad { ptr, i32 }
           cleanup
-  call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %i.amb, i64 noundef 184, i64 noundef 8) #33
+  call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %i.amb, i64 noundef 184, i64 noundef 8) #34
   br label %bb.np
 
 bb.lm:                                            ; preds = %bb.lj
@@ -5136,8 +5151,8 @@ _RNCNvMs_NtNtCs4o81Y09oZk1_10ty_project2db7changesNtB8_15ProjectDatabase13apply_
   br label %bb.lw
 
 bb.lw:                                            ; preds = %bb.me, %bb.lz, %bb.ly, %_RNCNvMs_NtNtCs4o81Y09oZk1_10ty_project2db7changesNtB8_15ProjectDatabase13apply_changessg_0Ba_.exit
-  call void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #33
-  %i.amb = call noundef align 8 dereferenceable_or_null(184) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef range(i64 16, 585) 184, i64 noundef 8) #33 ; 4 uses
+  call void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #34
+  %i.amb = call noundef align 8 dereferenceable_or_null(184) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef range(i64 16, 585) 184, i64 noundef 8) #34 ; 4 uses
   %i.amc = icmp eq ptr %i.amb, null
   br i1 %i.amc, label %bb.lx, label %_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninit.exit, !prof !33
 
@@ -5500,7 +5515,7 @@ bb.ni:                                            ; preds = %bb.nh, %bb.ng
 bb.nj:                                            ; preds = %bb.ni
   %i.apc = getelementptr inbounds nuw i8, ptr %.sroa.14.0, i64 16
   %i.apd = load i64, ptr %i.apc, align 8, !range !41, !invariant.load !28
-  call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.0751.0, i64 noundef range(i64 1, 0) %i.apa, i64 noundef range(i64 1, 536870913) %i.apd) #33
+  call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.0751.0, i64 noundef range(i64 1, 0) %i.apa, i64 noundef range(i64 1, 536870913) %i.apd) #34
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtNtCs56aZGHL6Dc6_7ruff_db6system14walk_directory17IgnoreIncrementalEL_EEECs4o81Y09oZk1_10ty_project.exit
 
 bb.nk:                                            ; preds = %bb.nh
@@ -5514,7 +5529,7 @@ bb.nk:                                            ; preds = %bb.nh
 bb.nl:                                            ; preds = %bb.nk
   %i.api = getelementptr inbounds nuw i8, ptr %.sroa.14.0, i64 16
   %i.apj = load i64, ptr %i.api, align 8, !range !41, !invariant.load !28
-  call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.0751.0, i64 noundef range(i64 1, 0) %i.apg, i64 noundef range(i64 1, 536870913) %i.apj) #33
+  call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.0751.0, i64 noundef range(i64 1, 0) %i.apg, i64 noundef range(i64 1, 536870913) %i.apj) #34
   br label %.body641
 
 bb.nm:                                            ; preds = %bb.my, %bb.mw, %bb.mv, %bb.mq, %.noexc631, %bb.mr, %bb.ml, %bb.mk, %bb.ll, %bb.mo
@@ -5795,8 +5810,8 @@ bb.ox:                                            ; preds = %bb.ow
   %.sroa.0757.0.copyload = load ptr, ptr %i.by, align 16 ; 3 uses
   %.sroa.5759.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.by, i64 8
   %.sroa.5759.0.copyload = load i64, ptr %.sroa.5759.0..sroa_idx, align 8
-  call void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #33
-  %i.arm = call noundef align 8 dereferenceable_or_null(184) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef range(i64 16, 585) 184, i64 noundef 8) #33 ; 4 uses
+  call void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #34
+  %i.arm = call noundef align 8 dereferenceable_or_null(184) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef range(i64 16, 585) 184, i64 noundef 8) #34 ; 4 uses
   %i.arn = icmp eq ptr %i.arm, null
   br i1 %i.arn, label %bb.oy, label %_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninit.exit659, !prof !33
 
@@ -5828,7 +5843,7 @@ bb.oz:                                            ; preds = %_RNvNtCscdodAO9FK5_
 bb.pa:                                            ; preds = %_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninit.exit659
   %i.ars = landingpad { ptr, i32 }
           cleanup
-  call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %i.arm, i64 noundef 184, i64 noundef 8) #33
+  call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %i.arm, i64 noundef 184, i64 noundef 8) #34
   br label %.thread815
 
 _RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninit.exit659: ; preds = %bb.ox
@@ -6231,7 +6246,7 @@ bb.qv:                                            ; preds = %bb.qu, %bb.qt
 bb.qw:                                            ; preds = %bb.qv
   %i.auv = getelementptr inbounds nuw i8, ptr %.sroa.14.0, i64 16
   %i.auw = load i64, ptr %i.auv, align 8, !range !41, !invariant.load !28
-  call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.0751.0, i64 noundef range(i64 1, 0) %i.aut, i64 noundef range(i64 1, 536870913) %i.auw) #33
+  call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.0751.0, i64 noundef range(i64 1, 0) %i.aut, i64 noundef range(i64 1, 536870913) %i.auw) #34
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtNtCs56aZGHL6Dc6_7ruff_db6system14walk_directory17IgnoreIncrementalEL_EEECs4o81Y09oZk1_10ty_project.exit688
 
 bb.qx:                                            ; preds = %bb.qu
@@ -6245,7 +6260,7 @@ bb.qx:                                            ; preds = %bb.qu
 bb.qy:                                            ; preds = %bb.qx
   %i.avb = getelementptr inbounds nuw i8, ptr %.sroa.14.0, i64 16
   %i.avc = load i64, ptr %i.avb, align 8, !range !41, !invariant.load !28
-  call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.0751.0, i64 noundef range(i64 1, 0) %i.auz, i64 noundef range(i64 1, 536870913) %i.avc) #33
+  call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.0751.0, i64 noundef range(i64 1, 0) %i.auz, i64 noundef range(i64 1, 536870913) %i.avc) #34
   br label %.body641
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtNtCs56aZGHL6Dc6_7ruff_db6system14walk_directory17IgnoreIncrementalEL_EEECs4o81Y09oZk1_10ty_project.exit688: ; preds = %bb.qw, %bb.qv, %bb.qs
@@ -6648,7 +6663,7 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d, %.thread.i
   %lpad.phi3.i = phi { ptr, i32 } [ %lpad.thr_comm.i, %.thread.i ], [ %lpad.thr_comm.split-lp.i, %bb.d ]
   %i.m = shl nuw nsw i64 %i.g, 2
-  call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull align 4 %i.f, i64 noundef range(i64 1, 0) %i.m, i64 noundef 4) #33, !noalias !1836
+  call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull align 4 %i.f, i64 noundef range(i64 1, 0) %i.m, i64 noundef 4) #34, !noalias !1836
   br label %common.resume
 
 bb.f:                                             ; preds = %bb.b
@@ -6697,12 +6712,12 @@ common.resume:                                    ; preds = %bb.r, %bb.l, %bb.d,
   resume { ptr, i32 } %common.resume.op
 
 _RNvXs3_NtCs45bxiIjzMqg_5salsa23memo_ingredient_indicesNtB5_28MemoIngredientSingletonIndexNtB5_24NewMemoIngredientIndices6create.exit: ; preds = %bb.i
-  call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull align 4 %i.f, i64 noundef range(i64 1, 0) 4, i64 noundef 4) #33, !noalias !1836
+  call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull align 4 %i.f, i64 noundef range(i64 1, 0) 4, i64 noundef 4) #34, !noalias !1836
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   call void @_RNvMs_NtCs45bxiIjzMqg_5salsa8functionINtB4_14IngredientImplNtNvNtCs4o81Y09oZk1_10ty_project2db1__32is_open_file_impl_Configuration_E3newB11_(ptr noalias noundef nonnull sret([584 x i8]) align 8 captures(none) dereferenceable(584) %i.c, i32 noundef %2, i32 noundef %i.k, i64 noundef 0)
-  call void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #33
-  %i.z = call noundef align 8 dereferenceable_or_null(16) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef range(i64 16, 585) 16, i64 noundef 8) #33 ; 5 uses
+  call void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #34
+  %i.z = call noundef align 8 dereferenceable_or_null(16) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef range(i64 16, 585) 16, i64 noundef 8) #34 ; 5 uses
   %i.aa = icmp eq ptr %i.z, null
   br i1 %i.aa, label %bb.k, label %_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninit.exit, !prof !33
 
@@ -6714,14 +6729,14 @@ bb.k:                                             ; preds = %_RNvXs3_NtCs45bxiIj
   unreachable
 
 bb.l:                                             ; preds = %bb.n
-  call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %i.z, i64 noundef 16, i64 noundef 8) #33
+  call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %i.z, i64 noundef 16, i64 noundef 8) #34
   br label %common.resume
 
 _RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninit.exit: ; preds = %_RNvXs3_NtCs45bxiIjzMqg_5salsa23memo_ingredient_indicesNtB5_28MemoIngredientSingletonIndexNtB5_24NewMemoIngredientIndices6create.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(584) %i.b, ptr noundef nonnull align 8 dereferenceable(584) %i.c, i64 584, i1 false)
-  call void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #33, !noalias !1837
-  %i.ab = call noundef align 8 dereferenceable_or_null(584) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef range(i64 16, 585) 584, i64 noundef 8) #33, !noalias !1837 ; 3 uses
+  call void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #34, !noalias !1837
+  %i.ab = call noundef align 8 dereferenceable_or_null(584) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef range(i64 16, 585) 584, i64 noundef 8) #34, !noalias !1837 ; 3 uses
   %i.ac = icmp eq ptr %i.ab, null
   br i1 %i.ac, label %bb.m, label %bb.p, !prof !33
 
@@ -6986,7 +7001,7 @@ bb.a:
   br i1 %.not11, label %bb.d, label %bb.e
 
 bb.b:                                             ; preds = %._crit_edge
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.06.0.lcssa, i64 noundef 1992, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.06.0.lcssa, i64 noundef 1992, i64 noundef 8) #34
   br label %bb.c
 
 bb.c:                                             ; preds = %._crit_edge, %bb.b
@@ -6996,7 +7011,7 @@ bb.d:                                             ; preds = %.lr.ph
   %i.k = getelementptr inbounds nuw i8, ptr %.sroa.06.015, i64 1984
   %i.l = load atomic ptr, ptr %i.k monotonic, align 8
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.06.015) ]
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.06.015, i64 noundef 1992, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.06.015, i64 noundef 1992, i64 noundef 8) #34
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6result6ResultbNtNtCsgNynMj4ykPw_6notify5error5ErrorEECs4o81Y09oZk1_10ty_project.exit
 
 bb.e:                                             ; preds = %.lr.ph
@@ -7043,7 +7058,7 @@ bb.a:
   br i1 %.not11, label %bb.d, label %bb.e
 
 bb.b:                                             ; preds = %._crit_edge
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.06.0.lcssa, i64 noundef 1992, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.06.0.lcssa, i64 noundef 1992, i64 noundef 8) #34
   br label %bb.c
 
 bb.c:                                             ; preds = %._crit_edge, %bb.b
@@ -7053,7 +7068,7 @@ bb.d:                                             ; preds = %.lr.ph
   %i.k = getelementptr inbounds nuw i8, ptr %.sroa.06.015, i64 1984
   %i.l = load atomic ptr, ptr %i.k monotonic, align 8
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.06.015) ]
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.06.015, i64 noundef 1992, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.06.015, i64 noundef 1992, i64 noundef 8) #34
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6result6ResultuNtNtCsgNynMj4ykPw_6notify5error5ErrorEECs4o81Y09oZk1_10ty_project.exit
 
 bb.e:                                             ; preds = %.lr.ph
@@ -7100,7 +7115,7 @@ bb.a:
   br i1 %.not11, label %bb.d, label %bb.e
 
 bb.b:                                             ; preds = %._crit_edge
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.06.0.lcssa, i64 noundef 1744, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.06.0.lcssa, i64 noundef 1744, i64 noundef 8) #34
   br label %bb.c
 
 bb.c:                                             ; preds = %._crit_edge, %bb.b
@@ -7108,7 +7123,7 @@ bb.c:                                             ; preds = %._crit_edge, %bb.b
 
 bb.d:                                             ; preds = %.lr.ph
   %i.k = load atomic ptr, ptr %.sroa.06.026 monotonic, align 8
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.06.026, i64 noundef 1744, i64 noundef 8) #33
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.06.026, i64 noundef 1744, i64 noundef 8) #34
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsgNynMj4ykPw_6notify7inotify12EventLoopMsgECs4o81Y09oZk1_10ty_project.exit
 
 bb.e:                                             ; preds = %.lr.ph
@@ -7511,8 +7526,8 @@ _RNvXs2_NtCs4o81Y09oZk1_10ty_project2dbNtB5_15ProjectDatabaseNtNtCs4NRVxsYgnAr_4
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !1993
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !1993
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !1993
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #33, !noalias !2000
-  %i.ah = tail call noundef align 8 dereferenceable_or_null(128) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef range(i64 16, 585) 128, i64 noundef 8) #33, !noalias !2000 ; 3 uses
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #34, !noalias !2000
+  %i.ah = tail call noundef align 8 dereferenceable_or_null(128) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef range(i64 16, 585) 128, i64 noundef 8) #34, !noalias !2000 ; 3 uses
   %i.ai = icmp eq ptr %i.ah, null
   br i1 %i.ai, label %bb.l, label %_RNvMNtCscdodAO9FK5_5alloc5boxedINtB2_3BoxNtNtCs4o81Y09oZk1_10ty_project2db15ProjectDatabaseE3newBH_.exit, !prof !33
 
@@ -7814,8 +7829,8 @@ _RNvXs2_NtCs4o81Y09oZk1_10ty_project2dbNtB5_15ProjectDatabaseNtNtCs4NRVxsYgnAr_4
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !2030
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !2030
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !2030
-  tail call void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #33, !noalias !2037
-  %i.ah = tail call noundef align 8 dereferenceable_or_null(128) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef range(i64 16, 585) 128, i64 noundef 8) #33, !noalias !2037 ; 3 uses
+  tail call void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #34, !noalias !2037
+  %i.ah = tail call noundef align 8 dereferenceable_or_null(128) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef range(i64 16, 585) 128, i64 noundef 8) #34, !noalias !2037 ; 3 uses
   %i.ai = icmp eq ptr %i.ah, null
   br i1 %i.ai, label %bb.l, label %_RNvMNtCscdodAO9FK5_5alloc5boxedINtB2_3BoxNtNtCs4o81Y09oZk1_10ty_project2db15ProjectDatabaseE3newBH_.exit, !prof !33
 
@@ -8218,14 +8233,17 @@ declare void @_RNvXs1_NtNtNtCs2AWtUsOyxgP_3std3sys6thread4unixNtB5_6ThreadNtNtNt
 ; Function Attrs: nonlazybind uwtable
 declare { i32, i32 } @_RNvMNtCs56aZGHL6Dc6_7ruff_db5filesNtB2_5Files6system(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(8), ptr noundef nonnull, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(168), ptr noalias noundef nonnull readonly captures(address, read_provenance), i64 noundef) unnamed_addr #1
 
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare { i64, i1 } @llvm.umul.with.overflow.i64(i64, i64) #29
+
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RINvNtNtNtCs4NRVxsYgnAr_4core5slice4sort6stable14driftsort_mainNtNtNtCs45bxiIjzMqg_5salsa8database12memory_usage14IngredientInfoNCINvMNtCscdodAO9FK5_5alloc5sliceSBZ_11sort_by_keyINtNtB8_3cmp7ReversejENCNvMNtCs4o81Y09oZk1_10ty_project2dbNtB3h_15ProjectDatabase17salsa_memory_dumps1_0E0INtNtB2a_3vec3VecBZ_EEB3j_(ptr noalias noundef nonnull align 8, i64 noundef range(i64 0, 72057594037927936), ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #29
+declare void @_RINvNtNtNtCs4NRVxsYgnAr_4core5slice4sort6stable14driftsort_mainNtNtNtCs45bxiIjzMqg_5salsa8database12memory_usage14IngredientInfoNCINvMNtCscdodAO9FK5_5alloc5sliceSBZ_11sort_by_keyINtNtB8_3cmp7ReversejENCNvMNtCs4o81Y09oZk1_10ty_project2dbNtB3h_15ProjectDatabase17salsa_memory_dumps1_0E0INtNtB2a_3vec3VecBZ_EEB3j_(ptr noalias noundef nonnull align 8, i64 noundef range(i64 0, 72057594037927936), ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #30
 
 ; Function Attrs: nonlazybind uwtable
 declare hidden void @_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort25insertion_sort_shift_leftNtNtNtCs45bxiIjzMqg_5salsa8database12memory_usage14IngredientInfoNCINvMNtCscdodAO9FK5_5alloc5sliceSB1m_11sort_by_keyINtNtBa_3cmp7ReversejENCNvMNtCs4o81Y09oZk1_10ty_project2dbNtB3F_15ProjectDatabase17salsa_memory_dumps1_0E0EB3H_(ptr noalias noundef nonnull align 8, i64 noundef range(i64 0, 72057594037927936), i64 noundef, ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #1
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RINvNtNtNtCs4NRVxsYgnAr_4core5slice4sort6stable14driftsort_mainTReNtNtNtCs45bxiIjzMqg_5salsa8database12memory_usage14IngredientInfoENCINvMNtCscdodAO9FK5_5alloc5sliceSBZ_11sort_by_keyINtNtB8_3cmp7ReversejENCNvMNtCs4o81Y09oZk1_10ty_project2dbNtB3l_15ProjectDatabase17salsa_memory_dumps2_0E0INtNtB2e_3vec3VecBZ_EEB3n_(ptr noalias noundef nonnull align 8, i64 noundef range(i64 0, 64051194700380388), ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #29
+declare void @_RINvNtNtNtCs4NRVxsYgnAr_4core5slice4sort6stable14driftsort_mainTReNtNtNtCs45bxiIjzMqg_5salsa8database12memory_usage14IngredientInfoENCINvMNtCscdodAO9FK5_5alloc5sliceSBZ_11sort_by_keyINtNtB8_3cmp7ReversejENCNvMNtCs4o81Y09oZk1_10ty_project2dbNtB3l_15ProjectDatabase17salsa_memory_dumps2_0E0INtNtB2e_3vec3VecBZ_EEB3n_(ptr noalias noundef nonnull align 8, i64 noundef range(i64 0, 64051194700380388), ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #30
 
 ; Function Attrs: nonlazybind uwtable
 declare hidden void @_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort25insertion_sort_shift_leftTReNtNtNtCs45bxiIjzMqg_5salsa8database12memory_usage14IngredientInfoENCINvMNtCscdodAO9FK5_5alloc5sliceSB1m_11sort_by_keyINtNtBa_3cmp7ReversejENCNvMNtCs4o81Y09oZk1_10ty_project2dbNtB3J_15ProjectDatabase17salsa_memory_dumps2_0E0EB3L_(ptr noalias noundef nonnull align 8, i64 noundef range(i64 0, 64051194700380388), i64 noundef, ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #1
@@ -8234,7 +8252,7 @@ declare hidden void @_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsor
 declare hidden void @_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCs4o81Y09oZk1_10ty_project(ptr dead_on_unwind noalias noundef writable sret([24 x i8]) align 8 captures(none) dereferenceable(24), i64 noundef, i1 noundef zeroext, i64 noundef range(i64 1, -9223372036854775807), i64 noundef) unnamed_addr #1
 
 ; Function Attrs: cold minsize noreturn nonlazybind optsize uwtable
-declare void @_RNvNtCscdodAO9FK5_5alloc7raw_vec12handle_error(i64 noundef range(i64 0, -9223372036854775807), i64) unnamed_addr #30
+declare void @_RNvNtCscdodAO9FK5_5alloc7raw_vec12handle_error(i64 noundef range(i64 0, -9223372036854775807), i64) unnamed_addr #31
 
 ; Function Attrs: cold noinline noreturn nonlazybind uwtable
 declare void @_RNvNtCs4NRVxsYgnAr_4core9panicking9panic_fmt(ptr noundef nonnull, ptr noundef nonnull, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24)) unnamed_addr #28
@@ -8249,7 +8267,7 @@ declare hidden void @_RNvXs2_NtNtCs45bxiIjzMqg_5salsa8function4memoINtB5_4MemoNt
 declare hidden void @_RNvXs2_NtNtCs45bxiIjzMqg_5salsa8function4memoINtB5_4MemoNtNvNtCs4o81Y09oZk1_10ty_project2db1__32is_open_file_impl_Configuration_ENtNtNtB9_5table4memo4Memo12memory_usageBY_(ptr dead_on_unwind noalias noundef writable sret([88 x i8]) align 8 captures(none) dereferenceable(88), ptr noundef nonnull align 8) unnamed_addr #1
 
 ; Function Attrs: cold minsize noinline noreturn nonlazybind optsize uwtable
-declare void @_RNvNtCs4NRVxsYgnAr_4core9panicking18panic_bounds_check(i64 noundef, i64 noundef, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24)) unnamed_addr #31
+declare void @_RNvNtCs4NRVxsYgnAr_4core9panicking18panic_bounds_check(i64 noundef, i64 noundef, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24)) unnamed_addr #32
 
 ; Function Attrs: nonlazybind uwtable
 declare hidden noundef align 8 ptr @_RINvYINtNtCscvBHLZPbXnS_10serde_json3ser8CompoundQINtNtCscdodAO9FK5_5alloc3vec3VechENtB6_15PrettyFormatterENtNtCs6nZeqdiIoCH_10serde_core3ser12SerializeMap15serialize_entryeIBN_NtNvMs1_NtCs4o81Y09oZk1_10ty_project2dbNtB2X_15SalsaMemoryDump7to_json11QueryReportEEB2Z_(ptr noalias noundef align 8 dereferenceable(16), ptr noalias noundef nonnull readonly captures(address, read_provenance), i64 noundef, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24)) unnamed_addr #1
@@ -8297,7 +8315,7 @@ declare hidden void @_RNvMsh_NtNtNtCscdodAO9FK5_5alloc11collections5btree8naviga
 declare hidden void @_RNvMsp_NtNtNtCscdodAO9FK5_5alloc11collections5btree8navigateINtNtB7_4node6HandleINtBZ_7NodeRefNtNtBZ_6marker5ImmutNtNtNtCs56aZGHL6Dc6_7ruff_db6system4path13SystemPathBufNtNtB7_7set_val9SetValZSTNtB1w_14LeafOrInternalENtB1w_2KVE19next_back_leaf_edgeCs4o81Y09oZk1_10ty_project(ptr dead_on_unwind noalias noundef writable sret([24 x i8]) align 8 captures(address) dereferenceable(24), ptr noalias noundef readonly align 8 captures(none) dead_on_return dereferenceable(24)) unnamed_addr #1
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare nonnull ptr @llvm.threadlocal.address.p0(ptr nonnull) #32
+declare nonnull ptr @llvm.threadlocal.address.p0(ptr nonnull) #33
 
 ; Function Attrs: cold nonlazybind uwtable
 declare hidden noundef ptr @_RNvMNtNtNtNtCs2AWtUsOyxgP_3std3sys12thread_local6native5eagerINtB2_7StorageINtNtCs4NRVxsYgnAr_4core4cell7RefCellINtNtB1g_6option6OptionNtNtCs33Yq3JqQgDT_9get_size27tracker15StandardTrackerEEE10initializeCs4o81Y09oZk1_10ty_project(ptr noundef nonnull align 8) unnamed_addr #0
@@ -8423,7 +8441,7 @@ declare hidden void @_RNvMsd_Cs4o81Y09oZk1_10ty_projectNtB5_7Project6freeze(i32 
 declare void @_RNvMNtCs56aZGHL6Dc6_7ruff_db5filesNtB2_5Files6freeze(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(8)) unnamed_addr #1
 
 ; Function Attrs: nounwind
-declare void @llvm.x86.sse2.pause() #33
+declare void @llvm.x86.sse2.pause() #34
 
 ; Function Attrs: nonlazybind uwtable
 declare void @_RNvNtNtCs2AWtUsOyxgP_3std6thread9functions9yield_now() unnamed_addr #1
@@ -8432,7 +8450,7 @@ declare void @_RNvNtNtCs2AWtUsOyxgP_3std6thread9functions9yield_now() unnamed_ad
 declare void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() unnamed_addr #5
 
 ; Function Attrs: nounwind nonlazybind allockind("alloc,uninitialized,aligned") allocsize(0) uwtable
-declare noalias noundef ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef, i64 allocalign noundef range(i64 1, -9223372036854775807)) unnamed_addr #34
+declare noalias noundef ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef, i64 allocalign noundef range(i64 1, -9223372036854775807)) unnamed_addr #35
 
 ; Function Attrs: nonlazybind uwtable
 declare noundef zeroext i1 @_RNvXs8_NtCs4NRVxsYgnAr_4core3fmtNtB5_9ArgumentsNtB5_7Display3fmt(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(16), ptr noalias noundef align 8 dereferenceable(24)) unnamed_addr #1
@@ -8591,10 +8609,10 @@ declare hidden noundef nonnull ptr @_RINvMs9_NtCs4PlFOFpHNjl_3wyz4comuINtB6_7Add
 declare void @_RNvMs6_NtCs3MGJH6NE8G5_15crossbeam_epoch8internalNtB5_5Local8finalize(ptr noundef nonnull align 128) unnamed_addr #0
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMs3_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecNtNtCsfCaL8mGBm0d_17crossbeam_channel5waker5EntryE8grow_oneCs4o81Y09oZk1_10ty_project(ptr noalias noundef align 8 dereferenceable(16)) unnamed_addr #29
+declare void @_RNvMs3_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecNtNtCsfCaL8mGBm0d_17crossbeam_channel5waker5EntryE8grow_oneCs4o81Y09oZk1_10ty_project(ptr noalias noundef align 8 dereferenceable(16)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMs3_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecNtNtNtCs56aZGHL6Dc6_7ruff_db6system4path13SystemPathBufE8grow_oneCs4o81Y09oZk1_10ty_project(ptr noalias noundef align 8 dereferenceable(16)) unnamed_addr #29
+declare void @_RNvMs3_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecNtNtNtCs56aZGHL6Dc6_7ruff_db6system4path13SystemPathBufE8grow_oneCs4o81Y09oZk1_10ty_project(ptr noalias noundef align 8 dereferenceable(16)) unnamed_addr #30
 
 ; Function Attrs: nonlazybind uwtable
 declare hidden void @_RNvMs0_NtNtCs4o81Y09oZk1_10ty_project2db7changesNtB5_18ConfigurationPaths13from_metadata(ptr dead_on_unwind noalias noundef writable sret([24 x i8]) align 8 captures(none) dereferenceable(24), ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(728)) unnamed_addr #1
@@ -8747,7 +8765,7 @@ declare hidden void @_RNvMsd_Cs4o81Y09oZk1_10ty_projectNtB5_7Project25replace_in
 declare hidden noundef zeroext i1 @_RINvMs2_NtNtCs2AWtUsOyxgP_3std6thread5localINtB6_8LocalKeyNtNtCs45bxiIjzMqg_5salsa6attach8AttachedE4withNCINvBW_6attachbDNtNtCs4o81Y09oZk1_10ty_project2db2DbEL_NCNvB1X_17is_open_file_impl0E0bEB1Z_(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(8), ptr noalias noundef align 8 captures(address) dead_on_return dereferenceable(40)) unnamed_addr #1
 
 ; Function Attrs: cold minsize noreturn nonlazybind optsize uwtable
-declare void @_RNvNtCscdodAO9FK5_5alloc5alloc18handle_alloc_error(i64 noundef range(i64 1, -9223372036854775807), i64 noundef) unnamed_addr #30
+declare void @_RNvNtCscdodAO9FK5_5alloc5alloc18handle_alloc_error(i64 noundef range(i64 1, -9223372036854775807), i64 noundef) unnamed_addr #31
 
 ; Function Attrs: nonlazybind uwtable
 declare void @_RNvXs_NtCs3pBv9WGWlWf_12tracing_core8callsiteNtB4_15DefaultCallsiteNtB4_8Callsite12set_interest(ptr noundef nonnull align 8, i8 noundef range(i8 0, 3)) unnamed_addr #1
@@ -8903,70 +8921,70 @@ declare noundef zeroext i1 @_RNvMs2_NtCs3pBv9WGWlWf_12tracing_core10dispatcherNt
 declare hidden void @_RNvMs1_NtCscdodAO9FK5_5alloc3vecINtB5_3VechE17extend_from_sliceCs4o81Y09oZk1_10ty_project(ptr noalias noundef align 8 dereferenceable(24), ptr noalias noundef nonnull readonly captures(address, read_provenance), i64 noundef range(i64 0, -9223372036854775808)) unnamed_addr #1
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcDNtNtCs3pBv9WGWlWf_12tracing_core10subscriber10SubscriberNtNtCs4NRVxsYgnAr_4core6marker4SendNtB1C_4SyncEL_E9drop_slowBK_(ptr noalias noundef align 8 dereferenceable(16)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcDNtNtCs3pBv9WGWlWf_12tracing_core10subscriber10SubscriberNtNtCs4NRVxsYgnAr_4core6marker4SendNtB1C_4SyncEL_E9drop_slowBK_(ptr noalias noundef align 8 dereferenceable(16)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcDNtNtCs56aZGHL6Dc6_7ruff_db6system6SystemNtNtCs4NRVxsYgnAr_4core6marker4SendNtNtNtB1o_5panic11unwind_safe13RefUnwindSafeNtB1m_4SyncEL_E9drop_slowCs4o81Y09oZk1_10ty_project(ptr noalias noundef align 8 dereferenceable(16)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcDNtNtCs56aZGHL6Dc6_7ruff_db6system6SystemNtNtCs4NRVxsYgnAr_4core6marker4SendNtNtNtB1o_5panic11unwind_safe13RefUnwindSafeNtB1m_4SyncEL_E9drop_slowCs4o81Y09oZk1_10ty_project(ptr noalias noundef align 8 dereferenceable(16)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcDNtNtNtCs98D8VPWzHuM_14regex_automata4util9prefilter10PrefilterIEL_E9drop_slowBM_(ptr noalias noundef align 8 dereferenceable(16)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcDNtNtNtCs98D8VPWzHuM_14regex_automata4util9prefilter10PrefilterIEL_E9drop_slowBM_(ptr noalias noundef align 8 dereferenceable(16)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcINtNtCsejIXhd4qXh6_8lock_api6rwlock16RwLockWriteGuardNtNtCseeqNL4LYPyI_7dashmap4lock9RawRwLockINtNtNtCsauNtLCAh4zB_9hashbrown3raw5inner8RawTableTNtNtNtCs56aZGHL6Dc6_7ruff_db6system4path13SystemPathBufINtNtB1A_4util11SharedValueNtNtB36_5files4FileEEEEE9drop_slowB36_(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcINtNtCsejIXhd4qXh6_8lock_api6rwlock16RwLockWriteGuardNtNtCseeqNL4LYPyI_7dashmap4lock9RawRwLockINtNtNtCsauNtLCAh4zB_9hashbrown3raw5inner8RawTableTNtNtNtCs56aZGHL6Dc6_7ruff_db6system4path13SystemPathBufINtNtB1A_4util11SharedValueNtNtB36_5files4FileEEEEE9drop_slowB36_(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcINtNtNtCs2AWtUsOyxgP_3std6thread9lifecycle6PacketuEE9drop_slowCsfRVkQhu4QG3_10rayon_core(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcINtNtNtCs2AWtUsOyxgP_3std6thread9lifecycle6PacketuEE9drop_slowCsfRVkQhu4QG3_10rayon_core(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcINtNtNtCs4NRVxsYgnAr_4core4sync6atomic6AtomichEE9drop_slowCs45bxiIjzMqg_5salsa(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcINtNtNtCs4NRVxsYgnAr_4core4sync6atomic6AtomichEE9drop_slowCs45bxiIjzMqg_5salsa(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcINtNtNtCs98D8VPWzHuM_14regex_automata4util4pool4PoolINtNtB7_3vec3VecjEEE9drop_slowCsizY4S0OBG5z_6ignore(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcINtNtNtCs98D8VPWzHuM_14regex_automata4util4pool4PoolINtNtB7_3vec3VecjEEE9drop_slowCsizY4S0OBG5z_6ignore(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtCs9BeaGo73rC4_16ruff_source_file15SourceFileInnerE9drop_slowCs56aZGHL6Dc6_7ruff_db(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtCs9BeaGo73rC4_16ruff_source_file15SourceFileInnerE9drop_slowCs56aZGHL6Dc6_7ruff_db(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtCs45bxiIjzMqg_5salsa5zalsa5ZalsaE9drop_slowBJ_(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtCs45bxiIjzMqg_5salsa5zalsa5ZalsaE9drop_slowBJ_(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtCs45bxiIjzMqg_5salsa7storage10CoordinateE9drop_slowBJ_(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtCs45bxiIjzMqg_5salsa7storage10CoordinateE9drop_slowBJ_(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtCs56aZGHL6Dc6_7ruff_db5files10FilesInnerE9drop_slowBJ_(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtCs56aZGHL6Dc6_7ruff_db5files10FilesInnerE9drop_slowBJ_(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtCsfCaL8mGBm0d_17crossbeam_channel7context5InnerE9drop_slowBJ_(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtCsfCaL8mGBm0d_17crossbeam_channel7context5InnerE9drop_slowBJ_(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtCsfDzkztWVnn_18ty_module_resolver4path15SearchPathInnerE9drop_slowBJ_(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtCsfDzkztWVnn_18ty_module_resolver4path15SearchPathInnerE9drop_slowBJ_(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtCsl5sv5rsrD2X_3mio5waker5WakerE9drop_slowCsgNynMj4ykPw_6notify(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtCsl5sv5rsrD2X_3mio5waker5WakerE9drop_slowCsgNynMj4ykPw_6notify(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtCsoTR8nlGN3X_18ty_python_semantic4lint13RuleSelectionE9drop_slowCs4o81Y09oZk1_10ty_project(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtCsoTR8nlGN3X_18ty_python_semantic4lint13RuleSelectionE9drop_slowCs4o81Y09oZk1_10ty_project(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs2AWtUsOyxgP_3std6thread6thread5InnerNtNtBL_5alloc6SystemE9drop_slowBL_(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs2AWtUsOyxgP_3std6thread6thread5InnerNtNtBL_5alloc6SystemE9drop_slowBL_(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs56aZGHL6Dc6_7ruff_db6system4path13SystemPathBufE9drop_slowCs2Qp84xiUxLo_17ruff_ranged_value(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs56aZGHL6Dc6_7ruff_db6system4path13SystemPathBufE9drop_slowCs2Qp84xiUxLo_17ruff_ranged_value(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs98D8VPWzHuM_14regex_automata4meta5regex6RegexIE9drop_slowBL_(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs98D8VPWzHuM_14regex_automata4meta5regex6RegexIE9drop_slowBL_(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs98D8VPWzHuM_14regex_automata4util8captures14GroupInfoInnerE9drop_slowBL_(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs98D8VPWzHuM_14regex_automata4util8captures14GroupInfoInnerE9drop_slowBL_(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtNtCs2AWtUsOyxgP_3std4sync4mpmc7context5InnerE9drop_slowCsgNynMj4ykPw_6notify(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtNtCs2AWtUsOyxgP_3std4sync4mpmc7context5InnerE9drop_slowCsgNynMj4ykPw_6notify(ptr noalias noundef align 8 dereferenceable(8)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcSNtNtB7_6string6StringE9drop_slowCs44bUZaa7qIB_5regex(ptr noalias noundef align 8 dereferenceable(16)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcSNtNtB7_6string6StringE9drop_slowCs44bUZaa7qIB_5regex(ptr noalias noundef align 8 dereferenceable(16)) unnamed_addr #30
 
 ; Function Attrs: noinline nonlazybind uwtable
-declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcShE9drop_slowCs98D8VPWzHuM_14regex_automata(ptr noalias noundef align 8 dereferenceable(16)) unnamed_addr #29
+declare void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcShE9drop_slowCs98D8VPWzHuM_14regex_automata(ptr noalias noundef align 8 dereferenceable(16)) unnamed_addr #30
 
 ; Function Attrs: nonlazybind uwtable
 declare noundef zeroext i1 @_RNvMsa_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Formatter9write_str(ptr noalias noundef align 8 dereferenceable(24), ptr noalias noundef nonnull readonly captures(address, read_provenance), i64 noundef) unnamed_addr #1
@@ -8993,7 +9011,7 @@ declare hidden noundef zeroext i1 @_RNvXsV_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcD
 declare noundef zeroext i1 @_RNvMs1_NtNtCs4NRVxsYgnAr_4core3fmt8buildersNtB5_11DebugStruct21finish_non_exhaustive(ptr noalias noundef align 8 dereferenceable(16)) unnamed_addr #1
 
 ; Function Attrs: nounwind nonlazybind allockind("free") uwtable
-declare void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr allocptr noundef nonnull captures(address), i64 noundef, i64 noundef range(i64 1, -9223372036854775807)) unnamed_addr #35
+declare void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr allocptr noundef nonnull captures(address), i64 noundef, i64 noundef range(i64 1, -9223372036854775807)) unnamed_addr #36
 
 ; Function Attrs: nonlazybind uwtable
 declare noundef zeroext i1 @_RNvXsb_NtCs4NRVxsYgnAr_4core3fmtNtB5_9FormatterNtB5_5Write10write_char(ptr noalias noundef align 8 dereferenceable(24), i32 noundef range(i32 0, 1114112)) unnamed_addr #1
@@ -9107,7 +9125,7 @@ declare void @_RNvMs3_NtCs45bxiIjzMqg_5salsa7runtimeNtB5_7Runtime20report_tracke
 declare void @_RNvMs2_NtCs45bxiIjzMqg_5salsa5zalsaNtB5_5Zalsa9evict_lru(ptr noalias noundef align 8 dereferenceable(1368)) unnamed_addr #1
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #36
+declare i64 @llvm.usub.sat.i64(i64, i64) #29
 
 ; Function Attrs: nocallback nofree nosync nounwind nonlazybind willreturn memory(argmem: read)
 declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #37
@@ -9119,7 +9137,7 @@ declare void @llvm.experimental.noalias.scope.decl(metadata) #38
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #39
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umin.i32(i32, i32) #36
+declare i32 @llvm.umin.i32(i32, i32) #29
 
 attributes #0 = { cold nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #1 = { nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
@@ -9150,14 +9168,14 @@ attributes #25 = { nocallback nofree nosync nounwind willreturn memory(inaccessi
 attributes #26 = { cold minsize noinline noreturn nounwind nonlazybind optsize uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #27 = { cold noreturn nounwind memory(inaccessiblemem: write) }
 attributes #28 = { cold noinline noreturn nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #29 = { noinline nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #30 = { cold minsize noreturn nonlazybind optsize uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #31 = { cold minsize noinline noreturn nonlazybind optsize uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #32 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #33 = { nounwind }
-attributes #34 = { nounwind nonlazybind allockind("alloc,uninitialized,aligned") allocsize(0) uwtable "alloc-family"="__rust_alloc" "alloc-variant-zeroed"="_RNvCs9wFQrvczXsK_7___rustc19___rust_alloc_zeroed" "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #35 = { nounwind nonlazybind allockind("free") uwtable "alloc-family"="__rust_alloc" "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #36 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #29 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #30 = { noinline nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #31 = { cold minsize noreturn nonlazybind optsize uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #32 = { cold minsize noinline noreturn nonlazybind optsize uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #33 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #34 = { nounwind }
+attributes #35 = { nounwind nonlazybind allockind("alloc,uninitialized,aligned") allocsize(0) uwtable "alloc-family"="__rust_alloc" "alloc-variant-zeroed"="_RNvCs9wFQrvczXsK_7___rustc19___rust_alloc_zeroed" "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #36 = { nounwind nonlazybind allockind("free") uwtable "alloc-family"="__rust_alloc" "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #37 = { nocallback nofree nosync nounwind nonlazybind willreturn memory(argmem: read) }
 attributes #38 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
 attributes #39 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }

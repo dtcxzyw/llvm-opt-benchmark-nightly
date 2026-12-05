@@ -205,7 +205,7 @@ bb.fr:                                            ; preds = %.noexc186.i, %._ZN4
   store i64 %i.pg, ptr %i.ox, align 8, !noalias !9875
   %.sroa.0305.0.copyload.i = load ptr, ptr %i.ow, align 8, !alias.scope !9878, !nonnull !79, !noundef !79 ; 5 uses
   %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ov, i64 1088
-  %.sroa.2.0.copyload.i = load i64, ptr %.sroa.2.0..sroa_idx.i, align 8, !alias.scope !9878 ; 4 uses
+  %.sroa.2.0.copyload.i = load i64, ptr %.sroa.2.0..sroa_idx.i, align 8, !alias.scope !9878 ; 3 uses
   %.sroa.3306.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ov, i64 1104
   %.sroa.3306.0.copyload.i = load i64, ptr %.sroa.3306.0..sroa_idx.i, align 8, !alias.scope !9878 ; 2 uses
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ov, i64 1112
@@ -213,35 +213,32 @@ bb.fr:                                            ; preds = %.noexc186.i, %._ZN4
   store i64 %i.pf, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !9873
   %.sroa.5.0..sroa_idx.i185.i = getelementptr inbounds nuw i8, ptr %i.ov, i64 1120
   store i64 %.pre-phi2.i.i183.i, ptr %.sroa.5.0..sroa_idx.i185.i, align 8, !alias.scope !9873
+  %2 = add i64 %.sroa.2.0.copyload.i, 1           ; 2 uses
   %.val13.i.i.i.i.i = load <16 x i8>, ptr %.sroa.0305.0.copyload.i, align 16, !noalias !9879
   %i.ph = icmp eq i64 %.sroa.2.0.copyload.i, 0
   br i1 %i.ph, label %bb.fs, label %_ZN9hashbrown3raw11TableLayout20calculate_layout_for17hb76643e6316511fcE.exit.i.i.i.i.i.i
 
 _ZN9hashbrown3raw11TableLayout20calculate_layout_for17hb76643e6316511fcE.exit.i.i.i.i.i.i: ; preds = %bb.fr
-  %2 = mul i64 %.sroa.2.0.copyload.i, 104         ; 2 uses
-  %3 = add i64 %2, 104
-  %4 = icmp ult i64 %3, -15
-  call void @llvm.assume(i1 %4)
-  %i.pi = and i64 %2, -16                         ; 2 uses
-  %5 = add i64 %i.pi, 112                         ; 2 uses
+  %3 = call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %2, i64 104) ; 2 uses
+  %4 = extractvalue { i64, i1 } %3, 1             ; 2 uses
+  %5 = extractvalue { i64, i1 } %3, 0
+  %6 = add nuw i64 %5, 8
+  %i.pi = and i64 %6, -16                         ; 2 uses
   %i.pj = add i64 %.sroa.2.0.copyload.i, 17
-  %i.pk = add i64 %i.pj, %5                       ; 3 uses
-  %6 = icmp uge i64 %i.pk, %5
-  call void @llvm.assume(i1 %6)
-  %7 = icmp ult i64 %i.pk, 9223372036854775793
-  call void @llvm.assume(i1 %7)
-  %i.pl = sub i64 -112, %i.pi
+  %i.pk = add i64 %i.pj, %i.pi
+  %.sroa.9.0.i.i.i.i.i.i = select i1 %4, i64 undef, i64 %i.pi, !prof !81
+  %.sroa.7.0.i.i.i.i.i.i = select i1 %4, i64 undef, i64 %i.pk, !prof !81
+  %i.pl = sub nsw i64 0, %.sroa.9.0.i.i.i.i.i.i
   %i.pm = getelementptr inbounds i8, ptr %.sroa.0305.0.copyload.i, i64 %i.pl
   br label %bb.fs
 
 bb.fs:                                            ; preds = %_ZN9hashbrown3raw11TableLayout20calculate_layout_for17hb76643e6316511fcE.exit.i.i.i.i.i.i, %bb.fr
-  %.sroa.5.sroa.0.0.i.i.i.i.i.i = phi i64 [ %i.pk, %_ZN9hashbrown3raw11TableLayout20calculate_layout_for17hb76643e6316511fcE.exit.i.i.i.i.i.i ], [ undef, %bb.fr ]
+  %.sroa.5.sroa.0.0.i.i.i.i.i.i = phi i64 [ %.sroa.7.0.i.i.i.i.i.i, %_ZN9hashbrown3raw11TableLayout20calculate_layout_for17hb76643e6316511fcE.exit.i.i.i.i.i.i ], [ undef, %bb.fr ]
   %.sroa.5.sroa.4.0.i.i.i.i.i.i = phi ptr [ %i.pm, %_ZN9hashbrown3raw11TableLayout20calculate_layout_for17hb76643e6316511fcE.exit.i.i.i.i.i.i ], [ undef, %bb.fr ]
   %.sroa.0.0.i.i.i.i.i.i = phi i64 [ 16, %_ZN9hashbrown3raw11TableLayout20calculate_layout_for17hb76643e6316511fcE.exit.i.i.i.i.i.i ], [ 0, %bb.fr ]
   %i.pn = getelementptr inbounds nuw i8, ptr %.sroa.0305.0.copyload.i, i64 16
   %i.po = icmp sgt <16 x i8> %.val13.i.i.i.i.i, splat (i8 -1)
-  %8 = getelementptr i8, ptr %.sroa.0305.0.copyload.i, i64 %.sroa.2.0.copyload.i
-  %i.pp = getelementptr i8, ptr %8, i64 1
+  %i.pp = getelementptr inbounds nuw i8, ptr %.sroa.0305.0.copyload.i, i64 %2
   %i.pq = getelementptr inbounds nuw i8, ptr %0, i64 4672
   store i64 %.sroa.0.0.i.i.i.i.i.i, ptr %i.pq, align 8, !noalias !9770
   %.sroa.7308.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 4680

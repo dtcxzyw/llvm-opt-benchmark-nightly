@@ -204,8 +204,8 @@ bb.e:                                             ; preds = %bb.c
   %i.o = or disjoint i32 %i.n, %i.b
   br label %bb.f
 
-.loopexit.a:                                      ; preds = %.preheader40.2, %.preheader40.1, %.preheader40.preheader
-  %.044.lcssa = phi i32 [ 7, %.preheader40.preheader ], [ 6, %.preheader40.1 ], [ %spec.select, %.preheader40.2 ]
+.loopexit.a:                                      ; preds = %.preheader40.3, %.preheader40.2, %.preheader40.1, %.preheader40.preheader
+  %.044.lcssa = phi i32 [ 7, %.preheader40.preheader ], [ 6, %.preheader40.1 ], [ 5, %.preheader40.2 ], [ 4, %.preheader40.3 ]
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 8
   %.val38 = load ptr, ptr %i.p, align 8, !tbaa !60
   tail call fastcc void @_ZN12_GLOBAL__N_124ARMTargetWinCOFFStreamer20emitARMWinUnwindCodeEjii(ptr %.val38, i32 noundef 55, i32 noundef %.044.lcssa, i32 noundef %.lobit)
@@ -219,8 +219,12 @@ bb.e:                                             ; preds = %bb.c
 .preheader40.2:                                   ; preds = %.preheader40.1
   %i.r = and i32 %1, 32
   %.not32.2.not = icmp eq i32 %i.r, 0
-  %spec.select = select i1 %.not32.2.not, i32 4, i32 5
-  br label %.loopexit.a
+  br i1 %.not32.2.not, label %.preheader40.3, label %.loopexit.a
+
+.preheader40.3:                                   ; preds = %.preheader40.2
+  %3 = and i32 %1, 16
+  %.not32.3.not = icmp eq i32 %3, 0
+  br i1 %.not32.3.not, label %bb.h, label %.loopexit.a
 
 .critedge:                                        ; preds = %.preheader.3, %bb.b, %bb.a
   %i.s = shl nuw nsw i32 %.lobit, 14
@@ -240,7 +244,7 @@ bb.g:                                             ; preds = %.critedge
   tail call fastcc void @_ZN12_GLOBAL__N_124ARMTargetWinCOFFStreamer20emitARMWinUnwindCodeEjii(ptr %.val, i32 noundef 58, i32 noundef %i.t, i32 noundef 0)
   br label %bb.h
 
-bb.h:                                             ; preds = %bb.d, %bb.f, %bb.g, %.loopexit.a
+bb.h:                                             ; preds = %.loopexit.a, %.preheader40.3, %bb.d, %bb.f, %bb.g
   ret void
 }
 

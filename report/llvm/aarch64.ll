@@ -204,8 +204,8 @@ bb.a:
   %5 = alloca %"class.llvm::Twine", align 8       ; 7 uses
   %6 = alloca %"class.llvm::formatv_object", align 8 ; 11 uses
   %7 = alloca %"class.llvm::formatv_object.47", align 8 ; 11 uses
-  %8 = alloca %"class.llvm::Error", align 8       ; 5 uses
-  %9 = alloca %"class.llvm::Error", align 8       ; 5 uses
+  %8 = alloca %"class.llvm::Error", align 8       ; 9 uses
+  %9 = alloca %"class.llvm::Error", align 8       ; 9 uses
   %10 = alloca %"class.llvm::Error", align 8      ; 4 uses
   %11 = alloca %"class.llvm::Error", align 8
   %12 = alloca %"class.llvm::Error", align 8
@@ -472,13 +472,18 @@ bb.k:                                             ; preds = %bb.j
   store i32 %spec.select.i.i.i.i.i, ptr %i.j, align 4, !noalias !335
   call void @_ZN4llvm18BinaryStreamWriter10writeBytesENS_8ArrayRefIhEE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %8, ptr noundef nonnull align 8 dereferenceable(64) %3, ptr nonnull %i.j, i64 4) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #16, !noalias !335
-  %17 = lshr i32 %i.ea, 16                        ; 2 uses
-  %18 = lshr i64 %i.dw, 32
-  %i.ek = icmp eq i32 %17, 0
-  br i1 %i.ek, label %bb.l, label %_ZN4llvm5ErrorD2Ev.exit.1.i
+  %17 = load ptr, ptr %8, align 8, !tbaa !93, !alias.scope !334
+  %i.ek = icmp eq ptr %17, null
+  br i1 %i.ek, label %18, label %_ZN4llvm5ErrorD2Ev.exit30.i.a
 
-_ZN4llvm5ErrorD2Ev.exit.1.i:                      ; preds = %bb.k
-  %i.el = shl nuw nsw i32 %17, 5
+18:                                               ; preds = %bb.k
+  %19 = lshr i32 %i.ea, 16                        ; 2 uses
+  %20 = lshr i64 %i.dw, 32
+  %21 = icmp eq i32 %19, 0
+  br i1 %21, label %bb.l, label %_ZN4llvm5ErrorD2Ev.exit.1.i
+
+_ZN4llvm5ErrorD2Ev.exit.1.i:                      ; preds = %18
+  %i.el = shl nuw nsw i32 %19, 5
   %i.em = or disjoint i32 %i.el, -224395256       ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j) #16, !noalias !335
   %i.en = load ptr, ptr %i.bv, align 8, !tbaa !345, !noalias !346 ; 2 uses
@@ -492,10 +497,12 @@ _ZN4llvm5ErrorD2Ev.exit.1.i:                      ; preds = %bb.k
   store i32 %spec.select.i.i.i.i.1.i, ptr %i.j, align 4, !noalias !335
   call void @_ZN4llvm18BinaryStreamWriter10writeBytesENS_8ArrayRefIhEE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %8, ptr noundef nonnull align 8 dereferenceable(64) %3, ptr nonnull %i.j, i64 4) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #16, !noalias !335
-  br label %bb.l
+  %22 = load ptr, ptr %8, align 8, !tbaa !93, !alias.scope !334
+  %.not.1.i = icmp eq ptr %22, null
+  br i1 %.not.1.i, label %bb.l, label %_ZN4llvm5ErrorD2Ev.exit30.i.a
 
-bb.l:                                             ; preds = %_ZN4llvm5ErrorD2Ev.exit.1.i, %bb.k
-  %i.et = trunc nuw i64 %18 to i32
+bb.l:                                             ; preds = %_ZN4llvm5ErrorD2Ev.exit.1.i, %18
+  %i.et = trunc nuw i64 %20 to i32
   %i.eu = and i32 %i.et, 65535                    ; 2 uses
   %i.ev = lshr i64 %i.dw, 48                      ; 2 uses
   %i.ew = icmp eq i32 %i.eu, 0
@@ -516,11 +523,13 @@ _ZN4llvm5ErrorD2Ev.exit.2.i:                      ; preds = %bb.l
   store i32 %spec.select.i.i.i.i.2.i, ptr %i.j, align 4, !noalias !335
   call void @_ZN4llvm18BinaryStreamWriter10writeBytesENS_8ArrayRefIhEE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %8, ptr noundef nonnull align 8 dereferenceable(64) %3, ptr nonnull %i.j, i64 4) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #16, !noalias !335
-  br label %bb.m
+  %23 = load ptr, ptr %8, align 8, !tbaa !93, !alias.scope !334
+  %.not.2.i = icmp eq ptr %23, null
+  br i1 %.not.2.i, label %bb.m, label %_ZN4llvm5ErrorD2Ev.exit30.i.a
 
 bb.m:                                             ; preds = %_ZN4llvm5ErrorD2Ev.exit.2.i, %bb.l
   %i.ff = icmp eq i64 %i.ev, 0
-  br i1 %i.ff, label %_ZN4llvm5ErrorD2Ev.exit30.i.a, label %_ZN4llvm5ErrorD2Ev.exit.3.i
+  br i1 %i.ff, label %_ZN4llvm5ErrorD2Ev.exit30.i, label %_ZN4llvm5ErrorD2Ev.exit.3.i
 
 _ZN4llvm5ErrorD2Ev.exit.3.i:                      ; preds = %bb.m
   %i.fg = trunc nuw nsw i64 %i.ev to i32
@@ -538,10 +547,15 @@ _ZN4llvm5ErrorD2Ev.exit.3.i:                      ; preds = %bb.m
   store i32 %spec.select.i.i.i.i.3.i, ptr %i.j, align 4, !noalias !335
   call void @_ZN4llvm18BinaryStreamWriter10writeBytesENS_8ArrayRefIhEE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %8, ptr noundef nonnull align 8 dereferenceable(64) %3, ptr nonnull %i.j, i64 4) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #16, !noalias !335
+  %24 = load ptr, ptr %8, align 8, !tbaa !93, !alias.scope !334
+  %.not.3.i = icmp eq ptr %24, null
+  br i1 %.not.3.i, label %_ZN4llvm5ErrorD2Ev.exit30.i, label %_ZN4llvm5ErrorD2Ev.exit30.i.a
+
+_ZN4llvm5ErrorD2Ev.exit30.i:                      ; preds = %_ZN4llvm5ErrorD2Ev.exit.3.i, %bb.m
+  store ptr null, ptr %8, align 8, !tbaa !93, !alias.scope !334
   br label %_ZN4llvm5ErrorD2Ev.exit30.i.a
 
-_ZN4llvm5ErrorD2Ev.exit30.i.a:                    ; preds = %_ZN4llvm5ErrorD2Ev.exit.3.i, %bb.m
-  store ptr null, ptr %8, align 8, !tbaa !93, !alias.scope !334
+_ZN4llvm5ErrorD2Ev.exit30.i.a:                    ; preds = %_ZN4llvm5ErrorD2Ev.exit30.i, %_ZN4llvm5ErrorD2Ev.exit.3.i, %_ZN4llvm5ErrorD2Ev.exit.2.i, %_ZN4llvm5ErrorD2Ev.exit.1.i, %bb.k
   %.sroa.0.0.copyload.i.i99 = load i64, ptr %i.de, align 8, !tbaa !52
   %i.fp = getelementptr inbounds nuw i8, ptr %.sroa.0225.0314, i64 8
   %i.fq = load i32, ptr %i.fp, align 8, !tbaa !347
@@ -564,13 +578,18 @@ _ZN4llvm5ErrorD2Ev.exit30.i.a:                    ; preds = %_ZN4llvm5ErrorD2Ev.
   store i32 %spec.select.i.i.i.i.i102, ptr %i.i, align 4, !noalias !349
   call void @_ZN4llvm18BinaryStreamWriter10writeBytesENS_8ArrayRefIhEE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %9, ptr noundef nonnull align 8 dereferenceable(64) %3, ptr nonnull %i.i, i64 4) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #16, !noalias !349
-  %19 = lshr i32 %i.ft, 16                        ; 2 uses
-  %20 = lshr i64 %i.fs, 32
-  %i.gd = icmp eq i32 %19, 0
-  br i1 %i.gd, label %bb.n, label %_ZN4llvm5ErrorD2Ev.exit.1.i104
+  %25 = load ptr, ptr %9, align 8, !tbaa !93, !alias.scope !348
+  %i.gd = icmp eq ptr %25, null
+  br i1 %i.gd, label %26, label %_ZN4llvm5ErrorD2Ev.exit122
 
-_ZN4llvm5ErrorD2Ev.exit.1.i104:                   ; preds = %_ZN4llvm5ErrorD2Ev.exit30.i.a
-  %i.ge = shl nuw nsw i32 %19, 5
+26:                                               ; preds = %_ZN4llvm5ErrorD2Ev.exit30.i.a
+  %27 = lshr i32 %i.ft, 16                        ; 2 uses
+  %28 = lshr i64 %i.fs, 32
+  %29 = icmp eq i32 %27, 0
+  br i1 %29, label %bb.n, label %_ZN4llvm5ErrorD2Ev.exit.1.i104
+
+_ZN4llvm5ErrorD2Ev.exit.1.i104:                   ; preds = %26
+  %i.ge = shl nuw nsw i32 %27, 5
   %i.gf = or disjoint i32 %i.ge, -224395255       ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #16, !noalias !349
   %i.gg = load ptr, ptr %i.bv, align 8, !tbaa !345, !noalias !350 ; 2 uses
@@ -584,10 +603,12 @@ _ZN4llvm5ErrorD2Ev.exit.1.i104:                   ; preds = %_ZN4llvm5ErrorD2Ev.
   store i32 %spec.select.i.i.i.i.1.i107, ptr %i.i, align 4, !noalias !349
   call void @_ZN4llvm18BinaryStreamWriter10writeBytesENS_8ArrayRefIhEE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %9, ptr noundef nonnull align 8 dereferenceable(64) %3, ptr nonnull %i.i, i64 4) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #16, !noalias !349
-  br label %bb.n
+  %30 = load ptr, ptr %9, align 8, !tbaa !93, !alias.scope !348
+  %.not.1.i108 = icmp eq ptr %30, null
+  br i1 %.not.1.i108, label %bb.n, label %_ZN4llvm5ErrorD2Ev.exit122
 
-bb.n:                                             ; preds = %_ZN4llvm5ErrorD2Ev.exit.1.i104, %_ZN4llvm5ErrorD2Ev.exit30.i.a
-  %i.gm = trunc nuw i64 %20 to i32
+bb.n:                                             ; preds = %_ZN4llvm5ErrorD2Ev.exit.1.i104, %26
+  %i.gm = trunc nuw i64 %28 to i32
   %i.gn = and i32 %i.gm, 65535                    ; 2 uses
   %i.go = lshr i64 %i.fs, 48                      ; 2 uses
   %i.gp = icmp eq i32 %i.gn, 0
@@ -608,7 +629,9 @@ _ZN4llvm5ErrorD2Ev.exit.2.i109:                   ; preds = %bb.n
   store i32 %spec.select.i.i.i.i.2.i112, ptr %i.i, align 4, !noalias !349
   call void @_ZN4llvm18BinaryStreamWriter10writeBytesENS_8ArrayRefIhEE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %9, ptr noundef nonnull align 8 dereferenceable(64) %3, ptr nonnull %i.i, i64 4) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #16, !noalias !349
-  br label %bb.o
+  %31 = load ptr, ptr %9, align 8, !tbaa !93, !alias.scope !348
+  %.not.2.i113 = icmp eq ptr %31, null
+  br i1 %.not.2.i113, label %bb.o, label %_ZN4llvm5ErrorD2Ev.exit122
 
 bb.o:                                             ; preds = %_ZN4llvm5ErrorD2Ev.exit.2.i109, %bb.n
   %i.gy = icmp eq i64 %i.go, 0
@@ -630,13 +653,18 @@ _ZN4llvm5ErrorD2Ev.exit.3.i114:                   ; preds = %bb.o
   store i32 %spec.select.i.i.i.i.3.i117, ptr %i.i, align 4, !noalias !349
   call void @_ZN4llvm18BinaryStreamWriter10writeBytesENS_8ArrayRefIhEE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %9, ptr noundef nonnull align 8 dereferenceable(64) %3, ptr nonnull %i.i, i64 4) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #16, !noalias !349
-  br label %_ZN4llvm5ErrorD2Ev.exit30.i119
+  %32 = load ptr, ptr %9, align 8, !tbaa !93, !alias.scope !348
+  %.not.3.i118 = icmp eq ptr %32, null
+  br i1 %.not.3.i118, label %_ZN4llvm5ErrorD2Ev.exit30.i119, label %_ZN4llvm5ErrorD2Ev.exit122
 
 _ZN4llvm5ErrorD2Ev.exit30.i119:                   ; preds = %_ZN4llvm5ErrorD2Ev.exit.3.i114, %bb.o
   store ptr null, ptr %9, align 8, !tbaa !93, !alias.scope !348
+  br label %_ZN4llvm5ErrorD2Ev.exit122
+
+_ZN4llvm5ErrorD2Ev.exit122:                       ; preds = %_ZN4llvm5ErrorD2Ev.exit30.i119, %_ZN4llvm5ErrorD2Ev.exit.3.i114, %_ZN4llvm5ErrorD2Ev.exit.2.i109, %_ZN4llvm5ErrorD2Ev.exit.1.i104, %_ZN4llvm5ErrorD2Ev.exit30.i.a
   br i1 %.not298, label %bb.p, label %_ZN4llvm5ErrorD2Ev.exit.i
 
-_ZN4llvm5ErrorD2Ev.exit.i:                        ; preds = %_ZN4llvm5ErrorD2Ev.exit30.i119
+_ZN4llvm5ErrorD2Ev.exit.i:                        ; preds = %_ZN4llvm5ErrorD2Ev.exit122
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #16, !noalias !351
   %i.hi = load ptr, ptr %i.bv, align 8, !tbaa !345, !noalias !351 ; 2 uses
   %i.hj = load ptr, ptr %i.hi, align 8, !tbaa !102, !noalias !351
@@ -669,7 +697,7 @@ _ZN4llvm5ErrorD2Ev.exit40.i:                      ; preds = %_ZN4llvm5ErrorD2Ev.
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #16, !noalias !352
   br label %"_ZN4llvm7jitlink7aarch64L19writeMovRegImm64SeqIZNS1_40lowerPointer64AuthEdgesToSigningFunctionERNS0_9LinkGraphEE3$_0EENS_5ErrorERT_mm.exit190"
 
-bb.p:                                             ; preds = %_ZN4llvm5ErrorD2Ev.exit30.i119
+bb.p:                                             ; preds = %_ZN4llvm5ErrorD2Ev.exit122
   %.not.i123 = icmp eq i64 %i.dz, 0
   br i1 %.not.i123, label %"_ZN4llvm7jitlink7aarch64L19writeMovRegImm64SeqIZNS1_40lowerPointer64AuthEdgesToSigningFunctionERNS0_9LinkGraphEE3$_0EENS_5ErrorERT_mm.exit190", label %_ZN4llvm5ErrorD2Ev.exit41.i
 

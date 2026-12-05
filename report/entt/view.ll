@@ -205,7 +205,7 @@ bb.a:
   %1 = alloca %"class.entt::internal::view_iterator.236", align 8 ; 10 uses
   %2 = alloca %"class.entt::internal::view_iterator.236", align 8 ; 10 uses
   %3 = alloca %"class.std::tuple.222", align 8    ; 28 uses
-  %4 = alloca %"class.entt::basic_view.227", align 16 ; 18 uses
+  %4 = alloca %"class.entt::basic_view.227", align 16 ; 20 uses
   %5 = alloca %"struct.std::array.115", align 4   ; 11 uses
   %6 = alloca %"class.testing::AssertionResult", align 8 ; 10 uses
   %7 = alloca %"class.testing::Message", align 8  ; 7 uses
@@ -235,7 +235,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #26
   %i.e = load atomic i8, ptr @_ZGVZN4entt7type_idIdEERKNS_9type_infoEvE8instance acquire, align 8
   %i.f = icmp eq i8 %i.e, 0
-  %.06.i.sroa.gep = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
+  %.06.i.sroa.gep = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 4 uses
   %.sroa.gep = getelementptr inbounds nuw i8, ptr %4, i64 8
   br i1 %i.f, label %bb.b, label %_ZNSt11_Tuple_implILm2EJN4entt13basic_storageIdNS0_6entityESaIdEEEEEC2Ev.exit.i, !prof !55
 
@@ -357,7 +357,7 @@ _ZN4entt10basic_viewINS_5get_tIJNS_13basic_storageIiNS_6entityESaIiEEENS2_IcS3_S
   store ptr %3, ptr %.sroa.7.0..sroa_idx.i, align 16
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %4, i64 24
   store ptr @_ZZN4entt8internal16view_placeholderITkNS_17cvref_unqualifiedENS_16basic_sparse_setINS_6entityESaIS3_EEEEEPKT_vE11placeholder, ptr %.sroa.8.0..sroa_idx.i, align 8
-  %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 7 uses
+  %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 8 uses
   store i64 %spec.select.i, ptr %.sroa.9.0..sroa_idx.i, align 16
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #26
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %5, ptr noundef nonnull align 4 dereferenceable(12) @__const._ZN31ViewMultiStorage_FrontBack_Test8TestBodyEv.entity, i64 12, i1 false)
@@ -760,7 +760,7 @@ _ZN7testing7MessageD2Ev.exit212:                  ; preds = %_ZNKSt14default_del
   %i.mn = getelementptr inbounds nuw i8, ptr %21, i64 8
   %i.mo = load ptr, ptr %i.mn, align 8, !tbaa !94 ; 4 uses
   %.not.i.i213 = icmp eq ptr %i.mo, null
-  br i1 %.not.i.i213, label %.critedge.i.thread, label %bb.dq
+  br i1 %.not.i.i213, label %27, label %bb.dq
 
 bb.dq:                                            ; preds = %.critedge80
   %i.mp = load ptr, ptr %i.mo, align 8, !tbaa !76 ; 2 uses
@@ -776,22 +776,40 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i215: ; preds = %bb.dq, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i214
   call void @_ZdlPvm(ptr noundef nonnull %i.mo, i64 noundef 32) #27
+  br label %27
+
+27:                                               ; preds = %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i215, %.critedge80
+  call void @llvm.lifetime.end.p0(ptr nonnull %21) #26
+  %28 = load i64, ptr %.sroa.9.0..sroa_idx.i, align 16, !tbaa !188
+  %.not.i218 = icmp eq i64 %28, 2
+  br i1 %.not.i218, label %.lr.ph.i.preheader, label %..critedge.i.thread_crit_edge
+
+..critedge.i.thread_crit_edge:                    ; preds = %27
+  %.pre = load ptr, ptr %.06.i.sroa.gep, align 8, !tbaa !126
+  %.pre250 = load ptr, ptr %4, align 16, !tbaa !126
   br label %.critedge.i.thread
 
-.critedge.i.thread:                               ; preds = %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i215, %.critedge80
-  call void @llvm.lifetime.end.p0(ptr nonnull %21) #26
-  %27 = load ptr, ptr %.06.i.sroa.gep, align 8    ; 2 uses
-  %28 = load ptr, ptr %4, align 16, !tbaa !126    ; 2 uses
+.lr.ph.i.preheader:                               ; preds = %27
+  %29 = load ptr, ptr %4, align 16, !tbaa !126    ; 2 uses
+  %.not4.i = icmp eq ptr %29, null
+  %30 = load ptr, ptr %.06.i.sroa.gep, align 8    ; 2 uses
+  %.not4.i.1 = icmp eq ptr %30, null
+  %or.cond = select i1 %.not4.i, i1 true, i1 %.not4.i.1
+  br i1 %or.cond, label %_ZNK4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm2ELm1EE6handleEv.exit220, label %.critedge.i.thread
+
+.critedge.i.thread:                               ; preds = %.lr.ph.i.preheader, %..critedge.i.thread_crit_edge
+  %31 = phi ptr [ %.pre250, %..critedge.i.thread_crit_edge ], [ %29, %.lr.ph.i.preheader ] ; 2 uses
+  %32 = phi ptr [ %.pre, %..critedge.i.thread_crit_edge ], [ %30, %.lr.ph.i.preheader ] ; 2 uses
   store i64 0, ptr %.sroa.9.0..sroa_idx.i, align 16, !tbaa !188
-  %i.mu = getelementptr inbounds nuw i8, ptr %27, i64 32
-  %i.mv = getelementptr inbounds nuw i8, ptr %27, i64 40
+  %i.mu = getelementptr inbounds nuw i8, ptr %32, i64 32
+  %i.mv = getelementptr inbounds nuw i8, ptr %32, i64 40
   %i.mw = load ptr, ptr %i.mv, align 8, !tbaa !80
   %i.mx = load ptr, ptr %i.mu, align 8, !tbaa !81
   %i.my = ptrtoint ptr %i.mw to i64
   %i.mz = ptrtoint ptr %i.mx to i64
   %i.na = sub i64 %i.my, %i.mz
-  %i.nb = getelementptr inbounds nuw i8, ptr %28, i64 32
-  %i.nc = getelementptr inbounds nuw i8, ptr %28, i64 40
+  %i.nb = getelementptr inbounds nuw i8, ptr %31, i64 32
+  %i.nc = getelementptr inbounds nuw i8, ptr %31, i64 40
   %i.nd = load ptr, ptr %i.nc, align 8, !tbaa !80
   %i.ne = load ptr, ptr %i.nb, align 8, !tbaa !81
   %i.nf = ptrtoint ptr %i.nd to i64
@@ -804,8 +822,8 @@ _ZN4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm2ELm
   store i64 1, ptr %.sroa.9.0..sroa_idx.i, align 16, !tbaa !188
   br label %_ZNK4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm2ELm1EE6handleEv.exit220
 
-_ZNK4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm2ELm1EE6handleEv.exit220: ; preds = %.critedge.i.thread, %_ZN4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm2ELm1EE7refreshEv.exit.thread
-  %.sroa.phi = phi ptr [ %.sroa.gep, %_ZN4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm2ELm1EE7refreshEv.exit.thread ], [ %4, %.critedge.i.thread ]
+_ZNK4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm2ELm1EE6handleEv.exit220: ; preds = %.critedge.i.thread, %.lr.ph.i.preheader, %_ZN4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm2ELm1EE7refreshEv.exit.thread
+  %.sroa.phi = phi ptr [ %.sroa.gep, %_ZN4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm2ELm1EE7refreshEv.exit.thread ], [ %4, %.lr.ph.i.preheader ], [ %4, %.critedge.i.thread ]
   call void @llvm.lifetime.start.p0(ptr nonnull %24) #26
   %i.nj = load ptr, ptr %.sroa.phi, align 8, !tbaa !126
   %i.nk = getelementptr inbounds nuw i8, ptr %i.nj, i64 56

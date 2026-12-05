@@ -204,7 +204,7 @@ _ZNK5clang10CFGElement5getAsINS_7CFGStmtEEESt8optionalIT_Ev.exit.thread35.i: ; p
   br label %_ZL16ResolveConditionPKN5clang4StmtEPKNS_8CFGBlockE.exit
 
 _ZL16ResolveConditionPKN5clang4StmtEPKNS_8CFGBlockE.exit: ; preds = %bb.n, %bb.o, %_ZNK5clang10CFGElement5getAsINS_7CFGStmtEEESt8optionalIT_Ev.exit.thread35.i
-  %.3.i = phi ptr [ %i.be, %_ZNK5clang10CFGElement5getAsINS_7CFGStmtEEESt8optionalIT_Ev.exit.thread35.i ], [ %.021.i, %bb.o ], [ %.021.i, %bb.n ] ; 15 uses
+  %.3.i = phi ptr [ %.021.i, %bb.n ], [ %.021.i, %bb.o ], [ %i.be, %_ZNK5clang10CFGElement5getAsINS_7CFGStmtEEESt8optionalIT_Ev.exit.thread35.i ] ; 15 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #22
   %i.bf = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 4 uses
   %i.bg = load ptr, ptr %i.bf, align 8, !tbaa !206, !nonnull !71, !align !207 ; 2 uses
