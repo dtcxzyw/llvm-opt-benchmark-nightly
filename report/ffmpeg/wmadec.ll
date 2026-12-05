@@ -205,10 +205,9 @@ vector.body:                                      ; preds = %vector.body, %.preh
   %index = phi i64 [ 0, %.preheader28 ], [ %index.next, %vector.body ] ; 2 uses
   %vec.ind = phi <4 x i32> [ <i32 0, i32 1, i32 2, i32 3>, %.preheader28 ], [ %vec.ind.next, %vector.body ] ; 2 uses
   %i.g = add <4 x i32> %vec.ind, splat (i32 -126)
-  %2 = sitofp nsz <4 x i32> %i.g to <4 x double>
-  %3 = fmul nnan nsz <4 x double> %2, splat (double -2.500000e-01)
-  %4 = fptrunc nsz <4 x double> %3 to <4 x float>
-  %i.h = tail call nsz <4 x float> @llvm.exp2.v4f32(<4 x float> %4)
+  %2 = sitofp <4 x i32> %i.g to <4 x float>
+  %3 = fmul nnan nsz <4 x float> %2, splat (float -2.500000e-01)
+  %i.h = tail call nsz <4 x float> @llvm.exp2.v4f32(<4 x float> %3)
   %i.i = getelementptr inbounds nuw [4 x i8], ptr %i.f, i64 %index
   store <4 x float> %i.h, ptr %i.i, align 4, !tbaa !42
   %index.next = add nuw i64 %index, 4             ; 2 uses

@@ -204,13 +204,14 @@ bb.c:                                             ; preds = %bb.d
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.b, %bb.d
-  %.0175 = phi i32 [ 0, %bb.b ], [ %9, %bb.d ]    ; 2 uses
+  %.0175 = phi i32 [ 0, %bb.b ], [ %6, %bb.d ]    ; 2 uses
+  %6 = add nuw nsw i32 %.0175, 1                  ; 3 uses
   call void @nvgBeginPath(ptr noundef %1)
   %i.da = uitofp nneg i32 %.0175 to float
-  %6 = insertelement <2 x float> poison, float %i.da, i64 0
-  %7 = shufflevector <2 x float> %6, <2 x float> poison, <2 x i32> zeroinitializer
-  %8 = fadd nnan <2 x float> %7, <float -0.000000e+00, float 1.000000e+00>
-  %i.db = fdiv nnan <2 x float> %8, splat (float 6.000000e+00)
+  %7 = uitofp nneg i32 %6 to float
+  %8 = insertelement <2 x float> poison, float %i.da, i64 0
+  %9 = insertelement <2 x float> %8, float %7, i64 1
+  %i.db = fdiv nnan <2 x float> %9, splat (float 6.000000e+00)
   %i.dc = fmul nnan <2 x float> %i.db, splat (float f0x40490FDB)
   %i.dd = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.dc, <2 x float> splat (float 2.000000e+00), <2 x float> %i.y) ; 3 uses
   %i.de = extractelement <2 x float> %i.dd, i64 0 ; 4 uses
@@ -244,8 +245,7 @@ bb.d:                                             ; preds = %bb.b, %bb.d
   call void @nvgLinearGradient(ptr dead_on_unwind nonnull writable sret(%struct.NVGpaint) align 4 %2, ptr noundef %1, float noundef %i.dz, float noundef %i.ea, float noundef %i.eb, float noundef %i.ec, <2 x float> %i.dt, <2 x float> %i.du, <2 x float> %i.dx, <2 x float> %i.dy)
   call void @nvgFillPaint(ptr noundef %1, ptr noundef nonnull byval(%struct.NVGpaint) align 8 %2)
   call void @nvgFill(ptr noundef %1)
-  %9 = add nuw nsw i32 %.0175, 1                  ; 2 uses
-  %exitcond.not = icmp eq i32 %9, 6
+  %exitcond.not = icmp eq i32 %6, 6
   br i1 %exitcond.not, label %bb.c, label %bb.d, !llvm.loop !53
 
 bb.e:                                             ; preds = %bb.a, %bb.c

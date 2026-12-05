@@ -205,9 +205,9 @@ bb.cl:                                            ; preds = %bb.ck
 
 bb.cm:                                            ; preds = %bb.cl
   %i.rs = icmp eq i32 %i.rr, 2
-  %spec.select.i.i603 = select i1 %i.rs, i64 2, i64 1
-  %i.rt = getelementptr inbounds nuw i8, ptr %i.rk, i64 24
-  %i.ru = getelementptr inbounds nuw [8 x i8], ptr %i.rt, i64 %spec.select.i.i603
+  %136 = zext i1 %i.rs to i64
+  %i.rt = getelementptr inbounds nuw i8, ptr %i.rk, i64 32
+  %i.ru = getelementptr inbounds nuw [8 x i8], ptr %i.rt, i64 %136
   %i.rv = load ptr, ptr %i.ru, align 8, !tbaa !85, !noalias !469
   %i.rw = getelementptr inbounds nuw i8, ptr %i.qm, i64 16
   call void @llvm.lifetime.start.p0(ptr nonnull %24), !noalias !470

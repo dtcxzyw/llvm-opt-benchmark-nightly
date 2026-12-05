@@ -202,11 +202,11 @@ bb.ae:                                            ; preds = %bb.ad
 bb.af:                                            ; preds = %bb.ae, %bb.ar
   %.sroa.680.0582 = phi float [ %i.kw, %bb.ae ], [ %i.mc, %bb.ar ] ; 2 uses
   %.sroa.078.0581 = phi <2 x float> [ %i.kv, %bb.ae ], [ %i.mb, %bb.ar ] ; 2 uses
-  %.0580 = phi i32 [ 0, %bb.ae ], [ %7, %bb.ar ]  ; 3 uses
-  %5 = uitofp nneg i32 %.0580 to float
-  %6 = fadd nnan float %5, 1.000000e+00
+  %.0580 = phi i32 [ 0, %bb.ae ], [ %5, %bb.ar ]  ; 2 uses
+  %5 = add nuw nsw i32 %.0580, 1                  ; 3 uses
+  %6 = uitofp nneg i32 %5 to float
   %i.kz = fmul nnan float %6, 6.250000e-02        ; 2 uses
-  %i.la = fsub nnan float 1.000000e+00, %i.kz
+  %i.la = fsub nnan ninf float 1.000000e+00, %i.kz
   %i.lb = fmul float %i.jj, %i.la
   %i.lc = fmul float %i.jl, %i.kz
   %i.ld = fadd float %i.lc, %i.lb
@@ -313,8 +313,7 @@ bb.aq:                                            ; preds = %bb.ap
 bb.ar:                                            ; preds = %bb.ap, %bb.ao
   %i.nd = load ptr, ptr %i.fj, align 8, !tbaa !184
   tail call void %i.mv(<2 x float> %.sroa.078.0581, float %.sroa.680.0582, <2 x float> %i.mb, float %i.mc, i32 noundef 65535, ptr noundef %i.nd) #7
-  %7 = add nuw nsw i32 %.0580, 1                  ; 2 uses
-  %exitcond.not = icmp eq i32 %7, 16
+  %exitcond.not = icmp eq i32 %5, 16
   br i1 %exitcond.not, label %.loopexit, label %bb.af, !llvm.loop !179
 
 .loopexit:                                        ; preds = %bb.ar, %bb.ad, %bb.aa

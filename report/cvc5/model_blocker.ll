@@ -202,9 +202,8 @@ bb.xv:                                            ; preds = %bb.xp
   br label %bb.aab
 
 .preheader:                                       ; preds = %bb.xp, %_ZNSt13unordered_setIN4cvc58internal12NodeTemplateILb1EEESt4hashIS3_ESt8equal_toIS3_ESaIS3_EE6insertERKS3_.exit987
-  %.0262.neg1528 = phi i64 [ 0, %_ZNSt13unordered_setIN4cvc58internal12NodeTemplateILb1EEESt4hashIS3_ESt8equal_toIS3_ESaIS3_EE6insertERKS3_.exit987 ], [ 1, %bb.xp ] ; 2 uses
   %i.cav = phi i1 [ false, %_ZNSt13unordered_setIN4cvc58internal12NodeTemplateILb1EEESt4hashIS3_ESt8equal_toIS3_ESaIS3_EE6insertERKS3_.exit987 ], [ true, %bb.xp ]
-  %.02621527 = phi i64 [ 1, %_ZNSt13unordered_setIN4cvc58internal12NodeTemplateILb1EEESt4hashIS3_ESt8equal_toIS3_ESaIS3_EE6insertERKS3_.exit987 ], [ 0, %bb.xp ] ; 3 uses
+  %.02621527 = phi i64 [ 1, %_ZNSt13unordered_setIN4cvc58internal12NodeTemplateILb1EEESt4hashIS3_ESt8equal_toIS3_ESaIS3_EE6insertERKS3_.exit987 ], [ 0, %bb.xp ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %106) #19
   call void @llvm.experimental.noalias.scope.decl(metadata !188)
   %i.caw = load ptr, ptr %105, align 8, !tbaa !37, !noalias !188 ; 2 uses
@@ -280,9 +279,9 @@ bb.ya:                                            ; preds = %bb.xz
 .noexc956:                                        ; preds = %bb.ya
   %i.ccl = icmp eq i32 %i.cck, 2
   %i.ccm = zext i1 %i.ccl to i64
-  %120 = getelementptr inbounds nuw i8, ptr %i.ccd, i64 24
-  %121 = getelementptr inbounds nuw [8 x i8], ptr %120, i64 %.0262.neg1528
-  %i.ccn = getelementptr inbounds nuw [8 x i8], ptr %121, i64 %i.ccm
+  %reass.sub = sub nsw i64 %i.ccm, %.02621527
+  %120 = getelementptr i8, ptr %i.ccd, i64 32
+  %i.ccn = getelementptr [8 x i8], ptr %120, i64 %reass.sub
   %i.cco = load ptr, ptr %i.ccn, align 8, !tbaa !39, !noalias !189 ; 5 uses
   store ptr %i.cco, ptr %108, align 8, !tbaa !37, !alias.scope !189
   %i.ccp = load i64, ptr %i.cco, align 8, !noalias !189 ; 3 uses
@@ -521,9 +520,9 @@ _ZNK4cvc58internal12NodeTemplateILb1EEixEi.exit975: ; preds = %bb.ys, %bb.yr, %b
 .noexc977:                                        ; preds = %_ZNK4cvc58internal12NodeTemplateILb1EEixEi.exit975
   %i.cgs = icmp eq i32 %i.cgr, 2
   %i.cgt = zext i1 %i.cgs to i64
-  %122 = getelementptr inbounds nuw i8, ptr %i.cgk, i64 24
-  %123 = getelementptr inbounds nuw [8 x i8], ptr %122, i64 %.0262.neg1528
-  %i.cgu = getelementptr inbounds nuw [8 x i8], ptr %123, i64 %i.cgt
+  %reass.sub1440 = sub nsw i64 %i.cgt, %.02621527
+  %121 = getelementptr i8, ptr %i.cgk, i64 32
+  %i.cgu = getelementptr [8 x i8], ptr %121, i64 %reass.sub1440
   %i.cgv = load ptr, ptr %i.cgu, align 8, !tbaa !39, !noalias !192 ; 5 uses
   store ptr %i.cgv, ptr %112, align 8, !tbaa !37, !alias.scope !192
   %i.cgw = load i64, ptr %i.cgv, align 8, !noalias !192 ; 3 uses

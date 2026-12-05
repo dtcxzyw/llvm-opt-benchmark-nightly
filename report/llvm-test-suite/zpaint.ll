@@ -69,7 +69,7 @@ declare i32 @gs_stroke(ptr noundef) local_unnamed_addr #1
 ; Function Attrs: nounwind uwtable
 define dso_local range(i32 -2147483648, 2) i32 @zcolorimage(ptr noundef %0) #0 !guid !35 {
 bb.a:
-  %i.a = getelementptr inbounds i8, ptr %0, i64 -32 ; 3 uses
+  %i.a = getelementptr inbounds i8, ptr %0, i64 -32 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.c = load i16, ptr %i.b, align 8, !tbaa !24
   %i.d = and i16 %i.c, 252
@@ -93,8 +93,8 @@ bb.d:                                             ; preds = %bb.c
   %i.m = trunc nuw nsw i64 %i.k to i32            ; 3 uses
   switch i32 %i.m, label %zimage.exit [
     i32 1, label %bb.e
-    i32 3, label %1
-    i32 4, label %1
+    i32 3, label %bb.i
+    i32 4, label %bb.i
   ]
 
 bb.e:                                             ; preds = %bb.d
@@ -123,25 +123,16 @@ bb.h:                                             ; preds = %bb.g
   %i.z = getelementptr inbounds i8, ptr %i.y, i64 -80
   br label %zimage.exit.sink.split
 
-1:                                                ; preds = %bb.d, %bb.d
-  %2 = load i16, ptr %i.f, align 8, !tbaa !25
-  %.not = icmp eq i16 %2, 0
-  br i1 %.not, label %bb.i, label %3
-
-3:                                                ; preds = %1
+bb.i:                                             ; preds = %bb.d, %bb.d
+  %1 = load i16, ptr %i.f, align 8, !tbaa !25
+  %.not = icmp eq i16 %1, 0                       ; 3 uses
   %.neg = sub nuw nsw i64 -6, %i.k
-  %4 = shl nuw nsw i64 %i.k, 32
-  %sext = add nsw i64 %4, -4294967296
-  %5 = ashr exact i64 %sext, 32
-  %6 = sub nsw i64 0, %5
-  %7 = getelementptr inbounds [16 x i8], ptr %i.a, i64 %6
-  %8 = sub nsw i32 0, %i.m
-  br label %bb.i
-
-bb.i:                                             ; preds = %3, %1
-  %.021 = phi i32 [ %8, %3 ], [ %i.m, %1 ]
-  %.020.neg = phi i64 [ %.neg, %3 ], [ -7, %1 ]
-  %.0 = phi ptr [ %7, %3 ], [ %i.a, %1 ]          ; 3 uses
+  %2 = sub nsw i64 1, %i.k
+  %3 = sub nsw i32 0, %i.m
+  %.021 = select i1 %.not, i32 %i.m, i32 %3
+  %.020.neg = select i1 %.not, i64 -7, i64 %.neg
+  %.0.idx = select i1 %.not, i64 0, i64 %2
+  %.0 = getelementptr inbounds [16 x i8], ptr %i.a, i64 %.0.idx ; 3 uses
   %i.aa = getelementptr inbounds i8, ptr %.0, i64 -24
   %i.ab = load i16, ptr %i.aa, align 8, !tbaa !24
   %i.ac = and i16 %i.ab, 252

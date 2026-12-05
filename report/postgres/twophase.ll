@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.e
   %i.r = getelementptr inbounds nuw i8, ptr %2, i64 48
-  %i.s = load i64, ptr %i.r, align 8              ; 9 uses
+  %i.s = load i64, ptr %i.r, align 8              ; 10 uses
   %i.t = add i64 %i.s, -1073741824
   %or.cond = icmp ult i64 %i.t, -1073741740
   br i1 %or.cond, label %bb.h, label %bb.i
@@ -218,11 +218,10 @@ bb.h:                                             ; preds = %bb.g
   unreachable
 
 bb.i:                                             ; preds = %bb.g
-  %i.x = add nuw nsw i64 %i.s, 4294967292
-  %3 = and i64 %i.x, 4294967295                   ; 4 uses
-  %i.y = add nuw nsw i64 %3, 7
-  %i.z = and i64 %i.y, 8589934584
-  %.not29 = icmp eq i64 %3, %i.z
+  %i.x = add nsw i64 %i.s, -4                     ; 3 uses
+  %i.y = add nuw nsw i64 %i.s, 3
+  %i.z = and i64 %i.y, 2147483640
+  %.not29 = icmp eq i64 %i.x, %i.z
   br i1 %.not29, label %bb.k, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
@@ -301,8 +300,8 @@ bb.t:                                             ; preds = %bb.s
 
 bb.u:                                             ; preds = %bb.s
   %i.bc = load ptr, ptr @pg_comp_crc32c, align 8
-  %i.bd = call i32 %i.bc(i32 noundef -1, ptr noundef nonnull %i.ad, i64 noundef %3) #15
-  %i.be = getelementptr inbounds nuw i8, ptr %i.ad, i64 %3
+  %i.bd = call i32 %i.bc(i32 noundef -1, ptr noundef nonnull %i.ad, i64 noundef %i.x) #15
+  %i.be = getelementptr inbounds nuw i8, ptr %i.ad, i64 %i.x
   %i.bf = load i32, ptr %i.be, align 4
   %i.bg = xor i32 %i.bf, %i.bd
   %i.bh = icmp eq i32 %i.bg, -1

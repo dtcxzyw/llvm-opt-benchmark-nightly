@@ -205,10 +205,9 @@ bb.r:                                             ; preds = %bb.p
 
 bb.s:                                             ; preds = %bb.r
   %i.an = shl nuw nsw i64 %.pr, 32
-  %i.ao = add nuw nsw i64 %i.an, 231928233984
-  %2 = and i64 %i.ao, 270582939648
+  %i.ao = add nsw i64 %i.an, -42949672960
   %i.ap = and i64 %.sroa.025.050, -1152921500311879681
-  %i.aq = or disjoint i64 %2, %i.ap
+  %i.aq = or disjoint i64 %i.ao, %i.ap
   br label %.thread
 
 bb.t:                                             ; preds = %bb.r
@@ -228,10 +227,9 @@ bb.v:                                             ; preds = %bb.t
 
 bb.w:                                             ; preds = %bb.v
   %i.av = shl nuw nsw i64 %.pr, 32
-  %i.aw = add nuw nsw i64 %i.av, 506806140928
-  %3 = and i64 %i.aw, 545460846592
+  %i.aw = add nsw i64 %i.av, -42949672960
   %i.ax = and i64 %.sroa.025.050, -1152921500311879681
-  %i.ay = or disjoint i64 %3, %i.ax
+  %i.ay = or disjoint i64 %i.aw, %i.ax
   br label %.thread
 
 bb.x:                                             ; preds = %bb.v

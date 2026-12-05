@@ -204,10 +204,10 @@ bb.cg:                                            ; preds = %bb.cf
           to label %.noexc143.1 unwind label %bb.dg, !noalias !63
 
 .noexc143.1:                                      ; preds = %bb.cg
-  %14 = icmp eq i32 %i.mn, 2
-  %15 = zext i1 %14 to i64
-  %i.mo = getelementptr inbounds nuw i8, ptr %i.mg, i64 24
-  %i.mp = getelementptr inbounds nuw [8 x i8], ptr %i.mo, i64 %15
+  %14 = icmp ne i32 %i.mn, 2
+  %reass.sub.1 = sext i1 %14 to i64
+  %i.mo = getelementptr i8, ptr %i.mg, i64 32
+  %i.mp = getelementptr [8 x i8], ptr %i.mo, i64 %reass.sub.1
   %i.mq = load ptr, ptr %i.mp, align 8, !tbaa !19, !noalias !63 ; 5 uses
   store ptr %i.mq, ptr %13, align 8, !tbaa !11, !alias.scope !63
   %i.mr = load i64, ptr %i.mq, align 8, !noalias !63 ; 3 uses
@@ -344,8 +344,8 @@ bb.cv:                                            ; preds = %bb.cu
 .noexc143:                                        ; preds = %bb.cv
   %i.oq = icmp eq i32 %i.op, 2
   %i.or = zext i1 %i.oq to i64
-  %i.os = getelementptr inbounds nuw i8, ptr %i.oi, i64 32
-  %i.ot = getelementptr inbounds nuw [8 x i8], ptr %i.os, i64 %i.or
+  %i.os = getelementptr i8, ptr %i.oi, i64 32
+  %i.ot = getelementptr [8 x i8], ptr %i.os, i64 %i.or
   %i.ou = load ptr, ptr %i.ot, align 8, !tbaa !19, !noalias !64 ; 5 uses
   store ptr %i.ou, ptr %13, align 8, !tbaa !11, !alias.scope !64
   %i.ov = load i64, ptr %i.ou, align 8, !noalias !64 ; 3 uses

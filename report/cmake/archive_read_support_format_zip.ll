@@ -204,8 +204,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.g = tail call i64 @llvm.umin.i64(i64 %i.e, i64 16384) ; 3 uses
-  %.neg = mul nsw i64 %i.g, -4294967296
-  %2 = ashr exact i64 %.neg, 32
+  %2 = sub nsw i64 0, %i.g
   %i.h = tail call i64 @__archive_read_seek(ptr noundef nonnull %0, i64 noundef %2, i32 noundef 2) #18 ; 2 uses
   %i.i = icmp slt i64 %i.h, 0
   br i1 %i.i, label %.loopexit, label %bb.d

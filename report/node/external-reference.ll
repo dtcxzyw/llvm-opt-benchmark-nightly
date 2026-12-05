@@ -205,9 +205,8 @@ bb.a:
 
 switch.lookup:                                    ; preds = %bb.a
   %i.d = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull @.str.3, i64 noundef 2) #28 ; 0 uses
-  %switch.tableidx = add nuw nsw i64 %1, 255
-  %2 = and i64 %switch.tableidx, 255
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN2v88internallsERSoNS0_17ExternalReferenceE, i64 %2
+  %2 = getelementptr [8 x i8], ptr @switch.table._ZN2v88internallsERSoNS0_17ExternalReferenceE, i64 %1
+  %switch.gep = getelementptr i8, ptr %2, i64 -8
   %switch.load = load ptr, ptr %switch.gep, align 8 ; 2 uses
   %i.e = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %switch.load) #28
   %i.f = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull %switch.load, i64 noundef %i.e) #28 ; 0 uses
@@ -610,9 +609,7 @@ _ZNK2v84base6VectorIKhE6lengthEv.exit15:          ; preds = %_ZNK2v84base6Vector
   %i.g = add nsw i32 %i.f, 1
   %i.h = ptrtoint ptr %1 to i64
   %i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload17, i64 1
-  %4 = shl nuw nsw i64 %.sroa.5.0.copyload, 32
-  %sext = add nsw i64 %4, -4294967296
-  %5 = ashr exact i64 %sext, 32
+  %sext = add nsw i64 %.sroa.5.0.copyload, -1
   br label %bb.d
 
 bb.d:                                             ; preds = %_ZN2v88internal11CharCompareIhhEEbPKT_PKT0_i.exit, %_ZNK2v84base6VectorIKhE6lengthEv.exit15
@@ -669,7 +666,7 @@ bb.i:                                             ; preds = %bb.i, %bb.h
   %i.ag = load i8, ptr %i.af, align 1
   %.not.i16 = icmp eq i8 %i.ae, %i.ag             ; 2 uses
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
-  %i.ah = icmp slt i64 %indvars.iv.next.i, %5
+  %i.ah = icmp slt i64 %indvars.iv.next.i, %sext
   %or.cond.i = select i1 %.not.i16, i1 %i.ah, i1 false
   br i1 %or.cond.i, label %bb.i, label %_ZN2v88internal11CharCompareIhhEEbPKT_PKT0_i.exit, !llvm.loop !556
 
@@ -1072,9 +1069,7 @@ _ZNK2v84base6VectorIKhE6lengthEv.exit:            ; preds = %_ZNK2v84base6Vector
   %i.g = add nsw i32 %i.f, 1
   %i.h = ptrtoint ptr %1 to i64
   %i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload16, i64 2
-  %4 = shl nuw nsw i64 %.sroa.5.0.copyload, 32
-  %sext = add nsw i64 %4, -4294967296
-  %5 = ashr exact i64 %sext, 32
+  %sext = add nsw i64 %.sroa.5.0.copyload, -1
   br label %bb.d
 
 bb.d:                                             ; preds = %_ZN2v88internal11CharCompareIthEEbPKT_PKT0_i.exit, %_ZNK2v84base6VectorIKhE6lengthEv.exit
@@ -1136,7 +1131,7 @@ bb.i:                                             ; preds = %bb.i, %bb.h
   %i.ak = zext i8 %i.aj to i16
   %.not.i15 = icmp eq i16 %i.ah, %i.ak            ; 2 uses
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
-  %i.al = icmp slt i64 %indvars.iv.next.i, %5
+  %i.al = icmp slt i64 %indvars.iv.next.i, %sext
   %or.cond.i = select i1 %.not.i15, i1 %i.al, i1 false
   br i1 %or.cond.i, label %bb.i, label %_ZN2v88internal11CharCompareIthEEbPKT_PKT0_i.exit, !llvm.loop !585
 
@@ -1539,9 +1534,7 @@ _ZNK2v84base6VectorIKtE6lengthEv.exit:            ; preds = %_ZNK2v84base6Vector
   %i.g = add i32 %i.f, 1                          ; 2 uses
   %i.h = ptrtoint ptr %1 to i64
   %i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload17, i64 1
-  %4 = shl nuw nsw i64 %.sroa.5.0.copyload, 32
-  %sext = add nsw i64 %4, -4294967296
-  %5 = ashr exact i64 %sext, 32
+  %sext = add nsw i64 %.sroa.5.0.copyload, -1
   br label %bb.d
 
 bb.d:                                             ; preds = %_ZN2v88internal11CharCompareIhtEEbPKT_PKT0_i.exit, %_ZNK2v84base6VectorIKtE6lengthEv.exit
@@ -1629,7 +1622,7 @@ bb.j:                                             ; preds = %bb.j, %bb.i
   %i.ar = zext i8 %i.ao to i16
   %.not.i = icmp eq i16 %i.aq, %i.ar              ; 2 uses
   %indvars.iv.next.i16 = add nuw nsw i64 %indvars.iv.i15, 1 ; 2 uses
-  %i.as = icmp slt i64 %indvars.iv.next.i16, %5
+  %i.as = icmp slt i64 %indvars.iv.next.i16, %sext
   %or.cond.i = select i1 %.not.i, i1 %i.as, i1 false
   br i1 %or.cond.i, label %bb.j, label %_ZN2v88internal11CharCompareIhtEEbPKT_PKT0_i.exit, !llvm.loop !608
 
@@ -2032,9 +2025,7 @@ _ZNK2v84base6VectorIKtE6lengthEv.exit15:          ; preds = %_ZNK2v84base6Vector
   %i.g = add i32 %i.f, 1                          ; 2 uses
   %i.h = ptrtoint ptr %1 to i64
   %i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload18, i64 2
-  %4 = shl nuw nsw i64 %.sroa.5.0.copyload, 32
-  %sext = add nsw i64 %4, -4294967296
-  %5 = ashr exact i64 %sext, 32
+  %sext = add nsw i64 %.sroa.5.0.copyload, -1
   br label %bb.d
 
 bb.d:                                             ; preds = %_ZN2v88internal11CharCompareIttEEbPKT_PKT0_i.exit, %_ZNK2v84base6VectorIKtE6lengthEv.exit15
@@ -2124,7 +2115,7 @@ bb.k:                                             ; preds = %bb.k, %bb.j
   %i.as = load i16, ptr %i.ar, align 2
   %.not.i = icmp eq i16 %i.aq, %i.as              ; 2 uses
   %indvars.iv.next.i17 = add nuw nsw i64 %indvars.iv.i16, 1 ; 2 uses
-  %i.at = icmp slt i64 %indvars.iv.next.i17, %5
+  %i.at = icmp slt i64 %indvars.iv.next.i17, %sext
   %or.cond.i = select i1 %.not.i, i1 %i.at, i1 false
   br i1 %or.cond.i, label %bb.k, label %_ZN2v88internal11CharCompareIttEEbPKT_PKT0_i.exit, !llvm.loop !631
 

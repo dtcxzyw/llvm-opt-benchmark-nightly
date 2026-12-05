@@ -205,8 +205,7 @@ bb.li:                                            ; preds = %_ZN4pbrtL12isWhites
 
 bb.lj:                                            ; preds = %.critedge.i.i, %bb.lh
   %.016.lcssa32.i.i = phi i64 [ %.016.lcssa.ph.in.i.i, %.critedge.i.i ], [ 0, %bb.lh ]
-  %123 = and i64 %.016.lcssa32.i.i, 4294967295
-  %i.dms = getelementptr inbounds nuw i8, ptr %i.k, i64 %123
+  %i.dms = getelementptr inbounds nuw i8, ptr %i.k, i64 %.016.lcssa32.i.i
   store i8 0, ptr %i.dms, align 1, !tbaa !39, !noalias !771
   %i.dmt = load i16, ptr %i.k, align 16
   %i.dmu = xor i16 %i.dmt, 26192
@@ -276,8 +275,7 @@ bb.lo:                                            ; preds = %_ZN4pbrtL12isWhites
 
 bb.lp:                                            ; preds = %.critedge.i92.i, %bb.ln
   %.016.lcssa32.i97.i = phi i64 [ %.016.lcssa.ph.in.i93.i, %.critedge.i92.i ], [ 0, %bb.ln ]
-  %124 = and i64 %.016.lcssa32.i97.i, 4294967295
-  %i.dnt = getelementptr inbounds nuw i8, ptr %i.k, i64 %124
+  %i.dnt = getelementptr inbounds nuw i8, ptr %i.k, i64 %.016.lcssa32.i97.i
   store i8 0, ptr %i.dnt, align 1, !tbaa !39, !noalias !771
   %i.dnu = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.k) #31, !noalias !771
   %i.dnv = invoke noundef zeroext i1 @_ZN4pbrt4AtoiESt17basic_string_viewIcSt11char_traitsIcEEPi(i64 %i.dnu, ptr nonnull %i.k, ptr noundef nonnull %i.l)
@@ -322,8 +320,7 @@ bb.ls:                                            ; preds = %_ZN4pbrtL12isWhites
 
 bb.lt:                                            ; preds = %.critedge.i107.i, %bb.lr
   %.016.lcssa32.i112.i = phi i64 [ %.016.lcssa.ph.in.i108.i, %.critedge.i107.i ], [ 0, %bb.lr ]
-  %125 = and i64 %.016.lcssa32.i112.i, 4294967295
-  %i.dod = getelementptr inbounds nuw i8, ptr %i.k, i64 %125
+  %i.dod = getelementptr inbounds nuw i8, ptr %i.k, i64 %.016.lcssa32.i112.i
   store i8 0, ptr %i.dod, align 1, !tbaa !39, !noalias !771
   %i.doe = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.k) #31, !noalias !771
   %i.dof = invoke noundef zeroext i1 @_ZN4pbrt4AtoiESt17basic_string_viewIcSt11char_traitsIcEEPi(i64 %i.doe, ptr nonnull %i.k, ptr noundef nonnull %i.m)
@@ -368,8 +365,7 @@ bb.lw:                                            ; preds = %_ZN4pbrtL12isWhites
 
 bb.lx:                                            ; preds = %.critedge.i122.i, %bb.lv
   %.016.lcssa32.i127.i = phi i64 [ %.016.lcssa.ph.in.i123.i, %.critedge.i122.i ], [ 0, %bb.lv ]
-  %126 = and i64 %.016.lcssa32.i127.i, 4294967295
-  %i.don = getelementptr inbounds nuw i8, ptr %i.k, i64 %126
+  %i.don = getelementptr inbounds nuw i8, ptr %i.k, i64 %.016.lcssa32.i127.i
   store i8 0, ptr %i.don, align 1, !tbaa !39, !noalias !771
   %i.doo = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.k) #31, !noalias !771
   %i.dop = invoke noundef zeroext i1 @_ZN4pbrt4AtofESt17basic_string_viewIcSt11char_traitsIcEEPf(i64 %i.doo, ptr nonnull %i.k, ptr noundef nonnull %i.n)

@@ -2,8 +2,8 @@ Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchm
 inline.NumInlined: 8
 inline.NumDeleted: 6
 loop-unroll.NumCompletelyUnrolled: 1
-loop-unroll.NumRuntimeUnrolled: 2
-loop-unroll.NumUnrolled: 3
+loop-unroll.NumRuntimeUnrolled: 3
+loop-unroll.NumUnrolled: 4
 begin_hunk_0_@ff_aac_search_for_is:bb.a
 bb.p:                                             ; preds = %bb.o
   %i.dk = load i8, ptr %i.cl, align 1, !tbaa !21  ; 2 uses
@@ -205,7 +205,7 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 38688 ; 5 uses
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 39712 ; 5 uses
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 40736 ; 3 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 41760 ; 7 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 41760 ; 10 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(24) %0, i8 0, i64 24, i1 false)
   %i.g = fcmp nsz ole float %8, 0.000000e+00
   %i.h = fcmp nsz ole float %6, 0.000000e+00
@@ -332,66 +332,69 @@ bb.b:                                             ; preds = %.lr.ph185, %._crit_
   br i1 %.not.i, label %find_max_val.exit, label %.preheader.us.preheader.i
 
 .preheader.us.preheader.i:                        ; preds = %._crit_edge
-  %wide.trip.count.i = zext i8 %i.cj to i64       ; 3 uses
-  %min.iters.check = icmp ult i8 %i.cj, 8
+  %wide.trip.count.i = zext i8 %i.cj to i64       ; 2 uses
+  %xtraiter = and i64 %wide.trip.count.i, 3       ; 3 uses
+  %min.iters.check = icmp ult i8 %i.cj, 4
   br i1 %min.iters.check, label %.preheader.us.i.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.preheader.us.preheader.i
-  %n.vec = and i64 %wide.trip.count.i, 248        ; 3 uses
+  %n.vec = and i64 %wide.trip.count.i, 252
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
-  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 3 uses
-  %vec.phi = phi <4 x float> [ zeroinitializer, %vector.ph ], [ %14, %vector.body ] ; 3 uses
-  %vec.phi216 = phi <4 x float> [ zeroinitializer, %vector.ph ], [ %15, %vector.body ] ; 3 uses
-  %i.cl = getelementptr inbounds nuw [4 x i8], ptr %i.f, i64 %index ; 2 uses
-  %i.cm = getelementptr inbounds nuw i8, ptr %i.cl, i64 16
-  %wide.load = load <4 x float>, ptr %i.cl, align 4, !tbaa !49
-  %wide.load217 = load <4 x float>, ptr %i.cm, align 4, !tbaa !49
-  %10 = freeze <4 x float> %wide.load             ; 3 uses
-  %11 = freeze <4 x float> %wide.load217          ; 3 uses
-  %12 = fcmp nsz ogt <4 x float> %vec.phi, %10
-  %13 = fcmp nsz ogt <4 x float> %vec.phi216, %11
-  %14 = select nsz <4 x i1> %12, <4 x float> %vec.phi, <4 x float> %10 ; 2 uses
-  %15 = select nsz <4 x i1> %13, <4 x float> %vec.phi216, <4 x float> %11 ; 2 uses
-  %index.next = add nuw i64 %index, 8             ; 2 uses
-  %16 = tail call <4 x i1> @llvm.is.fpclass.v4f32(<4 x float> %10, /* (nan nzero) */ i32 35)
-  %17 = tail call <4 x i1> @llvm.is.fpclass.v4f32(<4 x float> %11, /* (nan nzero) */ i32 35)
-  %18 = or <4 x i1> %16, %17
-  %19 = bitcast <4 x i1> %18 to i4
-  %20 = icmp ne i4 %19, 0                         ; 5 uses
-  %21 = icmp eq i64 %index.next, %n.vec
-  %22 = or i1 %20, %21
-  br i1 %22, label %middle.block, label %vector.body, !llvm.loop !75
+  %indvars.iv.i = phi i64 [ 0, %vector.ph ], [ %indvars.iv.next.i.3, %vector.body ] ; 5 uses
+  %.117.us.i = phi float [ 0.000000e+00, %vector.ph ], [ %.1..us.i.3, %vector.body ] ; 2 uses
+  %index = phi i64 [ 0, %vector.ph ], [ %niter.next.3, %vector.body ]
+  %10 = getelementptr inbounds nuw [4 x i8], ptr %i.f, i64 %indvars.iv.i
+  %11 = load float, ptr %10, align 4, !tbaa !49   ; 2 uses
+  %12 = fcmp nsz ogt float %.117.us.i, %11
+  %.1..us.i = select nsz i1 %12, float %.117.us.i, float %11 ; 2 uses
+  %i.cl = getelementptr inbounds nuw [4 x i8], ptr %i.f, i64 %indvars.iv.i
+  %i.cm = getelementptr inbounds nuw i8, ptr %i.cl, i64 4
+  %13 = load float, ptr %i.cm, align 4, !tbaa !49 ; 2 uses
+  %14 = fcmp nsz ogt float %.1..us.i, %13
+  %.1..us.i.1 = select nsz i1 %14, float %.1..us.i, float %13 ; 2 uses
+  %15 = getelementptr inbounds nuw [4 x i8], ptr %i.f, i64 %indvars.iv.i
+  %16 = getelementptr inbounds nuw i8, ptr %15, i64 8
+  %17 = load float, ptr %16, align 4, !tbaa !49   ; 2 uses
+  %18 = fcmp nsz ogt float %.1..us.i.1, %17
+  %.1..us.i.2 = select nsz i1 %18, float %.1..us.i.1, float %17 ; 2 uses
+  %19 = getelementptr inbounds nuw [4 x i8], ptr %i.f, i64 %indvars.iv.i
+  %20 = getelementptr inbounds nuw i8, ptr %19, i64 12
+  %21 = load float, ptr %20, align 4, !tbaa !49   ; 2 uses
+  %22 = fcmp nsz ogt float %.1..us.i.2, %21
+  %.1..us.i.3 = select nsz i1 %22, float %.1..us.i.2, float %21 ; 3 uses
+  %indvars.iv.next.i.3 = add nuw nsw i64 %indvars.iv.i, 4 ; 2 uses
+  %niter.next.3 = add i64 %index, 4               ; 2 uses
+  %niter.ncmp.3 = icmp eq i64 %niter.next.3, %n.vec
+  br i1 %niter.ncmp.3, label %middle.block, label %vector.body, !llvm.loop !75
 
 middle.block:                                     ; preds = %vector.body
-  %23 = select i1 %20, <4 x float> %vec.phi, <4 x float> %14
-  %24 = select i1 %20, <4 x float> %vec.phi216, <4 x float> %15
-  %25 = select i1 %20, i64 %index, i64 %n.vec
-  %rdx.minmax = tail call nnan nsz <4 x float> @llvm.maxnum.v4f32(<4 x float> %23, <4 x float> %24)
-  %26 = tail call nnan nsz float @llvm.vector.reduce.fmax.v4f32(<4 x float> %rdx.minmax) ; 2 uses
-  %cmp.n = icmp ne i64 %n.vec, %wide.trip.count.i
-  %.not218 = or i1 %cmp.n, %20
-  br i1 %.not218, label %.preheader.us.i.preheader, label %find_max_val.exit
+  %lcmp.mod.not = icmp eq i64 %xtraiter, 0
+  br i1 %lcmp.mod.not, label %find_max_val.exit, label %.preheader.us.i.preheader
 
-.preheader.us.i.preheader:                        ; preds = %.preheader.us.preheader.i, %middle.block
-  %indvars.iv.i.ph = phi i64 [ 0, %.preheader.us.preheader.i ], [ %25, %middle.block ]
-  %.117.us.i.ph = phi float [ 0.000000e+00, %.preheader.us.preheader.i ], [ %26, %middle.block ]
+.preheader.us.i.preheader:                        ; preds = %middle.block, %.preheader.us.preheader.i
+  %indvars.iv.i.ph = phi i64 [ 0, %.preheader.us.preheader.i ], [ %indvars.iv.next.i.3, %middle.block ]
+  %.117.us.i.ph = phi float [ 0.000000e+00, %.preheader.us.preheader.i ], [ %.1..us.i.3, %middle.block ]
+  %lcmp.mod220 = icmp ne i64 %xtraiter, 0
+  tail call void @llvm.assume(i1 %lcmp.mod220)
   br label %.preheader.us.i
 
-.preheader.us.i:                                  ; preds = %.preheader.us.i.preheader, %.preheader.us.i
-  %indvars.iv.i.a = phi i64 [ %indvars.iv.next.i, %.preheader.us.i ], [ %indvars.iv.i.ph, %.preheader.us.i.preheader ] ; 2 uses
-  %.117.us.i.a = phi float [ %.1..us.i.a, %.preheader.us.i ], [ %.117.us.i.ph, %.preheader.us.i.preheader ] ; 2 uses
+.preheader.us.i:                                  ; preds = %.preheader.us.i, %.preheader.us.i.preheader
+  %indvars.iv.i.a = phi i64 [ %indvars.iv.i.ph, %.preheader.us.i.preheader ], [ %indvars.iv.next.i.epil, %.preheader.us.i ] ; 2 uses
+  %.117.us.i.a = phi float [ %.117.us.i.ph, %.preheader.us.i.preheader ], [ %.1..us.i.a, %.preheader.us.i ] ; 2 uses
+  %epil.iter = phi i64 [ 0, %.preheader.us.i.preheader ], [ %indvars.iv.next.i, %.preheader.us.i ]
   %i.cn = getelementptr inbounds nuw [4 x i8], ptr %i.f, i64 %indvars.iv.i.a
   %i.co = load float, ptr %i.cn, align 4, !tbaa !49 ; 2 uses
   %i.cp = fcmp nsz ogt float %.117.us.i.a, %i.co
   %.1..us.i.a = select nsz i1 %i.cp, float %.117.us.i.a, float %i.co ; 2 uses
-  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i.a, 1 ; 2 uses
-  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i
+  %indvars.iv.next.i.epil = add nuw nsw i64 %indvars.iv.i.a, 1
+  %indvars.iv.next.i = add i64 %epil.iter, 1      ; 2 uses
+  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %xtraiter
   br i1 %exitcond.not.i, label %find_max_val.exit, label %.preheader.us.i, !llvm.loop !76
 
-find_max_val.exit:                                ; preds = %.preheader.us.i, %middle.block, %._crit_edge
-  %.us-phi.i = phi float [ 0.000000e+00, %._crit_edge ], [ %26, %middle.block ], [ %.1..us.i.a, %.preheader.us.i ]
+find_max_val.exit:                                ; preds = %middle.block, %.preheader.us.i, %._crit_edge
+  %.us-phi.i = phi float [ 0.000000e+00, %._crit_edge ], [ %.1..us.i.3, %middle.block ], [ %.1..us.i.a, %.preheader.us.i ]
   %i.cq = sub nsw i32 308, %i.ay
   %i.cr = sext i32 %i.cq to i64
   %i.cs = getelementptr inbounds [4 x i8], ptr @ff_aac_pow34sf_tab, i64 %i.cr
@@ -523,18 +526,18 @@ find_min_book.exit:                               ; preds = %find_max_val.exit, 
   %.0163.lcssa = phi float [ 0.000000e+00, %.preheader ], [ %i.fp, %._crit_edge180 ] ; 3 uses
   %i.ft = fcmp nsz ole float %.0163.lcssa, %.0164.lcssa
   %i.fu = zext i1 %i.ft to i32
-  store i32 %i.fu, ptr %0, align 4, !tbaa !87
+  store i32 %i.fu, ptr %0, align 4, !tbaa !86
   %i.fv = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i32 %9, ptr %i.fv, align 4, !tbaa !88
+  store i32 %9, ptr %i.fv, align 4, !tbaa !87
   %i.fw = fsub nsz float %.0163.lcssa, %.0164.lcssa
   %i.fx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store float %i.fw, ptr %i.fx, align 4, !tbaa !89
+  store float %i.fw, ptr %i.fx, align 4, !tbaa !88
   %i.fy = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store float %.0164.lcssa, ptr %i.fy, align 4, !tbaa !90
+  store float %.0164.lcssa, ptr %i.fy, align 4, !tbaa !89
   %i.fz = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store float %.0163.lcssa, ptr %i.fz, align 4, !tbaa !91
+  store float %.0163.lcssa, ptr %i.fz, align 4, !tbaa !90
   %i.ga = getelementptr inbounds nuw i8, ptr %0, i64 20
-  store float %8, ptr %i.ga, align 4, !tbaa !92
+  store float %8, ptr %i.ga, align 4, !tbaa !91
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.a, %._crit_edge186
@@ -560,15 +563,6 @@ declare <4 x float> @llvm.fmuladd.v4f32(<4 x float>, <4 x float>, <4 x float>) #
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
 declare void @llvm.assume(i1 noundef) #5
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <4 x float> @llvm.maxnum.v4f32(<4 x float>, <4 x float>) #2
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare float @llvm.vector.reduce.fmax.v4f32(<4 x float>) #2
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <4 x i1> @llvm.is.fpclass.v4f32(<4 x float>, i32 immarg) #2
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
@@ -657,8 +651,8 @@ attributes #6 = { nounwind }
 !72 = !{!"llvm.loop.unswitch.partial.disable"}
 !73 = !{!69, !5, i64 8}
 !74 = distinct !{!74, !23}
-!75 = distinct !{!75, !23, !84, !85}
-!76 = distinct !{!76, !23, !85, !84}
+!75 = distinct !{!75, !23}
+!76 = distinct !{!76, !84}
 !77 = distinct !{!77, !23}
 !78 = distinct !{!78, !23}
 !79 = !{!46, !34, i64 38160}
@@ -666,13 +660,12 @@ attributes #6 = { nounwind }
 !81 = !{!"FFPsyBand", !6, i64 0, !12, i64 4, !12, i64 8, !12, i64 12}
 !82 = !{!81, !12, i64 8}
 !83 = !{!46, !9, i64 567080}
-!84 = !{!"llvm.loop.isvectorized", i32 1}
-!85 = !{!"llvm.loop.unroll.runtime.disable"}
-!86 = !{!"AACISError", !6, i64 0, !6, i64 4, !12, i64 8, !12, i64 12, !12, i64 16, !12, i64 20}
-!87 = !{!86, !6, i64 0}
-!88 = !{!86, !6, i64 4}
-!89 = !{!86, !12, i64 8}
-!90 = !{!86, !12, i64 12}
-!91 = !{!86, !12, i64 16}
-!92 = !{!86, !12, i64 20}
+!84 = !{!"llvm.loop.unroll.disable"}
+!85 = !{!"AACISError", !6, i64 0, !6, i64 4, !12, i64 8, !12, i64 12, !12, i64 16, !12, i64 20}
+!86 = !{!85, !6, i64 0}
+!87 = !{!85, !6, i64 4}
+!88 = !{!85, !12, i64 8}
+!89 = !{!85, !12, i64 12}
+!90 = !{!85, !12, i64 16}
+!91 = !{!85, !12, i64 20}
 end_hunk_0

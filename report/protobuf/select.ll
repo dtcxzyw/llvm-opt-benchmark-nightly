@@ -204,8 +204,9 @@ bb.f:                                             ; preds = %bb.d
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
-  %.02.ph.in.i = phi i32 [ %i.ch, %bb.e ], [ %i.cj, %bb.f ]
+  %.02.ph.in.i = phi i32 [ %i.ch, %bb.e ], [ %i.cj, %bb.f ] ; 2 uses
   %.0.ph.i = phi i32 [ 1, %bb.e ], [ 0, %bb.f ]
+  %.02.ph.i = zext nneg i32 %.02.ph.in.i to i64
   %i.ck = and i8 %.val.i.i.i, 3
   switch i8 %i.ck, label %bb.j [
     i8 0, label %upb_DecodeFast_TryFillEntry.exit.thread
@@ -294,17 +295,7 @@ upb_DecodeFast_GetPresence.exit.thread.i.i:       ; preds = %upb_DecodeFast_GetP
   br i1 %or.cond5.not.i.i.i, label %bb.r, label %upb_DecodeFast_TryFillEntry.exit.thread
 
 bb.r:                                             ; preds = %upb_DecodeFast_GetPresence.exit.thread.i.i
-  %2 = zext nneg i32 %.02.ph.in.i to i64
-  %3 = shl nuw i64 %i.cy, 48
-  %4 = shl nuw nsw i64 %i.dc, 32
-  %5 = or disjoint i64 %4, %3
-  %6 = shl nuw nsw i64 %.016.i.i, 24
-  %7 = or disjoint i64 %6, %5
-  %8 = shl nuw nsw i64 %i.dh, 16
-  %9 = or disjoint i64 %7, %8
-  %10 = add nuw nsw i64 %9, %2                    ; 2 uses
-  %11 = trunc i64 %10 to i32
-  %i.do = lshr i32 %11, 3
+  %i.do = lshr i32 %.02.ph.in.i, 3
   %i.dp = and i32 %i.do, 31                       ; 2 uses
   %i.dq = zext nneg i32 %i.dp to i64
   %i.dr = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %i.dq ; 3 uses
@@ -313,9 +304,17 @@ bb.r:                                             ; preds = %upb_DecodeFast_GetP
   br i1 %i.dt, label %bb.s, label %upb_DecodeFast_TryFillEntry.exit.thread
 
 bb.s:                                             ; preds = %bb.r
+  %2 = shl nuw i64 %i.cy, 48
+  %3 = shl nuw nsw i64 %i.dc, 32
+  %4 = or disjoint i64 %2, %3
+  %5 = or disjoint i64 %4, %.02.ph.i
+  %6 = shl nuw nsw i64 %i.dh, 16
+  %7 = add nuw nsw i64 %5, %6
+  %8 = shl nuw nsw i64 %.016.i.i, 24
+  %9 = add nuw nsw i64 %7, %8
   store i32 %i.cw, ptr %i.dr, align 8, !tbaa !6
   %.sroa.426.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.dr, i64 8
-  store i64 %10, ptr %.sroa.426.0..sroa_idx, align 8, !tbaa !110
+  store i64 %9, ptr %.sroa.426.0..sroa_idx, align 8, !tbaa !110
   %i.du = tail call i32 @llvm.smax.i32(i32 %.02332, i32 %i.dp)
   %i.dv = freeze i32 %i.du
   br label %upb_DecodeFast_TryFillEntry.exit.thread

@@ -202,10 +202,8 @@ bb.cb:                                            ; preds = %bb.bz
 
 get_hash.exit:                                    ; preds = %bb.bw, %bb.cb
   %i.gs = getelementptr i8, ptr %.1869, i64 1     ; 2 uses
-  %3 = shl nuw nsw i64 %i.fq, 32
-  %sext.a = add nsw i64 %3, -4294967296
-  %4 = ashr exact i64 %sext.a, 32                 ; 2 uses
-  %i.gt = call i64 @rb_check_symbol_cstr(ptr noundef %i.gs, i64 noundef %4, ptr noundef %.08563075) #20 ; 4 uses
+  %sext.a = add nsw i64 %i.fq, -1                 ; 2 uses
+  %i.gt = call i64 @rb_check_symbol_cstr(ptr noundef %i.gs, i64 noundef %sext.a, ptr noundef %.08563075) #20 ; 4 uses
   %i.gu = icmp eq i64 %i.gt, 4
   br i1 %i.gu, label %bb.cc, label %.thread
 
@@ -220,7 +218,7 @@ bb.cc:                                            ; preds = %get_hash.exit
   br i1 %i.gx, label %.thread1434, label %bb.cf
 
 bb.cd:                                            ; preds = %bb.cc
-  %i.gy = call i64 @rb_sym_intern(ptr noundef %i.gs, i64 noundef %4, ptr noundef %.08563075) #20
+  %i.gy = call i64 @rb_sym_intern(ptr noundef %i.gs, i64 noundef %sext.a, ptr noundef %.08563075) #20
   br label %.thread1434
 
 .thread1434:                                      ; preds = %.thread, %bb.cd

@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/openblas/original/dlaein?download=true
-loop-unroll.NumRuntimeUnrolled: 19
-loop-unroll.NumUnrolled: 19
+loop-unroll.NumRuntimeUnrolled: 20
+loop-unroll.NumUnrolled: 20
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -42,8 +42,8 @@ bb.a:
   %narrow = xor i32 %i.o, -1
   %i.p = sext i32 %narrow to i64                  ; 2 uses
   %i.q = getelementptr inbounds [8 x i8], ptr %3, i64 %i.p ; 6 uses
-  %i.r = getelementptr inbounds i8, ptr %7, i64 -8 ; 35 uses
-  %i.s = getelementptr inbounds i8, ptr %8, i64 -8 ; 28 uses
+  %i.r = getelementptr inbounds i8, ptr %7, i64 -8 ; 38 uses
+  %i.s = getelementptr inbounds i8, ptr %8, i64 -8 ; 31 uses
   %i.t = load i32, ptr %10, align 4, !tbaa !75    ; 30 uses
   %narrow885 = xor i32 %i.t, -1
   %i.u = sext i32 %narrow885 to i64               ; 9 uses
@@ -446,122 +446,99 @@ vec.epilog.middle.block1435:                      ; preds = %vec.epilog.vector.b
   br label %.loopexit897
 
 .loopexit897:                                     ; preds = %._crit_edge976, %._crit_edge988
-  %i.aue = load i32, ptr %2, align 4, !tbaa !75   ; 5 uses
+  %i.aue = load i32, ptr %2, align 4, !tbaa !75   ; 4 uses
   store i32 %i.aue, ptr %i.c, align 4, !tbaa !75
   %.not871990 = icmp slt i32 %i.aue, 1
   br i1 %.not871990, label %bb.bd, label %.lr.ph994.preheader
 
 .lr.ph994.preheader:                              ; preds = %.loopexit897
-  %16 = add nuw i32 %i.aue, 1
-  %wide.trip.count1138 = zext i32 %16 to i64
-  %17 = zext nneg i32 %i.aue to i64               ; 2 uses
-  %min.iters.check1438 = icmp ult i32 %i.aue, 16
+  %wide.trip.count1138 = zext nneg i32 %i.aue to i64 ; 2 uses
+  %xtraiter1692 = and i64 %wide.trip.count1138, 3 ; 3 uses
+  %min.iters.check1438 = icmp ult i32 %i.aue, 4
   br i1 %min.iters.check1438, label %.lr.ph994.preheader1650, label %vector.ph1439
 
 vector.ph1439:                                    ; preds = %.lr.ph994.preheader
-  %n.vec1440 = and i64 %17, 2147483632            ; 3 uses
+  %n.vec1440 = and i64 %wide.trip.count1138, 2147483644
   br label %vector.body1441
 
 vector.body1441:                                  ; preds = %vector.body1441, %vector.ph1439
-  %index1442 = phi i64 [ 0, %vector.ph1439 ], [ %index.next1454, %vector.body1441 ] ; 4 uses
-  %vec.phi = phi <4 x double> [ zeroinitializer, %vector.ph1439 ], [ %60, %vector.body1441 ] ; 3 uses
-  %vec.phi1443 = phi <4 x double> [ zeroinitializer, %vector.ph1439 ], [ %61, %vector.body1441 ] ; 3 uses
-  %vec.phi1444 = phi <4 x double> [ zeroinitializer, %vector.ph1439 ], [ %62, %vector.body1441 ] ; 3 uses
-  %vec.phi1445 = phi <4 x double> [ zeroinitializer, %vector.ph1439 ], [ %63, %vector.body1441 ] ; 3 uses
-  %i.auf = getelementptr [8 x i8], ptr %7, i64 %index1442 ; 4 uses
-  %18 = getelementptr inbounds nuw i8, ptr %i.auf, i64 32
-  %19 = getelementptr inbounds nuw i8, ptr %i.auf, i64 64
-  %20 = getelementptr inbounds nuw i8, ptr %i.auf, i64 96
-  %wide.load1446 = load <4 x double>, ptr %i.auf, align 8, !tbaa !77 ; 3 uses
-  %wide.load1447 = load <4 x double>, ptr %18, align 8, !tbaa !77 ; 3 uses
-  %wide.load1448 = load <4 x double>, ptr %19, align 8, !tbaa !77 ; 3 uses
-  %wide.load1449 = load <4 x double>, ptr %20, align 8, !tbaa !77 ; 3 uses
-  %21 = fcmp oge <4 x double> %wide.load1446, zeroinitializer
-  %22 = fcmp oge <4 x double> %wide.load1447, zeroinitializer
-  %23 = fcmp oge <4 x double> %wide.load1448, zeroinitializer
-  %24 = fcmp oge <4 x double> %wide.load1449, zeroinitializer
-  %25 = fneg <4 x double> %wide.load1446
-  %26 = fneg <4 x double> %wide.load1447
-  %27 = fneg <4 x double> %wide.load1448
-  %28 = fneg <4 x double> %wide.load1449
-  %29 = select <4 x i1> %21, <4 x double> %wide.load1446, <4 x double> %25
-  %30 = select <4 x i1> %22, <4 x double> %wide.load1447, <4 x double> %26
-  %31 = select <4 x i1> %23, <4 x double> %wide.load1448, <4 x double> %27
-  %32 = select <4 x i1> %24, <4 x double> %wide.load1449, <4 x double> %28
-  %i.aug = getelementptr [8 x i8], ptr %8, i64 %index1442 ; 4 uses
-  %33 = getelementptr inbounds nuw i8, ptr %i.aug, i64 32
-  %34 = getelementptr inbounds nuw i8, ptr %i.aug, i64 64
-  %35 = getelementptr inbounds nuw i8, ptr %i.aug, i64 96
-  %wide.load1450 = load <4 x double>, ptr %i.aug, align 8, !tbaa !77 ; 3 uses
-  %wide.load1451 = load <4 x double>, ptr %33, align 8, !tbaa !77 ; 3 uses
-  %wide.load1452 = load <4 x double>, ptr %34, align 8, !tbaa !77 ; 3 uses
-  %wide.load1453 = load <4 x double>, ptr %35, align 8, !tbaa !77 ; 4 uses
-  %36 = fcmp oge <4 x double> %wide.load1450, zeroinitializer
-  %37 = fcmp oge <4 x double> %wide.load1451, zeroinitializer
-  %38 = fcmp oge <4 x double> %wide.load1452, zeroinitializer
-  %39 = fcmp oge <4 x double> %wide.load1453, zeroinitializer
-  %40 = fneg <4 x double> %wide.load1450
-  %41 = fneg <4 x double> %wide.load1451
-  %42 = fneg <4 x double> %wide.load1452
-  %43 = fneg <4 x double> %wide.load1453
-  %44 = select <4 x i1> %36, <4 x double> %wide.load1450, <4 x double> %40
-  %45 = select <4 x i1> %37, <4 x double> %wide.load1451, <4 x double> %41
-  %46 = select <4 x i1> %38, <4 x double> %wide.load1452, <4 x double> %42
-  %47 = select <4 x i1> %39, <4 x double> %wide.load1453, <4 x double> %43
-  %48 = fadd <4 x double> %29, %44
-  %49 = fadd <4 x double> %30, %45
-  %50 = fadd <4 x double> %31, %46
-  %51 = fadd <4 x double> %32, %47
-  %52 = freeze <4 x double> %48                   ; 3 uses
-  %53 = freeze <4 x double> %49                   ; 3 uses
-  %54 = freeze <4 x double> %50                   ; 3 uses
-  %55 = freeze <4 x double> %51                   ; 3 uses
-  %56 = fcmp oge <4 x double> %vec.phi, %52
-  %57 = fcmp oge <4 x double> %vec.phi1443, %53
-  %58 = fcmp oge <4 x double> %vec.phi1444, %54
-  %59 = fcmp oge <4 x double> %vec.phi1445, %55
-  %60 = select <4 x i1> %56, <4 x double> %vec.phi, <4 x double> %52 ; 2 uses
-  %61 = select <4 x i1> %57, <4 x double> %vec.phi1443, <4 x double> %53 ; 2 uses
-  %62 = select <4 x i1> %58, <4 x double> %vec.phi1444, <4 x double> %54 ; 2 uses
-  %63 = select <4 x i1> %59, <4 x double> %vec.phi1445, <4 x double> %55 ; 2 uses
-  %index.next1454 = add nuw i64 %index1442, 16    ; 2 uses
-  %64 = call <4 x i1> @llvm.is.fpclass.v4f64(<4 x double> %52, /* (nan nzero) */ i32 35)
-  %65 = call <4 x i1> @llvm.is.fpclass.v4f64(<4 x double> %53, /* (nan nzero) */ i32 35)
-  %66 = call <4 x i1> @llvm.is.fpclass.v4f64(<4 x double> %54, /* (nan nzero) */ i32 35)
-  %67 = call <4 x i1> @llvm.is.fpclass.v4f64(<4 x double> %55, /* (nan nzero) */ i32 35)
-  %68 = or <4 x i1> %64, %65
-  %69 = or <4 x i1> %68, %66
-  %70 = or <4 x i1> %69, %67
-  %71 = bitcast <4 x i1> %70 to i4
-  %72 = icmp ne i4 %71, 0                         ; 7 uses
-  %i.auh = icmp eq i64 %index.next1454, %n.vec1440
-  %73 = or i1 %72, %i.auh
-  br i1 %73, label %middle.block1455, label %vector.body1441, !llvm.loop !73
+  %index1442 = phi i64 [ 1, %vector.ph1439 ], [ %index.next1454, %vector.body1441 ] ; 7 uses
+  %.0832992 = phi double [ 0.000000e+00, %vector.ph1439 ], [ %65, %vector.body1441 ] ; 2 uses
+  %niter1699 = phi i64 [ 0, %vector.ph1439 ], [ %niter1699.next.3, %vector.body1441 ]
+  %i.auf = getelementptr inbounds nuw [8 x i8], ptr %i.r, i64 %index1442
+  %16 = load double, ptr %i.auf, align 8, !tbaa !77 ; 3 uses
+  %17 = fcmp oge double %16, 0.000000e+00
+  %18 = fneg double %16
+  %19 = select i1 %17, double %16, double %18
+  %20 = getelementptr inbounds nuw [8 x i8], ptr %i.s, i64 %index1442
+  %21 = load double, ptr %20, align 8, !tbaa !77  ; 3 uses
+  %22 = fcmp oge double %21, 0.000000e+00
+  %23 = fneg double %21
+  %24 = select i1 %22, double %21, double %23
+  %25 = fadd double %19, %24                      ; 2 uses
+  %26 = fcmp oge double %.0832992, %25
+  %27 = select i1 %26, double %.0832992, double %25 ; 2 uses
+  %28 = getelementptr [8 x i8], ptr %7, i64 %index1442
+  %29 = load double, ptr %28, align 8, !tbaa !77  ; 3 uses
+  %30 = fcmp oge double %29, 0.000000e+00
+  %31 = fneg double %29
+  %32 = select i1 %30, double %29, double %31
+  %i.aug = getelementptr [8 x i8], ptr %8, i64 %index1442
+  %33 = load double, ptr %i.aug, align 8, !tbaa !77 ; 3 uses
+  %34 = fcmp oge double %33, 0.000000e+00
+  %35 = fneg double %33
+  %36 = select i1 %34, double %33, double %35
+  %37 = fadd double %32, %36                      ; 2 uses
+  %38 = fcmp oge double %27, %37
+  %39 = select i1 %38, double %27, double %37     ; 2 uses
+  %indvars.iv.next1135.1 = add nuw nsw i64 %index1442, 2 ; 2 uses
+  %40 = getelementptr inbounds nuw [8 x i8], ptr %i.r, i64 %indvars.iv.next1135.1
+  %41 = load double, ptr %40, align 8, !tbaa !77  ; 3 uses
+  %42 = fcmp oge double %41, 0.000000e+00
+  %43 = fneg double %41
+  %44 = select i1 %42, double %41, double %43
+  %45 = getelementptr inbounds nuw [8 x i8], ptr %i.s, i64 %indvars.iv.next1135.1
+  %46 = load double, ptr %45, align 8, !tbaa !77  ; 3 uses
+  %47 = fcmp oge double %46, 0.000000e+00
+  %48 = fneg double %46
+  %49 = select i1 %47, double %46, double %48
+  %50 = fadd double %44, %49                      ; 2 uses
+  %51 = fcmp oge double %39, %50
+  %52 = select i1 %51, double %39, double %50     ; 2 uses
+  %indvars.iv.next1135.2 = add nuw nsw i64 %index1442, 3 ; 2 uses
+  %53 = getelementptr inbounds nuw [8 x i8], ptr %i.r, i64 %indvars.iv.next1135.2
+  %54 = load double, ptr %53, align 8, !tbaa !77  ; 3 uses
+  %55 = fcmp oge double %54, 0.000000e+00
+  %56 = fneg double %54
+  %57 = select i1 %55, double %54, double %56
+  %58 = getelementptr inbounds nuw [8 x i8], ptr %i.s, i64 %indvars.iv.next1135.2
+  %59 = load double, ptr %58, align 8, !tbaa !77  ; 4 uses
+  %60 = fcmp oge double %59, 0.000000e+00
+  %61 = fneg double %59
+  %62 = select i1 %60, double %59, double %61
+  %63 = fadd double %57, %62                      ; 2 uses
+  %64 = fcmp oge double %52, %63
+  %65 = select i1 %64, double %52, double %63     ; 3 uses
+  %index.next1454 = add nuw nsw i64 %index1442, 4 ; 2 uses
+  %niter1699.next.3 = add i64 %niter1699, 4       ; 2 uses
+  %i.auh = icmp eq i64 %niter1699.next.3, %n.vec1440
+  br i1 %i.auh, label %middle.block1455, label %vector.body1441, !llvm.loop !73
 
 middle.block1455:                                 ; preds = %vector.body1441
-  %74 = select i1 %72, <4 x double> %vec.phi, <4 x double> %60
-  %75 = select i1 %72, <4 x double> %vec.phi1443, <4 x double> %61
-  %76 = select i1 %72, <4 x double> %vec.phi1444, <4 x double> %62
-  %77 = select i1 %72, <4 x double> %vec.phi1445, <4 x double> %63
-  %78 = select i1 %72, i64 %index1442, i64 %n.vec1440
-  %rdx.minmax = call nnan <4 x double> @llvm.maxnum.v4f64(<4 x double> %74, <4 x double> %75)
-  %rdx.minmax1456 = call nnan <4 x double> @llvm.maxnum.v4f64(<4 x double> %rdx.minmax, <4 x double> %76)
-  %rdx.minmax1457 = call nnan <4 x double> @llvm.maxnum.v4f64(<4 x double> %rdx.minmax1456, <4 x double> %77)
-  %79 = call nnan double @llvm.vector.reduce.fmax.v4f64(<4 x double> %rdx.minmax1457) ; 2 uses
-  %80 = or disjoint i64 %78, 1
-  %81 = extractelement <4 x double> %wide.load1453, i64 3
-  %cmp.n1458 = icmp ne i64 %n.vec1440, %17
-  %.not = or i1 %cmp.n1458, %72
-  br i1 %.not, label %.lr.ph994.preheader1650, label %._crit_edge995
+  %lcmp.mod1694.not = icmp eq i64 %xtraiter1692, 0
+  br i1 %lcmp.mod1694.not, label %._crit_edge995, label %.lr.ph994.preheader1650
 
-.lr.ph994.preheader1650:                          ; preds = %.lr.ph994.preheader, %middle.block1455
-  %indvars.iv1134.ph = phi i64 [ 1, %.lr.ph994.preheader ], [ %80, %middle.block1455 ]
-  %.0832992.ph = phi double [ 0.000000e+00, %.lr.ph994.preheader ], [ %79, %middle.block1455 ]
+.lr.ph994.preheader1650:                          ; preds = %middle.block1455, %.lr.ph994.preheader
+  %indvars.iv1134.ph = phi i64 [ 1, %.lr.ph994.preheader ], [ %index.next1454, %middle.block1455 ]
+  %.0832992.ph = phi double [ 0.000000e+00, %.lr.ph994.preheader ], [ %65, %middle.block1455 ]
+  %lcmp.mod1697 = icmp ne i64 %xtraiter1692, 0
+  call void @llvm.assume(i1 %lcmp.mod1697)
   br label %.lr.ph994
 
-.lr.ph994:                                        ; preds = %.lr.ph994.preheader1650, %.lr.ph994
-  %indvars.iv1134 = phi i64 [ %indvars.iv.next1135, %.lr.ph994 ], [ %indvars.iv1134.ph, %.lr.ph994.preheader1650 ] ; 3 uses
-  %.0832992.a = phi double [ %i.auu, %.lr.ph994 ], [ %.0832992.ph, %.lr.ph994.preheader1650 ] ; 2 uses
+.lr.ph994:                                        ; preds = %.lr.ph994, %.lr.ph994.preheader1650
+  %indvars.iv1134 = phi i64 [ %indvars.iv1134.ph, %.lr.ph994.preheader1650 ], [ %indvars.iv.next1135.epil, %.lr.ph994 ] ; 3 uses
+  %.0832992.a = phi double [ %.0832992.ph, %.lr.ph994.preheader1650 ], [ %i.auu, %.lr.ph994 ] ; 2 uses
+  %epil.iter1693 = phi i64 [ 0, %.lr.ph994.preheader1650 ], [ %indvars.iv.next1135, %.lr.ph994 ]
   %i.aui = getelementptr inbounds nuw [8 x i8], ptr %i.r, i64 %indvars.iv1134
   %i.auj = load double, ptr %i.aui, align 8, !tbaa !77 ; 3 uses
   %i.auk = fcmp oge double %i.auj, 0.000000e+00
@@ -575,13 +552,14 @@ middle.block1455:                                 ; preds = %vector.body1441
   %i.aus = fadd double %i.aum, %i.aur             ; 2 uses
   %i.aut = fcmp oge double %.0832992.a, %i.aus
   %i.auu = select i1 %i.aut, double %.0832992.a, double %i.aus ; 2 uses
-  %indvars.iv.next1135 = add nuw nsw i64 %indvars.iv1134, 1 ; 2 uses
-  %exitcond1139.not = icmp eq i64 %indvars.iv.next1135, %wide.trip.count1138
+  %indvars.iv.next1135.epil = add nuw nsw i64 %indvars.iv1134, 1
+  %indvars.iv.next1135 = add i64 %epil.iter1693, 1 ; 2 uses
+  %exitcond1139.not = icmp eq i64 %indvars.iv.next1135, %xtraiter1692
   br i1 %exitcond1139.not, label %._crit_edge995, label %.lr.ph994, !llvm.loop !74
 
 ._crit_edge995:                                   ; preds = %.lr.ph994, %middle.block1455
-  %.lcssa1317 = phi double [ %81, %middle.block1455 ], [ %i.auo, %.lr.ph994 ]
-  %.lcssa1316 = phi double [ %79, %middle.block1455 ], [ %i.auu, %.lr.ph994 ]
+  %.lcssa1317 = phi double [ %59, %middle.block1455 ], [ %i.auo, %.lr.ph994 ]
+  %.lcssa1316 = phi double [ %65, %middle.block1455 ], [ %i.auu, %.lr.ph994 ]
   store double %.lcssa1317, ptr %i.g, align 8, !tbaa !77
   br label %bb.bd
 
@@ -643,16 +621,7 @@ declare double @llvm.fabs.f64(double) #4
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #5
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <4 x double> @llvm.maxnum.v4f64(<4 x double>, <4 x double>) #4
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare double @llvm.vector.reduce.fmax.v4f64(<4 x double>) #4
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x double> @llvm.fmuladd.v4f64(<4 x double>, <4 x double>, <4 x double>) #4
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <4 x i1> @llvm.is.fpclass.v4f64(<4 x double>, i32 immarg) #4
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
 declare void @llvm.assume(i1 noundef) #6
@@ -743,8 +712,8 @@ attributes #7 = { nounwind }
 !70 = distinct !{!70, !84}
 !71 = distinct !{!71, !80, !81}
 !72 = distinct !{!72, !80}
-!73 = distinct !{!73, !80, !81, !82}
-!74 = distinct !{!74, !80, !82, !81}
+!73 = distinct !{!73, !80}
+!74 = distinct !{!74, !84}
 !75 = !{!5, !5, i64 0}
 !76 = !{!"double", !4, i64 0}
 !77 = !{!76, !76, i64 0}

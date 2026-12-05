@@ -204,16 +204,13 @@ bb.h:                                             ; preds = %.split.preheader.i.
   br label %.split.i.i
 
 .split.i.i:                                       ; preds = %bb.m, %.split.peel.next.i.i
-  %.02641.i.i = phi i32 [ %i.cl, %bb.m ], [ %i.ba, %.split.peel.next.i.i ]
-  %.02740.i.i.a = phi i32 [ %.034.i.i, %bb.m ], [ %.034.peel.i.i, %.split.peel.next.i.i ]
-  %.02839.i.i = phi i32 [ %7, %bb.m ], [ 361, %.split.peel.next.i.i ] ; 2 uses
-  %2 = uitofp nsz nneg i32 %.02839.i.i to float
-  %3 = fadd nsz float %2, -3.600000e+02
-  %4 = fptosi float %3 to i32
-  %5 = sext i32 %4 to i64
-  %6 = getelementptr inbounds [12 x i8], ptr @spectral_chromaticity, i64 %5 ; 2 uses
-  %i.bb = load <2 x float>, ptr %6, align 4, !tbaa !36 ; 3 uses
-  %i.bc = getelementptr inbounds nuw i8, ptr %6, i64 8
+  %indvars.iv.i.i = phi i64 [ 361, %.split.peel.next.i.i ], [ %indvars.iv.next.i.i, %bb.m ] ; 2 uses
+  %.02740.i.i.a = phi i32 [ %i.ba, %.split.peel.next.i.i ], [ %i.cl, %bb.m ]
+  %.02839.i.i = phi i32 [ %.034.peel.i.i, %.split.peel.next.i.i ], [ %.034.i.i, %bb.m ]
+  %2 = getelementptr [12 x i8], ptr @spectral_chromaticity, i64 %indvars.iv.i.i ; 2 uses
+  %3 = getelementptr i8, ptr %2, i64 -4320
+  %i.bb = load <2 x float>, ptr %3, align 4, !tbaa !36 ; 3 uses
+  %i.bc = getelementptr i8, ptr %2, i64 -4312
   %i.bd = load float, ptr %i.bc, align 4, !tbaa !36
   %shift = shufflevector <2 x float> %i.bb, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
   %foldExtExtBinop = fadd nsz <2 x float> %i.bb, %shift
@@ -273,9 +270,9 @@ bb.m:                                             ; preds = %bb.k, %bb.j, %bb.i
   %.034.in.i.i = fmul nsz float %i.ck, %i.at
   %.034.i.i = fptosi float %.034.in.i.i to i32    ; 3 uses
   %i.cl = fptosi float %i.cj to i32               ; 3 uses
-  call fastcc void @draw_line(ptr noundef %i.am, i32 noundef range(i32 -1073741824, 1073741824) %i.ap, i32 noundef %.02740.i.i.a, i32 noundef %.02641.i.i, i32 noundef %.034.i.i, i32 noundef %i.cl, ptr noundef %i.a)
-  %7 = add nuw nsw i32 %.02839.i.i, 1             ; 2 uses
-  %exitcond.not.i.i = icmp eq i32 %7, 831
+  call fastcc void @draw_line(ptr noundef %i.am, i32 noundef range(i32 -1073741824, 1073741824) %i.ap, i32 noundef %.02839.i.i, i32 noundef %.02740.i.i.a, i32 noundef %.034.i.i, i32 noundef %i.cl, ptr noundef %i.a)
+  %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1 ; 2 uses
+  %exitcond.not.i.i = icmp eq i64 %indvars.iv.next.i.i, 831
   br i1 %exitcond.not.i.i, label %tongue_outline.exit.i, label %.split.i.i, !llvm.loop !47
 
 tongue_outline.exit.i:                            ; preds = %bb.m

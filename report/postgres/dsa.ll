@@ -205,10 +205,10 @@ bb.s:                                             ; preds = %bb.c
   br i1 %i.cb, label %bb.t, label %.preheader
 
 bb.t:                                             ; preds = %bb.s
-  %3 = shl nuw nsw i64 %1, 29
-  %sext = add nsw i64 %3, -536870912
-  %4 = ashr i64 %sext, 32
-  %i.cc = getelementptr inbounds i8, ptr @dsa_size_class_map, i64 %4
+  %3 = add nuw nsw i64 %1, 7
+  %4 = lshr i64 %3, 3
+  %5 = getelementptr i8, ptr @dsa_size_class_map, i64 %4
+  %i.cc = getelementptr i8, ptr %5, i64 -1
   %i.cd = load i8, ptr %i.cc, align 1
   %i.ce = zext i8 %i.cd to i16
   br label %.loopexit

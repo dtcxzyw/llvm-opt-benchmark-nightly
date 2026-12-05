@@ -2,7 +2,8 @@ Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchm
 inline.NumInlined: 423
 inline.NumDeleted: 31
 loop-unroll.NumCompletelyUnrolled: 6
-loop-unroll.NumUnrolled: 6
+loop-unroll.NumRuntimeUnrolled: 1
+loop-unroll.NumUnrolled: 7
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -112,75 +113,61 @@ bb.a:
 define dso_local noundef float @_ZN24btInverseDynamicsBullet36maxAbsERKNS_4vecxE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %0) local_unnamed_addr #3 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !16   ; 3 uses
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !16   ; 4 uses
   %i.c = icmp sgt i32 %i.b, 0
   br i1 %i.c, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !17   ; 2 uses
-  %wide.trip.count = zext nneg i32 %i.b to i64    ; 3 uses
-  %min.iters.check = icmp ult i32 %i.b, 8
-  br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !17   ; 3 uses
+  %wide.trip.count = zext nneg i32 %i.b to i64    ; 2 uses
+  %xtraiter = and i64 %wide.trip.count, 1
+  %1 = icmp eq i32 %i.b, 1
+  br i1 %1, label %middle.block, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph
-  %n.vec = and i64 %wide.trip.count, 2147483640   ; 3 uses
-  br label %vector.body
-
-vector.body:                                      ; preds = %vector.body, %vector.ph
-  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 3 uses
-  %vec.phi = phi <4 x float> [ zeroinitializer, %vector.ph ], [ %7, %vector.body ] ; 3 uses
-  %vec.phi13 = phi <4 x float> [ zeroinitializer, %vector.ph ], [ %8, %vector.body ] ; 3 uses
-  %1 = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %index ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %wide.load = load <4 x float>, ptr %1, align 4, !tbaa !10
-  %wide.load14 = load <4 x float>, ptr %2, align 4, !tbaa !10
-  %wide.load.fr = freeze <4 x float> %wide.load   ; 2 uses
-  %3 = tail call <4 x float> @llvm.fabs.v4f32(<4 x float> %wide.load.fr) ; 2 uses
-  %wide.load14.fr = freeze <4 x float> %wide.load14 ; 2 uses
-  %4 = tail call <4 x float> @llvm.fabs.v4f32(<4 x float> %wide.load14.fr) ; 2 uses
-  %5 = fcmp ogt <4 x float> %3, %vec.phi
-  %6 = fcmp ogt <4 x float> %4, %vec.phi13
-  %7 = select <4 x i1> %5, <4 x float> %3, <4 x float> %vec.phi ; 2 uses
-  %8 = select <4 x i1> %6, <4 x float> %4, <4 x float> %vec.phi13 ; 2 uses
-  %index.next = add nuw i64 %index, 8             ; 2 uses
-  %9 = fcmp uno <4 x float> %wide.load.fr, %wide.load14.fr
-  %10 = bitcast <4 x i1> %9 to i4
-  %11 = icmp ne i4 %10, 0                         ; 5 uses
-  %i.f = icmp eq i64 %index.next, %n.vec
-  %12 = or i1 %11, %i.f
-  br i1 %12, label %middle.block, label %vector.body, !llvm.loop !27
-
-middle.block:                                     ; preds = %vector.body
-  %13 = select i1 %11, <4 x float> %vec.phi, <4 x float> %7
-  %14 = select i1 %11, <4 x float> %vec.phi13, <4 x float> %8
-  %15 = select i1 %11, i64 %index, i64 %n.vec
-  %rdx.minmax = tail call nnan <4 x float> @llvm.maxnum.v4f32(<4 x float> %13, <4 x float> %14)
-  %i.g = tail call nnan float @llvm.vector.reduce.fmax.v4f32(<4 x float> %rdx.minmax) ; 2 uses
-  %cmp.n = icmp ne i64 %n.vec, %wide.trip.count
-  %.not = or i1 %cmp.n, %11
-  br i1 %.not, label %scalar.ph.preheader, label %._crit_edge
-
-scalar.ph.preheader:                              ; preds = %.lr.ph, %middle.block
-  %indvars.iv.ph = phi i64 [ 0, %.lr.ph ], [ %15, %middle.block ]
-  %.0810.ph = phi float [ 0.000000e+00, %.lr.ph ], [ %i.g, %middle.block ]
+  %n.vec = and i64 %wide.trip.count, 2147483646
   br label %scalar.ph
 
-._crit_edge:                                      ; preds = %scalar.ph, %middle.block, %bb.a
-  %.08.lcssa = phi float [ 0.000000e+00, %bb.a ], [ %i.g, %middle.block ], [ %.1.a, %scalar.ph ]
+vector.body:                                      ; preds = %scalar.ph
+  %i.f = icmp eq i64 %xtraiter, 0
+  br i1 %i.f, label %._crit_edge, label %middle.block
+
+middle.block:                                     ; preds = %vector.body, %.lr.ph
+  %indvars.iv.epil.init = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next.1, %vector.body ]
+  %.0810.epil.init = phi float [ 0.000000e+00, %.lr.ph ], [ %.1.a, %vector.body ] ; 2 uses
+  %lcmp.mod14 = trunc i32 %i.b to i1
+  tail call void @llvm.assume(i1 %lcmp.mod14)
+  %2 = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %indvars.iv.epil.init
+  %3 = load float, ptr %2, align 4, !tbaa !10
+  %i.g = tail call noundef float @llvm.fabs.f32(float %3) ; 2 uses
+  %4 = fcmp ogt float %i.g, %.0810.epil.init
+  %.1.epil = select i1 %4, float %i.g, float %.0810.epil.init
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %middle.block, %vector.body, %bb.a
+  %.08.lcssa = phi float [ 0.000000e+00, %bb.a ], [ %.1.a, %vector.body ], [ %.1.epil, %middle.block ]
   ret float %.08.lcssa
 
-scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
-  %indvars.iv = phi i64 [ %indvars.iv.next, %scalar.ph ], [ %indvars.iv.ph, %scalar.ph.preheader ] ; 2 uses
-  %.0810 = phi float [ %.1.a, %scalar.ph ], [ %.0810.ph, %scalar.ph.preheader ] ; 2 uses
+scalar.ph:                                        ; preds = %scalar.ph, %vector.ph
+  %indvars.iv = phi i64 [ 0, %vector.ph ], [ %indvars.iv.next.1, %scalar.ph ] ; 3 uses
+  %.0810 = phi float [ 0.000000e+00, %vector.ph ], [ %.1.a, %scalar.ph ] ; 2 uses
+  %niter = phi i64 [ 0, %vector.ph ], [ %indvars.iv.next, %scalar.ph ]
+  %5 = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %indvars.iv
+  %6 = load float, ptr %5, align 4, !tbaa !10
+  %7 = tail call noundef float @llvm.fabs.f32(float %6) ; 2 uses
+  %8 = fcmp ogt float %7, %.0810
+  %.1 = select i1 %8, float %7, float %.0810      ; 2 uses
   %i.h = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %indvars.iv
-  %i.i = load float, ptr %i.h, align 4, !tbaa !10
+  %9 = getelementptr inbounds nuw i8, ptr %i.h, i64 4
+  %i.i = load float, ptr %9, align 4, !tbaa !10
   %i.j = tail call noundef float @llvm.fabs.f32(float %i.i) ; 2 uses
-  %i.k = fcmp ogt float %i.j, %.0810
-  %.1.a = select i1 %i.k, float %i.j, float %.0810 ; 2 uses
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %._crit_edge, label %scalar.ph, !llvm.loop !28
+  %i.k = fcmp ogt float %i.j, %.1
+  %.1.a = select i1 %i.k, float %i.j, float %.1   ; 3 uses
+  %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv, 2 ; 2 uses
+  %indvars.iv.next = add i64 %niter, 2            ; 2 uses
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %n.vec
+  br i1 %exitcond.not, label %vector.body, label %scalar.ph, !llvm.loop !27
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
@@ -207,7 +194,7 @@ bb.a:
 define dso_local noundef float @_ZN24btInverseDynamicsBullet311maxAbsMat3xERKNS_5mat3xE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(88) %0) local_unnamed_addr #3 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !25   ; 2 uses
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !23   ; 2 uses
   %i.c = icmp sgt i32 %i.b, 0
   br i1 %i.c, label %.preheader.lr.ph, label %._crit_edge
 
@@ -240,7 +227,7 @@ bb.a:
   %.sroa.speculated.2 = select i1 %i.r, float %.sroa.speculated.1, float %i.q ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %i.f
-  br i1 %exitcond.not, label %._crit_edge, label %.preheader, !llvm.loop !29
+  br i1 %exitcond.not, label %._crit_edge, label %.preheader, !llvm.loop !28
 
 ._crit_edge:                                      ; preds = %.preheader, %bb.a
   %.09.lcssa = phi float [ 0.000000e+00, %bb.a ], [ %.sroa.speculated.2, %.preheader ]
@@ -251,9 +238,9 @@ bb.a:
 define dso_local void @_ZN24btInverseDynamicsBullet33mulERKNS_5mat33ERKNS_5mat3xEPS3_(ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(48) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(88) %1, ptr nofree noundef captures(none) %2) local_unnamed_addr #5 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 2 uses
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !25   ; 7 uses
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !23   ; 7 uses
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 4 ; 2 uses
-  %i.d = load i32, ptr %i.c, align 4, !tbaa !25
+  %i.d = load i32, ptr %i.c, align 4, !tbaa !23
   %.not = icmp eq i32 %i.b, %i.d
   br i1 %.not, label %.preheader, label %bb.b
 
@@ -276,7 +263,7 @@ bb.a:
   %i.q = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %2, i64 40
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !17   ; 17 uses
-  %.promoted = load i32, ptr %i.q, align 8, !tbaa !26
+  %.promoted = load i32, ptr %i.q, align 8, !tbaa !24
   %i.t = zext nneg i32 %i.j to i64                ; 3 uses
   %i.u = zext nneg i32 %i.b to i64                ; 6 uses
   %wide.trip.count = zext nneg i32 %i.b to i64
@@ -366,10 +353,10 @@ vector.ph:                                        ; preds = %vector.memcheck
   %broadcast.splat157 = shufflevector <1 x float> %i.an, <1 x float> poison, <4 x i32> zeroinitializer
   %i.ao = load <1 x float>, ptr %i.n, align 4
   %broadcast.splat161 = shufflevector <1 x float> %i.ao, <1 x float> poison, <4 x i32> zeroinitializer
-  %i.ap = load float, ptr %i.o, align 4, !tbaa !10, !alias.scope !40
+  %i.ap = load float, ptr %i.o, align 4, !tbaa !10, !alias.scope !39
   %broadcast.splatinsert158 = insertelement <4 x float> poison, float %i.ap, i64 0
   %broadcast.splat159 = shufflevector <4 x float> %broadcast.splatinsert158, <4 x float> poison, <4 x i32> zeroinitializer
-  %i.aq = load float, ptr %i.p, align 4, !tbaa !10, !alias.scope !40
+  %i.aq = load float, ptr %i.p, align 4, !tbaa !10, !alias.scope !39
   %broadcast.splatinsert162 = insertelement <4 x float> poison, float %i.aq, i64 0
   %broadcast.splat163 = shufflevector <4 x float> %broadcast.splatinsert162, <4 x float> poison, <4 x i32> zeroinitializer
   br label %vector.body
@@ -377,15 +364,15 @@ vector.ph:                                        ; preds = %vector.memcheck
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 5 uses
   %i.ar = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %index
-  %wide.load = load <4 x float>, ptr %i.ar, align 4, !tbaa !10, !alias.scope !41 ; 3 uses
+  %wide.load = load <4 x float>, ptr %i.ar, align 4, !tbaa !10, !alias.scope !40 ; 3 uses
   %i.as = add nuw nsw i64 %index, %i.u            ; 2 uses
   %i.at = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %i.as
-  %wide.load146 = load <4 x float>, ptr %i.at, align 4, !tbaa !10, !alias.scope !42 ; 3 uses
+  %wide.load146 = load <4 x float>, ptr %i.at, align 4, !tbaa !10, !alias.scope !41 ; 3 uses
   %i.au = fmul <4 x float> %broadcast.splat, %wide.load146
   %i.av = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %broadcast.splat148, <4 x float> %wide.load, <4 x float> %i.au)
   %i.aw = add nuw nsw i64 %index, %i.t            ; 2 uses
   %i.ax = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %i.aw
-  %wide.load149 = load <4 x float>, ptr %i.ax, align 4, !tbaa !10, !alias.scope !43 ; 3 uses
+  %wide.load149 = load <4 x float>, ptr %i.ax, align 4, !tbaa !10, !alias.scope !42 ; 3 uses
   %i.ay = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %broadcast.splat151, <4 x float> %wide.load149, <4 x float> %i.av)
   %i.az = fmul <4 x float> %wide.load146, %broadcast.splat153
   %i.ba = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %broadcast.splat155, <4 x float> %wide.load, <4 x float> %i.az)
@@ -394,14 +381,14 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.bd = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %broadcast.splat161, <4 x float> %wide.load, <4 x float> %i.bc)
   %i.be = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %broadcast.splat163, <4 x float> %wide.load149, <4 x float> %i.bd)
   %i.bf = getelementptr inbounds nuw [4 x i8], ptr %i.s, i64 %index
-  store <4 x float> %i.ay, ptr %i.bf, align 4, !tbaa !10, !alias.scope !44, !noalias !45
+  store <4 x float> %i.ay, ptr %i.bf, align 4, !tbaa !10, !alias.scope !43, !noalias !44
   %i.bg = getelementptr inbounds nuw [4 x i8], ptr %i.s, i64 %i.as
-  store <4 x float> %i.bb, ptr %i.bg, align 4, !tbaa !10, !alias.scope !46, !noalias !47
+  store <4 x float> %i.bb, ptr %i.bg, align 4, !tbaa !10, !alias.scope !45, !noalias !46
   %i.bh = getelementptr inbounds nuw [4 x i8], ptr %i.s, i64 %i.aw
-  store <4 x float> %i.be, ptr %i.bh, align 4, !tbaa !10, !alias.scope !48, !noalias !47
+  store <4 x float> %i.be, ptr %i.bh, align 4, !tbaa !10, !alias.scope !47, !noalias !46
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.bi = icmp eq i64 %index.next, %n.vec
-  br i1 %i.bi, label %middle.block, label %vector.body, !llvm.loop !38
+  br i1 %i.bi, label %middle.block, label %vector.body, !llvm.loop !37
 
 middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %n.vec, %i.u
@@ -413,16 +400,16 @@ scalar.ph.preheader:                              ; preds = %vector.memcheck, %.
 
 bb.b:                                             ; preds = %bb.a
   tail call void (ptr, ...) @b3OutputErrorMessageVarArgsInternal(ptr noundef nonnull @.str, ptr noundef nonnull @.str.1, i32 noundef 102)
-  %i.bj = load i32, ptr %i.a, align 4, !tbaa !25
-  %i.bk = load i32, ptr %i.c, align 4, !tbaa !25
+  %i.bj = load i32, ptr %i.a, align 4, !tbaa !23
+  %i.bk = load i32, ptr %i.c, align 4, !tbaa !23
   tail call void (ptr, ...) @b3OutputErrorMessageVarArgsInternal(ptr noundef nonnull @.str.2, i32 noundef %i.bj, i32 noundef %i.bk)
-  tail call void @abort() #14
+  tail call void @abort() #15
   unreachable
 
 ._crit_edge:                                      ; preds = %scalar.ph, %middle.block
   %i.bl = mul i32 %i.b, 3
   %i.bm = add i32 %.promoted, %i.bl
-  store i32 %i.bm, ptr %i.q, align 8, !tbaa !26
+  store i32 %i.bm, ptr %i.q, align 8, !tbaa !24
   br label %bb.c
 
 bb.c:                                             ; preds = %._crit_edge, %.preheader
@@ -464,7 +451,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   store float %i.cm, ptr %i.cp, align 4, !tbaa !10
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %._crit_edge, label %scalar.ph, !llvm.loop !39
+  br i1 %exitcond.not, label %._crit_edge, label %scalar.ph, !llvm.loop !38
 }
 
 declare void @b3OutputErrorMessageVarArgsInternal(ptr noundef, ...) local_unnamed_addr #6
@@ -479,9 +466,9 @@ declare float @llvm.fmuladd.f32(float, float, float) #8
 define dso_local void @_ZN24btInverseDynamicsBullet33addERKNS_5mat3xES2_PS0_(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(88) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(88) %1, ptr nofree noundef captures(none) %2) local_unnamed_addr #5 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !25   ; 6 uses
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !23   ; 6 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 2 uses
-  %i.d = load i32, ptr %i.c, align 4, !tbaa !25
+  %i.d = load i32, ptr %i.c, align 4, !tbaa !23
   %.not = icmp eq i32 %i.b, %i.d
   br i1 %.not, label %.preheader18, label %bb.b
 
@@ -496,10 +483,10 @@ bb.a:
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !17   ; 7 uses
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 4
-  %i.l = load i32, ptr %i.k, align 4, !tbaa !25
+  %i.l = load i32, ptr %i.k, align 4, !tbaa !23
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 40
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !17   ; 5 uses
-  %.promoted21 = load i32, ptr %i.j, align 8, !tbaa !26
+  %.promoted21 = load i32, ptr %i.j, align 8, !tbaa !24
   %i.o = sext i32 %i.l to i64                     ; 3 uses
   %i.p = zext nneg i32 %i.b to i64                ; 3 uses
   %wide.trip.count = zext nneg i32 %i.b to i64    ; 5 uses
@@ -621,7 +608,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <4 x float> %i.bq, ptr %i.br, align 4, !tbaa !10
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.bs = icmp eq i64 %index.next, %n.vec
-  br i1 %i.bs, label %middle.block, label %vector.body, !llvm.loop !49
+  br i1 %i.bs, label %middle.block, label %vector.body, !llvm.loop !48
 
 middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %n.vec, %wide.trip.count
@@ -633,10 +620,10 @@ middle.block:                                     ; preds = %vector.body
 
 bb.b:                                             ; preds = %bb.a
   tail call void (ptr, ...) @b3OutputErrorMessageVarArgsInternal(ptr noundef nonnull @.str, ptr noundef nonnull @.str.1, i32 noundef 121)
-  %i.bt = load i32, ptr %i.a, align 4, !tbaa !25
-  %i.bu = load i32, ptr %i.c, align 4, !tbaa !25
+  %i.bt = load i32, ptr %i.a, align 4, !tbaa !23
+  %i.bu = load i32, ptr %i.c, align 4, !tbaa !23
   tail call void (ptr, ...) @b3OutputErrorMessageVarArgsInternal(ptr noundef nonnull @.str.3, i32 noundef %i.bt, i32 noundef %i.bu)
-  tail call void @abort() #14
+  tail call void @abort() #15
   unreachable
 
 .preheader:                                       ; preds = %.preheader.preheader, %.preheader
@@ -666,12 +653,12 @@ bb.b:                                             ; preds = %bb.a
   store float %i.cm, ptr %i.cn, align 4, !tbaa !10
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %._crit_edge, label %.preheader, !llvm.loop !50
+  br i1 %exitcond.not, label %._crit_edge, label %.preheader, !llvm.loop !49
 
 ._crit_edge:                                      ; preds = %.preheader, %middle.block
   %i.co = mul i32 %i.b, 3
   %i.cp = add i32 %.promoted21, %i.co
-  store i32 %i.cp, ptr %i.j, align 8, !tbaa !26
+  store i32 %i.cp, ptr %i.j, align 8, !tbaa !24
   br label %bb.c
 
 bb.c:                                             ; preds = %._crit_edge, %.preheader18
@@ -682,9 +669,9 @@ bb.c:                                             ; preds = %._crit_edge, %.preh
 define dso_local void @_ZN24btInverseDynamicsBullet33subERKNS_5mat3xES2_PS0_(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(88) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(88) %1, ptr nofree noundef captures(none) %2) local_unnamed_addr #5 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !25   ; 6 uses
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !23   ; 6 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 2 uses
-  %i.d = load i32, ptr %i.c, align 4, !tbaa !25
+  %i.d = load i32, ptr %i.c, align 4, !tbaa !23
   %.not = icmp eq i32 %i.b, %i.d
   br i1 %.not, label %.preheader18, label %bb.b
 
@@ -699,10 +686,10 @@ bb.a:
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !17   ; 7 uses
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 4
-  %i.l = load i32, ptr %i.k, align 4, !tbaa !25
+  %i.l = load i32, ptr %i.k, align 4, !tbaa !23
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 40
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !17   ; 5 uses
-  %.promoted21 = load i32, ptr %i.j, align 8, !tbaa !26
+  %.promoted21 = load i32, ptr %i.j, align 8, !tbaa !24
   %i.o = sext i32 %i.l to i64                     ; 3 uses
   %i.p = zext nneg i32 %i.b to i64                ; 3 uses
   %wide.trip.count = zext nneg i32 %i.b to i64    ; 5 uses
@@ -824,7 +811,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <4 x float> %i.bq, ptr %i.br, align 4, !tbaa !10
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.bs = icmp eq i64 %index.next, %n.vec
-  br i1 %i.bs, label %middle.block, label %vector.body, !llvm.loop !51
+  br i1 %i.bs, label %middle.block, label %vector.body, !llvm.loop !50
 
 middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %n.vec, %wide.trip.count
@@ -836,10 +823,10 @@ middle.block:                                     ; preds = %vector.body
 
 bb.b:                                             ; preds = %bb.a
   tail call void (ptr, ...) @b3OutputErrorMessageVarArgsInternal(ptr noundef nonnull @.str, ptr noundef nonnull @.str.1, i32 noundef 137)
-  %i.bt = load i32, ptr %i.a, align 4, !tbaa !25
-  %i.bu = load i32, ptr %i.c, align 4, !tbaa !25
+  %i.bt = load i32, ptr %i.a, align 4, !tbaa !23
+  %i.bu = load i32, ptr %i.c, align 4, !tbaa !23
   tail call void (ptr, ...) @b3OutputErrorMessageVarArgsInternal(ptr noundef nonnull @.str.3, i32 noundef %i.bt, i32 noundef %i.bu)
-  tail call void @abort() #14
+  tail call void @abort() #15
   unreachable
 
 .preheader:                                       ; preds = %.preheader.preheader, %.preheader
@@ -869,12 +856,12 @@ bb.b:                                             ; preds = %bb.a
   store float %i.cm, ptr %i.cn, align 4, !tbaa !10
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %._crit_edge, label %.preheader, !llvm.loop !52
+  br i1 %exitcond.not, label %._crit_edge, label %.preheader, !llvm.loop !51
 
 ._crit_edge:                                      ; preds = %.preheader, %middle.block
   %i.co = mul i32 %i.b, 3
   %i.cp = add i32 %.promoted21, %i.co
-  store i32 %i.cp, ptr %i.j, align 8, !tbaa !26
+  store i32 %i.cp, ptr %i.j, align 8, !tbaa !24
   br label %bb.c
 
 bb.c:                                             ; preds = %._crit_edge, %.preheader18
@@ -885,8 +872,8 @@ bb.c:                                             ; preds = %._crit_edge, %.preh
 define dso_local void @_ZN24btInverseDynamicsBullet310transformXERKf(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.btInverseDynamicsBullet3::mat33") align 4 captures(none) initializes((0, 12), (16, 28), (32, 44)) %0, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(4) %1) local_unnamed_addr #9 {
 bb.a:
   %i.a = load float, ptr %1, align 4, !tbaa !10   ; 2 uses
-  %i.b = tail call noundef float @cosf(float noundef %i.a) #15 ; 2 uses
-  %i.c = tail call noundef float @sinf(float noundef %i.a) #15 ; 2 uses
+  %i.b = tail call noundef float @cosf(float noundef %i.a) #16 ; 2 uses
+  %i.c = tail call noundef float @sinf(float noundef %i.a) #16 ; 2 uses
   store <2 x float> <float 1.000000e+00, float 0.000000e+00>, ptr %0, align 4, !tbaa !10
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
   store float 0.000000e+00, ptr %i.d, align 4, !tbaa !10
@@ -910,8 +897,8 @@ bb.a:
 define dso_local void @_ZN24btInverseDynamicsBullet310transformYERKf(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.btInverseDynamicsBullet3::mat33") align 4 captures(none) initializes((0, 12), (16, 28), (32, 44)) %0, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(4) %1) local_unnamed_addr #9 {
 bb.a:
   %i.a = load float, ptr %1, align 4, !tbaa !10   ; 2 uses
-  %i.b = tail call noundef float @cosf(float noundef %i.a) #15 ; 2 uses
-  %i.c = tail call noundef float @sinf(float noundef %i.a) #15 ; 2 uses
+  %i.b = tail call noundef float @cosf(float noundef %i.a) #16 ; 2 uses
+  %i.c = tail call noundef float @sinf(float noundef %i.a) #16 ; 2 uses
   store float %i.b, ptr %0, align 4, !tbaa !10
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 4
   store float 0.000000e+00, ptr %i.d, align 4, !tbaa !10
@@ -935,8 +922,8 @@ bb.a:
 define dso_local void @_ZN24btInverseDynamicsBullet310transformZERKf(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.btInverseDynamicsBullet3::mat33") align 4 captures(none) initializes((0, 12), (16, 28), (32, 44)) %0, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(4) %1) local_unnamed_addr #9 {
 bb.a:
   %i.a = load float, ptr %1, align 4, !tbaa !10   ; 2 uses
-  %i.b = tail call noundef float @cosf(float noundef %i.a) #15 ; 2 uses
-  %i.c = tail call noundef float @sinf(float noundef %i.a) #15 ; 2 uses
+  %i.b = tail call noundef float @cosf(float noundef %i.a) #16 ; 2 uses
+  %i.c = tail call noundef float @sinf(float noundef %i.a) #16 ; 2 uses
   store float %i.b, ptr %0, align 4, !tbaa !10
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 4
   store float %i.c, ptr %i.d, align 4, !tbaa !10
@@ -988,10 +975,10 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write, errnomem: write) uwtable
 define dso_local void @_ZN24btInverseDynamicsBullet315getVecMatFromDHEffffPNS_4vec3EPNS_5mat33E(float noundef %0, float noundef %1, float noundef %2, float noundef %3, ptr nofree noundef writeonly captures(none) initializes((0, 12)) %4, ptr nofree noundef writeonly captures(none) initializes((0, 12), (16, 28), (32, 44)) %5) local_unnamed_addr #10 {
 bb.a:
-  %i.a = tail call noundef float @sinf(float noundef %3) #15 ; 3 uses
-  %i.b = tail call noundef float @cosf(float noundef %3) #15 ; 4 uses
-  %i.c = tail call noundef float @sinf(float noundef %0) #15 ; 3 uses
-  %i.d = tail call noundef float @cosf(float noundef %0) #15 ; 3 uses
+  %i.a = tail call noundef float @sinf(float noundef %3) #16 ; 3 uses
+  %i.b = tail call noundef float @cosf(float noundef %3) #16 ; 4 uses
+  %i.c = tail call noundef float @sinf(float noundef %0) #16 ; 3 uses
+  %i.d = tail call noundef float @cosf(float noundef %0) #16 ; 3 uses
   store float %2, ptr %4, align 4, !tbaa !10
   %i.e = fneg float %i.a                          ; 2 uses
   %i.f = fmul float %1, %i.e
@@ -1029,8 +1016,8 @@ bb.a:
 define dso_local void @_ZN24btInverseDynamicsBullet324bodyTParentFromAxisAngleERKNS_4vec3ERKfPNS_5mat33E(ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(16) %0, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(4) %1, ptr nofree noundef writeonly captures(none) initializes((0, 12), (16, 28), (32, 44)) %2) local_unnamed_addr #9 {
 bb.a:
   %i.a = load float, ptr %1, align 4, !tbaa !10   ; 2 uses
-  %i.b = tail call noundef float @cosf(float noundef %i.a) #15 ; 4 uses
-  %i.c = tail call noundef float @sinf(float noundef %i.a) #15 ; 4 uses
+  %i.b = tail call noundef float @cosf(float noundef %i.a) #16 ; 4 uses
+  %i.c = tail call noundef float @sinf(float noundef %i.a) #16 ; 4 uses
   %i.d = fneg float %i.c                          ; 3 uses
   %i.e = fsub float 1.000000e+00, %i.b            ; 9 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 7 uses
@@ -1433,20 +1420,20 @@ bb.a:
   %i.b = load float, ptr %i.a, align 4, !tbaa !10
   %i.c = fneg float %i.b                          ; 2 uses
   %i.d = load float, ptr %0, align 4, !tbaa !10   ; 2 uses
-  %i.e = tail call noundef float @atan2f(float noundef %i.c, float noundef %i.d) #15 ; 2 uses
+  %i.e = tail call noundef float @atan2f(float noundef %i.c, float noundef %i.d) #16 ; 2 uses
   %.sroa.4.8.vec.insert = insertelement <2 x float> <float poison, float undef>, float %i.e, i64 0
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.g = load float, ptr %i.f, align 4, !tbaa !10 ; 2 uses
   %i.h = fneg float %i.g
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.j = load float, ptr %i.i, align 4, !tbaa !10
-  %i.k = tail call noundef float @atan2f(float noundef %i.h, float noundef %i.j) #15 ; 2 uses
+  %i.k = tail call noundef float @atan2f(float noundef %i.h, float noundef %i.j) #16 ; 2 uses
   %.sroa.0.0.vec.insert = insertelement <2 x float> poison, float %i.k, i64 0
-  %i.l = tail call noundef float @cosf(float noundef %i.e) #15
-  %i.m = tail call noundef float @sinf(float noundef %i.k) #15
+  %i.l = tail call noundef float @cosf(float noundef %i.e) #16
+  %i.m = tail call noundef float @sinf(float noundef %i.k) #16
   %i.n = fmul float %i.m, %i.c
   %i.o = tail call float @llvm.fmuladd.f32(float %i.l, float %i.d, float %i.n)
-  %i.p = tail call noundef float @atan2f(float noundef %i.g, float noundef %i.o) #15
+  %i.p = tail call noundef float @atan2f(float noundef %i.g, float noundef %i.o) #16
   %.sroa.0.4.vec.insert = insertelement <2 x float> %.sroa.0.0.vec.insert, float %i.p, i64 1
   %.fca.0.insert = insertvalue { <2 x float>, <2 x float> } poison, <2 x float> %.sroa.0.4.vec.insert, 0
   %.fca.1.insert = insertvalue { <2 x float>, <2 x float> } %.fca.0.insert, <2 x float> %.sroa.4.8.vec.insert, 1
@@ -1468,14 +1455,8 @@ declare float @atan2f(float noundef, float noundef) local_unnamed_addr #12
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #13
 
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <4 x float> @llvm.fabs.v4f32(<4 x float>) #8
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <4 x float> @llvm.maxnum.v4f32(<4 x float>, <4 x float>) #8
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare float @llvm.vector.reduce.fmax.v4f32(<4 x float>) #8
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
+declare void @llvm.assume(i1 noundef) #14
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x float> @llvm.fmuladd.v4f32(<4 x float>, <4 x float>, <4 x float>) #8
@@ -1494,8 +1475,9 @@ attributes #10 = { mustprogress nofree norecurse nosync nounwind willreturn memo
 attributes #11 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read, errnomem: write) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #12 = { mustprogress nocallback nofree nosync nounwind willreturn memory(errnomem: write) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #13 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #14 = { noreturn nounwind }
-attributes #15 = { nounwind }
+attributes #14 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #15 = { noreturn nounwind }
+attributes #16 = { nounwind }
 
 !llvm.module.flags = !{!0, !1, !2}
 !llvm.ident = !{!3}
@@ -1520,38 +1502,37 @@ attributes #15 = { nounwind }
 !16 = !{!15, !6, i64 4}
 !17 = !{!15, !13, i64 16}
 !18 = !{!"llvm.loop.mustprogress"}
-!19 = !{!"llvm.loop.isvectorized", i32 1}
-!20 = !{!"llvm.loop.unroll.runtime.disable"}
-!21 = !{!"_ZTS18btAlignedAllocatorI20btAlignedObjectArrayIiELj16EE"}
-!22 = !{!"p1 _ZTS20btAlignedObjectArrayIiE", !12, i64 0}
-!23 = !{!"_ZTS20btAlignedObjectArrayIS_IiEE", !21, i64 0, !6, i64 4, !6, i64 8, !22, i64 16, !14, i64 24}
-!24 = !{!"_ZTS9btMatrixXIfE", !6, i64 0, !6, i64 4, !6, i64 8, !6, i64 12, !6, i64 16, !15, i64 24, !23, i64 56}
-!25 = !{!24, !6, i64 4}
-!26 = !{!24, !6, i64 16}
-!27 = distinct !{!27, !18, !19, !20}
-!28 = distinct !{!28, !18, !20, !19}
-!29 = distinct !{!29, !18}
-!30 = distinct !{!30, i1 false, !"LVerDomain"}
-!31 = distinct !{!31, !30}
-!32 = distinct !{!32, !30}
-!33 = distinct !{!33, !30}
-!34 = distinct !{!34, !30}
-!35 = distinct !{!35, !30}
-!36 = distinct !{!36, !30}
-!37 = distinct !{!37, !30}
-!38 = distinct !{!38, !18, !19, !20}
-!39 = distinct !{!39, !18, !19}
+!19 = !{!"_ZTS18btAlignedAllocatorI20btAlignedObjectArrayIiELj16EE"}
+!20 = !{!"p1 _ZTS20btAlignedObjectArrayIiE", !12, i64 0}
+!21 = !{!"_ZTS20btAlignedObjectArrayIS_IiEE", !19, i64 0, !6, i64 4, !6, i64 8, !20, i64 16, !14, i64 24}
+!22 = !{!"_ZTS9btMatrixXIfE", !6, i64 0, !6, i64 4, !6, i64 8, !6, i64 12, !6, i64 16, !15, i64 24, !21, i64 56}
+!23 = !{!22, !6, i64 4}
+!24 = !{!22, !6, i64 16}
+!25 = !{!"llvm.loop.isvectorized", i32 1}
+!26 = !{!"llvm.loop.unroll.runtime.disable"}
+!27 = distinct !{!27, !18}
+!28 = distinct !{!28, !18}
+!29 = distinct !{!29, i1 false, !"LVerDomain"}
+!30 = distinct !{!30, !29}
+!31 = distinct !{!31, !29}
+!32 = distinct !{!32, !29}
+!33 = distinct !{!33, !29}
+!34 = distinct !{!34, !29}
+!35 = distinct !{!35, !29}
+!36 = distinct !{!36, !29}
+!37 = distinct !{!37, !18, !25, !26}
+!38 = distinct !{!38, !18, !25}
+!39 = !{!30}
 !40 = !{!31}
 !41 = !{!32}
 !42 = !{!33}
 !43 = !{!34}
-!44 = !{!35}
-!45 = !{!36, !31, !34, !33, !32}
-!46 = !{!37}
-!47 = !{!31, !34, !33, !32}
-!48 = !{!36}
-!49 = distinct !{!49, !18, !19, !20}
-!50 = distinct !{!50, !18, !19}
-!51 = distinct !{!51, !18, !19, !20}
-!52 = distinct !{!52, !18, !19}
+!44 = !{!35, !30, !33, !32, !31}
+!45 = !{!36}
+!46 = !{!30, !33, !32, !31}
+!47 = !{!35}
+!48 = distinct !{!48, !18, !25, !26}
+!49 = distinct !{!49, !18, !25}
+!50 = distinct !{!50, !18, !25, !26}
+!51 = distinct !{!51, !18, !25}
 end_hunk_1
