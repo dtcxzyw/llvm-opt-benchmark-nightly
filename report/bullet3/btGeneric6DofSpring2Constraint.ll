@@ -204,7 +204,7 @@ _ZN30btGeneric6DofSpring2Constraint15calculateJacobiEP23btRotationalLimitMotor2R
   %i.ee = insertelement <2 x float> %i.du, float %i.cp, i64 1 ; 2 uses
   %i.ef = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.dc, <2 x float> %i.ee, <2 x float> %i.ed) ; 2 uses
   %i.eg = shufflevector <4 x float> %i.dw, <4 x float> poison, <2 x i32> <i32 3, i32 poison>
-  %i.eh = shufflevector <4 x float> %i.dw, <4 x float> <float poison, float 0.000000e+00, float poison, float poison>, <2 x i32> <i32 1, i32 5> ; 2 uses
+  %i.eh = shufflevector <4 x float> %i.dw, <4 x float> <float poison, float 0.000000e+00, float poison, float poison>, <2 x i32> <i32 1, i32 5>
   %i.ei = fmul <2 x float> %i.cy, %i.ec
   %i.ej = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.ct, <2 x float> %i.ee, <2 x float> %i.ei) ; 2 uses
   %i.ek = insertelement <2 x float> %i.eg, float 0.000000e+00, i64 1
@@ -222,14 +222,15 @@ bb.c:                                             ; preds = %.split368
   %i.es = fmul <2 x float> %i.ef, %i.er
   %i.et = shufflevector <4 x float> %i.dw, <4 x float> poison, <2 x i32> <i32 1, i32 3>
   %i.eu = fmul <2 x float> %i.et, %i.eq           ; 2 uses
-  %13 = shufflevector <2 x float> %i.eu, <2 x float> %i.eh, <2 x i32> <i32 0, i32 3>
+  %13 = shufflevector <2 x float> %i.eu, <2 x float> poison, <4 x i32> <i32 0, i32 poison, i32 poison, i32 poison>
+  %14 = shufflevector <4 x float> %13, <4 x float> <float poison, float 0.000000e+00, float poison, float poison>, <2 x i32> <i32 0, i32 5>
   %i.ev = shufflevector <2 x float> %i.eq, <2 x float> poison, <2 x i32> <i32 1, i32 1>
   %i.ew = fmul <2 x float> %i.ej, %i.ev
   %i.ex = shufflevector <2 x float> %i.eu, <2 x float> <float poison, float 0.000000e+00>, <2 x i32> <i32 1, i32 3>
   br label %_ZN30btGeneric6DofSpring2Constraint15calculateJacobiEP23btRotationalLimitMotor2RK11btTransformS4_PN17btTypedConstraint17btConstraintInfo2EiR9btVector3ii.exit413
 
 _ZN30btGeneric6DofSpring2Constraint15calculateJacobiEP23btRotationalLimitMotor2RK11btTransformS4_PN17btTypedConstraint17btConstraintInfo2EiR9btVector3ii.exit413: ; preds = %.split368, %bb.c
-  %.sroa.8.0.i397 = phi <2 x float> [ %13, %bb.c ], [ %i.eh, %.split368 ]
+  %.sroa.8.0.i397 = phi <2 x float> [ %14, %bb.c ], [ %i.eh, %.split368 ]
   %.sroa.082.0.i398 = phi <2 x float> [ %i.es, %bb.c ], [ %i.ef, %.split368 ]
   %.sroa.9.0.i399 = phi <2 x float> [ %i.ex, %bb.c ], [ %i.ek, %.split368 ]
   %.sroa.0.0.i400 = phi <2 x float> [ %i.ew, %bb.c ], [ %i.ej, %.split368 ]

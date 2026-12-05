@@ -205,13 +205,13 @@ begin_hunk_0_@diag_downright_16x16_c:bb.a
   %i.bv = shufflevector <2 x i8> %i.bt, <2 x i8> poison, <8 x i32> <i32 0, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.bw = shufflevector <8 x i8> %i.bs, <8 x i8> %i.bv, <16 x i32> <i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 8, i32 7>
   %i.bx = shufflevector <8 x i8> %i.br, <8 x i8> poison, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
-  %i.by = shufflevector <16 x i8> %i.bx, <16 x i8> %i.bw, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 3 uses
+  %i.by = shufflevector <16 x i8> %i.bx, <16 x i8> %i.bw, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31> ; 2 uses
   %i.bz = zext <16 x i8> %i.by to <16 x i16>
-  %4 = shufflevector <8 x i8> %i.bs, <8 x i8> poison, <16 x i32> <i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 6, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
+  %4 = shufflevector <8 x i8> %i.bs, <8 x i8> poison, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison> ; 2 uses
   %i.ca = shufflevector <16 x i8> %i.by, <16 x i8> %4, <16 x i32> <i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 22, i32 22, i32 14> ; 2 uses
   %i.cb = zext <16 x i8> %i.ca to <16 x i16>
   %i.cc = zext i8 %.fr39 to i16
-  %5 = shufflevector <16 x i8> %i.ca, <16 x i8> %i.by, <16 x i32> <i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 31, i32 31, i32 poison>
+  %5 = shufflevector <16 x i8> %i.ca, <16 x i8> %4, <16 x i32> <i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 23, i32 23, i32 poison>
   %i.cd = insertelement <16 x i8> %5, i8 %.fr39, i64 15
   %i.ce = zext <16 x i8> %i.cd to <16 x i16>
   %i.cf = shl nuw nsw <16 x i16> %i.cb, <i16 1, i16 1, i16 1, i16 1, i16 1, i16 1, i16 1, i16 1, i16 1, i16 1, i16 1, i16 1, i16 1, i16 1, i16 0, i16 1>
@@ -614,6 +614,7 @@ define internal void @vert_right_16x16_c(ptr nofree noundef writeonly captures(n
   %i.em = load <8 x i8>, ptr %i.dg, align 1, !tbaa !26
   %i.en = zext <8 x i8> %i.em to <8 x i16>        ; 4 uses
   %i.eo = extractelement <8 x i16> %i.en, i64 7
+  %4 = shl nuw nsw <8 x i16> %i.en, splat (i16 1)
   %i.ep = shufflevector <8 x i16> %i.en, <8 x i16> poison, <16 x i32> <i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 poison> ; 2 uses
   %i.eq = insertelement <16 x i16> %i.ep, i16 %i.da, i64 0
   %i.er = add nuw nsw i16 %i.dp, %i.eo
@@ -634,6 +635,7 @@ define internal void @vert_right_16x16_c(ptr nofree noundef writeonly captures(n
   %i.ff = insertelement <8 x i16> %i.fe, i16 %i.ez, i64 3
   %i.fg = shufflevector <4 x i16> %i.fb, <4 x i16> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.fh = shufflevector <8 x i16> %i.ff, <8 x i16> %i.fg, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 8, i32 9, i32 10, i32 11>
+  %5 = shl nuw nsw <8 x i16> %i.fh, <i16 0, i16 0, i16 1, i16 1, i16 1, i16 1, i16 1, i16 1> ; 2 uses
   %i.fi = insertelement <16 x i16> %i.ep, i16 %i.eu, i64 0
   %i.fj = insertelement <16 x i16> %i.fi, i16 %i.ey, i64 1
   %i.fk = insertelement <16 x i16> %i.fj, i16 %i.ez, i64 2
@@ -648,10 +650,10 @@ define internal void @vert_right_16x16_c(ptr nofree noundef writeonly captures(n
   %i.ft = add nuw nsw <16 x i16> %i.fo, %i.fs
   %i.fu = lshr <16 x i16> %i.ft, splat (i16 1)    ; 3 uses
   %i.fv = trunc nuw <16 x i16> %i.fu to <16 x i8> ; 14 uses
-  %4 = shufflevector <8 x i16> %i.fh, <8 x i16> %i.en, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>
-  %5 = shl nuw nsw <16 x i16> %4, <i16 0, i16 0, i16 1, i16 1, i16 1, i16 1, i16 1, i16 1, i16 1, i16 1, i16 1, i16 1, i16 1, i16 1, i16 1, i16 1> ; 2 uses
-  %i.fw = shufflevector <16 x i16> %5, <16 x i16> <i16 poison, i16 poison, i16 2, i16 2, i16 2, i16 2, i16 2, i16 2, i16 2, i16 2, i16 2, i16 2, i16 2, i16 2, i16 2, i16 2>, <16 x i32> <i32 0, i32 1, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31>
-  %i.fx = add nuw nsw <16 x i16> %5, %i.fw
+  %6 = shufflevector <8 x i16> %5, <8 x i16> poison, <16 x i32> <i32 0, i32 1, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
+  %7 = shufflevector <8 x i16> %5, <8 x i16> %4, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>
+  %i.fw = shufflevector <16 x i16> %6, <16 x i16> <i16 poison, i16 poison, i16 2, i16 2, i16 2, i16 2, i16 2, i16 2, i16 2, i16 2, i16 2, i16 2, i16 2, i16 2, i16 2, i16 2>, <16 x i32> <i32 0, i32 1, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31>
+  %i.fx = add nuw nsw <16 x i16> %7, %i.fw
   %i.fy = insertelement <16 x i16> %i.eq, i16 %i.ez, i64 2
   %i.fz = shufflevector <16 x i16> %i.fy, <16 x i16> %i.fl, <16 x i32> <i32 0, i32 1, i32 2, i32 16, i32 17, i32 18, i32 19, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 poison> ; 2 uses
   %i.ga = insertelement <16 x i16> %i.fz, i16 %i.dj, i64 15
