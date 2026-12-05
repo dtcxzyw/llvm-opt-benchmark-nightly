@@ -205,14 +205,16 @@ bb.b:                                             ; preds = %bb.a
   %i.ae = trunc nuw i64 %i.aa to i8
   %i.af = insertelement <16 x i8> poison, i8 %i.ae, i64 0
   %i.ag = shufflevector <16 x i8> %i.af, <16 x i8> poison, <16 x i32> zeroinitializer
-  %i.ah = and i64 %i.f, 255
+  %i.ah = and i64 %i.f, 255                       ; 2 uses
+  %5 = shl nuw i64 1, %i.ah
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !490
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.e, %bb.b
-  %.024.i.a = phi i64 [ %i.ab, %bb.b ], [ %i.ba, %bb.e ] ; 2 uses
-  %i.ak = call noundef i64 @llvm.x86.bmi.bzhi.64(i64 %.024.i.a, i64 range(i64 0, 256) %i.ah)
+  %.024.i = phi i64 [ %i.ab, %bb.b ], [ %i.ba, %bb.e ] ; 2 uses
+  %.024.i.a = phi i64 [ %5, %bb.b ], [ %6, %bb.e ]
+  %i.ak = call noundef i64 @llvm.x86.bmi.bzhi.64(i64 %.024.i, i64 range(i64 0, 256) %i.ah)
   %i.al = getelementptr inbounds nuw [64 x i8], ptr %i.aj, i64 %i.ak ; 3 uses
   %i.am = load <16 x i8>, ptr %i.al, align 16
   %i.an = icmp eq <16 x i8> %i.am, %i.ag
@@ -240,7 +242,8 @@ bb.d:                                             ; preds = %.critedge.i
   br i1 %i.az, label %_ZNK5folly3f146detail8F14TableINS1_21VectorContainerPolicyIN8facebook5velox5cache15RawFileCacheKeyEPNS6_19AsyncDataCacheEntryEvvvSt17integral_constantIbLb1EEEEE8findImplINS1_26VectorContainerIndexSearchEEENS1_11F14ItemIterIPNS1_8F14ChunkIjEEEESt4pairImmERKT_NSD_8PrefetchE.exit, label %.critedge.i, !prof !434, !llvm.loop !5
 
 bb.e:                                             ; preds = %.critedge.i
-  %i.ba = add i64 %i.ad, %.024.i.a
+  %6 = add i64 %.024.i.a, -1
+  %i.ba = add i64 %i.ad, %.024.i
   br label %bb.c, !llvm.loop !6
 
 _ZNK5folly3f146detail8F14TableINS1_21VectorContainerPolicyIN8facebook5velox5cache15RawFileCacheKeyEPNS6_19AsyncDataCacheEntryEvvvSt17integral_constantIbLb1EEEEE8findImplINS1_26VectorContainerIndexSearchEEENS1_11F14ItemIterIPNS1_8F14ChunkIjEEEESt4pairImmERKT_NSD_8PrefetchE.exit: ; preds = %bb.d
@@ -643,7 +646,7 @@ _ZN5folly3f146detail8F14TableINS1_21VectorContainerPolicyIN8facebook5velox5cache
 _ZN5folly3f146detail8F14TableINS1_21VectorContainerPolicyIN8facebook5velox5cache15RawFileCacheKeyEPNS6_19AsyncDataCacheEntryEvvvSt17integral_constantIbLb1EEEEE16initializeChunksEPhmm.exit: ; preds = %_ZN5folly3f146detail8F14TableINS1_21VectorContainerPolicyIN8facebook5velox5cache15RawFileCacheKeyEPNS6_19AsyncDataCacheEntryEvvvSt17integral_constantIbLb1EEEEE16initializeChunksEPhmm.exit.loopexit.unr-lcssa, %.lr.ph.i.epil, %_ZN5folly3f146detail21VectorContainerPolicyIN8facebook5velox5cache15RawFileCacheKeyEPNS5_19AsyncDataCacheEntryEvvvSt17integral_constantIbLb1EEE12beforeRehashEmmmmRPh.exit
   %i.be = trunc i64 %5 to i16
   %i.bf = getelementptr inbounds nuw i8, ptr %i.ag, i64 12
-  store i16 %i.be, ptr %i.bf, align 1
+  store i16 %i.be, ptr %i.bf, align 2
   store ptr %i.ag, ptr %i.k, align 8, !tbaa !490
   %i.bg = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.bh = tail call range(i64 0, 65) i64 @llvm.cttz.i64(i64 %4, i1 true)

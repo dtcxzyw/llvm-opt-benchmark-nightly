@@ -202,7 +202,7 @@ bb.t:                                             ; preds = %bb.e
 
 _RNvMs0_NtCskKYJnXoAH79_10tokio_test2ioNtB5_5Inner4read.exit: ; preds = %_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtNtB4_2io5error5ErrorINtNtCs1xwejQucwHj_5alloc4sync3ArcBH_EE6expectCskKYJnXoAH79_10tokio_test.exit.i, %bb.g
   %.sroa.0.0.i = phi ptr [ %i.au, %_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtNtB4_2io5error5ErrorINtNtCs1xwejQucwHj_5alloc4sync3ArcBH_EE6expectCskKYJnXoAH79_10tokio_test.exit.i ], [ inttoptr (i64 55834574851 to ptr), %bb.g ] ; 10 uses
-  %i.av = ptrtoint ptr %.sroa.0.0.i to i64        ; 4 uses
+  %i.av = ptrtoint ptr %.sroa.0.0.i to i64        ; 5 uses
   %i.aw = and i64 %i.av, 3                        ; 3 uses
   switch i64 %i.aw, label %_RNvMs0_NtCskKYJnXoAH79_10tokio_test2ioNtB5_5Inner4read.exit.unreachabledefault [
     i64 2, label %bb.u
@@ -440,7 +440,10 @@ bb.at:                                            ; preds = %bb.aq, %bb.ar
 
 bb.au:                                            ; preds = %bb.at
   %i.db = icmp ult ptr %.sroa.0.0.i, inttoptr (i64 188978561024 to ptr)
+  %3 = and i64 %i.av, 1095216660480
+  %4 = icmp ne i64 %3, 1095216660480
   call void @llvm.assume(i1 %i.db)
+  call void @llvm.assume(i1 %4)
   br label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECskKYJnXoAH79_10tokio_test.exit
 
 bb.av:                                            ; preds = %bb.at

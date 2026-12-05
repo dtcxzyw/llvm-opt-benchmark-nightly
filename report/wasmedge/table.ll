@@ -205,6 +205,9 @@ _ZNSt12_Vector_baseIN8WasmEdge10RefVariantESaIS1_EEC2EmRKS2_.exit.i.i.i: ; preds
   store ptr %.0.lcssa.i.i.i.i.i.i.i.i, ptr %i.r, align 8, !tbaa !230, !noalias !224
   %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 64
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.s, ptr noundef nonnull align 16 dereferenceable(16) %4, i64 16, i1 false), !tbaa.struct !56, !noalias !224
+  %6 = getelementptr inbounds nuw i8, ptr %3, i64 2
+  %7 = load i8, ptr %6, align 2, !tbaa !19, !noalias !224
+  %8 = icmp eq i8 %7, 99                          ; 0 uses
   store ptr %i.a, ptr %5, align 8, !tbaa !81, !alias.scope !224
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !233  ; 7 uses

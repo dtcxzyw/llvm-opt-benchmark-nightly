@@ -202,6 +202,11 @@ bb.a:
 ; Function Attrs: nounwind sspstrong uwtable
 define internal fastcc void @tcg_gen_qemu_ld_i128_int(ptr noundef %0, ptr noundef %1, i64 noundef %2, i32 noundef %3) unnamed_addr #0 {
 memop_alignment_bits.exit:
+  %4 = and i32 %3, 224
+  %5 = icmp ne i32 %4, 0
+  %6 = and i32 %3, 256
+  %.not.i.i = icmp eq i32 %6, 0
+  %or.cond.i.i = and i1 %5, %.not.i.i             ; 0 uses
   %i.a = tail call align 8 ptr @llvm.threadlocal.address.p0(ptr align 8 @tcg_ctx) ; 7 uses
   %i.b = load ptr, ptr %i.a, align 8              ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 64
@@ -365,6 +370,11 @@ bb.a:
 ; Function Attrs: nounwind sspstrong uwtable
 define internal fastcc void @tcg_gen_qemu_st_i128_int(ptr noundef %0, ptr noundef %1, i64 noundef %2, i32 noundef %3) unnamed_addr #0 {
 memop_alignment_bits.exit:
+  %4 = and i32 %3, 224
+  %5 = icmp ne i32 %4, 0
+  %6 = and i32 %3, 256
+  %.not.i.i = icmp eq i32 %6, 0
+  %or.cond.i.i = and i1 %5, %.not.i.i             ; 0 uses
   %i.a = tail call align 8 ptr @llvm.threadlocal.address.p0(ptr align 8 @tcg_ctx) ; 8 uses
   %i.b = load ptr, ptr %i.a, align 8              ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 64
@@ -767,8 +777,16 @@ bb.c:                                             ; preds = %bb.a
   br i1 %i.n, label %bb.d, label %bb.h
 
 bb.d:                                             ; preds = %bb.c
-  %i.o = and i32 %5, 352
-  %i.p = icmp eq i32 %i.o, 96
+  %7 = and i32 %5, 224                            ; 3 uses
+  %8 = icmp ne i32 %7, 0
+  %i.o = and i32 %5, 256
+  %.not.i.i.i.i = icmp eq i32 %i.o, 0
+  %or.cond.i.i.i.i = and i1 %8, %.not.i.i.i.i
+  %9 = icmp eq i32 %7, 224
+  %10 = lshr exact i32 %7, 5
+  %spec.select.i = select i1 %9, i32 3, i32 %10
+  %.0.i.i.i.i = select i1 %or.cond.i.i.i.i, i32 %spec.select.i, i32 0
+  %i.p = icmp eq i32 %.0.i.i.i.i, 3
   %i.q = or i32 %5, 224
   %spec.select.i.i = select i1 %i.p, i32 %i.q, i32 %5 ; 2 uses
   %i.r = and i32 %spec.select.i.i, 19

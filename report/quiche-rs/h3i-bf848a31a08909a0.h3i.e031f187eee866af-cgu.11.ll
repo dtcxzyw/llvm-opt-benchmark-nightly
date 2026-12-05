@@ -205,9 +205,11 @@ bb.h:                                             ; preds = %bb.a, %bb.g, %bb.f,
     #dbg_value(i8 %.val27.i, !9689, !DIExpression(), !9632)
     #dbg_value(i8 poison, !9690, !DIExpression(), !9632)
   %.not = icmp uge i8 %i.d, %.val27.i, !dbg !9706
-  %1 = icmp ule i8 %i.d, %.val28.i, !dbg !9706
+  %1 = icmp ugt i8 %i.d, %.val28.i, !dbg !9706
     #dbg_value(i8 poison, !9667, !DIExpression(), !9633)
-  %.not10 = select i1 %.not, i1 %1, i1 false, !dbg !9707
+  %not..i = xor i1 %.not, true, !dbg !9707
+  %.not10 = select i1 %not..i, i1 true, i1 %1, !dbg !9707
+  %2 = xor i1 %.not10, true, !dbg !9708
   br label %bb.i, !dbg !9708
 
 .lr.ph.i:                                         ; preds = %bb.h, %.lr.ph.i
@@ -249,7 +251,7 @@ bb.h:                                             ; preds = %bb.a, %bb.g, %bb.f,
   br i1 %i.n, label %.lr.ph.i, label %._crit_edge.i, !dbg !9696
 
 bb.i:                                             ; preds = %bb.a, %._crit_edge.i
-  %.sroa.0.0 = phi i1 [ %.not10, %._crit_edge.i ], [ false, %bb.a ], !dbg !9674
+  %.sroa.0.0 = phi i1 [ %2, %._crit_edge.i ], [ false, %bb.a ], !dbg !9674
   ret i1 %.sroa.0.0, !dbg !9708
 }
 
@@ -652,10 +654,11 @@ bb.am:                                            ; preds = %bb.al, %bb.ak, %bb.
     #dbg_value(ptr poison, !10583, !DIExpression(), !10091)
     #dbg_value(i8 %.val27.i.i.i.i.i.i.i, !10581, !DIExpression(), !10092)
     #dbg_value(i8 poison, !10582, !DIExpression(), !10092)
-  %.not46 = icmp ult i8 %i.cq, %.val27.i.i.i.i.i.i.i, !dbg !10837
+  %4 = icmp uge i8 %i.cq, %.val27.i.i.i.i.i.i.i, !dbg !10837
   %i.ct = icmp ugt i8 %i.cq, %.val28.i.i.i.i.i.i.i, !dbg !10837
     #dbg_value(i8 poison, !10558, !DIExpression(), !10093)
-  %i.cu = select i1 %.not46, i1 true, i1 %i.ct, !dbg !10838
+  %not..i.i.i.i.i.i.i = xor i1 %4, true, !dbg !10838
+  %i.cu = select i1 %not..i.i.i.i.i.i.i, i1 true, i1 %i.ct, !dbg !10838
   br i1 %i.cu, label %_RNvNtCs5Tjqocmbzhi_13unicode_width6tables44starts_non_ideographic_text_presentation_seq.exit.thread.i.i.i.i.i, label %_RNCNvNtCs5Tjqocmbzhi_13unicode_width6tables9str_width0CsjfnSKV9Rz3v_3h3i.exit.i.i.i, !dbg !10838
 
 .lr.ph.i.i.i.i.i.i.i:                             ; preds = %.lr.ph.i.i.i.i.i.i.i, %bb.am

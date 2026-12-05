@@ -205,7 +205,7 @@ _ZNK5clang4Type18getAsCXXRecordDeclEv.exit:       ; preds = %bb.a
   %i.i = inttoptr i64 %i.h to ptr
   %i.j = load ptr, ptr %i.i, align 16, !tbaa !70, !nonnull !59, !noundef !59 ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 16
-  %i.l = load i8, ptr %i.k, align 16              ; 2 uses
+  %i.l = load i8, ptr %i.k, align 16              ; 3 uses
   %i.m = add nsw i8 %i.l, -47
   %switch.i.i.i.i.i.i.i.i.i.i = icmp ult i8 %i.m, 3
   %i.n = and i8 %i.l, 62
@@ -214,6 +214,7 @@ _ZNK5clang4Type18getAsCXXRecordDeclEv.exit:       ; preds = %bb.a
   tail call void @llvm.assume(i1 %spec.select.i.i.i)
   %i.o = getelementptr inbounds nuw i8, ptr %i.j, i64 24
   %i.p = load ptr, ptr %i.o, align 8, !tbaa !978  ; 2 uses
+  %7 = icmp eq i8 %i.l, 49                        ; 0 uses
   %i.q = tail call noundef ptr @_ZNK5clang13CXXRecordDecl13getDefinitionEv(ptr noundef nonnull align 8 dereferenceable(144) %i.p) ; 2 uses
   %.not.not.i.i = icmp eq ptr %i.q, null
   %spec.select.i.i = select i1 %.not.not.i.i, ptr %i.p, ptr %i.q

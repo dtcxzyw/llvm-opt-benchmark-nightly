@@ -202,7 +202,7 @@ rb_class_of.exit5:                                ; preds = %bb.h, %bb.i, %bb.j,
   tail call void @rb_define_global_function(ptr noundef nonnull @.str.12, ptr noundef nonnull @nucomp_f_complex, i32 noundef -1) #17
   %i.ak = load i64, ptr @rb_cComplex, align 8, !tbaa !102
   %i.al = load i64, ptr @rb_mComparable, align 8, !tbaa !102
-  %i.am = inttoptr i64 %i.al to ptr               ; 7 uses
+  %i.am = inttoptr i64 %i.al to ptr               ; 8 uses
   %i.an = load i64, ptr %i.am, align 8, !tbaa !107
   %i.ao = and i64 %i.an, 65536
   %.not.i.i = icmp eq i64 %i.ao, 0
@@ -224,6 +224,9 @@ bb.n:                                             ; preds = %RCLASS_PRIME_CLASSE
   br i1 %.not.i, label %.split.i, label %bb.o
 
 .split.i:                                         ; preds = %bb.n
+  %0 = load i64, ptr %i.am, align 8, !tbaa !107
+  %1 = and i64 %0, 65536
+  %.not.i.i.i.i = icmp eq i64 %1, 0               ; 0 uses
   %i.au = getelementptr i8, ptr %i.am, i64 24
   br label %RCLASS_EXT_READABLE.exit
 

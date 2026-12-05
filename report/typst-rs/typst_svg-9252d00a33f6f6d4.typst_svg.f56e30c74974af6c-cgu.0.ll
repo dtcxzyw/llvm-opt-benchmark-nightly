@@ -205,7 +205,7 @@ bb.cc:                                            ; preds = %bb.cb
   br label %bb.dd
 
 bb.cd:                                            ; preds = %bb.cb
-  %.sroa.444.0.copyload.i.i.i.i = load i64, ptr %i.iz, align 8, !noalias !7108 ; 2 uses
+  %.sroa.444.0.copyload.i.i.i.i = load i64, ptr %i.iz, align 8, !noalias !7108 ; 3 uses
   %.sroa.545.sroa.4.0.copyload.i.i.i.i = load i64, ptr %.sroa.545.sroa.4.0..sroa.545.0..sroa_idx.sroa_idx.i.i.i.i, align 8, !noalias !7108
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ae), !noalias !7108
   %i.ku = inttoptr i64 %.sroa.444.0.copyload.i.i.i.i to ptr ; 4 uses
@@ -221,6 +221,8 @@ bb.cd:                                            ; preds = %bb.cb
   br i1 %i.kv, label %.body.i.i, label %bb.ce
 
 bb.ce:                                            ; preds = %.body.thread.i.i.i.i
+  %8 = icmp ne i64 %.sroa.444.0.copyload.i.i.i.i, 0
+  call void @llvm.assume(i1 %8)
   call void @_RNvCsjHpjAFo4bi0_7___rustc14___rust_dealloc(ptr noundef nonnull %i.ku, i64 noundef %i.kr, i64 noundef range(i64 1, -9223372036854775807) 1) #31, !noalias !7116
   br label %.body.i.i
 

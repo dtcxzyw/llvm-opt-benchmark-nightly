@@ -204,6 +204,7 @@ vector.ph:                                        ; preds = %vector.scevcheck
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 3 uses
+  %vec.ind = phi <2 x i64> [ <i64 0, i64 1>, %vector.ph ], [ %vec.ind.next, %vector.body ]
   %i.b = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %index ; 3 uses
   %i.c = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %index ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 16
@@ -223,6 +224,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <2 x double> %i.l, ptr %i.b, align 8
   store <2 x double> %i.m, ptr %i.i, align 8
   %index.next = add nuw i64 %index, 4             ; 2 uses
+  %vec.ind.next = add nuw <2 x i64> %vec.ind, splat (i64 4)
   %i.n = icmp eq i64 %index.next, %n.vec
   br i1 %i.n, label %middle.block, label %vector.body, !llvm.loop !13
 
@@ -324,6 +326,7 @@ vector.ph:                                        ; preds = %vector.scevcheck
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 3 uses
+  %vec.ind = phi <2 x i64> [ <i64 0, i64 1>, %vector.ph ], [ %vec.ind.next, %vector.body ]
   %i.b = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %index ; 3 uses
   %i.c = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %index ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 16
@@ -343,6 +346,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <2 x double> %i.l, ptr %i.b, align 8
   store <2 x double> %i.m, ptr %i.i, align 8
   %index.next = add nuw i64 %index, 4             ; 2 uses
+  %vec.ind.next = add nuw <2 x i64> %vec.ind, splat (i64 4)
   %i.n = icmp eq i64 %index.next, %n.vec
   br i1 %i.n, label %middle.block, label %vector.body, !llvm.loop !21
 
@@ -442,6 +446,7 @@ vector.ph:                                        ; preds = %vector.scevcheck
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 3 uses
+  %vec.ind = phi <2 x i64> [ <i64 0, i64 1>, %vector.ph ], [ %vec.ind.next, %vector.body ]
   %i.b = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %index ; 2 uses
   %i.c = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %index ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 16
@@ -455,6 +460,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <2 x double> %i.g, ptr %i.b, align 8, !alias.scope !32
   store <2 x double> %i.h, ptr %i.i, align 8, !alias.scope !32
   %index.next = add nuw i64 %index, 4             ; 2 uses
+  %vec.ind.next = add nuw <2 x i64> %vec.ind, splat (i64 4)
   %i.j = icmp eq i64 %index.next, %n.vec
   br i1 %i.j, label %middle.block, label %vector.body, !llvm.loop !29
 
@@ -545,6 +551,7 @@ vector.ph:                                        ; preds = %vector.scevcheck
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 3 uses
+  %vec.ind = phi <2 x i64> [ <i64 0, i64 1>, %vector.ph ], [ %vec.ind.next, %vector.body ]
   %i.b = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %index ; 2 uses
   %i.c = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %index ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 16
@@ -558,6 +565,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <2 x double> %i.g, ptr %i.b, align 8, !alias.scope !40
   store <2 x double> %i.h, ptr %i.i, align 8, !alias.scope !40
   %index.next = add nuw i64 %index, 4             ; 2 uses
+  %vec.ind.next = add nuw <2 x i64> %vec.ind, splat (i64 4)
   %i.j = icmp eq i64 %index.next, %n.vec
   br i1 %i.j, label %middle.block, label %vector.body, !llvm.loop !37
 

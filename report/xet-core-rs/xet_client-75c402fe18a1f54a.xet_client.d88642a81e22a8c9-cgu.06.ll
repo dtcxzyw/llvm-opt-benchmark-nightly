@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f, %bb.e,
   br i1 %.not120.i.i.i, label %bb.n, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %i.cf = ptrtoint ptr %i.ce to i64               ; 3 uses
+  %i.cf = ptrtoint ptr %i.ce to i64               ; 4 uses
   %i.cg = and i64 %i.cf, 3                        ; 2 uses
   switch i64 %i.cg, label %.unreachabledefault [
     i64 2, label %bb.j
@@ -289,7 +289,10 @@ bb.p:                                             ; preds = %_RNvMs1_NtNtCskKLDk
 
 bb.q:                                             ; preds = %bb.p
   %i.cz = icmp ult ptr %i.ce, inttoptr (i64 188978561024 to ptr)
+  %2 = and i64 %i.cf, 1095216660480
+  %3 = icmp ne i64 %2, 1095216660480
   call void @llvm.assume(i1 %i.cz)
+  call void @llvm.assume(i1 %3)
   br label %_RNvMNtNtCs6f1wo00zwKs_8lz4_flex5frame10decompressINtB2_12FrameDecoderQINtNtNtCskKLDkoKarTP_4core2io4util4TakeQINtNtB1b_6cursor6CursorRINtNtCsexYYUdYSQU6_5alloc3vec3VechEEEE9read_moreCsiAynQAjgDuT_10xet_client.exit.i
 
 bb.r:                                             ; preds = %bb.p
@@ -692,7 +695,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f, %bb.e,
   br i1 %.not120.i.i.i, label %bb.n, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %i.cf = ptrtoint ptr %i.ce to i64               ; 3 uses
+  %i.cf = ptrtoint ptr %i.ce to i64               ; 4 uses
   %i.cg = and i64 %i.cf, 3                        ; 2 uses
   switch i64 %i.cg, label %.unreachabledefault [
     i64 2, label %bb.j
@@ -776,7 +779,10 @@ bb.p:                                             ; preds = %_RNvMs1_NtNtCskKLDk
 
 bb.q:                                             ; preds = %bb.p
   %i.cz = icmp ult ptr %i.ce, inttoptr (i64 188978561024 to ptr)
+  %2 = and i64 %i.cf, 1095216660480
+  %3 = icmp ne i64 %2, 1095216660480
   call void @llvm.assume(i1 %i.cz)
+  call void @llvm.assume(i1 %3)
   br label %_RNvMNtNtCs6f1wo00zwKs_8lz4_flex5frame10decompressINtB2_12FrameDecoderQINtNtNtCskKLDkoKarTP_4core2io4util4TakeQINtNtB1b_6cursor6CursorRShEEE9read_moreCsiAynQAjgDuT_10xet_client.exit.i
 
 bb.r:                                             ; preds = %bb.p

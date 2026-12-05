@@ -202,7 +202,7 @@ _ZNK11VSpellCheck10candidatesB5cxx11Ev.exit:      ; preds = %bb.c
   br i1 %.not41, label %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exit.i, label %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZNK11VSpellCheck10candidatesB5cxx11Ev.exit
-  %i.r = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 7 uses
+  %i.r = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 8 uses
   %i.s = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 4 uses
   %i.t = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 7 uses
   %i.u = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
@@ -285,7 +285,13 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.ex
           cleanup                                 ; 2 uses
   %i.an = load ptr, ptr %3, align 8, !tbaa !31, !alias.scope !237 ; 2 uses
   %i.ao = icmp eq ptr %i.an, %i.r
-  br i1 %i.ao, label %.body, label %.body.sink.split
+  br i1 %i.ao, label %.body, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
+
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i: ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+  %4 = load i64, ptr %i.r, align 8, !tbaa !32, !alias.scope !237
+  %5 = add i64 %4, 1
+  call void @_ZdlPvm(ptr noundef %i.an, i64 noundef %5) #22
+  br label %.body
 
 _ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_RKS8_.exit: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i10.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !238)
@@ -394,16 +400,14 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit18: ; preds = %bb.
   %i.bv = icmp eq ptr %i.bu, %i.r
   br i1 %i.bv, label %.body, label %.body.sink.split
 
-.body.sink.split:                                 ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit18, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-  %.sink = phi ptr [ %i.an, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %i.bu, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit18 ]
-  %.pn.pn.ph = phi { ptr, i32 } [ %lpad.loopexit.split-lp68.a, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit18 ]
+.body.sink.split:                                 ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit18
   %i.bw = load i64, ptr %i.r, align 8, !tbaa !32
   %i.bx = add i64 %i.bw, 1
-  call void @_ZdlPvm(ptr noundef %.sink, i64 noundef %i.bx) #22
+  call void @_ZdlPvm(ptr noundef %i.bu, i64 noundef %i.bx) #22
   br label %.body
 
-.body:                                            ; preds = %.body.sink.split, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit18, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-  %.pn.pn = phi { ptr, i32 } [ %lpad.loopexit.split-lp68.a, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit18 ], [ %.pn.pn.ph, %.body.sink.split ]
+.body:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit18, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %.body.sink.split, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
+  %.pn.pn = phi { ptr, i32 } [ %lpad.loopexit.split-lp68.a, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %.pn, %.body.sink.split ], [ %lpad.loopexit.split-lp68.a, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i ], [ %.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit18 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #20
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #20
   call void @_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %1) #20

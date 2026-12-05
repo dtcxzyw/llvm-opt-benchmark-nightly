@@ -205,7 +205,7 @@ _ZN5folly3f146detail8F14TableINS1_21VectorContainerPolicyIPvNS_8FunctionIKFlvEEE
 _ZN5folly3f146detail8F14TableINS1_21VectorContainerPolicyIPvNS_8FunctionIKFlvEEEvvvSt17integral_constantIbLb1EEEEE16initializeChunksEPhmm.exit: ; preds = %_ZN5folly3f146detail8F14TableINS1_21VectorContainerPolicyIPvNS_8FunctionIKFlvEEEvvvSt17integral_constantIbLb1EEEEE16initializeChunksEPhmm.exit.loopexit.unr-lcssa, %.lr.ph.i.epil, %_ZN5folly3f146detail21VectorContainerPolicyIPvNS_8FunctionIKFlvEEEvvvSt17integral_constantIbLb1EEE12beforeRehashEmmmmRPh.exit
   %i.br = trunc i64 %5 to i16
   %i.bs = getelementptr inbounds nuw i8, ptr %i.ag, i64 12
-  store i16 %i.br, ptr %i.bs, align 1
+  store i16 %i.br, ptr %i.bs, align 2
   store ptr %i.ag, ptr %i.k, align 8, !tbaa !1690
   %i.bt = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.bu = tail call range(i64 0, 65) i64 @llvm.cttz.i64(i64 %4, i1 true)
@@ -608,14 +608,16 @@ bb.i:                                             ; preds = %_ZSt10destroy_atISt
   %i.bk = trunc nuw i64 %i.bg to i8
   %i.bl = insertelement <16 x i8> poison, i8 %i.bk, i64 0
   %i.bm = shufflevector <16 x i8> %i.bl, <16 x i8> poison, <16 x i32> zeroinitializer
-  %i.bn = and i64 %i.av, 255
+  %i.bn = and i64 %i.av, 255                      ; 2 uses
+  %4 = shl nuw i64 1, %i.bn
   %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.bp = load ptr, ptr %i.bo, align 8, !tbaa !1690
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.l, %bb.i
-  %.024.i.a = phi i64 [ %i.bh, %bb.i ], [ %i.cg, %bb.l ] ; 2 uses
-  %i.bq = tail call noundef i64 @llvm.x86.bmi.bzhi.64(i64 %.024.i.a, i64 range(i64 0, 256) %i.bn)
+  %.024.i = phi i64 [ %i.bh, %bb.i ], [ %i.cg, %bb.l ] ; 2 uses
+  %.024.i.a = phi i64 [ %4, %bb.i ], [ %5, %bb.l ]
+  %i.bq = tail call noundef i64 @llvm.x86.bmi.bzhi.64(i64 %.024.i, i64 range(i64 0, 256) %i.bn)
   %i.br = getelementptr inbounds nuw [64 x i8], ptr %i.bp, i64 %i.bq ; 3 uses
   %i.bs = load <16 x i8>, ptr %i.br, align 16
   %i.bt = icmp eq <16 x i8> %i.bs, %i.bm
@@ -643,7 +645,8 @@ bb.k:                                             ; preds = %.critedge.i
   br i1 %i.cf, label %_ZNK5folly3f146detail8F14TableINS1_21VectorContainerPolicyIPvNS_8FunctionIKFlvEEEvvvSt17integral_constantIbLb1EEEEE8findImplINS1_26VectorContainerIndexSearchEEENS1_11F14ItemIterIPNS1_8F14ChunkIjEEEESt4pairImmERKT_NSB_8PrefetchE.exit, label %.critedge.i, !prof !1692, !llvm.loop !3792
 
 bb.l:                                             ; preds = %.critedge.i
-  %i.cg = add i64 %i.bj, %.024.i.a
+  %5 = add i64 %.024.i.a, -1
+  %i.cg = add i64 %i.bj, %.024.i
   br label %bb.j, !llvm.loop !3793
 
 _ZNK5folly3f146detail8F14TableINS1_21VectorContainerPolicyIPvNS_8FunctionIKFlvEEEvvvSt17integral_constantIbLb1EEEEE8findImplINS1_26VectorContainerIndexSearchEEENS1_11F14ItemIterIPNS1_8F14ChunkIjEEEESt4pairImmERKT_NSB_8PrefetchE.exit: ; preds = %bb.k

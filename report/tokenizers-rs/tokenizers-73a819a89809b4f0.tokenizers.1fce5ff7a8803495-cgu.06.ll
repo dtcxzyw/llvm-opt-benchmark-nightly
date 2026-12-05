@@ -205,7 +205,7 @@ bb.a:
 
 bb.b:                                             ; preds = %.outer, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc6borrow3CoweEECs2JiOgHzbbc7_10tokenizers.exit188
   %.sroa.26.0 = phi i64 [ %.sroa.26.3246684708, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc6borrow3CoweEECs2JiOgHzbbc7_10tokenizers.exit188 ], [ %.sroa.26.0.ph, %.outer ] ; 3 uses
-  %.sroa.12.0 = phi ptr [ %.sroa.12.5249681710, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc6borrow3CoweEECs2JiOgHzbbc7_10tokenizers.exit188 ], [ %.sroa.12.0.ph, %.outer ] ; 8 uses
+  %.sroa.12.0 = phi ptr [ %.sroa.12.5249681710, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc6borrow3CoweEECs2JiOgHzbbc7_10tokenizers.exit188 ], [ %.sroa.12.0.ph, %.outer ] ; 9 uses
   %.sroa.9.0 = phi i64 [ %.sroa.3.0.i.i.i252678712, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc6borrow3CoweEECs2JiOgHzbbc7_10tokenizers.exit188 ], [ %.sroa.9.0.ph, %.outer ]
   %.sroa.0.0 = phi i64 [ %.sroa.0.0.i.i.i255675714, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc6borrow3CoweEECs2JiOgHzbbc7_10tokenizers.exit188 ], [ %.sroa.0.0.ph, %.outer ]
   switch i64 %.sroa.0.0, label %._crit_edge [
@@ -238,9 +238,10 @@ _RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8
 _RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs2JiOgHzbbc7_10tokenizers.exit14.i.i: ; preds = %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs2JiOgHzbbc7_10tokenizers.exit12.i.i
   %i.ah = icmp ne ptr %i.af, %i.q
   call void @llvm.assume(i1 %i.ah)
+  %4 = getelementptr inbounds nuw i8, ptr %.sroa.12.0, i64 3
   %i.ai = icmp samesign ugt i8 %i.ac, -17
-  %spec.select.v = select i1 %i.ai, i64 4, i64 3
-  %spec.select = getelementptr inbounds nuw i8, ptr %.sroa.12.0, i64 %spec.select.v
+  %5 = getelementptr inbounds nuw i8, ptr %.sroa.12.0, i64 4
+  %spec.select = select i1 %i.ai, ptr %5, ptr %4
   br label %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs2JiOgHzbbc7_10tokenizers.exit16.i.i
 
 .body175:                                         ; preds = %.loopexit289.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.bt, %bb.av, %bb.ak, %.body
@@ -267,7 +268,7 @@ _RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8
 bb.e:                                             ; preds = %._crit_edge, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs2JiOgHzbbc7_10tokenizers.exit16.i.i
   %.pre-phi = phi i64 [ %.pre645, %._crit_edge ], [ %i.aj, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs2JiOgHzbbc7_10tokenizers.exit16.i.i ]
   %.sroa.26.1 = phi i64 [ %.sroa.26.0, %._crit_edge ], [ %i.al, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs2JiOgHzbbc7_10tokenizers.exit16.i.i ] ; 15 uses
-  %.sroa.12.1 = phi ptr [ %.sroa.12.0, %._crit_edge ], [ %.sroa.12.2, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs2JiOgHzbbc7_10tokenizers.exit16.i.i ] ; 5 uses
+  %.sroa.12.1 = phi ptr [ %.sroa.12.0, %._crit_edge ], [ %.sroa.12.2, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs2JiOgHzbbc7_10tokenizers.exit16.i.i ] ; 6 uses
   %.sroa.8.0 = phi i64 [ %.sroa.9.0, %._crit_edge ], [ %.sroa.26.0, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs2JiOgHzbbc7_10tokenizers.exit16.i.i ] ; 17 uses
   %.not = icmp eq ptr %.sroa.12.1, %i.q           ; 2 uses
   br i1 %.not, label %_RINvMNtCs4NRVxsYgnAr_4core6optionINtB3_6OptionIBw_jEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1h_8PeekableINtNtB1j_3map3MapNtNtNtB5_3str4iter11CharIndicesNCNvMs5_NtNtNtCs2JiOgHzbbc7_10tokenizers6models3bpe5modelNtB2X_3BPE10merge_word0EE4peek0EB33_.exit, label %bb.f
@@ -288,13 +289,14 @@ _RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8
 _RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs2JiOgHzbbc7_10tokenizers.exit14.i.i.i.i.i: ; preds = %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs2JiOgHzbbc7_10tokenizers.exit12.i.i.i.i.i
   %i.at = icmp ne ptr %i.ar, %i.q
   call void @llvm.assume(i1 %i.at)
+  %6 = getelementptr inbounds nuw i8, ptr %.sroa.12.1, i64 3
   %i.au = icmp samesign ugt i8 %i.ao, -17
-  %spec.select1013.v = select i1 %i.au, i64 4, i64 3
-  %spec.select1013 = getelementptr inbounds nuw i8, ptr %.sroa.12.1, i64 %spec.select1013.v
+  %7 = getelementptr inbounds nuw i8, ptr %.sroa.12.1, i64 4
+  %spec.select1283 = select i1 %i.au, ptr %7, ptr %6
   br label %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs2JiOgHzbbc7_10tokenizers.exit16.i.i.i.i.i
 
 _RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs2JiOgHzbbc7_10tokenizers.exit16.i.i.i.i.i: ; preds = %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs2JiOgHzbbc7_10tokenizers.exit14.i.i.i.i.i, %bb.f, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs2JiOgHzbbc7_10tokenizers.exit12.i.i.i.i.i
-  %.sroa.12.4 = phi ptr [ %i.ar, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs2JiOgHzbbc7_10tokenizers.exit12.i.i.i.i.i ], [ %i.an, %bb.f ], [ %spec.select1013, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs2JiOgHzbbc7_10tokenizers.exit14.i.i.i.i.i ] ; 3 uses
+  %.sroa.12.4 = phi ptr [ %i.ar, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs2JiOgHzbbc7_10tokenizers.exit12.i.i.i.i.i ], [ %i.an, %bb.f ], [ %spec.select1283, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs2JiOgHzbbc7_10tokenizers.exit14.i.i.i.i.i ] ; 3 uses
   %i.av = ptrtoint ptr %.sroa.12.4 to i64
   %i.aw = sub i64 %.sroa.26.1, %.pre-phi
   %i.ax = add i64 %i.aw, %i.av                    ; 2 uses

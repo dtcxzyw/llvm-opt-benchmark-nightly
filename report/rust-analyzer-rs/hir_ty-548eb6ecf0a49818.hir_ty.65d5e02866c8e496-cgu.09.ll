@@ -204,6 +204,8 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: read, inaccessiblemem: write) uwtable
 define hidden void @_RNvXNvNtCs1nWGUjlayfI_19ra_ap_rustc_type_ir6bindersf_1__INtB4_17BoundVariableKindNtNtNtCs8K4cjrcxBsw_6hir_ty11next_solver8interner10DbInternerEINtNtB6_13generic_visit20GenericTypeVisitableNtNtCs39E2wp1vf7X_6intern2gc16GarbageCollectorE18generic_visit_withB1n_(ptr noalias nofree noundef readonly align 4 captures(none) dereferenceable(20) %0, ptr noalias nofree noundef readnone align 8 captures(none) dereferenceable(56) %1) unnamed_addr #21 !guid !10136 {
 bb.a:
+  %2 = load i32, ptr %0, align 4, !range !52, !noundef !31
+  %3 = icmp eq i32 %2, 1                          ; 0 uses
   ret void
 }
 

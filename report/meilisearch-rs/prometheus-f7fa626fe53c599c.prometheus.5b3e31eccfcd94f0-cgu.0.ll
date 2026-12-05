@@ -205,11 +205,11 @@ define internal fastcc noundef nonnull align 1 ptr @"_ZN4spin4once17Once$LT$T$C$
 bb.a:
   %i.a = cmpxchg ptr @"_ZN81_$LT$prometheus..timer..UPDATER_IS_RUNNING$u20$as$u20$core..ops..deref..Deref$GT$5deref11__stability4LAZY17hd26fed9711c3be5eE", i8 0, i8 1 acquire acquire, align 1 ; 2 uses
   %.sroa.18.0.in.i10 = extractvalue { i8, i1 } %i.a, 1
+  %.sroa.01.0.i11 = extractvalue { i8, i1 } %i.a, 0
   br i1 %.sroa.18.0.in.i10, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a, %"_ZN4spin4once17Once$LT$T$C$R$GT$4poll17h1c13d4ceec220830E.exit.thread"
-  %.pn = phi { i8, i1 } [ %i.b, %"_ZN4spin4once17Once$LT$T$C$R$GT$4poll17h1c13d4ceec220830E.exit.thread" ], [ %i.a, %bb.a ]
-  %.sroa.01.0.i12 = extractvalue { i8, i1 } %.pn, 0
+  %.sroa.01.0.i12 = phi i8 [ %.sroa.01.0.i, %"_ZN4spin4once17Once$LT$T$C$R$GT$4poll17h1c13d4ceec220830E.exit.thread" ], [ %.sroa.01.0.i11, %bb.a ]
   switch i8 %.sroa.01.0.i12, label %default.unreachable [
     i8 0, label %"_ZN4spin4once17Once$LT$T$C$R$GT$4poll17h1c13d4ceec220830E.exit.thread"
     i8 1, label %.preheader
@@ -231,6 +231,7 @@ default.unreachable:                              ; preds = %.lr.ph
 "_ZN4spin4once17Once$LT$T$C$R$GT$4poll17h1c13d4ceec220830E.exit.thread": ; preds = %.preheader, %.lr.ph
   %i.b = cmpxchg ptr @"_ZN81_$LT$prometheus..timer..UPDATER_IS_RUNNING$u20$as$u20$core..ops..deref..Deref$GT$5deref11__stability4LAZY17hd26fed9711c3be5eE", i8 0, i8 1 acquire acquire, align 1 ; 2 uses
   %.sroa.18.0.in.i = extractvalue { i8, i1 } %i.b, 1
+  %.sroa.01.0.i = extractvalue { i8, i1 } %i.b, 0
   br i1 %.sroa.18.0.in.i, label %._crit_edge, label %.lr.ph
 
 .preheader:                                       ; preds = %.lr.ph, %bb.b
@@ -270,11 +271,11 @@ bb.a:
   %i.e = alloca [8 x i8], align 8                 ; 4 uses
   %i.f = cmpxchg ptr getelementptr inbounds nuw (i8, ptr @"_ZN82_$LT$prometheus..registry..DEFAULT_REGISTRY$u20$as$u20$core..ops..deref..Deref$GT$5deref11__stability4LAZY17h268aad8f4b3e9ebdE", i64 8), i8 0, i8 1 acquire acquire, align 1 ; 2 uses
   %.sroa.18.0.in.i10 = extractvalue { i8, i1 } %i.f, 1
+  %.sroa.01.0.i11 = extractvalue { i8, i1 } %i.f, 0
   br i1 %.sroa.18.0.in.i10, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a, %"_ZN4spin4once17Once$LT$T$C$R$GT$4poll17hc2ffb134b2c2e50bE.exit.thread"
-  %.pn = phi { i8, i1 } [ %i.t, %"_ZN4spin4once17Once$LT$T$C$R$GT$4poll17hc2ffb134b2c2e50bE.exit.thread" ], [ %i.f, %bb.a ]
-  %.sroa.01.0.i12 = extractvalue { i8, i1 } %.pn, 0
+  %.sroa.01.0.i12 = phi i8 [ %.sroa.01.0.i, %"_ZN4spin4once17Once$LT$T$C$R$GT$4poll17hc2ffb134b2c2e50bE.exit.thread" ], [ %.sroa.01.0.i11, %bb.a ]
   switch i8 %.sroa.01.0.i12, label %default.unreachable [
     i8 0, label %"_ZN4spin4once17Once$LT$T$C$R$GT$4poll17hc2ffb134b2c2e50bE.exit.thread"
     i8 1, label %.preheader
@@ -403,6 +404,7 @@ default.unreachable:                              ; preds = %.lr.ph
 "_ZN4spin4once17Once$LT$T$C$R$GT$4poll17hc2ffb134b2c2e50bE.exit.thread": ; preds = %.preheader, %.lr.ph
   %i.t = cmpxchg ptr getelementptr inbounds nuw (i8, ptr @"_ZN82_$LT$prometheus..registry..DEFAULT_REGISTRY$u20$as$u20$core..ops..deref..Deref$GT$5deref11__stability4LAZY17h268aad8f4b3e9ebdE", i64 8), i8 0, i8 1 acquire acquire, align 1 ; 2 uses
   %.sroa.18.0.in.i = extractvalue { i8, i1 } %i.t, 1
+  %.sroa.01.0.i = extractvalue { i8, i1 } %i.t, 0
   br i1 %.sroa.18.0.in.i, label %._crit_edge, label %.lr.ph
 
 .preheader:                                       ; preds = %.lr.ph, %bb.o
@@ -440,11 +442,11 @@ define internal fastcc noundef nonnull align 8 dereferenceable(8) ptr @"_ZN4spin
 bb.a:
   %i.a = cmpxchg ptr getelementptr inbounds nuw (i8, ptr @"_ZN82_$LT$prometheus..process_collector..CLK_TCK$u20$as$u20$core..ops..deref..Deref$GT$5deref11__stability4LAZY17haa17b3b830eae97aE", i64 8), i8 0, i8 1 acquire acquire, align 1 ; 2 uses
   %.sroa.18.0.in.i10 = extractvalue { i8, i1 } %i.a, 1
+  %.sroa.01.0.i11 = extractvalue { i8, i1 } %i.a, 0
   br i1 %.sroa.18.0.in.i10, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a, %"_ZN4spin4once17Once$LT$T$C$R$GT$4poll17h70d5fcdb3f33619bE.exit.thread"
-  %.pn = phi { i8, i1 } [ %i.c, %"_ZN4spin4once17Once$LT$T$C$R$GT$4poll17h70d5fcdb3f33619bE.exit.thread" ], [ %i.a, %bb.a ]
-  %.sroa.01.0.i12 = extractvalue { i8, i1 } %.pn, 0
+  %.sroa.01.0.i12 = phi i8 [ %.sroa.01.0.i, %"_ZN4spin4once17Once$LT$T$C$R$GT$4poll17h70d5fcdb3f33619bE.exit.thread" ], [ %.sroa.01.0.i11, %bb.a ]
   switch i8 %.sroa.01.0.i12, label %default.unreachable [
     i8 0, label %"_ZN4spin4once17Once$LT$T$C$R$GT$4poll17h70d5fcdb3f33619bE.exit.thread"
     i8 1, label %.preheader
@@ -467,6 +469,7 @@ default.unreachable:                              ; preds = %.lr.ph
 "_ZN4spin4once17Once$LT$T$C$R$GT$4poll17h70d5fcdb3f33619bE.exit.thread": ; preds = %.preheader, %.lr.ph
   %i.c = cmpxchg ptr getelementptr inbounds nuw (i8, ptr @"_ZN82_$LT$prometheus..process_collector..CLK_TCK$u20$as$u20$core..ops..deref..Deref$GT$5deref11__stability4LAZY17haa17b3b830eae97aE", i64 8), i8 0, i8 1 acquire acquire, align 1 ; 2 uses
   %.sroa.18.0.in.i = extractvalue { i8, i1 } %i.c, 1
+  %.sroa.01.0.i = extractvalue { i8, i1 } %i.c, 0
   br i1 %.sroa.18.0.in.i, label %._crit_edge, label %.lr.ph
 
 .preheader:                                       ; preds = %.lr.ph, %bb.b
@@ -502,11 +505,11 @@ bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 4 uses
   %i.b = cmpxchg ptr getelementptr inbounds nuw (i8, ptr @"_ZN69_$LT$prometheus..timer..ANCHOR$u20$as$u20$core..ops..deref..Deref$GT$5deref11__stability4LAZY17hbb37b787f984653aE", i64 16), i8 0, i8 1 acquire acquire, align 1 ; 2 uses
   %.sroa.18.0.in.i10 = extractvalue { i8, i1 } %i.b, 1
+  %.sroa.01.0.i11 = extractvalue { i8, i1 } %i.b, 0
   br i1 %.sroa.18.0.in.i10, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a, %"_ZN4spin4once17Once$LT$T$C$R$GT$4poll17h13e2767eea313807E.exit.thread"
-  %.pn = phi { i8, i1 } [ %i.h, %"_ZN4spin4once17Once$LT$T$C$R$GT$4poll17h13e2767eea313807E.exit.thread" ], [ %i.b, %bb.a ]
-  %.sroa.01.0.i12 = extractvalue { i8, i1 } %.pn, 0
+  %.sroa.01.0.i12 = phi i8 [ %.sroa.01.0.i, %"_ZN4spin4once17Once$LT$T$C$R$GT$4poll17h13e2767eea313807E.exit.thread" ], [ %.sroa.01.0.i11, %bb.a ]
   switch i8 %.sroa.01.0.i12, label %default.unreachable [
     i8 0, label %"_ZN4spin4once17Once$LT$T$C$R$GT$4poll17h13e2767eea313807E.exit.thread"
     i8 1, label %.preheader
@@ -550,6 +553,7 @@ default.unreachable:                              ; preds = %.lr.ph
 "_ZN4spin4once17Once$LT$T$C$R$GT$4poll17h13e2767eea313807E.exit.thread": ; preds = %.preheader, %.lr.ph
   %i.h = cmpxchg ptr getelementptr inbounds nuw (i8, ptr @"_ZN69_$LT$prometheus..timer..ANCHOR$u20$as$u20$core..ops..deref..Deref$GT$5deref11__stability4LAZY17hbb37b787f984653aE", i64 16), i8 0, i8 1 acquire acquire, align 1 ; 2 uses
   %.sroa.18.0.in.i = extractvalue { i8, i1 } %i.h, 1
+  %.sroa.01.0.i = extractvalue { i8, i1 } %i.h, 0
   br i1 %.sroa.18.0.in.i, label %._crit_edge, label %.lr.ph
 
 .preheader:                                       ; preds = %.lr.ph, %bb.e
@@ -587,11 +591,11 @@ define internal fastcc noundef nonnull align 8 dereferenceable(8) ptr @"_ZN4spin
 bb.a:
   %i.a = cmpxchg ptr getelementptr inbounds nuw (i8, ptr @"_ZN83_$LT$prometheus..process_collector..PAGESIZE$u20$as$u20$core..ops..deref..Deref$GT$5deref11__stability4LAZY17h3325ae9311969e32E", i64 8), i8 0, i8 1 acquire acquire, align 1 ; 2 uses
   %.sroa.18.0.in.i10 = extractvalue { i8, i1 } %i.a, 1
+  %.sroa.01.0.i11 = extractvalue { i8, i1 } %i.a, 0
   br i1 %.sroa.18.0.in.i10, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a, %"_ZN4spin4once17Once$LT$T$C$R$GT$4poll17h70d5fcdb3f33619bE.exit.thread"
-  %.pn = phi { i8, i1 } [ %i.c, %"_ZN4spin4once17Once$LT$T$C$R$GT$4poll17h70d5fcdb3f33619bE.exit.thread" ], [ %i.a, %bb.a ]
-  %.sroa.01.0.i12 = extractvalue { i8, i1 } %.pn, 0
+  %.sroa.01.0.i12 = phi i8 [ %.sroa.01.0.i, %"_ZN4spin4once17Once$LT$T$C$R$GT$4poll17h70d5fcdb3f33619bE.exit.thread" ], [ %.sroa.01.0.i11, %bb.a ]
   switch i8 %.sroa.01.0.i12, label %default.unreachable [
     i8 0, label %"_ZN4spin4once17Once$LT$T$C$R$GT$4poll17h70d5fcdb3f33619bE.exit.thread"
     i8 1, label %.preheader
@@ -614,6 +618,7 @@ default.unreachable:                              ; preds = %.lr.ph
 "_ZN4spin4once17Once$LT$T$C$R$GT$4poll17h70d5fcdb3f33619bE.exit.thread": ; preds = %.preheader, %.lr.ph
   %i.c = cmpxchg ptr getelementptr inbounds nuw (i8, ptr @"_ZN83_$LT$prometheus..process_collector..PAGESIZE$u20$as$u20$core..ops..deref..Deref$GT$5deref11__stability4LAZY17h3325ae9311969e32E", i64 8), i8 0, i8 1 acquire acquire, align 1 ; 2 uses
   %.sroa.18.0.in.i = extractvalue { i8, i1 } %i.c, 1
+  %.sroa.01.0.i = extractvalue { i8, i1 } %i.c, 0
   br i1 %.sroa.18.0.in.i, label %._crit_edge, label %.lr.ph
 
 .preheader:                                       ; preds = %.lr.ph, %bb.b

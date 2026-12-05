@@ -205,7 +205,7 @@ declare i32 @pg_strcasecmp(ptr noundef, ptr noundef) local_unnamed_addr #3
 ; Function Attrs: nounwind uwtable
 define dso_local void @statatt_get_type(i32 noundef %0, i16 noundef signext %1, ptr nofree noundef captures(none) %2, ptr nofree noundef writeonly captures(none) %3, ptr nofree noundef writeonly captures(none) %4, ptr nofree noundef writeonly captures(none) %5, ptr nofree noundef writeonly captures(none) %6, ptr nofree noundef writeonly captures(none) %7) local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call ptr @relation_open(i32 noundef %0, i32 noundef 1) #8 ; 6 uses
+  %i.a = tail call ptr @relation_open(i32 noundef %0, i32 noundef 1) #8 ; 7 uses
   %i.b = zext i32 %0 to i64
   %i.c = sext i16 %1 to i64
   %i.d = tail call ptr @SearchSysCache2(i32 noundef 7, i64 noundef %i.b, i64 noundef %i.c) #8 ; 3 uses
@@ -233,13 +233,13 @@ bb.c:                                             ; preds = %bb.a
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 91
   %i.r = load i8, ptr %i.q, align 1, !range !4, !noundef !5
   %i.s = trunc nuw i8 %i.r to i1
-  %8 = getelementptr inbounds nuw i8, ptr %i.a, i64 56 ; 2 uses
   br i1 %i.s, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
   %i.t = tail call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #7 ; 0 uses
   %i.u = tail call i32 @errcode(i32 noundef 50360452) #8 ; 0 uses
   %i.v = sext i16 %1 to i32
+  %8 = getelementptr inbounds nuw i8, ptr %i.a, i64 56
   %i.w = load ptr, ptr %8, align 8
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 4
   %i.y = tail call i32 (ptr, ...) @errmsg(ptr noundef nonnull @.str.15, i32 noundef %i.v, ptr noundef nonnull %i.x) #8 ; 0 uses
@@ -250,7 +250,8 @@ bb.e:                                             ; preds = %bb.c
   %i.z = getelementptr inbounds nuw i8, ptr %i.p, i64 74
   %i.aa = load i16, ptr %i.z, align 2             ; 2 uses
   %i.ab = sext i16 %i.aa to i32
-  %i.ac = load ptr, ptr %8, align 8
+  %9 = getelementptr inbounds nuw i8, ptr %i.a, i64 56
+  %i.ac = load ptr, ptr %9, align 8
   %i.ad = getelementptr inbounds nuw i8, ptr %i.ac, i64 119
   %i.ae = load i8, ptr %i.ad, align 1
   switch i8 %i.ae, label %statatt_get_index_expr.exit.thread [

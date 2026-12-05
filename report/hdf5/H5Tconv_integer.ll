@@ -203,6 +203,10 @@ bb.r:                                             ; preds = %bb.q
 
 bb.s:                                             ; preds = %bb.q, %bb.r, %bb.p
   %i.ax = phi i1 [ false, %bb.p ], [ %i.aw, %bb.r ], [ true, %bb.q ] ; 2 uses
+  %13 = getelementptr inbounds nuw i8, ptr %1, i64 40
+  %14 = load ptr, ptr %13, align 8, !tbaa !26
+  %15 = getelementptr inbounds nuw i8, ptr %14, i64 12
+  %16 = load i32, ptr %15, align 4, !tbaa !34     ; 0 uses
   %.not763869 = icmp eq i64 %4, 0
   br i1 %.not763869, label %.loopexit841, label %.lr.ph
 
@@ -605,6 +609,10 @@ bb.r:                                             ; preds = %bb.q
 
 bb.s:                                             ; preds = %bb.q, %bb.r, %bb.p
   %i.ax = phi i1 [ false, %bb.p ], [ %i.aw, %bb.r ], [ true, %bb.q ] ; 2 uses
+  %13 = getelementptr inbounds nuw i8, ptr %1, i64 40
+  %14 = load ptr, ptr %13, align 8, !tbaa !26
+  %15 = getelementptr inbounds nuw i8, ptr %14, i64 12
+  %16 = load i32, ptr %15, align 4, !tbaa !34     ; 0 uses
   %.not767874 = icmp eq i64 %4, 0
   br i1 %.not767874, label %.loopexit846, label %.lr.ph
 
@@ -1007,6 +1015,10 @@ bb.r:                                             ; preds = %bb.q
 
 bb.s:                                             ; preds = %bb.q, %bb.r, %bb.p
   %i.ax = phi i1 [ false, %bb.p ], [ %i.aw, %bb.r ], [ true, %bb.q ] ; 2 uses
+  %13 = getelementptr inbounds nuw i8, ptr %1, i64 40
+  %14 = load ptr, ptr %13, align 8, !tbaa !26
+  %15 = getelementptr inbounds nuw i8, ptr %14, i64 12
+  %16 = load i32, ptr %15, align 4, !tbaa !34     ; 0 uses
   %.not767874 = icmp eq i64 %4, 0
   br i1 %.not767874, label %.loopexit846, label %.lr.ph
 
@@ -1409,6 +1421,10 @@ bb.r:                                             ; preds = %bb.q
 
 bb.s:                                             ; preds = %bb.q, %bb.r, %bb.p
   %i.ax = phi i1 [ false, %bb.p ], [ %i.aw, %bb.r ], [ true, %bb.q ] ; 2 uses
+  %13 = getelementptr inbounds nuw i8, ptr %1, i64 40
+  %14 = load ptr, ptr %13, align 8, !tbaa !26
+  %15 = getelementptr inbounds nuw i8, ptr %14, i64 12
+  %16 = load i32, ptr %15, align 4, !tbaa !34     ; 0 uses
   %.not767874 = icmp eq i64 %4, 0
   br i1 %.not767874, label %.loopexit846, label %.lr.ph
 

@@ -205,7 +205,7 @@ bb.bf:                                            ; preds = %bb.bd
   %i.ex = getelementptr inbounds nuw [3 x i8], ptr %i.el, i64 %i.ev ; 3 uses
   %.sroa.413.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ex, i64 1
   %.sroa.514.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ex, i64 2
-  %.promoted.i251 = load ptr, ptr %i.ar, align 8, !alias.scope !1104 ; 11 uses
+  %.promoted.i251 = load ptr, ptr %i.ar, align 8, !alias.scope !1104 ; 13 uses
   %.promoted34.i = load i64, ptr %i.as, align 8, !alias.scope !1104 ; 6 uses
   br i1 %i.er, label %.split.us.i254, label %.split.i252
 
@@ -216,6 +216,7 @@ bb.bf:                                            ; preds = %bb.bd
   ]
 
 .split.us.split.us.i:                             ; preds = %.split.us.i254
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.promoted.i251) ]
   call void @_RNvNtCsj6eKBz9Db1c_4core9panicking18panic_bounds_check(i64 noundef 0, i64 noundef 0, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @20) #32, !noalias !1106
   unreachable
 
@@ -329,6 +330,7 @@ bb.bk:                                            ; preds = %bb.bj
   br i1 %.not.i253, label %.loopexit338, label %bb.bl
 
 bb.bl:                                            ; preds = %.split.i252
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.promoted.i251) ]
   call void @_RNvNtCsj6eKBz9Db1c_4core9panicking18panic_bounds_check(i64 noundef %i.eq, i64 noundef range(i64 0, 3074457345618258603) %i.em, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @20) #32, !noalias !1106
   unreachable
 
@@ -731,11 +733,11 @@ bb.u:                                             ; preds = %bb.t
   br i1 %i.cr, label %bb.v, label %.loopexit
 
 bb.v:                                             ; preds = %bb.u, %.split.i.i.i, %bb.s
+  %4 = getelementptr inbounds nuw i8, ptr %i.aa, i64 %i.cm
   %i.cs = icmp samesign eq i64 %i.cm, %i.ac
   br i1 %i.cs, label %_RNvXsv_NtNtCsj6eKBz9Db1c_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit, label %bb.w
 
 bb.w:                                             ; preds = %bb.v
-  %4 = getelementptr inbounds nuw i8, ptr %i.aa, i64 %i.cm
   %i.ct = load i8, ptr %4, align 1, !noalias !1812, !noundef !6 ; 3 uses
   %i.cu = icmp sgt i8 %i.ct, -1
   br i1 %i.cu, label %_RNvXsv_NtNtCsj6eKBz9Db1c_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit, label %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsa5QsYiPB8Gl_5image.exit12.i.i.i
@@ -1026,7 +1028,7 @@ bb.al:                                            ; preds = %bb.ak, %bb.aj
   br i1 %i.gs, label %.lr.ph.split.us.i.i, label %_RNvXsv_NtNtCsj6eKBz9Db1c_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit
 
 _RNvXsv_NtNtCsj6eKBz9Db1c_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match.exit: ; preds = %bb.aa, %.preheader36.i.i.preheader, %.preheader36.i.i, %bb.al, %bb.ai, %.preheader.i10.us.us.i.preheader, %.preheader.i10.us.us.i, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsa5QsYiPB8Gl_5image.exit16.i.i.i, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsa5QsYiPB8Gl_5image.exit14.i.i.i, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsa5QsYiPB8Gl_5image.exit12.i.i.i, %bb.w, %bb.k, %.preheader.i10.i, %bb.af, %bb.x, %bb.n, %bb.v, %.preheader.i
-  %storemerge.i.sink.i = phi i8 [ 0, %bb.af ], [ 0, %bb.x ], [ 1, %bb.n ], [ 0, %bb.ai ], [ 0, %.preheader.i ], [ 1, %bb.v ], [ 1, %.preheader.i10.i ], [ 0, %bb.al ], [ %.promoted52.i, %bb.k ], [ 1, %.preheader.i10.us.us.i ], [ 1, %.preheader36.i.i ], [ 1, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsa5QsYiPB8Gl_5image.exit16.i.i.i ], [ 1, %bb.w ], [ 1, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsa5QsYiPB8Gl_5image.exit12.i.i.i ], [ 1, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsa5QsYiPB8Gl_5image.exit14.i.i.i ], [ 1, %.preheader.i10.us.us.i.preheader ], [ 0, %bb.aa ], [ 1, %.preheader36.i.i.preheader ]
+  %storemerge.i.sink.i = phi i8 [ 0, %bb.af ], [ 0, %bb.x ], [ 1, %bb.n ], [ 0, %bb.ai ], [ 0, %.preheader.i ], [ 1, %bb.v ], [ 1, %.preheader.i10.i ], [ 0, %bb.al ], [ 1, %.preheader36.i.i ], [ 1, %.preheader.i10.us.us.i ], [ 1, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsa5QsYiPB8Gl_5image.exit16.i.i.i ], [ %.promoted52.i, %bb.k ], [ 1, %bb.w ], [ 1, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsa5QsYiPB8Gl_5image.exit12.i.i.i ], [ 1, %_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsa5QsYiPB8Gl_5image.exit14.i.i.i ], [ 1, %.preheader.i10.us.us.i.preheader ], [ 0, %bb.aa ], [ 1, %.preheader36.i.i.preheader ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   br label %_RNvNtNtCsj6eKBz9Db1c_4core3str7pattern13simd_contains.exit.thread
 

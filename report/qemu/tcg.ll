@@ -205,7 +205,7 @@ bb.w:                                             ; preds = %bb.oj
   %i.ch = getelementptr inbounds nuw i8, ptr %.0120324, i64 8
   %.0120 = load ptr, ptr %i.ch, align 8           ; 2 uses
   %.not134 = icmp eq ptr %.0120, null
-  br i1 %.not134, label %._crit_edge.loopexit, label %bb.x, !llvm.loop !44
+  br i1 %.not134, label %._crit_edge, label %bb.x, !llvm.loop !44
 
 bb.x:                                             ; preds = %.lr.ph, %bb.w
   %.0120324 = phi ptr [ %.0120321, %.lr.ph ], [ %.0120, %bb.w ] ; 37 uses
@@ -608,7 +608,9 @@ bb.gk:                                            ; preds = %bb.y, %bb.x
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #26
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %i.b, i8 0, i64 64, i1 false), !annotation !12
   %i.ahb = getelementptr inbounds nuw i8, ptr %i.aha, i64 12
-  %i.ahc = load i16, ptr %i.ahb, align 4          ; 4 uses
+  %i.ahc = load i16, ptr %i.ahb, align 4          ; 5 uses
+  %6 = and i16 %i.ahc, 512
+  %.not.i202.not = icmp eq i16 %6, 0              ; 0 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %i.a, i8 0, i64 128, i1 false), !annotation !12
   %i.ahd = getelementptr inbounds nuw i8, ptr %i.aha, i64 8
   %i.ahe = load i8, ptr %i.ahd, align 8           ; 3 uses
@@ -1011,16 +1013,13 @@ bb.oj:                                            ; preds = %tcg_reg_alloc_mov.e
   %i.bon = icmp ugt i64 %i.bom, 65535
   br i1 %i.bon, label %tcg_out_ldst_finalize.exit, label %bb.w, !prof !11
 
-._crit_edge.loopexit:                             ; preds = %bb.w
-  %6 = sext i32 %.1122 to i64
-  br label %._crit_edge
-
-._crit_edge:                                      ; preds = %tcg_malloc.exit.._crit_edge_crit_edge, %._crit_edge.loopexit
-  %.pre-phi347 = phi i64 [ %.pre346, %tcg_malloc.exit.._crit_edge_crit_edge ], [ %i.bom, %._crit_edge.loopexit ]
-  %.0121.lcssa = phi i64 [ -1, %tcg_malloc.exit.._crit_edge_crit_edge ], [ %6, %._crit_edge.loopexit ]
+._crit_edge:                                      ; preds = %bb.w, %tcg_malloc.exit.._crit_edge_crit_edge
+  %.pre-phi347 = phi i64 [ %.pre346, %tcg_malloc.exit.._crit_edge_crit_edge ], [ %i.bom, %bb.w ]
+  %.0121.lcssa = phi i32 [ -1, %tcg_malloc.exit.._crit_edge_crit_edge ], [ %.1122, %bb.w ]
   %i.boo = trunc i64 %.pre-phi347 to i16
   %i.bop = getelementptr inbounds nuw i8, ptr %0, i64 29656
-  %i.boq = getelementptr inbounds [2 x i8], ptr %i.bop, i64 %.0121.lcssa
+  %7 = sext i32 %.0121.lcssa to i64
+  %i.boq = getelementptr inbounds [2 x i8], ptr %i.bop, i64 %7
   store i16 %i.boo, ptr %i.boq, align 2
   %.019.i = load ptr, ptr %i.ax, align 8          ; 2 uses
   %.not20.i = icmp eq ptr %.019.i, null
@@ -1423,14 +1422,19 @@ bb.an:                                            ; preds = %bb.am
   %i.ks = getelementptr inbounds nuw i8, ptr %i.km, i64 8
   %i.kt = load i64, ptr %i.ks, align 8
   %i.ku = sub i64 0, %i.kt
-  %i.kv = tail call ptr @tcg_constant_internal(i32 noundef %i.kr, i64 noundef %i.ku) ; 3 uses
+  %i.kv = tail call ptr @tcg_constant_internal(i32 noundef %i.kr, i64 noundef %i.ku) ; 4 uses
   %i.kw = getelementptr inbounds nuw i8, ptr %i.kv, i64 48 ; 2 uses
   %i.kx = load ptr, ptr %i.kw, align 8
   %i.ky = icmp eq ptr %i.kx, null
-  br i1 %i.ky, label %bb.ao, label %._crit_edge581.a
+  br i1 %i.ky, label %bb.ao, label %._crit_edge581
+
+._crit_edge581:                                   ; preds = %bb.an
+  %.pre582 = ptrtoint ptr %i.kv to i64
+  br label %._crit_edge581.a
 
 bb.ao:                                            ; preds = %bb.an
   %i.kz = load ptr, ptr %i.f, align 8             ; 4 uses
+  %1 = ptrtoint ptr %i.kv to i64
   %i.la = add i32 %.0304504, 1
   %i.lb = load i64, ptr %i.kz, align 8            ; 2 uses
   %i.lc = add i64 %i.lb, 8                        ; 2 uses
@@ -1456,9 +1460,9 @@ la_reset_pref.exit388:                            ; preds = %bb.aq, %bb.ap
   store i32 0, ptr %.0.i385, align 4
   br label %._crit_edge581.a
 
-._crit_edge581.a:                                 ; preds = %bb.an, %la_reset_pref.exit388
-  %.1305 = phi i32 [ %i.la, %la_reset_pref.exit388 ], [ %.0304504, %bb.an ]
-  %.pre-phi = ptrtoint ptr %i.kv to i64
+._crit_edge581.a:                                 ; preds = %._crit_edge581, %la_reset_pref.exit388
+  %.pre-phi = phi i64 [ %.pre582, %._crit_edge581 ], [ %1, %la_reset_pref.exit388 ]
+  %.1305 = phi i32 [ %.0304504, %._crit_edge581 ], [ %i.la, %la_reset_pref.exit388 ]
   store i64 %.pre-phi, ptr %i.kk, align 8
   %i.lj = load i32, ptr %.0303505, align 8
   %i.lk = and i32 %i.lj, -256

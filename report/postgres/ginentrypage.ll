@@ -202,11 +202,11 @@ entryPreparePage.exit:                            ; preds = %bb.e, %bb.f
   %i.am = zext nneg i16 %i.al to i64
   %i.an = tail call zeroext i16 @PageAddItemExtended(ptr noundef nonnull %.0.i.i, ptr noundef %i.aj, i64 noundef %i.am, i16 noundef zeroext %i.m, i32 noundef 0) #9
   %.not = icmp eq i16 %i.an, %i.m
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 2 uses
   br i1 %.not, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %entryPreparePage.exit
   %i.ao = tail call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #10 ; 0 uses
+  %6 = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.ap = load ptr, ptr %6, align 8
   %i.aq = getelementptr inbounds nuw i8, ptr %i.ap, i64 56
   %i.ar = load ptr, ptr %i.aq, align 8
@@ -217,7 +217,8 @@ bb.g:                                             ; preds = %entryPreparePage.ex
 
 bb.h:                                             ; preds = %entryPreparePage.exit
   tail call void @MarkBufferDirty(i32 noundef %1) #9
-  %i.au = load ptr, ptr %6, align 8               ; 3 uses
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 80
+  %i.au = load ptr, ptr %7, align 8               ; 3 uses
   %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 56
   %i.aw = load ptr, ptr %i.av, align 8
   %i.ax = getelementptr inbounds nuw i8, ptr %i.aw, i64 118

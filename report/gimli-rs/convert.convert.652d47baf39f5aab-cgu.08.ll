@@ -204,20 +204,20 @@ bb.cc:                                            ; preds = %bb.aj
   %.sroa.036.sroa.0.sroa.0.sroa.0.0.insert.ext = and i16 %i.dk, 255
   %.sroa.036.sroa.0.sroa.0.sroa.0.0.insert.insert = or disjoint i16 %.sroa.036.sroa.0.sroa.0.sroa.30.0.insert.ext, %.sroa.036.sroa.0.sroa.0.sroa.0.0.insert.ext
   %i.dl = sext i16 %.sroa.036.sroa.0.sroa.0.sroa.0.0.insert.insert to i64
-  %i.dm = add i64 %i.ci, %i.dl                    ; 2 uses
+  %i.dm = add i64 %i.ci, %i.dl                    ; 3 uses
   %i.dn = load ptr, ptr %i.ad, align 8, !nonnull !5, !noundef !5 ; 2 uses
-  %i.do = load i64, ptr %i.ae, align 8, !noundef !5 ; 3 uses
+  %i.do = load i64, ptr %i.ae, align 8, !noundef !5 ; 4 uses
   switch i64 %i.do, label %.lr.ph.i [
     i64 0, label %.loopexit1181
     i64 1, label %._crit_edge.i
   ]
 
 ._crit_edge.i:                                    ; preds = %.lr.ph.i, %bb.cc
-  %.sroa.05.0.lcssa.i = phi i64 [ 0, %bb.cc ], [ %i.dw, %.lr.ph.i ] ; 2 uses
+  %.sroa.05.0.lcssa.i = phi i64 [ 0, %bb.cc ], [ %i.dw, %.lr.ph.i ] ; 3 uses
   %i.dp = getelementptr inbounds nuw [8 x i8], ptr %i.dn, i64 %.sroa.05.0.lcssa.i
-  %.val14.i = load i64, ptr %i.dp, align 8, !alias.scope !116, !noundef !5
+  %.val14.i = load i64, ptr %i.dp, align 8, !alias.scope !116, !noundef !5 ; 2 uses
   %i.dq = icmp eq i64 %.val14.i, %i.dm
-  br i1 %i.dq, label %bb.cd, label %.loopexit1181
+  br i1 %i.dq, label %bb.cd, label %9
 
 .lr.ph.i:                                         ; preds = %bb.cc, %.lr.ph.i
   %.sroa.01.017.i = phi i64 [ %i.dx, %.lr.ph.i ], [ %i.do, %bb.cc ] ; 2 uses
@@ -234,12 +234,20 @@ bb.cc:                                            ; preds = %bb.aj
   %i.dy = icmp ugt i64 %i.dx, 1
   br i1 %i.dy, label %.lr.ph.i, label %._crit_edge.i
 
+9:                                                ; preds = %._crit_edge.i
+  %10 = icmp ult i64 %.val14.i, %i.dm
+  %11 = zext i1 %10 to i64
+  %12 = add nuw nsw i64 %.sroa.05.0.lcssa.i, %11
+  %13 = icmp ule i64 %12, %i.do
+  call void @llvm.assume(i1 %13)
+  br label %.loopexit1181
+
 bb.cd:                                            ; preds = %._crit_edge.i
   store i64 %.sroa.05.0.lcssa.i, ptr %i.ax, align 8
   store i64 17, ptr %i.w, align 8
   br label %bb.by
 
-.loopexit1181:                                    ; preds = %bb.cc, %._crit_edge.i
+.loopexit1181:                                    ; preds = %bb.cc, %9
   %i.dz = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 97, ptr %i.dz, align 8
   store i64 -1, ptr %0, align 8
@@ -252,20 +260,20 @@ bb.ce:                                            ; preds = %bb.aq
   %.sroa.036.sroa.0.sroa.0.sroa.0.0.insert.ext464 = and i16 %i.eb, 255
   %.sroa.036.sroa.0.sroa.0.sroa.0.0.insert.insert466 = or disjoint i16 %.sroa.036.sroa.0.sroa.0.sroa.30.0.insert.ext536, %.sroa.036.sroa.0.sroa.0.sroa.0.0.insert.ext464
   %i.ec = sext i16 %.sroa.036.sroa.0.sroa.0.sroa.0.0.insert.insert466 to i64
-  %i.ed = add i64 %i.cj, %i.ec                    ; 2 uses
+  %i.ed = add i64 %i.cj, %i.ec                    ; 3 uses
   %i.ee = load ptr, ptr %i.ad, align 8, !nonnull !5, !noundef !5 ; 2 uses
-  %i.ef = load i64, ptr %i.ae, align 8, !noundef !5 ; 3 uses
+  %i.ef = load i64, ptr %i.ae, align 8, !noundef !5 ; 4 uses
   switch i64 %i.ef, label %.lr.ph.i1105 [
     i64 0, label %.loopexit1180
     i64 1, label %._crit_edge.i1109
   ]
 
 ._crit_edge.i1109:                                ; preds = %.lr.ph.i1105, %bb.ce
-  %.sroa.05.0.lcssa.i1110 = phi i64 [ 0, %bb.ce ], [ %i.en, %.lr.ph.i1105 ] ; 2 uses
+  %.sroa.05.0.lcssa.i1110 = phi i64 [ 0, %bb.ce ], [ %i.en, %.lr.ph.i1105 ] ; 3 uses
   %i.eg = getelementptr inbounds nuw [8 x i8], ptr %i.ee, i64 %.sroa.05.0.lcssa.i1110
-  %.val14.i1111 = load i64, ptr %i.eg, align 8, !alias.scope !117, !noundef !5
+  %.val14.i1111 = load i64, ptr %i.eg, align 8, !alias.scope !117, !noundef !5 ; 2 uses
   %i.eh = icmp eq i64 %.val14.i1111, %i.ed
-  br i1 %i.eh, label %bb.cf, label %.loopexit1180
+  br i1 %i.eh, label %bb.cf, label %14
 
 .lr.ph.i1105:                                     ; preds = %bb.ce, %.lr.ph.i1105
   %.sroa.01.017.i1106 = phi i64 [ %i.eo, %.lr.ph.i1105 ], [ %i.ef, %bb.ce ] ; 2 uses
@@ -282,12 +290,20 @@ bb.ce:                                            ; preds = %bb.aq
   %i.ep = icmp ugt i64 %i.eo, 1
   br i1 %i.ep, label %.lr.ph.i1105, label %._crit_edge.i1109
 
+14:                                               ; preds = %._crit_edge.i1109
+  %15 = icmp ult i64 %.val14.i1111, %i.ed
+  %16 = zext i1 %15 to i64
+  %17 = add nuw nsw i64 %.sroa.05.0.lcssa.i1110, %16
+  %18 = icmp ule i64 %17, %i.ef
+  call void @llvm.assume(i1 %18)
+  br label %.loopexit1180
+
 bb.cf:                                            ; preds = %._crit_edge.i1109
   store i64 %.sroa.05.0.lcssa.i1110, ptr %i.ax, align 8
   store i64 16, ptr %i.w, align 8
   br label %bb.by
 
-.loopexit1180:                                    ; preds = %bb.ce, %._crit_edge.i1109
+.loopexit1180:                                    ; preds = %bb.ce, %14
   %i.eq = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 97, ptr %i.eq, align 8
   store i64 -1, ptr %0, align 8

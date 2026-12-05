@@ -205,7 +205,9 @@ zend_string_addref.exit:                          ; preds = %bb.h, %bb.g, %bb.f
 define internal fastcc range(i32 -1, 3) i32 @zend_do_perform_implementation_check(ptr nofree noundef readonly captures(none) %0, ptr noundef %1, ptr nofree noundef readonly captures(none) %2, ptr noundef %3) unnamed_addr #2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !28   ; 2 uses
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !28   ; 3 uses
+  %4 = and i32 %i.b, 2097152
+  %.not80 = icmp eq i32 %4, 0                     ; 0 uses
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 4 ; 2 uses
   %i.d = load i32, ptr %i.c, align 4, !tbaa !28   ; 4 uses
   %i.e = and i32 %i.d, 68

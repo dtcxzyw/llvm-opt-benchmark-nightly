@@ -205,7 +205,7 @@ bb.a:
 
 .lr.ph:                                           ; preds = %bb.a
   %i.l = getelementptr inbounds nuw i8, ptr %i.c, i64 24
-  %i.m = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 7 uses
+  %i.m = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 8 uses
   %i.n = getelementptr inbounds nuw i8, ptr %3, i64 8
   br label %bb.b
 
@@ -254,7 +254,13 @@ bb.g:                                             ; preds = %bb.f
           cleanup                                 ; 2 uses
   %i.ac = load ptr, ptr %3, align 8, !tbaa !17, !alias.scope !83 ; 2 uses
   %i.ad = icmp eq ptr %i.ac, %i.m
-  br i1 %i.ad, label %.body, label %.body.sink.split
+  br i1 %i.ad, label %.body, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
+
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i: ; preds = %bb.g
+  %4 = load i64, ptr %i.m, align 8, !tbaa !18, !alias.scope !83
+  %5 = add i64 %4, 1
+  call void @_ZdlPvm(ptr noundef %i.ac, i64 noundef %5) #23
+  br label %.body
 
 _ZNK6opencc10Conversion7ConvertB5cxx11EPKc.exit:  ; preds = %bb.f, %bb.e
   invoke void @_ZN6opencc8Segments10AddSegmentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(72) %i.y, ptr noundef nonnull align 8 dereferenceable(32) %3)
@@ -284,16 +290,14 @@ bb.i:                                             ; preds = %_ZNK6opencc10Conver
   %i.al = icmp eq ptr %i.ak, %i.m
   br i1 %i.al, label %.body, label %.body.sink.split
 
-.body.sink.split:                                 ; preds = %bb.i, %bb.g
-  %.sink = phi ptr [ %i.ac, %bb.g ], [ %i.ak, %bb.i ]
-  %.pn.ph = phi { ptr, i32 } [ %i.ab, %bb.g ], [ %i.aj, %bb.i ]
+.body.sink.split:                                 ; preds = %bb.i
   %i.am = load i64, ptr %i.m, align 8, !tbaa !18
   %i.an = add i64 %i.am, 1
-  call void @_ZdlPvm(ptr noundef %.sink, i64 noundef %i.an) #23
+  call void @_ZdlPvm(ptr noundef %i.ak, i64 noundef %i.an) #23
   br label %.body
 
-.body:                                            ; preds = %.body.sink.split, %bb.i, %bb.g
-  %.pn = phi { ptr, i32 } [ %i.ab, %bb.g ], [ %i.aj, %bb.i ], [ %.pn.ph, %.body.sink.split ]
+.body:                                            ; preds = %bb.i, %bb.g, %.body.sink.split, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
+  %.pn = phi { ptr, i32 } [ %i.ab, %bb.g ], [ %i.aj, %.body.sink.split ], [ %i.ab, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i ], [ %i.aj, %bb.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #21
   call void @_ZNSt12__shared_ptrIN6opencc8SegmentsELN9__gnu_cxx12_Lock_policyE2EED2Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %0) #21
   resume { ptr, i32 } %.pn

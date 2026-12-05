@@ -202,7 +202,7 @@ _ZNK4i18n12phonenumbers16AlternateFormats29GetAlternateFormatsForCountryEi.exit:
 
 bb.e:                                             ; preds = %_ZNK4i18n12phonenumbers16AlternateFormats29GetAlternateFormatsForCountryEi.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #21
-  %i.w = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 7 uses
+  %i.w = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 8 uses
   store ptr %i.w, ptr %6, align 8, !tbaa !33
   %i.x = getelementptr inbounds nuw i8, ptr %6, i64 8
   store i64 0, ptr %i.x, align 8, !tbaa !35
@@ -358,7 +358,13 @@ bb.p:                                             ; preds = %_ZNSt10unique_ptrIN
 bb.q:                                             ; preds = %bb.o
   %i.ce = load ptr, ptr %6, align 8, !tbaa !34    ; 2 uses
   %i.cf = icmp eq ptr %i.ce, %i.w
-  br i1 %i.cf, label %_ZNK4i18n12phonenumbers16AlternateFormats29GetAlternateFormatsForCountryEi.exit.thread.sink.split, label %_ZNK4i18n12phonenumbers16AlternateFormats29GetAlternateFormatsForCountryEi.exit.thread.sink.split.sink.split
+  br i1 %i.cf, label %_ZNK4i18n12phonenumbers16AlternateFormats29GetAlternateFormatsForCountryEi.exit.thread.sink.split, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
+
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: ; preds = %bb.q
+  %7 = load i64, ptr %i.w, align 8, !tbaa !37
+  %8 = add i64 %7, 1
+  call void @_ZdlPvm(ptr noundef %i.ce, i64 noundef %8) #23
+  br label %_ZNK4i18n12phonenumbers16AlternateFormats29GetAlternateFormatsForCountryEi.exit.thread.sink.split
 
 _ZNSt10unique_ptrIN4i18n12phonenumbers11RegExpInputESt14default_deleteIS2_EED2Ev.exit40: ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %_ZNKSt14default_deleteIN4i18n12phonenumbers11RegExpInputEEclEPS2_.exit.i39, %bb.l
   %.pn31.pn = phi { ptr, i32 } [ %i.bg, %bb.l ], [ %i.bg, %_ZNKSt14default_deleteIN4i18n12phonenumbers11RegExpInputEEclEPS2_.exit.i39 ], [ %lpad.loopexit.split-lp98, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
@@ -381,16 +387,14 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit46: ; preds = %_ZN
   %i.cl = icmp eq ptr %i.ck, %i.w
   br i1 %i.cl, label %_ZNK4i18n12phonenumbers16AlternateFormats29GetAlternateFormatsForCountryEi.exit.thread.sink.split, label %_ZNK4i18n12phonenumbers16AlternateFormats29GetAlternateFormatsForCountryEi.exit.thread.sink.split.sink.split
 
-_ZNK4i18n12phonenumbers16AlternateFormats29GetAlternateFormatsForCountryEi.exit.thread.sink.split.sink.split: ; preds = %.critedge, %bb.q
-  %.sink = phi ptr [ %i.ce, %bb.q ], [ %i.ck, %.critedge ]
-  %.228.ph.ph = phi i1 [ true, %bb.q ], [ false, %.critedge ]
+_ZNK4i18n12phonenumbers16AlternateFormats29GetAlternateFormatsForCountryEi.exit.thread.sink.split.sink.split: ; preds = %.critedge
   %i.cm = load i64, ptr %i.w, align 8, !tbaa !37
   %i.cn = add i64 %i.cm, 1
-  call void @_ZdlPvm(ptr noundef %.sink, i64 noundef %i.cn) #23
+  call void @_ZdlPvm(ptr noundef %i.ck, i64 noundef %i.cn) #23
   br label %_ZNK4i18n12phonenumbers16AlternateFormats29GetAlternateFormatsForCountryEi.exit.thread.sink.split
 
-_ZNK4i18n12phonenumbers16AlternateFormats29GetAlternateFormatsForCountryEi.exit.thread.sink.split: ; preds = %_ZNK4i18n12phonenumbers16AlternateFormats29GetAlternateFormatsForCountryEi.exit.thread.sink.split.sink.split, %.critedge, %bb.q
-  %.228.ph = phi i1 [ true, %bb.q ], [ false, %.critedge ], [ %.228.ph.ph, %_ZNK4i18n12phonenumbers16AlternateFormats29GetAlternateFormatsForCountryEi.exit.thread.sink.split.sink.split ]
+_ZNK4i18n12phonenumbers16AlternateFormats29GetAlternateFormatsForCountryEi.exit.thread.sink.split: ; preds = %.critedge, %bb.q, %_ZNK4i18n12phonenumbers16AlternateFormats29GetAlternateFormatsForCountryEi.exit.thread.sink.split.sink.split, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
+  %.228.ph = phi i1 [ true, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i ], [ false, %_ZNK4i18n12phonenumbers16AlternateFormats29GetAlternateFormatsForCountryEi.exit.thread.sink.split.sink.split ], [ true, %bb.q ], [ false, %.critedge ]
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #21
   br label %_ZNK4i18n12phonenumbers16AlternateFormats29GetAlternateFormatsForCountryEi.exit.thread
 

@@ -204,15 +204,18 @@ vector.ph:                                        ; preds = %vector.scevcheck
   %i.z = getelementptr i8, ptr %i.k, i64 %i.y
   %i.aa = sub i64 %2, %n.vec
   %i.ab = add i64 %.promoted12, %n.vec
-  %3 = add nuw nsw i64 %.promoted12, 1
+  %broadcast.splatinsert = insertelement <2 x i64> poison, i64 %.promoted12, i64 0
+  %broadcast.splat = shufflevector <2 x i64> %broadcast.splatinsert, <2 x i64> poison, <2 x i32> zeroinitializer
+  %induction = add nuw nsw <2 x i64> %broadcast.splat, <i64 0, i64 1>
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ]
-  %4 = phi i64 [ %3, %vector.ph ], [ %5, %vector.body ] ; 2 uses
-  %i.ac = add nuw nsw i64 %4, 3
+  %vec.ind = phi <2 x i64> [ %induction, %vector.ph ], [ %vec.ind.next, %vector.body ] ; 2 uses
+  %3 = extractelement <2 x i64> %vec.ind, i64 1
+  %i.ac = add nuw nsw i64 %3, 3
   %index.next = add nuw i64 %index, 4             ; 2 uses
-  %5 = add nuw nsw i64 %4, 4
+  %vec.ind.next = add nuw nsw <2 x i64> %vec.ind, splat (i64 4)
   %i.ad = icmp eq i64 %index.next, %n.vec
   br i1 %i.ad, label %scalar.ph.preheader.loopexit, label %vector.body, !llvm.loop !71
 

@@ -204,7 +204,7 @@ bb.ba:                                            ; preds = %bb.az
 bb.bb:                                            ; preds = %bb.bd, %.lr.ph.i.i.i
   %indvars.iv.i.i.i = phi i64 [ 0, %.lr.ph.i.i.i ], [ %indvars.iv.next.i.i.i, %bb.bd ] ; 2 uses
   %i.fi = getelementptr inbounds nuw [36 x i8], ptr %i.fh, i64 %indvars.iv.i.i.i ; 3 uses
-  %i.fj = load i32, ptr %i.fi, align 4, !tbaa !68
+  %i.fj = load i32, ptr %i.fi, align 4, !tbaa !68 ; 2 uses
   %i.fk = and i32 %i.fj, 1
   %.not.i.i.i = icmp eq i32 %i.fk, 0
   br i1 %.not.i.i.i, label %.critedge.i.i.i, label %bb.bc
@@ -216,6 +216,9 @@ bb.bc:                                            ; preds = %bb.bb
   br i1 %.not34.i.i.i, label %.critedge.i.i.i, label %bb.bd
 
 .critedge.i.i.i:                                  ; preds = %bb.bc, %bb.bb
+  %7 = and i32 %i.fj, 2
+  %.not35.i.i.i = icmp eq i32 %7, 0
+  call void @llvm.assume(i1 %.not35.i.i.i)
   %i.fn = getelementptr inbounds nuw i8, ptr %i.fi, i64 28
   %i.fo = load i32, ptr %i.fn, align 4, !tbaa !74
   br label %read_amd_cores_legacy.exit
@@ -281,7 +284,7 @@ bb.bh:                                            ; preds = %bb.bg
 bb.bi:                                            ; preds = %bb.bk, %.lr.ph.i.i.i286
   %indvars.iv.i.i.i288 = phi i64 [ 0, %.lr.ph.i.i.i286 ], [ %indvars.iv.next.i.i.i291, %bb.bk ] ; 2 uses
   %i.gi = getelementptr inbounds nuw [36 x i8], ptr %i.gh, i64 %indvars.iv.i.i.i288 ; 5 uses
-  %i.gj = load i32, ptr %i.gi, align 4, !tbaa !68
+  %i.gj = load i32, ptr %i.gi, align 4, !tbaa !68 ; 2 uses
   %i.gk = and i32 %i.gj, 1
   %.not.i.i.i289 = icmp eq i32 %i.gk, 0
   br i1 %.not.i.i.i289, label %.critedge.i.i.i296, label %bb.bj
@@ -293,6 +296,9 @@ bb.bj:                                            ; preds = %bb.bi
   br i1 %.not34.i.i.i290, label %.critedge.i.i.i296, label %bb.bk
 
 .critedge.i.i.i296:                               ; preds = %bb.bj, %bb.bi
+  %8 = and i32 %i.gj, 2
+  %.not35.i.i.i297 = icmp eq i32 %8, 0
+  call void @llvm.assume(i1 %.not35.i.i.i297)
   %i.gn = getelementptr inbounds nuw i8, ptr %i.gi, i64 20
   %i.go = load i32, ptr %i.gn, align 4, !tbaa !72
   %i.gp = getelementptr inbounds nuw i8, ptr %i.gi, i64 24
@@ -695,7 +701,7 @@ bb.ct:                                            ; preds = %bb.cs
 bb.cu:                                            ; preds = %bb.cw, %.lr.ph.i.i.i312
   %indvars.iv.i.i.i314 = phi i64 [ 0, %.lr.ph.i.i.i312 ], [ %indvars.iv.next.i.i.i317, %bb.cw ] ; 2 uses
   %i.ni = getelementptr inbounds nuw [36 x i8], ptr %i.nh, i64 %indvars.iv.i.i.i314 ; 5 uses
-  %i.nj = load i32, ptr %i.ni, align 4, !tbaa !68
+  %i.nj = load i32, ptr %i.ni, align 4, !tbaa !68 ; 2 uses
   %i.nk = and i32 %i.nj, 1
   %.not.i.i.i315 = icmp eq i32 %i.nk, 0
   br i1 %.not.i.i.i315, label %.critedge.i.i.i321, label %bb.cv
@@ -707,6 +713,9 @@ bb.cv:                                            ; preds = %bb.cu
   br i1 %.not34.i.i.i316, label %.critedge.i.i.i321, label %bb.cw
 
 .critedge.i.i.i321:                               ; preds = %bb.cv, %bb.cu
+  %9 = and i32 %i.nj, 2
+  %.not35.i.i.i322 = icmp eq i32 %9, 0
+  call void @llvm.assume(i1 %.not35.i.i.i322)
   %i.nn = getelementptr inbounds nuw i8, ptr %i.ni, i64 24
   %i.no = load i32, ptr %i.nn, align 4, !tbaa !73
   store i32 %i.no, ptr %i.b, align 4, !tbaa !12

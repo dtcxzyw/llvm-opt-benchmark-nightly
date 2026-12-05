@@ -206,7 +206,7 @@ bb.d:                                             ; preds = %_RNvXs1w_NtCslLGyqs
 
 .lr.ph:                                           ; preds = %bb.c, %bb.d
   %.sroa.0.01.i.i34 = phi ptr [ %i.k, %bb.d ], [ %i.d, %bb.c ] ; 3 uses
-  %.sroa.8.0.i.i33 = phi i64 [ %i.l, %bb.d ], [ 0, %bb.c ] ; 2 uses
+  %.sroa.8.0.i.i33 = phi i64 [ %i.l, %bb.d ], [ 0, %bb.c ] ; 3 uses
   %i.k = getelementptr inbounds nuw i8, ptr %.sroa.0.01.i.i34, i64 24 ; 2 uses
   %i.l = add nuw nsw i64 %.sroa.8.0.i.i33, 1
   %i.m = getelementptr i8, ptr %.sroa.0.01.i.i34, i64 8
@@ -273,6 +273,8 @@ _RINvMs_NtNtNtCs1xwejQucwHj_5alloc11collections5btree6searchINtNtB7_4node7NodeRe
   ret ptr %.sroa.0.0
 
 _RINvMs_NtNtNtCs1xwejQucwHj_5alloc11collections5btree6searchINtNtB7_4node7NodeRefNtNtBY_6marker5ImmutNtNtCslLGyqsphxMB_10widestring9utfstring11Utf32StringNtNtB7_7set_val9SetValZSTNtB1i_14LeafOrInternalE11search_treeNtNtB1E_6utfstr8Utf32StrECs8frGy5WneL6_4fish.exit: ; preds = %_RNvXs1w_NtCslLGyqsphxMB_10widestring6utfstrNtB6_8Utf32StrNtNtCs3oUPovFnLWP_4core3cmp3Ord3cmp.exit.i.i
+  %3 = icmp samesign ult i64 %.sroa.8.0.i.i33, 11
+  tail call void @llvm.assume(i1 %3)
   %i.aa = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i, i64 276
   br label %_RINvMs_NtNtNtCs1xwejQucwHj_5alloc11collections5btree6searchINtNtB7_4node7NodeRefNtNtBY_6marker5ImmutNtNtCslLGyqsphxMB_10widestring9utfstring11Utf32StringNtNtB7_7set_val9SetValZSTNtB1i_14LeafOrInternalE11search_treeNtNtB1E_6utfstr8Utf32StrECs8frGy5WneL6_4fish.exit.thread
 }

@@ -202,7 +202,7 @@ bb.a:
   %.sroa.8.i = alloca [7 x i8], align 1           ; 4 uses
   %.sroa.10.i = alloca [32 x i8], align 8         ; 4 uses
   %i.a = alloca [56 x i8], align 8                ; 8 uses
-  %i.b = alloca [56 x i8], align 8                ; 4 uses
+  %i.b = alloca [56 x i8], align 8                ; 5 uses
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.c, %bb.a
@@ -211,10 +211,10 @@ bb.b:                                             ; preds = %bb.c, %bb.a
   call void @"_ZN80_$LT$std..path..Components$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17ha54128b69019ea90E"(ptr noalias noundef nonnull sret([56 x i8]) align 8 captures(address) dereferenceable(56) %i.b, ptr noalias noundef nonnull align 8 dereferenceable(64) %1), !noalias !413
   %i.c = load i8, ptr %i.b, align 8, !range !20, !noalias !414, !noundef !6
   %cond = icmp eq i8 %i.c, 10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !412
   br i1 %cond, label %bb.m, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !412
   %i.d = add i64 %.sroa.01.0.i.i.i, -1            ; 2 uses
   %i.e = icmp eq i64 %i.d, 0
   br i1 %i.e, label %bb.d, label %bb.b
@@ -292,6 +292,7 @@ bb.l:                                             ; preds = %bb.k, %bb.j, %bb.i,
   br label %bb.n
 
 bb.m:                                             ; preds = %bb.b
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !412
   store i8 10, ptr %0, align 8
   br label %bb.n
 
@@ -554,10 +555,11 @@ bb.z:                                             ; preds = %"_ZN4core4iter6trai
   %i.ak = load i8, ptr %i.a, align 8, !range !20, !noalias !502, !noundef !6
   %cond = icmp eq i8 %i.ak, 10
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !500
+  %. = select i1 %cond, i1 true, i1 false
   br label %"_ZN71_$LT$A$u20$as$u20$core..iter..traits..iterator..SpecIterEq$LT$B$GT$$GT$12spec_iter_eq17h45164f9bc71fc8d8E.exit"
 
-"_ZN71_$LT$A$u20$as$u20$core..iter..traits..iterator..SpecIterEq$LT$B$GT$$GT$12spec_iter_eq17h45164f9bc71fc8d8E.exit": ; preds = %bb.o, %bb.r, %bb.t, %.split32.i.i.i.i.i.i.i, %bb.u, %"_ZN4core3cmp5impls69_$LT$impl$u20$core..cmp..PartialEq$LT$$RF$B$GT$$u20$for$u20$$RF$A$GT$2eq17h6cae244017f4e7b2E.exit28.i.i.i.i.i.i.i.i.i.i.i", %.split36.i.i.i.i.i.i.i, %bb.v, %.split38.i.i.i.i.i.i.i, %bb.w, %"_ZN4core3cmp5impls69_$LT$impl$u20$core..cmp..PartialEq$LT$$RF$B$GT$$u20$for$u20$$RF$A$GT$2eq17h6cae244017f4e7b2E.exit36.i.i.i.i.i.i.i.i.i.i.i", %.split34.i.i.i.i.i.i.i, %.split.i.i.i.i.i.i.i, %bb.x, %.split40.i.i.i.i.i.i.i, %"_ZN4core4iter6traits8iterator8Iterator5eq_by7compare28_$u7b$$u7b$closure$u7d$$u7d$17h7e786b2d869b1a1dE.exit.i.i.i.i.i.i.i", %.loopexit.i.i.i, %bb.y
-  %i.al = phi i1 [ false, %bb.y ], [ %cond, %.loopexit.i.i.i ], [ false, %"_ZN4core4iter6traits8iterator8Iterator5eq_by7compare28_$u7b$$u7b$closure$u7d$$u7d$17h7e786b2d869b1a1dE.exit.i.i.i.i.i.i.i" ], [ false, %.split40.i.i.i.i.i.i.i ], [ false, %bb.x ], [ false, %.split.i.i.i.i.i.i.i ], [ false, %.split34.i.i.i.i.i.i.i ], [ false, %"_ZN4core3cmp5impls69_$LT$impl$u20$core..cmp..PartialEq$LT$$RF$B$GT$$u20$for$u20$$RF$A$GT$2eq17h6cae244017f4e7b2E.exit36.i.i.i.i.i.i.i.i.i.i.i" ], [ false, %bb.w ], [ false, %.split38.i.i.i.i.i.i.i ], [ false, %bb.v ], [ false, %.split36.i.i.i.i.i.i.i ], [ false, %"_ZN4core3cmp5impls69_$LT$impl$u20$core..cmp..PartialEq$LT$$RF$B$GT$$u20$for$u20$$RF$A$GT$2eq17h6cae244017f4e7b2E.exit28.i.i.i.i.i.i.i.i.i.i.i" ], [ false, %bb.u ], [ false, %.split32.i.i.i.i.i.i.i ], [ false, %bb.t ], [ false, %bb.r ], [ false, %bb.o ]
+"_ZN71_$LT$A$u20$as$u20$core..iter..traits..iterator..SpecIterEq$LT$B$GT$$GT$12spec_iter_eq17h45164f9bc71fc8d8E.exit": ; preds = %.loopexit.i.i.i, %bb.o, %bb.r, %bb.t, %.split32.i.i.i.i.i.i.i, %bb.u, %"_ZN4core3cmp5impls69_$LT$impl$u20$core..cmp..PartialEq$LT$$RF$B$GT$$u20$for$u20$$RF$A$GT$2eq17h6cae244017f4e7b2E.exit28.i.i.i.i.i.i.i.i.i.i.i", %.split36.i.i.i.i.i.i.i, %bb.v, %.split38.i.i.i.i.i.i.i, %bb.w, %"_ZN4core3cmp5impls69_$LT$impl$u20$core..cmp..PartialEq$LT$$RF$B$GT$$u20$for$u20$$RF$A$GT$2eq17h6cae244017f4e7b2E.exit36.i.i.i.i.i.i.i.i.i.i.i", %.split34.i.i.i.i.i.i.i, %.split.i.i.i.i.i.i.i, %bb.x, %.split40.i.i.i.i.i.i.i, %"_ZN4core4iter6traits8iterator8Iterator5eq_by7compare28_$u7b$$u7b$closure$u7d$$u7d$17h7e786b2d869b1a1dE.exit.i.i.i.i.i.i.i", %bb.y
+  %i.al = phi i1 [ false, %bb.y ], [ false, %bb.o ], [ %., %.loopexit.i.i.i ], [ false, %"_ZN4core4iter6traits8iterator8Iterator5eq_by7compare28_$u7b$$u7b$closure$u7d$$u7d$17h7e786b2d869b1a1dE.exit.i.i.i.i.i.i.i" ], [ false, %.split40.i.i.i.i.i.i.i ], [ false, %bb.x ], [ false, %.split.i.i.i.i.i.i.i ], [ false, %.split34.i.i.i.i.i.i.i ], [ false, %"_ZN4core3cmp5impls69_$LT$impl$u20$core..cmp..PartialEq$LT$$RF$B$GT$$u20$for$u20$$RF$A$GT$2eq17h6cae244017f4e7b2E.exit36.i.i.i.i.i.i.i.i.i.i.i" ], [ false, %bb.w ], [ false, %.split38.i.i.i.i.i.i.i ], [ false, %bb.v ], [ false, %.split36.i.i.i.i.i.i.i ], [ false, %"_ZN4core3cmp5impls69_$LT$impl$u20$core..cmp..PartialEq$LT$$RF$B$GT$$u20$for$u20$$RF$A$GT$2eq17h6cae244017f4e7b2E.exit28.i.i.i.i.i.i.i.i.i.i.i" ], [ false, %bb.u ], [ false, %.split32.i.i.i.i.i.i.i ], [ false, %bb.t ], [ false, %bb.r ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
   ret i1 %i.al

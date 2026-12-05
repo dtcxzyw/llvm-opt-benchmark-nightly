@@ -204,6 +204,7 @@ vector.ph:                                        ; preds = %SUNStlVector_SUNHas
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 3 uses
+  %vec.ind = phi <2 x i64> [ <i64 0, i64 1>, %vector.ph ], [ %vec.ind.next, %vector.body ]
   %i.o = getelementptr inbounds nuw [8 x i8], ptr %i.l, i64 %index ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 16
   %wide.load = load <2 x ptr>, ptr %i.o, align 8, !tbaa !20
@@ -213,6 +214,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <2 x ptr> %wide.load, ptr %i.q, align 8, !tbaa !20
   store <2 x ptr> %wide.load25, ptr %i.r, align 8, !tbaa !20
   %index.next = add nuw i64 %index, 4             ; 2 uses
+  %vec.ind.next = add nuw <2 x i64> %vec.ind, splat (i64 4)
   %i.s = icmp eq i64 %index.next, %n.vec
   br i1 %i.s, label %middle.block, label %vector.body, !llvm.loop !34
 

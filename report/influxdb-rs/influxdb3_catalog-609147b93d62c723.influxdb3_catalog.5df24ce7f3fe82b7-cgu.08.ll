@@ -205,11 +205,11 @@ bb.n:                                             ; preds = %bb.m
   br i1 %i.ca, label %bb.o, label %.loopexit
 
 bb.o:                                             ; preds = %bb.n, %.split.i.i.i, %bb.l
+  %3 = getelementptr inbounds nuw i8, ptr %i.j, i64 %i.bv
   %i.cb = icmp samesign eq i64 %i.bv, %i.l
   br i1 %i.cb, label %.loopexit119.thread, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  %3 = getelementptr inbounds nuw i8, ptr %i.j, i64 %i.bv
   %i.cc = load i8, ptr %3, align 1, !noalias !143, !noundef !53 ; 3 uses
   %i.cd = icmp sgt i8 %i.cc, -1
   br i1 %i.cd, label %.loopexit119.thread, label %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs844E4pPEVZX_17influxdb3_catalog.exit12.i.i.i
@@ -612,11 +612,14 @@ _RNvMs1_NtNtNtCs844E4pPEVZX_17influxdb3_catalog3log8versions2v4NtB5_12CatalogBat
   %i.ei = getelementptr inbounds nuw i8, ptr %i.dw, i64 8
   store ptr inttoptr (i64 39 to ptr), ptr %i.ei, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.dv)
-  %.val208 = load i64, ptr %2, align 8, !range !81, !noundef !53
+  %.val208 = load i64, ptr %2, align 8, !range !81, !noundef !53 ; 2 uses
   %i.ej = getelementptr inbounds nuw i8, ptr %2, i64 24
   %.val209 = load i64, ptr %i.ej, align 8
-  %5 = icmp sgt i64 %.val208, -1
-  %.sroa.0.0.i = select i1 %5, i64 1, i64 %.val209
+  %5 = xor i64 %.val208, -9223372036854775808
+  %6 = icmp slt i64 %.val208, 0
+  %7 = select i1 %6, i64 %5, i64 6
+  %8 = icmp eq i64 %7, 6
+  %.sroa.0.0.i = select i1 %8, i64 1, i64 %.val209
   store i64 %.sroa.0.0.i, ptr %i.dv, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.du)
   %i.ek = getelementptr inbounds nuw i8, ptr %1, i64 752
@@ -752,11 +755,14 @@ _RNvMs1_NtNtNtCs844E4pPEVZX_17influxdb3_catalog3log8versions2v4NtB5_12CatalogBat
   %i.ge = getelementptr inbounds nuw i8, ptr %i.dp, i64 8
   store ptr inttoptr (i64 39 to ptr), ptr %i.ge, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.do)
-  %.val206 = load i64, ptr %2, align 8, !range !81, !noundef !53
+  %.val206 = load i64, ptr %2, align 8, !range !81, !noundef !53 ; 2 uses
   %i.gf = getelementptr inbounds nuw i8, ptr %2, i64 24
   %.val207 = load i64, ptr %i.gf, align 8
-  %6 = icmp sgt i64 %.val206, -1
-  %.sroa.0.0.i216 = select i1 %6, i64 1, i64 %.val207
+  %9 = xor i64 %.val206, -9223372036854775808
+  %10 = icmp slt i64 %.val206, 0
+  %11 = select i1 %10, i64 %9, i64 6
+  %12 = icmp eq i64 %11, 6
+  %.sroa.0.0.i216 = select i1 %12, i64 1, i64 %.val207
   store i64 %.sroa.0.0.i216, ptr %i.do, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.dn)
   %i.gg = getelementptr inbounds nuw i8, ptr %1, i64 752

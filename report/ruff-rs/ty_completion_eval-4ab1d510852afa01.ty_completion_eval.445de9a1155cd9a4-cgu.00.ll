@@ -204,7 +204,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECs
   br label %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr8as_slice.exit42
 
 _RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr8as_slice.exit42: ; preds = %bb.t, %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr8as_slice.exit46, %bb.s, %bb.x, %bb.q, %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr8as_slice.exit36, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECs5RUJIcrgHnQ_18ty_completion_eval.exit38
-  %.sroa.0.0 = phi i1 [ true, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECs5RUJIcrgHnQ_18ty_completion_eval.exit38 ], [ false, %bb.q ], [ false, %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr8as_slice.exit36 ], [ %i.bh, %bb.x ], [ false, %bb.s ], [ false, %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr8as_slice.exit46 ], [ %.not30, %bb.t ]
+  %.sroa.0.0 = phi i1 [ true, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECs5RUJIcrgHnQ_18ty_completion_eval.exit38 ], [ false, %bb.q ], [ false, %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr8as_slice.exit36 ], [ %i.bh, %bb.x ], [ false, %bb.s ], [ false, %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr8as_slice.exit46 ], [ %spec.select, %bb.t ]
   ret i1 %.sroa.0.0
 
 bb.q:                                             ; preds = %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr8as_slice.exit36
@@ -234,6 +234,7 @@ bb.t:                                             ; preds = %bb.r
   %i.aw = getelementptr inbounds nuw i8, ptr %1, i64 168
   %i.ax = load ptr, ptr %i.aw, align 8, !align !19, !noundef !8
   %.not30 = icmp eq ptr %i.ax, null
+  %spec.select = select i1 %.not30, i1 true, i1 false
   br label %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr8as_slice.exit42
 
 bb.u:                                             ; preds = %bb.s

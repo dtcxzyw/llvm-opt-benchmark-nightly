@@ -205,7 +205,7 @@ bb.bd:                                            ; preds = %.lr.ph1529
 
 .lr.ph1529:                                       ; preds = %.lr.ph1529.preheader, %bb.bd
   %.sroa.03.0.i.i.i.i.i.i1528 = phi ptr [ %i.mr, %bb.bd ], [ %i.ml, %.lr.ph1529.preheader ] ; 3 uses
-  %.sroa.8.0.i.i.i.i.i.i1527 = phi i64 [ %i.ms, %bb.bd ], [ 0, %.lr.ph1529.preheader ] ; 2 uses
+  %.sroa.8.0.i.i.i.i.i.i1527 = phi i64 [ %i.ms, %bb.bd ], [ 0, %.lr.ph1529.preheader ] ; 3 uses
   %i.mu = getelementptr i8, ptr %.sroa.03.0.i.i.i.i.i.i1528, i64 8
   %.val7.i.i.i.i.i.i = load ptr, ptr %i.mu, align 8, !noalias !28139, !nonnull !142, !noundef !142
   %i.mv = getelementptr i8, ptr %.sroa.03.0.i.i.i.i.i.i1528, i64 16
@@ -219,7 +219,7 @@ bb.bd:                                            ; preds = %.lr.ph1529
   %i.na = call noundef range(i8 -1, 2) i8 @llvm.scmp.i8.i64(i64 %spec.store.select.i.i.i.i.i.i.i.i.i, i64 0)
   switch i8 %i.na, label %bb.be [
     i8 -1, label %._crit_edge1530
-    i8 0, label %"_ZN5alloc11collections5btree3map25BTreeMap$LT$K$C$V$C$A$GT$12contains_key17h4769dda9f9425335E.exit.i.i.a"
+    i8 0, label %"_ZN5alloc11collections5btree3map25BTreeMap$LT$K$C$V$C$A$GT$12contains_key17h4769dda9f9425335E.exit.i.i"
     i8 1, label %bb.bd
   ]
 
@@ -239,6 +239,11 @@ bb.bf:                                            ; preds = %._crit_edge1530
   %i.nf = load ptr, ptr %i.ne, align 8, !noalias !28141, !nonnull !142, !noundef !142
   %i.ng = add i64 %.sroa.3.0.i.i.i.i.i, -1
   br label %.preheader.i.i.i.i
+
+"_ZN5alloc11collections5btree3map25BTreeMap$LT$K$C$V$C$A$GT$12contains_key17h4769dda9f9425335E.exit.i.i": ; preds = %.lr.ph1529
+  %2 = icmp samesign ult i64 %.sroa.8.0.i.i.i.i.i.i1527, 11
+  call void @llvm.assume(i1 %2)
+  br label %"_ZN5alloc11collections5btree3map25BTreeMap$LT$K$C$V$C$A$GT$12contains_key17h4769dda9f9425335E.exit.i.i.a"
 
 .loopexit.i.i:                                    ; preds = %._crit_edge1530, %bb.bc
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ds), !noalias !28130
@@ -370,9 +375,9 @@ bb.bn:                                            ; preds = %bb.bh
   %.val.i.pre.i.i = load i64, ptr %i.mg, align 8, !alias.scope !28156, !noalias !28130
   br label %"_ZN5alloc11collections5btree3map25BTreeMap$LT$K$C$V$C$A$GT$12contains_key17h4769dda9f9425335E.exit.i.i.a"
 
-"_ZN5alloc11collections5btree3map25BTreeMap$LT$K$C$V$C$A$GT$12contains_key17h4769dda9f9425335E.exit.i.i.a": ; preds = %.lr.ph1529, %bb.bn
-  %.val.i.i.i = phi i64 [ %.val.i.pre.i.i, %bb.bn ], [ %i.mc, %.lr.ph1529 ] ; 2 uses
-  %.sroa.015.0.i.i = phi ptr [ %i.nr, %bb.bn ], [ null, %.lr.ph1529 ] ; 2 uses
+"_ZN5alloc11collections5btree3map25BTreeMap$LT$K$C$V$C$A$GT$12contains_key17h4769dda9f9425335E.exit.i.i.a": ; preds = %bb.bn, %"_ZN5alloc11collections5btree3map25BTreeMap$LT$K$C$V$C$A$GT$12contains_key17h4769dda9f9425335E.exit.i.i"
+  %.val.i.i.i = phi i64 [ %.val.i.pre.i.i, %bb.bn ], [ %i.mc, %"_ZN5alloc11collections5btree3map25BTreeMap$LT$K$C$V$C$A$GT$12contains_key17h4769dda9f9425335E.exit.i.i" ] ; 2 uses
+  %.sroa.015.0.i.i = phi ptr [ %i.nr, %bb.bn ], [ null, %"_ZN5alloc11collections5btree3map25BTreeMap$LT$K$C$V$C$A$GT$12contains_key17h4769dda9f9425335E.exit.i.i" ] ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !28156)
   %i.oi = icmp eq i64 %.val.i.i.i, 0
   br i1 %i.oi, label %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h43d28d9852fe4649E.exit.i.i", label %bb.bo
@@ -775,11 +780,11 @@ bb.v:                                             ; preds = %bb.u
   br i1 %i.hg, label %bb.w, label %.invoke1283
 
 bb.w:                                             ; preds = %bb.v, %.split.i.i.i.i, %bb.t
+  %3 = getelementptr inbounds nuw i8, ptr %i.ew, i64 %i.hb
   %i.hh = icmp samesign eq i64 %i.hb, %i.ex
   br i1 %i.hh, label %.loopexit, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
-  %3 = getelementptr inbounds nuw i8, ptr %i.ew, i64 %i.hb
   %i.hi = load i8, ptr %3, align 1, !noalias !36412, !noundef !142 ; 3 uses
   %i.hj = icmp sgt i8 %i.hi, -1
   br i1 %i.hj, label %.loopexit, label %"_ZN91_$LT$core..slice..iter..Iter$LT$T$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h7a2781a5f7381f4aE.exit12.i.i.i.i"
@@ -1182,12 +1187,14 @@ bb.m:                                             ; preds = %"_ZN79_$LT$serde_js
 
 .lr.ph.i.i.i.i.us.i.i.us.i.i.i.i:                 ; preds = %"_ZN5alloc11collections5btree8navigate39LazyLeafRange$LT$BorrowType$C$K$C$V$GT$10init_front17h0eced8dc6afe390fE.exit.i.us.i.i.us.i.i.i.i", %bb.n
   %.sroa.0.038.i.i.i.i.us.i.i.us.i.i.i.i = phi ptr [ %i.bt, %bb.n ], [ %.sroa.05.0.copyload.i.i.us.i.i.us.i.i.i.i, %"_ZN5alloc11collections5btree8navigate39LazyLeafRange$LT$BorrowType$C$K$C$V$GT$10init_front17h0eced8dc6afe390fE.exit.i.us.i.i.us.i.i.i.i" ] ; 2 uses
+  %.sroa.5.037.i.i.i.i.us.i.i.us.i.i.i.i = phi i64 [ %2, %bb.n ], [ 0, %"_ZN5alloc11collections5btree8navigate39LazyLeafRange$LT$BorrowType$C$K$C$V$GT$10init_front17h0eced8dc6afe390fE.exit.i.us.i.i.us.i.i.i.i" ]
   %i.bs = getelementptr inbounds nuw i8, ptr %.sroa.0.038.i.i.i.i.us.i.i.us.i.i.i.i, i64 880
   %i.bt = load ptr, ptr %i.bs, align 8, !noalias !49792, !noundef !142 ; 3 uses
   %.not.i.i.i.i.i.us.i.i.us.i.i.i.i = icmp eq ptr %i.bt, null
   br i1 %.not.i.i.i.i.i.us.i.i.us.i.i.i.i, label %.split.us.i.i.i.i.i.i, label %bb.n
 
 bb.n:                                             ; preds = %.lr.ph.i.i.i.i.us.i.i.us.i.i.i.i
+  %2 = add i64 %.sroa.5.037.i.i.i.i.us.i.i.us.i.i.i.i, 1
   %i.bu = getelementptr inbounds nuw i8, ptr %.sroa.0.038.i.i.i.i.us.i.i.us.i.i.i.i, i64 1152
   %i.bv = load i16, ptr %i.bu, align 8, !noalias !49792
   %i.bw = getelementptr inbounds nuw i8, ptr %i.bt, i64 1154

@@ -204,7 +204,8 @@ bb.t:                                             ; preds = %bb.s
   br i1 %i.bt, label %_ZNSt6vectorIPN10duckdb_re26RegexpESaIS2_EE6resizeEm.exit.thread, label %bb.u
 
 bb.u:                                             ; preds = %.loopexit
-  %i.bu = icmp ult i64 %i.bs, 9
+  %2 = ashr exact i64 %i.bs, 3
+  %i.bu = icmp ult i64 %2, 2
   br i1 %i.bu, label %bb.v, label %bb.w
 
 bb.v:                                             ; preds = %bb.u

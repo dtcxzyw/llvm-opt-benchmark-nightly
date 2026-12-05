@@ -205,7 +205,7 @@ bb.a:
   %i.be = alloca [16 x i8], align 8               ; 5 uses
   %i.bf = alloca [48 x i8], align 8               ; 27 uses
   %i.bg = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 8 uses
-  %i.bh = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 14 uses
+  %i.bh = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 15 uses
   %i.bi = load i64, ptr %i.bh, align 8, !noundef !15
   %i.bj = icmp eq i64 %i.bi, 1
   br i1 %i.bj, label %bb.b, label %bb.c, !prof !22
@@ -525,7 +525,8 @@ bb.ba:                                            ; preds = %.lr.ph.split.i.i
   br i1 %i.di, label %.thread.i, label %bb.bb
 
 bb.bb:                                            ; preds = %bb.ba
-  %i.dj = add i64 %i.dh, -1
+  %i.dj = add i64 %i.dh, -1                       ; 2 uses
+  store i64 %i.dj, ptr %i.bh, align 8, !alias.scope !3979
   br label %bb.bf
 
 bb.bc:                                            ; preds = %bb.az
@@ -549,12 +550,12 @@ bb.bd:                                            ; preds = %.split.us.i.i
   br i1 %i.ds, label %.thread.i, label %bb.be
 
 bb.be:                                            ; preds = %bb.bd
-  %i.dt = add i64 %i.dn, -2
+  %i.dt = add i64 %i.dn, -2                       ; 2 uses
+  store i64 %i.dt, ptr %i.bh, align 8, !alias.scope !3979
   br label %bb.bf
 
 bb.bf:                                            ; preds = %bb.be, %bb.bb
-  %storemerge = phi i64 [ %i.dt, %bb.be ], [ %i.dj, %bb.bb ] ; 4 uses
-  store i64 %storemerge, ptr %i.bh, align 8, !alias.scope !3979
+  %storemerge = phi i64 [ %i.dj, %bb.bb ], [ %i.dt, %bb.be ] ; 3 uses
   %i.du = icmp ult i64 %storemerge, 2
   br i1 %i.du, label %.thread.i, label %bb.bg, !prof !48
 

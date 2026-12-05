@@ -204,7 +204,7 @@ bb.a:
   tail call void @_ZN7AstNodeC2E6VNTypeP8FileLine(ptr noundef nonnull align 8 dereferenceable(200) %0, i16 287, ptr noundef %1)
   store ptr getelementptr inbounds nuw inrange(-16, 384) (i8, ptr @_ZTV12AstNodeCCall, i64 16), ptr %0, align 8, !tbaa !138
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 152 ; 3 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 5 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 6 uses
   store ptr %i.b, ptr %i.a, align 8, !tbaa !103
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 160
   store i64 0, ptr %i.c, align 8, !tbaa !104
@@ -227,16 +227,14 @@ bb.c:                                             ; preds = %bb.b
   %i.h = icmp eq ptr %i.g, %i.b
   br i1 %i.h, label %common.resume, label %common.resume.sink.split
 
-common.resume.sink.split:                         ; preds = %bb.c, %bb.k
-  %.sink = phi ptr [ %i.w, %bb.k ], [ %i.g, %bb.c ]
-  %common.resume.op.ph = phi { ptr, i32 } [ %i.v, %bb.k ], [ %i.f, %bb.c ]
+common.resume.sink.split:                         ; preds = %bb.c
   %i.i = load i64, ptr %i.b, align 8, !tbaa !105
   %i.j = add i64 %i.i, 1
-  tail call void @_ZdlPvm(ptr noundef %.sink, i64 noundef %i.j) #26
+  tail call void @_ZdlPvm(ptr noundef %i.g, i64 noundef %i.j) #26
   br label %common.resume
 
-common.resume:                                    ; preds = %common.resume.sink.split, %bb.k, %bb.c
-  %common.resume.op = phi { ptr, i32 } [ %i.f, %bb.c ], [ %i.v, %bb.k ], [ %common.resume.op.ph, %common.resume.sink.split ]
+common.resume:                                    ; preds = %bb.k, %bb.c, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i6, %common.resume.sink.split
+  %common.resume.op = phi { ptr, i32 } [ %i.v, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i6 ], [ %i.f, %common.resume.sink.split ], [ %i.f, %bb.c ], [ %i.v, %bb.k ]
   resume { ptr, i32 } %common.resume.op
 
 _ZN12AstNodeCCallC2E6VNTypeP8FileLineP8AstCFuncP11AstNodeExpr.exit: ; preds = %bb.a, %bb.b
@@ -294,7 +292,13 @@ bb.k:                                             ; preds = %bb.i, %_ZStlsISt11c
   store ptr getelementptr inbounds nuw inrange(-16, 384) (i8, ptr @_ZTV12AstNodeCCall, i64 16), ptr %0, align 8, !tbaa !138
   %i.w = load ptr, ptr %i.a, align 8, !tbaa !106  ; 2 uses
   %i.x = icmp eq ptr %i.w, %i.b
-  br i1 %i.x, label %common.resume, label %common.resume.sink.split
+  br i1 %i.x, label %common.resume, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i6
+
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i6: ; preds = %bb.k
+  %4 = load i64, ptr %i.b, align 8, !tbaa !105
+  %5 = add i64 %4, 1
+  tail call void @_ZdlPvm(ptr noundef %i.w, i64 noundef %5) #26
+  br label %common.resume
 
 bb.l:                                             ; preds = %_ZN16VSelfPointerTextC2ENS_5EmptyE.exit
   ret void

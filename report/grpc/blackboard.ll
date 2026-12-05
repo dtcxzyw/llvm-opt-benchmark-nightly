@@ -202,13 +202,15 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   store ptr null, ptr %i.ae, align 8, !tbaa !24
   %.sroa.2.0..sroa_idx.i51 = getelementptr inbounds nuw i8, ptr %6, i64 8
   %.sroa.2.0.copyload.i52 = load ptr, ptr %.sroa.2.0..sroa_idx.i51, align 8
+  %8 = getelementptr inbounds nuw i8, ptr %.sroa.2.0.copyload.i52, i64 48
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #20
   br label %_ZNSt4pairIN9grpc_core14UniqueTypeNameENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEED2Ev.exit
 
 bb.g:                                             ; preds = %.noexc19
   %.pre41 = load ptr, ptr %i.c, align 8, !tbaa !19 ; 2 uses
   %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %6, i64 8
-  %.sroa.2.0.copyload.i = load ptr, ptr %.sroa.2.0..sroa_idx.i, align 8 ; 2 uses
+  %.sroa.2.0.copyload.i = load ptr, ptr %.sroa.2.0..sroa_idx.i, align 8
+  %9 = getelementptr inbounds nuw i8, ptr %.sroa.2.0.copyload.i, i64 48 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #20
   %i.af = icmp eq ptr %.pre41, %i.d
   br i1 %i.af, label %_ZNSt4pairIN9grpc_core14UniqueTypeNameENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEED2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
@@ -220,10 +222,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   br label %_ZNSt4pairIN9grpc_core14UniqueTypeNameENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEED2Ev.exit
 
 _ZNSt4pairIN9grpc_core14UniqueTypeNameENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEED2Ev.exit: ; preds = %bb.g, %.thread50, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
-  %.sroa.2.0.copyload.i.pn = phi ptr [ %.sroa.2.0.copyload.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i ], [ %.sroa.2.0.copyload.i52, %.thread50 ], [ %.sroa.2.0.copyload.i, %bb.g ]
-  %8 = getelementptr inbounds nuw i8, ptr %.sroa.2.0.copyload.i.pn, i64 48 ; 3 uses
+  %.sroa.2.0.copyload.i.pn = phi ptr [ %9, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i ], [ %8, %.thread50 ], [ %9, %bb.g ] ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #20
-  %i.ai = load ptr, ptr %8, align 8, !tbaa !24    ; 3 uses
+  %i.ai = load ptr, ptr %.sroa.2.0.copyload.i.pn, align 8, !tbaa !24 ; 3 uses
   %.not = icmp eq ptr %i.ai, null
   br i1 %.not, label %_ZN9grpc_core13RefCountedPtrINS_10Blackboard5EntryEED2Ev.exit, label %bb.h
 
@@ -293,8 +294,8 @@ bb.m:                                             ; preds = %_ZN9grpc_core13RefC
   %i.ay = load ptr, ptr %0, align 8, !tbaa !29    ; 2 uses
   %i.az = getelementptr inbounds nuw i8, ptr %i.ay, i64 8
   %i.ba = atomicrmw add ptr %i.az, i64 1 monotonic, align 8, !noalias !72 ; 0 uses
-  %i.bb = load ptr, ptr %8, align 8, !tbaa !73    ; 4 uses
-  store ptr %i.ay, ptr %8, align 8, !tbaa !73
+  %i.bb = load ptr, ptr %.sroa.2.0.copyload.i.pn, align 8, !tbaa !73 ; 4 uses
+  store ptr %i.ay, ptr %.sroa.2.0.copyload.i.pn, align 8, !tbaa !73
   %.not.i.i = icmp eq ptr %i.bb, null
   br i1 %.not.i.i, label %bb.p, label %bb.n
 

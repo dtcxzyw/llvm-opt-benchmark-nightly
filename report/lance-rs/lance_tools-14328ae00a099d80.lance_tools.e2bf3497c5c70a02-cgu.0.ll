@@ -205,10 +205,10 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 264
   %i.b = load i64, ptr %i.a, align 8, !alias.scope !758, !noundef !27 ; 7 uses
   %i.c = icmp ugt i64 %i.b, 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   br i1 %i.c, label %bb.f, label %_RNvXsq_CsfnXyRYRFu3h_8smallvecINtB5_8SmallVecATINtNtNtCskTBvlRM5ILY_4moka6common10concurrent7KeyHashNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyEINtNtCscI6d9CVNmLh_4core6option6OptionNtNtNtBO_4time7instant7InstantEEj8_EINtNtNtB2v_3ops5index8IndexMutNtNtB3H_5range9RangeFullE9index_mutCsjsY2yM364a4_11lance_tools.exit.i
 
 _RNvXsq_CsfnXyRYRFu3h_8smallvecINtB5_8SmallVecATINtNtNtCskTBvlRM5ILY_4moka6common10concurrent7KeyHashNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyEINtNtCscI6d9CVNmLh_4core6option6OptionNtNtNtBO_4time7instant7InstantEEj8_EINtNtNtB2v_3ops5index8IndexMutNtNtB3H_5range9RangeFullE9index_mutCsjsY2yM364a4_11lance_tools.exit.i: ; preds = %bb.a
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.d = icmp eq i64 %i.b, 0
   br i1 %i.d, label %_RNvXsw_CsfnXyRYRFu3h_8smallvecINtB5_8SmallVecATINtNtNtCskTBvlRM5ILY_4moka6common10concurrent7KeyHashNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyEINtNtCscI6d9CVNmLh_4core6option6OptionNtNtNtBO_4time7instant7InstantEEj8_ENtNtNtB2v_3ops4drop4Drop4dropCsjsY2yM364a4_11lance_tools.exit, label %.lr.ph.i.i
 
@@ -273,9 +273,10 @@ bb.e:                                             ; preds = %bb.d
   unreachable
 
 bb.f:                                             ; preds = %bb.a
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.u = load ptr, ptr %i.t, align 8, !alias.scope !758, !nonnull !27, !noundef !27 ; 4 uses
-  %i.v = load i64, ptr %1, align 8, !alias.scope !758, !noundef !27 ; 4 uses
+  %i.v = load i64, ptr %2, align 8, !alias.scope !758, !noundef !27 ; 4 uses
   %i.w = icmp eq i64 %i.v, 0
   br i1 %i.w, label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc3vec3VecTINtNtNtCskTBvlRM5ILY_4moka6common10concurrent7KeyHashNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyEINtNtB4_6option6OptionNtNtNtB1e_4time7instant7InstantEEEECsjsY2yM364a4_11lance_tools.exit.i, label %.lr.ph.i.i.i.i
 
@@ -678,8 +679,8 @@ define internal fastcc void @_RNvMsd_CsfnXyRYRFu3h_8smallvecINtB5_8SmallVecATINt
 bb.a:
   %i.a = alloca [16 x i8], align 8                ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 264 ; 3 uses
-  %i.c = load i64, ptr %i.b, align 8, !alias.scope !13757, !noundef !27 ; 7 uses
-  %i.d = icmp ugt i64 %i.c, 8                     ; 3 uses
+  %i.c = load i64, ptr %i.b, align 8, !alias.scope !13757, !noundef !27 ; 5 uses
+  %i.d = icmp ugt i64 %i.c, 8                     ; 4 uses
   br i1 %i.d, label %_RNvMsd_CsfnXyRYRFu3h_8smallvecINtB5_8SmallVecATINtNtNtCskTBvlRM5ILY_4moka6common10concurrent7KeyHashNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyEINtNtCscI6d9CVNmLh_4core6option6OptionNtNtNtBO_4time7instant7InstantEEj8_E6tripleCsjsY2yM364a4_11lance_tools.exit, label %_RNvMsd_CsfnXyRYRFu3h_8smallvecINtB5_8SmallVecATINtNtNtCskTBvlRM5ILY_4moka6common10concurrent7KeyHashNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyEINtNtCscI6d9CVNmLh_4core6option6OptionNtNtNtBO_4time7instant7InstantEEj8_E6tripleCsjsY2yM364a4_11lance_tools.exit.thread
 
 _RNvMsd_CsfnXyRYRFu3h_8smallvecINtB5_8SmallVecATINtNtNtCskTBvlRM5ILY_4moka6common10concurrent7KeyHashNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyEINtNtCscI6d9CVNmLh_4core6option6OptionNtNtNtBO_4time7instant7InstantEEj8_E6tripleCsjsY2yM364a4_11lance_tools.exit: ; preds = %bb.a
@@ -707,7 +708,7 @@ _RNvMsd_CsfnXyRYRFu3h_8smallvecINtB5_8SmallVecATINtNtNtCskTBvlRM5ILY_4moka6commo
   %.pre = load i64, ptr %i.n, align 8
   %i.q = select i1 %i.d, i64 %.pre, i64 %i.c      ; 5 uses
   %.sink11.i.i = select i1 %i.d, ptr %i.p, ptr %i.n ; 4 uses
-  %.sink.i.i = tail call i64 @llvm.umax.i64(i64 %i.c, i64 8) ; 3 uses
+  %.sink.i.i = select i1 %i.d, i64 %i.c, i64 8    ; 5 uses
   %.not.i = icmp ult i64 %i.l, %i.q
   br i1 %.not.i, label %bb.b, label %bb.c, !prof !32
 
@@ -735,7 +736,7 @@ _RINvCsfnXyRYRFu3h_8smallvec12layout_arrayTINtNtNtCskTBvlRM5ILY_4moka6common10co
   br i1 %i.m, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %_RINvCsfnXyRYRFu3h_8smallvec12layout_arrayTINtNtNtCskTBvlRM5ILY_4moka6common10concurrent7KeyHashNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyEINtNtCscI6d9CVNmLh_4core6option6OptionNtNtNtBJ_4time7instant7InstantEEECsjsY2yM364a4_11lance_tools.exit.i
-  %or.cond67.i = icmp ult i64 %i.c, 288230376151711744
+  %or.cond67.i = icmp ult i64 %.sink.i.i, 288230376151711744
   br i1 %or.cond67.i, label %_RINvCsfnXyRYRFu3h_8smallvec12layout_arrayTINtNtNtCskTBvlRM5ILY_4moka6common10concurrent7KeyHashNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyEINtNtCscI6d9CVNmLh_4core6option6OptionNtNtNtBJ_4time7instant7InstantEEECsjsY2yM364a4_11lance_tools.exit48.i, label %bb.n, !prof !13760
 
 bb.h:                                             ; preds = %_RINvCsfnXyRYRFu3h_8smallvec12layout_arrayTINtNtNtCskTBvlRM5ILY_4moka6common10concurrent7KeyHashNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyEINtNtCscI6d9CVNmLh_4core6option6OptionNtNtNtBJ_4time7instant7InstantEEECsjsY2yM364a4_11lance_tools.exit.i
@@ -769,7 +770,7 @@ bb.k:                                             ; preds = %bb.e
   %i.z = shl nuw i64 %i.q, 5
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.n, ptr nonnull align 8 %.sink11.i.i, i64 %i.z, i1 false)
   store i64 %i.q, ptr %i.b, align 8, !alias.scope !13759
-  %or.cond.i.i = icmp ult i64 %i.c, 288230376151711744
+  %or.cond.i.i = icmp ult i64 %.sink.i.i, 288230376151711744
   br i1 %or.cond.i.i, label %_RINvCsfnXyRYRFu3h_8smallvec10deallocateTINtNtNtCskTBvlRM5ILY_4moka6common10concurrent7KeyHashNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyEINtNtCscI6d9CVNmLh_4core6option6OptionNtNtNtBH_4time7instant7InstantEEECsjsY2yM364a4_11lance_tools.exit.i, label %bb.l, !prof !13760
 
 bb.l:                                             ; preds = %bb.k
@@ -1172,11 +1173,11 @@ bb.o:                                             ; preds = %bb.n
   br i1 %i.bv, label %bb.p, label %.loopexit
 
 bb.p:                                             ; preds = %bb.o, %.split.i.i.i, %bb.m
+  %1 = getelementptr inbounds nuw i8, ptr %.val, i64 %i.bq
   %i.bw = icmp samesign eq i64 %i.bq, %.val1
   br i1 %i.bw, label %.loopexit19.thread, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  %1 = getelementptr inbounds nuw i8, ptr %.val, i64 %i.bq
   %i.bx = load i8, ptr %1, align 1, !noalias !14158, !noundef !27 ; 3 uses
   %i.by = icmp sgt i8 %i.bx, -1
   br i1 %i.by, label %.loopexit.i, label %_RNvXs2J_NtNtCscI6d9CVNmLh_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsjsY2yM364a4_11lance_tools.exit12.i.i.i

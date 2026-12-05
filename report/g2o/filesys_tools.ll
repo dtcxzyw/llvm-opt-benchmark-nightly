@@ -205,17 +205,14 @@ bb.h:                                             ; preds = %_ZNSt7__cxx1112basi
   %i.ad = icmp eq ptr %i.ac, %i.p
   br i1 %i.ad, label %common.resume, label %common.resume.sink.split
 
-common.resume.sink.split:                         ; preds = %bb.p, %bb.h
-  %.sink31.in = phi ptr [ %i.p, %bb.h ], [ %i.az, %bb.p ]
-  %.sink = phi ptr [ %i.ac, %bb.h ], [ %i.bo, %bb.p ]
-  %common.resume.op.ph = phi { ptr, i32 } [ %i.ab, %bb.h ], [ %i.bn, %bb.p ]
-  %.sink31 = load i64, ptr %.sink31.in, align 8, !tbaa !21
+common.resume.sink.split:                         ; preds = %bb.h
+  %.sink31 = load i64, ptr %i.p, align 8, !tbaa !21
   %i.ae = add i64 %.sink31, 1
-  call void @_ZdlPvm(ptr noundef %.sink, i64 noundef %i.ae) #20
+  call void @_ZdlPvm(ptr noundef %i.ac, i64 noundef %i.ae) #20
   br label %common.resume
 
-common.resume:                                    ; preds = %common.resume.sink.split, %bb.p, %bb.h
-  %common.resume.op = phi { ptr, i32 } [ %i.ab, %bb.h ], [ %i.bn, %bb.p ], [ %common.resume.op.ph, %common.resume.sink.split ]
+common.resume:                                    ; preds = %bb.p, %bb.h, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i4, %common.resume.sink.split
+  %common.resume.op = phi { ptr, i32 } [ %i.ab, %bb.h ], [ %i.ab, %common.resume.sink.split ], [ %i.bn, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i4 ], [ %i.bn, %bb.p ]
   resume { ptr, i32 } %common.resume.op
 
 bb.i:                                             ; preds = %bb.d
@@ -319,7 +316,13 @@ bb.p:                                             ; preds = %_ZNSt7__cxx1112basi
           cleanup                                 ; 2 uses
   %i.bo = load ptr, ptr %0, align 8, !tbaa !17    ; 2 uses
   %i.bp = icmp eq ptr %i.bo, %i.az
-  br i1 %i.bp, label %common.resume, label %common.resume.sink.split
+  br i1 %i.bp, label %common.resume, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i4
+
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i4: ; preds = %bb.p
+  %2 = load i64, ptr %i.az, align 8, !tbaa !21
+  %3 = add i64 %2, 1
+  call void @_ZdlPvm(ptr noundef %i.bo, i64 noundef %3) #20
+  br label %common.resume
 
 _ZNSt10filesystem7__cxx114pathC2ERKS1_.exit8.thread: ; preds = %_ZNKSt10filesystem7__cxx114path3endEv.exit.thread, %bb.d
   %i.bq = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses

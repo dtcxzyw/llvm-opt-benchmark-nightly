@@ -205,7 +205,7 @@ bb.m:                                             ; preds = %"_ZN4core3ptr69drop
   %i.cb = phi ptr [ %i.am, %.split456 ], [ %.pre569, %bb.w ]
   %i.cc = phi i64 [ %i.ba, %.split456 ], [ %.pre568, %bb.w ]
   %i.cd = phi i64 [ %i.ao, %.split456 ], [ %.pre, %bb.w ] ; 2 uses
-  %.sroa.0.0 = phi ptr [ %1, %.split456 ], [ %.sroa.0.1, %bb.w ] ; 49 uses
+  %.sroa.0.0 = phi ptr [ %1, %.split456 ], [ %.sroa.0.1, %bb.w ] ; 50 uses
   %i.ce = getelementptr inbounds nuw i8, ptr %.sroa.0.0, i64 16 ; 4 uses
   %.sroa.0.0.i = call noundef i64 @llvm.umin.i64(i64 %i.cc, i64 %i.cd) ; 4 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !7016)
@@ -608,6 +608,7 @@ bb.cg:                                            ; preds = %bb.ce
 
 .body255:                                         ; preds = %bb.cd, %bb.cg
   %eh.lpad-body256 = phi { ptr, i32 } [ %i.hs, %bb.cg ], [ %i.hq, %bb.cd ]
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0) ]
   store i64 1, ptr %i.hj, align 8
   store ptr %i.ho, ptr %.sroa.4138.0..sroa_idx, align 8
   store i64 1, ptr %.sroa.5139.0..sroa_idx, align 8

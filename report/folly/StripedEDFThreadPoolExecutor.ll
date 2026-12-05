@@ -205,7 +205,7 @@ _ZN5folly3f146detail8F14TableINS1_21VectorContainerPolicyIPvNS_8FunctionIKFlvEEE
 _ZN5folly3f146detail8F14TableINS1_21VectorContainerPolicyIPvNS_8FunctionIKFlvEEEvvvSt17integral_constantIbLb1EEEEE16initializeChunksEPhmm.exit: ; preds = %_ZN5folly3f146detail8F14TableINS1_21VectorContainerPolicyIPvNS_8FunctionIKFlvEEEvvvSt17integral_constantIbLb1EEEEE16initializeChunksEPhmm.exit.loopexit.unr-lcssa, %.lr.ph.i.epil, %_ZN5folly3f146detail21VectorContainerPolicyIPvNS_8FunctionIKFlvEEEvvvSt17integral_constantIbLb1EEE12beforeRehashEmmmmRPh.exit
   %i.ca = trunc i64 %5 to i16
   %i.cb = getelementptr inbounds nuw i8, ptr %i.ag, i64 12
-  store i16 %i.ca, ptr %i.cb, align 1
+  store i16 %i.ca, ptr %i.cb, align 2
   store ptr %i.ag, ptr %i.k, align 8, !tbaa !1686
   %i.cc = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.cd = tail call range(i64 0, 65) i64 @llvm.cttz.i64(i64 %4, i1 true)
@@ -608,7 +608,8 @@ bb.c:                                             ; preds = %_ZSt10destroy_atISt
   %i.ae = trunc nuw i64 %.sroa.speculated.i.i.i to i8
   %i.af = insertelement <16 x i8> poison, i8 %i.ae, i64 0
   %i.ag = shufflevector <16 x i8> %i.af, <16 x i8> poison, <16 x i32> zeroinitializer
-  %i.ah = and i64 %i.j, 255
+  %i.ah = and i64 %i.j, 255                       ; 2 uses
+  %5 = shl nuw i64 1, %i.ah
   %notmask.i = shl nsw i64 -1, %i.ah
   %i.ai = xor i64 %notmask.i, -1
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -616,8 +617,9 @@ bb.c:                                             ; preds = %_ZSt10destroy_atISt
   br label %bb.d
 
 bb.d:                                             ; preds = %.loopexit, %bb.c
-  %.025.i.a = phi i64 [ %i.ab, %bb.c ], [ %i.bf, %.loopexit ] ; 2 uses
-  %i.al = and i64 %.025.i.a, %i.ai
+  %.025.i = phi i64 [ %i.ab, %bb.c ], [ %i.bf, %.loopexit ] ; 2 uses
+  %.025.i.a = phi i64 [ %5, %bb.c ], [ %6, %.loopexit ]
+  %i.al = and i64 %.025.i, %i.ai
   %i.am = shl nuw nsw i64 %i.al, 6
   %i.an = getelementptr inbounds nuw i8, ptr %i.ak, i64 %i.am ; 3 uses
   %i.ao = load <16 x i8>, ptr %i.an, align 16
@@ -654,7 +656,8 @@ bb.e:                                             ; preds = %.preheader, %.crite
   br i1 %.not46, label %.loopexit, label %bb.e, !llvm.loop !3720
 
 .loopexit:                                        ; preds = %.critedge.i, %bb.d
-  %i.bf = add i64 %i.ad, %.025.i.a
+  %6 = add i64 %.025.i.a, -1
+  %i.bf = add i64 %i.ad, %.025.i
   br label %bb.d, !llvm.loop !3721
 
 _ZNK5folly3f146detail8F14TableINS1_21VectorContainerPolicyIPvNS_8FunctionIKFlvEEEvvvSt17integral_constantIbLb1EEEEE8findImplINS1_26VectorContainerIndexSearchEEENS1_11F14ItemIterIPNS1_8F14ChunkIjEEEESt4pairImmERKT_NSB_8PrefetchE.exit: ; preds = %bb.e

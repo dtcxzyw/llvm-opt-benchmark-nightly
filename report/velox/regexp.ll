@@ -204,10 +204,12 @@ bb.t:                                             ; preds = %bb.s
   br i1 %i.bt, label %_ZNSt6vectorIPN3re26RegexpESaIS2_EE6resizeEm.exit.thread, label %bb.u
 
 bb.u:                                             ; preds = %.loopexit
-  %i.bu = icmp ult i64 %i.bs, 9
+  %2 = ashr exact i64 %i.bs, 3
+  %i.bu = icmp ult i64 %2, 2
   br i1 %i.bu, label %bb.v, label %bb.w
 
 bb.v:                                             ; preds = %bb.u
+  %3 = ptrtoint ptr %.sroa.28.2 to i64
   invoke void @_ZSt20__throw_length_errorPKc(ptr noundef nonnull @.str.6) #39
           to label %.noexc61 unwind label %.thread107
 
@@ -265,15 +267,15 @@ _ZNSt6vectorIPN3re26RegexpESaIS2_EE6resizeEm.exit: ; preds = %bb.w, %bb.t
   br i1 %.not.i.i.i57, label %_ZNSt6vectorIPN3re26RegexpESaIS2_EED2Ev.exit, label %.loopexit.split-lp._crit_edge
 
 .loopexit.split-lp._crit_edge:                    ; preds = %.loopexit.split-lp
+  %.pre175 = ptrtoint ptr %.sroa.28.4 to i64
   %.pre176 = ptrtoint ptr %.sroa.0.4 to i64
   br label %bb.x
 
 bb.x:                                             ; preds = %.loopexit.split-lp._crit_edge, %.thread107
   %.pre-phi177 = phi i64 [ %.pre176, %.loopexit.split-lp._crit_edge ], [ %i.br, %.thread107 ]
-  %.pre-phi.in = phi ptr [ %.sroa.28.4, %.loopexit.split-lp._crit_edge ], [ %.sroa.28.2, %.thread107 ]
+  %.pre-phi = phi i64 [ %.pre175, %.loopexit.split-lp._crit_edge ], [ %3, %.thread107 ]
   %i.cb = phi { ptr, i32 } [ %lpad.phi, %.loopexit.split-lp._crit_edge ], [ %i.bv, %.thread107 ]
   %.sroa.0.4111 = phi ptr [ %.sroa.0.4, %.loopexit.split-lp._crit_edge ], [ %.sroa.0.2, %.thread107 ]
-  %.pre-phi = ptrtoint ptr %.pre-phi.in to i64
   %i.cc = sub i64 %.pre-phi, %.pre-phi177
   tail call void @_ZdlPvm(ptr noundef nonnull %.sroa.0.4111, i64 noundef %i.cc) #36
   br label %_ZNSt6vectorIPN3re26RegexpESaIS2_EED2Ev.exit

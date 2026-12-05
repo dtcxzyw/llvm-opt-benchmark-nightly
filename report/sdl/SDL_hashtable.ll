@@ -32,7 +32,7 @@ bb.b:                                             ; preds = %bb.a
 
 CalculateHashBucketsFromEstimate.exit:            ; preds = %bb.a, %bb.b
   %.08.i = phi i32 [ %i.e, %bb.b ], [ 4, %bb.a ]  ; 2 uses
-  %i.f = tail call noalias dereferenceable_or_null(64) ptr @SDL_calloc_REAL(i64 noundef 1, i64 noundef 64) #9 ; 18 uses
+  %i.f = tail call noalias dereferenceable_or_null(64) ptr @SDL_calloc_REAL(i64 noundef 1, i64 noundef 64) #9 ; 19 uses
   %.not = icmp eq ptr %i.f, null
   br i1 %.not, label %bb.m, label %bb.c
 
@@ -111,6 +111,9 @@ bb.j:                                             ; preds = %bb.d, %bb.c
   br i1 %.not23, label %destroy_all.exit.i32, label %bb.l
 
 destroy_all.exit.i32:                             ; preds = %bb.j
+  %6 = getelementptr inbounds nuw i8, ptr %i.f, i64 32
+  %7 = load ptr, ptr %6, align 8
+  %.not.i.i26 = icmp eq ptr %7, null              ; 0 uses
   %i.af = load ptr, ptr %i.f, align 8             ; 2 uses
   %.not7.i33 = icmp eq ptr %i.af, null
   br i1 %.not7.i33, label %SDL_DestroyHashTable.exit34, label %bb.k

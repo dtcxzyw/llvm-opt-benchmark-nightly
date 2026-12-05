@@ -204,7 +204,8 @@ Vec_PtrFree.exit:                                 ; preds = %.critedge, %bb.p
   br label %.critedge2
 
 .lr.ph.preheader.i:                               ; preds = %bb.n
-  %.not.i52 = icmp ugt i64 %i.ah, 72057594037927935
+  %3 = lshr i64 %i.ah, 56
+  %.not.i52 = icmp ne i64 %3, 0
   tail call void @llvm.assume(i1 %.not.i52)
   %i.bc = getelementptr i8, ptr %1, i64 40
   %.val.i = load ptr, ptr %i.bc, align 8, !tbaa !35 ; 3 uses
@@ -216,6 +217,8 @@ Vec_PtrFree.exit:                                 ; preds = %.critedge, %bb.p
 
 .lr.ph.i:                                         ; preds = %.lr.ph.preheader.i, %.lr.ph.i
   %.0810.i62 = phi ptr [ %i.bg, %.lr.ph.i ], [ %.val.i, %.lr.ph.preheader.i ] ; 2 uses
+  %.011.i61 = phi i32 [ %4, %.lr.ph.i ], [ 0, %.lr.ph.preheader.i ]
+  %4 = add nuw nsw i32 %.011.i61, 1
   %i.bg = getelementptr inbounds nuw i8, ptr %.0810.i62, i64 24 ; 2 uses
   %i.bh = getelementptr inbounds nuw i8, ptr %.0810.i62, i64 28
   %i.bi = load i32, ptr %i.bh, align 4

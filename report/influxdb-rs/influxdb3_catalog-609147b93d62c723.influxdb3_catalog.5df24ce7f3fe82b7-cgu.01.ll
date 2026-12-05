@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.c, %bb.d
   %.sroa.0.03.i.i26 = phi ptr [ %i.j, %bb.d ], [ %i.d, %bb.c ] ; 2 uses
-  %.sroa.8.0.i.i25 = phi i64 [ %i.k, %bb.d ], [ 0, %bb.c ] ; 2 uses
+  %.sroa.8.0.i.i25 = phi i64 [ %i.k, %bb.d ], [ 0, %bb.c ] ; 3 uses
   %.val6.i.i = load i8, ptr %.sroa.0.03.i.i26, align 1, !range !5, !noalias !140, !noundef !4
   %i.m = tail call noundef range(i8 -1, 2) i8 @llvm.ucmp.i8.i8(i8 %.val, i8 %.val6.i.i)
   switch i8 %i.m, label %bb.e [
@@ -236,6 +236,8 @@ _RINvMs_NtNtNtCscdodAO9FK5_5alloc11collections5btree6searchINtNtB7_4node7NodeRef
   ret ptr %.sroa.0.0
 
 _RINvMs_NtNtNtCscdodAO9FK5_5alloc11collections5btree6searchINtNtB7_4node7NodeRefNtNtBX_6marker5ImmutNtNtNtNtCs844E4pPEVZX_17influxdb3_catalog3log8versions2v38NodeModeNtNtB7_7set_val9SetValZSTNtB1h_14LeafOrInternalE11search_treeB1z_EB1H_.exit: ; preds = %.lr.ph
+  %2 = icmp samesign ult i64 %.sroa.8.0.i.i25, 11
+  tail call void @llvm.assume(i1 %2)
   %i.t = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i, i64 23
   br label %_RINvMs_NtNtNtCscdodAO9FK5_5alloc11collections5btree6searchINtNtB7_4node7NodeRefNtNtBX_6marker5ImmutNtNtNtNtCs844E4pPEVZX_17influxdb3_catalog3log8versions2v38NodeModeNtNtB7_7set_val9SetValZSTNtB1h_14LeafOrInternalE11search_treeB1z_EB1H_.exit.thread
 }
@@ -272,7 +274,7 @@ bb.d:                                             ; preds = %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.c, %bb.d
   %.sroa.0.03.i.i26 = phi ptr [ %i.j, %bb.d ], [ %i.d, %bb.c ] ; 2 uses
-  %.sroa.8.0.i.i25 = phi i64 [ %i.k, %bb.d ], [ 0, %bb.c ] ; 2 uses
+  %.sroa.8.0.i.i25 = phi i64 [ %i.k, %bb.d ], [ 0, %bb.c ] ; 3 uses
   %.val6.i.i = load i8, ptr %.sroa.0.03.i.i26, align 1, !range !5, !noalias !144, !noundef !4
   %i.m = tail call noundef range(i8 -1, 2) i8 @llvm.ucmp.i8.i8(i8 %.val, i8 %.val6.i.i)
   switch i8 %i.m, label %bb.e [
@@ -303,6 +305,8 @@ _RINvMs_NtNtNtCscdodAO9FK5_5alloc11collections5btree6searchINtNtB7_4node7NodeRef
   ret ptr %.sroa.0.0
 
 _RINvMs_NtNtNtCscdodAO9FK5_5alloc11collections5btree6searchINtNtB7_4node7NodeRefNtNtBX_6marker5ImmutNtNtNtNtCs844E4pPEVZX_17influxdb3_catalog3log8versions2v48NodeModeNtNtB7_7set_val9SetValZSTNtB1h_14LeafOrInternalE11search_treeB1z_EB1H_.exit: ; preds = %.lr.ph
+  %2 = icmp samesign ult i64 %.sroa.8.0.i.i25, 11
+  tail call void @llvm.assume(i1 %2)
   %i.t = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i, i64 23
   br label %_RINvMs_NtNtNtCscdodAO9FK5_5alloc11collections5btree6searchINtNtB7_4node7NodeRefNtNtBX_6marker5ImmutNtNtNtNtCs844E4pPEVZX_17influxdb3_catalog3log8versions2v48NodeModeNtNtB7_7set_val9SetValZSTNtB1h_14LeafOrInternalE11search_treeB1z_EB1H_.exit.thread
 }
@@ -339,7 +343,7 @@ bb.d:                                             ; preds = %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.c, %bb.d
   %.sroa.0.03.i.i26 = phi ptr [ %i.j, %bb.d ], [ %i.d, %bb.c ] ; 2 uses
-  %.sroa.8.0.i.i25 = phi i64 [ %i.k, %bb.d ], [ 0, %bb.c ] ; 2 uses
+  %.sroa.8.0.i.i25 = phi i64 [ %i.k, %bb.d ], [ 0, %bb.c ] ; 3 uses
   %.val6.i.i = load i8, ptr %.sroa.0.03.i.i26, align 1, !range !5, !noalias !148, !noundef !4
   %i.m = tail call noundef range(i8 -1, 2) i8 @llvm.ucmp.i8.i8(i8 %.val, i8 %.val6.i.i)
   switch i8 %i.m, label %bb.e [
@@ -370,6 +374,8 @@ _RINvMs_NtNtNtCscdodAO9FK5_5alloc11collections5btree6searchINtNtB7_4node7NodeRef
   ret ptr %.sroa.0.0
 
 _RINvMs_NtNtNtCscdodAO9FK5_5alloc11collections5btree6searchINtNtB7_4node7NodeRefNtNtBX_6marker5ImmutNtNtNtNtNtNtCs844E4pPEVZX_17influxdb3_catalog7catalog8versions2v36schema4node8NodeModeNtNtB7_7set_val9SetValZSTNtB1h_14LeafOrInternalE11search_treeB1z_EB1L_.exit: ; preds = %.lr.ph
+  %2 = icmp samesign ult i64 %.sroa.8.0.i.i25, 11
+  tail call void @llvm.assume(i1 %2)
   %i.t = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i, i64 23
   br label %_RINvMs_NtNtNtCscdodAO9FK5_5alloc11collections5btree6searchINtNtB7_4node7NodeRefNtNtBX_6marker5ImmutNtNtNtNtNtNtCs844E4pPEVZX_17influxdb3_catalog7catalog8versions2v36schema4node8NodeModeNtNtB7_7set_val9SetValZSTNtB1h_14LeafOrInternalE11search_treeB1z_EB1L_.exit.thread
 }

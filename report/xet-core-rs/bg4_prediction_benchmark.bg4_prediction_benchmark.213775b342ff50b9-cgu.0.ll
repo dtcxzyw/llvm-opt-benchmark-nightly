@@ -205,12 +205,12 @@ bb.g:                                             ; preds = %bb.d
 
 .lr.ph.i.i.preheader.i:                           ; preds = %bb.c, %_RINvNtNtCs1OzvMeFnvWA_8chacha208backends4sse29rng_innerNtB6_3R12NtNtB6_8variants6LegacyECs2QOiZQTg0gD_24bg4_prediction_benchmark.exit.i.i, %bb.g
   %.sroa.05.2.i = phi i64 [ %.sroa.05.062.i, %bb.c ], [ 0, %_RINvNtNtCs1OzvMeFnvWA_8chacha208backends4sse29rng_innerNtB6_3R12NtNtB6_8variants6LegacyECs2QOiZQTg0gD_24bg4_prediction_benchmark.exit.i.i ], [ 0, %bb.g ] ; 3 uses
-  %i.gk = sub nuw nsw i64 104857600, %.sroa.0.063.i
+  %i.gk = sub nuw nsw i64 104857600, %.sroa.0.063.i ; 3 uses
   %i.gl = lshr exact i64 %i.gk, 2
   %i.gm = sub nuw nsw i64 64, %.sroa.05.2.i
   %..i.i.i = tail call noundef i64 @llvm.umin.i64(i64 %i.gm, i64 %i.gl) ; 5 uses
   %.idx.i = shl nuw nsw i64 %.sroa.05.2.i, 2      ; 3 uses
-  %i.gn = getelementptr i8, ptr %i.w, i64 %.sroa.0.063.i
+  %i.gn = getelementptr i8, ptr %i.w, i64 %.sroa.0.063.i ; 3 uses
   %scevgep.i = getelementptr i8, ptr %i.s, i64 %.idx.i
   %i.go = shl nuw nsw i64 %..i.i.i, 2             ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.gn, ptr align 4 %scevgep.i, i64 range(i64 0, 257) %i.go, i1 false), !alias.scope !85, !noalias !86
@@ -224,6 +224,8 @@ bb.g:                                             ; preds = %bb.d
   br label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %.lr.ph.i.i.i, %.lr.ph.i.i.preheader.i.new
+  %.sroa.1031.0.i = phi i64 [ %i.gk, %.lr.ph.i.i.preheader.i.new ], [ %1, %.lr.ph.i.i.i ]
+  %.sroa.7.0.i = phi ptr [ %i.gn, %.lr.ph.i.i.preheader.i.new ], [ %0, %.lr.ph.i.i.i ]
   %.sroa.0.036.idx.i = phi i64 [ %.idx.i, %.lr.ph.i.i.preheader.i.new ], [ %.sroa.0.036.add.i.7, %.lr.ph.i.i.i ] ; 9 uses
   %niter = phi i64 [ 0, %.lr.ph.i.i.preheader.i.new ], [ %niter.next.7, %.lr.ph.i.i.i ]
   %i.gr = icmp ne i64 %.sroa.0.036.idx.i, 256
@@ -240,6 +242,8 @@ bb.g:                                             ; preds = %bb.d
   tail call void @llvm.assume(i1 %i.gw)
   %i.gx = icmp ne i64 %.sroa.0.036.idx.i, 232
   tail call void @llvm.assume(i1 %i.gx)
+  %0 = getelementptr inbounds nuw i8, ptr %.sroa.7.0.i, i64 32 ; 2 uses
+  %1 = add nsw i64 %.sroa.1031.0.i, -32           ; 2 uses
   %i.gy = icmp ne i64 %.sroa.0.036.idx.i, 228
   tail call void @llvm.assume(i1 %i.gy)
   %.sroa.0.036.add.i.7 = add nuw nsw i64 %.sroa.0.036.idx.i, 32 ; 3 uses
@@ -252,14 +256,23 @@ _RINvXs1_NtNtNtCskKLDkoKarTP_4core4iter8adapters3zipINtB6_3ZipQINtNtNtBc_5slice4
   br i1 %lcmp.mod.not, label %_RINvXs1_NtNtNtCskKLDkoKarTP_4core4iter8adapters3zipINtB6_3ZipQINtNtNtBc_5slice4iter14ChunksExactMuthEQINtB11_4ItermEEINtB6_7ZipImplBX_B1B_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQShRmENCNvMs3_NtCsenQHu2qVDfv_9rand_core5blockINtB3r_8BlockRngINtCs1OzvMeFnvWA_8chacha2010ChaChaCoreNtB4g_3R12NtNtB4g_8variants6LegacyEE10fill_bytes0E0ECs2QOiZQTg0gD_24bg4_prediction_benchmark.exit.i, label %.lr.ph.i.i.i.epil.preheader
 
 .lr.ph.i.i.i.epil.preheader:                      ; preds = %_RINvXs1_NtNtNtCskKLDkoKarTP_4core4iter8adapters3zipINtB6_3ZipQINtNtNtBc_5slice4iter14ChunksExactMuthEQINtB11_4ItermEEINtB6_7ZipImplBX_B1B_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQShRmENCNvMs3_NtCsenQHu2qVDfv_9rand_core5blockINtB3r_8BlockRngINtCs1OzvMeFnvWA_8chacha2010ChaChaCoreNtB4g_3R12NtNtB4g_8variants6LegacyEE10fill_bytes0E0ECs2QOiZQTg0gD_24bg4_prediction_benchmark.exit.i.unr-lcssa, %.lr.ph.i.i.preheader.i
+  %.sroa.1031.0.i.epil.init = phi i64 [ %i.gk, %.lr.ph.i.i.preheader.i ], [ %1, %_RINvXs1_NtNtNtCskKLDkoKarTP_4core4iter8adapters3zipINtB6_3ZipQINtNtNtBc_5slice4iter14ChunksExactMuthEQINtB11_4ItermEEINtB6_7ZipImplBX_B1B_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQShRmENCNvMs3_NtCsenQHu2qVDfv_9rand_core5blockINtB3r_8BlockRngINtCs1OzvMeFnvWA_8chacha2010ChaChaCoreNtB4g_3R12NtNtB4g_8variants6LegacyEE10fill_bytes0E0ECs2QOiZQTg0gD_24bg4_prediction_benchmark.exit.i.unr-lcssa ]
+  %.sroa.7.0.i.epil.init = phi ptr [ %i.gn, %.lr.ph.i.i.preheader.i ], [ %0, %_RINvXs1_NtNtNtCskKLDkoKarTP_4core4iter8adapters3zipINtB6_3ZipQINtNtNtBc_5slice4iter14ChunksExactMuthEQINtB11_4ItermEEINtB6_7ZipImplBX_B1B_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQShRmENCNvMs3_NtCsenQHu2qVDfv_9rand_core5blockINtB3r_8BlockRngINtCs1OzvMeFnvWA_8chacha2010ChaChaCoreNtB4g_3R12NtNtB4g_8variants6LegacyEE10fill_bytes0E0ECs2QOiZQTg0gD_24bg4_prediction_benchmark.exit.i.unr-lcssa ]
   %.sroa.0.036.idx.i.epil.init = phi i64 [ %.idx.i, %.lr.ph.i.i.preheader.i ], [ %.sroa.0.036.add.i.7, %_RINvXs1_NtNtNtCskKLDkoKarTP_4core4iter8adapters3zipINtB6_3ZipQINtNtNtBc_5slice4iter14ChunksExactMuthEQINtB11_4ItermEEINtB6_7ZipImplBX_B1B_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTQShRmENCNvMs3_NtCsenQHu2qVDfv_9rand_core5blockINtB3r_8BlockRngINtCs1OzvMeFnvWA_8chacha2010ChaChaCoreNtB4g_3R12NtNtB4g_8variants6LegacyEE10fill_bytes0E0ECs2QOiZQTg0gD_24bg4_prediction_benchmark.exit.i.unr-lcssa ]
   %lcmp.mod131 = icmp ne i64 %xtraiter, 0
   tail call void @llvm.assume(i1 %lcmp.mod131)
   br label %.lr.ph.i.i.i.epil
 
 .lr.ph.i.i.i.epil:                                ; preds = %.lr.ph.i.i.i.epil, %.lr.ph.i.i.i.epil.preheader
+  %.sroa.1031.0.i.epil = phi i64 [ %3, %.lr.ph.i.i.i.epil ], [ %.sroa.1031.0.i.epil.init, %.lr.ph.i.i.i.epil.preheader ] ; 2 uses
+  %.sroa.7.0.i.epil = phi ptr [ %2, %.lr.ph.i.i.i.epil ], [ %.sroa.7.0.i.epil.init, %.lr.ph.i.i.i.epil.preheader ] ; 2 uses
   %.sroa.0.036.idx.i.epil = phi i64 [ %.sroa.0.036.add.i.epil, %.lr.ph.i.i.i.epil ], [ %.sroa.0.036.idx.i.epil.init, %.lr.ph.i.i.i.epil.preheader ] ; 2 uses
   %epil.iter = phi i64 [ %epil.iter.next, %.lr.ph.i.i.i.epil ], [ 0, %.lr.ph.i.i.i.epil.preheader ]
+  %.not.i.i.i.i.i.epil = icmp ne i64 %.sroa.1031.0.i.epil, 0
+  tail call void @llvm.assume(i1 %.not.i.i.i.i.i.epil)
+  %2 = getelementptr inbounds nuw i8, ptr %.sroa.7.0.i.epil, i64 4
+  %3 = add nsw i64 %.sroa.1031.0.i.epil, -4
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.7.0.i.epil) ]
   %i.gz = icmp ne i64 %.sroa.0.036.idx.i.epil, 256
   tail call void @llvm.assume(i1 %i.gz)
   %.sroa.0.036.add.i.epil = add nuw nsw i64 %.sroa.0.036.idx.i.epil, 4 ; 2 uses

@@ -202,8 +202,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit:
   store ptr %i.a, ptr %4, align 8, !tbaa !39
   %i.b = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i8 0, ptr %i.a, align 8, !tbaa !41
-  %i.c = load ptr, ptr %3, align 8, !tbaa !37
-  %i.d = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 4 uses
+  %i.c = load ptr, ptr %3, align 8, !tbaa !37     ; 2 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 5 uses
+  %5 = icmp eq ptr %i.c, %i.d                     ; 0 uses
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 5 uses
   store i64 0, ptr %i.e, align 8, !tbaa !38
   store i8 0, ptr %i.c, align 1, !tbaa !41
@@ -606,8 +607,9 @@ _ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEED2Ev.exit29: ; preds = %_ZN
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr noundef zeroext i1 @_ZN5boost22escaped_list_separatorIwSt11char_traitsIwEEclIN9__gnu_cxx17__normal_iteratorIPKwNSt7__cxx1112basic_stringIwS2_SaIwEEEEESC_EEbRT_SE_RT0_(ptr noundef nonnull align 8 dereferenceable(97) %0, ptr noundef nonnull align 8 dereferenceable(8) %1, ptr %2, ptr noundef nonnull align 8 dereferenceable(32) %3) local_unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 !guid !156 {
 _ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEED2Ev.exit:
-  %i.a = load ptr, ptr %3, align 8, !tbaa !57
-  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 4 uses
+  %i.a = load ptr, ptr %3, align 8, !tbaa !57     ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 5 uses
+  %4 = icmp eq ptr %i.a, %i.b                     ; 0 uses
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 5 uses
   store i64 0, ptr %i.c, align 8, !tbaa !58
   store i32 0, ptr %i.a, align 4, !tbaa !61
