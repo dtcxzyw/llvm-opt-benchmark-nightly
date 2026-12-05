@@ -204,7 +204,7 @@ _ZN4absl12lts_202605267UniformIiNS0_23IntervalClosedClosedTagERSt23mersenne_twis
   br i1 %i.bp, label %bb.f, label %_ZN4absl12lts_202605267UniformIdNS0_19IntervalOpenOpenTagERSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEENSt9enable_ifIXntsr3std7is_sameIT_vEE5valueES7_E4typeET0_OT1_S7_S7_.exit.i.i
 
 bb.f:                                             ; preds = %_ZN4absl12lts_202605267UniformIiNS0_23IntervalClosedClosedTagERSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEENSt9enable_ifIXntsr3std7is_sameIT_vEE5valueES7_E4typeET0_OT1_S7_S7_.exit.i.i
-  %i.bq = call i1 @llvm.is.fpclass.f64(double %i.bm, /* (psub pnorm) */ i32 384)
+  %i.bq = call i1 @llvm.is.fpclass.f64(double %i.bm, /* (pnorm) */ i32 256)
   br i1 %i.bq, label %.split.i.i.i52.i.i, label %.split.us.i.i.i.i.i
 
 .split.us.i.i.i.i.i:                              ; preds = %bb.f
@@ -341,7 +341,7 @@ _ZN4absl12lts_202605267UniformIdNS0_19IntervalOpenOpenTagERSt23mersenne_twister_
   br i1 %i.ea, label %bb.k, label %_ZN4absl12lts_202605267UniformIvNS0_19IntervalOpenOpenTagERSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEidEENSt9enable_ifIXsr3std7is_sameIT_vEE5valueENS6_IXsr3std11disjunctionINS0_15random_internal23is_widening_convertibleIT2_T3_EENS9_ISB_SA_EEEE5valueENSt11conditionalIXsr23is_widening_convertibleISA_SB_EE5valueESB_SA_E4typeEE4typeEE4typeET0_OT1_SA_SB_.exit.i.i
 
 bb.k:                                             ; preds = %_ZN4absl12lts_202605267UniformIdNS0_19IntervalOpenOpenTagERSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEENSt9enable_ifIXntsr3std7is_sameIT_vEE5valueES7_E4typeET0_OT1_S7_S7_.exit77.i.i
-  %i.eb = call i1 @llvm.is.fpclass.f64(double %i.dx, /* (psub pnorm) */ i32 384)
+  %i.eb = call i1 @llvm.is.fpclass.f64(double %i.dx, /* (pnorm) */ i32 256)
   br i1 %i.eb, label %.split.i.i.i83.i.i, label %.split.us.i.i.i79.i.i
 
 .split.us.i.i.i79.i.i:                            ; preds = %bb.k
@@ -697,7 +697,7 @@ _ZN4absl12lts_202605267UniformIdNS0_21IntervalClosedOpenTagERSt23mersenne_twiste
   br i1 %i.ke, label %bb.s, label %_ZN4absl12lts_202605267UniformIdNS0_19IntervalOpenOpenTagERSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEENSt9enable_ifIXntsr3std7is_sameIT_vEE5valueES7_E4typeET0_OT1_S7_S7_.exit196.i.i
 
 bb.s:                                             ; preds = %_ZN4absl12lts_202605267UniformIdNS0_21IntervalClosedOpenTagERSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEENSt9enable_ifIXntsr3std7is_sameIT_vEE5valueES7_E4typeET0_OT1_S7_S7_.exit.i.i
-  %i.kf = call i1 @llvm.is.fpclass.f64(double %i.kb, /* (psub pnorm) */ i32 384)
+  %i.kf = call i1 @llvm.is.fpclass.f64(double %i.kb, /* (pnorm) */ i32 256)
   br i1 %i.kf, label %.split.i.i.i190.i.i, label %.split.us.i.i.i186.i.i
 
 .split.us.i.i.i186.i.i:                           ; preds = %bb.s
@@ -764,7 +764,7 @@ _ZN4absl12lts_202605267UniformIdNS0_23IntervalClosedClosedTagERSt23mersenne_twis
   br i1 %i.lj, label %bb.u, label %_ZN4absl12lts_202605267UniformIdNS0_19IntervalOpenOpenTagERSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEENSt9enable_ifIXntsr3std7is_sameIT_vEE5valueES7_E4typeET0_OT1_S7_S7_.exit220.i.i
 
 bb.u:                                             ; preds = %_ZN4absl12lts_202605267UniformIdNS0_23IntervalClosedClosedTagERSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEENSt9enable_ifIXntsr3std7is_sameIT_vEE5valueES7_E4typeET0_OT1_S7_S7_.exit208.i.i
-  %i.lk = call i1 @llvm.is.fpclass.f64(double %i.lg, /* (psub pnorm) */ i32 384)
+  %i.lk = call i1 @llvm.is.fpclass.f64(double %i.lg, /* (pnorm) */ i32 256)
   br i1 %i.lk, label %.split.i.i.i214.i.i, label %.split.us.i.i.i210.i.i
 
 .split.us.i.i.i210.i.i:                           ; preds = %bb.u

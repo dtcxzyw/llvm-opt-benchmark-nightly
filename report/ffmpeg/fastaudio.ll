@@ -45,9 +45,9 @@ vector.ph:
 
 .preheader87:                                     ; preds = %.preheader88, %.preheader87
   %indvars.iv106 = phi i64 [ %indvars.iv.next107, %.preheader87 ], [ 0, %.preheader88 ] ; 3 uses
-  %i.k = trunc nuw nsw i64 %indvars.iv106 to i32
-  %1 = uitofp nsz nneg i32 %i.k to float
-  %2 = fadd nsz float %1, -1.300000e+01
+  %i.k = trunc i64 %indvars.iv106 to i32
+  %1 = add i32 %i.k, -13
+  %2 = sitofp i32 %1 to float
   %i.l = fdiv nsz float %2, 2.000000e+01
   %i.m = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %indvars.iv106
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 76
@@ -99,9 +99,9 @@ bb.a:                                             ; preds = %.preheader85.prehea
 
 .preheader84:                                     ; preds = %bb.a, %.preheader84
   %indvars.iv122 = phi i64 [ %indvars.iv.next123, %.preheader84 ], [ 0, %bb.a ] ; 3 uses
-  %i.af = trunc nuw nsw i64 %indvars.iv122 to i32
-  %3 = uitofp nsz nneg i32 %i.af to float
-  %4 = fadd nsz float %3, -1.300000e+01
+  %i.af = trunc i64 %indvars.iv122 to i32
+  %3 = add i32 %i.af, -13
+  %4 = sitofp i32 %3 to float
   %i.ag = fdiv nsz float %4, 2.000000e+01
   %i.ah = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %indvars.iv122
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ah, i64 540

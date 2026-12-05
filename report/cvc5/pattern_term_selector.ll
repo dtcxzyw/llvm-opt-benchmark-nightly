@@ -205,9 +205,9 @@ _ZNK4cvc58internal12NodeTemplateILb1EEixEi.exit:  ; preds = %bb.l, %bb.k, %bb.m
 
 .noexc24:                                         ; preds = %_ZNK4cvc58internal12NodeTemplateILb1EEixEi.exit
   %i.bo = icmp eq i32 %i.bn, 2
-  %spec.select.i.i23 = select i1 %i.bo, i64 2, i64 1
-  %i.bp = getelementptr inbounds nuw i8, ptr %i.bg, i64 24
-  %i.bq = getelementptr inbounds nuw [8 x i8], ptr %i.bp, i64 %spec.select.i.i23
+  %13 = zext i1 %i.bo to i64
+  %i.bp = getelementptr i8, ptr %i.bg, i64 32
+  %i.bq = getelementptr [8 x i8], ptr %i.bp, i64 %13
   %i.br = load ptr, ptr %i.bq, align 8, !tbaa !58, !noalias !396 ; 8 uses
   store ptr %i.br, ptr %9, align 8, !tbaa !20, !alias.scope !396
   %i.bs = load i64, ptr %i.br, align 8, !noalias !396 ; 3 uses
@@ -610,10 +610,10 @@ _ZNK4cvc58internal12NodeTemplateILb1EEixEi.exit.1: ; preds = %bb.bs, %bb.br, %bb
           to label %.noexc24.1 unwind label %bb.bb, !noalias !402
 
 .noexc24.1:                                       ; preds = %_ZNK4cvc58internal12NodeTemplateILb1EEixEi.exit.1
-  %13 = icmp eq i32 %i.js, 2
-  %14 = zext i1 %13 to i64
-  %i.jt = getelementptr inbounds nuw i8, ptr %i.jl, i64 24
-  %i.ju = getelementptr inbounds nuw [8 x i8], ptr %i.jt, i64 %14
+  %14 = icmp ne i32 %i.js, 2
+  %reass.sub.1 = sext i1 %14 to i64
+  %i.jt = getelementptr i8, ptr %i.jl, i64 32
+  %i.ju = getelementptr [8 x i8], ptr %i.jt, i64 %reass.sub.1
   %i.jv = load ptr, ptr %i.ju, align 8, !tbaa !58, !noalias !402 ; 8 uses
   store ptr %i.jv, ptr %9, align 8, !tbaa !20, !alias.scope !402
   %i.jw = load i64, ptr %i.jv, align 8, !noalias !402 ; 3 uses
