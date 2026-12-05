@@ -204,10 +204,13 @@ bb.bk:                                            ; preds = %_ZN5ArrayIwE5AllocE
 
 bb.bl:                                            ; preds = %bb.bk
   invoke void @_ZN12ErrorHandler11MemoryErrorEv(ptr noundef nonnull align 4 dereferenceable(14) @ErrHandler)
-          to label %bb.bm unwind label %bb.ba
+          to label %unreachable unwind label %bb.ba
 
-bb.bm:                                            ; preds = %_ZN5ArrayIwE5AllocEm.exit107, %bb.bl, %bb.bk
-  %.sroa.0.4 = phi ptr [ %malloc.i, %_ZN5ArrayIwE5AllocEm.exit107 ], [ null, %bb.bl ], [ %i.gl, %bb.bk ] ; 7 uses
+unreachable:                                      ; preds = %bb.bl
+  unreachable
+
+bb.bm:                                            ; preds = %_ZN5ArrayIwE5AllocEm.exit107, %bb.bk
+  %.sroa.0.4 = phi ptr [ %malloc.i, %_ZN5ArrayIwE5AllocEm.exit107 ], [ %i.gl, %bb.bk ] ; 7 uses
   %i.gn = getelementptr i8, ptr %.sroa.0.4, i64 %spec.select
   store i8 0, ptr %i.gn, align 1, !tbaa !78
   %i.go = load ptr, ptr %1, align 8, !tbaa !76
