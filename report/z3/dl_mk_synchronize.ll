@@ -205,7 +205,7 @@ bb.o:                                             ; preds = %.lr.ph.i.i.i
   br i1 %.not91, label %._crit_edge95, label %.lr.ph94
 
 ._crit_edge95:                                    ; preds = %_ZN14core_hashtableI14obj_hash_entryI3appE12obj_ptr_hashIS1_E6ptr_eqIS1_EE8iteratorppEv.exit, %.loopexit81
-  %i.bu = phi ptr [ %.pre109, %.loopexit81 ], [ %i.de, %_ZN14core_hashtableI14obj_hash_entryI3appE12obj_ptr_hashIS1_E6ptr_eqIS1_EE8iteratorppEv.exit ] ; 2 uses
+  %i.bu = phi ptr [ %.pre109, %.loopexit81 ], [ %i.de, %_ZN14core_hashtableI14obj_hash_entryI3appE12obj_ptr_hashIS1_E6ptr_eqIS1_EE8iteratorppEv.exit ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #18
   call void @llvm.experimental.noalias.scope.decl(metadata !366)
   %i.bv = icmp eq ptr %i.bu, null
@@ -220,7 +220,7 @@ _ZNK6vectorIP13obj_hashtableI9func_declELb0EjE4sizeEv.exit.i.i: ; preds = %._cri
   %i.bx = load i32, ptr %i.bw, align 4, !tbaa !93, !noalias !366 ; 4 uses
   store ptr null, ptr %5, align 8, !tbaa !83, !alias.scope !366
   %.not.not.i.i = icmp eq i32 %i.bx, 0
-  br i1 %.not.not.i.i, label %_ZN7datalog14mk_synchronize16add_merged_declsER10ptr_vectorI3appE.exit, label %.preheader.i
+  br i1 %.not.not.i.i, label %_ZNK6vectorIP9func_declLb0EjE4sizeEv.exit.i, label %.preheader.i
 
 thread-pre-split.i.i:                             ; preds = %_ZNK6vectorIP13obj_hashtableI9func_declELb0EjE8capacityEv.exit.thread.i.i
   %.pr.pre.i.i = load ptr, ptr %5, align 8, !tbaa !83, !alias.scope !366
@@ -339,7 +339,7 @@ _ZN14core_hashtableI14obj_hash_entryI3appE12obj_ptr_hashIS1_E6ptr_eqIS1_EE8itera
           cleanup
   br label %.loopexit.split-lp
 
-_ZN7datalog14mk_synchronize16add_merged_declsER10ptr_vectorI3appE.exit: ; preds = %bb.p, %_ZNK6vectorIP13obj_hashtableI9func_declELb0EjE4sizeEv.exit.i.i
+_ZN7datalog14mk_synchronize16add_merged_declsER10ptr_vectorI3appE.exit: ; preds = %bb.p
   %.pr = load ptr, ptr %3, align 8, !tbaa !92     ; 2 uses
   %i.do = icmp eq ptr %.pr, null
   br i1 %i.do, label %_ZNK6vectorIP9func_declLb0EjE4sizeEv.exit.i.thread, label %_ZNK6vectorIP9func_declLb0EjE4sizeEv.exit.i
@@ -349,8 +349,9 @@ _ZNK6vectorIP9func_declLb0EjE4sizeEv.exit.i.thread: ; preds = %_ZN7datalog14mk_s
   store ptr null, ptr %6, align 8, !tbaa !101
   br label %_ZN6vectorIP9func_declLb0EjE6resizeEj.exit
 
-_ZNK6vectorIP9func_declLb0EjE4sizeEv.exit.i:      ; preds = %_ZN7datalog14mk_synchronize16add_merged_declsER10ptr_vectorI3appE.exit
-  %i.dp = getelementptr inbounds i8, ptr %.pr, i64 -4
+_ZNK6vectorIP9func_declLb0EjE4sizeEv.exit.i:      ; preds = %_ZNK6vectorIP13obj_hashtableI9func_declELb0EjE4sizeEv.exit.i.i, %_ZN7datalog14mk_synchronize16add_merged_declsER10ptr_vectorI3appE.exit
+  %.pr147 = phi ptr [ %.pr, %_ZN7datalog14mk_synchronize16add_merged_declsER10ptr_vectorI3appE.exit ], [ %i.bu, %_ZNK6vectorIP13obj_hashtableI9func_declELb0EjE4sizeEv.exit.i.i ]
+  %i.dp = getelementptr inbounds i8, ptr %.pr147, i64 -4
   %i.dq = load i32, ptr %i.dp, align 4, !tbaa !93 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #18
   store ptr null, ptr %6, align 8, !tbaa !101

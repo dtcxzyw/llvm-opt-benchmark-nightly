@@ -114,12 +114,12 @@ bb.b:                                             ; preds = %.lr.ph22, %._crit_e
   %i.f = load ptr, ptr %i.d, align 8, !tbaa !21
   store i8 0, ptr %i.f, align 1, !tbaa !22
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
-  %i.g = load ptr, ptr %0, align 8, !tbaa !38     ; 2 uses
+  %i.g = load ptr, ptr %0, align 8, !tbaa !40     ; 2 uses
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !20
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 8
   %i.j = load ptr, ptr %i.i, align 8
   %i.k = call noundef i64 %i.j(ptr noundef nonnull align 8 dereferenceable(8) %i.g, ptr noundef nonnull %i.a, i64 noundef 4), !inline_history !33 ; 0 uses
-  %i.l = load i8, ptr %i.c, align 8, !tbaa !39, !range !17, !noundef !18
+  %i.l = load i8, ptr %i.c, align 8, !tbaa !41, !range !17, !noundef !18
   %i.m = trunc nuw i8 %i.l to i1
   %i.n = load i32, ptr %i.a, align 4              ; 2 uses
   %.sroa.0.0.insert.insert.i = call i32 @llvm.bswap.i32(i32 %i.n)
@@ -144,7 +144,7 @@ bb.b:                                             ; preds = %.lr.ph22, %._crit_e
 bb.c:                                             ; preds = %.lr.ph, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN3ozz12StdAllocatorIcEEE6appendEPKcm.exit
   %.01519 = phi i64 [ %i.p, %.lr.ph ], [ %i.y, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN3ozz12StdAllocatorIcEEE6appendEPKcm.exit ] ; 4 uses
   %i.s = call noundef i64 @llvm.umin.i64(i64 %.01519, i64 128) ; 6 uses
-  %i.t = load ptr, ptr %0, align 8, !tbaa !38     ; 2 uses
+  %i.t = load ptr, ptr %0, align 8, !tbaa !40     ; 2 uses
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !20
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 8
   %i.w = load ptr, ptr %i.v, align 8
@@ -223,7 +223,7 @@ bb.m:                                             ; preds = %bb.l
   %i.ar = getelementptr inbounds nuw i8, ptr %i.aq, i64 16
   %i.as = load ptr, ptr %i.ar, align 8
   %i.at = invoke noundef ptr %i.as(ptr noundef nonnull align 8 dereferenceable(8) %i.ao, i64 noundef %i.ap, i64 noundef 1)
-          to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN3ozz12StdAllocatorIcEEE9_M_createERmm.exit.i unwind label %bb.n ; 4 uses
+          to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN3ozz12StdAllocatorIcEEE9_M_createERmm.exit.i unwind label %bb.n, !inline_history !36 ; 4 uses
 
 bb.n:                                             ; preds = %bb.m, %bb.l
   %i.au = landingpad { ptr, i32 }
@@ -278,7 +278,7 @@ bb.t:                                             ; preds = %_ZNKSt7__cxx1112bas
   %i.be = getelementptr inbounds nuw i8, ptr %i.bd, i64 24
   %i.bf = load ptr, ptr %i.be, align 8
   invoke void %i.bf(ptr noundef nonnull align 8 dereferenceable(8) %i.bc, ptr noundef %i.ba)
-          to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN3ozz12StdAllocatorIcEEE9_M_mutateEmmPKcm.exit unwind label %bb.u
+          to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN3ozz12StdAllocatorIcEEE9_M_mutateEmmPKcm.exit unwind label %bb.u, !inline_history !37
 
 bb.u:                                             ; preds = %bb.t, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcEN3ozz12StdAllocatorIcEEE11_M_is_localEv.exit.i28.i
   %i.bg = landingpad { ptr, i32 }
@@ -298,7 +298,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN3ozz12StdAllocatorIcEEE6appendEP
   %i.bj = getelementptr inbounds nuw i8, ptr %i.bi, i64 %i.ac
   store i8 0, ptr %i.bj, align 1, !tbaa !22
   %.not = icmp eq i64 %i.y, 0
-  br i1 %.not, label %._crit_edge, label %bb.c, !llvm.loop !36
+  br i1 %.not, label %._crit_edge, label %bb.c, !llvm.loop !38
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -334,7 +334,7 @@ bb.d:                                             ; preds = %bb.c
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 16
   %i.m = load ptr, ptr %i.l, align 8
   %i.n = invoke noundef ptr %i.m(ptr noundef nonnull align 8 dereferenceable(8) %i.i, i64 noundef %i.j, i64 noundef 1)
-          to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN3ozz12StdAllocatorIcEEE9_M_createERmm.exit unwind label %bb.e ; 3 uses
+          to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN3ozz12StdAllocatorIcEEE9_M_createERmm.exit unwind label %bb.e, !inline_history !42 ; 3 uses
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %i.o = landingpad { ptr, i32 }
@@ -376,7 +376,7 @@ bb.h:                                             ; preds = %_ZNKSt7__cxx1112bas
   %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 24
   %i.aa = load ptr, ptr %i.z, align 8
   invoke void %i.aa(ptr noundef nonnull align 8 dereferenceable(8) %i.x, ptr noundef %i.v)
-          to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN3ozz12StdAllocatorIcEEE10_M_disposeEv.exit unwind label %bb.i
+          to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN3ozz12StdAllocatorIcEEE10_M_disposeEv.exit unwind label %bb.i, !inline_history !43
 
 bb.i:                                             ; preds = %bb.h, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcEN3ozz12StdAllocatorIcEEE11_M_is_localEv.exit.i4
   %i.ab = landingpad { ptr, i32 }
@@ -478,8 +478,12 @@ attributes #10 = { noreturn nounwind }
 !33 = distinct !{null}
 !34 = distinct !{!34, !23}
 !35 = distinct !{null, null, null, null}
-!36 = distinct !{!36, !23}
-!37 = !{!"_ZTSN3ozz2io8IArchiveE", !15, i64 0, !16, i64 8}
-!38 = !{!37, !15, i64 0}
-!39 = !{!37, !16, i64 8}
+!36 = distinct !{null, null, null, null, null}
+!37 = distinct !{null, null, null, null, null}
+!38 = distinct !{!38, !23}
+!39 = !{!"_ZTSN3ozz2io8IArchiveE", !15, i64 0, !16, i64 8}
+!40 = !{!39, !15, i64 0}
+!41 = !{!39, !16, i64 8}
+!42 = distinct !{null, null, null, null}
+!43 = distinct !{null, null, null, null}
 end_hunk_0

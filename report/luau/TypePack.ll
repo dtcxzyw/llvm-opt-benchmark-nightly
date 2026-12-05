@@ -202,7 +202,7 @@ bb.a:
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !78
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 9 uses
   invoke void %i.d(ptr noundef nonnull %i.e)
-          to label %bb.b unwind label %bb.d
+          to label %bb.b unwind label %bb.d, !inline_history !156
 
 bb.b:                                             ; preds = %bb.a
   %i.f = load i32, ptr %2, align 8, !tbaa !45     ; 3 uses
@@ -317,7 +317,7 @@ call.7.i:                                         ; preds = %bb.b
   %i.ar = insertelement <4 x ptr> %i.aq, ptr %i.ao, i64 1
   %i.as = shufflevector <2 x ptr> %i.ap, <2 x ptr> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
   %i.at = shufflevector <4 x ptr> %i.ar, <4 x ptr> %i.as, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
-  store <4 x ptr> %i.at, ptr %i.aj, align 8, !tbaa !155
+  store <4 x ptr> %i.at, ptr %i.aj, align 8, !tbaa !157
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.al, i8 0, i64 24, i1 false)
   br label %_ZN4Luau7VariantIJNS_9Unifiable5BoundIPKNS_11TypePackVarEEENS1_5ErrorIS5_EENS_12FreeTypePackENS_15GenericTypePackENS_8TypePackENS_16VariadicTypePackENS_15BlockedTypePackENS_28TypeFunctionInstanceTypePackEEEaSEOSF_.exit
 
@@ -333,7 +333,7 @@ _ZN4Luau7VariantIJNS_9Unifiable5BoundIPKNS_11TypePackVarEEENS1_5ErrorIS5_EENS_12
   %i.ax = getelementptr inbounds nuw [8 x i8], ptr @_ZN4Luau7VariantIJNS_9Unifiable5BoundIPKNS_11TypePackVarEEENS1_5ErrorIS5_EENS_12FreeTypePackENS_15GenericTypePackENS_8TypePackENS_16VariadicTypePackENS_15BlockedTypePackENS_28TypeFunctionInstanceTypePackEEE9tableDtorE, i64 %i.aw
   %i.ay = load ptr, ptr %i.ax, align 8, !tbaa !78
   invoke void %i.ay(ptr noundef nonnull %i.g)
-          to label %_ZN4Luau7VariantIJNS_9Unifiable5BoundIPKNS_11TypePackVarEEENS1_5ErrorIS5_EENS_12FreeTypePackENS_15GenericTypePackENS_8TypePackENS_16VariadicTypePackENS_15BlockedTypePackENS_28TypeFunctionInstanceTypePackEEED2Ev.exit unwind label %bb.e
+          to label %_ZN4Luau7VariantIJNS_9Unifiable5BoundIPKNS_11TypePackVarEEENS1_5ErrorIS5_EENS_12FreeTypePackENS_15GenericTypePackENS_8TypePackENS_16VariadicTypePackENS_15BlockedTypePackENS_28TypeFunctionInstanceTypePackEEED2Ev.exit unwind label %bb.e, !inline_history !155
 
 bb.e:                                             ; preds = %_ZN4Luau7VariantIJNS_9Unifiable5BoundIPKNS_11TypePackVarEEENS1_5ErrorIS5_EENS_12FreeTypePackENS_15GenericTypePackENS_8TypePackENS_16VariadicTypePackENS_15BlockedTypePackENS_28TypeFunctionInstanceTypePackEEEaSEOSF_.exit
   %i.az = landingpad { ptr, i32 }
@@ -541,7 +541,7 @@ _ZNSt6vectorIPKN4Luau4TypeESaIS3_EEC2ERKS5_.exit: ; preds = %bb.d, %bb.e, %bb.f
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
-  %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !156 ; 2 uses
+  %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !158 ; 2 uses
   %i.ac = load ptr, ptr %i.z, align 8, !tbaa !98  ; 2 uses
   %i.ad = ptrtoint ptr %i.ab to i64
   %i.ae = ptrtoint ptr %i.ac to i64
@@ -569,7 +569,7 @@ _ZNSt15__new_allocatorIPKN4Luau11TypePackVarEE8allocateEmPKv.exit.i.i.i.i: ; pre
   %i.ai = phi ptr [ null, %_ZNSt6vectorIPKN4Luau4TypeESaIS3_EEC2ERKS5_.exit ], [ %i.ah, %_ZNSt15__new_allocatorIPKN4Luau11TypePackVarEE8allocateEmPKv.exit.i.i.i.i ] ; 6 uses
   store ptr %i.ai, ptr %i.y, align 8, !tbaa !98
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
-  store ptr %i.ai, ptr %i.aj, align 8, !tbaa !156
+  store ptr %i.ai, ptr %i.aj, align 8, !tbaa !158
   %i.ak = getelementptr inbounds nuw i8, ptr %i.ai, i64 %i.af
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 48
   store ptr %i.ak, ptr %i.al, align 8, !tbaa !72
@@ -596,7 +596,7 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.j, %bb.i, %bb.h
   %i.au = getelementptr inbounds i8, ptr %i.ai, i64 %i.aq
-  store ptr %i.au, ptr %i.aj, align 8, !tbaa !156
+  store ptr %i.au, ptr %i.aj, align 8, !tbaa !158
   ret void
 
 bb.l:                                             ; preds = %_ZNSt15__new_allocatorIPKN4Luau11TypePackVarEE8allocateEmPKv.exit.i.i.i.i, %.noexc.i.i6
@@ -830,6 +830,8 @@ attributes #31 = { allocsize(0) }
 !152 = distinct !{!152, !31}
 !153 = !{!75, !74, i64 24}
 !154 = !{!75, !74, i64 16}
-!155 = !{!52, !52, i64 0}
-!156 = !{!71, !69, i64 8}
+!155 = distinct !{null}
+!156 = !{ptr @_ZN4Luau7VariantIJNS_9Unifiable5BoundIPKNS_11TypePackVarEEENS1_5ErrorIS5_EENS_12FreeTypePackENS_15GenericTypePackENS_8TypePackENS_16VariadicTypePackENS_15BlockedTypePackENS_28TypeFunctionInstanceTypePackEEEaSEOSF_}
+!157 = !{!52, !52, i64 0}
+!158 = !{!71, !69, i64 8}
 end_hunk_0

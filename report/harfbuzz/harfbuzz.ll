@@ -205,7 +205,7 @@ bb.bj:                                            ; preds = %bb.bi
   %i.kb = getelementptr inbounds nuw i8, ptr %4, i64 48
   store ptr %16, ptr %i.kb, align 8, !tbaa !380
   store ptr %16, ptr %i.jz, align 8, !tbaa !379
-  br label %_ZN18hb_decycler_node_tC2ER13hb_decycler_t.exit
+  br label %bb.bn
 
 bb.bk:                                            ; preds = %bb.bi
   %i.kc = trunc nuw i8 %i.jx to i1
@@ -216,20 +216,17 @@ bb.bl:                                            ; preds = %bb.bk
   store ptr %i.kd, ptr %i.jz, align 8, !tbaa !379
   br label %bb.bm
 
-bb.bm:                                            ; preds = %bb.bl, %bb.bk
+bb.bm:                                            ; preds = %bb.bk, %bb.bl
   %i.ke = getelementptr inbounds nuw i8, ptr %4, i64 48 ; 2 uses
   %i.kf = load ptr, ptr %i.ke, align 8, !tbaa !380 ; 2 uses
   store ptr %i.kf, ptr %i.jw, align 8, !tbaa !382
   store ptr %16, ptr %i.kf, align 8, !tbaa !278
   store ptr %16, ptr %i.ke, align 8, !tbaa !380
-  br label %_ZN18hb_decycler_node_tC2ER13hb_decycler_t.exit
+  %.pre572 = load i32, ptr %i.t, align 4, !tbaa !3220, !noalias !3228
+  %18 = icmp eq i32 %.pre572, 2
+  br i1 %18, label %bb.bn, label %._crit_edge
 
-_ZN18hb_decycler_node_tC2ER13hb_decycler_t.exit:  ; preds = %bb.bj, %bb.bm
-  %18 = load i32, ptr %i.t, align 4, !tbaa !3220, !noalias !3228
-  %.not.i244 = icmp eq i32 %18, 2
-  br i1 %.not.i244, label %bb.bn, label %._crit_edge
-
-bb.bn:                                            ; preds = %_ZN18hb_decycler_node_tC2ER13hb_decycler_t.exit
+bb.bn:                                            ; preds = %bb.bj, %bb.bm
   %i.kg = load ptr, ptr %i.ez, align 8, !tbaa !1529, !noalias !3228
   %.sroa.0.0.copyload.i245 = load ptr, ptr %0, align 8, !noalias !3228 ; 4 uses
   %.sroa.2.0..sroa_idx.i246 = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -632,10 +629,10 @@ bb.ea:                                            ; preds = %bb.dz, %bb.dy, %bb.
   %.not.i.i.i341 = icmp ugt i32 %spec.select.i.i.i.i340, %i.sv
   br i1 %.not.i.i.i341, label %._crit_edge, label %_ZNR9hb_iter_tIN2OT9glyf_impl19composite_iter_tmplINS1_20CompositeGlyphRecordEEERKS3_EppEv.exit344
 
-._crit_edge:                                      ; preds = %bb.ea, %bb.dw, %bb.dv, %_ZN11hb_vector_tI15contour_point_tLb0EE6resizeEi.exit330, %bb.bs, %bb.bn, %bb.bo, %_ZN18hb_decycler_node_tC2ER13hb_decycler_t.exit
-  %.sroa.14.0.lcssa = phi i64 [ %.sroa.3.8.insert.ext.i.i, %bb.bs ], [ %.sroa.3.8.insert.ext.i.i, %_ZN18hb_decycler_node_tC2ER13hb_decycler_t.exit ], [ %.sroa.3.8.insert.ext.i.i, %bb.bo ], [ %.sroa.3.8.insert.ext.i.i, %bb.bn ], [ %.sroa.14.1, %_ZN11hb_vector_tI15contour_point_tLb0EE6resizeEi.exit330 ], [ %.sroa.14.1, %bb.dv ], [ %.sroa.14.1, %bb.dw ], [ %.sroa.14.1, %bb.ea ] ; 3 uses
-  %.sroa.0433.0.lcssa = phi ptr [ %i.du, %bb.bs ], [ %i.du, %_ZN18hb_decycler_node_tC2ER13hb_decycler_t.exit ], [ %i.du, %bb.bo ], [ %i.du, %bb.bn ], [ %.sroa.0433.1, %_ZN11hb_vector_tI15contour_point_tLb0EE6resizeEi.exit330 ], [ %.sroa.0433.1, %bb.dv ], [ %.sroa.0433.1, %bb.dw ], [ %.sroa.0433.1, %bb.ea ] ; 2 uses
-  %.0.lcssa = phi i32 [ 0, %bb.bs ], [ 0, %_ZN18hb_decycler_node_tC2ER13hb_decycler_t.exit ], [ 0, %bb.bo ], [ 0, %bb.bn ], [ %.2, %_ZN11hb_vector_tI15contour_point_tLb0EE6resizeEi.exit330 ], [ %.2, %bb.dv ], [ %.2, %bb.dw ], [ %.2, %bb.ea ]
+._crit_edge:                                      ; preds = %bb.ea, %bb.dw, %bb.dv, %_ZN11hb_vector_tI15contour_point_tLb0EE6resizeEi.exit330, %bb.bs, %bb.bn, %bb.bo, %bb.bm
+  %.sroa.14.0.lcssa = phi i64 [ %.sroa.3.8.insert.ext.i.i, %bb.bs ], [ %.sroa.3.8.insert.ext.i.i, %bb.bm ], [ %.sroa.3.8.insert.ext.i.i, %bb.bo ], [ %.sroa.3.8.insert.ext.i.i, %bb.bn ], [ %.sroa.14.1, %_ZN11hb_vector_tI15contour_point_tLb0EE6resizeEi.exit330 ], [ %.sroa.14.1, %bb.dv ], [ %.sroa.14.1, %bb.dw ], [ %.sroa.14.1, %bb.ea ] ; 3 uses
+  %.sroa.0433.0.lcssa = phi ptr [ %i.du, %bb.bs ], [ %i.du, %bb.bm ], [ %i.du, %bb.bo ], [ %i.du, %bb.bn ], [ %.sroa.0433.1, %_ZN11hb_vector_tI15contour_point_tLb0EE6resizeEi.exit330 ], [ %.sroa.0433.1, %bb.dv ], [ %.sroa.0433.1, %bb.dw ], [ %.sroa.0433.1, %bb.ea ] ; 2 uses
+  %.0.lcssa = phi i32 [ 0, %bb.bs ], [ 0, %bb.bm ], [ 0, %bb.bo ], [ 0, %bb.bn ], [ %.2, %_ZN11hb_vector_tI15contour_point_tLb0EE6resizeEi.exit330 ], [ %.2, %bb.dv ], [ %.2, %bb.dw ], [ %.2, %bb.ea ]
   %or.cond16 = and i1 %i.g, %i.iw
   br i1 %or.cond16, label %bb.eb, label %._crit_edge._crit_edge
 

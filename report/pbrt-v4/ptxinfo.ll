@@ -204,9 +204,9 @@ bb.s:                                             ; preds = %bb.r, %bb.q
 bb.t:                                             ; preds = %.thread, %bb.s
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #17
   %i.ak = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 6 uses
-  store ptr %i.ak, ptr %2, align 8, !tbaa !110
+  store ptr %i.ak, ptr %2, align 8, !tbaa !113
   %i.al = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 0, ptr %i.al, align 8, !tbaa !112
+  store i64 0, ptr %i.al, align 8, !tbaa !115
   store i8 0, ptr %i.ak, align 8, !tbaa !10
   %i.am = invoke noundef ptr @_ZN4Ptex4v2_411PtexTexture4openEPKcRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb(ptr noundef nonnull %.151, ptr noundef nonnull align 8 dereferenceable(32) %2, i1 noundef zeroext false)
           to label %bb.u unwind label %bb.aa      ; 47 uses
@@ -216,7 +216,7 @@ bb.u:                                             ; preds = %bb.t
   br i1 %.not89, label %bb.v, label %bb.ac
 
 bb.v:                                             ; preds = %bb.u
-  %i.an = load ptr, ptr %2, align 8, !tbaa !113   ; 3 uses
+  %i.an = load ptr, ptr %2, align 8, !tbaa !116   ; 3 uses
   %.not.i = icmp eq ptr %i.an, null
   br i1 %.not.i, label %bb.w, label %bb.x
 
@@ -619,11 +619,11 @@ bb.cr:                                            ; preds = %_ZStlsISt11char_tra
           to label %bb.cs unwind label %.loopexit.split.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.cs:                                            ; preds = %bb.cr
-  %i.ok = load i8, ptr %i.oj, align 4, !tbaa !114
+  %i.ok = load i8, ptr %i.oj, align 4, !tbaa !117
   %i.ol = zext nneg i8 %i.ok to i32
   %i.om = shl nuw i32 1, %i.ol
   %i.on = getelementptr inbounds nuw i8, ptr %i.oj, i64 1
-  %i.oo = load i8, ptr %i.on, align 1, !tbaa !115
+  %i.oo = load i8, ptr %i.on, align 1, !tbaa !118
   %i.op = zext nneg i8 %i.oo to i32
   %i.oq = shl i32 %i.om, %i.op
   %i.or = sext i32 %i.oq to i64
@@ -648,7 +648,7 @@ bb.cv:                                            ; preds = %bb.cu
   %i.oy = getelementptr inbounds nuw i8, ptr %i.ox, i64 16
   %i.oz = load ptr, ptr %i.oy, align 8
   invoke void %i.oz(ptr noundef nonnull align 8 dereferenceable(8) %i.ow)
-          to label %_ZN4Ptex4v2_47PtexPtrINS0_12PtexFaceDataEED2Ev.exit.us unwind label %.split477.us
+          to label %_ZN4Ptex4v2_47PtexPtrINS0_12PtexFaceDataEED2Ev.exit.us unwind label %.split477.us, !inline_history !108
 
 _ZN4Ptex4v2_47PtexPtrINS0_12PtexFaceDataEED2Ev.exit.us: ; preds = %bb.cv, %bb.cu
   br i1 %.371, label %bb.cw, label %bb.cx
@@ -659,7 +659,7 @@ bb.cw:                                            ; preds = %_ZN4Ptex4v2_47PtexP
 
 bb.cx:                                            ; preds = %bb.cw, %_ZN4Ptex4v2_47PtexPtrINS0_12PtexFaceDataEED2Ev.exit.us
   %i.pa = add nuw nsw i32 %.037.us, 1
-  br label %.preheader.split.us, !llvm.loop !108
+  br label %.preheader.split.us, !llvm.loop !109
 
 .split473.us:                                     ; preds = %bb.ct
   %i.pb = landingpad { ptr, i32 }
@@ -714,9 +714,9 @@ bb.db:                                            ; preds = %_ZStlsISt11char_tra
           to label %_ZN4Ptex4v2_47PtexPtrINS0_12PtexFaceDataEED2Ev.exit.us483 unwind label %.loopexit.split.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 _ZN4Ptex4v2_47PtexPtrINS0_12PtexFaceDataEED2Ev.exit.us483: ; preds = %bb.db
-  %i.pq = load i8, ptr %i.pp, align 4, !tbaa !114
+  %i.pq = load i8, ptr %i.pp, align 4, !tbaa !117
   %i.pr = getelementptr inbounds nuw i8, ptr %i.pp, i64 1
-  %i.ps = load i8, ptr %i.pr, align 1, !tbaa !115
+  %i.ps = load i8, ptr %i.pr, align 1, !tbaa !118
   invoke void @_Z8DumpDataPN4Ptex4v2_411PtexTextureEib(ptr noundef nonnull %i.am, i32 noundef %.037.us480, i1 noundef zeroext %.367)
           to label %bb.dc unwind label %.loopexit.split.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -728,7 +728,7 @@ bb.dc:                                            ; preds = %_ZN4Ptex4v2_47PtexP
   %i.px = sext i32 %i.pw to i64
   %i.py = add i64 %.038.us479, %i.px
   %i.pz = add nuw nsw i32 %.037.us480, 1
-  br label %.preheader.split.split.us, !llvm.loop !108
+  br label %.preheader.split.split.us, !llvm.loop !109
 
 .preheader.split.split:                           ; preds = %.preheader.split, %_ZN4Ptex4v2_47PtexPtrINS0_12PtexFaceDataEED2Ev.exit
   %.038 = phi i64 [ %i.qv, %_ZN4Ptex4v2_47PtexPtrINS0_12PtexFaceDataEED2Ev.exit ], [ 0, %.preheader.split ] ; 2 uses
@@ -772,17 +772,17 @@ bb.dg:                                            ; preds = %_ZStlsISt11char_tra
           to label %_ZN4Ptex4v2_47PtexPtrINS0_12PtexFaceDataEED2Ev.exit unwind label %.loopexit.split.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 _ZN4Ptex4v2_47PtexPtrINS0_12PtexFaceDataEED2Ev.exit: ; preds = %bb.dg
-  %i.qn = load i8, ptr %i.qm, align 4, !tbaa !114
+  %i.qn = load i8, ptr %i.qm, align 4, !tbaa !117
   %i.qo = zext nneg i8 %i.qn to i32
   %i.qp = shl nuw i32 1, %i.qo
   %i.qq = getelementptr inbounds nuw i8, ptr %i.qm, i64 1
-  %i.qr = load i8, ptr %i.qq, align 1, !tbaa !115
+  %i.qr = load i8, ptr %i.qq, align 1, !tbaa !118
   %i.qs = zext nneg i8 %i.qr to i32
   %i.qt = shl i32 %i.qp, %i.qs
   %i.qu = sext i32 %i.qt to i64
   %i.qv = add i64 %.038, %i.qu
   %i.qw = add nuw nsw i32 %.037, 1
-  br label %.preheader.split.split, !llvm.loop !108
+  br label %.preheader.split.split, !llvm.loop !109
 
 .loopexit.split.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.preheader.split.split.us, %bb.cz, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit184.us481, %bb.da, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit186.us482, %bb.db, %_ZN4Ptex4v2_47PtexPtrINS0_12PtexFaceDataEED2Ev.exit.us483, %bb.cw, %bb.cs, %bb.cr, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit186.us, %bb.cq, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit184.us, %bb.cp, %.preheader.split.us, %bb.df, %bb.de, %.preheader.split.split, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit184, %bb.dg, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit186, %.invoke578, %.noexc352, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i347, %.noexc350, %bb.dk, %.noexc341, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i336, %.noexc339, %bb.cj, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit182, %.split.us, %bb.cf, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit178, %bb.cg, %bb.ck, %bb.cm, %bb.dl
   %lpad.loopexit.split-lp = landingpad { ptr, i32 }
@@ -794,7 +794,7 @@ bb.dh:                                            ; preds = %.split473.us
   %i.qy = getelementptr inbounds nuw i8, ptr %i.qx, i64 16
   %i.qz = load ptr, ptr %i.qy, align 8
   invoke void %i.qz(ptr noundef nonnull align 8 dereferenceable(8) %i.ow)
-          to label %_ZN4Ptex4v2_47PtexPtrINS0_12PtexFaceDataEED2Ev.exit189 unwind label %bb.di
+          to label %_ZN4Ptex4v2_47PtexPtrINS0_12PtexFaceDataEED2Ev.exit189 unwind label %bb.di, !inline_history !108
 
 bb.di:                                            ; preds = %bb.dh
   %i.ra = landingpad { ptr, i32 }
@@ -870,7 +870,7 @@ bb.dn:                                            ; preds = %bb.dm
   %i.ru = getelementptr inbounds nuw i8, ptr %i.rt, i64 16
   %i.rv = load ptr, ptr %i.ru, align 8
   invoke void %i.rv(ptr noundef nonnull align 8 dereferenceable(8) %i.mw)
-          to label %bb.dr unwind label %bb.do
+          to label %bb.dr unwind label %bb.do, !inline_history !110
 
 bb.do:                                            ; preds = %bb.dn
   %i.rw = landingpad { ptr, i32 }
@@ -888,7 +888,7 @@ bb.dp:                                            ; preds = %_ZN4Ptex4v2_47PtexP
   %i.rz = getelementptr inbounds nuw i8, ptr %i.ry, i64 16
   %i.sa = load ptr, ptr %i.rz, align 8
   invoke void %i.sa(ptr noundef nonnull align 8 dereferenceable(8) %i.mw)
-          to label %_ZN4Ptex4v2_47PtexPtrINS0_12PtexMetaDataEED2Ev.exit195 unwind label %bb.dq
+          to label %_ZN4Ptex4v2_47PtexPtrINS0_12PtexMetaDataEED2Ev.exit195 unwind label %bb.dq, !inline_history !110
 
 bb.dq:                                            ; preds = %bb.dp
   %i.sb = landingpad { ptr, i32 }
@@ -903,7 +903,7 @@ bb.dr:                                            ; preds = %bb.dn, %bb.dm, %bb.
   %i.se = getelementptr inbounds nuw i8, ptr %i.sd, i64 16
   %i.sf = load ptr, ptr %i.se, align 8
   invoke void %i.sf(ptr noundef nonnull align 8 dereferenceable(8) %i.am)
-          to label %_ZN4Ptex4v2_47PtexPtrINS0_11PtexTextureEED2Ev.exit unwind label %bb.ds
+          to label %_ZN4Ptex4v2_47PtexPtrINS0_11PtexTextureEED2Ev.exit unwind label %bb.ds, !inline_history !111
 
 bb.ds:                                            ; preds = %bb.dr
   %i.sg = landingpad { ptr, i32 }
@@ -914,7 +914,7 @@ bb.ds:                                            ; preds = %bb.dr
 
 _ZN4Ptex4v2_47PtexPtrINS0_11PtexTextureEED2Ev.exit: ; preds = %.noexc209, %bb.dr
   %.0388 = phi i32 [ %.0.ph, %bb.dr ], [ 1, %.noexc209 ]
-  %i.si = load ptr, ptr %2, align 8, !tbaa !113   ; 2 uses
+  %i.si = load ptr, ptr %2, align 8, !tbaa !116   ; 2 uses
   %i.sj = icmp eq ptr %i.si, %i.ak
   br i1 %i.sj, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
 
@@ -938,7 +938,7 @@ bb.dt:                                            ; preds = %_ZN4Ptex4v2_47PtexP
   %i.sn = getelementptr inbounds nuw i8, ptr %i.sm, i64 16
   %i.so = load ptr, ptr %i.sn, align 8
   invoke void %i.so(ptr noundef nonnull align 8 dereferenceable(8) %i.am)
-          to label %_ZN4Ptex4v2_47PtexPtrINS0_11PtexTextureEED2Ev.exit198 unwind label %bb.du
+          to label %_ZN4Ptex4v2_47PtexPtrINS0_11PtexTextureEED2Ev.exit198 unwind label %bb.du, !inline_history !111
 
 bb.du:                                            ; preds = %bb.dt
   %i.sp = landingpad { ptr, i32 }
@@ -949,7 +949,7 @@ bb.du:                                            ; preds = %bb.dt
 
 _ZN4Ptex4v2_47PtexPtrINS0_11PtexTextureEED2Ev.exit198: ; preds = %bb.dt, %_ZN4Ptex4v2_47PtexPtrINS0_12PtexMetaDataEED2Ev.exit195, %bb.aa
   %.pn99.pn = phi { ptr, i32 } [ %i.bn, %bb.aa ], [ %.pn99, %_ZN4Ptex4v2_47PtexPtrINS0_12PtexMetaDataEED2Ev.exit195 ], [ %.pn99390, %bb.dt ]
-  %i.sr = load ptr, ptr %2, align 8, !tbaa !113   ; 2 uses
+  %i.sr = load ptr, ptr %2, align 8, !tbaa !116   ; 2 uses
   %i.ss = icmp eq ptr %i.sr, %i.ak
   br i1 %i.ss, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit201, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i199
 
@@ -1152,12 +1152,15 @@ attributes #20 = { builtin nounwind }
 !105 = distinct !{!105, !48}
 !106 = distinct !{!106, !48}
 !107 = distinct !{!107, !48}
-!108 = distinct !{!108, !48}
-!109 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_Alloc_hiderE", !49, i64 0}
-!110 = !{!109, !49, i64 0}
-!111 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE", !109, i64 0, !13, i64 8, !6, i64 16}
-!112 = !{!111, !13, i64 8}
-!113 = !{!111, !49, i64 0}
-!114 = !{!25, !6, i64 0}
-!115 = !{!25, !6, i64 1}
+!108 = distinct !{null}
+!109 = distinct !{!109, !48}
+!110 = distinct !{null}
+!111 = distinct !{null}
+!112 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_Alloc_hiderE", !49, i64 0}
+!113 = !{!112, !49, i64 0}
+!114 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE", !112, i64 0, !13, i64 8, !6, i64 16}
+!115 = !{!114, !13, i64 8}
+!116 = !{!114, !49, i64 0}
+!117 = !{!25, !6, i64 0}
+!118 = !{!25, !6, i64 1}
 end_hunk_1

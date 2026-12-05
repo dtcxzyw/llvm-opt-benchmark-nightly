@@ -204,7 +204,7 @@ VP8LoadNewBytes.exit.i89.i:                       ; preds = %bb.ae, %bb.ad, %bb.
   %i.ff = phi i32 [ %.pre.i91.i, %bb.ae ], [ %i.fe, %bb.ad ], [ %i.eu, %bb.ab ] ; 2 uses
   %i.fg = mul i32 %i.ev, 145
   %i.fh = lshr i32 %i.fg, 8                       ; 4 uses
-  %i.fi = load i64, ptr %0, align 8, !tbaa !29, !alias.scope !104 ; 2 uses
+  %i.fi = load i64, ptr %0, align 8, !tbaa !29, !alias.scope !104 ; 3 uses
   %i.fj = zext i32 %i.ff to i64                   ; 2 uses
   %i.fk = lshr i64 %i.fi, %i.fj
   %i.fl = trunc i64 %i.fk to i32
@@ -216,7 +216,7 @@ bb.af:                                            ; preds = %VP8LoadNewBytes.exi
   %i.fo = add nuw nsw i32 %i.fh, 1
   %i.fp = zext nneg i32 %i.fo to i64
   %i.fq = shl i64 %i.fp, %i.fj
-  %i.fr = sub i64 %i.fi, %i.fq
+  %i.fr = sub i64 %i.fi, %i.fq                    ; 2 uses
   store i64 %i.fr, ptr %0, align 8, !tbaa !29, !alias.scope !104
   br label %VP8GetBit.exit93.i
 
@@ -225,6 +225,7 @@ bb.ag:                                            ; preds = %VP8LoadNewBytes.exi
   br label %VP8GetBit.exit93.i
 
 VP8GetBit.exit93.i:                               ; preds = %bb.ag, %bb.af
+  %2 = phi i64 [ %i.fr, %bb.af ], [ %i.fi, %bb.ag ] ; 2 uses
   %.0.i90.i = phi i32 [ %i.fn, %bb.af ], [ %i.fs, %bb.ag ] ; 2 uses
   %i.ft = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %.0.i90.i, i1 true)
   %i.fu = xor i32 %i.ft, 24                       ; 2 uses
@@ -255,8 +256,7 @@ bb.aj:                                            ; preds = %bb.ai
   %i.ge = getelementptr inbounds nuw i8, ptr %i.gb, i64 7
   store ptr %i.ge, ptr %i.k, align 8, !tbaa !27, !alias.scope !114
   %i.gf = tail call noundef i64 @llvm.bswap.i64(i64 %.0.copyload.i.i97.i)
-  %2 = load i64, ptr %0, align 8, !tbaa !29, !alias.scope !114
-  %i.gg = tail call i64 @llvm.fshl.i64(i64 %2, i64 %i.gf, i64 56)
+  %i.gg = tail call i64 @llvm.fshl.i64(i64 %2, i64 %i.gf, i64 56) ; 2 uses
   store i64 %i.gg, ptr %0, align 8, !tbaa !29, !alias.scope !114
   %i.gh = add nsw i32 %i.fw, 56
   br label %VP8LoadNewBytes.exit.i94.i
@@ -264,13 +264,14 @@ bb.aj:                                            ; preds = %bb.ai
 bb.ak:                                            ; preds = %bb.ai
   tail call void @VP8LoadFinalBytes(ptr noundef nonnull %0) #7
   %.pre.i96.i = load i32, ptr %i.j, align 4, !tbaa !26, !alias.scope !112
+  %.pre164.i = load i64, ptr %0, align 8, !tbaa !29, !alias.scope !112
   br label %VP8LoadNewBytes.exit.i94.i
 
 VP8LoadNewBytes.exit.i94.i:                       ; preds = %bb.ak, %bb.aj, %bb.ah
+  %3 = phi i64 [ %.pre164.i, %bb.ak ], [ %i.gg, %bb.aj ], [ %2, %bb.ah ] ; 3 uses
   %i.gi = phi i32 [ %.pre.i96.i, %bb.ak ], [ %i.gh, %bb.aj ], [ %i.fw, %bb.ah ] ; 2 uses
   %i.gj = mul i32 %i.fx, 156
   %i.gk = lshr i32 %i.gj, 8                       ; 4 uses
-  %3 = load i64, ptr %0, align 8, !tbaa !29, !alias.scope !112 ; 3 uses
   %i.gl = zext i32 %i.gi to i64                   ; 2 uses
   %i.gm = lshr i64 %3, %i.gl
   %i.gn = trunc i64 %i.gm to i32

@@ -205,9 +205,11 @@ _ZNSt12_Vector_baseIiSaIiEEC2EmRKS0_.exit.thread.i.i: ; preds = %_ZNSt6vectorIiS
   store ptr %i.gq, ptr %i.gr, align 8, !tbaa !216, !alias.scope !832
   call void @llvm.memset.p0.i64(ptr nonnull align 4 %i.gp, i8 0, i64 %i.go, i1 false), !tbaa !82, !noalias !832
   %i.gs = getelementptr inbounds nuw i8, ptr %i.gp, i64 %i.go
+  %.pre.pre = load i64, ptr %i.gl, align 8, !tbaa !157
   br label %_ZNK11colvar_gridIdE9new_indexEv.exit
 
 _ZNK11colvar_gridIdE9new_indexEv.exit:            ; preds = %_ZNSt12_Vector_baseIiSaIiEEC2EmRKS0_.exit.thread.i.i, %.noexc2.i
+  %.pre = phi i64 [ 0, %_ZNSt12_Vector_baseIiSaIiEEC2EmRKS0_.exit.thread.i.i ], [ %.pre.pre, %.noexc2.i ]
   %i.gt = phi ptr [ null, %_ZNSt12_Vector_baseIiSaIiEEC2EmRKS0_.exit.thread.i.i ], [ %i.gp, %.noexc2.i ]
   %.0.i.i.i.i.i.i.i.i = phi ptr [ null, %_ZNSt12_Vector_baseIiSaIiEEC2EmRKS0_.exit.thread.i.i ], [ %i.gs, %.noexc2.i ] ; 2 uses
   %i.gu = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 2 uses
@@ -224,7 +226,7 @@ _ZNK11colvar_gridIdE9new_indexEv.exit:            ; preds = %_ZNSt12_Vector_base
 _ZNK11colvar_gridIdE4incrERSt6vectorIiSaIiEE.exit: ; preds = %_ZNK11colvar_gridIdE4incrERSt6vectorIiSaIiEE.exit.backedge, %_ZNK11colvar_gridIdE9new_indexEv.exit
   %i.hc = phi ptr [ %i.gt, %_ZNK11colvar_gridIdE9new_indexEv.exit ], [ %i.hs, %_ZNK11colvar_gridIdE4incrERSt6vectorIiSaIiEE.exit.backedge ] ; 4 uses
   %i.hd = phi ptr [ %.0.i.i.i.i.i.i.i.i, %_ZNK11colvar_gridIdE9new_indexEv.exit ], [ %i.ht, %_ZNK11colvar_gridIdE4incrERSt6vectorIiSaIiEE.exit.backedge ]
-  %12 = load i64, ptr %i.gl, align 8, !tbaa !157  ; 2 uses
+  %12 = phi i64 [ %.pre, %_ZNK11colvar_gridIdE9new_indexEv.exit ], [ %13, %_ZNK11colvar_gridIdE4incrERSt6vectorIiSaIiEE.exit.backedge ] ; 3 uses
   %i.he = icmp eq i64 %12, 0
   br i1 %i.he, label %.loopexit152, label %.lr.ph.i
 
@@ -275,6 +277,7 @@ _ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %bb.ag, %bb.af
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %.loopexit152
   %i.hs = phi ptr [ %.pre158, %._crit_edge.loopexit ], [ %i.hc, %.loopexit152 ] ; 5 uses
   %i.ht = phi ptr [ %.pre.a, %._crit_edge.loopexit ], [ %i.hd, %.loopexit152 ] ; 2 uses
+  %13 = phi i64 [ %i.jb, %._crit_edge.loopexit ], [ %12, %.loopexit152 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #24
   %i.hu = ptrtoint ptr %i.ht to i64
   %i.hv = ptrtoint ptr %i.hs to i64
@@ -346,7 +349,7 @@ bb.ai:                                            ; preds = %bb.ah
   %i.iy = fneg double %i.iu
   %i.iz = fmul double %i.it, %i.iy
   %i.ja = call double @llvm.fmuladd.f64(double %i.iz, double %i.ix, double %i.is)
-  %i.jb = load i64, ptr %i.gl, align 8, !tbaa !157 ; 4 uses
+  %i.jb = load i64, ptr %i.gl, align 8, !tbaa !157 ; 5 uses
   %.not2125.not.i.i = icmp eq i64 %i.jb, 0
   br i1 %.not2125.not.i.i, label %.loopexit, label %.lr.ph.i.i112
 

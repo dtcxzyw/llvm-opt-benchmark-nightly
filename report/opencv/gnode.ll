@@ -202,7 +202,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.a,
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !24
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 16
   invoke void %i.k(ptr noundef nonnull %i.l)
-          to label %_ZN2cv4util7variantIJNS0_9monostateENS_5GCallEEED2Ev.exit unwind label %bb.b
+          to label %_ZN2cv4util7variantIJNS0_9monostateENS_5GCallEEED2Ev.exit unwind label %bb.b, !inline_history !40
 
 bb.b:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
   %i.m = landingpad { ptr, i32 }
@@ -266,7 +266,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i: ; preds = %bb.
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !24
   %i.o = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   invoke void %i.n(ptr noundef nonnull %i.o)
-          to label %_ZN2cv5GNode4PrivD2Ev.exit unwind label %bb.c
+          to label %_ZN2cv5GNode4PrivD2Ev.exit unwind label %bb.c, !inline_history !41
 
 bb.c:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i
   %i.p = landingpad { ptr, i32 }
@@ -405,4 +405,6 @@ attributes #18 = { builtin nounwind }
 !37 = !{!36, !35, i64 0}
 !38 = !{!31, !5, i64 8}
 !39 = !{!31, !5, i64 12}
+!40 = distinct !{null}
+!41 = distinct !{ptr @_ZN2cv5GNode4PrivD2Ev, null}
 end_hunk_0

@@ -205,7 +205,7 @@ _ZN3gmx14LogEntryWriter10appendTextEPKc.exit.i:   ; preds = %_ZNSt7__cxx1112basi
   %i.bh = getelementptr inbounds nuw i8, ptr %i.bg, i64 16
   %i.bi = load ptr, ptr %i.bh, align 8
   invoke void %i.bi(ptr noundef nonnull align 8 dereferenceable(8) %i.bb, ptr noundef nonnull align 8 dereferenceable(40) %1)
-          to label %_ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit.i unwind label %bb.b, !inline_history !0
+          to label %_ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit.i unwind label %bb.b, !inline_history !539
 
 _ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit.i: ; preds = %_ZN3gmx14LogEntryWriter10appendTextEPKc.exit.i
   %i.bj = load ptr, ptr %1, align 8, !tbaa !202   ; 2 uses
@@ -269,7 +269,7 @@ bb.e:                                             ; preds = %bb.d
   %i.cc = getelementptr inbounds nuw i8, ptr %i.cb, i64 16
   %i.cd = load ptr, ptr %i.cc, align 8
   invoke void %i.cd(ptr noundef nonnull align 8 dereferenceable(8) %.pr145.pre151.pre.i, ptr noundef nonnull align 8 dereferenceable(40) %i.ca)
-          to label %_ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit40.i unwind label %bb.f, !inline_history !0
+          to label %_ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit40.i unwind label %bb.f, !inline_history !539
 
 _ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit40.i: ; preds = %bb.e
   %i.ce = load ptr, ptr %2, align 8, !tbaa !202   ; 2 uses
@@ -328,7 +328,7 @@ _ZN3gmx14LogEntryWriter10appendTextEPKc.exit50.i: ; preds = %_ZNSt7__cxx1112basi
   %i.ct = getelementptr inbounds nuw i8, ptr %i.cs, i64 16
   %i.cu = load ptr, ptr %i.ct, align 8
   invoke void %i.cu(ptr noundef nonnull align 8 dereferenceable(8) %.pr.pre149.i, ptr noundef nonnull align 8 dereferenceable(40) %3)
-          to label %_ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit52.i unwind label %bb.h, !inline_history !0
+          to label %_ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit52.i unwind label %bb.h, !inline_history !539
 
 _ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit52.i: ; preds = %_ZN3gmx14LogEntryWriter10appendTextEPKc.exit50.i
   %i.cv = load ptr, ptr %3, align 8, !tbaa !202   ; 2 uses
@@ -383,7 +383,7 @@ _ZN3gmx14LogEntryWriter10appendTextEPKc.exit62.i: ; preds = %_ZNSt7__cxx1112basi
   %i.dj = getelementptr inbounds nuw i8, ptr %i.di, i64 16
   %i.dk = load ptr, ptr %i.dj, align 8
   invoke void %i.dk(ptr noundef nonnull align 8 dereferenceable(8) %.pr.i, ptr noundef nonnull align 8 dereferenceable(40) %4)
-          to label %_ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit64.i unwind label %bb.j, !inline_history !0
+          to label %_ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit64.i unwind label %bb.j, !inline_history !539
 
 _ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit64.i: ; preds = %_ZN3gmx14LogEntryWriter10appendTextEPKc.exit62.i
   %i.dl = load ptr, ptr %4, align 8, !tbaa !202   ; 2 uses
@@ -438,7 +438,7 @@ _ZN3gmx14LogEntryWriter10appendTextEPKc.exit74.i: ; preds = %_ZNSt7__cxx1112basi
   %i.dz = getelementptr inbounds nuw i8, ptr %i.dy, i64 16
   %i.ea = load ptr, ptr %i.dz, align 8
   invoke void %i.ea(ptr noundef nonnull align 8 dereferenceable(8) %.pr145.i, ptr noundef nonnull align 8 dereferenceable(40) %5)
-          to label %_ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit76.i unwind label %bb.l, !inline_history !0
+          to label %_ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit76.i unwind label %bb.l, !inline_history !539
 
 _ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit76.i: ; preds = %_ZN3gmx14LogEntryWriter10appendTextEPKc.exit74.i
   %i.eb = load ptr, ptr %5, align 8, !tbaa !202   ; 2 uses
@@ -497,7 +497,7 @@ bb.n:                                             ; preds = %bb.m
   %i.eq = getelementptr inbounds nuw i8, ptr %i.ep, i64 16
   %i.er = load ptr, ptr %i.eq, align 8
   invoke void %i.er(ptr noundef nonnull align 8 dereferenceable(8) %i.ek, ptr noundef nonnull align 8 dereferenceable(40) %i.eo)
-          to label %_ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit84.i unwind label %bb.o, !inline_history !0
+          to label %_ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit84.i unwind label %bb.o, !inline_history !539
 
 _ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit84.i: ; preds = %bb.n
   %i.es = load ptr, ptr %6, align 8, !tbaa !202   ; 2 uses
@@ -548,7 +548,7 @@ _ZN3gmx14LogEntryWriter10appendTextEPKc.exit94.i: ; preds = %_ZNSt7__cxx1112basi
   %i.fg = getelementptr inbounds nuw i8, ptr %i.ff, i64 16
   %i.fh = load ptr, ptr %i.fg, align 8
   invoke void %i.fh(ptr noundef nonnull align 8 dereferenceable(8) %.pr147.i, ptr noundef nonnull align 8 dereferenceable(40) %7)
-          to label %_ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit96.i unwind label %bb.p, !inline_history !0
+          to label %_ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit96.i unwind label %bb.p, !inline_history !539
 
 _ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit96.i: ; preds = %_ZN3gmx14LogEntryWriter10appendTextEPKc.exit94.i
   %i.fi = load ptr, ptr %7, align 8, !tbaa !202   ; 2 uses
@@ -609,7 +609,7 @@ _ZN3gmx14LogEntryWriter10appendTextEPKc.exit106.i: ; preds = %_ZNSt7__cxx1112bas
   %i.fz = getelementptr inbounds nuw i8, ptr %i.fy, i64 16
   %i.ga = load ptr, ptr %i.fz, align 8
   invoke void %i.ga(ptr noundef nonnull align 8 dereferenceable(8) %i.fs, ptr noundef nonnull align 8 dereferenceable(40) %8)
-          to label %_ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit108.i unwind label %bb.r, !inline_history !0
+          to label %_ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit108.i unwind label %bb.r, !inline_history !539
 
 _ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit108.i: ; preds = %_ZN3gmx14LogEntryWriter10appendTextEPKc.exit106.i
   %i.gb = load ptr, ptr %8, align 8, !tbaa !202   ; 2 uses
@@ -663,7 +663,7 @@ _ZN3gmx14LogEntryWriter10appendTextEPKc.exit118.i: ; preds = %_ZNSt7__cxx1112bas
   %i.gq = getelementptr inbounds nuw i8, ptr %i.gp, i64 16
   %i.gr = load ptr, ptr %i.gq, align 8
   invoke void %i.gr(ptr noundef nonnull align 8 dereferenceable(8) %i.gk, ptr noundef nonnull align 8 dereferenceable(40) %9)
-          to label %_ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit120.i unwind label %bb.t, !inline_history !0
+          to label %_ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit120.i unwind label %bb.t, !inline_history !539
 
 _ZN3gmx14LogWriteHelperaSERKNS_14LogEntryWriterE.exit120.i: ; preds = %_ZN3gmx14LogEntryWriter10appendTextEPKc.exit118.i
   %i.gs = load ptr, ptr %9, align 8, !tbaa !202   ; 2 uses
@@ -788,19 +788,19 @@ bb.e:                                             ; preds = %bb.a, %_ZN3gmx14Log
 ; Function Attrs: mustprogress uwtable
 define void @_ZN3gmx16PmeLoadBalancingC2EP12gmx_domdec_tRKNS_8MDLoggerERK10t_inputrecPA3_KfRK19interaction_const_tRKNS_18nonbonded_verlet_tEP9gmx_pme_tRKNS_18SimulationWorkloadE(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(8) %0, ptr noundef %1, ptr noundef nonnull align 8 dereferenceable(40) %2, ptr noundef nonnull align 8 dereferenceable(888) %3, ptr noundef %4, ptr noundef nonnull align 8 dereferenceable(137) %5, ptr noundef nonnull align 8 dereferenceable(65) %6, ptr noundef %7, ptr noundef nonnull align 1 dereferenceable(29) %8) unnamed_addr #1 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !541)
-  %i.a = tail call noalias noundef nonnull dereferenceable(192) ptr @_Znwm(i64 noundef 192) #24, !noalias !541 ; 3 uses
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !542)
+  %i.a = tail call noalias noundef nonnull dereferenceable(192) ptr @_Znwm(i64 noundef 192) #24, !noalias !542 ; 3 uses
   invoke void @_ZN3gmx16PmeLoadBalancing4ImplC1EP12gmx_domdec_tRKNS_8MDLoggerERK10t_inputrecPA3_KfRK19interaction_const_tRKNS_18nonbonded_verlet_tEP9gmx_pme_tRKNS_18SimulationWorkloadE(ptr noundef nonnull align 8 dereferenceable(192) %i.a, ptr noundef %1, ptr noundef nonnull align 8 dereferenceable(40) %2, ptr noundef nonnull align 8 dereferenceable(888) %3, ptr noundef %4, ptr noundef nonnull align 8 dereferenceable(137) %5, ptr noundef nonnull align 8 dereferenceable(65) %6, ptr noundef %7, ptr noundef nonnull align 1 dereferenceable(29) %8)
-          to label %_ZSt11make_uniqueIN3gmx16PmeLoadBalancing4ImplEJRP12gmx_domdec_tRKNS0_8MDLoggerERK10t_inputrecRPA3_KfRK19interaction_const_tRKNS0_18nonbonded_verlet_tERP9gmx_pme_tRKNS0_18SimulationWorkloadEEENSt8__detail9_MakeUniqIT_E15__single_objectEDpOT0_.exit unwind label %bb.b, !noalias !541
+          to label %_ZSt11make_uniqueIN3gmx16PmeLoadBalancing4ImplEJRP12gmx_domdec_tRKNS0_8MDLoggerERK10t_inputrecRPA3_KfRK19interaction_const_tRKNS0_18nonbonded_verlet_tERP9gmx_pme_tRKNS0_18SimulationWorkloadEEENSt8__detail9_MakeUniqIT_E15__single_objectEDpOT0_.exit unwind label %bb.b, !noalias !542
 
 bb.b:                                             ; preds = %bb.a
   %i.b = landingpad { ptr, i32 }
           cleanup
-  tail call void @_ZdlPvm(ptr noundef nonnull %i.a, i64 noundef 192) #23, !noalias !541
+  tail call void @_ZdlPvm(ptr noundef nonnull %i.a, i64 noundef 192) #23, !noalias !542
   resume { ptr, i32 } %i.b
 
 _ZSt11make_uniqueIN3gmx16PmeLoadBalancing4ImplEJRP12gmx_domdec_tRKNS0_8MDLoggerERK10t_inputrecRPA3_KfRK19interaction_const_tRKNS0_18nonbonded_verlet_tERP9gmx_pme_tRKNS0_18SimulationWorkloadEEENSt8__detail9_MakeUniqIT_E15__single_objectEDpOT0_.exit: ; preds = %bb.a
-  store ptr %i.a, ptr %0, align 8, !tbaa !326, !alias.scope !541
+  store ptr %i.a, ptr %0, align 8, !tbaa !326, !alias.scope !542
   ret void
 }
 
@@ -1203,7 +1203,8 @@ begin_hunk_1_@llvm.sqrt.f32
 !536 = !{!"_ZTS10t_forcerec", !448, i64 0, !69, i64 8, !10, i64 12, !74, i64 16, !80, i64 24, !80, i64 48, !10, i64 72, !10, i64 73, !449, i64 76, !450, i64 80, !36, i64 84, !36, i64 88, !17, i64 92, !451, i64 96, !451, i64 112, !451, i64 128, !458, i64 144, !17, i64 152, !465, i64 160, !82, i64 168, !470, i64 176, !182, i64 200, !80, i64 224, !477, i64 248, !483, i64 256, !7, i64 264, !488, i64 272, !7, i64 296, !7, i64 300, !493, i64 304, !159, i64 328, !39, i64 336, !7, i64 340, !10, i64 344, !186, i64 352, !186, i64 376, !139, i64 400, !17, i64 408, !7, i64 412, !497, i64 416, !17, i64 424, !7, i64 428, !7, i64 432, !7, i64 436, !7, i64 440, !17, i64 444, !17, i64 448, !17, i64 452, !17, i64 456, !504, i64 464, !509, i64 472, !516, i64 496, !523, i64 504, !524, i64 512, !525, i64 520, !526, i64 528, !533, i64 536, !534, i64 544, !535, i64 568}
 !537 = !{!536, !17, i64 92}
 !538 = !{!452, !452, i64 0}
-!539 = distinct !{!539, i1 true, !"_ZSt11make_uniqueIN3gmx16PmeLoadBalancing4ImplEJRP12gmx_domdec_tRKNS0_8MDLoggerERK10t_inputrecRPA3_KfRK19interaction_const_tRKNS0_18nonbonded_verlet_tERP9gmx_pme_tRKNS0_18SimulationWorkloadEEENSt8__detail9_MakeUniqIT_E15__single_objectEDpOT0_"}
-!540 = distinct !{!540, !539, !"_ZSt11make_uniqueIN3gmx16PmeLoadBalancing4ImplEJRP12gmx_domdec_tRKNS0_8MDLoggerERK10t_inputrecRPA3_KfRK19interaction_const_tRKNS0_18nonbonded_verlet_tERP9gmx_pme_tRKNS0_18SimulationWorkloadEEENSt8__detail9_MakeUniqIT_E15__single_objectEDpOT0_: argument 0"}
-!541 = !{!540}
+!539 = distinct !{null, null}
+!540 = distinct !{!540, i1 true, !"_ZSt11make_uniqueIN3gmx16PmeLoadBalancing4ImplEJRP12gmx_domdec_tRKNS0_8MDLoggerERK10t_inputrecRPA3_KfRK19interaction_const_tRKNS0_18nonbonded_verlet_tERP9gmx_pme_tRKNS0_18SimulationWorkloadEEENSt8__detail9_MakeUniqIT_E15__single_objectEDpOT0_"}
+!541 = distinct !{!541, !540, !"_ZSt11make_uniqueIN3gmx16PmeLoadBalancing4ImplEJRP12gmx_domdec_tRKNS0_8MDLoggerERK10t_inputrecRPA3_KfRK19interaction_const_tRKNS0_18nonbonded_verlet_tERP9gmx_pme_tRKNS0_18SimulationWorkloadEEENSt8__detail9_MakeUniqIT_E15__single_objectEDpOT0_: argument 0"}
+!542 = !{!541}
 end_hunk_1

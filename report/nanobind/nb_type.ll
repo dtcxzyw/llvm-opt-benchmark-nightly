@@ -205,7 +205,7 @@ bb.aq:                                            ; preds = %bb.ap
   %i.dh = getelementptr inbounds nuw i8, ptr %i.bv, i64 72
   %i.di = load ptr, ptr %i.dh, align 8
   invoke void %i.di(ptr noundef %i.ct, ptr noundef nonnull %3)
-          to label %.thread88.i unwind label %bb.ar
+          to label %.thread88.i unwind label %bb.ar, !inline_history !65
 
 bb.ar:                                            ; preds = %bb.aq
   %i.dj = landingpad { ptr, i32 }
@@ -608,7 +608,7 @@ bb.g:                                             ; preds = %bb.f
 _ZN8nanobind6detail8inst_ptrEPNS0_7nb_instE.exit.i: ; preds = %bb.g, %bb.f
   %i.v = phi ptr [ %i.u, %bb.g ], [ %i.s, %bb.f ]
   invoke void %i.m(ptr noundef %i.v)
-          to label %_ZN8nanobind6detail8inst_ptrEPNS0_7nb_instE.exit._crit_edge.i unwind label %bb.h
+          to label %_ZN8nanobind6detail8inst_ptrEPNS0_7nb_instE.exit._crit_edge.i unwind label %bb.h, !inline_history !73
 
 _ZN8nanobind6detail8inst_ptrEPNS0_7nb_instE.exit._crit_edge.i: ; preds = %_ZN8nanobind6detail8inst_ptrEPNS0_7nb_instE.exit.i
   %.pre.i = load i8, ptr %i.b, align 4
@@ -1011,8 +1011,8 @@ bb.k:                                             ; preds = %bb.h, %bb.i, %bb.j,
   %.pre = load i8, ptr %.phi.trans.insert, align 4 ; 6 uses
   %i.w = and i8 %.pre, 8
   %.not116 = icmp eq i8 %i.w, 0
-  %or.cond212 = select i1 %.not115, i1 true, i1 %.not116, !prof !75
-  br i1 %or.cond212, label %.critedge, label %bb.l, !prof !75
+  %or.cond212 = select i1 %.not115, i1 true, i1 %.not116, !prof !76
+  br i1 %or.cond212, label %.critedge, label %bb.l, !prof !76
 
 bb.l:                                             ; preds = %bb.k
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 21
@@ -1021,7 +1021,7 @@ bb.l:                                             ; preds = %bb.k
   %i.z = and i8 %.pre, 3
   %i.aa = icmp ne i8 %i.z, 1
   %or.cond140 = and i1 %i.aa, %.not117
-  br i1 %or.cond140, label %bb.m, label %.critedge, !prof !76
+  br i1 %or.cond140, label %bb.m, label %.critedge, !prof !77
 
 bb.m:                                             ; preds = %bb.l
   %i.ab = and i8 %.pre, 16
@@ -1351,7 +1351,7 @@ bb.an:                                            ; preds = %bb.am
 bb.ao:                                            ; preds = %.lr.ph
   %i.fp = load ptr, ptr %i.fz, align 8
   %.not170 = icmp eq ptr %i.fp, %0
-  br i1 %.not170, label %._crit_edge, label %.lr.ph, !llvm.loop !73
+  br i1 %.not170, label %._crit_edge, label %.lr.ph, !llvm.loop !74
 
 ._crit_edge:                                      ; preds = %bb.ao
   %i.fq = getelementptr inbounds nuw i8, ptr %i.fz, i64 8
@@ -1382,7 +1382,7 @@ bb.ar:                                            ; preds = %bb.ap
   %i.fy = getelementptr inbounds nuw i8, ptr %.093177, i64 8
   %i.fz = load ptr, ptr %i.fy, align 8            ; 5 uses
   %.not128 = icmp eq ptr %i.fz, null
-  br i1 %.not128, label %.critedge136, label %bb.ao, !llvm.loop !73
+  br i1 %.not128, label %.critedge136, label %bb.ao, !llvm.loop !74
 
 bb.as:                                            ; preds = %._crit_edge, %bb.ar, %bb.aq
   %.093.lcssa208 = phi ptr [ %i.fz, %._crit_edge ], [ %i.fn, %bb.ar ], [ %i.fn, %bb.aq ]
@@ -1430,7 +1430,7 @@ bb.ax:                                            ; preds = %bb.aw
 _ZL9Py_DECREFP7_object.exit142:                   ; preds = %bb.ax, %bb.aw, %bb.av, %bb.au
   call void @PyMem_Free(ptr noundef nonnull %.196180)
   %.not131 = icmp eq ptr %i.gb, null
-  br i1 %.not131, label %._crit_edge183, label %.lr.ph182, !llvm.loop !74
+  br i1 %.not131, label %._crit_edge183, label %.lr.ph182, !llvm.loop !75
 
 ._crit_edge183:                                   ; preds = %_ZL9Py_DECREFP7_object.exit142, %bb.at
   br i1 %.not165, label %bb.az, label %bb.ay, !prof !10
@@ -1742,13 +1742,13 @@ bb.d:                                             ; preds = %_ZNK3tsl17detail_ro
   %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 4
   %i.am = load i16, ptr %i.al, align 4
   %.not = icmp sgt i16 %i.aj, %i.am
-  br i1 %.not, label %.preheader, label %bb.c, !llvm.loop !77
+  br i1 %.not, label %.preheader, label %bb.c, !llvm.loop !78
 
 .loopexit:                                        ; preds = %.lr.ph66, %.lr.ph69
   %.236.lcssa = phi i16 [ 0, %.lr.ph69 ], [ %i.au, %.lr.ph66 ] ; 2 uses
   %.2.lcssa = phi i64 [ %.262, %.lr.ph69 ], [ %.2, %.lr.ph66 ]
   %i.an = tail call noundef zeroext i1 @_ZN3tsl17detail_robin_hash10robin_hashISt4pairIPKSt9type_infoPN8nanobind6detail9type_dataEENS_9robin_mapIS5_S9_NS7_17std_typeinfo_hashENS7_15std_typeinfo_eqESaISA_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSI_11ValueSelectESC_SD_SE_Lb0ESH_E22rehash_on_extreme_loadEs(ptr noundef nonnull align 8 dereferenceable(74) %0, i16 noundef signext %.236.lcssa)
-  br i1 %i.an, label %.lr.ph69, label %._crit_edge, !llvm.loop !78
+  br i1 %i.an, label %.lr.ph69, label %._crit_edge, !llvm.loop !79
 
 .lr.ph69:                                         ; preds = %.preheader, %.loopexit
   %i.ao = load i64, ptr %0, align 8               ; 2 uses
@@ -1770,7 +1770,7 @@ bb.d:                                             ; preds = %_ZNK3tsl17detail_ro
   %i.aw = getelementptr inbounds nuw i8, ptr %i.av, i64 4
   %i.ax = load i16, ptr %i.aw, align 4
   %.not37 = icmp sgt i16 %i.au, %i.ax
-  br i1 %.not37, label %.loopexit, label %.lr.ph66, !llvm.loop !79
+  br i1 %.not37, label %.loopexit, label %.lr.ph66, !llvm.loop !80
 
 ._crit_edge:                                      ; preds = %.loopexit, %.preheader
   %.135.lcssa = phi i16 [ %.034.lcssa, %.preheader ], [ %.236.lcssa, %.loopexit ] ; 2 uses
@@ -2095,7 +2095,7 @@ bb.e:                                             ; preds = %bb.d, %bb.b
   %i.am = add i16 %.114.i.us, 1
   %i.an = add i64 %.0.i.us, 1
   %i.ao = and i64 %i.ak, %i.an
-  br label %bb.b, !llvm.loop !80
+  br label %bb.b, !llvm.loop !81
 
 _ZN3tsl17detail_robin_hash10robin_hashISt4pairIPKSt9type_infoPN8nanobind6detail9type_dataEENS_9robin_mapIS5_S9_NS7_17std_typeinfo_hashENS7_15std_typeinfo_eqESaISA_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSI_11ValueSelectESC_SD_SE_Lb0ESH_E22insert_value_on_rehashEmsjOSA_.exit.us: ; preds = %bb.c
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ac, ptr noundef nonnull align 8 dereferenceable(16) %i.t, i64 16, i1 false)
@@ -2246,7 +2246,7 @@ bb.m:                                             ; preds = %bb.l, %bb.j
   %i.de = add i16 %.114.i, 1
   %i.df = add i64 %.0.i, 1
   %i.dg = and i64 %i.dc, %i.df
-  br label %bb.j, !llvm.loop !80
+  br label %bb.j, !llvm.loop !81
 
 _ZN3tsl17detail_robin_hash10robin_hashISt4pairIPKSt9type_infoPN8nanobind6detail9type_dataEENS_9robin_mapIS5_S9_NS7_17std_typeinfo_hashENS7_15std_typeinfo_eqESaISA_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSI_11ValueSelectESC_SD_SE_Lb0ESH_E22insert_value_on_rehashEmsjOSA_.exit: ; preds = %bb.k
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.cu, ptr noundef nonnull align 8 dereferenceable(16) %i.by, i64 16, i1 false)
@@ -2344,7 +2344,7 @@ _ZNSt12_Vector_baseIN3tsl17detail_robin_hash12bucket_entryISt4pairIPKSt9type_inf
   %i.ad = getelementptr inbounds nuw i8, ptr %.08.i.i.i.i.i.prol, i64 24 ; 3 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.prol, !llvm.loop !81
+  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.prol, !llvm.loop !82
 
 .lr.ph.i.i.i.i.i.prol.loopexit:                   ; preds = %.lr.ph.i.i.i.i.i.prol, %_ZNSt12_Vector_baseIN3tsl17detail_robin_hash12bucket_entryISt4pairIPKSt9type_infoPN8nanobind6detail9type_dataEELb1EEESaISC_EEC2EmRKSD_.exit.i
   %.lcssa.unr = phi ptr [ poison, %_ZNSt12_Vector_baseIN3tsl17detail_robin_hash12bucket_entryISt4pairIPKSt9type_infoPN8nanobind6detail9type_dataEELb1EEESaISC_EEC2EmRKSD_.exit.i ], [ %i.ad, %.lr.ph.i.i.i.i.i.prol ]
@@ -2382,7 +2382,7 @@ _ZNSt12_Vector_baseIN3tsl17detail_robin_hash12bucket_entryISt4pairIPKSt9type_inf
   %i.aq = add nsw i64 %.057.i.i.i.i.i, -4         ; 2 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %.08.i.i.i.i.i, i64 96 ; 2 uses
   %.not.i.i.i.i.i.3 = icmp eq i64 %i.aq, 0
-  br i1 %.not.i.i.i.i.i.3, label %.unr-lcssa, label %.lr.ph.i.i.i.i.i, !llvm.loop !82
+  br i1 %.not.i.i.i.i.i.3, label %.unr-lcssa, label %.lr.ph.i.i.i.i.i, !llvm.loop !83
 
 bb.f:                                             ; preds = %bb.d
   %i.as = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -2656,8 +2656,8 @@ define linkonce_odr void @_ZN8nanobind4abi112python_errorD0Ev(ptr noundef nonnul
 bb.a:
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN8nanobind4abi112python_errorE, i64 16), ptr %0, align 8
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  tail call void @_ZN8nanobind6detail13error_releaseEPNS0_13error_payloadE(ptr noundef nonnull %i.a) #30, !inline_history !83
-  tail call void @_ZNSt9exceptionD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(32) %0) #30, !inline_history !83
+  tail call void @_ZN8nanobind6detail13error_releaseEPNS0_13error_payloadE(ptr noundef nonnull %i.a) #30, !inline_history !84
+  tail call void @_ZNSt9exceptionD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(32) %0) #30, !inline_history !84
   tail call void @_ZdlPvm(ptr noundef nonnull %0, i64 noundef 32) #35
   ret void
 }
@@ -2757,13 +2757,13 @@ bb.d:                                             ; preds = %_ZNK3tsl17detail_ro
   %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 4
   %i.am = load i16, ptr %i.al, align 4
   %.not = icmp sgt i16 %i.aj, %i.am
-  br i1 %.not, label %.preheader, label %bb.c, !llvm.loop !84
+  br i1 %.not, label %.preheader, label %bb.c, !llvm.loop !85
 
 .loopexit:                                        ; preds = %.lr.ph66, %.lr.ph69
   %.236.lcssa = phi i16 [ 0, %.lr.ph69 ], [ %i.au, %.lr.ph66 ] ; 2 uses
   %.2.lcssa = phi i64 [ %.262, %.lr.ph69 ], [ %.2, %.lr.ph66 ]
   %i.an = tail call noundef zeroext i1 @_ZN3tsl17detail_robin_hash10robin_hashISt4pairIPKSt9type_infoPN8nanobind6detail9type_dataEENS_9robin_mapIS5_S9_NS7_17std_typeinfo_hashENS7_15std_typeinfo_eqESaISA_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSI_11ValueSelectESC_SD_SE_Lb0ESH_E22rehash_on_extreme_loadEs(ptr noundef nonnull align 8 dereferenceable(74) %0, i16 noundef signext %.236.lcssa)
-  br i1 %i.an, label %.lr.ph69, label %._crit_edge, !llvm.loop !85
+  br i1 %i.an, label %.lr.ph69, label %._crit_edge, !llvm.loop !86
 
 .lr.ph69:                                         ; preds = %.preheader, %.loopexit
   %i.ao = load i64, ptr %0, align 8               ; 2 uses
@@ -2785,7 +2785,7 @@ bb.d:                                             ; preds = %_ZNK3tsl17detail_ro
   %i.aw = getelementptr inbounds nuw i8, ptr %i.av, i64 4
   %i.ax = load i16, ptr %i.aw, align 4
   %.not37 = icmp sgt i16 %i.au, %i.ax
-  br i1 %.not37, label %.loopexit, label %.lr.ph66, !llvm.loop !86
+  br i1 %.not37, label %.loopexit, label %.lr.ph66, !llvm.loop !87
 
 ._crit_edge:                                      ; preds = %.loopexit, %.preheader
   %.135.lcssa = phi i16 [ %.034.lcssa, %.preheader ], [ %.236.lcssa, %.loopexit ] ; 2 uses
@@ -3046,7 +3046,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = tail call ptr @PyCapsule_GetPointer(ptr noundef %0, ptr noundef null)
-  tail call void %i.a(ptr noundef %i.b), !inline_history !87
+  tail call void %i.a(ptr noundef %i.b), !inline_history !88
   br label %"_ZZN8nanobind6detail14keep_alive_ptrEPNS0_12nb_internalsEP7_objectPvPDoFvS5_EENK3$_0clES4_.exit"
 
 "_ZZN8nanobind6detail14keep_alive_ptrEPNS0_12nb_internalsEP7_objectPvPDoFvS5_EENK3$_0clES4_.exit": ; preds = %bb.a, %bb.b
@@ -3103,13 +3103,13 @@ bb.b:                                             ; preds = %.lr.ph
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 4
   %i.z = load i16, ptr %i.y, align 4
   %.not = icmp sgt i16 %i.w, %i.z
-  br i1 %.not, label %.preheader, label %.lr.ph, !llvm.loop !88
+  br i1 %.not, label %.preheader, label %.lr.ph, !llvm.loop !89
 
 .loopexit:                                        ; preds = %.lr.ph66, %.lr.ph69
   %.236.lcssa = phi i16 [ 0, %.lr.ph69 ], [ %i.ah, %.lr.ph66 ] ; 2 uses
   %.2.lcssa = phi i64 [ %.262, %.lr.ph69 ], [ %.2, %.lr.ph66 ]
   %i.aa = tail call noundef zeroext i1 @_ZN3tsl17detail_robin_hash10robin_hashISt4pairIPvS3_ENS_9robin_mapIS3_S3_N8nanobind6detail8ptr_hashESt8equal_toIS3_ESaIS4_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSF_11ValueSelectES8_SA_SB_Lb0ESE_E22rehash_on_extreme_loadEs(ptr noundef nonnull align 8 dereferenceable(74) %0, i16 noundef signext %.236.lcssa)
-  br i1 %i.aa, label %.lr.ph69, label %._crit_edge, !llvm.loop !89
+  br i1 %i.aa, label %.lr.ph69, label %._crit_edge, !llvm.loop !90
 
 .lr.ph69:                                         ; preds = %.preheader, %.loopexit
   %i.ab = load i64, ptr %0, align 8               ; 2 uses
@@ -3131,7 +3131,7 @@ bb.b:                                             ; preds = %.lr.ph
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ai, i64 4
   %i.ak = load i16, ptr %i.aj, align 4
   %.not37 = icmp sgt i16 %i.ah, %i.ak
-  br i1 %.not37, label %.loopexit, label %.lr.ph66, !llvm.loop !90
+  br i1 %.not37, label %.loopexit, label %.lr.ph66, !llvm.loop !91
 
 ._crit_edge:                                      ; preds = %.loopexit, %.preheader
   %.135.lcssa = phi i16 [ %.034.lcssa, %.preheader ], [ %.236.lcssa, %.loopexit ] ; 2 uses
@@ -3457,7 +3457,7 @@ bb.f:                                             ; preds = %bb.e, %bb.c
   %i.am = add i16 %.114.i.us, 1
   %i.an = add i64 %.0.i.us, 1
   %i.ao = and i64 %i.ak, %i.an
-  br label %bb.c, !llvm.loop !91
+  br label %bb.c, !llvm.loop !92
 
 _ZN3tsl17detail_robin_hash10robin_hashISt4pairIPvS3_ENS_9robin_mapIS3_S3_N8nanobind6detail8ptr_hashESt8equal_toIS3_ESaIS4_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSF_11ValueSelectES8_SA_SB_Lb0ESE_E22insert_value_on_rehashEmsjOS4_.exit.us: ; preds = %bb.d
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ac, ptr noundef nonnull align 8 dereferenceable(16) %i.t, i64 16, i1 false)
@@ -3599,7 +3599,7 @@ bb.m:                                             ; preds = %bb.l, %bb.j
   %i.de = add i16 %.114.i, 1
   %i.df = add i64 %.0.i, 1
   %i.dg = and i64 %i.dc, %i.df
-  br label %bb.j, !llvm.loop !91
+  br label %bb.j, !llvm.loop !92
 
 _ZN3tsl17detail_robin_hash10robin_hashISt4pairIPvS3_ENS_9robin_mapIS3_S3_N8nanobind6detail8ptr_hashESt8equal_toIS3_ESaIS4_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSF_11ValueSelectES8_SA_SB_Lb0ESE_E22insert_value_on_rehashEmsjOS4_.exit: ; preds = %bb.k
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.cu, ptr noundef nonnull align 8 dereferenceable(16) %i.by, i64 16, i1 false)
@@ -3697,7 +3697,7 @@ _ZNSt12_Vector_baseIN3tsl17detail_robin_hash12bucket_entryISt4pairIPvS4_ELb1EEES
   %i.ad = getelementptr inbounds nuw i8, ptr %.08.i.i.i.i.i.prol, i64 24 ; 3 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.prol, !llvm.loop !92
+  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.prol, !llvm.loop !93
 
 .lr.ph.i.i.i.i.i.prol.loopexit:                   ; preds = %.lr.ph.i.i.i.i.i.prol, %_ZNSt12_Vector_baseIN3tsl17detail_robin_hash12bucket_entryISt4pairIPvS4_ELb1EEESaIS6_EEC2EmRKS7_.exit.i
   %.lcssa.unr = phi ptr [ poison, %_ZNSt12_Vector_baseIN3tsl17detail_robin_hash12bucket_entryISt4pairIPvS4_ELb1EEESaIS6_EEC2EmRKS7_.exit.i ], [ %i.ad, %.lr.ph.i.i.i.i.i.prol ]
@@ -3735,7 +3735,7 @@ _ZNSt12_Vector_baseIN3tsl17detail_robin_hash12bucket_entryISt4pairIPvS4_ELb1EEES
   %i.aq = add nsw i64 %.057.i.i.i.i.i, -4         ; 2 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %.08.i.i.i.i.i, i64 96 ; 2 uses
   %.not.i.i.i.i.i.3 = icmp eq i64 %i.aq, 0
-  br i1 %.not.i.i.i.i.i.3, label %.unr-lcssa, label %.lr.ph.i.i.i.i.i, !llvm.loop !93
+  br i1 %.not.i.i.i.i.i.3, label %.unr-lcssa, label %.lr.ph.i.i.i.i.i, !llvm.loop !94
 
 bb.f:                                             ; preds = %bb.d
   %i.as = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -3858,13 +3858,13 @@ bb.b:                                             ; preds = %.lr.ph
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 4
   %i.z = load i16, ptr %i.y, align 4
   %.not = icmp sgt i16 %i.w, %i.z
-  br i1 %.not, label %.preheader, label %.lr.ph, !llvm.loop !94
+  br i1 %.not, label %.preheader, label %.lr.ph, !llvm.loop !95
 
 .loopexit:                                        ; preds = %.lr.ph66, %.lr.ph69
   %.236.lcssa = phi i16 [ 0, %.lr.ph69 ], [ %i.ah, %.lr.ph66 ] ; 2 uses
   %.2.lcssa = phi i64 [ %.262, %.lr.ph69 ], [ %.2, %.lr.ph66 ]
   %i.aa = tail call noundef zeroext i1 @_ZN3tsl17detail_robin_hash10robin_hashISt4pairIPvS3_ENS_9robin_mapIS3_S3_N8nanobind6detail8ptr_hashESt8equal_toIS3_ESaIS4_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSF_11ValueSelectES8_SA_SB_Lb0ESE_E22rehash_on_extreme_loadEs(ptr noundef nonnull align 8 dereferenceable(74) %0, i16 noundef signext %.236.lcssa)
-  br i1 %i.aa, label %.lr.ph69, label %._crit_edge, !llvm.loop !95
+  br i1 %i.aa, label %.lr.ph69, label %._crit_edge, !llvm.loop !96
 
 .lr.ph69:                                         ; preds = %.preheader, %.loopexit
   %i.ab = load i64, ptr %0, align 8               ; 2 uses
@@ -3886,7 +3886,7 @@ bb.b:                                             ; preds = %.lr.ph
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ai, i64 4
   %i.ak = load i16, ptr %i.aj, align 4
   %.not37 = icmp sgt i16 %i.ah, %i.ak
-  br i1 %.not37, label %.loopexit, label %.lr.ph66, !llvm.loop !96
+  br i1 %.not37, label %.loopexit, label %.lr.ph66, !llvm.loop !97
 
 ._crit_edge:                                      ; preds = %.loopexit, %.preheader
   %.135.lcssa = phi i16 [ %.034.lcssa, %.preheader ], [ %.236.lcssa, %.loopexit ] ; 2 uses
@@ -4159,13 +4159,13 @@ bb.b:                                             ; preds = %.lr.ph
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 4
   %i.z = load i16, ptr %i.y, align 4
   %.not = icmp sgt i16 %i.w, %i.z
-  br i1 %.not, label %.preheader, label %.lr.ph, !llvm.loop !97
+  br i1 %.not, label %.preheader, label %.lr.ph, !llvm.loop !98
 
 .loopexit:                                        ; preds = %.lr.ph66, %.lr.ph69
   %.236.lcssa = phi i16 [ 0, %.lr.ph69 ], [ %i.ah, %.lr.ph66 ] ; 2 uses
   %.2.lcssa = phi i64 [ %.262, %.lr.ph69 ], [ %.2, %.lr.ph66 ]
   %i.aa = tail call noundef zeroext i1 @_ZN3tsl17detail_robin_hash10robin_hashISt4pairIPvS3_ENS_9robin_mapIS3_S3_N8nanobind6detail8ptr_hashESt8equal_toIS3_ESaIS4_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSF_11ValueSelectES8_SA_SB_Lb0ESE_E22rehash_on_extreme_loadEs(ptr noundef nonnull align 8 dereferenceable(74) %0, i16 noundef signext %.236.lcssa)
-  br i1 %i.aa, label %.lr.ph69, label %._crit_edge, !llvm.loop !98
+  br i1 %i.aa, label %.lr.ph69, label %._crit_edge, !llvm.loop !99
 
 .lr.ph69:                                         ; preds = %.preheader, %.loopexit
   %i.ab = load i64, ptr %0, align 8               ; 2 uses
@@ -4187,7 +4187,7 @@ bb.b:                                             ; preds = %.lr.ph
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ai, i64 4
   %i.ak = load i16, ptr %i.aj, align 4
   %.not37 = icmp sgt i16 %i.ah, %i.ak
-  br i1 %.not37, label %.loopexit, label %.lr.ph66, !llvm.loop !99
+  br i1 %.not37, label %.loopexit, label %.lr.ph66, !llvm.loop !100
 
 ._crit_edge:                                      ; preds = %.loopexit, %.preheader
   %.135.lcssa = phi i16 [ %.034.lcssa, %.preheader ], [ %.236.lcssa, %.loopexit ] ; 2 uses
@@ -4463,7 +4463,7 @@ _ZN3tsl17detail_robin_hash12bucket_entryISt4pairIPKSt9type_infoPN8nanobind6detai
   %i.bs = getelementptr inbounds nuw i8, ptr %i.br, i64 4
   %i.bt = load i16, ptr %i.bs, align 4            ; 2 uses
   %i.bu = icmp sgt i16 %i.bt, 0
-  br i1 %i.bu, label %.lr.ph.i, label %_ZN3tsl17detail_robin_hash10robin_hashISt4pairIPKSt9type_infoPN8nanobind6detail9type_dataEENS_9robin_mapIS5_S9_NS7_17std_typeinfo_hashENS7_15std_typeinfo_eqESaISA_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSI_11ValueSelectESC_SD_SE_Lb0ESH_E17erase_from_bucketENSL_14robin_iteratorILb0EEE.exit, !llvm.loop !100
+  br i1 %i.bu, label %.lr.ph.i, label %_ZN3tsl17detail_robin_hash10robin_hashISt4pairIPKSt9type_infoPN8nanobind6detail9type_dataEENS_9robin_mapIS5_S9_NS7_17std_typeinfo_hashENS7_15std_typeinfo_eqESaISA_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSI_11ValueSelectESC_SD_SE_Lb0ESH_E17erase_from_bucketENSL_14robin_iteratorILb0EEE.exit, !llvm.loop !101
 
 _ZN3tsl17detail_robin_hash10robin_hashISt4pairIPKSt9type_infoPN8nanobind6detail9type_dataEENS_9robin_mapIS5_S9_NS7_17std_typeinfo_hashENS7_15std_typeinfo_eqESaISA_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSI_11ValueSelectESC_SD_SE_Lb0ESH_E17erase_from_bucketENSL_14robin_iteratorILb0EEE.exit: ; preds = %_ZN3tsl17detail_robin_hash12bucket_entryISt4pairIPKSt9type_infoPN8nanobind6detail9type_dataEELb1EE5clearEv.exit12.i, %_ZN3tsl17detail_robin_hash12bucket_entryISt4pairIPKSt9type_infoPN8nanobind6detail9type_dataEELb1EE5clearEv.exit.i
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 73
@@ -4741,27 +4741,27 @@ attributes #37 = { cold }
 !70 = distinct !{!70, !11}
 !71 = !{!67}
 !72 = !{!69}
-!73 = distinct !{!73, !11}
+!73 = !{ptr @_ZN8nanobind6detail16nb_inst_destructEP7_object}
 !74 = distinct !{!74, !11}
-!75 = !{!"branch_weights", i32 4001, i32 4000000}
-!76 = !{!"branch_weights", i32 4000000, i32 4001}
-!77 = distinct !{!77, !11}
+!75 = distinct !{!75, !11}
+!76 = !{!"branch_weights", i32 4001, i32 4000000}
+!77 = !{!"branch_weights", i32 4000000, i32 4001}
 !78 = distinct !{!78, !11}
 !79 = distinct !{!79, !11}
 !80 = distinct !{!80, !11}
-!81 = distinct !{!81, !14}
-!82 = distinct !{!82, !11}
-!83 = !{ptr @_ZN8nanobind4abi112python_errorD2Ev}
-!84 = distinct !{!84, !11}
+!81 = distinct !{!81, !11}
+!82 = distinct !{!82, !14}
+!83 = distinct !{!83, !11}
+!84 = !{ptr @_ZN8nanobind4abi112python_errorD2Ev}
 !85 = distinct !{!85, !11}
 !86 = distinct !{!86, !11}
-!87 = distinct !{null}
-!88 = distinct !{!88, !11}
+!87 = distinct !{!87, !11}
+!88 = distinct !{null}
 !89 = distinct !{!89, !11}
 !90 = distinct !{!90, !11}
 !91 = distinct !{!91, !11}
-!92 = distinct !{!92, !14}
-!93 = distinct !{!93, !11}
+!92 = distinct !{!92, !11}
+!93 = distinct !{!93, !14}
 !94 = distinct !{!94, !11}
 !95 = distinct !{!95, !11}
 !96 = distinct !{!96, !11}
@@ -4769,4 +4769,5 @@ attributes #37 = { cold }
 !98 = distinct !{!98, !11}
 !99 = distinct !{!99, !11}
 !100 = distinct !{!100, !11}
+!101 = distinct !{!101, !11}
 end_hunk_2

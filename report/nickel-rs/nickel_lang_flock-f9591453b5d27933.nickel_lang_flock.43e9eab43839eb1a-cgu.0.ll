@@ -202,7 +202,7 @@ bb.a:
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc void @"_ZN4core3ptr42drop_in_place$LT$std..io..error..Error$GT$17hf602db3b4a7ead6bE"(ptr %.0.val) unnamed_addr #1 personality ptr @rust_eh_personality !guid !40 {
+define internal fastcc void @"_ZN4core3ptr42drop_in_place$LT$std..io..error..Error$GT$17hf602db3b4a7ead6bE"(ptr %.0.val) unnamed_addr #1 personality ptr @rust_eh_personality !guid !41 {
 bb.a:
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.0.val) ]
   %i.a = ptrtoint ptr %.0.val to i64
@@ -227,7 +227,7 @@ bb.c:                                             ; preds = %bb.a
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.d) ]
   %.val.i.i.i.i = load ptr, ptr %i.d, align 8     ; 5 uses
   %i.e = getelementptr i8, ptr %.0.val, i64 7
-  %.val1.i.i.i.i = load ptr, ptr %i.e, align 8, !nonnull !5, !align !41, !noundef !5 ; 5 uses
+  %.val1.i.i.i.i = load ptr, ptr %i.e, align 8, !nonnull !5, !align !42, !noundef !5 ; 5 uses
   %i.f = load ptr, ptr %.val1.i.i.i.i, align 8, !invariant.load !5 ; 2 uses
   %.not.i.i.i.i.i.i = icmp eq ptr %i.f, null
   br i1 %.not.i.i.i.i.i.i, label %bb.e, label %bb.d
@@ -235,13 +235,13 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val.i.i.i.i) ]
   invoke void %i.f(ptr noundef nonnull %.val.i.i.i.i)
-          to label %bb.e unwind label %bb.f
+          to label %bb.e unwind label %bb.f, !inline_history !40
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %i.g = getelementptr inbounds nuw i8, ptr %.val1.i.i.i.i, i64 8
-  %i.h = load i64, ptr %i.g, align 8, !range !42, !invariant.load !5 ; 2 uses
+  %i.h = load i64, ptr %i.g, align 8, !range !43, !invariant.load !5 ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %.val1.i.i.i.i, i64 16
-  %i.j = load i64, ptr %i.i, align 8, !range !43, !invariant.load !5 ; 2 uses
+  %i.j = load i64, ptr %i.i, align 8, !range !44, !invariant.load !5 ; 2 uses
   %i.k = icmp ult i64 %i.j, -9223372036854775807
   tail call void @llvm.assume(i1 %i.k)
   %i.l = icmp eq i64 %i.h, 0
@@ -256,9 +256,9 @@ bb.f:                                             ; preds = %bb.d
   %i.m = landingpad { ptr, i32 }
           cleanup
   %i.n = getelementptr inbounds nuw i8, ptr %.val1.i.i.i.i, i64 8
-  %i.o = load i64, ptr %i.n, align 8, !range !42, !invariant.load !5 ; 2 uses
+  %i.o = load i64, ptr %i.n, align 8, !range !43, !invariant.load !5 ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %.val1.i.i.i.i, i64 16
-  %i.q = load i64, ptr %i.p, align 8, !range !43, !invariant.load !5 ; 2 uses
+  %i.q = load i64, ptr %i.p, align 8, !range !44, !invariant.load !5 ; 2 uses
   %i.r = icmp ult i64 %i.q, -9223372036854775807
   tail call void @llvm.assume(i1 %i.r)
   %i.s = icmp eq i64 %i.o, 0
@@ -281,7 +281,7 @@ bb.g:                                             ; preds = %"_ZN63_$LT$alloc..a
 }
 
 ; Function Attrs: nonlazybind uwtable
-define void @"_ZN69_$LT$nickel_lang_flock..FileLock$u20$as$u20$core..ops..drop..Drop$GT$4drop17ha4340033474b2d7bE"(ptr noalias nofree noundef align 8 captures(none) dereferenceable(32) %0) unnamed_addr #1 personality ptr @rust_eh_personality !guid !44 {
+define void @"_ZN69_$LT$nickel_lang_flock..FileLock$u20$as$u20$core..ops..drop..Drop$GT$4drop17ha4340033474b2d7bE"(ptr noalias nofree noundef align 8 captures(none) dereferenceable(32) %0) unnamed_addr #1 personality ptr @rust_eh_personality !guid !45 {
 bb.a:
   %i.a = alloca [32 x i8], align 8                ; 7 uses
   %i.b = alloca [16 x i8], align 8                ; 5 uses
@@ -508,9 +508,10 @@ attributes #14 = { cold noreturn nounwind }
 !37 = !{!29, !25}
 !38 = !{i64 -187917837156827741}
 !39 = !{i64 -8435118722064195825}
-!40 = !{i64 -8187140066110229258}
-!41 = !{i64 8}
-!42 = !{i64 0, i64 -9223372036854775808}
-!43 = !{i64 1, i64 0}
-!44 = !{i64 -6544175254126213923}
+!40 = distinct !{null, null, null, null, null, null}
+!41 = !{i64 -8187140066110229258}
+!42 = !{i64 8}
+!43 = !{i64 0, i64 -9223372036854775808}
+!44 = !{i64 1, i64 0}
+!45 = !{i64 -6544175254126213923}
 end_hunk_0

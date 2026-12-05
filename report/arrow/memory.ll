@@ -202,7 +202,7 @@ _ZN5arrow6ResultIPvED2Ev.exit6:                   ; preds = %bb.d, %bb.c, %.body
 }
 
 ; Function Attrs: mustprogress uwtable
-define linkonce_odr void @_ZN5arrow6FutureIPvE14DoMarkFinishedENS_6ResultIS1_EE(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef %1) local_unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 !guid !204 {
+define linkonce_odr void @_ZN5arrow6FutureIPvE14DoMarkFinishedENS_6ResultIS1_EE(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef %1) local_unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 !guid !205 {
 bb.a:
   %2 = alloca %"class.arrow::Result.66", align 8  ; 10 uses
   store ptr null, ptr %2, align 8, !tbaa !60
@@ -268,7 +268,7 @@ _ZN5arrow6ResultIPvEC2IS1_vEEONS0_IT_EE.exit.i:   ; preds = %bb.d, %_ZN5arrow6St
 bb.f:                                             ; preds = %_ZN5arrow6ResultIPvEC2IS1_vEEONS0_IT_EE.exit.i
   %i.t = load ptr, ptr %i.q, align 8, !tbaa !62
   invoke void %i.t(ptr noundef nonnull %i.s)
-          to label %bb.h unwind label %bb.g
+          to label %bb.h unwind label %bb.g, !inline_history !204
 
 bb.g:                                             ; preds = %bb.f
   %i.u = landingpad { ptr, i32 }
@@ -338,7 +338,7 @@ declare void @_ZN5arrow10FutureImpl12MarkFinishedEv(ptr noundef nonnull align 8 
 declare void @_ZN5arrow10FutureImpl10MarkFailedEv(ptr noundef nonnull align 8 dereferenceable(72)) local_unnamed_addr #2
 
 ; Function Attrs: inlinehint mustprogress uwtable
-define linkonce_odr void @_ZZN5arrow6FutureIPvE9SetResultENS_6ResultIS1_EEENUlS1_E_8__invokeES1_(ptr noundef %0) #14 comdat align 2 !guid !205 {
+define linkonce_odr void @_ZZN5arrow6FutureIPvE9SetResultENS_6ResultIS1_EEENUlS1_E_8__invokeES1_(ptr noundef %0) #14 comdat align 2 !guid !206 {
 bb.a:
   %i.a = icmp eq ptr %0, null
   br i1 %i.a, label %_ZZN5arrow6FutureIPvE9SetResultENS_6ResultIS1_EEENKUlS1_E_clES1_.exit, label %bb.b
@@ -367,7 +367,7 @@ _ZZN5arrow6FutureIPvE9SetResultENS_6ResultIS1_EEENKUlS1_E_clES1_.exit: ; preds =
 }
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define linkonce_odr void @_ZN5arrow8internal6FnOnceIFvRKNS_6StatusEEE6FnImplIZNS0_8Executor6SubmitIRFPvSA_PKvmEJPhSF_RmENS_6FutureISA_EEEENS_6ResultIT1_EENS0_9TaskHintsENS_9StopTokenEOT_DpOT0_EUt_ED2Ev(ptr noundef nonnull align 8 dereferenceable(24) %0) unnamed_addr #4 comdat align 2 personality ptr @__gxx_personality_v0 !guid !206 {
+define linkonce_odr void @_ZN5arrow8internal6FnOnceIFvRKNS_6StatusEEE6FnImplIZNS0_8Executor6SubmitIRFPvSA_PKvmEJPhSF_RmENS_6FutureISA_EEEENS_6ResultIT1_EENS0_9TaskHintsENS_9StopTokenEOT_DpOT0_EUt_ED2Ev(ptr noundef nonnull align 8 dereferenceable(24) %0) unnamed_addr #4 comdat align 2 personality ptr @__gxx_personality_v0 !guid !207 {
 bb.a:
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN5arrow8internal6FnOnceIFvRKNS_6StatusEEE6FnImplIZNS0_8Executor6SubmitIRFPvSA_PKvmEJPhSF_RmENS_6FutureISA_EEEENS_6ResultIT1_EENS0_9TaskHintsENS_9StopTokenEOT_DpOT0_EUt_EE, i64 16), ptr %0, align 8, !tbaa !55
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -408,7 +408,7 @@ _ZZN5arrow8internal8Executor6SubmitIRFPvS3_PKvmEJPhS8_RmENS_6FutureIS3_EEEENS_6R
 }
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define linkonce_odr void @_ZN5arrow8internal6FnOnceIFvRKNS_6StatusEEE6FnImplIZNS0_8Executor6SubmitIRFPvSA_PKvmEJPhSF_RmENS_6FutureISA_EEEENS_6ResultIT1_EENS0_9TaskHintsENS_9StopTokenEOT_DpOT0_EUt_ED0Ev(ptr noundef nonnull align 8 dereferenceable(24) %0) unnamed_addr #4 comdat align 2 personality ptr @__gxx_personality_v0 !guid !208 {
+define linkonce_odr void @_ZN5arrow8internal6FnOnceIFvRKNS_6StatusEEE6FnImplIZNS0_8Executor6SubmitIRFPvSA_PKvmEJPhSF_RmENS_6FutureISA_EEEENS_6ResultIT1_EENS0_9TaskHintsENS_9StopTokenEOT_DpOT0_EUt_ED0Ev(ptr noundef nonnull align 8 dereferenceable(24) %0) unnamed_addr #4 comdat align 2 personality ptr @__gxx_personality_v0 !guid !209 {
 bb.a:
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN5arrow8internal6FnOnceIFvRKNS_6StatusEEE6FnImplIZNS0_8Executor6SubmitIRFPvSA_PKvmEJPhSF_RmENS_6FutureISA_EEEENS_6ResultIT1_EENS0_9TaskHintsENS_9StopTokenEOT_DpOT0_EUt_EE, i64 16), ptr %0, align 8, !tbaa !55
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -441,7 +441,7 @@ bb.e:                                             ; preds = %_ZN9__gnu_cxx27__ex
   %i.i = load ptr, ptr %i.b, align 8, !tbaa !55
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 24
   %i.k = load ptr, ptr %i.j, align 8
-  tail call void %i.k(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #20, !inline_history !207
+  tail call void %i.k(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #20, !inline_history !208
   br label %_ZN5arrow8internal6FnOnceIFvRKNS_6StatusEEE6FnImplIZNS0_8Executor6SubmitIRFPvSA_PKvmEJPhSF_RmENS_6FutureISA_EEEENS_6ResultIT1_EENS0_9TaskHintsENS_9StopTokenEOT_DpOT0_EUt_ED2Ev.exit
 
 _ZN5arrow8internal6FnOnceIFvRKNS_6StatusEEE6FnImplIZNS0_8Executor6SubmitIRFPvSA_PKvmEJPhSF_RmENS_6FutureISA_EEEENS_6ResultIT1_EENS0_9TaskHintsENS_9StopTokenEOT_DpOT0_EUt_ED2Ev.exit: ; preds = %bb.a, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i.i, %bb.e
@@ -450,7 +450,7 @@ _ZN5arrow8internal6FnOnceIFvRKNS_6StatusEEE6FnImplIZNS0_8Executor6SubmitIRFPvSA_
 }
 
 ; Function Attrs: mustprogress uwtable
-define linkonce_odr void @_ZN5arrow8internal6FnOnceIFvRKNS_6StatusEEE6FnImplIZNS0_8Executor6SubmitIRFPvSA_PKvmEJPhSF_RmENS_6FutureISA_EEEENS_6ResultIT1_EENS0_9TaskHintsENS_9StopTokenEOT_DpOT0_EUt_E6invokeES4_(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) unnamed_addr #0 comdat align 2 !guid !209 {
+define linkonce_odr void @_ZN5arrow8internal6FnOnceIFvRKNS_6StatusEEE6FnImplIZNS0_8Executor6SubmitIRFPvSA_PKvmEJPhSF_RmENS_6FutureISA_EEEENS_6ResultIT1_EENS0_9TaskHintsENS_9StopTokenEOT_DpOT0_EUt_E6invokeES4_(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) unnamed_addr #0 comdat align 2 !guid !210 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   tail call void @_ZZN5arrow8internal8Executor6SubmitIRFPvS3_PKvmEJPhS8_RmENS_6FutureIS3_EEEENS_6ResultIT1_EENS0_9TaskHintsENS_9StopTokenEOT_DpOT0_ENUt_clERKNS_6StatusE(ptr noundef nonnull align 8 dereferenceable(16) %i.a, ptr noundef nonnull align 8 dereferenceable(8) %1)
@@ -458,21 +458,21 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress uwtable
-define linkonce_odr void @_ZZN5arrow8internal8Executor6SubmitIRFPvS3_PKvmEJPhS8_RmENS_6FutureIS3_EEEENS_6ResultIT1_EENS0_9TaskHintsENS_9StopTokenEOT_DpOT0_ENUt_clERKNS_6StatusE(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) local_unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 !guid !215 {
+define linkonce_odr void @_ZZN5arrow8internal8Executor6SubmitIRFPvS3_PKvmEJPhS8_RmENS_6FutureIS3_EEEENS_6ResultIT1_EENS0_9TaskHintsENS_9StopTokenEOT_DpOT0_ENUt_clERKNS_6StatusE(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) local_unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 !guid !216 {
 bb.a:
   %2 = alloca %"class.arrow::Result.66", align 8  ; 10 uses
   %3 = alloca %"class.arrow::Future", align 8     ; 9 uses
   %4 = alloca %"class.arrow::Result.66", align 8  ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #20
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !216)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !217)
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !90, !noalias !217 ; 5 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !90, !noalias !218 ; 5 uses
   %.not.i.i.i.i.i = icmp eq ptr %i.b, null
   br i1 %.not.i.i.i.i.i, label %_ZN5arrow10WeakFutureIPvE3getEv.exit.thread, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 3 uses
-  %i.d = load atomic i32, ptr %i.c monotonic, align 8, !noalias !217
+  %i.d = load atomic i32, ptr %i.c monotonic, align 8, !noalias !218
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.d, %bb.b
@@ -482,28 +482,28 @@ bb.c:                                             ; preds = %bb.d, %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %i.e = add nsw i32 %.06.i.i.i.i.i.i, 1
-  %i.f = cmpxchg weak ptr %i.c, i32 %.06.i.i.i.i.i.i, i32 %i.e acq_rel monotonic, align 8, !noalias !217 ; 2 uses
+  %i.f = cmpxchg weak ptr %i.c, i32 %.06.i.i.i.i.i.i, i32 %i.e acq_rel monotonic, align 8, !noalias !218 ; 2 uses
   %i.g = extractvalue { i32, i1 } %i.f, 1
   %i.h = extractvalue { i32, i1 } %i.f, 0
-  br i1 %i.g, label %_ZNKSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EE16_M_get_use_countEv.exit.i.i.i.i, label %bb.c, !llvm.loop !214
+  br i1 %i.g, label %_ZNKSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EE16_M_get_use_countEv.exit.i.i.i.i, label %bb.c, !llvm.loop !215
 
 _ZNKSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EE16_M_get_use_countEv.exit.i.i.i.i: ; preds = %bb.d
-  %i.i = load atomic i32, ptr %i.c monotonic, align 8, !noalias !217
+  %i.i = load atomic i32, ptr %i.c monotonic, align 8, !noalias !218
   %.not.i.i.i.i = icmp eq i32 %i.i, 0
   br i1 %.not.i.i.i.i, label %_ZN5arrow10WeakFutureIPvE3getEv.exit.thread, label %_ZN5arrow10WeakFutureIPvE3getEv.exit
 
 _ZN5arrow10WeakFutureIPvE3getEv.exit.thread:      ; preds = %bb.c, %bb.a, %_ZNKSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EE16_M_get_use_countEv.exit.i.i.i.i
   %.sroa.3.0.i.ph = phi ptr [ null, %bb.a ], [ %i.b, %_ZNKSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EE16_M_get_use_countEv.exit.i.i.i.i ], [ null, %bb.c ] ; 2 uses
-  store ptr null, ptr %3, align 8, !tbaa !65, !alias.scope !216
+  store ptr null, ptr %3, align 8, !tbaa !65, !alias.scope !217
   %i.j = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store ptr %.sroa.3.0.i.ph, ptr %i.j, align 8, !tbaa !50, !alias.scope !216
+  store ptr %.sroa.3.0.i.ph, ptr %i.j, align 8, !tbaa !50, !alias.scope !217
   br label %_ZN5arrow6ResultIPvED2Ev.exit
 
 _ZN5arrow10WeakFutureIPvE3getEv.exit:             ; preds = %_ZNKSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EE16_M_get_use_countEv.exit.i.i.i.i
-  %i.k = load ptr, ptr %0, align 8, !tbaa !89, !noalias !217 ; 2 uses
-  store ptr %i.k, ptr %3, align 8, !tbaa !65, !alias.scope !216
+  %i.k = load ptr, ptr %0, align 8, !tbaa !89, !noalias !218 ; 2 uses
+  store ptr %i.k, ptr %3, align 8, !tbaa !65, !alias.scope !217
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
-  store ptr %i.b, ptr %i.l, align 8, !tbaa !50, !alias.scope !216
+  store ptr %i.b, ptr %i.l, align 8, !tbaa !50, !alias.scope !217
   %.not.i.i.not = icmp eq ptr %i.k, null
   br i1 %.not.i.i.not, label %_ZN5arrow6ResultIPvED2Ev.exit.thread, label %bb.e
 
@@ -665,7 +665,7 @@ _ZN5arrow6FutureIPvED2Ev.exit:                    ; preds = %_ZN5arrow6ResultIPv
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr void @_ZN5arrow6ResultIPvEC2ERKNS_6StatusE(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) unnamed_addr #5 comdat align 2 personality ptr @__gxx_personality_v0 !guid !218 {
+define linkonce_odr void @_ZN5arrow6ResultIPvEC2ERKNS_6StatusE(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) unnamed_addr #5 comdat align 2 personality ptr @__gxx_personality_v0 !guid !219 {
 bb.a:
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
@@ -757,7 +757,7 @@ bb.h:                                             ; preds = %bb.a, %bb.e, %bb.d,
 declare void @_ZN5arrow8internal14DieWithMessageERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(32)) local_unnamed_addr #2
 
 ; Function Attrs: inlinehint mustprogress uwtable
-define linkonce_odr void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_S9_(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %2) local_unnamed_addr #14 comdat personality ptr @__gxx_personality_v0 !guid !219 {
+define linkonce_odr void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_S9_(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %2) local_unnamed_addr #14 comdat personality ptr @__gxx_personality_v0 !guid !220 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 5 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !85   ; 7 uses
@@ -925,7 +925,7 @@ bb.l:                                             ; preds = %_ZNSt7__cxx1112basi
 }
 
 ; Function Attrs: mustprogress uwtable
-define linkonce_odr void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef %1, ptr noundef nonnull align 1 dereferenceable(1) %2) unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 !guid !220 {
+define linkonce_odr void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef %1, ptr noundef nonnull align 1 dereferenceable(1) %2) unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 !guid !221 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   store ptr %i.a, ptr %0, align 8, !tbaa !92
@@ -989,7 +989,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f, %._cri
 }
 
 ; Function Attrs: mustprogress uwtable
-define linkonce_odr noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %1, i64 noundef %2, ptr noundef %3, i64 noundef %4) local_unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 !guid !221 {
+define linkonce_odr noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %1, i64 noundef %2, ptr noundef %3, i64 noundef %4) local_unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 !guid !222 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !85   ; 6 uses
@@ -1090,7 +1090,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit: ; pre
 declare void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_replace_coldEPcmPKcmm(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef, i64 noundef, ptr noundef, i64 noundef, i64 noundef) local_unnamed_addr #15
 
 ; Function Attrs: mustprogress uwtable
-define linkonce_odr void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %1, i64 noundef %2, ptr noundef %3, i64 noundef %4) local_unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 !guid !222 {
+define linkonce_odr void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %1, i64 noundef %2, ptr noundef %3, i64 noundef %4) local_unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 !guid !223 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load i64, ptr %i.a, align 8, !tbaa !85   ; 4 uses
@@ -1486,23 +1486,24 @@ attributes #25 = { cold }
 !201 = !{i64 -4792151573813224797}
 !202 = !{i64 -512338342071364348}
 !203 = !{i64 4963448036550298043}
-!204 = !{i64 4757817351116177563}
-!205 = !{i64 -764533051892868560}
-!206 = !{i64 8297837607732649752}
-!207 = distinct !{ptr @_ZN5arrow8internal6FnOnceIFvRKNS_6StatusEEE6FnImplIZNS0_8Executor6SubmitIRFPvSA_PKvmEJPhSF_RmENS_6FutureISA_EEEENS_6ResultIT1_EENS0_9TaskHintsENS_9StopTokenEOT_DpOT0_EUt_ED2Ev, null, null, null, null, null}
-!208 = !{i64 3659719645428059574}
-!209 = !{i64 -5797302747446794021}
-!210 = distinct !{!210, i1 true, !"_ZN5arrow10WeakFutureIPvE3getEv"}
-!211 = distinct !{!211, !210, !"_ZN5arrow10WeakFutureIPvE3getEv: argument 0"}
-!212 = distinct !{!212, i1 true, !"_ZNKSt8weak_ptrIN5arrow10FutureImplEE4lockEv"}
-!213 = distinct !{!213, !212, !"_ZNKSt8weak_ptrIN5arrow10FutureImplEE4lockEv: argument 0"}
-!214 = distinct !{!214, !81}
-!215 = !{i64 4505359401774028128}
-!216 = !{!211}
-!217 = !{!213, !211}
-!218 = !{i64 5879999613446962889}
-!219 = !{i64 4436414345889955668}
-!220 = !{i64 -1249690785945693651}
-!221 = !{i64 -856022040860986649}
-!222 = !{i64 -3904468634405276655}
+!204 = distinct !{null, null, null, null, null}
+!205 = !{i64 4757817351116177563}
+!206 = !{i64 -764533051892868560}
+!207 = !{i64 8297837607732649752}
+!208 = distinct !{ptr @_ZN5arrow8internal6FnOnceIFvRKNS_6StatusEEE6FnImplIZNS0_8Executor6SubmitIRFPvSA_PKvmEJPhSF_RmENS_6FutureISA_EEEENS_6ResultIT1_EENS0_9TaskHintsENS_9StopTokenEOT_DpOT0_EUt_ED2Ev, null, null, null, null, null}
+!209 = !{i64 3659719645428059574}
+!210 = !{i64 -5797302747446794021}
+!211 = distinct !{!211, i1 true, !"_ZN5arrow10WeakFutureIPvE3getEv"}
+!212 = distinct !{!212, !211, !"_ZN5arrow10WeakFutureIPvE3getEv: argument 0"}
+!213 = distinct !{!213, i1 true, !"_ZNKSt8weak_ptrIN5arrow10FutureImplEE4lockEv"}
+!214 = distinct !{!214, !213, !"_ZNKSt8weak_ptrIN5arrow10FutureImplEE4lockEv: argument 0"}
+!215 = distinct !{!215, !81}
+!216 = !{i64 4505359401774028128}
+!217 = !{!212}
+!218 = !{!214, !212}
+!219 = !{i64 5879999613446962889}
+!220 = !{i64 4436414345889955668}
+!221 = !{i64 -1249690785945693651}
+!222 = !{i64 -856022040860986649}
+!223 = !{i64 -3904468634405276655}
 end_hunk_0

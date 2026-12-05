@@ -204,7 +204,7 @@ bb.q:                                             ; preds = %bb.p, %bb.o
 
 .thread.i:                                        ; preds = %bb.q
   %i.av = load i32, ptr %i.ao, align 4, !tbaa !15, !noalias !276
-  %i.aw = add nsw i32 %i.av, 1
+  %i.aw = add nsw i32 %i.av, 1                    ; 2 uses
   store i32 %i.aw, ptr %i.ao, align 4, !tbaa !15, !noalias !276
   store ptr %i.al, ptr %0, align 8, !tbaa !141, !alias.scope !275
   store ptr %i.an, ptr %i.au, align 8, !tbaa !131, !alias.scope !275
@@ -216,10 +216,14 @@ bb.r:                                             ; preds = %bb.q
   %i.ay = icmp eq i8 %.pre.i, 0
   store ptr %i.al, ptr %0, align 8, !tbaa !141, !alias.scope !275
   store ptr %i.an, ptr %i.au, align 8, !tbaa !131, !alias.scope !275
-  br i1 %i.ay, label %bb.t, label %bb.s
+  br i1 %i.ay, label %bb.t, label %._crit_edge
 
-bb.s:                                             ; preds = %bb.r, %.thread.i
-  %12 = load i32, ptr %i.ao, align 4, !tbaa !15, !noalias !275
+._crit_edge:                                      ; preds = %bb.r
+  %.pre142 = load i32, ptr %i.ao, align 4, !tbaa !15, !noalias !275
+  br label %bb.s
+
+bb.s:                                             ; preds = %._crit_edge, %.thread.i
+  %12 = phi i32 [ %.pre142, %._crit_edge ], [ %i.aw, %.thread.i ]
   %i.az = add nsw i32 %12, 1
   store i32 %i.az, ptr %i.ao, align 4, !tbaa !15, !noalias !275
   br label %bb.u
@@ -537,7 +541,7 @@ bb.bb:                                            ; preds = %bb.ba, %bb.az
 
 .thread.i66:                                      ; preds = %bb.bb
   %i.ep = load i32, ptr %i.ei, align 4, !tbaa !15, !noalias !280
-  %i.eq = add nsw i32 %i.ep, 1
+  %i.eq = add nsw i32 %i.ep, 1                    ; 2 uses
   store i32 %i.eq, ptr %i.ei, align 4, !tbaa !15, !noalias !280
   store ptr %i.eg, ptr %0, align 8, !tbaa !141, !alias.scope !279
   store ptr %i.eh, ptr %i.eo, align 8, !tbaa !131, !alias.scope !279
@@ -549,10 +553,14 @@ bb.bc:                                            ; preds = %bb.bb
   %i.es = icmp eq i8 %.pre.i70, 0
   store ptr %i.eg, ptr %0, align 8, !tbaa !141, !alias.scope !279
   store ptr %i.eh, ptr %i.eo, align 8, !tbaa !131, !alias.scope !279
-  br i1 %i.es, label %bb.be, label %bb.bd
+  br i1 %i.es, label %bb.be, label %._crit_edge146
 
-bb.bd:                                            ; preds = %bb.bc, %.thread.i66
-  %13 = load i32, ptr %i.ei, align 4, !tbaa !15, !noalias !279
+._crit_edge146:                                   ; preds = %bb.bc
+  %.pre147 = load i32, ptr %i.ei, align 4, !tbaa !15, !noalias !279
+  br label %bb.bd
+
+bb.bd:                                            ; preds = %._crit_edge146, %.thread.i66
+  %13 = phi i32 [ %.pre147, %._crit_edge146 ], [ %i.eq, %.thread.i66 ]
   %i.et = add nsw i32 %13, 1
   store i32 %i.et, ptr %i.ei, align 4, !tbaa !15, !noalias !279
   br label %bb.bf

@@ -202,10 +202,10 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNvMs_NtNtNtCs2AWtUsOyxgP_3std2io8buffe
 }
 
 ; Function Attrs: nonlazybind uwtable
-define hidden void @_RNvXs7_NtNtNtCs2AWtUsOyxgP_3std2io8buffered9bufwriterINtB5_9BufWriterINtNtCscdodAO9FK5_5alloc3vec3VechEENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCsjuuR0A7jYsh_18strip_ansi_escapes(ptr noalias noundef align 8 dereferenceable(56) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !26 {
+define hidden void @_RNvXs7_NtNtNtCs2AWtUsOyxgP_3std2io8buffered9bufwriterINtB5_9BufWriterINtNtCscdodAO9FK5_5alloc3vec3VechEENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCsjuuR0A7jYsh_18strip_ansi_escapes(ptr noalias noundef align 8 dereferenceable(56) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !27 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.b = load i8, ptr %i.a, align 8, !range !27, !noundef !4
+  %i.b = load i8, ptr %i.a, align 8, !range !28, !noundef !4
   %i.c = trunc nuw i8 %i.b to i1
   br i1 %i.c, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6result6ResultuNtNtNtCs2AWtUsOyxgP_3std2io5error5ErrorEECsjuuR0A7jYsh_18strip_ansi_escapes.exit, label %bb.b
 
@@ -222,7 +222,7 @@ bb.c:                                             ; preds = %bb.b
     i64 3, label %bb.d
     i64 0, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6result6ResultuNtNtNtCs2AWtUsOyxgP_3std2io5error5ErrorEECsjuuR0A7jYsh_18strip_ansi_escapes.exit
     i64 1, label %bb.e
-  ], !prof !28
+  ], !prof !29
 
 default.unreachable:                              ; preds = %bb.c
   unreachable
@@ -248,7 +248,7 @@ bb.e:                                             ; preds = %bb.c
 bb.f:                                             ; preds = %bb.e
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val.i.i.i.i.i.i) ]
   invoke void %i.m(ptr noundef nonnull %.val.i.i.i.i.i.i)
-          to label %bb.g unwind label %bb.i
+          to label %bb.g unwind label %bb.i, !inline_history !26
 
 bb.g:                                             ; preds = %bb.f, %bb.e
   %i.n = getelementptr inbounds nuw i8, ptr %.val1.i.i.i.i.i.i, i64 8
@@ -258,7 +258,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
 
 bb.h:                                             ; preds = %bb.g
   %i.q = getelementptr inbounds nuw i8, ptr %.val1.i.i.i.i.i.i, i64 16
-  %i.r = load i64, ptr %i.q, align 8, !range !29, !invariant.load !4
+  %i.r = load i64, ptr %i.q, align 8, !range !30, !invariant.load !4
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val.i.i.i.i.i.i) ]
   tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i.i.i.i.i, i64 noundef range(i64 1, -9223372036854775808) %i.o, i64 noundef range(i64 1, 536870913) %i.r) #12
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtNtCs2AWtUsOyxgP_3std2io5error6CustomEECsjuuR0A7jYsh_18strip_ansi_escapes.exit.i.i.i.i.i
@@ -273,7 +273,7 @@ bb.i:                                             ; preds = %bb.f
 
 bb.j:                                             ; preds = %bb.i
   %i.w = getelementptr inbounds nuw i8, ptr %.val1.i.i.i.i.i.i, i64 16
-  %i.x = load i64, ptr %i.w, align 8, !range !29, !invariant.load !4
+  %i.x = load i64, ptr %i.w, align 8, !range !30, !invariant.load !4
   tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i.i.i.i.i, i64 noundef range(i64 1, -9223372036854775808) %i.u, i64 noundef range(i64 1, 536870913) %i.x) #12
   br label %bb.k
 
@@ -380,8 +380,9 @@ attributes #12 = { nounwind }
 !23 = !{i64 -221115310051158708}
 !24 = !{!19}
 !25 = !{!22, !20}
-!26 = !{i64 3378184856248536308}
-!27 = !{i8 0, i8 2}
-!28 = !{!"branch_weights", i32 1, i32 2000, i32 2000, i32 2000, i32 2000}
-!29 = !{i64 1, i64 536870913}
+!26 = distinct !{null, null, null, null, null, null, null, null}
+!27 = !{i64 3378184856248536308}
+!28 = !{i8 0, i8 2}
+!29 = !{!"branch_weights", i32 1, i32 2000, i32 2000, i32 2000, i32 2000}
+!30 = !{i64 1, i64 536870913}
 end_hunk_0

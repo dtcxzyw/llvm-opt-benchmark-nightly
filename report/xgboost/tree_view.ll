@@ -204,7 +204,7 @@ bb.p:                                             ; preds = %bb.o, %bb.n, %._cri
   store i8 0, ptr %i.bl, align 1, !tbaa !55
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #7
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #7
-  store i32 0, ptr %i.g, align 4, !tbaa !152
+  store i32 0, ptr %i.g, align 4, !tbaa !153
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #7
   store i64 -1, ptr %i.h, align 8, !tbaa !46
   %i.bm = load ptr, ptr %4, align 8, !tbaa !53
@@ -288,18 +288,18 @@ _ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic
           to label %_ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE.exit60 unwind label %bb.af ; 0 uses
 
 _ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE.exit60: ; preds = %_ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE.exit58
-  call void @llvm.experimental.noalias.scope.decl(metadata !153)
   call void @llvm.experimental.noalias.scope.decl(metadata !154)
+  call void @llvm.experimental.noalias.scope.decl(metadata !155)
   %i.cn = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
-  store ptr %i.cn, ptr %0, align 8, !tbaa !56, !alias.scope !155
+  store ptr %i.cn, ptr %0, align 8, !tbaa !56, !alias.scope !156
   %i.co = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 0, ptr %i.co, align 8, !tbaa !54, !alias.scope !155
-  store i8 0, ptr %i.cn, align 8, !tbaa !55, !alias.scope !155
+  store i64 0, ptr %i.co, align 8, !tbaa !54, !alias.scope !156
+  store i8 0, ptr %i.cn, align 8, !tbaa !55, !alias.scope !156
   %i.cp = getelementptr inbounds nuw i8, ptr %7, i64 48
-  %i.cq = load ptr, ptr %i.cp, align 8, !tbaa !62, !noalias !155 ; 3 uses
+  %i.cq = load ptr, ptr %i.cp, align 8, !tbaa !62, !noalias !156 ; 3 uses
   %.not.i.not.i.i = icmp eq ptr %i.cq, null
   %i.cr = getelementptr inbounds nuw i8, ptr %7, i64 32
-  %i.cs = load ptr, ptr %i.cr, align 8, !noalias !155 ; 2 uses
+  %i.cs = load ptr, ptr %i.cr, align 8, !noalias !156 ; 2 uses
   %i.ct = icmp ugt ptr %i.cq, %i.cs
   %.08.i.i.i = select i1 %i.ct, ptr %i.cq, ptr %i.cs ; 2 uses
   %.not5.i.i = icmp eq ptr %.08.i.i.i, null
@@ -308,7 +308,7 @@ _ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic
 
 bb.w:                                             ; preds = %_ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE.exit60
   %i.cu = getelementptr inbounds nuw i8, ptr %7, i64 40
-  %i.cv = load ptr, ptr %i.cu, align 8, !tbaa !63, !noalias !155 ; 2 uses
+  %i.cv = load ptr, ptr %i.cu, align 8, !tbaa !63, !noalias !156 ; 2 uses
   %i.cw = ptrtoint ptr %.08.i.i.i to i64
   %i.cx = ptrtoint ptr %i.cv to i64
   %i.cy = sub i64 %i.cw, %i.cx
@@ -318,12 +318,12 @@ bb.w:                                             ; preds = %_ZStlsIcSt11char_tr
 bb.x:                                             ; preds = %bb.y, %bb.w
   %i.da = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %i.db = load ptr, ptr %0, align 8, !tbaa !53, !alias.scope !155 ; 2 uses
+  %i.db = load ptr, ptr %0, align 8, !tbaa !53, !alias.scope !156 ; 2 uses
   %i.dc = icmp eq ptr %i.db, %i.cn
   br i1 %i.dc, label %.body, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i: ; preds = %bb.x
-  %i.dd = load i64, ptr %i.cn, align 8, !tbaa !55, !alias.scope !155
+  %i.dd = load i64, ptr %i.cn, align 8, !tbaa !55, !alias.scope !156
   %i.de = add i64 %i.dd, 1
   call void @_ZdlPvm(ptr noundef %i.db, i64 noundef %i.de) #24
   br label %.body
@@ -374,7 +374,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
 
 _ZNSt10unique_ptrIcPFvPvEED2Ev.exit:              ; preds = %_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEED1Ev.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #7
-  call void @free(ptr noundef nonnull %i.bn)
+  call void @free(ptr noundef nonnull %i.bn), !inline_history !152
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #7
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #7
   %i.dy = load ptr, ptr %5, align 8, !tbaa !53    ; 2 uses
@@ -471,7 +471,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i70
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i71: ; preds = %bb.ag, %bb.ad, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i70
   %.pn.pn = phi { ptr, i32 } [ %i.eo, %bb.ad ], [ %.pn, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i70 ], [ %.pn, %bb.ag ]
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #7
-  call void @free(ptr noundef nonnull %i.bn)
+  call void @free(ptr noundef nonnull %i.bn), !inline_history !152
   br label %_ZNSt10unique_ptrIcPFvPvEED2Ev.exit74
 
 _ZNSt10unique_ptrIcPFvPvEED2Ev.exit74:            ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i71, %bb.ac
@@ -523,7 +523,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit83: ; preds = %_ZN
   br i1 %i.bo, label %bb.ah, label %_ZNSt10unique_ptrIcPFvPvEED2Ev.exit85
 
 bb.ah:                                            ; preds = %.critedge
-  call void @free(ptr noundef nonnull %i.bn)
+  call void @free(ptr noundef nonnull %i.bn), !inline_history !152
   br label %_ZNSt10unique_ptrIcPFvPvEED2Ev.exit85
 
 _ZNSt10unique_ptrIcPFvPvEED2Ev.exit85:            ; preds = %bb.ah, %.critedge
@@ -911,8 +911,9 @@ attributes #26 = { builtin allocsize(0) }
 !149 = distinct !{!149, !148, !"_ZNKSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv: argument 0"}
 !150 = distinct !{!150, i1 true, !"_ZNKSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEE3strEv"}
 !151 = distinct !{!151, !150, !"_ZNKSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEE3strEv: argument 0"}
-!152 = !{!5, !5, i64 0}
-!153 = !{!149}
-!154 = !{!151}
-!155 = !{!151, !149}
+!152 = distinct !{null}
+!153 = !{!5, !5, i64 0}
+!154 = !{!149}
+!155 = !{!151}
+!156 = !{!151, !149}
 end_hunk_0

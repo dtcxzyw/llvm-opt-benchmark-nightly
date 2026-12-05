@@ -167,7 +167,7 @@ bb.e:                                             ; preds = %bb.d
   %i.n = getelementptr i8, ptr %i.m, i64 -8
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !16
   invoke void %i.l(ptr noundef %i.o)
-          to label %bb.f unwind label %.loopexit.split-lp
+          to label %bb.f unwind label %.loopexit.split-lp, !inline_history !23
 
 bb.f:                                             ; preds = %.lr.ph.i.peel
   br i1 %.not50, label %.lr.ph.i.preheader.peel.newph, label %_ZN17meshopt_AllocatorD2Ev.exit
@@ -176,7 +176,7 @@ bb.f:                                             ; preds = %.lr.ph.i.peel
   %i.p = load ptr, ptr %6, align 8, !tbaa !16
   %i.q = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZN17meshopt_Allocator7storageEvE1s, i64 8), align 8, !tbaa !17
   invoke void %i.q(ptr noundef %i.p)
-          to label %_ZN17meshopt_AllocatorD2Ev.exit unwind label %.loopexit.split-lp
+          to label %_ZN17meshopt_AllocatorD2Ev.exit unwind label %.loopexit.split-lp, !inline_history !23
 
 .loopexit.split-lp:                               ; preds = %.lr.ph.i.preheader.peel.newph, %.lr.ph.i.peel
   %lpad.loopexit.split-lp = landingpad { ptr, i32 }
@@ -255,7 +255,7 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph
   %i.g = add i64 %.04, -1                         ; 2 uses
   %.not = icmp eq i64 %i.g, 0
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !23
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !24
 
 bb.c:                                             ; preds = %.lr.ph
   %i.h = landingpad { ptr, i32 }
@@ -327,5 +327,6 @@ attributes #11 = { noreturn nounwind }
 !20 = distinct !{null}
 !21 = distinct !{!21, !10}
 !22 = !{!12, !11, i64 0}
-!23 = distinct !{!23, !10}
+!23 = !{ptr @_ZN17meshopt_AllocatorD2Ev}
+!24 = distinct !{!24, !10}
 end_hunk_0

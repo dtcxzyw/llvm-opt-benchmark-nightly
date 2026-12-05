@@ -205,7 +205,7 @@ bb.a:
   %9 = alloca %"class.std::vector.9", align 16    ; 5 uses
   %10 = alloca %"class.std::vector.24", align 8   ; 5 uses
   %11 = alloca %"class.DecGraph::TruthTable", align 8 ; 10 uses
-  %12 = alloca %"class.DecGraph::TruthTable", align 8 ; 10 uses
+  %12 = alloca %"class.DecGraph::TruthTable", align 8 ; 9 uses
   %13 = alloca %"class.std::set.70", align 8      ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #36
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
@@ -608,7 +608,11 @@ _ZN8DecGraph10TruthTable8cofactorEjb.exit:        ; preds = %._crit_edge145.i, %
   %i.abv = select i1 %i.abs, i1 true, i1 %i.abu
   store i64 0, ptr %i.au, align 8, !tbaa !37, !alias.scope !462
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %12, i8 0, i64 17, i1 false), !alias.scope !462
-  br i1 %i.abv, label %_ZN8DecGraph10TruthTable8cofactorEjb.exit299, label %bb.cl
+  br i1 %i.abv, label %_ZN8DecGraph10TruthTable8cofactorEjb.exit._ZN8DecGraph10TruthTable8cofactorEjb.exit299_crit_edge, label %bb.cl
+
+_ZN8DecGraph10TruthTable8cofactorEjb.exit._ZN8DecGraph10TruthTable8cofactorEjb.exit299_crit_edge: ; preds = %_ZN8DecGraph10TruthTable8cofactorEjb.exit
+  %.pre834 = load ptr, ptr %i.wy, align 8, !tbaa !36
+  br label %_ZN8DecGraph10TruthTable8cofactorEjb.exit299
 
 bb.cl:                                            ; preds = %_ZN8DecGraph10TruthTable8cofactorEjb.exit
   call void @_ZN8DecGraph10TruthTable6createEm(ptr noundef nonnull align 8 dereferenceable(32) %12, i64 noundef %i.abt)
@@ -624,7 +628,7 @@ bb.cm:                                            ; preds = %bb.cl
   unreachable
 
 bb.cn:                                            ; preds = %bb.cl
-  %i.aca = load ptr, ptr %i.wy, align 8, !tbaa !36, !noalias !462 ; 6 uses
+  %i.aca = load ptr, ptr %i.wy, align 8, !tbaa !36, !noalias !462 ; 12 uses
   %.not.i.i282 = icmp eq ptr %i.aca, null         ; 3 uses
   br i1 %.not.i.i282, label %_ZNK8DecGraph10TruthTable4dataEv.exit.i283, label %bb.co
 
@@ -636,7 +640,7 @@ bb.co:                                            ; preds = %bb.cn
 _ZNK8DecGraph10TruthTable4dataEv.exit.i283:       ; preds = %bb.co, %bb.cn
   %.0.i.i284 = phi ptr [ %i.acc, %bb.co ], [ null, %bb.cn ] ; 9 uses
   %.0.i.i2841078 = ptrtoaddr ptr %.0.i.i284 to i64 ; 2 uses
-  %i.acd = load ptr, ptr %12, align 8, !tbaa !36, !alias.scope !462 ; 2 uses
+  %i.acd = load ptr, ptr %12, align 8, !tbaa !36, !alias.scope !462 ; 9 uses
   %.not.i74.i285 = icmp eq ptr %i.acd, null
   br i1 %.not.i74.i285, label %_ZNK8DecGraph10TruthTable4dataEv.exit76.i286, label %bb.cp
 
@@ -883,10 +887,11 @@ scalar.ph1098:                                    ; preds = %scalar.ph1098.prehe
   %niter1279.ncmp.1 = icmp eq i64 %niter1279.next.1, %unroll_iter1278
   br i1 %niter1279.ncmp.1, label %._crit_edge.i.loopexit.unr-lcssa, label %scalar.ph1098, !llvm.loop !450
 
-_ZN8DecGraph10TruthTable8cofactorEjb.exit299:     ; preds = %._crit_edge.i, %scalar.ph1079.prol.loopexit, %scalar.ph1079, %middle.block1090, %_ZN8DecGraph10TruthTable8cofactorEjb.exit, %bb.cq, %_ZNK8DecGraph10TruthTable6nWordsEv.exit.i296, %_ZNK8DecGraph10TruthTable6nWordsEv.exit80.i288
-  %14 = load ptr, ptr %11, align 8, !tbaa !36     ; 5 uses
-  %i.age = load ptr, ptr %i.wy, align 8, !tbaa !36 ; 6 uses
-  %i.agf = icmp eq ptr %14, %i.age
+_ZN8DecGraph10TruthTable8cofactorEjb.exit299:     ; preds = %._crit_edge.i, %scalar.ph1079.prol.loopexit, %scalar.ph1079, %middle.block1090, %_ZN8DecGraph10TruthTable8cofactorEjb.exit._ZN8DecGraph10TruthTable8cofactorEjb.exit299_crit_edge, %bb.cq, %_ZNK8DecGraph10TruthTable6nWordsEv.exit.i296, %_ZNK8DecGraph10TruthTable6nWordsEv.exit80.i288
+  %14 = phi ptr [ null, %_ZN8DecGraph10TruthTable8cofactorEjb.exit._ZN8DecGraph10TruthTable8cofactorEjb.exit299_crit_edge ], [ %i.acd, %middle.block1090 ], [ %i.acd, %_ZNK8DecGraph10TruthTable6nWordsEv.exit80.i288 ], [ %i.acd, %bb.cq ], [ %i.acd, %_ZNK8DecGraph10TruthTable6nWordsEv.exit.i296 ], [ %i.acd, %scalar.ph1079.prol.loopexit ], [ %i.acd, %scalar.ph1079 ], [ %i.acd, %._crit_edge.i ] ; 5 uses
+  %15 = phi ptr [ %.pre834, %_ZN8DecGraph10TruthTable8cofactorEjb.exit._ZN8DecGraph10TruthTable8cofactorEjb.exit299_crit_edge ], [ %i.aca, %middle.block1090 ], [ %i.aca, %_ZNK8DecGraph10TruthTable6nWordsEv.exit80.i288 ], [ null, %bb.cq ], [ %i.aca, %_ZNK8DecGraph10TruthTable6nWordsEv.exit.i296 ], [ %i.aca, %scalar.ph1079.prol.loopexit ], [ %i.aca, %scalar.ph1079 ], [ %i.aca, %._crit_edge.i ] ; 6 uses
+  %i.age = load ptr, ptr %11, align 8, !tbaa !36  ; 5 uses
+  %i.agf = icmp eq ptr %i.age, %15
   br i1 %i.agf, label %_ZNK8DecGraph10TruthTableeqERKS0_.exit.thread, label %bb.ct
 
 bb.ct:                                            ; preds = %_ZN8DecGraph10TruthTable8cofactorEjb.exit299
@@ -896,21 +901,21 @@ bb.ct:                                            ; preds = %_ZN8DecGraph10Truth
   br i1 %.not.i300, label %bb.cu, label %_ZNK8DecGraph10TruthTableeqERKS0_.exit
 
 bb.cu:                                            ; preds = %bb.ct
-  %.not.i.i301 = icmp eq ptr %14, null            ; 2 uses
+  %.not.i.i301 = icmp eq ptr %i.age, null         ; 2 uses
   br i1 %.not.i.i301, label %_ZNK8DecGraph10TruthTable4dataEv.exit.i302, label %bb.cv
 
 bb.cv:                                            ; preds = %bb.cu
-  %i.agi = getelementptr inbounds nuw i8, ptr %14, i64 8
+  %i.agi = getelementptr inbounds nuw i8, ptr %i.age, i64 8
   %i.agj = load ptr, ptr %i.agi, align 8, !tbaa !47
   br label %_ZNK8DecGraph10TruthTable4dataEv.exit.i302
 
 _ZNK8DecGraph10TruthTable4dataEv.exit.i302:       ; preds = %bb.cv, %bb.cu
   %.0.i.i303 = phi ptr [ %i.agj, %bb.cv ], [ null, %bb.cu ]
-  %.not.i17.i = icmp eq ptr %i.age, null
+  %.not.i17.i = icmp eq ptr %15, null
   br i1 %.not.i17.i, label %_ZNK8DecGraph10TruthTable4dataEv.exit19.i, label %bb.cw
 
 bb.cw:                                            ; preds = %_ZNK8DecGraph10TruthTable4dataEv.exit.i302
-  %i.agk = getelementptr inbounds nuw i8, ptr %i.age, i64 8
+  %i.agk = getelementptr inbounds nuw i8, ptr %15, i64 8
   %i.agl = load ptr, ptr %i.agk, align 8, !tbaa !47
   br label %_ZNK8DecGraph10TruthTable4dataEv.exit19.i
 
@@ -919,8 +924,8 @@ _ZNK8DecGraph10TruthTable4dataEv.exit19.i:        ; preds = %bb.cw, %_ZNK8DecGra
   br i1 %.not.i.i301, label %_ZNK8DecGraph10TruthTableeqERKS0_.exit.thread, label %_ZNK8DecGraph10TruthTable6nWordsEv.exit.i304
 
 _ZNK8DecGraph10TruthTable6nWordsEv.exit.i304:     ; preds = %_ZNK8DecGraph10TruthTable4dataEv.exit19.i
-  %i.agm = getelementptr inbounds nuw i8, ptr %14, i64 8
-  %i.agn = getelementptr inbounds nuw i8, ptr %14, i64 16
+  %i.agm = getelementptr inbounds nuw i8, ptr %i.age, i64 8
+  %i.agn = getelementptr inbounds nuw i8, ptr %i.age, i64 16
   %i.ago = load ptr, ptr %i.agn, align 8, !tbaa !52
   %i.agp = load ptr, ptr %i.agm, align 8, !tbaa !47
   %i.agq = ptrtoint ptr %i.ago to i64
@@ -950,8 +955,7 @@ bb.cx:                                            ; preds = %.lr.ph.i306
   br i1 %.not16.i, label %bb.cx, label %_ZNK8DecGraph10TruthTableeqERKS0_.exit
 
 _ZNK8DecGraph10TruthTableeqERKS0_.exit:           ; preds = %.lr.ph.i306, %bb.ct
-  %15 = load ptr, ptr %12, align 8, !tbaa !36     ; 5 uses
-  %i.aha = icmp eq ptr %15, %i.age
+  %i.aha = icmp eq ptr %14, %15
   br i1 %i.aha, label %_ZNK8DecGraph10TruthTableeqERKS0_.exit.thread, label %bb.cy
 
 bb.cy:                                            ; preds = %_ZNK8DecGraph10TruthTableeqERKS0_.exit
@@ -960,21 +964,21 @@ bb.cy:                                            ; preds = %_ZNK8DecGraph10Trut
   br i1 %.not.i309, label %bb.cz, label %_ZNK8DecGraph10TruthTableeqERKS0_.exit325
 
 bb.cz:                                            ; preds = %bb.cy
-  %.not.i.i311 = icmp eq ptr %15, null            ; 2 uses
+  %.not.i.i311 = icmp eq ptr %14, null            ; 2 uses
   br i1 %.not.i.i311, label %_ZNK8DecGraph10TruthTable4dataEv.exit.i312, label %bb.da
 
 bb.da:                                            ; preds = %bb.cz
-  %i.ahc = getelementptr inbounds nuw i8, ptr %15, i64 8
+  %i.ahc = getelementptr inbounds nuw i8, ptr %14, i64 8
   %i.ahd = load ptr, ptr %i.ahc, align 8, !tbaa !47
   br label %_ZNK8DecGraph10TruthTable4dataEv.exit.i312
 
 _ZNK8DecGraph10TruthTable4dataEv.exit.i312:       ; preds = %bb.da, %bb.cz
   %.0.i.i313 = phi ptr [ %i.ahd, %bb.da ], [ null, %bb.cz ]
-  %.not.i17.i314 = icmp eq ptr %i.age, null
+  %.not.i17.i314 = icmp eq ptr %15, null
   br i1 %.not.i17.i314, label %_ZNK8DecGraph10TruthTable4dataEv.exit19.i315, label %bb.db
 
 bb.db:                                            ; preds = %_ZNK8DecGraph10TruthTable4dataEv.exit.i312
-  %i.ahe = getelementptr inbounds nuw i8, ptr %i.age, i64 8
+  %i.ahe = getelementptr inbounds nuw i8, ptr %15, i64 8
   %i.ahf = load ptr, ptr %i.ahe, align 8, !tbaa !47
   br label %_ZNK8DecGraph10TruthTable4dataEv.exit19.i315
 
@@ -983,8 +987,8 @@ _ZNK8DecGraph10TruthTable4dataEv.exit19.i315:     ; preds = %bb.db, %_ZNK8DecGra
   br i1 %.not.i.i311, label %_ZNK8DecGraph10TruthTableeqERKS0_.exit.thread, label %_ZNK8DecGraph10TruthTable6nWordsEv.exit.i317
 
 _ZNK8DecGraph10TruthTable6nWordsEv.exit.i317:     ; preds = %_ZNK8DecGraph10TruthTable4dataEv.exit19.i315
-  %i.ahg = getelementptr inbounds nuw i8, ptr %15, i64 8
-  %i.ahh = getelementptr inbounds nuw i8, ptr %15, i64 16
+  %i.ahg = getelementptr inbounds nuw i8, ptr %14, i64 8
+  %i.ahh = getelementptr inbounds nuw i8, ptr %14, i64 16
   %i.ahi = load ptr, ptr %i.ahh, align 8, !tbaa !52
   %i.ahj = load ptr, ptr %i.ahg, align 8, !tbaa !47
   %i.ahk = ptrtoint ptr %i.ahi to i64
@@ -1387,7 +1391,7 @@ bb.a:
   %5 = alloca %"class.std::vector.24", align 8    ; 5 uses
   %i.a = alloca i32, align 4                      ; 11 uses
   %6 = alloca %"class.DecGraph::TruthTable", align 8 ; 10 uses
-  %7 = alloca %"class.DecGraph::TruthTable", align 8 ; 10 uses
+  %7 = alloca %"class.DecGraph::TruthTable", align 8 ; 9 uses
   %8 = alloca %"class.std::set.70", align 8       ; 8 uses
   %i.b = load ptr, ptr %2, align 8, !tbaa !67     ; 2 uses
   %i.c = load i32, ptr %i.b, align 4, !tbaa !46
@@ -1790,7 +1794,11 @@ _ZN8DecGraph10TruthTable8cofactorEjb.exit:        ; preds = %._crit_edge145.i, %
   %i.my = select i1 %i.mv, i1 true, i1 %i.mx
   store i64 0, ptr %i.ab, align 8, !tbaa !37, !alias.scope !492
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %7, i8 0, i64 17, i1 false), !alias.scope !492
-  br i1 %i.my, label %_ZN8DecGraph10TruthTable8cofactorEjb.exit166, label %bb.ac
+  br i1 %i.my, label %_ZN8DecGraph10TruthTable8cofactorEjb.exit._ZN8DecGraph10TruthTable8cofactorEjb.exit166_crit_edge, label %bb.ac
+
+_ZN8DecGraph10TruthTable8cofactorEjb.exit._ZN8DecGraph10TruthTable8cofactorEjb.exit166_crit_edge: ; preds = %_ZN8DecGraph10TruthTable8cofactorEjb.exit
+  %.pre577 = load ptr, ptr %i.ib, align 8, !tbaa !36
+  br label %_ZN8DecGraph10TruthTable8cofactorEjb.exit166
 
 bb.ac:                                            ; preds = %_ZN8DecGraph10TruthTable8cofactorEjb.exit
   call void @_ZN8DecGraph10TruthTable6createEm(ptr noundef nonnull align 8 dereferenceable(32) %7, i64 noundef %i.mw)
@@ -1806,7 +1814,7 @@ bb.ad:                                            ; preds = %bb.ac
   unreachable
 
 bb.ae:                                            ; preds = %bb.ac
-  %i.nd = load ptr, ptr %i.ib, align 8, !tbaa !36, !noalias !492 ; 6 uses
+  %i.nd = load ptr, ptr %i.ib, align 8, !tbaa !36, !noalias !492 ; 12 uses
   %.not.i.i152 = icmp eq ptr %i.nd, null          ; 3 uses
   br i1 %.not.i.i152, label %_ZNK8DecGraph10TruthTable4dataEv.exit.i153, label %bb.af
 
@@ -1818,7 +1826,7 @@ bb.af:                                            ; preds = %bb.ae
 _ZNK8DecGraph10TruthTable4dataEv.exit.i153:       ; preds = %bb.af, %bb.ae
   %.0.i.i154 = phi ptr [ %i.nf, %bb.af ], [ null, %bb.ae ] ; 9 uses
   %.0.i.i154751 = ptrtoaddr ptr %.0.i.i154 to i64 ; 2 uses
-  %i.ng = load ptr, ptr %7, align 8, !tbaa !36, !alias.scope !492 ; 2 uses
+  %i.ng = load ptr, ptr %7, align 8, !tbaa !36, !alias.scope !492 ; 9 uses
   %.not.i74.i155 = icmp eq ptr %i.ng, null
   br i1 %.not.i74.i155, label %_ZNK8DecGraph10TruthTable4dataEv.exit76.i156, label %bb.ag
 
@@ -2065,10 +2073,11 @@ scalar.ph771:                                     ; preds = %scalar.ph771.prehea
   %niter927.ncmp.1 = icmp eq i64 %niter927.next.1, %unroll_iter926
   br i1 %niter927.ncmp.1, label %._crit_edge.i.loopexit.unr-lcssa, label %scalar.ph771, !llvm.loop !483
 
-_ZN8DecGraph10TruthTable8cofactorEjb.exit166:     ; preds = %._crit_edge.i, %scalar.ph752.prol.loopexit, %scalar.ph752, %middle.block763, %_ZN8DecGraph10TruthTable8cofactorEjb.exit, %bb.ah, %_ZNK8DecGraph10TruthTable6nWordsEv.exit.i163, %_ZNK8DecGraph10TruthTable6nWordsEv.exit80.i158
-  %9 = load ptr, ptr %6, align 8, !tbaa !36       ; 5 uses
-  %i.rh = load ptr, ptr %i.ib, align 8, !tbaa !36 ; 6 uses
-  %i.ri = icmp eq ptr %9, %i.rh
+_ZN8DecGraph10TruthTable8cofactorEjb.exit166:     ; preds = %._crit_edge.i, %scalar.ph752.prol.loopexit, %scalar.ph752, %middle.block763, %_ZN8DecGraph10TruthTable8cofactorEjb.exit._ZN8DecGraph10TruthTable8cofactorEjb.exit166_crit_edge, %bb.ah, %_ZNK8DecGraph10TruthTable6nWordsEv.exit.i163, %_ZNK8DecGraph10TruthTable6nWordsEv.exit80.i158
+  %9 = phi ptr [ null, %_ZN8DecGraph10TruthTable8cofactorEjb.exit._ZN8DecGraph10TruthTable8cofactorEjb.exit166_crit_edge ], [ %i.ng, %middle.block763 ], [ %i.ng, %_ZNK8DecGraph10TruthTable6nWordsEv.exit80.i158 ], [ %i.ng, %bb.ah ], [ %i.ng, %_ZNK8DecGraph10TruthTable6nWordsEv.exit.i163 ], [ %i.ng, %scalar.ph752.prol.loopexit ], [ %i.ng, %scalar.ph752 ], [ %i.ng, %._crit_edge.i ] ; 5 uses
+  %10 = phi ptr [ %.pre577, %_ZN8DecGraph10TruthTable8cofactorEjb.exit._ZN8DecGraph10TruthTable8cofactorEjb.exit166_crit_edge ], [ %i.nd, %middle.block763 ], [ %i.nd, %_ZNK8DecGraph10TruthTable6nWordsEv.exit80.i158 ], [ null, %bb.ah ], [ %i.nd, %_ZNK8DecGraph10TruthTable6nWordsEv.exit.i163 ], [ %i.nd, %scalar.ph752.prol.loopexit ], [ %i.nd, %scalar.ph752 ], [ %i.nd, %._crit_edge.i ] ; 6 uses
+  %i.rh = load ptr, ptr %6, align 8, !tbaa !36    ; 5 uses
+  %i.ri = icmp eq ptr %i.rh, %10
   br i1 %i.ri, label %_ZNK8DecGraph10TruthTableeqERKS0_.exit.thread, label %bb.ak
 
 bb.ak:                                            ; preds = %_ZN8DecGraph10TruthTable8cofactorEjb.exit166
@@ -2078,21 +2087,21 @@ bb.ak:                                            ; preds = %_ZN8DecGraph10Truth
   br i1 %.not.i167, label %bb.al, label %_ZNK8DecGraph10TruthTableeqERKS0_.exit
 
 bb.al:                                            ; preds = %bb.ak
-  %.not.i.i168 = icmp eq ptr %9, null             ; 2 uses
+  %.not.i.i168 = icmp eq ptr %i.rh, null          ; 2 uses
   br i1 %.not.i.i168, label %_ZNK8DecGraph10TruthTable4dataEv.exit.i169, label %bb.am
 
 bb.am:                                            ; preds = %bb.al
-  %i.rl = getelementptr inbounds nuw i8, ptr %9, i64 8
+  %i.rl = getelementptr inbounds nuw i8, ptr %i.rh, i64 8
   %i.rm = load ptr, ptr %i.rl, align 8, !tbaa !47
   br label %_ZNK8DecGraph10TruthTable4dataEv.exit.i169
 
 _ZNK8DecGraph10TruthTable4dataEv.exit.i169:       ; preds = %bb.am, %bb.al
   %.0.i.i170 = phi ptr [ %i.rm, %bb.am ], [ null, %bb.al ]
-  %.not.i17.i = icmp eq ptr %i.rh, null
+  %.not.i17.i = icmp eq ptr %10, null
   br i1 %.not.i17.i, label %_ZNK8DecGraph10TruthTable4dataEv.exit19.i, label %bb.an
 
 bb.an:                                            ; preds = %_ZNK8DecGraph10TruthTable4dataEv.exit.i169
-  %i.rn = getelementptr inbounds nuw i8, ptr %i.rh, i64 8
+  %i.rn = getelementptr inbounds nuw i8, ptr %10, i64 8
   %i.ro = load ptr, ptr %i.rn, align 8, !tbaa !47
   br label %_ZNK8DecGraph10TruthTable4dataEv.exit19.i
 
@@ -2101,8 +2110,8 @@ _ZNK8DecGraph10TruthTable4dataEv.exit19.i:        ; preds = %bb.an, %_ZNK8DecGra
   br i1 %.not.i.i168, label %_ZNK8DecGraph10TruthTableeqERKS0_.exit.thread, label %_ZNK8DecGraph10TruthTable6nWordsEv.exit.i171
 
 _ZNK8DecGraph10TruthTable6nWordsEv.exit.i171:     ; preds = %_ZNK8DecGraph10TruthTable4dataEv.exit19.i
-  %i.rp = getelementptr inbounds nuw i8, ptr %9, i64 8
-  %i.rq = getelementptr inbounds nuw i8, ptr %9, i64 16
+  %i.rp = getelementptr inbounds nuw i8, ptr %i.rh, i64 8
+  %i.rq = getelementptr inbounds nuw i8, ptr %i.rh, i64 16
   %i.rr = load ptr, ptr %i.rq, align 8, !tbaa !52
   %i.rs = load ptr, ptr %i.rp, align 8, !tbaa !47
   %i.rt = ptrtoint ptr %i.rr to i64
@@ -2132,8 +2141,7 @@ bb.ao:                                            ; preds = %.lr.ph.i173
   br i1 %.not16.i, label %bb.ao, label %_ZNK8DecGraph10TruthTableeqERKS0_.exit
 
 _ZNK8DecGraph10TruthTableeqERKS0_.exit:           ; preds = %.lr.ph.i173, %bb.ak
-  %10 = load ptr, ptr %7, align 8, !tbaa !36      ; 5 uses
-  %i.sd = icmp eq ptr %10, %i.rh
+  %i.sd = icmp eq ptr %9, %10
   br i1 %i.sd, label %_ZNK8DecGraph10TruthTableeqERKS0_.exit.thread, label %bb.ap
 
 bb.ap:                                            ; preds = %_ZNK8DecGraph10TruthTableeqERKS0_.exit
@@ -2142,21 +2150,21 @@ bb.ap:                                            ; preds = %_ZNK8DecGraph10Trut
   br i1 %.not.i176, label %bb.aq, label %_ZNK8DecGraph10TruthTableeqERKS0_.exit192
 
 bb.aq:                                            ; preds = %bb.ap
-  %.not.i.i178 = icmp eq ptr %10, null            ; 2 uses
+  %.not.i.i178 = icmp eq ptr %9, null             ; 2 uses
   br i1 %.not.i.i178, label %_ZNK8DecGraph10TruthTable4dataEv.exit.i179, label %bb.ar
 
 bb.ar:                                            ; preds = %bb.aq
-  %i.sf = getelementptr inbounds nuw i8, ptr %10, i64 8
+  %i.sf = getelementptr inbounds nuw i8, ptr %9, i64 8
   %i.sg = load ptr, ptr %i.sf, align 8, !tbaa !47
   br label %_ZNK8DecGraph10TruthTable4dataEv.exit.i179
 
 _ZNK8DecGraph10TruthTable4dataEv.exit.i179:       ; preds = %bb.ar, %bb.aq
   %.0.i.i180 = phi ptr [ %i.sg, %bb.ar ], [ null, %bb.aq ]
-  %.not.i17.i181 = icmp eq ptr %i.rh, null
+  %.not.i17.i181 = icmp eq ptr %10, null
   br i1 %.not.i17.i181, label %_ZNK8DecGraph10TruthTable4dataEv.exit19.i182, label %bb.as
 
 bb.as:                                            ; preds = %_ZNK8DecGraph10TruthTable4dataEv.exit.i179
-  %i.sh = getelementptr inbounds nuw i8, ptr %i.rh, i64 8
+  %i.sh = getelementptr inbounds nuw i8, ptr %10, i64 8
   %i.si = load ptr, ptr %i.sh, align 8, !tbaa !47
   br label %_ZNK8DecGraph10TruthTable4dataEv.exit19.i182
 
@@ -2165,8 +2173,8 @@ _ZNK8DecGraph10TruthTable4dataEv.exit19.i182:     ; preds = %bb.as, %_ZNK8DecGra
   br i1 %.not.i.i178, label %_ZNK8DecGraph10TruthTableeqERKS0_.exit.thread, label %_ZNK8DecGraph10TruthTable6nWordsEv.exit.i184
 
 _ZNK8DecGraph10TruthTable6nWordsEv.exit.i184:     ; preds = %_ZNK8DecGraph10TruthTable4dataEv.exit19.i182
-  %i.sj = getelementptr inbounds nuw i8, ptr %10, i64 8
-  %i.sk = getelementptr inbounds nuw i8, ptr %10, i64 16
+  %i.sj = getelementptr inbounds nuw i8, ptr %9, i64 8
+  %i.sk = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.sl = load ptr, ptr %i.sk, align 8, !tbaa !52
   %i.sm = load ptr, ptr %i.sj, align 8, !tbaa !47
   %i.sn = ptrtoint ptr %i.sl to i64

@@ -204,7 +204,7 @@ _ZNSt5stackIN4cvc58internal12NodeTemplateILb0EEESt5dequeIS3_SaIS3_EEED2Ev.exit: 
   call void @llvm.lifetime.end.p0(ptr nonnull %17) #14
   %i.cl = load ptr, ptr %i.bh, align 8, !tbaa !370, !noalias !600 ; 2 uses
   %i.cm = getelementptr inbounds nuw i8, ptr %15, i64 56 ; 5 uses
-  %i.cn = load ptr, ptr %i.cm, align 8, !tbaa !371, !noalias !600
+  %i.cn = load ptr, ptr %i.cm, align 8, !tbaa !371, !noalias !600 ; 2 uses
   %i.co = icmp eq ptr %i.cl, %i.cn
   br i1 %i.co, label %bb.s, label %_ZNSt5stackIS_IN4cvc58internal12NodeTemplateILb0EEESt5dequeIS3_SaIS3_EEES4_IS7_SaIS7_EEE3topEv.exit
 
@@ -238,9 +238,14 @@ bb.t:                                             ; preds = %_ZNSt5stackIS_IN4cv
 bb.u:                                             ; preds = %_ZNSt5stackIS_IN4cvc58internal12NodeTemplateILb0EEESt5dequeIS3_SaIS3_EEES4_IS7_SaIS7_EEE3topEv.exit
   %i.dc = getelementptr inbounds i8, ptr %i.cu, i64 -80
   invoke void @_ZNSt5dequeIN4cvc58internal12NodeTemplateILb0EEESaIS3_EE16_M_push_back_auxIJS3_EEEvDpOT_(ptr noundef nonnull align 8 dereferenceable(80) %i.dc, ptr noundef nonnull align 8 dereferenceable(8) %18)
-          to label %_ZNSt5stackIN4cvc58internal12NodeTemplateILb0EEESt5dequeIS3_SaIS3_EEE4pushEOS3_.exit unwind label %bb.bd
+          to label %._ZNSt5stackIN4cvc58internal12NodeTemplateILb0EEESt5dequeIS3_SaIS3_EEE4pushEOS3_.exit_crit_edge unwind label %bb.bd
 
-_ZNSt5stackIN4cvc58internal12NodeTemplateILb0EEESt5dequeIS3_SaIS3_EEE4pushEOS3_.exit: ; preds = %bb.t, %bb.u
+._ZNSt5stackIN4cvc58internal12NodeTemplateILb0EEESt5dequeIS3_SaIS3_EEE4pushEOS3_.exit_crit_edge: ; preds = %bb.u
+  %.pre721.pre = load ptr, ptr %i.cm, align 8, !tbaa !371, !noalias !602
+  br label %_ZNSt5stackIN4cvc58internal12NodeTemplateILb0EEESt5dequeIS3_SaIS3_EEE4pushEOS3_.exit
+
+_ZNSt5stackIN4cvc58internal12NodeTemplateILb0EEESt5dequeIS3_SaIS3_EEE4pushEOS3_.exit: ; preds = %._ZNSt5stackIN4cvc58internal12NodeTemplateILb0EEESt5dequeIS3_SaIS3_EEE4pushEOS3_.exit_crit_edge, %bb.t
+  %.pre721 = phi ptr [ %.pre721.pre, %._ZNSt5stackIN4cvc58internal12NodeTemplateILb0EEESt5dequeIS3_SaIS3_EEE4pushEOS3_.exit_crit_edge ], [ %i.cn, %bb.t ]
   call void @llvm.lifetime.end.p0(ptr nonnull %18) #14
   %i.dd = getelementptr inbounds nuw i8, ptr %15, i64 72 ; 5 uses
   %i.de = getelementptr inbounds nuw i8, ptr %11, i64 56 ; 8 uses
@@ -263,7 +268,6 @@ _ZNSt5stackIN4cvc58internal12NodeTemplateILb0EEESt5dequeIS3_SaIS3_EEE4pushEOS3_.
   %.sroa.11.0..sroa_idx.i.i.i.i.i.i.i.i243 = getelementptr inbounds nuw i8, ptr %24, i64 72
   %i.dq = getelementptr inbounds nuw i8, ptr %24, i64 8
   %.pre = load ptr, ptr %i.bh, align 8, !tbaa !370, !noalias !602
-  %.pre721 = load ptr, ptr %i.cm, align 8, !tbaa !371, !noalias !602
   %i.dr = getelementptr inbounds nuw i8, ptr %23, i64 32
   br label %bb.v
 

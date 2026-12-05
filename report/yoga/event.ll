@@ -67,7 +67,7 @@ _ZN8facebook4yoga12_GLOBAL__N_14pushEPNS1_4NodeE.exit.preheader: ; preds = %.spl
 
 bb.b:                                             ; preds = %.lr.ph
   %i.h = invoke noundef zeroext i1 %i.g(ptr noundef nonnull align 8 dereferenceable(40) %.05, ptr noundef nonnull align 8 dereferenceable(40) %.05, i32 noundef 3)
-          to label %_ZN8facebook4yoga12_GLOBAL__N_14NodeD2Ev.exit unwind label %bb.c ; 0 uses
+          to label %_ZN8facebook4yoga12_GLOBAL__N_14NodeD2Ev.exit unwind label %bb.c, !inline_history !18 ; 0 uses
 
 bb.c:                                             ; preds = %bb.b
   %i.i = landingpad { ptr, i32 }
@@ -79,7 +79,7 @@ bb.c:                                             ; preds = %bb.b
 _ZN8facebook4yoga12_GLOBAL__N_14NodeD2Ev.exit:    ; preds = %.lr.ph, %bb.b
   tail call void @_ZdlPvm(ptr noundef nonnull %.05, i64 noundef 40) #11
   %.not = icmp eq ptr %i.e, null
-  br i1 %.not, label %_ZN8facebook4yoga12_GLOBAL__N_14pushEPNS1_4NodeE.exit._crit_edge, label %.lr.ph, !llvm.loop !18
+  br i1 %.not, label %_ZN8facebook4yoga12_GLOBAL__N_14pushEPNS1_4NodeE.exit._crit_edge, label %.lr.ph, !llvm.loop !19
 
 _ZN8facebook4yoga12_GLOBAL__N_14pushEPNS1_4NodeE.exit._crit_edge: ; preds = %_ZN8facebook4yoga12_GLOBAL__N_14NodeD2Ev.exit, %_ZN8facebook4yoga12_GLOBAL__N_14pushEPNS1_4NodeE.exit.preheader
   ret void
@@ -110,7 +110,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.a, ptr noundef nonnull align 8 dereferenceable(32) %0, i64 16, i1 false), !tbaa.struct !20
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.a, ptr noundef nonnull align 8 dereferenceable(32) %0, i64 16, i1 false), !tbaa.struct !21
   store ptr %i.f, ptr %i.g, align 8, !tbaa !15
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i8 0, i64 16, i1 false)
   br label %_ZN8facebook4yoga12_GLOBAL__N_14NodeC2EOSt8functionIFvPK6YGNodeNS0_5Event4TypeENS7_4DataEEE.exit
@@ -150,13 +150,13 @@ bb.a:
 
 .lr.ph:                                           ; preds = %bb.a, %_ZNKSt8functionIFvPK6YGNodeN8facebook4yoga5Event4TypeENS5_4DataEEEclES2_S6_S7_.exit
   %.06 = phi ptr [ %i.i, %_ZNKSt8functionIFvPK6YGNodeN8facebook4yoga5Event4TypeENS5_4DataEEEclES2_S6_S7_.exit ], [ %i.c, %bb.a ] ; 4 uses
-  %.sroa.0.0.copyload = load ptr, ptr %2, align 8, !tbaa !23
+  %.sroa.0.0.copyload = load ptr, ptr %2, align 8, !tbaa !24
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   store ptr %.sroa.0.0.copyload, ptr %3, align 8
-  store ptr %0, ptr %i.a, align 8, !tbaa !25
-  store i32 %1, ptr %i.b, align 4, !tbaa !27
+  store ptr %0, ptr %i.a, align 8, !tbaa !26
+  store i32 %1, ptr %i.b, align 4, !tbaa !28
   %i.d = getelementptr inbounds nuw i8, ptr %.06, i64 16
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !15
   %.not.i.i = icmp eq ptr %i.e, null
@@ -169,14 +169,14 @@ bb.b:                                             ; preds = %.lr.ph
 _ZNKSt8functionIFvPK6YGNodeN8facebook4yoga5Event4TypeENS5_4DataEEEclES2_S6_S7_.exit: ; preds = %.lr.ph
   %i.f = getelementptr inbounds nuw i8, ptr %.06, i64 24
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !17
-  call void %i.g(ptr noundef nonnull align 8 dereferenceable(32) %.06, ptr noundef nonnull align 8 dereferenceable(8) %i.a, ptr noundef nonnull align 4 dereferenceable(4) %i.b, ptr noundef nonnull align 8 dereferenceable(8) %3), !inline_history !21
+  call void %i.g(ptr noundef nonnull align 8 dereferenceable(32) %.06, ptr noundef nonnull align 8 dereferenceable(8) %i.a, ptr noundef nonnull align 4 dereferenceable(4) %i.b, ptr noundef nonnull align 8 dereferenceable(8) %3), !inline_history !22
   call void @llvm.lifetime.end.p0(ptr nonnull %3)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   %i.h = getelementptr inbounds nuw i8, ptr %.06, i64 32
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !14   ; 2 uses
   %.not = icmp eq ptr %i.i, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !22
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !23
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
@@ -239,14 +239,15 @@ attributes #14 = { nounwind }
 !15 = !{!10, !9, i64 16}
 !16 = !{!"llvm.loop.mustprogress"}
 !17 = !{!11, !9, i64 24}
-!18 = distinct !{!18, !16}
-!19 = !{!5, !5, i64 0}
-!20 = !{i64 0, i64 16, !19}
-!21 = distinct !{null}
-!22 = distinct !{!22, !16}
-!23 = !{!9, !9, i64 0}
-!24 = !{!"p1 _ZTS6YGNode", !9, i64 0}
-!25 = !{!24, !24, i64 0}
-!26 = !{!"_ZTSN8facebook4yoga5Event4TypeE", !5, i64 0}
-!27 = !{!26, !26, i64 0}
+!18 = distinct !{null, null}
+!19 = distinct !{!19, !16}
+!20 = !{!5, !5, i64 0}
+!21 = !{i64 0, i64 16, !20}
+!22 = distinct !{null}
+!23 = distinct !{!23, !16}
+!24 = !{!9, !9, i64 0}
+!25 = !{!"p1 _ZTS6YGNode", !9, i64 0}
+!26 = !{!25, !25, i64 0}
+!27 = !{!"_ZTSN8facebook4yoga5Event4TypeE", !5, i64 0}
+!28 = !{!27, !27, i64 0}
 end_hunk_0

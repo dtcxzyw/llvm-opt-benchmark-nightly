@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %.lr.ph.i
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 56
   %i.k = load ptr, ptr %i.j, align 8
   invoke void %i.k(ptr noundef nonnull align 8 dereferenceable(8) %i.h, ptr noundef nonnull %i.f)
-          to label %.noexc.i.i.i.i unwind label %bb.d, !inline_history !0
+          to label %.noexc.i.i.i.i unwind label %bb.d, !inline_history !90
 
 .noexc.i.i.i.i:                                   ; preds = %bb.b
   %i.l = getelementptr inbounds nuw i8, ptr %.06.i, i64 56
@@ -236,7 +236,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 _ZNSt8__detail16_Hashtable_allocISaINS_10_Hash_nodeISt4pairIKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN3dap3anyEELb1EEEEE18_M_deallocate_nodeEPSD_.exit.i: ; preds = %_ZN3dap3anyD2Ev.exit.i.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i
   tail call void @_ZdlPvm(ptr noundef nonnull %.06.i, i64 noundef 104) #23
   %.not.i = icmp eq ptr %i.c, null
-  br i1 %.not.i, label %_ZNSt8__detail16_Hashtable_allocISaINS_10_Hash_nodeISt4pairIKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN3dap3anyEELb1EEEEE19_M_deallocate_nodesEPSD_.exit, label %.lr.ph.i, !llvm.loop !90
+  br i1 %.not.i, label %_ZNSt8__detail16_Hashtable_allocISaINS_10_Hash_nodeISt4pairIKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN3dap3anyEELb1EEEEE19_M_deallocate_nodesEPSD_.exit, label %.lr.ph.i, !llvm.loop !91
 
 _ZNSt8__detail16_Hashtable_allocISaINS_10_Hash_nodeISt4pairIKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN3dap3anyEELb1EEEEE19_M_deallocate_nodesEPSD_.exit: ; preds = %_ZNSt8__detail16_Hashtable_allocISaINS_10_Hash_nodeISt4pairIKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN3dap3anyEELb1EEEEE18_M_deallocate_nodeEPSD_.exit.i, %bb.a
   %i.u = load ptr, ptr %0, align 8, !tbaa !48
@@ -324,7 +324,7 @@ bb.d:                                             ; preds = %_ZNSt7__cxx1112basi
   %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 24
   %i.x = load ptr, ptr %i.w, align 8
   %i.y = invoke noundef i64 %i.x(ptr noundef nonnull align 8 dereferenceable(8) %i.s)
-          to label %bb.e unwind label %bb.h       ; 2 uses
+          to label %bb.e unwind label %bb.h, !inline_history !0 ; 2 uses
 
 bb.e:                                             ; preds = %bb.d
   %i.z = load ptr, ptr %i.q, align 8, !tbaa !55   ; 2 uses
@@ -332,7 +332,7 @@ bb.e:                                             ; preds = %bb.d
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 32
   %i.ac = load ptr, ptr %i.ab, align 8
   %i.ad = invoke noundef i64 %i.ac(ptr noundef nonnull align 8 dereferenceable(8) %i.z)
-          to label %bb.f unwind label %bb.h       ; 4 uses
+          to label %bb.f unwind label %bb.h, !inline_history !0 ; 4 uses
 
 bb.f:                                             ; preds = %bb.e
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
@@ -374,7 +374,7 @@ _ZN3dap3any5allocEmm.exit.i:                      ; preds = %.noexc.i3, %bb.f
   %i.bc = getelementptr inbounds nuw i8, ptr %i.bb, i64 48
   %i.bd = load ptr, ptr %i.bc, align 8
   invoke void %i.bd(ptr noundef nonnull align 8 dereferenceable(8) %i.az, ptr noundef %i.ay, ptr noundef %i.ba)
-          to label %_ZN3dap3anyC2ERKS0_.exit unwind label %bb.h
+          to label %_ZN3dap3anyC2ERKS0_.exit unwind label %bb.h, !inline_history !0
 
 bb.h:                                             ; preds = %_ZN3dap3any5allocEmm.exit.i, %bb.g, %bb.e, %bb.d
   %i.be = landingpad { ptr, i32 }
@@ -523,7 +523,7 @@ bb.b:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 24
   %i.h = load ptr, ptr %i.g, align 8
   %i.i = invoke noundef i64 %i.h(ptr noundef nonnull align 8 dereferenceable(8) %i.c)
-          to label %bb.c unwind label %bb.f       ; 2 uses
+          to label %bb.c unwind label %bb.f, !inline_history !0 ; 2 uses
 
 bb.c:                                             ; preds = %bb.b
   %i.j = load ptr, ptr %i.a, align 8, !tbaa !55   ; 2 uses
@@ -531,7 +531,7 @@ bb.c:                                             ; preds = %bb.b
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 32
   %i.m = load ptr, ptr %i.l, align 8
   %i.n = invoke noundef i64 %i.m(ptr noundef nonnull align 8 dereferenceable(8) %i.j)
-          to label %bb.d unwind label %bb.f       ; 4 uses
+          to label %bb.d unwind label %bb.f, !inline_history !0 ; 4 uses
 
 bb.d:                                             ; preds = %bb.c
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
@@ -573,7 +573,7 @@ _ZN3dap3any5allocEmm.exit.i:                      ; preds = %.noexc.i, %bb.d
   %i.am = getelementptr inbounds nuw i8, ptr %i.al, i64 48
   %i.an = load ptr, ptr %i.am, align 8
   invoke void %i.an(ptr noundef nonnull align 8 dereferenceable(8) %i.aj, ptr noundef %i.ai, ptr noundef %i.ak)
-          to label %_ZN3dap3anyC2ERKS0_.exit unwind label %bb.f
+          to label %_ZN3dap3anyC2ERKS0_.exit unwind label %bb.f, !inline_history !0
 
 bb.f:                                             ; preds = %_ZN3dap3any5allocEmm.exit.i, %bb.e, %bb.c, %bb.b
   %i.ao = landingpad { ptr, i32 }
@@ -600,7 +600,7 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 56
   %i.f = load ptr, ptr %i.e, align 8
   invoke void %i.f(ptr noundef nonnull align 8 dereferenceable(8) %i.c, ptr noundef nonnull %i.a)
-          to label %.noexc.i unwind label %bb.d, !inline_history !0
+          to label %.noexc.i unwind label %bb.d, !inline_history !92
 
 .noexc.i:                                         ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 16
@@ -846,5 +846,7 @@ attributes #24 = { noreturn nounwind }
 !87 = !{!"_ZTSNSt8__detail21_Hash_node_code_cacheILb1EEE", !24, i64 0}
 !88 = !{!87, !24, i64 0}
 !89 = !{!43, !43, i64 0}
-!90 = distinct !{!90, !19}
+!90 = distinct !{null, null, null, null, null}
+!91 = distinct !{!91, !19}
+!92 = distinct !{null, null}
 end_hunk_0

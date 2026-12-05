@@ -205,7 +205,7 @@ bb.kh:                                            ; preds = %bb.jw, %bb.kf
   br label %.critedge1898
 
 .thread2175:                                      ; preds = %bb.kg
-  %i.bsq = load i32, ptr %5, align 8, !tbaa !760
+  %i.bsq = load i32, ptr %5, align 8, !tbaa !760  ; 3 uses
   %i.bsr = load i32, ptr %i.i, align 4, !tbaa !762
   %i.bss = tail call fastcc noundef ptr @new_insn_core(ptr noundef %0, i32 noundef %i.bsq, i32 noundef %i.bsr, i32 noundef 17, i32 noundef 0, ptr noundef null) ; 3 uses
   %i.bst = getelementptr i8, ptr %2, i64 24       ; 2 uses
@@ -224,10 +224,14 @@ bb.kh:                                            ; preds = %bb.jw, %bb.kf
   br label %bb.kk
 
 bb.ki:                                            ; preds = %bb.kh
-  br i1 %3, label %.critedge1898, label %.thread2181
+  br i1 %3, label %.critedge1898, label %..thread2181_crit_edge
 
-.thread2181:                                      ; preds = %bb.ki, %.thread2175
-  %22 = load i32, ptr %5, align 8, !tbaa !760
+..thread2181_crit_edge:                           ; preds = %bb.ki
+  %.pre2228 = load i32, ptr %5, align 8, !tbaa !760
+  br label %.thread2181
+
+.thread2181:                                      ; preds = %..thread2181_crit_edge, %.thread2175
+  %22 = phi i32 [ %.pre2228, %..thread2181_crit_edge ], [ %i.bsq, %.thread2175 ] ; 2 uses
   %i.bsy = load i32, ptr %i.i, align 4, !tbaa !762
   %i.bsz = tail call fastcc noundef ptr @new_insn_core(ptr noundef %0, i32 noundef %22, i32 noundef %i.bsy, i32 noundef 17, i32 noundef 0, ptr noundef null) ; 3 uses
   %i.bta = getelementptr i8, ptr %2, i64 24       ; 2 uses
@@ -241,10 +245,14 @@ bb.ki:                                            ; preds = %bb.kh
 
 bb.kj:                                            ; preds = %bb.kh
   tail call fastcc void @pm_compile_node(ptr noundef %0, ptr noundef nonnull %i.bsp, ptr noundef %2, i1 noundef zeroext %3, ptr noundef %4)
-  br i1 %3, label %.critedge1898, label %bb.kk
+  br i1 %3, label %.critedge1898, label %._crit_edge2229
 
-bb.kk:                                            ; preds = %.thread2183, %.thread2181, %bb.kj
-  %23 = load i32, ptr %5, align 8, !tbaa !760
+._crit_edge2229:                                  ; preds = %bb.kj
+  %.pre2230 = load i32, ptr %5, align 8, !tbaa !760
+  br label %bb.kk
+
+bb.kk:                                            ; preds = %._crit_edge2229, %.thread2183, %.thread2181
+  %23 = phi i32 [ %.pre2230, %._crit_edge2229 ], [ %i.bsq, %.thread2183 ], [ %22, %.thread2181 ]
   %i.bte = load i32, ptr %i.i, align 4, !tbaa !762
   %.lobit = lshr exact i16 %i.brn, 1
   %i.btf = or disjoint i16 %.lobit, 1

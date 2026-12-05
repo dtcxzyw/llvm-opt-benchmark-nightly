@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   invoke void %i.d(ptr noundef nonnull %i.c)
-          to label %bb.j unwind label %bb.e, !inline_history !0
+          to label %bb.j unwind label %bb.e, !inline_history !35
 
 bb.e:                                             ; preds = %bb.d
   %i.e = landingpad { ptr, i32 }
@@ -226,7 +226,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.g
   invoke void %i.j(ptr noundef nonnull %i.i)
-          to label %_ZN6openzl5InputD2Ev.exit5.i unwind label %bb.i, !inline_history !0
+          to label %_ZN6openzl5InputD2Ev.exit5.i unwind label %bb.i, !inline_history !35
 
 bb.i:                                             ; preds = %bb.h
   %i.k = landingpad { ptr, i32 }
@@ -376,13 +376,13 @@ bb.a:
   br i1 %.not, label %_ZNK6openzl6detail17NonNullUniqueCPtrI11ZL_Output_sE7DeleterclEPS2_.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = load ptr, ptr %0, align 8, !tbaa !37     ; 2 uses
+  %i.c = load ptr, ptr %0, align 8, !tbaa !38     ; 2 uses
   %.not.i = icmp eq ptr %i.c, null
   br i1 %.not.i, label %_ZNK6openzl6detail17NonNullUniqueCPtrI11ZL_Output_sE7DeleterclEPS2_.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   invoke void %i.c(ptr noundef nonnull %i.b)
-          to label %_ZNK6openzl6detail17NonNullUniqueCPtrI11ZL_Output_sE7DeleterclEPS2_.exit unwind label %bb.d, !inline_history !35
+          to label %_ZNK6openzl6detail17NonNullUniqueCPtrI11ZL_Output_sE7DeleterclEPS2_.exit unwind label %bb.d, !inline_history !36
 
 _ZNK6openzl6detail17NonNullUniqueCPtrI11ZL_Output_sE7DeleterclEPS2_.exit: ; preds = %bb.b, %bb.c, %bb.a
   ret void
@@ -428,7 +428,7 @@ bb.a:
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i: ; preds = %bb.a
   %i.e = load i64, ptr %i.c, align 8, !tbaa !25
   %i.f = add i64 %i.e, 1
-  tail call void @_ZdlPvm(ptr noundef %i.b, i64 noundef %i.f) #13, !inline_history !38
+  tail call void @_ZdlPvm(ptr noundef %i.b, i64 noundef %i.f) #13, !inline_history !39
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i: ; preds = %bb.a, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
@@ -441,11 +441,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i: ; preds = %bb.
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i1.i: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i
   %i.k = load i64, ptr %i.i, align 8, !tbaa !25
   %i.l = add i64 %i.k, 1
-  tail call void @_ZdlPvm(ptr noundef %i.h, i64 noundef %i.l) #13, !inline_history !38
+  tail call void @_ZdlPvm(ptr noundef %i.h, i64 noundef %i.l) #13, !inline_history !39
   br label %_ZN6openzl9ExceptionD2Ev.exit
 
 _ZN6openzl9ExceptionD2Ev.exit:                    ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i1.i
-  tail call void @_ZNSt13runtime_errorD2Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(105) %0) #11, !inline_history !38
+  tail call void @_ZNSt13runtime_errorD2Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(105) %0) #11, !inline_history !39
   tail call void @_ZdlPvm(ptr noundef nonnull %0, i64 noundef 112) #13
   ret void
 }
@@ -493,7 +493,7 @@ attributes #14 = { noreturn nounwind }
 !llvm.ident = !{!6}
 !llvm.errno.tbaa = !{!11}
 
-!0 = distinct !{null}
+!0 = distinct !{null, null, null, null}
 !1 = !{i32 7, !"Dwarf Version", i32 5}
 !2 = !{i32 2, !"Debug Info Version", i32 3}
 !3 = !{i32 8, !"PIC Level", i32 2}
@@ -528,8 +528,9 @@ attributes #14 = { noreturn nounwind }
 !32 = !{!31, !12, i64 0}
 !33 = !{!22, !22, i64 0}
 !34 = !{!20, !20, i64 0}
-!35 = distinct !{null}
-!36 = !{!"_ZTSN6openzl6detail17NonNullUniqueCPtrI11ZL_Output_sE7DeleterE", !12, i64 0}
-!37 = !{!36, !12, i64 0}
-!38 = !{ptr @_ZN6openzl9ExceptionD2Ev}
+!35 = distinct !{null, null, null, null, null}
+!36 = distinct !{null}
+!37 = !{!"_ZTSN6openzl6detail17NonNullUniqueCPtrI11ZL_Output_sE7DeleterE", !12, i64 0}
+!38 = !{!37, !12, i64 0}
+!39 = !{ptr @_ZN6openzl9ExceptionD2Ev}
 end_hunk_0

@@ -202,9 +202,9 @@ bb.a:
   %i.c = tail call noundef i32 @_ZNK30llama_memory_recurrent_context8get_headEv(ptr noundef nonnull align 8 dereferenceable(57) %i.b) ; 2 uses
   %i.d = tail call noundef i32 @_ZNK30llama_memory_recurrent_context8get_sizeEv(ptr noundef nonnull align 8 dereferenceable(57) %i.b)
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !84, !nonnull !55, !align !56
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !85, !nonnull !55, !align !56
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 12
-  %i.h = load i32, ptr %i.g, align 4, !tbaa !96   ; 2 uses
+  %i.h = load i32, ptr %i.g, align 4, !tbaa !97   ; 2 uses
   %i.i = zext i32 %i.h to i64                     ; 5 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !73, !nonnull !55, !align !56
@@ -215,19 +215,19 @@ bb.a:
   %i.o = getelementptr inbounds nuw i8, ptr %7, i64 8
   store i64 0, ptr %i.o, align 8
   store ptr @ggml_get_rows, ptr %7, align 8, !tbaa !74
-  store ptr @_ZNSt17_Function_handlerIFP11ggml_tensorP12ggml_contextS1_S1_EPS4_E9_M_invokeERKSt9_Any_dataOS3_OS1_SB_, ptr %i.n, align 8, !tbaa !99
-  store ptr @_ZNSt17_Function_handlerIFP11ggml_tensorP12ggml_contextS1_S1_EPS4_E10_M_managerERSt9_Any_dataRKS7_St18_Manager_operation, ptr %i.m, align 8, !tbaa !100
+  store ptr @_ZNSt17_Function_handlerIFP11ggml_tensorP12ggml_contextS1_S1_EPS4_E9_M_invokeERKSt9_Any_dataOS3_OS1_SB_, ptr %i.n, align 8, !tbaa !100
+  store ptr @_ZNSt17_Function_handlerIFP11ggml_tensorP12ggml_contextS1_S1_EPS4_E10_M_managerERSt9_Any_dataRKS7_St18_Manager_operation, ptr %i.m, align 8, !tbaa !101
   %i.p = invoke noundef ptr @_ZNK17llm_graph_context8build_rsEP18llm_graph_input_rsP11ggml_tensoriiRKSt8functionIFS3_P12ggml_contextS3_S3_EE(ptr noundef nonnull align 8 dereferenceable(336) %0, ptr noundef nonnull %1, ptr noundef %2, i32 noundef %i.l, i32 noundef %i.h, ptr noundef nonnull align 8 dereferenceable(32) %7)
           to label %bb.b unwind label %bb.f       ; 2 uses
 
 bb.b:                                             ; preds = %bb.a
-  %i.q = load ptr, ptr %i.m, align 8, !tbaa !100  ; 2 uses
+  %i.q = load ptr, ptr %i.m, align 8, !tbaa !101  ; 2 uses
   %.not.i = icmp eq ptr %i.q, null
   br i1 %.not.i, label %_ZNSt14_Function_baseD2Ev.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.r = invoke noundef zeroext i1 %i.q(ptr noundef nonnull align 8 dereferenceable(32) %7, ptr noundef nonnull align 8 dereferenceable(32) %7, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.d ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.d, !inline_history !83 ; 0 uses
 
 bb.d:                                             ; preds = %bb.c
   %i.s = landingpad { ptr, i32 }
@@ -292,13 +292,13 @@ bb.e:                                             ; preds = %_ZNSt14_Function_ba
 bb.f:                                             ; preds = %bb.a
   %i.bh = landingpad { ptr, i32 }
           cleanup
-  %i.bi = load ptr, ptr %i.m, align 8, !tbaa !100 ; 2 uses
+  %i.bi = load ptr, ptr %i.m, align 8, !tbaa !101 ; 2 uses
   %.not.i80 = icmp eq ptr %i.bi, null
   br i1 %.not.i80, label %_ZNSt14_Function_baseD2Ev.exit81, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
   %i.bj = invoke noundef zeroext i1 %i.bi(ptr noundef nonnull align 8 dereferenceable(32) %7, ptr noundef nonnull align 8 dereferenceable(32) %7, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit81 unwind label %bb.h ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit81 unwind label %bb.h, !inline_history !83 ; 0 uses
 
 bb.h:                                             ; preds = %bb.g
   %i.bk = landingpad { ptr, i32 }
@@ -353,7 +353,7 @@ bb.j:                                             ; preds = %bb.i, %bb.j
   call void @ggml_build_forward_expand(ptr noundef %i.co, ptr noundef %i.cq)
   %i.cr = add nuw nsw i64 %.087, 1
   %exitcond = icmp eq i64 %.087, %i.bw
-  br i1 %exitcond, label %.loopexit, label %bb.j, !llvm.loop !83
+  br i1 %exitcond, label %.loopexit, label %bb.j, !llvm.loop !84
 
 .loopexit:                                        ; preds = %bb.j, %bb.e
   ret ptr %i.ab
@@ -556,10 +556,10 @@ declare void @_ZSt9terminatev() local_unnamed_addr #7
 define linkonce_odr noundef ptr @_ZNSt17_Function_handlerIFP11ggml_tensorP12ggml_contextS1_S1_EPS4_E9_M_invokeERKSt9_Any_dataOS3_OS1_SB_(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(8) %1, ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef nonnull align 8 dereferenceable(8) %3) #0 comdat align 2 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !74
-  %i.b = load ptr, ptr %1, align 8, !tbaa !102
-  %i.c = load ptr, ptr %2, align 8, !tbaa !103
-  %i.d = load ptr, ptr %3, align 8, !tbaa !103
-  %i.e = tail call noundef ptr %i.a(ptr noundef %i.b, ptr noundef %i.c, ptr noundef %i.d), !inline_history !101
+  %i.b = load ptr, ptr %1, align 8, !tbaa !103
+  %i.c = load ptr, ptr %2, align 8, !tbaa !104
+  %i.d = load ptr, ptr %3, align 8, !tbaa !104
+  %i.e = tail call noundef ptr %i.a(ptr noundef %i.b, ptr noundef %i.c, ptr noundef %i.d), !inline_history !102
   ret ptr %i.e
 }
 
@@ -640,13 +640,13 @@ bb.a:
 .lr.ph:                                           ; preds = %bb.a, %.lr.ph
   %.07 = phi ptr [ %i.d, %.lr.ph ], [ %1, %bb.a ] ; 3 uses
   %i.a = getelementptr inbounds nuw i8, ptr %.07, i64 24
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !105
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !106
   tail call void @_ZNSt8_Rb_treeIiSt4pairIKiP13llama_samplerESt10_Select1stIS4_ESt4lessIiESaIS4_EE8_M_eraseEPSt13_Rb_tree_nodeIS4_E(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef %i.b)
   %i.c = getelementptr inbounds nuw i8, ptr %.07, i64 16
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !106  ; 2 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !107  ; 2 uses
   tail call void @_ZdlPvm(ptr noundef nonnull %.07, i64 noundef 48) #13
   %.not = icmp eq ptr %i.d, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !104
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !105
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.a
   ret void
@@ -763,28 +763,29 @@ attributes #13 = { builtin nounwind }
 !80 = !{!68, !57, i64 79}
 !81 = !{i8 0, i8 2}
 !82 = !{!68, !57, i64 80}
-!83 = distinct !{!83, !47}
-!84 = !{!39, !16, i64 32}
-!85 = !{!"p1 int", !13, i64 0}
-!86 = !{!"p1 float", !13, i64 0}
-!87 = !{!"any p2 pointer", !13, i64 0}
-!88 = !{!"p2 int", !87, i64 0}
-!89 = !{!"p1 omnipotent char", !13, i64 0}
-!90 = !{!"p1 _ZTSN12llama_ubatch6data_tE", !13, i64 0}
-!91 = !{!"p1 _ZTSSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE", !13, i64 0}
-!92 = !{!"_ZTSSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EE", !91, i64 0}
-!93 = !{!"_ZTSSt12__shared_ptrIN12llama_ubatch6data_tELN9__gnu_cxx12_Lock_policyE2EE", !90, i64 0, !92, i64 8}
-!94 = !{!"_ZTSSt10shared_ptrIN12llama_ubatch6data_tEE", !93, i64 0}
-!95 = !{!"_ZTS12llama_ubatch", !5, i64 0, !5, i64 4, !5, i64 8, !5, i64 12, !5, i64 16, !5, i64 20, !85, i64 24, !86, i64 32, !85, i64 40, !85, i64 48, !88, i64 56, !85, i64 64, !85, i64 72, !89, i64 80, !94, i64 88}
-!96 = !{!95, !5, i64 12}
-!97 = !{!"_ZTSSt14_Function_base", !4, i64 0, !13, i64 16}
-!98 = !{!"_ZTSSt8functionIFP11ggml_tensorP12ggml_contextS1_S1_EE", !97, i64 0, !13, i64 24}
-!99 = !{!98, !13, i64 24}
-!100 = !{!97, !13, i64 16}
-!101 = distinct !{null, null}
-!102 = !{!37, !37, i64 0}
-!103 = !{!44, !44, i64 0}
-!104 = distinct !{!104, !47}
-!105 = !{!30, !29, i64 24}
-!106 = !{!30, !29, i64 16}
+!83 = distinct !{null}
+!84 = distinct !{!84, !47}
+!85 = !{!39, !16, i64 32}
+!86 = !{!"p1 int", !13, i64 0}
+!87 = !{!"p1 float", !13, i64 0}
+!88 = !{!"any p2 pointer", !13, i64 0}
+!89 = !{!"p2 int", !88, i64 0}
+!90 = !{!"p1 omnipotent char", !13, i64 0}
+!91 = !{!"p1 _ZTSN12llama_ubatch6data_tE", !13, i64 0}
+!92 = !{!"p1 _ZTSSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE", !13, i64 0}
+!93 = !{!"_ZTSSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EE", !92, i64 0}
+!94 = !{!"_ZTSSt12__shared_ptrIN12llama_ubatch6data_tELN9__gnu_cxx12_Lock_policyE2EE", !91, i64 0, !93, i64 8}
+!95 = !{!"_ZTSSt10shared_ptrIN12llama_ubatch6data_tEE", !94, i64 0}
+!96 = !{!"_ZTS12llama_ubatch", !5, i64 0, !5, i64 4, !5, i64 8, !5, i64 12, !5, i64 16, !5, i64 20, !86, i64 24, !87, i64 32, !86, i64 40, !86, i64 48, !89, i64 56, !86, i64 64, !86, i64 72, !90, i64 80, !95, i64 88}
+!97 = !{!96, !5, i64 12}
+!98 = !{!"_ZTSSt14_Function_base", !4, i64 0, !13, i64 16}
+!99 = !{!"_ZTSSt8functionIFP11ggml_tensorP12ggml_contextS1_S1_EE", !98, i64 0, !13, i64 24}
+!100 = !{!99, !13, i64 24}
+!101 = !{!98, !13, i64 16}
+!102 = distinct !{null, null}
+!103 = !{!37, !37, i64 0}
+!104 = !{!44, !44, i64 0}
+!105 = distinct !{!105, !47}
+!106 = !{!30, !29, i64 24}
+!107 = !{!30, !29, i64 16}
 end_hunk_0

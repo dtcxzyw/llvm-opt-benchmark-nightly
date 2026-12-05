@@ -205,11 +205,15 @@ bb.b:                                             ; preds = %bb.a
   %i.f = add i64 %i.c, -1
   %.not.unshifted = xor i64 %i.f, %i.e
   %.not = icmp ult i64 %.not.unshifted, 64
-  br i1 %.not, label %bb.f, label %bb.c
+  br i1 %.not, label %._crit_edge, label %bb.c
+
+._crit_edge:                                      ; preds = %bb.b
+  %.pre = load ptr, ptr %0, align 8, !tbaa !74, !noalias !256
+  br label %bb.f
 
 bb.c:                                             ; preds = %bb.b, %bb.a
   %i.g = icmp ult i64 %i.c, 65
-  %i.h = load ptr, ptr %0, align 8, !tbaa !74     ; 2 uses
+  %i.h = load ptr, ptr %0, align 8, !tbaa !74     ; 4 uses
   br i1 %i.g, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
@@ -223,8 +227,8 @@ bb.e:                                             ; preds = %bb.c
   store i64 0, ptr %i.k, align 8, !tbaa !13
   br label %bb.f
 
-bb.f:                                             ; preds = %bb.d, %bb.e, %bb.b
-  %3 = load ptr, ptr %0, align 8, !tbaa !74, !noalias !256
+bb.f:                                             ; preds = %._crit_edge, %bb.d, %bb.e
+  %3 = phi ptr [ %.pre, %._crit_edge ], [ %i.h, %bb.d ], [ %i.h, %bb.e ]
   %i.l = lshr i64 %i.b, 6
   %i.m = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %i.l ; 8 uses
   %i.n = trunc i64 %i.b to i32

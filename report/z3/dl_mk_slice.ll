@@ -205,8 +205,8 @@ _ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE5resetEv.exit:
   br i1 %i.cz, label %.critedge, label %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit
 
 _ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit: ; preds = %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE5resetEv.exit, %bb.ab
+  %8 = phi ptr [ %9, %bb.ab ], [ %i.cy, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE5resetEv.exit ] ; 3 uses
   %indvars.iv95 = phi i64 [ %indvars.iv.next96, %bb.ab ], [ 0, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE5resetEv.exit ] ; 3 uses
-  %8 = phi ptr [ %9, %bb.ab ], [ %i.cy, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE5resetEv.exit ] ; 2 uses
   %i.da = getelementptr inbounds i8, ptr %8, i64 -4
   %i.db = load i32, ptr %i.da, align 4, !tbaa !258
   %i.dc = zext i32 %i.db to i64
@@ -265,9 +265,11 @@ bb.aa:                                            ; preds = %bb.z, %_ZN15ref_vec
   %.pre.i.i44 = load ptr, ptr %i.h, align 8, !tbaa !339 ; 2 uses
   %.phi.trans.insert.i.i45 = getelementptr inbounds i8, ptr %.pre.i.i44, i64 -4
   %.pre2.i.i46 = load i32, ptr %.phi.trans.insert.i.i45, align 4, !tbaa !258
+  %.pre = load ptr, ptr %i.r, align 8, !tbaa !257
   br label %bb.ab
 
 bb.ab:                                            ; preds = %.noexc47, %bb.z
+  %9 = phi ptr [ %.pre, %.noexc47 ], [ %8, %bb.z ] ; 2 uses
   %i.dy = phi i32 [ %.pre2.i.i46, %.noexc47 ], [ %i.du, %bb.z ] ; 2 uses
   %i.dz = phi ptr [ %.pre.i.i44, %.noexc47 ], [ %i.dr, %bb.z ] ; 2 uses
   %i.ea = getelementptr inbounds i8, ptr %i.dz, i64 -4
@@ -277,7 +279,6 @@ bb.ab:                                            ; preds = %.noexc47, %bb.z
   %i.ed = add i32 %i.dy, 1
   store i32 %i.ed, ptr %i.ea, align 4, !tbaa !258
   %indvars.iv.next96 = add nuw nsw i64 %indvars.iv95, 1
-  %9 = load ptr, ptr %i.r, align 8, !tbaa !257    ; 2 uses
   %i.ee = icmp eq ptr %9, null
   br i1 %i.ee, label %.critedge, label %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit, !llvm.loop !534
 

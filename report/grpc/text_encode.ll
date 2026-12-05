@@ -174,9 +174,9 @@ declare i32 @__cxa_guard_acquire(ptr) local_unnamed_addr #5
 define internal fastcc void @"_ZZN9grpc_core8channelz12_GLOBAL__N_17DefPoolEvENK3$_0clEv"(ptr dead_on_unwind noalias nofree nonnull writable writeonly align 8 captures(none) initializes((0, 16)) %0) unnamed_addr #6 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = tail call ptr @upb_DefPool_New()         ; 25 uses
-  store ptr @upb_DefPool_Free, ptr %0, align 8, !tbaa !23
+  store ptr @upb_DefPool_Free, ptr %0, align 8, !tbaa !24
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %i.a, ptr %i.b, align 8, !tbaa !25
+  store ptr %i.a, ptr %i.b, align 8, !tbaa !26
   %i.c = invoke zeroext i1 @_upb_DefPool_LoadDefInit(ptr noundef %i.a, ptr noundef nonnull @src_proto_grpc_channelz_v2_channelz_proto_upbdefinit)
           to label %.noexc unwind label %bb.b     ; 0 uses
 
@@ -272,7 +272,7 @@ bb.b:                                             ; preds = %.noexc21, %grpc_cha
 
 bb.c:                                             ; preds = %bb.b
   invoke void @upb_DefPool_Free(ptr noundef nonnull %i.a)
-          to label %_ZN3upb7DefPoolD2Ev.exit unwind label %bb.d
+          to label %_ZN3upb7DefPoolD2Ev.exit unwind label %bb.d, !inline_history !22
 
 bb.d:                                             ; preds = %bb.c
   %i.z = landingpad { ptr, i32 }
@@ -360,8 +360,9 @@ attributes #12 = { noreturn nounwind }
 !19 = !{!18, !13, i64 0}
 !20 = !{!4, !4, i64 0}
 !21 = !{!18, !16, i64 8}
-!22 = !{!"_ZTSSt10_Head_baseILm1EPFvP11upb_DefPoolELb0EE", !8, i64 0}
-!23 = !{!22, !8, i64 0}
-!24 = !{!"_ZTSSt10_Head_baseILm0EP11upb_DefPoolLb0EE", !9, i64 0}
-!25 = !{!24, !9, i64 0}
+!22 = distinct !{null, null}
+!23 = !{!"_ZTSSt10_Head_baseILm1EPFvP11upb_DefPoolELb0EE", !8, i64 0}
+!24 = !{!23, !8, i64 0}
+!25 = !{!"_ZTSSt10_Head_baseILm0EP11upb_DefPoolLb0EE", !9, i64 0}
+!26 = !{!25, !9, i64 0}
 end_hunk_0

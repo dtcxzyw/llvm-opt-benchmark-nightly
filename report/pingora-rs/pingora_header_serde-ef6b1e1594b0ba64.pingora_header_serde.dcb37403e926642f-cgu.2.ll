@@ -202,22 +202,22 @@ bb.a:
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RNvXsg_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCskKLDkoKarTP_4core3any6TypeIdINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCs84JG9zk80ZV_4http10extensions8AnyCloneNtNtBT_6marker4SendNtB2H_4SyncEL_EEENtNtNtBT_3ops4drop4Drop4dropCsiWMK64dCVjf_20pingora_header_serde(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(32) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !202)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !203)
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load i64, ptr %i.a, align 8, !alias.scope !202, !noundef !4 ; 4 uses
+  %i.b = load i64, ptr %i.a, align 8, !alias.scope !203, !noundef !4 ; 4 uses
   %i.c = icmp eq i64 %i.b, 0
   br i1 %i.c, label %_RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCskKLDkoKarTP_4core3any6TypeIdINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCs84JG9zk80ZV_4http10extensions8AnyCloneNtNtB1h_6marker4SendNtB35_4SyncEL_EENtNtB1Q_5alloc6GlobalECsiWMK64dCVjf_20pingora_header_serde.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !203)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !204)
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.e = load i64, ptr %i.d, align 8, !alias.scope !204, !noundef !4 ; 2 uses
+  %i.e = load i64, ptr %i.d, align 8, !alias.scope !205, !noundef !4 ; 2 uses
   %i.f = icmp eq i64 %i.e, 0
   br i1 %i.f, label %_RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCskKLDkoKarTP_4core3any6TypeIdINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCs84JG9zk80ZV_4http10extensions8AnyCloneNtNtB1e_6marker4SendNtB32_4SyncEL_EEECsiWMK64dCVjf_20pingora_header_serde.exit.i, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.g = load ptr, ptr %0, align 8, !alias.scope !204, !nonnull !4, !noundef !4 ; 3 uses
-  %.val3.i.i.i = load <16 x i8>, ptr %i.g, align 16, !noalias !205
+  %i.g = load ptr, ptr %0, align 8, !alias.scope !205, !nonnull !4, !noundef !4 ; 3 uses
+  %.val3.i.i.i = load <16 x i8>, ptr %i.g, align 16, !noalias !206
   %i.h = icmp sgt <16 x i8> %.val3.i.i.i, splat (i8 -1)
   %i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 16
   %i.j = bitcast <16 x i1> %i.h to i16
@@ -234,7 +234,7 @@ bb.d:                                             ; preds = %_RINvNtCskKLDkoKarT
 .lr.ph.i.i.i:                                     ; preds = %bb.d, %.lr.ph.i.i.i
   %i.k = phi ptr [ %i.o, %.lr.ph.i.i.i ], [ %.sroa.6.016.i.i, %bb.d ] ; 2 uses
   %i.l = phi ptr [ %i.n, %.lr.ph.i.i.i ], [ %.sroa.06.017.i.i, %bb.d ]
-  %.val9.i.i.i = load <16 x i8>, ptr %i.k, align 16, !noalias !206
+  %.val9.i.i.i = load <16 x i8>, ptr %i.k, align 16, !noalias !207
   %i.m = icmp sgt <16 x i8> %.val9.i.i.i, splat (i8 -1)
   %i.n = getelementptr inbounds i8, ptr %i.l, i64 -512 ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %i.k, i64 16 ; 2 uses
@@ -254,43 +254,43 @@ _RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtCskKLDkoKarTP_4c
   %i.u = getelementptr inbounds [32 x i8], ptr %.sroa.06.1.i.i, i64 %i.t ; 2 uses
   %i.v = add i64 %.sroa.108.014.i.i, -1           ; 2 uses
   %i.w = getelementptr i8, ptr %i.u, i64 -16
-  %.val.i.i = load ptr, ptr %i.w, align 8, !noalias !204 ; 5 uses
+  %.val.i.i = load ptr, ptr %i.w, align 8, !noalias !205 ; 5 uses
   %i.x = getelementptr i8, ptr %i.u, i64 -8
-  %.val5.i.i = load ptr, ptr %i.x, align 8, !noalias !204, !nonnull !4, !align !12, !noundef !4 ; 5 uses
-  %i.y = load ptr, ptr %.val5.i.i, align 8, !invariant.load !4, !noalias !204 ; 2 uses
+  %.val5.i.i = load ptr, ptr %i.x, align 8, !noalias !205, !nonnull !4, !align !12, !noundef !4 ; 5 uses
+  %i.y = load ptr, ptr %.val5.i.i, align 8, !invariant.load !4, !noalias !205 ; 2 uses
   %.not.i.i.i.i = icmp eq ptr %i.y, null
   br i1 %.not.i.i.i.i, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %_RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtCskKLDkoKarTP_4core3any6TypeIdINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCs84JG9zk80ZV_4http10extensions8AnyCloneNtNtBZ_6marker4SendNtB2N_4SyncEL_EEE9next_implKb0_ECsiWMK64dCVjf_20pingora_header_serde.exit.i.i
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val.i.i) ]
   invoke void %i.y(ptr noundef nonnull %.val.i.i)
-          to label %bb.f unwind label %bb.g, !noalias !204
+          to label %bb.f unwind label %bb.g, !noalias !205, !inline_history !202
 
 bb.f:                                             ; preds = %bb.e, %_RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtCskKLDkoKarTP_4core3any6TypeIdINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCs84JG9zk80ZV_4http10extensions8AnyCloneNtNtBZ_6marker4SendNtB2N_4SyncEL_EEE9next_implKb0_ECsiWMK64dCVjf_20pingora_header_serde.exit.i.i
   %i.z = getelementptr inbounds nuw i8, ptr %.val5.i.i, i64 8
-  %i.aa = load i64, ptr %i.z, align 8, !range !7, !invariant.load !4, !noalias !204 ; 2 uses
+  %i.aa = load i64, ptr %i.z, align 8, !range !7, !invariant.load !4, !noalias !205 ; 2 uses
   %i.ab = icmp eq i64 %i.aa, 0
   br i1 %i.ab, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtB4_3any6TypeIdINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCs84JG9zk80ZV_4http10extensions8AnyCloneNtNtB4_6marker4SendNtB2e_4SyncEL_EEECsiWMK64dCVjf_20pingora_header_serde.exit.i.i, label %_RNvXs1_NtCsexYYUdYSQU6_5alloc5allocNtB5_6GlobalNtNtCskKLDkoKarTP_4core5alloc9Allocator10deallocate.exit.i.i.i.i.i
 
 _RNvXs1_NtCsexYYUdYSQU6_5alloc5allocNtB5_6GlobalNtNtCskKLDkoKarTP_4core5alloc9Allocator10deallocate.exit.i.i.i.i.i: ; preds = %bb.f
   %i.ac = getelementptr inbounds nuw i8, ptr %.val5.i.i, i64 16
-  %i.ad = load i64, ptr %i.ac, align 8, !range !207, !invariant.load !4, !noalias !204
+  %i.ad = load i64, ptr %i.ac, align 8, !range !208, !invariant.load !4, !noalias !205
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val.i.i) ]
-  tail call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i, i64 noundef %i.aa, i64 noundef range(i64 1, -9223372036854775807) %i.ad) #21, !noalias !204
+  tail call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i, i64 noundef %i.aa, i64 noundef range(i64 1, -9223372036854775807) %i.ad) #21, !noalias !205
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtB4_3any6TypeIdINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCs84JG9zk80ZV_4http10extensions8AnyCloneNtNtB4_6marker4SendNtB2e_4SyncEL_EEECsiWMK64dCVjf_20pingora_header_serde.exit.i.i
 
 bb.g:                                             ; preds = %bb.e
   %i.ae = landingpad { ptr, i32 }
           cleanup
   %i.af = getelementptr inbounds nuw i8, ptr %.val5.i.i, i64 8
-  %i.ag = load i64, ptr %i.af, align 8, !range !7, !invariant.load !4, !noalias !204 ; 2 uses
+  %i.ag = load i64, ptr %i.af, align 8, !range !7, !invariant.load !4, !noalias !205 ; 2 uses
   %i.ah = icmp eq i64 %i.ag, 0
   br i1 %i.ah, label %_RNvXs8_NtCsexYYUdYSQU6_5alloc5boxedINtB5_3BoxDNtNtCs84JG9zk80ZV_4http10extensions8AnyCloneNtNtCskKLDkoKarTP_4core6marker4SendNtB1s_4SyncEL_ENtNtNtB1u_3ops4drop4Drop4dropCsiWMK64dCVjf_20pingora_header_serde.exit5.i.i.i.i, label %_RNvXs1_NtCsexYYUdYSQU6_5alloc5allocNtB5_6GlobalNtNtCskKLDkoKarTP_4core5alloc9Allocator10deallocate.exit.i4.i.i.i.i
 
 _RNvXs1_NtCsexYYUdYSQU6_5alloc5allocNtB5_6GlobalNtNtCskKLDkoKarTP_4core5alloc9Allocator10deallocate.exit.i4.i.i.i.i: ; preds = %bb.g
   %i.ai = getelementptr inbounds nuw i8, ptr %.val5.i.i, i64 16
-  %i.aj = load i64, ptr %i.ai, align 8, !range !207, !invariant.load !4, !noalias !204
-  tail call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i, i64 noundef %i.ag, i64 noundef range(i64 1, -9223372036854775807) %i.aj) #21, !noalias !204
+  %i.aj = load i64, ptr %i.ai, align 8, !range !208, !invariant.load !4, !noalias !205
+  tail call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i, i64 noundef %i.ag, i64 noundef range(i64 1, -9223372036854775807) %i.aj) #21, !noalias !205
   br label %_RNvXs8_NtCsexYYUdYSQU6_5alloc5boxedINtB5_3BoxDNtNtCs84JG9zk80ZV_4http10extensions8AnyCloneNtNtCskKLDkoKarTP_4core6marker4SendNtB1s_4SyncEL_ENtNtNtB1u_3ops4drop4Drop4dropCsiWMK64dCVjf_20pingora_header_serde.exit5.i.i.i.i
 
 _RNvXs8_NtCsexYYUdYSQU6_5alloc5boxedINtB5_3BoxDNtNtCs84JG9zk80ZV_4http10extensions8AnyCloneNtNtCskKLDkoKarTP_4core6marker4SendNtB1s_4SyncEL_ENtNtNtB1u_3ops4drop4Drop4dropCsiWMK64dCVjf_20pingora_header_serde.exit5.i.i.i.i: ; preds = %_RNvXs1_NtCsexYYUdYSQU6_5alloc5allocNtB5_6GlobalNtNtCskKLDkoKarTP_4core5alloc9Allocator10deallocate.exit.i4.i.i.i.i, %bb.g
@@ -315,10 +315,10 @@ _RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtC
   br i1 %i.as, label %_RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCskKLDkoKarTP_4core3any6TypeIdINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCs84JG9zk80ZV_4http10extensions8AnyCloneNtNtB1h_6marker4SendNtB35_4SyncEL_EENtNtB1Q_5alloc6GlobalECsiWMK64dCVjf_20pingora_header_serde.exit, label %bb.h
 
 bb.h:                                             ; preds = %_RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCskKLDkoKarTP_4core3any6TypeIdINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCs84JG9zk80ZV_4http10extensions8AnyCloneNtNtB1e_6marker4SendNtB32_4SyncEL_EEECsiWMK64dCVjf_20pingora_header_serde.exit.i
-  %i.at = load ptr, ptr %0, align 8, !alias.scope !202, !nonnull !4, !noundef !4
+  %i.at = load ptr, ptr %0, align 8, !alias.scope !203, !nonnull !4, !noundef !4
   %i.au = sub nuw nsw i64 -32, %i.am
   %i.av = getelementptr inbounds i8, ptr %i.at, i64 %i.au
-  tail call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %i.av, i64 noundef %i.ap, i64 noundef range(i64 1, -9223372036854775807) 16) #21, !noalias !202
+  tail call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %i.av, i64 noundef %i.ap, i64 noundef range(i64 1, -9223372036854775807) 16) #21, !noalias !203
   br label %_RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCskKLDkoKarTP_4core3any6TypeIdINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCs84JG9zk80ZV_4http10extensions8AnyCloneNtNtB1h_6marker4SendNtB35_4SyncEL_EENtNtB1Q_5alloc6GlobalECsiWMK64dCVjf_20pingora_header_serde.exit
 
 _RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCskKLDkoKarTP_4core3any6TypeIdINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCs84JG9zk80ZV_4http10extensions8AnyCloneNtNtB1h_6marker4SendNtB35_4SyncEL_EENtNtB1Q_5alloc6GlobalECsiWMK64dCVjf_20pingora_header_serde.exit: ; preds = %bb.a, %_RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCskKLDkoKarTP_4core3any6TypeIdINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCs84JG9zk80ZV_4http10extensions8AnyCloneNtNtB1e_6marker4SendNtB32_4SyncEL_EEECsiWMK64dCVjf_20pingora_header_serde.exit.i, %bb.h
@@ -721,10 +721,11 @@ begin_hunk_1_@llvm.umax.i64
 !199 = distinct !{!199, !198, !"_RNvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_12RawIterRangeTNtNtCskKLDkoKarTP_4core3any6TypeIdINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCs84JG9zk80ZV_4http10extensions8AnyCloneNtNtBY_6marker4SendNtB2M_4SyncEL_EEE3newCsiWMK64dCVjf_20pingora_header_serde: argument 0"}
 !200 = distinct !{!200, i1 true, !"_RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtCskKLDkoKarTP_4core3any6TypeIdINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCs84JG9zk80ZV_4http10extensions8AnyCloneNtNtBZ_6marker4SendNtB2N_4SyncEL_EEE9next_implKb0_ECsiWMK64dCVjf_20pingora_header_serde"}
 !201 = distinct !{!201, !200, !"_RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtCskKLDkoKarTP_4core3any6TypeIdINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCs84JG9zk80ZV_4http10extensions8AnyCloneNtNtBZ_6marker4SendNtB2N_4SyncEL_EEE9next_implKb0_ECsiWMK64dCVjf_20pingora_header_serde: argument 0"}
-!202 = !{!195}
-!203 = !{!197}
-!204 = !{!197, !195}
-!205 = !{!199, !197, !195}
-!206 = !{!201, !197, !195}
-!207 = !{i64 1, i64 536870913}
+!202 = distinct !{null, null, null, null}
+!203 = !{!195}
+!204 = !{!197}
+!205 = !{!197, !195}
+!206 = !{!199, !197, !195}
+!207 = !{!201, !197, !195}
+!208 = !{i64 1, i64 536870913}
 end_hunk_1

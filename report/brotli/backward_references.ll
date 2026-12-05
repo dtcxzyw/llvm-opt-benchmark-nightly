@@ -205,7 +205,7 @@ PrepareDistanceCacheH65.exit281:                  ; preds = %bb.a, %bb.b, %bb.c
   %i.bc = getelementptr inbounds nuw i8, ptr %6, i64 96 ; 2 uses
   %i.bd = getelementptr inbounds nuw i8, ptr %6, i64 108 ; 5 uses
   %i.be = getelementptr inbounds nuw i8, ptr %6, i64 88
-  %i.bf = getelementptr inbounds nuw i8, ptr %6, i64 104 ; 6 uses
+  %i.bf = getelementptr inbounds nuw i8, ptr %6, i64 104 ; 5 uses
   %i.bg = getelementptr inbounds nuw i8, ptr %6, i64 120 ; 2 uses
   %i.bh = add i64 %i.s, 1                         ; 2 uses
   %i.bi = getelementptr inbounds nuw i8, ptr %6, i64 144 ; 4 uses
@@ -608,12 +608,12 @@ bb.dw:                                            ; preds = %bb.dk, %bb.di, %bb.
   %spec.select.i.i = tail call i64 @llvm.usub.sat.i64(i64 %i.ade, i64 %i.ft) ; 2 uses
   %i.adf = add i64 %.0188.in, -5                  ; 3 uses
   %i.adg = icmp samesign ult i64 %spec.select.i.i, %i.ade
+  %.pre1180 = load i32, ptr %i.bf, align 8, !tbaa !113, !alias.scope !931 ; 2 uses
   br i1 %i.adg, label %.lr.ph920, label %.thread522
 
 .lr.ph920:                                        ; preds = %._crit_edge885
   %spec.store.select.i.i = tail call i64 @llvm.umax.i64(i64 %.0145.i.i.lcssa, i64 3)
-  %12 = load i32, ptr %i.bf, align 8, !tbaa !113, !alias.scope !931
-  %i.adh = zext i32 %12 to i64
+  %i.adh = zext i32 %.pre1180 to i64
   %i.adi = getelementptr i8, ptr %i.aas, i64 4    ; 2 uses
   %i.adj = icmp ugt i64 %i.adf, 7
   br label %bb.dx
@@ -757,8 +757,7 @@ bb.eh:                                            ; preds = %bb.eg, %FindMatchLe
   %.sroa.0.7.lcssa = phi i64 [ %.sroa.0.5.lcssa, %._crit_edge885 ], [ %.sroa.0.7915, %bb.dy ], [ %.sroa.0.7915, %bb.dx ], [ %.sroa.0.13, %bb.eh ] ; 7 uses
   %i.aff = trunc i64 %i.zv to i32                 ; 2 uses
   %i.afg = zext i16 %i.add to i32
-  %13 = load i32, ptr %i.bf, align 8, !tbaa !113, !alias.scope !931
-  %i.afh = and i32 %13, %i.afg
+  %i.afh = and i32 %.pre1180, %i.afg
   %i.afi = zext nneg i32 %i.afh to i64
   %i.afj = getelementptr inbounds nuw [4 x i8], ptr %i.aay, i64 %i.afi
   store i32 %i.aff, ptr %i.afj, align 4, !tbaa !63, !noalias !933

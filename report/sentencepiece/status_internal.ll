@@ -204,21 +204,21 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #23
   %i.b = getelementptr inbounds nuw i8, ptr %5, i64 32 ; 6 uses
   store i8 0, ptr %i.b, align 8, !tbaa !56
-  %i.c = load ptr, ptr %0, align 8, !tbaa !111, !nonnull !57, !align !112
+  %i.c = load ptr, ptr %0, align 8, !tbaa !112, !nonnull !57, !align !113
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !50   ; 2 uses
   %.not.i.i.i.i = icmp eq ptr %i.d, null
   br i1 %.not.i.i.i.i, label %.thread.i.i.i.i, label %bb.b
 
 .thread.i.i.i.i:                                  ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !113, !nonnull !57, !align !112
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !114, !nonnull !57, !align !113
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #23
   br label %bb.i
 
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #23
   invoke void %i.d(ptr dead_on_unwind nonnull writable sret(%"class.std::optional.39") align 8 %6, i64 %1, ptr %2, ptr noundef nonnull align 8 dereferenceable(16) %3)
-          to label %bb.c unwind label %bb.e
+          to label %bb.c unwind label %bb.e, !inline_history !110
 
 bb.c:                                             ; preds = %bb.b
   call void @_ZNSt22_Optional_payload_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE14_M_move_assignEOS6_(ptr noundef nonnull align 8 dereferenceable(40) %5, ptr noundef nonnull align 8 dereferenceable(40) %6) #23
@@ -251,7 +251,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   %.pre.i.i.i.i = load i8, ptr %i.b, align 8, !tbaa !56, !range !58
   %i.p = trunc nuw i8 %.pre.i.i.i.i to i1
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.r = load ptr, ptr %i.q, align 8, !tbaa !113, !nonnull !57, !align !112 ; 2 uses
+  %i.r = load ptr, ptr %i.q, align 8, !tbaa !114, !nonnull !57, !align !113 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #23
   br i1 %i.p, label %bb.f, label %bb.i
 
@@ -654,7 +654,7 @@ bb.i:                                             ; preds = %bb.h
 bb.j:                                             ; preds = %.lr.ph.i
   %i.s = add nuw nsw i64 %.013.i, 1               ; 2 uses
   %exitcond.not.i = icmp eq i64 %i.s, %i.b
-  br i1 %exitcond.not.i, label %_ZN4absl12lts_2026052623inlined_vector_internal17ConstructElementsISaINS0_15status_internal7PayloadEENS1_20IteratorValueAdapterIS5_PKS4_EEEEvRNS0_13type_identityIT_E4typeENSt16allocator_traitsISB_E7pointerERT0_NSG_9size_typeE.exit, label %.lr.ph.i, !llvm.loop !114
+  br i1 %exitcond.not.i, label %_ZN4absl12lts_2026052623inlined_vector_internal17ConstructElementsISaINS0_15status_internal7PayloadEENS1_20IteratorValueAdapterIS5_PKS4_EEEEvRNS0_13type_identityIT_E4typeENSt16allocator_traitsISB_E7pointerERT0_NSG_9size_typeE.exit, label %.lr.ph.i, !llvm.loop !115
 
 bb.k:                                             ; preds = %bb.i
   resume { ptr, i32 } %i.r
@@ -776,12 +776,12 @@ _ZN4absl12lts_2026052615status_internal7PayloadC2ERKS2_.exit: ; preds = %bb.d, %
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr dso_local void @_ZN4absl12lts_2026052623inlined_vector_internal7StorageINS0_14SourceLocationELm1ESaIS3_EE6AssignINS1_20IteratorValueAdapterIS4_PKS3_EEEEvT_m(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr %1, i64 noundef %2) local_unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = load i64, ptr %0, align 8, !tbaa !16, !noalias !121 ; 2 uses
+  %i.a = load i64, ptr %0, align 8, !tbaa !16, !noalias !122 ; 2 uses
   %i.b = trunc i64 %i.a to i1                     ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
-  %i.d = load ptr, ptr %i.c, align 8, !noalias !121
+  %i.d = load ptr, ptr %i.c, align 8, !noalias !122
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
-  %i.f = load i64, ptr %i.e, align 8, !noalias !121
+  %i.f = load i64, ptr %i.e, align 8, !noalias !122
   %.sink2.i = select i1 %i.b, ptr %i.d, ptr %i.c  ; 6 uses
   %.sink.i = select i1 %i.b, i64 %i.f, i64 1      ; 2 uses
   %i.g = icmp ugt i64 %2, %.sink.i
@@ -849,7 +849,7 @@ _ZN4absl12lts_2026052623inlined_vector_internal21AllocationTransactionISaINS0_14
   %i.z = add nuw nsw i64 %.05.i, 4                ; 2 uses
   %niter.next.3 = add i64 %niter, 4               ; 2 uses
   %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter
-  br i1 %niter.ncmp.3, label %_ZN4absl12lts_2026052623inlined_vector_internal14AssignElementsISaINS0_14SourceLocationEENS1_20IteratorValueAdapterIS4_PKS3_EEEEvNSt16allocator_traitsIT_E7pointerERT0_NSB_9size_typeE.exit.loopexit.unr-lcssa, label %.lr.ph.i, !llvm.loop !117
+  br i1 %niter.ncmp.3, label %_ZN4absl12lts_2026052623inlined_vector_internal14AssignElementsISaINS0_14SourceLocationEENS1_20IteratorValueAdapterIS4_PKS3_EEEEvNSt16allocator_traitsIT_E7pointerERT0_NSB_9size_typeE.exit.loopexit.unr-lcssa, label %.lr.ph.i, !llvm.loop !118
 
 _ZN4absl12lts_2026052623inlined_vector_internal14AssignElementsISaINS0_14SourceLocationEENS1_20IteratorValueAdapterIS4_PKS3_EEEEvNSt16allocator_traitsIT_E7pointerERT0_NSB_9size_typeE.exit.loopexit.unr-lcssa: ; preds = %.lr.ph.i
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
@@ -872,7 +872,7 @@ _ZN4absl12lts_2026052623inlined_vector_internal14AssignElementsISaINS0_14SourceL
   %i.ac = add nuw nsw i64 %.05.i.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %_ZN4absl12lts_2026052623inlined_vector_internal14AssignElementsISaINS0_14SourceLocationEENS1_20IteratorValueAdapterIS4_PKS3_EEEEvNSt16allocator_traitsIT_E7pointerERT0_NSB_9size_typeE.exit, label %.lr.ph.i.epil, !llvm.loop !118
+  br i1 %epil.iter.cmp.not, label %_ZN4absl12lts_2026052623inlined_vector_internal14AssignElementsISaINS0_14SourceLocationEENS1_20IteratorValueAdapterIS4_PKS3_EEEEvNSt16allocator_traitsIT_E7pointerERT0_NSB_9size_typeE.exit, label %.lr.ph.i.epil, !llvm.loop !119
 
 _ZN4absl12lts_2026052623inlined_vector_internal14AssignElementsISaINS0_14SourceLocationEENS1_20IteratorValueAdapterIS4_PKS3_EEEEvNSt16allocator_traitsIT_E7pointerERT0_NSB_9size_typeE.exit: ; preds = %_ZN4absl12lts_2026052623inlined_vector_internal14AssignElementsISaINS0_14SourceLocationEENS1_20IteratorValueAdapterIS4_PKS3_EEEEvNSt16allocator_traitsIT_E7pointerERT0_NSB_9size_typeE.exit.loopexit.unr-lcssa, %.lr.ph.i.epil, %_ZN4absl12lts_2026052623inlined_vector_internal21AllocationTransactionISaINS0_14SourceLocationEEE8AllocateEm.exit
   %.sroa.055.1 = phi ptr [ %1, %_ZN4absl12lts_2026052623inlined_vector_internal21AllocationTransactionISaINS0_14SourceLocationEEE8AllocateEm.exit ], [ %i.y, %_ZN4absl12lts_2026052623inlined_vector_internal14AssignElementsISaINS0_14SourceLocationEENS1_20IteratorValueAdapterIS4_PKS3_EEEEvNSt16allocator_traitsIT_E7pointerERT0_NSB_9size_typeE.exit.loopexit.unr-lcssa ], [ %i.ab, %.lr.ph.i.epil ]
@@ -920,7 +920,7 @@ _ZN4absl12lts_2026052623inlined_vector_internal14AssignElementsISaINS0_14SourceL
   %i.aq = add nuw i64 %.06.i, 4                   ; 2 uses
   %niter92.next.3 = add i64 %niter92, 4           ; 2 uses
   %niter92.ncmp.3 = icmp eq i64 %niter92.next.3, %unroll_iter91
-  br i1 %niter92.ncmp.3, label %.unr-lcssa, label %.lr.ph.i21, !llvm.loop !119
+  br i1 %niter92.ncmp.3, label %.unr-lcssa, label %.lr.ph.i21, !llvm.loop !120
 
 .unr-lcssa:                                       ; preds = %.lr.ph.i21
   %lcmp.mod89.not = icmp eq i64 %xtraiter87, 0
@@ -943,7 +943,7 @@ _ZN4absl12lts_2026052623inlined_vector_internal14AssignElementsISaINS0_14SourceL
   %i.at = add nuw i64 %.06.i.epil, 1
   %epil.iter88.next = add i64 %epil.iter88, 1     ; 2 uses
   %epil.iter88.cmp.not = icmp eq i64 %epil.iter88.next, %xtraiter87
-  br i1 %epil.iter88.cmp.not, label %.epilog-lcssa, label %.lr.ph.i21.epil, !llvm.loop !120
+  br i1 %epil.iter88.cmp.not, label %.epilog-lcssa, label %.lr.ph.i21.epil, !llvm.loop !121
 
 .epilog-lcssa:                                    ; preds = %.lr.ph.i21.epil, %.unr-lcssa
   %.not = icmp eq ptr %.sroa.040.06774, null
@@ -1136,16 +1136,17 @@ attributes #25 = { builtin nounwind allocsize(0) memory(inaccessiblemem: readwri
 !107 = distinct !{!107, !23}
 !108 = distinct !{!108, !54}
 !109 = !{!106}
-!110 = !{!"_ZTSZNK4absl12lts_2026052615status_internal9StatusRep8ToStringB5cxx11ENS0_18StatusToStringModeEE3$_0", !51, i64 0, !52, i64 8}
-!111 = !{!110, !51, i64 0}
-!112 = !{i64 8}
-!113 = !{!110, !52, i64 8}
-!114 = distinct !{!114, !23}
-!115 = distinct !{!115, i1 true, !"_ZN4absl12lts_2026052623inlined_vector_internal7StorageINS0_14SourceLocationELm1ESaIS3_EE15MakeStorageViewEv"}
-!116 = distinct !{!116, !115, !"_ZN4absl12lts_2026052623inlined_vector_internal7StorageINS0_14SourceLocationELm1ESaIS3_EE15MakeStorageViewEv: argument 0"}
-!117 = distinct !{!117, !23}
-!118 = distinct !{!118, !54}
-!119 = distinct !{!119, !23}
-!120 = distinct !{!120, !54}
-!121 = !{!116}
+!110 = distinct !{null, null, null, null}
+!111 = !{!"_ZTSZNK4absl12lts_2026052615status_internal9StatusRep8ToStringB5cxx11ENS0_18StatusToStringModeEE3$_0", !51, i64 0, !52, i64 8}
+!112 = !{!111, !51, i64 0}
+!113 = !{i64 8}
+!114 = !{!111, !52, i64 8}
+!115 = distinct !{!115, !23}
+!116 = distinct !{!116, i1 true, !"_ZN4absl12lts_2026052623inlined_vector_internal7StorageINS0_14SourceLocationELm1ESaIS3_EE15MakeStorageViewEv"}
+!117 = distinct !{!117, !116, !"_ZN4absl12lts_2026052623inlined_vector_internal7StorageINS0_14SourceLocationELm1ESaIS3_EE15MakeStorageViewEv: argument 0"}
+!118 = distinct !{!118, !23}
+!119 = distinct !{!119, !54}
+!120 = distinct !{!120, !23}
+!121 = distinct !{!121, !54}
+!122 = !{!117}
 end_hunk_1

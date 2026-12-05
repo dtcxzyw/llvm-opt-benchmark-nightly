@@ -205,19 +205,19 @@ bb.d:                                             ; preds = %bb.c
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 0, ptr %i.m, align 8
   store i64 %i.j, ptr %2, align 8, !tbaa !156
-  store ptr @"_ZNSt17_Function_handlerIFvPKcmEZN12_GLOBAL__N_116CollectSkipTableERKSt10shared_ptrIN6opencc4DictEEPNS5_8internal13Utf8SkipTableEE3$_0E9_M_invokeERKSt9_Any_dataOS1_Om", ptr %i.l, align 8, !tbaa !289
-  store ptr @"_ZNSt17_Function_handlerIFvPKcmEZN12_GLOBAL__N_116CollectSkipTableERKSt10shared_ptrIN6opencc4DictEEPNS5_8internal13Utf8SkipTableEE3$_0E10_M_managerERSt9_Any_dataRKSF_St18_Manager_operation", ptr %i.k, align 8, !tbaa !290
+  store ptr @"_ZNSt17_Function_handlerIFvPKcmEZN12_GLOBAL__N_116CollectSkipTableERKSt10shared_ptrIN6opencc4DictEEPNS5_8internal13Utf8SkipTableEE3$_0E9_M_invokeERKSt9_Any_dataOS1_Om", ptr %i.l, align 8, !tbaa !290
+  store ptr @"_ZNSt17_Function_handlerIFvPKcmEZN12_GLOBAL__N_116CollectSkipTableERKSt10shared_ptrIN6opencc4DictEEPNS5_8internal13Utf8SkipTableEE3$_0E10_M_managerERSt9_Any_dataRKSF_St18_Manager_operation", ptr %i.k, align 8, !tbaa !291
   %i.n = invoke noundef zeroext i1 @_ZNK6opencc10MarisaDict13EnumerateKeysERKSt8functionIFvPKcmEE(ptr noundef nonnull align 8 dereferenceable(112) %i.i, ptr noundef nonnull align 8 dereferenceable(32) %2)
           to label %bb.e unwind label %bb.i
 
 bb.e:                                             ; preds = %bb.d
-  %i.o = load ptr, ptr %i.k, align 8, !tbaa !290  ; 2 uses
+  %i.o = load ptr, ptr %i.k, align 8, !tbaa !291  ; 2 uses
   %.not.i = icmp eq ptr %i.o, null
   br i1 %.not.i, label %_ZNSt14_Function_baseD2Ev.exit, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.p = invoke noundef zeroext i1 %i.o(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(32) %2, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.g ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.g, !inline_history !287 ; 0 uses
 
 bb.g:                                             ; preds = %bb.f
   %i.q = landingpad { ptr, i32 }
@@ -246,13 +246,13 @@ _ZSt8_DestroyIPmmEvT_S1_RSaIT0_E.exit.i.i.i.i:    ; preds = %bb.h
 bb.i:                                             ; preds = %bb.d
   %i.w = landingpad { ptr, i32 }
           cleanup
-  %i.x = load ptr, ptr %i.k, align 8, !tbaa !290  ; 2 uses
+  %i.x = load ptr, ptr %i.k, align 8, !tbaa !291  ; 2 uses
   %.not.i34 = icmp eq ptr %i.x, null
   br i1 %.not.i34, label %_ZNSt14_Function_baseD2Ev.exit35, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
   %i.y = invoke noundef zeroext i1 %i.x(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(32) %2, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit35 unwind label %bb.k ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit35 unwind label %bb.k, !inline_history !287 ; 0 uses
 
 bb.k:                                             ; preds = %bb.j
   %i.z = landingpad { ptr, i32 }
@@ -502,9 +502,9 @@ bb.m:                                             ; preds = %bb.k
 _ZN6opencc8internal17DecodeCodePoint23EPKcm.exit: ; preds = %bb.l, %bb.m
   %.0.i16 = phi i32 [ %i.ag, %bb.l ], [ %i.aq, %bb.m ] ; 2 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 264
-  %i.as = load ptr, ptr %i.ar, align 8, !tbaa !291 ; 2 uses
+  %i.as = load ptr, ptr %i.ar, align 8, !tbaa !292 ; 2 uses
   %i.at = getelementptr inbounds nuw i8, ptr %0, i64 272
-  %i.au = load ptr, ptr %i.at, align 8, !tbaa !291
+  %i.au = load ptr, ptr %i.at, align 8, !tbaa !292
   %.not = icmp eq ptr %i.as, %i.au
   br i1 %.not, label %_ZN6opencc8UTF8Util25NextCharLengthNoExceptionEPKc.exit, label %bb.n
 
@@ -527,7 +527,7 @@ _ZN6opencc8UTF8Util25NextCharLengthNoExceptionEPKc.exit: ; preds = %bb.n, %_ZN6o
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
 define internal void @"_ZNSt17_Function_handlerIFvPKcmEZN12_GLOBAL__N_116CollectSkipTableERKSt10shared_ptrIN6opencc4DictEEPNS5_8internal13Utf8SkipTableEE3$_0E9_M_invokeERKSt9_Any_dataOS1_Om"(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %1, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %2) #19 align 2 {
 bb.a:
-  %.val = load ptr, ptr %0, align 8, !tbaa !293
+  %.val = load ptr, ptr %0, align 8, !tbaa !294
   %.val3 = load ptr, ptr %1, align 8, !tbaa !132
   %.val4 = load i64, ptr %2, align 8, !tbaa !27
   tail call fastcc void @_ZN12_GLOBAL__N_116MarkKeyFirstCharEPN6opencc8internal13Utf8SkipTableEPKcm(ptr noundef %.val, ptr noundef readonly %.val3, i64 noundef %.val4)
@@ -544,7 +544,7 @@ bb.a:
   ]
 
 bb.b:                                             ; preds = %bb.a
-  store ptr @"_ZTIZN12_GLOBAL__N_116CollectSkipTableERKSt10shared_ptrIN6opencc4DictEEPNS1_8internal13Utf8SkipTableEE3$_0", ptr %0, align 8, !tbaa !295
+  store ptr @"_ZTIZN12_GLOBAL__N_116CollectSkipTableERKSt10shared_ptrIN6opencc4DictEEPNS1_8internal13Utf8SkipTableEE3$_0", ptr %0, align 8, !tbaa !296
   br label %"_ZNSt14_Function_base13_Base_managerIZN12_GLOBAL__N_116CollectSkipTableERKSt10shared_ptrIN6opencc4DictEEPNS3_8internal13Utf8SkipTableEE3$_0E10_M_managerERSt9_Any_dataRKSD_St18_Manager_operation.exit"
 
 bb.c:                                             ; preds = %bb.a
@@ -712,7 +712,7 @@ _ZNKSt14default_deleteIN6opencc11PrefixMatch6Tables7MatcherEEclEPS3_.exit.i.i: ;
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !38
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 8
   %i.n = load ptr, ptr %i.m, align 8
-  tail call void %i.n(ptr noundef nonnull align 8 dereferenceable(8) %i.k) #7, !inline_history !296
+  tail call void %i.n(ptr noundef nonnull align 8 dereferenceable(8) %i.k) #7, !inline_history !297
   br label %_ZN6opencc11PrefixMatch6TablesD2Ev.exit
 
 _ZN6opencc11PrefixMatch6TablesD2Ev.exit:          ; preds = %_ZN6opencc8internal13Utf8SkipTableD2Ev.exit.i, %_ZNKSt14default_deleteIN6opencc11PrefixMatch6Tables7MatcherEEclEPS3_.exit.i.i
@@ -775,15 +775,15 @@ _ZNKSt6vectorISt8weak_ptrIKN6opencc4DictEESaIS4_EE12_M_check_lenEmPKc.exit: ; pr
 .lr.ph.i.i.i:                                     ; preds = %_ZNKSt6vectorISt8weak_ptrIKN6opencc4DictEESaIS4_EE12_M_check_lenEmPKc.exit, %.lr.ph.i.i.i
   %.012.i.i.i = phi ptr [ %i.u, %.lr.ph.i.i.i ], [ %i.p, %_ZNKSt6vectorISt8weak_ptrIKN6opencc4DictEESaIS4_EE12_M_check_lenEmPKc.exit ] ; 2 uses
   %.0911.i.i.i = phi ptr [ %i.t, %.lr.ph.i.i.i ], [ %i.c, %_ZNKSt6vectorISt8weak_ptrIKN6opencc4DictEESaIS4_EE12_M_check_lenEmPKc.exit ] ; 3 uses
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !304)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !305)
-  %i.s = load <2 x ptr>, ptr %.0911.i.i.i, align 8, !tbaa !128, !alias.scope !305
-  store <2 x ptr> %i.s, ptr %.012.i.i.i, align 8, !tbaa !128, !alias.scope !304
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.0911.i.i.i, i8 0, i64 16, i1 false), !alias.scope !305
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !306)
+  %i.s = load <2 x ptr>, ptr %.0911.i.i.i, align 8, !tbaa !128, !alias.scope !306
+  store <2 x ptr> %i.s, ptr %.012.i.i.i, align 8, !tbaa !128, !alias.scope !305
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.0911.i.i.i, i8 0, i64 16, i1 false), !alias.scope !306
   %i.t = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 16 ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 16 ; 2 uses
   %.not.i.i.i = icmp eq ptr %i.t, %1
-  br i1 %.not.i.i.i, label %_ZNSt6vectorISt8weak_ptrIKN6opencc4DictEESaIS4_EE11_S_relocateEPS4_S7_S7_RS5_.exit, label %.lr.ph.i.i.i, !llvm.loop !300
+  br i1 %.not.i.i.i, label %_ZNSt6vectorISt8weak_ptrIKN6opencc4DictEESaIS4_EE11_S_relocateEPS4_S7_S7_RS5_.exit, label %.lr.ph.i.i.i, !llvm.loop !301
 
 _ZNSt6vectorISt8weak_ptrIKN6opencc4DictEESaIS4_EE11_S_relocateEPS4_S7_S7_RS5_.exit: ; preds = %.lr.ph.i.i.i, %_ZNKSt6vectorISt8weak_ptrIKN6opencc4DictEESaIS4_EE12_M_check_lenEmPKc.exit
   %.0.lcssa.i.i.i = phi ptr [ %i.p, %_ZNKSt6vectorISt8weak_ptrIKN6opencc4DictEESaIS4_EE12_M_check_lenEmPKc.exit ], [ %i.u, %.lr.ph.i.i.i ]
@@ -794,15 +794,15 @@ _ZNSt6vectorISt8weak_ptrIKN6opencc4DictEESaIS4_EE11_S_relocateEPS4_S7_S7_RS5_.ex
 .lr.ph.i.i.i17:                                   ; preds = %_ZNSt6vectorISt8weak_ptrIKN6opencc4DictEESaIS4_EE11_S_relocateEPS4_S7_S7_RS5_.exit, %.lr.ph.i.i.i17
   %.012.i.i.i18 = phi ptr [ %i.y, %.lr.ph.i.i.i17 ], [ %i.v, %_ZNSt6vectorISt8weak_ptrIKN6opencc4DictEESaIS4_EE11_S_relocateEPS4_S7_S7_RS5_.exit ] ; 2 uses
   %.0911.i.i.i19 = phi ptr [ %i.x, %.lr.ph.i.i.i17 ], [ %1, %_ZNSt6vectorISt8weak_ptrIKN6opencc4DictEESaIS4_EE11_S_relocateEPS4_S7_S7_RS5_.exit ] ; 3 uses
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !306)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !307)
-  %i.w = load <2 x ptr>, ptr %.0911.i.i.i19, align 8, !tbaa !128, !alias.scope !307
-  store <2 x ptr> %i.w, ptr %.012.i.i.i18, align 8, !tbaa !128, !alias.scope !306
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.0911.i.i.i19, i8 0, i64 16, i1 false), !alias.scope !307
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !308)
+  %i.w = load <2 x ptr>, ptr %.0911.i.i.i19, align 8, !tbaa !128, !alias.scope !308
+  store <2 x ptr> %i.w, ptr %.012.i.i.i18, align 8, !tbaa !128, !alias.scope !307
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.0911.i.i.i19, i8 0, i64 16, i1 false), !alias.scope !308
   %i.x = getelementptr inbounds nuw i8, ptr %.0911.i.i.i19, i64 16 ; 2 uses
   %i.y = getelementptr inbounds nuw i8, ptr %.012.i.i.i18, i64 16 ; 2 uses
   %.not.i.i.i20 = icmp eq ptr %i.x, %i.b
-  br i1 %.not.i.i.i20, label %_ZNSt6vectorISt8weak_ptrIKN6opencc4DictEESaIS4_EE11_S_relocateEPS4_S7_S7_RS5_.exit22, label %.lr.ph.i.i.i17, !llvm.loop !300
+  br i1 %.not.i.i.i20, label %_ZNSt6vectorISt8weak_ptrIKN6opencc4DictEESaIS4_EE11_S_relocateEPS4_S7_S7_RS5_.exit22, label %.lr.ph.i.i.i17, !llvm.loop !301
 
 _ZNSt6vectorISt8weak_ptrIKN6opencc4DictEESaIS4_EE11_S_relocateEPS4_S7_S7_RS5_.exit22: ; preds = %.lr.ph.i.i.i17, %_ZNSt6vectorISt8weak_ptrIKN6opencc4DictEESaIS4_EE11_S_relocateEPS4_S7_S7_RS5_.exit
   %.0.lcssa.i.i.i21 = phi ptr [ %i.v, %_ZNSt6vectorISt8weak_ptrIKN6opencc4DictEESaIS4_EE11_S_relocateEPS4_S7_S7_RS5_.exit ], [ %i.y, %.lr.ph.i.i.i17 ]
@@ -1199,25 +1199,26 @@ attributes #30 = { noreturn nounwind }
 !284 = distinct !{null, null, null, null, null, ptr @_ZN12_GLOBAL__N_110CacheEntryD2Ev, null, null, null}
 !285 = distinct !{null, null, null, null, null, ptr @_ZN12_GLOBAL__N_110CacheEntryD2Ev, ptr @_ZNSt6vectorISt8weak_ptrIKN6opencc4DictEESaIS4_EED2Ev, null, null, null, null, null, null}
 !286 = distinct !{!286, !83}
-!287 = !{!"_ZTSSt14_Function_base", !18, i64 0, !22, i64 16}
-!288 = !{!"_ZTSSt8functionIFvPKcmEE", !287, i64 0, !22, i64 24}
-!289 = !{!288, !22, i64 24}
-!290 = !{!287, !22, i64 16}
-!291 = !{!114, !114, i64 0}
-!292 = !{!"_ZTSZN12_GLOBAL__N_116CollectSkipTableERKSt10shared_ptrIN6opencc4DictEEPNS1_8internal13Utf8SkipTableEE3$_0", !155, i64 0}
-!293 = !{!292, !155, i64 0}
-!294 = !{!"p1 _ZTSSt9type_info", !22, i64 0}
-!295 = !{!294, !294, i64 0}
-!296 = distinct !{ptr @_ZN6opencc11PrefixMatch6TablesD2Ev, null, null}
-!297 = distinct !{!297, i1 true, !"_ZSt19__relocate_object_aISt8weak_ptrIKN6opencc4DictEES4_SaIS4_EEvPT_PT0_RT1_"}
-!298 = distinct !{!298, !297, !"_ZSt19__relocate_object_aISt8weak_ptrIKN6opencc4DictEES4_SaIS4_EEvPT_PT0_RT1_: argument 0"}
-!299 = distinct !{!299, !297, !"_ZSt19__relocate_object_aISt8weak_ptrIKN6opencc4DictEES4_SaIS4_EEvPT_PT0_RT1_: argument 1"}
-!300 = distinct !{!300, !83}
-!301 = distinct !{!301, i1 true, !"_ZSt19__relocate_object_aISt8weak_ptrIKN6opencc4DictEES4_SaIS4_EEvPT_PT0_RT1_"}
-!302 = distinct !{!302, !301, !"_ZSt19__relocate_object_aISt8weak_ptrIKN6opencc4DictEES4_SaIS4_EEvPT_PT0_RT1_: argument 0"}
-!303 = distinct !{!303, !301, !"_ZSt19__relocate_object_aISt8weak_ptrIKN6opencc4DictEES4_SaIS4_EEvPT_PT0_RT1_: argument 1"}
-!304 = !{!298}
+!287 = distinct !{null}
+!288 = !{!"_ZTSSt14_Function_base", !18, i64 0, !22, i64 16}
+!289 = !{!"_ZTSSt8functionIFvPKcmEE", !288, i64 0, !22, i64 24}
+!290 = !{!289, !22, i64 24}
+!291 = !{!288, !22, i64 16}
+!292 = !{!114, !114, i64 0}
+!293 = !{!"_ZTSZN12_GLOBAL__N_116CollectSkipTableERKSt10shared_ptrIN6opencc4DictEEPNS1_8internal13Utf8SkipTableEE3$_0", !155, i64 0}
+!294 = !{!293, !155, i64 0}
+!295 = !{!"p1 _ZTSSt9type_info", !22, i64 0}
+!296 = !{!295, !295, i64 0}
+!297 = distinct !{ptr @_ZN6opencc11PrefixMatch6TablesD2Ev, null, null}
+!298 = distinct !{!298, i1 true, !"_ZSt19__relocate_object_aISt8weak_ptrIKN6opencc4DictEES4_SaIS4_EEvPT_PT0_RT1_"}
+!299 = distinct !{!299, !298, !"_ZSt19__relocate_object_aISt8weak_ptrIKN6opencc4DictEES4_SaIS4_EEvPT_PT0_RT1_: argument 0"}
+!300 = distinct !{!300, !298, !"_ZSt19__relocate_object_aISt8weak_ptrIKN6opencc4DictEES4_SaIS4_EEvPT_PT0_RT1_: argument 1"}
+!301 = distinct !{!301, !83}
+!302 = distinct !{!302, i1 true, !"_ZSt19__relocate_object_aISt8weak_ptrIKN6opencc4DictEES4_SaIS4_EEvPT_PT0_RT1_"}
+!303 = distinct !{!303, !302, !"_ZSt19__relocate_object_aISt8weak_ptrIKN6opencc4DictEES4_SaIS4_EEvPT_PT0_RT1_: argument 0"}
+!304 = distinct !{!304, !302, !"_ZSt19__relocate_object_aISt8weak_ptrIKN6opencc4DictEES4_SaIS4_EEvPT_PT0_RT1_: argument 1"}
 !305 = !{!299}
-!306 = !{!302}
+!306 = !{!300}
 !307 = !{!303}
+!308 = !{!304}
 end_hunk_0

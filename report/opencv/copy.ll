@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.d
   %i.r = mul nuw nsw i32 %i.q, %i.k
   %i.s = zext nneg i32 %i.r to i64
   %i.t = mul i64 %i.g, %i.s                       ; 6 uses
-  %i.u = load i64, ptr %1, align 8, !tbaa !23     ; 6 uses
+  %i.u = load i64, ptr %1, align 8, !tbaa !23
   %i.v = icmp eq i64 %i.u, 0
   br i1 %i.v, label %bb.f, label %bb.k
 
@@ -268,7 +268,8 @@ bb.m:                                             ; preds = %bb.k
 bb.n:                                             ; preds = %bb.m, %bb.l
   %.sink.i = phi <2 x double> [ %i.aq, %bb.m ], [ %i.am, %bb.l ]
   %storemerge.i = phi i32 [ %i.at, %bb.m ], [ %i.ap, %bb.l ]
-  %bc.i = bitcast <2 x double> %.sink.i to <2 x i64>
+  %bc.i = bitcast <2 x double> %.sink.i to <2 x i64> ; 2 uses
+  %6 = extractelement <2 x i64> %bc.i, i64 0      ; 5 uses
   %i.au = extractelement <2 x i64> %bc.i, i64 1   ; 4 uses
   switch i32 %i.j, label %_ZN2cvL16can_apply_memsetERKNS_3MatERKNS_7Scalar_IdEERi.exit.thread [
     i32 0, label %_ZN2cvL16can_apply_memsetERKNS_3MatERKNS_7Scalar_IdEERi.exit.preheader
@@ -278,21 +279,21 @@ bb.n:                                             ; preds = %bb.m, %bb.l
   ]
 
 .split61:                                         ; preds = %bb.n
-  %i.av = icmp eq i64 %i.u, %i.au
+  %i.av = icmp eq i64 %6, %i.au
   br i1 %i.av, label %_ZN2cvL16can_apply_memsetERKNS_3MatERKNS_7Scalar_IdEERi.exit.preheader, label %_ZN2cvL16can_apply_memsetERKNS_3MatERKNS_7Scalar_IdEERi.exit.thread
 
 bb.o:                                             ; preds = %bb.n
-  %i.aw = icmp eq i64 %i.u, %i.au
+  %i.aw = icmp eq i64 %6, %i.au
   br i1 %i.aw, label %.split62, label %_ZN2cvL16can_apply_memsetERKNS_3MatERKNS_7Scalar_IdEERi.exit.thread
 
 .split62:                                         ; preds = %bb.o
   %i.ax = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.ay = load i64, ptr %i.ax, align 8, !tbaa !23
-  %i.az = icmp eq i64 %i.u, %i.ay
+  %i.az = icmp eq i64 %6, %i.ay
   br i1 %i.az, label %_ZN2cvL16can_apply_memsetERKNS_3MatERKNS_7Scalar_IdEERi.exit.preheader, label %_ZN2cvL16can_apply_memsetERKNS_3MatERKNS_7Scalar_IdEERi.exit.thread
 
 bb.p:                                             ; preds = %bb.n
-  %i.ba = icmp eq i64 %i.u, %i.au
+  %i.ba = icmp eq i64 %6, %i.au
   %i.bb = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.bc = load i64, ptr %i.bb, align 8
   %i.bd = icmp eq i64 %i.au, %i.bc
@@ -302,7 +303,7 @@ bb.p:                                             ; preds = %bb.n
 .split:                                           ; preds = %bb.p
   %i.be = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.bf = load i64, ptr %i.be, align 8, !tbaa !23
-  %i.bg = icmp eq i64 %i.u, %i.bf
+  %i.bg = icmp eq i64 %6, %i.bf
   br i1 %i.bg, label %_ZN2cvL16can_apply_memsetERKNS_3MatERKNS_7Scalar_IdEERi.exit.preheader, label %_ZN2cvL16can_apply_memsetERKNS_3MatERKNS_7Scalar_IdEERi.exit.thread
 
 _ZN2cvL16can_apply_memsetERKNS_3MatERKNS_7Scalar_IdEERi.exit.preheader: ; preds = %.split, %.split61, %.split62, %bb.n

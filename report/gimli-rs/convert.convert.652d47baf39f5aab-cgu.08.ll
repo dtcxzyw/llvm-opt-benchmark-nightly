@@ -204,7 +204,7 @@ bb.e:                                             ; preds = %bb.b
 bb.f:                                             ; preds = %bb.e
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val) ]
   invoke void %i.e(ptr noundef nonnull %.val)
-          to label %bb.g unwind label %bb.i
+          to label %bb.g unwind label %bb.i, !inline_history !170
 
 bb.g:                                             ; preds = %bb.f, %bb.e
   %i.f = getelementptr inbounds nuw i8, ptr %.val9, i64 8
@@ -483,7 +483,7 @@ bb.y:                                             ; preds = %bb.b
 bb.z:                                             ; preds = %bb.b
   %i.dq = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.dr = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.ds = tail call fastcc noundef zeroext i1 @_RNvXNtNtCsexYYUdYSQU6_5alloc3vec10partial_eqINtB4_3VecNtNtNtCsi68uqYEhoRA_5gimli5write2op9OperationENtNtCskKLDkoKarTP_4core3cmp9PartialEq2eqCs8GyQQEoxZtT_7convert(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.dq, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.dr) #23, !inline_history !170
+  %i.ds = tail call fastcc noundef zeroext i1 @_RNvXNtNtCsexYYUdYSQU6_5alloc3vec10partial_eqINtB4_3VecNtNtNtCsi68uqYEhoRA_5gimli5write2op9OperationENtNtCskKLDkoKarTP_4core3cmp9PartialEq2eqCs8GyQQEoxZtT_7convert(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.dq, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.dr) #23, !inline_history !171
   br label %bb.c
 
 bb.aa:                                            ; preds = %bb.b
@@ -886,5 +886,6 @@ attributes #23 = { inlinehint }
 !167 = !{i8 -1, i8 6}
 !168 = !{i64 -1, i64 8}
 !169 = !{i64 -1, i64 10}
-!170 = distinct !{null}
+!170 = !{ptr @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECs8GyQQEoxZtT_7convert}
+!171 = distinct !{null}
 end_hunk_1

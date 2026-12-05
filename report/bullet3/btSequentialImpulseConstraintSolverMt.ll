@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 16
   %i.q = load ptr, ptr %i.p, align 8
   invoke void %i.q(ptr noundef nonnull align 8 dereferenceable(72) %i.i)
-          to label %bb.d unwind label %bb.f
+          to label %bb.d unwind label %bb.f, !inline_history !301
 
 bb.d:                                             ; preds = %bb.c
   %i.r = getelementptr inbounds nuw i8, ptr %i.i, i64 56
@@ -231,7 +231,7 @@ bb.g:                                             ; preds = %bb.e, %bb.d
   %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 32
   %i.x = load ptr, ptr %i.w, align 8
   invoke void %i.x(ptr noundef nonnull align 8 dereferenceable(72) %i.i, ptr noundef nonnull %i.k)
-          to label %bb.i unwind label %bb.f
+          to label %bb.i unwind label %bb.f, !inline_history !301
 
 bb.h:                                             ; preds = %bb.b
   store i32 0, ptr %i.k, align 4, !tbaa !155
@@ -265,11 +265,11 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !175  ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !301, !nonnull !94, !align !170
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !302, !nonnull !94, !align !170
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !176
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.h = load ptr, ptr %i.g, align 8, !tbaa !302, !nonnull !94, !align !213
+  %i.h = load ptr, ptr %i.g, align 8, !tbaa !303, !nonnull !94, !align !213
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #15
   call void @_ZN14CProfileSampleC1EPKc(ptr noundef nonnull align 1 dereferenceable(1) %3, ptr noundef nonnull @.str.9)
   %i.i = icmp slt i32 %1, %2
@@ -339,7 +339,7 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !179
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !303, !nonnull !94, !align !213
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !304, !nonnull !94, !align !213
   tail call void @_ZN37btSequentialImpulseConstraintSolverMt21internalConvertBodiesEPP17btCollisionObjectiiRK19btContactSolverInfo(ptr noundef nonnull align 8 dereferenceable(920) %i.b, ptr noundef %i.d, i32 noundef %1, i32 noundef %2, ptr noundef nonnull align 4 dereferenceable(128) %i.f)
   ret void
 }
@@ -375,7 +375,7 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph, %_ZN37btSequentialImpulseConstraintSolverMt56resolveMultipleContactSplitPenetrationImpulseConstraintsERK20btAlignedObjectArrayIiEii.exit
   %indvars.iv = phi i64 [ %i.d, %.lr.ph ], [ %indvars.iv.next, %_ZN37btSequentialImpulseConstraintSolverMt56resolveMultipleContactSplitPenetrationImpulseConstraintsERK20btAlignedObjectArrayIiEii.exit ] ; 2 uses
   %.014 = phi float [ 0.000000e+00, %.lr.ph ], [ %i.ak, %_ZN37btSequentialImpulseConstraintSolverMt56resolveMultipleContactSplitPenetrationImpulseConstraintsERK20btAlignedObjectArrayIiEii.exit ]
-  %i.e = load ptr, ptr %i.b, align 8, !tbaa !306  ; 2 uses
+  %i.e = load ptr, ptr %i.b, align 8, !tbaa !307  ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 48
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !38
   %i.h = getelementptr inbounds [8 x i8], ptr %i.g, i64 %indvars.iv ; 2 uses
@@ -386,7 +386,7 @@ bb.b:                                             ; preds = %.lr.ph, %_ZN37btSeq
   br i1 %i.l, label %.lr.ph.i, label %_ZN37btSequentialImpulseConstraintSolverMt56resolveMultipleContactSplitPenetrationImpulseConstraintsERK20btAlignedObjectArrayIiEii.exit
 
 .lr.ph.i:                                         ; preds = %bb.b
-  %i.m = load ptr, ptr %i.c, align 8, !tbaa !307  ; 3 uses
+  %i.m = load ptr, ptr %i.c, align 8, !tbaa !308  ; 3 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   %i.o = getelementptr inbounds nuw i8, ptr %i.m, i64 56
   %i.p = getelementptr inbounds nuw i8, ptr %i.m, i64 24
@@ -429,7 +429,7 @@ _ZN37btSequentialImpulseConstraintSolverMt56resolveMultipleContactSplitPenetrati
   %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
   %lftr.wideiv = trunc i64 %indvars.iv.next to i32
   %exitcond.not = icmp eq i32 %2, %lftr.wideiv
-  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !304
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !305
 
 bb.d:                                             ; preds = %bb.c
   %i.al = landingpad { ptr, i32 }
@@ -534,7 +534,7 @@ _ZN37btSequentialImpulseConstraintSolverMt31resolveMultipleJointConstraintsERK20
   %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
   %lftr.wideiv = trunc i64 %indvars.iv.next to i32
   %exitcond.not = icmp eq i32 %2, %lftr.wideiv
-  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !308
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !309
 
 bb.f:                                             ; preds = %bb.d
   %i.ao = landingpad { ptr, i32 }
@@ -627,7 +627,7 @@ _ZN37btSequentialImpulseConstraintSolverMt33resolveMultipleContactConstraintsERK
   %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
   %lftr.wideiv = trunc i64 %indvars.iv.next to i32
   %exitcond.not = icmp eq i32 %2, %lftr.wideiv
-  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !309
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !310
 
 bb.d:                                             ; preds = %bb.c
   %i.aj = landingpad { ptr, i32 }
@@ -760,7 +760,7 @@ _ZN37btSequentialImpulseConstraintSolverMt41resolveMultipleContactFrictionConstr
   %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
   %lftr.wideiv = trunc i64 %indvars.iv.next to i32
   %exitcond.not = icmp eq i32 %2, %lftr.wideiv
-  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !310
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !311
 
 bb.f:                                             ; preds = %bb.e
   %i.bg = landingpad { ptr, i32 }
@@ -817,7 +817,7 @@ bb.c:                                             ; preds = %bb.b
   %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
   %lftr.wideiv = trunc i64 %indvars.iv.next to i32
   %exitcond.not = icmp eq i32 %2, %lftr.wideiv
-  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !311
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !312
 
 bb.d:                                             ; preds = %bb.b
   %i.o = landingpad { ptr, i32 }
@@ -957,7 +957,7 @@ _ZN37btSequentialImpulseConstraintSolverMt48resolveMultipleContactRollingFrictio
   %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
   %lftr.wideiv = trunc i64 %indvars.iv.next to i32
   %exitcond16.not = icmp eq i32 %2, %lftr.wideiv
-  br i1 %exitcond16.not, label %._crit_edge, label %bb.b, !llvm.loop !312
+  br i1 %exitcond16.not, label %._crit_edge, label %bb.b, !llvm.loop !313
 
 bb.h:                                             ; preds = %bb.g
   %i.bf = landingpad { ptr, i32 }
@@ -1360,16 +1360,17 @@ begin_hunk_1_@llvm.assume
 !298 = distinct !{!298, !107}
 !299 = distinct !{!299, !107}
 !300 = distinct !{!300, !107}
-!301 = !{!174, !172, i64 16}
-!302 = !{!174, !99, i64 32}
-!303 = !{!177, !99, i64 32}
-!304 = distinct !{!304, !107}
-!305 = !{!"_ZTS40ContactSplitPenetrationImpulseSolverLoop", !187, i64 0, !97, i64 8, !98, i64 16}
-!306 = !{!305, !98, i64 16}
-!307 = !{!305, !97, i64 8}
-!308 = distinct !{!308, !107}
+!301 = !{ptr @_ZN37btSequentialImpulseConstraintSolverMt26internalInitMultipleJointsEPP17btTypedConstraintii}
+!302 = !{!174, !172, i64 16}
+!303 = !{!174, !99, i64 32}
+!304 = !{!177, !99, i64 32}
+!305 = distinct !{!305, !107}
+!306 = !{!"_ZTS40ContactSplitPenetrationImpulseSolverLoop", !187, i64 0, !97, i64 8, !98, i64 16}
+!307 = !{!306, !98, i64 16}
+!308 = !{!306, !97, i64 8}
 !309 = distinct !{!309, !107}
 !310 = distinct !{!310, !107}
 !311 = distinct !{!311, !107}
 !312 = distinct !{!312, !107}
+!313 = distinct !{!313, !107}
 end_hunk_1

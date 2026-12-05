@@ -202,7 +202,7 @@ bb.a:
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 40
   store i32 0, ptr %i.l, align 8, !tbaa !41
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #17
-  store i32 0, ptr %i.a, align 4, !tbaa !54
+  store i32 0, ptr %i.a, align 4, !tbaa !55
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #17
   %i.m = icmp ugt i64 %2, -9
   br i1 %i.m, label %bb.b, label %bb.c
@@ -275,11 +275,11 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.h
   %i.aj = invoke noundef nonnull align 8 dereferenceable(24) ptr @_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc(ptr noundef nonnull align 8 dereferenceable(24) %8, ptr noundef nonnull @.str.2)
-          to label %bb.j unwind label %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit.thread, !noalias !55 ; 2 uses
+          to label %bb.j unwind label %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit.thread, !noalias !56 ; 2 uses
 
 bb.j:                                             ; preds = %bb.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %7, ptr noundef nonnull align 8 dereferenceable(24) %i.aj, i64 24, i1 false)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.aj, i8 0, i64 24, i1 false), !noalias !55
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.aj, i8 0, i64 24, i1 false), !noalias !56
   invoke void @_ZNSt13runtime_errorC1ERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE(ptr noundef nonnull align 8 dereferenceable(16) %i.ai, ptr noundef nonnull align 8 dereferenceable(24) %7)
           to label %bb.k unwind label %bb.n
 
@@ -359,7 +359,7 @@ bb.p:                                             ; preds = %.sink.split, %.spli
   br label %_ZNSt3__110unique_ptrIA_hPFvPvEED2B8ne180100Ev.exit29
 
 bb.q:                                             ; preds = %bb.g
-  %i.bd = load i32, ptr %i.a, align 4, !tbaa !54
+  %i.bd = load i32, ptr %i.a, align 4, !tbaa !55
   %switch.tableidx = add i32 %i.bd, -1            ; 3 uses
   %i.be = icmp ult i32 %switch.tableidx, 4
   br i1 %i.be, label %switch.lookup, label %bb.r
@@ -419,7 +419,7 @@ bb.x:                                             ; preds = %bb.t
 
 bb.y:                                             ; preds = %bb.x
   invoke void @stbi_image_free(ptr noundef nonnull %i.ah)
-          to label %_ZNSt3__110unique_ptrIA_hPFvPvEED2B8ne180100Ev.exit unwind label %bb.z
+          to label %_ZNSt3__110unique_ptrIA_hPFvPvEED2B8ne180100Ev.exit unwind label %bb.z, !inline_history !54
 
 bb.z:                                             ; preds = %bb.y
   %i.bo = landingpad { ptr, i32 }
@@ -448,7 +448,7 @@ _ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit27: ; pr
 bb.ab:                                            ; preds = %bb.s, %bb.w, %bb.v
   %.pn20 = phi { ptr, i32 } [ %i.bn, %bb.w ], [ %i.bh, %bb.s ], [ %i.bm, %bb.v ]
   invoke void @stbi_image_free(ptr noundef nonnull %i.ah)
-          to label %_ZNSt3__110unique_ptrIA_hPFvPvEED2B8ne180100Ev.exit29 unwind label %bb.ac
+          to label %_ZNSt3__110unique_ptrIA_hPFvPvEED2B8ne180100Ev.exit29 unwind label %bb.ac, !inline_history !54
 
 bb.ac:                                            ; preds = %bb.ab
   %i.bv = landingpad { ptr, i32 }
@@ -725,6 +725,7 @@ attributes #21 = { noreturn }
 !51 = !{!"llvm.loop.mustprogress"}
 !52 = distinct !{!52, i1 true, !"_ZNSt3__1plB8ne180100IcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EEOS9_PKS6_"}
 !53 = distinct !{!53, !52, !"_ZNSt3__1plB8ne180100IcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EEOS9_PKS6_: argument 0"}
-!54 = !{!6, !6, i64 0}
-!55 = !{!53}
+!54 = distinct !{null, null}
+!55 = !{!6, !6, i64 0}
+!56 = !{!53}
 end_hunk_0

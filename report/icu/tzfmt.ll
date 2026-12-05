@@ -204,7 +204,7 @@ bb.m:                                             ; preds = %bb.l
   %i.ad = getelementptr inbounds nuw i8, ptr %i.ac, i64 64
   %i.ae = load ptr, ptr %i.ad, align 8
   %i.af = invoke noundef nonnull align 8 dereferenceable(64) ptr %i.ae(ptr noundef nonnull align 8 dereferenceable(8) %i.aa, ptr noundef nonnull align 8 dereferenceable(64) %4, ptr noundef nonnull %i.ab, ptr noundef nonnull align 8 dereferenceable(64) %3)
-          to label %bb.o unwind label %bb.n       ; 0 uses
+          to label %bb.o unwind label %bb.n, !inline_history !90 ; 0 uses
 
 bb.n:                                             ; preds = %bb.m, %.noexc35
   %i.ag = landingpad { ptr, i32 }
@@ -394,7 +394,7 @@ bb.j:                                             ; preds = %.lr.ph.peel
 bb.k:                                             ; preds = %.lr.ph72
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %.053.lcssa
-  br i1 %exitcond.not, label %.lr.ph79, label %.lr.ph72, !llvm.loop !90
+  br i1 %exitcond.not, label %.lr.ph79, label %.lr.ph72, !llvm.loop !91
 
 .lr.ph72:                                         ; preds = %._crit_edge, %bb.k
   %indvars.iv = phi i64 [ %indvars.iv.next, %bb.k ], [ 0, %._crit_edge ] ; 2 uses
@@ -458,7 +458,7 @@ bb.k:                                             ; preds = %.lr.ph72
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %indvars.iv.next85 = add nuw nsw i64 %indvars.iv84, 1 ; 2 uses
   %exitcond88.not = icmp eq i64 %indvars.iv.next85, %.053.lcssa
-  br i1 %exitcond88.not, label %._crit_edge80, label %.lr.ph79.split.us, !llvm.loop !91
+  br i1 %exitcond88.not, label %._crit_edge80, label %.lr.ph79.split.us, !llvm.loop !92
 
 ._crit_edge80:                                    ; preds = %.lr.ph79.split.us, %.lr.ph79.split.peel.next, %.lr.ph79.split.preheader
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #21
@@ -488,7 +488,7 @@ bb.k:                                             ; preds = %.lr.ph72
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %indvars.iv.next90 = add nuw nsw i64 %indvars.iv89, 1 ; 2 uses
   %exitcond93.not = icmp eq i64 %indvars.iv.next90, %.053.lcssa
-  br i1 %exitcond93.not, label %._crit_edge80, label %.lr.ph79.split.peel.next, !llvm.loop !92
+  br i1 %exitcond93.not, label %._crit_edge80, label %.lr.ph79.split.peel.next, !llvm.loop !93
 
 bb.l:                                             ; preds = %bb.f, %._crit_edge80, %bb.h, %bb.b
   ret ptr %6
@@ -694,7 +694,7 @@ bb.q:                                             ; preds = %_ZNK6icu_7814TimeZo
   %i.bz = add nuw nsw i32 %.04871, 1              ; 2 uses
   %i.ca = load i32, ptr %i.q, align 8, !tbaa !53
   %i.cb = icmp slt i32 %i.bz, %i.ca
-  br i1 %i.cb, label %bb.k, label %._crit_edge, !llvm.loop !93
+  br i1 %i.cb, label %bb.k, label %._crit_edge, !llvm.loop !94
 
 bb.r:                                             ; preds = %._crit_edge, %bb.d, %bb.b
   ret ptr %3
@@ -853,7 +853,7 @@ bb.k:                                             ; preds = %bb.g, %bb.e, %bb.j
   %i.ax = icmp slt i64 %indvars.iv.next, %i.v
   %i.ay = icmp sle i32 %.3, %4
   %i.az = select i1 %i.ax, i1 %i.ay, i1 false
-  br i1 %i.az, label %bb.b, label %.thread, !llvm.loop !94
+  br i1 %i.az, label %bb.b, label %.thread, !llvm.loop !95
 
 .thread:                                          ; preds = %bb.k, %bb.h, %bb.f, %bb.i
   %.pr.pre = load i32, ptr %i.b, align 4, !tbaa !43 ; 4 uses
@@ -1082,7 +1082,7 @@ bb.l:                                             ; preds = %bb.k, %bb.j, %bb.i,
 bb.m:                                             ; preds = %bb.l
   %i.bn = add i32 %.486, %.neg69                  ; 2 uses
   %.not68 = icmp slt i32 %i.bn, %i.f
-  br i1 %.not68, label %.critedge73, label %bb.e, !llvm.loop !95
+  br i1 %.not68, label %.critedge73, label %bb.e, !llvm.loop !96
 
 .critedge73:                                      ; preds = %bb.m
   %i.bo = getelementptr inbounds nuw i8, ptr %1, i64 12
@@ -1485,7 +1485,7 @@ select.unfold:                                    ; preds = %bb.t, %.thread
   %i.dy = add nuw nsw i32 %.069208, 1             ; 2 uses
   %i.dz = load i32, ptr %i.d, align 8, !tbaa !53
   %.not172 = icmp slt i32 %i.dy, %i.dz
-  br i1 %.not172, label %bb.b, label %.critedge, !llvm.loop !96
+  br i1 %.not172, label %bb.b, label %.critedge, !llvm.loop !97
 
 .thread155.thread:                                ; preds = %bb.b, %bb.t, %.thread
   store i32 0, ptr %7, align 4, !tbaa !43
@@ -1888,7 +1888,7 @@ bb.b:                                             ; preds = %.split29, %.split
 bb.c:                                             ; preds = %.lr.ph
   %indvars.iv.next = add nsw i64 %indvars.iv, -1  ; 2 uses
   %i.am = icmp sgt i64 %indvars.iv.next, %i.aj
-  br i1 %i.am, label %.lr.ph, label %._crit_edge, !llvm.loop !97
+  br i1 %i.am, label %.lr.ph, label %._crit_edge, !llvm.loop !98
 
 ._crit_edge.loopexit.split.loop.exit:             ; preds = %.lr.ph
   %i.an = trunc nsw i64 %indvars.iv to i32
@@ -1943,7 +1943,7 @@ bb.d:                                             ; preds = %.lr.ph39
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %indvars.iv.next50 = add nuw nsw i64 %indvars.iv49, 1 ; 2 uses
   %exitcond53.not = icmp eq i64 %indvars.iv.next50, %wide.trip.count52
-  br i1 %exitcond53.not, label %._crit_edge40, label %.lr.ph39.split.us, !llvm.loop !98
+  br i1 %exitcond53.not, label %._crit_edge40, label %.lr.ph39.split.us, !llvm.loop !99
 
 ._crit_edge40:                                    ; preds = %.lr.ph39.split.peel.next, %.lr.ph39.split.us, %bb.d, %._crit_edge
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #21
@@ -1973,7 +1973,7 @@ bb.d:                                             ; preds = %.lr.ph39
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %indvars.iv.next46 = add nuw nsw i64 %indvars.iv45, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next46, %wide.trip.count52
-  br i1 %exitcond.not, label %._crit_edge40, label %.lr.ph39.split.peel.next, !llvm.loop !99
+  br i1 %exitcond.not, label %._crit_edge40, label %.lr.ph39.split.peel.next, !llvm.loop !100
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
@@ -2064,7 +2064,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d, %_ZNK6
   %i.ao = select i1 %i.ak, i32 %i.an, i32 %i.am
   %i.ap = sext i32 %i.ao to i64
   %i.aq = icmp slt i64 %indvars.iv.next, %i.ap
-  br i1 %i.aq, label %_ZNK6icu_7813UnicodeString6charAtEi.exit, label %.loopexit, !llvm.loop !100
+  br i1 %i.aq, label %_ZNK6icu_7813UnicodeString6charAtEi.exit, label %.loopexit, !llvm.loop !101
 
 .loopexit:                                        ; preds = %bb.f, %bb.c, %bb.b
   ret ptr %1
@@ -2141,13 +2141,13 @@ bb.a:
   br i1 %i.b, label %bb.b, label %bb.e
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = load ptr, ptr %2, align 8, !tbaa !102    ; 3 uses
+  %i.c = load ptr, ptr %2, align 8, !tbaa !103    ; 3 uses
   %.not = icmp eq ptr %i.c, null
   br i1 %.not, label %bb.e, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 14
-  %i.e = load i8, ptr %i.d, align 2, !tbaa !103
+  %i.e = load i8, ptr %i.d, align 2, !tbaa !104
   %.not.i = icmp eq i8 %i.e, 0
   br i1 %.not.i, label %_ZNK6icu_7813CharacterNode8getValueEi.exit.thread, label %_ZNK6icu_7813CharacterNode8getValueEi.exit
 
@@ -2404,18 +2404,19 @@ attributes #23 = { nounwind willreturn memory(read) }
 !87 = distinct !{null, null}
 !88 = distinct !{!88, !47}
 !89 = distinct !{!89, !47}
-!90 = distinct !{!90, !47}
+!90 = !{ptr @_ZNK6icu_7814TimeZoneFormat13getTimeZoneIDEPKNS_13TimeZoneNames19MatchInfoCollectionEiRNS_13UnicodeStringE}
 !91 = distinct !{!91, !47}
-!92 = distinct !{!92, !47, !49}
-!93 = distinct !{!93, !47}
+!92 = distinct !{!92, !47}
+!93 = distinct !{!93, !47, !49}
 !94 = distinct !{!94, !47}
 !95 = distinct !{!95, !47}
 !96 = distinct !{!96, !47}
 !97 = distinct !{!97, !47}
 !98 = distinct !{!98, !47}
-!99 = distinct !{!99, !47, !49}
-!100 = distinct !{!100, !47}
-!101 = !{!"_ZTSN6icu_7813CharacterNodeE", !13, i64 0, !23, i64 8, !59, i64 10, !59, i64 12, !7, i64 14, !7, i64 15}
-!102 = !{!101, !13, i64 0}
-!103 = !{!101, !7, i64 14}
+!99 = distinct !{!99, !47}
+!100 = distinct !{!100, !47, !49}
+!101 = distinct !{!101, !47}
+!102 = !{!"_ZTSN6icu_7813CharacterNodeE", !13, i64 0, !23, i64 8, !59, i64 10, !59, i64 12, !7, i64 14, !7, i64 15}
+!103 = !{!102, !13, i64 0}
+!104 = !{!102, !7, i64 14}
 end_hunk_2

@@ -202,7 +202,7 @@ bb.d:                                             ; preds = %_ZN4lean15hashmap_f
 
 bb.e:                                             ; preds = %bb.d
   %i.ae = invoke noundef zeroext i1 %i.ad(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(32) %2, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.f ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.f, !inline_history !26 ; 0 uses
 
 bb.f:                                             ; preds = %bb.e
   %i.af = landingpad { ptr, i32 }
@@ -224,7 +224,7 @@ _ZNSt14_Function_baseD2Ev.exit:                   ; preds = %bb.d, %bb.e
 
 bb.g:                                             ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
   %i.ai = invoke noundef zeroext i1 %i.ah(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(32) %2, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit5 unwind label %bb.h ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit5 unwind label %bb.h, !inline_history !26 ; 0 uses
 
 bb.h:                                             ; preds = %bb.g
   %i.aj = landingpad { ptr, i32 }
@@ -253,7 +253,7 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !13
   tail call void @_ZN4lean16rbmap_visitor_fn5visitEP11lean_object(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef %i.f)
-  %i.g = load ptr, ptr %0, align 8, !tbaa !28, !nonnull !21, !align !22 ; 3 uses
+  %i.g = load ptr, ptr %0, align 8, !tbaa !29, !nonnull !21, !align !22 ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !13
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 24
@@ -274,7 +274,7 @@ bb.c:                                             ; preds = %bb.b
 _ZNKSt8functionIFvP11lean_objectS1_EEclES1_S1_.exit: ; preds = %bb.b
   %i.n = getelementptr inbounds nuw i8, ptr %i.g, i64 24
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !19
-  call void %i.o(ptr noundef nonnull align 8 dereferenceable(32) %i.g, ptr noundef nonnull align 8 dereferenceable(8) %i.a, ptr noundef nonnull align 8 dereferenceable(8) %i.b), !inline_history !26
+  call void %i.o(ptr noundef nonnull align 8 dereferenceable(32) %i.g, ptr noundef nonnull align 8 dereferenceable(8) %i.a, ptr noundef nonnull align 8 dereferenceable(8) %i.b), !inline_history !27
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 32
@@ -341,7 +341,7 @@ _ZL12lean_obj_tagP11lean_object.exit.i:           ; preds = %bb.e, %bb.d
   ]
 
 bb.f:                                             ; preds = %_ZL12lean_obj_tagP11lean_object.exit.i
-  %i.s = load ptr, ptr %0, align 8, !tbaa !35, !nonnull !21, !align !22 ; 3 uses
+  %i.s = load ptr, ptr %0, align 8, !tbaa !36, !nonnull !21, !align !22 ; 3 uses
   %i.t = getelementptr inbounds nuw i8, ptr %i.l, i64 8
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !13
   %i.v = getelementptr inbounds nuw i8, ptr %i.l, i64 16
@@ -356,13 +356,13 @@ bb.f:                                             ; preds = %_ZL12lean_obj_tagP1
   br i1 %.not.i.i.i6, label %bb.g, label %_ZNKSt8functionIFvP11lean_objectS1_EEclES1_S1_.exit.i7
 
 bb.g:                                             ; preds = %bb.f
-  call void @_ZSt25__throw_bad_function_callv() #9, !inline_history !29
+  call void @_ZSt25__throw_bad_function_callv() #9, !inline_history !30
   unreachable
 
 _ZNKSt8functionIFvP11lean_objectS1_EEclES1_S1_.exit.i7: ; preds = %bb.f
   %i.z = getelementptr inbounds nuw i8, ptr %i.s, i64 24
   %i.aa = load ptr, ptr %i.z, align 8, !tbaa !19
-  call void %i.aa(ptr noundef nonnull align 8 dereferenceable(32) %i.s, ptr noundef nonnull align 8 dereferenceable(8) %i.a, ptr noundef nonnull align 8 dereferenceable(8) %i.b), !inline_history !30
+  call void %i.aa(ptr noundef nonnull align 8 dereferenceable(32) %i.s, ptr noundef nonnull align 8 dereferenceable(8) %i.a, ptr noundef nonnull align 8 dereferenceable(8) %i.b), !inline_history !31
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   br label %_ZN4lean19phashmap_visitor_fn11visit_entryEP11lean_object.exit
@@ -370,13 +370,13 @@ _ZNKSt8functionIFvP11lean_objectS1_EEclES1_S1_.exit.i7: ; preds = %bb.f
 bb.h:                                             ; preds = %_ZL12lean_obj_tagP11lean_object.exit.i
   %i.ab = getelementptr inbounds nuw i8, ptr %i.l, i64 8
   %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !13
-  call void @_ZN4lean19phashmap_visitor_fn10visit_nodeEP11lean_object(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef %i.ac), !inline_history !29
+  call void @_ZN4lean19phashmap_visitor_fn10visit_nodeEP11lean_object(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef %i.ac), !inline_history !30
   br label %_ZN4lean19phashmap_visitor_fn11visit_entryEP11lean_object.exit
 
 _ZN4lean19phashmap_visitor_fn11visit_entryEP11lean_object.exit: ; preds = %_ZL12lean_obj_tagP11lean_object.exit.i, %_ZNKSt8functionIFvP11lean_objectS1_EEclES1_S1_.exit.i7, %bb.h
   %i.ad = add nuw i64 %.0.i9, 1                   ; 2 uses
   %exitcond.not = icmp eq i64 %i.ad, %.val.i
-  br i1 %exitcond.not, label %_ZN4lean19phashmap_visitor_fn13visit_entriesEP11lean_object.exit, label %bb.c, !llvm.loop !31
+  br i1 %exitcond.not, label %_ZN4lean19phashmap_visitor_fn13visit_entriesEP11lean_object.exit, label %bb.c, !llvm.loop !32
 
 bb.i:                                             ; preds = %bb.a
   br i1 %.not, label %_ZN4lean19phashmap_visitor_fn13visit_entriesEP11lean_object.exit, label %.lr.ph.i
@@ -390,7 +390,7 @@ bb.i:                                             ; preds = %bb.a
 
 bb.j:                                             ; preds = %_ZNKSt8functionIFvP11lean_objectS1_EEclES1_S1_.exit.i, %.lr.ph.i
   %.08.i = phi i64 [ 0, %.lr.ph.i ], [ %i.ar, %_ZNKSt8functionIFvP11lean_objectS1_EEclES1_S1_.exit.i ] ; 3 uses
-  %i.ai = load ptr, ptr %0, align 8, !tbaa !35, !nonnull !21, !align !22 ; 3 uses
+  %i.ai = load ptr, ptr %0, align 8, !tbaa !36, !nonnull !21, !align !22 ; 3 uses
   %i.aj = getelementptr inbounds nuw [8 x i8], ptr %i.ag, i64 %.08.i
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !13
   %i.al = getelementptr inbounds nuw [8 x i8], ptr %i.ah, i64 %.08.i
@@ -411,12 +411,12 @@ bb.k:                                             ; preds = %bb.j
 _ZNKSt8functionIFvP11lean_objectS1_EEclES1_S1_.exit.i: ; preds = %bb.j
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ai, i64 24
   %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !19
-  call void %i.aq(ptr noundef nonnull align 8 dereferenceable(32) %i.ai, ptr noundef nonnull align 8 dereferenceable(8) %i.c, ptr noundef nonnull align 8 dereferenceable(8) %i.d), !inline_history !32
+  call void %i.aq(ptr noundef nonnull align 8 dereferenceable(32) %i.ai, ptr noundef nonnull align 8 dereferenceable(8) %i.c, ptr noundef nonnull align 8 dereferenceable(8) %i.d), !inline_history !33
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   %i.ar = add nuw i64 %.08.i, 1                   ; 2 uses
   %exitcond.not.i = icmp eq i64 %i.ar, %.val.i
-  br i1 %exitcond.not.i, label %_ZN4lean19phashmap_visitor_fn13visit_entriesEP11lean_object.exit, label %bb.j, !llvm.loop !33
+  br i1 %exitcond.not.i, label %_ZN4lean19phashmap_visitor_fn13visit_entriesEP11lean_object.exit, label %bb.j, !llvm.loop !34
 
 _ZN4lean19phashmap_visitor_fn13visit_entriesEP11lean_object.exit: ; preds = %_ZNKSt8functionIFvP11lean_objectS1_EEclES1_S1_.exit.i, %_ZN4lean19phashmap_visitor_fn11visit_entryEP11lean_object.exit, %bb.b, %bb.i
   ret void
@@ -522,13 +522,14 @@ attributes #10 = { noreturn nounwind }
 !24 = distinct !{ptr @_ZN4lean15hashmap_foreachEP11lean_objectRKSt8functionIFvS1_S1_EE, null, null, null, null}
 !25 = distinct !{ptr @_ZN4lean12smap_foreachEP11lean_objectRKSt8functionIFvS1_S1_EE, ptr @_ZN4lean15hashmap_foreachEP11lean_objectRKSt8functionIFvS1_S1_EE, null, null, null, null}
 !26 = distinct !{null}
-!27 = !{!"_ZTSN4lean16rbmap_visitor_fnE", !11, i64 0}
-!28 = !{!27, !11, i64 0}
-!29 = distinct !{null, null}
-!30 = distinct !{null, null, null}
-!31 = distinct !{!31, !20}
-!32 = distinct !{null, null}
-!33 = distinct !{!33, !20}
-!34 = !{!"_ZTSN4lean19phashmap_visitor_fnE", !11, i64 0}
-!35 = !{!34, !11, i64 0}
+!27 = distinct !{null}
+!28 = !{!"_ZTSN4lean16rbmap_visitor_fnE", !11, i64 0}
+!29 = !{!28, !11, i64 0}
+!30 = distinct !{null, null}
+!31 = distinct !{null, null, null}
+!32 = distinct !{!32, !20}
+!33 = distinct !{null, null}
+!34 = distinct !{!34, !20}
+!35 = !{!"_ZTSN4lean19phashmap_visitor_fnE", !11, i64 0}
+!36 = !{!35, !11, i64 0}
 end_hunk_0

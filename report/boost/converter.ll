@@ -202,6 +202,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not85101, label %.._crit_edge105_crit_edge, label %.lr.ph104
 
 .._crit_edge105_crit_edge:                        ; preds = %bb.d
+  %.pre118 = load ptr, ptr %8, align 8, !tbaa !48, !noalias !69
   %.pre117.a = load i64, ptr %i.c, align 8, !tbaa !45, !noalias !69
   br label %._crit_edge105
 
@@ -211,7 +212,7 @@ bb.d:                                             ; preds = %bb.c
 
 ._crit_edge105:                                   ; preds = %bb.j, %.._crit_edge105_crit_edge
   %i.j = phi i64 [ %.pre117.a, %.._crit_edge105_crit_edge ], [ %i.ac, %bb.j ] ; 3 uses
-  %12 = load ptr, ptr %8, align 8, !tbaa !48, !noalias !69 ; 2 uses
+  %12 = phi ptr [ %.pre118, %.._crit_edge105_crit_edge ], [ %i.aj, %bb.j ] ; 2 uses
   %.idx87 = shl nuw nsw i64 %i.j, 2
   %i.k = getelementptr inbounds nuw i8, ptr %12, i64 %.idx87
   call void @llvm.experimental.noalias.scope.decl(metadata !70)
@@ -299,7 +300,7 @@ bb.i:                                             ; preds = %_ZNKSt7__cxx1112bas
   br label %bb.j
 
 bb.j:                                             ; preds = %.noexc, %_ZNKSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE8capacityEv.exit.i.i
-  %i.aj = phi ptr [ %.pre.i.i, %.noexc ], [ %i.ad, %_ZNKSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE8capacityEv.exit.i.i ] ; 2 uses
+  %i.aj = phi ptr [ %.pre.i.i, %.noexc ], [ %i.ad, %_ZNKSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE8capacityEv.exit.i.i ] ; 3 uses
   %i.ak = getelementptr inbounds nuw [4 x i8], ptr %i.aj, i64 %i.ab
   store i32 %i.aa, ptr %i.ak, align 4, !tbaa !47
   store i64 %i.ac, ptr %i.c, align 8, !tbaa !45
@@ -404,6 +405,7 @@ bb.m:                                             ; preds = %bb.l
   br i1 %.not99, label %.._crit_edge_crit_edge, label %.lr.ph
 
 .._crit_edge_crit_edge:                           ; preds = %bb.m
+  %.pre = load ptr, ptr %11, align 8, !tbaa !48, !noalias !71
   %.pre.a = load i64, ptr %i.bk, align 8, !tbaa !45, !noalias !71
   br label %._crit_edge
 
@@ -413,7 +415,7 @@ bb.m:                                             ; preds = %bb.l
 
 ._crit_edge:                                      ; preds = %bb.s, %.._crit_edge_crit_edge
   %i.br = phi i64 [ %.pre.a, %.._crit_edge_crit_edge ], [ %i.ck, %bb.s ] ; 3 uses
-  %13 = load ptr, ptr %11, align 8, !tbaa !48, !noalias !71 ; 2 uses
+  %13 = phi ptr [ %.pre, %.._crit_edge_crit_edge ], [ %i.cr, %bb.s ] ; 2 uses
   %.idx = shl nuw nsw i64 %i.br, 2
   %i.bs = getelementptr inbounds nuw i8, ptr %13, i64 %.idx
   call void @llvm.experimental.noalias.scope.decl(metadata !72)
@@ -501,7 +503,7 @@ bb.r:                                             ; preds = %_ZNKSt7__cxx1112bas
   br label %bb.s
 
 bb.s:                                             ; preds = %.noexc43, %_ZNKSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE8capacityEv.exit.i.i40
-  %i.cr = phi ptr [ %.pre.i.i41, %.noexc43 ], [ %i.cl, %_ZNKSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE8capacityEv.exit.i.i40 ] ; 2 uses
+  %i.cr = phi ptr [ %.pre.i.i41, %.noexc43 ], [ %i.cl, %_ZNKSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE8capacityEv.exit.i.i40 ] ; 3 uses
   %i.cs = getelementptr inbounds nuw [4 x i8], ptr %i.cr, i64 %i.cj
   store i32 %i.ci, ptr %i.cs, align 4, !tbaa !47
   store i64 %i.ck, ptr %i.bk, align 8, !tbaa !45

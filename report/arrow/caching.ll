@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %_ZZN5arrow8internal
 declare noundef nonnull align 8 dereferenceable(8) ptr @_ZNSo9_M_insertIlEERSoT_(ptr noundef nonnull align 8 dereferenceable(8), i64 noundef) local_unnamed_addr #8
 
 ; Function Attrs: mustprogress uwtable
-define linkonce_odr void @_ZN5arrow6FutureINS_8internal5EmptyEEC2ENS_6ResultIS2_EE(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef %1) unnamed_addr #3 comdat align 2 personality ptr @__gxx_personality_v0 !guid !376 {
+define linkonce_odr void @_ZN5arrow6FutureINS_8internal5EmptyEEC2ENS_6ResultIS2_EE(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef %1) unnamed_addr #3 comdat align 2 personality ptr @__gxx_personality_v0 !guid !377 {
 bb.a:
   %2 = alloca %"class.std::__shared_ptr.13", align 16 ; 5 uses
   %3 = alloca %"class.std::unique_ptr.104", align 8 ; 7 uses
@@ -419,7 +419,7 @@ _ZN5arrow6ResultINS_8internal5EmptyEEC2IS2_vEEONS0_IT_EE.exit.i: ; preds = %bb.u
 bb.w:                                             ; preds = %_ZN5arrow6ResultINS_8internal5EmptyEEC2IS2_vEEONS0_IT_EE.exit.i
   %i.bd = load ptr, ptr %i.ba, align 8, !tbaa !70
   invoke void %i.bd(ptr noundef nonnull %i.bc)
-          to label %bb.y unwind label %bb.x
+          to label %bb.y unwind label %bb.x, !inline_history !376
 
 bb.x:                                             ; preds = %bb.w
   %i.be = landingpad { ptr, i32 }
@@ -471,7 +471,7 @@ _ZN5arrow6ResultINS_8internal5EmptyEED2Ev.exit22: ; preds = %bb.ad, %bb.ac, %bb.
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr void @_ZN5arrow6ResultINS_8internal5EmptyEEC2ERKNS_6StatusE(ptr noundef nonnull align 8 dereferenceable(9) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) unnamed_addr #7 comdat align 2 personality ptr @__gxx_personality_v0 !guid !377 {
+define linkonce_odr void @_ZN5arrow6ResultINS_8internal5EmptyEEC2ERKNS_6StatusE(ptr noundef nonnull align 8 dereferenceable(9) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) unnamed_addr #7 comdat align 2 personality ptr @__gxx_personality_v0 !guid !378 {
 bb.a:
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
@@ -563,7 +563,7 @@ bb.h:                                             ; preds = %bb.a, %bb.e, %bb.d,
 declare void @_ZN5arrow10FutureImpl12MakeFinishedENS_11FutureStateE(ptr dead_on_unwind writable sret(%"class.std::unique_ptr.104") align 8, i8 noundef signext) local_unnamed_addr #8
 
 ; Function Attrs: mustprogress uwtable
-define linkonce_odr noundef nonnull align 8 dereferenceable(16) ptr @_ZNSt10shared_ptrIN5arrow10FutureImplEEaSIS1_St14default_deleteIS1_EEENSt9enable_ifIXsr13is_assignableIRSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE2EESt10unique_ptrIT_T0_EEE5valueERS2_E4typeEOSF_(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) local_unnamed_addr #3 comdat align 2 personality ptr @__gxx_personality_v0 !guid !379 {
+define linkonce_odr noundef nonnull align 8 dereferenceable(16) ptr @_ZNSt10shared_ptrIN5arrow10FutureImplEEaSIS1_St14default_deleteIS1_EEENSt9enable_ifIXsr13is_assignableIRSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE2EESt10unique_ptrIT_T0_EEE5valueERS2_E4typeEOSF_(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) local_unnamed_addr #3 comdat align 2 personality ptr @__gxx_personality_v0 !guid !380 {
 bb.a:
   %2 = alloca %"class.std::__shared_ptr.13", align 16 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #21
@@ -591,11 +591,11 @@ bb.c:                                             ; preds = %bb.b
   %i.j = load ptr, ptr %i.b, align 8, !tbaa !66
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 16
   %i.l = load ptr, ptr %i.k, align 8
-  call void %i.l(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #21, !inline_history !378
+  call void %i.l(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #21, !inline_history !379
   %i.m = load ptr, ptr %i.b, align 8, !tbaa !66
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 24
   %i.o = load ptr, ptr %i.n, align 8
-  call void %i.o(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #21, !inline_history !378
+  call void %i.o(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #21, !inline_history !379
   br label %_ZNSt12__shared_ptrIN5arrow10FutureImplELN9__gnu_cxx12_Lock_policyE2EEaSIS1_St14default_deleteIS1_EEENSt9enable_ifIXsr6__and_ISt20__sp_compatible_withIPT_PS1_ESt14is_convertibleINSt10unique_ptrISA_T0_E7pointerESC_ESt21is_move_constructibleISG_EEE5valueERS4_E4typeEOSH_.exit
 
 bb.d:                                             ; preds = %bb.b
@@ -627,7 +627,7 @@ _ZNSt12__shared_ptrIN5arrow10FutureImplELN9__gnu_cxx12_Lock_policyE2EEaSIS1_St14
 }
 
 ; Function Attrs: mustprogress uwtable
-define linkonce_odr void @_ZNSt12__shared_ptrIN5arrow10FutureImplELN9__gnu_cxx12_Lock_policyE2EEC2IS1_St14default_deleteIS1_EvEEOSt10unique_ptrIT_T0_E(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) unnamed_addr #3 comdat align 2 personality ptr @__gxx_personality_v0 !guid !382 {
+define linkonce_odr void @_ZNSt12__shared_ptrIN5arrow10FutureImplELN9__gnu_cxx12_Lock_policyE2EEC2IS1_St14default_deleteIS1_EvEEOSt10unique_ptrIT_T0_E(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) unnamed_addr #3 comdat align 2 personality ptr @__gxx_personality_v0 !guid !383 {
 bb.a:
   %i.a = load ptr, ptr %1, align 8, !tbaa !177    ; 5 uses
   store ptr %i.a, ptr %0, align 8, !tbaa !108
@@ -649,7 +649,7 @@ _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EEC2IN5arrow10FutureImplESt14d
   store i32 1, ptr %i.g, align 4, !tbaa !76
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVSt19_Sp_counted_deleterIPN5arrow10FutureImplESt14default_deleteIS1_ESaIvELN9__gnu_cxx12_Lock_policyE2EE, i64 16), ptr %i.d, align 8, !tbaa !66
   %i.h = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  store ptr %i.e, ptr %i.h, align 8, !tbaa !383
+  store ptr %i.e, ptr %i.h, align 8, !tbaa !384
   %i.i = load ptr, ptr %i.b, align 8, !tbaa !73   ; 2 uses
   %.not.i = icmp eq ptr %i.d, %i.i
   br i1 %.not.i, label %_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EEaSERKS2_.exit.thread21, label %bb.c
@@ -687,11 +687,11 @@ bb.g:                                             ; preds = %bb.f
   %i.r = load ptr, ptr %i.l, align 8, !tbaa !66
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 16
   %i.t = load ptr, ptr %i.s, align 8
-  tail call void %i.t(ptr noundef nonnull align 8 dereferenceable(16) %i.l) #21, !inline_history !380
+  tail call void %i.t(ptr noundef nonnull align 8 dereferenceable(16) %i.l) #21, !inline_history !381
   %i.u = load ptr, ptr %i.l, align 8, !tbaa !66
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 24
   %i.w = load ptr, ptr %i.v, align 8
-  tail call void %i.w(ptr noundef nonnull align 8 dereferenceable(16) %i.l) #21, !inline_history !380
+  tail call void %i.w(ptr noundef nonnull align 8 dereferenceable(16) %i.l) #21, !inline_history !381
   br label %_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EEaSERKS2_.exit
 
 bb.h:                                             ; preds = %bb.f
@@ -768,7 +768,7 @@ bb.p:                                             ; preds = %_ZN9__gnu_cxx27__ex
 bb.q:                                             ; preds = %bb.p, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i8, %bb.l
   %i.aq = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.ar = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 3 uses
-  %i.as = load ptr, ptr %i.ar, align 8, !tbaa !384 ; 4 uses
+  %i.as = load ptr, ptr %i.ar, align 8, !tbaa !385 ; 4 uses
   %.not.i.i.i.i.i = icmp eq ptr %i.as, null
   br i1 %.not.i.i.i.i.i, label %_ZNKSt10__weak_ptrIN5arrow10FutureImplELN9__gnu_cxx12_Lock_policyE2EE9use_countEv.exit.thread.i.i.i, label %_ZNKSt10__weak_ptrIN5arrow10FutureImplELN9__gnu_cxx12_Lock_policyE2EE9use_countEv.exit.i.i.i
 
@@ -779,7 +779,7 @@ _ZNKSt10__weak_ptrIN5arrow10FutureImplELN9__gnu_cxx12_Lock_policyE2EE9use_countE
   br i1 %i.av, label %_ZNKSt10__weak_ptrIN5arrow10FutureImplELN9__gnu_cxx12_Lock_policyE2EE9use_countEv.exit.thread.i.i.i, label %_ZNSt12__shared_ptrIN5arrow10FutureImplELN9__gnu_cxx12_Lock_policyE2EE31_M_enable_shared_from_this_withIS1_S1_EENSt9enable_ifIXsr15__has_esft_baseIT0_EE5valueEvE4typeEPT_.exit
 
 _ZNKSt10__weak_ptrIN5arrow10FutureImplELN9__gnu_cxx12_Lock_policyE2EE9use_countEv.exit.thread.i.i.i: ; preds = %_ZNKSt10__weak_ptrIN5arrow10FutureImplELN9__gnu_cxx12_Lock_policyE2EE9use_countEv.exit.i.i.i, %bb.q
-  store ptr %i.a, ptr %i.aq, align 8, !tbaa !386
+  store ptr %i.a, ptr %i.aq, align 8, !tbaa !387
   %i.aw = load ptr, ptr %i.b, align 8, !tbaa !73  ; 3 uses
   %.not.i.i.i.i = icmp eq ptr %i.aw, null
   br i1 %.not.i.i.i.i, label %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE15_M_weak_add_refEv.exit.i.i.i.i, label %bb.r
@@ -798,7 +798,7 @@ bb.s:                                             ; preds = %bb.r
 
 bb.t:                                             ; preds = %bb.r
   %i.bb = atomicrmw volatile add ptr %i.ax, i32 1 acq_rel, align 4 ; 0 uses
-  %.pre.i.i.i = load ptr, ptr %i.ar, align 8, !tbaa !384
+  %.pre.i.i.i = load ptr, ptr %i.ar, align 8, !tbaa !385
   br label %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE15_M_weak_add_refEv.exit.i.i.i.i
 
 _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE15_M_weak_add_refEv.exit.i.i.i.i: ; preds = %bb.t, %bb.s, %_ZNKSt10__weak_ptrIN5arrow10FutureImplELN9__gnu_cxx12_Lock_policyE2EE9use_countEv.exit.thread.i.i.i
@@ -831,11 +831,11 @@ bb.x:                                             ; preds = %_ZN9__gnu_cxx27__ex
   %i.bj = load ptr, ptr %i.bc, align 8, !tbaa !66
   %i.bk = getelementptr inbounds nuw i8, ptr %i.bj, i64 24
   %i.bl = load ptr, ptr %i.bk, align 8
-  tail call void %i.bl(ptr noundef nonnull align 8 dereferenceable(16) %i.bc) #21, !inline_history !381
+  tail call void %i.bl(ptr noundef nonnull align 8 dereferenceable(16) %i.bc) #21, !inline_history !382
   br label %_ZNSt12__weak_countILN9__gnu_cxx12_Lock_policyE2EEaSERKSt14__shared_countILS1_2EE.exit.i.i.i
 
 _ZNSt12__weak_countILN9__gnu_cxx12_Lock_policyE2EEaSERKSt14__shared_countILS1_2EE.exit.i.i.i: ; preds = %bb.x, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i, %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE15_M_weak_add_refEv.exit.i.i.i.i
-  store ptr %i.aw, ptr %i.ar, align 8, !tbaa !384
+  store ptr %i.aw, ptr %i.ar, align 8, !tbaa !385
   br label %_ZNSt12__shared_ptrIN5arrow10FutureImplELN9__gnu_cxx12_Lock_policyE2EE31_M_enable_shared_from_this_withIS1_S1_EENSt9enable_ifIXsr15__has_esft_baseIT0_EE5valueEvE4typeEPT_.exit
 
 _ZNSt12__shared_ptrIN5arrow10FutureImplELN9__gnu_cxx12_Lock_policyE2EE31_M_enable_shared_from_this_withIS1_S1_EENSt9enable_ifIXsr15__has_esft_baseIT0_EE5valueEvE4typeEPT_.exit: ; preds = %bb.a, %_ZNKSt10__weak_ptrIN5arrow10FutureImplELN9__gnu_cxx12_Lock_policyE2EE9use_countEv.exit.i.i.i, %_ZNSt12__weak_countILN9__gnu_cxx12_Lock_policyE2EEaSERKSt14__shared_countILS1_2EE.exit.i.i.i
@@ -849,23 +849,23 @@ bb.y:                                             ; preds = %bb.b
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EED2Ev(ptr noundef nonnull align 8 dereferenceable(16) %0) unnamed_addr #7 comdat align 2 !guid !387 {
+define linkonce_odr void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EED2Ev(ptr noundef nonnull align 8 dereferenceable(16) %0) unnamed_addr #7 comdat align 2 !guid !388 {
 bb.a:
   ret void
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr void @_ZNSt19_Sp_counted_deleterIPN5arrow10FutureImplESt14default_deleteIS1_ESaIvELN9__gnu_cxx12_Lock_policyE2EED0Ev(ptr noundef nonnull align 8 dereferenceable(24) %0) unnamed_addr #7 comdat align 2 !guid !388 {
+define linkonce_odr void @_ZNSt19_Sp_counted_deleterIPN5arrow10FutureImplESt14default_deleteIS1_ESaIvELN9__gnu_cxx12_Lock_policyE2EED0Ev(ptr noundef nonnull align 8 dereferenceable(24) %0) unnamed_addr #7 comdat align 2 !guid !389 {
 bb.a:
   tail call void @_ZdlPvm(ptr noundef nonnull %0, i64 noundef 24) #22
   ret void
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr void @_ZNSt19_Sp_counted_deleterIPN5arrow10FutureImplESt14default_deleteIS1_ESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv(ptr noundef nonnull align 8 dereferenceable(24) %0) unnamed_addr #7 comdat align 2 personality ptr @__gxx_personality_v0 !guid !390 {
+define linkonce_odr void @_ZNSt19_Sp_counted_deleterIPN5arrow10FutureImplESt14default_deleteIS1_ESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv(ptr noundef nonnull align 8 dereferenceable(24) %0) unnamed_addr #7 comdat align 2 personality ptr @__gxx_personality_v0 !guid !391 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !392  ; 3 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !393  ; 3 uses
   %i.c = icmp eq ptr %i.b, null
   br i1 %i.c, label %_ZNKSt14default_deleteIN5arrow10FutureImplEEclEPS1_.exit, label %bb.b
 
@@ -873,7 +873,7 @@ bb.b:                                             ; preds = %bb.a
   %i.d = load ptr, ptr %i.b, align 8, !tbaa !66
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   %i.f = load ptr, ptr %i.e, align 8
-  tail call void %i.f(ptr noundef nonnull align 8 dereferenceable(72) %i.b) #21, !inline_history !389
+  tail call void %i.f(ptr noundef nonnull align 8 dereferenceable(72) %i.b) #21, !inline_history !390
   br label %_ZNKSt14default_deleteIN5arrow10FutureImplEEclEPS1_.exit
 
 _ZNKSt14default_deleteIN5arrow10FutureImplEEclEPS1_.exit: ; preds = %bb.a, %bb.b
@@ -881,14 +881,14 @@ _ZNKSt14default_deleteIN5arrow10FutureImplEEclEPS1_.exit: ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr void @_ZNSt19_Sp_counted_deleterIPN5arrow10FutureImplESt14default_deleteIS1_ESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv(ptr noundef nonnull align 8 dereferenceable(24) %0) unnamed_addr #7 comdat align 2 personality ptr @__gxx_personality_v0 !guid !393 {
+define linkonce_odr void @_ZNSt19_Sp_counted_deleterIPN5arrow10FutureImplESt14default_deleteIS1_ESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv(ptr noundef nonnull align 8 dereferenceable(24) %0) unnamed_addr #7 comdat align 2 personality ptr @__gxx_personality_v0 !guid !394 {
 _ZNSt15__allocated_ptrISaISt19_Sp_counted_deleterIPN5arrow10FutureImplESt14default_deleteIS2_ESaIvELN9__gnu_cxx12_Lock_policyE2EEEED2Ev.exit:
   tail call void @_ZdlPvm(ptr noundef nonnull %0, i64 noundef 24) #22
   ret void
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr noundef ptr @_ZNSt19_Sp_counted_deleterIPN5arrow10FutureImplESt14default_deleteIS1_ESaIvELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(16) %1) unnamed_addr #7 comdat align 2 personality ptr @__gxx_personality_v0 !guid !394 {
+define linkonce_odr noundef ptr @_ZNSt19_Sp_counted_deleterIPN5arrow10FutureImplESt14default_deleteIS1_ESaIvELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(16) %1) unnamed_addr #7 comdat align 2 personality ptr @__gxx_personality_v0 !guid !395 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !144  ; 3 uses
@@ -915,7 +915,7 @@ _ZNKSt9type_infoeqERKS_.exit.thread3:             ; preds = %bb.b, %_ZNKSt9type_
 }
 
 ; Function Attrs: inlinehint mustprogress uwtable
-define linkonce_odr void @_ZZN5arrow6FutureINS_8internal5EmptyEE9SetResultENS_6ResultIS2_EEENUlPvE_8__invokeES6_(ptr noundef %0) #15 comdat align 2 !guid !395 {
+define linkonce_odr void @_ZZN5arrow6FutureINS_8internal5EmptyEE9SetResultENS_6ResultIS2_EEENUlPvE_8__invokeES6_(ptr noundef %0) #15 comdat align 2 !guid !396 {
 bb.a:
   %i.a = icmp eq ptr %0, null
   br i1 %i.a, label %_ZZN5arrow6FutureINS_8internal5EmptyEE9SetResultENS_6ResultIS2_EEENKUlPvE_clES6_.exit, label %bb.b
@@ -953,7 +953,7 @@ declare i32 @pthread_mutex_lock(ptr noundef) local_unnamed_addr #17
 declare i32 @pthread_mutex_unlock(ptr noundef) local_unnamed_addr #17
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr void @_ZNSt12__shared_ptrIN5arrow2io16RandomAccessFileELN9__gnu_cxx12_Lock_policyE2EED2Ev(ptr noundef nonnull align 8 dereferenceable(16) %0) unnamed_addr #7 comdat align 2 personality ptr @__gxx_personality_v0 !guid !396 {
+define linkonce_odr void @_ZNSt12__shared_ptrIN5arrow2io16RandomAccessFileELN9__gnu_cxx12_Lock_policyE2EED2Ev(ptr noundef nonnull align 8 dereferenceable(16) %0) unnamed_addr #7 comdat align 2 personality ptr @__gxx_personality_v0 !guid !397 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !73   ; 8 uses
@@ -1356,25 +1356,26 @@ begin_hunk_1_@llvm.umin.i64
 !373 = !{i64 6651653972192613228}
 !374 = distinct !{ptr @_ZNSt10shared_ptrIN5arrow10FutureImplEEaSIS1_St14default_deleteIS1_EEENSt9enable_ifIXsr13is_assignableIRSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE2EESt10unique_ptrIT_T0_EEE5valueERS2_E4typeEOSF_, null, null, ptr @_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED2Ev, null}
 !375 = distinct !{null, null}
-!376 = !{i64 -5263246258357129200}
-!377 = !{i64 928579433007658366}
-!378 = distinct !{null, null, ptr @_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED2Ev, null}
-!379 = !{i64 7218410098738699870}
-!380 = distinct !{null, null}
-!381 = distinct !{null, null, null, null, null}
-!382 = !{i64 6831779957769629527}
-!383 = !{!178, !106, i64 0}
-!384 = !{!158, !71, i64 0}
-!385 = !{!"_ZTSSt10__weak_ptrIN5arrow10FutureImplELN9__gnu_cxx12_Lock_policyE2EE", !106, i64 0, !158, i64 8}
-!386 = !{!385, !106, i64 0}
-!387 = !{i64 2811368392164332907}
-!388 = !{i64 -6939462491803085778}
-!389 = distinct !{null}
-!390 = !{i64 4697059883577068555}
-!391 = !{!"_ZTSSt19_Sp_counted_deleterIPN5arrow10FutureImplESt14default_deleteIS1_ESaIvELN9__gnu_cxx12_Lock_policyE2EE", !74, i64 0, !178, i64 16}
-!392 = !{!391, !106, i64 16}
-!393 = !{i64 -813416430665999920}
-!394 = !{i64 -5222981948837453914}
-!395 = !{i64 -7839650036744405637}
-!396 = !{i64 -6612079193082551305}
+!376 = distinct !{null, null, null, null, null}
+!377 = !{i64 -5263246258357129200}
+!378 = !{i64 928579433007658366}
+!379 = distinct !{null, null, ptr @_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED2Ev, null}
+!380 = !{i64 7218410098738699870}
+!381 = distinct !{null, null}
+!382 = distinct !{null, null, null, null, null}
+!383 = !{i64 6831779957769629527}
+!384 = !{!178, !106, i64 0}
+!385 = !{!158, !71, i64 0}
+!386 = !{!"_ZTSSt10__weak_ptrIN5arrow10FutureImplELN9__gnu_cxx12_Lock_policyE2EE", !106, i64 0, !158, i64 8}
+!387 = !{!386, !106, i64 0}
+!388 = !{i64 2811368392164332907}
+!389 = !{i64 -6939462491803085778}
+!390 = distinct !{null}
+!391 = !{i64 4697059883577068555}
+!392 = !{!"_ZTSSt19_Sp_counted_deleterIPN5arrow10FutureImplESt14default_deleteIS1_ESaIvELN9__gnu_cxx12_Lock_policyE2EE", !74, i64 0, !178, i64 16}
+!393 = !{!392, !106, i64 16}
+!394 = !{i64 -813416430665999920}
+!395 = !{i64 -5222981948837453914}
+!396 = !{i64 -7839650036744405637}
+!397 = !{i64 -6612079193082551305}
 end_hunk_1

@@ -202,7 +202,7 @@ bb.bv:                                            ; preds = %bb.ch, %bb.cc, %bb.
 bb.bw:                                            ; preds = %bb.bv
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val52) ]
   invoke void %i.mr(ptr noundef nonnull %.val52)
-          to label %bb.bx unwind label %bb.bz
+          to label %bb.bx unwind label %bb.bz, !inline_history !448
 
 bb.bx:                                            ; preds = %bb.bw, %bb.bv
   %i.ms = getelementptr inbounds nuw i8, ptr %.val53, i64 8
@@ -344,14 +344,14 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCs6gU0GsN6MoR_8lock_api5mutex10Mute
 }
 
 ; Function Attrs: alwaysinline mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: read) uwtable
-define internal noundef nonnull align 8 ptr @_RNvXs_NtCs4BfJs7E7SEE_12tracing_core8callsiteNtB4_15DefaultCallsiteNtB4_8Callsite8metadata(ptr nofree noundef nonnull readonly align 8 captures(none) %0) unnamed_addr #1 !guid !448 {
+define internal noundef nonnull align 8 ptr @_RNvXs_NtCs4BfJs7E7SEE_12tracing_core8callsiteNtB4_15DefaultCallsiteNtB4_8Callsite8metadata(ptr nofree noundef nonnull readonly align 8 captures(none) %0) unnamed_addr #1 !guid !449 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !nonnull !14, !align !18, !noundef !14
   ret ptr %i.a
 }
 
 ; Function Attrs: inlinehint mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: readwrite) uwtable
-define internal void @_RNvYNtNtCs4BfJs7E7SEE_12tracing_core8callsite15DefaultCallsiteNtB4_8Callsite15private_type_idCseuJFo0eutjj_19influxdb3_telemetry(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 16)) %0, ptr nofree nonnull readnone align 8 captures(none) %1) unnamed_addr #2 !guid !449 {
+define internal void @_RNvYNtNtCs4BfJs7E7SEE_12tracing_core8callsite15DefaultCallsiteNtB4_8Callsite15private_type_idCseuJFo0eutjj_19influxdb3_telemetry(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 16)) %0, ptr nofree nonnull readnone align 8 captures(none) %1) unnamed_addr #2 !guid !450 {
 bb.a:
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(16) @41, i64 16, i1 false)
   ret void
@@ -754,6 +754,7 @@ begin_hunk_1_@llvm.memset.p0.i64
 !445 = !{!419, !417, !394}
 !446 = !{i64 -1, i64 -9223372036854775808}
 !447 = !{!421}
-!448 = !{i64 -9043850117230135023}
-!449 = !{i64 -3017024453669146842}
+!448 = !{ptr @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtB4_5error5ErrorNtNtB4_6marker4SendNtB1v_4SyncEL_EECseuJFo0eutjj_19influxdb3_telemetry}
+!449 = !{i64 -9043850117230135023}
+!450 = !{i64 -3017024453669146842}
 end_hunk_1

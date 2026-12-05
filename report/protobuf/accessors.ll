@@ -204,11 +204,11 @@ declare void @_ZN4absl12lts_2025051212log_internal10LogMessage11OstreamViewD1Ev(
 declare void @_ZN6google8protobuf8compiler4rust16FieldInfoCommentB5cxx11ERNS2_7ContextERKNS0_15FieldDescriptorE(ptr dead_on_unwind writable sret(%"class.std::__cxx11::basic_string") align 8, ptr noundef nonnull align 8 dereferenceable(136), ptr noundef nonnull align 8 dereferenceable(88)) local_unnamed_addr #1
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define linkonce_odr hidden void @_ZN6google8protobuf2io7Printer3SubD2Ev(ptr noundef nonnull align 8 dead_on_return(184) dereferenceable(184) %0) unnamed_addr #11 comdat align 2 personality ptr @__gxx_personality_v0 !guid !107 {
+define linkonce_odr hidden void @_ZN6google8protobuf2io7Printer3SubD2Ev(ptr noundef nonnull align 8 dead_on_return(184) dereferenceable(184) %0) unnamed_addr #11 comdat align 2 personality ptr @__gxx_personality_v0 !guid !108 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 112
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 176 ; 2 uses
-  %i.c = load i8, ptr %i.b, align 8, !tbaa !77, !range !108, !noundef !71
+  %i.c = load i8, ptr %i.b, align 8, !tbaa !77, !range !109, !noundef !71
   %i.d = trunc nuw i8 %i.c to i1
   br i1 %i.d, label %bb.b, label %_ZNSt14_Optional_baseIN6google8protobuf2io7Printer16AnnotationRecordELb0ELb0EED2Ev.exit
 
@@ -227,13 +227,13 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i.i.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i.i.i: ; preds = %bb.b, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i.i
-  %i.k = load ptr, ptr %i.a, align 8, !tbaa !111  ; 3 uses
+  %i.k = load ptr, ptr %i.a, align 8, !tbaa !112  ; 3 uses
   %.not.i.i.i.i.i.i.i.i = icmp eq ptr %i.k, null
   br i1 %.not.i.i.i.i.i.i.i.i, label %_ZNSt14_Optional_baseIN6google8protobuf2io7Printer16AnnotationRecordELb0ELb0EED2Ev.exit, label %bb.c
 
 bb.c:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i.i.i
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 128
-  %i.m = load ptr, ptr %i.l, align 8, !tbaa !112
+  %i.m = load ptr, ptr %i.l, align 8, !tbaa !113
   %i.n = ptrtoint ptr %i.m to i64
   %i.o = ptrtoint ptr %i.k to i64
   %i.p = sub i64 %i.n, %i.o
@@ -274,13 +274,13 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 bb.e:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %i.ag = load ptr, ptr %i.af, align 8, !tbaa !114 ; 2 uses
+  %i.ag = load ptr, ptr %i.af, align 8, !tbaa !115 ; 2 uses
   %.not.i.i.i.i.i.i.i.i.i.i = icmp eq ptr %i.ag, null
   br i1 %.not.i.i.i.i.i.i.i.i.i.i, label %_ZN6google8protobuf2io7Printer9ValueImplILb1EED2Ev.exit, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.ah = invoke noundef zeroext i1 %i.ag(ptr noundef nonnull align 8 dereferenceable(73) %i.q, ptr noundef nonnull align 8 dereferenceable(73) %i.q, i32 noundef 3)
-          to label %_ZN6google8protobuf2io7Printer9ValueImplILb1EED2Ev.exit unwind label %bb.g ; 0 uses
+          to label %_ZN6google8protobuf2io7Printer9ValueImplILb1EED2Ev.exit unwind label %bb.g, !inline_history !107 ; 0 uses
 
 bb.g:                                             ; preds = %bb.f
   %i.ai = landingpad { ptr, i32 }
@@ -453,12 +453,13 @@ attributes #19 = { noreturn nounwind }
 !104 = !{!"p1 _ZTSN4absl12lts_2025051212log_internal10LogMessage14LogMessageDataE", !15, i64 0}
 !105 = !{!104, !104, i64 0}
 !106 = !{i64 1080103601501470593}
-!107 = !{i64 -5014021481854810448}
-!108 = !{i8 0, i8 2}
-!109 = !{!"p1 int", !15, i64 0}
-!110 = !{!"_ZTSNSt12_Vector_baseIiSaIiEE17_Vector_impl_dataE", !109, i64 0, !109, i64 8, !109, i64 16}
-!111 = !{!110, !109, i64 0}
-!112 = !{!110, !109, i64 16}
-!113 = !{!"_ZTSSt14_Function_base", !5, i64 0, !15, i64 16}
-!114 = !{!113, !15, i64 16}
+!107 = distinct !{null, null, null, null, null, null, null, null, null, null}
+!108 = !{i64 -5014021481854810448}
+!109 = !{i8 0, i8 2}
+!110 = !{!"p1 int", !15, i64 0}
+!111 = !{!"_ZTSNSt12_Vector_baseIiSaIiEE17_Vector_impl_dataE", !110, i64 0, !110, i64 8, !110, i64 16}
+!112 = !{!111, !110, i64 0}
+!113 = !{!111, !110, i64 16}
+!114 = !{!"_ZTSSt14_Function_base", !5, i64 0, !15, i64 16}
+!115 = !{!114, !15, i64 16}
 end_hunk_0

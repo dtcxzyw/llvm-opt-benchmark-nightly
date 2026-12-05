@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define linkonce_odr dso_local void @_ZN9NCompress4NLzx20Cx86ConvertOutStreamD2Ev(ptr noundef nonnull align 8 dereferenceable(32805) %0) unnamed_addr #4 comdat align 2 personality ptr @__gxx_personality_v0 !guid !46 {
+define linkonce_odr dso_local void @_ZN9NCompress4NLzx20Cx86ConvertOutStreamD2Ev(ptr noundef nonnull align 8 dereferenceable(32805) %0) unnamed_addr #4 comdat align 2 personality ptr @__gxx_personality_v0 !guid !47 {
 bb.a:
   store ptr getelementptr inbounds nuw inrange(-16, 48) (i8, ptr @_ZTVN9NCompress4NLzx20Cx86ConvertOutStreamE, i64 16), ptr %0, align 8, !tbaa !34
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -217,7 +217,7 @@ bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %i.e = load ptr, ptr %i.d, align 8
   %i.f = invoke noundef i32 %i.e(ptr noundef nonnull align 8 dereferenceable(8) %i.b)
-          to label %_ZN9CMyComPtrI20ISequentialOutStreamED2Ev.exit unwind label %bb.c ; 0 uses
+          to label %_ZN9CMyComPtrI20ISequentialOutStreamED2Ev.exit unwind label %bb.c, !inline_history !46 ; 0 uses
 
 bb.c:                                             ; preds = %bb.b
   %i.g = landingpad { ptr, i32 }
@@ -231,7 +231,7 @@ _ZN9CMyComPtrI20ISequentialOutStreamED2Ev.exit:   ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define linkonce_odr dso_local void @_ZN9NCompress4NLzx20Cx86ConvertOutStreamD0Ev(ptr noundef nonnull align 8 dereferenceable(32805) %0) unnamed_addr #4 comdat align 2 personality ptr @__gxx_personality_v0 !guid !47 {
+define linkonce_odr dso_local void @_ZN9NCompress4NLzx20Cx86ConvertOutStreamD0Ev(ptr noundef nonnull align 8 dereferenceable(32805) %0) unnamed_addr #4 comdat align 2 personality ptr @__gxx_personality_v0 !guid !49 {
 bb.a:
   store ptr getelementptr inbounds nuw inrange(-16, 48) (i8, ptr @_ZTVN9NCompress4NLzx20Cx86ConvertOutStreamE, i64 16), ptr %0, align 8, !tbaa !34
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -250,7 +250,7 @@ bb.c:                                             ; preds = %bb.b
   %i.g = landingpad { ptr, i32 }
           catch ptr null
   %i.h = extractvalue { ptr, i32 } %i.g, 0
-  tail call void @__clang_call_terminate(ptr %i.h) #10, !inline_history !48
+  tail call void @__clang_call_terminate(ptr %i.h) #10, !inline_history !50
   unreachable
 
 _ZN9NCompress4NLzx20Cx86ConvertOutStreamD2Ev.exit: ; preds = %bb.a, %bb.b
@@ -261,7 +261,7 @@ _ZN9NCompress4NLzx20Cx86ConvertOutStreamD2Ev.exit: ; preds = %bb.a, %bb.b
 declare i32 @__gxx_personality_v0(...)
 
 ; Function Attrs: noinline noreturn nounwind uwtable
-define linkonce_odr hidden void @__clang_call_terminate(ptr noundef %0) local_unnamed_addr #5 comdat !guid !49 {
+define linkonce_odr hidden void @__clang_call_terminate(ptr noundef %0) local_unnamed_addr #5 comdat !guid !51 {
 bb.a:
   %i.a = tail call ptr @__cxa_begin_catch(ptr %0) #9 ; 0 uses
   tail call void @_ZSt9terminatev() #10
@@ -342,8 +342,10 @@ attributes #11 = { builtin nounwind }
 !43 = !{!21, !21, i64 0}
 !44 = !{i64 632351836443133166}
 !45 = !{i64 3090147276703984115}
-!46 = !{i64 -3340617604731223691}
-!47 = !{i64 -6757704370765978762}
-!48 = !{ptr @_ZN9NCompress4NLzx20Cx86ConvertOutStreamD2Ev}
-!49 = !{i64 1080103601501470593}
+!46 = distinct !{null}
+!47 = !{i64 -3340617604731223691}
+!48 = distinct !{ptr @_ZN9NCompress4NLzx20Cx86ConvertOutStreamD2Ev, null}
+!49 = !{i64 -6757704370765978762}
+!50 = !{ptr @_ZN9NCompress4NLzx20Cx86ConvertOutStreamD2Ev}
+!51 = !{i64 1080103601501470593}
 end_hunk_0

@@ -202,7 +202,7 @@ _ZNK5Ipopt8IpoptNLP11NLP_scalingEv.exit.i.peel:   ; preds = %bb.c, %bb.b
   %i.bf = getelementptr inbounds nuw i8, ptr %i.be, i64 16
   %i.bg = load ptr, ptr %i.bf, align 8
   %i.bh = invoke noundef double %i.bg(ptr noundef nonnull align 8 dereferenceable(24) %i.ba, ptr noundef nonnull align 8 dereferenceable(8) %i.ab)
-          to label %bb.d unwind label %.loopexit.split-lp
+          to label %bb.d unwind label %.loopexit.split-lp, !inline_history !86
 
 bb.d:                                             ; preds = %_ZNK5Ipopt8IpoptNLP11NLP_scalingEv.exit.i.peel
   %i.bi = getelementptr inbounds nuw i8, ptr %i.ba, i64 8 ; 2 uses
@@ -269,7 +269,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.cj, label %bb.i, label %.critedge
 
 bb.h:                                             ; preds = %bb.f
-  %i.cr = load i8, ptr %i.ah, align 8, !tbaa !86, !range !83, !noundef !84
+  %i.cr = load i8, ptr %i.ah, align 8, !tbaa !87, !range !83, !noundef !84
   %i.cs = trunc nuw i8 %i.cr to i1
   %brmerge.not.peel = and i1 %i.cj, %i.cs
   br i1 %brmerge.not.peel, label %bb.i, label %bb.j
@@ -340,7 +340,7 @@ _ZNK5Ipopt8IpoptNLP11NLP_scalingEv.exit.i:        ; preds = %bb.l, %bb.k
   %i.dy = getelementptr inbounds nuw i8, ptr %i.dx, i64 16
   %i.dz = load ptr, ptr %i.dy, align 8
   %i.ea = invoke noundef double %i.dz(ptr noundef nonnull align 8 dereferenceable(24) %i.dt, ptr noundef nonnull align 8 dereferenceable(8) %i.ab)
-          to label %bb.m unwind label %.loopexit
+          to label %bb.m unwind label %.loopexit, !inline_history !86
 
 bb.m:                                             ; preds = %_ZNK5Ipopt8IpoptNLP11NLP_scalingEv.exit.i
   %i.eb = getelementptr inbounds nuw i8, ptr %i.dt, i64 8 ; 2 uses
@@ -519,7 +519,7 @@ bb.w:                                             ; preds = %bb.n, %bb.m
   br i1 %i.gj, label %bb.x, label %bb.y
 
 bb.x:                                             ; preds = %bb.w
-  %i.gk = load i8, ptr %i.ah, align 8, !tbaa !86, !range !83, !noundef !84
+  %i.gk = load i8, ptr %i.ah, align 8, !tbaa !87, !range !83, !noundef !84
   %i.gl = trunc nuw i8 %i.gk to i1
   %brmerge.not = and i1 %i.gc, %i.gl
   br i1 %brmerge.not, label %bb.z, label %bb.aa
@@ -581,15 +581,15 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !32
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 16
-  %i.j = load ptr, ptr %i.i, align 8, !tbaa !64, !noalias !92 ; 10 uses
+  %i.j = load ptr, ptr %i.i, align 8, !tbaa !64, !noalias !93 ; 10 uses
   %.not.i.i.i.i = icmp eq ptr %i.j, null
   br i1 %.not.i.i.i.i, label %_ZNK5Ipopt8IpoptNLP11NLP_scalingEv.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 8 ; 2 uses
-  %i.l = load i32, ptr %i.k, align 8, !tbaa !9, !noalias !92
+  %i.l = load i32, ptr %i.k, align 8, !tbaa !9, !noalias !93
   %i.m = add nsw i32 %i.l, 1
-  store i32 %i.m, ptr %i.k, align 8, !tbaa !9, !noalias !92
+  store i32 %i.m, ptr %i.k, align 8, !tbaa !9, !noalias !93
   br label %_ZNK5Ipopt8IpoptNLP11NLP_scalingEv.exit
 
 _ZNK5Ipopt8IpoptNLP11NLP_scalingEv.exit:          ; preds = %bb.a, %bb.b
@@ -612,7 +612,7 @@ bb.d:                                             ; preds = %bb.c
   %i.w = load ptr, ptr %i.j, align 8, !tbaa !11
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 8
   %i.y = load ptr, ptr %i.x, align 8
-  tail call void %i.y(ptr noundef nonnull align 8 dereferenceable(24) %i.j) #14, !inline_history !91
+  tail call void %i.y(ptr noundef nonnull align 8 dereferenceable(24) %i.j) #14, !inline_history !92
   br label %_ZN5Ipopt8SmartPtrINS_16NLPScalingObjectEED2Ev.exit
 
 _ZN5Ipopt8SmartPtrINS_16NLPScalingObjectEED2Ev.exit: ; preds = %bb.c, %bb.d
@@ -625,7 +625,7 @@ _ZN5Ipopt8SmartPtrINS_16NLPScalingObjectEED2Ev.exit: ; preds = %bb.c, %bb.d
   %i.af = tail call double @pow(double noundef %i.d, double noundef %i.ae) #14 ; 2 uses
   %i.ag = fcmp olt double %i.af, %i.ac
   %.sroa.speculated.i = select i1 %i.ag, double %i.af, double %i.ac ; 3 uses
-  store double %.sroa.speculated.i, ptr %1, align 8, !tbaa !93
+  store double %.sroa.speculated.i, ptr %1, align 8, !tbaa !94
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 112
   %i.ai = load double, ptr %i.ah, align 8, !tbaa !67 ; 2 uses
   %i.aj = fcmp olt double %i.z, %i.f
@@ -638,13 +638,13 @@ _ZN5Ipopt8SmartPtrINS_16NLPScalingObjectEED2Ev.exit: ; preds = %bb.c, %bb.d
   %.sroa.speculated2.i = select i1 %i.ao, double %i.ai, double %.sroa.speculated.i ; 2 uses
   %i.ap = fcmp olt double %.sroa.speculated2.i, %i.an
   %.sroa.speculated.i12 = select i1 %i.ap, double %i.an, double %.sroa.speculated2.i ; 2 uses
-  store double %.sroa.speculated.i12, ptr %1, align 8, !tbaa !93
+  store double %.sroa.speculated.i12, ptr %1, align 8, !tbaa !94
   %i.aq = getelementptr inbounds nuw i8, ptr %0, i64 96
   %i.ar = load double, ptr %i.aq, align 8, !tbaa !56 ; 2 uses
   %i.as = fsub double 1.000000e+00, %.sroa.speculated.i12 ; 2 uses
   %i.at = fcmp olt double %i.ar, %i.as
   %.sroa.speculated.i13 = select i1 %i.at, double %i.as, double %i.ar
-  store double %.sroa.speculated.i13, ptr %2, align 8, !tbaa !93
+  store double %.sroa.speculated.i13, ptr %2, align 8, !tbaa !94
   ret void
 
 bb.e:                                             ; preds = %_ZNK5Ipopt8IpoptNLP11NLP_scalingEv.exit
@@ -661,7 +661,7 @@ bb.f:                                             ; preds = %bb.e
   %i.az = load ptr, ptr %i.j, align 8, !tbaa !11
   %i.ba = getelementptr inbounds nuw i8, ptr %i.az, i64 8
   %i.bb = load ptr, ptr %i.ba, align 8
-  tail call void %i.bb(ptr noundef nonnull align 8 dereferenceable(24) %i.j) #14, !inline_history !91
+  tail call void %i.bb(ptr noundef nonnull align 8 dereferenceable(24) %i.j) #14, !inline_history !92
   br label %_ZN5Ipopt8SmartPtrINS_16NLPScalingObjectEED2Ev.exit15
 
 _ZN5Ipopt8SmartPtrINS_16NLPScalingObjectEED2Ev.exit15: ; preds = %bb.e, %bb.f
@@ -803,7 +803,7 @@ bb.c:                                             ; preds = %bb.b
   %i.g = load ptr, ptr %i.b, align 8, !tbaa !11
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   %i.i = load ptr, ptr %i.h, align 8
-  tail call void %i.i(ptr noundef nonnull align 8 dereferenceable(2185) %i.b) #14, !inline_history !94
+  tail call void %i.i(ptr noundef nonnull align 8 dereferenceable(2185) %i.b) #14, !inline_history !95
   br label %_ZN5Ipopt8SmartPtrINS_25IpoptCalculatedQuantitiesEED2Ev.exit
 
 _ZN5Ipopt8SmartPtrINS_25IpoptCalculatedQuantitiesEED2Ev.exit: ; preds = %bb.a, %bb.b, %bb.c
@@ -824,7 +824,7 @@ bb.e:                                             ; preds = %bb.d
   %i.p = load ptr, ptr %i.k, align 8, !tbaa !11
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 8
   %i.r = load ptr, ptr %i.q, align 8
-  tail call void %i.r(ptr noundef nonnull align 8 dereferenceable(2232) %i.k) #14, !inline_history !95
+  tail call void %i.r(ptr noundef nonnull align 8 dereferenceable(2232) %i.k) #14, !inline_history !96
   br label %_ZN5Ipopt8SmartPtrINS_9IpoptDataEED2Ev.exit
 
 _ZN5Ipopt8SmartPtrINS_9IpoptDataEED2Ev.exit:      ; preds = %_ZN5Ipopt8SmartPtrINS_25IpoptCalculatedQuantitiesEED2Ev.exit, %bb.d, %bb.e
@@ -845,7 +845,7 @@ bb.g:                                             ; preds = %bb.f
   %i.y = load ptr, ptr %i.t, align 8, !tbaa !11
   %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 8
   %i.aa = load ptr, ptr %i.z, align 8
-  tail call void %i.aa(ptr noundef nonnull align 8 dereferenceable(24) %i.t) #14, !inline_history !96
+  tail call void %i.aa(ptr noundef nonnull align 8 dereferenceable(24) %i.t) #14, !inline_history !97
   br label %_ZN5Ipopt8SmartPtrINS_8IpoptNLPEED2Ev.exit
 
 _ZN5Ipopt8SmartPtrINS_8IpoptNLPEED2Ev.exit:       ; preds = %_ZN5Ipopt8SmartPtrINS_9IpoptDataEED2Ev.exit, %bb.f, %bb.g
@@ -866,7 +866,7 @@ bb.i:                                             ; preds = %bb.h
   %i.ah = load ptr, ptr %i.ac, align 8, !tbaa !11
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ah, i64 8
   %i.aj = load ptr, ptr %i.ai, align 8
-  tail call void %i.aj(ptr noundef nonnull align 8 dereferenceable(40) %i.ac) #14, !inline_history !97
+  tail call void %i.aj(ptr noundef nonnull align 8 dereferenceable(40) %i.ac) #14, !inline_history !98
   br label %_ZN5Ipopt8SmartPtrIKNS_10JournalistEED2Ev.exit
 
 _ZN5Ipopt8SmartPtrIKNS_10JournalistEED2Ev.exit:   ; preds = %_ZN5Ipopt8SmartPtrINS_8IpoptNLPEED2Ev.exit, %bb.h, %bb.i
@@ -980,7 +980,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d, %._cri
   store i8 0, ptr %i.ae, align 1, !tbaa !40
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #14
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 72
-  store i32 %3, ptr %i.af, align 8, !tbaa !99
+  store i32 %3, ptr %i.af, align 8, !tbaa !100
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 4 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 3 uses
   store ptr %i.ah, ptr %i.ag, align 8, !tbaa !36
@@ -1277,23 +1277,24 @@ attributes #17 = { noreturn nounwind }
 !78 = distinct !{!78, i1 true, !"_ZNK5Ipopt8IpoptNLP11NLP_scalingEv"}
 !79 = distinct !{!79, !78, !"_ZNK5Ipopt8IpoptNLP11NLP_scalingEv: argument 0"}
 !80 = distinct !{ptr @_ZN5Ipopt16MonotoneMuUpdate15CalcNewMuAndTauERdS1_, null, null}
-!81 = distinct !{!81, !87, !88}
+!81 = distinct !{!81, !88, !89}
 !82 = !{!53, !24, i64 113}
 !83 = !{i8 0, i8 2}
 !84 = !{}
 !85 = !{!79}
-!86 = !{!28, !24, i64 88}
-!87 = !{!"llvm.loop.mustprogress"}
-!88 = !{!"llvm.loop.peeled.count", i32 1}
-!89 = distinct !{!89, i1 true, !"_ZNK5Ipopt8IpoptNLP11NLP_scalingEv"}
-!90 = distinct !{!90, !89, !"_ZNK5Ipopt8IpoptNLP11NLP_scalingEv: argument 0"}
-!91 = distinct !{null, null}
-!92 = !{!90}
-!93 = !{!27, !27, i64 0}
-!94 = distinct !{null, null}
+!86 = !{ptr @_ZN5Ipopt16MonotoneMuUpdate15CalcNewMuAndTauERdS1_}
+!87 = !{!28, !24, i64 88}
+!88 = !{!"llvm.loop.mustprogress"}
+!89 = !{!"llvm.loop.peeled.count", i32 1}
+!90 = distinct !{!90, i1 true, !"_ZNK5Ipopt8IpoptNLP11NLP_scalingEv"}
+!91 = distinct !{!91, !90, !"_ZNK5Ipopt8IpoptNLP11NLP_scalingEv: argument 0"}
+!92 = distinct !{null, null}
+!93 = !{!91}
+!94 = !{!27, !27, i64 0}
 !95 = distinct !{null, null}
 !96 = distinct !{null, null}
 !97 = distinct !{null, null}
-!98 = !{!"_ZTSN5Ipopt14IpoptExceptionE", !38, i64 8, !38, i64 40, !5, i64 72, !38, i64 80}
-!99 = !{!98, !5, i64 72}
+!98 = distinct !{null, null}
+!99 = !{!"_ZTSN5Ipopt14IpoptExceptionE", !38, i64 8, !38, i64 40, !5, i64 72, !38, i64 80}
+!100 = !{!99, !5, i64 72}
 end_hunk_0

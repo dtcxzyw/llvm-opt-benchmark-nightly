@@ -204,18 +204,18 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b, %bb.a
   %i.s = getelementptr inbounds nuw i8, ptr %i.e, i64 44
-  %i.t = load i32, ptr %i.s, align 4, !tbaa !64   ; 6 uses
+  %i.t = load i32, ptr %i.s, align 4, !tbaa !65   ; 6 uses
   %i.u = getelementptr inbounds nuw i8, ptr %i.e, i64 48
-  %i.v = load i32, ptr %i.u, align 8, !tbaa !65   ; 5 uses
+  %i.v = load i32, ptr %i.u, align 8, !tbaa !66   ; 5 uses
   %i.w = mul nsw i32 %i.v, %i.t
   %i.x = getelementptr inbounds nuw i8, ptr %i.e, i64 52
-  %i.y = load i32, ptr %i.x, align 4, !tbaa !66   ; 2 uses
+  %i.y = load i32, ptr %i.x, align 4, !tbaa !67   ; 2 uses
   %i.z = mul nsw i32 %i.w, %i.y
   %i.aa = getelementptr inbounds nuw i8, ptr %i.e, i64 56 ; 5 uses
   %i.ab = load i32, ptr %i.aa, align 8, !tbaa !56 ; 5 uses
   %i.ac = mul nsw i32 %i.z, %i.ab                 ; 10 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %i.e, i64 40 ; 5 uses
-  %i.ae = load i32, ptr %i.ad, align 8, !tbaa !67 ; 4 uses
+  %i.ae = load i32, ptr %i.ad, align 8, !tbaa !68 ; 4 uses
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 224 ; 4 uses
   %i.ag = load i32, ptr %i.af, align 8, !tbaa !38
   switch i32 %i.ag, label %.thread185.thread.thread.thread289 [
@@ -555,9 +555,9 @@ _ZN4ncnn3Mat7releaseEv.exit.i153:                 ; preds = %bb.am, %bb.an, %bb.
 
 _ZN4ncnn3MataSERKS0_.exit157:                     ; preds = %bb.af, %_ZN4ncnn3Mat7releaseEv.exit.i153
   %i.fh = getelementptr inbounds nuw i8, ptr %i.f, i64 44
-  store i32 %i.dr, ptr %i.fh, align 4, !tbaa !64
+  store i32 %i.dr, ptr %i.fh, align 4, !tbaa !65
   %i.fi = getelementptr inbounds nuw i8, ptr %i.f, i64 48
-  store i32 %i.dv, ptr %i.fi, align 8, !tbaa !65
+  store i32 %i.dv, ptr %i.fi, align 8, !tbaa !66
   br label %_ZN4ncnn3MataSERKS0_.exit171
 
 bb.ao:                                            ; preds = %bb.c
@@ -709,17 +709,17 @@ _ZN4ncnn3Mat7releaseEv.exit.i146:                 ; preds = %bb.bc, %bb.bd, %bb.
 
 _ZN4ncnn3MataSERKS0_.exit150:                     ; preds = %bb.av, %_ZN4ncnn3Mat7releaseEv.exit.i146
   %i.hs = getelementptr inbounds nuw i8, ptr %i.f, i64 44
-  store i32 %i.fv, ptr %i.hs, align 4, !tbaa !64
+  store i32 %i.fv, ptr %i.hs, align 4, !tbaa !65
   %i.ht = getelementptr inbounds nuw i8, ptr %i.f, i64 48
-  store i32 %i.ga, ptr %i.ht, align 8, !tbaa !65
+  store i32 %i.ga, ptr %i.ht, align 8, !tbaa !66
   %i.hu = getelementptr inbounds nuw i8, ptr %i.f, i64 52
-  store i32 %i.gf, ptr %i.hu, align 4, !tbaa !66
+  store i32 %i.gf, ptr %i.hu, align 4, !tbaa !67
   br label %_ZN4ncnn3MataSERKS0_.exit171
 
 bb.be:                                            ; preds = %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #15
   %i.hv = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.hw = load ptr, ptr %i.hv, align 8, !tbaa !69
+  %i.hw = load ptr, ptr %i.hv, align 8, !tbaa !70
   call void @_ZNK4ncnn3Mat7reshapeEiPNS_9AllocatorE(ptr dead_on_unwind nonnull writable sret(%"class.ncnn::Mat") align 8 %4, ptr noundef nonnull align 8 dereferenceable(72) %i.e, i32 noundef %spec.store.select204, ptr noundef %i.hw)
   %i.hx = icmp eq ptr %i.f, %4
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
@@ -819,7 +819,7 @@ bb.bp:                                            ; preds = %bb.bo
   %i.jk = getelementptr inbounds nuw i8, ptr %i.jj, i64 24
   %i.jl = load ptr, ptr %i.jk, align 8
   invoke void %i.jl(ptr noundef nonnull align 8 dereferenceable(8) %i.jh, ptr noundef %i.ji)
-          to label %.thread185 unwind label %bb.bs, !inline_history !0
+          to label %.thread185 unwind label %bb.bs, !inline_history !64
 
 bb.bq:                                            ; preds = %bb.bo
   %.not.i116 = icmp eq ptr %i.ji, null
@@ -860,7 +860,7 @@ bb.bw:                                            ; preds = %bb.bv
   %i.jw = getelementptr inbounds nuw i8, ptr %i.jv, i64 24
   %i.jx = load ptr, ptr %i.jw, align 8
   invoke void %i.jx(ptr noundef nonnull align 8 dereferenceable(8) %i.jt, ptr noundef %i.ju)
-          to label %_ZN4ncnn3MatD2Ev.exit73 unwind label %bb.bz, !inline_history !0
+          to label %_ZN4ncnn3MatD2Ev.exit73 unwind label %bb.bz, !inline_history !64
 
 bb.bx:                                            ; preds = %bb.bv
   %.not.i114 = icmp eq ptr %i.ju, null
@@ -892,7 +892,7 @@ _ZN4ncnn3MatD2Ev.exit73:                          ; preds = %bb.bu, %bb.bt, %bb.
   %i.kb = load i32, ptr %i.a, align 4, !tbaa !55
   %i.kc = load i32, ptr %i.b, align 4, !tbaa !55
   %i.kd = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.ke = load ptr, ptr %i.kd, align 8, !tbaa !69
+  %i.ke = load ptr, ptr %i.kd, align 8, !tbaa !70
   call void @_ZNK4ncnn3Mat7reshapeEiiPNS_9AllocatorE(ptr dead_on_unwind nonnull writable sret(%"class.ncnn::Mat") align 8 %5, ptr noundef nonnull align 8 dereferenceable(72) %i.e, i32 noundef %i.kb, i32 noundef %i.kc, ptr noundef %i.ke)
   %i.kf = icmp eq ptr %i.f, %5
   %.phi.trans.insert210 = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 3 uses
@@ -992,7 +992,7 @@ bb.ck:                                            ; preds = %bb.cj
   %i.ls = getelementptr inbounds nuw i8, ptr %i.lr, i64 24
   %i.lt = load ptr, ptr %i.ls, align 8
   invoke void %i.lt(ptr noundef nonnull align 8 dereferenceable(8) %i.lp, ptr noundef %i.lq)
-          to label %_ZN4ncnn3MatD2Ev.exit72 unwind label %bb.cn, !inline_history !0
+          to label %_ZN4ncnn3MatD2Ev.exit72 unwind label %bb.cn, !inline_history !64
 
 bb.cl:                                            ; preds = %bb.cj
   %.not.i112 = icmp eq ptr %i.lq, null
@@ -1038,7 +1038,7 @@ bb.cr:                                            ; preds = %bb.cq
   %i.me = getelementptr inbounds nuw i8, ptr %i.md, i64 24
   %i.mf = load ptr, ptr %i.me, align 8
   invoke void %i.mf(ptr noundef nonnull align 8 dereferenceable(8) %i.mb, ptr noundef %i.mc)
-          to label %_ZN4ncnn3MatD2Ev.exit71 unwind label %bb.cu, !inline_history !0
+          to label %_ZN4ncnn3MatD2Ev.exit71 unwind label %bb.cu, !inline_history !64
 
 bb.cs:                                            ; preds = %bb.cq
   %.not.i110 = icmp eq ptr %i.mc, null
@@ -1070,7 +1070,7 @@ _ZN4ncnn3MatD2Ev.exit71:                          ; preds = %bb.cp, %bb.co, %bb.
   %i.ml = load i32, ptr %i.b, align 4, !tbaa !55
   %i.mm = load i32, ptr %i.d, align 4, !tbaa !55
   %i.mn = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.mo = load ptr, ptr %i.mn, align 8, !tbaa !69
+  %i.mo = load ptr, ptr %i.mn, align 8, !tbaa !70
   call void @_ZNK4ncnn3Mat7reshapeEiiiPNS_9AllocatorE(ptr dead_on_unwind nonnull writable sret(%"class.ncnn::Mat") align 8 %6, ptr noundef nonnull align 8 dereferenceable(72) %i.e, i32 noundef %i.mk, i32 noundef %i.ml, i32 noundef %i.mm, ptr noundef %i.mo)
   %i.mp = icmp eq ptr %i.f, %6
   %.phi.trans.insert212 = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 3 uses
@@ -1170,7 +1170,7 @@ bb.df:                                            ; preds = %bb.de
   %i.oc = getelementptr inbounds nuw i8, ptr %i.ob, i64 24
   %i.od = load ptr, ptr %i.oc, align 8
   invoke void %i.od(ptr noundef nonnull align 8 dereferenceable(8) %i.nz, ptr noundef %i.oa)
-          to label %_ZN4ncnn3MatD2Ev.exit70 unwind label %bb.di, !inline_history !0
+          to label %_ZN4ncnn3MatD2Ev.exit70 unwind label %bb.di, !inline_history !64
 
 bb.dg:                                            ; preds = %bb.de
   %.not.i108 = icmp eq ptr %i.oa, null
@@ -1216,7 +1216,7 @@ bb.dm:                                            ; preds = %bb.dl
   %i.oo = getelementptr inbounds nuw i8, ptr %i.on, i64 24
   %i.op = load ptr, ptr %i.oo, align 8
   invoke void %i.op(ptr noundef nonnull align 8 dereferenceable(8) %i.ol, ptr noundef %i.om)
-          to label %_ZN4ncnn3MatD2Ev.exit69 unwind label %bb.dp, !inline_history !0
+          to label %_ZN4ncnn3MatD2Ev.exit69 unwind label %bb.dp, !inline_history !64
 
 bb.dn:                                            ; preds = %bb.dl
   %.not.i106 = icmp eq ptr %i.om, null
@@ -1249,7 +1249,7 @@ _ZN4ncnn3MatD2Ev.exit69:                          ; preds = %bb.dk, %bb.dj, %bb.
   %i.ow = load i32, ptr %i.c, align 4, !tbaa !55
   %i.ox = load i32, ptr %i.d, align 4, !tbaa !55
   %i.oy = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.oz = load ptr, ptr %i.oy, align 8, !tbaa !69
+  %i.oz = load ptr, ptr %i.oy, align 8, !tbaa !70
   call void @_ZNK4ncnn3Mat7reshapeEiiiiPNS_9AllocatorE(ptr dead_on_unwind nonnull writable sret(%"class.ncnn::Mat") align 8 %7, ptr noundef nonnull align 8 dereferenceable(72) %i.e, i32 noundef %i.ou, i32 noundef %i.ov, i32 noundef %i.ow, i32 noundef %i.ox, ptr noundef %i.oz)
   %i.pa = icmp eq ptr %i.f, %7
   %.phi.trans.insert215 = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 3 uses
@@ -1349,7 +1349,7 @@ bb.ea:                                            ; preds = %bb.dz
   %i.qn = getelementptr inbounds nuw i8, ptr %i.qm, i64 24
   %i.qo = load ptr, ptr %i.qn, align 8
   invoke void %i.qo(ptr noundef nonnull align 8 dereferenceable(8) %i.qk, ptr noundef %i.ql)
-          to label %_ZN4ncnn3MatD2Ev.exit68 unwind label %bb.ed, !inline_history !0
+          to label %_ZN4ncnn3MatD2Ev.exit68 unwind label %bb.ed, !inline_history !64
 
 bb.eb:                                            ; preds = %bb.dz
   %.not.i104 = icmp eq ptr %i.ql, null
@@ -1394,7 +1394,7 @@ bb.eh:                                            ; preds = %bb.eg
   %i.qz = getelementptr inbounds nuw i8, ptr %i.qy, i64 24
   %i.ra = load ptr, ptr %i.qz, align 8
   invoke void %i.ra(ptr noundef nonnull align 8 dereferenceable(8) %i.qw, ptr noundef %i.qx)
-          to label %_ZN4ncnn3MatD2Ev.exit unwind label %bb.ek, !inline_history !0
+          to label %_ZN4ncnn3MatD2Ev.exit unwind label %bb.ek, !inline_history !64
 
 bb.ei:                                            ; preds = %bb.eg
   %.not.i103 = icmp eq ptr %i.qx, null
@@ -1797,7 +1797,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 1, ptr %i.d, align 8, !tbaa !41
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 9
-  store i8 0, ptr %i.e, align 1, !tbaa !70
+  store i8 0, ptr %i.e, align 1, !tbaa !71
   ret void
 }
 
@@ -1865,7 +1865,7 @@ bb.d:                                             ; preds = %bb.c
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 24
   %i.m = load ptr, ptr %i.l, align 8
   invoke void %i.m(ptr noundef nonnull align 8 dereferenceable(8) %i.i, ptr noundef %i.j)
-          to label %_ZSt8_DestroyIN4ncnn3MatEEvPT_.exit.i.i unwind label %bb.g, !inline_history !0
+          to label %_ZSt8_DestroyIN4ncnn3MatEEvPT_.exit.i.i unwind label %bb.g, !inline_history !72
 
 bb.e:                                             ; preds = %bb.c
   %.not.i1.i.i.i = icmp eq ptr %i.j, null
@@ -2082,7 +2082,7 @@ attributes #18 = { noreturn nounwind }
 !llvm.ident = !{!6}
 !llvm.errno.tbaa = !{!11}
 
-!0 = distinct !{null}
+!0 = distinct !{ptr @_ZNSt6vectorIN4ncnn3MatESaIS1_EED2Ev, null, null, null}
 !1 = distinct !{!1, !47}
 !2 = distinct !{null, null}
 !3 = !{i32 7, !"openmp", i32 51}
@@ -2146,11 +2146,13 @@ attributes #18 = { noreturn nounwind }
 !61 = distinct !{!61, !63}
 !62 = distinct !{!62, !47}
 !63 = !{!"llvm.loop.unroll.disable"}
-!64 = !{!45, !9, i64 44}
-!65 = !{!45, !9, i64 48}
-!66 = !{!45, !9, i64 52}
-!67 = !{!45, !9, i64 40}
-!68 = !{!"_ZTSN4ncnn6OptionE", !21, i64 0, !21, i64 1, !21, i64 2, !21, i64 3, !9, i64 4, !44, i64 8, !44, i64 16, !9, i64 24, !21, i64 28, !21, i64 29, !21, i64 30, !21, i64 31, !21, i64 32, !21, i64 33, !21, i64 34, !21, i64 35, !21, i64 36, !21, i64 37, !21, i64 38, !21, i64 39, !9, i64 40, !21, i64 44, !21, i64 45, !21, i64 46, !21, i64 47, !8, i64 48, !21, i64 49, !21, i64 50, !21, i64 51, !21, i64 52, !21, i64 53, !21, i64 54, !21, i64 55, !21, i64 56, !21, i64 57, !21, i64 58, !21, i64 59, !21, i64 60, !21, i64 61, !21, i64 62, !21, i64 63}
-!69 = !{!68, !44, i64 8}
-!70 = !{!32, !21, i64 9}
+!64 = distinct !{null}
+!65 = !{!45, !9, i64 44}
+!66 = !{!45, !9, i64 48}
+!67 = !{!45, !9, i64 52}
+!68 = !{!45, !9, i64 40}
+!69 = !{!"_ZTSN4ncnn6OptionE", !21, i64 0, !21, i64 1, !21, i64 2, !21, i64 3, !9, i64 4, !44, i64 8, !44, i64 16, !9, i64 24, !21, i64 28, !21, i64 29, !21, i64 30, !21, i64 31, !21, i64 32, !21, i64 33, !21, i64 34, !21, i64 35, !21, i64 36, !21, i64 37, !21, i64 38, !21, i64 39, !9, i64 40, !21, i64 44, !21, i64 45, !21, i64 46, !21, i64 47, !8, i64 48, !21, i64 49, !21, i64 50, !21, i64 51, !21, i64 52, !21, i64 53, !21, i64 54, !21, i64 55, !21, i64 56, !21, i64 57, !21, i64 58, !21, i64 59, !21, i64 60, !21, i64 61, !21, i64 62, !21, i64 63}
+!70 = !{!69, !44, i64 8}
+!71 = !{!32, !21, i64 9}
+!72 = distinct !{null, null, null}
 end_hunk_1

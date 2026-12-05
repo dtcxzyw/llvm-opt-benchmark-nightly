@@ -204,25 +204,33 @@ bb.b:                                             ; preds = %bb.a
   %i.e = extractvalue { i32, i64 } %i.b, 1
   %i.f = or i64 %i.e, -281474976710656            ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
-  %i.h = load ptr, ptr %i.g, align 8, !tbaa !35, !noalias !279 ; 3 uses
+  %i.h = load ptr, ptr %i.g, align 8, !tbaa !35, !noalias !279 ; 4 uses
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 192 ; 2 uses
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !47, !noalias !279 ; 4 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.h, i64 200
-  %i.l = load ptr, ptr %i.k, align 8, !tbaa !48, !noalias !279
+  %i.l = load ptr, ptr %i.k, align 8, !tbaa !48, !noalias !279 ; 2 uses
   %i.m = icmp ult ptr %i.j, %i.l
   br i1 %i.m, label %bb.c, label %bb.d, !prof !51
 
 bb.c:                                             ; preds = %bb.b
-  %i.n = getelementptr inbounds nuw i8, ptr %i.j, i64 8
+  %i.n = getelementptr inbounds nuw i8, ptr %i.j, i64 8 ; 2 uses
   store ptr %i.n, ptr %i.i, align 8, !tbaa !47, !noalias !279
   store i64 %i.f, ptr %i.j, align 8, !tbaa !29, !noalias !279
   br label %_ZN6hermes2vm15HandleRootOwner17makeMutableHandleINS0_8JSObjectEEENS0_13MutableHandleIT_EEPS5_.exit
 
 bb.d:                                             ; preds = %bb.b
   %i.o = tail call noundef ptr @_ZN6hermes2vm7GCScope15_newChunkAndPHVENS0_11HermesValueE(ptr noundef nonnull align 8 dereferenceable(212) %i.h, i64 %i.f) #9, !noalias !279
+  %.pre = load ptr, ptr %i.g, align 8, !tbaa !35  ; 3 uses
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre, i64 192
+  %.pre33 = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !47
+  %.phi.trans.insert34 = getelementptr inbounds nuw i8, ptr %.pre, i64 200
+  %.pre35 = load ptr, ptr %.phi.trans.insert34, align 8, !tbaa !48
   br label %_ZN6hermes2vm15HandleRootOwner17makeMutableHandleINS0_8JSObjectEEENS0_13MutableHandleIT_EEPS5_.exit
 
 _ZN6hermes2vm15HandleRootOwner17makeMutableHandleINS0_8JSObjectEEENS0_13MutableHandleIT_EEPS5_.exit: ; preds = %bb.c, %bb.d
+  %5 = phi ptr [ %i.l, %bb.c ], [ %.pre35, %bb.d ] ; 2 uses
+  %6 = phi ptr [ %i.n, %bb.c ], [ %.pre33, %bb.d ] ; 4 uses
+  %7 = phi ptr [ %i.h, %bb.c ], [ %.pre, %bb.d ]  ; 3 uses
   %.0.i.i.i.i.i.i.i = phi ptr [ %i.j, %bb.c ], [ %i.o, %bb.d ] ; 3 uses
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.q = load i32, ptr %i.p, align 8, !tbaa !30
@@ -231,40 +239,40 @@ _ZN6hermes2vm15HandleRootOwner17makeMutableHandleINS0_8JSObjectEEENS0_13MutableH
   %i.s = getelementptr inbounds i8, ptr %i.r, i64 -8
   %.sroa.02.0.i = select i1 %.not30, ptr @_ZN6hermes2vm15HandleRootOwner15undefinedValue_E, ptr %i.s
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #9
-  %5 = load ptr, ptr %i.g, align 8, !tbaa !35     ; 3 uses
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 192 ; 2 uses
-  %7 = load ptr, ptr %6, align 8, !tbaa !47       ; 4 uses
-  %8 = getelementptr inbounds nuw i8, ptr %5, i64 200
-  %9 = load ptr, ptr %8, align 8, !tbaa !48
-  %i.t = icmp ult ptr %7, %9
+  %i.t = icmp ult ptr %6, %5
   br i1 %i.t, label %bb.e, label %bb.f, !prof !51
 
 bb.e:                                             ; preds = %_ZN6hermes2vm15HandleRootOwner17makeMutableHandleINS0_8JSObjectEEENS0_13MutableHandleIT_EEPS5_.exit
-  %i.u = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store ptr %i.u, ptr %6, align 8, !tbaa !47
-  store i64 -1688849860263936, ptr %7, align 8, !tbaa !29
+  %8 = getelementptr inbounds nuw i8, ptr %7, i64 192
+  %i.u = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
+  store ptr %i.u, ptr %8, align 8, !tbaa !47
+  store i64 -1688849860263936, ptr %6, align 8, !tbaa !29
   br label %_ZN6hermes2vm13MutableHandleINS0_11HermesValueEEC2ERNS0_15HandleRootOwnerES2_.exit
 
 bb.f:                                             ; preds = %_ZN6hermes2vm15HandleRootOwner17makeMutableHandleINS0_8JSObjectEEENS0_13MutableHandleIT_EEPS5_.exit
-  %i.v = tail call noundef ptr @_ZN6hermes2vm7GCScope15_newChunkAndPHVENS0_11HermesValueE(ptr noundef nonnull align 8 dereferenceable(212) %5, i64 -1688849860263936) #9
+  %i.v = tail call noundef ptr @_ZN6hermes2vm7GCScope15_newChunkAndPHVENS0_11HermesValueE(ptr noundef nonnull align 8 dereferenceable(212) %7, i64 -1688849860263936) #9
+  %.pre36 = load ptr, ptr %i.g, align 8, !tbaa !35 ; 3 uses
+  %.phi.trans.insert37 = getelementptr inbounds nuw i8, ptr %.pre36, i64 192
+  %.pre38 = load ptr, ptr %.phi.trans.insert37, align 8, !tbaa !47
+  %.phi.trans.insert39 = getelementptr inbounds nuw i8, ptr %.pre36, i64 200
+  %.pre40 = load ptr, ptr %.phi.trans.insert39, align 8, !tbaa !48
   br label %_ZN6hermes2vm13MutableHandleINS0_11HermesValueEEC2ERNS0_15HandleRootOwnerES2_.exit
 
 _ZN6hermes2vm13MutableHandleINS0_11HermesValueEEC2ERNS0_15HandleRootOwnerES2_.exit: ; preds = %bb.e, %bb.f
-  %.0.i.i.i.i.i.i.a = phi ptr [ %7, %bb.e ], [ %i.v, %bb.f ]
-  store ptr %.0.i.i.i.i.i.i.a, ptr %2, align 8, !tbaa !63
+  %.0.i.i.i.i.i.i.a = phi ptr [ %5, %bb.e ], [ %.pre40, %bb.f ]
+  %9 = phi ptr [ %i.u, %bb.e ], [ %.pre38, %bb.f ] ; 4 uses
+  %10 = phi ptr [ %7, %bb.e ], [ %.pre36, %bb.f ] ; 2 uses
+  %.0.i.i.i.i.i.i = phi ptr [ %6, %bb.e ], [ %i.v, %bb.f ]
+  store ptr %.0.i.i.i.i.i.i, ptr %2, align 8, !tbaa !63
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #9
-  %10 = load ptr, ptr %i.g, align 8, !tbaa !35    ; 3 uses
-  %11 = getelementptr inbounds nuw i8, ptr %10, i64 192 ; 2 uses
-  %12 = load ptr, ptr %11, align 8, !tbaa !47     ; 4 uses
-  %13 = getelementptr inbounds nuw i8, ptr %10, i64 200
-  %14 = load ptr, ptr %13, align 8, !tbaa !48
-  %i.w = icmp ult ptr %12, %14
+  %i.w = icmp ult ptr %9, %.0.i.i.i.i.i.i.a
   br i1 %i.w, label %bb.g, label %bb.h, !prof !51
 
 bb.g:                                             ; preds = %_ZN6hermes2vm13MutableHandleINS0_11HermesValueEEC2ERNS0_15HandleRootOwnerES2_.exit
-  %i.x = getelementptr inbounds nuw i8, ptr %12, i64 8
+  %11 = getelementptr inbounds nuw i8, ptr %10, i64 192
+  %i.x = getelementptr inbounds nuw i8, ptr %9, i64 8
   store ptr %i.x, ptr %11, align 8, !tbaa !47
-  store i64 -1266636858327041, ptr %12, align 8, !tbaa !29
+  store i64 -1266636858327041, ptr %9, align 8, !tbaa !29
   br label %_ZN6hermes2vm13MutableHandleINS0_8SymbolIDEEC2ERNS0_15HandleRootOwnerES2_.exit
 
 bb.h:                                             ; preds = %_ZN6hermes2vm13MutableHandleINS0_11HermesValueEEC2ERNS0_15HandleRootOwnerES2_.exit
@@ -272,7 +280,7 @@ bb.h:                                             ; preds = %_ZN6hermes2vm13Muta
   br label %_ZN6hermes2vm13MutableHandleINS0_8SymbolIDEEC2ERNS0_15HandleRootOwnerES2_.exit
 
 _ZN6hermes2vm13MutableHandleINS0_8SymbolIDEEC2ERNS0_15HandleRootOwnerES2_.exit: ; preds = %bb.g, %bb.h
-  %.0.i.i.i.i.i.i14 = phi ptr [ %12, %bb.g ], [ %i.y, %bb.h ]
+  %.0.i.i.i.i.i.i14 = phi ptr [ %9, %bb.g ], [ %i.y, %bb.h ]
   store ptr %.0.i.i.i.i.i.i14, ptr %3, align 8, !tbaa !63
   %i.z = getelementptr inbounds nuw i8, ptr %4, i64 4
   br label %bb.i

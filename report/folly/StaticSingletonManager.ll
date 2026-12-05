@@ -94,7 +94,7 @@ bb.f:                                             ; preds = %_ZNKSt8__detail15_H
   %i.s = tail call noundef ptr @_ZN5folly6detail24reentrant_allocator_base8allocateEmm(ptr noundef nonnull align 8 dereferenceable(8) @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 noundef 64, i64 noundef 8) #13 ; 11 uses
   store ptr null, ptr %i.s, align 8, !tbaa !39
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 8
-  store i64 %i.l, ptr %i.t, align 8, !tbaa !45
+  store i64 %i.l, ptr %i.t, align 8, !tbaa !46
   %i.u = getelementptr inbounds nuw i8, ptr %i.s, i64 16
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.u, i8 0, i64 48, i1 false)
   %i.v = load i64, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 16), align 8, !tbaa !38
@@ -114,10 +114,10 @@ bb.f:                                             ; preds = %_ZNKSt8__detail15_H
 bb.g:                                             ; preds = %.noexc.i.i.i
   %i.aa = extractvalue { i8, i64 } %i.x, 1        ; 5 uses
   %i.ab = icmp eq i64 %i.aa, 1
-  br i1 %i.ab, label %bb.h, label %bb.i, !prof !46
+  br i1 %i.ab, label %bb.h, label %bb.i, !prof !47
 
 bb.h:                                             ; preds = %bb.g
-  store ptr null, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 56), align 8, !tbaa !47
+  store ptr null, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 56), align 8, !tbaa !48
   br label %_ZNSt10_HashtableISt10type_indexSt4pairIKS0_N5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl5EntryEENS3_19reentrant_allocatorIS8_EENSt8__detail10_Select1stESt8equal_toIS0_ESt4hashIS0_ENSB_18_Mod_range_hashingENSB_20_Default_ranged_hashENSB_20_Prime_rehash_policyENSB_17_Hashtable_traitsILb0ELb0ELb1EEEE19_M_allocate_bucketsEm.exit.i.i.i.i.i.i
 
 bb.i:                                             ; preds = %bb.g
@@ -132,8 +132,8 @@ bb.i:                                             ; preds = %bb.g
 
 _ZNSt10_HashtableISt10type_indexSt4pairIKS0_N5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl5EntryEENS3_19reentrant_allocatorIS8_EENSt8__detail10_Select1stESt8equal_toIS0_ESt4hashIS0_ENSB_18_Mod_range_hashingENSB_20_Default_ranged_hashENSB_20_Prime_rehash_policyENSB_17_Hashtable_traitsILb0ELb0ELb1EEEE19_M_allocate_bucketsEm.exit.i.i.i.i.i.i: ; preds = %bb.i, %bb.h
   %.0.i.i.i.i.i.i.i = phi ptr [ getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 56), %bb.h ], [ %i.ad, %bb.i ] ; 4 uses
-  %i.ae = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 24), align 8, !tbaa !48 ; 2 uses
-  store ptr null, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 24), align 8, !tbaa !48
+  %i.ae = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 24), align 8, !tbaa !49 ; 2 uses
+  store ptr null, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 24), align 8, !tbaa !49
   %.not1.i.i.i.i.i.i = icmp eq ptr %i.ae, null
   br i1 %.not1.i.i.i.i.i.i, label %._crit_edge.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i
 
@@ -168,9 +168,9 @@ _ZNKSt8__detail15_Hash_code_baseISt10type_indexSt4pairIKS1_N5folly6detail12_GLOB
   br i1 %.not27.i.i.i.i.i.i, label %bb.k, label %bb.m
 
 bb.k:                                             ; preds = %_ZNKSt8__detail15_Hash_code_baseISt10type_indexSt4pairIKS1_N5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl5EntryEENS_10_Select1stESt4hashIS1_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashELb0EE15_M_bucket_indexERKNS_16_Hash_node_valueIS9_Lb0EEEm.exit.i.i.i.i.i.i
-  %i.ar = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 24), align 8, !tbaa !48
+  %i.ar = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 24), align 8, !tbaa !49
   store ptr %i.ar, ptr %.0252.i.i.i.i.i.i, align 8, !tbaa !39
-  store ptr %.0252.i.i.i.i.i.i, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 24), align 8, !tbaa !48
+  store ptr %.0252.i.i.i.i.i.i, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 24), align 8, !tbaa !49
   store ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 24), ptr %i.ap, align 8, !tbaa !42
   %i.as = load ptr, ptr %.0252.i.i.i.i.i.i, align 8, !tbaa !39
   %.not28.i.i.i.i.i.i = icmp eq ptr %i.as, null
@@ -230,9 +230,9 @@ bb.q:                                             ; preds = %bb.p
   br label %_ZNSt10_HashtableISt10type_indexSt4pairIKS0_N5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl5EntryEENS3_19reentrant_allocatorIS8_EENSt8__detail10_Select1stESt8equal_toIS0_ESt4hashIS0_ENSB_18_Mod_range_hashingENSB_20_Default_ranged_hashENSB_20_Prime_rehash_policyENSB_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit.i.i.i
 
 bb.r:                                             ; preds = %bb.p
-  %i.bg = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 24), align 8, !tbaa !48
+  %i.bg = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 24), align 8, !tbaa !49
   store ptr %i.bg, ptr %i.s, align 8, !tbaa !39
-  store ptr %i.s, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 24), align 8, !tbaa !48
+  store ptr %i.s, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 24), align 8, !tbaa !49
   %i.bh = load ptr, ptr %i.s, align 8, !tbaa !39  ; 2 uses
   %.not11.i.i.i.i.i = icmp eq ptr %i.bh, null
   br i1 %.not11.i.i.i.i.i, label %bb.u, label %bb.s
@@ -295,9 +295,9 @@ _ZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl12create_entry
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #13
   %i.ca = call noundef i32 @pthread_mutex_unlock(ptr noundef nonnull align 8 dereferenceable(40) getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 64)) #13 ; 0 uses
   %i.cb = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.cc = load ptr, ptr %i.cb, align 8, !tbaa !49
+  %i.cc = load ptr, ptr %i.cb, align 8, !tbaa !50
   %i.cd = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.ce = load ptr, ptr %i.cd, align 8, !tbaa !50
+  %i.ce = load ptr, ptr %i.cd, align 8, !tbaa !51
   %i.cf = load atomic ptr, ptr %.1.i.i.i acquire, align 8 ; 2 uses
   %.not.not.i = icmp eq ptr %i.cf, null
   br i1 %.not.not.i, label %bb.v, label %_ZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl5Entry6createERFPvvERS4_.exit
@@ -319,12 +319,12 @@ _ZNSt11unique_lockISt5mutexEC2ERS0_.exit.i8:      ; preds = %bb.v
 
 bb.x:                                             ; preds = %_ZNSt11unique_lockISt5mutexEC2ERS0_.exit.i8
   %i.cj = invoke noundef ptr %i.cc()
-          to label %bb.y unwind label %_ZNSt11unique_lockISt5mutexED2Ev.exit.i ; 2 uses
+          to label %bb.y unwind label %_ZNSt11unique_lockISt5mutexED2Ev.exit.i, !inline_history !45 ; 2 uses
 
 bb.y:                                             ; preds = %bb.x
   store atomic ptr %i.cj, ptr %.1.i.i.i release, align 8
   %i.ck = load atomic ptr, ptr %.1.i.i.i seq_cst, align 8
-  store ptr %i.ck, ptr %i.ce, align 8, !tbaa !51
+  store ptr %i.ck, ptr %i.ce, align 8, !tbaa !52
   br label %_ZNSt11unique_lockISt5mutexED2Ev.exit17.i
 
 _ZNSt11unique_lockISt5mutexED2Ev.exit.i:          ; preds = %bb.x
@@ -362,9 +362,9 @@ bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(104) @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i8 0, i64 104, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #13
-  store i64 16, ptr %2, align 8, !tbaa !53
+  store i64 16, ptr %2, align 8, !tbaa !54
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 12, ptr %i.a, align 8, !tbaa !54
+  store i64 12, ptr %i.a, align 8, !tbaa !55
   call void @_ZN5folly6detail24reentrant_allocator_baseC2ERKNS_27reentrant_allocator_optionsE(ptr noundef nonnull align 8 dereferenceable(8) %1, ptr noundef nonnull align 8 dereferenceable(16) %2) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #13
   call void @_ZN5folly6detail24reentrant_allocator_baseC2ERKS1_(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) #13
@@ -374,7 +374,7 @@ bb.a:
   store ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 56), ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 8), align 8, !tbaa !41
   store i64 1, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 16), align 8, !tbaa !38
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 24), i8 0, i64 16, i1 false)
-  store float 1.000000e+00, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 40), align 8, !tbaa !55
+  store float 1.000000e+00, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 40), align 8, !tbaa !56
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @_ZZN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl8instanceEvE8instance, i64 48), i8 0, i64 16, i1 false)
   call void @_ZN5folly6detail24reentrant_allocator_baseD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %1) #13
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #13
@@ -468,7 +468,7 @@ bb.d:                                             ; preds = %bb.c
 _ZNKSt10_HashtableISt10type_indexSt4pairIKS0_N5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl5EntryEENS3_19reentrant_allocatorIS8_EENSt8__detail10_Select1stESt8equal_toIS0_ESt4hashIS0_ENSB_18_Mod_range_hashingENSB_20_Default_ranged_hashENSB_20_Prime_rehash_policyENSB_17_Hashtable_traitsILb0ELb0ELb1EEEE15_M_bucket_indexERKNSB_16_Hash_node_valueIS8_Lb0EEE.exit.i: ; preds = %bb.c
   %i.y = urem i64 %i.v, %i.q
   %.not19.i = icmp eq i64 %i.y, %0
-  br i1 %.not19.i, label %.preheader.i, label %_ZNKSt10_HashtableISt10type_indexSt4pairIKS0_N5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl5EntryEENS3_19reentrant_allocatorIS8_EENSt8__detail10_Select1stESt8equal_toIS0_ESt4hashIS0_ENSB_18_Mod_range_hashingENSB_20_Default_ranged_hashENSB_20_Prime_rehash_policyENSB_17_Hashtable_traitsILb0ELb0ELb1EEEE19_M_find_before_nodeEmRS2_m.exit.thread, !llvm.loop !56
+  br i1 %.not19.i, label %.preheader.i, label %_ZNKSt10_HashtableISt10type_indexSt4pairIKS0_N5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl5EntryEENS3_19reentrant_allocatorIS8_EENSt8__detail10_Select1stESt8equal_toIS0_ESt4hashIS0_ENSB_18_Mod_range_hashingENSB_20_Default_ranged_hashENSB_20_Prime_rehash_policyENSB_17_Hashtable_traitsILb0ELb0ELb1EEEE19_M_find_before_nodeEmRS2_m.exit.thread, !llvm.loop !57
 
 _ZNKSt10_HashtableISt10type_indexSt4pairIKS0_N5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl5EntryEENS3_19reentrant_allocatorIS8_EENSt8__detail10_Select1stESt8equal_toIS0_ESt4hashIS0_ENSB_18_Mod_range_hashingENSB_20_Default_ranged_hashENSB_20_Prime_rehash_policyENSB_17_Hashtable_traitsILb0ELb0ELb1EEEE19_M_find_before_nodeEmRS2_m.exit.thread: ; preds = %_ZNKSt10_HashtableISt10type_indexSt4pairIKS0_N5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl5EntryEENS3_19reentrant_allocatorIS8_EENSt8__detail10_Select1stESt8equal_toIS0_ESt4hashIS0_ENSB_18_Mod_range_hashingENSB_20_Default_ranged_hashENSB_20_Prime_rehash_policyENSB_17_Hashtable_traitsILb0ELb0ELb1EEEE15_M_bucket_indexERKNSB_16_Hash_node_valueIS8_Lb0EEE.exit.i, %_ZNKSt8__detail15_Hashtable_baseISt10type_indexSt4pairIKS1_N5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl5EntryEENS_10_Select1stESt8equal_toIS1_ESt4hashIS1_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb0ELb0ELb1EEEE9_M_equalsERS3_mRKNS_16_Hash_node_valueIS9_Lb0EEE.exit.thread3.i, %.preheader.i, %_ZNKSt8__detail15_Hashtable_baseISt10type_indexSt4pairIKS1_N5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl5EntryEENS_10_Select1stESt8equal_toIS1_ESt4hashIS1_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb0ELb0ELb1EEEE9_M_equalsERS3_mRKNS_16_Hash_node_valueIS9_Lb0EEE.exit.i, %bb.a
   %.0 = phi ptr [ null, %bb.a ], [ null, %_ZNKSt10_HashtableISt10type_indexSt4pairIKS0_N5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl5EntryEENS3_19reentrant_allocatorIS8_EENSt8__detail10_Select1stESt8equal_toIS0_ESt4hashIS0_ENSB_18_Mod_range_hashingENSB_20_Default_ranged_hashENSB_20_Prime_rehash_policyENSB_17_Hashtable_traitsILb0ELb0ELb1EEEE15_M_bucket_indexERKNSB_16_Hash_node_valueIS8_Lb0EEE.exit.i ], [ null, %_ZNKSt8__detail15_Hashtable_baseISt10type_indexSt4pairIKS1_N5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl5EntryEENS_10_Select1stESt8equal_toIS1_ESt4hashIS1_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb0ELb0ELb1EEEE9_M_equalsERS3_mRKNS_16_Hash_node_valueIS9_Lb0EEE.exit.thread3.i ], [ %.0.i, %_ZNKSt8__detail15_Hashtable_baseISt10type_indexSt4pairIKS1_N5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl5EntryEENS_10_Select1stESt8equal_toIS1_ESt4hashIS1_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb0ELb0ELb1EEEE9_M_equalsERS3_mRKNS_16_Hash_node_valueIS9_Lb0EEE.exit.i ], [ %.0.i, %.preheader.i ]
@@ -602,7 +602,7 @@ _ZNKSt8__detail15_Hashtable_baseISt10type_indexSt4pairIKS1_N5folly6detail12_GLOB
 _ZNKSt8__detail15_Hashtable_baseISt10type_indexSt4pairIKS1_N5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl5EntryEENS_10_Select1stESt8equal_toIS1_ESt4hashIS1_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb0ELb0ELb1EEEE13_M_key_equalsERS3_RKNS_16_Hash_node_valueIS9_Lb0EEE.exit.thread5.i.i.i.i: ; preds = %_ZNKSt8__detail15_Hashtable_baseISt10type_indexSt4pairIKS1_N5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl5EntryEENS_10_Select1stESt8equal_toIS1_ESt4hashIS1_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb0ELb0ELb1EEEE13_M_key_equalsERS3_RKNS_16_Hash_node_valueIS9_Lb0EEE.exit.i.i.i.i, %bb.f
   %.sroa.01.0.i.i.i.i = load ptr, ptr %.sroa.01.08.i.i.i.i, align 8, !tbaa !39 ; 2 uses
   %i.s = icmp eq ptr %.sroa.01.0.i.i.i.i, null
-  br i1 %i.s, label %_ZNSt13unordered_mapISt10type_indexN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl5EntryESt4hashIS0_ESt8equal_toIS0_ENS1_19reentrant_allocatorISt4pairIKS0_S5_EEEE4findERSC_.exit.thread.i.i, label %bb.e, !llvm.loop !57
+  br i1 %i.s, label %_ZNSt13unordered_mapISt10type_indexN5folly6detail12_GLOBAL__N_134StaticSingletonManagerWithRttiImpl5EntryESt4hashIS0_ESt8equal_toIS0_ENS1_19reentrant_allocatorISt4pairIKS0_S5_EEEE4findERSC_.exit.thread.i.i, label %bb.e, !llvm.loop !58
 
 bb.g:                                             ; preds = %_ZNSt11unique_lockISt5mutexEC2ERS0_.exit.i.i
   %i.t = getelementptr inbounds nuw i8, ptr %i.e, i64 8
@@ -732,17 +732,18 @@ attributes #15 = { noreturn nounwind }
 !42 = !{!33, !33, i64 0}
 !43 = !{!"llvm.loop.mustprogress"}
 !44 = distinct !{!44, !43}
-!45 = !{!16, !16, i64 0}
-!46 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!47 = !{!37, !33, i64 56}
-!48 = !{!37, !33, i64 24}
-!49 = !{!18, !13, i64 16}
-!50 = !{!18, !17, i64 24}
-!51 = !{!13, !13, i64 0}
-!52 = !{!"_ZTSN5folly27reentrant_allocator_optionsE", !32, i64 0, !32, i64 8}
-!53 = !{!52, !32, i64 0}
-!54 = !{!52, !32, i64 8}
-!55 = !{!36, !35, i64 0}
-!56 = distinct !{!56, !43}
+!45 = distinct !{null}
+!46 = !{!16, !16, i64 0}
+!47 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!48 = !{!37, !33, i64 56}
+!49 = !{!37, !33, i64 24}
+!50 = !{!18, !13, i64 16}
+!51 = !{!18, !17, i64 24}
+!52 = !{!13, !13, i64 0}
+!53 = !{!"_ZTSN5folly27reentrant_allocator_optionsE", !32, i64 0, !32, i64 8}
+!54 = !{!53, !32, i64 0}
+!55 = !{!53, !32, i64 8}
+!56 = !{!36, !35, i64 0}
 !57 = distinct !{!57, !43}
+!58 = distinct !{!58, !43}
 end_hunk_0

@@ -202,7 +202,7 @@ bb.u:                                             ; preds = %.noexc313, %bb.t
 
 bb.v:                                             ; preds = %bb.u
   %i.et = getelementptr inbounds nuw i8, ptr %3, i64 208 ; 4 uses
-  %i.eu = load ptr, ptr %i.et, align 8, !tbaa !66, !noalias !259
+  %i.eu = load ptr, ptr %i.et, align 8, !tbaa !66, !noalias !259 ; 3 uses
   %i.ev = getelementptr inbounds nuw i8, ptr %i.eu, i64 8
   %i.ew = load ptr, ptr %i.ev, align 8, !tbaa !69, !noalias !259 ; 2 uses
   %.not.i.i315 = icmp eq ptr %i.ew, null
@@ -235,12 +235,13 @@ bb.x:                                             ; preds = %bb.w
   %i.fg = getelementptr inbounds nuw i8, ptr %i.ff, i64 8
   %i.fh = load ptr, ptr %i.fg, align 8
   tail call void %i.fh(ptr noundef nonnull align 8 dereferenceable(205) %.0.i3.i317) #19, !inline_history !2
+  %.pre = load ptr, ptr %i.et, align 8, !tbaa !66, !noalias !260
   br label %_ZN5Ipopt8SmartPtrIKNS_6VectorEED2Ev.exit326
 
 _ZN5Ipopt8SmartPtrIKNS_6VectorEED2Ev.exit326:     ; preds = %.thread, %bb.w, %bb.x
-  %.0.i4.i31811341138.a = phi ptr [ null, %.thread ], [ %.0.i3.i317, %bb.x ], [ %.0.i3.i317, %bb.w ] ; 3 uses
-  %41 = load ptr, ptr %i.et, align 8, !tbaa !66, !noalias !260
-  %i.fi = getelementptr inbounds nuw i8, ptr %41, i64 16
+  %.0.i4.i31811341138.a = phi ptr [ %i.eu, %.thread ], [ %.pre, %bb.x ], [ %i.eu, %bb.w ] ; 3 uses
+  %.0.i4.i31811341138 = phi ptr [ null, %.thread ], [ %.0.i3.i317, %bb.x ], [ %.0.i3.i317, %bb.w ] ; 3 uses
+  %i.fi = getelementptr inbounds nuw i8, ptr %.0.i4.i31811341138.a, i64 16
   %i.fj = load ptr, ptr %i.fi, align 8, !tbaa !69, !noalias !260 ; 2 uses
   %.not.i.i327 = icmp eq ptr %i.fj, null
   br i1 %.not.i.i327, label %_ZNK5Ipopt14CompoundVector9ConstCompEi.exit.i331, label %bb.y
@@ -272,12 +273,13 @@ bb.z:                                             ; preds = %bb.y
   %i.ft = getelementptr inbounds nuw i8, ptr %i.fs, i64 8
   %i.fu = load ptr, ptr %i.ft, align 8
   tail call void %i.fu(ptr noundef nonnull align 8 dereferenceable(205) %.0.i3.i329) #19, !inline_history !2
+  %.pre1314 = load ptr, ptr %i.et, align 8, !tbaa !66, !noalias !261
   br label %_ZN5Ipopt8SmartPtrIKNS_6VectorEED2Ev.exit338
 
 _ZN5Ipopt8SmartPtrIKNS_6VectorEED2Ev.exit338:     ; preds = %.thread1143, %bb.y, %bb.z
-  %.0.i4.i33011411146.a = phi ptr [ null, %.thread1143 ], [ %.0.i3.i329, %bb.z ], [ %.0.i3.i329, %bb.y ] ; 3 uses
-  %42 = load ptr, ptr %i.et, align 8, !tbaa !66, !noalias !261
-  %i.fv = getelementptr inbounds nuw i8, ptr %42, i64 24
+  %.0.i4.i33011411146.a = phi ptr [ %.0.i4.i31811341138.a, %.thread1143 ], [ %.pre1314, %bb.z ], [ %.0.i4.i31811341138.a, %bb.y ] ; 3 uses
+  %.0.i4.i33011411146 = phi ptr [ null, %.thread1143 ], [ %.0.i3.i329, %bb.z ], [ %.0.i3.i329, %bb.y ] ; 3 uses
+  %i.fv = getelementptr inbounds nuw i8, ptr %.0.i4.i33011411146.a, i64 24
   %i.fw = load ptr, ptr %i.fv, align 8, !tbaa !69, !noalias !261 ; 2 uses
   %.not.i.i339 = icmp eq ptr %i.fw, null
   br i1 %.not.i.i339, label %_ZNK5Ipopt14CompoundVector9ConstCompEi.exit.i343, label %bb.aa
@@ -309,12 +311,13 @@ bb.ab:                                            ; preds = %bb.aa
   %i.gg = getelementptr inbounds nuw i8, ptr %i.gf, i64 8
   %i.gh = load ptr, ptr %i.gg, align 8
   tail call void %i.gh(ptr noundef nonnull align 8 dereferenceable(205) %.0.i3.i341) #19, !inline_history !2
+  %.pre1315 = load ptr, ptr %i.et, align 8, !tbaa !66, !noalias !262
   br label %_ZN5Ipopt8SmartPtrIKNS_6VectorEED2Ev.exit350
 
 _ZN5Ipopt8SmartPtrIKNS_6VectorEED2Ev.exit350:     ; preds = %.thread1151, %bb.aa, %bb.ab
-  %.0.i4.i34211491154.a = phi ptr [ null, %.thread1151 ], [ %.0.i3.i341, %bb.ab ], [ %.0.i3.i341, %bb.aa ] ; 3 uses
-  %43 = load ptr, ptr %i.et, align 8, !tbaa !66, !noalias !262
-  %i.gi = getelementptr inbounds nuw i8, ptr %43, i64 32
+  %.0.i4.i34211491154.a = phi ptr [ %.0.i4.i33011411146.a, %.thread1151 ], [ %.pre1315, %bb.ab ], [ %.0.i4.i33011411146.a, %bb.aa ]
+  %.0.i4.i34211491154 = phi ptr [ null, %.thread1151 ], [ %.0.i3.i341, %bb.ab ], [ %.0.i3.i341, %bb.aa ] ; 3 uses
+  %i.gi = getelementptr inbounds nuw i8, ptr %.0.i4.i34211491154.a, i64 32
   %i.gj = load ptr, ptr %i.gi, align 8, !tbaa !69, !noalias !262 ; 2 uses
   %.not.i.i351 = icmp eq ptr %i.gj, null
   br i1 %.not.i.i351, label %_ZNK5Ipopt14CompoundVector9ConstCompEi.exit.i355, label %bb.ac
@@ -364,9 +367,9 @@ bb.ag:                                            ; preds = %bb.s
   br label %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit821
 
 _ZN5Ipopt8SmartPtrIKNS_6VectorEED2Ev.exit362:     ; preds = %bb.ad, %bb.ac, %.thread1159, %bb.u
-  %i.gy = phi ptr [ null, %bb.u ], [ %.0.i4.i31811341138.a, %.thread1159 ], [ %.0.i4.i31811341138.a, %bb.ac ], [ %.0.i4.i31811341138.a, %bb.ad ] ; 8 uses
-  %i.gz = phi ptr [ null, %bb.u ], [ %.0.i4.i33011411146.a, %.thread1159 ], [ %.0.i4.i33011411146.a, %bb.ac ], [ %.0.i4.i33011411146.a, %bb.ad ] ; 8 uses
-  %i.ha = phi ptr [ null, %bb.u ], [ %.0.i4.i34211491154.a, %.thread1159 ], [ %.0.i4.i34211491154.a, %bb.ac ], [ %.0.i4.i34211491154.a, %bb.ad ] ; 8 uses
+  %i.gy = phi ptr [ null, %bb.u ], [ %.0.i4.i31811341138, %.thread1159 ], [ %.0.i4.i31811341138, %bb.ac ], [ %.0.i4.i31811341138, %bb.ad ] ; 8 uses
+  %i.gz = phi ptr [ null, %bb.u ], [ %.0.i4.i33011411146, %.thread1159 ], [ %.0.i4.i33011411146, %bb.ac ], [ %.0.i4.i33011411146, %bb.ad ] ; 8 uses
+  %i.ha = phi ptr [ null, %bb.u ], [ %.0.i4.i34211491154, %.thread1159 ], [ %.0.i4.i34211491154, %bb.ac ], [ %.0.i4.i34211491154, %bb.ad ] ; 8 uses
   %i.hb = phi ptr [ null, %bb.u ], [ null, %.thread1159 ], [ %.0.i3.i353, %bb.ac ], [ %.0.i3.i353, %bb.ad ] ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %27) #19
   %i.hc = getelementptr inbounds nuw i8, ptr %13, i64 208 ; 10 uses

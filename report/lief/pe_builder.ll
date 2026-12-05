@@ -202,14 +202,14 @@ declare void @_ZN4LIEF2PE6Binary5writeERKNSt7__cxx1112basic_stringIcSt11char_tra
 define linkonce_odr dso_local void @_ZN4LIEF2PE7Builder8config_tD2Ev(ptr noundef nonnull align 8 dead_on_return(241) dereferenceable(241) %0) unnamed_addr #3 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 224
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !77   ; 2 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !78   ; 2 uses
   %.not.i = icmp eq ptr %i.b, null
   br i1 %.not.i, label %_ZNSt14_Function_baseD2Ev.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 208 ; 2 uses
   %i.d = invoke noundef zeroext i1 %i.b(ptr noundef nonnull align 8 dereferenceable(32) %i.c, ptr noundef nonnull align 8 dereferenceable(32) %i.c, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.c ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.c, !inline_history !77 ; 0 uses
 
 bb.c:                                             ; preds = %bb.b
   %i.e = landingpad { ptr, i32 }
@@ -487,5 +487,6 @@ attributes #19 = { noreturn nounwind }
 !74 = !{!72, !36, i64 1}
 !75 = !{!"p1 _ZTSN4LIEF2PE7BuilderE", !9, i64 0}
 !76 = !{!75, !75, i64 0}
-!77 = !{!19, !9, i64 16}
+!77 = distinct !{null}
+!78 = !{!19, !9, i64 16}
 end_hunk_0

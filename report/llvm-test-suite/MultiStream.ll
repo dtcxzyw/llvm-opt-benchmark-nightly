@@ -204,7 +204,7 @@ _ZN13CObjectVectorIN12CMultiStream14CSubStreamInfoEED2Ev.exit: ; preds = %bb.a
 }
 
 ; Function Attrs: mustprogress uwtable
-define linkonce_odr dso_local void @_ZN13CObjectVectorIN12CMultiStream14CSubStreamInfoEE6DeleteEii(ptr noundef nonnull align 8 dereferenceable(32) %0, i32 noundef %1, i32 noundef %2) unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 !guid !66 {
+define linkonce_odr dso_local void @_ZN13CObjectVectorIN12CMultiStream14CSubStreamInfoEE6DeleteEii(ptr noundef nonnull align 8 dereferenceable(32) %0, i32 noundef %1, i32 noundef %2) unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 !guid !67 {
 _ZNK17CBaseRecordVector22TestIndexAndCorrectNumEiRi.exit:
   %i.a = add nsw i32 %2, %1
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 12
@@ -244,7 +244,7 @@ bb.c:                                             ; preds = %bb.b
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 16
   %i.r = load ptr, ptr %i.q, align 8
   %i.s = invoke noundef i32 %i.r(ptr noundef nonnull align 8 dereferenceable(8) %i.o)
-          to label %_ZN12CMultiStream14CSubStreamInfoD2Ev.exit unwind label %bb.d ; 0 uses
+          to label %_ZN12CMultiStream14CSubStreamInfoD2Ev.exit unwind label %bb.d, !inline_history !65 ; 0 uses
 
 bb.d:                                             ; preds = %bb.c
   %i.t = landingpad { ptr, i32 }
@@ -260,7 +260,7 @@ _ZN12CMultiStream14CSubStreamInfoD2Ev.exit:       ; preds = %bb.b, %bb.c
 bb.e:                                             ; preds = %bb.a, %_ZN12CMultiStream14CSubStreamInfoD2Ev.exit
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.v = icmp samesign ult i64 %indvars.iv.next, %i.i
-  br i1 %i.v, label %bb.a, label %._crit_edge, !llvm.loop !65
+  br i1 %i.v, label %bb.a, label %._crit_edge, !llvm.loop !66
 }
 
 ; Function Attrs: nobuiltin nounwind
@@ -350,7 +350,8 @@ attributes #11 = { builtin nounwind }
 !62 = !{i64 -6025357916593104722}
 !63 = !{i64 1080103601501470593}
 !64 = !{i64 -6756135383430246456}
-!65 = distinct !{!65, !67}
-!66 = !{i64 -1643347709073714614}
-!67 = !{!"llvm.loop.mustprogress"}
+!65 = distinct !{null, null}
+!66 = distinct !{!66, !68}
+!67 = !{i64 -1643347709073714614}
+!68 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

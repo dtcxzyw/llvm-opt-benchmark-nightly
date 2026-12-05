@@ -202,7 +202,7 @@ bb.e:                                             ; preds = %bb.b
 bb.f:                                             ; preds = %bb.e
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val) ]
   invoke void %i.e(ptr noundef nonnull %.val)
-          to label %bb.g unwind label %bb.h
+          to label %bb.g unwind label %bb.h, !inline_history !649
 
 bb.g:                                             ; preds = %bb.f, %bb.e
   %i.f = getelementptr inbounds nuw i8, ptr %.val9, i64 8
@@ -451,8 +451,8 @@ bb.j:                                             ; preds = %.split
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %i.ag = getelementptr i8, ptr %i.f, i64 -1      ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.ag) ]
-  store ptr %i.ag, ptr %i.c, align 8, !alias.scope !651
-  store i8 3, ptr %i.a, align 8, !alias.scope !651
+  store ptr %i.ag, ptr %i.c, align 8, !alias.scope !652
+  store i8 3, ptr %i.a, align 8, !alias.scope !652
   call void @_RNvXsd_NtNtCsj6eKBz9Db1c_4core2io5errorNtB5_11CustomOwnerNtNtNtB9_3ops4drop4Drop4drop(ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.c)
   br label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs4U8CktZq7fc_17unbuffered_server.exit
 
@@ -855,7 +855,8 @@ begin_hunk_1_@llvm.umax.i64
 !646 = distinct !{!646, i1 true, !"_RNvXsX_NtNtCsj6eKBz9Db1c_4core3fmt3numyNtB7_5Debug3fmt"}
 !647 = distinct !{!647, !646, !"_RNvXsX_NtNtCsj6eKBz9Db1c_4core3fmt3numyNtB7_5Debug3fmt: argument 1"}
 !648 = !{!647}
-!649 = distinct !{!649, i1 true, !"_RINvNtNtNtCsj6eKBz9Db1c_4core2io5error4repr11decode_reprNtB4_11CustomOwnerNCNvXs1_B2_NtB2_4ReprNtNtNtB8_3ops4drop4Drop4drop0ECs4U8CktZq7fc_17unbuffered_server"}
-!650 = distinct !{!650, !649, !"_RINvNtNtNtCsj6eKBz9Db1c_4core2io5error4repr11decode_reprNtB4_11CustomOwnerNCNvXs1_B2_NtB2_4ReprNtNtNtB8_3ops4drop4Drop4drop0ECs4U8CktZq7fc_17unbuffered_server: argument 0"}
-!651 = !{!650}
+!649 = !{ptr @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECs4U8CktZq7fc_17unbuffered_server}
+!650 = distinct !{!650, i1 true, !"_RINvNtNtNtCsj6eKBz9Db1c_4core2io5error4repr11decode_reprNtB4_11CustomOwnerNCNvXs1_B2_NtB2_4ReprNtNtNtB8_3ops4drop4Drop4drop0ECs4U8CktZq7fc_17unbuffered_server"}
+!651 = distinct !{!651, !650, !"_RINvNtNtNtCsj6eKBz9Db1c_4core2io5error4repr11decode_reprNtB4_11CustomOwnerNCNvXs1_B2_NtB2_4ReprNtNtNtB8_3ops4drop4Drop4drop0ECs4U8CktZq7fc_17unbuffered_server: argument 0"}
+!652 = !{!651}
 end_hunk_1

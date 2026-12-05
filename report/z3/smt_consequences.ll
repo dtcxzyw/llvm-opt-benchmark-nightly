@@ -205,7 +205,7 @@ bb.a:
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !551, !nonnull !552, !align !553 ; 2 uses
   %i.c = ptrtoint ptr %i.b to i64
   store i64 %i.c, ptr %3, align 8, !tbaa !554
-  %i.d = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 7 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 6 uses
   store ptr null, ptr %i.d, align 8, !tbaa !555
   %i.e = load ptr, ptr %2, align 8, !tbaa !558    ; 4 uses
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -241,20 +241,19 @@ bb.b:                                             ; preds = %.lr.ph.i.i.i
   br label %bb.d
 
 ._crit_edge:                                      ; preds = %_ZN14core_hashtableI18default_hash_entryIjE6u_hash4u_eqE8iteratorppEv.exit
-  %.pre = load ptr, ptr %3, align 8, !tbaa !564, !noalias !740 ; 2 uses
-  %.pre45 = load ptr, ptr %i.d, align 8, !tbaa !555, !noalias !740 ; 3 uses
+  %.pre45 = load ptr, ptr %3, align 8, !tbaa !564, !noalias !740 ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !740)
-  %i.r = icmp eq ptr %.pre45, null
+  %i.r = icmp eq ptr %5, null
   br i1 %i.r, label %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit.i, label %bb.c
 
 bb.c:                                             ; preds = %._crit_edge
-  %i.s = getelementptr inbounds i8, ptr %.pre45, i64 -4
+  %i.s = getelementptr inbounds i8, ptr %5, i64 -4
   %i.t = load i32, ptr %i.s, align 4, !tbaa !565, !noalias !740
   br label %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit.i
 
 _ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit.i: ; preds = %.loopexit33, %bb.c, %._crit_edge
-  %i.u = phi ptr [ %.pre, %bb.c ], [ %.pre, %._crit_edge ], [ %i.b, %.loopexit33 ]
-  %i.v = phi ptr [ %.pre45, %bb.c ], [ null, %._crit_edge ], [ null, %.loopexit33 ]
+  %i.u = phi ptr [ %.pre45, %bb.c ], [ %.pre45, %._crit_edge ], [ %i.b, %.loopexit33 ]
+  %i.v = phi ptr [ %5, %bb.c ], [ null, %._crit_edge ], [ null, %.loopexit33 ]
   %.0.i.i.i = phi i32 [ %i.t, %bb.c ], [ 0, %._crit_edge ], [ 0, %.loopexit33 ]
   %i.w = invoke noundef ptr @_Z6mk_andR11ast_managerjPKP4expr(ptr noundef nonnull align 8 dereferenceable(952) %i.u, i32 noundef %.0.i.i.i, ptr noundef %i.v)
           to label %.noexc unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !740 ; 3 uses
@@ -275,6 +274,7 @@ _ZN11ast_manager7inc_refEP3ast.exit.i.i.i:        ; preds = %.noexc
   br label %_Z6mk_andRK10ref_vectorI4expr11ast_managerE.exit
 
 bb.d:                                             ; preds = %.lr.ph, %_ZN14core_hashtableI18default_hash_entryIjE6u_hash4u_eqE8iteratorppEv.exit
+  %4 = phi ptr [ null, %.lr.ph ], [ %5, %_ZN14core_hashtableI18default_hash_entryIjE6u_hash4u_eqE8iteratorppEv.exit ] ; 4 uses
   %.sroa.025.038 = phi ptr [ %.sroa.0.1.i, %.lr.ph ], [ %.sroa.025.2, %_ZN14core_hashtableI18default_hash_entryIjE6u_hash4u_eqE8iteratorppEv.exit ] ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %.sroa.025.038, i64 8
   %i.ad = load i32, ptr %i.ac, align 4, !tbaa !565 ; 6 uses
@@ -398,7 +398,7 @@ bb.n:                                             ; preds = %bb.m, %_ZN15ref_vec
 
 _ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE9push_backEPS0_.exit: ; preds = %bb.m, %.noexc20
   %i.bw = phi i32 [ %.pre2.i.i, %.noexc20 ], [ %i.bs, %bb.m ] ; 2 uses
-  %i.bx = phi ptr [ %.pre.i.i, %.noexc20 ], [ %i.bp, %bb.m ] ; 2 uses
+  %i.bx = phi ptr [ %.pre.i.i, %.noexc20 ], [ %i.bp, %bb.m ] ; 3 uses
   %i.by = getelementptr inbounds i8, ptr %i.bx, i64 -4
   %i.bz = zext i32 %i.bw to i64
   %i.ca = getelementptr inbounds nuw [8 x i8], ptr %i.bx, i64 %i.bz
@@ -408,6 +408,7 @@ _ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE9push_backEPS0
   br label %_ZNK9table2mapI17default_map_entryIjP4exprE6u_hash4u_eqE4findERKjRS2_.exit.thread
 
 _ZNK9table2mapI17default_map_entryIjP4exprE6u_hash4u_eqE4findERKjRS2_.exit.thread: ; preds = %.lr.ph.i.i.i17, %.lr.ph34.i.i.i, %bb.j, %.preheader.i.i.i, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE9push_backEPS0_.exit
+  %5 = phi ptr [ %4, %.lr.ph34.i.i.i ], [ %i.bx, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE9push_backEPS0_.exit ], [ %4, %.preheader.i.i.i ], [ %4, %bb.j ], [ %4, %.lr.ph.i.i.i17 ] ; 4 uses
   %i.cc = getelementptr inbounds nuw i8, ptr %.sroa.025.038, i64 12 ; 3 uses
   %.not1.i.i = icmp eq ptr %i.cc, %i.i
   br i1 %.not1.i.i, label %_ZN14core_hashtableI18default_hash_entryIjE6u_hash4u_eqE8iteratorppEv.exit, label %.lr.ph.i.i

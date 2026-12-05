@@ -77,19 +77,19 @@ _ZNSt8functionIFvPKcEEC2IPS2_vEEOT_.exit:
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
   store ptr @_Z21CustomLoggingFunctionPKc, ptr %1, align 8, !tbaa !18
-  store ptr @_ZNSt17_Function_handlerIFvPKcEPS2_E9_M_invokeERKSt9_Any_dataOS1_, ptr %i.c, align 8, !tbaa !23
-  store ptr @_ZNSt17_Function_handlerIFvPKcEPS2_E10_M_managerERSt9_Any_dataRKS5_St18_Manager_operation, ptr %i.d, align 8, !tbaa !24
+  store ptr @_ZNSt17_Function_handlerIFvPKcEPS2_E9_M_invokeERKSt9_Any_dataOS1_, ptr %i.c, align 8, !tbaa !24
+  store ptr @_ZNSt17_Function_handlerIFvPKcEPS2_E10_M_managerERSt9_Any_dataRKS5_St18_Manager_operation, ptr %i.d, align 8, !tbaa !25
   invoke void @_ZN16OpenColorIO_v2_518SetLoggingFunctionESt8functionIFvPKcEE(ptr noundef nonnull align 8 %1)
           to label %bb.a unwind label %bb.d
 
 bb.a:                                             ; preds = %_ZNSt8functionIFvPKcEEC2IPS2_vEEOT_.exit
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !24   ; 2 uses
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !25   ; 2 uses
   %.not.i2 = icmp eq ptr %i.e, null
   br i1 %.not.i2, label %_ZNSt14_Function_baseD2Ev.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.f = invoke noundef zeroext i1 %i.e(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %1, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.c ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.c, !inline_history !21 ; 0 uses
 
 bb.c:                                             ; preds = %bb.b
   %i.g = landingpad { ptr, i32 }
@@ -104,13 +104,13 @@ _ZNSt14_Function_baseD2Ev.exit:                   ; preds = %bb.a, %bb.b
 bb.d:                                             ; preds = %_ZNSt8functionIFvPKcEEC2IPS2_vEEOT_.exit
   %i.i = landingpad { ptr, i32 }
           cleanup
-  %i.j = load ptr, ptr %i.d, align 8, !tbaa !24   ; 2 uses
+  %i.j = load ptr, ptr %i.d, align 8, !tbaa !25   ; 2 uses
   %.not.i3 = icmp eq ptr %i.j, null
   br i1 %.not.i3, label %_ZNSt14_Function_baseD2Ev.exit4, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.k = invoke noundef zeroext i1 %i.j(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %1, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit4 unwind label %bb.f ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit4 unwind label %bb.f, !inline_history !21 ; 0 uses
 
 bb.f:                                             ; preds = %bb.e
   %i.l = landingpad { ptr, i32 }
@@ -206,8 +206,8 @@ declare void @_ZSt20__throw_length_errorPKc(ptr noundef) local_unnamed_addr #10
 define linkonce_odr hidden void @_ZNSt17_Function_handlerIFvPKcEPS2_E9_M_invokeERKSt9_Any_dataOS1_(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) #2 comdat align 2 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !18
-  %i.b = load ptr, ptr %1, align 8, !tbaa !26
-  tail call void %i.a(ptr noundef %i.b), !inline_history !25
+  %i.b = load ptr, ptr %1, align 8, !tbaa !27
+  tail call void %i.a(ptr noundef %i.b), !inline_history !26
   ret void
 }
 
@@ -239,7 +239,7 @@ _ZNSt14_Function_base13_Base_managerIPFvPKcEE10_M_managerERSt9_Any_dataRKS6_St18
 ; Function Attrs: nofree nounwind uwtable
 define internal void @_GLOBAL__sub_I_logGuard.cpp() #11 section ".text.startup" personality ptr @__gxx_personality_v0 {
 bb.a:
-  store ptr getelementptr inbounds nuw (i8, ptr @_ZL8g_outputB5cxx11, i64 16), ptr @_ZL8g_outputB5cxx11, align 8, !tbaa !27
+  store ptr getelementptr inbounds nuw (i8, ptr @_ZL8g_outputB5cxx11, i64 16), ptr @_ZL8g_outputB5cxx11, align 8, !tbaa !28
   store i64 0, ptr getelementptr inbounds nuw (i8, ptr @_ZL8g_outputB5cxx11, i64 8), align 8, !tbaa !14
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZL8g_outputB5cxx11, i64 16), align 8, !tbaa !20
   %i.a = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZL8g_outputB5cxx11, ptr nonnull @__dso_handle) #12 ; 0 uses
@@ -287,11 +287,12 @@ attributes #14 = { noreturn nounwind }
 !18 = !{!9, !9, i64 0}
 !19 = !{!13, !10, i64 0}
 !20 = !{!5, !5, i64 0}
-!21 = !{!"_ZTSSt14_Function_base", !5, i64 0, !9, i64 16}
-!22 = !{!"_ZTSSt8functionIFvPKcEE", !21, i64 0, !9, i64 24}
-!23 = !{!22, !9, i64 24}
-!24 = !{!21, !9, i64 16}
-!25 = distinct !{null, null}
-!26 = !{!10, !10, i64 0}
-!27 = !{!11, !10, i64 0}
+!21 = distinct !{null}
+!22 = !{!"_ZTSSt14_Function_base", !5, i64 0, !9, i64 16}
+!23 = !{!"_ZTSSt8functionIFvPKcEE", !22, i64 0, !9, i64 24}
+!24 = !{!23, !9, i64 24}
+!25 = !{!22, !9, i64 16}
+!26 = distinct !{null, null}
+!27 = !{!10, !10, i64 0}
+!28 = !{!11, !10, i64 0}
 end_hunk_0

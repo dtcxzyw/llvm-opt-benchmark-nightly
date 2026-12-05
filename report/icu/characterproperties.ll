@@ -204,7 +204,7 @@ _ZN12_GLOBAL__N_18_set_addEP4USeti.exit.i:        ; preds = %bb.ae
   %i.ak = load ptr, ptr %i.l, align 8, !tbaa !35
   %i.al = load ptr, ptr %3, align 8, !tbaa !34
   invoke void %i.ak(ptr noundef %i.al, i32 noundef 12288)
-          to label %bb.ag unwind label %bb.ad
+          to label %bb.ag unwind label %bb.ad, !inline_history !46
 
 bb.af:                                            ; preds = %bb.k
   invoke void @ublock_addPropertyStarts_78(ptr noundef nonnull %3, ptr noundef nonnull align 4 dereferenceable(4) %1)
@@ -431,7 +431,7 @@ bb.v:                                             ; preds = %.lr.ph98.i
   %.1.lcssa.i = phi i32 [ %.04396.i, %.preheader.i ], [ %.2.i, %bb.aa ] ; 3 uses
   %i.af = add nuw nsw i32 %.04297.i, 1            ; 2 uses
   %exitcond104.not.i = icmp eq i32 %i.af, %i.aa
-  br i1 %exitcond104.not.i, label %._crit_edge99.i, label %.lr.ph98.i, !llvm.loop !46
+  br i1 %exitcond104.not.i, label %._crit_edge99.i, label %.lr.ph98.i, !llvm.loop !47
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.z, %.lr.ph.i, %bb.v, %.lr.ph98.i, %._crit_edge99.thread.i, %bb.ab, %bb.u, %bb.s, %bb.k
   %lpad.loopexit.split-lp35 = landingpad { ptr, i32 }
@@ -466,7 +466,7 @@ bb.aa:                                            ; preds = %bb.z, %bb.y, %bb.x
   %.2.i = phi i32 [ %.194.i, %bb.y ], [ -1, %bb.z ], [ %spec.select.i, %bb.x ] ; 2 uses
   %i.al = add i32 %.095.i, 1
   %exitcond.not.i = icmp eq i32 %.095.i, %i.ad
-  br i1 %exitcond.not.i, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !47
+  br i1 %exitcond.not.i, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !48
 
 bb.ab:                                            ; preds = %._crit_edge99.i
   %i.am = invoke noundef nonnull align 8 dereferenceable(200) ptr @_ZN6icu_7810UnicodeSet3addEii(ptr noundef nonnull align 8 dereferenceable(200) %.pre.pre.i, i32 noundef %.1.lcssa.i, i32 noundef 1114111)
@@ -632,7 +632,7 @@ bb.i:                                             ; preds = %.lr.ph94.i
   %.1.lcssa.i = phi i32 [ %.05092.i, %.preheader.i ], [ %.2.i, %bb.m ] ; 2 uses
   %i.u = add nuw nsw i32 %.04993.i, 1             ; 2 uses
   %exitcond101.not.i = icmp eq i32 %i.u, %i.q
-  br i1 %exitcond101.not.i, label %._crit_edge95.i, label %.lr.ph94.i, !llvm.loop !48
+  br i1 %exitcond101.not.i, label %._crit_edge95.i, label %.lr.ph94.i, !llvm.loop !49
 
 .lr.ph.i:                                         ; preds = %.preheader.i, %bb.m
   %.04889.i = phi i32 [ %i.x, %bb.m ], [ %i.t, %.preheader.i ] ; 6 uses
@@ -666,7 +666,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k, %bb.j
   %.2.i = phi i32 [ %.188.i, %bb.j ], [ %i.v, %bb.l ], [ %i.v, %bb.k ] ; 2 uses
   %i.x = add i32 %.04889.i, 1
   %exitcond.not.i = icmp eq i32 %.04889.i, %i.s
-  br i1 %exitcond.not.i, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !49
+  br i1 %exitcond.not.i, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !50
 
 bb.n:                                             ; preds = %._crit_edge95.i
   invoke void @umutablecptrie_setRange_78(ptr noundef %i.m, i32 noundef %.051.lcssa.i, i32 noundef 1114111, i32 noundef %.050.lcssa.i, ptr noundef nonnull align 4 dereferenceable(4) %1)
@@ -813,7 +813,7 @@ bb.f:                                             ; preds = %bb.e, %.preheader18
   store ptr null, ptr %i.d, align 8, !tbaa !38
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 76
-  br i1 %exitcond.not, label %.preheader.preheader, label %.preheader18, !llvm.loop !50
+  br i1 %exitcond.not, label %.preheader.preheader, label %.preheader18, !llvm.loop !51
 
 .preheader.preheader:                             ; preds = %bb.f
   %i.g = load ptr, ptr @_ZN12_GLOBAL__N_14mapsE, align 16, !tbaa !40
@@ -962,7 +962,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #8
   %.lobit = lshr i32 %2, 31
   %i.a = trunc nuw nsw i32 %.lobit to i8
-  store ptr %1, ptr %4, align 8, !tbaa !52
+  store ptr %1, ptr %4, align 8, !tbaa !53
   invoke void @_ZN6icu_7813UnicodeStringC1EaNS_14ConstChar16PtrEi(ptr noundef nonnull align 8 dereferenceable(64) %3, i8 noundef signext %i.a, ptr noundef nonnull align 8 %4, i32 noundef %2)
           to label %bb.b unwind label %bb.d
 
@@ -972,8 +972,8 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %3) #8
-  %i.c = load ptr, ptr %4, align 8, !tbaa !52
-  call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr %i.c) #8, !srcloc !53
+  %i.c = load ptr, ptr %4, align 8, !tbaa !53
+  call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr %i.c) #8, !srcloc !54
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #8
   ret void
 
@@ -990,8 +990,8 @@ bb.e:                                             ; preds = %bb.b
 
 bb.f:                                             ; preds = %bb.e, %bb.d
   %.pn = phi { ptr, i32 } [ %i.e, %bb.e ], [ %i.d, %bb.d ]
-  %i.f = load ptr, ptr %4, align 8, !tbaa !52
-  call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr %i.f) #8, !srcloc !53
+  %i.f = load ptr, ptr %4, align 8, !tbaa !53
+  call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr %i.f) #8, !srcloc !54
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #8
   resume { ptr, i32 } %.pn
 }
@@ -1137,12 +1137,13 @@ attributes #9 = { noreturn nounwind }
 !43 = !{!42, !41, i64 0}
 !44 = distinct !{!44, !25}
 !45 = distinct !{!45, !25}
-!46 = distinct !{!46, !25}
+!46 = distinct !{null, null}
 !47 = distinct !{!47, !25}
 !48 = distinct !{!48, !25}
 !49 = distinct !{!49, !25}
 !50 = distinct !{!50, !25}
-!51 = !{!"_ZTSN6icu_7814ConstChar16PtrE", !20, i64 0}
-!52 = !{!51, !20, i64 0}
-!53 = !{i64 2150101377}
+!51 = distinct !{!51, !25}
+!52 = !{!"_ZTSN6icu_7814ConstChar16PtrE", !20, i64 0}
+!53 = !{!52, !20, i64 0}
+!54 = !{i64 2150101377}
 end_hunk_0

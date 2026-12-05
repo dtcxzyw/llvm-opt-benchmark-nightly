@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %.split
 
 .split15.us:                                      ; preds = %.lr.ph.prol.loopexit, %.lr.ph, %.split, %bb.b, %.split.us
   store i32 %i.m, ptr %i.aj, align 4, !tbaa !38
-  %.val6 = load i32, ptr %1, align 1              ; 2 uses
+  %.val6 = load i32, ptr %1, align 1              ; 3 uses
   %i.cd = mul i32 %.val6, -1640531535
   %i.ce = lshr i32 %i.cd, %i.al
   %i.cf = zext i32 %i.ce to i64
@@ -375,8 +375,7 @@ bb.o:                                             ; preds = %ZSTD_count.exit.thr
 
 .loopexit.i.us32:                                 ; preds = %.lr.ph21.split.split.us
   %.247.val.i.us33 = load i32, ptr %i.eg, align 1, !tbaa !42
-  %.251.val.i.us34 = load i32, ptr %1, align 1, !tbaa !42
-  %i.em = icmp eq i32 %.247.val.i.us33, %.251.val.i.us34
+  %i.em = icmp eq i32 %.247.val.i.us33, %.val6
   %spec.select.idx = select i1 %i.em, i64 4, i64 0 ; 2 uses
   %spec.select = getelementptr inbounds nuw i8, ptr %1, i64 %spec.select.idx ; 5 uses
   %spec.select57 = getelementptr inbounds nuw i8, ptr %i.eg, i64 %spec.select.idx ; 4 uses
@@ -647,12 +646,14 @@ bb.b:                                             ; preds = %.split
 
 .split15.us:                                      ; preds = %.lr.ph.prol.loopexit, %.lr.ph, %.split, %bb.b, %.split.us
   store i32 %i.m, ptr %i.aj, align 4, !tbaa !38
-  %.val6 = load i64, ptr %1, align 1, !tbaa !43
+  %.val6 = load i64, ptr %1, align 1              ; 3 uses
   %i.ca = mul i64 %.val6, -3523014627271114752
   %i.cb = lshr i64 %i.ca, %i.am
   %i.cc = getelementptr inbounds nuw [4 x i8], ptr %i.af, i64 %i.cb
   %.0148.i17 = load i32, ptr %i.cc, align 4, !tbaa !42 ; 4 uses
   %.not = icmp ult i32 %.0148.i17, %i.x
+  %4 = trunc i64 %.val6 to i16
+  %5 = trunc i64 %.val6 to i32
   br i1 %.not, label %ZSTD_HcFindBestMatch.exit, label %.lr.ph21
 
 .lr.ph21:                                         ; preds = %.split15.us
@@ -815,8 +816,7 @@ bb.o:                                             ; preds = %ZSTD_count.exit.thr
 
 .loopexit.i.us32:                                 ; preds = %.lr.ph21.split.split.us
   %.247.val.i.us33 = load i32, ptr %i.eb, align 1, !tbaa !42
-  %.251.val.i.us34 = load i32, ptr %1, align 1, !tbaa !42
-  %i.eh = icmp eq i32 %.247.val.i.us33, %.251.val.i.us34
+  %i.eh = icmp eq i32 %.247.val.i.us33, %5
   %spec.select.idx = select i1 %i.eh, i64 4, i64 0 ; 2 uses
   %spec.select = getelementptr inbounds nuw i8, ptr %1, i64 %spec.select.idx ; 5 uses
   %spec.select57 = getelementptr inbounds nuw i8, ptr %i.eb, i64 %spec.select.idx ; 4 uses
@@ -902,8 +902,7 @@ bb.v:                                             ; preds = %.lr.ph21.split.spli
 
 bb.w:                                             ; preds = %.loopexit.i
   %.348.val.i = load i16, ptr %i.ff, align 1, !tbaa !57
-  %.352.val.i = load i16, ptr %1, align 1, !tbaa !57
-  %i.fl = icmp eq i16 %.348.val.i, %.352.val.i
+  %i.fl = icmp eq i16 %.348.val.i, %4
   %spec.select58.idx = select i1 %i.fl, i64 2, i64 0 ; 2 uses
   %spec.select58 = getelementptr inbounds nuw i8, ptr %1, i64 %spec.select58.idx
   %spec.select59 = getelementptr inbounds nuw i8, ptr %i.ff, i64 %spec.select58.idx
@@ -1088,12 +1087,14 @@ bb.b:                                             ; preds = %.split
 
 .split15.us:                                      ; preds = %.lr.ph.prol.loopexit, %.lr.ph, %.split, %bb.b, %.split.us
   store i32 %i.m, ptr %i.aj, align 4, !tbaa !38
-  %.val6 = load i64, ptr %1, align 1, !tbaa !43
+  %.val6 = load i64, ptr %1, align 1              ; 3 uses
   %i.ca = mul i64 %.val6, -3523014627193847808
   %i.cb = lshr i64 %i.ca, %i.am
   %i.cc = getelementptr inbounds nuw [4 x i8], ptr %i.af, i64 %i.cb
   %.0148.i17 = load i32, ptr %i.cc, align 4, !tbaa !42 ; 4 uses
   %.not = icmp ult i32 %.0148.i17, %i.x
+  %4 = trunc i64 %.val6 to i16
+  %5 = trunc i64 %.val6 to i32
   br i1 %.not, label %ZSTD_HcFindBestMatch.exit, label %.lr.ph21
 
 .lr.ph21:                                         ; preds = %.split15.us
@@ -1256,8 +1257,7 @@ bb.o:                                             ; preds = %ZSTD_count.exit.thr
 
 .loopexit.i.us32:                                 ; preds = %.lr.ph21.split.split.us
   %.247.val.i.us33 = load i32, ptr %i.eb, align 1, !tbaa !42
-  %.251.val.i.us34 = load i32, ptr %1, align 1, !tbaa !42
-  %i.eh = icmp eq i32 %.247.val.i.us33, %.251.val.i.us34
+  %i.eh = icmp eq i32 %.247.val.i.us33, %5
   %spec.select.idx = select i1 %i.eh, i64 4, i64 0 ; 2 uses
   %spec.select = getelementptr inbounds nuw i8, ptr %1, i64 %spec.select.idx ; 5 uses
   %spec.select57 = getelementptr inbounds nuw i8, ptr %i.eb, i64 %spec.select.idx ; 4 uses
@@ -1343,8 +1343,7 @@ bb.v:                                             ; preds = %.lr.ph21.split.spli
 
 bb.w:                                             ; preds = %.loopexit.i
   %.348.val.i = load i16, ptr %i.ff, align 1, !tbaa !57
-  %.352.val.i = load i16, ptr %1, align 1, !tbaa !57
-  %i.fl = icmp eq i16 %.348.val.i, %.352.val.i
+  %i.fl = icmp eq i16 %.348.val.i, %4
   %spec.select58.idx = select i1 %i.fl, i64 2, i64 0 ; 2 uses
   %spec.select58 = getelementptr inbounds nuw i8, ptr %1, i64 %spec.select58.idx
   %spec.select59 = getelementptr inbounds nuw i8, ptr %i.ff, i64 %spec.select58.idx
@@ -1747,7 +1746,7 @@ bb.b:                                             ; preds = %.split
 
 .split17.us:                                      ; preds = %.lr.ph.prol.loopexit, %.lr.ph, %.split, %bb.b, %.split.us
   store i32 %i.t, ptr %i.aq, align 4, !tbaa !38
-  %.val8 = load i64, ptr %1, align 1, !tbaa !43
+  %.val8 = load i64, ptr %1, align 1              ; 2 uses
   %i.ch = mul i64 %.val8, -3523014627271114752
   %i.ci = lshr i64 %i.ch, %i.at
   %i.cj = getelementptr inbounds nuw [4 x i8], ptr %i.am, i64 %i.ci
@@ -1756,6 +1755,7 @@ bb.b:                                             ; preds = %.split
   br i1 %.not, label %ZSTD_HcFindBestMatch.exit, label %.lr.ph23
 
 .lr.ph23:                                         ; preds = %.split17.us
+  %4 = trunc i64 %.val8 to i32
   %i.ck = getelementptr inbounds i8, ptr %2, i64 -7 ; 2 uses
   %i.cl = icmp ult ptr %1, %i.ck
   %i.cm = getelementptr inbounds i8, ptr %2, i64 -3
@@ -1765,6 +1765,7 @@ bb.b:                                             ; preds = %.split
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph23, %bb.t
+  %.val = phi i32 [ %4, %.lr.ph23 ], [ %.val32, %bb.t ] ; 5 uses
   %.0148.i22 = phi i32 [ %.0148.i19, %.lr.ph23 ], [ %.0148.i, %bb.t ] ; 5 uses
   %.0151.i21 = phi i64 [ 3, %.lr.ph23 ], [ %.1152.i, %bb.t ] ; 6 uses
   %.0155.i20 = phi i32 [ %i.ai, %.lr.ph23 ], [ %i.ei, %bb.t ]
@@ -1788,8 +1789,9 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e
   %.val60.i = load i64, ptr %i.cr, align 1, !tbaa !43 ; 2 uses
-  %.val.i = load i64, ptr %1, align 1, !tbaa !43  ; 2 uses
+  %.val.i = load i64, ptr %1, align 1             ; 3 uses
   %.not.i9 = icmp eq i64 %.val60.i, %.val.i
+  %5 = trunc i64 %.val.i to i32                   ; 3 uses
   br i1 %.not.i9, label %.preheader.i, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
@@ -1822,6 +1824,7 @@ bb.h:                                             ; preds = %.preheader.i
   br label %ZSTD_count.exit
 
 .loopexit.i:                                      ; preds = %.preheader.i, %bb.e
+  %.val30 = phi i32 [ %.val, %bb.e ], [ %5, %.preheader.i ]
   %.251.i = phi ptr [ %1, %bb.e ], [ %.049.i, %.preheader.i ] ; 5 uses
   %.247.i = phi ptr [ %i.cr, %bb.e ], [ %.045.i, %.preheader.i ] ; 4 uses
   %i.dh = icmp ult ptr %.251.i, %i.cm
@@ -1877,9 +1880,8 @@ bb.p:                                             ; preds = %bb.o, %bb.n
 
 bb.q:                                             ; preds = %bb.c
   %i.dv = getelementptr inbounds nuw i8, ptr %i.k, i64 %i.cq ; 2 uses
-  %.val4 = load i32, ptr %i.dv, align 1, !tbaa !42
-  %.val.a = load i32, ptr %1, align 1, !tbaa !42
-  %i.dw = icmp eq i32 %.val4, %.val.a
+  %.val.a = load i32, ptr %i.dv, align 1, !tbaa !42
+  %i.dw = icmp eq i32 %.val.a, %.val
   br i1 %i.dw, label %bb.r, label %ZSTD_count.exit.thread
 
 bb.r:                                             ; preds = %bb.q
@@ -1889,6 +1891,7 @@ bb.r:                                             ; preds = %bb.q
   br label %ZSTD_count.exit
 
 ZSTD_count.exit:                                  ; preds = %bb.p, %.thread63.i, %bb.g, %bb.r
+  %.val33 = phi i32 [ %.val30, %bb.p ], [ %5, %bb.g ], [ %.val, %bb.r ], [ %5, %.thread63.i ] ; 2 uses
   %.2.i = phi i64 [ %i.du, %bb.p ], [ %i.cz, %bb.g ], [ %i.dz, %bb.r ], [ %i.dg, %.thread63.i ] ; 4 uses
   %i.ea = icmp ugt i64 %.2.i, %.0151.i21
   br i1 %i.ea, label %bb.s, label %ZSTD_count.exit.thread
@@ -1902,6 +1905,7 @@ bb.s:                                             ; preds = %ZSTD_count.exit
   br i1 %i.ee, label %ZSTD_HcFindBestMatch.exit, label %ZSTD_count.exit.thread
 
 ZSTD_count.exit.thread:                           ; preds = %bb.q, %bb.d, %bb.s, %ZSTD_count.exit
+  %.val32 = phi i32 [ %.val33, %bb.s ], [ %.val33, %ZSTD_count.exit ], [ %.val, %bb.d ], [ %.val, %bb.q ]
   %.1152.i = phi i64 [ %.2.i, %bb.s ], [ %.0151.i21, %ZSTD_count.exit ], [ %.0151.i21, %bb.d ], [ %.0151.i21, %bb.q ] ; 3 uses
   %.not160.i = icmp ugt i32 %.0148.i22, %i.af
   br i1 %.not160.i, label %bb.t, label %ZSTD_HcFindBestMatch.exit
@@ -2059,7 +2063,7 @@ bb.b:                                             ; preds = %.split
 
 .split17.us:                                      ; preds = %.lr.ph.prol.loopexit, %.lr.ph, %.split, %bb.b, %.split.us
   store i32 %i.t, ptr %i.aq, align 4, !tbaa !38
-  %.val8 = load i64, ptr %1, align 1, !tbaa !43
+  %.val8 = load i64, ptr %1, align 1              ; 2 uses
   %i.ch = mul i64 %.val8, -3523014627193847808
   %i.ci = lshr i64 %i.ch, %i.at
   %i.cj = getelementptr inbounds nuw [4 x i8], ptr %i.am, i64 %i.ci
@@ -2068,6 +2072,7 @@ bb.b:                                             ; preds = %.split
   br i1 %.not, label %ZSTD_HcFindBestMatch.exit, label %.lr.ph23
 
 .lr.ph23:                                         ; preds = %.split17.us
+  %4 = trunc i64 %.val8 to i32
   %i.ck = getelementptr inbounds i8, ptr %2, i64 -7 ; 2 uses
   %i.cl = icmp ult ptr %1, %i.ck
   %i.cm = getelementptr inbounds i8, ptr %2, i64 -3
@@ -2077,6 +2082,7 @@ bb.b:                                             ; preds = %.split
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph23, %bb.t
+  %.val = phi i32 [ %4, %.lr.ph23 ], [ %.val32, %bb.t ] ; 5 uses
   %.0148.i22 = phi i32 [ %.0148.i19, %.lr.ph23 ], [ %.0148.i, %bb.t ] ; 5 uses
   %.0151.i21 = phi i64 [ 3, %.lr.ph23 ], [ %.1152.i, %bb.t ] ; 6 uses
   %.0155.i20 = phi i32 [ %i.ai, %.lr.ph23 ], [ %i.ei, %bb.t ]
@@ -2100,8 +2106,9 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e
   %.val60.i = load i64, ptr %i.cr, align 1, !tbaa !43 ; 2 uses
-  %.val.i = load i64, ptr %1, align 1, !tbaa !43  ; 2 uses
+  %.val.i = load i64, ptr %1, align 1             ; 3 uses
   %.not.i9 = icmp eq i64 %.val60.i, %.val.i
+  %5 = trunc i64 %.val.i to i32                   ; 3 uses
   br i1 %.not.i9, label %.preheader.i, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
@@ -2134,6 +2141,7 @@ bb.h:                                             ; preds = %.preheader.i
   br label %ZSTD_count.exit
 
 .loopexit.i:                                      ; preds = %.preheader.i, %bb.e
+  %.val30 = phi i32 [ %.val, %bb.e ], [ %5, %.preheader.i ]
   %.251.i = phi ptr [ %1, %bb.e ], [ %.049.i, %.preheader.i ] ; 5 uses
   %.247.i = phi ptr [ %i.cr, %bb.e ], [ %.045.i, %.preheader.i ] ; 4 uses
   %i.dh = icmp ult ptr %.251.i, %i.cm
@@ -2189,9 +2197,8 @@ bb.p:                                             ; preds = %bb.o, %bb.n
 
 bb.q:                                             ; preds = %bb.c
   %i.dv = getelementptr inbounds nuw i8, ptr %i.k, i64 %i.cq ; 2 uses
-  %.val4 = load i32, ptr %i.dv, align 1, !tbaa !42
-  %.val.a = load i32, ptr %1, align 1, !tbaa !42
-  %i.dw = icmp eq i32 %.val4, %.val.a
+  %.val.a = load i32, ptr %i.dv, align 1, !tbaa !42
+  %i.dw = icmp eq i32 %.val.a, %.val
   br i1 %i.dw, label %bb.r, label %ZSTD_count.exit.thread
 
 bb.r:                                             ; preds = %bb.q
@@ -2201,6 +2208,7 @@ bb.r:                                             ; preds = %bb.q
   br label %ZSTD_count.exit
 
 ZSTD_count.exit:                                  ; preds = %bb.p, %.thread63.i, %bb.g, %bb.r
+  %.val33 = phi i32 [ %.val30, %bb.p ], [ %5, %bb.g ], [ %.val, %bb.r ], [ %5, %.thread63.i ] ; 2 uses
   %.2.i = phi i64 [ %i.du, %bb.p ], [ %i.cz, %bb.g ], [ %i.dz, %bb.r ], [ %i.dg, %.thread63.i ] ; 4 uses
   %i.ea = icmp ugt i64 %.2.i, %.0151.i21
   br i1 %i.ea, label %bb.s, label %ZSTD_count.exit.thread
@@ -2214,6 +2222,7 @@ bb.s:                                             ; preds = %ZSTD_count.exit
   br i1 %i.ee, label %ZSTD_HcFindBestMatch.exit, label %ZSTD_count.exit.thread
 
 ZSTD_count.exit.thread:                           ; preds = %bb.q, %bb.d, %bb.s, %ZSTD_count.exit
+  %.val32 = phi i32 [ %.val33, %bb.s ], [ %.val33, %ZSTD_count.exit ], [ %.val, %bb.d ], [ %.val, %bb.q ]
   %.1152.i = phi i64 [ %.2.i, %bb.s ], [ %.0151.i21, %ZSTD_count.exit ], [ %.0151.i21, %bb.d ], [ %.0151.i21, %bb.q ] ; 3 uses
   %.not160.i = icmp ugt i32 %.0148.i22, %i.af
   br i1 %.not160.i, label %bb.t, label %ZSTD_HcFindBestMatch.exit
@@ -2616,12 +2625,13 @@ bb.b:                                             ; preds = %.split
 
 .split31.us:                                      ; preds = %.lr.ph.prol.loopexit, %.lr.ph, %.split, %bb.b, %.split.us
   store i32 %i.q, ptr %i.ap, align 4, !tbaa !38
-  %.val9 = load i64, ptr %1, align 1, !tbaa !43
+  %.val9 = load i64, ptr %1, align 1              ; 2 uses
   %i.cg = mul i64 %.val9, -3523014627271114752
   %i.ch = lshr i64 %i.cg, %i.as
   %i.ci = getelementptr inbounds nuw [4 x i8], ptr %i.al, i64 %i.ch
   %.0148.i33 = load i32, ptr %i.ci, align 4, !tbaa !42 ; 3 uses
   %.not = icmp ult i32 %.0148.i33, %i.ab
+  %4 = trunc i64 %.val9 to i32
   br i1 %.not, label %.thread, label %.lr.ph37
 
 .lr.ph37:                                         ; preds = %.split31.us
@@ -2787,8 +2797,7 @@ bb.p:                                             ; preds = %.lr.ph37.split, %bb
 
 bb.q:                                             ; preds = %.loopexit.i
   %.247.val.i = load i32, ptr %i.eh, align 1, !tbaa !42
-  %.251.val.i = load i32, ptr %1, align 1, !tbaa !42
-  %i.en = icmp eq i32 %.247.val.i, %.251.val.i
+  %i.en = icmp eq i32 %.247.val.i, %4
   %spec.select.idx = select i1 %i.en, i64 4, i64 0 ; 2 uses
   %spec.select = getelementptr inbounds nuw i8, ptr %1, i64 %spec.select.idx
   %spec.select58 = getelementptr inbounds nuw i8, ptr %i.eh, i64 %spec.select.idx
@@ -3080,12 +3089,13 @@ bb.b:                                             ; preds = %.split
 
 .split31.us:                                      ; preds = %.lr.ph.prol.loopexit, %.lr.ph, %.split, %bb.b, %.split.us
   store i32 %i.q, ptr %i.ap, align 4, !tbaa !38
-  %.val9 = load i64, ptr %1, align 1, !tbaa !43
+  %.val9 = load i64, ptr %1, align 1              ; 2 uses
   %i.cg = mul i64 %.val9, -3523014627193847808
   %i.ch = lshr i64 %i.cg, %i.as
   %i.ci = getelementptr inbounds nuw [4 x i8], ptr %i.al, i64 %i.ch
   %.0148.i33 = load i32, ptr %i.ci, align 4, !tbaa !42 ; 3 uses
   %.not = icmp ult i32 %.0148.i33, %i.ab
+  %4 = trunc i64 %.val9 to i32
   br i1 %.not, label %.thread, label %.lr.ph37
 
 .lr.ph37:                                         ; preds = %.split31.us
@@ -3251,8 +3261,7 @@ bb.p:                                             ; preds = %.lr.ph37.split, %bb
 
 bb.q:                                             ; preds = %.loopexit.i
   %.247.val.i = load i32, ptr %i.eh, align 1, !tbaa !42
-  %.251.val.i = load i32, ptr %1, align 1, !tbaa !42
-  %i.en = icmp eq i32 %.247.val.i, %.251.val.i
+  %i.en = icmp eq i32 %.247.val.i, %4
   %spec.select.idx = select i1 %i.en, i64 4, i64 0 ; 2 uses
   %spec.select = getelementptr inbounds nuw i8, ptr %1, i64 %spec.select.idx
   %spec.select58 = getelementptr inbounds nuw i8, ptr %i.eh, i64 %spec.select.idx

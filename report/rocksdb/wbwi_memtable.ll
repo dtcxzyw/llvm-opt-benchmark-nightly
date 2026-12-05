@@ -204,7 +204,7 @@ bb.j:                                             ; preds = %._crit_edge, %bb.h,
 
 bb.k:                                             ; preds = %bb.j
   %i.ds = load i64, ptr %i.b, align 8, !tbaa !315, !noalias !359 ; 7 uses
-  %i.dt = load i64, ptr %i.e, align 8, !tbaa !318, !noalias !359 ; 4 uses
+  %i.dt = load i64, ptr %i.e, align 8, !tbaa !318, !noalias !359 ; 5 uses
   %i.du = icmp ult i64 %i.ds, %i.dt
   br i1 %i.du, label %.lr.ph.i.i16, label %_ZNK7rocksdb15MultiGetContext5Range5beginEv.exit20
 
@@ -284,6 +284,7 @@ _ZNK7rocksdb15MultiGetContext5Range5beginEv.exit20: ; preds = %scalar.ph168, %ve
   br label %.loopexit
 
 bb.m:                                             ; preds = %.lr.ph81, %_ZN7rocksdb15MultiGetContext5Range8IteratorppEv.exit
+  %6 = phi i64 [ %i.dt, %.lr.ph81 ], [ %7, %_ZN7rocksdb15MultiGetContext5Range8IteratorppEv.exit ]
   %.sroa.6.080 = phi i64 [ %storemerge.lcssa.i.i15, %.lr.ph81 ], [ %.lcssa.i, %_ZN7rocksdb15MultiGetContext5Range8IteratorppEv.exit ] ; 5 uses
   %i.en = shl nuw i64 1, %.sroa.6.080
   %i.eo = load ptr, ptr %2, align 8, !tbaa !317
@@ -306,12 +307,13 @@ bb.m:                                             ; preds = %.lr.ph81, %_ZN7rock
 
 _ZNKSt14default_deleteIA_KcEclIS0_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS1_EE5valueEvE4typeEPS5_.exit.i.i.i.i.i: ; preds = %bb.m
   tail call void @_ZdaPv(ptr noundef nonnull %i.ey) #26
+  %.pre87 = load i64, ptr %i.e, align 8, !tbaa !318
   br label %_ZN7rocksdb6StatusD2Ev.exit
 
 _ZN7rocksdb6StatusD2Ev.exit:                      ; preds = %_ZNKSt14default_deleteIA_KcEclIS0_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS1_EE5valueEvE4typeEPS5_.exit.i.i.i.i.i, %bb.m
-  %6 = load i64, ptr %i.e, align 8, !tbaa !318    ; 2 uses
+  %7 = phi i64 [ %.pre87, %_ZNKSt14default_deleteIA_KcEclIS0_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS1_EE5valueEvE4typeEPS5_.exit.i.i.i.i.i ], [ %6, %bb.m ] ; 3 uses
   %i.ez = add i64 %.sroa.6.080, 1
-  %umax.i = tail call i64 @llvm.umax.i64(i64 %6, i64 %i.ez) ; 3 uses
+  %umax.i = tail call i64 @llvm.umax.i64(i64 %7, i64 %i.ez) ; 3 uses
   %i.fa = add i64 %umax.i, -1                     ; 2 uses
   %exitcond84.not119 = icmp eq i64 %.sroa.6.080, %i.fa
   br i1 %exitcond84.not119, label %_ZN7rocksdb15MultiGetContext5Range8IteratorppEv.exit, label %.lr.ph120.preheader
@@ -343,7 +345,7 @@ bb.n:                                             ; preds = %.lr.ph120
 
 _ZN7rocksdb15MultiGetContext5Range8IteratorppEv.exit: ; preds = %bb.n, %._ZN7rocksdb15MultiGetContext5Range8IteratorppEv.exit_crit_edge122, %_ZN7rocksdb6StatusD2Ev.exit
   %.lcssa.i = phi i64 [ %umax.i, %_ZN7rocksdb6StatusD2Ev.exit ], [ %i.fj, %._ZN7rocksdb15MultiGetContext5Range8IteratorppEv.exit_crit_edge122 ], [ %umax.i, %bb.n ] ; 2 uses
-  %.not74 = icmp eq i64 %.lcssa.i, %6
+  %.not74 = icmp eq i64 %.lcssa.i, %7
   br i1 %.not74, label %.critedge, label %bb.m, !llvm.loop !311
 
 bb.o:                                             ; preds = %bb.e, %bb.j

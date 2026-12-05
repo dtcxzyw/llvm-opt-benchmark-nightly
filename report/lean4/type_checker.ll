@@ -204,9 +204,9 @@ _ZNSt4pairIN4lean4exprES1_ED2Ev.exit:             ; preds = %_ZN4lean10object_re
   call void @llvm.experimental.noalias.scope.decl(metadata !299)
   store i8 1, ptr %0, align 8, !tbaa !54, !alias.scope !299
   %i.cx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.cy = load ptr, ptr %4, align 8, !tbaa !16, !noalias !299 ; 5 uses
+  %i.cy = load ptr, ptr %4, align 8, !tbaa !16, !noalias !299 ; 8 uses
   store ptr %i.cy, ptr %i.cx, align 8, !tbaa !16, !alias.scope !299
-  %i.cz = ptrtoint ptr %i.cy to i64
+  %i.cz = ptrtoint ptr %i.cy to i64               ; 4 uses
   %i.da = and i64 %i.cz, 1
   %.not.i.i.i.i.i.i38 = icmp eq i64 %i.da, 0
   br i1 %.not.i.i.i.i.i.i38, label %bb.ak, label %_ZN4lean9some_exprERKNS_4exprE.exit41
@@ -227,12 +227,14 @@ bb.am:                                            ; preds = %bb.ak
 
 bb.an:                                            ; preds = %bb.am
   %i.dd = atomicrmw add ptr %i.cy, i32 -1 monotonic, align 4, !noalias !299 ; 0 uses
+  %.pre = load ptr, ptr %4, align 8, !tbaa !16    ; 2 uses
+  %.pre71 = ptrtoint ptr %.pre to i64
   br label %_ZN4lean9some_exprERKNS_4exprE.exit41
 
 _ZN4lean9some_exprERKNS_4exprE.exit41:            ; preds = %bb.an, %bb.am, %bb.al, %_ZNSt4pairIN4lean4exprES1_ED2Ev.exit
-  %7 = load ptr, ptr %4, align 8, !tbaa !16       ; 4 uses
-  %8 = ptrtoint ptr %7 to i64
-  %i.de = and i64 %8, 1
+  %.pre-phi = phi i64 [ %.pre71, %bb.an ], [ %i.cz, %bb.am ], [ %i.cz, %bb.al ], [ %i.cz, %_ZNSt4pairIN4lean4exprES1_ED2Ev.exit ]
+  %7 = phi ptr [ %.pre, %bb.an ], [ %i.cy, %bb.am ], [ %i.cy, %bb.al ], [ %i.cy, %_ZNSt4pairIN4lean4exprES1_ED2Ev.exit ] ; 3 uses
+  %i.de = and i64 %.pre-phi, 1
   %.not.i.i.i = icmp eq i64 %i.de, 0
   br i1 %.not.i.i.i, label %bb.ao, label %_ZN4lean10object_refD2Ev.exit
 
@@ -635,7 +637,7 @@ bb.a:
   %4 = alloca %"struct.std::pair.40", align 8     ; 8 uses
   %5 = alloca %"struct.std::pair.40", align 8     ; 8 uses
   %6 = alloca %"struct.std::pair.40", align 8     ; 8 uses
-  %i.a = load ptr, ptr %1, align 8, !tbaa !16     ; 10 uses
+  %i.a = load ptr, ptr %1, align 8, !tbaa !16     ; 12 uses
   %i.b = getelementptr i8, ptr %i.a, i64 4
   %.val.i.i = load i32, ptr %i.b, align 4
   %i.c = lshr i32 %.val.i.i, 13
@@ -645,7 +647,7 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %i.e, i64 %i.f
   %i.h = load i64, ptr %i.g, align 8, !tbaa !49
   %i.i = trunc i64 %i.h to i32                    ; 2 uses
-  %i.j = load ptr, ptr %2, align 8, !tbaa !16     ; 8 uses
+  %i.j = load ptr, ptr %2, align 8, !tbaa !16     ; 10 uses
   %i.k = getelementptr i8, ptr %i.j, i64 4
   %.val.i.i29 = load i32, ptr %i.k, align 4
   %i.l = lshr i32 %.val.i.i29, 13
@@ -681,25 +683,26 @@ bb.d:                                             ; preds = %bb.b
 
 bb.e:                                             ; preds = %bb.d
   %i.y = atomicrmw add ptr %i.a, i32 -1 monotonic, align 4, !noalias !426 ; 0 uses
+  %.pre85 = load ptr, ptr %2, align 8, !tbaa !16, !noalias !426
   br label %_ZN4lean4exprC2ERKS0_.exit.i.i.i
 
 _ZN4lean4exprC2ERKS0_.exit.i.i.i:                 ; preds = %bb.e, %bb.d, %bb.c
-  %7 = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
-  %8 = load ptr, ptr %2, align 8, !tbaa !16, !noalias !426 ; 5 uses
-  store ptr %8, ptr %7, align 8, !tbaa !16, !alias.scope !426
-  %i.z = ptrtoint ptr %8 to i64
+  %7 = phi ptr [ %.pre85, %bb.e ], [ %i.j, %bb.d ], [ %i.j, %bb.c ] ; 5 uses
+  %8 = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
+  store ptr %7, ptr %8, align 8, !tbaa !16, !alias.scope !426
+  %i.z = ptrtoint ptr %7 to i64
   %i.aa = and i64 %i.z, 1
   %.not.i.i.i.i4.i.i.i = icmp eq i64 %i.aa, 0
   br i1 %.not.i.i.i.i4.i.i.i, label %bb.f, label %_ZN4lean7mk_pairINS_4exprES1_EESt4pairIT_T0_ERKS3_RKS4_.exit
 
 bb.f:                                             ; preds = %_ZN4lean4exprC2ERKS0_.exit.i.i.i
-  %.val.i.i.i.i.i5.i.i.i = load i32, ptr %8, align 4, !tbaa !18, !noalias !426 ; 3 uses
+  %.val.i.i.i.i.i5.i.i.i = load i32, ptr %7, align 4, !tbaa !18, !noalias !426 ; 3 uses
   %i.ab = icmp sgt i32 %.val.i.i.i.i.i5.i.i.i, 0
   br i1 %i.ab, label %bb.g, label %bb.h, !prof !19
 
 bb.g:                                             ; preds = %bb.f
   %i.ac = add nuw i32 %.val.i.i.i.i.i5.i.i.i, 1
-  store i32 %i.ac, ptr %8, align 4, !tbaa !18, !noalias !426
+  store i32 %i.ac, ptr %7, align 4, !tbaa !18, !noalias !426
   br label %_ZN4lean7mk_pairINS_4exprES1_EESt4pairIT_T0_ERKS3_RKS4_.exit
 
 bb.h:                                             ; preds = %bb.f
@@ -707,7 +710,7 @@ bb.h:                                             ; preds = %bb.f
   br i1 %.not.i.i.i.i.i6.i.i.i, label %_ZN4lean7mk_pairINS_4exprES1_EESt4pairIT_T0_ERKS3_RKS4_.exit, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %i.ad = atomicrmw add ptr %8, i32 -1 monotonic, align 4, !noalias !426 ; 0 uses
+  %i.ad = atomicrmw add ptr %7, i32 -1 monotonic, align 4, !noalias !426 ; 0 uses
   br label %_ZN4lean7mk_pairINS_4exprES1_EESt4pairIT_T0_ERKS3_RKS4_.exit
 
 _ZN4lean7mk_pairINS_4exprES1_EESt4pairIT_T0_ERKS3_RKS4_.exit: ; preds = %_ZN4lean4exprC2ERKS0_.exit.i.i.i, %bb.g, %bb.h, %bb.i
@@ -716,7 +719,7 @@ _ZN4lean7mk_pairINS_4exprES1_EESt4pairIT_T0_ERKS3_RKS4_.exit: ; preds = %_ZN4lea
 
 _ZNSt13unordered_setISt4pairIN4lean4exprES2_ENS1_14expr_pair_hashENS1_12expr_pair_eqE16mi_stl_allocatorIS3_EE4findERKS3_.exit: ; preds = %_ZN4lean7mk_pairINS_4exprES1_EESt4pairIT_T0_ERKS3_RKS4_.exit
   %i.af = icmp ne ptr %i.ae, null
-  %i.ag = load ptr, ptr %7, align 8, !tbaa !16    ; 4 uses
+  %i.ag = load ptr, ptr %8, align 8, !tbaa !16    ; 4 uses
   %i.ah = ptrtoint ptr %i.ag to i64
   %i.ai = and i64 %i.ah, 1
   %.not.i.i.i.i = icmp eq i64 %i.ai, 0
@@ -817,25 +820,26 @@ bb.x:                                             ; preds = %bb.v
 
 bb.y:                                             ; preds = %bb.x
   %i.bd = atomicrmw add ptr %i.j, i32 -1 monotonic, align 4, !noalias !429 ; 0 uses
+  %.pre84 = load ptr, ptr %1, align 8, !tbaa !16, !noalias !429
   br label %_ZN4lean4exprC2ERKS0_.exit.i.i.i33
 
 _ZN4lean4exprC2ERKS0_.exit.i.i.i33:               ; preds = %bb.y, %bb.x, %bb.w
-  %9 = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
-  %10 = load ptr, ptr %1, align 8, !tbaa !16, !noalias !429 ; 5 uses
-  store ptr %10, ptr %9, align 8, !tbaa !16, !alias.scope !429
-  %i.be = ptrtoint ptr %10 to i64
+  %9 = phi ptr [ %.pre84, %bb.y ], [ %i.a, %bb.x ], [ %i.a, %bb.w ] ; 5 uses
+  %10 = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
+  store ptr %9, ptr %10, align 8, !tbaa !16, !alias.scope !429
+  %i.be = ptrtoint ptr %9 to i64
   %i.bf = and i64 %i.be, 1
   %.not.i.i.i.i4.i.i.i34 = icmp eq i64 %i.bf, 0
   br i1 %.not.i.i.i.i4.i.i.i34, label %bb.z, label %_ZN4lean7mk_pairINS_4exprES1_EESt4pairIT_T0_ERKS3_RKS4_.exit39
 
 bb.z:                                             ; preds = %_ZN4lean4exprC2ERKS0_.exit.i.i.i33
-  %.val.i.i.i.i.i5.i.i.i35 = load i32, ptr %10, align 4, !tbaa !18, !noalias !429 ; 3 uses
+  %.val.i.i.i.i.i5.i.i.i35 = load i32, ptr %9, align 4, !tbaa !18, !noalias !429 ; 3 uses
   %i.bg = icmp sgt i32 %.val.i.i.i.i.i5.i.i.i35, 0
   br i1 %i.bg, label %bb.aa, label %bb.ab, !prof !19
 
 bb.aa:                                            ; preds = %bb.z
   %i.bh = add nuw i32 %.val.i.i.i.i.i5.i.i.i35, 1
-  store i32 %i.bh, ptr %10, align 4, !tbaa !18, !noalias !429
+  store i32 %i.bh, ptr %9, align 4, !tbaa !18, !noalias !429
   br label %_ZN4lean7mk_pairINS_4exprES1_EESt4pairIT_T0_ERKS3_RKS4_.exit39
 
 bb.ab:                                            ; preds = %bb.z
@@ -843,7 +847,7 @@ bb.ab:                                            ; preds = %bb.z
   br i1 %.not.i.i.i.i.i6.i.i.i36, label %_ZN4lean7mk_pairINS_4exprES1_EESt4pairIT_T0_ERKS3_RKS4_.exit39, label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab
-  %i.bi = atomicrmw add ptr %10, i32 -1 monotonic, align 4, !noalias !429 ; 0 uses
+  %i.bi = atomicrmw add ptr %9, i32 -1 monotonic, align 4, !noalias !429 ; 0 uses
   br label %_ZN4lean7mk_pairINS_4exprES1_EESt4pairIT_T0_ERKS3_RKS4_.exit39
 
 _ZN4lean7mk_pairINS_4exprES1_EESt4pairIT_T0_ERKS3_RKS4_.exit39: ; preds = %_ZN4lean4exprC2ERKS0_.exit.i.i.i33, %bb.aa, %bb.ab, %bb.ac
@@ -852,7 +856,7 @@ _ZN4lean7mk_pairINS_4exprES1_EESt4pairIT_T0_ERKS3_RKS4_.exit39: ; preds = %_ZN4l
 
 _ZNSt13unordered_setISt4pairIN4lean4exprES2_ENS1_14expr_pair_hashENS1_12expr_pair_eqE16mi_stl_allocatorIS3_EE4findERKS3_.exit40: ; preds = %_ZN4lean7mk_pairINS_4exprES1_EESt4pairIT_T0_ERKS3_RKS4_.exit39
   %i.bk = icmp ne ptr %i.bj, null
-  %i.bl = load ptr, ptr %9, align 8, !tbaa !16    ; 4 uses
+  %i.bl = load ptr, ptr %10, align 8, !tbaa !16   ; 4 uses
   %i.bm = ptrtoint ptr %i.bl to i64
   %i.bn = and i64 %i.bm, 1
   %.not.i.i.i.i41 = icmp eq i64 %i.bn, 0

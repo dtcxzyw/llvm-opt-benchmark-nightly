@@ -202,17 +202,17 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %5, i64 24
   %i.b = getelementptr inbounds nuw i8, ptr %4, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %5, i8 0, i64 24, i1 false)
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !42
-  store ptr %i.c, ptr %i.a, align 8, !tbaa !42
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !43
+  store ptr %i.c, ptr %i.a, align 8, !tbaa !43
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !43   ; 2 uses
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !44   ; 2 uses
   %.not.i.i.not.i = icmp eq ptr %i.e, null
   br i1 %.not.i.i.not.i, label %_ZNSt8functionIFSt10unique_ptrIN3gmx25ICommandLineOptionsModuleESt14default_deleteIS2_EEvEEC2EOS7_.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %5, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull align 8 dereferenceable(32) %4, i64 16, i1 false), !tbaa.struct !45
-  store ptr %i.e, ptr %i.f, align 8, !tbaa !43
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull align 8 dereferenceable(32) %4, i64 16, i1 false), !tbaa.struct !46
+  store ptr %i.e, ptr %i.f, align 8, !tbaa !44
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false)
   br label %_ZNSt8functionIFSt10unique_ptrIN3gmx25ICommandLineOptionsModuleESt14default_deleteIS2_EEvEEC2EOS7_.exit
 
@@ -222,13 +222,13 @@ _ZNSt8functionIFSt10unique_ptrIN3gmx25ICommandLineOptionsModuleESt14default_dele
 
 bb.c:                                             ; preds = %_ZNSt8functionIFSt10unique_ptrIN3gmx25ICommandLineOptionsModuleESt14default_deleteIS2_EEvEEC2EOS7_.exit
   %i.h = getelementptr inbounds nuw i8, ptr %5, i64 16
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !43   ; 2 uses
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !44   ; 2 uses
   %.not.i = icmp eq ptr %i.i, null
   br i1 %.not.i, label %_ZNSt14_Function_baseD2Ev.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.j = invoke noundef zeroext i1 %i.i(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull align 8 dereferenceable(32) %5, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.e ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.e, !inline_history !40 ; 0 uses
 
 bb.e:                                             ; preds = %bb.d
   %i.k = landingpad { ptr, i32 }
@@ -244,13 +244,13 @@ bb.f:                                             ; preds = %_ZNSt8functionIFSt1
   %i.m = landingpad { ptr, i32 }
           cleanup
   %i.n = getelementptr inbounds nuw i8, ptr %5, i64 16
-  %i.o = load ptr, ptr %i.n, align 8, !tbaa !43   ; 2 uses
+  %i.o = load ptr, ptr %i.n, align 8, !tbaa !44   ; 2 uses
   %.not.i5 = icmp eq ptr %i.o, null
   br i1 %.not.i5, label %_ZNSt14_Function_baseD2Ev.exit6, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
   %i.p = invoke noundef zeroext i1 %i.o(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull align 8 dereferenceable(32) %5, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit6 unwind label %bb.h ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit6 unwind label %bb.h, !inline_history !40 ; 0 uses
 
 bb.h:                                             ; preds = %bb.g
   %i.q = landingpad { ptr, i32 }
@@ -355,10 +355,11 @@ attributes #21 = { builtin allocsize(0) }
 !37 = !{!36, !36, i64 0}
 !38 = distinct !{null, null, null}
 !39 = distinct !{ptr @_ZN3gmx22finalizeForCommandLineEv, null, null, null}
-!40 = !{!"_ZTSSt14_Function_base", !5, i64 0, !9, i64 16}
-!41 = !{!"_ZTSSt8functionIFSt10unique_ptrIN3gmx25ICommandLineOptionsModuleESt14default_deleteIS2_EEvEE", !40, i64 0, !9, i64 24}
-!42 = !{!41, !9, i64 24}
-!43 = !{!40, !9, i64 16}
-!44 = !{!5, !5, i64 0}
-!45 = !{i64 0, i64 16, !44}
+!40 = distinct !{null}
+!41 = !{!"_ZTSSt14_Function_base", !5, i64 0, !9, i64 16}
+!42 = !{!"_ZTSSt8functionIFSt10unique_ptrIN3gmx25ICommandLineOptionsModuleESt14default_deleteIS2_EEvEE", !41, i64 0, !9, i64 24}
+!43 = !{!42, !9, i64 24}
+!44 = !{!41, !9, i64 16}
+!45 = !{!5, !5, i64 0}
+!46 = !{i64 0, i64 16, !45}
 end_hunk_0

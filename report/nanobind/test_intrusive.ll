@@ -202,7 +202,7 @@ _ZN8nanobind3refI4TestEC2EPS1_.exit.i:            ; preds = %bb.c, %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 16
   %i.h = load ptr, ptr %i.g, align 8
   %i.i = invoke noundef i32 %i.h(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i32 noundef 1) #18
-          to label %bb.d unwind label %bb.f
+          to label %bb.d unwind label %bb.f, !inline_history !85
 
 bb.d:                                             ; preds = %_ZN8nanobind3refI4TestEC2EPS1_.exit.i
   %i.j = getelementptr inbounds nuw i8, ptr %i.d, i64 8
@@ -213,7 +213,7 @@ bb.e:                                             ; preds = %bb.d
   %i.l = load ptr, ptr %i.d, align 8, !tbaa !25
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 8
   %i.n = load ptr, ptr %i.m, align 8
-  call void %i.n(ptr noundef nonnull align 8 dereferenceable(16) %i.d) #17, !inline_history !85
+  call void %i.n(ptr noundef nonnull align 8 dereferenceable(16) %i.d) #17, !inline_history !86
   br label %"_ZZL37nanobind_test_intrusive_ext_exec_implN8nanobind7module_EENK3$_2clEP4Test.exit"
 
 bb.f:                                             ; preds = %_ZN8nanobind3refI4TestEC2EPS1_.exit.i
@@ -227,7 +227,7 @@ bb.g:                                             ; preds = %bb.f
   %i.r = load ptr, ptr %i.d, align 8, !tbaa !25
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 8
   %i.t = load ptr, ptr %i.s, align 8
-  call void %i.t(ptr noundef nonnull align 8 dereferenceable(16) %i.d) #17, !inline_history !85
+  call void %i.t(ptr noundef nonnull align 8 dereferenceable(16) %i.d) #17, !inline_history !86
   br label %_ZN8nanobind3refI4TestED2Ev.exit4.i
 
 _ZN8nanobind3refI4TestED2Ev.exit4.i:              ; preds = %bb.g, %bb.f
@@ -268,7 +268,7 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   %i.f = load ptr, ptr %i.e, align 8
   %i.g = invoke noundef i32 %i.f(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i32 noundef 2) #18
-          to label %"_ZZL37nanobind_test_intrusive_ext_exec_implN8nanobind7module_EENK3$_3clENS_3refI4TestEE.exit" unwind label %bb.e, !inline_history !86
+          to label %"_ZZL37nanobind_test_intrusive_ext_exec_implN8nanobind7module_EENK3$_3clENS_3refI4TestEE.exit" unwind label %bb.e, !inline_history !87
 
 "_ZZL37nanobind_test_intrusive_ext_exec_implN8nanobind7module_EENK3$_3clENS_3refI4TestEE.exit": ; preds = %bb.b
   %i.h = sext i32 %i.g to i64
@@ -385,7 +385,7 @@ bb.e:                                             ; preds = %bb.d
   %i.h = load ptr, ptr %i.e, align 8, !tbaa !25
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 8
   %i.j = load ptr, ptr %i.i, align 8
-  call void %i.j(ptr noundef nonnull align 8 dereferenceable(16) %i.e) #17, !inline_history !87
+  call void %i.j(ptr noundef nonnull align 8 dereferenceable(16) %i.e) #17, !inline_history !88
   br label %_ZN8nanobind3refI4TestED2Ev.exit
 
 _ZN8nanobind3refI4TestED2Ev.exit:                 ; preds = %bb.e, %bb.d, %_ZN8nanobind3refI4TestEC2EPS1_.exit
@@ -413,7 +413,7 @@ bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %i.e = load ptr, ptr %i.d, align 8
   %i.f = invoke noundef i32 %i.e(ptr noundef nonnull align 8 dereferenceable(16) %.val, i32 noundef 3) #18
-          to label %"_ZZL37nanobind_test_intrusive_ext_exec_implN8nanobind7module_EENK3$_4clERKNS_3refI4TestEE.exit" unwind label %bb.d, !inline_history !88
+          to label %"_ZZL37nanobind_test_intrusive_ext_exec_implN8nanobind7module_EENK3$_4clERKNS_3refI4TestEE.exit" unwind label %bb.d, !inline_history !89
 
 "_ZZL37nanobind_test_intrusive_ext_exec_implN8nanobind7module_EENK3$_4clERKNS_3refI4TestEE.exit": ; preds = %bb.b
   %i.g = sext i32 %i.f to i64
@@ -600,8 +600,9 @@ attributes #24 = { noreturn }
 !82 = distinct !{null}
 !83 = distinct !{null}
 !84 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!85 = distinct !{null, null, null}
-!86 = distinct !{null}
-!87 = distinct !{null, null}
-!88 = distinct !{null}
+!85 = distinct !{null}
+!86 = distinct !{null, null, null}
+!87 = distinct !{null}
+!88 = distinct !{null, null}
+!89 = distinct !{null}
 end_hunk_0

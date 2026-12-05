@@ -202,7 +202,7 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 120
   %i.h = load ptr, ptr %i.g, align 8
   %i.i = invoke noundef zeroext i1 %i.h(ptr noundef nonnull align 8 dereferenceable(8) %i.d, ptr noundef %1, ptr noundef nonnull align 8 dereferenceable(16) %3)
-          to label %bb.b unwind label %bb.e
+          to label %bb.b unwind label %bb.e, !inline_history !46
 
 bb.b:                                             ; preds = %bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %3, i64 8
@@ -304,7 +304,7 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 128
   %i.h = load ptr, ptr %i.g, align 8
   %i.i = invoke noundef zeroext i1 %i.h(ptr noundef nonnull align 8 dereferenceable(8) %i.d, ptr noundef %1, ptr noundef nonnull align 8 dereferenceable(16) %3)
-          to label %bb.b unwind label %bb.e
+          to label %bb.b unwind label %bb.e, !inline_history !48
 
 bb.b:                                             ; preds = %bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %3, i64 8
@@ -322,7 +322,7 @@ bb.d:                                             ; preds = %bb.c
   %i.o = load ptr, ptr %i.k, align 8, !tbaa !17
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 16
   %i.q = load ptr, ptr %i.p, align 8
-  call void %i.q(ptr noundef nonnull align 8 dereferenceable(24) %i.k) #15, !inline_history !46
+  call void %i.q(ptr noundef nonnull align 8 dereferenceable(24) %i.k) #15, !inline_history !47
   call void @_ZNSt3__119__shared_weak_count14__release_weakEv(ptr noundef nonnull align 8 dereferenceable(24) %i.k) #15
   br label %_ZN16AdobeXMPCore_Int28IDOMImplementationRegistry_I18RegisterSerializerEPKcPN12AdobeXMPCore23IClientDOMSerializer_v1E.exit
 
@@ -620,5 +620,7 @@ attributes #17 = { noreturn nounwind }
 !43 = distinct !{null}
 !44 = !{!33, !32, i64 0}
 !45 = distinct !{ptr @_ZN16AdobeXMPCore_Int28IDOMImplementationRegistry_I14RegisterParserEPKcPN12AdobeXMPCore19IClientDOMParser_v1E, ptr @_ZNSt3__110shared_ptrIKN12AdobeXMPCore13IDOMParser_v1EED2B8ne180100Ev, null, null}
-!46 = distinct !{ptr @_ZN16AdobeXMPCore_Int28IDOMImplementationRegistry_I18RegisterSerializerEPKcPN12AdobeXMPCore23IClientDOMSerializer_v1E, ptr @_ZNSt3__110shared_ptrIKN12AdobeXMPCore17IDOMSerializer_v1EED2B8ne180100Ev, null, null}
+!46 = !{ptr @_ZN16AdobeXMPCore_Int28IDOMImplementationRegistry_I14RegisterParserEPKcPN12AdobeXMPCore19IClientDOMParser_v1E}
+!47 = distinct !{ptr @_ZN16AdobeXMPCore_Int28IDOMImplementationRegistry_I18RegisterSerializerEPKcPN12AdobeXMPCore23IClientDOMSerializer_v1E, ptr @_ZNSt3__110shared_ptrIKN12AdobeXMPCore17IDOMSerializer_v1EED2B8ne180100Ev, null, null}
+!48 = !{ptr @_ZN16AdobeXMPCore_Int28IDOMImplementationRegistry_I18RegisterSerializerEPKcPN12AdobeXMPCore23IClientDOMSerializer_v1E}
 end_hunk_0

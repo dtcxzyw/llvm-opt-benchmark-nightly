@@ -205,10 +205,11 @@ bb.cd:                                            ; preds = %bb.cb
   %i.lr = call i64 @av_gettime_relative() #13
   %i.ls = getelementptr inbounds nuw i8, ptr %i.lh, i64 64
   store i64 %i.lr, ptr %i.ls, align 8, !tbaa !226
-  %i.lt = load i64, ptr %i.ke, align 4, !tbaa !29
+  %i.lt = load i64, ptr %i.ke, align 4, !tbaa !29 ; 2 uses
   store i64 %i.lt, ptr %i.kh, align 8, !tbaa !29
   %i.lu = load i32, ptr %i.dl, align 4, !tbaa !78
   %i.lv = icmp eq i32 %i.lu, 1
+  %5 = trunc i64 %i.lt to i32
   br i1 %i.lv, label %bb.ce, label %bb.cq
 
 bb.ce:                                            ; preds = %bb.cd
@@ -239,6 +240,7 @@ bb.cf:                                            ; preds = %bb.ce
 
 bb.cg:                                            ; preds = %bb.cf
   call void (ptr, i32, ptr, ...) @av_log(ptr noundef nonnull %0, i32 noundef 24, ptr noundef nonnull @.str.39, i32 noundef %i.mb, i32 noundef %i.ma) #13
+  %.pre177.i = load i32, ptr %i.kh, align 8, !tbaa !243
   br label %bb.ci
 
 bb.ch:                                            ; preds = %bb.cf
@@ -247,24 +249,24 @@ bb.ch:                                            ; preds = %bb.cf
   br label %bb.ci
 
 bb.ci:                                            ; preds = %bb.ch, %bb.cg
-  %.sroa.8.0.i.i.i.a = phi i32 [ 28224000, %bb.cg ], [ %i.ml, %bb.ch ] ; 5 uses
-  %5 = load i32, ptr %i.kh, align 8, !tbaa !243
-  %i.mm = icmp eq i32 %5, 1
+  %.sroa.8.0.i.i.i.a = phi i32 [ %.pre177.i, %bb.cg ], [ %5, %bb.ch ]
+  %.sroa.8.0.i.i.i = phi i32 [ 28224000, %bb.cg ], [ %i.ml, %bb.ch ] ; 5 uses
+  %i.mm = icmp eq i32 %.sroa.8.0.i.i.i.a, 1
   br i1 %i.mm, label %bb.cj, label %bb.cl
 
 bb.cj:                                            ; preds = %bb.ci
   %i.mn = load i32, ptr %i.ko, align 4, !tbaa !244 ; 3 uses
-  %i.mo = icmp sgt i32 %i.mn, %.sroa.8.0.i.i.i.a
+  %i.mo = icmp sgt i32 %i.mn, %.sroa.8.0.i.i.i
   br i1 %i.mo, label %bb.ck, label %bb.cl
 
 bb.ck:                                            ; preds = %bb.cj
-  %i.mp = srem i32 %i.mn, %.sroa.8.0.i.i.i.a
+  %i.mp = srem i32 %i.mn, %.sroa.8.0.i.i.i
   %.not50.i.i.i = icmp eq i32 %i.mp, 0
-  %spec.select.i.i.i = select i1 %.not50.i.i.i, i32 %i.mn, i32 %.sroa.8.0.i.i.i.a
+  %spec.select.i.i.i = select i1 %.not50.i.i.i, i32 %i.mn, i32 %.sroa.8.0.i.i.i
   br label %bb.cl
 
 bb.cl:                                            ; preds = %bb.ck, %bb.cj, %bb.ci
-  %.sroa.8.1.i.i.i = phi i32 [ %spec.select.i.i.i, %bb.ck ], [ %.sroa.8.0.i.i.i.a, %bb.ci ], [ %.sroa.8.0.i.i.i.a, %bb.cj ] ; 2 uses
+  %.sroa.8.1.i.i.i = phi i32 [ %spec.select.i.i.i, %bb.ck ], [ %.sroa.8.0.i.i.i, %bb.ci ], [ %.sroa.8.0.i.i.i, %bb.cj ] ; 2 uses
   %i.mq = load i64, ptr %i.az, align 8, !tbaa !43 ; 2 uses
   %.not51.i.i.i = icmp eq i64 %i.mq, -9223372036854775808
   %.pre.i.i.i = load i64, ptr %i.bc, align 8      ; 2 uses

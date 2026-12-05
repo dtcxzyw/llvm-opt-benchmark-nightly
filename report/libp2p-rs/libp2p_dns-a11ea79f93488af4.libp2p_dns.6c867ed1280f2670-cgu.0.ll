@@ -174,17 +174,17 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val2) ]
   invoke void %i.i(ptr noundef nonnull %.val2)
-          to label %bb.e unwind label %bb.f
+          to label %bb.e unwind label %bb.f, !inline_history !23
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %i.j = getelementptr inbounds nuw i8, ptr %.val3, i64 8
-  %i.k = load i64, ptr %i.j, align 8, !range !23, !invariant.load !6 ; 2 uses
+  %i.k = load i64, ptr %i.j, align 8, !range !24, !invariant.load !6 ; 2 uses
   %i.l = icmp eq i64 %i.k, 0
   br i1 %i.l, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECs9jG2ha9joJM_10libp2p_dns.exit, label %_RNvXs1_NtCsexYYUdYSQU6_5alloc5allocNtB5_6GlobalNtNtCskKLDkoKarTP_4core5alloc9Allocator10deallocate.exit.i.i
 
 _RNvXs1_NtCsexYYUdYSQU6_5alloc5allocNtB5_6GlobalNtNtCskKLDkoKarTP_4core5alloc9Allocator10deallocate.exit.i.i: ; preds = %bb.e
   %i.m = getelementptr inbounds nuw i8, ptr %.val3, i64 16
-  %i.n = load i64, ptr %i.m, align 8, !range !24, !invariant.load !6
+  %i.n = load i64, ptr %i.m, align 8, !range !25, !invariant.load !6
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val2) ]
   tail call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val2, i64 noundef %i.k, i64 noundef range(i64 1, -9223372036854775807) %i.n) #17
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECs9jG2ha9joJM_10libp2p_dns.exit
@@ -193,13 +193,13 @@ bb.f:                                             ; preds = %bb.d
   %i.o = landingpad { ptr, i32 }
           cleanup
   %i.p = getelementptr inbounds nuw i8, ptr %.val3, i64 8
-  %i.q = load i64, ptr %i.p, align 8, !range !23, !invariant.load !6 ; 2 uses
+  %i.q = load i64, ptr %i.p, align 8, !range !24, !invariant.load !6 ; 2 uses
   %i.r = icmp eq i64 %i.q, 0
   br i1 %i.r, label %_RNvXs8_NtCsexYYUdYSQU6_5alloc5boxedINtB5_3BoxDNtNtCskKLDkoKarTP_4core5error5ErrorNtNtBM_6marker4SendNtB1j_4SyncEL_ENtNtNtBM_3ops4drop4Drop4dropCs9jG2ha9joJM_10libp2p_dns.exit5.i, label %_RNvXs1_NtCsexYYUdYSQU6_5alloc5allocNtB5_6GlobalNtNtCskKLDkoKarTP_4core5alloc9Allocator10deallocate.exit.i4.i
 
 _RNvXs1_NtCsexYYUdYSQU6_5alloc5allocNtB5_6GlobalNtNtCskKLDkoKarTP_4core5alloc9Allocator10deallocate.exit.i4.i: ; preds = %bb.f
   %i.s = getelementptr inbounds nuw i8, ptr %.val3, i64 16
-  %i.t = load i64, ptr %i.s, align 8, !range !24, !invariant.load !6
+  %i.t = load i64, ptr %i.s, align 8, !range !25, !invariant.load !6
   tail call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val2, i64 noundef %i.q, i64 noundef range(i64 1, -9223372036854775807) %i.t) #17
   br label %_RNvXs8_NtCsexYYUdYSQU6_5alloc5boxedINtB5_3BoxDNtNtCskKLDkoKarTP_4core5error5ErrorNtNtBM_6marker4SendNtB1j_4SyncEL_ENtNtNtBM_3ops4drop4Drop4dropCs9jG2ha9joJM_10libp2p_dns.exit5.i
 
@@ -213,7 +213,7 @@ bb.a:
   %i.a = alloca [32 x i8], align 16               ; 5 uses
   %i.b = alloca [24 x i8], align 8                ; 4 uses
   call void @_RNvNtNtCskKLDkoKarTP_4core3str8converts9from_utf8(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.b, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef %2)
-  %i.c = load i64, ptr %i.b, align 8, !range !25, !noundef !6
+  %i.c = load i64, ptr %i.b, align 8, !range !26, !noundef !6
   %i.d = trunc nuw i64 %i.c to i1
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
   br i1 %i.d, label %bb.b, label %bb.c
@@ -279,21 +279,21 @@ define internal noundef zeroext i1 @_RNvXs1g_NtCskKLDkoKarTP_4core3fmtRINtNtB8_6
 bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 4 uses
   %i.b = load ptr, ptr %0, align 8, !nonnull !6, !noundef !6 ; 2 uses
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !29)
-  %i.c = load i8, ptr %i.b, align 1, !range !30, !alias.scope !29, !noundef !6
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !30)
+  %i.c = load i8, ptr %i.b, align 1, !range !31, !alias.scope !30, !noundef !6
   %i.d = trunc nuw i8 %i.c to i1
   br i1 %i.d, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 1
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !31
-  store ptr %i.e, ptr %i.a, align 8, !noalias !31
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !32
+  store ptr %i.e, ptr %i.a, align 8, !noalias !32
   %i.f = call noundef zeroext i1 @_RNvMsa_NtCskKLDkoKarTP_4core3fmtNtB5_9Formatter25debug_tuple_field1_finish(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @42, i64 noundef 4, ptr noundef nonnull %i.a, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @41)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !31
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !32
   br label %_RNvXsR_NtCskKLDkoKarTP_4core6optionINtB5_6OptionhENtNtB7_3fmt5Debug3fmtCs9jG2ha9joJM_10libp2p_dns.exit
 
 bb.c:                                             ; preds = %bb.a
-  %i.g = tail call noundef zeroext i1 @_RNvMsa_NtCskKLDkoKarTP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @40, i64 noundef 4), !noalias !29
+  %i.g = tail call noundef zeroext i1 @_RNvMsa_NtCskKLDkoKarTP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @40, i64 noundef 4), !noalias !30
   br label %_RNvXsR_NtCskKLDkoKarTP_4core6optionINtB5_6OptionhENtNtB7_3fmt5Debug3fmtCs9jG2ha9joJM_10libp2p_dns.exit
 
 _RNvXsR_NtCskKLDkoKarTP_4core6optionINtB5_6OptionhENtNtB7_3fmt5Debug3fmtCs9jG2ha9joJM_10libp2p_dns.exit: ; preds = %bb.b, %bb.c
@@ -309,8 +309,8 @@ bb.a:
   %i.b = getelementptr i8, ptr %i.a, i64 8
   %.val1 = load ptr, ptr %i.b, align 8, !nonnull !6, !align !7, !noundef !6
   %i.c = getelementptr inbounds nuw i8, ptr %.val1, i64 24
-  %i.d = load ptr, ptr %i.c, align 8, !invariant.load !6, !noalias !35, !nonnull !6
-  %i.e = tail call noundef zeroext i1 %i.d(ptr noundef nonnull %.val, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1) #22, !inline_history !34
+  %i.d = load ptr, ptr %i.c, align 8, !invariant.load !6, !noalias !36, !nonnull !6
+  %i.e = tail call noundef zeroext i1 %i.d(ptr noundef nonnull %.val, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1) #22, !inline_history !35
   ret i1 %i.e
 }
 
@@ -330,7 +330,7 @@ bb.a:
 define internal noundef zeroext i1 @_RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtCsfPnYm3bSk7z_15unsigned_varint6decode5ErrorNtB6_5Debug3fmtCs9jG2ha9joJM_10libp2p_dns(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(8) %0, ptr noalias nofree noundef align 8 dereferenceable(24) %1) unnamed_addr #1 {
 switch.lookup:
   %i.a = load ptr, ptr %0, align 8, !nonnull !6, !noundef !6
-  %.val = load i8, ptr %i.a, align 1, !range !36, !noundef !6 ; 2 uses
+  %.val = load i8, ptr %i.a, align 1, !range !37, !noundef !6 ; 2 uses
   %i.b = zext nneg i8 %.val to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtCsfPnYm3bSk7z_15unsigned_varint6decode5ErrorNtB6_5Debug3fmtCs9jG2ha9joJM_10libp2p_dns, i64 %i.b
   %switch.load = load i8, ptr %switch.gep, align 1
@@ -347,7 +347,7 @@ define internal noundef zeroext i1 @_RNvXs1g_NtCskKLDkoKarTP_4core3fmtRhNtB6_5De
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !nonnull !6, !noundef !6 ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.c = load i32, ptr %i.b, align 8, !alias.scope !39, !noundef !6 ; 2 uses
+  %i.c = load i32, ptr %i.b, align 8, !alias.scope !40, !noundef !6 ; 2 uses
   %i.d = and i32 %i.c, 33554432
   %.not.i = icmp eq i32 %i.d, 0
   br i1 %.not.i, label %bb.b, label %bb.c
@@ -377,9 +377,9 @@ _RNvXsU_NtNtCskKLDkoKarTP_4core3fmt3numhNtB7_5Debug3fmt.exit: ; preds = %bb.c, %
 ; Function Attrs: nonlazybind uwtable
 define internal noundef zeroext i1 @_RNvXs1g_NtCskKLDkoKarTP_4core3fmtRmNtB6_5Debug3fmtCs9jG2ha9joJM_10libp2p_dns(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(8) %0, ptr noalias nofree noundef align 8 dereferenceable(24) %1) unnamed_addr #1 {
 bb.a:
-  %i.a = load ptr, ptr %0, align 8, !nonnull !6, !align !42, !noundef !6 ; 3 uses
+  %i.a = load ptr, ptr %0, align 8, !nonnull !6, !align !43, !noundef !6 ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.c = load i32, ptr %i.b, align 8, !alias.scope !43, !noundef !6 ; 2 uses
+  %i.c = load i32, ptr %i.b, align 8, !alias.scope !44, !noundef !6 ; 2 uses
   %i.d = and i32 %i.c, 33554432
   %.not.i = icmp eq i32 %i.d, 0
   br i1 %.not.i, label %bb.b, label %bb.c
@@ -560,12 +560,12 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: read) uwtable
 define internal { ptr, ptr } @_RNvYNtNtCsbli3iz7XG76_9multiaddr6errors5ErrorNtNtCskKLDkoKarTP_4core5error5Error5causeCs9jG2ha9joJM_10libp2p_dns(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(24) %0) unnamed_addr #7 {
 bb.a:
-  %i.a = load i64, ptr %0, align 8, !range !5, !alias.scope !46, !noundef !6
+  %i.a = load i64, ptr %0, align 8, !range !5, !alias.scope !47, !noundef !6
   %i.b = icmp eq i64 %i.a, -9223372036854775804   ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.d = load ptr, ptr %i.c, align 8, !alias.scope !46, !nonnull !6
+  %i.d = load ptr, ptr %i.c, align 8, !alias.scope !47, !nonnull !6
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.f = load ptr, ptr %i.e, align 8, !alias.scope !46, !nonnull !6, !align !7
+  %i.f = load ptr, ptr %i.e, align 8, !alias.scope !47, !nonnull !6, !align !7
   %.sroa.3.0.i = select i1 %i.b, ptr %i.f, ptr undef
   %.sroa.0.0.i = select i1 %i.b, ptr %i.d, ptr null
   %i.g = insertvalue { ptr, ptr } poison, ptr %.sroa.0.0.i, 0
@@ -763,28 +763,29 @@ attributes #22 = { inlinehint }
 !20 = distinct !{!20, i1 true, !"_RNvMNtCsexYYUdYSQU6_5alloc5boxedINtB2_3BoxNtNtNtCskKLDkoKarTP_4core3str5error9Utf8ErrorE3newCs9jG2ha9joJM_10libp2p_dns"}
 !21 = distinct !{!21, !20, !"_RNvMNtCsexYYUdYSQU6_5alloc5boxedINtB2_3BoxNtNtNtCskKLDkoKarTP_4core3str5error9Utf8ErrorE3newCs9jG2ha9joJM_10libp2p_dns: argument 0"}
 !22 = !{!21, !19, !17}
-!23 = !{i64 0, i64 -9223372036854775808}
-!24 = !{i64 1, i64 536870913}
-!25 = !{i64 0, i64 2}
-!26 = distinct !{!26, i1 true, !"_RNvXsR_NtCskKLDkoKarTP_4core6optionINtB5_6OptionhENtNtB7_3fmt5Debug3fmtCs9jG2ha9joJM_10libp2p_dns"}
-!27 = distinct !{!27, !26, !"_RNvXsR_NtCskKLDkoKarTP_4core6optionINtB5_6OptionhENtNtB7_3fmt5Debug3fmtCs9jG2ha9joJM_10libp2p_dns: argument 0"}
-!28 = distinct !{!28, !26, !"_RNvXsR_NtCskKLDkoKarTP_4core6optionINtB5_6OptionhENtNtB7_3fmt5Debug3fmtCs9jG2ha9joJM_10libp2p_dns: argument 1"}
-!29 = !{!27}
-!30 = !{i8 0, i8 2}
-!31 = !{!27, !28}
-!32 = distinct !{!32, i1 true, !"_RNvXsn_NtCsexYYUdYSQU6_5alloc5boxedINtB5_3BoxDNtNtCskKLDkoKarTP_4core5error5ErrorNtNtBM_6marker4SendNtB1j_4SyncEL_ENtNtBM_3fmt5Debug3fmtCs9jG2ha9joJM_10libp2p_dns"}
-!33 = distinct !{!33, !32, !"_RNvXsn_NtCsexYYUdYSQU6_5alloc5boxedINtB5_3BoxDNtNtCskKLDkoKarTP_4core5error5ErrorNtNtBM_6marker4SendNtB1j_4SyncEL_ENtNtBM_3fmt5Debug3fmtCs9jG2ha9joJM_10libp2p_dns: argument 0"}
-!34 = distinct !{null}
-!35 = !{!33}
-!36 = !{i8 0, i8 3}
-!37 = distinct !{!37, i1 true, !"_RNvXsU_NtNtCskKLDkoKarTP_4core3fmt3numhNtB7_5Debug3fmt"}
-!38 = distinct !{!38, !37, !"_RNvXsU_NtNtCskKLDkoKarTP_4core3fmt3numhNtB7_5Debug3fmt: argument 1"}
-!39 = !{!38}
-!40 = distinct !{!40, i1 true, !"_RNvXsW_NtNtCskKLDkoKarTP_4core3fmt3nummNtB7_5Debug3fmt"}
-!41 = distinct !{!41, !40, !"_RNvXsW_NtNtCskKLDkoKarTP_4core3fmt3nummNtB7_5Debug3fmt: argument 1"}
-!42 = !{i64 4}
-!43 = !{!41}
-!44 = distinct !{!44, i1 true, !"_RNvXs_NtCsbli3iz7XG76_9multiaddr6errorsNtB4_5ErrorNtNtCskKLDkoKarTP_4core5error5Error6source"}
-!45 = distinct !{!45, !44, !"_RNvXs_NtCsbli3iz7XG76_9multiaddr6errorsNtB4_5ErrorNtNtCskKLDkoKarTP_4core5error5Error6source: argument 0"}
-!46 = !{!45}
+!23 = distinct !{null}
+!24 = !{i64 0, i64 -9223372036854775808}
+!25 = !{i64 1, i64 536870913}
+!26 = !{i64 0, i64 2}
+!27 = distinct !{!27, i1 true, !"_RNvXsR_NtCskKLDkoKarTP_4core6optionINtB5_6OptionhENtNtB7_3fmt5Debug3fmtCs9jG2ha9joJM_10libp2p_dns"}
+!28 = distinct !{!28, !27, !"_RNvXsR_NtCskKLDkoKarTP_4core6optionINtB5_6OptionhENtNtB7_3fmt5Debug3fmtCs9jG2ha9joJM_10libp2p_dns: argument 0"}
+!29 = distinct !{!29, !27, !"_RNvXsR_NtCskKLDkoKarTP_4core6optionINtB5_6OptionhENtNtB7_3fmt5Debug3fmtCs9jG2ha9joJM_10libp2p_dns: argument 1"}
+!30 = !{!28}
+!31 = !{i8 0, i8 2}
+!32 = !{!28, !29}
+!33 = distinct !{!33, i1 true, !"_RNvXsn_NtCsexYYUdYSQU6_5alloc5boxedINtB5_3BoxDNtNtCskKLDkoKarTP_4core5error5ErrorNtNtBM_6marker4SendNtB1j_4SyncEL_ENtNtBM_3fmt5Debug3fmtCs9jG2ha9joJM_10libp2p_dns"}
+!34 = distinct !{!34, !33, !"_RNvXsn_NtCsexYYUdYSQU6_5alloc5boxedINtB5_3BoxDNtNtCskKLDkoKarTP_4core5error5ErrorNtNtBM_6marker4SendNtB1j_4SyncEL_ENtNtBM_3fmt5Debug3fmtCs9jG2ha9joJM_10libp2p_dns: argument 0"}
+!35 = distinct !{null}
+!36 = !{!34}
+!37 = !{i8 0, i8 3}
+!38 = distinct !{!38, i1 true, !"_RNvXsU_NtNtCskKLDkoKarTP_4core3fmt3numhNtB7_5Debug3fmt"}
+!39 = distinct !{!39, !38, !"_RNvXsU_NtNtCskKLDkoKarTP_4core3fmt3numhNtB7_5Debug3fmt: argument 1"}
+!40 = !{!39}
+!41 = distinct !{!41, i1 true, !"_RNvXsW_NtNtCskKLDkoKarTP_4core3fmt3nummNtB7_5Debug3fmt"}
+!42 = distinct !{!42, !41, !"_RNvXsW_NtNtCskKLDkoKarTP_4core3fmt3nummNtB7_5Debug3fmt: argument 1"}
+!43 = !{i64 4}
+!44 = !{!42}
+!45 = distinct !{!45, i1 true, !"_RNvXs_NtCsbli3iz7XG76_9multiaddr6errorsNtB4_5ErrorNtNtCskKLDkoKarTP_4core5error5Error6source"}
+!46 = distinct !{!46, !45, !"_RNvXs_NtCsbli3iz7XG76_9multiaddr6errorsNtB4_5ErrorNtNtCskKLDkoKarTP_4core5error5Error6source: argument 0"}
+!47 = !{!46}
 end_hunk_0
