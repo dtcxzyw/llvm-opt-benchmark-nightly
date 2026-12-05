@@ -205,6 +205,18 @@ bb.l:                                             ; preds = %bb.k
   call void @_RNvNtCs3oUPovFnLWP_4core9panicking16panic_in_cleanup() #54, !noalias !52053
   unreachable
 
+7:                                                ; preds = %._crit_edge.i.i.i
+  %8 = getelementptr i8, ptr %.pre.pre.i.i.i, i64 -8
+  %.val.i.i.i.us.i.i.i = load i64, ptr %8, align 8, !noalias !52059, !noundef !39
+  br label %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orjNCNvMBL_INtBL_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgE8capacity0ECs7tN9tvpkfrg_12typst_layout.exit.i.i.us.i.i.i
+
+_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orjNCNvMBL_INtBL_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgE8capacity0ECs7tN9tvpkfrg_12typst_layout.exit.i.i.us.i.i.i: ; preds = %._crit_edge.i.i.i, %7
+  %.sroa.02.0.i.i.i.us.i.i.i = phi i64 [ %.val.i.i.i.us.i.i.i, %7 ], [ 0, %._crit_edge.i.i.i ]
+  %9 = icmp eq i64 %.pre12.pre.i.i.i, %.sroa.02.0.i.i.i.us.i.i.i
+  %10 = zext i1 %9 to i64
+  invoke fastcc void @_RNvMs_NtCsakL8LGkl72C_4ecow3vecINtB4_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgE7reserveCs7tN9tvpkfrg_12typst_layout(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.e, i64 noundef %10)
+          to label %_RINvMNtNtCsdaEETE4DqmE_13typst_library11foundations4argsNtB3_4Args3newNtNtB5_4dict4DictAB16_j1_ECs7tN9tvpkfrg_12typst_layout.exit.i unwind label %bb.m, !noalias !52060, !inline_history !34
+
 ._crit_edge.i.i.i:                                ; preds = %._crit_edge.i.i.i.i
   %.pre.pre.i.i.i = load ptr, ptr %i.e, align 8, !noalias !52053 ; 2 uses
   %.pre12.pre.i.i.i = load i64, ptr %i.bj, align 8, !noalias !52053
@@ -215,49 +227,37 @@ bb.l:                                             ; preds = %bb.k
   store i64 1, ptr %.sroa.6.sroa.6.0..sroa.6.0..sroa_idx7.sroa_idx.i.i, align 8, !noalias !52052
   %.sroa.6.sroa.7.0..sroa.6.0..sroa_idx7.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   store i64 %i.be, ptr %.sroa.6.sroa.7.0..sroa.6.0..sroa_idx7.sroa_idx.i.i, align 8, !noalias !52052
+  store i64 1, ptr %.sroa.6.0..sroa_idx7.i.i, align 8, !alias.scope !52061, !noalias !52057
   %.sroa.69.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   %.sroa.7.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   %.sroa.810.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 56
   %.sroa.9.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 64
-  store i64 1, ptr %.sroa.6.0..sroa_idx7.i.i, align 8, !alias.scope !52059, !noalias !52057
-  call void @llvm.experimental.noalias.scope.decl(metadata !52060)
-  %i.bm = load i64, ptr %i.g, align 8, !range !51, !noalias !52061, !noundef !39 ; 2 uses
+  call void @llvm.experimental.noalias.scope.decl(metadata !52062)
+  %i.bm = load i64, ptr %i.g, align 8, !range !51, !noalias !52063, !noundef !39 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !52057
   store i64 0, ptr %i.a, align 8, !noalias !52057
   store i64 26, ptr %.sroa.69.0..sroa_idx.i.i.i.i, align 8, !noalias !52057
   store ptr %i.bb, ptr %.sroa.7.0..sroa_idx.i.i.i.i, align 8, !noalias !52057
   store i64 %i.bm, ptr %.sroa.810.0..sroa_idx.i.i.i.i, align 8, !noalias !52057
   store i64 %i.bm, ptr %.sroa.9.0..sroa_idx.i.i.i.i, align 8, !noalias !52057
-  call void @llvm.experimental.noalias.scope.decl(metadata !52062)
+  call void @llvm.experimental.noalias.scope.decl(metadata !52064)
   %.not.i.i.i.i.i.i = icmp eq ptr %.pre.pre.i.i.i, inttoptr (i64 16 to ptr)
-  br i1 %.not.i.i.i.i.i.i, label %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orjNCNvMBL_INtBL_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgE8capacity0ECs7tN9tvpkfrg_12typst_layout.exit.i.i.i.i.i, label %7
+  br i1 %.not.i.i.i.i.i.i, label %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orjNCNvMBL_INtBL_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgE8capacity0ECs7tN9tvpkfrg_12typst_layout.exit.i.i.us.i.i.i, label %7
 
 .body.i.i.i.i:                                    ; preds = %bb.m
   invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters3map3MapINtNtNtB4_5array4iter8IntoIterNtNtNtCsdaEETE4DqmE_13typst_library11foundations4dict4DictKj1_ENCINvMNtB1H_4argsNtB2K_4Args3newB1D_AB1D_B2A_E0EECs7tN9tvpkfrg_12typst_layout(ptr noalias nofree noundef align 8 dereferenceable(32) %i.b) #53
           to label %.body6.i.i.i unwind label %bb.o, !noalias !52057
 
-bb.m:                                             ; preds = %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orjNCNvMBL_INtBL_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgE8capacity0ECs7tN9tvpkfrg_12typst_layout.exit.i.i.i.i.i
+bb.m:                                             ; preds = %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orjNCNvMBL_INtBL_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgE8capacity0ECs7tN9tvpkfrg_12typst_layout.exit.i.i.us.i.i.i
   %i.bn = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgECs7tN9tvpkfrg_12typst_layout(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %i.a) #53
-          to label %.body.i.i.i.i unwind label %bb.n, !noalias !52063, !inline_history !34
-
-7:                                                ; preds = %._crit_edge.i.i.i
-  %8 = getelementptr i8, ptr %.pre.pre.i.i.i, i64 -8
-  %.val.i.i.i.i.i.i = load i64, ptr %8, align 8, !noalias !52064, !noundef !39
-  br label %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orjNCNvMBL_INtBL_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgE8capacity0ECs7tN9tvpkfrg_12typst_layout.exit.i.i.i.i.i
-
-_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orjNCNvMBL_INtBL_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgE8capacity0ECs7tN9tvpkfrg_12typst_layout.exit.i.i.i.i.i: ; preds = %7, %._crit_edge.i.i.i
-  %.sroa.02.0.i.i.i.i.i.i = phi i64 [ %.val.i.i.i.i.i.i, %7 ], [ 0, %._crit_edge.i.i.i ]
-  %9 = icmp eq i64 %.pre12.pre.i.i.i, %.sroa.02.0.i.i.i.i.i.i
-  %10 = zext i1 %9 to i64
-  invoke fastcc void @_RNvMs_NtCsakL8LGkl72C_4ecow3vecINtB4_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgE7reserveCs7tN9tvpkfrg_12typst_layout(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.e, i64 noundef %10)
-          to label %_RINvMNtNtCsdaEETE4DqmE_13typst_library11foundations4argsNtB3_4Args3newNtNtB5_4dict4DictAB16_j1_ECs7tN9tvpkfrg_12typst_layout.exit.i unwind label %bb.m, !noalias !52065, !inline_history !34
+          to label %.body.i.i.i.i unwind label %bb.n, !noalias !52065, !inline_history !34
 
 bb.n:                                             ; preds = %bb.m
   %i.bo = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_RNvNtCs3oUPovFnLWP_4core9panicking16panic_in_cleanup() #54, !noalias !52063, !inline_history !34
+  call void @_RNvNtCs3oUPovFnLWP_4core9panicking16panic_in_cleanup() #54, !noalias !52065, !inline_history !34
   unreachable
 
 bb.o:                                             ; preds = %bb.p, %.body.i.i.i.i
@@ -291,11 +291,11 @@ common.resume.i:                                  ; preds = %bb.w, %bb.t, %.thre
   invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters3map3MapINtNtNtB4_5array4iter8IntoIterNtNtNtCsdaEETE4DqmE_13typst_library11foundations4dict4DictKj1_ENCINvMNtB1H_4argsNtB2K_4Args3newB1D_AB1D_B2A_E0EECs7tN9tvpkfrg_12typst_layout(ptr noalias nofree noundef align 8 dereferenceable(32) %i.f) #53
           to label %common.resume.i unwind label %bb.q, !noalias !52053
 
-_RINvMNtNtCsdaEETE4DqmE_13typst_library11foundations4argsNtB3_4Args3newNtNtB5_4dict4DictAB16_j1_ECs7tN9tvpkfrg_12typst_layout.exit.i: ; preds = %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orjNCNvMBL_INtBL_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgE8capacity0ECs7tN9tvpkfrg_12typst_layout.exit.i.i.i.i.i
+_RINvMNtNtCsdaEETE4DqmE_13typst_library11foundations4argsNtB3_4Args3newNtNtB5_4dict4DictAB16_j1_ECs7tN9tvpkfrg_12typst_layout.exit.i: ; preds = %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orjNCNvMBL_INtBL_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgE8capacity0ECs7tN9tvpkfrg_12typst_layout.exit.i.i.us.i.i.i
   %i.bs = load ptr, ptr %i.e, align 8, !alias.scope !52066, !noalias !52053, !nonnull !39, !noundef !39 ; 2 uses
   %i.bt = load i64, ptr %i.bj, align 8, !alias.scope !52066, !noalias !52053, !noundef !39 ; 2 uses
   %i.bu = getelementptr inbounds nuw [72 x i8], ptr %i.bs, i64 %i.bt
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.bu, ptr noundef nonnull align 8 dereferenceable(72) %i.a, i64 72, i1 false), !noalias !52063
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.bu, ptr noundef nonnull align 8 dereferenceable(72) %i.a, i64 72, i1 false), !noalias !52065
   %i.bv = add i64 %i.bt, 1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !52057
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !52057
@@ -698,18 +698,18 @@ begin_hunk_1_@llvm.fabs.v4f64
 !52030 = distinct !{!52030, i1 true, !"_RINvXsv_NtCsakL8LGkl72C_4ecow3vecINtB6_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgEINtNtNtNtCs3oUPovFnLWP_4core4iter6traits7collect6ExtendBI_E6extendINtNtNtB1L_8adapters3map3MapINtNtNtB1N_5array4iter8IntoIterNtNtBM_4dict4DictKj1_ENCINvMBK_NtBK_4Args3newB3F_AB3F_B3X_E0EECs7tN9tvpkfrg_12typst_layout"}
 !52031 = distinct !{!52031, !52030, !"_RINvXsv_NtCsakL8LGkl72C_4ecow3vecINtB6_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgEINtNtNtNtCs3oUPovFnLWP_4core4iter6traits7collect6ExtendBI_E6extendINtNtNtB1L_8adapters3map3MapINtNtNtB1N_5array4iter8IntoIterNtNtBM_4dict4DictKj1_ENCINvMBK_NtBK_4Args3newB3F_AB3F_B3X_E0EECs7tN9tvpkfrg_12typst_layout: argument 0"}
 !52032 = distinct !{!52032, !52030, !"_RINvXsv_NtCsakL8LGkl72C_4ecow3vecINtB6_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgEINtNtNtNtCs3oUPovFnLWP_4core4iter6traits7collect6ExtendBI_E6extendINtNtNtB1L_8adapters3map3MapINtNtNtB1N_5array4iter8IntoIterNtNtBM_4dict4DictKj1_ENCINvMBK_NtBK_4Args3newB3F_AB3F_B3X_E0EECs7tN9tvpkfrg_12typst_layout: argument 1"}
-!52033 = distinct !{!52033, i1 true, !"_RNvXs0_NtNtNtCs3oUPovFnLWP_4core4iter8adapters3mapINtB5_3MapINtNtNtBb_5array4iter8IntoIterNtNtNtCsdaEETE4DqmE_13typst_library11foundations4dict4DictKj1_ENCINvMNtB1u_4argsNtB2x_4Args3newB1q_AB1q_B2n_E0ENtNtNtB9_6traits8iterator8Iterator4nextCs7tN9tvpkfrg_12typst_layout"}
-!52034 = distinct !{!52034, !52033, !"_RNvXs0_NtNtNtCs3oUPovFnLWP_4core4iter8adapters3mapINtB5_3MapINtNtNtBb_5array4iter8IntoIterNtNtNtCsdaEETE4DqmE_13typst_library11foundations4dict4DictKj1_ENCINvMNtB1u_4argsNtB2x_4Args3newB1q_AB1q_B2n_E0ENtNtNtB9_6traits8iterator8Iterator4nextCs7tN9tvpkfrg_12typst_layout: argument 1"}
-!52035 = distinct !{!52035, i1 true, !"_RNvXs3_NtNtCs3oUPovFnLWP_4core5array4iterINtB5_8IntoIterNtNtNtCsdaEETE4DqmE_13typst_library11foundations4dict4DictKj1_ENtNtNtNtB9_4iter6traits8iterator8Iterator4nextCs7tN9tvpkfrg_12typst_layout"}
-!52036 = distinct !{!52036, !52035, !"_RNvXs3_NtNtCs3oUPovFnLWP_4core5array4iterINtB5_8IntoIterNtNtNtCsdaEETE4DqmE_13typst_library11foundations4dict4DictKj1_ENtNtNtNtB9_4iter6traits8iterator8Iterator4nextCs7tN9tvpkfrg_12typst_layout: argument 0"}
-!52037 = distinct !{!52037, i1 true, !"_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtNtCsdaEETE4DqmE_13typst_library11foundations4dict4DictEE4nextCs7tN9tvpkfrg_12typst_layout"}
-!52038 = distinct !{!52038, !52037, !"_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtNtCsdaEETE4DqmE_13typst_library11foundations4dict4DictEE4nextCs7tN9tvpkfrg_12typst_layout: argument 0"}
-!52039 = distinct !{!52039, !52033, !"_RNvXs0_NtNtNtCs3oUPovFnLWP_4core4iter8adapters3mapINtB5_3MapINtNtNtBb_5array4iter8IntoIterNtNtNtCsdaEETE4DqmE_13typst_library11foundations4dict4DictKj1_ENCINvMNtB1u_4argsNtB2x_4Args3newB1q_AB1q_B2n_E0ENtNtNtB9_6traits8iterator8Iterator4nextCs7tN9tvpkfrg_12typst_layout: argument 0"}
-!52040 = distinct !{!52040, i1 true, !"_RNCINvMNtNtCsdaEETE4DqmE_13typst_library11foundations4argsNtB5_4Args3newNtNtB7_4dict4DictAB18_j1_E0Cs7tN9tvpkfrg_12typst_layout"}
-!52041 = distinct !{!52041, !52040, !"_RNCINvMNtNtCsdaEETE4DqmE_13typst_library11foundations4argsNtB5_4Args3newNtNtB7_4dict4DictAB18_j1_E0Cs7tN9tvpkfrg_12typst_layout: argument 0"}
-!52042 = distinct !{!52042, i1 true, !"_RNvMs_NtCsakL8LGkl72C_4ecow3vecINtB4_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgE4pushCs7tN9tvpkfrg_12typst_layout"}
-!52043 = distinct !{!52043, !52042, !"_RNvMs_NtCsakL8LGkl72C_4ecow3vecINtB4_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgE4pushCs7tN9tvpkfrg_12typst_layout: argument 0"}
-!52044 = distinct !{!52044, !52042, !"_RNvMs_NtCsakL8LGkl72C_4ecow3vecINtB4_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgE4pushCs7tN9tvpkfrg_12typst_layout: argument 1"}
+!52033 = distinct !{!52033, i1 true, !"_RNvMs_NtCsakL8LGkl72C_4ecow3vecINtB4_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgE4pushCs7tN9tvpkfrg_12typst_layout"}
+!52034 = distinct !{!52034, !52033, !"_RNvMs_NtCsakL8LGkl72C_4ecow3vecINtB4_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgE4pushCs7tN9tvpkfrg_12typst_layout: argument 1"}
+!52035 = distinct !{!52035, !52033, !"_RNvMs_NtCsakL8LGkl72C_4ecow3vecINtB4_6EcoVecNtNtNtCsdaEETE4DqmE_13typst_library11foundations4args3ArgE4pushCs7tN9tvpkfrg_12typst_layout: argument 0"}
+!52036 = distinct !{!52036, i1 true, !"_RNvXs0_NtNtNtCs3oUPovFnLWP_4core4iter8adapters3mapINtB5_3MapINtNtNtBb_5array4iter8IntoIterNtNtNtCsdaEETE4DqmE_13typst_library11foundations4dict4DictKj1_ENCINvMNtB1u_4argsNtB2x_4Args3newB1q_AB1q_B2n_E0ENtNtNtB9_6traits8iterator8Iterator4nextCs7tN9tvpkfrg_12typst_layout"}
+!52037 = distinct !{!52037, !52036, !"_RNvXs0_NtNtNtCs3oUPovFnLWP_4core4iter8adapters3mapINtB5_3MapINtNtNtBb_5array4iter8IntoIterNtNtNtCsdaEETE4DqmE_13typst_library11foundations4dict4DictKj1_ENCINvMNtB1u_4argsNtB2x_4Args3newB1q_AB1q_B2n_E0ENtNtNtB9_6traits8iterator8Iterator4nextCs7tN9tvpkfrg_12typst_layout: argument 1"}
+!52038 = distinct !{!52038, i1 true, !"_RNvXs3_NtNtCs3oUPovFnLWP_4core5array4iterINtB5_8IntoIterNtNtNtCsdaEETE4DqmE_13typst_library11foundations4dict4DictKj1_ENtNtNtNtB9_4iter6traits8iterator8Iterator4nextCs7tN9tvpkfrg_12typst_layout"}
+!52039 = distinct !{!52039, !52038, !"_RNvXs3_NtNtCs3oUPovFnLWP_4core5array4iterINtB5_8IntoIterNtNtNtCsdaEETE4DqmE_13typst_library11foundations4dict4DictKj1_ENtNtNtNtB9_4iter6traits8iterator8Iterator4nextCs7tN9tvpkfrg_12typst_layout: argument 0"}
+!52040 = distinct !{!52040, i1 true, !"_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtNtCsdaEETE4DqmE_13typst_library11foundations4dict4DictEE4nextCs7tN9tvpkfrg_12typst_layout"}
+!52041 = distinct !{!52041, !52040, !"_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtNtCsdaEETE4DqmE_13typst_library11foundations4dict4DictEE4nextCs7tN9tvpkfrg_12typst_layout: argument 0"}
+!52042 = distinct !{!52042, !52036, !"_RNvXs0_NtNtNtCs3oUPovFnLWP_4core4iter8adapters3mapINtB5_3MapINtNtNtBb_5array4iter8IntoIterNtNtNtCsdaEETE4DqmE_13typst_library11foundations4dict4DictKj1_ENCINvMNtB1u_4argsNtB2x_4Args3newB1q_AB1q_B2n_E0ENtNtNtB9_6traits8iterator8Iterator4nextCs7tN9tvpkfrg_12typst_layout: argument 0"}
+!52043 = distinct !{!52043, i1 true, !"_RNCINvMNtNtCsdaEETE4DqmE_13typst_library11foundations4argsNtB5_4Args3newNtNtB7_4dict4DictAB18_j1_E0Cs7tN9tvpkfrg_12typst_layout"}
+!52044 = distinct !{!52044, !52043, !"_RNCINvMNtNtCsdaEETE4DqmE_13typst_library11foundations4argsNtB5_4Args3newNtNtB7_4dict4DictAB18_j1_E0Cs7tN9tvpkfrg_12typst_layout: argument 0"}
 !52045 = !{!52011}
 !52046 = !{!52012}
 !52047 = !{!52011, !52014, !52013, !52012}
@@ -724,14 +724,14 @@ begin_hunk_1_@llvm.fabs.v4f64
 !52056 = !{!52031}
 !52057 = !{!52031, !52032, !52024, !52022, !52011, !52014, !52013, !52012}
 !52058 = !{!52032, !52024, !52022, !52011, !52014, !52013, !52012}
-!52059 = !{!52038, !52036, !52034}
-!52060 = !{!52034}
-!52061 = !{!52041, !52039, !52034, !52031, !52032, !52024, !52022, !52011, !52014, !52013, !52012}
-!52062 = !{!52043}
-!52063 = !{!52043, !52031, !52032, !52024, !52022, !52011, !52014, !52013, !52012}
-!52064 = !{!52043, !52044, !52031, !52032, !52024, !52022, !52011, !52014, !52013, !52012}
-!52065 = !{!52044, !52032, !52024, !52022, !52011, !52014, !52013, !52012}
-!52066 = !{!52043, !52031}
+!52059 = !{!52035, !52034, !52031, !52032, !52024, !52022, !52011, !52014, !52013, !52012}
+!52060 = !{!52034, !52032, !52024, !52022, !52011, !52014, !52013, !52012}
+!52061 = !{!52041, !52039, !52037}
+!52062 = !{!52037}
+!52063 = !{!52044, !52042, !52037, !52031, !52032, !52024, !52022, !52011, !52014, !52013, !52012}
+!52064 = !{!52035}
+!52065 = !{!52035, !52031, !52032, !52024, !52022, !52011, !52014, !52013, !52012}
+!52066 = !{!52035, !52031}
 !52067 = !{!52011, !52013, !52012}
 !52068 = distinct !{null, null, null}
 !52069 = distinct !{null, null}

@@ -205,8 +205,8 @@ bb.a:
   %i.aj = icmp eq i32 %i.ai, %1
   br i1 %i.aj, label %.split.us, label %.lr.ph34, !llvm.loop !3
 
-bb.b:                                             ; preds = %bb.a, %.split.us
-  %.1 = phi i32 [ %i.af, %.split.us ], [ 0, %bb.a ]
+bb.b:                                             ; preds = %.split.us, %bb.a
+  %.1 = phi i32 [ 0, %bb.a ], [ %i.af, %.split.us ]
   ret i32 %.1
 }
 

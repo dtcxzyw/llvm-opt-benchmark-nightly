@@ -204,8 +204,8 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.b = load i32, ptr %i.a, align 8, !tbaa !53   ; 2 uses
   %i.c = zext i32 %i.b to i64                     ; 2 uses
-  %cond = icmp eq i32 %i.b, 1
-  br i1 %cond, label %._crit_edge.loopexit, label %_ZN4llvmplERKNS_5TwineES2_.exit.lr.ph
+  %switch = icmp ult i32 %i.b, 2
+  br i1 %switch, label %._crit_edge.loopexit, label %_ZN4llvmplERKNS_5TwineES2_.exit.lr.ph
 
 _ZN4llvmplERKNS_5TwineES2_.exit.lr.ph:            ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 16
@@ -320,7 +320,7 @@ bb.d:                                             ; preds = %_ZNSt7__cxx1112basi
   %exitcond.not = icmp eq i64 %i.ag, %i.c
   br i1 %exitcond.not, label %._crit_edge.loopexit, label %_ZN4llvmplERKNS_5TwineES2_.exit, !llvm.loop !725
 
-._crit_edge.loopexit:                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %bb.d, %bb.a
+._crit_edge.loopexit:                             ; preds = %bb.d, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %bb.a
   %.3 = phi i64 [ 0, %bb.a ], [ %.01319, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %i.c, %bb.d ]
   ret i64 %.3
 }
