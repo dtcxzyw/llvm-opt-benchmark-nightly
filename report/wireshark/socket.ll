@@ -111,15 +111,15 @@ bb.m:                                             ; preds = %bb.k, %bb.g, %bb.f
   %i.t = phi i1 [ false, %bb.g ], [ true, %bb.f ], [ false, %bb.k ]
   %i.u = phi i1 [ true, %bb.g ], [ false, %bb.f ], [ true, %bb.k ]
   %.not52 = icmp eq ptr %.2, null
-  br i1 %.not52, label %bb.s, label %bb.n
+  br i1 %.not52, label %8, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
   %i.v = load i8, ptr %.2, align 1
   %.not53 = icmp eq i8 %i.v, 0
-  br i1 %.not53, label %bb.s, label %bb.o
+  br i1 %.not53, label %8, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  %i.w = call i64 @__isoc23_strtol(ptr noundef nonnull %.2, ptr noundef nonnull %i.a, i32 noundef 10) #11 ; 2 uses
+  %i.w = call i64 @__isoc23_strtol(ptr noundef nonnull %.2, ptr noundef nonnull %i.a, i32 noundef 10) #11 ; 3 uses
   %i.x = load ptr, ptr %i.a, align 8              ; 2 uses
   %i.y = icmp eq ptr %i.x, %.2
   br i1 %i.y, label %bb.q, label %bb.p
@@ -138,18 +138,25 @@ bb.q:                                             ; preds = %bb.p, %bb.o
 
 bb.r:                                             ; preds = %bb.p
   %trunc = trunc nuw i64 %i.w to i16
+  %4 = lshr i64 %i.w, 8
+  %5 = trunc nuw nsw i64 %4 to i16
+  %6 = shl i16 %trunc, 8
+  %7 = or disjoint i16 %6, %5
   br label %bb.s
 
-bb.s:                                             ; preds = %bb.m, %bb.n, %bb.r
-  %.sink = phi i16 [ %trunc, %bb.r ], [ %2, %bb.n ], [ %2, %bb.m ]
-  %rev = call i16 @llvm.bswap.i16(i16 %.sink)     ; 2 uses
+8:                                                ; preds = %bb.n, %bb.m
+  %rev = call i16 @llvm.bswap.i16(i16 %2)
+  br label %bb.s
+
+bb.s:                                             ; preds = %8, %bb.r
+  %.044 = phi i16 [ %7, %bb.r ], [ %rev, %8 ]     ; 2 uses
   br i1 %i.t, label %bb.t, label %bb.u
 
 bb.t:                                             ; preds = %bb.s
   call void @llvm.memset.p0.i64(ptr noundef align 1 dereferenceable(28) %0, i8 noundef 0, i64 noundef 28, i1 noundef false) #11
   store i16 10, ptr %0, align 4
   %i.ad = getelementptr i8, ptr %0, i64 2
-  store i16 %rev, ptr %i.ad, align 2
+  store i16 %.044, ptr %i.ad, align 2
   %i.ae = getelementptr i8, ptr %0, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef align 4 dereferenceable(16) %i.ae, ptr noundef nonnull align 4 dereferenceable(16) %3, i64 noundef 16, i1 noundef false) #11
   br label %bb.x
@@ -161,7 +168,7 @@ bb.v:                                             ; preds = %bb.u
   call void @llvm.memset.p0.i64(ptr noundef align 1 dereferenceable(16) %0, i8 noundef 0, i64 noundef 16, i1 noundef false) #11
   store i16 2, ptr %0, align 4
   %i.af = getelementptr i8, ptr %0, i64 2
-  store i16 %rev, ptr %i.af, align 2
+  store i16 %.044, ptr %i.af, align 2
   %i.ag = getelementptr i8, ptr %0, i64 4
   %i.ah = load i32, ptr %3, align 4
   store i32 %i.ah, ptr %i.ag, align 4

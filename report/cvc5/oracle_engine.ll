@@ -205,7 +205,7 @@ bb.an:                                            ; preds = %bb.am
   unreachable
 
 _ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit42: ; preds = %bb.ak, %bb.al, %bb.am
-  %i.dc = load ptr, ptr %6, align 8, !tbaa !61    ; 6 uses
+  %i.dc = load ptr, ptr %6, align 8, !tbaa !61    ; 7 uses
   %i.dd = getelementptr inbounds nuw i8, ptr %i.dc, i64 8 ; 4 uses
   %i.de = load i64, ptr %i.dd, align 8
   %i.df = and i64 %i.de, 1023
@@ -213,7 +213,7 @@ _ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit42: ; preds = %bb.ak, %bb.al, %bb.
   br i1 %i.dg, label %.preheader, label %.loopexit
 
 .preheader:                                       ; preds = %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit42
-  %i.dh = getelementptr inbounds nuw i8, ptr %i.dc, i64 24 ; 3 uses
+  %i.dh = getelementptr i8, ptr %i.dc, i64 32     ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !251)
   %i.di = invoke noundef i32 @_ZN4cvc58internal4kind10metaKindOfENS1_6Kind_tE(i32 noundef 5)
           to label %.noexc43 unwind label %.loopexit.split-lp.loopexit.split-lp, !noalias !251
@@ -231,9 +231,10 @@ bb.ap:                                            ; preds = %_ZN4cvc58internal12
   br label %.loopexit.split-lp
 
 .noexc43:                                         ; preds = %.preheader
+  %11 = getelementptr inbounds nuw i8, ptr %i.dc, i64 24
   %i.dl = icmp eq i32 %i.di, 2
   %i.dm = zext i1 %i.dl to i64
-  %i.dn = getelementptr inbounds nuw [8 x i8], ptr %i.dh, i64 %i.dm
+  %i.dn = getelementptr inbounds nuw [8 x i8], ptr %11, i64 %i.dm
   %i.do = load ptr, ptr %i.dn, align 8, !tbaa !80, !noalias !251 ; 5 uses
   store ptr %i.do, ptr %10, align 8, !tbaa !61, !alias.scope !251
   %i.dp = load i64, ptr %i.do, align 8, !noalias !251 ; 3 uses
@@ -280,8 +281,8 @@ bb.au:                                            ; preds = %bb.at
 
 .noexc46:                                         ; preds = %bb.au
   %i.ei = icmp eq i32 %i.eh, 2
-  %spec.select.i.i45 = select i1 %i.ei, i64 2, i64 1
-  %i.ej = getelementptr inbounds nuw [8 x i8], ptr %i.dh, i64 %spec.select.i.i45
+  %12 = zext i1 %i.ei to i64
+  %i.ej = getelementptr [8 x i8], ptr %i.dh, i64 %12
   %i.ek = load ptr, ptr %i.ej, align 8, !tbaa !80, !noalias !252 ; 7 uses
   %i.el = load i64, ptr %i.ek, align 8, !noalias !252 ; 4 uses
   %i.em = lshr i64 %i.el, 40
@@ -426,9 +427,9 @@ bb.bj:                                            ; preds = %bb.bi
           to label %.noexc46.1 unwind label %bb.bs, !noalias !252
 
 .noexc46.1:                                       ; preds = %bb.bj
-  %11 = icmp eq i32 %i.gt, 2
-  %12 = zext i1 %11 to i64
-  %i.gu = getelementptr inbounds nuw [8 x i8], ptr %i.dh, i64 %12
+  %13 = icmp ne i32 %i.gt, 2
+  %reass.sub.1 = sext i1 %13 to i64
+  %i.gu = getelementptr [8 x i8], ptr %i.dh, i64 %reass.sub.1
   %i.gv = load ptr, ptr %i.gu, align 8, !tbaa !80, !noalias !252 ; 7 uses
   %i.gw = load i64, ptr %i.gv, align 8, !noalias !252 ; 4 uses
   %i.gx = lshr i64 %i.gw, 40
