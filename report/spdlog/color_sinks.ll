@@ -204,9 +204,9 @@ define linkonce_odr dso_local void @_ZN6spdlog6loggerD2Ev(ptr noundef nonnull al
 bb.a:
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN6spdlog6loggerE, i64 16), ptr %0, align 8, !tbaa !27
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 184 ; 2 uses
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !333  ; 3 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !334  ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 192
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !334  ; 2 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !335  ; 2 uses
   %.not4.i.i.i.i.i = icmp eq ptr %i.b, %i.d
   br i1 %.not4.i.i.i.i.i, label %_ZSt8_DestroyIPN6spdlog7details14log_msg_bufferES2_EvT_S4_RSaIT0_E.exit.i.i.i, label %.lr.ph.i.i.i.i.i
 
@@ -228,7 +228,7 @@ _ZSt8_DestroyIN6spdlog7details14log_msg_bufferEEvPT_.exit.i.i.i.i.i: ; preds = %
   br i1 %.not.i.i.i.i.i, label %_ZSt8_DestroyIPN6spdlog7details14log_msg_bufferES2_EvT_S4_RSaIT0_E.exitthread-pre-split.i.i.i, label %.lr.ph.i.i.i.i.i, !llvm.loop !328
 
 _ZSt8_DestroyIPN6spdlog7details14log_msg_bufferES2_EvT_S4_RSaIT0_E.exitthread-pre-split.i.i.i: ; preds = %_ZSt8_DestroyIN6spdlog7details14log_msg_bufferEEvPT_.exit.i.i.i.i.i
-  %.pr.i.i.i = load ptr, ptr %i.a, align 8, !tbaa !333
+  %.pr.i.i.i = load ptr, ptr %i.a, align 8, !tbaa !334
   br label %_ZSt8_DestroyIPN6spdlog7details14log_msg_bufferES2_EvT_S4_RSaIT0_E.exit.i.i.i
 
 _ZSt8_DestroyIPN6spdlog7details14log_msg_bufferES2_EvT_S4_RSaIT0_E.exit.i.i.i: ; preds = %_ZSt8_DestroyIPN6spdlog7details14log_msg_bufferES2_EvT_S4_RSaIT0_E.exitthread-pre-split.i.i.i, %bb.a
@@ -242,14 +242,14 @@ bb.c:                                             ; preds = %_ZSt8_DestroyIPN6sp
 
 _ZN6spdlog7details10backtracerD2Ev.exit:          ; preds = %_ZSt8_DestroyIPN6spdlog7details14log_msg_bufferES2_EvT_S4_RSaIT0_E.exit.i.i.i, %bb.c
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 88
-  %i.k = load ptr, ptr %i.j, align 8, !tbaa !336  ; 2 uses
+  %i.k = load ptr, ptr %i.j, align 8, !tbaa !337  ; 2 uses
   %.not.i = icmp eq ptr %i.k, null
   br i1 %.not.i, label %_ZNSt14_Function_baseD2Ev.exit, label %bb.d
 
 bb.d:                                             ; preds = %_ZN6spdlog7details10backtracerD2Ev.exit
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
   %i.m = invoke noundef zeroext i1 %i.k(ptr noundef nonnull align 8 dereferenceable(32) %i.l, ptr noundef nonnull align 8 dereferenceable(32) %i.l, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.e ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.e, !inline_history !329 ; 0 uses
 
 bb.e:                                             ; preds = %bb.d
   %i.n = landingpad { ptr, i32 }
@@ -287,11 +287,11 @@ bb.g:                                             ; preds = %bb.f
   %i.aa = load ptr, ptr %i.u, align 8, !tbaa !27
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 16
   %i.ac = load ptr, ptr %i.ab, align 8
-  tail call void %i.ac(ptr noundef nonnull align 8 dereferenceable(16) %i.u) #24, !inline_history !329
+  tail call void %i.ac(ptr noundef nonnull align 8 dereferenceable(16) %i.u) #24, !inline_history !330
   %i.ad = load ptr, ptr %i.u, align 8, !tbaa !27
   %i.ae = getelementptr inbounds nuw i8, ptr %i.ad, i64 24
   %i.af = load ptr, ptr %i.ae, align 8
-  tail call void %i.af(ptr noundef nonnull align 8 dereferenceable(16) %i.u) #24, !inline_history !329
+  tail call void %i.af(ptr noundef nonnull align 8 dereferenceable(16) %i.u) #24, !inline_history !330
   br label %_ZSt8_DestroyISt10shared_ptrIN6spdlog5sinks4sinkEEEvPT_.exit.i.i.i
 
 bb.h:                                             ; preds = %bb.f
@@ -320,7 +320,7 @@ bb.k:                                             ; preds = %_ZN9__gnu_cxx27__ex
 _ZSt8_DestroyISt10shared_ptrIN6spdlog5sinks4sinkEEEvPT_.exit.i.i.i: ; preds = %bb.k, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i.i.i, %bb.g, %.lr.ph.i.i.i
   %i.ak = getelementptr inbounds nuw i8, ptr %.05.i.i.i, i64 16 ; 2 uses
   %.not.i.i.i = icmp eq ptr %i.ak, %i.s
-  br i1 %.not.i.i.i, label %_ZSt8_DestroyIPSt10shared_ptrIN6spdlog5sinks4sinkEES4_EvT_S6_RSaIT0_E.exitthread-pre-split.i, label %.lr.ph.i.i.i, !llvm.loop !330
+  br i1 %.not.i.i.i, label %_ZSt8_DestroyIPSt10shared_ptrIN6spdlog5sinks4sinkEES4_EvT_S6_RSaIT0_E.exitthread-pre-split.i, label %.lr.ph.i.i.i, !llvm.loop !331
 
 _ZSt8_DestroyIPSt10shared_ptrIN6spdlog5sinks4sinkEES4_EvT_S6_RSaIT0_E.exitthread-pre-split.i: ; preds = %_ZSt8_DestroyISt10shared_ptrIN6spdlog5sinks4sinkEEEvPT_.exit.i.i.i
   %.pr.i = load ptr, ptr %i.p, align 8, !tbaa !134
@@ -354,7 +354,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNSt
 define linkonce_odr dso_local void @_ZNSt12__shared_ptrIN6spdlog12async_loggerELN9__gnu_cxx12_Lock_policyE2EEC2ISaIvEJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt10shared_ptrINS0_5sinks21ansicolor_stdout_sinkINS0_7details17console_nullmutexEEEESD_INSG_11thread_poolEENS0_21async_overflow_policyEEEESt20_Sp_alloc_shared_tagIT_EDpOT0_(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr %1, ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(16) %3, ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 4 dereferenceable(4) %5) unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   store ptr null, ptr %0, align 8, !tbaa !121
-  %i.a = tail call noalias noundef nonnull dereferenceable(264) ptr @_Znwm(i64 noundef 264) #22, !noalias !339 ; 9 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(264) ptr @_Znwm(i64 noundef 264) #22, !noalias !340 ; 9 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store i32 1, ptr %i.b, align 8, !tbaa !100
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 12 ; 4 uses
@@ -664,7 +664,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit18: ; preds = %_ZN
 define linkonce_odr dso_local void @_ZNSt12__shared_ptrIN6spdlog12async_loggerELN9__gnu_cxx12_Lock_policyE2EEC2ISaIvEJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt10shared_ptrINS0_5sinks21ansicolor_stderr_sinkINS0_7details13console_mutexEEEESD_INSG_11thread_poolEENS0_21async_overflow_policyEEEESt20_Sp_alloc_shared_tagIT_EDpOT0_(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr %1, ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(16) %3, ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 4 dereferenceable(4) %5) unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   store ptr null, ptr %0, align 8, !tbaa !121
-  %i.a = tail call noalias noundef nonnull dereferenceable(264) ptr @_Znwm(i64 noundef 264) #22, !noalias !342 ; 9 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(264) ptr @_Znwm(i64 noundef 264) #22, !noalias !343 ; 9 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store i32 1, ptr %i.b, align 8, !tbaa !100
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 12 ; 4 uses
@@ -974,7 +974,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit18: ; preds = %_ZN
 define linkonce_odr dso_local void @_ZNSt12__shared_ptrIN6spdlog12async_loggerELN9__gnu_cxx12_Lock_policyE2EEC2ISaIvEJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt10shared_ptrINS0_5sinks21ansicolor_stderr_sinkINS0_7details17console_nullmutexEEEESD_INSG_11thread_poolEENS0_21async_overflow_policyEEEESt20_Sp_alloc_shared_tagIT_EDpOT0_(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr %1, ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(16) %3, ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 4 dereferenceable(4) %5) unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   store ptr null, ptr %0, align 8, !tbaa !121
-  %i.a = tail call noalias noundef nonnull dereferenceable(264) ptr @_Znwm(i64 noundef 264) #22, !noalias !345 ; 9 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(264) ptr @_Znwm(i64 noundef 264) #22, !noalias !346 ; 9 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store i32 1, ptr %i.b, align 8, !tbaa !100
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 12 ; 4 uses
@@ -1377,21 +1377,22 @@ begin_hunk_1_@llvm.experimental.noalias.scope.decl
 !326 = distinct !{null, null, null, null, null}
 !327 = distinct !{null, null, null, null, null, null}
 !328 = distinct !{!328, !91}
-!329 = distinct !{null, null, null, null, ptr @_ZNSt12__shared_ptrIN6spdlog5sinks4sinkELN9__gnu_cxx12_Lock_policyE2EED2Ev, null, null}
-!330 = distinct !{!330, !91}
-!331 = !{!"p1 _ZTSN6spdlog7details14log_msg_bufferE", !28, i64 0}
-!332 = !{!"_ZTSNSt12_Vector_baseIN6spdlog7details14log_msg_bufferESaIS2_EE17_Vector_impl_dataE", !331, i64 0, !331, i64 8, !331, i64 16}
-!333 = !{!332, !331, i64 0}
-!334 = !{!332, !331, i64 8}
-!335 = !{!"_ZTSSt14_Function_base", !20, i64 0, !28, i64 16}
-!336 = !{!335, !28, i64 16}
-!337 = distinct !{!337, i1 true, !"_ZSt18__allocate_guardedISaISt23_Sp_counted_ptr_inplaceIN6spdlog12async_loggerESaIvELN9__gnu_cxx12_Lock_policyE2EEEESt15__allocated_ptrIT_ERS9_"}
-!338 = distinct !{!338, !337, !"_ZSt18__allocate_guardedISaISt23_Sp_counted_ptr_inplaceIN6spdlog12async_loggerESaIvELN9__gnu_cxx12_Lock_policyE2EEEESt15__allocated_ptrIT_ERS9_: argument 0"}
-!339 = !{!338}
-!340 = distinct !{!340, i1 true, !"_ZSt18__allocate_guardedISaISt23_Sp_counted_ptr_inplaceIN6spdlog12async_loggerESaIvELN9__gnu_cxx12_Lock_policyE2EEEESt15__allocated_ptrIT_ERS9_"}
-!341 = distinct !{!341, !340, !"_ZSt18__allocate_guardedISaISt23_Sp_counted_ptr_inplaceIN6spdlog12async_loggerESaIvELN9__gnu_cxx12_Lock_policyE2EEEESt15__allocated_ptrIT_ERS9_: argument 0"}
-!342 = !{!341}
-!343 = distinct !{!343, i1 true, !"_ZSt18__allocate_guardedISaISt23_Sp_counted_ptr_inplaceIN6spdlog12async_loggerESaIvELN9__gnu_cxx12_Lock_policyE2EEEESt15__allocated_ptrIT_ERS9_"}
-!344 = distinct !{!344, !343, !"_ZSt18__allocate_guardedISaISt23_Sp_counted_ptr_inplaceIN6spdlog12async_loggerESaIvELN9__gnu_cxx12_Lock_policyE2EEEESt15__allocated_ptrIT_ERS9_: argument 0"}
-!345 = !{!344}
+!329 = distinct !{null}
+!330 = distinct !{null, null, null, null, ptr @_ZNSt12__shared_ptrIN6spdlog5sinks4sinkELN9__gnu_cxx12_Lock_policyE2EED2Ev, null, null}
+!331 = distinct !{!331, !91}
+!332 = !{!"p1 _ZTSN6spdlog7details14log_msg_bufferE", !28, i64 0}
+!333 = !{!"_ZTSNSt12_Vector_baseIN6spdlog7details14log_msg_bufferESaIS2_EE17_Vector_impl_dataE", !332, i64 0, !332, i64 8, !332, i64 16}
+!334 = !{!333, !332, i64 0}
+!335 = !{!333, !332, i64 8}
+!336 = !{!"_ZTSSt14_Function_base", !20, i64 0, !28, i64 16}
+!337 = !{!336, !28, i64 16}
+!338 = distinct !{!338, i1 true, !"_ZSt18__allocate_guardedISaISt23_Sp_counted_ptr_inplaceIN6spdlog12async_loggerESaIvELN9__gnu_cxx12_Lock_policyE2EEEESt15__allocated_ptrIT_ERS9_"}
+!339 = distinct !{!339, !338, !"_ZSt18__allocate_guardedISaISt23_Sp_counted_ptr_inplaceIN6spdlog12async_loggerESaIvELN9__gnu_cxx12_Lock_policyE2EEEESt15__allocated_ptrIT_ERS9_: argument 0"}
+!340 = !{!339}
+!341 = distinct !{!341, i1 true, !"_ZSt18__allocate_guardedISaISt23_Sp_counted_ptr_inplaceIN6spdlog12async_loggerESaIvELN9__gnu_cxx12_Lock_policyE2EEEESt15__allocated_ptrIT_ERS9_"}
+!342 = distinct !{!342, !341, !"_ZSt18__allocate_guardedISaISt23_Sp_counted_ptr_inplaceIN6spdlog12async_loggerESaIvELN9__gnu_cxx12_Lock_policyE2EEEESt15__allocated_ptrIT_ERS9_: argument 0"}
+!343 = !{!342}
+!344 = distinct !{!344, i1 true, !"_ZSt18__allocate_guardedISaISt23_Sp_counted_ptr_inplaceIN6spdlog12async_loggerESaIvELN9__gnu_cxx12_Lock_policyE2EEEESt15__allocated_ptrIT_ERS9_"}
+!345 = distinct !{!345, !344, !"_ZSt18__allocate_guardedISaISt23_Sp_counted_ptr_inplaceIN6spdlog12async_loggerESaIvELN9__gnu_cxx12_Lock_policyE2EEEESt15__allocated_ptrIT_ERS9_: argument 0"}
+!346 = !{!345}
 end_hunk_1

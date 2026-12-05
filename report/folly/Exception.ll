@@ -202,33 +202,33 @@ _ZN5folly23exception_ptr_use_countERKNSt15__exception_ptr13exception_ptrE.exit: 
 define void @_ZN5folly6detail24make_exception_ptr_with_ERKNS0_28make_exception_ptr_with_arg_EPv(ptr dead_on_unwind noalias writable sret(%"class.std::__exception_ptr::exception_ptr") align 8 initializes((0, 8)) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %1, ptr noundef %2) local_unnamed_addr #8 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !61
-  %i.c = load i64, ptr %1, align 8, !tbaa !62
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !62
+  %i.c = load i64, ptr %1, align 8, !tbaa !63
   %i.d = tail call ptr @__cxa_allocate_exception(i64 noundef %i.c) #20 ; 5 uses
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !63
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !64
   %i.g = tail call ptr @__cxa_init_primary_exception(ptr noundef %i.d, ptr noundef %i.b, ptr noundef %i.f) #20 ; 0 uses
   %i.h = getelementptr inbounds i8, ptr %i.d, i64 -128
-  store i32 1, ptr %i.h, align 16, !tbaa !65
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !66)
+  store i32 1, ptr %i.h, align 16, !tbaa !66
   tail call void @llvm.experimental.noalias.scope.decl(metadata !67)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !68)
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.j = load ptr, ptr %i.i, align 8, !tbaa !68, !noalias !69
+  %i.j = load ptr, ptr %i.i, align 8, !tbaa !69, !noalias !70
   invoke void %i.j(ptr noundef nonnull %i.d, ptr noundef %2)
-          to label %"_ZZN5folly6detail24make_exception_ptr_with_ERKNS0_28make_exception_ptr_with_arg_EPvENK3$_0clEv.exit.i" unwind label %_ZN5folly6detail12_GLOBAL__N_112scope_guard_ISt5_BindIFPDoFvPvES4_EEED2Ev.exit2.i.i, !noalias !69
+          to label %"_ZZN5folly6detail24make_exception_ptr_with_ERKNS0_28make_exception_ptr_with_arg_EPvENK3$_0clEv.exit.i" unwind label %_ZN5folly6detail12_GLOBAL__N_112scope_guard_ISt5_BindIFPDoFvPvES4_EEED2Ev.exit2.i.i, !noalias !70, !inline_history !56
 
 _ZN5folly6detail12_GLOBAL__N_112scope_guard_ISt5_BindIFPDoFvPvES4_EEED2Ev.exit2.i.i: ; preds = %bb.a
   %i.k = landingpad { ptr, i32 }
           catch ptr null
-  tail call void @__cxa_free_exception(ptr noundef nonnull %i.d) #20, !noalias !69, !inline_history !56
+  tail call void @__cxa_free_exception(ptr noundef nonnull %i.d) #20, !noalias !70, !inline_history !57
   %i.l = extractvalue { ptr, i32 } %i.k, 0
-  %i.m = tail call ptr @__cxa_begin_catch(ptr %i.l) #20, !noalias !66 ; 0 uses
-  tail call void @_ZN5folly17current_exceptionEv(ptr dead_on_unwind writable sret(%"class.std::__exception_ptr::exception_ptr") align 8 %0) #20, !inline_history !57
+  %i.m = tail call ptr @__cxa_begin_catch(ptr %i.l) #20, !noalias !67 ; 0 uses
+  tail call void @_ZN5folly17current_exceptionEv(ptr dead_on_unwind writable sret(%"class.std::__exception_ptr::exception_ptr") align 8 %0) #20, !inline_history !58
   invoke void @__cxa_end_catch()
           to label %"_ZN5folly6detail24catch_current_exception_IZNS0_24make_exception_ptr_with_ERKNS0_28make_exception_ptr_with_arg_EPvE3$_0EENSt15__exception_ptr13exception_ptrEOT_.exit" unwind label %bb.b
 
 "_ZZN5folly6detail24make_exception_ptr_with_ERKNS0_28make_exception_ptr_with_arg_EPvENK3$_0clEv.exit.i": ; preds = %bb.a
-  store ptr %i.d, ptr %0, align 8, !alias.scope !70
+  store ptr %i.d, ptr %0, align 8, !alias.scope !71
   br label %"_ZN5folly6detail24catch_current_exception_IZNS0_24make_exception_ptr_with_ERKNS0_28make_exception_ptr_with_arg_EPvE3$_0EENSt15__exception_ptr13exception_ptrEOT_.exit"
 
 bb.b:                                             ; preds = %_ZN5folly6detail12_GLOBAL__N_112scope_guard_ISt5_BindIFPDoFvPvES4_EEED2Ev.exit2.i.i
@@ -286,9 +286,9 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   store i64 %1, ptr %i.d, align 8, !tbaa !33
   %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 16 ; 3 uses
-  tail call void %2(ptr noundef %3, ptr noundef nonnull %i.e, i64 noundef %1), !inline_history !71
+  tail call void %2(ptr noundef %3, ptr noundef nonnull %i.e, i64 noundef %1), !inline_history !72
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 %1
-  store i8 0, ptr %i.f, align 1, !tbaa !72
+  store i8 0, ptr %i.f, align 1, !tbaa !73
   %i.g = ptrtoint ptr %i.e to i64
   %i.h = or i64 %i.g, -9223372036854775808
   %i.i = inttoptr i64 %i.h to ptr
@@ -563,21 +563,22 @@ attributes #22 = { builtin allocsize(0) }
 !53 = distinct !{!53, !52, !"_ZN5folly6detail24catch_current_exception_IZNS0_24make_exception_ptr_with_ERKNS0_28make_exception_ptr_with_arg_EPvE3$_0EENSt15__exception_ptr13exception_ptrEOT_: argument 0"}
 !54 = distinct !{!54, i1 true, !"_ZZN5folly6detail24make_exception_ptr_with_ERKNS0_28make_exception_ptr_with_arg_EPvENK3$_0clEv"}
 !55 = distinct !{!55, !54, !"_ZZN5folly6detail24make_exception_ptr_with_ERKNS0_28make_exception_ptr_with_arg_EPvENK3$_0clEv: argument 0"}
-!56 = distinct !{null, null, null, null, null}
-!57 = distinct !{null}
-!58 = distinct !{!58, i1 true, !"_ZN5folly6detailL28make_exception_ptr_from_rep_IPvEENSt15__exception_ptr13exception_ptrET_"}
-!59 = distinct !{!59, !58, !"_ZN5folly6detailL28make_exception_ptr_from_rep_IPvEENSt15__exception_ptr13exception_ptrET_: argument 0"}
-!60 = !{!"_ZTSN5folly6detail28make_exception_ptr_with_arg_E", !20, i64 0, !17, i64 8, !14, i64 16, !14, i64 24}
-!61 = !{!60, !17, i64 8}
-!62 = !{!60, !20, i64 0}
-!63 = !{!60, !14, i64 24}
-!64 = !{!"_ZTSN10__cxxabiv126__cxa_refcounted_exceptionE", !9, i64 0, !22, i64 16}
-!65 = !{!64, !9, i64 0}
-!66 = !{!53}
-!67 = !{!55}
-!68 = !{!60, !14, i64 16}
-!69 = !{!55, !53}
-!70 = !{!59, !55, !53}
-!71 = distinct !{null, null}
-!72 = !{!8, !8, i64 0}
+!56 = distinct !{null, null}
+!57 = distinct !{null, null, null, null, null}
+!58 = distinct !{null}
+!59 = distinct !{!59, i1 true, !"_ZN5folly6detailL28make_exception_ptr_from_rep_IPvEENSt15__exception_ptr13exception_ptrET_"}
+!60 = distinct !{!60, !59, !"_ZN5folly6detailL28make_exception_ptr_from_rep_IPvEENSt15__exception_ptr13exception_ptrET_: argument 0"}
+!61 = !{!"_ZTSN5folly6detail28make_exception_ptr_with_arg_E", !20, i64 0, !17, i64 8, !14, i64 16, !14, i64 24}
+!62 = !{!61, !17, i64 8}
+!63 = !{!61, !20, i64 0}
+!64 = !{!61, !14, i64 24}
+!65 = !{!"_ZTSN10__cxxabiv126__cxa_refcounted_exceptionE", !9, i64 0, !22, i64 16}
+!66 = !{!65, !9, i64 0}
+!67 = !{!53}
+!68 = !{!55}
+!69 = !{!61, !14, i64 16}
+!70 = !{!55, !53}
+!71 = !{!60, !55, !53}
+!72 = distinct !{null, null}
+!73 = !{!8, !8, i64 0}
 end_hunk_0

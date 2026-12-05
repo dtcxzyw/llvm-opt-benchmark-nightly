@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b
   %.sroa.828.0.copyload = load i16, ptr %.sroa.828.0..sroa_idx, align 4, !tbaa !55
   %.sroa.929.0.copyload = load i16, ptr %.sroa.929.0..sroa_idx, align 2, !tbaa !56 ; 5 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #24, !noalias !270
-  %i.q = add i64 %i.k, 16
+  %i.q = add i64 %i.k, 16                         ; 2 uses
   store i64 %i.q, ptr %i.a, align 8, !tbaa !47, !noalias !271
   %i.r = shl i32 %.sroa.727.0.copyload, 2         ; 2 uses
   %i.s = zext i16 %.sroa.828.0.copyload to i32
@@ -325,10 +325,11 @@ _ZNSt6vectorIN4LIEF2PE3FPO7entry_tESaIS3_EE17_M_realloc_insertIJS3_EEEvN9__gnu_c
   store ptr %i.az, ptr %i.i, align 8, !tbaa !59
   %i.bd = getelementptr inbounds nuw [28 x i8], ptr %i.av, i64 %i.at
   store ptr %i.bd, ptr %i.j, align 8, !tbaa !60
+  %.pre = load i64, ptr %i.a, align 8, !tbaa !47
   br label %_ZNSt6vectorIN4LIEF2PE3FPO7entry_tESaIS3_EE9push_backEOS3_.exit
 
 _ZNSt6vectorIN4LIEF2PE3FPO7entry_tESaIS3_EE9push_backEOS3_.exit: ; preds = %_ZNSt6vectorIN4LIEF2PE3FPO7entry_tESaIS3_EE17_M_realloc_insertIJS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i.i, %bb.d
-  %7 = load i64, ptr %i.a, align 8, !tbaa !47
+  %7 = phi i64 [ %.pre, %_ZNSt6vectorIN4LIEF2PE3FPO7entry_tESaIS3_EE17_M_realloc_insertIJS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i.i ], [ %i.q, %bb.d ]
   %i.be = load ptr, ptr %6, align 8, !tbaa !49
   %i.bf = getelementptr inbounds nuw i8, ptr %i.be, i64 16
   %i.bg = load ptr, ptr %i.bf, align 8

@@ -204,7 +204,7 @@ bb.a:
   %.sroa.01.03 = phi ptr [ %i.c, %_ZN5boost3log11v2_mt_posix13attribute_set14implementation5eraseENS2_4iterILb0EEE.exit ], [ %1, %bb.a ] ; 8 uses
   %i.a = load ptr, ptr %0, align 8, !tbaa !20     ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %.sroa.01.03, i64 8 ; 2 uses
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !16   ; 2 uses
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !16   ; 5 uses
   %i.d = getelementptr inbounds nuw i8, ptr %.sroa.01.03, i64 16
   %i.e = load i32, ptr %i.d, align 8, !tbaa !32
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 96
@@ -223,6 +223,7 @@ bb.b:                                             ; preds = %.lr.ph
 
 bb.c:                                             ; preds = %bb.b
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.i, i8 0, i64 16, i1 false)
+  %.pre = load ptr, ptr %i.b, align 8, !tbaa !16, !noalias !69
   br label %bb.g
 
 bb.d:                                             ; preds = %bb.b
@@ -240,12 +241,12 @@ bb.f:                                             ; preds = %bb.e
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e, %bb.d, %bb.c
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  %4 = load ptr, ptr %i.b, align 8, !tbaa !16, !noalias !69 ; 2 uses
+  %3 = phi ptr [ %i.c, %bb.f ], [ %i.c, %bb.e ], [ %i.c, %bb.d ], [ %.pre, %bb.c ] ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   %i.r = load ptr, ptr %.sroa.01.03, align 8, !tbaa !17, !noalias !69 ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 8
-  store ptr %4, ptr %i.s, align 8, !tbaa !16, !noalias !69
-  store ptr %i.r, ptr %4, align 8, !tbaa !17, !noalias !69
+  store ptr %3, ptr %i.s, align 8, !tbaa !16, !noalias !69
+  store ptr %i.r, ptr %3, align 8, !tbaa !17, !noalias !69
   %i.t = load i64, ptr %i.a, align 8, !tbaa !34, !noalias !69
   %i.u = add i64 %i.t, -1
   store i64 %i.u, ptr %i.a, align 8, !tbaa !34, !noalias !69
@@ -274,7 +275,7 @@ _ZN5boost3log11v2_mt_posix13attribute_set4nodeD2Ev.exit.i.i.i.i: ; preds = %bb.i
   br i1 %i.af, label %bb.j, label %bb.k, !prof !39
 
 bb.j:                                             ; preds = %_ZN5boost3log11v2_mt_posix13attribute_set4nodeD2Ev.exit.i.i.i.i
-  %i.ag = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %i.ae
+  %i.ag = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %i.ae
   store ptr %.sroa.01.03, ptr %i.ag, align 8, !tbaa !26, !noalias !69
   %i.ah = add nuw nsw i64 %i.ae, 1
   store i64 %i.ah, ptr %i.ad, align 8, !tbaa !23, !noalias !69

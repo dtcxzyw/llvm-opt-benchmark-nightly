@@ -204,7 +204,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
-  store ptr %i.c, ptr %i.b, align 8, !noalias !1338
+  store ptr %i.c, ptr %i.b, align 8, !noalias !1339
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.d, %bb.b
@@ -253,41 +253,41 @@ bb.i:                                             ; preds = %_RNCINvNtNtNtCskKLD
 bb.j:                                             ; preds = %bb.i
   %i.q = extractvalue { ptr, ptr } %i.o, 1        ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.q) ]
-  call void @llvm.experimental.noalias.scope.decl(metadata !1339)
   call void @llvm.experimental.noalias.scope.decl(metadata !1340)
   call void @llvm.experimental.noalias.scope.decl(metadata !1341)
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !1342
-  %i.r = load i64, ptr %i.q, align 8, !range !8, !alias.scope !1343, !noundef !6
+  call void @llvm.experimental.noalias.scope.decl(metadata !1342)
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !1343
+  %i.r = load i64, ptr %i.q, align 8, !range !8, !alias.scope !1344, !noundef !6
   %i.s = getelementptr inbounds nuw i8, ptr %i.q, i64 8
   %i.t = trunc nuw i64 %i.r to i1
-  %.pn.i.i.i.i = load ptr, ptr %i.s, align 8, !alias.scope !1343, !nonnull !6, !noundef !6 ; 2 uses
+  %.pn.i.i.i.i = load ptr, ptr %i.s, align 8, !alias.scope !1344, !nonnull !6, !noundef !6 ; 2 uses
   %.sroa.0.0.i.i.i.i = getelementptr inbounds nuw i8, ptr %.pn.i.i.i.i, i64 16 ; 7 uses
-  %i.u = load atomic i64, ptr %.sroa.0.0.i.i.i.i monotonic, align 8, !noalias !1343 ; 4 uses
+  %i.u = load atomic i64, ptr %.sroa.0.0.i.i.i.i monotonic, align 8, !noalias !1344 ; 4 uses
   %i.v = and i64 %i.u, 8
   %i.w = icmp ne i64 %i.v, 0
   %i.x = icmp ugt i64 %i.u, -17
   %or.cond.i.i.i.i.i.i = or i1 %i.x, %i.w
-  br i1 %or.cond.i.i.i.i.i.i, label %_RNvMs8_NtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB5_9RawRwLock20try_lock_shared_fast.exit.thread.i.i.i.i.i, label %_RNvMs8_NtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB5_9RawRwLock20try_lock_shared_fast.exit.i.i.i.i.i, !prof !1344
+  br i1 %or.cond.i.i.i.i.i.i, label %_RNvMs8_NtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB5_9RawRwLock20try_lock_shared_fast.exit.thread.i.i.i.i.i, label %_RNvMs8_NtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB5_9RawRwLock20try_lock_shared_fast.exit.i.i.i.i.i, !prof !1345
 
 _RNvMs8_NtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB5_9RawRwLock20try_lock_shared_fast.exit.i.i.i.i.i: ; preds = %bb.j
   %i.y = add nuw i64 %i.u, 16
-  %i.z = cmpxchg weak ptr %.sroa.0.0.i.i.i.i, i64 %i.u, i64 %i.y acquire monotonic, align 8, !noalias !1343
+  %i.z = cmpxchg weak ptr %.sroa.0.0.i.i.i.i, i64 %i.u, i64 %i.y acquire monotonic, align 8, !noalias !1344
   %i.aa = extractvalue { i64, i1 } %i.z, 1
-  br i1 %i.aa, label %_RNvXNtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB2_9RawRwLockNtNtCsbO4BqjCww8C_8lock_api6rwlock9RawRwLock11lock_shared.exit.i.i.i.i, label %_RNvMs8_NtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB5_9RawRwLock20try_lock_shared_fast.exit.thread.i.i.i.i.i, !prof !1345
+  br i1 %i.aa, label %_RNvXNtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB2_9RawRwLockNtNtCsbO4BqjCww8C_8lock_api6rwlock9RawRwLock11lock_shared.exit.i.i.i.i, label %_RNvMs8_NtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB5_9RawRwLock20try_lock_shared_fast.exit.thread.i.i.i.i.i, !prof !1346
 
 _RNvMs8_NtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB5_9RawRwLock20try_lock_shared_fast.exit.thread.i.i.i.i.i: ; preds = %_RNvMs8_NtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB5_9RawRwLock20try_lock_shared_fast.exit.i.i.i.i.i, %bb.j
-  %i.ab = call noundef zeroext i1 @_RNvMs8_NtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB5_9RawRwLock16lock_shared_slow(ptr noundef nonnull align 8 %.sroa.0.0.i.i.i.i, i1 noundef zeroext false, i64 undef, i32 noundef -1), !noalias !1343 ; 0 uses
+  %i.ab = call noundef zeroext i1 @_RNvMs8_NtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB5_9RawRwLock16lock_shared_slow(ptr noundef nonnull align 8 %.sroa.0.0.i.i.i.i, i1 noundef zeroext false, i64 undef, i32 noundef -1), !noalias !1344 ; 0 uses
   br label %_RNvXNtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB2_9RawRwLockNtNtCsbO4BqjCww8C_8lock_api6rwlock9RawRwLock11lock_shared.exit.i.i.i.i
 
 _RNvXNtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB2_9RawRwLockNtNtCsbO4BqjCww8C_8lock_api6rwlock9RawRwLock11lock_shared.exit.i.i.i.i: ; preds = %_RNvMs8_NtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB5_9RawRwLock20try_lock_shared_fast.exit.thread.i.i.i.i.i, %_RNvMs8_NtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB5_9RawRwLock20try_lock_shared_fast.exit.i.i.i.i.i
   %i.ac = ptrtoint ptr %.sroa.0.0.i.i.i.i to i64  ; 3 uses
-  call void @_RNvNtNtCsawlvgPhpsYW_16parking_lot_core11parking_lot13deadlock_impl16acquire_resource(i64 noundef %i.ac), !noalias !1343
+  call void @_RNvNtNtCsawlvgPhpsYW_16parking_lot_core11parking_lot13deadlock_impl16acquire_resource(i64 noundef %i.ac), !noalias !1344
   %i.ad = or disjoint i64 %i.ac, 1                ; 2 uses
-  call void @_RNvNtNtCsawlvgPhpsYW_16parking_lot_core11parking_lot13deadlock_impl16acquire_resource(i64 noundef %i.ad), !noalias !1343
+  call void @_RNvNtNtCsawlvgPhpsYW_16parking_lot_core11parking_lot13deadlock_impl16acquire_resource(i64 noundef %i.ad), !noalias !1344
   %i.ae = getelementptr inbounds nuw i8, ptr %.pn.i.i.i.i, i64 24
   %i.af = select i1 %i.t, ptr @_RNvXs_NtNtCs5QaNqjAn6vc_5shard13proxy_segment13segment_entryNtB6_12ProxySegmentNtNtNtCs607s0NAIaWN_7segment5entry11entry_point16ReadSegmentEntry9size_info, ptr @_RNvXNtNtCs607s0NAIaWN_7segment7segment5entryNtB4_7SegmentNtNtNtB6_5entry11entry_point16ReadSegmentEntry9size_info
   invoke void %i.af(ptr noalias nofree noundef nonnull sret([224 x i8]) align 8 captures(address) dereferenceable(224) %i.a, ptr noundef nonnull %i.ae)
-          to label %bb.l unwind label %bb.k, !noalias !1343
+          to label %bb.l unwind label %bb.k, !noalias !1344, !inline_history !1338
 
 bb.k:                                             ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs607s0NAIaWN_7segment9json_path8JsonPathNtNtB1z_5types16PayloadIndexInfoEECsl8OoimOLbh_6qdrant.exit.i.i.i.i.i, %_RNvXNtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB2_9RawRwLockNtNtCsbO4BqjCww8C_8lock_api6rwlock9RawRwLock11lock_shared.exit.i.i.i.i
   %i.ag = landingpad { ptr, i32 }
@@ -297,52 +297,52 @@ bb.k:                                             ; preds = %_RINvNtCskKLDkoKarT
 .body.i.i.i.i:                                    ; preds = %bb.m, %bb.k
   %eh.lpad-body.i.i.i.i = phi { ptr, i32 } [ %i.ag, %bb.k ], [ %i.ai, %bb.m ]
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsbO4BqjCww8C_8lock_api6rwlock15RwLockReadGuardNtNtCs27TyLBeV75a_11parking_lot10raw_rwlock9RawRwLockDNtNtNtCs607s0NAIaWN_7segment5entry11entry_point12SegmentEntryEL_EECsl8OoimOLbh_6qdrant(ptr nonnull %.sroa.0.0.i.i.i.i) #16
-          to label %bb.q unwind label %bb.p, !noalias !1343
+          to label %bb.q unwind label %bb.p, !noalias !1344
 
 bb.l:                                             ; preds = %_RNvXNtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB2_9RawRwLockNtNtCsbO4BqjCww8C_8lock_api6rwlock9RawRwLock11lock_shared.exit.i.i.i.i
-  %i.ah = load i8, ptr %i.l, align 1, !range !10, !noalias !1342, !noundef !6
+  %i.ah = load i8, ptr %i.l, align 1, !range !10, !noalias !1343, !noundef !6
   invoke void @_RNvXsg_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs607s0NAIaWN_7segment9json_path8JsonPathNtNtBT_5types16PayloadIndexInfoEENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.m)
-          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs607s0NAIaWN_7segment9json_path8JsonPathNtNtB1z_5types16PayloadIndexInfoEECsl8OoimOLbh_6qdrant.exit.i.i.i.i.i unwind label %bb.m, !noalias !1343
+          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs607s0NAIaWN_7segment9json_path8JsonPathNtNtB1z_5types16PayloadIndexInfoEECsl8OoimOLbh_6qdrant.exit.i.i.i.i.i unwind label %bb.m, !noalias !1344
 
 bb.m:                                             ; preds = %bb.l
   %i.ai = landingpad { ptr, i32 }
           cleanup
   invoke void @_RNvXsg_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCsexYYUdYSQU6_5alloc6string6StringNtNtCs607s0NAIaWN_7segment5types14VectorDataInfoEENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.n)
-          to label %.body.i.i.i.i unwind label %bb.n, !noalias !1343
+          to label %.body.i.i.i.i unwind label %bb.n, !noalias !1344
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs607s0NAIaWN_7segment9json_path8JsonPathNtNtB1z_5types16PayloadIndexInfoEECsl8OoimOLbh_6qdrant.exit.i.i.i.i.i: ; preds = %bb.l
   invoke void @_RNvXsg_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCsexYYUdYSQU6_5alloc6string6StringNtNtCs607s0NAIaWN_7segment5types14VectorDataInfoEENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.n)
-          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types11SegmentInfoECsl8OoimOLbh_6qdrant.exit.i.i.i.i unwind label %bb.k, !noalias !1343
+          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types11SegmentInfoECsl8OoimOLbh_6qdrant.exit.i.i.i.i unwind label %bb.k, !noalias !1344
 
 bb.n:                                             ; preds = %bb.m
   %i.aj = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #15, !noalias !1343
+  call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #15, !noalias !1344
   unreachable
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types11SegmentInfoECsl8OoimOLbh_6qdrant.exit.i.i.i.i: ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs607s0NAIaWN_7segment9json_path8JsonPathNtNtB1z_5types16PayloadIndexInfoEECsl8OoimOLbh_6qdrant.exit.i.i.i.i.i
-  call void @_RNvNtNtCsawlvgPhpsYW_16parking_lot_core11parking_lot13deadlock_impl16release_resource(i64 noundef %i.ac), !noalias !1343
-  call void @_RNvNtNtCsawlvgPhpsYW_16parking_lot_core11parking_lot13deadlock_impl16release_resource(i64 noundef %i.ad), !noalias !1343
-  %i.ak = atomicrmw add ptr %.sroa.0.0.i.i.i.i, i64 -16 release, align 8, !noalias !1343
+  call void @_RNvNtNtCsawlvgPhpsYW_16parking_lot_core11parking_lot13deadlock_impl16release_resource(i64 noundef %i.ac), !noalias !1344
+  call void @_RNvNtNtCsawlvgPhpsYW_16parking_lot_core11parking_lot13deadlock_impl16release_resource(i64 noundef %i.ad), !noalias !1344
+  %i.ak = atomicrmw add ptr %.sroa.0.0.i.i.i.i, i64 -16 release, align 8, !noalias !1344
   %i.al = and i64 %i.ak, -14
   %i.am = icmp eq i64 %i.al, 18
   br i1 %i.am, label %bb.o, label %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters3map12map_try_foldTRjRNtNtCs5QaNqjAn6vc_5shard14locked_segment13LockedSegmentETjB12_EuINtNtNtBa_3ops12control_flow11ControlFlowuENCNvMs3_NtB17_14segment_holderNtB2U_13SegmentHolder4iter0NCIB2_B1X_NtNtCs607s0NAIaWN_7segment5types11SegmentTypeuB25_NCNCNCNvMNtNtCsPYQCUnoTxQ_10collection6shards11local_shardNtB4O_10LocalShard18local_shard_status00s_0NCINvNvNtNtNtB8_6traits8iterator8Iterator3any5checkB3R_NCB4H_s0_0E0E0E0Csl8OoimOLbh_6qdrant.exit.i, !prof !11
 
 bb.o:                                             ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types11SegmentInfoECsl8OoimOLbh_6qdrant.exit.i.i.i.i
-  call void @_RNvMs8_NtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB5_9RawRwLock18unlock_shared_slow(ptr noundef nonnull align 8 %.sroa.0.0.i.i.i.i), !noalias !1343
+  call void @_RNvMs8_NtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB5_9RawRwLock18unlock_shared_slow(ptr noundef nonnull align 8 %.sroa.0.0.i.i.i.i), !noalias !1344
   br label %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters3map12map_try_foldTRjRNtNtCs5QaNqjAn6vc_5shard14locked_segment13LockedSegmentETjB12_EuINtNtNtBa_3ops12control_flow11ControlFlowuENCNvMs3_NtB17_14segment_holderNtB2U_13SegmentHolder4iter0NCIB2_B1X_NtNtCs607s0NAIaWN_7segment5types11SegmentTypeuB25_NCNCNCNvMNtNtCsPYQCUnoTxQ_10collection6shards11local_shardNtB4O_10LocalShard18local_shard_status00s_0NCINvNvNtNtNtB8_6traits8iterator8Iterator3any5checkB3R_NCB4H_s0_0E0E0E0Csl8OoimOLbh_6qdrant.exit.i
 
 bb.p:                                             ; preds = %.body.i.i.i.i
   %i.an = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #15, !noalias !1343
+  call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #15, !noalias !1344
   unreachable
 
 bb.q:                                             ; preds = %.body.i.i.i.i
   resume { ptr, i32 } %eh.lpad-body.i.i.i.i
 
 _RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters3map12map_try_foldTRjRNtNtCs5QaNqjAn6vc_5shard14locked_segment13LockedSegmentETjB12_EuINtNtNtBa_3ops12control_flow11ControlFlowuENCNvMs3_NtB17_14segment_holderNtB2U_13SegmentHolder4iter0NCIB2_B1X_NtNtCs607s0NAIaWN_7segment5types11SegmentTypeuB25_NCNCNCNvMNtNtCsPYQCUnoTxQ_10collection6shards11local_shardNtB4O_10LocalShard18local_shard_status00s_0NCINvNvNtNtNtB8_6traits8iterator8Iterator3any5checkB3R_NCB4H_s0_0E0E0E0Csl8OoimOLbh_6qdrant.exit.i: ; preds = %bb.o, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types11SegmentInfoECsl8OoimOLbh_6qdrant.exit.i.i.i.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !1342
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !1343
   %i.ao = icmp eq i8 %i.ah, 2
   br i1 %i.ao, label %_RINvYINtNtNtNtCsexYYUdYSQU6_5alloc11collections5btree3map4IterjNtNtCs5QaNqjAn6vc_5shard14locked_segment13LockedSegmentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator8try_folduNCINvNtNtB1Z_8adapters3map12map_try_foldTRjRBZ_ETjB3F_EuINtNtNtB21_3ops12control_flow11ControlFlowuENCNvMs3_NtB13_14segment_holderNtB4I_13SegmentHolder4iter0NCIB31_B3K_NtNtCs607s0NAIaWN_7segment5types11SegmentTypeuB3S_NCNCNCNvMNtNtCsPYQCUnoTxQ_10collection6shards11local_shardNtB6D_10LocalShard18local_shard_status00s_0NCINvNvB1T_3any5checkB5G_NCB6w_s0_0E0E0E0B3S_ECsl8OoimOLbh_6qdrant.exit, label %bb.i
 }
@@ -745,12 +745,13 @@ begin_hunk_1_@llvm.memset.p0.i64
 !1335 = distinct !{!1335, !1334, !"_RNCNCNCNvMNtNtCsPYQCUnoTxQ_10collection6shards11local_shardNtB8_10LocalShard18local_shard_status00s_0Csl8OoimOLbh_6qdrant: argument 0"}
 !1336 = distinct !{!1336, i1 true, !"_RINvYINtNtNtNtCsexYYUdYSQU6_5alloc11collections5btree3map4IterjNtNtCs5QaNqjAn6vc_5shard14locked_segment13LockedSegmentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator8try_folduNCINvNtNtB1Z_8adapters3map12map_try_foldTRjRBZ_ETjB3F_EuINtNtNtB21_3ops12control_flow11ControlFlowuENCNvMs3_NtB13_14segment_holderNtB4I_13SegmentHolder4iter0NCIB31_B3K_NtNtCs607s0NAIaWN_7segment5types11SegmentTypeuB3S_NCNCNCNvMNtNtCsPYQCUnoTxQ_10collection6shards11local_shardNtB6D_10LocalShard18local_shard_status00s_0NCINvNvB1T_3any5checkB5G_NCB6w_s0_0E0E0E0B3S_ECsl8OoimOLbh_6qdrant"}
 !1337 = distinct !{!1337, !1336, !"_RINvYINtNtNtNtCsexYYUdYSQU6_5alloc11collections5btree3map4IterjNtNtCs5QaNqjAn6vc_5shard14locked_segment13LockedSegmentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator8try_folduNCINvNtNtB1Z_8adapters3map12map_try_foldTRjRBZ_ETjB3F_EuINtNtNtB21_3ops12control_flow11ControlFlowuENCNvMs3_NtB13_14segment_holderNtB4I_13SegmentHolder4iter0NCIB31_B3K_NtNtCs607s0NAIaWN_7segment5types11SegmentTypeuB3S_NCNCNCNvMNtNtCsPYQCUnoTxQ_10collection6shards11local_shardNtB6D_10LocalShard18local_shard_status00s_0NCINvNvB1T_3any5checkB5G_NCB6w_s0_0E0E0E0B3S_ECsl8OoimOLbh_6qdrant: argument 0"}
-!1338 = !{!1329, !1328}
-!1339 = !{!1331}
-!1340 = !{!1333}
-!1341 = !{!1335}
-!1342 = !{!1335, !1333, !1331, !1337}
-!1343 = !{!1335, !1333, !1331}
-!1344 = !{!"branch_weights", i32 2002, i32 2000}
-!1345 = !{!"branch_weights", !"expected", i32 -2147483648, i32 0}
+!1338 = distinct !{null, null, null, null}
+!1339 = !{!1329, !1328}
+!1340 = !{!1331}
+!1341 = !{!1333}
+!1342 = !{!1335}
+!1343 = !{!1335, !1333, !1331, !1337}
+!1344 = !{!1335, !1333, !1331}
+!1345 = !{!"branch_weights", i32 2002, i32 2000}
+!1346 = !{!"branch_weights", !"expected", i32 -2147483648, i32 0}
 end_hunk_1

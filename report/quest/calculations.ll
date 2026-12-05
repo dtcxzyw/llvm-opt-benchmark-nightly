@@ -202,19 +202,19 @@ bb.a:
   %i.n = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i64 0, ptr %i.n, align 8
   store i64 %i.k, ptr %3, align 8, !tbaa !27
-  store ptr @"_ZNSt17_Function_handlerIFvvEZ32calcProbsOfAllMultiQubitOutcomes5QuregSt6vectorIiSaIiEEE3$_0E9_M_invokeERKSt9_Any_data", ptr %i.m, align 8, !tbaa !35
-  store ptr @"_ZNSt17_Function_handlerIFvvEZ32calcProbsOfAllMultiQubitOutcomes5QuregSt6vectorIiSaIiEEE3$_0E10_M_managerERSt9_Any_dataRKS7_St18_Manager_operation", ptr %i.l, align 8, !tbaa !36
+  store ptr @"_ZNSt17_Function_handlerIFvvEZ32calcProbsOfAllMultiQubitOutcomes5QuregSt6vectorIiSaIiEEE3$_0E9_M_invokeERKSt9_Any_data", ptr %i.m, align 8, !tbaa !36
+  store ptr @"_ZNSt17_Function_handlerIFvvEZ32calcProbsOfAllMultiQubitOutcomes5QuregSt6vectorIiSaIiEEE3$_0E10_M_managerERSt9_Any_dataRKS7_St18_Manager_operation", ptr %i.l, align 8, !tbaa !37
   invoke void @_Z19util_tryAllocVectorRSt6vectorIdSaIdEExSt8functionIFvvEE(ptr noundef nonnull align 8 dereferenceable(24) %0, i64 noundef %i.j, ptr nofree noundef nonnull align 8 dereferenceable(32) %3)
           to label %bb.b unwind label %bb.f
 
 bb.b:                                             ; preds = %bb.a
-  %i.o = load ptr, ptr %i.l, align 8, !tbaa !36   ; 2 uses
+  %i.o = load ptr, ptr %i.l, align 8, !tbaa !37   ; 2 uses
   %.not.i = icmp eq ptr %i.o, null
   br i1 %.not.i, label %_ZNSt14_Function_baseD2Ev.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.p = invoke noundef zeroext i1 %i.o(ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull align 8 dereferenceable(32) %3, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.d ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.d, !inline_history !33 ; 0 uses
 
 bb.d:                                             ; preds = %bb.c
   %i.q = landingpad { ptr, i32 }
@@ -224,7 +224,7 @@ bb.d:                                             ; preds = %bb.c
   unreachable
 
 _ZNSt14_Function_baseD2Ev.exit:                   ; preds = %bb.b, %bb.c
-  %i.s = load ptr, ptr %0, align 8, !tbaa !39
+  %i.s = load ptr, ptr %0, align 8, !tbaa !40
   %i.t = load ptr, ptr %2, align 8, !tbaa !20     ; 2 uses
   %i.u = load ptr, ptr %i.b, align 8, !tbaa !19
   %i.v = ptrtoint ptr %i.u to i64
@@ -242,13 +242,13 @@ bb.e:                                             ; preds = %_ZNSt14_Function_ba
 bb.f:                                             ; preds = %bb.a
   %i.aa = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %i.ab = load ptr, ptr %i.l, align 8, !tbaa !36  ; 2 uses
+  %i.ab = load ptr, ptr %i.l, align 8, !tbaa !37  ; 2 uses
   %.not.i4 = icmp eq ptr %i.ab, null
   br i1 %.not.i4, label %_ZNSt14_Function_baseD2Ev.exit5, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
   %i.ac = invoke noundef zeroext i1 %i.ab(ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull align 8 dereferenceable(32) %3, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit5 unwind label %bb.h ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit5 unwind label %bb.h, !inline_history !33 ; 0 uses
 
 bb.h:                                             ; preds = %bb.g
   %i.ad = landingpad { ptr, i32 }
@@ -265,13 +265,13 @@ bb.i:                                             ; preds = %_ZNSt14_Function_ba
 _ZNSt14_Function_baseD2Ev.exit5:                  ; preds = %bb.g, %bb.f, %bb.i
   %.pn = phi { ptr, i32 } [ %i.af, %bb.i ], [ %i.aa, %bb.f ], [ %i.aa, %bb.g ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #13
-  %i.ag = load ptr, ptr %0, align 8, !tbaa !39    ; 3 uses
+  %i.ag = load ptr, ptr %0, align 8, !tbaa !40    ; 3 uses
   %.not.i.i.i = icmp eq ptr %i.ag, null
   br i1 %.not.i.i.i, label %_ZNSt6vectorIdSaIdEED2Ev.exit, label %bb.j
 
 bb.j:                                             ; preds = %_ZNSt14_Function_baseD2Ev.exit5
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !40
+  %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !41
   %i.aj = ptrtoint ptr %i.ai to i64
   %i.ak = ptrtoint ptr %i.ag to i64
   %i.al = sub i64 %i.aj, %i.ak
@@ -290,7 +290,7 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 ; Function Attrs: mustprogress uwtable
 define internal void @"_ZNSt17_Function_handlerIFvvEZ32calcProbsOfAllMultiQubitOutcomes5QuregSt6vectorIiSaIiEEE3$_0E9_M_invokeERKSt9_Any_data"(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0) #0 align 2 {
 bb.a:
-  %.val = load ptr, ptr %0, align 8, !tbaa !42
+  %.val = load ptr, ptr %0, align 8, !tbaa !43
   %.val.val = load i64, ptr %.val, align 8, !tbaa !25
   tail call void @_Z27validate_tempAllocSucceededbxxPKc(i1 noundef zeroext false, i64 noundef %.val.val, i64 noundef 8, ptr noundef nonnull @"__func__._ZZ32calcProbsOfAllMultiQubitOutcomes5QuregSt6vectorIiSaIiEEENK3$_0clEv")
   ret void
@@ -306,11 +306,11 @@ bb.a:
   ]
 
 bb.b:                                             ; preds = %bb.a
-  store ptr @"_ZTIZ32calcProbsOfAllMultiQubitOutcomes5QuregSt6vectorIiSaIiEEE3$_0", ptr %0, align 8, !tbaa !44
+  store ptr @"_ZTIZ32calcProbsOfAllMultiQubitOutcomes5QuregSt6vectorIiSaIiEEE3$_0", ptr %0, align 8, !tbaa !45
   br label %"_ZNSt14_Function_base13_Base_managerIZ32calcProbsOfAllMultiQubitOutcomes5QuregSt6vectorIiSaIiEEE3$_0E10_M_managerERSt9_Any_dataRKS7_St18_Manager_operation.exit"
 
 bb.c:                                             ; preds = %bb.a
-  store ptr %1, ptr %0, align 8, !tbaa !45
+  store ptr %1, ptr %0, align 8, !tbaa !46
   br label %"_ZNSt14_Function_base13_Base_managerIZ32calcProbsOfAllMultiQubitOutcomes5QuregSt6vectorIiSaIiEEE3$_0E10_M_managerERSt9_Any_dataRKS7_St18_Manager_operation.exit"
 
 bb.d:                                             ; preds = %bb.a
@@ -410,17 +410,18 @@ attributes #17 = { noreturn nounwind }
 !30 = !{!12, !6, i64 0}
 !31 = !{!11, !11, i64 0}
 !32 = !{i64 0, i64 4, !16, i64 4, i64 4, !16, i64 8, i64 4, !16, i64 12, i64 4, !16, i64 16, i64 4, !16, i64 20, i64 4, !16, i64 24, i64 4, !16, i64 28, i64 4, !16, i64 32, i64 8, !25, i64 40, i64 8, !25, i64 48, i64 8, !25, i64 56, i64 8, !25, i64 64, i64 8, !25, i64 72, i64 8, !31, i64 80, i64 8, !31, i64 88, i64 8, !31, i64 96, i64 8, !31}
-!33 = !{!"_ZTSSt14_Function_base", !5, i64 0, !10, i64 16}
-!34 = !{!"_ZTSSt8functionIFvvEE", !33, i64 0, !10, i64 24}
-!35 = !{!34, !10, i64 24}
-!36 = !{!33, !10, i64 16}
-!37 = !{!"p1 double", !10, i64 0}
-!38 = !{!"_ZTSNSt12_Vector_baseIdSaIdEE17_Vector_impl_dataE", !37, i64 0, !37, i64 8, !37, i64 16}
-!39 = !{!38, !37, i64 0}
-!40 = !{!38, !37, i64 16}
-!41 = !{!"_ZTSZ32calcProbsOfAllMultiQubitOutcomes5QuregSt6vectorIiSaIiEEE3$_0", !26, i64 0}
-!42 = !{!41, !26, i64 0}
-!43 = !{!"p1 _ZTSSt9type_info", !10, i64 0}
-!44 = !{!43, !43, i64 0}
-!45 = !{!10, !10, i64 0}
+!33 = distinct !{null}
+!34 = !{!"_ZTSSt14_Function_base", !5, i64 0, !10, i64 16}
+!35 = !{!"_ZTSSt8functionIFvvEE", !34, i64 0, !10, i64 24}
+!36 = !{!35, !10, i64 24}
+!37 = !{!34, !10, i64 16}
+!38 = !{!"p1 double", !10, i64 0}
+!39 = !{!"_ZTSNSt12_Vector_baseIdSaIdEE17_Vector_impl_dataE", !38, i64 0, !38, i64 8, !38, i64 16}
+!40 = !{!39, !38, i64 0}
+!41 = !{!39, !38, i64 16}
+!42 = !{!"_ZTSZ32calcProbsOfAllMultiQubitOutcomes5QuregSt6vectorIiSaIiEEE3$_0", !26, i64 0}
+!43 = !{!42, !26, i64 0}
+!44 = !{!"p1 _ZTSSt9type_info", !10, i64 0}
+!45 = !{!44, !44, i64 0}
+!46 = !{!10, !10, i64 0}
 end_hunk_0

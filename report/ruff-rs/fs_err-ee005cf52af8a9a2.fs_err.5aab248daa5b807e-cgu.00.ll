@@ -202,7 +202,7 @@ bb.e:                                             ; preds = %bb.d
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs2AWtUsOyxgP_3std2io5error5ErrorECs7MCQ1YhxpSY_6fs_err(ptr %.0.val) unnamed_addr #0 personality ptr @rust_eh_personality !guid !33 {
+define internal fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs2AWtUsOyxgP_3std2io5error5ErrorECs7MCQ1YhxpSY_6fs_err(ptr %.0.val) unnamed_addr #0 personality ptr @rust_eh_personality !guid !34 {
 bb.a:
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.0.val) ]
   %i.a = ptrtoint ptr %.0.val to i64              ; 2 uses
@@ -238,17 +238,17 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val.i.i.i.i) ]
   invoke void %i.h(ptr noundef nonnull %.val.i.i.i.i)
-          to label %bb.e unwind label %bb.g
+          to label %bb.e unwind label %bb.g, !inline_history !33
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %i.i = getelementptr inbounds nuw i8, ptr %.val1.i.i.i.i, i64 8
-  %i.j = load i64, ptr %i.i, align 8, !range !34, !invariant.load !5 ; 2 uses
+  %i.j = load i64, ptr %i.i, align 8, !range !35, !invariant.load !5 ; 2 uses
   %i.k = icmp eq i64 %i.j, 0
   br i1 %i.k, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtNtCs2AWtUsOyxgP_3std2io5error6CustomEECs7MCQ1YhxpSY_6fs_err.exit.i.i.i, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.l = getelementptr inbounds nuw i8, ptr %.val1.i.i.i.i, i64 16
-  %i.m = load i64, ptr %i.l, align 8, !range !35, !invariant.load !5
+  %i.m = load i64, ptr %i.l, align 8, !range !36, !invariant.load !5
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val.i.i.i.i) ]
   tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i.i.i, i64 noundef range(i64 1, -9223372036854775808) %i.j, i64 noundef range(i64 1, 536870913) %i.m) #12
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtNtCs2AWtUsOyxgP_3std2io5error6CustomEECs7MCQ1YhxpSY_6fs_err.exit.i.i.i
@@ -257,13 +257,13 @@ bb.g:                                             ; preds = %bb.d
   %i.n = landingpad { ptr, i32 }
           cleanup
   %i.o = getelementptr inbounds nuw i8, ptr %.val1.i.i.i.i, i64 8
-  %i.p = load i64, ptr %i.o, align 8, !range !34, !invariant.load !5 ; 2 uses
+  %i.p = load i64, ptr %i.o, align 8, !range !35, !invariant.load !5 ; 2 uses
   %i.q = icmp eq i64 %i.p, 0
   br i1 %i.q, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.r = getelementptr inbounds nuw i8, ptr %.val1.i.i.i.i, i64 16
-  %i.s = load i64, ptr %i.r, align 8, !range !35, !invariant.load !5
+  %i.s = load i64, ptr %i.r, align 8, !range !36, !invariant.load !5
   tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i.i.i, i64 noundef range(i64 1, -9223372036854775808) %i.p, i64 noundef range(i64 1, 536870913) %i.s) #12
   br label %bb.i
 
@@ -280,7 +280,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCs2AWtUsOyxgP_3std2io5error14rep
 }
 
 ; Function Attrs: inlinehint mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: read, inaccessiblemem: write) uwtable
-define internal fastcc noundef range(i8 0, 42) i8 @_RNvMs3_NtNtCs2AWtUsOyxgP_3std2io5errorNtB5_5Error4kind(ptr %.0.val) unnamed_addr #1 personality ptr @rust_eh_personality !guid !36 {
+define internal fastcc noundef range(i8 0, 42) i8 @_RNvMs3_NtNtCs2AWtUsOyxgP_3std2io5errorNtB5_5Error4kind(ptr %.0.val) unnamed_addr #1 personality ptr @rust_eh_personality !guid !37 {
 bb.a:
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.0.val) ]
   %i.a = ptrtoint ptr %.0.val to i64              ; 3 uses
@@ -313,12 +313,12 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %.0.val, i64 16
-  %i.j = load i8, ptr %i.i, align 8, !range !37, !noundef !5
+  %i.j = load i8, ptr %i.i, align 8, !range !38, !noundef !5
   br label %_RNvNtNtNtNtCs2AWtUsOyxgP_3std3sys2io5error4unix17decode_error_kind.exit
 
 bb.e:                                             ; preds = %bb.a
   %i.k = getelementptr i8, ptr %.0.val, i64 15
-  %i.l = load i8, ptr %i.k, align 8, !range !37, !noundef !5
+  %i.l = load i8, ptr %i.k, align 8, !range !38, !noundef !5
   br label %_RNvNtNtNtNtCs2AWtUsOyxgP_3std3sys2io5error4unix17decode_error_kind.exit
 
 switch.lookup:                                    ; preds = %bb.b
@@ -333,7 +333,7 @@ _RNvNtNtNtNtCs2AWtUsOyxgP_3std3sys2io5error4unix17decode_error_kind.exit: ; pred
 }
 
 ; Function Attrs: nonlazybind uwtable
-define noundef zeroext i1 @_RNvXs2_NtCs7MCQ1YhxpSY_6fs_err6errorsNtB5_15SourceDestErrorNtNtCs4NRVxsYgnAr_4core3fmt7Display3fmt(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(64) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(24) %1) unnamed_addr #0 !guid !38 {
+define noundef zeroext i1 @_RNvXs2_NtCs7MCQ1YhxpSY_6fs_err6errorsNtB5_15SourceDestErrorNtNtCs4NRVxsYgnAr_4core3fmt7Display3fmt(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(64) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(24) %1) unnamed_addr #0 !guid !39 {
 bb.a:
   %i.a = alloca [16 x i8], align 8                ; 5 uses
   %i.b = alloca [32 x i8], align 8                ; 7 uses
@@ -360,7 +360,7 @@ bb.a:
   %i.r = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   store i64 %i.q, ptr %i.r, align 8
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.t = load i8, ptr %i.s, align 8, !range !39, !noundef !5
+  %i.t = load i8, ptr %i.s, align 8, !range !40, !noundef !5
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 5 uses
   switch i8 %i.t, label %default.unreachable120 [
     i8 0, label %.split
@@ -468,7 +468,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b, %.spli
 }
 
 ; Function Attrs: nonlazybind uwtable
-define noundef zeroext i1 @_RNvXs_NtCs7MCQ1YhxpSY_6fs_err6errorsNtB4_5ErrorNtNtCs4NRVxsYgnAr_4core3fmt7Display3fmt(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(40) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(24) %1) unnamed_addr #0 !guid !40 {
+define noundef zeroext i1 @_RNvXs_NtCs7MCQ1YhxpSY_6fs_err6errorsNtB4_5ErrorNtNtCs4NRVxsYgnAr_4core3fmt7Display3fmt(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(40) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(24) %1) unnamed_addr #0 !guid !41 {
 bb.a:
   %i.a = alloca [16 x i8], align 8                ; 5 uses
   %i.b = alloca [16 x i8], align 8                ; 5 uses
@@ -511,7 +511,7 @@ bb.a:
   %i.ak = getelementptr inbounds nuw i8, ptr %i.af, i64 8
   store i64 %i.aj, ptr %i.ak, align 8
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.am = load i8, ptr %i.al, align 8, !range !41, !noundef !5
+  %i.am = load i8, ptr %i.al, align 8, !range !42, !noundef !5
   %i.an = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 30 uses
   switch i8 %i.am, label %default.unreachable525 [
     i8 0, label %.split
@@ -914,13 +914,14 @@ attributes #12 = { nounwind }
 !30 = !{i64 6821254700414229239}
 !31 = !{!29, !28, !26, !24}
 !32 = !{!29, !26, !24}
-!33 = !{i64 3517170800715792157}
-!34 = !{i64 0, i64 -9223372036854775808}
-!35 = !{i64 1, i64 536870913}
-!36 = !{i64 -6653318260805540446}
-!37 = !{i8 0, i8 42}
-!38 = !{i64 -647960704820646436}
-!39 = !{i8 0, i8 5}
-!40 = !{i64 6812323025108979656}
-!41 = !{i8 0, i8 30}
+!33 = distinct !{null, null, null, null, null, null}
+!34 = !{i64 3517170800715792157}
+!35 = !{i64 0, i64 -9223372036854775808}
+!36 = !{i64 1, i64 536870913}
+!37 = !{i64 -6653318260805540446}
+!38 = !{i8 0, i8 42}
+!39 = !{i64 -647960704820646436}
+!40 = !{i8 0, i8 5}
+!41 = !{i64 6812323025108979656}
+!42 = !{i8 0, i8 30}
 end_hunk_1

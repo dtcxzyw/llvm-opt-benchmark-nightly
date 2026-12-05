@@ -53,20 +53,20 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %1, i8 0, i64 16, i1 false)
-  store ptr @"_ZNSt17_Function_handlerIFvvEZ16initialize_libuvE3$_0E9_M_invokeERKSt9_Any_data", ptr %i.b, align 8, !tbaa !11
-  store ptr @"_ZNSt17_Function_handlerIFvvEZ16initialize_libuvE3$_0E10_M_managerERSt9_Any_dataRKS3_St18_Manager_operation", ptr %i.a, align 8, !tbaa !12
+  store ptr @"_ZNSt17_Function_handlerIFvvEZ16initialize_libuvE3$_0E9_M_invokeERKSt9_Any_data", ptr %i.b, align 8, !tbaa !12
+  store ptr @"_ZNSt17_Function_handlerIFvvEZ16initialize_libuvE3$_0E10_M_managerERSt9_Any_dataRKS3_St18_Manager_operation", ptr %i.a, align 8, !tbaa !13
   invoke void @_ZN4lean7lthreadC1ERKSt8functionIFvvEE(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull align 8 dereferenceable(32) %1)
           to label %bb.b unwind label %bb.e
 
 bb.b:                                             ; preds = %bb.a
   call void @_ZN4lean7lthreadD1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %0) #8
-  %i.c = load ptr, ptr %i.a, align 8, !tbaa !12   ; 2 uses
+  %i.c = load ptr, ptr %i.a, align 8, !tbaa !13   ; 2 uses
   %.not.i = icmp eq ptr %i.c, null
   br i1 %.not.i, label %_ZNSt14_Function_baseD2Ev.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.d = invoke noundef zeroext i1 %i.c(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %1, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.d ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.d, !inline_history !9 ; 0 uses
 
 bb.d:                                             ; preds = %bb.c
   %i.e = landingpad { ptr, i32 }
@@ -82,13 +82,13 @@ _ZNSt14_Function_baseD2Ev.exit:                   ; preds = %bb.b, %bb.c
 bb.e:                                             ; preds = %bb.a
   %i.g = landingpad { ptr, i32 }
           cleanup
-  %i.h = load ptr, ptr %i.a, align 8, !tbaa !12   ; 2 uses
+  %i.h = load ptr, ptr %i.a, align 8, !tbaa !13   ; 2 uses
   %.not.i1 = icmp eq ptr %i.h, null
   br i1 %.not.i1, label %_ZNSt14_Function_baseD2Ev.exit2, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.i = invoke noundef zeroext i1 %i.h(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %1, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit2 unwind label %bb.g ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit2 unwind label %bb.g, !inline_history !9 ; 0 uses
 
 bb.g:                                             ; preds = %bb.f
   %i.j = landingpad { ptr, i32 }
@@ -183,7 +183,7 @@ bb.b:                                             ; preds = %bb.a
 
 "_ZNSt14_Function_base13_Base_managerIZ16initialize_libuvE3$_0E10_M_managerERSt9_Any_dataRKS3_St18_Manager_operation.exit.sink.split": ; preds = %bb.a, %bb.b
   %.sink = phi ptr [ %1, %bb.b ], [ @"_ZTIZ16initialize_libuvE3$_0", %bb.a ]
-  store ptr %.sink, ptr %0, align 8, !tbaa !13
+  store ptr %.sink, ptr %0, align 8, !tbaa !14
   br label %"_ZNSt14_Function_base13_Base_managerIZ16initialize_libuvE3$_0E10_M_managerERSt9_Any_dataRKS3_St18_Manager_operation.exit"
 
 "_ZNSt14_Function_base13_Base_managerIZ16initialize_libuvE3$_0E10_M_managerERSt9_Any_dataRKS3_St18_Manager_operation.exit": ; preds = %"_ZNSt14_Function_base13_Base_managerIZ16initialize_libuvE3$_0E10_M_managerERSt9_Any_dataRKS3_St18_Manager_operation.exit.sink.split", %bb.a
@@ -216,9 +216,10 @@ attributes #9 = { noreturn nounwind }
 !6 = !{!"__libc_errno", !5, i64 0}
 !7 = !{!6, !5, i64 0}
 !8 = !{!"any pointer", !4, i64 0}
-!9 = !{!"_ZTSSt14_Function_base", !4, i64 0, !8, i64 16}
-!10 = !{!"_ZTSSt8functionIFvvEE", !9, i64 0, !8, i64 24}
-!11 = !{!10, !8, i64 24}
-!12 = !{!9, !8, i64 16}
-!13 = !{!8, !8, i64 0}
+!9 = distinct !{null}
+!10 = !{!"_ZTSSt14_Function_base", !4, i64 0, !8, i64 16}
+!11 = !{!"_ZTSSt8functionIFvvEE", !10, i64 0, !8, i64 24}
+!12 = !{!11, !8, i64 24}
+!13 = !{!10, !8, i64 16}
+!14 = !{!8, !8, i64 0}
 end_hunk_0

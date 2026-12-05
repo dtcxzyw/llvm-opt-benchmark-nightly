@@ -205,6 +205,7 @@ _ZN4mlir9Operation10getRegionsEv.exit36.i:        ; preds = %.lr.ph237.i
   %i.vc = zext nneg i32 %i.vb to i64
   %i.vd = getelementptr inbounds nuw i8, ptr %i.va, i64 %i.vc
   %.pre277.i = load i32, ptr %i.bb, align 8, !tbaa !131
+  %.pre3.i38.pre.i = load ptr, ptr %21, align 8, !tbaa !134
   br label %.lr.ph234.i
 
 ._crit_edge235.i:                                 ; preds = %_ZN4llvm23SmallVectorTemplateBaseISt5tupleIJPN4mlir6RegionEjjjPNS_20ScopedHashTableScopeINS_9StringRefEcNS_12DenseMapInfoIS6_vEENS_15MallocAllocatorEEEEELb0EE9push_backEOSC_.exit43.i, %.lr.ph237.i
@@ -214,6 +215,7 @@ _ZN4mlir9Operation10getRegionsEv.exit36.i:        ; preds = %.lr.ph237.i
   br i1 %.not194.i, label %._crit_edge238.i, label %.lr.ph237.i
 
 .lr.ph234.i:                                      ; preds = %_ZN4llvm23SmallVectorTemplateBaseISt5tupleIJPN4mlir6RegionEjjjPNS_20ScopedHashTableScopeINS_9StringRefEcNS_12DenseMapInfoIS6_vEENS_15MallocAllocatorEEEEELb0EE9push_backEOSC_.exit43.i, %_ZN4mlir9Operation10getRegionsEv.exit36.i
+  %.pre3.i38.i = phi ptr [ %i.xy, %_ZN4llvm23SmallVectorTemplateBaseISt5tupleIJPN4mlir6RegionEjjjPNS_20ScopedHashTableScopeINS_9StringRefEcNS_12DenseMapInfoIS6_vEENS_15MallocAllocatorEEEEELb0EE9push_backEOSC_.exit43.i ], [ %.pre3.i38.pre.i, %_ZN4mlir9Operation10getRegionsEv.exit36.i ] ; 4 uses
   %i.vg = phi i32 [ %i.yq, %_ZN4llvm23SmallVectorTemplateBaseISt5tupleIJPN4mlir6RegionEjjjPNS_20ScopedHashTableScopeINS_9StringRefEcNS_12DenseMapInfoIS6_vEENS_15MallocAllocatorEEEEELb0EE9push_backEOSC_.exit43.i ], [ %.pre277.i, %_ZN4mlir9Operation10getRegionsEv.exit36.i ] ; 2 uses
   %.0233.i = phi ptr [ %i.yr, %_ZN4llvm23SmallVectorTemplateBaseISt5tupleIJPN4mlir6RegionEjjjPNS_20ScopedHashTableScopeINS_9StringRefEcNS_12DenseMapInfoIS6_vEENS_15MallocAllocatorEEEEELb0EE9push_backEOSC_.exit43.i ], [ %i.va, %_ZN4mlir9Operation10getRegionsEv.exit36.i ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %25) #31
@@ -229,7 +231,6 @@ _ZN4mlir9Operation10getRegionsEv.exit36.i:        ; preds = %.lr.ph237.i
   %i.vl = add nuw nsw i64 %i.vk, 1                ; 2 uses
   %i.vm = load i32, ptr %i.bc, align 4, !tbaa !132
   %.not.i.i.not.i37.i = icmp ult i32 %i.vg, %i.vm
-  %.pre3.i38.i = load ptr, ptr %21, align 8, !tbaa !134 ; 4 uses
   br i1 %.not.i.i.not.i37.i, label %_ZN4llvm23SmallVectorTemplateBaseISt5tupleIJPN4mlir6RegionEjjjPNS_20ScopedHashTableScopeINS_9StringRefEcNS_12DenseMapInfoIS6_vEENS_15MallocAllocatorEEEEELb0EE9push_backEOSC_.exit43.i, label %bb.bd, !prof !133
 
 bb.bd:                                            ; preds = %.lr.ph234.i
@@ -356,7 +357,7 @@ _ZN4llvm23SmallVectorTemplateBaseISt5tupleIJPN4mlir6RegionEjjjPNS_20ScopedHashTa
   br label %_ZN4llvm23SmallVectorTemplateBaseISt5tupleIJPN4mlir6RegionEjjjPNS_20ScopedHashTableScopeINS_9StringRefEcNS_12DenseMapInfoIS6_vEENS_15MallocAllocatorEEEEELb0EE9push_backEOSC_.exit43.i
 
 _ZN4llvm23SmallVectorTemplateBaseISt5tupleIJPN4mlir6RegionEjjjPNS_20ScopedHashTableScopeINS_9StringRefEcNS_12DenseMapInfoIS6_vEENS_15MallocAllocatorEEEEELb0EE9push_backEOSC_.exit43.i: ; preds = %_ZN4llvm23SmallVectorTemplateBaseISt5tupleIJPN4mlir6RegionEjjjPNS_20ScopedHashTableScopeINS_9StringRefEcNS_12DenseMapInfoIS6_vEENS_15MallocAllocatorEEEEELb0EE4growEm.exit.i, %bb.be, %.lr.ph234.i
-  %i.xy = phi ptr [ %.pre3.i38.i, %.lr.ph234.i ], [ %i.vs, %bb.be ], [ %i.vu, %_ZN4llvm23SmallVectorTemplateBaseISt5tupleIJPN4mlir6RegionEjjjPNS_20ScopedHashTableScopeINS_9StringRefEcNS_12DenseMapInfoIS6_vEENS_15MallocAllocatorEEEEELb0EE4growEm.exit.i ]
+  %i.xy = phi ptr [ %.pre3.i38.i, %.lr.ph234.i ], [ %i.vs, %bb.be ], [ %i.vu, %_ZN4llvm23SmallVectorTemplateBaseISt5tupleIJPN4mlir6RegionEjjjPNS_20ScopedHashTableScopeINS_9StringRefEcNS_12DenseMapInfoIS6_vEENS_15MallocAllocatorEEEEELb0EE4growEm.exit.i ] ; 2 uses
   %.016.i.i.i42.i = phi ptr [ %25, %.lr.ph234.i ], [ %i.vt, %bb.be ], [ %25, %_ZN4llvm23SmallVectorTemplateBaseISt5tupleIJPN4mlir6RegionEjjjPNS_20ScopedHashTableScopeINS_9StringRefEcNS_12DenseMapInfoIS6_vEENS_15MallocAllocatorEEEEELb0EE4growEm.exit.i ] ; 5 uses
   %i.xz = load i32, ptr %i.bb, align 8, !tbaa !131
   %i.ya = zext i32 %i.xz to i64

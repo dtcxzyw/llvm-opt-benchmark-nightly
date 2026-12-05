@@ -202,7 +202,7 @@ bb.a:
 define { i64, i64 } @_RINvMs2_NtNtCsG258MDvU3F_3std6thread5localINtB6_8LocalKeyINtNtCskKLDkoKarTP_4core4cell4CellTyyEEE4withNCNvMNtNtBa_4hash6randomNtB1H_11RandomState3new0B20_ECsiOEEQt9hBE2_17pyo3_build_config(ptr nofree readonly align 8 captures(none) %0) unnamed_addr #1 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load ptr, ptr %0, align 8
-  %i.b = tail call ptr %i.a(ptr align 8 null), !inline_history !5 ; 2 uses
+  %i.b = tail call ptr %i.a(ptr align 8 null), !inline_history !6 ; 2 uses
   %i.c = icmp eq ptr %i.b, null
   br i1 %i.c, label %bb.b, label %bb.c
 
@@ -468,7 +468,7 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.c
   invoke void %i.e(ptr nonnull %i.a)
-          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsiOEEQt9hBE2_17pyo3_build_config.exit unwind label %bb.e
+          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsiOEEQt9hBE2_17pyo3_build_config.exit unwind label %bb.e, !inline_history !7
 
 bb.e:                                             ; preds = %bb.d
   %i.f = landingpad { ptr, i32 }
@@ -864,7 +864,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e
   invoke void %i.j(ptr nonnull %i.f)
-          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsiOEEQt9hBE2_17pyo3_build_config.exit.i.i unwind label %bb.g
+          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsiOEEQt9hBE2_17pyo3_build_config.exit.i.i unwind label %bb.g, !inline_history !5
 
 bb.g:                                             ; preds = %bb.f
   %i.k = landingpad { ptr, i32 }
@@ -931,7 +931,7 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.f
   invoke void %i.j(ptr nonnull %i.f)
-          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsiOEEQt9hBE2_17pyo3_build_config.exit.i.i unwind label %bb.h
+          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsiOEEQt9hBE2_17pyo3_build_config.exit.i.i unwind label %bb.h, !inline_history !5
 
 bb.h:                                             ; preds = %bb.g
   %i.k = landingpad { ptr, i32 }
@@ -999,7 +999,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e
   invoke void %i.j(ptr nonnull %i.f)
-          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsiOEEQt9hBE2_17pyo3_build_config.exit.i.i unwind label %bb.g
+          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsiOEEQt9hBE2_17pyo3_build_config.exit.i.i unwind label %bb.g, !inline_history !5
 
 bb.g:                                             ; preds = %bb.f
   %i.k = landingpad { ptr, i32 }
@@ -1064,7 +1064,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e
   invoke void %i.j(ptr nonnull %i.f)
-          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsiOEEQt9hBE2_17pyo3_build_config.exit.i.i unwind label %bb.g
+          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsiOEEQt9hBE2_17pyo3_build_config.exit.i.i unwind label %bb.g, !inline_history !5
 
 bb.g:                                             ; preds = %bb.f
   %i.k = landingpad { ptr, i32 }
@@ -1161,7 +1161,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e
   invoke void %i.j(ptr nonnull %i.f)
-          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsiOEEQt9hBE2_17pyo3_build_config.exit.i.i unwind label %bb.g
+          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsiOEEQt9hBE2_17pyo3_build_config.exit.i.i unwind label %bb.g, !inline_history !5
 
 bb.g:                                             ; preds = %bb.f
   %i.k = landingpad { ptr, i32 }
@@ -1564,7 +1564,7 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.d
   invoke void %i.h(ptr nonnull %i.d)
-          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsiOEEQt9hBE2_17pyo3_build_config.exit.i unwind label %bb.f
+          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsiOEEQt9hBE2_17pyo3_build_config.exit.i unwind label %bb.f, !inline_history !8
 
 bb.f:                                             ; preds = %bb.e
   %i.i = landingpad { ptr, i32 }
@@ -1967,7 +1967,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDINtN
 bb.b:                                             ; preds = %.lr.ph
   %i.h = load ptr, ptr %i.c, align 8
   invoke void %i.g(ptr %i.h)
-          to label %bb.c unwind label %bb.d
+          to label %bb.c unwind label %bb.d, !inline_history !9
 
 bb.c:                                             ; preds = %bb.b, %.lr.ph
   invoke void @_RNvXs8_NtCsexYYUdYSQU6_5alloc5boxedINtB5_3BoxDINtNtNtCskKLDkoKarTP_4core3ops8function5FnMutuEp6OutputINtNtBP_6result6ResultuNtNtNtBP_2io5error5ErrorENtNtBP_6marker4SendNtB2p_4SyncEL_ENtNtBN_4drop4Drop4dropCsiOEEQt9hBE2_17pyo3_build_config(ptr nonnull align 8 %i.c) #15
@@ -2370,7 +2370,7 @@ define void @_RNvXsB_NtCsexYYUdYSQU6_5alloc6stringeNtB5_8ToString9to_stringCsiOE
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  call void @_RINvXs_NvMNtCsexYYUdYSQU6_5alloc5sliceSp9to_vec_inhNtB5_10ConvertVec6to_vecNtNtBa_5alloc6GlobalECs5GPH1eSwN50_14target_lexicon(ptr nonnull sret([24 x i8]) align 8 %i.a, ptr %1, i64 %2) #15, !noalias !8
+  call void @_RINvXs_NvMNtCsexYYUdYSQU6_5alloc5sliceSp9to_vec_inhNtB5_10ConvertVec6to_vecNtNtBa_5alloc6GlobalECs5GPH1eSwN50_14target_lexicon(ptr nonnull sret([24 x i8]) align 8 %i.a, ptr %1, i64 %2) #15, !noalias !12
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(24) %i.a, i64 24, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   ret void
@@ -2773,7 +2773,7 @@ bb.a:
   store ptr %1, ptr %i.a, align 8
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
   store ptr %2, ptr %i.b, align 8
-  %i.c = call { ptr, i64 } @_RNvMs4_NtCskKLDkoKarTP_4core3fmtNtB5_9Arguments23as_statically_known_strCsiOEEQt9hBE2_17pyo3_build_config(ptr nonnull align 8 %i.a) #15, !inline_history !9 ; 2 uses
+  %i.c = call { ptr, i64 } @_RNvMs4_NtCskKLDkoKarTP_4core3fmtNtB5_9Arguments23as_statically_known_strCsiOEEQt9hBE2_17pyo3_build_config(ptr nonnull align 8 %i.a) #15, !inline_history !13 ; 2 uses
   %i.d = extractvalue { ptr, i64 } %i.c, 0        ; 2 uses
   %.not.i = icmp eq ptr %i.d, null
   br i1 %.not.i, label %bb.f, label %bb.b
@@ -2781,7 +2781,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.e = extractvalue { ptr, i64 } %i.c, 1
   %i.f = load ptr, ptr %0, align 8
-  %i.g = call ptr @_RNvXs7_NtNtCsexYYUdYSQU6_5alloc2io5implsINtNtB9_3vec3VechENtNtNtCskKLDkoKarTP_4core2io5write5Write9write_allCsiOEEQt9hBE2_17pyo3_build_config(ptr align 8 %i.f, ptr nonnull %i.d, i64 %i.e) #15, !inline_history !9 ; 3 uses
+  %i.g = call ptr @_RNvXs7_NtNtCsexYYUdYSQU6_5alloc2io5implsINtNtB9_3vec3VechENtNtNtCskKLDkoKarTP_4core2io5write5Write9write_allCsiOEEQt9hBE2_17pyo3_build_config(ptr align 8 %i.f, ptr nonnull %i.d, i64 %i.e) #15, !inline_history !13 ; 3 uses
   %.not.i.not.i = icmp eq ptr %i.g, null
   br i1 %.not.i.not.i, label %_RNvXs_NvNtNtCskKLDkoKarTP_4core3fmt5Write9write_fmtQINtNvNtNtBa_2io5write17default_write_fmt7AdapterINtNtCsexYYUdYSQU6_5alloc3vec3VechEENtB4_12SpecWriteFmt14spec_write_fmtCsiOEEQt9hBE2_17pyo3_build_config.exit, label %bb.c
 
@@ -2793,7 +2793,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   invoke void @_RNvXs1_NtNtNtCskKLDkoKarTP_4core2io5error4reprNtB5_4ReprNtNtNtBb_3ops4drop4Drop4dropCsiOEEQt9hBE2_17pyo3_build_config(ptr nonnull align 8 %i.h) #15
-          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorEECsiOEEQt9hBE2_17pyo3_build_config.exit.i.i unwind label %bb.e, !inline_history !9
+          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorEECsiOEEQt9hBE2_17pyo3_build_config.exit.i.i unwind label %bb.e, !inline_history !13
 
 bb.e:                                             ; preds = %bb.d
   %i.k = landingpad { ptr, i32 }
@@ -2808,7 +2808,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultuNtNtNtB4_2io5erro
 bb.f:                                             ; preds = %bb.a
   %i.l = load ptr, ptr %i.a, align 8
   %i.m = load ptr, ptr %i.b, align 8
-  %i.n = call zeroext i1 @_RNvNtCskKLDkoKarTP_4core3fmt5write(ptr align 8 %0, ptr nonnull align 8 @4, ptr %i.l, ptr %i.m), !inline_history !9
+  %i.n = call zeroext i1 @_RNvNtCskKLDkoKarTP_4core3fmt5write(ptr align 8 %0, ptr nonnull align 8 @4, ptr %i.l, ptr %i.m), !inline_history !13
   br label %_RNvXs_NvNtNtCskKLDkoKarTP_4core3fmt5Write9write_fmtQINtNvNtNtBa_2io5write17default_write_fmt7AdapterINtNtCsexYYUdYSQU6_5alloc3vec3VechEENtB4_12SpecWriteFmt14spec_write_fmtCsiOEEQt9hBE2_17pyo3_build_config.exit
 
 _RNvXs_NvNtNtCskKLDkoKarTP_4core3fmt5Write9write_fmtQINtNvNtNtBa_2io5write17default_write_fmt7AdapterINtNtCsexYYUdYSQU6_5alloc3vec3VechEENtB4_12SpecWriteFmt14spec_write_fmtCsiOEEQt9hBE2_17pyo3_build_config.exit: ; preds = %bb.b, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorEECsiOEEQt9hBE2_17pyo3_build_config.exit.i.i, %bb.f
@@ -2862,7 +2862,7 @@ bb.a:
   store ptr %1, ptr %i.a, align 8
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
   store ptr %2, ptr %i.b, align 8
-  %i.c = call { ptr, i64 } @_RNvMs4_NtCskKLDkoKarTP_4core3fmtNtB5_9Arguments23as_statically_known_strCsiOEEQt9hBE2_17pyo3_build_config(ptr nonnull align 8 %i.a) #15, !inline_history !10 ; 2 uses
+  %i.c = call { ptr, i64 } @_RNvMs4_NtCskKLDkoKarTP_4core3fmtNtB5_9Arguments23as_statically_known_strCsiOEEQt9hBE2_17pyo3_build_config(ptr nonnull align 8 %i.a) #15, !inline_history !14 ; 2 uses
   %i.d = extractvalue { ptr, i64 } %i.c, 0        ; 2 uses
   %.not.i = icmp eq ptr %i.d, null
   br i1 %.not.i, label %bb.f, label %bb.b
@@ -2870,7 +2870,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.e = extractvalue { ptr, i64 } %i.c, 1
   %i.f = load ptr, ptr %0, align 8
-  %i.g = call ptr @_RNvYNtNtNtNtCsG258MDvU3F_3std3sys5stdio4unix6StderrNtNtNtCskKLDkoKarTP_4core2io5write5Write9write_allCsiOEEQt9hBE2_17pyo3_build_config(ptr %i.f, ptr nonnull %i.d, i64 %i.e), !inline_history !10 ; 3 uses
+  %i.g = call ptr @_RNvYNtNtNtNtCsG258MDvU3F_3std3sys5stdio4unix6StderrNtNtNtCskKLDkoKarTP_4core2io5write5Write9write_allCsiOEEQt9hBE2_17pyo3_build_config(ptr %i.f, ptr nonnull %i.d, i64 %i.e), !inline_history !14 ; 3 uses
   %.not.i.not.i = icmp eq ptr %i.g, null
   br i1 %.not.i.not.i, label %_RNvXs_NvNtNtCskKLDkoKarTP_4core3fmt5Write9write_fmtQINtNvNtNtBa_2io5write17default_write_fmt7AdapterNtNtNtNtCsG258MDvU3F_3std3sys5stdio4unix6StderrENtB4_12SpecWriteFmt14spec_write_fmtCsiOEEQt9hBE2_17pyo3_build_config.exit, label %bb.c
 
@@ -2882,7 +2882,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   invoke void @_RNvXs1_NtNtNtCskKLDkoKarTP_4core2io5error4reprNtB5_4ReprNtNtNtBb_3ops4drop4Drop4dropCsiOEEQt9hBE2_17pyo3_build_config(ptr nonnull align 8 %i.h) #15
-          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorEECsiOEEQt9hBE2_17pyo3_build_config.exit.i.i unwind label %bb.e, !inline_history !10
+          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorEECsiOEEQt9hBE2_17pyo3_build_config.exit.i.i unwind label %bb.e, !inline_history !14
 
 bb.e:                                             ; preds = %bb.d
   %i.k = landingpad { ptr, i32 }
@@ -2897,7 +2897,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultuNtNtNtB4_2io5erro
 bb.f:                                             ; preds = %bb.a
   %i.l = load ptr, ptr %i.a, align 8
   %i.m = load ptr, ptr %i.b, align 8
-  %i.n = call zeroext i1 @_RNvNtCskKLDkoKarTP_4core3fmt5write(ptr align 8 %0, ptr nonnull align 8 @8, ptr %i.l, ptr %i.m), !inline_history !10
+  %i.n = call zeroext i1 @_RNvNtCskKLDkoKarTP_4core3fmt5write(ptr align 8 %0, ptr nonnull align 8 @8, ptr %i.l, ptr %i.m), !inline_history !14
   br label %_RNvXs_NvNtNtCskKLDkoKarTP_4core3fmt5Write9write_fmtQINtNvNtNtBa_2io5write17default_write_fmt7AdapterNtNtNtNtCsG258MDvU3F_3std3sys5stdio4unix6StderrENtB4_12SpecWriteFmt14spec_write_fmtCsiOEEQt9hBE2_17pyo3_build_config.exit
 
 _RNvXs_NvNtNtCskKLDkoKarTP_4core3fmt5Write9write_fmtQINtNvNtNtBa_2io5write17default_write_fmt7AdapterNtNtNtNtCsG258MDvU3F_3std3sys5stdio4unix6StderrENtB4_12SpecWriteFmt14spec_write_fmtCsiOEEQt9hBE2_17pyo3_build_config.exit: ; preds = %bb.b, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorEECsiOEEQt9hBE2_17pyo3_build_config.exit.i.i, %bb.f
@@ -2977,20 +2977,20 @@ bb.a:
   store ptr %1, ptr %i.a, align 8
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
   store ptr %2, ptr %i.b, align 8
-  %i.c = call { ptr, i64 } @_RNvMs4_NtCskKLDkoKarTP_4core3fmtNtB5_9Arguments23as_statically_known_strCsiOEEQt9hBE2_17pyo3_build_config(ptr nonnull align 8 %i.a) #15, !inline_history !11 ; 2 uses
+  %i.c = call { ptr, i64 } @_RNvMs4_NtCskKLDkoKarTP_4core3fmtNtB5_9Arguments23as_statically_known_strCsiOEEQt9hBE2_17pyo3_build_config(ptr nonnull align 8 %i.a) #15, !inline_history !15 ; 2 uses
   %i.d = extractvalue { ptr, i64 } %i.c, 0        ; 2 uses
   %.not.i = icmp eq ptr %i.d, null
   br i1 %.not.i, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.e = extractvalue { ptr, i64 } %i.c, 1
-  call void @_RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VechE15append_elementsCsiOEEQt9hBE2_17pyo3_build_config(ptr align 8 %0, ptr nonnull %i.d, i64 %i.e) #15, !inline_history !11
+  call void @_RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VechE15append_elementsCsiOEEQt9hBE2_17pyo3_build_config(ptr align 8 %0, ptr nonnull %i.d, i64 %i.e) #15, !inline_history !15
   br label %_RNvXs_NvNtNtCskKLDkoKarTP_4core3fmt5Write9write_fmtQNtNtCsexYYUdYSQU6_5alloc6string6StringNtB4_12SpecWriteFmt14spec_write_fmtCsiOEEQt9hBE2_17pyo3_build_config.exit
 
 bb.c:                                             ; preds = %bb.a
   %i.f = load ptr, ptr %i.a, align 8
   %i.g = load ptr, ptr %i.b, align 8
-  %i.h = call zeroext i1 @_RNvNtCskKLDkoKarTP_4core3fmt5write(ptr align 8 %0, ptr nonnull align 8 @24, ptr %i.f, ptr %i.g), !inline_history !11
+  %i.h = call zeroext i1 @_RNvNtCskKLDkoKarTP_4core3fmt5write(ptr align 8 %0, ptr nonnull align 8 @24, ptr %i.f, ptr %i.g), !inline_history !15
   br label %_RNvXs_NvNtNtCskKLDkoKarTP_4core3fmt5Write9write_fmtQNtNtCsexYYUdYSQU6_5alloc6string6StringNtB4_12SpecWriteFmt14spec_write_fmtCsiOEEQt9hBE2_17pyo3_build_config.exit
 
 _RNvXs_NvNtNtCskKLDkoKarTP_4core3fmt5Write9write_fmtQNtNtCsexYYUdYSQU6_5alloc6string6StringNtB4_12SpecWriteFmt14spec_write_fmtCsiOEEQt9hBE2_17pyo3_build_config.exit: ; preds = %bb.b, %bb.c
@@ -3058,7 +3058,7 @@ define hidden void @_RNvYNvYeNtNtCsexYYUdYSQU6_5alloc6string8ToString9to_stringI
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  call void @_RINvXs_NvMNtCsexYYUdYSQU6_5alloc5sliceSp9to_vec_inhNtB5_10ConvertVec6to_vecNtNtBa_5alloc6GlobalECs5GPH1eSwN50_14target_lexicon(ptr nonnull sret([24 x i8]) align 8 %i.a, ptr %1, i64 %2) #15, !noalias !14
+  call void @_RINvXs_NvMNtCsexYYUdYSQU6_5alloc5sliceSp9to_vec_inhNtB5_10ConvertVec6to_vecNtNtBa_5alloc6GlobalECs5GPH1eSwN50_14target_lexicon(ptr nonnull sret([24 x i8]) align 8 %i.a, ptr %1, i64 %2) #15, !noalias !18
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(24) %i.a, i64 24, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   ret void
@@ -3461,14 +3461,18 @@ attributes #18 = { noreturn }
 !2 = !{i32 7, !"uwtable", i32 2}
 !3 = !{!"rustc version 1.100.0-nightly (bff8e12ff 2026-08-26)"}
 !4 = !{}
-!5 = !{ptr @_RINvMs2_NtNtCsG258MDvU3F_3std6thread5localINtB6_8LocalKeyINtNtCskKLDkoKarTP_4core4cell4CellTyyEEE8try_withNCNvMNtNtBa_4hash6randomNtB1L_11RandomState3new0B24_ECsiOEEQt9hBE2_17pyo3_build_config}
-!6 = distinct !{!6, i1 true, !"_RNvXs26_NtCsexYYUdYSQU6_5alloc6stringeNtB6_12SpecToString14spec_to_stringCsiOEEQt9hBE2_17pyo3_build_config"}
-!7 = distinct !{!7, !6, !"_RNvXs26_NtCsexYYUdYSQU6_5alloc6stringeNtB6_12SpecToString14spec_to_stringCsiOEEQt9hBE2_17pyo3_build_config: argument 0"}
-!8 = !{!7}
-!9 = !{ptr @_RNvXs_NvNtNtCskKLDkoKarTP_4core3fmt5Write9write_fmtQINtNvNtNtBa_2io5write17default_write_fmt7AdapterINtNtCsexYYUdYSQU6_5alloc3vec3VechEENtB4_12SpecWriteFmt14spec_write_fmtCsiOEEQt9hBE2_17pyo3_build_config}
-!10 = !{ptr @_RNvXs_NvNtNtCskKLDkoKarTP_4core3fmt5Write9write_fmtQINtNvNtNtBa_2io5write17default_write_fmt7AdapterNtNtNtNtCsG258MDvU3F_3std3sys5stdio4unix6StderrENtB4_12SpecWriteFmt14spec_write_fmtCsiOEEQt9hBE2_17pyo3_build_config}
-!11 = !{ptr @_RNvXs_NvNtNtCskKLDkoKarTP_4core3fmt5Write9write_fmtQNtNtCsexYYUdYSQU6_5alloc6string6StringNtB4_12SpecWriteFmt14spec_write_fmtCsiOEEQt9hBE2_17pyo3_build_config}
-!12 = distinct !{!12, i1 true, !"_RNvXs26_NtCsexYYUdYSQU6_5alloc6stringeNtB6_12SpecToString14spec_to_stringCsiOEEQt9hBE2_17pyo3_build_config"}
-!13 = distinct !{!13, !12, !"_RNvXs26_NtCsexYYUdYSQU6_5alloc6stringeNtB6_12SpecToString14spec_to_stringCsiOEEQt9hBE2_17pyo3_build_config: argument 0"}
-!14 = !{!13}
+!5 = !{ptr @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsiOEEQt9hBE2_17pyo3_build_config6errors5ErrorEBF_, ptr @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EEECsiOEEQt9hBE2_17pyo3_build_config, ptr @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsiOEEQt9hBE2_17pyo3_build_config}
+!6 = !{ptr @_RINvMs2_NtNtCsG258MDvU3F_3std6thread5localINtB6_8LocalKeyINtNtCskKLDkoKarTP_4core4cell4CellTyyEEE8try_withNCNvMNtNtBa_4hash6randomNtB1L_11RandomState3new0B24_ECsiOEEQt9hBE2_17pyo3_build_config}
+!7 = !{ptr @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsiOEEQt9hBE2_17pyo3_build_config}
+!8 = !{ptr @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EEECsiOEEQt9hBE2_17pyo3_build_config, ptr @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsiOEEQt9hBE2_17pyo3_build_config}
+!9 = !{ptr @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDINtNtNtB4_3ops8function5FnMutuEp6OutputINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorENtNtB4_6marker4SendNtB2C_4SyncEL_EECsiOEEQt9hBE2_17pyo3_build_config}
+!10 = distinct !{!10, i1 true, !"_RNvXs26_NtCsexYYUdYSQU6_5alloc6stringeNtB6_12SpecToString14spec_to_stringCsiOEEQt9hBE2_17pyo3_build_config"}
+!11 = distinct !{!11, !10, !"_RNvXs26_NtCsexYYUdYSQU6_5alloc6stringeNtB6_12SpecToString14spec_to_stringCsiOEEQt9hBE2_17pyo3_build_config: argument 0"}
+!12 = !{!11}
+!13 = !{ptr @_RNvXs_NvNtNtCskKLDkoKarTP_4core3fmt5Write9write_fmtQINtNvNtNtBa_2io5write17default_write_fmt7AdapterINtNtCsexYYUdYSQU6_5alloc3vec3VechEENtB4_12SpecWriteFmt14spec_write_fmtCsiOEEQt9hBE2_17pyo3_build_config}
+!14 = !{ptr @_RNvXs_NvNtNtCskKLDkoKarTP_4core3fmt5Write9write_fmtQINtNvNtNtBa_2io5write17default_write_fmt7AdapterNtNtNtNtCsG258MDvU3F_3std3sys5stdio4unix6StderrENtB4_12SpecWriteFmt14spec_write_fmtCsiOEEQt9hBE2_17pyo3_build_config}
+!15 = !{ptr @_RNvXs_NvNtNtCskKLDkoKarTP_4core3fmt5Write9write_fmtQNtNtCsexYYUdYSQU6_5alloc6string6StringNtB4_12SpecWriteFmt14spec_write_fmtCsiOEEQt9hBE2_17pyo3_build_config}
+!16 = distinct !{!16, i1 true, !"_RNvXs26_NtCsexYYUdYSQU6_5alloc6stringeNtB6_12SpecToString14spec_to_stringCsiOEEQt9hBE2_17pyo3_build_config"}
+!17 = distinct !{!17, !16, !"_RNvXs26_NtCsexYYUdYSQU6_5alloc6stringeNtB6_12SpecToString14spec_to_stringCsiOEEQt9hBE2_17pyo3_build_config: argument 0"}
+!18 = !{!17}
 end_hunk_5

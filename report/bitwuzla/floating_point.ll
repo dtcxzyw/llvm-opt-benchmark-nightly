@@ -202,7 +202,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d, %._cri
   %i.q = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.c) #17
   %i.r = add i64 %i.q, 1
   invoke void %i.p(ptr noundef nonnull %i.c, i64 noundef %i.r)
-          to label %_ZN19__gmp_alloc_cstringD2Ev.exit unwind label %bb.g
+          to label %_ZN19__gmp_alloc_cstringD2Ev.exit unwind label %bb.g, !inline_history !122
 
 bb.g:                                             ; preds = %bb.f
   %i.s = landingpad { ptr, i32 }
@@ -605,4 +605,5 @@ attributes #17 = { nounwind willreturn memory(read) }
 !119 = !{!99}
 !120 = !{!101}
 !121 = !{!103}
+!122 = !{ptr @_ZN19__gmp_alloc_cstringD2Ev}
 end_hunk_1

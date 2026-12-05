@@ -201,7 +201,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   invoke void @_RNvXsc_NtCs1QQTzni0HOp_3syn5parseNtCs3FigHW6Y7TR_11proc_macro211TokenStreamNtB5_5Parse5parse(ptr nonnull sret([32 x i8]) align 8 %i.f, ptr align 8 %1)
-          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !inline_history !10
 
 bb.e:                                             ; preds = %bb.k, %bb.c
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(32) %i.h, i64 32, i1 false)
@@ -604,7 +604,7 @@ bb.a:
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 24
   %i.v = load ptr, ptr %i.u, align 8, !invariant.load !4, !nonnull !4
   %i.w = invoke align 8 ptr %i.v(ptr %i.s) #10
-          to label %_RNvXst_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_4IterNtNtB7_4path15GenericArgumentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCsbi23obv45GP_19pyo3_macros_backend.exit unwind label %bb.b, !inline_history !10
+          to label %_RNvXst_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_4IterNtNtB7_4path15GenericArgumentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCsbi23obv45GP_19pyo3_macros_backend.exit unwind label %bb.b, !inline_history !11
 
 bb.b:                                             ; preds = %.noexc, %bb.a
   %i.x = landingpad { ptr, i32 }
@@ -870,7 +870,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   invoke void @_RNvXs6_NtCsbi23obv45GP_19pyo3_macros_backend10pyfunctionNtB5_16PyFunctionOptionNtNtCs1QQTzni0HOp_3syn5parse5Parse5parse(ptr nonnull sret([80 x i8]) align 8 %i.f, ptr align 8 %1)
-          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !inline_history !12
 
 bb.e:                                             ; preds = %bb.k, %bb.c
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(32) %i.h, i64 32, i1 false)
@@ -1260,7 +1260,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   invoke void @_RNvXNtCsbi23obv45GP_19pyo3_macros_backend10pyfunctionNtB2_26PyFunctionArgPyO3AttributeNtNtCs1QQTzni0HOp_3syn5parse5Parse5parse(ptr nonnull sret([112 x i8]) align 8 %i.f, ptr align 8 %1)
-          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !inline_history !13
 
 bb.e:                                             ; preds = %bb.k, %bb.c
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(32) %i.h, i64 32, i1 false)
@@ -1650,7 +1650,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   invoke void @_RNvXs1_NtCsbi23obv45GP_19pyo3_macros_backend17derive_attributesNtB5_14FieldAttributeNtNtCs1QQTzni0HOp_3syn5parse5Parse5parse(ptr nonnull sret([184 x i8]) align 8 %i.f, ptr align 8 %1)
-          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !inline_history !14
 
 bb.e:                                             ; preds = %bb.k, %bb.c
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(32) %i.h, i64 32, i1 false)
@@ -2040,7 +2040,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   invoke void @_RNvXNtCsbi23obv45GP_19pyo3_macros_backend17derive_attributesNtB2_18ContainerAttributeNtNtCs1QQTzni0HOp_3syn5parse5Parse5parse(ptr nonnull sret([56 x i8]) align 8 %i.f, ptr align 8 %1)
-          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !inline_history !15
 
 bb.e:                                             ; preds = %bb.k, %bb.c
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(32) %i.h, i64 32, i1 false)
@@ -2431,7 +2431,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   invoke void @_RNvXs_NtCsbi23obv45GP_19pyo3_macros_backend5konstNtB4_18PyO3ConstAttributeNtNtCs1QQTzni0HOp_3syn5parse5Parse5parse(ptr nonnull sret([40 x i8]) align 8 %i.f, ptr align 8 %1)
-          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !inline_history !16
 
 bb.e:                                             ; preds = %bb.k, %bb.c
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(32) %i.h, i64 32, i1 false)
@@ -2820,7 +2820,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   invoke void @_RNvXs2_NtCsbi23obv45GP_19pyo3_macros_backend6moduleNtB5_18PyModulePyO3OptionNtNtCs1QQTzni0HOp_3syn5parse5Parse5parse(ptr nonnull sret([56 x i8]) align 8 %i.f, ptr align 8 %1)
-          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !inline_history !17
 
 bb.e:                                             ; preds = %bb.k, %bb.c
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(32) %i.h, i64 32, i1 false)
@@ -3223,7 +3223,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   invoke void @_RNvXNtCsbi23obv45GP_19pyo3_macros_backend6pyimplNtB2_16PyImplPyO3OptionNtNtCs1QQTzni0HOp_3syn5parse5Parse5parse(ptr nonnull sret([56 x i8]) align 8 %i.f, ptr align 8 %1)
-          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !inline_history !18
 
 bb.e:                                             ; preds = %bb.k, %bb.c
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(32) %i.h, i64 32, i1 false)
@@ -3614,7 +3614,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   invoke void @_RNvXs3_NtCsbi23obv45GP_19pyo3_macros_backend7pyclassNtB5_15FieldPyO3OptionNtNtCs1QQTzni0HOp_3syn5parse5Parse5parse(ptr nonnull sret([40 x i8]) align 8 %i.f, ptr align 8 %1)
-          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !inline_history !19
 
 bb.e:                                             ; preds = %bb.k, %bb.c
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(32) %i.h, i64 32, i1 false)
@@ -4003,7 +4003,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   invoke void @_RNvXs_NtCsbi23obv45GP_19pyo3_macros_backend7pyclassNtB4_17PyClassPyO3OptionNtNtCs1QQTzni0HOp_3syn5parse5Parse5parse(ptr nonnull sret([64 x i8]) align 8 %i.f, ptr align 8 %1)
-          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !inline_history !20
 
 bb.e:                                             ; preds = %bb.k, %bb.c
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(32) %i.h, i64 32, i1 false)
@@ -4406,7 +4406,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   invoke void @_RNvXsc_NtCsbi23obv45GP_19pyo3_macros_backend7pyclassNtB5_21EnumVariantPyO3OptionNtNtCs1QQTzni0HOp_3syn5parse5Parse5parse(ptr nonnull sret([72 x i8]) align 8 %i.f, ptr align 8 %1)
-          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !inline_history !21
 
 bb.e:                                             ; preds = %bb.k, %bb.c
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(32) %i.h, i64 32, i1 false)
@@ -4809,7 +4809,7 @@ bb.a:
   %i.f = extractvalue { ptr, ptr } %i.d, 1
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 80
   %i.h = load ptr, ptr %i.g, align 8, !invariant.load !4, !nonnull !4
-  %i.i = tail call i64 %i.h(ptr %i.e) #10, !inline_history !11
+  %i.i = tail call i64 %i.h(ptr %i.e) #10, !inline_history !22
   %i.j = load ptr, ptr %1, align 8
   %i.k = load ptr, ptr %i.b, align 8
   %i.l = tail call { ptr, ptr } @_RNvXs_NtCs1QQTzni0HOp_3syn5dropsINtB4_6NoDropDINtNtB6_10punctuated12IterMutTraitNtNtB6_4data5FieldEp4ItemQB1g_EL_ENtNtNtCskKLDkoKarTP_4core3ops5deref5Deref5derefCsbi23obv45GP_19pyo3_macros_backend(ptr %i.j, ptr align 8 %i.k) ; 2 uses
@@ -4817,7 +4817,7 @@ bb.a:
   %i.n = extractvalue { ptr, ptr } %i.l, 1
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 80
   %i.p = load ptr, ptr %i.o, align 8, !invariant.load !4, !nonnull !4
-  %i.q = tail call i64 %i.p(ptr %i.m) #10, !inline_history !11
+  %i.q = tail call i64 %i.p(ptr %i.m) #10, !inline_history !22
   store i64 %i.i, ptr %0, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.r, align 8
@@ -4852,7 +4852,7 @@ bb.a:
   %i.f = extractvalue { ptr, ptr } %i.d, 1
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 80
   %i.h = load ptr, ptr %i.g, align 8, !invariant.load !4, !nonnull !4
-  %i.i = tail call i64 %i.h(ptr %i.e) #10, !inline_history !12
+  %i.i = tail call i64 %i.h(ptr %i.e) #10, !inline_history !23
   %i.j = load ptr, ptr %1, align 8
   %i.k = load ptr, ptr %i.b, align 8
   %i.l = tail call { ptr, ptr } @_RNvXs_NtCs1QQTzni0HOp_3syn5dropsINtB4_6NoDropDINtNtB6_10punctuated12IterMutTraitNtNtB6_4data7VariantEp4ItemQB1g_EL_ENtNtNtCskKLDkoKarTP_4core3ops5deref5Deref5derefCsbi23obv45GP_19pyo3_macros_backend(ptr %i.j, ptr align 8 %i.k) ; 2 uses
@@ -4860,7 +4860,7 @@ bb.a:
   %i.n = extractvalue { ptr, ptr } %i.l, 1
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 80
   %i.p = load ptr, ptr %i.o, align 8, !invariant.load !4, !nonnull !4
-  %i.q = tail call i64 %i.p(ptr %i.m) #10, !inline_history !12
+  %i.q = tail call i64 %i.p(ptr %i.m) #10, !inline_history !23
   store i64 %i.i, ptr %0, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.r, align 8
@@ -4895,7 +4895,7 @@ bb.a:
   %i.f = extractvalue { ptr, ptr } %i.d, 1
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 80
   %i.h = load ptr, ptr %i.g, align 8, !invariant.load !4, !nonnull !4
-  %i.i = tail call i64 %i.h(ptr %i.e) #10, !inline_history !13
+  %i.i = tail call i64 %i.h(ptr %i.e) #10, !inline_history !24
   %i.j = load ptr, ptr %1, align 8
   %i.k = load ptr, ptr %i.b, align 8
   %i.l = tail call { ptr, ptr } @_RNvXs_NtCs1QQTzni0HOp_3syn5dropsINtB4_6NoDropDINtNtB6_10punctuated12IterMutTraitNtNtB6_4item5FnArgEp4ItemQB1g_EL_ENtNtNtCskKLDkoKarTP_4core3ops5deref5Deref5derefCsbi23obv45GP_19pyo3_macros_backend(ptr %i.j, ptr align 8 %i.k) ; 2 uses
@@ -4903,7 +4903,7 @@ bb.a:
   %i.n = extractvalue { ptr, ptr } %i.l, 1
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 80
   %i.p = load ptr, ptr %i.o, align 8, !invariant.load !4, !nonnull !4
-  %i.q = tail call i64 %i.p(ptr %i.m) #10, !inline_history !13
+  %i.q = tail call i64 %i.p(ptr %i.m) #10, !inline_history !24
   store i64 %i.i, ptr %0, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.r, align 8
@@ -5306,7 +5306,7 @@ bb.c:                                             ; preds = %bb.d, %bb.b
   %i.g = extractvalue { ptr, ptr } %i.e, 1
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 24
   %i.i = load ptr, ptr %i.h, align 8, !invariant.load !4, !nonnull !4
-  %i.j = call align 8 ptr %i.i(ptr %i.f) #10, !inline_history !14 ; 2 uses
+  %i.j = call align 8 ptr %i.i(ptr %i.f) #10, !inline_history !25 ; 2 uses
   %.not.i = icmp eq ptr %i.j, null
   br i1 %.not.i, label %bb.e, label %bb.d
 
@@ -5709,7 +5709,7 @@ bb.a:
   %i.f = extractvalue { ptr, ptr } %i.d, 1
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 88
   %i.h = load ptr, ptr %i.g, align 8, !invariant.load !4, !nonnull !4
-  %i.i = tail call i64 %i.h(ptr %i.e) #10, !inline_history !15
+  %i.i = tail call i64 %i.h(ptr %i.e) #10, !inline_history !26
   %i.j = load ptr, ptr %1, align 8
   %i.k = load ptr, ptr %i.b, align 8
   %i.l = tail call { ptr, ptr } @_RNvXs_NtCs1QQTzni0HOp_3syn5dropsINtB4_6NoDropDINtNtB6_10punctuated9IterTraitNtNtB6_4data5FieldEp4ItemRB1c_EL_ENtNtNtCskKLDkoKarTP_4core3ops5deref5Deref5derefB6_(ptr %i.j, ptr align 8 %i.k) ; 2 uses
@@ -5717,7 +5717,7 @@ bb.a:
   %i.n = extractvalue { ptr, ptr } %i.l, 1
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 88
   %i.p = load ptr, ptr %i.o, align 8, !invariant.load !4, !nonnull !4
-  %i.q = tail call i64 %i.p(ptr %i.m) #10, !inline_history !15
+  %i.q = tail call i64 %i.p(ptr %i.m) #10, !inline_history !26
   store i64 %i.i, ptr %0, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.r, align 8
@@ -5752,7 +5752,7 @@ bb.a:
   %i.f = extractvalue { ptr, ptr } %i.d, 1
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 88
   %i.h = load ptr, ptr %i.g, align 8, !invariant.load !4, !nonnull !4
-  %i.i = tail call i64 %i.h(ptr %i.e) #10, !inline_history !16
+  %i.i = tail call i64 %i.h(ptr %i.e) #10, !inline_history !27
   %i.j = load ptr, ptr %1, align 8
   %i.k = load ptr, ptr %i.b, align 8
   %i.l = tail call { ptr, ptr } @_RNvXs_NtCs1QQTzni0HOp_3syn5dropsINtB4_6NoDropDINtNtB6_10punctuated9IterTraitNtNtB6_4data7VariantEp4ItemRB1c_EL_ENtNtNtCskKLDkoKarTP_4core3ops5deref5Deref5derefCsbi23obv45GP_19pyo3_macros_backend(ptr %i.j, ptr align 8 %i.k) ; 2 uses
@@ -5760,7 +5760,7 @@ bb.a:
   %i.n = extractvalue { ptr, ptr } %i.l, 1
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 88
   %i.p = load ptr, ptr %i.o, align 8, !invariant.load !4, !nonnull !4
-  %i.q = tail call i64 %i.p(ptr %i.m) #10, !inline_history !16
+  %i.q = tail call i64 %i.p(ptr %i.m) #10, !inline_history !27
   store i64 %i.i, ptr %0, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.r, align 8
@@ -6163,7 +6163,7 @@ bb.c:                                             ; preds = %bb.d, %bb.b
   %i.g = extractvalue { ptr, ptr } %i.e, 1
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 24
   %i.i = load ptr, ptr %i.h, align 8, !invariant.load !4, !nonnull !4
-  %i.j = call align 8 ptr %i.i(ptr %i.f) #10, !inline_history !17 ; 2 uses
+  %i.j = call align 8 ptr %i.i(ptr %i.f) #10, !inline_history !28 ; 2 uses
   %.not.i.i = icmp eq ptr %i.j, null
   br i1 %.not.i.i, label %bb.e, label %bb.d
 
@@ -6206,7 +6206,7 @@ bb.c:                                             ; preds = %bb.d, %bb.b
   %i.g = extractvalue { ptr, ptr } %i.e, 1
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 24
   %i.i = load ptr, ptr %i.h, align 8, !invariant.load !4, !nonnull !4
-  %i.j = call align 8 ptr %i.i(ptr %i.f) #10, !inline_history !18 ; 2 uses
+  %i.j = call align 8 ptr %i.i(ptr %i.f) #10, !inline_history !29 ; 2 uses
   %.not.i.i.i = icmp eq ptr %i.j, null
   br i1 %.not.i.i.i, label %bb.e, label %bb.d
 
@@ -6609,13 +6609,24 @@ attributes #14 = { noreturn }
 !7 = !{ptr @_RNvXsC_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_7IterMutNtNtB7_4item5FnArgENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCsbi23obv45GP_19pyo3_macros_backend}
 !8 = !{ptr @_RINvYINtNtCs1QQTzni0HOp_3syn10punctuated4IterNtNtB8_4data7VariantENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator8try_folduNCINvNvB12_3all5checkRBH_NCNvMs5_NtCsbi23obv45GP_19pyo3_macros_backend7pyclassNtB2E_11PyClassEnum3new0E0INtNtNtB1a_3ops12control_flow11ControlFlowuEEB2G_, ptr @_RNvXst_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_4IterNtNtB7_4data7VariantENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCsbi23obv45GP_19pyo3_macros_backend}
 !9 = !{ptr @_RINvYINtNtCs1QQTzni0HOp_3syn10punctuated4IterNtNtB8_4data7VariantENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator8try_folduNCINvNvB12_4find5checkRBH_NCNvMs7_NtCsbi23obv45GP_19pyo3_macros_backend7pyclassNtB2F_18PyClassComplexEnum3new0E0INtNtNtB1a_3ops12control_flow11ControlFlowB2t_EEB2H_, ptr @_RNvXst_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_4IterNtNtB7_4data7VariantENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCsbi23obv45GP_19pyo3_macros_backend}
-!10 = !{ptr @_RNvXst_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_4IterNtNtB7_4path15GenericArgumentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCsbi23obv45GP_19pyo3_macros_backend}
-!11 = !{ptr @_RNvXsE_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_7IterMutNtNtB7_4data5FieldENtNtNtNtCskKLDkoKarTP_4core4iter6traits10exact_size17ExactSizeIterator3lenCsbi23obv45GP_19pyo3_macros_backend}
-!12 = !{ptr @_RNvXsE_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_7IterMutNtNtB7_4data7VariantENtNtNtNtCskKLDkoKarTP_4core4iter6traits10exact_size17ExactSizeIterator3lenCsbi23obv45GP_19pyo3_macros_backend}
-!13 = !{ptr @_RNvXsE_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_7IterMutNtNtB7_4item5FnArgENtNtNtNtCskKLDkoKarTP_4core4iter6traits10exact_size17ExactSizeIterator3lenCsbi23obv45GP_19pyo3_macros_backend}
-!14 = !{ptr @_RINvYINtNtCs1QQTzni0HOp_3syn10punctuated7IterMutNtNtB8_4item5FnArgENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator8try_foldINtNtNtB1b_3num7nonzero7NonZerojENCNvXs_NvB13_10advance_byB3_NtB2L_13SpecAdvanceBy15spec_advance_by0INtNtB1b_6option6OptionB27_EECsbi23obv45GP_19pyo3_macros_backend, ptr @_RNvXsC_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_7IterMutNtNtB7_4item5FnArgENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCsbi23obv45GP_19pyo3_macros_backend}
-!15 = !{ptr @_RNvXsv_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_4IterNtNtB7_4data5FieldENtNtNtNtCskKLDkoKarTP_4core4iter6traits10exact_size17ExactSizeIterator3lenCsbi23obv45GP_19pyo3_macros_backend}
-!16 = !{ptr @_RNvXsv_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_4IterNtNtB7_4data7VariantENtNtNtNtCskKLDkoKarTP_4core4iter6traits10exact_size17ExactSizeIterator3lenCsbi23obv45GP_19pyo3_macros_backend}
-!17 = !{ptr @_RNvXs_NvNtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator10advance_byINtNtCs1QQTzni0HOp_3syn10punctuated7IterMutNtNtB1i_4item5FnArgENtB4_13SpecAdvanceBy15spec_advance_byCsbi23obv45GP_19pyo3_macros_backend, ptr @_RINvYINtNtCs1QQTzni0HOp_3syn10punctuated7IterMutNtNtB8_4item5FnArgENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator8try_foldINtNtNtB1b_3num7nonzero7NonZerojENCNvXs_NvB13_10advance_byB3_NtB2L_13SpecAdvanceBy15spec_advance_by0INtNtB1b_6option6OptionB27_EECsbi23obv45GP_19pyo3_macros_backend, ptr @_RNvXsC_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_7IterMutNtNtB7_4item5FnArgENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCsbi23obv45GP_19pyo3_macros_backend}
-!18 = !{ptr @_RNvYINtNtCs1QQTzni0HOp_3syn10punctuated7IterMutNtNtB7_4item5FnArgENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator10advance_byCsbi23obv45GP_19pyo3_macros_backend, ptr @_RNvXs_NvNtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator10advance_byINtNtCs1QQTzni0HOp_3syn10punctuated7IterMutNtNtB1i_4item5FnArgENtB4_13SpecAdvanceBy15spec_advance_byCsbi23obv45GP_19pyo3_macros_backend, ptr @_RINvYINtNtCs1QQTzni0HOp_3syn10punctuated7IterMutNtNtB8_4item5FnArgENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator8try_foldINtNtNtB1b_3num7nonzero7NonZerojENCNvXs_NvB13_10advance_byB3_NtB2L_13SpecAdvanceBy15spec_advance_by0INtNtB1b_6option6OptionB27_EECsbi23obv45GP_19pyo3_macros_backend, ptr @_RNvXsC_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_7IterMutNtNtB7_4item5FnArgENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCsbi23obv45GP_19pyo3_macros_backend}
+!10 = !{ptr @_RNvMNtCs1QQTzni0HOp_3syn10punctuatedINtB2_10PunctuatedNtCs3FigHW6Y7TR_11proc_macro211TokenStreamNtNtB4_5token3NotE21parse_terminated_withCsbi23obv45GP_19pyo3_macros_backend}
+!11 = !{ptr @_RNvXst_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_4IterNtNtB7_4path15GenericArgumentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCsbi23obv45GP_19pyo3_macros_backend}
+!12 = !{ptr @_RNvMNtCs1QQTzni0HOp_3syn10punctuatedINtB2_10PunctuatedNtNtCsbi23obv45GP_19pyo3_macros_backend10pyfunction16PyFunctionOptionNtNtB4_5token5CommaE21parse_terminated_withBU_}
+!13 = !{ptr @_RNvMNtCs1QQTzni0HOp_3syn10punctuatedINtB2_10PunctuatedNtNtCsbi23obv45GP_19pyo3_macros_backend10pyfunction26PyFunctionArgPyO3AttributeNtNtB4_5token5CommaE21parse_terminated_withBU_}
+!14 = !{ptr @_RNvMNtCs1QQTzni0HOp_3syn10punctuatedINtB2_10PunctuatedNtNtCsbi23obv45GP_19pyo3_macros_backend17derive_attributes14FieldAttributeNtNtB4_5token5CommaE21parse_terminated_withBU_}
+!15 = !{ptr @_RNvMNtCs1QQTzni0HOp_3syn10punctuatedINtB2_10PunctuatedNtNtCsbi23obv45GP_19pyo3_macros_backend17derive_attributes18ContainerAttributeNtNtB4_5token5CommaE21parse_terminated_withBU_}
+!16 = !{ptr @_RNvMNtCs1QQTzni0HOp_3syn10punctuatedINtB2_10PunctuatedNtNtCsbi23obv45GP_19pyo3_macros_backend5konst18PyO3ConstAttributeNtNtB4_5token5CommaE21parse_terminated_withBU_}
+!17 = !{ptr @_RNvMNtCs1QQTzni0HOp_3syn10punctuatedINtB2_10PunctuatedNtNtCsbi23obv45GP_19pyo3_macros_backend6module18PyModulePyO3OptionNtNtB4_5token5CommaE21parse_terminated_withBU_}
+!18 = !{ptr @_RNvMNtCs1QQTzni0HOp_3syn10punctuatedINtB2_10PunctuatedNtNtCsbi23obv45GP_19pyo3_macros_backend6pyimpl16PyImplPyO3OptionNtNtB4_5token5CommaE21parse_terminated_withBU_}
+!19 = !{ptr @_RNvMNtCs1QQTzni0HOp_3syn10punctuatedINtB2_10PunctuatedNtNtCsbi23obv45GP_19pyo3_macros_backend7pyclass15FieldPyO3OptionNtNtB4_5token5CommaE21parse_terminated_withBU_}
+!20 = !{ptr @_RNvMNtCs1QQTzni0HOp_3syn10punctuatedINtB2_10PunctuatedNtNtCsbi23obv45GP_19pyo3_macros_backend7pyclass17PyClassPyO3OptionNtNtB4_5token5CommaE21parse_terminated_withBU_}
+!21 = !{ptr @_RNvMNtCs1QQTzni0HOp_3syn10punctuatedINtB2_10PunctuatedNtNtCsbi23obv45GP_19pyo3_macros_backend7pyclass21EnumVariantPyO3OptionNtNtB4_5token5CommaE21parse_terminated_withBU_}
+!22 = !{ptr @_RNvXsE_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_7IterMutNtNtB7_4data5FieldENtNtNtNtCskKLDkoKarTP_4core4iter6traits10exact_size17ExactSizeIterator3lenCsbi23obv45GP_19pyo3_macros_backend}
+!23 = !{ptr @_RNvXsE_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_7IterMutNtNtB7_4data7VariantENtNtNtNtCskKLDkoKarTP_4core4iter6traits10exact_size17ExactSizeIterator3lenCsbi23obv45GP_19pyo3_macros_backend}
+!24 = !{ptr @_RNvXsE_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_7IterMutNtNtB7_4item5FnArgENtNtNtNtCskKLDkoKarTP_4core4iter6traits10exact_size17ExactSizeIterator3lenCsbi23obv45GP_19pyo3_macros_backend}
+!25 = !{ptr @_RINvYINtNtCs1QQTzni0HOp_3syn10punctuated7IterMutNtNtB8_4item5FnArgENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator8try_foldINtNtNtB1b_3num7nonzero7NonZerojENCNvXs_NvB13_10advance_byB3_NtB2L_13SpecAdvanceBy15spec_advance_by0INtNtB1b_6option6OptionB27_EECsbi23obv45GP_19pyo3_macros_backend, ptr @_RNvXsC_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_7IterMutNtNtB7_4item5FnArgENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCsbi23obv45GP_19pyo3_macros_backend}
+!26 = !{ptr @_RNvXsv_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_4IterNtNtB7_4data5FieldENtNtNtNtCskKLDkoKarTP_4core4iter6traits10exact_size17ExactSizeIterator3lenCsbi23obv45GP_19pyo3_macros_backend}
+!27 = !{ptr @_RNvXsv_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_4IterNtNtB7_4data7VariantENtNtNtNtCskKLDkoKarTP_4core4iter6traits10exact_size17ExactSizeIterator3lenCsbi23obv45GP_19pyo3_macros_backend}
+!28 = !{ptr @_RNvXs_NvNtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator10advance_byINtNtCs1QQTzni0HOp_3syn10punctuated7IterMutNtNtB1i_4item5FnArgENtB4_13SpecAdvanceBy15spec_advance_byCsbi23obv45GP_19pyo3_macros_backend, ptr @_RINvYINtNtCs1QQTzni0HOp_3syn10punctuated7IterMutNtNtB8_4item5FnArgENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator8try_foldINtNtNtB1b_3num7nonzero7NonZerojENCNvXs_NvB13_10advance_byB3_NtB2L_13SpecAdvanceBy15spec_advance_by0INtNtB1b_6option6OptionB27_EECsbi23obv45GP_19pyo3_macros_backend, ptr @_RNvXsC_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_7IterMutNtNtB7_4item5FnArgENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCsbi23obv45GP_19pyo3_macros_backend}
+!29 = !{ptr @_RNvYINtNtCs1QQTzni0HOp_3syn10punctuated7IterMutNtNtB7_4item5FnArgENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator10advance_byCsbi23obv45GP_19pyo3_macros_backend, ptr @_RNvXs_NvNtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator10advance_byINtNtCs1QQTzni0HOp_3syn10punctuated7IterMutNtNtB1i_4item5FnArgENtB4_13SpecAdvanceBy15spec_advance_byCsbi23obv45GP_19pyo3_macros_backend, ptr @_RINvYINtNtCs1QQTzni0HOp_3syn10punctuated7IterMutNtNtB8_4item5FnArgENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator8try_foldINtNtNtB1b_3num7nonzero7NonZerojENCNvXs_NvB13_10advance_byB3_NtB2L_13SpecAdvanceBy15spec_advance_by0INtNtB1b_6option6OptionB27_EECsbi23obv45GP_19pyo3_macros_backend, ptr @_RNvXsC_NtCs1QQTzni0HOp_3syn10punctuatedINtB5_7IterMutNtNtB7_4item5FnArgENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCsbi23obv45GP_19pyo3_macros_backend}
 end_hunk_8

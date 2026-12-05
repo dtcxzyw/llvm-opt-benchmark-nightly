@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %_ZN9grpc_core7ExecC
 
 _ZN4absl12lts_202505126StatusC2ERKS1_.exit.i.i.i.i.i: ; preds = %bb.f, %_ZN9grpc_core7ExecCtxC2Ev.exit.i.i.i.i.i
   invoke void %i.l(ptr noundef %i.n, ptr noundef nonnull align 8 %2)
-          to label %bb.g unwind label %common.resume.i.i.i.i.i
+          to label %bb.g unwind label %common.resume.i.i.i.i.i, !inline_history !188
 
 bb.g:                                             ; preds = %_ZN4absl12lts_202505126StatusC2ERKS1_.exit.i.i.i.i.i
   %i.t = load i64, ptr %2, align 8, !tbaa !25     ; 2 uses
@@ -592,7 +592,7 @@ bb.c:                                             ; preds = %bb.a, %._crit_edge
 ._crit_edge:                                      ; preds = %bb.i, %bb.c
   %i.s = add nuw i64 %.05162, 16                  ; 2 uses
   %i.t = icmp ult i64 %i.s, %i.b
-  br i1 %i.t, label %bb.c, label %bb.b, !llvm.loop !188
+  br i1 %i.t, label %bb.c, label %bb.b, !llvm.loop !189
 
 .lr.ph:                                           ; preds = %bb.c, %bb.i
   %.sroa.054.061 = phi i16 [ %i.ay, %bb.i ], [ %i.r, %bb.c ] ; 3 uses
@@ -646,7 +646,7 @@ bb.h:                                             ; preds = %bb.f, %bb.e
 _ZN4absl12lts_2025051218container_internal29TryFindNewIndexWithoutProbingIvEEmmmmPNS1_6ctrl_tEm.exit: ; preds = %bb.g, %bb.d
   %.2.i = phi i64 [ %i.au, %bb.g ], [ %i.al, %bb.d ] ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %i.f, i64 %.2.i
-  store i8 %i.af, ptr %i.av, align 1, !tbaa !190
+  store i8 %i.af, ptr %i.av, align 1, !tbaa !191
   %i.aw = getelementptr inbounds nuw [16 x i8], ptr %.sroa.0.0.copyload.i.i.i, i64 %.2.i
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.aw, ptr noundef nonnull align 8 dereferenceable(16) %i.x, i64 16, i1 false)
   br label %bb.i
@@ -698,11 +698,11 @@ bb.c:                                             ; preds = %bb.b
   %i.h = load ptr, ptr %i.b, align 8, !tbaa !79
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 16
   %i.j = load ptr, ptr %i.i, align 8
-  tail call void %i.j(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #30, !inline_history !191
+  tail call void %i.j(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #30, !inline_history !192
   %i.k = load ptr, ptr %i.b, align 8, !tbaa !79
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 24
   %i.m = load ptr, ptr %i.l, align 8
-  tail call void %i.m(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #30, !inline_history !191
+  tail call void %i.m(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #30, !inline_history !192
   br label %_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED2Ev.exit
 
 bb.d:                                             ; preds = %bb.b
@@ -989,8 +989,9 @@ attributes #35 = { cold nounwind }
 !185 = distinct !{!185, i1 true, !"_ZN4absl12lts_2025051218container_internal5probeERKNS1_12CommonFieldsEm"}
 !186 = distinct !{!186, !185, !"_ZN4absl12lts_2025051218container_internal5probeERKNS1_12CommonFieldsEm: argument 0"}
 !187 = !{!186}
-!188 = distinct !{!188, !19}
-!189 = !{!"_ZTSN4absl12lts_2025051218container_internal6ctrl_tE", !11, i64 0}
-!190 = !{!189, !189, i64 0}
-!191 = distinct !{null, null}
+!188 = distinct !{null, null, null, null, null}
+!189 = distinct !{!189, !19}
+!190 = !{!"_ZTSN4absl12lts_2025051218container_internal6ctrl_tE", !11, i64 0}
+!191 = !{!190, !190, i64 0}
+!192 = distinct !{null, null}
 end_hunk_0

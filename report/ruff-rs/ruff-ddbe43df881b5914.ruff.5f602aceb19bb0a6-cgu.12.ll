@@ -117,7 +117,7 @@ bb.a:
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs2AWtUsOyxgP_3std2io5error5ErrorECs8bGj0qM9SAs_4ruff(ptr %.0.val) unnamed_addr #0 personality ptr @rust_eh_personality !guid !25 {
+define internal fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs2AWtUsOyxgP_3std2io5error5ErrorECs8bGj0qM9SAs_4ruff(ptr %.0.val) unnamed_addr #0 personality ptr @rust_eh_personality !guid !26 {
 bb.a:
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.0.val) ]
   %i.a = ptrtoint ptr %.0.val to i64              ; 2 uses
@@ -153,11 +153,11 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val.i.i.i.i) ]
   invoke void %i.h(ptr noundef nonnull %.val.i.i.i.i)
-          to label %bb.e unwind label %bb.g
+          to label %bb.e unwind label %bb.g, !inline_history !25
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %i.i = getelementptr inbounds nuw i8, ptr %.val1.i.i.i.i, i64 8
-  %i.j = load i64, ptr %i.i, align 8, !range !26, !invariant.load !4 ; 2 uses
+  %i.j = load i64, ptr %i.i, align 8, !range !27, !invariant.load !4 ; 2 uses
   %i.k = icmp eq i64 %i.j, 0
   br i1 %i.k, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtNtCs2AWtUsOyxgP_3std2io5error6CustomEECs8bGj0qM9SAs_4ruff.exit.i.i.i, label %bb.f
 
@@ -172,7 +172,7 @@ bb.g:                                             ; preds = %bb.d
   %i.n = landingpad { ptr, i32 }
           cleanup
   %i.o = getelementptr inbounds nuw i8, ptr %.val1.i.i.i.i, i64 8
-  %i.p = load i64, ptr %i.o, align 8, !range !26, !invariant.load !4 ; 2 uses
+  %i.p = load i64, ptr %i.o, align 8, !range !27, !invariant.load !4 ; 2 uses
   %i.q = icmp eq i64 %i.p, 0
   br i1 %i.q, label %bb.i, label %bb.h
 
@@ -195,7 +195,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCs2AWtUsOyxgP_3std2io5error14rep
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: read) uwtable
-define hidden noundef range(i64 0, 768614336404564651) i64 @_RNvMNtNtCscdodAO9FK5_5alloc3vec13in_place_dropINtB2_11InPlaceDropNtNtNtCs2AWtUsOyxgP_3std3ffi6os_str8OsStringE3lenCs8bGj0qM9SAs_4ruff(ptr noalias noundef readonly align 8 captures(none) dereferenceable(16) %0) unnamed_addr #1 !guid !27 {
+define hidden noundef range(i64 0, 768614336404564651) i64 @_RNvMNtNtCscdodAO9FK5_5alloc3vec13in_place_dropINtB2_11InPlaceDropNtNtNtCs2AWtUsOyxgP_3std3ffi6os_str8OsStringE3lenCs8bGj0qM9SAs_4ruff(ptr noalias noundef readonly align 8 captures(none) dereferenceable(16) %0) unnamed_addr #1 !guid !28 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !noundef !4
@@ -208,7 +208,7 @@ bb.a:
 }
 
 ; Function Attrs: inlinehint mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: read, inaccessiblemem: write) uwtable
-define internal fastcc noundef range(i8 0, 42) i8 @_RNvMs3_NtNtCs2AWtUsOyxgP_3std2io5errorNtB5_5Error4kind(ptr %.0.val) unnamed_addr #2 personality ptr @rust_eh_personality !guid !28 {
+define internal fastcc noundef range(i8 0, 42) i8 @_RNvMs3_NtNtCs2AWtUsOyxgP_3std2io5errorNtB5_5Error4kind(ptr %.0.val) unnamed_addr #2 personality ptr @rust_eh_personality !guid !29 {
 bb.a:
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.0.val) ]
   %i.a = ptrtoint ptr %.0.val to i64              ; 3 uses
@@ -241,12 +241,12 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %.0.val, i64 16
-  %i.j = load i8, ptr %i.i, align 8, !range !29, !noundef !4
+  %i.j = load i8, ptr %i.i, align 8, !range !30, !noundef !4
   br label %_RNvNtNtNtNtCs2AWtUsOyxgP_3std3sys2io5error4unix17decode_error_kind.exit
 
 bb.e:                                             ; preds = %bb.a
   %i.k = getelementptr i8, ptr %.0.val, i64 15
-  %i.l = load i8, ptr %i.k, align 8, !range !29, !noundef !4
+  %i.l = load i8, ptr %i.k, align 8, !range !30, !noundef !4
   br label %_RNvNtNtNtNtCs2AWtUsOyxgP_3std3sys2io5error4unix17decode_error_kind.exit
 
 switch.lookup:                                    ; preds = %bb.b
@@ -333,9 +333,10 @@ attributes #13 = { nounwind }
 !22 = !{!"branch_weights", !"expected", i32 1, i32 2000}
 !23 = !{!17, !14, !11}
 !24 = !{i64 -857063386878804571}
-!25 = !{i64 -7787386829750549311}
-!26 = !{i64 0, i64 -9223372036854775808}
-!27 = !{i64 -5636637061957286771}
-!28 = !{i64 3680008188742650653}
-!29 = !{i8 0, i8 42}
+!25 = distinct !{null, null, null, null, null, null}
+!26 = !{i64 -7787386829750549311}
+!27 = !{i64 0, i64 -9223372036854775808}
+!28 = !{i64 -5636637061957286771}
+!29 = !{i64 3680008188742650653}
+!30 = !{i8 0, i8 42}
 end_hunk_0

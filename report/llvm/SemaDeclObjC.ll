@@ -204,12 +204,16 @@ bb.j:                                             ; preds = %._crit_edge.i.i116
 
 _ZN4llvm19SmallPtrSetImplBase10insert_impEPKv.exit.i94: ; preds = %._crit_edge.i.i116, %bb.h
   %i.by = call { ptr, i8 } @_ZN4llvm19SmallPtrSetImplBase14insert_imp_bigEPKv(ptr noundef nonnull align 8 dereferenceable(17) %5, ptr noundef %i.bl) #20, !noalias !1746 ; 0 uses
+  %.pre.i95 = load i8, ptr %i.f, align 8, !tbaa !1258, !range !797, !noalias !1746
+  %.pre.fr.i97 = freeze i8 %.pre.i95
   %.pre6.i96 = load ptr, ptr %5, align 8, !noalias !1746
   %i.bz = load i32, ptr %i.e, align 4, !noalias !1746
+  %10 = trunc nuw i8 %.pre.fr.i97 to i1
   br label %_ZN4llvm15SmallPtrSetImplIN5clang8SelectorEE6insertES2_.exit121
 
 _ZN4llvm15SmallPtrSetImplIN5clang8SelectorEE6insertES2_.exit121: ; preds = %.lr.ph.i.i111, %_ZN4llvm19SmallPtrSetImplBase10insert_impEPKv.exit.i94, %bb.j
   %i.ca = phi i32 [ %i.bz, %_ZN4llvm19SmallPtrSetImplBase10insert_impEPKv.exit.i94 ], [ %.pre285, %bb.j ], [ %i.bp, %.lr.ph.i.i111 ] ; 4 uses
+  %11 = phi i1 [ %10, %_ZN4llvm19SmallPtrSetImplBase10insert_impEPKv.exit.i94 ], [ true, %bb.j ], [ true, %.lr.ph.i.i111 ]
   %i.cb = phi ptr [ %.pre6.i96, %_ZN4llvm19SmallPtrSetImplBase10insert_impEPKv.exit.i94 ], [ %i.bx, %bb.j ], [ %i.bo, %.lr.ph.i.i111 ] ; 2 uses
   %i.cc = getelementptr inbounds nuw i8, ptr %i.bj, i64 88
   %.sroa.0.0.copyload.i122 = load i64, ptr %i.cc, align 8, !tbaa !48 ; 2 uses
@@ -218,8 +222,6 @@ _ZN4llvm15SmallPtrSetImplIN5clang8SelectorEE6insertES2_.exit121: ; preds = %.lr.
 
 bb.k:                                             ; preds = %_ZN4llvm15SmallPtrSetImplIN5clang8SelectorEE6insertES2_.exit121
   %i.ce = inttoptr i64 %.sroa.0.0.copyload.i122 to ptr ; 3 uses
-  %10 = load i8, ptr %i.f, align 8, !tbaa !1258, !range !797, !noalias !1747, !noundef !66
-  %11 = trunc nuw i8 %10 to i1
   br i1 %11, label %bb.l, label %_ZN4llvm19SmallPtrSetImplBase10insert_impEPKv.exit.i124
 
 bb.l:                                             ; preds = %bb.k

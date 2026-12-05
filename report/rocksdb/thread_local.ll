@@ -202,7 +202,7 @@ _ZN7rocksdb14ThreadLocalPtr8InstanceEv.exit:      ; preds = %bb.a, %bb.b, %bb.e
 
 bb.i:                                             ; preds = %_ZN7rocksdb14ThreadLocalPtr8InstanceEv.exit
   %i.l = invoke noundef zeroext i1 %i.k(ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull align 8 dereferenceable(32) %1, i32 noundef 2)
-          to label %bb.j unwind label %bb.k       ; 0 uses
+          to label %bb.j unwind label %bb.k, !inline_history !98 ; 0 uses
 
 bb.j:                                             ; preds = %bb.i
   %i.m = load <2 x ptr>, ptr %i.j, align 8, !tbaa !67
@@ -218,7 +218,7 @@ bb.k:                                             ; preds = %bb.i
 
 bb.l:                                             ; preds = %bb.k
   %i.p = invoke noundef zeroext i1 %i.o(ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull align 8 dereferenceable(32) %3, i32 noundef 3)
-          to label %common.resume unwind label %bb.m ; 0 uses
+          to label %common.resume unwind label %bb.m, !inline_history !99 ; 0 uses
 
 bb.m:                                             ; preds = %bb.l
   %i.q = landingpad { ptr, i32 }
@@ -238,7 +238,7 @@ bb.n:                                             ; preds = %_ZNSt8functionIFvPv
 
 bb.o:                                             ; preds = %bb.n
   %i.t = invoke noundef zeroext i1 %i.s(ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull align 8 dereferenceable(32) %3, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.p ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.p, !inline_history !100 ; 0 uses
 
 bb.p:                                             ; preds = %bb.o
   %i.u = landingpad { ptr, i32 }
@@ -259,7 +259,7 @@ bb.q:                                             ; preds = %_ZNSt8functionIFvPv
 
 bb.r:                                             ; preds = %bb.q
   %i.y = invoke noundef zeroext i1 %i.x(ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull align 8 dereferenceable(32) %3, i32 noundef 3)
-          to label %common.resume unwind label %bb.s ; 0 uses
+          to label %common.resume unwind label %bb.s, !inline_history !100 ; 0 uses
 
 bb.s:                                             ; preds = %bb.r
   %i.z = landingpad { ptr, i32 }
@@ -305,7 +305,7 @@ bb.b:                                             ; preds = %bb.a
 
 _ZSt27__uninitialized_default_n_aIPN7rocksdb5EntryEmS1_ET_S3_T0_RSaIT1_E.exit: ; preds = %bb.b
   %i.p = shl nuw nsw i64 %1, 3                    ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr align 8 %i.b, i8 0, i64 %i.p, i1 false), !tbaa !100
+  tail call void @llvm.memset.p0.i64(ptr align 8 %i.b, i8 0, i64 %i.p, i1 false), !tbaa !103
   %scevgep.i.i.i = getelementptr i8, ptr %i.b, i64 %i.p
   store ptr %scevgep.i.i.i, ptr %i.a, align 8, !tbaa !65
   br label %bb.f
@@ -326,7 +326,7 @@ _ZNKSt6vectorIN7rocksdb5EntryESaIS1_EE12_M_check_lenEmPKc.exit: ; preds = %bb.c
   %i.u = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.t) #19 ; 4 uses
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 %i.f ; 2 uses
   %i.w = shl nuw nsw i64 %1, 3
-  tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.v, i8 0, i64 %i.w, i1 false), !tbaa !100
+  tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.v, i8 0, i64 %i.w, i1 false), !tbaa !103
   %.not13.i.i.i.i.i = icmp eq ptr %i.c, %i.b
   br i1 %.not13.i.i.i.i.i, label %_ZSt34__uninitialized_move_if_noexcept_aIPN7rocksdb5EntryES2_SaIS1_EET0_T_S5_S4_RT1_.exit, label %.lr.ph.i.i.i.i.i
 
@@ -334,11 +334,11 @@ _ZNKSt6vectorIN7rocksdb5EntryESaIS1_EE12_M_check_lenEmPKc.exit: ; preds = %bb.c
   %.015.i.i.i.i.i = phi ptr [ %i.z, %.lr.ph.i.i.i.i.i ], [ %i.u, %_ZNKSt6vectorIN7rocksdb5EntryESaIS1_EE12_M_check_lenEmPKc.exit ] ; 2 uses
   %.01214.i.i.i.i.i = phi ptr [ %i.y, %.lr.ph.i.i.i.i.i ], [ %i.c, %_ZNKSt6vectorIN7rocksdb5EntryESaIS1_EE12_M_check_lenEmPKc.exit ] ; 2 uses
   %i.x = load atomic ptr, ptr %.01214.i.i.i.i.i monotonic, align 8
-  store ptr %i.x, ptr %.015.i.i.i.i.i, align 8, !tbaa !100
+  store ptr %i.x, ptr %.015.i.i.i.i.i, align 8, !tbaa !103
   %i.y = getelementptr inbounds nuw i8, ptr %.01214.i.i.i.i.i, i64 8 ; 2 uses
   %i.z = getelementptr inbounds nuw i8, ptr %.015.i.i.i.i.i, i64 8
   %.not.i.i.i.i.i = icmp eq ptr %i.y, %i.b
-  br i1 %.not.i.i.i.i.i, label %_ZSt34__uninitialized_move_if_noexcept_aIPN7rocksdb5EntryES2_SaIS1_EET0_T_S5_S4_RT1_.exit, label %.lr.ph.i.i.i.i.i, !llvm.loop !98
+  br i1 %.not.i.i.i.i.i, label %_ZSt34__uninitialized_move_if_noexcept_aIPN7rocksdb5EntryES2_SaIS1_EET0_T_S5_S4_RT1_.exit, label %.lr.ph.i.i.i.i.i, !llvm.loop !101
 
 _ZSt34__uninitialized_move_if_noexcept_aIPN7rocksdb5EntryES2_SaIS1_EET0_T_S5_S4_RT1_.exit: ; preds = %.lr.ph.i.i.i.i.i, %_ZNKSt6vectorIN7rocksdb5EntryESaIS1_EE12_M_check_lenEmPKc.exit
   %.not.i45 = icmp eq ptr %i.c, null
@@ -387,7 +387,7 @@ define linkonce_odr ptr @_ZNSt10_HashtableIjSt4pairIKjPFvPvEESaIS5_ENSt8__detail
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
-  %i.c = load i64, ptr %i.b, align 8, !tbaa !101
+  %i.c = load i64, ptr %i.b, align 8, !tbaa !104
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.e = load i64, ptr %i.d, align 8, !tbaa !50
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 3 uses
@@ -407,7 +407,7 @@ bb.c:                                             ; preds = %bb.b
           catch ptr null
   %i.m = extractvalue { ptr, i32 } %i.l, 0
   %i.n = tail call ptr @__cxa_begin_catch(ptr %i.m) #18 ; 0 uses
-  store i64 %i.c, ptr %i.b, align 8, !tbaa !101
+  store i64 %i.c, ptr %i.b, align 8, !tbaa !104
   invoke void @__cxa_rethrow() #22
           to label %bb.g unwind label %bb.d
 
@@ -490,7 +490,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
-  store ptr null, ptr %i.b, align 8, !tbaa !103
+  store ptr null, ptr %i.b, align 8, !tbaa !106
   br label %_ZNSt10_HashtableIjSt4pairIKjPFvPvEESaIS5_ENSt8__detail10_Select1stESt8equal_toIjESt4hashIjENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE19_M_allocate_bucketsEm.exit
 
 bb.c:                                             ; preds = %bb.a
@@ -560,7 +560,7 @@ bb.i:                                             ; preds = %.lr.ph
 bb.j:                                             ; preds = %bb.g, %bb.h, %bb.i
   %.1 = phi i64 [ %.031, %bb.i ], [ %i.m, %bb.h ], [ %i.m, %bb.g ]
   %.not = icmp eq ptr %i.i, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !102
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !105
 
 ._crit_edge:                                      ; preds = %bb.j, %_ZNSt10_HashtableIjSt4pairIKjPFvPvEESaIS5_ENSt8__detail10_Select1stESt8equal_toIjESt4hashIjENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE19_M_allocate_bucketsEm.exit
   %i.u = load ptr, ptr %0, align 8, !tbaa !51     ; 2 uses
@@ -724,10 +724,13 @@ attributes #22 = { noreturn }
 !95 = !{!"_ZTSSt8functionIFvPvS0_EE", !68, i64 0, !12, i64 24}
 !96 = !{!95, !12, i64 24}
 !97 = distinct !{!97, !49}
-!98 = distinct !{!98, !49}
-!99 = !{!"_ZTSSt13__atomic_baseIPvE", !12, i64 0}
-!100 = !{!99, !12, i64 0}
-!101 = !{!35, !23, i64 8}
-!102 = distinct !{!102, !49}
-!103 = !{!36, !32, i64 48}
+!98 = distinct !{null}
+!99 = distinct !{null, null}
+!100 = distinct !{null}
+!101 = distinct !{!101, !49}
+!102 = !{!"_ZTSSt13__atomic_baseIPvE", !12, i64 0}
+!103 = !{!102, !12, i64 0}
+!104 = !{!35, !23, i64 8}
+!105 = distinct !{!105, !49}
+!106 = !{!36, !32, i64 48}
 end_hunk_0

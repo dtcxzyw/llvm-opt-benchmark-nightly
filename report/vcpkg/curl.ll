@@ -202,7 +202,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = load ptr, ptr @vcpkg_curl_easy_cleanup, align 8, !tbaa !16
   invoke void %i.c(ptr noundef nonnull %i.b)
-          to label %_ZN5vcpkg14CurlEasyHandleD2Ev.exit unwind label %bb.c
+          to label %_ZN5vcpkg14CurlEasyHandleD2Ev.exit unwind label %bb.c, !inline_history !39
 
 bb.c:                                             ; preds = %bb.b
   %i.d = landingpad { ptr, i32 }
@@ -346,14 +346,14 @@ bb.b:                                             ; preds = %bb.a
 ._crit_edge.i:                                    ; preds = %bb.c, %bb.b
   %i.l = load ptr, ptr @vcpkg_curl_multi_cleanup, align 8, !tbaa !16
   %i.m = invoke noundef i32 %i.l(ptr noundef nonnull %i.h)
-          to label %bb.d unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
+          to label %bb.d unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !inline_history !40 ; 0 uses
 
 .lr.ph.i:                                         ; preds = %bb.b, %bb.c
   %.sroa.04.09.i = phi ptr [ %i.q, %bb.c ], [ %i.i, %bb.b ] ; 2 uses
   %i.n = load ptr, ptr %.sroa.04.09.i, align 8, !tbaa !16
   %i.o = load ptr, ptr @vcpkg_curl_multi_remove_handle, align 8, !tbaa !16
   %i.p = invoke noundef i32 %i.o(ptr noundef nonnull %i.h, ptr noundef %i.n)
-          to label %bb.c unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
+          to label %bb.c unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !inline_history !40 ; 0 uses
 
 bb.c:                                             ; preds = %.lr.ph.i
   %i.q = getelementptr inbounds nuw i8, ptr %.sroa.04.09.i, i64 8 ; 2 uses
@@ -480,7 +480,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = load ptr, ptr @vcpkg_curl_easy_init, align 8, !tbaa !16
-  %i.c = tail call noundef ptr %i.b(), !inline_history !39 ; 3 uses
+  %i.c = tail call noundef ptr %i.b(), !inline_history !41 ; 3 uses
   store ptr %i.c, ptr %1, align 8, !tbaa !22
   %.not1.i = icmp eq ptr %i.c, null
   br i1 %.not1.i, label %bb.c, label %_ZN5vcpkg14CurlEasyHandle3getEv.exit
@@ -571,7 +571,7 @@ _ZNSt6vectorIPvSaIS0_EE9push_backERKS0_.exit:     ; preds = %bb.d, %_ZNSt6vector
 
 bb.i:                                             ; preds = %_ZNSt6vectorIPvSaIS0_EE9push_backERKS0_.exit
   %i.ai = load ptr, ptr @vcpkg_curl_multi_init, align 8, !tbaa !16
-  %i.aj = tail call noundef ptr %i.ai(), !inline_history !40 ; 3 uses
+  %i.aj = tail call noundef ptr %i.ai(), !inline_history !42 ; 3 uses
   store ptr %i.aj, ptr %0, align 8, !tbaa !33
   %.not1.i4 = icmp eq ptr %i.aj, null
   br i1 %.not1.i4, label %bb.j, label %_ZN5vcpkg15CurlMultiHandle3getEv.exit
@@ -697,7 +697,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = load ptr, ptr @vcpkg_curl_slist_free_all, align 8, !tbaa !16
   invoke void %i.c(ptr noundef nonnull %i.b)
-          to label %_ZN5vcpkg11CurlHeadersD2Ev.exit unwind label %bb.c
+          to label %_ZN5vcpkg11CurlHeadersD2Ev.exit unwind label %bb.c, !inline_history !43
 
 bb.c:                                             ; preds = %bb.b
   %i.d = landingpad { ptr, i32 }
@@ -873,6 +873,9 @@ attributes #22 = { builtin allocsize(0) }
 !36 = !{!35, !34, i64 0}
 !37 = !{!34, !34, i64 0}
 !38 = !{!15, !15, i64 0}
-!39 = !{ptr @_ZN5vcpkg14CurlEasyHandle3getEv}
-!40 = !{ptr @_ZN5vcpkg15CurlMultiHandle3getEv}
+!39 = !{ptr @_ZN5vcpkg14CurlEasyHandleD2Ev}
+!40 = !{ptr @_ZN5vcpkg15CurlMultiHandleD2Ev}
+!41 = !{ptr @_ZN5vcpkg14CurlEasyHandle3getEv}
+!42 = !{ptr @_ZN5vcpkg15CurlMultiHandle3getEv}
+!43 = !{ptr @_ZN5vcpkg11CurlHeadersD2Ev}
 end_hunk_0

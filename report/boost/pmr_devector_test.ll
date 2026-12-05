@@ -75,7 +75,7 @@ bb.b:                                             ; preds = %_ZN5boost9container
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 24
   %i.l = load ptr, ptr %i.k, align 8
   invoke void %i.l(ptr noundef nonnull align 8 dereferenceable(8) %i.h, ptr noundef nonnull %i.f, i64 noundef %i.i, i64 noundef 4)
-          to label %_ZN5boost9container8devectorIiNS0_3pmr21polymorphic_allocatorIiEEvED2Ev.exit unwind label %bb.c, !inline_history !0
+          to label %_ZN5boost9container8devectorIiNS0_3pmr21polymorphic_allocatorIiEEvED2Ev.exit unwind label %bb.c, !inline_history !30
 
 bb.c:                                             ; preds = %bb.b
   %i.m = landingpad { ptr, i32 }
@@ -157,10 +157,10 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !20   ; 9 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 4 uses
-  %i.d = load i64, ptr %i.c, align 8, !tbaa !31   ; 3 uses
+  %i.d = load i64, ptr %i.c, align 8, !tbaa !32   ; 3 uses
   %i.e = sub i64 %i.b, %i.d
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 5 uses
-  %i.g = load i64, ptr %i.f, align 8, !tbaa !32   ; 5 uses
+  %i.g = load i64, ptr %i.f, align 8, !tbaa !33   ; 5 uses
   %i.h = add i64 %i.g, %i.e                       ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !19   ; 3 uses
@@ -193,9 +193,9 @@ bb.e:                                             ; preds = %bb.c
   br label %_ZN5boost9container40expand_backward_forward_and_insert_allocIPiNS0_3dtl20insert_emplace_proxyINS0_3pmr21polymorphic_allocatorIiEEJiEEES7_EEvT_mS9_S9_mT0_RT1_.exit
 
 _ZN5boost9container40expand_backward_forward_and_insert_allocIPiNS0_3dtl20insert_emplace_proxyINS0_3pmr21polymorphic_allocatorIiEEJiEEES7_EEvT_mS9_S9_mT0_RT1_.exit: ; preds = %bb.d, %bb.e
-  store i64 %i.q, ptr %i.f, align 8, !tbaa !33
+  store i64 %i.q, ptr %i.f, align 8, !tbaa !34
   %i.t = add i64 %i.q, %i.o
-  store i64 %i.t, ptr %i.c, align 8, !tbaa !34
+  store i64 %i.t, ptr %i.c, align 8, !tbaa !35
   %.pre58 = load ptr, ptr %i.i, align 8, !tbaa !19
   br label %bb.q
 
@@ -237,9 +237,9 @@ bb.k:                                             ; preds = %_ZN5boost9container
   %i.ah = load ptr, ptr %i.af, align 8, !tbaa !22
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ah, i64 16
   %i.aj = load ptr, ptr %i.ai, align 8
-  %i.ak = tail call noundef ptr %i.aj(ptr noundef nonnull align 8 dereferenceable(8) %i.af, i64 noundef %i.ag, i64 noundef 4), !inline_history !30
-  %.pre = load i64, ptr %i.c, align 8, !tbaa !31
-  %.pre56 = load i64, ptr %i.f, align 8, !tbaa !32
+  %i.ak = tail call noundef ptr %i.aj(ptr noundef nonnull align 8 dereferenceable(8) %i.af, i64 noundef %i.ag, i64 noundef 4), !inline_history !31
+  %.pre = load i64, ptr %i.c, align 8, !tbaa !32
+  %.pre56 = load i64, ptr %i.f, align 8, !tbaa !33
   %.pre57 = load ptr, ptr %i.i, align 8, !tbaa !19
   br label %_ZN5boost9container8devectorIiNS0_3pmr21polymorphic_allocatorIiEEvE8allocateEm.exit
 
@@ -311,11 +311,11 @@ bb.p:                                             ; preds = %bb.o
   unreachable
 
 _ZN5boost9container6detail16allocation_guardINS0_3pmr21polymorphic_allocatorIiEEED2Ev.exit: ; preds = %bb.n, %bb.o
-  store i64 %i.ae, ptr %i.a, align 8, !tbaa !35
+  store i64 %i.ae, ptr %i.a, align 8, !tbaa !36
   store ptr %.0.i.i52, ptr %i.i, align 8, !tbaa !19
   %i.bs = add i64 %i.ap, %i.ar
-  store i64 %i.bs, ptr %i.c, align 8, !tbaa !34
-  store i64 %i.ar, ptr %i.f, align 8, !tbaa !33
+  store i64 %i.bs, ptr %i.c, align 8, !tbaa !35
+  store i64 %i.ar, ptr %i.f, align 8, !tbaa !34
   br label %bb.q
 
 bb.q:                                             ; preds = %_ZN5boost9container6detail16allocation_guardINS0_3pmr21polymorphic_allocatorIiEEED2Ev.exit, %_ZN5boost9container40expand_backward_forward_and_insert_allocIPiNS0_3dtl20insert_emplace_proxyINS0_3pmr21polymorphic_allocatorIiEEJiEEES7_EEvT_mS9_S9_mT0_RT1_.exit
@@ -636,7 +636,7 @@ _ZN5boost9container26uninitialized_move_alloc_nINS0_3pmr21polymorphic_allocatorI
   %.not.i = icmp eq ptr %i.z, %i.b
   %.not.i.i105 = icmp eq ptr %i.z, %0
   %or.cond130 = or i1 %.not.i, %.not.i.i105
-  br i1 %or.cond130, label %_ZN5boost9container24uninitialized_move_allocINS0_3pmr21polymorphic_allocatorIiEEPiS5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S9_E4typeERT_S8_S8_S9_.exit102, label %bb.h, !prof !36
+  br i1 %or.cond130, label %_ZN5boost9container24uninitialized_move_allocINS0_3pmr21polymorphic_allocatorIiEEPiS5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S9_E4typeERT_S8_S8_S9_.exit102, label %bb.h, !prof !37
 
 bb.h:                                             ; preds = %_ZN5boost9container26uninitialized_move_alloc_nINS0_3pmr21polymorphic_allocatorIiEEPiS5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S9_E4typeERT_S8_mS9_.exit
   %i.ac = ptrtoint ptr %0 to i64
@@ -675,7 +675,7 @@ _ZN5boost9container24uninitialized_move_allocINS0_3pmr21polymorphic_allocatorIiE
   %.not.i110 = icmp eq ptr %3, %i.an
   %.not.i.i111 = icmp eq ptr %3, %0
   %or.cond131 = or i1 %.not.i.i111, %.not.i110
-  br i1 %or.cond131, label %_ZN5boost9container24uninitialized_move_allocINS0_3pmr21polymorphic_allocatorIiEEPiS5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S9_E4typeERT_S8_S8_S9_.exit102, label %bb.l, !prof !36
+  br i1 %or.cond131, label %_ZN5boost9container24uninitialized_move_allocINS0_3pmr21polymorphic_allocatorIiEEPiS5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S9_E4typeERT_S8_S8_S9_.exit102, label %bb.l, !prof !37
 
 bb.l:                                             ; preds = %_ZN5boost9container24uninitialized_move_allocINS0_3pmr21polymorphic_allocatorIiEEPiS5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S9_E4typeERT_S8_S8_S9_.exit109
   %i.ap = ptrtoint ptr %0 to i64
@@ -722,7 +722,7 @@ _ZN5boost9container25move_backward_overlappingIPiEET_S3_S3_S3_.exit119: ; preds 
   %.not.i120 = icmp eq ptr %3, %i.bc
   %.not.i.i121 = icmp eq ptr %3, %0
   %or.cond133 = or i1 %.not.i.i121, %.not.i120
-  br i1 %or.cond133, label %_ZN5boost9container24uninitialized_move_allocINS0_3pmr21polymorphic_allocatorIiEEPiS5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S9_E4typeERT_S8_S8_S9_.exit102, label %bb.q, !prof !36
+  br i1 %or.cond133, label %_ZN5boost9container24uninitialized_move_allocINS0_3pmr21polymorphic_allocatorIiEEPiS5_EENS0_3dtl40enable_if_memtransfer_copy_constructibleIT0_T1_S9_E4typeERT_S8_S8_S9_.exit102, label %bb.q, !prof !37
 
 bb.q:                                             ; preds = %_ZN5boost9container25move_backward_overlappingIPiEET_S3_S3_S3_.exit119
   %i.be = ptrtoint ptr %0 to i64
@@ -814,7 +814,7 @@ attributes #19 = { builtin nounwind }
 !llvm.ident = !{!4}
 !llvm.errno.tbaa = !{!9}
 
-!0 = distinct !{null}
+!0 = distinct !{null, null, null, null}
 !1 = !{i32 8, !"PIC Level", i32 2}
 !2 = !{i32 7, !"PIE Level", i32 2}
 !3 = !{i32 7, !"uwtable", i32 2}
@@ -844,11 +844,12 @@ attributes #19 = { builtin nounwind }
 !27 = !{!"p1 omnipotent char", !10, i64 0}
 !28 = !{!"_ZTSN5boost9container9exceptionE", !26, i64 0, !27, i64 8}
 !29 = !{!28, !27, i64 8}
-!30 = distinct !{null, null, null, null, null}
-!31 = !{!18, !16, i64 24}
-!32 = !{!18, !16, i64 16}
-!33 = !{!17, !16, i64 16}
-!34 = !{!17, !16, i64 24}
-!35 = !{!17, !16, i64 32}
-!36 = !{!"branch_weights", i32 2002, i32 2000}
+!30 = distinct !{ptr @_ZN5boost9container8devectorIiNS0_3pmr21polymorphic_allocatorIiEEvED2Ev, null, null, null, null}
+!31 = distinct !{null, null, null, null, null}
+!32 = !{!18, !16, i64 24}
+!33 = !{!18, !16, i64 16}
+!34 = !{!17, !16, i64 16}
+!35 = !{!17, !16, i64 24}
+!36 = !{!17, !16, i64 32}
+!37 = !{!"branch_weights", i32 2002, i32 2000}
 end_hunk_0

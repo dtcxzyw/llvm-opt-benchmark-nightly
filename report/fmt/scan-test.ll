@@ -205,7 +205,7 @@ _ZN3fmt3v126detail12scan_handler9on_arg_idEv.exit: ; preds = %_ZNK3fmt3v1212scan
 
 bb.l:                                             ; preds = %bb.j
   %i.ap = getelementptr inbounds nuw i8, ptr %.0116, i64 2 ; 2 uses
-  %i.aq = load ptr, ptr %i.b, align 8, !tbaa !103, !noalias !345, !nonnull !92, !align !104 ; 4 uses
+  %i.aq = load ptr, ptr %i.b, align 8, !tbaa !103, !noalias !345 ; 5 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %i.aq, i64 8 ; 4 uses
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !74, !noalias !346 ; 2 uses
   %i.at = getelementptr inbounds nuw i8, ptr %i.aq, i64 16
@@ -241,10 +241,11 @@ _ZN3fmt3v126detail11scan_buffer11try_consumeEv.exit.i.i47: ; preds = %bb.o
   %i.bc = load ptr, ptr %i.aq, align 8, !tbaa !77
   %i.bd = load ptr, ptr %i.bc, align 8
   call void %i.bd(ptr noundef nonnull align 8 dereferenceable(25) %i.aq), !inline_history !323
+  %.pre.i46.pre = load ptr, ptr %i.b, align 8, !tbaa !103
   br label %_ZN3fmt3v126detail11scan_buffer8iteratorppEv.exit.i42
 
 _ZN3fmt3v126detail11scan_buffer8iteratorppEv.exit.i42: ; preds = %_ZN3fmt3v126detail11scan_buffer11try_consumeEv.exit.i.i47, %bb.o
-  %.pre.i46 = load ptr, ptr %i.b, align 8, !tbaa !103 ; 2 uses
+  %.pre.i46 = phi ptr [ %.pre.i46.pre, %_ZN3fmt3v126detail11scan_buffer11try_consumeEv.exit.i.i47 ], [ %i.aq, %bb.o ] ; 2 uses
   %i.be = load ptr, ptr %.pre.i46, align 8, !tbaa !77
   %i.bf = load ptr, ptr %i.be, align 8
   call void %i.bf(ptr noundef nonnull align 8 dereferenceable(25) %.pre.i46), !inline_history !325
@@ -647,7 +648,7 @@ attributes #39 = { nounwind willreturn memory(none) }
 !39 = distinct !{null, null, null, null}
 !40 = distinct !{!40, !61}
 !41 = distinct !{!41, !61}
-!42 = distinct !{null}
+!42 = distinct !{null, null, null}
 !43 = distinct !{null, null, null, null}
 !44 = distinct !{null, null, null}
 !45 = distinct !{!45, !61}

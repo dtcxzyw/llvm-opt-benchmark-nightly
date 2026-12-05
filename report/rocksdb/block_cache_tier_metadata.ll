@@ -202,7 +202,7 @@ bb.a:                                             ; preds = %_ZNSt8functionIFvPN
 
 bb.b:                                             ; preds = %bb.a
   %i.h = invoke noundef zeroext i1 %i.g(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %1, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.c ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.c, !inline_history !97 ; 0 uses
 
 bb.c:                                             ; preds = %bb.b
   %i.i = landingpad { ptr, i32 }
@@ -224,7 +224,7 @@ bb.d:                                             ; preds = %_ZNSt8functionIFvPN
 
 bb.e:                                             ; preds = %bb.d
   %i.m = invoke noundef zeroext i1 %i.l(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %1, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit3 unwind label %bb.f ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit3 unwind label %bb.f, !inline_history !97 ; 0 uses
 
 bb.f:                                             ; preds = %bb.e
   %i.n = landingpad { ptr, i32 }
@@ -243,7 +243,7 @@ define linkonce_odr noundef ptr @_ZN7rocksdb18EvictableHashTableINS_14BlockCache
 .lr.ph:
   %i.a = alloca ptr, align 8                      ; 4 uses
   %i.b = tail call noundef ptr @_ZN7rocksdb6Random14GetTLSInstanceEv() ; 2 uses
-  %i.c = load i32, ptr %i.b, align 4, !tbaa !100
+  %i.c = load i32, ptr %i.b, align 4, !tbaa !101
   %i.d = zext i32 %i.c to i64
   %i.e = mul nuw nsw i64 %i.d, 16807              ; 2 uses
   %i.f = lshr i64 %i.e, 31
@@ -253,7 +253,7 @@ define linkonce_odr noundef ptr @_ZN7rocksdb18EvictableHashTableINS_14BlockCache
   %i.j = icmp slt i32 %i.i, 0
   %i.k = add i32 %i.i, -2147483647
   %spec.select.i = select i1 %i.j, i32 %i.k, i32 %i.i ; 2 uses
-  store i32 %spec.select.i, ptr %i.b, align 4, !tbaa !100
+  store i32 %spec.select.i, ptr %i.b, align 4, !tbaa !101
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
   %i.m = load i32, ptr %i.l, align 8, !tbaa !49   ; 2 uses
   %i.n = urem i32 %spec.select.i, %i.m
@@ -359,7 +359,7 @@ bb.j:                                             ; preds = %_ZN7rocksdb9HashTab
   %i.az = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.ba = load ptr, ptr %i.az, align 8, !tbaa !76
   invoke void %i.ba(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(8) %i.a)
-          to label %_ZNKSt8functionIFvPN7rocksdb14BlockCacheFileEEEclES2_.exit unwind label %.loopexit.split-lp.loopexit.split-lp, !inline_history !97
+          to label %_ZNKSt8functionIFvPN7rocksdb14BlockCacheFileEEEclES2_.exit unwind label %.loopexit.split-lp.loopexit.split-lp, !inline_history !98
 
 _ZNKSt8functionIFvPN7rocksdb14BlockCacheFileEEEclES2_.exit: ; preds = %bb.j
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
@@ -398,7 +398,7 @@ _ZN7rocksdb9WriteLockD2Ev.exit32:                 ; preds = %bb.l
   %i.bg = load i32, ptr %i.l, align 8, !tbaa !49
   %i.bh = zext i32 %i.bg to i64                   ; 2 uses
   %i.bi = icmp samesign ult i64 %i.bf, %i.bh
-  br i1 %i.bi, label %bb.a, label %.critedge, !llvm.loop !98
+  br i1 %i.bi, label %bb.a, label %.critedge, !llvm.loop !99
 
 bb.n:                                             ; preds = %.loopexit.split-lp.loopexit.split-lp
   %i.bj = landingpad { ptr, i32 }
@@ -487,7 +487,7 @@ _ZN7rocksdb9WriteLockD2Ev.exit.i:                 ; preds = %_ZNSt7__cxx114listI
   %i.aa = load i32, ptr %i.a, align 8, !tbaa !47
   %i.ab = zext i32 %i.aa to i64
   %i.ac = icmp samesign ult i64 %indvars.iv.next.i, %i.ab
-  br i1 %i.ac, label %bb.b, label %_ZN7rocksdb18EvictableHashTableINS_14BlockCacheFileENS_22BlockCacheTierMetadata18BlockCacheFileHashENS2_19BlockCacheFileEqualEE5ClearEPFvPS1_E.exit, !llvm.loop !101
+  br i1 %i.ac, label %bb.b, label %_ZN7rocksdb18EvictableHashTableINS_14BlockCacheFileENS_22BlockCacheTierMetadata18BlockCacheFileHashENS2_19BlockCacheFileEqualEE5ClearEPFvPS1_E.exit, !llvm.loop !102
 
 .lr.ph:                                           ; preds = %bb.b, %"_ZZN7rocksdb22BlockCacheTierMetadata5ClearEvEN3$_08__invokeEPNS_14BlockCacheFileE.exit"
   %.sroa.018.0.i21 = phi ptr [ %.sroa.018.0.i, %"_ZZN7rocksdb22BlockCacheTierMetadata5ClearEvEN3$_08__invokeEPNS_14BlockCacheFileE.exit" ], [ %.sroa.018.0.i20, %bb.b ] ; 2 uses
@@ -573,7 +573,7 @@ bb.m:                                             ; preds = %bb.l
   %i.aw = load ptr, ptr %i.ae, align 8, !tbaa !66
   %i.ax = getelementptr inbounds nuw i8, ptr %i.aw, i64 8
   %i.ay = load ptr, ptr %i.ax, align 8
-  tail call void %i.ay(ptr noundef nonnull align 8 dereferenceable(160) %i.ae) #13, !inline_history !102
+  tail call void %i.ay(ptr noundef nonnull align 8 dereferenceable(160) %i.ae) #13, !inline_history !103
   %.sroa.018.0.i = load ptr, ptr %.sroa.018.0.i21, align 8, !tbaa !53 ; 2 uses
   %i.az = icmp eq ptr %.sroa.018.0.i, %i.p
   br i1 %i.az, label %._crit_edge.loopexit, label %.lr.ph
@@ -666,7 +666,7 @@ _ZN7rocksdb9WriteLockD2Ev.exit.i8:                ; preds = %_ZNSt7__cxx114listI
   %i.bz = load i32, ptr %i.bd, align 8, !tbaa !86
   %i.ca = zext i32 %i.bz to i64
   %i.cb = icmp samesign ult i64 %indvars.iv.next.i9, %i.ca
-  br i1 %i.cb, label %bb.p, label %_ZN7rocksdb9HashTableIPNS_9BlockInfoENS_22BlockCacheTierMetadata4HashENS3_5EqualEE5ClearEPFvS2_E.exit, !llvm.loop !103
+  br i1 %i.cb, label %bb.p, label %_ZN7rocksdb9HashTableIPNS_9BlockInfoENS_22BlockCacheTierMetadata4HashENS3_5EqualEE5ClearEPFvS2_E.exit, !llvm.loop !104
 
 .lr.ph25:                                         ; preds = %bb.p, %"_ZZN7rocksdb22BlockCacheTierMetadata5ClearEvEN3$_18__invokeEPNS_9BlockInfoE.exit"
   %.sroa.013.0.i23 = phi ptr [ %.sroa.013.0.i, %"_ZZN7rocksdb22BlockCacheTierMetadata5ClearEvEN3$_18__invokeEPNS_9BlockInfoE.exit" ], [ %.sroa.013.0.i22, %bb.p ] ; 2 uses
@@ -1069,9 +1069,9 @@ define linkonce_odr void @_ZN7rocksdb22BlockCacheTierMetadataD0Ev(ptr noundef no
 bb.a:
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN7rocksdb22BlockCacheTierMetadataE, i64 16), ptr %0, align 8, !tbaa !66
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 56
-  tail call void @_ZN7rocksdb9HashTableIPNS_9BlockInfoENS_22BlockCacheTierMetadata4HashENS3_5EqualEED2Ev(ptr noundef nonnull align 8 dead_on_return(40) dereferenceable(40) %i.a) #13, !inline_history !104
+  tail call void @_ZN7rocksdb9HashTableIPNS_9BlockInfoENS_22BlockCacheTierMetadata4HashENS3_5EqualEED2Ev(ptr noundef nonnull align 8 dead_on_return(40) dereferenceable(40) %i.a) #13, !inline_history !105
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  tail call void @_ZN7rocksdb18EvictableHashTableINS_14BlockCacheFileENS_22BlockCacheTierMetadata18BlockCacheFileHashENS2_19BlockCacheFileEqualEED2Ev(ptr noundef nonnull align 8 dead_on_return(48) dereferenceable(48) %i.b) #13, !inline_history !104
+  tail call void @_ZN7rocksdb18EvictableHashTableINS_14BlockCacheFileENS_22BlockCacheTierMetadata18BlockCacheFileHashENS2_19BlockCacheFileEqualEED2Ev(ptr noundef nonnull align 8 dead_on_return(48) dereferenceable(48) %i.b) #13, !inline_history !105
   tail call void @_ZdlPvm(ptr noundef nonnull %0, i64 noundef 96) #15
   ret void
 }
@@ -1474,7 +1474,7 @@ bb.b:                                             ; preds = %.lr.ph
   %i.e = getelementptr inbounds nuw i8, ptr %.0918, i64 8
   %.09 = load ptr, ptr %i.e, align 8, !tbaa !54   ; 2 uses
   %.not = icmp eq ptr %.09, null
-  br i1 %.not, label %.critedge11, label %.lr.ph, !llvm.loop !105
+  br i1 %.not, label %.critedge11, label %.lr.ph, !llvm.loop !106
 
 .critedge:                                        ; preds = %.lr.ph
   invoke void @_ZNK7rocksdb4port5Mutex10AssertHeldEv(ptr noundef nonnull align 8 dereferenceable(40) %i.a)
@@ -1572,7 +1572,7 @@ define linkonce_odr void @_ZNSt17_Function_handlerIFvPN7rocksdb14BlockCacheFileE
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !73     ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !108
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !109
   %.unpack.i.i.i.i.i.i = load i64, ptr %i.a, align 8, !tbaa !68 ; 3 uses
   %.elt3.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %.unpack4.i.i.i.i.i.i = load i64, ptr %.elt3.i.i.i.i.i.i, align 8, !tbaa !68
@@ -1585,7 +1585,7 @@ bb.b:                                             ; preds = %bb.a
   %i.f = load ptr, ptr %i.d, align 8, !tbaa !66
   %i.g = getelementptr i8, ptr %i.f, i64 %.unpack.i.i.i.i.i.i
   %i.h = getelementptr i8, ptr %i.g, i64 -1
-  %i.i = load ptr, ptr %i.h, align 8, !nosanitize !109
+  %i.i = load ptr, ptr %i.h, align 8, !nosanitize !110
   br label %_ZSt10__invoke_rIvRSt5_BindIFMN7rocksdb22BlockCacheTierMetadataEFvPNS1_14BlockCacheFileEEPS2_St12_PlaceholderILi1EEEEJS4_EENSt9enable_ifIX16is_invocable_r_vIT_T0_DpT1_EESE_E4typeEOSF_DpOSG_.exit
 
 bb.c:                                             ; preds = %bb.a
@@ -1595,7 +1595,7 @@ bb.c:                                             ; preds = %bb.a
 _ZSt10__invoke_rIvRSt5_BindIFMN7rocksdb22BlockCacheTierMetadataEFvPNS1_14BlockCacheFileEEPS2_St12_PlaceholderILi1EEEEJS4_EENSt9enable_ifIX16is_invocable_r_vIT_T0_DpT1_EESE_E4typeEOSF_DpOSG_.exit: ; preds = %bb.b, %bb.c
   %i.k = phi ptr [ %i.i, %bb.b ], [ %i.j, %bb.c ]
   %i.l = load ptr, ptr %1, align 8, !tbaa !54
-  tail call void %i.k(ptr noundef nonnull align 8 dereferenceable(96) %i.d, ptr noundef %i.l), !inline_history !106
+  tail call void %i.k(ptr noundef nonnull align 8 dereferenceable(96) %i.d, ptr noundef %i.l), !inline_history !107
   ret void
 }
 
@@ -1615,7 +1615,7 @@ bb.b:                                             ; preds = %bb.a
   br label %_ZNSt14_Function_base13_Base_managerISt5_BindIFMN7rocksdb22BlockCacheTierMetadataEFvPNS2_14BlockCacheFileEEPS3_St12_PlaceholderILi1EEEEE10_M_managerERSt9_Any_dataRKSE_St18_Manager_operation.exit
 
 bb.c:                                             ; preds = %bb.a
-  store ptr null, ptr %0, align 8, !tbaa !111
+  store ptr null, ptr %0, align 8, !tbaa !112
   br label %_ZNSt14_Function_base13_Base_managerISt5_BindIFMN7rocksdb22BlockCacheTierMetadataEFvPNS2_14BlockCacheFileEEPS3_St12_PlaceholderILi1EEEEE10_M_managerERSt9_Any_dataRKSE_St18_Manager_operation.exit
 
 bb.d:                                             ; preds = %bb.a
@@ -1762,18 +1762,19 @@ attributes #15 = { builtin nounwind }
 !95 = !{!30, !20, i64 88}
 !96 = !{!22, !21, i64 0}
 !97 = distinct !{null}
-!98 = distinct !{!98, !55}
-!99 = !{!"_ZTSN7rocksdb6RandomE", !10, i64 0}
-!100 = !{!99, !10, i64 0}
-!101 = distinct !{!101, !55}
-!102 = distinct !{null, null}
-!103 = distinct !{!103, !55}
-!104 = !{ptr @_ZN7rocksdb22BlockCacheTierMetadataD2Ev}
-!105 = distinct !{!105, !55}
-!106 = distinct !{null, null, null, null, null, null}
-!107 = !{!"p1 _ZTSN7rocksdb22BlockCacheTierMetadataE", !13, i64 0}
-!108 = !{!107, !107, i64 0}
-!109 = !{}
-!110 = !{!"p1 _ZTSSt9type_info", !13, i64 0}
-!111 = !{!110, !110, i64 0}
+!98 = distinct !{null}
+!99 = distinct !{!99, !55}
+!100 = !{!"_ZTSN7rocksdb6RandomE", !10, i64 0}
+!101 = !{!100, !10, i64 0}
+!102 = distinct !{!102, !55}
+!103 = distinct !{null, null, null}
+!104 = distinct !{!104, !55}
+!105 = !{ptr @_ZN7rocksdb22BlockCacheTierMetadataD2Ev}
+!106 = distinct !{!106, !55}
+!107 = distinct !{null, null, null, null, null, null}
+!108 = !{!"p1 _ZTSN7rocksdb22BlockCacheTierMetadataE", !13, i64 0}
+!109 = !{!108, !108, i64 0}
+!110 = !{}
+!111 = !{!"p1 _ZTSSt9type_info", !13, i64 0}
+!112 = !{!111, !111, i64 0}
 end_hunk_2

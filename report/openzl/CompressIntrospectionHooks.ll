@@ -202,7 +202,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.c = load ptr, ptr %i.b, align 8
   invoke void %i.c(ptr noundef nonnull align 8 dereferenceable(144) %0, ptr noundef %1)
-          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK3$_0clEPvP14ZL_Segmenter_sS2_.exit" unwind label %bb.b, !call_target !43
+          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK3$_0clEPvP14ZL_Segmenter_sS2_.exit" unwind label %bb.b, !call_target !43, !inline_history !345
 
 bb.b:                                             ; preds = %bb.a
   %i.d = landingpad { ptr, i32 }
@@ -237,7 +237,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   %i.c = load ptr, ptr %i.b, align 8
   invoke void %i.c(ptr noundef nonnull align 8 dereferenceable(144) %0, ptr noundef %1, i32 %2, i64 %3)
-          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK3$_1clEPvP14ZL_Segmenter_s18ZL_Result_size_t_u.exit" unwind label %bb.b, !call_target !67
+          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK3$_1clEPvP14ZL_Segmenter_s18ZL_Result_size_t_u.exit" unwind label %bb.b, !call_target !67, !inline_history !346
 
 bb.b:                                             ; preds = %bb.a
   %i.d = landingpad { ptr, i32 }
@@ -257,7 +257,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   %i.c = load ptr, ptr %i.b, align 8
   invoke void %i.c(ptr noundef nonnull align 8 dereferenceable(144) %0, ptr noundef %1, ptr noundef %2, i64 noundef %3, i32 %4, ptr noundef %5)
-          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK3$_2clEPvP14ZL_Segmenter_sPKmm10ZL_GraphIDPK20ZL_GraphParameters_s.exit" unwind label %bb.b, !call_target !79
+          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK3$_2clEPvP14ZL_Segmenter_sPKmm10ZL_GraphIDPK20ZL_GraphParameters_s.exit" unwind label %bb.b, !call_target !79, !inline_history !347
 
 bb.b:                                             ; preds = %bb.a
   %i.d = landingpad { ptr, i32 }
@@ -277,7 +277,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 40
   %i.c = load ptr, ptr %i.b, align 8
   invoke void %i.c(ptr noundef nonnull align 8 dereferenceable(144) %0, ptr noundef %1, i32 %2, i64 %3)
-          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK3$_3clEPvP14ZL_Segmenter_s18ZL_Result_size_t_u.exit" unwind label %bb.b, !call_target !80
+          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK3$_3clEPvP14ZL_Segmenter_s18ZL_Result_size_t_u.exit" unwind label %bb.b, !call_target !80, !inline_history !348
 
 bb.b:                                             ; preds = %bb.a
   %i.d = landingpad { ptr, i32 }
@@ -297,7 +297,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 104
   %i.c = load ptr, ptr %i.b, align 8
   invoke void %i.c(ptr noundef nonnull align 8 dereferenceable(144) %0, ptr noundef %1, ptr noundef %2, i32 %3, ptr noundef %4, i64 noundef %5)
-          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK3$_4clEPvP12ZL_Encoder_sPK15ZL_Compressor_s9ZL_NodeIDPPK10ZL_Input_sm.exit" unwind label %bb.b, !call_target !128
+          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK3$_4clEPvP12ZL_Encoder_sPK15ZL_Compressor_s9ZL_NodeIDPPK10ZL_Input_sm.exit" unwind label %bb.b, !call_target !128, !inline_history !349
 
 bb.b:                                             ; preds = %bb.a
   %i.d = landingpad { ptr, i32 }
@@ -317,7 +317,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 112
   %i.c = load ptr, ptr %i.b, align 8
   invoke void %i.c(ptr noundef nonnull align 8 dereferenceable(144) %0, ptr noundef %1, ptr noundef %2, i64 noundef %3, i32 %4, i64 %5)
-          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK3$_5clEPvP12ZL_Encoder_sPPK11ZL_Output_sm18ZL_Result_size_t_u.exit" unwind label %bb.b, !call_target !134
+          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK3$_5clEPvP12ZL_Encoder_sPPK11ZL_Output_sm18ZL_Result_size_t_u.exit" unwind label %bb.b, !call_target !134, !inline_history !350
 
 bb.b:                                             ; preds = %bb.a
   %i.d = landingpad { ptr, i32 }
@@ -357,7 +357,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 48
   %i.c = load ptr, ptr %i.b, align 8
   invoke void %i.c(ptr noundef nonnull align 8 dereferenceable(144) %0, ptr noundef %1, i64 noundef %2)
-          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK3$_7clEPvP12ZL_Encoder_sm.exit" unwind label %bb.b, !call_target !85
+          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK3$_7clEPvP12ZL_Encoder_sm.exit" unwind label %bb.b, !call_target !85, !inline_history !351
 
 bb.b:                                             ; preds = %bb.a
   %i.d = landingpad { ptr, i32 }
@@ -377,7 +377,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 56
   %i.c = load ptr, ptr %i.b, align 8
   invoke void %i.c(ptr noundef nonnull align 8 dereferenceable(144) %0, ptr noundef %1, ptr noundef %2, i64 noundef %3)
-          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK3$_8clEPvP12ZL_Encoder_sPKvm.exit" unwind label %bb.b, !call_target !90
+          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK3$_8clEPvP12ZL_Encoder_sPKvm.exit" unwind label %bb.b, !call_target !90, !inline_history !352
 
 bb.b:                                             ; preds = %bb.a
   %i.d = landingpad { ptr, i32 }
@@ -397,7 +397,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 64
   %i.c = load ptr, ptr %i.b, align 8
   invoke void %i.c(ptr noundef nonnull align 8 dereferenceable(144) %0, ptr noundef %1, i32 noundef %2, i64 noundef %3, i64 noundef %4, ptr noundef %5)
-          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK3$_9clEPvP12ZL_Encoder_simmP11ZL_Output_s.exit" unwind label %bb.b, !call_target !95
+          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK3$_9clEPvP12ZL_Encoder_simmP11ZL_Output_s.exit" unwind label %bb.b, !call_target !95, !inline_history !353
 
 bb.b:                                             ; preds = %bb.a
   %i.d = landingpad { ptr, i32 }
@@ -417,7 +417,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 88
   %i.c = load ptr, ptr %i.b, align 8
   invoke void %i.c(ptr noundef nonnull align 8 dereferenceable(144) %0, ptr noundef %1, ptr noundef %2, i32 %3, ptr noundef %4, i64 noundef %5)
-          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK4$_10clEPvP10ZL_Graph_sPK15ZL_Compressor_s10ZL_GraphIDPP9ZL_Edge_sm.exit" unwind label %bb.b, !call_target !116
+          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK4$_10clEPvP10ZL_Graph_sPK15ZL_Compressor_s10ZL_GraphIDPP9ZL_Edge_sm.exit" unwind label %bb.b, !call_target !116, !inline_history !354
 
 bb.b:                                             ; preds = %bb.a
   %i.d = landingpad { ptr, i32 }
@@ -437,7 +437,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 96
   %i.c = load ptr, ptr %i.b, align 8
   invoke void %i.c(ptr noundef nonnull align 8 dereferenceable(144) %0, ptr noundef %1, ptr noundef %2, i64 noundef %3, i32 %4, i64 %5)
-          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK4$_11clEPvP10ZL_Graph_sP10ZL_GraphIDm18ZL_Result_size_t_u.exit" unwind label %bb.b, !call_target !120
+          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK4$_11clEPvP10ZL_Graph_sP10ZL_GraphIDm18ZL_Result_size_t_u.exit" unwind label %bb.b, !call_target !120, !inline_history !355
 
 bb.b:                                             ; preds = %bb.a
   %i.d = landingpad { ptr, i32 }
@@ -457,7 +457,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 72
   %i.c = load ptr, ptr %i.b, align 8
   invoke void %i.c(ptr noundef nonnull align 8 dereferenceable(144) %0, ptr noundef %1, i64 noundef %2)
-          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK4$_12clEPvP10ZL_Graph_sm.exit" unwind label %bb.b, !call_target !100
+          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK4$_12clEPvP10ZL_Graph_sm.exit" unwind label %bb.b, !call_target !100, !inline_history !356
 
 bb.b:                                             ; preds = %bb.a
   %i.d = landingpad { ptr, i32 }
@@ -477,7 +477,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 80
   %i.c = load ptr, ptr %i.b, align 8
   invoke void %i.c(ptr noundef nonnull align 8 dereferenceable(144) %0, ptr noundef %1, ptr noundef %2, i64 noundef %3, i32 %4, ptr noundef %5)
-          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK4$_13clEPvP10ZL_Graph_sPP9ZL_Edge_sm10ZL_GraphIDPK14ZL_LocalParams.exit" unwind label %bb.b, !call_target !110
+          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK4$_13clEPvP10ZL_Graph_sPP9ZL_Edge_sm10ZL_GraphIDPK14ZL_LocalParams.exit" unwind label %bb.b, !call_target !110, !inline_history !357
 
 bb.b:                                             ; preds = %bb.a
   %i.d = landingpad { ptr, i32 }
@@ -497,7 +497,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 128
   %i.c = load ptr, ptr %i.b, align 8
   invoke void %i.c(ptr noundef nonnull align 8 dereferenceable(144) %0, ptr noundef %1, ptr noundef %2, i64 noundef %3, ptr noundef %4, i64 noundef %5)
-          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK4$_14clEPvP9ZL_CCtx_sPKvmPKPK10ZL_Input_sm.exit" unwind label %bb.b, !call_target !160
+          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK4$_14clEPvP9ZL_CCtx_sPKvmPKPK10ZL_Input_sm.exit" unwind label %bb.b, !call_target !160, !inline_history !358
 
 bb.b:                                             ; preds = %bb.a
   %i.d = landingpad { ptr, i32 }
@@ -517,7 +517,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 136
   %i.c = load ptr, ptr %i.b, align 8
   invoke void %i.c(ptr noundef nonnull align 8 dereferenceable(144) %0, ptr noundef %1, i32 %2, i64 %3)
-          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK4$_15clEPvPK9ZL_CCtx_s18ZL_Result_size_t_u.exit" unwind label %bb.b, !call_target !163
+          to label %"_ZZN6openzl26CompressIntrospectionHooksC1EvENK4$_15clEPvPK9ZL_CCtx_s18ZL_Result_size_t_u.exit" unwind label %bb.b, !call_target !163, !inline_history !359
 
 bb.b:                                             ; preds = %bb.a
   %i.d = landingpad { ptr, i32 }
@@ -892,4 +892,19 @@ attributes #8 = { nounwind }
 !342 = !{!327, !325, i64 80}
 !343 = !{!327, !325, i64 128}
 !344 = !{!327, !325, i64 136}
+!345 = distinct !{null}
+!346 = distinct !{null}
+!347 = distinct !{null}
+!348 = distinct !{null}
+!349 = distinct !{null}
+!350 = distinct !{null}
+!351 = distinct !{null}
+!352 = distinct !{null}
+!353 = distinct !{null}
+!354 = distinct !{null}
+!355 = distinct !{null}
+!356 = distinct !{null}
+!357 = distinct !{null}
+!358 = distinct !{null}
+!359 = distinct !{null}
 end_hunk_0

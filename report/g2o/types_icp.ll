@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %.loopexit
   %i.ac = mul nsw i64 %i.ab, %.052170
   %i.ad = getelementptr [8 x i8], ptr %i.aa, i64 %i.ac ; 2 uses
   %i.ae = getelementptr [8 x i8], ptr %i.ad, i64 %.052170 ; 7 uses
-  %i.af = load double, ptr %i.ae, align 8, !tbaa !32
+  %i.af = load double, ptr %i.ae, align 8, !tbaa !32 ; 2 uses
   %i.ag = call noundef double @llvm.fabs.f64(double %i.af) ; 3 uses
   %i.ah = getelementptr i8, ptr %i.ae, i64 8
   %i.ai = load double, ptr %i.ah, align 8, !tbaa !32
@@ -319,13 +319,14 @@ bb.d:                                             ; preds = %bb.c
   %i.cj = load i32, ptr %2, align 4, !tbaa !29
   %i.ck = add nsw i32 %i.cj, 1
   store i32 %i.ck, ptr %2, align 4, !tbaa !29
+  %.pre = load double, ptr %i.ae, align 8, !tbaa !32, !noalias !535
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
+  %8 = phi double [ %.pre, %bb.d ], [ %i.af, %bb.c ] ; 8 uses
   %i.cl = zext nneg i32 %i.bg to i64              ; 10 uses
   %i.cm = sub nuw nsw i64 6, %i.cl                ; 4 uses
   %i.cn = getelementptr inbounds nuw [8 x i8], ptr %i.ad, i64 %i.cm ; 10 uses
-  %8 = load double, ptr %i.ae, align 8, !tbaa !32, !noalias !535 ; 8 uses
   %i.co = ptrtoint ptr %i.cn to i64               ; 2 uses
   %i.cp = and i64 %i.co, 7
   %.not.i.i.i.i.i.i.i = icmp eq i64 %i.cp, 0

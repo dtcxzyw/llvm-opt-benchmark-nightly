@@ -204,7 +204,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
   %i.d = invoke noundef zeroext i1 %i.b(ptr noundef nonnull align 8 dereferenceable(32) %i.c, ptr noundef nonnull align 8 dereferenceable(32) %i.c, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.c ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.c, !inline_history !86 ; 0 uses
 
 bb.c:                                             ; preds = %bb.b
   %i.e = landingpad { ptr, i32 }
@@ -243,13 +243,13 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
   %i.d = invoke noundef zeroext i1 %i.b(ptr noundef nonnull align 8 dereferenceable(32) %i.c, ptr noundef nonnull align 8 dereferenceable(32) %i.c, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit.i unwind label %bb.c, !inline_history !86 ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit.i unwind label %bb.c, !inline_history !87 ; 0 uses
 
 bb.c:                                             ; preds = %bb.b
   %i.e = landingpad { ptr, i32 }
           catch ptr null
   %i.f = extractvalue { ptr, i32 } %i.e, 0
-  tail call void @__clang_call_terminate(ptr %i.f) #15, !inline_history !86
+  tail call void @__clang_call_terminate(ptr %i.f) #15, !inline_history !88
   unreachable
 
 _ZNSt14_Function_baseD2Ev.exit.i:                 ; preds = %bb.b, %bb.a
@@ -263,7 +263,7 @@ _ZNSt14_Function_baseD2Ev.exit.i:                 ; preds = %bb.b, %bb.a
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i: ; preds = %_ZNSt14_Function_baseD2Ev.exit.i
   %i.k = load i64, ptr %i.i, align 8, !tbaa !20
   %i.l = add i64 %i.k, 1
-  tail call void @_ZdlPvm(ptr noundef %i.h, i64 noundef %i.l) #16, !inline_history !87
+  tail call void @_ZdlPvm(ptr noundef %i.h, i64 noundef %i.l) #16, !inline_history !89
   br label %_ZN3igl6opengl4glfw5imgui14ImGuizmoWidgetD2Ev.exit
 
 _ZN3igl6opengl4glfw5imgui14ImGuizmoWidgetD2Ev.exit: ; preds = %_ZNSt14_Function_baseD2Ev.exit.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
@@ -496,6 +496,8 @@ attributes #16 = { builtin nounwind }
 !83 = !{!33}
 !84 = !{i64 6114807}
 !85 = !{!35, !9, i64 24}
-!86 = !{ptr @_ZN3igl6opengl4glfw5imgui14ImGuizmoWidgetD2Ev}
-!87 = !{ptr @_ZN3igl6opengl4glfw5imgui14ImGuizmoWidgetD2Ev, ptr @_ZN3igl6opengl4glfw5imgui11ImGuiWidgetD2Ev}
+!86 = distinct !{null}
+!87 = distinct !{ptr @_ZN3igl6opengl4glfw5imgui14ImGuizmoWidgetD2Ev, null}
+!88 = !{ptr @_ZN3igl6opengl4glfw5imgui14ImGuizmoWidgetD2Ev}
+!89 = !{ptr @_ZN3igl6opengl4glfw5imgui14ImGuizmoWidgetD2Ev, ptr @_ZN3igl6opengl4glfw5imgui11ImGuiWidgetD2Ev}
 end_hunk_0

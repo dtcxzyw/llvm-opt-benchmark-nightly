@@ -66,16 +66,16 @@ _ZNKSt8functionIFbvEEclEv.exit.i:
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 0, ptr %i.c, align 8
   store ptr @_ZN12_GLOBAL__N_116testASSERT_EQUALEv, ptr %2, align 8, !tbaa !10
-  store ptr @_ZNSt17_Function_handlerIFbvEPS0_E9_M_invokeERKSt9_Any_data, ptr %i.b, align 8, !tbaa !33
-  store ptr @_ZNSt17_Function_handlerIFbvEPS0_E10_M_managerERSt9_Any_dataRKS3_St18_Manager_operation, ptr %i.a, align 8, !tbaa !34
+  store ptr @_ZNSt17_Function_handlerIFbvEPS0_E9_M_invokeERKSt9_Any_data, ptr %i.b, align 8, !tbaa !34
+  store ptr @_ZNSt17_Function_handlerIFbvEPS0_E10_M_managerERSt9_Any_dataRKS3_St18_Manager_operation, ptr %i.a, align 8, !tbaa !35
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 5 uses
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 48 ; 3 uses
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 56
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 40
   store i64 0, ptr %i.g, align 8
   store ptr @_ZN12_GLOBAL__N_120testASSERT_EQUALFailEv, ptr %i.d, align 8, !tbaa !10
-  store ptr @_ZNSt17_Function_handlerIFbvEPS0_E9_M_invokeERKSt9_Any_data, ptr %i.f, align 8, !tbaa !33
-  store ptr @_ZNSt17_Function_handlerIFbvEPS0_E10_M_managerERSt9_Any_dataRKS3_St18_Manager_operation, ptr %i.e, align 8, !tbaa !34
+  store ptr @_ZNSt17_Function_handlerIFbvEPS0_E9_M_invokeERKSt9_Any_data, ptr %i.f, align 8, !tbaa !34
+  store ptr @_ZNSt17_Function_handlerIFbvEPS0_E10_M_managerERSt9_Any_dataRKS3_St18_Manager_operation, ptr %i.e, align 8, !tbaa !35
   %i.h = invoke noundef zeroext i1 @_ZN12_GLOBAL__N_116testASSERT_EQUALEv()
           to label %.noexc3 unwind label %bb.e, !inline_history !30
 
@@ -95,13 +95,13 @@ bb.a:                                             ; preds = %.noexc
 
 _ZN12_GLOBAL__N_18runTestsESt16initializer_listISt8functionIFbvEEEb.exit: ; preds = %.noexc3, %.noexc, %bb.a
   %.319.i = phi i32 [ 1, %.noexc ], [ 1, %.noexc3 ], [ 0, %bb.a ]
-  %i.k = load ptr, ptr %i.e, align 8, !tbaa !34   ; 2 uses
+  %i.k = load ptr, ptr %i.e, align 8, !tbaa !35   ; 2 uses
   %.not.i = icmp eq ptr %i.k, null
   br i1 %.not.i, label %_ZNSt14_Function_baseD2Ev.exit, label %bb.b
 
 bb.b:                                             ; preds = %_ZN12_GLOBAL__N_18runTestsESt16initializer_listISt8functionIFbvEEEb.exit
   %i.l = invoke noundef zeroext i1 %i.k(ptr noundef nonnull align 8 dereferenceable(32) %i.d, ptr noundef nonnull align 8 dereferenceable(32) %i.d, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.c ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.c, !inline_history !31 ; 0 uses
 
 bb.c:                                             ; preds = %bb.d, %bb.b
   %i.m = landingpad { ptr, i32 }
@@ -111,13 +111,13 @@ bb.c:                                             ; preds = %bb.d, %bb.b
   unreachable
 
 _ZNSt14_Function_baseD2Ev.exit:                   ; preds = %_ZN12_GLOBAL__N_18runTestsESt16initializer_listISt8functionIFbvEEEb.exit, %bb.b
-  %i.o = load ptr, ptr %i.a, align 8, !tbaa !34   ; 2 uses
+  %i.o = load ptr, ptr %i.a, align 8, !tbaa !35   ; 2 uses
   %.not.i.1 = icmp eq ptr %i.o, null
   br i1 %.not.i.1, label %_ZNSt14_Function_baseD2Ev.exit.1, label %bb.d
 
 bb.d:                                             ; preds = %_ZNSt14_Function_baseD2Ev.exit
   %i.p = invoke noundef zeroext i1 %i.o(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(32) %2, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit.1 unwind label %bb.c ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit.1 unwind label %bb.c, !inline_history !31 ; 0 uses
 
 _ZNSt14_Function_baseD2Ev.exit.1:                 ; preds = %bb.d, %_ZNSt14_Function_baseD2Ev.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #7
@@ -126,13 +126,13 @@ _ZNSt14_Function_baseD2Ev.exit.1:                 ; preds = %bb.d, %_ZNSt14_Func
 bb.e:                                             ; preds = %_ZNKSt8functionIFbvEEclEv.exit.1.i, %_ZNKSt8functionIFbvEEclEv.exit.i, %bb.a
   %i.q = landingpad { ptr, i32 }
           cleanup
-  %i.r = load ptr, ptr %i.e, align 8, !tbaa !34   ; 2 uses
+  %i.r = load ptr, ptr %i.e, align 8, !tbaa !35   ; 2 uses
   %.not.i5 = icmp eq ptr %i.r, null
   br i1 %.not.i5, label %_ZNSt14_Function_baseD2Ev.exit6, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.s = invoke noundef zeroext i1 %i.r(ptr noundef nonnull align 8 dereferenceable(32) %i.d, ptr noundef nonnull align 8 dereferenceable(32) %i.d, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit6 unwind label %bb.g ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit6 unwind label %bb.g, !inline_history !31 ; 0 uses
 
 bb.g:                                             ; preds = %bb.h, %bb.f
   %i.t = landingpad { ptr, i32 }
@@ -142,13 +142,13 @@ bb.g:                                             ; preds = %bb.h, %bb.f
   unreachable
 
 _ZNSt14_Function_baseD2Ev.exit6:                  ; preds = %bb.e, %bb.f
-  %i.v = load ptr, ptr %i.a, align 8, !tbaa !34   ; 2 uses
+  %i.v = load ptr, ptr %i.a, align 8, !tbaa !35   ; 2 uses
   %.not.i5.1 = icmp eq ptr %i.v, null
   br i1 %.not.i5.1, label %_ZNSt14_Function_baseD2Ev.exit6.1, label %bb.h
 
 bb.h:                                             ; preds = %_ZNSt14_Function_baseD2Ev.exit6
   %i.w = invoke noundef zeroext i1 %i.v(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(32) %2, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit6.1 unwind label %bb.g ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit6.1 unwind label %bb.g, !inline_history !31 ; 0 uses
 
 _ZNSt14_Function_baseD2Ev.exit6.1:                ; preds = %bb.h, %_ZNSt14_Function_baseD2Ev.exit6
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #7
@@ -497,7 +497,7 @@ bb.b:                                             ; preds = %bb.a
 define linkonce_odr dso_local noundef zeroext i1 @_ZNSt17_Function_handlerIFbvEPS0_E9_M_invokeERKSt9_Any_data(ptr noundef nonnull align 8 dereferenceable(16) %0) #0 comdat align 2 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !10
-  %i.b = tail call noundef zeroext i1 %i.a(), !inline_history !35
+  %i.b = tail call noundef zeroext i1 %i.a(), !inline_history !36
   ret i1 %i.b
 }
 
@@ -572,9 +572,10 @@ attributes #9 = { builtin nounwind }
 !28 = !{!27, !14, i64 16}
 !29 = !{!15, !11, i64 0}
 !30 = distinct !{ptr @_ZNSt17_Function_handlerIFbvEPS0_E9_M_invokeERKSt9_Any_data, null, null, null, null}
-!31 = !{!"_ZTSSt14_Function_base", !5, i64 0, !9, i64 16}
-!32 = !{!"_ZTSSt8functionIFbvEE", !31, i64 0, !9, i64 24}
-!33 = !{!32, !9, i64 24}
-!34 = !{!31, !9, i64 16}
-!35 = distinct !{null, null}
+!31 = distinct !{null}
+!32 = !{!"_ZTSSt14_Function_base", !5, i64 0, !9, i64 16}
+!33 = !{!"_ZTSSt8functionIFbvEE", !32, i64 0, !9, i64 24}
+!34 = !{!33, !9, i64 24}
+!35 = !{!32, !9, i64 16}
+!36 = distinct !{null, null}
 end_hunk_0

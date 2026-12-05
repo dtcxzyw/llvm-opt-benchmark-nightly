@@ -204,7 +204,7 @@ _RNCINvNvNtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator8for_each4call
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 24
   %i.j = load ptr, ptr %i.i, align 8, !invariant.load !4, !nonnull !4
   %i.k = invoke align 8 ptr %i.j(ptr %i.g) #25
-          to label %_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_2ty4TypeENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen.exit.i unwind label %bb.b, !inline_history !6 ; 2 uses
+          to label %_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_2ty4TypeENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen.exit.i unwind label %bb.b, !inline_history !8 ; 2 uses
 
 bb.b:                                             ; preds = %bb.c, %.noexc.i, %_RNCINvNvNtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator8for_each4callQNtNtCshx33xqnyVJN_3syn2ty4TypeNCINvNtNtCs2SM5xCHwwDm_13logos_codegen6parser11type_params13traverse_typeNCNvMB1R_NtB1R_6Parser8get_type0Es_0E0B1T_.exit.i
   %i.l = landingpad { ptr, i32 }
@@ -261,7 +261,7 @@ _RNCINvNvNtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator8for_each4call
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 24
   %i.j = load ptr, ptr %i.i, align 8, !invariant.load !4, !nonnull !4
   %i.k = invoke align 8 ptr %i.j(ptr %i.g) #25
-          to label %_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_2ty4TypeENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen.exit.i unwind label %bb.b, !inline_history !6 ; 2 uses
+          to label %_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_2ty4TypeENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen.exit.i unwind label %bb.b, !inline_history !9 ; 2 uses
 
 bb.b:                                             ; preds = %bb.c, %.noexc.i, %_RNCINvNvNtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator8for_each4callQNtNtCshx33xqnyVJN_3syn2ty4TypeNCINvNtNtCs2SM5xCHwwDm_13logos_codegen6parser11type_params13traverse_typeNvB1P_16replace_lifetimeEs_0E0B1T_.exit.i
   %i.l = landingpad { ptr, i32 }
@@ -324,7 +324,7 @@ bb.b:                                             ; preds = %bb.d, %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 24
   %i.j = load ptr, ptr %i.i, align 8, !invariant.load !4, !nonnull !4
   %i.k = invoke align 8 ptr %i.j(ptr %i.g) #25
-          to label %_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_4path11PathSegmentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen.exit unwind label %bb.c, !inline_history !8 ; 2 uses
+          to label %_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_4path11PathSegmentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen.exit unwind label %bb.c, !inline_history !10 ; 2 uses
 
 bb.c:                                             ; preds = %.noexc, %bb.b, %bb.d
   %i.l = landingpad { ptr, i32 }
@@ -375,7 +375,7 @@ _RNvXs1_NtNtNtCskKLDkoKarTP_4core3ops8function5implsQNCINvNvNtNtNtNtBb_4iter6tra
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 24
   %i.i = load ptr, ptr %i.h, align 8, !invariant.load !4, !nonnull !4
   %i.j = invoke align 8 ptr %i.i(ptr %i.f) #25
-          to label %_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_4path15GenericArgumentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen.exit unwind label %bb.b, !inline_history !5 ; 2 uses
+          to label %_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_4path15GenericArgumentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen.exit unwind label %bb.b, !inline_history !11 ; 2 uses
 
 bb.b:                                             ; preds = %bb.c, %.noexc, %_RNvXs1_NtNtNtCskKLDkoKarTP_4core3ops8function5implsQNCINvNvNtNtNtNtBb_4iter6traits8iterator8Iterator8for_each4callQNtNtCshx33xqnyVJN_3syn4path15GenericArgumentNCNvNtNtCs2SM5xCHwwDm_13logos_codegen6parser11type_params16replace_lifetimes0_0E0INtB7_5FnMutTuB1O_EE8call_mutB2F_.exit
   %i.k = landingpad { ptr, i32 }
@@ -536,7 +536,7 @@ _RNCINvNvNtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator8for_each4call
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 24
   %i.j = load ptr, ptr %i.i, align 8, !invariant.load !4, !nonnull !4
   %i.k = invoke align 8 ptr %i.j(ptr %i.g) #25
-          to label %_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_8generics14TypeParamBoundENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen.exit.i unwind label %bb.b, !inline_history !7 ; 2 uses
+          to label %_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_8generics14TypeParamBoundENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen.exit.i unwind label %bb.b, !inline_history !12 ; 2 uses
 
 bb.b:                                             ; preds = %bb.c, %.noexc.i, %_RNCINvNvNtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator8for_each4callQNtNtCshx33xqnyVJN_3syn8generics14TypeParamBoundNCINvNtNtCs2SM5xCHwwDm_13logos_codegen6parser11type_params13traverse_typeNCNvMB28_NtB28_6Parser8get_type0E0E0B2a_.exit.i
   %i.l = landingpad { ptr, i32 }
@@ -593,7 +593,7 @@ _RNCINvNvNtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator8for_each4call
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 24
   %i.j = load ptr, ptr %i.i, align 8, !invariant.load !4, !nonnull !4
   %i.k = invoke align 8 ptr %i.j(ptr %i.g) #25
-          to label %_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_8generics14TypeParamBoundENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen.exit.i unwind label %bb.b, !inline_history !7 ; 2 uses
+          to label %_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_8generics14TypeParamBoundENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen.exit.i unwind label %bb.b, !inline_history !13 ; 2 uses
 
 bb.b:                                             ; preds = %bb.c, %.noexc.i, %_RNCINvNvNtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator8for_each4callQNtNtCshx33xqnyVJN_3syn8generics14TypeParamBoundNCINvNtNtCs2SM5xCHwwDm_13logos_codegen6parser11type_params13traverse_typeNvB26_16replace_lifetimeE0E0B2a_.exit.i
   %i.l = landingpad { ptr, i32 }
@@ -996,7 +996,7 @@ _RNvXs1_NtNtNtCskKLDkoKarTP_4core3ops8function5implsQNCINvNvNtNtNtNtBb_4iter6tra
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 24
   %i.i = load ptr, ptr %i.h, align 8, !invariant.load !4, !nonnull !4
   %i.j = invoke align 8 ptr %i.i(ptr %i.f) #25
-          to label %_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_4path15GenericArgumentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen.exit.i unwind label %bb.b, !inline_history !5 ; 2 uses
+          to label %_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_4path15GenericArgumentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen.exit.i unwind label %bb.b, !inline_history !14 ; 2 uses
 
 bb.b:                                             ; preds = %bb.c, %.noexc.i, %_RNvXs1_NtNtNtCskKLDkoKarTP_4core3ops8function5implsQNCINvNvNtNtNtNtBb_4iter6traits8iterator8Iterator8for_each4callQNtNtCshx33xqnyVJN_3syn4path15GenericArgumentNCNvNtNtCs2SM5xCHwwDm_13logos_codegen6parser11type_params16replace_lifetimes0_0E0INtB7_5FnMutTuB1O_EE8call_mutB2F_.exit.i
   %i.k = landingpad { ptr, i32 }
@@ -1399,7 +1399,7 @@ bb.a:
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 24
   %i.j = load ptr, ptr %i.i, align 8, !invariant.load !4, !nonnull !4
   %i.k = invoke align 8 ptr %i.j(ptr %i.g) #25
-          to label %_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_4data5FieldENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen.exit unwind label %bb.b, !inline_history !9
+          to label %_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_4data5FieldENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen.exit unwind label %bb.b, !inline_history !15
 
 bb.b:                                             ; preds = %.noexc, %bb.a
   %i.l = landingpad { ptr, i32 }
@@ -1802,7 +1802,7 @@ bb.a:
   %i.h = tail call { ptr, i64 } @_RNvXs2_NtCsexYYUdYSQU6_5alloc6borrowINtB5_3CoweENtNtNtCskKLDkoKarTP_4core3ops5deref5Deref5derefCs2SM5xCHwwDm_13logos_codegen(ptr align 8 %0) ; 2 uses
   %i.i = extractvalue { ptr, i64 } %i.h, 0
   %i.j = extractvalue { ptr, i64 } %i.h, 1
-  store ptr %i.i, ptr %i.g, align 8, !captures !10
+  store ptr %i.i, ptr %i.g, align 8, !captures !16
   %i.k = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   store i64 %i.j, ptr %i.k, align 8
   call void @_RNvMCsgSMwPvzVUxY_11proc_macro2NtB2_11TokenStream3new(ptr nonnull sret([32 x i8]) align 8 %i.e)
@@ -2205,10 +2205,16 @@ attributes #30 = { nounwind }
 !2 = !{i32 7, !"uwtable", i32 2}
 !3 = !{!"rustc version 1.100.0-nightly (bff8e12ff 2026-08-26)"}
 !4 = !{}
-!5 = !{ptr @_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_4path15GenericArgumentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen}
+!5 = !{ptr @_RNCINvNvXsi_NtNtNtCskKLDkoKarTP_4core4iter8adapters7flattenINtBa_13FlattenCompatppENtNtNtBe_6traits8iterator8Iterator4fold7flattenINtNtCshx33xqnyVJN_3syn10punctuated7IterMutNtNtB29_4path15GenericArgumentEuNCINvNvB1j_8for_each4callQB2L_NCNvNtNtCs2SM5xCHwwDm_13logos_codegen6parser11type_params16replace_lifetimes0_0E0E0B3T_, ptr @_RINvYINtNtCshx33xqnyVJN_3syn10punctuated7IterMutNtNtB8_4path15GenericArgumentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4folduQNCINvNvB1e_8for_each4callQBK_NCNvNtNtCs2SM5xCHwwDm_13logos_codegen6parser11type_params16replace_lifetimes0_0E0EB2R_, ptr @_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_4path15GenericArgumentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen}
 !6 = !{ptr @_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_2ty4TypeENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen}
 !7 = !{ptr @_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_8generics14TypeParamBoundENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen}
-!8 = !{ptr @_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_4path11PathSegmentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen}
-!9 = !{ptr @_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_4data5FieldENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen}
-!10 = !{!"address", !"read_provenance"}
+!8 = !{ptr @_RINvYINtNtCshx33xqnyVJN_3syn10punctuated7IterMutNtNtB8_2ty4TypeENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4folduNCINvNvB10_8for_each4callQBK_NCINvNtNtCs2SM5xCHwwDm_13logos_codegen6parser11type_params13traverse_typeNCNvMB2B_NtB2B_6Parser8get_type0Es_0E0EB2D_, ptr @_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_2ty4TypeENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen}
+!9 = !{ptr @_RINvYINtNtCshx33xqnyVJN_3syn10punctuated7IterMutNtNtB8_2ty4TypeENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4folduNCINvNvB10_8for_each4callQBK_NCINvNtNtCs2SM5xCHwwDm_13logos_codegen6parser11type_params13traverse_typeNvB2z_16replace_lifetimeEs_0E0EB2D_, ptr @_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_2ty4TypeENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen}
+!10 = !{ptr @_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_4path11PathSegmentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen}
+!11 = !{ptr @_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_4path15GenericArgumentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen}
+!12 = !{ptr @_RINvYINtNtCshx33xqnyVJN_3syn10punctuated7IterMutNtNtB8_8generics14TypeParamBoundENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4folduNCINvNvB1h_8for_each4callQBK_NCINvNtNtCs2SM5xCHwwDm_13logos_codegen6parser11type_params13traverse_typeNCNvMB2S_NtB2S_6Parser8get_type0E0E0EB2U_, ptr @_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_8generics14TypeParamBoundENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen}
+!13 = !{ptr @_RINvYINtNtCshx33xqnyVJN_3syn10punctuated7IterMutNtNtB8_8generics14TypeParamBoundENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4folduNCINvNvB1h_8for_each4callQBK_NCINvNtNtCs2SM5xCHwwDm_13logos_codegen6parser11type_params13traverse_typeNvB2Q_16replace_lifetimeE0E0EB2U_, ptr @_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_8generics14TypeParamBoundENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen}
+!14 = !{ptr @_RINvYINtNtCshx33xqnyVJN_3syn10punctuated7IterMutNtNtB8_4path15GenericArgumentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4folduQNCINvNvB1e_8for_each4callQBK_NCNvNtNtCs2SM5xCHwwDm_13logos_codegen6parser11type_params16replace_lifetimes0_0E0EB2R_, ptr @_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_4path15GenericArgumentENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen}
+!15 = !{ptr @_RNvXsy_NtCshx33xqnyVJN_3syn10punctuatedINtB5_7IterMutNtNtB7_4data5FieldENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs2SM5xCHwwDm_13logos_codegen}
+!16 = !{!"address", !"read_provenance"}
 end_hunk_4

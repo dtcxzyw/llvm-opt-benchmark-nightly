@@ -202,7 +202,7 @@ bb.h:                                             ; preds = %bb.g
 
 _ZN5QListIiEC2ERKS0_.exit.i.i:                    ; preds = %bb.h, %bb.g
   invoke void %i.j(ptr noundef align 8 dereferenceable_or_null(80) %i.c, ptr noundef nonnull align 8 %5)
-          to label %bb.i unwind label %bb.k
+          to label %bb.i unwind label %bb.k, !inline_history !95
 
 bb.i:                                             ; preds = %_ZN5QListIiEC2ERKS0_.exit.i.i
   %i.s = load ptr, ptr %5, align 16               ; 2 uses
@@ -399,4 +399,5 @@ attributes #23 = { cold noreturn }
 !92 = !{!89}
 !93 = distinct !{!93, !12}
 !94 = distinct !{!94, !12}
+!95 = distinct !{null, null}
 end_hunk_0

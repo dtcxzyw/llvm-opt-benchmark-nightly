@@ -140,19 +140,19 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 0, ptr %i.d, align 8
   store i64 %i.a, ptr %2, align 8, !tbaa !19
-  store ptr @"_ZNSt17_Function_handlerIFvvEZN12TestProfiler8runTestsEP8IGameDefE3$_0E9_M_invokeERKSt9_Any_data", ptr %i.c, align 8, !tbaa !38
-  store ptr @"_ZNSt17_Function_handlerIFvvEZN12TestProfiler8runTestsEP8IGameDefE3$_0E10_M_managerERSt9_Any_dataRKS6_St18_Manager_operation", ptr %i.b, align 8, !tbaa !39
+  store ptr @"_ZNSt17_Function_handlerIFvvEZN12TestProfiler8runTestsEP8IGameDefE3$_0E9_M_invokeERKSt9_Any_data", ptr %i.c, align 8, !tbaa !39
+  store ptr @"_ZNSt17_Function_handlerIFvvEZN12TestProfiler8runTestsEP8IGameDefE3$_0E10_M_managerERSt9_Any_dataRKS6_St18_Manager_operation", ptr %i.b, align 8, !tbaa !40
   invoke void @_ZN8TestBase7runTestEPKcOSt8functionIFvvEE(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull @.str, ptr noundef nonnull align 8 dereferenceable(32) %2)
           to label %bb.b unwind label %bb.e
 
 bb.b:                                             ; preds = %bb.a
-  %i.e = load ptr, ptr %i.b, align 8, !tbaa !39   ; 2 uses
+  %i.e = load ptr, ptr %i.b, align 8, !tbaa !40   ; 2 uses
   %.not.i = icmp eq ptr %i.e, null
   br i1 %.not.i, label %_ZNSt14_Function_baseD2Ev.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.f = invoke noundef zeroext i1 %i.e(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(32) %2, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.d ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.d, !inline_history !36 ; 0 uses
 
 bb.d:                                             ; preds = %bb.c
   %i.g = landingpad { ptr, i32 }
@@ -168,13 +168,13 @@ _ZNSt14_Function_baseD2Ev.exit:                   ; preds = %bb.b, %bb.c
 bb.e:                                             ; preds = %bb.a
   %i.i = landingpad { ptr, i32 }
           cleanup
-  %i.j = load ptr, ptr %i.b, align 8, !tbaa !39   ; 2 uses
+  %i.j = load ptr, ptr %i.b, align 8, !tbaa !40   ; 2 uses
   %.not.i2 = icmp eq ptr %i.j, null
   br i1 %.not.i2, label %_ZNSt14_Function_baseD2Ev.exit3, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.k = invoke noundef zeroext i1 %i.j(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(32) %2, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit3 unwind label %bb.g ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit3 unwind label %bb.g, !inline_history !36 ; 0 uses
 
 bb.g:                                             ; preds = %bb.f
   %i.l = landingpad { ptr, i32 }
@@ -577,7 +577,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f, %._cri
   store i8 0, ptr %i.aa, align 1, !tbaa !17
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 64
-  store i32 %3, ptr %i.ab, align 8, !tbaa !41
+  store i32 %3, ptr %i.ab, align 8, !tbaa !42
   ret void
 
 bb.i:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EOS4_.exit, %.noexc.i, %bb.d
@@ -678,7 +678,7 @@ define linkonce_odr dso_local void @_ZN11TestManager18registerTestModuleEP8TestB
 bb.a:
   %i.a = load atomic i8, ptr @_ZGVZN11TestManager14getTestModulesEvE17m_modules_to_test acquire, align 8
   %i.b = icmp eq i8 %i.a, 0
-  br i1 %i.b, label %bb.b, label %_ZN11TestManager14getTestModulesEv.exit, !prof !42
+  br i1 %i.b, label %bb.b, label %_ZN11TestManager14getTestModulesEv.exit, !prof !43
 
 bb.b:                                             ; preds = %bb.a
   %i.c = tail call i32 @__cxa_guard_acquire(ptr nonnull @_ZGVZN11TestManager14getTestModulesEvE17m_modules_to_test) #19
@@ -692,15 +692,15 @@ bb.c:                                             ; preds = %bb.b
   br label %_ZN11TestManager14getTestModulesEv.exit
 
 _ZN11TestManager14getTestModulesEv.exit:          ; preds = %bb.a, %bb.b, %bb.c
-  %i.e = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, i64 8), align 8, !tbaa !43 ; 4 uses
+  %i.e = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, i64 8), align 8, !tbaa !44 ; 4 uses
   %i.f = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, i64 16), align 8, !tbaa !31
   %.not.i1 = icmp eq ptr %i.e, %i.f
   br i1 %.not.i1, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %_ZN11TestManager14getTestModulesEv.exit
-  store ptr %0, ptr %i.e, align 8, !tbaa !45
+  store ptr %0, ptr %i.e, align 8, !tbaa !46
   %i.g = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  store ptr %i.g, ptr getelementptr inbounds nuw (i8, ptr @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, i64 8), align 8, !tbaa !43
+  store ptr %i.g, ptr getelementptr inbounds nuw (i8, ptr @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, i64 8), align 8, !tbaa !44
   br label %_ZNSt6vectorIP8TestBaseSaIS1_EE9push_backERKS1_.exit
 
 bb.e:                                             ; preds = %_ZN11TestManager14getTestModulesEv.exit
@@ -727,7 +727,7 @@ _ZNKSt6vectorIP8TestBaseSaIS1_EE12_M_check_lenEmPKc.exit.i.i: ; preds = %bb.e
   %i.r = shl nuw nsw i64 %i.q, 3
   %i.s = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.r) #22 ; 4 uses
   %i.t = getelementptr inbounds i8, ptr %i.s, i64 %i.k ; 2 uses
-  store ptr %0, ptr %i.t, align 8, !tbaa !45
+  store ptr %0, ptr %i.t, align 8, !tbaa !46
   %i.u = icmp sgt i64 %i.k, 0
   br i1 %i.u, label %bb.g, label %_ZNSt6vectorIP8TestBaseSaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit16.i.i
 
@@ -749,7 +749,7 @@ bb.h:                                             ; preds = %_ZNSt6vectorIP8Test
 
 _ZNSt6vectorIP8TestBaseSaIS1_EE17_M_realloc_insertIJRKS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i: ; preds = %bb.h, %_ZNSt6vectorIP8TestBaseSaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit16.i.i
   store ptr %i.s, ptr @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, align 8, !tbaa !32
-  store ptr %i.v, ptr getelementptr inbounds nuw (i8, ptr @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, i64 8), align 8, !tbaa !43
+  store ptr %i.v, ptr getelementptr inbounds nuw (i8, ptr @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, i64 8), align 8, !tbaa !44
   %i.z = getelementptr inbounds nuw [8 x i8], ptr %i.s, i64 %i.q
   store ptr %i.z, ptr getelementptr inbounds nuw (i8, ptr @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, i64 16), align 8, !tbaa !31
   br label %_ZNSt6vectorIP8TestBaseSaIS1_EE9push_backERKS1_.exit
@@ -844,7 +844,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 _ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_fESt10_Select1stIS8_ESt4lessIS5_ESaIS8_EE12_M_drop_nodeEPSt13_Rb_tree_nodeIS8_E.exit: ; preds = %.lr.ph, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i
   tail call void @_ZdlPvm(ptr noundef nonnull %.07, i64 noundef 72) #18
   %.not = icmp eq ptr %i.d, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !46
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !47
 
 ._crit_edge:                                      ; preds = %_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_fESt10_Select1stIS8_ESt4lessIS5_ESaIS8_EE12_M_drop_nodeEPSt13_Rb_tree_nodeIS8_E.exit, %bb.a
   ret void
@@ -878,7 +878,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 _ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N8Profiler8DataPairEESt10_Select1stISA_ESt4lessIS5_ESaISA_EE12_M_drop_nodeEPSt13_Rb_tree_nodeISA_E.exit: ; preds = %.lr.ph, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i
   tail call void @_ZdlPvm(ptr noundef nonnull %.07, i64 noundef 72) #18
   %.not = icmp eq ptr %i.d, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !47
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !48
 
 ._crit_edge:                                      ; preds = %_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N8Profiler8DataPairEESt10_Select1stISA_ESt4lessIS5_ESaISA_EE12_M_drop_nodeEPSt13_Rb_tree_nodeISA_E.exit, %bb.a
   ret void
@@ -912,11 +912,11 @@ bb.a:
   ]
 
 bb.b:                                             ; preds = %bb.a
-  store ptr @"_ZTIZN12TestProfiler8runTestsEP8IGameDefE3$_0", ptr %0, align 8, !tbaa !49
+  store ptr @"_ZTIZN12TestProfiler8runTestsEP8IGameDefE3$_0", ptr %0, align 8, !tbaa !50
   br label %"_ZNSt14_Function_base13_Base_managerIZN12TestProfiler8runTestsEP8IGameDefE3$_0E10_M_managerERSt9_Any_dataRKS6_St18_Manager_operation.exit"
 
 bb.c:                                             ; preds = %bb.a
-  store ptr %1, ptr %0, align 8, !tbaa !50
+  store ptr %1, ptr %0, align 8, !tbaa !51
   br label %"_ZNSt14_Function_base13_Base_managerIZN12TestProfiler8runTestsEP8IGameDefE3$_0E10_M_managerERSt9_Any_dataRKS6_St18_Manager_operation.exit"
 
 bb.d:                                             ; preds = %bb.a
@@ -1033,19 +1033,20 @@ attributes #22 = { builtin allocsize(0) }
 !33 = !{!24, !23, i64 24}
 !34 = !{!24, !23, i64 16}
 !35 = !{!"llvm.loop.mustprogress"}
-!36 = !{!"_ZTSSt14_Function_base", !5, i64 0, !11, i64 16}
-!37 = !{!"_ZTSSt8functionIFvvEE", !36, i64 0, !11, i64 24}
-!38 = !{!37, !11, i64 24}
-!39 = !{!36, !11, i64 16}
-!40 = !{!"_ZTS19TestFailedException", !15, i64 0, !15, i64 32, !6, i64 64}
-!41 = !{!40, !6, i64 64}
-!42 = !{!"branch_weights", i32 1, i32 1048575}
-!43 = !{!30, !29, i64 8}
-!44 = !{!"p1 _ZTS8TestBase", !11, i64 0}
-!45 = !{!44, !44, i64 0}
-!46 = distinct !{!46, !35}
+!36 = distinct !{null}
+!37 = !{!"_ZTSSt14_Function_base", !5, i64 0, !11, i64 16}
+!38 = !{!"_ZTSSt8functionIFvvEE", !37, i64 0, !11, i64 24}
+!39 = !{!38, !11, i64 24}
+!40 = !{!37, !11, i64 16}
+!41 = !{!"_ZTS19TestFailedException", !15, i64 0, !15, i64 32, !6, i64 64}
+!42 = !{!41, !6, i64 64}
+!43 = !{!"branch_weights", i32 1, i32 1048575}
+!44 = !{!30, !29, i64 8}
+!45 = !{!"p1 _ZTS8TestBase", !11, i64 0}
+!46 = !{!45, !45, i64 0}
 !47 = distinct !{!47, !35}
-!48 = !{!"p1 _ZTSSt9type_info", !11, i64 0}
-!49 = !{!48, !48, i64 0}
-!50 = !{!11, !11, i64 0}
+!48 = distinct !{!48, !35}
+!49 = !{!"p1 _ZTSSt9type_info", !11, i64 0}
+!50 = !{!49, !49, i64 0}
+!51 = !{!11, !11, i64 0}
 end_hunk_1

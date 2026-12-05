@@ -75,7 +75,7 @@ define dso_local noundef i32 @main() local_unnamed_addr #0 personality ptr @__gx
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #13
   %i.e = getelementptr inbounds nuw i8, ptr %5, i64 8
   store ptr %i.d, ptr %i.e, align 8, !tbaa !12
-  store i64 ptrtoint (ptr @_ZN3pro2v46detail22meta_ptr_indirect_implINS1_14composite_metaIJNS1_9conv_metaINS0_5proxyI9RttiAwareEENS1_16destroy_dispatchEDoFvvEEENS4_INS0_23proxy_indirect_accessorIS6_EENS1_19proxy_cast_dispatchEFvNS1_18proxy_cast_contextEREEENS4_ISC_SD_KFvSE_REEENS4_ISC_SD_FvSE_OEEENS1_15reflection_metaILb0ENS1_22proxy_typeid_reflectorEEEEEEE7storageIPiEE to i64), ptr %5, align 8, !tbaa !30
+  store i64 ptrtoint (ptr @_ZN3pro2v46detail22meta_ptr_indirect_implINS1_14composite_metaIJNS1_9conv_metaINS0_5proxyI9RttiAwareEENS1_16destroy_dispatchEDoFvvEEENS4_INS0_23proxy_indirect_accessorIS6_EENS1_19proxy_cast_dispatchEFvNS1_18proxy_cast_contextEREEENS4_ISC_SD_KFvSE_REEENS4_ISC_SD_FvSE_OEEENS1_15reflection_metaILb0ENS1_22proxy_typeid_reflectorEEEEEEE7storageIPiEE to i64), ptr %5, align 8, !tbaa !31
   %i.f = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSolsEi(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cout, i32 noundef 123)
           to label %bb.a unwind label %bb.m
 
@@ -87,27 +87,27 @@ _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit: ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #13
   store ptr null, ptr %i.c, align 8, !tbaa !14
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #13
-  store ptr @_ZTIi, ptr %4, align 8, !tbaa !33
+  store ptr @_ZTIi, ptr %4, align 8, !tbaa !34
   %i.h = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i8 1, ptr %i.h, align 8, !tbaa !34
+  store i8 1, ptr %i.h, align 8, !tbaa !35
   %i.i = getelementptr inbounds nuw i8, ptr %4, i64 9
-  store i8 0, ptr %i.i, align 1, !tbaa !35
+  store i8 0, ptr %i.i, align 1, !tbaa !36
   %i.j = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store ptr %i.c, ptr %i.j, align 8, !tbaa !36
+  store ptr %i.c, ptr %i.j, align 8, !tbaa !37
   %i.k = load ptr, ptr %5, align 8, !tbaa !17
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 8
-  %i.m = load ptr, ptr %i.l, align 8, !tbaa !38
+  %i.m = load ptr, ptr %i.l, align 8, !tbaa !39
   invoke void %i.m(ptr noundef nonnull align 1 dereferenceable(1) %5, ptr noundef nonnull byval(%"struct.pro::v4::detail::proxy_cast_context") align 8 %4)
           to label %.noexc16 unwind label %bb.m, !inline_history !26
 
 .noexc16:                                         ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit
   %i.n = load ptr, ptr %i.c, align 8, !tbaa !14   ; 2 uses
   %i.o = icmp eq ptr %i.n, null
-  br i1 %i.o, label %.invoke, label %bb.b, !prof !39
+  br i1 %i.o, label %.invoke, label %bb.b, !prof !40
 
 .invoke:                                          ; preds = %.noexc16
   %i.p = call ptr @__cxa_allocate_exception(i64 8) #13 ; 2 uses
-  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3pro2v414bad_proxy_castE, i64 16), ptr %i.p, align 8, !tbaa !41
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3pro2v414bad_proxy_castE, i64 16), ptr %i.p, align 8, !tbaa !42
   invoke void @__cxa_throw(ptr nonnull %i.p, ptr nonnull @_ZTIN3pro2v414bad_proxy_castE, ptr nonnull @_ZNSt8bad_castD2Ev) #14
           to label %.cont unwind label %bb.m
 
@@ -129,29 +129,29 @@ bb.c:                                             ; preds = %bb.b
 _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit19: ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #13
   %i.t = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
-  store i8 0, ptr %i.t, align 8, !tbaa !43
+  store i8 0, ptr %i.t, align 8, !tbaa !44
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #13
-  store ptr @_ZTId, ptr %3, align 8, !tbaa !33
+  store ptr @_ZTId, ptr %3, align 8, !tbaa !34
   %i.u = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i8 0, ptr %i.u, align 8, !tbaa !34
+  store i8 0, ptr %i.u, align 8, !tbaa !35
   %i.v = getelementptr inbounds nuw i8, ptr %3, i64 9
-  store i8 0, ptr %i.v, align 1, !tbaa !35
+  store i8 0, ptr %i.v, align 1, !tbaa !36
   %i.w = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store ptr %2, ptr %i.w, align 8, !tbaa !36
+  store ptr %2, ptr %i.w, align 8, !tbaa !37
   %i.x = load ptr, ptr %5, align 8, !tbaa !17
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 8
-  %i.z = load ptr, ptr %i.y, align 8, !tbaa !38
+  %i.z = load ptr, ptr %i.y, align 8, !tbaa !39
   invoke void %i.z(ptr noundef nonnull align 1 dereferenceable(1) %5, ptr noundef nonnull byval(%"struct.pro::v4::detail::proxy_cast_context") align 8 %3)
           to label %.noexc20 unwind label %bb.e, !inline_history !27
 
 .noexc20:                                         ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit19
-  %i.aa = load i8, ptr %i.t, align 8, !tbaa !43, !range !44, !noundef !45
+  %i.aa = load i8, ptr %i.t, align 8, !tbaa !44, !range !45, !noundef !46
   %i.ab = trunc nuw i8 %i.aa to i1
-  br i1 %i.ab, label %_ZN3pro2v46detail10proxy_castIdEET_RNS0_23proxy_indirect_accessorI9RttiAwareEE.exit, label %bb.d, !prof !46
+  br i1 %i.ab, label %_ZN3pro2v46detail10proxy_castIdEET_RNS0_23proxy_indirect_accessorI9RttiAwareEE.exit, label %bb.d, !prof !47
 
 bb.d:                                             ; preds = %.noexc20
   %i.ac = call ptr @__cxa_allocate_exception(i64 8) #13 ; 2 uses
-  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3pro2v414bad_proxy_castE, i64 16), ptr %i.ac, align 8, !tbaa !41
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3pro2v414bad_proxy_castE, i64 16), ptr %i.ac, align 8, !tbaa !42
   invoke void @__cxa_throw(ptr nonnull %i.ac, ptr nonnull @_ZTIN3pro2v414bad_proxy_castE, ptr nonnull @_ZNSt8bad_castD2Ev) #14
           to label %.noexc21 unwind label %bb.e
 
@@ -175,7 +175,7 @@ bb.e:                                             ; preds = %bb.d, %_ZStlsISt11c
 bb.f:                                             ; preds = %bb.e
   %i.ah = extractvalue { ptr, i32 } %i.ad, 0
   %i.ai = call ptr @__cxa_begin_catch(ptr %i.ah) #13 ; 2 uses
-  %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !41
+  %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !42
   %i.ak = getelementptr inbounds nuw i8, ptr %i.aj, i64 16
   %i.al = load ptr, ptr %i.ak, align 8
   %i.am = call noundef ptr %i.al(ptr noundef nonnull align 8 dereferenceable(8) %i.ai) #13
@@ -194,16 +194,16 @@ bb.h:                                             ; preds = %_ZN3pro2v46detail10
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #13
   store ptr null, ptr %i.b, align 8, !tbaa !14
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #13
-  store ptr @_ZTIi, ptr %1, align 8, !tbaa !33
+  store ptr @_ZTIi, ptr %1, align 8, !tbaa !34
   %i.ap = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i8 1, ptr %i.ap, align 8, !tbaa !34
+  store i8 1, ptr %i.ap, align 8, !tbaa !35
   %i.aq = getelementptr inbounds nuw i8, ptr %1, i64 9
-  store i8 0, ptr %i.aq, align 1, !tbaa !35
+  store i8 0, ptr %i.aq, align 1, !tbaa !36
   %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store ptr %i.b, ptr %i.ar, align 8, !tbaa !36
+  store ptr %i.b, ptr %i.ar, align 8, !tbaa !37
   %i.as = load ptr, ptr %5, align 8, !tbaa !17
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 8
-  %i.au = load ptr, ptr %i.at, align 8, !tbaa !38
+  %i.au = load ptr, ptr %i.at, align 8, !tbaa !39
   invoke void %i.au(ptr noundef nonnull align 1 dereferenceable(1) %5, ptr noundef nonnull byval(%"struct.pro::v4::detail::proxy_cast_context") align 8 %1)
           to label %_ZN3pro2v46detail24proxy_cast_accessor_implIRNS0_23proxy_indirect_accessorI9RttiAwareEENS1_19proxy_cast_dispatchEFvNS1_18proxy_cast_contextEREEF10proxy_castIiEEPT_PS5_Qsr3std19is_lvalue_referenceISC_EE5value.exit unwind label %bb.i, !inline_history !28
 
@@ -237,18 +237,18 @@ _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit30: ; preds = %_ZNSo
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #13
   store ptr null, ptr %i.a, align 8, !tbaa !14
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #13
-  store ptr @_ZTId, ptr %0, align 8, !tbaa !33
+  store ptr @_ZTId, ptr %0, align 8, !tbaa !34
   %i.bc = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i8 1, ptr %i.bc, align 8, !tbaa !34
+  store i8 1, ptr %i.bc, align 8, !tbaa !35
   %i.bd = getelementptr inbounds nuw i8, ptr %0, i64 9
-  store i8 0, ptr %i.bd, align 1, !tbaa !35
+  store i8 0, ptr %i.bd, align 1, !tbaa !36
   %i.be = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %i.a, ptr %i.be, align 8, !tbaa !36
+  store ptr %i.a, ptr %i.be, align 8, !tbaa !37
   %i.bf = load ptr, ptr %5, align 8, !tbaa !17
   %i.bg = getelementptr inbounds nuw i8, ptr %i.bf, i64 8
-  %i.bh = load ptr, ptr %i.bg, align 8, !tbaa !38
+  %i.bh = load ptr, ptr %i.bg, align 8, !tbaa !39
   invoke void %i.bh(ptr noundef nonnull align 1 dereferenceable(1) %5, ptr noundef nonnull byval(%"struct.pro::v4::detail::proxy_cast_context") align 8 %0)
-          to label %_ZN3pro2v46detail24proxy_cast_accessor_implIRNS0_23proxy_indirect_accessorI9RttiAwareEENS1_19proxy_cast_dispatchEFvNS1_18proxy_cast_contextEREEF10proxy_castIdEEPT_PS5_Qsr3std19is_lvalue_referenceISC_EE5value.exit unwind label %bb.j, !inline_history !28
+          to label %_ZN3pro2v46detail24proxy_cast_accessor_implIRNS0_23proxy_indirect_accessorI9RttiAwareEENS1_19proxy_cast_dispatchEFvNS1_18proxy_cast_contextEREEF10proxy_castIdEEPT_PS5_Qsr3std19is_lvalue_referenceISC_EE5value.exit unwind label %bb.j, !inline_history !29
 
 bb.j:                                             ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit30
   %i.bi = landingpad { ptr, i32 }
@@ -274,8 +274,8 @@ _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit34: ; preds = %_ZNSo
   br i1 %.not.i.i, label %_ZN3pro2v45proxyI9RttiAwareED2EvQooeqsrT_15destructibilityLNS0_16constraint_levelE1EeqsrS4_15destructibilityLS5_2E.exit, label %bb.k
 
 bb.k:                                             ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit34
-  %i.bo = load ptr, ptr %i.bn, align 8, !tbaa !48
-  call void %i.bo(ptr noundef nonnull align 8 dereferenceable(24) %5) #13, !inline_history !29
+  %i.bo = load ptr, ptr %i.bn, align 8, !tbaa !49
+  call void %i.bo(ptr noundef nonnull align 8 dereferenceable(24) %5) #13, !inline_history !30
   br label %_ZN3pro2v45proxyI9RttiAwareED2EvQooeqsrT_15destructibilityLNS0_16constraint_levelE1EeqsrS4_15destructibilityLS5_2E.exit
 
 _ZN3pro2v45proxyI9RttiAwareED2EvQooeqsrT_15destructibilityLNS0_16constraint_levelE1EeqsrS4_15destructibilityLS5_2E.exit: ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit34, %bb.k
@@ -301,8 +301,8 @@ bb.n:                                             ; preds = %bb.l, %bb.m, %bb.e
   br i1 %.not.i.i35, label %_ZN3pro2v45proxyI9RttiAwareED2EvQooeqsrT_15destructibilityLNS0_16constraint_levelE1EeqsrS4_15destructibilityLS5_2E.exit36, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  %i.bs = load ptr, ptr %i.br, align 8, !tbaa !48
-  call void %i.bs(ptr noundef nonnull align 8 dereferenceable(24) %5) #13, !inline_history !29
+  %i.bs = load ptr, ptr %i.br, align 8, !tbaa !49
+  call void %i.bs(ptr noundef nonnull align 8 dereferenceable(24) %5) #13, !inline_history !30
   br label %_ZN3pro2v45proxyI9RttiAwareED2EvQooeqsrT_15destructibilityLNS0_16constraint_levelE1EeqsrS4_15destructibilityLS5_2E.exit36
 
 _ZN3pro2v45proxyI9RttiAwareED2EvQooeqsrT_15destructibilityLNS0_16constraint_levelE1EeqsrS4_15destructibilityLS5_2E.exit36: ; preds = %bb.n, %bb.o
@@ -585,25 +585,26 @@ attributes #16 = { builtin nounwind }
 !25 = !{!24, !15, i64 4}
 !26 = distinct !{null, null, null}
 !27 = distinct !{null, null, null}
-!28 = distinct !{null, null}
-!29 = distinct !{null, null, null, null}
-!30 = !{!13, !13, i64 0}
-!31 = !{!"p1 _ZTSSt9type_info", !10, i64 0}
-!32 = !{!"_ZTSN3pro2v46detail18proxy_cast_contextE", !31, i64 0, !15, i64 8, !15, i64 9, !10, i64 16}
-!33 = !{!32, !31, i64 0}
-!34 = !{!32, !15, i64 8}
-!35 = !{!32, !15, i64 9}
-!36 = !{!32, !10, i64 16}
-!37 = !{!"_ZTSN3pro2v46detail9conv_metaINS0_23proxy_indirect_accessorI9RttiAwareEENS1_19proxy_cast_dispatchEFvNS1_18proxy_cast_contextEREEE", !10, i64 0}
-!38 = !{!37, !10, i64 0}
-!39 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!40 = !{!"vtable pointer", !4, i64 0}
-!41 = !{!40, !40, i64 0}
-!42 = !{!"_ZTSSt22_Optional_payload_baseIdE", !5, i64 0, !15, i64 8}
-!43 = !{!42, !15, i64 8}
-!44 = !{i8 0, i8 2}
-!45 = !{}
-!46 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!47 = !{!"_ZTSN3pro2v46detail9conv_metaINS0_5proxyI9RttiAwareEENS1_16destroy_dispatchEDoFvvEEE", !10, i64 0}
-!48 = !{!47, !10, i64 0}
+!28 = distinct !{null, null, null}
+!29 = distinct !{null, null, null}
+!30 = distinct !{null, null, null, null}
+!31 = !{!13, !13, i64 0}
+!32 = !{!"p1 _ZTSSt9type_info", !10, i64 0}
+!33 = !{!"_ZTSN3pro2v46detail18proxy_cast_contextE", !32, i64 0, !15, i64 8, !15, i64 9, !10, i64 16}
+!34 = !{!33, !32, i64 0}
+!35 = !{!33, !15, i64 8}
+!36 = !{!33, !15, i64 9}
+!37 = !{!33, !10, i64 16}
+!38 = !{!"_ZTSN3pro2v46detail9conv_metaINS0_23proxy_indirect_accessorI9RttiAwareEENS1_19proxy_cast_dispatchEFvNS1_18proxy_cast_contextEREEE", !10, i64 0}
+!39 = !{!38, !10, i64 0}
+!40 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!41 = !{!"vtable pointer", !4, i64 0}
+!42 = !{!41, !41, i64 0}
+!43 = !{!"_ZTSSt22_Optional_payload_baseIdE", !5, i64 0, !15, i64 8}
+!44 = !{!43, !15, i64 8}
+!45 = !{i8 0, i8 2}
+!46 = !{}
+!47 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!48 = !{!"_ZTSN3pro2v46detail9conv_metaINS0_5proxyI9RttiAwareEENS1_16destroy_dispatchEDoFvvEEE", !10, i64 0}
+!49 = !{!48, !10, i64 0}
 end_hunk_0

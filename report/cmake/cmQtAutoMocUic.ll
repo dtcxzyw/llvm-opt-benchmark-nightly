@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %.lr.ph, %_ZNSt10uni
 
 bb.c:                                             ; preds = %bb.b
   %i.az = invoke noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #31
-          to label %bb.d unwind label %bb.e, !noalias !1884 ; 5 uses
+          to label %bb.d unwind label %bb.e, !noalias !1884 ; 6 uses
 
 bb.d:                                             ; preds = %bb.c
   %i.ba = getelementptr inbounds nuw i8, ptr %i.az, i64 16 ; 2 uses
@@ -211,6 +211,7 @@ bb.d:                                             ; preds = %bb.c
   store i64 0, ptr %i.bb, align 8, !tbaa !53, !noalias !1884
   store i8 0, ptr %i.ba, align 8, !tbaa !54, !noalias !1884
   store ptr %i.az, ptr %19, align 8, !tbaa !149
+  %21 = ptrtoint ptr %i.az to i64
   br label %_ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14default_deleteIS5_EED2Ev.exit
 
 bb.e:                                             ; preds = %_ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14default_deleteIS5_EED2Ev.exit, %bb.g, %bb.r, %bb.ac, %bb.an, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i32, %bb.c
@@ -219,6 +220,7 @@ bb.e:                                             ; preds = %_ZNSt10unique_ptrIN
   br label %.body
 
 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14default_deleteIS5_EED2Ev.exit: ; preds = %bb.b, %bb.d
+  %22 = phi i64 [ %21, %bb.d ], [ 0, %bb.b ]      ; 2 uses
   %i.bd = phi ptr [ %i.az, %bb.d ], [ null, %bb.b ] ; 40 uses
   %.val24 = load ptr, ptr %i.aw, align 8, !tbaa !225 ; 7 uses
   %.val68.i = load ptr, ptr %.val24, align 8, !tbaa !152 ; 8 uses
@@ -621,10 +623,11 @@ bb.ba:                                            ; preds = %bb.az
 
 bb.bb:                                            ; preds = %bb.az
   %i.ji = atomicrmw volatile add ptr %i.je, i32 1 acq_rel, align 4, !noalias !1913 ; 0 uses
+  %.pre = load i64, ptr %19, align 8, !tbaa !149, !noalias !1913
   br label %_ZSt11make_uniqueIN12_GLOBAL__N_115cmQtAutoMocUicT14JobCompileUicTEJRKSt10shared_ptrINS1_8MappingTEESt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14default_deleteISE_EEEENSt8__detail9_MakeUniqIT_E15__single_objectEDpOT0_.exit.i
 
 _ZSt11make_uniqueIN12_GLOBAL__N_115cmQtAutoMocUicT14JobCompileUicTEJRKSt10shared_ptrINS1_8MappingTEESt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14default_deleteISE_EEEENSt8__detail9_MakeUniqIT_E15__single_objectEDpOT0_.exit.i: ; preds = %bb.bb, %bb.ba, %.noexc34
-  %21 = load i64, ptr %19, align 8, !tbaa !149, !noalias !1913
+  %23 = phi i64 [ %.pre, %bb.bb ], [ %22, %bb.ba ], [ %22, %.noexc34 ]
   store ptr null, ptr %19, align 8, !tbaa !149, !noalias !1913
   %i.jj = getelementptr inbounds nuw i8, ptr %i.jb, i64 8
   store ptr null, ptr %i.jj, align 8, !tbaa !192, !noalias !1913
@@ -635,7 +638,7 @@ _ZSt11make_uniqueIN12_GLOBAL__N_115cmQtAutoMocUicT14JobCompileUicTEJRKSt10shared
   %i.jm = getelementptr inbounds nuw i8, ptr %i.jb, i64 24
   store <2 x ptr> %i.jd, ptr %i.jm, align 8, !tbaa !189, !noalias !1913
   %i.jn = getelementptr inbounds nuw i8, ptr %i.jb, i64 40
-  store i64 %21, ptr %i.jn, align 8, !tbaa !149, !noalias !1913
+  store i64 %23, ptr %i.jn, align 8, !tbaa !149, !noalias !1913
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN12_GLOBAL__N_115cmQtAutoMocUicT14JobCompileUicTE, i64 16), ptr %i.jb, align 8, !tbaa !33, !noalias !1913
   store ptr %i.jb, ptr %1, align 8, !tbaa !187
   %i.jo = invoke noundef zeroext i1 @_ZN12cmWorkerPool7PushJobEOSt10unique_ptrINS_4JobTESt14default_deleteIS1_EE(ptr noundef nonnull align 8 dereferenceable(24) %i.ja, ptr noundef nonnull align 8 dereferenceable(8) %1)
@@ -1038,7 +1041,7 @@ begin_hunk_2_@llvm.umin.i32
 !334 = !{!305}
 !335 = !{!307, !305}
 !336 = distinct !{!336, !90}
-!337 = distinct !{null, null, null}
+!337 = distinct !{null, null, null, null, null}
 !338 = distinct !{null, null, null, null, ptr @_ZNSt12__shared_ptrIN12_GLOBAL__N_115cmQtAutoMocUicT11ParseCacheT5FileTELN9__gnu_cxx12_Lock_policyE2EED2Ev, null, null}
 !339 = distinct !{null, null, ptr @_ZNSt4pairISt10shared_ptrIN12_GLOBAL__N_115cmQtAutoMocUicT11ParseCacheT5FileTEEbED2Ev, ptr @_ZNSt12__shared_ptrIN12_GLOBAL__N_115cmQtAutoMocUicT11ParseCacheT5FileTELN9__gnu_cxx12_Lock_policyE2EED2Ev, null, null}
 !340 = distinct !{!340, !90}

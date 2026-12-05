@@ -202,13 +202,15 @@ bb.e:                                             ; preds = %bb.c
   br i1 %i.ah, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  %i.ai = trunc i64 %3 to i32
+  %i.ai = trunc i64 %3 to i32                     ; 2 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %1, i64 152
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !71
   %i.al = load ptr, ptr %i.ak, align 8, !tbaa !73 ; 2 uses
   %i.am = mul nuw nsw i64 %.val47, %i.m           ; 2 uses
   %i.an = getelementptr inbounds nuw i8, ptr %i.al, i64 %i.am ; 2 uses
   store i32 %i.ai, ptr %i.an, align 4, !tbaa !76
+  %8 = getelementptr inbounds nuw i8, ptr %1, i64 172
+  %9 = getelementptr inbounds nuw i8, ptr %0, i64 76
   %i.ao = getelementptr inbounds nuw i8, ptr %4, i64 120
   %i.ap = load i32, ptr %i.ao, align 8, !tbaa !94
   %i.aq = shl i32 %i.ap, 8
@@ -217,7 +219,7 @@ bb.f:                                             ; preds = %bb.e
   %i.at = and i32 %i.as, 255
   %i.au = or disjoint i32 %i.at, %i.aq
   store i32 %i.au, ptr %i.ar, align 4, !tbaa !100
-  %i.av = getelementptr inbounds nuw i8, ptr %i.al, i64 %i.am ; 4 uses
+  %i.av = getelementptr inbounds nuw i8, ptr %i.al, i64 %i.am ; 3 uses
   %i.aw = getelementptr inbounds nuw i8, ptr %i.av, i64 4 ; 2 uses
   %i.ax = load i32, ptr %i.aw, align 4, !tbaa !100
   %i.ay = and i32 %i.ax, -256
@@ -227,8 +229,7 @@ bb.f:                                             ; preds = %bb.e
   %i.bb = trunc i64 %5 to i32
   %i.bc = getelementptr inbounds nuw i8, ptr %i.av, i64 8
   store i32 %i.bb, ptr %i.bc, align 4, !tbaa !152
-  %8 = load i32, ptr %i.av, align 4, !tbaa !76
-  %9 = zext i32 %8 to i64
+  %10 = and i64 %3, 4294967295
   br label %reloc_hash.exit
 
 bb.g:                                             ; preds = %bb.e
@@ -238,6 +239,8 @@ bb.g:                                             ; preds = %bb.e
   %i.bg = mul i64 %.val47, %i.m                   ; 2 uses
   %i.bh = getelementptr inbounds nuw i8, ptr %i.bf, i64 %i.bg ; 2 uses
   store i64 %3, ptr %i.bh, align 8, !tbaa !78
+  %11 = getelementptr inbounds nuw i8, ptr %1, i64 172 ; 2 uses
+  %12 = getelementptr inbounds nuw i8, ptr %0, i64 76 ; 2 uses
   %i.bi = getelementptr inbounds nuw i8, ptr %4, i64 120
   %i.bj = load i32, ptr %i.bi, align 8, !tbaa !94
   %i.bk = zext i32 %i.bj to i64
@@ -247,6 +250,8 @@ bb.g:                                             ; preds = %bb.e
   %i.bo = and i64 %i.bn, 4294967295
   %i.bp = or disjoint i64 %i.bo, %i.bl
   store i64 %i.bp, ptr %i.bm, align 8, !tbaa !101
+  store i8 1, ptr %11, align 4, !tbaa !102
+  store i8 1, ptr %12, align 4, !tbaa !98
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bf, i64 %i.bg ; 4 uses
   %i.br = getelementptr inbounds nuw i8, ptr %i.bq, i64 8 ; 2 uses
   %i.bs = load i64, ptr %i.br, align 8, !tbaa !101
@@ -256,23 +261,24 @@ bb.g:                                             ; preds = %bb.e
   store i64 %i.bv, ptr %i.br, align 8, !tbaa !101
   %i.bw = getelementptr inbounds nuw i8, ptr %i.bq, i64 16
   store i64 %5, ptr %i.bw, align 8, !tbaa !153
-  %i.bx = load i64, ptr %i.bq, align 8, !tbaa !78
+  %i.bx = load i64, ptr %i.bq, align 8            ; 2 uses
+  %13 = trunc i64 %i.bx to i32
   br label %reloc_hash.exit
 
 reloc_hash.exit:                                  ; preds = %bb.f, %bb.g
-  %i.by = phi ptr [ %i.av, %bb.f ], [ %i.bq, %bb.g ] ; 2 uses
-  %10 = phi i64 [ %9, %bb.f ], [ %i.bx, %bb.g ]   ; 2 uses
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 76
-  %12 = getelementptr inbounds nuw i8, ptr %1, i64 172
-  store i8 1, ptr %12, align 4, !tbaa !102
-  store i8 1, ptr %11, align 4, !tbaa !98
+  %i.by = phi ptr [ %i.av, %bb.f ], [ %i.bq, %bb.g ]
+  %14 = phi ptr [ %8, %bb.f ], [ %11, %bb.g ]
+  %15 = phi ptr [ %9, %bb.f ], [ %12, %bb.g ]
+  %16 = phi i32 [ %i.ai, %bb.f ], [ %13, %bb.g ]  ; 2 uses
+  %17 = phi i64 [ %10, %bb.f ], [ %i.bx, %bb.g ]
+  store i8 1, ptr %14, align 4, !tbaa !102
+  store i8 1, ptr %15, align 4, !tbaa !98
   %.in = getelementptr inbounds nuw i8, ptr %0, i64 200
   %i.bz = load ptr, ptr %.in, align 8, !tbaa !65  ; 2 uses
   %i.ca = getelementptr i8, ptr %1, i64 168
   %.val.i52 = load i32, ptr %i.ca, align 8, !tbaa !66 ; 6 uses
-  %13 = trunc i64 %10 to i32
-  %i.cb = and i32 %13, -16
-  %i.cc = lshr i64 %10, 32
+  %i.cb = and i32 %16, -16
+  %i.cc = lshr i64 %17, 32
   %i.cd = trunc nuw i64 %i.cc to i32              ; 2 uses
   %i.ce = sub i32 %i.cb, %.val.i52
   %i.cf = tail call noundef i32 @llvm.fshl.i32(i32 %.val.i52, i32 %.val.i52, i32 4) ; 2 uses
@@ -303,8 +309,7 @@ reloc_hash.exit:                                  ; preds = %bb.f, %bb.g
   br i1 %i.ah, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %reloc_hash.exit
-  %14 = load i32, ptr %i.by, align 4, !tbaa !76
-  %i.dd = zext i32 %14 to i64
+  %i.dd = zext i32 %16 to i64
   br label %reloc_hash.exit55
 
 bb.i:                                             ; preds = %reloc_hash.exit
@@ -707,7 +712,7 @@ bb.ck:                                            ; preds = %reloc_hash.exit236.
   %i.vn = getelementptr inbounds nuw i8, ptr %i.vm, i64 8
   store ptr %.0140269.i, ptr %i.vn, align 8, !tbaa !69
   %i.vo = mul i64 %.0138265.i, %.0140.val223.i
-  %i.vp = getelementptr inbounds nuw i8, ptr %i.vc, i64 %i.vo ; 6 uses
+  %i.vp = getelementptr inbounds nuw i8, ptr %i.vc, i64 %i.vo ; 5 uses
   br i1 %i.uz, label %bb.cl, label %bb.cm
 
 bb.cl:                                            ; preds = %bb.ck
@@ -767,20 +772,20 @@ bb.cn:                                            ; preds = %.lr.ph.i228.i
 
 bb.co:                                            ; preds = %bb.cn
   %i.wp = load i32, ptr %i.vp, align 4, !tbaa !76
-  %2 = zext i32 %i.wp to i64
   br label %reloc_hash.exit.i
 
 bb.cp:                                            ; preds = %bb.cn
-  %i.wq = load i64, ptr %i.vp, align 8, !tbaa !78
+  %i.wq = load i64, ptr %i.vp, align 8            ; 2 uses
+  %2 = trunc i64 %i.wq to i32
+  %3 = lshr i64 %i.wq, 32
+  %4 = trunc nuw i64 %3 to i32
   br label %reloc_hash.exit.i
 
 reloc_hash.exit.i:                                ; preds = %bb.cp, %bb.co
-  %3 = phi i64 [ %2, %bb.co ], [ %i.wq, %bb.cp ]  ; 2 uses
+  %5 = phi i32 [ %i.wp, %bb.co ], [ %2, %bb.cp ]  ; 2 uses
+  %6 = phi i32 [ 0, %bb.co ], [ %4, %bb.cp ]      ; 2 uses
   %.val.i.i = load i32, ptr %i.ve, align 8, !tbaa !66 ; 6 uses
-  %4 = trunc i64 %3 to i32
-  %i.wr = and i32 %4, -16
-  %5 = lshr i64 %3, 32
-  %6 = trunc nuw i64 %5 to i32                    ; 2 uses
+  %i.wr = and i32 %5, -16
   %i.ws = sub i32 %i.wr, %.val.i.i
   %i.wt = call noundef i32 @llvm.fshl.i32(i32 %.val.i.i, i32 %.val.i.i, i32 4) ; 2 uses
   %i.wu = xor i32 %i.ws, %i.wt                    ; 4 uses
@@ -809,8 +814,7 @@ reloc_hash.exit.i:                                ; preds = %bb.cp, %bb.co
   br i1 %i.uz, label %bb.cq, label %bb.cr
 
 bb.cq:                                            ; preds = %reloc_hash.exit.i
-  %7 = load i32, ptr %i.vp, align 4, !tbaa !76
-  %i.xq = zext i32 %7 to i64
+  %i.xq = zext i32 %5 to i64
   br label %reloc_hash.exit236.i
 
 bb.cr:                                            ; preds = %reloc_hash.exit.i

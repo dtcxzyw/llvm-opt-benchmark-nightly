@@ -204,7 +204,7 @@ vector.memcheck:                                  ; preds = %.lr.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.z, 1152921504606846972      ; 3 uses
-  %i.aw = load i64, ptr %i.aq, align 8, !tbaa !63, !alias.scope !204
+  %i.aw = load i64, ptr %i.aq, align 8, !tbaa !63, !alias.scope !206
   %broadcast.splatinsert = insertelement <2 x i64> poison, i64 %i.aw, i64 0
   %broadcast.splat = shufflevector <2 x i64> %broadcast.splatinsert, <2 x i64> poison, <2 x i32> zeroinitializer ; 2 uses
   br label %vector.body
@@ -213,14 +213,14 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 3 uses
   %i.ax = getelementptr inbounds nuw [8 x i8], ptr %i.af, i64 %index ; 2 uses
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ax, i64 16
-  %wide.load = load <2 x i64>, ptr %i.ax, align 8, !tbaa !63, !alias.scope !205
-  %wide.load98 = load <2 x i64>, ptr %i.ay, align 8, !tbaa !63, !alias.scope !205
+  %wide.load = load <2 x i64>, ptr %i.ax, align 8, !tbaa !63, !alias.scope !207
+  %wide.load98 = load <2 x i64>, ptr %i.ay, align 8, !tbaa !63, !alias.scope !207
   %i.az = add <2 x i64> %broadcast.splat, %wide.load
   %i.ba = add <2 x i64> %broadcast.splat, %wide.load98
   %i.bb = getelementptr inbounds nuw [8 x i8], ptr %i.ak, i64 %index ; 2 uses
   %i.bc = getelementptr inbounds nuw i8, ptr %i.bb, i64 16
-  store <2 x i64> %i.az, ptr %i.bb, align 8, !tbaa !63, !alias.scope !206, !noalias !207
-  store <2 x i64> %i.ba, ptr %i.bc, align 8, !tbaa !63, !alias.scope !206, !noalias !207
+  store <2 x i64> %i.az, ptr %i.bb, align 8, !tbaa !63, !alias.scope !208, !noalias !209
+  store <2 x i64> %i.ba, ptr %i.bc, align 8, !tbaa !63, !alias.scope !208, !noalias !209
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.bd = icmp eq i64 %index.next, %n.vec
   br i1 %i.bd, label %middle.block, label %vector.body, !llvm.loop !199
@@ -316,7 +316,7 @@ bb.h:                                             ; preds = %_ZN5faiss13Inverted
   %i.cv = getelementptr inbounds nuw i8, ptr %i.cu, i64 40
   %i.cw = load ptr, ptr %i.cv, align 8
   invoke void %i.cw(ptr noundef nonnull align 8 dereferenceable(25) %i.v, i64 noundef %.04874, ptr noundef %i.cp)
-          to label %_ZN5faiss13InvertedLists11ScopedCodesD2Ev.exit unwind label %bb.i
+          to label %_ZN5faiss13InvertedLists11ScopedCodesD2Ev.exit unwind label %bb.i, !inline_history !203
 
 bb.i:                                             ; preds = %bb.h
   %i.cx = landingpad { ptr, i32 }
@@ -340,7 +340,7 @@ _ZNSt6vectorIlSaIlEED2Ev.exit:                    ; preds = %_ZN5faiss13Inverted
   %i.dc = getelementptr inbounds nuw i8, ptr %i.db, i64 48
   %i.dd = load ptr, ptr %i.dc, align 8
   invoke void %i.dd(ptr noundef nonnull align 8 dereferenceable(25) %i.v, i64 noundef %.04874, ptr noundef %i.af)
-          to label %_ZN5faiss13InvertedLists9ScopedIdsD2Ev.exit unwind label %bb.k
+          to label %_ZN5faiss13InvertedLists9ScopedIdsD2Ev.exit unwind label %bb.k, !inline_history !204
 
 bb.k:                                             ; preds = %_ZNSt6vectorIlSaIlEED2Ev.exit
   %i.de = landingpad { ptr, i32 }
@@ -354,7 +354,7 @@ _ZN5faiss13InvertedLists9ScopedIdsD2Ev.exit:      ; preds = %_ZNSt6vectorIlSaIlE
   %i.dg = load i32, ptr %3, align 4, !tbaa !51
   %i.dh = sext i32 %i.dg to i64
   %i.di = icmp slt i64 %indvars.iv.next, %i.dh
-  br i1 %i.di, label %.lr.ph72, label %._crit_edge, !llvm.loop !203
+  br i1 %i.di, label %.lr.ph72, label %._crit_edge, !llvm.loop !205
 
 bb.l:                                             ; preds = %._crit_edge
   call void @__kmpc_critical(ptr nonnull @2, i32 %i.i, ptr nonnull @.gomp_critical_user_.var)
@@ -526,14 +526,14 @@ bb.k:                                             ; preds = %bb.b
   call void @llvm.memcpy.p0.p0.i64(ptr align 8 %i.t, ptr nonnull align 8 %i.w, i64 %i.x, i1 false)
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !119  ; 2 uses
-  %i.aa = load <2 x ptr>, ptr %4, align 16, !tbaa !208
+  %i.aa = load <2 x ptr>, ptr %4, align 16, !tbaa !210
   %i.ab = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
   %i.ac = load ptr, ptr %i.ab, align 16, !tbaa !119
   store ptr %i.ac, ptr %i.y, align 8, !tbaa !119
-  %i.ad = load <2 x ptr>, ptr %i.u, align 8, !tbaa !208
+  %i.ad = load <2 x ptr>, ptr %i.u, align 8, !tbaa !210
   %i.ae = load ptr, ptr %i.u, align 8, !tbaa !15  ; 3 uses
-  store <2 x ptr> %i.aa, ptr %i.u, align 8, !tbaa !208
-  store <2 x ptr> %i.ad, ptr %4, align 16, !tbaa !208
+  store <2 x ptr> %i.aa, ptr %i.u, align 8, !tbaa !210
+  store <2 x ptr> %i.ad, ptr %4, align 16, !tbaa !210
   store ptr %i.z, ptr %i.ab, align 16, !tbaa !119
   store i64 %i.s, ptr %i.a, align 8, !tbaa !75
   %.not.i.i.i = icmp eq ptr %i.ae, null
@@ -718,7 +718,7 @@ bb.b:                                             ; preds = %bb.b, %.lr.ph.new
   %i.ae = add nuw i64 %.013, 2                    ; 2 uses
   %niter.next.1 = add nuw i64 %niter, 2           ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %._crit_edge.loopexit.unr-lcssa, label %bb.b, !llvm.loop !209
+  br i1 %niter.ncmp.1, label %._crit_edge.loopexit.unr-lcssa, label %bb.b, !llvm.loop !211
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -861,7 +861,7 @@ _ZSt10_ConstructIN5faiss19OnDiskInvertedLists4SlotEJEEvPT_DpOT0_.exit.i.i.i: ; p
   %i.p = add nsw i64 %.01013.i.i.i, -1            ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %.014.i.i.i, i64 16 ; 2 uses
   %.not.i.i.i = icmp eq i64 %i.p, 0
-  br i1 %.not.i.i.i, label %_ZSt27__uninitialized_default_n_aIPN5faiss19OnDiskInvertedLists4SlotEmS2_ET_S4_T0_RSaIT1_E.exit, label %.lr.ph.i.i.i, !llvm.loop !210
+  br i1 %.not.i.i.i, label %_ZSt27__uninitialized_default_n_aIPN5faiss19OnDiskInvertedLists4SlotEmS2_ET_S4_T0_RSaIT1_E.exit, label %.lr.ph.i.i.i, !llvm.loop !212
 
 bb.c:                                             ; preds = %.lr.ph.i.i.i
   %i.r = landingpad { ptr, i32 }
@@ -922,7 +922,7 @@ _ZSt10_ConstructIN5faiss19OnDiskInvertedLists4SlotEJEEvPT_DpOT0_.exit.i.i.i33: ;
   %i.ad = add nsw i64 %.01013.i.i.i32, -1         ; 2 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %.014.i.i.i31, i64 16
   %.not.i.i.i34 = icmp eq i64 %i.ad, 0
-  br i1 %.not.i.i.i34, label %_ZSt27__uninitialized_default_n_aIPN5faiss19OnDiskInvertedLists4SlotEmS2_ET_S4_T0_RSaIT1_E.exit36, label %.lr.ph.i.i.i30, !llvm.loop !210
+  br i1 %.not.i.i.i34, label %_ZSt27__uninitialized_default_n_aIPN5faiss19OnDiskInvertedLists4SlotEmS2_ET_S4_T0_RSaIT1_E.exit36, label %.lr.ph.i.i.i30, !llvm.loop !212
 
 bb.i:                                             ; preds = %.lr.ph.i.i.i30
   %i.af = landingpad { ptr, i32 }
@@ -968,11 +968,11 @@ _ZSt27__uninitialized_default_n_aIPN5faiss19OnDiskInvertedLists4SlotEmS2_ET_S4_T
 .lr.ph.i.i.i38:                                   ; preds = %_ZSt27__uninitialized_default_n_aIPN5faiss19OnDiskInvertedLists4SlotEmS2_ET_S4_T0_RSaIT1_E.exit36, %.lr.ph.i.i.i38
   %.012.i.i.i = phi ptr [ %i.ap, %.lr.ph.i.i.i38 ], [ %i.ab, %_ZSt27__uninitialized_default_n_aIPN5faiss19OnDiskInvertedLists4SlotEmS2_ET_S4_T0_RSaIT1_E.exit36 ] ; 2 uses
   %.0911.i.i.i = phi ptr [ %i.ao, %.lr.ph.i.i.i38 ], [ %i.c, %_ZSt27__uninitialized_default_n_aIPN5faiss19OnDiskInvertedLists4SlotEmS2_ET_S4_T0_RSaIT1_E.exit36 ] ; 2 uses
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.012.i.i.i, ptr noundef nonnull align 8 dereferenceable(16) %.0911.i.i.i, i64 16, i1 false), !tbaa.struct !66, !alias.scope !215
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.012.i.i.i, ptr noundef nonnull align 8 dereferenceable(16) %.0911.i.i.i, i64 16, i1 false), !tbaa.struct !66, !alias.scope !217
   %i.ao = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 16 ; 2 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 16
   %.not.i.i.i39 = icmp eq ptr %i.ao, %i.b
-  br i1 %.not.i.i.i39, label %_ZNSt6vectorIN5faiss19OnDiskInvertedLists4SlotESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit, label %.lr.ph.i.i.i38, !llvm.loop !214
+  br i1 %.not.i.i.i39, label %_ZNSt6vectorIN5faiss19OnDiskInvertedLists4SlotESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit, label %.lr.ph.i.i.i38, !llvm.loop !216
 
 _ZNSt6vectorIN5faiss19OnDiskInvertedLists4SlotESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit: ; preds = %.lr.ph.i.i.i38, %_ZSt27__uninitialized_default_n_aIPN5faiss19OnDiskInvertedLists4SlotEmS2_ET_S4_T0_RSaIT1_E.exit36
   %.not.i41 = icmp eq ptr %i.c, null
@@ -1034,7 +1034,7 @@ bb.a:
   store i64 %i.g, ptr %i.b, align 8, !tbaa !72
   %i.h = getelementptr inbounds nuw i8, ptr %.sroa.01.04.i.i, i64 16 ; 2 uses
   %i.i = icmp eq ptr %i.h, %3
-  br i1 %i.i, label %_ZNSt7__cxx114listIN5faiss19OnDiskInvertedLists4SlotESaIS3_EEC2IN9__gnu_cxx17__normal_iteratorIPS3_St6vectorIS3_S4_EEEvEET_SD_RKS4_.exit, label %.lr.ph.i.i, !llvm.loop !216
+  br i1 %i.i, label %_ZNSt7__cxx114listIN5faiss19OnDiskInvertedLists4SlotESaIS3_EEC2IN9__gnu_cxx17__normal_iteratorIPS3_St6vectorIS3_S4_EEEvEET_SD_RKS4_.exit, label %.lr.ph.i.i, !llvm.loop !218
 
 bb.b:                                             ; preds = %.lr.ph.i.i
   %i.j = landingpad { ptr, i32 }
@@ -1231,7 +1231,7 @@ bb.c:                                             ; preds = %_ZNKSt7__cxx1112bas
   %i.q = getelementptr inbounds nuw i8, ptr %i.g, i64 %i.b
   %i.r = icmp ult ptr %i.q, %3
   %i.s = select i1 %i.p, i1 true, i1 %i.r
-  br i1 %i.s, label %bb.d, label %bb.j, !prof !217
+  br i1 %i.s, label %bb.d, label %bb.j, !prof !219
 
 bb.d:                                             ; preds = %bb.c
   %.not35 = icmp eq i64 %i.b, %i.n
@@ -1634,19 +1634,21 @@ begin_hunk_1_@llvm.vector.reduce.add.v2i32
 !200 = distinct !{!200, !104}
 !201 = distinct !{!201, !67, !105}
 !202 = distinct !{null}
-!203 = distinct !{!203, !67}
-!204 = !{!196}
-!205 = !{!197}
-!206 = !{!198}
-!207 = !{!197, !196}
-!208 = !{!13, !13, i64 0}
-!209 = distinct !{!209, !67}
-!210 = distinct !{!210, !67}
-!211 = distinct !{!211, i1 true, !"_ZSt19__relocate_object_aIN5faiss19OnDiskInvertedLists4SlotES2_SaIS2_EEvPT_PT0_RT1_"}
-!212 = distinct !{!212, !211, !"_ZSt19__relocate_object_aIN5faiss19OnDiskInvertedLists4SlotES2_SaIS2_EEvPT_PT0_RT1_: argument 1"}
-!213 = distinct !{!213, !211, !"_ZSt19__relocate_object_aIN5faiss19OnDiskInvertedLists4SlotES2_SaIS2_EEvPT_PT0_RT1_: argument 0"}
-!214 = distinct !{!214, !67}
-!215 = !{!213, !212}
+!203 = distinct !{null}
+!204 = distinct !{null}
+!205 = distinct !{!205, !67}
+!206 = !{!196}
+!207 = !{!197}
+!208 = !{!198}
+!209 = !{!197, !196}
+!210 = !{!13, !13, i64 0}
+!211 = distinct !{!211, !67}
+!212 = distinct !{!212, !67}
+!213 = distinct !{!213, i1 true, !"_ZSt19__relocate_object_aIN5faiss19OnDiskInvertedLists4SlotES2_SaIS2_EEvPT_PT0_RT1_"}
+!214 = distinct !{!214, !213, !"_ZSt19__relocate_object_aIN5faiss19OnDiskInvertedLists4SlotES2_SaIS2_EEvPT_PT0_RT1_: argument 1"}
+!215 = distinct !{!215, !213, !"_ZSt19__relocate_object_aIN5faiss19OnDiskInvertedLists4SlotES2_SaIS2_EEvPT_PT0_RT1_: argument 0"}
 !216 = distinct !{!216, !67}
-!217 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!217 = !{!215, !214}
+!218 = distinct !{!218, !67}
+!219 = !{!"branch_weights", !"expected", i32 2000, i32 1}
 end_hunk_1

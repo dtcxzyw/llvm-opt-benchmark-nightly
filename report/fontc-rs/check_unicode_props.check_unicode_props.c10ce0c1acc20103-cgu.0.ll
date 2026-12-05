@@ -205,7 +205,7 @@ bb.a:
   %i.b = load ptr, ptr %i.a, align 8, !nonnull !5, !noundef !5 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.d = load i64, ptr %i.c, align 8, !noundef !5 ; 4 uses
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !310)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !311)
   %i.e = icmp eq i64 %i.d, 0
   br i1 %i.e, label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueSINtNtCsgCecv3eZDcN_5alloc5boxed3BoxDINtNtNtB4_3ops8function5FnMutuEp6OutputINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorENtNtB4_6marker4SendNtB2D_4SyncEL_EECsgzBl0ThwErD_19check_unicode_props.exit, label %.lr.ph.i
 
@@ -213,43 +213,43 @@ bb.a:
   %.sroa.0.010.i = phi i64 [ %i.g, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc5boxed3BoxDINtNtNtB4_3ops8function5FnMutuEp6OutputINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorENtNtB4_6marker4SendNtB2C_4SyncEL_EECsgzBl0ThwErD_19check_unicode_props.exit.i ], [ 0, %bb.a ] ; 2 uses
   %i.f = getelementptr inbounds nuw [16 x i8], ptr %i.b, i64 %.sroa.0.010.i ; 2 uses
   %i.g = add nuw nsw i64 %.sroa.0.010.i, 1        ; 4 uses
-  %.val8.i = load ptr, ptr %i.f, align 8, !alias.scope !310 ; 5 uses
+  %.val8.i = load ptr, ptr %i.f, align 8, !alias.scope !311 ; 5 uses
   %i.h = getelementptr i8, ptr %i.f, i64 8
-  %.val9.i = load ptr, ptr %i.h, align 8, !alias.scope !310, !nonnull !5, !align !13, !noundef !5 ; 5 uses
-  %i.i = load ptr, ptr %.val9.i, align 8, !invariant.load !5, !noalias !310 ; 2 uses
+  %.val9.i = load ptr, ptr %i.h, align 8, !alias.scope !311, !nonnull !5, !align !13, !noundef !5 ; 5 uses
+  %i.i = load ptr, ptr %.val9.i, align 8, !invariant.load !5, !noalias !311 ; 2 uses
   %.not.i.i = icmp eq ptr %i.i, null
   br i1 %.not.i.i, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph.i
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val8.i) ]
   invoke void %i.i(ptr noundef nonnull %.val8.i)
-          to label %bb.c unwind label %bb.d, !noalias !310
+          to label %bb.c unwind label %bb.d, !noalias !311, !inline_history !310
 
 bb.c:                                             ; preds = %bb.b, %.lr.ph.i
   %i.j = getelementptr inbounds nuw i8, ptr %.val9.i, i64 8
-  %i.k = load i64, ptr %i.j, align 8, !range !8, !invariant.load !5, !noalias !310 ; 2 uses
+  %i.k = load i64, ptr %i.j, align 8, !range !8, !invariant.load !5, !noalias !311 ; 2 uses
   %i.l = icmp eq i64 %i.k, 0
   br i1 %i.l, label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc5boxed3BoxDINtNtNtB4_3ops8function5FnMutuEp6OutputINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorENtNtB4_6marker4SendNtB2C_4SyncEL_EECsgzBl0ThwErD_19check_unicode_props.exit.i, label %_RNvXs1_NtCsgCecv3eZDcN_5alloc5allocNtB5_6GlobalNtNtCsf3Ta7LF998c_4core5alloc9Allocator10deallocate.exit.i.i.i
 
 _RNvXs1_NtCsgCecv3eZDcN_5alloc5allocNtB5_6GlobalNtNtCsf3Ta7LF998c_4core5alloc9Allocator10deallocate.exit.i.i.i: ; preds = %bb.c
   %i.m = getelementptr inbounds nuw i8, ptr %.val9.i, i64 16
-  %i.n = load i64, ptr %i.m, align 8, !range !9, !invariant.load !5, !noalias !310
+  %i.n = load i64, ptr %i.m, align 8, !range !9, !invariant.load !5, !noalias !311
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val8.i) ]
-  tail call void @_RNvCsh0WfaQiVYm0_7___rustc14___rust_dealloc(ptr noundef nonnull %.val8.i, i64 noundef %i.k, i64 noundef range(i64 1, -9223372036854775807) %i.n) #27, !noalias !310
+  tail call void @_RNvCsh0WfaQiVYm0_7___rustc14___rust_dealloc(ptr noundef nonnull %.val8.i, i64 noundef %i.k, i64 noundef range(i64 1, -9223372036854775807) %i.n) #27, !noalias !311
   br label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc5boxed3BoxDINtNtNtB4_3ops8function5FnMutuEp6OutputINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorENtNtB4_6marker4SendNtB2C_4SyncEL_EECsgzBl0ThwErD_19check_unicode_props.exit.i
 
 bb.d:                                             ; preds = %bb.b
   %i.o = landingpad { ptr, i32 }
           cleanup
   %i.p = getelementptr inbounds nuw i8, ptr %.val9.i, i64 8
-  %i.q = load i64, ptr %i.p, align 8, !range !8, !invariant.load !5, !noalias !310 ; 2 uses
+  %i.q = load i64, ptr %i.p, align 8, !range !8, !invariant.load !5, !noalias !311 ; 2 uses
   %i.r = icmp eq i64 %i.q, 0
   br i1 %i.r, label %.body.i, label %_RNvXs1_NtCsgCecv3eZDcN_5alloc5allocNtB5_6GlobalNtNtCsf3Ta7LF998c_4core5alloc9Allocator10deallocate.exit.i4.i.i
 
 _RNvXs1_NtCsgCecv3eZDcN_5alloc5allocNtB5_6GlobalNtNtCsf3Ta7LF998c_4core5alloc9Allocator10deallocate.exit.i4.i.i: ; preds = %bb.d
   %i.s = getelementptr inbounds nuw i8, ptr %.val9.i, i64 16
-  %i.t = load i64, ptr %i.s, align 8, !range !9, !invariant.load !5, !noalias !310
-  tail call void @_RNvCsh0WfaQiVYm0_7___rustc14___rust_dealloc(ptr noundef nonnull %.val8.i, i64 noundef %i.q, i64 noundef range(i64 1, -9223372036854775807) %i.t) #27, !noalias !310
+  %i.t = load i64, ptr %i.s, align 8, !range !9, !invariant.load !5, !noalias !311
+  tail call void @_RNvCsh0WfaQiVYm0_7___rustc14___rust_dealloc(ptr noundef nonnull %.val8.i, i64 noundef %i.q, i64 noundef range(i64 1, -9223372036854775807) %i.t) #27, !noalias !311
   br label %.body.i
 
 _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc5boxed3BoxDINtNtNtB4_3ops8function5FnMutuEp6OutputINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorENtNtB4_6marker4SendNtB2C_4SyncEL_EECsgzBl0ThwErD_19check_unicode_props.exit.i: ; preds = %_RNvXs1_NtCsgCecv3eZDcN_5alloc5allocNtB5_6GlobalNtNtCsf3Ta7LF998c_4core5alloc9Allocator10deallocate.exit.i.i.i, %bb.c
@@ -268,11 +268,11 @@ bb.e:                                             ; preds = %.lr.ph
 .lr.ph:                                           ; preds = %.body.i, %bb.e
   %.sroa.0.1.i17 = phi i64 [ %i.v, %bb.e ], [ %i.g, %.body.i ] ; 2 uses
   %i.y = getelementptr inbounds nuw [16 x i8], ptr %i.b, i64 %.sroa.0.1.i17 ; 2 uses
-  %.val.i = load ptr, ptr %i.y, align 8, !alias.scope !310
+  %.val.i = load ptr, ptr %i.y, align 8, !alias.scope !311
   %i.z = getelementptr i8, ptr %i.y, i64 8
-  %.val7.i = load ptr, ptr %i.z, align 8, !alias.scope !310, !nonnull !5, !align !13, !noundef !5
+  %.val7.i = load ptr, ptr %i.z, align 8, !alias.scope !311, !nonnull !5, !align !13, !noundef !5
   invoke fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc5boxed3BoxDINtNtNtB4_3ops8function5FnMutuEp6OutputINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorENtNtB4_6marker4SendNtB2C_4SyncEL_EECsgzBl0ThwErD_19check_unicode_props(ptr %.val.i, ptr nonnull %.val7.i) #31
-          to label %bb.e unwind label %bb.f, !noalias !310
+          to label %bb.e unwind label %bb.f, !noalias !311
 
 ._crit_edge:                                      ; preds = %bb.e, %.body.i
   resume { ptr, i32 } %i.o
@@ -280,7 +280,7 @@ bb.e:                                             ; preds = %.lr.ph
 bb.f:                                             ; preds = %.lr.ph
   %i.aa = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCsf3Ta7LF998c_4core9panicking16panic_in_cleanup() #28, !noalias !310
+  tail call void @_RNvNtCsf3Ta7LF998c_4core9panicking16panic_in_cleanup() #28, !noalias !311
   unreachable
 
 _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueSINtNtCsgCecv3eZDcN_5alloc5boxed3BoxDINtNtNtB4_3ops8function5FnMutuEp6OutputINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorENtNtB4_6marker4SendNtB2D_4SyncEL_EECsgzBl0ThwErD_19check_unicode_props.exit: ; preds = %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc5boxed3BoxDINtNtNtB4_3ops8function5FnMutuEp6OutputINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorENtNtB4_6marker4SendNtB2C_4SyncEL_EECsgzBl0ThwErD_19check_unicode_props.exit.i, %bb.a
@@ -683,5 +683,6 @@ begin_hunk_1_@llvm.experimental.noalias.scope.decl
 !307 = !{i64 0, i64 3}
 !308 = distinct !{!308, i1 true, !"_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueSINtNtCsgCecv3eZDcN_5alloc5boxed3BoxDINtNtNtB4_3ops8function5FnMutuEp6OutputINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorENtNtB4_6marker4SendNtB2D_4SyncEL_EECsgzBl0ThwErD_19check_unicode_props"}
 !309 = distinct !{!309, !308, !"_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueSINtNtCsgCecv3eZDcN_5alloc5boxed3BoxDINtNtNtB4_3ops8function5FnMutuEp6OutputINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorENtNtB4_6marker4SendNtB2D_4SyncEL_EECsgzBl0ThwErD_19check_unicode_props: argument 0"}
-!310 = !{!309}
+!310 = distinct !{null, ptr @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc5boxed3BoxDINtNtNtB4_3ops8function5FnMutuEp6OutputINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorENtNtB4_6marker4SendNtB2C_4SyncEL_EECsgzBl0ThwErD_19check_unicode_props}
+!311 = !{!309}
 end_hunk_1

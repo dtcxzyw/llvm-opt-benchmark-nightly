@@ -204,17 +204,17 @@ bb.d:                                             ; preds = %_RINvNtCskKLDkoKarT
 .body.i.i:                                        ; preds = %bb.d, %bb.b
   %eh.lpad-body.i.i = phi { ptr, i32 } [ %i.c, %bb.d ], [ %i.a, %bb.b ]
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %.val2.i.i = load ptr, ptr %i.d, align 8, !alias.scope !682
+  %.val2.i.i = load ptr, ptr %i.d, align 8, !alias.scope !683
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %.val3.i.i = load ptr, ptr %i.e, align 8, !alias.scope !682, !nonnull !4, !align !9, !noundef !4
+  %.val3.i.i = load ptr, ptr %i.e, align 8, !alias.scope !683, !nonnull !4, !align !9, !noundef !4
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_3any3AnyNtNtB4_6marker4SendNtB1s_4SyncEL_EECs31YAwBA1AlL_19xet_core_structures(ptr %.val2.i.i, ptr nonnull %.val3.i.i) #27
           to label %common.resume.i.i unwind label %bb.h
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECs31YAwBA1AlL_19xet_core_structures.exit.i.i: ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECs31YAwBA1AlL_19xet_core_structures.exit.i.i.i
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %.val.i.i = load ptr, ptr %i.f, align 8, !alias.scope !682 ; 5 uses
+  %.val.i.i = load ptr, ptr %i.f, align 8, !alias.scope !683 ; 5 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %.val1.i.i = load ptr, ptr %i.g, align 8, !alias.scope !682, !nonnull !4, !align !9, !noundef !4 ; 5 uses
+  %.val1.i.i = load ptr, ptr %i.g, align 8, !alias.scope !683, !nonnull !4, !align !9, !noundef !4 ; 5 uses
   %i.h = load ptr, ptr %.val1.i.i, align 8, !invariant.load !4 ; 2 uses
   %.not.i.i.i = icmp eq ptr %i.h, null
   br i1 %.not.i.i.i, label %bb.f, label %bb.e
@@ -222,7 +222,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringEC
 bb.e:                                             ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECs31YAwBA1AlL_19xet_core_structures.exit.i.i
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val.i.i) ]
   invoke void %i.h(ptr noundef nonnull %.val.i.i)
-          to label %bb.f unwind label %bb.g
+          to label %bb.f unwind label %bb.g, !inline_history !682
 
 bb.f:                                             ; preds = %bb.e, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECs31YAwBA1AlL_19xet_core_structures.exit.i.i
   %i.i = getelementptr inbounds nuw i8, ptr %.val1.i.i, i64 8
@@ -295,13 +295,13 @@ _RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs31YAwBA1AlL_19x
 ; Function Attrs: inlinehint nonlazybind uwtable
 define internal void @_RNvYNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtBb_8RawTableTNtNtNtCs31YAwBA1AlL_19xet_core_structures10merklehash9data_hash8DataHashTINtNtCsexYYUdYSQU6_5alloc4sync3ArcNtNtNtB11_14metadata_shard12xorb_structs11MDBXorbInfoEyEEE14reserve_rehashNCINvNtBd_3map11make_hasherBV_B25_INtNtBZ_18passthrough_hasher15U64DirectHasherBV_EE0Es_0INtNtNtCskKLDkoKarTP_4core3ops8function6FnOnceTOhEE9call_onceB11_(ptr noundef %0) unnamed_addr #6 personality ptr @rust_eh_personality {
 bb.a:
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !691)
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !692)
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !693)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !694)
-  %i.b = load ptr, ptr %i.a, align 8, !alias.scope !695, !nonnull !4, !noundef !4
-  %i.c = atomicrmw add ptr %i.b, i64 -1 release, align 8, !noalias !695
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !695)
+  %i.b = load ptr, ptr %i.a, align 8, !alias.scope !696, !nonnull !4, !noundef !4
+  %i.c = atomicrmw add ptr %i.b, i64 -1 release, align 8, !noalias !696
   %i.d = icmp eq i64 %i.c, 1
   br i1 %i.d, label %bb.b, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs31YAwBA1AlL_19xet_core_structures10merklehash9data_hash8DataHashTINtNtCsexYYUdYSQU6_5alloc4sync3ArcNtNtNtBY_14metadata_shard12xorb_structs11MDBXorbInfoEyEEE14reserve_rehashNCINvNtBa_3map11make_hasherBS_B22_INtNtBW_18passthrough_hasher15U64DirectHasherBS_EE0Es_0BY_.exit
 
@@ -704,18 +704,19 @@ begin_hunk_1_@llvm.umin.i64
 !679 = !{!668, !666, !664, !662, !656, !654}
 !680 = distinct !{!680, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtCsexYYUdYSQU6_5alloc6string6StringINtNtBG_5boxed3BoxDNtNtB4_3any3AnyNtNtB4_6marker4SendNtB1O_4SyncEL_EEECs31YAwBA1AlL_19xet_core_structures"}
 !681 = distinct !{!681, !680, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtCsexYYUdYSQU6_5alloc6string6StringINtNtBG_5boxed3BoxDNtNtB4_3any3AnyNtNtB4_6marker4SendNtB1O_4SyncEL_EEECs31YAwBA1AlL_19xet_core_structures: argument 0"}
-!682 = !{!681}
-!683 = distinct !{!683, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtNtCs31YAwBA1AlL_19xet_core_structures10merklehash9data_hash8DataHashTINtNtCsexYYUdYSQU6_5alloc4sync3ArcNtNtNtBI_14metadata_shard12xorb_structs11MDBXorbInfoEyEEEBI_"}
-!684 = distinct !{!684, !683, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtNtCs31YAwBA1AlL_19xet_core_structures10merklehash9data_hash8DataHashTINtNtCsexYYUdYSQU6_5alloc4sync3ArcNtNtNtBI_14metadata_shard12xorb_structs11MDBXorbInfoEyEEEBI_: argument 0"}
-!685 = distinct !{!685, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTINtNtCsexYYUdYSQU6_5alloc4sync3ArcNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard12xorb_structs11MDBXorbInfoEyEEB1g_"}
-!686 = distinct !{!686, !685, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTINtNtCsexYYUdYSQU6_5alloc4sync3ArcNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard12xorb_structs11MDBXorbInfoEyEEB1g_: argument 0"}
-!687 = distinct !{!687, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard12xorb_structs11MDBXorbInfoEEB1f_"}
-!688 = distinct !{!688, !687, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard12xorb_structs11MDBXorbInfoEEB1f_: argument 0"}
-!689 = distinct !{!689, i1 true, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArcNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard12xorb_structs11MDBXorbInfoENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropBM_"}
-!690 = distinct !{!690, !689, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArcNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard12xorb_structs11MDBXorbInfoENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropBM_: argument 0"}
-!691 = !{!684}
-!692 = !{!686}
-!693 = !{!688}
-!694 = !{!690}
-!695 = !{!690, !688, !686, !684}
+!682 = distinct !{null, null, ptr @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_3any3AnyNtNtB4_6marker4SendNtB1s_4SyncEL_EECs31YAwBA1AlL_19xet_core_structures}
+!683 = !{!681}
+!684 = distinct !{!684, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtNtCs31YAwBA1AlL_19xet_core_structures10merklehash9data_hash8DataHashTINtNtCsexYYUdYSQU6_5alloc4sync3ArcNtNtNtBI_14metadata_shard12xorb_structs11MDBXorbInfoEyEEEBI_"}
+!685 = distinct !{!685, !684, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtNtCs31YAwBA1AlL_19xet_core_structures10merklehash9data_hash8DataHashTINtNtCsexYYUdYSQU6_5alloc4sync3ArcNtNtNtBI_14metadata_shard12xorb_structs11MDBXorbInfoEyEEEBI_: argument 0"}
+!686 = distinct !{!686, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTINtNtCsexYYUdYSQU6_5alloc4sync3ArcNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard12xorb_structs11MDBXorbInfoEyEEB1g_"}
+!687 = distinct !{!687, !686, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTINtNtCsexYYUdYSQU6_5alloc4sync3ArcNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard12xorb_structs11MDBXorbInfoEyEEB1g_: argument 0"}
+!688 = distinct !{!688, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard12xorb_structs11MDBXorbInfoEEB1f_"}
+!689 = distinct !{!689, !688, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard12xorb_structs11MDBXorbInfoEEB1f_: argument 0"}
+!690 = distinct !{!690, i1 true, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArcNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard12xorb_structs11MDBXorbInfoENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropBM_"}
+!691 = distinct !{!691, !690, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArcNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard12xorb_structs11MDBXorbInfoENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropBM_: argument 0"}
+!692 = !{!685}
+!693 = !{!687}
+!694 = !{!689}
+!695 = !{!691}
+!696 = !{!691, !689, !687, !685}
 end_hunk_1

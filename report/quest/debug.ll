@@ -204,19 +204,19 @@ getNumSeeds.exit:                                 ; preds = %.noexc
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 0, ptr %i.g, align 8
   store i64 %i.d, ptr %2, align 8, !tbaa !29
-  store ptr @"_ZNSt17_Function_handlerIFvvEZ8getSeedsvE3$_0E9_M_invokeERKSt9_Any_data", ptr %i.f, align 8, !tbaa !41
-  store ptr @"_ZNSt17_Function_handlerIFvvEZ8getSeedsvE3$_0E10_M_managerERSt9_Any_dataRKS3_St18_Manager_operation", ptr %i.e, align 8, !tbaa !42
+  store ptr @"_ZNSt17_Function_handlerIFvvEZ8getSeedsvE3$_0E9_M_invokeERKSt9_Any_data", ptr %i.f, align 8, !tbaa !42
+  store ptr @"_ZNSt17_Function_handlerIFvvEZ8getSeedsvE3$_0E10_M_managerERSt9_Any_dataRKS3_St18_Manager_operation", ptr %i.e, align 8, !tbaa !43
   invoke void @_Z19util_tryAllocVectorRSt6vectorIjSaIjEExSt8functionIFvvEE(ptr noundef nonnull align 8 dereferenceable(24) %0, i64 noundef %i.c, ptr nofree noundef nonnull align 8 dereferenceable(32) %2)
           to label %bb.b unwind label %bb.h
 
 bb.b:                                             ; preds = %getNumSeeds.exit
-  %i.h = load ptr, ptr %i.e, align 8, !tbaa !42   ; 2 uses
+  %i.h = load ptr, ptr %i.e, align 8, !tbaa !43   ; 2 uses
   %.not.i = icmp eq ptr %i.h, null
   br i1 %.not.i, label %_ZNSt14_Function_baseD2Ev.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.i = invoke noundef zeroext i1 %i.h(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(32) %2, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.d ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.d, !inline_history !36 ; 0 uses
 
 bb.d:                                             ; preds = %bb.c
   %i.j = landingpad { ptr, i32 }
@@ -270,7 +270,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <4 x i32> %wide.load17, ptr %i.t, align 4, !tbaa !14
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.u = icmp eq i64 %index.next, %n.vec
-  br i1 %i.u, label %middle.block, label %vector.body, !llvm.loop !36
+  br i1 %i.u, label %middle.block, label %vector.body, !llvm.loop !37
 
 middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %n.vec, %wide.trip.count.i
@@ -292,7 +292,7 @@ scalar.ph.prol:                                   ; preds = %scalar.ph.preheader
   %indvars.iv.next.i.prol = add nuw nsw i64 %indvars.iv.i.prol, 1 ; 2 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %scalar.ph.prol.loopexit, label %scalar.ph.prol, !llvm.loop !37
+  br i1 %prol.iter.cmp.not, label %scalar.ph.prol.loopexit, label %scalar.ph.prol, !llvm.loop !38
 
 scalar.ph.prol.loopexit:                          ; preds = %scalar.ph.prol, %scalar.ph.preheader
   %indvars.iv.i.unr = phi i64 [ %indvars.iv.i.ph, %scalar.ph.preheader ], [ %indvars.iv.next.i.prol, %scalar.ph.prol ]
@@ -356,7 +356,7 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   store i32 %i.aw, ptr %i.ax, align 4, !tbaa !14
   %indvars.iv.next.i.3 = add nuw nsw i64 %indvars.iv.i, 4 ; 2 uses
   %exitcond.not.i.3 = icmp eq i64 %indvars.iv.next.i.3, %wide.trip.count.i
-  br i1 %exitcond.not.i.3, label %._crit_edge.thread.i, label %scalar.ph, !llvm.loop !38
+  br i1 %exitcond.not.i.3, label %._crit_edge.thread.i, label %scalar.ph, !llvm.loop !39
 
 bb.g:                                             ; preds = %._crit_edge.thread.i, %._crit_edge.i
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #14
@@ -366,13 +366,13 @@ bb.g:                                             ; preds = %._crit_edge.thread.
 bb.h:                                             ; preds = %getNumSeeds.exit
   %i.ay = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %i.az = load ptr, ptr %i.e, align 8, !tbaa !42  ; 2 uses
+  %i.az = load ptr, ptr %i.e, align 8, !tbaa !43  ; 2 uses
   %.not.i9 = icmp eq ptr %i.az, null
   br i1 %.not.i9, label %_ZNSt14_Function_baseD2Ev.exit10, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   %i.ba = invoke noundef zeroext i1 %i.az(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(32) %2, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit10 unwind label %bb.j ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit10 unwind label %bb.j, !inline_history !36 ; 0 uses
 
 bb.j:                                             ; preds = %bb.i
   %i.bb = landingpad { ptr, i32 }
@@ -414,7 +414,7 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 ; Function Attrs: mustprogress uwtable
 define internal void @"_ZNSt17_Function_handlerIFvvEZ8getSeedsvE3$_0E9_M_invokeERKSt9_Any_data"(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0) #9 align 2 {
 bb.a:
-  %.val = load ptr, ptr %0, align 8, !tbaa !44
+  %.val = load ptr, ptr %0, align 8, !tbaa !45
   %.val.val = load i32, ptr %.val, align 4, !tbaa !14
   %i.a = sext i32 %.val.val to i64
   tail call void @_Z27validate_tempAllocSucceededbxxPKc(i1 noundef zeroext false, i64 noundef %i.a, i64 noundef 4, ptr noundef nonnull @"__func__._ZZ8getSeedsvENK3$_0clEv")
@@ -431,11 +431,11 @@ bb.a:
   ]
 
 bb.b:                                             ; preds = %bb.a
-  store ptr @"_ZTIZ8getSeedsvE3$_0", ptr %0, align 8, !tbaa !46
+  store ptr @"_ZTIZ8getSeedsvE3$_0", ptr %0, align 8, !tbaa !47
   br label %"_ZNSt14_Function_base13_Base_managerIZ8getSeedsvE3$_0E10_M_managerERSt9_Any_dataRKS3_St18_Manager_operation.exit"
 
 bb.c:                                             ; preds = %bb.a
-  store ptr %1, ptr %0, align 8, !tbaa !47
+  store ptr %1, ptr %0, align 8, !tbaa !48
   br label %"_ZNSt14_Function_base13_Base_managerIZ8getSeedsvE3$_0E10_M_managerERSt9_Any_dataRKS3_St18_Manager_operation.exit"
 
 bb.d:                                             ; preds = %bb.a
@@ -535,16 +535,17 @@ attributes #18 = { builtin nounwind }
 !33 = distinct !{!33, !16, !17}
 !34 = !{!23, !23, i64 0}
 !35 = !{!24, !20, i64 0}
-!36 = distinct !{!36, !16, !17, !18}
-!37 = distinct !{!37, !19}
-!38 = distinct !{!38, !16, !17}
-!39 = !{!"_ZTSSt14_Function_base", !5, i64 0, !9, i64 16}
-!40 = !{!"_ZTSSt8functionIFvvEE", !39, i64 0, !9, i64 24}
-!41 = !{!40, !9, i64 24}
-!42 = !{!39, !9, i64 16}
-!43 = !{!"_ZTSZ8getSeedsvE3$_0", !10, i64 0}
-!44 = !{!43, !10, i64 0}
-!45 = !{!"p1 _ZTSSt9type_info", !9, i64 0}
-!46 = !{!45, !45, i64 0}
-!47 = !{!9, !9, i64 0}
+!36 = distinct !{null}
+!37 = distinct !{!37, !16, !17, !18}
+!38 = distinct !{!38, !19}
+!39 = distinct !{!39, !16, !17}
+!40 = !{!"_ZTSSt14_Function_base", !5, i64 0, !9, i64 16}
+!41 = !{!"_ZTSSt8functionIFvvEE", !40, i64 0, !9, i64 24}
+!42 = !{!41, !9, i64 24}
+!43 = !{!40, !9, i64 16}
+!44 = !{!"_ZTSZ8getSeedsvE3$_0", !10, i64 0}
+!45 = !{!44, !10, i64 0}
+!46 = !{!"p1 _ZTSSt9type_info", !9, i64 0}
+!47 = !{!46, !46, i64 0}
+!48 = !{!9, !9, i64 0}
 end_hunk_0

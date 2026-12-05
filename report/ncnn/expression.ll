@@ -202,7 +202,7 @@ bb.jm:                                            ; preds = %.critedge332
 
 _ZNSt5stackIN4ncnn11typed_valueESt5dequeIS1_SaIS1_EEE3popEv.exit481: ; preds = %bb.jl, %bb.jm
   %.0.i666 = phi i32 [ %.0.i, %bb.jl ], [ %.0.i665, %bb.jm ] ; 2 uses
-  %storemerge.i.i480 = phi ptr [ %i.zi, %bb.jl ], [ %i.aad, %bb.jm ]
+  %storemerge.i.i480 = phi ptr [ %i.zi, %bb.jl ], [ %i.aad, %bb.jm ] ; 2 uses
   store ptr %storemerge.i.i480, ptr %i.zd, align 8, !tbaa !32
   %i.aae = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 6 uses
   %i.aaf = load ptr, ptr %i.aae, align 8, !tbaa !102 ; 4 uses
@@ -265,15 +265,16 @@ _ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIP
   store ptr %i.aax, ptr %i.aae, align 8, !tbaa !102
   %i.abb = getelementptr inbounds nuw [4 x i8], ptr %i.aau, i64 %i.aas ; 2 uses
   store ptr %i.abb, ptr %i.aag, align 8, !tbaa !103
+  %.pre737 = load ptr, ptr %i.zd, align 8, !tbaa !33
   br label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
 
 _ZNSt6vectorIiSaIiEE9push_backERKi.exit:          ; preds = %bb.jn, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i
   %i.abc = phi ptr [ %i.aah, %bb.jn ], [ %i.abb, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i ]
   %i.abd = phi ptr [ %i.aai, %bb.jn ], [ %i.aax, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i ]
-  %18 = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
-  %19 = load ptr, ptr %i.zd, align 8, !tbaa !33   ; 2 uses
-  %i.abe = load ptr, ptr %18, align 8, !tbaa !33
-  %i.abf = icmp eq ptr %19, %i.abe
+  %18 = phi ptr [ %storemerge.i.i480, %bb.jn ], [ %.pre737, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i ] ; 2 uses
+  %19 = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
+  %i.abe = load ptr, ptr %19, align 8, !tbaa !33
+  %i.abf = icmp eq ptr %18, %i.abe
   br i1 %i.abf, label %.loopexit, label %.lr.ph708
 
 .lr.ph708:                                        ; preds = %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
@@ -282,9 +283,9 @@ _ZNSt6vectorIiSaIiEE9push_backERKi.exit:          ; preds = %bb.jn, %_ZNSt6vecto
   br label %bb.jr
 
 bb.jr:                                            ; preds = %.lr.ph708, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit501
-  %i.abi = phi ptr [ %i.abc, %.lr.ph708 ], [ %i.add, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit501 ]
-  %i.abj = phi ptr [ %i.abd, %.lr.ph708 ], [ %i.ade, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit501 ]
-  %i.abk = phi ptr [ %19, %.lr.ph708 ], [ %20, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit501 ] ; 3 uses
+  %i.abi = phi ptr [ %i.abc, %.lr.ph708 ], [ %i.ade, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit501 ]
+  %i.abj = phi ptr [ %i.abd, %.lr.ph708 ], [ %20, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit501 ]
+  %i.abk = phi ptr [ %18, %.lr.ph708 ], [ %i.add, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit501 ] ; 3 uses
   %i.abl = load ptr, ptr %i.zf, align 8, !tbaa !34, !noalias !105 ; 2 uses
   %i.abm = icmp eq ptr %i.abk, %i.abl
   br i1 %i.abm, label %bb.jt, label %bb.js
@@ -329,7 +330,7 @@ _ZNSt5stackIN4ncnn11typed_valueESt5dequeIS1_SaIS1_EEE3popEv.exit491: ; preds = %
   %i.ach = phi ptr [ %i.abi, %bb.js ], [ %.pre738, %bb.jt ] ; 3 uses
   %i.aci = phi ptr [ %i.abj, %bb.js ], [ %.pre737.a, %bb.jt ] ; 3 uses
   %.0.i488670 = phi i32 [ %.0.i488, %bb.js ], [ %.0.i488669, %bb.jt ] ; 2 uses
-  %storemerge.i.i490 = phi ptr [ %i.abn, %bb.js ], [ %i.acg, %bb.jt ]
+  %storemerge.i.i490 = phi ptr [ %i.abn, %bb.js ], [ %i.acg, %bb.jt ] ; 2 uses
   store ptr %storemerge.i.i490, ptr %i.zd, align 8, !tbaa !32
   %.not.i492 = icmp eq ptr %i.aci, %i.ach
   br i1 %.not.i492, label %bb.jv, label %bb.ju
@@ -395,14 +396,15 @@ _ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIP
   store ptr %i.acy, ptr %i.aae, align 8, !tbaa !102
   %i.adc = getelementptr inbounds nuw [4 x i8], ptr %i.acv, i64 %i.act ; 2 uses
   store ptr %i.adc, ptr %i.aag, align 8, !tbaa !103
+  %.pre740 = load ptr, ptr %i.zd, align 8, !tbaa !33
   br label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit501
 
 _ZNSt6vectorIiSaIiEE9push_backERKi.exit501:       ; preds = %bb.ju, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i498
-  %i.add = phi ptr [ %i.ach, %bb.ju ], [ %i.adc, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i498 ]
-  %i.ade = phi ptr [ %i.acj, %bb.ju ], [ %i.acy, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i498 ]
-  %20 = load ptr, ptr %i.zd, align 8, !tbaa !33   ; 2 uses
-  %i.adf = load ptr, ptr %18, align 8, !tbaa !33
-  %i.adg = icmp eq ptr %20, %i.adf
+  %i.add = phi ptr [ %storemerge.i.i490, %bb.ju ], [ %.pre740, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i498 ] ; 2 uses
+  %i.ade = phi ptr [ %i.ach, %bb.ju ], [ %i.adc, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i498 ]
+  %20 = phi ptr [ %i.acj, %bb.ju ], [ %i.acy, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i498 ]
+  %i.adf = load ptr, ptr %19, align 8, !tbaa !33
+  %i.adg = icmp eq ptr %i.add, %i.adf
   br i1 %i.adg, label %.loopexit, label %bb.jr
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i.i493, %_ZNSt5stackIN4ncnn11typed_valueESt5dequeIS1_SaIS1_EEE3popEv.exit468, %bb.il, %bb.io, %bb.ir, %_ZNSt5stackIN4ncnn11typed_valueESt5dequeIS1_SaIS1_EEE3popEv.exit446, %bb.el, %bb.eo, %bb.er, %bb.eu, %bb.ex, %bb.fa, %bb.fc, %bb.ff, %bb.fi, %bb.fl, %bb.fo, %bb.fr, %bb.fu, %bb.fx, %bb.fz, %bb.gc, %bb.gf, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit432.thread, %bb.bw, %bb.by, %bb.cu, %bb.cw, %bb.cy, %bb.da, %bb.dc, %bb.de, %bb.dg, %bb.di, %bb.dk, %bb.dm, %bb.do, %bb.dq, %bb.ds, %bb.du, %bb.dw, %bb.dy, %bb.ea, %bb.ec, %bb.ee, %bb.gn, %bb.gp, %bb.gr, %bb.gt, %bb.gv, %bb.gx, %bb.hw, %bb.hy, %bb.ia, %bb.ic, %bb.ie, %bb.cm, %bb.cj, %bb.ch, %bb.hn, %bb.hk, %bb.hh, %bb.he, %_ZNSt5stackIN4ncnn11typed_valueESt5dequeIS1_SaIS1_EEE3popEv.exit457, %.invoke, %_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i.i

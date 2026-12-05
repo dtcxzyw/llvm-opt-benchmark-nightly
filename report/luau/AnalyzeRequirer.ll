@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.b
   %i.ao = landingpad { ptr, i32 }
           catch ptr null
   %i.ap = extractvalue { ptr, i32 } %i.ao, 0
-  tail call void @__clang_call_terminate(ptr %i.ap) #17, !inline_history !26
+  tail call void @__clang_call_terminate(ptr %i.ap) #17, !inline_history !27
   unreachable
 
 _ZN4Luau7Require17NavigationContextD2Ev.exit:     ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %bb.b
@@ -241,7 +241,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.d = invoke noundef zeroext i1 %i.b(ptr noundef nonnull align 8 dereferenceable(32) %i.c, ptr noundef nonnull align 8 dereferenceable(32) %i.c, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.c ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.c, !inline_history !28 ; 0 uses
 
 bb.c:                                             ; preds = %bb.b
   %i.e = landingpad { ptr, i32 }
@@ -368,5 +368,7 @@ attributes #17 = { noreturn nounwind }
 !23 = !{!22, !21, i64 32}
 !24 = !{!"_ZTSSt14_Function_base", !5, i64 0, !12, i64 16}
 !25 = !{!24, !12, i64 16}
-!26 = !{ptr @_ZN4Luau7Require17NavigationContextD2Ev}
+!26 = distinct !{ptr @_ZN4Luau7Require17NavigationContextD2Ev, null}
+!27 = !{ptr @_ZN4Luau7Require17NavigationContextD2Ev}
+!28 = distinct !{null}
 end_hunk_0

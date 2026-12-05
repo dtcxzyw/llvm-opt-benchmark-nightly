@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %_ZN12_GLOBAL__N_17G
 bb.d:                                             ; preds = %bb.c
   %i.h = getelementptr inbounds nuw i8, ptr %i.d, i64 56 ; 2 uses
   %i.i = invoke noundef zeroext i1 %i.g(ptr noundef nonnull align 8 dereferenceable(32) %i.h, ptr noundef nonnull align 8 dereferenceable(32) %i.h, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit.i unwind label %bb.e ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit.i unwind label %bb.e, !inline_history !48 ; 0 uses
 
 bb.e:                                             ; preds = %bb.d
   %i.j = landingpad { ptr, i32 }
@@ -220,7 +220,7 @@ _ZNSt14_Function_baseD2Ev.exit.i:                 ; preds = %bb.d, %bb.c
 bb.f:                                             ; preds = %_ZNSt14_Function_baseD2Ev.exit.i
   %i.n = getelementptr inbounds nuw i8, ptr %i.d, i64 24 ; 2 uses
   %i.o = invoke noundef zeroext i1 %i.m(ptr noundef nonnull align 8 dereferenceable(32) %i.n, ptr noundef nonnull align 8 dereferenceable(32) %i.n, i32 noundef 3)
-          to label %_ZN12_GLOBAL__N_111PacketedBioD2Ev.exit unwind label %bb.g ; 0 uses
+          to label %_ZN12_GLOBAL__N_111PacketedBioD2Ev.exit unwind label %bb.g, !inline_history !48 ; 0 uses
 
 bb.g:                                             ; preds = %bb.f
   %i.p = landingpad { ptr, i32 }
@@ -389,4 +389,5 @@ attributes #22 = { builtin nounwind }
 !45 = !{!9, !9, i64 0}
 !46 = !{!"llvm.loop.mustprogress"}
 !47 = !{!24, !24, i64 0}
+!48 = distinct !{null, null}
 end_hunk_0

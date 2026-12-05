@@ -90,12 +90,12 @@ declare ptr @__cxa_begin_catch(ptr) local_unnamed_addr
 declare void @_ZSt9terminatev() local_unnamed_addr #5
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr void @_ZN5folly3f146detail8F14TableINS1_21VectorContainerPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt8functionIFvPvEEvvvSt17integral_constantIbLb1EEEEE9clearImplILb1EEEvv(ptr noundef nonnull align 8 dereferenceable(24) %0) local_unnamed_addr #6 comdat align 2 personality ptr @__gxx_personality_v0 !guid !31 {
+define linkonce_odr void @_ZN5folly3f146detail8F14TableINS1_21VectorContainerPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt8functionIFvPvEEvvvSt17integral_constantIbLb1EEEEE9clearImplILb1EEEvv(ptr noundef nonnull align 8 dereferenceable(24) %0) local_unnamed_addr #6 comdat align 2 personality ptr @__gxx_personality_v0 !guid !32 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !21   ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 15
-  %i.d = load i8, ptr %i.c, align 1, !tbaa !34
+  %i.d = load i8, ptr %i.c, align 1, !tbaa !35
   %i.e = icmp eq i8 %i.d, -1
   br i1 %i.e, label %bb.f, label %bb.b
 
@@ -119,14 +119,14 @@ bb.b:                                             ; preds = %bb.a
   %i.o = load ptr, ptr %0, align 8, !tbaa !23
   %i.p = getelementptr inbounds nuw [64 x i8], ptr %i.o, i64 %.05.i.i ; 4 uses
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 48
-  %i.r = load ptr, ptr %i.q, align 8, !tbaa !36   ; 2 uses
+  %i.r = load ptr, ptr %i.q, align 8, !tbaa !37   ; 2 uses
   %.not.i.i.i.i.i = icmp eq ptr %i.r, null
   br i1 %.not.i.i.i.i.i, label %_ZNSt14_Function_baseD2Ev.exit.i.i.i.i, label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph.i.i
   %i.s = getelementptr inbounds nuw i8, ptr %i.p, i64 32 ; 2 uses
   %i.t = invoke noundef zeroext i1 %i.r(ptr noundef nonnull align 8 dereferenceable(32) %i.s, ptr noundef nonnull align 8 dereferenceable(32) %i.s, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit.i.i.i.i unwind label %bb.d ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit.i.i.i.i unwind label %bb.d, !inline_history !30 ; 0 uses
 
 bb.d:                                             ; preds = %bb.c
   %i.u = landingpad { ptr, i32 }
@@ -136,13 +136,13 @@ bb.d:                                             ; preds = %bb.c
   unreachable
 
 _ZNSt14_Function_baseD2Ev.exit.i.i.i.i:           ; preds = %bb.c, %.lr.ph.i.i
-  %i.w = load ptr, ptr %i.p, align 8, !tbaa !40   ; 2 uses
+  %i.w = load ptr, ptr %i.p, align 8, !tbaa !41   ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %i.p, i64 16 ; 2 uses
   %i.y = icmp eq ptr %i.w, %i.x
   br i1 %i.y, label %_ZSt10destroy_atISt4pairIKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt8functionIFvPvEEEEvPT_.exit.i.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i: ; preds = %_ZNSt14_Function_baseD2Ev.exit.i.i.i.i
-  %i.z = load i64, ptr %i.x, align 8, !tbaa !41
+  %i.z = load i64, ptr %i.x, align 8, !tbaa !42
   %i.aa = add i64 %i.z, 1
   tail call void @_ZdlPvm(ptr noundef %i.w, i64 noundef %i.aa) #11
   br label %_ZSt10destroy_atISt4pairIKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt8functionIFvPvEEEEvPT_.exit.i.i
@@ -150,7 +150,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 _ZSt10destroy_atISt4pairIKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt8functionIFvPvEEEEvPT_.exit.i.i: ; preds = %_ZNSt14_Function_baseD2Ev.exit.i.i.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i
   %i.ab = add nuw nsw i64 %.05.i.i, 1             ; 2 uses
   %exitcond.not.i.i = icmp eq i64 %i.ab, %i.h
-  br i1 %exitcond.not.i.i, label %_ZN5folly3f146detail21VectorContainerPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt8functionIFvPvEEvvvSt17integral_constantIbLb1EEE11beforeResetEmm.exit.loopexit, label %.lr.ph.i.i, !llvm.loop !30
+  br i1 %exitcond.not.i.i, label %_ZN5folly3f146detail21VectorContainerPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt8functionIFvPvEEvvvSt17integral_constantIbLb1EEE11beforeResetEmm.exit.loopexit, label %.lr.ph.i.i, !llvm.loop !31
 
 _ZN5folly3f146detail21VectorContainerPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt8functionIFvPvEEvvvSt17integral_constantIbLb1EEE11beforeResetEmm.exit.loopexit: ; preds = %_ZSt10destroy_atISt4pairIKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt8functionIFvPvEEEEvPT_.exit.i.i
   %.pre = load i64, ptr %i.f, align 8, !tbaa !22
@@ -195,7 +195,7 @@ bb.f:                                             ; preds = %_ZN5folly3f146detai
 declare void @_ZdlPvm(ptr noundef, i64 noundef) local_unnamed_addr #7
 
 ; Function Attrs: nofree nounwind uwtable
-define internal void @_GLOBAL__sub_I_TestValue.cpp() #8 section ".text.startup" personality ptr @__gxx_personality_v0 !guid !43 {
+define internal void @_GLOBAL__sub_I_TestValue.cpp() #8 section ".text.startup" personality ptr @__gxx_personality_v0 !guid !44 {
 bb.a:
   store ptr null, ptr @_ZN8facebook5velox6common8testutil9TestValue13injectionMap_B5cxx11E, align 8, !tbaa !23
   store ptr @_ZZN5folly3f146detail20getF14EmptyTagVectorEvE8instance, ptr getelementptr inbounds nuw (i8, ptr @_ZN8facebook5velox6common8testutil9TestValue13injectionMap_B5cxx11E, i64 8), align 8, !tbaa !21
@@ -251,18 +251,19 @@ attributes #11 = { builtin nounwind }
 !27 = !{i64 5340272981538698387}
 !28 = !{i64 -1138565944833988932}
 !29 = !{i64 1080103601501470593}
-!30 = distinct !{!30, !42}
-!31 = !{i64 -4185045669104141748}
-!32 = !{!"_ZTSSt5arrayIhLm15EE", !4, i64 0}
-!33 = !{!"_ZTSN5folly3f146detail17F14EmptyTagVectorE", !32, i64 0, !4, i64 15}
-!34 = !{!33, !4, i64 15}
-!35 = !{!"_ZTSSt14_Function_base", !4, i64 0, !13, i64 16}
-!36 = !{!35, !13, i64 16}
-!37 = !{!"p1 omnipotent char", !13, i64 0}
-!38 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_Alloc_hiderE", !37, i64 0}
-!39 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE", !38, i64 0, !17, i64 8, !4, i64 16}
-!40 = !{!39, !37, i64 0}
-!41 = !{!4, !4, i64 0}
-!42 = !{!"llvm.loop.mustprogress"}
-!43 = !{i64 -7836275228777519005}
+!30 = distinct !{null, null, null, null, null}
+!31 = distinct !{!31, !43}
+!32 = !{i64 -4185045669104141748}
+!33 = !{!"_ZTSSt5arrayIhLm15EE", !4, i64 0}
+!34 = !{!"_ZTSN5folly3f146detail17F14EmptyTagVectorE", !33, i64 0, !4, i64 15}
+!35 = !{!34, !4, i64 15}
+!36 = !{!"_ZTSSt14_Function_base", !4, i64 0, !13, i64 16}
+!37 = !{!36, !13, i64 16}
+!38 = !{!"p1 omnipotent char", !13, i64 0}
+!39 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_Alloc_hiderE", !38, i64 0}
+!40 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE", !39, i64 0, !17, i64 8, !4, i64 16}
+!41 = !{!40, !38, i64 0}
+!42 = !{!4, !4, i64 0}
+!43 = !{!"llvm.loop.mustprogress"}
+!44 = !{i64 -7836275228777519005}
 end_hunk_0

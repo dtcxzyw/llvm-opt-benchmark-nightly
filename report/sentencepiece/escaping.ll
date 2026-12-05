@@ -205,7 +205,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i: ; preds = %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #11
   %i.da = load atomic ptr, ptr @_ZN4absl12lts_2026052616raw_log_internal21internal_log_functionB5cxx11E acquire, align 8
   invoke void %i.da(i32 noundef 3, ptr noundef nonnull @.str.20, i32 noundef 457, ptr noundef nonnull align 8 dereferenceable(32) %7)
-          to label %_ZNK4absl12lts_2026052613base_internal10AtomicHookIPFvNS0_11LogSeverityEPKciRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclIJS3_RKS5_iRSB_EEEvDpOT_.exit.i unwind label %bb.s, !inline_history !51
+          to label %_ZNK4absl12lts_2026052613base_internal10AtomicHookIPFvNS0_11LogSeverityEPKciRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclIJS3_RKS5_iRSB_EEEvDpOT_.exit.i unwind label %bb.s, !inline_history !53
 
 _ZNK4absl12lts_2026052613base_internal10AtomicHookIPFvNS0_11LogSeverityEPKciRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclIJS3_RKS5_iRSB_EEEvDpOT_.exit.i: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i
   unreachable
@@ -308,13 +308,13 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i: ; pr
   %i.dw = load i8, ptr %i.dv, align 1, !tbaa !17
   %i.dx = zext i8 %i.dw to i64
   %i.dy = getelementptr inbounds nuw [4 x i8], ptr @_ZN4absl12lts_2026052612_GLOBAL__N_132kCEscapedLittleEndianUint32ArrayE, i64 %i.du
-  %i.dz = load i32, ptr %i.dy, align 4, !tbaa !54
+  %i.dz = load i32, ptr %i.dy, align 4, !tbaa !55
   store i32 %i.dz, ptr %.016.i.i.i.i.i.i.prol, align 1
   %i.ea = getelementptr inbounds nuw i8, ptr %.016.i.i.i.i.i.i.prol, i64 %i.dx ; 2 uses
   %i.eb = getelementptr inbounds nuw i8, ptr %.01315.i.i.i.i.i.i.prol, i64 1 ; 2 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %xtraiter37
-  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.prol, !llvm.loop !53
+  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.prol, !llvm.loop !54
 
 .lr.ph.i.i.i.i.i.i.prol.loopexit:                 ; preds = %.lr.ph.i.i.i.i.i.i.prol, %.lr.ph.i.preheader.i.i.i.i.i
   %.016.i.i.i.i.i.i.unr = phi ptr [ %i.ds, %.lr.ph.i.preheader.i.i.i.i.i ], [ %i.ea, %.lr.ph.i.i.i.i.i.i.prol ]
@@ -331,7 +331,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i: ; pr
   %i.eg = load i8, ptr %i.ef, align 1, !tbaa !17
   %i.eh = zext i8 %i.eg to i64
   %i.ei = getelementptr inbounds nuw [4 x i8], ptr @_ZN4absl12lts_2026052612_GLOBAL__N_132kCEscapedLittleEndianUint32ArrayE, i64 %i.ee
-  %i.ej = load i32, ptr %i.ei, align 4, !tbaa !54
+  %i.ej = load i32, ptr %i.ei, align 4, !tbaa !55
   store i32 %i.ej, ptr %.016.i.i.i.i.i.i, align 1
   %i.ek = getelementptr inbounds nuw i8, ptr %.016.i.i.i.i.i.i, i64 %i.eh ; 2 uses
   %i.el = getelementptr inbounds nuw i8, ptr %.01315.i.i.i.i.i.i, i64 1
@@ -341,7 +341,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i: ; pr
   %i.ep = load i8, ptr %i.eo, align 1, !tbaa !17
   %i.eq = zext i8 %i.ep to i64
   %i.er = getelementptr inbounds nuw [4 x i8], ptr @_ZN4absl12lts_2026052612_GLOBAL__N_132kCEscapedLittleEndianUint32ArrayE, i64 %i.en
-  %i.es = load i32, ptr %i.er, align 4, !tbaa !54
+  %i.es = load i32, ptr %i.er, align 4, !tbaa !55
   store i32 %i.es, ptr %i.ek, align 1
   %i.et = getelementptr inbounds nuw i8, ptr %i.ek, i64 %i.eq ; 2 uses
   %i.eu = getelementptr inbounds nuw i8, ptr %.01315.i.i.i.i.i.i, i64 2
@@ -351,7 +351,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i: ; pr
   %i.ey = load i8, ptr %i.ex, align 1, !tbaa !17
   %i.ez = zext i8 %i.ey to i64
   %i.fa = getelementptr inbounds nuw [4 x i8], ptr @_ZN4absl12lts_2026052612_GLOBAL__N_132kCEscapedLittleEndianUint32ArrayE, i64 %i.ew
-  %i.fb = load i32, ptr %i.fa, align 4, !tbaa !54
+  %i.fb = load i32, ptr %i.fa, align 4, !tbaa !55
   store i32 %i.fb, ptr %i.et, align 1
   %i.fc = getelementptr inbounds nuw i8, ptr %i.et, i64 %i.ez ; 2 uses
   %i.fd = getelementptr inbounds nuw i8, ptr %.01315.i.i.i.i.i.i, i64 3
@@ -361,7 +361,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i: ; pr
   %i.fh = load i8, ptr %i.fg, align 1, !tbaa !17
   %i.fi = zext i8 %i.fh to i64
   %i.fj = getelementptr inbounds nuw [4 x i8], ptr @_ZN4absl12lts_2026052612_GLOBAL__N_132kCEscapedLittleEndianUint32ArrayE, i64 %i.ff
-  %i.fk = load i32, ptr %i.fj, align 4, !tbaa !54
+  %i.fk = load i32, ptr %i.fj, align 4, !tbaa !55
   store i32 %i.fk, ptr %i.fc, align 1
   %i.fl = getelementptr inbounds nuw i8, ptr %i.fc, i64 %i.fi
   %i.fm = getelementptr inbounds nuw i8, ptr %.01315.i.i.i.i.i.i, i64 4 ; 2 uses
@@ -764,7 +764,7 @@ bb.v:                                             ; preds = %bb.u
   %i.da = trunc i32 %i.cz to i8
   store i8 %i.da, ptr %i.cu, align 1, !tbaa !17
   %i.db = icmp ugt i64 %.5251.i.i.i.i.i, 3
-  br i1 %i.db, label %.lr.ph.i.i.i.i.i, label %.loopexit335.i.i.i.i.i, !llvm.loop !55
+  br i1 %i.db, label %.lr.ph.i.i.i.i.i, label %.loopexit335.i.i.i.i.i, !llvm.loop !56
 
 .lr.ph503.i.i.i.i.i:                              ; preds = %.preheader334.i.i.i.i.i, %bb.ag
   %.6502.i.i.i.i.i = phi ptr [ %.11.i.i.i.i.i, %bb.ag ], [ %0, %.preheader334.i.i.i.i.i ] ; 6 uses
@@ -922,7 +922,7 @@ bb.ag:                                            ; preds = %.loopexit328.i.i.i.
   %.11.i.i.i.i.i = phi ptr [ %i.gc, %bb.af ], [ %i.fq, %.loopexit328.i.i.i.i.i ] ; 2 uses
   %i.ge = add i64 %.1240498.i.i.i.i.i, 3          ; 2 uses
   %i.gf = icmp ugt i64 %.11257.i.i.i.i.i, 3
-  br i1 %i.gf, label %.lr.ph503.i.i.i.i.i, label %.loopexit335.i.i.i.i.i, !llvm.loop !56
+  br i1 %i.gf, label %.lr.ph503.i.i.i.i.i, label %.loopexit335.i.i.i.i.i, !llvm.loop !57
 
 .loopexit335.i.i.i.i.i:                           ; preds = %bb.v, %bb.ag
   %.12258.i.i.i.i.i = phi i64 [ %.11257.i.i.i.i.i, %bb.ag ], [ %.5251.i.i.i.i.i, %bb.v ] ; 2 uses
@@ -1019,18 +1019,18 @@ bb.aj:                                            ; preds = %.lr.ph612, %bb.al
   %.2232.us.i.i.i.i.i = select i1 %i.gw, i32 0, i32 %i.gv ; 2 uses
   %.8223.us.i.i.i.i.i = select i1 %i.gw, i32 0, i32 %i.gu ; 2 uses
   %.not296.us.i.i.i.i.i609 = icmp eq i64 %i.gl, 0
-  br i1 %.not296.us.i.i.i.i.i609, label %.loopexit325.loopexit.i.i.i.i.i, label %.lr.ph612, !llvm.loop !57
+  br i1 %.not296.us.i.i.i.i.i609, label %.loopexit325.loopexit.i.i.i.i.i, label %.lr.ph612, !llvm.loop !58
 
 bb.ak:                                            ; preds = %bb.aj
   %i.gy = getelementptr inbounds nuw i8, ptr @_ZN4absl12lts_2026052614ascii_internal13kPropertyBitsE, i64 %i.go
   %i.gz = load i8, ptr %i.gy, align 1, !tbaa !17
   %i.ha = and i8 %i.gz, 8
   %.not323.us.i.i.i.i.i = icmp eq i8 %i.ha, 0
-  br i1 %.not323.us.i.i.i.i.i, label %.split.us.i.i.i.i.i, label %bb.al, !llvm.loop !57
+  br i1 %.not323.us.i.i.i.i.i, label %.split.us.i.i.i.i.i, label %bb.al, !llvm.loop !58
 
 bb.al:                                            ; preds = %bb.ak
   %.not296.us.i.i.i.i.i = icmp eq i64 %i.gl, 0
-  br i1 %.not296.us.i.i.i.i.i, label %.loopexit325.loopexit.i.i.i.i.i, label %bb.aj, !llvm.loop !57
+  br i1 %.not296.us.i.i.i.i.i, label %.loopexit325.loopexit.i.i.i.i.i, label %bb.aj, !llvm.loop !58
 
 bb.am:                                            ; preds = %bb.ai, %bb.ai, %switch.early.test.i.i.i.i.i, %switch.early.test.i.i.i.i.i
   %.12319.i.i.i.i.i = phi ptr [ %.12321.i.i.i.i.i, %switch.early.test.i.i.i.i.i ], [ %.12321.i.i.i.i.i, %switch.early.test.i.i.i.i.i ], [ %.12320.i.i.i.i.i, %bb.ai ], [ %.12320.i.i.i.i.i, %bb.ai ]
@@ -1044,7 +1044,7 @@ bb.am:                                            ; preds = %bb.ai, %bb.ai, %swi
 
 bb.an:                                            ; preds = %bb.ap
   %.not296.i.i.i.i.i = icmp eq i64 %i.hd, 0
-  br i1 %.not296.i.i.i.i.i, label %.loopexit325.loopexit739.i.i.i.i.i, label %bb.ao, !llvm.loop !57
+  br i1 %.not296.i.i.i.i.i, label %.loopexit325.loopexit739.i.i.i.i.i, label %bb.ao, !llvm.loop !58
 
 bb.ao:                                            ; preds = %.lr.ph, %bb.an
   %.13.i.i.i.i.i588 = phi ptr [ %.13.ph.i.i.i.i.i603, %.lr.ph ], [ %i.he, %bb.an ] ; 3 uses
@@ -1063,7 +1063,7 @@ bb.ap:                                            ; preds = %bb.ao
   %i.hl = load i8, ptr %i.hk, align 1, !tbaa !17
   %i.hm = and i8 %i.hl, 8
   %.not323.i.i.i.i.i = icmp eq i8 %i.hm, 0
-  br i1 %.not323.i.i.i.i.i, label %.split.us.i.i.i.i.i, label %bb.an, !llvm.loop !57
+  br i1 %.not323.i.i.i.i.i, label %.split.us.i.i.i.i.i, label %bb.an, !llvm.loop !58
 
 .split.us.i.i.i.i.i:                              ; preds = %bb.ap, %bb.ak
   %.us-phi.i.i.i.i.i = phi i64 [ %.3242.ph.us.i.i.i.i.i625, %bb.ak ], [ %.3242.ph.i.i.i.i.i600, %bb.ap ] ; 2 uses
@@ -1109,7 +1109,7 @@ bb.as:                                            ; preds = %bb.ar
   %.2232.i.i.i.i.i = phi i32 [ 0, %bb.as ], [ %i.hq, %bb.aq ] ; 2 uses
   %.8223.i.i.i.i.i = phi i32 [ 0, %bb.as ], [ %i.hp, %bb.aq ] ; 2 uses
   %.not296.i.i.i.i.i586 = icmp eq i64 %i.hd, 0
-  br i1 %.not296.i.i.i.i.i586, label %.loopexit325.loopexit739.i.i.i.i.i, label %.lr.ph, !llvm.loop !57
+  br i1 %.not296.i.i.i.i.i586, label %.loopexit325.loopexit739.i.i.i.i.i, label %.lr.ph, !llvm.loop !58
 
 .lr.ph:                                           ; preds = %.outer.preheader.i.i.i.i.i, %.outer.i.i.i.i.i
   %.13.ph.i.i.i.i.i603 = phi ptr [ %i.he, %.outer.i.i.i.i.i ], [ %.12320712738.i.i.i.i.i, %.outer.preheader.i.i.i.i.i ] ; 2 uses
@@ -1220,7 +1220,7 @@ bb.bb:                                            ; preds = %bb.ba, %bb.az
   %i.iu = add i64 %.15261520.i.i.i.i.i, -1        ; 2 uses
   %i.iv = getelementptr inbounds nuw i8, ptr %.15521.i.i.i.i.i, i64 1
   %.not297.i.i.i.i.i = icmp eq i64 %i.iu, 0
-  br i1 %.not297.i.i.i.i.i, label %._crit_edge.i.i.i.i.i, label %.lr.ph523.i.i.i.i.i, !llvm.loop !58
+  br i1 %.not297.i.i.i.i.i, label %._crit_edge.i.i.i.i.i, label %.lr.ph523.i.i.i.i.i, !llvm.loop !59
 
 ._crit_edge.i.i.i.i.i:                            ; preds = %bb.bb
   %i.iw = and i32 %.1.i.i.i.i.i, %i.in
@@ -1228,12 +1228,12 @@ bb.bb:                                            ; preds = %bb.ba, %bb.az
   br i1 %i.ix, label %_ZZN4absl12lts_2026052612_GLOBAL__N_122Base64UnescapeInternalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbPKcmPT_RKSt5arrayIaLm256EEENKUlPcmE_clESH_m.exit.i.i.i, label %_ZZN4absl12lts_2026052612_GLOBAL__N_122Base64UnescapeInternalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbPKcmPT_RKSt5arrayIaLm256EEENKUlPcmE_clESH_m.exit.thread.i.i.i
 
 _ZZN4absl12lts_2026052612_GLOBAL__N_122Base64UnescapeInternalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbPKcmPT_RKSt5arrayIaLm256EEENKUlPcmE_clESH_m.exit.thread.i.i.i: ; preds = %bb.u, %bb.ar, %bb.ba, %._crit_edge.i.i.i.i.i, %bb.ax, %bb.au, %.loopexit325.i.i.i.i.i, %.split.us.i.i.i.i.i, %bb.ah
-  store i8 0, ptr %i.a, align 1, !tbaa !60
+  store i8 0, ptr %i.a, align 1, !tbaa !61
   %i.iy = getelementptr inbounds nuw i8, ptr %2, i64 8
   br label %_ZN4absl12lts_2026052624StringResizeAndOverwriteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZNS0_12_GLOBAL__N_122Base64UnescapeInternalIS7_EEbPKcmPT_RKSt5arrayIaLm256EEEUlPcmE_EEvRSC_NSC_9size_typeET0_.exit
 
 _ZZN4absl12lts_2026052612_GLOBAL__N_122Base64UnescapeInternalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbPKcmPT_RKSt5arrayIaLm256EEENKUlPcmE_clESH_m.exit.i.i.i: ; preds = %._crit_edge.i.i.i.i.i, %._crit_edge658.i.i.i.i.i
-  store i8 1, ptr %i.a, align 1, !tbaa !60
+  store i8 1, ptr %i.a, align 1, !tbaa !61
   %i.iz = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   %i.ja = load i64, ptr %i.iz, align 8, !tbaa !14 ; 2 uses
   %i.jb = icmp ugt i64 %.6245.i.i.i.i.i, %i.ja
@@ -1251,7 +1251,7 @@ _ZN4absl12lts_2026052624StringResizeAndOverwriteINSt7__cxx1112basic_stringIcSt11
   %i.je = getelementptr inbounds nuw i8, ptr %i.jd, i64 %.0.i14.i.i.i
   store i8 0, ptr %i.je, align 1, !tbaa !17
   call void @llvm.lifetime.end.p0(ptr nonnull %4)
-  %i.jf = load i8, ptr %i.a, align 1, !tbaa !60, !range !61, !noundef !62
+  %i.jf = load i8, ptr %i.a, align 1, !tbaa !61, !range !62, !noundef !63
   %i.jg = trunc nuw i8 %i.jf to i1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #11
   ret i1 %i.jg
@@ -1351,7 +1351,7 @@ bb.e:                                             ; preds = %.noexc9
   %i.am = getelementptr inbounds nuw i8, ptr %.0100111.i.i.i.i.i, i64 4 ; 2 uses
   %i.an = getelementptr inbounds nuw i8, ptr %.098112.i.i.i.i.i, i64 3 ; 3 uses
   %i.ao = icmp ult ptr %i.an, %i.n
-  br i1 %i.ao, label %.lr.ph.i.i.i.i.i, label %.loopexit.i.i.i.i.i, !llvm.loop !63
+  br i1 %i.ao, label %.lr.ph.i.i.i.i.i, label %.loopexit.i.i.i.i.i, !llvm.loop !64
 
 .loopexit.i.i.i.i.i:                              ; preds = %.lr.ph.i.i.i.i.i, %.preheader.i.i.i.i.i, %bb.e
   %.1101.i.i.i.i.i = phi ptr [ %i.e, %bb.e ], [ %i.e, %.preheader.i.i.i.i.i ], [ %i.am, %.lr.ph.i.i.i.i.i ] ; 17 uses
@@ -1597,7 +1597,7 @@ bb.e:                                             ; preds = %.lr.ph.i.i.i.i
   store i8 %i.t, ptr %i.u, align 1, !tbaa !17
   %i.v = add nuw nsw i64 %.0173.i.i.i.i, 1        ; 2 uses
   %exitcond.not.i.i.i.i = icmp eq i64 %i.v, %i.c
-  br i1 %exitcond.not.i.i.i.i, label %"_ZZN4absl12lts_2026052616HexStringToBytesESt17basic_string_viewIcSt11char_traitsIcEEPNSt7__cxx1112basic_stringIcS3_SaIcEEEENK3$_0clEPcm.exit.i.i.i", label %.lr.ph.i.i.i.i, !llvm.loop !64
+  br i1 %exitcond.not.i.i.i.i, label %"_ZZN4absl12lts_2026052616HexStringToBytesESt17basic_string_viewIcSt11char_traitsIcEEPNSt7__cxx1112basic_stringIcS3_SaIcEEEENK3$_0clEPcm.exit.i.i.i", label %.lr.ph.i.i.i.i, !llvm.loop !65
 
 "_ZZN4absl12lts_2026052616HexStringToBytesESt17basic_string_viewIcSt11char_traitsIcEEPNSt7__cxx1112basic_stringIcS3_SaIcEEEENK3$_0clEPcm.exit.i.i.i": ; preds = %bb.e
   %i.w = load i64, ptr %i.b, align 8, !tbaa !14   ; 2 uses
@@ -1807,7 +1807,7 @@ bb.c:                                             ; preds = %bb.a
   %i.ai = add nuw nsw i64 %.08.i.i.i.i.i, 2       ; 2 uses
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %"_ZZN4absl12lts_2026052616HexStringToBytesB5cxx11ESt17basic_string_viewIcSt11char_traitsIcEEENK3$_0clEPcm.exit.i.i.i.loopexit.unr-lcssa", label %.lr.ph.i.i.i.i.i, !llvm.loop !65
+  br i1 %niter.ncmp.1, label %"_ZZN4absl12lts_2026052616HexStringToBytesB5cxx11ESt17basic_string_viewIcSt11char_traitsIcEEENK3$_0clEPcm.exit.i.i.i.loopexit.unr-lcssa", label %.lr.ph.i.i.i.i.i, !llvm.loop !66
 
 "_ZZN4absl12lts_2026052616HexStringToBytesB5cxx11ESt17basic_string_viewIcSt11char_traitsIcEEENK3$_0clEPcm.exit.i.i.i.loopexit.unr-lcssa": ; preds = %.lr.ph.i.i.i.i.i
   %i.aj = and i64 %1, 2
@@ -1919,7 +1919,7 @@ bb.c:                                             ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i.i.prol, i64 2 ; 2 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.prol, !llvm.loop !66
+  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.prol, !llvm.loop !67
 
 .lr.ph.i.i.i.i.i.prol.loopexit:                   ; preds = %.lr.ph.i.i.i.i.i.prol, %.lr.ph.i.i.preheader.i.i.i
   %.012.i.i.i.i.i.unr = phi ptr [ %i.f, %.lr.ph.i.i.preheader.i.i.i ], [ %i.m, %.lr.ph.i.i.i.i.i.prol ]
@@ -1963,7 +1963,7 @@ bb.c:                                             ; preds = %bb.a
   %i.ao = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i.i, i64 4 ; 2 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i.i, i64 8
   %.not.i.i.i.i.i.3 = icmp eq ptr %i.ao, %i.e
-  br i1 %.not.i.i.i.i.i.3, label %"_ZZN4absl12lts_2026052616BytesToHexStringB5cxx11ESt17basic_string_viewIcSt11char_traitsIcEEENK3$_0clEPcm.exit.i.i.i", label %.lr.ph.i.i.i.i.i, !llvm.loop !67
+  br i1 %.not.i.i.i.i.i.3, label %"_ZZN4absl12lts_2026052616BytesToHexStringB5cxx11ESt17basic_string_viewIcSt11char_traitsIcEEENK3$_0clEPcm.exit.i.i.i", label %.lr.ph.i.i.i.i.i, !llvm.loop !68
 
 "_ZZN4absl12lts_2026052616BytesToHexStringB5cxx11ESt17basic_string_viewIcSt11char_traitsIcEEENK3$_0clEPcm.exit.i.i.i": ; preds = %.lr.ph.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i, %.noexc2
   %i.aq = load i64, ptr %i.b, align 8, !tbaa !14  ; 2 uses
@@ -2025,7 +2025,7 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #11
   store i64 %1, ptr %6, align 8, !tbaa !15
   %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store ptr %2, ptr %.sroa.2.0..sroa_idx.i, align 8, !tbaa !68
+  store ptr %2, ptr %.sroa.2.0..sroa_idx.i, align 8, !tbaa !69
   call void @_ZN4absl12lts_202605266StrCatB5cxx11ERKNS0_8AlphaNumES3_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %4, ptr noundef nonnull align 8 dereferenceable(48) %5, ptr noundef nonnull align 8 dereferenceable(48) %6)
   %i.c = load ptr, ptr %3, align 8, !tbaa !16     ; 6 uses
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
@@ -2353,22 +2353,23 @@ attributes #13 = { builtin nounwind }
 !48 = !{!39}
 !49 = distinct !{!49, !21}
 !50 = distinct !{!50, !19}
-!51 = distinct !{null}
+!51 = distinct !{null, null, null}
 !52 = distinct !{!52, !19}
-!53 = distinct !{!53, !21}
-!54 = !{!6, !6, i64 0}
-!55 = distinct !{!55, !19}
+!53 = distinct !{null, null}
+!54 = distinct !{!54, !21}
+!55 = !{!6, !6, i64 0}
 !56 = distinct !{!56, !19}
 !57 = distinct !{!57, !19}
 !58 = distinct !{!58, !19}
-!59 = !{!"bool", !5, i64 0}
-!60 = !{!59, !59, i64 0}
-!61 = !{i8 0, i8 2}
-!62 = !{}
-!63 = distinct !{!63, !19}
+!59 = distinct !{!59, !19}
+!60 = !{!"bool", !5, i64 0}
+!61 = !{!60, !60, i64 0}
+!62 = !{i8 0, i8 2}
+!63 = !{}
 !64 = distinct !{!64, !19}
 !65 = distinct !{!65, !19}
-!66 = distinct !{!66, !21}
-!67 = distinct !{!67, !19}
-!68 = !{!10, !10, i64 0}
+!66 = distinct !{!66, !19}
+!67 = distinct !{!67, !21}
+!68 = distinct !{!68, !19}
+!69 = !{!10, !10, i64 0}
 end_hunk_1

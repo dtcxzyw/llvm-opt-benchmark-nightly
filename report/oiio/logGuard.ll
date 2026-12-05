@@ -52,7 +52,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit: ; preds = %bb.
 }
 
 ; Function Attrs: mustprogress uwtable
-define hidden void @_ZN8LogGuardC2Ev(ptr nofree noundef nonnull writeonly align 4 captures(none) dereferenceable(4) initializes((0, 4)) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 !guid !27 {
+define hidden void @_ZN8LogGuardC2Ev(ptr nofree noundef nonnull writeonly align 4 captures(none) dereferenceable(4) initializes((0, 4)) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 !guid !28 {
 _ZNSt8functionIFvPKcEEC2IPS2_vEEOT_.exit:
   %1 = alloca %"class.std::function", align 8     ; 9 uses
   %i.a = tail call noundef i32 @_ZN16OpenColorIO_v2_515GetLoggingLevelEv()
@@ -63,19 +63,19 @@ _ZNSt8functionIFvPKcEEC2IPS2_vEEOT_.exit:
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
   store ptr @_Z21CustomLoggingFunctionPKc, ptr %1, align 8, !tbaa !23
-  store ptr @_ZNSt17_Function_handlerIFvPKcEPS2_E9_M_invokeERKSt9_Any_dataOS1_, ptr %i.c, align 8, !tbaa !30
-  store ptr @_ZNSt17_Function_handlerIFvPKcEPS2_E10_M_managerERSt9_Any_dataRKS5_St18_Manager_operation, ptr %i.d, align 8, !tbaa !31
+  store ptr @_ZNSt17_Function_handlerIFvPKcEPS2_E9_M_invokeERKSt9_Any_dataOS1_, ptr %i.c, align 8, !tbaa !31
+  store ptr @_ZNSt17_Function_handlerIFvPKcEPS2_E10_M_managerERSt9_Any_dataRKS5_St18_Manager_operation, ptr %i.d, align 8, !tbaa !32
   invoke void @_ZN16OpenColorIO_v2_518SetLoggingFunctionESt8functionIFvPKcEE(ptr noundef nonnull %1)
           to label %bb.a unwind label %bb.d
 
 bb.a:                                             ; preds = %_ZNSt8functionIFvPKcEEC2IPS2_vEEOT_.exit
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !31   ; 2 uses
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !32   ; 2 uses
   %.not.i2 = icmp eq ptr %i.e, null
   br i1 %.not.i2, label %_ZNSt14_Function_baseD2Ev.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.f = invoke noundef zeroext i1 %i.e(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %1, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.c ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.c, !inline_history !27 ; 0 uses
 
 bb.c:                                             ; preds = %bb.b
   %i.g = landingpad { ptr, i32 }
@@ -90,13 +90,13 @@ _ZNSt14_Function_baseD2Ev.exit:                   ; preds = %bb.a, %bb.b
 bb.d:                                             ; preds = %_ZNSt8functionIFvPKcEEC2IPS2_vEEOT_.exit
   %i.i = landingpad { ptr, i32 }
           cleanup
-  %i.j = load ptr, ptr %i.d, align 8, !tbaa !31   ; 2 uses
+  %i.j = load ptr, ptr %i.d, align 8, !tbaa !32   ; 2 uses
   %.not.i3 = icmp eq ptr %i.j, null
   br i1 %.not.i3, label %_ZNSt14_Function_baseD2Ev.exit4, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.k = invoke noundef zeroext i1 %i.j(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %1, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit4 unwind label %bb.f ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit4 unwind label %bb.f, !inline_history !27 ; 0 uses
 
 bb.f:                                             ; preds = %bb.e
   %i.l = landingpad { ptr, i32 }
@@ -118,7 +118,7 @@ declare void @_ZN16OpenColorIO_v2_518SetLoggingFunctionESt8functionIFvPKcEE(ptr 
 declare i32 @__gxx_personality_v0(...)
 
 ; Function Attrs: mustprogress nounwind uwtable
-define hidden void @_ZN8LogGuardD2Ev(ptr nofree noundef nonnull readonly align 4 captures(none) dead_on_return(4) dereferenceable(4) %0) unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !32 {
+define hidden void @_ZN8LogGuardD2Ev(ptr nofree noundef nonnull readonly align 4 captures(none) dead_on_return(4) dereferenceable(4) %0) unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !33 {
 bb.a:
   invoke void @_ZN16OpenColorIO_v2_529ResetToDefaultLoggingFunctionEv()
           to label %bb.b unwind label %bb.d
@@ -145,7 +145,7 @@ bb.d:                                             ; preds = %bb.b, %bb.a
 declare void @_ZN16OpenColorIO_v2_529ResetToDefaultLoggingFunctionEv() local_unnamed_addr #3
 
 ; Function Attrs: noinline noreturn nounwind uwtable
-define linkonce_odr hidden void @__clang_call_terminate(ptr noundef %0) local_unnamed_addr #4 !guid !33 {
+define linkonce_odr hidden void @__clang_call_terminate(ptr noundef %0) local_unnamed_addr #4 !guid !34 {
 bb.a:
   %i.a = tail call ptr @__cxa_begin_catch(ptr %0) #12 ; 0 uses
   tail call void @_ZSt9terminatev() #14
@@ -158,13 +158,13 @@ declare ptr @__cxa_begin_catch(ptr) local_unnamed_addr
 declare void @_ZSt9terminatev() local_unnamed_addr #5
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define hidden noundef nonnull align 8 dereferenceable(32) ptr @_ZNK8LogGuard6outputB5cxx11Ev(ptr nofree noundef nonnull readnone align 4 captures(none) dereferenceable(4) %0) local_unnamed_addr #6 align 2 !guid !34 {
+define hidden noundef nonnull align 8 dereferenceable(32) ptr @_ZNK8LogGuard6outputB5cxx11Ev(ptr nofree noundef nonnull readnone align 4 captures(none) dereferenceable(4) %0) local_unnamed_addr #6 align 2 !guid !35 {
 bb.a:
   ret ptr @_ZL8g_outputB5cxx11
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, argmem: write, inaccessiblemem: none, target_mem: none) uwtable
-define hidden void @_ZN8LogGuard5clearEv(ptr nofree noundef nonnull readnone align 4 captures(none) dereferenceable(4) %0) local_unnamed_addr #7 align 2 personality ptr @__gxx_personality_v0 !guid !35 {
+define hidden void @_ZN8LogGuard5clearEv(ptr nofree noundef nonnull readnone align 4 captures(none) dereferenceable(4) %0) local_unnamed_addr #7 align 2 personality ptr @__gxx_personality_v0 !guid !36 {
 bb.a:
   store i64 0, ptr getelementptr inbounds nuw (i8, ptr @_ZL8g_outputB5cxx11, i64 8), align 8, !tbaa !19
   %i.a = load ptr, ptr @_ZL8g_outputB5cxx11, align 8, !tbaa !24
@@ -173,7 +173,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
-define hidden noundef zeroext i1 @_ZNK8LogGuard5emptyEv(ptr nofree noundef nonnull readnone align 4 captures(none) dereferenceable(4) %0) local_unnamed_addr #8 align 2 !guid !36 {
+define hidden noundef zeroext i1 @_ZNK8LogGuard5emptyEv(ptr nofree noundef nonnull readnone align 4 captures(none) dereferenceable(4) %0) local_unnamed_addr #8 align 2 !guid !37 {
 bb.a:
   %i.a = load i64, ptr getelementptr inbounds nuw (i8, ptr @_ZL8g_outputB5cxx11, i64 8), align 8, !tbaa !19
   %i.b = icmp eq i64 %i.a, 0
@@ -189,16 +189,16 @@ declare i64 @strlen(ptr noundef captures(none)) local_unnamed_addr #9
 declare void @_ZSt20__throw_length_errorPKc(ptr noundef) local_unnamed_addr #10
 
 ; Function Attrs: mustprogress uwtable
-define linkonce_odr hidden void @_ZNSt17_Function_handlerIFvPKcEPS2_E9_M_invokeERKSt9_Any_dataOS1_(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) #2 align 2 !guid !38 {
+define linkonce_odr hidden void @_ZNSt17_Function_handlerIFvPKcEPS2_E9_M_invokeERKSt9_Any_dataOS1_(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) #2 align 2 !guid !39 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !23
-  %i.b = load ptr, ptr %1, align 8, !tbaa !39
-  tail call void %i.a(ptr noundef %i.b), !inline_history !37
+  %i.b = load ptr, ptr %1, align 8, !tbaa !40
+  tail call void %i.a(ptr noundef %i.b), !inline_history !38
   ret void
 }
 
 ; Function Attrs: mustprogress uwtable
-define linkonce_odr hidden noundef zeroext i1 @_ZNSt17_Function_handlerIFvPKcEPS2_E10_M_managerERSt9_Any_dataRKS5_St18_Manager_operation(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(16) %1, i32 noundef %2) #2 align 2 personality ptr @__gxx_personality_v0 !guid !40 {
+define linkonce_odr hidden noundef zeroext i1 @_ZNSt17_Function_handlerIFvPKcEPS2_E10_M_managerERSt9_Any_dataRKS5_St18_Manager_operation(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(16) %1, i32 noundef %2) #2 align 2 personality ptr @__gxx_personality_v0 !guid !41 {
 bb.a:
   switch i32 %2, label %_ZNSt14_Function_base13_Base_managerIPFvPKcEE10_M_managerERSt9_Any_dataRKS6_St18_Manager_operation.exit [
     i32 0, label %_ZNSt14_Function_base13_Base_managerIPFvPKcEE10_M_managerERSt9_Any_dataRKS6_St18_Manager_operation.exit.sink.split
@@ -223,9 +223,9 @@ _ZNSt14_Function_base13_Base_managerIPFvPKcEE10_M_managerERSt9_Any_dataRKS6_St18
 }
 
 ; Function Attrs: nofree nounwind uwtable
-define internal void @_GLOBAL__sub_I_logGuard.cpp() #11 section ".text.startup" personality ptr @__gxx_personality_v0 !guid !41 {
+define internal void @_GLOBAL__sub_I_logGuard.cpp() #11 section ".text.startup" personality ptr @__gxx_personality_v0 !guid !42 {
 bb.a:
-  store ptr getelementptr inbounds nuw (i8, ptr @_ZL8g_outputB5cxx11, i64 16), ptr @_ZL8g_outputB5cxx11, align 8, !tbaa !42
+  store ptr getelementptr inbounds nuw (i8, ptr @_ZL8g_outputB5cxx11, i64 16), ptr @_ZL8g_outputB5cxx11, align 8, !tbaa !43
   store i64 0, ptr getelementptr inbounds nuw (i8, ptr @_ZL8g_outputB5cxx11, i64 8), align 8, !tbaa !19
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZL8g_outputB5cxx11, i64 16), align 8, !tbaa !25
   %i.a = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZL8g_outputB5cxx11, ptr nonnull @__dso_handle) #12 ; 0 uses
@@ -279,20 +279,21 @@ attributes #14 = { noreturn nounwind }
 !24 = !{!18, !15, i64 0}
 !25 = !{!4, !4, i64 0}
 !26 = !{i64 -2920458673762057740}
-!27 = !{i64 -6475740810037140588}
-!28 = !{!"_ZTSSt14_Function_base", !4, i64 0, !14, i64 16}
-!29 = !{!"_ZTSSt8functionIFvPKcEE", !28, i64 0, !14, i64 24}
-!30 = !{!29, !14, i64 24}
-!31 = !{!28, !14, i64 16}
-!32 = !{i64 1238187821824170911}
-!33 = !{i64 1080103601501470593}
-!34 = !{i64 3128655362336831684}
-!35 = !{i64 -3718679282959991640}
-!36 = !{i64 -8547324045165616062}
-!37 = distinct !{null, null}
-!38 = !{i64 -6557008748740492677}
-!39 = !{!15, !15, i64 0}
-!40 = !{i64 -7687506255420968805}
-!41 = !{i64 9171617502187785290}
-!42 = !{!16, !15, i64 0}
+!27 = distinct !{null}
+!28 = !{i64 -6475740810037140588}
+!29 = !{!"_ZTSSt14_Function_base", !4, i64 0, !14, i64 16}
+!30 = !{!"_ZTSSt8functionIFvPKcEE", !29, i64 0, !14, i64 24}
+!31 = !{!30, !14, i64 24}
+!32 = !{!29, !14, i64 16}
+!33 = !{i64 1238187821824170911}
+!34 = !{i64 1080103601501470593}
+!35 = !{i64 3128655362336831684}
+!36 = !{i64 -3718679282959991640}
+!37 = !{i64 -8547324045165616062}
+!38 = distinct !{null, null}
+!39 = !{i64 -6557008748740492677}
+!40 = !{!15, !15, i64 0}
+!41 = !{i64 -7687506255420968805}
+!42 = !{i64 9171617502187785290}
+!43 = !{!16, !15, i64 0}
 end_hunk_0

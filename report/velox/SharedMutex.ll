@@ -202,7 +202,7 @@ bb.r:                                             ; preds = %bb.q
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define void @_ZN5folly4coro15SharedMutexFair13resumeWaitersEPNS1_15LockAwaiterBaseE(ptr nofree noundef readonly captures(address) %0) local_unnamed_addr #1 align 2 personality ptr @__gxx_personality_v0 !guid !73 {
+define void @_ZN5folly4coro15SharedMutexFair13resumeWaitersEPNS1_15LockAwaiterBaseE(ptr nofree noundef readonly captures(address) %0) local_unnamed_addr #1 align 2 personality ptr @__gxx_personality_v0 !guid !74 {
 bb.a:
   br label %_ZN5folly4coro15SharedMutexFair15LockAwaiterBase6resumeEv.exit
 
@@ -218,7 +218,7 @@ bb.b:                                             ; preds = %_ZN5folly4coro15Sha
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !34   ; 2 uses
   %i.e = load ptr, ptr %i.d, align 8
   invoke void %i.e(ptr nonnull %i.d)
-          to label %_ZN5folly4coro15SharedMutexFair15LockAwaiterBase6resumeEv.exit unwind label %bb.c, !llvm.loop !0, !inline_history !1
+          to label %_ZN5folly4coro15SharedMutexFair15LockAwaiterBase6resumeEv.exit unwind label %bb.c, !llvm.loop !0, !inline_history !73
 
 bb.c:                                             ; preds = %bb.b
   %i.f = landingpad { ptr, i32 }
@@ -232,19 +232,19 @@ bb.d:                                             ; preds = %_ZN5folly4coro15Sha
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define void @_ZN5folly4coro15SharedMutexFair13unlock_sharedEv(ptr noundef nonnull align 8 dereferenceable(48) %0) local_unnamed_addr #1 align 2 personality ptr @__gxx_personality_v0 !guid !76 {
+define void @_ZN5folly4coro15SharedMutexFair13unlock_sharedEv(ptr noundef nonnull align 8 dereferenceable(48) %0) local_unnamed_addr #1 align 2 personality ptr @__gxx_personality_v0 !guid !77 {
 bb.a:
   %1 = alloca %"class.folly::LockedPtr", align 8  ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #12
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store ptr %i.a, ptr %1, align 8, !tbaa !19, !alias.scope !77
+  store ptr %i.a, ptr %1, align 8, !tbaa !19, !alias.scope !78
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  store i8 0, ptr %i.b, align 8, !tbaa !20, !alias.scope !77
+  store i8 0, ptr %i.b, align 8, !tbaa !20, !alias.scope !78
   invoke void @_ZNSt11unique_lockIN5folly8SpinLockEE4lockEv(ptr noundef nonnull align 8 dereferenceable(16) %1)
           to label %bb.b unwind label %bb.r
 
 bb.b:                                             ; preds = %bb.a
-  store i8 1, ptr %i.b, align 8, !tbaa !20, !alias.scope !77
+  store i8 1, ptr %i.b, align 8, !tbaa !20, !alias.scope !78
   %i.c = load ptr, ptr %1, align 8, !tbaa !19     ; 3 uses
   %.not.i.i = icmp eq ptr %i.c, null
   %.neg.i.i = select i1 %.not.i.i, i64 0, i64 -40
@@ -394,19 +394,19 @@ bb.r:                                             ; preds = %bb.a
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define void @_ZN5folly4coro15SharedMutexFair14unlock_upgradeEv(ptr noundef nonnull align 8 dereferenceable(48) %0) local_unnamed_addr #1 align 2 personality ptr @__gxx_personality_v0 !guid !80 {
+define void @_ZN5folly4coro15SharedMutexFair14unlock_upgradeEv(ptr noundef nonnull align 8 dereferenceable(48) %0) local_unnamed_addr #1 align 2 personality ptr @__gxx_personality_v0 !guid !81 {
 bb.a:
   %1 = alloca %"class.folly::LockedPtr", align 8  ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #12
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store ptr %i.a, ptr %1, align 8, !tbaa !19, !alias.scope !81
+  store ptr %i.a, ptr %1, align 8, !tbaa !19, !alias.scope !82
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  store i8 0, ptr %i.b, align 8, !tbaa !20, !alias.scope !81
+  store i8 0, ptr %i.b, align 8, !tbaa !20, !alias.scope !82
   invoke void @_ZNSt11unique_lockIN5folly8SpinLockEE4lockEv(ptr noundef nonnull align 8 dereferenceable(16) %1)
           to label %bb.b unwind label %bb.m
 
 bb.b:                                             ; preds = %bb.a
-  store i8 1, ptr %i.b, align 8, !tbaa !20, !alias.scope !81
+  store i8 1, ptr %i.b, align 8, !tbaa !20, !alias.scope !82
   %i.c = load ptr, ptr %1, align 8, !tbaa !19     ; 3 uses
   %.not.i.i = icmp eq ptr %i.c, null
   %.neg.i.i = select i1 %.not.i.i, i64 0, i64 -40
@@ -539,7 +539,7 @@ bb.m:                                             ; preds = %bb.a
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: write, target_mem: none) uwtable
-define noundef ptr @_ZN5folly4coro15SharedMutexFair22scanReadersAndUpgraderEPNS1_15LockAwaiterBaseERNS1_5StateENS1_8LockTypeE(ptr noundef %0, ptr nofree noundef nonnull align 8 captures(none) dereferenceable(40) %1, i8 noundef zeroext %2) local_unnamed_addr #10 align 2 !guid !82 {
+define noundef ptr @_ZN5folly4coro15SharedMutexFair22scanReadersAndUpgraderEPNS1_15LockAwaiterBaseERNS1_5StateENS1_8LockTypeE(ptr noundef %0, ptr nofree noundef nonnull align 8 captures(none) dereferenceable(40) %1, i8 noundef zeroext %2) local_unnamed_addr #10 align 2 !guid !83 {
 bb.a:
   %.promoted = load i64, ptr %1, align 8
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %0) ]
@@ -664,7 +664,7 @@ attributes #15 = { nounwind willreturn memory(none) }
 !llvm.errno.tbaa = !{!14}
 
 !0 = distinct !{!0, !29}
-!1 = distinct !{null}
+!1 = distinct !{ptr @_ZN5folly4coro15SharedMutexFair13resumeWaitersEPNS1_15LockAwaiterBaseE, null, null}
 !2 = distinct !{!2, !29}
 !3 = !{i32 7, !"Dwarf Version", i32 5}
 !4 = !{i32 2, !"Debug Info Version", i32 3}
@@ -736,14 +736,15 @@ attributes #15 = { nounwind willreturn memory(none) }
 !70 = !{i64 -6323667141638282646}
 !71 = !{!69}
 !72 = !{i64 6813980674905590020}
-!73 = !{i64 -2468774402630137642}
-!74 = distinct !{!74, i1 true, !"_ZN5folly16SynchronizedBaseINS_12SynchronizedINS_4coro15SharedMutexFair5StateENS_8SpinLockEEELNS_6detail22SynchronizedMutexLevelE1EE4lockEv"}
-!75 = distinct !{!75, !74, !"_ZN5folly16SynchronizedBaseINS_12SynchronizedINS_4coro15SharedMutexFair5StateENS_8SpinLockEEELNS_6detail22SynchronizedMutexLevelE1EE4lockEv: argument 0"}
-!76 = !{i64 -7537626898260314521}
-!77 = !{!75}
-!78 = distinct !{!78, i1 true, !"_ZN5folly16SynchronizedBaseINS_12SynchronizedINS_4coro15SharedMutexFair5StateENS_8SpinLockEEELNS_6detail22SynchronizedMutexLevelE1EE4lockEv"}
-!79 = distinct !{!79, !78, !"_ZN5folly16SynchronizedBaseINS_12SynchronizedINS_4coro15SharedMutexFair5StateENS_8SpinLockEEELNS_6detail22SynchronizedMutexLevelE1EE4lockEv: argument 0"}
-!80 = !{i64 6000742664782831857}
-!81 = !{!79}
-!82 = !{i64 -1737109654737189543}
+!73 = distinct !{null, null}
+!74 = !{i64 -2468774402630137642}
+!75 = distinct !{!75, i1 true, !"_ZN5folly16SynchronizedBaseINS_12SynchronizedINS_4coro15SharedMutexFair5StateENS_8SpinLockEEELNS_6detail22SynchronizedMutexLevelE1EE4lockEv"}
+!76 = distinct !{!76, !75, !"_ZN5folly16SynchronizedBaseINS_12SynchronizedINS_4coro15SharedMutexFair5StateENS_8SpinLockEEELNS_6detail22SynchronizedMutexLevelE1EE4lockEv: argument 0"}
+!77 = !{i64 -7537626898260314521}
+!78 = !{!76}
+!79 = distinct !{!79, i1 true, !"_ZN5folly16SynchronizedBaseINS_12SynchronizedINS_4coro15SharedMutexFair5StateENS_8SpinLockEEELNS_6detail22SynchronizedMutexLevelE1EE4lockEv"}
+!80 = distinct !{!80, !79, !"_ZN5folly16SynchronizedBaseINS_12SynchronizedINS_4coro15SharedMutexFair5StateENS_8SpinLockEEELNS_6detail22SynchronizedMutexLevelE1EE4lockEv: argument 0"}
+!81 = !{i64 6000742664782831857}
+!82 = !{!80}
+!83 = !{i64 -1737109654737189543}
 end_hunk_0

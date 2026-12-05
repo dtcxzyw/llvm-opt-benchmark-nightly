@@ -205,7 +205,7 @@ bb.a:
   %17 = alloca %class.ref_vector.37, align 8      ; 11 uses
   %18 = alloca %class.ref_vector.37, align 8      ; 7 uses
   %19 = alloca %class.ptr_vector, align 8         ; 16 uses
-  %20 = alloca %class.ptr_vector, align 8         ; 13 uses
+  %20 = alloca %class.ptr_vector, align 8         ; 12 uses
   %21 = alloca %class.obj_ref, align 8            ; 8 uses
   %22 = alloca %class.uint_set, align 8           ; 11 uses
   %23 = alloca %class.ref_vector.37, align 8      ; 7 uses
@@ -608,7 +608,7 @@ bb.aj:                                            ; preds = %bb.ai
   br label %bb.fc, !llvm.loop !137
 
 bb.ak:                                            ; preds = %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE3getEjPS0_.exit.thread.thread, %.thread, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE3getEjPS0_.exit.thread
-  %i.hj = load ptr, ptr %20, align 8, !tbaa !61   ; 4 uses
+  %i.hj = load ptr, ptr %20, align 8, !tbaa !61   ; 5 uses
   %.not.i116 = icmp eq ptr %i.hj, null
   br i1 %.not.i116, label %_ZNK6vectorIP4exprLb0EjE4sizeEv.exit, label %bb.al
 
@@ -641,6 +641,7 @@ _ZNK6vectorIP4exprLb0EjE4sizeEv.exit:             ; preds = %bb.ak, %bb.al
 
 bb.am:                                            ; preds = %._crit_edge.thread, %._crit_edge
   %.042.lcssa685.a = phi i1 [ false, %._crit_edge.thread ], [ %.1, %._crit_edge ]
+  %26 = phi ptr [ %i.hj, %._crit_edge.thread ], [ %i.lu, %._crit_edge ]
   %i.hs = phi ptr [ %i.dy, %._crit_edge.thread ], [ %.pre517, %._crit_edge ] ; 2 uses
   %i.ht = getelementptr inbounds i8, ptr %i.hs, i64 -4
   %i.hu = load i32, ptr %i.ht, align 4, !tbaa !62
@@ -648,6 +649,7 @@ bb.am:                                            ; preds = %._crit_edge.thread,
 
 _ZNK6vectorIP4exprLb0EjE4sizeEv.exit118:          ; preds = %._crit_edge, %bb.am
   %.042.lcssa686 = phi i1 [ %.042.lcssa685.a, %bb.am ], [ %.1, %._crit_edge ]
+  %27 = phi ptr [ %26, %bb.am ], [ %i.lu, %._crit_edge ] ; 3 uses
   %i.hv = phi ptr [ %i.hs, %bb.am ], [ null, %._crit_edge ] ; 2 uses
   %.0.i117 = phi i32 [ %i.hu, %bb.am ], [ 0, %._crit_edge ]
   %i.hw = icmp eq i32 %i.hl, %.0.i117
@@ -962,7 +964,7 @@ _ZN6vectorIP4exprLb0EjE9push_backERKS1_.exit133:  ; preds = %bb.ba, %.noexc132
   br label %bb.bl
 
 bb.bl:                                            ; preds = %_ZN6vectorIP4exprLb0EjE9push_backERKS1_.exit133, %bb.az
-  %i.lu = phi ptr [ %i.js, %bb.az ], [ %i.hx, %_ZN6vectorIP4exprLb0EjE9push_backERKS1_.exit133 ] ; 2 uses
+  %i.lu = phi ptr [ %i.js, %bb.az ], [ %i.hx, %_ZN6vectorIP4exprLb0EjE9push_backERKS1_.exit133 ] ; 4 uses
   %.1 = phi i1 [ %i.jz, %bb.az ], [ %.042465, %_ZN6vectorIP4exprLb0EjE9push_backERKS1_.exit133 ] ; 3 uses
   %i.lv = getelementptr inbounds nuw i8, ptr %.041466, i64 8 ; 2 uses
   %.not64 = icmp eq ptr %i.lv, %i.hq
@@ -979,19 +981,18 @@ bb.bm:                                            ; preds = %_ZNK6vectorIP4exprL
 bb.bn:                                            ; preds = %bb.bm
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #17
   %i.ma = getelementptr inbounds nuw i8, ptr %i.ef, i64 16
-  %26 = load ptr, ptr %i.ma, align 8, !tbaa !82
-  %i.mb = load ptr, ptr %20, align 8, !tbaa !61, !noalias !145 ; 3 uses
-  %i.mc = icmp eq ptr %i.mb, null
+  %i.mb = load ptr, ptr %i.ma, align 8, !tbaa !82
+  %i.mc = icmp eq ptr %27, null
   br i1 %i.mc, label %_ZNK6vectorIP4exprLb0EjE4sizeEv.exit.i134, label %bb.bo
 
 bb.bo:                                            ; preds = %bb.bn
-  %i.md = getelementptr inbounds i8, ptr %i.mb, i64 -4
+  %i.md = getelementptr inbounds i8, ptr %27, i64 -4
   %i.me = load i32, ptr %i.md, align 4, !tbaa !62, !noalias !145
   br label %_ZNK6vectorIP4exprLb0EjE4sizeEv.exit.i134
 
 _ZNK6vectorIP4exprLb0EjE4sizeEv.exit.i134:        ; preds = %bb.bo, %bb.bn
   %.0.i.i135 = phi i32 [ %i.me, %bb.bo ], [ 0, %bb.bn ]
-  invoke void @_ZN11th_rewriter6mk_appEP9func_decljPKP4expr(ptr dead_on_unwind nonnull writable sret(%class.obj_ref) align 8 %21, ptr noundef nonnull align 8 dereferenceable(16) %i.ab, ptr noundef %26, i32 noundef %.0.i.i135, ptr noundef %i.mb)
+  invoke void @_ZN11th_rewriter6mk_appEP9func_decljPKP4expr(ptr dead_on_unwind nonnull writable sret(%class.obj_ref) align 8 %21, ptr noundef nonnull align 8 dereferenceable(16) %i.ab, ptr noundef %i.mb, i32 noundef %.0.i.i135, ptr noundef %27)
           to label %_ZN11th_rewriter6mk_appEP9func_declRK10ptr_vectorI4exprE.exit unwind label %bb.cf
 
 _ZN11th_rewriter6mk_appEP9func_declRK10ptr_vectorI4exprE.exit: ; preds = %_ZNK6vectorIP4exprLb0EjE4sizeEv.exit.i134

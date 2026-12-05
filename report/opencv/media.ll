@@ -202,7 +202,7 @@ _ZNKSt8functionIFvvEEclEv.exit:                   ; preds = %bb.b
 
 bb.c:                                             ; preds = %_ZNKSt8functionIFvvEEclEv.exit
   %i.f = invoke noundef zeroext i1 %.pr(ptr noundef nonnull align 8 dereferenceable(32) %i.a, ptr noundef nonnull align 8 dereferenceable(32) %i.a, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.d ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.d, !inline_history !38 ; 0 uses
 
 bb.d:                                             ; preds = %bb.c
   %i.g = landingpad { ptr, i32 }
@@ -240,7 +240,7 @@ declare void @_ZSt9terminatev() local_unnamed_addr #8
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define void @_ZNK2cv10MediaFrame8IAdapter10blobParamsEv(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.cv::util::any") align 8 captures(none) initializes((0, 8)) %0, ptr nofree nonnull readnone align 8 captures(none) %1) unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  store ptr null, ptr %0, align 8, !tbaa !40
+  store ptr null, ptr %0, align 8, !tbaa !41
   ret void
 }
 
@@ -370,19 +370,19 @@ declare void @_ZdlPvm(ptr noundef, i64 noundef) local_unnamed_addr #15
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden void @_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EEC2IPN2cv10MediaFrame4PrivEEET_(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef %1) unnamed_addr #1 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  store ptr null, ptr %0, align 8, !tbaa !41
+  store ptr null, ptr %0, align 8, !tbaa !42
   %i.a = invoke noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #17
           to label %bb.b unwind label %bb.c       ; 5 uses
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i32 1, ptr %i.b, align 8, !tbaa !42
+  store i32 1, ptr %i.b, align 8, !tbaa !43
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 12
-  store i32 1, ptr %i.c, align 4, !tbaa !43
+  store i32 1, ptr %i.c, align 4, !tbaa !44
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVSt15_Sp_counted_ptrIPN2cv10MediaFrame4PrivELN9__gnu_cxx12_Lock_policyE2EE, i64 16), ptr %i.a, align 8, !tbaa !18
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   store ptr %1, ptr %i.d, align 8, !tbaa !34
-  store ptr %i.a, ptr %0, align 8, !tbaa !41
+  store ptr %i.a, ptr %0, align 8, !tbaa !42
   ret void
 
 bb.c:                                             ; preds = %bb.a
@@ -556,10 +556,11 @@ attributes #21 = { builtin nounwind }
 !35 = !{i64 0, i64 32, !19}
 !36 = !{i64 0, i64 16, !19}
 !37 = distinct !{null}
-!38 = !{!"p1 _ZTSN2cv4util3any6holderE", !9, i64 0}
-!39 = !{!"_ZTSSt10_Head_baseILm0EPN2cv4util3any6holderELb0EE", !38, i64 0}
-!40 = !{!39, !38, i64 0}
-!41 = !{!14, !13, i64 0}
-!42 = !{!32, !6, i64 8}
-!43 = !{!32, !6, i64 12}
+!38 = distinct !{null}
+!39 = !{!"p1 _ZTSN2cv4util3any6holderE", !9, i64 0}
+!40 = !{!"_ZTSSt10_Head_baseILm0EPN2cv4util3any6holderELb0EE", !39, i64 0}
+!41 = !{!40, !39, i64 0}
+!42 = !{!14, !13, i64 0}
+!43 = !{!32, !6, i64 8}
+!44 = !{!32, !6, i64 12}
 end_hunk_0

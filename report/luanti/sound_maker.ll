@@ -202,7 +202,7 @@ _ZN9SoundSpecC2ESt17basic_string_viewIcSt11char_traitsIcEEfbfff.exit.i: ; preds 
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 80
   %i.m = load ptr, ptr %i.l, align 8
   invoke void %i.m(ptr noundef nonnull align 8 dereferenceable(96) %i.d, i32 noundef 0, ptr noundef nonnull align 8 dereferenceable(50) %2)
-          to label %bb.b unwind label %bb.c
+          to label %bb.b unwind label %bb.c, !inline_history !36
 
 bb.b:                                             ; preds = %_ZN9SoundSpecC2ESt17basic_string_viewIcSt11char_traitsIcEEfbfff.exit.i
   %i.n = load ptr, ptr %2, align 8, !tbaa !34     ; 2 uses
@@ -275,14 +275,14 @@ define dso_local void @_ZN10SoundMaker7nodeDugEP7MtEventPv(ptr nofree noundef re
 bb.a:
   %i.a = load ptr, ptr %1, align 8, !tbaa !25     ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !36   ; 2 uses
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !37   ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.e = load i16, ptr %i.d, align 4, !tbaa !39
+  %i.e = load i16, ptr %i.d, align 4, !tbaa !40
   %i.f = zext i16 %i.e to i64                     ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.c, i64 24
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 32
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !42
-  %i.j = load ptr, ptr %i.g, align 8, !tbaa !43   ; 3 uses
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !43
+  %i.j = load ptr, ptr %i.g, align 8, !tbaa !44   ; 3 uses
   %i.k = ptrtoint ptr %i.i to i64
   %i.l = ptrtoint ptr %i.j to i64
   %i.m = sub i64 %i.k, %i.l
@@ -379,10 +379,10 @@ _ZN9SoundSpecC2ESt17basic_string_viewIcSt11char_traitsIcEEfbfff.exit:
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 6 uses
   store ptr %i.c, ptr %2, align 8, !tbaa !29
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #4
-  store i64 21, ptr %i.a, align 8, !tbaa !44
+  store i64 21, ptr %i.a, align 8, !tbaa !45
   %i.d = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(50) %2, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) ; 2 uses
   store ptr %i.d, ptr %2, align 8, !tbaa !34
-  %i.e = load i64, ptr %i.a, align 8, !tbaa !44   ; 3 uses
+  %i.e = load i64, ptr %i.a, align 8, !tbaa !45   ; 3 uses
   store i64 %i.e, ptr %i.c, align 8, !tbaa !30
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(21) %i.d, ptr noundef nonnull align 1 dereferenceable(21) @.str.2, i64 21, i1 false)
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -557,13 +557,14 @@ attributes #5 = { builtin nounwind }
 !33 = !{!18, !13, i64 49}
 !34 = !{!17, !14, i64 0}
 !35 = !{ptr @_ZN10SoundMaker14playPlayerStepEv}
-!36 = !{!19, !11, i64 8}
-!37 = !{!"short", !5, i64 0}
-!38 = !{!"_ZTS7MapNode", !37, i64 0, !5, i64 2, !5, i64 3}
-!39 = !{!38, !37, i64 0}
-!40 = !{!"p1 _ZTS15ContentFeatures", !9, i64 0}
-!41 = !{!"_ZTSNSt12_Vector_baseI15ContentFeaturesSaIS0_EE17_Vector_impl_dataE", !40, i64 0, !40, i64 8, !40, i64 16}
-!42 = !{!41, !40, i64 8}
-!43 = !{!41, !40, i64 0}
-!44 = !{!16, !16, i64 0}
+!36 = !{ptr @_ZN10SoundMaker14playPlayerJumpEv}
+!37 = !{!19, !11, i64 8}
+!38 = !{!"short", !5, i64 0}
+!39 = !{!"_ZTS7MapNode", !38, i64 0, !5, i64 2, !5, i64 3}
+!40 = !{!39, !38, i64 0}
+!41 = !{!"p1 _ZTS15ContentFeatures", !9, i64 0}
+!42 = !{!"_ZTSNSt12_Vector_baseI15ContentFeaturesSaIS0_EE17_Vector_impl_dataE", !41, i64 0, !41, i64 8, !41, i64 16}
+!43 = !{!42, !41, i64 8}
+!44 = !{!42, !41, i64 0}
+!45 = !{!16, !16, i64 0}
 end_hunk_0

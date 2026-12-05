@@ -205,7 +205,7 @@ bb.v:                                             ; preds = %bb.u
 
 _ZN5draco28MaxPredictionDegreeTraverserINS_11CornerTableENS_36MeshAttributeIndicesEncodingObserverIS1_EEE23PopNextCornerToTraverseEv.exit: ; preds = %bb.u
   %i.dp = getelementptr inbounds nuw i8, ptr %i.dk, i64 8
-  %i.dq = trunc nsw i64 %indvars.iv.i to i32
+  %i.dq = trunc nsw i64 %indvars.iv.i to i32      ; 2 uses
   %i.dr = getelementptr inbounds i8, ptr %i.dn, i64 -4 ; 2 uses
   %i.ds = load i32, ptr %i.dr, align 4, !tbaa !288, !noalias !1139 ; 4 uses
   store ptr %i.dr, ptr %i.dp, align 8, !tbaa !210, !noalias !1139
@@ -226,7 +226,7 @@ _ZNK5draco13TraverserBaseINS_11CornerTableENS_36MeshAttributeIndicesEncodingObse
   %i.ea = load i64, ptr %i.dw, align 8, !tbaa !152
   %i.eb = and i64 %i.ea, %i.dz
   %.not197 = icmp eq i64 %i.eb, 0
-  br i1 %.not197, label %.preheader, label %.thread188thread-pre-split, !llvm.loop !1109
+  br i1 %.not197, label %.preheader, label %.thread188, !llvm.loop !1109
 
 .preheader:                                       ; preds = %_ZNK5draco13TraverserBaseINS_11CornerTableENS_36MeshAttributeIndicesEncodingObserverIS1_EEE13IsFaceVisitedENS_9IndexTypeIjNS_19FaceIndex_tag_type_EEE.exit, %_ZN5draco28MaxPredictionDegreeTraverserINS_11CornerTableENS_36MeshAttributeIndicesEncodingObserverIS1_EEE25AddCornerToTraversalStackENS_9IndexTypeIjNS_21CornerIndex_tag_type_EEEi.exit
   %i.ec = phi ptr [ %.pre222, %_ZN5draco28MaxPredictionDegreeTraverserINS_11CornerTableENS_36MeshAttributeIndicesEncodingObserverIS1_EEE25AddCornerToTraversalStackENS_9IndexTypeIjNS_21CornerIndex_tag_type_EEEi.exit ], [ %i.du, %_ZNK5draco13TraverserBaseINS_11CornerTableENS_36MeshAttributeIndicesEncodingObserverIS1_EEE13IsFaceVisitedENS_9IndexTypeIjNS_19FaceIndex_tag_type_EEE.exit ]
@@ -567,7 +567,7 @@ bb.am:                                            ; preds = %_ZNK5draco11CornerT
 
 _ZN5draco28MaxPredictionDegreeTraverserINS_11CornerTableENS_36MeshAttributeIndicesEncodingObserverIS1_EEE15ComputePriorityENS_9IndexTypeIjNS_21CornerIndex_tag_type_EEE.exit58: ; preds = %_ZNK5draco11CornerTable6VertexENS_9IndexTypeIjNS_21CornerIndex_tag_type_EEE.exit.i52, %bb.am
   %.0.i56 = phi i32 [ 0, %_ZNK5draco11CornerTable6VertexENS_9IndexTypeIjNS_21CornerIndex_tag_type_EEE.exit.i52 ], [ %i.jq, %bb.am ] ; 5 uses
-  %i.jr = load i32, ptr %i.ar, align 8, !tbaa !245
+  %i.jr = load i32, ptr %i.ar, align 8, !tbaa !245 ; 3 uses
   %.not14 = icmp sgt i32 %.0.i56, %i.jr
   br i1 %.not14, label %bb.an, label %_ZN5draco28MaxPredictionDegreeTraverserINS_11CornerTableENS_36MeshAttributeIndicesEncodingObserverIS1_EEE15ComputePriorityENS_9IndexTypeIjNS_21CornerIndex_tag_type_EEE.exit58._ZN5draco28MaxPredictionDegreeTraverserINS_11CornerTableENS_36MeshAttributeIndicesEncodingObserverIS1_EEE25AddCornerToTraversalStackENS_9IndexTypeIjNS_21CornerIndex_tag_type_EEEi.exit_crit_edge
 
@@ -680,9 +680,11 @@ _ZSt34__uninitialized_move_if_noexcept_aIPN5draco9IndexTypeIjNS0_21CornerIndex_t
 
 bb.ar:                                            ; preds = %_ZSt34__uninitialized_move_if_noexcept_aIPN5draco9IndexTypeIjNS0_21CornerIndex_tag_type_EEES4_SaIS3_EET0_T_S7_S6_RT1_.exit34.i.i.i69
   call void @_ZdlPvm(ptr noundef nonnull %i.jz, i64 noundef %i.kc) #18
+  %.pre225.pre = load i32, ptr %i.ar, align 8, !tbaa !245
   br label %_ZNSt6vectorIN5draco9IndexTypeIjNS0_21CornerIndex_tag_type_EEESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i.i72
 
 _ZNSt6vectorIN5draco9IndexTypeIjNS0_21CornerIndex_tag_type_EEESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i.i72: ; preds = %bb.ar, %_ZSt34__uninitialized_move_if_noexcept_aIPN5draco9IndexTypeIjNS0_21CornerIndex_tag_type_EEES4_SaIS3_EET0_T_S7_S6_RT1_.exit34.i.i.i69
+  %.pre225 = phi i32 [ %.pre225.pre, %bb.ar ], [ %i.jr, %_ZSt34__uninitialized_move_if_noexcept_aIPN5draco9IndexTypeIjNS0_21CornerIndex_tag_type_EEES4_SaIS3_EET0_T_S7_S6_RT1_.exit34.i.i.i69 ]
   store ptr %i.kk, ptr %i.jt, align 8, !tbaa !126
   store ptr %i.lc, ptr %i.ju, align 8, !tbaa !210
   %i.ld = getelementptr inbounds nuw [4 x i8], ptr %i.kk, i64 %i.ki
@@ -690,7 +692,7 @@ _ZNSt6vectorIN5draco9IndexTypeIjNS0_21CornerIndex_tag_type_EEESaIS3_EE17_M_reall
   br label %_ZNSt6vectorIN5draco9IndexTypeIjNS0_21CornerIndex_tag_type_EEESaIS3_EE9push_backERKS3_.exit.i60
 
 _ZNSt6vectorIN5draco9IndexTypeIjNS0_21CornerIndex_tag_type_EEESaIS3_EE9push_backERKS3_.exit.i60: ; preds = %_ZNSt6vectorIN5draco9IndexTypeIjNS0_21CornerIndex_tag_type_EEESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i.i72, %bb.ao
-  %10 = load i32, ptr %i.ar, align 8, !tbaa !245  ; 2 uses
+  %10 = phi i32 [ %.pre225, %_ZNSt6vectorIN5draco9IndexTypeIjNS0_21CornerIndex_tag_type_EEESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i.i72 ], [ %i.jr, %bb.ao ] ; 2 uses
   %i.le = icmp slt i32 %.0.i56, %10
   br i1 %i.le, label %bb.as, label %.thread188
 
@@ -704,12 +706,12 @@ _ZN5draco28MaxPredictionDegreeTraverserINS_11CornerTableENS_36MeshAttributeIndic
   store i32 %storemerge, ptr %1, align 4, !tbaa !288
   br label %.preheader
 
-.thread188thread-pre-split:                       ; preds = %_ZNK5draco13TraverserBaseINS_11CornerTableENS_36MeshAttributeIndicesEncodingObserverIS1_EEE13IsFaceVisitedENS_9IndexTypeIjNS_19FaceIndex_tag_type_EEE.exit45.thread, %_ZN5draco28MaxPredictionDegreeTraverserINS_11CornerTableENS_36MeshAttributeIndicesEncodingObserverIS1_EEE25AddCornerToTraversalStackENS_9IndexTypeIjNS_21CornerIndex_tag_type_EEEi.exit.thread, %_ZNK5draco13TraverserBaseINS_11CornerTableENS_36MeshAttributeIndicesEncodingObserverIS1_EEE13IsFaceVisitedENS_9IndexTypeIjNS_19FaceIndex_tag_type_EEE.exit48.thread, %bb.ak, %bb.y, %_ZNK5draco13TraverserBaseINS_11CornerTableENS_36MeshAttributeIndicesEncodingObserverIS1_EEE13IsFaceVisitedENS_9IndexTypeIjNS_19FaceIndex_tag_type_EEE.exit
+.thread188thread-pre-split:                       ; preds = %_ZNK5draco13TraverserBaseINS_11CornerTableENS_36MeshAttributeIndicesEncodingObserverIS1_EEE13IsFaceVisitedENS_9IndexTypeIjNS_19FaceIndex_tag_type_EEE.exit45.thread, %_ZN5draco28MaxPredictionDegreeTraverserINS_11CornerTableENS_36MeshAttributeIndicesEncodingObserverIS1_EEE25AddCornerToTraversalStackENS_9IndexTypeIjNS_21CornerIndex_tag_type_EEEi.exit.thread, %_ZNK5draco13TraverserBaseINS_11CornerTableENS_36MeshAttributeIndicesEncodingObserverIS1_EEE13IsFaceVisitedENS_9IndexTypeIjNS_19FaceIndex_tag_type_EEE.exit48.thread, %bb.ak, %bb.y
   %.pr = load i32, ptr %i.ar, align 8, !tbaa !245, !noalias !1139
   br label %.thread188
 
-.thread188:                                       ; preds = %.thread188thread-pre-split, %_ZNSt6vectorIN5draco9IndexTypeIjNS0_21CornerIndex_tag_type_EEESaIS3_EE9push_backERKS3_.exit.i60, %bb.as
-  %11 = phi i32 [ %.pr, %.thread188thread-pre-split ], [ %10, %_ZNSt6vectorIN5draco9IndexTypeIjNS0_21CornerIndex_tag_type_EEESaIS3_EE9push_backERKS3_.exit.i60 ], [ %.0.i56, %bb.as ] ; 2 uses
+.thread188:                                       ; preds = %.thread188thread-pre-split, %_ZNSt6vectorIN5draco9IndexTypeIjNS0_21CornerIndex_tag_type_EEESaIS3_EE9push_backERKS3_.exit.i60, %bb.as, %_ZNK5draco13TraverserBaseINS_11CornerTableENS_36MeshAttributeIndicesEncodingObserverIS1_EEE13IsFaceVisitedENS_9IndexTypeIjNS_19FaceIndex_tag_type_EEE.exit
+  %11 = phi i32 [ %.pr, %.thread188thread-pre-split ], [ %10, %_ZNSt6vectorIN5draco9IndexTypeIjNS0_21CornerIndex_tag_type_EEESaIS3_EE9push_backERKS3_.exit.i60 ], [ %.0.i56, %bb.as ], [ %i.dq, %_ZNK5draco13TraverserBaseINS_11CornerTableENS_36MeshAttributeIndicesEncodingObserverIS1_EEE13IsFaceVisitedENS_9IndexTypeIjNS_19FaceIndex_tag_type_EEE.exit ] ; 2 uses
   %i.lf = icmp slt i32 %11, 3
   br i1 %i.lf, label %.lr.ph.i, label %.loopexit
 

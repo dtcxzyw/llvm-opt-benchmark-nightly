@@ -204,12 +204,12 @@ bb.cg:                                            ; preds = %.noexc
   call void @llvm.assume(i1 %i.kx)
   %i.ky = getelementptr inbounds nuw i8, ptr %7, i64 64 ; 2 uses
   %i.kz = load ptr, ptr %i.ky, align 8, !tbaa !124
-  %i.la = load ptr, ptr %i.kv, align 8, !tbaa !46
+  %i.la = load ptr, ptr %i.kv, align 8, !tbaa !46 ; 3 uses
   %i.lb = ptrtoint ptr %i.kz to i64
   %i.lc = ptrtoint ptr %i.la to i64
   %i.ld = sub i64 %i.lb, %i.lc
   %i.le = lshr exact i64 %i.ld, 4
-  %i.lf = trunc i64 %i.le to i32
+  %i.lf = trunc i64 %i.le to i32                  ; 3 uses
   %.not.i45 = icmp eq i32 %i.kw, %i.lf
   br i1 %.not.i45, label %bb.ci, label %.invoke.i46
 
@@ -302,21 +302,23 @@ bb.co:                                            ; preds = %bb.cn
 
 bb.cp:                                            ; preds = %bb.cn
   %i.mj = atomicrmw volatile add ptr %i.mf, i32 1 acq_rel, align 4 ; 0 uses
+  %.pre = load ptr, ptr %i.kv, align 8, !tbaa !46, !noalias !127 ; 2 uses
+  %.pre144 = load ptr, ptr %i.ky, align 8, !tbaa !124, !noalias !127
+  %.pre145 = ptrtoint ptr %.pre144 to i64
+  %.pre146 = ptrtoint ptr %.pre to i64
+  %.pre148 = sub i64 %.pre145, %.pre146
+  %.pre150 = lshr exact i64 %.pre148, 4
+  %.pre152 = trunc i64 %.pre150 to i32
   br label %bb.cq
 
 bb.cq:                                            ; preds = %bb.cp, %bb.co, %.loopexit
+  %.pre-phi153 = phi i32 [ %.pre152, %bb.cp ], [ %i.lf, %bb.co ], [ %i.lf, %.loopexit ] ; 2 uses
+  %11 = phi ptr [ %.pre, %bb.cp ], [ %i.la, %bb.co ], [ %i.la, %.loopexit ]
   call void @llvm.experimental.noalias.scope.decl(metadata !127)
   %.sroa.010.0.copyload.i = load i64, ptr %7, align 8, !tbaa !42, !noalias !127
   %.sroa.08.0.copyload.i54 = load ptr, ptr %i.kt, align 8, !tbaa !121, !noalias !127
   %.sroa.29.0.copyload.i56 = load i32, ptr %.sroa.4.0..sroa_idx.i, align 8, !tbaa !42, !noalias !127
-  %11 = load ptr, ptr %i.kv, align 8, !tbaa !46, !noalias !127 ; 2 uses
-  %12 = load ptr, ptr %i.ky, align 8, !tbaa !124, !noalias !127
-  %13 = ptrtoint ptr %12 to i64
-  %14 = ptrtoint ptr %11 to i64
-  %15 = sub i64 %13, %14
-  %16 = lshr exact i64 %15, 4
-  %17 = trunc i64 %16 to i32                      ; 2 uses
-  %i.mk = icmp sgt i32 %17, -1
+  %i.mk = icmp sgt i32 %.pre-phi153, -1
   call void @llvm.assume(i1 %i.mk)
   %i.ml = load ptr, ptr %i.ks, align 8, !tbaa !50, !noalias !127 ; 2 uses
   %i.mm = getelementptr inbounds nuw i8, ptr %7, i64 16
@@ -337,7 +339,7 @@ bb.cq:                                            ; preds = %bb.cp, %bb.co, %.lo
   %i.mv = getelementptr inbounds nuw i8, ptr %10, i64 24
   store ptr %11, ptr %i.mv, align 8, !tbaa !129, !alias.scope !127
   %.sroa.2.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %10, i64 32
-  store i32 %17, ptr %.sroa.2.0..sroa_idx.i.i, align 8, !tbaa !42, !alias.scope !127
+  store i32 %.pre-phi153, ptr %.sroa.2.0..sroa_idx.i.i, align 8, !tbaa !42, !alias.scope !127
   %i.mw = getelementptr inbounds nuw i8, ptr %10, i64 40
   store ptr %i.ml, ptr %i.mw, align 8, !tbaa !130, !alias.scope !127
   %.sroa.4.0..sroa_idx.i58 = getelementptr inbounds nuw i8, ptr %10, i64 48

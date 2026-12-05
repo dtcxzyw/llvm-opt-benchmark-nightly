@@ -204,7 +204,7 @@ _ZN6hermes2vm15HandleRootOwner10makeHandleENS0_11HermesValueE.exit.i: ; preds = 
   br i1 %i.ou, label %bb.cb, label %_ZN6hermes9microtask17performCheckpointERNS_2vm7RuntimeE.exit, !prof !425, !llvm.loop !139
 
 _ZN6hermes9microtask17performCheckpointERNS_2vm7RuntimeE.exit: ; preds = %_ZN6hermes2vm15HandleRootOwner10makeHandleENS0_11HermesValueE.exit.i, %bb.ca, %.preheader.i
-  %i.ov = load ptr, ptr %9, align 8, !tbaa !426
+  %i.ov = load ptr, ptr %9, align 8, !tbaa !426   ; 2 uses
   %i.ow = icmp eq ptr %i.ov, %9
   br i1 %i.ow, label %.loopexit, label %bb.ce
 
@@ -227,16 +227,17 @@ bb.cf:                                            ; preds = %bb.ce
 
 bb.cg:                                            ; preds = %bb.ce
   %i.pg = call noundef ptr @_ZN6hermes2vm7GCScope15_newChunkAndPHVENS0_11HermesValueE(ptr noundef nonnull align 8 dereferenceable(212) %i.oz, i64 -281474976710656) #22
+  %.pre138 = load ptr, ptr %9, align 8, !tbaa !426, !noalias !427
   br label %_ZN6hermes2vm13MutableHandleINS0_8CallableEEC2ERNS0_15HandleRootOwnerEPS2_.exit
 
 _ZN6hermes2vm13MutableHandleINS0_8CallableEEC2ERNS0_15HandleRootOwnerEPS2_.exit: ; preds = %bb.cf, %bb.cg
-  %.0.i.i.i.i.i.i77.a = phi ptr [ %i.pb, %bb.cf ], [ %i.pg, %bb.cg ] ; 2 uses
-  %14 = load ptr, ptr %9, align 8, !tbaa !426, !noalias !427 ; 2 uses
-  %i.ph = icmp eq ptr %14, %9
+  %.0.i.i.i.i.i.i77.a = phi ptr [ %i.ov, %bb.cf ], [ %.pre138, %bb.cg ] ; 2 uses
+  %.0.i.i.i.i.i.i77 = phi ptr [ %i.pb, %bb.cf ], [ %i.pg, %bb.cg ] ; 2 uses
+  %i.ph = icmp eq ptr %.0.i.i.i.i.i.i77.a, %9
   br i1 %i.ph, label %.loopexit, label %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZN6hermes2vm13MutableHandleINS0_8CallableEEC2ERNS0_15HandleRootOwnerEPS2_.exit, %_ZN6hermes18ConsoleHostContext11dequeueTaskEv.exit
-  %i.pi = phi ptr [ %i.rk, %_ZN6hermes18ConsoleHostContext11dequeueTaskEv.exit ], [ %14, %_ZN6hermes2vm13MutableHandleINS0_8CallableEEC2ERNS0_15HandleRootOwnerEPS2_.exit ] ; 2 uses
+  %i.pi = phi ptr [ %i.rk, %_ZN6hermes18ConsoleHostContext11dequeueTaskEv.exit ], [ %.0.i.i.i.i.i.i77.a, %_ZN6hermes2vm13MutableHandleINS0_8CallableEEC2ERNS0_15HandleRootOwnerEPS2_.exit ] ; 2 uses
   %.145135 = phi i1 [ %.246, %_ZN6hermes18ConsoleHostContext11dequeueTaskEv.exit ], [ %i.nc, %_ZN6hermes2vm13MutableHandleINS0_8CallableEEC2ERNS0_15HandleRootOwnerEPS2_.exit ]
   %i.pj = getelementptr inbounds nuw i8, ptr %i.pi, i64 16
   %i.pk = getelementptr inbounds nuw i8, ptr %i.pi, i64 24
@@ -245,9 +246,9 @@ _ZN6hermes2vm13MutableHandleINS0_8CallableEEC2ERNS0_15HandleRootOwnerEPS2_.exit:
   call void @_ZN6hermes18ConsoleHostContext9clearTaskEj(ptr noundef nonnull align 8 dereferenceable(84) %9, i32 noundef %i.pm), !noalias !427
   %i.pn = ptrtoint ptr %i.pl to i64
   %i.po = or i64 %i.pn, -281474976710656
-  store i64 %i.po, ptr %.0.i.i.i.i.i.i77.a, align 8, !tbaa !197
+  store i64 %i.po, ptr %.0.i.i.i.i.i.i77, align 8, !tbaa !197
   %i.pp = load ptr, ptr %7, align 8, !tbaa !148
-  %i.pq = call { i32, i64 } @_ZN6hermes2vm8Callable12executeCall0ENS0_6HandleIS1_EERNS0_7RuntimeENS2_INS0_11HermesValueEEEb(ptr nonnull %.0.i.i.i.i.i.i77.a, ptr noundef nonnull align 8 dereferenceable(9816) %i.pp, ptr nonnull @_ZN6hermes2vm15HandleRootOwner15undefinedValue_E, i1 noundef zeroext false) #22
+  %i.pq = call { i32, i64 } @_ZN6hermes2vm8Callable12executeCall0ENS0_6HandleIS1_EERNS0_7RuntimeENS2_INS0_11HermesValueEEEb(ptr nonnull %.0.i.i.i.i.i.i77, ptr noundef nonnull align 8 dereferenceable(9816) %i.pp, ptr nonnull @_ZN6hermes2vm15HandleRootOwner15undefinedValue_E, i1 noundef zeroext false) #22
   %i.pr = extractvalue { i32, i64 } %i.pq, 0
   %i.ps = icmp eq i32 %i.pr, 0
   br i1 %i.ps, label %bb.ch, label %bb.cm, !prof !85

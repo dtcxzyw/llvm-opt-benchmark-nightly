@@ -100,7 +100,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.f = invoke noundef zeroext i1 %i.e(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %1, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.d ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit unwind label %bb.d, !inline_history !30 ; 0 uses
 
 bb.d:                                             ; preds = %bb.c
   %i.g = landingpad { ptr, i32 }
@@ -121,7 +121,7 @@ bb.e:                                             ; preds = %bb.a
 
 bb.f:                                             ; preds = %bb.e
   %i.k = invoke noundef zeroext i1 %i.j(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %1, i32 noundef 3)
-          to label %_ZNSt14_Function_baseD2Ev.exit4 unwind label %bb.g ; 0 uses
+          to label %_ZNSt14_Function_baseD2Ev.exit4 unwind label %bb.g, !inline_history !30 ; 0 uses
 
 bb.g:                                             ; preds = %bb.f
   %i.l = landingpad { ptr, i32 }
@@ -137,7 +137,7 @@ _ZNSt14_Function_baseD2Ev.exit4:                  ; preds = %bb.e, %bb.f
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr dso_local void @_ZNK8DfgGraph13forEachVertexESt8functionIFvRK9DfgVertexEE(ptr noundef nonnull align 8 dereferenceable(144) %0, ptr noundef align 8 %1) local_unnamed_addr #3 comdat align 2 {
 bb.a:
-  %.sroa.040.048 = load ptr, ptr %0, align 8, !tbaa !32 ; 2 uses
+  %.sroa.040.048 = load ptr, ptr %0, align 8, !tbaa !33 ; 2 uses
   %.not49 = icmp eq ptr %.sroa.040.048, null
   br i1 %.not49, label %._crit_edge, label %.lr.ph
 
@@ -148,7 +148,7 @@ bb.a:
 
 ._crit_edge:                                      ; preds = %_ZNKSt8functionIFvRK9DfgVertexEEclES2_.exit, %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %.sroa.034.051 = load ptr, ptr %i.c, align 8, !tbaa !32 ; 2 uses
+  %.sroa.034.051 = load ptr, ptr %i.c, align 8, !tbaa !33 ; 2 uses
   %.not4552 = icmp eq ptr %.sroa.034.051, null
   br i1 %.not4552, label %._crit_edge56, label %.lr.ph55
 
@@ -160,7 +160,7 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph, %_ZNKSt8functionIFvRK9DfgVertexEEclES2_.exit
   %.sroa.040.050 = phi ptr [ %.sroa.040.048, %.lr.ph ], [ %.sroa.040.0, %_ZNKSt8functionIFvRK9DfgVertexEEclES2_.exit ] ; 3 uses
   %i.f = getelementptr inbounds nuw i8, ptr %.sroa.040.050, i64 8 ; 2 uses
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !34   ; 2 uses
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !35   ; 2 uses
   %.not.i = icmp eq ptr %i.g, null
   %i.h = select i1 %.not.i, ptr %.sroa.040.050, ptr %i.g
   tail call void @llvm.prefetch.p0(ptr nonnull %i.h, i32 1, i32 3, i32 1)
@@ -174,14 +174,14 @@ bb.c:                                             ; preds = %bb.b
 
 _ZNKSt8functionIFvRK9DfgVertexEEclES2_.exit:      ; preds = %bb.b
   %i.j = load ptr, ptr %i.b, align 8, !tbaa !24
-  tail call void %i.j(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(96) %.sroa.040.050), !inline_history !30
-  %.sroa.040.0 = load ptr, ptr %i.f, align 8, !tbaa !32 ; 2 uses
+  tail call void %i.j(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(96) %.sroa.040.050), !inline_history !31
+  %.sroa.040.0 = load ptr, ptr %i.f, align 8, !tbaa !33 ; 2 uses
   %.not = icmp eq ptr %.sroa.040.0, null
   br i1 %.not, label %._crit_edge, label %bb.b
 
 ._crit_edge56:                                    ; preds = %_ZNKSt8functionIFvRK9DfgVertexEEclES2_.exit17, %._crit_edge
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %.sroa.028.057 = load ptr, ptr %i.k, align 8, !tbaa !32 ; 2 uses
+  %.sroa.028.057 = load ptr, ptr %i.k, align 8, !tbaa !33 ; 2 uses
   %.not4658 = icmp eq ptr %.sroa.028.057, null
   br i1 %.not4658, label %._crit_edge62, label %.lr.ph61
 
@@ -193,7 +193,7 @@ _ZNKSt8functionIFvRK9DfgVertexEEclES2_.exit:      ; preds = %bb.b
 bb.d:                                             ; preds = %.lr.ph55, %_ZNKSt8functionIFvRK9DfgVertexEEclES2_.exit17
   %.sroa.034.053 = phi ptr [ %.sroa.034.051, %.lr.ph55 ], [ %.sroa.034.0, %_ZNKSt8functionIFvRK9DfgVertexEEclES2_.exit17 ] ; 3 uses
   %i.n = getelementptr inbounds nuw i8, ptr %.sroa.034.053, i64 8 ; 2 uses
-  %i.o = load ptr, ptr %i.n, align 8, !tbaa !34   ; 2 uses
+  %i.o = load ptr, ptr %i.n, align 8, !tbaa !35   ; 2 uses
   %.not.i13 = icmp eq ptr %i.o, null
   %i.p = select i1 %.not.i13, ptr %.sroa.034.053, ptr %i.o
   tail call void @llvm.prefetch.p0(ptr nonnull %i.p, i32 1, i32 3, i32 1)
@@ -207,14 +207,14 @@ bb.e:                                             ; preds = %bb.d
 
 _ZNKSt8functionIFvRK9DfgVertexEEclES2_.exit17:    ; preds = %bb.d
   %i.r = load ptr, ptr %i.e, align 8, !tbaa !24
-  tail call void %i.r(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(96) %.sroa.034.053), !inline_history !30
-  %.sroa.034.0 = load ptr, ptr %i.n, align 8, !tbaa !32 ; 2 uses
+  tail call void %i.r(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(96) %.sroa.034.053), !inline_history !31
+  %.sroa.034.0 = load ptr, ptr %i.n, align 8, !tbaa !33 ; 2 uses
   %.not45 = icmp eq ptr %.sroa.034.0, null
   br i1 %.not45, label %._crit_edge56, label %bb.d
 
 ._crit_edge62:                                    ; preds = %_ZNKSt8functionIFvRK9DfgVertexEEclES2_.exit19, %._crit_edge56
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %.sroa.022.063 = load ptr, ptr %i.s, align 8, !tbaa !32 ; 2 uses
+  %.sroa.022.063 = load ptr, ptr %i.s, align 8, !tbaa !33 ; 2 uses
   %.not4764 = icmp eq ptr %.sroa.022.063, null
   br i1 %.not4764, label %._crit_edge68, label %.lr.ph67
 
@@ -226,7 +226,7 @@ _ZNKSt8functionIFvRK9DfgVertexEEclES2_.exit17:    ; preds = %bb.d
 bb.f:                                             ; preds = %.lr.ph61, %_ZNKSt8functionIFvRK9DfgVertexEEclES2_.exit19
   %.sroa.028.059 = phi ptr [ %.sroa.028.057, %.lr.ph61 ], [ %.sroa.028.0, %_ZNKSt8functionIFvRK9DfgVertexEEclES2_.exit19 ] ; 3 uses
   %i.v = getelementptr inbounds nuw i8, ptr %.sroa.028.059, i64 8 ; 2 uses
-  %i.w = load ptr, ptr %i.v, align 8, !tbaa !34   ; 2 uses
+  %i.w = load ptr, ptr %i.v, align 8, !tbaa !35   ; 2 uses
   %.not.i14 = icmp eq ptr %i.w, null
   %i.x = select i1 %.not.i14, ptr %.sroa.028.059, ptr %i.w
   tail call void @llvm.prefetch.p0(ptr nonnull %i.x, i32 1, i32 3, i32 1)
@@ -240,8 +240,8 @@ bb.g:                                             ; preds = %bb.f
 
 _ZNKSt8functionIFvRK9DfgVertexEEclES2_.exit19:    ; preds = %bb.f
   %i.z = load ptr, ptr %i.m, align 8, !tbaa !24
-  tail call void %i.z(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(96) %.sroa.028.059), !inline_history !30
-  %.sroa.028.0 = load ptr, ptr %i.v, align 8, !tbaa !32 ; 2 uses
+  tail call void %i.z(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(96) %.sroa.028.059), !inline_history !31
+  %.sroa.028.0 = load ptr, ptr %i.v, align 8, !tbaa !33 ; 2 uses
   %.not46 = icmp eq ptr %.sroa.028.0, null
   br i1 %.not46, label %._crit_edge62, label %bb.f
 
@@ -251,7 +251,7 @@ _ZNKSt8functionIFvRK9DfgVertexEEclES2_.exit19:    ; preds = %bb.f
 bb.h:                                             ; preds = %.lr.ph67, %_ZNKSt8functionIFvRK9DfgVertexEEclES2_.exit21
   %.sroa.022.065 = phi ptr [ %.sroa.022.063, %.lr.ph67 ], [ %.sroa.022.0, %_ZNKSt8functionIFvRK9DfgVertexEEclES2_.exit21 ] ; 3 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %.sroa.022.065, i64 8 ; 2 uses
-  %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !34 ; 2 uses
+  %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !35 ; 2 uses
   %.not.i15 = icmp eq ptr %i.ab, null
   %i.ac = select i1 %.not.i15, ptr %.sroa.022.065, ptr %i.ab
   tail call void @llvm.prefetch.p0(ptr nonnull %i.ac, i32 1, i32 3, i32 1)
@@ -265,8 +265,8 @@ bb.i:                                             ; preds = %bb.h
 
 _ZNKSt8functionIFvRK9DfgVertexEEclES2_.exit21:    ; preds = %bb.h
   %i.ae = load ptr, ptr %i.u, align 8, !tbaa !24
-  tail call void %i.ae(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(96) %.sroa.022.065), !inline_history !30
-  %.sroa.022.0 = load ptr, ptr %i.aa, align 8, !tbaa !32 ; 2 uses
+  tail call void %i.ae(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(96) %.sroa.022.065), !inline_history !31
+  %.sroa.022.0 = load ptr, ptr %i.aa, align 8, !tbaa !33 ; 2 uses
   %.not47 = icmp eq ptr %.sroa.022.0, null
   br i1 %.not47, label %._crit_edge68, label %bb.h
 }
@@ -298,7 +298,7 @@ declare void @_ZSt25__throw_bad_function_callv() local_unnamed_addr #8
 ; Function Attrs: mustprogress uwtable
 define internal void @"_ZNSt17_Function_handlerIFvRK9DfgVertexEZN11V3DfgPasses9typeCheckERK8DfgGraphE3$_0E9_M_invokeERKSt9_Any_dataS2_"(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(96) %1) #3 align 2 {
 bb.a:
-  %.val = load ptr, ptr %0, align 8, !tbaa !36
+  %.val = load ptr, ptr %0, align 8, !tbaa !37
   tail call void @_ZNK9DfgVertex9typeCheckERK8DfgGraph(ptr noundef nonnull align 8 dereferenceable(96) %1, ptr noundef nonnull align 8 dereferenceable(144) %.val)
   ret void
 }
@@ -313,11 +313,11 @@ bb.a:
   ]
 
 bb.b:                                             ; preds = %bb.a
-  store ptr @"_ZTIZN11V3DfgPasses9typeCheckERK8DfgGraphE3$_0", ptr %0, align 8, !tbaa !38
+  store ptr @"_ZTIZN11V3DfgPasses9typeCheckERK8DfgGraphE3$_0", ptr %0, align 8, !tbaa !39
   br label %"_ZNSt14_Function_base13_Base_managerIZN11V3DfgPasses9typeCheckERK8DfgGraphE3$_0E10_M_managerERSt9_Any_dataRKS7_St18_Manager_operation.exit"
 
 bb.c:                                             ; preds = %bb.a
-  store ptr %1, ptr %0, align 8, !tbaa !39
+  store ptr %1, ptr %0, align 8, !tbaa !40
   br label %"_ZNSt14_Function_base13_Base_managerIZN11V3DfgPasses9typeCheckERK8DfgGraphE3$_0E10_M_managerERSt9_Any_dataRKS7_St18_Manager_operation.exit"
 
 bb.d:                                             ; preds = %bb.a
@@ -338,7 +338,7 @@ bb.a:
   store ptr getelementptr inbounds nuw (i8, ptr @_ZN11DfgDataType13s_packedTypesE, i64 48), ptr @_ZN11DfgDataType13s_packedTypesE, align 8, !tbaa !18
   store i64 1, ptr getelementptr inbounds nuw (i8, ptr @_ZN11DfgDataType13s_packedTypesE, i64 8), align 8, !tbaa !19
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @_ZN11DfgDataType13s_packedTypesE, i64 16), i8 0, i64 16, i1 false)
-  store float 1.000000e+00, ptr getelementptr inbounds nuw (i8, ptr @_ZN11DfgDataType13s_packedTypesE, i64 32), align 8, !tbaa !40
+  store float 1.000000e+00, ptr getelementptr inbounds nuw (i8, ptr @_ZN11DfgDataType13s_packedTypesE, i64 32), align 8, !tbaa !41
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @_ZN11DfgDataType13s_packedTypesE, i64 40), i8 0, i64 16, i1 false)
   %i.a = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt13unordered_mapIjPK11DfgDataTypeSt4hashIjESt8equal_toIjESaISt4pairIKjS2_EEED2Ev, ptr nonnull @_ZN11DfgDataType13s_packedTypesE, ptr nonnull @__dso_handle) #15 ; 0 uses
   ret void
@@ -396,14 +396,15 @@ attributes #15 = { nounwind }
 !28 = !{!14, !13, i64 0}
 !29 = !{!"llvm.loop.mustprogress"}
 !30 = distinct !{null}
-!31 = !{!"p1 _ZTS9DfgVertex", !9, i64 0}
-!32 = !{!31, !31, i64 0}
-!33 = !{!"_ZTS11V3ListLinksI9DfgVertexE", !31, i64 0, !31, i64 8}
-!34 = !{!33, !31, i64 0}
-!35 = !{!"_ZTSZN11V3DfgPasses9typeCheckERK8DfgGraphE3$_0", !20, i64 0}
-!36 = !{!35, !20, i64 0}
-!37 = !{!"p1 _ZTSSt9type_info", !9, i64 0}
-!38 = !{!37, !37, i64 0}
-!39 = !{!9, !9, i64 0}
-!40 = !{!16, !15, i64 0}
+!31 = distinct !{null}
+!32 = !{!"p1 _ZTS9DfgVertex", !9, i64 0}
+!33 = !{!32, !32, i64 0}
+!34 = !{!"_ZTS11V3ListLinksI9DfgVertexE", !32, i64 0, !32, i64 8}
+!35 = !{!34, !32, i64 0}
+!36 = !{!"_ZTSZN11V3DfgPasses9typeCheckERK8DfgGraphE3$_0", !20, i64 0}
+!37 = !{!36, !20, i64 0}
+!38 = !{!"p1 _ZTSSt9type_info", !9, i64 0}
+!39 = !{!38, !38, i64 0}
+!40 = !{!9, !9, i64 0}
+!41 = !{!16, !15, i64 0}
 end_hunk_0

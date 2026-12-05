@@ -205,7 +205,7 @@ _ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i:
   %i.j = zext i32 %i.i to i64
   %i.k = getelementptr inbounds nuw i8, ptr %i.h, i64 %i.j ; 5 uses
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 4 ; 4 uses
-  %i.m = load i32, ptr %i.k, align 4, !tbaa !35, !noalias !151
+  %i.m = load i32, ptr %i.k, align 4, !tbaa !35, !noalias !151 ; 2 uses
   %.mask = and i32 %i.m, 1073741823
   %.not461 = icmp eq i32 %.mask, 0
   br i1 %.not461, label %._crit_edge474, label %.lr.ph473
@@ -226,6 +226,7 @@ _ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i:
 
 ._crit_edge474:                                   ; preds = %._crit_edge474.loopexit, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i
   %.pre-phi527 = phi i64 [ %.pre526, %._crit_edge474.loopexit ], [ %i.c, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i ]
+  %5 = phi i32 [ %i.nz, %._crit_edge474.loopexit ], [ %i.m, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i ] ; 2 uses
   %.sroa.12363.0.lcssa = phi ptr [ %.sroa.12363.2, %._crit_edge474.loopexit ], [ null, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i ] ; 4 uses
   %.sroa.0359.0.lcssa = phi ptr [ %.sroa.0359.2, %._crit_edge474.loopexit ], [ null, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i ] ; 7 uses
   %i.r = getelementptr inbounds i8, ptr %2, i64 %.pre-phi527 ; 3 uses
@@ -628,7 +629,7 @@ _ZNSt6vectorIjSaIjEE9push_backERKj.exit:          ; preds = %_ZNK10reflection5Fi
   %.sroa.9.2 = phi ptr [ %i.ni, %bb.ap ], [ %.sroa.9.0467, %_ZNK11flatbuffers5Table10CheckFieldEt.exit ], [ %.sroa.9.0467, %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE18CreateSharedStringEPKNS_6StringE.exit ], [ %.sroa.9.0467, %_ZNK10reflection5Field6offsetEv.exit ], [ %i.nw, %_ZNSt6vectorIjSaIjEE17_M_realloc_insertIJRKjEEEvN9__gnu_cxx17__normal_iteratorIPjS1_EEDpOT_.exit.i ], [ %.sroa.9.0467, %_ZNK10reflection4Type9base_typeEv.exit ], [ %.sroa.9.0467, %_ZNK10reflection6Object9is_structEv.exit205 ], [ %.sroa.9.0467, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i183 ], [ %.sroa.9.0467, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i181 ], [ %.sroa.9.0467, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i2.i ], [ %.sroa.9.0467, %_ZNK10reflection5Field6offsetEv.exit.i ], [ %.sroa.9.0467, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i2.i188 ], [ %.sroa.9.0467, %_ZNK10reflection5Field6offsetEv.exit.i187 ]
   %.sroa.0359.2 = phi ptr [ %.sroa.0359.0469, %bb.ap ], [ %.sroa.0359.0469, %_ZNK11flatbuffers5Table10CheckFieldEt.exit ], [ %.sroa.0359.0469, %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE18CreateSharedStringEPKNS_6StringE.exit ], [ %.sroa.0359.0469, %_ZNK10reflection5Field6offsetEv.exit ], [ %i.nt, %_ZNSt6vectorIjSaIjEE17_M_realloc_insertIJRKjEEEvN9__gnu_cxx17__normal_iteratorIPjS1_EEDpOT_.exit.i ], [ %.sroa.0359.0469, %_ZNK10reflection4Type9base_typeEv.exit ], [ %.sroa.0359.0469, %_ZNK10reflection6Object9is_structEv.exit205 ], [ %.sroa.0359.0469, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i183 ], [ %.sroa.0359.0469, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i181 ], [ %.sroa.0359.0469, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i2.i ], [ %.sroa.0359.0469, %_ZNK10reflection5Field6offsetEv.exit.i ], [ %.sroa.0359.0469, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i2.i188 ], [ %.sroa.0359.0469, %_ZNK10reflection5Field6offsetEv.exit.i187 ] ; 2 uses
   %i.ny = getelementptr inbounds nuw i8, ptr %.sroa.0356.0466, i64 4 ; 2 uses
-  %i.nz = load i32, ptr %i.k, align 4, !tbaa !35, !noalias !151
+  %i.nz = load i32, ptr %i.k, align 4, !tbaa !35, !noalias !151 ; 2 uses
   %i.oa = shl i32 %i.nz, 2
   %i.ob = zext i32 %i.oa to i64
   %i.oc = getelementptr inbounds nuw i8, ptr %i.l, i64 %i.ob
@@ -761,6 +762,7 @@ _ZN11flatbuffers21FlatBufferBuilderImplILb0EE5AlignEm.exit.loopexit.i.unr-lcssa:
 
 _ZN11flatbuffers21FlatBufferBuilderImplILb0EE5AlignEm.exit.loopexit.i: ; preds = %.lr.ph.i.i.i.epil, %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE5AlignEm.exit.loopexit.i.unr-lcssa
   %.pre.i = load i32, ptr %i.or, align 8, !tbaa !65
+  %.pre525 = load i32, ptr %i.k, align 4, !tbaa !35, !noalias !156
   br label %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE11StartStructEm.exit
 
 _ZNK10reflection6Object9is_structEv.exit.thread:  ; preds = %._crit_edge474, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i, %_ZNK10reflection6Object9is_structEv.exit
@@ -771,9 +773,9 @@ _ZNK10reflection6Object9is_structEv.exit.thread:  ; preds = %._crit_edge474, %_Z
   br label %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE11StartStructEm.exit
 
 _ZN11flatbuffers21FlatBufferBuilderImplILb0EE11StartStructEm.exit: ; preds = %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE5AlignEm.exit.loopexit.i, %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE13TrackMinAlignEm.exit.i.i, %_ZNK10reflection6Object9is_structEv.exit.thread
-  %i.qd = phi i32 [ %i.qc, %_ZNK10reflection6Object9is_structEv.exit.thread ], [ %.pre.i, %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE5AlignEm.exit.loopexit.i ], [ %i.os, %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE13TrackMinAlignEm.exit.i.i ]
-  %5 = load i32, ptr %i.k, align 4, !tbaa !35, !noalias !156
-  %.mask483 = and i32 %5, 1073741823
+  %i.qd = phi i32 [ %5, %_ZNK10reflection6Object9is_structEv.exit.thread ], [ %.pre525, %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE5AlignEm.exit.loopexit.i ], [ %5, %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE13TrackMinAlignEm.exit.i.i ]
+  %6 = phi i32 [ %i.qc, %_ZNK10reflection6Object9is_structEv.exit.thread ], [ %.pre.i, %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE5AlignEm.exit.loopexit.i ], [ %i.os, %_ZN11flatbuffers21FlatBufferBuilderImplILb0EE13TrackMinAlignEm.exit.i.i ]
+  %.mask483 = and i32 %i.qd, 1073741823
   %.not380476 = icmp eq i32 %.mask483, 0
   br i1 %.not380476, label %._crit_edge480, label %.lr.ph479
 
@@ -1146,7 +1148,7 @@ bb.bm:                                            ; preds = %_ZNK10reflection6Ob
   br label %_ZNSt6vectorIN11flatbuffers6OffsetIPKNS0_6StringEEESaIS5_EED2Ev.exit248
 
 _ZNK10reflection6Object9is_structEv.exit285.thread: ; preds = %._crit_edge480, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i283, %_ZNK10reflection6Object9is_structEv.exit285
-  %i.wn = invoke noundef i32 @_ZN11flatbuffers21FlatBufferBuilderImplILb0EE8EndTableEj(ptr noundef nonnull align 8 dereferenceable(128) %0, i32 noundef %i.qd)
+  %i.wn = invoke noundef i32 @_ZN11flatbuffers21FlatBufferBuilderImplILb0EE8EndTableEj(ptr noundef nonnull align 8 dereferenceable(128) %0, i32 noundef %6)
           to label %bb.bn unwind label %.loopexit.split-lp.loopexit.split-lp
 
 bb.bn:                                            ; preds = %_ZNK10reflection6Object9is_structEv.exit285.thread, %bb.bm

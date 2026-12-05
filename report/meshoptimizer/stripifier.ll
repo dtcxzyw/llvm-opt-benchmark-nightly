@@ -205,7 +205,7 @@ bb.au:                                            ; preds = %bb.q, %_ZN7meshoptL
   %i.mo = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZN17meshopt_Allocator7storageEvE1s, i64 8), align 8, !tbaa !14
   %i.mp = load ptr, ptr %5, align 8, !tbaa !11
   invoke void %i.mo(ptr noundef %i.mp)
-          to label %_ZN17meshopt_AllocatorD2Ev.exit unwind label %bb.av
+          to label %_ZN17meshopt_AllocatorD2Ev.exit unwind label %bb.av, !inline_history !24
 
 bb.av:                                            ; preds = %.lr.ph.i250
   %i.mq = landingpad { ptr, i32 }
@@ -237,7 +237,7 @@ declare void @llvm.memmove.p0.p0.i64(ptr writeonly captures(none), ptr readonly 
 define linkonce_odr dso_local void @_ZN17meshopt_AllocatorD2Ev(ptr noundef nonnull align 8 dead_on_return(200) dereferenceable(200) %0) unnamed_addr #3 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 192
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !27   ; 2 uses
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !28   ; 2 uses
   %.not3 = icmp eq i64 %i.b, 0
   br i1 %.not3, label %._crit_edge, label %.lr.ph
 
@@ -256,7 +256,7 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph
   %i.g = add i64 %.04, -1                         ; 2 uses
   %.not = icmp eq i64 %i.g, 0
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !24
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !25
 
 bb.c:                                             ; preds = %.lr.ph
   %i.h = landingpad { ptr, i32 }
@@ -322,7 +322,7 @@ bb.c:                                             ; preds = %bb.b, %.lr.ph.split
   %.2.us = phi i64 [ %.053.us, %.lr.ph.split.us.peel.next57 ], [ %i.l, %bb.b ] ; 2 uses
   %i.m = add nuw i64 %.03952.us, 1                ; 2 uses
   %exitcond56.not = icmp eq i64 %i.m, %2
-  br i1 %exitcond56.not, label %._crit_edge, label %.lr.ph.split.us.peel.next57, !llvm.loop !28
+  br i1 %exitcond56.not, label %._crit_edge, label %.lr.ph.split.us.peel.next57, !llvm.loop !29
 
 ._crit_edge:                                      ; preds = %bb.h, %bb.c, %.lr.ph.split.us.preheader, %bb.a
   %.0.lcssa = phi i64 [ 0, %bb.a ], [ 0, %.lr.ph.split.us.preheader ], [ %.2.us, %bb.c ], [ %.2, %bb.h ]
@@ -377,7 +377,7 @@ bb.h:                                             ; preds = %bb.f, %bb.g, %bb.d,
   %.2 = phi i64 [ %.053, %bb.d ], [ %.053, %bb.e ], [ %i.ac, %bb.g ], [ %.053, %bb.f ] ; 2 uses
   %i.ad = add nuw i64 %.03952, 1                  ; 2 uses
   %exitcond.not = icmp eq i64 %i.ad, %2
-  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph.split, !llvm.loop !29
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph.split, !llvm.loop !30
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
@@ -461,11 +461,12 @@ attributes #13 = { noreturn nounwind }
 !21 = !{!10, !9, i64 0}
 !22 = !{!5, !5, i64 0}
 !23 = !{!"llvm.loop.unroll.disable"}
-!24 = distinct !{!24, !13}
-!25 = !{!"long", !5, i64 0}
-!26 = !{!"_ZTS17meshopt_Allocator", !5, i64 0, !25, i64 192}
-!27 = !{!26, !25, i64 192}
-!28 = distinct !{!28, !13, !30}
-!29 = distinct !{!29, !13}
-!30 = !{!"llvm.loop.peeled.count", i32 2}
+!24 = !{ptr @_ZN17meshopt_AllocatorD2Ev}
+!25 = distinct !{!25, !13}
+!26 = !{!"long", !5, i64 0}
+!27 = !{!"_ZTS17meshopt_Allocator", !5, i64 0, !26, i64 192}
+!28 = !{!27, !26, i64 192}
+!29 = distinct !{!29, !13, !31}
+!30 = distinct !{!30, !13}
+!31 = !{!"llvm.loop.peeled.count", i32 2}
 end_hunk_0

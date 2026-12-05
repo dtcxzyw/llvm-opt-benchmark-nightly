@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %_ZN5folly4coro15Sha
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !34   ; 2 uses
   %i.e = load ptr, ptr %i.d, align 8
   invoke void %i.e(ptr nonnull %i.d)
-          to label %_ZN5folly4coro15SharedMutexFair15LockAwaiterBase6resumeEv.exit unwind label %bb.c, !llvm.loop !0, !inline_history !1
+          to label %_ZN5folly4coro15SharedMutexFair15LockAwaiterBase6resumeEv.exit unwind label %bb.c, !llvm.loop !0, !inline_history !64
 
 bb.c:                                             ; preds = %bb.b
   %i.f = landingpad { ptr, i32 }
@@ -221,14 +221,14 @@ bb.a:
   %1 = alloca %"class.folly::LockedPtr", align 8  ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #12
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store ptr %i.a, ptr %1, align 8, !tbaa !19, !alias.scope !66
+  store ptr %i.a, ptr %1, align 8, !tbaa !19, !alias.scope !67
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  store i8 0, ptr %i.b, align 8, !tbaa !20, !alias.scope !66
+  store i8 0, ptr %i.b, align 8, !tbaa !20, !alias.scope !67
   invoke void @_ZNSt11unique_lockIN5folly8SpinLockEE4lockEv(ptr noundef nonnull align 8 dereferenceable(16) %1)
           to label %bb.b unwind label %bb.r
 
 bb.b:                                             ; preds = %bb.a
-  store i8 1, ptr %i.b, align 8, !tbaa !20, !alias.scope !66
+  store i8 1, ptr %i.b, align 8, !tbaa !20, !alias.scope !67
   %i.c = load ptr, ptr %1, align 8, !tbaa !19     ; 3 uses
   %.not.i.i = icmp eq ptr %i.c, null
   %.neg.i.i = select i1 %.not.i.i, i64 0, i64 -40
@@ -383,14 +383,14 @@ bb.a:
   %1 = alloca %"class.folly::LockedPtr", align 8  ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #12
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store ptr %i.a, ptr %1, align 8, !tbaa !19, !alias.scope !69
+  store ptr %i.a, ptr %1, align 8, !tbaa !19, !alias.scope !70
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  store i8 0, ptr %i.b, align 8, !tbaa !20, !alias.scope !69
+  store i8 0, ptr %i.b, align 8, !tbaa !20, !alias.scope !70
   invoke void @_ZNSt11unique_lockIN5folly8SpinLockEE4lockEv(ptr noundef nonnull align 8 dereferenceable(16) %1)
           to label %bb.b unwind label %bb.m
 
 bb.b:                                             ; preds = %bb.a
-  store i8 1, ptr %i.b, align 8, !tbaa !20, !alias.scope !69
+  store i8 1, ptr %i.b, align 8, !tbaa !20, !alias.scope !70
   %i.c = load ptr, ptr %1, align 8, !tbaa !19     ; 3 uses
   %.not.i.i = icmp eq ptr %i.c, null
   %.neg.i.i = select i1 %.not.i.i, i64 0, i64 -40
@@ -648,7 +648,7 @@ attributes #15 = { nounwind willreturn memory(none) }
 !llvm.errno.tbaa = !{!14}
 
 !0 = distinct !{!0, !29}
-!1 = distinct !{null}
+!1 = distinct !{ptr @_ZN5folly4coro15SharedMutexFair13resumeWaitersEPNS1_15LockAwaiterBaseE, null, null}
 !2 = distinct !{!2, !29}
 !3 = !{i32 7, !"Dwarf Version", i32 5}
 !4 = !{i32 2, !"Debug Info Version", i32 3}
@@ -711,10 +711,11 @@ attributes #15 = { nounwind willreturn memory(none) }
 !61 = distinct !{!61, i1 true, !"_ZN5folly16SynchronizedBaseINS_12SynchronizedINS_4coro15SharedMutexFair5StateENS_8SpinLockEEELNS_6detail22SynchronizedMutexLevelE1EE4lockEv"}
 !62 = distinct !{!62, !61, !"_ZN5folly16SynchronizedBaseINS_12SynchronizedINS_4coro15SharedMutexFair5StateENS_8SpinLockEEELNS_6detail22SynchronizedMutexLevelE1EE4lockEv: argument 0"}
 !63 = !{!62}
-!64 = distinct !{!64, i1 true, !"_ZN5folly16SynchronizedBaseINS_12SynchronizedINS_4coro15SharedMutexFair5StateENS_8SpinLockEEELNS_6detail22SynchronizedMutexLevelE1EE4lockEv"}
-!65 = distinct !{!65, !64, !"_ZN5folly16SynchronizedBaseINS_12SynchronizedINS_4coro15SharedMutexFair5StateENS_8SpinLockEEELNS_6detail22SynchronizedMutexLevelE1EE4lockEv: argument 0"}
-!66 = !{!65}
-!67 = distinct !{!67, i1 true, !"_ZN5folly16SynchronizedBaseINS_12SynchronizedINS_4coro15SharedMutexFair5StateENS_8SpinLockEEELNS_6detail22SynchronizedMutexLevelE1EE4lockEv"}
-!68 = distinct !{!68, !67, !"_ZN5folly16SynchronizedBaseINS_12SynchronizedINS_4coro15SharedMutexFair5StateENS_8SpinLockEEELNS_6detail22SynchronizedMutexLevelE1EE4lockEv: argument 0"}
-!69 = !{!68}
+!64 = distinct !{null, null}
+!65 = distinct !{!65, i1 true, !"_ZN5folly16SynchronizedBaseINS_12SynchronizedINS_4coro15SharedMutexFair5StateENS_8SpinLockEEELNS_6detail22SynchronizedMutexLevelE1EE4lockEv"}
+!66 = distinct !{!66, !65, !"_ZN5folly16SynchronizedBaseINS_12SynchronizedINS_4coro15SharedMutexFair5StateENS_8SpinLockEEELNS_6detail22SynchronizedMutexLevelE1EE4lockEv: argument 0"}
+!67 = !{!66}
+!68 = distinct !{!68, i1 true, !"_ZN5folly16SynchronizedBaseINS_12SynchronizedINS_4coro15SharedMutexFair5StateENS_8SpinLockEEELNS_6detail22SynchronizedMutexLevelE1EE4lockEv"}
+!69 = distinct !{!69, !68, !"_ZN5folly16SynchronizedBaseINS_12SynchronizedINS_4coro15SharedMutexFair5StateENS_8SpinLockEEELNS_6detail22SynchronizedMutexLevelE1EE4lockEv: argument 0"}
+!70 = !{!69}
 end_hunk_0

@@ -204,7 +204,7 @@ _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED2Ev.exit: ; preds = %bb.a, 
 define noundef ptr @proj_create_geographic_crs_from_datum(ptr noundef %0, ptr nofree noundef readonly captures(address_is_null) %1, ptr nofree noundef readonly captures(address_is_null) %2, ptr nofree noundef readonly captures(none) %3) local_unnamed_addr #3 personality ptr @__gxx_personality_v0 {
 bb.a:
   %4 = alloca %"class.std::shared_ptr.436", align 8 ; 9 uses
-  %5 = alloca %"class.std::shared_ptr.223", align 8 ; 9 uses
+  %5 = alloca %"class.std::shared_ptr.223", align 8 ; 10 uses
   %6 = alloca %"class.std::shared_ptr.515", align 8 ; 9 uses
   %7 = alloca %"class.dropbox::oxygen::nn.518", align 8 ; 7 uses
   %8 = alloca %"class.osgeo::proj::util::PropertyMap", align 8 ; 7 uses
@@ -230,7 +230,7 @@ bb.e:                                             ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #33
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 640 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !593)
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !126, !noalias !593 ; 2 uses
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !126, !noalias !593 ; 4 uses
   %i.f = icmp eq ptr %i.e, null
   br i1 %i.f, label %_ZNSt10shared_ptrIN5osgeo4proj5datum22GeodeticReferenceFrameEEC2INS1_4util10BaseObjectEEERKS_IT_EPS3_.exit.i, label %bb.f
 
@@ -246,7 +246,7 @@ bb.g:                                             ; preds = %bb.f
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !101, !noalias !593 ; 3 uses
   store ptr %i.j, ptr %i.h, align 8, !tbaa !101, !alias.scope !593
   %.not.i.i.i.i = icmp eq ptr %i.j, null
-  br i1 %.not.i.i.i.i, label %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit, label %bb.h
+  br i1 %.not.i.i.i.i, label %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit.thread, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 8 ; 3 uses
@@ -258,30 +258,36 @@ bb.i:                                             ; preds = %bb.h
   %i.m = load i32, ptr %i.k, align 4, !tbaa !107, !noalias !593
   %i.n = add nsw i32 %i.m, 1
   store i32 %i.n, ptr %i.k, align 4, !tbaa !107, !noalias !593
-  br label %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit
+  br label %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit.thread
 
 bb.j:                                             ; preds = %bb.h
   %i.o = atomicrmw volatile add ptr %i.k, i32 1 acq_rel, align 4, !noalias !593 ; 0 uses
+  %.pre = load ptr, ptr %i.d, align 8, !tbaa !126, !noalias !594
   br label %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit
 
 _ZNSt10shared_ptrIN5osgeo4proj5datum22GeodeticReferenceFrameEEC2INS1_4util10BaseObjectEEERKS_IT_EPS3_.exit.i: ; preds = %bb.f, %bb.e
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %4, i8 0, i64 16, i1 false), !alias.scope !593
   br label %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit
 
-_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit: ; preds = %bb.g, %bb.i, %bb.j, %_ZNSt10shared_ptrIN5osgeo4proj5datum22GeodeticReferenceFrameEEC2INS1_4util10BaseObjectEEERKS_IT_EPS3_.exit.i
+_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit.thread: ; preds = %bb.g, %bb.i
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #33
+  br label %bb.k
+
+_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit: ; preds = %bb.j, %_ZNSt10shared_ptrIN5osgeo4proj5datum22GeodeticReferenceFrameEEC2INS1_4util10BaseObjectEEERKS_IT_EPS3_.exit.i
+  %11 = phi ptr [ %.pre, %bb.j ], [ %i.e, %_ZNSt10shared_ptrIN5osgeo4proj5datum22GeodeticReferenceFrameEEC2INS1_4util10BaseObjectEEERKS_IT_EPS3_.exit.i ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #33
   tail call void @llvm.experimental.noalias.scope.decl(metadata !594)
-  %11 = load ptr, ptr %i.d, align 8, !tbaa !126, !noalias !594 ; 3 uses
   %i.p = icmp eq ptr %11, null
   br i1 %i.p, label %_ZNSt10shared_ptrIN5osgeo4proj5datum13DatumEnsembleEEC2INS1_4util10BaseObjectEEERKS_IT_EPS3_.exit.thread.i, label %bb.k
 
-bb.k:                                             ; preds = %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit
-  %i.q = load ptr, ptr %11, align 8, !tbaa !106, !noalias !594
+bb.k:                                             ; preds = %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit.thread, %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit
+  %12 = phi ptr [ %i.e, %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit.thread ], [ %11, %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit ] ; 2 uses
+  %i.q = load ptr, ptr %12, align 8, !tbaa !106, !noalias !594
   %i.r = icmp eq ptr %i.q, getelementptr inbounds nuw inrange(-16, 48) (i8, ptr @_ZTVN5osgeo4proj5datum13DatumEnsembleE, i64 16)
   br i1 %i.r, label %bb.l, label %_ZNSt10shared_ptrIN5osgeo4proj5datum13DatumEnsembleEEC2INS1_4util10BaseObjectEEERKS_IT_EPS3_.exit.thread.i
 
 bb.l:                                             ; preds = %bb.k
-  store ptr %11, ptr %5, align 8, !tbaa !244, !alias.scope !594
+  store ptr %12, ptr %5, align 8, !tbaa !244, !alias.scope !594
   %i.s = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.t = getelementptr inbounds nuw i8, ptr %2, i64 648
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !101, !noalias !594 ; 3 uses
@@ -684,7 +690,7 @@ declare void @_ZN5osgeo4proj6common13UnitOfMeasureD1Ev(ptr noundef nonnull align
 define noundef ptr @proj_create_geocentric_crs_from_datum(ptr noundef %0, ptr nofree noundef readonly captures(address_is_null) %1, ptr nofree noundef readonly captures(address_is_null) %2, ptr nofree noundef readonly captures(address_is_null) %3, double noundef %4) local_unnamed_addr #3 personality ptr @__gxx_personality_v0 {
 bb.a:
   %5 = alloca %"class.std::shared_ptr.436", align 8 ; 9 uses
-  %6 = alloca %"class.std::shared_ptr.223", align 8 ; 9 uses
+  %6 = alloca %"class.std::shared_ptr.223", align 8 ; 10 uses
   %7 = alloca %"class.osgeo::proj::common::UnitOfMeasure", align 8 ; 7 uses
   %8 = alloca %"class.dropbox::oxygen::nn.237", align 8 ; 7 uses
   %9 = alloca %"class.osgeo::proj::util::PropertyMap", align 8 ; 7 uses
@@ -710,7 +716,7 @@ bb.e:                                             ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #33
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 640 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !600)
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !126, !noalias !600 ; 2 uses
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !126, !noalias !600 ; 4 uses
   %i.f = icmp eq ptr %i.e, null
   br i1 %i.f, label %_ZNSt10shared_ptrIN5osgeo4proj5datum22GeodeticReferenceFrameEEC2INS1_4util10BaseObjectEEERKS_IT_EPS3_.exit.i, label %bb.f
 
@@ -726,7 +732,7 @@ bb.g:                                             ; preds = %bb.f
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !101, !noalias !600 ; 3 uses
   store ptr %i.j, ptr %i.h, align 8, !tbaa !101, !alias.scope !600
   %.not.i.i.i.i = icmp eq ptr %i.j, null
-  br i1 %.not.i.i.i.i, label %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit, label %bb.h
+  br i1 %.not.i.i.i.i, label %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit.thread, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 8 ; 3 uses
@@ -738,30 +744,36 @@ bb.i:                                             ; preds = %bb.h
   %i.m = load i32, ptr %i.k, align 4, !tbaa !107, !noalias !600
   %i.n = add nsw i32 %i.m, 1
   store i32 %i.n, ptr %i.k, align 4, !tbaa !107, !noalias !600
-  br label %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit
+  br label %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit.thread
 
 bb.j:                                             ; preds = %bb.h
   %i.o = atomicrmw volatile add ptr %i.k, i32 1 acq_rel, align 4, !noalias !600 ; 0 uses
+  %.pre = load ptr, ptr %i.d, align 8, !tbaa !126, !noalias !601
   br label %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit
 
 _ZNSt10shared_ptrIN5osgeo4proj5datum22GeodeticReferenceFrameEEC2INS1_4util10BaseObjectEEERKS_IT_EPS3_.exit.i: ; preds = %bb.f, %bb.e
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %5, i8 0, i64 16, i1 false), !alias.scope !600
   br label %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit
 
-_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit: ; preds = %bb.g, %bb.i, %bb.j, %_ZNSt10shared_ptrIN5osgeo4proj5datum22GeodeticReferenceFrameEEC2INS1_4util10BaseObjectEEERKS_IT_EPS3_.exit.i
+_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit.thread: ; preds = %bb.g, %bb.i
+  call void @llvm.lifetime.start.p0(ptr nonnull %6) #33
+  br label %bb.k
+
+_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit: ; preds = %bb.j, %_ZNSt10shared_ptrIN5osgeo4proj5datum22GeodeticReferenceFrameEEC2INS1_4util10BaseObjectEEERKS_IT_EPS3_.exit.i
+  %12 = phi ptr [ %.pre, %bb.j ], [ %i.e, %_ZNSt10shared_ptrIN5osgeo4proj5datum22GeodeticReferenceFrameEEC2INS1_4util10BaseObjectEEERKS_IT_EPS3_.exit.i ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #33
   tail call void @llvm.experimental.noalias.scope.decl(metadata !601)
-  %12 = load ptr, ptr %i.d, align 8, !tbaa !126, !noalias !601 ; 3 uses
   %i.p = icmp eq ptr %12, null
   br i1 %i.p, label %_ZNSt10shared_ptrIN5osgeo4proj5datum13DatumEnsembleEEC2INS1_4util10BaseObjectEEERKS_IT_EPS3_.exit.thread.i, label %bb.k
 
-bb.k:                                             ; preds = %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit
-  %i.q = load ptr, ptr %12, align 8, !tbaa !106, !noalias !601
+bb.k:                                             ; preds = %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit.thread, %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit
+  %13 = phi ptr [ %i.e, %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit.thread ], [ %12, %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit ] ; 2 uses
+  %i.q = load ptr, ptr %13, align 8, !tbaa !106, !noalias !601
   %i.r = icmp eq ptr %i.q, getelementptr inbounds nuw inrange(-16, 48) (i8, ptr @_ZTVN5osgeo4proj5datum13DatumEnsembleE, i64 16)
   br i1 %i.r, label %bb.l, label %_ZNSt10shared_ptrIN5osgeo4proj5datum13DatumEnsembleEEC2INS1_4util10BaseObjectEEERKS_IT_EPS3_.exit.thread.i
 
 bb.l:                                             ; preds = %bb.k
-  store ptr %12, ptr %6, align 8, !tbaa !244, !alias.scope !601
+  store ptr %13, ptr %6, align 8, !tbaa !244, !alias.scope !601
   %i.s = getelementptr inbounds nuw i8, ptr %6, i64 8
   %i.t = getelementptr inbounds nuw i8, ptr %2, i64 648
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !101, !noalias !601 ; 3 uses
@@ -1164,7 +1176,7 @@ bb.m:                                             ; preds = %bb.l
 
 bb.n:                                             ; preds = %bb.m
   %i.w = getelementptr inbounds nuw i8, ptr %10, i64 640 ; 2 uses
-  %i.x = load ptr, ptr %i.w, align 8, !tbaa !126, !noalias !627 ; 2 uses
+  %i.x = load ptr, ptr %i.w, align 8, !tbaa !126, !noalias !627 ; 4 uses
   %i.y = icmp eq ptr %i.x, null
   br i1 %i.y, label %_ZSt20dynamic_pointer_castIN5osgeo4proj3crs3CRSENS1_4util10BaseObjectEESt10shared_ptrIT_ERKS6_IT0_E.exit.thread, label %bb.o
 
@@ -1177,32 +1189,30 @@ bb.p:                                             ; preds = %bb.o
   %i.aa = getelementptr inbounds nuw i8, ptr %10, i64 648 ; 2 uses
   %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !101, !noalias !627 ; 9 uses
   %.not.i.i.i.i = icmp eq ptr %i.ab, null         ; 2 uses
-  br i1 %.not.i.i.i.i, label %.critedge91, label %bb.q
+  br i1 %.not.i.i.i.i, label %bb.s, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
   %i.ac = getelementptr inbounds nuw i8, ptr %i.ab, i64 8 ; 3 uses
   %i.ad = load i8, ptr @__libc_single_threaded, align 1, !tbaa !92, !noalias !627
   %.not.i.i.i.i.i = icmp eq i8 %i.ad, 0
-  br i1 %.not.i.i.i.i.i, label %38, label %bb.r
+  br i1 %.not.i.i.i.i.i, label %.critedge91, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
   %i.ae = load i32, ptr %i.ac, align 4, !tbaa !107, !noalias !627
   %i.af = add nsw i32 %i.ae, 1
   store i32 %i.af, ptr %i.ac, align 4, !tbaa !107, !noalias !627
-  br label %.critedge91
+  br label %bb.s
 
-38:                                               ; preds = %bb.q
-  %39 = atomicrmw volatile add ptr %i.ac, i32 1 acq_rel, align 4, !noalias !627 ; 0 uses
-  br label %.critedge91
-
-.critedge91:                                      ; preds = %bb.r, %bb.p, %38
-  call void @llvm.experimental.noalias.scope.decl(metadata !628)
+.critedge91:                                      ; preds = %bb.q
+  %38 = atomicrmw volatile add ptr %i.ac, i32 1 acq_rel, align 4, !noalias !627 ; 0 uses
   %i.ag = load ptr, ptr %i.w, align 8, !tbaa !126, !noalias !628 ; 2 uses
+  call void @llvm.experimental.noalias.scope.decl(metadata !628)
   %i.ah = icmp eq ptr %i.ag, null
   br i1 %i.ah, label %_ZNSt10shared_ptrIN5osgeo4proj3crs3CRSEEC2INS1_4util10BaseObjectEEERKS_IT_EPS3_.exit.i, label %bb.s
 
-bb.s:                                             ; preds = %.critedge91
-  %i.ai = call ptr @__dynamic_cast(ptr nonnull %i.ag, ptr nonnull @_ZTIN5osgeo4proj4util10BaseObjectE, ptr nonnull @_ZTIN5osgeo4proj3crs3CRSE, i64 0) #33, !noalias !628 ; 2 uses
+bb.s:                                             ; preds = %bb.p, %bb.r, %.critedge91
+  %39 = phi ptr [ %i.ag, %.critedge91 ], [ %i.x, %bb.r ], [ %i.x, %bb.p ]
+  %i.ai = call ptr @__dynamic_cast(ptr nonnull %39, ptr nonnull @_ZTIN5osgeo4proj4util10BaseObjectE, ptr nonnull @_ZTIN5osgeo4proj3crs3CRSE, i64 0) #33, !noalias !628 ; 2 uses
   %.not.not.i95 = icmp eq ptr %i.ai, null
   br i1 %.not.not.i95, label %_ZNSt10shared_ptrIN5osgeo4proj3crs3CRSEEC2INS1_4util10BaseObjectEEERKS_IT_EPS3_.exit.i, label %bb.t
 
