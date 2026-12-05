@@ -205,33 +205,34 @@ _ZN4mlir6tensor21ParallelInsertSliceOp26getParallelCombiningParentEv.exit: ; pre
   %i.l = extractvalue { ptr, ptr } %.pn.i.i.i, 1
   store ptr %i.l, ptr %i.k, align 8
   %i.m = call { ptr, ptr } @_ZN4mlir21InParallelOpInterface14getYieldingOpsEv(ptr noundef nonnull align 8 dereferenceable(16) %1) #26 ; 2 uses
-  %i.n = extractvalue { ptr, ptr } %i.m, 0        ; 3 uses
+  %i.n = extractvalue { ptr, ptr } %i.m, 0        ; 2 uses
   %i.o = extractvalue { ptr, ptr } %i.m, 1        ; 2 uses
-  %.not2734 = icmp ne ptr %i.n, %i.o
-  call void @llvm.assume(i1 %.not2734)
-  %2 = call noundef nonnull align 8 dereferenceable(64) ptr @_ZN4llvm12ilist_detail18SpecificNodeAccessINS0_12node_optionsIN4mlir9OperationELb0ELb0EvLb0EvEEE11getValuePtrEPNS_15ilist_node_implIS5_EE(ptr noundef %i.n) #26, !noalias !1255
+  %.not35 = icmp eq ptr %i.n, %i.o
+  br i1 %.not35, label %.loopexit, label %.thread.a
+
+.thread.a:                                        ; preds = %_ZN4mlir6tensor21ParallelInsertSliceOp26getParallelCombiningParentEv.exit, %.lr.ph
+  %.sroa.013.025 = phi ptr [ %i.r, %.lr.ph ], [ %i.n, %_ZN4mlir6tensor21ParallelInsertSliceOp26getParallelCombiningParentEv.exit ] ; 2 uses
+  %.sroa.7.024.lcssa = phi i64 [ %i.p, %.lr.ph ], [ 0, %_ZN4mlir6tensor21ParallelInsertSliceOp26getParallelCombiningParentEv.exit ] ; 2 uses
+  %2 = call noundef nonnull align 8 dereferenceable(64) ptr @_ZN4llvm12ilist_detail18SpecificNodeAccessINS0_12node_optionsIN4mlir9OperationELb0ELb0EvLb0EvEEE11getValuePtrEPNS_15ilist_node_implIS5_EE(ptr noundef %.sroa.013.025) #26, !noalias !1255
   %3 = load ptr, ptr %0, align 8, !tbaa !130
-  %.not35 = icmp eq ptr %2, %3
-  br i1 %.not35, label %.thread.a, label %.lr.ph
+  %.not = icmp eq ptr %2, %3
+  br i1 %.not, label %.thread, label %.lr.ph
 
-.thread.a:                                        ; preds = %.lr.ph, %_ZN4mlir6tensor21ParallelInsertSliceOp26getParallelCombiningParentEv.exit
-  %.sroa.7.024.lcssa = phi i64 [ 0, %_ZN4mlir6tensor21ParallelInsertSliceOp26getParallelCombiningParentEv.exit ], [ %i.p, %.lr.ph ]
+.thread:                                          ; preds = %.thread.a
   %4 = call ptr @_ZN4mlir21InParallelOpInterface15getParentResultEl(ptr noundef nonnull align 8 dereferenceable(16) %1, i64 noundef %.sroa.7.024.lcssa) #26
-  call void @llvm.lifetime.end.p0(ptr nonnull %1) #26
-  ret ptr %4
+  br label %.loopexit
 
-.lr.ph:                                           ; preds = %_ZN4mlir6tensor21ParallelInsertSliceOp26getParallelCombiningParentEv.exit, %.lr.ph
-  %.sroa.7.02437 = phi i64 [ %i.p, %.lr.ph ], [ 0, %_ZN4mlir6tensor21ParallelInsertSliceOp26getParallelCombiningParentEv.exit ]
-  %.sink36 = phi ptr [ %5, %.lr.ph ], [ %i.n, %_ZN4mlir6tensor21ParallelInsertSliceOp26getParallelCombiningParentEv.exit ]
-  %i.p = add i64 %.sroa.7.02437, 1                ; 2 uses
-  %i.q = getelementptr inbounds nuw i8, ptr %.sink36, i64 8
-  %5 = load ptr, ptr %i.q, align 8, !tbaa !233    ; 3 uses
-  %.not27 = icmp ne ptr %5, %i.o
-  call void @llvm.assume(i1 %.not27)
-  %6 = call noundef nonnull align 8 dereferenceable(64) ptr @_ZN4llvm12ilist_detail18SpecificNodeAccessINS0_12node_optionsIN4mlir9OperationELb0ELb0EvLb0EvEEE11getValuePtrEPNS_15ilist_node_implIS5_EE(ptr noundef %5) #26, !noalias !1255
-  %i.r = load ptr, ptr %0, align 8, !tbaa !130
-  %.not.a = icmp eq ptr %6, %i.r
-  br i1 %.not.a, label %.thread.a, label %.lr.ph
+.lr.ph:                                           ; preds = %.thread.a
+  %i.p = add i64 %.sroa.7.024.lcssa, 1
+  %i.q = getelementptr inbounds nuw i8, ptr %.sroa.013.025, i64 8
+  %i.r = load ptr, ptr %i.q, align 8, !tbaa !233  ; 2 uses
+  %.not.a = icmp eq ptr %i.r, %i.o
+  br i1 %.not.a, label %.loopexit, label %.thread.a
+
+.loopexit:                                        ; preds = %.lr.ph, %_ZN4mlir6tensor21ParallelInsertSliceOp26getParallelCombiningParentEv.exit, %.thread
+  %.sroa.0.2 = phi ptr [ %4, %.thread ], [ undef, %_ZN4mlir6tensor21ParallelInsertSliceOp26getParallelCombiningParentEv.exit ], [ undef, %.lr.ph ]
+  call void @llvm.lifetime.end.p0(ptr nonnull %1) #26
+  ret ptr %.sroa.0.2
 }
 
 declare { ptr, ptr } @_ZN4mlir21InParallelOpInterface14getYieldingOpsEv(ptr noundef nonnull align 8 dereferenceable(16)) local_unnamed_addr #2

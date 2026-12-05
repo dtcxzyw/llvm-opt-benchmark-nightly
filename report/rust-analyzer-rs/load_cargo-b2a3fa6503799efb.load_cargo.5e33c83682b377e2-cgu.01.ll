@@ -90,8 +90,8 @@ bb.g:                                             ; preds = %.thread, %bb.f
   br i1 %or.cond.i.i, label %bb.h, label %_RNvXs_NtCsbSS6DM8SDEO_5alloc5allocNtB4_6GlobalNtNtCshzWfHUSfYae_4core5alloc9Allocator8allocate.exit.i.i, !prof !8
 
 _RNvXs_NtCsbSS6DM8SDEO_5alloc5allocNtB4_6GlobalNtNtCshzWfHUSfYae_4core5alloc9Allocator8allocate.exit.i.i: ; preds = %bb.g
-  call void @_RNvCsiZ68L5R9VjM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #22, !noalias !38
-  %i.al = call noundef align 16 ptr @_RNvCsiZ68L5R9VjM_7___rustc12___rust_alloc(i64 noundef %i.ai, i64 noundef range(i64 1, -9223372036854775807) 16) #22, !noalias !38 ; 2 uses
+  call void @_RNvCsiZ68L5R9VjM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #21, !noalias !38
+  %i.al = call noundef align 16 ptr @_RNvCsiZ68L5R9VjM_7___rustc12___rust_alloc(i64 noundef %i.ai, i64 noundef range(i64 1, -9223372036854775807) 16) #21, !noalias !38 ; 2 uses
   %i.am = icmp eq ptr %i.al, null
   br i1 %i.am, label %bb.i, label %bb.m
 
@@ -117,7 +117,7 @@ bb.k:                                             ; preds = %bb.h, %bb.i, %bb.j
 bb.l:                                             ; preds = %._crit_edge
   %i.aq = landingpad { ptr, i32 }
           cleanup
-  call fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardNtNtBG_3raw13RawTableInnerNCINvMsa_B1u_B1s_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0EECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(56) %i.a) #23, !noalias !40
+  call fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardNtNtBG_3raw13RawTableInnerNCINvMsa_B1u_B1s_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0EECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(56) %i.a) #22, !noalias !40
   resume { ptr, i32 } %i.aq
 
 bb.m:                                             ; preds = %_RNvXs_NtCsbSS6DM8SDEO_5alloc5allocNtB4_6GlobalNtNtCshzWfHUSfYae_4core5alloc9Allocator8allocate.exit.i.i
@@ -190,7 +190,7 @@ bb.m:                                             ; preds = %_RNvXs_NtCsbSS6DM8S
 bb.n:                                             ; preds = %._crit_edge38
   %i.bj = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_RNvNtCshzWfHUSfYae_4core9panicking19panic_cannot_unwind() #24, !noalias !40
+  call void @_RNvNtCshzWfHUSfYae_4core9panicking19panic_cannot_unwind() #23, !noalias !40
   unreachable
 
 _RINvNtCshzWfHUSfYae_4core10intrinsics25typed_swap_nonoverlappingNtNtCsfjX3T6UU9IB_9hashbrown3raw13RawTableInnerECs85r3Sry2XhC_10load_cargo.exit: ; preds = %._crit_edge38
@@ -228,7 +228,7 @@ _RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.e
 bb.o:                                             ; preds = %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i
   %i.bz = sub nsw i64 0, %i.br
   %i.ca = getelementptr inbounds i8, ptr %.val2.i.i, i64 %i.bz
-  call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.ca, i64 noundef %i.bt, i64 noundef range(i64 1, -9223372036854775807) %.val1.i.i) #22, !noalias !46
+  call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.ca, i64 noundef %i.bt, i64 noundef range(i64 1, -9223372036854775807) %.val1.i.i) #21, !noalias !46
   br label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardNtNtBG_3raw13RawTableInnerNCINvMsa_B1u_B1s_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0EECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardNtNtBG_3raw13RawTableInnerNCINvMsa_B1u_B1s_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0EECs85r3Sry2XhC_10load_cargo.exit: ; preds = %_RINvNtCshzWfHUSfYae_4core10intrinsics25typed_swap_nonoverlappingNtNtCsfjX3T6UU9IB_9hashbrown3raw13RawTableInnerECs85r3Sry2XhC_10load_cargo.exit, %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i, %bb.o
@@ -321,7 +321,7 @@ _RNvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_13RawTableInner17find_insert_index.ex
   br i1 %i.dq, label %._crit_edge38.loopexit, label %.preheader
 
 bb.q:                                             ; preds = %bb.b
-  call fastcc void @_RNvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull %i.b, ptr nonnull @_RNCINvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB8_8RawTableTNtNtCsgIpRO4v45SJ_7base_db5input12SourceRootIdBS_EE14reserve_rehashNCINvNtBa_3map11make_hasherBS_BS_NtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherE0E0Cs85r3Sry2XhC_10load_cargo, i64 noundef 8, ptr noundef null) #25
+  call fastcc void @_RNvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull %i.b, ptr nonnull @_RNCINvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB8_8RawTableTNtNtCsgIpRO4v45SJ_7base_db5input12SourceRootIdBS_EE14reserve_rehashNCINvNtBa_3map11make_hasherBS_BS_NtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherE0E0Cs85r3Sry2XhC_10load_cargo, i64 noundef 8, ptr noundef null) #24
   br label %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner20reserve_rehash_innerNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner20reserve_rehash_innerNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.k, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardNtNtBG_3raw13RawTableInnerNCINvMsa_B1u_B1s_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0EECs85r3Sry2XhC_10load_cargo.exit, %bb.c, %bb.q
@@ -342,7 +342,7 @@ bb.a:
   br i1 %i.c, label %bb.b, label %bb.c, !prof !6
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = tail call { i64, i64 } @_RINvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB6_8RawTableTNtNtCsgIpRO4v45SJ_7base_db5input12SourceRootIdBQ_EE14reserve_rehashNCINvNtB8_3map11make_hasherBQ_BQ_NtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherE0ECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %2, i1 noundef zeroext true) #26 ; 0 uses
+  %i.d = tail call { i64, i64 } @_RINvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB6_8RawTableTNtNtCsgIpRO4v45SJ_7base_db5input12SourceRootIdBQ_EE14reserve_rehashNCINvNtB8_3map11make_hasherBQ_BQ_NtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherE0ECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %2, i1 noundef zeroext true) #25 ; 0 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -424,8 +424,8 @@ bb.g:                                             ; preds = %.thread, %bb.f
   br i1 %or.cond.i.i, label %bb.h, label %_RNvXs_NtCsbSS6DM8SDEO_5alloc5allocNtB4_6GlobalNtNtCshzWfHUSfYae_4core5alloc9Allocator8allocate.exit.i.i, !prof !8
 
 _RNvXs_NtCsbSS6DM8SDEO_5alloc5allocNtB4_6GlobalNtNtCshzWfHUSfYae_4core5alloc9Allocator8allocate.exit.i.i: ; preds = %bb.g
-  call void @_RNvCsiZ68L5R9VjM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #22, !noalias !76
-  %i.aj = call noundef align 16 ptr @_RNvCsiZ68L5R9VjM_7___rustc12___rust_alloc(i64 noundef %i.ag, i64 noundef range(i64 1, -9223372036854775807) 16) #22, !noalias !76 ; 2 uses
+  call void @_RNvCsiZ68L5R9VjM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #21, !noalias !76
+  %i.aj = call noundef align 16 ptr @_RNvCsiZ68L5R9VjM_7___rustc12___rust_alloc(i64 noundef %i.ag, i64 noundef range(i64 1, -9223372036854775807) 16) #21, !noalias !76 ; 2 uses
   %i.ak = icmp eq ptr %i.aj, null
   br i1 %i.ak, label %bb.i, label %bb.m
 
@@ -451,7 +451,7 @@ bb.k:                                             ; preds = %bb.h, %bb.i, %bb.j
 bb.l:                                             ; preds = %._crit_edge
   %i.ao = landingpad { ptr, i32 }
           cleanup
-  call fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardNtNtBG_3raw13RawTableInnerNCINvMsa_B1u_B1s_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0EECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(56) %i.a) #23, !noalias !78
+  call fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardNtNtBG_3raw13RawTableInnerNCINvMsa_B1u_B1s_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0EECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(56) %i.a) #22, !noalias !78
   resume { ptr, i32 } %i.ao
 
 bb.m:                                             ; preds = %_RNvXs_NtCsbSS6DM8SDEO_5alloc5allocNtB4_6GlobalNtNtCshzWfHUSfYae_4core5alloc9Allocator8allocate.exit.i.i
@@ -524,7 +524,7 @@ bb.m:                                             ; preds = %_RNvXs_NtCsbSS6DM8S
 bb.n:                                             ; preds = %._crit_edge38
   %i.bh = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_RNvNtCshzWfHUSfYae_4core9panicking19panic_cannot_unwind() #24, !noalias !78
+  call void @_RNvNtCshzWfHUSfYae_4core9panicking19panic_cannot_unwind() #23, !noalias !78
   unreachable
 
 _RINvNtCshzWfHUSfYae_4core10intrinsics25typed_swap_nonoverlappingNtNtCsfjX3T6UU9IB_9hashbrown3raw13RawTableInnerECs85r3Sry2XhC_10load_cargo.exit: ; preds = %._crit_edge38
@@ -562,7 +562,7 @@ _RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.e
 bb.o:                                             ; preds = %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i
   %i.bx = sub nsw i64 0, %i.bp
   %i.by = getelementptr inbounds i8, ptr %.val2.i.i, i64 %i.bx
-  call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.by, i64 noundef %i.br, i64 noundef range(i64 1, -9223372036854775807) %.val1.i.i) #22, !noalias !84
+  call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.by, i64 noundef %i.br, i64 noundef range(i64 1, -9223372036854775807) %.val1.i.i) #21, !noalias !84
   br label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardNtNtBG_3raw13RawTableInnerNCINvMsa_B1u_B1s_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0EECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardNtNtBG_3raw13RawTableInnerNCINvMsa_B1u_B1s_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0EECs85r3Sry2XhC_10load_cargo.exit: ; preds = %_RINvNtCshzWfHUSfYae_4core10intrinsics25typed_swap_nonoverlappingNtNtCsfjX3T6UU9IB_9hashbrown3raw13RawTableInnerECs85r3Sry2XhC_10load_cargo.exit, %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i, %bb.o
@@ -654,7 +654,7 @@ _RNvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_13RawTableInner17find_insert_index.ex
   br i1 %i.dn, label %._crit_edge38.loopexit, label %.preheader
 
 bb.q:                                             ; preds = %bb.b
-  call fastcc void @_RNvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull %i.b, ptr nonnull @_RNCINvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB8_8RawTableTRNtCs9R0CJ7nmiec_5paths10AbsPathBufjEE14reserve_rehashNCINvNtBa_3map11make_hasherBS_jNtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherE0E0Cs85r3Sry2XhC_10load_cargo, i64 noundef 16, ptr noundef null) #25
+  call fastcc void @_RNvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull %i.b, ptr nonnull @_RNCINvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB8_8RawTableTRNtCs9R0CJ7nmiec_5paths10AbsPathBufjEE14reserve_rehashNCINvNtBa_3map11make_hasherBS_jNtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherE0E0Cs85r3Sry2XhC_10load_cargo, i64 noundef 16, ptr noundef null) #24
   br label %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner20reserve_rehash_innerNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner20reserve_rehash_innerNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.k, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardNtNtBG_3raw13RawTableInnerNCINvMsa_B1u_B1s_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0EECs85r3Sry2XhC_10load_cargo.exit, %bb.c, %bb.q
@@ -675,7 +675,7 @@ bb.a:
   br i1 %i.c, label %bb.b, label %bb.c, !prof !6
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = tail call { i64, i64 } @_RINvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB6_8RawTableTRNtCs9R0CJ7nmiec_5paths10AbsPathBufjEE14reserve_rehashNCINvNtB8_3map11make_hasherBQ_jNtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherE0ECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %2, i1 noundef zeroext true) #26 ; 0 uses
+  %i.d = tail call { i64, i64 } @_RINvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB6_8RawTableTRNtCs9R0CJ7nmiec_5paths10AbsPathBufjEE14reserve_rehashNCINvNtB8_3map11make_hasherBQ_jNtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherE0ECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %2, i1 noundef zeroext true) #25 ; 0 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -757,8 +757,8 @@ bb.g:                                             ; preds = %.thread, %bb.f
   br i1 %or.cond.i.i, label %bb.h, label %_RNvXs_NtCsbSS6DM8SDEO_5alloc5allocNtB4_6GlobalNtNtCshzWfHUSfYae_4core5alloc9Allocator8allocate.exit.i.i, !prof !8
 
 _RNvXs_NtCsbSS6DM8SDEO_5alloc5allocNtB4_6GlobalNtNtCshzWfHUSfYae_4core5alloc9Allocator8allocate.exit.i.i: ; preds = %bb.g
-  call void @_RNvCsiZ68L5R9VjM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #22, !noalias !114
-  %i.aj = call noundef align 16 ptr @_RNvCsiZ68L5R9VjM_7___rustc12___rust_alloc(i64 noundef %i.ag, i64 noundef range(i64 1, -9223372036854775807) 16) #22, !noalias !114 ; 2 uses
+  call void @_RNvCsiZ68L5R9VjM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #21, !noalias !114
+  %i.aj = call noundef align 16 ptr @_RNvCsiZ68L5R9VjM_7___rustc12___rust_alloc(i64 noundef %i.ag, i64 noundef range(i64 1, -9223372036854775807) 16) #21, !noalias !114 ; 2 uses
   %i.ak = icmp eq ptr %i.aj, null
   br i1 %i.ak, label %bb.i, label %bb.m
 
@@ -784,7 +784,7 @@ bb.k:                                             ; preds = %bb.h, %bb.i, %bb.j
 bb.l:                                             ; preds = %._crit_edge
   %i.ao = landingpad { ptr, i32 }
           cleanup
-  call fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardNtNtBG_3raw13RawTableInnerNCINvMsa_B1u_B1s_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0EECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(56) %i.a) #23, !noalias !116
+  call fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardNtNtBG_3raw13RawTableInnerNCINvMsa_B1u_B1s_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0EECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(56) %i.a) #22, !noalias !116
   resume { ptr, i32 } %i.ao
 
 bb.m:                                             ; preds = %_RNvXs_NtCsbSS6DM8SDEO_5alloc5allocNtB4_6GlobalNtNtCshzWfHUSfYae_4core5alloc9Allocator8allocate.exit.i.i
@@ -857,7 +857,7 @@ bb.m:                                             ; preds = %_RNvXs_NtCsbSS6DM8S
 bb.n:                                             ; preds = %._crit_edge38
   %i.bh = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_RNvNtCshzWfHUSfYae_4core9panicking19panic_cannot_unwind() #24, !noalias !116
+  call void @_RNvNtCshzWfHUSfYae_4core9panicking19panic_cannot_unwind() #23, !noalias !116
   unreachable
 
 _RINvNtCshzWfHUSfYae_4core10intrinsics25typed_swap_nonoverlappingNtNtCsfjX3T6UU9IB_9hashbrown3raw13RawTableInnerECs85r3Sry2XhC_10load_cargo.exit: ; preds = %._crit_edge38
@@ -895,7 +895,7 @@ _RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.e
 bb.o:                                             ; preds = %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i
   %i.bx = sub nsw i64 0, %i.bp
   %i.by = getelementptr inbounds i8, ptr %.val2.i.i, i64 %i.bx
-  call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.by, i64 noundef %i.br, i64 noundef range(i64 1, -9223372036854775807) %.val1.i.i) #22, !noalias !122
+  call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.by, i64 noundef %i.br, i64 noundef range(i64 1, -9223372036854775807) %.val1.i.i) #21, !noalias !122
   br label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardNtNtBG_3raw13RawTableInnerNCINvMsa_B1u_B1s_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0EECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardNtNtBG_3raw13RawTableInnerNCINvMsa_B1u_B1s_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0EECs85r3Sry2XhC_10load_cargo.exit: ; preds = %_RINvNtCshzWfHUSfYae_4core10intrinsics25typed_swap_nonoverlappingNtNtCsfjX3T6UU9IB_9hashbrown3raw13RawTableInnerECs85r3Sry2XhC_10load_cargo.exit, %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i, %bb.o
@@ -987,7 +987,7 @@ _RNvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_13RawTableInner17find_insert_index.ex
   br i1 %i.dn, label %._crit_edge38.loopexit, label %.preheader
 
 bb.q:                                             ; preds = %bb.b
-  call fastcc void @_RNvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull %i.b, ptr nonnull @_RNCINvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB8_8RawTableTjINtNtCsbSS6DM8SDEO_5alloc3vec3VecjEEE14reserve_rehashNCINvNtBa_3map11make_hasherjBT_NtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherE0E0Cs85r3Sry2XhC_10load_cargo, i64 noundef 32, ptr noundef nonnull @_RNvYNCINvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtBb_8RawTableTjINtNtCsbSS6DM8SDEO_5alloc3vec3VecjEEE14reserve_rehashNCINvNtBd_3map11make_hasherjBW_NtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherE0Es_0INtNtNtCshzWfHUSfYae_4core3ops8function6FnOnceTOhEE9call_onceCs85r3Sry2XhC_10load_cargo) #25
+  call fastcc void @_RNvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull %i.b, ptr nonnull @_RNCINvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB8_8RawTableTjINtNtCsbSS6DM8SDEO_5alloc3vec3VecjEEE14reserve_rehashNCINvNtBa_3map11make_hasherjBT_NtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherE0E0Cs85r3Sry2XhC_10load_cargo, i64 noundef 32, ptr noundef nonnull @_RNvYNCINvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtBb_8RawTableTjINtNtCsbSS6DM8SDEO_5alloc3vec3VecjEEE14reserve_rehashNCINvNtBd_3map11make_hasherjBW_NtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherE0Es_0INtNtNtCshzWfHUSfYae_4core3ops8function6FnOnceTOhEE9call_onceCs85r3Sry2XhC_10load_cargo) #24
   br label %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner20reserve_rehash_innerNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner20reserve_rehash_innerNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.k, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardNtNtBG_3raw13RawTableInnerNCINvMsa_B1u_B1s_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0EECs85r3Sry2XhC_10load_cargo.exit, %bb.c, %bb.q
@@ -1008,7 +1008,7 @@ bb.a:
   br i1 %i.c, label %bb.b, label %bb.c, !prof !6
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = tail call { i64, i64 } @_RINvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB6_8RawTableTjINtNtCsbSS6DM8SDEO_5alloc3vec3VecjEEE14reserve_rehashNCINvNtB8_3map11make_hasherjBR_NtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherE0ECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %2, i1 noundef zeroext true) #26 ; 0 uses
+  %i.d = tail call { i64, i64 } @_RINvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB6_8RawTableTjINtNtCsbSS6DM8SDEO_5alloc3vec3VecjEEE14reserve_rehashNCINvNtB8_3map11make_hasherjBR_NtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherE0ECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %2, i1 noundef zeroext true) #25 ; 0 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -1090,8 +1090,8 @@ bb.g:                                             ; preds = %.thread, %bb.f
   br i1 %or.cond.i.i, label %bb.h, label %_RNvXs_NtCsbSS6DM8SDEO_5alloc5allocNtB4_6GlobalNtNtCshzWfHUSfYae_4core5alloc9Allocator8allocate.exit.i.i, !prof !8
 
 _RNvXs_NtCsbSS6DM8SDEO_5alloc5allocNtB4_6GlobalNtNtCshzWfHUSfYae_4core5alloc9Allocator8allocate.exit.i.i: ; preds = %bb.g
-  call void @_RNvCsiZ68L5R9VjM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #22, !noalias !152
-  %i.aj = call noundef align 16 ptr @_RNvCsiZ68L5R9VjM_7___rustc12___rust_alloc(i64 noundef %i.ag, i64 noundef range(i64 1, -9223372036854775807) 16) #22, !noalias !152 ; 2 uses
+  call void @_RNvCsiZ68L5R9VjM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #21, !noalias !152
+  %i.aj = call noundef align 16 ptr @_RNvCsiZ68L5R9VjM_7___rustc12___rust_alloc(i64 noundef %i.ag, i64 noundef range(i64 1, -9223372036854775807) 16) #21, !noalias !152 ; 2 uses
   %i.ak = icmp eq ptr %i.aj, null
   br i1 %i.ak, label %bb.i, label %bb.m
 
@@ -1117,7 +1117,7 @@ bb.k:                                             ; preds = %bb.h, %bb.i, %bb.j
 bb.l:                                             ; preds = %._crit_edge
   %i.ao = landingpad { ptr, i32 }
           cleanup
-  call fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardNtNtBG_3raw13RawTableInnerNCINvMsa_B1u_B1s_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0EECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(56) %i.a) #23, !noalias !154
+  call fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardNtNtBG_3raw13RawTableInnerNCINvMsa_B1u_B1s_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0EECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(56) %i.a) #22, !noalias !154
   resume { ptr, i32 } %i.ao
 
 bb.m:                                             ; preds = %_RNvXs_NtCsbSS6DM8SDEO_5alloc5allocNtB4_6GlobalNtNtCshzWfHUSfYae_4core5alloc9Allocator8allocate.exit.i.i
@@ -1190,7 +1190,7 @@ bb.m:                                             ; preds = %_RNvXs_NtCsbSS6DM8S
 bb.n:                                             ; preds = %._crit_edge38
   %i.bh = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_RNvNtCshzWfHUSfYae_4core9panicking19panic_cannot_unwind() #24, !noalias !154
+  call void @_RNvNtCshzWfHUSfYae_4core9panicking19panic_cannot_unwind() #23, !noalias !154
   unreachable
 
 _RINvNtCshzWfHUSfYae_4core10intrinsics25typed_swap_nonoverlappingNtNtCsfjX3T6UU9IB_9hashbrown3raw13RawTableInnerECs85r3Sry2XhC_10load_cargo.exit: ; preds = %._crit_edge38
@@ -1228,7 +1228,7 @@ _RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.e
 bb.o:                                             ; preds = %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i
   %i.bx = sub nsw i64 0, %i.bp
   %i.by = getelementptr inbounds i8, ptr %.val2.i.i, i64 %i.bx
-  call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.by, i64 noundef %i.br, i64 noundef range(i64 1, -9223372036854775807) %.val1.i.i) #22, !noalias !160
+  call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.by, i64 noundef %i.br, i64 noundef range(i64 1, -9223372036854775807) %.val1.i.i) #21, !noalias !160
   br label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardNtNtBG_3raw13RawTableInnerNCINvMsa_B1u_B1s_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0EECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardNtNtBG_3raw13RawTableInnerNCINvMsa_B1u_B1s_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0EECs85r3Sry2XhC_10load_cargo.exit: ; preds = %_RINvNtCshzWfHUSfYae_4core10intrinsics25typed_swap_nonoverlappingNtNtCsfjX3T6UU9IB_9hashbrown3raw13RawTableInnerECs85r3Sry2XhC_10load_cargo.exit, %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i, %bb.o
@@ -1320,7 +1320,7 @@ _RNvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_13RawTableInner17find_insert_index.ex
   br i1 %i.dn, label %._crit_edge38.loopexit, label %.preheader
 
 bb.q:                                             ; preds = %bb.b
-  call fastcc void @_RNvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull %i.b, ptr nonnull @_RNCINvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB8_8RawTableTyyEE14reserve_rehashNCINvNtBa_3map11make_hasheryyNtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherE0E0Cs85r3Sry2XhC_10load_cargo, i64 noundef 16, ptr noundef null) #25
+  call fastcc void @_RNvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull %i.b, ptr nonnull @_RNCINvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB8_8RawTableTyyEE14reserve_rehashNCINvNtBa_3map11make_hasheryyNtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherE0E0Cs85r3Sry2XhC_10load_cargo, i64 noundef 16, ptr noundef null) #24
   br label %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner20reserve_rehash_innerNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner20reserve_rehash_innerNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.k, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardNtNtBG_3raw13RawTableInnerNCINvMsa_B1u_B1s_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0EECs85r3Sry2XhC_10load_cargo.exit, %bb.c, %bb.q
@@ -1341,7 +1341,7 @@ bb.a:
   br i1 %i.c, label %bb.b, label %bb.c, !prof !6
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = tail call { i64, i64 } @_RINvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB6_8RawTableTyyEE14reserve_rehashNCINvNtB8_3map11make_hasheryyNtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherE0ECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %2, i1 noundef zeroext true) #26 ; 0 uses
+  %i.d = tail call { i64, i64 } @_RINvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB6_8RawTableTyyEE14reserve_rehashNCINvNtB8_3map11make_hasheryyNtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherE0ECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %2, i1 noundef zeroext true) #25 ; 0 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -1381,7 +1381,7 @@ bb.b:                                             ; preds = %_RNvMs1_NtCsaH4Z5sD
   %i.r = load ptr, ptr %0, align 8, !nonnull !5, !noundef !5
   %i.s = sub nsw i64 0, %i.j
   %i.t = getelementptr inbounds i8, ptr %i.r, i64 %i.s
-  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.t, i64 noundef %i.l, i64 noundef range(i64 1, -9223372036854775807) %3) #22
+  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.t, i64 noundef %i.l, i64 noundef range(i64 1, -9223372036854775807) %3) #21
   br label %_RNvXs_NtNtNtCsdJdTcfBK2IX_14allocator_api26stable5alloc6globalNtB4_6GlobalNtB6_9Allocator10deallocate.exit
 
 _RNvXs_NtNtNtCsdJdTcfBK2IX_14allocator_api26stable5alloc6globalNtB4_6GlobalNtB6_9Allocator10deallocate.exit: ; preds = %bb.b, %_RNvMs1_NtCsaH4Z5sDJ4bD_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit, %bb.a
@@ -1450,7 +1450,7 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.b
   %i.b = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23
   unreachable
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc7raw_vec6RawVecNtNtBG_6string6StringEECs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.b
@@ -1476,7 +1476,7 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.b
   %i.b = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23
   unreachable
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc7raw_vec6RawVecNtNtCs4kMRW8zVVbM_3cfg8cfg_expr7CfgAtomEECs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.b
@@ -1523,7 +1523,7 @@ _RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.e
 bb.b:                                             ; preds = %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i
   %i.t = sub nsw i64 0, %i.l
   %i.u = getelementptr inbounds i8, ptr %.val2.i, i64 %i.t
-  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.u, i64 noundef %i.n, i64 noundef range(i64 1, -9223372036854775807) %.val1.i) #22, !noalias !171
+  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.u, i64 noundef %i.n, i64 noundef range(i64 1, -9223372036854775807) %.val1.i) #21, !noalias !171
   br label %_RNvXs1_NtCsfjX3T6UU9IB_9hashbrown10scopeguardINtB5_10ScopeGuardNtNtB7_3raw13RawTableInnerNCINvMsa_B11_BZ_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0ENtNtNtCshzWfHUSfYae_4core3ops4drop4Drop4dropCs85r3Sry2XhC_10load_cargo.exit
 
 _RNvXs1_NtCsfjX3T6UU9IB_9hashbrown10scopeguardINtB5_10ScopeGuardNtNtB7_3raw13RawTableInnerNCINvMsa_B11_BZ_14prepare_resizeNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalE0ENtNtNtCshzWfHUSfYae_4core3ops4drop4Drop4dropCs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.a, %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i, %bb.b
@@ -1740,7 +1740,7 @@ bb.e:                                             ; preds = %_RINvMsa_NtCsfjX3T6
   %i.af = load ptr, ptr %0, align 8, !alias.scope !191, !nonnull !5, !noundef !5
   %i.ag = sub i64 -48, %i.y
   %i.ah = getelementptr inbounds i8, ptr %i.af, i64 %i.ag
-  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.ah, i64 noundef %i.ab, i64 noundef range(i64 1, -9223372036854775807) 16) #22, !noalias !191
+  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.ah, i64 noundef %i.ab, i64 noundef range(i64 1, -9223372036854775807) 16) #21, !noalias !191
   br label %_RNvXsg_NtCsfjX3T6UU9IB_9hashbrown3rawINtB5_8RawTableTNtNtCsbSS6DM8SDEO_5alloc6string6StringBP_EENtNtNtCshzWfHUSfYae_4core3ops4drop4Drop4dropCs85r3Sry2XhC_10load_cargo.exit
 
 _RNvXsg_NtCsfjX3T6UU9IB_9hashbrown3rawINtB5_8RawTableTNtNtCsbSS6DM8SDEO_5alloc6string6StringBP_EENtNtNtCshzWfHUSfYae_4core3ops4drop4Drop4dropCs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.a, %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCsbSS6DM8SDEO_5alloc6string6StringB1a_EECs85r3Sry2XhC_10load_cargo.exit.i.i, %bb.e
@@ -1766,7 +1766,7 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.b
   %i.b = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23
   unreachable
 
 bb.e:                                             ; preds = %bb.c
@@ -1777,7 +1777,7 @@ bb.e:                                             ; preds = %bb.c
 .body:                                            ; preds = %bb.b, %bb.e
   %eh.lpad-body = phi { ptr, i32 } [ %i.c, %bb.e ], [ %i.a, %bb.b ]
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
-  invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecNtNtCs4kMRW8zVVbM_3cfg8cfg_expr7CfgAtomEECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(24) %i.d) #23
+  invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecNtNtCs4kMRW8zVVbM_3cfg8cfg_expr7CfgAtomEECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(24) %i.d) #22
           to label %common.resume unwind label %bb.h
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecNtNtCs4kMRW8zVVbM_3cfg8cfg_expr7CfgAtomEECs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.c
@@ -1794,7 +1794,7 @@ bb.f:                                             ; preds = %_RINvNtCshzWfHUSfYa
 bb.g:                                             ; preds = %bb.f
   %i.g = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23
   unreachable
 
 common.resume:                                    ; preds = %.body, %bb.f
@@ -1808,7 +1808,7 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecNtNtCs4
 bb.h:                                             ; preds = %.body
   %i.h = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23
   unreachable
 }
 
@@ -1827,7 +1827,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.b = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23
   unreachable
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc7raw_vec6RawVechEECs85r3Sry2XhC_10load_cargo.exit.i.i.i.i.i: ; preds = %bb.b
@@ -1892,7 +1892,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.b = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23
   unreachable
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc7raw_vec6RawVechEECs85r3Sry2XhC_10load_cargo.exit.i: ; preds = %bb.b
@@ -1925,7 +1925,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   %i.d = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23
   unreachable
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VechEECs85r3Sry2XhC_10load_cargo.exit.i.i.i: ; preds = %bb.b
@@ -1940,7 +1940,7 @@ bb.e:                                             ; preds = %_RINvNtCshzWfHUSfYa
 .body.i.i:                                        ; preds = %bb.e, %bb.c
   %eh.lpad-body.i.i = phi { ptr, i32 } [ %i.e, %bb.e ], [ %i.c, %bb.c ]
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32
-  invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtCs9R0CJ7nmiec_5paths10AbsPathBufECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(24) %i.f) #23
+  invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtCs9R0CJ7nmiec_5paths10AbsPathBufECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(24) %i.f) #22
           to label %common.resume.i.i unwind label %bb.h
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsbSS6DM8SDEO_5alloc6string6StringECs85r3Sry2XhC_10load_cargo.exit.i.i: ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VechEECs85r3Sry2XhC_10load_cargo.exit.i.i.i
@@ -1957,7 +1957,7 @@ bb.f:                                             ; preds = %_RINvNtCshzWfHUSfYa
 bb.g:                                             ; preds = %bb.f
   %i.i = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23
   unreachable
 
 common.resume.i.i:                                ; preds = %bb.f, %.body.i.i
@@ -1967,7 +1967,7 @@ common.resume.i.i:                                ; preds = %bb.f, %.body.i.i
 bb.h:                                             ; preds = %.body.i.i
   %i.j = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23
   unreachable
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueTNtNtCsbSS6DM8SDEO_5alloc6string6StringNtCs9R0CJ7nmiec_5paths10AbsPathBufEECs85r3Sry2XhC_10load_cargo.exit.i: ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsbSS6DM8SDEO_5alloc6string6StringECs85r3Sry2XhC_10load_cargo.exit.i.i
@@ -1990,7 +1990,7 @@ bb.j:                                             ; preds = %bb.i
 _RNvXs_NtCsbSS6DM8SDEO_5alloc5allocNtB4_6GlobalNtNtCshzWfHUSfYae_4core5alloc9Allocator10deallocate.exit.i.i.i.i: ; preds = %bb.j
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 24
   %.val.i.i = load ptr, ptr %i.o, align 8, !alias.scope !209, !nonnull !5, !noundef !5
-  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i, i64 noundef %.val1.i.i, i64 noundef 1) #22, !noalias !209
+  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i, i64 noundef %.val1.i.i, i64 noundef 1) #21, !noalias !209
   br label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6result6ResultTNtNtCsbSS6DM8SDEO_5alloc6string6StringNtCs9R0CJ7nmiec_5paths10AbsPathBufENtNtCsgIpRO4v45SJ_7base_db5input21ProcMacroLoadingErrorEECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6result6ResultTNtNtCsbSS6DM8SDEO_5alloc6string6StringNtCs9R0CJ7nmiec_5paths10AbsPathBufENtNtCsgIpRO4v45SJ_7base_db5input21ProcMacroLoadingErrorEECs85r3Sry2XhC_10load_cargo.exit: ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueTNtNtCsbSS6DM8SDEO_5alloc6string6StringNtCs9R0CJ7nmiec_5paths10AbsPathBufEECs85r3Sry2XhC_10load_cargo.exit.i, %bb.i, %bb.j, %_RNvXs_NtCsbSS6DM8SDEO_5alloc5allocNtB4_6GlobalNtNtCshzWfHUSfYae_4core5alloc9Allocator10deallocate.exit.i.i.i.i
@@ -2012,7 +2012,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.b = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23
   unreachable
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VechEECs85r3Sry2XhC_10load_cargo.exit.i: ; preds = %bb.a
@@ -2027,7 +2027,7 @@ bb.d:                                             ; preds = %_RINvNtCshzWfHUSfYa
 .body:                                            ; preds = %bb.b, %bb.d
   %eh.lpad-body = phi { ptr, i32 } [ %i.c, %bb.d ], [ %i.a, %bb.b ]
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
-  invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsbSS6DM8SDEO_5alloc6string6StringECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(24) %i.d) #23
+  invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsbSS6DM8SDEO_5alloc6string6StringECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(24) %i.d) #22
           to label %common.resume unwind label %bb.g
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsbSS6DM8SDEO_5alloc6string6StringECs85r3Sry2XhC_10load_cargo.exit: ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VechEECs85r3Sry2XhC_10load_cargo.exit.i
@@ -2044,7 +2044,7 @@ bb.e:                                             ; preds = %_RINvNtCshzWfHUSfYa
 bb.f:                                             ; preds = %bb.e
   %i.g = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23
   unreachable
 
 common.resume:                                    ; preds = %.body, %bb.e
@@ -2058,7 +2058,7 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsbSS6DM8SDEO_5alloc6string6StringEC
 bb.g:                                             ; preds = %.body
   %i.h = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23
   unreachable
 }
 
@@ -2158,21 +2158,21 @@ bb.e:                                             ; preds = %bb.d, %.thread.i
   br i1 %or.cond.i.i, label %bb.f, label %_RNvXs_NtNtNtCsdJdTcfBK2IX_14allocator_api26stable5alloc6globalNtB4_6GlobalNtB6_9Allocator8allocate.exit.i.i, !prof !8
 
 _RNvXs_NtNtNtCsdJdTcfBK2IX_14allocator_api26stable5alloc6globalNtB4_6GlobalNtB6_9Allocator8allocate.exit.i.i: ; preds = %bb.e
-  tail call void @_RNvCsiZ68L5R9VjM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #22, !noalias !221
-  %i.s = tail call noundef align 16 ptr @_RNvCsiZ68L5R9VjM_7___rustc12___rust_alloc(i64 noundef %i.p, i64 noundef range(i64 1, -9223372036854775807) 16) #22, !noalias !221 ; 2 uses
+  tail call void @_RNvCsiZ68L5R9VjM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #21, !noalias !221
+  %i.s = tail call noundef align 16 ptr @_RNvCsiZ68L5R9VjM_7___rustc12___rust_alloc(i64 noundef %i.p, i64 noundef range(i64 1, -9223372036854775807) 16) #21, !noalias !221 ; 2 uses
   %i.t = icmp eq ptr %i.s, null
   br i1 %i.t, label %bb.g, label %bb.i
 
 bb.f:                                             ; preds = %bb.e, %bb.d
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking9panic_fmt(ptr noundef nonnull @1, ptr noundef nonnull inttoptr (i64 57 to ptr), ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @2) #27, !noalias !221
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking9panic_fmt(ptr noundef nonnull @1, ptr noundef nonnull inttoptr (i64 57 to ptr), ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @2) #26, !noalias !221
   unreachable
 
 bb.g:                                             ; preds = %_RNvXs_NtNtNtCsdJdTcfBK2IX_14allocator_api26stable5alloc6globalNtB4_6GlobalNtB6_9Allocator8allocate.exit.i.i
-  tail call void @_RNvNtCsbSS6DM8SDEO_5alloc5alloc18handle_alloc_error(i64 noundef 16, i64 noundef %i.p) #28, !noalias !221
+  tail call void @_RNvNtCsbSS6DM8SDEO_5alloc5alloc18handle_alloc_error(i64 noundef 16, i64 noundef %i.p) #27, !noalias !221
   unreachable
 
 bb.h:                                             ; preds = %bb.c
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking9panic_fmt(ptr noundef nonnull @1, ptr noundef nonnull inttoptr (i64 57 to ptr), ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @2) #27, !noalias !222
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking9panic_fmt(ptr noundef nonnull @1, ptr noundef nonnull inttoptr (i64 57 to ptr), ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @2) #26, !noalias !222
   unreachable
 
 bb.i:                                             ; preds = %_RNvXs_NtNtNtCsdJdTcfBK2IX_14allocator_api26stable5alloc6globalNtB4_6GlobalNtB6_9Allocator8allocate.exit.i.i
@@ -2510,7 +2510,7 @@ bb.d:                                             ; preds = %bb.k, %bb.c
 bb.e:                                             ; preds = %bb.k, %bb.d
   %i.ak = landingpad { ptr, i32 }
           cleanup
-  invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardQNtNtBG_3raw13RawTableInnerNCNvMsa_B1v_B1t_15rehash_in_place0EECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(24) %i.a) #23
+  invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardQNtNtBG_3raw13RawTableInnerNCNvMsa_B1v_B1t_15rehash_in_place0EECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(24) %i.a) #22
           to label %bb.n unwind label %bb.m
 
 bb.f:                                             ; preds = %bb.d
@@ -2624,7 +2624,7 @@ bb.l:                                             ; preds = %bb.i, %bb.j, %.lr.p
 bb.m:                                             ; preds = %bb.e
   %i.ck = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23
   unreachable
 
 bb.n:                                             ; preds = %bb.e
@@ -2787,7 +2787,7 @@ bb.d:                                             ; preds = %_RNvMso_NtCsfjX3T6U
 bb.e:                                             ; preds = %bb.d
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.ab = load ptr, ptr %i.aa, align 8, !nonnull !5, !noundef !5
-  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.ab, i64 noundef %i.y, i64 noundef range(i64 1, -9223372036854775807) %i.w) #22
+  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.ab, i64 noundef %i.y, i64 noundef range(i64 1, -9223372036854775807) %i.w) #21
   br label %_RNvXs_NtCsbSS6DM8SDEO_5alloc5allocNtB4_6GlobalNtNtCshzWfHUSfYae_4core5alloc9Allocator10deallocate.exit
 
 _RNvXs_NtCsbSS6DM8SDEO_5alloc5allocNtB4_6GlobalNtNtCshzWfHUSfYae_4core5alloc9Allocator10deallocate.exit: ; preds = %bb.e, %bb.d, %_RNvMso_NtCsfjX3T6UU9IB_9hashbrown3rawINtB5_7RawIterTINtCsbq3eHDLgq0Z_8la_arena3IdxNtNtCsgIpRO4v45SJ_7base_db5input12CrateBuilderEINtNtCshzWfHUSfYae_4core6result6ResultTNtNtCsbSS6DM8SDEO_5alloc6string6StringNtCs9R0CJ7nmiec_5paths10AbsPathBufENtB1k_21ProcMacroLoadingErrorEEE13drop_elementsCs85r3Sry2XhC_10load_cargo.exit
@@ -2925,7 +2925,7 @@ bb.d:                                             ; preds = %_RINvMsi_NtCsfjX3T6
 bb.e:                                             ; preds = %bb.d
   %i.w = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24, !noalias !275
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23, !noalias !275
   unreachable
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc7raw_vec6RawVecjEECs85r3Sry2XhC_10load_cargo.exit.i.i.i: ; preds = %bb.d
@@ -3057,8 +3057,8 @@ _RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.e
   br i1 %i.n, label %bb.g, label %_RNvXs_NtCsbSS6DM8SDEO_5alloc5allocNtB4_6GlobalNtNtCshzWfHUSfYae_4core5alloc9Allocator8allocate.exit.i.i
 
 _RNvXs_NtCsbSS6DM8SDEO_5alloc5allocNtB4_6GlobalNtNtCshzWfHUSfYae_4core5alloc9Allocator8allocate.exit.i.i: ; preds = %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i
-  tail call void @_RNvCsiZ68L5R9VjM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #22, !noalias !297
-  %i.o = tail call noundef align 16 ptr @_RNvCsiZ68L5R9VjM_7___rustc12___rust_alloc(i64 noundef %i.k, i64 noundef range(i64 1, -9223372036854775807) 16) #22, !noalias !297 ; 2 uses
+  tail call void @_RNvCsiZ68L5R9VjM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #21, !noalias !297
+  %i.o = tail call noundef align 16 ptr @_RNvCsiZ68L5R9VjM_7___rustc12___rust_alloc(i64 noundef %i.k, i64 noundef range(i64 1, -9223372036854775807) 16) #21, !noalias !297 ; 2 uses
   %i.p = icmp eq ptr %i.o, null
   br i1 %i.p, label %bb.e, label %bb.g
 
@@ -3126,7 +3126,7 @@ bb.h:                                             ; preds = %.loopexit.i.i
 
 .body.i.i:                                        ; preds = %bb.j, %bb.h
   %eh.lpad-body.i.i = phi { ptr, i32 } [ %i.af, %bb.h ], [ %i.au, %bb.j ]
-  invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardTjQINtNtBG_3raw8RawTableTNtNtCsbSS6DM8SDEO_5alloc6string6StringB1R_EEENCNvMse_B1y_B1v_15clone_from_impl0EECs85r3Sry2XhC_10load_cargo(i64 %.sroa.011.027.i.i, ptr nonnull align 8 dereferenceable(32) %i.b) #23
+  invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown10scopeguard10ScopeGuardTjQINtNtBG_3raw8RawTableTNtNtCsbSS6DM8SDEO_5alloc6string6StringB1R_EEENCNvMse_B1y_B1v_15clone_from_impl0EECs85r3Sry2XhC_10load_cargo(i64 %.sroa.011.027.i.i, ptr nonnull align 8 dereferenceable(32) %i.b) #22
           to label %.body unwind label %bb.l, !noalias !302
 
 bb.i:                                             ; preds = %_RNvYTNtNtCsbSS6DM8SDEO_5alloc6string6StringB3_ENtNtCshzWfHUSfYae_4core5clone5Clone5cloneCs85r3Sry2XhC_10load_cargo.exit.i.i, %.lr.ph.i.i
@@ -3173,13 +3173,13 @@ bb.i:                                             ; preds = %_RNvYTNtNtCsbSS6DM8
 bb.j:                                             ; preds = %.noexc.i.i
   %i.au = landingpad { ptr, i32 }
           cleanup
-  invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsbSS6DM8SDEO_5alloc6string6StringECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.a) #23
+  invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsbSS6DM8SDEO_5alloc6string6StringECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.a) #22
           to label %.body.i.i unwind label %bb.k, !noalias !303
 
 bb.k:                                             ; preds = %bb.j
   %i.av = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24, !noalias !303
+  call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23, !noalias !303
   unreachable
 
 _RNvYTNtNtCsbSS6DM8SDEO_5alloc6string6StringB3_ENtNtCshzWfHUSfYae_4core5clone5Clone5cloneCs85r3Sry2XhC_10load_cargo.exit.i.i: ; preds = %.noexc.i.i
@@ -3198,7 +3198,7 @@ _RNvYTNtNtCsbSS6DM8SDEO_5alloc6string6StringB3_ENtNtCshzWfHUSfYae_4core5clone5Cl
 bb.l:                                             ; preds = %.body.i.i
   %i.be = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24, !noalias !303
+  call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23, !noalias !303
   unreachable
 
 bb.m:                                             ; preds = %bb.a
@@ -3206,7 +3206,7 @@ bb.m:                                             ; preds = %bb.a
   br label %bb.n
 
 .body:                                            ; preds = %.body.i.i
-  invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown3raw8RawTableTNtNtCsbSS6DM8SDEO_5alloc6string6StringB1i_EEECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(32) %i.b) #23
+  invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsfjX3T6UU9IB_9hashbrown3raw8RawTableTNtNtCsbSS6DM8SDEO_5alloc6string6StringB1i_EEECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(32) %i.b) #22
           to label %bb.p unwind label %bb.o
 
 .loopexit:                                        ; preds = %_RNvYTNtNtCsbSS6DM8SDEO_5alloc6string6StringB3_ENtNtCshzWfHUSfYae_4core5clone5Clone5cloneCs85r3Sry2XhC_10load_cargo.exit.i.i, %_RNvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB5_8RawTableTNtNtCsbSS6DM8SDEO_5alloc6string6StringBP_EE17new_uninitializedCs85r3Sry2XhC_10load_cargo.exit
@@ -3224,7 +3224,7 @@ bb.n:                                             ; preds = %.loopexit, %bb.m
 bb.o:                                             ; preds = %.body
   %i.bh = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24
+  call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23
   unreachable
 
 bb.p:                                             ; preds = %.body
@@ -3259,7 +3259,7 @@ _RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.e
 bb.b:                                             ; preds = %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
   %i.l = sub nuw nsw i64 -16, %i.e
   %i.m = getelementptr inbounds i8, ptr %.val, i64 %i.l
-  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.m, i64 noundef %i.h, i64 noundef range(i64 1, -9223372036854775807) 16) #22
+  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.m, i64 noundef %i.h, i64 noundef range(i64 1, -9223372036854775807) 16) #21
   br label %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTINtCsbq3eHDLgq0Z_8la_arena3IdxNtNtCsdcPuHeDsw6v_13project_model15cargo_workspace11PackageDataEuENtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTINtCsbq3eHDLgq0Z_8la_arena3IdxNtNtCsdcPuHeDsw6v_13project_model15cargo_workspace11PackageDataEuENtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.a, %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, %bb.b
@@ -3341,7 +3341,7 @@ bb.e:                                             ; preds = %_RINvMsa_NtCsfjX3T6
   %i.af = load ptr, ptr %0, align 8, !alias.scope !317, !nonnull !5, !noundef !5
   %i.ag = sub nuw nsw i64 -16, %i.y
   %i.ah = getelementptr inbounds i8, ptr %i.af, i64 %i.ag
-  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.ah, i64 noundef %i.ab, i64 noundef range(i64 1, -9223372036854775807) 16) #22, !noalias !317
+  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.ah, i64 noundef %i.ab, i64 noundef range(i64 1, -9223372036854775807) 16) #21, !noalias !317
   br label %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTINtCsbq3eHDLgq0Z_8la_arena3IdxNtNtCsgIpRO4v45SJ_7base_db5input12CrateBuilderEINtNtCs50pZefIA5Ye_8triomphe3arc3ArcNtNtCs33K2ylI4knu_10hir_expand10proc_macro15CrateProcMacrosEENtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTINtCsbq3eHDLgq0Z_8la_arena3IdxNtNtCsgIpRO4v45SJ_7base_db5input12CrateBuilderEINtNtCs50pZefIA5Ye_8triomphe3arc3ArcNtNtCs33K2ylI4knu_10hir_expand10proc_macro15CrateProcMacrosEENtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.a, %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTINtCsbq3eHDLgq0Z_8la_arena3IdxNtNtCsgIpRO4v45SJ_7base_db5input12CrateBuilderEINtNtCs50pZefIA5Ye_8triomphe3arc3ArcNtNtCs33K2ylI4knu_10hir_expand10proc_macro15CrateProcMacrosEEECs85r3Sry2XhC_10load_cargo.exit.i, %bb.e
@@ -3426,7 +3426,7 @@ bb.e:                                             ; preds = %_RINvMsa_NtCsfjX3T6
   %i.ah = load ptr, ptr %0, align 8, !alias.scope !331, !nonnull !5, !noundef !5
   %i.ai = sub i64 -64, %i.aa
   %i.aj = getelementptr inbounds i8, ptr %i.ah, i64 %i.ai
-  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.aj, i64 noundef %i.ad, i64 noundef range(i64 1, -9223372036854775807) 16) #22, !noalias !331
+  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.aj, i64 noundef %i.ad, i64 noundef range(i64 1, -9223372036854775807) 16) #21, !noalias !331
   br label %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTINtCsbq3eHDLgq0Z_8la_arena3IdxNtNtCsgIpRO4v45SJ_7base_db5input12CrateBuilderEINtNtCshzWfHUSfYae_4core6result6ResultTNtNtCsbSS6DM8SDEO_5alloc6string6StringNtCs9R0CJ7nmiec_5paths10AbsPathBufENtB1J_21ProcMacroLoadingErrorEENtNtB39_5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTINtCsbq3eHDLgq0Z_8la_arena3IdxNtNtCsgIpRO4v45SJ_7base_db5input12CrateBuilderEINtNtCshzWfHUSfYae_4core6result6ResultTNtNtCsbSS6DM8SDEO_5alloc6string6StringNtCs9R0CJ7nmiec_5paths10AbsPathBufENtB1J_21ProcMacroLoadingErrorEENtNtB39_5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.a, %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTINtCsbq3eHDLgq0Z_8la_arena3IdxNtNtCsgIpRO4v45SJ_7base_db5input12CrateBuilderEINtNtCshzWfHUSfYae_4core6result6ResultTNtNtCsbSS6DM8SDEO_5alloc6string6StringNtCs9R0CJ7nmiec_5paths10AbsPathBufENtB1G_21ProcMacroLoadingErrorEEECs85r3Sry2XhC_10load_cargo.exit.i, %bb.e
@@ -3571,7 +3571,7 @@ bb.l:                                             ; preds = %.noexc5.i.i.i.i, %b
   %i.av = landingpad { ptr, i32 }
           cleanup
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val5.i.i) ]
-  invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCs39E2wp1vf7X_6intern6symbol6SymbolECs85r3Sry2XhC_10load_cargo(ptr nonnull %.val5.i.i) #23
+  invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCs39E2wp1vf7X_6intern6symbol6SymbolECs85r3Sry2XhC_10load_cargo(ptr nonnull %.val5.i.i) #22
           to label %bb.q unwind label %bb.p, !noalias !347
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCs39E2wp1vf7X_6intern6symbol6SymbolECs85r3Sry2XhC_10load_cargo.exit7.i.i.i.i: ; preds = %.noexc6.i.i.i.i, %bb.i
@@ -3608,7 +3608,7 @@ bb.o:                                             ; preds = %bb.n, %bb.m
 bb.p:                                             ; preds = %bb.l
   %i.be = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24, !noalias !347
+  call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23, !noalias !347
   unreachable
 
 bb.q:                                             ; preds = %bb.l
@@ -3634,7 +3634,7 @@ bb.r:                                             ; preds = %_RINvMsa_NtCsfjX3T6
   %i.bn = load ptr, ptr %0, align 8, !alias.scope !345, !nonnull !5, !noundef !5
   %i.bo = sub nuw nsw i64 -16, %i.bg
   %i.bp = getelementptr inbounds i8, ptr %i.bn, i64 %i.bo
-  call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.bp, i64 noundef %i.bj, i64 noundef range(i64 1, -9223372036854775807) 16) #22, !noalias !345
+  call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.bp, i64 noundef %i.bj, i64 noundef range(i64 1, -9223372036854775807) 16) #21, !noalias !345
   br label %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCs4kMRW8zVVbM_3cfg8cfg_expr7CfgAtomuENtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCs4kMRW8zVVbM_3cfg8cfg_expr7CfgAtomuENtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.a, %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCs4kMRW8zVVbM_3cfg8cfg_expr7CfgAtomuEECs85r3Sry2XhC_10load_cargo.exit.i, %bb.r
@@ -3714,7 +3714,7 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.f
   %i.ab = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24, !noalias !367
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23, !noalias !367
   unreachable
 
 common.resume.i.i.i.i.i:                          ; preds = %bb.i, %bb.f
@@ -3734,7 +3734,7 @@ bb.i:                                             ; preds = %bb.h
 bb.j:                                             ; preds = %bb.i
   %i.ad = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24, !noalias !367
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23, !noalias !367
   unreachable
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueTNtNtCs4sl5YdnrCxp_3vfs8vfs_path7VfsPathNtBG_6FileIdEECs85r3Sry2XhC_10load_cargo.exit.i.i: ; preds = %bb.h, %bb.e
@@ -3761,7 +3761,7 @@ bb.k:                                             ; preds = %_RINvMsa_NtCsfjX3T6
   %i.ao = load ptr, ptr %0, align 8, !alias.scope !365, !nonnull !5, !noundef !5
   %i.ap = sub i64 -48, %i.ah
   %i.aq = getelementptr inbounds i8, ptr %i.ao, i64 %i.ap
-  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.aq, i64 noundef %i.ak, i64 noundef range(i64 1, -9223372036854775807) 16) #22, !noalias !365
+  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.aq, i64 noundef %i.ak, i64 noundef range(i64 1, -9223372036854775807) 16) #21, !noalias !365
   br label %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCs4sl5YdnrCxp_3vfs8vfs_path7VfsPathNtB1h_6FileIdENtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCs4sl5YdnrCxp_3vfs8vfs_path7VfsPathNtB1h_6FileIdENtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.a, %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCs4sl5YdnrCxp_3vfs8vfs_path7VfsPathNtB1e_6FileIdEECs85r3Sry2XhC_10load_cargo.exit.i, %bb.k
@@ -3843,7 +3843,7 @@ bb.e:                                             ; preds = %_RINvMsa_NtCsfjX3T6
   %i.af = load ptr, ptr %0, align 8, !alias.scope !381, !nonnull !5, !noundef !5
   %i.ag = sub i64 -48, %i.y
   %i.ah = getelementptr inbounds i8, ptr %i.af, i64 %i.ag
-  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.ah, i64 noundef %i.ab, i64 noundef range(i64 1, -9223372036854775807) 16) #22, !noalias !381
+  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.ah, i64 noundef %i.ab, i64 noundef range(i64 1, -9223372036854775807) 16) #21, !noalias !381
   br label %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCsbSS6DM8SDEO_5alloc6string6StringB1d_ENtNtB1h_5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCsbSS6DM8SDEO_5alloc6string6StringB1d_ENtNtB1h_5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.a, %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCsbSS6DM8SDEO_5alloc6string6StringB1a_EECs85r3Sry2XhC_10load_cargo.exit.i, %bb.e
@@ -3917,7 +3917,7 @@ bb.e:                                             ; preds = %_RINvMsi_NtCsfjX3T6
 bb.f:                                             ; preds = %bb.e
   %i.y = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24, !noalias !397
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23, !noalias !397
   unreachable
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VechEECs85r3Sry2XhC_10load_cargo.exit.i.i.i.i: ; preds = %_RINvMsi_NtCsfjX3T6UU9IB_9hashbrown3rawINtB6_12RawIterRangeTNtNtCsbSS6DM8SDEO_5alloc6string6StringINtNtBZ_3vec3VecBV_EEE9next_implKb0_ECs85r3Sry2XhC_10load_cargo.exit.i.i
@@ -3932,7 +3932,7 @@ bb.g:                                             ; preds = %_RINvNtCshzWfHUSfYa
 .body.i.i.i:                                      ; preds = %bb.g, %bb.e
   %eh.lpad-body.i.i.i = phi { ptr, i32 } [ %i.z, %bb.g ], [ %i.x, %bb.e ]
   %i.aa = getelementptr inbounds i8, ptr %i.u, i64 -24
-  invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecNtNtBG_6string6StringEECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(24) %i.aa) #23
+  invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecNtNtBG_6string6StringEECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(24) %i.aa) #22
           to label %common.resume.i.i.i unwind label %bb.j, !noalias !397
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsbSS6DM8SDEO_5alloc6string6StringECs85r3Sry2XhC_10load_cargo.exit.i.i.i: ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VechEECs85r3Sry2XhC_10load_cargo.exit.i.i.i.i
@@ -3949,7 +3949,7 @@ bb.h:                                             ; preds = %_RINvNtCshzWfHUSfYa
 bb.i:                                             ; preds = %bb.h
   %i.ad = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24, !noalias !397
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23, !noalias !397
   unreachable
 
 common.resume.i.i.i:                              ; preds = %bb.h, %.body.i.i.i
@@ -3959,7 +3959,7 @@ common.resume.i.i.i:                              ; preds = %bb.h, %.body.i.i.i
 bb.j:                                             ; preds = %.body.i.i.i
   %i.ae = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24, !noalias !397
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23, !noalias !397
   unreachable
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueTNtNtCsbSS6DM8SDEO_5alloc6string6StringINtNtBG_3vec3VecBC_EEECs85r3Sry2XhC_10load_cargo.exit.i.i: ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsbSS6DM8SDEO_5alloc6string6StringECs85r3Sry2XhC_10load_cargo.exit.i.i.i
@@ -3983,7 +3983,7 @@ bb.k:                                             ; preds = %_RINvMsa_NtCsfjX3T6
   %i.an = load ptr, ptr %0, align 8, !alias.scope !395, !nonnull !5, !noundef !5
   %i.ao = sub i64 -48, %i.ag
   %i.ap = getelementptr inbounds i8, ptr %i.an, i64 %i.ao
-  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.ap, i64 noundef %i.aj, i64 noundef range(i64 1, -9223372036854775807) 16) #22, !noalias !395
+  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.ap, i64 noundef %i.aj, i64 noundef range(i64 1, -9223372036854775807) 16) #21, !noalias !395
   br label %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCsbSS6DM8SDEO_5alloc6string6StringINtNtB1h_3vec3VecB1d_EENtNtB1h_5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCsbSS6DM8SDEO_5alloc6string6StringINtNtB1h_3vec3VecB1d_EENtNtB1h_5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.a, %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCsbSS6DM8SDEO_5alloc6string6StringINtNtB1e_3vec3VecB1a_EEECs85r3Sry2XhC_10load_cargo.exit.i, %bb.k
@@ -4057,7 +4057,7 @@ bb.e:                                             ; preds = %_RINvMsi_NtCsfjX3T6
 bb.f:                                             ; preds = %bb.e
   %i.y = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24, !noalias !411
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23, !noalias !411
   unreachable
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VechEECs85r3Sry2XhC_10load_cargo.exit.i.i.i.i: ; preds = %_RINvMsi_NtCsfjX3T6UU9IB_9hashbrown3rawINtB6_12RawIterRangeTNtNtCsbSS6DM8SDEO_5alloc6string6StringNtCs4kMRW8zVVbM_3cfg7CfgDiffEE9next_implKb0_ECs85r3Sry2XhC_10load_cargo.exit.i.i
@@ -4072,13 +4072,13 @@ bb.g:                                             ; preds = %_RINvNtCshzWfHUSfYa
 .body.i.i.i:                                      ; preds = %bb.g, %bb.e
   %eh.lpad-body.i.i.i = phi { ptr, i32 } [ %i.z, %bb.g ], [ %i.x, %bb.e ]
   %i.aa = getelementptr inbounds i8, ptr %i.u, i64 -48
-  invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtCs4kMRW8zVVbM_3cfg7CfgDiffECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(48) %i.aa) #23
+  invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtCs4kMRW8zVVbM_3cfg7CfgDiffECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(48) %i.aa) #22
           to label %bb.i unwind label %bb.h, !noalias !411
 
 bb.h:                                             ; preds = %.body.i.i.i
   %i.ab = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24, !noalias !411
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23, !noalias !411
   unreachable
 
 bb.i:                                             ; preds = %.body.i.i.i
@@ -4109,7 +4109,7 @@ bb.j:                                             ; preds = %_RINvMsa_NtCsfjX3T6
   %i.an = load ptr, ptr %0, align 8, !alias.scope !409, !nonnull !5, !noundef !5
   %i.ao = sub i64 -80, %i.ag
   %i.ap = getelementptr inbounds i8, ptr %i.an, i64 %i.ao
-  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.ap, i64 noundef %i.aj, i64 noundef range(i64 1, -9223372036854775807) 16) #22, !noalias !409
+  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.ap, i64 noundef %i.aj, i64 noundef range(i64 1, -9223372036854775807) 16) #21, !noalias !409
   br label %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCsbSS6DM8SDEO_5alloc6string6StringNtCs4kMRW8zVVbM_3cfg7CfgDiffENtNtB1h_5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCsbSS6DM8SDEO_5alloc6string6StringNtCs4kMRW8zVVbM_3cfg7CfgDiffENtNtB1h_5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.a, %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCsbSS6DM8SDEO_5alloc6string6StringNtCs4kMRW8zVVbM_3cfg7CfgDiffEECs85r3Sry2XhC_10load_cargo.exit.i, %bb.j
@@ -4144,7 +4144,7 @@ _RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.e
 bb.b:                                             ; preds = %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
   %i.l = sub nuw nsw i64 -16, %i.e
   %i.m = getelementptr inbounds i8, ptr %.val, i64 %i.l
-  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.m, i64 noundef %i.h, i64 noundef range(i64 1, -9223372036854775807) 16) #22
+  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.m, i64 noundef %i.h, i64 noundef range(i64 1, -9223372036854775807) 16) #21
   br label %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCsgIpRO4v45SJ_7base_db5input12SourceRootIdB1d_ENtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCsgIpRO4v45SJ_7base_db5input12SourceRootIdB1d_ENtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.a, %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, %bb.b
@@ -4176,7 +4176,7 @@ _RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.e
 bb.b:                                             ; preds = %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
   %i.j = sub nuw nsw i64 -16, %i.c
   %i.k = getelementptr inbounds i8, ptr %.val, i64 %i.j
-  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.k, i64 noundef %i.f, i64 noundef range(i64 1, -9223372036854775807) 16) #22
+  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.k, i64 noundef %i.f, i64 noundef range(i64 1, -9223372036854775807) 16) #21
   br label %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTRNtCs9R0CJ7nmiec_5paths10AbsPathBufjENtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTRNtCs9R0CJ7nmiec_5paths10AbsPathBufjENtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.a, %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, %bb.b
@@ -4247,7 +4247,7 @@ bb.e:                                             ; preds = %_RINvMsi_NtCsfjX3T6
 bb.f:                                             ; preds = %bb.e
   %i.v = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24, !noalias !427
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23, !noalias !427
   unreachable
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc7raw_vec6RawVecjEECs85r3Sry2XhC_10load_cargo.exit.i.i.i.i: ; preds = %bb.e
@@ -4277,7 +4277,7 @@ bb.g:                                             ; preds = %_RINvMsa_NtCsfjX3T6
   %i.ah = load ptr, ptr %0, align 8, !alias.scope !425, !nonnull !5, !noundef !5
   %i.ai = sub nuw nsw i64 -32, %i.aa
   %i.aj = getelementptr inbounds i8, ptr %i.ah, i64 %i.ai
-  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.aj, i64 noundef %i.ad, i64 noundef range(i64 1, -9223372036854775807) 16) #22, !noalias !425
+  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.aj, i64 noundef %i.ad, i64 noundef range(i64 1, -9223372036854775807) 16) #21, !noalias !425
   br label %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTjINtNtCsbSS6DM8SDEO_5alloc3vec3VecjEENtNtB1j_5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTjINtNtCsbSS6DM8SDEO_5alloc3vec3VecjEENtNtB1j_5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.a, %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTjINtNtCsbSS6DM8SDEO_5alloc3vec3VecjEEECs85r3Sry2XhC_10load_cargo.exit.i, %bb.g
@@ -4309,50 +4309,62 @@ _RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.e
 bb.b:                                             ; preds = %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
   %i.j = sub nuw nsw i64 -16, %i.c
   %i.k = getelementptr inbounds i8, ptr %.val, i64 %i.j
-  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.k, i64 noundef %i.f, i64 noundef range(i64 1, -9223372036854775807) 16) #22
+  tail call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.k, i64 noundef %i.f, i64 noundef range(i64 1, -9223372036854775807) 16) #21
   br label %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTyyENtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit
 
 _RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTyyENtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs85r3Sry2XhC_10load_cargo.exit: ; preds = %bb.a, %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, %bb.b
   ret void
 }
 
-; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, argmem: readwrite, inaccessiblemem: write, target_mem: none) uwtable
-define hidden void @_RNvXsh_NtCsfjX3T6UU9IB_9hashbrown3rawINtB5_8RawTableTINtCsbq3eHDLgq0Z_8la_arena3IdxNtNtCsgIpRO4v45SJ_7base_db5input12CrateBuilderEINtNtCshzWfHUSfYae_4core6result6ResultTNtNtCsbSS6DM8SDEO_5alloc6string6StringNtCs9R0CJ7nmiec_5paths10AbsPathBufENtB1l_21ProcMacroLoadingErrorEEENtNtNtNtB29_4iter6traits7collect12IntoIterator9into_iterCs85r3Sry2XhC_10load_cargo(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([64 x i8]) align 8 captures(none) dereferenceable(64) initializes((0, 50), (56, 64)) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(32) %1) unnamed_addr #9 personality ptr @rust_eh_personality !guid !433 {
+; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
+define hidden void @_RNvXsh_NtCsfjX3T6UU9IB_9hashbrown3rawINtB5_8RawTableTINtCsbq3eHDLgq0Z_8la_arena3IdxNtNtCsgIpRO4v45SJ_7base_db5input12CrateBuilderEINtNtCshzWfHUSfYae_4core6result6ResultTNtNtCsbSS6DM8SDEO_5alloc6string6StringNtCs9R0CJ7nmiec_5paths10AbsPathBufENtB1l_21ProcMacroLoadingErrorEEENtNtNtNtB29_4iter6traits7collect12IntoIterator9into_iterCs85r3Sry2XhC_10load_cargo(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([64 x i8]) align 8 captures(none) dereferenceable(64) initializes((0, 50), (56, 64)) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(32) %1) unnamed_addr #6 personality ptr @rust_eh_personality !guid !433 {
 bb.a:
   %i.a = load ptr, ptr %1, align 8, !nonnull !5, !noundef !5 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.c = load i64, ptr %i.b, align 8, !noundef !5 ; 4 uses
+  %i.c = load i64, ptr %i.b, align 8, !noundef !5 ; 3 uses
+  %2 = add i64 %i.c, 1                            ; 2 uses
   %.val3.i = load <16 x i8>, ptr %i.a, align 16, !noalias !434
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.e = load i64, ptr %i.d, align 8, !noundef !5
   %i.f = icmp eq i64 %i.c, 0
-  br i1 %i.f, label %_RNvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB5_8RawTableTINtCsbq3eHDLgq0Z_8la_arena3IdxNtNtCsgIpRO4v45SJ_7base_db5input12CrateBuilderEINtNtCshzWfHUSfYae_4core6result6ResultTNtNtCsbSS6DM8SDEO_5alloc6string6StringNtCs9R0CJ7nmiec_5paths10AbsPathBufENtB1l_21ProcMacroLoadingErrorEEE15into_allocationCs85r3Sry2XhC_10load_cargo.exit, label %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a
+  br i1 %i.f, label %_RNvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB5_8RawTableTINtCsbq3eHDLgq0Z_8la_arena3IdxNtNtCsgIpRO4v45SJ_7base_db5input12CrateBuilderEINtNtCshzWfHUSfYae_4core6result6ResultTNtNtCsbSS6DM8SDEO_5alloc6string6StringNtCs9R0CJ7nmiec_5paths10AbsPathBufENtB1l_21ProcMacroLoadingErrorEEE15into_allocationCs85r3Sry2XhC_10load_cargo.exit, label %3
 
-_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a: ; preds = %bb.a
-  %2 = mul i64 %i.c, 56                           ; 2 uses
-  %i.g = add i64 %2, 56
-  %3 = icmp ult i64 %i.g, -15
-  tail call void @llvm.assume(i1 %3)
-  %i.h = and i64 %2, -16                          ; 2 uses
-  %4 = add i64 %i.h, 64                           ; 2 uses
+3:                                                ; preds = %bb.a
+  %4 = tail call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %2, i64 56) ; 2 uses
+  %5 = extractvalue { i64, i1 } %4, 1
+  br i1 %5, label %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a, !prof !6
+
+_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a: ; preds = %3
+  %6 = extractvalue { i64, i1 } %4, 0
+  %i.g = add nuw i64 %6, 8
+  %i.h = and i64 %i.g, -16                        ; 3 uses
   %i.i = add i64 %i.c, 17
-  %i.j = add i64 %i.i, %4                         ; 3 uses
-  %5 = icmp uge i64 %i.j, %4
-  tail call void @llvm.assume(i1 %5)
-  %i.k = icmp ult i64 %i.j, 9223372036854775793
-  tail call void @llvm.assume(i1 %i.k)
-  %6 = sub i64 -64, %i.h
-  %7 = getelementptr inbounds i8, ptr %i.a, i64 %6
+  %i.j = add i64 %i.i, %i.h                       ; 3 uses
+  %i.k = icmp ult i64 %i.j, %i.h
+  br i1 %i.k, label %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %7, !prof !6
+
+7:                                                ; preds = %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a
+  %8 = icmp ugt i64 %i.j, 9223372036854775792
+  br i1 %8, label %9, label %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+
+9:                                                ; preds = %7
+  br label %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+
+_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i: ; preds = %9, %7, %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a, %3
+  %.sroa.9.0.i = phi i64 [ %i.h, %7 ], [ undef, %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ], [ undef, %9 ], [ undef, %3 ]
+  %.sroa.7.0.i = phi i64 [ %i.j, %7 ], [ undef, %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ], [ undef, %9 ], [ undef, %3 ]
+  %.sroa.0.0.i = phi i64 [ 16, %7 ], [ 0, %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ], [ 0, %9 ], [ 0, %3 ]
+  %10 = sub nsw i64 0, %.sroa.9.0.i
+  %11 = getelementptr inbounds i8, ptr %i.a, i64 %10
   br label %_RNvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB5_8RawTableTINtCsbq3eHDLgq0Z_8la_arena3IdxNtNtCsgIpRO4v45SJ_7base_db5input12CrateBuilderEINtNtCshzWfHUSfYae_4core6result6ResultTNtNtCsbSS6DM8SDEO_5alloc6string6StringNtCs9R0CJ7nmiec_5paths10AbsPathBufENtB1l_21ProcMacroLoadingErrorEEE15into_allocationCs85r3Sry2XhC_10load_cargo.exit
 
-_RNvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB5_8RawTableTINtCsbq3eHDLgq0Z_8la_arena3IdxNtNtCsgIpRO4v45SJ_7base_db5input12CrateBuilderEINtNtCshzWfHUSfYae_4core6result6ResultTNtNtCsbSS6DM8SDEO_5alloc6string6StringNtCs9R0CJ7nmiec_5paths10AbsPathBufENtB1l_21ProcMacroLoadingErrorEEE15into_allocationCs85r3Sry2XhC_10load_cargo.exit: ; preds = %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a, %bb.a
-  %.sroa.511.0 = phi ptr [ undef, %bb.a ], [ %7, %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ]
-  %.sroa.410.0 = phi i64 [ undef, %bb.a ], [ %i.j, %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ]
-  %.sink.i = phi i64 [ 0, %bb.a ], [ 16, %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ]
+_RNvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB5_8RawTableTINtCsbq3eHDLgq0Z_8la_arena3IdxNtNtCsgIpRO4v45SJ_7base_db5input12CrateBuilderEINtNtCshzWfHUSfYae_4core6result6ResultTNtNtCsbSS6DM8SDEO_5alloc6string6StringNtCs9R0CJ7nmiec_5paths10AbsPathBufENtB1l_21ProcMacroLoadingErrorEEE15into_allocationCs85r3Sry2XhC_10load_cargo.exit: ; preds = %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, %bb.a
+  %.sroa.511.0 = phi ptr [ %11, %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sroa.410.0 = phi i64 [ %.sroa.7.0.i, %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sink.i = phi i64 [ %.sroa.0.0.i, %_RNvMs1_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ 0, %bb.a ]
   %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.m = icmp sgt <16 x i8> %.val3.i, splat (i8 -1)
-  %8 = getelementptr i8, ptr %i.a, i64 %i.c
-  %i.n = getelementptr i8, ptr %8, i64 1
+  %i.n = getelementptr inbounds nuw i8, ptr %i.a, i64 %2
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %i.a, ptr %i.o, align 8
   %.sroa.0.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -4387,7 +4399,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.c = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #24
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() #23
   unreachable
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc7raw_vec6RawVecjEECs85r3Sry2XhC_10load_cargo.exit.i.i.i: ; preds = %bb.b
@@ -4402,31 +4414,31 @@ _RNCINvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB8_8RawTableTjINtNtCsbSS6DM8SDEO_5al
 declare noundef range(i32 0, 10) i32 @rust_eh_personality(i32 noundef, i32 noundef, i64 noundef, ptr noundef, ptr noundef) unnamed_addr #2
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
-declare void @llvm.lifetime.start.p0(ptr captures(none)) #10
+declare void @llvm.lifetime.start.p0(ptr captures(none)) #9
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
-declare void @llvm.lifetime.end.p0(ptr captures(none)) #10
+declare void @llvm.lifetime.end.p0(ptr captures(none)) #9
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #11
+declare void @llvm.assume(i1 noundef) #10
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.ctlz.i64(i64, i1 immarg) #12
+declare i64 @llvm.ctlz.i64(i64, i1 immarg) #11
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
-declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #10
+declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #9
 
 ; Function Attrs: cold minsize noreturn nonlazybind optsize uwtable
-declare void @_RNvNtCsbSS6DM8SDEO_5alloc5alloc18handle_alloc_error(i64 noundef range(i64 1, -9223372036854775807), i64 noundef) unnamed_addr #13
+declare void @_RNvNtCsbSS6DM8SDEO_5alloc5alloc18handle_alloc_error(i64 noundef range(i64 1, -9223372036854775807), i64 noundef) unnamed_addr #12
 
 ; Function Attrs: cold noinline noreturn nonlazybind uwtable
-declare void @_RNvNtCshzWfHUSfYae_4core9panicking9panic_fmt(ptr noundef nonnull, ptr noundef nonnull, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24)) unnamed_addr #14
+declare void @_RNvNtCshzWfHUSfYae_4core9panicking9panic_fmt(ptr noundef nonnull, ptr noundef nonnull, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24)) unnamed_addr #13
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #15
+declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #14
 
 ; Function Attrs: cold minsize noinline noreturn nounwind nonlazybind optsize uwtable
-declare void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() unnamed_addr #16
+declare void @_RNvNtCshzWfHUSfYae_4core9panicking16panic_in_cleanup() unnamed_addr #15
 
 ; Function Attrs: nonlazybind uwtable
 declare { i64, i64 } @_RNvMNtCsfjX3T6UU9IB_9hashbrown3rawNtB2_11Fallibility9alloc_err(i1 noundef zeroext, i64 noundef range(i64 1, -9223372036854775807), i64 noundef) unnamed_addr #1
@@ -4435,10 +4447,10 @@ declare { i64, i64 } @_RNvMNtCsfjX3T6UU9IB_9hashbrown3rawNtB2_11Fallibility9allo
 declare { i64, i64 } @_RNvMNtCsfjX3T6UU9IB_9hashbrown3rawNtB2_11Fallibility17capacity_overflow(i1 noundef zeroext) unnamed_addr #1
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare i16 @llvm.cttz.i16(i16, i1 immarg) #12
+declare i16 @llvm.cttz.i16(i16, i1 immarg) #11
 
 ; Function Attrs: cold minsize noinline noreturn nounwind nonlazybind optsize uwtable
-declare void @_RNvNtCshzWfHUSfYae_4core9panicking19panic_cannot_unwind() unnamed_addr #16
+declare void @_RNvNtCshzWfHUSfYae_4core9panicking19panic_cannot_unwind() unnamed_addr #15
 
 ; Function Attrs: nonlazybind uwtable
 declare hidden void @_RNvXsp_NtCsbSS6DM8SDEO_5alloc3vecINtB5_3VecNtNtB7_6string6StringENtNtNtCshzWfHUSfYae_4core3ops4drop4Drop4dropCs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(24)) unnamed_addr #1
@@ -4480,25 +4492,25 @@ declare hidden noundef i64 @_RINvYNtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherNtN
 declare void @_RNvCsiZ68L5R9VjM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() unnamed_addr #2
 
 ; Function Attrs: nounwind nonlazybind allockind("alloc,uninitialized,aligned") allocsize(0) uwtable
-declare noalias noundef ptr @_RNvCsiZ68L5R9VjM_7___rustc12___rust_alloc(i64 noundef, i64 allocalign noundef range(i64 1, -9223372036854775807)) unnamed_addr #17
+declare noalias noundef ptr @_RNvCsiZ68L5R9VjM_7___rustc12___rust_alloc(i64 noundef, i64 allocalign noundef range(i64 1, -9223372036854775807)) unnamed_addr #16
 
 ; Function Attrs: nonlazybind uwtable
 declare hidden noundef i64 @_RNvMs0_NtCs50pZefIA5Ye_8triomphe3arcINtB5_8ArcInnerINtNtCsbSS6DM8SDEO_5alloc5boxed3BoxeEE14offset_of_dataCs85r3Sry2XhC_10load_cargo(ptr noundef) unnamed_addr #1
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare { i64, i1 } @llvm.umul.with.overflow.i64(i64, i64) #18
+declare { i64, i1 } @llvm.umul.with.overflow.i64(i64, i64) #17
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
-declare void @llvm.memmove.p0.p0.i64(ptr writeonly captures(none), ptr readonly captures(none), i64, i1 immarg) #10
+declare void @llvm.memmove.p0.p0.i64(ptr writeonly captures(none), ptr readonly captures(none), i64, i1 immarg) #9
 
 ; Function Attrs: nonlazybind uwtable
 declare hidden void @_RINvNvNtCshzWfHUSfYae_4core3ptr25swap_nonoverlapping_bytes26swap_nonoverlapping_chunksKj8_ECs85r3Sry2XhC_10load_cargo(ptr noundef, ptr noundef, i64 noundef range(i64 1, 0)) unnamed_addr #1
 
 ; Function Attrs: cold nonlazybind uwtable
-declare void @_RNvMs2_NtCs39E2wp1vf7X_6intern6symbolNtB5_6Symbol9drop_slow(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(8)) unnamed_addr #19
+declare void @_RNvMs2_NtCs39E2wp1vf7X_6intern6symbolNtB5_6Symbol9drop_slow(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(8)) unnamed_addr #18
 
 ; Function Attrs: nounwind nonlazybind allockind("free") uwtable
-declare void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr allocptr noundef nonnull captures(address), i64 noundef, i64 noundef range(i64 1, -9223372036854775807)) unnamed_addr #20
+declare void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr allocptr noundef nonnull captures(address), i64 noundef, i64 noundef range(i64 1, -9223372036854775807)) unnamed_addr #19
 
 ; Function Attrs: nonlazybind uwtable
 declare hidden void @_RNvMsd_NtCs50pZefIA5Ye_8triomphe3arcINtB5_3ArcINtNtCsbSS6DM8SDEO_5alloc5boxed3BoxeEE10drop_innerCs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef align 8 dereferenceable(8)) unnamed_addr #1
@@ -4510,13 +4522,13 @@ declare hidden void @_RNvMsd_NtCs50pZefIA5Ye_8triomphe3arcINtB5_3ArcNtNtCs33K2yl
 declare void @_RNvXs4_NtCsbSS6DM8SDEO_5alloc6stringNtB5_6StringNtNtCshzWfHUSfYae_4core5clone5Clone5clone(ptr dead_on_unwind noalias nofree noundef writable sret([24 x i8]) align 8 captures(none) dereferenceable(24), ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24)) unnamed_addr #1
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
-declare void @llvm.experimental.noalias.scope.decl(metadata) #21
+declare void @llvm.experimental.noalias.scope.decl(metadata) #20
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umax.i64(i64, i64) #18
+declare i64 @llvm.umax.i64(i64, i64) #17
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umin.i64(i64, i64) #18
+declare i64 @llvm.umin.i64(i64, i64) #17
 
 attributes #0 = { cold noinline nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #1 = { nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
@@ -4527,26 +4539,25 @@ attributes #5 = { nofree norecurse nosync nounwind nonlazybind memory(readwrite,
 attributes #6 = { mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #7 = { mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: readwrite) uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #8 = { nofree norecurse nosync nounwind nonlazybind memory(readwrite, target_mem: none) uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #9 = { mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, argmem: readwrite, inaccessiblemem: write, target_mem: none) uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #10 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #11 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #12 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #13 = { cold minsize noreturn nonlazybind optsize uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #14 = { cold noinline noreturn nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #15 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #16 = { cold minsize noinline noreturn nounwind nonlazybind optsize uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #17 = { nounwind nonlazybind allockind("alloc,uninitialized,aligned") allocsize(0) uwtable "alloc-family"="__rust_alloc" "alloc-variant-zeroed"="_RNvCsiZ68L5R9VjM_7___rustc19___rust_alloc_zeroed" "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #18 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #19 = { cold nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #20 = { nounwind nonlazybind allockind("free") uwtable "alloc-family"="__rust_alloc" "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #21 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
-attributes #22 = { nounwind }
-attributes #23 = { cold }
-attributes #24 = { cold noreturn nounwind }
-attributes #25 = { inlinehint }
-attributes #26 = { noinline }
-attributes #27 = { noinline noreturn }
-attributes #28 = { noreturn }
+attributes #9 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
+attributes #10 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #11 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #12 = { cold minsize noreturn nonlazybind optsize uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #13 = { cold noinline noreturn nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #14 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
+attributes #15 = { cold minsize noinline noreturn nounwind nonlazybind optsize uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #16 = { nounwind nonlazybind allockind("alloc,uninitialized,aligned") allocsize(0) uwtable "alloc-family"="__rust_alloc" "alloc-variant-zeroed"="_RNvCsiZ68L5R9VjM_7___rustc19___rust_alloc_zeroed" "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #17 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #18 = { cold nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #19 = { nounwind nonlazybind allockind("free") uwtable "alloc-family"="__rust_alloc" "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #20 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
+attributes #21 = { nounwind }
+attributes #22 = { cold }
+attributes #23 = { cold noreturn nounwind }
+attributes #24 = { inlinehint }
+attributes #25 = { noinline }
+attributes #26 = { noinline noreturn }
+attributes #27 = { noreturn }
 
 !llvm.module.flags = !{!0, !1, !2}
 !llvm.ident = !{!3}

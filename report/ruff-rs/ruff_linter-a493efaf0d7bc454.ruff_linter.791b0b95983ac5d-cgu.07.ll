@@ -205,31 +205,36 @@ bb.b:                                             ; preds = %bb.a
   %.not.i.i.i.i = icmp eq i64 %i.k, 1
   %i.p = icmp eq i64 %i.i, 0
   call void @llvm.assume(i1 %i.p)
+  %i.q = getelementptr inbounds nuw i8, ptr %1, i64 24
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 24
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 24
+  br label %4
+
+4:                                                ; preds = %_RNCINvMs6_NtNtNtCs4NRVxsYgnAr_4core5array4iter10iter_innerINtB8_15PolymorphicIterSINtNtNtBe_3mem12maybe_uninit11MaybeUninitTNtNtCscdodAO9FK5_5alloc6string6StringNtNtCs8w9c0syp1Hj_13ruff_notebook5index13NotebookIndexEEE8try_folduNCINvMNtNtBe_3ops9try_traitINtB3K_17NeverShortCircuituE10wrap_mut_2uB1X_NCINvNvNtNtNtNtBe_4iter6traits8iterator8Iterator8for_each4callB1X_NCINvXs1i_NtCsgQfI1edjipl_9hashbrown3mapINtB62_7HashMapB1Y_B2z_NtCsjp5HOZs6k8V_10rustc_hash13FxBuildHasherEINtNtB4Z_7collect6ExtendB1X_E6extendAB1X_j1_E0E0E0B45_E0CsEhZmuQNqkz_11ruff_linter.exit.i.i.i.i, %.lr.ph.i.i.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !2108
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.d, ptr noundef nonnull align 8 dereferenceable(24) %1, i64 24, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !2108
-  %i.q = getelementptr inbounds nuw i8, ptr %1, i64 24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.c, ptr noundef nonnull align 8 dereferenceable(24) %i.q, i64 24, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !2108
   call void @llvm.experimental.noalias.scope.decl(metadata !2109)
-  %2 = invoke noundef i64 @_RINvYNtCsjp5HOZs6k8V_10rustc_hash13FxBuildHasherNtNtCs4NRVxsYgnAr_4core4hash11BuildHasher8hash_oneRNtNtCscdodAO9FK5_5alloc6string6StringECsEhZmuQNqkz_11ruff_linter(ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.h, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.d)
+  %5 = invoke noundef i64 @_RINvYNtCsjp5HOZs6k8V_10rustc_hash13FxBuildHasherNtNtCs4NRVxsYgnAr_4core4hash11BuildHasher8hash_oneRNtNtCscdodAO9FK5_5alloc6string6StringECsEhZmuQNqkz_11ruff_linter(ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.h, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.d)
           to label %bb.c unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !2110 ; 2 uses
 
-bb.c:                                             ; preds = %.lr.ph.i.i.i.i
+bb.c:                                             ; preds = %4
   invoke void @_RINvMs6_NtCsgQfI1edjipl_9hashbrown3rawINtB6_8RawTableTNtNtCscdodAO9FK5_5alloc6string6StringNtNtCs8w9c0syp1Hj_13ruff_notebook5index13NotebookIndexEE7reserveNCINvNtB8_3map11make_hasherBQ_B1r_NtCsjp5HOZs6k8V_10rustc_hash13FxBuildHasherE0ECsEhZmuQNqkz_11ruff_linter(ptr noalias noundef nonnull align 8 dereferenceable(32) %i.g, i64 noundef 1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.h)
           to label %.noexc.i.i.i.i.i.i.i.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !2111
 
 .noexc.i.i.i.i.i.i.i.i.i:                         ; preds = %bb.c
   %.val.i.i.i.i.i.i.i.i.i.i = load ptr, ptr %i.g, align 8, !alias.scope !2112, !noalias !2113, !nonnull !8, !noundef !8 ; 3 uses
   %.val7.i.i.i.i.i.i.i.i.i.i = load i64, ptr %i.m, align 8, !alias.scope !2112, !noalias !2113, !noundef !8 ; 3 uses
-  %i.r = lshr i64 %2, 57
+  %i.r = lshr i64 %5, 57
   %i.s = trunc nuw nsw i64 %i.r to i8             ; 3 uses
   %i.t = insertelement <16 x i8> poison, i8 %i.s, i64 0
   %i.u = shufflevector <16 x i8> %i.t, <16 x i8> poison, <16 x i32> zeroinitializer
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.g, %.noexc.i.i.i.i.i.i.i.i.i
-  %.pn.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %2, %.noexc.i.i.i.i.i.i.i.i.i ], [ %i.au, %bb.g ]
+  %.pn.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %5, %.noexc.i.i.i.i.i.i.i.i.i ], [ %i.au, %bb.g ]
   %.sroa.4.0.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ undef, %.noexc.i.i.i.i.i.i.i.i.i ], [ %.sroa.4.120.i.i.i.i.i.i.i.i.i.i.i, %bb.g ]
   %.sroa.04.0.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ 0, %.noexc.i.i.i.i.i.i.i.i.i ], [ %.sroa.04.122.i.i.i.i.i.i.i.i.i.i.i, %bb.g ]
   %i.v = phi i64 [ 0, %.noexc.i.i.i.i.i.i.i.i.i ], [ %i.at, %bb.g ]
@@ -315,8 +320,7 @@ bb.j:                                             ; preds = %.noexc6.i.i.i.i.i.i
   %i.bd = getelementptr inbounds [48 x i8], ptr %i.bc, i64 %i.ae
   %i.be = getelementptr inbounds i8, ptr %i.bd, i64 -24 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.b, ptr noundef nonnull align 8 dereferenceable(24) %i.be, i64 24, i1 false), !noalias !2117
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 24
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.be, ptr noundef nonnull align 8 dereferenceable(24) %3, i64 24, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.be, ptr noundef nonnull align 8 dereferenceable(24) %2, i64 24, i1 false)
   invoke void @_RNvXso_NtCscdodAO9FK5_5alloc3vecINtB5_3VechENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCsEhZmuQNqkz_11ruff_linter(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.d)
           to label %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3mapINtB5_7HashMapNtNtCscdodAO9FK5_5alloc6string6StringNtNtCs8w9c0syp1Hj_13ruff_notebook5index13NotebookIndexNtCsjp5HOZs6k8V_10rustc_hash13FxBuildHasherE6insertCsEhZmuQNqkz_11ruff_linter.exit.i.i.i.i.i.i.i.i unwind label %bb.k, !noalias !2110
 
@@ -336,8 +340,7 @@ _RNvMs1_NtCsgQfI1edjipl_9hashbrown3mapINtB5_7HashMapNtNtCscdodAO9FK5_5alloc6stri
   %.sroa.3.0.i.ph.i.i.i.i.i.i.i.i.i.i = phi i64 [ %i.bb, %bb.i ], [ %.sroa.4.121.i.i.i.i.i.i.i.i.i.i.i, %bb.h ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, ptr noundef nonnull align 8 dereferenceable(24) %i.d, i64 24, i1 false), !noalias !2118
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 24
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.n, ptr noundef nonnull align 8 dereferenceable(24) %4, i64 24, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.n, ptr noundef nonnull align 8 dereferenceable(24) %3, i64 24, i1 false)
   call void @llvm.experimental.noalias.scope.decl(metadata !2119)
   %i.bh = load ptr, ptr %i.g, align 8, !alias.scope !2120, !noalias !2113, !nonnull !8, !noundef !8 ; 3 uses
   %i.bi = getelementptr inbounds nuw i8, ptr %i.bh, i64 %.sroa.3.0.i.ph.i.i.i.i.i.i.i.i.i.i ; 2 uses
@@ -362,7 +365,7 @@ _RNvMs1_NtCsgQfI1edjipl_9hashbrown3mapINtB5_7HashMapNtNtCscdodAO9FK5_5alloc6stri
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   br label %_RNCINvMs6_NtNtNtCs4NRVxsYgnAr_4core5array4iter10iter_innerINtB8_15PolymorphicIterSINtNtNtBe_3mem12maybe_uninit11MaybeUninitTNtNtCscdodAO9FK5_5alloc6string6StringNtNtCs8w9c0syp1Hj_13ruff_notebook5index13NotebookIndexEEE8try_folduNCINvMNtNtBe_3ops9try_traitINtB3K_17NeverShortCircuituE10wrap_mut_2uB1X_NCINvNvNtNtNtNtBe_4iter6traits8iterator8Iterator8for_each4callB1X_NCINvXs1i_NtCsgQfI1edjipl_9hashbrown3mapINtB62_7HashMapB1Y_B2z_NtCsjp5HOZs6k8V_10rustc_hash13FxBuildHasherEINtNtB4Z_7collect6ExtendB1X_E6extendAB1X_j1_E0E0E0B45_E0CsEhZmuQNqkz_11ruff_linter.exit.i.i.i.i
 
-.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i, %bb.c, %.lr.ph.i.i.i.i
+.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i, %bb.c, %4
   %lpad.loopexit.split-lp20 = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs8w9c0syp1Hj_13ruff_notebook5index13NotebookIndexECsEhZmuQNqkz_11ruff_linter(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.c) #37
@@ -411,8 +414,7 @@ _RNCINvMs6_NtNtNtCs4NRVxsYgnAr_4core5array4iter10iter_innerINtB8_15PolymorphicIt
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !2108
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !2108
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !2108
-  call void @llvm.assume(i1 %.not.i.i.i.i)
-  br label %bb.v
+  br i1 %.not.i.i.i.i, label %bb.v, label %4
 
 bb.r:                                             ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs8w9c0syp1Hj_13ruff_notebook5index13NotebookIndexECsEhZmuQNqkz_11ruff_linter.exit.i.i.i.i.i.i.i.i.i, %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3mapINtB5_7HashMapNtNtCscdodAO9FK5_5alloc6string6StringNtNtCs8w9c0syp1Hj_13ruff_notebook5index13NotebookIndexNtCsjp5HOZs6k8V_10rustc_hash13FxBuildHasherE6insertCsEhZmuQNqkz_11ruff_linter.exit.i.i.i.i.i.i.i.i
   %i.cb = landingpad { ptr, i32 }
@@ -511,31 +513,36 @@ bb.b:                                             ; preds = %bb.a
   %.not.i.i.i.i = icmp eq i64 %i.k, 1
   %i.p = icmp eq i64 %i.i, 0
   call void @llvm.assume(i1 %i.p)
+  %i.q = getelementptr inbounds nuw i8, ptr %1, i64 24
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 24
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 24
+  br label %4
+
+4:                                                ; preds = %_RNCINvMs6_NtNtNtCs4NRVxsYgnAr_4core5array4iter10iter_innerINtB8_15PolymorphicIterSINtNtNtBe_3mem12maybe_uninit11MaybeUninitTNtNtCscdodAO9FK5_5alloc6string6StringNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules25flake8_import_conventions8settings13BannedAliasesEEE8try_folduNCINvMNtNtBe_3ops9try_traitINtB4l_17NeverShortCircuituE10wrap_mut_2uB1X_NCINvNvNtNtNtNtBe_4iter6traits8iterator8Iterator8for_each4callB1X_NCINvXs1i_NtCsgQfI1edjipl_9hashbrown3mapINtB6D_7HashMapB1Y_B2z_NtCsjp5HOZs6k8V_10rustc_hash13FxBuildHasherEINtNtB5A_7collect6ExtendB1X_E6extendAB1X_j1_E0E0E0B4G_E0B2H_.exit.i.i.i.i, %.lr.ph.i.i.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !2175
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.d, ptr noundef nonnull align 8 dereferenceable(24) %1, i64 24, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !2175
-  %i.q = getelementptr inbounds nuw i8, ptr %1, i64 24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.c, ptr noundef nonnull align 8 dereferenceable(24) %i.q, i64 24, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !2175
   call void @llvm.experimental.noalias.scope.decl(metadata !2176)
-  %2 = invoke noundef i64 @_RINvYNtCsjp5HOZs6k8V_10rustc_hash13FxBuildHasherNtNtCs4NRVxsYgnAr_4core4hash11BuildHasher8hash_oneRNtNtCscdodAO9FK5_5alloc6string6StringECsEhZmuQNqkz_11ruff_linter(ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.h, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.d)
+  %5 = invoke noundef i64 @_RINvYNtCsjp5HOZs6k8V_10rustc_hash13FxBuildHasherNtNtCs4NRVxsYgnAr_4core4hash11BuildHasher8hash_oneRNtNtCscdodAO9FK5_5alloc6string6StringECsEhZmuQNqkz_11ruff_linter(ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.h, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.d)
           to label %bb.c unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !2177 ; 2 uses
 
-bb.c:                                             ; preds = %.lr.ph.i.i.i.i
+bb.c:                                             ; preds = %4
   invoke void @_RINvMs6_NtCsgQfI1edjipl_9hashbrown3rawINtB6_8RawTableTNtNtCscdodAO9FK5_5alloc6string6StringNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules25flake8_import_conventions8settings13BannedAliasesEE7reserveNCINvNtB8_3map11make_hasherBQ_B1r_NtCsjp5HOZs6k8V_10rustc_hash13FxBuildHasherE0EB1z_(ptr noalias noundef nonnull align 8 dereferenceable(32) %i.g, i64 noundef 1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.h)
           to label %.noexc.i.i.i.i.i.i.i.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !2178
 
 .noexc.i.i.i.i.i.i.i.i.i:                         ; preds = %bb.c
   %.val.i.i.i.i.i.i.i.i.i.i = load ptr, ptr %i.g, align 8, !alias.scope !2179, !noalias !2180, !nonnull !8, !noundef !8 ; 3 uses
   %.val7.i.i.i.i.i.i.i.i.i.i = load i64, ptr %i.m, align 8, !alias.scope !2179, !noalias !2180, !noundef !8 ; 3 uses
-  %i.r = lshr i64 %2, 57
+  %i.r = lshr i64 %5, 57
   %i.s = trunc nuw nsw i64 %i.r to i8             ; 3 uses
   %i.t = insertelement <16 x i8> poison, i8 %i.s, i64 0
   %i.u = shufflevector <16 x i8> %i.t, <16 x i8> poison, <16 x i32> zeroinitializer
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.g, %.noexc.i.i.i.i.i.i.i.i.i
-  %.pn.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %2, %.noexc.i.i.i.i.i.i.i.i.i ], [ %i.au, %bb.g ]
+  %.pn.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %5, %.noexc.i.i.i.i.i.i.i.i.i ], [ %i.au, %bb.g ]
   %.sroa.4.0.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ undef, %.noexc.i.i.i.i.i.i.i.i.i ], [ %.sroa.4.120.i.i.i.i.i.i.i.i.i.i.i, %bb.g ]
   %.sroa.04.0.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ 0, %.noexc.i.i.i.i.i.i.i.i.i ], [ %.sroa.04.122.i.i.i.i.i.i.i.i.i.i.i, %bb.g ]
   %i.v = phi i64 [ 0, %.noexc.i.i.i.i.i.i.i.i.i ], [ %i.at, %bb.g ]
@@ -621,8 +628,7 @@ bb.j:                                             ; preds = %.noexc6.i.i.i.i.i.i
   %i.bd = getelementptr inbounds [48 x i8], ptr %i.bc, i64 %i.ae
   %i.be = getelementptr inbounds i8, ptr %i.bd, i64 -24 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.b, ptr noundef nonnull align 8 dereferenceable(24) %i.be, i64 24, i1 false), !noalias !2184
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 24
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.be, ptr noundef nonnull align 8 dereferenceable(24) %3, i64 24, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.be, ptr noundef nonnull align 8 dereferenceable(24) %2, i64 24, i1 false)
   invoke void @_RNvXso_NtCscdodAO9FK5_5alloc3vecINtB5_3VechENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCsEhZmuQNqkz_11ruff_linter(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.d)
           to label %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3mapINtB5_7HashMapNtNtCscdodAO9FK5_5alloc6string6StringNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules25flake8_import_conventions8settings13BannedAliasesNtCsjp5HOZs6k8V_10rustc_hash13FxBuildHasherE6insertB1w_.exit.i.i.i.i.i.i.i.i unwind label %bb.k, !noalias !2177
 
@@ -642,8 +648,7 @@ _RNvMs1_NtCsgQfI1edjipl_9hashbrown3mapINtB5_7HashMapNtNtCscdodAO9FK5_5alloc6stri
   %.sroa.3.0.i.ph.i.i.i.i.i.i.i.i.i.i = phi i64 [ %i.bb, %bb.i ], [ %.sroa.4.121.i.i.i.i.i.i.i.i.i.i.i, %bb.h ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, ptr noundef nonnull align 8 dereferenceable(24) %i.d, i64 24, i1 false), !noalias !2185
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 24
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.n, ptr noundef nonnull align 8 dereferenceable(24) %4, i64 24, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.n, ptr noundef nonnull align 8 dereferenceable(24) %3, i64 24, i1 false)
   call void @llvm.experimental.noalias.scope.decl(metadata !2186)
   %i.bh = load ptr, ptr %i.g, align 8, !alias.scope !2187, !noalias !2180, !nonnull !8, !noundef !8 ; 3 uses
   %i.bi = getelementptr inbounds nuw i8, ptr %i.bh, i64 %.sroa.3.0.i.ph.i.i.i.i.i.i.i.i.i.i ; 2 uses
@@ -668,7 +673,7 @@ _RNvMs1_NtCsgQfI1edjipl_9hashbrown3mapINtB5_7HashMapNtNtCscdodAO9FK5_5alloc6stri
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   br label %_RNCINvMs6_NtNtNtCs4NRVxsYgnAr_4core5array4iter10iter_innerINtB8_15PolymorphicIterSINtNtNtBe_3mem12maybe_uninit11MaybeUninitTNtNtCscdodAO9FK5_5alloc6string6StringNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules25flake8_import_conventions8settings13BannedAliasesEEE8try_folduNCINvMNtNtBe_3ops9try_traitINtB4l_17NeverShortCircuituE10wrap_mut_2uB1X_NCINvNvNtNtNtNtBe_4iter6traits8iterator8Iterator8for_each4callB1X_NCINvXs1i_NtCsgQfI1edjipl_9hashbrown3mapINtB6D_7HashMapB1Y_B2z_NtCsjp5HOZs6k8V_10rustc_hash13FxBuildHasherEINtNtB5A_7collect6ExtendB1X_E6extendAB1X_j1_E0E0E0B4G_E0B2H_.exit.i.i.i.i
 
-.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i, %bb.c, %.lr.ph.i.i.i.i
+.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i, %bb.c, %4
   %lpad.loopexit.split-lp20 = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules25flake8_import_conventions8settings13BannedAliasesEBJ_(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.c) #37
@@ -717,8 +722,7 @@ _RNCINvMs6_NtNtNtCs4NRVxsYgnAr_4core5array4iter10iter_innerINtB8_15PolymorphicIt
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !2175
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !2175
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !2175
-  call void @llvm.assume(i1 %.not.i.i.i.i)
-  br label %bb.v
+  br i1 %.not.i.i.i.i, label %bb.v, label %4
 
 bb.r:                                             ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules25flake8_import_conventions8settings13BannedAliasesEBJ_.exit.i.i.i.i.i.i.i.i.i, %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3mapINtB5_7HashMapNtNtCscdodAO9FK5_5alloc6string6StringNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules25flake8_import_conventions8settings13BannedAliasesNtCsjp5HOZs6k8V_10rustc_hash13FxBuildHasherE6insertB1w_.exit.i.i.i.i.i.i.i.i
   %i.cb = landingpad { ptr, i32 }

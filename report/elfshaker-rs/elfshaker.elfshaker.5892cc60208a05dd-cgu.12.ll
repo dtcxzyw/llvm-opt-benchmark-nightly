@@ -202,20 +202,36 @@ bb.v:                                             ; preds = %bb.u
   %.sroa.528.0.copyload.i.i = load i64, ptr %.sroa.528.0..sroa_idx.i.i, align 8, !alias.scope !226, !noalias !220
   %.val24.i.i.i.i.i.i = load <16 x i8>, ptr %.sroa.025.0.copyload.i.i, align 16, !noalias !229
   %i.ch = icmp eq i64 %.sroa.426.0.copyload.i.i, 0
-  br i1 %i.ch, label %bb.x, label %_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.a
+  br i1 %i.ch, label %bb.x, label %3
 
-_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.a: ; preds = %bb.v
-  %3 = mul i64 %.sroa.426.0.copyload.i.i, 40
-  %4 = and i64 %3, -16                            ; 2 uses
-  %5 = add i64 %4, 48                             ; 2 uses
+3:                                                ; preds = %bb.v
+  %4 = add i64 %.sroa.426.0.copyload.i.i, 1
+  %5 = call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %4, i64 40) ; 2 uses
+  %6 = extractvalue { i64, i1 } %5, 1
+  br i1 %6, label %_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i, label %_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.a, !prof !7
+
+_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.a: ; preds = %3
+  %7 = extractvalue { i64, i1 } %5, 0
+  %8 = add nuw i64 %7, 8
+  %9 = and i64 %8, -16                            ; 3 uses
   %i.ci = add i64 %.sroa.426.0.copyload.i.i, 17
-  %i.cj = add i64 %i.ci, %5                       ; 3 uses
-  %6 = icmp uge i64 %i.cj, %5
-  call void @llvm.assume(i1 %6)
-  %i.ck = icmp ult i64 %i.cj, 9223372036854775793
-  call void @llvm.assume(i1 %i.ck)
-  %7 = sub i64 -48, %4
-  %8 = getelementptr inbounds i8, ptr %.sroa.025.0.copyload.i.i, i64 %7
+  %i.cj = add i64 %i.ci, %9                       ; 3 uses
+  %i.ck = icmp ult i64 %i.cj, %9
+  br i1 %i.ck, label %_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i, label %10, !prof !7
+
+10:                                               ; preds = %_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.a
+  %11 = icmp ugt i64 %i.cj, 9223372036854775792
+  br i1 %11, label %12, label %_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i
+
+12:                                               ; preds = %10
+  br label %_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i
+
+_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i: ; preds = %12, %10, %_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.a, %3
+  %.sroa.9.0.i.i.i.i.i.i = phi i64 [ %9, %10 ], [ undef, %_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.a ], [ undef, %12 ], [ undef, %3 ]
+  %.sroa.7.0.i.i.i.i.i.i = phi i64 [ %i.cj, %10 ], [ undef, %_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.a ], [ undef, %12 ], [ undef, %3 ]
+  %.sroa.0.0.i.i.i.i.i.i = phi i64 [ 16, %10 ], [ 0, %_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.a ], [ 0, %12 ], [ 0, %3 ]
+  %13 = sub nsw i64 0, %.sroa.9.0.i.i.i.i.i.i
+  %14 = getelementptr inbounds i8, ptr %.sroa.025.0.copyload.i.i, i64 %13
   br label %bb.x
 
 bb.w:                                             ; preds = %bb.u
@@ -223,10 +239,10 @@ bb.w:                                             ; preds = %bb.u
   invoke void @_RNvMs5_NtCs1xwejQucwHj_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCs7BtpbLEd5q3_9elfshaker(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.a, i64 noundef 9, i1 noundef zeroext false, i64 noundef 1, i64 noundef 1)
           to label %bb.an unwind label %.loopexit.split-lp141.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !228
 
-bb.x:                                             ; preds = %_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.a, %bb.v
-  %.sroa.510.0.i.i.i.i.i = phi ptr [ undef, %bb.v ], [ %8, %_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.a ]
-  %.sroa.49.0.i.i.i.i.i = phi i64 [ undef, %bb.v ], [ %i.cj, %_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.a ]
-  %.sink.i.i.i.i.i.i = phi i64 [ 0, %bb.v ], [ 16, %_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.a ]
+bb.x:                                             ; preds = %_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i, %bb.v
+  %.sroa.510.0.i.i.i.i.i = phi ptr [ %14, %_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i ], [ undef, %bb.v ]
+  %.sroa.49.0.i.i.i.i.i = phi i64 [ %.sroa.7.0.i.i.i.i.i.i, %_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i ], [ undef, %bb.v ]
+  %.sink.i.i.i.i.i.i = phi i64 [ %.sroa.0.0.i.i.i.i.i.i, %_RNvMs1_NtCs4u2a9tqgjUw_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i ], [ 0, %bb.v ]
   %i.cl = getelementptr inbounds nuw i8, ptr %.sroa.025.0.copyload.i.i, i64 16
   %i.cm = icmp sgt <16 x i8> %.val24.i.i.i.i.i.i, splat (i8 -1)
   %i.cn = getelementptr i8, ptr %.sroa.025.0.copyload.i.i, i64 %.sroa.426.0.copyload.i.i
@@ -628,6 +644,9 @@ declare hidden void @_RNvNtCs7BtpbLEd5q3_9elfshaker4list19format_snapshot_row(pt
 
 ; Function Attrs: nonlazybind uwtable
 declare hidden void @_RNvXNtCs4u2a9tqgjUw_9hashbrown3mapINtB2_7HashMapNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefuENtNtCs3oUPovFnLWP_4core5clone5Clone5cloneCs7BtpbLEd5q3_9elfshaker(ptr dead_on_unwind noalias nofree noundef writable sret([40 x i8]) align 8 captures(none) dereferenceable(40), ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(40)) unnamed_addr #0
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare { i64, i1 } @llvm.umul.with.overflow.i64(i64, i64) #14
 
 ; Function Attrs: noinline nonlazybind uwtable
 declare void @_RNvMs4_NtCs1xwejQucwHj_5alloc7raw_vecINtB5_6RawVecINtNtCskuiImRAV2ip_9elfshaker7packidx9ChangeSetNtBP_10FileHandleEE8grow_oneBR_(ptr noalias nofree noundef align 8 dereferenceable(16)) unnamed_addr #16

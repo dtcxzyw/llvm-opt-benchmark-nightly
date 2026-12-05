@@ -204,8 +204,11 @@ bb.ai:                                            ; preds = %bb.ah
   %i.jb = icmp eq i8 %i.ja, 32
   %spec.store.select.30 = select i1 %i.jb, i8 0, i8 %i.ja ; 2 uses
   %i.jc = zext i8 %spec.store.select.30 to i64
-  %i.jd = getelementptr inbounds nuw [720 x i8], ptr %i.bx, i64 %i.jc
-  br label %.loopexit
+  %i.jd = getelementptr inbounds nuw [720 x i8], ptr %i.bx, i64 %i.jc ; 3 uses
+  %2 = getelementptr inbounds nuw i8, ptr %i.jd, i64 8
+  %3 = load i32, ptr %2, align 8, !tbaa !121
+  %.not28.31 = icmp eq i32 %3, 0
+  br i1 %.not28.31, label %.loopexit, label %_ZN4llvm17InterferenceCache5Entry10revalidateEPNS_17LiveIntervalUnionEPKNS_18TargetRegisterInfoE.exit
 
 .loopexit:                                        ; preds = %bb.ai, %bb.ah, %bb.ag, %bb.af, %bb.ae, %bb.ad, %bb.ac, %bb.ab, %bb.aa, %bb.z, %bb.y, %bb.x, %bb.w, %bb.v, %bb.u, %bb.t, %bb.s, %bb.r, %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %.critedge
   %.01632.lcssa = phi i8 [ %i.bu, %.critedge ], [ %spec.store.select, %bb.e ], [ %spec.store.select.1, %bb.f ], [ %spec.store.select.2, %bb.g ], [ %spec.store.select.3, %bb.h ], [ %spec.store.select.4, %bb.i ], [ %spec.store.select.5, %bb.j ], [ %spec.store.select.6, %bb.k ], [ %spec.store.select.7, %bb.l ], [ %spec.store.select.8, %bb.m ], [ %spec.store.select.9, %bb.n ], [ %spec.store.select.10, %bb.o ], [ %spec.store.select.11, %bb.p ], [ %spec.store.select.12, %bb.q ], [ %spec.store.select.13, %bb.r ], [ %spec.store.select.14, %bb.s ], [ %spec.store.select.15, %bb.t ], [ %spec.store.select.16, %bb.u ], [ %spec.store.select.17, %bb.v ], [ %spec.store.select.18, %bb.w ], [ %spec.store.select.19, %bb.x ], [ %spec.store.select.20, %bb.y ], [ %spec.store.select.21, %bb.z ], [ %spec.store.select.22, %bb.aa ], [ %spec.store.select.23, %bb.ab ], [ %spec.store.select.24, %bb.ac ], [ %spec.store.select.25, %bb.ad ], [ %spec.store.select.26, %bb.ae ], [ %spec.store.select.27, %bb.af ], [ %spec.store.select.28, %bb.ag ], [ %spec.store.select.29, %bb.ah ], [ %spec.store.select.30, %bb.ai ]
@@ -221,8 +224,8 @@ bb.ai:                                            ; preds = %bb.ah
   store i8 %.01632.lcssa, ptr %i.jk, align 1, !tbaa !62
   br label %_ZN4llvm17InterferenceCache5Entry10revalidateEPNS_17LiveIntervalUnionEPKNS_18TargetRegisterInfoE.exit
 
-_ZN4llvm17InterferenceCache5Entry10revalidateEPNS_17LiveIntervalUnionEPKNS_18TargetRegisterInfoE.exit: ; preds = %_ZN4llvm17MCRegUnitIteratorppEv.exit.i19, %_ZN4llvm17InterferenceCache5Entry5validEPNS_17LiveIntervalUnionEPKNS_18TargetRegisterInfoE.exit.thread, %_ZN4llvm17InterferenceCache5Entry5validEPNS_17LiveIntervalUnionEPKNS_18TargetRegisterInfoE.exit, %.loopexit
-  %.1 = phi ptr [ %.lcssa, %.loopexit ], [ %i.i, %_ZN4llvm17InterferenceCache5Entry5validEPNS_17LiveIntervalUnionEPKNS_18TargetRegisterInfoE.exit ], [ %i.i, %_ZN4llvm17InterferenceCache5Entry5validEPNS_17LiveIntervalUnionEPKNS_18TargetRegisterInfoE.exit.thread ], [ %i.i, %_ZN4llvm17MCRegUnitIteratorppEv.exit.i19 ]
+_ZN4llvm17InterferenceCache5Entry10revalidateEPNS_17LiveIntervalUnionEPKNS_18TargetRegisterInfoE.exit: ; preds = %_ZN4llvm17MCRegUnitIteratorppEv.exit.i19, %.loopexit, %bb.ai, %_ZN4llvm17InterferenceCache5Entry5validEPNS_17LiveIntervalUnionEPKNS_18TargetRegisterInfoE.exit.thread, %_ZN4llvm17InterferenceCache5Entry5validEPNS_17LiveIntervalUnionEPKNS_18TargetRegisterInfoE.exit
+  %.1 = phi ptr [ %i.jd, %bb.ai ], [ %i.i, %_ZN4llvm17InterferenceCache5Entry5validEPNS_17LiveIntervalUnionEPKNS_18TargetRegisterInfoE.exit ], [ %i.i, %_ZN4llvm17InterferenceCache5Entry5validEPNS_17LiveIntervalUnionEPKNS_18TargetRegisterInfoE.exit.thread ], [ %.lcssa, %.loopexit ], [ %i.i, %_ZN4llvm17MCRegUnitIteratorppEv.exit.i19 ]
   ret ptr %.1
 }
 

@@ -204,8 +204,8 @@ _ZNSt6vectorIN8WasmEdge4Host4WASI6Poller5TimerESaIS4_EE8pop_backEv.exit: ; preds
   br label %bb.ak
 
 .critedge:                                        ; preds = %bb.m
-  %i.cg = load i32, ptr %i.bs, align 4, !tbaa !17 ; 4 uses
-  %i.ch = load i32, ptr %0, align 8, !tbaa !17
+  %i.cg = load i32, ptr %i.bs, align 4, !tbaa !17 ; 6 uses
+  %i.ch = load i32, ptr %0, align 8, !tbaa !17    ; 3 uses
   %i.ci = icmp ne i32 %i.cg, %i.ch
   call void @llvm.assume(i1 %i.ci)
   %i.cj = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 3 uses
@@ -220,35 +220,34 @@ _ZNSt6vectorIN8WasmEdge4Host4WASI6Poller5TimerESaIS4_EE8pop_backEv.exit: ; preds
   br i1 %.not.i.i.i.i, label %.critedge.i.i, label %bb.r
 
 bb.r:                                             ; preds = %.critedge
-  %i.cr = load ptr, ptr %i.cq, align 8, !tbaa !107 ; 2 uses
+  %i.cr = load ptr, ptr %i.cq, align 8, !tbaa !107 ; 3 uses
   %i.cs = getelementptr inbounds nuw i8, ptr %i.cr, i64 8
   %i.ct = load i32, ptr %i.cs, align 4, !tbaa !32
-  %8 = icmp ne i32 %i.cg, %i.ct
-  call void @llvm.assume(i1 %8)
-  %9 = load ptr, ptr %i.cr, align 8, !tbaa !107   ; 2 uses
-  %.not18.i.i.i.i52 = icmp eq ptr %9, null
-  br i1 %.not18.i.i.i.i52, label %.critedge.i.i, label %.lr.ph
+  %.not18.i.i.i.i52 = icmp eq i32 %i.cg, %i.ct
+  br i1 %.not18.i.i.i.i52, label %bb.s, label %.lr.ph.i.i.i.i
 
-.lr.ph.i.i.i.i:                                   ; preds = %.lr.ph
-  %10 = icmp ne i32 %i.cg, %i.cw
-  call void @llvm.assume(i1 %10)
-  %i.cu = load ptr, ptr %11, align 8, !tbaa !107  ; 2 uses
+8:                                                ; preds = %.lr.ph
+  %9 = icmp eq i32 %i.cg, %i.cw
+  br i1 %9, label %bb.s, label %.lr.ph.i.i.i.i, !llvm.loop !2
+
+.lr.ph.i.i.i.i:                                   ; preds = %bb.r, %8
+  %.020.i.i.i.i = phi ptr [ %i.cu, %8 ], [ %i.cr, %bb.r ]
+  %i.cu = load ptr, ptr %.020.i.i.i.i, align 8, !tbaa !107 ; 4 uses
   %.not18.i.i.i.i = icmp eq ptr %i.cu, null
   br i1 %.not18.i.i.i.i, label %.critedge.i.i, label %.lr.ph
 
-.lr.ph:                                           ; preds = %bb.r, %.lr.ph.i.i.i.i
-  %11 = phi ptr [ %i.cu, %.lr.ph.i.i.i.i ], [ %9, %bb.r ] ; 2 uses
-  %i.cv = getelementptr inbounds nuw i8, ptr %11, i64 8
+.lr.ph:                                           ; preds = %.lr.ph.i.i.i.i
+  %i.cv = getelementptr inbounds nuw i8, ptr %i.cu, i64 8
   %i.cw = load i32, ptr %i.cv, align 4, !tbaa !32 ; 2 uses
   %i.cx = sext i32 %i.cw to i64
   %i.cy = urem i64 %i.cx, %i.cm
   %.not19.i.i.i.i = icmp eq i64 %i.cy, %i.cn
-  br i1 %.not19.i.i.i.i, label %.lr.ph.i.i.i.i, label %..loopexit_crit_edge21.i.i.i.i, !llvm.loop !2
+  br i1 %.not19.i.i.i.i, label %8, label %..loopexit_crit_edge21.i.i.i.i, !llvm.loop !2
 
 ..loopexit_crit_edge21.i.i.i.i:                   ; preds = %.lr.ph
   br label %.critedge.i.i, !llvm.loop !2
 
-.critedge.i.i:                                    ; preds = %.lr.ph.i.i.i.i, %bb.r, %..loopexit_crit_edge21.i.i.i.i, %.critedge
+.critedge.i.i:                                    ; preds = %.lr.ph.i.i.i.i, %..loopexit_crit_edge21.i.i.i.i, %.critedge
   %i.cz = invoke noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #27
           to label %.noexc45 unwind label %bb.ah  ; 5 uses
 
@@ -260,7 +259,12 @@ bb.r:                                             ; preds = %.critedge
   %i.dc = getelementptr inbounds nuw i8, ptr %i.cz, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.dc, i8 0, i64 16, i1 false)
   %i.dd = invoke ptr @_ZNSt10_HashtableIiSt4pairIKiN8WasmEdge4Host4WASI6Poller6FdDataEESaIS7_ENSt8__detail10_Select1stESt8equal_toIiESt4hashIiENS9_18_Mod_range_hashingENS9_20_Default_ranged_hashENS9_20_Prime_rehash_policyENS9_17_Hashtable_traitsILb0ELb0ELb1EEEE21_M_insert_unique_nodeEmmPNS9_10_Hash_nodeIS7_Lb0EEEm(ptr noundef nonnull align 8 dereferenceable(56) %i.cj, i64 noundef %i.cn, i64 noundef %i.ck, ptr noundef nonnull %i.cz, i64 noundef 1)
-          to label %bb.s unwind label %_ZNSt10_HashtableIiSt4pairIKiN8WasmEdge4Host4WASI6Poller6FdDataEESaIS7_ENSt8__detail10_Select1stESt8equal_toIiESt4hashIiENS9_18_Mod_range_hashingENS9_20_Default_ranged_hashENS9_20_Prime_rehash_policyENS9_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit20.i.i ; 6 uses
+          to label %.noexc45..loopexit_crit_edge unwind label %_ZNSt10_HashtableIiSt4pairIKiN8WasmEdge4Host4WASI6Poller6FdDataEESaIS7_ENSt8__detail10_Select1stESt8equal_toIiESt4hashIiENS9_18_Mod_range_hashingENS9_20_Default_ranged_hashENS9_20_Prime_rehash_policyENS9_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit20.i.i
+
+.noexc45..loopexit_crit_edge:                     ; preds = %.noexc45
+  %.pre56 = load i32, ptr %i.bs, align 4, !tbaa !17
+  %.pre57 = load i32, ptr %0, align 8, !tbaa !17
+  br label %bb.s
 
 _ZNSt10_HashtableIiSt4pairIKiN8WasmEdge4Host4WASI6Poller6FdDataEESaIS7_ENSt8__detail10_Select1stESt8equal_toIiESt4hashIiENS9_18_Mod_range_hashingENS9_20_Default_ranged_hashENS9_20_Prime_rehash_policyENS9_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit20.i.i: ; preds = %.noexc45
   %i.de = landingpad { ptr, i32 }
@@ -269,21 +273,22 @@ _ZNSt10_HashtableIiSt4pairIKiN8WasmEdge4Host4WASI6Poller6FdDataEESaIS7_ENSt8__de
   call void @_ZdlPvm(ptr noundef nonnull %i.cz, i64 noundef 32) #28
   br label %.body
 
-bb.s:                                             ; preds = %.noexc45
-  %i.df = getelementptr inbounds nuw i8, ptr %i.dd, i64 16
+bb.s:                                             ; preds = %8, %.noexc45..loopexit_crit_edge, %bb.r
+  %10 = phi i32 [ %.pre57, %.noexc45..loopexit_crit_edge ], [ %i.ch, %bb.r ], [ %i.ch, %8 ]
+  %11 = phi i32 [ %.pre56, %.noexc45..loopexit_crit_edge ], [ %i.cg, %bb.r ], [ %i.cg, %8 ] ; 2 uses
+  %.sroa.028.0.i.i = phi ptr [ %i.dd, %.noexc45..loopexit_crit_edge ], [ %i.cr, %bb.r ], [ %i.cu, %8 ] ; 6 uses
+  %i.df = getelementptr inbounds nuw i8, ptr %.sroa.028.0.i.i, i64 16
   store ptr %i.aa, ptr %i.df, align 8, !tbaa !169
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #24
   store i32 8193, ptr %7, align 4, !tbaa !171
-  %12 = load i32, ptr %i.bs, align 4, !tbaa !17   ; 2 uses
   %i.dg = getelementptr inbounds nuw i8, ptr %7, i64 4
-  store i32 %12, ptr %i.dg, align 4, !tbaa !67
-  %13 = load i32, ptr %0, align 8, !tbaa !17
-  %i.dh = call i32 @epoll_ctl(i32 noundef %13, i32 noundef 1, i32 noundef %12, ptr noundef nonnull %7) #24
+  store i32 %11, ptr %i.dg, align 4, !tbaa !67
+  %i.dh = call i32 @epoll_ctl(i32 noundef %10, i32 noundef 1, i32 noundef %11, ptr noundef nonnull %7) #24
   %i.di = icmp slt i32 %i.dh, 0
   br i1 %i.di, label %bb.t, label %bb.ai
 
 bb.t:                                             ; preds = %bb.s
-  %i.dj = getelementptr inbounds nuw i8, ptr %i.dd, i64 8
+  %i.dj = getelementptr inbounds nuw i8, ptr %.sroa.028.0.i.i, i64 8
   %i.dk = load i64, ptr %i.cl, align 8, !tbaa !148 ; 3 uses
   %i.dl = load i32, ptr %i.dj, align 8, !tbaa !32
   %i.dm = sext i32 %i.dl to i64
@@ -296,12 +301,12 @@ bb.t:                                             ; preds = %bb.s
 bb.u:                                             ; preds = %bb.u, %bb.t
   %.0.i.i.i.i = phi ptr [ %i.dq, %bb.t ], [ %i.dr, %bb.u ] ; 4 uses
   %i.dr = load ptr, ptr %.0.i.i.i.i, align 8, !tbaa !107 ; 2 uses
-  %.not.i.i.i.i46 = icmp eq ptr %i.dr, %i.dd
+  %.not.i.i.i.i46 = icmp eq ptr %i.dr, %.sroa.028.0.i.i
   br i1 %.not.i.i.i.i46, label %_ZNSt10_HashtableIiSt4pairIKiN8WasmEdge4Host4WASI6Poller6FdDataEESaIS7_ENSt8__detail10_Select1stESt8equal_toIiESt4hashIiENS9_18_Mod_range_hashingENS9_20_Default_ranged_hashENS9_20_Prime_rehash_policyENS9_17_Hashtable_traitsILb0ELb0ELb1EEEE20_M_get_previous_nodeEmPNS9_10_Hash_nodeIS7_Lb0EEE.exit.i.i.i, label %bb.u, !llvm.loop !3
 
 _ZNSt10_HashtableIiSt4pairIKiN8WasmEdge4Host4WASI6Poller6FdDataEESaIS7_ENSt8__detail10_Select1stESt8equal_toIiESt4hashIiENS9_18_Mod_range_hashingENS9_20_Default_ranged_hashENS9_20_Prime_rehash_policyENS9_17_Hashtable_traitsILb0ELb0ELb1EEEE20_M_get_previous_nodeEmPNS9_10_Hash_nodeIS7_Lb0EEE.exit.i.i.i: ; preds = %bb.u
   %i.ds = icmp eq ptr %.0.i.i.i.i, %i.dq
-  %i.dt = load ptr, ptr %i.dd, align 8, !tbaa !107 ; 4 uses
+  %i.dt = load ptr, ptr %.sroa.028.0.i.i, align 8, !tbaa !107 ; 4 uses
   %.not18.i.i.i.i47 = icmp eq ptr %i.dt, null     ; 2 uses
   br i1 %i.ds, label %bb.v, label %bb.aa
 
@@ -351,9 +356,9 @@ bb.ac:                                            ; preds = %bb.ab
   br label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac, %bb.ab, %bb.aa, %bb.z, %bb.w
-  %i.eg = load ptr, ptr %i.dd, align 8, !tbaa !107
+  %i.eg = load ptr, ptr %.sroa.028.0.i.i, align 8, !tbaa !107
   store ptr %i.eg, ptr %.0.i.i.i.i, align 8, !tbaa !107
-  call void @_ZdlPvm(ptr noundef nonnull %i.dd, i64 noundef 32) #28
+  call void @_ZdlPvm(ptr noundef nonnull %.sroa.028.0.i.i, i64 noundef 32) #28
   %i.eh = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 2 uses
   %i.ei = load i64, ptr %i.eh, align 8, !tbaa !173
   %i.ej = add i64 %i.ei, -1

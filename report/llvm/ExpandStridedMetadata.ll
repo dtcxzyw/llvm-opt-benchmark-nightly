@@ -204,40 +204,41 @@ bb.i:                                             ; preds = %bb.g, %bb.h, %bb.e
   store ptr %i.bi, ptr %12, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #17
   call void @_ZNK4mlir10MemRefType19getStridesAndOffsetEv(ptr dead_on_unwind nonnull writable sret(%"struct.std::pair") align 8 %13, ptr noundef nonnull align 8 dereferenceable(8) %12) #17
-  %i.bj = load ptr, ptr %13, align 8, !tbaa !15   ; 2 uses
+  %i.bj = load ptr, ptr %13, align 8, !tbaa !15   ; 4 uses
   %i.bk = getelementptr inbounds nuw [8 x i8], ptr %i.bj, i64 %i.a
   %i.bl = load i64, ptr %i.bk, align 8, !tbaa !50 ; 2 uses
   %i.bm = icmp eq i64 %i.bl, -9223372036854775808
   br i1 %i.bm, label %.critedge.lr.ph.a, label %bb.j
 
 .critedge.lr.ph.a:                                ; preds = %._crit_edge.thread
-  %i.bn = load ptr, ptr %8, align 8, !tbaa !15    ; 3 uses
-  %i.bo = load i32, ptr %i.e, align 8, !tbaa !53
+  %i.bn = load ptr, ptr %8, align 8, !tbaa !15    ; 2 uses
+  %i.bo = load i32, ptr %i.e, align 8, !tbaa !53  ; 2 uses
   %i.bp = zext i32 %i.bo to i64
   %.idx65 = shl nuw nsw i64 %i.bp, 3
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bn, i64 %.idx65
-  %14 = load ptr, ptr %11, align 8, !tbaa !15     ; 2 uses
-  %15 = load i64, ptr %i.bn, align 8, !tbaa !50   ; 2 uses
-  %16 = getelementptr inbounds nuw [8 x i8], ptr %14, i64 %15
-  %17 = load i64, ptr %16, align 8, !tbaa !50
-  %i.br = icmp eq i64 %17, -9223372036854775808
-  br i1 %i.br, label %.loopexit.a, label %.critedge
+  %i.br = icmp eq i32 %i.bo, 0
+  br i1 %i.br, label %bb.k, label %.critedge.lr.ph
 
-.critedge:                                        ; preds = %.critedge.lr.ph.a, %.critedge
-  %.0416284 = phi ptr [ %18, %.critedge ], [ %i.bn, %.critedge.lr.ph.a ]
-  %18 = getelementptr inbounds nuw i8, ptr %.0416284, i64 8 ; 3 uses
-  %.not42.not = icmp ne ptr %18, %i.bq
-  call void @llvm.assume(i1 %.not42.not)
-  %i.bs = load i64, ptr %18, align 8, !tbaa !50   ; 2 uses
+.critedge.lr.ph:                                  ; preds = %.critedge.lr.ph.a
+  %14 = load ptr, ptr %11, align 8, !tbaa !15
+  br label %.critedge
+
+15:                                               ; preds = %.critedge
+  %16 = getelementptr inbounds nuw i8, ptr %.0416284, i64 8 ; 2 uses
+  %.not42.not = icmp eq ptr %16, %i.bq
+  br i1 %.not42.not, label %bb.k, label %.critedge
+
+.critedge:                                        ; preds = %.critedge.lr.ph, %15
+  %.0416284 = phi ptr [ %i.bn, %.critedge.lr.ph ], [ %16, %15 ] ; 2 uses
+  %i.bs = load i64, ptr %.0416284, align 8, !tbaa !50 ; 2 uses
   %i.bt = getelementptr inbounds nuw [8 x i8], ptr %14, i64 %i.bs
   %i.bu = load i64, ptr %i.bt, align 8, !tbaa !50
   %i.bv = icmp eq i64 %i.bu, -9223372036854775808
-  br i1 %i.bv, label %.loopexit.a, label %.critedge
+  br i1 %i.bv, label %.loopexit.a, label %15
 
-.loopexit.a:                                      ; preds = %.critedge, %.critedge.lr.ph.a
-  %.lcssa = phi i64 [ %15, %.critedge.lr.ph.a ], [ %i.bs, %.critedge ]
+.loopexit.a:                                      ; preds = %.critedge
   %i.bw = load ptr, ptr %5, align 8, !tbaa !118
-  %i.bx = getelementptr inbounds nuw [8 x i8], ptr %i.bw, i64 %.lcssa
+  %i.bx = getelementptr inbounds nuw [8 x i8], ptr %i.bw, i64 %i.bs
   %i.by = load i64, ptr %i.bx, align 8
   %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.bz, ptr %0, align 8, !tbaa !15
@@ -261,14 +262,14 @@ bb.j:                                             ; preds = %._crit_edge.thread
   %.pre68 = load ptr, ptr %13, align 8, !tbaa !15
   br label %bb.k
 
-bb.k:                                             ; preds = %.loopexit.a, %bb.j
-  %19 = phi ptr [ %i.bj, %.loopexit.a ], [ %.pre68, %bb.j ] ; 2 uses
+bb.k:                                             ; preds = %15, %.loopexit.a, %.critedge.lr.ph.a, %bb.j
+  %17 = phi ptr [ %.pre68, %bb.j ], [ %i.bj, %.loopexit.a ], [ %i.bj, %.critedge.lr.ph.a ], [ %i.bj, %15 ] ; 2 uses
   %i.ch = getelementptr inbounds nuw i8, ptr %13, i64 16
-  %i.ci = icmp eq ptr %19, %i.ch
+  %i.ci = icmp eq ptr %17, %i.ch
   br i1 %i.ci, label %_ZNSt4pairIN4llvm11SmallVectorIlLj6EEElED2Ev.exit, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  call void @free(ptr noundef %19) #17
+  call void @free(ptr noundef %17) #17
   br label %_ZNSt4pairIN4llvm11SmallVectorIlLj6EEElED2Ev.exit
 
 _ZNSt4pairIN4llvm11SmallVectorIlLj6EEElED2Ev.exit: ; preds = %bb.k, %bb.l

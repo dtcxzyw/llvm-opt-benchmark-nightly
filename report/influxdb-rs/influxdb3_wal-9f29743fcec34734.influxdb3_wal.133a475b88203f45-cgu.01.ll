@@ -204,31 +204,43 @@ bb.d:                                             ; preds = %bb.b
 
 bb.e:                                             ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h)
-  %.sroa.442.0.copyload = load i64, ptr %.sroa.5.sroa.6.4..sroa_idx, align 8 ; 5 uses
+  %.sroa.442.0.copyload = load i64, ptr %.sroa.5.sroa.6.4..sroa_idx, align 8 ; 4 uses
   %.sroa.544.0.copyload = load i64, ptr %.sroa.544.0..sroa_idx, align 8 ; 3 uses
   %.val4.i.i.i = load <16 x i8>, ptr %.sroa.045.0.copyload, align 16, !noalias !749
   %i.ad = icmp eq i64 %.sroa.442.0.copyload, 0
-  br i1 %i.ad, label %bb.f, label %_RNvMs1_NtNtCsc96bKABWO34_9hashbrown3raw5innerNtB5_11TableLayout20calculate_layout_for.exit.i.i.i
+  br i1 %i.ad, label %bb.f, label %4
 
-_RNvMs1_NtNtCsc96bKABWO34_9hashbrown3raw5innerNtB5_11TableLayout20calculate_layout_for.exit.i.i.i: ; preds = %bb.e
-  %4 = icmp slt i64 %.sroa.442.0.copyload, 576460752303423487
-  call void @llvm.assume(i1 %4)
-  %5 = shl i64 %.sroa.442.0.copyload, 5           ; 2 uses
-  %6 = add i64 %5, 32                             ; 2 uses
-  %7 = add nsw i64 %.sroa.442.0.copyload, 17
-  %8 = add i64 %7, %6                             ; 3 uses
-  %9 = icmp uge i64 %8, %6
-  call void @llvm.assume(i1 %9)
-  %10 = icmp ult i64 %8, 9223372036854775793
-  call void @llvm.assume(i1 %10)
-  %i.ae = sub nuw nsw i64 -32, %5
+4:                                                ; preds = %bb.e
+  %5 = add i64 %.sroa.442.0.copyload, 1           ; 2 uses
+  %6 = icmp ugt i64 %5, 576460752303423487
+  br i1 %6, label %_RNvMs1_NtNtCsc96bKABWO34_9hashbrown3raw5innerNtB5_11TableLayout20calculate_layout_for.exit.i.i.i, label %7, !prof !10
+
+7:                                                ; preds = %4
+  %8 = shl nuw i64 %5, 5                          ; 3 uses
+  %9 = add nsw i64 %.sroa.442.0.copyload, 17
+  %10 = add i64 %9, %8                            ; 3 uses
+  %11 = icmp ult i64 %10, %8
+  br i1 %11, label %_RNvMs1_NtNtCsc96bKABWO34_9hashbrown3raw5innerNtB5_11TableLayout20calculate_layout_for.exit.i.i.i, label %12, !prof !10
+
+12:                                               ; preds = %7
+  %13 = icmp ugt i64 %10, 9223372036854775792
+  br i1 %13, label %14, label %_RNvMs1_NtNtCsc96bKABWO34_9hashbrown3raw5innerNtB5_11TableLayout20calculate_layout_for.exit.i.i.i
+
+14:                                               ; preds = %12
+  br label %_RNvMs1_NtNtCsc96bKABWO34_9hashbrown3raw5innerNtB5_11TableLayout20calculate_layout_for.exit.i.i.i
+
+_RNvMs1_NtNtCsc96bKABWO34_9hashbrown3raw5innerNtB5_11TableLayout20calculate_layout_for.exit.i.i.i: ; preds = %14, %12, %7, %4
+  %.sroa.9.0.i.i.i = phi i64 [ undef, %7 ], [ undef, %4 ], [ undef, %14 ], [ %8, %12 ]
+  %.sroa.7.0.i.i.i = phi i64 [ undef, %7 ], [ undef, %4 ], [ undef, %14 ], [ %10, %12 ]
+  %.sroa.0.0.i.i.i = phi i64 [ 0, %7 ], [ 0, %4 ], [ 0, %14 ], [ 16, %12 ]
+  %i.ae = sub nsw i64 0, %.sroa.9.0.i.i.i
   %i.af = getelementptr inbounds i8, ptr %.sroa.045.0.copyload, i64 %i.ae
   br label %bb.f
 
 bb.f:                                             ; preds = %_RNvMs1_NtNtCsc96bKABWO34_9hashbrown3raw5innerNtB5_11TableLayout20calculate_layout_for.exit.i.i.i, %bb.e
-  %.sroa.510.0.i.i = phi ptr [ undef, %bb.e ], [ %i.af, %_RNvMs1_NtNtCsc96bKABWO34_9hashbrown3raw5innerNtB5_11TableLayout20calculate_layout_for.exit.i.i.i ]
-  %.sroa.49.0.i.i = phi i64 [ undef, %bb.e ], [ %8, %_RNvMs1_NtNtCsc96bKABWO34_9hashbrown3raw5innerNtB5_11TableLayout20calculate_layout_for.exit.i.i.i ]
-  %.sink.i.i.i = phi i64 [ 0, %bb.e ], [ 16, %_RNvMs1_NtNtCsc96bKABWO34_9hashbrown3raw5innerNtB5_11TableLayout20calculate_layout_for.exit.i.i.i ]
+  %.sroa.510.0.i.i = phi ptr [ %i.af, %_RNvMs1_NtNtCsc96bKABWO34_9hashbrown3raw5innerNtB5_11TableLayout20calculate_layout_for.exit.i.i.i ], [ undef, %bb.e ]
+  %.sroa.49.0.i.i = phi i64 [ %.sroa.7.0.i.i.i, %_RNvMs1_NtNtCsc96bKABWO34_9hashbrown3raw5innerNtB5_11TableLayout20calculate_layout_for.exit.i.i.i ], [ undef, %bb.e ]
+  %.sink.i.i.i = phi i64 [ %.sroa.0.0.i.i.i, %_RNvMs1_NtNtCsc96bKABWO34_9hashbrown3raw5innerNtB5_11TableLayout20calculate_layout_for.exit.i.i.i ], [ 0, %bb.e ]
   %i.ag = getelementptr inbounds nuw i8, ptr %.sroa.045.0.copyload, i64 16
   %i.ah = icmp sgt <16 x i8> %.val4.i.i.i, splat (i8 -1)
   %i.ai = getelementptr i8, ptr %.sroa.045.0.copyload, i64 %.sroa.442.0.copyload

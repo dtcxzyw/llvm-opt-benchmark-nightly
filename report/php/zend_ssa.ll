@@ -204,12 +204,14 @@ bb.co:                                            ; preds = %._crit_edge198.i
 
 bb.cp:                                            ; preds = %bb.cg
   %i.sc = icmp slt i32 %i.qs, 0
-  br i1 %i.sc, label %.preheader177.i.a, label %bb.cu
+  br i1 %i.sc, label %.preheader177.i, label %bb.cu
 
-.preheader177.i.a:                                ; preds = %bb.cp
+.preheader177.i:                                  ; preds = %bb.cp
   %4 = load i32, ptr %i.qo, align 8, !tbaa !93    ; 2 uses
   %5 = icmp sgt i32 %4, 0
-  tail call void @llvm.assume(i1 %5)
+  br i1 %5, label %.preheader177.i.a, label %._crit_edge189.loopexit.i
+
+.preheader177.i.a:                                ; preds = %.preheader177.i
   %i.sd = load ptr, ptr %i.aa, align 8, !tbaa !95
   %i.se = load i32, ptr %i.qp, align 4, !tbaa !96
   %i.sf = sext i32 %i.se to i64
@@ -229,8 +231,8 @@ bb.cr:                                            ; preds = %bb.cq
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i
   br i1 %exitcond.not.i, label %._crit_edge189.loopexit.i, label %bb.cq, !llvm.loop !181
 
-._crit_edge189.loopexit.i:                        ; preds = %bb.cr, %bb.cq
-  %.pre-phi255 = phi i64 [ %wide.trip.count.i, %bb.cr ], [ %indvars.iv.i, %bb.cq ]
+._crit_edge189.loopexit.i:                        ; preds = %bb.cq, %bb.cr, %.preheader177.i
+  %.1142.lcssa.i = phi i64 [ 0, %.preheader177.i ], [ %wide.trip.count.i, %bb.cr ], [ %indvars.iv.i, %bb.cq ]
   %i.si = getelementptr inbounds nuw i8, ptr %.0138202.i, i64 64
   %i.sj = load i32, ptr %i.si, align 8, !tbaa !101
   %i.sk = sext i32 %i.sj to i64
@@ -238,7 +240,7 @@ bb.cr:                                            ; preds = %bb.cq
   %i.sm = load i32, ptr %i.sl, align 4, !tbaa !18 ; 2 uses
   %i.sn = getelementptr inbounds nuw i8, ptr %.0138202.i, i64 96
   %i.so = load ptr, ptr %i.sn, align 8, !tbaa !98
-  %i.sp = getelementptr inbounds nuw [4 x i8], ptr %i.so, i64 %.pre-phi255 ; 2 uses
+  %i.sp = getelementptr inbounds nuw [4 x i8], ptr %i.so, i64 %.1142.lcssa.i ; 2 uses
   store i32 %i.sm, ptr %i.sp, align 4, !tbaa !18
   br i1 %or.cond.i, label %bb.cs, label %bb.cu
 
@@ -291,12 +293,14 @@ bb.cx:                                            ; preds = %bb.cw
   %i.td = load i32, ptr %i.tc, align 8, !tbaa !101
   %i.te = load i32, ptr %i.sx, align 8, !tbaa !101
   %i.tf = icmp eq i32 %i.td, %i.te
-  br i1 %i.tf, label %.preheader.i.a, label %bb.da
+  br i1 %i.tf, label %.preheader.i, label %bb.da
 
-.preheader.i.a:                                   ; preds = %bb.cx
+.preheader.i:                                     ; preds = %bb.cx
   %6 = load i32, ptr %i.qo, align 8, !tbaa !93    ; 2 uses
   %7 = icmp sgt i32 %6, 0
-  tail call void @llvm.assume(i1 %7)
+  br i1 %7, label %.preheader.i.a, label %._crit_edge208.loopexit.i
+
+.preheader.i.a:                                   ; preds = %.preheader.i
   %i.tg = load ptr, ptr %i.aa, align 8, !tbaa !95
   %i.th = load i32, ptr %i.qp, align 4, !tbaa !96
   %i.ti = sext i32 %i.th to i64
@@ -316,12 +320,12 @@ bb.cz:                                            ; preds = %bb.cy
   %exitcond238.not.i = icmp eq i64 %indvars.iv.next235.i, %wide.trip.count237.i
   br i1 %exitcond238.not.i, label %._crit_edge208.loopexit.i, label %bb.cy, !llvm.loop !183
 
-._crit_edge208.loopexit.i:                        ; preds = %bb.cz, %bb.cy
-  %.pre-phi = phi i64 [ %wide.trip.count237.i, %bb.cz ], [ %indvars.iv234.i, %bb.cy ]
+._crit_edge208.loopexit.i:                        ; preds = %bb.cy, %bb.cz, %.preheader.i
+  %.2.lcssa.i = phi i64 [ 0, %.preheader.i ], [ %wide.trip.count237.i, %bb.cz ], [ %indvars.iv234.i, %bb.cy ]
   %i.tl = load i32, ptr %i.sy, align 4, !tbaa !102
   %i.tm = getelementptr inbounds nuw i8, ptr %.0216.i, i64 96
   %i.tn = load ptr, ptr %i.tm, align 8, !tbaa !98
-  %i.to = getelementptr inbounds nuw [4 x i8], ptr %i.tn, i64 %.pre-phi
+  %i.to = getelementptr inbounds nuw [4 x i8], ptr %i.tn, i64 %.2.lcssa.i
   store i32 %i.tl, ptr %i.to, align 4, !tbaa !18
   br label %bb.da
 

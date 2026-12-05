@@ -202,9 +202,9 @@ bb.a:
   %4 = alloca %"class.mlir::IntegerAttr", align 8 ; 4 uses
   %5 = alloca %"class.llvm::SmallVector.1108", align 8 ; 10 uses
   %6 = alloca %"class.llvm::SmallVector.1108", align 8 ; 10 uses
-  %7 = alloca %"class.llvm::SmallVector.1114", align 8 ; 10 uses
+  %7 = alloca %"class.llvm::SmallVector.1114", align 8 ; 9 uses
   %8 = alloca %"class.llvm::SmallVector.1116", align 8 ; 7 uses
-  %9 = alloca %"class.llvm::SmallVector.1114", align 8 ; 10 uses
+  %9 = alloca %"class.llvm::SmallVector.1114", align 8 ; 9 uses
   %10 = alloca %"class.llvm::SmallVector.1116", align 8 ; 7 uses
   %i.a = icmp eq ptr %1, %2
   br i1 %i.a, label %bb.k, label %bb.b
@@ -214,23 +214,23 @@ bb.b:                                             ; preds = %bb.a
   %.val = load ptr, ptr %1, align 8, !tbaa !23
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
   %.val16 = load i32, ptr %i.b, align 8, !tbaa !24 ; 4 uses
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !197)
-  %i.c = zext i32 %.val16 to i64                  ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !198)
+  %i.c = zext i32 %.val16 to i64                  ; 2 uses
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !199)
   %i.d = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 4 uses
-  store ptr %i.d, ptr %5, align 8, !tbaa !23, !alias.scope !199
+  store ptr %i.d, ptr %5, align 8, !tbaa !23, !alias.scope !200
   %i.e = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 5 uses
-  store i32 0, ptr %i.e, align 8, !tbaa !24, !alias.scope !199
+  store i32 0, ptr %i.e, align 8, !tbaa !24, !alias.scope !200
   %i.f = getelementptr inbounds nuw i8, ptr %5, i64 12
-  store i32 6, ptr %i.f, align 4, !tbaa !39, !alias.scope !199
+  store i32 6, ptr %i.f, align 4, !tbaa !39, !alias.scope !200
   %i.g = icmp ugt i32 %.val16, 6
   br i1 %i.g, label %_ZN4llvm15SmallVectorImplIlE7reserveEm.exit.i.i.i.thread.i, label %_ZN4llvm15SmallVectorImplIlE7reserveEm.exit.i.i.i.i
 
 _ZN4llvm15SmallVectorImplIlE7reserveEm.exit.i.i.i.thread.i: ; preds = %bb.b
   call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(64) %5, ptr noundef nonnull %i.d, i64 noundef %i.c, i64 noundef 8) #15
-  %.pre.i.i.i.i = load i32, ptr %i.e, align 8, !tbaa !24, !alias.scope !199
+  %.pre.i.i.i.i = load i32, ptr %i.e, align 8, !tbaa !24, !alias.scope !200
   %.pre24.i.i.i.i = zext i32 %.pre.i.i.i.i to i64
-  %.pre = load ptr, ptr %5, align 8, !tbaa !23, !alias.scope !199
+  %.pre = load ptr, ptr %5, align 8, !tbaa !23, !alias.scope !200
   br label %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i.i.i
 
 _ZN4llvm15SmallVectorImplIlE7reserveEm.exit.i.i.i.i: ; preds = %bb.b
@@ -247,11 +247,11 @@ _ZN4llvm15SmallVectorImplIlE7reserveEm.exit.i.i.i.i: ; preds = %bb.b
   %.010.i.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %i.m, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.c, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i.i.i ] ; 2 uses
   %.049.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.l, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.i, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i.i.i ] ; 2 uses
   %.sroa.07.08.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.k, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.val, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i.i.i ] ; 2 uses
-  %.val6.val.i.i.i.i.i.i.i.i.i.i.i.i = load ptr, ptr %.sroa.07.08.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !197
-  call void @llvm.lifetime.start.p0(ptr nonnull %4), !noalias !199
-  store ptr %.val6.val.i.i.i.i.i.i.i.i.i.i.i.i, ptr %4, align 8, !noalias !199
+  %.val6.val.i.i.i.i.i.i.i.i.i.i.i.i = load ptr, ptr %.sroa.07.08.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !198
+  call void @llvm.lifetime.start.p0(ptr nonnull %4), !noalias !200
+  store ptr %.val6.val.i.i.i.i.i.i.i.i.i.i.i.i, ptr %4, align 8, !noalias !200
   %i.j = call noundef i64 @_ZNK4mlir11IntegerAttr6getIntEv(ptr noundef nonnull align 8 dereferenceable(8) %4) #15
-  call void @llvm.lifetime.end.p0(ptr nonnull %4), !noalias !199
+  call void @llvm.lifetime.end.p0(ptr nonnull %4), !noalias !200
   store i64 %i.j, ptr %.049.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !tbaa !41
   %i.k = getelementptr inbounds nuw i8, ptr %.sroa.07.08.i.i.i.i.i.i.i.i.i.i.i.i, i64 8
   %i.l = getelementptr inbounds nuw i8, ptr %.049.i.i.i.i.i.i.i.i.i.i.i.i, i64 8
@@ -260,34 +260,34 @@ _ZN4llvm15SmallVectorImplIlE7reserveEm.exit.i.i.i.i: ; preds = %bb.b
   br i1 %i.n, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i, label %"_ZN4llvm23SmallVectorTemplateBaseIlLb1EE18uninitialized_copyINS_15mapped_iteratorIPKN4mlir11IntegerAttrEZZNS4_13sparse_tensor23foreachInSparseConstantERNS4_9OpBuilderENS4_8LocationENS4_18SparseElementsAttrENS4_9AffineMapENS_12function_refIFvNS_8ArrayRefINS4_5ValueEEESG_EEEENK3$_0clERKSt4pairINS_11SmallVectorIS5_Lj6EEENS4_9AttributeEESR_EUlS5_E_lEEPlEEvT_SV_T0_.exit.loopexit.i.i.i.i", !llvm.loop !191
 
 "_ZN4llvm23SmallVectorTemplateBaseIlLb1EE18uninitialized_copyINS_15mapped_iteratorIPKN4mlir11IntegerAttrEZZNS4_13sparse_tensor23foreachInSparseConstantERNS4_9OpBuilderENS4_8LocationENS4_18SparseElementsAttrENS4_9AffineMapENS_12function_refIFvNS_8ArrayRefINS4_5ValueEEESG_EEEENK3$_0clERKSt4pairINS_11SmallVectorIS5_Lj6EEENS4_9AttributeEESR_EUlS5_E_lEEPlEEvT_SV_T0_.exit.loopexit.i.i.i.i": ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i
-  %.pre23.i.i.i.i = load i32, ptr %i.e, align 8, !tbaa !24, !alias.scope !199
+  %.pre23.i.i.i.i = load i32, ptr %i.e, align 8, !tbaa !24, !alias.scope !200
   br label %"_ZN4llvm13map_to_vectorIRKNS_11SmallVectorIN4mlir11IntegerAttrELj6EEEZZNS2_13sparse_tensor23foreachInSparseConstantERNS2_9OpBuilderENS2_8LocationENS2_18SparseElementsAttrENS2_9AffineMapENS_12function_refIFvNS_8ArrayRefINS2_5ValueEEESF_EEEENK3$_0clERKSt4pairIS4_NS2_9AttributeEESO_EUlS3_E_EEDaOT_OT0_.exit"
 
 "_ZN4llvm13map_to_vectorIRKNS_11SmallVectorIN4mlir11IntegerAttrELj6EEEZZNS2_13sparse_tensor23foreachInSparseConstantERNS2_9OpBuilderENS2_8LocationENS2_18SparseElementsAttrENS2_9AffineMapENS_12function_refIFvNS_8ArrayRefINS2_5ValueEEESF_EEEENK3$_0clERKSt4pairIS4_NS2_9AttributeEESO_EUlS3_E_EEDaOT_OT0_.exit": ; preds = %_ZN4llvm15SmallVectorImplIlE7reserveEm.exit.i.i.i.i, %"_ZN4llvm23SmallVectorTemplateBaseIlLb1EE18uninitialized_copyINS_15mapped_iteratorIPKN4mlir11IntegerAttrEZZNS4_13sparse_tensor23foreachInSparseConstantERNS4_9OpBuilderENS4_8LocationENS4_18SparseElementsAttrENS4_9AffineMapENS_12function_refIFvNS_8ArrayRefINS4_5ValueEEESG_EEEENK3$_0clERKSt4pairINS_11SmallVectorIS5_Lj6EEENS4_9AttributeEESR_EUlS5_E_lEEPlEEvT_SV_T0_.exit.loopexit.i.i.i.i"
   %i.o = phi i32 [ %.pre23.i.i.i.i, %"_ZN4llvm23SmallVectorTemplateBaseIlLb1EE18uninitialized_copyINS_15mapped_iteratorIPKN4mlir11IntegerAttrEZZNS4_13sparse_tensor23foreachInSparseConstantERNS4_9OpBuilderENS4_8LocationENS4_18SparseElementsAttrENS4_9AffineMapENS_12function_refIFvNS_8ArrayRefINS4_5ValueEEESG_EEEENK3$_0clERKSt4pairINS_11SmallVectorIS5_Lj6EEENS4_9AttributeEESR_EUlS5_E_lEEPlEEvT_SV_T0_.exit.loopexit.i.i.i.i" ], [ 0, %_ZN4llvm15SmallVectorImplIlE7reserveEm.exit.i.i.i.i ]
   %i.p = add i32 %i.o, %.val16                    ; 2 uses
-  store i32 %i.p, ptr %i.e, align 8, !tbaa !24, !alias.scope !199
+  store i32 %i.p, ptr %i.e, align 8, !tbaa !24, !alias.scope !200
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #15
   %.val17 = load ptr, ptr %2, align 8, !tbaa !23
   %i.q = getelementptr inbounds nuw i8, ptr %2, i64 8
   %.val18 = load i32, ptr %i.q, align 8, !tbaa !24 ; 4 uses
-  call void @llvm.experimental.noalias.scope.decl(metadata !200)
-  %i.r = zext i32 %.val18 to i64                  ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !201)
+  %i.r = zext i32 %.val18 to i64                  ; 2 uses
+  call void @llvm.experimental.noalias.scope.decl(metadata !202)
   %i.s = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 4 uses
-  store ptr %i.s, ptr %6, align 8, !tbaa !23, !alias.scope !202
+  store ptr %i.s, ptr %6, align 8, !tbaa !23, !alias.scope !203
   %i.t = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 5 uses
-  store i32 0, ptr %i.t, align 8, !tbaa !24, !alias.scope !202
+  store i32 0, ptr %i.t, align 8, !tbaa !24, !alias.scope !203
   %i.u = getelementptr inbounds nuw i8, ptr %6, i64 12
-  store i32 6, ptr %i.u, align 4, !tbaa !39, !alias.scope !202
+  store i32 6, ptr %i.u, align 4, !tbaa !39, !alias.scope !203
   %i.v = icmp ugt i32 %.val18, 6
   br i1 %i.v, label %_ZN4llvm15SmallVectorImplIlE7reserveEm.exit.i.i.i.thread.i29, label %_ZN4llvm15SmallVectorImplIlE7reserveEm.exit.i.i.i.i19
 
 _ZN4llvm15SmallVectorImplIlE7reserveEm.exit.i.i.i.thread.i29: ; preds = %"_ZN4llvm13map_to_vectorIRKNS_11SmallVectorIN4mlir11IntegerAttrELj6EEEZZNS2_13sparse_tensor23foreachInSparseConstantERNS2_9OpBuilderENS2_8LocationENS2_18SparseElementsAttrENS2_9AffineMapENS_12function_refIFvNS_8ArrayRefINS2_5ValueEEESF_EEEENK3$_0clERKSt4pairIS4_NS2_9AttributeEESO_EUlS3_E_EEDaOT_OT0_.exit"
   call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(64) %6, ptr noundef nonnull %i.s, i64 noundef %i.r, i64 noundef 8) #15
-  %.pre.i.i.i.i30 = load i32, ptr %i.t, align 8, !tbaa !24, !alias.scope !202
+  %.pre.i.i.i.i30 = load i32, ptr %i.t, align 8, !tbaa !24, !alias.scope !203
   %.pre24.i.i.i.i31 = zext i32 %.pre.i.i.i.i30 to i64
-  %.pre50 = load ptr, ptr %6, align 8, !tbaa !23, !alias.scope !202
+  %.pre50 = load ptr, ptr %6, align 8, !tbaa !23, !alias.scope !203
   br label %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i.i.i21
 
 _ZN4llvm15SmallVectorImplIlE7reserveEm.exit.i.i.i.i19: ; preds = %"_ZN4llvm13map_to_vectorIRKNS_11SmallVectorIN4mlir11IntegerAttrELj6EEEZZNS2_13sparse_tensor23foreachInSparseConstantERNS2_9OpBuilderENS2_8LocationENS2_18SparseElementsAttrENS2_9AffineMapENS_12function_refIFvNS_8ArrayRefINS2_5ValueEEESF_EEEENK3$_0clERKSt4pairIS4_NS2_9AttributeEESO_EUlS3_E_EEDaOT_OT0_.exit"
@@ -304,11 +304,11 @@ _ZN4llvm15SmallVectorImplIlE7reserveEm.exit.i.i.i.i19: ; preds = %"_ZN4llvm13map
   %.010.i.i.i.i.i.i.i.i.i.i.i.i24 = phi i64 [ %i.ab, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i23 ], [ %i.r, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i.i.i21 ] ; 2 uses
   %.049.i.i.i.i.i.i.i.i.i.i.i.i25 = phi ptr [ %i.aa, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i23 ], [ %i.x, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i.i.i21 ] ; 2 uses
   %.sroa.07.08.i.i.i.i.i.i.i.i.i.i.i.i26 = phi ptr [ %i.z, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i23 ], [ %.val17, %.lr.ph.i.i.i.i.i.i.i.i.preheader.i.i.i.i21 ] ; 2 uses
-  %.val6.val.i.i.i.i.i.i.i.i.i.i.i.i27 = load ptr, ptr %.sroa.07.08.i.i.i.i.i.i.i.i.i.i.i.i26, align 8, !noalias !200
-  call void @llvm.lifetime.start.p0(ptr nonnull %3), !noalias !202
-  store ptr %.val6.val.i.i.i.i.i.i.i.i.i.i.i.i27, ptr %3, align 8, !noalias !202
+  %.val6.val.i.i.i.i.i.i.i.i.i.i.i.i27 = load ptr, ptr %.sroa.07.08.i.i.i.i.i.i.i.i.i.i.i.i26, align 8, !noalias !201
+  call void @llvm.lifetime.start.p0(ptr nonnull %3), !noalias !203
+  store ptr %.val6.val.i.i.i.i.i.i.i.i.i.i.i.i27, ptr %3, align 8, !noalias !203
   %i.y = call noundef i64 @_ZNK4mlir11IntegerAttr6getIntEv(ptr noundef nonnull align 8 dereferenceable(8) %3) #15
-  call void @llvm.lifetime.end.p0(ptr nonnull %3), !noalias !202
+  call void @llvm.lifetime.end.p0(ptr nonnull %3), !noalias !203
   store i64 %i.y, ptr %.049.i.i.i.i.i.i.i.i.i.i.i.i25, align 8, !tbaa !41
   %i.z = getelementptr inbounds nuw i8, ptr %.sroa.07.08.i.i.i.i.i.i.i.i.i.i.i.i26, i64 8
   %i.aa = getelementptr inbounds nuw i8, ptr %.049.i.i.i.i.i.i.i.i.i.i.i.i25, i64 8
@@ -317,7 +317,7 @@ _ZN4llvm15SmallVectorImplIlE7reserveEm.exit.i.i.i.i19: ; preds = %"_ZN4llvm13map
   br i1 %i.ac, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i23, label %"_ZN4llvm23SmallVectorTemplateBaseIlLb1EE18uninitialized_copyINS_15mapped_iteratorIPKN4mlir11IntegerAttrEZZNS4_13sparse_tensor23foreachInSparseConstantERNS4_9OpBuilderENS4_8LocationENS4_18SparseElementsAttrENS4_9AffineMapENS_12function_refIFvNS_8ArrayRefINS4_5ValueEEESG_EEEENK3$_0clERKSt4pairINS_11SmallVectorIS5_Lj6EEENS4_9AttributeEESR_EUlS5_E0_lEEPlEEvT_SV_T0_.exit.loopexit.i.i.i.i", !llvm.loop !196
 
 "_ZN4llvm23SmallVectorTemplateBaseIlLb1EE18uninitialized_copyINS_15mapped_iteratorIPKN4mlir11IntegerAttrEZZNS4_13sparse_tensor23foreachInSparseConstantERNS4_9OpBuilderENS4_8LocationENS4_18SparseElementsAttrENS4_9AffineMapENS_12function_refIFvNS_8ArrayRefINS4_5ValueEEESG_EEEENK3$_0clERKSt4pairINS_11SmallVectorIS5_Lj6EEENS4_9AttributeEESR_EUlS5_E0_lEEPlEEvT_SV_T0_.exit.loopexit.i.i.i.i": ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i23
-  %.pre23.i.i.i.i28 = load i32, ptr %i.t, align 8, !tbaa !24, !alias.scope !202
+  %.pre23.i.i.i.i28 = load i32, ptr %i.t, align 8, !tbaa !24, !alias.scope !203
   %.pre51 = load i32, ptr %i.e, align 8, !tbaa !24
   br label %"_ZN4llvm13map_to_vectorIRKNS_11SmallVectorIN4mlir11IntegerAttrELj6EEEZZNS2_13sparse_tensor23foreachInSparseConstantERNS2_9OpBuilderENS2_8LocationENS2_18SparseElementsAttrENS2_9AffineMapENS_12function_refIFvNS_8ArrayRefINS2_5ValueEEESF_EEEENK3$_0clERKSt4pairIS4_NS2_9AttributeEESO_EUlS3_E0_EEDaOT_OT0_.exit"
 
@@ -325,7 +325,7 @@ _ZN4llvm15SmallVectorImplIlE7reserveEm.exit.i.i.i.i19: ; preds = %"_ZN4llvm13map
   %i.ad = phi i32 [ %.pre51, %"_ZN4llvm23SmallVectorTemplateBaseIlLb1EE18uninitialized_copyINS_15mapped_iteratorIPKN4mlir11IntegerAttrEZZNS4_13sparse_tensor23foreachInSparseConstantERNS4_9OpBuilderENS4_8LocationENS4_18SparseElementsAttrENS4_9AffineMapENS_12function_refIFvNS_8ArrayRefINS4_5ValueEEESG_EEEENK3$_0clERKSt4pairINS_11SmallVectorIS5_Lj6EEENS4_9AttributeEESR_EUlS5_E0_lEEPlEEvT_SV_T0_.exit.loopexit.i.i.i.i" ], [ %i.p, %_ZN4llvm15SmallVectorImplIlE7reserveEm.exit.i.i.i.i19 ]
   %i.ae = phi i32 [ %.pre23.i.i.i.i28, %"_ZN4llvm23SmallVectorTemplateBaseIlLb1EE18uninitialized_copyINS_15mapped_iteratorIPKN4mlir11IntegerAttrEZZNS4_13sparse_tensor23foreachInSparseConstantERNS4_9OpBuilderENS4_8LocationENS4_18SparseElementsAttrENS4_9AffineMapENS_12function_refIFvNS_8ArrayRefINS4_5ValueEEESG_EEEENK3$_0clERKSt4pairINS_11SmallVectorIS5_Lj6EEENS4_9AttributeEESR_EUlS5_E0_lEEPlEEvT_SV_T0_.exit.loopexit.i.i.i.i" ], [ 0, %_ZN4llvm15SmallVectorImplIlE7reserveEm.exit.i.i.i.i19 ]
   %i.af = add i32 %i.ae, %.val18
-  store i32 %i.af, ptr %i.t, align 8, !tbaa !24, !alias.scope !202
+  store i32 %i.af, ptr %i.t, align 8, !tbaa !24, !alias.scope !203
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #15
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #15
   %i.ag = load ptr, ptr %5, align 8, !tbaa !23
@@ -383,39 +383,42 @@ _ZN4llvm11SmallVectorIlLj4EEC2EONS_15SmallVectorImplIlEE.exit33: ; preds = %_ZN4
   %i.ba = load ptr, ptr %10, align 8, !tbaa !23   ; 2 uses
   %i.bb = getelementptr inbounds nuw i8, ptr %10, i64 16
   %i.bc = icmp eq ptr %i.ba, %i.bb
-  br i1 %i.bc, label %_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34.a, label %bb.f
+  br i1 %i.bc, label %_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34, label %bb.f
 
 bb.f:                                             ; preds = %_ZN4llvm11SmallVectorIlLj4EEC2EONS_15SmallVectorImplIlEE.exit33
   call void @free(ptr noundef %i.ba) #15
-  br label %_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34.a
+  br label %_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34
 
-_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34.a:        ; preds = %_ZN4llvm11SmallVectorIlLj4EEC2EONS_15SmallVectorImplIlEE.exit33, %bb.f
+_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34:          ; preds = %_ZN4llvm11SmallVectorIlLj4EEC2EONS_15SmallVectorImplIlEE.exit33, %bb.f
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #15
-  %i.bd = call noundef i32 @_ZNK4mlir9AffineMap13getNumResultsEv(ptr noundef nonnull align 8 dereferenceable(8) %0) #15 ; 0 uses
-  %11 = load ptr, ptr %7, align 8, !tbaa !23
-  %12 = load i64, ptr %11, align 8, !tbaa !41     ; 2 uses
-  %13 = load ptr, ptr %9, align 8, !tbaa !23
-  %14 = load i64, ptr %13, align 8, !tbaa !41     ; 2 uses
-  %15 = icmp eq i64 %12, %14
-  br i1 %15, label %.lr.ph, label %.loopexit
+  %11 = call noundef i32 @_ZNK4mlir9AffineMap13getNumResultsEv(ptr noundef nonnull align 8 dereferenceable(8) %0) #15
+  %.not44.not = icmp eq i32 %11, 0
+  br i1 %.not44.not, label %.loopexit, label %.lr.ph
 
-.lr.ph:                                           ; preds = %_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34.a, %.lr.ph
-  %.0124566 = phi i64 [ %16, %.lr.ph ], [ 0, %_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34.a ]
-  %16 = add nuw nsw i64 %.0124566, 1              ; 3 uses
-  %17 = call noundef i32 @_ZNK4mlir9AffineMap13getNumResultsEv(ptr noundef nonnull align 8 dereferenceable(8) %0) #15 ; 0 uses
+_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34.a:        ; preds = %.lr.ph
+  %12 = add nuw nsw i64 %.0124566, 1              ; 2 uses
+  %i.bd = call noundef i32 @_ZNK4mlir9AffineMap13getNumResultsEv(ptr noundef nonnull align 8 dereferenceable(8) %0) #15
+  %13 = zext i32 %i.bd to i64
+  %.not = icmp samesign ult i64 %12, %13
+  br i1 %.not, label %.lr.ph, label %.loopexit, !llvm.loop !197
+
+.lr.ph:                                           ; preds = %_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34, %_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34.a
+  %.0124566 = phi i64 [ %12, %_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34.a ], [ 0, %_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34 ] ; 3 uses
   %i.be = load ptr, ptr %7, align 8, !tbaa !23
-  %i.bf = getelementptr inbounds nuw [8 x i8], ptr %i.be, i64 %16
+  %i.bf = getelementptr inbounds nuw [8 x i8], ptr %i.be, i64 %.0124566
   %i.bg = load i64, ptr %i.bf, align 8, !tbaa !41 ; 2 uses
   %i.bh = load ptr, ptr %9, align 8, !tbaa !23
-  %i.bi = getelementptr inbounds nuw [8 x i8], ptr %i.bh, i64 %16
+  %i.bi = getelementptr inbounds nuw [8 x i8], ptr %i.bh, i64 %.0124566
   %i.bj = load i64, ptr %i.bi, align 8, !tbaa !41 ; 2 uses
   %i.bk = icmp eq i64 %i.bg, %i.bj
-  br i1 %i.bk, label %.lr.ph, label %.loopexit
+  br i1 %i.bk, label %_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34.a, label %14
 
-.loopexit:                                        ; preds = %.lr.ph, %_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34.a
-  %.lcssa65 = phi i64 [ %12, %_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34.a ], [ %i.bg, %.lr.ph ]
-  %.lcssa = phi i64 [ %14, %_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34.a ], [ %i.bj, %.lr.ph ]
-  %18 = icmp slt i64 %.lcssa65, %.lcssa
+14:                                               ; preds = %.lr.ph
+  %15 = icmp slt i64 %i.bg, %i.bj
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34.a, %_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34, %14
+  %.013 = phi i1 [ %15, %14 ], [ undef, %_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34 ], [ undef, %_ZN4llvm11SmallVectorIlLj8EED2Ev.exit34.a ]
   %i.bl = load ptr, ptr %9, align 8, !tbaa !23    ; 2 uses
   %i.bm = icmp eq ptr %i.bl, %i.au
   br i1 %i.bm, label %_ZN4llvm11SmallVectorIlLj4EED2Ev.exit, label %bb.g
@@ -459,7 +462,7 @@ _ZN4llvm11SmallVectorIlLj6EED2Ev.exit36:          ; preds = %_ZN4llvm11SmallVect
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.a, %_ZN4llvm11SmallVectorIlLj6EED2Ev.exit36
-  %.1 = phi i1 [ %18, %_ZN4llvm11SmallVectorIlLj6EED2Ev.exit36 ], [ false, %bb.a ]
+  %.1 = phi i1 [ %.013, %_ZN4llvm11SmallVectorIlLj6EED2Ev.exit36 ], [ false, %bb.a ]
   ret i1 %.1
 }
 
@@ -781,7 +784,7 @@ _ZN4llvm15SmallVectorImplIN4mlir11IntegerAttrEEaSEOS3_.exit: ; preds = %_ZN4llvm
   store i64 %i.bc, ptr %i.bb, align 8, !tbaa !37
   %i.bd = add nsw i64 %.010.i.i.i.i.i, -1
   %i.be = icmp samesign ugt i64 %.010.i.i.i.i.i, 1
-  br i1 %i.be, label %bb.e, label %_ZSt13move_backwardIPSt4pairIN4llvm11SmallVectorIN4mlir11IntegerAttrELj6EEENS3_9AttributeEES8_ET0_T_SA_S9_.exit, !llvm.loop !203
+  br i1 %i.be, label %bb.e, label %_ZSt13move_backwardIPSt4pairIN4llvm11SmallVectorIN4mlir11IntegerAttrELj6EEENS3_9AttributeEES8_ET0_T_SA_S9_.exit, !llvm.loop !204
 
 _ZSt13move_backwardIPSt4pairIN4llvm11SmallVectorIN4mlir11IntegerAttrELj6EEENS3_9AttributeEES8_ET0_T_SA_S9_.exit: ; preds = %_ZN4llvm15SmallVectorImplIN4mlir11IntegerAttrEEaSEOS3_.exit, %_ZNSt4pairIN4llvm11SmallVectorIN4mlir11IntegerAttrELj6EEENS2_9AttributeEEC2EOS6_.exit
   %i.bf = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4llvm15SmallVectorImplIN4mlir11IntegerAttrEEaSEOS3_(ptr noundef nonnull align 8 dereferenceable(72) %0, ptr noundef nonnull align 8 dereferenceable(72) %4) ; 0 uses
@@ -807,7 +810,7 @@ bb.t:                                             ; preds = %bb.b
 bb.u:                                             ; preds = %_ZNSt4pairIN4llvm11SmallVectorIN4mlir11IntegerAttrELj6EEENS2_9AttributeEED2Ev.exit, %bb.t
   %.0 = getelementptr inbounds nuw i8, ptr %.021, i64 72 ; 2 uses
   %.not = icmp eq ptr %.0, %1
-  br i1 %.not, label %.loopexit, label %bb.b, !llvm.loop !204
+  br i1 %.not, label %.loopexit, label %bb.b, !llvm.loop !205
 
 .loopexit:                                        ; preds = %bb.u, %.preheader, %bb.a
   ret void
@@ -854,7 +857,7 @@ _ZNSt4pairIN4llvm11SmallVectorIN4mlir11IntegerAttrELj6EEENS2_9AttributeEEC2EOS6_
   store i64 %i.n, ptr %i.m, align 8, !tbaa !37
   %.0 = getelementptr inbounds i8, ptr %.012, i64 -72 ; 2 uses
   %i.o = call fastcc noundef zeroext i1 @"_ZZN4mlir13sparse_tensor23foreachInSparseConstantERNS_9OpBuilderENS_8LocationENS_18SparseElementsAttrENS_9AffineMapEN4llvm12function_refIFvNS6_8ArrayRefINS_5ValueEEES9_EEEENK3$_0clERKSt4pairINS6_11SmallVectorINS_11IntegerAttrELj6EEENS_9AttributeEESL_"(ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef nonnull readonly align 8 dereferenceable(72) %3, ptr noundef nonnull readonly align 8 dereferenceable(72) %.0)
-  br i1 %i.o, label %.lr.ph, label %._crit_edge, !llvm.loop !205
+  br i1 %i.o, label %.lr.ph, label %._crit_edge, !llvm.loop !206
 
 ._crit_edge:                                      ; preds = %.lr.ph, %_ZNSt4pairIN4llvm11SmallVectorIN4mlir11IntegerAttrELj6EEENS2_9AttributeEEC2EOS6_.exit
   %.09.lcssa = phi ptr [ %0, %_ZNSt4pairIN4llvm11SmallVectorIN4mlir11IntegerAttrELj6EEENS2_9AttributeEEC2EOS6_.exit ], [ %.012, %.lr.ph ] ; 2 uses
@@ -1108,13 +1111,14 @@ attributes #17 = { noreturn nounwind }
 !194 = distinct !{!194, i1 true, !"_ZN4llvm9to_vectorINS_14iterator_rangeINS_15mapped_iteratorIPKN4mlir11IntegerAttrEZZNS3_13sparse_tensor23foreachInSparseConstantERNS3_9OpBuilderENS3_8LocationENS3_18SparseElementsAttrENS3_9AffineMapENS_12function_refIFvNS_8ArrayRefINS3_5ValueEEESF_EEEENK3$_0clERKSt4pairINS_11SmallVectorIS4_Lj6EEENS3_9AttributeEESQ_EUlS4_E0_lEEEEEENSL_INSt12remove_constINSt16remove_referenceIDTdecl9adl_beginclsr3stdE7declvalIRT_EEEEE4typeEE4typeEXsr42CalculateSmallVectorDefaultInlinedElementsIS12_EE5valueEEEOSW_"}
 !195 = distinct !{!195, !194, !"_ZN4llvm9to_vectorINS_14iterator_rangeINS_15mapped_iteratorIPKN4mlir11IntegerAttrEZZNS3_13sparse_tensor23foreachInSparseConstantERNS3_9OpBuilderENS3_8LocationENS3_18SparseElementsAttrENS3_9AffineMapENS_12function_refIFvNS_8ArrayRefINS3_5ValueEEESF_EEEENK3$_0clERKSt4pairINS_11SmallVectorIS4_Lj6EEENS3_9AttributeEESQ_EUlS4_E0_lEEEEEENSL_INSt12remove_constINSt16remove_referenceIDTdecl9adl_beginclsr3stdE7declvalIRT_EEEEE4typeEE4typeEXsr42CalculateSmallVectorDefaultInlinedElementsIS12_EE5valueEEEOSW_: argument 0"}
 !196 = distinct !{!196, !25}
-!197 = !{!188}
-!198 = !{!190}
-!199 = !{!190, !188}
-!200 = !{!193}
-!201 = !{!195}
-!202 = !{!195, !193}
-!203 = distinct !{!203, !25}
+!197 = distinct !{!197, !25}
+!198 = !{!188}
+!199 = !{!190}
+!200 = !{!190, !188}
+!201 = !{!193}
+!202 = !{!195}
+!203 = !{!195, !193}
 !204 = distinct !{!204, !25}
 !205 = distinct !{!205, !25}
+!206 = distinct !{!206, !25}
 end_hunk_0

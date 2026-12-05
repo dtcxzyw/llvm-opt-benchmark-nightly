@@ -202,23 +202,28 @@ bb.ay:                                            ; preds = %bb.ax
 
 bb.az:                                            ; preds = %bb.ay
   %i.hb = getelementptr inbounds nuw i8, ptr %i.gv, i64 88
-  %i.hc = getelementptr inbounds nuw i8, ptr %i.gv, i64 80
+  %i.hc = getelementptr inbounds nuw i8, ptr %i.gv, i64 80 ; 2 uses
+  %.sroa.0424.0597 = load ptr, ptr %i.hb, align 8, !tbaa !85 ; 2 uses
+  %.not626 = icmp ne ptr %.sroa.0424.0597, %i.hc
+  tail call void @llvm.assume(i1 %.not626)
   br label %.lr.ph
 
-.lr.ph:                                           ; preds = %.lr.ph, %bb.az
-  %.sroa.0424.0.sink.in = phi ptr [ %11, %.lr.ph ], [ %i.hb, %bb.az ]
-  %.42598 = phi i32 [ %.43, %.lr.ph ], [ undef, %bb.az ]
-  %.sroa.0424.0.sink = load ptr, ptr %.sroa.0424.0.sink.in, align 8, !tbaa !85 ; 3 uses
-  %.not627 = icmp ne ptr %.sroa.0424.0.sink, %i.hc
-  tail call void @llvm.assume(i1 %.not627)
-  %i.hd = getelementptr inbounds i8, ptr %.sroa.0424.0.sink, i64 -24 ; 2 uses
-  %9 = icmp eq ptr %i.hd, %i.gt                   ; 2 uses
-  %10 = icmp eq ptr %i.hd, %i.gw                  ; 2 uses
-  %..42 = select i1 %10, i32 1, i32 %.42598
-  %cond7.not = or i1 %9, %10
-  %.43 = select i1 %9, i32 -1, i32 %..42          ; 2 uses
-  %11 = getelementptr inbounds nuw i8, ptr %.sroa.0424.0.sink, i64 8
-  br i1 %cond7.not, label %.thread, label %.lr.ph
+9:                                                ; preds = %.lr.ph
+  %10 = getelementptr inbounds nuw i8, ptr %.sroa.0424.0.sink.in, i64 8
+  %.sroa.0424.0 = load ptr, ptr %10, align 8, !tbaa !85 ; 2 uses
+  %.not627 = icmp eq ptr %.sroa.0424.0, %i.hc
+  br i1 %.not627, label %.thread, label %.lr.ph
+
+.lr.ph:                                           ; preds = %bb.az, %9
+  %.sroa.0424.0.sink.in = phi ptr [ %.sroa.0424.0, %9 ], [ %.sroa.0424.0597, %bb.az ] ; 2 uses
+  %.42598 = phi i32 [ %.43, %9 ], [ undef, %bb.az ]
+  %i.hd = getelementptr inbounds i8, ptr %.sroa.0424.0.sink.in, i64 -24 ; 2 uses
+  %11 = icmp ne ptr %i.hd, %i.gt                  ; 2 uses
+  %12 = icmp ne ptr %i.hd, %i.gw                  ; 2 uses
+  %..42 = select i1 %12, i32 %.42598, i32 1
+  %cond7 = and i1 %11, %12
+  %.43 = select i1 %11, i32 %..42, i32 -1         ; 3 uses
+  br i1 %cond7, label %9, label %.thread
 
 bb.ba:                                            ; preds = %bb.ax
   %i.he = tail call noundef i32 @_ZNK4llvm18FunctionComparator9cmpValuesEPKNS_5ValueES3_(ptr noundef nonnull align 8 dereferenceable(72) %0, ptr noundef nonnull %i.gt, ptr noundef nonnull %i.gw)
@@ -273,8 +278,8 @@ bb.bg:                                            ; preds = %_ZNK4llvm18Function
   %.0.i409.le = tail call i32 @llvm.ucmp.i32.i8(i8 %i.ae, i8 %i.ag)
   br label %.thread
 
-.thread:                                          ; preds = %bb.r, %bb.bc, %bb.bd, %bb.be, %_ZNK4llvm18FunctionComparator6cmpMemENS_9StringRefES1_.exit, %_ZNK4llvm18FunctionComparator6cmpMemENS_9StringRefES1_.exit, %_ZNK4llvm18FunctionComparator6cmpMemENS_9StringRefES1_.exit, %.lr.ph, %.lr.ph606, %bb.ai, %bb.aj, %bb.af, %bb.ag, %bb.ac, %bb.ad, %bb.q, %.thread.loopexit473.split.loop.exit592, %.preheader468, %.preheader465, %.preheader, %_ZN4llvm8dyn_castINS_25OverflowingBinaryOperatorEKNS_12ConstantExprEEEDcPT0_.exit, %bb.an, %bb.ao, %bb.x, %_ZN4llvm9StringRef13compareMemoryEPKcS2_m.exit.i.i, %.thread.i.i, %bb.o, %bb.n, %bb.k, %bb.av, %_ZNK4llvm18FunctionComparator15cmpGlobalValuesEPNS_11GlobalValueES2_.exit, %bb.z, %bb.aa, %bb.bb, %bb.ab, %bb.ae, %bb.ah, %bb.al, %bb.au, %bb.ak, %bb.ay, %bb.aw, %bb.ba, %bb.e, %bb.c
-  %.52 = phi i32 [ %., %bb.c ], [ %i.gs, %bb.aw ], [ %i.he, %bb.ba ], [ %i.dn, %bb.ag ], [ %.0.i420, %bb.ao ], [ %.387, %bb.e ], [ %.0.i.i, %_ZNK4llvm18FunctionComparator15cmpGlobalValuesEPNS_11GlobalValueES2_.exit ], [ %i.fk, %.lr.ph606 ], [ %i.br, %bb.z ], [ %i.bu, %bb.aa ], [ %.0.i423, %bb.av ], [ %.0.i405, %bb.n ], [ %spec.select398, %bb.o ], [ 0, %.thread.i.i ], [ %.0.i422, %_ZN4llvm8dyn_castINS_25OverflowingBinaryOperatorEKNS_12ConstantExprEEEDcPT0_.exit ], [ %i.hj, %bb.bb ], [ 0, %bb.ay ], [ %.0.i, %bb.k ], [ %spec.select.i.i413, %_ZN4llvm9StringRef13compareMemoryEPKcS2_m.exit.i.i ], [ 0, %.preheader468 ], [ %.0.i414, %bb.ab ], [ %i.fo, %bb.an ], [ %.0.i415, %bb.ae ], [ %spec.select, %bb.q ], [ %.0.i416, %bb.ah ], [ %.43, %.lr.ph ], [ %.0.i417, %bb.ak ], [ %.0.i418, %bb.al ], [ %i.cr, %bb.ad ], [ %.30, %bb.au ], [ %.0.i.i412, %bb.x ], [ %.0.i409.le, %.thread.loopexit473.split.loop.exit592 ], [ 0, %.preheader ], [ %i.ek, %bb.aj ], [ 0, %.preheader465 ], [ 0, %bb.ac ], [ 0, %bb.af ], [ 0, %bb.ai ], [ %i.e, %_ZNK4llvm18FunctionComparator6cmpMemENS_9StringRefES1_.exit ], [ %i.e, %_ZNK4llvm18FunctionComparator6cmpMemENS_9StringRefES1_.exit ], [ %i.ho, %bb.bc ], [ %i.e, %_ZNK4llvm18FunctionComparator6cmpMemENS_9StringRefES1_.exit ], [ -1, %bb.r ], [ %i.ht, %bb.bd ], [ %i.hy, %bb.be ]
+.thread:                                          ; preds = %bb.r, %bb.bc, %bb.bd, %bb.be, %_ZNK4llvm18FunctionComparator6cmpMemENS_9StringRefES1_.exit, %_ZNK4llvm18FunctionComparator6cmpMemENS_9StringRefES1_.exit, %_ZNK4llvm18FunctionComparator6cmpMemENS_9StringRefES1_.exit, %9, %.lr.ph, %.lr.ph606, %bb.ai, %bb.aj, %bb.af, %bb.ag, %bb.ac, %bb.ad, %bb.q, %.thread.loopexit473.split.loop.exit592, %.preheader468, %.preheader465, %.preheader, %_ZN4llvm8dyn_castINS_25OverflowingBinaryOperatorEKNS_12ConstantExprEEEDcPT0_.exit, %bb.an, %bb.ao, %bb.x, %_ZN4llvm9StringRef13compareMemoryEPKcS2_m.exit.i.i, %.thread.i.i, %bb.o, %bb.n, %bb.k, %bb.av, %_ZNK4llvm18FunctionComparator15cmpGlobalValuesEPNS_11GlobalValueES2_.exit, %bb.z, %bb.aa, %bb.bb, %bb.ab, %bb.ae, %bb.ah, %bb.al, %bb.au, %bb.ak, %bb.ay, %bb.aw, %bb.ba, %bb.e, %bb.c
+  %.52 = phi i32 [ %., %bb.c ], [ %i.gs, %bb.aw ], [ %i.he, %bb.ba ], [ %i.fk, %.lr.ph606 ], [ %.0.i420, %bb.ao ], [ %.387, %bb.e ], [ %.0.i.i, %_ZNK4llvm18FunctionComparator15cmpGlobalValuesEPNS_11GlobalValueES2_.exit ], [ %.43, %9 ], [ %i.br, %bb.z ], [ %i.bu, %bb.aa ], [ %.0.i423, %bb.av ], [ %.0.i405, %bb.n ], [ %spec.select398, %bb.o ], [ 0, %.thread.i.i ], [ %.0.i422, %_ZN4llvm8dyn_castINS_25OverflowingBinaryOperatorEKNS_12ConstantExprEEEDcPT0_.exit ], [ %i.hj, %bb.bb ], [ 0, %bb.ay ], [ %.0.i, %bb.k ], [ %spec.select.i.i413, %_ZN4llvm9StringRef13compareMemoryEPKcS2_m.exit.i.i ], [ 0, %.preheader468 ], [ %.0.i414, %bb.ab ], [ %i.fo, %bb.an ], [ %.0.i415, %bb.ae ], [ %i.cr, %bb.ad ], [ %.0.i416, %bb.ah ], [ %i.dn, %bb.ag ], [ %.0.i417, %bb.ak ], [ %.0.i418, %bb.al ], [ %i.ek, %bb.aj ], [ %.30, %bb.au ], [ %.0.i.i412, %bb.x ], [ %.0.i409.le, %.thread.loopexit473.split.loop.exit592 ], [ 0, %.preheader ], [ %spec.select, %bb.q ], [ 0, %.preheader465 ], [ 0, %bb.ac ], [ 0, %bb.af ], [ 0, %bb.ai ], [ %.43, %.lr.ph ], [ %i.ho, %bb.bc ], [ %i.hy, %bb.be ], [ -1, %bb.r ], [ %i.e, %_ZNK4llvm18FunctionComparator6cmpMemENS_9StringRefES1_.exit ], [ %i.ht, %bb.bd ], [ %i.e, %_ZNK4llvm18FunctionComparator6cmpMemENS_9StringRefES1_.exit ], [ %i.e, %_ZNK4llvm18FunctionComparator6cmpMemENS_9StringRefES1_.exit ]
   ret i32 %.52
 }
 

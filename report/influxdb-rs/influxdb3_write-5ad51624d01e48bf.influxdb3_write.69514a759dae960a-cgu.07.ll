@@ -204,9 +204,9 @@ bb.a:
   %i.c = icmp ule i64 %.sroa.0.0.copyload, %.sroa.4.0.copyload
   tail call void @llvm.assume(i1 %i.c)
   %.not2.i.i = icmp eq i64 %.sroa.0.0.copyload, %.sroa.4.0.copyload
-  br i1 %.not2.i.i, label %_RINvXs2_NtNtCs4NRVxsYgnAr_4core5array4iterINtB6_8IntoIterNtCsbFlE7Gjht9i_12influxdb3_id7TableIdKj1_ENtNtNtNtBa_4iter6traits8iterator8Iterator4folduNCINvNtNtB1G_8adapters3map8map_foldBT_TBT_uEuNCINvXsc_NtCsc96bKABWO34_9hashbrown3setINtB3d_7HashSetBT_EINtNtB1E_7collect6ExtendBT_E6extendBE_E0NCINvNvB1A_8for_each4callB2X_NCINvXs1x_NtB3f_3mapINtB5h_7HashMapBT_uEIB41_B2X_E6extendINtB2q_3MapBE_B34_EE0E0E0ECs92BnbMq7p8c_15influxdb3_write.exit, label %.lr.ph.i.i.a
+  br i1 %.not2.i.i, label %_RINvXs2_NtNtCs4NRVxsYgnAr_4core5array4iterINtB6_8IntoIterNtCsbFlE7Gjht9i_12influxdb3_id7TableIdKj1_ENtNtNtNtBa_4iter6traits8iterator8Iterator4folduNCINvNtNtB1G_8adapters3map8map_foldBT_TBT_uEuNCINvXsc_NtCsc96bKABWO34_9hashbrown3setINtB3d_7HashSetBT_EINtNtB1E_7collect6ExtendBT_E6extendBE_E0NCINvNvB1A_8for_each4callB2X_NCINvXs1x_NtB3f_3mapINtB5h_7HashMapBT_uEIB41_B2X_E6extendINtB2q_3MapBE_B34_EE0E0E0ECs92BnbMq7p8c_15influxdb3_write.exit, label %.lr.ph.i.i
 
-.lr.ph.i.i.a:                                     ; preds = %bb.a
+.lr.ph.i.i:                                       ; preds = %bb.a
   %2 = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
   %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 24
@@ -214,9 +214,12 @@ bb.a:
   %6 = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %.not.i.i = icmp eq i64 %.sroa.4.0.copyload, 1
   %7 = icmp eq i64 %.sroa.0.0.copyload, 0
-  %8 = zext i32 %.sroa.5.0.copyload to i64
   tail call void @llvm.assume(i1 %7)
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !2320)
+  %8 = zext i32 %.sroa.5.0.copyload to i64
+  br label %.lr.ph.i.i.a
+
+.lr.ph.i.i.a:                                     ; preds = %_RNCINvMs6_NtNtNtCs4NRVxsYgnAr_4core5array4iter10iter_innerINtB8_15PolymorphicIterSINtNtNtBe_3mem12maybe_uninit11MaybeUninitNtCsbFlE7Gjht9i_12influxdb3_id7TableIdEE8try_folduNCINvMNtNtBe_3ops9try_traitINtB2R_17NeverShortCircuituE10wrap_mut_2uB1X_NCINvNtNtNtBe_4iter8adapters3map8map_foldB1X_TB1X_uEuNCINvXsc_NtCsc96bKABWO34_9hashbrown3setINtB4V_7HashSetB1X_EINtNtNtB44_6traits7collect6ExtendB1X_E6extendINtBa_8IntoIterB1X_Kj1_EE0NCINvNvNtNtB5O_8iterator8Iterator8for_each4callB4E_NCINvXs1x_NtB4X_3mapINtB7R_7HashMapB1X_uEIB5K_B4E_E6extendINtB40_3MapB6s_B4M_EE0E0E0E0B3c_E0Cs92BnbMq7p8c_15influxdb3_write.exit.i.i, %.lr.ph.i.i
+  call void @llvm.experimental.noalias.scope.decl(metadata !2320)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !2321
   store i32 %.sroa.5.0.copyload, ptr %i.b, align 4, !noalias !2322
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !2323
@@ -358,10 +361,9 @@ bb.j:                                             ; preds = %bb.i, %bb.h
 
 _RNCINvMs6_NtNtNtCs4NRVxsYgnAr_4core5array4iter10iter_innerINtB8_15PolymorphicIterSINtNtNtBe_3mem12maybe_uninit11MaybeUninitNtCsbFlE7Gjht9i_12influxdb3_id7TableIdEE8try_folduNCINvMNtNtBe_3ops9try_traitINtB2R_17NeverShortCircuituE10wrap_mut_2uB1X_NCINvNtNtNtBe_4iter8adapters3map8map_foldB1X_TB1X_uEuNCINvXsc_NtCsc96bKABWO34_9hashbrown3setINtB4V_7HashSetB1X_EINtNtNtB44_6traits7collect6ExtendB1X_E6extendINtBa_8IntoIterB1X_Kj1_EE0NCINvNvNtNtB5O_8iterator8Iterator8for_each4callB4E_NCINvXs1x_NtB4X_3mapINtB7R_7HashMapB1X_uEIB5K_B4E_E6extendINtB40_3MapB6s_B4M_EE0E0E0E0B3c_E0Cs92BnbMq7p8c_15influxdb3_write.exit.i.i: ; preds = %.noexc2.i, %bb.j
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !2321
-  call void @llvm.assume(i1 %.not.i.i)
-  br label %_RINvXs2_NtNtCs4NRVxsYgnAr_4core5array4iterINtB6_8IntoIterNtCsbFlE7Gjht9i_12influxdb3_id7TableIdKj1_ENtNtNtNtBa_4iter6traits8iterator8Iterator4folduNCINvNtNtB1G_8adapters3map8map_foldBT_TBT_uEuNCINvXsc_NtCsc96bKABWO34_9hashbrown3setINtB3d_7HashSetBT_EINtNtB1E_7collect6ExtendBT_E6extendBE_E0NCINvNvB1A_8for_each4callB2X_NCINvXs1x_NtB3f_3mapINtB5h_7HashMapBT_uEIB41_B2X_E6extendINtB2q_3MapBE_B34_EE0E0E0ECs92BnbMq7p8c_15influxdb3_write.exit
+  br i1 %.not.i.i, label %_RINvXs2_NtNtCs4NRVxsYgnAr_4core5array4iterINtB6_8IntoIterNtCsbFlE7Gjht9i_12influxdb3_id7TableIdKj1_ENtNtNtNtBa_4iter6traits8iterator8Iterator4folduNCINvNtNtB1G_8adapters3map8map_foldBT_TBT_uEuNCINvXsc_NtCsc96bKABWO34_9hashbrown3setINtB3d_7HashSetBT_EINtNtB1E_7collect6ExtendBT_E6extendBE_E0NCINvNvB1A_8for_each4callB2X_NCINvXs1x_NtB3f_3mapINtB5h_7HashMapBT_uEIB41_B2X_E6extendINtB2q_3MapBE_B34_EE0E0E0ECs92BnbMq7p8c_15influxdb3_write.exit, label %.lr.ph.i.i.a
 
-_RINvXs2_NtNtCs4NRVxsYgnAr_4core5array4iterINtB6_8IntoIterNtCsbFlE7Gjht9i_12influxdb3_id7TableIdKj1_ENtNtNtNtBa_4iter6traits8iterator8Iterator4folduNCINvNtNtB1G_8adapters3map8map_foldBT_TBT_uEuNCINvXsc_NtCsc96bKABWO34_9hashbrown3setINtB3d_7HashSetBT_EINtNtB1E_7collect6ExtendBT_E6extendBE_E0NCINvNvB1A_8for_each4callB2X_NCINvXs1x_NtB3f_3mapINtB5h_7HashMapBT_uEIB41_B2X_E6extendINtB2q_3MapBE_B34_EE0E0E0ECs92BnbMq7p8c_15influxdb3_write.exit: ; preds = %bb.a, %_RNCINvMs6_NtNtNtCs4NRVxsYgnAr_4core5array4iter10iter_innerINtB8_15PolymorphicIterSINtNtNtBe_3mem12maybe_uninit11MaybeUninitNtCsbFlE7Gjht9i_12influxdb3_id7TableIdEE8try_folduNCINvMNtNtBe_3ops9try_traitINtB2R_17NeverShortCircuituE10wrap_mut_2uB1X_NCINvNtNtNtBe_4iter8adapters3map8map_foldB1X_TB1X_uEuNCINvXsc_NtCsc96bKABWO34_9hashbrown3setINtB4V_7HashSetB1X_EINtNtNtB44_6traits7collect6ExtendB1X_E6extendINtBa_8IntoIterB1X_Kj1_EE0NCINvNvNtNtB5O_8iterator8Iterator8for_each4callB4E_NCINvXs1x_NtB4X_3mapINtB7R_7HashMapB1X_uEIB5K_B4E_E6extendINtB40_3MapB6s_B4M_EE0E0E0E0B3c_E0Cs92BnbMq7p8c_15influxdb3_write.exit.i.i
+_RINvXs2_NtNtCs4NRVxsYgnAr_4core5array4iterINtB6_8IntoIterNtCsbFlE7Gjht9i_12influxdb3_id7TableIdKj1_ENtNtNtNtBa_4iter6traits8iterator8Iterator4folduNCINvNtNtB1G_8adapters3map8map_foldBT_TBT_uEuNCINvXsc_NtCsc96bKABWO34_9hashbrown3setINtB3d_7HashSetBT_EINtNtB1E_7collect6ExtendBT_E6extendBE_E0NCINvNvB1A_8for_each4callB2X_NCINvXs1x_NtB3f_3mapINtB5h_7HashMapBT_uEIB41_B2X_E6extendINtB2q_3MapBE_B34_EE0E0E0ECs92BnbMq7p8c_15influxdb3_write.exit: ; preds = %_RNCINvMs6_NtNtNtCs4NRVxsYgnAr_4core5array4iter10iter_innerINtB8_15PolymorphicIterSINtNtNtBe_3mem12maybe_uninit11MaybeUninitNtCsbFlE7Gjht9i_12influxdb3_id7TableIdEE8try_folduNCINvMNtNtBe_3ops9try_traitINtB2R_17NeverShortCircuituE10wrap_mut_2uB1X_NCINvNtNtNtBe_4iter8adapters3map8map_foldB1X_TB1X_uEuNCINvXsc_NtCsc96bKABWO34_9hashbrown3setINtB4V_7HashSetB1X_EINtNtNtB44_6traits7collect6ExtendB1X_E6extendINtBa_8IntoIterB1X_Kj1_EE0NCINvNvNtNtB5O_8iterator8Iterator8for_each4callB4E_NCINvXs1x_NtB4X_3mapINtB7R_7HashMapB1X_uEIB5K_B4E_E6extendINtB40_3MapB6s_B4M_EE0E0E0E0B3c_E0Cs92BnbMq7p8c_15influxdb3_write.exit.i.i, %bb.a
   ret void
 }
 

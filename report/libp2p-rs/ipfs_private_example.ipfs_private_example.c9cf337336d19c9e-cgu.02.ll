@@ -204,43 +204,55 @@ _RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs1pSuea8KFR7_16libp2p
   ret void
 }
 
-; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, argmem: readwrite, inaccessiblemem: write, target_mem: none) uwtable
-define hidden void @_RNvXsh_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs1pSuea8KFR7_16libp2p_gossipsub5types9MessageIduEENtNtNtNtCskKLDkoKarTP_4core4iter6traits7collect12IntoIterator9into_iterCshke30g4Hb4g_20ipfs_private_example(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([64 x i8]) align 8 captures(none) dereferenceable(64) initializes((0, 50), (56, 64)) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(32) %1) unnamed_addr #14 personality ptr @rust_eh_personality {
+; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
+define hidden void @_RNvXsh_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs1pSuea8KFR7_16libp2p_gossipsub5types9MessageIduEENtNtNtNtCskKLDkoKarTP_4core4iter6traits7collect12IntoIterator9into_iterCshke30g4Hb4g_20ipfs_private_example(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([64 x i8]) align 8 captures(none) dereferenceable(64) initializes((0, 50), (56, 64)) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(32) %1) unnamed_addr #7 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load ptr, ptr %1, align 8, !nonnull !5, !noundef !5 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.c = load i64, ptr %i.b, align 8, !noundef !5 ; 4 uses
+  %i.c = load i64, ptr %i.b, align 8, !noundef !5 ; 3 uses
+  %2 = add i64 %i.c, 1                            ; 2 uses
   %.val13.i = load <16 x i8>, ptr %i.a, align 16, !noalias !3119
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.e = load i64, ptr %i.d, align 8, !noundef !5
   %i.f = icmp eq i64 %i.c, 0
-  br i1 %i.f, label %_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs1pSuea8KFR7_16libp2p_gossipsub5types9MessageIduEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a
+  br i1 %i.f, label %_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs1pSuea8KFR7_16libp2p_gossipsub5types9MessageIduEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit, label %3
 
-_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a: ; preds = %bb.a
-  %2 = mul i64 %i.c, 24                           ; 2 uses
-  %i.g = add i64 %2, 24
-  %3 = icmp ult i64 %i.g, -15
-  tail call void @llvm.assume(i1 %3)
-  %i.h = and i64 %2, -16                          ; 2 uses
-  %4 = add i64 %i.h, 32                           ; 2 uses
+3:                                                ; preds = %bb.a
+  %4 = tail call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %2, i64 24) ; 2 uses
+  %5 = extractvalue { i64, i1 } %4, 1
+  br i1 %5, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a, !prof !6
+
+_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a: ; preds = %3
+  %6 = extractvalue { i64, i1 } %4, 0
+  %i.g = add nuw i64 %6, 8
+  %i.h = and i64 %i.g, -16                        ; 3 uses
   %i.i = add i64 %i.c, 17
-  %i.j = add i64 %i.i, %4                         ; 3 uses
-  %5 = icmp uge i64 %i.j, %4
-  tail call void @llvm.assume(i1 %5)
-  %i.k = icmp ult i64 %i.j, 9223372036854775793
-  tail call void @llvm.assume(i1 %i.k)
-  %6 = sub i64 -32, %i.h
-  %7 = getelementptr inbounds i8, ptr %i.a, i64 %6
+  %i.j = add i64 %i.i, %i.h                       ; 3 uses
+  %i.k = icmp ult i64 %i.j, %i.h
+  br i1 %i.k, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %7, !prof !6
+
+7:                                                ; preds = %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a
+  %8 = icmp ugt i64 %i.j, 9223372036854775792
+  br i1 %8, label %9, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+
+9:                                                ; preds = %7
+  br label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+
+_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i: ; preds = %9, %7, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a, %3
+  %.sroa.9.0.i = phi i64 [ %i.h, %7 ], [ undef, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ], [ undef, %9 ], [ undef, %3 ]
+  %.sroa.7.0.i = phi i64 [ %i.j, %7 ], [ undef, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ], [ undef, %9 ], [ undef, %3 ]
+  %.sroa.0.0.i = phi i64 [ 16, %7 ], [ 0, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ], [ 0, %9 ], [ 0, %3 ]
+  %10 = sub nsw i64 0, %.sroa.9.0.i
+  %11 = getelementptr inbounds i8, ptr %i.a, i64 %10
   br label %_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs1pSuea8KFR7_16libp2p_gossipsub5types9MessageIduEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit
 
-_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs1pSuea8KFR7_16libp2p_gossipsub5types9MessageIduEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit: ; preds = %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a, %bb.a
-  %.sroa.511.0 = phi ptr [ undef, %bb.a ], [ %7, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ]
-  %.sroa.410.0 = phi i64 [ undef, %bb.a ], [ %i.j, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ]
-  %.sink.i = phi i64 [ 0, %bb.a ], [ 16, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ]
+_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs1pSuea8KFR7_16libp2p_gossipsub5types9MessageIduEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit: ; preds = %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, %bb.a
+  %.sroa.511.0 = phi ptr [ %11, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sroa.410.0 = phi i64 [ %.sroa.7.0.i, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sink.i = phi i64 [ %.sroa.0.0.i, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ 0, %bb.a ]
   %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.m = icmp sgt <16 x i8> %.val13.i, splat (i8 -1)
-  %8 = getelementptr i8, ptr %i.a, i64 %i.c
-  %i.n = getelementptr i8, ptr %8, i64 1
+  %i.n = getelementptr inbounds nuw i8, ptr %i.a, i64 %2
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %i.a, ptr %i.o, align 8
   %.sroa.0.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -259,43 +271,55 @@ _RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs1pSuea8KFR7_16libp2p
   ret void
 }
 
-; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, argmem: readwrite, inaccessiblemem: write, target_mem: none) uwtable
-define hidden void @_RNvXsh_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdINtNtCsexYYUdYSQU6_5alloc3vec3VecNtNtCs1pSuea8KFR7_16libp2p_gossipsub5topic9TopicHashEEENtNtNtNtCskKLDkoKarTP_4core4iter6traits7collect12IntoIterator9into_iterCshke30g4Hb4g_20ipfs_private_example(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([64 x i8]) align 8 captures(none) dereferenceable(64) initializes((0, 50), (56, 64)) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(32) %1) unnamed_addr #14 personality ptr @rust_eh_personality {
+; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
+define hidden void @_RNvXsh_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdINtNtCsexYYUdYSQU6_5alloc3vec3VecNtNtCs1pSuea8KFR7_16libp2p_gossipsub5topic9TopicHashEEENtNtNtNtCskKLDkoKarTP_4core4iter6traits7collect12IntoIterator9into_iterCshke30g4Hb4g_20ipfs_private_example(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([64 x i8]) align 8 captures(none) dereferenceable(64) initializes((0, 50), (56, 64)) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(32) %1) unnamed_addr #7 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load ptr, ptr %1, align 8, !nonnull !5, !noundef !5 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.c = load i64, ptr %i.b, align 8, !noundef !5 ; 4 uses
+  %i.c = load i64, ptr %i.b, align 8, !noundef !5 ; 3 uses
+  %2 = add i64 %i.c, 1                            ; 2 uses
   %.val13.i = load <16 x i8>, ptr %i.a, align 16, !noalias !3122
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.e = load i64, ptr %i.d, align 8, !noundef !5
   %i.f = icmp eq i64 %i.c, 0
-  br i1 %i.f, label %_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdINtNtCsexYYUdYSQU6_5alloc3vec3VecNtNtCs1pSuea8KFR7_16libp2p_gossipsub5topic9TopicHashEEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a
+  br i1 %i.f, label %_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdINtNtCsexYYUdYSQU6_5alloc3vec3VecNtNtCs1pSuea8KFR7_16libp2p_gossipsub5topic9TopicHashEEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit, label %3
 
-_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a: ; preds = %bb.a
-  %2 = mul i64 %i.c, 104                          ; 2 uses
-  %i.g = add i64 %2, 104
-  %3 = icmp ult i64 %i.g, -15
-  tail call void @llvm.assume(i1 %3)
-  %i.h = and i64 %2, -16                          ; 2 uses
-  %4 = add i64 %i.h, 112                          ; 2 uses
+3:                                                ; preds = %bb.a
+  %4 = tail call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %2, i64 104) ; 2 uses
+  %5 = extractvalue { i64, i1 } %4, 1
+  br i1 %5, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a, !prof !6
+
+_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a: ; preds = %3
+  %6 = extractvalue { i64, i1 } %4, 0
+  %i.g = add nuw i64 %6, 8
+  %i.h = and i64 %i.g, -16                        ; 3 uses
   %i.i = add i64 %i.c, 17
-  %i.j = add i64 %i.i, %4                         ; 3 uses
-  %5 = icmp uge i64 %i.j, %4
-  tail call void @llvm.assume(i1 %5)
-  %i.k = icmp ult i64 %i.j, 9223372036854775793
-  tail call void @llvm.assume(i1 %i.k)
-  %6 = sub i64 -112, %i.h
-  %7 = getelementptr inbounds i8, ptr %i.a, i64 %6
+  %i.j = add i64 %i.i, %i.h                       ; 3 uses
+  %i.k = icmp ult i64 %i.j, %i.h
+  br i1 %i.k, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %7, !prof !6
+
+7:                                                ; preds = %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a
+  %8 = icmp ugt i64 %i.j, 9223372036854775792
+  br i1 %8, label %9, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+
+9:                                                ; preds = %7
+  br label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+
+_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i: ; preds = %9, %7, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a, %3
+  %.sroa.9.0.i = phi i64 [ %i.h, %7 ], [ undef, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ], [ undef, %9 ], [ undef, %3 ]
+  %.sroa.7.0.i = phi i64 [ %i.j, %7 ], [ undef, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ], [ undef, %9 ], [ undef, %3 ]
+  %.sroa.0.0.i = phi i64 [ 16, %7 ], [ 0, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ], [ 0, %9 ], [ 0, %3 ]
+  %10 = sub nsw i64 0, %.sroa.9.0.i
+  %11 = getelementptr inbounds i8, ptr %i.a, i64 %10
   br label %_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdINtNtCsexYYUdYSQU6_5alloc3vec3VecNtNtCs1pSuea8KFR7_16libp2p_gossipsub5topic9TopicHashEEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit
 
-_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdINtNtCsexYYUdYSQU6_5alloc3vec3VecNtNtCs1pSuea8KFR7_16libp2p_gossipsub5topic9TopicHashEEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit: ; preds = %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a, %bb.a
-  %.sroa.511.0 = phi ptr [ undef, %bb.a ], [ %7, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ]
-  %.sroa.410.0 = phi i64 [ undef, %bb.a ], [ %i.j, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ]
-  %.sink.i = phi i64 [ 0, %bb.a ], [ 16, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ]
+_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdINtNtCsexYYUdYSQU6_5alloc3vec3VecNtNtCs1pSuea8KFR7_16libp2p_gossipsub5topic9TopicHashEEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit: ; preds = %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, %bb.a
+  %.sroa.511.0 = phi ptr [ %11, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sroa.410.0 = phi i64 [ %.sroa.7.0.i, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sink.i = phi i64 [ %.sroa.0.0.i, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ 0, %bb.a ]
   %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.m = icmp sgt <16 x i8> %.val13.i, splat (i8 -1)
-  %8 = getelementptr i8, ptr %i.a, i64 %i.c
-  %i.n = getelementptr i8, ptr %8, i64 1
+  %i.n = getelementptr inbounds nuw i8, ptr %i.a, i64 %2
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %i.a, ptr %i.o, align 8
   %.sroa.0.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -314,43 +338,55 @@ _RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs2iisHxfqoT7_15libp2p
   ret void
 }
 
-; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, argmem: readwrite, inaccessiblemem: write, target_mem: none) uwtable
-define hidden void @_RNvXsh_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdjEENtNtNtNtCskKLDkoKarTP_4core4iter6traits7collect12IntoIterator9into_iterCshke30g4Hb4g_20ipfs_private_example(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([64 x i8]) align 8 captures(none) dereferenceable(64) initializes((0, 50), (56, 64)) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(32) %1) unnamed_addr #14 personality ptr @rust_eh_personality {
+; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
+define hidden void @_RNvXsh_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdjEENtNtNtNtCskKLDkoKarTP_4core4iter6traits7collect12IntoIterator9into_iterCshke30g4Hb4g_20ipfs_private_example(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([64 x i8]) align 8 captures(none) dereferenceable(64) initializes((0, 50), (56, 64)) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(32) %1) unnamed_addr #7 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load ptr, ptr %1, align 8, !nonnull !5, !noundef !5 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.c = load i64, ptr %i.b, align 8, !noundef !5 ; 4 uses
+  %i.c = load i64, ptr %i.b, align 8, !noundef !5 ; 3 uses
+  %2 = add i64 %i.c, 1                            ; 2 uses
   %.val13.i = load <16 x i8>, ptr %i.a, align 16, !noalias !3125
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.e = load i64, ptr %i.d, align 8, !noundef !5
   %i.f = icmp eq i64 %i.c, 0
-  br i1 %i.f, label %_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdjEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a
+  br i1 %i.f, label %_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdjEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit, label %3
 
-_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a: ; preds = %bb.a
-  %2 = mul i64 %i.c, 88                           ; 2 uses
-  %i.g = add i64 %2, 88
-  %3 = icmp ult i64 %i.g, -15
-  tail call void @llvm.assume(i1 %3)
-  %i.h = and i64 %2, -16                          ; 2 uses
-  %4 = add i64 %i.h, 96                           ; 2 uses
+3:                                                ; preds = %bb.a
+  %4 = tail call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %2, i64 88) ; 2 uses
+  %5 = extractvalue { i64, i1 } %4, 1
+  br i1 %5, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a, !prof !6
+
+_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a: ; preds = %3
+  %6 = extractvalue { i64, i1 } %4, 0
+  %i.g = add nuw i64 %6, 8
+  %i.h = and i64 %i.g, -16                        ; 3 uses
   %i.i = add i64 %i.c, 17
-  %i.j = add i64 %i.i, %4                         ; 3 uses
-  %5 = icmp uge i64 %i.j, %4
-  tail call void @llvm.assume(i1 %5)
-  %i.k = icmp ult i64 %i.j, 9223372036854775793
-  tail call void @llvm.assume(i1 %i.k)
-  %6 = sub i64 -96, %i.h
-  %7 = getelementptr inbounds i8, ptr %i.a, i64 %6
+  %i.j = add i64 %i.i, %i.h                       ; 3 uses
+  %i.k = icmp ult i64 %i.j, %i.h
+  br i1 %i.k, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %7, !prof !6
+
+7:                                                ; preds = %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a
+  %8 = icmp ugt i64 %i.j, 9223372036854775792
+  br i1 %8, label %9, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+
+9:                                                ; preds = %7
+  br label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+
+_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i: ; preds = %9, %7, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a, %3
+  %.sroa.9.0.i = phi i64 [ %i.h, %7 ], [ undef, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ], [ undef, %9 ], [ undef, %3 ]
+  %.sroa.7.0.i = phi i64 [ %i.j, %7 ], [ undef, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ], [ undef, %9 ], [ undef, %3 ]
+  %.sroa.0.0.i = phi i64 [ 16, %7 ], [ 0, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ], [ 0, %9 ], [ 0, %3 ]
+  %10 = sub nsw i64 0, %.sroa.9.0.i
+  %11 = getelementptr inbounds i8, ptr %i.a, i64 %10
   br label %_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdjEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit
 
-_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdjEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit: ; preds = %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a, %bb.a
-  %.sroa.514.0 = phi ptr [ undef, %bb.a ], [ %7, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ]
-  %.sroa.413.0 = phi i64 [ undef, %bb.a ], [ %i.j, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ]
-  %.sink.i = phi i64 [ 0, %bb.a ], [ 16, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ]
+_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdjEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit: ; preds = %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, %bb.a
+  %.sroa.514.0 = phi ptr [ %11, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sroa.413.0 = phi i64 [ %.sroa.7.0.i, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sink.i = phi i64 [ %.sroa.0.0.i, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ 0, %bb.a ]
   %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.m = icmp sgt <16 x i8> %.val13.i, splat (i8 -1)
-  %8 = getelementptr i8, ptr %i.a, i64 %i.c
-  %i.n = getelementptr i8, ptr %8, i64 1
+  %i.n = getelementptr inbounds nuw i8, ptr %i.a, i64 %2
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %i.a, ptr %i.o, align 8
   %.sroa.0.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -420,42 +456,54 @@ _RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs2iisHxfqoT7_15libp2p
   ret void
 }
 
-; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, argmem: readwrite, inaccessiblemem: write, target_mem: none) uwtable
-define hidden void @_RNvXsh_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTRNtNtCs1pSuea8KFR7_16libp2p_gossipsub5types12SubscriptionuEENtNtNtNtCskKLDkoKarTP_4core4iter6traits7collect12IntoIterator9into_iterCshke30g4Hb4g_20ipfs_private_example(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([64 x i8]) align 8 captures(none) dereferenceable(64) initializes((0, 50), (56, 64)) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(32) %1) unnamed_addr #14 personality ptr @rust_eh_personality {
+; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
+define hidden void @_RNvXsh_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTRNtNtCs1pSuea8KFR7_16libp2p_gossipsub5types12SubscriptionuEENtNtNtNtCskKLDkoKarTP_4core4iter6traits7collect12IntoIterator9into_iterCshke30g4Hb4g_20ipfs_private_example(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([64 x i8]) align 8 captures(none) dereferenceable(64) initializes((0, 50), (56, 64)) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(32) %1) unnamed_addr #7 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load ptr, ptr %1, align 8, !nonnull !5, !noundef !5 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.c = load i64, ptr %i.b, align 8, !noundef !5 ; 5 uses
+  %i.c = load i64, ptr %i.b, align 8, !noundef !5 ; 3 uses
+  %2 = add i64 %i.c, 1                            ; 3 uses
   %.val13.i = load <16 x i8>, ptr %i.a, align 16, !noalias !3131
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.e = load i64, ptr %i.d, align 8, !noundef !5
   %i.f = icmp eq i64 %i.c, 0
-  br i1 %i.f, label %_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTRNtNtCs1pSuea8KFR7_16libp2p_gossipsub5types12SubscriptionuEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a
+  br i1 %i.f, label %_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTRNtNtCs1pSuea8KFR7_16libp2p_gossipsub5types12SubscriptionuEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit, label %3
 
-_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a: ; preds = %bb.a
-  %or.cond.i = icmp slt i64 %i.c, 2305843009213693950
-  tail call void @llvm.assume(i1 %or.cond.i)
-  %i.g = shl i64 %i.c, 3
-  %2 = and i64 %i.g, -16                          ; 2 uses
-  %3 = add i64 %2, 16                             ; 2 uses
+3:                                                ; preds = %bb.a
+  %or.cond.i = icmp ugt i64 %2, 2305843009213693950
+  br i1 %or.cond.i, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a, !prof !3132
+
+_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a: ; preds = %3
+  %i.g = shl nuw i64 %2, 3
+  %4 = add nuw i64 %i.g, 8
+  %5 = and i64 %4, -16                            ; 3 uses
   %i.h = add nsw i64 %i.c, 17
-  %i.i = add i64 %i.h, %3                         ; 3 uses
-  %4 = icmp uge i64 %i.i, %3
-  tail call void @llvm.assume(i1 %4)
-  %i.j = icmp ult i64 %i.i, 9223372036854775793
-  tail call void @llvm.assume(i1 %i.j)
-  %5 = sub nuw nsw i64 -16, %2
-  %6 = getelementptr inbounds i8, ptr %i.a, i64 %5
+  %i.i = add i64 %i.h, %5                         ; 3 uses
+  %i.j = icmp ult i64 %i.i, %5
+  br i1 %i.j, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %6, !prof !6
+
+6:                                                ; preds = %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a
+  %7 = icmp ugt i64 %i.i, 9223372036854775792
+  br i1 %7, label %8, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+
+8:                                                ; preds = %6
+  br label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+
+_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i: ; preds = %8, %6, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a, %3
+  %.sroa.9.0.i = phi i64 [ %5, %6 ], [ undef, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ], [ undef, %8 ], [ undef, %3 ]
+  %.sroa.7.0.i = phi i64 [ %i.i, %6 ], [ undef, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ], [ undef, %8 ], [ undef, %3 ]
+  %.sroa.0.0.i = phi i64 [ 16, %6 ], [ 0, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ], [ 0, %8 ], [ 0, %3 ]
+  %9 = sub nsw i64 0, %.sroa.9.0.i
+  %10 = getelementptr inbounds i8, ptr %i.a, i64 %9
   br label %_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTRNtNtCs1pSuea8KFR7_16libp2p_gossipsub5types12SubscriptionuEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit
 
-_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTRNtNtCs1pSuea8KFR7_16libp2p_gossipsub5types12SubscriptionuEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit: ; preds = %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a, %bb.a
-  %.sroa.514.0 = phi ptr [ undef, %bb.a ], [ %6, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ]
-  %.sroa.413.0 = phi i64 [ undef, %bb.a ], [ %i.i, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ]
-  %.sink.i = phi i64 [ 0, %bb.a ], [ 16, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ]
+_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTRNtNtCs1pSuea8KFR7_16libp2p_gossipsub5types12SubscriptionuEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit: ; preds = %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, %bb.a
+  %.sroa.514.0 = phi ptr [ %10, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sroa.413.0 = phi i64 [ %.sroa.7.0.i, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sink.i = phi i64 [ %.sroa.0.0.i, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ 0, %bb.a ]
   %i.k = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.l = icmp sgt <16 x i8> %.val13.i, splat (i8 -1)
-  %7 = getelementptr i8, ptr %i.a, i64 %i.c
-  %i.m = getelementptr i8, ptr %7, i64 1
+  %i.m = getelementptr inbounds nuw i8, ptr %i.a, i64 %2
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %i.a, ptr %i.n, align 8
   %.sroa.0.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -474,43 +522,55 @@ _RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTRNtNtCs1pSuea8KFR7_16libp2
   ret void
 }
 
-; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, argmem: readwrite, inaccessiblemem: write, target_mem: none) uwtable
-define hidden void @_RNvXsh_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTtNtNtCs4LZN9PPmi2I_11hickory_net5error8NetErrorEENtNtNtNtCskKLDkoKarTP_4core4iter6traits7collect12IntoIterator9into_iterCshke30g4Hb4g_20ipfs_private_example(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([64 x i8]) align 8 captures(none) dereferenceable(64) initializes((0, 50), (56, 64)) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(32) %1) unnamed_addr #14 personality ptr @rust_eh_personality {
+; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
+define hidden void @_RNvXsh_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTtNtNtCs4LZN9PPmi2I_11hickory_net5error8NetErrorEENtNtNtNtCskKLDkoKarTP_4core4iter6traits7collect12IntoIterator9into_iterCshke30g4Hb4g_20ipfs_private_example(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([64 x i8]) align 8 captures(none) dereferenceable(64) initializes((0, 50), (56, 64)) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(32) %1) unnamed_addr #7 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load ptr, ptr %1, align 8, !nonnull !5, !noundef !5 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.c = load i64, ptr %i.b, align 8, !noundef !5 ; 4 uses
-  %.val13.i = load <16 x i8>, ptr %i.a, align 16, !noalias !3134
+  %i.c = load i64, ptr %i.b, align 8, !noundef !5 ; 3 uses
+  %2 = add i64 %i.c, 1                            ; 2 uses
+  %.val13.i = load <16 x i8>, ptr %i.a, align 16, !noalias !3135
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.e = load i64, ptr %i.d, align 8, !noundef !5
   %i.f = icmp eq i64 %i.c, 0
-  br i1 %i.f, label %_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTtNtNtCs4LZN9PPmi2I_11hickory_net5error8NetErrorEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a
+  br i1 %i.f, label %_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTtNtNtCs4LZN9PPmi2I_11hickory_net5error8NetErrorEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit, label %3
 
-_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a: ; preds = %bb.a
-  %2 = mul i64 %i.c, 72                           ; 2 uses
-  %i.g = add i64 %2, 72
-  %3 = icmp ult i64 %i.g, -15
-  tail call void @llvm.assume(i1 %3)
-  %i.h = and i64 %2, -16                          ; 2 uses
-  %4 = add i64 %i.h, 80                           ; 2 uses
+3:                                                ; preds = %bb.a
+  %4 = tail call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %2, i64 72) ; 2 uses
+  %5 = extractvalue { i64, i1 } %4, 1
+  br i1 %5, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a, !prof !6
+
+_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a: ; preds = %3
+  %6 = extractvalue { i64, i1 } %4, 0
+  %i.g = add nuw i64 %6, 8
+  %i.h = and i64 %i.g, -16                        ; 3 uses
   %i.i = add i64 %i.c, 17
-  %i.j = add i64 %i.i, %4                         ; 3 uses
-  %5 = icmp uge i64 %i.j, %4
-  tail call void @llvm.assume(i1 %5)
-  %i.k = icmp ult i64 %i.j, 9223372036854775793
-  tail call void @llvm.assume(i1 %i.k)
-  %6 = sub i64 -80, %i.h
-  %7 = getelementptr inbounds i8, ptr %i.a, i64 %6
+  %i.j = add i64 %i.i, %i.h                       ; 3 uses
+  %i.k = icmp ult i64 %i.j, %i.h
+  br i1 %i.k, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %7, !prof !6
+
+7:                                                ; preds = %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a
+  %8 = icmp ugt i64 %i.j, 9223372036854775792
+  br i1 %8, label %9, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+
+9:                                                ; preds = %7
+  br label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+
+_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i: ; preds = %9, %7, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a, %3
+  %.sroa.9.0.i = phi i64 [ %i.h, %7 ], [ undef, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ], [ undef, %9 ], [ undef, %3 ]
+  %.sroa.7.0.i = phi i64 [ %i.j, %7 ], [ undef, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ], [ undef, %9 ], [ undef, %3 ]
+  %.sroa.0.0.i = phi i64 [ 16, %7 ], [ 0, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ], [ 0, %9 ], [ 0, %3 ]
+  %10 = sub nsw i64 0, %.sroa.9.0.i
+  %11 = getelementptr inbounds i8, ptr %i.a, i64 %10
   br label %_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTtNtNtCs4LZN9PPmi2I_11hickory_net5error8NetErrorEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit
 
-_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTtNtNtCs4LZN9PPmi2I_11hickory_net5error8NetErrorEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit: ; preds = %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a, %bb.a
-  %.sroa.511.0 = phi ptr [ undef, %bb.a ], [ %7, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ]
-  %.sroa.410.0 = phi i64 [ undef, %bb.a ], [ %i.j, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ]
-  %.sink.i = phi i64 [ 0, %bb.a ], [ 16, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.a ]
+_RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTtNtNtCs4LZN9PPmi2I_11hickory_net5error8NetErrorEE15into_allocationCshke30g4Hb4g_20ipfs_private_example.exit: ; preds = %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, %bb.a
+  %.sroa.511.0 = phi ptr [ %11, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sroa.410.0 = phi i64 [ %.sroa.7.0.i, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sink.i = phi i64 [ %.sroa.0.0.i, %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ 0, %bb.a ]
   %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.m = icmp sgt <16 x i8> %.val13.i, splat (i8 -1)
-  %8 = getelementptr i8, ptr %i.a, i64 %i.c
-  %i.n = getelementptr i8, ptr %8, i64 1
+  %i.n = getelementptr inbounds nuw i8, ptr %i.a, i64 %2
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %i.a, ptr %i.o, align 8
   %.sroa.0.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -532,94 +592,94 @@ _RNvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTtNtNtCs4LZN9PPmi2I_11hicko
 ; Function Attrs: inlinehint nonlazybind uwtable
 define internal void @_RNvYNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtBb_8RawTableTINtNtCs6b9j1MKPRPC_12libp2p_swarm10connection11AsStrHashEqINtCscu2bAJ62uie_6either6EitherIB1S_IB1S_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIB1S_NtNtB10_15stream_protocol14StreamProtocolB3z_EEB3z_EEbEE14reserve_rehashNCINvNtBd_3map11make_hasherBV_bNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE0Es_0INtNtNtCskKLDkoKarTP_4core3ops8function6FnOnceTOhEE9call_onceCshke30g4Hb4g_20ipfs_private_example(ptr noundef %0) unnamed_addr #2 personality ptr @rust_eh_personality {
 bb.a:
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !3181)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3182)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3183)
-  %i.a = load i64, ptr %0, align 8, !range !17, !alias.scope !3184, !noundef !5 ; 2 uses
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !3184)
+  %i.a = load i64, ptr %0, align 8, !range !17, !alias.scope !3185, !noundef !5 ; 2 uses
   %.not.i.i.i.i = icmp eq i64 %i.a, 2
   br i1 %.not.i.i.i.i, label %bb.k, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !3185)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !3186)
   %i.b = icmp eq i64 %i.a, 0
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   br i1 %i.b, label %bb.c, label %bb.f
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !3186)
-  %i.d = load i64, ptr %i.c, align 8, !range !17, !alias.scope !3187, !noundef !5 ; 2 uses
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !3187)
+  %i.d = load i64, ptr %i.c, align 8, !range !17, !alias.scope !3188, !noundef !5 ; 2 uses
   %.not.i.i.i.i.i.i = icmp eq i64 %i.d, 2
   br i1 %.not.i.i.i.i.i.i, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTINtNtCs6b9j1MKPRPC_12libp2p_swarm10connection11AsStrHashEqINtCscu2bAJ62uie_6either6EitherIB1P_IB1P_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIB1P_NtNtBX_15stream_protocol14StreamProtocolB3w_EEB3w_EEbEE14reserve_rehashNCINvNtBa_3map11make_hasherBS_bNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE0Es_0Cshke30g4Hb4g_20ipfs_private_example.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !3188)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3189)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3190)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !3191)
   %i.e = icmp eq i64 %i.d, 0
   br i1 %i.e, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTINtNtCs6b9j1MKPRPC_12libp2p_swarm10connection11AsStrHashEqINtCscu2bAJ62uie_6either6EitherIB1P_IB1P_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIB1P_NtNtBX_15stream_protocol14StreamProtocolB3w_EEB3w_EEbEE14reserve_rehashNCINvNtBa_3map11make_hasherBS_bNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE0Es_0Cshke30g4Hb4g_20ipfs_private_example.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !3191)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3192)
-  %i.g = load ptr, ptr %i.f, align 8, !alias.scope !3193, !nonnull !5, !noundef !5
-  %i.h = atomicrmw add ptr %i.g, i64 -1 release, align 8, !noalias !3193
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !3193)
+  %i.g = load ptr, ptr %i.f, align 8, !alias.scope !3194, !nonnull !5, !noundef !5
+  %i.h = atomicrmw add ptr %i.g, i64 -1 release, align 8, !noalias !3194
   %i.i = icmp eq i64 %i.h, 1
   br i1 %i.i, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherIBC_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIBC_NtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolB2c_EEECshke30g4Hb4g_20ipfs_private_example.exit.sink.split.i.i.i.i, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTINtNtCs6b9j1MKPRPC_12libp2p_swarm10connection11AsStrHashEqINtCscu2bAJ62uie_6either6EitherIB1P_IB1P_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIB1P_NtNtBX_15stream_protocol14StreamProtocolB3w_EEB3w_EEbEE14reserve_rehashNCINvNtBa_3map11make_hasherBS_bNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE0Es_0Cshke30g4Hb4g_20ipfs_private_example.exit
 
 bb.f:                                             ; preds = %bb.b
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !3194)
-  %i.j = load i64, ptr %i.c, align 8, !range !18, !alias.scope !3195, !noundef !5
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !3195)
+  %i.j = load i64, ptr %i.c, align 8, !range !18, !alias.scope !3196, !noundef !5
   %i.k = icmp eq i64 %i.j, 0
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   br i1 %i.k, label %bb.g, label %bb.i
 
 bb.g:                                             ; preds = %bb.f
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !3196)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3197)
-  %i.m = load i64, ptr %i.l, align 8, !range !18, !alias.scope !3198, !noundef !5
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !3198)
+  %i.m = load i64, ptr %i.l, align 8, !range !18, !alias.scope !3199, !noundef !5
   %i.n = icmp eq i64 %i.m, 0
   br i1 %i.n, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTINtNtCs6b9j1MKPRPC_12libp2p_swarm10connection11AsStrHashEqINtCscu2bAJ62uie_6either6EitherIB1P_IB1P_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIB1P_NtNtBX_15stream_protocol14StreamProtocolB3w_EEB3w_EEbEE14reserve_rehashNCINvNtBa_3map11make_hasherBS_bNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE0Es_0Cshke30g4Hb4g_20ipfs_private_example.exit, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !3199)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3200)
-  %i.p = load ptr, ptr %i.o, align 8, !alias.scope !3201, !nonnull !5, !noundef !5
-  %i.q = atomicrmw add ptr %i.p, i64 -1 release, align 8, !noalias !3201
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !3201)
+  %i.p = load ptr, ptr %i.o, align 8, !alias.scope !3202, !nonnull !5, !noundef !5
+  %i.q = atomicrmw add ptr %i.p, i64 -1 release, align 8, !noalias !3202
   %i.r = icmp eq i64 %i.q, 1
   br i1 %i.r, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherIBC_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIBC_NtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolB2c_EEECshke30g4Hb4g_20ipfs_private_example.exit.sink.split.i.i.i.i, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTINtNtCs6b9j1MKPRPC_12libp2p_swarm10connection11AsStrHashEqINtCscu2bAJ62uie_6either6EitherIB1P_IB1P_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIB1P_NtNtBX_15stream_protocol14StreamProtocolB3w_EEB3w_EEbEE14reserve_rehashNCINvNtBa_3map11make_hasherBS_bNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE0Es_0Cshke30g4Hb4g_20ipfs_private_example.exit
 
 bb.i:                                             ; preds = %bb.f
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !3202)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3203)
-  %i.s = load i64, ptr %i.l, align 8, !range !18, !alias.scope !3204, !noundef !5
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !3204)
+  %i.s = load i64, ptr %i.l, align 8, !range !18, !alias.scope !3205, !noundef !5
   %i.t = icmp eq i64 %i.s, 0
   br i1 %i.t, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTINtNtCs6b9j1MKPRPC_12libp2p_swarm10connection11AsStrHashEqINtCscu2bAJ62uie_6either6EitherIB1P_IB1P_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIB1P_NtNtBX_15stream_protocol14StreamProtocolB3w_EEB3w_EEbEE14reserve_rehashNCINvNtBa_3map11make_hasherBS_bNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE0Es_0Cshke30g4Hb4g_20ipfs_private_example.exit, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !3205)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3206)
-  %i.v = load ptr, ptr %i.u, align 8, !alias.scope !3207, !nonnull !5, !noundef !5
-  %i.w = atomicrmw add ptr %i.v, i64 -1 release, align 8, !noalias !3207
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !3207)
+  %i.v = load ptr, ptr %i.u, align 8, !alias.scope !3208, !nonnull !5, !noundef !5
+  %i.w = atomicrmw add ptr %i.v, i64 -1 release, align 8, !noalias !3208
   %i.x = icmp eq i64 %i.w, 1
   br i1 %i.x, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherIBC_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIBC_NtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolB2c_EEECshke30g4Hb4g_20ipfs_private_example.exit.sink.split.i.i.i.i, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTINtNtCs6b9j1MKPRPC_12libp2p_swarm10connection11AsStrHashEqINtCscu2bAJ62uie_6either6EitherIB1P_IB1P_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIB1P_NtNtBX_15stream_protocol14StreamProtocolB3w_EEB3w_EEbEE14reserve_rehashNCINvNtBa_3map11make_hasherBS_bNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE0Es_0Cshke30g4Hb4g_20ipfs_private_example.exit
 
 bb.k:                                             ; preds = %bb.a
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 8
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !3208)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3209)
-  %i.z = load i64, ptr %i.y, align 8, !range !18, !alias.scope !3210, !noundef !5
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !3210)
+  %i.z = load i64, ptr %i.y, align 8, !range !18, !alias.scope !3211, !noundef !5
   %i.aa = icmp eq i64 %i.z, 0
   br i1 %i.aa, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTINtNtCs6b9j1MKPRPC_12libp2p_swarm10connection11AsStrHashEqINtCscu2bAJ62uie_6either6EitherIB1P_IB1P_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIB1P_NtNtBX_15stream_protocol14StreamProtocolB3w_EEB3w_EEbEE14reserve_rehashNCINvNtBa_3map11make_hasherBS_bNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE0Es_0Cshke30g4Hb4g_20ipfs_private_example.exit, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !3211)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3212)
-  %i.ac = load ptr, ptr %i.ab, align 8, !alias.scope !3213, !nonnull !5, !noundef !5
-  %i.ad = atomicrmw add ptr %i.ac, i64 -1 release, align 8, !noalias !3213
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !3213)
+  %i.ac = load ptr, ptr %i.ab, align 8, !alias.scope !3214, !nonnull !5, !noundef !5
+  %i.ad = atomicrmw add ptr %i.ac, i64 -1 release, align 8, !noalias !3214
   %i.ae = icmp eq i64 %i.ad, 1
   br i1 %i.ae, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherIBC_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIBC_NtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolB2c_EEECshke30g4Hb4g_20ipfs_private_example.exit.sink.split.i.i.i.i, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTINtNtCs6b9j1MKPRPC_12libp2p_swarm10connection11AsStrHashEqINtCscu2bAJ62uie_6either6EitherIB1P_IB1P_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIB1P_NtNtBX_15stream_protocol14StreamProtocolB3w_EEB3w_EEbEE14reserve_rehashNCINvNtBa_3map11make_hasherBS_bNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE0Es_0Cshke30g4Hb4g_20ipfs_private_example.exit
 
@@ -855,28 +915,28 @@ _RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtCs2iisHxfqoT7_15lib
 ; Function Attrs: inlinehint nonlazybind uwtable
 define internal void @_RNvYNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtBb_8RawTableTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB2F_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB4b_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEINtNtCskKLDkoKarTP_4core4hash18BuildHasherDefaultNtCsdGSEQAGM4BA_3fnv9FnvHasherEEEE14reserve_rehashNCINvNtBd_3map11make_hasherBV_B1J_B6v_E0Es_0INtNtNtB6A_3ops8function6FnOnceTOhEE9call_onceCshke30g4Hb4g_20ipfs_private_example(ptr nofree noundef readonly captures(none) %0) unnamed_addr #2 personality ptr @rust_eh_personality {
 bb.a:
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !3232)
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3233)
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3234)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3235)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3236)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3237)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !3238)
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 88
-  %i.c = load i64, ptr %i.b, align 8, !alias.scope !3238, !noundef !5 ; 3 uses
+  %i.c = load i64, ptr %i.b, align 8, !alias.scope !3239, !noundef !5 ; 3 uses
   %i.d = icmp eq i64 %i.c, 0
   br i1 %i.d, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB2C_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB48_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEINtNtCskKLDkoKarTP_4core4hash18BuildHasherDefaultNtCsdGSEQAGM4BA_3fnv9FnvHasherEEEE14reserve_rehashNCINvNtBa_3map11make_hasherBS_B1G_B6s_E0Es_0Cshke30g4Hb4g_20ipfs_private_example.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !3239)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !3240)
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 104
-  %i.f = load i64, ptr %i.e, align 8, !alias.scope !3240, !noundef !5 ; 2 uses
+  %i.f = load i64, ptr %i.e, align 8, !alias.scope !3241, !noundef !5 ; 2 uses
   %i.g = icmp eq i64 %i.f, 0
   br i1 %i.g, label %_RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1c_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2I_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEECshke30g4Hb4g_20ipfs_private_example.exit.i.i.i.i.i.i.i, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.h = load ptr, ptr %i.a, align 8, !alias.scope !3240, !nonnull !5, !noundef !5 ; 3 uses
-  %.val13.i.i.i.i.i.i.i.i.i = load <16 x i8>, ptr %i.h, align 16, !noalias !3241
+  %i.h = load ptr, ptr %i.a, align 8, !alias.scope !3241, !nonnull !5, !noundef !5 ; 3 uses
+  %.val13.i.i.i.i.i.i.i.i.i = load <16 x i8>, ptr %i.h, align 16, !noalias !3242
   %i.i = icmp sgt <16 x i8> %.val13.i.i.i.i.i.i.i.i.i, splat (i8 -1)
   %i.j = getelementptr inbounds nuw i8, ptr %i.h, i64 16
   %i.k = bitcast <16 x i1> %i.i to i16
@@ -893,7 +953,7 @@ bb.d:                                             ; preds = %_RINvMsi_NtCsjqcU1o
 .lr.ph.i.i.i.i.i.i.i.i.i:                         ; preds = %bb.d, %.lr.ph.i.i.i.i.i.i.i.i.i
   %i.l = phi ptr [ %i.p, %.lr.ph.i.i.i.i.i.i.i.i.i ], [ %.sroa.6.015.i.i.i.i.i.i.i.i, %bb.d ] ; 2 uses
   %i.m = phi ptr [ %i.o, %.lr.ph.i.i.i.i.i.i.i.i.i ], [ %.sroa.05.016.i.i.i.i.i.i.i.i, %bb.d ]
-  %.val79.i.i.i.i.i.i.i.i.i = load <16 x i8>, ptr %i.l, align 16, !noalias !3242
+  %.val79.i.i.i.i.i.i.i.i.i = load <16 x i8>, ptr %i.l, align 16, !noalias !3243
   %i.n = icmp sgt <16 x i8> %.val79.i.i.i.i.i.i.i.i.i, splat (i8 -1)
   %i.o = getelementptr inbounds i8, ptr %i.m, i64 -1536 ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.l, i64 16 ; 2 uses
@@ -913,7 +973,7 @@ _RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtCs6b9j1MKPRPC_12
   %i.v = getelementptr inbounds [96 x i8], ptr %.sroa.05.1.i.i.i.i.i.i.i.i, i64 %i.u
   %i.w = add i64 %.sroa.107.013.i.i.i.i.i.i.i.i, -1 ; 2 uses
   %i.x = getelementptr inbounds i8, ptr %i.v, i64 -96
-  tail call fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtBE_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB29_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEECshke30g4Hb4g_20ipfs_private_example(ptr noalias nofree noundef align 8 dereferenceable(96) %i.x), !noalias !3240
+  tail call fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtBE_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB29_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEECshke30g4Hb4g_20ipfs_private_example(ptr noalias nofree noundef align 8 dereferenceable(96) %i.x), !noalias !3241
   %i.y = icmp eq i64 %i.w, 0
   br i1 %i.y, label %_RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1c_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2I_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEECshke30g4Hb4g_20ipfs_private_example.exit.i.i.i.i.i.i.i, label %bb.d
 
@@ -930,10 +990,10 @@ _RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtC
   br i1 %i.af, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB2C_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB48_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEINtNtCskKLDkoKarTP_4core4hash18BuildHasherDefaultNtCsdGSEQAGM4BA_3fnv9FnvHasherEEEE14reserve_rehashNCINvNtBa_3map11make_hasherBS_B1G_B6s_E0Es_0Cshke30g4Hb4g_20ipfs_private_example.exit, label %bb.e
 
 bb.e:                                             ; preds = %_RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1c_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2I_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEECshke30g4Hb4g_20ipfs_private_example.exit.i.i.i.i.i.i.i
-  %i.ag = load ptr, ptr %i.a, align 8, !alias.scope !3238, !nonnull !5, !noundef !5
+  %i.ag = load ptr, ptr %i.a, align 8, !alias.scope !3239, !nonnull !5, !noundef !5
   %i.ah = sub i64 -96, %i.z
   %i.ai = getelementptr inbounds i8, ptr %i.ag, i64 %i.ah
-  tail call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %i.ai, i64 noundef %i.ac, i64 noundef range(i64 1, -9223372036854775807) 16) #26, !noalias !3238
+  tail call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %i.ai, i64 noundef %i.ac, i64 noundef range(i64 1, -9223372036854775807) 16) #26, !noalias !3239
   br label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB2C_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB48_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEINtNtCskKLDkoKarTP_4core4hash18BuildHasherDefaultNtCsdGSEQAGM4BA_3fnv9FnvHasherEEEE14reserve_rehashNCINvNtBa_3map11make_hasherBS_B1G_B6s_E0Es_0Cshke30g4Hb4g_20ipfs_private_example.exit
 
 _RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB2C_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB48_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEINtNtCskKLDkoKarTP_4core4hash18BuildHasherDefaultNtCsdGSEQAGM4BA_3fnv9FnvHasherEEEE14reserve_rehashNCINvNtBa_3map11make_hasherBS_B1G_B6s_E0Es_0Cshke30g4Hb4g_20ipfs_private_example.exit: ; preds = %bb.a, %_RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1c_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2I_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEECshke30g4Hb4g_20ipfs_private_example.exit.i.i.i.i.i.i.i, %bb.e
@@ -972,12 +1032,12 @@ bb.a:
 ; Function Attrs: inlinehint nonlazybind uwtable
 define internal void @_RNvYNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtBb_8RawTableTNtNtNtCsjouRnuJWSBB_5yamux5frame6header8StreamIdINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtCsBXGTqM1ILm_8lock_api5mutex5MutexNtNtCsbNxlIVSzhBv_11parking_lot9raw_mutex8RawMutexNtNtNtB11_10connection6stream6SharedEEEE14reserve_rehashNCINvNtBd_3map11make_hasherBV_B1H_INtNtCskKLDkoKarTP_4core4hash18BuildHasherDefaultINtCsldc21sZubFy_13nohash_hasher12NoHashHasherBV_EEE0Es_0INtNtNtB5d_3ops8function6FnOnceTOhEE9call_onceCshke30g4Hb4g_20ipfs_private_example(ptr noundef %0) unnamed_addr #2 personality ptr @rust_eh_personality {
 bb.a:
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !3249)
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3250)
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3251)
-  %i.b = load ptr, ptr %i.a, align 8, !alias.scope !3252, !nonnull !5, !noundef !5
-  %i.c = atomicrmw add ptr %i.b, i64 -1 release, align 8, !noalias !3252
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !3252)
+  %i.b = load ptr, ptr %i.a, align 8, !alias.scope !3253, !nonnull !5, !noundef !5
+  %i.c = atomicrmw add ptr %i.b, i64 -1 release, align 8, !noalias !3253
   %i.d = icmp eq i64 %i.c, 1
   br i1 %i.d, label %bb.b, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCsjouRnuJWSBB_5yamux5frame6header8StreamIdINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtCsBXGTqM1ILm_8lock_api5mutex5MutexNtNtCsbNxlIVSzhBv_11parking_lot9raw_mutex8RawMutexNtNtNtBY_10connection6stream6SharedEEEE14reserve_rehashNCINvNtBa_3map11make_hasherBS_B1E_INtNtCskKLDkoKarTP_4core4hash18BuildHasherDefaultINtCsldc21sZubFy_13nohash_hasher12NoHashHasherBS_EEE0Es_0Cshke30g4Hb4g_20ipfs_private_example.exit
 
@@ -1380,125 +1440,126 @@ begin_hunk_1_@llvm.umin.i64
 !3129 = distinct !{!3129, i1 true, !"_RNvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_12RawIterRangeTRNtNtCs1pSuea8KFR7_16libp2p_gossipsub5types12SubscriptionuEE3newCshke30g4Hb4g_20ipfs_private_example"}
 !3130 = distinct !{!3130, !3129, !"_RNvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_12RawIterRangeTRNtNtCs1pSuea8KFR7_16libp2p_gossipsub5types12SubscriptionuEE3newCshke30g4Hb4g_20ipfs_private_example: argument 0"}
 !3131 = !{!3130}
-!3132 = distinct !{!3132, i1 true, !"_RNvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_12RawIterRangeTtNtNtCs4LZN9PPmi2I_11hickory_net5error8NetErrorEE3newCshke30g4Hb4g_20ipfs_private_example"}
-!3133 = distinct !{!3133, !3132, !"_RNvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_12RawIterRangeTtNtNtCs4LZN9PPmi2I_11hickory_net5error8NetErrorEE3newCshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3134 = !{!3133}
-!3135 = distinct !{!3135, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTINtNtCs6b9j1MKPRPC_12libp2p_swarm10connection11AsStrHashEqINtCscu2bAJ62uie_6either6EitherIB1z_IB1z_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIB1z_NtNtBH_15stream_protocol14StreamProtocolB3g_EEB3g_EEbEECshke30g4Hb4g_20ipfs_private_example"}
-!3136 = distinct !{!3136, !3135, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTINtNtCs6b9j1MKPRPC_12libp2p_swarm10connection11AsStrHashEqINtCscu2bAJ62uie_6either6EitherIB1z_IB1z_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIB1z_NtNtBH_15stream_protocol14StreamProtocolB3g_EEB3g_EEbEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3137 = distinct !{!3137, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCs6b9j1MKPRPC_12libp2p_swarm10connection11AsStrHashEqINtCscu2bAJ62uie_6either6EitherIB1y_IB1y_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIB1y_NtNtBG_15stream_protocol14StreamProtocolB3f_EEB3f_EEECshke30g4Hb4g_20ipfs_private_example"}
-!3138 = distinct !{!3138, !3137, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCs6b9j1MKPRPC_12libp2p_swarm10connection11AsStrHashEqINtCscu2bAJ62uie_6either6EitherIB1y_IB1y_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIB1y_NtNtBG_15stream_protocol14StreamProtocolB3f_EEB3f_EEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3139 = distinct !{!3139, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherIBC_IBC_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIBC_NtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolB2g_EEB2g_EECshke30g4Hb4g_20ipfs_private_example"}
-!3140 = distinct !{!3140, !3139, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherIBC_IBC_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIBC_NtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolB2g_EEB2g_EECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3141 = distinct !{!3141, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherIBC_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIBC_NtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolB2c_EEECshke30g4Hb4g_20ipfs_private_example"}
-!3142 = distinct !{!3142, !3141, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherIBC_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIBC_NtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolB2c_EEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3143 = distinct !{!3143, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherNtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEECshke30g4Hb4g_20ipfs_private_example"}
-!3144 = distinct !{!3144, !3143, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherNtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3145 = distinct !{!3145, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdECshke30g4Hb4g_20ipfs_private_example"}
-!3146 = distinct !{!3146, !3145, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3147 = distinct !{!3147, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolECshke30g4Hb4g_20ipfs_private_example"}
-!3148 = distinct !{!3148, !3147, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3149 = distinct !{!3149, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherReINtNtCsexYYUdYSQU6_5alloc4sync3ArceEEECshke30g4Hb4g_20ipfs_private_example"}
-!3150 = distinct !{!3150, !3149, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherReINtNtCsexYYUdYSQU6_5alloc4sync3ArceEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3151 = distinct !{!3151, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArceEECshke30g4Hb4g_20ipfs_private_example"}
-!3152 = distinct !{!3152, !3151, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArceEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3153 = distinct !{!3153, i1 true, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArceENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example"}
-!3154 = distinct !{!3154, !3153, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArceENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3155 = distinct !{!3155, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolB16_EECshke30g4Hb4g_20ipfs_private_example"}
-!3156 = distinct !{!3156, !3155, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolB16_EECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3157 = distinct !{!3157, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolECshke30g4Hb4g_20ipfs_private_example"}
-!3158 = distinct !{!3158, !3157, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3159 = distinct !{!3159, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherReINtNtCsexYYUdYSQU6_5alloc4sync3ArceEEECshke30g4Hb4g_20ipfs_private_example"}
-!3160 = distinct !{!3160, !3159, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherReINtNtCsexYYUdYSQU6_5alloc4sync3ArceEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3161 = distinct !{!3161, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArceEECshke30g4Hb4g_20ipfs_private_example"}
-!3162 = distinct !{!3162, !3161, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArceEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3163 = distinct !{!3163, i1 true, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArceENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example"}
-!3164 = distinct !{!3164, !3163, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArceENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3165 = distinct !{!3165, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolECshke30g4Hb4g_20ipfs_private_example"}
-!3166 = distinct !{!3166, !3165, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3167 = distinct !{!3167, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherReINtNtCsexYYUdYSQU6_5alloc4sync3ArceEEECshke30g4Hb4g_20ipfs_private_example"}
-!3168 = distinct !{!3168, !3167, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherReINtNtCsexYYUdYSQU6_5alloc4sync3ArceEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3169 = distinct !{!3169, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArceEECshke30g4Hb4g_20ipfs_private_example"}
-!3170 = distinct !{!3170, !3169, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArceEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3171 = distinct !{!3171, i1 true, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArceENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example"}
-!3172 = distinct !{!3172, !3171, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArceENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3173 = distinct !{!3173, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolECshke30g4Hb4g_20ipfs_private_example"}
-!3174 = distinct !{!3174, !3173, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3175 = distinct !{!3175, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherReINtNtCsexYYUdYSQU6_5alloc4sync3ArceEEECshke30g4Hb4g_20ipfs_private_example"}
-!3176 = distinct !{!3176, !3175, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherReINtNtCsexYYUdYSQU6_5alloc4sync3ArceEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3177 = distinct !{!3177, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArceEECshke30g4Hb4g_20ipfs_private_example"}
-!3178 = distinct !{!3178, !3177, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArceEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3179 = distinct !{!3179, i1 true, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArceENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example"}
-!3180 = distinct !{!3180, !3179, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArceENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3181 = !{!3136}
-!3182 = !{!3138}
-!3183 = !{!3140}
-!3184 = !{!3140, !3138, !3136}
-!3185 = !{!3142}
-!3186 = !{!3144}
-!3187 = !{!3144, !3142, !3140, !3138, !3136}
-!3188 = !{!3146}
-!3189 = !{!3148}
-!3190 = !{!3150}
-!3191 = !{!3152}
-!3192 = !{!3154}
-!3193 = !{!3154, !3152, !3150, !3148, !3146, !3144, !3142, !3140, !3138, !3136}
-!3194 = !{!3156}
-!3195 = !{!3156, !3142, !3140, !3138, !3136}
-!3196 = !{!3158}
-!3197 = !{!3160}
-!3198 = !{!3160, !3158, !3156, !3142, !3140, !3138, !3136}
-!3199 = !{!3162}
-!3200 = !{!3164}
-!3201 = !{!3164, !3162, !3160, !3158, !3156, !3142, !3140, !3138, !3136}
-!3202 = !{!3166}
-!3203 = !{!3168}
-!3204 = !{!3168, !3166, !3156, !3142, !3140, !3138, !3136}
-!3205 = !{!3170}
-!3206 = !{!3172}
-!3207 = !{!3172, !3170, !3168, !3166, !3156, !3142, !3140, !3138, !3136}
-!3208 = !{!3174}
-!3209 = !{!3176}
-!3210 = !{!3176, !3174, !3140, !3138, !3136}
-!3211 = !{!3178}
-!3212 = !{!3180}
-!3213 = !{!3180, !3178, !3176, !3174, !3140, !3138, !3136}
-!3214 = distinct !{!3214, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB2m_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB3S_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEINtNtB4_4hash18BuildHasherDefaultNtCsdGSEQAGM4BA_3fnv9FnvHasherEEEECshke30g4Hb4g_20ipfs_private_example"}
-!3215 = distinct !{!3215, !3214, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB2m_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB3S_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEINtNtB4_4hash18BuildHasherDefaultNtCsdGSEQAGM4BA_3fnv9FnvHasherEEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3216 = distinct !{!3216, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1x_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB33_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEINtNtB4_4hash18BuildHasherDefaultNtCsdGSEQAGM4BA_3fnv9FnvHasherEEECshke30g4Hb4g_20ipfs_private_example"}
-!3217 = distinct !{!3217, !3216, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1x_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB33_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEINtNtB4_4hash18BuildHasherDefaultNtCsdGSEQAGM4BA_3fnv9FnvHasherEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3218 = distinct !{!3218, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsjqcU1oJFKXj_9hashbrown3map7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1i_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2O_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEINtNtB4_4hash18BuildHasherDefaultNtCsdGSEQAGM4BA_3fnv9FnvHasherEEECshke30g4Hb4g_20ipfs_private_example"}
-!3219 = distinct !{!3219, !3218, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsjqcU1oJFKXj_9hashbrown3map7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1i_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2O_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEINtNtB4_4hash18BuildHasherDefaultNtCsdGSEQAGM4BA_3fnv9FnvHasherEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3220 = distinct !{!3220, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsjqcU1oJFKXj_9hashbrown3raw8RawTableTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1k_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2Q_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEEECshke30g4Hb4g_20ipfs_private_example"}
-!3221 = distinct !{!3221, !3220, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsjqcU1oJFKXj_9hashbrown3raw8RawTableTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1k_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2Q_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3222 = distinct !{!3222, i1 true, !"_RNvXsg_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtBR_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2m_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example"}
-!3223 = distinct !{!3223, !3222, !"_RNvXsg_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtBR_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2m_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3224 = distinct !{!3224, i1 true, !"_RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1f_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2L_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEENtNtCsexYYUdYSQU6_5alloc5alloc6GlobalECshke30g4Hb4g_20ipfs_private_example"}
-!3225 = distinct !{!3225, !3224, !"_RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1f_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2L_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEENtNtCsexYYUdYSQU6_5alloc5alloc6GlobalECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3226 = distinct !{!3226, i1 true, !"_RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1c_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2I_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEECshke30g4Hb4g_20ipfs_private_example"}
-!3227 = distinct !{!3227, !3226, !"_RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1c_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2I_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3228 = distinct !{!3228, i1 true, !"_RNvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_12RawIterRangeTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtBW_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2r_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEE3newCshke30g4Hb4g_20ipfs_private_example"}
-!3229 = distinct !{!3229, !3228, !"_RNvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_12RawIterRangeTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtBW_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2r_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEE3newCshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3230 = distinct !{!3230, i1 true, !"_RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtBX_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2s_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEE9next_implKb0_ECshke30g4Hb4g_20ipfs_private_example"}
-!3231 = distinct !{!3231, !3230, !"_RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtBX_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2s_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEE9next_implKb0_ECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3232 = !{!3215}
-!3233 = !{!3217}
-!3234 = !{!3219}
-!3235 = !{!3221}
-!3236 = !{!3223}
-!3237 = !{!3225}
-!3238 = !{!3225, !3223, !3221, !3219, !3217, !3215}
-!3239 = !{!3227}
-!3240 = !{!3227, !3225, !3223, !3221, !3219, !3217, !3215}
-!3241 = !{!3229, !3227, !3225, !3223, !3221, !3219, !3217, !3215}
-!3242 = !{!3231, !3227, !3225, !3223, !3221, !3219, !3217, !3215}
-!3243 = distinct !{!3243, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtNtCsjouRnuJWSBB_5yamux5frame6header8StreamIdINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtCsBXGTqM1ILm_8lock_api5mutex5MutexNtNtCsbNxlIVSzhBv_11parking_lot9raw_mutex8RawMutexNtNtNtBI_10connection6stream6SharedEEEECshke30g4Hb4g_20ipfs_private_example"}
-!3244 = distinct !{!3244, !3243, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtNtCsjouRnuJWSBB_5yamux5frame6header8StreamIdINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtCsBXGTqM1ILm_8lock_api5mutex5MutexNtNtCsbNxlIVSzhBv_11parking_lot9raw_mutex8RawMutexNtNtNtBI_10connection6stream6SharedEEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3245 = distinct !{!3245, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtCsBXGTqM1ILm_8lock_api5mutex5MutexNtNtCsbNxlIVSzhBv_11parking_lot9raw_mutex8RawMutexNtNtNtCsjouRnuJWSBB_5yamux10connection6stream6SharedEEECshke30g4Hb4g_20ipfs_private_example"}
-!3246 = distinct !{!3246, !3245, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtCsBXGTqM1ILm_8lock_api5mutex5MutexNtNtCsbNxlIVSzhBv_11parking_lot9raw_mutex8RawMutexNtNtNtCsjouRnuJWSBB_5yamux10connection6stream6SharedEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3247 = distinct !{!3247, i1 true, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArcINtNtCsBXGTqM1ILm_8lock_api5mutex5MutexNtNtCsbNxlIVSzhBv_11parking_lot9raw_mutex8RawMutexNtNtNtCsjouRnuJWSBB_5yamux10connection6stream6SharedEENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example"}
-!3248 = distinct !{!3248, !3247, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArcINtNtCsBXGTqM1ILm_8lock_api5mutex5MutexNtNtCsbNxlIVSzhBv_11parking_lot9raw_mutex8RawMutexNtNtNtCsjouRnuJWSBB_5yamux10connection6stream6SharedEENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example: argument 0"}
-!3249 = !{!3244}
-!3250 = !{!3246}
-!3251 = !{!3248}
-!3252 = !{!3248, !3246, !3244}
+!3132 = !{!"branch_weights", i32 4001, i32 4000000}
+!3133 = distinct !{!3133, i1 true, !"_RNvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_12RawIterRangeTtNtNtCs4LZN9PPmi2I_11hickory_net5error8NetErrorEE3newCshke30g4Hb4g_20ipfs_private_example"}
+!3134 = distinct !{!3134, !3133, !"_RNvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_12RawIterRangeTtNtNtCs4LZN9PPmi2I_11hickory_net5error8NetErrorEE3newCshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3135 = !{!3134}
+!3136 = distinct !{!3136, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTINtNtCs6b9j1MKPRPC_12libp2p_swarm10connection11AsStrHashEqINtCscu2bAJ62uie_6either6EitherIB1z_IB1z_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIB1z_NtNtBH_15stream_protocol14StreamProtocolB3g_EEB3g_EEbEECshke30g4Hb4g_20ipfs_private_example"}
+!3137 = distinct !{!3137, !3136, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTINtNtCs6b9j1MKPRPC_12libp2p_swarm10connection11AsStrHashEqINtCscu2bAJ62uie_6either6EitherIB1z_IB1z_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIB1z_NtNtBH_15stream_protocol14StreamProtocolB3g_EEB3g_EEbEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3138 = distinct !{!3138, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCs6b9j1MKPRPC_12libp2p_swarm10connection11AsStrHashEqINtCscu2bAJ62uie_6either6EitherIB1y_IB1y_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIB1y_NtNtBG_15stream_protocol14StreamProtocolB3f_EEB3f_EEECshke30g4Hb4g_20ipfs_private_example"}
+!3139 = distinct !{!3139, !3138, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCs6b9j1MKPRPC_12libp2p_swarm10connection11AsStrHashEqINtCscu2bAJ62uie_6either6EitherIB1y_IB1y_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIB1y_NtNtBG_15stream_protocol14StreamProtocolB3f_EEB3f_EEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3140 = distinct !{!3140, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherIBC_IBC_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIBC_NtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolB2g_EEB2g_EECshke30g4Hb4g_20ipfs_private_example"}
+!3141 = distinct !{!3141, !3140, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherIBC_IBC_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIBC_NtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolB2g_EEB2g_EECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3142 = distinct !{!3142, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherIBC_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIBC_NtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolB2c_EEECshke30g4Hb4g_20ipfs_private_example"}
+!3143 = distinct !{!3143, !3142, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherIBC_NtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEIBC_NtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolB2c_EEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3144 = distinct !{!3144, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherNtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEECshke30g4Hb4g_20ipfs_private_example"}
+!3145 = distinct !{!3145, !3144, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherNtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdReEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3146 = distinct !{!3146, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdECshke30g4Hb4g_20ipfs_private_example"}
+!3147 = distinct !{!3147, !3146, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs1pSuea8KFR7_16libp2p_gossipsub8protocol10ProtocolIdECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3148 = distinct !{!3148, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolECshke30g4Hb4g_20ipfs_private_example"}
+!3149 = distinct !{!3149, !3148, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3150 = distinct !{!3150, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherReINtNtCsexYYUdYSQU6_5alloc4sync3ArceEEECshke30g4Hb4g_20ipfs_private_example"}
+!3151 = distinct !{!3151, !3150, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherReINtNtCsexYYUdYSQU6_5alloc4sync3ArceEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3152 = distinct !{!3152, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArceEECshke30g4Hb4g_20ipfs_private_example"}
+!3153 = distinct !{!3153, !3152, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArceEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3154 = distinct !{!3154, i1 true, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArceENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example"}
+!3155 = distinct !{!3155, !3154, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArceENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3156 = distinct !{!3156, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolB16_EECshke30g4Hb4g_20ipfs_private_example"}
+!3157 = distinct !{!3157, !3156, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolB16_EECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3158 = distinct !{!3158, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolECshke30g4Hb4g_20ipfs_private_example"}
+!3159 = distinct !{!3159, !3158, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3160 = distinct !{!3160, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherReINtNtCsexYYUdYSQU6_5alloc4sync3ArceEEECshke30g4Hb4g_20ipfs_private_example"}
+!3161 = distinct !{!3161, !3160, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherReINtNtCsexYYUdYSQU6_5alloc4sync3ArceEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3162 = distinct !{!3162, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArceEECshke30g4Hb4g_20ipfs_private_example"}
+!3163 = distinct !{!3163, !3162, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArceEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3164 = distinct !{!3164, i1 true, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArceENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example"}
+!3165 = distinct !{!3165, !3164, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArceENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3166 = distinct !{!3166, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolECshke30g4Hb4g_20ipfs_private_example"}
+!3167 = distinct !{!3167, !3166, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3168 = distinct !{!3168, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherReINtNtCsexYYUdYSQU6_5alloc4sync3ArceEEECshke30g4Hb4g_20ipfs_private_example"}
+!3169 = distinct !{!3169, !3168, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherReINtNtCsexYYUdYSQU6_5alloc4sync3ArceEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3170 = distinct !{!3170, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArceEECshke30g4Hb4g_20ipfs_private_example"}
+!3171 = distinct !{!3171, !3170, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArceEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3172 = distinct !{!3172, i1 true, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArceENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example"}
+!3173 = distinct !{!3173, !3172, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArceENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3174 = distinct !{!3174, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolECshke30g4Hb4g_20ipfs_private_example"}
+!3175 = distinct !{!3175, !3174, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3176 = distinct !{!3176, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherReINtNtCsexYYUdYSQU6_5alloc4sync3ArceEEECshke30g4Hb4g_20ipfs_private_example"}
+!3177 = distinct !{!3177, !3176, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherReINtNtCsexYYUdYSQU6_5alloc4sync3ArceEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3178 = distinct !{!3178, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArceEECshke30g4Hb4g_20ipfs_private_example"}
+!3179 = distinct !{!3179, !3178, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArceEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3180 = distinct !{!3180, i1 true, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArceENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example"}
+!3181 = distinct !{!3181, !3180, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArceENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3182 = !{!3137}
+!3183 = !{!3139}
+!3184 = !{!3141}
+!3185 = !{!3141, !3139, !3137}
+!3186 = !{!3143}
+!3187 = !{!3145}
+!3188 = !{!3145, !3143, !3141, !3139, !3137}
+!3189 = !{!3147}
+!3190 = !{!3149}
+!3191 = !{!3151}
+!3192 = !{!3153}
+!3193 = !{!3155}
+!3194 = !{!3155, !3153, !3151, !3149, !3147, !3145, !3143, !3141, !3139, !3137}
+!3195 = !{!3157}
+!3196 = !{!3157, !3143, !3141, !3139, !3137}
+!3197 = !{!3159}
+!3198 = !{!3161}
+!3199 = !{!3161, !3159, !3157, !3143, !3141, !3139, !3137}
+!3200 = !{!3163}
+!3201 = !{!3165}
+!3202 = !{!3165, !3163, !3161, !3159, !3157, !3143, !3141, !3139, !3137}
+!3203 = !{!3167}
+!3204 = !{!3169}
+!3205 = !{!3169, !3167, !3157, !3143, !3141, !3139, !3137}
+!3206 = !{!3171}
+!3207 = !{!3173}
+!3208 = !{!3173, !3171, !3169, !3167, !3157, !3143, !3141, !3139, !3137}
+!3209 = !{!3175}
+!3210 = !{!3177}
+!3211 = !{!3177, !3175, !3141, !3139, !3137}
+!3212 = !{!3179}
+!3213 = !{!3181}
+!3214 = !{!3181, !3179, !3177, !3175, !3141, !3139, !3137}
+!3215 = distinct !{!3215, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB2m_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB3S_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEINtNtB4_4hash18BuildHasherDefaultNtCsdGSEQAGM4BA_3fnv9FnvHasherEEEECshke30g4Hb4g_20ipfs_private_example"}
+!3216 = distinct !{!3216, !3215, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB2m_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB3S_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEINtNtB4_4hash18BuildHasherDefaultNtCsdGSEQAGM4BA_3fnv9FnvHasherEEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3217 = distinct !{!3217, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1x_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB33_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEINtNtB4_4hash18BuildHasherDefaultNtCsdGSEQAGM4BA_3fnv9FnvHasherEEECshke30g4Hb4g_20ipfs_private_example"}
+!3218 = distinct !{!3218, !3217, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4hash3map7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1x_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB33_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEINtNtB4_4hash18BuildHasherDefaultNtCsdGSEQAGM4BA_3fnv9FnvHasherEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3219 = distinct !{!3219, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsjqcU1oJFKXj_9hashbrown3map7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1i_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2O_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEINtNtB4_4hash18BuildHasherDefaultNtCsdGSEQAGM4BA_3fnv9FnvHasherEEECshke30g4Hb4g_20ipfs_private_example"}
+!3220 = distinct !{!3220, !3219, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsjqcU1oJFKXj_9hashbrown3map7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1i_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2O_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEINtNtB4_4hash18BuildHasherDefaultNtCsdGSEQAGM4BA_3fnv9FnvHasherEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3221 = distinct !{!3221, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsjqcU1oJFKXj_9hashbrown3raw8RawTableTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1k_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2Q_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEEECshke30g4Hb4g_20ipfs_private_example"}
+!3222 = distinct !{!3222, !3221, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsjqcU1oJFKXj_9hashbrown3raw8RawTableTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1k_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2Q_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3223 = distinct !{!3223, i1 true, !"_RNvXsg_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtBR_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2m_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example"}
+!3224 = distinct !{!3224, !3223, !"_RNvXsg_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtBR_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2m_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3225 = distinct !{!3225, i1 true, !"_RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1f_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2L_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEENtNtCsexYYUdYSQU6_5alloc5alloc6GlobalECshke30g4Hb4g_20ipfs_private_example"}
+!3226 = distinct !{!3226, !3225, !"_RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1f_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2L_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEENtNtCsexYYUdYSQU6_5alloc5alloc6GlobalECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3227 = distinct !{!3227, i1 true, !"_RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1c_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2I_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEECshke30g4Hb4g_20ipfs_private_example"}
+!3228 = distinct !{!3228, !3227, !"_RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtB1c_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2I_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3229 = distinct !{!3229, i1 true, !"_RNvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_12RawIterRangeTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtBW_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2r_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEE3newCshke30g4Hb4g_20ipfs_private_example"}
+!3230 = distinct !{!3230, !3229, !"_RNvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_12RawIterRangeTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtBW_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2r_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEE3newCshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3231 = distinct !{!3231, i1 true, !"_RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtBX_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2s_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEE9next_implKb0_ECshke30g4Hb4g_20ipfs_private_example"}
+!3232 = distinct !{!3232, !3231, !"_RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdINtNtBX_4pool21EstablishedConnectionINtCscu2bAJ62uie_6either6EitherIB2s_NtNtCs1pSuea8KFR7_16libp2p_gossipsub7handler9HandlerInNtNtCsfY02lUNHLPc_15libp2p_identify7handler7InEventEzEEEE9next_implKb0_ECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3233 = !{!3216}
+!3234 = !{!3218}
+!3235 = !{!3220}
+!3236 = !{!3222}
+!3237 = !{!3224}
+!3238 = !{!3226}
+!3239 = !{!3226, !3224, !3222, !3220, !3218, !3216}
+!3240 = !{!3228}
+!3241 = !{!3228, !3226, !3224, !3222, !3220, !3218, !3216}
+!3242 = !{!3230, !3228, !3226, !3224, !3222, !3220, !3218, !3216}
+!3243 = !{!3232, !3228, !3226, !3224, !3222, !3220, !3218, !3216}
+!3244 = distinct !{!3244, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtNtCsjouRnuJWSBB_5yamux5frame6header8StreamIdINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtCsBXGTqM1ILm_8lock_api5mutex5MutexNtNtCsbNxlIVSzhBv_11parking_lot9raw_mutex8RawMutexNtNtNtBI_10connection6stream6SharedEEEECshke30g4Hb4g_20ipfs_private_example"}
+!3245 = distinct !{!3245, !3244, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtNtCsjouRnuJWSBB_5yamux5frame6header8StreamIdINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtCsBXGTqM1ILm_8lock_api5mutex5MutexNtNtCsbNxlIVSzhBv_11parking_lot9raw_mutex8RawMutexNtNtNtBI_10connection6stream6SharedEEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3246 = distinct !{!3246, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtCsBXGTqM1ILm_8lock_api5mutex5MutexNtNtCsbNxlIVSzhBv_11parking_lot9raw_mutex8RawMutexNtNtNtCsjouRnuJWSBB_5yamux10connection6stream6SharedEEECshke30g4Hb4g_20ipfs_private_example"}
+!3247 = distinct !{!3247, !3246, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcINtNtCsBXGTqM1ILm_8lock_api5mutex5MutexNtNtCsbNxlIVSzhBv_11parking_lot9raw_mutex8RawMutexNtNtNtCsjouRnuJWSBB_5yamux10connection6stream6SharedEEECshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3248 = distinct !{!3248, i1 true, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArcINtNtCsBXGTqM1ILm_8lock_api5mutex5MutexNtNtCsbNxlIVSzhBv_11parking_lot9raw_mutex8RawMutexNtNtNtCsjouRnuJWSBB_5yamux10connection6stream6SharedEENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example"}
+!3249 = distinct !{!3249, !3248, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArcINtNtCsBXGTqM1ILm_8lock_api5mutex5MutexNtNtCsbNxlIVSzhBv_11parking_lot9raw_mutex8RawMutexNtNtNtCsjouRnuJWSBB_5yamux10connection6stream6SharedEENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshke30g4Hb4g_20ipfs_private_example: argument 0"}
+!3250 = !{!3245}
+!3251 = !{!3247}
+!3252 = !{!3249}
+!3253 = !{!3249, !3247, !3245}
 end_hunk_1

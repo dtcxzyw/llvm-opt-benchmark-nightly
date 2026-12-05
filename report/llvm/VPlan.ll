@@ -205,7 +205,7 @@ bb.a:
 define dso_local noundef ptr @_ZN4llvm11VPBlockBase7getPlanEv(ptr noundef nonnull align 8 dereferenceable(105) %0) local_unnamed_addr #3 align 2 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
-  %1 = alloca %"class.llvm::SmallSetVector.1023", align 8 ; 18 uses
+  %1 = alloca %"class.llvm::SmallSetVector.1023", align 8 ; 19 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #29
   br label %bb.b
 
@@ -223,21 +223,26 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 8 uses
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
   store ptr %i.e, ptr %i.d, align 8, !tbaa !54
-  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 9 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 10 uses
   store i32 0, ptr %i.f, align 8, !tbaa !105
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 36 ; 3 uses
   store i32 8, ptr %i.g, align 4, !tbaa !106
   %i.h = call noundef zeroext i1 @_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE6insertERKS2_(ptr noundef nonnull align 8 dereferenceable(104) %1, ptr noundef nonnull align 8 dereferenceable(8) %i.a) ; 0 uses
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 6 uses
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 4 uses
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 20 ; 5 uses
+  %2 = load i32, ptr %i.f, align 8, !tbaa !105
+  %.not2065.not.i = icmp eq i32 %2, 0
+  br i1 %.not2065.not.i, label %_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread52.i, label %.lr.ph.i
+
+.lr.ph.i:                                         ; preds = %.lr.ph.i.a
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 6 uses
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 4 uses
+  %5 = getelementptr inbounds nuw i8, ptr %1, i64 20 ; 4 uses
   br label %bb.c
 
-bb.c:                                             ; preds = %_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread.i, %.lr.ph.i.a
-  %indvars.iv.i = phi i64 [ 0, %.lr.ph.i.a ], [ %indvars.iv.next.i, %_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread.i ] ; 2 uses
-  %i.i = load ptr, ptr %i.d, align 8, !tbaa !54   ; 2 uses
+bb.c:                                             ; preds = %_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread.i, %.lr.ph.i
+  %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread.i ] ; 2 uses
+  %i.i = load ptr, ptr %i.d, align 8, !tbaa !54
   %i.j = getelementptr inbounds nuw [8 x i8], ptr %i.i, i64 %indvars.iv.i
-  %i.k = load ptr, ptr %i.j, align 8, !tbaa !124  ; 3 uses
+  %i.k = load ptr, ptr %i.j, align 8, !tbaa !124  ; 4 uses
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 56
   %i.m = load i32, ptr %i.l, align 8, !tbaa !105  ; 2 uses
   %.not.i.i.not.i = icmp eq i32 %i.m, 0
@@ -253,7 +258,7 @@ bb.c:                                             ; preds = %_ZN4llvm9SetVectorI
 
 .lr.ph.i.i.i:                                     ; preds = %_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE6insertERKS2_.exit.i, %.lr.ph.i.i.preheader.i
   %.06.i.i.i = phi ptr [ %i.is, %_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE6insertERKS2_.exit.i ], [ %i.o, %.lr.ph.i.i.preheader.i ] ; 10 uses
-  %i.r = load i32, ptr %2, align 8, !tbaa !128    ; 2 uses
+  %i.r = load i32, ptr %3, align 8, !tbaa !128    ; 2 uses
   %i.s = icmp eq i32 %i.r, 0
   br i1 %i.s, label %bb.d, label %bb.u
 
@@ -405,14 +410,14 @@ _ZN4llvm23SmallVectorTemplateBaseIPNS_11VPBlockBaseELb1EE9push_backES2_.exit.i.i
   %.idx.i.i.i = shl nuw nsw i64 %i.bm, 3
   %i.bn = getelementptr inbounds nuw i8, ptr %i.bl, i64 %.idx.i.i.i
   %.pre80.i = load ptr, ptr %1, align 8, !tbaa !129, !noalias !616
-  %.pre81.i = load ptr, ptr %3, align 8, !tbaa !130, !noalias !616
+  %.pre81.i = load ptr, ptr %4, align 8, !tbaa !130, !noalias !616
   br label %.lr.ph.i.i23.i
 
 .lr.ph.i.i23.i:                                   ; preds = %_ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_11VPBlockBaseENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS3_vEENS4_12DenseSetPairIS3_EEEES3_S5_S7_S9_E24lookupOrInsertIntoBucketIRKS3_JEEESt4pairIPS9_bEOT_DpOT0_.exit40.i, %.lr.ph.i.preheader.i.i
   %i.bo = phi ptr [ %i.ey, %_ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_11VPBlockBaseENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS3_vEENS4_12DenseSetPairIS3_EEEES3_S5_S7_S9_E24lookupOrInsertIntoBucketIRKS3_JEEESt4pairIPS9_bEOT_DpOT0_.exit40.i ], [ %.pre81.i, %.lr.ph.i.preheader.i.i ] ; 4 uses
   %i.bp = phi ptr [ %i.ez, %_ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_11VPBlockBaseENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS3_vEENS4_12DenseSetPairIS3_EEEES3_S5_S7_S9_E24lookupOrInsertIntoBucketIRKS3_JEEESt4pairIPS9_bEOT_DpOT0_.exit40.i ], [ %.pre80.i, %.lr.ph.i.preheader.i.i ] ; 4 uses
   %.09.i.i.i = phi ptr [ %i.fa, %_ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_11VPBlockBaseENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS3_vEENS4_12DenseSetPairIS3_EEEES3_S5_S7_S9_E24lookupOrInsertIntoBucketIRKS3_JEEESt4pairIPS9_bEOT_DpOT0_.exit40.i ], [ %i.bl, %.lr.ph.i.preheader.i.i ] ; 4 uses
-  %i.bq = load i32, ptr %4, align 4, !tbaa !131, !noalias !616 ; 4 uses
+  %i.bq = load i32, ptr %5, align 4, !tbaa !131, !noalias !616 ; 4 uses
   %i.br = icmp eq i32 %i.bq, 0
   br i1 %i.br, label %.loopexit.i27.i, label %bb.q
 
@@ -457,7 +462,7 @@ bb.r:                                             ; preds = %.lr.ph.i.i38.i
 
 .loopexit.i27.i:                                  ; preds = %bb.r, %bb.q, %.lr.ph.i.i23.i
   %.lcssa28.sink.i.ph.i28.i = phi ptr [ %i.cb, %bb.q ], [ null, %.lr.ph.i.i23.i ], [ %i.co, %bb.r ]
-  %i.cv = load i32, ptr %2, align 8, !tbaa !128, !noalias !617
+  %i.cv = load i32, ptr %3, align 8, !tbaa !128, !noalias !617
   %i.cw = shl i32 %i.cv, 2
   %i.cx = add i32 %i.cw, 4
   %i.cy = mul i32 %i.bq, 3
@@ -472,8 +477,8 @@ bb.s:                                             ; preds = %.loopexit.i27.i
   %i.cz = shl i32 %i.bq, 1
   call void @_ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_11VPBlockBaseENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS3_vEENS4_12DenseSetPairIS3_EEEES3_S5_S7_S9_E4growEj(ptr noundef nonnull align 8 dereferenceable(104) %1, i32 noundef %i.cz), !noalias !617
   %i.da = load ptr, ptr %1, align 8, !tbaa !129, !noalias !618 ; 5 uses
-  %i.db = load ptr, ptr %3, align 8, !tbaa !130, !noalias !618 ; 5 uses
-  %i.dc = load i32, ptr %4, align 4, !tbaa !131, !noalias !618 ; 2 uses
+  %i.db = load ptr, ptr %4, align 8, !tbaa !130, !noalias !618 ; 5 uses
+  %i.dc = load i32, ptr %5, align 4, !tbaa !131, !noalias !618 ; 2 uses
   %i.dd = icmp ne i32 %i.dc, 0
   call void @llvm.assume(i1 %i.dd)
   %i.de = add i32 %i.dc, -1                       ; 2 uses
@@ -531,9 +536,9 @@ _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_11VPBlockBaseENS_6detail13DenseSetEmptyE
   %i.eu = load i32, ptr %i.et, align 4, !tbaa !132, !noalias !617
   %i.ev = or i32 %i.er, %i.eu
   store i32 %i.ev, ptr %i.et, align 4, !tbaa !132, !noalias !617
-  %i.ew = load i32, ptr %2, align 8, !tbaa !128, !noalias !617
+  %i.ew = load i32, ptr %3, align 8, !tbaa !128, !noalias !617
   %i.ex = add i32 %i.ew, 1
-  store i32 %i.ex, ptr %2, align 8, !tbaa !128, !noalias !617
+  store i32 %i.ex, ptr %3, align 8, !tbaa !128, !noalias !617
   store ptr %i.eh, ptr %i.ek, align 8, !tbaa !124, !noalias !617
   br label %_ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_11VPBlockBaseENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS3_vEENS4_12DenseSetPairIS3_EEEES3_S5_S7_S9_E24lookupOrInsertIntoBucketIRKS3_JEEESt4pairIPS9_bEOT_DpOT0_.exit40.i
 
@@ -546,8 +551,8 @@ _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_11VPBlockBaseENS_6detail13DenseSetEmptyE
 
 bb.u:                                             ; preds = %.lr.ph.i.i.i
   %i.fb = load ptr, ptr %1, align 8, !tbaa !129, !noalias !619 ; 3 uses
-  %i.fc = load ptr, ptr %3, align 8, !tbaa !130, !noalias !619 ; 3 uses
-  %i.fd = load i32, ptr %4, align 4, !tbaa !131, !noalias !619 ; 4 uses
+  %i.fc = load ptr, ptr %4, align 8, !tbaa !130, !noalias !619 ; 3 uses
+  %i.fd = load i32, ptr %5, align 4, !tbaa !131, !noalias !619 ; 4 uses
   %i.fe = icmp eq i32 %i.fd, 0
   br i1 %i.fe, label %.loopexit.i.i, label %bb.v
 
@@ -606,8 +611,8 @@ bb.x:                                             ; preds = %.loopexit.i.i
   %i.gl = shl i32 %i.fd, 1
   call void @_ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_11VPBlockBaseENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS3_vEENS4_12DenseSetPairIS3_EEEES3_S5_S7_S9_E4growEj(ptr noundef nonnull align 8 dereferenceable(104) %1, i32 noundef %i.gl), !noalias !620
   %i.gm = load ptr, ptr %1, align 8, !tbaa !129, !noalias !621 ; 5 uses
-  %i.gn = load ptr, ptr %3, align 8, !tbaa !130, !noalias !621 ; 5 uses
-  %i.go = load i32, ptr %4, align 4, !tbaa !131, !noalias !621 ; 2 uses
+  %i.gn = load ptr, ptr %4, align 8, !tbaa !130, !noalias !621 ; 5 uses
+  %i.go = load i32, ptr %5, align 4, !tbaa !131, !noalias !621 ; 2 uses
   %i.gp = icmp ne i32 %i.go, 0
   call void @llvm.assume(i1 %i.gp)
   %i.gq = add i32 %i.go, -1                       ; 2 uses
@@ -665,9 +670,9 @@ bb.y:                                             ; preds = %.lr.ph.i.i
   %i.ig = load i32, ptr %i.if, align 4, !tbaa !132, !noalias !620
   %i.ih = or i32 %i.id, %i.ig
   store i32 %i.ih, ptr %i.if, align 4, !tbaa !132, !noalias !620
-  %i.ii = load i32, ptr %2, align 8, !tbaa !128, !noalias !620
+  %i.ii = load i32, ptr %3, align 8, !tbaa !128, !noalias !620
   %i.ij = add i32 %i.ii, 1
-  store i32 %i.ij, ptr %2, align 8, !tbaa !128, !noalias !620
+  store i32 %i.ij, ptr %3, align 8, !tbaa !128, !noalias !620
   store ptr %i.ht, ptr %i.hw, align 8, !tbaa !124, !noalias !620
   %i.ik = load ptr, ptr %.06.i.i.i, align 8, !tbaa !124 ; 2 uses
   %i.il = load i32, ptr %i.f, align 8, !tbaa !105 ; 2 uses
@@ -699,23 +704,21 @@ _ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_N
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %i.it = zext i32 %.pre83.i to i64
   %.not20.i = icmp samesign ult i64 %indvars.iv.next.i, %i.it
-  br i1 %.not20.i, label %bb.c, label %_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread.i._ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread52.i_crit_edge, !llvm.loop !615
+  br i1 %.not20.i, label %bb.c, label %_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread52.i, !llvm.loop !615
 
-_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread.i._ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread52.i_crit_edge: ; preds = %_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread.i
-  %.pre = load ptr, ptr %i.d, align 8, !tbaa !54
-  br label %_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread52.i, !llvm.loop !615
-
-_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread52.i: ; preds = %bb.c, %_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread.i._ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread52.i_crit_edge
-  %5 = phi ptr [ %.pre, %_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread.i._ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread52.i_crit_edge ], [ %i.i, %bb.c ] ; 2 uses
-  %i.iu = icmp eq ptr %5, %i.e
+_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread52.i: ; preds = %_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread.i, %bb.c, %.lr.ph.i.a
+  %.2.i = phi ptr [ undef, %.lr.ph.i.a ], [ %i.k, %bb.c ], [ %i.k, %_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread.i ]
+  %6 = load ptr, ptr %i.d, align 8, !tbaa !54     ; 2 uses
+  %i.iu = icmp eq ptr %6, %i.e
   br i1 %i.iu, label %_ZN4llvm11SmallVectorIPNS_11VPBlockBaseELj8EED2Ev.exit.i.i, label %bb.ab
 
 bb.ab:                                            ; preds = %_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread52.i
-  call void @free(ptr noundef %5) #29
+  call void @free(ptr noundef %6) #29
   br label %_ZN4llvm11SmallVectorIPNS_11VPBlockBaseELj8EED2Ev.exit.i.i
 
 _ZN4llvm11SmallVectorIPNS_11VPBlockBaseELj8EED2Ev.exit.i.i: ; preds = %bb.ab, %_ZN4llvm9SetVectorIPNS_11VPBlockBaseENS_11SmallVectorIS2_Lj8EEENS_8DenseSetIS2_NS_12DenseMapInfoIS2_vEEEELj8EE12insert_rangeIRNS_15SmallVectorImplIS2_EEEEvOT_.exit.thread52.i
-  %i.iv = load i32, ptr %4, align 4, !tbaa !131   ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %1, i64 20
+  %i.iv = load i32, ptr %7, align 4, !tbaa !131   ; 2 uses
   %i.iw = icmp eq i32 %i.iv, 0
   br i1 %i.iw, label %_ZL12getPlanEntryIN4llvm11VPBlockBaseEEPT_S3_.exit, label %bb.ac
 
@@ -733,7 +736,7 @@ bb.ac:                                            ; preds = %_ZN4llvm11SmallVect
 _ZL12getPlanEntryIN4llvm11VPBlockBaseEEPT_S3_.exit: ; preds = %_ZN4llvm11SmallVectorIPNS_11VPBlockBaseELj8EED2Ev.exit.i.i, %bb.ac
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #29
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #29
-  %i.je = getelementptr inbounds nuw i8, ptr %i.k, i64 96
+  %i.je = getelementptr inbounds nuw i8, ptr %.2.i, i64 96
   %i.jf = load ptr, ptr %i.je, align 8, !tbaa !135
   ret ptr %i.jf
 }
@@ -742,7 +745,7 @@ _ZL12getPlanEntryIN4llvm11VPBlockBaseEEPT_S3_.exit: ; preds = %_ZN4llvm11SmallVe
 define dso_local noundef ptr @_ZNK4llvm11VPBlockBase7getPlanEv(ptr noundef nonnull align 8 dereferenceable(105) %0) local_unnamed_addr #3 align 2 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
-  %1 = alloca %"class.llvm::SmallSetVector.1042", align 8 ; 18 uses
+  %1 = alloca %"class.llvm::SmallSetVector.1042", align 8 ; 19 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #29
   br label %bb.b
 
@@ -760,21 +763,26 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 8 uses
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
   store ptr %i.e, ptr %i.d, align 8, !tbaa !54
-  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 9 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 10 uses
   store i32 0, ptr %i.f, align 8, !tbaa !105
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 36 ; 3 uses
   store i32 8, ptr %i.g, align 4, !tbaa !106
   %i.h = call noundef zeroext i1 @_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE6insertERKS3_(ptr noundef nonnull align 8 dereferenceable(104) %1, ptr noundef nonnull align 8 dereferenceable(8) %i.a) ; 0 uses
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 6 uses
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 4 uses
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 20 ; 5 uses
+  %2 = load i32, ptr %i.f, align 8, !tbaa !105
+  %.not2065.not.i = icmp eq i32 %2, 0
+  br i1 %.not2065.not.i, label %_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread52.i, label %.lr.ph.i
+
+.lr.ph.i:                                         ; preds = %.lr.ph.i.a
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 6 uses
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 4 uses
+  %5 = getelementptr inbounds nuw i8, ptr %1, i64 20 ; 4 uses
   br label %bb.c
 
-bb.c:                                             ; preds = %_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread.i, %.lr.ph.i.a
-  %indvars.iv.i = phi i64 [ 0, %.lr.ph.i.a ], [ %indvars.iv.next.i, %_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread.i ] ; 2 uses
-  %i.i = load ptr, ptr %i.d, align 8, !tbaa !54   ; 2 uses
+bb.c:                                             ; preds = %_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread.i, %.lr.ph.i
+  %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread.i ] ; 2 uses
+  %i.i = load ptr, ptr %i.d, align 8, !tbaa !54
   %i.j = getelementptr inbounds nuw [8 x i8], ptr %i.i, i64 %indvars.iv.i
-  %i.k = load ptr, ptr %i.j, align 8, !tbaa !124  ; 3 uses
+  %i.k = load ptr, ptr %i.j, align 8, !tbaa !124  ; 4 uses
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 56
   %i.m = load i32, ptr %i.l, align 8, !tbaa !105  ; 2 uses
   %.not.i.i.not.i = icmp eq i32 %i.m, 0
@@ -790,7 +798,7 @@ bb.c:                                             ; preds = %_ZN4llvm9SetVectorI
 
 .lr.ph.i.i.i:                                     ; preds = %_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE6insertERKS3_.exit.i, %.lr.ph.i.i.preheader.i
   %.06.i.i.i = phi ptr [ %i.is, %_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE6insertERKS3_.exit.i ], [ %i.o, %.lr.ph.i.i.preheader.i ] ; 10 uses
-  %i.r = load i32, ptr %2, align 8, !tbaa !138    ; 2 uses
+  %i.r = load i32, ptr %3, align 8, !tbaa !138    ; 2 uses
   %i.s = icmp eq i32 %i.r, 0
   br i1 %i.s, label %bb.d, label %bb.u
 
@@ -942,14 +950,14 @@ _ZN4llvm23SmallVectorTemplateBaseIPKNS_11VPBlockBaseELb1EE9push_backES3_.exit.i.
   %.idx.i.i.i = shl nuw nsw i64 %i.bm, 3
   %i.bn = getelementptr inbounds nuw i8, ptr %i.bl, i64 %.idx.i.i.i
   %.pre80.i = load ptr, ptr %1, align 8, !tbaa !139, !noalias !653
-  %.pre81.i = load ptr, ptr %3, align 8, !tbaa !140, !noalias !653
+  %.pre81.i = load ptr, ptr %4, align 8, !tbaa !140, !noalias !653
   br label %.lr.ph.i.i23.i
 
 .lr.ph.i.i23.i:                                   ; preds = %_ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_11VPBlockBaseENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS4_vEENS5_12DenseSetPairIS4_EEEES4_S6_S8_SA_E24lookupOrInsertIntoBucketIRKS4_JEEESt4pairIPSA_bEOT_DpOT0_.exit40.i, %.lr.ph.i.preheader.i.i
   %i.bo = phi ptr [ %i.ey, %_ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_11VPBlockBaseENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS4_vEENS5_12DenseSetPairIS4_EEEES4_S6_S8_SA_E24lookupOrInsertIntoBucketIRKS4_JEEESt4pairIPSA_bEOT_DpOT0_.exit40.i ], [ %.pre81.i, %.lr.ph.i.preheader.i.i ] ; 4 uses
   %i.bp = phi ptr [ %i.ez, %_ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_11VPBlockBaseENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS4_vEENS5_12DenseSetPairIS4_EEEES4_S6_S8_SA_E24lookupOrInsertIntoBucketIRKS4_JEEESt4pairIPSA_bEOT_DpOT0_.exit40.i ], [ %.pre80.i, %.lr.ph.i.preheader.i.i ] ; 4 uses
   %.09.i.i.i = phi ptr [ %i.fa, %_ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_11VPBlockBaseENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS4_vEENS5_12DenseSetPairIS4_EEEES4_S6_S8_SA_E24lookupOrInsertIntoBucketIRKS4_JEEESt4pairIPSA_bEOT_DpOT0_.exit40.i ], [ %i.bl, %.lr.ph.i.preheader.i.i ] ; 4 uses
-  %i.bq = load i32, ptr %4, align 4, !tbaa !141, !noalias !653 ; 4 uses
+  %i.bq = load i32, ptr %5, align 4, !tbaa !141, !noalias !653 ; 4 uses
   %i.br = icmp eq i32 %i.bq, 0
   br i1 %i.br, label %.loopexit.i27.i, label %bb.q
 
@@ -994,7 +1002,7 @@ bb.r:                                             ; preds = %.lr.ph.i.i38.i
 
 .loopexit.i27.i:                                  ; preds = %bb.r, %bb.q, %.lr.ph.i.i23.i
   %.lcssa28.sink.i.ph.i28.i = phi ptr [ %i.cb, %bb.q ], [ null, %.lr.ph.i.i23.i ], [ %i.co, %bb.r ]
-  %i.cv = load i32, ptr %2, align 8, !tbaa !138, !noalias !654
+  %i.cv = load i32, ptr %3, align 8, !tbaa !138, !noalias !654
   %i.cw = shl i32 %i.cv, 2
   %i.cx = add i32 %i.cw, 4
   %i.cy = mul i32 %i.bq, 3
@@ -1009,8 +1017,8 @@ bb.s:                                             ; preds = %.loopexit.i27.i
   %i.cz = shl i32 %i.bq, 1
   call void @_ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_11VPBlockBaseENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS4_vEENS5_12DenseSetPairIS4_EEEES4_S6_S8_SA_E4growEj(ptr noundef nonnull align 8 dereferenceable(104) %1, i32 noundef %i.cz), !noalias !654
   %i.da = load ptr, ptr %1, align 8, !tbaa !139, !noalias !655 ; 5 uses
-  %i.db = load ptr, ptr %3, align 8, !tbaa !140, !noalias !655 ; 5 uses
-  %i.dc = load i32, ptr %4, align 4, !tbaa !141, !noalias !655 ; 2 uses
+  %i.db = load ptr, ptr %4, align 8, !tbaa !140, !noalias !655 ; 5 uses
+  %i.dc = load i32, ptr %5, align 4, !tbaa !141, !noalias !655 ; 2 uses
   %i.dd = icmp ne i32 %i.dc, 0
   call void @llvm.assume(i1 %i.dd)
   %i.de = add i32 %i.dc, -1                       ; 2 uses
@@ -1068,9 +1076,9 @@ _ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_11VPBlockBaseENS_6detail13DenseSetEmpty
   %i.eu = load i32, ptr %i.et, align 4, !tbaa !132, !noalias !654
   %i.ev = or i32 %i.er, %i.eu
   store i32 %i.ev, ptr %i.et, align 4, !tbaa !132, !noalias !654
-  %i.ew = load i32, ptr %2, align 8, !tbaa !138, !noalias !654
+  %i.ew = load i32, ptr %3, align 8, !tbaa !138, !noalias !654
   %i.ex = add i32 %i.ew, 1
-  store i32 %i.ex, ptr %2, align 8, !tbaa !138, !noalias !654
+  store i32 %i.ex, ptr %3, align 8, !tbaa !138, !noalias !654
   store ptr %i.eh, ptr %i.ek, align 8, !tbaa !124, !noalias !654
   br label %_ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_11VPBlockBaseENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS4_vEENS5_12DenseSetPairIS4_EEEES4_S6_S8_SA_E24lookupOrInsertIntoBucketIRKS4_JEEESt4pairIPSA_bEOT_DpOT0_.exit40.i
 
@@ -1083,8 +1091,8 @@ _ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_11VPBlockBaseENS_6detail13DenseSetEmpty
 
 bb.u:                                             ; preds = %.lr.ph.i.i.i
   %i.fb = load ptr, ptr %1, align 8, !tbaa !139, !noalias !656 ; 3 uses
-  %i.fc = load ptr, ptr %3, align 8, !tbaa !140, !noalias !656 ; 3 uses
-  %i.fd = load i32, ptr %4, align 4, !tbaa !141, !noalias !656 ; 4 uses
+  %i.fc = load ptr, ptr %4, align 8, !tbaa !140, !noalias !656 ; 3 uses
+  %i.fd = load i32, ptr %5, align 4, !tbaa !141, !noalias !656 ; 4 uses
   %i.fe = icmp eq i32 %i.fd, 0
   br i1 %i.fe, label %.loopexit.i.i, label %bb.v
 
@@ -1143,8 +1151,8 @@ bb.x:                                             ; preds = %.loopexit.i.i
   %i.gl = shl i32 %i.fd, 1
   call void @_ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_11VPBlockBaseENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS4_vEENS5_12DenseSetPairIS4_EEEES4_S6_S8_SA_E4growEj(ptr noundef nonnull align 8 dereferenceable(104) %1, i32 noundef %i.gl), !noalias !657
   %i.gm = load ptr, ptr %1, align 8, !tbaa !139, !noalias !658 ; 5 uses
-  %i.gn = load ptr, ptr %3, align 8, !tbaa !140, !noalias !658 ; 5 uses
-  %i.go = load i32, ptr %4, align 4, !tbaa !141, !noalias !658 ; 2 uses
+  %i.gn = load ptr, ptr %4, align 8, !tbaa !140, !noalias !658 ; 5 uses
+  %i.go = load i32, ptr %5, align 4, !tbaa !141, !noalias !658 ; 2 uses
   %i.gp = icmp ne i32 %i.go, 0
   call void @llvm.assume(i1 %i.gp)
   %i.gq = add i32 %i.go, -1                       ; 2 uses
@@ -1202,9 +1210,9 @@ bb.y:                                             ; preds = %.lr.ph.i.i
   %i.ig = load i32, ptr %i.if, align 4, !tbaa !132, !noalias !657
   %i.ih = or i32 %i.id, %i.ig
   store i32 %i.ih, ptr %i.if, align 4, !tbaa !132, !noalias !657
-  %i.ii = load i32, ptr %2, align 8, !tbaa !138, !noalias !657
+  %i.ii = load i32, ptr %3, align 8, !tbaa !138, !noalias !657
   %i.ij = add i32 %i.ii, 1
-  store i32 %i.ij, ptr %2, align 8, !tbaa !138, !noalias !657
+  store i32 %i.ij, ptr %3, align 8, !tbaa !138, !noalias !657
   store ptr %i.ht, ptr %i.hw, align 8, !tbaa !124, !noalias !657
   %i.ik = load ptr, ptr %.06.i.i.i, align 8, !tbaa !124 ; 2 uses
   %i.il = load i32, ptr %i.f, align 8, !tbaa !105 ; 2 uses
@@ -1236,23 +1244,21 @@ _ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %i.it = zext i32 %.pre83.i to i64
   %.not20.i = icmp samesign ult i64 %indvars.iv.next.i, %i.it
-  br i1 %.not20.i, label %bb.c, label %_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread.i._ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread52.i_crit_edge, !llvm.loop !652
+  br i1 %.not20.i, label %bb.c, label %_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread52.i, !llvm.loop !652
 
-_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread.i._ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread52.i_crit_edge: ; preds = %_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread.i
-  %.pre = load ptr, ptr %i.d, align 8, !tbaa !54
-  br label %_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread52.i, !llvm.loop !652
-
-_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread52.i: ; preds = %bb.c, %_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread.i._ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread52.i_crit_edge
-  %5 = phi ptr [ %.pre, %_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread.i._ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread52.i_crit_edge ], [ %i.i, %bb.c ] ; 2 uses
-  %i.iu = icmp eq ptr %5, %i.e
+_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread52.i: ; preds = %_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread.i, %bb.c, %.lr.ph.i.a
+  %.2.i = phi ptr [ undef, %.lr.ph.i.a ], [ %i.k, %bb.c ], [ %i.k, %_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread.i ]
+  %6 = load ptr, ptr %i.d, align 8, !tbaa !54     ; 2 uses
+  %i.iu = icmp eq ptr %6, %i.e
   br i1 %i.iu, label %_ZN4llvm11SmallVectorIPKNS_11VPBlockBaseELj8EED2Ev.exit.i.i, label %bb.ab
 
 bb.ab:                                            ; preds = %_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread52.i
-  call void @free(ptr noundef %5) #29
+  call void @free(ptr noundef %6) #29
   br label %_ZN4llvm11SmallVectorIPKNS_11VPBlockBaseELj8EED2Ev.exit.i.i
 
 _ZN4llvm11SmallVectorIPKNS_11VPBlockBaseELj8EED2Ev.exit.i.i: ; preds = %bb.ab, %_ZN4llvm9SetVectorIPKNS_11VPBlockBaseENS_11SmallVectorIS3_Lj8EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj8EE12insert_rangeIRKNS_15SmallVectorImplIPS1_EEEEvOT_.exit.thread52.i
-  %i.iv = load i32, ptr %4, align 4, !tbaa !141   ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %1, i64 20
+  %i.iv = load i32, ptr %7, align 4, !tbaa !141   ; 2 uses
   %i.iw = icmp eq i32 %i.iv, 0
   br i1 %i.iw, label %_ZL12getPlanEntryIKN4llvm11VPBlockBaseEEPT_S4_.exit, label %bb.ac
 
@@ -1270,7 +1276,7 @@ bb.ac:                                            ; preds = %_ZN4llvm11SmallVect
 _ZL12getPlanEntryIKN4llvm11VPBlockBaseEEPT_S4_.exit: ; preds = %_ZN4llvm11SmallVectorIPKNS_11VPBlockBaseELj8EED2Ev.exit.i.i, %bb.ac
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #29
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #29
-  %i.je = getelementptr inbounds nuw i8, ptr %i.k, i64 96
+  %i.je = getelementptr inbounds nuw i8, ptr %.2.i, i64 96
   %i.jf = load ptr, ptr %i.je, align 8, !tbaa !135
   ret ptr %i.jf
 }

@@ -204,8 +204,7 @@ bb.e:                                             ; preds = %bb.d
   store i8 %i.t, ptr %.01626.lcssa.sroa.gep38, align 1, !tbaa !8
   %i.u = ashr i32 %0, 28
   %i.v = icmp ult i64 %2, 6
-  tail call void @llvm.assume(i1 %i.v)
-  br label %.critedge
+  br i1 %i.v, label %.critedge, label %.loopexit
 
 .critedge:                                        ; preds = %bb.e, %bb.d, %bb.c, %bb.b, %bb.a
   %.01626.lcssa.sroa.phi = phi ptr [ %i.a, %bb.a ], [ %.01626.lcssa.sroa.gep36, %bb.b ], [ %.01626.lcssa.sroa.gep37, %bb.c ], [ %.01626.lcssa.sroa.gep38, %bb.d ], [ %.01626.lcssa.sroa.gep39, %bb.e ]
@@ -215,6 +214,9 @@ bb.e:                                             ; preds = %bb.d
   %i.x = and i8 %i.w, 127
   store i8 %i.x, ptr %.01626.lcssa.sroa.phi, align 1, !tbaa !8
   %i.y = call noundef nonnull align 8 dereferenceable(36) ptr @_ZN4llvh11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(36) %1, ptr noundef nonnull %i.a, i64 noundef %.lcssa30) #12 ; 0 uses
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %bb.e, %.critedge
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #12
   ret void
 }

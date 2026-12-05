@@ -205,33 +205,36 @@ _ZNK4llvm14Rematerializer12getDefRegIdxERKNS_12MachineInstrE.exit: ; preds = %_Z
   %i.bp = load ptr, ptr %i.c, align 8, !tbaa !45
   %i.bq = getelementptr inbounds nuw [176 x i8], ptr %i.bp, i64 %i.bo ; 2 uses
   %i.br = getelementptr inbounds nuw i8, ptr %i.bq, i64 152
-  %i.bs = load ptr, ptr %i.br, align 8, !tbaa !45 ; 4 uses
+  %i.bs = load ptr, ptr %i.br, align 8, !tbaa !45 ; 2 uses
   %i.bt = getelementptr inbounds nuw i8, ptr %i.bq, i64 160
-  %i.bu = load i32, ptr %i.bt, align 8, !tbaa !179
+  %i.bu = load i32, ptr %i.bt, align 8, !tbaa !179 ; 2 uses
   %i.bv = zext i32 %i.bu to i64
   %.idx = shl nuw nsw i64 %i.bv, 2
   %i.bw = getelementptr inbounds nuw i8, ptr %i.bs, i64 %.idx
-  %4 = load i32, ptr %i.a, align 4, !tbaa !90     ; 2 uses
-  %5 = load i32, ptr %i.bs, align 4, !tbaa !90
-  %.not1953 = icmp eq i32 %5, %4
-  br i1 %.not1953, label %.loopexit, label %.critedge
+  %.not1953 = icmp eq i32 %i.bu, 0
+  br i1 %.not1953, label %_ZNK4llvm14Rematerializer12getDefRegIdxERKNS_12MachineInstrE.exit.thread, label %.lr.ph
 
-.loopexit:                                        ; preds = %.critedge, %.lr.ph.a
-  %.01641.lcssa = phi ptr [ %i.bs, %.lr.ph.a ], [ %i.by, %.critedge ]
-  %i.bx = load i32, ptr %i.b, align 4, !tbaa !90
-  store i32 %i.bx, ptr %.01641.lcssa, align 4, !tbaa !90
+.lr.ph:                                           ; preds = %.lr.ph.a
+  %4 = load i32, ptr %i.a, align 4, !tbaa !90
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %.lr.ph, %.critedge
+  %.01641.lcssa = phi ptr [ %i.bs, %.lr.ph ], [ %i.by, %.critedge ] ; 3 uses
+  %i.bx = load i32, ptr %.01641.lcssa, align 4, !tbaa !90
+  %.not19 = icmp eq i32 %i.bx, %4
+  br i1 %.not19, label %5, label %.critedge
+
+5:                                                ; preds = %.loopexit
+  %6 = load i32, ptr %i.b, align 4, !tbaa !90
+  store i32 %6, ptr %.01641.lcssa, align 4, !tbaa !90
   br label %_ZNK4llvm14Rematerializer12getDefRegIdxERKNS_12MachineInstrE.exit.thread
 
-.critedge:                                        ; preds = %.lr.ph.a, %.critedge
-  %.0164154 = phi ptr [ %i.by, %.critedge ], [ %i.bs, %.lr.ph.a ]
-  %i.by = getelementptr inbounds nuw i8, ptr %.0164154, i64 4 ; 4 uses
-  %.not18.not = icmp ne ptr %i.by, %i.bw
-  call void @llvm.assume(i1 %.not18.not)
-  %6 = load i32, ptr %i.by, align 4, !tbaa !90
-  %.not19.a = icmp eq i32 %6, %4
-  br i1 %.not19.a, label %.loopexit, label %.critedge
+.critedge:                                        ; preds = %.loopexit
+  %i.by = getelementptr inbounds nuw i8, ptr %.01641.lcssa, i64 4 ; 2 uses
+  %.not19.a = icmp eq ptr %i.by, %i.bw
+  br i1 %.not19.a, label %_ZNK4llvm14Rematerializer12getDefRegIdxERKNS_12MachineInstrE.exit.thread, label %.loopexit
 
-_ZNK4llvm14Rematerializer12getDefRegIdxERKNS_12MachineInstrE.exit.thread: ; preds = %bb.e, %bb.d, %_ZNK4llvm14MachineOperand8readsRegEv.exit.thread10.i, %bb.a, %bb.b, %bb.c, %_ZNK4llvm12DenseMapBaseINS_8DenseMapINS_8RegisterEjNS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_jEEEES2_jS4_S7_E4findERKS2_.exit.i, %_ZNK4llvm14Rematerializer12getDefRegIdxERKNS_12MachineInstrE.exit, %.loopexit
+_ZNK4llvm14Rematerializer12getDefRegIdxERKNS_12MachineInstrE.exit.thread: ; preds = %bb.e, %.critedge, %5, %.lr.ph.a, %bb.d, %_ZNK4llvm14MachineOperand8readsRegEv.exit.thread10.i, %bb.a, %bb.b, %bb.c, %_ZNK4llvm12DenseMapBaseINS_8DenseMapINS_8RegisterEjNS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_jEEEES2_jS4_S7_E4findERKS2_.exit.i, %_ZNK4llvm14Rematerializer12getDefRegIdxERKNS_12MachineInstrE.exit
   ret void
 }
 
@@ -634,31 +637,31 @@ _ZNK4llvm14Rematerializer12getDefRegIdxERKNS_12MachineInstrE.exit.i: ; preds = %
   %i.kq = load ptr, ptr %i.b, align 8, !tbaa !45
   %i.kr = getelementptr inbounds nuw [176 x i8], ptr %i.kq, i64 %i.kp ; 2 uses
   %i.ks = getelementptr inbounds nuw i8, ptr %i.kr, i64 152
-  %i.kt = load ptr, ptr %i.ks, align 8, !tbaa !45 ; 4 uses
+  %i.kt = load ptr, ptr %i.ks, align 8, !tbaa !45 ; 2 uses
   %i.ku = getelementptr inbounds nuw i8, ptr %i.kr, i64 160
-  %i.kv = load i32, ptr %i.ku, align 8, !tbaa !179
+  %i.kv = load i32, ptr %i.ku, align 8, !tbaa !179 ; 2 uses
   %i.kw = zext i32 %i.kv to i64
   %.idx.i = shl nuw nsw i64 %i.kw, 2
   %i.kx = getelementptr inbounds nuw i8, ptr %i.kt, i64 %.idx.i
-  %3 = load i32, ptr %i.kt, align 4, !tbaa !90
-  %.not19.i93 = icmp eq i32 %3, %1
-  br i1 %.not19.i93, label %.loopexit.i, label %.critedge.i
+  %.not19.i93 = icmp eq i32 %i.kv, 0
+  br i1 %.not19.i93, label %_ZN4llvm14Rematerializer16transferUserImplEjjRNS_12MachineInstrE.exit, label %.loopexit.i
 
-.loopexit.i:                                      ; preds = %.critedge.i, %.lr.ph.i.a
-  %.01641.i.lcssa = phi ptr [ %i.kt, %.lr.ph.i.a ], [ %i.ky, %.critedge.i ]
+.loopexit.i:                                      ; preds = %.lr.ph.i.a, %.critedge.i
+  %.01641.i.lcssa = phi ptr [ %i.ky, %.critedge.i ], [ %i.kt, %.lr.ph.i.a ] ; 3 uses
+  %3 = load i32, ptr %.01641.i.lcssa, align 4, !tbaa !90
+  %.not19.i = icmp eq i32 %3, %1
+  br i1 %.not19.i, label %4, label %.critedge.i
+
+4:                                                ; preds = %.loopexit.i
   store i32 %2, ptr %.01641.i.lcssa, align 4, !tbaa !90
   br label %_ZN4llvm14Rematerializer16transferUserImplEjjRNS_12MachineInstrE.exit
 
-.critedge.i:                                      ; preds = %.lr.ph.i.a, %.critedge.i
-  %.01641.i94 = phi ptr [ %i.ky, %.critedge.i ], [ %i.kt, %.lr.ph.i.a ]
-  %i.ky = getelementptr inbounds nuw i8, ptr %.01641.i94, i64 4 ; 4 uses
-  %.not18.not.i = icmp ne ptr %i.ky, %i.kx
-  call void @llvm.assume(i1 %.not18.not.i)
-  %4 = load i32, ptr %i.ky, align 4, !tbaa !90
-  %.not19.i.a = icmp eq i32 %4, %1
-  br i1 %.not19.i.a, label %.loopexit.i, label %.critedge.i
+.critedge.i:                                      ; preds = %.loopexit.i
+  %i.ky = getelementptr inbounds nuw i8, ptr %.01641.i.lcssa, i64 4 ; 2 uses
+  %.not19.i.a = icmp eq ptr %i.ky, %i.kx
+  br i1 %.not19.i.a, label %_ZN4llvm14Rematerializer16transferUserImplEjjRNS_12MachineInstrE.exit, label %.loopexit.i
 
-_ZN4llvm14Rematerializer16transferUserImplEjjRNS_12MachineInstrE.exit: ; preds = %bb.r, %_ZN4llvm12DenseMapBaseINS_8DenseMapIjNS_6detail13DenseSetEmptyENS_12DenseMapInfoIjvEENS2_12DenseSetPairIjEEEEjS3_S5_S7_E24lookupOrInsertIntoBucketIRKjJEEESt4pairIPS7_bEOT_DpOT0_.exit, %bb.o, %bb.p, %_ZNK4llvm14MachineOperand8readsRegEv.exit.thread10.i.i, %bb.q, %_ZNK4llvm12DenseMapBaseINS_8DenseMapINS_8RegisterEjNS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_jEEEES2_jS4_S7_E4findERKS2_.exit.i.i, %_ZNK4llvm14Rematerializer12getDefRegIdxERKNS_12MachineInstrE.exit.i, %.loopexit.i
+_ZN4llvm14Rematerializer16transferUserImplEjjRNS_12MachineInstrE.exit: ; preds = %bb.r, %.critedge.i, %_ZN4llvm12DenseMapBaseINS_8DenseMapIjNS_6detail13DenseSetEmptyENS_12DenseMapInfoIjvEENS2_12DenseSetPairIjEEEEjS3_S5_S7_E24lookupOrInsertIntoBucketIRKjJEEESt4pairIPS7_bEOT_DpOT0_.exit, %bb.o, %bb.p, %_ZNK4llvm14MachineOperand8readsRegEv.exit.thread10.i.i, %bb.q, %_ZNK4llvm12DenseMapBaseINS_8DenseMapINS_8RegisterEjNS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_jEEEES2_jS4_S7_E4findERKS2_.exit.i.i, %_ZNK4llvm14Rematerializer12getDefRegIdxERKNS_12MachineInstrE.exit.i, %.lr.ph.i.a, %4
   %i.kz = add i64 %.pn, 8
   %i.la = ashr exact i64 %i.kz, 3                 ; 3 uses
   %.not.i.i.i = icmp ult i64 %i.la, %i.bl
