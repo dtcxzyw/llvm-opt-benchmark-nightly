@@ -202,9 +202,8 @@ bb.a:
   br i1 %switch, label %bb.b, label %bb.g
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 4176
-  %3 = and i64 %i.b, 7
-  %i.e = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %3
+  %i.d = getelementptr i8, ptr %i.a, i64 4112
+  %i.e = getelementptr [4 x i8], ptr %i.d, i64 %i.b
   %i.f = load i32, ptr %i.e, align 4
   br label %aspeed_sgpio_2700_read_int_status_reg.exit
 

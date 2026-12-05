@@ -205,9 +205,9 @@ bb.cr:                                            ; preds = %bb.cq
 
 .noexc253:                                        ; preds = %bb.cr
   %i.la = icmp eq i32 %i.kz, 2
-  %spec.select.i.i252 = select i1 %i.la, i64 2, i64 1
-  %i.lb = getelementptr inbounds nuw i8, ptr %i.ks, i64 24
-  %i.lc = getelementptr inbounds nuw [8 x i8], ptr %i.lb, i64 %spec.select.i.i252
+  %23 = zext i1 %i.la to i64
+  %i.lb = getelementptr i8, ptr %i.ks, i64 32
+  %i.lc = getelementptr [8 x i8], ptr %i.lb, i64 %23
   %i.ld = load ptr, ptr %i.lc, align 8, !tbaa !349, !noalias !542 ; 9 uses
   store ptr %i.ld, ptr %18, align 8, !tbaa !370, !alias.scope !542
   %i.le = load i64, ptr %i.ld, align 8, !noalias !542 ; 3 uses
@@ -346,8 +346,7 @@ bb.dd:                                            ; preds = %bb.et, %bb.dc
   br i1 %i.mp, label %.critedge183, label %.critedge179.thread
 
 .critedge183:                                     ; preds = %.critedge179.1, %.critedge179
-  %.090.neg444.lcssa468 = phi i64 [ 1, %.critedge179 ], [ 0, %.critedge179.1 ]
-  %.090443.lcssa458 = phi i64 [ 0, %.critedge179 ], [ 1, %.critedge179.1 ]
+  %.090443.lcssa458 = phi i64 [ 0, %.critedge179 ], [ 1, %.critedge179.1 ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #26
   call void @llvm.experimental.noalias.scope.decl(metadata !544)
   %i.ni = load ptr, ptr %9, align 8, !tbaa !370, !noalias !544 ; 2 uses
@@ -363,9 +362,9 @@ bb.dd:                                            ; preds = %bb.et, %bb.dc
 .noexc268:                                        ; preds = %.critedge183
   %i.nq = icmp eq i32 %i.np, 2
   %i.nr = zext i1 %i.nq to i64
-  %23 = getelementptr inbounds nuw i8, ptr %i.ni, i64 24
-  %24 = getelementptr inbounds nuw [8 x i8], ptr %23, i64 %.090.neg444.lcssa468
-  %i.ns = getelementptr inbounds nuw [8 x i8], ptr %24, i64 %i.nr
+  %reass.sub399 = sub nsw i64 %i.nr, %.090443.lcssa458
+  %24 = getelementptr i8, ptr %i.ni, i64 32
+  %i.ns = getelementptr [8 x i8], ptr %24, i64 %reass.sub399
   %i.nt = load ptr, ptr %i.ns, align 8, !tbaa !349, !noalias !544 ; 10 uses
   store ptr %i.nt, ptr %21, align 8, !tbaa !370, !alias.scope !544
   %i.nu = load i64, ptr %i.nt, align 8, !noalias !544 ; 3 uses
@@ -671,10 +670,10 @@ bb.ej:                                            ; preds = %bb.ei
           to label %.noexc253.1 unwind label %bb.ds, !noalias !547
 
 .noexc253.1:                                      ; preds = %bb.ej
-  %25 = icmp eq i32 %i.rx, 2
-  %26 = zext i1 %25 to i64
-  %i.ry = getelementptr inbounds nuw i8, ptr %i.rq, i64 24
-  %i.rz = getelementptr inbounds nuw [8 x i8], ptr %i.ry, i64 %26
+  %25 = icmp ne i32 %i.rx, 2
+  %reass.sub.1 = sext i1 %25 to i64
+  %i.ry = getelementptr i8, ptr %i.rq, i64 32
+  %i.rz = getelementptr [8 x i8], ptr %i.ry, i64 %reass.sub.1
   %i.sa = load ptr, ptr %i.rz, align 8, !tbaa !349, !noalias !547 ; 9 uses
   store ptr %i.sa, ptr %18, align 8, !tbaa !370, !alias.scope !547
   %i.sb = load i64, ptr %i.sa, align 8, !noalias !547 ; 3 uses

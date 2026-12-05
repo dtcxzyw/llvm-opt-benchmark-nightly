@@ -205,13 +205,12 @@ bb.k:                                             ; preds = %bb.i
 
 .lr.ph.preheader:                                 ; preds = %bb.h, %bb.k
   %i.ba = phi i64 [ %i.ay, %bb.k ], [ 0, %bb.h ]
-  %9 = and i64 %i.ba, 4294967295
   %i.bb = sext i32 %.sroa.0112.0.copyload to i64
   %i.bc = sext i32 %i.au to i64
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.critedge98
-  %indvars.iv = phi i64 [ %9, %.lr.ph.preheader ], [ %indvars.iv.next, %.critedge98 ] ; 6 uses
+  %indvars.iv = phi i64 [ %i.ba, %.lr.ph.preheader ], [ %indvars.iv.next, %.critedge98 ] ; 6 uses
   %i.bd = or i64 %indvars.iv, %indvars.iv132
   %i.be = icmp eq i64 %i.bd, 0
   %or.cond7 = and i1 %5, %i.be

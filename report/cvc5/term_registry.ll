@@ -205,10 +205,8 @@ bb.ak:                                            ; preds = %_ZN4cvc58internal12
   %i.es = icmp eq i32 %i.er, 2
   %i.et = zext i1 %i.es to i64
   %reass.sub144 = sub nsw i64 %i.et, %.020141
-  %spec.select.i.i60 = add nsw i64 %reass.sub144, 1
-  %i.eu = getelementptr inbounds nuw i8, ptr %i.ek, i64 24
-  %10 = and i64 %spec.select.i.i60, 4294967295
-  %i.ev = getelementptr inbounds nuw [8 x i8], ptr %i.eu, i64 %10
+  %i.eu = getelementptr i8, ptr %i.ek, i64 32
+  %i.ev = getelementptr [8 x i8], ptr %i.eu, i64 %reass.sub144
   %i.ew = load ptr, ptr %i.ev, align 8, !tbaa !31, !noalias !780 ; 5 uses
   store ptr %i.ew, ptr %9, align 8, !tbaa !33, !alias.scope !780
   %i.ex = load i64, ptr %i.ew, align 8, !noalias !780 ; 3 uses

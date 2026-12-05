@@ -204,10 +204,9 @@ middle.block:                                     ; preds = %vector.body
   br i1 %i.bx, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %._crit_edge
-  %4 = add nuw nsw i64 %i.bv, 4294967295
-  %5 = and i64 %4, 4294967295
-  %6 = getelementptr inbounds nuw [32 x i8], ptr @_nist_p_224, i64 %5
-  %i.by = call i64 @bn_sub_words(ptr noundef nonnull %.083, ptr noundef nonnull %.083, ptr noundef nonnull %6, i32 noundef 4) #6 ; 0 uses
+  %4 = getelementptr [32 x i8], ptr @_nist_p_224, i64 %i.bv
+  %5 = getelementptr i8, ptr %4, i64 -32
+  %i.by = call i64 @bn_sub_words(ptr noundef nonnull %.083, ptr noundef nonnull %.083, ptr noundef %5, i32 noundef 4) #6 ; 0 uses
   %i.bz = load i64, ptr %i.bd, align 8, !tbaa !14
   %i.ca = lshr i64 %i.bz, 32
   %i.cb = trunc nuw i64 %i.ca to i32
@@ -486,10 +485,9 @@ nist_cp_bn.exit:                                  ; preds = %nist_cp_bn.exit.loo
   br i1 %i.eh, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %._crit_edge
-  %5 = add nuw nsw i64 %i.ef, 4294967295
-  %6 = and i64 %5, 4294967295
-  %7 = getelementptr inbounds nuw [32 x i8], ptr @_nist_p_256, i64 %6
-  %i.ei = tail call i64 @bn_sub_words(ptr noundef nonnull %.0204, ptr noundef nonnull %.0204, ptr noundef nonnull %7, i32 noundef 4) #6
+  %5 = getelementptr [32 x i8], ptr @_nist_p_256, i64 %i.ef
+  %6 = getelementptr i8, ptr %5, i64 -32
+  %i.ei = tail call i64 @bn_sub_words(ptr noundef nonnull %.0204, ptr noundef nonnull %.0204, ptr noundef %6, i32 noundef 4) #6
   %i.ej = trunc i64 %i.ei to i32
   br label %nist_cp_bn.exit228
 
@@ -831,10 +829,9 @@ nist_cp_bn.exit:                                  ; preds = %nist_cp_bn.exit.loo
   br i1 %i.gm, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %._crit_edge
-  %5 = add nuw nsw i64 %i.gk, 4294967295
-  %6 = and i64 %5, 4294967295
-  %7 = getelementptr inbounds nuw [48 x i8], ptr @_nist_p_384, i64 %6
-  %i.gn = tail call i64 @bn_sub_words(ptr noundef nonnull %.0246, ptr noundef nonnull %.0246, ptr noundef nonnull %7, i32 noundef 6) #6
+  %5 = getelementptr [48 x i8], ptr @_nist_p_384, i64 %i.gk
+  %6 = getelementptr i8, ptr %5, i64 -48
+  %i.gn = tail call i64 @bn_sub_words(ptr noundef nonnull %.0246, ptr noundef nonnull %.0246, ptr noundef %6, i32 noundef 6) #6
   %i.go = trunc i64 %i.gn to i32
   br label %nist_cp_bn.exit273
 

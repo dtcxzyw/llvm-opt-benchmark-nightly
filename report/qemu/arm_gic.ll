@@ -205,19 +205,18 @@ bb.cf:                                            ; preds = %bb.ce
 
 bb.cg:                                            ; preds = %bb.cf
   %i.aav = icmp samesign ult i64 %1, 3872
-  %.3165.v = select i1 %i.aav, i64 4294963440, i64 4294963424
-  %.3165 = add nuw nsw i64 %.3165.v, %1
+  %.3165.v = select i1 %i.aav, i64 -3856, i64 -3872
+  %.3165 = add nsw i64 %.3165.v, %1               ; 2 uses
   %i.aaw = getelementptr inbounds nuw i8, ptr %0, i64 18920
   %i.aax = load i8, ptr %i.aaw, align 8, !range !8, !noundef !9
   %i.aay = trunc nuw i8 %i.aax to i1
   %i.aaz = and i32 %.sroa.0.0.extract.trunc, 1
   %.not178 = icmp eq i32 %i.aaz, 0
   %or.cond213 = select i1 %i.aay, i1 %.not178, i1 false
-  %3 = and i64 %.3165, 4294967295                 ; 2 uses
   br i1 %or.cond213, label %bb.ch, label %._crit_edge
 
 bb.ch:                                            ; preds = %bb.cg
-  %i.aba = getelementptr inbounds nuw [7 x i8], ptr %0, i64 %3
+  %i.aba = getelementptr inbounds nuw [7 x i8], ptr %0, i64 %.3165
   %i.abb = getelementptr inbounds nuw i8, ptr %i.aba, i64 1330
   %i.abc = load i8, ptr %i.abb, align 1
   %i.abd = zext i8 %i.abc to i32
@@ -227,7 +226,7 @@ bb.ch:                                            ; preds = %bb.cg
 
 ._crit_edge:                                      ; preds = %bb.cg, %bb.ch
   %i.abf = getelementptr inbounds nuw i8, ptr %0, i64 10728
-  %i.abg = getelementptr inbounds nuw [8 x i8], ptr %i.abf, i64 %3
+  %i.abg = getelementptr inbounds nuw [8 x i8], ptr %i.abf, i64 %.3165
   %i.abh = sext i32 %.0.i to i64
   %i.abi = getelementptr inbounds i8, ptr %i.abg, i64 %i.abh
   %i.abj = load i8, ptr %i.abi, align 1
@@ -630,18 +629,17 @@ bb.ip:                                            ; preds = %bb.io
   br i1 %i.agx, label %bb.iy, label %bb.iq
 
 bb.iq:                                            ; preds = %bb.ip
-  %i.agy = add nuw nsw i64 %1, 4294963440
+  %i.agy = add nsw i64 %1, -3856                  ; 3 uses
   %i.agz = getelementptr inbounds nuw i8, ptr %0, i64 18920
   %i.aha = load i8, ptr %i.agz, align 8, !range !8, !noundef !9
   %i.ahb = trunc nuw i8 %i.aha to i1
   %i.ahc = and i32 %.sroa.0.0.extract.trunc, 1
   %.not302 = icmp eq i32 %i.ahc, 0
   %or.cond366 = select i1 %i.ahb, i1 %.not302, i1 false
-  %4 = and i64 %i.agy, 4294967295                 ; 3 uses
   br i1 %or.cond366, label %bb.ir, label %._crit_edge429
 
 bb.ir:                                            ; preds = %bb.iq
-  %i.ahd = getelementptr inbounds nuw [7 x i8], ptr %0, i64 %4
+  %i.ahd = getelementptr inbounds nuw [7 x i8], ptr %0, i64 %i.agy
   %i.ahe = getelementptr inbounds nuw i8, ptr %i.ahd, i64 1330
   %i.ahf = load i8, ptr %i.ahe, align 1
   %i.ahg = zext i8 %i.ahf to i32
@@ -652,7 +650,7 @@ bb.ir:                                            ; preds = %bb.iq
 
 ._crit_edge429:                                   ; preds = %bb.iq, %bb.ir
   %i.ahj = getelementptr inbounds nuw i8, ptr %0, i64 10728
-  %i.ahk = getelementptr inbounds nuw [8 x i8], ptr %i.ahj, i64 %4
+  %i.ahk = getelementptr inbounds nuw [8 x i8], ptr %i.ahj, i64 %i.agy
   %i.ahl = sext i32 %.0.i to i64
   %i.ahm = getelementptr inbounds i8, ptr %i.ahk, i64 %i.ahl ; 2 uses
   %i.ahn = load i8, ptr %i.ahm, align 1
@@ -665,7 +663,7 @@ bb.ir:                                            ; preds = %bb.iq
 
 bb.is:                                            ; preds = %._crit_edge429
   %i.ahs = shl nuw i32 1, %.0.i
-  %i.aht = getelementptr inbounds nuw [7 x i8], ptr %0, i64 %4
+  %i.aht = getelementptr inbounds nuw [7 x i8], ptr %0, i64 %i.agy
   %i.ahu = getelementptr inbounds nuw i8, ptr %i.aht, i64 1325 ; 2 uses
   %i.ahv = load i8, ptr %i.ahu, align 1
   %i.ahw = trunc i32 %i.ahs to i8

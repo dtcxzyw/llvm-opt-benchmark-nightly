@@ -205,13 +205,13 @@ bb.q:                                             ; preds = %bb.p
   %i.bg = add nuw nsw i64 %.0232, 31
   %i.bh = lshr i64 %i.bg, 5                       ; 2 uses
   %i.bi = trunc nuw nsw i64 %i.bh to i32          ; 3 uses
-  %i.bj = tail call fastcc ptr @js_bigint_new(ptr noundef %0, i32 noundef %i.bi) ; 5 uses
+  %i.bj = tail call fastcc ptr @js_bigint_new(ptr noundef %0, i32 noundef %i.bi) ; 6 uses
   %.not192 = icmp eq ptr %i.bj, null
   br i1 %.not192, label %JS_FreeValue.exit, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
   store i32 %i.bi, ptr %i.bj, align 4, !tbaa !191
-  %i.bk = getelementptr inbounds nuw i8, ptr %i.bj, i64 4 ; 2 uses
+  %i.bk = getelementptr inbounds nuw i8, ptr %i.bj, i64 4
   store i32 %.sroa.084.sroa.0.0.extract.trunc, ptr %i.bk, align 4, !tbaa !191
   %.not = icmp eq i64 %.0232, 32
   br i1 %.not, label %JS_FreeValue.exit204, label %.lr.ph251.preheader
@@ -229,14 +229,11 @@ JS_FreeValue.exit204:                             ; preds = %.lr.ph251.preheader
   %i.bp = trunc nuw nsw i64 %.0232 to i32
   %i.bq = sub nsw i32 0, %i.bp
   %i.br = and i32 %i.bq, 31
-  %6 = shl nuw nsw i64 %i.bh, 32
-  %sext = add nsw i64 %6, -4294967296
-  %7 = lshr exact i64 %sext, 30
-  %8 = getelementptr inbounds nuw i8, ptr %i.bk, i64 %7 ; 2 uses
-  %i.bs = load i32, ptr %8, align 4, !tbaa !191
+  %6 = getelementptr [4 x i8], ptr %i.bj, i64 %i.bh ; 2 uses
+  %i.bs = load i32, ptr %6, align 4, !tbaa !191
   %i.bt = lshr i32 -1, %i.br
   %i.bu = and i32 %i.bs, %i.bt
-  store i32 %i.bu, ptr %8, align 4, !tbaa !191
+  store i32 %i.bu, ptr %6, align 4, !tbaa !191
   %i.bv = tail call fastcc ptr @js_bigint_extend(ptr noundef %0, ptr noundef %i.bj, i32 noundef 0) ; 5 uses
   %i.bw = getelementptr inbounds nuw i8, ptr %0, i64 16
   %.not195 = icmp eq ptr %i.bv, null

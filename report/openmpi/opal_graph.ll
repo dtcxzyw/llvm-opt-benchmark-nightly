@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   br label %.preheader
 
 .lr.ph:                                           ; preds = %bb.b, %.lr.ph
-  %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph ], [ 0, %bb.b ] ; 3 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph ], [ 0, %bb.b ] ; 4 uses
   %.04959 = phi ptr [ %i.t, %.lr.ph ], [ %i.k, %bb.b ] ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %.04959, i64 40
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !56   ; 2 uses
@@ -224,11 +224,7 @@ bb.b:                                             ; preds = %bb.a
   %i.u = trunc nuw i64 %indvars.iv.next to i32
   tail call void @qsort(ptr noundef nonnull %i.g, i64 noundef %indvars.iv.next, i64 noundef 16, ptr noundef nonnull @compare_vertex_distance) #12
   %i.v = icmp sgt i32 %i.u, 0
-  br i1 %i.v, label %.lr.ph68.preheader, label %.preheader
-
-.lr.ph68.preheader:                               ; preds = %._crit_edge
-  %3 = and i64 %indvars.iv, 4294967295            ; 2 uses
-  br label %.lr.ph68
+  br i1 %i.v, label %.lr.ph68, label %.preheader
 
 .preheader:                                       ; preds = %._crit_edge64, %._crit_edge64.thread, %._crit_edge.thread, %._crit_edge
   %i.w = add i32 %i.d, -1                         ; 2 uses
@@ -242,11 +238,11 @@ bb.b:                                             ; preds = %bb.a
   %wide.trip.count = zext nneg i32 %i.w to i64
   br label %bb.m
 
-.lr.ph68:                                         ; preds = %.lr.ph68.preheader, %._crit_edge64
-  %indvar = phi i64 [ 0, %.lr.ph68.preheader ], [ %indvar.next, %._crit_edge64 ] ; 2 uses
-  %indvars.iv88 = phi i64 [ %indvars.iv.next, %.lr.ph68.preheader ], [ %indvars.iv.next89, %._crit_edge64 ] ; 3 uses
-  %indvars.iv86 = phi i64 [ %3, %.lr.ph68.preheader ], [ %indvars.iv.next87, %._crit_edge64 ] ; 5 uses
-  %.05065 = phi ptr [ %i.g, %.lr.ph68.preheader ], [ %i.ab, %._crit_edge64 ] ; 3 uses
+.lr.ph68:                                         ; preds = %._crit_edge, %._crit_edge64
+  %indvar = phi i64 [ %indvar.next, %._crit_edge64 ], [ 0, %._crit_edge ] ; 2 uses
+  %indvars.iv88 = phi i64 [ %indvars.iv.next89, %._crit_edge64 ], [ %indvars.iv.next, %._crit_edge ] ; 3 uses
+  %indvars.iv86 = phi i64 [ %indvars.iv.next87, %._crit_edge64 ], [ %indvars.iv, %._crit_edge ] ; 5 uses
+  %.05065 = phi ptr [ %i.ab, %._crit_edge64 ], [ %i.g, %._crit_edge ] ; 3 uses
   %.neg = add i64 %indvar, 1
   %i.ab = getelementptr inbounds nuw i8, ptr %.05065, i64 16 ; 7 uses
   %indvars.iv.next89 = add nsw i64 %indvars.iv88, -1 ; 3 uses
@@ -270,7 +266,7 @@ opal_graph_adjacent.exit.preheader:               ; preds = %.lr.ph63
   %.pre = load i32, ptr %i.ah, align 8, !tbaa !65
   %i.ai = add i32 %.pre, 2147483647               ; 6 uses
   %xtraiter = and i64 %indvars.iv86, 1
-  %i.aj = icmp eq i64 %3, %.neg
+  %i.aj = icmp eq i64 %indvars.iv, %.neg
   br i1 %i.aj, label %opal_graph_adjacent.exit.epil.preheader, label %opal_graph_adjacent.exit.preheader.new
 
 opal_graph_adjacent.exit.preheader.new:           ; preds = %opal_graph_adjacent.exit.preheader
