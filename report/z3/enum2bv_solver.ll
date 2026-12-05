@@ -204,8 +204,12 @@ _ZNK11ast_manager10is_impliesEPK4exprRPS0_S4_.exit: ; preds = %bb.am
   %i.hj = getelementptr inbounds nuw i8, ptr %i.gr, i64 32
   %i.hk = load ptr, ptr %i.hj, align 8, !tbaa !47
   %i.hl = getelementptr inbounds nuw i8, ptr %i.gr, i64 40
-  %i.hm = load ptr, ptr %i.hl, align 8, !tbaa !47
-  br label %bb.aq
+  %i.hm = load ptr, ptr %i.hl, align 8, !tbaa !47 ; 5 uses
+  %13 = getelementptr inbounds nuw i8, ptr %i.hm, i64 4
+  %14 = load i32, ptr %13, align 4
+  %15 = and i32 %14, 65535
+  %16 = icmp eq i32 %15, 0
+  br i1 %16, label %bb.ar, label %_ZNK11ast_manager5is_eqEPK4exprRPS0_S4_.exit.thread
 
 bb.an:                                            ; preds = %bb.am, %_ZNK11ast_manager10is_impliesEPK4expr.exit.i, %bb.ak, %bb.al
   invoke void @_Z26notify_assertion_violationPKciS0_(ptr noundef nonnull @.str.4, i32 noundef 175, ptr noundef nonnull @.str.5)
@@ -220,17 +224,11 @@ bb.ap:                                            ; preds = %.loopexit, %_Z17is_
           cleanup
   br label %bb.bv
 
-bb.aq:                                            ; preds = %_ZNK11ast_manager10is_impliesEPK4exprRPS0_S4_.exit, %bb.ao
-  %.0164176 = phi ptr [ null, %bb.ao ], [ %i.hm, %_ZNK11ast_manager10is_impliesEPK4exprRPS0_S4_.exit ] ; 5 uses
-  %.0165174 = phi ptr [ null, %bb.ao ], [ %i.hk, %_ZNK11ast_manager10is_impliesEPK4exprRPS0_S4_.exit ]
-  %13 = getelementptr inbounds nuw i8, ptr %.0164176, i64 4
-  %14 = load i32, ptr %13, align 4
-  %15 = and i32 %14, 65535
-  %16 = icmp eq i32 %15, 0
-  br i1 %16, label %bb.ar, label %_ZNK11ast_manager5is_eqEPK4exprRPS0_S4_.exit.thread
+bb.aq:                                            ; preds = %bb.ao
+  unreachable
 
-bb.ar:                                            ; preds = %bb.aq
-  %i.ho = getelementptr inbounds nuw i8, ptr %.0164176, i64 16
+bb.ar:                                            ; preds = %_ZNK11ast_manager10is_impliesEPK4exprRPS0_S4_.exit
+  %i.ho = getelementptr inbounds nuw i8, ptr %i.hm, i64 16
   %i.hp = load ptr, ptr %i.ho, align 8, !tbaa !126
   %i.hq = getelementptr inbounds nuw i8, ptr %i.hp, i64 24
   %i.hr = load ptr, ptr %i.hq, align 8, !tbaa !129 ; 3 uses
@@ -247,15 +245,15 @@ _ZNK11ast_manager5is_eqEPK4expr.exit.i:           ; preds = %bb.ar
   br i1 %i.hx, label %bb.as, label %_ZNK11ast_manager5is_eqEPK4exprRPS0_S4_.exit.thread
 
 bb.as:                                            ; preds = %_ZNK11ast_manager5is_eqEPK4expr.exit.i
-  %i.hy = getelementptr inbounds nuw i8, ptr %.0164176, i64 24
+  %i.hy = getelementptr inbounds nuw i8, ptr %i.hm, i64 24
   %i.hz = load i32, ptr %i.hy, align 8, !tbaa !125
   %i.ia = icmp eq i32 %i.hz, 2
   br i1 %i.ia, label %bb.at, label %_ZNK11ast_manager5is_eqEPK4exprRPS0_S4_.exit.thread
 
 bb.at:                                            ; preds = %bb.as
-  %i.ib = getelementptr inbounds nuw i8, ptr %.0164176, i64 32
+  %i.ib = getelementptr inbounds nuw i8, ptr %i.hm, i64 32
   %i.ic = load ptr, ptr %i.ib, align 8, !tbaa !47 ; 3 uses
-  %i.id = getelementptr inbounds nuw i8, ptr %.0164176, i64 40
+  %i.id = getelementptr inbounds nuw i8, ptr %i.hm, i64 40
   %i.ie = load ptr, ptr %i.id, align 8, !tbaa !47
   %i.if = getelementptr inbounds nuw i8, ptr %i.ic, i64 4
   %i.ig = load i32, ptr %i.if, align 4
@@ -438,7 +436,7 @@ _ZN11ast_manager7inc_refEP3ast.exit.i:            ; preds = %_ZN11ast_manager5mk
 bb.bk:                                            ; preds = %_ZN11ast_manager5mk_eqEP4exprS1_.exit144, %_ZN11ast_manager7inc_refEP3ast.exit.i
   store ptr %i.kv, ptr %12, align 8, !tbaa !71
   %i.kz = load ptr, ptr %i.b, align 8, !tbaa !69, !nonnull !49, !align !50
-  %i.la = invoke noundef ptr @_ZN11ast_manager6mk_appEiiP4exprS1_(ptr noundef nonnull align 8 dereferenceable(952) %i.kz, i32 noundef 0, i32 noundef 9, ptr noundef %.0165174, ptr noundef %i.kv)
+  %i.la = invoke noundef ptr @_ZN11ast_manager6mk_appEiiP4exprS1_(ptr noundef nonnull align 8 dereferenceable(952) %i.kz, i32 noundef 0, i32 noundef 9, ptr noundef %i.hk, ptr noundef %i.kv)
           to label %bb.bl unwind label %bb.bp     ; 3 uses
 
 bb.bl:                                            ; preds = %bb.bk
@@ -507,7 +505,7 @@ _ZN7obj_refI4expr11ast_managerED2Ev.exit153:      ; preds = %bb.bh, %bb.bq, %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #17
   br label %_ZNK11ast_manager5is_eqEPK4exprRPS0_S4_.exit.thread
 
-_ZNK11ast_manager5is_eqEPK4exprRPS0_S4_.exit.thread: ; preds = %bb.ay, %bb.bc, %bb.bb, %.preheader.i.i.i121, %bb.at, %bb.au, %bb.ar, %bb.aq, %_ZNK11ast_manager5is_eqEPK4expr.exit.i, %bb.as, %_ZN7obj_refI4expr11ast_managerED2Ev.exit153, %bb.bd, %_Z17is_uninterp_constPK4expr.exit114
+_ZNK11ast_manager5is_eqEPK4exprRPS0_S4_.exit.thread: ; preds = %bb.ay, %bb.bc, %bb.bb, %.preheader.i.i.i121, %bb.at, %bb.au, %bb.ar, %_ZNK11ast_manager10is_impliesEPK4exprRPS0_S4_.exit, %_ZNK11ast_manager5is_eqEPK4expr.exit.i, %bb.as, %_ZN7obj_refI4expr11ast_managerED2Ev.exit153, %bb.bd, %_Z17is_uninterp_constPK4expr.exit114
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #17
   %i.lt = load ptr, ptr @_ZN8rational13g_mpq_managerE, align 8, !tbaa !86 ; 2 uses
@@ -531,7 +529,7 @@ _ZN8rationalD2Ev.exit:                            ; preds = %.noexc.i
   %.not56 = icmp eq ptr %i.lw, %i.eu
   br i1 %.not56, label %._crit_edge210, label %bb.ak
 
-bb.bv:                                            ; preds = %bb.bp, %bb.ap
+bb.bv:                                            ; preds = %bb.ap, %bb.bp
   %.pn.pn = phi { ptr, i32 } [ %i.lm, %bb.bp ], [ %i.hn, %bb.ap ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #17
   call void @_ZN8rationalD2Ev(ptr noundef nonnull align 8 dead_on_return(32) dereferenceable(32) %11) #17

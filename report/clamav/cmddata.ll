@@ -204,7 +204,7 @@ bb.a:
   %.sroa.14.037.us = phi i64 [ %.sroa.14.1.us, %bb.e ], [ 0, %.lr.ph ] ; 4 uses
   %.sroa.0.036.us = phi ptr [ %.sroa.0.2.us, %bb.e ], [ null, %.lr.ph ] ; 3 uses
   %i.d = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %indvars.iv52 ; 2 uses
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !105
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !105  ; 2 uses
   %i.f = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.e) #19
   %i.g = add i64 %i.f, 1                          ; 3 uses
   %i.h = icmp ugt i64 %i.g, %.sroa.14.037.us
@@ -214,20 +214,20 @@ bb.b:                                             ; preds = %.lr.ph.split.us
   %i.i = lshr i64 %.sroa.14.037.us, 2
   %i.j = add i64 %.sroa.14.037.us, 32
   %i.k = add i64 %i.j, %i.i
-  %..i.i.us = tail call i64 @llvm.umax.i64(i64 %i.g, i64 %i.k) ; 3 uses
+  %..i.i.us = tail call i64 @llvm.umax.i64(i64 %i.g, i64 %i.k) ; 2 uses
   %i.l = shl i64 %..i.i.us, 2
   %i.m = tail call ptr @realloc(ptr noundef %.sroa.0.036.us, i64 noundef %i.l) #21 ; 2 uses
   %i.n = icmp eq ptr %i.m, null
-  br i1 %i.n, label %bb.c, label %_ZN5ArrayIwE5AllocEm.exit.us
+  br i1 %i.n, label %bb.g, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  invoke void @_ZN12ErrorHandler11MemoryErrorEv(ptr noundef nonnull align 4 dereferenceable(14) @ErrHandler)
-          to label %_ZN5ArrayIwE5AllocEm.exit.us unwind label %.loopexit.split.us
+  %.pre57 = load ptr, ptr %i.d, align 8, !tbaa !105
+  br label %_ZN5ArrayIwE5AllocEm.exit.us
 
-_ZN5ArrayIwE5AllocEm.exit.us:                     ; preds = %bb.c, %bb.b, %.lr.ph.split.us
-  %.sroa.0.2.us = phi ptr [ %.sroa.0.036.us, %.lr.ph.split.us ], [ null, %bb.c ], [ %i.m, %bb.b ] ; 5 uses
-  %.sroa.14.1.us = phi i64 [ %.sroa.14.037.us, %.lr.ph.split.us ], [ %..i.i.us, %bb.c ], [ %..i.i.us, %bb.b ]
-  %4 = load ptr, ptr %i.d, align 8, !tbaa !105
+_ZN5ArrayIwE5AllocEm.exit.us:                     ; preds = %bb.c, %.lr.ph.split.us
+  %4 = phi ptr [ %i.e, %.lr.ph.split.us ], [ %.pre57, %bb.c ]
+  %.sroa.0.2.us = phi ptr [ %.sroa.0.036.us, %.lr.ph.split.us ], [ %i.m, %bb.c ] ; 5 uses
+  %.sroa.14.1.us = phi i64 [ %.sroa.14.037.us, %.lr.ph.split.us ], [ %..i.i.us, %bb.c ]
   %i.o = invoke noundef zeroext i1 @_Z10CharToWidePKcPwm(ptr noundef %4, ptr noundef nonnull %.sroa.0.2.us, i64 noundef %i.g)
           to label %bb.d unwind label %.thread.split.us ; 0 uses
 
@@ -240,18 +240,13 @@ bb.e:                                             ; preds = %bb.d
   %exitcond56.not = icmp eq i64 %indvars.iv.next53, %wide.trip.count55
   br i1 %exitcond56.not, label %._crit_edge, label %.lr.ph.split.us, !llvm.loop !104
 
-.loopexit.split.us:                               ; preds = %bb.c
-  %lpad.loopexit.us = landingpad { ptr, i32 }
-          cleanup
-  br label %.loopexit
-
 .thread.split.us:                                 ; preds = %bb.d, %_ZN5ArrayIwE5AllocEm.exit.us
   %lpad.thr_comm.us = landingpad { ptr, i32 }
           cleanup
   br label %.thread
 
 ._crit_edge:                                      ; preds = %bb.i, %bb.e, %bb.a
-  %.sroa.0.0.lcssa = phi ptr [ null, %bb.a ], [ %.sroa.0.2.us, %bb.e ], [ %.sroa.0.2, %bb.i ] ; 3 uses
+  %.sroa.0.0.lcssa = phi ptr [ null, %bb.a ], [ %.sroa.0.2.us, %bb.e ], [ %.sroa.0.2, %bb.i ] ; 4 uses
   br i1 %1, label %_ZN11CommandData9ParseDoneEv.exit, label %bb.j
 
 .lr.ph.split:                                     ; preds = %.lr.ph, %bb.i
@@ -259,7 +254,7 @@ bb.e:                                             ; preds = %bb.d
   %.sroa.14.037 = phi i64 [ %.sroa.14.1, %bb.i ], [ 0, %.lr.ph ] ; 4 uses
   %.sroa.0.036 = phi ptr [ %.sroa.0.2, %bb.i ], [ null, %.lr.ph ] ; 3 uses
   %i.p = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %indvars.iv ; 2 uses
-  %i.q = load ptr, ptr %i.p, align 8, !tbaa !105
+  %i.q = load ptr, ptr %i.p, align 8, !tbaa !105  ; 2 uses
   %i.r = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.q) #19
   %i.s = add i64 %i.r, 1                          ; 3 uses
   %i.t = icmp ugt i64 %i.s, %.sroa.14.037
@@ -269,26 +264,34 @@ bb.f:                                             ; preds = %.lr.ph.split
   %i.u = lshr i64 %.sroa.14.037, 2
   %i.v = add i64 %.sroa.14.037, 32
   %i.w = add i64 %i.v, %i.u
-  %..i.i = tail call i64 @llvm.umax.i64(i64 %i.s, i64 %i.w) ; 3 uses
+  %..i.i = tail call i64 @llvm.umax.i64(i64 %i.s, i64 %i.w) ; 2 uses
   %i.x = shl i64 %..i.i, 2
   %i.y = tail call ptr @realloc(ptr noundef %.sroa.0.036, i64 noundef %i.x) #21 ; 2 uses
   %i.z = icmp eq ptr %i.y, null
-  br i1 %i.z, label %bb.g, label %_ZN5ArrayIwE5AllocEm.exit
+  br i1 %i.z, label %bb.g, label %._ZN5ArrayIwE5AllocEm.exit_crit_edge
 
-bb.g:                                             ; preds = %bb.f
+._ZN5ArrayIwE5AllocEm.exit_crit_edge:             ; preds = %bb.f
+  %.pre = load ptr, ptr %i.p, align 8, !tbaa !105
+  br label %_ZN5ArrayIwE5AllocEm.exit
+
+bb.g:                                             ; preds = %bb.f, %bb.b
+  %.us-phi = phi ptr [ %.sroa.0.036.us, %bb.b ], [ %.sroa.0.036, %bb.f ]
   invoke void @_ZN12ErrorHandler11MemoryErrorEv(ptr noundef nonnull align 4 dereferenceable(14) @ErrHandler)
-          to label %_ZN5ArrayIwE5AllocEm.exit unwind label %.loopexit.split
+          to label %unreachable unwind label %.loopexit
 
-_ZN5ArrayIwE5AllocEm.exit:                        ; preds = %.lr.ph.split, %bb.g, %bb.f
-  %.sroa.0.2 = phi ptr [ %.sroa.0.036, %.lr.ph.split ], [ null, %bb.g ], [ %i.y, %bb.f ] ; 5 uses
-  %.sroa.14.1 = phi i64 [ %.sroa.14.037, %.lr.ph.split ], [ %..i.i, %bb.g ], [ %..i.i, %bb.f ]
-  %5 = load ptr, ptr %i.p, align 8, !tbaa !105
+unreachable:                                      ; preds = %bb.g
+  unreachable
+
+_ZN5ArrayIwE5AllocEm.exit:                        ; preds = %._ZN5ArrayIwE5AllocEm.exit_crit_edge, %.lr.ph.split
+  %5 = phi ptr [ %i.q, %.lr.ph.split ], [ %.pre, %._ZN5ArrayIwE5AllocEm.exit_crit_edge ]
+  %.sroa.0.2 = phi ptr [ %.sroa.0.036, %.lr.ph.split ], [ %i.y, %._ZN5ArrayIwE5AllocEm.exit_crit_edge ] ; 5 uses
+  %.sroa.14.1 = phi i64 [ %.sroa.14.037, %.lr.ph.split ], [ %..i.i, %._ZN5ArrayIwE5AllocEm.exit_crit_edge ]
   %i.aa = invoke noundef zeroext i1 @_Z10CharToWidePKcPwm(ptr noundef %5, ptr noundef nonnull %.sroa.0.2, i64 noundef %i.s)
-          to label %bb.h unwind label %.thread.split ; 0 uses
+          to label %bb.h unwind label %.loopexit.split-lp ; 0 uses
 
 bb.h:                                             ; preds = %_ZN5ArrayIwE5AllocEm.exit
   invoke void @_ZN11CommandData8ParseArgEPw(ptr noundef nonnull align 8 dereferenceable(100904) %0, ptr noundef nonnull %.sroa.0.2)
-          to label %bb.i unwind label %.thread.split
+          to label %bb.i unwind label %.loopexit.split-lp
 
 bb.i:                                             ; preds = %bb.h
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
@@ -308,12 +311,12 @@ bb.j:                                             ; preds = %._crit_edge
 bb.k:                                             ; preds = %bb.j
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 99928
   invoke void @_ZN10StringList9AddStringEPKw(ptr noundef nonnull align 8 dereferenceable(184) %i.ah, ptr noundef nonnull @.str)
-          to label %.noexc16 unwind label %.loopexit.split-lp
+          to label %.noexc16 unwind label %.loopexit
 
 .noexc16:                                         ; preds = %bb.k, %bb.j
   %i.ai = load i32, ptr %i.a, align 4, !tbaa !15
   %i.aj = invoke noundef i32 @_Z8toupperwi(i32 noundef %i.ai)
-          to label %.noexc17 unwind label %.loopexit.split-lp ; 2 uses
+          to label %.noexc17 unwind label %.loopexit ; 2 uses
 
 .noexc17:                                         ; preds = %.noexc16
   switch i32 %i.aj, label %_ZN11CommandData9ParseDoneEv.exit [
@@ -351,35 +354,26 @@ bb.n:                                             ; preds = %bb.m
   store i8 1, ptr %i.aq, align 8, !tbaa !65
   br label %_ZN11CommandData9ParseDoneEv.exit
 
-.thread.split:                                    ; preds = %bb.h, %_ZN5ArrayIwE5AllocEm.exit
-  %lpad.thr_comm = landingpad { ptr, i32 }
+.loopexit.split-lp:                               ; preds = %bb.h, %_ZN5ArrayIwE5AllocEm.exit
+  %lpad.loopexit.split-lp = landingpad { ptr, i32 }
           cleanup
   br label %.thread
 
-.loopexit.split:                                  ; preds = %bb.g
-  %lpad.loopexit = landingpad { ptr, i32 }
-          cleanup
-  br label %.loopexit
-
-.loopexit.split-lp:                               ; preds = %bb.k, %.noexc16
-  %lpad.loopexit.split-lp = landingpad { ptr, i32 }
-          cleanup
-  br label %.loopexit
-
-.loopexit:                                        ; preds = %.loopexit.split, %.loopexit.split.us, %.loopexit.split-lp
-  %.sroa.0.035 = phi ptr [ %.sroa.0.0.lcssa, %.loopexit.split-lp ], [ %.sroa.0.036, %.loopexit.split ], [ %.sroa.0.036.us, %.loopexit.split.us ] ; 2 uses
-  %lpad.phi = phi { ptr, i32 } [ %lpad.loopexit.split-lp, %.loopexit.split-lp ], [ %lpad.loopexit, %.loopexit.split ], [ %lpad.loopexit.us, %.loopexit.split.us ] ; 2 uses
+.loopexit:                                        ; preds = %.noexc16, %bb.k, %bb.g
+  %.sroa.0.035 = phi ptr [ %.sroa.0.0.lcssa, %.noexc16 ], [ %.sroa.0.0.lcssa, %bb.k ], [ %.us-phi, %bb.g ] ; 2 uses
+  %lpad.thr_comm.split-lp = landingpad { ptr, i32 }
+          cleanup                                 ; 2 uses
   %.not.i = icmp eq ptr %.sroa.0.035, null
   br i1 %.not.i, label %_ZN5ArrayIwED2Ev.exit, label %.thread
 
-.thread:                                          ; preds = %.thread.split, %.thread.split.us, %.loopexit
-  %lpad.phi31 = phi { ptr, i32 } [ %lpad.phi, %.loopexit ], [ %lpad.thr_comm, %.thread.split ], [ %lpad.thr_comm.us, %.thread.split.us ]
-  %.sroa.0.130 = phi ptr [ %.sroa.0.035, %.loopexit ], [ %.sroa.0.2, %.thread.split ], [ %.sroa.0.2.us, %.thread.split.us ]
+.thread:                                          ; preds = %.loopexit.split-lp, %.thread.split.us, %.loopexit
+  %lpad.phi31 = phi { ptr, i32 } [ %lpad.thr_comm.split-lp, %.loopexit ], [ %lpad.loopexit.split-lp, %.loopexit.split-lp ], [ %lpad.thr_comm.us, %.thread.split.us ]
+  %.sroa.0.130 = phi ptr [ %.sroa.0.035, %.loopexit ], [ %.sroa.0.2, %.loopexit.split-lp ], [ %.sroa.0.2.us, %.thread.split.us ]
   tail call void @free(ptr noundef nonnull %.sroa.0.130) #18
   br label %_ZN5ArrayIwED2Ev.exit
 
 _ZN5ArrayIwED2Ev.exit:                            ; preds = %.loopexit, %.thread
-  %lpad.phi32 = phi { ptr, i32 } [ %lpad.phi, %.loopexit ], [ %lpad.phi31, %.thread ]
+  %lpad.phi32 = phi { ptr, i32 } [ %lpad.thr_comm.split-lp, %.loopexit ], [ %lpad.phi31, %.thread ]
   resume { ptr, i32 } %lpad.phi32
 
 _ZN11CommandData9ParseDoneEv.exit:                ; preds = %bb.n, %bb.m, %switch.edge.thread.i, %.noexc17, %._crit_edge

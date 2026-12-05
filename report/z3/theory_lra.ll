@@ -205,7 +205,7 @@ _ZNK3smt7context11is_relevantEPNS_5enodeE.exit.thread: ; preds = %bb.a, %_ZNK3sm
   br i1 %i.aq, label %bb.b, label %.thread466
 
 bb.b:                                             ; preds = %_ZNK3smt7context11is_relevantEPNS_5enodeE.exit.thread
-  %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 16
+  %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !737
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 24
   %i.au = load ptr, ptr %i.at, align 8, !tbaa !740 ; 13 uses
@@ -227,7 +227,7 @@ bb.c:                                             ; preds = %_Z9is_app_ofPK4expr
   %i.bd = getelementptr inbounds nuw i8, ptr %i.bc, i64 32
   %i.be = load i8, ptr %i.bd, align 8, !tbaa !698
   switch i8 %i.be, label %_ZSt26__throw_bad_variant_accessb.exit.i.i.i.i356.invoke [
-    i8 0, label %.sink.split
+    i8 0, label %bb.i
     i8 -1, label %_ZSt26__throw_bad_variant_accessb.exit.i.i.i.i
   ], !prof !1051
 
@@ -249,7 +249,7 @@ bb.d:                                             ; preds = %_Z9is_app_ofPK4expr
   %i.bn = getelementptr inbounds nuw i8, ptr %i.bm, i64 32
   %i.bo = load i8, ptr %i.bn, align 8, !tbaa !698
   switch i8 %i.bo, label %_ZSt26__throw_bad_variant_accessb.exit.i.i.i.i356.invoke [
-    i8 0, label %.sink.split
+    i8 0, label %bb.i
     i8 -1, label %_ZSt26__throw_bad_variant_accessb.exit.i.i.i.i
   ], !prof !1051
 
@@ -268,7 +268,7 @@ bb.e:                                             ; preds = %_Z9is_app_ofPK4expr
   %i.bx = getelementptr inbounds nuw i8, ptr %i.bw, i64 32
   %i.by = load i8, ptr %i.bx, align 8, !tbaa !698
   switch i8 %i.by, label %_ZSt26__throw_bad_variant_accessb.exit.i.i.i.i356.invoke [
-    i8 0, label %.sink.split
+    i8 0, label %bb.i
     i8 -1, label %_ZSt26__throw_bad_variant_accessb.exit.i.i.i.i
   ], !prof !1051
 
@@ -287,7 +287,7 @@ bb.f:                                             ; preds = %_Z9is_app_ofPK4expr
   %i.ch = getelementptr inbounds nuw i8, ptr %i.cg, i64 32
   %i.ci = load i8, ptr %i.ch, align 8, !tbaa !698
   switch i8 %i.ci, label %_ZSt26__throw_bad_variant_accessb.exit.i.i.i.i356.invoke [
-    i8 0, label %.sink.split
+    i8 0, label %bb.i
     i8 -1, label %_ZSt26__throw_bad_variant_accessb.exit.i.i.i.i
   ], !prof !1051
 
@@ -309,26 +309,23 @@ _ZSt26__throw_bad_variant_accessb.exit.i.i.i.i356.cont: ; preds = %_ZSt26__throw
 
 bb.g:                                             ; preds = %.thread466
   invoke void @_Z18invoke_exit_actionj(i32 noundef 114)
-          to label %bb.i unwind label %bb.h
+          to label %.sink.split unwind label %bb.h
 
 bb.h:                                             ; preds = %_ZSt26__throw_bad_variant_accessb.exit.i.i.i.i356.invoke, %bb.bl, %.noexc2.i215, %bb.bh, %bb.bc, %bb.aw, %bb.aj, %.noexc2.i, %bb.af, %bb.aa, %bb.u, %bb.bb, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit205, %bb.av, %bb.au, %bb.as, %bb.aq, %bb.ao, %bb.am, %bb.ak, %bb.z, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit194, %bb.t, %bb.s, %bb.q, %bb.o, %bb.m, %bb.k, %bb.i, %bb.g, %.thread466
   %i.cl = landingpad { ptr, i32 }
           cleanup
   br label %bb.hf
 
-.sink.split:                                      ; preds = %bb.f, %bb.e, %bb.d, %bb.c
-  %.sink = phi ptr [ %i.bw, %bb.e ], [ %i.bm, %bb.d ], [ %i.bc, %bb.c ], [ %i.cg, %bb.f ]
-  %25 = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %26 = load ptr, ptr %25, align 8, !tbaa !744
-  %27 = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %28 = load ptr, ptr %27, align 8, !tbaa !744
-  %29 = load i32, ptr %.sink, align 4, !tbaa !695
-  br label %bb.i
+.sink.split:                                      ; preds = %bb.g
+  unreachable
 
-bb.i:                                             ; preds = %.sink.split, %bb.g
-  %.0398 = phi ptr [ null, %bb.g ], [ %26, %.sink.split ] ; 2 uses
-  %.0393 = phi ptr [ null, %bb.g ], [ %28, %.sink.split ] ; 3 uses
-  %.0 = phi i32 [ 0, %bb.g ], [ %29, %.sink.split ] ; 7 uses
+bb.i:                                             ; preds = %bb.f, %bb.e, %bb.d, %bb.c
+  %.0.in = phi ptr [ %i.bw, %bb.e ], [ %i.bc, %bb.c ], [ %i.bm, %bb.d ], [ %i.cg, %bb.f ]
+  %.0 = load i32, ptr %.0.in, align 4, !tbaa !695 ; 7 uses
+  %.0393.in = getelementptr inbounds nuw i8, ptr %1, i64 32
+  %.0393 = load ptr, ptr %.0393.in, align 8, !tbaa !744 ; 3 uses
+  %.0398.in = getelementptr inbounds nuw i8, ptr %1, i64 40
+  %.0398 = load ptr, ptr %.0398.in, align 8, !tbaa !744 ; 2 uses
   %i.cm = load ptr, ptr %0, align 8, !tbaa !706, !nonnull !566, !align !567
   %i.cn = getelementptr inbounds nuw i8, ptr %i.cm, i64 16
   %i.co = load ptr, ptr %i.cn, align 8, !tbaa !707, !nonnull !566, !align !567
@@ -365,7 +362,7 @@ bb.m:                                             ; preds = %bb.l
   %i.dh = getelementptr inbounds nuw i8, ptr %i.dg, i64 16
   %i.di = load ptr, ptr %i.dh, align 8, !tbaa !707, !nonnull !566, !align !567
   %i.dj = getelementptr inbounds nuw i8, ptr %i.di, i64 8720
-  %i.dk = load i32, ptr %1, align 4, !tbaa !764
+  %i.dk = load i32, ptr %1, align 8, !tbaa !764
   %i.dl = load ptr, ptr %i.dj, align 8, !tbaa !705
   %i.dm = zext i32 %i.dk to i64
   %i.dn = getelementptr inbounds nuw [8 x i8], ptr %i.dl, i64 %i.dm
@@ -768,8 +765,7 @@ _ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit229: ; preds = %_ZN11ast_manager7
   br i1 %i.jc, label %bb.bs, label %.critedge193
 
 bb.bs:                                            ; preds = %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit229
-  %30 = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.jd = load ptr, ptr %30, align 8, !tbaa !737
+  %i.jd = load ptr, ptr %i.ar, align 8, !tbaa !737
   %i.je = getelementptr inbounds nuw i8, ptr %i.jd, i64 24
   %i.jf = load ptr, ptr %i.je, align 8, !tbaa !740 ; 3 uses
   %.not.i.i.i.i = icmp eq ptr %i.jf, null
@@ -1030,8 +1026,7 @@ bb.cv:                                            ; preds = %bb.cu
   br i1 %i.mg, label %bb.cw, label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit286
 
 bb.cw:                                            ; preds = %.critedge193
-  %31 = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.mh = load ptr, ptr %31, align 8, !tbaa !737
+  %i.mh = load ptr, ptr %i.ar, align 8, !tbaa !737
   %i.mi = getelementptr inbounds nuw i8, ptr %i.mh, i64 24
   %i.mj = load ptr, ptr %i.mi, align 8, !tbaa !740 ; 7 uses
   %.not.i.i.i.i258 = icmp eq ptr %i.mj, null

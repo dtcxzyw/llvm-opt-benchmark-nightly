@@ -205,7 +205,7 @@ bb.y:                                             ; preds = %bb.x, %bb.w, %_ZN8o
 
 _ZNK4expr8get_sortEv.exit:                        ; preds = %.lr.ph316
   %i.fu = getelementptr inbounds nuw i8, ptr %i.cq, i64 24
-  %i.fv = load ptr, ptr %i.fu, align 8, !tbaa !190 ; 2 uses
+  %i.fv = load ptr, ptr %i.fu, align 8, !tbaa !192 ; 2 uses
   %i.fw = getelementptr inbounds nuw i8, ptr %i.fv, i64 4
   %i.fx = load i32, ptr %i.fw, align 4
   %i.fy = and i32 %i.fx, 65535
@@ -370,7 +370,7 @@ _ZL14mark_array_refI4exprEvR8ast_markjPKPT_.exit186: ; preds = %.noexc185, %_ZL1
   %trunc.i187 = trunc i32 %i.id to i16
   switch i16 %trunc.i187, label %bb.ah [
     i16 0, label %bb.af
-    i16 1, label %5
+    i16 1, label %_ZNK4expr8get_sortEv.exit191
     i16 2, label %bb.ag
   ]
 
@@ -378,16 +378,10 @@ bb.af:                                            ; preds = %_ZL14mark_array_ref
   %i.ie = getelementptr inbounds nuw i8, ptr %i.cq, i64 16
   %i.if = load ptr, ptr %i.ie, align 8, !tbaa !173
   %i.ig = getelementptr inbounds nuw i8, ptr %i.if, i64 40
-  %4 = load ptr, ptr %i.ig, align 8, !tbaa !168
-  br label %_ZNK4expr8get_sortEv.exit191
-
-5:                                                ; preds = %_ZL14mark_array_refI4exprEvR8ast_markjPKPT_.exit186
-  %6 = load ptr, ptr %i.go, align 8, !tbaa !190
   br label %_ZNK4expr8get_sortEv.exit191
 
 bb.ag:                                            ; preds = %_ZL14mark_array_refI4exprEvR8ast_markjPKPT_.exit186
   %i.ih = getelementptr inbounds nuw i8, ptr %i.cq, i64 32
-  %7 = load ptr, ptr %i.ih, align 8, !tbaa !182
   br label %_ZNK4expr8get_sortEv.exit191
 
 bb.ah:                                            ; preds = %_ZL14mark_array_refI4exprEvR8ast_markjPKPT_.exit186
@@ -396,10 +390,14 @@ bb.ah:                                            ; preds = %_ZL14mark_array_ref
 
 .noexc189:                                        ; preds = %bb.ah
   invoke void @_Z18invoke_exit_actionj(i32 noundef 114)
-          to label %_ZNK4expr8get_sortEv.exit191 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %unreachable255 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
-_ZNK4expr8get_sortEv.exit191:                     ; preds = %bb.ag, %5, %bb.af, %.noexc189
-  %.0.i188 = phi ptr [ %7, %bb.ag ], [ %4, %bb.af ], [ %6, %5 ], [ null, %.noexc189 ] ; 2 uses
+unreachable255:                                   ; preds = %.noexc189
+  unreachable
+
+_ZNK4expr8get_sortEv.exit191:                     ; preds = %_ZL14mark_array_refI4exprEvR8ast_markjPKPT_.exit186, %bb.ag, %bb.af
+  %.0.i188.in = phi ptr [ %i.ih, %bb.ag ], [ %i.ig, %bb.af ], [ %i.go, %_ZL14mark_array_refI4exprEvR8ast_markjPKPT_.exit186 ]
+  %.0.i188 = load ptr, ptr %.0.i188.in, align 8, !tbaa !192 ; 2 uses
   %i.ii = getelementptr inbounds nuw i8, ptr %.0.i188, i64 4
   %i.ij = load i32, ptr %i.ii, align 4
   %i.ik = and i32 %i.ij, 65535
@@ -802,7 +800,7 @@ bb.cm:                                            ; preds = %bb.cl
 _ZN8reslimitD2Ev.exit:                            ; preds = %_ZN6vectorIP8reslimitLb0EjED2Ev.exit.i, %bb.cl
   ret void
 
-.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.n, %.lr.ph329, %.lr.ph.i152, %.lr.ph.i131, %_ZNK9parameter7get_astEv.exit.i104, %_ZNK9parameter7get_astEv.exit.i, %.lr.ph.i110, %.lr.ph.i181, %.lr.ph.i172, %bb.ax, %bb.ap, %_ZN8obj_markI4decl10bit_vectorN8ast_mark9decl2uintEE4markEPKS0_b.exit.sink.split.i193, %.noexc189, %bb.ah, %_ZN8obj_markI4decl10bit_vectorN8ast_mark9decl2uintEE4markEPKS0_b.exit.sink.split.i159, %_ZN8obj_markI4decl10bit_vectorN8ast_mark9decl2uintEE4markEPKS0_b.exit.sink.split.i139, %_ZN8obj_markI4decl10bit_vectorN8ast_mark9decl2uintEE4markEPKS0_b.exit.sink.split.i118, %_ZN8obj_markI4decl10bit_vectorN8ast_mark9decl2uintEE4markEPKS0_b.exit.sink.split.i, %bb.l, %bb.bl, %bb.bk, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit, %bb.bj, %bb.bi, %bb.k, %bb.i, %bb.g, %bb.e, %bb.c
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.n, %.lr.ph329, %.lr.ph.i152, %.lr.ph.i131, %_ZNK9parameter7get_astEv.exit.i104, %_ZNK9parameter7get_astEv.exit.i, %.lr.ph.i110, %.lr.ph.i181, %.lr.ph.i172, %bb.ax, %bb.ap, %_ZN8obj_markI4decl10bit_vectorN8ast_mark9decl2uintEE4markEPKS0_b.exit.sink.split.i193, %_ZN8obj_markI4decl10bit_vectorN8ast_mark9decl2uintEE4markEPKS0_b.exit.sink.split.i159, %_ZN8obj_markI4decl10bit_vectorN8ast_mark9decl2uintEE4markEPKS0_b.exit.sink.split.i139, %_ZN8obj_markI4decl10bit_vectorN8ast_mark9decl2uintEE4markEPKS0_b.exit.sink.split.i118, %_ZN8obj_markI4decl10bit_vectorN8ast_mark9decl2uintEE4markEPKS0_b.exit.sink.split.i, %bb.l, %bb.bl, %bb.bk, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit, %bb.bj, %bb.bi, %.noexc189, %bb.ah, %bb.k, %bb.i, %bb.g, %bb.e, %bb.c
   %lpad.loopexit.split-lp576 = landingpad { ptr, i32 }
           catch ptr null
   br label %.body

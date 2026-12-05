@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.f
   %i.af = or disjoint i32 %.060253, 1
   %i.ag = zext i32 %i.af to i64
-  %i.ah = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %i.ag ; 17 uses
+  %i.ah = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %i.ag ; 11 uses
   %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !70
   %i.aj = invoke noundef i32 @_ZN16OpenColorIO_v2_58Platform10StrcasecmpEPKcS2_(ptr noundef nonnull @_ZN16OpenColorIO_v2_5L21TAG_DYN_PROP_EXPOSUREE, ptr noundef %i.ai)
           to label %bb.h unwind label %bb.es
@@ -215,27 +215,30 @@ bb.h:                                             ; preds = %bb.g
   br i1 %i.ak, label %bb.i, label %bb.ad
 
 bb.i:                                             ; preds = %bb.h
-  %i.al = load ptr, ptr %2, align 16, !tbaa !102  ; 3 uses
+  %i.al = load ptr, ptr %2, align 16, !tbaa !102  ; 4 uses
   %i.am = icmp eq ptr %i.al, null
   br i1 %i.am, label %.thread, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %i.an = call ptr @__dynamic_cast(ptr nonnull %i.al, ptr nonnull @_ZTIN16OpenColorIO_v2_521XmlReaderContainerEltE, ptr nonnull @_ZTIN16OpenColorIO_v2_528CTFReaderExposureContrastEltE, i64 0) #31 ; 2 uses
+  %i.an = call ptr @__dynamic_cast(ptr nonnull %i.al, ptr nonnull @_ZTIN16OpenColorIO_v2_521XmlReaderContainerEltE, ptr nonnull @_ZTIN16OpenColorIO_v2_528CTFReaderExposureContrastEltE, i64 0) #31 ; 3 uses
   %.not79 = icmp eq ptr %i.an, null
   br i1 %.not79, label %.thread, label %bb.k
 
-.thread:                                          ; preds = %bb.i, %bb.j
+.thread:                                          ; preds = %bb.j, %bb.i, %bb.er, %bb.eq, %bb.du, %bb.dt, %bb.cx, %bb.cw, %bb.ca, %bb.bz, %bb.bd, %bb.bc, %bb.ag, %bb.af
+  %.lcssa.sink = phi ptr [ %i.ld, %bb.du ], [ %i.ja, %bb.cx ], [ %i.gx, %bb.ca ], [ %i.eu, %bb.bd ], [ %i.cr, %bb.ag ], [ %i.ng, %bb.er ], [ %i.cr, %bb.af ], [ %i.eu, %bb.bc ], [ %i.gx, %bb.bz ], [ %i.ja, %bb.cw ], [ %i.ld, %bb.dt ], [ %i.ng, %bb.eq ], [ %i.al, %bb.i ], [ %i.al, %bb.j ]
   %i.ao = load ptr, ptr %i.ah, align 8, !tbaa !70
-  %i.ap = getelementptr inbounds nuw i8, ptr %i.al, i64 8
+  %i.ap = getelementptr inbounds nuw i8, ptr %.lcssa.sink, i64 8
   %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !74
   invoke fastcc void @_ZN16OpenColorIO_v2_512_GLOBAL__N_16ThrowMIA20_cJPKcS4_S4_S4_EEEvRKNS_16XmlReaderElementERKT_DpT0_(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef %i.ao, ptr noundef nonnull @.str.76, ptr noundef %i.aq)
-          to label %bb.k unwind label %bb.es
+          to label %.thread.cont unwind label %bb.es
 
-bb.k:                                             ; preds = %.thread, %bb.j
-  %6 = phi ptr [ null, %.thread ], [ %i.an, %bb.j ] ; 2 uses
-  %i.ar = getelementptr inbounds nuw i8, ptr %6, i64 104
+.thread.cont:                                     ; preds = %.thread
+  unreachable
+
+bb.k:                                             ; preds = %bb.j
+  %i.ar = getelementptr inbounds nuw i8, ptr %i.an, i64 104
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !200, !noalias !798 ; 2 uses
-  %i.at = getelementptr inbounds nuw i8, ptr %6, i64 112
+  %i.at = getelementptr inbounds nuw i8, ptr %i.an, i64 112
   %i.au = load ptr, ptr %i.at, align 8, !tbaa !61, !noalias !798 ; 9 uses
   %.not.i.i.i.i82 = icmp eq ptr %i.au, null       ; 2 uses
   br i1 %.not.i.i.i.i82, label %_ZNK16OpenColorIO_v2_528CTFReaderExposureContrastElt19getExposureContrastEv.exit, label %bb.l
@@ -387,27 +390,19 @@ bb.ae:                                            ; preds = %bb.ad
   br i1 %i.cq, label %bb.af, label %bb.ba
 
 bb.af:                                            ; preds = %bb.ae
-  %i.cr = load ptr, ptr %2, align 16, !tbaa !102  ; 3 uses
+  %i.cr = load ptr, ptr %2, align 16, !tbaa !102  ; 4 uses
   %i.cs = icmp eq ptr %i.cr, null
-  br i1 %i.cs, label %.thread229, label %bb.ag
+  br i1 %i.cs, label %.thread, label %bb.ag
 
 bb.ag:                                            ; preds = %bb.af
-  %i.ct = call ptr @__dynamic_cast(ptr nonnull %i.cr, ptr nonnull @_ZTIN16OpenColorIO_v2_521XmlReaderContainerEltE, ptr nonnull @_ZTIN16OpenColorIO_v2_528CTFReaderExposureContrastEltE, i64 0) #31 ; 2 uses
+  %i.ct = call ptr @__dynamic_cast(ptr nonnull %i.cr, ptr nonnull @_ZTIN16OpenColorIO_v2_521XmlReaderContainerEltE, ptr nonnull @_ZTIN16OpenColorIO_v2_528CTFReaderExposureContrastEltE, i64 0) #31 ; 3 uses
   %.not78 = icmp eq ptr %i.ct, null
-  br i1 %.not78, label %.thread229, label %bb.ah
+  br i1 %.not78, label %.thread, label %bb.ah
 
-.thread229:                                       ; preds = %bb.af, %bb.ag
-  %7 = load ptr, ptr %i.ah, align 8, !tbaa !70
-  %8 = getelementptr inbounds nuw i8, ptr %i.cr, i64 8
-  %9 = load ptr, ptr %8, align 8, !tbaa !74
-  invoke fastcc void @_ZN16OpenColorIO_v2_512_GLOBAL__N_16ThrowMIA20_cJPKcS4_S4_S4_EEEvRKNS_16XmlReaderElementERKT_DpT0_(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef %7, ptr noundef nonnull @.str.76, ptr noundef %9)
-          to label %bb.ah unwind label %bb.es
-
-bb.ah:                                            ; preds = %.thread229, %bb.ag
-  %10 = phi ptr [ null, %.thread229 ], [ %i.ct, %bb.ag ] ; 2 uses
-  %i.cu = getelementptr inbounds nuw i8, ptr %10, i64 104
+bb.ah:                                            ; preds = %bb.ag
+  %i.cu = getelementptr inbounds nuw i8, ptr %i.ct, i64 104
   %i.cv = load ptr, ptr %i.cu, align 8, !tbaa !200, !noalias !804 ; 2 uses
-  %i.cw = getelementptr inbounds nuw i8, ptr %10, i64 112
+  %i.cw = getelementptr inbounds nuw i8, ptr %i.ct, i64 112
   %i.cx = load ptr, ptr %i.cw, align 8, !tbaa !61, !noalias !804 ; 9 uses
   %.not.i.i.i.i90 = icmp eq ptr %i.cx, null       ; 2 uses
   br i1 %.not.i.i.i.i90, label %_ZNK16OpenColorIO_v2_528CTFReaderExposureContrastElt19getExposureContrastEv.exit92, label %bb.ai
@@ -559,27 +554,19 @@ bb.bb:                                            ; preds = %bb.ba
   br i1 %i.et, label %bb.bc, label %bb.bx
 
 bb.bc:                                            ; preds = %bb.bb
-  %i.eu = load ptr, ptr %2, align 16, !tbaa !102  ; 3 uses
+  %i.eu = load ptr, ptr %2, align 16, !tbaa !102  ; 4 uses
   %i.ev = icmp eq ptr %i.eu, null
-  br i1 %i.ev, label %.thread231, label %bb.bd
+  br i1 %i.ev, label %.thread, label %bb.bd
 
 bb.bd:                                            ; preds = %bb.bc
-  %i.ew = call ptr @__dynamic_cast(ptr nonnull %i.eu, ptr nonnull @_ZTIN16OpenColorIO_v2_521XmlReaderContainerEltE, ptr nonnull @_ZTIN16OpenColorIO_v2_528CTFReaderExposureContrastEltE, i64 0) #31 ; 2 uses
+  %i.ew = call ptr @__dynamic_cast(ptr nonnull %i.eu, ptr nonnull @_ZTIN16OpenColorIO_v2_521XmlReaderContainerEltE, ptr nonnull @_ZTIN16OpenColorIO_v2_528CTFReaderExposureContrastEltE, i64 0) #31 ; 3 uses
   %.not77 = icmp eq ptr %i.ew, null
-  br i1 %.not77, label %.thread231, label %bb.be
+  br i1 %.not77, label %.thread, label %bb.be
 
-.thread231:                                       ; preds = %bb.bc, %bb.bd
-  %11 = load ptr, ptr %i.ah, align 8, !tbaa !70
-  %12 = getelementptr inbounds nuw i8, ptr %i.eu, i64 8
-  %13 = load ptr, ptr %12, align 8, !tbaa !74
-  invoke fastcc void @_ZN16OpenColorIO_v2_512_GLOBAL__N_16ThrowMIA20_cJPKcS4_S4_S4_EEEvRKNS_16XmlReaderElementERKT_DpT0_(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef %11, ptr noundef nonnull @.str.76, ptr noundef %13)
-          to label %bb.be unwind label %bb.es
-
-bb.be:                                            ; preds = %.thread231, %bb.bd
-  %14 = phi ptr [ null, %.thread231 ], [ %i.ew, %bb.bd ] ; 2 uses
-  %i.ex = getelementptr inbounds nuw i8, ptr %14, i64 104
+bb.be:                                            ; preds = %bb.bd
+  %i.ex = getelementptr inbounds nuw i8, ptr %i.ew, i64 104
   %i.ey = load ptr, ptr %i.ex, align 8, !tbaa !200, !noalias !806 ; 2 uses
-  %i.ez = getelementptr inbounds nuw i8, ptr %14, i64 112
+  %i.ez = getelementptr inbounds nuw i8, ptr %i.ew, i64 112
   %i.fa = load ptr, ptr %i.ez, align 8, !tbaa !61, !noalias !806 ; 9 uses
   %.not.i.i.i.i105 = icmp eq ptr %i.fa, null      ; 2 uses
   br i1 %.not.i.i.i.i105, label %_ZNK16OpenColorIO_v2_528CTFReaderExposureContrastElt19getExposureContrastEv.exit107, label %bb.bf
@@ -731,27 +718,19 @@ bb.by:                                            ; preds = %bb.bx
   br i1 %i.gw, label %bb.bz, label %bb.cu
 
 bb.bz:                                            ; preds = %bb.by
-  %i.gx = load ptr, ptr %2, align 16, !tbaa !102  ; 3 uses
+  %i.gx = load ptr, ptr %2, align 16, !tbaa !102  ; 4 uses
   %i.gy = icmp eq ptr %i.gx, null
-  br i1 %i.gy, label %.thread233, label %bb.ca
+  br i1 %i.gy, label %.thread, label %bb.ca
 
 bb.ca:                                            ; preds = %bb.bz
-  %i.gz = call ptr @__dynamic_cast(ptr nonnull %i.gx, ptr nonnull @_ZTIN16OpenColorIO_v2_521XmlReaderContainerEltE, ptr nonnull @_ZTIN16OpenColorIO_v2_526CTFReaderGradingPrimaryEltE, i64 0) #31 ; 2 uses
+  %i.gz = call ptr @__dynamic_cast(ptr nonnull %i.gx, ptr nonnull @_ZTIN16OpenColorIO_v2_521XmlReaderContainerEltE, ptr nonnull @_ZTIN16OpenColorIO_v2_526CTFReaderGradingPrimaryEltE, i64 0) #31 ; 3 uses
   %.not76 = icmp eq ptr %i.gz, null
-  br i1 %.not76, label %.thread233, label %bb.cb
+  br i1 %.not76, label %.thread, label %bb.cb
 
-.thread233:                                       ; preds = %bb.bz, %bb.ca
-  %15 = load ptr, ptr %i.ah, align 8, !tbaa !70
-  %16 = getelementptr inbounds nuw i8, ptr %i.gx, i64 8
-  %17 = load ptr, ptr %16, align 8, !tbaa !74
-  invoke fastcc void @_ZN16OpenColorIO_v2_512_GLOBAL__N_16ThrowMIA20_cJPKcS4_S4_S4_EEEvRKNS_16XmlReaderElementERKT_DpT0_(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef %15, ptr noundef nonnull @.str.76, ptr noundef %17)
-          to label %bb.cb unwind label %bb.es
-
-bb.cb:                                            ; preds = %.thread233, %bb.ca
-  %18 = phi ptr [ null, %.thread233 ], [ %i.gz, %bb.ca ] ; 2 uses
-  %i.ha = getelementptr inbounds nuw i8, ptr %18, i64 376
+bb.cb:                                            ; preds = %bb.ca
+  %i.ha = getelementptr inbounds nuw i8, ptr %i.gz, i64 376
   %i.hb = load ptr, ptr %i.ha, align 8, !tbaa !206 ; 2 uses
-  %i.hc = getelementptr inbounds nuw i8, ptr %18, i64 384
+  %i.hc = getelementptr inbounds nuw i8, ptr %i.gz, i64 384
   %i.hd = load ptr, ptr %i.hc, align 8, !tbaa !61 ; 9 uses
   %.not.i.i.i120 = icmp eq ptr %i.hd, null        ; 2 uses
   br i1 %.not.i.i.i120, label %_ZNSt10shared_ptrIN16OpenColorIO_v2_520GradingPrimaryOpDataEEC2ERKS2_.exit, label %bb.cc
@@ -903,27 +882,19 @@ bb.cv:                                            ; preds = %bb.cu
   br i1 %i.iz, label %bb.cw, label %bb.dr
 
 bb.cw:                                            ; preds = %bb.cv
-  %i.ja = load ptr, ptr %2, align 16, !tbaa !102  ; 3 uses
+  %i.ja = load ptr, ptr %2, align 16, !tbaa !102  ; 4 uses
   %i.jb = icmp eq ptr %i.ja, null
-  br i1 %i.jb, label %.thread235, label %bb.cx
+  br i1 %i.jb, label %.thread, label %bb.cx
 
 bb.cx:                                            ; preds = %bb.cw
-  %i.jc = call ptr @__dynamic_cast(ptr nonnull %i.ja, ptr nonnull @_ZTIN16OpenColorIO_v2_521XmlReaderContainerEltE, ptr nonnull @_ZTIN16OpenColorIO_v2_527CTFReaderGradingRGBCurveEltE, i64 0) #31 ; 2 uses
+  %i.jc = call ptr @__dynamic_cast(ptr nonnull %i.ja, ptr nonnull @_ZTIN16OpenColorIO_v2_521XmlReaderContainerEltE, ptr nonnull @_ZTIN16OpenColorIO_v2_527CTFReaderGradingRGBCurveEltE, i64 0) #31 ; 3 uses
   %.not75 = icmp eq ptr %i.jc, null
-  br i1 %.not75, label %.thread235, label %bb.cy
+  br i1 %.not75, label %.thread, label %bb.cy
 
-.thread235:                                       ; preds = %bb.cw, %bb.cx
-  %19 = load ptr, ptr %i.ah, align 8, !tbaa !70
-  %20 = getelementptr inbounds nuw i8, ptr %i.ja, i64 8
-  %21 = load ptr, ptr %20, align 8, !tbaa !74
-  invoke fastcc void @_ZN16OpenColorIO_v2_512_GLOBAL__N_16ThrowMIA20_cJPKcS4_S4_S4_EEEvRKNS_16XmlReaderElementERKT_DpT0_(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef %19, ptr noundef nonnull @.str.76, ptr noundef %21)
-          to label %bb.cy unwind label %bb.es
-
-bb.cy:                                            ; preds = %.thread235, %bb.cx
-  %22 = phi ptr [ null, %.thread235 ], [ %i.jc, %bb.cx ] ; 2 uses
-  %i.jd = getelementptr inbounds nuw i8, ptr %22, i64 120
+bb.cy:                                            ; preds = %bb.cx
+  %i.jd = getelementptr inbounds nuw i8, ptr %i.jc, i64 120
   %i.je = load ptr, ptr %i.jd, align 8, !tbaa !212 ; 2 uses
-  %i.jf = getelementptr inbounds nuw i8, ptr %22, i64 128
+  %i.jf = getelementptr inbounds nuw i8, ptr %i.jc, i64 128
   %i.jg = load ptr, ptr %i.jf, align 8, !tbaa !61 ; 9 uses
   %.not.i.i.i132 = icmp eq ptr %i.jg, null        ; 2 uses
   br i1 %.not.i.i.i132, label %_ZNSt10shared_ptrIN16OpenColorIO_v2_521GradingRGBCurveOpDataEEC2ERKS2_.exit, label %bb.cz
@@ -1075,27 +1046,19 @@ bb.ds:                                            ; preds = %bb.dr
   br i1 %i.lc, label %bb.dt, label %bb.eo
 
 bb.dt:                                            ; preds = %bb.ds
-  %i.ld = load ptr, ptr %2, align 16, !tbaa !102  ; 3 uses
+  %i.ld = load ptr, ptr %2, align 16, !tbaa !102  ; 4 uses
   %i.le = icmp eq ptr %i.ld, null
-  br i1 %i.le, label %.thread237, label %bb.du
+  br i1 %i.le, label %.thread, label %bb.du
 
 bb.du:                                            ; preds = %bb.dt
-  %i.lf = call ptr @__dynamic_cast(ptr nonnull %i.ld, ptr nonnull @_ZTIN16OpenColorIO_v2_521XmlReaderContainerEltE, ptr nonnull @_ZTIN16OpenColorIO_v2_527CTFReaderGradingHueCurveEltE, i64 0) #31 ; 2 uses
+  %i.lf = call ptr @__dynamic_cast(ptr nonnull %i.ld, ptr nonnull @_ZTIN16OpenColorIO_v2_521XmlReaderContainerEltE, ptr nonnull @_ZTIN16OpenColorIO_v2_527CTFReaderGradingHueCurveEltE, i64 0) #31 ; 3 uses
   %.not74 = icmp eq ptr %i.lf, null
-  br i1 %.not74, label %.thread237, label %bb.dv
+  br i1 %.not74, label %.thread, label %bb.dv
 
-.thread237:                                       ; preds = %bb.dt, %bb.du
-  %23 = load ptr, ptr %i.ah, align 8, !tbaa !70
-  %24 = getelementptr inbounds nuw i8, ptr %i.ld, i64 8
-  %25 = load ptr, ptr %24, align 8, !tbaa !74
-  invoke fastcc void @_ZN16OpenColorIO_v2_512_GLOBAL__N_16ThrowMIA20_cJPKcS4_S4_S4_EEEvRKNS_16XmlReaderElementERKT_DpT0_(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef %23, ptr noundef nonnull @.str.76, ptr noundef %25)
-          to label %bb.dv unwind label %bb.es
-
-bb.dv:                                            ; preds = %.thread237, %bb.du
-  %26 = phi ptr [ null, %.thread237 ], [ %i.lf, %bb.du ] ; 2 uses
-  %i.lg = getelementptr inbounds nuw i8, ptr %26, i64 120
+bb.dv:                                            ; preds = %bb.du
+  %i.lg = getelementptr inbounds nuw i8, ptr %i.lf, i64 120
   %i.lh = load ptr, ptr %i.lg, align 8, !tbaa !218 ; 2 uses
-  %i.li = getelementptr inbounds nuw i8, ptr %26, i64 128
+  %i.li = getelementptr inbounds nuw i8, ptr %i.lf, i64 128
   %i.lj = load ptr, ptr %i.li, align 8, !tbaa !61 ; 9 uses
   %.not.i.i.i144 = icmp eq ptr %i.lj, null        ; 2 uses
   br i1 %.not.i.i.i144, label %_ZNSt10shared_ptrIN16OpenColorIO_v2_521GradingHueCurveOpDataEEC2ERKS2_.exit, label %bb.dw
@@ -1247,32 +1210,24 @@ bb.ep:                                            ; preds = %bb.eo
   br i1 %i.nf, label %bb.eq, label %bb.fm
 
 bb.eq:                                            ; preds = %bb.ep
-  %i.ng = load ptr, ptr %2, align 16, !tbaa !102  ; 3 uses
+  %i.ng = load ptr, ptr %2, align 16, !tbaa !102  ; 4 uses
   %i.nh = icmp eq ptr %i.ng, null
-  br i1 %i.nh, label %.thread239, label %bb.er
+  br i1 %i.nh, label %.thread, label %bb.er
 
 bb.er:                                            ; preds = %bb.eq
-  %i.ni = call ptr @__dynamic_cast(ptr nonnull %i.ng, ptr nonnull @_ZTIN16OpenColorIO_v2_521XmlReaderContainerEltE, ptr nonnull @_ZTIN16OpenColorIO_v2_523CTFReaderGradingToneEltE, i64 0) #31 ; 2 uses
+  %i.ni = call ptr @__dynamic_cast(ptr nonnull %i.ng, ptr nonnull @_ZTIN16OpenColorIO_v2_521XmlReaderContainerEltE, ptr nonnull @_ZTIN16OpenColorIO_v2_523CTFReaderGradingToneEltE, i64 0) #31 ; 3 uses
   %.not73 = icmp eq ptr %i.ni, null
-  br i1 %.not73, label %.thread239, label %bb.et
+  br i1 %.not73, label %.thread, label %bb.et
 
-.thread239:                                       ; preds = %bb.eq, %bb.er
-  %27 = load ptr, ptr %i.ah, align 8, !tbaa !70
-  %28 = getelementptr inbounds nuw i8, ptr %i.ng, i64 8
-  %29 = load ptr, ptr %28, align 8, !tbaa !74
-  invoke fastcc void @_ZN16OpenColorIO_v2_512_GLOBAL__N_16ThrowMIA20_cJPKcS4_S4_S4_EEEvRKNS_16XmlReaderElementERKT_DpT0_(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef %27, ptr noundef nonnull @.str.76, ptr noundef %29)
-          to label %bb.et unwind label %bb.es
-
-bb.es:                                            ; preds = %.thread, %.thread229, %.thread231, %.thread233, %.thread235, %.thread237, %.thread239, %bb.gj, %bb.e, %bb.g, %bb.ad, %bb.ba, %bb.bx, %bb.cu, %bb.dr, %bb.eo, %bb.fm
+bb.es:                                            ; preds = %bb.gj, %bb.e, %bb.g, %bb.ad, %bb.ba, %bb.bx, %bb.cu, %bb.dr, %bb.eo, %bb.fm, %.thread
   %i.nj = landingpad { ptr, i32 }
           cleanup
   br label %bb.gq
 
-bb.et:                                            ; preds = %.thread239, %bb.er
-  %30 = phi ptr [ null, %.thread239 ], [ %i.ni, %bb.er ] ; 2 uses
-  %i.nk = getelementptr inbounds nuw i8, ptr %30, i64 104
+bb.et:                                            ; preds = %bb.er
+  %i.nk = getelementptr inbounds nuw i8, ptr %i.ni, i64 104
   %i.nl = load ptr, ptr %i.nk, align 8, !tbaa !224 ; 2 uses
-  %i.nm = getelementptr inbounds nuw i8, ptr %30, i64 112
+  %i.nm = getelementptr inbounds nuw i8, ptr %i.ni, i64 112
   %i.nn = load ptr, ptr %i.nm, align 8, !tbaa !61 ; 9 uses
   %.not.i.i.i156 = icmp eq ptr %i.nn, null        ; 2 uses
   br i1 %.not.i.i.i156, label %_ZNSt10shared_ptrIN16OpenColorIO_v2_517GradingToneOpDataEEC2ERKS2_.exit, label %bb.eu
@@ -1675,7 +1630,7 @@ _ZNSt12__shared_ptrIN16OpenColorIO_v2_521XmlReaderContainerEltELN9__gnu_cxx12_Lo
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #31
   ret void
 
-bb.gq:                                            ; preds = %bb.gi, %bb.es
+bb.gq:                                            ; preds = %bb.es, %bb.gi
   %.pn80 = phi { ptr, i32 } [ %.pn.pn.pn.pn, %bb.gi ], [ %i.nj, %bb.es ]
   call void @_ZNSt12__shared_ptrIN16OpenColorIO_v2_521XmlReaderContainerEltELN9__gnu_cxx12_Lock_policyE2EED2Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %2) #31
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #31
