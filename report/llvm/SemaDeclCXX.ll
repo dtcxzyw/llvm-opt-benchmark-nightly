@@ -205,7 +205,7 @@ _ZN5clang13CXXMethodDecl9getParentEv.exit151:     ; preds = %bb.ab, %bb.ac
 bb.ad:                                            ; preds = %_ZN5clang13CXXMethodDecl9getParentEv.exit151
   %i.gt = tail call noundef i32 @_ZNK5clang13CXXRecordDecl12getNumVBasesEv(ptr noundef nonnull align 8 dereferenceable(144) %i.n)
   %.not97 = icmp eq i32 %i.gt, 0
-  br i1 %.not97, label %bb.af, label %bb.ae
+  br i1 %.not97, label %19, label %bb.ae
 
 bb.ae:                                            ; preds = %bb.ad
   %i.gu = tail call noundef ptr @_ZN5clang13CXXRecordDecl12vbases_beginEv(ptr noundef nonnull align 8 dereferenceable(144) %i.n)
@@ -222,32 +222,32 @@ bb.ae:                                            ; preds = %bb.ad
   call void @llvm.lifetime.end.p0(ptr nonnull %17) #26
   br label %.critedge99
 
-bb.af:                                            ; preds = %bb.ad
-  %19 = tail call { ptr, ptr } @_ZNK5clang13CXXRecordDecl7methodsEv(ptr noundef nonnull align 8 dereferenceable(144) %i.n) ; 2 uses
-  %20 = extractvalue { ptr, ptr } %19, 0          ; 5 uses
-  %21 = extractvalue { ptr, ptr } %19, 1          ; 2 uses
-  %.not187202 = icmp ne ptr %20, %21
-  tail call void @llvm.assume(i1 %.not187202)
-  %i.gy = load ptr, ptr %20, align 8, !tbaa !1195
+19:                                               ; preds = %bb.ad
+  %20 = tail call { ptr, ptr } @_ZNK5clang13CXXRecordDecl7methodsEv(ptr noundef nonnull align 8 dereferenceable(144) %i.n) ; 2 uses
+  %21 = extractvalue { ptr, ptr } %20, 0          ; 2 uses
+  %22 = extractvalue { ptr, ptr } %20, 1          ; 2 uses
+  %.not186 = icmp eq ptr %21, %22
+  br i1 %.not186, label %.critedge99, label %bb.af
+
+bb.af:                                            ; preds = %19, %_ZN5clang11DeclContext22specific_decl_iteratorINS_13CXXMethodDeclEEppEv.exit
+  %.sroa.0158.0184 = phi ptr [ %.sroa.0158.2, %_ZN5clang11DeclContext22specific_decl_iteratorINS_13CXXMethodDeclEEppEv.exit ], [ %21, %19 ] ; 4 uses
+  %i.gy = load ptr, ptr %.sroa.0158.0184, align 8, !tbaa !1195
   %i.gz = getelementptr inbounds nuw i8, ptr %i.gy, i64 32
   %i.ha = load ptr, ptr %i.gz, align 8
-  %i.hb = tail call noundef ptr %i.ha(ptr noundef nonnull align 8 dereferenceable(168) %20) #26, !inline_history !1489 ; 2 uses
+  %i.hb = tail call noundef ptr %i.ha(ptr noundef nonnull align 8 dereferenceable(168) %.sroa.0158.0184) #26, !inline_history !1489 ; 2 uses
   %i.hc = getelementptr inbounds nuw i8, ptr %i.hb, i64 80
   %i.hd = load i32, ptr %i.hc, align 8
   %i.he = and i32 %i.hd, 786432
   %or.cond.not.i203 = icmp eq i32 %i.he, 0
   br i1 %or.cond.not.i203, label %_ZNK5clang13CXXMethodDecl9isVirtualEv.exit, label %_ZNK5clang13CXXMethodDecl9isVirtualEv.exit.thread
 
-_ZNK5clang13CXXMethodDecl9isVirtualEv.exit:       ; preds = %bb.af, %_ZN5clang11DeclContext22specific_decl_iteratorINS_13CXXMethodDeclEEppEv.exit
-  %22 = phi ptr [ %26, %_ZN5clang11DeclContext22specific_decl_iteratorINS_13CXXMethodDeclEEppEv.exit ], [ %i.hb, %bb.af ]
-  %.sroa.0158.2.sink204 = phi ptr [ %.sroa.0158.2, %_ZN5clang11DeclContext22specific_decl_iteratorINS_13CXXMethodDeclEEppEv.exit ], [ %20, %bb.af ] ; 2 uses
-  %i.hf = tail call noundef i32 @_ZNK5clang13CXXMethodDecl23size_overridden_methodsEv(ptr noundef nonnull align 8 dereferenceable(168) %22) #26
+_ZNK5clang13CXXMethodDecl9isVirtualEv.exit:       ; preds = %bb.af
+  %i.hf = tail call noundef i32 @_ZNK5clang13CXXMethodDecl23size_overridden_methodsEv(ptr noundef nonnull align 8 dereferenceable(168) %i.hb) #26
   %.not179 = icmp eq i32 %i.hf, 0
   br i1 %.not179, label %.critedge105, label %_ZNK5clang13CXXMethodDecl9isVirtualEv.exit.thread
 
-_ZNK5clang13CXXMethodDecl9isVirtualEv.exit.thread: ; preds = %_ZNK5clang13CXXMethodDecl9isVirtualEv.exit, %_ZN5clang11DeclContext22specific_decl_iteratorINS_13CXXMethodDeclEEppEv.exit, %bb.af
-  %.sroa.0158.2.sink.lcssa = phi ptr [ %20, %bb.af ], [ %.sroa.0158.2.sink204, %_ZNK5clang13CXXMethodDecl9isVirtualEv.exit ], [ %.sroa.0158.2, %_ZN5clang11DeclContext22specific_decl_iteratorINS_13CXXMethodDeclEEppEv.exit ]
-  %i.hg = tail call i32 @_ZNK5clang14DeclaratorDecl16getOuterLocStartEv(ptr noundef nonnull align 8 dereferenceable(68) %.sroa.0158.2.sink.lcssa) #26
+_ZNK5clang13CXXMethodDecl9isVirtualEv.exit.thread: ; preds = %bb.af, %_ZNK5clang13CXXMethodDecl9isVirtualEv.exit
+  %i.hg = tail call i32 @_ZNK5clang14DeclaratorDecl16getOuterLocStartEv(ptr noundef nonnull align 8 dereferenceable(68) %.sroa.0158.0184) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #26
   %i.hh = getelementptr inbounds nuw i8, ptr %0, i64 8
   call void @_ZN5clang8SemaBase4DiagENS_14SourceLocationEj(ptr dead_on_unwind nonnull writable sret(%"class.clang::SemaBase::SemaDiagnosticBuilder") align 8 %18, ptr noundef nonnull align 8 dereferenceable(8) %i.hh, i32 %i.hg, i32 noundef 6304) #26
@@ -261,7 +261,7 @@ _ZNK5clang13CXXMethodDecl9isVirtualEv.exit.thread: ; preds = %_ZNK5clang13CXXMet
   br label %.critedge99
 
 .critedge105:                                     ; preds = %_ZNK5clang13CXXMethodDecl9isVirtualEv.exit
-  %i.hk = getelementptr inbounds nuw i8, ptr %.sroa.0158.2.sink204, i64 8
+  %i.hk = getelementptr inbounds nuw i8, ptr %.sroa.0158.0184, i64 8
   %.0.copyload.i.i.i.i.i.i156 = load i64, ptr %i.hk, align 8
   %i.hl = and i64 %.0.copyload.i.i.i.i.i.i156, -8 ; 2 uses
   %i.hm = inttoptr i64 %i.hl to ptr               ; 2 uses
@@ -285,21 +285,12 @@ bb.ag:                                            ; preds = %.lr.ph.i.i
   br i1 %.not.i.i157, label %_ZN5clang11DeclContext22specific_decl_iteratorINS_13CXXMethodDeclEEppEv.exit, label %.lr.ph.i.i, !llvm.loop !31
 
 _ZN5clang11DeclContext22specific_decl_iteratorINS_13CXXMethodDeclEEppEv.exit: ; preds = %.lr.ph.i.i, %bb.ag, %.critedge105
-  %.sroa.0158.2 = phi ptr [ %i.hm, %.critedge105 ], [ %i.ht, %bb.ag ], [ %.sroa.0158.1, %.lr.ph.i.i ] ; 5 uses
-  %.not187 = icmp ne ptr %.sroa.0158.2, %21
-  tail call void @llvm.assume(i1 %.not187)
-  %23 = load ptr, ptr %.sroa.0158.2, align 8, !tbaa !1195
-  %24 = getelementptr inbounds nuw i8, ptr %23, i64 32
-  %25 = load ptr, ptr %24, align 8
-  %26 = tail call noundef ptr %25(ptr noundef nonnull align 8 dereferenceable(168) %.sroa.0158.2) #26, !inline_history !1489 ; 2 uses
-  %27 = getelementptr inbounds nuw i8, ptr %26, i64 80
-  %28 = load i32, ptr %27, align 8
-  %29 = and i32 %28, 786432
-  %or.cond.not.i = icmp eq i32 %29, 0
-  br i1 %or.cond.not.i, label %_ZNK5clang13CXXMethodDecl9isVirtualEv.exit, label %_ZNK5clang13CXXMethodDecl9isVirtualEv.exit.thread
+  %.sroa.0158.2 = phi ptr [ %i.hm, %.critedge105 ], [ %i.ht, %bb.ag ], [ %.sroa.0158.1, %.lr.ph.i.i ] ; 2 uses
+  %or.cond.not.i = icmp eq ptr %.sroa.0158.2, %22
+  br i1 %or.cond.not.i, label %.critedge99, label %bb.af
 
-.critedge99:                                      ; preds = %_ZNK5clang16CXXBaseSpecifier7getTypeEv.exit, %bb.y, %_ZN5clang13CXXMethodDecl9getParentEv.exit151, %.critedge7, %bb.o, %bb.h, %.critedge, %bb.z, %.critedge103, %bb.s, %bb.t, %bb.p, %bb.q, %_ZNK5clang13CXXMethodDecl9isVirtualEv.exit.thread, %bb.ae
-  %.9 = phi i1 [ false, %.critedge ], [ false, %bb.p ], [ false, %.critedge103 ], [ false, %bb.ae ], [ false, %_ZNK5clang13CXXMethodDecl9isVirtualEv.exit.thread ], [ %.not176, %bb.y ], [ false, %.critedge7 ], [ false, %bb.s ], [ false, %bb.o ], [ false, %bb.h ], [ false, %bb.q ], [ false, %bb.t ], [ false, %bb.z ], [ %.not106, %_ZN5clang13CXXMethodDecl9getParentEv.exit151 ], [ false, %_ZNK5clang16CXXBaseSpecifier7getTypeEv.exit ]
+.critedge99:                                      ; preds = %_ZNK5clang16CXXBaseSpecifier7getTypeEv.exit, %_ZN5clang11DeclContext22specific_decl_iteratorINS_13CXXMethodDeclEEppEv.exit, %_ZNK5clang13CXXMethodDecl9isVirtualEv.exit.thread, %19, %bb.y, %_ZN5clang13CXXMethodDecl9getParentEv.exit151, %.critedge7, %bb.o, %bb.h, %.critedge, %bb.z, %.critedge103, %bb.s, %bb.t, %bb.p, %bb.q, %bb.ae
+  %.9 = phi i1 [ false, %.critedge ], [ false, %bb.p ], [ false, %.critedge103 ], [ false, %bb.ae ], [ false, %_ZNK5clang13CXXMethodDecl9isVirtualEv.exit.thread ], [ %.not176, %bb.y ], [ false, %.critedge7 ], [ false, %bb.s ], [ false, %bb.o ], [ false, %bb.h ], [ false, %bb.q ], [ false, %bb.t ], [ false, %bb.z ], [ %.not106, %_ZN5clang13CXXMethodDecl9getParentEv.exit151 ], [ false, %_ZN5clang11DeclContext22specific_decl_iteratorINS_13CXXMethodDeclEEppEv.exit ], [ false, %19 ], [ false, %_ZNK5clang16CXXBaseSpecifier7getTypeEv.exit ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #26
   ret i1 %.9
 }

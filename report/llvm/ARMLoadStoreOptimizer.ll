@@ -205,22 +205,27 @@ bb.n:                                             ; preds = %_ZN4llvm26MachineIn
   %i.fp = zext i24 %i.fo to i64                   ; 2 uses
   %i.fq = call noundef i32 @_ZNK4llvm12MachineInstr18getNumExplicitDefsEv(ptr noundef nonnull align 8 dereferenceable(80) %.sroa.0.1.i.i.i.i26) #25
   %i.fr = zext i32 %i.fq to i64                   ; 2 uses
-  %4 = getelementptr inbounds nuw [32 x i8], ptr %i.fm, i64 %i.fp
-  %.not2654.not.i = icmp samesign ne i64 %i.fr, %i.fp
-  call void @llvm.assume(i1 %.not2654.not.i)
-  %i.fs = getelementptr inbounds nuw [32 x i8], ptr %i.fm, i64 %i.fr ; 3 uses
-  %.sroa.034.0.copyload.i63 = load i32, ptr %i.fs, align 8, !tbaa !382 ; 2 uses
-  %5 = lshr i32 %.sroa.034.0.copyload.i63, 26
-  %6 = lshr i32 %.sroa.034.0.copyload.i63, 24
-  %.lobit.i.i64 = and i32 %6, 1
-  %7 = xor i32 %.lobit.i.i64, 1
-  %8 = and i32 %7, %5
-  %.not50.i65 = icmp eq i32 %8, 0
-  br i1 %.not50.i65, label %.critedge28.i, label %_ZN4llvm7BuildMIERNS_17MachineBasicBlockENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEERKNS_10MIMetadataERKNS_11MCInstrDescE.exit
+  %i.fs = getelementptr inbounds nuw [32 x i8], ptr %i.fm, i64 %i.fp
+  %.not50.i65 = icmp samesign eq i64 %i.fr, %i.fp
+  br i1 %.not50.i65, label %_ZN12_GLOBAL__N_115ARMLoadStoreOpt12CombineMovBxERN4llvm17MachineBasicBlockE.exit, label %.lr.ph.preheader.i
 
-_ZN4llvm7BuildMIERNS_17MachineBasicBlockENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEERKNS_10MIMetadataERKNS_11MCInstrDescE.exit: ; preds = %.critedge28.i, %.lr.ph.preheader.i.a
-  %.02455.i.lcssa = phi ptr [ %i.fs, %.lr.ph.preheader.i.a ], [ %i.hz, %.critedge28.i ]
-  %.sroa.5.0..024.sroa_idx.i = getelementptr inbounds nuw i8, ptr %.02455.i.lcssa, i64 4
+.lr.ph.preheader.i:                               ; preds = %.lr.ph.preheader.i.a
+  %4 = getelementptr inbounds nuw [32 x i8], ptr %i.fm, i64 %i.fr
+  br label %.lr.ph.i27
+
+.lr.ph.i27:                                       ; preds = %.critedge28.i, %.lr.ph.preheader.i
+  %.02455.i = phi ptr [ %i.hz, %.critedge28.i ], [ %4, %.lr.ph.preheader.i ] ; 3 uses
+  %.sroa.034.0.copyload.i = load i32, ptr %.02455.i, align 8, !tbaa !382 ; 2 uses
+  %5 = lshr i32 %.sroa.034.0.copyload.i, 26
+  %6 = lshr i32 %.sroa.034.0.copyload.i, 24
+  %.lobit.i.i = and i32 %6, 1
+  %7 = xor i32 %.lobit.i.i, 1
+  %8 = and i32 %7, %5
+  %.not50.i = icmp eq i32 %8, 0
+  br i1 %.not50.i, label %.critedge28.i, label %_ZN4llvm7BuildMIERNS_17MachineBasicBlockENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEERKNS_10MIMetadataERKNS_11MCInstrDescE.exit
+
+_ZN4llvm7BuildMIERNS_17MachineBasicBlockENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEERKNS_10MIMetadataERKNS_11MCInstrDescE.exit: ; preds = %.lr.ph.i27
+  %.sroa.5.0..024.sroa_idx.i = getelementptr inbounds nuw i8, ptr %.02455.i, i64 4
   %.sroa.5.0.copyload.i = load i32, ptr %.sroa.5.0..024.sroa_idx.i, align 4, !tbaa !382
   %i.ft = getelementptr inbounds nuw i8, ptr %i.ep, i64 72
   %.sroa.06.0.copyload.i = load ptr, ptr %i.ft, align 8, !tbaa !430
@@ -370,22 +375,13 @@ _ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i: ; pre
   %.not.i.i.i = icmp eq ptr %i.hr, %i.hp
   br i1 %.not.i.i.i, label %_ZN12_GLOBAL__N_115ARMLoadStoreOpt12CombineMovBxERN4llvm17MachineBasicBlockE.exit, label %.lr.ph.i.i.i, !llvm.loop !4
 
-.critedge28.i:                                    ; preds = %.lr.ph.preheader.i.a, %.critedge28.i
-  %.02455.i66 = phi ptr [ %i.hz, %.critedge28.i ], [ %i.fs, %.lr.ph.preheader.i.a ]
-  %i.hz = getelementptr inbounds nuw i8, ptr %.02455.i66, i64 32 ; 4 uses
-  %.not26.not.i = icmp ne ptr %i.hz, %4
-  call void @llvm.assume(i1 %.not26.not.i)
-  %.sroa.034.0.copyload.i = load i32, ptr %i.hz, align 8, !tbaa !382 ; 2 uses
-  %9 = lshr i32 %.sroa.034.0.copyload.i, 26
-  %10 = lshr i32 %.sroa.034.0.copyload.i, 24
-  %.lobit.i.i = and i32 %10, 1
-  %11 = xor i32 %.lobit.i.i, 1
-  %12 = and i32 %11, %9
-  %.not50.i.a = icmp eq i32 %12, 0
-  br i1 %.not50.i.a, label %.critedge28.i, label %_ZN4llvm7BuildMIERNS_17MachineBasicBlockENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEERKNS_10MIMetadataERKNS_11MCInstrDescE.exit
+.critedge28.i:                                    ; preds = %.lr.ph.i27
+  %i.hz = getelementptr inbounds nuw i8, ptr %.02455.i, i64 32 ; 2 uses
+  %.not50.i.a = icmp eq ptr %i.hz, %i.fs
+  br i1 %.not50.i.a, label %_ZN12_GLOBAL__N_115ARMLoadStoreOpt12CombineMovBxERN4llvm17MachineBasicBlockE.exit, label %.lr.ph.i27
 
-_ZN12_GLOBAL__N_115ARMLoadStoreOpt12CombineMovBxERN4llvm17MachineBasicBlockE.exit: ; preds = %.lr.ph.i.i.i, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i, %bb.k, %bb.l, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEmmEv.exit.i25, %bb.n
-  %.4.i = phi i8 [ 0, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEmmEv.exit.i25 ], [ 0, %bb.l ], [ 0, %bb.k ], [ 0, %bb.n ], [ 1, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i ], [ 1, %.lr.ph.i.i.i ]
+_ZN12_GLOBAL__N_115ARMLoadStoreOpt12CombineMovBxERN4llvm17MachineBasicBlockE.exit: ; preds = %.critedge28.i, %.lr.ph.i.i.i, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i, %bb.k, %bb.l, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEmmEv.exit.i25, %bb.n, %.lr.ph.preheader.i.a
+  %.4.i = phi i8 [ 0, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEmmEv.exit.i25 ], [ 0, %bb.l ], [ 0, %bb.k ], [ 0, %bb.n ], [ 1, %.lr.ph.i.i.i ], [ 1, %.lr.ph.preheader.i.a ], [ 1, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i ], [ 1, %.critedge28.i ]
   %i.ia = or i8 %.4.i, %i.av
   br label %bb.o
 
