@@ -205,29 +205,12 @@ bb.d:                                             ; preds = %_ZNK11ast_manager6i
   %i.bf = getelementptr inbounds nuw i8, ptr %i.aq, i64 24
   %i.bg = load i32, ptr %i.bf, align 8, !tbaa !187
   %i.bh = icmp eq i32 %i.bg, 1
-  br i1 %i.bh, label %_ZNK11ast_manager6is_notEPK4exprRPS0_.exit, label %13
+  br i1 %i.bh, label %bb.e, label %13
 
-_ZNK11ast_manager6is_notEPK4exprRPS0_.exit:       ; preds = %bb.d
+bb.e:                                             ; preds = %bb.d
   %11 = getelementptr inbounds nuw i8, ptr %i.aq, i64 32
-  %12 = load ptr, ptr %11, align 8, !tbaa !69
-  br label %bb.e
-
-13:                                               ; preds = %bb.d, %_ZNK11ast_manager6is_notEPK4expr.exit.i, %bb.b, %bb.c
-  invoke void @_Z26notify_assertion_violationPKciS0_(ptr noundef nonnull @.str.9, i32 noundef 207, ptr noundef nonnull @.str.10)
-          to label %14 unwind label %15
-
-14:                                               ; preds = %13
-  invoke void @_Z18invoke_exit_actionj(i32 noundef 114)
-          to label %bb.e unwind label %15
-
-15:                                               ; preds = %bb.l, %14, %13
-  %16 = landingpad { ptr, i32 }
-          cleanup
-  br label %bb.bk
-
-bb.e:                                             ; preds = %_ZNK11ast_manager6is_notEPK4exprRPS0_.exit, %14
-  %.06367 = phi ptr [ null, %14 ], [ %12, %_ZNK11ast_manager6is_notEPK4exprRPS0_.exit ] ; 7 uses
-  %i.bi = getelementptr inbounds nuw i8, ptr %.06367, i64 12
+  %12 = load ptr, ptr %11, align 8, !tbaa !69     ; 7 uses
+  %i.bi = getelementptr inbounds nuw i8, ptr %12, i64 12
   %i.bj = load i32, ptr %i.bi, align 4, !tbaa !116 ; 3 uses
   %i.bk = load i32, ptr %i.q, align 8, !tbaa !38  ; 3 uses
   %i.bl = add i32 %i.bk, -1
@@ -244,6 +227,22 @@ bb.e:                                             ; preds = %_ZNK11ast_manager6i
   %i.br = getelementptr inbounds nuw i8, ptr %i.bn, i64 %.idx.i.i.i.i
   br label %.lr.ph.i.i.i.i
 
+13:                                               ; preds = %bb.d, %_ZNK11ast_manager6is_notEPK4expr.exit.i, %bb.b, %bb.c
+  invoke void @_Z26notify_assertion_violationPKciS0_(ptr noundef nonnull @.str.9, i32 noundef 207, ptr noundef nonnull @.str.10)
+          to label %14 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+
+14:                                               ; preds = %13
+  invoke void @_Z18invoke_exit_actionj(i32 noundef 114)
+          to label %unreachable unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.l, %14, %13
+  %lpad.loopexit.split-lp125 = landingpad { ptr, i32 }
+          cleanup
+  br label %bb.bk
+
+unreachable:                                      ; preds = %14
+  unreachable
+
 .lr.ph.i.i.i.i:                                   ; preds = %.lr.ph.i.i.i.i.preheader, %bb.h
   %.035.i.i.i.i = phi ptr [ %i.by, %bb.h ], [ %i.br, %.lr.ph.i.i.i.i.preheader ] ; 3 uses
   %i.bs = load ptr, ptr %.035.i.i.i.i, align 8, !tbaa !106 ; 4 uses
@@ -254,7 +253,7 @@ bb.f:                                             ; preds = %.lr.ph.i.i.i.i
   %i.bu = getelementptr inbounds nuw i8, ptr %i.bs, i64 12
   %i.bv = load i32, ptr %i.bu, align 4, !tbaa !116
   %i.bw = icmp eq i32 %i.bv, %i.bj
-  %i.bx = icmp eq ptr %i.bs, %.06367
+  %i.bx = icmp eq ptr %i.bs, %12
   %or.cond.i.i.i.i = and i1 %i.bx, %i.bw
   br i1 %or.cond.i.i.i.i, label %.loopexit, label %bb.h
 
@@ -280,7 +279,7 @@ bb.i:                                             ; preds = %.lr.ph38.i.i.i.i
   %i.cb = getelementptr inbounds nuw i8, ptr %i.bz, i64 12
   %i.cc = load i32, ptr %i.cb, align 4, !tbaa !116
   %i.cd = icmp eq i32 %i.cc, %i.bj
-  %i.ce = icmp eq ptr %i.bz, %.06367
+  %i.ce = icmp eq ptr %i.bz, %12
   %or.cond31.i.i.i.i = and i1 %i.ce, %i.cd
   br i1 %or.cond31.i.i.i.i, label %.loopexit, label %.lr.ph38.backedge.i.i.i.i
 
@@ -309,7 +308,7 @@ bb.k:                                             ; preds = %.loopexit
 
 bb.l:                                             ; preds = %bb.k, %.loopexit
   invoke void @_ZN6vectorIP4exprLb0EjE13expand_vectorEv(ptr noundef nonnull align 8 dereferenceable(8) %4)
-          to label %.noexc unwind label %15
+          to label %.noexc unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .noexc:                                           ; preds = %bb.l
   %.pre.i = load ptr, ptr %4, align 8, !tbaa !67  ; 2 uses
@@ -328,7 +327,7 @@ bb.m:                                             ; preds = %.noexc, %bb.k
   %i.ct = add i32 %i.cn, 1
   store i32 %i.ct, ptr %i.cp, align 4, !tbaa !68
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #18
-  %i.cu = invoke noundef ptr @_ZNK7obj_mapI4expr8rationalE9find_coreEPS0_(ptr noundef nonnull align 8 dereferenceable(24) %i.r, ptr noundef %.06367)
+  %i.cu = invoke noundef ptr @_ZNK7obj_mapI4expr8rationalE9find_coreEPS0_(ptr noundef nonnull align 8 dereferenceable(24) %i.r, ptr noundef %12)
           to label %bb.n unwind label %bb.ad      ; 4 uses
 
 bb.n:                                             ; preds = %bb.m
@@ -494,7 +493,7 @@ _ZN8rationalaSERKS_.exit:                         ; preds = %bb.ab, %bb.ac, %.sp
 
 bb.af:                                            ; preds = %_ZN8rationalaSERKS_.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #18
-  store ptr %.06367, ptr %8, align 8, !tbaa !32
+  store ptr %12, ptr %8, align 8, !tbaa !32
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.x, i8 0, i64 24, i1 false)
   store i32 1, ptr %i.y, align 8, !tbaa !33
   store ptr null, ptr %i.z, align 8, !tbaa !34
@@ -527,14 +526,14 @@ bb.ai:                                            ; preds = %bb.af
 bb.aj:                                            ; preds = %.noexc.i.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #18
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #18
-  store ptr %.06367, ptr %7, align 8, !tbaa !42
+  store ptr %12, ptr %7, align 8, !tbaa !42
   store ptr null, ptr %i.aa, align 8, !tbaa !98
   invoke void @_ZN14core_hashtableIN7obj_mapI4exprPS1_E13obj_map_entryE8obj_hashINS3_8key_dataEE10default_eqIS6_EE6removeERKS6_(ptr noundef nonnull align 8 dereferenceable(24) %i.p, ptr noundef nonnull align 8 dereferenceable(16) %7)
           to label %bb.ak unwind label %bb.ae
 
 bb.ak:                                            ; preds = %bb.aj
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #18
-  invoke void @_ZN3smt14theory_wmaxsat11disable_varEP4expr(ptr noundef nonnull align 8 dereferenceable(952) %2, ptr noundef %.06367)
+  invoke void @_ZN3smt14theory_wmaxsat11disable_varEP4expr(ptr noundef nonnull align 8 dereferenceable(952) %2, ptr noundef %12)
           to label %bb.al unwind label %bb.ae
 
 bb.al:                                            ; preds = %bb.ak
@@ -817,8 +816,8 @@ bb.bj:                                            ; preds = %bb.bg, %bb.bf
 .critedge69:                                      ; preds = %_ZN8rationalD2Ev.exit, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit42, %_ZN8rationalD2Ev.exit58, %bb.a
   ret void
 
-bb.bk:                                            ; preds = %15, %bb.an, %bb.bj
-  %.pn27.pn.pn = phi { ptr, i32 } [ %.pn, %bb.bj ], [ %.pn27, %bb.an ], [ %16, %15 ]
+bb.bk:                                            ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.an, %bb.bj
+  %.pn27.pn.pn = phi { ptr, i32 } [ %.pn, %bb.bj ], [ %.pn27, %bb.an ], [ %lpad.loopexit.split-lp125, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   call void @_ZN8rationalD2Ev(ptr noundef nonnull align 8 dead_on_return(32) dereferenceable(32) %0) #18
   resume { ptr, i32 } %.pn27.pn.pn
 }

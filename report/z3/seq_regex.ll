@@ -205,10 +205,11 @@ bb.c:                                             ; preds = %_ZNK8seq_util3str8i
 
 _ZNK8seq_util3str8is_in_reEPK4exprRPS1_S5_.exit:  ; preds = %bb.c
   %i.am = getelementptr inbounds nuw i8, ptr %i.h, i64 32
-  %i.an = load ptr, ptr %i.am, align 8, !tbaa !62
+  %i.an = load ptr, ptr %i.am, align 8, !tbaa !62 ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %i.h, i64 40
   %i.ap = load ptr, ptr %i.ao, align 8, !tbaa !62
-  br label %bb.f
+  %12 = invoke noundef ptr @_ZNK4expr8get_sortEv(ptr noundef nonnull align 4 dereferenceable(16) %i.an)
+          to label %bb.g unwind label %bb.o       ; 3 uses
 
 bb.d:                                             ; preds = %bb.c, %_ZNK8seq_util3str8is_in_reEPK4expr.exit.i, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit, %bb.b
   invoke void @_Z26notify_assertion_violationPKciS0_(ptr noundef nonnull @.str, i32 noundef 62, ptr noundef nonnull @.str.4)
@@ -218,18 +219,15 @@ bb.e:                                             ; preds = %bb.d
   invoke void @_Z18invoke_exit_actionj(i32 noundef 114)
           to label %bb.f unwind label %bb.o
 
-bb.f:                                             ; preds = %_ZNK8seq_util3str8is_in_reEPK4exprRPS1_S5_.exit, %bb.e
-  %.085 = phi ptr [ null, %bb.e ], [ %i.ap, %_ZNK8seq_util3str8is_in_reEPK4exprRPS1_S5_.exit ]
-  %.07683 = phi ptr [ null, %bb.e ], [ %i.an, %_ZNK8seq_util3str8is_in_reEPK4exprRPS1_S5_.exit ] ; 2 uses
-  %12 = invoke noundef ptr @_ZNK4expr8get_sortEv(ptr noundef nonnull align 4 dereferenceable(16) %.07683)
-          to label %bb.g unwind label %bb.o       ; 3 uses
+bb.f:                                             ; preds = %bb.e
+  unreachable
 
-bb.g:                                             ; preds = %bb.f
+bb.g:                                             ; preds = %_ZNK8seq_util3str8is_in_reEPK4exprRPS1_S5_.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #22
   store ptr null, ptr %7, align 8, !tbaa !99
   %i.aq = load ptr, ptr %0, align 8, !tbaa !60, !nonnull !55, !align !56
   %i.ar = getelementptr inbounds nuw i8, ptr %i.aq, i64 1232
-  %i.as = invoke noundef zeroext i1 @_ZN12seq_rewriter22is_re_contains_patternEP4exprR6vectorI10ref_vectorIS0_11ast_managerELb1EjE(ptr noundef nonnull align 8 dereferenceable(1800) %i.ar, ptr noundef %.085, ptr noundef nonnull align 8 dereferenceable(8) %7)
+  %i.as = invoke noundef zeroext i1 @_ZN12seq_rewriter22is_re_contains_patternEP4exprR6vectorI10ref_vectorIS0_11ast_managerELb1EjE(ptr noundef nonnull align 8 dereferenceable(1800) %i.ar, ptr noundef %i.ap, ptr noundef nonnull align 8 dereferenceable(8) %7)
           to label %bb.h unwind label %bb.p       ; 2 uses
 
 bb.h:                                             ; preds = %bb.g
@@ -360,7 +358,7 @@ _ZN11ast_manager7inc_refEP3ast.exit.i.i.i.i:      ; preds = %_ZNK8seq_util3str9m
   store i32 %i.cr, ptr %i.cp, align 4, !tbaa !67, !noalias !830
   br label %_ZN3smt10theory_seq9mk_concatERK10ref_vectorI4expr11ast_managerEP4sort.exit
 
-bb.o:                                             ; preds = %bb.d, %bb.e, %bb.f
+bb.o:                                             ; preds = %bb.d, %bb.e, %_ZNK8seq_util3str8is_in_reEPK4exprRPS1_S5_.exit
   %i.cs = landingpad { ptr, i32 }
           cleanup
   br label %bb.bd
@@ -623,7 +621,7 @@ bb.ak:                                            ; preds = %bb.aj, %bb.ai
 
 _ZN3smt10theory_seq9mk_concatERK10ref_vectorI4expr11ast_managerEP4sort.exit: ; preds = %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i.i, %_ZNK8seq_util3str9mk_concatEjPKP4exprP4sort.exit.i.i
   %i.fz = load ptr, ptr %0, align 8, !tbaa !60, !nonnull !55, !align !56
-  %i.ga = invoke noundef zeroext i1 @_ZN3smt10theory_seq12propagate_eqEN3sat7literalEP4exprS4_b(ptr noundef nonnull align 8 dereferenceable(5688) %i.fz, i32 %1, ptr noundef nonnull %.07683, ptr noundef %i.cl, i1 noundef zeroext true)
+  %i.ga = invoke noundef zeroext i1 @_ZN3smt10theory_seq12propagate_eqEN3sat7literalEP4exprS4_b(ptr noundef nonnull align 8 dereferenceable(5688) %i.fz, i32 %1, ptr noundef nonnull %i.an, ptr noundef %i.cl, i1 noundef zeroext true)
           to label %bb.al unwind label %bb.au     ; 0 uses
 
 bb.al:                                            ; preds = %_ZN3smt10theory_seq9mk_concatERK10ref_vectorI4expr11ast_managerEP4sort.exit
