@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.a, %bb.r
   %i.u = getelementptr inbounds nuw i8, ptr %i.j, i64 1
   %i.v = load i8, ptr %i.u, align 1, !tbaa !90    ; 2 uses
   %i.w = zext i8 %i.v to i32
-  %i.x = add nsw i32 %i.t, %i.w                   ; 16 uses
+  %i.x = add nsw i32 %i.t, %i.w                   ; 15 uses
   %i.y = sub nsw i32 0, %i.x                      ; 3 uses
   %i.z = icmp slt i32 %i.r, 1
   %i.aa = icmp sgt i32 %i.x, -1
@@ -608,12 +608,12 @@ scalar.ph.7:                                      ; preds = %scalar.ph.7, %scala
   br i1 %.not80.us, label %.preheader81, label %vector.memcheck.1
 
 .preheader81:                                     ; preds = %..preheader_crit_edge.us, %..preheader_crit_edge.us.1, %..preheader_crit_edge.us.2, %..preheader_crit_edge.us.3, %..preheader_crit_edge.us.4, %..preheader_crit_edge.us.5, %..preheader_crit_edge.us.6, %..preheader_crit_edge.us.7, %._crit_edge.us.us
-  %.us-phi = phi ptr [ %.073.us.us, %._crit_edge.us.us ], [ %i.ak, %..preheader_crit_edge.us ], [ %i.di, %..preheader_crit_edge.us.1 ], [ %i.ei, %..preheader_crit_edge.us.2 ], [ %i.fj, %..preheader_crit_edge.us.3 ], [ %i.gk, %..preheader_crit_edge.us.4 ], [ %i.hl, %..preheader_crit_edge.us.5 ], [ %i.im, %..preheader_crit_edge.us.6 ], [ %i.jn, %..preheader_crit_edge.us.7 ] ; 25 uses
+  %.us-phi = phi ptr [ %.073.us.us, %._crit_edge.us.us ], [ %i.ak, %..preheader_crit_edge.us ], [ %i.di, %..preheader_crit_edge.us.1 ], [ %i.ei, %..preheader_crit_edge.us.2 ], [ %i.fj, %..preheader_crit_edge.us.3 ], [ %i.gk, %..preheader_crit_edge.us.4 ], [ %i.hl, %..preheader_crit_edge.us.5 ], [ %i.im, %..preheader_crit_edge.us.6 ], [ %i.jn, %..preheader_crit_edge.us.7 ] ; 22 uses
   %i.ko = icmp ult i32 %i.y, 8
   br i1 %i.ko, label %.lr.ph101, label %._crit_edge
 
 .lr.ph101:                                        ; preds = %.preheader81
-  %i.kp = getelementptr inbounds nuw i8, ptr %.us-phi, i64 8 ; 8 uses
+  %i.kp = getelementptr inbounds nuw i8, ptr %.us-phi, i64 8 ; 7 uses
   %i.kq = getelementptr inbounds nuw i8, ptr %.us-phi, i64 16
   %i.kr = load i64, ptr %.us-phi, align 8, !tbaa !30
   store i64 %i.kr, ptr %i.kq, align 8, !tbaa !30
@@ -621,79 +621,69 @@ scalar.ph.7:                                      ; preds = %scalar.ph.7, %scala
   %i.kt = getelementptr inbounds nuw i8, ptr %.us-phi, i64 24
   store i64 %i.ks, ptr %i.kt, align 8, !tbaa !30
   %exitcond115.not = icmp eq i32 %i.x, -7
-  br i1 %exitcond115.not, label %._crit_edge, label %5
+  br i1 %exitcond115.not, label %._crit_edge, label %bb.l
 
-._crit_edge:                                      ; preds = %.lr.ph101, %5, %bb.l, %bb.m, %bb.n, %bb.o, %bb.p, %bb.q, %.preheader81
+._crit_edge:                                      ; preds = %.lr.ph101, %bb.l, %bb.m, %bb.n, %bb.o, %bb.p, %bb.q, %.preheader81
   %i.ku = load ptr, ptr %i.h, align 16, !tbaa !38
   tail call void %i.ku(ptr noundef nonnull %i.ak) #9
   br label %bb.r
 
-5:                                                ; preds = %.lr.ph101
-  %6 = getelementptr inbounds nuw i8, ptr %.us-phi, i64 32
-  %7 = load i64, ptr %.us-phi, align 8, !tbaa !30
-  store i64 %7, ptr %6, align 8, !tbaa !30
-  %8 = load i64, ptr %i.kp, align 8, !tbaa !30
-  %9 = getelementptr inbounds nuw i8, ptr %.us-phi, i64 40
-  store i64 %8, ptr %9, align 8, !tbaa !30
-  %exitcond115.not.1 = icmp eq i32 %i.x, -6
-  br i1 %exitcond115.not.1, label %._crit_edge, label %bb.l
-
-bb.l:                                             ; preds = %5
-  %i.kv = getelementptr inbounds nuw i8, ptr %.us-phi, i64 48
+bb.l:                                             ; preds = %.lr.ph101
+  %i.kv = getelementptr inbounds nuw i8, ptr %.us-phi, i64 32
   %i.kw = load i64, ptr %.us-phi, align 8, !tbaa !30
   store i64 %i.kw, ptr %i.kv, align 8, !tbaa !30
   %i.kx = load i64, ptr %i.kp, align 8, !tbaa !30
-  %i.ky = getelementptr inbounds nuw i8, ptr %.us-phi, i64 56
+  %i.ky = getelementptr inbounds nuw i8, ptr %.us-phi, i64 40
   store i64 %i.kx, ptr %i.ky, align 8, !tbaa !30
-  %exitcond115.not.2.a = icmp eq i32 %i.x, -5
+  %exitcond115.not.2.a = icmp eq i32 %i.x, -6
   br i1 %exitcond115.not.2.a, label %._crit_edge, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  %i.kz = getelementptr inbounds nuw i8, ptr %.us-phi, i64 64
+  %i.kz = getelementptr inbounds nuw i8, ptr %.us-phi, i64 48
   %i.la = load i64, ptr %.us-phi, align 8, !tbaa !30
   store i64 %i.la, ptr %i.kz, align 8, !tbaa !30
   %i.lb = load i64, ptr %i.kp, align 8, !tbaa !30
-  %i.lc = getelementptr inbounds nuw i8, ptr %.us-phi, i64 72
+  %i.lc = getelementptr inbounds nuw i8, ptr %.us-phi, i64 56
   store i64 %i.lb, ptr %i.lc, align 8, !tbaa !30
-  %exitcond115.not.3.a = icmp eq i32 %i.x, -4
+  %exitcond115.not.3.a = icmp eq i32 %i.x, -5
   br i1 %exitcond115.not.3.a, label %._crit_edge, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %i.ld = getelementptr inbounds nuw i8, ptr %.us-phi, i64 80
+  %i.ld = getelementptr inbounds nuw i8, ptr %.us-phi, i64 64
   %i.le = load i64, ptr %.us-phi, align 8, !tbaa !30
   store i64 %i.le, ptr %i.ld, align 8, !tbaa !30
   %i.lf = load i64, ptr %i.kp, align 8, !tbaa !30
-  %i.lg = getelementptr inbounds nuw i8, ptr %.us-phi, i64 88
+  %i.lg = getelementptr inbounds nuw i8, ptr %.us-phi, i64 72
   store i64 %i.lf, ptr %i.lg, align 8, !tbaa !30
-  %exitcond115.not.4.a = icmp eq i32 %i.x, -3
+  %exitcond115.not.4.a = icmp eq i32 %i.x, -4
   br i1 %exitcond115.not.4.a, label %._crit_edge, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  %i.lh = getelementptr inbounds nuw i8, ptr %.us-phi, i64 96
+  %i.lh = getelementptr inbounds nuw i8, ptr %.us-phi, i64 80
   %i.li = load i64, ptr %.us-phi, align 8, !tbaa !30
   store i64 %i.li, ptr %i.lh, align 8, !tbaa !30
   %i.lj = load i64, ptr %i.kp, align 8, !tbaa !30
-  %i.lk = getelementptr inbounds nuw i8, ptr %.us-phi, i64 104
+  %i.lk = getelementptr inbounds nuw i8, ptr %.us-phi, i64 88
   store i64 %i.lj, ptr %i.lk, align 8, !tbaa !30
-  %exitcond115.not.5.a = icmp eq i32 %i.x, -2
+  %exitcond115.not.5.a = icmp eq i32 %i.x, -3
   br i1 %exitcond115.not.5.a, label %._crit_edge, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  %i.ll = getelementptr inbounds nuw i8, ptr %.us-phi, i64 112
+  %i.ll = getelementptr inbounds nuw i8, ptr %.us-phi, i64 96
   %i.lm = load i64, ptr %.us-phi, align 8, !tbaa !30
   store i64 %i.lm, ptr %i.ll, align 8, !tbaa !30
   %i.ln = load i64, ptr %i.kp, align 8, !tbaa !30
-  %i.lo = getelementptr inbounds nuw i8, ptr %.us-phi, i64 120
+  %i.lo = getelementptr inbounds nuw i8, ptr %.us-phi, i64 104
   store i64 %i.ln, ptr %i.lo, align 8, !tbaa !30
-  %exitcond115.not.6 = icmp eq i32 %i.x, -1
+  %exitcond115.not.6 = icmp eq i32 %i.x, -2
   br i1 %exitcond115.not.6, label %._crit_edge, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  %i.lp = getelementptr inbounds nuw i8, ptr %.us-phi, i64 128
+  %i.lp = getelementptr inbounds nuw i8, ptr %.us-phi, i64 112
   %i.lq = load i64, ptr %.us-phi, align 8, !tbaa !30
   store i64 %i.lq, ptr %i.lp, align 8, !tbaa !30
   %i.lr = load i64, ptr %i.kp, align 8, !tbaa !30
-  %i.ls = getelementptr inbounds nuw i8, ptr %.us-phi, i64 136
+  %i.ls = getelementptr inbounds nuw i8, ptr %.us-phi, i64 120
   store i64 %i.lr, ptr %i.ls, align 8, !tbaa !30
   br label %._crit_edge
 

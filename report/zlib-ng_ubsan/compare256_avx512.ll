@@ -125,59 +125,57 @@ target triple = "x86_64-pc-linux-gnu"
 @116 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 157, i32 16 }, ptr @0, i8 6, i8 3 }
 @117 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 175, i32 42 } }
 @118 = private unnamed_addr global { { ptr, i32, i32 }, ptr } { { ptr, i32, i32 } { ptr @.src, i32 179, i32 17 }, ptr @14 }
-@119 = private unnamed_addr global { { ptr, i32, i32 }, ptr } { { ptr, i32, i32 } { ptr @.src, i32 189, i32 43 }, ptr @14 }
-@120 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 189, i32 27 } }
-@121 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 189, i32 27 }, ptr @33, i8 1, i8 0 }
-@122 = private unnamed_addr global { { ptr, i32, i32 }, ptr } { { ptr, i32, i32 } { ptr @.src, i32 192, i32 47 }, ptr @14 }
-@123 = private unnamed_addr global { { ptr, i32, i32 }, ptr } { { ptr, i32, i32 } { ptr @.src, i32 188, i32 56 }, ptr @14 }
-@124 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 206, i32 36 } }
-@125 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 206, i32 42 } }
-@126 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 208, i32 27 }, ptr @0, i8 6, i8 3 }
-@127 = private unnamed_addr global { { ptr, i32, i32 }, ptr } { { ptr, i32, i32 } { ptr @.src, i32 208, i32 24 }, ptr @79 }
-@128 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 209, i32 27 }, ptr @0, i8 6, i8 3 }
-@129 = private unnamed_addr global { { ptr, i32, i32 }, ptr } { { ptr, i32, i32 } { ptr @.src, i32 209, i32 24 }, ptr @79 }
-@130 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 209, i32 45 } }
-@131 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 210, i32 27 }, ptr @0, i8 6, i8 3 }
-@132 = private unnamed_addr global { { ptr, i32, i32 }, ptr } { { ptr, i32, i32 } { ptr @.src, i32 210, i32 24 }, ptr @79 }
-@133 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 210, i32 45 } }
-@134 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 212, i32 26 }, ptr @0, i8 6, i8 3 }
-@135 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 212, i32 23 } }
-@136 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 212, i32 23 }, ptr @92, i8 1, i8 0 }
-@137 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 222, i32 37 } }
-@138 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 223, i32 41 } }
-@139 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 227, i32 37 } }
-@140 = private unnamed_addr global { { ptr, i32, i32 }, ptr } { { ptr, i32, i32 } { ptr @.src, i32 237, i32 9 }, ptr @14 }
-@141 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 237, i32 9 } }
-@142 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 237, i32 9 }, ptr @33, i8 1, i8 0 }
-@143 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 244, i32 23 }, ptr @0, i8 6, i8 3 }
-@144 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 247, i32 15 }, ptr @0, i8 6, i8 3 }
+@119 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 189, i32 27 } }
+@120 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 189, i32 27 }, ptr @33, i8 1, i8 0 }
+@121 = private unnamed_addr global { { ptr, i32, i32 }, ptr } { { ptr, i32, i32 } { ptr @.src, i32 192, i32 47 }, ptr @14 }
+@122 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 206, i32 36 } }
+@123 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 206, i32 42 } }
+@124 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 208, i32 27 }, ptr @0, i8 6, i8 3 }
+@125 = private unnamed_addr global { { ptr, i32, i32 }, ptr } { { ptr, i32, i32 } { ptr @.src, i32 208, i32 24 }, ptr @79 }
+@126 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 209, i32 27 }, ptr @0, i8 6, i8 3 }
+@127 = private unnamed_addr global { { ptr, i32, i32 }, ptr } { { ptr, i32, i32 } { ptr @.src, i32 209, i32 24 }, ptr @79 }
+@128 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 209, i32 45 } }
+@129 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 210, i32 27 }, ptr @0, i8 6, i8 3 }
+@130 = private unnamed_addr global { { ptr, i32, i32 }, ptr } { { ptr, i32, i32 } { ptr @.src, i32 210, i32 24 }, ptr @79 }
+@131 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 210, i32 45 } }
+@132 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 212, i32 26 }, ptr @0, i8 6, i8 3 }
+@133 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 212, i32 23 } }
+@134 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 212, i32 23 }, ptr @92, i8 1, i8 0 }
+@135 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 222, i32 37 } }
+@136 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 223, i32 41 } }
+@137 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 227, i32 37 } }
+@138 = private unnamed_addr global { { ptr, i32, i32 }, ptr } { { ptr, i32, i32 } { ptr @.src, i32 237, i32 9 }, ptr @14 }
+@139 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src, i32 237, i32 9 } }
+@140 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 237, i32 9 }, ptr @33, i8 1, i8 0 }
+@141 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 244, i32 23 }, ptr @0, i8 6, i8 3 }
+@142 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 247, i32 15 }, ptr @0, i8 6, i8 3 }
 @.src.1 = private unnamed_addr constant [67 x i8] c"/opt-bench/work/zlib-ng_ubsan/zlib-ng/arch/x86/compare256_avx512.c\00", align 1
-@145 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src.1, i32 44, i32 53 } }
-@146 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src.1, i32 45, i32 53 } }
-@147 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src.1, i32 53, i32 53 } }
-@148 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src.1, i32 54, i32 53 } }
-@149 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src.1, i32 62, i32 53 } }
-@150 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src.1, i32 63, i32 53 } }
-@151 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src.1, i32 71, i32 53 } }
-@152 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src.1, i32 72, i32 53 } }
+@143 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src.1, i32 44, i32 53 } }
+@144 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src.1, i32 45, i32 53 } }
+@145 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src.1, i32 53, i32 53 } }
+@146 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src.1, i32 54, i32 53 } }
+@147 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src.1, i32 62, i32 53 } }
+@148 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src.1, i32 63, i32 53 } }
+@149 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src.1, i32 71, i32 53 } }
+@150 = private unnamed_addr global { { ptr, i32, i32 } } { { ptr, i32, i32 } { ptr @.src.1, i32 72, i32 53 } }
 @.src.2 = private unnamed_addr constant [50 x i8] c"/usr/lib/llvm-24/lib/clang/24/include/emmintrin.h\00", align 1
-@153 = private unnamed_addr constant { i16, i16, [29 x i8] } { i16 -1, i16 0, [29 x i8] c"'const struct __loadu_si128'\00" }
-@154 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src.2, i32 3469, i32 47 }, ptr @153, i8 0, i8 3 }
-@155 = private unnamed_addr constant { i16, i16, [51 x i8] } { i16 -1, i16 0, [51 x i8] c"'const __m128i_u' (vector of 2 'long long' values)\00" }
-@156 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src.2, i32 3469, i32 47 }, ptr @155, i8 0, i8 0 }
+@151 = private unnamed_addr constant { i16, i16, [29 x i8] } { i16 -1, i16 0, [29 x i8] c"'const struct __loadu_si128'\00" }
+@152 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src.2, i32 3469, i32 47 }, ptr @151, i8 0, i8 3 }
+@153 = private unnamed_addr constant { i16, i16, [51 x i8] } { i16 -1, i16 0, [51 x i8] c"'const __m128i_u' (vector of 2 'long long' values)\00" }
+@154 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src.2, i32 3469, i32 47 }, ptr @153, i8 0, i8 0 }
 @.src.4 = private unnamed_addr constant [48 x i8] c"/opt-bench/work/zlib-ng_ubsan/zlib-ng/zmemory.h\00", align 1
-@157 = private unnamed_addr constant { i16, i16, [27 x i8] } { i16 -1, i16 0, [27 x i8] c"'const unaligned_uint64_t'\00" }
-@158 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src.4, i32 37, i32 47 }, ptr @157, i8 0, i8 3 }
-@159 = private unnamed_addr constant { i16, i16, [45 x i8] } { i16 0, i16 12, [45 x i8] c"'const uint64_t' (aka 'const unsigned long')\00" }
-@160 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src.4, i32 37, i32 47 }, ptr @159, i8 0, i8 0 }
-@161 = private unnamed_addr constant { i16, i16, [27 x i8] } { i16 -1, i16 0, [27 x i8] c"'const unaligned_uint16_t'\00" }
-@162 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src.4, i32 15, i32 47 }, ptr @161, i8 0, i8 3 }
-@163 = private unnamed_addr constant { i16, i16, [46 x i8] } { i16 0, i16 8, [46 x i8] c"'const uint16_t' (aka 'const unsigned short')\00" }
-@164 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src.4, i32 15, i32 47 }, ptr @163, i8 0, i8 0 }
-@165 = private unnamed_addr constant { i16, i16, [27 x i8] } { i16 -1, i16 0, [27 x i8] c"'const unaligned_uint32_t'\00" }
-@166 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src.4, i32 26, i32 47 }, ptr @165, i8 0, i8 3 }
-@167 = private unnamed_addr constant { i16, i16, [44 x i8] } { i16 0, i16 10, [44 x i8] c"'const uint32_t' (aka 'const unsigned int')\00" }
-@168 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src.4, i32 26, i32 47 }, ptr @167, i8 0, i8 0 }
+@155 = private unnamed_addr constant { i16, i16, [27 x i8] } { i16 -1, i16 0, [27 x i8] c"'const unaligned_uint64_t'\00" }
+@156 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src.4, i32 37, i32 47 }, ptr @155, i8 0, i8 3 }
+@157 = private unnamed_addr constant { i16, i16, [45 x i8] } { i16 0, i16 12, [45 x i8] c"'const uint64_t' (aka 'const unsigned long')\00" }
+@158 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src.4, i32 37, i32 47 }, ptr @157, i8 0, i8 0 }
+@159 = private unnamed_addr constant { i16, i16, [27 x i8] } { i16 -1, i16 0, [27 x i8] c"'const unaligned_uint16_t'\00" }
+@160 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src.4, i32 15, i32 47 }, ptr @159, i8 0, i8 3 }
+@161 = private unnamed_addr constant { i16, i16, [46 x i8] } { i16 0, i16 8, [46 x i8] c"'const uint16_t' (aka 'const unsigned short')\00" }
+@162 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src.4, i32 15, i32 47 }, ptr @161, i8 0, i8 0 }
+@163 = private unnamed_addr constant { i16, i16, [27 x i8] } { i16 -1, i16 0, [27 x i8] c"'const unaligned_uint32_t'\00" }
+@164 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src.4, i32 26, i32 47 }, ptr @163, i8 0, i8 3 }
+@165 = private unnamed_addr constant { i16, i16, [44 x i8] } { i16 0, i16 10, [44 x i8] c"'const uint32_t' (aka 'const unsigned int')\00" }
+@166 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src.4, i32 26, i32 47 }, ptr @165, i8 0, i8 0 }
 
 ; Function Attrs: nounwind uwtable
 define hidden range(i32 0, 257) i32 @compare256_avx512(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 !func_sanitize !12 {
@@ -194,8 +192,8 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.a = ptrtoint ptr %0 to i64, !nosanitize !13  ; 2 uses
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @152, i64 %i.a) #5, !nosanitize !13
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @154, i64 %i.a) #5, !nosanitize !13
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @156, i64 %i.a) #5, !nosanitize !13
   br label %_mm_loadu_si128.exit44, !nosanitize !13
 
 _mm_loadu_si128.exit44:                           ; preds = %bb.a, %bb.b
@@ -205,8 +203,8 @@ _mm_loadu_si128.exit44:                           ; preds = %bb.a, %bb.b
 
 bb.c:                                             ; preds = %_mm_loadu_si128.exit44
   %i.c = ptrtoint ptr %1 to i64, !nosanitize !13  ; 2 uses
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @152, i64 %i.c) #5, !nosanitize !13
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @154, i64 %i.c) #5, !nosanitize !13
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @156, i64 %i.c) #5, !nosanitize !13
   br label %_mm_loadu_si128.exit, !nosanitize !13
 
 _mm_loadu_si128.exit:                             ; preds = %_mm_loadu_si128.exit44, %bb.c
@@ -232,7 +230,7 @@ bb.e:                                             ; preds = %_mm_loadu_si128.exi
   br i1 %i.o, label %_mm512_loadu_si512.exit51, label %bb.f, !prof !16, !nosanitize !13
 
 bb.f:                                             ; preds = %bb.e
-  call void @__ubsan_handle_pointer_overflow(ptr nonnull @145, i64 %i.k, i64 %i.l) #5, !nosanitize !13
+  call void @__ubsan_handle_pointer_overflow(ptr nonnull @143, i64 %i.k, i64 %i.l) #5, !nosanitize !13
   br label %_mm512_loadu_si512.exit51, !nosanitize !13
 
 _mm512_loadu_si512.exit51:                        ; preds = %bb.e, %bb.f
@@ -246,7 +244,7 @@ _mm512_loadu_si512.exit51:                        ; preds = %bb.e, %bb.f
   br i1 %i.v, label %_mm512_loadu_si512.exit50, label %bb.g, !prof !16, !nosanitize !13
 
 bb.g:                                             ; preds = %_mm512_loadu_si512.exit51
-  call void @__ubsan_handle_pointer_overflow(ptr nonnull @146, i64 %i.r, i64 %i.s) #5, !nosanitize !13
+  call void @__ubsan_handle_pointer_overflow(ptr nonnull @144, i64 %i.r, i64 %i.s) #5, !nosanitize !13
   br label %_mm512_loadu_si512.exit50, !nosanitize !13
 
 _mm512_loadu_si512.exit50:                        ; preds = %_mm512_loadu_si512.exit51, %bb.g
@@ -272,7 +270,7 @@ bb.i:                                             ; preds = %_mm512_loadu_si512.
   br i1 %i.ah, label %_mm512_loadu_si512.exit49, label %bb.j, !prof !16, !nosanitize !13
 
 bb.j:                                             ; preds = %bb.i
-  call void @__ubsan_handle_pointer_overflow(ptr nonnull @147, i64 %i.k, i64 %i.ae) #5, !nosanitize !13
+  call void @__ubsan_handle_pointer_overflow(ptr nonnull @145, i64 %i.k, i64 %i.ae) #5, !nosanitize !13
   br label %_mm512_loadu_si512.exit49, !nosanitize !13
 
 _mm512_loadu_si512.exit49:                        ; preds = %bb.i, %bb.j
@@ -285,7 +283,7 @@ _mm512_loadu_si512.exit49:                        ; preds = %bb.i, %bb.j
   br i1 %i.an, label %_mm512_loadu_si512.exit48, label %bb.k, !prof !16, !nosanitize !13
 
 bb.k:                                             ; preds = %_mm512_loadu_si512.exit49
-  call void @__ubsan_handle_pointer_overflow(ptr nonnull @148, i64 %i.r, i64 %i.ak) #5, !nosanitize !13
+  call void @__ubsan_handle_pointer_overflow(ptr nonnull @146, i64 %i.r, i64 %i.ak) #5, !nosanitize !13
   br label %_mm512_loadu_si512.exit48, !nosanitize !13
 
 _mm512_loadu_si512.exit48:                        ; preds = %_mm512_loadu_si512.exit49, %bb.k
@@ -311,7 +309,7 @@ bb.m:                                             ; preds = %_mm512_loadu_si512.
   br i1 %i.az, label %_mm512_loadu_si512.exit47, label %bb.n, !prof !16, !nosanitize !13
 
 bb.n:                                             ; preds = %bb.m
-  call void @__ubsan_handle_pointer_overflow(ptr nonnull @149, i64 %i.k, i64 %i.aw) #5, !nosanitize !13
+  call void @__ubsan_handle_pointer_overflow(ptr nonnull @147, i64 %i.k, i64 %i.aw) #5, !nosanitize !13
   br label %_mm512_loadu_si512.exit47, !nosanitize !13
 
 _mm512_loadu_si512.exit47:                        ; preds = %bb.m, %bb.n
@@ -324,7 +322,7 @@ _mm512_loadu_si512.exit47:                        ; preds = %bb.m, %bb.n
   br i1 %i.bf, label %_mm512_loadu_si512.exit46, label %bb.o, !prof !16, !nosanitize !13
 
 bb.o:                                             ; preds = %_mm512_loadu_si512.exit47
-  call void @__ubsan_handle_pointer_overflow(ptr nonnull @150, i64 %i.r, i64 %i.bc) #5, !nosanitize !13
+  call void @__ubsan_handle_pointer_overflow(ptr nonnull @148, i64 %i.r, i64 %i.bc) #5, !nosanitize !13
   br label %_mm512_loadu_si512.exit46, !nosanitize !13
 
 _mm512_loadu_si512.exit46:                        ; preds = %_mm512_loadu_si512.exit47, %bb.o
@@ -350,7 +348,7 @@ bb.q:                                             ; preds = %_mm512_loadu_si512.
   br i1 %i.br, label %_mm512_loadu_si512.exit45, label %bb.r, !prof !16, !nosanitize !13
 
 bb.r:                                             ; preds = %bb.q
-  call void @__ubsan_handle_pointer_overflow(ptr nonnull @151, i64 %i.k, i64 %i.bo) #5, !nosanitize !13
+  call void @__ubsan_handle_pointer_overflow(ptr nonnull @149, i64 %i.k, i64 %i.bo) #5, !nosanitize !13
   br label %_mm512_loadu_si512.exit45, !nosanitize !13
 
 _mm512_loadu_si512.exit45:                        ; preds = %bb.q, %bb.r
@@ -363,7 +361,7 @@ _mm512_loadu_si512.exit45:                        ; preds = %bb.q, %bb.r
   br i1 %i.bx, label %_mm512_loadu_si512.exit, label %bb.s, !prof !16, !nosanitize !13
 
 bb.s:                                             ; preds = %_mm512_loadu_si512.exit45
-  call void @__ubsan_handle_pointer_overflow(ptr nonnull @152, i64 %i.r, i64 %i.bu) #5, !nosanitize !13
+  call void @__ubsan_handle_pointer_overflow(ptr nonnull @150, i64 %i.r, i64 %i.bu) #5, !nosanitize !13
   br label %_mm512_loadu_si512.exit, !nosanitize !13
 
 _mm512_loadu_si512.exit:                          ; preds = %_mm512_loadu_si512.exit45, %bb.s
@@ -532,8 +530,8 @@ bb.z:                                             ; preds = %bb.y
   br i1 %i.v, label %zng_memread_8.exit, label %bb.aa, !prof !16, !nosanitize !13
 
 bb.aa:                                            ; preds = %.thread157
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @156, i64 %.pre) #5, !nosanitize !13
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @158, i64 %.pre) #5, !nosanitize !13
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @160, i64 %.pre) #5, !nosanitize !13
   br label %zng_memread_8.exit, !nosanitize !13
 
 zng_memread_8.exit:                               ; preds = %.thread157, %bb.aa
@@ -761,8 +759,8 @@ bb.bi:                                            ; preds = %bb.bh, %bb.bg
 
 bb.bj:                                            ; preds = %bb.bi
   %i.dh = ptrtoint ptr %i.db to i64, !nosanitize !13 ; 2 uses
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @160, i64 %i.dh) #5, !nosanitize !13
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @162, i64 %i.dh) #5, !nosanitize !13
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @164, i64 %i.dh) #5, !nosanitize !13
   br label %zng_memread_2.exit.i149, !nosanitize !13
 
 zng_memread_2.exit.i149:                          ; preds = %bb.bj, %bb.bi
@@ -862,8 +860,8 @@ bb.bv:                                            ; preds = %bb.bu, %bb.bt
 
 bb.bw:                                            ; preds = %bb.bv
   %i.en = ptrtoint ptr %i.eh to i64, !nosanitize !13 ; 2 uses
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @156, i64 %i.en) #5, !nosanitize !13
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @158, i64 %i.en) #5, !nosanitize !13
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @160, i64 %i.en) #5, !nosanitize !13
   br label %zng_memread_8.exit.i, !nosanitize !13
 
 zng_memread_8.exit.i:                             ; preds = %bb.bw, %bb.bv
@@ -889,8 +887,8 @@ bb.bz:                                            ; preds = %bb.by, %bb.bx
 
 bb.ca:                                            ; preds = %bb.bz
   %i.ev = ptrtoint ptr %i.ep to i64, !nosanitize !13 ; 2 uses
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @156, i64 %i.ev) #5, !nosanitize !13
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @158, i64 %i.ev) #5, !nosanitize !13
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @160, i64 %i.ev) #5, !nosanitize !13
   br label %zng_memread_8.exit.i151, !nosanitize !13
 
 zng_memread_8.exit.i151:                          ; preds = %bb.ca, %bb.bz
@@ -967,8 +965,8 @@ bb.cl:                                            ; preds = %bb.ck, %bb.cj
 
 bb.cm:                                            ; preds = %bb.cl
   %i.fy = ptrtoint ptr %i.fs to i64, !nosanitize !13 ; 2 uses
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @164, i64 %i.fy) #5, !nosanitize !13
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @166, i64 %i.fy) #5, !nosanitize !13
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @168, i64 %i.fy) #5, !nosanitize !13
   br label %zng_memread_4.exit.i, !nosanitize !13
 
 zng_memread_4.exit.i:                             ; preds = %bb.cm, %bb.cl
@@ -994,8 +992,8 @@ bb.cp:                                            ; preds = %bb.co, %bb.cn
 
 bb.cq:                                            ; preds = %bb.cp
   %i.gg = ptrtoint ptr %i.ga to i64, !nosanitize !13 ; 2 uses
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @164, i64 %i.gg) #5, !nosanitize !13
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @166, i64 %i.gg) #5, !nosanitize !13
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @168, i64 %i.gg) #5, !nosanitize !13
   br label %zng_memread_4.exit.i153, !nosanitize !13
 
 zng_memread_4.exit.i153:                          ; preds = %bb.cq, %bb.cp
@@ -1370,8 +1368,8 @@ bb.z:                                             ; preds = %bb.y
   br i1 %i.v, label %zng_memread_8.exit, label %bb.aa, !prof !16, !nosanitize !13
 
 bb.aa:                                            ; preds = %.thread290
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @156, i64 %.pre) #5, !nosanitize !13
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @158, i64 %.pre) #5, !nosanitize !13
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @160, i64 %.pre) #5, !nosanitize !13
   br label %zng_memread_8.exit, !nosanitize !13
 
 zng_memread_8.exit:                               ; preds = %.thread290, %bb.aa
@@ -1774,6 +1772,7 @@ bb.cn:                                            ; preds = %bb.cm
   %i.gk = trunc i64 %i.ar to i32
   %.sroa.0.sroa.0434.0.insert.ext = and i32 %i.gk, 65535
   %.sroa.0.sroa.0434.0.insert.insert = or disjoint i32 %.sroa.0.sroa.6.0.insert.ext, %.sroa.0.sroa.0434.0.insert.ext
+  %2 = zext i32 %i.o to i64
   br label %bb.co
 
 bb.co:                                            ; preds = %.lr.ph382, %.thread296
@@ -1819,8 +1818,8 @@ bb.cr:                                            ; preds = %bb.cq, %bb.cp
 
 bb.cs:                                            ; preds = %bb.cr
   %i.gy = ptrtoint ptr %i.gs to i64, !nosanitize !13 ; 2 uses
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @160, i64 %i.gy) #5, !nosanitize !13
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @162, i64 %i.gy) #5, !nosanitize !13
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @164, i64 %i.gy) #5, !nosanitize !13
   br label %zng_memread_2.exit.i, !nosanitize !13
 
 zng_memread_2.exit.i:                             ; preds = %bb.cs, %bb.cr
@@ -1846,8 +1845,8 @@ bb.cv:                                            ; preds = %bb.cu, %bb.ct
 
 bb.cw:                                            ; preds = %bb.cv
   %i.hg = ptrtoint ptr %i.ha to i64, !nosanitize !13 ; 2 uses
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @160, i64 %i.hg) #5, !nosanitize !13
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @162, i64 %i.hg) #5, !nosanitize !13
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @164, i64 %i.hg) #5, !nosanitize !13
   br label %zng_memread_2.exit.i282, !nosanitize !13
 
 zng_memread_2.exit.i282:                          ; preds = %bb.cw, %bb.cv
@@ -1951,8 +1950,8 @@ bb.di:                                            ; preds = %bb.dh, %bb.dg
 
 bb.dj:                                            ; preds = %bb.di
   %i.iq = ptrtoint ptr %i.ik to i64, !nosanitize !13 ; 2 uses
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @156, i64 %i.iq) #5, !nosanitize !13
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @158, i64 %i.iq) #5, !nosanitize !13
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @160, i64 %i.iq) #5, !nosanitize !13
   br label %zng_memread_8.exit.i, !nosanitize !13
 
 zng_memread_8.exit.i:                             ; preds = %bb.dj, %bb.di
@@ -1978,8 +1977,8 @@ bb.dm:                                            ; preds = %bb.dl, %bb.dk
 
 bb.dn:                                            ; preds = %bb.dm
   %i.iy = ptrtoint ptr %i.is to i64, !nosanitize !13 ; 2 uses
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @156, i64 %i.iy) #5, !nosanitize !13
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @158, i64 %i.iy) #5, !nosanitize !13
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @160, i64 %i.iy) #5, !nosanitize !13
   br label %zng_memread_8.exit.i284, !nosanitize !13
 
 zng_memread_8.exit.i284:                          ; preds = %bb.dn, %bb.dm
@@ -2056,8 +2055,8 @@ bb.dy:                                            ; preds = %bb.dx, %bb.dw
 
 bb.dz:                                            ; preds = %bb.dy
   %i.kb = ptrtoint ptr %i.jv to i64, !nosanitize !13 ; 2 uses
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @164, i64 %i.kb) #5, !nosanitize !13
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @166, i64 %i.kb) #5, !nosanitize !13
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @168, i64 %i.kb) #5, !nosanitize !13
   br label %zng_memread_4.exit.i, !nosanitize !13
 
 zng_memread_4.exit.i:                             ; preds = %bb.dz, %bb.dy
@@ -2083,8 +2082,8 @@ bb.ec:                                            ; preds = %bb.eb, %bb.ea
 
 bb.ed:                                            ; preds = %bb.ec
   %i.kj = ptrtoint ptr %i.kd to i64, !nosanitize !13 ; 2 uses
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @164, i64 %i.kj) #5, !nosanitize !13
   call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @166, i64 %i.kj) #5, !nosanitize !13
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @168, i64 %i.kj) #5, !nosanitize !13
   br label %zng_memread_4.exit.i286, !nosanitize !13
 
 zng_memread_4.exit.i286:                          ; preds = %bb.ed, %bb.ec
@@ -2242,31 +2241,19 @@ bb.fa:                                            ; preds = %bb.ez, %bb.ey
   br i1 %i.mi, label %bb.fb, label %.critedge, !prof !43
 
 bb.fb:                                            ; preds = %bb.fa
-  %i.mj = sub i16 %.7227, %.3185381               ; 3 uses
-  %2 = add nsw i32 %i.ls, -1
-  %3 = zext i16 %i.mj to i32
-  %i.mk = zext i16 %i.mj to i64
-  br label %4
+  %i.mj = sub i16 %.7227, %.3185381               ; 2 uses
+  %3 = zext i16 %i.mj to i64
+  %i.mk = zext nneg i32 %i.ls to i64
+  br label %bb.fc
 
-4:                                                ; preds = %bb.fb, %18
-  %.0373 = phi i32 [ 0, %bb.fb ], [ %14, %18 ]    ; 7 uses
-  %.0177372 = phi i16 [ %i.mj, %bb.fb ], [ %.1, %18 ] ; 2 uses
-  %.4371 = phi i16 [ 0, %bb.fb ], [ %.5, %18 ]
-  %5 = call { i32, i1 } @llvm.uadd.with.overflow.i32(i32 %3, i32 %.0373), !nosanitize !13 ; 2 uses
-  %6 = extractvalue { i32, i1 } %5, 0, !nosanitize !13
-  %7 = extractvalue { i32, i1 } %5, 1, !nosanitize !13
-  br i1 %7, label %8, label %bb.fc, !prof !14, !nosanitize !13
-
-8:                                                ; preds = %4
-  %9 = zext i32 %.0373 to i64, !nosanitize !13
-  call void @__ubsan_handle_add_overflow(ptr nonnull @119, i64 %i.mk, i64 %9) #6, !nosanitize !13
-  br label %bb.fc, !nosanitize !13
-
-bb.fc:                                            ; preds = %8, %4
-  %10 = and i32 %6, %i.o
-  %11 = zext i32 %10 to i64                       ; 2 uses
-  %i.ml = getelementptr inbounds nuw [2 x i8], ptr %i.ae, i64 %11 ; 2 uses
-  %i.mm = shl nuw nsw i64 %11, 1
+bb.fc:                                            ; preds = %bb.fl, %bb.fb
+  %indvars.iv = phi i64 [ 0, %bb.fb ], [ %indvars.iv.next, %bb.fl ] ; 5 uses
+  %.0177372 = phi i16 [ %i.mj, %bb.fb ], [ %.1, %bb.fl ] ; 2 uses
+  %.4371 = phi i16 [ 0, %bb.fb ], [ %.5, %bb.fl ]
+  %4 = add nuw nsw i64 %indvars.iv, %3
+  %5 = and i64 %4, %2                             ; 2 uses
+  %i.ml = getelementptr inbounds nuw [2 x i8], ptr %i.ae, i64 %5 ; 2 uses
+  %i.mm = shl nuw nsw i64 %5, 1
   %i.mn = add i64 %i.mm, %i.ga, !nosanitize !13   ; 3 uses
   %i.mo = icmp eq i64 %i.mn, 0
   %i.mp = xor i1 %i.gb, %i.mo
@@ -2275,7 +2262,7 @@ bb.fc:                                            ; preds = %8, %4
   br i1 %i.mr, label %bb.fe, label %bb.fd, !prof !16, !nosanitize !13
 
 bb.fd:                                            ; preds = %bb.fc
-  call void @__ubsan_handle_pointer_overflow(ptr nonnull @120, i64 %i.ga, i64 %i.mn) #5, !nosanitize !13
+  call void @__ubsan_handle_pointer_overflow(ptr nonnull @119, i64 %i.ga, i64 %i.mn) #5, !nosanitize !13
   br label %bb.fe, !nosanitize !13
 
 bb.fe:                                            ; preds = %bb.fd, %bb.fc
@@ -2286,7 +2273,7 @@ bb.fe:                                            ; preds = %bb.fd, %bb.fc
   br i1 %i.mv, label %bb.fg, label %bb.ff, !prof !16, !nosanitize !13
 
 bb.ff:                                            ; preds = %bb.fe
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @121, i64 %i.ms) #5, !nosanitize !13
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @120, i64 %i.ms) #5, !nosanitize !13
   br label %bb.fg, !nosanitize !13
 
 bb.fg:                                            ; preds = %bb.ff, %bb.fe
@@ -2296,14 +2283,14 @@ bb.fg:                                            ; preds = %bb.ff, %bb.fe
   br i1 %i.my, label %bb.fh, label %bb.fl
 
 bb.fh:                                            ; preds = %bb.fg
-  %i.mz = call { i32, i1 } @llvm.uadd.with.overflow.i32(i32 %i.gf, i32 %.0373), !nosanitize !13 ; 2 uses
+  %6 = trunc nuw nsw i64 %indvars.iv to i32
+  %i.mz = call { i32, i1 } @llvm.uadd.with.overflow.i32(i32 %i.gf, i32 %6), !nosanitize !13 ; 2 uses
   %i.na = extractvalue { i32, i1 } %i.mz, 0, !nosanitize !13
   %i.nb = extractvalue { i32, i1 } %i.mz, 1, !nosanitize !13
   br i1 %i.nb, label %bb.fi, label %bb.fj, !prof !14, !nosanitize !13
 
 bb.fi:                                            ; preds = %bb.fh
-  %12 = zext i32 %.0373 to i64, !nosanitize !13
-  call void @__ubsan_handle_add_overflow(ptr nonnull @122, i64 %i.gg, i64 %12) #6, !nosanitize !13
+  call void @__ubsan_handle_add_overflow(ptr nonnull @121, i64 %i.gg, i64 %indvars.iv) #6, !nosanitize !13
   br label %bb.fj, !nosanitize !13
 
 bb.fj:                                            ; preds = %bb.fi, %bb.fh
@@ -2311,34 +2298,24 @@ bb.fj:                                            ; preds = %bb.fi, %bb.fh
   br i1 %.not277, label %bb.fk, label %.thread296.thread327
 
 bb.fk:                                            ; preds = %bb.fj
-  %i.nc = trunc i32 %.0373 to i16
+  %i.nc = trunc i64 %indvars.iv to i16
   br label %bb.fl
 
-bb.fl:                                            ; preds = %bb.fg, %bb.fk
+bb.fl:                                            ; preds = %bb.fk, %bb.fg
   %.5 = phi i16 [ %i.nc, %bb.fk ], [ %.4371, %bb.fg ] ; 2 uses
   %.1 = phi i16 [ %i.mw, %bb.fk ], [ %.0177372, %bb.fg ] ; 3 uses
-  %13 = call { i32, i1 } @llvm.uadd.with.overflow.i32(i32 %.0373, i32 1), !nosanitize !13 ; 2 uses
-  %14 = extractvalue { i32, i1 } %13, 0, !nosanitize !13 ; 2 uses
-  %15 = extractvalue { i32, i1 } %13, 1, !nosanitize !13
-  br i1 %15, label %16, label %18, !prof !14, !nosanitize !13
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
+  %exitcond = icmp eq i64 %indvars.iv.next, %i.mk
+  br i1 %exitcond, label %bb.fm, label %bb.fc, !llvm.loop !46
 
-16:                                               ; preds = %bb.fl
-  %17 = zext i32 %.0373 to i64, !nosanitize !13
-  call void @__ubsan_handle_add_overflow(ptr nonnull @123, i64 %17, i64 1) #6, !nosanitize !13
-  br label %18, !nosanitize !13
-
-18:                                               ; preds = %16, %bb.fl
-  %.not269 = icmp ugt i32 %14, %2
-  br i1 %.not269, label %bb.fm, label %4, !llvm.loop !46
-
-bb.fm:                                            ; preds = %18
+bb.fm:                                            ; preds = %bb.fl
   %i.nd = getelementptr inbounds nuw i8, ptr %i.s, i64 %i.lx ; 5 uses
   %i.ne = add i64 %.pre, %i.lx, !nosanitize !13   ; 2 uses
   %.not270 = icmp ult i64 %i.ne, %.pre, !nosanitize !13
   br i1 %.not270, label %bb.fn, label %bb.fo, !prof !14, !nosanitize !13
 
 bb.fn:                                            ; preds = %bb.fm
-  call void @__ubsan_handle_pointer_overflow(ptr nonnull @124, i64 %.pre, i64 %i.ne) #5, !nosanitize !13
+  call void @__ubsan_handle_pointer_overflow(ptr nonnull @122, i64 %.pre, i64 %i.ne) #5, !nosanitize !13
   br label %bb.fo, !nosanitize !13
 
 bb.fo:                                            ; preds = %bb.fn, %bb.fm
@@ -2351,14 +2328,14 @@ bb.fo:                                            ; preds = %bb.fn, %bb.fm
   br i1 %i.nk, label %bb.fq, label %bb.fp, !prof !16, !nosanitize !13
 
 bb.fp:                                            ; preds = %bb.fo
-  call void @__ubsan_handle_pointer_overflow(ptr nonnull @125, i64 %i.ng, i64 %i.nh) #5, !nosanitize !13
+  call void @__ubsan_handle_pointer_overflow(ptr nonnull @123, i64 %i.ng, i64 %i.nh) #5, !nosanitize !13
   br label %bb.fq, !nosanitize !13
 
 bb.fq:                                            ; preds = %bb.fp, %bb.fo
   br i1 %i.e, label %bb.fs, label %bb.fr, !prof !16, !nosanitize !13
 
 bb.fr:                                            ; preds = %bb.fq
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @126, i64 %i.b) #5, !nosanitize !13
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @124, i64 %i.b) #5, !nosanitize !13
   br label %bb.fs, !nosanitize !13
 
 bb.fs:                                            ; preds = %bb.fq, %bb.fr
@@ -2376,7 +2353,7 @@ bb.ft:                                            ; preds = %bb.fs
 
 bb.fu:                                            ; preds = %bb.ft
   %i.ns = ptrtoint ptr %i.nl to i64, !nosanitize !13
-  call void @__ubsan_handle_function_type_mismatch(ptr nonnull @127, i64 %i.ns) #5, !nosanitize !13
+  call void @__ubsan_handle_function_type_mismatch(ptr nonnull @125, i64 %i.ns) #5, !nosanitize !13
   br label %bb.fv, !nosanitize !13
 
 bb.fv:                                            ; preds = %bb.fs, %bb.fu, %bb.ft
@@ -2386,7 +2363,7 @@ bb.fv:                                            ; preds = %bb.fs, %bb.fu, %bb.
   br i1 %i.e, label %bb.fx, label %bb.fw, !prof !16, !nosanitize !13
 
 bb.fw:                                            ; preds = %bb.fv
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @128, i64 %i.b) #5, !nosanitize !13
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @126, i64 %i.b) #5, !nosanitize !13
   br label %bb.fx, !nosanitize !13
 
 bb.fx:                                            ; preds = %bb.fv, %bb.fw
@@ -2404,7 +2381,7 @@ bb.fy:                                            ; preds = %bb.fx
 
 bb.fz:                                            ; preds = %bb.fy
   %i.od = ptrtoint ptr %i.nw to i64, !nosanitize !13
-  call void @__ubsan_handle_function_type_mismatch(ptr nonnull @129, i64 %i.od) #5, !nosanitize !13
+  call void @__ubsan_handle_function_type_mismatch(ptr nonnull @127, i64 %i.od) #5, !nosanitize !13
   br label %bb.ga, !nosanitize !13
 
 bb.ga:                                            ; preds = %bb.fy, %bb.fz, %bb.fx
@@ -2415,7 +2392,7 @@ bb.ga:                                            ; preds = %bb.fy, %bb.fz, %bb.
 
 bb.gb:                                            ; preds = %bb.ga
   %i.og = add i64 %i.of, 1, !nosanitize !13
-  call void @__ubsan_handle_pointer_overflow(ptr nonnull @130, i64 %i.of, i64 %i.og) #5, !nosanitize !13
+  call void @__ubsan_handle_pointer_overflow(ptr nonnull @128, i64 %i.of, i64 %i.og) #5, !nosanitize !13
   br label %bb.gc, !nosanitize !13
 
 bb.gc:                                            ; preds = %bb.ga, %bb.gb
@@ -2425,7 +2402,7 @@ bb.gc:                                            ; preds = %bb.ga, %bb.gb
   br i1 %i.e, label %bb.ge, label %bb.gd, !prof !16, !nosanitize !13
 
 bb.gd:                                            ; preds = %bb.gc
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @131, i64 %i.b) #5, !nosanitize !13
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @129, i64 %i.b) #5, !nosanitize !13
   br label %bb.ge, !nosanitize !13
 
 bb.ge:                                            ; preds = %bb.gc, %bb.gd
@@ -2443,7 +2420,7 @@ bb.gf:                                            ; preds = %bb.ge
 
 bb.gg:                                            ; preds = %bb.gf
   %i.or = ptrtoint ptr %i.ok to i64, !nosanitize !13
-  call void @__ubsan_handle_function_type_mismatch(ptr nonnull @132, i64 %i.or) #5, !nosanitize !13
+  call void @__ubsan_handle_function_type_mismatch(ptr nonnull @130, i64 %i.or) #5, !nosanitize !13
   br label %bb.gh, !nosanitize !13
 
 bb.gh:                                            ; preds = %bb.gf, %bb.gg, %bb.ge
@@ -2453,7 +2430,7 @@ bb.gh:                                            ; preds = %bb.gf, %bb.gg, %bb.
 
 bb.gi:                                            ; preds = %bb.gh
   %i.ot = add i64 %i.of, 2, !nosanitize !13
-  call void @__ubsan_handle_pointer_overflow(ptr nonnull @133, i64 %i.of, i64 %i.ot) #5, !nosanitize !13
+  call void @__ubsan_handle_pointer_overflow(ptr nonnull @131, i64 %i.of, i64 %i.ot) #5, !nosanitize !13
   br label %bb.gj, !nosanitize !13
 
 bb.gj:                                            ; preds = %bb.gh, %bb.gi
@@ -2463,7 +2440,7 @@ bb.gj:                                            ; preds = %bb.gh, %bb.gi
   br i1 %i.e, label %bb.gl, label %bb.gk, !prof !16, !nosanitize !13
 
 bb.gk:                                            ; preds = %bb.gj
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @134, i64 %i.b) #5, !nosanitize !13
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @132, i64 %i.b) #5, !nosanitize !13
   br label %bb.gl, !nosanitize !13
 
 bb.gl:                                            ; preds = %bb.gj, %bb.gk
@@ -2481,7 +2458,7 @@ bb.gl:                                            ; preds = %bb.gj, %bb.gk
   br i1 %i.ph, label %bb.gn, label %bb.gm, !prof !16, !nosanitize !13
 
 bb.gm:                                            ; preds = %bb.gl
-  call void @__ubsan_handle_pointer_overflow(ptr nonnull @135, i64 %i.pb, i64 %i.pc) #5, !nosanitize !13
+  call void @__ubsan_handle_pointer_overflow(ptr nonnull @133, i64 %i.pb, i64 %i.pc) #5, !nosanitize !13
   br label %bb.gn, !nosanitize !13
 
 bb.gn:                                            ; preds = %bb.gm, %bb.gl
@@ -2492,7 +2469,7 @@ bb.gn:                                            ; preds = %bb.gm, %bb.gl
   br i1 %i.pl, label %bb.gp, label %bb.go, !prof !16, !nosanitize !13
 
 bb.go:                                            ; preds = %bb.gn
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @136, i64 %i.pi) #5, !nosanitize !13
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @134, i64 %i.pi) #5, !nosanitize !13
   br label %bb.gp, !nosanitize !13
 
 bb.gp:                                            ; preds = %bb.go, %bb.gn
@@ -2525,7 +2502,7 @@ bb.gr:                                            ; preds = %bb.gq, %bb.gp
   br i1 %i.qc, label %bb.gt, label %bb.gs, !prof !16, !nosanitize !13
 
 bb.gs:                                            ; preds = %bb.gr
-  call void @__ubsan_handle_pointer_overflow(ptr nonnull @137, i64 %i.t, i64 %i.pw) #5, !nosanitize !13
+  call void @__ubsan_handle_pointer_overflow(ptr nonnull @135, i64 %i.t, i64 %i.pw) #5, !nosanitize !13
   br label %bb.gt, !nosanitize !13
 
 bb.gt:                                            ; preds = %bb.gs, %bb.gr
@@ -2539,7 +2516,7 @@ bb.gt:                                            ; preds = %bb.gs, %bb.gr
   br i1 %i.qj, label %.thread296, label %bb.gu, !prof !16, !nosanitize !13
 
 bb.gu:                                            ; preds = %bb.gt
-  call void @__ubsan_handle_pointer_overflow(ptr nonnull @138, i64 %i.qe, i64 %i.qf) #5, !nosanitize !13
+  call void @__ubsan_handle_pointer_overflow(ptr nonnull @136, i64 %i.qe, i64 %i.qf) #5, !nosanitize !13
   br label %.thread296, !nosanitize !13
 
 .critedge:                                        ; preds = %zng_memread_8.exit288, %bb.fa
@@ -2551,7 +2528,7 @@ bb.gu:                                            ; preds = %bb.gt
   br i1 %i.qo, label %bb.gw, label %bb.gv, !prof !16, !nosanitize !13
 
 bb.gv:                                            ; preds = %.critedge
-  call void @__ubsan_handle_pointer_overflow(ptr nonnull @139, i64 %i.lh, i64 %i.ql) #5, !nosanitize !13
+  call void @__ubsan_handle_pointer_overflow(ptr nonnull @137, i64 %i.lh, i64 %i.ql) #5, !nosanitize !13
   br label %bb.gw, !nosanitize !13
 
 bb.gw:                                            ; preds = %bb.gv, %.critedge, %bb.er
@@ -2567,7 +2544,7 @@ bb.gw:                                            ; preds = %bb.gv, %.critedge, 
 
 bb.gx:                                            ; preds = %bb.gw
   %i.qs = zext nneg i32 %.5198 to i64, !nosanitize !13
-  call void @__ubsan_handle_sub_overflow(ptr nonnull @140, i64 %i.qs, i64 1) #6, !nosanitize !13
+  call void @__ubsan_handle_sub_overflow(ptr nonnull @138, i64 %i.qs, i64 1) #6, !nosanitize !13
   br label %bb.gy, !nosanitize !13
 
 bb.gy:                                            ; preds = %bb.gx, %bb.gw
@@ -2587,7 +2564,7 @@ bb.gz:                                            ; preds = %bb.gy
   br i1 %i.rb, label %bb.hb, label %bb.ha, !prof !16, !nosanitize !13
 
 bb.ha:                                            ; preds = %bb.gz
-  call void @__ubsan_handle_pointer_overflow(ptr nonnull @141, i64 %i.ga, i64 %i.qx) #5, !nosanitize !13
+  call void @__ubsan_handle_pointer_overflow(ptr nonnull @139, i64 %i.ga, i64 %i.qx) #5, !nosanitize !13
   br label %bb.hb, !nosanitize !13
 
 bb.hb:                                            ; preds = %bb.ha, %bb.gz
@@ -2598,7 +2575,7 @@ bb.hb:                                            ; preds = %bb.ha, %bb.gz
   br i1 %i.rf, label %bb.hd, label %bb.hc, !prof !16, !nosanitize !13
 
 bb.hc:                                            ; preds = %bb.hb
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @142, i64 %i.rc) #5, !nosanitize !13
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @140, i64 %i.rc) #5, !nosanitize !13
   br label %bb.hd, !nosanitize !13
 
 bb.hd:                                            ; preds = %bb.hc, %bb.hb
@@ -2626,7 +2603,7 @@ bb.hd:                                            ; preds = %bb.hc, %bb.hb
   br i1 %i.e, label %bb.hf, label %bb.he, !prof !16, !nosanitize !13
 
 bb.he:                                            ; preds = %.thread296.thread327
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @143, i64 %i.b) #5, !nosanitize !13
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @141, i64 %i.b) #5, !nosanitize !13
   br label %bb.hf, !nosanitize !13
 
 bb.hf:                                            ; preds = %.thread296.thread327, %bb.he
@@ -2638,7 +2615,7 @@ bb.hg:                                            ; preds = %bb.hf
   br i1 %i.e, label %bb.hi, label %bb.hh, !prof !16, !nosanitize !13
 
 bb.hh:                                            ; preds = %bb.hg
-  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @144, i64 %i.b) #5, !nosanitize !13
+  call void @__ubsan_handle_type_mismatch_v1(ptr nonnull @142, i64 %i.b) #5, !nosanitize !13
   br label %bb.hi, !nosanitize !13
 
 bb.hi:                                            ; preds = %bb.hg, %bb.hh
