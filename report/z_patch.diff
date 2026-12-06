@@ -1,0 +1,219 @@
+diff --git a/llvm/lib/Transforms/AggressiveInstCombine/AggressiveInstCombine.cpp b/llvm/lib/Transforms/AggressiveInstCombine/AggressiveInstCombine.cpp
+index 3e3588c2946958..433178c22335c5 100644
+--- a/llvm/lib/Transforms/AggressiveInstCombine/AggressiveInstCombine.cpp
++++ b/llvm/lib/Transforms/AggressiveInstCombine/AggressiveInstCombine.cpp
+@@ -977,20 +977,31 @@ static bool tryToRecognizeTableBasedCttz(LoadInst *LI, Type *AccessType,
+   if (InputBits != 16 && InputBits != 32 && InputBits != 64 && InputBits != 128)
+     return false;
+ 
+-  if (!GEPScale.isIntN(InputBits) ||
+-      !isCTTZTable(GVTable->getInitializer(), *MulConst, *ShiftConst,
+-                   AndCst ? *AndCst : APInt::getAllOnes(InputBits), AccessType,
+-                   InputBits, GEPScale.zextOrTrunc(InputBits), DL))
++  // InputBits maybe of higher width than the table due to earlier widening.
++  unsigned CttzBits = InputBits;
++  if (AndCst) {
++    unsigned IndexBits =
++        ShiftConst->getLimitedValue(InputBits) + AndCst->getActiveBits();
++    CttzBits = std::clamp<unsigned>(PowerOf2Ceil(IndexBits), 16, InputBits);
++  }
++
++  if (!GEPScale.isIntN(CttzBits) ||
++      !isCTTZTable(GVTable->getInitializer(), MulConst->trunc(CttzBits),
++                   ShiftConst->trunc(CttzBits),
++                   AndCst ? AndCst->trunc(CttzBits)
++                          : APInt::getAllOnes(CttzBits),
++                   AccessType, CttzBits, GEPScale.zextOrTrunc(CttzBits), DL))
+     return false;
+ 
+   ConstantInt *ZeroTableElem = cast<ConstantInt>(
+       ConstantFoldLoadFromConst(GVTable->getInitializer(), AccessType, DL));
+-  bool DefinedForZero = ZeroTableElem->equalsInt(InputBits);
++  bool DefinedForZero = ZeroTableElem->equalsInt(CttzBits);
+ 
+   IRBuilder<> B(LI);
+   ConstantInt *BoolConst = B.getInt1(!DefinedForZero);
+-  Type *XType = X1->getType();
+-  auto Cttz = B.CreateIntrinsic(Intrinsic::cttz, {XType}, {X1, BoolConst});
++  Type *XType = B.getIntNTy(CttzBits);
++  Value *X = B.CreateTrunc(X1, XType);
++  Value *Cttz = B.CreateIntrinsic(Intrinsic::cttz, {XType}, {X, BoolConst});
+   Value *Res = B.CreateZExtOrTrunc(Cttz, AccessType);
+ 
+   if (!DefinedForZero) {
+@@ -999,7 +1010,7 @@ static bool tryToRecognizeTableBasedCttz(LoadInst *LI, Type *AccessType,
+     // 0 unchanged, as the table's element type may be wider than the input
+     // type (and directly truncating ZeroTableElem into the input type could
+     // incorrectly drop bits).
+-    auto Cmp = B.CreateICmpEQ(X1, ConstantInt::get(XType, 0));
++    auto Cmp = B.CreateICmpEQ(X, ConstantInt::get(XType, 0));
+     Res = B.CreateSelect(Cmp, ZeroTableElem, Res);
+ 
+     // The true branch of select handles the cttz(0) case, which is rare.
+diff --git a/llvm/test/Transforms/AggressiveInstCombine/lower-table-based-cttz-basics.ll b/llvm/test/Transforms/AggressiveInstCombine/lower-table-based-cttz-basics.ll
+index 58fb8c0a477469..2dbc51ff573222 100644
+--- a/llvm/test/Transforms/AggressiveInstCombine/lower-table-based-cttz-basics.ll
++++ b/llvm/test/Transforms/AggressiveInstCombine/lower-table-based-cttz-basics.ll
+@@ -543,6 +543,75 @@ entry:
+   ret i128 %res
+ }
+ 
++; Allow i32 index widened to i64 from InstCombine widening a zext.
++define i32 @ctz1_widened_index(i64 %x) {
++; CHECK-LABEL: @ctz1_widened_index(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[TMP0:%.*]] = trunc i64 [[X:%.*]] to i32
++; CHECK-NEXT:    [[TMP1:%.*]] = call i32 @llvm.cttz.i32(i32 [[TMP0]], i1 true)
++; CHECK-NEXT:    [[TMP2:%.*]] = trunc i32 [[TMP1]] to i8
++; CHECK-NEXT:    [[TMP3:%.*]] = icmp eq i32 [[TMP0]], 0
++; CHECK-NEXT:    [[TMP4:%.*]] = select i1 [[TMP3]], i8 0, i8 [[TMP2]], !prof [[PROF_1:![0-9]+]]
++; CHECK-NEXT:    [[CONV:%.*]] = zext i8 [[TMP4]] to i32
++; CHECK-NEXT:    ret i32 [[CONV]]
++;
++entry:
++  %sub = sub i64 0, %x
++  %and = and i64 %x, %sub
++  %mul = mul i64 %and, 125613361
++  %shr = lshr i64 %mul, 27
++  %idx = and i64 %shr, 31
++  %arrayidx = getelementptr inbounds nuw i8, ptr @ctz7.table, i64 %idx
++  %0 = load i8, ptr %arrayidx, align 1
++  %conv = zext i8 %0 to i32
++  ret i32 %conv
++}
++
++define i32 @ctz1_widened_index_high_half(i64 %v) {
++; CHECK-LABEL: @ctz1_widened_index_high_half(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[X:%.*]] = lshr exact i64 [[V:%.*]], 32
++; CHECK-NEXT:    [[TMP0:%.*]] = trunc i64 [[X]] to i32
++; CHECK-NEXT:    [[TMP1:%.*]] = call i32 @llvm.cttz.i32(i32 [[TMP0]], i1 true)
++; CHECK-NEXT:    [[TMP2:%.*]] = trunc i32 [[TMP1]] to i8
++; CHECK-NEXT:    [[TMP3:%.*]] = icmp eq i32 [[TMP0]], 0
++; CHECK-NEXT:    [[TMP4:%.*]] = select i1 [[TMP3]], i8 0, i8 [[TMP2]], !prof [[PROF_1:![0-9]+]]
++; CHECK-NEXT:    [[CONV:%.*]] = zext i8 [[TMP4]] to i32
++; CHECK-NEXT:    ret i32 [[CONV]]
++;
++entry:
++  %x = lshr exact i64 %v, 32
++  %sub = sub nsw i64 0, %x
++  %and = and i64 %x, %sub
++  %mul = mul nuw nsw i64 %and, 125613361
++  %shr = lshr i64 %mul, 27
++  %idx = and i64 %shr, 31
++  %arrayidx = getelementptr inbounds nuw i8, ptr @ctz7.table, i64 %idx
++  %0 = load i8, ptr %arrayidx, align 1
++  %conv = zext i8 %0 to i32
++  ret i32 %conv
++}
++
++define i32 @ctz3_widened_index(i64 %x) {
++; CHECK-LABEL: @ctz3_widened_index(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[TMP0:%.*]] = trunc i64 [[X:%.*]] to i32
++; CHECK-NEXT:    [[TMP1:%.*]] = call i32 @llvm.cttz.i32(i32 [[TMP0]], i1 true)
++; CHECK-NEXT:    [[TMP2:%.*]] = icmp eq i32 [[TMP0]], 0
++; CHECK-NEXT:    [[TMP3:%.*]] = select i1 [[TMP2]], i32 0, i32 [[TMP1]], !prof [[PROF_1:![0-9]+]]
++; CHECK-NEXT:    ret i32 [[TMP3]]
++;
++entry:
++  %sub = sub i64 0, %x
++  %and = and i64 %x, %sub
++  %mul = mul i64 %and, 81224991
++  %shr = lshr i64 %mul, 27
++  %idx = and i64 %shr, 31
++  %arrayidx = getelementptr inbounds nuw [4 x i8], ptr @ctz3.table, i64 %idx
++  %0 = load i32, ptr %arrayidx, align 4
++  ret i32 %0
++}
++
+ !0 = !{!"function_entry_count", i64 1000}
+ ; CHECK: [[PROF_0]] = !{!"function_entry_count", i64 1000}
+ ; CHECK: [[PROF_1]] = !{!"branch_weights", i32 1, i32 1048575}
+diff --git a/llvm/test/Transforms/AggressiveInstCombine/negative-lower-table-based-cttz.ll b/llvm/test/Transforms/AggressiveInstCombine/negative-lower-table-based-cttz.ll
+index 4a417d12883480..81524dbe13aa5c 100644
+--- a/llvm/test/Transforms/AggressiveInstCombine/negative-lower-table-based-cttz.ll
++++ b/llvm/test/Transforms/AggressiveInstCombine/negative-lower-table-based-cttz.ll
+@@ -153,3 +153,82 @@ entry:
+   %0 = load i32, ptr %arrayidx, align 4
+   ret i32 %0
+ }
++
++;; An i32 index widened to i64 with the invalid table constant.
++define i32 @ctz1_widened_index(i64 %x) {
++; CHECK-LABEL: @ctz1_widened_index(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[SUB:%.*]] = sub i64 0, [[X:%.*]]
++; CHECK-NEXT:    [[AND:%.*]] = and i64 [[X]], [[SUB]]
++; CHECK-NEXT:    [[MUL:%.*]] = mul i64 [[AND]], 125613361
++; CHECK-NEXT:    [[SHR:%.*]] = lshr i64 [[MUL]], 27
++; CHECK-NEXT:    [[IDX:%.*]] = and i64 [[SHR]], 31
++; CHECK-NEXT:    [[ARRAYIDX:%.*]] = getelementptr inbounds nuw i8, ptr @ctz1.table, i64 [[IDX]]
++; CHECK-NEXT:    [[TMP0:%.*]] = load i8, ptr [[ARRAYIDX]], align 1
++; CHECK-NEXT:    [[CONV:%.*]] = zext i8 [[TMP0]] to i32
++; CHECK-NEXT:    ret i32 [[CONV]]
++;
++entry:
++  %sub = sub i64 0, %x
++  %and = and i64 %x, %sub
++  %mul = mul i64 %and, 125613361
++  %shr = lshr i64 %mul, 27
++  %idx = and i64 %shr, 31
++  %arrayidx = getelementptr inbounds nuw i8, ptr @ctz1.table, i64 %idx
++  %0 = load i8, ptr %arrayidx, align 1
++  %conv = zext i8 %0 to i32
++  ret i32 %conv
++}
++
++;; The mask also keeps product bit 32, so the index depends on more than the
++;; low 32 bits of the input.
++define i32 @ctz2_widened_index_mask_too_wide(i64 %x) {
++; CHECK-LABEL: @ctz2_widened_index_mask_too_wide(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[SUB:%.*]] = sub i64 0, [[X:%.*]]
++; CHECK-NEXT:    [[AND:%.*]] = and i64 [[X]], [[SUB]]
++; CHECK-NEXT:    [[MUL:%.*]] = mul i64 [[AND]], 125613361
++; CHECK-NEXT:    [[SHR:%.*]] = lshr i64 [[MUL]], 27
++; CHECK-NEXT:    [[IDX:%.*]] = and i64 [[SHR]], 63
++; CHECK-NEXT:    [[ARRAYIDX:%.*]] = getelementptr inbounds nuw i8, ptr @ctz2.table, i64 [[IDX]]
++; CHECK-NEXT:    [[TMP0:%.*]] = load i8, ptr [[ARRAYIDX]], align 1
++; CHECK-NEXT:    [[CONV:%.*]] = zext i8 [[TMP0]] to i32
++; CHECK-NEXT:    ret i32 [[CONV]]
++;
++entry:
++  %sub = sub i64 0, %x
++  %and = and i64 %x, %sub
++  %mul = mul i64 %and, 125613361
++  %shr = lshr i64 %mul, 27
++  %idx = and i64 %shr, 63
++  %arrayidx = getelementptr inbounds nuw i8, ptr @ctz2.table, i64 %idx
++  %0 = load i8, ptr %arrayidx, align 1
++  %conv = zext i8 %0 to i32
++  ret i32 %conv
++}
++
++;; The mask drops an index bit.
++define i32 @ctz2_widened_index_mask_too_narrow(i64 %x) {
++; CHECK-LABEL: @ctz2_widened_index_mask_too_narrow(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[SUB:%.*]] = sub i64 0, [[X:%.*]]
++; CHECK-NEXT:    [[AND:%.*]] = and i64 [[X]], [[SUB]]
++; CHECK-NEXT:    [[MUL:%.*]] = mul i64 [[AND]], 125613361
++; CHECK-NEXT:    [[SHR:%.*]] = lshr i64 [[MUL]], 27
++; CHECK-NEXT:    [[IDX:%.*]] = and i64 [[SHR]], 15
++; CHECK-NEXT:    [[ARRAYIDX:%.*]] = getelementptr inbounds nuw i8, ptr @ctz2.table, i64 [[IDX]]
++; CHECK-NEXT:    [[TMP0:%.*]] = load i8, ptr [[ARRAYIDX]], align 1
++; CHECK-NEXT:    [[CONV:%.*]] = zext i8 [[TMP0]] to i32
++; CHECK-NEXT:    ret i32 [[CONV]]
++;
++entry:
++  %sub = sub i64 0, %x
++  %and = and i64 %x, %sub
++  %mul = mul i64 %and, 125613361
++  %shr = lshr i64 %mul, 27
++  %idx = and i64 %shr, 15
++  %arrayidx = getelementptr inbounds nuw i8, ptr @ctz2.table, i64 %idx
++  %0 = load i8, ptr %arrayidx, align 1
++  %conv = zext i8 %0 to i32
++  ret i32 %conv
++}
