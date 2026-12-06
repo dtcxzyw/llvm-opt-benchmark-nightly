@@ -205,8 +205,7 @@ bb.ag:                                            ; preds = %bb.af, %bb.ae
   br i1 %i.co, label %bb.aj, label %bb.ai
 
 bb.ah:                                            ; preds = %bb.af
-  %2 = or i32 %i.bl, 1
-  %i.cp = call range(i32 11, 32) i32 @llvm.ctlz.i32(i32 %2, i1 true)
+  %i.cp = call range(i32 11, 33) i32 @llvm.ctlz.i32(i32 range(i32 0, 1114112) %i.bl, i1 true)
   %i.cq = lshr i32 %i.cp, 2
   %i.cr = zext nneg i32 %i.cq to i64              ; 2 uses
   %i.cs = add nsw i64 %i.cr, -2                   ; 2 uses
@@ -609,8 +608,7 @@ bb.z:                                             ; preds = %._crit_edge
   br i1 %.not31, label %bb.aa, label %bb.ab
 
 bb.aa:                                            ; preds = %bb.z
-  %5 = or i64 %1, 1
-  %i.do = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %5, i1 true)
+  %i.do = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.dp = trunc nuw nsw i64 %i.do to i32
   %i.dq = shl nuw nsw i32 %i.dp, 1
   %i.dr = xor i32 %i.dq, 126
@@ -965,8 +963,7 @@ bb.z:                                             ; preds = %._crit_edge
   br i1 %.not31, label %bb.aa, label %bb.ab
 
 bb.aa:                                            ; preds = %bb.z
-  %5 = or i64 %1, 1
-  %i.do = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %5, i1 true)
+  %i.do = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.dp = trunc nuw nsw i64 %i.do to i32
   %i.dq = shl nuw nsw i32 %i.dp, 1
   %i.dr = xor i32 %i.dq, 126
@@ -1369,8 +1366,7 @@ _ZN4core5slice4sort6shared17find_existing_run17h025273f397fbf4c7E.exit.thread: ;
   br i1 %i.h, label %bb.e, label %"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$7reverse17hc4539d735e493411E.exit"
 
 bb.d:                                             ; preds = %_ZN4core5slice4sort6shared17find_existing_run17h025273f397fbf4c7E.exit
-  %2 = or i64 %1, 1
-  %i.aa = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %2, i1 true)
+  %i.aa = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.ab = trunc nuw nsw i64 %i.aa to i32
   %i.ac = shl nuw nsw i32 %i.ab, 1
   %i.ad = xor i32 %i.ac, 126

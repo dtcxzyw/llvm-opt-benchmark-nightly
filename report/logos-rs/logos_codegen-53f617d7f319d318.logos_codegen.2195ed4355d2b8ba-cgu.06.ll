@@ -202,8 +202,7 @@ _RINvNtNtNtCskKLDkoKarTP_4core5slice4sort6shared17find_existing_runINtNtNtB8_3op
   br i1 %i.c, label %bb.f, label %.thread
 
 bb.e:                                             ; preds = %_RINvNtNtNtCskKLDkoKarTP_4core5slice4sort6shared17find_existing_runINtNtNtB8_3ops5range14RangeInclusivehENCINvMB6_SB12_20sort_unstable_by_keyhNCNvMs1_NtCs2SM5xCHwwDm_13logos_codegen5graphNtB2n_9StateData9can_errors_0E0EB2p_.exit
-  %3 = or i64 %1, 1
-  %i.m = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.m = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.n = trunc nuw nsw i64 %i.m to i32
   %i.o = shl nuw nsw i32 %i.n, 1
   %i.p = xor i32 %i.o, 126
@@ -269,8 +268,7 @@ _RINvNtNtNtCskKLDkoKarTP_4core5slice4sort6shared17find_existing_runNtNtCs2SM5xCH
   br i1 %i.c, label %bb.f, label %.thread
 
 bb.e:                                             ; preds = %_RINvNtNtNtCskKLDkoKarTP_4core5slice4sort6shared17find_existing_runNtNtCs2SM5xCHwwDm_13logos_codegen5graph10GraphErrorNvYB12_NtNtB8_3cmp10PartialOrd2ltEB16_.exit
-  %3 = or i64 %1, 1
-  %i.m = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.m = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.n = trunc nuw nsw i64 %i.m to i32
   %i.o = shl nuw nsw i32 %i.n, 1
   %i.p = xor i32 %i.o, 126
@@ -336,8 +334,7 @@ _RINvNtNtNtCskKLDkoKarTP_4core5slice4sort6shared17find_existing_runNtNtCs2SM5xCH
   br i1 %i.c, label %bb.f, label %.thread
 
 bb.e:                                             ; preds = %_RINvNtNtNtCskKLDkoKarTP_4core5slice4sort6shared17find_existing_runNtNtCs2SM5xCHwwDm_13logos_codegen5graph5StateNvYB12_NtNtB8_3cmp10PartialOrd2ltEB16_.exit
-  %3 = or i64 %1, 1
-  %i.m = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.m = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.n = trunc nuw nsw i64 %i.m to i32
   %i.o = shl nuw nsw i32 %i.n, 1
   %i.p = xor i32 %i.o, 126
@@ -403,8 +400,7 @@ _RINvNtNtNtCskKLDkoKarTP_4core5slice4sort6shared17find_existing_runNtNtNtCsaKDqX
   br i1 %i.c, label %bb.f, label %.thread
 
 bb.e:                                             ; preds = %_RINvNtNtNtCskKLDkoKarTP_4core5slice4sort6shared17find_existing_runNtNtNtCsaKDqXqZWSq0_14regex_automata4util10primitives7StateIDNvYB12_NtNtB8_3cmp10PartialOrd2ltECs2SM5xCHwwDm_13logos_codegen.exit
-  %3 = or i64 %1, 1
-  %i.m = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.m = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.n = trunc nuw nsw i64 %i.m to i32
   %i.o = shl nuw nsw i32 %i.n, 1
   %i.p = xor i32 %i.o, 126
@@ -470,8 +466,7 @@ _RINvNtNtNtCskKLDkoKarTP_4core5slice4sort6shared17find_existing_runRNtCsgSMwPvzV
   br i1 %i.c, label %bb.f, label %.thread
 
 bb.e:                                             ; preds = %_RINvNtNtNtCskKLDkoKarTP_4core5slice4sort6shared17find_existing_runRNtCsgSMwPvzVUxY_11proc_macro25IdentNvYB12_NtNtB8_3cmp10PartialOrd2ltECs2SM5xCHwwDm_13logos_codegen.exit
-  %3 = or i64 %1, 1
-  %i.m = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.m = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.n = trunc nuw nsw i64 %i.m to i32
   %i.o = shl nuw nsw i32 %i.n, 1
   %i.p = xor i32 %i.o, 126
@@ -537,8 +532,7 @@ _RINvNtNtNtCskKLDkoKarTP_4core5slice4sort6shared17find_existing_runTNtNtCs2SM5xC
   br i1 %i.c, label %bb.f, label %.thread
 
 bb.e:                                             ; preds = %_RINvNtNtNtCskKLDkoKarTP_4core5slice4sort6shared17find_existing_runTNtNtCs2SM5xCHwwDm_13logos_codegen5graph9ByteClassNtB15_5StateENCINvMB6_SB12_20sort_unstable_by_keyB1Q_NCNvMs1_B15_NtB15_9StateData16set_normal_edgess_0E0EB17_.exit
-  %3 = or i64 %1, 1
-  %i.m = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.m = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.n = trunc nuw nsw i64 %i.m to i32
   %i.o = shl nuw nsw i32 %i.n, 1
   %i.p = xor i32 %i.o, 126
@@ -604,8 +598,7 @@ _RINvNtNtNtCskKLDkoKarTP_4core5slice4sort6shared17find_existing_runTRAbj100_RjEN
   br i1 %i.c, label %bb.f, label %.thread
 
 bb.e:                                             ; preds = %_RINvNtNtNtCskKLDkoKarTP_4core5slice4sort6shared17find_existing_runTRAbj100_RjENCINvMB6_SB12_20sort_unstable_by_keyjNCNvMNtCs2SM5xCHwwDm_13logos_codegen9generatorNtB1U_9Generator11render_luts0E0EB1W_.exit
-  %3 = or i64 %1, 1
-  %i.m = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.m = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.n = trunc nuw nsw i64 %i.m to i32
   %i.o = shl nuw nsw i32 %i.n, 1
   %i.p = xor i32 %i.o, 126

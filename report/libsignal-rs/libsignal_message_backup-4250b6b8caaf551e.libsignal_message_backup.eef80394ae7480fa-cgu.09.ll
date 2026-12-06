@@ -204,8 +204,7 @@ bb.x:                                             ; preds = %bb.v
   unreachable
 
 bb.y:                                             ; preds = %bb.u
-  %1 = or i32 %i.ba, 1
-  %i.be = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %1, i1 true)
+  %i.be = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.ba, i1 true)
   %i.bf = trunc nuw nsw i32 %i.be to i8
   %.lhs.trunc.i.i = sub nuw nsw i8 38, %i.bf
   %i.bg = udiv i8 %.lhs.trunc.i.i, 7
@@ -334,8 +333,7 @@ bb.aj:                                            ; preds = %bb.ap
   br i1 %i.dd, label %bb.al, label %bb.ak
 
 bb.ak:                                            ; preds = %.lr.ph179
-  %2 = or i64 %i.db, 1
-  %i.de = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %2, i1 true)
+  %i.de = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.db, i1 true)
   %i.df = trunc nuw nsw i64 %i.de to i8
   %.lhs.trunc.i.i75 = sub nuw nsw i8 70, %i.df
   %i.dg = udiv i8 %.lhs.trunc.i.i75, 7
@@ -352,8 +350,7 @@ bb.al:                                            ; preds = %bb.ak, %.lr.ph179
   br i1 %i.dl, label %bb.an, label %bb.am
 
 bb.am:                                            ; preds = %bb.al
-  %3 = or i64 %i.dk, 1
-  %i.dm = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.dm = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 range(i64 1, 0) %i.dk, i1 true)
   %i.dn = trunc nuw nsw i64 %i.dm to i8
   %.lhs.trunc.i.i.i = sub nuw nsw i8 70, %i.dn
   %i.do = udiv i8 %.lhs.trunc.i.i.i, 7
@@ -412,8 +409,7 @@ bb.ar:                                            ; preds = %bb.ap
   unreachable
 
 bb.as:                                            ; preds = %._crit_edge180
-  %4 = or i64 %i.ee, 1
-  %i.ej = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %4, i1 true)
+  %i.ej = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.ee, i1 true)
   %i.ek = trunc nuw nsw i64 %i.ej to i8
   %.lhs.trunc.i = sub nuw nsw i8 70, %i.ek
   %i.el = udiv i8 %.lhs.trunc.i, 7
@@ -474,8 +470,7 @@ bb.az:                                            ; preds = %bb.bf
   br i1 %i.fg, label %bb.bb, label %bb.ba
 
 bb.ba:                                            ; preds = %.lr.ph185
-  %5 = or i64 %i.fe, 1
-  %i.fh = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %5, i1 true)
+  %i.fh = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.fe, i1 true)
   %i.fi = trunc nuw nsw i64 %i.fh to i8
   %.lhs.trunc.i.i76 = sub nuw nsw i8 70, %i.fi
   %i.fj = udiv i8 %.lhs.trunc.i.i76, 7
@@ -492,8 +487,7 @@ bb.bb:                                            ; preds = %bb.ba, %.lr.ph185
   br i1 %i.fo, label %bb.bd, label %bb.bc
 
 bb.bc:                                            ; preds = %bb.bb
-  %6 = or i64 %i.fn, 1
-  %i.fp = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %6, i1 true)
+  %i.fp = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 range(i64 1, 0) %i.fn, i1 true)
   %i.fq = trunc nuw nsw i64 %i.fp to i8
   %.lhs.trunc.i.i.i79 = sub nuw nsw i8 70, %i.fq
   %i.fr = udiv i8 %.lhs.trunc.i.i.i79, 7
@@ -896,8 +890,7 @@ bb.a:
   br i1 %i.e, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %1 = or i64 %i.c, 1
-  %i.f = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %1, i1 true)
+  %i.f = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.c, i1 true)
   %i.g = trunc nuw nsw i64 %i.f to i8
   %.lhs.trunc.i = sub nuw nsw i8 70, %i.g
   %i.h = udiv i8 %.lhs.trunc.i, 7
@@ -943,8 +936,7 @@ bb.g:                                             ; preds = %_RINvNtNtCsh1373Z0T
   unreachable
 
 bb.h:                                             ; preds = %bb.d
-  %2 = or i32 %i.n, 1
-  %i.u = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %2, i1 true)
+  %i.u = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.n, i1 true)
   %i.v = trunc nuw nsw i32 %i.u to i8
   %.lhs.trunc.i.i = sub nuw nsw i8 38, %i.v
   %i.w = udiv i8 %.lhs.trunc.i.i, 7
@@ -1298,8 +1290,7 @@ bb.d:                                             ; preds = %bb.b
   unreachable
 
 bb.e:                                             ; preds = %bb.c
-  %1 = or i64 %i.k, 1
-  %i.n = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %1, i1 true)
+  %i.n = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.k, i1 true)
   %i.o = trunc nuw nsw i64 %i.n to i8
   %.lhs.trunc.i = sub nuw nsw i8 70, %i.o
   %i.p = udiv i8 %.lhs.trunc.i, 7
@@ -1322,8 +1313,7 @@ bb.g:                                             ; preds = %bb.e
   unreachable
 
 bb.h:                                             ; preds = %bb.f
-  %2 = or i64 %i.v, 1
-  %i.x = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %2, i1 true)
+  %i.x = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 range(i64 1, 0) %i.v, i1 true)
   %i.y = trunc nuw nsw i64 %i.x to i8
   %.lhs.trunc.i.i = sub nuw nsw i8 70, %i.y
   %i.z = udiv i8 %.lhs.trunc.i.i, 7
@@ -1569,8 +1559,7 @@ bb.a:
   br i1 %i.d, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %1 = or i64 %i.b, 1
-  %i.e = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %1, i1 true)
+  %i.e = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.b, i1 true)
   %i.f = trunc nuw nsw i64 %i.e to i8
   %.lhs.trunc.i = sub nuw nsw i8 70, %i.f
   %i.g = udiv i8 %.lhs.trunc.i, 7
@@ -1587,8 +1576,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   br i1 %i.l, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %2 = or i64 %i.k, 1
-  %i.m = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %2, i1 true)
+  %i.m = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 range(i64 1, 0) %i.k, i1 true)
   %i.n = trunc nuw nsw i64 %i.m to i8
   %.lhs.trunc.i.i = sub nuw nsw i8 70, %i.n
   %i.o = udiv i8 %.lhs.trunc.i.i, 7
@@ -1797,8 +1785,7 @@ bb.a:
   br i1 %i.d, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %1 = or i64 %i.b, 1
-  %i.e = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %1, i1 true)
+  %i.e = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.b, i1 true)
   %i.f = trunc nuw nsw i64 %i.e to i8
   %.lhs.trunc.i = sub nuw nsw i8 70, %i.f
   %i.g = udiv i8 %.lhs.trunc.i, 7
@@ -1815,8 +1802,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   br i1 %i.l, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %2 = or i64 %i.k, 1
-  %i.m = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %2, i1 true)
+  %i.m = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 range(i64 1, 0) %i.k, i1 true)
   %i.n = trunc nuw nsw i64 %i.m to i8
   %.lhs.trunc.i.i = sub nuw nsw i8 70, %i.n
   %i.o = udiv i8 %.lhs.trunc.i.i, 7

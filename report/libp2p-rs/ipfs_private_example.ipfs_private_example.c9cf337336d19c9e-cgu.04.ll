@@ -205,8 +205,7 @@ _RINvNtNtNtCskKLDkoKarTP_4core5slice4sort6shared17find_existing_runTyjENvYB12_Nt
   br i1 %.sroa.0.0.i.i, label %_RNvMNtCskKLDkoKarTP_4core5sliceSTyjE12split_at_mutCshke30g4Hb4g_20ipfs_private_example.exit11.preheader.i.i, label %_RNvMNtCskKLDkoKarTP_4core5sliceSTyjE7reverseCshke30g4Hb4g_20ipfs_private_example.exit
 
 bb.e:                                             ; preds = %_RINvNtNtNtCskKLDkoKarTP_4core5slice4sort6shared17find_existing_runTyjENvYB12_NtNtB8_3cmp10PartialOrd2ltECshke30g4Hb4g_20ipfs_private_example.exit
-  %3 = or i64 %1, 1
-  %i.v = tail call range(i64 5, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.v = tail call range(i64 5, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.w = trunc nuw nsw i64 %i.v to i32
   %i.x = shl nuw nsw i32 %i.w, 1
   %i.y = xor i32 %i.x, 126
@@ -609,8 +608,7 @@ bb.ba:                                            ; preds = %bb.av
   br i1 %i.ct, label %bb.bc, label %bb.bb
 
 bb.bb:                                            ; preds = %bb.ba
-  %3 = or i64 %i.cs, 1
-  %i.cu = call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.cu = call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.cs, i1 true)
   %i.cv = xor i64 %i.cu, 63
   %i.cw = mul nuw nsw i64 %i.cv, 9
   %i.cx = add nuw nsw i64 %i.cw, 73
@@ -629,8 +627,7 @@ bb.bc:                                            ; preds = %bb.bb, %bb.ba
   br i1 %i.de, label %bb.be, label %bb.bd
 
 bb.bd:                                            ; preds = %bb.bc
-  %4 = or i64 %i.dd, 1
-  %i.df = call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %4, i1 true)
+  %i.df = call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.dd, i1 true)
   %i.dg = xor i64 %i.df, 63
   %i.dh = mul nuw nsw i64 %i.dg, 9
   %i.di = add nuw nsw i64 %i.dh, 73

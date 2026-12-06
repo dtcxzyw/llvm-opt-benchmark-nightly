@@ -204,8 +204,7 @@ bb.a:
   br i1 %i.f, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %2 = or i64 %i.e, 1
-  %i.g = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %2, i1 true)
+  %i.g = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.e, i1 true)
   %i.h = xor i64 %i.g, 63
   %i.i = mul nuw nsw i64 %i.h, 9
   %i.j = add nuw nsw i64 %i.i, 73
@@ -224,8 +223,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   br i1 %i.q, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %3 = or i64 %i.p, 1
-  %i.r = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.r = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.p, i1 true)
   %i.s = xor i64 %i.r, 63
   %i.t = mul nuw nsw i64 %i.s, 9
   %i.u = add nuw nsw i64 %i.t, 73
@@ -252,8 +250,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   br i1 %i.ae, label %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters3map8map_foldRNtNtNtNtCsdTHTBGblh3Z_11libp2p_core5proto17peer_record_proto11peer_record11AddressInfojjNvYBV_NtNtCsbZN1VVVQjZP_5prost7message7Message11encoded_lenNCIB2_jjjNCINvNtNtB2v_8encoding7message20encoded_len_repeatedBV_E0NCINvXsK_NtNtB8_6traits5accumjNtB4v_3Sum3sumINtB4_3MapIB55_INtNtNtBa_5slice4iter4IterBV_EB2l_EB3r_EE0E0E0B13_.exit.i.i.i.i, label %bb.f
 
 bb.f:                                             ; preds = %.preheader.i.i
-  %4 = or i64 %.val.i.i.i.i, 1
-  %i.af = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %4, i1 true)
+  %i.af = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %.val.i.i.i.i, i1 true)
   %i.ag = xor i64 %i.af, 63
   %i.ah = mul nuw nsw i64 %i.ag, 9
   %i.ai = add nuw nsw i64 %i.ah, 73
@@ -361,8 +358,7 @@ bb.l:                                             ; preds = %.noexc2
   br i1 %i.bl, label %_RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message6encodeNtNtNtNtCsdTHTBGblh3Z_11libp2p_core5proto17peer_record_proto11peer_record11AddressInfoINtNtCsexYYUdYSQU6_5alloc3vec3VechEEBW_.exit.i, label %bb.m
 
 bb.m:                                             ; preds = %.noexc4
-  %5 = or i64 %.val.i2.i, 1
-  %i.bm = call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %5, i1 true)
+  %i.bm = call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %.val.i2.i, i1 true)
   %i.bn = xor i64 %i.bm, 63
   %i.bo = mul nuw nsw i64 %i.bn, 9
   %i.bp = add nuw nsw i64 %i.bo, 73

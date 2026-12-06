@@ -205,8 +205,8 @@ _ZN3tbb6detail2d113segment_tableISt6atomicIPNS0_2d29list_nodeImEEENS1_13tbb_allo
   br label %_ZNSt6atomicIPN3tbb6detail2d29list_nodeImEEE23compare_exchange_strongERS5_S5_St12memory_order.exit
 
 bb.f:                                             ; preds = %bb.a
-  %i.o = tail call noundef range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
-  %i.p = lshr exact i64 -9223372036854775808, %i.o
+  %i.o = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true) ; 3 uses
+  %i.p = lshr exact i64 -9223372036854775808, %i.o ; 2 uses
   %i.q = xor i64 %i.p, -1
   %i.r = and i64 %1, %i.q                         ; 4 uses
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 3 uses
@@ -422,9 +422,7 @@ bb.r:                                             ; preds = %.critedge.i
 
 _ZN3tbb6detail2d225concurrent_unordered_baseINS1_31concurrent_unordered_map_traitsIPN4mold12InputSectionINS4_6X86_64EEES8_St4hashIS8_ESt8equal_toIS8_ENS0_2d113tbb_allocatorISt4pairIKS8_S8_EEELb1EEEE17insert_dummy_nodeEPNS1_9list_nodeImEEm.exit: ; preds = %.split.i, %._crit_edge.i, %bb.r
   %.019.i = phi ptr [ %.025.i.lcssa, %bb.r ], [ %i.cc, %._crit_edge.i ], [ %i.cc, %.split.i ]
-  %2 = or i64 %1, 1
-  %3 = tail call noundef range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %2, i1 true) ; 3 uses
-  %i.cr = xor i64 %3, 63                          ; 2 uses
+  %i.cr = xor i64 %i.o, 63                        ; 2 uses
   %i.cs = load atomic ptr, ptr %i.w acquire, align 8
   %i.ct = getelementptr inbounds nuw [8 x i8], ptr %i.cs, i64 %i.cr ; 3 uses
   %i.cu = load atomic ptr, ptr %i.ct acquire, align 8 ; 2 uses
@@ -432,7 +430,7 @@ _ZN3tbb6detail2d225concurrent_unordered_baseINS1_31concurrent_unordered_map_trai
   br i1 %i.cv, label %bb.s, label %bb.u
 
 bb.s:                                             ; preds = %_ZN3tbb6detail2d225concurrent_unordered_baseINS1_31concurrent_unordered_map_traitsIPN4mold12InputSectionINS4_6X86_64EEES8_St4hashIS8_ESt8equal_toIS8_ENS0_2d113tbb_allocatorISt4pairIKS8_S8_EEELb1EEEE17insert_dummy_nodeEPNS1_9list_nodeImEEm.exit
-  %i.cw = icmp eq i64 %3, 63
+  %i.cw = icmp eq i64 %i.o, 63
   %i.cx = shl i64 8, %i.cr
   %i.cy = select i1 %i.cw, i64 16, i64 %i.cx      ; 2 uses
   %i.cz = tail call noundef ptr @_ZN3tbb6detail2r115allocate_memoryEm(i64 noundef %i.cy) #13 ; 4 uses
@@ -441,8 +439,7 @@ bb.s:                                             ; preds = %_ZN3tbb6detail2d225
   br i1 %.not.i.i.i22, label %_ZN3tbb6detail2d113segment_tableISt6atomicIPNS0_2d29list_nodeImEEENS1_13tbb_allocatorISt4pairIKPN4mold12InputSectionINSB_6X86_64EEESF_EEENS4_25concurrent_unordered_baseINS4_31concurrent_unordered_map_traitsISF_SF_St4hashISF_ESt8equal_toISF_ESI_Lb1EEEE23unordered_segment_tableELm63EE14enable_segmentERPS8_PS3_IST_Emm.exit.i.i24, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
-  %4 = lshr exact i64 -9223372036854775808, %3
-  %i.da = and i64 %4, -2
+  %i.da = and i64 %i.p, -2
   %i.db = sub i64 0, %i.da
   %i.dc = getelementptr inbounds [8 x i8], ptr %i.cz, i64 %i.db
   %i.dd = cmpxchg ptr %i.ct, ptr null, ptr %i.dc seq_cst seq_cst, align 8
@@ -845,8 +842,7 @@ _ZNK3tbb6detail2d115vector_iteratorINS1_17concurrent_vectorIPN4mold12InputSectio
   br i1 %i.kj, label %bb.k, label %_ZSt9iter_swapIN3tbb6detail2d115vector_iteratorINS2_17concurrent_vectorIPN4mold12InputSectionINS5_6X86_64EEENS2_23cache_aligned_allocatorIS9_EEEES9_EESD_EvT_T0_.exit.i.i
 
 bb.k:                                             ; preds = %_ZNK3tbb6detail2d115vector_iteratorINS1_17concurrent_vectorIPN4mold12InputSectionINS4_6X86_64EEENS1_23cache_aligned_allocatorIS8_EEEES8_EdeEv.exit.i18.i.i
-  %7 = or i64 %.sink105.i, 1
-  %i.ln = tail call noundef range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %7, i1 true)
+  %i.ln = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %.sink105.i, i1 true)
   %i.lo = xor i64 %i.ln, 63
   %i.lp = load atomic ptr, ptr %i.em acquire, align 8, !noalias !1025
   %i.lq = getelementptr inbounds nuw [8 x i8], ptr %i.lp, i64 %i.lo

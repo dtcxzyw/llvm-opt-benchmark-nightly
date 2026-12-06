@@ -205,8 +205,7 @@ bb.a:
   br i1 %i.ab, label %.critedge.i, label %_ZN5prost8encoding6varint13encode_varint17hda86e049c1a7c173E.exit.us.i
 
 _ZN5prost8encoding6varint13encode_varint17hda86e049c1a7c173E.exit.us.i: ; preds = %.lr.ph.split.us.i
-  %3 = or i32 %.val.us.i, 1
-  %i.ad = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %3, i1 true)
+  %i.ad = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %.val.us.i, i1 true)
   %i.ae = xor i32 %i.ad, 31
   %i.af = mul nuw nsw i32 %i.ae, 9
   %i.ag = add nuw nsw i32 %i.af, 73
@@ -270,8 +269,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   br i1 %i.ar, label %_ZN5prost8encoding6varint13encode_varint17hda86e049c1a7c173E.exit.us6.i, label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph.split.split.us.i
-  %4 = or i32 %.val.us2.i, 1
-  %i.at = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %4, i1 true)
+  %i.at = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %.val.us2.i, i1 true)
   %i.au = xor i32 %i.at, 31
   %i.av = mul nuw nsw i32 %i.au, 9
   %i.aw = add nuw nsw i32 %i.av, 73
@@ -327,8 +325,7 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   br i1 %i.bg, label %bb.k, label %bb.j
 
 bb.j:                                             ; preds = %.lr.ph.split.split.i
-  %5 = or i32 %.val.i, 1
-  %i.bi = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %5, i1 true)
+  %i.bi = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %.val.i, i1 true)
   %i.bj = xor i32 %i.bi, 31
   %i.bk = mul nuw nsw i32 %i.bj, 9
   %i.bl = add nuw nsw i32 %i.bk, 73
@@ -498,8 +495,7 @@ bb.i:                                             ; preds = %bb.h
   br i1 %i.ae, label %bb.k, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %3 = or i32 %i.ad, 1
-  %i.az = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %3, i1 true)
+  %i.az = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.ad, i1 true)
   %i.ba = xor i32 %i.az, 31
   %i.bb = mul nuw nsw i32 %i.ba, 9
   %i.bc = add nuw nsw i32 %i.bb, 73
@@ -516,8 +512,7 @@ bb.k:                                             ; preds = %bb.j, %bb.i
   br i1 %i.bh, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  %4 = or i32 %i.bg, 1
-  %i.bi = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %4, i1 true)
+  %i.bi = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.bg, i1 true)
   %i.bj = xor i32 %i.bi, 31
   %i.bk = mul nuw nsw i32 %i.bj, 9
   %i.bl = add nuw nsw i32 %i.bk, 73
@@ -534,8 +529,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   br i1 %i.bq, label %bb.o, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %5 = or i32 %i.bp, 1
-  %i.br = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %5, i1 true)
+  %i.br = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.bp, i1 true)
   %i.bs = xor i32 %i.br, 31
   %i.bt = mul nuw nsw i32 %i.bs, 9
   %i.bu = add nuw nsw i32 %i.bt, 73
@@ -552,8 +546,7 @@ bb.o:                                             ; preds = %bb.n, %bb.m
   br i1 %i.bz, label %bb.q, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  %6 = or i32 %i.by, 1
-  %i.ca = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %6, i1 true)
+  %i.ca = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.by, i1 true)
   %i.cb = xor i32 %i.ca, 31
   %i.cc = mul nuw nsw i32 %i.cb, 9
   %i.cd = add nuw nsw i32 %i.cc, 73
@@ -570,8 +563,7 @@ bb.q:                                             ; preds = %bb.p, %bb.o
   br i1 %i.ci, label %_ZN4core3ops8function2Fn4call17h8a6c9d0865e2cb74E.exit.i, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
-  %7 = or i32 %i.ch, 1
-  %i.cj = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %7, i1 true)
+  %i.cj = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.ch, i1 true)
   %i.ck = xor i32 %i.cj, 31
   %i.cl = mul nuw nsw i32 %i.ck, 9
   %i.cm = add nuw nsw i32 %i.cl, 73
@@ -724,8 +716,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   br i1 %i.ad, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %3 = or i32 %.val.i, 1
-  %i.am = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %3, i1 true)
+  %i.am = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %.val.i, i1 true)
   %i.an = xor i32 %i.am, 31
   %i.ao = mul nuw nsw i32 %i.an, 9
   %i.ap = add nuw nsw i32 %i.ao, 73
@@ -855,8 +846,7 @@ bb.b:                                             ; preds = %bb.n, %.lr.ph.i
   br i1 %i.ac, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %3 = or i32 %.val.i, 1
-  %i.ae = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %3, i1 true)
+  %i.ae = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %.val.i, i1 true)
   %i.af = xor i32 %i.ae, 31
   %i.ag = mul nuw nsw i32 %i.af, 9
   %i.ah = add nuw nsw i32 %i.ag, 73
@@ -870,8 +860,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   br i1 %i.ad, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %4 = or i32 %.val16.i, 1
-  %i.al = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %4, i1 true)
+  %i.al = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %.val16.i, i1 true)
   %i.am = xor i32 %i.al, 31
   %i.an = mul nuw nsw i32 %i.am, 9
   %i.ao = add nuw nsw i32 %i.an, 73
@@ -1274,8 +1263,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.au, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %"_ZN109_$LT$anki_proto..stats..graphs_response..review_counts_and_times..Reviews$u20$as$u20$core..cmp..PartialEq$GT$2eq17h853b8606d912fd0aE.exit.thread.i.i.i"
-  %4 = or i32 %i.x, 1
-  %i.av = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %4, i1 true)
+  %i.av = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.x, i1 true)
   %i.aw = xor i32 %i.av, 31
   %i.ax = mul nuw nsw i32 %i.aw, 9
   %i.ay = add nuw nsw i32 %i.ax, 73
@@ -1292,8 +1280,7 @@ bb.i:                                             ; preds = %bb.h, %"_ZN109_$LT$
   br i1 %i.bd, label %bb.k, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %5 = or i32 %i.bc, 1
-  %i.be = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %5, i1 true)
+  %i.be = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.bc, i1 true)
   %i.bf = xor i32 %i.be, 31
   %i.bg = mul nuw nsw i32 %i.bf, 9
   %i.bh = add nuw nsw i32 %i.bg, 73
@@ -1310,8 +1297,7 @@ bb.k:                                             ; preds = %bb.j, %bb.i
   br i1 %i.bm, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  %6 = or i32 %i.bl, 1
-  %i.bn = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %6, i1 true)
+  %i.bn = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.bl, i1 true)
   %i.bo = xor i32 %i.bn, 31
   %i.bp = mul nuw nsw i32 %i.bo, 9
   %i.bq = add nuw nsw i32 %i.bp, 73
@@ -1328,8 +1314,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   br i1 %i.bv, label %bb.o, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %7 = or i32 %i.bu, 1
-  %i.bw = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %7, i1 true)
+  %i.bw = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.bu, i1 true)
   %i.bx = xor i32 %i.bw, 31
   %i.by = mul nuw nsw i32 %i.bx, 9
   %i.bz = add nuw nsw i32 %i.by, 73
@@ -1346,8 +1331,7 @@ bb.o:                                             ; preds = %bb.n, %bb.m
   br i1 %i.ce, label %_ZN4core3ops8function2Fn4call17h8a6c9d0865e2cb74E.exit.i.i.i, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  %8 = or i32 %i.cd, 1
-  %i.cf = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %8, i1 true)
+  %i.cf = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.cd, i1 true)
   %i.cg = xor i32 %i.cf, 31
   %i.ch = mul nuw nsw i32 %i.cg, 9
   %i.ci = add nuw nsw i32 %i.ch, 73
@@ -1750,8 +1734,7 @@ bb.b:                                             ; preds = %._crit_edge, %.oute
   br i1 %i.n, label %"_ZN92_$LT$hashbrown..map..Iter$LT$K$C$V$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4fold28_$u7b$$u7b$closure$u7d$$u7d$17h1656736a7dcbf1c4E.exit", label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %4 = or i32 %.val16, 1
-  %i.o = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %4, i1 true)
+  %i.o = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %.val16, i1 true)
   %i.p = xor i32 %i.o, 31
   %i.q = mul nuw nsw i32 %i.p, 9
   %i.r = add nuw nsw i32 %i.q, 73
@@ -1902,8 +1885,7 @@ bb.b:                                             ; preds = %._crit_edge, %.oute
   br i1 %i.n, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %4 = or i32 %.val16, 1
-  %i.o = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %4, i1 true)
+  %i.o = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %.val16, i1 true)
   %i.p = xor i32 %i.o, 31
   %i.q = mul nuw nsw i32 %i.p, 9
   %i.r = add nuw nsw i32 %i.q, 73
