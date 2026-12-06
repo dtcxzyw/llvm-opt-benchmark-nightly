@@ -1,5 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/ffmpeg/original/dfa?download=true
-loop-unroll.NumUnrolled: 1
+loop-unroll.NumCompletelyUnrolled: 1
+loop-unroll.NumUnrolled: 2
 begin_hunk_0_@decode_bdlt:bb.a
 ; Function Attrs: nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
 define internal range(i32 -1094995529, 1) i32 @decode_wdlt(ptr nofree noundef captures(none) %0, ptr noundef %1, i32 noundef %2, i32 noundef %3) #6 {
@@ -201,7 +202,7 @@ bytestream2_get_byte.exit95:                      ; preds = %bytestream2_peek_by
   %.pre-phi = phi i64 [ %.pre, %bb.l ], [ %i.bw, %bytestream2_peek_byte.exit ]
   %i.cf = phi ptr [ %i.cc, %bb.l ], [ %i.bu, %bytestream2_peek_byte.exit ] ; 3 uses
   %.0.i94 = phi i64 [ %i.ce, %bb.l ], [ 0, %bytestream2_peek_byte.exit ]
-  %i.cg = getelementptr inbounds nuw i8, ptr %.0123, i64 %.0.i94 ; 9 uses
+  %i.cg = getelementptr inbounds nuw i8, ptr %.0123, i64 %.0.i94 ; 24 uses
   %i.ch = sub i64 %i.bw, %.pre-phi
   %i.ci = icmp slt i64 %i.ch, 1
   br i1 %i.ci, label %bytestream2_get_byte.exit.thread, label %bytestream2_get_byte.exit
@@ -284,32 +285,80 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
   %i.dp = and i64 %i.do, 12
-  %n.vec = and i64 %i.do, 240                     ; 5 uses
+  %n.vec = and i64 %i.do, 240                     ; 11 uses
   %i.dq = trunc nuw nsw i64 %n.vec to i32
   %i.dr = shl nuw nsw i64 %n.vec, 1
   %i.ds = getelementptr i8, ptr %i.cg, i64 %i.dr  ; 2 uses
   %broadcast.splatinsert = insertelement <8 x i16> poison, i16 %.0.i, i64 0
-  %broadcast.splat = shufflevector <8 x i16> %broadcast.splatinsert, <8 x i16> poison, <8 x i32> zeroinitializer ; 2 uses
-  br label %vector.body
+  %broadcast.splat = shufflevector <8 x i16> %broadcast.splatinsert, <8 x i16> poison, <8 x i32> zeroinitializer ; 16 uses
+  %4 = getelementptr i8, ptr %i.cg, i64 16
+  store <8 x i16> %broadcast.splat, ptr %i.cg, align 1, !tbaa !33
+  store <8 x i16> %broadcast.splat, ptr %4, align 1, !tbaa !33
+  %5 = icmp eq i64 %n.vec, 16
+  br i1 %5, label %middle.block, label %vector.body.1
 
-vector.body:                                      ; preds = %vector.ph, %vector.body
-  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
-  %4 = shl i64 %index, 1
-  %next.gep = getelementptr i8, ptr %i.cg, i64 %4 ; 2 uses
-  %i.dt = getelementptr i8, ptr %next.gep, i64 16
+vector.body.1:                                    ; preds = %vector.ph
+  %next.gep.1 = getelementptr i8, ptr %i.cg, i64 32
+  %6 = getelementptr i8, ptr %i.cg, i64 48
+  store <8 x i16> %broadcast.splat, ptr %next.gep.1, align 1, !tbaa !33
+  store <8 x i16> %broadcast.splat, ptr %6, align 1, !tbaa !33
+  %7 = icmp eq i64 %n.vec, 32
+  br i1 %7, label %middle.block, label %vector.body.2
+
+vector.body.2:                                    ; preds = %vector.body.1
+  %next.gep.2 = getelementptr i8, ptr %i.cg, i64 64
+  %8 = getelementptr i8, ptr %i.cg, i64 80
+  store <8 x i16> %broadcast.splat, ptr %next.gep.2, align 1, !tbaa !33
+  store <8 x i16> %broadcast.splat, ptr %8, align 1, !tbaa !33
+  %9 = icmp eq i64 %n.vec, 48
+  br i1 %9, label %middle.block, label %vector.body.3
+
+vector.body.3:                                    ; preds = %vector.body.2
+  %next.gep.3 = getelementptr i8, ptr %i.cg, i64 96
+  %10 = getelementptr i8, ptr %i.cg, i64 112
+  store <8 x i16> %broadcast.splat, ptr %next.gep.3, align 1, !tbaa !33
+  store <8 x i16> %broadcast.splat, ptr %10, align 1, !tbaa !33
+  %11 = icmp eq i64 %n.vec, 64
+  br i1 %11, label %middle.block, label %vector.body.4
+
+vector.body.4:                                    ; preds = %vector.body.3
+  %next.gep.4 = getelementptr i8, ptr %i.cg, i64 128
+  %12 = getelementptr i8, ptr %i.cg, i64 144
+  store <8 x i16> %broadcast.splat, ptr %next.gep.4, align 1, !tbaa !33
+  store <8 x i16> %broadcast.splat, ptr %12, align 1, !tbaa !33
+  %13 = icmp eq i64 %n.vec, 80
+  br i1 %13, label %middle.block, label %vector.body.5
+
+vector.body.5:                                    ; preds = %vector.body.4
+  %next.gep.5 = getelementptr i8, ptr %i.cg, i64 160
+  %14 = getelementptr i8, ptr %i.cg, i64 176
+  store <8 x i16> %broadcast.splat, ptr %next.gep.5, align 1, !tbaa !33
+  store <8 x i16> %broadcast.splat, ptr %14, align 1, !tbaa !33
+  %15 = icmp eq i64 %n.vec, 96
+  br i1 %15, label %middle.block, label %vector.body
+
+vector.body:                                      ; preds = %vector.body.5
+  %next.gep = getelementptr i8, ptr %i.cg, i64 192
+  %i.dt = getelementptr i8, ptr %i.cg, i64 208
   store <8 x i16> %broadcast.splat, ptr %next.gep, align 1, !tbaa !33
   store <8 x i16> %broadcast.splat, ptr %i.dt, align 1, !tbaa !33
-  %index.next = add nuw i64 %index, 16            ; 2 uses
-  %i.du = icmp eq i64 %index.next, %n.vec
-  br i1 %i.du, label %middle.block, label %vector.body, !llvm.loop !58
+  %i.du = icmp eq i64 %n.vec, 112
+  br i1 %i.du, label %middle.block, label %vector.body.7
 
-middle.block:                                     ; preds = %vector.body
+vector.body.7:                                    ; preds = %vector.body
+  %next.gep.7 = getelementptr i8, ptr %i.cg, i64 224
+  %16 = getelementptr i8, ptr %i.cg, i64 240
+  store <8 x i16> %broadcast.splat, ptr %next.gep.7, align 1, !tbaa !33
+  store <8 x i16> %broadcast.splat, ptr %16, align 1, !tbaa !33
+  br label %middle.block
+
+middle.block:                                     ; preds = %vector.body.7, %vector.body, %vector.body.5, %vector.body.4, %vector.body.3, %vector.body.2, %vector.body.1, %vector.ph
   %cmp.n = icmp eq i64 %n.vec, %i.do
   br i1 %cmp.n, label %.loopexit, label %vec.epilog.iter.check
 
 vec.epilog.iter.check:                            ; preds = %middle.block
   %min.epilog.iters.check = icmp eq i64 %i.dp, 0
-  br i1 %min.epilog.iters.check, label %.lr.ph120.preheader, label %vec.epilog.ph, !prof !64
+  br i1 %min.epilog.iters.check, label %.lr.ph120.preheader, label %vec.epilog.ph, !prof !61
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
@@ -328,7 +377,7 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   store <4 x i16> %broadcast.splat183, ptr %next.gep185, align 1, !tbaa !33
   %index.next186 = add nuw i64 %index184, 4       ; 2 uses
   %i.dz = icmp eq i64 %index.next186, %n.vec181
-  br i1 %i.dz, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !59
+  br i1 %i.dz, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !58
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
   %cmp.n187 = icmp eq i64 %n.vec181, %i.do
@@ -346,12 +395,12 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %i.ea = getelementptr inbounds nuw i8, ptr %.1103118, i64 2 ; 2 uses
   %i.eb = add nuw nsw i32 %.065119, 1             ; 2 uses
   %exitcond.not = icmp eq i32 %i.eb, %i.dd
-  br i1 %exitcond.not, label %.loopexit, label %.lr.ph120, !llvm.loop !60
+  br i1 %exitcond.not, label %.loopexit, label %.lr.ph120, !llvm.loop !59
 
 .loopexit:                                        ; preds = %.lr.ph120, %middle.block, %vec.epilog.middle.block, %bb.o
   %.2 = phi ptr [ %i.db, %bb.o ], [ %i.dx, %vec.epilog.middle.block ], [ %i.ds, %middle.block ], [ %i.ea, %.lr.ph120 ]
   %.not82 = icmp eq i32 %i.br, 0
-  br i1 %.not82, label %.loopexit107, label %bb.k, !llvm.loop !61
+  br i1 %.not82, label %.loopexit107, label %bb.k, !llvm.loop !60
 
 .critedge:                                        ; preds = %bb.b, %._crit_edge, %bytestream2_get_le16.exit88, %.loopexit107, %._crit_edge.thread, %bb.d, %.lr.ph, %bytestream2_peek_byte.exit.thread, %bb.p, %bb.n, %bb.m, %bytestream2_peek_byte.exit, %bytestream2_get_le16.exit92.thread, %.preheader, %bytestream2_get_le16.exit92
   %.369 = phi i32 [ %spec.select, %bytestream2_get_le16.exit92.thread ], [ -1094995529, %bytestream2_get_le16.exit92 ], [ 0, %.preheader ], [ -1094995529, %bb.d ], [ -1094995529, %bytestream2_peek_byte.exit.thread ], [ -1094995529, %bytestream2_peek_byte.exit ], [ -1094995529, %bb.m ], [ -1094995529, %bb.n ], [ -1094995529, %bb.p ], [ -1094995529, %.lr.ph ], [ -1094995529, %bytestream2_get_le16.exit88 ], [ 0, %.loopexit107 ], [ -1094995529, %._crit_edge.thread ], [ -1094995529, %._crit_edge ], [ -1094995529, %bb.b ]
@@ -438,7 +487,7 @@ bb.e:                                             ; preds = %bb.d
   store ptr %i.as, ptr %0, align 8, !tbaa !35
   %i.at = getelementptr inbounds nuw i8, ptr %i.an, i64 %i.ao
   %.not = icmp eq i32 %i.o, 0
-  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !65
+  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !64
 
 ._crit_edge:                                      ; preds = %bb.b, %bb.d, %bb.c, %bb.e, %bytestream2_get_le32.exit.thread, %bytestream2_get_le32.exit
   %.021 = phi i32 [ 0, %bytestream2_get_le32.exit ], [ 0, %bytestream2_get_le32.exit.thread ], [ 0, %bb.e ], [ -1094995529, %bb.d ], [ -1094995529, %bb.c ], [ -1094995529, %bb.b ]
@@ -630,7 +679,7 @@ bb.u:                                             ; preds = %bytestream2_get_le1
   %.141 = phi ptr [ %i.aw, %bb.k ], [ %i.bf, %bytestream2_get_le16.exit ], [ %i.bs, %bytestream2_get_byte.exit ]
   %i.bt = shl i32 %.138, 2
   %.not = icmp eq i32 %i.p, 0
-  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !66
+  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !65
 
 ._crit_edge:                                      ; preds = %bb.b, %bb.e, %bb.j, %bytestream2_get_le16.exit47, %bb.u, %bytestream2_get_le16.exit49.thread, %bytestream2_get_le16.exit49
   %.039 = phi i32 [ 0, %bytestream2_get_le16.exit49 ], [ 0, %bytestream2_get_le16.exit49.thread ], [ 0, %bb.u ], [ -1094995529, %bb.e ], [ -1094995529, %bb.j ], [ -1094995529, %bytestream2_get_le16.exit47 ], [ -1094995529, %bb.b ]
@@ -793,7 +842,7 @@ bb.k:                                             ; preds = %bb.k, %.preheader
   %i.bt = getelementptr inbounds nuw i8, ptr %.17084, i64 4 ; 2 uses
   %i.bu = add nuw nsw i32 %.06485, 2              ; 2 uses
   %exitcond.not.1 = icmp eq i32 %i.bu, %i.aw
-  br i1 %exitcond.not.1, label %.loopexit, label %bb.k, !llvm.loop !67
+  br i1 %exitcond.not.1, label %.loopexit, label %bb.k, !llvm.loop !66
 
 bb.l:                                             ; preds = %bb.f
   %i.bv = shl i32 %.167, 1
@@ -897,7 +946,7 @@ bytestream2_get_byte.exit:                        ; preds = %bb.u, %bb.v
   %.2 = phi ptr [ %i.df, %bytestream2_get_byte.exit ], [ %i.ch, %bb.p ], [ %i.bt, %bb.k ]
   %i.dg = shl i32 %.167, 2
   %.not73 = icmp eq i32 %i.y, 0
-  br i1 %.not73, label %.loopexit83, label %bb.c, !llvm.loop !68
+  br i1 %.not73, label %.loopexit83, label %bb.c, !llvm.loop !67
 
 .loopexit83:                                      ; preds = %bb.c, %bb.j, %bytestream2_get_le16.exit77, %bytestream2_get_le16.exit, %bb.q, %.loopexit, %bytestream2_get_le16.exit79.thread, %bytestream2_get_le16.exit79, %bb.a
   %.068 = phi i32 [ -1094995529, %bb.a ], [ 0, %bytestream2_get_le16.exit79 ], [ 0, %bytestream2_get_le16.exit79.thread ], [ -1094995529, %bb.q ], [ -1094995529, %bytestream2_get_le16.exit ], [ -1094995529, %bb.c ], [ -1094995529, %bytestream2_get_le16.exit77 ], [ -1094995529, %bb.j ], [ 0, %.loopexit ]
@@ -994,14 +1043,13 @@ attributes #12 = { noreturn nounwind }
 !56 = distinct !{!56, !38}
 !57 = distinct !{!57, !38}
 !58 = distinct !{!58, !38, !62, !63}
-!59 = distinct !{!59, !38, !62, !63}
-!60 = distinct !{!60, !38, !63, !62}
-!61 = distinct !{!61, !38}
+!59 = distinct !{!59, !38, !63, !62}
+!60 = distinct !{!60, !38}
+!61 = !{!"branch_weights", i32 4, i32 12}
 !62 = !{!"llvm.loop.isvectorized", i32 1}
 !63 = !{!"llvm.loop.unroll.runtime.disable"}
-!64 = !{!"branch_weights", i32 4, i32 12}
+!64 = distinct !{!64, !38}
 !65 = distinct !{!65, !38}
 !66 = distinct !{!66, !38}
 !67 = distinct !{!67, !38}
-!68 = distinct !{!68, !38}
 end_hunk_0

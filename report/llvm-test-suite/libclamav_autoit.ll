@@ -2,8 +2,8 @@ Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchm
 inline.NumInlined: 47
 inline.NumDeleted: 9
 loop-unroll.NumCompletelyUnrolled: 18
-loop-unroll.NumRuntimeUnrolled: 7
-loop-unroll.NumUnrolled: 26
+loop-unroll.NumRuntimeUnrolled: 9
+loop-unroll.NumUnrolled: 28
 begin_hunk_0_@cli_scanautoit:bb.a
   %.sroa.109.26.1.ph.i = phi i32 [ %i.afr, %.preheader458.1.thread.i ], [ %.sroa.109.36.insert.insert377.1.i, %bb.cc ]
   %.ph811.i = phi i32 [ 14, %.preheader458.1.thread.i ], [ 15, %bb.cc ]
@@ -205,7 +205,7 @@ getbits.exit231.i:                                ; preds = %bb.cg, %bb.cb
 
 bb.ch:                                            ; preds = %.sink.split.i, %._crit_edge.i
   %.sroa.62.1.i = phi i32 [ %i.dt, %._crit_edge.i ], [ %.sroa.62.1.ph.i, %.sink.split.i ] ; 7 uses
-  %.sroa.0.0.i = phi ptr [ %i.dz, %._crit_edge.i ], [ %.sroa.0.0.ph.i, %.sink.split.i ] ; 9 uses
+  %.sroa.0.0.i = phi ptr [ %i.dz, %._crit_edge.i ], [ %.sroa.0.0.ph.i, %.sink.split.i ] ; 11 uses
   %i.ajx = icmp ult i32 %.sroa.62.1.i, 2
   br i1 %i.ajx, label %u2a.exit.i, label %bb.ci
 
@@ -235,35 +235,89 @@ bb.cm:                                            ; preds = %bb.cl
   br label %.lr.ph49.preheader.i.i
 
 .lr.ph.preheader.i.i:                             ; preds = %bb.cl, %bb.ck, %bb.cj, %bb.ci
-  %i.akh = call i32 @llvm.umin.i32(i32 %.sroa.62.1.i, i32 20)
-  %i.aki = and i32 %i.akh, 30                     ; 2 uses
-  %i.akj = zext nneg i32 %i.aki to i64
+  %i.akh = call i32 @llvm.umin.i32(i32 %.sroa.62.1.i, i32 20) ; 2 uses
+  %i.aki = and i32 %i.akh, 30
+  %i.akj = zext nneg i32 %i.akh to i64
+  %3 = add nsw i64 %i.akj, -2                     ; 2 uses
+  %4 = lshr i64 %3, 1                             ; 2 uses
+  %5 = add nuw i64 %4, 1                          ; 2 uses
+  %6 = icmp eq i64 %4, 0
+  br i1 %6, label %.lr.ph.i.i.epil.preheader, label %.lr.ph.preheader.i.i.new
+
+.lr.ph.preheader.i.i.new:                         ; preds = %.lr.ph.preheader.i.i
+  %unroll_iter826 = and i64 %5, -2
   br label %.lr.ph.i.i
 
-.lr.ph.i.i:                                       ; preds = %bb.co, %.lr.ph.preheader.i.i
-  %indvars.iv.i.i = phi i64 [ 0, %.lr.ph.preheader.i.i ], [ %indvars.iv.next.i.i, %bb.co ] ; 2 uses
-  %.045.i.i = phi i32 [ 0, %.lr.ph.preheader.i.i ], [ %i.akr, %bb.co ]
+.lr.ph.i.i:                                       ; preds = %bb.co, %.lr.ph.preheader.i.i.new
+  %indvars.iv.i.i = phi i64 [ 0, %.lr.ph.preheader.i.i.new ], [ %indvars.iv.next.i.i.1, %bb.co ] ; 3 uses
+  %.045.i.i = phi i32 [ 0, %.lr.ph.preheader.i.i.new ], [ %i.akr, %bb.co ]
+  %niter827 = phi i64 [ 0, %.lr.ph.preheader.i.i.new ], [ %indvars.iv.next.i.i, %bb.co ]
   %i.akk = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i, i64 %indvars.iv.i.i ; 2 uses
   %i.akl = load i8, ptr %i.akk, align 1, !tbaa !79
   %.not43.i.i = icmp eq i8 %i.akl, 0
-  br i1 %.not43.i.i, label %bb.co, label %bb.cn
+  br i1 %.not43.i.i, label %.lr.ph.i.i.1, label %7
 
-bb.cn:                                            ; preds = %.lr.ph.i.i
-  %i.akm = getelementptr inbounds nuw i8, ptr %i.akk, i64 1
+7:                                                ; preds = %.lr.ph.i.i
+  %8 = getelementptr inbounds nuw i8, ptr %i.akk, i64 1
+  %9 = load i8, ptr %8, align 1, !tbaa !79
+  %10 = icmp eq i8 %9, 0
+  %11 = zext i1 %10 to i32
+  br label %.lr.ph.i.i.1
+
+.lr.ph.i.i.1:                                     ; preds = %7, %.lr.ph.i.i
+  %12 = phi i32 [ 0, %.lr.ph.i.i ], [ %11, %7 ]
+  %13 = add i32 %12, %.045.i.i
+  %14 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i, i64 %indvars.iv.i.i ; 2 uses
+  %15 = getelementptr inbounds nuw i8, ptr %14, i64 2
+  %16 = load i8, ptr %15, align 1, !tbaa !79
+  %.not43.i.i.1 = icmp eq i8 %16, 0
+  br i1 %.not43.i.i.1, label %bb.co, label %bb.cn
+
+bb.cn:                                            ; preds = %.lr.ph.i.i.1
+  %i.akm = getelementptr inbounds nuw i8, ptr %14, i64 3
   %i.akn = load i8, ptr %i.akm, align 1, !tbaa !79
   %i.ako = icmp eq i8 %i.akn, 0
   %i.akp = zext i1 %i.ako to i32
   br label %bb.co
 
-bb.co:                                            ; preds = %bb.cn, %.lr.ph.i.i
-  %i.akq = phi i32 [ 0, %.lr.ph.i.i ], [ %i.akp, %bb.cn ]
-  %i.akr = add i32 %i.akq, %.045.i.i              ; 2 uses
-  %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 2 ; 2 uses
-  %3 = icmp samesign ult i64 %indvars.iv.next.i.i, %i.akj
-  br i1 %3, label %.lr.ph.i.i, label %._crit_edge.i.i, !llvm.loop !91
+bb.co:                                            ; preds = %bb.cn, %.lr.ph.i.i.1
+  %i.akq = phi i32 [ 0, %.lr.ph.i.i.1 ], [ %i.akp, %bb.cn ]
+  %i.akr = add i32 %i.akq, %13                    ; 3 uses
+  %indvars.iv.next.i.i.1 = add nuw nsw i64 %indvars.iv.i.i, 4 ; 2 uses
+  %indvars.iv.next.i.i = add nuw nsw i64 %niter827, 2 ; 2 uses
+  %niter827.ncmp.1.not = icmp eq i64 %indvars.iv.next.i.i, %unroll_iter826
+  br i1 %niter827.ncmp.1.not, label %._crit_edge.i.i.unr-lcssa, label %.lr.ph.i.i, !llvm.loop !91
 
-._crit_edge.i.i:                                  ; preds = %bb.co
-  %i.aks = shl i32 %i.akr, 2
+._crit_edge.i.i.unr-lcssa:                        ; preds = %bb.co
+  %17 = and i64 %3, 2
+  %lcmp.mod823.not.not = icmp eq i64 %17, 0
+  br i1 %lcmp.mod823.not.not, label %.lr.ph.i.i.epil.preheader, label %._crit_edge.i.i
+
+.lr.ph.i.i.epil.preheader:                        ; preds = %._crit_edge.i.i.unr-lcssa, %.lr.ph.preheader.i.i
+  %indvars.iv.i.i.epil.init = phi i64 [ 0, %.lr.ph.preheader.i.i ], [ %indvars.iv.next.i.i.1, %._crit_edge.i.i.unr-lcssa ]
+  %.045.i.i.epil.init = phi i32 [ 0, %.lr.ph.preheader.i.i ], [ %i.akr, %._crit_edge.i.i.unr-lcssa ]
+  %lcmp.mod825 = trunc i64 %5 to i1
+  call void @llvm.assume(i1 %lcmp.mod825)
+  %18 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i, i64 %indvars.iv.i.i.epil.init ; 2 uses
+  %19 = load i8, ptr %18, align 1, !tbaa !79
+  %.not43.i.i.epil = icmp eq i8 %19, 0
+  br i1 %.not43.i.i.epil, label %._crit_edge.i.i.epilog-lcssa, label %20
+
+20:                                               ; preds = %.lr.ph.i.i.epil.preheader
+  %21 = getelementptr inbounds nuw i8, ptr %18, i64 1
+  %22 = load i8, ptr %21, align 1, !tbaa !79
+  %23 = icmp eq i8 %22, 0
+  %24 = zext i1 %23 to i32
+  br label %._crit_edge.i.i.epilog-lcssa
+
+._crit_edge.i.i.epilog-lcssa:                     ; preds = %20, %.lr.ph.i.i.epil.preheader
+  %25 = phi i32 [ 0, %.lr.ph.i.i.epil.preheader ], [ %24, %20 ]
+  %26 = add i32 %25, %.045.i.i.epil.init
+  br label %._crit_edge.i.i
+
+._crit_edge.i.i:                                  ; preds = %._crit_edge.i.i.unr-lcssa, %._crit_edge.i.i.epilog-lcssa
+  %.lcssa712 = phi i32 [ %i.akr, %._crit_edge.i.i.unr-lcssa ], [ %26, %._crit_edge.i.i.epilog-lcssa ]
+  %i.aks = shl i32 %.lcssa712, 2
   %.not42.i.i = icmp ult i32 %i.aks, %i.aki
   br i1 %.not42.i.i, label %u2a.exit.i, label %.lr.ph49.preheader.i.i
 
@@ -666,7 +720,7 @@ bb.ht:                                            ; preds = %bb.ht, %.lr.ph815.i
 
 bb.hu:                                            ; preds = %.unr-lcssa, %.epil.preheader
   %i.cfe = zext i32 %i.ccu to i64
-  %i.cff = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i29, i64 %i.cfe ; 8 uses
+  %i.cff = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i29, i64 %i.cfe ; 10 uses
   %i.cfg = icmp ugt i32 %i.cct, 4
   br i1 %i.cfg, label %bb.hv, label %.lr.ph.preheader.i377.i
 
@@ -695,32 +749,86 @@ bb.hy:                                            ; preds = %bb.hx
 .lr.ph.preheader.i377.i:                          ; preds = %bb.hx, %bb.hw, %bb.hv, %bb.hu
   %i.cfp = call i32 @llvm.umin.i32(i32 %i.cct, i32 20) ; 2 uses
   %i.cfq = zext nneg i32 %i.cfp to i64
+  %27 = add nsw i64 %i.cfq, -2                    ; 3 uses
+  %28 = lshr exact i64 %27, 1
+  %29 = add nuw i64 %28, 1                        ; 2 uses
+  %30 = icmp eq i64 %27, 0
+  br i1 %30, label %.lr.ph.i378.i.epil.preheader, label %.lr.ph.preheader.i377.i.new
+
+.lr.ph.preheader.i377.i.new:                      ; preds = %.lr.ph.preheader.i377.i
+  %unroll_iter816 = and i64 %29, -2
   br label %.lr.ph.i378.i
 
-.lr.ph.i378.i:                                    ; preds = %bb.ia, %.lr.ph.preheader.i377.i
-  %indvars.iv.i379.i = phi i64 [ 0, %.lr.ph.preheader.i377.i ], [ %indvars.iv.next.i382.i, %bb.ia ] ; 2 uses
-  %.045.i380.i = phi i32 [ 0, %.lr.ph.preheader.i377.i ], [ %i.cfy, %bb.ia ]
+.lr.ph.i378.i:                                    ; preds = %bb.ia, %.lr.ph.preheader.i377.i.new
+  %indvars.iv.i379.i = phi i64 [ 0, %.lr.ph.preheader.i377.i.new ], [ %indvars.iv.next.i382.i.1, %bb.ia ] ; 3 uses
+  %.045.i380.i = phi i32 [ 0, %.lr.ph.preheader.i377.i.new ], [ %i.cfy, %bb.ia ]
+  %niter817 = phi i64 [ 0, %.lr.ph.preheader.i377.i.new ], [ %indvars.iv.next.i382.i, %bb.ia ]
   %i.cfr = getelementptr inbounds nuw i8, ptr %i.cff, i64 %indvars.iv.i379.i ; 2 uses
   %i.cfs = load i8, ptr %i.cfr, align 1, !tbaa !79
   %.not43.i381.i = icmp eq i8 %i.cfs, 0
-  br i1 %.not43.i381.i, label %bb.ia, label %bb.hz
+  br i1 %.not43.i381.i, label %.lr.ph.i378.i.1, label %31
 
-bb.hz:                                            ; preds = %.lr.ph.i378.i
-  %i.cft = getelementptr inbounds nuw i8, ptr %i.cfr, i64 1
+31:                                               ; preds = %.lr.ph.i378.i
+  %32 = getelementptr inbounds nuw i8, ptr %i.cfr, i64 1
+  %33 = load i8, ptr %32, align 1, !tbaa !79
+  %34 = icmp eq i8 %33, 0
+  %35 = zext i1 %34 to i32
+  br label %.lr.ph.i378.i.1
+
+.lr.ph.i378.i.1:                                  ; preds = %31, %.lr.ph.i378.i
+  %36 = phi i32 [ 0, %.lr.ph.i378.i ], [ %35, %31 ]
+  %37 = add i32 %36, %.045.i380.i
+  %38 = getelementptr inbounds nuw i8, ptr %i.cff, i64 %indvars.iv.i379.i ; 2 uses
+  %39 = getelementptr inbounds nuw i8, ptr %38, i64 2
+  %40 = load i8, ptr %39, align 1, !tbaa !79
+  %.not43.i381.i.1 = icmp eq i8 %40, 0
+  br i1 %.not43.i381.i.1, label %bb.ia, label %bb.hz
+
+bb.hz:                                            ; preds = %.lr.ph.i378.i.1
+  %i.cft = getelementptr inbounds nuw i8, ptr %38, i64 3
   %i.cfu = load i8, ptr %i.cft, align 1, !tbaa !79
   %i.cfv = icmp eq i8 %i.cfu, 0
   %i.cfw = zext i1 %i.cfv to i32
   br label %bb.ia
 
-bb.ia:                                            ; preds = %bb.hz, %.lr.ph.i378.i
-  %i.cfx = phi i32 [ 0, %.lr.ph.i378.i ], [ %i.cfw, %bb.hz ]
-  %i.cfy = add i32 %i.cfx, %.045.i380.i           ; 2 uses
-  %indvars.iv.next.i382.i = add nuw nsw i64 %indvars.iv.i379.i, 2 ; 2 uses
-  %4 = icmp samesign ult i64 %indvars.iv.next.i382.i, %i.cfq
-  br i1 %4, label %.lr.ph.i378.i, label %._crit_edge.i383.i, !llvm.loop !91
+bb.ia:                                            ; preds = %bb.hz, %.lr.ph.i378.i.1
+  %i.cfx = phi i32 [ 0, %.lr.ph.i378.i.1 ], [ %i.cfw, %bb.hz ]
+  %i.cfy = add i32 %i.cfx, %37                    ; 3 uses
+  %indvars.iv.next.i382.i.1 = add nuw nsw i64 %indvars.iv.i379.i, 4 ; 2 uses
+  %indvars.iv.next.i382.i = add nuw nsw i64 %niter817, 2 ; 2 uses
+  %niter817.ncmp.1.not = icmp eq i64 %indvars.iv.next.i382.i, %unroll_iter816
+  br i1 %niter817.ncmp.1.not, label %._crit_edge.i383.i.unr-lcssa, label %.lr.ph.i378.i, !llvm.loop !91
 
-._crit_edge.i383.i:                               ; preds = %bb.ia
-  %i.cfz = shl i32 %i.cfy, 2
+._crit_edge.i383.i.unr-lcssa:                     ; preds = %bb.ia
+  %41 = and i64 %27, 2
+  %lcmp.mod813.not.not = icmp eq i64 %41, 0
+  br i1 %lcmp.mod813.not.not, label %.lr.ph.i378.i.epil.preheader, label %._crit_edge.i383.i
+
+.lr.ph.i378.i.epil.preheader:                     ; preds = %._crit_edge.i383.i.unr-lcssa, %.lr.ph.preheader.i377.i
+  %indvars.iv.i379.i.epil.init = phi i64 [ 0, %.lr.ph.preheader.i377.i ], [ %indvars.iv.next.i382.i.1, %._crit_edge.i383.i.unr-lcssa ]
+  %.045.i380.i.epil.init = phi i32 [ 0, %.lr.ph.preheader.i377.i ], [ %i.cfy, %._crit_edge.i383.i.unr-lcssa ]
+  %lcmp.mod815 = trunc i64 %29 to i1
+  call void @llvm.assume(i1 %lcmp.mod815)
+  %42 = getelementptr inbounds nuw i8, ptr %i.cff, i64 %indvars.iv.i379.i.epil.init ; 2 uses
+  %43 = load i8, ptr %42, align 1, !tbaa !79
+  %.not43.i381.i.epil = icmp eq i8 %43, 0
+  br i1 %.not43.i381.i.epil, label %._crit_edge.i383.i.epilog-lcssa, label %44
+
+44:                                               ; preds = %.lr.ph.i378.i.epil.preheader
+  %45 = getelementptr inbounds nuw i8, ptr %42, i64 1
+  %46 = load i8, ptr %45, align 1, !tbaa !79
+  %47 = icmp eq i8 %46, 0
+  %48 = zext i1 %47 to i32
+  br label %._crit_edge.i383.i.epilog-lcssa
+
+._crit_edge.i383.i.epilog-lcssa:                  ; preds = %44, %.lr.ph.i378.i.epil.preheader
+  %49 = phi i32 [ 0, %.lr.ph.i378.i.epil.preheader ], [ %48, %44 ]
+  %50 = add i32 %49, %.045.i380.i.epil.init
+  br label %._crit_edge.i383.i
+
+._crit_edge.i383.i:                               ; preds = %._crit_edge.i383.i.unr-lcssa, %._crit_edge.i383.i.epilog-lcssa
+  %.lcssa739 = phi i32 [ %i.cfy, %._crit_edge.i383.i.unr-lcssa ], [ %50, %._crit_edge.i383.i.epilog-lcssa ]
+  %i.cfz = shl i32 %.lcssa739, 2
   %.not42.i384.i = icmp ult i32 %i.cfz, %i.cfp
   br i1 %.not42.i384.i, label %u2a.exit394.i, label %.lr.ph49.preheader.i385.i
 

@@ -204,7 +204,7 @@ bb.aj:                                            ; preds = %bb.ah, %bb.ai, %bb.
 define internal fastcc void @zend_mark_reachable(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr noundef %2) unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !16   ; 4 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !16   ; 5 uses
   %i.c = load i32, ptr %1, align 8, !tbaa !17     ; 3 uses
   %i.d = sext i32 %i.c to i64
   %i.e = shl nsw i64 %i.d, 2
@@ -234,17 +234,17 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c, %bb.b
   %.pre-phi120 = phi i64 [ %i.f, %bb.c ], [ %.pre119, %bb.b ]
   %i.o = phi ptr [ %i.b, %bb.c ], [ %.pre115, %bb.b ] ; 2 uses
-  %i.p = phi i32 [ %i.c, %bb.c ], [ %.pre, %bb.b ] ; 8 uses
-  %i.q = phi ptr [ %i.n, %bb.c ], [ %i.m, %bb.b ] ; 6 uses
+  %i.p = phi i32 [ %i.c, %bb.c ], [ %.pre, %bb.b ] ; 10 uses
+  %i.q = phi ptr [ %i.n, %bb.c ], [ %i.m, %bb.b ] ; 7 uses
   %i.r = and i64 %.pre-phi120, 9223372036854775800
-  %i.s = getelementptr inbounds nuw i8, ptr %i.q, i64 %i.r ; 9 uses
+  %i.s = getelementptr inbounds nuw i8, ptr %i.q, i64 %i.r ; 11 uses
   %narrow = add nuw i32 %i.p, 63
   %i.t = lshr i32 %narrow, 3
   %i.u = and i32 %i.t, 536870904
   %i.v = zext nneg i32 %i.u to i64
   call void @llvm.memset.p0.i64(ptr align 8 %i.s, i8 0, i64 %i.v, i1 false)
   %i.w = ptrtoint ptr %2 to i64
-  %i.x = ptrtoint ptr %i.o to i64                 ; 4 uses
+  %i.x = ptrtoint ptr %i.o to i64                 ; 5 uses
   %i.y = sub i64 %i.w, %i.x                       ; 2 uses
   %i.z = lshr exact i64 %i.y, 6                   ; 2 uses
   %i.aa = trunc i64 %i.z to i32                   ; 3 uses
@@ -285,7 +285,7 @@ bb.e:                                             ; preds = %.lr.ph105, %.loopex
   %i.ay = or i32 %i.ax, -2147483648
   store i32 %i.ay, ptr %i.aw, align 8, !tbaa !19
   %i.az = getelementptr inbounds nuw i8, ptr %i.av, i64 20
-  %i.ba = load i32, ptr %i.az, align 4, !tbaa !65 ; 9 uses
+  %i.ba = load i32, ptr %i.az, align 4, !tbaa !65 ; 10 uses
   %i.bb = icmp eq i32 %i.ba, 0
   br i1 %i.bb, label %bb.y, label %.preheader
 
@@ -294,7 +294,7 @@ bb.e:                                             ; preds = %.lr.ph105, %.loopex
   br i1 %i.bc, label %.lr.ph, label %.loopexit
 
 .lr.ph:                                           ; preds = %.preheader
-  %i.bd = load ptr, ptr %i.av, align 8, !tbaa !63 ; 3 uses
+  %i.bd = load ptr, ptr %i.av, align 8, !tbaa !63 ; 4 uses
   %i.be = getelementptr inbounds nuw i8, ptr %i.av, i64 16
   %i.bf = load i32, ptr %i.be, align 8, !tbaa !48 ; 2 uses
   %.not85 = icmp eq i32 %i.bf, 0
@@ -366,9 +366,9 @@ zend_worklist_push.exit91.us:                     ; preds = %bb.g, %bb.f, %.lr.p
   %i.co = getelementptr inbounds nuw [32 x i8], ptr %0, i64 %i.cn
   %i.cp = getelementptr inbounds nuw i8, ptr %i.co, i64 28
   %i.cq = load i8, ptr %i.cp, align 4, !tbaa !50  ; 5 uses
-  %i.cr = icmp eq i8 %i.cq, -61                   ; 2 uses
+  %i.cr = icmp eq i8 %i.cq, -61                   ; 3 uses
   %i.cs = add i8 %i.cq, 69
-  %or.cond = icmp ult i8 %i.cs, 2                 ; 2 uses
+  %or.cond = icmp ult i8 %i.cs, 2                 ; 3 uses
   %i.ct = icmp eq i8 %i.cq, 42
   %i.cu = add i8 %i.cq, -63
   %or.cond23 = icmp ult i8 %i.cu, 2
@@ -498,14 +498,19 @@ bb.x:                                             ; preds = %bb.w
   br label %zend_worklist_push.exit91.peel
 
 zend_worklist_push.exit91.peel:                   ; preds = %bb.x, %bb.w, %bb.v
-  %.sroa.10.2.peel = phi i32 [ %i.aq, %bb.v ], [ %i.aq, %bb.w ], [ %.sroa.10.0104, %bb.x ] ; 2 uses
+  %.sroa.10.2.peel = phi i32 [ %i.aq, %bb.v ], [ %i.aq, %bb.w ], [ %.sroa.10.0104, %bb.x ] ; 3 uses
   %exitcond.peel.not = icmp eq i32 %i.ba, 1
   br i1 %exitcond.peel.not, label %.loopexit, label %.peel.next
 
 .peel.next:                                       ; preds = %zend_worklist_push.exit91.peel
-  %i.eo = icmp eq i32 %i.ba, 2
+  %i.eo = icmp eq i32 %i.ba, 2                    ; 2 uses
   %i.ep = add nsw i32 %i.ba, -1
-  %i.eq = zext nneg i32 %i.ep to i64
+  %i.eq = zext nneg i32 %i.ep to i64              ; 2 uses
+  %.not133 = icmp eq i32 %i.ba, 2
+  br i1 %.not133, label %.loopexit.loopexit127.peel.begin, label %.peel.next.split
+
+.peel.next.split:                                 ; preds = %.peel.next
+  %3 = add nsw i64 %wide.trip.count, -2
   br label %bb.z
 
 bb.y:                                             ; preds = %bb.e
@@ -513,9 +518,9 @@ bb.y:                                             ; preds = %bb.e
   store i32 %i.er, ptr %i.aw, align 8, !tbaa !19
   br label %.loopexit, !llvm.loop !155
 
-bb.z:                                             ; preds = %.peel.next, %zend_worklist_push.exit91
-  %indvars.iv = phi i64 [ 1, %.peel.next ], [ %indvars.iv.next, %zend_worklist_push.exit91 ] ; 3 uses
-  %.sroa.10.1101 = phi i32 [ %.sroa.10.2.peel, %.peel.next ], [ %.sroa.10.2, %zend_worklist_push.exit91 ] ; 5 uses
+bb.z:                                             ; preds = %.peel.next.split, %zend_worklist_push.exit91
+  %indvars.iv = phi i64 [ 1, %.peel.next.split ], [ %indvars.iv.next, %zend_worklist_push.exit91 ] ; 4 uses
+  %.sroa.10.1101 = phi i32 [ %.sroa.10.2.peel, %.peel.next.split ], [ %.sroa.10.2, %zend_worklist_push.exit91 ] ; 5 uses
   %i.es = getelementptr inbounds nuw [4 x i8], ptr %i.bd, i64 %indvars.iv
   %i.et = load i32, ptr %i.es, align 4, !tbaa !42
   %i.eu = sext i32 %i.et to i64
@@ -592,11 +597,87 @@ bb.ai:                                            ; preds = %bb.ah
 zend_worklist_push.exit91:                        ; preds = %bb.ai, %bb.ah, %bb.ag
   %.sroa.10.2 = phi i32 [ %.sroa.10.1101, %bb.ag ], [ %.sroa.10.1101, %bb.ah ], [ %i.fy, %bb.ai ] ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %.loopexit, label %bb.z, !llvm.loop !156
+  %exitcond.not = icmp eq i64 %indvars.iv, %3
+  br i1 %exitcond.not, label %.loopexit.loopexit127.peel.begin, label %bb.z, !llvm.loop !156
 
-.loopexit:                                        ; preds = %zend_worklist_push.exit91, %zend_worklist_push.exit91.us, %zend_worklist_push.exit91.peel, %.preheader, %bb.y
-  %.sroa.10.3 = phi i32 [ %i.aq, %bb.y ], [ %i.aq, %.preheader ], [ %.sroa.10.2.us, %zend_worklist_push.exit91.us ], [ %.sroa.10.2.peel, %zend_worklist_push.exit91.peel ], [ %.sroa.10.2, %zend_worklist_push.exit91 ] ; 2 uses
+.loopexit.loopexit127.peel.begin:                 ; preds = %.peel.next, %zend_worklist_push.exit91
+  %4 = phi i64 [ 1, %.peel.next ], [ %indvars.iv.next, %zend_worklist_push.exit91 ] ; 2 uses
+  %5 = phi i32 [ %.sroa.10.2.peel, %.peel.next ], [ %.sroa.10.2, %zend_worklist_push.exit91 ] ; 5 uses
+  %6 = getelementptr inbounds nuw [4 x i8], ptr %i.bd, i64 %4
+  %7 = load i32, ptr %6, align 4, !tbaa !42
+  %8 = sext i32 %7 to i64
+  %9 = getelementptr inbounds [64 x i8], ptr %i.b, i64 %8 ; 2 uses
+  %10 = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 4 uses
+  br i1 %i.cr, label %22, label %11
+
+11:                                               ; preds = %.loopexit.loopexit127.peel.begin
+  br i1 %or.cond, label %15, label %12
+
+12:                                               ; preds = %11
+  tail call void @llvm.assume(i1 %i.eo)
+  %13 = load i32, ptr %10, align 8, !tbaa !19
+  %14 = or i32 %13, 2
+  br label %25
+
+15:                                               ; preds = %11
+  %16 = icmp eq i64 %4, %i.eq
+  %17 = load i32, ptr %10, align 8, !tbaa !19     ; 2 uses
+  br i1 %16, label %20, label %18
+
+18:                                               ; preds = %15
+  %19 = or i32 %17, 4
+  br label %25
+
+20:                                               ; preds = %15
+  %21 = or i32 %17, 6
+  br label %25
+
+22:                                               ; preds = %.loopexit.loopexit127.peel.begin
+  %23 = load i32, ptr %10, align 8, !tbaa !19
+  %24 = or i32 %23, 4
+  br label %25
+
+25:                                               ; preds = %22, %20, %18, %12
+  %.sink.peel = phi i32 [ %24, %22 ], [ %14, %12 ], [ %21, %20 ], [ %19, %18 ] ; 2 uses
+  store i32 %.sink.peel, ptr %10, align 8, !tbaa !19
+  %.not88.peel128 = icmp sgt i32 %.sink.peel, -1
+  br i1 %.not88.peel128, label %26, label %.loopexit
+
+26:                                               ; preds = %25
+  %27 = ptrtoint ptr %9 to i64
+  %28 = sub i64 %27, %i.x                         ; 2 uses
+  %29 = lshr exact i64 %28, 6                     ; 2 uses
+  %30 = trunc i64 %29 to i32                      ; 3 uses
+  %31 = icmp sgt i32 %30, -1
+  tail call void @llvm.assume(i1 %31)
+  %32 = icmp sgt i32 %i.p, %30
+  tail call void @llvm.assume(i1 %32)
+  %33 = lshr i64 %28, 12                          ; 2 uses
+  %34 = and i64 %33, 33554431
+  %35 = getelementptr inbounds nuw [8 x i8], ptr %i.s, i64 %34
+  %36 = load i64, ptr %35, align 8, !tbaa !70
+  %37 = and i64 %29, 63                           ; 2 uses
+  %38 = lshr i64 %36, %37
+  %39 = trunc i64 %38 to i1
+  br i1 %39, label %.loopexit, label %40
+
+40:                                               ; preds = %26
+  %41 = shl nuw i64 1, %37
+  %42 = and i64 %33, 67108863
+  %43 = getelementptr inbounds nuw [8 x i8], ptr %i.s, i64 %42 ; 2 uses
+  %44 = load i64, ptr %43, align 8, !tbaa !70
+  %45 = or i64 %44, %41
+  store i64 %45, ptr %43, align 8, !tbaa !70
+  %46 = icmp slt i32 %5, %i.p
+  tail call void @llvm.assume(i1 %46)
+  %47 = add nsw i32 %5, 1
+  %48 = sext i32 %5 to i64
+  %49 = getelementptr inbounds [4 x i8], ptr %i.q, i64 %48
+  store i32 %30, ptr %49, align 4, !tbaa !42
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %40, %26, %25, %zend_worklist_push.exit91.us, %zend_worklist_push.exit91.peel, %.preheader, %bb.y
+  %.sroa.10.3 = phi i32 [ %i.aq, %bb.y ], [ %i.aq, %.preheader ], [ %.sroa.10.2.us, %zend_worklist_push.exit91.us ], [ %.sroa.10.2.peel, %zend_worklist_push.exit91.peel ], [ %5, %25 ], [ %5, %26 ], [ %47, %40 ] ; 2 uses
   %.not = icmp eq i32 %.sroa.10.3, 0
   br i1 %.not, label %._crit_edge, label %bb.e
 
@@ -799,5 +880,5 @@ attributes #12 = { nounwind allocsize(0) }
 !154 = distinct !{!154, !20}
 !155 = distinct !{!155, !20}
 !156 = distinct !{!156, !20, !157}
-!157 = !{!"llvm.loop.peeled.count", i32 1}
+!157 = !{!"llvm.loop.peeled.count", i32 2}
 end_hunk_0
