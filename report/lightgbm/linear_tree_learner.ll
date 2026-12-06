@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %.lr.ph245, %_ZN8Lig
   %i.ba = ptrtoint ptr %i.ay to i64               ; 2 uses
   %i.bb = ptrtoint ptr %i.az to i64               ; 2 uses
   %i.bc = sub i64 %i.ba, %i.bb                    ; 2 uses
-  %i.bd = ashr exact i64 %i.bc, 2                 ; 15 uses
+  %i.bd = ashr exact i64 %i.bc, 2                 ; 14 uses
   %i.be = trunc i64 %i.bd to i32
   %.not90 = icmp sgt i32 %i.au, %i.be
   br i1 %.not90, label %bb.k, label %bb.d
@@ -421,7 +421,7 @@ bb.j:                                             ; preds = %bb.d
 
 bb.k:                                             ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #6
-  %i.fi = add nsw i64 %i.bd, 1                    ; 16 uses
+  %i.fi = add nsw i64 %i.bd, 1                    ; 17 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %11, i8 0, i64 24, i1 false)
   %i.fj = icmp eq i64 %i.fi, 0
   br i1 %i.fj, label %.thread, label %bb.l
@@ -526,10 +526,10 @@ bb.q:                                             ; preds = %.invoke311
   br i1 %.fr, label %.preheader.split, label %.preheader.split.us.preheader
 
 .preheader.split.us.preheader:                    ; preds = %.preheader
-  %20 = add i64 %i.bd, %.086230
+  %20 = sub i64 %i.fi, %.086230
   %i.gk = and i64 %20, 1
   %lcmp.mod356.not.not = icmp eq i64 %i.gk, 0
-  br i1 %lcmp.mod356.not.not, label %.preheader.split.us.prol, label %.preheader.split.us.prol.loopexit
+  br i1 %lcmp.mod356.not.not, label %.preheader.split.us.prol.loopexit, label %.preheader.split.us.prol
 
 .preheader.split.us.prol:                         ; preds = %.preheader.split.us.preheader
   %i.gl = getelementptr inbounds nuw [8 x i8], ptr %i.gd, i64 %.087229
@@ -932,7 +932,7 @@ bb.c:                                             ; preds = %.lr.ph245, %_ZN8Lig
   %i.ba = ptrtoint ptr %i.ay to i64               ; 2 uses
   %i.bb = ptrtoint ptr %i.az to i64               ; 2 uses
   %i.bc = sub i64 %i.ba, %i.bb                    ; 2 uses
-  %i.bd = ashr exact i64 %i.bc, 2                 ; 15 uses
+  %i.bd = ashr exact i64 %i.bc, 2                 ; 14 uses
   %i.be = trunc i64 %i.bd to i32
   %.not90 = icmp sgt i32 %i.au, %i.be
   br i1 %.not90, label %bb.k, label %bb.d
@@ -1148,7 +1148,7 @@ bb.j:                                             ; preds = %bb.d
 
 bb.k:                                             ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #6
-  %i.fi = add nsw i64 %i.bd, 1                    ; 16 uses
+  %i.fi = add nsw i64 %i.bd, 1                    ; 17 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %11, i8 0, i64 24, i1 false)
   %i.fj = icmp eq i64 %i.fi, 0
   br i1 %i.fj, label %.thread, label %bb.l
@@ -1253,10 +1253,10 @@ bb.q:                                             ; preds = %.invoke311
   br i1 %.fr, label %.preheader.split, label %.preheader.split.us.preheader
 
 .preheader.split.us.preheader:                    ; preds = %.preheader
-  %20 = add i64 %i.bd, %.086230
+  %20 = sub i64 %i.fi, %.086230
   %i.gk = and i64 %20, 1
   %lcmp.mod356.not.not = icmp eq i64 %i.gk, 0
-  br i1 %lcmp.mod356.not.not, label %.preheader.split.us.prol, label %.preheader.split.us.prol.loopexit
+  br i1 %lcmp.mod356.not.not, label %.preheader.split.us.prol.loopexit, label %.preheader.split.us.prol
 
 .preheader.split.us.prol:                         ; preds = %.preheader.split.us.preheader
   %i.gl = getelementptr inbounds nuw [8 x i8], ptr %i.gd, i64 %.087229
@@ -1659,7 +1659,7 @@ bb.c:                                             ; preds = %.lr.ph245, %_ZN8Lig
   %i.ba = ptrtoint ptr %i.ay to i64               ; 2 uses
   %i.bb = ptrtoint ptr %i.az to i64               ; 2 uses
   %i.bc = sub i64 %i.ba, %i.bb                    ; 2 uses
-  %i.bd = ashr exact i64 %i.bc, 2                 ; 15 uses
+  %i.bd = ashr exact i64 %i.bc, 2                 ; 14 uses
   %i.be = trunc i64 %i.bd to i32
   %.not90 = icmp sgt i32 %i.au, %i.be
   br i1 %.not90, label %bb.k, label %bb.d
@@ -1875,7 +1875,7 @@ bb.j:                                             ; preds = %bb.d
 
 bb.k:                                             ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #6
-  %i.fi = add nsw i64 %i.bd, 1                    ; 16 uses
+  %i.fi = add nsw i64 %i.bd, 1                    ; 17 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %11, i8 0, i64 24, i1 false)
   %i.fj = icmp eq i64 %i.fi, 0
   br i1 %i.fj, label %.thread, label %bb.l
@@ -1980,10 +1980,10 @@ bb.q:                                             ; preds = %.invoke311
   br i1 %.fr, label %.preheader.split, label %.preheader.split.us.preheader
 
 .preheader.split.us.preheader:                    ; preds = %.preheader
-  %20 = add i64 %i.bd, %.086230
+  %20 = sub i64 %i.fi, %.086230
   %i.gk = and i64 %20, 1
   %lcmp.mod356.not.not = icmp eq i64 %i.gk, 0
-  br i1 %lcmp.mod356.not.not, label %.preheader.split.us.prol, label %.preheader.split.us.prol.loopexit
+  br i1 %lcmp.mod356.not.not, label %.preheader.split.us.prol.loopexit, label %.preheader.split.us.prol
 
 .preheader.split.us.prol:                         ; preds = %.preheader.split.us.preheader
   %i.gl = getelementptr inbounds nuw [8 x i8], ptr %i.gd, i64 %.087229
@@ -2386,7 +2386,7 @@ bb.c:                                             ; preds = %.lr.ph245, %_ZN8Lig
   %i.ba = ptrtoint ptr %i.ay to i64               ; 2 uses
   %i.bb = ptrtoint ptr %i.az to i64               ; 2 uses
   %i.bc = sub i64 %i.ba, %i.bb                    ; 2 uses
-  %i.bd = ashr exact i64 %i.bc, 2                 ; 15 uses
+  %i.bd = ashr exact i64 %i.bc, 2                 ; 14 uses
   %i.be = trunc i64 %i.bd to i32
   %.not90 = icmp sgt i32 %i.au, %i.be
   br i1 %.not90, label %bb.k, label %bb.d
@@ -2602,7 +2602,7 @@ bb.j:                                             ; preds = %bb.d
 
 bb.k:                                             ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #6
-  %i.fi = add nsw i64 %i.bd, 1                    ; 16 uses
+  %i.fi = add nsw i64 %i.bd, 1                    ; 17 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %11, i8 0, i64 24, i1 false)
   %i.fj = icmp eq i64 %i.fi, 0
   br i1 %i.fj, label %.thread, label %bb.l
@@ -2707,10 +2707,10 @@ bb.q:                                             ; preds = %.invoke311
   br i1 %.fr, label %.preheader.split, label %.preheader.split.us.preheader
 
 .preheader.split.us.preheader:                    ; preds = %.preheader
-  %20 = add i64 %i.bd, %.086230
+  %20 = sub i64 %i.fi, %.086230
   %i.gk = and i64 %20, 1
   %lcmp.mod356.not.not = icmp eq i64 %i.gk, 0
-  br i1 %lcmp.mod356.not.not, label %.preheader.split.us.prol, label %.preheader.split.us.prol.loopexit
+  br i1 %lcmp.mod356.not.not, label %.preheader.split.us.prol.loopexit, label %.preheader.split.us.prol
 
 .preheader.split.us.prol:                         ; preds = %.preheader.split.us.preheader
   %i.gl = getelementptr inbounds nuw [8 x i8], ptr %i.gd, i64 %.087229

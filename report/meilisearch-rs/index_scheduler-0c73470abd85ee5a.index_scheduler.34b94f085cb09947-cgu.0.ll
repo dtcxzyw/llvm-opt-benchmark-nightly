@@ -206,7 +206,7 @@ bb.n:                                             ; preds = %"_ZN5alloc3vec16Vec
   %.sroa.9.0300 = phi i64 [ %i.aw, %bb.at ], [ 0, %.lr.ph304.preheader ] ; 2 uses
   %.sroa.0196.0299 = phi ptr [ %i.av, %bb.at ], [ %.val.i, %.lr.ph304.preheader ] ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %.sroa.0196.0299, i64 1 ; 2 uses
-  %i.aw = add nuw i64 %.sroa.9.0300, 1
+  %i.aw = add nuw nsw i64 %.sroa.9.0300, 1
   %i.ax = load i8, ptr %.sroa.0196.0299, align 1, !noundef !182 ; 16 uses
   br i1 %.sroa.047.0301, label %bb.r, label %bb.q
 
@@ -609,7 +609,7 @@ bb.q:                                             ; preds = %"_ZN5alloc3vec16Vec
   %.sroa.9.0309 = phi i64 [ %i.bd, %bb.aw ], [ 0, %bb.p ] ; 2 uses
   %.sroa.0197.0308 = phi ptr [ %i.bc, %bb.aw ], [ %.val.i, %bb.p ] ; 2 uses
   %i.bc = getelementptr inbounds nuw i8, ptr %.sroa.0197.0308, i64 1 ; 2 uses
-  %i.bd = add nuw i64 %.sroa.9.0309, 1
+  %i.bd = add nuw nsw i64 %.sroa.9.0309, 1
   %i.be = load i8, ptr %.sroa.0197.0308, align 1, !noundef !182 ; 16 uses
   br i1 %.sroa.047.0310, label %bb.u, label %bb.t
 
