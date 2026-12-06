@@ -206,8 +206,7 @@ bb.ab:                                            ; preds = %._crit_edge
   br i1 %.not30, label %bb.ac, label %bb.ad
 
 bb.ac:                                            ; preds = %bb.ab
-  %5 = or i64 %1, 1
-  %i.ef = tail call range(i64 5, 64) i64 @llvm.ctlz.i64(i64 %5, i1 true)
+  %i.ef = tail call range(i64 5, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.eg = trunc nuw nsw i64 %i.ef to i32
   %i.eh = shl nuw nsw i32 %i.eg, 1
   %i.ei = xor i32 %i.eh, 126

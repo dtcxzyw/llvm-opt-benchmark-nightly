@@ -205,8 +205,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   br i1 %i.ae, label %_RNCNvXsB_NtNtCs4tP8yUXWbFU_18libsignal_protocol5proto7storageNtB7_23SenderKeyStateStructureNtNtCs43OB2dM8s8d_5prost7message7Message11encoded_len0Bb_.exit.i.i.i.i.i, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %3 = or i64 %.val.i.i.i.i.i, 1
-  %i.af = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.af = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %.val.i.i.i.i.i, i1 true)
   %i.ag = xor i64 %i.af, 63
   %i.ah = mul nuw nsw i64 %i.ag, 9
   %i.ai = add nuw nsw i64 %i.ah, 73
@@ -248,8 +247,7 @@ bb.j:                                             ; preds = %_RINvMNtCsgxBkk5gSR
   br i1 %i.bb, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  %4 = or i64 %.val.i10.i.i.i.i, 1
-  %i.bc = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %4, i1 true)
+  %i.bc = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %.val.i10.i.i.i.i, i1 true)
   %i.bd = xor i64 %i.bc, 63
   %i.be = mul nuw nsw i64 %i.bd, 9
   %i.bf = add nuw nsw i64 %i.be, 73
@@ -266,8 +264,7 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   br i1 %i.bk, label %bb.n, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  %5 = or i64 %.val5.i11.i.i.i.i, 1
-  %i.bl = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %5, i1 true)
+  %i.bl = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %.val5.i11.i.i.i.i, i1 true)
   %i.bm = xor i64 %i.bl, 63
   %i.bn = mul nuw nsw i64 %i.bm, 9
   %i.bo = add nuw nsw i64 %i.bn, 73
@@ -347,8 +344,7 @@ bb.s:                                             ; preds = %bb.r, %.preheader.i
   br i1 %i.cw, label %_RNCINvNtNtCs43OB2dM8s8d_5prost8encoding7message20encoded_len_repeatedNtNtNtNtCs4tP8yUXWbFU_18libsignal_protocol5proto7storage26sender_key_state_structure16SenderMessageKeyE0B1d_.exit.i.i.i.i.i.i.i.i.i, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
-  %6 = or i64 %.val.i.i.i.i.i.i.i, 1
-  %i.cx = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %6, i1 true)
+  %i.cx = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %.val.i.i.i.i.i.i.i, i1 true)
   %i.cy = xor i64 %i.cx, 63
   %i.cz = mul nuw nsw i64 %i.cy, 9
   %i.da = add nuw nsw i64 %i.cz, 73
@@ -493,8 +489,7 @@ bb.c:                                             ; preds = %_RNCINvNtNtNtCsgxBk
   br i1 %i.i, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %3 = or i64 %i.h, 1
-  %i.j = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.j = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.h, i1 true)
   %i.k = xor i64 %i.j, 63
   %i.l = mul nuw nsw i64 %i.k, 9
   %i.m = add nuw nsw i64 %i.l, 73
@@ -513,8 +508,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   br i1 %i.t, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %4 = or i64 %i.s, 1
-  %i.u = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %4, i1 true)
+  %i.u = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.s, i1 true)
   %i.v = xor i64 %i.u, 63
   %i.w = mul nuw nsw i64 %i.v, 9
   %i.x = add nuw nsw i64 %i.w, 73
@@ -562,8 +556,7 @@ bb.k:                                             ; preds = %bb.j, %bb.i
   br i1 %i.ar, label %_RNCNvXs1_NtNtNtCs4tP8yUXWbFU_18libsignal_protocol5proto7storage17session_structureNtB7_5ChainNtNtCs43OB2dM8s8d_5prost7message7Message11encoded_len0Bd_.exit.i.i.i.i.i, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  %5 = or i64 %.val.i.i.i.i.i, 1
-  %i.as = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %5, i1 true)
+  %i.as = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %.val.i.i.i.i.i, i1 true)
   %i.at = xor i64 %i.as, 63
   %i.au = mul nuw nsw i64 %i.at, 9
   %i.av = add nuw nsw i64 %i.au, 73
@@ -701,8 +694,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   br i1 %i.r, label %_RNCINvNtNtCs43OB2dM8s8d_5prost8encoding7message20encoded_len_repeatedNtNtNtNtCs4tP8yUXWbFU_18libsignal_protocol5proto7storage26sender_key_state_structure16SenderMessageKeyE0B1d_.exit.i.i.i, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %3 = or i64 %.val.i, 1
-  %i.s = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.s = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %.val.i, i1 true)
   %i.t = xor i64 %i.s, 63
   %i.u = mul nuw nsw i64 %i.t, 9
   %i.v = add nuw nsw i64 %i.u, 73
@@ -786,8 +778,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   br i1 %i.t, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %3 = or i64 %i.s, 1
-  %i.u = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.u = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.s, i1 true)
   %i.v = xor i64 %i.u, 63
   %i.w = mul nuw nsw i64 %i.v, 9
   %i.x = add nuw nsw i64 %i.w, 73
@@ -807,8 +798,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   br i1 %i.af, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %4 = or i64 %i.ae, 1
-  %i.ag = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %4, i1 true)
+  %i.ag = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.ae, i1 true)
   %i.ah = xor i64 %i.ag, 63
   %i.ai = mul nuw nsw i64 %i.ah, 9
   %i.aj = add nuw nsw i64 %i.ai, 73
@@ -836,8 +826,7 @@ bb.k:                                             ; preds = %bb.i
   unreachable
 
 bb.l:                                             ; preds = %bb.j
-  %5 = or i64 %i.ar, 1
-  %i.at = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %5, i1 true)
+  %i.at = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.ar, i1 true)
   %i.au = xor i64 %i.at, 63
   %i.av = mul nuw nsw i64 %i.au, 9
   %i.aw = add nuw nsw i64 %i.av, 73
@@ -865,8 +854,7 @@ bb.o:                                             ; preds = %bb.m
   unreachable
 
 bb.p:                                             ; preds = %bb.n
-  %6 = or i64 %i.be, 1
-  %i.bg = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %6, i1 true)
+  %i.bg = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.be, i1 true)
   %i.bh = xor i64 %i.bg, 63
   %i.bi = mul nuw nsw i64 %i.bh, 9
   %i.bj = add nuw nsw i64 %i.bi, 73

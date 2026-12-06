@@ -204,8 +204,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.d = icmp sgt i64 %i.b, -1
   tail call void @llvm.assume(i1 %i.d)
-  %3 = or i64 %i.b, 1
-  %i.e = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.e = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.b, i1 true)
   %i.f = xor i64 %i.e, 63
   %i.g = mul nuw nsw i64 %i.f, 9
   %i.h = add nuw nsw i64 %i.g, 73
@@ -230,8 +229,7 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d
   %i.q = icmp sgt i64 %i.o, -1
   tail call void @llvm.assume(i1 %i.q)
-  %4 = or i64 %i.o, 1
-  %i.r = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %4, i1 true)
+  %i.r = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.o, i1 true)
   %i.s = xor i64 %i.r, 63
   %i.t = mul nuw nsw i64 %i.s, 9
   %i.u = add nuw nsw i64 %i.t, 73
@@ -289,8 +287,7 @@ bb.k:                                             ; preds = %bb.g
 bb.l:                                             ; preds = %bb.k
   %i.al = icmp sgt i64 %.val4.i.i.i.i.i.i.i.i, -1
   tail call void @llvm.assume(i1 %i.al)
-  %5 = or i64 %.val4.i.i.i.i.i.i.i.i, 1
-  %i.am = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %5, i1 true)
+  %i.am = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %.val4.i.i.i.i.i.i.i.i, i1 true)
   %i.an = xor i64 %i.am, 63
   %i.ao = mul nuw nsw i64 %i.an, 9
   %i.ap = add nuw nsw i64 %i.ao, 73
@@ -477,8 +474,7 @@ bb.t:                                             ; preds = %bb.q
 bb.u:                                             ; preds = %bb.t
   %i.du = icmp sgt i64 %i.ds, -1
   tail call void @llvm.assume(i1 %i.du)
-  %6 = or i64 %i.ds, 1
-  %i.dv = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %6, i1 true)
+  %i.dv = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.ds, i1 true)
   %i.dw = xor i64 %i.dv, 63
   %i.dx = mul nuw nsw i64 %i.dw, 9
   %i.dy = add nuw nsw i64 %i.dx, 73
@@ -610,8 +606,7 @@ bb.z:                                             ; preds = %bb.y, %bb.x
 bb.aa:                                            ; preds = %bb.z
   %i.gl = icmp sgt i64 %.val4.i.i.i.i, -1
   tail call void @llvm.assume(i1 %i.gl)
-  %7 = or i64 %.val4.i.i.i.i, 1
-  %i.gm = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %7, i1 true)
+  %i.gm = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %.val4.i.i.i.i, i1 true)
   %i.gn = xor i64 %i.gm, 63
   %i.go = mul nuw nsw i64 %i.gn, 9
   %i.gp = add nuw nsw i64 %i.go, 73

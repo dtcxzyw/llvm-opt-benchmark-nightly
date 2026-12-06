@@ -205,8 +205,8 @@ _ZN3tbb6detail2d113segment_tableISt6atomicIPNS0_2d29list_nodeImEEENS1_13tbb_allo
   br label %_ZNSt6atomicIPN3tbb6detail2d29list_nodeImEEE23compare_exchange_strongERS5_S5_St12memory_order.exit
 
 bb.f:                                             ; preds = %bb.a
-  %i.o = tail call noundef range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
-  %i.p = lshr exact i64 -9223372036854775808, %i.o
+  %i.o = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true) ; 3 uses
+  %i.p = lshr exact i64 -9223372036854775808, %i.o ; 2 uses
   %i.q = xor i64 %i.p, -1
   %i.r = and i64 %1, %i.q                         ; 4 uses
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 3 uses
@@ -433,9 +433,7 @@ _ZN3tbb6detail2d225concurrent_unordered_baseINS1_31concurrent_unordered_map_trai
 
 _ZN3tbb6detail2d225concurrent_unordered_baseINS1_31concurrent_unordered_map_traitsISt17basic_string_viewIcSt11char_traitsIcEENS0_2d117concurrent_vectorIPN4mold12InputSectionINSA_6X86_64EEENS8_23cache_aligned_allocatorISE_EEEESt4hashIS7_ESt8equal_toIS7_ENS8_13tbb_allocatorISt4pairIKS7_SH_EEELb0EEEE17insert_dummy_nodeEPNS1_9list_nodeImEEm.exit: ; preds = %.split.i, %._crit_edge.i, %_ZN3tbb6detail2d225concurrent_unordered_baseINS1_31concurrent_unordered_map_traitsISt17basic_string_viewIcSt11char_traitsIcEENS0_2d117concurrent_vectorIPN4mold12InputSectionINSA_6X86_64EEENS8_23cache_aligned_allocatorISE_EEEESt4hashIS7_ESt8equal_toIS7_ENS8_13tbb_allocatorISt4pairIKS7_SH_EEELb0EEEE12destroy_nodeEPNS1_9list_nodeImEE.exit.i
   %.019.i = phi ptr [ %.025.i.lcssa, %_ZN3tbb6detail2d225concurrent_unordered_baseINS1_31concurrent_unordered_map_traitsISt17basic_string_viewIcSt11char_traitsIcEENS0_2d117concurrent_vectorIPN4mold12InputSectionINSA_6X86_64EEENS8_23cache_aligned_allocatorISE_EEEESt4hashIS7_ESt8equal_toIS7_ENS8_13tbb_allocatorISt4pairIKS7_SH_EEELb0EEEE12destroy_nodeEPNS1_9list_nodeImEE.exit.i ], [ %i.cc, %._crit_edge.i ], [ %i.cc, %.split.i ]
-  %2 = or i64 %1, 1
-  %3 = tail call noundef range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %2, i1 true) ; 3 uses
-  %i.cv = xor i64 %3, 63                          ; 2 uses
+  %i.cv = xor i64 %i.o, 63                        ; 2 uses
   %i.cw = load atomic ptr, ptr %i.w acquire, align 8
   %i.cx = getelementptr inbounds nuw [8 x i8], ptr %i.cw, i64 %i.cv ; 3 uses
   %i.cy = load atomic ptr, ptr %i.cx acquire, align 8 ; 2 uses
@@ -443,7 +441,7 @@ _ZN3tbb6detail2d225concurrent_unordered_baseINS1_31concurrent_unordered_map_trai
   br i1 %i.cz, label %bb.t, label %bb.v
 
 bb.t:                                             ; preds = %_ZN3tbb6detail2d225concurrent_unordered_baseINS1_31concurrent_unordered_map_traitsISt17basic_string_viewIcSt11char_traitsIcEENS0_2d117concurrent_vectorIPN4mold12InputSectionINSA_6X86_64EEENS8_23cache_aligned_allocatorISE_EEEESt4hashIS7_ESt8equal_toIS7_ENS8_13tbb_allocatorISt4pairIKS7_SH_EEELb0EEEE17insert_dummy_nodeEPNS1_9list_nodeImEEm.exit
-  %i.da = icmp eq i64 %3, 63
+  %i.da = icmp eq i64 %i.o, 63
   %i.db = shl i64 8, %i.cv
   %i.dc = select i1 %i.da, i64 16, i64 %i.db      ; 2 uses
   %i.dd = tail call noundef ptr @_ZN3tbb6detail2r115allocate_memoryEm(i64 noundef %i.dc) #10 ; 4 uses
@@ -452,8 +450,7 @@ bb.t:                                             ; preds = %_ZN3tbb6detail2d225
   br i1 %.not.i.i.i22, label %_ZN3tbb6detail2d113segment_tableISt6atomicIPNS0_2d29list_nodeImEEENS1_13tbb_allocatorISt4pairIKSt17basic_string_viewIcSt11char_traitsIcEENS1_17concurrent_vectorIPN4mold12InputSectionINSH_6X86_64EEENS1_23cache_aligned_allocatorISL_EEEEEEENS4_25concurrent_unordered_baseINS4_31concurrent_unordered_map_traitsISE_SO_St4hashISE_ESt8equal_toISE_ESQ_Lb0EEEE23unordered_segment_tableELm63EE14enable_segmentERPS8_PS3_IS11_Emm.exit.i.i24, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
-  %4 = lshr exact i64 -9223372036854775808, %3
-  %i.de = and i64 %4, -2
+  %i.de = and i64 %i.p, -2
   %i.df = sub i64 0, %i.de
   %i.dg = getelementptr inbounds [8 x i8], ptr %i.dd, i64 %i.df
   %i.dh = cmpxchg ptr %i.cx, ptr null, ptr %i.dg seq_cst seq_cst, align 8

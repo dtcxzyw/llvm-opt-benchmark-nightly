@@ -205,8 +205,7 @@ bb.ak:                                            ; preds = %._crit_edge
   br i1 %.not31, label %bb.al, label %bb.am
 
 bb.al:                                            ; preds = %bb.ak
-  %6 = or i64 %1, 1
-  %i.fm = call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %6, i1 true)
+  %i.fm = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.fn = trunc nuw nsw i64 %i.fm to i32
   %i.fo = shl nuw nsw i32 %i.fn, 1
   %i.fp = xor i32 %i.fo, 126
@@ -609,8 +608,7 @@ bb.al:                                            ; preds = %._crit_edge
   br i1 %.not31, label %bb.am, label %bb.an
 
 bb.am:                                            ; preds = %bb.al
-  %6 = or i64 %1, 1
-  %i.es = call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %6, i1 true)
+  %i.es = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.et = trunc nuw nsw i64 %i.es to i32
   %i.eu = shl nuw nsw i32 %i.et, 1
   %i.ev = xor i32 %i.eu, 126
@@ -1013,8 +1011,7 @@ bb.al:                                            ; preds = %._crit_edge
   br i1 %.not31, label %bb.am, label %bb.an
 
 bb.am:                                            ; preds = %bb.al
-  %6 = or i64 %1, 1
-  %i.es = call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %6, i1 true)
+  %i.es = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.et = trunc nuw nsw i64 %i.es to i32
   %i.eu = shl nuw nsw i32 %i.et, 1
   %i.ev = xor i32 %i.eu, 126
@@ -1417,8 +1414,7 @@ bb.e:                                             ; preds = %_ZN4core5slice4sort
   br i1 %.sroa.3.0.i, label %.lr.ph.preheader.i.i, label %"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$7reverse17h16fc089803b58ba2E.exit"
 
 bb.f:                                             ; preds = %_ZN4core5slice4sort6shared17find_existing_run17h07bef81d7d68554bE.exit
-  %3 = or i64 %1, 1
-  %i.az = tail call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.az = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.ba = trunc nuw nsw i64 %i.az to i32
   %i.bb = shl nuw nsw i32 %i.ba, 1
   %i.bc = xor i32 %i.bb, 126

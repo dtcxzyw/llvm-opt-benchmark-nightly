@@ -204,8 +204,7 @@ bb.o:                                             ; preds = %bb.g
   br i1 %i.bl, label %bb.p, label %bb.n
 
 bb.p:                                             ; preds = %bb.o
-  %2 = or i32 %.sroa.4.0.i.ph, 1
-  %i.bm = call range(i32 11, 32) i32 @llvm.ctlz.i32(i32 %2, i1 true)
+  %i.bm = call range(i32 11, 33) i32 @llvm.ctlz.i32(i32 range(i32 0, 1114112) %.sroa.4.0.i.ph, i1 true)
   %i.bn = lshr i32 %i.bm, 2
   %i.bo = zext nneg i32 %i.bn to i64              ; 2 uses
   %i.bp = add nsw i64 %i.bo, -2                   ; 2 uses

@@ -205,8 +205,7 @@ _RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message20encoded_len_repeatedNtNtNtNtNtCs
 bb.c:                                             ; preds = %_RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message20encoded_len_repeatedNtNtNtNtNtCs92oV6RxHuys_19opentelemetry_proto5proto5tonic5trace2v14SpanECsiLZOIpitoQl_15metrics_example.exit.i
   %i.ai = icmp sgt i64 %i.ag, -1
   tail call void @llvm.assume(i1 %i.ai)
-  %3 = or i64 %i.ag, 1
-  %i.aj = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.aj = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.ag, i1 true)
   %i.ak = xor i64 %i.aj, 63
   %i.al = mul nuw nsw i64 %i.ak, 9
   %i.am = add nuw nsw i64 %i.al, 73
@@ -271,8 +270,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.g = icmp sgt i64 %.val2, -1
   tail call void @llvm.assume(i1 %i.g)
-  %3 = or i64 %.val2, 1
-  %i.h = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.h = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %.val2, i1 true)
   %i.i = xor i64 %i.h, 63
   %i.j = mul nuw nsw i64 %i.i, 9
   %i.k = add nuw nsw i64 %i.j, 73
@@ -428,8 +426,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.g = icmp sgt i64 %i.e, -1
   tail call void @llvm.assume(i1 %i.g)
-  %3 = or i64 %i.e, 1
-  %i.h = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.h = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.e, i1 true)
   %i.i = xor i64 %i.h, 63
   %i.j = mul nuw nsw i64 %i.i, 9
   %i.k = add nuw nsw i64 %i.j, 73
@@ -507,8 +504,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.g = icmp sgt i64 %i.e, -1
   tail call void @llvm.assume(i1 %i.g)
-  %3 = or i64 %i.e, 1
-  %i.h = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.h = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.e, i1 true)
   %i.i = xor i64 %i.h, 63
   %i.j = mul nuw nsw i64 %i.i, 9
   %i.k = add nuw nsw i64 %i.j, 73
@@ -527,8 +523,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 bb.d:                                             ; preds = %bb.c
   %i.r = icmp sgt i64 %i.p, -1
   tail call void @llvm.assume(i1 %i.r)
-  %4 = or i64 %i.p, 1
-  %i.s = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %4, i1 true)
+  %i.s = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.p, i1 true)
   %i.t = xor i64 %i.s, 63
   %i.u = mul nuw nsw i64 %i.t, 9
   %i.v = add nuw nsw i64 %i.u, 73
@@ -931,8 +926,7 @@ bb.c:                                             ; preds = %_RNvYNvYNtNtNtNtNtC
 bb.d:                                             ; preds = %bb.c
   %i.j = icmp sgt i64 %i.h, -1
   tail call void @llvm.assume(i1 %i.j)
-  %2 = or i64 %i.h, 1
-  %i.k = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %2, i1 true)
+  %i.k = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.h, i1 true)
   %i.l = xor i64 %i.k, 63
   %i.m = mul nuw nsw i64 %i.l, 9
   %i.n = add nuw nsw i64 %i.m, 73
@@ -1335,8 +1329,7 @@ bb.ba:                                            ; preds = %bb.av
   br i1 %i.ct, label %bb.bc, label %bb.bb
 
 bb.bb:                                            ; preds = %bb.ba
-  %3 = or i64 %i.cs, 1
-  %i.cu = call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.cu = call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.cs, i1 true)
   %i.cv = xor i64 %i.cu, 63
   %i.cw = mul nuw nsw i64 %i.cv, 9
   %i.cx = add nuw nsw i64 %i.cw, 73
@@ -1355,8 +1348,7 @@ bb.bc:                                            ; preds = %bb.bb, %bb.ba
   br i1 %i.de, label %bb.be, label %bb.bd
 
 bb.bd:                                            ; preds = %bb.bc
-  %4 = or i64 %i.dd, 1
-  %i.df = call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %4, i1 true)
+  %i.df = call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.dd, i1 true)
   %i.dg = xor i64 %i.df, 63
   %i.dh = mul nuw nsw i64 %i.dg, 9
   %i.di = add nuw nsw i64 %i.dh, 73
@@ -1759,8 +1751,7 @@ bb.a:
 bb.b:                                             ; preds = %.preheader.i
   %i.j = icmp sgt i64 %i.h, -1
   tail call void @llvm.assume(i1 %i.j)
-  %1 = or i64 %i.h, 1
-  %i.k = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %1, i1 true)
+  %i.k = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.h, i1 true)
   %i.l = xor i64 %i.k, 63
   %i.m = mul nuw nsw i64 %i.l, 9
   %i.n = add nuw nsw i64 %i.m, 73
@@ -1836,8 +1827,7 @@ _RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message20encoded_len_repeatedNtNtNtNtNtCs
   br i1 %i.bb, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %_RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message20encoded_len_repeatedNtNtNtNtNtCs92oV6RxHuys_19opentelemetry_proto5proto5tonic6common2v18KeyValueECsiLZOIpitoQl_15metrics_example.exit
-  %2 = or i32 %i.ba, 1
-  %i.bc = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %2, i1 true)
+  %i.bc = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.ba, i1 true)
   %i.bd = xor i32 %i.bc, 31
   %i.be = mul nuw nsw i32 %i.bd, 9
   %i.bf = add nuw nsw i32 %i.be, 73
@@ -1871,8 +1861,7 @@ bb.g:                                             ; preds = %_RINvNtNtCsbZN1VVVQ
 bb.h:                                             ; preds = %.preheader.i1
   %i.br = icmp sgt i64 %i.bp, -1
   tail call void @llvm.assume(i1 %i.br)
-  %3 = or i64 %i.bp, 1
-  %i.bs = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.bs = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.bp, i1 true)
   %i.bt = xor i64 %i.bs, 63
   %i.bu = mul nuw nsw i64 %i.bt, 9
   %i.bv = add nuw nsw i64 %i.bu, 73
@@ -1891,8 +1880,7 @@ bb.i:                                             ; preds = %bb.h, %.preheader.i
 bb.j:                                             ; preds = %bb.i
   %i.cc = icmp sgt i64 %i.ca, -1
   tail call void @llvm.assume(i1 %i.cc)
-  %4 = or i64 %i.ca, 1
-  %i.cd = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %4, i1 true)
+  %i.cd = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.ca, i1 true)
   %i.ce = xor i64 %i.cd, 63
   %i.cf = mul nuw nsw i64 %i.ce, 9
   %i.cg = add nuw nsw i64 %i.cf, 73
@@ -2295,8 +2283,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.f = icmp sgt i64 %i.d, -1
   tail call void @llvm.assume(i1 %i.f)
-  %1 = or i64 %i.d, 1
-  %i.g = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %1, i1 true)
+  %i.g = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.d, i1 true)
   %i.h = xor i64 %i.g, 63
   %i.i = mul nuw nsw i64 %i.h, 9
   %i.j = add nuw nsw i64 %i.i, 73
@@ -2326,8 +2313,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 bb.d:                                             ; preds = %.preheader.i
   %i.w = icmp sgt i64 %i.u, -1
   tail call void @llvm.assume(i1 %i.w)
-  %2 = or i64 %i.u, 1
-  %i.x = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %2, i1 true)
+  %i.x = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.u, i1 true)
   %i.y = xor i64 %i.x, 63
   %i.z = mul nuw nsw i64 %i.y, 9
   %i.aa = add nuw nsw i64 %i.z, 73
@@ -2403,8 +2389,7 @@ _RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message20encoded_len_repeatedNtNtNtNtNtCs
   br i1 %i.bo, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %_RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message20encoded_len_repeatedNtNtNtNtNtCs92oV6RxHuys_19opentelemetry_proto5proto5tonic6common2v18KeyValueECsiLZOIpitoQl_15metrics_example.exit
-  %3 = or i32 %i.bn, 1
-  %i.bp = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %3, i1 true)
+  %i.bp = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.bn, i1 true)
   %i.bq = xor i32 %i.bp, 31
   %i.br = mul nuw nsw i32 %i.bq, 9
   %i.bs = add nuw nsw i32 %i.br, 73
@@ -2807,8 +2792,7 @@ _RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message20encoded_len_repeatedNtNtNtNtNtCs
 bb.d:                                             ; preds = %_RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message20encoded_len_repeatedNtNtNtNtNtCs92oV6RxHuys_19opentelemetry_proto5proto5tonic5trace2v14SpanECsiLZOIpitoQl_15metrics_example.exit.i.i.i.i.i.i
   %i.aw = icmp sgt i64 %i.au, -1
   tail call void @llvm.assume(i1 %i.aw)
-  %1 = or i64 %i.au, 1
-  %i.ax = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %1, i1 true)
+  %i.ax = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.au, i1 true)
   %i.ay = xor i64 %i.ax, 63
   %i.az = mul nuw nsw i64 %i.ay, 9
   %i.ba = add nuw nsw i64 %i.az, 73
@@ -2844,8 +2828,7 @@ _RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message20encoded_len_repeatedNtNtNtNtNtCs
 bb.e:                                             ; preds = %_RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message20encoded_len_repeatedNtNtNtNtNtCs92oV6RxHuys_19opentelemetry_proto5proto5tonic5trace2v110ScopeSpansECsiLZOIpitoQl_15metrics_example.exit
   %i.bu = icmp sgt i64 %i.bs, -1
   tail call void @llvm.assume(i1 %i.bu)
-  %2 = or i64 %i.bs, 1
-  %i.bv = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %2, i1 true)
+  %i.bv = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.bs, i1 true)
   %i.bw = xor i64 %i.bv, 63
   %i.bx = mul nuw nsw i64 %i.bw, 9
   %i.by = add nuw nsw i64 %i.bx, 73
@@ -2871,8 +2854,7 @@ bb.a:
   br i1 %i.c, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %1 = or i64 %i.b, 1
-  %i.d = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %1, i1 true)
+  %i.d = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.b, i1 true)
   %i.e = xor i64 %i.d, 63
   %i.f = mul nuw nsw i64 %i.e, 9
   %i.g = add nuw nsw i64 %i.f, 73
@@ -2891,8 +2873,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   br i1 %i.n, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %2 = or i64 %i.m, 1
-  %i.o = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %2, i1 true)
+  %i.o = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.m, i1 true)
   %i.p = xor i64 %i.o, 63
   %i.q = mul nuw nsw i64 %i.p, 9
   %i.r = add nuw nsw i64 %i.q, 73
@@ -2913,8 +2894,7 @@ bb.e:                                             ; preds = %bb.c, %bb.d
 bb.f:                                             ; preds = %bb.e
   %i.z = icmp sgt i64 %i.x, -1
   tail call void @llvm.assume(i1 %i.z)
-  %3 = or i64 %i.x, 1
-  %i.aa = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.aa = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.x, i1 true)
   %i.ab = xor i64 %i.aa, 63
   %i.ac = mul nuw nsw i64 %i.ab, 9
   %i.ad = add nuw nsw i64 %i.ac, 73
@@ -2944,8 +2924,7 @@ bb.g:                                             ; preds = %bb.e, %bb.f
 bb.h:                                             ; preds = %.preheader.i
   %i.aq = icmp sgt i64 %i.ao, -1
   tail call void @llvm.assume(i1 %i.aq)
-  %4 = or i64 %i.ao, 1
-  %i.ar = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %4, i1 true)
+  %i.ar = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.ao, i1 true)
   %i.as = xor i64 %i.ar, 63
   %i.at = mul nuw nsw i64 %i.as, 9
   %i.au = add nuw nsw i64 %i.at, 73
@@ -3021,8 +3000,7 @@ _RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message20encoded_len_repeatedNtNtNtNtNtCs
   br i1 %i.ci, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %_RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message20encoded_len_repeatedNtNtNtNtNtCs92oV6RxHuys_19opentelemetry_proto5proto5tonic6common2v18KeyValueECsiLZOIpitoQl_15metrics_example.exit
-  %5 = or i32 %i.ch, 1
-  %i.cj = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %5, i1 true)
+  %i.cj = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.ch, i1 true)
   %i.ck = xor i32 %i.cj, 31
   %i.cl = mul nuw nsw i32 %i.ck, 9
   %i.cm = add nuw nsw i32 %i.cl, 73
@@ -3425,8 +3403,7 @@ bb.a:
   br i1 %i.c, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %1 = or i64 %i.b, 1
-  %i.d = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %1, i1 true)
+  %i.d = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.b, i1 true)
   %i.e = xor i64 %i.d, 63
   %i.f = mul nuw nsw i64 %i.e, 9
   %i.g = add nuw nsw i64 %i.f, 73
@@ -3445,8 +3422,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   br i1 %i.n, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %2 = or i64 %i.m, 1
-  %i.o = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %2, i1 true)
+  %i.o = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.m, i1 true)
   %i.p = xor i64 %i.o, 63
   %i.q = mul nuw nsw i64 %i.p, 9
   %i.r = add nuw nsw i64 %i.q, 73
@@ -3467,8 +3443,7 @@ bb.e:                                             ; preds = %bb.c, %bb.d
 bb.f:                                             ; preds = %bb.e
   %i.z = icmp sgt i64 %i.x, -1
   tail call void @llvm.assume(i1 %i.z)
-  %3 = or i64 %i.x, 1
-  %i.aa = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.aa = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.x, i1 true)
   %i.ab = xor i64 %i.aa, 63
   %i.ac = mul nuw nsw i64 %i.ab, 9
   %i.ad = add nuw nsw i64 %i.ac, 73
@@ -3485,8 +3460,7 @@ bb.g:                                             ; preds = %bb.e, %bb.f
   br i1 %i.aj, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %4 = or i64 %i.ai, 1
-  %i.ak = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %4, i1 true)
+  %i.ak = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.ai, i1 true)
   %i.al = xor i64 %i.ak, 63
   %i.am = mul nuw nsw i64 %i.al, 9
   %i.an = add nuw nsw i64 %i.am, 73
@@ -3507,8 +3481,7 @@ bb.i:                                             ; preds = %bb.g, %bb.h
 bb.j:                                             ; preds = %bb.i
   %i.av = icmp sgt i64 %i.at, -1
   tail call void @llvm.assume(i1 %i.av)
-  %5 = or i64 %i.at, 1
-  %i.aw = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %5, i1 true)
+  %i.aw = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.at, i1 true)
   %i.ax = xor i64 %i.aw, 63
   %i.ay = mul nuw nsw i64 %i.ax, 9
   %i.az = add nuw nsw i64 %i.ay, 73
@@ -3560,8 +3533,7 @@ bb.m:                                             ; preds = %bb.k, %bb.l
 bb.n:                                             ; preds = %.preheader.i
   %i.cb = icmp sgt i64 %i.bz, -1
   tail call void @llvm.assume(i1 %i.cb)
-  %6 = or i64 %i.bz, 1
-  %i.cc = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %6, i1 true)
+  %i.cc = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.bz, i1 true)
   %i.cd = xor i64 %i.cc, 63
   %i.ce = mul nuw nsw i64 %i.cd, 9
   %i.cf = add nuw nsw i64 %i.ce, 73
@@ -3637,8 +3609,7 @@ _RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message20encoded_len_repeatedNtNtNtNtNtCs
   br i1 %i.dt, label %bb.s, label %bb.r
 
 bb.r:                                             ; preds = %_RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message20encoded_len_repeatedNtNtNtNtNtCs92oV6RxHuys_19opentelemetry_proto5proto5tonic6common2v18KeyValueECsiLZOIpitoQl_15metrics_example.exit
-  %7 = or i32 %i.ds, 1
-  %i.du = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %7, i1 true)
+  %i.du = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.ds, i1 true)
   %i.dv = xor i32 %i.du, 31
   %i.dw = mul nuw nsw i32 %i.dv, 9
   %i.dx = add nuw nsw i32 %i.dw, 73
@@ -3681,8 +3652,7 @@ _RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message20encoded_len_repeatedNtNtNtNtNtNt
   br i1 %i.et, label %bb.u, label %bb.t
 
 bb.t:                                             ; preds = %_RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message20encoded_len_repeatedNtNtNtNtNtNtCs92oV6RxHuys_19opentelemetry_proto5proto5tonic5trace2v14span5EventECsiLZOIpitoQl_15metrics_example.exit
-  %8 = or i32 %i.es, 1
-  %i.eu = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %8, i1 true)
+  %i.eu = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.es, i1 true)
   %i.ev = xor i32 %i.eu, 31
   %i.ew = mul nuw nsw i32 %i.ev, 9
   %i.ex = add nuw nsw i32 %i.ew, 73
@@ -3725,8 +3695,7 @@ _RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message20encoded_len_repeatedNtNtNtNtNtNt
   br i1 %i.ft, label %bb.w, label %bb.v
 
 bb.v:                                             ; preds = %_RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message20encoded_len_repeatedNtNtNtNtNtNtCs92oV6RxHuys_19opentelemetry_proto5proto5tonic5trace2v14span4LinkECsiLZOIpitoQl_15metrics_example.exit
-  %9 = or i32 %i.fs, 1
-  %i.fu = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %9, i1 true)
+  %i.fu = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.fs, i1 true)
   %i.fv = xor i32 %i.fu, 31
   %i.fw = mul nuw nsw i32 %i.fv, 9
   %i.fx = add nuw nsw i32 %i.fw, 73
@@ -3753,8 +3722,7 @@ bb.x:                                             ; preds = %bb.w
 bb.y:                                             ; preds = %bb.x
   %i.gf = icmp sgt i64 %.val.i, -1
   tail call void @llvm.assume(i1 %i.gf)
-  %10 = or i64 %.val.i, 1
-  %i.gg = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %10, i1 true)
+  %i.gg = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %.val.i, i1 true)
   %i.gh = xor i64 %i.gg, 63
   %i.gi = mul nuw nsw i64 %i.gh, 9
   %i.gj = add nuw nsw i64 %i.gi, 73
@@ -3834,8 +3802,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.d = icmp sgt i64 %i.b, -1
   tail call void @llvm.assume(i1 %i.d)
-  %1 = or i64 %i.b, 1
-  %i.e = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %1, i1 true)
+  %i.e = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.b, i1 true)
   %i.f = xor i64 %i.e, 63
   %i.g = mul nuw nsw i64 %i.f, 9
   %i.h = add nuw nsw i64 %i.g, 73
@@ -3854,8 +3821,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 bb.d:                                             ; preds = %bb.c
   %i.o = icmp sgt i64 %i.m, -1
   tail call void @llvm.assume(i1 %i.o)
-  %2 = or i64 %i.m, 1
-  %i.p = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %2, i1 true)
+  %i.p = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.m, i1 true)
   %i.q = xor i64 %i.p, 63
   %i.r = mul nuw nsw i64 %i.q, 9
   %i.s = add nuw nsw i64 %i.r, 73
@@ -3885,8 +3851,7 @@ bb.e:                                             ; preds = %bb.c, %bb.d
 bb.f:                                             ; preds = %.preheader.i
   %i.af = icmp sgt i64 %i.ad, -1
   tail call void @llvm.assume(i1 %i.af)
-  %3 = or i64 %i.ad, 1
-  %i.ag = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.ag = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.ad, i1 true)
   %i.ah = xor i64 %i.ag, 63
   %i.ai = mul nuw nsw i64 %i.ah, 9
   %i.aj = add nuw nsw i64 %i.ai, 73
@@ -3962,8 +3927,7 @@ _RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message20encoded_len_repeatedNtNtNtNtNtCs
   br i1 %i.bx, label %bb.k, label %bb.j
 
 bb.j:                                             ; preds = %_RINvNtNtCsbZN1VVVQjZP_5prost8encoding7message20encoded_len_repeatedNtNtNtNtNtCs92oV6RxHuys_19opentelemetry_proto5proto5tonic6common2v18KeyValueECsiLZOIpitoQl_15metrics_example.exit
-  %4 = or i32 %i.bw, 1
-  %i.by = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %4, i1 true)
+  %i.by = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.bw, i1 true)
   %i.bz = xor i32 %i.by, 31
   %i.ca = mul nuw nsw i32 %i.bz, 9
   %i.cb = add nuw nsw i32 %i.ca, 73
@@ -4366,8 +4330,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.d = icmp sgt i64 %i.b, -1
   tail call void @llvm.assume(i1 %i.d)
-  %1 = or i64 %i.b, 1
-  %i.e = tail call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %1, i1 true)
+  %i.e = tail call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.b, i1 true)
   %i.f = xor i64 %i.e, 63
   %i.g = mul nuw nsw i64 %i.f, 9
   %i.h = add nuw nsw i64 %i.g, 73

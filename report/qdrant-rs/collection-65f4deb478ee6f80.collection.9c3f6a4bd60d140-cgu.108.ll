@@ -205,8 +205,7 @@ bb.e:                                             ; preds = %bb.d, %.noexc3
   br i1 %i.r, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %3 = or i64 %.val15.i, 1
-  %i.ab = call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.ab = call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %.val15.i, i1 true)
   %i.ac = xor i64 %i.ab, 63
   %i.ad = mul nuw nsw i64 %i.ac, 9
   %i.ae = add nuw nsw i64 %i.ad, 73
@@ -609,14 +608,14 @@ bb.n:                                             ; preds = %bb.m
   br i1 %i.dm, label %_RNvYNvMs1_NtNtNtCshMzyYDJGtjv_3api4grpc6qdrant6vectorNtB8_6Vector11encoded_lenINtNtNtCskKLDkoKarTP_4core3ops8function6FnOnceTRBP_EE9call_onceCsPYQCUnoTxQ_10collection.exit.i.i.i.i.i, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  %i.dn = shl nuw nsw i64 %.val.i.i.i.i.i.i.i, 2
-  %3 = or disjoint i64 %i.dn, 1                   ; 2 uses
-  %i.do = call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.dn = shl nuw nsw i64 %.val.i.i.i.i.i.i.i, 2  ; 2 uses
+  %i.do = call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.dn, i1 true)
   %i.dp = xor i64 %i.do, 63
   %i.dq = mul nuw nsw i64 %i.dp, 9
   %i.dr = add nuw nsw i64 %i.dq, 73
   %i.ds = lshr i64 %i.dr, 6
-  %i.dt = add nuw i64 %i.ds, %3
+  %3 = or disjoint i64 %i.dn, 1
+  %i.dt = add nuw i64 %3, %i.ds
   br label %_RNvYNvMs1_NtNtNtCshMzyYDJGtjv_3api4grpc6qdrant6vectorNtB8_6Vector11encoded_lenINtNtNtCskKLDkoKarTP_4core3ops8function6FnOnceTRBP_EE9call_onceCsPYQCUnoTxQ_10collection.exit.i.i.i.i.i
 
 bb.p:                                             ; preds = %bb.m
@@ -628,14 +627,14 @@ bb.p:                                             ; preds = %bb.m
   br i1 %i.dw, label %_RNvNtNtCs4J2qyOfMFpM_5prost8encoding5float18encoded_len_packed.exit.i.i.i.i.i.i.i.i.i, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  %i.dx = shl nuw nsw i64 %i.dv, 2
-  %4 = or disjoint i64 %i.dx, 1                   ; 2 uses
-  %i.dy = call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %4, i1 true)
+  %i.dx = shl nuw nsw i64 %i.dv, 2                ; 2 uses
+  %i.dy = call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.dx, i1 true)
   %i.dz = xor i64 %i.dy, 63
   %i.ea = mul nuw nsw i64 %i.dz, 9
   %i.eb = add nuw nsw i64 %i.ea, 73
   %i.ec = lshr i64 %i.eb, 6
-  %i.ed = add nuw i64 %i.ec, %4
+  %4 = or disjoint i64 %i.dx, 1
+  %i.ed = add nuw i64 %4, %i.ec
   br label %_RNvNtNtCs4J2qyOfMFpM_5prost8encoding5float18encoded_len_packed.exit.i.i.i.i.i.i.i.i.i
 
 _RNvNtNtCs4J2qyOfMFpM_5prost8encoding5float18encoded_len_packed.exit.i.i.i.i.i.i.i.i.i: ; preds = %bb.q, %bb.p
@@ -748,8 +747,7 @@ bb.s:                                             ; preds = %bb.m
 bb.t:                                             ; preds = %bb.s
   %i.ge = icmp sgt i64 %i.gc, -1
   call void @llvm.assume(i1 %i.ge)
-  %5 = or i64 %i.gc, 1
-  %i.gf = call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %5, i1 true)
+  %i.gf = call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.gc, i1 true)
   %i.gg = xor i64 %i.gf, 63
   %i.gh = mul nuw nsw i64 %i.gg, 9
   %i.gi = add nuw nsw i64 %i.gh, 73
@@ -768,8 +766,7 @@ bb.u:                                             ; preds = %bb.t, %bb.s
 bb.v:                                             ; preds = %bb.u
   %i.gp = icmp sgt i64 %i.gn, -1
   call void @llvm.assume(i1 %i.gp)
-  %6 = or i64 %i.gn, 1
-  %i.gq = call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %6, i1 true)
+  %i.gq = call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.gn, i1 true)
   %i.gr = xor i64 %i.gq, 63
   %i.gs = mul nuw nsw i64 %i.gr, 9
   %i.gt = add nuw nsw i64 %i.gs, 73
@@ -849,8 +846,7 @@ _RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qd
 bb.ab:                                            ; preds = %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant5ValueE6map_orjNCNvXsoy_BL_NtBL_5ImageNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_len0ECsPYQCUnoTxQ_10collection.exit.i.i.i.i.i.i.i.i.i
   %i.hm = icmp sgt i64 %i.hk, -1
   call void @llvm.assume(i1 %i.hm)
-  %7 = or i64 %i.hk, 1
-  %i.hn = call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %7, i1 true)
+  %i.hn = call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.hk, i1 true)
   %i.ho = xor i64 %i.hn, 63
   %i.hp = mul nuw nsw i64 %i.ho, 9
   %i.hq = add nuw nsw i64 %i.hp, 73
@@ -930,8 +926,7 @@ _RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qd
 bb.ah:                                            ; preds = %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant5ValueE6map_orjNCNvXsoE_BL_NtBL_15InferenceObjectNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_len0ECsPYQCUnoTxQ_10collection.exit.i.i.i.i.i.i.i.i.i
   %i.ij = icmp sgt i64 %i.ih, -1
   call void @llvm.assume(i1 %i.ij)
-  %8 = or i64 %i.ih, 1
-  %i.ik = call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %8, i1 true)
+  %i.ik = call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.ih, i1 true)
   %i.il = xor i64 %i.ik, 63
   %i.im = mul nuw nsw i64 %i.il, 9
   %i.in = add nuw nsw i64 %i.im, 73

@@ -204,8 +204,7 @@ bb.ah:                                            ; preds = %._crit_edge
   br i1 %.not30, label %bb.ai, label %bb.aj
 
 bb.ai:                                            ; preds = %bb.ah
-  %6 = or i64 %1, 1
-  %i.dr = tail call range(i64 4, 64) i64 @llvm.ctlz.i64(i64 %6, i1 true)
+  %i.dr = tail call range(i64 4, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.ds = trunc nuw nsw i64 %i.dr to i32
   %i.dt = shl nuw nsw i32 %i.ds, 1
   %i.du = xor i32 %i.dt, 126
@@ -608,8 +607,7 @@ bb.ah:                                            ; preds = %._crit_edge
   br i1 %.not30, label %bb.ai, label %bb.aj
 
 bb.ai:                                            ; preds = %bb.ah
-  %6 = or i64 %1, 1
-  %i.dr = tail call range(i64 4, 64) i64 @llvm.ctlz.i64(i64 %6, i1 true)
+  %i.dr = tail call range(i64 4, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.ds = trunc nuw nsw i64 %i.dr to i32
   %i.dt = shl nuw nsw i32 %i.ds, 1
   %i.du = xor i32 %i.dt, 126
@@ -1012,8 +1010,7 @@ bb.ah:                                            ; preds = %._crit_edge
   br i1 %.not30, label %bb.ai, label %bb.aj
 
 bb.ai:                                            ; preds = %bb.ah
-  %6 = or i64 %1, 1
-  %i.dr = tail call range(i64 4, 64) i64 @llvm.ctlz.i64(i64 %6, i1 true)
+  %i.dr = tail call range(i64 4, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.ds = trunc nuw nsw i64 %i.dr to i32
   %i.dt = shl nuw nsw i32 %i.ds, 1
   %i.du = xor i32 %i.dt, 126

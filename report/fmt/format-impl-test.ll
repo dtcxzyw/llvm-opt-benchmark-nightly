@@ -205,8 +205,7 @@ _ZN7testing15AssertionResultD2Ev.exit46:          ; preds = %bb.ad, %_ZNKSt14def
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #30
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #30
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #30
-  %9 = or disjoint i32 %i.ar, 1
-  %i.bz = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %9, i1 true)
+  %i.bz = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %i.ar, i1 true)
   %i.ca = xor i32 %i.bz, 31
   %i.cb = zext nneg i32 %i.ca to i64
   %i.cc = getelementptr inbounds nuw [8 x i8], ptr @_ZZN3fmt3v126detail15do_count_digitsEjE5table, i64 %i.cb
@@ -609,8 +608,7 @@ _ZN7testing15AssertionResultD2Ev.exit47:          ; preds = %bb.ad, %_ZNKSt14def
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #30
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #30
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #30
-  %9 = or disjoint i64 %i.at, 1
-  %i.cd = call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %9, i1 true)
+  %i.cd = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.at, i1 true)
   %i.ce = xor i64 %i.cd, 63
   %i.cf = getelementptr inbounds nuw i8, ptr @_ZZN3fmt3v126detail15do_count_digitsEmE9bsr2log10, i64 %i.ce
   %i.cg = load i8, ptr %i.cf, align 1, !tbaa !73  ; 2 uses

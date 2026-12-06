@@ -205,8 +205,7 @@ bb.ba:                                            ; preds = %bb.av
   br i1 %i.db, label %bb.bc, label %bb.bb
 
 bb.bb:                                            ; preds = %bb.ba
-  %3 = or i64 %i.da, 1
-  %i.dc = call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.dc = call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.da, i1 true)
   %i.dd = xor i64 %i.dc, 63
   %i.de = mul nuw nsw i64 %i.dd, 9
   %i.df = add nuw nsw i64 %i.de, 73
@@ -225,8 +224,7 @@ bb.bc:                                            ; preds = %bb.bb, %bb.ba
   br i1 %i.dm, label %bb.be, label %bb.bd
 
 bb.bd:                                            ; preds = %bb.bc
-  %4 = or i64 %i.dl, 1
-  %i.dn = call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %4, i1 true)
+  %i.dn = call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.dl, i1 true)
   %i.do = xor i64 %i.dn, 63
   %i.dp = mul nuw nsw i64 %i.do, 9
   %i.dq = add nuw nsw i64 %i.dp, 73
@@ -629,8 +627,7 @@ bb.ba:                                            ; preds = %bb.av
   br i1 %i.db, label %bb.bc, label %bb.bb
 
 bb.bb:                                            ; preds = %bb.ba
-  %3 = or i64 %i.da, 1
-  %i.dc = call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.dc = call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.da, i1 true)
   %i.dd = xor i64 %i.dc, 63
   %i.de = mul nuw nsw i64 %i.dd, 9
   %i.df = add nuw nsw i64 %i.de, 73
@@ -649,8 +646,7 @@ bb.bc:                                            ; preds = %bb.bb, %bb.ba
   br i1 %i.dm, label %bb.be, label %bb.bd
 
 bb.bd:                                            ; preds = %bb.bc
-  %4 = or i64 %i.dl, 1
-  %i.dn = call range(i64 1, 64) i64 @llvm.ctlz.i64(i64 %4, i1 true)
+  %i.dn = call range(i64 1, 65) i64 @llvm.ctlz.i64(i64 %i.dl, i1 true)
   %i.do = xor i64 %i.dn, 63
   %i.dp = mul nuw nsw i64 %i.do, 9
   %i.dq = add nuw nsw i64 %i.dp, 73
