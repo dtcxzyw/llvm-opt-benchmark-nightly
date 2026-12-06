@@ -205,13 +205,16 @@ bb.as:                                            ; preds = %bb.aq, %bb.ap
   %.not53.i = icmp eq ptr %i.il, %i.hu
   br i1 %.not53.i, label %._crit_edge.i142, label %.lr.ph74.i, !llvm.loop !372
 
-._crit_edge.i142:                                 ; preds = %bb.as, %.preheader.i
+._crit_edge.i142:                                 ; preds = %.preheader.i184, %.preheader.i, %bb.cc, %bb.as
   invoke void @_Z26notify_assertion_violationPKciS0_(ptr noundef nonnull @.str.14, i32 noundef 445, ptr noundef nonnull @.str.12)
           to label %.noexc146 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .noexc146:                                        ; preds = %._crit_edge.i142
   invoke void @_Z18invoke_exit_actionj(i32 noundef 114)
-          to label %.noexc84 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %.noexc146.cont unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+
+.noexc146.cont:                                   ; preds = %.noexc146
+  unreachable
 
 .noexc84.sink.split.sink.split:                   ; preds = %bb.ar, %bb.an
   %.0.i143.sink806.ph = phi ptr [ %.04970.i, %bb.an ], [ %.273.i, %bb.ar ]
@@ -228,8 +231,8 @@ bb.as:                                            ; preds = %bb.aq, %bb.ap
   store i32 %i.in, ptr %i.fq, align 4, !tbaa !173
   br label %.noexc84
 
-.noexc84:                                         ; preds = %bb.al, %bb.ap, %.noexc84.sink.split, %.noexc146
-  %.0377 = phi ptr [ null, %.noexc146 ], [ %.15172.i, %bb.ap ], [ %.0.i143.sink806, %.noexc84.sink.split ], [ %.05069.i, %bb.al ]
+.noexc84:                                         ; preds = %bb.al, %bb.ap, %.noexc84.sink.split
+  %.0377 = phi ptr [ %.0.i143.sink806, %.noexc84.sink.split ], [ %.15172.i, %bb.ap ], [ %.05069.i, %bb.al ]
   %i.io = getelementptr inbounds nuw i8, ptr %.0377, i64 8 ; 2 uses
   %i.ip = load i32, ptr %i.io, align 4, !tbaa !38
   %i.iq = add i32 %i.ip, 1
@@ -632,7 +635,7 @@ bb.bu:                                            ; preds = %._crit_edge604, %.n
 .preheader.i184:                                  ; preds = %bb.by, %bb.bu
   %.049.lcssa.i185 = phi ptr [ null, %bb.bu ], [ %.1.i182, %bb.by ]
   %.not5371.i186 = icmp eq i32 %i.ov, 0
-  br i1 %.not5371.i186, label %._crit_edge.i193, label %.lr.ph74.i187
+  br i1 %.not5371.i186, label %._crit_edge.i142, label %.lr.ph74.i187
 
 .lr.ph.i178:                                      ; preds = %bb.bu, %bb.by
   %.04970.i179 = phi ptr [ %.1.i182, %bb.by ], [ null, %bb.bu ] ; 3 uses
@@ -690,15 +693,7 @@ bb.cc:                                            ; preds = %bb.ca, %bb.bz
   %.3.i191 = phi ptr [ %.15172.i189, %bb.ca ], [ %.273.i188, %bb.bz ]
   %i.po = getelementptr inbounds nuw i8, ptr %.15172.i189, i64 16 ; 2 uses
   %.not53.i192 = icmp eq ptr %i.po, %i.ox
-  br i1 %.not53.i192, label %._crit_edge.i193, label %.lr.ph74.i187, !llvm.loop !372
-
-._crit_edge.i193:                                 ; preds = %bb.cc, %.preheader.i184
-  invoke void @_Z26notify_assertion_violationPKciS0_(ptr noundef nonnull @.str.14, i32 noundef 445, ptr noundef nonnull @.str.12)
-          to label %.noexc201 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-.noexc201:                                        ; preds = %._crit_edge.i193
-  invoke void @_Z18invoke_exit_actionj(i32 noundef 114)
-          to label %.noexc111 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+  br i1 %.not53.i192, label %._crit_edge.i142, label %.lr.ph74.i187, !llvm.loop !372
 
 .noexc111.sink.split.sink.split:                  ; preds = %bb.cb, %bb.bx
   %.0.i196.sink810.ph = phi ptr [ %.04970.i179, %bb.bx ], [ %.273.i188, %bb.cb ]
@@ -715,8 +710,8 @@ bb.cc:                                            ; preds = %bb.ca, %bb.bz
   store i32 %i.pq, ptr %i.mt, align 4, !tbaa !173
   br label %.noexc111
 
-.noexc111:                                        ; preds = %bb.bv, %bb.bz, %.noexc111.sink.split, %.noexc201
-  %.0376 = phi ptr [ null, %.noexc201 ], [ %.15172.i189, %bb.bz ], [ %.0.i196.sink810, %.noexc111.sink.split ], [ %.05069.i180, %bb.bv ]
+.noexc111:                                        ; preds = %bb.bv, %bb.bz, %.noexc111.sink.split
+  %.0376 = phi ptr [ %.0.i196.sink810, %.noexc111.sink.split ], [ %.15172.i189, %bb.bz ], [ %.05069.i180, %bb.bv ]
   %i.pr = getelementptr inbounds nuw i8, ptr %.0376, i64 8 ; 2 uses
   %i.ps = load i32, ptr %i.pr, align 4, !tbaa !38
   %i.pt = add i32 %i.ps, 1
@@ -906,7 +901,7 @@ _ZN6bufferISt4pairIP4exprjELb0ELj16EE6expandEv.exit.i130: ; preds = %.noexc135, 
   store i32 %i.rq, ptr %i.x, align 4, !tbaa !212
   br label %_ZN22symmetry_reduce_tactic3imp15num_occurrencesclEP3app.exit112
 
-.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.noexc326, %._crit_edge.i.i320, %bb.aj, %bb.af, %.noexc146, %._crit_edge.i142, %.noexc296, %._crit_edge.i.i290, %._crit_edge.i.i233, %.noexc237, %._crit_edge.i.i260, %.noexc266, %._crit_edge.i193, %.noexc201, %bb.bp, %bb.bt, %bb.u, %bb.q, %.noexc173, %._crit_edge.i165, %bb.i, %bb.az, %bb.ay, %bb.cp, %bb.cq, %._crit_edge.i221, %.noexc229, %bb.ba, %bb.be, %bb.cl, %bb.m, %bb.l, %bb.aw, %bb.av, %bb.cn, %bb.cm
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.u, %bb.q, %.noexc173, %._crit_edge.i165, %bb.i, %bb.az, %bb.ay, %.noexc326, %._crit_edge.i.i320, %bb.aj, %bb.af, %.noexc296, %._crit_edge.i.i290, %._crit_edge.i.i233, %.noexc237, %._crit_edge.i.i260, %.noexc266, %bb.bp, %bb.bt, %bb.cp, %bb.cq, %._crit_edge.i221, %.noexc229, %bb.ba, %bb.be, %bb.cl, %bb.m, %bb.l, %bb.aw, %bb.av, %bb.cn, %bb.cm, %.noexc146, %._crit_edge.i142
   %lpad.loopexit.split-lp = landingpad { ptr, i32 }
           cleanup
   call void @_ZN6bufferISt4pairIP4exprjELb0ELj16EED2Ev(ptr noundef nonnull align 8 dead_on_return(272) dereferenceable(272) %3) #19
