@@ -1,0 +1,17 @@
+diff --git a/llvm/lib/Transforms/Utils/SimplifyCFG.cpp b/llvm/lib/Transforms/Utils/SimplifyCFG.cpp
+index 31ac8aacb8303..fc1118a4f11a7 100644
+--- a/llvm/lib/Transforms/Utils/SimplifyCFG.cpp
++++ b/llvm/lib/Transforms/Utils/SimplifyCFG.cpp
+@@ -9020,8 +9020,10 @@ static bool removeUndefIntroducingPredecessor(BasicBlock *BB,
+         } else if (auto *Invoke = dyn_cast<InvokeInst>(T)) {
+           // Redirect normal dest to UB into a newly created unreachable block.
+           // Do not handle unwind dest as landingpad is needed.
+-          if (Invoke->getNormalDest() != BB)
+-            continue;
++          if (Invoke->getNormalDest() != BB) {
++            changeToCall(Invoke);
++            return true;
++          }
+           BB->removePredecessor(Predecessor);
+           BasicBlock *Unreachable = BasicBlock::Create(
+               Predecessor->getContext(), "unreachable", BB->getParent(), BB);
