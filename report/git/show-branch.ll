@@ -205,7 +205,6 @@ name_commits.exit:                                ; preds = %name_commits.exit.l
 
 .lr.ph334:                                        ; preds = %name_commits.exit
   %i.aeq = load i32, ptr @column_colors_ansi_max, align 4
-  %umax = call i32 @llvm.umax.i32(i32 %.0164.lcssa435, i32 1)
   %min.iters.check513 = icmp ult i32 %.0164.lcssa435, 8
   %n.vec515 = and i32 %.0164.lcssa435, -8         ; 4 uses
   %i.aer = icmp eq i32 %n.vec515, 8
@@ -372,7 +371,7 @@ get_color_code.exit242:                           ; preds = %bb.du, %bb.dv
 
 bb.dw:                                            ; preds = %get_color_code.exit242, %.critedge
   %i.ahf = add nuw nsw i32 %.5328, 1              ; 2 uses
-  %exitcond371.not = icmp eq i32 %i.ahf, %umax
+  %exitcond371.not = icmp eq i32 %i.ahf, %.0164.lcssa435
   br i1 %exitcond371.not, label %bb.dx, label %omit_in_dense.exit.thread, !llvm.loop !90
 
 bb.dx:                                            ; preds = %bb.dw
@@ -775,13 +774,13 @@ declare void @strbuf_grow(ptr noundef, i64 noundef) local_unnamed_addr #3
 declare noundef i64 @fwrite(ptr noundef readonly captures(none), i64 noundef, i64 noundef, ptr noundef captures(none)) local_unnamed_addr #12
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umax.i32(i32, i32) #13
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.vector.reduce.add.v4i32(<4 x i32>) #13
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
 declare void @llvm.assume(i1 noundef) #14
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umax.i32(i32, i32) #13
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

@@ -202,7 +202,7 @@ bb.li:                                            ; preds = %bb.kr
   %i.atd = load ptr, ptr %i.e, align 8
   %i.ate = sext i32 %.3375.i.us to i64            ; 2 uses
   %i.atf = getelementptr inbounds [4 x i8], ptr %i.atd, i64 %i.ate
-  %i.atg = load i32, ptr %i.atf, align 4          ; 8 uses
+  %i.atg = load i32, ptr %i.atf, align 4          ; 7 uses
   %i.ath = load ptr, ptr %i.f, align 8
   %i.ati = getelementptr inbounds [4 x i8], ptr %i.ath, i64 %i.ate
   %i.atj = load i32, ptr %i.ati, align 4          ; 5 uses
@@ -288,8 +288,7 @@ bb.ln:                                            ; preds = %._crit_edge261, %bb
 .lr.ph738.i.us.preheader:                         ; preds = %._crit_edge732.i.us
   %i.aug = sext i32 %i.atg to i64
   %sext = sext i32 %.2.i124.us to i64
-  %smax = call i32 @llvm.smax.i32(i32 %i.atg, i32 %i.atj)
-  %i.auh = add i32 %smax, 1
+  %i.auh = add i32 %i.atj, 1
   br label %.lr.ph738.i.us
 
 .lr.ph738.i.us:                                   ; preds = %.lr.ph738.i.us.preheader, %bb.lp

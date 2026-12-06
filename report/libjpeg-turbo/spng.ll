@@ -205,17 +205,17 @@ bb.at:                                            ; preds = %bb.as
   br i1 %i.ib, label %read_non_idat_chunks.exit.thread, label %check_plte.exit.i
 
 check_plte.exit.i:                                ; preds = %bb.at, %bb.as
+  %3 = zext nneg i32 %i.hu to i64                 ; 2 uses
   %.not1292.i = icmp eq i32 %.sroa.4.0.copyload.i, 0
   br i1 %.not1292.i, label %._crit_edge1010.i, label %.lr.ph1009.preheader.i
 
 .lr.ph1009.preheader.i:                           ; preds = %check_plte.exit.i
-  %umax.i = zext nneg i32 %i.hu to i64            ; 2 uses
-  %xtraiter473 = and i64 %umax.i, 1
+  %xtraiter473 = and i64 %3, 1
   %i.ic = icmp eq i32 %.sroa.4.0.copyload.i, 3
   br i1 %i.ic, label %.lr.ph1009.i.epil.preheader, label %.lr.ph1009.preheader.i.new
 
 .lr.ph1009.preheader.i.new:                       ; preds = %.lr.ph1009.preheader.i
-  %unroll_iter = and i64 %umax.i, 510
+  %unroll_iter = and i64 %3, 510
   br label %.lr.ph1009.i
 
 .lr.ph1009.i:                                     ; preds = %.lr.ph1009.i, %.lr.ph1009.preheader.i.new

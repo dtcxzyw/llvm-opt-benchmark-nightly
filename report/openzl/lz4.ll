@@ -204,7 +204,7 @@ LZ4_prepareTable.exit77.thread:                   ; preds = %bb.e, %bb.d
   br label %bb.ak
 
 LZ4_prepareTable.exit77:                          ; preds = %.LZ4_prepareTable.exit77_crit_edge, %bb.e
-  %i.o = phi i32 [ %.pre1513, %.LZ4_prepareTable.exit77_crit_edge ], [ %i.j, %bb.e ] ; 6 uses
+  %i.o = phi i32 [ %.pre1513, %.LZ4_prepareTable.exit77_crit_edge ], [ %i.j, %bb.e ] ; 5 uses
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 16400 ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 16384
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 16408 ; 3 uses
@@ -243,7 +243,7 @@ bb.i:                                             ; preds = %bb.g
   %.val587 = load i32, ptr %1, align 1, !tbaa !26
   %i.ac = mul i32 %.val587, -1640531535
   %i.ad = lshr i32 %i.ac, 19
-  %i.ae = trunc i32 %i.o to i16
+  %i.ae = trunc i32 %i.o to i16                   ; 2 uses
   %i.af = zext nneg i32 %i.ad to i64
   %i.ag = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %i.af
   store i16 %i.ae, ptr %i.ag, align 2, !tbaa !28
@@ -646,12 +646,11 @@ bb.ae:                                            ; preds = %bb.ad
   %i.go = zext nneg i32 %i.gl to i64
   %i.gp = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %i.go ; 2 uses
   %i.gq = load i16, ptr %i.gp, align 2, !tbaa !28 ; 2 uses
-  %6 = zext i16 %i.gq to i32
   %i.gr = zext i16 %i.gq to i64
   %i.gs = getelementptr inbounds nuw i8, ptr %i.v, i64 %i.gr ; 2 uses
   %i.gt = trunc i64 %i.gn to i16
   store i16 %i.gt, ptr %i.gp, align 2, !tbaa !28
-  %.not523.i = icmp ugt i32 %i.o, %6
+  %.not523.i = icmp ult i16 %i.gq, %i.ae
   br i1 %.not523.i, label %bb.ah, label %bb.af
 
 bb.af:                                            ; preds = %bb.ae
@@ -1054,7 +1053,7 @@ LZ4_prepareTable.exit69.thread:                   ; preds = %bb.cs, %bb.cr
   br label %bb.ef
 
 LZ4_prepareTable.exit69:                          ; preds = %.LZ4_prepareTable.exit69_crit_edge, %bb.cs
-  %i.xj = phi i32 [ %.pre1518, %.LZ4_prepareTable.exit69_crit_edge ], [ %i.xe, %bb.cs ] ; 6 uses
+  %i.xj = phi i32 [ %.pre1518, %.LZ4_prepareTable.exit69_crit_edge ], [ %i.xe, %bb.cs ] ; 5 uses
   %i.xk = getelementptr inbounds nuw i8, ptr %0, i64 16400 ; 2 uses
   %i.xl = getelementptr inbounds nuw i8, ptr %0, i64 16384
   %i.xm = getelementptr inbounds nuw i8, ptr %0, i64 16408 ; 3 uses
@@ -1099,7 +1098,7 @@ bb.cx:                                            ; preds = %bb.cu
   %.val566 = load i32, ptr %1, align 1, !tbaa !26
   %i.ya = mul i32 %.val566, -1640531535
   %i.yb = lshr i32 %i.ya, 19
-  %i.yc = trunc i32 %i.xj to i16
+  %i.yc = trunc i32 %i.xj to i16                  ; 2 uses
   %i.yd = zext nneg i32 %i.yb to i64
   %i.ye = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %i.yd
   store i16 %i.yc, ptr %i.ye, align 2, !tbaa !28
@@ -1502,12 +1501,11 @@ bb.dx:                                            ; preds = %bb.dw
   %i.aex = zext nneg i32 %i.aeu to i64
   %i.aey = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %i.aex ; 2 uses
   %i.aez = load i16, ptr %i.aey, align 2, !tbaa !28 ; 2 uses
-  %7 = zext i16 %i.aez to i32
   %i.afa = zext i16 %i.aez to i64
   %i.afb = getelementptr inbounds nuw i8, ptr %i.xr, i64 %i.afa ; 2 uses
   %i.afc = trunc i64 %i.aew to i16
   store i16 %i.afc, ptr %i.aey, align 2, !tbaa !28
-  %.not523.i266 = icmp ugt i32 %i.xj, %7
+  %.not523.i266 = icmp ult i16 %i.aez, %i.yc
   br i1 %.not523.i266, label %bb.ea, label %bb.dy
 
 bb.dy:                                            ; preds = %bb.dx

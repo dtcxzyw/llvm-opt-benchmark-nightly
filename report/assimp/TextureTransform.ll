@@ -205,7 +205,7 @@ bb.cb:                                            ; preds = %bb.bz
 
 .preheader576:                                    ; preds = %.preheader576thread-pre-split, %bb.bv
   %i.qu = phi i64 [ %.pr806, %.preheader576thread-pre-split ], [ %i.qm, %bb.bv ]
-  %.0210 = phi i32 [ 8, %.preheader576thread-pre-split ], [ %i.qn, %bb.bv ] ; 3 uses
+  %.0210 = phi i32 [ 8, %.preheader576thread-pre-split ], [ %i.qn, %bb.bv ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j) #17
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %i.j, ptr noundef nonnull align 8 dereferenceable(64) %i.jn, i64 64, i1 false)
   %.not700 = icmp eq i64 %i.qu, 0
@@ -215,6 +215,7 @@ bb.cb:                                            ; preds = %bb.bz
   %.promoted680 = load i32, ptr %i.f, align 4
   %.promoted = load i32, ptr %i.d, align 4
   %i.qv = getelementptr inbounds nuw i8, ptr %i.jl, i64 4 ; 4 uses
+  %3 = add nsw i32 %.0210, -1                     ; 2 uses
   %i.qw = trunc nuw i64 %indvars.iv747 to i32
   br label %bb.cc
 
@@ -226,7 +227,7 @@ bb.cb:                                            ; preds = %bb.bz
 bb.cc:                                            ; preds = %.lr.ph686, %bb.cx
   %i.qx = phi i64 [ 0, %.lr.ph686 ], [ %i.zx, %bb.cx ]
   %.sroa.0481.3684.in = phi ptr [ %i.jm, %.lr.ph686 ], [ %.sroa.0481.3684, %bb.cx ]
-  %.0207682 = phi i32 [ 0, %.lr.ph686 ], [ %i.zw, %bb.cx ] ; 7 uses
+  %.0207682 = phi i32 [ 0, %.lr.ph686 ], [ %i.zw, %bb.cx ] ; 8 uses
   %i.qy = phi i32 [ %.promoted, %.lr.ph686 ], [ %i.zv, %bb.cx ] ; 2 uses
   %i.qz = phi i32 [ %.promoted680, %.lr.ph686 ], [ %i.zu, %bb.cx ] ; 3 uses
   %.sroa.0481.3684 = load ptr, ptr %.sroa.0481.3684.in, align 8 ; 13 uses
@@ -329,20 +330,19 @@ bb.cl:                                            ; preds = %bb.ck, %bb.ci
 
 .preheader.preheader:                             ; preds = %bb.cl
   %.sroa.0469.2854 = load ptr, ptr %.sroa.0481.3684, align 8 ; 2 uses
-  %.0206855 = add nuw nsw i32 %.0207682, 1        ; 2 uses
-  %3 = icmp ult i32 %.0206855, %.0210
-  br i1 %3, label %.lr.ph858, label %.loopexit571
+  %exitcond747.not856 = icmp eq i32 %.0207682, %3
+  br i1 %exitcond747.not856, label %.loopexit571, label %.lr.ph858
 
 .preheader:                                       ; preds = %.lr.ph858
-  %.sroa.0469.2 = load ptr, ptr %.sroa.0469.2856, align 8 ; 2 uses
-  %.0206 = add nuw nsw i32 %.0206857, 1           ; 2 uses
-  %4 = icmp ult i32 %.0206, %.0210
-  br i1 %4, label %.lr.ph858, label %.loopexit571, !llvm.loop !71
+  %.0206 = add nuw nsw i32 %.0206.in857, 1        ; 2 uses
+  %.sroa.0469.2 = load ptr, ptr %.sroa.0469.2858, align 8 ; 2 uses
+  %exitcond747.not = icmp eq i32 %.0206, %3
+  br i1 %exitcond747.not, label %.loopexit571, label %.lr.ph858, !llvm.loop !71
 
 .lr.ph858:                                        ; preds = %.preheader.preheader, %.preheader
-  %.0206857 = phi i32 [ %.0206, %.preheader ], [ %.0206855, %.preheader.preheader ]
-  %.sroa.0469.2856 = phi ptr [ %.sroa.0469.2, %.preheader ], [ %.sroa.0469.2854, %.preheader.preheader ] ; 2 uses
-  %i.sg = getelementptr inbounds nuw i8, ptr %.sroa.0469.2856, i64 36
+  %.sroa.0469.2858 = phi ptr [ %.sroa.0469.2, %.preheader ], [ %.sroa.0469.2854, %.preheader.preheader ] ; 2 uses
+  %.0206.in857 = phi i32 [ %.0206, %.preheader ], [ %.0207682, %.preheader.preheader ]
+  %i.sg = getelementptr inbounds nuw i8, ptr %.sroa.0469.2858, i64 36
   %i.sh = load i32, ptr %i.sg, align 4
   %i.si = icmp eq i32 %i.sh, %.0207682
   br i1 %i.si, label %_ZNSt10unique_ptrIA_10aiVector3tIfESt14default_deleteIS2_EED2Ev.exit, label %.preheader, !llvm.loop !71

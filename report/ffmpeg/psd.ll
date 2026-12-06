@@ -205,14 +205,14 @@ bytestream2_get_byte.exit63.i:                    ; preds = %.lr.ph.i
 bytestream2_get_byte.exit63._crit_edge.i:         ; preds = %bytestream2_get_byte.exit63.i, %bytestream2_get_byte.exit63.thread.i
   %.pre-phi.i316 = phi i64 [ %i.kz, %bytestream2_get_byte.exit63.thread.i ], [ %.pre.i313, %bytestream2_get_byte.exit63.i ]
   %i.li = phi ptr [ %i.kx, %bytestream2_get_byte.exit63.thread.i ], [ %i.ld, %bytestream2_get_byte.exit63.i ] ; 2 uses
-  %i.lj = phi i32 [ 0, %bytestream2_get_byte.exit63.thread.i ], [ %i.lg, %bytestream2_get_byte.exit63.i ] ; 5 uses
+  %i.lj = phi i32 [ 0, %bytestream2_get_byte.exit63.thread.i ], [ %i.lg, %bytestream2_get_byte.exit63.i ] ; 4 uses
   %i.lk = sub i64 %i.kz, %.pre-phi.i316           ; 2 uses
   %i.ll = trunc i64 %i.lk to i32
   %i.lm = icmp slt i32 %i.ll, 1
   br i1 %i.lm, label %.loopexit335, label %bb.cg
 
 bb.cg:                                            ; preds = %bytestream2_get_byte.exit63._crit_edge.i
-  %i.ln = sub nsw i32 0, %i.lj
+  %i.ln = sub nsw i32 0, %i.lj                    ; 2 uses
   %i.lo = zext nneg i32 %i.ln to i64
   %i.lp = add i64 %.14776.i, %i.lo
   %i.lq = load i64, ptr %i.kc, align 8, !tbaa !75
@@ -257,8 +257,7 @@ bytestream2_get_byte.exit61.i:                    ; preds = %bb.cj, %bb.ci
 .prol.loopexit:                                   ; preds = %.prol.preheader, %bytestream2_get_byte.exit61.i
   %.lcssa582.unr = phi i64 [ poison, %bytestream2_get_byte.exit61.i ], [ %i.lz, %.prol.preheader ]
   %.273.i.unr = phi i64 [ %.14776.i, %bytestream2_get_byte.exit61.i ], [ %i.lz, %.prol.preheader ]
-  %4 = add nsw i32 %i.lj, 2
-  %i.mb = icmp ult i32 %4, 3
+  %i.mb = icmp ult i32 %i.ln, 3
   br i1 %i.mb, label %.unr-lcssa, label %bytestream2_get_byte.exit61.i.new
 
 bytestream2_get_byte.exit61.i.new:                ; preds = %.prol.loopexit, %bytestream2_get_byte.exit61.i.new

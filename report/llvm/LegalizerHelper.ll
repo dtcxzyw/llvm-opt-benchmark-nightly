@@ -205,7 +205,7 @@ _ZNK4llvm3LLT14getNumElementsEv.exit118:          ; preds = %bb.g
 
 bb.i:                                             ; preds = %._crit_edge, %_ZNK4llvm3LLT14getNumElementsEv.exit118
   %.pre-phi = phi i32 [ %.pre, %._crit_edge ], [ %i.t, %_ZNK4llvm3LLT14getNumElementsEv.exit118 ]
-  %i.w = phi i32 [ 1, %._crit_edge ], [ %i.v, %_ZNK4llvm3LLT14getNumElementsEv.exit118 ] ; 12 uses
+  %i.w = phi i32 [ 1, %._crit_edge ], [ %i.v, %_ZNK4llvm3LLT14getNumElementsEv.exit118 ] ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #19
   %i.x = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
   store ptr %i.x, ptr %5, align 8, !tbaa !228
@@ -279,9 +279,7 @@ bb.i:                                             ; preds = %._crit_edge, %_ZNK4
   %i.bt = getelementptr inbounds nuw i8, ptr %17, i64 16
   %i.bu = getelementptr inbounds nuw i8, ptr %18, i64 16
   %i.bv = getelementptr inbounds nuw i8, ptr %16, i64 16
-  %umax = call i32 @llvm.umax.i32(i32 %i.w, i32 1)
-  %25 = zext nneg i32 %i.w to i64                 ; 2 uses
-  %wide.trip.count200 = zext nneg i32 %umax to i64
+  %wide.trip.count200 = zext nneg i32 %i.w to i64 ; 3 uses
   %invariant.op223 = or disjoint i64 %i.av, 3458764513820540928
   br label %bb.n
 
@@ -339,7 +337,7 @@ _ZN4llvm11SmallVectorINS_8RegisterELj12EED2Ev.exit119: ; preds = %_ZN4llvm11Smal
 
 bb.n:                                             ; preds = %bb.i, %bb.ar
   %.not111 = phi i1 [ true, %bb.i ], [ false, %bb.ar ] ; 9 uses
-  %indvars.iv202 = phi i64 [ 0, %bb.i ], [ %25, %bb.ar ] ; 2 uses
+  %indvars.iv202 = phi i64 [ 0, %bb.i ], [ %wide.trip.count200, %bb.ar ] ; 2 uses
   %.sroa.0151.0187 = phi i32 [ 0, %bb.i ], [ %.sroa.0151.1, %bb.ar ] ; 4 uses
   %.sroa.0141.0186 = phi i32 [ 0, %bb.i ], [ %.sroa.0141.1, %bb.ar ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0)
@@ -433,7 +431,7 @@ bb.x:                                             ; preds = %.loopexit
 
 bb.y:                                             ; preds = %bb.q, %bb.p, %bb.w, %bb.x
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %25
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count200
   br i1 %exitcond.not, label %_ZN4llvm23SmallVectorTemplateBaseIiLb1EE9push_backEi.exit, label %.lr.ph, !llvm.loop !1060
 
 bb.z:                                             ; preds = %_ZN4llvm23SmallVectorTemplateBaseIiLb1EE9push_backEi.exit.thread169

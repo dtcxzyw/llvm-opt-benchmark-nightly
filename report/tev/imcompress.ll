@@ -205,7 +205,7 @@ bb.bn:                                            ; preds = %bb.bm, %bb.bm
   %i.nj = load ptr, ptr %i.v, align 8, !tbaa !53
   %i.nk = getelementptr inbounds nuw i8, ptr %i.nj, i64 4 ; 3 uses
   store ptr %i.nk, ptr %i.v, align 8, !tbaa !53
-  %niter1158.next.3 = add i64 %niter1158, 4       ; 2 uses
+  %niter1158.next.3 = add nuw nsw i64 %niter1158, 4 ; 2 uses
   %niter1158.ncmp.3 = icmp eq i64 %niter1158.next.3, %unroll_iter1157
   br i1 %niter1158.ncmp.3, label %._crit_edge704.unr-lcssa, label %.lr.ph703, !llvm.loop !306
 
@@ -294,7 +294,7 @@ bb.bn:                                            ; preds = %bb.bm, %bb.bm
   %i.op = load ptr, ptr %i.v, align 8, !tbaa !53
   %i.oq = getelementptr inbounds nuw i8, ptr %i.op, i64 4 ; 3 uses
   store ptr %i.oq, ptr %i.v, align 8, !tbaa !53
-  %niter1167.next.3 = add i64 %niter1167, 4       ; 2 uses
+  %niter1167.next.3 = add nuw nsw i64 %niter1167, 4 ; 2 uses
   %niter1167.ncmp.3 = icmp eq i64 %niter1167.next.3, %unroll_iter1166
   br i1 %niter1167.ncmp.3, label %._crit_edge715.unr-lcssa, label %.lr.ph714, !llvm.loop !309
 
@@ -383,7 +383,7 @@ bb.bn:                                            ; preds = %bb.bm, %bb.bm
   %i.pv = load ptr, ptr %i.v, align 8, !tbaa !53
   %i.pw = getelementptr inbounds nuw i8, ptr %i.pv, i64 4 ; 3 uses
   store ptr %i.pw, ptr %i.v, align 8, !tbaa !53
-  %niter1176.next.3 = add i64 %niter1176, 4       ; 2 uses
+  %niter1176.next.3 = add nuw nsw i64 %niter1176, 4 ; 2 uses
   %niter1176.ncmp.3 = icmp eq i64 %niter1176.next.3, %unroll_iter1175
   br i1 %niter1176.ncmp.3, label %._crit_edge725.unr-lcssa, label %.lr.ph724, !llvm.loop !312
 
@@ -454,7 +454,7 @@ bb.bn:                                            ; preds = %bb.bm, %bb.bm
   %i.qw = load ptr, ptr %i.v, align 8, !tbaa !53
   %i.qx = getelementptr inbounds nuw i8, ptr %i.qw, i64 4 ; 3 uses
   store ptr %i.qx, ptr %i.v, align 8, !tbaa !53
-  %niter1185.next.3 = add i64 %niter1185, 4       ; 2 uses
+  %niter1185.next.3 = add nuw nsw i64 %niter1185, 4 ; 2 uses
   %niter1185.ncmp.3 = icmp eq i64 %niter1185.next.3, %unroll_iter1184
   br i1 %niter1185.ncmp.3, label %._crit_edge735.unr-lcssa, label %.lr.ph734, !llvm.loop !315
 
@@ -553,7 +553,7 @@ bb.bo:                                            ; preds = %bb.bm, %bb.bm
   %i.sd = getelementptr inbounds nuw i8, ptr %.13621, i64 4 ; 3 uses
   %i.se = getelementptr inbounds nuw i8, ptr %i.rs, i64 32 ; 3 uses
   store ptr %i.se, ptr %i.v, align 8, !tbaa !53
-  %niter1086.next.3 = add i64 %niter1086, 4       ; 2 uses
+  %niter1086.next.3 = add nuw nsw i64 %niter1086, 4 ; 2 uses
   %niter1086.ncmp.3 = icmp eq i64 %niter1086.next.3, %unroll_iter1085
   br i1 %niter1086.ncmp.3, label %._crit_edge624.unr-lcssa, label %.lr.ph623, !llvm.loop !318
 
@@ -631,7 +631,7 @@ bb.bo:                                            ; preds = %bb.bm, %bb.bm
   %i.td = getelementptr inbounds nuw i8, ptr %.15632, i64 4 ; 3 uses
   %i.te = getelementptr inbounds nuw i8, ptr %i.ss, i64 32 ; 3 uses
   store ptr %i.te, ptr %i.v, align 8, !tbaa !53
-  %niter1095.next.3 = add i64 %niter1095, 4       ; 2 uses
+  %niter1095.next.3 = add nuw nsw i64 %niter1095, 4 ; 2 uses
   %niter1095.ncmp.3 = icmp eq i64 %niter1095.next.3, %unroll_iter1094
   br i1 %niter1095.ncmp.3, label %._crit_edge635.unr-lcssa, label %.lr.ph634, !llvm.loop !321
 
@@ -709,7 +709,7 @@ bb.bo:                                            ; preds = %bb.bm, %bb.bm
   %i.ud = getelementptr inbounds nuw i8, ptr %.17642, i64 4 ; 3 uses
   %i.ue = getelementptr inbounds nuw i8, ptr %i.ts, i64 32 ; 3 uses
   store ptr %i.ue, ptr %i.v, align 8, !tbaa !53
-  %niter1104.next.3 = add i64 %niter1104, 4       ; 2 uses
+  %niter1104.next.3 = add nuw nsw i64 %niter1104, 4 ; 2 uses
   %niter1104.ncmp.3 = icmp eq i64 %niter1104.next.3, %unroll_iter1103
   br i1 %niter1104.ncmp.3, label %._crit_edge645.unr-lcssa, label %.lr.ph644, !llvm.loop !324
 
@@ -787,7 +787,7 @@ bb.bo:                                            ; preds = %bb.bm, %bb.bm
   %i.vd = getelementptr inbounds nuw i8, ptr %.19652, i64 4 ; 3 uses
   %i.ve = getelementptr inbounds nuw i8, ptr %i.us, i64 32 ; 3 uses
   store ptr %i.ve, ptr %i.v, align 8, !tbaa !53
-  %niter1113.next.3 = add i64 %niter1113, 4       ; 2 uses
+  %niter1113.next.3 = add nuw nsw i64 %niter1113, 4 ; 2 uses
   %niter1113.ncmp.3 = icmp eq i64 %niter1113.next.3, %unroll_iter1112
   br i1 %niter1113.ncmp.3, label %._crit_edge655.unr-lcssa, label %.lr.ph654, !llvm.loop !327
 
@@ -865,7 +865,7 @@ bb.bo:                                            ; preds = %bb.bm, %bb.bm
   %i.wd = getelementptr inbounds nuw i8, ptr %.21662, i64 4 ; 3 uses
   %i.we = getelementptr inbounds nuw i8, ptr %i.vs, i64 32 ; 3 uses
   store ptr %i.we, ptr %i.v, align 8, !tbaa !53
-  %niter1122.next.3 = add i64 %niter1122, 4       ; 2 uses
+  %niter1122.next.3 = add nuw nsw i64 %niter1122, 4 ; 2 uses
   %niter1122.ncmp.3 = icmp eq i64 %niter1122.next.3, %unroll_iter1121
   br i1 %niter1122.ncmp.3, label %._crit_edge665.unr-lcssa, label %.lr.ph664, !llvm.loop !330
 
@@ -943,7 +943,7 @@ bb.bo:                                            ; preds = %bb.bm, %bb.bm
   %i.xd = getelementptr inbounds nuw i8, ptr %.23672, i64 4 ; 3 uses
   %i.xe = getelementptr inbounds nuw i8, ptr %i.ws, i64 32 ; 3 uses
   store ptr %i.xe, ptr %i.v, align 8, !tbaa !53
-  %niter1131.next.3 = add i64 %niter1131, 4       ; 2 uses
+  %niter1131.next.3 = add nuw nsw i64 %niter1131, 4 ; 2 uses
   %niter1131.ncmp.3 = icmp eq i64 %niter1131.next.3, %unroll_iter1130
   br i1 %niter1131.ncmp.3, label %._crit_edge675.unr-lcssa, label %.lr.ph674, !llvm.loop !333
 
@@ -1021,7 +1021,7 @@ bb.bo:                                            ; preds = %bb.bm, %bb.bm
   %i.yd = getelementptr inbounds nuw i8, ptr %.25682, i64 4 ; 3 uses
   %i.ye = getelementptr inbounds nuw i8, ptr %i.xs, i64 32 ; 3 uses
   store ptr %i.ye, ptr %i.v, align 8, !tbaa !53
-  %niter1140.next.3 = add i64 %niter1140, 4       ; 2 uses
+  %niter1140.next.3 = add nuw nsw i64 %niter1140, 4 ; 2 uses
   %niter1140.ncmp.3 = icmp eq i64 %niter1140.next.3, %unroll_iter1139
   br i1 %niter1140.ncmp.3, label %._crit_edge685.unr-lcssa, label %.lr.ph684, !llvm.loop !336
 
@@ -1085,7 +1085,7 @@ bb.bo:                                            ; preds = %bb.bm, %bb.bm
   %i.yz = getelementptr inbounds nuw i8, ptr %.27692, i64 4 ; 3 uses
   %i.za = getelementptr inbounds nuw i8, ptr %i.yo, i64 32 ; 3 uses
   store ptr %i.za, ptr %i.v, align 8, !tbaa !53
-  %niter1149.next.3 = add i64 %niter1149, 4       ; 2 uses
+  %niter1149.next.3 = add nuw nsw i64 %niter1149, 4 ; 2 uses
   %niter1149.ncmp.3 = icmp eq i64 %niter1149.next.3, %unroll_iter1148
   br i1 %niter1149.ncmp.3, label %._crit_edge695.unr-lcssa, label %.lr.ph694, !llvm.loop !339
 

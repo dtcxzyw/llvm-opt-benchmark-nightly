@@ -205,9 +205,8 @@ bb.do:                                            ; preds = %bb.dn
   %wide.trip.count746 = zext i32 %i.abe to i64
   %.1234.i.idx = select i1 %i.aag, i64 %i.aaj, i64 0 ; 6 uses
   %invariant.gep979 = getelementptr i8, ptr %i.zj, i64 %.1234.i.idx
-  %smax = call i64 @llvm.smax.i64(i64 %i.aba, i64 1)
-  %i.abf = add nsw i64 %smax, -1                  ; 3 uses
-  %i.abg = shl i64 %i.abf, 1
+  %i.abf = add nsw i64 %i.aba, -1                 ; 3 uses
+  %i.abg = shl nsw i64 %i.abf, 1
   %i.abh = mul i64 %i.abg, %i.aaz
   %scevgep1129 = getelementptr i8, ptr %i.yl, i64 %i.abh
   %i.abi = mul i64 %i.abf, %i.aau                 ; 5 uses
@@ -376,19 +375,18 @@ bb.dr:                                            ; preds = %.lr.ph650, %add_ybl
   %i.aea = trunc i64 %i.adz to i32
   %i.aeb = sub i32 %i.aea, %i.zx                  ; 2 uses
   %smax1130 = call i32 @llvm.smax.i32(i32 %i.aeb, i32 0) ; 3 uses
-  %i.aec = add i32 %i.aeb, %i.zg
-  %smin1131 = call i32 @llvm.smin.i32(i32 %i.zq, i32 %i.aec)
-  %5 = sub i32 %smin1131, %smax1130
-  %i.aed = call i32 @llvm.umax.i32(i32 %5, i32 1)
-  %umax = zext i32 %i.aed to i64                  ; 7 uses
-  %6 = add i32 %i.aap, %smax1130
-  %7 = sext i32 %6 to i64
-  %i.aee = add nsw i64 %umax, %7
+  %i.aec = add i32 %i.aap, %smax1130
+  %5 = sext i32 %i.aec to i64
+  %6 = add i32 %i.aeb, %i.zg
+  %i.aed = call i32 @llvm.smin.i32(i32 %i.zq, i32 %6)
+  %7 = sub i32 %i.aed, %smax1130
+  %8 = zext i32 %7 to i64                         ; 7 uses
+  %i.aee = add nsw i64 %5, %8
   %i.aef = shl nsw i64 %i.aee, 1
   %scevgep1132.a = getelementptr i8, ptr %scevgep1129, i64 %i.aef
   %i.aeg = sub i64 %i.adz, %i.abd
   %smin1142 = call i64 @llvm.smin.i64(i64 %i.aeg, i64 0) ; 2 uses
-  %i.aeh = sub i64 %umax, %smin1142               ; 4 uses
+  %i.aeh = sub i64 %8, %smin1142                  ; 4 uses
   %scevgep1143.a = getelementptr i8, ptr %scevgep1141.a, i64 %i.aeh
   %scevgep1145.a = getelementptr i8, ptr %scevgep1144.a, i64 %i.aeh
   %i.aei = sub nsw i64 0, %smin1142               ; 3 uses
@@ -399,8 +397,8 @@ bb.dr:                                            ; preds = %.lr.ph650, %add_ybl
   %scevgep1155.a = getelementptr i8, ptr %scevgep1154.a, i64 %i.aei
   %i.aej = add i32 %i.aaq, %smax1130
   %i.aek = sext i32 %i.aej to i64
-  %i.ael = getelementptr i8, ptr %scevgep1156, i64 %umax
-  %scevgep1157 = getelementptr i8, ptr %i.ael, i64 %i.aek ; 2 uses
+  %i.ael = getelementptr i8, ptr %scevgep1156, i64 %i.aek
+  %scevgep1157 = getelementptr i8, ptr %i.ael, i64 %8 ; 2 uses
   %i.aem = mul nuw nsw i64 %indvars.iv743, %i.abc
   %i.aen = sub nsw i64 %i.aem, %i.abd             ; 2 uses
   %i.aeo = load i32, ptr %i.ws, align 8, !tbaa !52
@@ -803,14 +801,14 @@ bb.ee:                                            ; preds = %.split952, %same_bl
   %.sroa.17.0 = phi ptr [ %.1.i394, %bb.ee ], [ %.sroa.7.0, %same_block.exit486 ], [ %i.afs, %same_block.exit493 ], [ %.sroa.12.0, %same_block.exit479 ], [ %i.afs, %.split950 ], [ %.sroa.7.0, %.split951 ], [ %.sroa.12.0, %.split952 ] ; 4 uses
   %i.aqe = zext nneg i32 %spec.select261.i to i64 ; 3 uses
   %scevgep1133.a = getelementptr i8, ptr %.sroa.17.0, i64 %i.abi
-  %scevgep1134.a = getelementptr i8, ptr %scevgep1133.a, i64 %umax
+  %scevgep1134.a = getelementptr i8, ptr %scevgep1133.a, i64 %8
   %scevgep1135.a = getelementptr i8, ptr %.sroa.12.0, i64 %i.abi
-  %scevgep1136.a = getelementptr i8, ptr %scevgep1135.a, i64 %umax
+  %scevgep1136.a = getelementptr i8, ptr %scevgep1135.a, i64 %8
   %scevgep1137.a = getelementptr i8, ptr %.sroa.7.0, i64 %i.abi
-  %scevgep1138.a = getelementptr i8, ptr %scevgep1137.a, i64 %umax
+  %scevgep1138.a = getelementptr i8, ptr %scevgep1137.a, i64 %8
   %i.aqf = getelementptr i8, ptr %i.afd, i64 %i.abi
   %scevgep1139 = getelementptr i8, ptr %i.aqf, i64 %i.aas
-  %scevgep1140 = getelementptr i8, ptr %scevgep1139, i64 %umax
+  %scevgep1140 = getelementptr i8, ptr %scevgep1139, i64 %8
   %i.aqg = insertelement <8 x ptr> poison, ptr %i.afr, i64 0
   %i.aqh = shufflevector <8 x ptr> %i.aqg, <8 x ptr> poison, <8 x i32> zeroinitializer
   %i.aqi = insertelement <8 x ptr> poison, ptr %scevgep1153.a, i64 0
@@ -1212,12 +1210,6 @@ declare i32 @llvm.abs.i32(i32, i1 immarg) #7
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.smin.i64(i64, i64) #6
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.smax.i64(i64, i64) #6
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umax.i32(i32, i32) #6
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
 declare void @llvm.assume(i1 noundef) #8
