@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %_ZN14core_hashtable
   %i.ag = load ptr, ptr %.sroa.08.012.i, align 8, !tbaa !348
   store ptr %i.ag, ptr %i.ad, align 8, !tbaa !645
   invoke void @_ZN14core_hashtableI17default_map_entryIjP4exprEN9table2mapIS3_6u_hash4u_eqE15entry_hash_procENS7_13entry_eq_procEE6insertEO9_key_dataIjS2_E(ptr noundef nonnull align 8 dereferenceable(24) %3, ptr noundef nonnull align 8 dereferenceable(16) %2)
-          to label %.noexc unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %.noexc unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .noexc:                                           ; preds = %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #26
@@ -232,7 +232,7 @@ _ZN14core_hashtableIN7obj_mapI4exprN3sat7literalEE13obj_map_entryE8obj_hashINS4_
 _ZN14inc_sat_solver15extract_asm2depER5u_mapIP4exprE.exit: ; preds = %_ZN14core_hashtableIN7obj_mapI4exprN3sat7literalEE13obj_map_entryE8obj_hashINS4_8key_dataEE10default_eqIS7_EE8iteratorppEv.exit.i, %_ZNK7obj_mapI4exprN3sat7literalEE5beginEv.exit.i
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 4080
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 4480
-  %i.an = getelementptr inbounds nuw i8, ptr %0, i64 4488 ; 5 uses
+  %i.an = getelementptr inbounds nuw i8, ptr %0, i64 4488 ; 4 uses
   %i.ao = load ptr, ptr %i.an, align 8, !tbaa !49 ; 5 uses
   %i.ap = icmp eq ptr %i.ao, null
   br i1 %i.ap, label %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE5resetEv.exit, label %_ZNK6vectorIP4exprLb0EjE4sizeEv.exit.i
@@ -263,7 +263,7 @@ bb.e:                                             ; preds = %.lr.ph.i.i
 
 bb.f:                                             ; preds = %bb.e
   invoke void @_ZN11ast_manager11delete_nodeEP3ast(ptr noundef nonnull align 8 dereferenceable(952) %i.aw, ptr noundef nonnull %i.av)
-          to label %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE7dec_refEPS0_.exit.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE7dec_refEPS0_.exit.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 _ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE7dec_refEPS0_.exit.i.i: ; preds = %bb.f, %bb.e, %.lr.ph.i.i
   %i.bb = getelementptr inbounds nuw i8, ptr %.06.i.i, i64 8 ; 2 uses
@@ -276,12 +276,13 @@ _ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_re
   br i1 %.not.i.i, label %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE5resetEv.exit, label %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_refEPKPS0_S7_.exit.thread7.i
 
 _ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_refEPKPS0_S7_.exit.thread7.i: ; preds = %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_refEPKPS0_S7_.exit.i, %_ZNK6vectorIP4exprLb0EjE4sizeEv.exit.i
-  %i.bd = phi ptr [ %.pre.i, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_refEPKPS0_S7_.exit.i ], [ %i.ao, %_ZNK6vectorIP4exprLb0EjE4sizeEv.exit.i ]
+  %i.bd = phi ptr [ %.pre.i, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_refEPKPS0_S7_.exit.i ], [ %i.ao, %_ZNK6vectorIP4exprLb0EjE4sizeEv.exit.i ] ; 2 uses
   %i.be = getelementptr inbounds i8, ptr %i.bd, i64 -4
   store i32 0, ptr %i.be, align 4, !tbaa !280
   br label %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE5resetEv.exit
 
 _ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE5resetEv.exit: ; preds = %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_refEPKPS0_S7_.exit.thread7.i, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_refEPKPS0_S7_.exit.i, %_ZN14inc_sat_solver15extract_asm2depER5u_mapIP4exprE.exit
+  %4 = phi ptr [ %i.bd, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_refEPKPS0_S7_.exit.thread7.i ], [ null, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_refEPKPS0_S7_.exit.i ], [ null, %_ZN14inc_sat_solver15extract_asm2depER5u_mapIP4exprE.exit ]
   %i.bf = load ptr, ptr %i.al, align 8, !tbaa !248 ; 4 uses
   %i.bg = icmp eq ptr %i.bf, null
   br i1 %i.bg, label %._crit_edge, label %_ZNK6vectorIN3sat7literalELb0EjE3endEv.exit
@@ -320,6 +321,7 @@ _ZN9table2mapI17default_map_entryIjP4exprE6u_hash4u_eqED2Ev.exit: ; preds = %._c
   ret void
 
 bb.i:                                             ; preds = %.lr.ph, %bb.ae
+  %5 = phi ptr [ %4, %.lr.ph ], [ %9, %bb.ae ]    ; 4 uses
   %.067 = phi ptr [ %i.bf, %.lr.ph ], [ %i.er, %bb.ae ] ; 2 uses
   %i.br = load i32, ptr %.067, align 4, !tbaa !280 ; 5 uses
   %i.bs = load i32, ptr %i.a, align 8, !tbaa !634 ; 3 uses
@@ -356,7 +358,7 @@ bb.k:                                             ; preds = %bb.j
   %i.ce = getelementptr inbounds nuw i8, ptr %.031.i.i.i, i64 8
   %i.cf = load i32, ptr %i.ce, align 8, !tbaa !644
   %i.cg = icmp eq i32 %i.cf, %i.br
-  br i1 %i.cg, label %_ZNK9table2mapI17default_map_entryIjP4exprE6u_hash4u_eqE4findERKjRS2_.exit, label %bb.l
+  br i1 %i.cg, label %bb.p, label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %bb.j, %.lr.ph.i.i.i22
   %i.ch = getelementptr inbounds nuw i8, ptr %.031.i.i.i, i64 24 ; 2 uses
@@ -381,37 +383,18 @@ bb.n:                                             ; preds = %bb.m
   %i.cm = getelementptr inbounds nuw i8, ptr %.133.i.i.i, i64 8
   %i.cn = load i32, ptr %i.cm, align 8, !tbaa !644
   %i.co = icmp eq i32 %i.cn, %i.br
-  br i1 %i.co, label %_ZNK9table2mapI17default_map_entryIjP4exprE6u_hash4u_eqE4findERKjRS2_.exit, label %bb.o
+  br i1 %i.co, label %bb.p, label %bb.o
 
 bb.o:                                             ; preds = %bb.n, %bb.m, %.lr.ph34.i.i.i
   %i.cp = getelementptr inbounds nuw i8, ptr %.133.i.i.i, i64 24 ; 2 uses
   %.not27.i.i.i = icmp eq ptr %i.cp, %i.bx
   br i1 %.not27.i.i.i, label %.loopexit55, label %.lr.ph34.i.i.i, !llvm.loop !22
 
-_ZNK9table2mapI17default_map_entryIjP4exprE6u_hash4u_eqE4findERKjRS2_.exit: ; preds = %bb.k, %bb.n
-  %.026.i.i.i = phi ptr [ %.133.i.i.i, %bb.n ], [ %.031.i.i.i, %bb.k ]
-  %4 = getelementptr inbounds nuw i8, ptr %.026.i.i.i, i64 16
-  %5 = load ptr, ptr %4, align 8, !tbaa !645
-  br label %bb.p
-
-.loopexit55:                                      ; preds = %.lr.ph.i.i.i22, %bb.o, %.lr.ph34.i.i.i, %.preheader.i.i.i
-  invoke void @_Z26notify_assertion_violationPKciS0_(ptr noundef nonnull @.str.59, i32 noundef 1178, ptr noundef nonnull @.str.60)
-          to label %6 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-6:                                                ; preds = %.loopexit55
-  invoke void @_Z18invoke_exit_actionj(i32 noundef 114)
-          to label %bb.p unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.loopexit55, %6, %bb.ad, %bb.f, %bb.c
-  %lpad.loopexit.split-lp142 = landingpad { ptr, i32 }
-          cleanup
-  call void @_ZN9table2mapI17default_map_entryIjP4exprE6u_hash4u_eqED2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %3) #26
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #26
-  resume { ptr, i32 } %lpad.loopexit.split-lp142
-
-bb.p:                                             ; preds = %_ZNK9table2mapI17default_map_entryIjP4exprE6u_hash4u_eqE4findERKjRS2_.exit, %6
-  %.150 = phi ptr [ null, %6 ], [ %5, %_ZNK9table2mapI17default_map_entryIjP4exprE6u_hash4u_eqE4findERKjRS2_.exit ] ; 9 uses
-  %i.cq = getelementptr inbounds nuw i8, ptr %.150, i64 12
+bb.p:                                             ; preds = %bb.k, %bb.n
+  %.150 = phi ptr [ %.133.i.i.i, %bb.n ], [ %.031.i.i.i, %bb.k ]
+  %6 = getelementptr inbounds nuw i8, ptr %.150, i64 16
+  %7 = load ptr, ptr %6, align 8, !tbaa !645      ; 9 uses
+  %i.cq = getelementptr inbounds nuw i8, ptr %7, i64 12
   %i.cr = load i32, ptr %i.cq, align 4, !tbaa !655 ; 5 uses
   %i.cs = load i32, ptr %i.bm, align 8, !tbaa !666 ; 3 uses
   %i.ct = add i32 %i.cs, -1
@@ -424,6 +407,24 @@ bb.p:                                             ; preds = %_ZNK9table2mapI17de
   %i.cz = getelementptr inbounds nuw [16 x i8], ptr %i.cv, i64 %i.cy ; 2 uses
   %.not34.i.i.i = icmp eq i32 %i.cu, %i.cs        ; 2 uses
   br i1 %.not34.i.i.i, label %.preheader.i.i.i28, label %.lr.ph.i.i.i25
+
+.loopexit55:                                      ; preds = %.preheader.i.i.i, %.lr.ph.i.i.i22, %bb.o, %.lr.ph34.i.i.i
+  invoke void @_Z26notify_assertion_violationPKciS0_(ptr noundef nonnull @.str.59, i32 noundef 1178, ptr noundef nonnull @.str.60)
+          to label %8 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+
+8:                                                ; preds = %.loopexit55
+  invoke void @_Z18invoke_exit_actionj(i32 noundef 114)
+          to label %unreachable unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.f, %bb.ad, %bb.c, %8, %.loopexit55
+  %lpad.loopexit.split-lp157 = landingpad { ptr, i32 }
+          cleanup
+  call void @_ZN9table2mapI17default_map_entryIjP4exprE6u_hash4u_eqED2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %3) #26
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #26
+  resume { ptr, i32 } %lpad.loopexit.split-lp157
+
+unreachable:                                      ; preds = %8
+  unreachable
 
 .preheader.i.i.i28:                               ; preds = %bb.s, %bb.p
   %.not2736.i.i.i = icmp eq i32 %i.cu, 0
@@ -439,7 +440,7 @@ bb.q:                                             ; preds = %.lr.ph.i.i.i25
   %i.db = getelementptr inbounds nuw i8, ptr %i.da, i64 12
   %i.dc = load i32, ptr %i.db, align 4, !tbaa !655
   %i.dd = icmp eq i32 %i.dc, %i.cr
-  %i.de = icmp eq ptr %i.da, %.150
+  %i.de = icmp eq ptr %i.da, %7
   %or.cond.i.i.i = and i1 %i.de, %i.dd
   br i1 %or.cond.i.i.i, label %_ZNK7obj_mapI4exprPS0_E8containsES1_.exit, label %bb.s
 
@@ -462,7 +463,7 @@ bb.t:                                             ; preds = %.lr.ph38.i.i.i
   %i.dj = getelementptr inbounds nuw i8, ptr %i.dh, i64 12
   %i.dk = load i32, ptr %i.dj, align 4, !tbaa !655
   %i.dl = icmp eq i32 %i.dk, %i.cr
-  %i.dm = icmp eq ptr %i.dh, %.150
+  %i.dm = icmp eq ptr %i.dh, %7
   %or.cond31.i.i.i = and i1 %i.dm, %i.dl
   br i1 %or.cond31.i.i.i, label %_ZNK7obj_mapI4exprPS0_E8containsES1_.exit, label %bb.v
 
@@ -495,7 +496,7 @@ bb.w:                                             ; preds = %.lr.ph.i.i.i33
   %i.dr = getelementptr inbounds nuw i8, ptr %i.dp, i64 12
   %i.ds = load i32, ptr %i.dr, align 4, !tbaa !655
   %i.dt = icmp eq i32 %i.ds, %i.cr
-  %i.du = icmp eq ptr %i.dp, %.150
+  %i.du = icmp eq ptr %i.dp, %7
   %or.cond.i.i.i35 = and i1 %i.du, %i.dt
   br i1 %or.cond.i.i.i35, label %.loopexit, label %bb.y
 
@@ -521,7 +522,7 @@ bb.z:                                             ; preds = %.lr.ph38.i.i.i39
   %i.dy = getelementptr inbounds nuw i8, ptr %i.dw, i64 12
   %i.dz = load i32, ptr %i.dy, align 4, !tbaa !655
   %i.ea = icmp eq i32 %i.dz, %i.cr
-  %i.eb = icmp eq ptr %i.dw, %.150
+  %i.eb = icmp eq ptr %i.dw, %7
   %or.cond31.i.i.i41 = and i1 %i.eb, %i.ea
   br i1 %or.cond31.i.i.i41, label %.loopexit, label %.lr.ph38.backedge.i.i.i42
 
@@ -540,7 +541,7 @@ bb.aa:                                            ; preds = %.lr.ph38.i.i.i39
   br label %_ZNK7obj_mapI4exprPS0_E8containsES1_.exit.thread
 
 _ZNK7obj_mapI4exprPS0_E8containsES1_.exit.thread: ; preds = %bb.r, %bb.v, %bb.u, %.preheader.i.i.i28, %.loopexit
-  %.047 = phi ptr [ %i.ed, %.loopexit ], [ %.150, %.preheader.i.i.i28 ], [ %.150, %bb.v ], [ %.150, %bb.u ], [ %.150, %bb.r ] ; 3 uses
+  %.047 = phi ptr [ %i.ed, %.loopexit ], [ %7, %.preheader.i.i.i28 ], [ %7, %bb.v ], [ %7, %bb.u ], [ %7, %bb.r ] ; 3 uses
   %.not.i.i.i.i = icmp eq ptr %.047, null
   br i1 %.not.i.i.i.i, label %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE7inc_refEPS0_.exit.i, label %bb.ab
 
@@ -552,21 +553,20 @@ bb.ab:                                            ; preds = %_ZNK7obj_mapI4exprP
   br label %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE7inc_refEPS0_.exit.i
 
 _ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE7inc_refEPS0_.exit.i: ; preds = %bb.ab, %_ZNK7obj_mapI4exprPS0_E8containsES1_.exit.thread
-  %7 = load ptr, ptr %i.an, align 8, !tbaa !49    ; 4 uses
-  %i.eh = icmp eq ptr %7, null
+  %i.eh = icmp eq ptr %5, null
   br i1 %i.eh, label %bb.ad, label %bb.ac
 
 bb.ac:                                            ; preds = %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE7inc_refEPS0_.exit.i
-  %i.ei = getelementptr inbounds i8, ptr %7, i64 -4
+  %i.ei = getelementptr inbounds i8, ptr %5, i64 -4
   %i.ej = load i32, ptr %i.ei, align 4, !tbaa !280 ; 2 uses
-  %i.ek = getelementptr inbounds i8, ptr %7, i64 -8
+  %i.ek = getelementptr inbounds i8, ptr %5, i64 -8
   %i.el = load i32, ptr %i.ek, align 4, !tbaa !280
   %i.em = icmp eq i32 %i.ej, %i.el
   br i1 %i.em, label %bb.ad, label %bb.ae
 
 bb.ad:                                            ; preds = %bb.ac, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE7inc_refEPS0_.exit.i
   invoke void @_ZN6vectorIP4exprLb0EjE13expand_vectorEv(ptr noundef nonnull align 8 dereferenceable(8) %i.an)
-          to label %.noexc44 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %.noexc44 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .noexc44:                                         ; preds = %bb.ad
   %.pre.i.i = load ptr, ptr %i.an, align 8, !tbaa !49 ; 2 uses
@@ -575,13 +575,13 @@ bb.ad:                                            ; preds = %bb.ac, %_ZN15ref_ve
   br label %bb.ae
 
 bb.ae:                                            ; preds = %.noexc44, %bb.ac
-  %8 = phi i32 [ %.pre2.i.i, %.noexc44 ], [ %i.ej, %bb.ac ] ; 2 uses
-  %9 = phi ptr [ %.pre.i.i, %.noexc44 ], [ %7, %bb.ac ] ; 2 uses
+  %9 = phi ptr [ %.pre.i.i, %.noexc44 ], [ %5, %bb.ac ] ; 3 uses
+  %10 = phi i32 [ %.pre2.i.i, %.noexc44 ], [ %i.ej, %bb.ac ] ; 2 uses
   %i.en = getelementptr inbounds i8, ptr %9, i64 -4
-  %i.eo = zext i32 %8 to i64
+  %i.eo = zext i32 %10 to i64
   %i.ep = getelementptr inbounds nuw [8 x i8], ptr %9, i64 %i.eo
   store ptr %.047, ptr %i.ep, align 8, !tbaa !348
-  %i.eq = add i32 %8, 1
+  %i.eq = add i32 %10, 1
   store i32 %i.eq, ptr %i.en, align 4, !tbaa !280
   %i.er = getelementptr inbounds nuw i8, ptr %.067, i64 4 ; 2 uses
   %.not = icmp eq ptr %i.er, %i.bl
