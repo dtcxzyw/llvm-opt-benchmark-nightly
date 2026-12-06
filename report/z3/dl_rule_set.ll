@@ -205,13 +205,16 @@ bb.y:                                             ; preds = %bb.w, %bb.v
   %.not53.i = icmp eq ptr %i.ef, %i.do
   br i1 %.not53.i, label %._crit_edge.i91, label %.lr.ph74.i, !llvm.loop !7
 
-._crit_edge.i91:                                  ; preds = %bb.y, %.preheader.i89
+._crit_edge.i91:                                  ; preds = %.preheader.i89, %bb.y
   invoke void @_Z26notify_assertion_violationPKciS0_(ptr noundef nonnull @.str.13, i32 noundef 445, ptr noundef nonnull @.str.14)
           to label %.noexc95 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .noexc95:                                         ; preds = %._crit_edge.i91
   invoke void @_Z18invoke_exit_actionj(i32 noundef 114)
-          to label %.noexc55 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %unreachable unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+
+unreachable:                                      ; preds = %.noexc95
+  unreachable
 
 .noexc55.sink.split.sink.split:                   ; preds = %bb.x, %bb.t
   %.0.i92.sink302.ph = phi ptr [ %.04970.i, %bb.t ], [ %.273.i, %bb.x ]
@@ -228,8 +231,8 @@ bb.y:                                             ; preds = %bb.w, %bb.v
   store i32 %i.eh, ptr %i.c, align 4, !tbaa !50
   br label %.noexc55
 
-.noexc55:                                         ; preds = %bb.r, %bb.v, %.noexc55.sink.split, %.noexc95
-  %.0 = phi ptr [ null, %.noexc95 ], [ %.15172.i, %bb.v ], [ %.0.i92.sink302, %.noexc55.sink.split ], [ %.05069.i, %bb.r ]
+.noexc55:                                         ; preds = %bb.r, %bb.v, %.noexc55.sink.split
+  %.0 = phi ptr [ %.0.i92.sink302, %.noexc55.sink.split ], [ %.15172.i, %bb.v ], [ %.05069.i, %bb.r ]
   %i.ei = getelementptr inbounds nuw i8, ptr %.0, i64 8 ; 2 uses
   %i.ej = load ptr, ptr %i.ei, align 8, !tbaa !92 ; 2 uses
   %.not.i.i54 = icmp eq ptr %i.ej, null
@@ -586,7 +589,7 @@ _ZN14core_hashtableIN7obj_mapI9func_declP13obj_hashtableIS1_EE13obj_map_entryE8o
   %.not = icmp eq ptr %.sroa.0126.2, %i.hl
   br i1 %.not, label %.loopexit155, label %bb.ax
 
-.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.p, %bb.l, %bb.ae, %bb.aa, %.noexc95, %._crit_edge.i91, %.noexc82, %._crit_edge.i, %.noexc56, %bb.z, %.noexc123, %._crit_edge.i.i119, %.noexc101, %._crit_edge.i.i, %bb.g, %bb.h, %.noexc50, %_ZN13obj_hashtableI9func_declEC2ERKS1_.exit, %bb.ay, %bb.ax
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.g, %bb.h, %.noexc50, %._crit_edge.i.i, %.noexc101, %._crit_edge.i.i119, %.noexc123, %bb.z, %.noexc56, %._crit_edge.i, %.noexc82, %bb.aa, %bb.ae, %bb.l, %bb.p, %_ZN13obj_hashtableI9func_declEC2ERKS1_.exit, %bb.ay, %bb.ax, %._crit_edge.i91, %.noexc95
   %lpad.loopexit.split-lp344 = landingpad { ptr, i32 }
           cleanup
   call void @_ZN14core_hashtableI14obj_hash_entryI9func_declE12obj_ptr_hashIS1_E6ptr_eqIS1_EED2Ev(ptr noundef nonnull align 8 dead_on_return(20) dereferenceable(20) %i.v) #17

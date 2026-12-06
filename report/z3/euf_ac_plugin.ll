@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %_ZN6bufferIP4exprLb
 
 bb.h:                                             ; preds = %._crit_edge.thread
   invoke void @_Z18invoke_exit_actionj(i32 noundef 114)
-          to label %bb.k unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %unreachable unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.i:                                             ; preds = %._crit_edge
   %i.bp = load ptr, ptr %i.bk, align 8, !tbaa !292
@@ -219,8 +219,11 @@ bb.j:                                             ; preds = %._crit_edge
   %i.bu = invoke noundef ptr @_ZN11ast_manager6mk_appEiijPKP4expr(ptr noundef nonnull align 8 dereferenceable(952) %i.c, i32 noundef %i.br, i32 noundef %i.bt, i32 noundef %i.bn, ptr noundef nonnull %i.bk)
           to label %bb.k unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
-bb.k:                                             ; preds = %bb.j, %bb.h, %bb.i
-  %.0 = phi ptr [ %i.bp, %bb.i ], [ null, %bb.h ], [ %i.bu, %bb.j ] ; 2 uses
+unreachable:                                      ; preds = %bb.h
+  unreachable
+
+bb.k:                                             ; preds = %bb.j, %bb.i
+  %.0 = phi ptr [ %i.bp, %bb.i ], [ %i.bu, %bb.j ] ; 2 uses
   %i.bv = load ptr, ptr %i.a, align 8, !tbaa !177, !nonnull !178, !align !179 ; 2 uses
   %i.bw = getelementptr inbounds nuw i8, ptr %i.bv, i64 128
   %i.bx = load i32, ptr %.0, align 4, !tbaa !158  ; 2 uses
