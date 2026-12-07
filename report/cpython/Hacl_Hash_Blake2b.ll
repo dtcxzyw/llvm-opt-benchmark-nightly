@@ -202,12 +202,8 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #16
-  %6 = zext i32 %5 to i64                         ; 3 uses
-  %7 = icmp ugt i32 %5, 127
-  %8 = sub nsw i64 128, %6
-  %9 = select i1 %7, i64 0, i64 %8
-  %10 = getelementptr i8, ptr %i.c, i64 %6
-  call void @llvm.memset.p0.i64(ptr align 1 %10, i8 0, i64 %9, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %i.c, i8 0, i64 128, i1 false)
+  %6 = zext i32 %5 to i64
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.c, ptr noundef nonnull readonly align 1 dereferenceable(1) %4, i64 %6, i1 false)
   %i.ab = icmp eq i32 %3, 0                       ; 2 uses
   call fastcc void @update_block(ptr noundef nonnull %i.e, ptr noundef nonnull %i.d, i1 noundef zeroext %i.ab, i1 noundef zeroext false, i64 128, i64 0, ptr noundef nonnull %i.c)
@@ -320,9 +316,7 @@ bb.a:
   %i.s = load i16, ptr %i.r, align 8
   %i.t = zext i16 %i.s to i64
   %i.u = load <2 x i64>, ptr %3, align 8
-  %i.v = load i64, ptr %3, align 8                ; 2 uses
-  %5 = lshr i64 %i.v, 8                           ; 2 uses
-  %6 = trunc i64 %5 to i8                         ; 2 uses
+  %i.v = load i64, ptr %3, align 8                ; 3 uses
   %i.w = xor <2 x i64> %i.u, <i64 7640891576956012808, i64 -4942790177534073029>
   %i.x = getelementptr inbounds nuw i8, ptr %i.d, i64 16 ; 2 uses
   %i.y = load <2 x i64>, ptr %i.o, align 1
@@ -336,17 +330,15 @@ bb.a:
   store <2 x i64> %i.w, ptr %i.d, align 16, !tbaa !12
   store <4 x i64> %i.ac, ptr %i.x, align 16, !tbaa !12
   store <2 x i64> %i.af, ptr %i.ad, align 16, !tbaa !12
-  %.not.i = icmp eq i8 %6, 0
+  %5 = and i64 %i.v, 65280
+  %.not.i = icmp eq i64 %5, 0
   br i1 %.not.i, label %bb.d, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
+  %6 = lshr i64 %i.v, 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #16
-  %7 = and i64 %5, 255                            ; 3 uses
-  %8 = icmp slt i8 %6, 0
-  %9 = sub nsw i64 128, %7
-  %10 = select i1 %8, i64 0, i64 %9
-  %11 = getelementptr i8, ptr %i.c, i64 %7
-  call void @llvm.memset.p0.i64(ptr align 1 %11, i8 0, i64 %10, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %i.c, i8 0, i64 128, i1 false)
+  %7 = and i64 %6, 255
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.c, ptr noundef nonnull readonly align 1 dereferenceable(1) %4, i64 %7, i1 false)
   %i.ag = icmp eq i32 %2, 0                       ; 2 uses
   call fastcc void @update_block(ptr noundef nonnull %i.e, ptr noundef nonnull %i.d, i1 noundef zeroext %i.ag, i1 noundef zeroext false, i64 128, i64 0, ptr noundef nonnull %i.c)

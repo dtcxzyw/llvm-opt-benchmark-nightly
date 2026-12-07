@@ -204,30 +204,28 @@ bb.i:                                             ; preds = %bb.f
   %i.ae = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %i.af = load ptr, ptr %i.ae, align 8, !noalias !191, !nonnull !5, !noundef !5 ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  %i.ah = load i64, ptr %i.ag, align 8, !noalias !191, !noundef !5 ; 10 uses
+  %i.ah = load i64, ptr %i.ag, align 8, !noalias !191, !noundef !5 ; 8 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !191
   %i.ai = icmp ult i64 %i.ah, 3
   br i1 %i.ai, label %.loopexit53, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0.i.i), !noalias !191
+  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0.i.i)
   %i.aj = icmp ugt i64 %i.ah, 6
   br i1 %i.aj, label %_RNvMsg_NtCsb09rMIQFAXO_9jiff_core4utilINtB5_8ArrayStrKj6_E3newB7_.exit.thread.i, label %_RNvMsg_NtCsb09rMIQFAXO_9jiff_core4utilINtB5_8ArrayStrKj6_E3newB7_.exit.i
 
 _RNvMsg_NtCsb09rMIQFAXO_9jiff_core4utilINtB5_8ArrayStrKj6_E3newB7_.exit.thread.i: ; preds = %bb.j
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0.i.i), !noalias !191
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0.i.i)
   tail call void @_RNvCsjHpjAFo4bi0_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #17, !noalias !194
   %i.ak = tail call noundef ptr @_RNvCsjHpjAFo4bi0_7___rustc12___rust_alloc(i64 noundef range(i64 1, 0) %i.ah, i64 noundef 1) #17, !noalias !194 ; 3 uses
   %i.al = icmp eq ptr %i.ak, null
   br i1 %i.al, label %.noexc.i.i, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCsb09rMIQFAXO_9jiff_core4util8SmallStrKj6_EEEB12_.exit.i.i
 
 _RNvMsg_NtCsb09rMIQFAXO_9jiff_core4utilINtB5_8ArrayStrKj6_E3newB7_.exit.i: ; preds = %bb.j
-  %2 = sub nuw nsw i64 6, %i.ah
-  %3 = getelementptr i8, ptr %.sroa.0.i.i, i64 %i.ah
-  call void @llvm.memset.p0.i64(ptr align 1 %3, i8 0, i64 %2, i1 false), !noalias !195
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %.sroa.0.i.i, i8 0, i64 6, i1 false), !noalias !195
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %.sroa.0.i.i, ptr noundef nonnull readonly align 1 dereferenceable(1) %i.af, i64 range(i64 3, 0) %i.ah, i1 false), !noalias !191
   %.sroa.0.0..sroa.0.0..sroa.05.sroa.0.0.copyload.i.i = load i48, ptr %.sroa.0.i.i, align 8, !noalias !195
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0.i.i), !noalias !191
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0.i.i)
   %.sroa.05.0.insert.ext.i.i = zext i48 %.sroa.0.0..sroa.0.0..sroa.05.sroa.0.0.copyload.i.i to i64
   %i.am = shl nuw nsw i64 %i.ah, 48
   %i.an = or disjoint i64 %i.am, %.sroa.05.0.insert.ext.i.i
@@ -321,7 +319,7 @@ bb.u:                                             ; preds = %bb.r
   %i.bh = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.bi = load ptr, ptr %i.bh, align 8, !noalias !197, !nonnull !5, !noundef !5 ; 2 uses
   %i.bj = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  %i.bk = load i64, ptr %i.bj, align 8, !noalias !197, !noundef !5 ; 10 uses
+  %i.bk = load i64, ptr %i.bj, align 8, !noalias !197, !noundef !5 ; 8 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !197
   %i.bl = load i64, ptr %i.c, align 8, !noalias !197, !noundef !5 ; 5 uses
   %i.bm = load i64, ptr %i.e, align 8, !noalias !197, !noundef !5 ; 3 uses
@@ -350,24 +348,22 @@ _RNvMs6_NtNtCsb09rMIQFAXO_9jiff_core2tz5posixNtB5_6Parser4bump.exit34.i: ; preds
   br i1 %i.bu, label %.loopexit, label %bb.y
 
 bb.y:                                             ; preds = %_RNvMs6_NtNtCsb09rMIQFAXO_9jiff_core2tz5posixNtB5_6Parser4bump.exit34.i
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0.i.i3), !noalias !197
+  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0.i.i3)
   %i.bv = icmp ugt i64 %i.bk, 6
   br i1 %i.bv, label %_RNvMsg_NtCsb09rMIQFAXO_9jiff_core4utilINtB5_8ArrayStrKj6_E3newB7_.exit.thread.i14, label %_RNvMsg_NtCsb09rMIQFAXO_9jiff_core4utilINtB5_8ArrayStrKj6_E3newB7_.exit.i8
 
 _RNvMsg_NtCsb09rMIQFAXO_9jiff_core4utilINtB5_8ArrayStrKj6_E3newB7_.exit.thread.i14: ; preds = %bb.y
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0.i.i3), !noalias !197
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0.i.i3)
   tail call void @_RNvCsjHpjAFo4bi0_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #17, !noalias !198
   %i.bw = tail call noundef ptr @_RNvCsjHpjAFo4bi0_7___rustc12___rust_alloc(i64 noundef range(i64 1, 0) %i.bk, i64 noundef 1) #17, !noalias !198 ; 3 uses
   %i.bx = icmp eq ptr %i.bw, null
   br i1 %i.bx, label %.noexc.i.i16, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCsb09rMIQFAXO_9jiff_core4util8SmallStrKj6_EEEB12_.exit.i.i15
 
 _RNvMsg_NtCsb09rMIQFAXO_9jiff_core4utilINtB5_8ArrayStrKj6_E3newB7_.exit.i8: ; preds = %bb.y
-  %4 = sub nuw nsw i64 6, %i.bk
-  %5 = getelementptr i8, ptr %.sroa.0.i.i3, i64 %i.bk
-  call void @llvm.memset.p0.i64(ptr align 1 %5, i8 0, i64 %4, i1 false), !noalias !199
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %.sroa.0.i.i3, i8 0, i64 6, i1 false), !noalias !199
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %.sroa.0.i.i3, ptr noundef nonnull readonly align 1 dereferenceable(1) %i.bi, i64 range(i64 3, 0) %i.bk, i1 false), !noalias !197
   %.sroa.0.0..sroa.0.0..sroa.05.sroa.0.0.copyload.i.i9 = load i48, ptr %.sroa.0.i.i3, align 8, !noalias !199
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0.i.i3), !noalias !197
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0.i.i3)
   %.sroa.05.0.insert.ext.i.i10 = zext i48 %.sroa.0.0..sroa.0.0..sroa.05.sroa.0.0.copyload.i.i9 to i64
   %i.by = shl nuw nsw i64 %i.bk, 48
   %i.bz = or disjoint i64 %i.by, %.sroa.05.0.insert.ext.i.i10

@@ -205,17 +205,15 @@ bb.l:                                             ; preds = %aead_aes_gcm_siv_kd
 
 bb.m:                                             ; preds = %.critedge.i, %bb.l
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #8
-  %i.ar = and i64 %12, 15                         ; 4 uses
+  %i.ar = and i64 %12, 15                         ; 2 uses
   %.not.i45 = icmp eq i64 %i.ar, 0
   br i1 %.not.i45, label %bb.o, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.c, i8 0, i64 16, i1 false)
   %14 = and i64 %12, 2305843009213693936
-  %15 = getelementptr inbounds nuw i8, ptr %11, i64 %14
-  %16 = sub nuw nsw i64 16, %i.ar
-  %i.as = getelementptr i8, ptr %i.c, i64 %i.ar
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.as, i8 0, i64 %16, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.c, ptr noundef nonnull readonly align 1 dereferenceable(1) %15, i64 range(i64 1, 257) %i.ar, i1 false)
+  %i.as = getelementptr inbounds nuw i8, ptr %11, i64 %14
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.c, ptr noundef nonnull readonly align 1 dereferenceable(1) %i.as, i64 range(i64 1, 257) %i.ar, i1 false)
   call void @aesgcmsiv_polyval_horner(ptr noundef nonnull %i.i, ptr noundef nonnull %i.g, ptr noundef nonnull %i.c, i64 noundef 1) #8
   br label %bb.o
 
@@ -232,17 +230,15 @@ bb.q:                                             ; preds = %bb.o
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.q, %bb.p
-  %i.au = and i64 %8, 15                          ; 5 uses
+  %i.au = and i64 %8, 15                          ; 3 uses
   %.not50.i = icmp eq i64 %i.au, 0                ; 2 uses
   br i1 %.not50.i, label %gcm_siv_asm_polyval.exit, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
-  %17 = and i64 %8, 137438953456
-  %18 = getelementptr inbounds nuw i8, ptr %7, i64 %17
-  %19 = sub nuw nsw i64 16, %i.au
-  %i.av = getelementptr i8, ptr %i.c, i64 %i.au
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.av, i8 0, i64 %19, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.c, ptr noundef nonnull readonly align 1 dereferenceable(1) %18, i64 range(i64 1, 257) %i.au, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.c, i8 0, i64 16, i1 false)
+  %15 = and i64 %8, 137438953456
+  %i.av = getelementptr inbounds nuw i8, ptr %7, i64 %15
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.c, ptr noundef nonnull readonly align 1 dereferenceable(1) %i.av, i64 range(i64 1, 257) %i.au, i1 false)
   call void @aesgcmsiv_polyval_horner(ptr noundef nonnull %i.i, ptr noundef nonnull %i.g, ptr noundef nonnull %i.c, i64 noundef 1) #8
   br label %gcm_siv_asm_polyval.exit
 
@@ -544,17 +540,15 @@ bb.n:                                             ; preds = %bb.m, %bb.l
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %i.f, i8 0, i64 128, i1 false)
   call void @aesgcmsiv_polyval_horner(ptr noundef nonnull %i.f, ptr noundef nonnull %i.d, ptr noundef %8, i64 noundef %i.an) #8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #8
-  %i.ao = and i64 %9, 15                          ; 4 uses
+  %i.ao = and i64 %9, 15                          ; 2 uses
   %.not53 = icmp eq i64 %i.ao, 0
   br i1 %.not53, label %bb.p, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.g, i8 0, i64 16, i1 false)
   %11 = and i64 %9, 2305843009213693936
-  %12 = getelementptr inbounds nuw i8, ptr %8, i64 %11
-  %13 = sub nuw nsw i64 16, %i.ao
-  %i.ap = getelementptr i8, ptr %i.g, i64 %i.ao
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.ap, i8 0, i64 %13, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.g, ptr noundef nonnull readonly align 1 dereferenceable(1) %12, i64 range(i64 1, 257) %i.ao, i1 false)
+  %i.ap = getelementptr inbounds nuw i8, ptr %8, i64 %11
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.g, ptr noundef nonnull readonly align 1 dereferenceable(1) %i.ap, i64 range(i64 1, 257) %i.ao, i1 false)
   call void @aesgcmsiv_polyval_horner(ptr noundef nonnull %i.f, ptr noundef nonnull %i.d, ptr noundef nonnull %i.g, i64 noundef 1) #8
   br label %bb.p
 
@@ -576,7 +570,7 @@ bb.r:                                             ; preds = %bb.p
   br label %bb.s
 
 bb.s:                                             ; preds = %bb.r, %bb.q
-  %i.as = and i64 %5, 15                          ; 5 uses
+  %i.as = and i64 %5, 15                          ; 3 uses
   %.not55 = icmp eq i64 %i.as, 0
   br i1 %.not55, label %bb.x, label %bb.t
 
@@ -682,9 +676,7 @@ aead_aes_gcm_siv_asm_crypt_last_block.exit.unr-lcssa: ; preds = %.lr.ph.i
 
 aead_aes_gcm_siv_asm_crypt_last_block.exit:       ; preds = %.lr.ph.i.epil, %aead_aes_gcm_siv_asm_crypt_last_block.exit.unr-lcssa
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
-  %14 = sub nuw nsw i64 16, %i.as
-  %15 = getelementptr i8, ptr %i.g, i64 %i.as
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %15, i8 0, i64 %14, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.g, i8 0, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.g, ptr noundef nonnull readonly align 1 dereferenceable(1) %i.bb, i64 range(i64 1, 257) %i.as, i1 false)
   call void @aesgcmsiv_polyval_horner(ptr noundef nonnull %i.f, ptr noundef nonnull %i.d, ptr noundef nonnull %i.g, i64 noundef 1) #8
   br label %bb.x
@@ -1087,32 +1079,28 @@ bb.a:
   %i.e = and i64 %4, 2305843009213693936          ; 2 uses
   call void @CRYPTO_POLYVAL_update_blocks(ptr noundef nonnull %7, ptr noundef %3, i64 noundef %i.e) #8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #8
-  %i.f = and i64 %4, 15                           ; 4 uses
+  %i.f = and i64 %4, 15                           ; 2 uses
   %.not = icmp eq i64 %i.f, 0
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %8 = getelementptr inbounds nuw i8, ptr %3, i64 %i.e
-  %9 = sub nuw nsw i64 16, %i.f
-  %i.g = getelementptr i8, ptr %i.c, i64 %i.f
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.g, i8 0, i64 %9, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.c, ptr noundef nonnull readonly align 1 dereferenceable(1) %8, i64 range(i64 1, 257) %i.f, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.c, i8 0, i64 16, i1 false)
+  %i.g = getelementptr inbounds nuw i8, ptr %3, i64 %i.e
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.c, ptr noundef nonnull readonly align 1 dereferenceable(1) %i.g, i64 range(i64 1, 257) %i.f, i1 false)
   call void @CRYPTO_POLYVAL_update_blocks(ptr noundef nonnull %7, ptr noundef nonnull %i.c, i64 noundef 16) #8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
   %i.h = and i64 %2, 137438953456                 ; 2 uses
   call void @CRYPTO_POLYVAL_update_blocks(ptr noundef nonnull %7, ptr noundef %1, i64 noundef %i.h) #8
-  %i.i = and i64 %2, 15                           ; 4 uses
+  %i.i = and i64 %2, 15                           ; 2 uses
   %.not24 = icmp eq i64 %i.i, 0
   br i1 %.not24, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %10 = getelementptr inbounds nuw i8, ptr %1, i64 %i.h
-  %11 = sub nuw nsw i64 16, %i.i
-  %i.j = getelementptr i8, ptr %i.c, i64 %i.i
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.j, i8 0, i64 %11, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.c, ptr noundef nonnull readonly align 1 dereferenceable(1) %10, i64 range(i64 1, 257) %i.i, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.c, i8 0, i64 16, i1 false)
+  %i.j = getelementptr inbounds nuw i8, ptr %1, i64 %i.h
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.c, ptr noundef nonnull readonly align 1 dereferenceable(1) %i.j, i64 range(i64 1, 257) %i.i, i1 false)
   call void @CRYPTO_POLYVAL_update_blocks(ptr noundef nonnull %7, ptr noundef nonnull %i.c, i64 noundef 16) #8
   br label %bb.e
 

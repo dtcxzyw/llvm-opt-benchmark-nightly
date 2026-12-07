@@ -203,17 +203,15 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.b = and i64 %2, 15                           ; 2 uses
   %i.c = icmp eq i64 %i.b, 0
-  %spec.store.select = select i1 %i.c, i64 16, i64 %i.b ; 5 uses
+  %spec.store.select = select i1 %i.c, i64 16, i64 %i.b ; 3 uses
   %i.d = sub nuw i64 %2, %spec.store.select       ; 3 uses
   tail call void %5(ptr noundef %0, ptr noundef %1, i64 noundef %i.d, ptr noundef %3, ptr noundef %4, i32 noundef 1) #5
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 %i.d
-  %i.e = getelementptr inbounds nuw i8, ptr %1, i64 %i.d ; 2 uses
-  %8 = sub nuw nsw i64 16, %spec.store.select
-  %i.f = getelementptr i8, ptr %6, i64 %spec.store.select
-  call void @llvm.memset.p0.i64(ptr align 1 %i.f, i8 0, i64 %8, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %6, ptr noundef nonnull align 1 dereferenceable(1) %7, i64 %spec.store.select, i1 false)
-  %i.g = getelementptr inbounds i8, ptr %i.e, i64 -16 ; 2 uses
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.e, ptr noundef nonnull align 1 dereferenceable(1) %i.g, i64 %spec.store.select, i1 false)
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 %i.d
+  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 %i.d ; 2 uses
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %6, i8 0, i64 16, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %6, ptr noundef nonnull align 1 dereferenceable(1) %i.e, i64 %spec.store.select, i1 false)
+  %i.g = getelementptr inbounds i8, ptr %i.f, i64 -16 ; 2 uses
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.f, ptr noundef nonnull align 1 dereferenceable(1) %i.g, i64 %spec.store.select, i1 false)
   call void %5(ptr noundef nonnull %6, ptr noundef nonnull %i.g, i64 noundef 16, ptr noundef %3, ptr noundef %4, i32 noundef 1) #5
   br label %bb.c
 
@@ -235,7 +233,7 @@ bb.a:
   br i1 %i.a, label %bb.d, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = and i64 %2, 15                           ; 5 uses
+  %i.b = and i64 %2, 15                           ; 3 uses
   %i.c = and i64 %2, -16                          ; 4 uses
   tail call void %5(ptr noundef %0, ptr noundef %1, i64 noundef %i.c, ptr noundef %3, ptr noundef %4, i32 noundef 1) #5
   %i.d = icmp eq i64 %i.b, 0
@@ -244,9 +242,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 %i.c
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 %i.c
-  %7 = sub nuw nsw i64 16, %i.b
-  %8 = getelementptr i8, ptr %6, i64 %i.b
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %8, i8 0, i64 %7, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %6, i8 0, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %6, ptr align 1 %i.e, i64 %i.b, i1 false)
   %i.g = getelementptr inbounds i8, ptr %i.f, i64 -16
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 %i.b

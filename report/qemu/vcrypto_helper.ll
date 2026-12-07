@@ -205,20 +205,20 @@ bb.c:                                             ; preds = %bb.a
   %i.af = zext nneg i32 %i.v to i64               ; 4 uses
   %i.ag = sub nuw nsw i32 %i.f, %i.s
   %wide.trip.count = zext nneg i32 %i.ag to i64
-  %.4..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 4
-  %.8..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %.12..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 12
   %5 = getelementptr inbounds nuw [4 x i8], ptr @sm4_ck, i64 %i.af
-  %i.ah = load i32, ptr %5, align 16
+  %6 = load i32, ptr %5, align 16
+  %7 = getelementptr inbounds nuw [4 x i8], ptr @sm4_ck, i64 %i.af
+  %8 = getelementptr inbounds nuw i8, ptr %7, i64 4
+  %i.ah = load i32, ptr %8, align 4
   %i.ai = getelementptr inbounds nuw [4 x i8], ptr @sm4_ck, i64 %i.af
-  %i.aj = getelementptr inbounds nuw i8, ptr %i.ai, i64 4
-  %i.ak = load i32, ptr %i.aj, align 4
+  %i.aj = getelementptr inbounds nuw i8, ptr %i.ai, i64 8
+  %i.ak = load i32, ptr %i.aj, align 8
   %i.al = getelementptr inbounds nuw [4 x i8], ptr @sm4_ck, i64 %i.af
-  %i.am = getelementptr inbounds nuw i8, ptr %i.al, i64 8
-  %i.an = load i32, ptr %i.am, align 8
-  %6 = getelementptr inbounds nuw [4 x i8], ptr @sm4_ck, i64 %i.af
-  %i.ao = getelementptr inbounds nuw i8, ptr %6, i64 12
-  %7 = load i32, ptr %i.ao, align 4
+  %i.am = getelementptr inbounds nuw i8, ptr %i.al, i64 12
+  %i.an = load i32, ptr %i.am, align 4
+  %.4..4..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 4
+  %i.ao = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  %.12..12..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 12
   %.sroa.14.4..sroa_idx105 = getelementptr inbounds nuw i8, ptr %.sroa.14, i64 4
   %.sroa.14.8..sroa_idx106 = getelementptr inbounds nuw i8, ptr %.sroa.14, i64 8
   %.sroa.14.12..sroa_idx107 = getelementptr inbounds nuw i8, ptr %.sroa.14, i64 12
@@ -251,24 +251,20 @@ bb.c:                                             ; preds = %bb.a
   %indvar.tr = trunc i64 %indvar to i32
   %i.ba = shl i32 %indvar.tr, 2
   %i.bb = sub i32 %i.ae, %i.ba
-  %i.bc = add i32 %umax77, %i.bb                  ; 2 uses
+  %i.bc = add i32 %umax77, %i.bb
   %i.bd = zext i32 %i.bc to i64
-  %i.be = shl nuw nsw i64 %i.bd, 2                ; 2 uses
-  %i.bf = add nuw nsw i64 %i.be, 4                ; 3 uses
+  %i.be = shl nuw nsw i64 %i.bd, 2
+  %i.bf = add nuw nsw i64 %i.be, 4                ; 2 uses
   %scevgep = getelementptr nuw i8, ptr %1, i64 %i.au
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.14)
-  %8 = icmp ugt i32 %i.bc, 2
-  %9 = sub nsw i64 12, %i.be
-  %10 = select i1 %8, i64 0, i64 %9
-  %11 = getelementptr i8, ptr %i.a, i64 %i.bf
-  call void @llvm.memset.p0.i64(ptr align 4 %11, i8 0, i64 %10, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.a, ptr noundef nonnull align 4 dereferenceable(1) %scevgep, i64 range(i64 0, 17) %i.bf, i1 false)
   %.0..sroa.0.0.copyload = load i32, ptr %i.a, align 16
-  %.4..sroa.5.0.copyload = load i32, ptr %.4..sroa_idx, align 4 ; 2 uses
-  %.8..sroa.7.0.copyload = load i32, ptr %.8..sroa_idx, align 8 ; 3 uses
-  %.12..sroa.10.0.copyload = load i32, ptr %.12..sroa_idx, align 4 ; 4 uses
-  %i.bg = xor i32 %.4..sroa.5.0.copyload, %i.ah
+  %.4..sroa.5.0.copyload = load i32, ptr %.4..4..sroa_idx, align 4 ; 2 uses
+  %.8..sroa.7.0.copyload = load i32, ptr %i.ao, align 8 ; 3 uses
+  %.12..sroa.10.0.copyload = load i32, ptr %.12..12..sroa_idx, align 4 ; 4 uses
+  %i.bg = xor i32 %.4..sroa.5.0.copyload, %6
   %i.bh = xor i32 %i.bg, %.8..sroa.7.0.copyload
   %i.bi = xor i32 %i.bh, %.12..sroa.10.0.copyload ; 4 uses
   %i.bj = and i32 %i.bi, 255
@@ -305,7 +301,7 @@ bb.c:                                             ; preds = %bb.a
   %i.co = xor i32 %i.cn, %i.cl
   %i.cp = xor i32 %i.co, %i.ck                    ; 4 uses
   store i32 %i.cp, ptr %.sroa.14, align 16
-  %i.cq = xor i32 %.8..sroa.7.0.copyload, %i.ak
+  %i.cq = xor i32 %.8..sroa.7.0.copyload, %i.ah
   %i.cr = xor i32 %i.cq, %.12..sroa.10.0.copyload
   %i.cs = xor i32 %i.cr, %i.cp                    ; 4 uses
   %i.ct = and i32 %i.cs, 255
@@ -342,7 +338,7 @@ bb.c:                                             ; preds = %bb.a
   %i.dy = xor i32 %i.dx, %.4..sroa.5.0.copyload
   %i.dz = xor i32 %i.dy, %i.du                    ; 3 uses
   store i32 %i.dz, ptr %.sroa.14.4..sroa_idx105, align 4
-  %i.ea = xor i32 %.12..sroa.10.0.copyload, %i.an
+  %i.ea = xor i32 %.12..sroa.10.0.copyload, %i.ak
   %i.eb = xor i32 %i.ea, %i.cp
   %i.ec = xor i32 %i.eb, %i.dz                    ; 4 uses
   %i.ed = and i32 %i.ec, 255
@@ -379,7 +375,7 @@ bb.c:                                             ; preds = %bb.a
   %i.fi = xor i32 %i.fh, %.8..sroa.7.0.copyload
   %i.fj = xor i32 %i.fi, %i.fe                    ; 2 uses
   store i32 %i.fj, ptr %.sroa.14.8..sroa_idx106, align 8
-  %i.fk = xor i32 %i.cp, %7
+  %i.fk = xor i32 %i.cp, %i.an
   %i.fl = xor i32 %i.fk, %i.dz
   %i.fm = xor i32 %i.fl, %i.fj                    ; 4 uses
   %i.fn = and i32 %i.fm, 255
@@ -505,24 +501,16 @@ bb.c:                                             ; preds = %bb.a
   %indvar.tr = trunc i64 %indvar to i32
   %i.aq = shl i32 %indvar.tr, 2
   %i.ar = sub i32 %i.ad, %i.aq
-  %i.as = add i32 %umax61, %i.ar                  ; 3 uses
+  %i.as = add i32 %umax61, %i.ar
   %i.at = zext i32 %i.as to i64
-  %i.au = shl nuw nsw i64 %i.at, 2                ; 3 uses
-  %i.av = add nuw nsw i64 %i.au, 4                ; 5 uses
+  %i.au = shl nuw nsw i64 %i.at, 2
+  %i.av = add nuw nsw i64 %i.au, 4                ; 3 uses
   %scevgep = getelementptr nuw i8, ptr %1, i64 %i.ak
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #12
-  %4 = icmp ugt i32 %i.as, 2
-  %5 = sub nsw i64 12, %i.au
-  %6 = select i1 %4, i64 0, i64 %5
-  %7 = getelementptr i8, ptr %i.a, i64 %i.av
-  call void @llvm.memset.p0.i64(ptr align 4 %7, i8 0, i64 %6, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.b, i8 0, i64 32, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.a, ptr noundef nonnull align 4 dereferenceable(1) %scevgep, i64 range(i64 0, 17) %i.av, i1 false)
-  %8 = icmp ugt i32 %i.as, 6
-  %9 = sub nsw i64 28, %i.au
-  %10 = select i1 %8, i64 0, i64 %9
-  %11 = getelementptr i8, ptr %i.b, i64 %i.av
-  call void @llvm.memset.p0.i64(ptr align 4 %11, i8 0, i64 %10, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.b, ptr noundef nonnull align 4 dereferenceable(1) %scevgep59, i64 range(i64 0, 17) %i.av, i1 false)
   call fastcc void @do_sm4_round(ptr noundef %i.a, ptr noundef %i.b)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep59, ptr noundef nonnull align 16 dereferenceable(1) %scevgep60, i64 range(i64 0, 17) %i.av, i1 false)
@@ -799,18 +787,14 @@ bb.c:                                             ; preds = %bb.a
   %i.ak = trunc nuw nsw i64 %indvars.iv61 to i32
   %i.al = shl i32 %i.ak, 2
   %i.am = sub i32 %i.y, %i.al
-  %i.an = add i32 %umax56, %i.am                  ; 2 uses
+  %i.an = add i32 %umax56, %i.am
   %i.ao = zext i32 %i.an to i64
-  %i.ap = shl nuw nsw i64 %i.ao, 2                ; 2 uses
-  %i.aq = add nuw nsw i64 %i.ap, 4                ; 3 uses
+  %i.ap = shl nuw nsw i64 %i.ao, 2
+  %i.aq = add nuw nsw i64 %i.ap, 4                ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #12
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.b, i8 0, i64 32, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.a, ptr noundef nonnull align 4 dereferenceable(16) %1, i64 16, i1 false)
-  %4 = icmp ugt i32 %i.an, 6
-  %5 = sub nsw i64 28, %i.ap
-  %6 = select i1 %4, i64 0, i64 %5
-  %7 = getelementptr i8, ptr %i.b, i64 %i.aq
-  call void @llvm.memset.p0.i64(ptr align 4 %7, i8 0, i64 %6, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.b, ptr noundef nonnull align 4 dereferenceable(1) %scevgep54, i64 range(i64 0, 17) %i.aq, i1 false)
   call fastcc void @do_sm4_round(ptr noundef %i.a, ptr noundef %i.b)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep54, ptr noundef nonnull align 16 dereferenceable(1) %scevgep55, i64 range(i64 0, 17) %i.aq, i1 false)

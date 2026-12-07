@@ -54,11 +54,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #12
-  %7 = icmp ugt i64 %4, 255
-  %8 = sub i64 256, %4
-  %9 = select i1 %7, i64 0, i64 %8
-  %10 = getelementptr i8, ptr %i.g, i64 %4
-  call void @llvm.memset.p0.i64(ptr align 1 %10, i8 0, i64 %9, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(256) %i.g, i8 0, i64 256, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.g, ptr nonnull align 16 %i.f, i64 %4, i1 false)
   %i.s = udiv i64 8192, %4
   %i.t = and i64 %i.s, 16368

@@ -204,7 +204,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
 define linkonce_odr void @_ZN6duckdb20BitpackingPrimitives10PackBufferIhLb0EEEvPhPT_mh(ptr noundef %0, ptr noundef %1, i64 noundef %2, i8 noundef zeroext %3) local_unnamed_addr #11 comdat align 2 !guid !513 {
 bb.a:
   %i.a = alloca [32 x i8], align 16               ; 8 uses
-  %i.b = and i64 %2, 31                           ; 4 uses
+  %i.b = and i64 %2, 31                           ; 2 uses
   %i.c = and i64 %2, -32                          ; 4 uses
   %.not22 = icmp eq i64 %i.c, 0
   br i1 %.not22, label %._crit_edge, label %.lr.ph
@@ -244,11 +244,9 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
 
 bb.c:                                             ; preds = %._crit_edge
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #26
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 %i.c
-  %5 = sub nuw nsw i64 32, %i.b
-  %i.v = getelementptr i8, ptr %i.a, i64 %i.b
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.v, i8 0, i64 %5, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 1 %4, i64 %i.b, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.a, i8 0, i64 32, i1 false)
+  %i.v = getelementptr inbounds nuw i8, ptr %1, i64 %i.c
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 1 %i.v, i64 %i.b, i1 false)
   %i.w = zext i8 %3 to i64                        ; 2 uses
   %i.x = mul i64 %i.c, %i.w
   %i.y = lshr exact i64 %i.x, 3

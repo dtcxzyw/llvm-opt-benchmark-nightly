@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %bb.e
   %i.ah = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   %i.ai = load ptr, ptr %i.ah, align 8, !noalias !11489, !nonnull !30, !align !32, !noundef !30
   %i.aj = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  %i.ak = load i64, ptr %i.aj, align 8, !noalias !11489, !noundef !30 ; 6 uses
+  %i.ak = load i64, ptr %i.aj, align 8, !noalias !11489, !noundef !30 ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !11489
   %i.al = icmp ult i64 %i.ak, 3
   br i1 %i.al, label %.loopexit35, label %bb.i
@@ -296,7 +296,7 @@ bb.s:                                             ; preds = %bb.p
   %i.bf = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %i.bg = load ptr, ptr %i.bf, align 8, !noalias !11490, !nonnull !30, !align !32, !noundef !30
   %i.bh = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  %i.bi = load i64, ptr %i.bh, align 8, !noalias !11490, !noundef !30 ; 6 uses
+  %i.bi = load i64, ptr %i.bh, align 8, !noalias !11490, !noundef !30 ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !11490
   %i.bj = load i64, ptr %i.g, align 8, !noalias !11490, !noundef !30 ; 5 uses
   %i.bk = load i64, ptr %i.i, align 8, !noalias !11490, !noundef !30 ; 3 uses
@@ -348,9 +348,7 @@ bb.x:                                             ; preds = %.loopexit35, %bb.z,
   br label %bb.x
 
 bb.y:                                             ; preds = %bb.v
-  %2 = sub nuw nsw i64 30, %i.bi
-  %3 = getelementptr i8, ptr %i.a, i64 %i.bi
-  call void @llvm.memset.p0.i64(ptr align 1 %3, i8 0, i64 %2, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(30) %i.a, i8 0, i64 30, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.a, ptr noundef nonnull readonly align 1 dereferenceable(1) %i.bg, i64 range(i64 3, 0) %i.bi, i1 false)
   %i.bv = trunc nuw nsw i64 %i.bi to i8
   %.sroa.4.1.copyload13 = load i8, ptr %i.a, align 1
@@ -367,9 +365,7 @@ bb.y:                                             ; preds = %bb.v
   br label %bb.x
 
 bb.z:                                             ; preds = %bb.i
-  %4 = sub nuw nsw i64 30, %i.ak
-  %5 = getelementptr i8, ptr %i.c, i64 %i.ak
-  call void @llvm.memset.p0.i64(ptr align 1 %5, i8 0, i64 %4, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(30) %i.c, i8 0, i64 30, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.c, ptr noundef nonnull readonly align 1 dereferenceable(1) %i.ai, i64 range(i64 3, 0) %i.ak, i1 false)
   %i.by = trunc nuw nsw i64 %i.ak to i8
   %.sroa.420.1.copyload21 = load i8, ptr %i.c, align 1

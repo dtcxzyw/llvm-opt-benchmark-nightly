@@ -52,7 +52,7 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   store i64 44, ptr %i.h, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 256
-  %i.j = load i64, ptr %i.i, align 8, !noundef !5 ; 12 uses
+  %i.j = load i64, ptr %i.i, align 8, !noundef !5 ; 9 uses
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 256
   %i.l = load i64, ptr %i.k, align 8, !noundef !5 ; 3 uses
   %i.m = add i64 %i.l, %i.j                       ; 2 uses
@@ -93,11 +93,7 @@ bb.e:                                             ; preds = %bb.b
 
 bb.f:                                             ; preds = %.thread
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !20
-  %3 = icmp ugt i64 %i.j, 254
-  %4 = sub i64 255, %i.j
-  %5 = select i1 %3, i64 0, i64 %4
-  %6 = getelementptr i8, ptr %i.b, i64 %i.j
-  call void @llvm.memset.p0.i64(ptr align 1 %6, i8 0, i64 %5, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(255) %i.b, i8 0, i64 255, i1 false), !noalias !20
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.b, ptr nonnull readonly align 8 dereferenceable(264) %1, i64 %i.j, i1 false), !noalias !21
   %i.z = getelementptr i8, ptr %1, i64 %i.j
   %i.aa = getelementptr i8, ptr %i.z, i64 -1
