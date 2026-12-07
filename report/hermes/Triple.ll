@@ -205,11 +205,10 @@ _ZNK4llvh9StringRef10startswithES0_.exit177:      ; preds = %_ZNK4llvh9StringRef
   %i.cr = phi i8 [ 0, %_ZNK4llvh9StringRef10startswithES0_.exit179 ], [ %i.cf, %_ZN4llvh9StringRef13compareMemoryEPKcS2_m.exit189 ] ; 2 uses
   %i.cs = phi i1 [ false, %_ZNK4llvh9StringRef10startswithES0_.exit179 ], [ %i.cg, %_ZN4llvh9StringRef13compareMemoryEPKcS2_m.exit189 ]
   %i.ct = phi i1 [ false, %_ZNK4llvh9StringRef10startswithES0_.exit179 ], [ %i.cq, %_ZN4llvh9StringRef13compareMemoryEPKcS2_m.exit189 ] ; 2 uses
-  %9 = zext i1 %i.ct to i8                        ; 2 uses
   %i.cu = icmp ne i32 %i.bt, 0
   %or.cond = or i1 %i.cu, %i.cs
   %i.cv = or i1 %or.cond, %i.ct
-  br i1 %i.cv, label %.thread332, label %.thread359
+  br i1 %i.cv, label %.thread332.split.loop.exit433, label %.thread359
 
 bb.n:                                             ; preds = %bb.k
   %i.cw = call fastcc noundef i32 @_ZL16parseEnvironmentN4llvh9StringRefE(ptr %.sroa.0281.0.copyload, i64 %.sroa.10.0.copyload) ; 2 uses
@@ -226,13 +225,17 @@ bb.o:                                             ; preds = %bb.k
   %.not386 = icmp eq i32 %i.cy, 0
   br i1 %.not386, label %.thread359, label %.thread332
 
-.thread332:                                       ; preds = %bb.n, %_ZNK4llvh9StringRef10startswithES0_.exit177, %.split354, %.split, %bb.o
-  %.3353 = phi i8 [ %9, %_ZNK4llvh9StringRef10startswithES0_.exit177 ], [ %.2440, %bb.o ], [ %.2440, %.split ], [ %.2440, %.split354 ], [ %.2440, %bb.n ]
-  %.3112351 = phi i8 [ %i.cr, %_ZNK4llvh9StringRef10startswithES0_.exit177 ], [ %.2111439, %bb.o ], [ %.2111439, %.split ], [ %.2111439, %.split354 ], [ %.2111439, %bb.n ]
-  %.3121349 = phi i32 [ %.2120438, %_ZNK4llvh9StringRef10startswithES0_.exit177 ], [ %i.cy, %bb.o ], [ %.2120438, %.split ], [ %.2120438, %.split354 ], [ %.2120438, %bb.n ]
-  %.3128347 = phi i32 [ %i.bt, %_ZNK4llvh9StringRef10startswithES0_.exit177 ], [ %.2127437, %bb.o ], [ %.2127437, %.split ], [ %.2127437, %.split354 ], [ %.2127437, %bb.n ]
-  %.3135345 = phi i32 [ %.2134436, %_ZNK4llvh9StringRef10startswithES0_.exit177 ], [ %.2134436, %bb.o ], [ %.2134436, %.split ], [ 0, %.split354 ], [ %i.cw, %bb.n ]
-  %.3147343 = phi i32 [ %.2146435, %_ZNK4llvh9StringRef10startswithES0_.exit177 ], [ %.2146435, %bb.o ], [ %.2146435, %.split ], [ %i.cx, %.split354 ], [ %.2146435, %bb.n ]
+.thread332.split.loop.exit433:                    ; preds = %_ZNK4llvh9StringRef10startswithES0_.exit177
+  %9 = zext i1 %i.ct to i8
+  br label %.thread332
+
+.thread332:                                       ; preds = %bb.o, %.split, %.split354, %bb.n, %.thread332.split.loop.exit433
+  %.3353 = phi i8 [ %9, %.thread332.split.loop.exit433 ], [ %.2440, %bb.n ], [ %.2440, %.split354 ], [ %.2440, %.split ], [ %.2440, %bb.o ]
+  %.3112351 = phi i8 [ %i.cr, %.thread332.split.loop.exit433 ], [ %.2111439, %bb.n ], [ %.2111439, %.split354 ], [ %.2111439, %.split ], [ %.2111439, %bb.o ]
+  %.3121349 = phi i32 [ %.2120438, %.thread332.split.loop.exit433 ], [ %i.cy, %bb.o ], [ %.2120438, %.split ], [ %.2120438, %.split354 ], [ %.2120438, %bb.n ]
+  %.3128347 = phi i32 [ %i.bt, %.thread332.split.loop.exit433 ], [ %.2127437, %bb.n ], [ %.2127437, %.split354 ], [ %.2127437, %.split ], [ %.2127437, %bb.o ]
+  %.3135345 = phi i32 [ %.2134436, %.thread332.split.loop.exit433 ], [ %.2134436, %bb.o ], [ %.2134436, %.split ], [ 0, %.split354 ], [ %i.cw, %bb.n ]
+  %.3147343 = phi i32 [ %.2146435, %.thread332.split.loop.exit433 ], [ %.2146435, %bb.o ], [ %.2146435, %.split ], [ %i.cx, %.split354 ], [ %.2146435, %bb.n ]
   %i.cz = zext i32 %.0153434 to i64               ; 2 uses
   %i.da = icmp samesign ult i64 %indvars.iv495, %i.cz
   br i1 %i.da, label %bb.p, label %bb.t
@@ -452,7 +455,7 @@ bb.w:                                             ; preds = %.lr.ph605
   %.4129 = phi i32 [ %.2127437, %bb.j ], [ %.2127437, %bb.o ], [ 0, %_ZNK4llvh9StringRef10startswithES0_.exit177 ], [ %.2127437, %.split354 ], [ %.2127437, %.split..thread359_crit_edge ] ; 2 uses
   %.4122 = phi i32 [ %.2120438, %bb.j ], [ 0, %bb.o ], [ %.2120438, %_ZNK4llvh9StringRef10startswithES0_.exit177 ], [ %.2120438, %.split354 ], [ %.2120438, %.split..thread359_crit_edge ] ; 2 uses
   %.4113 = phi i8 [ %.2111439, %bb.j ], [ %.2111439, %bb.o ], [ %i.cr, %_ZNK4llvh9StringRef10startswithES0_.exit177 ], [ %.2111439, %.split354 ], [ %.2111439, %.split..thread359_crit_edge ] ; 2 uses
-  %.4 = phi i8 [ %.2440, %bb.j ], [ %.2440, %bb.o ], [ %9, %_ZNK4llvh9StringRef10startswithES0_.exit177 ], [ %.2440, %.split354 ], [ %.2440, %.split..thread359_crit_edge ] ; 2 uses
+  %.4 = phi i8 [ %.2440, %bb.j ], [ %.2440, %bb.o ], [ 0, %_ZNK4llvh9StringRef10startswithES0_.exit177 ], [ %.2440, %.split354 ], [ %.2440, %.split..thread359_crit_edge ] ; 2 uses
   %i.fo = add i32 %.0153434, 1                    ; 3 uses
   %i.fp = zext i32 %i.fo to i64
   %.not173 = icmp eq i32 %i.fn, %i.fo

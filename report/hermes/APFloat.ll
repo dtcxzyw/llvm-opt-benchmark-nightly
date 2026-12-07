@@ -204,7 +204,7 @@ bb.cc:                                            ; preds = %bb.cb
   %i.nx = zext i32 %i.nv to i64
   %i.ny = load ptr, ptr %13, align 8, !tbaa !78
   %i.nz = getelementptr inbounds nuw i8, ptr %i.ny, i64 %i.nx
-  %i.oa = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 26 uses
+  %i.oa = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 25 uses
   %i.ob = load i32, ptr %i.oa, align 8, !tbaa !77 ; 2 uses
   %i.oc = getelementptr inbounds nuw i8, ptr %1, i64 12 ; 8 uses
   %i.od = load i32, ptr %i.oc, align 4, !tbaa !76
@@ -268,16 +268,15 @@ bb.cg:                                            ; preds = %bb.cf
   %.pre.i204 = load i32, ptr %i.oa, align 8, !tbaa !77
   br label %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit205
 
-_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit205: ; preds = %bb.cf, %bb.cg
+_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit205: ; preds = %bb.cg, %bb.cf
   %i.oy = phi i32 [ %.pre.i204, %bb.cg ], [ %i.ot, %bb.cf ]
   %i.oz = load ptr, ptr %1, align 8, !tbaa !78
   %i.pa = zext i32 %i.oy to i64
   %i.pb = getelementptr inbounds nuw i8, ptr %i.oz, i64 %i.pa
   store i8 48, ptr %i.pb, align 1
   %i.pc = load i32, ptr %i.oa, align 8, !tbaa !77
-  %i.pd = add i32 %i.pc, 1                        ; 2 uses
-  store i32 %i.pd, ptr %i.oa, align 8, !tbaa !77
-  br label %.loopexit.a
+  %i.pd = add i32 %i.pc, 1
+  br label %_ZN4llvh15SmallVectorImplIcE6appendEmRKc.exit211.a
 
 bb.ch:                                            ; preds = %.lr.ph325, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit208
   %i.pe = phi i32 [ %i.ot, %.lr.ph325 ], [ %i.pr, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit208 ] ; 2 uses
@@ -311,8 +310,8 @@ _ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit208: ; preds = %bb.ch
   %exitcond = icmp eq i32 %i.ng, %lftr.wideiv
   br i1 %exitcond, label %.loopexit.a, label %bb.ch, !llvm.loop !288
 
-.loopexit.a:                                      ; preds = %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit208, %.preheader, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit205
-  %17 = phi i32 [ %i.pd, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit205 ], [ %i.ot, %.preheader ], [ %i.pr, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit208 ] ; 4 uses
+.loopexit.a:                                      ; preds = %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit208, %.preheader
+  %17 = phi i32 [ %i.ot, %.preheader ], [ %i.pr, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit208 ] ; 4 uses
   br i1 %4, label %bb.cn, label %bb.cj
 
 bb.cj:                                            ; preds = %.loopexit.a
@@ -344,23 +343,28 @@ bb.cl:                                            ; preds = %bb.ck
   %i.qh = load ptr, ptr %1, align 8, !tbaa !78
   %i.qi = getelementptr inbounds nuw i8, ptr %i.qh, i64 %i.py
   %i.qj = icmp eq i32 %i.pu, 0
-  br i1 %i.qj, label %_ZN4llvh15SmallVectorImplIcE6appendEmRKc.exit211.a, label %bb.cm
+  br i1 %i.qj, label %_ZN4llvh15SmallVectorImplIcE6appendEmRKc.exit211, label %bb.cm
 
 bb.cm:                                            ; preds = %bb.cl, %.thread.i210
   %i.qk = phi ptr [ %i.qg, %.thread.i210 ], [ %i.qi, %bb.cl ]
   call void @llvm.memset.p0.i64(ptr align 1 %i.qk, i8 48, i64 %i.pv, i1 false)
   %.pre.i209 = load i32, ptr %i.oa, align 8, !tbaa !77
+  br label %_ZN4llvh15SmallVectorImplIcE6appendEmRKc.exit211
+
+_ZN4llvh15SmallVectorImplIcE6appendEmRKc.exit211: ; preds = %bb.cl, %bb.cm
+  %18 = phi i32 [ %17, %bb.cl ], [ %.pre.i209, %bb.cm ]
+  %19 = add i32 %18, %i.pu
   br label %_ZN4llvh15SmallVectorImplIcE6appendEmRKc.exit211.a
 
-_ZN4llvh15SmallVectorImplIcE6appendEmRKc.exit211.a: ; preds = %bb.cl, %bb.cm
-  %i.ql = phi i32 [ %17, %bb.cl ], [ %.pre.i209, %bb.cm ]
-  %18 = add i32 %i.ql, %i.pu                      ; 2 uses
-  store i32 %18, ptr %i.oa, align 8, !tbaa !77
+_ZN4llvh15SmallVectorImplIcE6appendEmRKc.exit211.a: ; preds = %_ZN4llvh15SmallVectorImplIcE6appendEmRKc.exit211, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit205
+  %i.ql = phi i32 [ %i.pd, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit205 ], [ %19, %_ZN4llvh15SmallVectorImplIcE6appendEmRKc.exit211 ] ; 2 uses
+  %.ph431 = phi i8 [ 69, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit205 ], [ 101, %_ZN4llvh15SmallVectorImplIcE6appendEmRKc.exit211 ]
+  store i32 %i.ql, ptr %i.oa, align 8, !tbaa !77
   br label %bb.cn
 
 bb.cn:                                            ; preds = %_ZN4llvh15SmallVectorImplIcE6appendEmRKc.exit211.a, %bb.cj, %.loopexit.a
-  %i.qm = phi i32 [ %18, %_ZN4llvh15SmallVectorImplIcE6appendEmRKc.exit211.a ], [ %17, %bb.cj ], [ %17, %.loopexit.a ] ; 2 uses
-  %i.qn = phi i8 [ 101, %_ZN4llvh15SmallVectorImplIcE6appendEmRKc.exit211.a ], [ 101, %bb.cj ], [ 69, %.loopexit.a ]
+  %i.qm = phi i32 [ %17, %.loopexit.a ], [ %17, %bb.cj ], [ %i.ql, %_ZN4llvh15SmallVectorImplIcE6appendEmRKc.exit211.a ] ; 2 uses
+  %i.qn = phi i8 [ 69, %.loopexit.a ], [ 101, %bb.cj ], [ %.ph431, %_ZN4llvh15SmallVectorImplIcE6appendEmRKc.exit211.a ]
   %i.qo = load i32, ptr %i.oc, align 4, !tbaa !76
   %.not.i212 = icmp ult i32 %i.qm, %i.qo
   br i1 %.not.i212, label %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit214, label %bb.co, !prof !79

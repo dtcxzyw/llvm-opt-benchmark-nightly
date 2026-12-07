@@ -202,8 +202,6 @@ bb.em:                                            ; preds = %_RNvXs8_NtNtCsf3Ta7
   %.sroa.0281.0 = load ptr, ptr %.sroa.0281.0.in, align 8, !dbg !31110, !nonnull !1315, !noundef !1315
     #dbg_value(ptr %.sroa.0281.0, !28196, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !29065)
     #dbg_value(ptr %.sroa.0281.0, !28207, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !29073)
-    #dbg_value(ptr poison, !28195, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !29065)
-    #dbg_value(ptr poison, !28206, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !29073)
     #dbg_value(ptr poison, !28242, !DIExpression(), !29079)
     #dbg_value(ptr %.sroa.0281.0, !28243, !DIExpression(), !29079)
   %i.agk = load i16, ptr %i.de, align 1, !dbg !31111
@@ -606,8 +604,6 @@ bb.fk:                                            ; preds = %_RNvXs8_NtNtCsf3Ta7
   %.sroa.0226.0 = load ptr, ptr %.sroa.0226.0.in, align 8, !dbg !31233, !nonnull !1315, !noundef !1315
     #dbg_value(ptr %.sroa.0226.0, !28196, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !29164)
     #dbg_value(ptr %.sroa.0226.0, !28207, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !29172)
-    #dbg_value(ptr poison, !28195, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !29164)
-    #dbg_value(ptr poison, !28206, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !29172)
     #dbg_value(ptr poison, !28242, !DIExpression(), !29178)
     #dbg_value(ptr %.sroa.0226.0, !28243, !DIExpression(), !29178)
   %i.aln = load i16, ptr %i.de, align 1, !dbg !31234

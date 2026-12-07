@@ -204,7 +204,7 @@ huff_decode.exit.i:                               ; preds = %scalar.ph525.prol.l
   %i.qo = phi i1 [ true, %bb.ac ], [ false, %bb.ak ], [ false, %bb.ag ], [ false, %bb.ah ], [ false, %bb.ai ], [ false, %bb.ad ], [ false, %thread-pre-split.thread.i.i ], [ true, %middle.block540 ], [ true, %scalar.ph525 ], [ true, %scalar.ph525.prol.loopexit ] ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
   %i.qp = icmp ne i32 %.sroa.0.0.i, 0             ; 5 uses
-  %i.qq = icmp ne i32 %.sroa.9.0.i, 0             ; 6 uses
+  %i.qq = icmp ne i32 %.sroa.9.0.i, 0             ; 5 uses
   %or.cond6.i = select i1 %i.qp, i1 %i.qq, i1 false
   %brmerge.i = or i1 %.not94.i, %or.cond6.i
   br i1 %brmerge.i, label %.thread.i, label %bb.al
@@ -249,12 +249,13 @@ bb.am:                                            ; preds = %bb.al
   br i1 %or.cond3.not.i, label %bb.av, label %bb.an
 
 bb.an:                                            ; preds = %bb.am, %.split.i
+  %9 = phi i1 [ true, %.split.i ], [ %i.qq, %bb.am ] ; 2 uses
   %i.rn = phi i32 [ %i.rj, %.split.i ], [ %i.rm, %bb.am ] ; 2 uses
   br i1 %i.qp, label %bb.ao, label %.preheader.i183
 
 .preheader.i183:                                  ; preds = %bb.an, %.thread.i, %huff_decode.exit.thread.i
   %i.ro = phi i32 [ %i.qt, %.thread.i ], [ %i.rn, %bb.an ], [ 0, %huff_decode.exit.thread.i ] ; 4 uses
-  %i.rp = phi i1 [ %i.qq, %.thread.i ], [ %i.qq, %bb.an ], [ %i.qn, %huff_decode.exit.thread.i ]
+  %i.rp = phi i1 [ %i.qq, %.thread.i ], [ %9, %bb.an ], [ %i.qn, %huff_decode.exit.thread.i ]
   br i1 %i.br, label %iter.check468, label %._crit_edge.i184
 
 iter.check468:                                    ; preds = %.preheader.i183
@@ -326,7 +327,7 @@ vec.epilog.scalar.ph470.preheader:                ; preds = %iter.check468, %vec
 
 bb.ao:                                            ; preds = %bb.an, %.thread.i, %huff_decode.exit.thread.i
   %i.sg = phi i32 [ %i.qt, %.thread.i ], [ %i.rn, %bb.an ], [ 0, %huff_decode.exit.thread.i ] ; 2 uses
-  %i.sh = phi i1 [ %i.qq, %.thread.i ], [ %i.qq, %bb.an ], [ %i.qn, %huff_decode.exit.thread.i ] ; 2 uses
+  %i.sh = phi i1 [ %i.qq, %.thread.i ], [ %9, %bb.an ], [ %i.qn, %huff_decode.exit.thread.i ] ; 2 uses
   %i.si = load i16, ptr %i.d, align 16, !tbaa !23
   store i16 %i.si, ptr %i.c, align 16, !tbaa !23
   br i1 %i.bq, label %.lr.ph.i120.i.preheader, label %diff_freq_decode.exit.i.thread

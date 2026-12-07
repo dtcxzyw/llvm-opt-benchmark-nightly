@@ -205,7 +205,7 @@ bb.as:                                            ; preds = %bb.y, %bb.ak, %bb.x
 
 .loopexit:                                        ; preds = %bb.as, %.thread225, %bb.aj
   %i.hm = phi i8 [ %i.fv, %bb.aj ], [ 0, %.thread225 ], [ 0, %bb.as ]
-  %.0134255 = phi i32 [ %.0134283, %bb.aj ], [ 0, %.thread225 ], [ %.4.ph, %bb.as ] ; 3 uses
+  %.0134255 = phi i32 [ %.0134283, %bb.aj ], [ 0, %.thread225 ], [ %.4.ph, %bb.as ] ; 4 uses
   %.5140 = phi i32 [ %i.ed, %bb.aj ], [ 0, %.thread225 ], [ %.4139.ph, %bb.as ]
   %i.hn = getelementptr inbounds nuw i8, ptr %0, i64 3864
   %i.ho = load i32, ptr %i.hn, align 8, !tbaa !303
@@ -256,10 +256,11 @@ bb.aw:                                            ; preds = %bb.av
   %i.ij = add nsw i32 %i.ii, -1
   tail call void @_ZN7CaDiCaL8Internal9backtrackEi(ptr noundef nonnull align 8 dereferenceable(7288) %0, i32 noundef %i.ij)
   %i.ik = getelementptr inbounds nuw i8, ptr %0, i64 952
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ik, i8 0, i64 16, i1 false)
-  br label %bb.be
+  store ptr null, ptr %i.ik, align 8, !tbaa !186
+  br label %.thread347
 
-.thread347:                                       ; preds = %bb.at, %bb.au
+.thread347:                                       ; preds = %bb.at, %bb.au, %.split
+  %.8.ph = phi i32 [ %i.ht, %.split ], [ %.0134255, %bb.au ], [ %.0134255, %bb.at ]
   store ptr null, ptr %i.dx, align 8, !tbaa !191
   br label %bb.be
 
@@ -305,9 +306,9 @@ bb.bd:                                            ; preds = %bb.ay
   tail call void @_ZN7CaDiCaL8Internal12mark_garbageEPNS_6ClauseE(ptr noundef nonnull align 8 dereferenceable(7288) %0, ptr noundef nonnull %2)
   br label %bb.bq
 
-bb.be:                                            ; preds = %.thread347, %.split, %bb.ax
-  %.8242 = phi i32 [ %i.ht, %.split ], [ %.0134255, %bb.ax ], [ %.0134255, %.thread347 ] ; 2 uses
-  %.not183 = icmp eq i32 %.8242, 0
+bb.be:                                            ; preds = %.thread347, %bb.ax
+  %.8243 = phi i32 [ %.8.ph, %.thread347 ], [ %.0134255, %bb.ax ] ; 2 uses
+  %.not183 = icmp eq i32 %.8243, 0
   br i1 %.not183, label %bb.bq, label %bb.bf
 
 bb.bf:                                            ; preds = %bb.be
@@ -349,7 +350,7 @@ bb.bg:                                            ; preds = %.lr.ph288, %_ZNSt6v
   %i.js = load ptr, ptr %i.jr, align 8
   %.not186 = icmp ne ptr %i.js, null
   %or.cond190.not250 = select i1 %.not185, i1 true, i1 %.not186
-  %i.jt = icmp eq i32 %i.jl, %.8242
+  %i.jt = icmp eq i32 %i.jl, %.8243
   %or.cond246 = or i1 %i.jt, %or.cond190.not250
   br i1 %or.cond246, label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit207, label %bb.bh
 

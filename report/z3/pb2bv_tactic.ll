@@ -205,7 +205,7 @@ bb.a:
   %7 = alloca %"struct.pb2bv_tactic::imp::monomial", align 8 ; 15 uses
   %8 = alloca %class.rational, align 8            ; 13 uses
   %9 = alloca %"struct.pb2bv_tactic::imp::monomial", align 8 ; 14 uses
-  %i.a = load ptr, ptr %1, align 8, !tbaa !304    ; 7 uses
+  %i.a = load ptr, ptr %1, align 8, !tbaa !304    ; 8 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %_ZNK6vectorIN12pb2bv_tactic3imp8monomialELb1EjE4sizeEv.exit.thread, label %_ZNK6vectorIN12pb2bv_tactic3imp8monomialELb1EjE4sizeEv.exit
 
@@ -234,9 +234,9 @@ _ZNK8rational6is_oneEv.exit:                      ; preds = %bb.b
   %i.r = load i32, ptr %i.m, align 8
   %i.s = icmp eq i32 %i.r, 1
   %i.t = select i1 %i.q, i1 %i.s, i1 false
-  br i1 %i.t, label %_ZNK6vectorIN12pb2bv_tactic3imp8monomialELb1EjE4sizeEv.exit.thread, label %_ZNK8rational6is_oneEv.exit.thread
+  br i1 %i.t, label %_ZNK6vectorIN12pb2bv_tactic3imp8monomialELb1EjE4sizeEv.exit.thread, label %.thread
 
-_ZNK8rational6is_oneEv.exit.thread:               ; preds = %bb.b, %_ZNK8rational6is_oneEv.exit
+_ZNK8rational6is_oneEv.exit.thread:               ; preds = %bb.b
   %i.u = load ptr, ptr @_ZN8rational13g_mpq_managerE, align 8, !tbaa !171 ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %i.a, i64 4
   %i.w = load i8, ptr %i.v, align 4
@@ -245,17 +245,28 @@ _ZNK8rational6is_oneEv.exit.thread:               ; preds = %bb.b, %_ZNK8rationa
   %brmerge = or i1 %.not76, %i.x
   br i1 %brmerge, label %_ZN11mpq_managerILb1EE2eqERK3mpzS3_.exit.i.i.i, label %.split.i.i.i
 
-.split.i.i.i:                                     ; preds = %_ZNK8rational6is_oneEv.exit.thread
+.thread:                                          ; preds = %_ZNK8rational6is_oneEv.exit
+  %10 = load ptr, ptr @_ZN8rational13g_mpq_managerE, align 8, !tbaa !171 ; 2 uses
+  %11 = getelementptr inbounds nuw i8, ptr %i.a, i64 4
+  %12 = load i8, ptr %11, align 4
+  %13 = and i8 %12, 1
+  %14 = icmp eq i8 %13, 0
+  br i1 %14, label %.split.i.i.i, label %_ZN11mpq_managerILb1EE2eqERK3mpzS3_.exit.i.i.i
+
+.split.i.i.i:                                     ; preds = %_ZNK8rational6is_oneEv.exit.thread, %.thread
+  %15 = phi ptr [ %i.u, %_ZNK8rational6is_oneEv.exit.thread ], [ %10, %.thread ]
   %i.y = load i32, ptr %i.a, align 8, !tbaa !132
   %i.z = icmp eq i32 %i.y, %i.j
   br i1 %i.z, label %bb.c, label %_ZNK6vectorIN12pb2bv_tactic3imp8monomialELb1EjE4sizeEv.exit.thread
 
-_ZN11mpq_managerILb1EE2eqERK3mpzS3_.exit.i.i.i:   ; preds = %_ZNK8rational6is_oneEv.exit.thread
-  %i.aa = tail call noundef i32 @_ZN11mpz_managerILb1EE11big_compareERK3mpzS3_(ptr noundef nonnull align 8 dereferenceable(728) %i.u, ptr noundef nonnull align 8 dereferenceable(32) %i.a, ptr noundef nonnull align 8 dereferenceable(32) %2)
+_ZN11mpq_managerILb1EE2eqERK3mpzS3_.exit.i.i.i:   ; preds = %_ZNK8rational6is_oneEv.exit.thread, %.thread
+  %16 = phi ptr [ %10, %.thread ], [ %i.u, %_ZNK8rational6is_oneEv.exit.thread ] ; 2 uses
+  %i.aa = tail call noundef i32 @_ZN11mpz_managerILb1EE11big_compareERK3mpzS3_(ptr noundef nonnull align 8 dereferenceable(728) %16, ptr noundef nonnull align 8 dereferenceable(32) %i.a, ptr noundef nonnull align 8 dereferenceable(32) %2)
   %i.ab = icmp eq i32 %i.aa, 0
   br i1 %i.ab, label %bb.c, label %_ZNK6vectorIN12pb2bv_tactic3imp8monomialELb1EjE4sizeEv.exit.thread
 
 bb.c:                                             ; preds = %_ZN11mpq_managerILb1EE2eqERK3mpzS3_.exit.i.i.i, %.split.i.i.i
+  %17 = phi ptr [ %16, %_ZN11mpq_managerILb1EE2eqERK3mpzS3_.exit.i.i.i ], [ %15, %.split.i.i.i ]
   %i.ac = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 8 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %i.a, i64 20
@@ -278,7 +289,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.ao, label %bb.e, label %_ZNK6vectorIN12pb2bv_tactic3imp8monomialELb1EjE4sizeEv.exit.thread
 
 _ZneRK8rationalS1_.exit:                          ; preds = %bb.c, %bb.d
-  %i.ap = tail call noundef i32 @_ZN11mpz_managerILb1EE11big_compareERK3mpzS3_(ptr noundef nonnull align 8 dereferenceable(728) %i.u, ptr noundef nonnull align 8 dereferenceable(16) %i.ac, ptr noundef nonnull align 8 dereferenceable(16) %i.ad)
+  %i.ap = tail call noundef i32 @_ZN11mpz_managerILb1EE11big_compareERK3mpzS3_(ptr noundef nonnull align 8 dereferenceable(728) %17, ptr noundef nonnull align 8 dereferenceable(16) %i.ac, ptr noundef nonnull align 8 dereferenceable(16) %i.ad)
   %i.aq = icmp eq i32 %i.ap, 0
   br i1 %i.aq, label %bb.e, label %_ZNK6vectorIN12pb2bv_tactic3imp8monomialELb1EjE4sizeEv.exit.thread
 

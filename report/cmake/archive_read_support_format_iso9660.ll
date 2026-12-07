@@ -204,7 +204,7 @@ define internal fastcc noundef ptr @parse_file_info(ptr noundef %0, ptr noundef 
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 2072
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !43
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !45   ; 12 uses
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !45   ; 13 uses
   %.not = icmp eq i64 %3, 0
   br i1 %.not, label %.thread, label %bb.b
 
@@ -280,7 +280,7 @@ bb.i:                                             ; preds = %bb.h
   %i.ag = phi i64 [ %.pre, %..thread245_crit_edge ], [ %i.v, %bb.f ]
   %i.ah = sext i32 %i.l to i64
   %i.ai = mul i64 %i.ag, %i.ah                    ; 2 uses
-  %.not217261 = icmp eq ptr %1, null              ; 4 uses
+  %.not217261 = icmp eq ptr %1, null              ; 5 uses
   br i1 %.not217261, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %.thread245, %bb.k
@@ -551,25 +551,28 @@ bb.an:                                            ; preds = %bb.ai
   %i.em = getelementptr inbounds nuw i8, ptr %i.ao, i64 160
   store i32 1, ptr %i.em, align 8, !tbaa !71
   %brmerge = or i1 %.not217261, %.not221
-  br i1 %brmerge, label %bb.ap, label %bb.ao
+  br i1 %brmerge, label %bb.ao, label %bb.ap
 
 bb.ao:                                            ; preds = %.thread251
-  %i.en = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
-  %4 = load i32, ptr %i.en, align 8, !tbaa !95
-  %5 = add nsw i32 %4, 1
-  store i32 %5, ptr %i.en, align 8, !tbaa !95
-  br label %bb.ap
+  %i.en = getelementptr inbounds nuw i8, ptr %i.c, i64 40
+  %4 = load i8, ptr %i.en, align 8, !tbaa !55
+  %.not228 = icmp eq i8 %4, 0
+  br i1 %.not228, label %bb.bs, label %bb.aq
 
-bb.ap:                                            ; preds = %.thread251, %bb.ao
+bb.ap:                                            ; preds = %.thread251
+  %5 = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
+  %6 = load i32, ptr %5, align 8, !tbaa !95
+  %7 = add nsw i32 %6, 1
+  store i32 %7, ptr %5, align 8, !tbaa !95
   %i.eo = getelementptr inbounds nuw i8, ptr %i.c, i64 40
   %i.ep = load i8, ptr %i.eo, align 8, !tbaa !55
   %.not228.a = icmp eq i8 %i.ep, 0
-  br i1 %.not228.a, label %bb.bs, label %bb.aq
+  br i1 %.not228.a, label %bb.bs, label %bb.ar
 
-bb.aq:                                            ; preds = %bb.ap
+bb.aq:                                            ; preds = %bb.ao
   br i1 %.not217261, label %.thread253, label %bb.ar
 
-bb.ar:                                            ; preds = %bb.aq
+bb.ar:                                            ; preds = %bb.ap, %bb.aq
   %i.eq = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.er = load ptr, ptr %i.eq, align 8, !tbaa !102
   %i.es = icmp ne ptr %i.er, null
@@ -683,7 +686,7 @@ bb.bi:                                            ; preds = %bb.bh, %bb.bg
   %i.fw = getelementptr inbounds nuw i8, ptr %i.ao, i64 80
   %i.fx = load i64, ptr %i.fw, align 8, !tbaa !116 ; 3 uses
   %.not235 = icmp eq i64 %i.fx, 0
-  br i1 %.not235, label %bb.bs, label %bb.bj
+  br i1 %.not235, label %bb.bs, label %8
 
 .critedge.thread:                                 ; preds = %.thread253
   %i.fy = getelementptr inbounds nuw i8, ptr %i.ao, i64 80
@@ -691,13 +694,16 @@ bb.bi:                                            ; preds = %bb.bh, %bb.bg
   %.not235282 = icmp eq i64 %i.fz, 0
   br i1 %.not235282, label %bb.bs, label %.thread283
 
-bb.bj:                                            ; preds = %.critedge
+8:                                                ; preds = %.critedge
+  br i1 %.not217261, label %.thread283, label %bb.bj
+
+bb.bj:                                            ; preds = %8
   %i.ga = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.gb = load ptr, ptr %i.ga, align 8, !tbaa !102
   %i.gc = icmp eq ptr %i.gb, null
   br i1 %i.gc, label %.thread283, label %bb.bk
 
-.thread283:                                       ; preds = %.critedge.thread, %bb.bj
+.thread283:                                       ; preds = %.critedge.thread, %bb.bj, %8
   tail call void (ptr, i32, ptr, ...) @archive_set_error(ptr noundef %0, i32 noundef -1, ptr noundef nonnull @.str.34) #17
   br label %.thread258
 
@@ -745,7 +751,7 @@ bb.br:                                            ; preds = %bb.bq
   tail call void (ptr, i32, ptr, ...) @archive_set_error(ptr noundef %0, i32 noundef -1, ptr noundef nonnull @.str.34) #17
   br label %.thread258
 
-bb.bs:                                            ; preds = %.critedge.thread, %bb.bq, %.critedge, %bb.ap
+bb.bs:                                            ; preds = %.critedge.thread, %bb.bq, %bb.ap, %.critedge, %bb.ao
   %i.go = getelementptr inbounds nuw i8, ptr %i.c, i64 104 ; 2 uses
   %i.gp = load ptr, ptr %i.go, align 8, !tbaa !98
   store ptr %i.gp, ptr %i.ao, align 8, !tbaa !99

@@ -205,7 +205,7 @@ bb.bv:                                            ; preds = %bb.bt
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !33561
   %i.hi = load ptr, ptr %9, align 8, !alias.scope !33560, !nonnull !64, !align !65, !noundef !64 ; 2 uses
   invoke void @"_ZN68_$LT$rhai..types..dynamic..Dynamic$u20$as$u20$core..clone..Clone$GT$5clone17h1b28c043977b7655E"(ptr noalias noundef nonnull sret([16 x i8]) align 8 captures(address) dereferenceable(16) %i.a, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(16) %i.hi)
-          to label %.noexc unwind label %.thread240, !noalias !33561
+          to label %.noexc unwind label %15, !noalias !33561
 
 .noexc:                                           ; preds = %bb.bv
   invoke fastcc void @"_ZN4core3ptr48drop_in_place$LT$rhai..types..dynamic..Union$GT$17h49c4795ab223165bE"(ptr noalias noundef nonnull readonly align 8 dereferenceable(24) %i.f)
@@ -217,20 +217,15 @@ bb.bw:                                            ; preds = %.noexc
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.f, ptr noundef nonnull align 8 dereferenceable(16) %i.a, i64 16, i1 false), !noalias !33560
   br label %.body
 
-.body:                                            ; preds = %.thread240, %bb.bw, %bb.cg
-  %.pn = phi { ptr, i32 } [ %i.hj, %bb.bw ], [ %i.hq, %bb.cg ], [ %15, %.thread240 ]
+.body:                                            ; preds = %15, %bb.bw, %bb.cg
+  %.pn = phi { ptr, i32 } [ %16, %15 ], [ %i.hq, %bb.cg ], [ %i.hj, %bb.bw ]
   invoke fastcc void @"_ZN4core3ptr48drop_in_place$LT$rhai..func..call..ArgBackup$GT$17h9ffa0fd5981207a7E"(ptr noalias noundef align 8 dereferenceable(24) %i.f) #72
           to label %.body162 unwind label %bb.ch
 
 bb.bx:                                            ; preds = %bb.bt
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   invoke void @"_ZN4rhai4func6script38_$LT$impl$u20$rhai..engine..Engine$GT$14call_script_fn17h2403d45b7fef7d66E"(ptr noalias noundef nonnull sret([16 x i8]) align 8 captures(address) dereferenceable(16) %i.g, ptr noundef nonnull align 8 %1, ptr noalias noundef nonnull align 8 dereferenceable(88) %2, ptr noalias noundef nonnull align 8 dereferenceable(200) %3, ptr noalias noundef nonnull align 8 dereferenceable(24) %.sroa.025.0, ptr noalias noundef align 8 dereferenceable_or_null(16) null, ptr noalias readonly align 8 captures(address, read_provenance) poison, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(216) %i.gu, ptr noalias noundef nonnull align 8 %9, i64 noundef %10, i1 noundef zeroext true, i16 noundef %13, i16 noundef %14)
-          to label %bb.bz unwind label %.thread240
-
-.thread240:                                       ; preds = %bb.cd, %bb.bv, %bb.bx
-  %15 = landingpad { ptr, i32 }
-          cleanup
-  br label %.body
+          to label %bb.bz unwind label %15
 
 bb.by:                                            ; preds = %.noexc
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.f, ptr noundef nonnull align 8 dereferenceable(16) %i.a, i64 16, i1 false), !noalias !33560
@@ -245,6 +240,11 @@ bb.by:                                            ; preds = %.noexc
   store ptr %i.f, ptr %.sroa.539.0..sroa_idx, align 8
   invoke void @"_ZN4rhai4func6script38_$LT$impl$u20$rhai..engine..Engine$GT$14call_script_fn17h2403d45b7fef7d66E"(ptr noalias noundef nonnull sret([16 x i8]) align 8 captures(address) dereferenceable(16) %i.g, ptr noundef nonnull align 8 %1, ptr noalias noundef nonnull align 8 dereferenceable(88) %2, ptr noalias noundef nonnull align 8 dereferenceable(200) %3, ptr noalias noundef nonnull align 8 dereferenceable(24) %.sroa.025.0, ptr noalias noundef align 8 dereferenceable_or_null(16) null, ptr noalias readonly align 8 captures(address, read_provenance) poison, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(216) %i.gu, ptr noalias noundef nonnull align 8 %9, i64 noundef %10, i1 noundef zeroext true, i16 noundef %13, i16 noundef %14)
           to label %"_ZN76_$LT$rhai..defer..Deferred$LT$T$C$R$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h339ae2ebc2b06380E.exit.i" unwind label %bb.cg
+
+15:                                               ; preds = %bb.cd, %bb.bv, %bb.bx
+  %16 = landingpad { ptr, i32 }
+          cleanup
+  br label %.body
 
 bb.bz:                                            ; preds = %bb.bx
   %.pr = load ptr, ptr %i.hh, align 8, !alias.scope !33562
@@ -287,7 +287,7 @@ bb.cc:                                            ; preds = %bb.cb
 
 bb.cd:                                            ; preds = %"_ZN76_$LT$rhai..defer..Deferred$LT$T$C$R$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h339ae2ebc2b06380E.exit.i"
   invoke void @_ZN4core6option13unwrap_failed17h13b3e6f702cb1c04E(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @697) #70
-          to label %.noexc275 unwind label %.thread240, !noalias !33569
+          to label %.noexc275 unwind label %15, !noalias !33569
 
 .noexc275:                                        ; preds = %bb.cd
   unreachable
@@ -690,8 +690,10 @@ bb.x:                                             ; preds = %bb.u
 
 bb.y:                                             ; preds = %bb.q, %bb.q
   call void @llvm.lifetime.start.p0(ptr nonnull %i.az)
+  %.old = icmp ne i64 %9, 0
+  %or.cond558 = and i1 %10, %.old
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.az, i8 0, i64 24, i1 false)
-  br i1 %10, label %bb.ac, label %bb.ae
+  br i1 %or.cond558, label %bb.af, label %bb.ae
 
 bb.z:                                             ; preds = %bb.q
   call void @llvm.lifetime.start.p0(ptr nonnull %i.az)
@@ -716,16 +718,17 @@ bb.aa:                                            ; preds = %bb.q
 
 bb.ab:                                            ; preds = %bb.q
   call void @llvm.lifetime.start.p0(ptr nonnull %i.az)
+  %14 = icmp ne i64 %9, 0
+  %or.cond557 = and i1 %10, %14
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.az, i8 0, i64 24, i1 false)
-  br i1 %10, label %bb.ac, label %bb.ae
+  br i1 %or.cond557, label %bb.af, label %bb.ae
 
-bb.ac:                                            ; preds = %bb.ab, %bb.ad, %bb.y
-  %.sroa.012.1 = phi i8 [ 0, %bb.y ], [ %i.dm, %bb.ad ], [ 0, %bb.ab ] ; 2 uses
+bb.ac:                                            ; preds = %bb.ad
   %.not557 = icmp eq i64 %9, 0
   br i1 %.not557, label %bb.ae, label %bb.af
 
 bb.ad:                                            ; preds = %bb.aa
-  %i.dm = zext i1 %i.dl to i8                     ; 2 uses
+  %i.dm = zext i1 %i.dl to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.az)
   %.not = xor i1 %10, true
   %or.cond = or i1 %i.dl, %.not
@@ -734,7 +737,7 @@ bb.ad:                                            ; preds = %bb.aa
 
 bb.ae:                                            ; preds = %_ZN4rhai4func4call9ArgBackup24change_first_arg_to_copy17h2583341541bf8fd3E.exit, %bb.y, %bb.ab, %bb.ad, %bb.z, %bb.ac
   %.sroa.017.0.shrunk = phi i1 [ false, %bb.ac ], [ true, %_ZN4rhai4func4call9ArgBackup24change_first_arg_to_copy17h2583341541bf8fd3E.exit ], [ false, %bb.z ], [ false, %bb.ad ], [ false, %bb.ab ], [ false, %bb.y ]
-  %.sroa.012.2 = phi i8 [ %.sroa.012.1, %bb.ac ], [ %.sroa.012.1, %_ZN4rhai4func4call9ArgBackup24change_first_arg_to_copy17h2583341541bf8fd3E.exit ], [ 1, %bb.z ], [ %i.dm, %bb.ad ], [ 0, %bb.ab ], [ 0, %bb.y ]
+  %.sroa.012.2 = phi i8 [ 0, %bb.ac ], [ 0, %_ZN4rhai4func4call9ArgBackup24change_first_arg_to_copy17h2583341541bf8fd3E.exit ], [ 1, %bb.z ], [ %i.dm, %bb.ad ], [ 0, %bb.ab ], [ 0, %bb.y ]
   %i.dn = load i8, ptr %i.cd, align 8, !range !73, !noundef !64 ; 3 uses
   switch i8 %i.dn, label %default.unreachable591 [
     i8 0, label %.split
@@ -744,7 +747,7 @@ bb.ae:                                            ; preds = %_ZN4rhai4func4call9
     i8 4, label %bb.ao
   ]
 
-bb.af:                                            ; preds = %bb.ac
+bb.af:                                            ; preds = %bb.y, %bb.ab, %bb.ac
   call void @llvm.experimental.noalias.scope.decl(metadata !35131)
   call void @llvm.experimental.noalias.scope.decl(metadata !35132)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !35133
@@ -1147,19 +1150,21 @@ bb.ad:                                            ; preds = %.noexc164
   br label %.loopexit353
 
 .loopexit353:                                     ; preds = %.loopexit353.loopexit, %"_ZN94_$LT$core..slice..iter..IterMut$LT$T$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h5360ad522e626bd3E.exit.thread"
-  %.val142 = phi i64 [ %i.du, %"_ZN94_$LT$core..slice..iter..IterMut$LT$T$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h5360ad522e626bd3E.exit.thread" ], [ %.val142.pre, %.loopexit353.loopexit ] ; 3 uses
-  %i.en = phi i64 [ %i.dw, %"_ZN94_$LT$core..slice..iter..IterMut$LT$T$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h5360ad522e626bd3E.exit.thread" ], [ %.val.pre, %.loopexit353.loopexit ] ; 2 uses
+  %.val142 = phi i64 [ %i.du, %"_ZN94_$LT$core..slice..iter..IterMut$LT$T$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h5360ad522e626bd3E.exit.thread" ], [ %.val142.pre, %.loopexit353.loopexit ] ; 4 uses
+  %i.en = phi i64 [ %i.dw, %"_ZN94_$LT$core..slice..iter..IterMut$LT$T$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h5360ad522e626bd3E.exit.thread" ], [ %.val.pre, %.loopexit353.loopexit ] ; 3 uses
   %.sroa.3.0.i162 = phi i64 [ undef, %"_ZN94_$LT$core..slice..iter..IterMut$LT$T$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h5360ad522e626bd3E.exit.thread" ], [ %i.em, %.loopexit353.loopexit ]
   %.sroa.0.0.i163 = phi i1 [ false, %"_ZN94_$LT$core..slice..iter..IterMut$LT$T$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h5360ad522e626bd3E.exit.thread" ], [ %.sroa.0.0.i163.ph, %.loopexit353.loopexit ]
   %i.eo = icmp ugt i64 %.val142, 8                ; 2 uses
   %.sink10.i.i.i165 = select i1 %i.eo, i64 %i.en, i64 %.val142 ; 3 uses
-  %.not423 = icmp eq i64 %.sink10.i.i.i165, 0
-  %.not655 = icmp eq i64 %.sink10.i.i.i165, 1
-  %or.cond.not424656 = and i1 %.not655, %3
-  %or.cond = or i1 %.not423, %or.cond.not424656
-  br i1 %or.cond, label %._crit_edge.a, label %.lr.ph659
+  %.not655 = icmp eq i64 %.sink10.i.i.i165, 0
+  br i1 %.not655, label %._crit_edge, label %.lr.ph.preheader
 
-.lr.ph659:                                        ; preds = %.loopexit353
+.lr.ph.preheader:                                 ; preds = %.loopexit353
+  %.not674 = icmp eq i64 %.sink10.i.i.i165, 1
+  %or.cond.not424675 = and i1 %.not674, %3
+  br i1 %or.cond.not424675, label %._crit_edge.a, label %.lr.ph659
+
+.lr.ph659:                                        ; preds = %.lr.ph.preheader
   %i.ep = add i64 %.sink10.i.i.i165, %.sroa.3.0.i162
   %.sroa.02.0.i = select i1 %.sroa.0.0.i163, i64 %i.ep, i64 0
   br label %bb.ae
@@ -1170,10 +1175,15 @@ bb.ad:                                            ; preds = %.noexc164
   %or.cond.not424 = and i1 %.not, %3
   br i1 %or.cond.not424, label %._crit_edge.a, label %bb.ae
 
-._crit_edge.a:                                    ; preds = %.lr.ph, %bb.al, %.loopexit353
-  %i.er = phi i64 [ %i.en, %.loopexit353 ], [ %i.fk, %bb.al ], [ %i.fk, %.lr.ph ] ; 2 uses
-  %i.es = phi i64 [ %.val142, %.loopexit353 ], [ %i.fi, %bb.al ], [ %i.fi, %.lr.ph ] ; 2 uses
-  br i1 %3, label %.preheader, label %.preheader343
+._crit_edge:                                      ; preds = %bb.al, %.loopexit353
+  %6 = phi i64 [ %i.en, %.loopexit353 ], [ %i.fk, %bb.al ] ; 2 uses
+  %7 = phi i64 [ %.val142, %.loopexit353 ], [ %i.fi, %bb.al ] ; 2 uses
+  br i1 %3, label %._crit_edge.a, label %.preheader343
+
+._crit_edge.a:                                    ; preds = %.lr.ph, %.lr.ph.preheader, %._crit_edge
+  %i.er = phi i64 [ %6, %._crit_edge ], [ %i.en, %.lr.ph.preheader ], [ %i.fk, %.lr.ph ]
+  %i.es = phi i64 [ %7, %._crit_edge ], [ %.val142, %.lr.ph.preheader ], [ %i.fi, %.lr.ph ]
+  br label %.preheader
 
 bb.ae:                                            ; preds = %.lr.ph659, %.lr.ph
   %.sroa.013.0418658 = phi i64 [ %.sroa.02.0.i, %.lr.ph659 ], [ %.sroa.013.1, %.lr.ph ] ; 4 uses
@@ -1240,7 +1250,7 @@ bb.al:                                            ; preds = %bb.ap, %bb.an, %bb.
   %i.fk = load i64, ptr %i.w, align 8, !alias.scope !54902 ; 3 uses
   %.sink10.i167 = select i1 %i.fj, i64 %i.fk, i64 %i.fi ; 2 uses
   %i.fl = icmp ult i64 %.sroa.05.1, %.sink10.i167
-  br i1 %i.fl, label %.lr.ph, label %._crit_edge.a
+  br i1 %i.fl, label %.lr.ph, label %._crit_edge
 
 bb.am:                                            ; preds = %bb.ak
   %i.fm = load ptr, ptr %1, align 8, !alias.scope !54907, !nonnull !64
@@ -1280,9 +1290,9 @@ bb.ap:                                            ; preds = %bb.ao
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l)
   br label %bb.al
 
-.preheader343:                                    ; preds = %._crit_edge.a, %.backedge347
-  %i.ga = phi i64 [ %.pre504, %.backedge347 ], [ %i.er, %._crit_edge.a ]
-  %i.gb = phi i64 [ %.pre503, %.backedge347 ], [ %i.es, %._crit_edge.a ] ; 2 uses
+.preheader343:                                    ; preds = %._crit_edge, %.backedge347
+  %i.ga = phi i64 [ %.pre504, %.backedge347 ], [ %6, %._crit_edge ]
+  %i.gb = phi i64 [ %.pre503, %.backedge347 ], [ %7, %._crit_edge ] ; 2 uses
   %i.gc = icmp ugt i64 %i.gb, 8                   ; 2 uses
   %i.gd = load ptr, ptr %1, align 8, !alias.scope !54911, !nonnull !64
   %.sink11.i.i179 = select i1 %i.gc, ptr %i.gd, ptr %1 ; 2 uses

@@ -202,7 +202,7 @@ bb.cg:                                            ; preds = %bb.cf
 
 bb.ch:                                            ; preds = %bb.cg, %bb.cf
   %.3154 = phi i8 [ %i.nl, %bb.cf ], [ 0, %bb.cg ] ; 3 uses
-  %.083.shrunk = phi i1 [ %i.nm, %bb.cf ], [ false, %bb.cg ] ; 3 uses
+  %.083.shrunk = phi i1 [ %i.nm, %bb.cf ], [ false, %bb.cg ] ; 2 uses
   %i.np = getelementptr inbounds nuw i8, ptr %0, i64 140
   %i.nq = load i32, ptr %i.np, align 4, !tbaa !323 ; 2 uses
   %i.nr = icmp sgt i32 %i.nq, 0
@@ -219,24 +219,24 @@ bb.cj:                                            ; preds = %bb.ci
   %i.nu = getelementptr inbounds nuw i8, ptr %0, i64 223
   %i.nv = load i8, ptr %i.nu, align 1, !tbaa !128, !range !96, !noundef !97
   %i.nw = trunc nuw i8 %i.nv to i1
-  br i1 %i.nw, label %bb.cn, label %bb.ck
+  br i1 %i.nw, label %bb.ed, label %bb.ck
 
 bb.ck:                                            ; preds = %bb.cj
   %i.nx = load i8, ptr %i.ix, align 4, !tbaa !99, !range !96, !noundef !97
   %i.ny = trunc nuw i8 %i.nx to i1
-  br i1 %i.ny, label %bb.cn, label %bb.cl
+  br i1 %i.ny, label %bb.ed, label %bb.cl
 
 bb.cl:                                            ; preds = %bb.ck
   %i.nz = getelementptr inbounds nuw i8, ptr %0, i64 164
   %i.oa = load i32, ptr %i.nz, align 4, !tbaa !93
   %.not174 = icmp slt i32 %i.oa, %i.nq
-  br i1 %.not174, label %bb.cn, label %bb.cm
+  br i1 %.not174, label %bb.ed, label %bb.cm
 
 bb.cm:                                            ; preds = %bb.cl
   invoke void @_ZN5Ipopt22BacktrackingLineSearch13StartWatchDogEv(ptr noundef nonnull align 8 dereferenceable(264) %0)
-          to label %bb.cn unwind label %bb.ic
+          to label %bb.ed unwind label %bb.ic
 
-bb.cn:                                            ; preds = %bb.cm, %bb.cl, %bb.ck, %bb.cj, %bb.ci, %bb.ch
+bb.cn:                                            ; preds = %bb.ci, %bb.ch
   br i1 %.083.shrunk, label %bb.co, label %bb.ed
 
 bb.co:                                            ; preds = %bb.cn
@@ -639,12 +639,13 @@ bb.ec:                                            ; preds = %_ZN5Ipopt8SmartPtrI
   store i8 0, ptr %i.we, align 8, !tbaa !77
   br label %bb.ee
 
-bb.ed:                                            ; preds = %bb.cn
+bb.ed:                                            ; preds = %bb.cj, %bb.ck, %bb.cl, %bb.cm, %bb.cn
   %i.xh = getelementptr inbounds nuw i8, ptr %0, i64 232
   store i8 0, ptr %i.xh, align 8, !tbaa !77
   br label %bb.ee
 
 bb.ee:                                            ; preds = %bb.dv, %bb.ec, %bb.ed
+  %.086 = phi i1 [ false, %bb.ed ], [ true, %bb.ec ], [ true, %bb.dv ]
   %.285 = phi i1 [ false, %bb.ed ], [ %.184571, %bb.ec ], [ %.184571, %bb.dv ] ; 2 uses
   %i.xi = trunc nuw i8 %.3154 to i1
   %or.cond7 = or i1 %.285, %i.xi
@@ -873,7 +874,7 @@ bb.ez:                                            ; preds = %_ZNSt7__cxx1112basi
   br i1 %.lcssa, label %bb.ht, label %.thread583
 
 bb.fa:                                            ; preds = %bb.ee
-  br i1 %.083.shrunk, label %bb.ht, label %.thread583
+  br i1 %.086, label %bb.ht, label %.thread583
 
 .thread583:                                       ; preds = %.split811, %.split810, %bb.eg, %bb.fa
   %i.zk = getelementptr inbounds nuw i8, ptr %0, i64 221
