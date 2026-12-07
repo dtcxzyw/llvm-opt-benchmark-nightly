@@ -2,8 +2,8 @@ Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchm
 inline.NumInlined: 579
 inline.NumDeleted: 38
 loop-unroll.NumCompletelyUnrolled: 16
-loop-unroll.NumRuntimeUnrolled: 6
-loop-unroll.NumUnrolled: 23
+loop-unroll.NumRuntimeUnrolled: 8
+loop-unroll.NumUnrolled: 25
 begin_hunk_0_@ZSTD_decodeLiteralsBlock:bb.a
   %i.fp = add nuw nsw i64 %i.fo, 32
   %i.fq = icmp ugt i64 %i.fp, %2
@@ -205,10 +205,10 @@ bb.b:                                             ; preds = %bb.a
   br label %ZSTD_buildFSETable_body_default.exit
 
 bb.c:                                             ; preds = %bb.a
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 9 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 13 uses
   %i.b = add i32 %2, 1                            ; 3 uses
   %i.c = shl nuw i32 1, %5                        ; 8 uses
-  %i.d = getelementptr inbounds nuw i8, ptr %6, i64 106 ; 2 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %6, i64 106 ; 4 uses
   %i.e = add i32 %i.c, -1                         ; 7 uses
   %.not.i = icmp eq i32 %i.b, 0
   br i1 %.not.i, label %.thread.i, label %.lr.ph.i
@@ -347,10 +347,18 @@ bb.l:                                             ; preds = %.epil.preheader
   %i.ap = lshr i32 %i.c, 3
   %i.aq = add nuw nsw i32 %i.ap, 3
   %i.ar = add nuw nsw i32 %i.aq, %i.ao
-  %i.as = zext nneg i32 %i.e to i64               ; 3 uses
-  %i.at = zext nneg i32 %i.ar to i64              ; 2 uses
-  %i.au = zext i32 %i.c to i64                    ; 2 uses
-  %i.av = shl nuw nsw i64 %i.at, 1
+  %i.as = zext nneg i32 %i.e to i64               ; 7 uses
+  %i.at = zext nneg i32 %i.ar to i64              ; 4 uses
+  %i.au = zext i32 %i.c to i64                    ; 3 uses
+  %i.av = shl nuw nsw i64 %i.at, 1                ; 2 uses
+  %9 = add nsw i64 %i.au, -1                      ; 2 uses
+  %10 = lshr i64 %9, 1                            ; 2 uses
+  %11 = add nuw nsw i64 %10, 1                    ; 2 uses
+  %12 = icmp eq i64 %10, 0
+  br i1 %12, label %.loopexit.i.a, label %.preheader7.i.new
+
+.preheader7.i.new:                                ; preds = %.preheader7.i
+  %unroll_iter37 = and i64 %11, 9223372036854775806
   br label %.preheader.i
 
 .lr.ph31.i:                                       ; preds = %._crit_edge.i, %._crit_edge26.i
@@ -417,29 +425,48 @@ middle.block:                                     ; preds = %vector.body
   %exitcond53.not.i = icmp eq i64 %indvars.iv.next50.i, %wide.trip.count.i
   br i1 %exitcond53.not.i, label %.preheader7.i, label %.lr.ph31.i, !llvm.loop !1
 
-.preheader.i:                                     ; preds = %.preheader.i, %.preheader7.i
-  %.0116.i34.i.a = phi i64 [ 0, %.preheader7.i ], [ %i.cg, %.preheader.i ] ; 2 uses
-  %.0117.i33.i = phi i64 [ 0, %.preheader7.i ], [ %i.cf, %.preheader.i ] ; 3 uses
-  %i.br = getelementptr inbounds nuw i8, ptr %i.d, i64 %.0116.i34.i.a ; 2 uses
-  %i.bs = and i64 %.0117.i33.i, %i.as
-  %i.bt = load i8, ptr %i.br, align 1, !tbaa !36
+.preheader.i:                                     ; preds = %.preheader.i, %.preheader7.i.new
+  %.0116.i34.i = phi i64 [ 0, %.preheader7.i.new ], [ %28, %.preheader.i ] ; 3 uses
+  %.0116.i34.i.a = phi i64 [ 0, %.preheader7.i.new ], [ %i.cf, %.preheader.i ] ; 3 uses
+  %.0117.i33.i = phi i64 [ 0, %.preheader7.i.new ], [ %i.cg, %.preheader.i ]
+  %13 = getelementptr inbounds nuw i8, ptr %i.d, i64 %.0116.i34.i ; 2 uses
+  %14 = and i64 %.0116.i34.i.a, %i.as
+  %15 = load i8, ptr %13, align 1, !tbaa !36
+  %16 = zext i8 %15 to i32
+  %17 = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %14
+  %18 = getelementptr inbounds nuw i8, ptr %17, i64 4
+  store i32 %16, ptr %18, align 4, !tbaa !61
+  %19 = add nuw nsw i64 %.0116.i34.i.a, %i.at
+  %20 = and i64 %19, %i.as
+  %21 = getelementptr inbounds nuw i8, ptr %13, i64 1
+  %22 = load i8, ptr %21, align 1, !tbaa !36
+  %23 = zext i8 %22 to i32
+  %24 = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %20
+  %i.br = getelementptr inbounds nuw i8, ptr %24, i64 4
+  store i32 %23, ptr %i.br, align 4, !tbaa !61
+  %25 = add nuw nsw i64 %.0116.i34.i.a, %i.av
+  %i.bs = and i64 %25, %i.as                      ; 3 uses
+  %26 = getelementptr inbounds nuw i8, ptr %i.d, i64 %.0116.i34.i ; 2 uses
+  %27 = getelementptr inbounds nuw i8, ptr %26, i64 2
+  %i.bt = load i8, ptr %27, align 1, !tbaa !36
   %i.bu = zext i8 %i.bt to i32
   %i.bv = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %i.bs
   %i.bw = getelementptr inbounds nuw i8, ptr %i.bv, i64 4
   store i32 %i.bu, ptr %i.bw, align 4, !tbaa !61
-  %i.bx = add nuw nsw i64 %.0117.i33.i, %i.at
+  %i.bx = add nuw nsw i64 %i.bs, %i.at
   %i.by = and i64 %i.bx, %i.as
-  %i.bz = getelementptr inbounds nuw i8, ptr %i.br, i64 1
+  %i.bz = getelementptr inbounds nuw i8, ptr %26, i64 3
   %i.ca = load i8, ptr %i.bz, align 1, !tbaa !36
   %i.cb = zext i8 %i.ca to i32
   %i.cc = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %i.by
   %i.cd = getelementptr inbounds nuw i8, ptr %i.cc, i64 4
   store i32 %i.cb, ptr %i.cd, align 4, !tbaa !61
-  %i.ce = add nuw nsw i64 %.0117.i33.i, %i.av
-  %i.cf = and i64 %i.ce, %i.as
-  %i.cg = add nuw nsw i64 %.0116.i34.i.a, 2       ; 2 uses
-  %9 = icmp samesign ult i64 %i.cg, %i.au
-  br i1 %9, label %.preheader.i, label %.loopexit.i.a, !llvm.loop !2
+  %i.ce = add nuw nsw i64 %i.bs, %i.av
+  %i.cf = and i64 %i.ce, %i.as                    ; 2 uses
+  %28 = add nuw nsw i64 %.0116.i34.i, 4           ; 2 uses
+  %i.cg = add nuw nsw i64 %.0117.i33.i, 2         ; 2 uses
+  %niter38.ncmp.1.not = icmp eq i64 %i.cg, %unroll_iter37
+  br i1 %niter38.ncmp.1.not, label %.loopexit.i.loopexit.unr-lcssa, label %.preheader.i, !llvm.loop !2
 
 bb.m:                                             ; preds = %._crit_edge.i
   %i.ch = lshr i32 %i.c, 3
@@ -531,14 +558,41 @@ bb.r:                                             ; preds = %bb.r, %.lr.ph16.i.e
 
 .loopexit.i.loopexit17:                           ; preds = %._crit_edge17.i
   %.pre = zext i32 %i.c to i64
-  br label %.loopexit.i.a
+  br label %.loopexit.i
 
-.loopexit.i.a:                                    ; preds = %.preheader.i, %.loopexit.i.loopexit17
-  %wide.trip.count57.i.pre-phi.a = phi i64 [ %.pre, %.loopexit.i.loopexit17 ], [ %i.au, %.preheader.i ]
+.loopexit.i.loopexit.unr-lcssa:                   ; preds = %.preheader.i
+  %29 = and i64 %9, 2
+  %lcmp.mod35.not.not = icmp eq i64 %29, 0
+  br i1 %lcmp.mod35.not.not, label %.loopexit.i.a, label %.loopexit.i
+
+.loopexit.i.a:                                    ; preds = %.loopexit.i.loopexit.unr-lcssa, %.preheader7.i
+  %.0116.i34.i.epil.init = phi i64 [ 0, %.preheader7.i ], [ %28, %.loopexit.i.loopexit.unr-lcssa ]
+  %wide.trip.count57.i.pre-phi.a = phi i64 [ 0, %.preheader7.i ], [ %i.cf, %.loopexit.i.loopexit.unr-lcssa ] ; 2 uses
+  %lcmp.mod36 = trunc i64 %11 to i1
+  tail call void @llvm.assume(i1 %lcmp.mod36)
+  %30 = getelementptr inbounds nuw i8, ptr %i.d, i64 %.0116.i34.i.epil.init ; 2 uses
+  %31 = and i64 %wide.trip.count57.i.pre-phi.a, %i.as
+  %32 = load i8, ptr %30, align 1, !tbaa !36
+  %33 = zext i8 %32 to i32
+  %34 = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %31
+  %35 = getelementptr inbounds nuw i8, ptr %34, i64 4
+  store i32 %33, ptr %35, align 4, !tbaa !61
+  %36 = add nuw nsw i64 %wide.trip.count57.i.pre-phi.a, %i.at
+  %37 = and i64 %36, %i.as
+  %38 = getelementptr inbounds nuw i8, ptr %30, i64 1
+  %39 = load i8, ptr %38, align 1, !tbaa !36
+  %40 = zext i8 %39 to i32
+  %41 = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %37
+  %42 = getelementptr inbounds nuw i8, ptr %41, i64 4
+  store i32 %40, ptr %42, align 4, !tbaa !61
+  br label %.loopexit.i
+
+.loopexit.i:                                      ; preds = %.loopexit.i.a, %.loopexit.i.loopexit.unr-lcssa, %.loopexit.i.loopexit17
+  %wide.trip.count57.i.pre-phi = phi i64 [ %.pre, %.loopexit.i.loopexit17 ], [ %i.au, %.loopexit.i.loopexit.unr-lcssa ], [ %i.au, %.loopexit.i.a ]
   br label %bb.s
 
-bb.s:                                             ; preds = %bb.s, %.loopexit.i.a
-  %indvars.iv54.i = phi i64 [ 0, %.loopexit.i.a ], [ %indvars.iv.next55.i, %bb.s ] ; 2 uses
+bb.s:                                             ; preds = %bb.s, %.loopexit.i
+  %indvars.iv54.i = phi i64 [ 0, %.loopexit.i ], [ %indvars.iv.next55.i, %bb.s ] ; 2 uses
   %i.de = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %indvars.iv54.i ; 4 uses
   %i.df = getelementptr inbounds nuw i8, ptr %i.de, i64 4 ; 2 uses
   %i.dg = load i32, ptr %i.df, align 4, !tbaa !61
@@ -567,7 +621,7 @@ bb.s:                                             ; preds = %bb.s, %.loopexit.i.
   %i.dz = load i32, ptr %i.dy, align 4, !tbaa !51
   store i32 %i.dz, ptr %i.df, align 4, !tbaa !61
   %indvars.iv.next55.i = add nuw nsw i64 %indvars.iv54.i, 1 ; 2 uses
-  %exitcond58.not.i = icmp eq i64 %indvars.iv.next55.i, %wide.trip.count57.i.pre-phi.a
+  %exitcond58.not.i = icmp eq i64 %indvars.iv.next55.i, %wide.trip.count57.i.pre-phi
   br i1 %exitcond58.not.i, label %ZSTD_buildFSETable_body_default.exit, label %bb.s, !llvm.loop !6
 
 ZSTD_buildFSETable_body_default.exit:             ; preds = %bb.s, %bb.b
@@ -577,10 +631,10 @@ ZSTD_buildFSETable_body_default.exit:             ; preds = %bb.s, %bb.b
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable
 define internal fastcc void @ZSTD_buildFSETable_body_bmi2(ptr nofree noundef captures(none) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2, ptr nofree noundef readonly captures(none) %3, ptr nofree noundef readonly captures(none) %4, i32 noundef %5, ptr nofree noundef captures(none) %6) unnamed_addr #4 !guid !125 {
 bb.a:
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 9 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 13 uses
   %i.b = add i32 %2, 1                            ; 4 uses
   %i.c = shl nuw i32 1, %5                        ; 10 uses
-  %i.d = getelementptr inbounds nuw i8, ptr %6, i64 106 ; 2 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %6, i64 106 ; 4 uses
   %i.e = add i32 %i.c, -1                         ; 7 uses
   %.not = icmp eq i32 %i.b, 0
   br i1 %.not, label %.thread, label %.lr.ph
@@ -728,10 +782,18 @@ bb.j:                                             ; preds = %.epil.preheader
 
 .preheader7:                                      ; preds = %._crit_edge26, %.thread
   %.shrunk = phi i32 [ %i.i, %.thread ], [ %i.av, %._crit_edge26 ]
-  %i.aw = zext i32 %i.e to i64                    ; 3 uses
-  %i.ax = zext i32 %.shrunk to i64                ; 2 uses
+  %i.aw = zext i32 %i.e to i64                    ; 7 uses
+  %i.ax = zext i32 %.shrunk to i64                ; 4 uses
   %i.ay = zext i32 %i.c to i64
-  %i.az = shl nuw nsw i64 %i.ax, 1
+  %i.az = shl nuw nsw i64 %i.ax, 1                ; 2 uses
+  %7 = add nsw i64 %i.ay, -1                      ; 2 uses
+  %8 = lshr i64 %7, 1                             ; 2 uses
+  %9 = add nuw nsw i64 %8, 1                      ; 2 uses
+  %10 = icmp eq i64 %8, 0
+  br i1 %10, label %.preheader.epil.preheader, label %.preheader7.new
+
+.preheader7.new:                                  ; preds = %.preheader7
+  %unroll_iter16 = and i64 %9, 9223372036854775806
   br label %.preheader
 
 .lr.ph31:                                         ; preds = %.lr.ph31.preheader, %._crit_edge26
@@ -798,29 +860,48 @@ middle.block:                                     ; preds = %vector.body
   %exitcond53.not = icmp eq i64 %indvars.iv.next50, %wide.trip.count52
   br i1 %exitcond53.not, label %.preheader7, label %.lr.ph31, !llvm.loop !1
 
-.preheader:                                       ; preds = %.preheader7, %.preheader
-  %.0116.i34.a = phi i64 [ 0, %.preheader7 ], [ %i.ck, %.preheader ] ; 2 uses
-  %.0117.i33 = phi i64 [ 0, %.preheader7 ], [ %i.cj, %.preheader ] ; 3 uses
-  %i.bv = getelementptr inbounds nuw i8, ptr %i.d, i64 %.0116.i34.a ; 2 uses
-  %i.bw = and i64 %.0117.i33, %i.aw
-  %i.bx = load i8, ptr %i.bv, align 1, !tbaa !36
+.preheader:                                       ; preds = %.preheader, %.preheader7.new
+  %.0116.i34 = phi i64 [ 0, %.preheader7.new ], [ %26, %.preheader ] ; 3 uses
+  %.0116.i34.a = phi i64 [ 0, %.preheader7.new ], [ %i.cj, %.preheader ] ; 3 uses
+  %.0117.i33 = phi i64 [ 0, %.preheader7.new ], [ %i.ck, %.preheader ]
+  %11 = getelementptr inbounds nuw i8, ptr %i.d, i64 %.0116.i34 ; 2 uses
+  %12 = and i64 %.0116.i34.a, %i.aw
+  %13 = load i8, ptr %11, align 1, !tbaa !36
+  %14 = zext i8 %13 to i32
+  %15 = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %12
+  %16 = getelementptr inbounds nuw i8, ptr %15, i64 4
+  store i32 %14, ptr %16, align 4, !tbaa !61
+  %17 = add nuw nsw i64 %.0116.i34.a, %i.ax
+  %18 = and i64 %17, %i.aw
+  %19 = getelementptr inbounds nuw i8, ptr %11, i64 1
+  %20 = load i8, ptr %19, align 1, !tbaa !36
+  %21 = zext i8 %20 to i32
+  %22 = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %18
+  %i.bv = getelementptr inbounds nuw i8, ptr %22, i64 4
+  store i32 %21, ptr %i.bv, align 4, !tbaa !61
+  %23 = add nuw nsw i64 %.0116.i34.a, %i.az
+  %i.bw = and i64 %23, %i.aw                      ; 3 uses
+  %24 = getelementptr inbounds nuw i8, ptr %i.d, i64 %.0116.i34 ; 2 uses
+  %25 = getelementptr inbounds nuw i8, ptr %24, i64 2
+  %i.bx = load i8, ptr %25, align 1, !tbaa !36
   %i.by = zext i8 %i.bx to i32
   %i.bz = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %i.bw
   %i.ca = getelementptr inbounds nuw i8, ptr %i.bz, i64 4
   store i32 %i.by, ptr %i.ca, align 4, !tbaa !61
-  %i.cb = add nuw nsw i64 %.0117.i33, %i.ax
+  %i.cb = add nuw nsw i64 %i.bw, %i.ax
   %i.cc = and i64 %i.cb, %i.aw
-  %i.cd = getelementptr inbounds nuw i8, ptr %i.bv, i64 1
+  %i.cd = getelementptr inbounds nuw i8, ptr %24, i64 3
   %i.ce = load i8, ptr %i.cd, align 1, !tbaa !36
   %i.cf = zext i8 %i.ce to i32
   %i.cg = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %i.cc
   %i.ch = getelementptr inbounds nuw i8, ptr %i.cg, i64 4
   store i32 %i.cf, ptr %i.ch, align 4, !tbaa !61
-  %i.ci = add nuw nsw i64 %.0117.i33, %i.az
-  %i.cj = and i64 %i.ci, %i.aw
-  %i.ck = add nuw nsw i64 %.0116.i34.a, 2         ; 2 uses
-  %7 = icmp samesign ult i64 %i.ck, %i.ay
-  br i1 %7, label %.preheader, label %.loopexit, !llvm.loop !2
+  %i.ci = add nuw nsw i64 %i.bw, %i.az
+  %i.cj = and i64 %i.ci, %i.aw                    ; 2 uses
+  %26 = add nuw nsw i64 %.0116.i34, 4             ; 2 uses
+  %i.ck = add nuw nsw i64 %.0117.i33, 2           ; 2 uses
+  %niter17.ncmp.1.not = icmp eq i64 %i.ck, %unroll_iter16
+  br i1 %niter17.ncmp.1.not, label %.loopexit.loopexit.unr-lcssa, label %.preheader, !llvm.loop !2
 
 .lr.ph22:                                         ; preds = %._crit_edge
   %i.cl = lshr i32 %i.c, 3
@@ -910,7 +991,34 @@ bb.o:                                             ; preds = %bb.o, %.lr.ph16.epi
   %exitcond45.not = icmp eq i64 %indvars.iv.next42, %wide.trip.count52
   br i1 %exitcond45.not, label %.loopexit, label %bb.k, !llvm.loop !5
 
-.loopexit:                                        ; preds = %._crit_edge17, %.preheader
+.loopexit.loopexit.unr-lcssa:                     ; preds = %.preheader
+  %27 = and i64 %7, 2
+  %lcmp.mod14.not.not = icmp eq i64 %27, 0
+  br i1 %lcmp.mod14.not.not, label %.preheader.epil.preheader, label %.loopexit
+
+.preheader.epil.preheader:                        ; preds = %.loopexit.loopexit.unr-lcssa, %.preheader7
+  %.0116.i34.epil.init = phi i64 [ 0, %.preheader7 ], [ %26, %.loopexit.loopexit.unr-lcssa ]
+  %.0117.i33.epil.init = phi i64 [ 0, %.preheader7 ], [ %i.cj, %.loopexit.loopexit.unr-lcssa ] ; 2 uses
+  %lcmp.mod15 = trunc i64 %9 to i1
+  tail call void @llvm.assume(i1 %lcmp.mod15)
+  %28 = getelementptr inbounds nuw i8, ptr %i.d, i64 %.0116.i34.epil.init ; 2 uses
+  %29 = and i64 %.0117.i33.epil.init, %i.aw
+  %30 = load i8, ptr %28, align 1, !tbaa !36
+  %31 = zext i8 %30 to i32
+  %32 = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %29
+  %33 = getelementptr inbounds nuw i8, ptr %32, i64 4
+  store i32 %31, ptr %33, align 4, !tbaa !61
+  %34 = add nuw nsw i64 %.0117.i33.epil.init, %i.ax
+  %35 = and i64 %34, %i.aw
+  %36 = getelementptr inbounds nuw i8, ptr %28, i64 1
+  %37 = load i8, ptr %36, align 1, !tbaa !36
+  %38 = zext i8 %37 to i32
+  %39 = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %35
+  %40 = getelementptr inbounds nuw i8, ptr %39, i64 4
+  store i32 %38, ptr %40, align 4, !tbaa !61
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %._crit_edge17, %.preheader.epil.preheader, %.loopexit.loopexit.unr-lcssa
   %wide.trip.count57 = zext i32 %i.c to i64
   br label %bb.p
 

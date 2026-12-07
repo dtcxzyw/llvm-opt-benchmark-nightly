@@ -205,10 +205,10 @@ bb.t:                                             ; preds = %._crit_edge.i209, %
   %i.im = load double, ptr %i.il, align 8, !tbaa !67
   %i.in = getelementptr inbounds nuw i8, ptr %i.il, i64 8 ; 2 uses
   %i.io = load double, ptr %i.in, align 8, !tbaa !67
+  %1 = call nsz double @llvm.exp.f64(double %i.im) ; 2 uses
   %sincos36.i225.epil = call nsz { double, double } @llvm.sincos.f64(double %i.io) ; 2 uses
   %sin37.i226.epil = extractvalue { double, double } %sincos36.i225.epil, 0
   %cos38.i227.epil = extractvalue { double, double } %sincos36.i225.epil, 1
-  %1 = call nsz double @llvm.exp.f64(double %i.im) ; 2 uses
   %i.ip = fmul nsz double %1, %cos38.i227.epil
   store double %i.ip, ptr %i.il, align 8, !tbaa !67
   %i.iq = fmul nsz double %1, %sin37.i226.epil
@@ -241,10 +241,10 @@ bb.u:                                             ; preds = %bb.u, %.lr.ph.i221.
   %i.iy = load double, ptr %i.ix, align 8, !tbaa !67
   %i.iz = getelementptr inbounds nuw i8, ptr %i.ix, i64 8 ; 2 uses
   %i.ja = load double, ptr %i.iz, align 8, !tbaa !67
+  %2 = call nsz double @llvm.exp.f64(double %i.iy) ; 2 uses
   %sincos36.i225 = call nsz { double, double } @llvm.sincos.f64(double %i.ja) ; 2 uses
   %sin37.i226 = extractvalue { double, double } %sincos36.i225, 0
   %cos38.i227 = extractvalue { double, double } %sincos36.i225, 1
-  %2 = call nsz double @llvm.exp.f64(double %i.iy) ; 2 uses
   %i.jb = fmul nsz double %2, %cos38.i227
   store double %i.jb, ptr %i.ix, align 8, !tbaa !67
   %i.jc = fmul nsz double %2, %sin37.i226
@@ -255,10 +255,10 @@ bb.u:                                             ; preds = %bb.u, %.lr.ph.i221.
   %i.jf = load double, ptr %i.je, align 8, !tbaa !67
   %i.jg = getelementptr inbounds nuw i8, ptr %i.jd, i64 24 ; 2 uses
   %i.jh = load double, ptr %i.jg, align 8, !tbaa !67
+  %3 = call nsz double @llvm.exp.f64(double %i.jf) ; 2 uses
   %sincos36.i225.1 = call nsz { double, double } @llvm.sincos.f64(double %i.jh) ; 2 uses
   %sin37.i226.1 = extractvalue { double, double } %sincos36.i225.1, 0
   %cos38.i227.1 = extractvalue { double, double } %sincos36.i225.1, 1
-  %3 = call nsz double @llvm.exp.f64(double %i.jf) ; 2 uses
   %i.ji = fmul nsz double %3, %cos38.i227.1
   store double %i.ji, ptr %i.je, align 8, !tbaa !67
   %i.jj = fmul nsz double %3, %sin37.i226.1
@@ -276,10 +276,10 @@ bb.v:                                             ; preds = %bb.v, %.lr.ph3.i212
   %i.jl = load double, ptr %i.jk, align 8, !tbaa !67
   %i.jm = getelementptr inbounds nuw i8, ptr %i.jk, i64 8 ; 2 uses
   %i.jn = load double, ptr %i.jm, align 8, !tbaa !67
+  %4 = call nsz double @llvm.exp.f64(double %i.jl) ; 2 uses
   %sincos.i216 = call nsz { double, double } @llvm.sincos.f64(double %i.jn) ; 2 uses
   %sin.i217 = extractvalue { double, double } %sincos.i216, 0
   %cos.i218 = extractvalue { double, double } %sincos.i216, 1
-  %4 = call nsz double @llvm.exp.f64(double %i.jl) ; 2 uses
   %i.jo = fmul nsz double %4, %cos.i218
   store double %i.jo, ptr %i.jk, align 8, !tbaa !67
   %i.jp = fmul nsz double %4, %sin.i217
@@ -290,10 +290,10 @@ bb.v:                                             ; preds = %bb.v, %.lr.ph3.i212
   %i.js = load double, ptr %i.jr, align 8, !tbaa !67
   %i.jt = getelementptr inbounds nuw i8, ptr %i.jq, i64 24 ; 2 uses
   %i.ju = load double, ptr %i.jt, align 8, !tbaa !67
+  %5 = call nsz double @llvm.exp.f64(double %i.js) ; 2 uses
   %sincos.i216.1 = call nsz { double, double } @llvm.sincos.f64(double %i.ju) ; 2 uses
   %sin.i217.1 = extractvalue { double, double } %sincos.i216.1, 0
   %cos.i218.1 = extractvalue { double, double } %sincos.i216.1, 1
-  %5 = call nsz double @llvm.exp.f64(double %i.js) ; 2 uses
   %i.jv = fmul nsz double %5, %cos.i218.1
   store double %i.jv, ptr %i.jr, align 8, !tbaa !67
   %i.jw = fmul nsz double %5, %sin.i217.1
@@ -316,10 +316,10 @@ bb.v:                                             ; preds = %bb.v, %.lr.ph3.i212
   %i.jy = load double, ptr %i.jx, align 8, !tbaa !67
   %i.jz = getelementptr inbounds nuw i8, ptr %i.jx, i64 8 ; 2 uses
   %i.ka = load double, ptr %i.jz, align 8, !tbaa !67
+  %6 = call nsz double @llvm.exp.f64(double %i.jy) ; 2 uses
   %sincos.i216.epil = call nsz { double, double } @llvm.sincos.f64(double %i.ka) ; 2 uses
   %sin.i217.epil = extractvalue { double, double } %sincos.i216.epil, 0
   %cos.i218.epil = extractvalue { double, double } %sincos.i216.epil, 1
-  %6 = call nsz double @llvm.exp.f64(double %i.jy) ; 2 uses
   %i.kb = fmul nsz double %6, %cos.i218.epil
   store double %i.kb, ptr %i.jx, align 8, !tbaa !67
   %i.kc = fmul nsz double %6, %sin.i217.epil
@@ -500,14 +500,17 @@ bb.ac:                                            ; preds = %get_response.exit.i
   %i.nn = trunc nuw nsw i64 %indvars.iv.i242 to i32
   %i.no = uitofp nsz nneg i32 %i.nn to double
   %i.np = fmul nnan nsz double %i.no, f0x400921FB54442D18
-  %i.nq = fdiv nsz double %i.np, %i.ne            ; 7 uses
-  %sincos95.i.i = call nsz { double, double } @llvm.sincos.f64(double %i.nq) ; 2 uses
-  %sin96.i.i = extractvalue { double, double } %sincos95.i.i, 0 ; 2 uses
-  %cos97.i.i = extractvalue { double, double } %sincos95.i.i, 1 ; 2 uses
+  %i.nq = fdiv nsz double %i.np, %i.ne            ; 8 uses
   br i1 %i.nh, label %.preheader104.i.i, label %.preheader106.i.i
 
 .preheader106.i.i:                                ; preds = %bb.ac
-  br i1 %i.ni, label %.lr.ph.i.i251.a, label %.preheader105.i.i
+  br i1 %i.ni, label %.lr.ph.i.i251, label %.preheader105.i.i
+
+.lr.ph.i.i251:                                    ; preds = %.preheader106.i.i
+  %sincos95.i.i = call nsz { double, double } @llvm.sincos.f64(double %i.nq) ; 2 uses
+  %sin96.i.i = extractvalue { double, double } %sincos95.i.i, 0
+  %cos97.i.i = extractvalue { double, double } %sincos95.i.i, 1
+  br label %.lr.ph.i.i251.a
 
 .preheader104.i.i:                                ; preds = %bb.ac
   br i1 %i.ni, label %.lr.ph120.i.i.preheader, label %.preheader.i.i
@@ -671,12 +674,18 @@ bb.ac:                                            ; preds = %get_response.exit.i
 .preheader105.i.i:                                ; preds = %.lr.ph.i.i251.a, %.preheader106.i.i
   %.087.lcssa.i.i = phi double [ 1.000000e+00, %.preheader106.i.i ], [ %i.rk, %.lr.ph.i.i251.a ]
   %.086.lcssa.i.i = phi double [ 0.000000e+00, %.preheader106.i.i ], [ %i.rm, %.lr.ph.i.i251.a ] ; 2 uses
-  br i1 %i.nj, label %.lr.ph114.i.i.a, label %._crit_edge.i.i244
+  br i1 %i.nj, label %.lr.ph114.i.i, label %._crit_edge.i.i244
 
-.lr.ph.i.i251.a:                                  ; preds = %.preheader106.i.i, %.lr.ph.i.i251.a
-  %indvars.iv.i.i252 = phi i64 [ %indvars.iv.next.i.i253, %.lr.ph.i.i251.a ], [ 0, %.preheader106.i.i ] ; 2 uses
-  %.086108.i.i = phi double [ %i.rm, %.lr.ph.i.i251.a ], [ 0.000000e+00, %.preheader106.i.i ]
-  %.087107.i.i = phi double [ %i.rk, %.lr.ph.i.i251.a ], [ 1.000000e+00, %.preheader106.i.i ]
+.lr.ph114.i.i:                                    ; preds = %.preheader105.i.i
+  %sincos.i.i = call nsz { double, double } @llvm.sincos.f64(double %i.nq) ; 2 uses
+  %sin.i.i = extractvalue { double, double } %sincos.i.i, 0
+  %cos.i.i = extractvalue { double, double } %sincos.i.i, 1
+  br label %.lr.ph114.i.i.a
+
+.lr.ph.i.i251.a:                                  ; preds = %.lr.ph.i.i251.a, %.lr.ph.i.i251
+  %indvars.iv.i.i252 = phi i64 [ 0, %.lr.ph.i.i251 ], [ %indvars.iv.next.i.i253, %.lr.ph.i.i251.a ] ; 2 uses
+  %.086108.i.i = phi double [ 0.000000e+00, %.lr.ph.i.i251 ], [ %i.rm, %.lr.ph.i.i251.a ]
+  %.087107.i.i = phi double [ 1.000000e+00, %.lr.ph.i.i251 ], [ %i.rk, %.lr.ph.i.i251.a ]
   %.idx.i.i = shl nuw nsw i64 %indvars.iv.i.i252, 4
   %i.rd = getelementptr inbounds nuw i8, ptr %i.mz, i64 %.idx.i.i ; 2 uses
   %i.re = load double, ptr %i.rd, align 8, !tbaa !67
@@ -698,17 +707,17 @@ bb.ac:                                            ; preds = %get_response.exit.i
   %i.rn = fdiv nsz double %.087.lcssa.i.i, %.088.lcssa.i.i
   br label %get_response.exit.i
 
-.lr.ph114.i.i.a:                                  ; preds = %.preheader105.i.i, %.lr.ph114.i.i.a
-  %indvars.iv138.i.i = phi i64 [ %indvars.iv.next139.i.i, %.lr.ph114.i.i.a ], [ 0, %.preheader105.i.i ] ; 2 uses
-  %.1112.i.i = phi double [ %i.rx, %.lr.ph114.i.i.a ], [ %.086.lcssa.i.i, %.preheader105.i.i ]
-  %.088111.i.i = phi double [ %i.rv, %.lr.ph114.i.i.a ], [ 1.000000e+00, %.preheader105.i.i ]
+.lr.ph114.i.i.a:                                  ; preds = %.lr.ph114.i.i.a, %.lr.ph114.i.i
+  %indvars.iv138.i.i = phi i64 [ 0, %.lr.ph114.i.i ], [ %indvars.iv.next139.i.i, %.lr.ph114.i.i.a ] ; 2 uses
+  %.1112.i.i = phi double [ %.086.lcssa.i.i, %.lr.ph114.i.i ], [ %i.rx, %.lr.ph114.i.i.a ]
+  %.088111.i.i = phi double [ 1.000000e+00, %.lr.ph114.i.i ], [ %i.rv, %.lr.ph114.i.i.a ]
   %.idx155.i.i = shl nuw nsw i64 %indvars.iv138.i.i, 4
   %i.ro = getelementptr inbounds nuw i8, ptr %i.mx, i64 %.idx155.i.i ; 2 uses
   %i.rp = load double, ptr %i.ro, align 8, !tbaa !67
   %i.rq = getelementptr inbounds nuw i8, ptr %i.ro, i64 8
   %i.rr = load double, ptr %i.rq, align 8, !tbaa !67
-  %i.rs = fsub nsz double %cos97.i.i, %i.rp       ; 2 uses
-  %i.rt = fsub nsz double %sin96.i.i, %i.rr       ; 2 uses
+  %i.rs = fsub nsz double %cos.i.i, %i.rp         ; 2 uses
+  %i.rt = fsub nsz double %sin.i.i, %i.rr         ; 2 uses
   %i.ru = call nsz double @hypot(double noundef %i.rs, double noundef %i.rt) #15
   %i.rv = fmul nsz double %.088111.i.i, %i.ru     ; 2 uses
   %i.rw = call nsz double @llvm.atan2.f64(double %i.rt, double %i.rs)

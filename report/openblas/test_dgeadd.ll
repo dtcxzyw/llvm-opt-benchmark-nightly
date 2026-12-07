@@ -150,49 +150,89 @@ bb.a:
   %spec.select22 = select i1 %i.n, i32 %3, i32 %4 ; 6 uses
   %i.o = mul nuw nsw i32 %6, %spec.select22
   tail call void @drand_generate(ptr noundef nonnull @data_dgeadd, i32 noundef %i.o) #4
-  %i.p = mul nuw nsw i32 %8, %spec.select22       ; 3 uses
+  %i.p = mul nuw nsw i32 %8, %spec.select22       ; 4 uses
   tail call void @drand_generate(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @data_dgeadd, i64 80000), i32 noundef %i.p) #4
   %.not25 = icmp eq i32 %spec.select22, 0
   br i1 %.not25, label %._crit_edge, label %.lr.ph.preheader.a
 
 .lr.ph.preheader.a:                               ; preds = %bb.a
-  %wide.trip.count = zext nneg i32 %i.p to i64    ; 3 uses
+  %wide.trip.count = zext nneg i32 %i.p to i64    ; 6 uses
   %min.iters.check = icmp samesign ult i32 %i.p, 4
-  br i1 %min.iters.check, label %.lr.ph.preheader1, label %vector.ph
+  br i1 %min.iters.check, label %.lr.ph.preheader, label %vector.main.loop.iter.check
 
-vector.ph:                                        ; preds = %.lr.ph.preheader.a
-  %n.vec = and i64 %wide.trip.count, 16380        ; 3 uses
+vector.main.loop.iter.check:                      ; preds = %.lr.ph.preheader.a
+  %min.iters.check1 = icmp samesign ult i32 %i.p, 16
+  br i1 %min.iters.check1, label %.lr.ph.preheader1, label %vector.ph
+
+vector.ph:                                        ; preds = %vector.main.loop.iter.check
+  %9 = and i64 %wide.trip.count, 12
+  %n.vec = and i64 %wide.trip.count, 16368        ; 4 uses
   br label %vector.body
 
-vector.body:                                      ; preds = %vector.body, %vector.ph
+vector.body:                                      ; preds = %vector.ph, %vector.body
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 3 uses
-  %i.q = getelementptr inbounds nuw [8 x i8], ptr getelementptr inbounds nuw (i8, ptr @data_dgeadd, i64 80000), i64 %index
-  %wide.load.a = load <4 x double>, ptr %i.q, align 8, !tbaa !10
-  %i.r = getelementptr inbounds nuw [8 x i8], ptr getelementptr inbounds nuw (i8, ptr @data_dgeadd, i64 160000), i64 %index
-  store <4 x double> %wide.load.a, ptr %i.r, align 8, !tbaa !10
-  %index.next = add nuw i64 %index, 4             ; 2 uses
+  %i.q = getelementptr inbounds nuw [8 x i8], ptr getelementptr inbounds nuw (i8, ptr @data_dgeadd, i64 80000), i64 %index ; 4 uses
+  %10 = getelementptr inbounds nuw i8, ptr %i.q, i64 32
+  %11 = getelementptr inbounds nuw i8, ptr %i.q, i64 64
+  %12 = getelementptr inbounds nuw i8, ptr %i.q, i64 96
+  %wide.load = load <4 x double>, ptr %i.q, align 8, !tbaa !10
+  %wide.load2 = load <4 x double>, ptr %10, align 8, !tbaa !10
+  %wide.load3 = load <4 x double>, ptr %11, align 8, !tbaa !10
+  %wide.load.a = load <4 x double>, ptr %12, align 8, !tbaa !10
+  %i.r = getelementptr inbounds nuw [8 x i8], ptr getelementptr inbounds nuw (i8, ptr @data_dgeadd, i64 160000), i64 %index ; 4 uses
+  %13 = getelementptr inbounds nuw i8, ptr %i.r, i64 32
+  %14 = getelementptr inbounds nuw i8, ptr %i.r, i64 64
+  %15 = getelementptr inbounds nuw i8, ptr %i.r, i64 96
+  store <4 x double> %wide.load, ptr %i.r, align 8, !tbaa !10
+  store <4 x double> %wide.load2, ptr %13, align 8, !tbaa !10
+  store <4 x double> %wide.load3, ptr %14, align 8, !tbaa !10
+  store <4 x double> %wide.load.a, ptr %15, align 8, !tbaa !10
+  %index.next = add nuw i64 %index, 16            ; 2 uses
   %i.s = icmp eq i64 %index.next, %n.vec
-  br i1 %i.s, label %middle.block.a, label %vector.body, !llvm.loop !12
+  br i1 %i.s, label %middle.block, label %vector.body, !llvm.loop !12
 
-middle.block.a:                                   ; preds = %vector.body
-  %cmp.n.a = icmp eq i64 %n.vec, %wide.trip.count
-  br i1 %cmp.n.a, label %._crit_edge, label %.lr.ph.preheader1
+middle.block:                                     ; preds = %vector.body
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count
+  br i1 %cmp.n, label %._crit_edge, label %middle.block.a
 
-.lr.ph.preheader1:                                ; preds = %.lr.ph.preheader.a, %middle.block.a
-  %indvars.iv.ph.a = phi i64 [ 0, %.lr.ph.preheader.a ], [ %n.vec, %middle.block.a ]
+middle.block.a:                                   ; preds = %middle.block
+  %cmp.n.a = icmp eq i64 %9, 0
+  br i1 %cmp.n.a, label %.lr.ph.preheader, label %.lr.ph.preheader1, !prof !19
+
+.lr.ph.preheader1:                                ; preds = %vector.main.loop.iter.check, %middle.block.a
+  %indvars.iv.ph.a = phi i64 [ %n.vec, %middle.block.a ], [ 0, %vector.main.loop.iter.check ]
+  %n.vec5 = and i64 %wide.trip.count, 16380       ; 3 uses
+  br label %vec.epilog.vector.body
+
+vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %.lr.ph.preheader1
+  %index6 = phi i64 [ %indvars.iv.ph.a, %.lr.ph.preheader1 ], [ %index.next8, %vec.epilog.vector.body ] ; 3 uses
+  %16 = getelementptr inbounds nuw [8 x i8], ptr getelementptr inbounds nuw (i8, ptr @data_dgeadd, i64 80000), i64 %index6
+  %wide.load7 = load <4 x double>, ptr %16, align 8, !tbaa !10
+  %17 = getelementptr inbounds nuw [8 x i8], ptr getelementptr inbounds nuw (i8, ptr @data_dgeadd, i64 160000), i64 %index6
+  store <4 x double> %wide.load7, ptr %17, align 8, !tbaa !10
+  %index.next8 = add nuw i64 %index6, 4           ; 2 uses
+  %18 = icmp eq i64 %index.next8, %n.vec5
+  br i1 %18, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !13
+
+vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
+  %cmp.n9 = icmp eq i64 %n.vec5, %wide.trip.count
+  br i1 %cmp.n9, label %._crit_edge, label %.lr.ph.preheader
+
+.lr.ph.preheader:                                 ; preds = %.lr.ph.preheader.a, %middle.block.a, %vec.epilog.middle.block
+  %indvars.iv.ph = phi i64 [ 0, %.lr.ph.preheader.a ], [ %n.vec, %middle.block.a ], [ %n.vec5, %vec.epilog.middle.block ]
   br label %.lr.ph
 
-.lr.ph:                                           ; preds = %.lr.ph.preheader1, %.lr.ph
-  %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph ], [ %indvars.iv.ph.a, %.lr.ph.preheader1 ] ; 3 uses
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
+  %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph ], [ %indvars.iv.ph, %.lr.ph.preheader ] ; 3 uses
   %i.t = getelementptr inbounds nuw [8 x i8], ptr getelementptr inbounds nuw (i8, ptr @data_dgeadd, i64 80000), i64 %indvars.iv
   %i.u = load double, ptr %i.t, align 8, !tbaa !10
   %i.v = getelementptr inbounds nuw [8 x i8], ptr getelementptr inbounds nuw (i8, ptr @data_dgeadd, i64 160000), i64 %indvars.iv
   store double %i.u, ptr %i.v, align 8, !tbaa !10
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !13
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !14
 
-._crit_edge:                                      ; preds = %.lr.ph, %middle.block.a, %bb.a
+._crit_edge:                                      ; preds = %.lr.ph, %middle.block, %vec.epilog.middle.block, %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
@@ -223,7 +263,7 @@ bb.b:                                             ; preds = %bb.b, %.lr.ph.i
   %i.ac = getelementptr inbounds nuw [8 x i8], ptr %.0171.i, i64 %i.aa
   %i.ad = add nuw nsw i32 %.03.i, 1               ; 2 uses
   %exitcond.not.i = icmp eq i32 %i.ad, %spec.select22
-  br i1 %exitcond.not.i, label %dgeadd_trusted.exit, label %bb.b, !llvm.loop !14
+  br i1 %exitcond.not.i, label %dgeadd_trusted.exit, label %bb.b, !llvm.loop !15
 
 dgeadd_trusted.exit:                              ; preds = %bb.b, %._crit_edge
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #4
@@ -626,10 +666,12 @@ attributes #4 = { nounwind }
 !9 = !{!"double", !4, i64 0}
 !10 = !{!9, !9, i64 0}
 !11 = !{!4, !4, i64 0}
-!12 = distinct !{!12, !15, !16, !17}
-!13 = distinct !{!13, !15, !17, !16}
-!14 = distinct !{!14, !15}
-!15 = !{!"llvm.loop.mustprogress"}
-!16 = !{!"llvm.loop.isvectorized", i32 1}
-!17 = !{!"llvm.loop.unroll.runtime.disable"}
+!12 = distinct !{!12, !16, !17, !18}
+!13 = distinct !{!13, !16, !17, !18}
+!14 = distinct !{!14, !16, !18, !17}
+!15 = distinct !{!15, !16}
+!16 = !{!"llvm.loop.mustprogress"}
+!17 = !{!"llvm.loop.isvectorized", i32 1}
+!18 = !{!"llvm.loop.unroll.runtime.disable"}
+!19 = !{!"branch_weights", i32 4, i32 12}
 end_hunk_1
