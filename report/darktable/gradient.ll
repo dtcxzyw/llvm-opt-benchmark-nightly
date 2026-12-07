@@ -205,10 +205,10 @@ dt_masks_get_image_size.exit:
   %i.m = tail call reassoc nsz arcp contract afn float @hypotf(float noundef %i.k, float noundef %i.l) #14
   %i.n = fmul reassoc nsz arcp contract afn float %3, f0x3C8EFA36 ; 2 uses
   %i.o = fsub reassoc nsz arcp contract afn float f0x3FC90FDC, %i.n
+  %8 = fmul reassoc nsz arcp contract afn float %i.m, %4
   %sincos = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %i.o) ; 2 uses
   %sin = extractvalue { float, float } %sincos, 0
   %cos = extractvalue { float, float } %sincos, 1
-  %8 = fmul reassoc nsz arcp contract afn float %i.m, %4
   %i.p = fsub reassoc nsz arcp contract afn float f0xBFC90FDC, %i.n
   %sincos114 = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %i.p) ; 2 uses
   %sin115 = extractvalue { float, float } %sincos114, 0

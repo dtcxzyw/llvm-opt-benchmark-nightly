@@ -205,10 +205,10 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %next.gep = getelementptr i8, ptr %i.ki, i64 %i.lc
   %next.gep888 = getelementptr i8, ptr %.1.i.i, i64 %i.lc
   %i.ld = fadd reassoc nsz arcp contract afn <8 x float> %vec.ind, %broadcast.splat
+  store <16 x float> %interleaved.vec, ptr %next.gep888, align 4, !tbaa !102, !alias.scope !229, !noalias !230
   %i.le = call reassoc nsz arcp contract afn { <8 x float>, <8 x float> } @llvm.sincos.v8f32(<8 x float> %i.ld) ; 2 uses
   %i.lf = extractvalue { <8 x float>, <8 x float> } %i.le, 0
   %i.lg = extractvalue { <8 x float>, <8 x float> } %i.le, 1
-  store <16 x float> %interleaved.vec, ptr %next.gep888, align 4, !tbaa !102, !alias.scope !229, !noalias !230
   %i.lh = fmul reassoc nsz arcp contract afn <8 x float> %i.lg, %broadcast.splat883
   %i.li = fadd reassoc nsz arcp contract afn <8 x float> %i.lh, %broadcast.splat879
   %i.lj = fmul reassoc nsz arcp contract afn <8 x float> %i.lf, %broadcast.splat883
@@ -246,11 +246,11 @@ middle.block:                                     ; preds = %vector.body
   %.pn7.i.prol = phi float [ %.038.i.prol, %.lr.ph.i.prol ], [ %.pn7.i.ph, %.lr.ph.i.prol.preheader ]
   %prol.iter = phi i32 [ %prol.iter.next, %.lr.ph.i.prol ], [ 0, %.lr.ph.i.prol.preheader ]
   %.038.i.prol = fadd reassoc nsz arcp contract afn float %.pn7.i.prol, %i.jl ; 3 uses
+  %17 = getelementptr inbounds nuw i8, ptr %.0378.i.prol, i64 8 ; 2 uses
+  store <2 x float> %i.ja, ptr %.0378.i.prol, align 4, !tbaa !102
   %sincos.i.prol = call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %.038.i.prol) ; 2 uses
   %sin.i.prol = extractvalue { float, float } %sincos.i.prol, 0
   %cos.i.prol = extractvalue { float, float } %sincos.i.prol, 1
-  %17 = getelementptr inbounds nuw i8, ptr %.0378.i.prol, i64 8 ; 2 uses
-  store <2 x float> %i.ja, ptr %.0378.i.prol, align 4, !tbaa !102
   %i.lp = getelementptr inbounds nuw i8, ptr %.0369.i.prol, i64 8 ; 2 uses
   %i.lq = insertelement <2 x float> poison, float %cos.i.prol, i64 0
   %i.lr = insertelement <2 x float> %i.lq, float %sin.i.prol, i64 1
@@ -291,11 +291,11 @@ middle.block:                                     ; preds = %vector.body
   %.0378.i = phi ptr [ %.0378.i.unr, %.lr.ph.i.preheader.new ], [ %21, %.lr.ph.i ] ; 5 uses
   %.pn7.i = phi float [ %.pn7.i.unr, %.lr.ph.i.preheader.new ], [ %.038.i.3.reass, %.lr.ph.i ] ; 4 uses
   %.038.i = fadd reassoc nsz arcp contract afn float %.pn7.i, %i.jl
+  %18 = getelementptr inbounds nuw i8, ptr %.0378.i, i64 8
+  store <2 x float> %i.ja, ptr %.0378.i, align 4, !tbaa !102
   %sincos.i = call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %.038.i) ; 2 uses
   %sin.i = extractvalue { float, float } %sincos.i, 0
   %cos.i = extractvalue { float, float } %sincos.i, 1
-  %18 = getelementptr inbounds nuw i8, ptr %.0378.i, i64 8
-  store <2 x float> %i.ja, ptr %.0378.i, align 4, !tbaa !102
   %i.mf = getelementptr inbounds nuw i8, ptr %.0369.i, i64 8
   %i.mg = insertelement <2 x float> poison, float %cos.i, i64 0
   %i.mh = insertelement <2 x float> %i.mg, float %sin.i, i64 1
@@ -303,11 +303,11 @@ middle.block:                                     ; preds = %vector.body
   %i.mj = fadd reassoc nsz arcp contract afn <2 x float> %i.mi, %i.ja
   store <2 x float> %i.mj, ptr %.0369.i, align 4, !tbaa !102
   %.038.i.1.reass = fadd reassoc nsz arcp contract afn float %.pn7.i, %invariant.op
+  %19 = getelementptr inbounds nuw i8, ptr %.0378.i, i64 16
+  store <2 x float> %i.ja, ptr %18, align 4, !tbaa !102
   %sincos.i.1 = call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %.038.i.1.reass) ; 2 uses
   %sin.i.1 = extractvalue { float, float } %sincos.i.1, 0
   %cos.i.1 = extractvalue { float, float } %sincos.i.1, 1
-  %19 = getelementptr inbounds nuw i8, ptr %.0378.i, i64 16
-  store <2 x float> %i.ja, ptr %18, align 4, !tbaa !102
   %i.mk = getelementptr inbounds nuw i8, ptr %.0369.i, i64 16
   %i.ml = insertelement <2 x float> poison, float %cos.i.1, i64 0
   %i.mm = insertelement <2 x float> %i.ml, float %sin.i.1, i64 1
@@ -315,11 +315,11 @@ middle.block:                                     ; preds = %vector.body
   %i.mo = fadd reassoc nsz arcp contract afn <2 x float> %i.mn, %i.ja
   store <2 x float> %i.mo, ptr %i.mf, align 4, !tbaa !102
   %.038.i.2.reass = fadd reassoc nsz arcp contract afn float %.pn7.i, %invariant.op929
+  %20 = getelementptr inbounds nuw i8, ptr %.0378.i, i64 24
+  store <2 x float> %i.ja, ptr %19, align 4, !tbaa !102
   %sincos.i.2 = call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %.038.i.2.reass) ; 2 uses
   %sin.i.2 = extractvalue { float, float } %sincos.i.2, 0
   %cos.i.2 = extractvalue { float, float } %sincos.i.2, 1
-  %20 = getelementptr inbounds nuw i8, ptr %.0378.i, i64 24
-  store <2 x float> %i.ja, ptr %19, align 4, !tbaa !102
   %i.mp = getelementptr inbounds nuw i8, ptr %.0369.i, i64 24
   %i.mq = insertelement <2 x float> poison, float %cos.i.2, i64 0
   %i.mr = insertelement <2 x float> %i.mq, float %sin.i.2, i64 1
@@ -327,11 +327,11 @@ middle.block:                                     ; preds = %vector.body
   %i.mt = fadd reassoc nsz arcp contract afn <2 x float> %i.ms, %i.ja
   store <2 x float> %i.mt, ptr %i.mk, align 4, !tbaa !102
   %.038.i.3.reass = fadd reassoc nsz arcp contract afn float %.pn7.i, %invariant.op930 ; 2 uses
+  %21 = getelementptr inbounds nuw i8, ptr %.0378.i, i64 32
+  store <2 x float> %i.ja, ptr %20, align 4, !tbaa !102
   %sincos.i.3 = call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %.038.i.3.reass) ; 2 uses
   %sin.i.3 = extractvalue { float, float } %sincos.i.3, 0
   %cos.i.3 = extractvalue { float, float } %sincos.i.3, 1
-  %21 = getelementptr inbounds nuw i8, ptr %.0378.i, i64 32
-  store <2 x float> %i.ja, ptr %20, align 4, !tbaa !102
   %i.mu = getelementptr inbounds nuw i8, ptr %.0369.i, i64 32
   %i.mv = insertelement <2 x float> poison, float %cos.i.3, i64 0
   %i.mw = insertelement <2 x float> %i.mv, float %sin.i.3, i64 1
@@ -734,13 +734,13 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %next.gep = getelementptr i8, ptr %i.bg, i64 %i.ci
   %next.gep47 = getelementptr i8, ptr %.1.i, i64 %i.ci
   %i.cj = fadd reassoc nsz arcp contract afn <8 x float> %vec.ind, %broadcast.splat
-  %4 = tail call reassoc nsz arcp contract afn { <8 x float>, <8 x float> } @llvm.sincos.v8f32(<8 x float> %i.cj) ; 2 uses
-  %5 = extractvalue { <8 x float>, <8 x float> } %4, 0
-  %6 = extractvalue { <8 x float>, <8 x float> } %4, 1
-  %7 = fadd reassoc nsz arcp contract afn <8 x float> %vec.ind46, %broadcast.splat36 ; 2 uses
+  %4 = fadd reassoc nsz arcp contract afn <8 x float> %vec.ind46, %broadcast.splat36 ; 2 uses
   store <16 x float> %interleaved.vec, ptr %next.gep47, align 4, !tbaa !102, !alias.scope !239, !noalias !240
-  %i.ck = fmul reassoc nsz arcp contract afn <8 x float> %6, %7
-  %i.cl = fmul reassoc nsz arcp contract afn <8 x float> %5, %7
+  %5 = tail call reassoc nsz arcp contract afn { <8 x float>, <8 x float> } @llvm.sincos.v8f32(<8 x float> %i.cj) ; 2 uses
+  %6 = extractvalue { <8 x float>, <8 x float> } %5, 0
+  %7 = extractvalue { <8 x float>, <8 x float> } %5, 1
+  %i.ck = fmul reassoc nsz arcp contract afn <8 x float> %7, %4
+  %i.cl = fmul reassoc nsz arcp contract afn <8 x float> %6, %4
   %i.cm = shufflevector <8 x float> %i.ck, <8 x float> %i.cl, <16 x i32> <i32 0, i32 8, i32 1, i32 9, i32 2, i32 10, i32 3, i32 11, i32 4, i32 12, i32 5, i32 13, i32 6, i32 14, i32 7, i32 15>
   %interleaved.vec52 = fadd reassoc nsz arcp contract afn <16 x float> %i.ch, %i.cm
   store <16 x float> %interleaved.vec52, ptr %next.gep, align 4, !tbaa !102, !alias.scope !241, !noalias !238
@@ -765,10 +765,6 @@ middle.block:                                     ; preds = %vector.body
 
 .lr.ph.prol:                                      ; preds = %.lr.ph.preheader58
   %i.cp = fadd reassoc nsz arcp contract afn <2 x float> %.ph, %i.af ; 3 uses
-  %8 = extractelement <2 x float> %i.cp, i64 1
-  %sincos.prol = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %8) ; 2 uses
-  %sin.prol = extractvalue { float, float } %sincos.prol, 0
-  %cos.prol = extractvalue { float, float } %sincos.prol, 1
   %i.cq = load float, ptr %0, align 4, !tbaa !102
   %i.cr = getelementptr inbounds nuw i8, ptr %.0779.ph, i64 4
   store float %i.cq, ptr %.0779.ph, align 4, !tbaa !102
@@ -776,6 +772,10 @@ middle.block:                                     ; preds = %vector.body
   %i.ct = getelementptr inbounds nuw i8, ptr %.0779.ph, i64 8
   store float %i.cs, ptr %i.cr, align 4, !tbaa !102
   %i.cu = load float, ptr %0, align 4, !tbaa !102
+  %8 = extractelement <2 x float> %i.cp, i64 1
+  %sincos.prol = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %8) ; 2 uses
+  %sin.prol = extractvalue { float, float } %sincos.prol, 0
+  %cos.prol = extractvalue { float, float } %sincos.prol, 1
   %i.cv = extractelement <2 x float> %i.cp, i64 0 ; 2 uses
   %i.cw = fmul reassoc nsz arcp contract afn float %cos.prol, %i.cv
   %i.cx = fadd reassoc nsz arcp contract afn float %i.cu, %i.cw
@@ -801,23 +801,23 @@ middle.block:                                     ; preds = %vector.body
 .lr.ph:                                           ; preds = %.lr.ph.prol.loopexit, %.lr.ph
   %.011 = phi i32 [ %i.ef, %.lr.ph ], [ %.011.unr, %.lr.ph.prol.loopexit ]
   %.07610 = phi ptr [ %i.ee, %.lr.ph ], [ %.07610.unr, %.lr.ph.prol.loopexit ] ; 5 uses
-  %.0779 = phi ptr [ %13, %.lr.ph ], [ %.0779.unr, %.lr.ph.prol.loopexit ] ; 5 uses
+  %.0779 = phi ptr [ %i.dv, %.lr.ph ], [ %.0779.unr, %.lr.ph.prol.loopexit ] ; 5 uses
   %i.dg = phi <2 x float> [ %i.dt, %.lr.ph ], [ %.unr, %.lr.ph.prol.loopexit ]
   %i.dh = fadd reassoc nsz arcp contract afn <2 x float> %i.dg, %i.af ; 3 uses
-  %9 = extractelement <2 x float> %i.dh, i64 1
-  %sincos = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %9) ; 2 uses
+  %9 = load float, ptr %0, align 4, !tbaa !102
+  %10 = getelementptr inbounds nuw i8, ptr %.0779, i64 4
+  store float %9, ptr %.0779, align 4, !tbaa !102
+  %i.di = load float, ptr %i.a, align 4, !tbaa !102
+  %i.dj = getelementptr inbounds nuw i8, ptr %.0779, i64 8
+  store float %i.di, ptr %10, align 4, !tbaa !102
+  %i.dk = load float, ptr %0, align 4, !tbaa !102
+  %11 = extractelement <2 x float> %i.dh, i64 1
+  %sincos = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %11) ; 2 uses
   %sin = extractvalue { float, float } %sincos, 0
   %cos = extractvalue { float, float } %sincos, 1
-  %i.di = load float, ptr %0, align 4, !tbaa !102
-  %i.dj = getelementptr inbounds nuw i8, ptr %.0779, i64 4
-  store float %i.di, ptr %.0779, align 4, !tbaa !102
-  %i.dk = load float, ptr %i.a, align 4, !tbaa !102
-  %10 = getelementptr inbounds nuw i8, ptr %.0779, i64 8
-  store float %i.dk, ptr %i.dj, align 4, !tbaa !102
-  %11 = load float, ptr %0, align 4, !tbaa !102
   %i.dl = extractelement <2 x float> %i.dh, i64 0 ; 2 uses
   %i.dm = fmul reassoc nsz arcp contract afn float %cos, %i.dl
-  %i.dn = fadd reassoc nsz arcp contract afn float %11, %i.dm
+  %i.dn = fadd reassoc nsz arcp contract afn float %i.dk, %i.dm
   %i.do = getelementptr inbounds nuw i8, ptr %.07610, i64 4
   store float %i.dn, ptr %.07610, align 4, !tbaa !102
   %i.dp = load float, ptr %i.a, align 4, !tbaa !102
@@ -826,20 +826,20 @@ middle.block:                                     ; preds = %vector.body
   %i.ds = getelementptr inbounds nuw i8, ptr %.07610, i64 8
   store float %i.dr, ptr %i.do, align 4, !tbaa !102
   %i.dt = fadd reassoc nsz arcp contract afn <2 x float> %i.dh, %i.af ; 3 uses
-  %12 = extractelement <2 x float> %i.dt, i64 1
-  %sincos.1 = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %12) ; 2 uses
+  %12 = load float, ptr %0, align 4, !tbaa !102
+  %13 = getelementptr inbounds nuw i8, ptr %.0779, i64 12
+  store float %12, ptr %i.dj, align 4, !tbaa !102
+  %i.du = load float, ptr %i.a, align 4, !tbaa !102
+  %i.dv = getelementptr inbounds nuw i8, ptr %.0779, i64 16
+  store float %i.du, ptr %13, align 4, !tbaa !102
+  %i.dw = load float, ptr %0, align 4, !tbaa !102
+  %14 = extractelement <2 x float> %i.dt, i64 1
+  %sincos.1 = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %14) ; 2 uses
   %sin.1 = extractvalue { float, float } %sincos.1, 0
   %cos.1 = extractvalue { float, float } %sincos.1, 1
-  %i.du = load float, ptr %0, align 4, !tbaa !102
-  %i.dv = getelementptr inbounds nuw i8, ptr %.0779, i64 12
-  store float %i.du, ptr %10, align 4, !tbaa !102
-  %i.dw = load float, ptr %i.a, align 4, !tbaa !102
-  %13 = getelementptr inbounds nuw i8, ptr %.0779, i64 16
-  store float %i.dw, ptr %i.dv, align 4, !tbaa !102
-  %14 = load float, ptr %0, align 4, !tbaa !102
   %i.dx = extractelement <2 x float> %i.dt, i64 0 ; 2 uses
   %i.dy = fmul reassoc nsz arcp contract afn float %cos.1, %i.dx
-  %i.dz = fadd reassoc nsz arcp contract afn float %14, %i.dy
+  %i.dz = fadd reassoc nsz arcp contract afn float %i.dw, %i.dy
   %i.ea = getelementptr inbounds nuw i8, ptr %.07610, i64 12
   store float %i.dz, ptr %i.ds, align 4, !tbaa !102
   %i.eb = load float, ptr %i.a, align 4, !tbaa !102
@@ -1242,13 +1242,13 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %next.gep = getelementptr i8, ptr %i.kf, i64 %i.li
   %next.gep241 = getelementptr i8, ptr %.1.i.i, i64 %i.li
   %i.lj = fadd reassoc nsz arcp contract afn <8 x float> %vec.ind, %broadcast.splat
-  %14 = tail call reassoc nsz arcp contract afn { <8 x float>, <8 x float> } @llvm.sincos.v8f32(<8 x float> %i.lj) ; 2 uses
-  %15 = extractvalue { <8 x float>, <8 x float> } %14, 0
-  %16 = extractvalue { <8 x float>, <8 x float> } %14, 1
-  %17 = fadd reassoc nsz arcp contract afn <8 x float> %vec.ind240, %broadcast.splat230 ; 2 uses
+  %14 = fadd reassoc nsz arcp contract afn <8 x float> %vec.ind240, %broadcast.splat230 ; 2 uses
   store <16 x float> %interleaved.vec, ptr %next.gep241, align 4, !tbaa !102, !alias.scope !249, !noalias !250
-  %i.lk = fmul reassoc nsz arcp contract afn <8 x float> %16, %17
-  %i.ll = fmul reassoc nsz arcp contract afn <8 x float> %15, %17
+  %15 = tail call reassoc nsz arcp contract afn { <8 x float>, <8 x float> } @llvm.sincos.v8f32(<8 x float> %i.lj) ; 2 uses
+  %16 = extractvalue { <8 x float>, <8 x float> } %15, 0
+  %17 = extractvalue { <8 x float>, <8 x float> } %15, 1
+  %i.lk = fmul reassoc nsz arcp contract afn <8 x float> %17, %14
+  %i.ll = fmul reassoc nsz arcp contract afn <8 x float> %16, %14
   %i.lm = shufflevector <8 x float> %i.lk, <8 x float> %i.ll, <16 x i32> <i32 0, i32 8, i32 1, i32 9, i32 2, i32 10, i32 3, i32 11, i32 4, i32 12, i32 5, i32 13, i32 6, i32 14, i32 7, i32 15>
   %interleaved.vec246 = fadd reassoc nsz arcp contract afn <16 x float> %i.lh, %i.lm
   store <16 x float> %interleaved.vec246, ptr %next.gep, align 4, !tbaa !102, !alias.scope !251, !noalias !248
@@ -1274,9 +1274,6 @@ middle.block:                                     ; preds = %vector.body
 
 .lr.ph.i.prol:                                    ; preds = %.lr.ph.i.preheader
   %.063.i.prol = fadd reassoc nsz arcp contract afn float %.pn718.i.ph, %i.je ; 2 uses
-  %sincos.i.prol = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %.063.i.prol) ; 2 uses
-  %sin.i.prol = extractvalue { float, float } %sincos.i.prol, 0
-  %cos.i.prol = extractvalue { float, float } %sincos.i.prol, 1
   %.064.i.prol = fadd reassoc nsz arcp contract afn float %.pn7.i.ph, %i.jg ; 3 uses
   %i.lp = load float, ptr %5, align 4, !tbaa !102
   %i.lq = getelementptr inbounds nuw i8, ptr %.0629.i.ph, i64 4
@@ -1285,6 +1282,9 @@ middle.block:                                     ; preds = %vector.body
   %i.ls = getelementptr inbounds nuw i8, ptr %.0629.i.ph, i64 8
   store float %i.lr, ptr %i.lq, align 4, !tbaa !102
   %i.lt = load float, ptr %5, align 4, !tbaa !102
+  %sincos.i.prol = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %.063.i.prol) ; 2 uses
+  %sin.i.prol = extractvalue { float, float } %sincos.i.prol, 0
+  %cos.i.prol = extractvalue { float, float } %sincos.i.prol, 1
   %i.lu = fmul reassoc nsz arcp contract afn float %cos.i.prol, %.064.i.prol
   %i.lv = fadd reassoc nsz arcp contract afn float %i.lt, %i.lu
   %i.lw = getelementptr inbounds nuw i8, ptr %.06110.i.ph, i64 4
@@ -1318,9 +1318,6 @@ middle.block:                                     ; preds = %vector.body
   %.pn718.i = phi float [ %.pn718.i.unr, %.lr.ph.i.preheader.new ], [ %.063.i.1.reass, %.lr.ph.i ] ; 2 uses
   %.pn7.i = phi float [ %.pn7.i.unr, %.lr.ph.i.preheader.new ], [ %.064.i.1, %.lr.ph.i ]
   %.063.i = fadd reassoc nsz arcp contract afn float %.pn718.i, %i.je
-  %sincos.i = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %.063.i) ; 2 uses
-  %sin.i = extractvalue { float, float } %sincos.i, 0
-  %cos.i = extractvalue { float, float } %sincos.i, 1
   %.064.i = fadd reassoc nsz arcp contract afn float %.pn7.i, %i.jg ; 3 uses
   %i.me = load float, ptr %5, align 4, !tbaa !102
   %i.mf = getelementptr inbounds nuw i8, ptr %.0629.i, i64 4
@@ -1329,6 +1326,9 @@ middle.block:                                     ; preds = %vector.body
   %i.mh = getelementptr inbounds nuw i8, ptr %.0629.i, i64 8
   store float %i.mg, ptr %i.mf, align 4, !tbaa !102
   %i.mi = load float, ptr %5, align 4, !tbaa !102
+  %sincos.i = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %.063.i) ; 2 uses
+  %sin.i = extractvalue { float, float } %sincos.i, 0
+  %cos.i = extractvalue { float, float } %sincos.i, 1
   %i.mj = fmul reassoc nsz arcp contract afn float %cos.i, %.064.i
   %i.mk = fadd reassoc nsz arcp contract afn float %i.mi, %i.mj
   %i.ml = getelementptr inbounds nuw i8, ptr %.06110.i, i64 4
@@ -1339,9 +1339,6 @@ middle.block:                                     ; preds = %vector.body
   %i.mp = getelementptr inbounds nuw i8, ptr %.06110.i, i64 8
   store float %i.mo, ptr %i.ml, align 4, !tbaa !102
   %.063.i.1.reass = fadd reassoc nsz arcp contract afn float %.pn718.i, %invariant.op ; 2 uses
-  %sincos.i.1 = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %.063.i.1.reass) ; 2 uses
-  %sin.i.1 = extractvalue { float, float } %sincos.i.1, 0
-  %cos.i.1 = extractvalue { float, float } %sincos.i.1, 1
   %.064.i.1 = fadd reassoc nsz arcp contract afn float %.064.i, %i.jg ; 3 uses
   %i.mq = load float, ptr %5, align 4, !tbaa !102
   %i.mr = getelementptr inbounds nuw i8, ptr %.0629.i, i64 12
@@ -1350,6 +1347,9 @@ middle.block:                                     ; preds = %vector.body
   %i.mt = getelementptr inbounds nuw i8, ptr %.0629.i, i64 16
   store float %i.ms, ptr %i.mr, align 4, !tbaa !102
   %i.mu = load float, ptr %5, align 4, !tbaa !102
+  %sincos.i.1 = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %.063.i.1.reass) ; 2 uses
+  %sin.i.1 = extractvalue { float, float } %sincos.i.1, 0
+  %cos.i.1 = extractvalue { float, float } %sincos.i.1, 1
   %i.mv = fmul reassoc nsz arcp contract afn float %cos.i.1, %.064.i.1
   %i.mw = fadd reassoc nsz arcp contract afn float %i.mu, %i.mv
   %i.mx = getelementptr inbounds nuw i8, ptr %.06110.i, i64 12

@@ -204,10 +204,10 @@ bb.a:
   %i.r = fpext nsz float %i.q to double
   %i.s = fadd nsz double %i.r, -5.000000e-01
   %i.t = fmul nsz double %i.s, f0x400921FB54442D18
+  %0 = getelementptr inbounds nuw i8, ptr %.72.val, i64 8
   %sincos = call nsz { double, double } @llvm.sincos.f64(double %i.t) ; 2 uses
   %sin = extractvalue { double, double } %sincos, 0
   %cos = extractvalue { double, double } %sincos, 1
-  %0 = getelementptr inbounds nuw i8, ptr %.72.val, i64 8
   %i.u = getelementptr inbounds nuw i8, ptr %.72.val, i64 60
   %i.v = load <2 x i32>, ptr %i.m, align 8, !tbaa !79 ; 4 uses
   %i.w = sitofp nsz <2 x i32> %i.v to <2 x double> ; 2 uses
