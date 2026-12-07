@@ -143,7 +143,7 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.c
   %i.p = load i8, ptr %i.o, align 1, !tbaa !16
-  %i.q = icmp eq i8 %i.p, 97                      ; 3 uses
+  %i.q = icmp eq i8 %i.p, 97                      ; 2 uses
   br i1 %i.q, label %.preheader, label %bb.h
 
 .preheader:                                       ; preds = %bb.e, %bb.g
@@ -546,20 +546,26 @@ _ZL13gmx_snew_implIiEvPKcS1_iRPT_m.exit58:        ; preds = %.loopexit95
 _ZL13gmx_snew_implIPiEvPKcS2_iRPT_m.exit:         ; preds = %_ZL13gmx_snew_implIiEvPKcS1_iRPT_m.exit58
   %i.ge = load i8, ptr @_ZZ13gmx_mk_angndxiPPcE2bH, align 1, !tbaa !78, !range !79, !noundef !80
   %i.gf = trunc nuw i8 %i.ge to i1
-  %i.gg = load float, ptr @_ZZ13gmx_mk_angndxiPPcE2hq, align 4, !tbaa !81 ; 5 uses
+  %i.gg = load float, ptr @_ZZ13gmx_mk_angndxiPPcE2hq, align 4, !tbaa !81 ; 2 uses
   %i.gh = getelementptr inbounds nuw i8, ptr %i.ag, i64 2352
-  %i.gi = load ptr, ptr %i.gh, align 8, !tbaa !82 ; 5 uses
+  %i.gi = load ptr, ptr %i.gh, align 8, !tbaa !82 ; 2 uses
   br i1 %i.ar, label %.lr.ph95.i, label %_ZL8fill_angiPK19InteractionFunctioniPiPS2_PKiPK10t_topologybf.exit
 
 .lr.ph95.i:                                       ; preds = %_ZL13gmx_snew_implIPiEvPKcS2_iRPT_m.exit
   %i.gj = getelementptr inbounds nuw i8, ptr %i.ag, i64 56
   %i.gk = fcmp oeq float %i.gg, 0.000000e+00
   %wide.trip.count115.i = zext nneg i32 %.2 to i64
-  %wide.trip.count.i60 = zext nneg i32 %.091 to i64
+  %wide.trip.count.i60 = zext nneg i32 %.091 to i64 ; 2 uses
+  %trip.count.minus.1188 = add nsw i64 %wide.trip.count.i60, -1
+  %broadcast.splatinsert189 = insertelement <4 x i64> poison, i64 %trip.count.minus.1188, i64 0
+  %broadcast.splat190 = shufflevector <4 x i64> %broadcast.splatinsert189, <4 x i64> poison, <4 x i32> zeroinitializer
+  %10 = icmp uge <4 x i64> %broadcast.splat190, <i64 0, i64 1, i64 2, i64 3> ; 3 uses
   %trip.count.minus.1 = add nsw i64 %wide.trip.count.i60, -1
   %broadcast.splatinsert179 = insertelement <4 x i64> poison, i64 %trip.count.minus.1, i64 0
   %broadcast.splat180 = shufflevector <4 x i64> %broadcast.splatinsert179, <4 x i64> poison, <4 x i32> zeroinitializer
-  %i.gl = icmp uge <4 x i64> %broadcast.splat180, <i64 0, i64 1, i64 2, i64 3> ; 3 uses
+  %i.gl = icmp uge <4 x i64> %broadcast.splat180, <i64 0, i64 1, i64 2, i64 3> ; 4 uses
+  %broadcast.splatinsert181 = insertelement <4 x float> poison, float %i.gg, i64 0
+  %broadcast.splat182 = shufflevector <4 x float> %broadcast.splatinsert181, <4 x float> poison, <4 x i32> zeroinitializer
   br label %bb.ae
 
 bb.ae:                                            ; preds = %._crit_edge92.i, %.lr.ph95.i
@@ -581,7 +587,7 @@ bb.ae:                                            ; preds = %._crit_edge92.i, %.
 
 bb.af:                                            ; preds = %bb.ar, %.lr.ph91.i
   %i.gw = phi i32 [ %i.gq, %.lr.ph91.i ], [ %i.im, %bb.ar ]
-  %.06286.i = phi ptr [ %i.gt, %.lr.ph91.i ], [ %i.iq, %bb.ar ] ; 11 uses
+  %.06286.i = phi ptr [ %i.gt, %.lr.ph91.i ], [ %i.iq, %bb.ar ] ; 8 uses
   %.06885.i = phi i32 [ 0, %.lr.ph91.i ], [ %i.is, %bb.ar ]
   %i.gx = load i32, ptr %.06286.i, align 4, !tbaa !39
   %i.gy = sext i32 %i.gx to i64
@@ -639,104 +645,50 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i: ; preds = %bb.
   br label %.body
 
 bb.am:                                            ; preds = %bb.af
-  br i1 %i.gf, label %.loopexit76.i, label %.loopexit76.i.loopexit
+  br i1 %i.gf, label %.lr.ph81.i.1, label %.loopexit76.i.loopexit
 
 .loopexit76.i.loopexit:                           ; preds = %bb.am
   %i.hj = getelementptr inbounds nuw i8, ptr %.06286.i, i64 4
-  %wide.masked.load.a = call <4 x i32> @llvm.masked.load.v4i32.p0(ptr nonnull align 4 %i.hj, <4 x i1> %i.gl, <4 x i32> poison), !tbaa !39
+  %wide.masked.load.a = call <4 x i32> @llvm.masked.load.v4i32.p0(ptr nonnull align 4 %i.hj, <4 x i1> %10, <4 x i32> poison), !tbaa !39
   %i.hk = sext <4 x i32> %wide.masked.load.a to <4 x i64>
   %wide.gep.a = getelementptr inbounds [36 x i8], ptr %i.gi, <4 x i64> %i.hk
-  %wide.masked.gather.a = call <4 x float> @llvm.masked.gather.v4f32.v4p0(<4 x ptr> align 4 %wide.gep.a, <4 x i1> %i.gl, <4 x float> poison), !tbaa !89
+  %wide.masked.gather.a = call <4 x float> @llvm.masked.gather.v4f32.v4p0(<4 x ptr> align 4 %wide.gep.a, <4 x i1> %10, <4 x float> poison), !tbaa !89
   %i.hl = fcmp olt <4 x float> %wide.masked.gather.a, splat (float 1.500000e+00)
-  %i.hm = select <4 x i1> %i.gl, <4 x i1> %i.hl, <4 x i1> zeroinitializer
+  %i.hm = select <4 x i1> %10, <4 x i1> %i.hl, <4 x i1> zeroinitializer
   %.fr183 = freeze <4 x i1> %i.hm
   %i.hn = bitcast <4 x i1> %.fr183 to i4
   %.not184 = icmp eq i4 %i.hn, 0
-  br label %.loopexit76.i
-
-.loopexit76.i:                                    ; preds = %.loopexit76.i.loopexit, %bb.am
-  %.2.i61 = phi i1 [ true, %bb.am ], [ %.not184, %.loopexit76.i.loopexit ] ; 3 uses
-  br i1 %i.gk, label %.loopexit.i, label %.lr.ph81.i
-
-.lr.ph81.i:                                       ; preds = %.loopexit76.i
-  %10 = getelementptr inbounds nuw i8, ptr %.06286.i, i64 4
-  %11 = load i32, ptr %10, align 4, !tbaa !39
-  %12 = sext i32 %11 to i64
-  %13 = getelementptr inbounds [36 x i8], ptr %i.gi, i64 %12 ; 2 uses
-  %14 = load float, ptr %13, align 4, !tbaa !89
-  %15 = fcmp olt float %14, 1.500000e+00
-  br i1 %15, label %16, label %.lr.ph81.i.1
-
-16:                                               ; preds = %.lr.ph81.i
-  %17 = getelementptr inbounds nuw i8, ptr %13, i64 4
-  %18 = load float, ptr %17, align 4, !tbaa !90
-  %19 = call noundef float @llvm.fabs.f32(float %18)
-  %20 = fcmp uge float %19, %i.gg
-  %spec.select74.i = and i1 %20, %.2.i61
   br label %.lr.ph81.i.1
 
-.lr.ph81.i.1:                                     ; preds = %.lr.ph81.i, %16
-  %.4.i = phi i1 [ %.2.i61, %.lr.ph81.i ], [ %spec.select74.i, %16 ] ; 2 uses
-  %21 = getelementptr inbounds nuw i8, ptr %.06286.i, i64 8
-  %22 = load i32, ptr %21, align 4, !tbaa !39
-  %23 = sext i32 %22 to i64
-  %24 = getelementptr inbounds [36 x i8], ptr %i.gi, i64 %23 ; 2 uses
-  %25 = load float, ptr %24, align 4, !tbaa !89
-  %26 = fcmp olt float %25, 1.500000e+00
-  br i1 %26, label %27, label %.lr.ph81.i.2
+.lr.ph81.i.1:                                     ; preds = %.loopexit76.i.loopexit, %bb.am
+  %.4.i = phi i1 [ true, %bb.am ], [ %.not184, %.loopexit76.i.loopexit ] ; 2 uses
+  br i1 %i.gk, label %bb.an, label %.lr.ph81.i.2
 
-27:                                               ; preds = %.lr.ph81.i.1
-  %28 = getelementptr inbounds nuw i8, ptr %24, i64 4
-  %29 = load float, ptr %28, align 4, !tbaa !90
-  %30 = call noundef float @llvm.fabs.f32(float %29)
-  %31 = fcmp uge float %30, %i.gg
-  %spec.select74.i.1 = select i1 %31, i1 %.4.i, i1 false
-  br label %.lr.ph81.i.2
-
-.lr.ph81.i.2:                                     ; preds = %.lr.ph81.i.1, %27
-  %.4.i.1 = phi i1 [ %.4.i, %.lr.ph81.i.1 ], [ %spec.select74.i.1, %27 ] ; 2 uses
-  %32 = getelementptr inbounds nuw i8, ptr %.06286.i, i64 12
-  %33 = load i32, ptr %32, align 4, !tbaa !39
-  %34 = sext i32 %33 to i64
-  %35 = getelementptr inbounds [36 x i8], ptr %i.gi, i64 %34 ; 2 uses
-  %36 = load float, ptr %35, align 4, !tbaa !89
-  %37 = fcmp olt float %36, 1.500000e+00
-  br i1 %37, label %38, label %bb.an
-
-38:                                               ; preds = %.lr.ph81.i.2
-  %39 = getelementptr inbounds nuw i8, ptr %35, i64 4
-  %40 = load float, ptr %39, align 4, !tbaa !90
-  %41 = call noundef float @llvm.fabs.f32(float %40)
-  %42 = fcmp uge float %41, %i.gg
-  %spec.select74.i.2 = select i1 %42, i1 %.4.i.1, i1 false
+.lr.ph81.i.2:                                     ; preds = %.lr.ph81.i.1
+  %11 = getelementptr inbounds nuw i8, ptr %.06286.i, i64 4
+  %wide.masked.load = call <4 x i32> @llvm.masked.load.v4i32.p0(ptr nonnull align 4 %11, <4 x i1> %i.gl, <4 x i32> poison), !tbaa !39
+  %12 = sext <4 x i32> %wide.masked.load to <4 x i64>
+  %wide.gep = getelementptr inbounds [36 x i8], ptr %i.gi, <4 x i64> %12 ; 2 uses
+  %wide.masked.gather = call <4 x float> @llvm.masked.gather.v4f32.v4p0(<4 x ptr> align 4 %wide.gep, <4 x i1> %i.gl, <4 x float> poison), !tbaa !89
+  %13 = fcmp olt <4 x float> %wide.masked.gather, splat (float 1.500000e+00) ; 2 uses
+  %14 = select <4 x i1> %i.gl, <4 x i1> %13, <4 x i1> zeroinitializer
+  %wide.gep184 = getelementptr inbounds nuw i8, <4 x ptr> %wide.gep, i64 4
+  %15 = select <4 x i1> %i.gl, <4 x i1> %13, <4 x i1> zeroinitializer
+  %wide.masked.gather185 = call <4 x float> @llvm.masked.gather.v4f32.v4p0(<4 x ptr> align 4 %wide.gep184, <4 x i1> %15, <4 x float> poison), !tbaa !90
+  %16 = call <4 x float> @llvm.fabs.v4f32(<4 x float> %wide.masked.gather185)
+  %17 = fcmp olt <4 x float> %16, %broadcast.splat182
+  %18 = select <4 x i1> %14, <4 x i1> %17, <4 x i1> zeroinitializer
+  %.fr198 = freeze <4 x i1> %18
+  %19 = bitcast <4 x i1> %.fr198 to i4
+  %.not199 = icmp eq i4 %19, 0
+  %rdx.select = and i1 %.not199, %.4.i
   br label %bb.an
 
-bb.an:                                            ; preds = %38, %.lr.ph81.i.2
-  %.4.i.2 = phi i1 [ %.4.i.1, %.lr.ph81.i.2 ], [ %spec.select74.i.2, %38 ] ; 3 uses
-  br i1 %i.q, label %.loopexit.i, label %.lr.ph81.i.3
+bb.an:                                            ; preds = %.lr.ph81.i.2, %.lr.ph81.i.1
+  %.4.i.2 = phi i1 [ %.4.i, %.lr.ph81.i.1 ], [ %rdx.select, %.lr.ph81.i.2 ]
+  br i1 %.4.i.2, label %bb.ao, label %bb.ar
 
-.lr.ph81.i.3:                                     ; preds = %bb.an
-  %43 = getelementptr inbounds nuw i8, ptr %.06286.i, i64 16
-  %44 = load i32, ptr %43, align 4, !tbaa !39
-  %45 = sext i32 %44 to i64
-  %46 = getelementptr inbounds [36 x i8], ptr %i.gi, i64 %45 ; 2 uses
-  %47 = load float, ptr %46, align 4, !tbaa !89
-  %48 = fcmp olt float %47, 1.500000e+00
-  br i1 %48, label %49, label %.loopexit.i
-
-49:                                               ; preds = %.lr.ph81.i.3
-  %50 = getelementptr inbounds nuw i8, ptr %46, i64 4
-  %51 = load float, ptr %50, align 4, !tbaa !90
-  %52 = call noundef float @llvm.fabs.f32(float %51)
-  %53 = fcmp uge float %52, %i.gg
-  %spec.select74.i.3 = select i1 %53, i1 %.4.i.2, i1 false
-  br label %.loopexit.i
-
-.loopexit.i:                                      ; preds = %bb.an, %49, %.lr.ph81.i.3, %.loopexit76.i
-  %.5.i = phi i1 [ %.2.i61, %.loopexit76.i ], [ %.4.i.2, %bb.an ], [ %.4.i.2, %.lr.ph81.i.3 ], [ %spec.select74.i.3, %49 ]
-  br i1 %.5.i, label %bb.ao, label %bb.ar
-
-bb.ao:                                            ; preds = %.loopexit.i
+bb.ao:                                            ; preds = %bb.an
   %i.ho = sext i32 %i.ha to i64                   ; 2 uses
   %i.hp = getelementptr inbounds [4 x i8], ptr %i.gc, i64 %i.ho ; 4 uses
   %i.hq = load i32, ptr %i.hp, align 4, !tbaa !39 ; 3 uses
@@ -795,8 +747,8 @@ bb.aq:                                            ; preds = %.lr.ph84.i
   %.pre118.i = load i32, ptr %i.gp, align 8, !tbaa !84
   br label %bb.ar
 
-bb.ar:                                            ; preds = %._crit_edge.i, %.loopexit.i
-  %i.im = phi i32 [ %.pre118.i, %._crit_edge.i ], [ %i.gw, %.loopexit.i ] ; 2 uses
+bb.ar:                                            ; preds = %._crit_edge.i, %bb.an
+  %i.im = phi i32 [ %.pre118.i, %._crit_edge.i ], [ %i.gw, %bb.an ] ; 2 uses
   %i.in = load i32, ptr %i.gv, align 8, !tbaa !92 ; 2 uses
   %i.io = sext i32 %i.in to i64
   %i.ip = getelementptr [4 x i8], ptr %.06286.i, i64 %i.io
@@ -1199,20 +1151,20 @@ bb.f:                                             ; preds = %bb.e, %bb.d, %._cri
   ret void
 }
 
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare float @llvm.fabs.f32(float) #11
-
 ; Function Attrs: nofree nounwind
-declare noundef i32 @fputc(i32 noundef, ptr noundef captures(none)) local_unnamed_addr #12
+declare noundef i32 @fputc(i32 noundef, ptr noundef captures(none)) local_unnamed_addr #11
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.vector.reduce.add.v8i32(<8 x i32>) #11
+declare i32 @llvm.vector.reduce.add.v8i32(<8 x i32>) #12
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
 declare <4 x i32> @llvm.masked.load.v4i32.p0(ptr captures(none), <4 x i1>, <4 x i32>) #13
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(read)
 declare <4 x float> @llvm.masked.gather.v4f32.v4p0(<4 x ptr>, <4 x i1>, <4 x float>) #14
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <4 x float> @llvm.fabs.v4f32(<4 x float>) #12
 
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="skylake-avx512" "target-features"="+adx,+aes,+avx,+avx2,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512vl,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdrnd,+rdseed,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
@@ -1225,8 +1177,8 @@ attributes #7 = { noreturn "no-trapping-math"="true" "stack-protector-buffer-siz
 attributes #8 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="skylake-avx512" "target-features"="+adx,+aes,+avx,+avx2,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512vl,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdrnd,+rdseed,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves" }
 attributes #9 = { nobuiltin nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="skylake-avx512" "target-features"="+adx,+aes,+avx,+avx2,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512vl,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdrnd,+rdseed,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves" }
 attributes #10 = { nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="skylake-avx512" "target-features"="+adx,+aes,+avx,+avx2,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512vl,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdrnd,+rdseed,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves" }
-attributes #11 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #12 = { nofree nounwind }
+attributes #11 = { nofree nounwind }
+attributes #12 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
 attributes #13 = { nocallback nofree nosync nounwind willreturn memory(argmem: read) }
 attributes #14 = { nocallback nofree nosync nounwind willreturn memory(read) }
 attributes #15 = { nounwind }

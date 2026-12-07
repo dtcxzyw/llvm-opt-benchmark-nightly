@@ -179,14 +179,13 @@ bb.a:
   %i.e = select i1 %i.a, i32 1, i32 %i.d          ; 3 uses
   store i32 %i.e, ptr %0, align 4, !tbaa !7
   %i.f = shl nuw nsw i32 %i.e, 2
-  %i.g = zext nneg i32 %i.f to i64
+  %i.g = zext nneg i32 %i.f to i64                ; 2 uses
   %i.h = add nsw i32 %i.e, -1
   %i.i = zext nneg i32 %i.h to i64
-  %i.j = shl nuw nsw i64 %i.i, 2                  ; 2 uses
+  %i.j = shl nuw nsw i64 %i.i, 2
   %i.k = sub nsw i64 %i.g, %i.j
   %scevgep = getelementptr i8, ptr %0, i64 %i.k
-  %2 = add nuw nsw i64 %i.j, 4
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep, i8 0, i64 %2, i1 false), !tbaa !7
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep, i8 0, i64 %i.g, i1 false), !tbaa !7
   ret ptr %0
 }
 
@@ -589,14 +588,13 @@ bb.a:
   %i.o = select i1 %i.k, i32 1, i32 %i.n          ; 3 uses
   store i32 %i.o, ptr %i.i, align 4, !tbaa !7
   %i.p = shl nuw nsw i32 %i.o, 2
-  %i.q = zext nneg i32 %i.p to i64
+  %i.q = zext nneg i32 %i.p to i64                ; 2 uses
   %i.r = add nsw i32 %i.o, -1
   %i.s = zext nneg i32 %i.r to i64
-  %i.t = shl nuw nsw i64 %i.s, 2                  ; 2 uses
+  %i.t = shl nuw nsw i64 %i.s, 2
   %i.u = sub nsw i64 %i.q, %i.t
   %scevgep.i = getelementptr i8, ptr %i.i, i64 %i.u
-  %1 = add nuw nsw i64 %i.t, 4
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep.i, i8 0, i64 %1, i1 false), !tbaa !7
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep.i, i8 0, i64 %i.q, i1 false), !tbaa !7
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !28   ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 12
@@ -703,14 +701,13 @@ bb.a:
   %i.n = add nuw nsw i32 %i.m, 1
   %i.o = select i1 %i.k, i32 1, i32 %i.n          ; 6 uses
   %i.p = shl nuw nsw i32 %i.o, 2
-  %i.q = zext nneg i32 %i.p to i64
+  %i.q = zext nneg i32 %i.p to i64                ; 2 uses
   %i.r = add nsw i32 %i.o, -1
   %i.s = zext nneg i32 %i.r to i64
-  %i.t = shl nuw nsw i64 %i.s, 2                  ; 3 uses
+  %i.t = shl nuw nsw i64 %i.s, 2                  ; 2 uses
   %i.u = sub nsw i64 %i.q, %i.t
   %scevgep.i = getelementptr i8, ptr %i.i, i64 %i.u
-  %1 = add nuw nsw i64 %i.t, 4
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep.i, i8 0, i64 %1, i1 false), !tbaa !7
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep.i, i8 0, i64 %i.q, i1 false), !tbaa !7
   store i32 %i.o, ptr %i.i, align 4, !tbaa !7
   %i.v = zext nneg i32 %i.o to i64
   %i.w = getelementptr inbounds nuw [4 x i8], ptr %i.i, i64 %i.v
@@ -1113,14 +1110,13 @@ sf_new.exit:                                      ; preds = %bb.b, %bb.c
   %i.an = select i1 %i.aj, i32 1, i32 %i.am       ; 3 uses
   store i32 %i.an, ptr %i.ah, align 4, !tbaa !7
   %i.ao = shl nuw nsw i32 %i.an, 2
-  %i.ap = zext nneg i32 %i.ao to i64
+  %i.ap = zext nneg i32 %i.ao to i64              ; 2 uses
   %i.aq = add nsw i32 %i.an, -1
   %i.ar = zext nneg i32 %i.aq to i64
-  %i.as = shl nuw nsw i64 %i.ar, 2                ; 2 uses
+  %i.as = shl nuw nsw i64 %i.ar, 2
   %i.at = sub nsw i64 %i.ap, %i.as
   %scevgep.i = getelementptr i8, ptr %i.ah, i64 %i.at
-  %1 = add nuw nsw i64 %i.as, 4
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep.i, i8 0, i64 %1, i1 false), !tbaa !7
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep.i, i8 0, i64 %i.ap, i1 false), !tbaa !7
   %i.au = load i32, ptr %i.b, align 4, !tbaa !7
   %i.av = icmp sgt i32 %i.au, 0
   br i1 %i.av, label %.lr.ph, label %._crit_edge
@@ -1523,13 +1519,12 @@ sf_new.exit:                                      ; preds = %bb.b, %bb.c
   %i.at = icmp slt i32 %i.ar, %i.as
   %i.au = sext i32 %i.ad to i64                   ; 4 uses
   %i.av = shl nuw nsw i32 %i.ao, 2
-  %i.aw = zext nneg i32 %i.av to i64
+  %i.aw = zext nneg i32 %i.av to i64              ; 5 uses
   %i.ax = add nsw i32 %i.ao, -1
   %i.ay = zext nneg i32 %i.ax to i64
-  %i.az = shl nuw nsw i64 %i.ay, 2                ; 2 uses
+  %i.az = shl nuw nsw i64 %i.ay, 2
   %i.ba = sub nsw i64 %i.aw, %i.az
   %scevgep92 = getelementptr i8, ptr %i.w, i64 %i.ba ; 4 uses
-  %3 = add nuw nsw i64 %i.az, 4                   ; 4 uses
   %i.bb = sext i32 %i.ai to i64                   ; 4 uses
   br i1 %i.at, label %.lr.ph57.split.us, label %.lr.ph57.split
 
@@ -1550,7 +1545,7 @@ sf_new.exit:                                      ; preds = %bb.b, %bb.c
   %i.bg = mul nsw i64 %indvars.iv101, %i.bb
   %i.bh = getelementptr inbounds [4 x i8], ptr %i.w, i64 %i.bg ; 3 uses
   store i32 %i.ao, ptr %i.bh, align 4, !tbaa !7
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep95, i8 0, i64 %3, i1 false), !tbaa !7
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep95, i8 0, i64 %i.aw, i1 false), !tbaa !7
   br label %.preheader.us.us
 
 .preheader.us.us:                                 ; preds = %.lr.ph57.split.us.split.us, %bb.e
@@ -1629,7 +1624,7 @@ bb.g:                                             ; preds = %bb.f, %._crit_edge.
   %i.cs = mul nsw i64 %indvars.iv89, %i.bb
   %i.ct = getelementptr inbounds [4 x i8], ptr %i.w, i64 %i.cs ; 2 uses
   store i32 %i.ao, ptr %i.ct, align 4, !tbaa !7
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep84, i8 0, i64 %3, i1 false), !tbaa !7
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep84, i8 0, i64 %i.aw, i1 false), !tbaa !7
   br label %.preheader.us
 
 .preheader.us:                                    ; preds = %.lr.ph57.split.us.split, %bb.i
@@ -1686,7 +1681,7 @@ bb.i:                                             ; preds = %bb.h, %.preheader.u
   %i.ds = mul nsw i64 %indvars.iv78, %i.bb
   %i.dt = getelementptr inbounds [4 x i8], ptr %i.w, i64 %i.ds ; 2 uses
   store i32 %i.ao, ptr %i.dt, align 4, !tbaa !7
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep74, i8 0, i64 %3, i1 false), !tbaa !7
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep74, i8 0, i64 %i.aw, i1 false), !tbaa !7
   br label %.preheader.us61
 
 .preheader.us61:                                  ; preds = %.lr.ph57.split.split.us, %bb.k
@@ -1731,7 +1726,7 @@ bb.k:                                             ; preds = %bb.j, %.preheader.u
   %i.el = mul nsw i64 %indvars.iv, %i.bb
   %i.em = getelementptr inbounds [4 x i8], ptr %i.w, i64 %i.el
   store i32 %i.ao, ptr %i.em, align 4, !tbaa !7
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep68, i8 0, i64 %3, i1 false), !tbaa !7
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep68, i8 0, i64 %i.aw, i1 false), !tbaa !7
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.en = getelementptr inbounds [4 x i8], ptr %.04756, i64 %i.au ; 2 uses
   %i.eo = icmp ult ptr %i.en, %i.ag
@@ -1927,13 +1922,12 @@ sf_new.exit:                                      ; preds = %bb.d, %bb.e
   %i.bg = add nuw nsw i32 %i.bf, 1
   %i.bh = select i1 %i.bd, i32 1, i32 %i.bg       ; 3 uses
   %i.bi = shl nuw nsw i32 %i.bh, 2
-  %i.bj = zext nneg i32 %i.bi to i64
+  %i.bj = zext nneg i32 %i.bi to i64              ; 2 uses
   %i.bk = add nsw i32 %i.bh, -1
   %i.bl = zext nneg i32 %i.bk to i64
-  %i.bm = shl nuw nsw i64 %i.bl, 2                ; 2 uses
+  %i.bm = shl nuw nsw i64 %i.bl, 2
   %i.bn = sub nsw i64 %i.bj, %i.bm
   %scevgep = getelementptr i8, ptr %i.av, i64 %i.bn
-  %2 = add nuw nsw i64 %i.bm, 4
   br label %bb.f
 
 .preheader:                                       ; preds = %bb.f, %sf_new.exit
@@ -1958,7 +1952,7 @@ bb.f:                                             ; preds = %.lr.ph, %bb.f
   store i32 %i.bh, ptr %i.bx, align 4, !tbaa !7
   %i.by = shl nsw i64 %i.bw, 2
   %scevgep37 = getelementptr i8, ptr %scevgep, i64 %i.by
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep37, i8 0, i64 %2, i1 false), !tbaa !7
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep37, i8 0, i64 %i.bj, i1 false), !tbaa !7
   %i.bz = add nuw nsw i32 %.02733, 1              ; 2 uses
   %i.ca = load i32, ptr %i.a, align 4, !tbaa !29  ; 2 uses
   %i.cb = icmp slt i32 %i.bz, %i.ca
@@ -2106,13 +2100,12 @@ sf_new.exit:                                      ; preds = %bb.b, %bb.c
   %i.ah = load i32, ptr %.0.i, align 8, !tbaa !30
   %i.ai = sext i32 %i.ah to i64                   ; 6 uses
   %i.aj = shl nuw nsw i32 %i.ag, 2
-  %i.ak = zext nneg i32 %i.aj to i64
+  %i.ak = zext nneg i32 %i.aj to i64              ; 6 uses
   %i.al = add nsw i32 %i.ag, -1
   %i.am = zext nneg i32 %i.al to i64
-  %i.an = shl nuw nsw i64 %i.am, 2                ; 2 uses
+  %i.an = shl nuw nsw i64 %i.am, 2
   %i.ao = sub nsw i64 %i.ak, %i.an
   %i.ap = shl nsw i64 %i.ai, 2                    ; 5 uses
-  %1 = add nuw nsw i64 %i.an, 4                   ; 5 uses
   %wide.trip.count = zext nneg i32 %i.z to i64    ; 2 uses
   %i.aq = getelementptr i8, ptr %i.v, i64 %i.ao   ; 5 uses
   %xtraiter = and i64 %wide.trip.count, 3         ; 3 uses
@@ -2130,25 +2123,25 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph.new
   %i.as = mul i64 %i.ap, %indvar
   %scevgep = getelementptr i8, ptr %i.aq, i64 %i.as
   store i32 %i.ag, ptr %.03740, align 4, !tbaa !7
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep, i8 0, i64 %1, i1 false), !tbaa !7
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep, i8 0, i64 %i.ak, i1 false), !tbaa !7
   %i.at = getelementptr inbounds [4 x i8], ptr %.03740, i64 %i.ai ; 2 uses
   %indvar.next = or disjoint i64 %indvar, 1
   %i.au = mul i64 %i.ap, %indvar.next
   %scevgep.1 = getelementptr i8, ptr %i.aq, i64 %i.au
   store i32 %i.ag, ptr %i.at, align 4, !tbaa !7
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep.1, i8 0, i64 %1, i1 false), !tbaa !7
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep.1, i8 0, i64 %i.ak, i1 false), !tbaa !7
   %i.av = getelementptr inbounds [4 x i8], ptr %i.at, i64 %i.ai ; 2 uses
   %indvar.next.1 = or disjoint i64 %indvar, 2
   %i.aw = mul i64 %i.ap, %indvar.next.1
   %scevgep.2 = getelementptr i8, ptr %i.aq, i64 %i.aw
   store i32 %i.ag, ptr %i.av, align 4, !tbaa !7
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep.2, i8 0, i64 %1, i1 false), !tbaa !7
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep.2, i8 0, i64 %i.ak, i1 false), !tbaa !7
   %i.ax = getelementptr inbounds [4 x i8], ptr %i.av, i64 %i.ai ; 2 uses
   %indvar.next.2 = or disjoint i64 %indvar, 3
   %i.ay = mul i64 %i.ap, %indvar.next.2
   %scevgep.3 = getelementptr i8, ptr %i.aq, i64 %i.ay
   store i32 %i.ag, ptr %i.ax, align 4, !tbaa !7
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep.3, i8 0, i64 %1, i1 false), !tbaa !7
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep.3, i8 0, i64 %i.ak, i1 false), !tbaa !7
   %i.az = getelementptr inbounds [4 x i8], ptr %i.ax, i64 %i.ai ; 2 uses
   %indvar.next.3 = add nuw nsw i64 %indvar, 4     ; 2 uses
   %niter.next.3 = add i64 %niter, 4               ; 2 uses
@@ -2173,7 +2166,7 @@ bb.e:                                             ; preds = %bb.e, %.epil.prehea
   %i.ba = mul i64 %i.ap, %indvar.epil
   %scevgep.epil = getelementptr i8, ptr %i.aq, i64 %i.ba
   store i32 %i.ag, ptr %.03740.epil, align 4, !tbaa !7
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep.epil, i8 0, i64 %1, i1 false), !tbaa !7
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep.epil, i8 0, i64 %i.ak, i1 false), !tbaa !7
   %i.bb = getelementptr inbounds [4 x i8], ptr %.03740.epil, i64 %i.ai
   %indvar.next.epil = add nuw nsw i64 %indvar.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
@@ -2318,13 +2311,12 @@ sf_new.exit:                                      ; preds = %bb.b, %bb.c
   %i.ae = select i1 %i.j, i32 1, i32 %i.ad        ; 3 uses
   %i.af = sext i32 %i.y to i64                    ; 2 uses
   %i.ag = shl nuw nsw i32 %i.ae, 2
-  %i.ah = zext nneg i32 %i.ag to i64
+  %i.ah = zext nneg i32 %i.ag to i64              ; 2 uses
   %i.ai = add nsw i32 %i.ae, -1
   %i.aj = zext nneg i32 %i.ai to i64
-  %i.ak = shl nuw nsw i64 %i.aj, 2                ; 2 uses
+  %i.ak = shl nuw nsw i64 %i.aj, 2
   %i.al = sub nsw i64 %i.ah, %i.ak
   %i.am = shl nsw i64 %i.af, 2
-  %3 = add nuw nsw i64 %i.ak, 4
   %i.an = getelementptr i8, ptr %i.t, i64 %i.al
   br label %bb.d
 
@@ -2334,7 +2326,7 @@ bb.d:                                             ; preds = %.lr.ph, %bb.d
   %i.ao = mul i64 %i.am, %indvar
   %scevgep = getelementptr i8, ptr %i.an, i64 %i.ao
   store i32 %i.ae, ptr %.04445, align 4, !tbaa !7
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep, i8 0, i64 %3, i1 false), !tbaa !7
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep, i8 0, i64 %i.ah, i1 false), !tbaa !7
   %i.ap = getelementptr inbounds [4 x i8], ptr %.04445, i64 %i.af ; 2 uses
   %i.aq = icmp ult ptr %i.ap, %i.ab
   %indvar.next = add i64 %indvar, 1

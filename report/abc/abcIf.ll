@@ -204,7 +204,6 @@ bb.j:                                             ; preds = %bb.h, %bb.i, %bb.f
   %i.eg = getelementptr i8, ptr %1, i64 40
   %i.eh = getelementptr inbounds nuw i8, ptr %2, i64 44
   %i.ei = getelementptr inbounds nuw i8, ptr %0, i64 256
-  %scevgep = getelementptr inbounds nuw i8, ptr %i.b, i64 1
   br label %bb.k
 
 bb.k:                                             ; preds = %.lr.ph137, %bb.u
@@ -318,21 +317,16 @@ bb.r:                                             ; preds = %._crit_edge
 
 .lr.ph126.preheader:                              ; preds = %._crit_edge, %bb.r
   %i.gl = phi i32 [ %i.gk, %bb.r ], [ 1, %._crit_edge ]
-  %i.gm = phi i32 [ %i.gi, %bb.r ], [ 1, %._crit_edge ] ; 7 uses
+  %i.gm = phi i32 [ %i.gi, %bb.r ], [ 1, %._crit_edge ] ; 6 uses
   %wide.trip.count = zext i32 %i.gl to i64        ; 2 uses
   %i.gn = sext i32 %.192.lcssa to i64
-  %6 = call i32 @llvm.usub.sat.i32(i32 %i.gm, i32 1) ; 2 uses
-  %7 = call i32 @llvm.usub.sat.i32(i32 %i.gm, i32 1)
-  %i.go = zext nneg i32 %7 to i64
-  %scevgep206 = getelementptr i8, ptr %scevgep, i64 %i.go
+  %i.go = zext nneg i32 %i.gm to i64
+  %scevgep206 = getelementptr i8, ptr %i.b, i64 %i.go
   %i.gp = shl nuw nsw i64 %wide.trip.count, 3
   %scevgep207 = getelementptr i8, ptr %i.gb, i64 %i.gp
-  %min.iters.check209 = icmp samesign ult i32 %i.gm, 6
-  %8 = and i32 %6, 255
-  %9 = icmp eq i32 %8, 255
-  %10 = icmp samesign ugt i32 %6, 255
-  %11 = or i1 %9, %10
-  %i.gq = and i32 %i.gm, 2147483644
+  %6 = add nsw i32 %i.gm, -256
+  %or.cond225 = icmp ult i32 %6, -250
+  %i.gq = and i32 %i.gm, 252
   %n.vec212 = zext nneg i32 %i.gq to i64          ; 2 uses
   br label %.lr.ph126
 
@@ -341,10 +335,9 @@ bb.r:                                             ; preds = %._crit_edge
   %.2123 = phi i64 [ %i.gn, %.lr.ph126.preheader ], [ %indvars.iv.next155.lcssa, %.loopexit ] ; 5 uses
   %i.gr = getelementptr inbounds nuw [8 x i8], ptr %i.gb, i64 %indvars.iv157 ; 3 uses
   store i64 0, ptr %i.gr, align 8, !tbaa !108
-  %brmerge = select i1 %min.iters.check209, i1 true, i1 %11
-  br i1 %brmerge, label %scalar.ph208.preheader, label %vector.memcheck210
+  br i1 %or.cond225, label %scalar.ph208.preheader, label %vector.memcheck210
 
-scalar.ph208.preheader:                           ; preds = %.lr.ph126, %vector.memcheck210
+scalar.ph208.preheader:                           ; preds = %vector.memcheck210, %.lr.ph126
   br label %scalar.ph208
 
 vector.memcheck210:                               ; preds = %.lr.ph126
@@ -745,9 +738,6 @@ declare i32 @llvm.umin.i32(i32, i32) #19
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smax.i32(i32, i32) #19
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.usub.sat.i32(i32, i32) #19
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.vector.reduce.or.v2i64(<2 x i64>) #19

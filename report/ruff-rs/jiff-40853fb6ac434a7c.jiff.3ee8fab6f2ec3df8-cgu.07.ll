@@ -1,8 +1,8 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/ruff-rs/original/jiff-40853fb6ac434a7c.jiff.3ee8fab6f2ec3df8-cgu.07?download=true
 inline.NumInlined: 177
 inline.NumDeleted: 76
-loop-unroll.NumCompletelyUnrolled: 10
-loop-unroll.NumRuntimeUnrolled: 13
+loop-unroll.NumCompletelyUnrolled: 11
+loop-unroll.NumRuntimeUnrolled: 12
 loop-unroll.NumUnrolled: 23
 begin_hunk_0_@_RNvMNtNtNtCs5oRRSLMQMUC_4jiff3fmt8temporal7printerNtB2_15DateTimePrinter24print_posix_day_time_wtr:bb.a
 
@@ -205,7 +205,7 @@ _RNvNtNtCs5oRRSLMQMUC_4jiff3fmt6buffer6digits.exit124.i: ; preds = %bb.n, %bb.p
   store i16 %i.er, ptr %i.eo, align 8, !alias.scope !935, !noalias !918
   %.sroa.045.0.i = tail call i8 @llvm.abs.i8(i8 %i.bq, i1 false) ; 5 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !944)
-  %i.es = icmp ult i8 %.sroa.045.0.i, 10          ; 3 uses
+  %i.es = icmp ult i8 %.sroa.045.0.i, 10          ; 2 uses
   %i.et = icmp ult i8 %.sroa.045.0.i, 100         ; 2 uses
   %spec.select30.i = select i1 %i.et, i64 2, i64 3
   %.sroa.0.0.i123.i = select i1 %i.es, i64 1, i64 %spec.select30.i
@@ -250,50 +250,40 @@ _RINvMs4_NtNtCs5oRRSLMQMUC_4jiff3fmt6bufferNtB6_14BorrowedWriter23if_will_fill_t
   %i.fm = sub nuw i64 %i.fh, %.pre-phi78.i
   %i.fn = getelementptr inbounds nuw i8, ptr %i.fk, i64 %.pre-phi78.i ; 3 uses
   %.not.i.i.i = icmp ult i64 %i.fm, %i.fj
-  br i1 %.not.i.i.i, label %3, label %.preheader34.i.preheader, !prof !10
+  br i1 %.not.i.i.i, label %.preheader34.i.preheader, label %.preheader34.i.prol, !prof !10
 
 .preheader34.i.preheader:                         ; preds = %_RINvMs4_NtNtCs5oRRSLMQMUC_4jiff3fmt6bufferNtB6_14BorrowedWriter23if_will_fill_then_flushhEBa_.exit.i.thread.i
-  %xtraiter = and i64 %i.fj, 1
-  %lcmp.mod.not = icmp eq i64 %xtraiter, 0
-  br i1 %lcmp.mod.not, label %.preheader34.i.prol.loopexit, label %.preheader34.i.prol
-
-.preheader34.i.prol:                              ; preds = %.preheader34.i.preheader
-  %i.fo = add nsw i64 %i.fj, -1                   ; 2 uses
-  %i.fp = getelementptr inbounds nuw i8, ptr %i.fn, i64 %i.fo
-  %i.fq = urem i8 %.sroa.045.0.i, 10
-  %i.fr = or disjoint i8 %i.fq, 48
-  store i8 %i.fr, ptr %i.fp, align 1, !noalias !950
-  %2 = udiv i8 %.sroa.045.0.i, 10
-  br label %.preheader34.i.prol.loopexit
-
-.preheader34.i.prol.loopexit:                     ; preds = %.preheader34.i.prol, %.preheader34.i.preheader
-  %.sroa.0.0.i.i36.i.unr = phi i8 [ %.sroa.045.0.i, %.preheader34.i.preheader ], [ %2, %.preheader34.i.prol ]
-  %.sroa.03.0.i.i35.i.unr = phi i64 [ %i.fj, %.preheader34.i.preheader ], [ %i.fo, %.preheader34.i.prol ]
-  br i1 %i.es, label %.unr-lcssa, label %.preheader34.i
-
-3:                                                ; preds = %_RINvMs4_NtNtCs5oRRSLMQMUC_4jiff3fmt6bufferNtB6_14BorrowedWriter23if_will_fill_then_flushhEBa_.exit.i.thread.i
   tail call void @_RNvNtCs4NRVxsYgnAr_4core6option13expect_failed(ptr noalias noundef nonnull readonly captures(address, read_provenance) @10, i64 noundef 48, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @11) #13, !noalias !950
   unreachable
 
-.preheader34.i:                                   ; preds = %.preheader34.i.prol.loopexit, %.preheader34.i
-  %.sroa.0.0.i.i36.i = phi i8 [ %10, %.preheader34.i ], [ %.sroa.0.0.i.i36.i.unr, %.preheader34.i.prol.loopexit ] ; 3 uses
-  %.sroa.03.0.i.i35.i = phi i64 [ %8, %.preheader34.i ], [ %.sroa.03.0.i.i35.i.unr, %.preheader34.i.prol.loopexit ] ; 2 uses
-  %4 = getelementptr i8, ptr %i.fn, i64 %.sroa.03.0.i.i35.i
-  %5 = getelementptr i8, ptr %4, i64 -1
-  %6 = urem i8 %.sroa.0.0.i.i36.i, 10
-  %7 = or disjoint i8 %6, 48
-  store i8 %7, ptr %5, align 1, !noalias !950
-  %i.fs = udiv i8 %.sroa.0.0.i.i36.i, 10
-  %8 = add nsw i64 %.sroa.03.0.i.i35.i, -2        ; 3 uses
-  %i.ft = getelementptr inbounds nuw i8, ptr %i.fn, i64 %8
-  %9 = urem i8 %i.fs, 10
-  %i.fu = or disjoint i8 %9, 48
-  store i8 %i.fu, ptr %i.ft, align 1, !noalias !950
-  %10 = udiv i8 %.sroa.0.0.i.i36.i, 100
-  %.not8.i.i.i.1 = icmp eq i64 %8, 0
+.preheader34.i.prol:                              ; preds = %_RINvMs4_NtNtCs5oRRSLMQMUC_4jiff3fmt6bufferNtB6_14BorrowedWriter23if_will_fill_then_flushhEBa_.exit.i.thread.i
+  %i.fo = add nsw i64 %i.fj, -1                   ; 2 uses
+  %i.fp = getelementptr inbounds nuw i8, ptr %i.fn, i64 %i.fo
+  %i.fq = urem i8 %.sroa.045.0.i, 10
+  %2 = udiv i8 %.sroa.045.0.i, 10
+  %i.fr = or disjoint i8 %i.fq, 48
+  store i8 %i.fr, ptr %i.fp, align 1, !noalias !950
+  %.not8.i.i.i = icmp eq i64 %i.fo, 0
+  br i1 %.not8.i.i.i, label %.unr-lcssa, label %.preheader34.i.prol.loopexit
+
+.preheader34.i.prol.loopexit:                     ; preds = %.preheader34.i.prol
+  %3 = add nsw i64 %i.fj, -2                      ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %i.fn, i64 %3
+  %5 = urem i8 %2, 10
+  %6 = or disjoint i8 %5, 48
+  store i8 %6, ptr %4, align 1, !noalias !950
+  %.not8.i.i.i.1 = icmp eq i64 %3, 0
   br i1 %.not8.i.i.i.1, label %.unr-lcssa, label %.preheader34.i
 
-.unr-lcssa:                                       ; preds = %.preheader34.i, %.preheader34.i.prol.loopexit
+.preheader34.i:                                   ; preds = %.preheader34.i.prol.loopexit
+  %i.fs = udiv i8 %.sroa.045.0.i, 100
+  %i.ft = getelementptr i8, ptr %i.fn, i64 %i.fj
+  %7 = getelementptr i8, ptr %i.ft, i64 -3
+  %i.fu = or disjoint i8 %i.fs, 48
+  store i8 %i.fu, ptr %7, align 1, !noalias !950
+  br label %.unr-lcssa
+
+.unr-lcssa:                                       ; preds = %.preheader34.i, %.preheader34.i.prol.loopexit, %.preheader34.i.prol
   %i.fv = zext nneg i8 %.sroa.0.0.i121.i to i16
   %i.fw = add i16 %i.fg, %i.fv
   store i16 %i.fw, ptr %i.fl, align 8, !alias.scope !949, !noalias !918

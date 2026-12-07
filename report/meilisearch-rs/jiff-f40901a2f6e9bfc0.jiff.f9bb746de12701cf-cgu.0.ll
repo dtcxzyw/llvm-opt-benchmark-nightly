@@ -1,8 +1,8 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/meilisearch-rs/original/jiff-f40901a2f6e9bfc0.jiff.f9bb746de12701cf-cgu.0?download=true
 inline.NumInlined: 4054
 inline.NumDeleted: 1353
-loop-unroll.NumCompletelyUnrolled: 60
-loop-unroll.NumRuntimeUnrolled: 12
+loop-unroll.NumCompletelyUnrolled: 61
+loop-unroll.NumRuntimeUnrolled: 11
 loop-unroll.NumUnrolled: 73
 begin_hunk_0_@_ZN4jiff3fmt7rfc282215DateTimePrinter22print_civil_always_utc17h32ea64e5a6d5ade7E:bb.a
 bb.t:                                             ; preds = %_ZN4jiff3fmt6buffer14BorrowedBuffer9write_str17h692450a93e79360bE.exit39
@@ -205,7 +205,7 @@ _ZN4jiff3fmt6buffer14BorrowedBuffer9write_str17h692450a93e79360bE.exit37: ; pred
   store i16 %i.aq, ptr %i.af, align 8, !alias.scope !3208
   %.sroa.09.0 = tail call i8 @llvm.abs.i8(i8 %.sroa.3.0.copyload, i1 false) ; 5 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3211)
-  %i.ar = icmp ult i8 %.sroa.09.0, 10             ; 2 uses
+  %i.ar = icmp ult i8 %.sroa.09.0, 10
   %i.as = icmp ult i8 %.sroa.09.0, 100
   %spec.select.i = select i1 %i.as, i8 2, i8 3
   %.sroa.0.0.i.i38 = select i1 %i.ar, i8 1, i8 %spec.select.i ; 2 uses
@@ -214,50 +214,40 @@ _ZN4jiff3fmt6buffer14BorrowedBuffer9write_str17h692450a93e79360bE.exit37: ; pred
   %i.av = sub nuw i64 %i.ae, %i.au
   %i.aw = getelementptr inbounds nuw i8, ptr %i.ak, i64 %i.au ; 3 uses
   %.not.i39 = icmp ult i64 %i.av, %i.at
-  br i1 %.not.i39, label %6, label %.preheader.i.preheader, !prof !75
+  br i1 %.not.i39, label %.preheader.i.preheader, label %.preheader.i.prol, !prof !75
 
 .preheader.i.preheader:                           ; preds = %_ZN4jiff3fmt6buffer14BorrowedBuffer9write_str17h692450a93e79360bE.exit37
-  %xtraiter = and i64 %i.at, 1
-  %lcmp.mod.not = icmp eq i64 %xtraiter, 0
-  br i1 %lcmp.mod.not, label %.preheader.i.prol.loopexit, label %.preheader.i.prol
-
-.preheader.i.prol:                                ; preds = %.preheader.i.preheader
-  %i.ax = add nsw i64 %i.at, -1                   ; 2 uses
-  %i.ay = getelementptr inbounds nuw i8, ptr %i.aw, i64 %i.ax
-  %i.az = urem i8 %.sroa.09.0, 10
-  %i.ba = or disjoint i8 %i.az, 48
-  store i8 %i.ba, ptr %i.ay, align 1, !noalias !3211
-  %5 = udiv i8 %.sroa.09.0, 10
-  br label %.preheader.i.prol.loopexit
-
-.preheader.i.prol.loopexit:                       ; preds = %.preheader.i.prol, %.preheader.i.preheader
-  %.sroa.0.010.i.unr = phi i8 [ %.sroa.09.0, %.preheader.i.preheader ], [ %5, %.preheader.i.prol ]
-  %.sroa.03.09.i.unr = phi i64 [ %i.at, %.preheader.i.preheader ], [ %i.ax, %.preheader.i.prol ]
-  br i1 %i.ar, label %_ZN4jiff3fmt6buffer14BorrowedBuffer9write_int17h42f62f1f625f5571E.exit, label %.preheader.i
-
-6:                                                ; preds = %_ZN4jiff3fmt6buffer14BorrowedBuffer9write_str17h692450a93e79360bE.exit37
   tail call void @_ZN4core6option13expect_failed17h1729d0bd73171c50E(ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @123, i64 noundef 48, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @145) #45, !noalias !3211
   unreachable
 
-.preheader.i:                                     ; preds = %.preheader.i.prol.loopexit, %.preheader.i
-  %.sroa.0.010.i = phi i8 [ %13, %.preheader.i ], [ %.sroa.0.010.i.unr, %.preheader.i.prol.loopexit ] ; 3 uses
-  %.sroa.03.09.i = phi i64 [ %11, %.preheader.i ], [ %.sroa.03.09.i.unr, %.preheader.i.prol.loopexit ] ; 2 uses
-  %7 = getelementptr i8, ptr %i.aw, i64 %.sroa.03.09.i
-  %8 = getelementptr i8, ptr %7, i64 -1
-  %9 = urem i8 %.sroa.0.010.i, 10
-  %10 = or disjoint i8 %9, 48
-  store i8 %10, ptr %8, align 1, !noalias !3211
-  %i.bb = udiv i8 %.sroa.0.010.i, 10
-  %11 = add nsw i64 %.sroa.03.09.i, -2            ; 3 uses
-  %i.bc = getelementptr inbounds nuw i8, ptr %i.aw, i64 %11
-  %12 = urem i8 %i.bb, 10
-  %i.bd = or disjoint i8 %12, 48
-  store i8 %i.bd, ptr %i.bc, align 1, !noalias !3211
-  %13 = udiv i8 %.sroa.0.010.i, 100
-  %.not8.i.1 = icmp eq i64 %11, 0
+.preheader.i.prol:                                ; preds = %_ZN4jiff3fmt6buffer14BorrowedBuffer9write_str17h692450a93e79360bE.exit37
+  %i.ax = add nsw i64 %i.at, -1                   ; 2 uses
+  %i.ay = getelementptr inbounds nuw i8, ptr %i.aw, i64 %i.ax
+  %i.az = urem i8 %.sroa.09.0, 10
+  %5 = udiv i8 %.sroa.09.0, 10
+  %i.ba = or disjoint i8 %i.az, 48
+  store i8 %i.ba, ptr %i.ay, align 1, !noalias !3211
+  %.not8.i = icmp eq i64 %i.ax, 0
+  br i1 %.not8.i, label %_ZN4jiff3fmt6buffer14BorrowedBuffer9write_int17h42f62f1f625f5571E.exit, label %.preheader.i.prol.loopexit
+
+.preheader.i.prol.loopexit:                       ; preds = %.preheader.i.prol
+  %6 = add nsw i64 %i.at, -2                      ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %i.aw, i64 %6
+  %8 = urem i8 %5, 10
+  %9 = or disjoint i8 %8, 48
+  store i8 %9, ptr %7, align 1, !noalias !3211
+  %.not8.i.1 = icmp eq i64 %6, 0
   br i1 %.not8.i.1, label %_ZN4jiff3fmt6buffer14BorrowedBuffer9write_int17h42f62f1f625f5571E.exit, label %.preheader.i
 
-_ZN4jiff3fmt6buffer14BorrowedBuffer9write_int17h42f62f1f625f5571E.exit: ; preds = %.preheader.i, %.preheader.i.prol.loopexit
+.preheader.i:                                     ; preds = %.preheader.i.prol.loopexit
+  %i.bb = udiv i8 %.sroa.09.0, 100
+  %i.bc = getelementptr i8, ptr %i.aw, i64 %i.at
+  %10 = getelementptr i8, ptr %i.bc, i64 -3
+  %i.bd = or disjoint i8 %i.bb, 48
+  store i8 %i.bd, ptr %10, align 1, !noalias !3211
+  br label %_ZN4jiff3fmt6buffer14BorrowedBuffer9write_int17h42f62f1f625f5571E.exit
+
+_ZN4jiff3fmt6buffer14BorrowedBuffer9write_int17h42f62f1f625f5571E.exit: ; preds = %.preheader.i, %.preheader.i.prol.loopexit, %.preheader.i.prol
   %i.be = zext nneg i8 %.sroa.0.0.i.i38 to i16
   %i.bf = add i16 %i.aq, %i.be                    ; 16 uses
   store i16 %i.bf, ptr %i.af, align 8, !alias.scope !3211
