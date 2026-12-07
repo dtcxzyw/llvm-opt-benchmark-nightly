@@ -205,18 +205,18 @@ bb.r:                                             ; preds = %bb.p, %bb.q
   %i.fc = phi <2 x float> [ %i.ev, %bb.q ], [ %i.ex, %bb.p ] ; 2 uses
   %i.fd = phi <2 x float> [ %i.ez, %bb.q ], [ %i.ey, %bb.p ] ; 2 uses
   %i.fe = phi <2 x float> [ %i.ey, %bb.q ], [ %i.ez, %bb.p ] ; 2 uses
+  %13 = fmul reassoc nsz arcp contract afn <2 x float> %i.fc, %i.fc ; 3 uses
+  %14 = fmul reassoc nsz arcp contract afn <2 x float> %i.fe, %i.fe
+  %15 = fmul reassoc nsz arcp contract afn <2 x float> %i.fb, %i.fb ; 3 uses
+  %i.ff = fmul reassoc nsz arcp contract afn <2 x float> %i.fd, %i.fd
   %sincos.i = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %.0) ; 2 uses
   %sin.i = extractvalue { float, float } %sincos.i, 0 ; 2 uses
   %cos.i = extractvalue { float, float } %sincos.i, 1 ; 2 uses
-  %i.ff = fmul reassoc nsz arcp contract afn <2 x float> %i.fc, %i.fc ; 3 uses
-  %13 = fmul reassoc nsz arcp contract afn <2 x float> %i.fe, %i.fe
-  %14 = fmul reassoc nsz arcp contract afn <2 x float> %i.fb, %i.fb ; 3 uses
-  %15 = fmul reassoc nsz arcp contract afn <2 x float> %i.fd, %i.fd
   %.not.i129 = icmp eq i64 %i.cv, 0
   br i1 %.not.i129, label %_fill_mask.exit, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.r
-  %i.fg = fmul reassoc nsz arcp contract afn <2 x float> %14, %i.ff ; 3 uses
+  %i.fg = fmul reassoc nsz arcp contract afn <2 x float> %15, %13 ; 3 uses
   %min.iters.check174 = icmp ult i64 %i.cv, 8
   br i1 %min.iters.check174, label %scalar.ph.preheader, label %vector.memcheck
 
@@ -241,10 +241,10 @@ vector.ph175:                                     ; preds = %vector.memcheck
   %broadcast.splat186 = shufflevector <8 x float> %broadcast.splatinsert185, <8 x float> poison, <8 x i32> zeroinitializer ; 2 uses
   %broadcast.splatinsert187 = insertelement <8 x float> poison, float %sin.i, i64 0
   %broadcast.splat188 = shufflevector <8 x float> %broadcast.splatinsert187, <8 x float> poison, <8 x i32> zeroinitializer ; 2 uses
-  %broadcast.splat190 = shufflevector <2 x float> %i.ff, <2 x float> poison, <8 x i32> zeroinitializer
-  %broadcast.splat192 = shufflevector <2 x float> %14, <2 x float> poison, <8 x i32> zeroinitializer
-  %broadcast.splat194 = shufflevector <2 x float> %i.ff, <2 x float> poison, <8 x i32> <i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1>
-  %broadcast.splat196 = shufflevector <2 x float> %14, <2 x float> poison, <8 x i32> <i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1>
+  %broadcast.splat190 = shufflevector <2 x float> %13, <2 x float> poison, <8 x i32> zeroinitializer
+  %broadcast.splat192 = shufflevector <2 x float> %15, <2 x float> poison, <8 x i32> zeroinitializer
+  %broadcast.splat194 = shufflevector <2 x float> %13, <2 x float> poison, <8 x i32> <i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1>
+  %broadcast.splat196 = shufflevector <2 x float> %15, <2 x float> poison, <8 x i32> <i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1>
   br label %vector.body197
 
 vector.body197:                                   ; preds = %vector.body197, %vector.ph175
@@ -334,8 +334,8 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.hu = shufflevector <2 x float> %i.ht, <2 x float> %i.hs, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.hv = fmul reassoc nsz arcp contract afn <2 x float> %i.hu, %i.hu ; 2 uses
   %i.hw = shufflevector <2 x float> %i.hv, <2 x float> poison, <2 x i32> <i32 1, i32 0>
-  %i.hx = fmul reassoc nsz arcp contract afn <2 x float> %i.hw, %13
-  %i.hy = fmul reassoc nsz arcp contract afn <2 x float> %i.hv, %15
+  %i.hx = fmul reassoc nsz arcp contract afn <2 x float> %i.hw, %14
+  %i.hy = fmul reassoc nsz arcp contract afn <2 x float> %i.hv, %i.ff
   %i.hz = fadd reassoc nsz arcp contract afn <2 x float> %i.hy, %i.hx
   %i.ia = fdiv reassoc nsz arcp contract afn <2 x float> %i.fg, %i.hz ; 2 uses
   %i.ib = extractelement <2 x float> %i.ia, i64 1 ; 2 uses

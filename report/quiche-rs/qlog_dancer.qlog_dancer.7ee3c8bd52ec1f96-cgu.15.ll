@@ -205,14 +205,14 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
     #dbg_value(ptr poison, !24985, !DIExpression(DW_OP_deref, DW_OP_LLVM_fragment, 0, 64), !24865)
     #dbg_value(ptr poison, !24986, !DIExpression(DW_OP_deref, DW_OP_plus_uconst, 24, DW_OP_LLVM_fragment, 0, 64), !24865)
     #dbg_value(double %i.au, !24984, !DIExpression(), !24865)
-  %sincos.i.i.i.i.i = tail call { double, double } @llvm.sincos.f64(double %i.au), !dbg !25085 ; 2 uses
-  %sin.i.i.i.i.i = extractvalue { double, double } %sincos.i.i.i.i.i, 0, !dbg !25085
-  %cos.i.i.i.i.i = extractvalue { double, double } %sincos.i.i.i.i.i, 1, !dbg !25085
     #dbg_value(ptr poison, !24976, !DIExpression(DW_OP_deref, DW_OP_deref), !24866)
     #dbg_value(ptr poison, !24977, !DIExpression(DW_OP_deref, DW_OP_plus_uconst, 8, DW_OP_deref), !24866)
     #dbg_value(ptr poison, !24978, !DIExpression(DW_OP_deref, DW_OP_plus_uconst, 16, DW_OP_deref), !24866)
     #dbg_value(double %i.au, !24975, !DIExpression(), !24866)
     #dbg_value(double %i.au, !25016, !DIExpression(), !24867)
+  %sincos.i.i.i.i.i = tail call { double, double } @llvm.sincos.f64(double %i.au), !dbg !25085 ; 2 uses
+  %sin.i.i.i.i.i = extractvalue { double, double } %sincos.i.i.i.i.i, 0, !dbg !25085
+  %cos.i.i.i.i.i = extractvalue { double, double } %sincos.i.i.i.i.i, 1, !dbg !25085
   %i.av = load i32, ptr %.sroa.01.0.copyload, align 4, !dbg !25075, !noalias !24971, !noundef !3745
     #dbg_value(i32 %i.av, !24999, !DIExpression(), !24868)
   %i.aw = sitofp i32 %i.av to double, !dbg !25076 ; 2 uses
@@ -424,14 +424,14 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
     #dbg_value(ptr poison, !25312, !DIExpression(DW_OP_deref, DW_OP_LLVM_fragment, 0, 64), !25192)
     #dbg_value(ptr poison, !25313, !DIExpression(DW_OP_deref, DW_OP_plus_uconst, 24, DW_OP_LLVM_fragment, 0, 64), !25192)
     #dbg_value(double %i.au, !25311, !DIExpression(), !25192)
-  %sincos.i.i.i.i.i = tail call { double, double } @llvm.sincos.f64(double %i.au), !dbg !25412 ; 2 uses
-  %sin.i.i.i.i.i = extractvalue { double, double } %sincos.i.i.i.i.i, 0, !dbg !25412
-  %cos.i.i.i.i.i = extractvalue { double, double } %sincos.i.i.i.i.i, 1, !dbg !25412
     #dbg_value(ptr poison, !25303, !DIExpression(DW_OP_deref, DW_OP_deref), !25193)
     #dbg_value(ptr poison, !25304, !DIExpression(DW_OP_deref, DW_OP_plus_uconst, 8, DW_OP_deref), !25193)
     #dbg_value(ptr poison, !25305, !DIExpression(DW_OP_deref, DW_OP_plus_uconst, 16, DW_OP_deref), !25193)
     #dbg_value(double %i.au, !25302, !DIExpression(), !25193)
     #dbg_value(double %i.au, !25343, !DIExpression(), !25194)
+  %sincos.i.i.i.i.i = tail call { double, double } @llvm.sincos.f64(double %i.au), !dbg !25412 ; 2 uses
+  %sin.i.i.i.i.i = extractvalue { double, double } %sincos.i.i.i.i.i, 0, !dbg !25412
+  %cos.i.i.i.i.i = extractvalue { double, double } %sincos.i.i.i.i.i, 1, !dbg !25412
   %i.av = load i32, ptr %.sroa.01.0.copyload, align 4, !dbg !25402, !noalias !25298, !noundef !3745
     #dbg_value(i32 %i.av, !25326, !DIExpression(), !25195)
   %i.aw = sitofp i32 %i.av to double, !dbg !25403 ; 2 uses

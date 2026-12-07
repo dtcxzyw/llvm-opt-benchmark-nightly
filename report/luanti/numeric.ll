@@ -204,23 +204,23 @@ _Z10adjustDistff.exit:                            ; preds = %bb.a, %bb.b
 define dso_local void @_Z18setPitchYawRollRadRN4core8CMatrix4IfEENS_8vector3dIfEE(ptr nofree noundef nonnull writeonly align 4 captures(none) dereferenceable(64) initializes((0, 12), (16, 28), (32, 44)) %0, <2 x float> %1, float %2) local_unnamed_addr #4 {
 bb.a:
   %i.a = fpext nsz float %2 to double
-  %sincos = tail call nsz { double, double } @llvm.sincos.f64(double %i.a) ; 2 uses
-  %sin = extractvalue { double, double } %sincos, 0 ; 3 uses
-  %cos = extractvalue { double, double } %sincos, 1 ; 3 uses
-  %.sroa.045.0.vec.extract.a = extractelement <2 x float> %1, i64 0
+  %.sroa.045.0.vec.extract = extractelement <2 x float> %1, i64 0
+  %3 = fpext nsz float %.sroa.045.0.vec.extract to double
+  %.sroa.045.0.vec.extract.a = extractelement <2 x float> %1, i64 1
   %i.b = fpext nsz float %.sroa.045.0.vec.extract.a to double
-  %sincos46.a = tail call nsz { double, double } @llvm.sincos.f64(double %i.b) ; 2 uses
+  %sincos46.a = tail call nsz { double, double } @llvm.sincos.f64(double %i.a) ; 2 uses
   %sin47.a = extractvalue { double, double } %sincos46.a, 0 ; 3 uses
-  %cos48.a = extractvalue { double, double } %sincos46.a, 1 ; 4 uses
-  %.sroa.045.4.vec.extract = extractelement <2 x float> %1, i64 1
-  %3 = fpext nsz float %.sroa.045.4.vec.extract to double
-  %sincos49 = tail call nsz { double, double } @llvm.sincos.f64(double %3) ; 2 uses
+  %cos48.a = extractvalue { double, double } %sincos46.a, 1 ; 3 uses
+  %sincos46 = tail call nsz { double, double } @llvm.sincos.f64(double %3) ; 2 uses
+  %sin47 = extractvalue { double, double } %sincos46, 0 ; 3 uses
+  %cos48 = extractvalue { double, double } %sincos46, 1 ; 4 uses
+  %sincos49 = tail call nsz { double, double } @llvm.sincos.f64(double %i.b) ; 2 uses
   %sin50 = extractvalue { double, double } %sincos49, 0 ; 4 uses
   %cos51 = extractvalue { double, double } %sincos49, 1 ; 4 uses
-  %i.c = fmul nsz double %sin, %sin47.a
-  %i.d = fmul nsz double %sin, %cos48.a
+  %i.c = fmul nsz double %sin47.a, %sin47
+  %i.d = fmul nsz double %sin47.a, %cos48
   %i.e = fneg nsz double %sin50
-  %i.f = insertelement <2 x double> poison, double %cos, i64 0
+  %i.f = insertelement <2 x double> poison, double %cos48.a, i64 0
   %i.g = shufflevector <2 x double> %i.f, <2 x double> poison, <2 x i32> zeroinitializer
   %i.h = insertelement <2 x double> poison, double %cos51, i64 0
   %i.i = insertelement <2 x double> %i.h, double %i.e, i64 1
@@ -237,11 +237,11 @@ bb.a:
   %i.s = fptrunc nsz double %i.r to float
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 8
   store float %i.s, ptr %i.t, align 4, !tbaa !10
-  %i.u = fmul nsz double %cos, %sin47.a
+  %i.u = fmul nsz double %cos48.a, %sin47
   %i.v = fneg nsz double %cos51
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.x = fmul nsz double %cos, %cos48.a
-  %i.y = insertelement <2 x double> poison, double %sin, i64 0
+  %i.x = fmul nsz double %cos48.a, %cos48
+  %i.y = insertelement <2 x double> poison, double %sin47.a, i64 0
   %i.z = shufflevector <2 x double> %i.y, <2 x double> poison, <2 x i32> zeroinitializer
   %i.aa = insertelement <2 x double> poison, double %i.v, i64 0
   %i.ab = insertelement <2 x double> %i.aa, double %sin50, i64 1
@@ -256,15 +256,15 @@ bb.a:
   %i.aj = fptrunc nsz double %i.ai to float
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 24
   store float %i.aj, ptr %i.ak, align 4, !tbaa !10
-  %i.al = fmul nsz double %cos48.a, %sin50
+  %i.al = fmul nsz double %cos48, %sin50
   %i.am = fptrunc nsz double %i.al to float
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 32
   store float %i.am, ptr %i.an, align 4, !tbaa !10
-  %i.ao = fptrunc nsz double %sin47.a to float
+  %i.ao = fptrunc nsz double %sin47 to float
   %i.ap = fneg nsz float %i.ao
   %i.aq = getelementptr inbounds nuw i8, ptr %0, i64 36
   store float %i.ap, ptr %i.aq, align 4, !tbaa !10
-  %i.ar = fmul nsz double %cos48.a, %cos51
+  %i.ar = fmul nsz double %cos48, %cos51
   %i.as = fptrunc nsz double %i.ar to float
   %i.at = getelementptr inbounds nuw i8, ptr %0, i64 40
   store float %i.as, ptr %i.at, align 4, !tbaa !10
@@ -284,9 +284,6 @@ bb.a:
   %i.e = load float, ptr %i.d, align 4, !tbaa !10
   %i.f = fpext nsz float %i.e to double
   %i.g = tail call nsz double @llvm.atan2.f64(double %i.c, double %i.f) ; 2 uses
-  %sincos = tail call nsz { double, double } @llvm.sincos.f64(double %i.g) ; 2 uses
-  %sin = extractvalue { double, double } %sincos, 0
-  %cos = extractvalue { double, double } %sincos, 1
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.i = load float, ptr %i.h, align 4, !tbaa !10
   %i.j = fpext nsz float %i.i to double           ; 2 uses
@@ -301,6 +298,9 @@ bb.a:
   %i.s = load float, ptr %i.r, align 4, !tbaa !10
   %i.t = fneg nsz float %i.s
   %i.u = tail call nsz float @llvm.atan2.f32(float %i.t, float %i.q)
+  %sincos = tail call nsz { double, double } @llvm.sincos.f64(double %i.g) ; 2 uses
+  %sin = extractvalue { double, double } %sincos, 0
+  %cos = extractvalue { double, double } %sincos, 1
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.w = load float, ptr %i.v, align 4, !tbaa !10
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 8

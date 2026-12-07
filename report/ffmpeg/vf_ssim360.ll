@@ -205,10 +205,10 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 32
   %i.d = load float, ptr %i.c, align 4, !tbaa !86 ; 2 uses
+  %4 = fadd nsz float %1, f0x3F490FDB
   %sincos.i = tail call nsz { float, float } @llvm.sincos.f32(float %0) ; 2 uses
   %sin.i = extractvalue { float, float } %sincos.i, 0 ; 2 uses
   %cos.i = extractvalue { float, float } %sincos.i, 1 ; 2 uses
-  %4 = fadd nsz float %1, f0x3F490FDB
   %sincos31.i = tail call nsz { float, float } @llvm.sincos.f32(float %4) ; 2 uses
   %sin32.i = extractvalue { float, float } %sincos31.i, 0
   %cos33.i = extractvalue { float, float } %sincos31.i, 1
@@ -316,26 +316,26 @@ get_rotated_cubemap_map.exit:                     ; preds = %get_cubemap_face_ma
   br label %get_barrel_map.exit
 
 bb.f:                                             ; preds = %bb.a
-  %sincos13.i.a = tail call nsz { float, float } @llvm.sincos.f32(float %1) ; 2 uses
-  %sin14.i.a = extractvalue { float, float } %sincos13.i.a, 0
+  %sincos13.i.a = tail call nsz { float, float } @llvm.sincos.f32(float %0) ; 2 uses
+  %sin14.i.a = extractvalue { float, float } %sincos13.i.a, 0 ; 6 uses
   %cos15.i.a = extractvalue { float, float } %sincos13.i.a, 1
-  %sincos.i15 = tail call nsz { float, float } @llvm.sincos.f32(float %0) ; 2 uses
-  %sin.i16 = extractvalue { float, float } %sincos.i15, 0 ; 6 uses
+  %sincos.i15 = tail call nsz { float, float } @llvm.sincos.f32(float %1) ; 2 uses
+  %sin.i16 = extractvalue { float, float } %sincos.i15, 0
   %cos.i17 = extractvalue { float, float } %sincos.i15, 1
-  %i.bu = insertelement <2 x float> poison, float %cos.i17, i64 0
+  %i.bu = insertelement <2 x float> poison, float %cos15.i.a, i64 0
   %i.bv = shufflevector <2 x float> %i.bu, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.bw = insertelement <2 x float> poison, float %sin14.i.a, i64 0
-  %i.bx = insertelement <2 x float> %i.bw, float %cos15.i.a, i64 1
+  %i.bw = insertelement <2 x float> poison, float %sin.i16, i64 0
+  %i.bx = insertelement <2 x float> %i.bw, float %cos.i17, i64 1
   %i.by = fmul nsz <2 x float> %i.bv, %i.bx       ; 6 uses
-  %i.bz = fcmp nsz oge float %sin.i16, 0.000000e+00
-  %i.ca = fneg nsz float %sin.i16                 ; 2 uses
-  %i.cb = select nsz i1 %i.bz, float %sin.i16, float %i.ca ; 2 uses
+  %i.bz = fcmp nsz oge float %sin14.i.a, 0.000000e+00
+  %i.ca = fneg nsz float %sin14.i.a               ; 2 uses
+  %i.cb = select nsz i1 %i.bz, float %sin14.i.a, float %i.ca ; 2 uses
   %i.cc = fcmp nsz ogt float %i.cb, 5.770000e-01
   br i1 %i.cc, label %bb.g, label %.thread.i.i18
 
 bb.g:                                             ; preds = %bb.f
   %i.cd = insertelement <2 x float> poison, float %i.cb, i64 0
-  %i.ce = insertelement <2 x float> %i.cd, float %sin.i16, i64 1
+  %i.ce = insertelement <2 x float> %i.cd, float %sin14.i.a, i64 1
   %i.cf = fdiv nsz <2 x float> %i.by, %i.ce       ; 2 uses
   %i.cg = tail call nsz <2 x float> @llvm.fabs.v2f32(<2 x float> %i.cf)
   %i.ch = fcmp nsz ugt <2 x float> %i.cg, splat (float 1.000000e+00)
@@ -344,7 +344,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %.not, label %bb.h, label %.thread.i.i18
 
 bb.h:                                             ; preds = %bb.g
-  %i.cj = fcmp nsz ogt float %sin.i16, 0.000000e+00
+  %i.cj = fcmp nsz ogt float %sin14.i.a, 0.000000e+00
   %i.ck = select i1 %i.cj, i64 2, i64 3
   br label %get_cubemap32_map.exit
 
@@ -365,7 +365,7 @@ bb.i:                                             ; preds = %.thread.i.i18
   br i1 %i.cu, label %.thread58.i.i19, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %i.cv = fdiv nsz float %sin.i16, %i.co          ; 2 uses
+  %i.cv = fdiv nsz float %sin14.i.a, %i.co        ; 2 uses
   %i.cw = tail call nsz float @llvm.fabs.f32(float %i.cv)
   %i.cx = fcmp nsz ugt float %i.cw, 1.000000e+00
   br i1 %i.cx, label %.thread58.i.i19, label %bb.k
@@ -432,14 +432,14 @@ bb.m:                                             ; preds = %bb.l
   br label %get_barrel_map.exit
 
 bb.n:                                             ; preds = %bb.l
-  %sincos24.i.a = tail call nsz { float, float } @llvm.sincos.f32(float %1) ; 2 uses
-  %cos26.i = extractvalue { float, float } %sincos24.i.a, 1
-  %sin25.i = extractvalue { float, float } %sincos24.i.a, 0
-  %sincos.i23 = tail call nsz { float, float } @llvm.sincos.f32(float %i.ei) ; 2 uses
-  %cos.i24 = extractvalue { float, float } %sincos.i23, 1
-  %sin.i25 = extractvalue { float, float } %sincos.i23, 0
-  %5 = fmul nsz float %sin.i25, 1.010000e+00
-  %6 = fdiv nsz float %cos.i24, %5                ; 2 uses
+  %sincos24.i.a = tail call nsz { float, float } @llvm.sincos.f32(float %i.ei) ; 2 uses
+  %sin.i24 = extractvalue { float, float } %sincos24.i.a, 0
+  %cos.i25 = extractvalue { float, float } %sincos24.i.a, 1
+  %5 = fmul nsz float %sin.i24, 1.010000e+00
+  %6 = fdiv nsz float %cos.i25, %5                ; 2 uses
+  %sincos24.i = tail call nsz { float, float } @llvm.sincos.f32(float %1) ; 2 uses
+  %sin25.i = extractvalue { float, float } %sincos24.i, 0
+  %cos26.i = extractvalue { float, float } %sincos24.i, 1
   %i.er = fmul nsz float %sin25.i, %6
   %i.es = fmul nsz float %cos26.i, %6             ; 2 uses
   %i.et = fcmp nsz olt float %0, 0.000000e+00     ; 2 uses
@@ -488,13 +488,13 @@ bb.p:                                             ; preds = %bb.o
 
 bb.q:                                             ; preds = %bb.o
   %sincos.i28 = tail call nsz { float, float } @llvm.sincos.f32(float %i.fe) ; 2 uses
-  %cos.i29 = extractvalue { float, float } %sincos.i28, 1
-  %sin.i30 = extractvalue { float, float } %sincos.i28, 0
+  %sin.i29 = extractvalue { float, float } %sincos.i28, 0
+  %cos.i30 = extractvalue { float, float } %sincos.i28, 1
+  %7 = fmul nsz float %sin.i29, %i.fb
+  %8 = fdiv nsz float %cos.i30, %7                ; 2 uses
   %sincos43.i = tail call nsz { float, float } @llvm.sincos.f32(float %1) ; 2 uses
-  %cos45.i = extractvalue { float, float } %sincos43.i, 1
   %sin44.i = extractvalue { float, float } %sincos43.i, 0
-  %7 = fmul nsz float %sin.i30, %i.fb
-  %8 = fdiv nsz float %cos.i29, %7                ; 2 uses
+  %cos45.i = extractvalue { float, float } %sincos43.i, 1
   %i.ga = fmul nsz float %sin44.i, %8             ; 3 uses
   %i.gb = fmul nsz float %cos45.i, %8             ; 4 uses
   br i1 %i.fj, label %bb.r, label %bb.t
