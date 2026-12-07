@@ -205,7 +205,7 @@ bb.as:                                            ; preds = %bb.ar
   %i.eg = getelementptr inbounds nuw i8, ptr %i.ee, i64 56
   store ptr inttoptr (i64 3 to ptr), ptr %i.eg, align 8, !tbaa !2321
   %i.eh = add nuw i64 %.06.i.i.i, 4
-  %niter.next.3 = add i64 %niter, 4               ; 2 uses
+  %niter.next.3 = add nuw i64 %niter, 4           ; 2 uses
   %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter
   br i1 %niter.ncmp.3, label %_ZN3tbb6detail2d213hash_map_baseINS0_2d113tbb_allocatorISt4pairIKPN7openvdb5v13_04tree17ValueAccessorBaseINS8_4TreeINS8_8RootNodeINS8_12InternalNodeINSC_INS8_8LeafNodeIfLj3EEELj4EEELj5EEEEEEELb1EEEbEEENS3_13spin_rw_mutexEE12init_bucketsEPNSP_6bucketEmb.exit.i, label %.lr.ph.i.i.i, !llvm.loop !6510
 
@@ -608,7 +608,7 @@ bb.as:                                            ; preds = %bb.ar
   %i.eg = getelementptr inbounds nuw i8, ptr %i.ee, i64 56
   store ptr inttoptr (i64 3 to ptr), ptr %i.eg, align 8, !tbaa !2321
   %i.eh = add nuw i64 %.06.i.i.i, 4
-  %niter.next.3 = add i64 %niter, 4               ; 2 uses
+  %niter.next.3 = add nuw i64 %niter, 4           ; 2 uses
   %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter
   br i1 %niter.ncmp.3, label %_ZN3tbb6detail2d213hash_map_baseINS0_2d113tbb_allocatorISt4pairIKPN7openvdb5v13_04tree17ValueAccessorBaseINS8_4TreeINS8_8RootNodeINS8_12InternalNodeINSC_INS8_8LeafNodeIdLj3EEELj4EEELj5EEEEEEELb1EEEbEEENS3_13spin_rw_mutexEE12init_bucketsEPNSP_6bucketEmb.exit.i, label %.lr.ph.i.i.i, !llvm.loop !8342
 

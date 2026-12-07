@@ -205,12 +205,12 @@ vector.ph:                                        ; preds = %_ZN4llvm11SmallVect
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
   %vec.ind = phi <4 x i32> [ <i32 0, i32 1, i32 2, i32 3>, %vector.ph ], [ %vec.ind.next, %vector.body ] ; 3 uses
-  %148 = add <4 x i32> %broadcast.splat, %vec.ind
-  %.reass.a = add <4 x i32> %vec.ind, %invariant.op
-  %149 = getelementptr inbounds nuw [4 x i8], ptr %i.apj, i64 %index ; 2 uses
-  %i.apm = getelementptr inbounds nuw i8, ptr %149, i64 16
-  store <4 x i32> %148, ptr %149, align 4, !tbaa !240
-  store <4 x i32> %.reass.a, ptr %i.apm, align 4, !tbaa !240
+  %148 = getelementptr inbounds nuw [4 x i8], ptr %i.apj, i64 %index ; 2 uses
+  %.reass.a = add <4 x i32> %broadcast.splat, %vec.ind
+  %.reass = add <4 x i32> %vec.ind, %invariant.op
+  %i.apm = getelementptr inbounds nuw i8, ptr %148, i64 16
+  store <4 x i32> %.reass.a, ptr %148, align 4, !tbaa !240
+  store <4 x i32> %.reass, ptr %i.apm, align 4, !tbaa !240
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %vec.ind.next = add <4 x i32> %vec.ind, splat (i32 8)
   %i.apn = icmp eq i64 %index.next, %n.vec
@@ -259,10 +259,10 @@ _ZN4llvm11SmallVectorIiLj16EED2Ev.exit.i605:      ; preds = %bb.jc, %middle.bloc
 
 scalar.ph:                                        ; preds = %_ZN4llvm11SmallVectorIiLj16EEC2EmRKi.exit.i, %scalar.ph
   %indvars.iv.i603 = phi i64 [ %indvars.iv.next.i604, %scalar.ph ], [ 0, %_ZN4llvm11SmallVectorIiLj16EEC2EmRKi.exit.i ] ; 3 uses
-  %150 = trunc nuw i64 %indvars.iv.i603 to i32
+  %149 = getelementptr inbounds nuw [4 x i8], ptr %i.apj, i64 %indvars.iv.i603
+  %150 = trunc i64 %indvars.iv.i603 to i32
   %151 = add i32 %i.apl, %150
-  %152 = getelementptr inbounds nuw [4 x i8], ptr %i.apj, i64 %indvars.iv.i603
-  store i32 %151, ptr %152, align 4, !tbaa !240
+  store i32 %151, ptr %149, align 4, !tbaa !240
   %indvars.iv.next.i604 = add nuw nsw i64 %indvars.iv.i603, 1 ; 2 uses
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i604, %wide.trip.count.i
   br i1 %exitcond.not.i, label %middle.block, label %scalar.ph, !llvm.loop !3474
@@ -665,12 +665,12 @@ vector.ph1332:                                    ; preds = %_ZN4llvm11SmallVect
 vector.body1336:                                  ; preds = %vector.body1336, %vector.ph1332
   %index1337 = phi i64 [ 0, %vector.ph1332 ], [ %index.next1340, %vector.body1336 ] ; 2 uses
   %vec.ind1338 = phi <4 x i32> [ <i32 0, i32 1, i32 2, i32 3>, %vector.ph1332 ], [ %vec.ind.next1341, %vector.body1336 ] ; 3 uses
-  %153 = add <4 x i32> %broadcast.splat1335, %vec.ind1338
-  %.reass1381 = add <4 x i32> %vec.ind1338, %invariant.op1380
-  %154 = getelementptr inbounds nuw [4 x i8], ptr %i.bhh, i64 %index1337 ; 2 uses
-  %i.bhk = getelementptr inbounds nuw i8, ptr %154, i64 16
-  store <4 x i32> %153, ptr %154, align 4, !tbaa !240
-  store <4 x i32> %.reass1381, ptr %i.bhk, align 4, !tbaa !240
+  %152 = getelementptr inbounds nuw [4 x i8], ptr %i.bhh, i64 %index1337 ; 2 uses
+  %.reass1381 = add <4 x i32> %broadcast.splat1335, %vec.ind1338
+  %.reass1380 = add <4 x i32> %vec.ind1338, %invariant.op1380
+  %i.bhk = getelementptr inbounds nuw i8, ptr %152, i64 16
+  store <4 x i32> %.reass1381, ptr %152, align 4, !tbaa !240
+  store <4 x i32> %.reass1380, ptr %i.bhk, align 4, !tbaa !240
   %index.next1340 = add nuw i64 %index1337, 8     ; 2 uses
   %vec.ind.next1341 = add <4 x i32> %vec.ind1338, splat (i32 8)
   %i.bhl = icmp eq i64 %index.next1340, %n.vec1333
@@ -719,10 +719,10 @@ _ZN4llvm11SmallVectorIiLj16EED2Ev.exit.i726:      ; preds = %bb.nb, %middle.bloc
 
 scalar.ph1330:                                    ; preds = %_ZN4llvm11SmallVectorIiLj16EEC2EmRKi.exit.i711, %scalar.ph1330
   %indvars.iv.i713 = phi i64 [ %indvars.iv.next.i714, %scalar.ph1330 ], [ 0, %_ZN4llvm11SmallVectorIiLj16EEC2EmRKi.exit.i711 ] ; 3 uses
-  %155 = trunc nuw i64 %indvars.iv.i713 to i32
-  %156 = add i32 %i.bhj, %155
-  %157 = getelementptr inbounds nuw [4 x i8], ptr %i.bhh, i64 %indvars.iv.i713
-  store i32 %156, ptr %157, align 4, !tbaa !240
+  %153 = getelementptr inbounds nuw [4 x i8], ptr %i.bhh, i64 %indvars.iv.i713
+  %154 = trunc i64 %indvars.iv.i713 to i32
+  %155 = add i32 %i.bhj, %154
+  store i32 %155, ptr %153, align 4, !tbaa !240
   %indvars.iv.next.i714 = add nuw nsw i64 %indvars.iv.i713, 1 ; 2 uses
   %exitcond.not.i715 = icmp eq i64 %indvars.iv.next.i714, %wide.trip.count.i712
   br i1 %exitcond.not.i715, label %middle.block1342, label %scalar.ph1330, !llvm.loop !3480

@@ -205,7 +205,7 @@ bb.t:                                             ; preds = %bb.s
   br i1 %.not.i.i71, label %bb.v, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
-  %i.ik = trunc nuw i64 %i.ii to i32
+  %i.ik = trunc nuw nsw i64 %i.ii to i32
   store i32 %i.ik, ptr %i.ie, align 4, !tbaa !17
   %i.il = getelementptr inbounds nuw i8, ptr %i.ie, i64 4 ; 2 uses
   store ptr %i.il, ptr %i.hb, align 8, !tbaa !12
@@ -240,7 +240,7 @@ _ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i.i.i72: ; preds = %bb.v
 
 .noexc79:                                         ; preds = %_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i.i.i72
   %i.ix = getelementptr inbounds i8, ptr %i.iw, i64 %i.io ; 2 uses
-  %i.iy = trunc nuw i64 %i.ii to i32
+  %i.iy = trunc nuw nsw i64 %i.ii to i32
   store i32 %i.iy, ptr %i.ix, align 4, !tbaa !17
   %i.iz = icmp sgt i64 %i.io, 0
   br i1 %i.iz, label %bb.x, label %_ZNSt6vectorIiSaIiEE11_S_relocateEPiS2_S2_RS0_.exit16.i.i.i75
