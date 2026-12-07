@@ -205,7 +205,7 @@ _ZN5arrow12_GLOBAL__N_124Decimal256RealConversion21ToRealPositiveNoSplitIfEET_RK
   %i.q = select i1 %i.o, i1 %i.p, i1 false
   %i.r = uitofp i64 %.sroa.418.0.copyload to float
   %i.s = fmul nnan float %i.r, f0x5F800000
-  %i.t = select i1 %i.q, float %i.s, float +inf
+  %i.t = select nnan i1 %i.q, float %i.s, float +inf
   %i.u = uitofp i64 %.sroa.017.0.copyload to float
   %i.v = fadd nnan float %i.t, %i.u
   %i.w = fmul float %i.v, %.0.i.i
@@ -229,7 +229,7 @@ bb.f:                                             ; preds = %bb.b
   %i.z = select i1 %i.x, i1 %i.y, i1 false
   %i.aa = uitofp i64 %.sroa.414.0.copyload to float
   %i.ab = fmul nnan float %i.aa, f0x5F800000
-  %i.ac = select i1 %i.z, float %i.ab, float +inf
+  %i.ac = select nnan i1 %i.z, float %i.ab, float +inf
   %i.ad = uitofp i64 %.sroa.013.0.copyload to float
   %i.ae = fadd nnan float %i.ac, %i.ad
   %.sroa.0.0.copyload = load i64, ptr %3, align 8
@@ -262,7 +262,7 @@ _ZN5arrow12_GLOBAL__N_124Decimal256RealConversion21ToRealPositiveNoSplitIfEET_RK
   %i.ap = select i1 %i.an, i1 %i.ao, i1 false
   %i.aq = uitofp i64 %.sroa.4.0.copyload to float
   %i.ar = fmul nnan float %i.aq, f0x5F800000
-  %i.as = select i1 %i.ap, float %i.ar, float +inf
+  %i.as = select nnan i1 %i.ap, float %i.ar, float +inf
   %i.at = uitofp i64 %.sroa.0.0.copyload to float
   %i.au = fadd nnan float %i.as, %i.at
   %i.av = fmul float %i.au, %.0.i.i11

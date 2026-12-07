@@ -202,7 +202,7 @@ bb.bq:                                            ; preds = %_ZSteqIcSt11char_tr
   %i.oq = fcmp fast ogt float %i.nm, 0.000000e+00
   %i.or = fcmp fast une float %i.nm, 0.000000e+00
   %i.os = sitofp i1 %i.or to float
-  %i.ot = select i1 %i.oq, float 1.000000e+00, float %i.os
+  %i.ot = select nnan ninf i1 %i.oq, float 1.000000e+00, float %i.os
   br label %bb.br
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit427.thread: ; preds = %bb.bn, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit425, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit427
@@ -587,10 +587,7 @@ _ZNSt5stackIN4ncnn11typed_valueESt5dequeIS1_SaIS1_EEE3popEv.exit446: ; preds = %
   %i.sd = icmp eq i32 %.sroa.070.0.copyload637, 0
   %i.se = sitofp fast i32 %.sroa.571.0.copyload639 to float
   %i.sf = bitcast i32 %.sroa.571.0.copyload639 to float
-  %i.sg = select fast i1 %i.sd, float %i.se, float %i.sf ; 18 uses
-  %sincos = call fast { float, float } @llvm.sincos.f32(float %i.sg) ; 2 uses
-  %sin = extractvalue { float, float } %sincos, 0
-  %cos = extractvalue { float, float } %sincos, 1
+  %i.sg = select fast i1 %i.sd, float %i.se, float %i.sf ; 19 uses
   %i.sh = invoke noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %i.cw, ptr noundef nonnull @.str.17)
           to label %bb.ej unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -661,7 +658,11 @@ bb.fa:                                            ; preds = %bb.ey
           to label %bb.fb unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.fb:                                            ; preds = %bb.fa
-  br i1 %i.st, label %bb.gj, label %bb.fc
+  br i1 %i.st, label %18, label %bb.fc
+
+18:                                               ; preds = %bb.fb
+  %19 = call fast float @llvm.cos.f32(float %i.sg)
+  br label %bb.gj
 
 bb.fc:                                            ; preds = %bb.fb
   %i.su = invoke noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %i.cw, ptr noundef nonnull @.str.24)
@@ -746,7 +747,11 @@ bb.fx:                                            ; preds = %bb.fv
           to label %bb.fy unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.fy:                                            ; preds = %bb.fx
-  br i1 %i.tj, label %bb.gj, label %bb.fz
+  br i1 %i.tj, label %20, label %bb.fz
+
+20:                                               ; preds = %bb.fy
+  %21 = call fast float @llvm.sin.f32(float %i.sg)
+  br label %bb.gj
 
 bb.fz:                                            ; preds = %bb.fy
   %i.tk = invoke noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %i.cw, ptr noundef nonnull @.str.32)
@@ -785,8 +790,8 @@ bb.gi:                                            ; preds = %bb.gg
   %i.tq = call fast float @llvm.tanh.f32(float %i.sg)
   br label %bb.gj
 
-bb.gj:                                            ; preds = %bb.fy, %bb.fb, %bb.en, %bb.et, %bb.ez, %bb.fe, %bb.fk, %bb.fq, %bb.fw, %bb.gb, %bb.gh, %bb.gi, %bb.ge, %bb.ft, %bb.fn, %bb.fh, %bb.ew, %bb.eq, %bb.ek
-  %.0245 = phi nsz float [ %i.si, %bb.ek ], [ %i.sk, %bb.en ], [ %i.sm, %bb.eq ], [ %i.so, %bb.et ], [ %i.sq, %bb.ew ], [ %i.ss, %bb.ez ], [ %i.tq, %bb.gi ], [ %i.sv, %bb.fe ], [ %i.sx, %bb.fh ], [ %i.sz, %bb.fk ], [ %i.tb, %bb.fn ], [ %i.td, %bb.fq ], [ %i.tf, %bb.ft ], [ %i.ti, %bb.fw ], [ %cos, %bb.fb ], [ %i.tl, %bb.gb ], [ %i.tn, %bb.ge ], [ %i.tp, %bb.gh ], [ %sin, %bb.fy ]
+bb.gj:                                            ; preds = %bb.en, %bb.et, %bb.ez, %bb.fe, %bb.fk, %bb.fq, %bb.fw, %bb.gb, %bb.gh, %bb.gi, %bb.ge, %20, %bb.ft, %bb.fn, %bb.fh, %18, %bb.ew, %bb.eq, %bb.ek
+  %.0245 = phi nsz float [ %i.si, %bb.ek ], [ %i.sk, %bb.en ], [ %i.sm, %bb.eq ], [ %i.so, %bb.et ], [ %i.sq, %bb.ew ], [ %i.ss, %bb.ez ], [ %19, %18 ], [ %i.sv, %bb.fe ], [ %i.sx, %bb.fh ], [ %i.sz, %bb.fk ], [ %i.tb, %bb.fn ], [ %i.td, %bb.fq ], [ %i.tf, %bb.ft ], [ %i.ti, %bb.fw ], [ %21, %20 ], [ %i.tl, %bb.gb ], [ %i.tn, %bb.ge ], [ %i.tp, %bb.gh ], [ %i.tq, %bb.gi ]
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #25
   store i32 1, ptr %13, align 8, !tbaa !84
   store float %.0245, ptr %i.cq, align 4, !tbaa !18
@@ -1189,6 +1194,9 @@ declare float @llvm.atan.f32(float) #9
 ; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(none)
 declare nofpclass(nan inf) float @atanhf(float noundef nofpclass(nan inf)) local_unnamed_addr #12
 
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.cos.f32(float) #8
+
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare float @llvm.cosh.f32(float) #9
 
@@ -1206,6 +1214,9 @@ declare float @llvm.log10.f32(float) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare float @llvm.sqrt.f32(float) #8
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.sin.f32(float) #8
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare float @llvm.sinh.f32(float) #9
@@ -1608,9 +1619,6 @@ declare noundef i64 @fwrite(ptr noundef readonly captures(none), i64 noundef, i6
 
 ; Function Attrs: nofree nounwind
 declare noundef i32 @fputc(i32 noundef, ptr noundef captures(none)) local_unnamed_addr #22
-
-; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare { float, float } @llvm.sincos.f32(float) #9
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare range(i32 -1, 2) i32 @llvm.scmp.i32.i32(i32, i32) #8

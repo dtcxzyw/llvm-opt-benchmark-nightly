@@ -119,14 +119,14 @@ bb.e:                                             ; preds = %bb.d
   %i.t = getelementptr inbounds nuw i8, ptr %i.b, i64 52 ; 2 uses
   %i.u = load float, ptr %i.t, align 4, !tbaa !57
   %i.v = frem nsz float %i.u, f0x40C90FDB         ; 2 uses
-  %sincos = tail call nsz { float, float } @llvm.sincos.f32(float %i.v) ; 2 uses
-  %sin = extractvalue { float, float } %sincos, 0 ; 2 uses
-  %cos = extractvalue { float, float } %sincos, 1
   %i.w = getelementptr inbounds nuw i8, ptr %i.b, i64 48
   %i.x = load float, ptr %i.w, align 8, !tbaa !58
   %i.y = fadd nsz float %i.v, %i.x
   store float %i.y, ptr %i.t, align 4, !tbaa !57
   %i.z = getelementptr inbounds nuw i8, ptr %i.b, i64 220
+  %sincos = tail call nsz { float, float } @llvm.sincos.f32(float %i.v) ; 2 uses
+  %sin = extractvalue { float, float } %sincos, 0 ; 2 uses
+  %cos = extractvalue { float, float } %sincos, 1
   %i.aa = fneg nsz float %sin
   %i.ab = getelementptr inbounds nuw i8, ptr %i.b, i64 236
   %i.ac = load <2 x i32>, ptr %i.o, align 8, !tbaa !27

@@ -80,7 +80,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable
 define void @_update_bezier_ctrl_points(ptr nofree noundef captures(none) %0, float noundef %1, float noundef %2, i32 noundef %3, i32 noundef %4, float noundef %5, float noundef %6, float noundef %7) local_unnamed_addr #0 {
 bb.a:
-  %.not.not.not = icmp eq i32 %3, 1               ; 8 uses
+  %.not.not.not = icmp eq i32 %3, 1               ; 9 uses
   %. = select i1 %.not.not.not, i64 8, i64 16
   %.62 = select i1 %.not.not.not, i64 12, i64 20
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 %.
@@ -96,77 +96,92 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = load float, ptr %0, align 4, !tbaa !12
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %i.e = load float, ptr %i.d, align 4, !tbaa !12 ; 7 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
-  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 4 uses
-  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
-  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 4 uses
+  %i.e = load float, ptr %i.d, align 4, !tbaa !12 ; 10 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 6 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 6 uses
   %i.j = load float, ptr %i.f, align 4, !tbaa !12
   %i.k = fmul reassoc nsz arcp contract afn float %i.j, %7 ; 2 uses
   %i.l = load float, ptr %i.h, align 4, !tbaa !12
   %i.m = fmul reassoc nsz arcp contract afn float %i.l, %7 ; 2 uses
-  %i.n = fmul reassoc nsz arcp contract afn float %i.c, %7 ; 9 uses
-  br i1 %.not.not.not, label %bb.d, label %bb.c
+  %i.n = fmul reassoc nsz arcp contract afn float %i.c, %7 ; 10 uses
+  br i1 %.not.not.not, label %18, label %8
 
-bb.c:                                             ; preds = %bb.b
-  %8 = fsub reassoc nsz arcp contract afn float %i.m, %i.n ; 2 uses
-  %9 = load float, ptr %i.i, align 4, !tbaa !12
-  %10 = fsub reassoc nsz arcp contract afn float %9, %i.e ; 2 uses
-  %11 = tail call reassoc nsz arcp contract afn float @hypotf(float noundef %8, float noundef %10) #24
-  %12 = load float, ptr %i.g, align 4, !tbaa !12
-  %13 = fsub reassoc nsz arcp contract afn float %12, %i.e
-  %14 = fsub reassoc nsz arcp contract afn float %i.k, %i.n
-  %15 = tail call reassoc nsz arcp contract afn float @llvm.atan2.f32(float %13, float %14)
-  %sincos.i = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %15) ; 2 uses
+8:                                                ; preds = %bb.b
+  %9 = fsub reassoc nsz arcp contract afn float %i.m, %i.n
+  %10 = load float, ptr %i.i, align 4, !tbaa !12
+  %11 = fsub reassoc nsz arcp contract afn float %10, %i.e
+  %12 = tail call reassoc nsz arcp contract afn float @hypotf(float noundef %9, float noundef %11) #24
+  %13 = load float, ptr %i.g, align 4, !tbaa !12
+  %14 = fsub reassoc nsz arcp contract afn float %13, %i.e
+  %15 = fsub reassoc nsz arcp contract afn float %i.k, %i.n
+  %16 = tail call reassoc nsz arcp contract afn float @llvm.atan2.f32(float %14, float %15)
+  %17 = fmul reassoc nsz arcp contract afn float %12, %6
+  br label %bb.c
+
+18:                                               ; preds = %bb.b
+  %19 = fsub reassoc nsz arcp contract afn float %i.k, %i.n
+  %20 = load float, ptr %i.g, align 4, !tbaa !12
+  %21 = fsub reassoc nsz arcp contract afn float %20, %i.e
+  %22 = tail call reassoc nsz arcp contract afn float @hypotf(float noundef %19, float noundef %21) #24
+  %23 = load float, ptr %i.i, align 4, !tbaa !12
+  %24 = fsub reassoc nsz arcp contract afn float %23, %i.e
+  %25 = fsub reassoc nsz arcp contract afn float %i.m, %i.n
+  %26 = tail call reassoc nsz arcp contract afn float @llvm.atan2.f32(float %24, float %25)
+  %27 = fdiv reassoc nsz arcp contract afn float %22, %6
+  br label %bb.c
+
+bb.c:                                             ; preds = %8, %18
+  %.sink55.i = phi float [ %26, %18 ], [ %16, %8 ]
+  %.sink53.i = phi float [ %27, %18 ], [ %17, %8 ] ; 2 uses
+  %.sink50.i = phi ptr [ %i.h, %18 ], [ %i.f, %8 ]
+  %.sink47.i = phi ptr [ %i.i, %18 ], [ %i.g, %8 ]
+  %sincos.i = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %.sink55.i) ; 2 uses
   %sin.i = extractvalue { float, float } %sincos.i, 0
   %cos.i = extractvalue { float, float } %sincos.i, 1
-  %16 = fmul reassoc nsz arcp contract afn float %11, %6 ; 2 uses
-  %i.o = fmul reassoc nsz arcp contract afn float %cos.i, %16
+  %i.o = fmul reassoc nsz arcp contract afn float %cos.i, %.sink53.i
   %i.p = fadd reassoc nsz arcp contract afn float %i.o, %i.n
-  %i.q = fdiv reassoc nsz arcp contract afn float %i.p, %7 ; 2 uses
-  store float %i.q, ptr %i.f, align 4, !tbaa !12
-  %i.r = fmul reassoc nsz arcp contract afn float %sin.i, %16 ; 2 uses
+  %i.q = fdiv reassoc nsz arcp contract afn float %i.p, %7
+  store float %i.q, ptr %.sink50.i, align 4, !tbaa !12
+  %i.r = fmul reassoc nsz arcp contract afn float %sin.i, %.sink53.i
   %i.s = fadd reassoc nsz arcp contract afn float %i.r, %i.e
-  store float %i.s, ptr %i.g, align 4, !tbaa !12
-  %17 = fmul reassoc nsz arcp contract afn float %i.q, %7
-  %18 = fsub reassoc nsz arcp contract afn float %17, %i.n
-  %19 = tail call reassoc nsz arcp contract afn float @hypotf(float noundef %18, float noundef %i.r) #24
-  %20 = tail call reassoc nsz arcp contract afn float @llvm.atan2.f32(float %10, float %8)
-  %21 = fsub reassoc nsz arcp contract afn float %20, %5
+  store float %i.s, ptr %.sink47.i, align 4, !tbaa !12
+  %28 = load float, ptr %i.f, align 4, !tbaa !12
+  %29 = fmul reassoc nsz arcp contract afn float %28, %7 ; 2 uses
+  %30 = load float, ptr %i.h, align 4, !tbaa !12
+  %31 = fmul reassoc nsz arcp contract afn float %30, %7 ; 2 uses
+  br i1 %.not.not.not, label %bb.d, label %32
+
+32:                                               ; preds = %bb.c
+  %33 = fsub reassoc nsz arcp contract afn float %29, %i.n
+  %34 = load float, ptr %i.g, align 4, !tbaa !12
+  %35 = fsub reassoc nsz arcp contract afn float %34, %i.e
+  %36 = tail call reassoc nsz arcp contract afn float @hypotf(float noundef %33, float noundef %35) #24
+  %37 = load float, ptr %i.i, align 4, !tbaa !12
+  %38 = fsub reassoc nsz arcp contract afn float %37, %i.e
+  %39 = fsub reassoc nsz arcp contract afn float %31, %i.n
+  %40 = tail call reassoc nsz arcp contract afn float @llvm.atan2.f32(float %38, float %39)
+  %41 = fsub reassoc nsz arcp contract afn float %40, %5
   br label %_set_ctrl_angle.exit
 
-bb.d:                                             ; preds = %bb.b
-  %i.t = fsub reassoc nsz arcp contract afn float %i.k, %i.n ; 2 uses
-  %i.u = load float, ptr %i.g, align 4, !tbaa !12
-  %i.v = fsub reassoc nsz arcp contract afn float %i.u, %i.e ; 2 uses
+bb.d:                                             ; preds = %bb.c
+  %i.t = fsub reassoc nsz arcp contract afn float %31, %i.n
+  %i.u = load float, ptr %i.i, align 4, !tbaa !12
+  %i.v = fsub reassoc nsz arcp contract afn float %i.u, %i.e
   %i.w = tail call reassoc nsz arcp contract afn float @hypotf(float noundef %i.t, float noundef %i.v) #24
-  %i.x = load float, ptr %i.i, align 4, !tbaa !12
-  %22 = fsub reassoc nsz arcp contract afn float %i.x, %i.e
-  %i.y = fsub reassoc nsz arcp contract afn float %i.m, %i.n
-  %23 = tail call reassoc nsz arcp contract afn float @llvm.atan2.f32(float %22, float %i.y)
-  %sincos44.i = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %23) ; 2 uses
-  %sin45.i = extractvalue { float, float } %sincos44.i, 0
-  %cos46.i = extractvalue { float, float } %sincos44.i, 1
-  %24 = fdiv reassoc nsz arcp contract afn float %i.w, %6 ; 2 uses
-  %25 = fmul reassoc nsz arcp contract afn float %cos46.i, %24
-  %26 = fadd reassoc nsz arcp contract afn float %25, %i.n
-  %27 = fdiv reassoc nsz arcp contract afn float %26, %7 ; 2 uses
-  store float %27, ptr %i.h, align 4, !tbaa !12
-  %28 = fmul reassoc nsz arcp contract afn float %sin45.i, %24 ; 2 uses
-  %29 = fadd reassoc nsz arcp contract afn float %28, %i.e
-  store float %29, ptr %i.i, align 4, !tbaa !12
-  %30 = fmul reassoc nsz arcp contract afn float %27, %7
-  %i.z = fsub reassoc nsz arcp contract afn float %30, %i.n
-  %31 = tail call reassoc nsz arcp contract afn float @hypotf(float noundef %i.z, float noundef %28) #24
-  %i.aa = tail call reassoc nsz arcp contract afn float @llvm.atan2.f32(float %i.v, float %i.t)
+  %i.x = load float, ptr %i.g, align 4, !tbaa !12
+  %i.y = fsub reassoc nsz arcp contract afn float %i.x, %i.e
+  %i.z = fsub reassoc nsz arcp contract afn float %29, %i.n
+  %i.aa = tail call reassoc nsz arcp contract afn float @llvm.atan2.f32(float %i.y, float %i.z)
   %i.ab = fadd reassoc nsz arcp contract afn float %i.aa, %5
   br label %_set_ctrl_angle.exit
 
-_set_ctrl_angle.exit:                             ; preds = %bb.c, %bb.d
-  %.sink55.i.a = phi float [ %i.ab, %bb.d ], [ %21, %bb.c ]
-  %.sink53.i.a = phi float [ %31, %bb.d ], [ %19, %bb.c ] ; 2 uses
-  %.sink50.i.a = phi ptr [ %i.h, %bb.d ], [ %i.f, %bb.c ]
-  %.sink47.i44 = phi ptr [ %i.i, %bb.d ], [ %i.g, %bb.c ]
+_set_ctrl_angle.exit:                             ; preds = %32, %bb.d
+  %.sink55.i.a = phi float [ %i.ab, %bb.d ], [ %41, %32 ]
+  %.sink53.i.a = phi float [ %i.w, %bb.d ], [ %36, %32 ] ; 2 uses
+  %.sink50.i.a = phi ptr [ %i.h, %bb.d ], [ %i.f, %32 ]
+  %.sink47.i44 = phi ptr [ %i.i, %bb.d ], [ %i.g, %32 ]
   %sincos44.i45 = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %.sink55.i.a) ; 2 uses
   %sin45.i46 = extractvalue { float, float } %sincos44.i45, 0
   %cos46.i47 = extractvalue { float, float } %sincos44.i45, 1
@@ -569,7 +584,6 @@ dt_masks_dynbuf_reserve_n.exit106.i:              ; preds = %bb.by, %bb.bx, %bb.
   br i1 %.not.i532, label %.critedge427, label %.lr.ph.preheader.i
 
 .lr.ph.preheader.i:                               ; preds = %dt_masks_dynbuf_reserve_n.exit106.i
-  %sincos9.i = call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %i.qm) ; 2 uses
   %i.rz = add nsw i32 %.084.i, -1                 ; 3 uses
   %xtraiter = and i32 %i.rz, 1
   %i.sa = icmp eq i32 %.084.i, 2
@@ -582,10 +596,9 @@ dt_masks_dynbuf_reserve_n.exit106.i:              ; preds = %bb.by, %bb.bx, %bb.
 
 .lr.ph.i:                                         ; preds = %bb.cb, %.lr.ph.preheader.i.new
   %.08319.pn.i = phi float [ %i.pv, %.lr.ph.preheader.i.new ], [ %.08319.i.1, %bb.cb ]
-  %sincos.pn.i = phi { float, float } [ %sincos9.i, %.lr.ph.preheader.i.new ], [ %sincos.i.1, %bb.cb ] ; 2 uses
   %.08015.i = phi ptr [ %.1.i105.i, %.lr.ph.preheader.i.new ], [ %.1.i534.1, %bb.cb ] ; 4 uses
   %.08114.i = phi ptr [ %.1.i.i, %.lr.ph.preheader.i.new ], [ %i.sj, %bb.cb ] ; 3 uses
-  %.08213.i = phi float [ %i.qm, %.lr.ph.preheader.i.new ], [ %.reass950, %bb.cb ] ; 2 uses
+  %.08213.i = phi float [ %i.qm, %.lr.ph.preheader.i.new ], [ %.reass950, %bb.cb ] ; 3 uses
   %niter = phi i32 [ 0, %.lr.ph.preheader.i.new ], [ %niter.next.1, %bb.cb ]
   %.08319.i = fadd reassoc nsz arcp contract afn float %.08319.pn.i, %i.qj ; 3 uses
   %i.sb = getelementptr inbounds nuw i8, ptr %.08114.i, i64 8
@@ -594,8 +607,9 @@ dt_masks_dynbuf_reserve_n.exit106.i:              ; preds = %bb.by, %bb.bx, %bb.
   br i1 %.not91.i, label %.lr.ph.i.1, label %bb.bz
 
 bb.bz:                                            ; preds = %.lr.ph.i
-  %sin17.i = extractvalue { float, float } %sincos.pn.i, 0
-  %cos18.i = extractvalue { float, float } %sincos.pn.i, 1
+  %sincos.i = call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %.08213.i) ; 2 uses
+  %sin17.i = extractvalue { float, float } %sincos.i, 0
+  %cos18.i = extractvalue { float, float } %sincos.i, 1
   %i.sc = fmul reassoc nsz arcp contract afn float %cos18.i, %.08319.i
   %i.sd = fadd reassoc nsz arcp contract afn float %i.sc, %i.kh
   %i.se = getelementptr inbounds nuw i8, ptr %.08015.i, i64 4
@@ -632,7 +646,6 @@ bb.ca:                                            ; preds = %.lr.ph.i.1
 bb.cb:                                            ; preds = %bb.ca, %.lr.ph.i.1
   %.1.i534.1 = phi ptr [ %i.sp, %bb.ca ], [ null, %.lr.ph.i.1 ] ; 2 uses
   %.reass950 = fadd reassoc nsz arcp contract afn float %.08213.i, %invariant.op ; 2 uses
-  %sincos.i.1 = call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %.reass950) ; 2 uses
   %niter.next.1 = add i32 %niter, 2               ; 2 uses
   %niter.ncmp.1 = icmp eq i32 %niter.next.1, %unroll_iter
   br i1 %niter.ncmp.1, label %.critedge427.loopexit.unr-lcssa, label %.lr.ph.i
@@ -643,9 +656,9 @@ bb.cb:                                            ; preds = %bb.ca, %.lr.ph.i.1
 
 .lr.ph.i.epil.preheader:                          ; preds = %.critedge427.loopexit.unr-lcssa, %.lr.ph.preheader.i
   %.08319.pn.i.epil.init = phi float [ %i.pv, %.lr.ph.preheader.i ], [ %.08319.i.1, %.critedge427.loopexit.unr-lcssa ]
-  %sincos.pn.i.epil.init = phi { float, float } [ %sincos9.i, %.lr.ph.preheader.i ], [ %sincos.i.1, %.critedge427.loopexit.unr-lcssa ] ; 2 uses
   %.08015.i.epil.init = phi ptr [ %.1.i105.i, %.lr.ph.preheader.i ], [ %.1.i534.1, %.critedge427.loopexit.unr-lcssa ] ; 3 uses
   %.08114.i.epil.init = phi ptr [ %.1.i.i, %.lr.ph.preheader.i ], [ %i.sj, %.critedge427.loopexit.unr-lcssa ]
+  %.08210.i.epil.init = phi float [ %i.qm, %.lr.ph.preheader.i ], [ %.reass950, %.critedge427.loopexit.unr-lcssa ]
   %lcmp.mod931 = trunc i32 %i.rz to i1
   call void @llvm.assume(i1 %lcmp.mod931)
   store <2 x float> %i.kf, ptr %.08114.i.epil.init, align 4, !tbaa !12
@@ -654,8 +667,9 @@ bb.cb:                                            ; preds = %bb.ca, %.lr.ph.i.1
 
 bb.cc:                                            ; preds = %.lr.ph.i.epil.preheader
   %.08319.i.epil = fadd reassoc nsz arcp contract afn float %.08319.pn.i.epil.init, %i.qj ; 2 uses
-  %sin17.i.epil = extractvalue { float, float } %sincos.pn.i.epil.init, 0
-  %cos18.i.epil = extractvalue { float, float } %sincos.pn.i.epil.init, 1
+  %sincos.i.epil = call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %.08210.i.epil.init) ; 2 uses
+  %sin17.i.epil = extractvalue { float, float } %sincos.i.epil, 0
+  %cos18.i.epil = extractvalue { float, float } %sincos.i.epil, 1
   %i.sq = fmul reassoc nsz arcp contract afn float %cos18.i.epil, %.08319.i.epil
   %i.sr = fadd reassoc nsz arcp contract afn float %i.sq, %i.kh
   %i.ss = getelementptr inbounds nuw i8, ptr %.08015.i.epil.init, i64 4
