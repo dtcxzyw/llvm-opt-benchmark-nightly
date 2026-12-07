@@ -204,9 +204,6 @@ bb.a:
   %i.m = getelementptr inbounds nuw i8, ptr %i.j, i64 20
   %i.n = load float, ptr %i.m, align 4, !tbaa !34
   %i.o = fmul reassoc nsz arcp contract afn float %i.n, f0xBC8EFA36 ; 2 uses
-  %sincos = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %i.o) ; 2 uses
-  %sin = extractvalue { float, float } %sincos, 0 ; 2 uses
-  %cos = extractvalue { float, float } %sincos, 1 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #18
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(4096) %i.f, i8 0, i64 4096, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #18
@@ -609,6 +606,9 @@ bb.ai:                                            ; preds = %bb.ag, %bb.ad
   %.0393 = phi nsz float [ 0.000000e+00, %bb.ad ], [ %i.kq, %bb.ag ] ; 2 uses
   %i.lw = call ptr @cairo_create(ptr noundef %i.ew) #18 ; 9 uses
   %i.lx = call ptr @cairo_create(ptr noundef %.2) #18 ; 4 uses
+  %sincos = call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %i.o) ; 2 uses
+  %sin = extractvalue { float, float } %sincos, 0 ; 2 uses
+  %cos = extractvalue { float, float } %sincos, 1 ; 2 uses
   %i.ly = fmul reassoc nsz arcp contract afn float %i.kl, %cos
   %i.lz = call reassoc nsz arcp contract afn float @llvm.fabs.f32(float %i.ly)
   %i.ma = fmul reassoc nsz arcp contract afn float %i.ko, %sin
