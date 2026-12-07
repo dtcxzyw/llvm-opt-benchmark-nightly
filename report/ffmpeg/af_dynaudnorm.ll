@@ -204,8 +204,8 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.fe = and <2 x i64> %vec.ind, splat (i64 1)
   %i.ff = icmp eq <2 x i64> %i.fd, zeroinitializer
   %i.fg = icmp eq <2 x i64> %i.fe, zeroinitializer
-  %i.fh = select <2 x i1> %i.ff, <2 x double> splat (double f0x3CB0000000000000), <2 x double> splat (double f0xBCB0000000000000) ; 2 uses
-  %i.fi = select <2 x i1> %i.fg, <2 x double> splat (double f0x3CB0000000000000), <2 x double> splat (double f0xBCB0000000000000) ; 2 uses
+  %i.fh = select nnan <2 x i1> %i.ff, <2 x double> splat (double f0x3CB0000000000000), <2 x double> splat (double f0xBCB0000000000000) ; 2 uses
+  %i.fi = select nnan <2 x i1> %i.fg, <2 x double> splat (double f0x3CB0000000000000), <2 x double> splat (double f0xBCB0000000000000) ; 2 uses
   %i.fj = getelementptr inbounds nuw i8, ptr %i.fc, i64 16 ; 2 uses
   store <2 x double> %i.fh, ptr %i.fc, align 8, !tbaa !49, !alias.scope !137, !noalias !136
   store <2 x double> %i.fi, ptr %i.fj, align 8, !tbaa !49, !alias.scope !137, !noalias !136
@@ -243,9 +243,9 @@ scalar.ph.preheader.new:                          ; preds = %scalar.ph.prol.loop
   %i.fr = and i64 %indvars.iv.i.i.unr, 1
   %i.fs = and i64 %indvars.iv.i.i.unr, 1
   %.not34.i.i = icmp eq i64 %i.fr, 0
-  %i.ft = select i1 %.not34.i.i, double f0x3CB0000000000000, double f0xBCB0000000000000 ; 2 uses
+  %i.ft = select nnan i1 %.not34.i.i, double f0x3CB0000000000000, double f0xBCB0000000000000 ; 2 uses
   %.not34.i.i.1.not = icmp eq i64 %i.fs, 0
-  %i.fu = select i1 %.not34.i.i.1.not, double f0xBCB0000000000000, double f0x3CB0000000000000 ; 2 uses
+  %i.fu = select nnan i1 %.not34.i.i.1.not, double f0xBCB0000000000000, double f0x3CB0000000000000 ; 2 uses
   br label %scalar.ph
 
 ._crit_edge.split.split.i.i:                      ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %middle.block

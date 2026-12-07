@@ -205,9 +205,6 @@ bb.e:                                             ; preds = %bb.d
   %i.da = load float, ptr %i.a, align 4, !tbaa !30 ; 2 uses
   %i.db = load float, ptr %i.b, align 4, !tbaa !30 ; 2 uses
   %i.dc = tail call nsz float @llvm.atan2.f32(float %i.da, float %i.db) ; 2 uses
-  %sincos.i = tail call nsz { float, float } @llvm.sincos.f32(float %i.dc) ; 2 uses
-  %sin.i = extractvalue { float, float } %sincos.i, 0
-  %cos.i = extractvalue { float, float } %sincos.i, 1
   %i.dd = tail call nsz float @llvm.tan.f32(float %i.dc) ; 3 uses
   %i.de = fmul nsz float %i.dd, %i.dd
   %i.df = fadd nsz float %i.de, 1.000000e+00
@@ -238,6 +235,9 @@ bb.g:                                             ; preds = %bb.e
 bb.h:                                             ; preds = %bb.g, %bb.f
   %i.dv = phi nsz float [ %i.dt, %bb.f ], [ %i.du, %bb.g ]
   %i.dw = fmul nsz float %i.dl, %i.dv             ; 2 uses
+  %sincos.i = tail call nsz { float, float } @llvm.sincos.f32(float %i.dc) ; 2 uses
+  %sin.i = extractvalue { float, float } %sincos.i, 0
+  %cos.i = extractvalue { float, float } %sincos.i, 1
   %i.dx = fmul nsz float %sin.i, %i.dw            ; 2 uses
   %i.dy = fcmp nsz ogt float %i.dx, -1.000000e+00
   %i.dz = select nsz i1 %i.dy, float %i.dx, float -1.000000e+00 ; 2 uses
@@ -640,9 +640,6 @@ bb.b:                                             ; preds = %.lr.ph, %focus_tran
 
 bb.c:                                             ; preds = %bb.b
   %i.da = tail call nsz float @llvm.atan2.f32(float %.pre, float %.pre94) ; 2 uses
-  %sincos.i = tail call nsz { float, float } @llvm.sincos.f32(float %i.da) ; 2 uses
-  %sin.i = extractvalue { float, float } %sincos.i, 0
-  %cos.i = extractvalue { float, float } %sincos.i, 1
   %i.db = tail call nsz float @llvm.tan.f32(float %i.da) ; 3 uses
   %i.dc = fmul nsz float %i.db, %i.db
   %i.dd = fadd nsz float %i.dc, 1.000000e+00
@@ -673,6 +670,9 @@ bb.e:                                             ; preds = %bb.c
 bb.f:                                             ; preds = %bb.e, %bb.d
   %i.dt = phi nsz float [ %i.dr, %bb.d ], [ %i.ds, %bb.e ]
   %i.du = fmul nsz float %i.dj, %i.dt             ; 2 uses
+  %sincos.i = tail call nsz { float, float } @llvm.sincos.f32(float %i.da) ; 2 uses
+  %sin.i = extractvalue { float, float } %sincos.i, 0
+  %cos.i = extractvalue { float, float } %sincos.i, 1
   %i.dv = fmul nsz float %sin.i, %i.du            ; 2 uses
   %i.dw = fcmp nsz ogt float %i.dv, -1.000000e+00
   %i.dx = select nsz i1 %i.dw, float %i.dv, float -1.000000e+00 ; 2 uses
@@ -1075,9 +1075,6 @@ bb.e:                                             ; preds = %bb.d
   %i.de = load float, ptr %i.a, align 4, !tbaa !30 ; 2 uses
   %i.df = load float, ptr %i.b, align 4, !tbaa !30 ; 2 uses
   %i.dg = tail call nsz float @llvm.atan2.f32(float %i.de, float %i.df) ; 2 uses
-  %sincos.i = tail call nsz { float, float } @llvm.sincos.f32(float %i.dg) ; 2 uses
-  %sin.i = extractvalue { float, float } %sincos.i, 0
-  %cos.i = extractvalue { float, float } %sincos.i, 1
   %i.dh = tail call nsz float @llvm.tan.f32(float %i.dg) ; 3 uses
   %i.di = fmul nsz float %i.dh, %i.dh
   %i.dj = fadd nsz float %i.di, 1.000000e+00
@@ -1108,6 +1105,9 @@ bb.g:                                             ; preds = %bb.e
 bb.h:                                             ; preds = %bb.g, %bb.f
   %i.dz = phi nsz float [ %i.dx, %bb.f ], [ %i.dy, %bb.g ]
   %i.ea = fmul nsz float %i.dp, %i.dz             ; 2 uses
+  %sincos.i = tail call nsz { float, float } @llvm.sincos.f32(float %i.dg) ; 2 uses
+  %sin.i = extractvalue { float, float } %sincos.i, 0
+  %cos.i = extractvalue { float, float } %sincos.i, 1
   %i.eb = fmul nsz float %sin.i, %i.ea            ; 2 uses
   %i.ec = fcmp nsz ogt float %i.eb, -1.000000e+00
   %i.ed = select nsz i1 %i.ec, float %i.eb, float -1.000000e+00 ; 2 uses
@@ -1510,27 +1510,6 @@ bb.d:                                             ; preds = %bb.c
 get_lfe.exit:                                     ; preds = %bb.c, %bb.d, %bb.a, %bb.b
   %.0 = phi nsz float [ 0.000000e+00, %bb.a ], [ 0.000000e+00, %bb.b ], [ %i.am, %bb.d ], [ %i.ab, %bb.c ] ; 2 uses
   %i.an = tail call nsz float @llvm.atan2.f32(float %2, float %1)
-  %sincos112 = tail call nsz { float, float } @llvm.sincos.f32(float %i.an) ; 2 uses
-  %cos114 = extractvalue { float, float } %sincos112, 1
-  %sin113 = extractvalue { float, float } %sincos112, 0
-  %sincos = tail call nsz { float, float } @llvm.sincos.f32(float %5) ; 2 uses
-  %cos = extractvalue { float, float } %sincos, 1
-  %sin = extractvalue { float, float } %sincos, 0
-  %sincos109 = tail call nsz { float, float } @llvm.sincos.f32(float %6) ; 2 uses
-  %cos111 = extractvalue { float, float } %sincos109, 1
-  %sin110 = extractvalue { float, float } %sincos109, 0
-  %sincos115 = tail call nsz { float, float } @llvm.sincos.f32(float %7) ; 2 uses
-  %cos117 = extractvalue { float, float } %sincos115, 1
-  %sin116 = extractvalue { float, float } %sincos115, 0
-  %sincos118 = tail call nsz { float, float } @llvm.sincos.f32(float %8) ; 2 uses
-  %cos120 = extractvalue { float, float } %sincos118, 1
-  %sin119 = extractvalue { float, float } %sincos118, 0
-  %sincos121 = tail call nsz { float, float } @llvm.sincos.f32(float %9) ; 2 uses
-  %cos123 = extractvalue { float, float } %sincos121, 1
-  %sin122 = extractvalue { float, float } %sincos121, 0
-  %sincos124 = tail call nsz { float, float } @llvm.sincos.f32(float %10) ; 2 uses
-  %cos126 = extractvalue { float, float } %sincos124, 1
-  %sin125 = extractvalue { float, float } %sincos124, 0
   %i.ao = fadd nsz float %11, 1.000000e+00
   %i.ap = fmul nsz float %i.ao, 5.000000e-01
   %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 176
@@ -1592,6 +1571,9 @@ get_lfe.exit:                                     ; preds = %bb.c, %bb.d, %bb.a,
   %i.cu = fmul nsz float %3, %i.ct                ; 2 uses
   %i.cv = extractelement <2 x float> %i.cs, i64 1
   %i.cw = fmul nsz float %4, %i.cv                ; 2 uses
+  %sincos = tail call nsz { float, float } @llvm.sincos.f32(float %5) ; 2 uses
+  %sin = extractvalue { float, float } %sincos, 0
+  %cos = extractvalue { float, float } %sincos, 1
   %i.cx = fmul nsz float %cos, %i.cc
   %i.cy = shl nsw i32 %15, 1                      ; 2 uses
   %i.cz = sext i32 %i.cy to i64                   ; 8 uses
@@ -1602,6 +1584,9 @@ get_lfe.exit:                                     ; preds = %bb.c, %bb.d, %bb.a,
   %i.dd = sext i32 %i.dc to i64                   ; 8 uses
   %i.de = getelementptr inbounds [4 x i8], ptr %i.g, i64 %i.dd
   store float %i.db, ptr %i.de, align 4, !tbaa !30
+  %sincos109 = tail call nsz { float, float } @llvm.sincos.f32(float %6) ; 2 uses
+  %sin110 = extractvalue { float, float } %sincos109, 0
+  %cos111 = extractvalue { float, float } %sincos109, 1
   %i.df = fmul nsz float %cos111, %i.cg
   %i.dg = getelementptr inbounds [4 x i8], ptr %i.i, i64 %i.cz
   store float %i.df, ptr %i.dg, align 4, !tbaa !30
@@ -1612,30 +1597,45 @@ get_lfe.exit:                                     ; preds = %bb.c, %bb.d, %bb.a,
   store float %1, ptr %i.dj, align 4, !tbaa !30
   %i.dk = getelementptr inbounds [4 x i8], ptr %i.k, i64 %i.dd
   store float %2, ptr %i.dk, align 4, !tbaa !30
+  %sincos112 = tail call nsz { float, float } @llvm.sincos.f32(float %i.an) ; 2 uses
+  %sin113 = extractvalue { float, float } %sincos112, 0
+  %cos114 = extractvalue { float, float } %sincos112, 1
   %i.dl = fmul nsz float %cos114, %.0
   %i.dm = getelementptr inbounds [4 x i8], ptr %i.m, i64 %i.cz
   store float %i.dl, ptr %i.dm, align 4, !tbaa !30
   %i.dn = fmul nsz float %sin113, %.0
   %i.do = getelementptr inbounds [4 x i8], ptr %i.m, i64 %i.dd
   store float %i.dn, ptr %i.do, align 4, !tbaa !30
+  %sincos115 = tail call nsz { float, float } @llvm.sincos.f32(float %7) ; 2 uses
+  %sin116 = extractvalue { float, float } %sincos115, 0
+  %cos117 = extractvalue { float, float } %sincos115, 1
   %i.dp = fmul nsz float %cos117, %i.cj
   %i.dq = getelementptr inbounds [4 x i8], ptr %i.o, i64 %i.cz
   store float %i.dp, ptr %i.dq, align 4, !tbaa !30
   %i.dr = fmul nsz float %sin116, %i.cj
   %i.ds = getelementptr inbounds [4 x i8], ptr %i.o, i64 %i.dd
   store float %i.dr, ptr %i.ds, align 4, !tbaa !30
+  %sincos118 = tail call nsz { float, float } @llvm.sincos.f32(float %8) ; 2 uses
+  %sin119 = extractvalue { float, float } %sincos118, 0
+  %cos120 = extractvalue { float, float } %sincos118, 1
   %i.dt = fmul nsz float %cos120, %i.cm
   %i.du = getelementptr inbounds [4 x i8], ptr %i.q, i64 %i.cz
   store float %i.dt, ptr %i.du, align 4, !tbaa !30
   %i.dv = fmul nsz float %sin119, %i.cm
   %i.dw = getelementptr inbounds [4 x i8], ptr %i.q, i64 %i.dd
   store float %i.dv, ptr %i.dw, align 4, !tbaa !30
+  %sincos121 = tail call nsz { float, float } @llvm.sincos.f32(float %9) ; 2 uses
+  %sin122 = extractvalue { float, float } %sincos121, 0
+  %cos123 = extractvalue { float, float } %sincos121, 1
   %i.dx = fmul nsz float %cos123, %i.cu
   %i.dy = getelementptr inbounds [4 x i8], ptr %i.s, i64 %i.cz
   store float %i.dx, ptr %i.dy, align 4, !tbaa !30
   %i.dz = fmul nsz float %sin122, %i.cu
   %i.ea = getelementptr inbounds [4 x i8], ptr %i.s, i64 %i.dd
   store float %i.dz, ptr %i.ea, align 4, !tbaa !30
+  %sincos124 = tail call nsz { float, float } @llvm.sincos.f32(float %10) ; 2 uses
+  %sin125 = extractvalue { float, float } %sincos124, 0
+  %cos126 = extractvalue { float, float } %sincos124, 1
   %i.eb = fmul nsz float %cos126, %i.cw
   %i.ec = getelementptr inbounds [4 x i8], ptr %i.u, i64 %i.cz
   store float %i.eb, ptr %i.ec, align 4, !tbaa !30
@@ -1814,24 +1814,6 @@ bb.h:                                             ; preds = %bb.g, %bb.f
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
 define internal void @upmix_7_1_5_1(ptr nofree noundef readonly captures(none) %0, float noundef %1, float noundef %2, float noundef %3, float noundef %4, float noundef %5, float noundef %6, float noundef %7, float noundef %8, float noundef %9, float noundef %10, float noundef %11, float noundef %12, float noundef %13, float noundef %14, float noundef %15, float noundef %16, i32 noundef %17) #5 {
 bb.a:
-  %sincos110 = tail call nsz { float, float } @llvm.sincos.f32(float %12) ; 2 uses
-  %sin111 = extractvalue { float, float } %sincos110, 0
-  %cos112 = extractvalue { float, float } %sincos110, 1
-  %sincos107 = tail call nsz { float, float } @llvm.sincos.f32(float %11) ; 2 uses
-  %sin108 = extractvalue { float, float } %sincos107, 0
-  %cos109 = extractvalue { float, float } %sincos107, 1
-  %sincos104 = tail call nsz { float, float } @llvm.sincos.f32(float %10) ; 2 uses
-  %sin105 = extractvalue { float, float } %sincos104, 0
-  %cos106 = extractvalue { float, float } %sincos104, 1
-  %sincos101 = tail call nsz { float, float } @llvm.sincos.f32(float %9) ; 2 uses
-  %sin102 = extractvalue { float, float } %sincos101, 0
-  %cos103 = extractvalue { float, float } %sincos101, 1
-  %sincos98 = tail call nsz { float, float } @llvm.sincos.f32(float %8) ; 2 uses
-  %sin99 = extractvalue { float, float } %sincos98, 0
-  %cos100 = extractvalue { float, float } %sincos98, 1
-  %sincos = tail call nsz { float, float } @llvm.sincos.f32(float %7) ; 2 uses
-  %sin = extractvalue { float, float } %sincos, 0
-  %cos = extractvalue { float, float } %sincos, 1
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !19   ; 11 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 328
@@ -1914,6 +1896,9 @@ bb.a:
   %i.cb = fmul nsz float %5, %i.ca                ; 2 uses
   %i.cc = extractelement <2 x float> %i.bz, i64 1
   %i.cd = fmul nsz float %6, %i.cc                ; 2 uses
+  %sincos = tail call nsz { float, float } @llvm.sincos.f32(float %7) ; 2 uses
+  %sin = extractvalue { float, float } %sincos, 0
+  %cos = extractvalue { float, float } %sincos, 1
   %i.ce = fmul nsz float %cos, %i.bj
   %i.cf = shl nsw i32 %17, 1                      ; 2 uses
   %i.cg = sext i32 %i.cf to i64                   ; 8 uses
@@ -1924,6 +1909,9 @@ bb.a:
   %i.ck = sext i32 %i.cj to i64                   ; 8 uses
   %i.cl = getelementptr inbounds [4 x i8], ptr %i.g, i64 %i.ck
   store float %i.ci, ptr %i.cl, align 4, !tbaa !30
+  %sincos98 = tail call nsz { float, float } @llvm.sincos.f32(float %8) ; 2 uses
+  %sin99 = extractvalue { float, float } %sincos98, 0
+  %cos100 = extractvalue { float, float } %sincos98, 1
   %i.cm = fmul nsz float %cos100, %i.bn
   %i.cn = getelementptr inbounds [4 x i8], ptr %i.i, i64 %i.cg
   store float %i.cm, ptr %i.cn, align 4, !tbaa !30
@@ -1938,24 +1926,36 @@ bb.a:
   store float %3, ptr %i.cs, align 4, !tbaa !30
   %i.ct = getelementptr inbounds [4 x i8], ptr %i.m, i64 %i.ck
   store float %4, ptr %i.ct, align 4, !tbaa !30
+  %sincos101 = tail call nsz { float, float } @llvm.sincos.f32(float %9) ; 2 uses
+  %sin102 = extractvalue { float, float } %sincos101, 0
+  %cos103 = extractvalue { float, float } %sincos101, 1
   %i.cu = fmul nsz float %cos103, %i.bq
   %i.cv = getelementptr inbounds [4 x i8], ptr %i.o, i64 %i.cg
   store float %i.cu, ptr %i.cv, align 4, !tbaa !30
   %i.cw = fmul nsz float %sin102, %i.bq
   %i.cx = getelementptr inbounds [4 x i8], ptr %i.o, i64 %i.ck
   store float %i.cw, ptr %i.cx, align 4, !tbaa !30
+  %sincos104 = tail call nsz { float, float } @llvm.sincos.f32(float %10) ; 2 uses
+  %sin105 = extractvalue { float, float } %sincos104, 0
+  %cos106 = extractvalue { float, float } %sincos104, 1
   %i.cy = fmul nsz float %cos106, %i.bt
   %i.cz = getelementptr inbounds [4 x i8], ptr %i.q, i64 %i.cg
   store float %i.cy, ptr %i.cz, align 4, !tbaa !30
   %i.da = fmul nsz float %sin105, %i.bt
   %i.db = getelementptr inbounds [4 x i8], ptr %i.q, i64 %i.ck
   store float %i.da, ptr %i.db, align 4, !tbaa !30
+  %sincos107 = tail call nsz { float, float } @llvm.sincos.f32(float %11) ; 2 uses
+  %sin108 = extractvalue { float, float } %sincos107, 0
+  %cos109 = extractvalue { float, float } %sincos107, 1
   %i.dc = fmul nsz float %cos109, %i.cb
   %i.dd = getelementptr inbounds [4 x i8], ptr %i.s, i64 %i.cg
   store float %i.dc, ptr %i.dd, align 4, !tbaa !30
   %i.de = fmul nsz float %sin108, %i.cb
   %i.df = getelementptr inbounds [4 x i8], ptr %i.s, i64 %i.ck
   store float %i.de, ptr %i.df, align 4, !tbaa !30
+  %sincos110 = tail call nsz { float, float } @llvm.sincos.f32(float %12) ; 2 uses
+  %sin111 = extractvalue { float, float } %sincos110, 0
+  %cos112 = extractvalue { float, float } %sincos110, 1
   %i.dg = fmul nsz float %cos112, %i.cd
   %i.dh = getelementptr inbounds [4 x i8], ptr %i.u, i64 %i.cg
   store float %i.dg, ptr %i.dh, align 4, !tbaa !30
@@ -2199,9 +2199,6 @@ bb.d:                                             ; preds = %bb.b
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %.0 = phi nsz float [ %i.u, %bb.c ], [ %i.af, %bb.d ] ; 2 uses
-  %sincos = tail call nsz { float, float } @llvm.sincos.f32(float %.0) ; 2 uses
-  %sin = extractvalue { float, float } %sincos, 0
-  %cos = extractvalue { float, float } %sincos, 1
   %i.ag = tail call nsz float @llvm.tan.f32(float %.0) ; 3 uses
   %i.ah = fmul nsz float %i.ag, %i.ag
   %i.ai = fadd nsz float %i.ah, 1.000000e+00
@@ -2212,6 +2209,9 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   %i.an = tail call nsz float @llvm.sqrt.f32(float %i.am)
   %i.ao = tail call nsz float @llvm.minnum.f32(float %i.aj, float %i.an)
   %i.ap = fmul nsz float %i.q, %i.ao              ; 2 uses
+  %sincos = tail call nsz { float, float } @llvm.sincos.f32(float %.0) ; 2 uses
+  %sin = extractvalue { float, float } %sincos, 0
+  %cos = extractvalue { float, float } %sincos, 1
   %i.aq = fmul nsz float %sin, %i.ap              ; 2 uses
   %i.ar = fcmp nsz ogt float %i.aq, -1.000000e+00
   %i.as = select nsz i1 %i.ar, float %i.aq, float -1.000000e+00 ; 2 uses
