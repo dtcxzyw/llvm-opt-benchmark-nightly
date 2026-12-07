@@ -204,10 +204,7 @@ bb.l:                                             ; preds = %bb.j
   br i1 %.not229, label %bb.m, label %.loopexit
 
 bb.m:                                             ; preds = %bb.l
-  %i.ov = fmul nsz double %i.l, f0x401921FB54442D18 ; 3 uses
-  %sincos230 = tail call nsz { double, double } @llvm.sincos.f64(double %i.ov) ; 2 uses
-  %sin231 = extractvalue { double, double } %sincos230, 0
-  %cos232 = extractvalue { double, double } %sincos230, 1 ; 4 uses
+  %i.ov = fmul nsz double %i.l, f0x401921FB54442D18 ; 4 uses
   %i.ow = getelementptr inbounds nuw i8, ptr %i.c, i64 32
   %i.ox = load i32, ptr %i.ow, align 8, !tbaa !87 ; 2 uses
   %i.oy = sdiv i32 %i.ox, 2                       ; 3 uses
@@ -219,7 +216,8 @@ bb.m:                                             ; preds = %bb.l
   %i.pd = fdiv nsz double %i.ov, %i.pc
   %i.pe = tail call nsz double @llvm.tan.f64(double %i.pd)
   %i.pf = fmul nsz double %i.pe, 2.000000e+00
-  %i.pg = fdiv nsz double %i.pf, %sin231          ; 3 uses
+  %1 = tail call nsz double @llvm.sin.f64(double %i.ov)
+  %i.pg = fdiv nsz double %i.pf, %1               ; 3 uses
   %i.ph = icmp sgt i32 %i.ox, 1
   br i1 %i.ph, label %.lr.ph, label %.loopexit
 
@@ -230,7 +228,8 @@ bb.m:                                             ; preds = %bb.l
   %square233 = fmul nsz double %i.pk, %i.pk
   %i.pl = fadd nsz double %square233, 1.000000e+00 ; 2 uses
   %i.pm = getelementptr inbounds nuw i8, ptr %i.c, i64 48 ; 6 uses
-  %i.pn = fsub nsz double 1.000000e+00, %cos232   ; 3 uses
+  %2 = tail call nsz double @llvm.cos.f64(double %i.ov) ; 4 uses
+  %i.pn = fsub nsz double 1.000000e+00, %2        ; 3 uses
   %i.po = fmul nsz double %i.ov, 5.000000e-01
   %i.pp = tail call nsz double @llvm.tan.f64(double %i.po) ; 3 uses
   %i.pq = zext nneg i32 %i.oy to i64              ; 2 uses
@@ -250,14 +249,14 @@ vector.ph:                                        ; preds = %.lr.ph
   %broadcast.splat5 = shufflevector <2 x double> %broadcast.splatinsert4, <2 x double> poison, <2 x i32> zeroinitializer
   %broadcast.splatinsert6 = insertelement <2 x double> poison, double %i.pl, i64 0
   %broadcast.splat7 = shufflevector <2 x double> %broadcast.splatinsert6, <2 x double> poison, <2 x i32> zeroinitializer
-  %broadcast.splatinsert8 = insertelement <2 x double> poison, double %i.pn, i64 0
+  %broadcast.splatinsert8 = insertelement <2 x double> poison, double %2, i64 0
   %broadcast.splat9 = shufflevector <2 x double> %broadcast.splatinsert8, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
-  %broadcast.splatinsert10 = insertelement <2 x double> poison, double %i.pp, i64 0
+  %broadcast.splatinsert10 = insertelement <2 x double> poison, double %i.pn, i64 0
   %broadcast.splat11 = shufflevector <2 x double> %broadcast.splatinsert10, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
-  %broadcast.splatinsert12 = insertelement <2 x double> poison, double %i.pg, i64 0
-  %broadcast.splat13 = shufflevector <2 x double> %broadcast.splatinsert12, <2 x double> poison, <2 x i32> zeroinitializer
-  %broadcast.splatinsert14 = insertelement <2 x double> poison, double %cos232, i64 0
-  %broadcast.splat15 = shufflevector <2 x double> %broadcast.splatinsert14, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
+  %broadcast.splatinsert12 = insertelement <2 x double> poison, double %i.pp, i64 0
+  %broadcast.splat13 = shufflevector <2 x double> %broadcast.splatinsert12, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
+  %broadcast.splatinsert14 = insertelement <2 x double> poison, double %i.pg, i64 0
+  %broadcast.splat15 = shufflevector <2 x double> %broadcast.splatinsert14, <2 x double> poison, <2 x i32> zeroinitializer
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -273,7 +272,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.qe = fdiv nsz <2 x double> %i.qd, %broadcast.splat
   %i.qf = tail call nsz <2 x double> @llvm.sin.v2f64(<2 x double> %i.qe)
   %i.qg = fmul nsz <2 x double> %i.qf, splat (double 2.000000e+00) ; 2 uses
-  %i.qh = fmul nsz <2 x double> %broadcast.splat13, %i.qg ; 2 uses
+  %i.qh = fmul nsz <2 x double> %broadcast.splat15, %i.qg ; 2 uses
   %i.qi = fmul nsz <2 x double> %i.qh, splat (double 5.000000e-01)
   %i.qj = fdiv nsz <2 x double> %broadcast.splat7, %i.qi ; 3 uses
   %i.qk = tail call nsz <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.qj, <2 x double> %i.qj, <2 x double> splat (double -1.000000e+00))
@@ -288,8 +287,8 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.qt = fadd nsz <2 x double> %i.qq, %i.qs      ; 2 uses
   %i.qu = fmul nsz <2 x double> %i.qo, splat (double 5.000000e-01) ; 3 uses
   %i.qv = fneg nsz <2 x double> %i.qu             ; 2 uses
-  %i.qw = fmul nsz <2 x double> %broadcast.splat11, %i.qt
-  %i.qx = fdiv nsz <2 x double> %broadcast.splat11, %i.qt
+  %i.qw = fmul nsz <2 x double> %broadcast.splat13, %i.qt
+  %i.qx = fdiv nsz <2 x double> %broadcast.splat13, %i.qt
   %i.qy = getelementptr inbounds nuw [40 x i8], ptr %i.pm, i64 %i.pw ; 5 uses
   %i.qz = getelementptr inbounds nuw [40 x i8], ptr %i.pm, i64 %i.pw ; 2 uses
   %i.ra = tail call nsz <2 x double> @llvm.atan.v2f64(<2 x double> %i.qw)
@@ -305,7 +304,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.rk = fmul nsz <2 x double> %i.re, %i.rj
   %i.rl = fmul nsz <2 x double> %i.rj, splat (double 5.000000e-01)
   %i.rm = fsub nsz <2 x double> splat (double 1.000000e+00), %i.re
-  %i.rn = fdiv nsz <2 x double> %i.rm, %broadcast.splat9
+  %i.rn = fdiv nsz <2 x double> %i.rm, %broadcast.splat11
   %i.ro = fmul nsz <2 x double> %i.rn, %i.rl      ; 2 uses
   %i.rp = fmul nsz <2 x double> %i.rk, splat (double 2.000000e+00) ; 2 uses
   %i.rq = extractelement <2 x double> %i.rp, i64 0
@@ -322,7 +321,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.ry = shufflevector <2 x double> %i.rr, <2 x double> %i.rv, <2 x i32> <i32 1, i32 3>
   store <2 x double> %i.ry, ptr %i.rt, align 8, !tbaa !52
   %i.rz = fmul nsz <2 x double> %i.ro, splat (double -4.000000e+00)
-  %i.sa = fmul nsz <2 x double> %broadcast.splat15, %i.rz ; 2 uses
+  %i.sa = fmul nsz <2 x double> %broadcast.splat9, %i.rz ; 2 uses
   %i.sb = getelementptr inbounds nuw i8, ptr %i.qy, i64 24
   %i.sc = getelementptr inbounds nuw i8, ptr %i.qz, i64 104
   %i.sd = extractelement <2 x double> %i.sa, i64 0
@@ -346,7 +345,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.ss = fmul nsz <2 x double> %i.sm, %i.sr
   %i.st = fmul nsz <2 x double> %i.sr, splat (double 5.000000e-01)
   %i.su = fsub nsz <2 x double> splat (double 1.000000e+00), %i.sm
-  %i.sv = fdiv nsz <2 x double> %i.su, %broadcast.splat9
+  %i.sv = fdiv nsz <2 x double> %i.su, %broadcast.splat11
   %i.sw = fmul nsz <2 x double> %i.sv, %i.st      ; 2 uses
   %i.sx = fmul nsz <2 x double> %i.ss, splat (double 2.000000e+00) ; 2 uses
   %i.sy = extractelement <2 x double> %i.sx, i64 0
@@ -364,7 +363,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store double %i.tg, ptr %i.te, align 8, !tbaa !90
   %i.th = extractelement <2 x double> %i.td, i64 1
   %i.ti = fmul nsz <2 x double> %i.sw, splat (double -4.000000e+00)
-  %i.tj = fmul nsz <2 x double> %broadcast.splat15, %i.ti ; 2 uses
+  %i.tj = fmul nsz <2 x double> %broadcast.splat9, %i.ti ; 2 uses
   %i.tk = getelementptr inbounds nuw i8, ptr %i.sg, i64 24
   %i.tl = extractelement <2 x double> %i.tj, i64 0
   store double %i.tl, ptr %i.tk, align 8, !tbaa !91
@@ -385,8 +384,8 @@ middle.block:                                     ; preds = %vector.body
 
 scalar.ph.preheader:                              ; preds = %.lr.ph, %middle.block
   %indvars.iv.ph = phi i64 [ 0, %.lr.ph ], [ %i.pv, %middle.block ]
-  %i.tr = insertelement <4 x double> <double 2.000000e+00, double poison, double 2.000000e+00, double 2.000000e+00>, double %cos232, i64 1
-  %i.ts = insertelement <4 x double> <double -2.000000e+00, double 2.000000e+00, double poison, double 2.000000e+00>, double %cos232, i64 2
+  %i.tr = insertelement <4 x double> <double 2.000000e+00, double poison, double 2.000000e+00, double 2.000000e+00>, double %2, i64 1
+  %i.ts = insertelement <4 x double> <double -2.000000e+00, double 2.000000e+00, double poison, double 2.000000e+00>, double %2, i64 2
   br label %scalar.ph
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
