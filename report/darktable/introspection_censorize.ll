@@ -204,8 +204,8 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.bw = fmul reassoc nnan nsz arcp contract afn <8 x float> %i.bv, splat (float -2.000000e+00)
   %i.bx = tail call reassoc nsz arcp contract afn <8 x float> @llvm.sqrt.v8f32(<8 x float> %i.bw)
   %i.by = fmul reassoc nsz arcp contract afn <8 x float> %i.bx, %broadcast.splat58
-  %i.bz = fmul reassoc nsz arcp contract afn <8 x float> %i.by, %i.bp
-  %i.ca = fmul reassoc nsz arcp contract afn <8 x float> %i.bz, %strided.vec60
+  %i.bz = fmul reassoc nsz arcp contract afn <8 x float> %i.by, %strided.vec60
+  %i.ca = fmul reassoc nsz arcp contract afn <8 x float> %i.bz, %i.bp
   %i.cb = fadd reassoc nsz arcp contract afn <8 x float> %i.ca, %strided.vec60 ; 3 uses
   %i.cc = fmul reassoc nsz arcp contract afn <8 x float> %i.cb, %strided.vec
   %i.cd = fdiv reassoc nsz arcp contract afn <8 x float> %i.cc, %strided.vec60
@@ -228,13 +228,13 @@ vector.body:                                      ; preds = %vector.body, %vecto
 ._crit_edge49.split:                              ; preds = %._crit_edge, %bb.a
   ret void
 
-._crit_edge:                                      ; preds = %gaussian_noise.exit.a
+._crit_edge:                                      ; preds = %gaussian_noise.exit
   %i.cm = add nuw i64 %.02848, 1                  ; 2 uses
   %exitcond50.not = icmp eq i64 %i.cm, %3
   br i1 %exitcond50.not, label %._crit_edge49.split, label %.preheader
 
-gaussian_noise.exit.a:                            ; preds = %gaussian_noise.exit.preheader, %gaussian_noise.exit.a
-  %.02747 = phi i64 [ %i.cn, %gaussian_noise.exit.a ], [ %.02747.ph, %gaussian_noise.exit.preheader ] ; 3 uses
+gaussian_noise.exit.a:                            ; preds = %gaussian_noise.exit.preheader, %gaussian_noise.exit
+  %.02747 = phi i64 [ %i.cn, %gaussian_noise.exit ], [ %.02747.ph, %gaussian_noise.exit.preheader ] ; 3 uses
   %i.cn = add nuw i64 %.02747, 1                  ; 5 uses
   %i.co = lshr i64 %i.cn, 33
   %i.cp = xor i64 %i.co, %i.cn
@@ -284,6 +284,7 @@ gaussian_noise.exit.a:                            ; preds = %gaussian_noise.exit
   %i.eg = getelementptr inbounds nuw i8, ptr %0, i64 %.idx ; 5 uses
   call void @llvm.assume(i1 true) [ "align"(ptr %i.eg, i64 16) ]
   %i.eh = getelementptr inbounds nuw i8, ptr %i.eg, i64 4
+  %4 = load float, ptr %i.eh, align 4, !tbaa !18  ; 4 uses
   %i.ei = or i64 %.02747, %.02848
   %i.ej = xor i32 %i.ec, %i.ee                    ; 3 uses
   %i.ek = xor i32 %i.ej, %i.ed
@@ -293,38 +294,47 @@ gaussian_noise.exit.a:                            ; preds = %gaussian_noise.exit
   %i.eo = uitofp reassoc nsz arcp contract afn nneg i32 %i.en to float
   %i.ep = and i64 %i.ei, 1
   %.not.i = icmp eq i64 %i.ep, 0
-  %4 = fmul reassoc nnan nsz arcp contract afn float %i.eo, f0x34C90FDB
-  %sincos.i = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %4) ; 2 uses
-  %sin.i = extractvalue { float, float } %sincos.i, 0
-  %cos.i = extractvalue { float, float } %sincos.i, 1
-  %.sink.i = select i1 %.not.i, float %sin.i, float %cos.i
-  %5 = add i32 %i.ee, %i.ed
-  %6 = lshr i32 %5, 8
-  %7 = uitofp reassoc nsz arcp contract afn nneg i32 %6 to float
-  %8 = fmul reassoc nnan nsz arcp contract afn float %7, f0x33800000
-  %9 = tail call reassoc nnan nsz arcp contract afn float @llvm.maxnum.f32(float %8, float f0x00800000)
-  %10 = tail call fast float @llvm.log.f32(float %9)
-  %11 = fmul reassoc nnan nsz arcp contract afn float %10, -2.000000e+00
-  %12 = tail call reassoc nsz arcp contract afn float @llvm.sqrt.f32(float %11)
-  %13 = fmul reassoc nsz arcp contract afn float %12, %1
-  %14 = fmul reassoc nsz arcp contract afn float %13, %.sink.i
-  %15 = load float, ptr %i.eh, align 4, !tbaa !18 ; 3 uses
-  %16 = load <2 x float>, ptr %i.eg, align 16, !tbaa !18 ; 2 uses
-  %17 = fmul reassoc nsz arcp contract afn float %14, %15
-  %18 = fadd reassoc nsz arcp contract afn float %17, %15 ; 2 uses
-  %19 = insertelement <2 x float> poison, float %18, i64 0
-  %20 = shufflevector <2 x float> %19, <2 x float> poison, <2 x i32> zeroinitializer
-  %21 = fmul reassoc nsz arcp contract afn <2 x float> %20, %16
-  %22 = shufflevector <2 x float> %16, <2 x float> poison, <2 x i32> <i32 1, i32 1>
-  %23 = fdiv reassoc nsz arcp contract afn <2 x float> %21, %22
-  %24 = tail call reassoc nsz arcp contract afn <2 x float> @llvm.maxnum.v2f32(<2 x float> %23, <2 x float> zeroinitializer)
-  store <2 x float> %24, ptr %i.eg, align 16, !tbaa !18
-  %25 = getelementptr inbounds nuw i8, ptr %i.eg, i64 8 ; 2 uses
-  %26 = load float, ptr %25, align 8, !tbaa !18
-  %i.eq = fmul reassoc nsz arcp contract afn float %18, %26
-  %.reass.2 = fdiv reassoc nsz arcp contract afn float %i.eq, %15
-  %27 = tail call reassoc nsz arcp contract afn float @llvm.maxnum.f32(float %.reass.2, float 0.000000e+00)
-  store float %27, ptr %25, align 8, !tbaa !18
+  %i.eq = fmul reassoc nnan nsz arcp contract afn float %i.eo, f0x34C90FDB ; 2 uses
+  br i1 %.not.i, label %7, label %5
+
+5:                                                ; preds = %gaussian_noise.exit.a
+  %6 = tail call reassoc nsz arcp contract afn float @llvm.cos.f32(float %i.eq)
+  br label %gaussian_noise.exit
+
+7:                                                ; preds = %gaussian_noise.exit.a
+  %8 = tail call reassoc nsz arcp contract afn float @llvm.sin.f32(float %i.eq)
+  br label %gaussian_noise.exit
+
+gaussian_noise.exit:                              ; preds = %5, %7
+  %.sink.i = phi float [ %8, %7 ], [ %6, %5 ]
+  %9 = add i32 %i.ee, %i.ed
+  %10 = lshr i32 %9, 8
+  %11 = uitofp reassoc nsz arcp contract afn nneg i32 %10 to float
+  %12 = fmul reassoc nnan nsz arcp contract afn float %11, f0x33800000
+  %13 = tail call reassoc nnan nsz arcp contract afn float @llvm.maxnum.f32(float %12, float f0x00800000)
+  %14 = tail call fast float @llvm.log.f32(float %13)
+  %15 = fmul reassoc nnan nsz arcp contract afn float %14, -2.000000e+00
+  %16 = tail call reassoc nsz arcp contract afn float @llvm.sqrt.f32(float %15)
+  %17 = fmul reassoc nsz arcp contract afn float %16, %1
+  %18 = fmul reassoc nsz arcp contract afn float %17, %4
+  %19 = fmul reassoc nsz arcp contract afn float %18, %.sink.i
+  %20 = fadd reassoc nsz arcp contract afn float %19, %4 ; 2 uses
+  %21 = load float, ptr %i.eg, align 16, !tbaa !18
+  %22 = insertelement <2 x float> poison, float %20, i64 0
+  %23 = shufflevector <2 x float> %22, <2 x float> poison, <2 x i32> zeroinitializer
+  %24 = insertelement <2 x float> poison, float %21, i64 0
+  %25 = insertelement <2 x float> %24, float %4, i64 1 ; 2 uses
+  %26 = fmul reassoc nsz arcp contract afn <2 x float> %23, %25
+  %27 = shufflevector <2 x float> %25, <2 x float> poison, <2 x i32> <i32 1, i32 1>
+  %28 = fdiv reassoc nsz arcp contract afn <2 x float> %26, %27
+  %29 = tail call reassoc nsz arcp contract afn <2 x float> @llvm.maxnum.v2f32(<2 x float> %28, <2 x float> zeroinitializer)
+  store <2 x float> %29, ptr %i.eg, align 16, !tbaa !18
+  %30 = getelementptr inbounds nuw i8, ptr %i.eg, i64 8 ; 2 uses
+  %31 = load float, ptr %30, align 8, !tbaa !18
+  %32 = fmul reassoc nsz arcp contract afn float %20, %31
+  %.reass.2 = fdiv reassoc nsz arcp contract afn float %32, %4
+  %33 = tail call reassoc nsz arcp contract afn float @llvm.maxnum.f32(float %.reass.2, float 0.000000e+00)
+  store float %33, ptr %30, align 8, !tbaa !18
   %exitcond.not = icmp eq i64 %i.cn, %2
   br i1 %exitcond.not, label %._crit_edge, label %gaussian_noise.exit.a, !llvm.loop !51
 }
@@ -488,13 +498,16 @@ declare float @llvm.log.f32(float) #6
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare float @llvm.sqrt.f32(float) #6
 
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.cos.f32(float) #6
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.sin.f32(float) #6
+
 declare ptr @dt_alloc_aligned(i64 noundef) local_unnamed_addr #3
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.fshl.i32(i32, i32, i32) #6
-
-; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare { float, float } @llvm.sincos.f32(float) #13
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #4
@@ -504,9 +517,6 @@ declare i64 @llvm.umin.i64(i64, i64) #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <8 x i32> @llvm.fshl.v8i32(<8 x i32>, <8 x i32>, <8 x i32>) #6
-
-; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare { <8 x float>, <8 x float> } @llvm.sincos.v8f32(<8 x float>) #13
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <8 x float> @llvm.maxnum.v8f32(<8 x float>, <8 x float>) #6
@@ -518,7 +528,10 @@ declare <8 x float> @llvm.log.v8f32(<8 x float>) #6
 declare <8 x float> @llvm.sqrt.v8f32(<8 x float>) #6
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(write)
-declare void @llvm.masked.scatter.v8f32.v8p0(<8 x float>, <8 x ptr>, <8 x i1>) #14
+declare void @llvm.masked.scatter.v8f32.v8p0(<8 x float>, <8 x ptr>, <8 x i1>) #13
+
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare { <8 x float>, <8 x float> } @llvm.sincos.v8f32(<8 x float>) #14
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x float> @llvm.maxnum.v2f32(<2 x float>, <2 x float>) #6
@@ -536,8 +549,8 @@ attributes #9 = { mustprogress nounwind willreturn allockind("free") memory(argm
 attributes #10 = { mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, argmem: none, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="icelake-server" "target-features"="+64bit,+adx,+aes,+avx,+avx2,+avx512bitalg,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512ifma,+avx512vbmi,+avx512vbmi2,+avx512vl,+avx512vnni,+avx512vpopcntdq,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+gfni,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdpid,+rdrnd,+rdseed,+sahf,+sha,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+vaes,+vpclmulqdq,+wbnoinvd,+x87,+xsave,+xsavec,+xsaveopt,+xsaves,-amx-avx512,-amx-bf16,-amx-complex,-amx-fp16,-amx-fp8,-amx-int8,-amx-movrs,-amx-tile,-avx10.1,-avx10.2,-avx512bf16,-avx512bmm,-avx512fp16,-avx512vp2intersect,-avxifma,-avxneconvert,-avxvnni,-avxvnniint16,-avxvnniint8,-ccmp,-cf,-cldemote,-clzero,-cmpccxadd,-egpr,-enqcmd,-fma4,-hreset,-jmpabs,-kl,-lwp,-movdir64b,-movdiri,-movrs,-mwaitx,-ndd,-nf,-pconfig,-ppx,-prefetchi,-ptwrite,-push2pop2,-raoint,-rdpru,-rtm,-serialize,-sgx,-sha512,-shstk,-sm3,-sm4,-sse4a,-tbm,-tsxldtrk,-uintr,-usermsr,-waitpkg,-widekl,-xop,-zu" }
 attributes #11 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="icelake-server" "target-features"="+64bit,+adx,+aes,+avx,+avx2,+avx512bitalg,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512ifma,+avx512vbmi,+avx512vbmi2,+avx512vl,+avx512vnni,+avx512vpopcntdq,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+gfni,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdpid,+rdrnd,+rdseed,+sahf,+sha,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+vaes,+vpclmulqdq,+wbnoinvd,+x87,+xsave,+xsavec,+xsaveopt,+xsaves,-amx-avx512,-amx-bf16,-amx-complex,-amx-fp16,-amx-fp8,-amx-int8,-amx-movrs,-amx-tile,-avx10.1,-avx10.2,-avx512bf16,-avx512bmm,-avx512fp16,-avx512vp2intersect,-avxifma,-avxneconvert,-avxvnni,-avxvnniint16,-avxvnniint8,-ccmp,-cf,-cldemote,-clzero,-cmpccxadd,-egpr,-enqcmd,-fma4,-hreset,-jmpabs,-kl,-lwp,-movdir64b,-movdiri,-movrs,-mwaitx,-ndd,-nf,-pconfig,-ppx,-prefetchi,-ptwrite,-push2pop2,-raoint,-rdpru,-rtm,-serialize,-sgx,-sha512,-shstk,-sm3,-sm4,-sse4a,-tbm,-tsxldtrk,-uintr,-usermsr,-waitpkg,-widekl,-xop,-zu" }
 attributes #12 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="icelake-server" "target-features"="+64bit,+adx,+aes,+avx,+avx2,+avx512bitalg,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512ifma,+avx512vbmi,+avx512vbmi2,+avx512vl,+avx512vnni,+avx512vpopcntdq,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+gfni,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdpid,+rdrnd,+rdseed,+sahf,+sha,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+vaes,+vpclmulqdq,+wbnoinvd,+x87,+xsave,+xsavec,+xsaveopt,+xsaves,-amx-avx512,-amx-bf16,-amx-complex,-amx-fp16,-amx-fp8,-amx-int8,-amx-movrs,-amx-tile,-avx10.1,-avx10.2,-avx512bf16,-avx512bmm,-avx512fp16,-avx512vp2intersect,-avxifma,-avxneconvert,-avxvnni,-avxvnniint16,-avxvnniint8,-ccmp,-cf,-cldemote,-clzero,-cmpccxadd,-egpr,-enqcmd,-fma4,-hreset,-jmpabs,-kl,-lwp,-movdir64b,-movdiri,-movrs,-mwaitx,-ndd,-nf,-pconfig,-ppx,-prefetchi,-ptwrite,-push2pop2,-raoint,-rdpru,-rtm,-serialize,-sgx,-sha512,-shstk,-sm3,-sm4,-sse4a,-tbm,-tsxldtrk,-uintr,-usermsr,-waitpkg,-widekl,-xop,-zu" }
-attributes #13 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #14 = { nocallback nofree nosync nounwind willreturn memory(write) }
+attributes #13 = { nocallback nofree nosync nounwind willreturn memory(write) }
+attributes #14 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
 attributes #15 = { nounwind }
 attributes #16 = { nounwind willreturn memory(read) }
 

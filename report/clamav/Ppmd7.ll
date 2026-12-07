@@ -95,7 +95,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 vec.epilog.scalar.ph.preheader:                   ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
   %.132.ph = phi i32 [ %.03138, %iter.check ], [ %i.m, %vec.epilog.iter.check ], [ %i.t, %vec.epilog.middle.block ] ; 2 uses
   %.0.ph = phi i32 [ %i.h, %iter.check ], [ %i.n, %vec.epilog.iter.check ], [ %i.u, %vec.epilog.middle.block ] ; 4 uses
-  %i.z = add i32 %.0.ph, -1
+  %i.z = add nsw i32 %.0.ph, -1
   %xtraiter = and i32 %.0.ph, 3                   ; 2 uses
   %lcmp.mod.not = icmp eq i32 %xtraiter, 0
   br i1 %lcmp.mod.not, label %vec.epilog.scalar.ph.prol.loopexit, label %vec.epilog.scalar.ph.prol
@@ -108,7 +108,7 @@ vec.epilog.scalar.ph.prol:                        ; preds = %vec.epilog.scalar.p
   %i.ab = zext i32 %.132.prol to i64
   %i.ac = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.ab
   store i8 %i.i, ptr %i.ac, align 1, !tbaa !15
-  %i.ad = add i32 %.0.prol, -1                    ; 2 uses
+  %i.ad = add nsw i32 %.0.prol, -1                ; 2 uses
   %prol.iter.next = add i32 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i32 %prol.iter.next, %xtraiter
   br i1 %prol.iter.cmp.not, label %vec.epilog.scalar.ph.prol.loopexit, label %vec.epilog.scalar.ph.prol, !llvm.loop !51
@@ -139,7 +139,7 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   %i.ap = zext i32 %i.al to i64
   %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.ap
   store i8 %i.i, ptr %i.aq, align 1, !tbaa !15
-  %i.ar = add i32 %.0, -4                         ; 2 uses
+  %i.ar = add nsw i32 %.0, -4                     ; 2 uses
   %.not.3 = icmp eq i32 %i.ar, 0
   br i1 %.not.3, label %.loopexit, label %vec.epilog.scalar.ph, !llvm.loop !52
 

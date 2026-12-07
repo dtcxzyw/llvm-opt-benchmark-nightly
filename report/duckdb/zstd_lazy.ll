@@ -34,7 +34,6 @@ bb.a:
   %i.u = load i32, ptr %i.t, align 4, !tbaa !41
   %i.v = shl nuw i32 1, %i.u
   %i.w = add i32 %i.v, -3                         ; 2 uses
-  %2 = tail call i32 @llvm.umin.i32(i32 %i.w, i32 255) ; 3 uses
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 264
   %i.y = load i32, ptr %i.x, align 8, !tbaa !42   ; 5 uses
   %i.z = add i32 %i.y, -2                         ; 6 uses
@@ -59,9 +58,11 @@ bb.a:
   br label %bb.b
 
 .preheader164:                                    ; preds = %_ZN11duckdb_zstdL12ZSTD_hashPtrEPKvjj.exit141._crit_edge, %bb.a
-  %i.ap = shl nuw i32 1, %i.z                     ; 4 uses
+  %i.ap = shl nuw i32 1, %i.z
   %.not197 = icmp eq i32 %i.w, 0
-  %wide.trip.count = zext i32 %i.ap to i64
+  %2 = tail call i32 @llvm.umax.i32(i32 %i.w, i32 1)
+  %umax = tail call i32 @llvm.umin.i32(i32 %2, i32 255) ; 3 uses
+  %wide.trip.count = zext i32 %i.ap to i64        ; 5 uses
   br label %bb.i
 
 bb.b:                                             ; preds = %.lr.ph, %_ZN11duckdb_zstdL12ZSTD_hashPtrEPKvjj.exit141._crit_edge
@@ -203,13 +204,13 @@ bb.l:                                             ; preds = %bb.k
   %i.cm = zext i32 %i.cl to i64
   %i.cn = getelementptr inbounds nuw [4 x i8], ptr %i.ac, i64 %i.cm
   %i.co = load i32, ptr %i.cn, align 4, !tbaa !23
-  %exitcond.not = icmp eq i32 %i.cg, %2
+  %exitcond.not = icmp eq i32 %i.cg, %umax
   br i1 %exitcond.not, label %._crit_edge182.thread241, label %.lr.ph181, !llvm.loop !85
 
 ._crit_edge182.thread241:                         ; preds = %bb.l
-  %i.cp = sub i32 %i.cd, %2
+  %i.cp = sub i32 %i.cd, %umax
   %i.cq = shl i32 %i.cp, 8
-  %i.cr = or disjoint i32 %i.cq, %2
+  %i.cr = or disjoint i32 %i.cq, %umax
   br label %.thread
 
 ._crit_edge182:                                   ; preds = %bb.j
@@ -230,69 +231,85 @@ bb.l:                                             ; preds = %bb.k
 
 .preheader.preheader:                             ; preds = %.thread
   %i.cw = shl i32 4, %i.z
-  %i.cx = add i32 %i.cw, -4                       ; 2 uses
+  %i.cx = add i32 %i.cw, -4                       ; 3 uses
+  %xtraiter = and i64 %wide.trip.count, 1
   %i.cy = icmp eq i32 %i.z, 0
   br i1 %i.cy, label %.preheader.epil.preheader, label %.preheader.preheader.new
 
 .preheader.preheader.new:                         ; preds = %.preheader.preheader
-  %unroll_iter = and i32 %i.ap, -2
+  %unroll_iter = and i64 %wide.trip.count, 4294967294
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader, %.preheader.preheader.new
-  %indvars.iv212.a = phi i64 [ 0, %.preheader.preheader.new ], [ %indvars.iv.next213.1, %.preheader ] ; 3 uses
-  %.1126191 = phi i32 [ %i.ap, %.preheader.preheader.new ], [ %9, %.preheader ] ; 2 uses
-  %niter = phi i32 [ 0, %.preheader.preheader.new ], [ %niter.next.1, %.preheader ]
-  %i.cz = trunc nuw i64 %indvars.iv212.a to i32
+  %indvars.iv212.a = phi i64 [ %wide.trip.count, %.preheader.preheader.new ], [ %indvars.iv.next215.1, %.preheader ] ; 2 uses
+  %indvars.iv212 = phi i64 [ 0, %.preheader.preheader.new ], [ %indvars.iv.next213.1, %.preheader ] ; 3 uses
+  %niter = phi i64 [ 0, %.preheader.preheader.new ], [ %niter.next.1, %.preheader ]
+  %i.cz = trunc nuw nsw i64 %indvars.iv212 to i32
   %i.da = shl i32 %i.cz, 2
   %i.db = sub i32 %i.cx, %i.da
   %i.dc = zext i32 %i.db to i64
   %i.dd = shl nuw nsw i64 %i.dc, 2
   %scevgep = getelementptr nuw i8, ptr %i.h, i64 %i.dd
-  %3 = add i32 %.1126191, -1                      ; 2 uses
-  %4 = zext i32 %3 to i64
-  %i.de = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %4
+  %indvars.iv.next215 = add nsw i64 %indvars.iv212.a, -1 ; 2 uses
+  %3 = and i64 %indvars.iv.next215, 4294967295
+  %i.de = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %3
   %i.df = load i32, ptr %i.de, align 4, !tbaa !23
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %scevgep, i8 0, i64 12, i1 false), !tbaa !23
-  %5 = shl i32 %3, 2
-  %6 = or disjoint i32 %5, 3
-  %7 = zext i32 %6 to i64
-  %8 = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %7
-  store i32 %i.df, ptr %8, align 4, !tbaa !23
-  %i.dg = trunc i64 %indvars.iv212.a to i32
+  %4 = shl i64 %indvars.iv.next215, 2
+  %5 = and i64 %4, 4294967292
+  %6 = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %5
+  %7 = getelementptr inbounds nuw i8, ptr %6, i64 12
+  store i32 %i.df, ptr %7, align 4, !tbaa !23
+  %i.dg = trunc i64 %indvars.iv212 to i32
   %i.dh = shl i32 %i.dg, 2
   %i.di = or disjoint i32 %i.dh, 4
   %i.dj = sub i32 %i.cx, %i.di
   %i.dk = zext i32 %i.dj to i64
   %i.dl = shl nuw nsw i64 %i.dk, 2
   %scevgep.1 = getelementptr nuw i8, ptr %i.h, i64 %i.dl
-  %9 = add i32 %.1126191, -2                      ; 3 uses
-  %10 = zext i32 %9 to i64
-  %i.dm = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %10
+  %indvars.iv.next215.1 = add nsw i64 %indvars.iv212.a, -2 ; 4 uses
+  %8 = and i64 %indvars.iv.next215.1, 4294967295
+  %i.dm = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %8
   %i.dn = load i32, ptr %i.dm, align 4, !tbaa !23
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %scevgep.1, i8 0, i64 12, i1 false), !tbaa !23
-  %11 = shl i32 %9, 2
-  %12 = or disjoint i32 %11, 3
-  %13 = zext i32 %12 to i64
-  %14 = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %13
-  store i32 %i.dn, ptr %14, align 4, !tbaa !23
-  %indvars.iv.next213.1 = add nuw nsw i64 %indvars.iv212.a, 2
-  %niter.next.1 = add i32 %niter, 2               ; 2 uses
-  %niter.ncmp.1 = icmp eq i32 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %.unr-lcssa.a, label %.preheader, !llvm.loop !87
+  %9 = shl i64 %indvars.iv.next215.1, 2
+  %10 = and i64 %9, 4294967292
+  %11 = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %10
+  %12 = getelementptr inbounds nuw i8, ptr %11, i64 12
+  store i32 %i.dn, ptr %12, align 4, !tbaa !23
+  %indvars.iv.next213.1 = add nuw nsw i64 %indvars.iv212, 2 ; 2 uses
+  %niter.next.1 = add i64 %niter, 2               ; 2 uses
+  %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
+  br i1 %niter.ncmp.1, label %.unr-lcssa, label %.preheader, !llvm.loop !87
 
-.preheader.epil.preheader:                        ; preds = %.preheader.preheader
+.unr-lcssa:                                       ; preds = %.preheader
+  %lcmp.mod.not = icmp eq i64 %xtraiter, 0
+  br i1 %lcmp.mod.not, label %.unr-lcssa.a, label %.preheader.epil.preheader
+
+.preheader.epil.preheader:                        ; preds = %.unr-lcssa, %.preheader.preheader
+  %indvars.iv214.epil.init = phi i64 [ %wide.trip.count, %.preheader.preheader ], [ %indvars.iv.next215.1, %.unr-lcssa ]
+  %indvars.iv212.epil.init = phi i64 [ 0, %.preheader.preheader ], [ %indvars.iv.next213.1, %.unr-lcssa ]
   %lcmp.mod272 = icmp eq i32 %i.z, 0
   tail call void @llvm.assume(i1 %lcmp.mod272)
-  %15 = add nsw i32 %i.ap, -1
-  %i.do = zext nneg i32 %15 to i64
-  %i.dp = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %i.do
+  %13 = trunc nuw nsw i64 %indvars.iv212.epil.init to i32
+  %14 = shl i32 %13, 2
+  %15 = sub i32 %i.cx, %14
+  %i.do = zext i32 %15 to i64
+  %16 = shl nuw nsw i64 %i.do, 2
+  %scevgep.epil = getelementptr nuw i8, ptr %i.h, i64 %16
+  %indvars.iv.next215.epil = add nsw i64 %indvars.iv214.epil.init, -1 ; 2 uses
+  %17 = and i64 %indvars.iv.next215.epil, 4294967295
+  %i.dp = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %17
   %i.dq = load i32, ptr %i.dp, align 4, !tbaa !23
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.h, i8 0, i64 12, i1 false), !tbaa !23
-  %i.dr = getelementptr inbounds nuw i8, ptr %i.h, i64 12
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %scevgep.epil, i8 0, i64 12, i1 false), !tbaa !23
+  %18 = shl i64 %indvars.iv.next215.epil, 2
+  %19 = and i64 %18, 4294967292
+  %20 = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %19
+  %i.dr = getelementptr inbounds nuw i8, ptr %20, i64 12
   store i32 %i.dq, ptr %i.dr, align 4, !tbaa !23
   br label %.unr-lcssa.a
 
-.unr-lcssa.a:                                     ; preds = %.preheader, %.preheader.epil.preheader
+.unr-lcssa.a:                                     ; preds = %.unr-lcssa, %.preheader.epil.preheader
   %i.ds = load i32, ptr %i.n, align 4, !tbaa !40  ; 2 uses
   %i.dt = icmp ult i32 %i.ds, %i.f
   br i1 %i.dt, label %.lr.ph195, label %._crit_edge196

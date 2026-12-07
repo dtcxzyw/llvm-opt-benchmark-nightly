@@ -204,7 +204,7 @@ scalar.ph.prol.loopexit:                          ; preds = %scalar.ph.prol, %sc
 
 vector.memcheck:                                  ; preds = %bb.a
   %i.k = add nsw i32 %i.b, -1
-  %i.l = zext i32 %i.k to i64
+  %i.l = zext nneg i32 %i.k to i64
   %i.m = shl nuw nsw i64 %i.l, 2
   %i.n = getelementptr i8, ptr %0, i64 %i.m
   %i.o = getelementptr i8, ptr %i.n, i64 4
@@ -313,7 +313,7 @@ scalar.ph.prol.loopexit:                          ; preds = %scalar.ph.prol, %sc
 
 vector.memcheck:                                  ; preds = %bb.a
   %i.l = add nsw i32 %i.b, -1
-  %i.m = zext i32 %i.l to i64
+  %i.m = zext nneg i32 %i.l to i64
   %i.n = shl nuw nsw i64 %i.m, 2
   %i.o = getelementptr i8, ptr %0, i64 %i.n
   %i.p = getelementptr i8, ptr %i.o, i64 4
@@ -526,9 +526,9 @@ scalar.ph.prol.loopexit:                          ; preds = %scalar.ph.prol, %sc
   br i1 %i.l, label %middle.block, label %scalar.ph
 
 vector.memcheck:                                  ; preds = %bb.a
-  %i.m = add nsw i32 %i.b, -1
-  %i.n = zext i32 %i.m to i64
   %3 = getelementptr i8, ptr %0, i64 %i.c
+  %i.m = add nsw i32 %i.b, -1
+  %i.n = zext nneg i32 %i.m to i64
   %i.o = shl nuw nsw i64 %i.n, 2
   %i.p = getelementptr i8, ptr %1, i64 %i.o
   %i.q = getelementptr i8, ptr %i.p, i64 4
@@ -598,7 +598,7 @@ bb.a:
   %i.a = shl i32 %2, 1                            ; 4 uses
   %i.b = shl nuw i32 1, %i.a                      ; 4 uses
   %i.c = zext nneg i32 %i.b to i64                ; 2 uses
-  %min.iters.check = icmp ult i32 %i.a, 4
+  %min.iters.check = icmp ult i32 %i.a, 3
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
 
 scalar.ph.preheader:                              ; preds = %vector.memcheck, %bb.a
@@ -626,9 +626,9 @@ scalar.ph.prol.loopexit:                          ; preds = %scalar.ph.prol, %sc
   br i1 %i.m, label %middle.block, label %scalar.ph
 
 vector.memcheck:                                  ; preds = %bb.a
-  %i.n = add nsw i32 %i.b, -1
-  %i.o = zext i32 %i.n to i64
   %3 = getelementptr i8, ptr %0, i64 %i.c
+  %i.n = add nsw i32 %i.b, -1
+  %i.o = zext nneg i32 %i.n to i64
   %i.p = shl nuw nsw i64 %i.o, 2
   %i.q = getelementptr i8, ptr %1, i64 %i.p
   %i.r = getelementptr i8, ptr %i.q, i64 4

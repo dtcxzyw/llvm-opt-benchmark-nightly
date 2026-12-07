@@ -205,15 +205,14 @@ _RNvMs0_NtNtCs4ytUTZt2Gw9_11arrow_array7builder17primitive_builderINtB5_16Primit
   %i.w = uitofp i32 %.promoted to float
   %i.x = fdiv float %i.w, %i.u
   %i.y = fmul float %i.x, 2.000000e+00
-  %i.z = fmul float %i.y, f0x40490FDB
-  %sincos.us = tail call { float, float } @llvm.sincos.f32(float %i.z) ; 2 uses
-  %cos.us = extractvalue { float, float } %sincos.us, 1
-  invoke fastcc void @_RNvMs0_NtNtCs4ytUTZt2Gw9_11arrow_array7builder17primitive_builderINtB5_16PrimitiveBuilderNtNtB9_5types11Float32TypeE12append_valueCs342JT7D9NXi_13lance_datagen(ptr noalias noundef align 8 dereferenceable(104) %i.g, float noundef %cos.us)
+  %i.z = fmul float %i.y, f0x40490FDB             ; 2 uses
+  %4 = tail call float @llvm.cos.f32(float %i.z)
+  invoke fastcc void @_RNvMs0_NtNtCs4ytUTZt2Gw9_11arrow_array7builder17primitive_builderINtB5_16PrimitiveBuilderNtNtB9_5types11Float32TypeE12append_valueCs342JT7D9NXi_13lance_datagen(ptr noalias noundef align 8 dereferenceable(104) %i.g, float noundef %4)
           to label %bb.f unwind label %.body.loopexit.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.f:                                             ; preds = %.lr.ph.split.us
-  %sin.us = extractvalue { float, float } %sincos.us, 0
-  invoke fastcc void @_RNvMs0_NtNtCs4ytUTZt2Gw9_11arrow_array7builder17primitive_builderINtB5_16PrimitiveBuilderNtNtB9_5types11Float32TypeE12append_valueCs342JT7D9NXi_13lance_datagen(ptr noalias noundef align 8 dereferenceable(104) %i.g, float noundef %sin.us)
+  %5 = call float @llvm.sin.f32(float %i.z)
+  invoke fastcc void @_RNvMs0_NtNtCs4ytUTZt2Gw9_11arrow_array7builder17primitive_builderINtB5_16PrimitiveBuilderNtNtB9_5types11Float32TypeE12append_valueCs342JT7D9NXi_13lance_datagen(ptr noalias noundef align 8 dereferenceable(104) %i.g, float noundef %5)
           to label %.split.us unwind label %.body.loopexit.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 ._crit_edge:                                      ; preds = %bb.ag, %_RNvMs0_NtNtCs4ytUTZt2Gw9_11arrow_array7builder17primitive_builderINtB5_16PrimitiveBuilderNtNtB9_5types11Float32TypeE13with_capacityCs342JT7D9NXi_13lance_datagen.exit
@@ -228,10 +227,9 @@ bb.f:                                             ; preds = %.lr.ph.split.us
   %i.ac = uitofp i32 %i.aa to float
   %i.ad = fdiv float %i.ac, %i.u
   %i.ae = fmul float %i.ad, 2.000000e+00
-  %i.af = fmul float %i.ae, f0x40490FDB
-  %sincos = call { float, float } @llvm.sincos.f32(float %i.af) ; 2 uses
-  %cos = extractvalue { float, float } %sincos, 1
-  invoke fastcc void @_RNvMs0_NtNtCs4ytUTZt2Gw9_11arrow_array7builder17primitive_builderINtB5_16PrimitiveBuilderNtNtB9_5types11Float32TypeE12append_valueCs342JT7D9NXi_13lance_datagen(ptr noalias noundef align 8 dereferenceable(104) %i.g, float noundef %cos)
+  %i.af = fmul float %i.ae, f0x40490FDB           ; 2 uses
+  %6 = call float @llvm.cos.f32(float %i.af)
+  invoke fastcc void @_RNvMs0_NtNtCs4ytUTZt2Gw9_11arrow_array7builder17primitive_builderINtB5_16PrimitiveBuilderNtNtB9_5types11Float32TypeE12append_valueCs342JT7D9NXi_13lance_datagen(ptr noalias noundef align 8 dereferenceable(104) %i.g, float noundef %6)
           to label %bb.af unwind label %.body.loopexit.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .body20:                                          ; preds = %.body.loopexit.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.ac, %bb.ad, %bb.v
@@ -445,8 +443,8 @@ bb.ae:                                            ; preds = %bb.ad, %.body20
   unreachable
 
 bb.af:                                            ; preds = %.lr.ph.split
-  %sin = extractvalue { float, float } %sincos, 0
-  invoke fastcc void @_RNvMs0_NtNtCs4ytUTZt2Gw9_11arrow_array7builder17primitive_builderINtB5_16PrimitiveBuilderNtNtB9_5types11Float32TypeE12append_valueCs342JT7D9NXi_13lance_datagen(ptr noalias noundef align 8 dereferenceable(104) %i.g, float noundef %sin)
+  %7 = call float @llvm.sin.f32(float %i.af)
+  invoke fastcc void @_RNvMs0_NtNtCs4ytUTZt2Gw9_11arrow_array7builder17primitive_builderINtB5_16PrimitiveBuilderNtNtB9_5types11Float32TypeE12append_valueCs342JT7D9NXi_13lance_datagen(ptr noalias noundef align 8 dereferenceable(104) %i.g, float noundef %7)
           to label %bb.ag unwind label %.body.loopexit.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.ag:                                            ; preds = %bb.af
@@ -849,6 +847,12 @@ declare noundef i64 @_RNvXs1_NtNtCs4ytUTZt2Gw9_11arrow_array5array21fixed_size_l
 ; Function Attrs: nonlazybind uwtable
 declare noundef i64 @_RNvXs1_NtNtCs4ytUTZt2Gw9_11arrow_array5array21fixed_size_list_arrayNtB5_18FixedSizeListArrayNtB7_5Array21get_array_memory_size(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(104)) unnamed_addr #0
 
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.cos.f32(float) #25
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.sin.f32(float) #25
+
 ; Function Attrs: nonlazybind uwtable
 declare noundef zeroext i1 @_RNvXNtCs8SUNSmrkv52_12arrow_schema5fieldNtB2_5FieldNtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(112), ptr noalias noundef align 8 dereferenceable(24)) unnamed_addr #0
 
@@ -1037,9 +1041,6 @@ declare i64 @llvm.umulh.i64(i64, i64) #25
 
 ; Function Attrs: nocallback nofree nosync nounwind nonlazybind willreturn memory(argmem: read)
 declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #34
-
-; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare { float, float } @llvm.sincos.f32(float) #24
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #35

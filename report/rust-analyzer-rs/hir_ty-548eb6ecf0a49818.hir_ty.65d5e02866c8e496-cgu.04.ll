@@ -205,8 +205,8 @@ bb.amv:                                           ; preds = %bb.amt
   %i.duf = icmp eq ptr %i.due, null
   br i1 %i.duf, label %bb.amx, label %bb.amy, !prof !13
 
-bb.amw:                                           ; preds = %bb.apd, %bb.apc, %bb.apb, %bb.apf, %bb.aph, %bb.apj, %bb.apl, %bb.apn, %bb.app, %bb.apr, %bb.apt, %bb.apv, %bb.apx, %bb.apz, %bb.aqb, %bb.aqe, %bb.aog, %bb.aoi, %bb.aok, %bb.aon, %bb.ann, %bb.amu
-  %.sroa.0271.0 = phi float [ %i.dzm, %bb.apb ], [ %i.duc, %bb.amu ], [ %sin, %bb.apc ], [ %i.ear, %bb.apf ], [ %i.eaw, %bb.aph ], [ %i.ebh, %bb.apj ], [ %i.ebs, %bb.apl ], [ %i.ebx, %bb.apn ], [ %i.ecc, %bb.app ], [ %i.ecn, %bb.apr ], [ %i.ecs, %bb.apt ], [ %i.edd, %bb.apv ], [ %i.edi, %bb.apx ], [ %i.edt, %bb.apz ], [ %i.eee, %bb.aqb ], [ %i.eep, %bb.aqe ], [ %i.dxm, %bb.aog ], [ %i.dxx, %bb.aoi ], [ %i.dyi, %bb.aok ], [ %i.dyn, %bb.aon ], [ %i.dvp, %bb.ann ], [ %cos, %bb.apd ]
+bb.amw:                                           ; preds = %bb.apb, %12, %14, %bb.apf, %bb.aph, %bb.apj, %bb.apl, %bb.apn, %bb.app, %bb.apr, %bb.apt, %bb.apv, %bb.apx, %bb.apz, %bb.aqb, %bb.aqe, %bb.aog, %bb.aoi, %bb.aok, %bb.aon, %bb.ann, %bb.amu
+  %.sroa.0271.0 = phi float [ %i.dzm, %bb.apb ], [ %13, %12 ], [ %15, %14 ], [ %i.ear, %bb.apf ], [ %i.eaw, %bb.aph ], [ %i.ebh, %bb.apj ], [ %i.ebs, %bb.apl ], [ %i.ebx, %bb.apn ], [ %i.ecc, %bb.app ], [ %i.ecn, %bb.apr ], [ %i.ecs, %bb.apt ], [ %i.edd, %bb.apv ], [ %i.edi, %bb.apx ], [ %i.edt, %bb.apz ], [ %i.eee, %bb.aqb ], [ %i.eep, %bb.aqe ], [ %i.dxm, %bb.aog ], [ %i.dxx, %bb.aoi ], [ %i.dyi, %bb.aok ], [ %i.dyn, %bb.aon ], [ %i.dvp, %bb.ann ], [ %i.duc, %bb.amu ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.li)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.lh)
   store float %.sroa.0271.0, ptr %i.lh, align 4
@@ -609,9 +609,7 @@ bb.aox:                                           ; preds = %bb.aou
   br i1 %i.dze, label %bb.aoy, label %bb.aoz
 
 bb.aoy:                                           ; preds = %bb.aox
-  %.sroa.02623.0.copyload4725 = load float, ptr %i.dzb, align 1 ; 15 uses
-  %sincos = tail call { float, float } @llvm.sincos.f32(float %.sroa.02623.0.copyload4725) ; 2 uses
-  %cos = extractvalue { float, float } %sincos, 1
+  %.sroa.02623.0.copyload4725 = load float, ptr %i.dzb, align 1 ; 16 uses
   switch i64 %i.ahf, label %bb.aqd [
     i64 4, label %bb.apa
     i64 3, label %bb.apc
@@ -637,7 +635,6 @@ bb.apb:                                           ; preds = %bb.apa
   br label %bb.amw
 
 bb.apc:                                           ; preds = %bb.aoy
-  %sin = extractvalue { float, float } %sincos, 0
   %i.dzn = load i16, ptr %2, align 1
   %i.dzo = xor i16 %i.dzn, 26995
   %i.dzp = getelementptr i8, ptr %2, i64 2
@@ -648,7 +645,11 @@ bb.apc:                                           ; preds = %bb.aoy
   %i.dzu = icmp ne i16 %i.dzt, 0
   %i.dzv = zext i1 %i.dzu to i32
   %i.dzw = icmp eq i32 %i.dzv, 0
-  br i1 %i.dzw, label %bb.amw, label %bb.apd
+  br i1 %i.dzw, label %12, label %bb.apd
+
+12:                                               ; preds = %bb.apc
+  %13 = tail call float @llvm.sin.f32(float %.sroa.02623.0.copyload4725)
+  br label %bb.amw
 
 bb.apd:                                           ; preds = %bb.apc
   %i.dzx = load i16, ptr %2, align 1
@@ -661,7 +662,11 @@ bb.apd:                                           ; preds = %bb.apc
   %i.eae = icmp ne i16 %i.ead, 0
   %i.eaf = zext i1 %i.eae to i32
   %i.eag = icmp eq i32 %i.eaf, 0
-  br i1 %i.eag, label %bb.amw, label %bb.ape
+  br i1 %i.eag, label %14, label %bb.ape
+
+14:                                               ; preds = %bb.apd
+  %15 = tail call float @llvm.cos.f32(float %.sroa.02623.0.copyload4725)
+  br label %bb.amw
 
 bb.ape:                                           ; preds = %bb.apd
   %i.eah = load i16, ptr %2, align 1
@@ -1064,8 +1069,8 @@ bb.asa:                                           ; preds = %bb.ary
   %i.eni = icmp eq ptr %i.enh, null
   br i1 %i.eni, label %bb.asc, label %bb.asd, !prof !13
 
-bb.asb:                                           ; preds = %bb.aui, %bb.auh, %bb.aug, %bb.auk, %bb.aum, %bb.auo, %bb.auq, %bb.aus, %bb.auu, %bb.auw, %bb.auy, %bb.ava, %bb.avc, %bb.ave, %bb.avg, %bb.avj, %bb.atl, %bb.atn, %bb.atp, %bb.ats, %bb.ass, %bb.arz
-  %.sroa.034.0 = phi double [ %i.eso, %bb.aug ], [ %i.enf, %bb.arz ], [ %sin4788, %bb.auh ], [ %i.ett, %bb.auk ], [ %i.ety, %bb.aum ], [ %i.euj, %bb.auo ], [ %i.euu, %bb.auq ], [ %i.euz, %bb.aus ], [ %i.eve, %bb.auu ], [ %i.evp, %bb.auw ], [ %i.evu, %bb.auy ], [ %i.ewf, %bb.ava ], [ %i.ewk, %bb.avc ], [ %i.ewv, %bb.ave ], [ %i.exg, %bb.avg ], [ %i.exr, %bb.avj ], [ %i.eqp, %bb.atl ], [ %i.era, %bb.atn ], [ %i.erl, %bb.atp ], [ %i.erq, %bb.ats ], [ %i.eos, %bb.ass ], [ %cos4789, %bb.aui ]
+bb.asb:                                           ; preds = %bb.aug, %16, %18, %bb.auk, %bb.aum, %bb.auo, %bb.auq, %bb.aus, %bb.auu, %bb.auw, %bb.auy, %bb.ava, %bb.avc, %bb.ave, %bb.avg, %bb.avj, %bb.atl, %bb.atn, %bb.atp, %bb.ats, %bb.ass, %bb.arz
+  %.sroa.034.0 = phi double [ %i.eso, %bb.aug ], [ %17, %16 ], [ %19, %18 ], [ %i.ett, %bb.auk ], [ %i.ety, %bb.aum ], [ %i.euj, %bb.auo ], [ %i.euu, %bb.auq ], [ %i.euz, %bb.aus ], [ %i.eve, %bb.auu ], [ %i.evp, %bb.auw ], [ %i.evu, %bb.auy ], [ %i.ewf, %bb.ava ], [ %i.ewk, %bb.avc ], [ %i.ewv, %bb.ave ], [ %i.exg, %bb.avg ], [ %i.exr, %bb.avj ], [ %i.eqp, %bb.atl ], [ %i.era, %bb.atn ], [ %i.erl, %bb.atp ], [ %i.erq, %bb.ats ], [ %i.eos, %bb.ass ], [ %i.enf, %bb.arz ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.lv)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.lu)
   store double %.sroa.034.0, ptr %i.lu, align 8
@@ -1468,9 +1473,7 @@ bb.auc:                                           ; preds = %bb.atz
   br i1 %i.esg, label %bb.aud, label %bb.aue
 
 bb.aud:                                           ; preds = %bb.auc
-  %.sroa.02441.0.copyload4783 = load double, ptr %i.esd, align 1 ; 15 uses
-  %sincos4787 = tail call { double, double } @llvm.sincos.f64(double %.sroa.02441.0.copyload4783) ; 2 uses
-  %cos4789 = extractvalue { double, double } %sincos4787, 1
+  %.sroa.02441.0.copyload4783 = load double, ptr %i.esd, align 1 ; 16 uses
   switch i64 %i.ahd, label %bb.avi [
     i64 4, label %bb.auf
     i64 3, label %bb.auh
@@ -1496,7 +1499,6 @@ bb.aug:                                           ; preds = %bb.auf
   br label %bb.asb
 
 bb.auh:                                           ; preds = %bb.aud
-  %sin4788 = extractvalue { double, double } %sincos4787, 0
   %i.esp = load i16, ptr %2, align 1
   %i.esq = xor i16 %i.esp, 26995
   %i.esr = getelementptr i8, ptr %2, i64 2
@@ -1507,7 +1509,11 @@ bb.auh:                                           ; preds = %bb.aud
   %i.esw = icmp ne i16 %i.esv, 0
   %i.esx = zext i1 %i.esw to i32
   %i.esy = icmp eq i32 %i.esx, 0
-  br i1 %i.esy, label %bb.asb, label %bb.aui
+  br i1 %i.esy, label %16, label %bb.aui
+
+16:                                               ; preds = %bb.auh
+  %17 = tail call double @llvm.sin.f64(double %.sroa.02441.0.copyload4783)
+  br label %bb.asb
 
 bb.aui:                                           ; preds = %bb.auh
   %i.esz = load i16, ptr %2, align 1
@@ -1520,7 +1526,11 @@ bb.aui:                                           ; preds = %bb.auh
   %i.etg = icmp ne i16 %i.etf, 0
   %i.eth = zext i1 %i.etg to i32
   %i.eti = icmp eq i32 %i.eth, 0
-  br i1 %i.eti, label %bb.asb, label %bb.auj
+  br i1 %i.eti, label %18, label %bb.auj
+
+18:                                               ; preds = %bb.aui
+  %19 = tail call double @llvm.cos.f64(double %.sroa.02441.0.copyload4783)
+  br label %bb.asb
 
 bb.auj:                                           ; preds = %bb.aui
   %i.etj = load i16, ptr %2, align 1
@@ -1923,6 +1933,12 @@ declare float @llvm.exp2.f32(float) #31
 declare float @llvm.exp.f32(float) #31
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.cos.f32(float) #31
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.sin.f32(float) #31
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare float @llvm.sqrt.f32(float) #31
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
@@ -1972,6 +1988,12 @@ declare double @llvm.exp2.f64(double) #31
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare double @llvm.exp.f64(double) #31
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare double @llvm.cos.f64(double) #31
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare double @llvm.sin.f64(double) #31
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare double @llvm.sqrt.f64(double) #31
@@ -2375,12 +2397,6 @@ declare i64 @llvm.umin.i64(i64, i64) #31
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare range(i128 -1, 2) i128 @llvm.scmp.i128.i64(i64, i64) #31
-
-; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare { float, float } @llvm.sincos.f32(float) #34
-
-; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare { double, double } @llvm.sincos.f64(double) #34
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #41

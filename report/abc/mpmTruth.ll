@@ -205,33 +205,29 @@ bb.h:                                             ; preds = %bb.f
 
 .preheader120.lr.ph:                              ; preds = %bb.h
   %i.dr = add nsw i32 %spec.select, -6            ; 2 uses
-  %i.ds = shl nuw nsw i32 1, %i.dr                ; 2 uses
+  %i.ds = shl nuw nsw i32 1, %i.dr
   %i.dt = add nsw i32 %spec.select117, -6         ; 5 uses
   %i.du = shl nuw nsw i32 1, %i.dt
   %i.dv = shl nuw nsw i32 2, %i.dt
-  %.fr = freeze i32 %i.dv                         ; 2 uses
   %i.dw = shl nuw nsw i32 2, %i.dr
   %i.dx = zext nneg i32 %i.dw to i64
-  %4 = zext i32 %.fr to i64                       ; 5 uses
-  %i.dy = zext nneg i32 %i.du to i64              ; 6 uses
-  %i.dz = zext nneg i32 %i.ds to i64              ; 4 uses
-  %5 = shl nuw nsw i64 %i.dy, 4
-  %umax = tail call i64 @llvm.umax.i64(i64 %i.dz, i64 %4)
-  %6 = icmp samesign ult i32 %.fr, %i.ds
-  %umin = zext i1 %6 to i64                       ; 2 uses
-  %7 = or disjoint i64 %umin, %4
-  %8 = sub nsw i64 %umax, %7
+  %.fr = freeze i32 %i.dv
+  %i.dy = zext i32 %.fr to i64                    ; 3 uses
+  %i.dz = zext nneg i32 %i.du to i64              ; 6 uses
+  %umin = zext nneg i32 %i.ds to i64              ; 4 uses
+  %4 = shl nuw nsw i64 %i.dz, 4
+  %5 = add nsw i64 %umin, -1
   %i.ea = add nsw i32 %spec.select, -5
   %i.eb = zext i32 %i.ea to i64
   %i.ec = add nuw nsw i64 %i.eb, 3
   %min.iters.check = icmp ult i32 %i.dt, 2
-  %i.ed = tail call i64 @llvm.umax.i64(i64 %4, i64 1)
-  %invariant.gep211 = getelementptr i8, ptr %0, i64 %5
-  %invariant.op = add i64 %i.dz, %i.dy
-  %n.vec = and i64 %i.dy, 2147483644
-  %xtraiter = and i64 %i.dy, 1
+  %i.ed = tail call i64 @llvm.umax.i64(i64 %i.dy, i64 1)
+  %invariant.gep211 = getelementptr i8, ptr %0, i64 %4
+  %invariant.op = add i64 %umin, %i.dz
+  %n.vec = and i64 %i.dz, 2147483644
+  %xtraiter = and i64 %i.dz, 1
   %i.ee = icmp eq i32 %i.dt, 0
-  %unroll_iter = and i64 %i.dy, 2147483646
+  %unroll_iter = and i64 %i.dz, 2147483646
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   %lcmp.mod210 = icmp eq i32 %i.dt, 0
   br label %.preheader120
@@ -240,8 +236,8 @@ bb.h:                                             ; preds = %bb.f
   %indvar = phi i64 [ 0, %.preheader120.lr.ph ], [ %indvar.next, %bb.i ] ; 2 uses
   %.1124 = phi ptr [ %0, %.preheader120.lr.ph ], [ %i.fc, %bb.i ] ; 3 uses
   %i.ef = shl i64 %indvar, %i.ec                  ; 2 uses
-  %invariant.gep = getelementptr inbounds nuw [8 x i8], ptr %.1124, i64 %i.dy ; 2 uses
-  %invariant.gep157 = getelementptr inbounds nuw [8 x i8], ptr %.1124, i64 %i.dz ; 2 uses
+  %invariant.gep = getelementptr inbounds nuw [8 x i8], ptr %.1124, i64 %i.dz ; 2 uses
+  %invariant.gep157 = getelementptr inbounds nuw [8 x i8], ptr %.1124, i64 %umin ; 2 uses
   %invariant.gep213 = getelementptr i8, ptr %invariant.gep211, i64 %i.ef
   %invariant.gep215 = getelementptr i8, ptr %0, i64 %i.ef
   br label %.preheader119
@@ -256,9 +252,8 @@ scalar.ph.preheader:                              ; preds = %vector.memcheck, %.
   br i1 %i.ee, label %scalar.ph.epil.preheader, label %scalar.ph
 
 vector.memcheck:                                  ; preds = %.preheader119
-  %i.eg = udiv i64 %8, %i.ed
-  %9 = add i64 %i.eg, %umin
-  %i.eh = mul i64 %9, %4                          ; 2 uses
+  %i.eg = udiv i64 %5, %i.ed
+  %i.eh = mul i64 %i.eg, %i.dy                    ; 2 uses
   %i.ei = shl i64 %i.eh, 3
   %gep214 = getelementptr i8, ptr %invariant.gep213, i64 %i.ei
   %.reass = add i64 %i.eh, %invariant.op
@@ -323,8 +318,8 @@ scalar.ph.epil.preheader:                         ; preds = %middle.block.loopex
   br label %middle.block
 
 middle.block:                                     ; preds = %vector.body, %scalar.ph.epil.preheader, %middle.block.loopexit.unr-lcssa
-  %indvars.iv.next139 = add nuw nsw i64 %indvars.iv138, %4 ; 2 uses
-  %i.fb = icmp samesign ult i64 %indvars.iv.next139, %i.dz
+  %indvars.iv.next139 = add nuw nsw i64 %indvars.iv138, %i.dy ; 2 uses
+  %i.fb = icmp samesign ult i64 %indvars.iv.next139, %umin
   br i1 %i.fb, label %.preheader119, label %bb.i, !llvm.loop !109
 
 bb.i:                                             ; preds = %middle.block

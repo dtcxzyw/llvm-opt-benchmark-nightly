@@ -205,10 +205,8 @@ bb.af:                                            ; preds = %bb.ae, %bb.ad, %_ZN
   br i1 %i.gc, label %.thread, label %_ZNSt6vectorIlSaIlEE9push_backERKl.exit86
 
 .thread:                                          ; preds = %.critedge, %bb.af
-  %4 = trunc nuw i64 %indvars.iv to i32
-  %5 = shl i32 %4, 1                              ; 2 uses
-  %6 = zext i32 %5 to i64
-  %i.gd = getelementptr inbounds nuw [16 x i8], ptr %i.ax, i64 %6
+  %4 = shl nuw nsw i64 %indvars.iv, 1             ; 2 uses
+  %i.gd = getelementptr inbounds nuw [16 x i8], ptr %i.ax, i64 %4
   %i.ge = getelementptr inbounds nuw i8, ptr %i.gd, i64 8
   %i.gf = load ptr, ptr %i.ge, align 8, !tbaa !336 ; 2 uses
   %i.gg = load ptr, ptr %i.bj, align 8, !tbaa !292 ; 4 uses
@@ -278,10 +276,8 @@ _ZNSt6vectorIlSaIlEE17_M_realloc_insertIJRKlEEEvN9__gnu_cxx17__normal_iteratorIP
 _ZNSt6vectorIlSaIlEE9push_backERKl.exit:          ; preds = %bb.ag, %_ZNSt6vectorIlSaIlEE17_M_realloc_insertIJRKlEEEvN9__gnu_cxx17__normal_iteratorIPlS1_EEDpOT_.exit.i
   %i.he = phi ptr [ %i.gh, %bb.ag ], [ %i.hd, %_ZNSt6vectorIlSaIlEE17_M_realloc_insertIJRKlEEEvN9__gnu_cxx17__normal_iteratorIPlS1_EEDpOT_.exit.i ] ; 2 uses
   %i.hf = phi ptr [ %i.gj, %bb.ag ], [ %i.gz, %_ZNSt6vectorIlSaIlEE17_M_realloc_insertIJRKlEEEvN9__gnu_cxx17__normal_iteratorIPlS1_EEDpOT_.exit.i ] ; 3 uses
-  %7 = or disjoint i32 %5, 1
-  %8 = zext i32 %7 to i64
-  %i.hg = getelementptr inbounds nuw [16 x i8], ptr %i.ax, i64 %8
-  %i.hh = getelementptr inbounds nuw i8, ptr %i.hg, i64 8
+  %i.hg = getelementptr inbounds nuw [16 x i8], ptr %i.ax, i64 %4
+  %i.hh = getelementptr inbounds nuw i8, ptr %i.hg, i64 24
   %i.hi = load ptr, ptr %i.hh, align 8, !tbaa !336 ; 2 uses
   %.not.i79 = icmp eq ptr %i.hf, %i.he
   br i1 %.not.i79, label %bb.am, label %bb.al

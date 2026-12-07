@@ -205,27 +205,26 @@ _ZL13days_in_monthmm.exit.thread.i:               ; preds = %bb.a
   br i1 %i.ag, label %_ZL13days_in_monthmm.exit32.i.preheader, label %_ZL17daynumber_in_yearmmm.exit
 
 _ZL13days_in_monthmm.exit32.i.preheader:          ; preds = %_ZL13days_in_monthmm.exit.thread.i
-  %i.ah = add nsw i64 %spec.store.select1.i, -1   ; 3 uses
-  %xtraiter = and i64 %i.ah, 1
-  %1 = icmp eq i64 %spec.store.select1.i, 2
-  br i1 %1, label %_ZL13days_in_monthmm.exit32.i.epil.preheader.a, label %_ZL13days_in_monthmm.exit32.i.preheader.new
+  %i.ah = add nsw i64 %spec.store.select1.i, -1   ; 2 uses
+  %1 = add nsw i64 %spec.store.select1.i, -2
+  %xtraiter = and i64 %i.ah, 3                    ; 3 uses
+  %2 = icmp ult i64 %1, 3
+  br i1 %2, label %_ZL13days_in_monthmm.exit32.i.epil.preheader, label %_ZL13days_in_monthmm.exit32.i.preheader.new
 
 _ZL13days_in_monthmm.exit32.i.preheader.new:      ; preds = %_ZL13days_in_monthmm.exit32.i.preheader
-  %unroll_iter = and i64 %i.ah, -2
+  %unroll_iter = and i64 %i.ah, -4
   br label %_ZL13days_in_monthmm.exit32.i
 
 _ZL13days_in_monthmm.exit32.us.i:                 ; preds = %_ZL13days_in_monthmm.exit32.us.i, %_ZL13days_in_monthmm.exit32.us.i.preheader.new
   %indvars.iv40.i = phi i64 [ 1, %_ZL13days_in_monthmm.exit32.us.i.preheader.new ], [ %indvars.iv.next41.i.1, %_ZL13days_in_monthmm.exit32.us.i ] ; 3 uses
   %.01735.us.i = phi i32 [ 0, %_ZL13days_in_monthmm.exit32.us.i.preheader.new ], [ %i.aq, %_ZL13days_in_monthmm.exit32.us.i ]
   %niter39 = phi i64 [ 0, %_ZL13days_in_monthmm.exit32.us.i.preheader.new ], [ %niter39.next.1, %_ZL13days_in_monthmm.exit32.us.i ]
-  %spec.store.select.i.us.i = tail call i64 @llvm.umin.i64(i64 %indvars.iv40.i, i64 12)
-  %i.ai = getelementptr [4 x i8], ptr @__const._ZL13days_in_monthmm.month_table, i64 %spec.store.select.i.us.i
+  %i.ai = getelementptr [4 x i8], ptr @__const._ZL13days_in_monthmm.month_table, i64 %indvars.iv40.i
   %i.aj = getelementptr i8, ptr %i.ai, i64 -4
   %i.ak = load i32, ptr %i.aj, align 4, !tbaa !51
   %spec.select.i31.us.i = add i32 %i.ak, %.01735.us.i
   %indvars.iv.next41.i = add nuw nsw i64 %indvars.iv40.i, 1 ; 2 uses
-  %spec.store.select.i.us.i.1 = tail call i64 @llvm.umin.i64(i64 %indvars.iv.next41.i, i64 12)
-  %i.al = getelementptr [4 x i8], ptr @__const._ZL13days_in_monthmm.month_table, i64 %spec.store.select.i.us.i.1
+  %i.al = getelementptr [4 x i8], ptr @__const._ZL13days_in_monthmm.month_table, i64 %indvars.iv.next41.i
   %i.am = getelementptr i8, ptr %i.al, i64 -4
   %i.an = load i32, ptr %i.am, align 4, !tbaa !51
   %i.ao = icmp eq i64 %indvars.iv.next41.i, 2
@@ -239,25 +238,31 @@ _ZL13days_in_monthmm.exit32.us.i:                 ; preds = %_ZL13days_in_monthm
   br i1 %niter39.ncmp.1, label %_ZL17daynumber_in_yearmmm.exit.loopexit.unr-lcssa, label %_ZL13days_in_monthmm.exit32.us.i, !llvm.loop !80
 
 _ZL13days_in_monthmm.exit32.i:                    ; preds = %_ZL13days_in_monthmm.exit32.i, %_ZL13days_in_monthmm.exit32.i.preheader.new
-  %indvars.iv.i = phi i64 [ 1, %_ZL13days_in_monthmm.exit32.i.preheader.new ], [ %indvars.iv.next.i.1, %_ZL13days_in_monthmm.exit32.i ] ; 3 uses
+  %indvars.iv.i = phi i64 [ 1, %_ZL13days_in_monthmm.exit32.i.preheader.new ], [ %indvars.iv.next.i.1, %_ZL13days_in_monthmm.exit32.i ] ; 5 uses
   %.01735.i = phi i32 [ 0, %_ZL13days_in_monthmm.exit32.i.preheader.new ], [ %i.az, %_ZL13days_in_monthmm.exit32.i ]
   %niter = phi i64 [ 0, %_ZL13days_in_monthmm.exit32.i.preheader.new ], [ %niter.next.1, %_ZL13days_in_monthmm.exit32.i ]
-  %spec.store.select.i.i = tail call i64 @llvm.umin.i64(i64 %indvars.iv.i, i64 12)
-  %i.ar = getelementptr [4 x i8], ptr @__const._ZL13days_in_monthmm.month_table, i64 %spec.store.select.i.i
+  %i.ar = getelementptr [4 x i8], ptr @__const._ZL13days_in_monthmm.month_table, i64 %indvars.iv.i
   %i.as = getelementptr i8, ptr %i.ar, i64 -4
   %i.at = load i32, ptr %i.as, align 4, !tbaa !51
   %spec.select.i31.i = add i32 %i.at, %.01735.i
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
-  %spec.store.select.i.i.1 = tail call i64 @llvm.umin.i64(i64 %indvars.iv.next.i, i64 12)
-  %i.au = getelementptr [4 x i8], ptr @__const._ZL13days_in_monthmm.month_table, i64 %spec.store.select.i.i.1
+  %i.au = getelementptr [4 x i8], ptr @__const._ZL13days_in_monthmm.month_table, i64 %indvars.iv.next.i
   %i.av = getelementptr i8, ptr %i.au, i64 -4
   %i.aw = load i32, ptr %i.av, align 4, !tbaa !51
   %i.ax = icmp eq i64 %indvars.iv.next.i, 2
   %i.ay = zext i1 %i.ax to i32
-  %spec.select.i31.i.1.a = add i32 %i.aw, %spec.select.i31.i
-  %i.az = add i32 %spec.select.i31.i.1.a, %i.ay   ; 3 uses
-  %indvars.iv.next.i.1 = add nuw nsw i64 %indvars.iv.i, 2 ; 2 uses
-  %niter.next.1 = add nuw i64 %niter, 2           ; 2 uses
+  %spec.select.i31.i.1 = add i32 %i.aw, %spec.select.i31.i
+  %3 = add i32 %spec.select.i31.i.1, %i.ay
+  %4 = getelementptr [4 x i8], ptr @__const._ZL13days_in_monthmm.month_table, i64 %indvars.iv.i
+  %5 = getelementptr i8, ptr %4, i64 4
+  %6 = load i32, ptr %5, align 4, !tbaa !51
+  %spec.select.i31.i.1.a = add i32 %6, %3
+  %7 = getelementptr [4 x i8], ptr @__const._ZL13days_in_monthmm.month_table, i64 %indvars.iv.i
+  %8 = getelementptr i8, ptr %7, i64 8
+  %9 = load i32, ptr %8, align 4, !tbaa !51
+  %i.az = add i32 %9, %spec.select.i31.i.1.a      ; 3 uses
+  %indvars.iv.next.i.1 = add nuw nsw i64 %indvars.iv.i, 4 ; 2 uses
+  %niter.next.1 = add i64 %niter, 4               ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
   br i1 %niter.ncmp.1, label %_ZL17daynumber_in_yearmmm.exit.loopexit30.unr-lcssa, label %_ZL13days_in_monthmm.exit32.i, !llvm.loop !80
 
@@ -270,8 +275,7 @@ _ZL13days_in_monthmm.exit32.us.i.epil.preheader:  ; preds = %_ZL17daynumber_in_y
   %.01735.us.i.epil.init = phi i32 [ 0, %_ZL13days_in_monthmm.exit32.us.i.preheader ], [ %i.aq, %_ZL17daynumber_in_yearmmm.exit.loopexit.unr-lcssa ]
   %lcmp.mod37 = trunc i64 %i.ab to i1
   tail call void @llvm.assume(i1 %lcmp.mod37)
-  %spec.store.select.i.us.i.epil = tail call i64 @llvm.umin.i64(i64 %indvars.iv40.i.epil.init, i64 12)
-  %i.ba = getelementptr [4 x i8], ptr @__const._ZL13days_in_monthmm.month_table, i64 %spec.store.select.i.us.i.epil
+  %i.ba = getelementptr [4 x i8], ptr @__const._ZL13days_in_monthmm.month_table, i64 %indvars.iv40.i.epil.init
   %i.bb = getelementptr i8, ptr %i.ba, i64 -4
   %i.bc = load i32, ptr %i.bb, align 4, !tbaa !51
   %spec.select.i31.us.i.epil = add i32 %i.bc, %.01735.us.i.epil.init
@@ -279,22 +283,33 @@ _ZL13days_in_monthmm.exit32.us.i.epil.preheader:  ; preds = %_ZL17daynumber_in_y
 
 _ZL17daynumber_in_yearmmm.exit.loopexit30.unr-lcssa: ; preds = %_ZL13days_in_monthmm.exit32.i
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
-  br i1 %lcmp.mod.not, label %_ZL17daynumber_in_yearmmm.exit, label %_ZL13days_in_monthmm.exit32.i.epil.preheader.a
+  br i1 %lcmp.mod.not, label %_ZL17daynumber_in_yearmmm.exit, label %_ZL13days_in_monthmm.exit32.i.epil.preheader
 
-_ZL13days_in_monthmm.exit32.i.epil.preheader.a:   ; preds = %_ZL17daynumber_in_yearmmm.exit.loopexit30.unr-lcssa, %_ZL13days_in_monthmm.exit32.i.preheader
-  %indvars.iv.i.epil.init.a = phi i64 [ 1, %_ZL13days_in_monthmm.exit32.i.preheader ], [ %indvars.iv.next.i.1, %_ZL17daynumber_in_yearmmm.exit.loopexit30.unr-lcssa ]
-  %.01735.i.epil.init.a = phi i32 [ 0, %_ZL13days_in_monthmm.exit32.i.preheader ], [ %i.az, %_ZL17daynumber_in_yearmmm.exit.loopexit30.unr-lcssa ]
-  %lcmp.mod33 = trunc i64 %i.ah to i1
+_ZL13days_in_monthmm.exit32.i.epil.preheader:     ; preds = %_ZL17daynumber_in_yearmmm.exit.loopexit30.unr-lcssa, %_ZL13days_in_monthmm.exit32.i.preheader
+  %indvars.iv.i.epil.init = phi i64 [ 1, %_ZL13days_in_monthmm.exit32.i.preheader ], [ %indvars.iv.next.i.1, %_ZL17daynumber_in_yearmmm.exit.loopexit30.unr-lcssa ]
+  %.01735.i.epil.init = phi i32 [ 0, %_ZL13days_in_monthmm.exit32.i.preheader ], [ %i.az, %_ZL17daynumber_in_yearmmm.exit.loopexit30.unr-lcssa ]
+  %lcmp.mod33 = icmp ne i64 %xtraiter, 0
   tail call void @llvm.assume(i1 %lcmp.mod33)
-  %spec.store.select.i.i.epil = tail call i64 @llvm.umin.i64(i64 %indvars.iv.i.epil.init.a, i64 12)
-  %2 = getelementptr [4 x i8], ptr @__const._ZL13days_in_monthmm.month_table, i64 %spec.store.select.i.i.epil
-  %3 = getelementptr i8, ptr %2, i64 -4
-  %4 = load i32, ptr %3, align 4, !tbaa !51
-  %spec.select.i31.i.epil.a = add i32 %4, %.01735.i.epil.init.a
-  br label %_ZL17daynumber_in_yearmmm.exit
+  br label %_ZL13days_in_monthmm.exit32.i.epil.preheader.a
 
-_ZL17daynumber_in_yearmmm.exit:                   ; preds = %_ZL13days_in_monthmm.exit32.i.epil.preheader.a, %_ZL17daynumber_in_yearmmm.exit.loopexit30.unr-lcssa, %_ZL13days_in_monthmm.exit32.us.i.epil.preheader, %_ZL17daynumber_in_yearmmm.exit.loopexit.unr-lcssa, %_ZL13days_in_monthmm.exit.i, %_ZL13days_in_monthmm.exit.thread.i
-  %.01848.i = phi i64 [ %.62.i, %_ZL13days_in_monthmm.exit.i ], [ %.62.i, %_ZL13days_in_monthmm.exit32.us.i.epil.preheader ], [ %..i, %_ZL13days_in_monthmm.exit.thread.i ], [ %.62.i, %_ZL17daynumber_in_yearmmm.exit.loopexit.unr-lcssa ], [ %..i, %_ZL17daynumber_in_yearmmm.exit.loopexit30.unr-lcssa ], [ %..i, %_ZL13days_in_monthmm.exit32.i.epil.preheader.a ]
+_ZL13days_in_monthmm.exit32.i.epil.preheader.a:   ; preds = %_ZL13days_in_monthmm.exit32.i.epil.preheader.a, %_ZL13days_in_monthmm.exit32.i.epil.preheader
+  %indvars.iv.i.epil.init.a = phi i64 [ %indvars.iv.next.i.epil, %_ZL13days_in_monthmm.exit32.i.epil.preheader.a ], [ %indvars.iv.i.epil.init, %_ZL13days_in_monthmm.exit32.i.epil.preheader ] ; 3 uses
+  %.01735.i.epil.init.a = phi i32 [ %spec.select.i31.i.epil.a, %_ZL13days_in_monthmm.exit32.i.epil.preheader.a ], [ %.01735.i.epil.init, %_ZL13days_in_monthmm.exit32.i.epil.preheader ]
+  %epil.iter = phi i64 [ %epil.iter.next, %_ZL13days_in_monthmm.exit32.i.epil.preheader.a ], [ 0, %_ZL13days_in_monthmm.exit32.i.epil.preheader ]
+  %10 = getelementptr [4 x i8], ptr @__const._ZL13days_in_monthmm.month_table, i64 %indvars.iv.i.epil.init.a
+  %11 = getelementptr i8, ptr %10, i64 -4
+  %12 = load i32, ptr %11, align 4, !tbaa !51
+  %13 = icmp eq i64 %indvars.iv.i.epil.init.a, 2
+  %14 = zext i1 %13 to i32
+  %spec.select.i31.i.epil = add i32 %12, %.01735.i.epil.init.a
+  %spec.select.i31.i.epil.a = add i32 %spec.select.i31.i.epil, %14 ; 2 uses
+  %indvars.iv.next.i.epil = add nuw nsw i64 %indvars.iv.i.epil.init.a, 1
+  %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
+  %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
+  br i1 %epil.iter.cmp.not, label %_ZL17daynumber_in_yearmmm.exit, label %_ZL13days_in_monthmm.exit32.i.epil.preheader.a, !llvm.loop !81
+
+_ZL17daynumber_in_yearmmm.exit:                   ; preds = %_ZL17daynumber_in_yearmmm.exit.loopexit30.unr-lcssa, %_ZL13days_in_monthmm.exit32.i.epil.preheader.a, %_ZL13days_in_monthmm.exit32.us.i.epil.preheader, %_ZL17daynumber_in_yearmmm.exit.loopexit.unr-lcssa, %_ZL13days_in_monthmm.exit.i, %_ZL13days_in_monthmm.exit.thread.i
+  %.01848.i = phi i64 [ %.62.i, %_ZL13days_in_monthmm.exit.i ], [ %.62.i, %_ZL13days_in_monthmm.exit32.us.i.epil.preheader ], [ %..i, %_ZL13days_in_monthmm.exit.thread.i ], [ %.62.i, %_ZL17daynumber_in_yearmmm.exit.loopexit.unr-lcssa ], [ %..i, %_ZL13days_in_monthmm.exit32.i.epil.preheader.a ], [ %..i, %_ZL17daynumber_in_yearmmm.exit.loopexit30.unr-lcssa ]
   %.017.lcssa.i = phi i32 [ 0, %_ZL13days_in_monthmm.exit.i ], [ %spec.select.i31.us.i.epil, %_ZL13days_in_monthmm.exit32.us.i.epil.preheader ], [ 0, %_ZL13days_in_monthmm.exit.thread.i ], [ %i.aq, %_ZL17daynumber_in_yearmmm.exit.loopexit.unr-lcssa ], [ %i.az, %_ZL17daynumber_in_yearmmm.exit.loopexit30.unr-lcssa ], [ %spec.select.i31.i.epil.a, %_ZL13days_in_monthmm.exit32.i.epil.preheader.a ]
   %i.bd = trunc nuw i64 %.01848.i to i32
   %i.be = add i32 %.017.lcssa.i, %i.bd
@@ -323,7 +338,7 @@ _ZL12days_in_yearl.exit:                          ; preds = %.lr.ph, %_ZL12is_le
   %i.bm = phi double [ 3.660000e+02, %.lr.ph ], [ %i.bl, %_ZL12is_leap_yearl.exit.i ]
   %i.bn = fadd double %.019, %i.bm                ; 2 uses
   %i.bo = icmp samesign ugt i64 %.014.in18, 1860
-  br i1 %i.bo, label %.lr.ph, label %._crit_edge, !llvm.loop !81
+  br i1 %i.bo, label %.lr.ph, label %._crit_edge, !llvm.loop !82
 
 ._crit_edge:                                      ; preds = %_ZL12days_in_yearl.exit, %_ZL17daynumber_in_yearmmm.exit
   %.0.lcssa = phi double [ %i.bf, %_ZL17daynumber_in_yearmmm.exit ], [ %i.bn, %_ZL12days_in_yearl.exit ]
@@ -361,7 +376,7 @@ _ZL12days_in_yearl.exit:                          ; preds = %.lr.ph, %_ZL12is_le
   %i.h = add i32 %i.g, %.02253                    ; 3 uses
   %i.i = add i32 %.02154, 1
   %.not = icmp ugt i32 %i.h, %i.b
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !82
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !84
 
 ._crit_edge:                                      ; preds = %_ZL12days_in_yearl.exit, %bb.a
   %.022.lcssa = phi i32 [ 45, %bb.a ], [ %i.h, %_ZL12days_in_yearl.exit ] ; 3 uses
@@ -411,7 +426,7 @@ _ZL13days_in_monthmm.exit42.us:                   ; preds = %_ZL13days_in_monthm
   %spec.select.i34.us = add i32 %i.ac, %i.w
   %i.af = add i32 %spec.select.i34.us, %i.ae
   %.not24.us = icmp ugt i32 %i.af, %i.b
-  br i1 %.not24.us, label %.split.us, label %_ZL13days_in_monthmm.exit42.us, !llvm.loop !83
+  br i1 %.not24.us, label %.split.us, label %_ZL13days_in_monthmm.exit42.us, !llvm.loop !85
 
 _ZL12days_in_yearl.exit30.split:                  ; preds = %._crit_edge
   %i.ag = add i32 %.022.lcssa, -366               ; 2 uses
@@ -440,7 +455,7 @@ _ZL13days_in_monthmm.exit42:                      ; preds = %_ZL12days_in_yearl.
   %spec.select.i3444 = add i32 %i.aq, %i.ak
   %i.at = add i32 %spec.select.i3444, %i.as
   %.not2445 = icmp ugt i32 %i.at, %i.b
-  br i1 %.not2445, label %.split.us, label %_ZL13days_in_monthmm.exit42, !llvm.loop !83
+  br i1 %.not2445, label %.split.us, label %_ZL13days_in_monthmm.exit42, !llvm.loop !85
 
 .split.us:                                        ; preds = %_ZL13days_in_monthmm.exit42, %_ZL13days_in_monthmm.exit42.us, %_ZL12days_in_yearl.exit30.split, %_ZL12days_in_yearl.exit30.split.us
   %.us-phi = phi i32 [ %i.w, %_ZL13days_in_monthmm.exit42.us ], [ %i.q, %_ZL12days_in_yearl.exit30.split.us ], [ %i.ag, %_ZL12days_in_yearl.exit30.split ], [ %i.ak, %_ZL13days_in_monthmm.exit42 ]
@@ -580,7 +595,9 @@ attributes #13 = { nounwind }
 !78 = distinct !{!78, !44}
 !79 = distinct !{!79, !44}
 !80 = distinct !{!80, !44}
-!81 = distinct !{!81, !44}
+!81 = distinct !{!81, !83}
 !82 = distinct !{!82, !44}
-!83 = distinct !{!83, !44}
+!83 = !{!"llvm.loop.unroll.disable"}
+!84 = distinct !{!84, !44}
+!85 = distinct !{!85, !44}
 end_hunk_0

@@ -205,7 +205,7 @@ bb.o:                                             ; preds = %bb.n, %bb.l
   br i1 %i.bv, label %.lr.ph.split.i.i, label %.critedge78.i.i, !llvm.loop !19
 
 .critedge78.i.i:                                  ; preds = %bb.o, %bb.f, %bb.i
-  %.099.i = phi i32 [ %i.at, %bb.i ], [ %i.ar, %bb.f ], [ %i.bu, %bb.o ] ; 7 uses
+  %.099.i = phi i32 [ %i.at, %bb.i ], [ %i.ar, %bb.f ], [ %i.bu, %bb.o ] ; 8 uses
   %.359.i.i = phi ptr [ %i.ay, %bb.i ], [ %.258.us.i.i, %bb.f ], [ %.258.i.i, %bb.o ] ; 3 uses
   %i.bw = srem i32 %.099.i, 13
   %.not74.i.i = icmp eq i32 %i.bw, 0
@@ -215,18 +215,19 @@ bb.p:                                             ; preds = %.critedge78.i.i
   %i.bx = getelementptr i8, ptr %.359.i.i, i64 1
   store i8 0, ptr %.359.i.i, align 1
   store i8 0, ptr %i.bx, align 1
-  %i.by = add nsw i32 %.099.i, 1                  ; 3 uses
-  %i.bz = srem i32 %i.by, 13                      ; 2 uses
+  %i.by = add nsw i32 %.099.i, 1                  ; 2 uses
+  %i.bz = srem i32 %i.by, 13                      ; 3 uses
   %.not75.i.i = icmp eq i32 %i.bz, 0
   br i1 %.not75.i.i, label %xlate_to_uni.exit.i, label %._crit_edge.i.i
 
 ._crit_edge.i.i:                                  ; preds = %bb.p
-  %10 = sub nsw i32 13, %i.bz                     ; 2 uses
   %scevgep.i.i = getelementptr i8, ptr %.359.i.i, i64 2
-  %i.ca = shl nuw nsw i32 %10, 1
-  %i.cb = zext nneg i32 %i.ca to i64
-  call void @llvm.memset.p0.i64(ptr noundef align 1 %scevgep.i.i, i8 -1, i64 range(i64 0, 59) %i.cb, i1 false)
-  %i.cc = add nsw i32 %10, %i.by
+  %i.ca = shl nsw i32 %i.bz, 1
+  %10 = sub nsw i32 26, %i.ca
+  %i.cb = zext nneg i32 %10 to i64
+  call void @llvm.memset.p0.i64(ptr align 1 %scevgep.i.i, i8 -1, i64 range(i64 0, 51) %i.cb, i1 false)
+  %i.cc = add nsw i32 %.099.i, 14
+  %11 = sub i32 %i.cc, %i.bz
   br label %xlate_to_uni.exit.i
 
 .critedge77.i.i:                                  ; preds = %bb.k, %bb.j
@@ -234,7 +235,7 @@ bb.p:                                             ; preds = %.critedge78.i.i
   br label %vfat_build_slots.exit.thread47
 
 xlate_to_uni.exit.i:                              ; preds = %._crit_edge.i.i, %bb.p, %.critedge78.i.i
-  %.3.i = phi i32 [ %i.cc, %._crit_edge.i.i ], [ %.099.i, %.critedge78.i.i ], [ %i.by, %bb.p ] ; 2 uses
+  %.3.i = phi i32 [ %11, %._crit_edge.i.i ], [ %.099.i, %.critedge78.i.i ], [ %i.by, %bb.p ] ; 2 uses
   %i.cd = icmp sgt i32 %.099.i, 0
   br i1 %i.cd, label %.lr.ph.preheader.i.i, label %._crit_edge.i77.i
 
