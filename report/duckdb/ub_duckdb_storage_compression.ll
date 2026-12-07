@@ -205,11 +205,9 @@ bb.t:                                             ; preds = %.noexc69, %.lr.ph.i
 
 bb.u:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %i.a, i8 0, i64 128, i1 false)
   %i.by = getelementptr inbounds nuw [4 x i8], ptr %i.bj, i64 %i.bp
-  %i.bz = shl nuw nsw i64 %i.bo, 2                ; 3 uses
-  %8 = sub nuw nsw i64 128, %i.bz
-  %9 = getelementptr i8, ptr %i.a, i64 %i.bz
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %9, i8 0, i64 %8, i1 false)
+  %i.bz = shl nuw nsw i64 %i.bo, 2
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 4 %i.by, i64 %i.bz, i1 false)
   %i.ca = zext i8 %i.bn to i64
   %i.cb = mul i64 %i.bp, %i.ca
@@ -612,7 +610,7 @@ bb.m:                                             ; preds = %bb.d
 define linkonce_odr void @_ZN6duckdb20BitpackingPrimitives10PackBufferIaLb0EEEvPhPT_mh(ptr noundef %0, ptr noundef %1, i64 noundef %2, i8 noundef zeroext %3) local_unnamed_addr #15 comdat align 2 !guid !3970 {
 bb.a:
   %i.a = alloca [32 x i8], align 16               ; 8 uses
-  %i.b = and i64 %2, 31                           ; 4 uses
+  %i.b = and i64 %2, 31                           ; 2 uses
   %i.c = and i64 %2, -32                          ; 4 uses
   %.not22 = icmp eq i64 %i.c, 0
   br i1 %.not22, label %._crit_edge, label %.lr.ph
@@ -652,11 +650,9 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
 
 bb.c:                                             ; preds = %._crit_edge
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 %i.c
-  %5 = sub nuw nsw i64 32, %i.b
-  %i.v = getelementptr i8, ptr %i.a, i64 %i.b
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.v, i8 0, i64 %5, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 1 %4, i64 %i.b, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.a, i8 0, i64 32, i1 false)
+  %i.v = getelementptr inbounds nuw i8, ptr %1, i64 %i.c
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 1 %i.v, i64 %i.b, i1 false)
   %i.w = zext i8 %3 to i64                        ; 2 uses
   %i.x = mul i64 %i.c, %i.w
   %i.y = lshr exact i64 %i.x, 3
@@ -1059,11 +1055,9 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph.i
 
 bb.e:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %i.a, i8 0, i64 64, i1 false)
   %i.bk = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %i.ba
-  %i.bl = shl nuw nsw i64 %i.az, 1                ; 3 uses
-  %8 = sub nuw nsw i64 64, %i.bl
-  %9 = getelementptr i8, ptr %i.a, i64 %i.bl
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(1) %9, i8 0, i64 %8, i1 false)
+  %i.bl = shl nuw nsw i64 %i.az, 1
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 2 %i.bk, i64 %i.bl, i1 false)
   %i.bm = mul i64 %i.ba, %i.h
   %i.bn = lshr exact i64 %i.bm, 3
@@ -1190,11 +1184,9 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph.i
 
 bb.e:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %i.a, i8 0, i64 64, i1 false)
   %i.bj = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %i.az
-  %i.bk = shl nuw nsw i64 %i.ay, 1                ; 3 uses
-  %6 = sub nuw nsw i64 64, %i.bk
-  %7 = getelementptr i8, ptr %i.a, i64 %i.bk
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(1) %7, i8 0, i64 %6, i1 false)
+  %i.bk = shl nuw nsw i64 %i.ay, 1
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 2 %i.bj, i64 %i.bk, i1 false)
   %i.bl = mul i64 %i.az, %i.h
   %i.bm = lshr exact i64 %i.bl, 3
@@ -1597,11 +1589,9 @@ _ZN6duckdb26BitpackingCompressionStateIiLb1EiE16BitpackingWriter12ReserveSpaceEP
 
 bb.d:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %i.a, i8 0, i64 128, i1 false)
   %i.bh = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %i.ba
-  %i.bi = shl nuw nsw i64 %i.az, 2                ; 3 uses
-  %8 = sub nuw nsw i64 128, %i.bi
-  %9 = getelementptr i8, ptr %i.a, i64 %i.bi
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %9, i8 0, i64 %8, i1 false)
+  %i.bi = shl nuw nsw i64 %i.az, 2
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 4 %i.bh, i64 %i.bi, i1 false)
   %i.bj = mul i64 %i.ba, %i.h
   %i.bk = lshr exact i64 %i.bj, 3
@@ -1717,11 +1707,9 @@ _ZN6duckdb26BitpackingCompressionStateIiLb1EiE16BitpackingWriter12ReserveSpaceEP
 
 bb.d:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %i.a, i8 0, i64 128, i1 false)
   %i.bg = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %i.az
-  %i.bh = shl nuw nsw i64 %i.ay, 2                ; 3 uses
-  %6 = sub nuw nsw i64 128, %i.bh
-  %7 = getelementptr i8, ptr %i.a, i64 %i.bh
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %7, i8 0, i64 %6, i1 false)
+  %i.bh = shl nuw nsw i64 %i.ay, 2
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 4 %i.bg, i64 %i.bh, i1 false)
   %i.bi = mul i64 %i.az, %i.h
   %i.bj = lshr exact i64 %i.bi, 3
@@ -2124,11 +2112,9 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph.i
 
 bb.e:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(256) %i.a, i8 0, i64 256, i1 false)
   %i.bh = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.az
-  %i.bi = shl nuw nsw i64 %i.ay, 3                ; 3 uses
-  %8 = sub nuw nsw i64 256, %i.bi
-  %9 = getelementptr i8, ptr %i.a, i64 %i.bi
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %9, i8 0, i64 %8, i1 false)
+  %i.bi = shl nuw nsw i64 %i.ay, 3
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 8 %i.bh, i64 %i.bi, i1 false)
   %i.bj = mul i64 %i.az, %i.h
   %i.bk = lshr exact i64 %i.bj, 3
@@ -2248,11 +2234,9 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph.i
 
 bb.e:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(256) %i.a, i8 0, i64 256, i1 false)
   %i.bg = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.ay
-  %i.bh = shl nuw nsw i64 %i.ax, 3                ; 3 uses
-  %6 = sub nuw nsw i64 256, %i.bh
-  %7 = getelementptr i8, ptr %i.a, i64 %i.bh
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %7, i8 0, i64 %6, i1 false)
+  %i.bh = shl nuw nsw i64 %i.ax, 3
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 8 %i.bg, i64 %i.bh, i1 false)
   %i.bi = mul i64 %i.ay, %i.h
   %i.bj = lshr exact i64 %i.bi, 3
@@ -2655,7 +2639,7 @@ bb.m:                                             ; preds = %bb.d
 define linkonce_odr void @_ZN6duckdb20BitpackingPrimitives10PackBufferIhLb0EEEvPhPT_mh(ptr noundef %0, ptr noundef %1, i64 noundef %2, i8 noundef zeroext %3) local_unnamed_addr #15 comdat align 2 !guid !4410 {
 bb.a:
   %i.a = alloca [32 x i8], align 16               ; 8 uses
-  %i.b = and i64 %2, 31                           ; 4 uses
+  %i.b = and i64 %2, 31                           ; 2 uses
   %i.c = and i64 %2, -32                          ; 4 uses
   %.not22 = icmp eq i64 %i.c, 0
   br i1 %.not22, label %._crit_edge, label %.lr.ph
@@ -2695,11 +2679,9 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
 
 bb.c:                                             ; preds = %._crit_edge
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 %i.c
-  %5 = sub nuw nsw i64 32, %i.b
-  %i.v = getelementptr i8, ptr %i.a, i64 %i.b
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.v, i8 0, i64 %5, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 1 %4, i64 %i.b, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.a, i8 0, i64 32, i1 false)
+  %i.v = getelementptr inbounds nuw i8, ptr %1, i64 %i.c
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 1 %i.v, i64 %i.b, i1 false)
   %i.w = zext i8 %3 to i64                        ; 2 uses
   %i.x = mul i64 %i.c, %i.w
   %i.y = lshr exact i64 %i.x, 3
@@ -3102,11 +3084,9 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph.i
 
 bb.e:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %i.a, i8 0, i64 64, i1 false)
   %i.bk = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %i.ba
-  %i.bl = shl nuw nsw i64 %i.az, 1                ; 3 uses
-  %8 = sub nuw nsw i64 64, %i.bl
-  %9 = getelementptr i8, ptr %i.a, i64 %i.bl
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(1) %9, i8 0, i64 %8, i1 false)
+  %i.bl = shl nuw nsw i64 %i.az, 1
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 2 %i.bk, i64 %i.bl, i1 false)
   %i.bm = mul i64 %i.ba, %i.h
   %i.bn = lshr exact i64 %i.bm, 3
@@ -3233,11 +3213,9 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph.i
 
 bb.e:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %i.a, i8 0, i64 64, i1 false)
   %i.bj = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %i.az
-  %i.bk = shl nuw nsw i64 %i.ay, 1                ; 3 uses
-  %6 = sub nuw nsw i64 64, %i.bk
-  %7 = getelementptr i8, ptr %i.a, i64 %i.bk
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(1) %7, i8 0, i64 %6, i1 false)
+  %i.bk = shl nuw nsw i64 %i.ay, 1
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 2 %i.bj, i64 %i.bk, i1 false)
   %i.bl = mul i64 %i.az, %i.h
   %i.bm = lshr exact i64 %i.bl, 3
@@ -3640,11 +3618,9 @@ _ZN6duckdb26BitpackingCompressionStateIjLb1EiE16BitpackingWriter12ReserveSpaceEP
 
 bb.d:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %i.a, i8 0, i64 128, i1 false)
   %i.bh = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %i.ba
-  %i.bi = shl nuw nsw i64 %i.az, 2                ; 3 uses
-  %8 = sub nuw nsw i64 128, %i.bi
-  %9 = getelementptr i8, ptr %i.a, i64 %i.bi
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %9, i8 0, i64 %8, i1 false)
+  %i.bi = shl nuw nsw i64 %i.az, 2
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 4 %i.bh, i64 %i.bi, i1 false)
   %i.bj = mul i64 %i.ba, %i.h
   %i.bk = lshr exact i64 %i.bj, 3
@@ -3760,11 +3736,9 @@ _ZN6duckdb26BitpackingCompressionStateIjLb1EiE16BitpackingWriter12ReserveSpaceEP
 
 bb.d:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %i.a, i8 0, i64 128, i1 false)
   %i.bg = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %i.az
-  %i.bh = shl nuw nsw i64 %i.ay, 2                ; 3 uses
-  %6 = sub nuw nsw i64 128, %i.bh
-  %7 = getelementptr i8, ptr %i.a, i64 %i.bh
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %7, i8 0, i64 %6, i1 false)
+  %i.bh = shl nuw nsw i64 %i.ay, 2
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 4 %i.bg, i64 %i.bh, i1 false)
   %i.bi = mul i64 %i.az, %i.h
   %i.bj = lshr exact i64 %i.bi, 3
@@ -4167,11 +4141,9 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph.i
 
 bb.e:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(256) %i.a, i8 0, i64 256, i1 false)
   %i.bh = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.az
-  %i.bi = shl nuw nsw i64 %i.ay, 3                ; 3 uses
-  %8 = sub nuw nsw i64 256, %i.bi
-  %9 = getelementptr i8, ptr %i.a, i64 %i.bi
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %9, i8 0, i64 %8, i1 false)
+  %i.bi = shl nuw nsw i64 %i.ay, 3
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 8 %i.bh, i64 %i.bi, i1 false)
   %i.bj = mul i64 %i.az, %i.h
   %i.bk = lshr exact i64 %i.bj, 3
@@ -4291,11 +4263,9 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph.i
 
 bb.e:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(256) %i.a, i8 0, i64 256, i1 false)
   %i.bg = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.ay
-  %i.bh = shl nuw nsw i64 %i.ax, 3                ; 3 uses
-  %6 = sub nuw nsw i64 256, %i.bh
-  %7 = getelementptr i8, ptr %i.a, i64 %i.bh
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %7, i8 0, i64 %6, i1 false)
+  %i.bh = shl nuw nsw i64 %i.ax, 3
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 8 %i.bg, i64 %i.bh, i1 false)
   %i.bi = mul i64 %i.ay, %i.h
   %i.bj = lshr exact i64 %i.bi, 3
@@ -4698,11 +4668,9 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph.i
 
 bb.e:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(256) %i.a, i8 0, i64 256, i1 false)
   %i.bh = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.az
-  %i.bi = shl nuw nsw i64 %i.ay, 3                ; 3 uses
-  %8 = sub nuw nsw i64 256, %i.bi
-  %9 = getelementptr i8, ptr %i.a, i64 %i.bi
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %9, i8 0, i64 %8, i1 false)
+  %i.bi = shl nuw nsw i64 %i.ay, 3
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 8 %i.bh, i64 %i.bi, i1 false)
   %i.bj = mul i64 %i.az, %i.h
   %i.bk = lshr exact i64 %i.bj, 3
@@ -4824,11 +4792,9 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph.i
 
 bb.e:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(256) %i.a, i8 0, i64 256, i1 false)
   %i.bg = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.ay
-  %i.bh = shl nuw nsw i64 %i.ax, 3                ; 3 uses
-  %6 = sub nuw nsw i64 256, %i.bh
-  %7 = getelementptr i8, ptr %i.a, i64 %i.bh
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %7, i8 0, i64 %6, i1 false)
+  %i.bh = shl nuw nsw i64 %i.ax, 3
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 8 %i.bg, i64 %i.bh, i1 false)
   %i.bi = mul i64 %i.ay, %i.h
   %i.bj = lshr exact i64 %i.bi, 3
@@ -5231,11 +5197,9 @@ bb.c:                                             ; preds = %bb.c, %.lr.ph.i
 
 bb.d:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %i.b, i8 0, i64 64, i1 false)
   %i.bv = getelementptr inbounds nuw [2 x i8], ptr %i.d, i64 %i.bk
-  %i.bw = shl nuw nsw i64 %i.bj, 1                ; 3 uses
-  %3 = sub nuw nsw i64 64, %i.bw
-  %4 = getelementptr i8, ptr %i.b, i64 %i.bw
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(1) %4, i8 0, i64 %3, i1 false)
+  %i.bw = shl nuw nsw i64 %i.bj, 1
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.b, ptr nonnull align 16 %i.bv, i64 %i.bw, i1 false)
   %i.bx = zext i8 %i.bg to i64                    ; 2 uses
   %i.by = mul i64 %i.bk, %i.bx
@@ -5275,11 +5239,9 @@ bb.e:                                             ; preds = %bb.e, %.lr.ph.i48
 
 bb.f:                                             ; preds = %._crit_edge.i50
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(256) %i.a, i8 0, i64 256, i1 false)
   %i.co = getelementptr inbounds nuw [8 x i8], ptr %i.c, i64 %i.bk
-  %i.cp = shl nuw nsw i64 %i.bj, 3                ; 3 uses
-  %5 = sub nuw nsw i64 256, %i.cp
-  %6 = getelementptr i8, ptr %i.a, i64 %i.cp
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %6, i8 0, i64 %5, i1 false)
+  %i.cp = shl nuw nsw i64 %i.bj, 3
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr nonnull align 16 %i.co, i64 %i.cp, i1 false)
   %i.cq = zext i8 %i.cf to i64
   %i.cr = mul i64 %i.bk, %i.cq
@@ -5682,11 +5644,9 @@ bb.c:                                             ; preds = %bb.c, %.lr.ph.i
 
 bb.d:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %i.b, i8 0, i64 64, i1 false)
   %i.br = getelementptr inbounds nuw [2 x i8], ptr %i.d, i64 %i.bg
-  %i.bs = shl nuw nsw i64 %i.bf, 1                ; 3 uses
-  %3 = sub nuw nsw i64 64, %i.bs
-  %4 = getelementptr i8, ptr %i.b, i64 %i.bs
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(1) %4, i8 0, i64 %3, i1 false)
+  %i.bs = shl nuw nsw i64 %i.bf, 1
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.b, ptr nonnull align 16 %i.br, i64 %i.bs, i1 false)
   %i.bt = zext i8 %i.bc to i64                    ; 2 uses
   %i.bu = mul i64 %i.bg, %i.bt
@@ -5726,11 +5686,9 @@ bb.e:                                             ; preds = %bb.e, %.lr.ph.i48
 
 bb.f:                                             ; preds = %._crit_edge.i50
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(256) %i.a, i8 0, i64 256, i1 false)
   %i.ck = getelementptr inbounds nuw [8 x i8], ptr %i.c, i64 %i.bg
-  %i.cl = shl nuw nsw i64 %i.bf, 3                ; 3 uses
-  %5 = sub nuw nsw i64 256, %i.cl
-  %6 = getelementptr i8, ptr %i.a, i64 %i.cl
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %6, i8 0, i64 %5, i1 false)
+  %i.cl = shl nuw nsw i64 %i.bf, 3
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr nonnull align 16 %i.ck, i64 %i.cl, i1 false)
   %i.cm = zext i8 %i.cb to i64
   %i.cn = mul i64 %i.bg, %i.cm

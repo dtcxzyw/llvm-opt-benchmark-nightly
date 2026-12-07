@@ -202,7 +202,7 @@ bb.a:
   %i.b = alloca i64, align 8                      ; 5 uses
   %i.c = alloca i32, align 4                      ; 6 uses
   %i.d = alloca i64, align 8                      ; 6 uses
-  %i.e = alloca [22 x i8], align 16               ; 9 uses
+  %i.e = alloca [22 x i8], align 16               ; 10 uses
   %i.f = alloca i64, align 8                      ; 4 uses
   %i.g = getelementptr i8, ptr %0, i64 8          ; 2 uses
   %i.h = load ptr, ptr %i.g, align 8              ; 2 uses
@@ -292,12 +292,11 @@ bb.m:                                             ; preds = %.lr.ph.i.i
 
 bb.n:                                             ; preds = %.lr.ph.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #14
-  %6 = tail call i64 @llvm.umin.i64(i64 %.146.i, i64 21) ; 3 uses
-  %7 = sub nuw nsw i64 22, %6
-  %8 = getelementptr i8, ptr %i.e, i64 %6         ; 2 uses
-  call void @llvm.memset.p0.i64(ptr align 1 %8, i8 0, i64 %7, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(22) %i.e, i8 0, i64 22, i1 false), !annotation !14
+  %6 = tail call i64 @llvm.umin.i64(i64 %.146.i, i64 21) ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.e, ptr noundef align 1 %.0.i, i64 %6, i1 false)
-  store i8 0, ptr %8, align 1
+  %7 = getelementptr i8, ptr %i.e, i64 %6
+  store i8 0, ptr %7, align 1
   %i.ab = load i8, ptr %i.e, align 16             ; 2 uses
   %i.ac = icmp eq i8 %i.ab, 45
   %i.ad = icmp ne i64 %.146.i, 1
@@ -638,10 +637,8 @@ proc_skip_spaces.exit.us:                         ; preds = %.lr.ph.i.us
   br i1 %i.au, label %proc_get_long.exit.thread, label %bb.m
 
 bb.m:                                             ; preds = %proc_skip_spaces.exit.us
-  %6 = call i64 @llvm.umin.i64(i64 %.8.us, i64 21) ; 4 uses
-  %7 = sub nuw nsw i64 22, %6
-  %8 = getelementptr i8, ptr %i.d, i64 %6
-  call void @llvm.memset.p0.i64(ptr align 1 %8, i8 0, i64 %7, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(22) %i.d, i8 0, i64 22, i1 false), !annotation !14
+  %6 = call i64 @llvm.umin.i64(i64 %.8.us, i64 21) ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.d, ptr align 1 %.4118.us, i64 %6, i1 false)
   %i.av = getelementptr i8, ptr %i.d, i64 %6
   store i8 0, ptr %i.av, align 1
@@ -1044,7 +1041,7 @@ bb.a:
   %i.a = alloca [22 x i8], align 16               ; 12 uses
   %i.b = alloca i32, align 4                      ; 6 uses
   %i.c = alloca i64, align 8                      ; 6 uses
-  %i.d = alloca [22 x i8], align 16               ; 9 uses
+  %i.d = alloca [22 x i8], align 16               ; 10 uses
   %i.e = getelementptr i8, ptr %0, i64 8
   %i.f = load ptr, ptr %i.e, align 8              ; 4 uses
   %.not.i = icmp eq ptr %i.f, null
@@ -1149,12 +1146,11 @@ proc_skip_spaces.exit.us.i:                       ; preds = %.lr.ph.i.us.i
   br i1 %i.aj, label %proc_get_long.exit.thread.i, label %bb.l
 
 bb.l:                                             ; preds = %proc_skip_spaces.exit.us.i
-  %7 = call i64 @llvm.umin.i64(i64 %.9.us.i, i64 21) ; 3 uses
-  %8 = sub nuw nsw i64 22, %7
-  %9 = getelementptr i8, ptr %i.d, i64 %7         ; 2 uses
-  call void @llvm.memset.p0.i64(ptr align 1 %9, i8 0, i64 %8, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(22) %i.d, i8 0, i64 22, i1 false), !annotation !14
+  %7 = call i64 @llvm.umin.i64(i64 %.9.us.i, i64 21) ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.d, ptr align 1 %.5130.us.i, i64 %7, i1 false)
-  store i8 0, ptr %9, align 1
+  %8 = getelementptr i8, ptr %i.d, i64 %7
+  store i8 0, ptr %8, align 1
   %i.ak = load i8, ptr %i.d, align 16             ; 2 uses
   %i.al = icmp eq i8 %i.ak, 45
   %i.am = icmp ne i64 %.9.us.i, 1

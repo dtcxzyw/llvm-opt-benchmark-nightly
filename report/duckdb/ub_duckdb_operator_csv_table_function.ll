@@ -205,7 +205,7 @@ bb.a:
   %9 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %.sroa.0222 = alloca %struct.anon, align 8      ; 8 uses
   %10 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
-  %.sroa.0213 = alloca %struct.anon, align 8      ; 6 uses
+  %.sroa.0213 = alloca %struct.anon, align 8      ; 7 uses
   %11 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %12 = alloca %"class.duckdb::Value", align 8    ; 4 uses
   %13 = alloca %"class.duckdb::Value", align 8    ; 4 uses
@@ -570,18 +570,17 @@ bb.z:                                             ; preds = %_ZNSt7__cxx1112basi
   br label %_ZN6duckdb8string_tC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit92
 
 bb.aa:                                            ; preds = %bb.w, %bb.x, %bb.y
-  %.sink = phi i64 [ 2, %bb.w ], [ 2, %bb.x ], [ 4, %bb.y ] ; 5 uses
+  %.sink = phi i64 [ 2, %bb.w ], [ 2, %bb.x ], [ 4, %bb.y ] ; 3 uses
   %.sink365.sroa.phi = phi ptr [ %.sink365.sroa.gep, %bb.w ], [ %.sink365.sroa.gep378, %bb.x ], [ %.sink365.sroa.gep379, %bb.y ]
   %i.by = getelementptr inbounds nuw i8, ptr %11, i64 8
   store i64 %.sink, ptr %i.by, align 8, !tbaa !137, !alias.scope !974
   store i8 0, ptr %.sink365.sroa.phi, align 2, !tbaa !139, !alias.scope !974
   %i.bz = trunc nuw nsw i64 %.sink to i32
   store i32 %i.bz, ptr %.sroa.0213, align 8, !tbaa !139
-  %.sroa.0213.4..sroa_idx274363 = getelementptr inbounds nuw i8, ptr %.sroa.0213, i64 4 ; 2 uses
-  %26 = sub nuw nsw i64 12, %.sink
-  %i.ca = getelementptr i8, ptr %.sroa.0213.4..sroa_idx274363, i64 %.sink
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(1) %i.ca, i8 0, i64 %26, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %.sroa.0213.4..sroa_idx274363, ptr noundef nonnull align 8 dereferenceable(1) %i.bw, i64 %.sink, i1 false)
+  %.sroa.0213.4..sroa_idx274363 = getelementptr inbounds nuw i8, ptr %.sroa.0213, i64 4
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %.sroa.0213.4..sroa_idx274363, i8 0, i64 12, i1 false)
+  %i.ca = getelementptr inbounds nuw i8, ptr %.sroa.0213, i64 4
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.ca, ptr noundef nonnull align 8 dereferenceable(1) %i.bw, i64 %.sink, i1 false)
   %.sroa.0213.8..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.sroa.0213, i64 8
   %.sroa.0213.8..sroa.0213.8..sroa.0213.8..pre = load ptr, ptr %.sroa.0213.8..sroa_idx.phi.trans.insert, align 8
   br label %_ZN6duckdb8string_tC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit92

@@ -205,7 +205,7 @@ _ZL26aes_nohw_expand_round_keysP17AES_NOHW_SCHEDULEPK10aes_key_st.exit: ; preds 
   br label %._crit_edge.loopexit.i
 
 ._crit_edge.loopexit.i:                           ; preds = %bb.e, %_ZL26aes_nohw_expand_round_keysP17AES_NOHW_SCHEDULEPK10aes_key_st.exit
-  %.038 = phi i64 [ %2, %_ZL26aes_nohw_expand_round_keysP17AES_NOHW_SCHEDULEPK10aes_key_st.exit ], [ %i.mu, %bb.e ] ; 4 uses
+  %.038 = phi i64 [ %2, %_ZL26aes_nohw_expand_round_keysP17AES_NOHW_SCHEDULEPK10aes_key_st.exit ], [ %i.mu, %bb.e ] ; 3 uses
   %.036 = phi ptr [ %1, %_ZL26aes_nohw_expand_round_keysP17AES_NOHW_SCHEDULEPK10aes_key_st.exit ], [ %i.nj, %bb.e ] ; 4 uses
   %.034 = phi ptr [ %0, %_ZL26aes_nohw_expand_round_keysP17AES_NOHW_SCHEDULEPK10aes_key_st.exit ], [ %i.ni, %bb.e ] ; 4 uses
   %.032 = phi i32 [ %i.cp, %_ZL26aes_nohw_expand_round_keysP17AES_NOHW_SCHEDULEPK10aes_key_st.exit ], [ %i.nk, %bb.e ] ; 9 uses
@@ -234,12 +234,8 @@ _ZL26aes_nohw_expand_round_keysP17AES_NOHW_SCHEDULEPK10aes_key_st.exit: ; preds 
   store i32 %i.de, ptr %.124..124..sroa_idx, align 4
   %i.df = tail call i64 @llvm.umin.i64(i64 %.038, i64 8) ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #36
-  %7 = shl nuw nsw i64 %i.df, 4                   ; 4 uses
-  %8 = icmp ugt i64 %.038, 7
-  %9 = sub nsw i64 128, %7
-  %10 = select i1 %8, i64 0, i64 %9
-  %11 = getelementptr i8, ptr %6, i64 %7
-  call void @llvm.memset.p0.i64(ptr align 16 %11, i8 0, i64 %10, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %6, i8 0, i64 128, i1 false)
+  %7 = shl nuw nsw i64 %i.df, 4                   ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %6, ptr nonnull align 16 %i.a, i64 %7, i1 false)
   %.pre.i = load <2 x i64>, ptr %6, align 16, !tbaa !82 ; 2 uses
   %.pre9.i = load <2 x i64>, ptr %.phi.trans.insert.i, align 16, !tbaa !82 ; 2 uses
@@ -642,17 +638,13 @@ _ZL19aes_nohw_from_batchPhmPK14AES_NOHW_BATCH.exit: ; preds = %.preheader, %._cr
   %.sroa.0.1 = phi <2 x i64> [ %.sroa.0.0.copyload, %.preheader ], [ %.sroa.0.0.copyload115, %._crit_edge ]
   %.145 = phi ptr [ %1, %.preheader ], [ %i.pj, %._crit_edge ] ; 11 uses
   %.143 = phi ptr [ %0, %.preheader ], [ %i.pi, %._crit_edge ] ; 3 uses
-  %.1 = phi i64 [ %i.b, %.preheader ], [ %i.pg, %._crit_edge ] ; 10 uses
+  %.1 = phi i64 [ %i.b, %.preheader ], [ %i.pg, %._crit_edge ] ; 9 uses
   %i.fs = tail call i64 @llvm.umin.i64(i64 %.1, i64 8) ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #36
-  %i.ft = shl nuw nsw i64 %i.fs, 4                ; 6 uses
+  %i.ft = shl nuw nsw i64 %i.fs, 4                ; 4 uses
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 1 %.143, i64 %i.ft, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #36
-  %9 = icmp ugt i64 %.1, 7
-  %10 = sub nsw i64 128, %i.ft
-  %11 = select i1 %9, i64 0, i64 %10
-  %12 = getelementptr i8, ptr %8, i64 %i.ft
-  call void @llvm.memset.p0.i64(ptr align 16 %12, i8 0, i64 %11, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %8, i8 0, i64 128, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %8, ptr align 1 %.143, i64 %i.ft, i1 false)
   %.pre.i55 = load <2 x i64>, ptr %8, align 16, !tbaa !82 ; 2 uses
   %.pre9.i57 = load <2 x i64>, ptr %.phi.trans.insert.i56, align 16, !tbaa !82 ; 2 uses

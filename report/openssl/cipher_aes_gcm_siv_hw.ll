@@ -205,16 +205,14 @@ bb.s:                                             ; preds = %bb.r
   br label %bb.t
 
 bb.t:                                             ; preds = %bb.s, %bb.r
-  %i.bp = and i64 %3, 15                          ; 4 uses
+  %i.bp = and i64 %3, 15                          ; 2 uses
   %i.bq = icmp eq i64 %i.bp, 0
   br i1 %i.bq, label %bb.v, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 %i.bo
-  %6 = sub nuw nsw i64 16, %i.bp
-  %i.br = getelementptr i8, ptr %i.g, i64 %i.bp
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.br, i8 0, i64 %6, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.g, ptr nonnull align 1 %5, i64 %i.bp, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.g, i8 0, i64 16, i1 false)
+  %i.br = getelementptr inbounds nuw i8, ptr %2, i64 %i.bo
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.g, ptr nonnull align 1 %i.br, i64 %i.bp, i1 false)
   call void @ossl_polyval_ghash_hash(ptr noundef nonnull %i.bh, ptr noundef nonnull %i.f, ptr noundef nonnull %i.g, i64 noundef 16) #6
   br label %bb.v
 
@@ -617,15 +615,13 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d
-  %i.bv = and i64 %3, 15                          ; 4 uses
+  %i.bv = and i64 %3, 15                          ; 2 uses
   %i.bw = icmp eq i64 %i.bv, 0
   br i1 %i.bw, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
   %i.bx = getelementptr inbounds nuw i8, ptr %2, i64 %i.bu
-  %5 = sub nuw nsw i64 16, %i.bv
-  %6 = getelementptr i8, ptr %i.g, i64 %i.bv
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %6, i8 0, i64 %5, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.g, i8 0, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.g, ptr align 1 %i.bx, i64 %i.bv, i1 false)
   call void @ossl_polyval_ghash_hash(ptr noundef nonnull %i.bn, ptr noundef nonnull %i.f, ptr noundef nonnull %i.g, i64 noundef 16) #6
   br label %bb.h

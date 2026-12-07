@@ -205,7 +205,7 @@ bb.aj:                                            ; preds = %bb.ai, %.thread.i.i
   %.0246.i.i = phi i32 [ 1, %._crit_edge310.i.i ], [ 1, %bb.ai ], [ 0, %bb.aj ] ; 3 uses
   %.3245.i.i = phi i32 [ %.2.i85.i, %._crit_edge310.i.i ], [ %.1119.i.i, %bb.ai ], [ %.1119.i.i, %bb.aj ]
   %.3123244.i.i = phi i32 [ %.2122.i.i, %._crit_edge310.i.i ], [ %.1121.i.i, %bb.ai ], [ %.1121.i.i, %bb.aj ] ; 2 uses
-  %.4243.i.i = phi i32 [ %.3130.i.i, %._crit_edge310.i.i ], [ %i.en, %bb.ai ], [ %i.en, %bb.aj ] ; 4 uses
+  %.4243.i.i = phi i32 [ %.3130.i.i, %._crit_edge310.i.i ], [ %i.en, %bb.ai ], [ %i.en, %bb.aj ] ; 3 uses
   %.sroa.0218.1242.i.i = phi i8 [ %.sroa.0218.3231.i.i, %._crit_edge310.i.i ], [ %.sroa.0218.3.ph.i.i, %bb.ai ], [ %.sroa.0218.3.ph.i.i, %bb.aj ] ; 3 uses
   %.not163.i.i = icmp ne ptr %.2149.i.i, null
   %i.fd = icmp ult ptr %.2149.i.i, %i.cr
@@ -409,18 +409,14 @@ select.unfold.i.i:                                ; preds = %select.unfold.i.loo
   %.1.i.i = phi i32 [ %.0246.i.i, %.thread236.i.i ], [ %spec.select258.i.i, %bb.at ], [ %.1.i.ph.i, %select.unfold.i.loopexit.i ]
   %i.hp = getelementptr i8, ptr %i.b, i64 %.3134.i.i
   store i8 0, ptr %i.hp, align 1
-  %i.hq = sext i32 %.4243.i.i to i64              ; 5 uses
+  %i.hq = sext i32 %.4243.i.i to i64              ; 3 uses
   %i.hr = getelementptr i8, ptr %i.a, i64 %i.hq
   store i8 0, ptr %i.hr, align 1
   %i.hs = load i8, ptr %i.a, align 1              ; 2 uses
   %i.ht = icmp eq i8 %i.hs, -27
   %spec.store.select.i.i = select i1 %i.ht, i8 5, i8 %i.hs
   store i8 %spec.store.select.i.i, ptr %i.a, align 1
-  %10 = icmp ugt i32 %.4243.i.i, 10
-  %11 = sub nsw i64 11, %i.hq
-  %12 = select i1 %10, i64 0, i64 %11
-  %13 = getelementptr i8, ptr %i.f, i64 %i.hq
-  call void @llvm.memset.p0.i64(ptr align 1 %13, i8 32, i64 %12, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(11) %i.f, i8 32, i64 11, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.f, ptr noundef nonnull align 1 dereferenceable(1) %i.a, i64 %i.hq, i1 false)
   %i.hu = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.hu, ptr nonnull align 4 %i.b, i64 %.3134.i.i, i1 false)

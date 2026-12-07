@@ -205,9 +205,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.010)
-  %4 = sub nuw nsw i64 16, %3
-  %5 = getelementptr i8, ptr %.sroa.010, i64 %3
-  call void @llvm.memset.p0.i64(ptr align 1 %5, i8 0, i64 %4, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %.sroa.010, i8 0, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %.sroa.010, ptr nonnull align 1 %2, i64 %3, i1 false)
   %.sroa.010.0..sroa.010.0..sroa.010.0..sroa.010.0..sroa.09.0.copyload = load i128, ptr %.sroa.010, align 16 ; 2 uses
   %i.j = lshr i128 %.sroa.010.0..sroa.010.0..sroa.010.0..sroa.010.0..sroa.09.0.copyload, 1

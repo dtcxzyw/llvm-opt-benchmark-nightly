@@ -206,14 +206,10 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #32, !noalias !903
   %i.b = getelementptr inbounds nuw i8, ptr %5, i64 1 ; 4 uses
   %i.c = getelementptr inbounds nuw i8, ptr %6, i64 1 ; 5 uses
-  %i.d = load i8, ptr %6, align 1, !tbaa !130, !noalias !903 ; 3 uses
-  %i.e = zext i8 %i.d to i64                      ; 4 uses
-  %i.f = add nuw nsw i64 %i.e, 1                  ; 2 uses
-  %15 = icmp ugt i8 %i.d, 19
-  %16 = sub nsw i64 20, %i.e
-  %17 = select i1 %15, i64 0, i64 %16
-  %18 = getelementptr i8, ptr %i.b, i64 %i.f
-  call void @llvm.memset.p0.i64(ptr align 1 %18, i8 0, i64 %17, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(21) %i.b, i8 0, i64 21, i1 false), !noalias !903
+  %i.d = load i8, ptr %6, align 1, !tbaa !130, !noalias !903 ; 2 uses
+  %i.e = zext i8 %i.d to i64                      ; 3 uses
+  %i.f = add nuw nsw i64 %i.e, 1
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.b, ptr noundef nonnull align 1 dereferenceable(1) %i.c, i64 %i.f, i1 false), !noalias !903
   %i.g = getelementptr inbounds nuw i8, ptr %7, i64 1 ; 3 uses
   %i.h = load i8, ptr %7, align 1, !tbaa !130, !noalias !903 ; 3 uses
@@ -288,14 +284,10 @@ _ZN5boost6detail9test_implEPKcS2_iS2_b.exit:      ; preds = %_ZN5boost14static_s
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #32
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #32
   %i.ak = getelementptr inbounds nuw i8, ptr %4, i64 1 ; 4 uses
-  %i.al = load i8, ptr %6, align 1, !tbaa !130    ; 4 uses
-  %i.am = zext i8 %i.al to i64                    ; 3 uses
-  %i.an = add nuw nsw i64 %i.am, 1                ; 2 uses
-  %19 = icmp ugt i8 %i.al, 10
-  %20 = sub nsw i64 11, %i.am
-  %21 = select i1 %19, i64 0, i64 %20
-  %22 = getelementptr i8, ptr %i.ak, i64 %i.an
-  call void @llvm.memset.p0.i64(ptr align 1 %22, i8 0, i64 %21, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(12) %i.ak, i8 0, i64 12, i1 false)
+  %i.al = load i8, ptr %6, align 1, !tbaa !130    ; 3 uses
+  %i.am = zext i8 %i.al to i64                    ; 2 uses
+  %i.an = add nuw nsw i64 %i.am, 1
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.ak, ptr noundef nonnull align 1 dereferenceable(1) %i.c, i64 %i.an, i1 false)
   %.not.i.i.i = icmp ult i8 %i.al, 11
   br i1 %.not.i.i.i, label %_ZN5boost14static_stringsplILm10EcSt11char_traitsIcEEENS0_19basic_static_stringIXplT_Li1EET0_T1_EERKNS4_IXT_ES5_S6_EES5_.exit, label %bb.h
@@ -359,14 +351,10 @@ _ZN5boost6detail9test_implEPKcS2_iS2_b.exit9:     ; preds = %_ZN5boost14static_s
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #32
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #32
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5)
-  %i.bm = load i8, ptr %6, align 1, !tbaa !130    ; 4 uses
-  %i.bn = zext i8 %i.bm to i64                    ; 2 uses
-  %i.bo = add nuw nsw i64 %i.bn, 1                ; 3 uses
-  %23 = icmp ugt i8 %i.bm, 10
-  %24 = sub nsw i64 11, %i.bn
-  %25 = select i1 %23, i64 0, i64 %24
-  %26 = getelementptr i8, ptr %.sroa.5, i64 %i.bo
-  call void @llvm.memset.p0.i64(ptr align 1 %26, i8 0, i64 %25, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %.sroa.5, i8 0, i64 12, i1 false)
+  %i.bm = load i8, ptr %6, align 1, !tbaa !130    ; 3 uses
+  %i.bn = zext i8 %i.bm to i64
+  %i.bo = add nuw nsw i64 %i.bn, 1                ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %.sroa.5, ptr noundef nonnull align 1 dereferenceable(1) %i.c, i64 %i.bo, i1 false)
   %i.bp = icmp eq i8 %i.bm, 11
   br i1 %i.bp, label %bb.l, label %_ZN5boost14static_stringsplILm10EcSt11char_traitsIcEEENS0_19basic_static_stringIXplT_Li1EET0_T1_EES5_RKNS4_IXT_ES5_S6_EE.exit
@@ -428,14 +416,10 @@ _ZN5boost6detail9test_implEPKcS2_iS2_b.exit17:    ; preds = %_ZN5boost14static_s
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #32
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #32, !noalias !906
   %i.cj = getelementptr inbounds nuw i8, ptr %3, i64 1 ; 4 uses
-  %i.ck = load i8, ptr %6, align 1, !tbaa !130, !noalias !906 ; 4 uses
-  %i.cl = zext i8 %i.ck to i64                    ; 3 uses
-  %i.cm = add nuw nsw i64 %i.cl, 1                ; 2 uses
-  %27 = icmp ugt i8 %i.ck, 15
-  %28 = sub nsw i64 16, %i.cl
-  %29 = select i1 %27, i64 0, i64 %28
-  %30 = getelementptr i8, ptr %i.cj, i64 %i.cm
-  call void @llvm.memset.p0.i64(ptr align 1 %30, i8 0, i64 %29, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(17) %i.cj, i8 0, i64 17, i1 false), !noalias !906
+  %i.ck = load i8, ptr %6, align 1, !tbaa !130, !noalias !906 ; 3 uses
+  %i.cl = zext i8 %i.ck to i64                    ; 2 uses
+  %i.cm = add nuw nsw i64 %i.cl, 1
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.cj, ptr noundef nonnull align 1 dereferenceable(1) %i.c, i64 %i.cm, i1 false), !noalias !906
   %i.cn = add i8 %i.ck, -12
   %i.co = icmp ult i8 %i.cn, 5
@@ -500,15 +484,11 @@ _ZN5boost6detail9test_implEPKcS2_iS2_b.exit22:    ; preds = %_ZN5boost14static_s
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #32
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #32, !noalias !909
   %i.dn = getelementptr inbounds nuw i8, ptr %2, i64 1 ; 8 uses
-  %i.do = load i8, ptr %7, align 1, !tbaa !130, !noalias !909 ; 5 uses
-  %i.dp = zext i8 %i.do to i64                    ; 3 uses
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(17) %i.dn, i8 0, i64 17, i1 false), !noalias !909
+  %i.do = load i8, ptr %7, align 1, !tbaa !130, !noalias !909 ; 4 uses
+  %i.dp = zext i8 %i.do to i64                    ; 2 uses
   store i8 %i.do, ptr %2, align 1, !tbaa !908, !noalias !909
-  %i.dq = add nuw nsw i64 %i.dp, 1                ; 3 uses
-  %31 = icmp ugt i8 %i.do, 15
-  %32 = sub nsw i64 16, %i.dp
-  %33 = select i1 %31, i64 0, i64 %32
-  %34 = getelementptr i8, ptr %i.dn, i64 %i.dq
-  call void @llvm.memset.p0.i64(ptr align 1 %34, i8 0, i64 %33, i1 false)
+  %i.dq = add nuw nsw i64 %i.dp, 1                ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.dn, ptr noundef nonnull align 1 dereferenceable(1) %i.g, i64 %i.dq, i1 false), !noalias !909
   %i.dr = add i8 %i.do, -12
   %i.ds = icmp ult i8 %i.dr, 5
@@ -580,14 +560,10 @@ _ZN5boost6detail9test_implEPKcS2_iS2_b.exit28:    ; preds = %_ZN5boost14static_s
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #32
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #32, !noalias !910
   %i.ex = getelementptr inbounds nuw i8, ptr %1, i64 1 ; 4 uses
-  %i.ey = load i8, ptr %6, align 1, !tbaa !130, !noalias !910 ; 4 uses
-  %i.ez = zext i8 %i.ey to i64                    ; 3 uses
-  %i.fa = add nuw nsw i64 %i.ez, 1                ; 2 uses
-  %35 = icmp ugt i8 %i.ey, 19
-  %36 = sub nsw i64 20, %i.ez
-  %37 = select i1 %35, i64 0, i64 %36
-  %38 = getelementptr i8, ptr %i.ex, i64 %i.fa
-  call void @llvm.memset.p0.i64(ptr align 1 %38, i8 0, i64 %37, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(21) %i.ex, i8 0, i64 21, i1 false), !noalias !910
+  %i.ey = load i8, ptr %6, align 1, !tbaa !130, !noalias !910 ; 3 uses
+  %i.ez = zext i8 %i.ey to i64                    ; 2 uses
+  %i.fa = add nuw nsw i64 %i.ez, 1
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.ex, ptr noundef nonnull align 1 dereferenceable(1) %i.c, i64 %i.fa, i1 false), !noalias !910
   %i.fb = add i8 %i.ey, -16
   %i.fc = icmp ult i8 %i.fb, 5
@@ -654,15 +630,11 @@ _ZN5boost6detail9test_implEPKcS2_iS2_b.exit34:    ; preds = %_ZN5boost14static_s
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #32
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #32, !noalias !911
   %i.gb = getelementptr inbounds nuw i8, ptr %0, i64 1 ; 10 uses
-  %i.gc = load i8, ptr %7, align 1, !tbaa !130, !noalias !911 ; 4 uses
-  %i.gd = zext i8 %i.gc to i64                    ; 4 uses
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(21) %i.gb, i8 0, i64 21, i1 false), !noalias !911
+  %i.gc = load i8, ptr %7, align 1, !tbaa !130, !noalias !911 ; 3 uses
+  %i.gd = zext i8 %i.gc to i64                    ; 3 uses
   store i8 %i.gc, ptr %0, align 1, !tbaa !86, !noalias !911
-  %i.ge = add nuw nsw i64 %i.gd, 1                ; 3 uses
-  %39 = icmp ugt i8 %i.gc, 19
-  %40 = sub nsw i64 20, %i.gd
-  %41 = select i1 %39, i64 0, i64 %40
-  %42 = getelementptr i8, ptr %i.gb, i64 %i.ge
-  call void @llvm.memset.p0.i64(ptr align 1 %42, i8 0, i64 %41, i1 false)
+  %i.ge = add nuw nsw i64 %i.gd, 1                ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.gb, ptr noundef nonnull align 1 dereferenceable(1) %i.g, i64 %i.ge, i1 false), !noalias !911
   %i.gf = call noundef i64 @strlen(ptr noundef nonnull align 1 dereferenceable(10) %i.a) #32, !noalias !911 ; 7 uses
   %i.gg = ptrtoint ptr %i.a to i64

@@ -205,7 +205,7 @@ bb.a:
   %i.e = alloca [24 x i8], align 8                ; 6 uses
   %i.f = alloca [24 x i8], align 8                ; 6 uses
   %i.g = alloca [24 x i8], align 8                ; 6 uses
-  %i.h = alloca [15 x i8], align 8                ; 8 uses
+  %i.h = alloca [15 x i8], align 8                ; 5 uses
   %.sroa.0.i = alloca i32, align 4                ; 14 uses
   %i.i = alloca [24 x i8], align 8                ; 7 uses
   %i.j = alloca [24 x i8], align 8                ; 7 uses
@@ -302,10 +302,6 @@ bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !15932)
   %i.cr = load i64, ptr %i.ck, align 8, !range !35, !alias.scope !15932, !noundef !34
   %i.cs = trunc nuw i64 %i.cr to i1
-  %.sroa.0.05.i.i.sroa.gep = getelementptr inbounds nuw i8, ptr %i.h, i64 1
-  %.sroa.0.05.i.i.sroa.gep385 = getelementptr inbounds nuw i8, ptr %i.h, i64 2
-  %.sroa.0.05.i.i.sroa.gep386 = getelementptr inbounds nuw i8, ptr %i.h, i64 3
-  %.sroa.0.05.i.i.sroa.gep387 = getelementptr inbounds nuw i8, ptr %i.h, i64 4
   br i1 %i.cs, label %bb.b, label %_RNvXs7_NtCsdaEETE4DqmE_13typst_library4diagINtNtCs3oUPovFnLWP_4core6result6ResultuNtNtCsakL8LGkl72C_4ecow6string9EcoStringEINtB5_2AtuE2atCs5cbCQMMIObr_10typst_eval.exit.thread
 
 _RNvXs7_NtCsdaEETE4DqmE_13typst_library4diagINtNtCs3oUPovFnLWP_4core6result6ResultuNtNtCsakL8LGkl72C_4ecow6string9EcoStringEINtB5_2AtuE2atCs5cbCQMMIObr_10typst_eval.exit.thread: ; preds = %bb.a
@@ -708,10 +704,8 @@ bb.ew:                                            ; preds = %bb.eu
   br label %bb.ex
 
 bb.ex:                                            ; preds = %bb.ew, %bb.ev, %bb.et, %bb.es
-  %.sroa.0.05.i.i.sroa.phi = phi ptr [ %.sroa.0.05.i.i.sroa.gep, %bb.es ], [ %.sroa.0.05.i.i.sroa.gep385, %bb.et ], [ %.sroa.0.05.i.i.sroa.gep386, %bb.ev ], [ %.sroa.0.05.i.i.sroa.gep387, %bb.ew ]
-  %.sroa.0.05.i.i = phi i64 [ 1, %bb.es ], [ 2, %bb.et ], [ 3, %bb.ev ], [ 4, %bb.ew ] ; 3 uses
-  %3 = xor i64 %.sroa.0.05.i.i, 15
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %.sroa.0.05.i.i.sroa.phi, i8 0, i64 %3, i1 false), !noalias !15992
+  %.sroa.0.05.i.i = phi i64 [ 1, %bb.es ], [ 2, %bb.et ], [ 3, %bb.ev ], [ 4, %bb.ew ] ; 2 uses
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(15) %i.h, i8 0, i64 15, i1 false), !noalias !15992
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %i.h, ptr noundef nonnull readonly align 4 dereferenceable(1) %.sroa.0.i, i64 range(i64 0, -9223372036854775808) %.sroa.0.05.i.i, i1 false), !noalias !15992
   %i.qm = trunc nuw nsw i64 %.sroa.0.05.i.i to i8
   %i.qn = or disjoint i8 %i.qm, -128
