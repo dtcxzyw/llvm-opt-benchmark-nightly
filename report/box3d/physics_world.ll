@@ -205,7 +205,7 @@ bb.y:                                             ; preds = %bb.x
   %i.vc = load i32, ptr %i.cs, align 4, !tbaa !190
   %i.vd = and i32 %i.vc, 4194304
   %.not299 = icmp eq i32 %i.vd, 0
-  br i1 %.not299, label %.thread524, label %bb.z
+  br i1 %.not299, label %.thread526thread-pre-split, label %bb.z
 
 bb.z:                                             ; preds = %bb.y
   %i.ve = getelementptr inbounds nuw i8, ptr %i.av, i64 4
@@ -218,19 +218,19 @@ bb.z:                                             ; preds = %bb.y
   %i.vl = load i32, ptr %i.vk, align 8, !tbaa !250
   %i.vm = sext i32 %i.vl to i64
   %i.vn = getelementptr inbounds [12 x i8], ptr %i.vj, i64 %i.vm
-  %i.vo = load i32, ptr %i.ut, align 8, !tbaa !272
+  %i.vo = load i32, ptr %i.ut, align 8, !tbaa !272 ; 2 uses
   %i.vp = trunc i32 %i.vo to i16
   %i.vq = getelementptr inbounds nuw i8, ptr %i.vn, i64 8
   store i16 %i.vp, ptr %i.vq, align 4, !tbaa !652
-  br label %.thread524
+  br label %bb.ab
 
 bb.aa:                                            ; preds = %bb.x
   %or.cond305 = and i1 %.not300, %i.us
   br i1 %or.cond305, label %.sink.split, label %.thread524
 
-.thread524:                                       ; preds = %bb.y, %bb.z, %bb.aa
+.thread524:                                       ; preds = %bb.aa
   %brmerge306 = or i1 %.not300, %i.us
-  br i1 %brmerge306, label %bb.ab, label %.sink.split
+  br i1 %brmerge306, label %.thread526thread-pre-split, label %.sink.split
 
 .sink.split:                                      ; preds = %.thread524, %bb.aa
   %.sink597 = phi i32 [ 262144, %bb.aa ], [ 524288, %.thread524 ]
@@ -247,10 +247,14 @@ bb.aa:                                            ; preds = %bb.x
   %i.vz = load i64, ptr %i.vy, align 8, !tbaa !245
   %i.wa = or i64 %i.vz, %i.vw
   store i64 %i.wa, ptr %i.vy, align 8, !tbaa !245
+  br label %.thread526thread-pre-split
+
+.thread526thread-pre-split:                       ; preds = %.sink.split, %.thread524, %bb.y
+  %.pr = load i32, ptr %i.ut, align 8, !tbaa !272
   br label %bb.ab
 
-bb.ab:                                            ; preds = %.sink.split, %.thread524
-  %6 = load i32, ptr %i.ut, align 8, !tbaa !272   ; 2 uses
+bb.ab:                                            ; preds = %.thread526thread-pre-split, %bb.z
+  %6 = phi i32 [ %.pr, %.thread526thread-pre-split ], [ %i.vo, %bb.z ] ; 2 uses
   %i.wb = icmp sgt i32 %6, 0
   br i1 %i.wb, label %.lr.ph551, label %.loopexit
 

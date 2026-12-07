@@ -204,7 +204,7 @@ bb.aj:                                            ; preds = %bb.ai
   %i.dc = getelementptr inbounds nuw i8, ptr %i.g, i64 16
   %i.dd = load ptr, ptr %i.dc, align 8, !nonnull !6, !noundef !6
   %i.de = getelementptr inbounds nuw i8, ptr %i.g, i64 24
-  %i.df = load i64, ptr %i.de, align 8, !noundef !6 ; 2 uses
+  %i.df = load i64, ptr %i.de, align 8, !noundef !6 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
   %i.dg = invoke { ptr, i64 } @_RNvMs_Cs2vT3jxLudSK_3urlNtB4_3Url4path(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(88) %2)
@@ -607,11 +607,15 @@ bb.bv:                                            ; preds = %bb.bn
   %i.jh = icmp eq i64 %i.jf, 0                    ; 2 uses
   %i.ji = icmp eq i64 %i.df, %i.dp
   %or.cond = and i1 %i.ji, %i.jh
-  br i1 %or.cond, label %bb.bx, label %bb.bw
+  br i1 %or.cond, label %bb.bx, label %3
 
-bb.bw:                                            ; preds = %bb.bx, %.thread459
-  %i.jj = icmp eq i64 %i.dp, 0
-  br i1 %i.jj, label %bb.bz, label %bb.ca
+3:                                                ; preds = %.thread459
+  %4 = icmp eq i64 %i.dp, 0
+  br i1 %4, label %bb.bz, label %bb.ca
+
+bb.bw:                                            ; preds = %bb.bx
+  %i.jj = icmp eq i64 %i.df, 0
+  br i1 %i.jj, label %bb.bz, label %bb.cc
 
 bb.bx:                                            ; preds = %.thread459
   %bcmp90 = call i32 @bcmp(ptr nonnull %i.dd, ptr nonnull %i.dn, i64 %i.df)
@@ -627,7 +631,7 @@ bb.by:                                            ; preds = %.sink.split, %bb.bx
   %i.jk = invoke { ptr, i64 } @_RNvMs_Cs2vT3jxLudSK_3urlNtB4_3Url5query(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(88) %2)
           to label %bb.cd unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split.us.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
-bb.bz:                                            ; preds = %bb.bw
+bb.bz:                                            ; preds = %bb.bw, %3
   invoke void @_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE7reserveCs2vT3jxLudSK_3url(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.h, i64 noundef 1)
           to label %_RNvMNtCsbSS6DM8SDEO_5alloc6stringNtB2_6String4push.exit160 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split.us.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -638,7 +642,7 @@ _RNvMNtCsbSS6DM8SDEO_5alloc6stringNtB2_6String4push.exit160: ; preds = %bb.bz
   %i.jn = add nuw i64 %i.jf, 1
   br label %.sink.split
 
-bb.ca:                                            ; preds = %bb.bw
+bb.ca:                                            ; preds = %3
   br i1 %i.jh, label %bb.cc, label %bb.cb
 
 bb.cb:                                            ; preds = %bb.ca
@@ -653,7 +657,7 @@ _RNvMNtCsbSS6DM8SDEO_5alloc6stringNtB2_6String4push.exit162: ; preds = %bb.cb
   store i64 %i.jq, ptr %.sroa.528.0..sroa_idx, align 8, !alias.scope !480
   br label %bb.cc
 
-bb.cc:                                            ; preds = %_RNvMNtCsbSS6DM8SDEO_5alloc6stringNtB2_6String4push.exit162, %bb.ca
+bb.cc:                                            ; preds = %bb.bw, %_RNvMNtCsbSS6DM8SDEO_5alloc6stringNtB2_6String4push.exit162, %bb.ca
   invoke void @_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE7reserveCs2vT3jxLudSK_3url(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.h, i64 noundef %i.dp)
           to label %_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE15append_elementsCs2vT3jxLudSK_3url.exit165 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split.us.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 

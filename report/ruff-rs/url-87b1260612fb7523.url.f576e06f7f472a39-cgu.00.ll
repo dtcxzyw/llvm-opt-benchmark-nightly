@@ -204,7 +204,7 @@ bb.an:                                            ; preds = %bb.am
   %i.da = getelementptr inbounds nuw i8, ptr %i.g, i64 16
   %i.db = load ptr, ptr %i.da, align 8, !nonnull !5, !noundef !5
   %i.dc = getelementptr inbounds nuw i8, ptr %i.g, i64 24
-  %i.dd = load i64, ptr %i.dc, align 8, !noundef !5 ; 2 uses
+  %i.dd = load i64, ptr %i.dc, align 8, !noundef !5 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
   %i.de = invoke { ptr, i64 } @_RNvMs_Csl4BgoAJVhPh_3urlNtB4_3Url4path(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(88) %2)
@@ -607,16 +607,20 @@ bb.bz:                                            ; preds = %bb.bq
   %i.ix = icmp eq i64 %i.iv, 0                    ; 2 uses
   %i.iy = icmp eq i64 %i.dd, %i.dn
   %or.cond = and i1 %i.iy, %i.ix
-  br i1 %or.cond, label %bb.ca, label %bb.cb
+  br i1 %or.cond, label %bb.ca, label %3
 
 bb.ca:                                            ; preds = %.thread471
   %bcmp97 = call i32 @bcmp(ptr nonnull %i.db, ptr nonnull %i.dl, i64 %i.dd)
   %.not98 = icmp eq i32 %bcmp97, 0
   br i1 %.not98, label %bb.cc, label %bb.cb
 
-bb.cb:                                            ; preds = %.thread471, %bb.ca
-  %i.iz = icmp eq i64 %i.dn, 0
-  br i1 %i.iz, label %bb.cd, label %bb.ce
+3:                                                ; preds = %.thread471
+  %4 = icmp eq i64 %i.dn, 0
+  br i1 %4, label %bb.cd, label %bb.ce
+
+bb.cb:                                            ; preds = %bb.ca
+  %i.iz = icmp eq i64 %i.dd, 0
+  br i1 %i.iz, label %bb.cd, label %bb.cg
 
 .sink.split:                                      ; preds = %_RNvMNtCscdodAO9FK5_5alloc6stringNtB2_6String4push.exit, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VechE15append_elementsCsl4BgoAJVhPh_3url.exit
   %.sink = phi i64 [ %i.jl, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VechE15append_elementsCsl4BgoAJVhPh_3url.exit ], [ %i.jd, %_RNvMNtCscdodAO9FK5_5alloc6stringNtB2_6String4push.exit ]
@@ -627,7 +631,7 @@ bb.cc:                                            ; preds = %.sink.split, %bb.ca
   %i.ja = invoke { ptr, i64 } @_RNvMs_Csl4BgoAJVhPh_3urlNtB4_3Url5query(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(88) %2)
           to label %bb.ch unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split.us.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
-bb.cd:                                            ; preds = %bb.cb
+bb.cd:                                            ; preds = %bb.cb, %3
   invoke void @_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VechE7reserveCsl4BgoAJVhPh_3url(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.h, i64 noundef 1)
           to label %_RNvMNtCscdodAO9FK5_5alloc6stringNtB2_6String4push.exit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split.us.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -638,7 +642,7 @@ _RNvMNtCscdodAO9FK5_5alloc6stringNtB2_6String4push.exit: ; preds = %bb.cd
   %i.jd = add nuw i64 %i.iv, 1
   br label %.sink.split
 
-bb.ce:                                            ; preds = %bb.cb
+bb.ce:                                            ; preds = %3
   br i1 %i.ix, label %bb.cg, label %bb.cf
 
 bb.cf:                                            ; preds = %bb.ce
@@ -653,7 +657,7 @@ _RNvMNtCscdodAO9FK5_5alloc6stringNtB2_6String4push.exit169: ; preds = %bb.cf
   store i64 %i.jg, ptr %.sroa.528.0..sroa_idx, align 8, !alias.scope !467
   br label %bb.cg
 
-bb.cg:                                            ; preds = %_RNvMNtCscdodAO9FK5_5alloc6stringNtB2_6String4push.exit169, %bb.ce
+bb.cg:                                            ; preds = %bb.cb, %_RNvMNtCscdodAO9FK5_5alloc6stringNtB2_6String4push.exit169, %bb.ce
   invoke void @_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VechE7reserveCsl4BgoAJVhPh_3url(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.h, i64 noundef %i.dn)
           to label %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VechE15append_elementsCsl4BgoAJVhPh_3url.exit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split.us.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 

@@ -205,7 +205,7 @@ bb.eo:                                            ; preds = %bb.en
   %i.agz = fcmp reassoc nsz arcp contract afn ogt float %i.afv, %i.afj
   %i.aha = select reassoc nsz arcp contract afn i1 %i.agz, float %i.afv, float %i.afj ; 3 uses
   %i.ahb = fcmp reassoc nsz arcp contract afn ogt float %i.aha, f0x3C23D70A
-  br i1 %i.ahb, label %bb.ep, label %bb.eq
+  br i1 %i.ahb, label %bb.ep, label %bb.er
 
 bb.ep:                                            ; preds = %bb.eo
   %i.ahc = fcmp reassoc nsz arcp contract afn olt float %i.afv, %i.afj
@@ -214,13 +214,14 @@ bb.ep:                                            ; preds = %bb.eo
   %i.ahf = fcmp reassoc nsz arcp contract afn ogt float %i.aha, %i.ahe
   %i.ahg = fdiv reassoc nsz arcp contract afn float %i.aha, %i.ahd
   %spec.select329.us.i.i.i = select nsz i1 %i.ahf, float %i.ahg, float %.4.us.i173.i.i
-  br label %bb.eq
+  br label %bb.er
 
-bb.eq:                                            ; preds = %bb.ep, %bb.eo, %bb.en, %bb.ej, %.thread338.us.i.i.i
-  %.8.us.i.i.i = phi nsz float [ %.1355.us.i.i.i, %.thread338.us.i.i.i ], [ %.1355.us.i.i.i, %bb.ej ], [ %.4.us.i173.i.i, %bb.en ], [ %spec.select329.us.i.i.i, %bb.ep ], [ %.4.us.i173.i.i, %bb.eo ] ; 6 uses
+bb.eq:                                            ; preds = %bb.en, %bb.ej, %.thread338.us.i.i.i
+  %.8.us.i.i.i = phi nsz float [ %.1355.us.i.i.i, %.thread338.us.i.i.i ], [ %.1355.us.i.i.i, %bb.ej ], [ %.4.us.i173.i.i, %bb.en ] ; 2 uses
   br i1 %i.afu, label %bb.ff, label %bb.er
 
-bb.er:                                            ; preds = %bb.eq
+bb.er:                                            ; preds = %bb.eq, %bb.ep, %bb.eo
+  %.8343.us.i.i.i = phi float [ %.8.us.i.i.i, %bb.eq ], [ %.4.us.i173.i.i, %bb.eo ], [ %spec.select329.us.i.i.i, %bb.ep ] ; 5 uses
   %i.ahh = fcmp reassoc nsz arcp contract afn ogt float %i.afs, 5.000000e-03
   br i1 %i.ahh, label %bb.es, label %bb.ey
 
@@ -237,14 +238,14 @@ bb.et:                                            ; preds = %bb.es
 bb.eu:                                            ; preds = %bb.et
   %i.ahm = fcmp reassoc nsz arcp contract afn olt float %i.afj, %i.afs
   %i.ahn = select reassoc nsz arcp contract afn i1 %i.ahm, float %i.afj, float %i.afs ; 2 uses
-  %i.aho = fmul reassoc nsz arcp contract afn float %.8.us.i.i.i, %i.ahn
+  %i.aho = fmul reassoc nsz arcp contract afn float %.8343.us.i.i.i, %i.ahn
   %i.ahp = fcmp reassoc nsz arcp contract afn ogt float %i.ahk, %i.aho
   %i.ahq = fdiv reassoc nsz arcp contract afn float %i.ahk, %i.ahn
-  %spec.select330.us.i.i.i = select nsz i1 %i.ahp, float %i.ahq, float %.8.us.i.i.i
+  %spec.select330.us.i.i.i = select nsz i1 %i.ahp, float %i.ahq, float %.8343.us.i.i.i
   br label %bb.ev
 
 bb.ev:                                            ; preds = %bb.eu, %bb.et, %bb.es
-  %.11.us.i.i.i = phi nsz float [ %.8.us.i.i.i, %bb.es ], [ %spec.select330.us.i.i.i, %bb.eu ], [ %.8.us.i.i.i, %bb.et ] ; 4 uses
+  %.11.us.i.i.i = phi nsz float [ %.8343.us.i.i.i, %bb.es ], [ %spec.select330.us.i.i.i, %bb.eu ], [ %.8343.us.i.i.i, %bb.et ] ; 4 uses
   %i.ahr = getelementptr [4 x i8], ptr %i.afg, i64 %i.aey
   %i.ahs = getelementptr i8, ptr %i.ahr, i64 12
   %i.aht = load float, ptr %i.ahs, align 4, !tbaa !12 ; 7 uses
@@ -278,7 +279,7 @@ bb.ex:                                            ; preds = %bb.ew
   br label %bb.ey
 
 bb.ey:                                            ; preds = %bb.ex, %bb.ew, %bb.ev, %bb.er
-  %.15.us.i.i.i = phi nsz float [ %.8.us.i.i.i, %bb.er ], [ %.11.us.i.i.i, %bb.ev ], [ %spec.select333.us.i.i.i, %bb.ex ], [ %.11.us.i.i.i, %bb.ew ] ; 5 uses
+  %.15.us.i.i.i = phi nsz float [ %.8343.us.i.i.i, %bb.er ], [ %.11.us.i.i.i, %bb.ev ], [ %spec.select333.us.i.i.i, %bb.ex ], [ %.11.us.i.i.i, %bb.ew ] ; 5 uses
   %i.ail = fcmp reassoc nsz arcp contract afn ogt float %i.afp, 5.000000e-03
   br i1 %i.ail, label %bb.ez, label %bb.ff
 

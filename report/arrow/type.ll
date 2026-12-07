@@ -205,18 +205,17 @@ bb.hd:                                            ; preds = %_ZN5arrow19is_base_
 
 .thread.i:                                        ; preds = %bb.hd, %_ZN5arrow19is_base_binary_likeENS_4Type4typeE.exit33.i, %bb.gy
   %i.uw = phi ptr [ %i.ty, %_ZN5arrow19is_base_binary_likeENS_4Type4typeE.exit33.i ], [ %i.ty, %bb.gy ], [ %i.uc, %bb.hd ] ; 2 uses
-  %i.ux = phi i32 [ %i.ue, %_ZN5arrow19is_base_binary_likeENS_4Type4typeE.exit33.i ], [ %i.ue, %bb.gy ], [ %.pre14.i, %bb.hd ] ; 5 uses
-  switch i32 %i.ux, label %.thread11.i [
+  %i.ux = phi i32 [ %i.ue, %_ZN5arrow19is_base_binary_likeENS_4Type4typeE.exit33.i ], [ %i.ue, %bb.gy ], [ %.pre14.i, %bb.hd ] ; 8 uses
+  %switch.selectcmp.case2.i.i = icmp eq i32 %i.ux, 34
+  switch i32 %i.ux, label %bb.hf [
     i32 34, label %bb.he
     i32 13, label %bb.he
-    i32 35, label %bb.hg
-    i32 14, label %bb.hg
   ]
 
 bb.he:                                            ; preds = %.thread.i, %.thread.i
   %i.uy = getelementptr inbounds nuw i8, ptr %i.uw, i64 40
-  %i.uz = load i32, ptr %i.uy, align 8, !tbaa !908, !noalias !2055 ; 3 uses
-  switch i32 %i.uz, label %bb.hf [
+  %i.uz = load i32, ptr %i.uy, align 8, !tbaa !908, !noalias !2055 ; 4 uses
+  switch i32 %i.uz, label %69 [
     i32 35, label %_ZNSt12__shared_ptrIN5arrow8DataTypeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit46.i
     i32 14, label %_ZNSt12__shared_ptrIN5arrow8DataTypeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit46.i
   ]
@@ -234,17 +233,26 @@ _ZNSt12__shared_ptrIN5arrow8DataTypeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit46.i
   call void @llvm.lifetime.end.p0(ptr nonnull %42) #38, !noalias !2055
   br label %_ZN5arrow12_GLOBAL__N_121MaybeMergeBinaryTypesERSt10shared_ptrINS_8DataTypeEES4_RKNS_5Field12MergeOptionsE.exitthread-pre-split
 
-bb.hf:                                            ; preds = %bb.he
-  switch i32 %i.ux, label %.thread11.i [
-    i32 34, label %bb.hi
+69:                                               ; preds = %bb.he
+  switch i32 %i.ux, label %bb.hi [
     i32 14, label %bb.hg
     i32 13, label %bb.hh
   ]
 
-bb.hg:                                            ; preds = %bb.hf, %.thread.i, %.thread.i
+bb.hf:                                            ; preds = %.thread.i
+  %switch.selectcmp.case1.i479.i = icmp eq i32 %i.ux, 14 ; 2 uses
+  %switch.selectcmp.case2.i4810.i = icmp eq i32 %i.ux, 35 ; 2 uses
+  switch i32 %i.ux, label %.thread11.i [
+    i32 35, label %bb.hg
+    i32 14, label %bb.hg
+  ]
+
+bb.hg:                                            ; preds = %bb.hf, %bb.hf, %69
+  %switch.selectcmp.case2.i4817.i = phi i1 [ %switch.selectcmp.case2.i4810.i, %bb.hf ], [ false, %69 ], [ %switch.selectcmp.case2.i4810.i, %bb.hf ]
+  %switch.selectcmp.case1.i4714.i = phi i1 [ %switch.selectcmp.case1.i479.i, %bb.hf ], [ true, %69 ], [ %switch.selectcmp.case1.i479.i, %bb.hf ]
   %i.vc = getelementptr inbounds nuw i8, ptr %i.uw, i64 40
-  %i.vd = load i32, ptr %i.vc, align 8, !tbaa !908, !noalias !2055 ; 3 uses
-  switch i32 %i.vd, label %.thread7.i [
+  %i.vd = load i32, ptr %i.vc, align 8, !tbaa !908, !noalias !2055 ; 2 uses
+  switch i32 %i.vd, label %bb.hn [
     i32 34, label %_ZNSt12__shared_ptrIN5arrow8DataTypeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit57.i
     i32 13, label %_ZNSt12__shared_ptrIN5arrow8DataTypeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit57.i
   ]
@@ -262,19 +270,14 @@ _ZNSt12__shared_ptrIN5arrow8DataTypeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit57.i
   call void @llvm.lifetime.end.p0(ptr nonnull %43) #38, !noalias !2055
   br label %_ZN5arrow12_GLOBAL__N_121MaybeMergeBinaryTypesERSt10shared_ptrINS_8DataTypeEES4_RKNS_5Field12MergeOptionsE.exitthread-pre-split
 
-bb.hh:                                            ; preds = %bb.hf
+bb.hh:                                            ; preds = %69
   %i.vg = icmp eq i32 %i.uz, 34
   br i1 %i.vg, label %bb.hj, label %.thread11.i
 
-.thread7.i:                                       ; preds = %bb.hg
-  switch i32 %i.ux, label %.thread11.i [
-    i32 35, label %bb.hn
-    i32 14, label %69
-  ]
-
-bb.hi:                                            ; preds = %bb.hf
+bb.hi:                                            ; preds = %69
   %i.vh = icmp eq i32 %i.uz, 13
-  br i1 %i.vh, label %bb.hj, label %.thread11.i
+  %or.cond.i52 = and i1 %switch.selectcmp.case2.i.i, %i.vh
+  br i1 %or.cond.i52, label %bb.hj, label %bb.hn
 
 bb.hj:                                            ; preds = %bb.hi, %bb.hh
   %i.vi = invoke noundef nonnull align 8 dereferenceable(16) ptr @_ZN5arrow10large_utf8Ev()
@@ -305,15 +308,18 @@ bb.hm:                                            ; preds = %bb.hk
   %i.vq = atomicrmw volatile add ptr %i.vm, i32 1 acq_rel, align 4, !noalias !2055 ; 0 uses
   br label %_ZN5arrow12_GLOBAL__N_121MaybeMergeBinaryTypesERSt10shared_ptrINS_8DataTypeEES4_RKNS_5Field12MergeOptionsE.exitthread-pre-split
 
-69:                                               ; preds = %.thread7.i
-  %70 = icmp eq i32 %i.vd, 35
-  br i1 %70, label %bb.ho, label %.thread11.i
+bb.hn:                                            ; preds = %bb.hg, %bb.hi
+  %switch.selectcmp.case1.i4712.i194 = phi i1 [ false, %bb.hi ], [ %switch.selectcmp.case1.i4714.i, %bb.hg ]
+  %switch.selectcmp.case2.i4815.i193 = phi i1 [ false, %bb.hi ], [ %switch.selectcmp.case2.i4817.i, %bb.hg ]
+  %70 = phi i32 [ %i.uz, %bb.hi ], [ %i.vd, %bb.hg ] ; 2 uses
+  %71 = icmp eq i32 %70, 35
+  %or.cond40.i = and i1 %switch.selectcmp.case1.i4712.i194, %71
+  %i.vr = icmp eq i32 %70, 14
+  %or.cond41.i = and i1 %switch.selectcmp.case2.i4815.i193, %i.vr
+  %or.cond45.i = or i1 %or.cond40.i, %or.cond41.i
+  br i1 %or.cond45.i, label %bb.ho, label %.thread11.i
 
-bb.hn:                                            ; preds = %.thread7.i
-  %i.vr = icmp eq i32 %i.vd, 14
-  br i1 %i.vr, label %bb.ho, label %.thread11.i
-
-bb.ho:                                            ; preds = %bb.hn, %69
+bb.ho:                                            ; preds = %bb.hn
   %i.vs = invoke noundef nonnull align 8 dereferenceable(16) ptr @_ZN5arrow12large_binaryEv()
           to label %.noexc61 unwind label %bb.ht, !noalias !2055 ; 0 uses
 
@@ -342,7 +348,7 @@ bb.hr:                                            ; preds = %bb.hp
   %i.wa = atomicrmw volatile add ptr %i.vw, i32 1 acq_rel, align 4, !noalias !2055 ; 0 uses
   br label %_ZN5arrow12_GLOBAL__N_121MaybeMergeBinaryTypesERSt10shared_ptrINS_8DataTypeEES4_RKNS_5Field12MergeOptionsE.exitthread-pre-split
 
-.thread11.i:                                      ; preds = %bb.gz, %bb.hn, %69, %bb.hi, %.thread7.i, %bb.hh, %bb.hf, %.thread.i, %bb.gw
+.thread11.i:                                      ; preds = %bb.gz, %bb.hn, %bb.hh, %bb.hf, %bb.gw
   store i64 0, ptr %66, align 8
   br label %bb.hu
 

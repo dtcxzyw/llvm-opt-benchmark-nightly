@@ -205,7 +205,7 @@ _ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit356.preheader.i: ; preds = %_ZL13gmx_snew
   %i.bic = getelementptr inbounds nuw i8, ptr %i.m, i64 8 ; 13 uses
   %i.bid = getelementptr inbounds nuw i8, ptr %i.m, i64 16 ; 11 uses
   %not..i = xor i1 %i.beo, true                   ; 2 uses
-  %i.bie = fpext float %i.bia to double           ; 4 uses
+  %i.bie = fpext float %i.bia to double           ; 5 uses
   %i.bif = fcmp ole float %i.bhv, 0.000000e+00    ; 6 uses
   %i.big = getelementptr inbounds nuw i8, ptr %i.o, i64 8 ; 3 uses
   %i.bih = getelementptr inbounds nuw i8, ptr %i.o, i64 16 ; 3 uses
@@ -608,7 +608,7 @@ bb.fe:                                            ; preds = %bb.fd, %._crit_edge
   %i.bsd = load double, ptr %i.m, align 16        ; 2 uses
   %i.bse = fcmp uge double %i.bsd, 0.000000e+00
   %or.cond.i313 = select i1 %not..i, i1 %i.bse, i1 false
-  %i.bsf = load double, ptr %i.bid, align 16      ; 2 uses
+  %i.bsf = load double, ptr %i.bid, align 16      ; 3 uses
   %i.bsg = fcmp uge double %i.bsf, 0.000000e+00
   %or.cond7.i = select i1 %or.cond.i313, i1 %i.bsg, i1 false
   %i.bsh = load double, ptr %i.bic, align 8       ; 4 uses
@@ -616,17 +616,20 @@ bb.fe:                                            ; preds = %bb.fd, %._crit_edge
   %i.bsj = fcmp ule double %i.bsh, 1.000000e+00
   %or.cond12.i = or i1 %i.bsj, %i.beq
   %i.bsk = and i1 %i.bsi, %or.cond12.i
-  %or.cond336.i = select i1 %or.cond7.i, i1 %i.bsk, i1 false
-  %25 = fcmp ule double %i.bsf, %i.bie            ; 2 uses
-  %or.cond470.not.i = select i1 %or.cond336.i, i1 %25, i1 false
-  br i1 %or.cond470.not.i, label %bb.fw, label %bb.ff
+  %or.cond470.not.i = select i1 %or.cond7.i, i1 %i.bsk, i1 false
+  br i1 %or.cond470.not.i, label %25, label %bb.ff
+
+25:                                               ; preds = %bb.fe
+  %26 = fcmp ogt double %i.bsf, %i.bie
+  br i1 %26, label %bb.fg, label %bb.fw
 
 bb.ff:                                            ; preds = %bb.fe
   br i1 %i.beo, label %bb.fo, label %bb.fg
 
-bb.fg:                                            ; preds = %bb.ff
+bb.fg:                                            ; preds = %bb.ff, %25
+  %27 = fcmp ogt double %i.bsf, %i.bie
   %i.bsl = load ptr, ptr @stdout, align 8, !tbaa !156 ; 2 uses
-  br i1 %25, label %bb.fi, label %bb.fh
+  br i1 %27, label %bb.fh, label %bb.fi
 
 bb.fh:                                            ; preds = %bb.fg
   %i.bsm = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.bsl, ptr noundef nonnull @.str.216, double noundef %i.bie) #22 ; 0 uses
@@ -768,8 +771,8 @@ bb.fv:                                            ; preds = %bb.fu
   %.pre548.pre.i = load double, ptr %i.bic, align 8, !tbaa !34
   br label %bb.fw
 
-bb.fw:                                            ; preds = %._crit_edge552.i, %bb.fo, %bb.fe
-  %.pre548.i.a = phi double [ %.pre548.pre.i, %._crit_edge552.i ], [ %i.bsh, %bb.fe ], [ %i.btn, %bb.fo ] ; 4 uses
+bb.fw:                                            ; preds = %._crit_edge552.i, %bb.fo, %25
+  %.pre548.i.a = phi double [ %.pre548.pre.i, %._crit_edge552.i ], [ %i.btn, %bb.fo ], [ %i.bsh, %25 ] ; 4 uses
   %i.buw = load double, ptr %i.bmm, align 8, !tbaa !34 ; 2 uses
   %i.bux = fcmp oeq double %i.buw, 0.000000e+00
   br i1 %i.bux, label %_ZL22optimal_error_estimatedPKdf.exit362.i, label %bb.fx

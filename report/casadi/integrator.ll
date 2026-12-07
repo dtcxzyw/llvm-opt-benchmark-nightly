@@ -205,7 +205,7 @@ bb.a:
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 13 uses
   %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
-  %9 = alloca %"struct.casadi::SpForwardMem", align 8 ; 10 uses
+  %9 = alloca %"struct.casadi::SpForwardMem", align 8 ; 11 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.c = load i8, ptr %i.b, align 8, !tbaa !212, !range !210, !noundef !211
   %i.d = trunc nuw i8 %i.c to i1
@@ -428,7 +428,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit233: ; preds = %bb
 bb.l:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit224, %bb.a
   %i.bu = load ptr, ptr %1, align 8, !tbaa !246   ; 2 uses
   %i.bv = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.bw = load ptr, ptr %i.bv, align 8, !tbaa !246 ; 4 uses
+  %i.bw = load ptr, ptr %i.bv, align 8, !tbaa !246 ; 5 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.by = load ptr, ptr %i.bx, align 8, !tbaa !246 ; 2 uses
   %i.bz = getelementptr inbounds nuw i8, ptr %1, i64 32
@@ -452,18 +452,18 @@ bb.l:                                             ; preds = %_ZNSt7__cxx1112basi
   %i.cr = getelementptr inbounds nuw i8, ptr %0, i64 184
   %i.cs = load i64, ptr %i.cr, align 8, !tbaa !268
   %i.ct = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %i.cs
-  %i.cu = getelementptr inbounds nuw i8, ptr %0, i64 1616 ; 13 uses
+  %i.cu = getelementptr inbounds nuw i8, ptr %0, i64 1616 ; 14 uses
   %i.cv = load i64, ptr %i.cu, align 8, !tbaa !189 ; 5 uses
-  %i.cw = getelementptr [8 x i8], ptr %4, i64 %i.cv ; 12 uses
+  %i.cw = getelementptr [8 x i8], ptr %4, i64 %i.cv ; 13 uses
   %i.cx = getelementptr inbounds nuw i8, ptr %0, i64 1664 ; 10 uses
   %i.cy = load i64, ptr %i.cx, align 8, !tbaa !214 ; 2 uses
-  %i.cz = getelementptr [8 x i8], ptr %i.cw, i64 %i.cy ; 3 uses
+  %i.cz = getelementptr [8 x i8], ptr %i.cw, i64 %i.cy ; 4 uses
   %i.da = getelementptr inbounds nuw i8, ptr %0, i64 1672 ; 3 uses
   %i.db = load i64, ptr %i.da, align 8, !tbaa !215
-  %i.dc = getelementptr [8 x i8], ptr %i.cz, i64 %i.db ; 3 uses
+  %i.dc = getelementptr [8 x i8], ptr %i.cz, i64 %i.db ; 4 uses
   %i.dd = getelementptr inbounds nuw i8, ptr %0, i64 1680 ; 5 uses
   %i.de = load i64, ptr %i.dd, align 8, !tbaa !218
-  %i.df = getelementptr [8 x i8], ptr %i.dc, i64 %i.de ; 18 uses
+  %i.df = getelementptr [8 x i8], ptr %i.dc, i64 %i.de ; 20 uses
   %i.dg = getelementptr inbounds nuw i8, ptr %0, i64 1624 ; 4 uses
   %i.dh = load i64, ptr %i.dg, align 8, !tbaa !194
   %i.di = getelementptr [8 x i8], ptr %i.df, i64 %i.cv
@@ -815,7 +815,7 @@ bb.aw:                                            ; preds = %bb.av
   br label %bb.ax
 
 bb.ax:                                            ; preds = %bb.aw, %bb.av
-  %.2165 = phi ptr [ %i.hn, %bb.aw ], [ null, %bb.av ] ; 3 uses
+  %.2165 = phi ptr [ %i.hn, %bb.aw ], [ null, %bb.av ] ; 4 uses
   %.not206 = icmp eq ptr %.1156320, null
   br i1 %.not206, label %bb.az, label %bb.ay
 
@@ -826,7 +826,7 @@ bb.ay:                                            ; preds = %bb.ax
   br label %bb.az
 
 bb.az:                                            ; preds = %bb.ay, %bb.ax
-  %.2 = phi ptr [ %i.hq, %bb.ay ], [ null, %bb.ax ] ; 3 uses
+  %.2 = phi ptr [ %i.hq, %bb.ay ], [ null, %bb.ax ] ; 4 uses
   %.not207 = icmp eq ptr %.2171317, null
   br i1 %.not207, label %bb.bb, label %bb.ba
 
@@ -837,7 +837,7 @@ bb.ba:                                            ; preds = %bb.az
   br label %bb.bb
 
 bb.bb:                                            ; preds = %bb.ba, %bb.az
-  %.3 = phi ptr [ %i.ht, %bb.ba ], [ null, %bb.az ] ; 3 uses
+  %.3 = phi ptr [ %i.ht, %bb.ba ], [ null, %bb.az ] ; 4 uses
   %.not208 = icmp eq ptr %.2168, null
   br i1 %.not208, label %.loopexit291, label %.preheader290
 
@@ -929,19 +929,26 @@ bb.bf:                                            ; preds = %_ZSt6fill_nIPyxiET_
   %i.jc = icmp sgt i64 %i.jb, 0
   %i.jd = icmp ne ptr %.2, null
   %or.cond6 = select i1 %i.jc, i1 %i.jd, i1 false
-  br i1 %or.cond6, label %bb.bg, label %.loopexit
+  br i1 %or.cond6, label %10, label %.loopexit
 
-bb.bg:                                            ; preds = %bb.bf, %_ZSt6fill_nIPyxiET_S1_T0_RKT1_.exit274
+10:                                               ; preds = %bb.bf
+  %11 = load i64, ptr %i.cu, align 8, !tbaa !189
+  %12 = getelementptr inbounds [8 x i8], ptr %i.df, i64 %11
+  %13 = call noundef i32 @_ZNK6casadi10Integrator16bquad_sp_forwardEPNS_12SpForwardMemEPKyS4_S4_S4_S4_S4_S4_PyS5_(ptr noundef nonnull align 8 dereferenceable(1984) %0, ptr noundef nonnull %9, ptr noundef %i.df, ptr noundef %12, ptr noundef %i.bw, ptr noundef %.3, ptr noundef %i.cw, ptr noundef %i.cz, ptr noundef %.2165, ptr noundef %i.dc, ptr noundef nonnull %.2)
+  %.not210 = icmp eq i32 %13, 0
+  br i1 %.not210, label %bb.bh, label %_ZSt6copy_nIPyxS0_ET1_T_T0_S1_.exit284
+
+bb.bg:                                            ; preds = %_ZSt6fill_nIPyxiET_S1_T0_RKT1_.exit274
   %i.je = load i64, ptr %i.cu, align 8, !tbaa !189
   %i.jf = getelementptr inbounds [8 x i8], ptr %i.df, i64 %i.je
   %i.jg = call noundef i32 @_ZNK6casadi10Integrator16bquad_sp_forwardEPNS_12SpForwardMemEPKyS4_S4_S4_S4_S4_S4_PyS5_(ptr noundef nonnull align 8 dereferenceable(1984) %0, ptr noundef nonnull %9, ptr noundef %i.df, ptr noundef %i.jf, ptr noundef %i.bw, ptr noundef %.3, ptr noundef %i.cw, ptr noundef %i.cz, ptr noundef %.2165, ptr noundef %i.dc, ptr noundef %.2)
   %.not210.a = icmp eq i32 %i.jg, 0
-  br i1 %.not210.a, label %bb.bh, label %_ZSt6copy_nIPyxS0_ET1_T_T0_S1_.exit284
+  br i1 %.not210.a, label %.preheader, label %_ZSt6copy_nIPyxS0_ET1_T_T0_S1_.exit284
 
-bb.bh:                                            ; preds = %bb.bg
+bb.bh:                                            ; preds = %10
   br i1 %i.gc, label %.preheader, label %.loopexit
 
-.preheader:                                       ; preds = %bb.bh
+.preheader:                                       ; preds = %bb.bg, %bb.bh
   %i.jh = load i64, ptr %i.dd, align 8, !tbaa !218
   %i.ji = icmp sgt i64 %i.jh, 0
   br i1 %i.ji, label %.lr.ph316, label %.loopexit
@@ -1005,8 +1012,8 @@ bb.bo:                                            ; preds = %bb.bm
   store i64 %i.jx, ptr %i.cm, align 8, !tbaa !209
   br label %_ZSt6copy_nIPyxS0_ET1_T_T0_S1_.exit284
 
-_ZSt6copy_nIPyxS0_ET1_T_T0_S1_.exit284:           ; preds = %bb.p, %bb.z, %.loopexit291, %bb.bg, %bb.bl, %bb.bo, %bb.bn, %.critedge, %.critedge213
-  %.2180 = phi i32 [ 0, %.critedge ], [ 0, %bb.bn ], [ 0, %.critedge213 ], [ 0, %bb.bo ], [ 1, %.loopexit291 ], [ 0, %bb.bl ], [ 1, %bb.bg ], [ 1, %bb.z ], [ 1, %bb.p ]
+_ZSt6copy_nIPyxS0_ET1_T_T0_S1_.exit284:           ; preds = %bb.p, %bb.z, %.loopexit291, %10, %bb.bg, %bb.bl, %bb.bo, %bb.bn, %.critedge, %.critedge213
+  %.2180 = phi i32 [ 0, %.critedge ], [ 0, %bb.bn ], [ 0, %.critedge213 ], [ 0, %bb.bo ], [ 1, %.loopexit291 ], [ 0, %bb.bl ], [ 1, %bb.bg ], [ 1, %10 ], [ 1, %bb.z ], [ 1, %bb.p ]
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #35
   ret i32 %.2180
 }

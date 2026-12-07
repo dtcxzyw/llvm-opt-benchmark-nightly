@@ -205,7 +205,7 @@ _ZNSt6vectorISt4pairImmESaIS1_EE9push_backEOS1_.exit: ; preds = %_ZNSt6vectorISt
   br label %._crit_edge165
 
 ._crit_edge165:                                   ; preds = %.loopexit101.thread, %._crit_edge165.loopexit, %.loopexit101
-  %.sroa.078.0.lcssa216234247 = phi ptr [ %.sroa.078.0.lcssa216235, %._crit_edge165.loopexit ], [ %.sroa.078.0.lcssa216235, %.loopexit101 ], [ %.sroa.078.1.lcssa, %.loopexit101.thread ] ; 15 uses
+  %.sroa.078.0.lcssa216234247 = phi ptr [ %.sroa.078.0.lcssa216235, %._crit_edge165.loopexit ], [ %.sroa.078.0.lcssa216235, %.loopexit101 ], [ %.sroa.078.1.lcssa, %.loopexit101.thread ] ; 16 uses
   %.sroa.13.0.lcssa215236246 = phi ptr [ %.sroa.13.0.lcssa215237, %._crit_edge165.loopexit ], [ %.sroa.13.0.lcssa215237, %.loopexit101 ], [ %.sroa.13.1.lcssa, %.loopexit101.thread ] ; 9 uses
   %.sroa.20.0.lcssa207238245 = phi ptr [ %.sroa.20.0.lcssa207239, %._crit_edge165.loopexit ], [ %.sroa.20.0.lcssa207239, %.loopexit101 ], [ %.sroa.20.1.lcssa, %.loopexit101.thread ] ; 4 uses
   %i.bc = phi ptr [ %.pre181, %._crit_edge165.loopexit ], [ %i.z, %.loopexit101 ], [ null, %.loopexit101.thread ] ; 4 uses
@@ -351,19 +351,25 @@ _ZNSt6vectorIN2cv3MatESaIS1_EED2Ev.exit:          ; preds = %_ZSt8_DestroyIPN2cv
   %i.ct = getelementptr inbounds nuw i8, ptr %.sroa.05.09.i.i, i64 16 ; 2 uses
   %.sroa.0.0.i.i = getelementptr inbounds i8, ptr %.sroa.0.011.i.i, i64 -16 ; 2 uses
   %i.cu = icmp ult ptr %i.ct, %.sroa.0.0.i.i
-  br i1 %i.cu, label %.lr.ph.i.i, label %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPSt4pairImmESt6vectorIS3_SaIS3_EEEEEvT_S9_.exit, !llvm.loop !278
+  br i1 %i.cu, label %.lr.ph.i.i, label %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPSt4pairImmESt6vectorIS3_SaIS3_EEEEEvT_S9_.exit.thread, !llvm.loop !278
 
-_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPSt4pairImmESt6vectorIS3_SaIS3_EEEEEvT_S9_.exit: ; preds = %.lr.ph.i.i, %_ZNSt6vectorIN2cv3MatESaIS1_EED2Ev.exit
-  %i.cv = ptrtoint ptr %.sroa.078.0.lcssa216234247 to i64 ; 3 uses
+_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPSt4pairImmESt6vectorIS3_SaIS3_EEEEEvT_S9_.exit.thread: ; preds = %.lr.ph.i.i
+  %10 = ptrtoint ptr %.sroa.078.0.lcssa216234247 to i64
+  br label %.lr.ph167.preheader
+
+_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPSt4pairImmESt6vectorIS3_SaIS3_EEEEEvT_S9_.exit: ; preds = %_ZNSt6vectorIN2cv3MatESaIS1_EED2Ev.exit
+  %i.cv = ptrtoint ptr %.sroa.078.0.lcssa216234247 to i64 ; 2 uses
   br i1 %.not.i.i59, label %.lr.ph167.preheader, label %._crit_edge168
 
-.lr.ph167.preheader:                              ; preds = %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPSt4pairImmESt6vectorIS3_SaIS3_EEEEEvT_S9_.exit
+.lr.ph167.preheader:                              ; preds = %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPSt4pairImmESt6vectorIS3_SaIS3_EEEEEvT_S9_.exit.thread, %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPSt4pairImmESt6vectorIS3_SaIS3_EEEEEvT_S9_.exit
+  %11 = phi i64 [ %10, %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPSt4pairImmESt6vectorIS3_SaIS3_EEEEEvT_S9_.exit.thread ], [ %i.cv, %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPSt4pairImmESt6vectorIS3_SaIS3_EEEEEvT_S9_.exit ] ; 3 uses
   %i.cw = ptrtoint ptr %.sroa.13.0.lcssa215236246 to i64
-  %i.cx = sub i64 %i.cw, %i.cv
+  %i.cx = sub i64 %i.cw, %11
   %i.cy = ashr exact i64 %i.cx, 4
   br label %.lr.ph167
 
 ._crit_edge168:                                   ; preds = %bb.w, %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPSt4pairImmESt6vectorIS3_SaIS3_EEEEEvT_S9_.exit
+  %12 = phi i64 [ %i.cv, %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPSt4pairImmESt6vectorIS3_SaIS3_EEEEEvT_S9_.exit ], [ %11, %bb.w ]
   %i.cz = invoke noundef nonnull align 4 dereferenceable(4) ptr @_ZN2cv6detail17stitchingLogLevelEv()
           to label %bb.af unwind label %bb.r      ; 0 uses
 
@@ -501,7 +507,7 @@ bb.af:                                            ; preds = %._crit_edge168
 
 bb.ag:                                            ; preds = %bb.af
   %i.dw = ptrtoint ptr %.sroa.20.0.lcssa207238245 to i64
-  %i.dx = sub i64 %i.dw, %i.cv
+  %i.dx = sub i64 %i.dw, %12
   call void @_ZdlPvm(ptr noundef nonnull %.sroa.078.0.lcssa216234247, i64 noundef %i.dx) #27
   br label %_ZNSt6vectorISt4pairImmESaIS1_EED2Ev.exit
 
@@ -520,7 +526,7 @@ bb.ah:                                            ; preds = %.loopexit.split-lp1
   br label %bb.ai
 
 bb.ai:                                            ; preds = %._crit_edge185, %.thread
-  %.pre-phi187 = phi i64 [ %.pre186, %._crit_edge185 ], [ %i.cv, %.thread ]
+  %.pre-phi187 = phi i64 [ %.pre186, %._crit_edge185 ], [ %11, %.thread ]
   %.pn5399 = phi { ptr, i32 } [ %.pn53, %._crit_edge185 ], [ %.pn.pn.pn.pn, %.thread ]
   %.sroa.078.298 = phi ptr [ %.sroa.078.2, %._crit_edge185 ], [ %.sroa.078.0.lcssa216234247, %.thread ]
   %.sroa.20.297 = phi ptr [ %.sroa.20.2, %._crit_edge185 ], [ %.sroa.20.0.lcssa207238245, %.thread ]

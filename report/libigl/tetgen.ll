@@ -205,7 +205,7 @@ bb.ce:                                            ; preds = %bb.cd
   %i.ahu = getelementptr inbounds nuw i8, ptr %5, i64 32
   %i.ahv = load double, ptr %i.ahu, align 8, !tbaa !299
   %i.ahw = fcmp olt double %i.aht, %i.ahv
-  br i1 %i.ahw, label %.critedge602.loopexit, label %bb.cf
+  br i1 %i.ahw, label %.critedge602.loopexit, label %bb.cg
 
 .critedge602.loopexit:                            ; preds = %bb.ce, %bb.cd
   tail call void @_ZN10tetgenmesh6flip23EPNS_7trifaceEiPNS_15flipconstraintsE(ptr noundef nonnull align 8 dereferenceable(69984) %0, ptr noundef nonnull %1, i32 noundef %.0489677680, ptr noundef nonnull %5)
@@ -244,29 +244,35 @@ bb.ce:                                            ; preds = %bb.cd
   store i32 %i.aja, ptr %i.aiv, align 4, !tbaa !55
   br label %.critedge602
 
-bb.cf:                                            ; preds = %bb.ce, %.critedge611
+bb.cf:                                            ; preds = %.critedge611
   %i.ajb = getelementptr inbounds nuw i8, ptr %5, i64 12
   %i.ajc = load i32, ptr %i.ajb, align 4, !tbaa !292
   %.not551 = icmp eq i32 %i.ajc, 0
-  br i1 %.not551, label %.critedge602, label %bb.cg
+  br i1 %.not551, label %.critedge602, label %10
 
-bb.cg:                                            ; preds = %bb.cf
-  %i.ajd = getelementptr inbounds nuw i8, ptr %0, i64 2800 ; 2 uses
-  %9 = load ptr, ptr %i.ajd, align 8, !tbaa !262  ; 5 uses
+bb.cg:                                            ; preds = %bb.ce
+  %i.ajd = getelementptr inbounds nuw i8, ptr %5, i64 12
+  %9 = load i32, ptr %i.ajd, align 4, !tbaa !292
+  %.not551911 = icmp eq i32 %9, 0
+  br i1 %.not551911, label %.critedge602, label %.preheader689
+
+10:                                               ; preds = %bb.cf
   br i1 %i.ahp, label %.preheader689, label %bb.ch
 
-.preheader689:                                    ; preds = %bb.cg
-  %i.aje = getelementptr inbounds nuw i8, ptr %9, i64 32 ; 3 uses
+.preheader689:                                    ; preds = %bb.cg, %10
+  %11 = getelementptr inbounds nuw i8, ptr %0, i64 2800 ; 2 uses
+  %12 = load ptr, ptr %11, align 8, !tbaa !262    ; 4 uses
+  %i.aje = getelementptr inbounds nuw i8, ptr %12, i64 32 ; 3 uses
   %i.ajf = load i64, ptr %i.aje, align 8, !tbaa !96
   %i.ajg = trunc i64 %i.ajf to i32
-  %i.ajh = tail call noundef ptr @_ZN10tetgenmesh9arraypool8getblockEi(ptr noundef nonnull align 8 dereferenceable(48) %9, i32 noundef %i.ajg)
+  %i.ajh = tail call noundef ptr @_ZN10tetgenmesh9arraypool8getblockEi(ptr noundef nonnull align 8 dereferenceable(48) %12, i32 noundef %i.ajg)
   %i.aji = load i64, ptr %i.aje, align 8, !tbaa !96 ; 2 uses
-  %i.ajj = getelementptr inbounds nuw i8, ptr %9, i64 4
+  %i.ajj = getelementptr inbounds nuw i8, ptr %12, i64 4
   %i.ajk = load i32, ptr %i.ajj, align 4, !tbaa !97
   %i.ajl = add nsw i32 %i.ajk, -1
   %i.ajm = sext i32 %i.ajl to i64
   %i.ajn = and i64 %i.aji, %i.ajm
-  %i.ajo = load i32, ptr %9, align 8, !tbaa !98
+  %i.ajo = load i32, ptr %12, align 8, !tbaa !98
   %i.ajp = sext i32 %i.ajo to i64
   %i.ajq = mul nsw i64 %i.ajn, %i.ajp
   %i.ajr = getelementptr inbounds i8, ptr %i.ajh, i64 %i.ajq ; 2 uses
@@ -277,7 +283,7 @@ bb.cg:                                            ; preds = %bb.cf
   %i.aju = load i32, ptr %i.h, align 8, !tbaa !232
   %i.ajv = getelementptr inbounds nuw i8, ptr %i.ajr, i64 8
   store i32 %i.aju, ptr %i.ajv, align 8, !tbaa !232
-  %i.ajw = load ptr, ptr %i.ajd, align 8, !tbaa !262 ; 4 uses
+  %i.ajw = load ptr, ptr %11, align 8, !tbaa !262 ; 4 uses
   %i.ajx = getelementptr inbounds nuw i8, ptr %i.ajw, i64 32 ; 3 uses
   %i.ajy = load i64, ptr %i.ajx, align 8, !tbaa !96
   %i.ajz = trunc i64 %i.ajy to i32
@@ -303,8 +309,10 @@ bb.cg:                                            ; preds = %bb.cf
   store i32 %i.akp, ptr %i.akq, align 8, !tbaa !232
   br label %.critedge602
 
-bb.ch:                                            ; preds = %bb.cg
-  %i.akr = call noundef i32 @_ZN10tetgenmesh9arraypool8newindexEPPv(ptr noundef nonnull align 8 dereferenceable(48) %9, ptr noundef nonnull %i.a) ; 0 uses
+bb.ch:                                            ; preds = %10
+  %13 = getelementptr inbounds nuw i8, ptr %0, i64 2800
+  %14 = load ptr, ptr %13, align 8, !tbaa !262
+  %i.akr = call noundef i32 @_ZN10tetgenmesh9arraypool8newindexEPPv(ptr noundef nonnull align 8 dereferenceable(48) %14, ptr noundef nonnull %i.a) ; 0 uses
   %i.aks = icmp eq i32 %4, 1
   br i1 %i.aks, label %bb.ci, label %bb.cj
 
@@ -336,8 +344,8 @@ bb.cj:                                            ; preds = %bb.ch
   %i.ale = add nsw i32 %i.ig, 1
   br label %.critedge602
 
-.critedge602:                                     ; preds = %bb.v, %.loopexit, %bb.bb, %._crit_edge755, %.thread662, %.critedge599, %.critedge602.loopexit, %.critedge602.loopexit686.split.loop.exit723, %.critedge602.loopexit.split.loop.exit763, %.preheader689, %bb.ab, %.split679, %bb.ac, %bb.z, %.critedge609, %bb.bs, %._crit_edge, %bb.br, %bb.bl, %bb.bm, %bb.ca, %bb.bz, %bb.bx, %.critedge607, %bb.cf, %bb.ci, %bb.cj
-  %.3500 = phi i32 [ %i.ale, %.critedge602.loopexit686.split.loop.exit723 ], [ %2, %bb.ac ], [ %2, %.split679 ], [ 2, %bb.cf ], [ 2, %.preheader689 ], [ 2, %._crit_edge755 ], [ 2, %bb.cj ], [ 2, %bb.ci ], [ %2, %.critedge607 ], [ %2, %bb.bx ], [ %2, %bb.bz ], [ %2, %bb.ca ], [ %2, %bb.bm ], [ %2, %bb.bl ], [ %2, %bb.br ], [ %2, %._crit_edge ], [ %2, %bb.bs ], [ %2, %.critedge609 ], [ %2, %bb.z ], [ %2, %bb.ab ], [ 3, %.critedge602.loopexit ], [ %2, %.critedge599 ], [ %i.ald, %.critedge602.loopexit.split.loop.exit763 ], [ %2, %.thread662 ], [ %i.vp, %bb.bb ], [ %i.ig, %bb.v ], [ 2, %.loopexit ]
+.critedge602:                                     ; preds = %bb.v, %.loopexit, %bb.bb, %._crit_edge755, %.thread662, %.critedge599, %bb.cg, %.critedge602.loopexit, %.critedge602.loopexit686.split.loop.exit723, %.critedge602.loopexit.split.loop.exit763, %.preheader689, %bb.ab, %.split679, %bb.ac, %bb.z, %.critedge609, %bb.bs, %._crit_edge, %bb.br, %bb.bl, %bb.bm, %bb.ca, %bb.bz, %bb.bx, %.critedge607, %bb.cf, %bb.ci, %bb.cj
+  %.3500 = phi i32 [ 3, %.critedge602.loopexit ], [ %2, %bb.ac ], [ %2, %.split679 ], [ 2, %bb.cf ], [ 2, %.preheader689 ], [ %i.ale, %.critedge602.loopexit686.split.loop.exit723 ], [ 2, %bb.cj ], [ 2, %bb.ci ], [ %2, %.critedge607 ], [ %2, %bb.bx ], [ %2, %bb.bz ], [ %2, %bb.ca ], [ %2, %bb.bm ], [ %2, %bb.bl ], [ %2, %bb.br ], [ %2, %._crit_edge ], [ %2, %bb.bs ], [ %2, %.critedge609 ], [ %2, %bb.z ], [ %2, %bb.ab ], [ 2, %bb.cg ], [ %2, %.critedge599 ], [ %i.ald, %.critedge602.loopexit.split.loop.exit763 ], [ 2, %._crit_edge755 ], [ %2, %.thread662 ], [ %i.vp, %bb.bb ], [ %i.ig, %bb.v ], [ 2, %.loopexit ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #41
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #41
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #41
@@ -740,8 +748,8 @@ bb.cr:                                            ; preds = %bb.cq
   store i64 %i.bfu, ptr %i.bfr, align 8, !tbaa !343
   br label %.critedge
 
-.critedge:                                        ; preds = %bb.am, %.thread, %bb.as, %bb.at, %bb.ad, %.thread891, %.thread604, %.thread865, %.thread598, %bb.cm, %bb.cr, %bb.cq, %bb.i, %bb.f, %bb.e, %bb.bb
-  %.12331 = phi i32 [ 0, %bb.f ], [ 0, %bb.e ], [ 0, %bb.ad ], [ 1, %bb.cm ], [ 0, %.thread865 ], [ 0, %bb.i ], [ 1, %bb.bb ], [ 1, %bb.cq ], [ 1, %bb.cr ], [ 0, %.thread598 ], [ 0, %.thread604 ], [ 0, %.thread891 ], [ 0, %bb.at ], [ 0, %bb.as ], [ 0, %.thread ], [ 0, %bb.am ]
+.critedge:                                        ; preds = %bb.am, %.thread, %bb.ad, %bb.as, %bb.at, %.thread891, %.thread604, %.thread865, %.thread598, %bb.cm, %bb.cr, %bb.cq, %bb.i, %bb.f, %bb.e, %bb.bb
+  %.12331 = phi i32 [ 0, %bb.f ], [ 0, %bb.e ], [ 0, %bb.ad ], [ 0, %.thread891 ], [ 0, %.thread865 ], [ 0, %bb.i ], [ 1, %bb.bb ], [ 1, %bb.cq ], [ 1, %bb.cr ], [ 1, %bb.cm ], [ 0, %.thread598 ], [ 0, %.thread604 ], [ 0, %bb.at ], [ 0, %bb.as ], [ 0, %.thread ], [ 0, %bb.am ]
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #41
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #41
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #41

@@ -205,7 +205,7 @@ bb.a:
   %25 = alloca %class.common_json, align 8        ; 14 uses
   %i.i = alloca i8, align 1                       ; 6 uses
   %i.j = alloca i8, align 1                       ; 5 uses
-  %26 = alloca %"class.std::optional", align 8    ; 10 uses
+  %26 = alloca %"class.std::optional", align 8    ; 12 uses
   %27 = alloca %class.common_json, align 8        ; 7 uses
   %28 = alloca [1 x %struct.common_json_item], align 8 ; 15 uses
   %29 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
@@ -608,15 +608,17 @@ bb.ct:                                            ; preds = %bb.cs
   %i.ne = getelementptr inbounds nuw i8, ptr %2, i64 64
   %i.nf = load i32, ptr %i.ne, align 8, !tbaa !262
   %i.ng = icmp ne i32 %i.nf, 2
-  br label %bb.cu
-
-bb.cu:                                            ; preds = %bb.cs, %bb.ct
-  %71 = phi i1 [ %i.my, %bb.cs ], [ %i.ng, %bb.ct ]
   call void @llvm.lifetime.start.p0(ptr nonnull %26) #32
-  %i.nh = getelementptr inbounds nuw i8, ptr %26, i64 32 ; 7 uses
+  %71 = getelementptr inbounds nuw i8, ptr %26, i64 32 ; 2 uses
+  store i8 0, ptr %71, align 8, !tbaa !223
+  br label %._crit_edge.i.i174
+
+bb.cu:                                            ; preds = %bb.cs
+  call void @llvm.lifetime.start.p0(ptr nonnull %26) #32
+  %i.nh = getelementptr inbounds nuw i8, ptr %26, i64 32 ; 6 uses
   store i8 0, ptr %i.nh, align 8, !tbaa !223
   %i.ni = load i8, ptr %i.h, align 1, !tbaa !224, !range !165, !noundef !166
-  %i.nj = trunc nuw i8 %i.ni to i1                ; 2 uses
+  %i.nj = trunc nuw i8 %i.ni to i1
   %or.cond = and i1 %i.my, %i.nj
   br i1 %or.cond, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EOS4_.exit.i, label %._crit_edge.i.i174
 
@@ -765,8 +767,6 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i15
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZN16common_json_itemD2Ev.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i158
   call void @llvm.lifetime.end.p0(ptr nonnull %28) #32
   call void @llvm.lifetime.end.p0(ptr nonnull %27) #32
-  %.pre = load i8, ptr %i.h, align 1, !tbaa !224, !range !165
-  %.pre761 = trunc nuw i8 %.pre to i1
   br label %._crit_edge.i.i174
 
 bb.df:                                            ; preds = %bb.cn, %bb.cl
@@ -802,8 +802,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit161: ; preds = %.b
   call void @llvm.lifetime.end.p0(ptr nonnull %27) #32
   br label %bb.kb
 
-._crit_edge.i.i174:                               ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %bb.cu
-  %.pre-phi = phi i1 [ %.pre761, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %i.nj, %bb.cu ] ; 3 uses
+._crit_edge.i.i174:                               ; preds = %bb.ct, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %bb.cu
+  %72 = phi ptr [ %71, %bb.ct ], [ %i.nh, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %i.nh, %bb.cu ] ; 3 uses
+  %73 = phi i1 [ %i.ng, %bb.ct ], [ true, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %i.my, %bb.cu ]
   call void @llvm.lifetime.start.p0(ptr nonnull %30) #32
   %i.pl = getelementptr inbounds nuw i8, ptr %30, i64 16 ; 7 uses
   store ptr %i.pl, ptr %30, align 8, !tbaa !59
@@ -829,14 +830,16 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit161: ; preds = %.b
   %i.pt = getelementptr inbounds nuw i8, ptr %32, i64 24
   store i8 0, ptr %i.pt, align 8, !tbaa !62
   call void @llvm.lifetime.start.p0(ptr nonnull %33) #32
-  %i.pu = select i1 %.pre-phi, ptr @.str.16, ptr @.str.131
+  %74 = load i8, ptr %i.h, align 1, !tbaa !224, !range !165, !noundef !166
+  %75 = trunc nuw i8 %74 to i1                    ; 3 uses
+  %i.pu = select i1 %75, ptr @.str.16, ptr @.str.131
   %i.pv = getelementptr inbounds nuw i8, ptr %33, i64 16 ; 6 uses
   store ptr %i.pv, ptr %33, align 8, !tbaa !59
-  %i.pw = select i1 %.pre-phi, i64 10, i64 14     ; 2 uses
+  %i.pw = select i1 %75, i64 10, i64 14           ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(10) %i.pv, ptr noundef nonnull align 1 dereferenceable(10) %i.pu, i64 %i.pw, i1 false)
   %i.px = getelementptr inbounds nuw i8, ptr %33, i64 8 ; 3 uses
   store i64 %i.pw, ptr %i.px, align 8, !tbaa !56
-  %.sroa.sel.v.sroa.sel.v = select i1 %.pre-phi, i64 26, i64 30
+  %.sroa.sel.v.sroa.sel.v = select i1 %75, i64 26, i64 30
   %.sroa.sel.v.sroa.sel = getelementptr inbounds nuw i8, ptr %33, i64 %.sroa.sel.v.sroa.sel.v
   store i8 0, ptr %.sroa.sel.v.sroa.sel, align 2, !tbaa !62
   call void @llvm.lifetime.start.p0(ptr nonnull %34) #32
@@ -1239,7 +1242,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i54
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit545: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit542, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i543
   call void @llvm.lifetime.end.p0(ptr nonnull %66) #32
-  br i1 %71, label %bb.iw, label %bb.jv
+  br i1 %73, label %bb.iw, label %bb.jv
 
 bb.iw:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit545
   %i.atp = load i8, ptr %i.k, align 1, !range !165
@@ -1642,12 +1645,12 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i61
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit612: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit609, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i610
   call void @llvm.lifetime.end.p0(ptr nonnull %30) #32
-  %i.ayl = load i8, ptr %i.nh, align 8, !tbaa !223, !range !165, !noundef !166
+  %i.ayl = load i8, ptr %72, align 8, !tbaa !223, !range !165, !noundef !166
   %i.aym = trunc nuw i8 %i.ayl to i1
   br i1 %i.aym, label %bb.jw, label %_ZNSt14_Optional_baseI11common_jsonLb0ELb0EED2Ev.exit613
 
 bb.jw:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit612
-  store i8 0, ptr %i.nh, align 8, !tbaa !223
+  store i8 0, ptr %72, align 8, !tbaa !223
   call void @_ZN11common_jsonD1Ev(ptr noundef nonnull align 8 dead_on_return(32) dereferenceable(40) %26) #32
   br label %_ZNSt14_Optional_baseI11common_jsonLb0ELb0EED2Ev.exit613
 
@@ -1837,13 +1840,14 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit650: ; preds = %_Z
   br label %bb.kb
 
 bb.kb:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit650, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit161
+  %76 = phi ptr [ %72, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit650 ], [ %i.nh, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit161 ] ; 2 uses
   %.pn125.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn125.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit650 ], [ %.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit161 ]
-  %i.bal = load i8, ptr %i.nh, align 8, !tbaa !223, !range !165, !noundef !166
+  %i.bal = load i8, ptr %76, align 8, !tbaa !223, !range !165, !noundef !166
   %i.bam = trunc nuw i8 %i.bal to i1
   br i1 %i.bam, label %bb.kc, label %_ZNSt14_Optional_baseI11common_jsonLb0ELb0EED2Ev.exit651
 
 bb.kc:                                            ; preds = %bb.kb
-  store i8 0, ptr %i.nh, align 8, !tbaa !223
+  store i8 0, ptr %76, align 8, !tbaa !223
   call void @_ZN11common_jsonD1Ev(ptr noundef nonnull align 8 dead_on_return(32) dereferenceable(40) %26) #32
   br label %_ZNSt14_Optional_baseI11common_jsonLb0ELb0EED2Ev.exit651
 
