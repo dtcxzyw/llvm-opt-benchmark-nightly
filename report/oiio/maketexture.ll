@@ -205,7 +205,6 @@ bb.b:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 12
   %i.j = load <2 x i32>, ptr %i.i, align 4, !tbaa !53
   %i.k = sitofp <2 x i32> %i.j to <2 x float>     ; 2 uses
-  %4 = shufflevector <2 x float> %i.k, <2 x float> poison, <2 x i32> <i32 1, i32 0>
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #30
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !1739, !nonnull !488, !align !659
@@ -305,53 +304,62 @@ _ZNK11OpenImageIO4v3_18ImageBuf12IteratorBase4doneEv.exit.thread: ; preds = %_ZN
   %i.au = sitofp i32 %.pre to float
   %i.av = sitofp i32 %i.at to float
   %i.aw = fsub float %i.w, %i.av
-  %5 = load ptr, ptr %i.x, align 8, !tbaa !1740, !nonnull !488
-  %6 = load i8, ptr %5, align 1, !tbaa !485, !range !487, !noundef !488
-  %7 = trunc nuw i8 %6 to i1
-  %8 = insertelement <2 x float> poison, float %i.aw, i64 0
-  %9 = insertelement <2 x float> %8, float %i.au, i64 1
-  %10 = fadd <2 x float> %9, splat (float 5.000000e-01)
-  %11 = fdiv <2 x float> %10, %4
-  %i.ax = fpext <2 x float> %11 to <2 x double>
-  %i.ay = fmul <2 x double> %i.ax, <double f0x400921FB54442D18, double f0x401921FB54442D18>
-  %12 = fptrunc <2 x double> %i.ay to <2 x float>
-  %13 = call { <2 x float>, <2 x float> } @llvm.sincos.v2f32(<2 x float> %12) ; 2 uses
-  %14 = extractvalue { <2 x float>, <2 x float> } %13, 0 ; 2 uses
-  %15 = extractelement <2 x float> %14, i64 0     ; 3 uses
-  %16 = extractvalue { <2 x float>, <2 x float> } %13, 1 ; 2 uses
-  %17 = extractelement <2 x float> %16, i64 0     ; 2 uses
-  %18 = extractelement <2 x float> %16, i64 1     ; 2 uses
-  %19 = extractelement <2 x float> %14, i64 1     ; 2 uses
-  br i1 %7, label %bb.j, label %bb.k
+  %4 = insertelement <2 x float> poison, float %i.au, i64 0
+  %5 = insertelement <2 x float> %4, float %i.aw, i64 1
+  %6 = fadd <2 x float> %5, splat (float 5.000000e-01)
+  %7 = fdiv <2 x float> %6, %i.k
+  %8 = load ptr, ptr %i.x, align 8, !tbaa !1740, !nonnull !488
+  %9 = load i8, ptr %8, align 1, !tbaa !485, !range !487, !noundef !488
+  %10 = trunc nuw i8 %9 to i1
+  %i.ax = fpext <2 x float> %7 to <2 x double>
+  %i.ay = fmul <2 x double> %i.ax, <double f0x401921FB54442D18, double f0x400921FB54442D18> ; 2 uses
+  %11 = extractelement <2 x double> %i.ay, i64 0
+  %12 = fptrunc double %11 to float               ; 2 uses
+  %13 = extractelement <2 x double> %i.ay, i64 1
+  %14 = fptrunc double %13 to float
+  %sincos.i.i = call { float, float } @llvm.sincos.f32(float %14) ; 2 uses
+  %sin.i.i = extractvalue { float, float } %sincos.i.i, 0 ; 3 uses
+  %cos.i.i = extractvalue { float, float } %sincos.i.i, 1 ; 2 uses
+  br i1 %10, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %_ZNK11OpenImageIO4v3_18ImageBuf12IteratorBase4doneEv.exit.thread
-  %i.az = fmul float %19, %15
-  %i.ba = fneg float %15
-  %i.bb = fmul float %18, %i.ba
+  %sincos7.i = call { float, float } @llvm.sincos.f32(float %12) ; 2 uses
+  %sin8.i = extractvalue { float, float } %sincos7.i, 0
+  %cos9.i = extractvalue { float, float } %sincos7.i, 1
+  %i.az = fmul float %sin8.i, %sin.i.i
+  %i.ba = fneg float %sin.i.i
+  %i.bb = fmul float %cos9.i, %i.ba
+  %15 = insertelement <2 x float> poison, float %i.az, i64 0
+  %16 = insertelement <2 x float> %15, float %cos.i.i, i64 1
   br label %_ZN11OpenImageIO4v3_114latlong_to_dirEffb.exit
 
 bb.k:                                             ; preds = %_ZNK11OpenImageIO4v3_18ImageBuf12IteratorBase4doneEv.exit.thread
-  %i.bc = fneg float %15                          ; 2 uses
-  %20 = fmul float %18, %i.bc
-  %21 = fmul float %19, %i.bc
+  %i.bc = fneg float %sin.i.i
+  %sincos.i = call { float, float } @llvm.sincos.f32(float %12) ; 2 uses
+  %sin.i = extractvalue { float, float } %sincos.i, 0
+  %cos.i = extractvalue { float, float } %sincos.i, 1
+  %17 = insertelement <2 x float> poison, float %cos.i, i64 0
+  %18 = insertelement <2 x float> %17, float %sin.i, i64 1
+  %19 = insertelement <2 x float> poison, float %i.bc, i64 0
+  %20 = shufflevector <2 x float> %19, <2 x float> poison, <2 x i32> zeroinitializer
+  %21 = fmul <2 x float> %18, %20
   br label %_ZN11OpenImageIO4v3_114latlong_to_dirEffb.exit
 
 _ZN11OpenImageIO4v3_114latlong_to_dirEffb.exit:   ; preds = %bb.k, %bb.j
-  %.sink13.i = phi float [ %i.az, %bb.j ], [ %20, %bb.k ] ; 2 uses
-  %.sink.i = phi float [ %17, %bb.j ], [ %21, %bb.k ] ; 2 uses
-  %cos.i.sink.i = phi float [ %i.bb, %bb.j ], [ %17, %bb.k ]
-  %i.bd = call float @llvm.acos.f32(float %cos.i.sink.i)
+  %.sink.i = phi float [ %i.bb, %bb.j ], [ %cos.i.i, %bb.k ]
+  %22 = phi <2 x float> [ %16, %bb.j ], [ %21, %bb.k ] ; 3 uses
+  %i.bd = call float @llvm.acos.f32(float %.sink.i)
   %i.be = fpext ninf float %i.bd to double
   %i.bf = fmul double %i.be, f0x3FD45F306DC9C883
-  %22 = call float @hypotf(float noundef %.sink13.i, float noundef %.sink.i) #37
-  %23 = fpext float %22 to double
-  %24 = fdiv double %i.bf, %23
-  %25 = fptrunc double %24 to float
-  %26 = insertelement <2 x float> poison, float %.sink13.i, i64 0
-  %27 = insertelement <2 x float> %26, float %.sink.i, i64 1
-  %i.bg = insertelement <2 x float> poison, float %25, i64 0
+  %23 = extractelement <2 x float> %22, i64 0
+  %24 = extractelement <2 x float> %22, i64 1
+  %25 = call float @hypotf(float noundef %23, float noundef %24) #37
+  %26 = fpext float %25 to double
+  %27 = fdiv double %i.bf, %26
+  %28 = fptrunc double %27 to float
+  %i.bg = insertelement <2 x float> poison, float %28, i64 0
   %i.bh = shufflevector <2 x float> %i.bg, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.bi = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %27, <2 x float> %i.bh, <2 x float> splat (float 1.000000e+00))
+  %i.bi = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %22, <2 x float> %i.bh, <2 x float> splat (float 1.000000e+00))
   %i.bj = fmul <2 x float> %i.bi, splat (float 5.000000e-01) ; 2 uses
   %i.bk = load ptr, ptr %i.l, align 8, !tbaa !1739, !nonnull !488, !align !659
   %i.bl = extractelement <2 x float> %i.bj, i64 0
@@ -754,7 +762,6 @@ bb.b:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 12
   %i.j = load <2 x i32>, ptr %i.i, align 4, !tbaa !53
   %i.k = sitofp <2 x i32> %i.j to <2 x float>     ; 2 uses
-  %4 = shufflevector <2 x float> %i.k, <2 x float> poison, <2 x i32> <i32 1, i32 0>
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #30
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !1752, !nonnull !488, !align !659
@@ -854,53 +861,62 @@ _ZNK11OpenImageIO4v3_18ImageBuf12IteratorBase4doneEv.exit.thread: ; preds = %_ZN
   %i.au = sitofp i32 %.pre to float
   %i.av = sitofp i32 %i.at to float
   %i.aw = fsub float %i.w, %i.av
-  %5 = load ptr, ptr %i.x, align 8, !tbaa !1753, !nonnull !488
-  %6 = load i8, ptr %5, align 1, !tbaa !485, !range !487, !noundef !488
-  %7 = trunc nuw i8 %6 to i1
-  %8 = insertelement <2 x float> poison, float %i.aw, i64 0
-  %9 = insertelement <2 x float> %8, float %i.au, i64 1
-  %10 = fadd <2 x float> %9, splat (float 5.000000e-01)
-  %11 = fdiv <2 x float> %10, %4
-  %i.ax = fpext <2 x float> %11 to <2 x double>
-  %i.ay = fmul <2 x double> %i.ax, <double f0x400921FB54442D18, double f0x401921FB54442D18>
-  %12 = fptrunc <2 x double> %i.ay to <2 x float>
-  %13 = call { <2 x float>, <2 x float> } @llvm.sincos.v2f32(<2 x float> %12) ; 2 uses
-  %14 = extractvalue { <2 x float>, <2 x float> } %13, 0 ; 2 uses
-  %15 = extractelement <2 x float> %14, i64 0     ; 3 uses
-  %16 = extractvalue { <2 x float>, <2 x float> } %13, 1 ; 2 uses
-  %17 = extractelement <2 x float> %16, i64 0     ; 2 uses
-  %18 = extractelement <2 x float> %16, i64 1     ; 2 uses
-  %19 = extractelement <2 x float> %14, i64 1     ; 2 uses
-  br i1 %7, label %bb.j, label %bb.k
+  %4 = insertelement <2 x float> poison, float %i.au, i64 0
+  %5 = insertelement <2 x float> %4, float %i.aw, i64 1
+  %6 = fadd <2 x float> %5, splat (float 5.000000e-01)
+  %7 = fdiv <2 x float> %6, %i.k
+  %8 = load ptr, ptr %i.x, align 8, !tbaa !1753, !nonnull !488
+  %9 = load i8, ptr %8, align 1, !tbaa !485, !range !487, !noundef !488
+  %10 = trunc nuw i8 %9 to i1
+  %i.ax = fpext <2 x float> %7 to <2 x double>
+  %i.ay = fmul <2 x double> %i.ax, <double f0x401921FB54442D18, double f0x400921FB54442D18> ; 2 uses
+  %11 = extractelement <2 x double> %i.ay, i64 0
+  %12 = fptrunc double %11 to float               ; 2 uses
+  %13 = extractelement <2 x double> %i.ay, i64 1
+  %14 = fptrunc double %13 to float
+  %sincos.i.i = call { float, float } @llvm.sincos.f32(float %14) ; 2 uses
+  %sin.i.i = extractvalue { float, float } %sincos.i.i, 0 ; 3 uses
+  %cos.i.i = extractvalue { float, float } %sincos.i.i, 1 ; 2 uses
+  br i1 %10, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %_ZNK11OpenImageIO4v3_18ImageBuf12IteratorBase4doneEv.exit.thread
-  %i.az = fmul float %19, %15
-  %i.ba = fneg float %15
-  %i.bb = fmul float %18, %i.ba
+  %sincos7.i = call { float, float } @llvm.sincos.f32(float %12) ; 2 uses
+  %sin8.i = extractvalue { float, float } %sincos7.i, 0
+  %cos9.i = extractvalue { float, float } %sincos7.i, 1
+  %i.az = fmul float %sin8.i, %sin.i.i
+  %i.ba = fneg float %sin.i.i
+  %i.bb = fmul float %cos9.i, %i.ba
+  %15 = insertelement <2 x float> poison, float %i.az, i64 0
+  %16 = insertelement <2 x float> %15, float %cos.i.i, i64 1
   br label %_ZN11OpenImageIO4v3_114latlong_to_dirEffb.exit
 
 bb.k:                                             ; preds = %_ZNK11OpenImageIO4v3_18ImageBuf12IteratorBase4doneEv.exit.thread
-  %i.bc = fneg float %15                          ; 2 uses
-  %20 = fmul float %18, %i.bc
-  %21 = fmul float %19, %i.bc
+  %i.bc = fneg float %sin.i.i
+  %sincos.i = call { float, float } @llvm.sincos.f32(float %12) ; 2 uses
+  %sin.i = extractvalue { float, float } %sincos.i, 0
+  %cos.i = extractvalue { float, float } %sincos.i, 1
+  %17 = insertelement <2 x float> poison, float %cos.i, i64 0
+  %18 = insertelement <2 x float> %17, float %sin.i, i64 1
+  %19 = insertelement <2 x float> poison, float %i.bc, i64 0
+  %20 = shufflevector <2 x float> %19, <2 x float> poison, <2 x i32> zeroinitializer
+  %21 = fmul <2 x float> %18, %20
   br label %_ZN11OpenImageIO4v3_114latlong_to_dirEffb.exit
 
 _ZN11OpenImageIO4v3_114latlong_to_dirEffb.exit:   ; preds = %bb.k, %bb.j
-  %.sink13.i = phi float [ %i.az, %bb.j ], [ %20, %bb.k ] ; 2 uses
-  %.sink.i = phi float [ %17, %bb.j ], [ %21, %bb.k ] ; 2 uses
-  %cos.i.sink.i = phi float [ %i.bb, %bb.j ], [ %17, %bb.k ]
-  %i.bd = call float @llvm.acos.f32(float %cos.i.sink.i)
+  %.sink.i = phi float [ %i.bb, %bb.j ], [ %cos.i.i, %bb.k ]
+  %22 = phi <2 x float> [ %16, %bb.j ], [ %21, %bb.k ] ; 3 uses
+  %i.bd = call float @llvm.acos.f32(float %.sink.i)
   %i.be = fpext ninf float %i.bd to double
   %i.bf = fmul double %i.be, f0x3FD45F306DC9C883
-  %22 = call float @hypotf(float noundef %.sink13.i, float noundef %.sink.i) #37
-  %23 = fpext float %22 to double
-  %24 = fdiv double %i.bf, %23
-  %25 = fptrunc double %24 to float
-  %26 = insertelement <2 x float> poison, float %.sink13.i, i64 0
-  %27 = insertelement <2 x float> %26, float %.sink.i, i64 1
-  %i.bg = insertelement <2 x float> poison, float %25, i64 0
+  %23 = extractelement <2 x float> %22, i64 0
+  %24 = extractelement <2 x float> %22, i64 1
+  %25 = call float @hypotf(float noundef %23, float noundef %24) #37
+  %26 = fpext float %25 to double
+  %27 = fdiv double %i.bf, %26
+  %28 = fptrunc double %27 to float
+  %i.bg = insertelement <2 x float> poison, float %28, i64 0
   %i.bh = shufflevector <2 x float> %i.bg, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.bi = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %27, <2 x float> %i.bh, <2 x float> splat (float 1.000000e+00))
+  %i.bi = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %22, <2 x float> %i.bh, <2 x float> splat (float 1.000000e+00))
   %i.bj = fmul <2 x float> %i.bi, splat (float 5.000000e-01) ; 2 uses
   %i.bk = load ptr, ptr %i.l, align 8, !tbaa !1752, !nonnull !488, !align !659
   %i.bl = extractelement <2 x float> %i.bj, i64 0
@@ -1303,7 +1319,6 @@ bb.b:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 12
   %i.j = load <2 x i32>, ptr %i.i, align 4, !tbaa !53
   %i.k = sitofp <2 x i32> %i.j to <2 x float>     ; 2 uses
-  %4 = shufflevector <2 x float> %i.k, <2 x float> poison, <2 x i32> <i32 1, i32 0>
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #30
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !1772, !nonnull !488, !align !659
@@ -1403,53 +1418,62 @@ _ZNK11OpenImageIO4v3_18ImageBuf12IteratorBase4doneEv.exit.thread: ; preds = %_ZN
   %i.au = sitofp i32 %.pre to float
   %i.av = sitofp i32 %i.at to float
   %i.aw = fsub float %i.w, %i.av
-  %5 = load ptr, ptr %i.x, align 8, !tbaa !1773, !nonnull !488
-  %6 = load i8, ptr %5, align 1, !tbaa !485, !range !487, !noundef !488
-  %7 = trunc nuw i8 %6 to i1
-  %8 = insertelement <2 x float> poison, float %i.aw, i64 0
-  %9 = insertelement <2 x float> %8, float %i.au, i64 1
-  %10 = fadd <2 x float> %9, splat (float 5.000000e-01)
-  %11 = fdiv <2 x float> %10, %4
-  %i.ax = fpext <2 x float> %11 to <2 x double>
-  %i.ay = fmul <2 x double> %i.ax, <double f0x400921FB54442D18, double f0x401921FB54442D18>
-  %12 = fptrunc <2 x double> %i.ay to <2 x float>
-  %13 = call { <2 x float>, <2 x float> } @llvm.sincos.v2f32(<2 x float> %12) ; 2 uses
-  %14 = extractvalue { <2 x float>, <2 x float> } %13, 0 ; 2 uses
-  %15 = extractelement <2 x float> %14, i64 0     ; 3 uses
-  %16 = extractvalue { <2 x float>, <2 x float> } %13, 1 ; 2 uses
-  %17 = extractelement <2 x float> %16, i64 0     ; 2 uses
-  %18 = extractelement <2 x float> %16, i64 1     ; 2 uses
-  %19 = extractelement <2 x float> %14, i64 1     ; 2 uses
-  br i1 %7, label %bb.j, label %bb.k
+  %4 = insertelement <2 x float> poison, float %i.au, i64 0
+  %5 = insertelement <2 x float> %4, float %i.aw, i64 1
+  %6 = fadd <2 x float> %5, splat (float 5.000000e-01)
+  %7 = fdiv <2 x float> %6, %i.k
+  %8 = load ptr, ptr %i.x, align 8, !tbaa !1773, !nonnull !488
+  %9 = load i8, ptr %8, align 1, !tbaa !485, !range !487, !noundef !488
+  %10 = trunc nuw i8 %9 to i1
+  %i.ax = fpext <2 x float> %7 to <2 x double>
+  %i.ay = fmul <2 x double> %i.ax, <double f0x401921FB54442D18, double f0x400921FB54442D18> ; 2 uses
+  %11 = extractelement <2 x double> %i.ay, i64 0
+  %12 = fptrunc double %11 to float               ; 2 uses
+  %13 = extractelement <2 x double> %i.ay, i64 1
+  %14 = fptrunc double %13 to float
+  %sincos.i.i = call { float, float } @llvm.sincos.f32(float %14) ; 2 uses
+  %sin.i.i = extractvalue { float, float } %sincos.i.i, 0 ; 3 uses
+  %cos.i.i = extractvalue { float, float } %sincos.i.i, 1 ; 2 uses
+  br i1 %10, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %_ZNK11OpenImageIO4v3_18ImageBuf12IteratorBase4doneEv.exit.thread
-  %i.az = fmul float %19, %15
-  %i.ba = fneg float %15
-  %i.bb = fmul float %18, %i.ba
+  %sincos7.i = call { float, float } @llvm.sincos.f32(float %12) ; 2 uses
+  %sin8.i = extractvalue { float, float } %sincos7.i, 0
+  %cos9.i = extractvalue { float, float } %sincos7.i, 1
+  %i.az = fmul float %sin8.i, %sin.i.i
+  %i.ba = fneg float %sin.i.i
+  %i.bb = fmul float %cos9.i, %i.ba
+  %15 = insertelement <2 x float> poison, float %i.az, i64 0
+  %16 = insertelement <2 x float> %15, float %cos.i.i, i64 1
   br label %_ZN11OpenImageIO4v3_114latlong_to_dirEffb.exit
 
 bb.k:                                             ; preds = %_ZNK11OpenImageIO4v3_18ImageBuf12IteratorBase4doneEv.exit.thread
-  %i.bc = fneg float %15                          ; 2 uses
-  %20 = fmul float %18, %i.bc
-  %21 = fmul float %19, %i.bc
+  %i.bc = fneg float %sin.i.i
+  %sincos.i = call { float, float } @llvm.sincos.f32(float %12) ; 2 uses
+  %sin.i = extractvalue { float, float } %sincos.i, 0
+  %cos.i = extractvalue { float, float } %sincos.i, 1
+  %17 = insertelement <2 x float> poison, float %cos.i, i64 0
+  %18 = insertelement <2 x float> %17, float %sin.i, i64 1
+  %19 = insertelement <2 x float> poison, float %i.bc, i64 0
+  %20 = shufflevector <2 x float> %19, <2 x float> poison, <2 x i32> zeroinitializer
+  %21 = fmul <2 x float> %18, %20
   br label %_ZN11OpenImageIO4v3_114latlong_to_dirEffb.exit
 
 _ZN11OpenImageIO4v3_114latlong_to_dirEffb.exit:   ; preds = %bb.k, %bb.j
-  %.sink13.i = phi float [ %i.az, %bb.j ], [ %20, %bb.k ] ; 2 uses
-  %.sink.i = phi float [ %17, %bb.j ], [ %21, %bb.k ] ; 2 uses
-  %cos.i.sink.i = phi float [ %i.bb, %bb.j ], [ %17, %bb.k ]
-  %i.bd = call float @llvm.acos.f32(float %cos.i.sink.i)
+  %.sink.i = phi float [ %i.bb, %bb.j ], [ %cos.i.i, %bb.k ]
+  %22 = phi <2 x float> [ %16, %bb.j ], [ %21, %bb.k ] ; 3 uses
+  %i.bd = call float @llvm.acos.f32(float %.sink.i)
   %i.be = fpext ninf float %i.bd to double
   %i.bf = fmul double %i.be, f0x3FD45F306DC9C883
-  %22 = call float @hypotf(float noundef %.sink13.i, float noundef %.sink.i) #37
-  %23 = fpext float %22 to double
-  %24 = fdiv double %i.bf, %23
-  %25 = fptrunc double %24 to float
-  %26 = insertelement <2 x float> poison, float %.sink13.i, i64 0
-  %27 = insertelement <2 x float> %26, float %.sink.i, i64 1
-  %i.bg = insertelement <2 x float> poison, float %25, i64 0
+  %23 = extractelement <2 x float> %22, i64 0
+  %24 = extractelement <2 x float> %22, i64 1
+  %25 = call float @hypotf(float noundef %23, float noundef %24) #37
+  %26 = fpext float %25 to double
+  %27 = fdiv double %i.bf, %26
+  %28 = fptrunc double %27 to float
+  %i.bg = insertelement <2 x float> poison, float %28, i64 0
   %i.bh = shufflevector <2 x float> %i.bg, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.bi = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %27, <2 x float> %i.bh, <2 x float> splat (float 1.000000e+00))
+  %i.bi = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %22, <2 x float> %i.bh, <2 x float> splat (float 1.000000e+00))
   %i.bj = fmul <2 x float> %i.bi, splat (float 5.000000e-01) ; 2 uses
   %i.bk = load ptr, ptr %i.l, align 8, !tbaa !1772, !nonnull !488, !align !659
   %i.bl = extractelement <2 x float> %i.bj, i64 0
@@ -1852,7 +1876,6 @@ bb.b:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 12
   %i.j = load <2 x i32>, ptr %i.i, align 4, !tbaa !53
   %i.k = sitofp <2 x i32> %i.j to <2 x float>     ; 2 uses
-  %4 = shufflevector <2 x float> %i.k, <2 x float> poison, <2 x i32> <i32 1, i32 0>
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #30
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !1788, !nonnull !488, !align !659
@@ -1952,53 +1975,62 @@ _ZNK11OpenImageIO4v3_18ImageBuf12IteratorBase4doneEv.exit.thread: ; preds = %_ZN
   %i.au = sitofp i32 %.pre to float
   %i.av = sitofp i32 %i.at to float
   %i.aw = fsub float %i.w, %i.av
-  %5 = load ptr, ptr %i.x, align 8, !tbaa !1789, !nonnull !488
-  %6 = load i8, ptr %5, align 1, !tbaa !485, !range !487, !noundef !488
-  %7 = trunc nuw i8 %6 to i1
-  %8 = insertelement <2 x float> poison, float %i.aw, i64 0
-  %9 = insertelement <2 x float> %8, float %i.au, i64 1
-  %10 = fadd <2 x float> %9, splat (float 5.000000e-01)
-  %11 = fdiv <2 x float> %10, %4
-  %i.ax = fpext <2 x float> %11 to <2 x double>
-  %i.ay = fmul <2 x double> %i.ax, <double f0x400921FB54442D18, double f0x401921FB54442D18>
-  %12 = fptrunc <2 x double> %i.ay to <2 x float>
-  %13 = call { <2 x float>, <2 x float> } @llvm.sincos.v2f32(<2 x float> %12) ; 2 uses
-  %14 = extractvalue { <2 x float>, <2 x float> } %13, 0 ; 2 uses
-  %15 = extractelement <2 x float> %14, i64 0     ; 3 uses
-  %16 = extractvalue { <2 x float>, <2 x float> } %13, 1 ; 2 uses
-  %17 = extractelement <2 x float> %16, i64 0     ; 2 uses
-  %18 = extractelement <2 x float> %16, i64 1     ; 2 uses
-  %19 = extractelement <2 x float> %14, i64 1     ; 2 uses
-  br i1 %7, label %bb.j, label %bb.k
+  %4 = insertelement <2 x float> poison, float %i.au, i64 0
+  %5 = insertelement <2 x float> %4, float %i.aw, i64 1
+  %6 = fadd <2 x float> %5, splat (float 5.000000e-01)
+  %7 = fdiv <2 x float> %6, %i.k
+  %8 = load ptr, ptr %i.x, align 8, !tbaa !1789, !nonnull !488
+  %9 = load i8, ptr %8, align 1, !tbaa !485, !range !487, !noundef !488
+  %10 = trunc nuw i8 %9 to i1
+  %i.ax = fpext <2 x float> %7 to <2 x double>
+  %i.ay = fmul <2 x double> %i.ax, <double f0x401921FB54442D18, double f0x400921FB54442D18> ; 2 uses
+  %11 = extractelement <2 x double> %i.ay, i64 0
+  %12 = fptrunc double %11 to float               ; 2 uses
+  %13 = extractelement <2 x double> %i.ay, i64 1
+  %14 = fptrunc double %13 to float
+  %sincos.i.i = call { float, float } @llvm.sincos.f32(float %14) ; 2 uses
+  %sin.i.i = extractvalue { float, float } %sincos.i.i, 0 ; 3 uses
+  %cos.i.i = extractvalue { float, float } %sincos.i.i, 1 ; 2 uses
+  br i1 %10, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %_ZNK11OpenImageIO4v3_18ImageBuf12IteratorBase4doneEv.exit.thread
-  %i.az = fmul float %19, %15
-  %i.ba = fneg float %15
-  %i.bb = fmul float %18, %i.ba
+  %sincos7.i = call { float, float } @llvm.sincos.f32(float %12) ; 2 uses
+  %sin8.i = extractvalue { float, float } %sincos7.i, 0
+  %cos9.i = extractvalue { float, float } %sincos7.i, 1
+  %i.az = fmul float %sin8.i, %sin.i.i
+  %i.ba = fneg float %sin.i.i
+  %i.bb = fmul float %cos9.i, %i.ba
+  %15 = insertelement <2 x float> poison, float %i.az, i64 0
+  %16 = insertelement <2 x float> %15, float %cos.i.i, i64 1
   br label %_ZN11OpenImageIO4v3_114latlong_to_dirEffb.exit
 
 bb.k:                                             ; preds = %_ZNK11OpenImageIO4v3_18ImageBuf12IteratorBase4doneEv.exit.thread
-  %i.bc = fneg float %15                          ; 2 uses
-  %20 = fmul float %18, %i.bc
-  %21 = fmul float %19, %i.bc
+  %i.bc = fneg float %sin.i.i
+  %sincos.i = call { float, float } @llvm.sincos.f32(float %12) ; 2 uses
+  %sin.i = extractvalue { float, float } %sincos.i, 0
+  %cos.i = extractvalue { float, float } %sincos.i, 1
+  %17 = insertelement <2 x float> poison, float %cos.i, i64 0
+  %18 = insertelement <2 x float> %17, float %sin.i, i64 1
+  %19 = insertelement <2 x float> poison, float %i.bc, i64 0
+  %20 = shufflevector <2 x float> %19, <2 x float> poison, <2 x i32> zeroinitializer
+  %21 = fmul <2 x float> %18, %20
   br label %_ZN11OpenImageIO4v3_114latlong_to_dirEffb.exit
 
 _ZN11OpenImageIO4v3_114latlong_to_dirEffb.exit:   ; preds = %bb.k, %bb.j
-  %.sink13.i = phi float [ %i.az, %bb.j ], [ %20, %bb.k ] ; 2 uses
-  %.sink.i = phi float [ %17, %bb.j ], [ %21, %bb.k ] ; 2 uses
-  %cos.i.sink.i = phi float [ %i.bb, %bb.j ], [ %17, %bb.k ]
-  %i.bd = call float @llvm.acos.f32(float %cos.i.sink.i)
+  %.sink.i = phi float [ %i.bb, %bb.j ], [ %cos.i.i, %bb.k ]
+  %22 = phi <2 x float> [ %16, %bb.j ], [ %21, %bb.k ] ; 3 uses
+  %i.bd = call float @llvm.acos.f32(float %.sink.i)
   %i.be = fpext ninf float %i.bd to double
   %i.bf = fmul double %i.be, f0x3FD45F306DC9C883
-  %22 = call float @hypotf(float noundef %.sink13.i, float noundef %.sink.i) #37
-  %23 = fpext float %22 to double
-  %24 = fdiv double %i.bf, %23
-  %25 = fptrunc double %24 to float
-  %26 = insertelement <2 x float> poison, float %.sink13.i, i64 0
-  %27 = insertelement <2 x float> %26, float %.sink.i, i64 1
-  %i.bg = insertelement <2 x float> poison, float %25, i64 0
+  %23 = extractelement <2 x float> %22, i64 0
+  %24 = extractelement <2 x float> %22, i64 1
+  %25 = call float @hypotf(float noundef %23, float noundef %24) #37
+  %26 = fpext float %25 to double
+  %27 = fdiv double %i.bf, %26
+  %28 = fptrunc double %27 to float
+  %i.bg = insertelement <2 x float> poison, float %28, i64 0
   %i.bh = shufflevector <2 x float> %i.bg, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.bi = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %27, <2 x float> %i.bh, <2 x float> splat (float 1.000000e+00))
+  %i.bi = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %22, <2 x float> %i.bh, <2 x float> splat (float 1.000000e+00))
   %i.bj = fmul <2 x float> %i.bi, splat (float 5.000000e-01) ; 2 uses
   %i.bk = load ptr, ptr %i.l, align 8, !tbaa !1788, !nonnull !488, !align !659
   %i.bl = extractelement <2 x float> %i.bj, i64 0
@@ -2401,6 +2433,9 @@ declare double @llvm.fabs.f64(double) #23
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.smax.i64(i64, i64) #23
 
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare { float, float } @llvm.sincos.f32(float) #18
+
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #29
 
@@ -2439,9 +2474,6 @@ declare <2 x double> @llvm.fmuladd.v2f64(<2 x double>, <2 x double>, <2 x double
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x float> @llvm.sqrt.v2f32(<2 x float>) #23
-
-; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare { <2 x float>, <2 x float> } @llvm.sincos.v2f32(<2 x float>) #18
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x float> @llvm.fmuladd.v4f32(<4 x float>, <4 x float>, <4 x float>) #23
