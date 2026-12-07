@@ -202,10 +202,8 @@ bb.a:
   %3 = alloca %"class.cvc5::internal::Rational", align 8 ; 5 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4
   %i.b = load i32, ptr %i.a, align 4, !tbaa !21   ; 4 uses
-  %4 = tail call noundef i32 @llvm.scmp.i32.i32(i32 %i.b, i32 0)
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.d = load i32, ptr %i.c, align 4, !tbaa !21   ; 4 uses
-  %5 = tail call noundef i32 @llvm.scmp.i32.i32(i32 %i.d, i32 0)
   %i.e = icmp eq i32 %i.b, 0
   br i1 %i.e, label %bb.b, label %bb.c
 
@@ -229,7 +227,7 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.m
 
 bb.f:                                             ; preds = %bb.d
-  %i.l = and i32 %5, %4
+  %i.l = and i32 %i.d, %i.b
   %or.cond3.not = icmp sgt i32 %i.l, -1
   br i1 %or.cond3.not, label %bb.h, label %bb.g
 
@@ -631,9 +629,6 @@ declare void @_ZSt24__throw_out_of_range_fmtPKcz(ptr noundef, ...) local_unnamed
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare double @llvm.fabs.f64(double) #12
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare range(i32 -1, 2) i32 @llvm.scmp.i32.i32(i32, i32) #12
 
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
