@@ -205,7 +205,7 @@ bb.p:                                             ; preds = %bb.n
 .lr.ph98.preheader:                               ; preds = %.preheader
   %narrow = sub nuw nsw i32 4, %i.aa
   %i.av = zext nneg i32 %narrow to i64
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %.0.lcssa, i8 0, i64 range(i64 0, 8) %i.av, i1 false), !tbaa !24
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %.0.lcssa, i8 0, i64 range(i64 0, 5) %i.av, i1 false), !tbaa !24
   br label %._crit_edge99
 
 bb.q:                                             ; preds = %.lr.ph93.split, %bb.q

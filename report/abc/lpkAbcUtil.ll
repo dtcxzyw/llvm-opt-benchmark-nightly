@@ -80,15 +80,15 @@ Kit_TruthCopy.exit.preheader:
   %i.x = tail call i32 @Kit_TruthSupport(ptr noundef %2, i32 noundef %i.w) #14
   %i.y = getelementptr inbounds nuw i8, ptr %i.i, i64 12
   store i32 %i.x, ptr %i.y, align 4, !tbaa !16
+  %6 = getelementptr inbounds nuw i8, ptr %i.i, i64 228
   %i.z = and i32 %.val34, 31                      ; 2 uses
   %i.aa = icmp samesign ult i32 %i.z, 6
   %i.ab = add nsw i32 %i.z, -5
   %i.ac = shl nuw nsw i32 1, %i.ab
   %spec.select.i = select i1 %i.aa, i32 1, i32 %i.ac
   %i.ad = zext nneg i32 %spec.select.i to i64
-  %scevgep = getelementptr i8, ptr %i.i, i64 228
   %i.ae = shl nuw nsw i64 %i.ad, 2
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep, ptr noundef nonnull align 4 dereferenceable(1) %2, i64 %i.ae, i1 false), !tbaa !17
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %6, ptr noundef nonnull align 4 dereferenceable(1) %2, i64 %i.ae, i1 false), !tbaa !17
   %.val = load i32, ptr %i.a, align 4, !tbaa !11  ; 11 uses
   %i.af = icmp sgt i32 %.val, 0
   br i1 %i.af, label %.lr.ph, label %.critedge
@@ -265,6 +265,7 @@ Kit_TruthCopy.exit:
   %i.w = tail call i32 @Kit_TruthSupport(ptr noundef %1, i32 noundef %i.v) #14
   %i.x = getelementptr inbounds nuw i8, ptr %i.i, i64 12
   store i32 %i.w, ptr %i.x, align 4, !tbaa !16
+  %2 = getelementptr inbounds nuw i8, ptr %i.i, i64 228
   %i.y = load i32, ptr %i.a, align 8
   %i.z = lshr i32 %i.y, 7
   %i.aa = and i32 %i.z, 31                        ; 2 uses
@@ -273,9 +274,8 @@ Kit_TruthCopy.exit:
   %i.ad = shl nuw nsw i32 1, %i.ac
   %spec.select.i = select i1 %i.ab, i32 1, i32 %i.ad
   %i.ae = zext nneg i32 %spec.select.i to i64
-  %scevgep = getelementptr i8, ptr %i.i, i64 228
   %i.af = shl nuw nsw i64 %i.ae, 2
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep, ptr noundef nonnull align 4 dereferenceable(1) %1, i64 %i.af, i1 false), !tbaa !17
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %2, ptr noundef nonnull align 4 dereferenceable(1) %1, i64 %i.af, i1 false), !tbaa !17
   %i.ag = getelementptr inbounds nuw i8, ptr %i.i, i64 212
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 212
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %i.ag, ptr noundef nonnull align 4 dereferenceable(16) %i.ah, i64 16, i1 false)

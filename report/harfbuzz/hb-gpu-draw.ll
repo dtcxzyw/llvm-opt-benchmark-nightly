@@ -205,12 +205,12 @@ _ZN11hb_vector_tIjLb0EE6resizeEi.exit549:         ; preds = %bb.y, %bb.z
   %i.ic = load ptr, ptr %i.ib, align 8, !tbaa !137 ; 4 uses
   %i.id = zext nneg i32 %i.fk to i64              ; 10 uses
   %i.ie = shl nuw nsw i64 %i.id, 2
-  tail call void @llvm.memset.p0.i64(ptr align 4 %i.ic, i8 0, i64 range(i64 0, 125) %i.ie, i1 false), !tbaa !45
+  tail call void @llvm.memset.p0.i64(ptr align 4 %i.ic, i8 0, i64 range(i64 0, 65) %i.ie, i1 false), !tbaa !45
   %i.if = getelementptr inbounds nuw i8, ptr %0, i64 160 ; 4 uses
   %i.ig = load ptr, ptr %i.if, align 8, !tbaa !138 ; 4 uses
   %i.ih = zext nneg i32 %i.hp to i64              ; 10 uses
   %i.ii = shl nuw nsw i64 %i.ih, 2
-  tail call void @llvm.memset.p0.i64(ptr align 4 %i.ig, i8 0, i64 range(i64 0, 125) %i.ii, i1 false), !tbaa !45
+  tail call void @llvm.memset.p0.i64(ptr align 4 %i.ig, i8 0, i64 range(i64 0, 65) %i.ii, i1 false), !tbaa !45
   %i.ij = load ptr, ptr %i.es, align 8, !tbaa !135
   %i.ik = extractelement <2 x double> %i.ff, i64 1
   %i.il = fcmp ogt double %i.ik, 0.000000e+00
