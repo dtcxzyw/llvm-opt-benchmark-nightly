@@ -45,7 +45,7 @@ target triple = "x86_64-pc-linux-gnu"
 @21 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 245, i32 2 }, ptr @20, i8 2, i8 1 }
 
 ; Function Attrs: nounwind uwtable
-define void @b3ComputeSphereMass(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3MassData) align 4 captures(none) %0, ptr noundef %1, float noundef %2) local_unnamed_addr #0 !func_sanitize !32 {
+define void @b3ComputeSphereMass(ptr dead_on_unwind noalias writable sret(%struct.b3MassData) align 4 %0, ptr noundef %1, float noundef %2) local_unnamed_addr #0 !func_sanitize !32 {
 bb.a:
   %i.a = icmp ne ptr %1, null, !nosanitize !9
   %i.b = ptrtoint ptr %1 to i64, !nosanitize !9   ; 2 uses
@@ -336,39 +336,38 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.c
   %i.m = getelementptr inbounds nuw i8, ptr %3, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.m, ptr noundef nonnull align 8 dereferenceable(16) %2, i64 16, i1 false), !tbaa.struct !21
-  %i.n = getelementptr inbounds nuw i8, ptr %3, i64 32
-  %.sroa.011.0.copyload = load <2 x float>, ptr %1, align 8
-  %.sroa.412.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.sroa.412.0.copyload = load float, ptr %.sroa.412.0..sroa_idx, align 8
-  %.sroa.513.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 12
-  %.sroa.513.0.copyload = load <2 x float>, ptr %.sroa.513.0..sroa_idx, align 4 ; 6 uses
-  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 20
-  %.sroa.7.0.copyload = load <2 x float>, ptr %.sroa.7.0..sroa_idx, align 4 ; 5 uses
-  %.sroa.2.8.vec.extract65.i = extractelement <2 x float> %.sroa.7.0.copyload, i64 0
-  %.sroa.2.12.vec.extract.i = extractelement <2 x float> %.sroa.7.0.copyload, i64 1 ; 2 uses
-  %i.o = fsub <2 x float> zeroinitializer, %.sroa.011.0.copyload ; 4 uses
-  %i.p = fsub float 0.000000e+00, %.sroa.412.0.copyload ; 3 uses
+  %i.n = getelementptr inbounds nuw i8, ptr %1, i64 20
+  %.sroa.011.0.copyload = load <2 x float>, ptr %i.n, align 4 ; 5 uses
+  %.sroa.412.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 12
+  %.sroa.5.0.copyload = load <2 x float>, ptr %.sroa.412.0..sroa_idx, align 4 ; 6 uses
+  %.sroa.513.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %.sroa.4.0.copyload = load float, ptr %.sroa.513.0..sroa_idx, align 8
+  %.sroa.7.0.copyload = load <2 x float>, ptr %1, align 8
+  %.sroa.2.8.vec.extract65.i = extractelement <2 x float> %.sroa.011.0.copyload, i64 0
+  %.sroa.2.12.vec.extract.i = extractelement <2 x float> %.sroa.011.0.copyload, i64 1 ; 2 uses
+  %i.o = fsub <2 x float> zeroinitializer, %.sroa.7.0.copyload ; 4 uses
+  %i.p = fsub float 0.000000e+00, %.sroa.4.0.copyload ; 3 uses
   %i.q = shufflevector <2 x float> %i.o, <2 x float> poison, <2 x i32> <i32 1, i32 0> ; 2 uses
   %i.r = insertelement <2 x float> %i.q, float %i.p, i64 1 ; 2 uses
-  %i.s = fmul <2 x float> %i.r, %.sroa.513.0.copyload
-  %i.t = shufflevector <2 x float> %.sroa.7.0.copyload, <2 x float> %.sroa.513.0.copyload, <2 x i32> <i32 0, i32 2> ; 3 uses
-  %i.u = fmul <2 x float> %i.o, %i.t
-  %i.v = shufflevector <2 x float> %.sroa.513.0.copyload, <2 x float> %.sroa.7.0.copyload, <2 x i32> <i32 1, i32 2> ; 3 uses
-  %i.w = fmul <2 x float> %i.o, %i.v
+  %i.s = fmul <2 x float> %.sroa.5.0.copyload, %i.r
+  %i.t = shufflevector <2 x float> %.sroa.011.0.copyload, <2 x float> %.sroa.5.0.copyload, <2 x i32> <i32 0, i32 2> ; 3 uses
+  %i.u = fmul <2 x float> %i.t, %i.o
+  %i.v = shufflevector <2 x float> %.sroa.5.0.copyload, <2 x float> %.sroa.011.0.copyload, <2 x i32> <i32 1, i32 2> ; 3 uses
+  %i.w = fmul <2 x float> %i.v, %i.o
   %i.x = insertelement <2 x float> %i.q, float %i.p, i64 0 ; 2 uses
-  %i.y = fmul <2 x float> %i.x, %.sroa.513.0.copyload
+  %i.y = fmul <2 x float> %.sroa.5.0.copyload, %i.x
   %i.z = fsub <2 x float> %i.s, %i.w
   %i.aa = fsub <2 x float> %i.u, %i.y
-  %i.ab = shufflevector <2 x float> %.sroa.7.0.copyload, <2 x float> poison, <2 x i32> <i32 1, i32 1> ; 2 uses
-  %i.ac = fmul <2 x float> %i.x, %i.ab
-  %i.ad = fmul <2 x float> %i.r, %i.ab
+  %i.ab = shufflevector <2 x float> %.sroa.011.0.copyload, <2 x float> poison, <2 x i32> <i32 1, i32 1> ; 2 uses
+  %i.ac = fmul <2 x float> %i.ab, %i.x
+  %i.ad = fmul <2 x float> %i.ab, %i.r
   %i.ae = fsub <2 x float> %i.z, %i.ac            ; 2 uses
   %i.af = fsub <2 x float> %i.aa, %i.ad           ; 2 uses
   %i.ag = fmul <2 x float> %i.v, %i.ae
   %i.ah = fmul <2 x float> %i.t, %i.af
   %i.ai = fsub <2 x float> %i.ag, %i.ah
   %i.aj = shufflevector <2 x float> %i.af, <2 x float> %i.ae, <2 x i32> <i32 0, i32 3>
-  %i.ak = fmul <2 x float> %.sroa.513.0.copyload, %i.aj ; 2 uses
+  %i.ak = fmul <2 x float> %.sroa.5.0.copyload, %i.aj ; 2 uses
   %shift = shufflevector <2 x float> %i.ak, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
   %foldExtExtBinop = fsub <2 x float> %i.ak, %shift
   %i.al = extractelement <2 x float> %foldExtExtBinop, i64 0
@@ -376,6 +375,7 @@ bb.e:                                             ; preds = %bb.c
   %i.an = fadd <2 x float> %i.o, %i.am
   %i.ao = fmul float %i.al, 2.000000e+00
   %i.ap = fadd float %i.p, %i.ao
+  %6 = getelementptr inbounds nuw i8, ptr %3, i64 32
   %i.aq = fmul float %.sroa.2.12.vec.extract.i, 0.000000e+00 ; 2 uses
   %i.ar = fmul <2 x float> %i.v, zeroinitializer  ; 2 uses
   %i.as = fmul <2 x float> %i.t, zeroinitializer  ; 3 uses
@@ -386,8 +386,8 @@ bb.e:                                             ; preds = %bb.c
   %i.ax = insertelement <2 x float> poison, float %i.aq, i64 0
   %i.ay = shufflevector <2 x float> %i.ax, <2 x float> poison, <2 x i32> zeroinitializer
   %i.az = fadd <2 x float> %i.ay, %i.at
-  %i.ba = fadd float %i.aw, %i.aq
-  %i.bb = fsub <2 x float> %i.az, %.sroa.513.0.copyload
+  %i.ba = fadd float %i.aq, %i.aw
+  %i.bb = fsub <2 x float> %i.az, %.sroa.5.0.copyload
   %i.bc = fsub float %i.ba, %.sroa.2.8.vec.extract65.i
   %.sroa.231.8.vec.insert.i = insertelement <2 x float> poison, float %i.bc, i64 0
   %i.bd = fadd float %i.au, %i.av
@@ -395,7 +395,7 @@ bb.e:                                             ; preds = %bb.c
   %i.bf = fadd float %i.be, %i.bd
   %i.bg = fadd float %.sroa.2.12.vec.extract.i, %i.bf
   %.sroa.231.12.vec.insert.i = insertelement <2 x float> %.sroa.231.8.vec.insert.i, float %i.bg, i64 1
-  store <2 x float> %i.an, ptr %i.n, align 8, !tbaa !15
+  store <2 x float> %i.an, ptr %6, align 8, !tbaa !15
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 40
   store float %i.ap, ptr %.sroa.4.0..sroa_idx, align 8, !tbaa !15
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 44
@@ -428,7 +428,7 @@ declare void @b3ShapeDistance(ptr dead_on_unwind writable sret(%struct.b3Distanc
 declare float @b3GetLengthUnitsPerMeter() local_unnamed_addr #5
 
 ; Function Attrs: nounwind uwtable
-define void @b3RayCastSphere(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3CastOutput) align 4 captures(none) initializes((0, 48)) %0, ptr noundef %1, ptr noundef %2) local_unnamed_addr #3 !func_sanitize !26 {
+define void @b3RayCastSphere(ptr dead_on_unwind noalias writable sret(%struct.b3CastOutput) align 4 initializes((0, 48)) %0, ptr noundef %1, ptr noundef %2) local_unnamed_addr #3 !func_sanitize !26 {
 bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(48) %0, i8 0, i64 48, i1 false)
   %i.a = icmp ne ptr %1, null, !nosanitize !9
@@ -627,7 +627,7 @@ declare float @sqrtf(float noundef) local_unnamed_addr #6
 declare void @b3Log(ptr noundef, ...) local_unnamed_addr #5
 
 ; Function Attrs: nounwind uwtable
-define void @b3RayCastHollowSphere(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3CastOutput) align 4 captures(none) %0, ptr noundef %1, ptr noundef %2) local_unnamed_addr #3 !func_sanitize !26 {
+define void @b3RayCastHollowSphere(ptr dead_on_unwind noalias writable sret(%struct.b3CastOutput) align 4 %0, ptr noundef %1, ptr noundef %2) local_unnamed_addr #3 !func_sanitize !26 {
 bb.a:
   %i.a = icmp ne ptr %1, null, !nosanitize !9
   %i.b = ptrtoint ptr %1 to i64, !nosanitize !9   ; 2 uses

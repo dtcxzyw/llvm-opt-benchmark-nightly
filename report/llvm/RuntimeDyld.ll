@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %i.a, i64 32 ; 2 uses
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !124  ; 3 uses
   %.not.i.i.i.i.i.i = icmp eq ptr %i.l, null
-  br i1 %.not.i.i.i.i.i.i, label %4, label %bb.c
+  br i1 %.not.i.i.i.i.i.i, label %_ZNSt3mapIN4llvm9StringRefENS0_18JITEvaluatedSymbolESt4lessIS1_ESaISt4pairIKS1_S2_EEEC2EOS9_.exit.i.i.a, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.m = getelementptr inbounds nuw i8, ptr %i.a, i64 24 ; 3 uses
@@ -213,35 +213,35 @@ bb.c:                                             ; preds = %bb.b
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.l, ptr %i.o, align 8, !tbaa !124
   %i.p = getelementptr inbounds nuw i8, ptr %i.a, i64 40 ; 2 uses
-  %2 = load ptr, ptr %i.p, align 8, !tbaa !125
-  %i.q = getelementptr inbounds nuw i8, ptr %i.a, i64 48 ; 2 uses
-  %3 = load ptr, ptr %i.q, align 8, !tbaa !126
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %i.q = getelementptr inbounds nuw i8, ptr %i.a, i64 48
+  %3 = load <2 x ptr>, ptr %i.p, align 8, !tbaa !130
+  store <2 x ptr> %3, ptr %2, align 8, !tbaa !130
   %i.r = getelementptr inbounds nuw i8, ptr %i.l, i64 8
   store ptr %i.j, ptr %i.r, align 8, !tbaa !187
   %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 56 ; 2 uses
   %i.t = load i64, ptr %i.s, align 8, !tbaa !127
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 40
+  store i64 %i.t, ptr %4, align 8, !tbaa !127
   store ptr null, ptr %i.k, align 8, !tbaa !124
   store ptr %i.m, ptr %i.p, align 8, !tbaa !125
   store ptr %i.m, ptr %i.q, align 8, !tbaa !126
   store i64 0, ptr %i.s, align 8, !tbaa !127
-  br label %_ZNSt3mapIN4llvm9StringRefENS0_18JITEvaluatedSymbolESt4lessIS1_ESaISt4pairIKS1_S2_EEEC2EOS9_.exit.i.i.a
+  br label %_ZNSt3mapIN4llvm9StringRefENS0_18JITEvaluatedSymbolESt4lessIS1_ESaISt4pairIKS1_S2_EEEC2EOS9_.exit.i.i
 
-4:                                                ; preds = %bb.b
+_ZNSt3mapIN4llvm9StringRefENS0_18JITEvaluatedSymbolESt4lessIS1_ESaISt4pairIKS1_S2_EEEC2EOS9_.exit.i.i.a: ; preds = %bb.b
   %5 = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr null, ptr %5, align 8, !tbaa !124
-  br label %_ZNSt3mapIN4llvm9StringRefENS0_18JITEvaluatedSymbolESt4lessIS1_ESaISt4pairIKS1_S2_EEEC2EOS9_.exit.i.i.a
-
-_ZNSt3mapIN4llvm9StringRefENS0_18JITEvaluatedSymbolESt4lessIS1_ESaISt4pairIKS1_S2_EEEC2EOS9_.exit.i.i.a: ; preds = %4, %bb.c
-  %.sink2 = phi ptr [ %i.j, %4 ], [ %2, %bb.c ]
-  %.sink1 = phi ptr [ %i.j, %4 ], [ %3, %bb.c ]
-  %.sink = phi i64 [ 0, %4 ], [ %i.t, %bb.c ]
-  %.sink.i.i.i.i.i.i = phi i32 [ 0, %4 ], [ %i.n, %bb.c ]
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store ptr %.sink2, ptr %i.u, align 8, !tbaa !125
+  store ptr %i.j, ptr %i.u, align 8, !tbaa !125
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store ptr %.sink1, ptr %i.v, align 8, !tbaa !126
+  store ptr %i.j, ptr %i.v, align 8, !tbaa !126
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i64 %.sink, ptr %i.w, align 8, !tbaa !127
+  store i64 0, ptr %i.w, align 8, !tbaa !127
+  br label %_ZNSt3mapIN4llvm9StringRefENS0_18JITEvaluatedSymbolESt4lessIS1_ESaISt4pairIKS1_S2_EEEC2EOS9_.exit.i.i
+
+_ZNSt3mapIN4llvm9StringRefENS0_18JITEvaluatedSymbolESt4lessIS1_ESaISt4pairIKS1_S2_EEEC2EOS9_.exit.i.i: ; preds = %_ZNSt3mapIN4llvm9StringRefENS0_18JITEvaluatedSymbolESt4lessIS1_ESaISt4pairIKS1_S2_EEEC2EOS9_.exit.i.i.a, %bb.c
+  %.sink.i.i.i.i.i.i = phi i32 [ 0, %_ZNSt3mapIN4llvm9StringRefENS0_18JITEvaluatedSymbolESt4lessIS1_ESaISt4pairIKS1_S2_EEEC2EOS9_.exit.i.i.a ], [ %i.n, %bb.c ]
   store i32 %.sink.i.i.i.i.i.i, ptr %i.j, align 8, !tbaa !123
   br label %_ZN4llvm8ExpectedISt3mapINS_9StringRefENS_18JITEvaluatedSymbolESt4lessIS2_ESaISt4pairIKS2_S3_EEEEC2EOSB_.exit
 
@@ -252,7 +252,7 @@ bb.d:                                             ; preds = %bb.a
   store ptr null, ptr %i.x, align 8, !tbaa !157
   br label %_ZN4llvm8ExpectedISt3mapINS_9StringRefENS_18JITEvaluatedSymbolESt4lessIS2_ESaISt4pairIKS2_S3_EEEEC2EOSB_.exit
 
-_ZN4llvm8ExpectedISt3mapINS_9StringRefENS_18JITEvaluatedSymbolESt4lessIS2_ESaISt4pairIKS2_S3_EEEEC2EOSB_.exit: ; preds = %_ZNSt3mapIN4llvm9StringRefENS0_18JITEvaluatedSymbolESt4lessIS1_ESaISt4pairIKS1_S2_EEEC2EOS9_.exit.i.i.a, %bb.d
+_ZN4llvm8ExpectedISt3mapINS_9StringRefENS_18JITEvaluatedSymbolESt4lessIS2_ESaISt4pairIKS2_S3_EEEEC2EOSB_.exit: ; preds = %_ZNSt3mapIN4llvm9StringRefENS0_18JITEvaluatedSymbolESt4lessIS1_ESaISt4pairIKS1_S2_EEEC2EOS9_.exit.i.i, %bb.d
   store ptr null, ptr %1, align 8, !tbaa !141
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.aa = load ptr, ptr %i.z, align 8, !tbaa !139 ; 8 uses

@@ -202,14 +202,12 @@ bb.d:                                             ; preds = %bb.c
   %i.w = getelementptr inbounds nuw i8, ptr %3, i64 4128
   %i.x = getelementptr inbounds nuw i8, ptr %3, i64 4080
   %i.y = getelementptr inbounds nuw i8, ptr %3, i64 3880
-  %.sroa.5146.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %.sroa.6147.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 12
-  %i.z = getelementptr inbounds nuw i8, ptr %6, i64 8
-  %i.aa = getelementptr inbounds nuw i8, ptr %6, i64 16
-  %i.ab = getelementptr inbounds nuw i8, ptr %6, i64 24
-  %i.ac = getelementptr inbounds nuw i8, ptr %6, i64 32
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 40
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 44
+  %i.z = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %i.aa = getelementptr inbounds nuw i8, ptr %5, i64 12
+  %i.ab = getelementptr inbounds nuw i8, ptr %6, i64 8
+  %i.ac = getelementptr inbounds nuw i8, ptr %6, i64 16
+  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 24
+  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 32
   %i.ad = getelementptr inbounds nuw i8, ptr %6, i64 60
   %.not134 = icmp ugt ptr %i.t, inttoptr (i64 -81 to ptr)
   %i.ae = getelementptr inbounds nuw i8, ptr %3, i64 880
@@ -221,6 +219,8 @@ bb.d:                                             ; preds = %bb.c
   %i.aj = and i1 %i.m, %i.ai                      ; 3 uses
   %i.ak = sext i32 %0 to i64
   %wide.trip.count3354 = sext i32 %1 to i64
+  %.sroa.5.0..sroa_idx3353 = getelementptr inbounds nuw i8, ptr %6, i64 40
+  %.sroa.63354.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 44
   br label %.lr.ph1782.split.split.us
 
 .lr.ph1782.split.split.us:                        ; preds = %.lr.ph1782, %bb.bc
@@ -402,16 +402,16 @@ bb.u:                                             ; preds = %bb.t
 
 bb.v:                                             ; preds = %bb.u
   call void @b3GetBodyTransformQuick(ptr dead_on_unwind nonnull writable sret(%struct.b3Transform) align 4 %5, ptr noundef nonnull %3, ptr noundef nonnull %i.dr) #10
-  %.sroa.5146.0.copyload.us = load float, ptr %.sroa.5146.0..sroa_idx, align 8
+  %.sroa.5146.0.copyload.us = load float, ptr %i.z, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #10
   store ptr %3, ptr %6, align 8, !tbaa !112
-  store ptr %i.i, ptr %i.z, align 8, !tbaa !141
-  store ptr %i.am, ptr %i.aa, align 8, !tbaa !113
-  store ptr %i.bf, ptr %i.ab, align 8, !tbaa !114
+  store ptr %i.i, ptr %i.ab, align 8, !tbaa !141
+  store ptr %i.am, ptr %i.ac, align 8, !tbaa !113
+  store ptr %i.bf, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !114
   %i.en = load <2 x float>, ptr %5, align 8
-  store <2 x float> %i.en, ptr %i.ac, align 8, !tbaa !115
-  store float %.sroa.5146.0.copyload.us, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !115
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %.sroa.6.0..sroa_idx, ptr noundef nonnull align 4 dereferenceable(16) %.sroa.6147.0..sroa_idx, i64 16, i1 false)
+  store <2 x float> %i.en, ptr %.sroa.6.0..sroa_idx, align 8, !tbaa !115
+  store float %.sroa.5146.0.copyload.us, ptr %.sroa.5.0..sroa_idx3353, align 8, !tbaa !115
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %.sroa.63354.0..sroa_idx, ptr noundef nonnull align 4 dereferenceable(16) %i.aa, i64 16, i1 false)
   store i32 0, ptr %i.ad, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #10
   %i.eo = getelementptr inbounds nuw i8, ptr %i.bf, i64 40 ; 2 uses
@@ -814,21 +814,21 @@ bb.z:                                             ; preds = %._crit_edge, %bb.p,
   %i.cm = phi i32 [ %.pre, %._crit_edge ], [ %i.av, %bb.p ], [ %i.av, %bb.q ]
   call void @b3GetBodyTransform(ptr dead_on_unwind nonnull writable sret(%struct.b3Transform) align 4 %5, ptr noundef nonnull %i.p, i32 noundef %i.cm) #10
   %i.cn = getelementptr inbounds nuw i8, ptr %i.h, i64 24
-  %.sroa.683.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 52
-  %.sroa.683.0.copyload = load <2 x float>, ptr %.sroa.683.0..sroa_idx, align 4 ; 6 uses
-  %i.co = getelementptr inbounds nuw i8, ptr %2, i64 32
-  %.sroa.582.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 44
-  %.sroa.582.0.copyload = load <2 x float>, ptr %.sroa.582.0..sroa_idx, align 4 ; 10 uses
-  %.sroa.481.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 40
-  %.sroa.481.0.copyload = load float, ptr %.sroa.481.0..sroa_idx, align 8
-  %.sroa.080.0.copyload = load <2 x float>, ptr %i.co, align 8
-  %.sroa.679.sroa.4.0..sroa.679.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 20
-  %.sroa.679.sroa.4.0.copyload = load <2 x float>, ptr %.sroa.679.sroa.4.0..sroa.679.0..sroa_idx.sroa_idx, align 4 ; 5 uses
-  %.sroa.679.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 12
-  %.sroa.679.sroa.0.0.copyload = load <2 x float>, ptr %.sroa.679.0..sroa_idx, align 4 ; 7 uses
-  %.sroa.578.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %.sroa.683.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 20
+  %.sroa.683.0.copyload = load <2 x float>, ptr %.sroa.683.0..sroa_idx, align 4 ; 5 uses
+  %i.co = getelementptr inbounds nuw i8, ptr %5, i64 12
+  %.sroa.675.sroa.0.0.copyload = load <2 x float>, ptr %i.co, align 4 ; 7 uses
+  %.sroa.574.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %.sroa.481.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 52
+  %.sroa.679.0.copyload = load <2 x float>, ptr %.sroa.481.0..sroa_idx, align 4 ; 6 uses
+  %6 = getelementptr inbounds nuw i8, ptr %2, i64 32
+  %.sroa.679.sroa.4.0..sroa.679.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 44
+  %.sroa.679.sroa.4.0.copyload = load <2 x float>, ptr %.sroa.679.sroa.4.0..sroa.679.0..sroa_idx.sroa_idx, align 4 ; 10 uses
+  %.sroa.679.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 40
+  %.sroa.477.0.copyload = load float, ptr %.sroa.679.0..sroa_idx, align 8
+  %.sroa.076.0.copyload = load <2 x float>, ptr %6, align 8
   %i.cp = load i32, ptr %i.cn, align 8, !tbaa !151
-  %.sroa.578.0.copyload = load float, ptr %.sroa.578.0..sroa_idx, align 8
+  %.sroa.578.0.copyload = load float, ptr %.sroa.574.0..sroa_idx, align 8
   %i.cq = load <2 x float>, ptr %5, align 8
   %i.cr = call { ptr, i64 } @b3MakeShapeProxy(ptr noundef nonnull %i.y) #10 ; 2 uses
   %i.cs = extractvalue { ptr, i64 } %i.cr, 0      ; 3 uses
@@ -836,20 +836,20 @@ bb.z:                                             ; preds = %._crit_edge, %bb.p,
   %.sroa.445.sroa.0.0.extract.trunc.i = trunc i64 %i.ct to i32 ; 2 uses
   %.sroa.445.sroa.4.0.extract.shift.i = lshr i64 %i.ct, 32
   %.sroa.445.sroa.4.0.extract.trunc.i = trunc nuw i64 %.sroa.445.sroa.4.0.extract.shift.i to i32
-  %i.cu = fsub <2 x float> %i.cq, %.sroa.080.0.copyload ; 4 uses
-  %i.cv = fsub float %.sroa.578.0.copyload, %.sroa.481.0.copyload ; 3 uses
+  %i.cu = fsub <2 x float> %i.cq, %.sroa.076.0.copyload ; 4 uses
+  %i.cv = fsub float %.sroa.578.0.copyload, %.sroa.477.0.copyload ; 3 uses
   %i.cw = shufflevector <2 x float> %i.cu, <2 x float> poison, <2 x i32> <i32 1, i32 0> ; 2 uses
   %i.cx = insertelement <2 x float> %i.cw, float %i.cv, i64 1 ; 2 uses
-  %i.cy = fmul <2 x float> %.sroa.582.0.copyload, %i.cx
-  %i.cz = shufflevector <2 x float> %.sroa.683.0.copyload, <2 x float> %.sroa.582.0.copyload, <2 x i32> <i32 0, i32 2> ; 3 uses
+  %i.cy = fmul <2 x float> %.sroa.679.sroa.4.0.copyload, %i.cx
+  %i.cz = shufflevector <2 x float> %.sroa.679.0.copyload, <2 x float> %.sroa.679.sroa.4.0.copyload, <2 x i32> <i32 0, i32 2> ; 3 uses
   %i.da = fmul <2 x float> %i.cz, %i.cu
-  %i.db = shufflevector <2 x float> %.sroa.582.0.copyload, <2 x float> %.sroa.683.0.copyload, <2 x i32> <i32 1, i32 2> ; 3 uses
+  %i.db = shufflevector <2 x float> %.sroa.679.sroa.4.0.copyload, <2 x float> %.sroa.679.0.copyload, <2 x i32> <i32 1, i32 2> ; 3 uses
   %i.dc = fmul <2 x float> %i.db, %i.cu
   %i.dd = insertelement <2 x float> %i.cw, float %i.cv, i64 0 ; 2 uses
-  %i.de = fmul <2 x float> %.sroa.582.0.copyload, %i.dd
+  %i.de = fmul <2 x float> %.sroa.679.sroa.4.0.copyload, %i.dd
   %i.df = fsub <2 x float> %i.cy, %i.dc
   %i.dg = fsub <2 x float> %i.da, %i.de
-  %i.dh = shufflevector <2 x float> %.sroa.683.0.copyload, <2 x float> poison, <2 x i32> <i32 1, i32 1> ; 3 uses
+  %i.dh = shufflevector <2 x float> %.sroa.679.0.copyload, <2 x float> poison, <2 x i32> <i32 1, i32 1> ; 3 uses
   %i.di = fmul <2 x float> %i.dh, %i.dd
   %i.dj = fmul <2 x float> %i.dh, %i.cx
   %i.dk = fsub <2 x float> %i.df, %i.di           ; 2 uses
@@ -857,8 +857,8 @@ bb.z:                                             ; preds = %._crit_edge, %bb.p,
   %i.dm = fmul <2 x float> %i.db, %i.dk
   %i.dn = fmul <2 x float> %i.cz, %i.dl
   %i.do = fsub <2 x float> %i.dm, %i.dn
-  %foldExtExtBinop = fmul <2 x float> %.sroa.582.0.copyload, %i.dl
-  %foldExtExtBinop135.a = fmul <2 x float> %.sroa.582.0.copyload, %i.dk
+  %foldExtExtBinop = fmul <2 x float> %.sroa.679.sroa.4.0.copyload, %i.dl
+  %foldExtExtBinop135.a = fmul <2 x float> %.sroa.679.sroa.4.0.copyload, %i.dk
   %shift = shufflevector <2 x float> %foldExtExtBinop135.a, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
   %foldExtExtBinop137.a = fsub <2 x float> %foldExtExtBinop, %shift
   %i.dp = extractelement <2 x float> %foldExtExtBinop137.a, i64 0
@@ -866,21 +866,21 @@ bb.z:                                             ; preds = %._crit_edge, %bb.p,
   %i.dr = fadd <2 x float> %i.cu, %i.dq
   %i.ds = fmul float %i.dp, 2.000000e+00
   %i.dt = fadd float %i.cv, %i.ds
-  %shift153 = shufflevector <2 x float> %.sroa.679.sroa.0.0.copyload, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %foldExtExtBinop154 = fmul <2 x float> %.sroa.683.0.copyload, %shift153
+  %shift153 = shufflevector <2 x float> %.sroa.675.sroa.0.0.copyload, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
+  %foldExtExtBinop154 = fmul <2 x float> %.sroa.679.0.copyload, %shift153
   %i.du = extractelement <2 x float> %foldExtExtBinop154, i64 0
-  %i.dv = shufflevector <2 x float> %.sroa.679.sroa.4.0.copyload, <2 x float> %.sroa.679.sroa.0.0.copyload, <2 x i32> <i32 0, i32 2>
-  %i.dw = fmul <2 x float> %.sroa.582.0.copyload, %i.dv
-  %i.dx = fmul <2 x float> %i.cz, %.sroa.679.sroa.0.0.copyload
+  %i.dv = shufflevector <2 x float> %.sroa.683.0.copyload, <2 x float> %.sroa.675.sroa.0.0.copyload, <2 x i32> <i32 0, i32 2>
+  %i.dw = fmul <2 x float> %.sroa.679.sroa.4.0.copyload, %i.dv
+  %i.dx = fmul <2 x float> %i.cz, %.sroa.675.sroa.0.0.copyload
   %i.dy = fsub <2 x float> %i.dw, %i.dx
-  %i.dz = shufflevector <2 x float> %.sroa.679.sroa.0.0.copyload, <2 x float> %.sroa.679.sroa.4.0.copyload, <2 x i32> <i32 1, i32 2>
+  %i.dz = shufflevector <2 x float> %.sroa.675.sroa.0.0.copyload, <2 x float> %.sroa.683.0.copyload, <2 x i32> <i32 1, i32 2>
   %i.ea = fmul <2 x float> %i.dh, %i.dz
   %i.eb = fadd <2 x float> %i.ea, %i.dy
-  %i.ec = shufflevector <2 x float> %.sroa.679.sroa.4.0.copyload, <2 x float> poison, <2 x i32> <i32 1, i32 1>
+  %i.ec = shufflevector <2 x float> %.sroa.683.0.copyload, <2 x float> poison, <2 x i32> <i32 1, i32 1>
   %i.ed = fmul <2 x float> %i.db, %i.ec
   %i.ee = fsub <2 x float> %i.eb, %i.ed           ; 5 uses
-  %i.ef = shufflevector <2 x float> %.sroa.582.0.copyload, <2 x float> %.sroa.683.0.copyload, <4 x i32> <i32 1, i32 3, i32 0, i32 3>
-  %i.eg = shufflevector <2 x float> %.sroa.679.sroa.4.0.copyload, <2 x float> %.sroa.679.sroa.0.0.copyload, <4 x i32> <i32 0, i32 2, i32 1, i32 1>
+  %i.ef = shufflevector <2 x float> %.sroa.679.sroa.4.0.copyload, <2 x float> %.sroa.679.0.copyload, <4 x i32> <i32 1, i32 3, i32 0, i32 3>
+  %i.eg = shufflevector <2 x float> %.sroa.683.0.copyload, <2 x float> %.sroa.675.sroa.0.0.copyload, <4 x i32> <i32 0, i32 2, i32 1, i32 1>
   %i.eh = fmul <4 x float> %i.ef, %i.eg           ; 4 uses
   %i.ei = extractelement <4 x float> %i.eh, i64 0
   %i.ej = fsub float %i.du, %i.ei
@@ -888,11 +888,11 @@ bb.z:                                             ; preds = %._crit_edge, %bb.p,
   %i.el = fadd float %i.ek, %i.ej
   %i.em = extractelement <4 x float> %i.eh, i64 2
   %i.en = fsub float %i.el, %i.em                 ; 4 uses
-  %foldExtExtBinop139.a = fmul <2 x float> %.sroa.582.0.copyload, %.sroa.679.sroa.0.0.copyload
-  %foldExtExtBinop141 = fmul <2 x float> %.sroa.582.0.copyload, %.sroa.679.sroa.0.0.copyload
+  %foldExtExtBinop139.a = fmul <2 x float> %.sroa.679.sroa.4.0.copyload, %.sroa.675.sroa.0.0.copyload
+  %foldExtExtBinop141 = fmul <2 x float> %.sroa.679.sroa.4.0.copyload, %.sroa.675.sroa.0.0.copyload
   %shift143 = shufflevector <2 x float> %foldExtExtBinop141, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
   %foldExtExtBinop144.a = fadd <2 x float> %foldExtExtBinop139.a, %shift143
-  %foldExtExtBinop146.a = fmul <2 x float> %.sroa.683.0.copyload, %.sroa.679.sroa.4.0.copyload
+  %foldExtExtBinop146.a = fmul <2 x float> %.sroa.679.0.copyload, %.sroa.683.0.copyload
   %foldExtExtBinop148 = fadd <2 x float> %foldExtExtBinop146.a, %foldExtExtBinop144.a
   %i.eo = extractelement <2 x float> %foldExtExtBinop148, i64 0
   %i.ep = extractelement <4 x float> %i.eh, i64 3
