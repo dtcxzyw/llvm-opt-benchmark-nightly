@@ -49,7 +49,7 @@ bb.a:
   store ptr %i.g, ptr %i.h, align 8, !tbaa !21
   tail call void @lv_obj_add_flag(ptr noundef %i.g, i32 noundef 1) #4
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 120
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.i, i8 0, i64 40, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.i, i8 0, i64 40, i1 false), !tbaa !45
   %i.j = tail call ptr @lv_obj_class_create_obj(ptr noundef nonnull @lv_menu_main_cont_class, ptr noundef %1) #4 ; 8 uses
   tail call void @lv_obj_class_init_obj(ptr noundef %i.j) #4
   tail call void @lv_obj_set_height(ptr noundef %i.j, i32 noundef 536871012) #4
@@ -452,7 +452,7 @@ bb.d:                                             ; preds = %.lr.ph48
 bb.e:                                             ; preds = %bb.d, %.lr.ph48
   %i.n = add nuw i32 %.03647, 1                   ; 2 uses
   %exitcond54.not = icmp eq i32 %i.n, %i.g
-  br i1 %exitcond54.not, label %.loopexit, label %.lr.ph48, !llvm.loop !45
+  br i1 %exitcond54.not, label %.loopexit, label %.lr.ph48, !llvm.loop !46
 
 .loopexit:                                        ; preds = %bb.e, %bb.c, %.critedge
   tail call void @lv_free(ptr noundef %i.e) #4
@@ -461,7 +461,7 @@ bb.e:                                             ; preds = %bb.d, %.lr.ph48
 bb.f:                                             ; preds = %.lr.ph
   %i.o = add nuw i32 %.046, 1                     ; 2 uses
   %exitcond.not = icmp eq i32 %i.o, %i.a
-  br i1 %exitcond.not, label %.loopexit43, label %.lr.ph, !llvm.loop !46
+  br i1 %exitcond.not, label %.loopexit43, label %.lr.ph, !llvm.loop !47
 
 .loopexit43:                                      ; preds = %bb.f, %bb.b, %.loopexit
   %i.p = tail call ptr @lv_malloc(i64 noundef 16) #4 ; 4 uses
@@ -513,7 +513,7 @@ bb.c:                                             ; preds = %bb.b
   %.not25 = icmp eq ptr %i.l, null
   %i.m = icmp eq ptr %i.l, %i.c
   %or.cond = or i1 %.not25, %i.m
-  br i1 %or.cond, label %.critedge, label %bb.b, !llvm.loop !47
+  br i1 %or.cond, label %.critedge, label %bb.b, !llvm.loop !48
 
 bb.d:                                             ; preds = %bb.b
   %i.n = getelementptr inbounds nuw i8, ptr %i.c, i64 160 ; 2 uses
@@ -916,7 +916,8 @@ attributes #4 = { nounwind }
 !42 = !{!"_lv_menu_load_page_event_data_t", !10, i64 0, !10, i64 8}
 !43 = !{!42, !10, i64 0}
 !44 = !{!42, !10, i64 8}
-!45 = distinct !{!45, !41}
+!45 = !{!10, !10, i64 0}
 !46 = distinct !{!46, !41}
 !47 = distinct !{!47, !41}
+!48 = distinct !{!48, !41}
 end_hunk_2

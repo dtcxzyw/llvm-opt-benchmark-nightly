@@ -202,17 +202,17 @@ bb.t:                                             ; preds = %_ZNSt7__cxx1112basi
   store i8 0, ptr %i.dl, align 8, !tbaa !15
   %i.dn = getelementptr inbounds nuw i8, ptr %i.dk, i64 32 ; 2 uses
   %i.do = getelementptr inbounds nuw i8, ptr %i.dk, i64 48
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.dn, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.dn, i8 0, i64 16, i1 false), !tbaa !15
   store i8 1, ptr %i.do, align 8, !tbaa !41
   %i.dp = getelementptr inbounds nuw i8, ptr %i.dk, i64 56
   %i.dq = getelementptr inbounds nuw i8, ptr %i.dk, i64 72
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.dp, i8 0, i64 16, i1 false)
-  store i8 1, ptr %i.dq, align 8, !tbaa !42
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.dp, i8 0, i64 16, i1 false), !tbaa !42
+  store i8 1, ptr %i.dq, align 8, !tbaa !43
   %i.dr = getelementptr inbounds nuw i8, ptr %i.dk, i64 76
   store i32 -1, ptr %i.dr, align 4, !tbaa !20
   call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_(ptr noundef nonnull align 8 dereferenceable(32) %i.dk, ptr noundef nonnull align 8 dereferenceable(32) %0)
   %i.ds = getelementptr inbounds nuw i8, ptr %9, i64 48
-  %i.dt = load i64, ptr %i.ds, align 8, !tbaa !45 ; 3 uses
+  %i.dt = load i64, ptr %i.ds, align 8, !tbaa !46 ; 3 uses
   %i.du = getelementptr inbounds nuw i8, ptr %i.dk, i64 40
   store i64 %i.dt, ptr %i.du, align 8, !tbaa !21
   %i.dv = icmp sgt i64 %i.dt, 0
@@ -227,12 +227,12 @@ bb.u:                                             ; preds = %bb.t
 bb.v:                                             ; preds = %bb.u
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #19
-  %i.dy = load ptr, ptr %0, align 8, !tbaa !13, !noalias !46
+  %i.dy = load ptr, ptr %0, align 8, !tbaa !13, !noalias !47
   %i.dz = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.ea = load i64, ptr %i.dz, align 8, !tbaa !14, !noalias !46
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #19, !noalias !46
+  %i.ea = load i64, ptr %i.dz, align 8, !tbaa !14, !noalias !47
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #19, !noalias !47
   call void @_ZSt12__str_concatINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEET_PKNS6_10value_typeENS6_9size_typeES9_SA_RKNS6_14allocator_typeE(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %14, ptr noundef %i.dy, i64 noundef %i.ea, ptr noundef nonnull @.str.3, i64 noundef 15, ptr noundef nonnull align 1 dereferenceable(1) %2)
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #19, !noalias !46
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #19, !noalias !47
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #19
   call void @_ZN4mold12errno_stringB5cxx11Ev(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %15) #19
   call void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_S9_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %13, ptr noundef nonnull align 8 dereferenceable(32) %14, ptr noundef nonnull align 8 dereferenceable(32) %15)
@@ -635,7 +635,7 @@ bb.c:                                             ; preds = %_ZNKSt7__cxx1112bas
   %i.q = getelementptr inbounds nuw i8, ptr %i.g, i64 %i.b
   %i.r = icmp ult ptr %i.q, %3
   %i.s = select i1 %i.p, i1 true, i1 %i.r
-  br i1 %i.s, label %bb.d, label %bb.j, !prof !47
+  br i1 %i.s, label %bb.d, label %bb.j, !prof !48
 
 bb.d:                                             ; preds = %bb.c
   %.not35 = icmp eq i64 %i.b, %i.n
@@ -1038,10 +1038,11 @@ attributes #24 = { cold nounwind }
 !39 = !{!32}
 !40 = !{!34}
 !41 = !{!19, !17, i64 48}
-!42 = !{!19, !17, i64 72}
-!43 = !{!"_ZTS8timespec", !11, i64 0, !11, i64 8}
-!44 = !{!"_ZTS4stat", !11, i64 0, !11, i64 8, !11, i64 16, !5, i64 24, !5, i64 28, !5, i64 32, !5, i64 36, !11, i64 40, !11, i64 48, !11, i64 56, !11, i64 64, !43, i64 72, !43, i64 88, !43, i64 104, !4, i64 120}
-!45 = !{!44, !11, i64 48}
-!46 = !{!36}
-!47 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!42 = !{!18, !18, i64 0}
+!43 = !{!19, !17, i64 72}
+!44 = !{!"_ZTS8timespec", !11, i64 0, !11, i64 8}
+!45 = !{!"_ZTS4stat", !11, i64 0, !11, i64 8, !11, i64 16, !5, i64 24, !5, i64 28, !5, i64 32, !5, i64 36, !11, i64 40, !11, i64 48, !11, i64 56, !11, i64 64, !44, i64 72, !44, i64 88, !44, i64 104, !4, i64 120}
+!46 = !{!45, !11, i64 48}
+!47 = !{!36}
+!48 = !{!"branch_weights", !"expected", i32 2000, i32 1}
 end_hunk_2

@@ -20,8 +20,8 @@ bb.b:                                             ; preds = %bb.a
   store ptr %1, ptr %i.b, align 8, !tbaa !18
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 112
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 136
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i8 0, i64 16, i1 false)
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.d, ptr noundef nonnull align 8 dereferenceable(64) %2, i64 64, i1 false), !tbaa.struct !20
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i8 0, i64 16, i1 false), !tbaa !19
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.d, ptr noundef nonnull align 8 dereferenceable(64) %2, i64 64, i1 false), !tbaa.struct !21
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -52,38 +52,38 @@ bb.a:                                             ; preds = %tsdn_witness_tsdp_g
 
 bb.b:                                             ; preds = %bb.a, %malloc_mutex_trylock_final.exit.i
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
-  %i.e = load i64, ptr %i.d, align 8, !tbaa !25
+  %i.e = load i64, ptr %i.d, align 8, !tbaa !26
   %i.f = add i64 %i.e, 1
-  store i64 %i.f, ptr %i.d, align 8, !tbaa !25
+  store i64 %i.f, ptr %i.d, align 8, !tbaa !26
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 2 uses
-  %i.h = load ptr, ptr %i.g, align 8, !tbaa !26
+  %i.h = load ptr, ptr %i.g, align 8, !tbaa !27
   %.not.i.i = icmp eq ptr %i.h, %0
   br i1 %.not.i.i, label %malloc_mutex_lock.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  store ptr %0, ptr %i.g, align 8, !tbaa !26
+  store ptr %0, ptr %i.g, align 8, !tbaa !27
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
-  %i.j = load i64, ptr %i.i, align 8, !tbaa !27
+  %i.j = load i64, ptr %i.i, align 8, !tbaa !28
   %i.k = add i64 %i.j, 1
-  store i64 %i.k, ptr %i.i, align 8, !tbaa !27
+  store i64 %i.k, ptr %i.i, align 8, !tbaa !28
   br label %malloc_mutex_lock.exit
 
 malloc_mutex_lock.exit:                           ; preds = %bb.b, %bb.c
-  store i8 0, ptr %5, align 1, !tbaa !29
+  store i8 0, ptr %5, align 1, !tbaa !30
   %i.l = load i32, ptr @je_init_system_thp_mode, align 4
   %i.m = icmp eq i32 %i.l, 1
-  %i.n = load i8, ptr @je_opt_experimental_hpa_start_huge_if_thp_always, align 1, !range !30
+  %i.n = load i8, ptr @je_opt_experimental_hpa_start_huge_if_thp_always, align 1, !range !31
   %i.o = trunc nuw i8 %i.n to i1
   %i.p = select i1 %i.m, i1 %i.o, i1 false
   %i.q = select i1 %4, i1 true, i1 %i.p           ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 112 ; 7 uses
-  %i.s = load ptr, ptr %i.r, align 8, !tbaa !31
+  %i.s = load ptr, ptr %i.r, align 8, !tbaa !32
   %.not = icmp eq ptr %i.s, null
   br i1 %.not, label %bb.h, label %bb.d
 
 bb.d:                                             ; preds = %malloc_mutex_lock.exit
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 120
-  %i.u = load i64, ptr %i.t, align 8, !tbaa !32
+  %i.u = load i64, ptr %i.t, align 8, !tbaa !33
   %i.v = icmp eq i64 %i.u, 2097152
   %i.w = getelementptr i8, ptr %1, i64 128
   %.val69 = load ptr, ptr %i.w, align 8, !tbaa !18
@@ -95,28 +95,28 @@ bb.e:                                             ; preds = %bb.d
   br i1 %i.y, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  store i8 1, ptr %5, align 1, !tbaa !29
+  store i8 1, ptr %5, align 1, !tbaa !30
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 64
   store atomic i8 0, ptr %i.z monotonic, align 8
   br label %.critedge
 
 bb.g:                                             ; preds = %bb.e
-  %i.aa = load ptr, ptr %i.r, align 8, !tbaa !31
+  %i.aa = load ptr, ptr %i.r, align 8, !tbaa !32
   tail call void @je_hpdata_init(ptr noundef nonnull %i.x, ptr noundef %i.aa, i64 noundef %3, i1 noundef zeroext %i.q) #5
   %i.ab = getelementptr inbounds nuw i8, ptr %1, i64 64
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.r, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.r, i8 0, i64 16, i1 false), !tbaa !19
   store atomic i8 0, ptr %i.ab monotonic, align 8
   br label %.critedge
 
 bb.h:                                             ; preds = %malloc_mutex_lock.exit
   %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 136
-  %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !33
+  %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !34
   %i.ae = tail call ptr %i.ad(i64 noundef 268435456) #5 ; 5 uses
   %i.af = icmp eq ptr %i.ae, null
   br i1 %i.af, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
-  store i8 1, ptr %5, align 1, !tbaa !29
+  store i8 1, ptr %5, align 1, !tbaa !30
   %i.ag = getelementptr inbounds nuw i8, ptr %1, i64 64
   store atomic i8 0, ptr %i.ag monotonic, align 8
   br label %.critedge
@@ -126,7 +126,7 @@ bb.j:                                             ; preds = %bb.h
 
 bb.k:                                             ; preds = %bb.j
   %i.ah = getelementptr inbounds nuw i8, ptr %1, i64 160
-  %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !34
+  %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !35
   %i.aj = tail call zeroext i1 %i.ai(ptr noundef nonnull %i.ae, i64 noundef 268435456, i1 noundef zeroext false) #5 ; 0 uses
   br label %bb.l
 
@@ -139,28 +139,28 @@ bb.l:                                             ; preds = %bb.k, %bb.j
 
 bb.m:                                             ; preds = %bb.l
   %i.an = getelementptr inbounds nuw i8, ptr %1, i64 144
-  %i.ao = load ptr, ptr %i.an, align 8, !tbaa !35
+  %i.ao = load ptr, ptr %i.an, align 8, !tbaa !36
   tail call void %i.ao(ptr noundef nonnull %i.ae, i64 noundef 268435456) #5
-  store i8 1, ptr %5, align 1, !tbaa !29
+  store i8 1, ptr %5, align 1, !tbaa !30
   %i.ap = getelementptr inbounds nuw i8, ptr %1, i64 64
   store atomic i8 0, ptr %i.ap monotonic, align 8
   br label %.critedge
 
 bb.n:                                             ; preds = %bb.l
-  store ptr %i.ae, ptr %i.r, align 8, !tbaa !31
+  store ptr %i.ae, ptr %i.r, align 8, !tbaa !32
   %i.aq = getelementptr inbounds nuw i8, ptr %1, i64 120
-  store i64 268435456, ptr %i.aq, align 8, !tbaa !32
+  store i64 268435456, ptr %i.aq, align 8, !tbaa !33
   br label %bb.q
 
 bb.o:                                             ; preds = %bb.d
   br i1 %i.y, label %bb.p, label %._crit_edge
 
 ._crit_edge:                                      ; preds = %bb.o
-  %.pre = load ptr, ptr %i.r, align 8, !tbaa !31
+  %.pre = load ptr, ptr %i.r, align 8, !tbaa !32
   br label %bb.q
 
 bb.p:                                             ; preds = %bb.o
-  store i8 1, ptr %5, align 1, !tbaa !29
+  store i8 1, ptr %5, align 1, !tbaa !30
   %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 64
   store atomic i8 0, ptr %i.ar monotonic, align 8
   br label %.critedge
@@ -169,13 +169,13 @@ bb.q:                                             ; preds = %._crit_edge, %bb.n
   %i.as = phi ptr [ %i.ae, %bb.n ], [ %.pre, %._crit_edge ]
   %.163 = phi ptr [ %i.al, %bb.n ], [ %i.x, %._crit_edge ] ; 2 uses
   tail call void @je_hpdata_init(ptr noundef nonnull %.163, ptr noundef %i.as, i64 noundef %3, i1 noundef zeroext %i.q) #5
-  %i.at = load ptr, ptr %i.r, align 8, !tbaa !31
+  %i.at = load ptr, ptr %i.r, align 8, !tbaa !32
   %i.au = getelementptr inbounds nuw i8, ptr %i.at, i64 2097152
-  store ptr %i.au, ptr %i.r, align 8, !tbaa !31
+  store ptr %i.au, ptr %i.r, align 8, !tbaa !32
   %i.av = getelementptr inbounds nuw i8, ptr %1, i64 120 ; 2 uses
-  %i.aw = load i64, ptr %i.av, align 8, !tbaa !32
+  %i.aw = load i64, ptr %i.av, align 8, !tbaa !33
   %i.ax = add i64 %i.aw, -2097152
-  store i64 %i.ax, ptr %i.av, align 8, !tbaa !32
+  store i64 %i.ax, ptr %i.av, align 8, !tbaa !33
   %i.ay = getelementptr inbounds nuw i8, ptr %1, i64 64
   store atomic i8 0, ptr %i.ay monotonic, align 8
   br label %.critedge
@@ -231,21 +231,22 @@ attributes #5 = { nounwind }
 !16 = !{!"hpa_hooks_s", !13, i64 0, !13, i64 8, !13, i64 16, !13, i64 24, !13, i64 32, !13, i64 40, !13, i64 48, !13, i64 56}
 !17 = !{!"hpa_central_s", !12, i64 0, !13, i64 112, !14, i64 120, !15, i64 128, !16, i64 136}
 !18 = !{!17, !15, i64 128}
-!19 = !{!13, !13, i64 0}
-!20 = !{i64 0, i64 8, !19, i64 8, i64 8, !19, i64 16, i64 8, !19, i64 24, i64 8, !19, i64 32, i64 8, !19, i64 40, i64 8, !19, i64 48, i64 8, !19, i64 56, i64 8, !19}
-!21 = !{!"", !14, i64 0}
-!22 = !{!"", !9, i64 0}
-!23 = !{!"p1 _ZTS6tsdn_s", !13, i64 0}
-!24 = !{!"", !21, i64 0, !21, i64 8, !14, i64 16, !14, i64 24, !9, i64 32, !22, i64 36, !14, i64 40, !23, i64 48, !14, i64 56}
-!25 = !{!24, !14, i64 56}
-!26 = !{!24, !23, i64 48}
-!27 = !{!24, !14, i64 40}
-!28 = !{!"_Bool", !8, i64 0}
-!29 = !{!28, !28, i64 0}
-!30 = !{i8 0, i8 2}
-!31 = !{!17, !13, i64 112}
-!32 = !{!17, !14, i64 120}
-!33 = !{!17, !13, i64 136}
-!34 = !{!17, !13, i64 160}
-!35 = !{!17, !13, i64 144}
+!19 = !{!8, !8, i64 0}
+!20 = !{!13, !13, i64 0}
+!21 = !{i64 0, i64 8, !20, i64 8, i64 8, !20, i64 16, i64 8, !20, i64 24, i64 8, !20, i64 32, i64 8, !20, i64 40, i64 8, !20, i64 48, i64 8, !20, i64 56, i64 8, !20}
+!22 = !{!"", !14, i64 0}
+!23 = !{!"", !9, i64 0}
+!24 = !{!"p1 _ZTS6tsdn_s", !13, i64 0}
+!25 = !{!"", !22, i64 0, !22, i64 8, !14, i64 16, !14, i64 24, !9, i64 32, !23, i64 36, !14, i64 40, !24, i64 48, !14, i64 56}
+!26 = !{!25, !14, i64 56}
+!27 = !{!25, !24, i64 48}
+!28 = !{!25, !14, i64 40}
+!29 = !{!"_Bool", !8, i64 0}
+!30 = !{!29, !29, i64 0}
+!31 = !{i8 0, i8 2}
+!32 = !{!17, !13, i64 112}
+!33 = !{!17, !14, i64 120}
+!34 = !{!17, !13, i64 136}
+!35 = !{!17, !13, i64 160}
+!36 = !{!17, !13, i64 144}
 end_hunk_0

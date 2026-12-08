@@ -21,7 +21,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %.not = icmp eq i64 %2, 0
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.b, i8 0, i64 32, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.b, i8 0, i64 32, i1 false), !tbaa !26
   br i1 %.not, label %_ZNSt6vectorIiSaIiEE6resizeEm.exit.thread, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -134,7 +134,7 @@ bb.a:
   %i.h = add nuw i64 %.09.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %._crit_edge, label %.lr.ph.epil, !llvm.loop !26
+  br i1 %epil.iter.cmp.not, label %._crit_edge, label %.lr.ph.epil, !llvm.loop !27
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit.unr-lcssa, %.lr.ph.epil, %bb.a
   %.07.lcssa = phi i64 [ 0, %bb.a ], [ %i.an, %._crit_edge.loopexit.unr-lcssa ], [ %i.g, %.lr.ph.epil ]
@@ -253,7 +253,7 @@ _ZNK16common_ngram_mod3idxEPKi.exit.loopexit.unr-lcssa: ; preds = %.lr.ph.i
   %i.af = add nuw i64 %.09.i.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %_ZNK16common_ngram_mod3idxEPKi.exit, label %.lr.ph.i.epil, !llvm.loop !27
+  br i1 %epil.iter.cmp.not, label %_ZNK16common_ngram_mod3idxEPKi.exit, label %.lr.ph.i.epil, !llvm.loop !28
 
 _ZNK16common_ngram_mod3idxEPKi.exit:              ; preds = %_ZNK16common_ngram_mod3idxEPKi.exit.loopexit.unr-lcssa, %.lr.ph.i.epil, %bb.a
   %.07.lcssa.i = phi i64 [ 0, %bb.a ], [ %i.y, %_ZNK16common_ngram_mod3idxEPKi.exit.loopexit.unr-lcssa ], [ %i.ae, %.lr.ph.i.epil ]
@@ -356,7 +356,7 @@ _ZNK16common_ngram_mod3idxEPKi.exit.loopexit.unr-lcssa: ; preds = %.lr.ph.i
   %i.af = add nuw i64 %.09.i.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %_ZNK16common_ngram_mod3idxEPKi.exit, label %.lr.ph.i.epil, !llvm.loop !28
+  br i1 %epil.iter.cmp.not, label %_ZNK16common_ngram_mod3idxEPKi.exit, label %.lr.ph.i.epil, !llvm.loop !29
 
 _ZNK16common_ngram_mod3idxEPKi.exit:              ; preds = %_ZNK16common_ngram_mod3idxEPKi.exit.loopexit.unr-lcssa, %.lr.ph.i.epil, %bb.a
   %.07.lcssa.i = phi i64 [ 0, %bb.a ], [ %i.y, %_ZNK16common_ngram_mod3idxEPKi.exit.loopexit.unr-lcssa ], [ %i.ae, %.lr.ph.i.epil ]
@@ -586,7 +586,8 @@ attributes #14 = { builtin allocsize(0) memory(inaccessiblemem: readwrite, errno
 !23 = !{!"llvm.loop.unroll.disable"}
 !24 = !{!12, !11, i64 8}
 !25 = !{!"llvm.loop.mustprogress"}
-!26 = distinct !{!26, !23}
+!26 = !{!5, !5, i64 0}
 !27 = distinct !{!27, !23}
 !28 = distinct !{!28, !23}
+!29 = distinct !{!29, !23}
 end_hunk_0

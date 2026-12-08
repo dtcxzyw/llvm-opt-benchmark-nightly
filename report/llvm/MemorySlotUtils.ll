@@ -202,7 +202,7 @@ bb.a:
   store ptr %i.f, ptr %i.g, align 8, !tbaa !68
   %i.h = getelementptr inbounds nuw i8, ptr %i.f, i64 8
   store ptr %i.g, ptr %i.h, align 8, !tbaa !67
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.03.05.i.i, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.03.05.i.i, i8 0, i64 16, i1 false), !tbaa !69
   tail call void @_ZN4mlir5BlockD1Ev(ptr noundef nonnull align 8 dead_on_return(80) dereferenceable(80) %i.e) #8
   tail call void @_ZdlPvm(ptr noundef nonnull %i.e, i64 noundef 80) #9
   %.not.i.i = icmp eq ptr %i.d, %0
@@ -360,4 +360,5 @@ attributes #9 = { builtin nounwind }
 !66 = distinct !{!66, !16}
 !67 = !{!15, !14, i64 8}
 !68 = !{!15, !14, i64 0}
+!69 = !{!14, !14, i64 0}
 end_hunk_0

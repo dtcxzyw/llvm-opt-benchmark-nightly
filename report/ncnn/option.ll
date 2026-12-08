@@ -14,35 +14,35 @@ bb.a:
   store i32 %i.a, ptr %i.b, align 4, !tbaa !14
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i8 0, i64 16, i1 false)
-  store i32 20, ptr %i.d, align 8, !tbaa !15
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i8 0, i64 16, i1 false), !tbaa !15
+  store i32 20, ptr %i.d, align 8, !tbaa !16
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 28
   store <4 x i8> <i8 1, i8 1, i8 1, i8 0>, ptr %i.e, align 4, !tbaa !10
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i8 0, ptr %i.f, align 8, !tbaa !16
+  store i8 0, ptr %i.f, align 8, !tbaa !17
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 33
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 38
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %i.g, i8 1, i64 5, i1 false)
-  store i8 0, ptr %i.h, align 2, !tbaa !17
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %i.g, i8 1, i64 5, i1 false), !tbaa !10
+  store i8 0, ptr %i.h, align 2, !tbaa !18
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 39
-  store i8 1, ptr %i.i, align 1, !tbaa !18
+  store i8 1, ptr %i.i, align 1, !tbaa !19
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 -1, ptr %i.j, align 8, !tbaa !19
+  store i32 -1, ptr %i.j, align 8, !tbaa !20
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 44
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i32 0, ptr %i.k, align 4
-  store <4 x i8> <i8 3, i8 0, i8 0, i8 0>, ptr %i.l, align 8, !tbaa !20
+  store <4 x i8> <i8 3, i8 0, i8 0, i8 0>, ptr %i.l, align 8, !tbaa !21
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 52
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(6) %i.m, i8 1, i64 6, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(6) %i.m, i8 1, i64 6, i1 false), !tbaa !10
   %i.n = tail call noundef i32 @_ZN4ncnn36is_current_thread_running_on_a53_a55Ev()
   %i.o = icmp ne i32 %i.n, 0
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 58
   %i.q = zext i1 %i.o to i8
-  store i8 %i.q, ptr %i.p, align 2, !tbaa !21
+  store i8 %i.q, ptr %i.p, align 2, !tbaa !22
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 59
   store <4 x i8> <i8 1, i8 1, i8 0, i8 0>, ptr %i.r, align 1, !tbaa !10
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 63
-  store i8 0, ptr %i.s, align 1, !tbaa !22
+  store i8 0, ptr %i.s, align 1, !tbaa !23
   ret void
 }
 
@@ -76,12 +76,13 @@ attributes #2 = { nocallback nofree nosync nounwind willreturn memory(argmem: wr
 !12 = !{!"p1 _ZTSN4ncnn9AllocatorE", !11, i64 0}
 !13 = !{!"_ZTSN4ncnn6OptionE", !9, i64 0, !9, i64 1, !9, i64 2, !9, i64 3, !6, i64 4, !12, i64 8, !12, i64 16, !6, i64 24, !9, i64 28, !9, i64 29, !9, i64 30, !9, i64 31, !9, i64 32, !9, i64 33, !9, i64 34, !9, i64 35, !9, i64 36, !9, i64 37, !9, i64 38, !9, i64 39, !6, i64 40, !9, i64 44, !9, i64 45, !9, i64 46, !9, i64 47, !5, i64 48, !9, i64 49, !9, i64 50, !9, i64 51, !9, i64 52, !9, i64 53, !9, i64 54, !9, i64 55, !9, i64 56, !9, i64 57, !9, i64 58, !9, i64 59, !9, i64 60, !9, i64 61, !9, i64 62, !9, i64 63}
 !14 = !{!13, !6, i64 4}
-!15 = !{!13, !6, i64 24}
-!16 = !{!13, !9, i64 32}
-!17 = !{!13, !9, i64 38}
-!18 = !{!13, !9, i64 39}
-!19 = !{!13, !6, i64 40}
-!20 = !{!5, !5, i64 0}
-!21 = !{!13, !9, i64 58}
-!22 = !{!13, !9, i64 63}
+!15 = !{!12, !12, i64 0}
+!16 = !{!13, !6, i64 24}
+!17 = !{!13, !9, i64 32}
+!18 = !{!13, !9, i64 38}
+!19 = !{!13, !9, i64 39}
+!20 = !{!13, !6, i64 40}
+!21 = !{!5, !5, i64 0}
+!22 = !{!13, !9, i64 58}
+!23 = !{!13, !9, i64 63}
 end_hunk_0

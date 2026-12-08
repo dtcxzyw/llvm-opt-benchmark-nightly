@@ -30,7 +30,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.b = load ptr, ptr %0, align 8, !tbaa !13
   tail call void @free(ptr noundef %i.b) #7
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !14
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -49,15 +49,15 @@ bb.a:
 MetadataPayloadDelete.exit:                       ; preds = %bb.a
   %i.b = load ptr, ptr %0, align 8, !tbaa !13
   tail call void @free(ptr noundef %i.b) #7
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !14
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !13
   tail call void @free(ptr noundef %i.d) #7
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i8 0, i64 16, i1 false), !tbaa !14
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !13
   tail call void @free(ptr noundef %i.f) #7
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i8 0, i64 16, i1 false), !tbaa !14
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %MetadataPayloadDelete.exit
@@ -82,7 +82,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 %1, ptr %i.f, align 8, !tbaa !14
+  store i64 %1, ptr %i.f, align 8, !tbaa !15
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.d, ptr nonnull align 1 %0, i64 %1, i1 false)
   br label %bb.d
 
@@ -125,5 +125,6 @@ attributes #8 = { nounwind allocsize(0) }
 !11 = !{!"long", !5, i64 0}
 !12 = !{!"MetadataPayload", !10, i64 0, !11, i64 8}
 !13 = !{!12, !10, i64 0}
-!14 = !{!12, !11, i64 8}
+!14 = !{!5, !5, i64 0}
+!15 = !{!12, !11, i64 8}
 end_hunk_0

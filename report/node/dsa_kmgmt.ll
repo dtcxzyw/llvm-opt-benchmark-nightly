@@ -204,7 +204,7 @@ bb.a:
   %i.e = icmp ne ptr %1, null
   %i.f = icmp ne i64 %2, 0
   %or.cond = and i1 %i.e, %i.f
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false), !tbaa !110
   br i1 %or.cond, label %bb.b, label %bb.d
 
 bb.b:                                             ; preds = %bb.a
@@ -239,7 +239,7 @@ declare ptr @BN_GENCB_new() local_unnamed_addr #3
 declare void @BN_GENCB_set(ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define internal i32 @dsa_gencb(i32 noundef %0, i32 noundef %1, ptr noundef %2) #0 !guid !110 {
+define internal i32 @dsa_gencb(i32 noundef %0, i32 noundef %1, ptr noundef %2) #0 !guid !111 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 2 uses
   %i.b = alloca i32, align 4                      ; 2 uses
@@ -255,7 +255,7 @@ bb.a:
   call void @OSSL_PARAM_construct_int(ptr dead_on_unwind nonnull writable sret(%struct.ossl_param_st) align 8 %4, ptr noundef nonnull @.str.16, ptr noundef nonnull %i.b) #6
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 80
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(40) %i.e, i8 0, i64 40, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.d, ptr noundef nonnull align 8 dereferenceable(40) %4, i64 40, i1 false), !tbaa.struct !114
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.d, ptr noundef nonnull align 8 dereferenceable(40) %4, i64 40, i1 false), !tbaa.struct !115
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #6
   %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 88
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !65
@@ -472,9 +472,10 @@ attributes #6 = { nounwind }
 !107 = !{i64 3625472670499265104}
 !108 = !{i64 3593526585009676175}
 !109 = !{i64 -2643201951151809346}
-!110 = !{i64 -606882789271656666}
-!111 = !{!52, !52, i64 0}
-!112 = !{!48, !48, i64 0}
-!113 = !{!51, !51, i64 0}
-!114 = !{i64 0, i64 8, !111, i64 8, i64 4, !58, i64 16, i64 8, !112, i64 24, i64 8, !113, i64 32, i64 8, !113}
+!110 = !{!6, !6, i64 0}
+!111 = !{i64 -606882789271656666}
+!112 = !{!52, !52, i64 0}
+!113 = !{!48, !48, i64 0}
+!114 = !{!51, !51, i64 0}
+!115 = !{i64 0, i64 8, !112, i64 8, i64 4, !58, i64 16, i64 8, !113, i64 24, i64 8, !114, i64 32, i64 8, !114}
 end_hunk_0

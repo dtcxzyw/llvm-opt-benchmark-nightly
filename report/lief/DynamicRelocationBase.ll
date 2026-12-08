@@ -67,7 +67,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i32 %1, ptr %i.a, align 8, !tbaa !22
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.b, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.b, i8 0, i64 16, i1 false), !tbaa !25
   ret void
 }
 
@@ -85,7 +85,7 @@ bb.a:
   %i.f = load i64, ptr %i.e, align 8, !tbaa !23
   store i64 %i.f, ptr %i.d, align 8, !tbaa !23
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 3 uses
-  store ptr null, ptr %i.g, align 8, !tbaa !25
+  store ptr null, ptr %i.g, align 8, !tbaa !26
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !24   ; 3 uses
   %.not = icmp eq ptr %i.i, null
@@ -303,7 +303,7 @@ bb.d:                                             ; preds = %bb.a
 _ZNK6frozen3mapIN4LIEF2PE17DynamicRelocation24IMAGE_DYNAMIC_RELOCATIONEPKcLm8ESt4lessIS4_EE11lower_boundIS4_EEPKSt4pairIKS4_S6_ERKT_.exit.i.i: ; preds = %bb.d, %bb.c, %bb.b
   %.sink11.i.i.i.i.i.i = phi i64 [ 112, %bb.c ], [ %.idx.i.i.i.i.i.i.i, %bb.d ], [ 64, %bb.b ] ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr @__const._ZN4LIEF2PE9to_stringENS0_17DynamicRelocation24IMAGE_DYNAMIC_RELOCATIONE.enums2str, i64 %.sink11.i.i.i.i.i.i ; 2 uses
-  %i.e = load i32, ptr %i.d, align 8, !tbaa !27
+  %i.e = load i32, ptr %i.d, align 8, !tbaa !28
   %i.f = icmp slt i32 %i.e, %0                    ; 2 uses
   %.idx.i.i.i.i.i.i.i.i = select i1 %i.f, i64 16, i64 0
   %i.g = add nuw nsw i64 %.idx.i.i.i.i.i.i.i.i, %.sink11.i.i.i.i.i.i
@@ -313,7 +313,7 @@ _ZNK6frozen3mapIN4LIEF2PE17DynamicRelocation24IMAGE_DYNAMIC_RELOCATIONEPKcLm8ESt
 _ZNK6frozen3mapIN4LIEF2PE17DynamicRelocation24IMAGE_DYNAMIC_RELOCATIONEPKcLm8ESt4lessIS4_EE4findIS4_EEPKSt4pairIKS4_S6_ERKT_.exit: ; preds = %_ZNK6frozen3mapIN4LIEF2PE17DynamicRelocation24IMAGE_DYNAMIC_RELOCATIONEPKcLm8ESt4lessIS4_EE11lower_boundIS4_EEPKSt4pairIKS4_S6_ERKT_.exit.i.i
   %.idx.i.i.i.i.i.i.i.i.sroa.sel.idx.sroa.sel.idx = select i1 %i.f, i64 16, i64 0 ; 2 uses
   %.idx.i.i.i.i.i.i.i.i.sroa.sel.idx.sroa.sel = getelementptr inbounds nuw i8, ptr %i.d, i64 %.idx.i.i.i.i.i.i.i.i.sroa.sel.idx.sroa.sel.idx ; 2 uses
-  %.pre.i.i = load i32, ptr %.idx.i.i.i.i.i.i.i.i.sroa.sel.idx.sroa.sel, align 8, !tbaa !27
+  %.pre.i.i = load i32, ptr %.idx.i.i.i.i.i.i.i.i.sroa.sel.idx.sroa.sel, align 8, !tbaa !28
   %.pre.i.i.fr = freeze i32 %.pre.i.i
   %i.h = icmp slt i32 %0, %.pre.i.i.fr
   %i.i = add nuw nsw i64 %.sink11.i.i.i.i.i.i, %.idx.i.i.i.i.i.i.i.i.sroa.sel.idx.sroa.sel.idx
@@ -327,7 +327,7 @@ bb.e:                                             ; preds = %_ZNK6frozen3mapIN4L
 
 .thread25:                                        ; preds = %bb.c, %bb.e
   %i.j = phi ptr [ %.0.i.i.i.i13.i.i.sroa.gep, %bb.e ], [ getelementptr inbounds nuw (i8, ptr @__const._ZN4LIEF2PE9to_stringENS0_17DynamicRelocation24IMAGE_DYNAMIC_RELOCATIONE.enums2str, i64 104), %bb.c ]
-  %i.k = load ptr, ptr %i.j, align 8, !tbaa !30
+  %i.k = load ptr, ptr %i.j, align 8, !tbaa !31
   br label %_ZNK6frozen3mapIN4LIEF2PE17DynamicRelocation24IMAGE_DYNAMIC_RELOCATIONEPKcLm8ESt4lessIS4_EE4findIS4_EEPKSt4pairIKS4_S6_ERKT_.exit.thread
 
 _ZNK6frozen3mapIN4LIEF2PE17DynamicRelocation24IMAGE_DYNAMIC_RELOCATIONEPKcLm8ESt4lessIS4_EE4findIS4_EEPKSt4pairIKS4_S6_ERKT_.exit.thread: ; preds = %_ZNK6frozen3mapIN4LIEF2PE17DynamicRelocation24IMAGE_DYNAMIC_RELOCATIONEPKcLm8ESt4lessIS4_EE4findIS4_EEPKSt4pairIKS4_S6_ERKT_.exit, %_ZNK6frozen3mapIN4LIEF2PE17DynamicRelocation24IMAGE_DYNAMIC_RELOCATIONEPKcLm8ESt4lessIS4_EE11lower_boundIS4_EEPKSt4pairIKS4_S6_ERKT_.exit.i.i, %.thread25
@@ -381,10 +381,11 @@ attributes #10 = { noreturn nounwind }
 !22 = !{!21, !7, i64 8}
 !23 = !{!21, !12, i64 16}
 !24 = !{!14, !14, i64 0}
-!25 = !{!15, !14, i64 0}
-!26 = !{!"_ZTSN4LIEF2PE17DynamicRelocation24IMAGE_DYNAMIC_RELOCATIONE", !6, i64 0}
-!27 = !{!26, !26, i64 0}
-!28 = !{!"p1 omnipotent char", !13, i64 0}
-!29 = !{!"_ZTSSt4pairIKN4LIEF2PE17DynamicRelocation24IMAGE_DYNAMIC_RELOCATIONEPKcE", !26, i64 0, !28, i64 8}
-!30 = !{!29, !28, i64 8}
+!25 = !{!6, !6, i64 0}
+!26 = !{!15, !14, i64 0}
+!27 = !{!"_ZTSN4LIEF2PE17DynamicRelocation24IMAGE_DYNAMIC_RELOCATIONE", !6, i64 0}
+!28 = !{!27, !27, i64 0}
+!29 = !{!"p1 omnipotent char", !13, i64 0}
+!30 = !{!"_ZTSSt4pairIKN4LIEF2PE17DynamicRelocation24IMAGE_DYNAMIC_RELOCATIONEPKcE", !27, i64 0, !29, i64 8}
+!31 = !{!30, !29, i64 8}
 end_hunk_0

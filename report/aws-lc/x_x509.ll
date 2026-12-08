@@ -202,8 +202,8 @@ bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 80
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 152
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 48
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.d, i8 0, i64 24, i1 false)
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.d, i8 0, i64 24, i1 false), !tbaa !50
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i8 0, i64 16, i1 false), !tbaa !50
   tail call void @CRYPTO_new_ex_data(ptr noundef nonnull %i.f) #5
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 168
   tail call void @CRYPTO_MUTEX_init(ptr noundef nonnull %i.g) #5
@@ -218,7 +218,7 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.a
   %i.j = load ptr, ptr %i.a, align 8, !tbaa !22   ; 2 uses
-  %i.k = load ptr, ptr %i.j, align 8, !tbaa !50   ; 2 uses
+  %i.k = load ptr, ptr %i.j, align 8, !tbaa !51   ; 2 uses
   %.not = icmp eq ptr %i.k, null
   br i1 %.not, label %.thread, label %bb.e
 
@@ -248,13 +248,13 @@ bb.g:                                             ; preds = %bb.e
 .thread:                                          ; preds = %..thread_crit_edge, %bb.d
   %i.m = phi ptr [ %.pre, %..thread_crit_edge ], [ %i.j, %bb.d ] ; 3 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 56
-  %i.o = load ptr, ptr %i.n, align 8, !tbaa !51
+  %i.o = load ptr, ptr %i.n, align 8, !tbaa !52
   %.not38 = icmp eq ptr %i.o, null
   br i1 %.not38, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %.thread
   %i.p = getelementptr inbounds nuw i8, ptr %i.m, i64 64
-  %i.q = load ptr, ptr %i.p, align 8, !tbaa !52
+  %i.q = load ptr, ptr %i.p, align 8, !tbaa !53
   %.not39 = icmp eq ptr %i.q, null
   br i1 %.not39, label %bb.j, label %bb.i
 
@@ -265,7 +265,7 @@ bb.i:                                             ; preds = %bb.h, %.thread
 bb.j:                                             ; preds = %._crit_edge, %bb.h
   %i.r = phi ptr [ %.pre44, %._crit_edge ], [ %i.m, %bb.h ]
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 72
-  %i.t = load ptr, ptr %i.s, align 8, !tbaa !53
+  %i.t = load ptr, ptr %i.s, align 8, !tbaa !54
   %.not41 = icmp eq ptr %i.t, null
   br i1 %.not41, label %.critedge, label %bb.k
 
@@ -282,19 +282,19 @@ bb.l:                                             ; preds = %bb.a
   %i.x = load ptr, ptr %i.w, align 8, !tbaa !28
   tail call void @X509_CERT_AUX_free(ptr noundef %i.x) #5
   %i.y = getelementptr inbounds nuw i8, ptr %i.a, i64 80
-  %i.z = load ptr, ptr %i.y, align 8, !tbaa !54
+  %i.z = load ptr, ptr %i.y, align 8, !tbaa !55
   tail call void @ASN1_OCTET_STRING_free(ptr noundef %i.z) #5
   %i.aa = getelementptr inbounds nuw i8, ptr %i.a, i64 88
-  %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !55
+  %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !56
   tail call void @AUTHORITY_KEYID_free(ptr noundef %i.ab) #5
   %i.ac = getelementptr inbounds nuw i8, ptr %i.a, i64 96
-  %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !56
+  %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !57
   tail call void @CRL_DIST_POINTS_free(ptr noundef %i.ad) #5
   %i.ae = getelementptr inbounds nuw i8, ptr %i.a, i64 104
-  %i.af = load ptr, ptr %i.ae, align 8, !tbaa !57
+  %i.af = load ptr, ptr %i.ae, align 8, !tbaa !58
   tail call void @GENERAL_NAMES_free(ptr noundef %i.af) #5
   %i.ag = getelementptr inbounds nuw i8, ptr %i.a, i64 112
-  %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !58
+  %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !59
   tail call void @NAME_CONSTRAINTS_free(ptr noundef %i.ah) #5
   %i.ai = getelementptr inbounds nuw i8, ptr %i.a, i64 160
   %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !27
@@ -396,13 +396,14 @@ attributes #5 = { nounwind }
 !47 = !{!46, !46, i64 0}
 !48 = !{!21, !5, i64 64}
 !49 = !{!21, !14, i64 56}
-!50 = !{!35, !10, i64 0}
-!51 = !{!35, !10, i64 56}
-!52 = !{!35, !10, i64 64}
-!53 = !{!35, !33, i64 72}
-!54 = !{!21, !10, i64 80}
-!55 = !{!21, !15, i64 88}
-!56 = !{!21, !16, i64 96}
-!57 = !{!21, !17, i64 104}
-!58 = !{!21, !18, i64 112}
+!50 = !{!8, !8, i64 0}
+!51 = !{!35, !10, i64 0}
+!52 = !{!35, !10, i64 56}
+!53 = !{!35, !10, i64 64}
+!54 = !{!35, !33, i64 72}
+!55 = !{!21, !10, i64 80}
+!56 = !{!21, !15, i64 88}
+!57 = !{!21, !16, i64 96}
+!58 = !{!21, !17, i64 104}
+!59 = !{!21, !18, i64 112}
 end_hunk_0

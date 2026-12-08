@@ -59,7 +59,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.x = getelementptr inbounds nuw i8, ptr %8, i64 32
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.x, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.x, i8 0, i64 16, i1 false), !tbaa !19
   store i32 0, ptr %7, align 4, !tbaa !8
   %i.y = icmp eq i32 %i.b, 0
   br i1 %i.y, label %bb.n, label %bb.d
@@ -70,27 +70,27 @@ bb.d:                                             ; preds = %bb.c
   %i.ab = add nsw i64 %i.aa, 589824
   %i.ac = inttoptr i64 %i.ab to ptr               ; 4 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %8, i64 104
-  store ptr null, ptr %i.ad, align 8, !tbaa !19
+  store ptr null, ptr %i.ad, align 8, !tbaa !20
   %i.ae = mul nsw i64 %i.c, %i.c
   %i.af = icmp samesign ult i64 %i.ae, 10000
   br i1 %i.af, label %.sink.split, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.ag = load atomic i32, ptr @blas_cpu_number seq_cst, align 4, !tbaa !20
+  %i.ag = load atomic i32, ptr @blas_cpu_number seq_cst, align 4, !tbaa !21
   %i.ah = icmp eq i32 %i.ag, 1
   br i1 %i.ah, label %.sink.split, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.ai = load atomic i32, ptr @blas_cpu_number seq_cst, align 4, !tbaa !20 ; 2 uses
+  %i.ai = load atomic i32, ptr @blas_cpu_number seq_cst, align 4, !tbaa !21 ; 2 uses
   %i.aj = sext i32 %i.ai to i64
   %i.ak = getelementptr inbounds nuw i8, ptr %8, i64 112
-  store i64 %i.aj, ptr %i.ak, align 8, !tbaa !21
+  store i64 %i.aj, ptr %i.ak, align 8, !tbaa !22
   %i.al = icmp eq i32 %i.ai, 1
   br i1 %i.al, label %bb.g, label %bb.j
 
 .sink.split:                                      ; preds = %bb.e, %bb.d
   %i.am = getelementptr inbounds nuw i8, ptr %8, i64 112
-  store i64 1, ptr %i.am, align 8, !tbaa !21
+  store i64 1, ptr %i.am, align 8, !tbaa !22
   br label %bb.g
 
 bb.g:                                             ; preds = %.sink.split, %bb.f
@@ -203,7 +203,8 @@ attributes #5 = { nounwind }
 !16 = !{!11, !9, i64 8}
 !17 = !{!11, !10, i64 80}
 !18 = !{!11, !9, i64 16}
-!19 = !{!11, !9, i64 104}
-!20 = !{!4, !4, i64 0}
-!21 = !{!11, !10, i64 112}
+!19 = !{!9, !9, i64 0}
+!20 = !{!11, !9, i64 104}
+!21 = !{!4, !4, i64 0}
+!22 = !{!11, !10, i64 112}
 end_hunk_0

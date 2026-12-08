@@ -204,7 +204,7 @@ bb.a:
   %i.g = sub i64 %i.e, %i.f
   %i.h = ashr exact i64 %i.g, 2
   tail call void @kissat_dealloc(ptr noundef %0, ptr noundef %i.b, i64 noundef %i.h, i64 noundef 4) #7
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, i8 0, i64 32, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, i8 0, i64 32, i1 false), !tbaa !80
   ret void
 }
 
@@ -306,4 +306,5 @@ attributes #7 = { nounwind }
 !77 = !{!"llvm.loop.unroll.disable"}
 !78 = distinct !{!78, !16}
 !79 = !{!64, !11, i64 856}
+!80 = !{!4, !4, i64 0}
 end_hunk_0

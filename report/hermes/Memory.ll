@@ -202,7 +202,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.d
   %i.k = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3_V215system_categoryEv() #8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !23
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e, %bb.c
@@ -220,7 +220,7 @@ declare i32 @munmap(ptr noundef, i64 noundef) local_unnamed_addr #4
 declare i32 @mprotect(ptr noundef, i64 noundef, i32 noundef) local_unnamed_addr #4
 
 ; Function Attrs: mustprogress nounwind uwtable
-define hidden void @_ZN4llvh3sys6Memory26InvalidateInstructionCacheEPKvm(ptr noundef %0, i64 noundef %1) local_unnamed_addr #0 align 2 !guid !23 {
+define hidden void @_ZN4llvh3sys6Memory26InvalidateInstructionCacheEPKvm(ptr noundef %0, i64 noundef %1) local_unnamed_addr #0 align 2 !guid !24 {
 bb.a:
   tail call void @_ZN4llvh3sys27ValgrindDiscardTranslationsEPKvm(ptr noundef %0, i64 noundef %1) #9
   ret void
@@ -275,5 +275,6 @@ attributes #9 = { nounwind }
 !20 = !{!19, !19, i64 0}
 !21 = !{i64 -5327654570162414205}
 !22 = !{i64 5790487644514887594}
-!23 = !{i64 4776518895257069734}
+!23 = !{!4, !4, i64 0}
+!24 = !{i64 4776518895257069734}
 end_hunk_0

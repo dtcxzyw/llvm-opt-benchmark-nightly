@@ -49,9 +49,9 @@ bb.a:
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 72
   store i64 0, ptr %i.r, align 8, !tbaa !34
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 121
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.p, i8 0, i64 16, i1 false)
-  store i8 3, ptr %i.s, align 1, !tbaa !35
-  store <4 x i8> <i8 0, i8 0, i8 0, i8 3>, ptr %i.c, align 1, !tbaa !36
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.p, i8 0, i64 16, i1 false), !tbaa !35
+  store i8 3, ptr %i.s, align 1, !tbaa !36
+  store <4 x i8> <i8 0, i8 0, i8 0, i8 3>, ptr %i.c, align 1, !tbaa !37
   ret void
 }
 
@@ -359,6 +359,7 @@ attributes #4 = { nocallback nofree nosync nounwind willreturn memory(argmem: wr
 !32 = !{!15, !14, i64 108}
 !33 = !{!15, !6, i64 104}
 !34 = !{!15, !9, i64 72}
-!35 = !{!15, !5, i64 121}
-!36 = !{!5, !5, i64 0}
+!35 = !{!9, !9, i64 0}
+!36 = !{!15, !5, i64 121}
+!37 = !{!5, !5, i64 0}
 end_hunk_0

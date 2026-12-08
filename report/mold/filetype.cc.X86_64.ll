@@ -202,17 +202,17 @@ bb.i:                                             ; preds = %bb.a
   %i.au = getelementptr inbounds nuw i8, ptr %5, i64 24
   store i32 0, ptr %i.au, align 8, !tbaa !53
   %i.av = getelementptr inbounds nuw i8, ptr %5, i64 32 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.av, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.av, i8 0, i64 24, i1 false), !tbaa !54
   %i.aw = call { i64, ptr } @_ZN4mold6ScriptINS_6X86_64EE22get_script_output_typeEv(ptr noundef nonnull align 8 dereferenceable(56) %5) #12 ; 2 uses
   %i.ax = extractvalue { i64, ptr } %i.aw, 0
   %i.ay = extractvalue { i64, ptr } %i.aw, 1
-  %i.az = load ptr, ptr %i.av, align 8, !tbaa !54 ; 3 uses
+  %i.az = load ptr, ptr %i.av, align 8, !tbaa !55 ; 3 uses
   %.not.i.i.i.i = icmp eq ptr %i.az, null
   br i1 %.not.i.i.i.i, label %_ZN4mold6ScriptINS_6X86_64EED2Ev.exit, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
   %i.ba = getelementptr inbounds nuw i8, ptr %5, i64 48
-  %i.bb = load ptr, ptr %i.ba, align 8, !tbaa !55
+  %i.bb = load ptr, ptr %i.ba, align 8, !tbaa !56
   %i.bc = ptrtoint ptr %i.bb to i64
   %i.bd = ptrtoint ptr %i.az to i64
   %i.be = sub i64 %i.bc, %i.bd
@@ -440,6 +440,7 @@ attributes #14 = { nounwind willreturn memory(read) }
 !51 = !{!"_ZTSN4mold6ScriptINS_6X86_64EEE", !41, i64 0, !43, i64 8, !15, i64 16, !45, i64 24, !50, i64 32}
 !52 = !{!51, !15, i64 16}
 !53 = !{!45, !5, i64 0}
-!54 = !{!47, !46, i64 0}
-!55 = !{!47, !46, i64 16}
+!54 = !{!46, !46, i64 0}
+!55 = !{!47, !46, i64 0}
+!56 = !{!47, !46, i64 16}
 end_hunk_0

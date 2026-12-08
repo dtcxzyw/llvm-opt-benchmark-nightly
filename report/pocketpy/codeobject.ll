@@ -201,7 +201,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.e, ptr noundef nonnull align 8 dereferenceable(24) %.sink, i64 24, i1 false)
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 40
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.f, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.f, i8 0, i64 24, i1 false), !tbaa !74
   ret void
 }
 
@@ -220,26 +220,26 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 3 uses
-  %i.f = load i32, ptr %i.e, align 8, !tbaa !74   ; 2 uses
+  %i.f = load i32, ptr %i.e, align 8, !tbaa !75   ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 124
-  %i.h = load i32, ptr %i.g, align 4, !tbaa !75
+  %i.h = load i32, ptr %i.g, align 4, !tbaa !76
   %i.i = icmp eq i32 %i.f, %i.h
   br i1 %i.i, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
   %i.j = tail call i32 @c11_vector__nextcap(ptr noundef nonnull %i.d) #13
   tail call void @c11_vector__reserve(ptr noundef nonnull %i.d, i32 noundef %i.j) #13
-  %.pre = load i32, ptr %i.e, align 8, !tbaa !74
+  %.pre = load i32, ptr %i.e, align 8, !tbaa !75
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %i.k = phi i32 [ %.pre, %bb.c ], [ %i.f, %bb.b ] ; 4 uses
-  %i.l = load ptr, ptr %i.d, align 8, !tbaa !76
+  %i.l = load ptr, ptr %i.d, align 8, !tbaa !77
   %i.m = sext i32 %i.k to i64
   %i.n = getelementptr inbounds [8 x i8], ptr %i.l, i64 %i.m
   store ptr %1, ptr %i.n, align 8, !tbaa !34
   %i.o = add nsw i32 %i.k, 1
-  store i32 %i.o, ptr %i.e, align 8, !tbaa !74
+  store i32 %i.o, ptr %i.e, align 8, !tbaa !75
   tail call void @c11_smallmap_n2d__set(ptr noundef nonnull %i.a, ptr noundef %1, i32 noundef %i.k) #13
   br label %bb.e
 
@@ -268,7 +268,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a, %bb.b
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !77   ; 2 uses
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !78   ; 2 uses
   %.not = icmp eq ptr %i.i, null
   br i1 %.not, label %bb.e, label %bb.d
 
@@ -380,8 +380,9 @@ attributes #14 = { nounwind allocsize(0) }
 !71 = !{!4, !4, i64 0}
 !72 = !{i64 0, i64 2, !69, i64 2, i64 1, !70, i64 4, i64 4, !30, i64 8, i64 16, !71}
 !73 = !{!44, !41, i64 8}
-!74 = !{!15, !5, i64 120}
-!75 = !{!15, !5, i64 124}
-!76 = !{!15, !10, i64 112}
-!77 = !{!44, !42, i64 40}
+!74 = !{!10, !10, i64 0}
+!75 = !{!15, !5, i64 120}
+!76 = !{!15, !5, i64 124}
+!77 = !{!15, !10, i64 112}
+!78 = !{!44, !42, i64 40}
 end_hunk_0

@@ -43,7 +43,7 @@ bb.a:
   %i.d = zext i32 %i.c to i64
   %i.e = shl nuw nsw i64 %i.d, 3
   tail call void @b2Free(ptr noundef %i.a, i64 noundef %i.e) #9
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !20
   ret void
 }
 
@@ -247,7 +247,7 @@ b2AddKeyHaveCapacity.exit.i:                      ; preds = %.lr.ph.i.i.i, %bb.d
 bb.e:                                             ; preds = %b2AddKeyHaveCapacity.exit.i, %.lr.ph.i15
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i
-  br i1 %exitcond.not.i, label %._crit_edge.loopexit.i, label %.lr.ph.i15, !llvm.loop !20
+  br i1 %exitcond.not.i, label %._crit_edge.loopexit.i, label %.lr.ph.i15, !llvm.loop !21
 
 b2GrowTable.exit:                                 ; preds = %bb.c, %._crit_edge.loopexit.i
   %.pre-phi.i = phi i64 [ %i.ah, %._crit_edge.loopexit.i ], [ 0, %bb.c ]
@@ -409,12 +409,12 @@ bb.f:                                             ; preds = %bb.d, %bb.c, %bb.e
 define hidden i32 @b2CountSetBits(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #4 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 12
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !25   ; 3 uses
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !26   ; 3 uses
   %.not = icmp eq i32 %i.b, 0
   br i1 %.not, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a
-  %i.c = load ptr, ptr %0, align 8, !tbaa !26     ; 2 uses
+  %i.c = load ptr, ptr %0, align 8, !tbaa !27     ; 2 uses
   %wide.trip.count = zext i32 %i.b to i64         ; 3 uses
   %min.iters.check = icmp ult i32 %i.b, 4
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
@@ -439,7 +439,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.k = add <2 x i32> %vec.phi11, %i.i           ; 2 uses
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.l = icmp eq i64 %index.next, %n.vec
-  br i1 %i.l, label %middle.block, label %vector.body, !llvm.loop !21
+  br i1 %i.l, label %middle.block, label %vector.body, !llvm.loop !22
 
 middle.block:                                     ; preds = %vector.body
   %bin.rdx = add <2 x i32> %i.k, %i.j
@@ -466,7 +466,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.r = add nuw nsw i32 %.078, %i.q              ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %._crit_edge, label %scalar.ph, !llvm.loop !22
+  br i1 %exitcond.not, label %._crit_edge, label %scalar.ph, !llvm.loop !23
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
@@ -516,13 +516,14 @@ attributes #9 = { nounwind }
 !17 = !{!16, !15, i64 0}
 !18 = !{!"llvm.loop.mustprogress"}
 !19 = !{!15, !15, i64 0}
-!20 = distinct !{!20, !18}
-!21 = distinct !{!21, !18, !27, !28}
-!22 = distinct !{!22, !18, !28, !27}
-!23 = !{!"p1 long", !9, i64 0}
-!24 = !{!"b2BitSet", !23, i64 0, !6, i64 8, !6, i64 12}
-!25 = !{!24, !6, i64 12}
-!26 = !{!24, !23, i64 0}
-!27 = !{!"llvm.loop.isvectorized", i32 1}
-!28 = !{!"llvm.loop.unroll.runtime.disable"}
+!20 = !{!5, !5, i64 0}
+!21 = distinct !{!21, !18}
+!22 = distinct !{!22, !18, !28, !29}
+!23 = distinct !{!23, !18, !29, !28}
+!24 = !{!"p1 long", !9, i64 0}
+!25 = !{!"b2BitSet", !24, i64 0, !6, i64 8, !6, i64 12}
+!26 = !{!25, !6, i64 12}
+!27 = !{!25, !24, i64 0}
+!28 = !{!"llvm.loop.isvectorized", i32 1}
+!29 = !{!"llvm.loop.unroll.runtime.disable"}
 end_hunk_0

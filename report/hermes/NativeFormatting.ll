@@ -202,10 +202,10 @@ bb.i:                                             ; preds = %bb.e
   %i.af = getelementptr inbounds nuw i8, ptr %6, i64 32
   store i32 1, ptr %i.af, align 8, !tbaa !38
   %i.ag = getelementptr inbounds nuw i8, ptr %6, i64 8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ag, i8 0, i64 24, i1 false)
-  store ptr getelementptr inbounds nuw inrange(-16, 96) (i8, ptr @_ZTVN4llvh19raw_svector_ostreamE, i64 16), ptr %6, align 8, !tbaa !40
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ag, i8 0, i64 24, i1 false), !tbaa !39
+  store ptr getelementptr inbounds nuw inrange(-16, 96) (i8, ptr @_ZTVN4llvh19raw_svector_ostreamE, i64 16), ptr %6, align 8, !tbaa !41
   %i.ah = getelementptr inbounds nuw i8, ptr %6, i64 40
-  store ptr %5, ptr %i.ah, align 8, !tbaa !42
+  store ptr %5, ptr %i.ah, align 8, !tbaa !43
   call void @_ZN4llvh11raw_ostream16SetBufferAndModeEPcmNS0_10BufferKindE(ptr noundef nonnull align 8 dereferenceable(48) %6, ptr noundef null, i64 noundef 0, i32 noundef 0) #11
   %i.ai = getelementptr inbounds nuw i8, ptr %6, i64 16
   %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !18
@@ -258,7 +258,7 @@ bb.n:                                             ; preds = %_ZN4llvh11raw_ostre
   %i.bc = load i32, ptr %i.ad, align 8, !tbaa !36 ; 2 uses
   %i.bd = load i32, ptr %i.ae, align 4, !tbaa !37
   %.not.i.i = icmp ult i32 %i.bc, %i.bd
-  br i1 %.not.i.i, label %_ZN4llvh11SmallStringILj8EE5c_strEv.exit, label %bb.o, !prof !43
+  br i1 %.not.i.i, label %_ZN4llvh11SmallStringILj8EE5c_strEv.exit, label %bb.o, !prof !44
 
 bb.o:                                             ; preds = %bb.n
   call void @_ZN4llvh15SmallVectorBase8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(24) %5, ptr noundef nonnull %i.ac, i64 noundef 0, i64 noundef 1) #11
@@ -321,7 +321,7 @@ bb.t:                                             ; preds = %_ZN4llvh11raw_ostre
   %i.ca = load i32, ptr %i.ad, align 8, !tbaa !36 ; 2 uses
   %i.cb = load i32, ptr %i.ae, align 4, !tbaa !37
   %.not.i.i29 = icmp ult i32 %i.ca, %i.cb
-  br i1 %.not.i.i29, label %_ZN4llvh11SmallStringILj8EE5c_strEv.exit31, label %bb.u, !prof !43
+  br i1 %.not.i.i29, label %_ZN4llvh11SmallStringILj8EE5c_strEv.exit31, label %bb.u, !prof !44
 
 bb.u:                                             ; preds = %.critedge
   call void @_ZN4llvh15SmallVectorBase8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(24) %5, ptr noundef nonnull %i.ac, i64 noundef 0, i64 noundef 1) #11
@@ -383,7 +383,7 @@ _ZN4llvh11raw_ostreamlsEPKc.exit:                 ; preds = %bb.h, %bb.g, %bb.d,
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define hidden noundef range(i64 2, 7) i64 @_ZN4llvh19getDefaultPrecisionENS_10FloatStyleE(i32 noundef %0) local_unnamed_addr #4 !guid !44 {
+define hidden noundef range(i64 2, 7) i64 @_ZN4llvh19getDefaultPrecisionENS_10FloatStyleE(i32 noundef %0) local_unnamed_addr #4 !guid !45 {
 bb.a:
   %switch = icmp ult i32 %0, 2
   %. = select i1 %switch, i64 6, i64 2
@@ -396,7 +396,7 @@ declare noundef nonnull align 8 dereferenceable(36) ptr @_ZN4llvh11raw_ostreamls
 declare void @_ZN4llvh11raw_ostreamD2Ev(ptr noundef nonnull align 8 dead_on_return(36) dereferenceable(36)) unnamed_addr #5
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define hidden noundef zeroext i1 @_ZN4llvh18isPrefixedHexStyleENS_13HexPrintStyleE(i32 noundef %0) local_unnamed_addr #4 !guid !45 {
+define hidden noundef zeroext i1 @_ZN4llvh18isPrefixedHexStyleENS_13HexPrintStyleE(i32 noundef %0) local_unnamed_addr #4 !guid !46 {
 bb.a:
   %i.a = and i32 %0, -2
   %i.b = icmp eq i32 %i.a, 2
@@ -420,7 +420,7 @@ declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #7
 declare i64 @llvm.ctlz.i64(i64, i1 immarg) #8
 
 ; Function Attrs: mustprogress nounwind uwtable
-define internal fastcc void @_ZL19write_unsigned_implIjEvRN4llvh11raw_ostreamET_mNS0_12IntegerStyleEb(ptr noundef nonnull align 8 dereferenceable(36) %0, i32 noundef %1, i64 noundef %2, i32 noundef %3, i1 noundef zeroext %4) unnamed_addr #0 !guid !48 {
+define internal fastcc void @_ZL19write_unsigned_implIjEvRN4llvh11raw_ostreamET_mNS0_12IntegerStyleEb(ptr noundef nonnull align 8 dereferenceable(36) %0, i32 noundef %1, i64 noundef %2, i32 noundef %3, i1 noundef zeroext %4) unnamed_addr #0 !guid !49 {
 bb.a:
   %i.a = alloca [128 x i8], align 16              ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #11
@@ -438,7 +438,7 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   store i8 %i.e, ptr %i.f, align 1, !tbaa !11
   %i.g = udiv i32 %.07.i, 10
   %.not.i = icmp ult i32 %.07.i, 10
-  br i1 %.not.i, label %_ZL16format_to_bufferIjLm128EEiT_RAT0__c.exit, label %bb.b, !llvm.loop !46
+  br i1 %.not.i, label %_ZL16format_to_bufferIjLm128EEiT_RAT0__c.exit, label %bb.b, !llvm.loop !47
 
 _ZL16format_to_bufferIjLm128EEiT_RAT0__c.exit:    ; preds = %bb.b
   %i.h = ptrtoint ptr %i.b to i64
@@ -497,7 +497,7 @@ bb.h:                                             ; preds = %bb.f
 _ZN4llvh11raw_ostreamlsEc.exit24:                 ; preds = %bb.g, %bb.h
   %i.aa = add nuw i64 %.025, 1                    ; 2 uses
   %i.ab = icmp ult i64 %i.aa, %2
-  br i1 %i.ab, label %bb.f, label %.loopexit, !llvm.loop !47
+  br i1 %i.ab, label %bb.f, label %.loopexit, !llvm.loop !48
 
 .loopexit:                                        ; preds = %_ZN4llvh11raw_ostreamlsEc.exit24, %_ZN4llvh11raw_ostreamlsEc.exit
   %i.ac = sub nsw i64 0, %i.l
@@ -625,14 +625,15 @@ attributes #12 = { nounwind willreturn memory(read) }
 !36 = !{!34, !6, i64 8}
 !37 = !{!34, !6, i64 12}
 !38 = !{!16, !15, i64 32}
-!39 = !{!"vtable pointer", !4, i64 0}
-!40 = !{!39, !39, i64 0}
-!41 = !{!"p1 _ZTSN4llvh15SmallVectorImplIcEE", !13, i64 0}
-!42 = !{!41, !41, i64 0}
-!43 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!44 = !{i64 111566378134241706}
-!45 = !{i64 -1826182976501768426}
-!46 = distinct !{!46, !12}
+!39 = !{!14, !14, i64 0}
+!40 = !{!"vtable pointer", !4, i64 0}
+!41 = !{!40, !40, i64 0}
+!42 = !{!"p1 _ZTSN4llvh15SmallVectorImplIcEE", !13, i64 0}
+!43 = !{!42, !42, i64 0}
+!44 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!45 = !{i64 111566378134241706}
+!46 = !{i64 -1826182976501768426}
 !47 = distinct !{!47, !12}
-!48 = !{i64 -6616253988755226063}
+!48 = distinct !{!48, !12}
+!49 = !{i64 -6616253988755226063}
 end_hunk_0

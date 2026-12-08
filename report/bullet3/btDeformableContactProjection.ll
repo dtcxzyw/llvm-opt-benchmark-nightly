@@ -205,7 +205,7 @@ bb.l:                                             ; preds = %_ZN20btAlignedObjec
   %i.cb = getelementptr inbounds nuw i8, ptr %i.bz, i64 16
   store ptr %1, ptr %i.cb, align 8, !tbaa !173
   %i.cc = getelementptr inbounds nuw i8, ptr %i.bz, i64 24
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.cc, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.cc, i8 0, i64 16, i1 false), !tbaa.struct !73
   store ptr getelementptr inbounds nuw inrange(-16, 64) (i8, ptr @_ZTV28btDeformableStaticConstraint, i64 16), ptr %i.bz, align 8, !tbaa !77
   %i.cd = getelementptr inbounds nuw i8, ptr %i.bz, i64 40
   store ptr %i.ab, ptr %i.cd, align 8, !tbaa !175
@@ -608,7 +608,7 @@ declare void @_ZN14CProfileSampleD1Ev(ptr noundef nonnull align 1 dereferenceabl
 define dso_local void @_ZN29btDeformableContactProjection7projectER20btAlignedObjectArrayI9btVector3E(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(369) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(25) %1) unnamed_addr #8 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 116 ; 2 uses
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !195
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !195  ; 2 uses
   %i.c = icmp sgt i32 %i.b, 0
   br i1 %i.c, label %.lr.ph, label %._crit_edge
 
@@ -622,6 +622,7 @@ bb.a:
   ret void
 
 bb.b:                                             ; preds = %.lr.ph, %bb.i
+  %2 = phi i32 [ %i.b, %.lr.ph ], [ %3, %bb.i ]   ; 3 uses
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.i ] ; 3 uses
   %i.g = load ptr, ptr %i.d, align 8
   %i.h = getelementptr inbounds nuw [32 x i8], ptr %i.g, i64 %indvars.iv ; 2 uses
@@ -637,7 +638,7 @@ bb.c:                                             ; preds = %bb.b
   %i.n = load ptr, ptr %i.f, align 8, !tbaa !62
   %i.o = sext i32 %.sroa.0.0.copyload.i to i64
   %i.p = getelementptr inbounds [16 x i8], ptr %i.n, i64 %i.o
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %i.p, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %i.p, i8 0, i64 16, i1 false), !tbaa !75
   br label %bb.i
 
 bb.d:                                             ; preds = %bb.b
@@ -727,6 +728,7 @@ bb.g:                                             ; preds = %bb.e
   %.sroa.3.12.vec.insert.i.i31 = insertelement <2 x float> <float poison, float 0.000000e+00>, float %i.cc, i64 0
   store <2 x float> %i.cb, ptr %i.bl, align 4, !tbaa !72
   store <2 x float> %.sroa.3.12.vec.insert.i.i31, ptr %i.bp, align 4, !tbaa !72
+  %.pre = load i32, ptr %i.a, align 4, !tbaa !195
   br label %bb.i
 
 bb.h:                                             ; preds = %bb.d
@@ -753,9 +755,9 @@ bb.h:                                             ; preds = %bb.d
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.f, %bb.g, %bb.h, %bb.c
+  %3 = phi i32 [ %2, %bb.f ], [ %.pre, %bb.g ], [ %2, %bb.h ], [ %2, %bb.c ] ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %2 = load i32, ptr %i.a, align 4, !tbaa !195
-  %i.cu = sext i32 %2 to i64
+  %i.cu = sext i32 %3 to i64
   %i.cv = icmp slt i64 %indvars.iv.next, %i.cu
   br i1 %i.cv, label %bb.b, label %._crit_edge, !llvm.loop !343
 }
@@ -1158,7 +1160,7 @@ bb.b:                                             ; preds = %.lr.ph, %._crit_edg
   %indvars.iv33 = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next34, %._crit_edge23.split ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #20
   %i.h = getelementptr inbounds nuw [80 x i8], ptr %i.e, i64 %indvars.iv33 ; 5 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %2, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %2, i8 0, i64 16, i1 false), !tbaa !75
   %i.i = load i32, ptr %i.h, align 4, !tbaa !357  ; 2 uses
   %i.j = icmp sgt i32 %i.i, 0
   br i1 %i.j, label %.preheader.lr.ph, label %._crit_edge23.split
@@ -1409,11 +1411,11 @@ _ZN20btAlignedObjectArrayI18LagrangeMultiplierE9push_backERKS0_.exit: ; preds = 
   store float 1.000000e+00, ptr %.sroa.6212.0..sroa_idx, align 4, !tbaa !72
   %.sroa.7213.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bp, i64 24
   %.sroa.11217.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bp, i64 40
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %.sroa.7213.0..sroa_idx, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %.sroa.7213.0..sroa_idx, i8 0, i64 16, i1 false), !tbaa !72
   store float 1.000000e+00, ptr %.sroa.11217.0..sroa_idx, align 4, !tbaa !72
   %.sroa.12218.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bp, i64 44
   %.sroa.16222.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bp, i64 60
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %.sroa.12218.0..sroa_idx, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %.sroa.12218.0..sroa_idx, i8 0, i64 16, i1 false), !tbaa !72
   store <2 x float> <float 1.000000e+00, float 0.000000e+00>, ptr %.sroa.16222.0..sroa_idx, align 4, !tbaa !72
   %.sroa.18224.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bp, i64 68
   store i32 %i.an, ptr %.sroa.18224.0..sroa_idx, align 4, !tbaa !72
@@ -1557,11 +1559,11 @@ _ZN20btAlignedObjectArrayI18LagrangeMultiplierE9push_backERKS0_.exit77: ; preds 
   store float 1.000000e+00, ptr %.sroa.6174.0..sroa_idx, align 4, !tbaa !72
   %.sroa.7175.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.dq, i64 24
   %.sroa.11178.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.dq, i64 40
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %.sroa.7175.0..sroa_idx, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %.sroa.7175.0..sroa_idx, i8 0, i64 16, i1 false), !tbaa !72
   store float 1.000000e+00, ptr %.sroa.11178.0..sroa_idx, align 4, !tbaa !72
   %.sroa.12179.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.dq, i64 44
   %.sroa.16183.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.dq, i64 60
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %.sroa.12179.0..sroa_idx, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %.sroa.12179.0..sroa_idx, i8 0, i64 16, i1 false), !tbaa !72
   store <2 x float> <float 1.000000e+00, float 0.000000e+00>, ptr %.sroa.16183.0..sroa_idx, align 4, !tbaa !72
   %.sroa.18185.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.dq, i64 68
   store i32 %i.co, ptr %.sroa.18185.0..sroa_idx, align 4, !tbaa !72
@@ -1724,7 +1726,7 @@ _ZN20btAlignedObjectArrayI18LagrangeMultiplierE9push_backERKS0_.exit92: ; preds 
   store <2 x float> <float 0.000000e+00, float 1.000000e+00>, ptr %.sroa.12.0..sroa_idx, align 4, !tbaa !72
   %.sroa.14.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.fy, i64 44
   %.sroa.18.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.fy, i64 60
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %.sroa.14.0..sroa_idx, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %.sroa.14.0..sroa_idx, i8 0, i64 16, i1 false), !tbaa !72
   store <2 x float> <float 1.000000e+00, float 0.000000e+00>, ptr %.sroa.18.0..sroa_idx, align 4, !tbaa !72
   %.sroa.20.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.fy, i64 68
   store i32 %i.ep, ptr %.sroa.20.0..sroa_idx, align 4, !tbaa !72
@@ -1908,7 +1910,7 @@ _ZN20btAlignedObjectArrayI18LagrangeMultiplierE9push_backERKS0_.exit107: ; preds
   store <2 x float> <float 0.000000e+00, float 1.000000e+00>, ptr %.sroa.12.0..sroa_idx265, align 4, !tbaa !72
   %.sroa.14.0..sroa_idx267 = getelementptr inbounds nuw i8, ptr %i.ir, i64 44
   %.sroa.18.0..sroa_idx271 = getelementptr inbounds nuw i8, ptr %i.ir, i64 60
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %.sroa.14.0..sroa_idx267, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %.sroa.14.0..sroa_idx267, i8 0, i64 16, i1 false), !tbaa !72
   store <2 x float> <float 1.000000e+00, float 0.000000e+00>, ptr %.sroa.18.0..sroa_idx271, align 4, !tbaa !72
   %.sroa.20.0..sroa_idx273 = getelementptr inbounds nuw i8, ptr %i.ir, i64 68
   store i32 %i.gy, ptr %.sroa.20.0..sroa_idx273, align 4, !tbaa !72

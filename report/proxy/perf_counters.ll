@@ -113,9 +113,9 @@ bb.a:
 define hidden void @_ZN9benchmark8internal23PerfCountersMeasurementC2ERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EE(ptr noundef nonnull align 8 dereferenceable(640) initializes((0, 73), (352, 360), (632, 640)) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %1) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca %"class.benchmark::internal::PerfCounters", align 8 ; 12 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %0, i8 0, i64 72, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %0, i8 0, i64 72, i1 false), !tbaa !39
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 72
-  store i8 1, ptr %i.a, align 8, !tbaa !50
+  store i8 1, ptr %i.a, align 8, !tbaa !51
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !21
   %i.d = load ptr, ptr %1, align 8, !tbaa !22
@@ -124,7 +124,7 @@ bb.a:
   %i.g = sub i64 %i.e, %i.f
   %i.h = ashr exact i64 %i.g, 5
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 352
-  store i64 %i.h, ptr %i.i, align 8, !tbaa !51
+  store i64 %i.h, ptr %i.i, align 8, !tbaa !52
   %i.j = load atomic i8, ptr @_ZGVZN9benchmark8internal18GetNullLogInstanceEvE8null_log acquire, align 8
   %i.k = icmp eq i8 %i.j, 0
   br i1 %i.k, label %bb.b, label %_ZN9benchmark8internal17PerfCounterValuesC2Em.exit, !prof !13
@@ -147,7 +147,7 @@ _ZN9benchmark8internal17PerfCounterValuesC2Em.exit: ; preds = %bb.c, %bb.b, %bb.
   %i.q = sub i64 %i.o, %i.p
   %i.r = ashr exact i64 %i.q, 5
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 632
-  store i64 %i.r, ptr %i.s, align 8, !tbaa !51
+  store i64 %i.r, ptr %i.s, align 8, !tbaa !52
   %i.t = load atomic i8, ptr @_ZGVZN9benchmark8internal18GetNullLogInstanceEvE8null_log acquire, align 8
   %i.u = icmp eq i8 %i.t, 0
   br i1 %i.u, label %bb.d, label %_ZN9benchmark8internal17PerfCounterValuesC2Em.exit8, !prof !13
@@ -164,38 +164,38 @@ bb.e:                                             ; preds = %bb.d
 
 _ZN9benchmark8internal17PerfCounterValuesC2Em.exit8: ; preds = %bb.e, %bb.d, %_ZN9benchmark8internal17PerfCounterValuesC2Em.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #10
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !52)
-  %i.w = load ptr, ptr %1, align 8, !tbaa !12, !noalias !52
-  %i.x = load ptr, ptr %i.b, align 8, !tbaa !12, !noalias !52
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !53)
+  %i.w = load ptr, ptr %1, align 8, !tbaa !12, !noalias !53
+  %i.x = load ptr, ptr %i.b, align 8, !tbaa !12, !noalias !53
   %i.y = icmp eq ptr %i.w, %i.x
   br i1 %i.y, label %bb.j, label %bb.f
 
 bb.f:                                             ; preds = %_ZN9benchmark8internal17PerfCounterValuesC2Em.exit8
-  %i.z = load atomic i8, ptr @_ZGVZN9benchmark8internal19GetErrorLogInstanceEvE9error_log acquire, align 8, !noalias !52
+  %i.z = load atomic i8, ptr @_ZGVZN9benchmark8internal19GetErrorLogInstanceEvE9error_log acquire, align 8, !noalias !53
   %i.aa = icmp eq i8 %i.z, 0
   br i1 %i.aa, label %bb.g, label %_ZN9benchmark8internal19GetErrorLogInstanceEv.exit.i, !prof !13
 
 bb.g:                                             ; preds = %bb.f
-  %i.ab = tail call i32 @__cxa_guard_acquire(ptr nonnull @_ZGVZN9benchmark8internal19GetErrorLogInstanceEvE9error_log) #10, !noalias !52
+  %i.ab = tail call i32 @__cxa_guard_acquire(ptr nonnull @_ZGVZN9benchmark8internal19GetErrorLogInstanceEvE9error_log) #10, !noalias !53
   %.not.i.i9 = icmp eq i32 %i.ab, 0
   br i1 %.not.i.i9, label %_ZN9benchmark8internal19GetErrorLogInstanceEv.exit.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  store ptr @_ZSt4clog, ptr @_ZZN9benchmark8internal19GetErrorLogInstanceEvE9error_log, align 8, !tbaa !16, !noalias !52
-  tail call void @__cxa_guard_release(ptr nonnull @_ZGVZN9benchmark8internal19GetErrorLogInstanceEvE9error_log) #10, !noalias !52
+  store ptr @_ZSt4clog, ptr @_ZZN9benchmark8internal19GetErrorLogInstanceEvE9error_log, align 8, !tbaa !16, !noalias !53
+  tail call void @__cxa_guard_release(ptr nonnull @_ZGVZN9benchmark8internal19GetErrorLogInstanceEvE9error_log) #10, !noalias !53
   br label %_ZN9benchmark8internal19GetErrorLogInstanceEv.exit.i
 
 _ZN9benchmark8internal19GetErrorLogInstanceEv.exit.i: ; preds = %bb.h, %bb.g, %bb.f
-  %i.ac = load ptr, ptr @_ZZN9benchmark8internal19GetErrorLogInstanceEvE9error_log, align 8, !tbaa !16, !noalias !52 ; 2 uses
+  %i.ac = load ptr, ptr @_ZZN9benchmark8internal19GetErrorLogInstanceEvE9error_log, align 8, !tbaa !16, !noalias !53 ; 2 uses
   %.not.i1.i = icmp eq ptr %i.ac, null
   br i1 %.not.i1.i, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %_ZN9benchmark8internal19GetErrorLogInstanceEv.exit.i
   %i.ad = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %i.ac, ptr noundef nonnull @.str, i64 noundef 36)
-          to label %bb.j unwind label %bb.n, !noalias !52 ; 0 uses
+          to label %bb.j unwind label %bb.n, !noalias !53 ; 0 uses
 
 bb.j:                                             ; preds = %_ZN9benchmark8internal19GetErrorLogInstanceEv.exit.i, %_ZN9benchmark8internal17PerfCounterValuesC2Em.exit8, %bb.i
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %2, i8 0, i64 72, i1 false), !alias.scope !53
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %2, i8 0, i64 72, i1 false), !alias.scope !54
   %i.ae = call noundef nonnull align 8 dereferenceable(72) ptr @_ZN9benchmark8internal12PerfCountersaSEOS1_(ptr noundef nonnull align 8 dereferenceable(72) %0, ptr noundef nonnull align 8 dereferenceable(72) %2) #10 ; 0 uses
   %i.af = getelementptr inbounds nuw i8, ptr %2, i64 48
   %i.ag = load ptr, ptr %i.af, align 8, !tbaa !22 ; 5 uses
@@ -291,13 +291,13 @@ bb.b:                                             ; preds = %bb.a
   %i.a = load ptr, ptr %0, align 8, !tbaa !30     ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !31
-  %i.d = load <2 x ptr>, ptr %1, align 8, !tbaa !54
-  store <2 x ptr> %i.d, ptr %0, align 8, !tbaa !54
+  %i.d = load <2 x ptr>, ptr %1, align 8, !tbaa !55
+  store <2 x ptr> %i.d, ptr %0, align 8, !tbaa !55
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !31
   store ptr %i.f, ptr %i.b, align 8, !tbaa !31
   %.not.i.i.i.i.i = icmp eq ptr %i.a, null
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false), !tbaa !55
   br i1 %.not.i.i.i.i.i, label %_ZNSt6vectorIiSaIiEEaSEOS1_.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
@@ -313,13 +313,13 @@ _ZNSt6vectorIiSaIiEEaSEOS1_.exit:                 ; preds = %bb.b, %bb.c
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !30   ; 3 uses
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !31
-  %i.o = load <2 x ptr>, ptr %i.j, align 8, !tbaa !54
-  store <2 x ptr> %i.o, ptr %i.k, align 8, !tbaa !54
+  %i.o = load <2 x ptr>, ptr %i.j, align 8, !tbaa !55
+  store <2 x ptr> %i.o, ptr %i.k, align 8, !tbaa !55
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !31
   store ptr %i.q, ptr %i.m, align 8, !tbaa !31
   %.not.i.i.i.i.i6 = icmp eq ptr %i.l, null
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.j, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.j, i8 0, i64 24, i1 false), !tbaa !55
   br i1 %.not.i.i.i.i.i6, label %_ZNSt6vectorIiSaIiEEaSEOS1_.exit7, label %bb.d
 
 bb.d:                                             ; preds = %_ZNSt6vectorIiSaIiEEaSEOS1_.exit
@@ -343,7 +343,7 @@ _ZNSt6vectorIiSaIiEEaSEOS1_.exit7:                ; preds = %_ZNSt6vectorIiSaIiE
   %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !29
   store ptr %i.ad, ptr %i.z, align 8, !tbaa !29
   %.not4.i.i.i.i.i = icmp eq ptr %i.w, %i.y
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.u, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.u, i8 0, i64 24, i1 false), !tbaa !12
   br i1 %.not4.i.i.i.i.i, label %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exit.i.i.i, label %.lr.ph.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %_ZNSt6vectorIiSaIiEEaSEOS1_.exit7, %_ZSt8_DestroyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEvPT_.exit.i.i.i.i.i
@@ -541,20 +541,21 @@ attributes #11 = { builtin nounwind }
 !36 = distinct !{!36, !35, !"_ZN9benchmark8internal12PerfCounters6CreateERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EE: argument 0"}
 !37 = distinct !{!37, i1 true, !"_ZN9benchmark8internal12PerfCounters10NoCountersEv"}
 !38 = distinct !{!38, !37, !"_ZN9benchmark8internal12PerfCounters10NoCountersEv: argument 0"}
-!39 = !{!"_ZTSNSt12_Vector_baseIiSaIiEE12_Vector_implE", !18, i64 0}
-!40 = !{!"_ZTSSt12_Vector_baseIiSaIiEE", !39, i64 0}
-!41 = !{!"_ZTSSt6vectorIiSaIiEE", !40, i64 0}
-!42 = !{!"_ZTSNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE12_Vector_implE", !19, i64 0}
-!43 = !{!"_ZTSSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE", !42, i64 0}
-!44 = !{!"_ZTSSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE", !43, i64 0}
-!45 = !{!"_ZTSN9benchmark8internal12PerfCountersE", !41, i64 0, !41, i64 24, !44, i64 48}
-!46 = !{!"bool", !6, i64 0}
-!47 = !{!"_ZTSSt5arrayImLm34EE", !6, i64 0}
-!48 = !{!"_ZTSN9benchmark8internal17PerfCounterValuesE", !47, i64 0, !20, i64 272}
-!49 = !{!"_ZTSN9benchmark8internal23PerfCountersMeasurementE", !45, i64 0, !46, i64 72, !48, i64 80, !48, i64 360}
-!50 = !{!49, !46, i64 72}
-!51 = !{!48, !20, i64 272}
-!52 = !{!36}
-!53 = !{!38, !36}
-!54 = !{!17, !17, i64 0}
+!39 = !{!10, !10, i64 0}
+!40 = !{!"_ZTSNSt12_Vector_baseIiSaIiEE12_Vector_implE", !18, i64 0}
+!41 = !{!"_ZTSSt12_Vector_baseIiSaIiEE", !40, i64 0}
+!42 = !{!"_ZTSSt6vectorIiSaIiEE", !41, i64 0}
+!43 = !{!"_ZTSNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE12_Vector_implE", !19, i64 0}
+!44 = !{!"_ZTSSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE", !43, i64 0}
+!45 = !{!"_ZTSSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE", !44, i64 0}
+!46 = !{!"_ZTSN9benchmark8internal12PerfCountersE", !42, i64 0, !42, i64 24, !45, i64 48}
+!47 = !{!"bool", !6, i64 0}
+!48 = !{!"_ZTSSt5arrayImLm34EE", !6, i64 0}
+!49 = !{!"_ZTSN9benchmark8internal17PerfCounterValuesE", !48, i64 0, !20, i64 272}
+!50 = !{!"_ZTSN9benchmark8internal23PerfCountersMeasurementE", !46, i64 0, !47, i64 72, !49, i64 80, !49, i64 360}
+!51 = !{!50, !47, i64 72}
+!52 = !{!49, !20, i64 272}
+!53 = !{!36}
+!54 = !{!38, !36}
+!55 = !{!17, !17, i64 0}
 end_hunk_0

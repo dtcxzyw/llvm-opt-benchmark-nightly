@@ -149,7 +149,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2ERKS4_.exit: ; preds = %.
   store i64 3, ptr %i.al, align 8, !tbaa !17
   %i.am = getelementptr inbounds nuw i8, ptr %4, i64 115
   store i8 0, ptr %i.am, align 1, !tbaa !19
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %3, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %3, i8 0, i64 24, i1 false), !tbaa !30
   %i.an = invoke noalias noundef nonnull dereferenceable(128) ptr @_Znwm(i64 noundef 128) #13
           to label %_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE11_M_allocateEm.exit.i.i unwind label %.thread500 ; 8 uses
 
@@ -356,7 +356,7 @@ bb.h:                                             ; preds = %_ZNSt7__cxx1112basi
   store i64 3, ptr %i.dk, align 8, !tbaa !17
   %i.dl = getelementptr inbounds nuw i8, ptr %6, i64 115
   store i8 0, ptr %i.dl, align 1, !tbaa !19
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %5, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %5, i8 0, i64 24, i1 false), !tbaa !30
   %i.dm = invoke noalias noundef nonnull dereferenceable(128) ptr @_Znwm(i64 noundef 128) #13
           to label %_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE11_M_allocateEm.exit.i.i176 unwind label %.thread502 ; 8 uses
 
@@ -590,7 +590,7 @@ bb.m:                                             ; preds = %.noexc.i217
   store i64 1, ptr %i.gu, align 8, !tbaa !17
   %i.gv = getelementptr inbounds nuw i8, ptr %8, i64 177
   store i8 0, ptr %i.gv, align 1, !tbaa !19
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %7, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %7, i8 0, i64 24, i1 false), !tbaa !30
   %i.gw = invoke noalias noundef nonnull dereferenceable(192) ptr @_Znwm(i64 noundef 192) #13
           to label %_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE11_M_allocateEm.exit.i.i230 unwind label %.thread504 ; 8 uses
 
@@ -905,7 +905,7 @@ bb.s:                                             ; preds = %.noexc.i263
   store i64 3, ptr %i.ll, align 8, !tbaa !17
   %i.lm = getelementptr inbounds nuw i8, ptr %10, i64 115
   store i8 0, ptr %i.lm, align 1, !tbaa !19
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %9, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %9, i8 0, i64 24, i1 false), !tbaa !30
   %i.ln = invoke noalias noundef nonnull dereferenceable(128) ptr @_Znwm(i64 noundef 128) #13
           to label %_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE11_M_allocateEm.exit.i.i276 unwind label %.thread506 ; 8 uses
 
@@ -1107,7 +1107,7 @@ bb.y:                                             ; preds = %_ZNSt7__cxx1112basi
   store i64 7, ptr %i.od, align 8, !tbaa !17
   %i.oe = getelementptr inbounds nuw i8, ptr %12, i64 23
   store i8 0, ptr %i.oe, align 1, !tbaa !19
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %11, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %11, i8 0, i64 24, i1 false), !tbaa !30
   %i.of = invoke noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #13
           to label %_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE11_M_allocateEm.exit.i.i310 unwind label %.thread508 ; 8 uses
 
@@ -1408,7 +1408,7 @@ _ZN9__gnu_cxx5__ops16_Iter_equals_valIKNSt7__cxx1112basic_stringIcSt11char_trait
   %i.an = getelementptr inbounds nuw i8, ptr %.sroa.037.054, i64 128
   %i.ao = add nsw i64 %.055, -1
   %i.ap = icmp sgt i64 %.055, 1
-  br i1 %i.ap, label %bb.b, label %._crit_edge.loopexit, !llvm.loop !30
+  br i1 %i.ap, label %bb.b, label %._crit_edge.loopexit, !llvm.loop !31
 
 ._crit_edge.loopexit:                             ; preds = %_ZN9__gnu_cxx5__ops16_Iter_equals_valIKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclINS_17__normal_iteratorIPS8_St6vectorIS7_SaIS7_EEEEEEbT_.exit21.thread49
   %.pre59 = ptrtoint ptr %scevgep to i64
@@ -1586,7 +1586,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b, %._cri
   %i.o = getelementptr inbounds nuw i8, ptr %.01215, i64 32 ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %.016, i64 32 ; 2 uses
   %.not = icmp eq ptr %i.o, %1
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !31
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !32
 
 bb.e:                                             ; preds = %.noexc.i.i
   %i.q = landingpad { ptr, i32 }
@@ -1714,6 +1714,7 @@ attributes #16 = { noreturn }
 !27 = !{!26, !26, i64 0}
 !28 = distinct !{null}
 !29 = distinct !{!29, !20}
-!30 = distinct !{!30, !20}
+!30 = !{!21, !21, i64 0}
 !31 = distinct !{!31, !20}
+!32 = distinct !{!32, !20}
 end_hunk_0

@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.c, %.lr.ph.new
 
 .critedge:                                        ; preds = %bb.a
   %i.cj = getelementptr inbounds nuw i8, ptr %1, i64 56
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.cj, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.cj, i8 0, i64 16, i1 false), !tbaa !73
   br label %bb.d
 
 bb.d:                                             ; preds = %.critedge, %._crit_edge
@@ -332,7 +332,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.e, %bb.d
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %._crit_edge.loopexit, label %bb.b, !llvm.loop !73
+  br i1 %exitcond.not, label %._crit_edge.loopexit, label %bb.b, !llvm.loop !74
 
 bb.g:                                             ; preds = %._crit_edge
   store float %i.r, ptr %3, align 4, !tbaa !29
@@ -392,17 +392,17 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   invoke void @_Z21btAlignedFreeInternalPv(ptr noundef nonnull %i.b)
-          to label %_ZN17btConvexHullShapeD2Ev.exit unwind label %bb.c, !inline_history !74
+          to label %_ZN17btConvexHullShapeD2Ev.exit unwind label %bb.c, !inline_history !75
 
 bb.c:                                             ; preds = %bb.b
   %i.f = landingpad { ptr, i32 }
           catch ptr null
   %i.g = extractvalue { ptr, i32 } %i.f, 0
-  tail call void @__clang_call_terminate(ptr %i.g) #18, !inline_history !74
+  tail call void @__clang_call_terminate(ptr %i.g) #18, !inline_history !75
   unreachable
 
 _ZN17btConvexHullShapeD2Ev.exit:                  ; preds = %bb.a, %bb.b
-  tail call void @_ZN23btPolyhedralConvexShapeD2Ev(ptr noundef nonnull align 8 dead_on_return(113) dereferenceable(152) %0) #17, !inline_history !74
+  tail call void @_ZN23btPolyhedralConvexShapeD2Ev(ptr noundef nonnull align 8 dead_on_return(113) dereferenceable(152) %0) #17, !inline_history !75
   invoke void @_Z21btAlignedFreeInternalPv(ptr noundef nonnull %0)
           to label %_ZN17btConvexHullShapedlEPv.exit unwind label %bb.d
 
@@ -618,6 +618,7 @@ attributes #18 = { noreturn nounwind }
 !70 = !{!67, !66, i64 64}
 !71 = !{!"_ZTS7btChunk", !8, i64 0, !8, i64 4, !14, i64 8, !8, i64 16, !8, i64 20}
 !72 = !{!71, !14, i64 8}
-!73 = distinct !{!73, !25}
-!74 = !{ptr @_ZN17btConvexHullShapeD2Ev}
+!73 = !{!14, !14, i64 0}
+!74 = distinct !{!74, !25}
+!75 = !{ptr @_ZN17btConvexHullShapeD2Ev}
 end_hunk_0

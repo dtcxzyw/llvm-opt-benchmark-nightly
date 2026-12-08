@@ -202,7 +202,7 @@ _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit12: ; preds = %_ZStl
   store i64 7, ptr %i.n, align 8, !tbaa !36
   store ptr getelementptr inbounds nuw inrange(-16, 56) (i8, ptr @_ZTVN7xgboost14JsonTypedArrayIfLNS_5Value9ValueKindE7EEE, i64 16), ptr %2, align 8, !tbaa !29
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 3 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.o, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.o, i8 0, i64 24, i1 false), !tbaa !16
   %i.p = invoke { i64, ptr } @_ZNK7xgboost5Value7TypeStrEv(ptr noundef nonnull align 8 dereferenceable(24) %2)
           to label %bb.e unwind label %bb.h       ; 2 uses
 
@@ -328,7 +328,7 @@ _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit12: ; preds = %_ZStl
   store i64 4, ptr %i.n, align 8, !tbaa !36
   store ptr getelementptr inbounds nuw inrange(-16, 56) (i8, ptr @_ZTVN7xgboost9JsonArrayE, i64 16), ptr %2, align 8, !tbaa !29
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 3 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.o, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.o, i8 0, i64 24, i1 false), !tbaa !124
   %i.p = invoke { i64, ptr } @_ZNK7xgboost5Value7TypeStrEv(ptr noundef nonnull align 8 dereferenceable(24) %2)
           to label %bb.e unwind label %bb.j       ; 2 uses
 
@@ -457,7 +457,7 @@ bb.c:                                             ; preds = %bb.b
   %i.i = load ptr, ptr %i.e, align 8, !tbaa !29
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 8
   %i.k = load ptr, ptr %i.j, align 8
-  tail call void %i.k(ptr noundef nonnull align 8 dereferenceable(24) %i.e) #13, !inline_history !124
+  tail call void %i.k(ptr noundef nonnull align 8 dereferenceable(24) %i.e) #13, !inline_history !125
   br label %_ZSt8_DestroyIN7xgboost4JsonEEvPT_.exit.i.i.i
 
 _ZSt8_DestroyIN7xgboost4JsonEEvPT_.exit.i.i.i:    ; preds = %bb.c, %bb.b, %.lr.ph.i.i.i
@@ -534,7 +534,7 @@ _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit12: ; preds = %_ZStl
   store i64 1, ptr %i.n, align 8, !tbaa !36
   store ptr getelementptr inbounds nuw inrange(-16, 56) (i8, ptr @_ZTVN7xgboost10JsonNumberE, i64 16), ptr %2, align 8, !tbaa !29
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 24
-  store float 0.000000e+00, ptr %i.o, align 8, !tbaa !126
+  store float 0.000000e+00, ptr %i.o, align 8, !tbaa !127
   %i.p = invoke { i64, ptr } @_ZNK7xgboost5Value7TypeStrEv(ptr noundef nonnull align 8 dereferenceable(24) %2)
           to label %bb.e unwind label %bb.g       ; 2 uses
 
@@ -627,7 +627,7 @@ _ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERA15_KcEE
   %.1.i = select i1 %i.k, ptr %.012.i, ptr %.0813.i ; 6 uses
   %.08.i = load ptr, ptr %.19.in.i, align 8, !tbaa !65 ; 2 uses
   %.not.i = icmp eq ptr %.08.i, null
-  br i1 %.not.i, label %_ZNKSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N7xgboost4JsonEESt10_Select1stISA_ESt4lessIvESaISA_EE17_M_lower_bound_trIA15_cvEESt23_Rb_tree_const_iteratorISA_ERKT_.exit, label %bb.b, !llvm.loop !127
+  br i1 %.not.i, label %_ZNKSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N7xgboost4JsonEESt10_Select1stISA_ESt4lessIvESaISA_EE17_M_lower_bound_trIA15_cvEESt23_Rb_tree_const_iteratorISA_ERKT_.exit, label %bb.b, !llvm.loop !128
 
 _ZNKSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N7xgboost4JsonEESt10_Select1stISA_ESt4lessIvESaISA_EE17_M_lower_bound_trIA15_cvEESt23_Rb_tree_const_iteratorISA_ERKT_.exit: ; preds = %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERA15_KcEEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSD_OSE_.exit.i
   %.not = icmp eq ptr %.1.i, %i.b
@@ -941,8 +941,9 @@ attributes #28 = { noreturn nounwind }
 !121 = !{!116, !114}
 !122 = distinct !{!122, !53}
 !123 = distinct !{ptr @_ZN7xgboost9JsonArrayD2Ev, null, null, null, null, null, null, null}
-!124 = distinct !{null, null, null, null, null, null, null}
-!125 = !{!"_ZTSN7xgboost10JsonNumberE", !35, i64 0, !14, i64 24}
-!126 = !{!125, !14, i64 24}
-!127 = distinct !{!127, !53}
+!124 = !{!49, !49, i64 0}
+!125 = distinct !{null, null, null, null, null, null, null}
+!126 = !{!"_ZTSN7xgboost10JsonNumberE", !35, i64 0, !14, i64 24}
+!127 = !{!126, !14, i64 24}
+!128 = distinct !{!128, !53}
 end_hunk_0

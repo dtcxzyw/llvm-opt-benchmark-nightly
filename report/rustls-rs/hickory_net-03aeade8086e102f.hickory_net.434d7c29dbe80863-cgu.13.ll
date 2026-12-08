@@ -202,7 +202,7 @@ bb.ar:                                            ; preds = %bb.af
   %.sroa.433.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 152
   %.sroa.433.0.copyload.i.i = load ptr, ptr %.sroa.433.0..sroa_idx.i.i, align 8, !noalias !316
   %.sroa.534.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 160
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.935.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.534.0..sroa_idx.i.i, i64 16, i1 false), !noalias !314
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.935.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.534.0..sroa_idx.i.i, i64 16, i1 false), !noalias !326
   store i8 1, ptr %i.au, align 4, !noalias !316
   %i.bx = icmp eq i64 %.sroa.032.0.copyload.i.i, -1
   br i1 %i.bx, label %bb.av, label %bb.as
@@ -270,11 +270,11 @@ bb.a:
   %i.c = ptrtoint ptr %.val to i64
   %i.d = sub nuw i64 %i.b, %i.c
   %i.e = udiv exact i64 %i.d, 72                  ; 2 uses
-  store i64 %i.e, ptr %0, align 8, !alias.scope !328
+  store i64 %i.e, ptr %0, align 8, !alias.scope !329
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1, ptr %i.f, align 8, !alias.scope !328
+  store i64 1, ptr %i.f, align 8, !alias.scope !329
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 %i.e, ptr %i.g, align 8, !alias.scope !328
+  store i64 %i.e, ptr %i.g, align 8, !alias.scope !329
   ret void
 }
 
@@ -322,7 +322,7 @@ bb.d:                                             ; preds = %bb.c
   %i.m = getelementptr inbounds nuw i8, ptr %i.j, i64 16
   %i.n = load ptr, ptr %i.m, align 8, !nonnull !5, !noundef !5
   %i.o = invoke noundef zeroext i1 %i.n(i32 noundef %i.l)
-          to label %_RNvMs1_NtNtCsj6eKBz9Db1c_4core2io5errorNtB5_5Error14is_interrupted.exit unwind label %bb.l, !inline_history !329
+          to label %_RNvMs1_NtNtCsj6eKBz9Db1c_4core2io5errorNtB5_5Error14is_interrupted.exit unwind label %bb.l, !inline_history !330
 
 .split26:                                         ; preds = %bb.c
   %i.p = lshr i64 %i.g, 32
@@ -336,13 +336,13 @@ bb.d:                                             ; preds = %bb.c
 
 .split27:                                         ; preds = %bb.c
   %i.t = getelementptr inbounds nuw i8, ptr %i.f, i64 16
-  %i.u = load i8, ptr %i.t, align 8, !range !332, !noundef !5
+  %i.u = load i8, ptr %i.t, align 8, !range !333, !noundef !5
   %i.v = icmp eq i8 %i.u, 35
   br i1 %i.v, label %.thread.thread, label %_RNvMs1_NtNtCsj6eKBz9Db1c_4core2io5errorNtB5_5Error14is_interrupted.exit._crit_edge
 
 .split:                                           ; preds = %bb.c
   %i.w = getelementptr i8, ptr %i.f, i64 31
-  %i.x = load i8, ptr %i.w, align 8, !range !332, !noundef !5
+  %i.x = load i8, ptr %i.w, align 8, !range !333, !noundef !5
   %i.y = icmp eq i8 %i.x, 35
   br i1 %i.y, label %bb.j, label %_RNvMs1_NtNtCsj6eKBz9Db1c_4core2io5errorNtB5_5Error14is_interrupted.exit._crit_edge
 
@@ -387,8 +387,8 @@ bb.j:                                             ; preds = %.split
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %i.ag = getelementptr i8, ptr %i.f, i64 -1      ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.ag) ]
-  store ptr %i.ag, ptr %i.c, align 8, !alias.scope !333
-  store i8 3, ptr %i.a, align 8, !alias.scope !333
+  store ptr %i.ag, ptr %i.c, align 8, !alias.scope !334
+  store i8 3, ptr %i.a, align 8, !alias.scope !334
   call void @_RNvXsd_NtNtCsj6eKBz9Db1c_4core2io5errorNtB5_11CustomOwnerNtNtNtB9_3ops4drop4Drop4drop(ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.c)
   br label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs5MfxasYgTEl_11hickory_net.exit
 
@@ -791,12 +791,13 @@ begin_hunk_1_@llvm.experimental.noalias.scope.decl
 !323 = !{!307}
 !324 = !{!307, !302, !299}
 !325 = !{!311, !309}
-!326 = distinct !{!326, i1 true, !"_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterNtCseO5Jl7W60Eg_16rustls_pki_types11TrustAnchorENtNtNtNtBa_4iter6traits8iterator8Iterator9size_hintCs5MfxasYgTEl_11hickory_net"}
-!327 = distinct !{!327, !326, !"_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterNtCseO5Jl7W60Eg_16rustls_pki_types11TrustAnchorENtNtNtNtBa_4iter6traits8iterator8Iterator9size_hintCs5MfxasYgTEl_11hickory_net: argument 0"}
-!328 = !{!327}
-!329 = distinct !{null}
-!330 = distinct !{!330, i1 true, !"_RINvNtNtNtCsj6eKBz9Db1c_4core2io5error4repr11decode_reprNtB4_11CustomOwnerNCNvXs1_B2_NtB2_4ReprNtNtNtB8_3ops4drop4Drop4drop0ECs5MfxasYgTEl_11hickory_net"}
-!331 = distinct !{!331, !330, !"_RINvNtNtNtCsj6eKBz9Db1c_4core2io5error4repr11decode_reprNtB4_11CustomOwnerNCNvXs1_B2_NtB2_4ReprNtNtNtB8_3ops4drop4Drop4drop0ECs5MfxasYgTEl_11hickory_net: argument 0"}
-!332 = !{i8 0, i8 44}
-!333 = !{!331}
+!326 = !{!301, !299, !298}
+!327 = distinct !{!327, i1 true, !"_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterNtCseO5Jl7W60Eg_16rustls_pki_types11TrustAnchorENtNtNtNtBa_4iter6traits8iterator8Iterator9size_hintCs5MfxasYgTEl_11hickory_net"}
+!328 = distinct !{!328, !327, !"_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterNtCseO5Jl7W60Eg_16rustls_pki_types11TrustAnchorENtNtNtNtBa_4iter6traits8iterator8Iterator9size_hintCs5MfxasYgTEl_11hickory_net: argument 0"}
+!329 = !{!328}
+!330 = distinct !{null}
+!331 = distinct !{!331, i1 true, !"_RINvNtNtNtCsj6eKBz9Db1c_4core2io5error4repr11decode_reprNtB4_11CustomOwnerNCNvXs1_B2_NtB2_4ReprNtNtNtB8_3ops4drop4Drop4drop0ECs5MfxasYgTEl_11hickory_net"}
+!332 = distinct !{!332, !331, !"_RINvNtNtNtCsj6eKBz9Db1c_4core2io5error4repr11decode_reprNtB4_11CustomOwnerNCNvXs1_B2_NtB2_4ReprNtNtNtB8_3ops4drop4Drop4drop0ECs5MfxasYgTEl_11hickory_net: argument 0"}
+!333 = !{i8 0, i8 44}
+!334 = !{!332}
 end_hunk_1

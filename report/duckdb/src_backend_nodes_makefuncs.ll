@@ -182,21 +182,21 @@ bb.a:
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 56
   store ptr null, ptr %i.i, align 8, !tbaa !70
   %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 64
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false)
-  store i32 %2, ptr %i.j, align 8, !tbaa !71
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false), !tbaa !71
+  store i32 %2, ptr %i.j, align 8, !tbaa !72
   ret ptr %i.a
 }
 
 ; Function Attrs: mustprogress uwtable
-define hidden noundef ptr @_ZN17duckdb_libpgquery15makeGroupingSetENS_15GroupingSetKindEPNS_6PGListEi(i32 noundef %0, ptr noundef %1, i32 noundef %2) local_unnamed_addr #0 !guid !72 {
+define hidden noundef ptr @_ZN17duckdb_libpgquery15makeGroupingSetENS_15GroupingSetKindEPNS_6PGListEi(i32 noundef %0, ptr noundef %1, i32 noundef %2) local_unnamed_addr #0 !guid !73 {
 bb.a:
   %i.a = tail call noundef ptr @_ZN17duckdb_libpgquery7newNodeEmNS_9PGNodeTagE(i64 noundef 24, i32 noundef 385) ; 4 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 4
-  store i32 %0, ptr %i.b, align 4, !tbaa !75
+  store i32 %0, ptr %i.b, align 4, !tbaa !76
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store ptr %1, ptr %i.c, align 8, !tbaa !76
+  store ptr %1, ptr %i.c, align 8, !tbaa !77
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i32 %2, ptr %i.d, align 8, !tbaa !77
+  store i32 %2, ptr %i.d, align 8, !tbaa !78
   ret ptr %i.a
 }
 
@@ -282,11 +282,12 @@ attributes #2 = { nocallback nofree nosync nounwind willreturn memory(argmem: wr
 !68 = !{!63, !19, i64 43}
 !69 = !{!63, !19, i64 48}
 !70 = !{!63, !62, i64 56}
-!71 = !{!63, !5, i64 64}
-!72 = !{i64 195204268755413588}
-!73 = !{!"_ZTSN17duckdb_libpgquery15GroupingSetKindE", !4, i64 0}
-!74 = !{!"_ZTSN17duckdb_libpgquery13PGGroupingSetE", !7, i64 0, !73, i64 4, !10, i64 8, !5, i64 16}
-!75 = !{!74, !73, i64 4}
-!76 = !{!74, !10, i64 8}
-!77 = !{!74, !5, i64 16}
+!71 = !{!9, !9, i64 0}
+!72 = !{!63, !5, i64 64}
+!73 = !{i64 195204268755413588}
+!74 = !{!"_ZTSN17duckdb_libpgquery15GroupingSetKindE", !4, i64 0}
+!75 = !{!"_ZTSN17duckdb_libpgquery13PGGroupingSetE", !7, i64 0, !74, i64 4, !10, i64 8, !5, i64 16}
+!76 = !{!75, !74, i64 4}
+!77 = !{!75, !10, i64 8}
+!78 = !{!75, !5, i64 16}
 end_hunk_0

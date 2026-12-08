@@ -11,31 +11,31 @@ target triple = "x86_64-pc-linux-gnu"
 define void @_ZN5draco17GeometryAttributeC2Ev(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(64) initializes((0, 25), (28, 32), (40, 64)) %0) unnamed_addr #0 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false), !tbaa !25
   store i8 1, ptr %i.a, align 8, !tbaa !16
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 28
   store i32 9, ptr %i.b, align 4, !tbaa !17
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 56
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i8 0, i64 16, i1 false)
-  store i32 -1, ptr %i.d, align 8, !tbaa !18
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i8 0, i64 16, i1 false), !tbaa !18
+  store i32 -1, ptr %i.d, align 8, !tbaa !19
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 60
-  store i32 0, ptr %i.e, align 4, !tbaa !19
+  store i32 0, ptr %i.e, align 4, !tbaa !20
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable
 define void @_ZN5draco17GeometryAttribute4InitENS0_4TypeEPNS_10DataBufferEhNS_8DataTypeEbll(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(64) initializes((0, 8), (24, 25), (28, 33), (40, 60)) %0, i32 noundef %1, ptr noundef %2, i8 noundef zeroext %3, i32 noundef %4, i1 noundef zeroext %5, i64 noundef %6, i64 noundef %7) local_unnamed_addr #1 align 2 {
 bb.a:
-  store ptr %2, ptr %0, align 8, !tbaa !20
+  store ptr %2, ptr %0, align 8, !tbaa !21
   %.not = icmp eq ptr %2, null
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 24
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.c = load <2 x i64>, ptr %i.a, align 8, !tbaa !21
-  store <2 x i64> %i.c, ptr %i.b, align 8, !tbaa !21
+  %i.c = load <2 x i64>, ptr %i.a, align 8, !tbaa !18
+  store <2 x i64> %i.c, ptr %i.b, align 8, !tbaa !18
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -51,7 +51,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i64 %7, ptr %i.i, align 8, !tbaa !24
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store i32 %1, ptr %i.j, align 8, !tbaa !18
+  store i32 %1, ptr %i.j, align 8, !tbaa !19
   ret void
 }
 
@@ -67,41 +67,41 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 28
   store i32 %i.e, ptr %i.f, align 4, !tbaa !17
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %i.h = load i8, ptr %i.g, align 8, !tbaa !22, !range !25, !noundef !26
+  %i.h = load i8, ptr %i.g, align 8, !tbaa !22, !range !26, !noundef !27
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i8 %i.h, ptr %i.i, align 8, !tbaa !22
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.l = load <2 x i64>, ptr %i.j, align 8, !tbaa !21
-  store <2 x i64> %i.l, ptr %i.k, align 8, !tbaa !21
+  %i.l = load <2 x i64>, ptr %i.j, align 8, !tbaa !18
+  store <2 x i64> %i.l, ptr %i.k, align 8, !tbaa !18
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 56
-  %i.n = load i32, ptr %i.m, align 8, !tbaa !18
+  %i.n = load i32, ptr %i.m, align 8, !tbaa !19
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store i32 %i.n, ptr %i.o, align 8, !tbaa !18
+  store i32 %i.n, ptr %i.o, align 8, !tbaa !19
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 8
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.q, ptr noundef nonnull align 8 dereferenceable(16) %i.p, i64 16, i1 false), !tbaa.struct !27
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.q, ptr noundef nonnull align 8 dereferenceable(16) %i.p, i64 16, i1 false), !tbaa.struct !28
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 60
-  %i.s = load i32, ptr %i.r, align 4, !tbaa !19
+  %i.s = load i32, ptr %i.r, align 4, !tbaa !20
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 60
-  store i32 %i.s, ptr %i.t, align 4, !tbaa !19
-  %i.u = load ptr, ptr %1, align 8, !tbaa !20     ; 3 uses
+  store i32 %i.s, ptr %i.t, align 4, !tbaa !20
+  %i.u = load ptr, ptr %1, align 8, !tbaa !21     ; 3 uses
   %i.v = icmp eq ptr %i.u, null
   br i1 %i.v, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  store ptr null, ptr %0, align 8, !tbaa !20
+  store ptr null, ptr %0, align 8, !tbaa !21
   br label %bb.e
 
 bb.c:                                             ; preds = %bb.a
-  %i.w = load ptr, ptr %0, align 8, !tbaa !20     ; 2 uses
+  %i.w = load ptr, ptr %0, align 8, !tbaa !21     ; 2 uses
   %i.x = icmp eq ptr %i.w, null
   br i1 %i.x, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.y = load ptr, ptr %i.u, align 8, !tbaa !30   ; 2 uses
+  %i.y = load ptr, ptr %i.u, align 8, !tbaa !31   ; 2 uses
   %i.z = getelementptr inbounds nuw i8, ptr %i.u, i64 8
-  %i.aa = load ptr, ptr %i.z, align 8, !tbaa !31
+  %i.aa = load ptr, ptr %i.z, align 8, !tbaa !32
   %i.ab = ptrtoint ptr %i.aa to i64
   %i.ac = ptrtoint ptr %i.y to i64
   %i.ad = sub i64 %i.ab, %i.ac
@@ -174,11 +174,11 @@ bb.d:                                             ; preds = %bb.a, %bb.b, %bb.c
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable
 define void @_ZN5draco17GeometryAttribute11ResetBufferEPNS_10DataBufferEll(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(64) initializes((0, 24), (40, 56)) %0, ptr noundef %1, i64 noundef %2, i64 noundef %3) local_unnamed_addr #1 align 2 {
 bb.a:
-  store ptr %1, ptr %0, align 8, !tbaa !20
+  store ptr %1, ptr %0, align 8, !tbaa !21
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.c = load <2 x i64>, ptr %i.a, align 8, !tbaa !21
-  store <2 x i64> %i.c, ptr %i.b, align 8, !tbaa !21
+  %i.c = load <2 x i64>, ptr %i.a, align 8, !tbaa !18
+  store <2 x i64> %i.c, ptr %i.b, align 8, !tbaa !18
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 40
   store i64 %2, ptr %i.d, align 8, !tbaa !23
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 48
@@ -219,18 +219,19 @@ attributes #6 = { nocallback nofree nosync nounwind willreturn memory(argmem: wr
 !15 = !{!"_ZTSN5draco17GeometryAttributeE", !9, i64 0, !11, i64 8, !4, i64 24, !12, i64 28, !13, i64 32, !10, i64 40, !10, i64 48, !14, i64 56, !5, i64 60}
 !16 = !{!15, !4, i64 24}
 !17 = !{!15, !12, i64 28}
-!18 = !{!15, !14, i64 56}
-!19 = !{!15, !5, i64 60}
-!20 = !{!15, !9, i64 0}
-!21 = !{!10, !10, i64 0}
+!18 = !{!10, !10, i64 0}
+!19 = !{!15, !14, i64 56}
+!20 = !{!15, !5, i64 60}
+!21 = !{!15, !9, i64 0}
 !22 = !{!15, !13, i64 32}
 !23 = !{!15, !10, i64 40}
 !24 = !{!15, !10, i64 48}
-!25 = !{i8 0, i8 2}
-!26 = !{}
-!27 = !{i64 0, i64 8, !21, i64 8, i64 8, !21}
-!28 = !{!"p1 omnipotent char", !8, i64 0}
-!29 = !{!"_ZTSNSt12_Vector_baseIhSaIhEE17_Vector_impl_dataE", !28, i64 0, !28, i64 8, !28, i64 16}
-!30 = !{!29, !28, i64 0}
-!31 = !{!29, !28, i64 8}
+!25 = !{!4, !4, i64 0}
+!26 = !{i8 0, i8 2}
+!27 = !{}
+!28 = !{i64 0, i64 8, !18, i64 8, i64 8, !18}
+!29 = !{!"p1 omnipotent char", !8, i64 0}
+!30 = !{!"_ZTSNSt12_Vector_baseIhSaIhEE17_Vector_impl_dataE", !29, i64 0, !29, i64 8, !29, i64 16}
+!31 = !{!30, !29, i64 0}
+!32 = !{!30, !29, i64 8}
 end_hunk_0

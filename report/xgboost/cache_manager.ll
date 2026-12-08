@@ -60,7 +60,7 @@ bb.a:
 ; Function Attrs: mustprogress nounwind memory(write, inaccessiblemem: none, target_mem: none) uwtable
 define void @_ZN7xgboost6common12CacheManagerC2Ev(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(32) initializes((0, 32)) %0) unnamed_addr #1 align 2 {
 bb.a:
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, i8 -1, i64 32, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, i8 -1, i64 32, i1 false), !tbaa.struct !14
   %i.a = tail call { i32, i32, i32, i32 } asm "cpuid", "={bx},={ax},={cx},={dx},0,1,2,~{dirflag},~{fpsr},~{flags}"(i32 0, i32 0, i32 0) #3, !srcloc !8
   %i.b = extractvalue { i32, i32, i32, i32 } %i.a, 0
   %i.c = icmp eq i32 %i.b, 1752462657
@@ -134,6 +134,8 @@ attributes #3 = { nounwind memory(none) }
 !9 = !{!5, !5, i64 0}
 !10 = !{!"long", !4, i64 0}
 !11 = !{!10, !10, i64 0}
-!12 = distinct !{!12, !13}
-!13 = !{!"llvm.loop.mustprogress"}
+!12 = distinct !{!12, !15}
+!13 = !{!4, !4, i64 0}
+!14 = !{i64 0, i64 32, !13}
+!15 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

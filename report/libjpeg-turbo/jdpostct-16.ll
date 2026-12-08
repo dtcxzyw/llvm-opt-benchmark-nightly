@@ -45,8 +45,8 @@ bb.d:                                             ; preds = %.sink.split, %bb.b,
   store ptr @start_pass_dpost, ptr %i.p, align 8, !tbaa !50
   %i.r = getelementptr inbounds nuw i8, ptr %i.p, i64 32
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 108
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.r, i8 0, i64 16, i1 false)
-  %i.t = load i32, ptr %i.s, align 4, !tbaa !51
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.r, i8 0, i64 16, i1 false), !tbaa !51
+  %i.t = load i32, ptr %i.s, align 4, !tbaa !52
   %.not26 = icmp eq i32 %i.t, 0
   br i1 %.not26, label %bb.f, label %bb.e
 
@@ -72,11 +72,11 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 608
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !52
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !53
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 24
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !54
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !55
   %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 24
-  store ptr %i.f, ptr %i.g, align 8, !tbaa !55
+  store ptr %i.f, ptr %i.g, align 8, !tbaa !56
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
@@ -89,9 +89,9 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 56
-  store i32 0, ptr %i.k, align 8, !tbaa !56
+  store i32 0, ptr %i.k, align 8, !tbaa !57
   %i.l = getelementptr inbounds nuw i8, ptr %i.b, i64 52
-  store i32 0, ptr %i.l, align 4, !tbaa !57
+  store i32 0, ptr %i.l, align 4, !tbaa !58
   ret void
 }
 
@@ -157,11 +157,12 @@ attributes #2 = { nounwind }
 !48 = !{!"jpeg_memory_mgr", !8, i64 0, !8, i64 8, !8, i64 16, !8, i64 24, !8, i64 32, !8, i64 40, !8, i64 48, !8, i64 56, !8, i64 64, !8, i64 72, !8, i64 80, !33, i64 88, !33, i64 96}
 !49 = !{!48, !8, i64 0}
 !50 = !{!41, !8, i64 0}
-!51 = !{!31, !5, i64 108}
-!52 = !{!31, !28, i64 608}
-!53 = !{!"jpeg_upsampler", !8, i64 0, !8, i64 8, !8, i64 16, !8, i64 24, !8, i64 32, !8, i64 40, !8, i64 48, !8, i64 56, !5, i64 64}
-!54 = !{!53, !8, i64 24}
-!55 = !{!41, !8, i64 24}
-!56 = !{!41, !5, i64 56}
-!57 = !{!41, !5, i64 52}
+!51 = !{!8, !8, i64 0}
+!52 = !{!31, !5, i64 108}
+!53 = !{!31, !28, i64 608}
+!54 = !{!"jpeg_upsampler", !8, i64 0, !8, i64 8, !8, i64 16, !8, i64 24, !8, i64 32, !8, i64 40, !8, i64 48, !8, i64 56, !5, i64 64}
+!55 = !{!54, !8, i64 24}
+!56 = !{!41, !8, i64 24}
+!57 = !{!41, !5, i64 56}
+!58 = !{!41, !5, i64 52}
 end_hunk_0

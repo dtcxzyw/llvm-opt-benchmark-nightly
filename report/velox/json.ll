@@ -202,7 +202,7 @@ _ZNSt10shared_ptrIN5arrow8DataTypeEEC2ERKS2_.exit: ; preds = %bb.c, %bb.d
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 40
   store i32 31, ptr %i.j, align 8, !tbaa !67
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 48
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.k, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.k, i8 0, i64 24, i1 false), !tbaa !183
   store ptr getelementptr inbounds nuw inrange(-16, 120) (i8, ptr @_ZTVN5arrow13ExtensionTypeE, i64 16), ptr %0, align 8, !tbaa !31
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 72
   store <2 x ptr> %i.c, ptr %i.l, align 8, !tbaa !45
@@ -273,7 +273,7 @@ _ZNSt12__shared_ptrIN5arrow8DataTypeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.cri
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 40
   store i32 31, ptr %i.ag, align 8, !tbaa !67
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 48
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ah, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ah, i8 0, i64 24, i1 false), !tbaa !183
   store ptr getelementptr inbounds nuw inrange(-16, 120) (i8, ptr @_ZTVN5arrow13ExtensionTypeE, i64 16), ptr %0, align 8, !tbaa !31
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 72
   store <2 x ptr> %i.c, ptr %i.ai, align 8, !tbaa !45
@@ -535,4 +535,5 @@ attributes #24 = { noreturn nounwind }
 !180 = !{i64 1558620756818783863}
 !181 = !{i64 6037757550466468883}
 !182 = !{i64 4641414720690321984}
+!183 = !{!61, !61, i64 0}
 end_hunk_0

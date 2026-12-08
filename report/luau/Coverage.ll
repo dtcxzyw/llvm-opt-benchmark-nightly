@@ -202,7 +202,7 @@ declare void @llvm.memmove.p0.p0.i64(ptr writeonly captures(none), ptr readonly 
 ; Function Attrs: nofree nounwind uwtable
 define internal void @_GLOBAL__sub_I_Coverage.cpp() #14 section ".text.startup" {
 bb.a:
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) @gCoverage, i8 0, i64 32, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) @gCoverage, i8 0, i64 32, i1 false), !tbaa !56
   %i.a = tail call i32 @__cxa_atexit(ptr nonnull @_ZN8CoverageD2Ev, ptr nonnull @gCoverage, ptr nonnull @__dso_handle) #23 ; 0 uses
   ret void
 }
@@ -311,4 +311,5 @@ attributes #24 = { noreturn nounwind }
 !53 = !{!35}
 !54 = !{!37}
 !55 = !{!39}
+!56 = !{!9, !9, i64 0}
 end_hunk_0

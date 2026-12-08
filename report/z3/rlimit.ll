@@ -74,7 +74,7 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 -1, ptr %i.c, align 8, !tbaa !25
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false), !tbaa !44
   ret void
 }
 
@@ -477,7 +477,7 @@ bb.b:                                             ; preds = %_ZNK6vectorIP8resli
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
   %i.k = load ptr, ptr %i.a, align 8, !tbaa !31   ; 2 uses
   %i.l = icmp eq ptr %i.k, null
-  br i1 %i.l, label %.critedge, label %_ZNK6vectorIP8reslimitLb0EjE4sizeEv.exit, !llvm.loop !44
+  br i1 %i.l, label %.critedge, label %_ZNK6vectorIP8reslimitLb0EjE4sizeEv.exit, !llvm.loop !45
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -715,7 +715,7 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d
   %i.f = add nuw i64 %i.c, 1                      ; 2 uses
   %i.g = icmp slt i64 %i.f, 0
-  br i1 %i.g, label %.noexc11, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i, !prof !46
+  br i1 %i.g, label %.noexc11, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i, !prof !47
 
 .noexc11:                                         ; preds = %bb.e
   tail call void @_ZSt17__throw_bad_allocv() #18
@@ -1019,7 +1019,8 @@ attributes #20 = { builtin allocsize(0) }
 !41 = !{!39, !14, i64 8}
 !42 = !{!4, !4, i64 0}
 !43 = !{!11, !5, i64 0}
-!44 = distinct !{!44, !45}
-!45 = !{!"llvm.loop.mustprogress"}
-!46 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!44 = !{!8, !8, i64 0}
+!45 = distinct !{!45, !46}
+!46 = !{!"llvm.loop.mustprogress"}
+!47 = !{!"branch_weights", !"expected", i32 1, i32 2000}
 end_hunk_1

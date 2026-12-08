@@ -202,7 +202,7 @@ bb.ai:                                            ; preds = %bb.ah, %_ZN7msdfgen
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define void @_ZN7msdfgen8ScanlineC2Ev(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(28) initializes((0, 28)) %0) unnamed_addr #2 align 2 {
 bb.a:
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %0, i8 0, i64 28, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %0, i8 0, i64 28, i1 false), !tbaa !29
   ret void
 }
 
@@ -305,7 +305,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !29
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !30
   %i.c = load ptr, ptr %1, align 8, !tbaa !25     ; 6 uses
   %i.d = ptrtoint ptr %i.b to i64
   %i.e = ptrtoint ptr %i.c to i64
@@ -321,7 +321,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.n = icmp ugt i64 %i.f, 9223372036854775792
-  br i1 %i.n, label %bb.d, label %_ZNSt12_Vector_baseIN7msdfgen8Scanline12IntersectionESaIS2_EE11_M_allocateEm.exit.i, !prof !30
+  br i1 %i.n, label %bb.d, label %_ZNSt12_Vector_baseIN7msdfgen8Scanline12IntersectionESaIS2_EE11_M_allocateEm.exit.i, !prof !31
 
 bb.d:                                             ; preds = %bb.c
   tail call void @_ZSt28__throw_bad_array_new_lengthv() #13
@@ -330,7 +330,7 @@ bb.d:                                             ; preds = %bb.c
 _ZNSt12_Vector_baseIN7msdfgen8Scanline12IntersectionESaIS2_EE11_M_allocateEm.exit.i: ; preds = %bb.c
   %i.o = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.f) #14 ; 3 uses
   %i.p = icmp samesign ugt i64 %i.f, 16
-  br i1 %i.p, label %_ZNSt6vectorIN7msdfgen8Scanline12IntersectionESaIS2_EE20_M_allocate_and_copyIN9__gnu_cxx17__normal_iteratorIPKS2_S4_EEEEPS2_mT_SC_.exit.sink.split, label %bb.e, !prof !31
+  br i1 %i.p, label %_ZNSt6vectorIN7msdfgen8Scanline12IntersectionESaIS2_EE20_M_allocate_and_copyIN9__gnu_cxx17__normal_iteratorIPKS2_S4_EEEEPS2_mT_SC_.exit.sink.split, label %bb.e, !prof !32
 
 bb.e:                                             ; preds = %_ZNSt12_Vector_baseIN7msdfgen8Scanline12IntersectionESaIS2_EE11_M_allocateEm.exit.i
   %i.q = icmp eq i64 %i.f, 16
@@ -362,7 +362,7 @@ _ZNSt12_Vector_baseIN7msdfgen8Scanline12IntersectionESaIS2_EE13_M_deallocateEPS2
 
 bb.g:                                             ; preds = %bb.b
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.y = load ptr, ptr %i.x, align 8, !tbaa !29
+  %i.y = load ptr, ptr %i.x, align 8, !tbaa !30
   %i.z = ptrtoint ptr %i.y to i64
   %i.aa = sub i64 %i.z, %i.k                      ; 4 uses
   %.not24 = icmp ult i64 %i.aa, %i.f
@@ -370,7 +370,7 @@ bb.g:                                             ; preds = %bb.b
 
 bb.h:                                             ; preds = %bb.g
   %i.ab = icmp sgt i64 %i.f, 16
-  br i1 %i.ab, label %bb.i, label %bb.j, !prof !31
+  br i1 %i.ab, label %bb.i, label %bb.j, !prof !32
 
 bb.i:                                             ; preds = %bb.h
   tail call void @llvm.memmove.p0.p0.i64(ptr align 8 %i.i, ptr align 8 %i.c, i64 %i.f, i1 false)
@@ -381,12 +381,12 @@ bb.j:                                             ; preds = %bb.h
   br i1 %i.ac, label %bb.k, label %_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPKN7msdfgen8Scanline12IntersectionESt6vectorIS4_SaIS4_EEEENS1_IPS4_S9_EEET0_T_SE_SD_.exit
 
 bb.k:                                             ; preds = %bb.j
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.i, ptr noundef nonnull align 8 dereferenceable(16) %i.c, i64 16, i1 false), !tbaa.struct !34
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.i, ptr noundef nonnull align 8 dereferenceable(16) %i.c, i64 16, i1 false), !tbaa.struct !35
   br label %_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPKN7msdfgen8Scanline12IntersectionESt6vectorIS4_SaIS4_EEEENS1_IPS4_S9_EEET0_T_SE_SD_.exit
 
 bb.l:                                             ; preds = %bb.g
   %i.ad = icmp sgt i64 %i.aa, 16
-  br i1 %i.ad, label %bb.m, label %bb.n, !prof !31
+  br i1 %i.ad, label %bb.m, label %bb.n, !prof !32
 
 bb.m:                                             ; preds = %bb.l
   tail call void @llvm.memmove.p0.p0.i64(ptr align 8 %i.i, ptr align 8 %i.c, i64 %i.aa, i1 false)
@@ -397,23 +397,23 @@ bb.n:                                             ; preds = %bb.l
   br i1 %i.ae, label %bb.o, label %_ZSt4copyIPN7msdfgen8Scanline12IntersectionES3_ET0_T_S5_S4_.exit
 
 bb.o:                                             ; preds = %bb.n
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.i, ptr noundef nonnull align 8 dereferenceable(16) %i.c, i64 16, i1 false), !tbaa.struct !34
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.i, ptr noundef nonnull align 8 dereferenceable(16) %i.c, i64 16, i1 false), !tbaa.struct !35
   br label %_ZSt4copyIPN7msdfgen8Scanline12IntersectionES3_ET0_T_S5_S4_.exit
 
 _ZSt4copyIPN7msdfgen8Scanline12IntersectionES3_ET0_T_S5_S4_.exit: ; preds = %bb.m, %bb.n, %bb.o
   %i.af = load ptr, ptr %1, align 8, !tbaa !25
-  %i.ag = load ptr, ptr %i.x, align 8, !tbaa !29  ; 3 uses
+  %i.ag = load ptr, ptr %i.x, align 8, !tbaa !30  ; 3 uses
   %i.ah = load ptr, ptr %0, align 8, !tbaa !25
   %i.ai = ptrtoint ptr %i.ag to i64
   %i.aj = ptrtoint ptr %i.ah to i64
   %i.ak = sub i64 %i.ai, %i.aj
   %i.al = getelementptr inbounds nuw i8, ptr %i.af, i64 %i.ak ; 3 uses
-  %i.am = load ptr, ptr %i.a, align 8, !tbaa !29
+  %i.am = load ptr, ptr %i.a, align 8, !tbaa !30
   %i.an = ptrtoint ptr %i.am to i64
   %i.ao = ptrtoint ptr %i.al to i64
   %i.ap = sub i64 %i.an, %i.ao                    ; 3 uses
   %i.aq = icmp sgt i64 %i.ap, 16
-  br i1 %i.aq, label %bb.p, label %bb.q, !prof !31
+  br i1 %i.aq, label %bb.p, label %bb.q, !prof !32
 
 bb.p:                                             ; preds = %_ZSt4copyIPN7msdfgen8Scanline12IntersectionES3_ET0_T_S5_S4_.exit
   tail call void @llvm.memmove.p0.p0.i64(ptr align 8 %i.ag, ptr align 8 %i.al, i64 %i.ap, i1 false)
@@ -424,14 +424,14 @@ bb.q:                                             ; preds = %_ZSt4copyIPN7msdfge
   br i1 %i.ar, label %bb.r, label %_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPKN7msdfgen8Scanline12IntersectionESt6vectorIS4_SaIS4_EEEENS1_IPS4_S9_EEET0_T_SE_SD_.exit
 
 bb.r:                                             ; preds = %bb.q
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ag, ptr noundef nonnull align 8 dereferenceable(16) %i.al, i64 16, i1 false), !tbaa.struct !34
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ag, ptr noundef nonnull align 8 dereferenceable(16) %i.al, i64 16, i1 false), !tbaa.struct !35
   br label %_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPKN7msdfgen8Scanline12IntersectionESt6vectorIS4_SaIS4_EEEENS1_IPS4_S9_EEET0_T_SE_SD_.exit
 
 _ZSt4copyIN9__gnu_cxx17__normal_iteratorIPKN7msdfgen8Scanline12IntersectionESt6vectorIS4_SaIS4_EEEENS1_IPS4_S9_EEET0_T_SE_SD_.exit: ; preds = %bb.r, %bb.q, %bb.p, %bb.k, %bb.j, %bb.i, %_ZNSt12_Vector_baseIN7msdfgen8Scanline12IntersectionESaIS2_EE13_M_deallocateEPS2_m.exit
   %i.as = load ptr, ptr %0, align 8, !tbaa !25
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 %i.f
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %i.at, ptr %i.au, align 8, !tbaa !29
+  store ptr %i.at, ptr %i.au, align 8, !tbaa !30
   br label %bb.s
 
 bb.s:                                             ; preds = %_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPKN7msdfgen8Scanline12IntersectionESt6vectorIS4_SaIS4_EEEENS1_IPS4_S9_EEET0_T_SE_SD_.exit, %bb.a
@@ -451,7 +451,7 @@ bb.a:
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !26
   store ptr %i.g, ptr %i.c, align 8, !tbaa !26
   %.not.i.i.i.i.i = icmp eq ptr %i.a, null
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false), !tbaa !13
   br i1 %.not.i.i.i.i.i, label %_ZNSt6vectorIN7msdfgen8Scanline12IntersectionESaIS2_EEaSEOS4_.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -854,10 +854,11 @@ attributes #15 = { builtin nounwind }
 !26 = !{!19, !12, i64 16}
 !27 = distinct !{!27, !18}
 !28 = distinct !{!28, !18}
-!29 = !{!19, !12, i64 8}
-!30 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!31 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!32 = !{!14, !14, i64 0}
-!33 = !{!8, !8, i64 0}
-!34 = !{i64 0, i64 8, !32, i64 8, i64 4, !33}
+!29 = !{!7, !7, i64 0}
+!30 = !{!19, !12, i64 8}
+!31 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!32 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!33 = !{!14, !14, i64 0}
+!34 = !{!8, !8, i64 0}
+!35 = !{i64 0, i64 8, !33, i64 8, i64 4, !34}
 end_hunk_1

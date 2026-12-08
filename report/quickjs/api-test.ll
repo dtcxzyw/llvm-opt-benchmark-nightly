@@ -204,8 +204,8 @@ bb.sl:                                            ; preds = %bb.sj
   store ptr @.str.175, ptr %5, align 8, !tbaa !42
   %i.aio = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.aip = getelementptr inbounds nuw i8, ptr %5, i64 32
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.aio, i8 0, i64 24, i1 false)
-  store ptr %4, ptr %i.aip, align 8, !tbaa !43
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.aio, i8 0, i64 24, i1 false), !tbaa !43
+  store ptr %4, ptr %i.aip, align 8, !tbaa !44
   %i.aiq = call ptr @JS_NewRuntime() #18          ; 6 uses
   %.not.i74.i = icmp eq ptr %i.aiq, null
   br i1 %.not.i74.i, label %new_runtime.exit75.i, label %bb.sm
@@ -608,7 +608,7 @@ new_runtime.exit.i78:                             ; preds = %bb.yl, %new_symbol.
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #18
   call void @JS_ComputeMemoryUsage(ptr noundef %i.asu, ptr noundef nonnull %1) #18
   %i.atf = getelementptr inbounds nuw i8, ptr %1, i64 72 ; 2 uses
-  %i.atg = load i64, ptr %i.atf, align 8, !tbaa !44
+  %i.atg = load i64, ptr %i.atf, align 8, !tbaa !45
   call void @JS_FreeValue(ptr noundef %i.asv, i64 %i.asx, i64 %i.asy) #18
   call void @JS_FreeValue(ptr noundef %i.asv, i64 %i.ata, i64 %i.atb) #18
   call void @JS_FreeValueRT(ptr noundef %i.asu, i64 %i.atd, i64 %i.ate) #18
@@ -622,7 +622,7 @@ new_runtime.exit.i78:                             ; preds = %bb.yl, %new_symbol.
   %i.atn = shl i64 %i.atg, 32
   %sext.i = add i64 %i.atn, -12884901888
   %i.ato = ashr exact i64 %sext.i, 32
-  %i.atp = load i64, ptr %i.atf, align 8, !tbaa !44
+  %i.atp = load i64, ptr %i.atf, align 8, !tbaa !45
   %i.atq = icmp eq i64 %i.ato, %i.atp
   br i1 %i.atq, label %bb.yn, label %bb.ym
 
@@ -632,7 +632,7 @@ bb.ym:                                            ; preds = %new_runtime.exit.i7
 
 bb.yn:                                            ; preds = %new_runtime.exit.i78
   %i.atr = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
-  %i.ats = load i64, ptr %i.atr, align 8, !tbaa !45
+  %i.ats = load i64, ptr %i.atr, align 8, !tbaa !46
   call void @JS_FreeAtom(ptr noundef %i.asv, i32 noundef %i.ati) #18
   call void @JS_FreeAtom(ptr noundef %i.asv, i32 noundef %i.atk) #18
   call void @JS_FreeAtom(ptr noundef %i.asv, i32 noundef %i.atl) #18
@@ -643,7 +643,7 @@ bb.yn:                                            ; preds = %new_runtime.exit.i7
   %i.att = shl i64 %i.ats, 32
   %sext35.i = add i64 %i.att, -25769803776
   %i.atu = ashr exact i64 %sext35.i, 32
-  %i.atv = load i64, ptr %i.atr, align 8, !tbaa !45
+  %i.atv = load i64, ptr %i.atr, align 8, !tbaa !46
   %i.atw = icmp eq i64 %i.atu, %i.atv
   br i1 %i.atw, label %bulk_free_macros.exit, label %bb.yo
 
@@ -915,7 +915,7 @@ bb.aaa:                                           ; preds = %bb.aax
   %i.awt = extractvalue { i64, i64 } %i.aws, 0
   %i.awu = extractvalue { i64, i64 } %i.aws, 1
   %i.awv = getelementptr inbounds nuw [16 x i8], ptr @transfer_external_array_buffer.cases, i64 %.1177.i ; 2 uses
-  %i.aww = load ptr, ptr %i.awv, align 16, !tbaa !47 ; 2 uses
+  %i.aww = load ptr, ptr %i.awv, align 16, !tbaa !48 ; 2 uses
   %i.awx = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.aww) #20
   %i.awy = call { i64, i64 } @JS_Eval(ptr noundef %i.avc, ptr noundef nonnull %i.aww, i64 noundef %i.awx, ptr noundef nonnull @.str.44, i32 noundef 0) #18 ; 2 uses
   %i.awz = extractvalue { i64, i64 } %i.awy, 0    ; 3 uses
@@ -958,7 +958,7 @@ bb.aai:                                           ; preds = %bb.aag
   %i.axi = call ptr @JS_GetArrayBuffer(ptr noundef %i.avc, ptr noundef nonnull %i.e, i64 %i.awz, i64 %i.axa) #18 ; 4 uses
   %i.axj = load i64, ptr %i.e, align 8, !tbaa !12
   %i.axk = getelementptr inbounds nuw i8, ptr %i.awv, i64 8
-  %i.axl = load i64, ptr %i.axk, align 8, !tbaa !48
+  %i.axl = load i64, ptr %i.axk, align 8, !tbaa !49
   %i.axm = icmp eq i64 %i.axj, %i.axl
   br i1 %i.axm, label %bb.aak, label %bb.aaj
 
@@ -1361,10 +1361,11 @@ attributes #23 = { nounwind allocsize(1) }
 !40 = !{!"p1 _ZTS20JSClassExoticMethods", !10, i64 0}
 !41 = !{!"JSClassDef", !17, i64 0, !10, i64 8, !10, i64 16, !10, i64 24, !40, i64 32}
 !42 = !{!41, !17, i64 0}
-!43 = !{!41, !40, i64 32}
-!44 = !{!36, !11, i64 72}
-!45 = !{!36, !11, i64 40}
-!46 = !{!"", !17, i64 0, !11, i64 8}
-!47 = !{!46, !17, i64 0}
-!48 = !{!46, !11, i64 8}
+!43 = !{!10, !10, i64 0}
+!44 = !{!41, !40, i64 32}
+!45 = !{!36, !11, i64 72}
+!46 = !{!36, !11, i64 40}
+!47 = !{!"", !17, i64 0, !11, i64 8}
+!48 = !{!47, !17, i64 0}
+!49 = !{!47, !11, i64 8}
 end_hunk_2

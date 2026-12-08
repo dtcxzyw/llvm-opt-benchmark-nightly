@@ -204,7 +204,7 @@ bb.h:                                             ; preds = %bb.g
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.v, i8 0, i64 16, i1 false)
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN5zxing6qrcode11DataMask111E, i64 16), ptr %i.v, align 16, !tbaa !11
   store i32 1, ptr %i.w, align 8, !tbaa !9
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) @_ZN5zxing6qrcode8DataMask10DATA_MASKSE, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) @_ZN5zxing6qrcode8DataMask10DATA_MASKSE, i8 0, i64 24, i1 false), !tbaa !36
   %i.x = invoke noalias noundef nonnull dereferenceable(64) ptr @_Znwm(i64 noundef 64) #17
           to label %bb.k unwind label %bb.i       ; 10 uses
 
@@ -607,4 +607,5 @@ attributes #17 = { builtin allocsize(0) }
 !33 = distinct !{!33, !27}
 !34 = !{!17, !5, i64 12}
 !35 = distinct !{null, null, null}
+!36 = !{!21, !21, i64 0}
 end_hunk_1

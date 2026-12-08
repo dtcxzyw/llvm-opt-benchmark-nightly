@@ -202,7 +202,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 72
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i8 0, i64 16, i1 false), !tbaa !38
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !28   ; 2 uses
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !11
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 32
@@ -377,10 +377,10 @@ define linkonce_odr void @_ZN6icu_7825ScientificNumberFormatter11MarkupStyleD0Ev
 bb.a:
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN6icu_7825ScientificNumberFormatter11MarkupStyleE, i64 16), ptr %0, align 8, !tbaa !11
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 72
-  tail call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %i.a) #7, !inline_history !38
+  tail call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %i.a) #7, !inline_history !39
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  tail call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %i.b) #7, !inline_history !38
-  tail call void @_ZN6icu_787UObjectD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(136) %0) #7, !inline_history !38
+  tail call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %i.b) #7, !inline_history !39
+  tail call void @_ZN6icu_787UObjectD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(136) %0) #7, !inline_history !39
   tail call void @_ZN6icu_787UMemorydlEPv(ptr noundef nonnull %0) #7
   ret void
 }
@@ -455,5 +455,6 @@ attributes #7 = { nounwind }
 !35 = !{!34, !34, i64 0}
 !36 = distinct !{null}
 !37 = distinct !{!37, !20}
-!38 = !{ptr @_ZN6icu_7825ScientificNumberFormatter11MarkupStyleD2Ev}
+!38 = !{!24, !24, i64 0}
+!39 = !{ptr @_ZN6icu_7825ScientificNumberFormatter11MarkupStyleD2Ev}
 end_hunk_0

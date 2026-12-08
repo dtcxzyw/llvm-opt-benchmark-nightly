@@ -15,7 +15,7 @@ bb.a:
   store i16 0, ptr %i.b, align 2, !tbaa !15
   %i.c = and i32 %1, 1
   %.not = icmp eq i32 %i.c, 0
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false), !tbaa !16
   br i1 %.not, label %bb.b, label %bb.e
 
 bb.b:                                             ; preds = %bb.a
@@ -30,12 +30,12 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %i.f = tail call ptr @__errno_location() #6
-  store i32 22, ptr %i.f, align 4, !tbaa !16
+  store i32 22, ptr %i.f, align 4, !tbaa !17
   br label %bb.i
 
 bb.e:                                             ; preds = %bb.c, %bb.b, %bb.a
   %.sink = phi i16 [ 0, %bb.a ], [ 1, %bb.b ], [ 2, %bb.c ]
-  store i16 %.sink, ptr %2, align 8, !tbaa !17
+  store i16 %.sink, ptr %2, align 8, !tbaa !18
   %i.g = and i32 %1, 4
   %i.h = icmp ne i32 %i.g, 0                      ; 2 uses
   %i.i = select i1 %i.h, i32 6, i32 7
@@ -46,14 +46,14 @@ bb.e:                                             ; preds = %bb.c, %bb.b, %bb.a
 
 bb.f:                                             ; preds = %bb.e
   %i.l = tail call ptr @__errno_location() #6     ; 2 uses
-  %i.m = load i32, ptr %i.l, align 4, !tbaa !16
+  %i.m = load i32, ptr %i.l, align 4, !tbaa !17
   switch i32 %i.m, label %bb.h [
     i32 13, label %bb.g
     i32 11, label %bb.g
   ]
 
 bb.g:                                             ; preds = %bb.f, %bb.f
-  store i32 11, ptr %i.l, align 4, !tbaa !16
+  store i32 11, ptr %i.l, align 4, !tbaa !17
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.f, %bb.g, %bb.e
@@ -108,6 +108,7 @@ attributes #6 = { nounwind willreturn memory(none) }
 !13 = !{!"long", !8, i64 0}
 !14 = !{!"flock", !12, i64 0, !12, i64 2, !13, i64 8, !13, i64 16, !9, i64 24}
 !15 = !{!14, !12, i64 2}
-!16 = !{!9, !9, i64 0}
-!17 = !{!14, !12, i64 0}
+!16 = !{!13, !13, i64 0}
+!17 = !{!9, !9, i64 0}
+!18 = !{!14, !12, i64 0}
 end_hunk_0

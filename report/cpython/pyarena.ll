@@ -18,7 +18,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not.i, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false), !tbaa !28
   br label %.sink.split.sink.split
 
 bb.d:                                             ; preds = %bb.b
@@ -78,7 +78,7 @@ declare void @PyMem_Free(ptr noundef) local_unnamed_addr #1
 declare ptr @PyList_New(i64 noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define dso_local void @_PyArena_Free(ptr noundef %0) local_unnamed_addr #0 !guid !28 {
+define dso_local void @_PyArena_Free(ptr noundef %0) local_unnamed_addr #0 !guid !29 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !22     ; 2 uses
   %.not4.i = icmp eq ptr %i.a, null
@@ -115,7 +115,7 @@ Py_DECREF.exit:                                   ; preds = %block_free.exit, %b
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local ptr @_PyArena_Malloc(ptr nofree noundef captures(none) %0, i64 noundef %1) local_unnamed_addr #0 !guid !29 {
+define dso_local ptr @_PyArena_Malloc(ptr nofree noundef captures(none) %0, i64 noundef %1) local_unnamed_addr #0 !guid !30 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 8          ; 3 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !23   ; 5 uses
@@ -191,7 +191,7 @@ bb.f:                                             ; preds = %bb.d, %bb.e, %block
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local i32 @_PyArena_AddPyObject(ptr nofree noundef readonly captures(none) %0, ptr noundef %1) local_unnamed_addr #0 !guid !30 {
+define dso_local i32 @_PyArena_AddPyObject(ptr nofree noundef readonly captures(none) %0, ptr noundef %1) local_unnamed_addr #0 !guid !31 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !24
@@ -246,23 +246,24 @@ attributes #3 = { nounwind }
 !9 = !{!"omnipotent char", !8, i64 0}
 !10 = !{!"int", !9, i64 0}
 !11 = !{!10, !10, i64 0}
-!12 = !{!"long", !9, i64 0}
-!13 = !{!"any pointer", !9, i64 0}
-!14 = !{!"p1 _ZTS6_block", !13, i64 0}
-!15 = !{!"_block", !12, i64 0, !12, i64 8, !14, i64 16, !13, i64 24}
-!16 = !{!15, !12, i64 0}
-!17 = !{!15, !13, i64 24}
-!18 = !{!15, !14, i64 16}
-!19 = !{!15, !12, i64 8}
-!20 = !{!"p1 _ZTS7_object", !13, i64 0}
-!21 = !{!"_arena", !14, i64 0, !14, i64 8, !20, i64 16}
-!22 = !{!21, !14, i64 0}
-!23 = !{!21, !14, i64 8}
+!12 = !{!"any pointer", !9, i64 0}
+!13 = !{!"p1 _ZTS6_block", !12, i64 0}
+!14 = !{!"long", !9, i64 0}
+!15 = !{!"_block", !14, i64 0, !14, i64 8, !13, i64 16, !12, i64 24}
+!16 = !{!15, !14, i64 0}
+!17 = !{!15, !12, i64 24}
+!18 = !{!15, !13, i64 16}
+!19 = !{!15, !14, i64 8}
+!20 = !{!"p1 _ZTS7_object", !12, i64 0}
+!21 = !{!"_arena", !13, i64 0, !13, i64 8, !20, i64 16}
+!22 = !{!21, !13, i64 0}
+!23 = !{!21, !13, i64 8}
 !24 = !{!21, !20, i64 16}
 !25 = !{!"llvm.loop.mustprogress"}
 !26 = !{!9, !9, i64 0}
 !27 = !{i64 3836372799261027264}
-!28 = !{i64 -1512420276086273339}
-!29 = !{i64 -6703561421422249180}
-!30 = !{i64 2873635396375707976}
+!28 = !{!13, !13, i64 0}
+!29 = !{i64 -1512420276086273339}
+!30 = !{i64 -6703561421422249180}
+!31 = !{i64 2873635396375707976}
 end_hunk_0

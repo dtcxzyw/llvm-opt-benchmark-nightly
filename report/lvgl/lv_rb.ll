@@ -92,7 +92,7 @@ bb.c:                                             ; preds = %.loopexit
 
 rb_create_node.exit:                              ; preds = %bb.c
   %i.l = getelementptr inbounds nuw i8, ptr %i.g, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.l, i8 0, i64 20, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.l, i8 0, i64 20, i1 false), !tbaa !29
   %i.m = load ptr, ptr %0, align 8, !tbaa !15     ; 2 uses
   %i.n = icmp eq ptr %i.m, null
   br i1 %i.n, label %bb.d, label %.lr.ph.i41
@@ -495,7 +495,7 @@ bb.bf:                                            ; preds = %bb.be, %bb.bd, %bb.
   %i.ec = getelementptr inbounds nuw i8, ptr %.0.sink, i64 24
   store i32 0, ptr %i.ec, align 8, !tbaa !24
   %.3 = load ptr, ptr %.071, align 8, !tbaa !23
-  br label %.preheader107, !llvm.loop !29
+  br label %.preheader107, !llvm.loop !30
 
 .critedge.sink.split:                             ; preds = %bb.ae, %bb.bf
   %.sink = phi ptr [ %i.do, %bb.bf ], [ %i.bj, %bb.ae ]
@@ -605,7 +605,7 @@ bb.a:
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !16
   %i.c = getelementptr inbounds nuw i8, ptr %.01326.i.i, i64 32
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !20
-  %i.e = tail call i32 %i.b(ptr noundef %1, ptr noundef %i.d) #5, !inline_history !30 ; 2 uses
+  %i.e = tail call i32 %i.b(ptr noundef %1, ptr noundef %i.d) #5, !inline_history !31 ; 2 uses
   %.not20.i.i = icmp eq i32 %i.e, 0
   br i1 %.not20.i.i, label %lv_rb_remove.exit, label %bb.b
 
@@ -693,7 +693,7 @@ bb.h:                                             ; preds = %bb.f, %bb.g, %bb.d
 bb.i:                                             ; preds = %bb.c, %.lr.ph, %bb.h
   %.1 = phi ptr [ %i.f, %bb.h ], [ %i.c, %.lr.ph ], [ %i.e, %bb.c ] ; 2 uses
   %.not22 = icmp eq ptr %.1, null
-  br i1 %.not22, label %._crit_edge, label %.lr.ph, !llvm.loop !31
+  br i1 %.not22, label %._crit_edge, label %.lr.ph, !llvm.loop !32
 
 ._crit_edge:                                      ; preds = %bb.i, %bb.b
   store ptr null, ptr %0, align 8, !tbaa !15
@@ -811,7 +811,8 @@ attributes #5 = { nounwind }
 !26 = !{!19, !12, i64 16}
 !27 = distinct !{null}
 !28 = distinct !{!28, !22}
-!29 = distinct !{!29, !22}
-!30 = !{ptr @lv_rb_remove, ptr @lv_rb_find}
-!31 = distinct !{!31, !22}
+!29 = !{!7, !7, i64 0}
+!30 = distinct !{!30, !22}
+!31 = !{ptr @lv_rb_remove, ptr @lv_rb_find}
+!32 = distinct !{!32, !22}
 end_hunk_1

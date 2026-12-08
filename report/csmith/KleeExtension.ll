@@ -63,7 +63,7 @@ bb.a:
   tail call void @_ZN12AbsExtensionC2Ev(ptr noundef nonnull align 8 dereferenceable(8) %0)
   store ptr getelementptr inbounds nuw inrange(-16, 64) (i8, ptr @_ZTV13KleeExtension, i64 16), ptr %0, align 8, !tbaa !18
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, i8 0, i64 24, i1 false), !tbaa !49
   ret void
 }
 
@@ -130,11 +130,11 @@ bb.b:                                             ; preds = %_ZNSt6vectorIP14Ext
   %i.g = ptrtoint ptr %i.f to i64
   %i.h = ptrtoint ptr %i.b to i64
   %i.i = sub i64 %i.g, %i.h
-  tail call void @_ZdlPvm(ptr noundef nonnull %i.b, i64 noundef %i.i) #11, !inline_history !49
+  tail call void @_ZdlPvm(ptr noundef nonnull %i.b, i64 noundef %i.i) #11, !inline_history !50
   br label %_ZN13KleeExtensionD2Ev.exit
 
 _ZN13KleeExtensionD2Ev.exit:                      ; preds = %_ZNSt6vectorIP14ExtensionValueSaIS1_EE5clearEv.exit.i, %bb.b
-  tail call void @_ZN12AbsExtensionD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(32) %0) #12, !inline_history !49
+  tail call void @_ZN12AbsExtensionD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(32) %0) #12, !inline_history !50
   tail call void @_ZdlPvm(ptr noundef nonnull %0, i64 noundef 32) #11
   ret void
 }
@@ -170,7 +170,7 @@ bb.a:
   %indvars.iv = phi i64 [ %indvars.iv.next, %_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_.exit ], [ 0, %bb.a ] ; 3 uses
   %i.k = phi ptr [ %i.bg, %_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_.exit ], [ %i.d, %bb.a ]
   %i.l = getelementptr inbounds nuw [8 x i8], ptr %i.k, i64 %indvars.iv
-  %i.m = load ptr, ptr %i.l, align 8, !tbaa !52   ; 2 uses
+  %i.m = load ptr, ptr %i.l, align 8, !tbaa !53   ; 2 uses
   %i.n = load ptr, ptr @_ZN12AbsExtension4tab_E, align 8, !tbaa !25 ; 3 uses
   %.not.i = icmp eq ptr %i.n, null
   br i1 %.not.i, label %bb.b, label %bb.c
@@ -196,16 +196,16 @@ _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit: ; preds = %bb.b, %
   %i.y = getelementptr inbounds nuw i8, ptr %i.m, i64 16 ; 2 uses
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !15
   %i.aa = getelementptr inbounds nuw i8, ptr %i.m, i64 24 ; 2 uses
-  %i.ab = load i64, ptr %i.aa, align 8, !tbaa !53
+  %i.ab = load i64, ptr %i.aa, align 8, !tbaa !54
   %i.ac = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %1, ptr noundef %i.z, i64 noundef %i.ab) ; 2 uses
   %i.ad = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %i.ac, ptr noundef nonnull @.str.2, i64 noundef 9) ; 0 uses
   %i.ae = load ptr, ptr %i.y, align 8, !tbaa !15
-  %i.af = load i64, ptr %i.aa, align 8, !tbaa !53
+  %i.af = load i64, ptr %i.aa, align 8, !tbaa !54
   %i.ag = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %i.ac, ptr noundef %i.ae, i64 noundef %i.af)
   %i.ah = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %i.ag, ptr noundef nonnull @.str.3, i64 noundef 3) ; 0 uses
   %i.ai = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %1, ptr noundef nonnull @.str.4, i64 noundef 1) ; 0 uses
   %i.aj = load ptr, ptr @_ZN13KleeExtension16input_base_name_B5cxx11E, align 8, !tbaa !15
-  %i.ak = load i64, ptr getelementptr inbounds nuw (i8, ptr @_ZN13KleeExtension16input_base_name_B5cxx11E, i64 8), align 8, !tbaa !53
+  %i.ak = load i64, ptr getelementptr inbounds nuw (i8, ptr @_ZN13KleeExtension16input_base_name_B5cxx11E, i64 8), align 8, !tbaa !54
   %i.al = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %1, ptr noundef %i.aj, i64 noundef %i.ak)
   %i.am = trunc nuw nsw i64 %indvars.iv to i32
   %i.an = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZNSolsEi(ptr noundef nonnull align 8 dereferenceable(8) %i.al, i32 noundef %i.am) ; 4 uses
@@ -255,7 +255,7 @@ _ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_.exit: ; preds = %bb.e
   %i.bk = shl i64 %i.bj, 29
   %i.bl = ashr i64 %i.bk, 32
   %i.bm = icmp slt i64 %indvars.iv.next, %i.bl
-  br i1 %i.bm, label %.lr.ph, label %._crit_edge, !llvm.loop !50
+  br i1 %i.bm, label %.lr.ph, label %._crit_edge, !llvm.loop !51
 }
 
 declare noundef nonnull align 8 dereferenceable(8) ptr @_ZNSolsEi(ptr noundef nonnull align 8 dereferenceable(8), i32 noundef) local_unnamed_addr #3
@@ -564,10 +564,11 @@ attributes #13 = { noreturn }
 !46 = !{!"p1 short", !10, i64 0}
 !47 = !{!"_ZTSSt5ctypeIcE", !43, i64 0, !44, i64 16, !36, i64 24, !45, i64 32, !45, i64 40, !46, i64 48, !6, i64 56, !6, i64 57, !6, i64 313, !6, i64 569}
 !48 = !{!47, !6, i64 56}
-!49 = !{ptr @_ZN13KleeExtensionD2Ev}
-!50 = distinct !{!50, !54}
-!51 = !{!"p1 _ZTS14ExtensionValue", !10, i64 0}
-!52 = !{!51, !51, i64 0}
-!53 = !{!14, !13, i64 8}
-!54 = !{!"llvm.loop.mustprogress"}
+!49 = !{!20, !20, i64 0}
+!50 = !{ptr @_ZN13KleeExtensionD2Ev}
+!51 = distinct !{!51, !55}
+!52 = !{!"p1 _ZTS14ExtensionValue", !10, i64 0}
+!53 = !{!52, !52, i64 0}
+!54 = !{!14, !13, i64 8}
+!55 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

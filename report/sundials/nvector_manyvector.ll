@@ -203,14 +203,14 @@ bb.b:                                             ; preds = %bb.a
   store ptr @N_VWrmsNormMaskVectorArray_ManyVector, ptr %i.j, align 8, !tbaa !19
   %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 304
   %i.l = getelementptr inbounds nuw i8, ptr %i.b, i64 392
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.k, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.k, i8 0, i64 16, i1 false), !tbaa !82
   store ptr @N_VDotProdMultiLocal_ManyVector, ptr %i.l, align 8, !tbaa !25
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %i.b, i64 392
   store ptr null, ptr %i.m, align 8, !tbaa !25
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.c, i8 0, i64 80, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.c, i8 0, i64 80, i1 false), !tbaa !82
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
@@ -441,4 +441,5 @@ attributes #13 = { nounwind allocsize(0) }
 !79 = !{!"llvm.loop.unroll.runtime.disable"}
 !80 = !{!13, !8, i64 40}
 !81 = !{!11, !10, i64 16}
+!82 = !{!8, !8, i64 0}
 end_hunk_0

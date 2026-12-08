@@ -190,7 +190,7 @@ bb.a:
   %i.r = getelementptr inbounds nuw i8, ptr %6, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.r, i8 0, i64 40, i1 false)
   %i.s = getelementptr inbounds nuw i8, ptr %6, i64 80 ; 3 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(17) %i.q, i8 0, i64 17, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(17) %i.q, i8 0, i64 17, i1 false), !tbaa !15
   call void @_ZNSt18condition_variableC1Ev(ptr noundef nonnull align 8 dereferenceable(48) %i.s) #9
   %i.t = getelementptr inbounds nuw i8, ptr %6, i64 128
   %i.u = load i32, ptr %2, align 4, !tbaa !16
@@ -279,7 +279,7 @@ bb.i:                                             ; preds = %bb.h
   br i1 %i.az, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %bb.i
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.av, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.av, i8 0, i64 16, i1 false), !tbaa !51
   br label %bb.p
 
 bb.k:                                             ; preds = %bb.i
@@ -336,7 +336,7 @@ bb.a:
   %3 = alloca %"class.std::unique_lock", align 8  ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #9
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 3 uses
-  store ptr %i.a, ptr %3, align 8, !tbaa !54
+  store ptr %i.a, ptr %3, align 8, !tbaa !55
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
   %i.c = tail call noundef i32 @pthread_mutex_lock(ptr noundef nonnull align 8 dereferenceable(40) %i.a) #9 ; 2 uses
   %.not.i.i.i = icmp eq i32 %i.c, 0
@@ -347,7 +347,7 @@ bb.b:                                             ; preds = %bb.a
   unreachable
 
 _ZNSt11unique_lockISt5mutexEC2ERS0_.exit:         ; preds = %bb.a
-  store i8 1, ptr %i.b, align 8, !tbaa !55
+  store i8 1, ptr %i.b, align 8, !tbaa !56
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
   %i.e = load i8, ptr %i.d, align 8, !tbaa !29, !range !30, !noundef !28
   %i.f = trunc nuw i8 %i.e to i1
@@ -369,12 +369,12 @@ _ZNSt11unique_lockISt5mutexEC2ERS0_.exit:         ; preds = %bb.a
 bb.c:                                             ; preds = %.lr.ph.split.us
   %i.l = load i8, ptr %i.d, align 8, !tbaa !29, !range !30, !noundef !28
   %i.m = trunc nuw i8 %i.l to i1
-  br i1 %i.m, label %._crit_edge, label %.lr.ph.split.us, !llvm.loop !51
+  br i1 %i.m, label %._crit_edge, label %.lr.ph.split.us, !llvm.loop !52
 
 .lr.ph.split:                                     ; preds = %.lr.ph, %_ZNSt18condition_variable10wait_untilINSt6chrono8durationIlSt5ratioILl1ELl1000000000EEEEEESt9cv_statusRSt11unique_lockISt5mutexERKNS1_10time_pointINS1_3_V212steady_clockET_EE.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #9
-  store i64 %i.i, ptr %2, align 8, !tbaa !58
-  store i64 %i.j, ptr %i.k, align 8, !tbaa !59
+  store i64 %i.i, ptr %2, align 8, !tbaa !59
+  store i64 %i.j, ptr %i.k, align 8, !tbaa !60
   %i.n = invoke i32 @pthread_cond_clockwait(ptr noundef nonnull align 8 dereferenceable(48) %i.h, ptr noundef nonnull align 8 dereferenceable(40) %i.a, i32 noundef 1, ptr noundef nonnull align 8 dereferenceable(16) %2)
           to label %_ZNSt18condition_variable10wait_untilINSt6chrono8durationIlSt5ratioILl1ELl1000000000EEEEEESt9cv_statusRSt11unique_lockISt5mutexERKNS1_10time_pointINS1_3_V212steady_clockET_EE.exit unwind label %.split.thread ; 0 uses
 
@@ -385,7 +385,7 @@ _ZNSt18condition_variable10wait_untilINSt6chrono8durationIlSt5ratioILl1ELl100000
   %i.q = load i8, ptr %i.d, align 8, !tbaa !29, !range !30, !noundef !28
   %i.r = trunc nuw i8 %i.q to i1
   %.not6 = select i1 %i.r, i1 true, i1 %i.p
-  br i1 %.not6, label %._crit_edge.split, label %.lr.ph.split, !llvm.loop !51
+  br i1 %.not6, label %._crit_edge.split, label %.lr.ph.split, !llvm.loop !52
 
 .split.thread:                                    ; preds = %.lr.ph.split
   %lpad.loopexit.split-lp = landingpad { ptr, i32 }
@@ -395,7 +395,7 @@ _ZNSt18condition_variable10wait_untilINSt6chrono8durationIlSt5ratioILl1ELl100000
 .split:                                           ; preds = %.lr.ph.split.us
   %lpad.loopexit = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %.pre = load i8, ptr %i.b, align 8, !tbaa !55, !range !30
+  %.pre = load i8, ptr %i.b, align 8, !tbaa !56, !range !30
   %i.s = trunc nuw i8 %.pre to i1
   br i1 %i.s, label %bb.e, label %_ZNSt11unique_lockISt5mutexED2Ev.exit9
 
@@ -404,13 +404,13 @@ _ZNSt18condition_variable10wait_untilINSt6chrono8durationIlSt5ratioILl1ELl100000
   br label %._crit_edge.thread
 
 ._crit_edge:                                      ; preds = %bb.c
-  %.pre16 = load i8, ptr %i.b, align 8, !tbaa !55, !range !30
+  %.pre16 = load i8, ptr %i.b, align 8, !tbaa !56, !range !30
   %i.u = trunc nuw i8 %.pre16 to i1
   br i1 %i.u, label %._crit_edge.thread, label %_ZNSt11unique_lockISt5mutexED2Ev.exit
 
 ._crit_edge.thread:                               ; preds = %._crit_edge.split, %_ZNSt11unique_lockISt5mutexEC2ERS0_.exit, %._crit_edge
   %.05.lcssa25 = phi i32 [ 0, %._crit_edge ], [ %i.t, %._crit_edge.split ], [ 0, %_ZNSt11unique_lockISt5mutexEC2ERS0_.exit ] ; 2 uses
-  %i.v = load ptr, ptr %3, align 8, !tbaa !54     ; 2 uses
+  %i.v = load ptr, ptr %3, align 8, !tbaa !55     ; 2 uses
   %.not.i.i = icmp eq ptr %i.v, null
   br i1 %.not.i.i, label %_ZNSt11unique_lockISt5mutexED2Ev.exit, label %bb.d
 
@@ -425,7 +425,7 @@ _ZNSt11unique_lockISt5mutexED2Ev.exit:            ; preds = %._crit_edge, %._cri
 
 bb.e:                                             ; preds = %.split.thread, %.split
   %lpad.phi22 = phi { ptr, i32 } [ %lpad.loopexit.split-lp, %.split.thread ], [ %lpad.loopexit, %.split ] ; 2 uses
-  %i.x = load ptr, ptr %3, align 8, !tbaa !54     ; 2 uses
+  %i.x = load ptr, ptr %3, align 8, !tbaa !55     ; 2 uses
   %.not.i.i8 = icmp eq ptr %i.x, null
   br i1 %.not.i.i8, label %_ZNSt11unique_lockISt5mutexED2Ev.exit9, label %bb.f
 
@@ -535,13 +535,14 @@ attributes #11 = { noreturn }
 !48 = !{!27, !21, i64 24}
 !49 = !{!27, !21, i64 16}
 !50 = !{!46, !21, i64 40}
-!51 = distinct !{!51, !56}
-!52 = !{!"p1 _ZTSSt5mutex", !12, i64 0}
-!53 = !{!"_ZTSSt11unique_lockISt5mutexE", !52, i64 0, !22, i64 8}
-!54 = !{!53, !52, i64 0}
-!55 = !{!53, !22, i64 8}
-!56 = !{!"llvm.loop.mustprogress"}
-!57 = !{!"_ZTS8timespec", !20, i64 0, !20, i64 8}
-!58 = !{!57, !20, i64 0}
-!59 = !{!57, !20, i64 8}
+!51 = !{!21, !21, i64 0}
+!52 = distinct !{!52, !57}
+!53 = !{!"p1 _ZTSSt5mutex", !12, i64 0}
+!54 = !{!"_ZTSSt11unique_lockISt5mutexE", !53, i64 0, !22, i64 8}
+!55 = !{!54, !53, i64 0}
+!56 = !{!54, !22, i64 8}
+!57 = !{!"llvm.loop.mustprogress"}
+!58 = !{!"_ZTS8timespec", !20, i64 0, !20, i64 8}
+!59 = !{!58, !20, i64 0}
+!60 = !{!58, !20, i64 8}
 end_hunk_0

@@ -94,13 +94,13 @@ bb.c:                                             ; preds = %bb.a, %_ZN6duckdb10
   store ptr %5, ptr %i.o, align 8, !tbaa !50
   %i.p = getelementptr inbounds nuw i8, ptr %11, i64 24
   %i.q = getelementptr inbounds nuw i8, ptr %11, i64 40
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.p, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.p, i8 0, i64 16, i1 false), !tbaa !51
   store ptr %.sroa.024.0, ptr %i.q, align 8, !tbaa !40
   %i.r = getelementptr inbounds nuw i8, ptr %11, i64 48
   store i64 -1, ptr %i.r, align 8, !tbaa !13
   %i.s = getelementptr inbounds nuw i8, ptr %11, i64 56
-  store i8 %i.m, ptr %i.s, align 8, !tbaa !51
-  %i.t = load ptr, ptr %8, align 8, !tbaa !52
+  store i8 %i.m, ptr %i.s, align 8, !tbaa !52
+  %i.t = load ptr, ptr %8, align 8, !tbaa !53
   %i.u = invoke noundef zeroext i1 %i.t(ptr noundef nonnull align 8 dereferenceable(104) %2, ptr noundef nonnull align 8 dereferenceable(104) %3, i64 noundef %4, ptr noundef nonnull align 8 dereferenceable(57) %11)
           to label %bb.d unwind label %bb.e
 
@@ -176,7 +176,7 @@ declare i32 @__gxx_personality_v0(...)
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 
 ; Function Attrs: mustprogress uwtable
-define noundef zeroext i1 @_ZN6duckdb16VectorOperations14DefaultTryCastERNS_6VectorES2_mPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb(ptr noundef nonnull align 8 dereferenceable(104) %0, ptr noundef nonnull align 8 dereferenceable(104) %1, i64 noundef %2, ptr noundef %3, i1 noundef zeroext %4) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !54 {
+define noundef zeroext i1 @_ZN6duckdb16VectorOperations14DefaultTryCastERNS_6VectorES2_mPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb(ptr noundef nonnull align 8 dereferenceable(104) %0, ptr noundef nonnull align 8 dereferenceable(104) %1, i64 noundef %2, ptr noundef %3, i1 noundef zeroext %4) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !55 {
 bb.a:
   %5 = alloca %"class.duckdb::CastFunctionSet", align 8 ; 8 uses
   %6 = alloca %"struct.duckdb::GetCastFunctionInput", align 8 ; 6 uses
@@ -209,7 +209,7 @@ _ZNKSt14default_deleteIN6duckdb12BindCastInfoEEclEPS1_.exit.i.i.i.i.i.i.i: ; pre
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !15
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 8
   %i.k = load ptr, ptr %i.j, align 8
-  call void %i.k(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.h) #6, !inline_history !53
+  call void %i.k(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.h) #6, !inline_history !54
   br label %_ZSt8_DestroyIN6duckdb16BindCastFunctionEEvPT_.exit.i.i.i.i
 
 _ZSt8_DestroyIN6duckdb16BindCastFunctionEEvPT_.exit.i.i.i.i: ; preds = %_ZNKSt14default_deleteIN6duckdb12BindCastInfoEEclEPS1_.exit.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i
@@ -246,7 +246,7 @@ bb.d:                                             ; preds = %bb.a
 declare void @_ZN6duckdb15CastFunctionSetC1Ev(ptr noundef nonnull align 8 dereferenceable(40)) unnamed_addr #2
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define linkonce_odr void @_ZN6duckdb15CastFunctionSetD2Ev(ptr noundef nonnull align 8 dead_on_return(40) dereferenceable(40) %0) unnamed_addr #3 comdat align 2 personality ptr @__gxx_personality_v0 !guid !56 {
+define linkonce_odr void @_ZN6duckdb15CastFunctionSetD2Ev(ptr noundef nonnull align 8 dead_on_return(40) dereferenceable(40) %0) unnamed_addr #3 comdat align 2 personality ptr @__gxx_personality_v0 !guid !57 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !18   ; 3 uses
@@ -266,7 +266,7 @@ _ZNKSt14default_deleteIN6duckdb12BindCastInfoEEclEPS1_.exit.i.i.i.i.i.i: ; preds
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !15
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   %i.i = load ptr, ptr %i.h, align 8
-  tail call void %i.i(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.f) #6, !inline_history !55
+  tail call void %i.i(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.f) #6, !inline_history !56
   br label %_ZSt8_DestroyIN6duckdb16BindCastFunctionEEvPT_.exit.i.i.i
 
 _ZSt8_DestroyIN6duckdb16BindCastFunctionEEvPT_.exit.i.i.i: ; preds = %_ZNKSt14default_deleteIN6duckdb12BindCastInfoEEclEPS1_.exit.i.i.i.i.i.i, %.lr.ph.i.i.i
@@ -292,7 +292,7 @@ _ZNSt6vectorIN6duckdb16BindCastFunctionESaIS1_EED2Ev.exit: ; preds = %_ZSt8_Dest
 }
 
 ; Function Attrs: mustprogress uwtable
-define void @_ZN6duckdb16VectorOperations11DefaultCastERNS_6VectorES2_mb(ptr noundef nonnull align 8 dereferenceable(104) %0, ptr noundef nonnull align 8 dereferenceable(104) %1, i64 noundef %2, i1 noundef zeroext %3) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !58 {
+define void @_ZN6duckdb16VectorOperations11DefaultCastERNS_6VectorES2_mb(ptr noundef nonnull align 8 dereferenceable(104) %0, ptr noundef nonnull align 8 dereferenceable(104) %1, i64 noundef %2, i1 noundef zeroext %3) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !59 {
 bb.a:
   %4 = alloca %"class.duckdb::CastFunctionSet", align 8 ; 8 uses
   %5 = alloca %"struct.duckdb::GetCastFunctionInput", align 8 ; 6 uses
@@ -325,7 +325,7 @@ _ZNKSt14default_deleteIN6duckdb12BindCastInfoEEclEPS1_.exit.i.i.i.i.i.i.i.i: ; p
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !15
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 8
   %i.k = load ptr, ptr %i.j, align 8
-  call void %i.k(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.h) #6, !inline_history !57
+  call void %i.k(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.h) #6, !inline_history !58
   br label %_ZSt8_DestroyIN6duckdb16BindCastFunctionEEvPT_.exit.i.i.i.i.i
 
 _ZSt8_DestroyIN6duckdb16BindCastFunctionEEvPT_.exit.i.i.i.i.i: ; preds = %_ZNKSt14default_deleteIN6duckdb12BindCastInfoEEclEPS1_.exit.i.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i
@@ -360,7 +360,7 @@ _ZN6duckdb16VectorOperations14DefaultTryCastERNS_6VectorES2_mPNSt7__cxx1112basic
 }
 
 ; Function Attrs: mustprogress uwtable
-define noundef zeroext i1 @_ZN6duckdb16VectorOperations7TryCastERNS_13ClientContextERNS_6VectorES4_mPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbb(ptr noundef nonnull align 1 %0, ptr noundef nonnull align 8 dereferenceable(104) %1, ptr noundef nonnull align 8 dereferenceable(104) %2, i64 noundef %3, ptr noundef %4, i1 noundef zeroext %5, i1 noundef zeroext %6) local_unnamed_addr #0 align 2 !guid !59 {
+define noundef zeroext i1 @_ZN6duckdb16VectorOperations7TryCastERNS_13ClientContextERNS_6VectorES4_mPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbb(ptr noundef nonnull align 1 %0, ptr noundef nonnull align 8 dereferenceable(104) %1, ptr noundef nonnull align 8 dereferenceable(104) %2, i64 noundef %3, ptr noundef %4, i1 noundef zeroext %5, i1 noundef zeroext %6) local_unnamed_addr #0 align 2 !guid !60 {
 bb.a:
   %7 = alloca %"struct.duckdb::GetCastFunctionInput", align 8 ; 5 uses
   %i.a = tail call noundef nonnull align 8 dereferenceable(1360) ptr @_ZN6duckdb8DBConfig9GetConfigERNS_13ClientContextE(ptr noundef nonnull align 1 %0)
@@ -379,7 +379,7 @@ declare noundef nonnull align 8 dereferenceable(1360) ptr @_ZN6duckdb8DBConfig9G
 declare noundef nonnull align 8 dereferenceable(40) ptr @_ZN6duckdb8DBConfig16GetCastFunctionsEv(ptr noundef nonnull align 8 dereferenceable(1360)) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress uwtable
-define void @_ZN6duckdb16VectorOperations4CastERNS_13ClientContextERNS_6VectorES4_mb(ptr noundef nonnull align 1 %0, ptr noundef nonnull align 8 dereferenceable(104) %1, ptr noundef nonnull align 8 dereferenceable(104) %2, i64 noundef %3, i1 noundef zeroext %4) local_unnamed_addr #0 align 2 !guid !60 {
+define void @_ZN6duckdb16VectorOperations4CastERNS_13ClientContextERNS_6VectorES4_mb(ptr noundef nonnull align 1 %0, ptr noundef nonnull align 8 dereferenceable(104) %1, ptr noundef nonnull align 8 dereferenceable(104) %2, i64 noundef %3, i1 noundef zeroext %4) local_unnamed_addr #0 align 2 !guid !61 {
 bb.a:
   %5 = alloca %"struct.duckdb::GetCastFunctionInput", align 8 ; 5 uses
   %i.a = tail call noundef nonnull align 8 dereferenceable(1360) ptr @_ZN6duckdb8DBConfig9GetConfigERNS_13ClientContextE(ptr noundef nonnull align 1 %0)
@@ -463,14 +463,15 @@ attributes #7 = { builtin nounwind }
 !48 = !{!"_ZTSN6duckdb14CastParametersE", !41, i64 0, !43, i64 8, !44, i64 16, !46, i64 24, !46, i64 32, !47, i64 40, !12, i64 48, !43, i64 56}
 !49 = !{!48, !43, i64 8}
 !50 = !{!48, !44, i64 16}
-!51 = !{!48, !43, i64 56}
-!52 = !{!36, !8, i64 0}
-!53 = distinct !{ptr @_ZN6duckdb15CastFunctionSetD2Ev, null, null, null, null, null, null, null}
-!54 = !{i64 368141620817885489}
-!55 = distinct !{null, null, null, null, null, null, null}
-!56 = !{i64 -8622921743781589702}
-!57 = distinct !{ptr @_ZN6duckdb16VectorOperations14DefaultTryCastERNS_6VectorES2_mPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb, ptr @_ZN6duckdb15CastFunctionSetD2Ev, null, null, null, null, null, null, null}
-!58 = !{i64 -3319189991616060143}
-!59 = !{i64 4952014740902670191}
-!60 = !{i64 4130556838824233088}
+!51 = !{!46, !45, i64 0}
+!52 = !{!48, !43, i64 56}
+!53 = !{!36, !8, i64 0}
+!54 = distinct !{ptr @_ZN6duckdb15CastFunctionSetD2Ev, null, null, null, null, null, null, null}
+!55 = !{i64 368141620817885489}
+!56 = distinct !{null, null, null, null, null, null, null}
+!57 = !{i64 -8622921743781589702}
+!58 = distinct !{ptr @_ZN6duckdb16VectorOperations14DefaultTryCastERNS_6VectorES2_mPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb, ptr @_ZN6duckdb15CastFunctionSetD2Ev, null, null, null, null, null, null, null}
+!59 = !{i64 -3319189991616060143}
+!60 = !{i64 4952014740902670191}
+!61 = !{i64 4130556838824233088}
 end_hunk_0

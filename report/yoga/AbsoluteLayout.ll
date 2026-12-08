@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
   store ptr %1, ptr %11, align 8, !tbaa !36, !alias.scope !97
   %i.e = getelementptr inbounds nuw i8, ptr %11, i64 8 ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %11, i64 16
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i8 0, i64 16, i1 false), !alias.scope !97
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i8 0, i64 16, i1 false), !tbaa !98, !alias.scope !97
   %i.g = load ptr, ptr %i.d, align 8, !tbaa !37, !noalias !97
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 60
   %i.i = load i8, ptr %i.h, align 4, !noalias !97
@@ -605,7 +605,7 @@ tailrecurse.i.i:                                  ; preds = %.lr.ph.i.i
   store i64 %i.kb, ptr %i.u, align 8, !tbaa !88
   %i.kc = load ptr, ptr %i.jw, align 8, !tbaa !39
   store ptr %i.kc, ptr %i.ao, align 8, !tbaa !39
-  call void @_ZdlPvm(ptr noundef nonnull %i.jw, i64 noundef 24) #12, !inline_history !98
+  call void @_ZdlPvm(ptr noundef nonnull %i.jw, i64 noundef 24) #12, !inline_history !99
   %i.kd = load i64, ptr %i.u, align 8, !tbaa !88
   %i.ke = add i64 %i.kd, 1                        ; 2 uses
   %i.kf = load ptr, ptr %11, align 8, !tbaa !36   ; 3 uses
@@ -635,7 +635,7 @@ _ZNK8facebook4yoga4Node8getChildEm.exit.i.i:      ; preds = %tailrecurse.i.i, %b
 
 bb.bi:                                            ; preds = %_ZNK8facebook4yoga4Node8getChildEm.exit.i.i
   invoke void @_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8Iterator17skipContentsNodesEv(ptr noundef nonnull align 8 dereferenceable(24) %11) #13
-          to label %._ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorppEv.exit_crit_edge unwind label %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit170.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !inline_history !98
+          to label %._ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorppEv.exit_crit_edge unwind label %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit170.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !inline_history !99
 
 ._ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorppEv.exit_crit_edge: ; preds = %bb.bi
   %.pre275 = load ptr, ptr %11, align 8, !tbaa !36
@@ -1038,7 +1038,7 @@ bb.f:                                             ; preds = %bb.e
   %i.am = load ptr, ptr %i.ag, align 8, !tbaa !26
   %i.an = load ptr, ptr %i.af, align 8, !tbaa !27 ; 2 uses
   %.not.i.i.i6.not = icmp eq ptr %i.am, %i.an
-  br i1 %.not.i.i.i6.not, label %.loopexit12, label %_ZNK8facebook4yoga4Node8getChildEm.exit7, !llvm.loop !99
+  br i1 %.not.i.i.i6.not, label %.loopexit12, label %_ZNK8facebook4yoga4Node8getChildEm.exit7, !llvm.loop !100
 
 .loopexit12:                                      ; preds = %bb.f, %bb.d
   tail call void (ptr, ...) @_ZSt24__throw_out_of_range_fmtPKcz(ptr noundef nonnull @.str, i64 noundef 0, i64 noundef 0) #10
@@ -1254,7 +1254,8 @@ attributes #14 = { builtin allocsize(0) }
 !95 = distinct !{!95, !94, !"_ZNK8facebook4yoga18LayoutableChildrenINS0_4NodeEE5beginEv: argument 0"}
 !96 = distinct !{!96, !40}
 !97 = !{!95}
-!98 = !{ptr @_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8Iterator4nextEv}
-!99 = distinct !{!99, !40, !100}
-!100 = !{!"llvm.loop.peeled.count", i32 1}
+!98 = !{!5, !5, i64 0}
+!99 = !{ptr @_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8Iterator4nextEv}
+!100 = distinct !{!100, !40, !101}
+!101 = !{!"llvm.loop.peeled.count", i32 1}
 end_hunk_2

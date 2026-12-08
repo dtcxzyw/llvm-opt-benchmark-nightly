@@ -202,7 +202,7 @@ bb.d:                                             ; preds = %bb.c
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 696
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(25) %i.b, i8 0, i64 24, i1 false)
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 728
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.c, i8 0, i64 72, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.c, i8 0, i64 72, i1 false), !tbaa !49
   ret void
 
 bb.e:                                             ; preds = %bb.a
@@ -419,4 +419,5 @@ attributes #14 = { noreturn nounwind }
 !46 = !{!45, !44, i64 0}
 !47 = !{!"p1 _ZTSN4absl12lts_2026052612log_internal10LogMessage14LogMessageDataE", !8, i64 0}
 !48 = !{!47, !47, i64 0}
+!49 = !{!8, !8, i64 0}
 end_hunk_0

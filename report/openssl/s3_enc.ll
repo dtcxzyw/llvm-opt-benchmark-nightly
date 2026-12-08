@@ -17,7 +17,7 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 864 ; 2 uses
   %i.d = load i64, ptr %i.c, align 8, !tbaa !78
   tail call void @CRYPTO_clear_free(ptr noundef %i.b, i64 noundef %i.d, ptr noundef nonnull @.str, i32 noundef 20) #4
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i8 0, i64 16, i1 false), !tbaa !79
   ret void
 }
 
@@ -189,7 +189,7 @@ bb.h:                                             ; preds = %bb.f
 
 bb.i:                                             ; preds = %bb.h
   %i.o = load ptr, ptr %i.b, align 8, !tbaa !76
-  %i.p = load ptr, ptr %i.a, align 8, !tbaa !79
+  %i.p = load ptr, ptr %i.a, align 8, !tbaa !80
   %i.q = call i32 @EVP_DigestUpdate(ptr noundef %i.o, ptr noundef %i.p, i64 noundef %i.g) #4
   %.not20 = icmp eq i32 %i.q, 0
   br i1 %.not20, label %bb.j, label %bb.k
@@ -315,5 +315,6 @@ attributes #4 = { nounwind }
 !76 = !{!74, !24, i64 432}
 !77 = !{!74, !27, i64 872}
 !78 = !{!74, !18, i64 864}
-!79 = !{!8, !8, i64 0}
+!79 = !{!4, !4, i64 0}
+!80 = !{!8, !8, i64 0}
 end_hunk_0

@@ -101,13 +101,13 @@ _ZNK3smt7context10get_theoryEi.exit:              ; preds = %_ZNK6vectorIPN3smt6
 
 bb.b:                                             ; preds = %_ZNK6vectorIPN3smt6theoryELb0EjE4sizeEv.exit.i.i.i, %_ZNK3smt7context10get_theoryEi.exit
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 56
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.j, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.j, i8 0, i64 24, i1 false), !tbaa !83
   %.not.i.i.i10 = icmp ult i32 %i.b, %i.g
   br i1 %.not.i.i.i10, label %_ZNK3smt7context10get_theoryEi.exit13, label %_ZNK3smt7context10get_theoryEi.exit13.thread
 
 .thread21:                                        ; preds = %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 56
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.k, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.k, i8 0, i64 24, i1 false), !tbaa !83
   br label %_ZNK3smt7context10get_theoryEi.exit13.thread
 
 .thread18:                                        ; preds = %_ZNK3smt7context10get_theoryEi.exit
@@ -407,7 +407,7 @@ _ZeqRK8rationalS1_.exit.thread:                   ; preds = %.split.i.i, %.noexc
   %i.cq = getelementptr inbounds nuw i8, ptr %.020, i64 16
   %i.cr = load ptr, ptr %i.cq, align 8, !tbaa !61 ; 2 uses
   %.not28 = icmp eq ptr %.0.i.sroa.speculate.load..i, %i.cr
-  br i1 %.not28, label %bb.ae, label %bb.c, !llvm.loop !83
+  br i1 %.not28, label %bb.ae, label %bb.c, !llvm.loop !84
 
 bb.ae:                                            ; preds = %_ZeqRK8rationalS1_.exit.thread
   %i.cs = trunc nuw i8 %.1 to i1
@@ -724,7 +724,7 @@ _ZeqRK8rationalS1_.exit.thread:                   ; preds = %.split.i.i, %.noexc
   %i.cq = getelementptr inbounds nuw i8, ptr %.020, i64 16
   %i.cr = load ptr, ptr %i.cq, align 8, !tbaa !61 ; 2 uses
   %.not28 = icmp eq ptr %.0.i.sroa.speculate.load..i, %i.cr
-  br i1 %.not28, label %bb.ae, label %bb.c, !llvm.loop !84
+  br i1 %.not28, label %bb.ae, label %bb.c, !llvm.loop !85
 
 bb.ae:                                            ; preds = %_ZeqRK8rationalS1_.exit.thread
   %i.cs = trunc nuw i8 %.1 to i1
@@ -1127,7 +1127,7 @@ bb.q:                                             ; preds = %bb.p, %bb.n
   %i.aj = getelementptr inbounds nuw i8, ptr %.017, i64 16
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !61 ; 2 uses
   %.not26 = icmp eq ptr %i.ak, %.0.i.sroa.speculate.load..i
-  br i1 %.not26, label %bb.r, label %bb.c, !llvm.loop !85
+  br i1 %.not26, label %bb.r, label %bb.c, !llvm.loop !86
 
 bb.r:                                             ; preds = %bb.q, %bb.p, %bb.m, %bb.g
   %.018 = phi i1 [ true, %bb.p ], [ true, %bb.g ], [ true, %bb.m ], [ false, %bb.q ]
@@ -1530,7 +1530,8 @@ attributes #10 = { noreturn nounwind }
 !80 = !{!78, !5, i64 4}
 !81 = !{!12, !11, i64 8}
 !82 = !{!13, !5, i64 0}
-!83 = distinct !{!83, !62}
+!83 = !{!8, !8, i64 0}
 !84 = distinct !{!84, !62}
 !85 = distinct !{!85, !62}
+!86 = distinct !{!86, !62}
 end_hunk_2

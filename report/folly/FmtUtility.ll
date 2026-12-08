@@ -202,7 +202,7 @@ define linkonce_odr void @_ZN5folly3ssl11OpenSSLHash4hashENS_5RangeIPhEEPK9evp_m
 bb.a:
   %5 = alloca %"class.folly::ssl::OpenSSLHash::Digest", align 8 ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #18
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %5, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %5, i8 0, i64 16, i1 false), !tbaa !38
   %i.a = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 3 uses
   %i.b = invoke ptr @EVP_MD_CTX_new()
           to label %_ZNSt10unique_ptrI13evp_md_ctx_stN5folly23static_function_deleterIS0_XadL_Z15EVP_MD_CTX_freeEEEEE5resetEPS0_.exit.i unwind label %bb.h ; 3 uses
@@ -308,7 +308,7 @@ bb.d:                                             ; preds = %bb.c
 
 _ZN5folly3ssl11OpenSSLHash14check_out_sizeEmNS_5RangeIPhEE.exit: ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #18
-  store i32 0, ptr %i.a, align 4, !tbaa !38
+  store i32 0, ptr %i.a, align 4, !tbaa !39
   %i.k = load ptr, ptr %i.b, align 8, !tbaa !23
   %i.l = call i32 @EVP_DigestFinal_ex(ptr noundef %i.k, ptr noundef %1, ptr noundef nonnull %i.a)
   %i.m = icmp eq i32 %i.l, 1
@@ -319,7 +319,7 @@ bb.e:                                             ; preds = %_ZN5folly3ssl11Open
   unreachable
 
 _ZN5folly3ssl11OpenSSLHash19check_libssl_resultEii.exit: ; preds = %_ZN5folly3ssl11OpenSSLHash14check_out_sizeEmNS_5RangeIPhEE.exit
-  %i.n = load i32, ptr %i.a, align 4, !tbaa !38
+  %i.n = load i32, ptr %i.a, align 4, !tbaa !39
   %i.o = icmp eq i32 %i.n, %i.e
   br i1 %i.o, label %_ZN5folly3ssl11OpenSSLHash19check_libssl_resultEii.exit2, label %bb.f, !prof !24
 
@@ -482,7 +482,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d, %bb.c
   %.0 = phi i64 [ %spec.store.select.i, %bb.e ], [ %i.f, %bb.d ], [ %i.f, %bb.c ] ; 2 uses
   %i.q = add nuw i64 %.0, 1                       ; 2 uses
   %i.r = icmp slt i64 %i.q, 0
-  br i1 %i.r, label %bb.g, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit, !prof !39
+  br i1 %i.r, label %bb.g, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit, !prof !40
 
 bb.g:                                             ; preds = %bb.f
   tail call void @_ZSt17__throw_bad_allocv() #19
@@ -591,7 +591,7 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define void @_ZNK5folly35fmt_vformat_mangle_format_string_fnclB5cxx11ERKNS0_7optionsESt17basic_string_viewIcSt11char_traitsIcEE(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr nofree nonnull readnone align 1 captures(none) %1, ptr nofree noundef nonnull readonly align 1 captures(none) dereferenceable(1) %2, i64 %3, ptr %4) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = load i8, ptr %2, align 1, !tbaa !36, !range !41, !noundef !42
+  %i.a = load i8, ptr %2, align 1, !tbaa !36, !range !42, !noundef !43
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
   store ptr %i.b, ptr %0, align 8, !tbaa !15
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
@@ -633,7 +633,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   %i.o = add i64 %i.h, 2                          ; 3 uses
   %i.p = icmp ugt i64 %i.o, %.sroa.06.044.i
-  br i1 %i.p, label %.invoke, label %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE6substrEmm.exit.i, !llvm.loop !40
+  br i1 %i.p, label %.invoke, label %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE6substrEmm.exit.i, !llvm.loop !41
 
 bb.e:                                             ; preds = %bb.c
   %i.q = icmp ult i64 %i.h, %.sroa.06.044.i
@@ -923,9 +923,10 @@ attributes #22 = { cold }
 !35 = !{!"_ZTSN5folly35fmt_vformat_mangle_format_string_fn7optionsE", !34, i64 0}
 !36 = !{!35, !34, i64 0}
 !37 = distinct !{!37, !21}
-!38 = !{!9, !9, i64 0}
-!39 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!40 = distinct !{!40, !21}
-!41 = !{i8 0, i8 2}
-!42 = !{}
+!38 = !{!12, !12, i64 0}
+!39 = !{!9, !9, i64 0}
+!40 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!41 = distinct !{!41, !21}
+!42 = !{i8 0, i8 2}
+!43 = !{}
 end_hunk_0

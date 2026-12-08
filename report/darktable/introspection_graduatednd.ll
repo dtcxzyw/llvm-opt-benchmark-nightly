@@ -204,10 +204,8 @@ bb.a:
   %i.a = alloca [4 x float], align 16             ; 35 uses
   %i.b = alloca float, align 4                    ; 4 uses
   %i.c = alloca float, align 4                    ; 4 uses
-  %i.d = fmul reassoc nsz arcp contract afn float %5, f0xBC8EFA36
-  %sincos = tail call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %i.d) ; 2 uses
-  %sin = extractvalue { float, float } %sincos, 0 ; 5 uses
-  %cos = extractvalue { float, float } %sincos, 1 ; 2 uses
+  %i.d = fmul reassoc nsz arcp contract afn float %5, f0xBC8EFA36 ; 2 uses
+  %7 = tail call reassoc nsz arcp contract afn float @llvm.sin.f32(float %i.d) ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 664 ; 3 uses
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !94   ; 2 uses
@@ -230,7 +228,7 @@ bb.b:                                             ; preds = %bb.a
   %i.k = load <2 x i32>, ptr %i.j, align 4, !tbaa !122
   %i.l = sitofp reassoc nsz arcp contract afn <2 x i32> %i.k to <2 x float> ; 8 uses
   %i.m = extractelement <2 x float> %i.l, i64 0   ; 5 uses
-  %i.n = fcmp reassoc nsz arcp contract afn oeq float %sin, 0.000000e+00
+  %i.n = fcmp reassoc nsz arcp contract afn oeq float %7, 0.000000e+00
   br i1 %i.n, label %bb.c, label %bb.f
 
 bb.c:                                             ; preds = %bb.b
@@ -263,7 +261,7 @@ bb.e:                                             ; preds = %bb.c
   br label %bb.q
 
 bb.f:                                             ; preds = %bb.b
-  %i.ac = tail call reassoc nsz arcp contract afn float @llvm.fabs.f32(float %sin)
+  %i.ac = tail call reassoc nsz arcp contract afn float @llvm.fabs.f32(float %7)
   %i.ad = fcmp reassoc nsz arcp contract afn oeq float %i.ac, 1.000000e+00
   br i1 %i.ad, label %bb.g, label %bb.j
 
@@ -301,32 +299,34 @@ bb.i:                                             ; preds = %bb.g
   br label %bb.q
 
 bb.j:                                             ; preds = %bb.f
-  %.neg = fmul reassoc nsz arcp contract afn float %6, -2.000000e-02
-  %.neg125 = fadd reassoc nsz arcp contract afn float %.neg, 1.000000e+00 ; 2 uses
-  %7 = extractelement <2 x float> %i.l, i64 1     ; 2 uses
-  %i.aw = fadd reassoc nsz arcp contract afn float %.neg125, %sin
-  %i.ax = fsub reassoc nsz arcp contract afn float %i.aw, %cos
-  %i.ay = fadd reassoc nsz arcp contract afn float %.neg125, %cos
-  %i.az = fadd reassoc nsz arcp contract afn float %i.ay, %sin
+  %8 = tail call reassoc nsz arcp contract afn float @llvm.cos.f32(float %i.d) ; 2 uses
+  %.neg = fmul reassoc nsz arcp contract afn float %6, -2.000000e-02 ; 2 uses
+  %9 = extractelement <2 x float> %i.l, i64 1     ; 2 uses
+  %.neg126 = fadd reassoc nsz arcp contract afn float %7, 1.000000e+00
+  %i.aw = fadd reassoc nsz arcp contract afn float %.neg126, %.neg
+  %i.ax = fsub reassoc nsz arcp contract afn float %i.aw, %8
+  %10 = fadd reassoc nsz arcp contract afn float %8, 1.000000e+00
+  %i.ay = fadd reassoc nsz arcp contract afn float %10, %7
+  %i.az = fadd reassoc nsz arcp contract afn float %i.ay, %.neg
   %i.ba = insertelement <2 x float> poison, float %i.az, i64 0
   %i.bb = insertelement <2 x float> %i.ba, float %i.ax, i64 1
   %i.bc = fmul reassoc nsz arcp contract afn <2 x float> %i.bb, splat (float 5.000000e-01)
   %i.bd = shufflevector <2 x float> %i.l, <2 x float> poison, <2 x i32> zeroinitializer ; 3 uses
   %i.be = fmul reassoc nsz arcp contract afn <2 x float> %i.bc, %i.bd
-  %i.bf = insertelement <2 x float> poison, float %sin, i64 0
+  %i.bf = insertelement <2 x float> poison, float %7, i64 0
   %i.bg = shufflevector <2 x float> %i.bf, <2 x float> poison, <2 x i32> zeroinitializer
   %i.bh = fdiv reassoc nsz arcp contract afn <2 x float> %i.be, %i.bg ; 4 uses
   %i.bi = extractelement <2 x float> %i.bh, i64 0
   %i.bj = extractelement <2 x float> %i.bh, i64 1 ; 2 uses
   %i.bk = fsub reassoc nsz arcp contract afn float %i.bi, %i.bj
-  %i.bl = fdiv reassoc nsz arcp contract afn float %7, %i.bk ; 2 uses
+  %i.bl = fdiv reassoc nsz arcp contract afn float %9, %i.bk ; 2 uses
   %i.bm = fneg reassoc nsz arcp contract afn float %i.bj
   %i.bn = fmul reassoc nsz arcp contract afn float %i.bl, %i.bm ; 3 uses
   %i.bo = fmul reassoc nsz arcp contract afn float %i.bl, %i.m
   %i.bp = fadd reassoc nsz arcp contract afn float %i.bo, %i.bn ; 2 uses
   %i.bq = fcmp reassoc nsz arcp contract afn ogt <2 x float> %i.bh, %i.bd ; 3 uses
   %i.br = extractelement <2 x i1> %i.bq, i64 0
-  %.0 = select nsz i1 %i.br, float %i.bp, float %7
+  %.0 = select nsz i1 %i.br, float %i.bp, float %9
   %i.bs = select <2 x i1> %i.bq, <2 x float> %i.bd, <2 x float> %i.bh ; 2 uses
   %i.bt = fcmp reassoc nsz arcp contract afn olt <2 x float> %i.bs, zeroinitializer ; 3 uses
   %i.bu = extractelement <2 x i1> %i.bt, i64 0
@@ -729,10 +729,10 @@ bb.k:                                             ; preds = %bb.i
 
 bb.l:                                             ; preds = %bb.k, %bb.j, %bb.h
   %.3.i = phi nsz float [ %..i, %bb.k ], [ %spec.select100.i, %bb.j ], [ %spec.select99.i, %bb.h ] ; 2 uses
+  %6 = fmul reassoc nsz arcp contract afn float %.3.i, f0xC2652EE0
   %sincos95.i = call reassoc nsz arcp contract afn { float, float } @llvm.sincos.f32(float %.3.i) ; 2 uses
   %sin96.i = extractvalue { float, float } %sincos95.i, 0 ; 2 uses
   %cos97.i = extractvalue { float, float } %sincos95.i, 1 ; 2 uses
-  %6 = fmul reassoc nsz arcp contract afn float %.3.i, f0xC2652EE0
   %i.cf = fmul reassoc nsz arcp contract afn float %cos97.i, %i.ax
   %i.cg = fmul reassoc nsz arcp contract afn float %sin96.i, %i.ba
   %reass.add113.i = fsub reassoc nsz arcp contract afn float %i.cf, %i.cg
@@ -1134,6 +1134,12 @@ dt_iop_alpha_copy.exit:                           ; preds = %.lr.ph.i, %._crit_e
 }
 
 declare i32 @dt_iop_have_required_input_format(i32 noundef, ptr noundef, i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #2
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.sin.f32(float) #5
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.cos.f32(float) #5
 
 ; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(none)
 declare float @hypotf(float noundef, float noundef) local_unnamed_addr #8

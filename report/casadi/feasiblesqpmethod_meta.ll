@@ -204,7 +204,7 @@ bb.a:
   store i64 1, ptr %i.g, align 8, !tbaa !23
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 49
   store i8 0, ptr %i.h, align 1, !tbaa !19
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) @_ZN6casadiL9NL_INPUTSB5cxx11E, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) @_ZN6casadiL9NL_INPUTSB5cxx11E, i8 0, i64 24, i1 false), !tbaa !26
   %i.i = invoke noalias noundef nonnull dereferenceable(64) ptr @_Znwm(i64 noundef 64) #16
           to label %_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE11_M_allocateEm.exit.i.i.i unwind label %bb.b ; 3 uses
 
@@ -303,7 +303,7 @@ __cxx_global_var_init.exit:                       ; preds = %_ZNSt7__cxx1112basi
   store i64 1, ptr %i.ao, align 8, !tbaa !23
   %i.ap = getelementptr inbounds nuw i8, ptr %0, i64 49
   store i8 0, ptr %i.ap, align 1, !tbaa !19
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) @_ZN6casadiL10NL_OUTPUTSB5cxx11E, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) @_ZN6casadiL10NL_OUTPUTSB5cxx11E, i8 0, i64 24, i1 false), !tbaa !26
   %i.aq = invoke noalias noundef nonnull dereferenceable(64) ptr @_Znwm(i64 noundef 64) #16
           to label %_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE11_M_allocateEm.exit.i.i.i9 unwind label %bb.e ; 3 uses
 
@@ -449,4 +449,5 @@ attributes #16 = { builtin allocsize(0) }
 !23 = !{!17, !16, i64 8}
 !24 = !{!16, !16, i64 0}
 !25 = distinct !{!25, !20}
+!26 = !{!10, !10, i64 0}
 end_hunk_0

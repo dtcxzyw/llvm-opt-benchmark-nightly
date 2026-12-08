@@ -202,15 +202,15 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   store volatile i32 0, ptr %i.w, align 8, !tbaa !104
   %i.x = getelementptr inbounds nuw i8, ptr %i.a, i64 232
   %i.y = getelementptr inbounds nuw i8, ptr %i.a, i64 216
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.x, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.x, i8 0, i64 16, i1 false), !tbaa !105
   %i.z = getelementptr inbounds nuw i8, ptr %i.a, i64 248
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.y, i8 -1, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.y, i8 -1, i64 16, i1 false), !tbaa !106
   %i.aa = getelementptr inbounds nuw i8, ptr %i.a, i64 360
   store ptr null, ptr %i.aa, align 8, !tbaa !63
   %i.ab = getelementptr inbounds nuw i8, ptr %i.a, i64 336
   store ptr null, ptr %i.ab, align 8, !tbaa !62
   %i.ac = getelementptr inbounds nuw i8, ptr %i.a, i64 200
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.z, i8 0, i64 64, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.z, i8 0, i64 64, i1 false), !tbaa !107
   %i.ad = tail call i32 @CRYPTO_new_ex_data(i32 noundef 3, ptr noundef %i.a, ptr noundef nonnull %i.ac) #7
   %.not = icmp eq i32 %i.ad, 0
   br i1 %.not, label %ossl_x509_set0_libctx.exit.thread, label %ossl_x509_set0_libctx.exit
@@ -280,7 +280,7 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.a
   %i.bk = getelementptr inbounds nuw i8, ptr %i.a, i64 368
   %i.bl = load ptr, ptr %i.bk, align 8, !tbaa !59
-  store ptr %i.bl, ptr %3, align 8, !tbaa !105
+  store ptr %i.bl, ptr %3, align 8, !tbaa !108
   br label %ossl_x509_set0_libctx.exit
 
 bb.i:                                             ; preds = %bb.a
@@ -442,5 +442,8 @@ attributes #7 = { nounwind }
 !102 = !{!58, !55, i64 296}
 !103 = !{!58, !56, i64 304}
 !104 = !{!58, !7, i64 352}
-!105 = !{!47, !47, i64 0}
+!105 = !{!7, !7, i64 0}
+!106 = !{!34, !34, i64 0}
+!107 = !{!31, !31, i64 0}
+!108 = !{!47, !47, i64 0}
 end_hunk_0

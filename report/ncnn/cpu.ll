@@ -204,7 +204,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %.not.i.i.i.i, label %_ZNSt12_Vector_baseIiSaIiEEC2EmRKS0_.exit.thread.i, label %.noexc11
 
 _ZNSt12_Vector_baseIiSaIiEEC2EmRKS0_.exit.thread.i: ; preds = %middle.block
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false), !tbaa !55
   br label %.loopexit
 
 .noexc11:                                         ; preds = %middle.block
@@ -214,7 +214,7 @@ _ZNSt12_Vector_baseIiSaIiEEC2EmRKS0_.exit.thread.i: ; preds = %middle.block
   store ptr %i.w, ptr %1, align 8, !tbaa !21
   %i.x = getelementptr inbounds nuw [4 x i8], ptr %i.w, i64 %i.u
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store ptr %i.x, ptr %i.y, align 8, !tbaa !55
+  store ptr %i.x, ptr %i.y, align 8, !tbaa !56
   tail call void @llvm.memset.p0.i64(ptr nonnull align 4 %i.w, i8 0, i64 %i.v, i1 false), !tbaa !14
   %i.z = getelementptr inbounds nuw i8, ptr %i.w, i64 %i.v
   br label %.loopexit
@@ -222,7 +222,7 @@ _ZNSt12_Vector_baseIiSaIiEEC2EmRKS0_.exit.thread.i: ; preds = %middle.block
 .loopexit:                                        ; preds = %.noexc11, %_ZNSt12_Vector_baseIiSaIiEEC2EmRKS0_.exit.thread.i
   %.0.i.i.i.i.i.i.i = phi ptr [ null, %_ZNSt12_Vector_baseIiSaIiEEC2EmRKS0_.exit.thread.i ], [ %i.z, %.noexc11 ]
   %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store ptr %.0.i.i.i.i.i.i.i, ptr %i.aa, align 8, !tbaa !56
+  store ptr %.0.i.i.i.i.i.i.i, ptr %i.aa, align 8, !tbaa !57
   tail call void @__kmpc_push_num_threads(ptr nonnull @2, i32 %i.b, i32 %i.t)
   call void (ptr, i32, ptr, ...) @__kmpc_fork_call(ptr nonnull @2, i32 3, ptr nonnull @_ZN4ncnn23set_cpu_thread_affinityERKNS_6CpuSetE.omp_outlined, ptr nonnull %i.a, ptr nonnull %1, ptr nonnull %0)
   %i.ab = load i32, ptr %i.a, align 4, !tbaa !14  ; 2 uses
@@ -253,7 +253,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.a
 .thread:                                          ; preds = %bb.a, %bb.b, %._crit_edge
   %spec.select14 = phi i32 [ 0, %._crit_edge ], [ 0, %bb.a ], [ -1, %bb.b ]
   %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.af = load ptr, ptr %i.ae, align 8, !tbaa !55
+  %i.af = load ptr, ptr %i.ae, align 8, !tbaa !56
   %i.ag = ptrtoint ptr %i.af to i64
   %i.ah = ptrtoint ptr %.pr.pre to i64
   %i.ai = sub i64 %i.ag, %i.ah
@@ -436,7 +436,7 @@ declare void @kmp_set_blocktime(i32 noundef) local_unnamed_addr #11
 ; Function Attrs: mustprogress nounwind uwtable
 define linkonce_odr hidden void @_ZN4ncnn18ThreadLocalStorageD2Ev(ptr noundef nonnull align 4 dead_on_return(4) dereferenceable(4) %0) unnamed_addr #0 comdat align 2 {
 bb.a:
-  %i.a = load i32, ptr %0, align 4, !tbaa !58
+  %i.a = load i32, ptr %0, align 4, !tbaa !59
   %i.b = tail call i32 @pthread_key_delete(i32 noundef %i.a) #17 ; 0 uses
   ret void
 }
@@ -599,8 +599,9 @@ attributes #29 = { nounwind willreturn memory(read) }
 !52 = distinct !{!52, !11, !12, !13}
 !53 = distinct !{!53, !11, !12, !13}
 !54 = distinct !{!54, !11}
-!55 = !{!20, !19, i64 16}
-!56 = !{!20, !19, i64 8}
-!57 = !{!"_ZTSN4ncnn18ThreadLocalStorageE", !6, i64 0}
-!58 = !{!57, !6, i64 0}
+!55 = !{!19, !19, i64 0}
+!56 = !{!20, !19, i64 16}
+!57 = !{!20, !19, i64 8}
+!58 = !{!"_ZTSN4ncnn18ThreadLocalStorageE", !6, i64 0}
+!59 = !{!58, !6, i64 0}
 end_hunk_0

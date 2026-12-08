@@ -202,7 +202,7 @@ bb.aa:                                            ; preds = %bb.z
 bb.ab:                                            ; preds = %bb.z, %.critedge
   %.2106 = phi ptr [ %.1105141, %.critedge ], [ %i.bq, %bb.z ] ; 15 uses
   %i.bv = getelementptr inbounds nuw i8, ptr %.2106, i64 8 ; 3 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.2106, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.2106, i8 0, i64 16, i1 false), !tbaa !68
   %i.bw = call fastcc i32 @H5F__efc_open_file(i1 noundef zeroext %0, ptr noundef nonnull %i.bv, ptr noundef %3, i32 noundef %4, i64 noundef %5, i64 noundef %6)
   %i.bx = icmp slt i32 %i.bw, 0
   br i1 %i.bx, label %bb.ac, label %bb.ad
@@ -578,7 +578,7 @@ bb.f:                                             ; preds = %.lr.ph
   %i.v = getelementptr inbounds nuw i8, ptr %.01523, i64 16
   %.015 = load ptr, ptr %i.v, align 8, !tbaa !35  ; 2 uses
   %.not17 = icmp eq ptr %.015, null
-  br i1 %.not17, label %.critedge19, label %.lr.ph, !llvm.loop !68
+  br i1 %.not17, label %.critedge19, label %.lr.ph, !llvm.loop !69
 
 .critedge19:                                      ; preds = %bb.f, %bb.e
   %i.w = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
@@ -897,7 +897,7 @@ bb.k:                                             ; preds = %bb.j
   store i32 -1, ptr %i.az, align 4, !tbaa !22
   store ptr null, ptr %i.ax, align 8, !tbaa !66
   %.not57 = icmp eq ptr %i.ay, null
-  br i1 %.not57, label %.loopexit, label %.lr.ph91, !llvm.loop !69
+  br i1 %.not57, label %.loopexit, label %.lr.ph91, !llvm.loop !70
 
 .lr.ph:                                           ; preds = %bb.k, %bb.n
   %.181 = phi ptr [ %i.bd, %bb.n ], [ %i.ap, %bb.k ] ; 6 uses
@@ -936,7 +936,7 @@ bb.n:                                             ; preds = %.lr.ph, %bb.m, %bb.
   %.250 = phi ptr [ %.04880, %bb.m ], [ %.181, %bb.l ], [ %.04880, %.lr.ph ] ; 5 uses
   store i32 %storemerge, ptr %i.be, align 4, !tbaa !22
   %.not52 = icmp eq ptr %i.bd, null
-  br i1 %.not52, label %._crit_edge, label %.lr.ph, !llvm.loop !70
+  br i1 %.not52, label %._crit_edge, label %.lr.ph, !llvm.loop !71
 
 ._crit_edge:                                      ; preds = %bb.n
   store ptr %.175, ptr %i.b, align 8
@@ -963,7 +963,7 @@ bb.o:                                             ; preds = %._crit_edge
   %i.bw = getelementptr inbounds nuw i8, ptr %i.bv, i64 40
   %i.bx = load ptr, ptr %i.bw, align 8, !tbaa !66
   %.not54 = icmp eq ptr %i.bu, %i.bx
-  br i1 %.not54, label %.loopexit71.loopexit, label %.lr.ph87, !llvm.loop !71
+  br i1 %.not54, label %.loopexit71.loopexit, label %.lr.ph87, !llvm.loop !72
 
 .loopexit71.loopexit:                             ; preds = %.lr.ph87
   %.pre = load ptr, ptr %i.i, align 8, !tbaa !40
@@ -1048,7 +1048,7 @@ H5F__efc_release_real.exit66.thread:              ; preds = %bb.p, %._crit_edge.
   store i32 -1, ptr %i.dd, align 4, !tbaa !22
   store ptr null, ptr %i.db, align 8, !tbaa !66
   %.not55 = icmp eq ptr %i.dc, null
-  br i1 %.not55, label %.loopexit, label %.preheader69, !llvm.loop !72
+  br i1 %.not55, label %.loopexit, label %.preheader69, !llvm.loop !73
 
 .loopexit:                                        ; preds = %.preheader69, %.lr.ph91, %H5F__efc_release_real.exit, %bb.j, %bb.i, %bb.h, %bb.v, %H5F__efc_release_real.exit66.thread, %bb.a
   %.0 = phi i32 [ -1, %bb.h ], [ 0, %bb.a ], [ 0, %H5F__efc_release_real.exit ], [ 0, %bb.j ], [ -1, %bb.v ], [ 0, %.lr.ph91 ], [ 0, %H5F__efc_release_real.exit66.thread ], [ 0, %bb.i ], [ 0, %.preheader69 ]
@@ -1139,7 +1139,7 @@ bb.j:                                             ; preds = %.lr.ph, %bb.e, %bb.
   %i.ah = getelementptr inbounds nuw i8, ptr %.028, i64 16
   %.0 = load ptr, ptr %i.ah, align 8, !tbaa !35   ; 2 uses
   %.not = icmp eq ptr %.0, null
-  br i1 %.not, label %.loopexit, label %.lr.ph, !llvm.loop !73
+  br i1 %.not, label %.loopexit, label %.lr.ph, !llvm.loop !74
 
 .loopexit:                                        ; preds = %bb.j, %bb.b, %bb.a
   ret void
@@ -1217,7 +1217,7 @@ bb.g:                                             ; preds = %bb.c, %.lr.ph, %bb.
   %i.ad = getelementptr inbounds nuw i8, ptr %.028, i64 16
   %.0 = load ptr, ptr %i.ad, align 8, !tbaa !35   ; 2 uses
   %.not = icmp eq ptr %.0, null
-  br i1 %.not, label %.loopexit, label %.lr.ph, !llvm.loop !74
+  br i1 %.not, label %.loopexit, label %.lr.ph, !llvm.loop !75
 
 .loopexit:                                        ; preds = %bb.g, %bb.b, %bb.a
   ret void
@@ -1312,11 +1312,12 @@ attributes #6 = { nounwind }
 !65 = !{!19, !19, i64 0}
 !66 = !{!20, !19, i64 40}
 !67 = distinct !{!67, !36}
-!68 = distinct !{!68, !36}
+!68 = !{!16, !16, i64 0}
 !69 = distinct !{!69, !36}
 !70 = distinct !{!70, !36}
 !71 = distinct !{!71, !36}
 !72 = distinct !{!72, !36}
 !73 = distinct !{!73, !36}
 !74 = distinct !{!74, !36}
+!75 = distinct !{!75, !36}
 end_hunk_0

@@ -202,12 +202,12 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 2 uses
   store ptr null, ptr %i.d, align 8, !tbaa !38
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 56
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(33) %i.c, i8 0, i64 33, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(33) %i.c, i8 0, i64 33, i1 false), !tbaa !39
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 60
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 61
-  store i8 0, ptr %i.g, align 1, !tbaa !39
-  store i32 0, ptr %i.e, align 8, !tbaa !40
-  store i8 1, ptr %i.f, align 4, !tbaa !41
+  store i8 0, ptr %i.g, align 1, !tbaa !40
+  store i32 0, ptr %i.e, align 8, !tbaa !41
+  store i8 1, ptr %i.f, align 4, !tbaa !42
   %i.h = tail call ptr @hb_face_reference_table(ptr noundef %i.b, i32 noundef 1835104368) #5
   %i.i = call noundef ptr @_ZN21hb_sanitize_context_t13sanitize_blobIN2OT4maxpEEEP9hb_blob_tS4_(ptr noundef nonnull align 8 dereferenceable(62) %1, ptr noundef %i.h)
   %i.j = load ptr, ptr %i.d, align 8, !tbaa !38   ; 2 uses
@@ -251,27 +251,27 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 6 uses
   store ptr %i.a, ptr %i.b, align 8, !tbaa !38
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i8 0, ptr %i.c, align 8, !tbaa !42
+  store i8 0, ptr %i.c, align 8, !tbaa !43
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 6 uses
   %.not.i.i = icmp eq ptr %i.a, null
   br i1 %.not.i.i, label %._crit_edge.i.i, label %bb.b
 
 ._crit_edge.i.i:                                  ; preds = %bb.a
   %.phi.trans.insert.i.i = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %.pre.i.i = load ptr, ptr %.phi.trans.insert.i.i, align 8, !tbaa !43
-  %.pre2.i.i = load ptr, ptr %i.d, align 8, !tbaa !44
+  %.pre.i.i = load ptr, ptr %.phi.trans.insert.i.i, align 8, !tbaa !44
+  %.pre2.i.i = load ptr, ptr %i.d, align 8, !tbaa !45
   br label %_ZN21hb_sanitize_context_t12reset_objectEv.exit.i
 
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !30   ; 3 uses
-  store ptr %i.f, ptr %i.d, align 8, !tbaa !44
+  store ptr %i.f, ptr %i.d, align 8, !tbaa !45
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   %i.h = load i32, ptr %i.g, align 8, !tbaa !31
   %i.i = zext i32 %i.h to i64
   %i.j = getelementptr inbounds nuw i8, ptr %i.f, i64 %i.i ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %i.j, ptr %i.k, align 8, !tbaa !43
+  store ptr %i.j, ptr %i.k, align 8, !tbaa !44
   br label %_ZN21hb_sanitize_context_t12reset_objectEv.exit.i
 
 _ZN21hb_sanitize_context_t12reset_objectEv.exit.i: ; preds = %bb.b, %._crit_edge.i.i
@@ -282,7 +282,7 @@ _ZN21hb_sanitize_context_t12reset_objectEv.exit.i: ; preds = %bb.b, %._crit_edge
   %i.p = sub i64 %i.n, %i.o                       ; 2 uses
   %i.q = trunc i64 %i.p to i32                    ; 4 uses
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
-  store i32 %i.q, ptr %i.r, align 8, !tbaa !45
+  store i32 %i.q, ptr %i.r, align 8, !tbaa !46
   %i.s = icmp ugt i32 %i.q, 67108863
   br i1 %i.s, label %_ZN21hb_sanitize_context_t16start_processingEPKcS1_.exit, label %bb.c, !prof !17
 
@@ -296,17 +296,17 @@ bb.c:                                             ; preds = %_ZN21hb_sanitize_co
 _ZN21hb_sanitize_context_t16start_processingEPKcS1_.exit: ; preds = %_ZN21hb_sanitize_context_t12reset_objectEv.exit.i, %bb.c
   %.sroa.speculated.sink.i = phi i32 [ %.sroa.speculated.i, %bb.c ], [ 1073741823, %_ZN21hb_sanitize_context_t12reset_objectEv.exit.i ]
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 28
-  store i32 %.sroa.speculated.sink.i, ptr %i.u, align 4, !tbaa !46
+  store i32 %.sroa.speculated.sink.i, ptr %i.u, align 4, !tbaa !47
   store i32 0, ptr %0, align 8, !tbaa !35
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 36
-  store i32 0, ptr %i.v, align 4, !tbaa !47
+  store i32 0, ptr %i.v, align 4, !tbaa !48
   %.not = icmp eq ptr %i.l, null
   br i1 %.not, label %bb.d, label %bb.e, !prof !17
 
 bb.d:                                             ; preds = %_ZN21hb_sanitize_context_t16start_processingEPKcS1_.exit
   tail call void @hb_blob_destroy(ptr noundef %i.a) #5
   store ptr null, ptr %i.b, align 8, !tbaa !38
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.d, i8 0, i64 20, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.d, i8 0, i64 20, i1 false), !tbaa !39
   br label %bb.k
 
 bb.e:                                             ; preds = %_ZN21hb_sanitize_context_t16start_processingEPKcS1_.exit
@@ -315,13 +315,13 @@ bb.e:                                             ; preds = %_ZN21hb_sanitize_co
   br i1 %.not.i, label %.critedge, label %bb.f, !prof !17
 
 bb.f:                                             ; preds = %bb.e
-  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #5, !srcloc !48
+  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #5, !srcloc !49
   %i.x = load i16, ptr %i.l, align 1, !tbaa !33
   %i.y = tail call noundef i16 @llvm.bswap.i16(i16 %i.x)
   switch i16 %i.y, label %..critedge_crit_edge [
     i16 1, label %bb.g
     i16 0, label %bb.h
-  ], !prof !49
+  ], !prof !50
 
 ..critedge_crit_edge:                             ; preds = %bb.f
   %.pre = load ptr, ptr %i.b, align 8, !tbaa !38
@@ -329,11 +329,11 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.f
   %i.z = getelementptr inbounds nuw i8, ptr %i.l, i64 32
-  %i.aa = load ptr, ptr %i.d, align 8, !tbaa !44
+  %i.aa = load ptr, ptr %i.d, align 8, !tbaa !45
   %i.ab = ptrtoint ptr %i.z to i64
   %i.ac = ptrtoint ptr %i.aa to i64
   %i.ad = sub i64 %i.ab, %i.ac
-  %i.ae = load i32, ptr %i.r, align 8, !tbaa !45
+  %i.ae = load i32, ptr %i.r, align 8, !tbaa !46
   %i.af = zext i32 %i.ae to i64
   %i.ag = icmp ule i64 %i.ad, %i.af
   br label %_ZNK2OT4maxp8sanitizeEP21hb_sanitize_context_t.exit
@@ -349,7 +349,7 @@ _ZNK2OT4maxp8sanitizeEP21hb_sanitize_context_t.exit: ; preds = %bb.g, %bb.h
   %i.ak = load ptr, ptr %i.b, align 8, !tbaa !38
   tail call void @hb_blob_destroy(ptr noundef %i.ak) #5
   store ptr null, ptr %i.b, align 8, !tbaa !38
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.d, i8 0, i64 20, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.d, i8 0, i64 20, i1 false), !tbaa !39
   br i1 %.0.i, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %_ZNK2OT4maxp8sanitizeEP21hb_sanitize_context_t.exit
@@ -360,7 +360,7 @@ bb.i:                                             ; preds = %_ZNK2OT4maxp8saniti
   %i.al = phi ptr [ %.pre, %..critedge_crit_edge ], [ %i.a, %bb.e ]
   tail call void @hb_blob_destroy(ptr noundef %i.al) #5
   store ptr null, ptr %i.b, align 8, !tbaa !38
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.d, i8 0, i64 20, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.d, i8 0, i64 20, i1 false), !tbaa !39
   br label %bb.j
 
 bb.j:                                             ; preds = %.critedge, %_ZNK2OT4maxp8sanitizeEP21hb_sanitize_context_t.exit
@@ -396,12 +396,12 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 2 uses
   store ptr null, ptr %i.d, align 8, !tbaa !38
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 56
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(33) %i.c, i8 0, i64 33, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(33) %i.c, i8 0, i64 33, i1 false), !tbaa !39
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 60
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 61
-  store i8 0, ptr %i.g, align 1, !tbaa !39
-  store i32 0, ptr %i.e, align 8, !tbaa !40
-  store i8 1, ptr %i.f, align 4, !tbaa !41
+  store i8 0, ptr %i.g, align 1, !tbaa !40
+  store i32 0, ptr %i.e, align 8, !tbaa !41
+  store i8 1, ptr %i.f, align 4, !tbaa !42
   %i.h = tail call ptr @hb_face_reference_table(ptr noundef %i.b, i32 noundef 1751474532) #5
   %i.i = call noundef ptr @_ZN21hb_sanitize_context_t13sanitize_blobIN2OT4headEEEP9hb_blob_tS4_(ptr noundef nonnull align 8 dereferenceable(62) %1, ptr noundef %i.h)
   %i.j = load ptr, ptr %i.d, align 8, !tbaa !38   ; 2 uses
@@ -443,27 +443,27 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 5 uses
   store ptr %i.a, ptr %i.b, align 8, !tbaa !38
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i8 0, ptr %i.c, align 8, !tbaa !42
+  store i8 0, ptr %i.c, align 8, !tbaa !43
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
   %.not.i.i = icmp eq ptr %i.a, null
   br i1 %.not.i.i, label %._crit_edge.i.i, label %bb.b
 
 ._crit_edge.i.i:                                  ; preds = %bb.a
   %.phi.trans.insert.i.i = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %.pre.i.i = load ptr, ptr %.phi.trans.insert.i.i, align 8, !tbaa !43
-  %.pre2.i.i = load ptr, ptr %i.d, align 8, !tbaa !44
+  %.pre.i.i = load ptr, ptr %.phi.trans.insert.i.i, align 8, !tbaa !44
+  %.pre2.i.i = load ptr, ptr %i.d, align 8, !tbaa !45
   br label %_ZN21hb_sanitize_context_t12reset_objectEv.exit.i
 
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !30   ; 3 uses
-  store ptr %i.f, ptr %i.d, align 8, !tbaa !44
+  store ptr %i.f, ptr %i.d, align 8, !tbaa !45
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   %i.h = load i32, ptr %i.g, align 8, !tbaa !31
   %i.i = zext i32 %i.h to i64
   %i.j = getelementptr inbounds nuw i8, ptr %i.f, i64 %i.i ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %i.j, ptr %i.k, align 8, !tbaa !43
+  store ptr %i.j, ptr %i.k, align 8, !tbaa !44
   br label %_ZN21hb_sanitize_context_t12reset_objectEv.exit.i
 
 _ZN21hb_sanitize_context_t12reset_objectEv.exit.i: ; preds = %bb.b, %._crit_edge.i.i
@@ -474,7 +474,7 @@ _ZN21hb_sanitize_context_t12reset_objectEv.exit.i: ; preds = %bb.b, %._crit_edge
   %i.p = sub i64 %i.n, %i.o                       ; 2 uses
   %i.q = trunc i64 %i.p to i32                    ; 4 uses
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i32 %i.q, ptr %i.r, align 8, !tbaa !45
+  store i32 %i.q, ptr %i.r, align 8, !tbaa !46
   %i.s = icmp ugt i32 %i.q, 67108863
   br i1 %i.s, label %_ZN21hb_sanitize_context_t16start_processingEPKcS1_.exit, label %bb.c, !prof !17
 
@@ -488,17 +488,17 @@ bb.c:                                             ; preds = %_ZN21hb_sanitize_co
 _ZN21hb_sanitize_context_t16start_processingEPKcS1_.exit: ; preds = %_ZN21hb_sanitize_context_t12reset_objectEv.exit.i, %bb.c
   %.sroa.speculated.sink.i = phi i32 [ %.sroa.speculated.i, %bb.c ], [ 1073741823, %_ZN21hb_sanitize_context_t12reset_objectEv.exit.i ]
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 28
-  store i32 %.sroa.speculated.sink.i, ptr %i.u, align 4, !tbaa !46
+  store i32 %.sroa.speculated.sink.i, ptr %i.u, align 4, !tbaa !47
   store i32 0, ptr %0, align 8, !tbaa !35
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 36
-  store i32 0, ptr %i.v, align 4, !tbaa !47
+  store i32 0, ptr %i.v, align 4, !tbaa !48
   %.not = icmp eq ptr %i.l, null
   br i1 %.not, label %bb.d, label %bb.e, !prof !17
 
 bb.d:                                             ; preds = %_ZN21hb_sanitize_context_t16start_processingEPKcS1_.exit
   tail call void @hb_blob_destroy(ptr noundef %i.a) #5
   store ptr null, ptr %i.b, align 8, !tbaa !38
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.d, i8 0, i64 20, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.d, i8 0, i64 20, i1 false), !tbaa !39
   br label %bb.i
 
 bb.e:                                             ; preds = %_ZN21hb_sanitize_context_t16start_processingEPKcS1_.exit
@@ -507,7 +507,7 @@ bb.e:                                             ; preds = %_ZN21hb_sanitize_co
   br i1 %.not.i, label %.critedge, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #5, !srcloc !48
+  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #5, !srcloc !49
   %i.x = load i16, ptr %i.l, align 1, !tbaa !33
   %i.y = icmp eq i16 %i.x, 256
   %.pre = load ptr, ptr %i.b, align 8, !tbaa !38  ; 2 uses
@@ -515,11 +515,11 @@ bb.f:                                             ; preds = %bb.e
 
 _ZNK2OT4head8sanitizeEP21hb_sanitize_context_t.exit: ; preds = %bb.f
   %i.z = getelementptr inbounds nuw i8, ptr %i.l, i64 12
-  %i.aa = load i32, ptr %i.z, align 1, !tbaa !51
+  %i.aa = load i32, ptr %i.z, align 1, !tbaa !52
   %i.ab = icmp eq i32 %i.aa, -180613281
   tail call void @hb_blob_destroy(ptr noundef %.pre) #5
   store ptr null, ptr %i.b, align 8, !tbaa !38
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.d, i8 0, i64 20, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.d, i8 0, i64 20, i1 false), !tbaa !39
   br i1 %i.ab, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %_ZNK2OT4head8sanitizeEP21hb_sanitize_context_t.exit
@@ -530,7 +530,7 @@ bb.g:                                             ; preds = %_ZNK2OT4head8saniti
   %i.ac = phi ptr [ %i.a, %bb.e ], [ %.pre, %bb.f ]
   tail call void @hb_blob_destroy(ptr noundef %i.ac) #5
   store ptr null, ptr %i.b, align 8, !tbaa !38
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.d, i8 0, i64 20, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.d, i8 0, i64 20, i1 false), !tbaa !39
   br label %bb.h
 
 bb.h:                                             ; preds = %.critedge, %_ZNK2OT4head8sanitizeEP21hb_sanitize_context_t.exit
@@ -599,17 +599,18 @@ attributes #5 = { nounwind }
 !36 = !{!"p1 _ZTS9hb_blob_t", !14, i64 0}
 !37 = !{!"_ZTS21hb_sanitize_context_t", !34, i64 0, !27, i64 8, !27, i64 16, !6, i64 24, !6, i64 28, !6, i64 32, !6, i64 36, !22, i64 40, !36, i64 48, !6, i64 56, !22, i64 60, !22, i64 61}
 !38 = !{!37, !36, i64 48}
-!39 = !{!37, !22, i64 61}
-!40 = !{!37, !6, i64 56}
-!41 = !{!37, !22, i64 60}
-!42 = !{!37, !22, i64 40}
-!43 = !{!37, !27, i64 16}
-!44 = !{!37, !27, i64 8}
-!45 = !{!37, !6, i64 24}
-!46 = !{!37, !6, i64 28}
-!47 = !{!37, !6, i64 36}
-!48 = !{i64 3987622}
-!49 = !{!"branch_weights", i32 1, i32 2001, i32 2000}
-!50 = !{!"_ZTS11hb_packed_tIjE", !6, i64 0}
-!51 = !{!50, !6, i64 0}
+!39 = !{!5, !5, i64 0}
+!40 = !{!37, !22, i64 61}
+!41 = !{!37, !6, i64 56}
+!42 = !{!37, !22, i64 60}
+!43 = !{!37, !22, i64 40}
+!44 = !{!37, !27, i64 16}
+!45 = !{!37, !27, i64 8}
+!46 = !{!37, !6, i64 24}
+!47 = !{!37, !6, i64 28}
+!48 = !{!37, !6, i64 36}
+!49 = !{i64 3987622}
+!50 = !{!"branch_weights", i32 1, i32 2001, i32 2000}
+!51 = !{!"_ZTS11hb_packed_tIjE", !6, i64 0}
+!52 = !{!51, !6, i64 0}
 end_hunk_0

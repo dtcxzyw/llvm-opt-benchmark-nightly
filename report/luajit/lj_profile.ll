@@ -63,7 +63,7 @@ define dso_local void @luaJIT_profile_start(ptr noundef %0, ptr nofree noundef r
 bb.a:
   %4 = alloca %struct.itimerval, align 8          ; 7 uses
   %5 = alloca %struct.sigaction, align 8          ; 6 uses
-  %i.a = load i8, ptr %1, align 1, !tbaa !55      ; 2 uses
+  %i.a = load i8, ptr %1, align 1, !tbaa !57      ; 2 uses
   %.not36 = icmp eq i8 %i.a, 0
   br i1 %.not36, label %._crit_edge, label %.lr.ph39
 
@@ -83,7 +83,7 @@ bb.b:                                             ; preds = %.lr.ph39, %.critedg
   ]
 
 .preheader:                                       ; preds = %bb.b
-  %i.e = load i8, ptr %i.d, align 1, !tbaa !55    ; 3 uses
+  %i.e = load i8, ptr %i.d, align 1, !tbaa !57    ; 3 uses
   %i.f = add i8 %i.e, -48
   %or.cond32 = icmp ult i8 %i.f, 10
   br i1 %or.cond32, label %.lr.ph, label %.critedge
@@ -97,10 +97,10 @@ bb.b:                                             ; preds = %.lr.ph39, %.critedg
   %narrow = add nsw i8 %i.g, -48
   %i.j = zext nneg i8 %narrow to i32
   %i.k = add nsw i32 %i.h, %i.j                   ; 2 uses
-  %i.l = load i8, ptr %i.i, align 1, !tbaa !55    ; 3 uses
+  %i.l = load i8, ptr %i.i, align 1, !tbaa !57    ; 3 uses
   %i.m = add i8 %i.l, -48
   %or.cond = icmp ult i8 %i.m, 10
-  br i1 %or.cond, label %.lr.ph, label %.critedge.loopexit, !llvm.loop !53
+  br i1 %or.cond, label %.lr.ph, label %.critedge.loopexit, !llvm.loop !55
 
 .critedge.loopexit:                               ; preds = %.lr.ph
   %i.n = tail call i32 @llvm.smax.i32(i32 %i.k, i32 1)
@@ -116,7 +116,7 @@ bb.c:                                             ; preds = %bb.b, %bb.b
   br label %.critedgethread-pre-split
 
 .critedgethread-pre-split:                        ; preds = %bb.c, %bb.b
-  %.pr = load i8, ptr %i.d, align 1, !tbaa !55
+  %.pr = load i8, ptr %i.d, align 1, !tbaa !57
   br label %.critedge
 
 .critedge:                                        ; preds = %.critedgethread-pre-split, %.preheader, %.critedge.loopexit
@@ -124,7 +124,7 @@ bb.c:                                             ; preds = %bb.b, %bb.b
   %.227 = phi ptr [ %i.d, %.critedgethread-pre-split ], [ %i.d, %.preheader ], [ %i.i, %.critedge.loopexit ]
   %.2 = phi i32 [ %.038, %.critedgethread-pre-split ], [ 1, %.preheader ], [ %i.n, %.critedge.loopexit ] ; 2 uses
   %.not = icmp eq i8 %i.t, 0
-  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !54
+  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !56
 
 ._crit_edge:                                      ; preds = %.critedge, %bb.a
   %.0.lcssa = phi i32 [ 10, %bb.a ], [ %.2, %.critedge ] ; 3 uses
@@ -143,31 +143,31 @@ bb.e:                                             ; preds = %bb.d, %._crit_edge
   %i.x = load i64, ptr %i.w, align 8, !tbaa !15
   %i.y = inttoptr i64 %i.x to ptr
   store ptr %i.y, ptr @profile_state, align 8, !tbaa !50
-  store i32 %.0.lcssa, ptr getelementptr inbounds nuw (i8, ptr @profile_state, i64 56), align 8, !tbaa !57
+  store i32 %.0.lcssa, ptr getelementptr inbounds nuw (i8, ptr @profile_state, i64 56), align 8, !tbaa !59
   store ptr %2, ptr getelementptr inbounds nuw (i8, ptr @profile_state, i64 8), align 8, !tbaa !32
   store ptr %3, ptr getelementptr inbounds nuw (i8, ptr @profile_state, i64 16), align 8, !tbaa !33
   store i32 0, ptr getelementptr inbounds nuw (i8, ptr @profile_state, i64 60), align 4, !tbaa !31
   %i.z = ptrtoint ptr %0 to i64
   store i64 %i.z, ptr getelementptr inbounds nuw (i8, ptr @profile_state, i64 48), align 8, !tbaa !51
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) getelementptr inbounds nuw (i8, ptr @profile_state, i64 24), i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) getelementptr inbounds nuw (i8, ptr @profile_state, i64 24), i8 0, i64 24, i1 false), !tbaa !52
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #7
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #7
   %i.aa = udiv i32 %.0.lcssa, 1000
   %i.ab = zext nneg i32 %i.aa to i64              ; 2 uses
-  store i64 %i.ab, ptr %4, align 8, !tbaa !60
+  store i64 %i.ab, ptr %4, align 8, !tbaa !62
   %i.ac = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store i64 %i.ab, ptr %i.ac, align 8, !tbaa !61
+  store i64 %i.ab, ptr %i.ac, align 8, !tbaa !63
   %i.ad = urem i32 %.0.lcssa, 1000
   %i.ae = mul nuw nsw i32 %i.ad, 1000
   %i.af = zext nneg i32 %i.ae to i64              ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i64 %i.af, ptr %i.ag, align 8, !tbaa !62
+  store i64 %i.af, ptr %i.ag, align 8, !tbaa !64
   %i.ah = getelementptr inbounds nuw i8, ptr %4, i64 24
-  store i64 %i.af, ptr %i.ah, align 8, !tbaa !63
+  store i64 %i.af, ptr %i.ah, align 8, !tbaa !65
   %i.ai = call i32 @setitimer(i32 noundef 2, ptr noundef nonnull %4, ptr noundef null) #7 ; 0 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %5, i64 136
-  store i32 268435456, ptr %i.aj, align 8, !tbaa !64
-  store ptr @profile_signal, ptr %5, align 8, !tbaa !55
+  store i32 268435456, ptr %i.aj, align 8, !tbaa !66
+  store ptr @profile_signal, ptr %5, align 8, !tbaa !57
   %i.ak = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.al = call i32 @sigemptyset(ptr noundef nonnull %i.ak) #7 ; 0 uses
   %i.am = call i32 @sigaction(i32 noundef 27, ptr noundef nonnull %5, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @profile_state, i64 72)) #7 ; 0 uses
@@ -195,7 +195,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   store ptr null, ptr @profile_state, align 8, !tbaa !50
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #7
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %1, i8 0, i64 32, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %1, i8 0, i64 32, i1 false), !tbaa !53
   %i.f = call i32 @setitimer(i32 noundef 2, ptr noundef nonnull %1, ptr noundef null) #7 ; 0 uses
   %i.g = tail call i32 @sigaction(i32 noundef 27, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @profile_state, i64 72), ptr noundef null) #7 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #7
@@ -207,21 +207,21 @@ bb.b:                                             ; preds = %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %i.a, i64 3868
   store i32 0, ptr %i.k, align 4, !tbaa !49
   %i.l = tail call i32 @lj_trace_flushall(ptr noundef nonnull %0) #7 ; 0 uses
-  %i.m = load ptr, ptr getelementptr inbounds nuw (i8, ptr @profile_state, i64 40), align 8, !tbaa !52 ; 2 uses
-  %i.n = load ptr, ptr getelementptr inbounds nuw (i8, ptr @profile_state, i64 32), align 8, !tbaa !66
+  %i.m = load ptr, ptr getelementptr inbounds nuw (i8, ptr @profile_state, i64 40), align 8, !tbaa !54 ; 2 uses
+  %i.n = load ptr, ptr getelementptr inbounds nuw (i8, ptr @profile_state, i64 32), align 8, !tbaa !68
   %i.o = ptrtoint ptr %i.n to i64
   %i.p = ptrtoint ptr %i.m to i64
   %i.q = sub i64 %i.o, %i.p
   %i.r = and i64 %i.q, 4294967295                 ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 2 uses
-  %i.t = load i64, ptr %i.s, align 8, !tbaa !67
+  %i.t = load i64, ptr %i.s, align 8, !tbaa !69
   %i.u = sub i64 %i.t, %i.r
-  store i64 %i.u, ptr %i.s, align 8, !tbaa !67
-  %i.v = load ptr, ptr %i.a, align 8, !tbaa !68
+  store i64 %i.u, ptr %i.s, align 8, !tbaa !69
+  %i.v = load ptr, ptr %i.a, align 8, !tbaa !70
   %i.w = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %i.x = load ptr, ptr %i.w, align 8, !tbaa !69
-  %i.y = tail call ptr %i.v(ptr noundef %i.x, ptr noundef %i.m, i64 noundef range(i64 0, 4294967296) %i.r, i64 noundef 0) #7, !inline_history !65 ; 0 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @profile_state, i64 24), i8 0, i64 16, i1 false)
+  %i.x = load ptr, ptr %i.w, align 8, !tbaa !71
+  %i.y = tail call ptr %i.v(ptr noundef %i.x, ptr noundef %i.m, i64 noundef range(i64 0, 4294967296) %i.r, i64 noundef 0) #7, !inline_history !67 ; 0 uses
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @profile_state, i64 24), i8 0, i64 16, i1 false), !tbaa !52
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -233,16 +233,16 @@ define dso_local ptr @luaJIT_profile_dumpstack(ptr noundef %0, ptr noundef %1, i
 bb.a:
   %i.a = ptrtoint ptr %0 to i64
   store i64 %i.a, ptr getelementptr inbounds nuw (i8, ptr @profile_state, i64 48), align 8, !tbaa !51
-  %i.b = load ptr, ptr getelementptr inbounds nuw (i8, ptr @profile_state, i64 40), align 8, !tbaa !52
-  store ptr %i.b, ptr getelementptr inbounds nuw (i8, ptr @profile_state, i64 24), align 8, !tbaa !70
+  %i.b = load ptr, ptr getelementptr inbounds nuw (i8, ptr @profile_state, i64 40), align 8, !tbaa !54
+  store ptr %i.b, ptr getelementptr inbounds nuw (i8, ptr @profile_state, i64 24), align 8, !tbaa !72
   tail call void @lj_debug_dumpstack(ptr noundef %0, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @profile_state, i64 24), ptr noundef %1, i32 noundef %2) #7
-  %i.c = load ptr, ptr getelementptr inbounds nuw (i8, ptr @profile_state, i64 24), align 8, !tbaa !70
-  %i.d = load ptr, ptr getelementptr inbounds nuw (i8, ptr @profile_state, i64 40), align 8, !tbaa !52 ; 2 uses
+  %i.c = load ptr, ptr getelementptr inbounds nuw (i8, ptr @profile_state, i64 24), align 8, !tbaa !72
+  %i.d = load ptr, ptr getelementptr inbounds nuw (i8, ptr @profile_state, i64 40), align 8, !tbaa !54 ; 2 uses
   %i.e = ptrtoint ptr %i.c to i64
   %i.f = ptrtoint ptr %i.d to i64
   %i.g = sub i64 %i.e, %i.f
   %i.h = and i64 %i.g, 4294967295
-  store i64 %i.h, ptr %3, align 8, !tbaa !71
+  store i64 %i.h, ptr %3, align 8, !tbaa !53
   ret ptr %i.d
 }
 
@@ -265,7 +265,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 184
-  %i.g = load volatile i32, ptr %i.f, align 8, !tbaa !72 ; 4 uses
+  %i.g = load volatile i32, ptr %i.f, align 8, !tbaa !73 ; 4 uses
   %i.h = icmp sgt i32 %i.g, -1
   br i1 %i.h, label %bb.e, label %bb.c
 
@@ -369,25 +369,26 @@ attributes #7 = { nounwind }
 !49 = !{!48, !6, i64 3964}
 !50 = !{!30, !27, i64 0}
 !51 = !{!21, !9, i64 24}
-!52 = !{!21, !20, i64 16}
-!53 = distinct !{!53, !56}
-!54 = distinct !{!54, !56}
-!55 = !{!5, !5, i64 0}
-!56 = !{!"llvm.loop.mustprogress"}
-!57 = !{!30, !6, i64 56}
-!58 = !{!"timeval", !9, i64 0, !9, i64 8}
-!59 = !{!"itimerval", !58, i64 0, !58, i64 16}
-!60 = !{!59, !9, i64 0}
-!61 = !{!59, !9, i64 16}
-!62 = !{!59, !9, i64 8}
-!63 = !{!59, !9, i64 24}
-!64 = !{!29, !6, i64 136}
-!65 = distinct !{null}
-!66 = !{!21, !20, i64 8}
-!67 = !{!25, !9, i64 16}
-!68 = !{!25, !12, i64 0}
-!69 = !{!25, !12, i64 8}
-!70 = !{!21, !20, i64 0}
-!71 = !{!9, !9, i64 0}
-!72 = !{!25, !6, i64 184}
+!52 = !{!20, !20, i64 0}
+!53 = !{!9, !9, i64 0}
+!54 = !{!21, !20, i64 16}
+!55 = distinct !{!55, !58}
+!56 = distinct !{!56, !58}
+!57 = !{!5, !5, i64 0}
+!58 = !{!"llvm.loop.mustprogress"}
+!59 = !{!30, !6, i64 56}
+!60 = !{!"timeval", !9, i64 0, !9, i64 8}
+!61 = !{!"itimerval", !60, i64 0, !60, i64 16}
+!62 = !{!61, !9, i64 0}
+!63 = !{!61, !9, i64 16}
+!64 = !{!61, !9, i64 8}
+!65 = !{!61, !9, i64 24}
+!66 = !{!29, !6, i64 136}
+!67 = distinct !{null}
+!68 = !{!21, !20, i64 8}
+!69 = !{!25, !9, i64 16}
+!70 = !{!25, !12, i64 0}
+!71 = !{!25, !12, i64 8}
+!72 = !{!21, !20, i64 0}
+!73 = !{!25, !6, i64 184}
 end_hunk_0

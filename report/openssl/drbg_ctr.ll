@@ -205,7 +205,7 @@ bb.aq:                                            ; preds = %bb.ap, %bb.ao
   store i64 %i.dt, ptr %i.dv, align 8, !tbaa !35
   %i.dw = getelementptr inbounds nuw i8, ptr %0, i64 152
   %i.dx = getelementptr inbounds nuw i8, ptr %0, i64 168
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.dw, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.dw, i8 0, i64 16, i1 false), !tbaa !109
   store i64 %i.dt, ptr %i.dx, align 8, !tbaa !38
   %i.dy = getelementptr inbounds nuw i8, ptr %0, i64 176
   store i64 %i.dt, ptr %i.dy, align 8, !tbaa !39
@@ -221,7 +221,7 @@ bb.ar:                                            ; preds = %.thread.i, %bb.ak, 
   call void @EVP_CIPHER_CTX_free(ptr noundef %i.dz) #7
   %i.ea = load ptr, ptr %i.cb, align 8, !tbaa !18
   call void @EVP_CIPHER_CTX_free(ptr noundef %i.ea) #7
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bq, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bq, i8 0, i64 16, i1 false), !tbaa !110
   br label %.critedge
 
 drbg_ctr_init.exit.thread:                        ; preds = %bb.aq, %bb.an, %bb.am, %bb.aa
@@ -420,4 +420,6 @@ attributes #9 = { nounwind memory(none) }
 !106 = !{!26, !8, i64 16}
 !107 = !{!26, !11, i64 24}
 !108 = !{!12, !5, i64 120}
+!109 = !{!11, !11, i64 0}
+!110 = !{!14, !14, i64 0}
 end_hunk_0

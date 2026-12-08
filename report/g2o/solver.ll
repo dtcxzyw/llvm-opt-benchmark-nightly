@@ -27,7 +27,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i64 0, ptr %i.b, align 8, !tbaa !16
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(41) %i.a, i8 0, i64 41, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(41) %i.a, i8 0, i64 41, i1 false), !tbaa !19
   ret void
 }
 
@@ -60,23 +60,23 @@ declare void @llvm.trap() #3
 define void @_ZN3g2o6Solver12resizeVectorEm(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(64) %0, i64 noundef %1) local_unnamed_addr #4 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !19
-  store i64 %1, ptr %i.a, align 8, !tbaa !19
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !20
+  store i64 %1, ptr %i.a, align 8, !tbaa !20
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.d = load i64, ptr %i.c, align 8, !tbaa !16
   %i.e = add i64 %i.d, %1                         ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 4 uses
-  %i.g = load i64, ptr %i.f, align 8, !tbaa !20
+  %i.g = load i64, ptr %i.f, align 8, !tbaa !21
   %i.h = icmp ult i64 %i.g, %i.e
   br i1 %i.h, label %bb.b, label %bb.h
 
 bb.b:                                             ; preds = %bb.a
   %i.i = shl i64 %i.e, 1
-  store i64 %i.i, ptr %i.f, align 8, !tbaa !20
+  store i64 %i.i, ptr %i.f, align 8, !tbaa !21
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !17
   tail call void @free(ptr noundef %i.k) #12
-  %i.l = load i64, ptr %i.f, align 8, !tbaa !20
+  %i.l = load i64, ptr %i.f, align 8, !tbaa !21
   %i.m = shl i64 %i.l, 3                          ; 3 uses
   %i.n = tail call noalias ptr @malloc(i64 noundef %i.m) #14 ; 3 uses
   %i.o = icmp eq ptr %i.n, null
@@ -101,7 +101,7 @@ bb.d:                                             ; preds = %_ZN3g2o16allocate_a
   %i.t = shl i64 %i.b, 3
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 8 %i.n, ptr nonnull align 8 %i.s, i64 %i.t, i1 false)
   tail call void @free(ptr noundef nonnull %i.s) #12
-  %i.u = load i64, ptr %i.f, align 8, !tbaa !20
+  %i.u = load i64, ptr %i.f, align 8, !tbaa !21
   %i.v = shl i64 %i.u, 3                          ; 2 uses
   %i.w = tail call noalias ptr @malloc(i64 noundef %i.v) #14 ; 2 uses
   %i.x = icmp eq ptr %i.w, null
@@ -116,9 +116,9 @@ bb.e:                                             ; preds = %bb.d
   unreachable
 
 _ZN3g2o16allocate_alignedIdEEPT_m.exit7:          ; preds = %bb.d
-  %i.aa = load ptr, ptr %i.j, align 8, !tbaa !21
-  store ptr %i.aa, ptr %i.r, align 8, !tbaa !21
-  store ptr %i.w, ptr %i.j, align 8, !tbaa !21
+  %i.aa = load ptr, ptr %i.j, align 8, !tbaa !22
+  store ptr %i.aa, ptr %i.r, align 8, !tbaa !22
+  store ptr %i.w, ptr %i.j, align 8, !tbaa !22
   br label %bb.h
 
 bb.f:                                             ; preds = %_ZN3g2o16allocate_alignedIdEEPT_m.exit
@@ -148,7 +148,7 @@ declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr no
 define void @_ZN3g2o6Solver12setOptimizerEPNS_15SparseOptimizerE(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(64) initializes((8, 16)) %0, ptr noundef %1) local_unnamed_addr #0 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %1, ptr %i.a, align 8, !tbaa !22
+  store ptr %1, ptr %i.a, align 8, !tbaa !23
   ret void
 }
 
@@ -157,7 +157,7 @@ define void @_ZN3g2o6Solver12setLevenbergEb(ptr nofree noundef nonnull writeonly
 bb.a:
   %i.a = zext i1 %1 to i8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store i8 %i.a, ptr %i.b, align 8, !tbaa !23
+  store i8 %i.a, ptr %i.b, align 8, !tbaa !24
   ret void
 }
 
@@ -234,9 +234,10 @@ attributes #15 = { noreturn }
 !16 = !{!15, !13, i64 56}
 !17 = !{!15, !12, i64 16}
 !18 = !{!15, !12, i64 24}
-!19 = !{!15, !13, i64 32}
-!20 = !{!15, !13, i64 40}
-!21 = !{!12, !12, i64 0}
-!22 = !{!15, !11, i64 8}
-!23 = !{!15, !14, i64 48}
+!19 = !{!4, !4, i64 0}
+!20 = !{!15, !13, i64 32}
+!21 = !{!15, !13, i64 40}
+!22 = !{!12, !12, i64 0}
+!23 = !{!15, !11, i64 8}
+!24 = !{!15, !14, i64 48}
 end_hunk_0

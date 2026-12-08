@@ -33,7 +33,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %_PyFreeList_PopMem.exit, %bb.b
   %.0 = phi ptr [ %i.i, %bb.b ], [ %i.d, %_PyFreeList_PopMem.exit ] ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.0, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.0, i8 0, i64 16, i1 false), !tbaa !26
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.b, %bb.c
@@ -44,7 +44,7 @@ bb.d:                                             ; preds = %bb.b, %bb.c
 declare ptr @PyMem_RawMalloc(i64 noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define hidden void @_PyObjectStackChunk_Free(ptr noundef %0) local_unnamed_addr #0 !guid !26 {
+define hidden void @_PyObjectStackChunk_Free(ptr noundef %0) local_unnamed_addr #0 !guid !27 {
 bb.a:
   %i.a = tail call align 8 ptr @llvm.threadlocal.address.p0(ptr align 8 @_Py_tss_interp)
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !13   ; 2 uses
@@ -73,7 +73,7 @@ _PyFreeList_Free.exit:                            ; preds = %_PyFreeList_Push.ex
 declare void @PyMem_RawFree(ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define hidden void @_PyObjectStack_Clear(ptr nofree noundef captures(none) %0) local_unnamed_addr #0 !guid !28 {
+define hidden void @_PyObjectStack_Clear(ptr nofree noundef captures(none) %0) local_unnamed_addr #0 !guid !29 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !21     ; 2 uses
   %.not6 = icmp eq ptr %i.a, null
@@ -86,7 +86,7 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph, %_PyObjectStackChunk_Free.exit
   %i.c = phi ptr [ %i.a, %.lr.ph ], [ %i.l, %_PyObjectStackChunk_Free.exit ] ; 5 uses
   %i.d = getelementptr i8, ptr %i.c, i64 8
-  store i64 0, ptr %i.d, align 8, !tbaa !29
+  store i64 0, ptr %i.d, align 8, !tbaa !30
   %i.e = load ptr, ptr %i.c, align 8, !tbaa !23
   store ptr %i.e, ptr %0, align 8, !tbaa !21
   %i.f = load ptr, ptr %i.b, align 8, !tbaa !13   ; 2 uses
@@ -111,14 +111,14 @@ bb.c:                                             ; preds = %bb.b
 _PyObjectStackChunk_Free.exit:                    ; preds = %_PyFreeList_Push.exit.i.i, %bb.c
   %i.l = load ptr, ptr %0, align 8, !tbaa !21     ; 2 uses
   %.not = icmp eq ptr %i.l, null
-  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !27
+  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !28
 
 ._crit_edge:                                      ; preds = %_PyObjectStackChunk_Free.exit, %bb.a
   ret void
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define hidden void @_PyObjectStack_Merge(ptr nofree noundef captures(none) %0, ptr nofree noundef captures(none) %1) local_unnamed_addr #2 !guid !31 {
+define hidden void @_PyObjectStack_Merge(ptr nofree noundef captures(none) %0, ptr nofree noundef captures(none) %1) local_unnamed_addr #2 !guid !32 {
 bb.a:
   %i.a = load ptr, ptr %1, align 8, !tbaa !21     ; 3 uses
   %i.b = icmp eq ptr %i.a, null
@@ -133,7 +133,7 @@ bb.b:                                             ; preds = %bb.a
   %.0 = phi ptr [ %i.d, %.preheader ], [ %i.a, %bb.b ] ; 2 uses
   %i.d = load ptr, ptr %.0, align 8, !tbaa !23    ; 2 uses
   %.not12 = icmp eq ptr %i.d, null
-  br i1 %.not12, label %bb.c, label %.preheader, !llvm.loop !30
+  br i1 %.not12, label %bb.c, label %.preheader, !llvm.loop !31
 
 bb.c:                                             ; preds = %.preheader
   store ptr %i.c, ptr %.0, align 8, !tbaa !23
@@ -191,10 +191,11 @@ attributes #5 = { nounwind }
 !23 = !{!22, !19, i64 0}
 !24 = !{!"llvm.loop.mustprogress"}
 !25 = !{i64 -7632557676109136712}
-!26 = !{i64 7847744075164707645}
-!27 = distinct !{!27, !24}
-!28 = !{i64 -2540500311094837934}
-!29 = !{!22, !14, i64 8}
-!30 = distinct !{!30, !24}
-!31 = !{i64 -2258994143849064881}
+!26 = !{!8, !8, i64 0}
+!27 = !{i64 7847744075164707645}
+!28 = distinct !{!28, !24}
+!29 = !{i64 -2540500311094837934}
+!30 = !{!22, !14, i64 8}
+!31 = distinct !{!31, !24}
+!32 = !{i64 -2258994143849064881}
 end_hunk_0

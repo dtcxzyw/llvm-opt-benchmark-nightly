@@ -34,13 +34,13 @@ declare i32 @munmap(ptr noundef, i64 noundef) local_unnamed_addr #1
 define void @_ZN7rocksdb10MemMappingC2EOS0_(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr nofree noundef nonnull align 8 captures(address) dereferenceable(16) %1) unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = icmp eq ptr %1, %0
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !14
   br i1 %i.a, label %_ZN7rocksdb10MemMappingaSEOS0_.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   tail call void @_ZN7rocksdb10MemMappingD1Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %0) #5
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(16) %1, i64 16, i1 false)
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %1, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %1, i8 0, i64 16, i1 false), !tbaa !14
   br label %_ZN7rocksdb10MemMappingaSEOS0_.exit
 
 _ZN7rocksdb10MemMappingaSEOS0_.exit:              ; preds = %bb.a, %bb.b
@@ -56,7 +56,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   tail call void @_ZN7rocksdb10MemMappingD1Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %0) #5
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(16) %1, i64 16, i1 false)
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %1, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %1, i8 0, i64 16, i1 false), !tbaa !14
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -95,18 +95,18 @@ declare ptr @mmap(ptr noundef, i64 noundef, i32 noundef, i32 noundef, i32 nounde
 ; Function Attrs: mustprogress nounwind uwtable
 define void @_ZN7rocksdb10MemMapping12AllocateHugeEm(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.rocksdb::MemMapping") align 8 captures(none) initializes((0, 16)) %0, i64 noundef %1) local_unnamed_addr #0 align 2 {
 bb.a:
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !16)
-  store i64 0, ptr %0, align 8, !alias.scope !16
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !17)
+  store i64 0, ptr %0, align 8, !alias.scope !17
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %1, ptr %i.a, align 8, !tbaa !13, !alias.scope !16
+  store i64 %1, ptr %i.a, align 8, !tbaa !13, !alias.scope !17
   %i.b = icmp eq i64 %1, 0
   br i1 %i.b, label %_ZN7rocksdb10MemMapping17AllocateAnonymousEmb.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = tail call ptr @mmap(ptr noundef null, i64 noundef %1, i32 noundef 3, i32 noundef 262178, i32 noundef -1, i64 noundef 0) #5, !noalias !16 ; 2 uses
+  %i.c = tail call ptr @mmap(ptr noundef null, i64 noundef %1, i32 noundef 3, i32 noundef 262178, i32 noundef -1, i64 noundef 0) #5, !noalias !17 ; 2 uses
   %i.d = icmp eq ptr %i.c, inttoptr (i64 -1 to ptr)
   %spec.select.i = select i1 %i.d, ptr null, ptr %i.c
-  store ptr %spec.select.i, ptr %0, align 8, !tbaa !12, !alias.scope !16
+  store ptr %spec.select.i, ptr %0, align 8, !tbaa !12, !alias.scope !17
   br label %_ZN7rocksdb10MemMapping17AllocateAnonymousEmb.exit
 
 _ZN7rocksdb10MemMapping17AllocateAnonymousEmb.exit: ; preds = %bb.a, %bb.b
@@ -116,18 +116,18 @@ _ZN7rocksdb10MemMapping17AllocateAnonymousEmb.exit: ; preds = %bb.a, %bb.b
 ; Function Attrs: mustprogress nounwind uwtable
 define void @_ZN7rocksdb10MemMapping18AllocateLazyZeroedEm(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.rocksdb::MemMapping") align 8 captures(none) initializes((0, 16)) %0, i64 noundef %1) local_unnamed_addr #0 align 2 {
 bb.a:
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !19)
-  store i64 0, ptr %0, align 8, !alias.scope !19
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !20)
+  store i64 0, ptr %0, align 8, !alias.scope !20
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %1, ptr %i.a, align 8, !tbaa !13, !alias.scope !19
+  store i64 %1, ptr %i.a, align 8, !tbaa !13, !alias.scope !20
   %i.b = icmp eq i64 %1, 0
   br i1 %i.b, label %_ZN7rocksdb10MemMapping17AllocateAnonymousEmb.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = tail call ptr @mmap(ptr noundef null, i64 noundef %1, i32 noundef 3, i32 noundef 34, i32 noundef -1, i64 noundef 0) #5, !noalias !19 ; 2 uses
+  %i.c = tail call ptr @mmap(ptr noundef null, i64 noundef %1, i32 noundef 3, i32 noundef 34, i32 noundef -1, i64 noundef 0) #5, !noalias !20 ; 2 uses
   %i.d = icmp eq ptr %i.c, inttoptr (i64 -1 to ptr)
   %spec.select.i = select i1 %i.d, ptr null, ptr %i.c
-  store ptr %spec.select.i, ptr %0, align 8, !tbaa !12, !alias.scope !19
+  store ptr %spec.select.i, ptr %0, align 8, !tbaa !12, !alias.scope !20
   br label %_ZN7rocksdb10MemMapping17AllocateAnonymousEmb.exit
 
 _ZN7rocksdb10MemMapping17AllocateAnonymousEmb.exit: ; preds = %bb.a, %bb.b
@@ -165,10 +165,11 @@ attributes #5 = { nounwind }
 !11 = !{!"_ZTSN7rocksdb10MemMappingE", !9, i64 0, !10, i64 8}
 !12 = !{!11, !9, i64 0}
 !13 = !{!11, !10, i64 8}
-!14 = distinct !{!14, i1 true, !"_ZN7rocksdb10MemMapping17AllocateAnonymousEmb"}
-!15 = distinct !{!15, !14, !"_ZN7rocksdb10MemMapping17AllocateAnonymousEmb: argument 0"}
-!16 = !{!15}
-!17 = distinct !{!17, i1 true, !"_ZN7rocksdb10MemMapping17AllocateAnonymousEmb"}
-!18 = distinct !{!18, !17, !"_ZN7rocksdb10MemMapping17AllocateAnonymousEmb: argument 0"}
-!19 = !{!18}
+!14 = !{!5, !5, i64 0}
+!15 = distinct !{!15, i1 true, !"_ZN7rocksdb10MemMapping17AllocateAnonymousEmb"}
+!16 = distinct !{!16, !15, !"_ZN7rocksdb10MemMapping17AllocateAnonymousEmb: argument 0"}
+!17 = !{!16}
+!18 = distinct !{!18, i1 true, !"_ZN7rocksdb10MemMapping17AllocateAnonymousEmb"}
+!19 = distinct !{!19, !18, !"_ZN7rocksdb10MemMapping17AllocateAnonymousEmb: argument 0"}
+!20 = !{!19}
 end_hunk_0

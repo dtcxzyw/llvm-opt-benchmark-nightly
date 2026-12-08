@@ -166,7 +166,7 @@ bb.k:                                             ; preds = %bb.j
 ._crit_edge:                                      ; preds = %bb.k, %.preheader
   %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.as = getelementptr inbounds nuw i8, ptr %0, i64 136
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ar, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ar, i8 0, i64 16, i1 false), !tbaa !23
   %i.at = tail call i32 @LzmaDec_Allocate(ptr noundef nonnull %0, ptr noundef nonnull %i.as, i32 noundef 5, ptr noundef nonnull @g_Alloc) #7
   %.not36 = icmp eq i32 %i.at, 0
   br i1 %.not36, label %bb.l, label %.critedge
@@ -232,37 +232,37 @@ bb.b:                                             ; preds = %bb.a
 ._crit_edge:                                      ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 184 ; 3 uses
   %i.h = load i64, ptr %i.g, align 8, !tbaa !18
-  store i64 %i.h, ptr %i.b, align 8, !tbaa !23
+  store i64 %i.h, ptr %i.b, align 8, !tbaa !24
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 160 ; 3 uses
   %i.j = load i64, ptr %i.i, align 8, !tbaa !15   ; 3 uses
   %.not23 = icmp ne i64 %i.j, -1
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 192
-  %.pre = load i64, ptr %.phi.trans.insert, align 8, !tbaa !24 ; 2 uses
+  %.pre = load i64, ptr %.phi.trans.insert, align 8, !tbaa !25 ; 2 uses
   %i.k = icmp ugt i64 %.pre, %i.j
   %spec.select = tail call i64 @llvm.umin.i64(i64 %.pre, i64 %i.j)
   %narrow = select i1 %.not23, i1 %i.k, i1 false
   %.0 = zext i1 %narrow to i32
-  store i64 %spec.select, ptr %i.a, align 8, !tbaa !23
+  store i64 %spec.select, ptr %i.a, align 8, !tbaa !24
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 176 ; 3 uses
-  %i.m = load ptr, ptr %i.l, align 8, !tbaa !25
+  %i.m = load ptr, ptr %i.l, align 8, !tbaa !26
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 3 uses
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !17
   %i.p = call i32 @LzmaDec_DecodeToBuf(ptr noundef nonnull %0, ptr noundef %i.m, ptr noundef nonnull %i.a, ptr noundef %i.o, ptr noundef nonnull %i.b, i32 noundef %.0, ptr noundef nonnull %i.c) #7
-  %i.q = load i64, ptr %i.b, align 8, !tbaa !23   ; 2 uses
+  %i.q = load i64, ptr %i.b, align 8, !tbaa !24   ; 2 uses
   %i.r = load i64, ptr %i.g, align 8, !tbaa !18
   %i.s = sub i64 %i.r, %i.q
   store i64 %i.s, ptr %i.g, align 8, !tbaa !18
   %i.t = load ptr, ptr %i.n, align 8, !tbaa !17
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 %i.q
   store ptr %i.u, ptr %i.n, align 8, !tbaa !17
-  %i.v = load i64, ptr %i.a, align 8, !tbaa !23   ; 4 uses
+  %i.v = load i64, ptr %i.a, align 8, !tbaa !24   ; 4 uses
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 192 ; 2 uses
-  %i.x = load i64, ptr %i.w, align 8, !tbaa !24
+  %i.x = load i64, ptr %i.w, align 8, !tbaa !25
   %i.y = sub i64 %i.x, %i.v
-  store i64 %i.y, ptr %i.w, align 8, !tbaa !24
-  %i.z = load ptr, ptr %i.l, align 8, !tbaa !25
+  store i64 %i.y, ptr %i.w, align 8, !tbaa !25
+  %i.z = load ptr, ptr %i.l, align 8, !tbaa !26
   %i.aa = getelementptr inbounds nuw i8, ptr %i.z, i64 %i.v
-  store ptr %i.aa, ptr %i.l, align 8, !tbaa !25
+  store ptr %i.aa, ptr %i.l, align 8, !tbaa !26
   %i.ab = load i64, ptr %i.i, align 8, !tbaa !15  ; 3 uses
   %.not24 = icmp eq i64 %i.ab, -1
   br i1 %.not24, label %bb.d, label %bb.c
@@ -337,7 +337,8 @@ attributes #7 = { nounwind }
 !20 = !{!14, !5, i64 144}
 !21 = !{!14, !5, i64 148}
 !22 = !{!4, !4, i64 0}
-!23 = !{!12, !12, i64 0}
-!24 = !{!14, !12, i64 192}
-!25 = !{!14, !11, i64 176}
+!23 = !{!9, !9, i64 0}
+!24 = !{!12, !12, i64 0}
+!25 = !{!14, !12, i64 192}
+!26 = !{!14, !11, i64 176}
 end_hunk_0

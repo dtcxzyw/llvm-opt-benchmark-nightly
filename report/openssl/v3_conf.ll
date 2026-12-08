@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
   store ptr %4, ptr %i.e, align 8, !tbaa !68
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 40
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.f, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.f, i8 0, i64 24, i1 false), !tbaa !69
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -237,7 +237,7 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.c
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store ptr %1, ptr %i.f, align 8, !tbaa !69
+  store ptr %1, ptr %i.f, align 8, !tbaa !70
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d, %bb.b
@@ -549,5 +549,6 @@ attributes #7 = { nounwind }
 !66 = !{!25, !20, i64 8}
 !67 = !{!25, !21, i64 24}
 !68 = !{!25, !22, i64 32}
-!69 = !{!25, !24, i64 56}
+!69 = !{!13, !13, i64 0}
+!70 = !{!25, !24, i64 56}
 end_hunk_0

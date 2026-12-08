@@ -202,7 +202,7 @@ bb.a:
   store <2 x double> <double f0x3FB95E9E1B089A02, double -3.080000e-02>, ptr getelementptr inbounds nuw (i8, ptr @_ZN16OpenColorIO_v2_517ARRI_WIDE_GAMUT_4L9primariesE, i64 32), align 16, !tbaa !37
   store <2 x double> <double 3.127000e-01, double 3.290000e-01>, ptr getelementptr inbounds nuw (i8, ptr @_ZN16OpenColorIO_v2_517ARRI_WIDE_GAMUT_4L9primariesE, i64 48), align 16, !tbaa !37
   %i.j = tail call ptr @llvm.invariant.start.p0(i64 64, ptr nonnull @_ZN16OpenColorIO_v2_517ARRI_WIDE_GAMUT_4L9primariesE) ; 0 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) @_ZN16OpenColorIO_v2_531ARRI_ALEXA_LOGC_EI800_to_LINEARL6paramsE, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) @_ZN16OpenColorIO_v2_531ARRI_ALEXA_LOGC_EI800_to_LINEARL6paramsE, i8 0, i64 24, i1 false), !tbaa !38
   %i.k = invoke noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #17
           to label %__cxx_global_var_init.10.exit unwind label %bb.b ; 3 uses
 
@@ -233,11 +233,11 @@ __cxx_global_var_init.10.exit:                    ; preds = %bb.a
   %i.q = getelementptr inbounds nuw i8, ptr %i.k, i64 40 ; 2 uses
   store ptr %i.q, ptr getelementptr inbounds nuw (i8, ptr @_ZN16OpenColorIO_v2_531ARRI_ALEXA_LOGC_EI800_to_LINEARL6paramsE, i64 16), align 8, !tbaa !13
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.k, ptr noundef nonnull align 8 dereferenceable(40) @constinit, i64 40, i1 false)
-  store ptr %i.q, ptr getelementptr inbounds nuw (i8, ptr @_ZN16OpenColorIO_v2_531ARRI_ALEXA_LOGC_EI800_to_LINEARL6paramsE, i64 8), align 8, !tbaa !38
+  store ptr %i.q, ptr getelementptr inbounds nuw (i8, ptr @_ZN16OpenColorIO_v2_531ARRI_ALEXA_LOGC_EI800_to_LINEARL6paramsE, i64 8), align 8, !tbaa !39
   %i.r = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt6vectorIdSaIdEED2Ev, ptr nonnull @_ZN16OpenColorIO_v2_531ARRI_ALEXA_LOGC_EI800_to_LINEARL6paramsE, ptr nonnull @__dso_handle) #16 ; 0 uses
   tail call void @_ZN16OpenColorIO_v2_59LogOpDataC1EdRKSt6vectorIdSaIdEES5_S5_NS_18TransformDirectionE(ptr noundef nonnull align 8 dereferenceable(252) @_ZN16OpenColorIO_v2_531ARRI_ALEXA_LOGC_EI800_to_LINEARL3logE, double noundef 1.000000e+01, ptr noundef nonnull align 8 dereferenceable(24) @_ZN16OpenColorIO_v2_531ARRI_ALEXA_LOGC_EI800_to_LINEARL6paramsE, ptr noundef nonnull align 8 dereferenceable(24) @_ZN16OpenColorIO_v2_531ARRI_ALEXA_LOGC_EI800_to_LINEARL6paramsE, ptr noundef nonnull align 8 dereferenceable(24) @_ZN16OpenColorIO_v2_531ARRI_ALEXA_LOGC_EI800_to_LINEARL6paramsE, i32 noundef 1)
   %i.s = tail call i32 @__cxa_atexit(ptr nonnull @_ZN16OpenColorIO_v2_59LogOpDataD1Ev, ptr nonnull @_ZN16OpenColorIO_v2_531ARRI_ALEXA_LOGC_EI800_to_LINEARL3logE, ptr nonnull @__dso_handle) #16 ; 0 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) @_ZN16OpenColorIO_v2_520ARRI_LOGC4_to_LINEARL6paramsE, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) @_ZN16OpenColorIO_v2_520ARRI_LOGC4_to_LINEARL6paramsE, i8 0, i64 24, i1 false), !tbaa !38
   %i.t = invoke noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #17
           to label %__cxx_global_var_init.12.exit unwind label %bb.c ; 3 uses
 
@@ -253,7 +253,7 @@ __cxx_global_var_init.12.exit:                    ; preds = %__cxx_global_var_in
   %i.w = getelementptr inbounds nuw i8, ptr %i.t, i64 40 ; 2 uses
   store ptr %i.w, ptr getelementptr inbounds nuw (i8, ptr @_ZN16OpenColorIO_v2_520ARRI_LOGC4_to_LINEARL6paramsE, i64 16), align 8, !tbaa !13
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.t, ptr noundef nonnull align 8 dereferenceable(40) @constinit.13, i64 40, i1 false)
-  store ptr %i.w, ptr getelementptr inbounds nuw (i8, ptr @_ZN16OpenColorIO_v2_520ARRI_LOGC4_to_LINEARL6paramsE, i64 8), align 8, !tbaa !38
+  store ptr %i.w, ptr getelementptr inbounds nuw (i8, ptr @_ZN16OpenColorIO_v2_520ARRI_LOGC4_to_LINEARL6paramsE, i64 8), align 8, !tbaa !39
   %i.x = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt6vectorIdSaIdEED2Ev, ptr nonnull @_ZN16OpenColorIO_v2_520ARRI_LOGC4_to_LINEARL6paramsE, ptr nonnull @__dso_handle) #16 ; 0 uses
   tail call void @_ZN16OpenColorIO_v2_59LogOpDataC1EdRKSt6vectorIdSaIdEES5_S5_NS_18TransformDirectionE(ptr noundef nonnull align 8 dereferenceable(252) @_ZN16OpenColorIO_v2_520ARRI_LOGC4_to_LINEARL3logE, double noundef 2.000000e+00, ptr noundef nonnull align 8 dereferenceable(24) @_ZN16OpenColorIO_v2_520ARRI_LOGC4_to_LINEARL6paramsE, ptr noundef nonnull align 8 dereferenceable(24) @_ZN16OpenColorIO_v2_520ARRI_LOGC4_to_LINEARL6paramsE, ptr noundef nonnull align 8 dereferenceable(24) @_ZN16OpenColorIO_v2_520ARRI_LOGC4_to_LINEARL6paramsE, i32 noundef 1)
   %i.y = tail call i32 @__cxa_atexit(ptr nonnull @_ZN16OpenColorIO_v2_59LogOpDataD1Ev, ptr nonnull @_ZN16OpenColorIO_v2_520ARRI_LOGC4_to_LINEARL3logE, ptr nonnull @__dso_handle) #16 ; 0 uses
@@ -321,5 +321,6 @@ attributes #17 = { builtin allocsize(0) }
 !35 = distinct !{null, null, null, ptr @_ZNSt12__shared_ptrIN16OpenColorIO_v2_59LogOpDataELN9__gnu_cxx12_Lock_policyE2EED2Ev, null, null}
 !36 = !{!"double", !5, i64 0}
 !37 = !{!36, !36, i64 0}
-!38 = !{!11, !10, i64 8}
+!38 = !{!10, !10, i64 0}
+!39 = !{!11, !10, i64 8}
 end_hunk_0
