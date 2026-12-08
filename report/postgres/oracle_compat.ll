@@ -1,7 +1,7 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/postgres/original/oracle_compat?download=true
 inline.NumInlined: 111
 inline.NumDeleted: 13
-loop-unroll.NumRuntimeUnrolled: 1
+loop-unroll.NumCompletelyUnrolled: 1
 loop-unroll.NumUnrolled: 1
 begin_hunk_0_@translate:bb.a
   %i.cm = icmp sgt i32 %i.ay, 0
@@ -204,43 +204,55 @@ VARSIZE_ANY_EXHDR.exit.thread:                    ; preds = %bb.b, %VARSIZE_ANY_
   %i.v = and i8 %i.f, 1
   %.not.i24 = icmp eq i8 %i.v, 0
   %.v.i = select i1 %.not.i24, i64 4, i64 1
-  %i.w = getelementptr inbounds nuw i8, ptr %i.d, i64 %.v.i ; 3 uses
+  %i.w = getelementptr inbounds nuw i8, ptr %i.d, i64 %.v.i ; 5 uses
   %i.x = icmp eq i32 %i.e, 6
   br i1 %i.x, label %bb.f, label %bb.h
 
 bb.f:                                             ; preds = %VARSIZE_ANY_EXHDR.exit.thread
-  %i.y = load i8, ptr %i.w, align 1               ; 4 uses
+  %i.y = load i8, ptr %i.w, align 1               ; 5 uses
   %i.z = icmp slt i8 %i.y, 0
   br i1 %i.z, label %.epil.preheader, label %bb.h
 
 .epil.preheader:                                  ; preds = %bb.f
+  %1 = icmp samesign ugt i8 %i.y, -33             ; 2 uses
+  %2 = icmp samesign ult i8 %i.y, -16             ; 2 uses
+  %. = select i1 %1, i32 15, i32 31
+  %.sink = select i1 %2, i32 %., i32 7
   %i.aa = zext i8 %i.y to i32
-  %1 = icmp samesign ugt i8 %i.y, -17             ; 2 uses
-  %2 = icmp samesign ugt i8 %i.y, -33             ; 2 uses
-  %. = select i1 %2, i32 15, i32 31
-  %.sink = select i1 %1, i32 7, i32 %.
   %3 = and i32 %.sink, %i.aa
-  %4 = select i1 %2, i64 2, i64 1
-  %5 = select i1 %1, i64 3, i64 %4
-  br label %bb.g
+  %4 = shl nuw nsw i32 %3, 6
+  %5 = getelementptr inbounds nuw i8, ptr %i.w, i64 1
+  %6 = load i8, ptr %5, align 1
+  %7 = and i8 %6, 63
+  %8 = zext nneg i8 %7 to i32
+  %9 = or disjoint i32 %4, %8                     ; 2 uses
+  %not.32 = xor i1 %2, true
+  %10 = select i1 %not.32, i1 true, i1 %1
+  br i1 %10, label %bb.g, label %.epilog-lcssa
 
-bb.g:                                             ; preds = %bb.g, %.epil.preheader
-  %indvars.iv.epil = phi i64 [ 1, %.epil.preheader ], [ %indvars.iv.next.epil, %bb.g ] ; 2 uses
-  %.126.epil = phi i32 [ %3, %.epil.preheader ], [ %i.ag, %bb.g ]
-  %epil.iter = phi i64 [ 0, %.epil.preheader ], [ %epil.iter.next, %bb.g ]
-  %i.ab = shl i32 %.126.epil, 6
-  %i.ac = getelementptr inbounds nuw i8, ptr %i.w, i64 %indvars.iv.epil
+bb.g:                                             ; preds = %.epil.preheader
+  %i.ab = shl nuw nsw i32 %9, 6
+  %i.ac = getelementptr inbounds nuw i8, ptr %i.w, i64 2
   %i.ad = load i8, ptr %i.ac, align 1
   %i.ae = and i8 %i.ad, 63
   %i.af = zext nneg i8 %i.ae to i32
   %i.ag = or disjoint i32 %i.ab, %i.af            ; 2 uses
-  %indvars.iv.next.epil = add nuw nsw i64 %indvars.iv.epil, 1
-  %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
-  %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %5
-  br i1 %epil.iter.cmp.not, label %.epilog-lcssa, label %bb.g, !llvm.loop !22
+  %11 = and i8 %i.y, -16
+  %epil.iter.cmp.not = icmp eq i8 %11, -32
+  br i1 %epil.iter.cmp.not, label %.epilog-lcssa, label %12
 
-.epilog-lcssa:                                    ; preds = %bb.g
-  %i.ah = sext i32 %i.ag to i64
+12:                                               ; preds = %bb.g
+  %13 = shl nuw nsw i32 %i.ag, 6
+  %14 = getelementptr inbounds nuw i8, ptr %i.w, i64 3
+  %15 = load i8, ptr %14, align 1
+  %16 = and i8 %15, 63
+  %17 = zext nneg i8 %16 to i32
+  %18 = or disjoint i32 %13, %17
+  br label %.epilog-lcssa
+
+.epilog-lcssa:                                    ; preds = %12, %bb.g, %.epil.preheader
+  %.lcssa = phi i32 [ %9, %.epil.preheader ], [ %i.ag, %bb.g ], [ %18, %12 ]
+  %i.ah = sext i32 %.lcssa to i64
   br label %bb.k
 
 bb.h:                                             ; preds = %bb.f, %VARSIZE_ANY_EXHDR.exit.thread
@@ -519,7 +531,7 @@ bb.i:                                             ; preds = %.lr.ph, %bb.k
   %i.ar = getelementptr inbounds i8, ptr %.022, i64 %i.aq
   %i.as = load volatile i32, ptr @InterruptPending, align 4
   %.not = icmp eq i32 %i.as, 0
-  br i1 %.not, label %bb.k, label %bb.j, !prof !25
+  br i1 %.not, label %bb.k, label %bb.j, !prof !23
 
 bb.j:                                             ; preds = %bb.i
   tail call void @ProcessInterrupts() #6
@@ -528,7 +540,7 @@ bb.j:                                             ; preds = %bb.i
 bb.k:                                             ; preds = %bb.i, %bb.j
   %i.at = add nuw nsw i32 %.01721, 1              ; 2 uses
   %exitcond.not = icmp eq i32 %i.at, %i.g
-  br i1 %exitcond.not, label %._crit_edge, label %bb.i, !llvm.loop !24
+  br i1 %exitcond.not, label %._crit_edge, label %bb.i, !llvm.loop !22
 
 ._crit_edge:                                      ; preds = %bb.k, %bb.h
   %i.au = ptrtoint ptr %i.aj to i64
@@ -588,8 +600,6 @@ attributes #7 = { cold nounwind }
 !19 = distinct !{!19, !6}
 !20 = distinct !{!20, !6}
 !21 = distinct !{!21, !6}
-!22 = distinct !{!22, !23}
-!23 = !{!"llvm.loop.unroll.disable"}
-!24 = distinct !{!24, !6}
-!25 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!22 = distinct !{!22, !6}
+!23 = !{!"branch_weights", !"expected", i32 2000, i32 1}
 end_hunk_0

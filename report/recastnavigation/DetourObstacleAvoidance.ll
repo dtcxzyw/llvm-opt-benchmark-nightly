@@ -1,9 +1,9 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/recastnavigation/original/DetourObstacleAvoidance?download=true
 inline.NumInlined: 71
 inline.NumDeleted: 21
-loop-unroll.NumCompletelyUnrolled: 2
+loop-unroll.NumCompletelyUnrolled: 3
 loop-unroll.NumRuntimeUnrolled: 5
-loop-unroll.NumUnrolled: 7
+loop-unroll.NumUnrolled: 8
 begin_hunk_0_@_ZN24dtObstacleAvoidanceQuery13processSampleEPKffS1_fS1_S1_fP28dtObstacleAvoidanceDebugData:bb.a
   %i.fx = extractelement <2 x float> %i.fu, i64 1
   %i.fy = fmul float %i.ai, %i.fx                 ; 2 uses
@@ -205,7 +205,7 @@ declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr no
 ; Function Attrs: nounwind uwtable
 define noundef i32 @_ZN24dtObstacleAvoidanceQuery22sampleVelocityAdaptiveEPKfffS1_S1_PfPK25dtObstacleAvoidanceParamsP28dtObstacleAvoidanceDebugData(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(76) %0, ptr noundef %1, float noundef %2, float noundef %3, ptr nofree noundef readonly captures(none) %4, ptr nofree noundef readonly captures(none) %5, ptr nofree noundef writeonly captures(none) initializes((0, 12)) %6, ptr nofree noundef readonly captures(none) %7, ptr nofree noundef captures(address_is_null) %8) local_unnamed_addr #0 align 2 {
 bb.a:
-  %i.a = alloca [258 x float], align 16           ; 42 uses
+  %i.a = alloca [258 x float], align 16           ; 37 uses
   %i.b = alloca [3 x float], align 4              ; 6 uses
   tail call void @_ZN24dtObstacleAvoidanceQuery7prepareEPKfS1_(ptr noundef nonnull align 8 dereferenceable(76) %0, ptr noundef %1, ptr noundef %5)
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %0, ptr noundef nonnull align 4 dereferenceable(28) %7, i64 28, i1 false)
@@ -249,14 +249,14 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.y = zext nneg i8 %narrow to i32              ; 2 uses
   %i.z = icmp eq i8 %i.s, 0
   %i.aa = tail call i8 @llvm.umin.i8(i8 %i.s, i8 4)
-  %narrow119 = select i1 %i.z, i8 1, i8 %i.aa     ; 13 uses
-  %i.ab = zext nneg i8 %narrow119 to i32          ; 14 uses
+  %narrow119 = select i1 %i.z, i8 1, i8 %i.aa     ; 15 uses
+  %i.ab = zext nneg i8 %narrow119 to i32          ; 9 uses
   %i.ac = uitofp nneg i8 %narrow to float
   %i.ad = fdiv nnan float 1.000000e+00, %i.ac
   %i.ae = fmul nnan float %i.ad, f0x40490FDB
   %i.af = fmul nnan float %i.ae, 2.000000e+00     ; 3 uses
-  %i.ag = tail call float @cosf(float noundef %i.af) #10 ; 20 uses
-  %i.ah = tail call float @sinf(float noundef %i.af) #10 ; 12 uses
+  %i.ag = tail call float @cosf(float noundef %i.af) #10 ; 32 uses
+  %i.ah = tail call float @sinf(float noundef %i.af) #10 ; 21 uses
   %i.ai = load float, ptr %5, align 4, !tbaa !25  ; 5 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.ak = load float, ptr %i.aj, align 4, !tbaa !25 ; 5 uses
@@ -273,57 +273,123 @@ bb.d:                                             ; preds = %bb.c
   br label %_Z13dtNormalize2DPf.exit
 
 _Z13dtNormalize2DPf.exit:                         ; preds = %bb.c, %bb.d
-  %.sroa.0.0 = phi float [ %i.ai, %bb.c ], [ %i.ap, %bb.d ] ; 11 uses
-  %.sroa.8.0 = phi float [ %i.ak, %bb.c ], [ %i.aq, %bb.d ] ; 11 uses
+  %.sroa.0.0 = phi float [ %i.ai, %bb.c ], [ %i.ap, %bb.d ] ; 8 uses
+  %.sroa.8.0 = phi float [ %i.ak, %bb.c ], [ %i.aq, %bb.d ] ; 8 uses
   %i.ar = fmul nnan float %i.af, 5.000000e-01     ; 2 uses
   %i.as = tail call float @cosf(float noundef %i.ar) #10 ; 2 uses
   %i.at = tail call float @sinf(float noundef %i.ar) #10 ; 2 uses
   %i.au = fneg float %i.at
   %i.av = fmul float %.sroa.8.0, %i.au
-  %i.aw = tail call float @llvm.fmuladd.f32(float %.sroa.0.0, float %i.as, float %i.av) ; 7 uses
+  %i.aw = tail call float @llvm.fmuladd.f32(float %.sroa.0.0, float %i.as, float %i.av) ; 6 uses
   %i.ax = fmul float %.sroa.8.0, %i.as
-  %i.ay = tail call float @llvm.fmuladd.f32(float %.sroa.0.0, float %i.at, float %i.ax) ; 7 uses
+  %i.ay = tail call float @llvm.fmuladd.f32(float %.sroa.0.0, float %i.at, float %i.ax) ; 6 uses
   store <2 x float> zeroinitializer, ptr %i.a, align 16, !tbaa !25
   %.not157 = icmp eq i8 %narrow119, 0
   br i1 %.not157, label %._crit_edge128, label %.lr.ph127
 
 .lr.ph127:                                        ; preds = %_Z13dtNormalize2DPf.exit
-  %i.az = uitofp nneg i8 %narrow119 to float      ; 15 uses
-  %i.ba = add nsw i32 %i.y, -1
+  %i.az = uitofp nneg i8 %narrow119 to float      ; 12 uses
+  %i.ba = add nsw i32 %i.y, -1                    ; 4 uses
   %i.bb = icmp samesign ugt i8 %narrow, 2
-  %i.bc = fneg float %i.ah                        ; 9 uses
+  %i.bc = fneg float %i.ah                        ; 12 uses
   %i.bd = and i32 %i.y, 1
-  %i.be = icmp eq i32 %i.bd, 0                    ; 2 uses
-  br i1 %i.bb, label %.lr.ph.us.a, label %.lr.ph127.split.a
+  %i.be = icmp eq i32 %i.bd, 0                    ; 5 uses
+  br i1 %i.bb, label %.lr.ph.us, label %.lr.ph127.split
 
-.lr.ph.us.a:                                      ; preds = %.lr.ph127, %bb.g
-  %.0109126.us = phi i32 [ %i.cu, %bb.g ], [ 0, %.lr.ph127 ] ; 3 uses
-  %.0110125.us = phi i32 [ %.2112.us.a, %bb.g ], [ 1, %.lr.ph127 ] ; 2 uses
-  %9 = sub nuw nsw i32 %i.ab, %.0109126.us
-  %10 = uitofp nneg i32 %9 to float
-  %11 = fdiv float %10, %i.az                     ; 2 uses
-  %12 = trunc i32 %.0109126.us to i1              ; 2 uses
-  %.sroa.speculated198 = select i1 %12, float %i.aw, float %.sroa.0.0
-  %i.bf = fmul float %11, %.sroa.speculated198    ; 2 uses
-  %13 = shl nsw i32 %.0110125.us, 1
-  %14 = sext i32 %13 to i64
-  %15 = getelementptr inbounds [4 x i8], ptr %i.a, i64 %14 ; 4 uses
-  store float %i.bf, ptr %15, align 8, !tbaa !25
-  %.sroa.speculated189 = select i1 %12, float %i.ay, float %.sroa.8.0
-  %i.bg = fmul float %11, %.sroa.speculated189    ; 2 uses
-  %i.bh = getelementptr i8, ptr %15, i64 4
-  store float %i.bg, ptr %i.bh, align 4, !tbaa !25
-  %i.bi = add i32 %.0110125.us, 1
-  %16 = sext i32 %i.bi to i64
+.lr.ph.us:                                        ; preds = %.lr.ph127
+  %9 = uitofp nneg i8 %narrow119 to float
+  %10 = fdiv float %9, %i.az                      ; 2 uses
+  %11 = fmul float %10, %.sroa.0.0                ; 2 uses
+  %12 = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 3 uses
+  store float %11, ptr %12, align 8, !tbaa !25
+  %13 = fmul float %10, %.sroa.8.0                ; 2 uses
+  %14 = getelementptr inbounds nuw i8, ptr %i.a, i64 12
+  store float %13, ptr %14, align 4, !tbaa !25
+  br label %.lr.ph.us.a
+
+.lr.ph.us.a:                                      ; preds = %.lr.ph.us, %.lr.ph.us.a
+  %15 = phi float [ %13, %.lr.ph.us ], [ %24, %.lr.ph.us.a ]
+  %16 = phi float [ %11, %.lr.ph.us ], [ %19, %.lr.ph.us.a ]
+  %indvars.iv171 = phi i64 [ 2, %.lr.ph.us ], [ %indvars.iv.next172, %.lr.ph.us.a ] ; 3 uses
+  %.0109126.us = phi i32 [ 1, %.lr.ph.us ], [ %i.bi, %.lr.ph.us.a ]
+  %.0107122.us = phi ptr [ %12, %.lr.ph.us ], [ %31, %.lr.ph.us.a ] ; 3 uses
+  %.0108121.us = phi ptr [ %12, %.lr.ph.us ], [ %20, %.lr.ph.us.a ] ; 2 uses
+  %17 = getelementptr inbounds nuw i8, ptr %.0108121.us, i64 4
+  %18 = fmul float %i.ah, %15
+  %19 = tail call float @llvm.fmuladd.f32(float %16, float %i.ag, float %18) ; 2 uses
+  %.idx206 = shl nsw i64 %indvars.iv171, 3
+  %20 = getelementptr inbounds nuw i8, ptr %i.a, i64 %.idx206 ; 5 uses
+  store float %19, ptr %20, align 16, !tbaa !25
+  %21 = load float, ptr %.0108121.us, align 4, !tbaa !25
+  %22 = fneg float %21
+  %23 = load float, ptr %17, align 4, !tbaa !25
+  %i.bf = fmul float %i.ag, %23
+  %24 = tail call float @llvm.fmuladd.f32(float %22, float %i.ah, float %i.bf) ; 2 uses
+  %25 = getelementptr i8, ptr %20, i64 4
+  store float %24, ptr %25, align 4, !tbaa !25
+  %26 = load float, ptr %.0107122.us, align 4, !tbaa !25
+  %27 = getelementptr inbounds nuw i8, ptr %.0107122.us, i64 4 ; 2 uses
+  %28 = load float, ptr %27, align 4, !tbaa !25
+  %29 = fmul float %28, %i.bc
+  %30 = tail call float @llvm.fmuladd.f32(float %26, float %i.ag, float %29) ; 2 uses
+  %31 = getelementptr i8, ptr %20, i64 8          ; 3 uses
+  store float %30, ptr %31, align 8, !tbaa !25
+  %32 = load float, ptr %.0107122.us, align 4, !tbaa !25
+  %33 = load float, ptr %27, align 4, !tbaa !25
+  %i.bg = fmul float %i.ag, %33
+  %34 = tail call float @llvm.fmuladd.f32(float %32, float %i.ah, float %i.bg) ; 3 uses
+  %i.bh = getelementptr i8, ptr %20, i64 12
+  store float %34, ptr %i.bh, align 4, !tbaa !25
+  %indvars.iv.next172 = add nuw nsw i64 %indvars.iv171, 2 ; 2 uses
+  %i.bi = add nuw nsw i32 %.0109126.us, 2         ; 2 uses
+  %35 = icmp slt i32 %i.bi, %i.ba
+  br i1 %35, label %.lr.ph.us.a, label %._crit_edge.us
+
+36:                                               ; preds = %._crit_edge.us
+  %37 = trunc nsw i64 %indvars.iv171 to i32
+  %38 = fmul float %34, %i.bc
+  %39 = tail call float @llvm.fmuladd.f32(float %30, float %i.ag, float %38)
+  %40 = shl nsw i32 %158, 1
+  %41 = sext i32 %40 to i64
+  %42 = getelementptr [4 x i8], ptr %i.a, i64 %41 ; 2 uses
+  %43 = getelementptr i8, ptr %42, i64 8
+  store float %39, ptr %43, align 8, !tbaa !25
+  %44 = load float, ptr %31, align 4, !tbaa !25
+  %45 = fmul float %i.ag, %34
+  %46 = tail call float @llvm.fmuladd.f32(float %44, float %i.ah, float %45)
+  %47 = getelementptr i8, ptr %42, i64 12
+  store float %46, ptr %47, align 4, !tbaa !25
+  %48 = add nsw i32 %37, 3
+  br label %49
+
+49:                                               ; preds = %36, %._crit_edge.us
+  %.2112.us = phi i32 [ %48, %36 ], [ %158, %._crit_edge.us ] ; 3 uses
+  %exitcond174.not = icmp eq i8 %narrow119, 1
+  br i1 %exitcond174.not, label %._crit_edge128, label %.lr.ph.us.1
+
+.lr.ph.us.1:                                      ; preds = %49
+  %50 = add nsw i32 %i.ab, -1
+  %51 = uitofp nneg i32 %50 to float
+  %52 = fdiv float %51, %i.az                     ; 2 uses
+  %53 = fmul float %52, %i.aw                     ; 2 uses
+  %54 = shl nsw i32 %.2112.us, 1
+  %55 = sext i32 %54 to i64
+  %56 = getelementptr inbounds [4 x i8], ptr %i.a, i64 %55 ; 4 uses
+  store float %53, ptr %56, align 8, !tbaa !25
+  %57 = fmul float %52, %i.ay                     ; 2 uses
+  %58 = getelementptr i8, ptr %56, i64 4
+  store float %57, ptr %58, align 4, !tbaa !25
+  %59 = add i32 %.2112.us, 1
+  %60 = sext i32 %59 to i64
   br label %bb.e
 
-bb.e:                                             ; preds = %.lr.ph.us.a, %bb.e
-  %i.bj = phi float [ %i.bg, %.lr.ph.us.a ], [ %i.bt, %bb.e ]
-  %i.bk = phi float [ %i.bf, %.lr.ph.us.a ], [ %i.bn, %bb.e ]
-  %indvars.iv171.a = phi i64 [ %16, %.lr.ph.us.a ], [ %indvars.iv.next172.a, %bb.e ] ; 3 uses
-  %.0106123.us = phi i32 [ 1, %.lr.ph.us.a ], [ %i.cg, %bb.e ]
-  %.0107122.us.a = phi ptr [ %15, %.lr.ph.us.a ], [ %i.ca, %bb.e ] ; 3 uses
-  %.0108121.us.a = phi ptr [ %15, %.lr.ph.us.a ], [ %i.bo, %bb.e ] ; 2 uses
+bb.e:                                             ; preds = %bb.e, %.lr.ph.us.1
+  %i.bj = phi float [ %57, %.lr.ph.us.1 ], [ %i.bt, %bb.e ]
+  %i.bk = phi float [ %53, %.lr.ph.us.1 ], [ %i.bn, %bb.e ]
+  %indvars.iv171.a = phi i64 [ %60, %.lr.ph.us.1 ], [ %indvars.iv.next172.a, %bb.e ] ; 3 uses
+  %.0106123.us = phi i32 [ 1, %.lr.ph.us.1 ], [ %i.cg, %bb.e ]
+  %.0107122.us.a = phi ptr [ %56, %.lr.ph.us.1 ], [ %i.ca, %bb.e ] ; 3 uses
+  %.0108121.us.a = phi ptr [ %56, %.lr.ph.us.1 ], [ %i.bo, %bb.e ] ; 2 uses
   %i.bl = getelementptr inbounds nuw i8, ptr %.0108121.us.a, i64 4
   %i.bm = fmul float %i.ah, %i.bj
   %i.bn = tail call float @llvm.fmuladd.f32(float %i.bk, float %i.ag, float %i.bm) ; 2 uses
@@ -353,13 +419,17 @@ bb.e:                                             ; preds = %.lr.ph.us.a, %bb.e
   %indvars.iv.next172.a = add nsw i64 %indvars.iv171.a, 2 ; 2 uses
   %i.cg = add nuw nsw i32 %.0106123.us, 2         ; 2 uses
   %i.ch = icmp slt i32 %i.cg, %i.ba
-  br i1 %i.ch, label %bb.e, label %._crit_edge.us.a
+  br i1 %i.ch, label %bb.e, label %._crit_edge.us.1
 
-bb.f:                                             ; preds = %._crit_edge.us.a
+._crit_edge.us.1:                                 ; preds = %bb.e
+  %61 = trunc nsw i64 %indvars.iv.next172.a to i32 ; 2 uses
+  br i1 %i.be, label %bb.f, label %62
+
+bb.f:                                             ; preds = %._crit_edge.us.1
   %i.ci = trunc nsw i64 %indvars.iv171.a to i32
   %i.cj = fmul float %i.ce, %i.bc
   %i.ck = tail call float @llvm.fmuladd.f32(float %i.bz, float %i.ag, float %i.cj)
-  %i.cl = shl nsw i32 %i.cv, 1
+  %i.cl = shl nsw i32 %61, 1
   %i.cm = sext i32 %i.cl to i64
   %i.cn = getelementptr [4 x i8], ptr %i.a, i64 %i.cm ; 2 uses
   %i.co = getelementptr i8, ptr %i.cn, i64 8
@@ -370,55 +440,184 @@ bb.f:                                             ; preds = %._crit_edge.us.a
   %i.cs = getelementptr i8, ptr %i.cn, i64 12
   store float %i.cr, ptr %i.cs, align 4, !tbaa !25
   %i.ct = add nsw i32 %i.ci, 3
+  br label %62
+
+62:                                               ; preds = %bb.f, %._crit_edge.us.1
+  %.2112.us.1 = phi i32 [ %i.ct, %bb.f ], [ %61, %._crit_edge.us.1 ] ; 3 uses
+  %exitcond174.not.1 = icmp eq i8 %narrow119, 2
+  br i1 %exitcond174.not.1, label %._crit_edge128, label %.lr.ph.us.2
+
+.lr.ph.us.2:                                      ; preds = %62
+  %63 = add nsw i32 %i.ab, -2
+  %64 = uitofp nneg i32 %63 to float
+  %65 = fdiv float %64, %i.az                     ; 2 uses
+  %66 = fmul float %65, %.sroa.0.0                ; 2 uses
+  %67 = shl nsw i32 %.2112.us.1, 1
+  %68 = sext i32 %67 to i64
+  %69 = getelementptr inbounds [4 x i8], ptr %i.a, i64 %68 ; 4 uses
+  store float %66, ptr %69, align 8, !tbaa !25
+  %70 = fmul float %65, %.sroa.8.0                ; 2 uses
+  %71 = getelementptr i8, ptr %69, i64 4
+  store float %70, ptr %71, align 4, !tbaa !25
+  %72 = add i32 %.2112.us.1, 1
+  %73 = sext i32 %72 to i64
   br label %bb.g
 
-bb.g:                                             ; preds = %bb.f, %._crit_edge.us.a
-  %.2112.us.a = phi i32 [ %i.ct, %bb.f ], [ %i.cv, %._crit_edge.us.a ] ; 2 uses
-  %i.cu = add nuw nsw i32 %.0109126.us, 1         ; 2 uses
-  %exitcond174.not = icmp eq i32 %i.cu, %i.ab
-  br i1 %exitcond174.not, label %._crit_edge128, label %.lr.ph.us.a
+bb.g:                                             ; preds = %bb.g, %.lr.ph.us.2
+  %74 = phi float [ %70, %.lr.ph.us.2 ], [ %84, %bb.g ]
+  %75 = phi float [ %66, %.lr.ph.us.2 ], [ %78, %bb.g ]
+  %indvars.iv171.2 = phi i64 [ %73, %.lr.ph.us.2 ], [ %indvars.iv.next172.2, %bb.g ] ; 3 uses
+  %.2112.us.a = phi i32 [ 1, %.lr.ph.us.2 ], [ %i.cu, %bb.g ]
+  %.0107122.us.2 = phi ptr [ %69, %.lr.ph.us.2 ], [ %91, %bb.g ] ; 3 uses
+  %.0108121.us.2 = phi ptr [ %69, %.lr.ph.us.2 ], [ %79, %bb.g ] ; 2 uses
+  %76 = getelementptr inbounds nuw i8, ptr %.0108121.us.2, i64 4
+  %77 = fmul float %i.ah, %74
+  %78 = tail call float @llvm.fmuladd.f32(float %75, float %i.ag, float %77) ; 2 uses
+  %.idx206.2 = shl nsw i64 %indvars.iv171.2, 3
+  %79 = getelementptr inbounds i8, ptr %i.a, i64 %.idx206.2 ; 5 uses
+  store float %78, ptr %79, align 8, !tbaa !25
+  %80 = load float, ptr %.0108121.us.2, align 4, !tbaa !25
+  %81 = fneg float %80
+  %82 = load float, ptr %76, align 4, !tbaa !25
+  %83 = fmul float %i.ag, %82
+  %84 = tail call float @llvm.fmuladd.f32(float %81, float %i.ah, float %83) ; 2 uses
+  %85 = getelementptr i8, ptr %79, i64 4
+  store float %84, ptr %85, align 4, !tbaa !25
+  %86 = load float, ptr %.0107122.us.2, align 4, !tbaa !25
+  %87 = getelementptr inbounds nuw i8, ptr %.0107122.us.2, i64 4 ; 2 uses
+  %88 = load float, ptr %87, align 4, !tbaa !25
+  %89 = fmul float %88, %i.bc
+  %90 = tail call float @llvm.fmuladd.f32(float %86, float %i.ag, float %89) ; 2 uses
+  %91 = getelementptr i8, ptr %79, i64 8          ; 3 uses
+  store float %90, ptr %91, align 8, !tbaa !25
+  %92 = load float, ptr %.0107122.us.2, align 4, !tbaa !25
+  %93 = load float, ptr %87, align 4, !tbaa !25
+  %94 = fmul float %i.ag, %93
+  %95 = tail call float @llvm.fmuladd.f32(float %92, float %i.ah, float %94) ; 3 uses
+  %96 = getelementptr i8, ptr %79, i64 12
+  store float %95, ptr %96, align 4, !tbaa !25
+  %indvars.iv.next172.2 = add nsw i64 %indvars.iv171.2, 2 ; 2 uses
+  %i.cu = add nuw nsw i32 %.2112.us.a, 2          ; 2 uses
+  %97 = icmp slt i32 %i.cu, %i.ba
+  br i1 %97, label %bb.g, label %._crit_edge.us.a
 
-._crit_edge.us.a:                                 ; preds = %bb.e
-  %i.cv = trunc nsw i64 %indvars.iv.next172.a to i32 ; 2 uses
-  br i1 %i.be, label %bb.f, label %bb.g
+._crit_edge.us.a:                                 ; preds = %bb.g
+  %i.cv = trunc nsw i64 %indvars.iv.next172.2 to i32 ; 2 uses
+  br i1 %i.be, label %98, label %.lr.ph127.split.a
 
-.lr.ph127.split.a:                                ; preds = %.lr.ph127
-  br i1 %i.be, label %.lr.ph127.split.split.us.a, label %.lr.ph127.split.split
+98:                                               ; preds = %._crit_edge.us.a
+  %99 = trunc nsw i64 %indvars.iv171.2 to i32
+  %100 = fmul float %95, %i.bc
+  %101 = tail call float @llvm.fmuladd.f32(float %90, float %i.ag, float %100)
+  %102 = shl nsw i32 %i.cv, 1
+  %103 = sext i32 %102 to i64
+  %104 = getelementptr [4 x i8], ptr %i.a, i64 %103 ; 2 uses
+  %105 = getelementptr i8, ptr %104, i64 8
+  store float %101, ptr %105, align 8, !tbaa !25
+  %106 = load float, ptr %91, align 4, !tbaa !25
+  %107 = fmul float %i.ag, %95
+  %108 = tail call float @llvm.fmuladd.f32(float %106, float %i.ah, float %107)
+  %109 = getelementptr i8, ptr %104, i64 12
+  store float %108, ptr %109, align 4, !tbaa !25
+  %110 = add nsw i32 %99, 3
+  br label %.lr.ph127.split.a
 
-.lr.ph127.split.split.us.a:                       ; preds = %.lr.ph127.split.a
-  %17 = uitofp nneg i8 %narrow119 to float
-  %18 = fdiv float %17, %i.az                     ; 2 uses
-  %19 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %20 = getelementptr inbounds nuw i8, ptr %i.a, i64 12
-  %i.cw = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  %i.cx = fmul float %18, %.sroa.0.0              ; 2 uses
-  store float %i.cx, ptr %19, align 8, !tbaa !25
-  %i.cy = fmul float %18, %.sroa.8.0              ; 2 uses
-  store float %i.cy, ptr %20, align 4, !tbaa !25
-  %21 = insertelement <2 x float> poison, float %i.cy, i64 0
-  %22 = shufflevector <2 x float> %21, <2 x float> poison, <2 x i32> zeroinitializer
-  %23 = insertelement <2 x float> poison, float %i.bc, i64 0
-  %24 = insertelement <2 x float> %23, float %i.ag, i64 1
-  %25 = fmul <2 x float> %22, %24
-  %26 = insertelement <2 x float> poison, float %i.cx, i64 0
-  %27 = shufflevector <2 x float> %26, <2 x float> poison, <2 x i32> zeroinitializer
-  %28 = insertelement <2 x float> poison, float %i.ag, i64 0
-  %29 = insertelement <2 x float> %28, float %i.ah, i64 1
-  %30 = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %27, <2 x float> %29, <2 x float> %25)
-  store <2 x float> %30, ptr %i.cw, align 8, !tbaa !25
-  %exitcond170.not = icmp eq i8 %narrow119, 1
-  br i1 %exitcond170.not, label %._crit_edge128, label %.lr.ph127.split.split.us.1.a
+.lr.ph127.split.a:                                ; preds = %98, %._crit_edge.us.a
+  %.2112.us.2 = phi i32 [ %110, %98 ], [ %i.cv, %._crit_edge.us.a ] ; 3 uses
+  %exitcond174.not.2 = icmp eq i8 %narrow119, 3
+  br i1 %exitcond174.not.2, label %._crit_edge128, label %.lr.ph.us.3
 
-.lr.ph127.split.split.us.1.a:                     ; preds = %.lr.ph127.split.split.us.a
-  %31 = add nsw i32 %i.ab, -1
-  %i.cz = uitofp nneg i32 %31 to float
+.lr.ph.us.3:                                      ; preds = %.lr.ph127.split.a
+  %111 = add nsw i32 %i.ab, -3
+  %112 = uitofp nneg i32 %111 to float
+  %113 = fdiv float %112, %i.az                   ; 2 uses
+  %114 = fmul float %113, %i.aw                   ; 2 uses
+  %115 = shl nsw i32 %.2112.us.2, 1
+  %116 = sext i32 %115 to i64
+  %117 = getelementptr inbounds [4 x i8], ptr %i.a, i64 %116 ; 4 uses
+  store float %114, ptr %117, align 8, !tbaa !25
+  %118 = fmul float %113, %i.ay                   ; 2 uses
+  %119 = getelementptr i8, ptr %117, i64 4
+  store float %118, ptr %119, align 4, !tbaa !25
+  %120 = add i32 %.2112.us.2, 1
+  %121 = sext i32 %120 to i64
+  br label %.lr.ph127.split.split.us.a
+
+.lr.ph127.split.split.us.a:                       ; preds = %.lr.ph127.split.split.us.a, %.lr.ph.us.3
+  %122 = phi float [ %118, %.lr.ph.us.3 ], [ %129, %.lr.ph127.split.split.us.a ]
+  %123 = phi float [ %114, %.lr.ph.us.3 ], [ %124, %.lr.ph127.split.split.us.a ]
+  %indvars.iv171.3 = phi i64 [ %121, %.lr.ph.us.3 ], [ %indvars.iv.next172.3, %.lr.ph127.split.split.us.a ] ; 3 uses
+  %.0106123.us.3 = phi i32 [ 1, %.lr.ph.us.3 ], [ %142, %.lr.ph127.split.split.us.a ]
+  %.0107122.us.3 = phi ptr [ %117, %.lr.ph.us.3 ], [ %136, %.lr.ph127.split.split.us.a ] ; 3 uses
+  %.0108121.us.3 = phi ptr [ %117, %.lr.ph.us.3 ], [ %125, %.lr.ph127.split.split.us.a ] ; 2 uses
+  %i.cw = getelementptr inbounds nuw i8, ptr %.0108121.us.3, i64 4
+  %i.cx = fmul float %i.ah, %122
+  %124 = tail call float @llvm.fmuladd.f32(float %123, float %i.ag, float %i.cx) ; 2 uses
+  %.idx206.3 = shl nsw i64 %indvars.iv171.3, 3
+  %125 = getelementptr inbounds i8, ptr %i.a, i64 %.idx206.3 ; 5 uses
+  store float %124, ptr %125, align 8, !tbaa !25
+  %126 = load float, ptr %.0108121.us.3, align 4, !tbaa !25
+  %127 = fneg float %126
+  %128 = load float, ptr %i.cw, align 4, !tbaa !25
+  %i.cy = fmul float %i.ag, %128
+  %129 = tail call float @llvm.fmuladd.f32(float %127, float %i.ah, float %i.cy) ; 2 uses
+  %130 = getelementptr i8, ptr %125, i64 4
+  store float %129, ptr %130, align 4, !tbaa !25
+  %131 = load float, ptr %.0107122.us.3, align 4, !tbaa !25
+  %132 = getelementptr inbounds nuw i8, ptr %.0107122.us.3, i64 4 ; 2 uses
+  %133 = load float, ptr %132, align 4, !tbaa !25
+  %134 = fmul float %133, %i.bc
+  %135 = tail call float @llvm.fmuladd.f32(float %131, float %i.ag, float %134) ; 2 uses
+  %136 = getelementptr i8, ptr %125, i64 8        ; 3 uses
+  store float %135, ptr %136, align 8, !tbaa !25
+  %137 = load float, ptr %.0107122.us.3, align 4, !tbaa !25
+  %138 = load float, ptr %132, align 4, !tbaa !25
+  %139 = fmul float %i.ag, %138
+  %140 = tail call float @llvm.fmuladd.f32(float %137, float %i.ah, float %139) ; 3 uses
+  %141 = getelementptr i8, ptr %125, i64 12
+  store float %140, ptr %141, align 4, !tbaa !25
+  %indvars.iv.next172.3 = add nsw i64 %indvars.iv171.3, 2 ; 2 uses
+  %142 = add nuw nsw i32 %.0106123.us.3, 2        ; 2 uses
+  %143 = icmp slt i32 %142, %i.ba
+  br i1 %143, label %.lr.ph127.split.split.us.a, label %._crit_edge.us.3
+
+._crit_edge.us.3:                                 ; preds = %.lr.ph127.split.split.us.a
+  %144 = trunc nsw i64 %indvars.iv.next172.3 to i32 ; 2 uses
+  br i1 %i.be, label %145, label %._crit_edge128
+
+145:                                              ; preds = %._crit_edge.us.3
+  %146 = trunc nsw i64 %indvars.iv171.3 to i32
+  %147 = fmul float %140, %i.bc
+  %148 = tail call float @llvm.fmuladd.f32(float %135, float %i.ag, float %147)
+  %149 = shl nsw i32 %144, 1
+  %150 = sext i32 %149 to i64
+  %151 = getelementptr [4 x i8], ptr %i.a, i64 %150 ; 2 uses
+  %152 = getelementptr i8, ptr %151, i64 8
+  store float %148, ptr %152, align 8, !tbaa !25
+  %153 = load float, ptr %136, align 4, !tbaa !25
+  %154 = fmul float %i.ag, %140
+  %155 = tail call float @llvm.fmuladd.f32(float %153, float %i.ah, float %154)
+  %156 = getelementptr i8, ptr %151, i64 12
+  store float %155, ptr %156, align 4, !tbaa !25
+  %157 = add nsw i32 %146, 3
+  br label %._crit_edge128
+
+._crit_edge.us:                                   ; preds = %.lr.ph.us.a
+  %158 = trunc nsw i64 %indvars.iv.next172 to i32 ; 2 uses
+  br i1 %i.be, label %36, label %49
+
+.lr.ph127.split:                                  ; preds = %.lr.ph127
+  br i1 %i.be, label %.lr.ph127.split.split.us.1.a, label %.lr.ph127.split.split.1.a
+
+.lr.ph127.split.split.us.1.a:                     ; preds = %.lr.ph127.split
+  %i.cz = uitofp nneg i8 %narrow119 to float
   %i.da = fdiv float %i.cz, %i.az                 ; 2 uses
-  %i.db = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  %i.dc = getelementptr inbounds nuw i8, ptr %i.a, i64 28
-  %i.dd = getelementptr inbounds nuw i8, ptr %i.a, i64 40
-  %i.de = fmul float %i.da, %i.aw                 ; 2 uses
+  %i.db = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  %i.dc = getelementptr inbounds nuw i8, ptr %i.a, i64 12
+  %i.dd = getelementptr inbounds nuw i8, ptr %i.a, i64 24
+  %i.de = fmul float %i.da, %.sroa.0.0            ; 2 uses
   store float %i.de, ptr %i.db, align 8, !tbaa !25
-  %i.df = fmul float %i.da, %i.ay                 ; 2 uses
+  %i.df = fmul float %i.da, %.sroa.8.0            ; 2 uses
   store float %i.df, ptr %i.dc, align 4, !tbaa !25
   %i.dg = insertelement <2 x float> poison, float %i.df, i64 0
   %i.dh = shufflevector <2 x float> %i.dg, <2 x float> poison, <2 x i32> zeroinitializer
@@ -431,19 +630,19 @@ bb.g:                                             ; preds = %bb.f, %._crit_edge.
   %i.do = insertelement <2 x float> %i.dn, float %i.ah, i64 1
   %i.dp = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.dm, <2 x float> %i.do, <2 x float> %i.dk)
   store <2 x float> %i.dp, ptr %i.dd, align 8, !tbaa !25
-  %exitcond170.not.1.a = icmp eq i8 %narrow119, 2
+  %exitcond170.not.1.a = icmp eq i8 %narrow119, 1
   br i1 %exitcond170.not.1.a, label %._crit_edge128, label %.lr.ph127.split.split.us.2.a
 
 .lr.ph127.split.split.us.2.a:                     ; preds = %.lr.ph127.split.split.us.1.a
-  %i.dq = add nsw i32 %i.ab, -2
+  %i.dq = add nsw i32 %i.ab, -1
   %i.dr = uitofp nneg i32 %i.dq to float
   %i.ds = fdiv float %i.dr, %i.az                 ; 2 uses
-  %i.dt = getelementptr inbounds nuw i8, ptr %i.a, i64 40
-  %i.du = getelementptr inbounds nuw i8, ptr %i.a, i64 44
-  %i.dv = getelementptr inbounds nuw i8, ptr %i.a, i64 56
-  %i.dw = fmul float %i.ds, %.sroa.0.0            ; 2 uses
+  %i.dt = getelementptr inbounds nuw i8, ptr %i.a, i64 24
+  %i.du = getelementptr inbounds nuw i8, ptr %i.a, i64 28
+  %i.dv = getelementptr inbounds nuw i8, ptr %i.a, i64 40
+  %i.dw = fmul float %i.ds, %i.aw                 ; 2 uses
   store float %i.dw, ptr %i.dt, align 8, !tbaa !25
-  %i.dx = fmul float %i.ds, %.sroa.8.0            ; 2 uses
+  %i.dx = fmul float %i.ds, %i.ay                 ; 2 uses
   store float %i.dx, ptr %i.du, align 4, !tbaa !25
   %i.dy = insertelement <2 x float> poison, float %i.dx, i64 0
   %i.dz = shufflevector <2 x float> %i.dy, <2 x float> poison, <2 x i32> zeroinitializer
@@ -456,19 +655,19 @@ bb.g:                                             ; preds = %bb.f, %._crit_edge.
   %i.eg = insertelement <2 x float> %i.ef, float %i.ah, i64 1
   %i.eh = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.ee, <2 x float> %i.eg, <2 x float> %i.ec)
   store <2 x float> %i.eh, ptr %i.dv, align 8, !tbaa !25
-  %exitcond170.not.2.a = icmp eq i8 %narrow119, 3
+  %exitcond170.not.2.a = icmp eq i8 %narrow119, 2
   br i1 %exitcond170.not.2.a, label %._crit_edge128, label %.lr.ph127.split.split.us.3.a
 
 .lr.ph127.split.split.us.3.a:                     ; preds = %.lr.ph127.split.split.us.2.a
-  %i.ei = add nsw i32 %i.ab, -3
+  %i.ei = add nsw i32 %i.ab, -2
   %i.ej = uitofp nneg i32 %i.ei to float
   %i.ek = fdiv float %i.ej, %i.az                 ; 2 uses
-  %i.el = getelementptr inbounds nuw i8, ptr %i.a, i64 56
-  %i.em = getelementptr inbounds nuw i8, ptr %i.a, i64 60
-  %i.en = getelementptr inbounds nuw i8, ptr %i.a, i64 72
-  %i.eo = fmul float %i.ek, %i.aw                 ; 2 uses
+  %i.el = getelementptr inbounds nuw i8, ptr %i.a, i64 40
+  %i.em = getelementptr inbounds nuw i8, ptr %i.a, i64 44
+  %i.en = getelementptr inbounds nuw i8, ptr %i.a, i64 56
+  %i.eo = fmul float %i.ek, %.sroa.0.0            ; 2 uses
   store float %i.eo, ptr %i.el, align 8, !tbaa !25
-  %i.ep = fmul float %i.ek, %i.ay                 ; 2 uses
+  %i.ep = fmul float %i.ek, %.sroa.8.0            ; 2 uses
   store float %i.ep, ptr %i.em, align 4, !tbaa !25
   %i.eq = insertelement <2 x float> poison, float %i.ep, i64 0
   %i.er = shufflevector <2 x float> %i.eq, <2 x float> poison, <2 x i32> zeroinitializer
@@ -481,61 +680,19 @@ bb.g:                                             ; preds = %bb.f, %._crit_edge.
   %i.ey = insertelement <2 x float> %i.ex, float %i.ah, i64 1
   %i.ez = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.ew, <2 x float> %i.ey, <2 x float> %i.eu)
   store <2 x float> %i.ez, ptr %i.en, align 8, !tbaa !25
-  %exitcond170.not.3 = icmp eq i8 %narrow119, 4
+  %exitcond170.not.3 = icmp eq i8 %narrow119, 3
   br i1 %exitcond170.not.3, label %._crit_edge128, label %.lr.ph127.split.split.us.4
 
 .lr.ph127.split.split.us.4:                       ; preds = %.lr.ph127.split.split.us.3.a
-  %32 = add nsw i32 %i.ab, -4
-  %33 = uitofp nneg i32 %32 to float
-  %34 = fdiv float %33, %i.az                     ; 2 uses
-  %35 = getelementptr inbounds nuw i8, ptr %i.a, i64 72
-  %36 = getelementptr inbounds nuw i8, ptr %i.a, i64 76
-  %37 = getelementptr inbounds nuw i8, ptr %i.a, i64 88
-  %38 = fmul float %34, %.sroa.0.0                ; 2 uses
-  store float %38, ptr %35, align 8, !tbaa !25
-  %39 = fmul float %34, %.sroa.8.0                ; 2 uses
-  store float %39, ptr %36, align 4, !tbaa !25
-  %40 = insertelement <2 x float> poison, float %39, i64 0
-  %41 = shufflevector <2 x float> %40, <2 x float> poison, <2 x i32> zeroinitializer
-  %42 = insertelement <2 x float> poison, float %i.bc, i64 0
-  %43 = insertelement <2 x float> %42, float %i.ag, i64 1
-  %44 = fmul <2 x float> %41, %43
-  %45 = insertelement <2 x float> poison, float %38, i64 0
-  %46 = shufflevector <2 x float> %45, <2 x float> poison, <2 x i32> zeroinitializer
-  %47 = insertelement <2 x float> poison, float %i.ag, i64 0
-  %48 = insertelement <2 x float> %47, float %i.ah, i64 1
-  %49 = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %46, <2 x float> %48, <2 x float> %44)
-  store <2 x float> %49, ptr %37, align 8, !tbaa !25
-  %50 = add nuw nsw i32 %i.ab, -5
-  %51 = uitofp nneg i32 %50 to float
-  %52 = fdiv float %51, %i.az                     ; 2 uses
-  %53 = getelementptr inbounds nuw i8, ptr %i.a, i64 88
-  %54 = getelementptr inbounds nuw i8, ptr %i.a, i64 92
-  %55 = getelementptr inbounds nuw i8, ptr %i.a, i64 104
-  %56 = fmul float %52, %i.aw                     ; 2 uses
-  store float %56, ptr %53, align 8, !tbaa !25
-  %57 = fmul float %52, %i.ay                     ; 2 uses
-  store float %57, ptr %54, align 4, !tbaa !25
-  %58 = insertelement <2 x float> poison, float %57, i64 0
-  %59 = shufflevector <2 x float> %58, <2 x float> poison, <2 x i32> zeroinitializer
-  %60 = insertelement <2 x float> poison, float %i.bc, i64 0
-  %61 = insertelement <2 x float> %60, float %i.ag, i64 1
-  %62 = fmul <2 x float> %59, %61
-  %63 = insertelement <2 x float> poison, float %56, i64 0
-  %64 = shufflevector <2 x float> %63, <2 x float> poison, <2 x i32> zeroinitializer
-  %65 = insertelement <2 x float> poison, float %i.ag, i64 0
-  %66 = insertelement <2 x float> %65, float %i.ah, i64 1
-  %67 = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %64, <2 x float> %66, <2 x float> %62)
-  store <2 x float> %67, ptr %55, align 8, !tbaa !25
-  %i.fa = add nuw nsw i32 %i.ab, -6
+  %i.fa = add nsw i32 %i.ab, -3
   %i.fb = uitofp nneg i32 %i.fa to float
   %i.fc = fdiv float %i.fb, %i.az                 ; 2 uses
-  %i.fd = getelementptr inbounds nuw i8, ptr %i.a, i64 104
-  %i.fe = getelementptr inbounds nuw i8, ptr %i.a, i64 108
-  %i.ff = getelementptr inbounds nuw i8, ptr %i.a, i64 120
-  %i.fg = fmul float %i.fc, %.sroa.0.0            ; 2 uses
+  %i.fd = getelementptr inbounds nuw i8, ptr %i.a, i64 56
+  %i.fe = getelementptr inbounds nuw i8, ptr %i.a, i64 60
+  %i.ff = getelementptr inbounds nuw i8, ptr %i.a, i64 72
+  %i.fg = fmul float %i.fc, %i.aw                 ; 2 uses
   store float %i.fg, ptr %i.fd, align 8, !tbaa !25
-  %i.fh = fmul float %i.fc, %.sroa.8.0            ; 2 uses
+  %i.fh = fmul float %i.fc, %i.ay                 ; 2 uses
   store float %i.fh, ptr %i.fe, align 4, !tbaa !25
   %i.fi = insertelement <2 x float> poison, float %i.fh, i64 0
   %i.fj = shufflevector <2 x float> %i.fi, <2 x float> poison, <2 x i32> zeroinitializer
@@ -550,8 +707,8 @@ bb.g:                                             ; preds = %bb.f, %._crit_edge.
   store <2 x float> %i.fr, ptr %i.ff, align 8, !tbaa !25
   br label %._crit_edge128
 
-._crit_edge128:                                   ; preds = %bb.g, %.lr.ph127.split.split, %.lr.ph127.split.split.1.a, %.lr.ph127.split.split.2.a, %.lr.ph127.split.split.3.a, %.lr.ph127.split.split.4, %.lr.ph127.split.split.us.a, %.lr.ph127.split.split.us.1.a, %.lr.ph127.split.split.us.2.a, %.lr.ph127.split.split.us.3.a, %.lr.ph127.split.split.us.4, %_Z13dtNormalize2DPf.exit
-  %.0110.lcssa = phi i32 [ 1, %_Z13dtNormalize2DPf.exit ], [ 8, %.lr.ph127.split.split.4 ], [ 15, %.lr.ph127.split.split.us.4 ], [ 3, %.lr.ph127.split.split.us.a ], [ 5, %.lr.ph127.split.split.us.1.a ], [ 7, %.lr.ph127.split.split.us.2.a ], [ 9, %.lr.ph127.split.split.us.3.a ], [ 2, %.lr.ph127.split.split ], [ 3, %.lr.ph127.split.split.1.a ], [ 4, %.lr.ph127.split.split.2.a ], [ 5, %.lr.ph127.split.split.3.a ], [ %.2112.us.a, %bb.g ] ; 2 uses
+._crit_edge128:                                   ; preds = %49, %62, %.lr.ph127.split.a, %145, %._crit_edge.us.3, %.lr.ph127.split.split.1.a, %.lr.ph127.split.split.2.a, %.lr.ph127.split.split.3.a, %.lr.ph127.split.split.4, %.lr.ph127.split.split.us.1.a, %.lr.ph127.split.split.us.2.a, %.lr.ph127.split.split.us.3.a, %.lr.ph127.split.split.us.4, %_Z13dtNormalize2DPf.exit
+  %.0110.lcssa = phi i32 [ 1, %_Z13dtNormalize2DPf.exit ], [ 5, %.lr.ph127.split.split.4 ], [ 9, %.lr.ph127.split.split.us.4 ], [ 3, %.lr.ph127.split.split.us.1.a ], [ 5, %.lr.ph127.split.split.us.2.a ], [ 7, %.lr.ph127.split.split.us.3.a ], [ 2, %.lr.ph127.split.split.1.a ], [ 3, %.lr.ph127.split.split.2.a ], [ 4, %.lr.ph127.split.split.3.a ], [ %.2112.us, %49 ], [ %.2112.us.1, %62 ], [ %.2112.us.2, %.lr.ph127.split.a ], [ %157, %145 ], [ %144, %._crit_edge.us.3 ] ; 2 uses
   %i.fs = load float, ptr %0, align 8, !tbaa !47  ; 2 uses
   %i.ft = insertelement <2 x float> poison, float %i.ai, i64 0
   %i.fu = insertelement <2 x float> %i.ft, float %i.ak, i64 1
@@ -629,84 +786,53 @@ bb.k:                                             ; preds = %bb.j, %bb.i, %bb.h
   %exitcond179.not = icmp eq i32 %i.gx, %i.v
   br i1 %exitcond179.not, label %._crit_edge147, label %.preheader.us
 
-.lr.ph127.split.split:                            ; preds = %.lr.ph127.split.a
-  %68 = uitofp nneg i8 %narrow119 to float
-  %69 = fdiv float %68, %i.az                     ; 2 uses
-  %70 = fmul float %69, %.sroa.0.0
-  %71 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store float %70, ptr %71, align 8, !tbaa !25
-  %72 = fmul float %69, %.sroa.8.0
-  %73 = getelementptr inbounds nuw i8, ptr %i.a, i64 12
-  store float %72, ptr %73, align 4, !tbaa !25
-  %exitcond.not = icmp eq i8 %narrow119, 1
-  br i1 %exitcond.not, label %._crit_edge128, label %.lr.ph127.split.split.1.a
-
-.lr.ph127.split.split.1.a:                        ; preds = %.lr.ph127.split.split
-  %74 = add nsw i32 %i.ab, -1
-  %i.gy = uitofp nneg i32 %74 to float
+.lr.ph127.split.split.1.a:                        ; preds = %.lr.ph127.split
+  %i.gy = uitofp nneg i8 %narrow119 to float
   %i.gz = fdiv float %i.gy, %i.az                 ; 2 uses
-  %i.ha = fmul float %i.gz, %i.aw
-  %i.hb = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store float %i.ha, ptr %i.hb, align 16, !tbaa !25
-  %i.hc = fmul float %i.gz, %i.ay
-  %i.hd = getelementptr inbounds nuw i8, ptr %i.a, i64 20
+  %i.ha = fmul float %i.gz, %.sroa.0.0
+  %i.hb = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  store float %i.ha, ptr %i.hb, align 8, !tbaa !25
+  %i.hc = fmul float %i.gz, %.sroa.8.0
+  %i.hd = getelementptr inbounds nuw i8, ptr %i.a, i64 12
   store float %i.hc, ptr %i.hd, align 4, !tbaa !25
-  %exitcond.not.1.a = icmp eq i8 %narrow119, 2
+  %exitcond.not.1.a = icmp eq i8 %narrow119, 1
   br i1 %exitcond.not.1.a, label %._crit_edge128, label %.lr.ph127.split.split.2.a
 
 .lr.ph127.split.split.2.a:                        ; preds = %.lr.ph127.split.split.1.a
-  %i.he = add nsw i32 %i.ab, -2
+  %i.he = add nsw i32 %i.ab, -1
   %i.hf = uitofp nneg i32 %i.he to float
   %i.hg = fdiv float %i.hf, %i.az                 ; 2 uses
-  %i.hh = fmul float %i.hg, %.sroa.0.0
-  %i.hi = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store float %i.hh, ptr %i.hi, align 8, !tbaa !25
-  %i.hj = fmul float %i.hg, %.sroa.8.0
-  %i.hk = getelementptr inbounds nuw i8, ptr %i.a, i64 28
+  %i.hh = fmul float %i.hg, %i.aw
+  %i.hi = getelementptr inbounds nuw i8, ptr %i.a, i64 16
+  store float %i.hh, ptr %i.hi, align 16, !tbaa !25
+  %i.hj = fmul float %i.hg, %i.ay
+  %i.hk = getelementptr inbounds nuw i8, ptr %i.a, i64 20
   store float %i.hj, ptr %i.hk, align 4, !tbaa !25
-  %exitcond.not.2.a = icmp eq i8 %narrow119, 3
+  %exitcond.not.2.a = icmp eq i8 %narrow119, 2
   br i1 %exitcond.not.2.a, label %._crit_edge128, label %.lr.ph127.split.split.3.a
 
 .lr.ph127.split.split.3.a:                        ; preds = %.lr.ph127.split.split.2.a
-  %i.hl = add nsw i32 %i.ab, -3
+  %i.hl = add nsw i32 %i.ab, -2
   %i.hm = uitofp nneg i32 %i.hl to float
   %i.hn = fdiv float %i.hm, %i.az                 ; 2 uses
-  %i.ho = fmul float %i.hn, %i.aw
-  %i.hp = getelementptr inbounds nuw i8, ptr %i.a, i64 32
-  store float %i.ho, ptr %i.hp, align 16, !tbaa !25
-  %i.hq = fmul float %i.hn, %i.ay
-  %i.hr = getelementptr inbounds nuw i8, ptr %i.a, i64 36
+  %i.ho = fmul float %i.hn, %.sroa.0.0
+  %i.hp = getelementptr inbounds nuw i8, ptr %i.a, i64 24
+  store float %i.ho, ptr %i.hp, align 8, !tbaa !25
+  %i.hq = fmul float %i.hn, %.sroa.8.0
+  %i.hr = getelementptr inbounds nuw i8, ptr %i.a, i64 28
   store float %i.hq, ptr %i.hr, align 4, !tbaa !25
-  %exitcond.not.3 = icmp eq i8 %narrow119, 4
+  %exitcond.not.3 = icmp eq i8 %narrow119, 3
   br i1 %exitcond.not.3, label %._crit_edge128, label %.lr.ph127.split.split.4
 
 .lr.ph127.split.split.4:                          ; preds = %.lr.ph127.split.split.3.a
-  %75 = add nsw i32 %i.ab, -4
-  %76 = uitofp nneg i32 %75 to float
-  %77 = fdiv float %76, %i.az                     ; 2 uses
-  %78 = fmul float %77, %.sroa.0.0
-  %79 = getelementptr inbounds nuw i8, ptr %i.a, i64 40
-  store float %78, ptr %79, align 8, !tbaa !25
-  %80 = fmul float %77, %.sroa.8.0
-  %81 = getelementptr inbounds nuw i8, ptr %i.a, i64 44
-  store float %80, ptr %81, align 4, !tbaa !25
-  %82 = add nuw nsw i32 %i.ab, -5
-  %83 = uitofp nneg i32 %82 to float
-  %84 = fdiv float %83, %i.az                     ; 2 uses
-  %85 = fmul float %84, %i.aw
-  %86 = getelementptr inbounds nuw i8, ptr %i.a, i64 48
-  store float %85, ptr %86, align 16, !tbaa !25
-  %87 = fmul float %84, %i.ay
-  %88 = getelementptr inbounds nuw i8, ptr %i.a, i64 52
-  store float %87, ptr %88, align 4, !tbaa !25
-  %i.hs = add nuw nsw i32 %i.ab, -6
+  %i.hs = add nsw i32 %i.ab, -3
   %i.ht = uitofp nneg i32 %i.hs to float
   %i.hu = fdiv float %i.ht, %i.az                 ; 2 uses
-  %i.hv = fmul float %i.hu, %.sroa.0.0
-  %i.hw = getelementptr inbounds nuw i8, ptr %i.a, i64 56
-  store float %i.hv, ptr %i.hw, align 8, !tbaa !25
-  %i.hx = fmul float %i.hu, %.sroa.8.0
-  %i.hy = getelementptr inbounds nuw i8, ptr %i.a, i64 60
+  %i.hv = fmul float %i.hu, %i.aw
+  %i.hw = getelementptr inbounds nuw i8, ptr %i.a, i64 32
+  store float %i.hv, ptr %i.hw, align 16, !tbaa !25
+  %i.hx = fmul float %i.hu, %i.ay
+  %i.hy = getelementptr inbounds nuw i8, ptr %i.a, i64 36
   store float %i.hx, ptr %i.hy, align 4, !tbaa !25
   br label %._crit_edge128
 
