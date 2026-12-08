@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
 
 _ZN4llvm11SmallVectorIjLj12EED2Ev.exit:           ; preds = %bb.a, %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #18
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 11 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 12 uses
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !105  ; 8 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !106
@@ -321,7 +321,7 @@ _ZN4llvm11SmallVectorIjLj12EED2Ev.exit17:         ; preds = %_ZNSt6vectorIN4llvm
   %i.bd = sub i64 %i.bb, %i.bc
   %i.be = getelementptr inbounds i8, ptr %i.ba, i64 %i.bd
   call void @_ZNSt6vectorIN4llvm6MCInstESaIS1_EE15_M_range_insertIN9__gnu_cxx17__normal_iteratorIPS1_S3_EEEEvS8_T_S9_St20forward_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr %i.be, ptr %i.ax, ptr %i.az)
-  %i.bf = load ptr, ptr %i.e, align 8, !tbaa !105 ; 7 uses
+  %i.bf = load ptr, ptr %i.e, align 8, !tbaa !105 ; 6 uses
   %i.bg = load ptr, ptr %i.g, align 8, !tbaa !106
   %.not.i18 = icmp eq ptr %i.bf, %i.bg
   br i1 %.not.i18, label %bb.h, label %bb.g
@@ -333,7 +333,8 @@ bb.g:                                             ; preds = %_ZN4llvm11SmallVect
   store ptr %i.bi, ptr %i.bh, align 8, !tbaa !63
   %i.bj = getelementptr inbounds nuw i8, ptr %i.bf, i64 28
   store i32 6, ptr %i.bj, align 4, !tbaa !65
-  %i.bk = getelementptr inbounds nuw i8, ptr %i.bf, i64 128 ; 2 uses
+  %10 = load ptr, ptr %i.e, align 8, !tbaa !105
+  %i.bk = getelementptr inbounds nuw i8, ptr %10, i64 128 ; 2 uses
   store ptr %i.bk, ptr %i.e, align 8, !tbaa !105
   br label %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit
 
@@ -540,8 +541,8 @@ bb.b:                                             ; preds = %bb.a
 
 _ZN4llvm11SmallVectorIjLj12EED2Ev.exit:           ; preds = %bb.a, %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #18
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 9 uses
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !105  ; 7 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 12 uses
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !105  ; 6 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !106
   %.not.i = icmp eq ptr %i.f, %i.h
@@ -554,7 +555,8 @@ bb.c:                                             ; preds = %_ZN4llvm11SmallVect
   store ptr %i.j, ptr %i.i, align 8, !tbaa !63
   %i.k = getelementptr inbounds nuw i8, ptr %i.f, i64 28
   store i32 6, ptr %i.k, align 4, !tbaa !65
-  %i.l = getelementptr inbounds nuw i8, ptr %i.f, i64 128 ; 2 uses
+  %4 = load ptr, ptr %i.e, align 8, !tbaa !105
+  %i.l = getelementptr inbounds nuw i8, ptr %4, i64 128 ; 2 uses
   store ptr %i.l, ptr %i.e, align 8, !tbaa !105
   br label %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit
 
@@ -571,7 +573,7 @@ _ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit: ; preds = 
   %i.p = getelementptr i8, ptr %.val, i64 240
   %.val.val = load i64, ptr %i.p, align 8, !tbaa !107
   call fastcc void @_ZNK12_GLOBAL__N_118RISCVMCPlusBuilder7loadRegERN4llvm6MCInstEttl(i64 %.val.val, ptr noundef nonnull align 8 dereferenceable(128) %i.n, i16 noundef zeroext 73, i16 noundef zeroext 70, i64 noundef 0)
-  %i.q = load ptr, ptr %i.e, align 8, !tbaa !105  ; 7 uses
+  %i.q = load ptr, ptr %i.e, align 8, !tbaa !105  ; 6 uses
   %i.r = load ptr, ptr %i.g, align 8, !tbaa !106
   %.not.i4 = icmp eq ptr %i.q, %i.r
   br i1 %.not.i4, label %bb.f, label %bb.e
@@ -583,7 +585,8 @@ bb.e:                                             ; preds = %_ZNSt6vectorIN4llvm
   store ptr %i.t, ptr %i.s, align 8, !tbaa !63
   %i.u = getelementptr inbounds nuw i8, ptr %i.q, i64 28
   store i32 6, ptr %i.u, align 4, !tbaa !65
-  %i.v = getelementptr inbounds nuw i8, ptr %i.q, i64 128 ; 2 uses
+  %5 = load ptr, ptr %i.e, align 8, !tbaa !105
+  %i.v = getelementptr inbounds nuw i8, ptr %5, i64 128 ; 2 uses
   store ptr %i.v, ptr %i.e, align 8, !tbaa !105
   br label %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit6
 
@@ -615,7 +618,7 @@ bb.g:                                             ; preds = %_ZNSt6vectorIN4llvm
 
 _ZN4llvm11SmallVectorIjLj12EED2Ev.exit8:          ; preds = %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit6, %bb.g
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #18
-  %i.af = load ptr, ptr %i.e, align 8, !tbaa !105 ; 7 uses
+  %i.af = load ptr, ptr %i.e, align 8, !tbaa !105 ; 6 uses
   %i.ag = load ptr, ptr %i.g, align 8, !tbaa !106
   %.not.i9 = icmp eq ptr %i.af, %i.ag
   br i1 %.not.i9, label %bb.i, label %bb.h
@@ -627,7 +630,8 @@ bb.h:                                             ; preds = %_ZN4llvm11SmallVect
   store ptr %i.ai, ptr %i.ah, align 8, !tbaa !63
   %i.aj = getelementptr inbounds nuw i8, ptr %i.af, i64 28
   store i32 6, ptr %i.aj, align 4, !tbaa !65
-  %i.ak = getelementptr inbounds nuw i8, ptr %i.af, i64 128 ; 2 uses
+  %6 = load ptr, ptr %i.e, align 8, !tbaa !105
+  %i.ak = getelementptr inbounds nuw i8, ptr %6, i64 128 ; 2 uses
   store ptr %i.ak, ptr %i.e, align 8, !tbaa !105
   br label %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit11
 
@@ -682,7 +686,7 @@ _ZN4llvm11SmallVectorIjLj12EED2Ev.exit:           ; preds = %bb.a, %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 1360
   %i.g = load ptr, ptr %i.f, align 8
   call void %i.g(ptr dead_on_unwind nonnull writable sret(%"class.std::vector.13") align 8 %7, ptr noundef nonnull align 8 dereferenceable(536) %1, ptr noundef %2, ptr noundef %4, i16 noundef zeroext 78, i64 noundef 0) #18
-  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 23 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 30 uses
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !100
   %i.j = load ptr, ptr %7, align 8, !tbaa !100
   %i.k = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
@@ -693,7 +697,7 @@ _ZN4llvm11SmallVectorIjLj12EED2Ev.exit:           ; preds = %bb.a, %bb.b
   %i.p = sub i64 %i.n, %i.o
   %i.q = getelementptr inbounds i8, ptr %i.m, i64 %i.p
   call void @_ZNSt6vectorIN4llvm6MCInstESaIS1_EE15_M_range_insertIN9__gnu_cxx17__normal_iteratorIPS1_S3_EEEEvS8_T_S9_St20forward_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr %i.q, ptr %i.j, ptr %i.l)
-  %i.r = load ptr, ptr %i.h, align 8, !tbaa !105  ; 7 uses
+  %i.r = load ptr, ptr %i.h, align 8, !tbaa !105  ; 6 uses
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 7 uses
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !106
   %.not.i = icmp eq ptr %i.r, %i.t
@@ -706,7 +710,8 @@ bb.c:                                             ; preds = %_ZN4llvm11SmallVect
   store ptr %i.v, ptr %i.u, align 8, !tbaa !63
   %i.w = getelementptr inbounds nuw i8, ptr %i.r, i64 28
   store i32 6, ptr %i.w, align 4, !tbaa !65
-  %i.x = getelementptr inbounds nuw i8, ptr %i.r, i64 128 ; 2 uses
+  %9 = load ptr, ptr %i.h, align 8, !tbaa !105
+  %i.x = getelementptr inbounds nuw i8, ptr %9, i64 128 ; 2 uses
   store ptr %i.x, ptr %i.h, align 8, !tbaa !105
   br label %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit
 
@@ -788,7 +793,7 @@ _ZNK12_GLOBAL__N_118RISCVMCPlusBuilder14createRegCmpJEEtPKN4llvm8MCSymbolEPNS1_9
   %i.ay = sub i64 %i.aw, %i.ax
   %i.az = getelementptr inbounds i8, ptr %i.av, i64 %i.ay
   call void @_ZNSt6vectorIN4llvm6MCInstESaIS1_EE15_M_range_insertIN9__gnu_cxx17__normal_iteratorIPS1_S3_EEEEvS8_T_S9_St20forward_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr %i.az, ptr %i.as, ptr %i.au)
-  %i.ba = load ptr, ptr %i.h, align 8, !tbaa !105 ; 7 uses
+  %i.ba = load ptr, ptr %i.h, align 8, !tbaa !105 ; 6 uses
   %i.bb = load ptr, ptr %i.s, align 8, !tbaa !106
   %.not.i16 = icmp eq ptr %i.ba, %i.bb
   br i1 %.not.i16, label %bb.i, label %bb.h
@@ -800,7 +805,8 @@ bb.h:                                             ; preds = %_ZNK12_GLOBAL__N_11
   store ptr %i.bd, ptr %i.bc, align 8, !tbaa !63
   %i.be = getelementptr inbounds nuw i8, ptr %i.ba, i64 28
   store i32 6, ptr %i.be, align 4, !tbaa !65
-  %i.bf = getelementptr inbounds nuw i8, ptr %i.ba, i64 128 ; 2 uses
+  %10 = load ptr, ptr %i.h, align 8, !tbaa !105
+  %i.bf = getelementptr inbounds nuw i8, ptr %10, i64 128 ; 2 uses
   store ptr %i.bf, ptr %i.h, align 8, !tbaa !105
   br label %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit18
 
@@ -816,7 +822,7 @@ _ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit18: ; preds 
   %i.bj = getelementptr inbounds nuw i8, ptr %i.bi, i64 1424
   %i.bk = load ptr, ptr %i.bj, align 8
   call void %i.bk(ptr noundef nonnull align 8 dereferenceable(536) %1, ptr noundef nonnull align 8 dereferenceable(128) %i.bh, i32 noundef 16, i1 noundef zeroext false) #18
-  %i.bl = load ptr, ptr %i.h, align 8, !tbaa !105 ; 7 uses
+  %i.bl = load ptr, ptr %i.h, align 8, !tbaa !105 ; 6 uses
   %i.bm = load ptr, ptr %i.s, align 8, !tbaa !106
   %.not.i19 = icmp eq ptr %i.bl, %i.bm
   br i1 %.not.i19, label %bb.k, label %bb.j
@@ -828,7 +834,8 @@ bb.j:                                             ; preds = %_ZNSt6vectorIN4llvm
   store ptr %i.bo, ptr %i.bn, align 8, !tbaa !63
   %i.bp = getelementptr inbounds nuw i8, ptr %i.bl, i64 28
   store i32 6, ptr %i.bp, align 4, !tbaa !65
-  %i.bq = getelementptr inbounds nuw i8, ptr %i.bl, i64 128 ; 2 uses
+  %11 = load ptr, ptr %i.h, align 8, !tbaa !105
+  %i.bq = getelementptr inbounds nuw i8, ptr %11, i64 128 ; 2 uses
   store ptr %i.bq, ptr %i.h, align 8, !tbaa !105
   br label %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit21
 
@@ -844,7 +851,7 @@ _ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit21: ; preds 
   %i.bt = getelementptr i8, ptr %.val15, i64 240
   %.val15.val = load i64, ptr %i.bt, align 8, !tbaa !107
   call fastcc void @_ZNK12_GLOBAL__N_118RISCVMCPlusBuilder8storeRegERN4llvm6MCInstEttl(i64 %.val15.val, ptr noundef nonnull align 8 dereferenceable(128) %i.bs, i16 noundef zeroext 69, i64 noundef 0)
-  %i.bu = load ptr, ptr %i.h, align 8, !tbaa !105 ; 7 uses
+  %i.bu = load ptr, ptr %i.h, align 8, !tbaa !105 ; 6 uses
   %i.bv = load ptr, ptr %i.s, align 8, !tbaa !106
   %.not.i22 = icmp eq ptr %i.bu, %i.bv
   br i1 %.not.i22, label %bb.m, label %bb.l
@@ -856,7 +863,8 @@ bb.l:                                             ; preds = %_ZNSt6vectorIN4llvm
   store ptr %i.bx, ptr %i.bw, align 8, !tbaa !63
   %i.by = getelementptr inbounds nuw i8, ptr %i.bu, i64 28
   store i32 6, ptr %i.by, align 4, !tbaa !65
-  %i.bz = getelementptr inbounds nuw i8, ptr %i.bu, i64 128 ; 2 uses
+  %12 = load ptr, ptr %i.h, align 8, !tbaa !105
+  %i.bz = getelementptr inbounds nuw i8, ptr %12, i64 128 ; 2 uses
   store ptr %i.bz, ptr %i.h, align 8, !tbaa !105
   br label %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit24
 
@@ -869,7 +877,7 @@ _ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit24: ; preds 
   %i.ca = phi ptr [ %i.bz, %bb.l ], [ %.pre50, %bb.m ]
   %i.cb = getelementptr inbounds i8, ptr %i.ca, i64 -128
   call fastcc void @_ZNK12_GLOBAL__N_118RISCVMCPlusBuilder22createIndirectCallInstERN4llvm6MCInstEbtl(ptr noundef nonnull align 8 dereferenceable(128) %i.cb, i1 noundef zeroext false, i16 noundef zeroext 78)
-  %i.cc = load ptr, ptr %i.h, align 8, !tbaa !105 ; 7 uses
+  %i.cc = load ptr, ptr %i.h, align 8, !tbaa !105 ; 6 uses
   %i.cd = load ptr, ptr %i.s, align 8, !tbaa !106
   %.not.i25 = icmp eq ptr %i.cc, %i.cd
   br i1 %.not.i25, label %bb.o, label %bb.n
@@ -881,7 +889,8 @@ bb.n:                                             ; preds = %_ZNSt6vectorIN4llvm
   store ptr %i.cf, ptr %i.ce, align 8, !tbaa !63
   %i.cg = getelementptr inbounds nuw i8, ptr %i.cc, i64 28
   store i32 6, ptr %i.cg, align 4, !tbaa !65
-  %i.ch = getelementptr inbounds nuw i8, ptr %i.cc, i64 128 ; 2 uses
+  %13 = load ptr, ptr %i.h, align 8, !tbaa !105
+  %i.ch = getelementptr inbounds nuw i8, ptr %13, i64 128 ; 2 uses
   store ptr %i.ch, ptr %i.h, align 8, !tbaa !105
   br label %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit27
 
@@ -897,7 +906,7 @@ _ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit27: ; preds 
   %i.ck = getelementptr i8, ptr %.val, i64 240
   %.val.val = load i64, ptr %i.ck, align 8, !tbaa !107
   call fastcc void @_ZNK12_GLOBAL__N_118RISCVMCPlusBuilder7loadRegERN4llvm6MCInstEttl(i64 %.val.val, ptr noundef nonnull align 8 dereferenceable(128) %i.cj, i16 noundef zeroext 69, i16 noundef zeroext 70, i64 noundef 0)
-  %i.cl = load ptr, ptr %i.h, align 8, !tbaa !105 ; 7 uses
+  %i.cl = load ptr, ptr %i.h, align 8, !tbaa !105 ; 6 uses
   %i.cm = load ptr, ptr %i.s, align 8, !tbaa !106
   %.not.i28 = icmp eq ptr %i.cl, %i.cm
   br i1 %.not.i28, label %bb.q, label %bb.p
@@ -909,7 +918,8 @@ bb.p:                                             ; preds = %_ZNSt6vectorIN4llvm
   store ptr %i.co, ptr %i.cn, align 8, !tbaa !63
   %i.cp = getelementptr inbounds nuw i8, ptr %i.cl, i64 28
   store i32 6, ptr %i.cp, align 4, !tbaa !65
-  %i.cq = getelementptr inbounds nuw i8, ptr %i.cl, i64 128 ; 2 uses
+  %14 = load ptr, ptr %i.h, align 8, !tbaa !105
+  %i.cq = getelementptr inbounds nuw i8, ptr %14, i64 128 ; 2 uses
   store ptr %i.cq, ptr %i.h, align 8, !tbaa !105
   br label %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit30
 
@@ -925,7 +935,7 @@ _ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit30: ; preds 
   %i.cu = getelementptr inbounds nuw i8, ptr %i.ct, i64 1432
   %i.cv = load ptr, ptr %i.cu, align 8
   call void %i.cv(ptr noundef nonnull align 8 dereferenceable(536) %1, ptr noundef nonnull align 8 dereferenceable(128) %i.cs, i32 noundef 16, i1 noundef zeroext false) #18
-  %i.cw = load ptr, ptr %i.h, align 8, !tbaa !105 ; 7 uses
+  %i.cw = load ptr, ptr %i.h, align 8, !tbaa !105 ; 6 uses
   %i.cx = load ptr, ptr %i.s, align 8, !tbaa !106
   %.not.i31 = icmp eq ptr %i.cw, %i.cx
   br i1 %.not.i31, label %bb.s, label %bb.r
@@ -937,7 +947,8 @@ bb.r:                                             ; preds = %_ZNSt6vectorIN4llvm
   store ptr %i.cz, ptr %i.cy, align 8, !tbaa !63
   %i.da = getelementptr inbounds nuw i8, ptr %i.cw, i64 28
   store i32 6, ptr %i.da, align 4, !tbaa !65
-  %i.db = getelementptr inbounds nuw i8, ptr %i.cw, i64 128 ; 2 uses
+  %15 = load ptr, ptr %i.h, align 8, !tbaa !105
+  %i.db = getelementptr inbounds nuw i8, ptr %15, i64 128 ; 2 uses
   store ptr %i.db, ptr %i.h, align 8, !tbaa !105
   br label %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit33
 

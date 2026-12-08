@@ -205,7 +205,7 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 20
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %3, i64 12 ; 2 uses
@@ -291,14 +291,15 @@ _ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit.thread: ; preds = %bb.f
   br i1 %or.cond154, label %_ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit47.thread, label %bb.h
 
 bb.h:                                             ; preds = %_ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit.thread
-  %i.az = load ptr, ptr %i.j, align 8, !tbaa !296 ; 6 uses
+  %i.az = load ptr, ptr %i.j, align 8, !tbaa !296 ; 5 uses
   %i.ba = load ptr, ptr %i.k, align 8, !tbaa !294
   %.not.i = icmp eq ptr %i.az, %i.ba
   br i1 %.not.i, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(36) %i.az, ptr noundef nonnull align 4 dereferenceable(36) %.sroa.060.092, i64 36, i1 false), !tbaa.struct !552
-  %i.bb = getelementptr inbounds nuw i8, ptr %i.az, i64 36
+  %4 = load ptr, ptr %i.j, align 8, !tbaa !296
+  %i.bb = getelementptr inbounds nuw i8, ptr %4, i64 36
   store ptr %i.bb, ptr %i.j, align 8, !tbaa !296
   br label %_ZNK7openvdb5v13_04math9CoordBBox10hasOverlapERKS2_.exit.thread
 
@@ -666,7 +667,7 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 20
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %3, i64 12 ; 2 uses
@@ -752,14 +753,15 @@ _ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit.thread: ; preds = %bb.f
   br i1 %or.cond154, label %_ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit47.thread, label %bb.h
 
 bb.h:                                             ; preds = %_ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit.thread
-  %i.az = load ptr, ptr %i.j, align 8, !tbaa !323 ; 6 uses
+  %i.az = load ptr, ptr %i.j, align 8, !tbaa !323 ; 5 uses
   %i.ba = load ptr, ptr %i.k, align 8, !tbaa !321
   %.not.i = icmp eq ptr %i.az, %i.ba
   br i1 %.not.i, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(36) %i.az, ptr noundef nonnull align 4 dereferenceable(36) %.sroa.060.092, i64 36, i1 false), !tbaa.struct !554
-  %i.bb = getelementptr inbounds nuw i8, ptr %i.az, i64 36
+  %4 = load ptr, ptr %i.j, align 8, !tbaa !323
+  %i.bb = getelementptr inbounds nuw i8, ptr %4, i64 36
   store ptr %i.bb, ptr %i.j, align 8, !tbaa !323
   br label %_ZNK7openvdb5v13_04math9CoordBBox10hasOverlapERKS2_.exit.thread
 
@@ -1127,7 +1129,7 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 20
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %3, i64 12 ; 2 uses
@@ -1213,14 +1215,15 @@ _ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit.thread: ; preds = %bb.f
   br i1 %or.cond154, label %_ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit47.thread, label %bb.h
 
 bb.h:                                             ; preds = %_ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit.thread
-  %i.az = load ptr, ptr %i.j, align 8, !tbaa !346 ; 6 uses
+  %i.az = load ptr, ptr %i.j, align 8, !tbaa !346 ; 5 uses
   %i.ba = load ptr, ptr %i.k, align 8, !tbaa !344
   %.not.i = icmp eq ptr %i.az, %i.ba
   br i1 %.not.i, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.az, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.060.092, i64 40, i1 false), !tbaa.struct !556
-  %i.bb = getelementptr inbounds nuw i8, ptr %i.az, i64 40
+  %4 = load ptr, ptr %i.j, align 8, !tbaa !346
+  %i.bb = getelementptr inbounds nuw i8, ptr %4, i64 40
   store ptr %i.bb, ptr %i.j, align 8, !tbaa !346
   br label %_ZNK7openvdb5v13_04math9CoordBBox10hasOverlapERKS2_.exit.thread
 
@@ -1588,7 +1591,7 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 20
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %3, i64 12 ; 2 uses
@@ -1674,14 +1677,15 @@ _ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit.thread: ; preds = %bb.f
   br i1 %or.cond154, label %_ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit47.thread, label %bb.h
 
 bb.h:                                             ; preds = %_ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit.thread
-  %i.az = load ptr, ptr %i.j, align 8, !tbaa !369 ; 6 uses
+  %i.az = load ptr, ptr %i.j, align 8, !tbaa !369 ; 5 uses
   %i.ba = load ptr, ptr %i.k, align 8, !tbaa !367
   %.not.i = icmp eq ptr %i.az, %i.ba
   br i1 %.not.i, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(36) %i.az, ptr noundef nonnull align 4 dereferenceable(36) %.sroa.060.092, i64 36, i1 false), !tbaa.struct !559
-  %i.bb = getelementptr inbounds nuw i8, ptr %i.az, i64 36
+  %4 = load ptr, ptr %i.j, align 8, !tbaa !369
+  %i.bb = getelementptr inbounds nuw i8, ptr %4, i64 36
   store ptr %i.bb, ptr %i.j, align 8, !tbaa !369
   br label %_ZNK7openvdb5v13_04math9CoordBBox10hasOverlapERKS2_.exit.thread
 
@@ -2049,7 +2053,7 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 20
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %3, i64 12 ; 2 uses
@@ -2135,14 +2139,15 @@ _ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit.thread: ; preds = %bb.f
   br i1 %or.cond154, label %_ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit47.thread, label %bb.h
 
 bb.h:                                             ; preds = %_ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit.thread
-  %i.az = load ptr, ptr %i.j, align 8, !tbaa !392 ; 6 uses
+  %i.az = load ptr, ptr %i.j, align 8, !tbaa !392 ; 5 uses
   %i.ba = load ptr, ptr %i.k, align 8, !tbaa !390
   %.not.i = icmp eq ptr %i.az, %i.ba
   br i1 %.not.i, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.az, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.060.092, i64 40, i1 false), !tbaa.struct !562
-  %i.bb = getelementptr inbounds nuw i8, ptr %i.az, i64 40
+  %4 = load ptr, ptr %i.j, align 8, !tbaa !392
+  %i.bb = getelementptr inbounds nuw i8, ptr %4, i64 40
   store ptr %i.bb, ptr %i.j, align 8, !tbaa !392
   br label %_ZNK7openvdb5v13_04math9CoordBBox10hasOverlapERKS2_.exit.thread
 
@@ -2510,7 +2515,7 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 20
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %3, i64 12 ; 2 uses
@@ -2596,14 +2601,15 @@ _ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit.thread: ; preds = %bb.f
   br i1 %or.cond154, label %_ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit47.thread, label %bb.h
 
 bb.h:                                             ; preds = %_ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit.thread
-  %i.az = load ptr, ptr %i.j, align 8, !tbaa !415 ; 6 uses
+  %i.az = load ptr, ptr %i.j, align 8, !tbaa !415 ; 5 uses
   %i.ba = load ptr, ptr %i.k, align 8, !tbaa !413
   %.not.i = icmp eq ptr %i.az, %i.ba
   br i1 %.not.i, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(44) %i.az, ptr noundef nonnull align 4 dereferenceable(44) %.sroa.060.092, i64 44, i1 false)
-  %i.bb = getelementptr inbounds nuw i8, ptr %i.az, i64 44
+  %4 = load ptr, ptr %i.j, align 8, !tbaa !415
+  %i.bb = getelementptr inbounds nuw i8, ptr %4, i64 44
   store ptr %i.bb, ptr %i.j, align 8, !tbaa !415
   br label %_ZNK7openvdb5v13_04math9CoordBBox10hasOverlapERKS2_.exit.thread
 
@@ -2971,7 +2977,7 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 20
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %3, i64 12 ; 2 uses
@@ -3057,14 +3063,15 @@ _ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit.thread: ; preds = %bb.f
   br i1 %or.cond154, label %_ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit47.thread, label %bb.h
 
 bb.h:                                             ; preds = %_ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit.thread
-  %i.az = load ptr, ptr %i.j, align 8, !tbaa !438 ; 6 uses
+  %i.az = load ptr, ptr %i.j, align 8, !tbaa !438 ; 5 uses
   %i.ba = load ptr, ptr %i.k, align 8, !tbaa !436
   %.not.i = icmp eq ptr %i.az, %i.ba
   br i1 %.not.i, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.az, ptr noundef nonnull align 8 dereferenceable(56) %.sroa.060.092, i64 56, i1 false)
-  %i.bb = getelementptr inbounds nuw i8, ptr %i.az, i64 56
+  %4 = load ptr, ptr %i.j, align 8, !tbaa !438
+  %i.bb = getelementptr inbounds nuw i8, ptr %4, i64 56
   store ptr %i.bb, ptr %i.j, align 8, !tbaa !438
   br label %_ZNK7openvdb5v13_04math9CoordBBox10hasOverlapERKS2_.exit.thread
 
@@ -3432,7 +3439,7 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 20
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %3, i64 12 ; 2 uses
@@ -3518,14 +3525,15 @@ _ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit.thread: ; preds = %bb.f
   br i1 %or.cond154, label %_ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit47.thread, label %bb.h
 
 bb.h:                                             ; preds = %_ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit.thread
-  %i.az = load ptr, ptr %i.j, align 8, !tbaa !461 ; 6 uses
+  %i.az = load ptr, ptr %i.j, align 8, !tbaa !461 ; 5 uses
   %i.ba = load ptr, ptr %i.k, align 8, !tbaa !459
   %.not.i = icmp eq ptr %i.az, %i.ba
   br i1 %.not.i, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(44) %i.az, ptr noundef nonnull align 4 dereferenceable(44) %.sroa.060.092, i64 44, i1 false)
-  %i.bb = getelementptr inbounds nuw i8, ptr %i.az, i64 44
+  %4 = load ptr, ptr %i.j, align 8, !tbaa !461
+  %i.bb = getelementptr inbounds nuw i8, ptr %4, i64 44
   store ptr %i.bb, ptr %i.j, align 8, !tbaa !461
   br label %_ZNK7openvdb5v13_04math9CoordBBox10hasOverlapERKS2_.exit.thread
 

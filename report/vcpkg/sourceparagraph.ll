@@ -205,7 +205,7 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 80 ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 84 ; 2 uses
   %.sroa.4283.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 96 ; 7 uses
-  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 31 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 34 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 24 uses
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -315,7 +315,7 @@ bb.j:                                             ; preds = %bb.h
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.8312)
   %.sroa.4299.0.copyload = load ptr, ptr %.sroa.4283.0..sroa_idx, align 8, !tbaa !71 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %.sroa.8312, ptr noundef nonnull align 8 dereferenceable(72) %6, i64 72, i1 false), !tbaa.struct !853
-  %i.ar = load ptr, ptr %i.i, align 8, !tbaa !347 ; 9 uses
+  %i.ar = load ptr, ptr %i.i, align 8, !tbaa !347 ; 8 uses
   %i.as = load ptr, ptr %i.j, align 8, !tbaa !231
   %.not.i.i = icmp eq ptr %i.ar, %i.as
   br i1 %.not.i.i, label %bb.l, label %bb.k
@@ -328,7 +328,8 @@ bb.k:                                             ; preds = %bb.j
   store i64 1, ptr %.sroa.7309.0..sroa_idx, align 8, !tbaa !59
   %.sroa.8312.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ar, i64 24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %.sroa.8312.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(72) %.sroa.8312, i64 72, i1 false), !tbaa.struct !853
-  %i.at = getelementptr inbounds nuw i8, ptr %i.ar, i64 96
+  %13 = load ptr, ptr %i.i, align 8, !tbaa !347
+  %i.at = getelementptr inbounds nuw i8, ptr %13, i64 96
   store ptr %i.at, ptr %i.i, align 8, !tbaa !347
   br label %_ZNSt6vectorIN5vcpkg27SpdxLicenseExpressionParser16SpdxLicenseTokenESaIS2_EE9push_backEOS2_.exit
 
@@ -419,7 +420,7 @@ bb.o:                                             ; preds = %bb.h
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.8296)
   %.sroa.4283.0.copyload = load ptr, ptr %.sroa.4283.0..sroa_idx, align 8, !tbaa !71 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %.sroa.8296, ptr noundef nonnull align 8 dereferenceable(72) %6, i64 72, i1 false), !tbaa.struct !853
-  %i.bp = load ptr, ptr %i.i, align 8, !tbaa !347 ; 9 uses
+  %i.bp = load ptr, ptr %i.i, align 8, !tbaa !347 ; 8 uses
   %i.bq = load ptr, ptr %i.j, align 8, !tbaa !231
   %.not.i.i64 = icmp eq ptr %i.bp, %i.bq
   br i1 %.not.i.i64, label %bb.q, label %bb.p
@@ -432,7 +433,8 @@ bb.p:                                             ; preds = %bb.o
   store i64 1, ptr %.sroa.7293.0..sroa_idx, align 8, !tbaa !59
   %.sroa.8296.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bp, i64 24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %.sroa.8296.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(72) %.sroa.8296, i64 72, i1 false), !tbaa.struct !853
-  %i.br = getelementptr inbounds nuw i8, ptr %i.bp, i64 96
+  %14 = load ptr, ptr %i.i, align 8, !tbaa !347
+  %i.br = getelementptr inbounds nuw i8, ptr %14, i64 96
   store ptr %i.br, ptr %i.i, align 8, !tbaa !347
   br label %_ZNSt6vectorIN5vcpkg27SpdxLicenseExpressionParser16SpdxLicenseTokenESaIS2_EE9push_backEOS2_.exit79
 
@@ -835,7 +837,7 @@ bb.cd:                                            ; preds = %thread-pre-split
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.9, ptr noundef nonnull align 8 dereferenceable(32) %i.e, i64 32, i1 false), !tbaa.struct !852
   %i.kw = load i32, ptr %i.g, align 8, !tbaa !859, !noalias !875 ; 2 uses
   %i.kx = load i32, ptr %i.h, align 4, !tbaa !861, !noalias !875 ; 2 uses
-  %i.ky = load ptr, ptr %i.i, align 8, !tbaa !347 ; 12 uses
+  %i.ky = load ptr, ptr %i.i, align 8, !tbaa !347 ; 11 uses
   %i.kz = load ptr, ptr %i.j, align 8, !tbaa !231
   %.not.i.i193 = icmp eq ptr %i.ky, %i.kz
   br i1 %.not.i.i193, label %bb.cf, label %bb.ce
@@ -854,7 +856,8 @@ bb.ce:                                            ; preds = %bb.cd
   store i32 %i.kw, ptr %.sroa.10.0..sroa_idx, align 8, !tbaa !159
   %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ky, i64 92
   store i32 %i.kx, ptr %.sroa.11.0..sroa_idx, align 4, !tbaa !159
-  %i.la = getelementptr inbounds nuw i8, ptr %i.ky, i64 96
+  %15 = load ptr, ptr %i.i, align 8, !tbaa !347
+  %i.la = getelementptr inbounds nuw i8, ptr %15, i64 96
   store ptr %i.la, ptr %i.i, align 8, !tbaa !347
   br label %_ZNSt6vectorIN5vcpkg27SpdxLicenseExpressionParser16SpdxLicenseTokenESaIS2_EE9push_backEOS2_.exit208
 

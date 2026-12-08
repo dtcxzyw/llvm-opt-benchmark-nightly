@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.b
   %i.m = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 4 uses
   %i.n = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 4 uses
   %i.o = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 4 uses
-  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 16
   br label %bb.g
 
@@ -391,7 +391,7 @@ _ZN4entt8internal13edge_iteratorIN9__gnu_cxx17__normal_iteratorIPKmSt6vectorImSa
 ._crit_edge112:                                   ; preds = %bb.i, %_ZNSt6vectorImSaImEE9push_backERKm.exit50, %_ZN4entt8internal13edge_iteratorIN9__gnu_cxx17__normal_iteratorIPKmSt6vectorImSaImEEEEEppEv.exit55, %_ZNK4entt16adjacency_matrixINS_12directed_tagESaImEE9out_edgesEm.exit
   %i.bs = load ptr, ptr %1, align 8, !tbaa !79
   %i.bt = getelementptr inbounds nuw [64 x i8], ptr %i.bs, i64 %.sroa.0100.0113 ; 2 uses
-  %i.bu = load ptr, ptr %i.p, align 8, !tbaa !83  ; 6 uses
+  %i.bu = load ptr, ptr %i.p, align 8, !tbaa !83  ; 5 uses
   %i.bv = load ptr, ptr %i.q, align 8, !tbaa !134
   %.not.i37 = icmp eq ptr %i.bu, %i.bv
   br i1 %.not.i37, label %bb.o, label %_ZNSt6vectorIN4entt15basic_organizerINS0_14basic_registryINS0_6entityESaIS3_EEEE6vertexESaIS7_EE12emplace_backIJRKNS6_11vertex_dataES_ImSaImEESF_EEERS7_DpOT_.exit.thread
@@ -411,7 +411,8 @@ _ZNSt6vectorIN4entt15basic_organizerINS0_14basic_registryINS0_6entityESaIS3_EEEE
   %i.ce = shufflevector <2 x ptr> %i.cb, <2 x ptr> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
   %i.cf = shufflevector <4 x ptr> %i.cd, <4 x ptr> %i.ce, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
   store <4 x ptr> %i.cf, ptr %i.ca, align 8, !tbaa !122
-  %i.cg = getelementptr inbounds nuw i8, ptr %i.bu, i64 112
+  %5 = load ptr, ptr %i.p, align 8, !tbaa !83
+  %i.cg = getelementptr inbounds nuw i8, ptr %5, i64 112
   store ptr %i.cg, ptr %i.p, align 8, !tbaa !83
   br label %_ZNSt6vectorImSaImEED2Ev.exit
 

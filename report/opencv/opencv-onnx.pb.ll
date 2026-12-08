@@ -204,14 +204,15 @@ define hidden void @_ZNK11opencv_onnx28NodeDeviceConfigurationProto11GetTypeName
   store ptr %i.b, ptr %0, align 8, !tbaa !155
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #23
   store i64 40, ptr %i.a, align 8, !tbaa !151
-  %i.c = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) ; 3 uses
+  %i.c = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) ; 2 uses
   store ptr %i.c, ptr %0, align 8, !tbaa !69
   %i.d = load i64, ptr %i.a, align 8, !tbaa !151  ; 3 uses
   store i64 %i.d, ptr %i.b, align 8, !tbaa !108
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(40) %i.c, ptr noundef nonnull align 1 dereferenceable(40) @.str.15, i64 40, i1 false)
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.d, ptr %i.e, align 8, !tbaa !70
-  %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 %i.d
+  %2 = load ptr, ptr %0, align 8, !tbaa !69
+  %i.f = getelementptr inbounds nuw i8, ptr %2, i64 %i.d
   store i8 0, ptr %i.f, align 1, !tbaa !108
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #23
   ret void
@@ -614,14 +615,15 @@ define hidden void @_ZNK11opencv_onnx21SimpleShardedDimProto11GetTypeNameB5cxx11
   store ptr %i.b, ptr %0, align 8, !tbaa !155
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #23
   store i64 33, ptr %i.a, align 8, !tbaa !151
-  %i.c = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) ; 3 uses
+  %i.c = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) ; 2 uses
   store ptr %i.c, ptr %0, align 8, !tbaa !69
   %i.d = load i64, ptr %i.a, align 8, !tbaa !151  ; 3 uses
   store i64 %i.d, ptr %i.b, align 8, !tbaa !108
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(33) %i.c, ptr noundef nonnull align 1 dereferenceable(33) @.str.18, i64 33, i1 false)
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.d, ptr %i.e, align 8, !tbaa !70
-  %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 %i.d
+  %2 = load ptr, ptr %0, align 8, !tbaa !69
+  %i.f = getelementptr inbounds nuw i8, ptr %2, i64 %i.d
   store i8 0, ptr %i.f, align 1, !tbaa !108
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #23
   ret void
@@ -1024,14 +1026,15 @@ define hidden void @_ZNK11opencv_onnx24DeviceConfigurationProto11GetTypeNameB5cx
   store ptr %i.b, ptr %0, align 8, !tbaa !155
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #23
   store i64 36, ptr %i.a, align 8, !tbaa !151
-  %i.c = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) ; 3 uses
+  %i.c = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) ; 2 uses
   store ptr %i.c, ptr %0, align 8, !tbaa !69
   %i.d = load i64, ptr %i.a, align 8, !tbaa !151  ; 3 uses
   store i64 %i.d, ptr %i.b, align 8, !tbaa !108
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(36) %i.c, ptr noundef nonnull align 1 dereferenceable(36) @.str.24, i64 36, i1 false)
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.d, ptr %i.e, align 8, !tbaa !70
-  %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 %i.d
+  %2 = load ptr, ptr %0, align 8, !tbaa !69
+  %i.f = getelementptr inbounds nuw i8, ptr %2, i64 %i.d
   store i8 0, ptr %i.f, align 1, !tbaa !108
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #23
   ret void
@@ -1434,14 +1437,15 @@ define hidden void @_ZNK11opencv_onnx22StringStringEntryProto11GetTypeNameB5cxx1
   store ptr %i.b, ptr %0, align 8, !tbaa !155
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #23
   store i64 34, ptr %i.a, align 8, !tbaa !151
-  %i.c = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) ; 3 uses
+  %i.c = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) ; 2 uses
   store ptr %i.c, ptr %0, align 8, !tbaa !69
   %i.d = load i64, ptr %i.a, align 8, !tbaa !151  ; 3 uses
   store i64 %i.d, ptr %i.b, align 8, !tbaa !108
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(34) %i.c, ptr noundef nonnull align 1 dereferenceable(34) @.str.25, i64 34, i1 false)
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.d, ptr %i.e, align 8, !tbaa !70
-  %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 %i.d
+  %2 = load ptr, ptr %0, align 8, !tbaa !69
+  %i.f = getelementptr inbounds nuw i8, ptr %2, i64 %i.d
   store i8 0, ptr %i.f, align 1, !tbaa !108
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #23
   ret void
@@ -1844,14 +1848,15 @@ define hidden void @_ZNK11opencv_onnx26TensorShapeProto_Dimension11GetTypeNameB5
   store ptr %i.b, ptr %0, align 8, !tbaa !155
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #23
   store i64 38, ptr %i.a, align 8, !tbaa !151
-  %i.c = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) ; 3 uses
+  %i.c = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) ; 2 uses
   store ptr %i.c, ptr %0, align 8, !tbaa !69
   %i.d = load i64, ptr %i.a, align 8, !tbaa !151  ; 3 uses
   store i64 %i.d, ptr %i.b, align 8, !tbaa !108
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(38) %i.c, ptr noundef nonnull align 1 dereferenceable(38) @.str.34, i64 38, i1 false)
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.d, ptr %i.e, align 8, !tbaa !70
-  %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 %i.d
+  %2 = load ptr, ptr %0, align 8, !tbaa !69
+  %i.f = getelementptr inbounds nuw i8, ptr %2, i64 %i.d
   store i8 0, ptr %i.f, align 1, !tbaa !108
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #23
   ret void
@@ -2254,14 +2259,15 @@ define hidden void @_ZNK11opencv_onnx22TypeProto_SparseTensor11GetTypeNameB5cxx1
   store ptr %i.b, ptr %0, align 8, !tbaa !155
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #23
   store i64 34, ptr %i.a, align 8, !tbaa !151
-  %i.c = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) ; 3 uses
+  %i.c = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) ; 2 uses
   store ptr %i.c, ptr %0, align 8, !tbaa !69
   %i.d = load i64, ptr %i.a, align 8, !tbaa !151  ; 3 uses
   store i64 %i.d, ptr %i.b, align 8, !tbaa !108
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(34) %i.c, ptr noundef nonnull align 1 dereferenceable(34) @.str.43, i64 34, i1 false)
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.d, ptr %i.e, align 8, !tbaa !70
-  %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 %i.d
+  %2 = load ptr, ptr %0, align 8, !tbaa !69
+  %i.f = getelementptr inbounds nuw i8, ptr %2, i64 %i.d
   store i8 0, ptr %i.f, align 1, !tbaa !108
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #23
   ret void

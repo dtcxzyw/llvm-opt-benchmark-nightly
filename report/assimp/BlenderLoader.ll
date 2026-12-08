@@ -205,14 +205,14 @@ bb.q:                                             ; preds = %bb.l
   br i1 %or.cond, label %.noexc.i45, label %bb.t
 
 .noexc.i45:                                       ; preds = %bb.q
-  %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
+  %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 4 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, i8 0, i64 32, i1 false)
   store ptr %i.bp, ptr %i.bo, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #25
   store i64 65, ptr %i.d, align 8
   %i.bq = invoke noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %i.bo, ptr noundef nonnull align 8 dereferenceable(8) %i.d, i64 noundef 0)
-          to label %bb.r unwind label %bb.s       ; 3 uses
+          to label %bb.r unwind label %bb.s       ; 2 uses
 
 bb.r:                                             ; preds = %.noexc.i45
   store ptr %i.bq, ptr %i.bo, align 8
@@ -221,7 +221,8 @@ bb.r:                                             ; preds = %.noexc.i45
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(65) %i.bq, ptr noundef nonnull align 1 dereferenceable(65) @.str.101, i64 65, i1 false)
   %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 40
   store i64 %i.br, ptr %i.bs, align 8
-  %i.bt = getelementptr inbounds nuw i8, ptr %i.bq, i64 %i.br
+  %10 = load ptr, ptr %i.bo, align 8
+  %i.bt = getelementptr inbounds nuw i8, ptr %10, i64 %i.br
   store i8 0, ptr %i.bt, align 1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #25
   br label %bb.ci

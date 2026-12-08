@@ -205,25 +205,27 @@ bb.aa:                                            ; preds = %.loopexit354
   br i1 %or.cond693, label %bb.aj, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
-  %i.hw = sext i32 %.0214450 to i64               ; 2 uses
+  %i.hw = sext i32 %.0214450 to i64               ; 3 uses
   %i.hx = load ptr, ptr %0, align 8, !tbaa !14
-  %i.hy = getelementptr inbounds nuw [400 x i8], ptr %i.hx, i64 %i.hw ; 19 uses
-  %i.hz = getelementptr inbounds nuw i8, ptr %i.hy, i64 12
-  store i32 %i.hq, ptr %i.hz, align 4, !tbaa !73
-  %i.ia = getelementptr inbounds nuw i8, ptr %i.hy, i64 84
-  store i32 %.sroa.862.1.lcssa, ptr %i.ia, align 4, !tbaa !24
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 88
-  store i32 %.sroa.4.1.lcssa, ptr %.sroa.6.0..sroa_idx, align 4, !tbaa !24
-  %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 92
-  store i32 -1, ptr %.sroa.8.0..sroa_idx, align 4, !tbaa !24
-  %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 96
-  store i32 %spec.select692, ptr %.sroa.9.0..sroa_idx, align 4, !tbaa !24
-  %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 100
-  store i32 %.2222369.lcssa, ptr %.sroa.12.0..sroa_idx, align 4, !tbaa !24
-  %.sroa.14.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 104
-  store i32 %.2222366.lcssa, ptr %.sroa.14.0..sroa_idx, align 4, !tbaa !24
-  %.sroa.16.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 108
-  store i32 %.2222363.lcssa, ptr %.sroa.16.0..sroa_idx, align 4, !tbaa !24
+  %i.hy = getelementptr inbounds nuw [400 x i8], ptr %i.hx, i64 %i.hw ; 17 uses
+  %11 = getelementptr inbounds nuw i8, ptr %i.hy, i64 12
+  store i32 %i.hq, ptr %11, align 4, !tbaa !73
+  %i.hz = getelementptr inbounds nuw i8, ptr %i.hy, i64 84
+  store i32 %.sroa.862.1.lcssa, ptr %i.hz, align 4, !tbaa !24
+  %i.ia = getelementptr inbounds nuw i8, ptr %i.hy, i64 88
+  store i32 %.sroa.4.1.lcssa, ptr %i.ia, align 4, !tbaa !24
+  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 92
+  store i32 -1, ptr %.sroa.6.0..sroa_idx, align 4, !tbaa !24
+  %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 96
+  store i32 %spec.select692, ptr %.sroa.8.0..sroa_idx, align 4, !tbaa !24
+  %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 100
+  store i32 %.2222369.lcssa, ptr %.sroa.9.0..sroa_idx, align 4, !tbaa !24
+  %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 104
+  store i32 %.2222366.lcssa, ptr %.sroa.12.0..sroa_idx, align 4, !tbaa !24
+  %.sroa.14.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 108
+  store i32 %.2222363.lcssa, ptr %.sroa.14.0..sroa_idx, align 4, !tbaa !24
+  %.sroa.16.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 112
+  store i32 -1, ptr %.sroa.16.0..sroa_idx, align 4, !tbaa !30
   %.sroa.19.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 116
   store i32 %.sroa.19.0, ptr %.sroa.19.0..sroa_idx, align 4, !tbaa !30
   %.sroa.23.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 120
@@ -240,7 +242,9 @@ bb.ab:                                            ; preds = %bb.aa
   store i32 %.sroa.45.1, ptr %.sroa.45.0..sroa_idx, align 4, !tbaa !30
   %.sroa.49.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 144
   store i32 -1, ptr %.sroa.49.0..sroa_idx, align 4, !tbaa !30
-  %i.ib = getelementptr inbounds nuw i8, ptr %i.hy, i64 112
+  %12 = load ptr, ptr %0, align 8, !tbaa !14
+  %13 = getelementptr inbounds nuw [400 x i8], ptr %12, i64 %i.hw ; 3 uses
+  %i.ib = getelementptr inbounds nuw i8, ptr %13, i64 112
   store i32 %.2222369.lcssa, ptr %i.ib, align 4, !tbaa !24
   %i.ic = icmp ne i32 %.sroa.27.0, -1
   %i.id = icmp ne i32 %.sroa.23.0, -1
@@ -274,8 +278,8 @@ bb.ag:                                            ; preds = %bb.af, %bb.ac, %bb.
   %i.il = phi i32 [ %i.bk, %bb.ac ], [ %i.if, %bb.ae ], [ %i.if, %bb.ad ], [ %i.bk, %bb.ab ], [ %i.if, %bb.af ]
   %i.im = phi i32 [ %i.ie, %bb.ac ], [ %i.ie, %bb.ae ], [ %i.ie, %bb.ad ], [ %i.bm, %bb.ab ], [ %i.ie, %bb.af ]
   %i.in = phi <2 x i32> [ %i.bn, %bb.ac ], [ %i.bn, %bb.ae ], [ %i.bn, %bb.ad ], [ %i.bn, %bb.ab ], [ %i.ij, %bb.af ]
-  %i.io = getelementptr inbounds nuw i8, ptr %i.hy, i64 16
-  %i.ip = getelementptr inbounds nuw i8, ptr %i.hy, i64 24
+  %i.io = getelementptr inbounds nuw i8, ptr %13, i64 16
+  %i.ip = getelementptr inbounds nuw i8, ptr %13, i64 24
   %i.iq = load i64, ptr %i.ip, align 8, !tbaa !31
   %i.ir = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.gz) #17
   %i.is = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.io, i64 noundef 0, i64 noundef %i.iq, ptr noundef nonnull %i.gz, i64 noundef %i.ir)

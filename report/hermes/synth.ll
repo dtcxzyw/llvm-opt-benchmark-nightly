@@ -202,7 +202,7 @@ __cxx_global_var_init.56.exit:                    ; preds = %__cxx_global_var_in
   call void @llvm.lifetime.start.p0(ptr nonnull %29) #29
   %i.br = getelementptr inbounds nuw i8, ptr %29, i64 16 ; 5 uses
   store ptr %i.br, ptr %29, align 8, !tbaa !245, !alias.scope !691
-  %i.bs = getelementptr inbounds nuw i8, ptr %29, i64 8 ; 3 uses
+  %i.bs = getelementptr inbounds nuw i8, ptr %29, i64 8 ; 4 uses
   %i.bt = getelementptr inbounds nuw i8, ptr %29, i64 12
   store i32 4, ptr %i.bt, align 4, !tbaa !247, !alias.scope !691
   store i32 0, ptr %i.bs, align 8, !tbaa !246, !alias.scope !691
@@ -221,7 +221,7 @@ bb.k:                                             ; preds = %bb.j
   br label %common.resume
 
 _ZN4llvh2cl6valuesIJNS0_15OptionEnumValueES2_S2_S2_S2_EEENS0_11ValuesClassEDpT_.exit.i: ; preds = %__cxx_global_var_init.56.exit
-  %.pre7.pre.i.i.i.i.i.i.i = load i32, ptr %i.bs, align 8, !tbaa !246, !alias.scope !691 ; 2 uses
+  %.pre7.pre.i.i.i.i.i.i.i = load i32, ptr %i.bs, align 8, !tbaa !246, !alias.scope !691
   %i.bx = zext i32 %.pre7.pre.i.i.i.i.i.i.i to i64
   %.pre.i.i.i.i = load ptr, ptr %29, align 8, !tbaa !245, !alias.scope !691
   %i.by = getelementptr inbounds nuw [40 x i8], ptr %.pre.i.i.i.i, i64 %i.bx ; 25 uses
@@ -274,7 +274,8 @@ _ZN4llvh2cl6valuesIJNS0_15OptionEnumValueES2_S2_S2_S2_EEENS0_11ValuesClassEDpT_.
   store ptr @.str.79, ptr %.sroa.31.0..sroa_idx.i, align 1
   %.sroa.32.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.by, i64 192
   store i64 52, ptr %.sroa.32.0..sroa_idx.i, align 1
-  %i.bz = add i32 %.pre7.pre.i.i.i.i.i.i.i, 5
+  %.pre.i.i.i.i.i.i.i = load i32, ptr %i.bs, align 8, !tbaa !246, !alias.scope !691
+  %i.bz = add i32 %.pre.i.i.i.i.i.i.i, 5
   store i32 %i.bz, ptr %i.bs, align 8, !tbaa !246, !alias.scope !691
   invoke void @_ZN4llvh2cl3optIN8facebook6hermes7tracing16TraceInterpreter14ExecuteOptions12MarkerActionELb0ENS0_6parserIS7_EEEC2IJA17_cNS0_4descENS0_11initializerIS7_EENS0_11ValuesClassEEEEDpRKT_(ptr noundef nonnull align 8 dereferenceable(592) @_ZN2clL6ActionE, ptr noundef nonnull align 1 dereferenceable(17) @.str.68, ptr noundef nonnull align 8 dereferenceable(16) %27, ptr noundef nonnull align 8 dereferenceable(8) %28, ptr noundef nonnull align 8 dereferenceable(176) %29)
           to label %bb.l unwind label %bb.n

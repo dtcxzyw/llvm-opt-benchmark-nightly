@@ -205,15 +205,16 @@ bb.a:
   br i1 %.not.not, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit, label %._crit_edge.i.i
 
 ._crit_edge.i.i:                                  ; preds = %bb.a
-  %i.h = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) #26 ; 3 uses
+  %i.h = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) #26 ; 2 uses
   store ptr %i.h, ptr %0, align 8, !tbaa !31
   %i.i = load i64, ptr %i.a, align 8, !tbaa !45   ; 2 uses
   store i64 %i.i, ptr %i.f, align 8, !tbaa !32
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(33) %i.h, ptr noundef nonnull align 1 dereferenceable(33) @.str.63, i64 33, i1 false)
+  %.pre3 = load ptr, ptr %0, align 8, !tbaa !31
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit: ; preds = %bb.a, %._crit_edge.i.i
-  %i.j = phi ptr [ %i.f, %bb.a ], [ %i.h, %._crit_edge.i.i ]
+  %i.j = phi ptr [ %i.f, %bb.a ], [ %.pre3, %._crit_edge.i.i ]
   %i.k = phi i64 [ 0, %bb.a ], [ %i.i, %._crit_edge.i.i ] ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.k, ptr %i.l, align 8, !tbaa !380

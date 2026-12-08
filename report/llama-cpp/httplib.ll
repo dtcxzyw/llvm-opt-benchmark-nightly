@@ -205,7 +205,7 @@ bb.s:                                             ; preds = %bb.j
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #23
   store i64 46, ptr %i.a, align 8, !tbaa !223
   %i.br = invoke noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0)
-          to label %.critedge48 unwind label %bb.t ; 3 uses
+          to label %.critedge48 unwind label %bb.t ; 2 uses
 
 bb.t:                                             ; preds = %bb.s
   %i.bs = landingpad { ptr, i32 }
@@ -228,7 +228,8 @@ bb.u:                                             ; preds = %bb.t, %bb.r
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(46) %i.br, ptr noundef nonnull align 16 dereferenceable(46) %i.f, i64 46, i1 false)
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.bt, ptr %i.bu, align 8, !tbaa !222
-  %i.bv = getelementptr inbounds nuw i8, ptr %i.br, i64 %i.bt
+  %6 = load ptr, ptr %0, align 8, !tbaa !235
+  %i.bv = getelementptr inbounds nuw i8, ptr %6, i64 %i.bt
   store i8 0, ptr %i.bv, align 1, !tbaa !213
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #23
@@ -631,14 +632,15 @@ bb.b:                                             ; preds = %bb.a
 .noexc.i45:                                       ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.x) #23
   store i64 39, ptr %i.x, align 8, !tbaa !223
-  %i.cj = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.x, i64 noundef 0) ; 3 uses
+  %i.cj = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.x, i64 noundef 0) ; 2 uses
   store ptr %i.cj, ptr %0, align 8, !tbaa !235
   %i.ck = load i64, ptr %i.x, align 8, !tbaa !223 ; 3 uses
   store i64 %i.ck, ptr %i.ai, align 8, !tbaa !213
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(39) %i.cj, ptr noundef nonnull align 1 dereferenceable(39) @.str.243, i64 39, i1 false)
   %i.cl = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.ck, ptr %i.cl, align 8, !tbaa !222
-  %i.cm = getelementptr inbounds nuw i8, ptr %i.cj, i64 %i.ck
+  %2 = load ptr, ptr %0, align 8, !tbaa !235
+  %i.cm = getelementptr inbounds nuw i8, ptr %2, i64 %i.ck
   store i8 0, ptr %i.cm, align 1, !tbaa !213
   call void @llvm.lifetime.end.p0(ptr nonnull %i.x) #23
   br label %bb.f
@@ -646,14 +648,15 @@ bb.b:                                             ; preds = %bb.a
 .noexc.i49:                                       ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.w) #23
   store i64 46, ptr %i.w, align 8, !tbaa !223
-  %i.cn = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.w, i64 noundef 0) ; 3 uses
+  %i.cn = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.w, i64 noundef 0) ; 2 uses
   store ptr %i.cn, ptr %0, align 8, !tbaa !235
   %i.co = load i64, ptr %i.w, align 8, !tbaa !223 ; 3 uses
   store i64 %i.co, ptr %i.ai, align 8, !tbaa !213
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(46) %i.cn, ptr noundef nonnull align 1 dereferenceable(46) @.str.244, i64 46, i1 false)
   %i.cp = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.co, ptr %i.cp, align 8, !tbaa !222
-  %i.cq = getelementptr inbounds nuw i8, ptr %i.cn, i64 %i.co
+  %3 = load ptr, ptr %0, align 8, !tbaa !235
+  %i.cq = getelementptr inbounds nuw i8, ptr %3, i64 %i.co
   store i8 0, ptr %i.cq, align 1, !tbaa !213
   call void @llvm.lifetime.end.p0(ptr nonnull %i.w) #23
   br label %bb.f
@@ -797,14 +800,15 @@ bb.c:                                             ; preds = %bb.a
 .noexc.i89:                                       ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n) #23
   store i64 40, ptr %i.n, align 8, !tbaa !223
-  %i.eh = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.n, i64 noundef 0) ; 3 uses
+  %i.eh = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.n, i64 noundef 0) ; 2 uses
   store ptr %i.eh, ptr %0, align 8, !tbaa !235
   %i.ei = load i64, ptr %i.n, align 8, !tbaa !223 ; 3 uses
   store i64 %i.ei, ptr %i.ai, align 8, !tbaa !213
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(40) %i.eh, ptr noundef nonnull align 1 dereferenceable(40) @.str.254, i64 40, i1 false)
   %i.ej = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.ei, ptr %i.ej, align 8, !tbaa !222
-  %i.ek = getelementptr inbounds nuw i8, ptr %i.eh, i64 %i.ei
+  %4 = load ptr, ptr %0, align 8, !tbaa !235
+  %i.ek = getelementptr inbounds nuw i8, ptr %4, i64 %i.ei
   store i8 0, ptr %i.ek, align 1, !tbaa !213
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n) #23
   br label %bb.f
