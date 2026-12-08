@@ -1,8 +1,7 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/linux/original/ht?download=true
 inline.NumInlined: 58
 inline.NumDeleted: 25
-loop-unroll.NumCompletelyUnrolled: 5
-loop-unroll.NumRuntimeUnrolled: 1
+loop-unroll.NumCompletelyUnrolled: 6
 loop-unroll.NumUnrolled: 6
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
@@ -57,9 +56,9 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.b
-  tail call void asm sideeffect "2196: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2196b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2196) #8, !srcloc !15
-  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 1b - ., 8; .popsection", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str, ptr @.str.1, i32 65, i32 2307, i64 16) #8, !srcloc !16
-  tail call void asm sideeffect "2197: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2197b - ., 4; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2197) #8, !srcloc !17
+  tail call void asm sideeffect "2196: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2196b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2196) #8, !srcloc !14
+  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 1b - ., 8; .popsection", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str, ptr @.str.1, i32 65, i32 2307, i64 16) #8, !srcloc !15
+  tail call void asm sideeffect "2197: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2197b - ., 4; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2197) #8, !srcloc !16
   br label %bb.aa
 
 bb.e:                                             ; preds = %bb.b, %bb.c
@@ -387,8 +386,8 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define dso_local zeroext i1 @ieee80211_ht_cap_ie_to_sta_ht_cap(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef readonly captures(address_is_null) %2, ptr nofree noundef readonly captures(none) %3) local_unnamed_addr #0 align 16 prefalign(16) {
 bb.a:
-  %4 = alloca %struct.ieee80211_sta_ht_cap, align 2 ; 19 uses
-  %5 = alloca %struct.ieee80211_sta_ht_cap, align 2 ; 13 uses
+  %4 = alloca %struct.ieee80211_sta_ht_cap, align 2 ; 25 uses
+  %5 = alloca %struct.ieee80211_sta_ht_cap, align 2 ; 19 uses
   %i.a = getelementptr i8, ptr %3, i64 32
   %i.b = load ptr, ptr %i.a, align 8              ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #8
@@ -410,9 +409,9 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.h, label %bb.d, label %.critedge, !prof !12
 
 bb.d:                                             ; preds = %bb.c
-  tail call void asm sideeffect "2198: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2198b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2198) #8, !srcloc !20
-  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 1b - ., 8; .popsection", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str, ptr @.str.1, i32 155, i32 2307, i64 16) #8, !srcloc !21
-  tail call void asm sideeffect "2199: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2199b - ., 4; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2199) #8, !srcloc !22
+  tail call void asm sideeffect "2198: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2198b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2198) #8, !srcloc !17
+  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 1b - ., 8; .popsection", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str, ptr @.str.1, i32 155, i32 2307, i64 16) #8, !srcloc !18
+  tail call void asm sideeffect "2199: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2199b - ., 4; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2199) #8, !srcloc !19
   br label %bb.r
 
 .critedge:                                        ; preds = %bb.c
@@ -450,13 +449,13 @@ bb.f:                                             ; preds = %.critedge, %bb.e
   %i.w = and i8 %i.v, 7
   %i.x = getelementptr inbounds nuw i8, ptr %4, i64 4
   store i8 %i.w, ptr %i.x, align 2
-  %i.y = getelementptr inbounds nuw i8, ptr %5, i64 5 ; 5 uses
+  %i.y = getelementptr inbounds nuw i8, ptr %5, i64 5
   %i.z = getelementptr inbounds nuw i8, ptr %5, i64 17
   %i.aa = load i8, ptr %i.z, align 1
-  %i.ab = getelementptr i8, ptr %2, i64 3         ; 5 uses
+  %i.ab = getelementptr i8, ptr %2, i64 3
   %i.ac = getelementptr i8, ptr %2, i64 15
   %i.ad = load i8, ptr %i.ac, align 1
-  %i.ae = getelementptr inbounds nuw i8, ptr %4, i64 5 ; 5 uses
+  %i.ae = getelementptr inbounds nuw i8, ptr %4, i64 5
   %i.af = getelementptr inbounds nuw i8, ptr %4, i64 17
   store i8 %i.ad, ptr %i.af, align 1
   %i.ag = zext i8 %i.aa to i32                    ; 4 uses
@@ -470,81 +469,80 @@ bb.g:                                             ; preds = %bb.f
   %i.aj = lshr i32 %i.ag, 2
   %i.ak = and i32 %i.aj, 3
   %i.al = add nuw nsw i32 %i.ak, 1
-  %.053 = select i1 %.not62, i32 4, i32 %i.al     ; 2 uses
-  %wide.trip.count = zext nneg i32 %.053 to i64   ; 2 uses
-  %xtraiter = and i64 %wide.trip.count, 3         ; 3 uses
-  %6 = icmp samesign ult i32 %.053, 4
-  br i1 %6, label %.epil.preheader, label %.new
+  %.053 = select i1 %.not62, i32 4, i32 %i.al     ; 6 uses
+  %6 = load i8, ptr %i.y, align 1
+  %7 = load i8, ptr %i.ab, align 1
+  %8 = and i8 %7, %6
+  store i8 %8, ptr %i.ae, align 1
+  %exitcond.not = icmp eq i32 %.053, 1
+  br i1 %exitcond.not, label %.epilog-lcssa, label %.new
 
 .new:                                             ; preds = %bb.g
-  %unroll_iter = and i64 %wide.trip.count, 4
-  br label %bb.h
+  %9 = getelementptr inbounds nuw i8, ptr %5, i64 6
+  %10 = load i8, ptr %9, align 2
+  %11 = getelementptr i8, ptr %2, i64 4
+  %12 = load i8, ptr %11, align 1
+  %13 = and i8 %12, %10
+  %14 = getelementptr inbounds nuw i8, ptr %4, i64 6
+  store i8 %13, ptr %14, align 2
+  %exitcond.not.1 = icmp eq i32 %.053, 2
+  br i1 %exitcond.not.1, label %.epilog-lcssa, label %bb.h
 
-bb.h:                                             ; preds = %bb.h, %.new
-  %indvars.iv = phi i64 [ 0, %.new ], [ %indvars.iv.next.3, %bb.h ] ; 7 uses
-  %niter = phi i64 [ 0, %.new ], [ %niter.next.3, %bb.h ]
-  %7 = getelementptr i8, ptr %i.y, i64 %indvars.iv
-  %8 = load i8, ptr %7, align 1
-  %9 = getelementptr i8, ptr %i.ab, i64 %indvars.iv
-  %10 = load i8, ptr %9, align 1
-  %11 = and i8 %10, %8
-  %12 = getelementptr i8, ptr %i.ae, i64 %indvars.iv
-  store i8 %11, ptr %12, align 1
-  %indvars.iv.next = or disjoint i64 %indvars.iv, 1 ; 3 uses
-  %13 = getelementptr i8, ptr %i.y, i64 %indvars.iv.next
-  %14 = load i8, ptr %13, align 2
-  %15 = getelementptr i8, ptr %i.ab, i64 %indvars.iv.next
-  %16 = load i8, ptr %15, align 1
-  %17 = and i8 %16, %14
-  %18 = getelementptr i8, ptr %i.ae, i64 %indvars.iv.next
-  store i8 %17, ptr %18, align 2
-  %indvars.iv.next.1 = or disjoint i64 %indvars.iv, 2 ; 3 uses
-  %19 = getelementptr i8, ptr %i.y, i64 %indvars.iv.next.1
-  %20 = load i8, ptr %19, align 1
-  %21 = getelementptr i8, ptr %i.ab, i64 %indvars.iv.next.1
-  %22 = load i8, ptr %21, align 1
-  %23 = and i8 %22, %20
-  %24 = getelementptr i8, ptr %i.ae, i64 %indvars.iv.next.1
-  store i8 %23, ptr %24, align 1
-  %indvars.iv.next.2 = or disjoint i64 %indvars.iv, 3 ; 3 uses
-  %i.am = getelementptr i8, ptr %i.y, i64 %indvars.iv.next.2
-  %i.an = load i8, ptr %i.am, align 2
-  %i.ao = getelementptr i8, ptr %i.ab, i64 %indvars.iv.next.2
+bb.h:                                             ; preds = %.new
+  %i.am = getelementptr inbounds nuw i8, ptr %5, i64 7
+  %i.an = load i8, ptr %i.am, align 1
+  %i.ao = getelementptr i8, ptr %2, i64 5
   %i.ap = load i8, ptr %i.ao, align 1
   %i.aq = and i8 %i.ap, %i.an
-  %i.ar = getelementptr i8, ptr %i.ae, i64 %indvars.iv.next.2
-  store i8 %i.aq, ptr %i.ar, align 2
-  %indvars.iv.next.3 = add nuw nsw i64 %indvars.iv, 4 ; 2 uses
-  %niter.next.3 = add i64 %niter, 4               ; 2 uses
-  %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter
-  br i1 %niter.ncmp.3, label %.unr-lcssa, label %bb.h, !llvm.loop !18
+  %i.ar = getelementptr inbounds nuw i8, ptr %4, i64 7
+  store i8 %i.aq, ptr %i.ar, align 1
+  %niter.ncmp.3 = icmp eq i32 %.053, 3
+  br i1 %niter.ncmp.3, label %.epilog-lcssa, label %.unr-lcssa
 
 .unr-lcssa:                                       ; preds = %bb.h
-  %lcmp.mod.not = icmp eq i64 %xtraiter, 0
+  %15 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %16 = load i8, ptr %15, align 2
+  %17 = getelementptr i8, ptr %2, i64 6
+  %18 = load i8, ptr %17, align 1
+  %19 = and i8 %18, %16
+  %20 = getelementptr inbounds nuw i8, ptr %4, i64 8
+  store i8 %19, ptr %20, align 2
+  %lcmp.mod.not = icmp eq i32 %.053, 4
   br i1 %lcmp.mod.not, label %.epilog-lcssa, label %.epil.preheader
 
-.epil.preheader:                                  ; preds = %.unr-lcssa, %bb.g
-  %indvars.iv.epil.init = phi i64 [ 0, %bb.g ], [ %indvars.iv.next.3, %.unr-lcssa ]
-  %lcmp.mod81 = icmp ne i64 %xtraiter, 0
-  tail call void @llvm.assume(i1 %lcmp.mod81)
-  br label %bb.i
+.epil.preheader:                                  ; preds = %.unr-lcssa
+  %21 = getelementptr inbounds nuw i8, ptr %5, i64 9
+  %22 = load i8, ptr %21, align 1
+  %23 = getelementptr i8, ptr %2, i64 7
+  %24 = load i8, ptr %23, align 1
+  %25 = and i8 %24, %22
+  %26 = getelementptr inbounds nuw i8, ptr %4, i64 9
+  store i8 %25, ptr %26, align 1
+  %exitcond.not.4 = icmp eq i32 %.053, 5
+  br i1 %exitcond.not.4, label %.epilog-lcssa, label %bb.i
 
-bb.i:                                             ; preds = %bb.i, %.epil.preheader
-  %indvars.iv.epil = phi i64 [ %indvars.iv.epil.init, %.epil.preheader ], [ %indvars.iv.next.epil, %bb.i ] ; 4 uses
-  %epil.iter = phi i64 [ 0, %.epil.preheader ], [ %epil.iter.next, %bb.i ]
-  %i.as = getelementptr i8, ptr %i.y, i64 %indvars.iv.epil
-  %i.at = load i8, ptr %i.as, align 1
-  %i.au = getelementptr i8, ptr %i.ab, i64 %indvars.iv.epil
+bb.i:                                             ; preds = %.epil.preheader
+  %i.as = getelementptr inbounds nuw i8, ptr %5, i64 10
+  %i.at = load i8, ptr %i.as, align 2
+  %i.au = getelementptr i8, ptr %2, i64 8
   %i.av = load i8, ptr %i.au, align 1
   %i.aw = and i8 %i.av, %i.at
-  %i.ax = getelementptr i8, ptr %i.ae, i64 %indvars.iv.epil
-  store i8 %i.aw, ptr %i.ax, align 1
-  %indvars.iv.next.epil = add nuw nsw i64 %indvars.iv.epil, 1
-  %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
-  %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %.epilog-lcssa, label %bb.i, !llvm.loop !19
+  %i.ax = getelementptr inbounds nuw i8, ptr %4, i64 10
+  store i8 %i.aw, ptr %i.ax, align 2
+  %epil.iter.cmp.not = icmp eq i32 %.053, 6
+  br i1 %epil.iter.cmp.not, label %.epilog-lcssa, label %27
 
-.epilog-lcssa:                                    ; preds = %bb.i, %.unr-lcssa
+27:                                               ; preds = %bb.i
+  %28 = getelementptr inbounds nuw i8, ptr %5, i64 11
+  %29 = load i8, ptr %28, align 1
+  %30 = getelementptr i8, ptr %2, i64 9
+  %31 = load i8, ptr %30, align 1
+  %32 = and i8 %31, %29
+  %33 = getelementptr inbounds nuw i8, ptr %4, i64 11
+  store i8 %32, ptr %33, align 1
+  br label %.epilog-lcssa
+
+.epilog-lcssa:                                    ; preds = %27, %bb.i, %.epil.preheader, %.unr-lcssa, %bb.h, %.new, %bb.g
   %i.ay = and i32 %i.ag, 16
   %.not63 = icmp eq i32 %i.ay, 0
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %5, i64 9
@@ -747,7 +745,7 @@ bb.a:                                             ; preds = %.preheader.preheade
 
 bb.b:                                             ; preds = %bb.a
   %i.aa = getelementptr i8, ptr %i.z, i64 128     ; 2 uses
-  %i.ab = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.aa, i64 7, ptr elementtype(i64) %i.aa) #8, !srcloc !14 ; 2 uses
+  %i.ab = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.aa, i64 7, ptr elementtype(i64) %i.aa) #8, !srcloc !13 ; 2 uses
   %i.ac = icmp ult i8 %i.ab, 2
   tail call void @llvm.assume(i1 %i.ac)
   %i.ad = trunc nuw i8 %i.ab to i1
@@ -765,7 +763,7 @@ bb.d:                                             ; preds = %bb.b, %bb.c, %bb.a
 
 bb.e:                                             ; preds = %bb.d
   %i.ag = getelementptr i8, ptr %i.af, i64 128    ; 2 uses
-  %i.ah = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.ag, i64 7, ptr elementtype(i64) %i.ag) #8, !srcloc !14 ; 2 uses
+  %i.ah = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.ag, i64 7, ptr elementtype(i64) %i.ag) #8, !srcloc !13 ; 2 uses
   %i.ai = icmp ult i8 %i.ah, 2
   tail call void @llvm.assume(i1 %i.ai)
   %i.aj = trunc nuw i8 %i.ah to i1
@@ -783,7 +781,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e, %bb.d
 
 bb.h:                                             ; preds = %bb.g
   %i.am = getelementptr i8, ptr %i.al, i64 128    ; 2 uses
-  %i.an = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.am, i64 7, ptr elementtype(i64) %i.am) #8, !srcloc !14 ; 2 uses
+  %i.an = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.am, i64 7, ptr elementtype(i64) %i.am) #8, !srcloc !13 ; 2 uses
   %i.ao = icmp ult i8 %i.an, 2
   tail call void @llvm.assume(i1 %i.ao)
   %i.ap = trunc nuw i8 %i.an to i1
@@ -801,7 +799,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h, %bb.g
 
 bb.k:                                             ; preds = %bb.j
   %i.as = getelementptr i8, ptr %i.ar, i64 128    ; 2 uses
-  %i.at = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.as, i64 7, ptr elementtype(i64) %i.as) #8, !srcloc !14 ; 2 uses
+  %i.at = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.as, i64 7, ptr elementtype(i64) %i.as) #8, !srcloc !13 ; 2 uses
   %i.au = icmp ult i8 %i.at, 2
   tail call void @llvm.assume(i1 %i.au)
   %i.av = trunc nuw i8 %i.at to i1
@@ -819,7 +817,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k, %bb.j
 
 bb.n:                                             ; preds = %bb.m
   %i.ay = getelementptr i8, ptr %i.ax, i64 128    ; 2 uses
-  %i.az = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.ay, i64 7, ptr elementtype(i64) %i.ay) #8, !srcloc !14 ; 2 uses
+  %i.az = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.ay, i64 7, ptr elementtype(i64) %i.ay) #8, !srcloc !13 ; 2 uses
   %i.ba = icmp ult i8 %i.az, 2
   tail call void @llvm.assume(i1 %i.ba)
   %i.bb = trunc nuw i8 %i.az to i1
@@ -837,7 +835,7 @@ bb.p:                                             ; preds = %bb.o, %bb.n, %bb.m
 
 bb.q:                                             ; preds = %bb.p
   %i.be = getelementptr i8, ptr %i.bd, i64 128    ; 2 uses
-  %i.bf = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.be, i64 7, ptr elementtype(i64) %i.be) #8, !srcloc !14 ; 2 uses
+  %i.bf = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.be, i64 7, ptr elementtype(i64) %i.be) #8, !srcloc !13 ; 2 uses
   %i.bg = icmp ult i8 %i.bf, 2
   tail call void @llvm.assume(i1 %i.bg)
   %i.bh = trunc nuw i8 %i.bf to i1
@@ -855,7 +853,7 @@ bb.s:                                             ; preds = %bb.r, %bb.q, %bb.p
 
 bb.t:                                             ; preds = %bb.s
   %i.bk = getelementptr i8, ptr %i.bj, i64 128    ; 2 uses
-  %i.bl = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.bk, i64 7, ptr elementtype(i64) %i.bk) #8, !srcloc !14 ; 2 uses
+  %i.bl = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.bk, i64 7, ptr elementtype(i64) %i.bk) #8, !srcloc !13 ; 2 uses
   %i.bm = icmp ult i8 %i.bl, 2
   tail call void @llvm.assume(i1 %i.bm)
   %i.bn = trunc nuw i8 %i.bl to i1
@@ -873,7 +871,7 @@ bb.v:                                             ; preds = %bb.u, %bb.t, %bb.s
 
 bb.w:                                             ; preds = %bb.v
   %i.bq = getelementptr i8, ptr %i.bp, i64 128    ; 2 uses
-  %i.br = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.bq, i64 7, ptr elementtype(i64) %i.bq) #8, !srcloc !14 ; 2 uses
+  %i.br = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.bq, i64 7, ptr elementtype(i64) %i.bq) #8, !srcloc !13 ; 2 uses
   %i.bs = icmp ult i8 %i.br, 2
   tail call void @llvm.assume(i1 %i.bs)
   %i.bt = trunc nuw i8 %i.br to i1
@@ -891,7 +889,7 @@ bb.y:                                             ; preds = %bb.x, %bb.w, %bb.v
 
 bb.z:                                             ; preds = %bb.y
   %i.bw = getelementptr i8, ptr %i.bv, i64 128    ; 2 uses
-  %i.bx = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.bw, i64 7, ptr elementtype(i64) %i.bw) #8, !srcloc !14 ; 2 uses
+  %i.bx = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.bw, i64 7, ptr elementtype(i64) %i.bw) #8, !srcloc !13 ; 2 uses
   %i.by = icmp ult i8 %i.bx, 2
   tail call void @llvm.assume(i1 %i.by)
   %i.bz = trunc nuw i8 %i.bx to i1
@@ -909,7 +907,7 @@ bb.ab:                                            ; preds = %bb.aa, %bb.z, %bb.y
 
 bb.ac:                                            ; preds = %bb.ab
   %i.cc = getelementptr i8, ptr %i.cb, i64 128    ; 2 uses
-  %i.cd = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.cc, i64 7, ptr elementtype(i64) %i.cc) #8, !srcloc !14 ; 2 uses
+  %i.cd = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.cc, i64 7, ptr elementtype(i64) %i.cc) #8, !srcloc !13 ; 2 uses
   %i.ce = icmp ult i8 %i.cd, 2
   tail call void @llvm.assume(i1 %i.ce)
   %i.cf = trunc nuw i8 %i.cd to i1
@@ -927,7 +925,7 @@ bb.ae:                                            ; preds = %bb.ad, %bb.ac, %bb.
 
 bb.af:                                            ; preds = %bb.ae
   %i.ci = getelementptr i8, ptr %i.ch, i64 128    ; 2 uses
-  %i.cj = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.ci, i64 7, ptr elementtype(i64) %i.ci) #8, !srcloc !14 ; 2 uses
+  %i.cj = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.ci, i64 7, ptr elementtype(i64) %i.ci) #8, !srcloc !13 ; 2 uses
   %i.ck = icmp ult i8 %i.cj, 2
   tail call void @llvm.assume(i1 %i.ck)
   %i.cl = trunc nuw i8 %i.cj to i1
@@ -945,7 +943,7 @@ bb.ah:                                            ; preds = %bb.ag, %bb.af, %bb.
 
 bb.ai:                                            ; preds = %bb.ah
   %i.co = getelementptr i8, ptr %i.cn, i64 128    ; 2 uses
-  %i.cp = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.co, i64 7, ptr elementtype(i64) %i.co) #8, !srcloc !14 ; 2 uses
+  %i.cp = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.co, i64 7, ptr elementtype(i64) %i.co) #8, !srcloc !13 ; 2 uses
   %i.cq = icmp ult i8 %i.cp, 2
   tail call void @llvm.assume(i1 %i.cq)
   %i.cr = trunc nuw i8 %i.cp to i1
@@ -963,7 +961,7 @@ bb.ak:                                            ; preds = %bb.aj, %bb.ai, %bb.
 
 bb.al:                                            ; preds = %bb.ak
   %i.cu = getelementptr i8, ptr %i.ct, i64 128    ; 2 uses
-  %i.cv = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.cu, i64 7, ptr elementtype(i64) %i.cu) #8, !srcloc !14 ; 2 uses
+  %i.cv = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.cu, i64 7, ptr elementtype(i64) %i.cu) #8, !srcloc !13 ; 2 uses
   %i.cw = icmp ult i8 %i.cv, 2
   tail call void @llvm.assume(i1 %i.cw)
   %i.cx = trunc nuw i8 %i.cv to i1
@@ -981,7 +979,7 @@ bb.an:                                            ; preds = %bb.am, %bb.al, %bb.
 
 bb.ao:                                            ; preds = %bb.an
   %i.da = getelementptr i8, ptr %i.cz, i64 128    ; 2 uses
-  %i.db = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.da, i64 7, ptr elementtype(i64) %i.da) #8, !srcloc !14 ; 2 uses
+  %i.db = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.da, i64 7, ptr elementtype(i64) %i.da) #8, !srcloc !13 ; 2 uses
   %i.dc = icmp ult i8 %i.db, 2
   tail call void @llvm.assume(i1 %i.dc)
   %i.dd = trunc nuw i8 %i.db to i1
@@ -999,7 +997,7 @@ bb.aq:                                            ; preds = %bb.ap, %bb.ao, %bb.
 
 bb.ar:                                            ; preds = %bb.aq
   %i.dg = getelementptr i8, ptr %i.df, i64 128    ; 2 uses
-  %i.dh = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.dg, i64 7, ptr elementtype(i64) %i.dg) #8, !srcloc !14 ; 2 uses
+  %i.dh = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.dg, i64 7, ptr elementtype(i64) %i.dg) #8, !srcloc !13 ; 2 uses
   %i.di = icmp ult i8 %i.dh, 2
   tail call void @llvm.assume(i1 %i.di)
   %i.dj = trunc nuw i8 %i.dh to i1
@@ -1017,7 +1015,7 @@ bb.at:                                            ; preds = %bb.as, %bb.ar, %bb.
 
 bb.au:                                            ; preds = %bb.at
   %i.dm = getelementptr i8, ptr %i.dl, i64 128    ; 2 uses
-  %i.dn = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.dm, i64 7, ptr elementtype(i64) %i.dm) #8, !srcloc !14 ; 2 uses
+  %i.dn = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.dm, i64 7, ptr elementtype(i64) %i.dm) #8, !srcloc !13 ; 2 uses
   %i.do = icmp ult i8 %i.dn, 2
   tail call void @llvm.assume(i1 %i.do)
   %i.dp = trunc nuw i8 %i.dn to i1
@@ -1062,7 +1060,7 @@ test_sta_flag.exit:
 
 bb.a:                                             ; preds = %test_sta_flag.exit, %bb.x
   %indvars.iv = phi i64 [ 0, %test_sta_flag.exit ], [ %indvars.iv.next, %bb.x ] ; 18 uses
-  %i.l = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.e, i64 range(i64 -2147483648, 32) %indvars.iv, ptr elementtype(i64) %i.e) #8, !srcloc !14 ; 2 uses
+  %i.l = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.e, i64 range(i64 -2147483648, 32) %indvars.iv, ptr elementtype(i64) %i.e) #8, !srcloc !13 ; 2 uses
   %i.m = icmp ult i8 %i.l, 2
   tail call void @llvm.assume(i1 %i.m)
   %i.n = trunc nuw i8 %i.l to i1
@@ -1074,7 +1072,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
-  %i.p = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.f, i64 range(i64 -2147483648, 32) %indvars.iv, ptr elementtype(i64) %i.f) #8, !srcloc !14 ; 2 uses
+  %i.p = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.f, i64 range(i64 -2147483648, 32) %indvars.iv, ptr elementtype(i64) %i.f) #8, !srcloc !13 ; 2 uses
   %i.q = icmp ult i8 %i.p, 2
   tail call void @llvm.assume(i1 %i.q)
   %i.r = trunc nuw i8 %i.p to i1
@@ -1089,7 +1087,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   br i1 %.not72, label %bb.f, label %bb.h
 
 bb.f:                                             ; preds = %bb.e
-  %i.t = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.g, i64 range(i64 -2147483648, 32) %indvars.iv, ptr elementtype(i64) %i.g) #8, !srcloc !14 ; 2 uses
+  %i.t = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.g, i64 range(i64 -2147483648, 32) %indvars.iv, ptr elementtype(i64) %i.g) #8, !srcloc !13 ; 2 uses
   %i.u = icmp ult i8 %i.t, 2
   tail call void @llvm.assume(i1 %i.u)
   %i.v = trunc nuw i8 %i.t to i1
@@ -1102,7 +1100,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.g, %bb.f, %bb.e
   %i.x = or disjoint i64 %indvars.iv, 16
-  %i.y = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.g, i64 range(i64 -2147483648, 32) %i.x, ptr elementtype(i64) %i.g) #8, !srcloc !14 ; 2 uses
+  %i.y = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.g, i64 range(i64 -2147483648, 32) %i.x, ptr elementtype(i64) %i.g) #8, !srcloc !13 ; 2 uses
   %i.z = icmp ult i8 %i.y, 2
   tail call void @llvm.assume(i1 %i.z)
   %i.aa = trunc nuw i8 %i.y to i1
@@ -1130,7 +1128,7 @@ bb.k:                                             ; preds = %bb.j
   %i.ak = getelementptr i8, ptr %i.aj, i64 240    ; 3 uses
   tail call void @_raw_spin_lock_bh(ptr noundef %i.ak) #10
   %i.al = getelementptr i8, ptr %i.ag, i64 -8     ; 2 uses
-  tail call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock orb ${1:b},$0", "=*m,iq,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i8) %i.al, i32 1, ptr elementtype(i8) %i.al) #8, !srcloc !25
+  tail call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock orb ${1:b},$0", "=*m,iq,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i8) %i.al, i32 1, ptr elementtype(i8) %i.al) #8, !srcloc !21
   %i.am = getelementptr i8, ptr %i.ag, i64 -32    ; 2 uses
   %i.an = load ptr, ptr %i.am, align 8
   %.not75 = icmp eq ptr %i.an, %i.am
@@ -1183,7 +1181,7 @@ bb.q:                                             ; preds = %bb.p
 
 bb.r:                                             ; preds = %bb.q
   %i.ax = getelementptr i8, ptr %i.aw, i64 128    ; 2 uses
-  %i.ay = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.ax, i64 6, ptr elementtype(i64) %i.ax) #8, !srcloc !14 ; 2 uses
+  %i.ay = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.ax, i64 6, ptr elementtype(i64) %i.ax) #8, !srcloc !13 ; 2 uses
   %i.az = icmp ult i8 %i.ay, 2
   tail call void @llvm.assume(i1 %i.az)
   %i.ba = trunc nuw i8 %i.ay to i1
@@ -1196,7 +1194,7 @@ bb.s:                                             ; preds = %bb.r
 
 bb.t:                                             ; preds = %bb.s, %bb.r, %bb.q
   %i.bc = getelementptr i8, ptr %i.aw, i64 128    ; 4 uses
-  %i.bd = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.bc, i64 5, ptr elementtype(i64) %i.bc) #8, !srcloc !14 ; 2 uses
+  %i.bd = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.bc, i64 5, ptr elementtype(i64) %i.bc) #8, !srcloc !13 ; 2 uses
   %i.be = icmp ult i8 %i.bd, 2
   tail call void @llvm.assume(i1 %i.be)
   %i.bf = trunc nuw i8 %i.bd to i1
@@ -1208,7 +1206,7 @@ bb.u:                                             ; preds = %bb.t
   br label %bb.v
 
 bb.v:                                             ; preds = %bb.u, %bb.t
-  %i.bi = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.bc, i64 7, ptr elementtype(i64) %i.bc) #8, !srcloc !14 ; 2 uses
+  %i.bi = tail call i8 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btrq  $2, $0", "=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.bc, i64 7, ptr elementtype(i64) %i.bc) #8, !srcloc !13 ; 2 uses
   %i.bj = icmp ult i8 %i.bi, 2
   tail call void @llvm.assume(i1 %i.bj)
   %i.bk = trunc nuw i8 %i.bi to i1
@@ -1222,7 +1220,7 @@ bb.w:                                             ; preds = %bb.v
 bb.x:                                             ; preds = %bb.o, %bb.v, %bb.w, %bb.p
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 16
-  br i1 %exitcond.not, label %.loopexit, label %bb.a, !llvm.loop !24
+  br i1 %exitcond.not, label %.loopexit, label %bb.a, !llvm.loop !20
 
 .loopexit:                                        ; preds = %bb.x, %.thread
   ret void
@@ -1435,9 +1433,9 @@ bb.b:                                             ; preds = %bb.a
   ]
 
 bb.c:                                             ; preds = %bb.b, %bb.b
-  tail call void asm sideeffect "2200: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2200b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2200) #8, !srcloc !26
-  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 1b - ., 8; .popsection", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str, ptr @.str.1, i32 524, i32 2305, i64 16) #8, !srcloc !27
-  tail call void asm sideeffect "2201: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2201b - ., 4; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2201) #8, !srcloc !28
+  tail call void asm sideeffect "2200: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2200b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2200) #8, !srcloc !23
+  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 1b - ., 8; .popsection", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str, ptr @.str.1, i32 524, i32 2305, i64 16) #8, !srcloc !24
+  tail call void asm sideeffect "2201: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2201b - ., 4; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2201) #8, !srcloc !25
   br label %.sink.split
 
 bb.d:                                             ; preds = %bb.b
@@ -1486,12 +1484,12 @@ bb.a:
   %i.a = getelementptr i8, ptr %0, i64 -5072
   %i.b = load i32, ptr %0, align 8
   %.not = icmp eq i32 %i.b, 2
-  br i1 %.not, label %.critedge, label %bb.b, !prof !29
+  br i1 %.not, label %.critedge, label %bb.b, !prof !26
 
 bb.b:                                             ; preds = %bb.a
-  tail call void asm sideeffect "2202: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2202b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2202) #8, !srcloc !30
-  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 1b - ., 8; .popsection", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str, ptr @.str.1, i32 559, i32 2307, i64 16) #8, !srcloc !31
-  tail call void asm sideeffect "2203: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2203b - ., 4; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2203) #8, !srcloc !32
+  tail call void asm sideeffect "2202: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2202b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2202) #8, !srcloc !27
+  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 1b - ., 8; .popsection", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str, ptr @.str.1, i32 559, i32 2307, i64 16) #8, !srcloc !28
+  tail call void asm sideeffect "2203: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2203b - ., 4; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2203) #8, !srcloc !29
   br label %bb.i
 
 .critedge:                                        ; preds = %bb.a
@@ -1504,21 +1502,21 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not25, label %bb.c, label %.critedge27, !prof !12
 
 bb.c:                                             ; preds = %.critedge
-  tail call void asm sideeffect "2206: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2206b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2206) #8, !srcloc !33
-  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 1b - ., 8; .popsection", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str, ptr @.str.1, i32 564, i32 2305, i64 16) #8, !srcloc !34
-  tail call void asm sideeffect "2207: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2207b - ., 4; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2207) #8, !srcloc !35
+  tail call void asm sideeffect "2206: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2206b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2206) #8, !srcloc !30
+  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 1b - ., 8; .popsection", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str, ptr @.str.1, i32 564, i32 2305, i64 16) #8, !srcloc !31
+  tail call void asm sideeffect "2207: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2207b - ., 4; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2207) #8, !srcloc !32
   br label %bb.h
 
 .critedge27:                                      ; preds = %.critedge
   %i.g = getelementptr i8, ptr %0, i64 -3216      ; 2 uses
   %i.h = load ptr, ptr %i.g, align 8
   callbr void asm sideeffect "1: jmp ${2:l} # objtool NOPs this \0A\09.pushsection __jump_table,  \22aw\22 \0A\09 .balign 8 \0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A.long 1b - . \0A\09.long ${2:l} - . \0A\09 .quad  ${0:c} + ${1:c} + 2 - . \0A\09.popsection \0A\09", "i,i,!i,~{dirflag},~{fpsr},~{flags}"(ptr nonnull getelementptr inbounds nuw (i8, ptr @__tracepoint_api_request_smps, i64 8), i1 false) #8
-          to label %trace_api_request_smps.exit [label %cpumask_test_cpu.exit.i.i], !srcloc !36
+          to label %trace_api_request_smps.exit [label %cpumask_test_cpu.exit.i.i], !srcloc !33
 
 cpumask_test_cpu.exit.i.i:                        ; preds = %.critedge27
-  %i.i = tail call i32 asm sideeffect "movl %gs:$1, $0", "=r,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @cpu_number) #8, !srcloc !37
+  %i.i = tail call i32 asm sideeffect "movl %gs:$1, $0", "=r,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) @cpu_number) #8, !srcloc !34
   %i.j = zext i32 %i.i to i64
-  %i.k = tail call i8 asm sideeffect " btq  $2,$1", "={@ccc},*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) @__cpu_online_mask, i64 range(i64 0, 4294967296) %i.j) #8, !srcloc !38 ; 2 uses
+  %i.k = tail call i8 asm sideeffect " btq  $2,$1", "={@ccc},*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) @__cpu_online_mask, i64 range(i64 0, 4294967296) %i.j) #8, !srcloc !35 ; 2 uses
   %i.l = icmp ult i8 %i.k, 2
   tail call void @llvm.assume(i1 %i.l)
   %i.m = trunc nuw i8 %i.k to i1
@@ -1526,8 +1524,8 @@ cpumask_test_cpu.exit.i.i:                        ; preds = %.critedge27
 
 bb.d:                                             ; preds = %cpumask_test_cpu.exit.i.i
   %i.n = load volatile ptr, ptr @tracepoint_srcu, align 8 ; 3 uses
-  tail call void asm sideeffect "incq %gs:$0", "=*m,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.n, ptr elementtype(i64) %i.n) #8, !srcloc !39
-  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #8, !srcloc !40
+  tail call void asm sideeffect "incq %gs:$0", "=*m,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.n, ptr elementtype(i64) %i.n) #8, !srcloc !36
+  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #8, !srcloc !37
   %i.o = load volatile ptr, ptr getelementptr inbounds nuw (i8, ptr @__tracepoint_api_request_smps, i64 56), align 8 ; 2 uses
   %.not.i.i = icmp eq ptr %i.o, null
   br i1 %.not.i.i, label %bb.f, label %bb.e
@@ -1539,9 +1537,9 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d
-  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #8, !srcloc !41
+  tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #8, !srcloc !38
   %i.s = getelementptr i8, ptr %i.n, i64 8        ; 2 uses
-  tail call void asm sideeffect "incq %gs:$0", "=*m,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.s, ptr elementtype(i64) %i.s) #8, !srcloc !42
+  tail call void asm sideeffect "incq %gs:$0", "=*m,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.s, ptr elementtype(i64) %i.s) #8, !srcloc !39
   br label %trace_api_request_smps.exit
 
 trace_api_request_smps.exit:                      ; preds = %.critedge27, %cpumask_test_cpu.exit.i.i, %bb.f
@@ -1583,9 +1581,9 @@ bb.a:
   br i1 %.not, label %bb.b, label %.critedge, !prof !12
 
 bb.b:                                             ; preds = %bb.a
-  tail call void asm sideeffect "2209: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2209b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2209) #8, !srcloc !43
-  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 1b - ., 8; .popsection", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str, ptr @.str.1, i32 596, i32 2305, i64 16) #8, !srcloc !44
-  tail call void asm sideeffect "2210: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2210b - ., 4; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2210) #8, !srcloc !45
+  tail call void asm sideeffect "2209: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2209b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2209) #8, !srcloc !40
+  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 1b - ., 8; .popsection", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str, ptr @.str.1, i32 596, i32 2305, i64 16) #8, !srcloc !41
+  tail call void asm sideeffect "2210: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 2210b - ., 4; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 2210) #8, !srcloc !42
   br label %bb.d
 
 .critedge:                                        ; preds = %bb.a
@@ -1679,37 +1677,34 @@ attributes #10 = { noredzone nounwind "no-builtin-wcslen" }
 !10 = !{i8 0, i8 2}
 !11 = !{}
 !12 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!13 = !{!"llvm.loop.mustprogress"}
-!14 = !{i64 2148246223, i64 2148246262, i64 2148246283, i64 2148246320, i64 2148246343, i64 2148246352}
-!15 = !{i64 2168449097, i64 2168448967}
-!16 = !{i64 2168449628, i64 2168450667, i64 2168450700, i64 2168450735, i64 2168450751, i64 2168451678, i64 2168451736, i64 2168451785, i64 2168451595, i64 2168450810, i64 2168450842, i64 2168450925}
-!17 = !{i64 2168452086, i64 2168451957}
-!18 = distinct !{!18, !13}
-!19 = distinct !{!19, !23}
-!20 = !{i64 2168453699, i64 2168453569}
-!21 = !{i64 2168454230, i64 2168455310, i64 2168455343, i64 2168455378, i64 2168455394, i64 2168456321, i64 2168456379, i64 2168456428, i64 2168456238, i64 2168455453, i64 2168455485, i64 2168455568}
-!22 = !{i64 2168456730, i64 2168456601}
-!23 = !{!"llvm.loop.unroll.disable"}
-!24 = distinct !{!24, !13}
-!25 = !{i64 2148236962, i64 2148237001, i64 2148237022, i64 2148237059, i64 2148237082, i64 2148236953}
-!26 = !{i64 2168464317, i64 2168464187}
-!27 = !{i64 2168464848, i64 2168465887, i64 2168465920, i64 2168465955, i64 2168465971, i64 2168466898, i64 2168466956, i64 2168467005, i64 2168466815, i64 2168466030, i64 2168466062, i64 2168466145}
-!28 = !{i64 2168467307, i64 2168467178}
-!29 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!30 = !{i64 2168468739, i64 2168468609}
-!31 = !{i64 2168469270, i64 2168470343, i64 2168470376, i64 2168470411, i64 2168470427, i64 2168471354, i64 2168471412, i64 2168471461, i64 2168471271, i64 2168470486, i64 2168470518, i64 2168470601}
-!32 = !{i64 2168471763, i64 2168471634}
-!33 = !{i64 2168476368, i64 2168476238}
-!34 = !{i64 2168476899, i64 2168477942, i64 2168477975, i64 2168478010, i64 2168478026, i64 2168478953, i64 2168479011, i64 2168479060, i64 2168478870, i64 2168478085, i64 2168478117, i64 2168478200}
-!35 = !{i64 2168479362, i64 2168479233}
-!36 = !{i64 2148914400, i64 2148914440, i64 2148914557, i64 2148914578, i64 2148914621, i64 2148914636, i64 2148914669, i64 2148914703, i64 2148914727}
-!37 = !{i64 2167799222}
-!38 = !{i64 2148250206}
-!39 = !{i64 2152035893}
-!40 = !{i64 2152039195}
-!41 = !{i64 2152039617}
-!42 = !{i64 2152051399}
-!43 = !{i64 2168487634, i64 2168487504}
-!44 = !{i64 2168488165, i64 2168489208, i64 2168489241, i64 2168489276, i64 2168489292, i64 2168490219, i64 2168490277, i64 2168490326, i64 2168490136, i64 2168489351, i64 2168489383, i64 2168489466}
-!45 = !{i64 2168490628, i64 2168490499}
+!13 = !{i64 2148246223, i64 2148246262, i64 2148246283, i64 2148246320, i64 2148246343, i64 2148246352}
+!14 = !{i64 2168449097, i64 2168448967}
+!15 = !{i64 2168449628, i64 2168450667, i64 2168450700, i64 2168450735, i64 2168450751, i64 2168451678, i64 2168451736, i64 2168451785, i64 2168451595, i64 2168450810, i64 2168450842, i64 2168450925}
+!16 = !{i64 2168452086, i64 2168451957}
+!17 = !{i64 2168453699, i64 2168453569}
+!18 = !{i64 2168454230, i64 2168455310, i64 2168455343, i64 2168455378, i64 2168455394, i64 2168456321, i64 2168456379, i64 2168456428, i64 2168456238, i64 2168455453, i64 2168455485, i64 2168455568}
+!19 = !{i64 2168456730, i64 2168456601}
+!20 = distinct !{!20, !22}
+!21 = !{i64 2148236962, i64 2148237001, i64 2148237022, i64 2148237059, i64 2148237082, i64 2148236953}
+!22 = !{!"llvm.loop.mustprogress"}
+!23 = !{i64 2168464317, i64 2168464187}
+!24 = !{i64 2168464848, i64 2168465887, i64 2168465920, i64 2168465955, i64 2168465971, i64 2168466898, i64 2168466956, i64 2168467005, i64 2168466815, i64 2168466030, i64 2168466062, i64 2168466145}
+!25 = !{i64 2168467307, i64 2168467178}
+!26 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!27 = !{i64 2168468739, i64 2168468609}
+!28 = !{i64 2168469270, i64 2168470343, i64 2168470376, i64 2168470411, i64 2168470427, i64 2168471354, i64 2168471412, i64 2168471461, i64 2168471271, i64 2168470486, i64 2168470518, i64 2168470601}
+!29 = !{i64 2168471763, i64 2168471634}
+!30 = !{i64 2168476368, i64 2168476238}
+!31 = !{i64 2168476899, i64 2168477942, i64 2168477975, i64 2168478010, i64 2168478026, i64 2168478953, i64 2168479011, i64 2168479060, i64 2168478870, i64 2168478085, i64 2168478117, i64 2168478200}
+!32 = !{i64 2168479362, i64 2168479233}
+!33 = !{i64 2148914400, i64 2148914440, i64 2148914557, i64 2148914578, i64 2148914621, i64 2148914636, i64 2148914669, i64 2148914703, i64 2148914727}
+!34 = !{i64 2167799222}
+!35 = !{i64 2148250206}
+!36 = !{i64 2152035893}
+!37 = !{i64 2152039195}
+!38 = !{i64 2152039617}
+!39 = !{i64 2152051399}
+!40 = !{i64 2168487634, i64 2168487504}
+!41 = !{i64 2168488165, i64 2168489208, i64 2168489241, i64 2168489276, i64 2168489292, i64 2168490219, i64 2168490277, i64 2168490326, i64 2168490136, i64 2168489351, i64 2168489383, i64 2168489466}
+!42 = !{i64 2168490628, i64 2168490499}
 end_hunk_0

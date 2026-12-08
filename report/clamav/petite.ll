@@ -1,8 +1,9 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/clamav/original/petite?download=true
 inline.NumInlined: 8
 inline.NumDeleted: 1
+loop-unroll.NumCompletelyUnrolled: 1
 loop-unroll.NumRuntimeUnrolled: 2
-loop-unroll.NumUnrolled: 2
+loop-unroll.NumUnrolled: 3
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -58,7 +59,7 @@ bb.c:                                             ; preds = %.sink.split, %bb.b
   %i.q = icmp ugt i32 %2, 7                       ; 2 uses
   %.not1501 = icmp eq i32 %4, 0
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 %i.n
-  %i.s = getelementptr inbounds i8, ptr %i.r, i64 -1 ; 8 uses
+  %i.s = getelementptr inbounds i8, ptr %i.r, i64 -1 ; 15 uses
   %i.t = zext nneg i32 %.0802 to i64
   %i.u = sub nsw i64 0, %i.t                      ; 3 uses
   %i.v = add nuw nsw i32 %.0801, %.0802
@@ -461,14 +462,12 @@ bb.bq:                                            ; preds = %bb.bl, %bb.bm, %bb.
   br label %.thread1189
 
 bb.br:                                            ; preds = %.loopexit1231
-  %11 = icmp ult i32 %i.gk, 65536                 ; 3 uses
+  %11 = icmp ugt i32 %i.gk, 65535                 ; 3 uses
   %i.hv = icmp ult i32 %i.gk, 262144              ; 3 uses
-  %. = select i1 %i.hv, i32 32383, i32 31999
-  %.1009 = select i1 %i.hv, i32 1663, i32 1279
-  %.1010 = select i1 %i.hv, i32 7, i32 8
-  %i.hw = select i1 %11, i32 16287, i32 %.
-  %i.hx = select i1 %11, i32 927, i32 %.1009
-  %.0737 = select i1 %11, i32 5, i32 %.1010
+  %.1010 = select i1 %i.hv, i32 32383, i32 31999
+  %i.hw = select i1 %i.hv, i32 1663, i32 1279
+  %i.hx = select i1 %11, i32 %.1010, i32 16287
+  %.0737 = select i1 %11, i32 %i.hw, i32 927
   %.not947 = icmp ult i32 %i.af, %1
   br i1 %.not947, label %bb.bu, label %bb.bs
 
@@ -585,10 +584,10 @@ bb.cc:                                            ; preds = %bb.ca
   %i.je = add i32 %.07791427, -1
   br label %.loopexit1228
 
-.preheader1230:                                   ; preds = %doubledl.exit, %doubledl.exit1053.a
-  %.11114 = phi ptr [ %.111124.a, %doubledl.exit1053.a ], [ %.71120, %doubledl.exit ] ; 5 uses
-  %.11105 = phi i8 [ %.016.i1048.a, %doubledl.exit1053.a ], [ %.016.i, %doubledl.exit ] ; 3 uses
-  %.1775 = phi i32 [ %i.jq, %doubledl.exit1053.a ], [ 1, %doubledl.exit ] ; 2 uses
+.preheader1230:                                   ; preds = %doubledl.exit, %doubledl.exit1053
+  %.11114 = phi ptr [ %.111124, %doubledl.exit1053 ], [ %.71120, %doubledl.exit ] ; 5 uses
+  %.11105 = phi i8 [ %.016.i1048, %doubledl.exit1053 ], [ %.016.i, %doubledl.exit ] ; 3 uses
+  %.1775 = phi i32 [ %i.jq, %doubledl.exit1053 ], [ 1, %doubledl.exit ] ; 2 uses
   %i.jf = shl i8 %.11105, 1
   %i.jg = and i8 %.11105, 127
   %.not.i1040 = icmp eq i8 %i.jg, 0
@@ -627,109 +626,319 @@ bb.cg:                                            ; preds = %doubledl.exit1046
   %i.jn = lshr i8 %.0.i1042, 7
   %i.jo = zext nneg i8 %i.jn to i32
   %i.jp = shl nsw i32 %.1775, 1
-  %i.jq = or disjoint i32 %i.jp, %i.jo            ; 4 uses
+  %i.jq = or disjoint i32 %i.jp, %i.jo            ; 5 uses
   %i.jr = shl i8 %.016.i1041, 1
   %i.js = and i8 %.016.i1041, 127
   %.not.i1047 = icmp eq i8 %i.js, 0
-  br i1 %.not.i1047, label %bb.ch, label %doubledl.exit1053.a
+  br i1 %.not.i1047, label %12, label %doubledl.exit1053
 
-bb.ch:                                            ; preds = %bb.cg
-  %i.jt = icmp uge ptr %.91122, %0
-  %.not20.i1051.a = icmp ult ptr %.91122, %i.s
+12:                                               ; preds = %bb.cg
+  %13 = icmp uge ptr %.91122, %0
+  %.not20.i1051 = icmp ult ptr %.91122, %i.s
+  %or.cond.i1052 = select i1 %13, i1 %.not20.i1051, i1 false
+  br i1 %or.cond.i1052, label %14, label %doubledl.exit1053.thread
+
+14:                                               ; preds = %12
+  %15 = load i8, ptr %.91122, align 1, !tbaa !15  ; 2 uses
+  %16 = shl i8 %15, 1
+  %17 = or disjoint i8 %16, 1
+  %18 = getelementptr inbounds nuw i8, ptr %.91122, i64 1
+  br label %doubledl.exit1053
+
+doubledl.exit1053:                                ; preds = %bb.cg, %14
+  %.111124 = phi ptr [ %18, %14 ], [ %.91122, %bb.cg ] ; 7 uses
+  %.016.i1048 = phi i8 [ %17, %14 ], [ %i.jr, %bb.cg ] ; 5 uses
+  %.0.i1049 = phi i8 [ %15, %14 ], [ %.016.i1041, %bb.cg ]
+  %cond1213 = icmp sgt i8 %.0.i1049, -1
+  br i1 %cond1213, label %19, label %.preheader1230
+
+doubledl.exit1053.thread:                         ; preds = %12
+  tail call void @free(ptr noundef %i.gs) #6
+  br label %.thread1189
+
+19:                                               ; preds = %doubledl.exit1053
+  %20 = icmp sgt i32 %i.jq, 2
+  br i1 %20, label %21, label %bb.cr
+
+21:                                               ; preds = %19
+  %22 = shl i8 %.016.i1048, 1
+  %23 = and i8 %.016.i1048, 127
+  %.not.i1054 = icmp eq i8 %23, 0
+  br i1 %.not.i1054, label %bb.ch, label %doubledl.exit1053.a
+
+bb.ch:                                            ; preds = %21
+  %i.jt = icmp uge ptr %.111124, %0
+  %.not20.i1051.a = icmp ult ptr %.111124, %i.s
   %or.cond.i1052.a = select i1 %i.jt, i1 %.not20.i1051.a, i1 false
-  br i1 %or.cond.i1052.a, label %bb.ci, label %doubledl.exit1053.thread.a
+  br i1 %or.cond.i1052.a, label %bb.ci, label %doubledl.exit1060.thread
 
 bb.ci:                                            ; preds = %bb.ch
-  %i.ju = load i8, ptr %.91122, align 1, !tbaa !15 ; 2 uses
+  %i.ju = load i8, ptr %.111124, align 1, !tbaa !15 ; 2 uses
   %i.jv = shl i8 %i.ju, 1
   %i.jw = or disjoint i8 %i.jv, 1
-  %i.jx = getelementptr inbounds nuw i8, ptr %.91122, i64 1
+  %i.jx = getelementptr inbounds nuw i8, ptr %.111124, i64 1
   br label %doubledl.exit1053.a
 
-doubledl.exit1053.a:                              ; preds = %bb.cg, %bb.ci
-  %.111124.a = phi ptr [ %i.jx, %bb.ci ], [ %.91122, %bb.cg ] ; 3 uses
-  %.016.i1048.a = phi i8 [ %i.jw, %bb.ci ], [ %i.jr, %bb.cg ] ; 3 uses
-  %.0.i1049.a = phi i8 [ %i.ju, %bb.ci ], [ %.016.i1041, %bb.cg ]
-  %cond1213.a = icmp sgt i8 %.0.i1049.a, -1
-  br i1 %cond1213.a, label %bb.cj, label %.preheader1230
+doubledl.exit1053.a:                              ; preds = %21, %bb.ci
+  %.111124.a = phi ptr [ %i.jx, %bb.ci ], [ %.111124, %21 ] ; 5 uses
+  %.016.i1048.a = phi i8 [ %i.jw, %bb.ci ], [ %22, %21 ] ; 3 uses
+  %.0.i1049.a = phi i8 [ %i.ju, %bb.ci ], [ %.016.i1048, %21 ]
+  %cond1213.a = icmp sgt i32 %i.jq, 1073741825
+  br i1 %cond1213.a, label %doubledl.exit1053.thread.a, label %24
 
-doubledl.exit1053.thread.a:                       ; preds = %bb.ch
+doubledl.exit1060.thread:                         ; preds = %104, %88, %79, %64, %bb.cm, %46, %32, %bb.ch
   tail call void @free(ptr noundef %i.gs) #6
   br label %.thread1189
 
-bb.cj:                                            ; preds = %doubledl.exit1053.a
-  %i.jy = icmp sgt i32 %i.jq, 2
-  br i1 %i.jy, label %bb.ck, label %bb.cr
-
-bb.ck:                                            ; preds = %bb.cj
-  %12 = add nsw i32 %i.jq, -3
-  br label %bb.cl
-
-bb.cl:                                            ; preds = %bb.cp, %bb.ck
-  %.21115 = phi ptr [ %.111124.a, %bb.ck ], [ %.131126, %bb.cp ] ; 5 uses
-  %.2 = phi i8 [ %.016.i1048.a, %bb.ck ], [ %.016.i1055, %bb.cp ] ; 3 uses
-  %.2776 = phi i32 [ %12, %bb.ck ], [ %i.kk, %bb.cp ] ; 2 uses
-  %.0765 = phi i32 [ %.0737, %bb.ck ], [ %13, %bb.cp ]
-  %i.jz = shl i8 %.2, 1
-  %i.ka = and i8 %.2, 127
-  %.not.i1054.a = icmp eq i8 %i.ka, 0
-  br i1 %.not.i1054.a, label %bb.cm, label %doubledl.exit1060
-
-bb.cm:                                            ; preds = %bb.cl
-  %i.kb = icmp uge ptr %.21115, %0
-  %.not20.i1058 = icmp ult ptr %.21115, %i.s
-  %or.cond.i1059 = select i1 %i.kb, i1 %.not20.i1058, i1 false
-  br i1 %or.cond.i1059, label %bb.cn, label %doubledl.exit1060.thread.a
-
-bb.cn:                                            ; preds = %bb.cm
-  %i.kc = load i8, ptr %.21115, align 1, !tbaa !15 ; 2 uses
-  %i.kd = shl i8 %i.kc, 1
-  %i.ke = or disjoint i8 %i.kd, 1
-  %i.kf = getelementptr inbounds nuw i8, ptr %.21115, i64 1
-  br label %doubledl.exit1060
-
-doubledl.exit1060:                                ; preds = %bb.cl, %bb.cn
-  %.131126 = phi ptr [ %i.kf, %bb.cn ], [ %.21115, %bb.cl ] ; 2 uses
-  %.016.i1055 = phi i8 [ %i.ke, %bb.cn ], [ %i.jz, %bb.cl ] ; 2 uses
-  %.0.i1056 = phi i8 [ %i.kc, %bb.cn ], [ %.2, %bb.cl ]
-  %i.kg = icmp sgt i32 %.2776, 1073741822
-  br i1 %i.kg, label %bb.co, label %bb.cp
-
-doubledl.exit1060.thread.a:                       ; preds = %bb.cm
-  tail call void @free(ptr noundef %i.gs) #6
-  br label %.thread1189
-
-bb.co:                                            ; preds = %doubledl.exit1060
+doubledl.exit1053.thread.a:                       ; preds = %doubledl.exit1060.7, %doubledl.exit1060.6, %doubledl.exit1060.5, %doubledl.exit1060.4, %doubledl.exit1060, %doubledl.exit1060.2, %bb.cj, %doubledl.exit1053.a
   tail call void @free(ptr noundef %i.gs) #6
   tail call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.7) #6
   br label %.thread1189
 
-bb.cp:                                            ; preds = %doubledl.exit1060
-  %i.kh = lshr i8 %.0.i1056, 7
-  %i.ki = zext nneg i8 %i.kh to i32
-  %i.kj = shl nsw i32 %.2776, 1
-  %i.kk = or disjoint i32 %i.kj, %i.ki            ; 4 uses
-  %13 = add i32 %.0765, -1                        ; 2 uses
-  %.not969 = icmp eq i32 %13, 0
-  br i1 %.not969, label %bb.cq, label %bb.cl
+24:                                               ; preds = %doubledl.exit1053.a
+  %25 = lshr i8 %.0.i1049.a, 7
+  %26 = zext nneg i8 %25 to i32
+  %27 = shl nuw i32 %i.jq, 1
+  %28 = add i32 %27, -6
+  %29 = or disjoint i32 %28, %26                  ; 2 uses
+  %30 = shl i8 %.016.i1048.a, 1
+  %31 = and i8 %.016.i1048.a, 127
+  %.not.i1054.1 = icmp eq i8 %31, 0
+  br i1 %.not.i1054.1, label %32, label %bb.cj
 
-bb.cq:                                            ; preds = %bb.cp
-  %i.kl = xor i32 %i.kk, -1
-  %i.km = icmp slt i32 %i.hx, %i.kk
+32:                                               ; preds = %24
+  %33 = icmp uge ptr %.111124.a, %0
+  %.not20.i1058.1 = icmp ult ptr %.111124.a, %i.s
+  %or.cond.i1059.1 = select i1 %33, i1 %.not20.i1058.1, i1 false
+  br i1 %or.cond.i1059.1, label %34, label %doubledl.exit1060.thread
+
+34:                                               ; preds = %32
+  %35 = load i8, ptr %.111124.a, align 1, !tbaa !15 ; 2 uses
+  %36 = shl i8 %35, 1
+  %37 = or disjoint i8 %36, 1
+  %38 = getelementptr inbounds nuw i8, ptr %.111124.a, i64 1
+  br label %bb.cj
+
+bb.cj:                                            ; preds = %34, %24
+  %.131126.1 = phi ptr [ %38, %34 ], [ %.111124.a, %24 ] ; 5 uses
+  %.016.i1055.1 = phi i8 [ %37, %34 ], [ %30, %24 ] ; 3 uses
+  %.0.i1056.1 = phi i8 [ %35, %34 ], [ %.016.i1048.a, %24 ]
+  %i.jy = icmp sgt i32 %29, 1073741822
+  br i1 %i.jy, label %doubledl.exit1053.thread.a, label %39
+
+39:                                               ; preds = %bb.cj
+  %40 = lshr i8 %.0.i1056.1, 7
+  %41 = zext nneg i8 %40 to i32
+  %42 = shl nsw i32 %29, 1
+  %43 = or disjoint i32 %42, %41                  ; 2 uses
+  %44 = shl i8 %.016.i1055.1, 1
+  %45 = and i8 %.016.i1055.1, 127
+  %.not.i1054.2 = icmp eq i8 %45, 0
+  br i1 %.not.i1054.2, label %46, label %doubledl.exit1060.2
+
+46:                                               ; preds = %39
+  %47 = icmp uge ptr %.131126.1, %0
+  %.not20.i1058.2 = icmp ult ptr %.131126.1, %i.s
+  %or.cond.i1059.2 = select i1 %47, i1 %.not20.i1058.2, i1 false
+  br i1 %or.cond.i1059.2, label %bb.ck, label %doubledl.exit1060.thread
+
+bb.ck:                                            ; preds = %46
+  %48 = load i8, ptr %.131126.1, align 1, !tbaa !15 ; 2 uses
+  %49 = shl i8 %48, 1
+  %50 = or disjoint i8 %49, 1
+  %51 = getelementptr inbounds nuw i8, ptr %.131126.1, i64 1
+  br label %doubledl.exit1060.2
+
+doubledl.exit1060.2:                              ; preds = %bb.ck, %39
+  %.131126.2 = phi ptr [ %51, %bb.ck ], [ %.131126.1, %39 ] ; 5 uses
+  %.016.i1055.2 = phi i8 [ %50, %bb.ck ], [ %44, %39 ] ; 3 uses
+  %.0.i1056.2 = phi i8 [ %48, %bb.ck ], [ %.016.i1055.1, %39 ]
+  %52 = icmp sgt i32 %43, 1073741822
+  br i1 %52, label %doubledl.exit1053.thread.a, label %bb.cl
+
+bb.cl:                                            ; preds = %doubledl.exit1060.2
+  %53 = lshr i8 %.0.i1056.2, 7
+  %54 = zext nneg i8 %53 to i32
+  %55 = shl nsw i32 %43, 1
+  %56 = or disjoint i32 %55, %54                  ; 2 uses
+  %i.jz = shl i8 %.016.i1055.2, 1
+  %i.ka = and i8 %.016.i1055.2, 127
+  %.not.i1054.a = icmp eq i8 %i.ka, 0
+  br i1 %.not.i1054.a, label %bb.cm, label %doubledl.exit1060
+
+bb.cm:                                            ; preds = %bb.cl
+  %i.kb = icmp uge ptr %.131126.2, %0
+  %.not20.i1058 = icmp ult ptr %.131126.2, %i.s
+  %or.cond.i1059 = select i1 %i.kb, i1 %.not20.i1058, i1 false
+  br i1 %or.cond.i1059, label %bb.cn, label %doubledl.exit1060.thread
+
+bb.cn:                                            ; preds = %bb.cm
+  %i.kc = load i8, ptr %.131126.2, align 1, !tbaa !15 ; 2 uses
+  %i.kd = shl i8 %i.kc, 1
+  %i.ke = or disjoint i8 %i.kd, 1
+  %i.kf = getelementptr inbounds nuw i8, ptr %.131126.2, i64 1
+  br label %doubledl.exit1060
+
+doubledl.exit1060:                                ; preds = %bb.cn, %bb.cl
+  %.131126 = phi ptr [ %i.kf, %bb.cn ], [ %.131126.2, %bb.cl ] ; 5 uses
+  %.016.i1055 = phi i8 [ %i.ke, %bb.cn ], [ %i.jz, %bb.cl ] ; 3 uses
+  %.0.i1056 = phi i8 [ %i.kc, %bb.cn ], [ %.016.i1055.2, %bb.cl ]
+  %i.kg = icmp sgt i32 %56, 1073741822
+  br i1 %i.kg, label %doubledl.exit1053.thread.a, label %57
+
+57:                                               ; preds = %doubledl.exit1060
+  %58 = lshr i8 %.0.i1056, 7
+  %59 = zext nneg i8 %58 to i32
+  %60 = shl nsw i32 %56, 1
+  %61 = or disjoint i32 %60, %59                  ; 2 uses
+  %62 = shl i8 %.016.i1055, 1
+  %63 = and i8 %.016.i1055, 127
+  %.not.i1054.4 = icmp eq i8 %63, 0
+  br i1 %.not.i1054.4, label %64, label %doubledl.exit1060.4
+
+64:                                               ; preds = %57
+  %65 = icmp uge ptr %.131126, %0
+  %.not20.i1058.4 = icmp ult ptr %.131126, %i.s
+  %or.cond.i1059.4 = select i1 %65, i1 %.not20.i1058.4, i1 false
+  br i1 %or.cond.i1059.4, label %doubledl.exit1060.thread.a, label %doubledl.exit1060.thread
+
+doubledl.exit1060.thread.a:                       ; preds = %64
+  %66 = load i8, ptr %.131126, align 1, !tbaa !15 ; 2 uses
+  %67 = shl i8 %66, 1
+  %68 = or disjoint i8 %67, 1
+  %69 = getelementptr inbounds nuw i8, ptr %.131126, i64 1
+  br label %doubledl.exit1060.4
+
+doubledl.exit1060.4:                              ; preds = %doubledl.exit1060.thread.a, %57
+  %.131126.4 = phi ptr [ %69, %doubledl.exit1060.thread.a ], [ %.131126, %57 ] ; 6 uses
+  %.016.i1055.4 = phi i8 [ %68, %doubledl.exit1060.thread.a ], [ %62, %57 ] ; 4 uses
+  %.0.i1056.4 = phi i8 [ %66, %doubledl.exit1060.thread.a ], [ %.016.i1055, %57 ]
+  %70 = icmp sgt i32 %61, 1073741822
+  br i1 %70, label %doubledl.exit1053.thread.a, label %71
+
+71:                                               ; preds = %doubledl.exit1060.4
+  %72 = lshr i8 %.0.i1056.4, 7
+  %73 = zext nneg i8 %72 to i32
+  %74 = shl nsw i32 %61, 1
+  %75 = or disjoint i32 %74, %73                  ; 3 uses
+  br i1 %11, label %76, label %bb.cq
+
+76:                                               ; preds = %71
+  %77 = shl i8 %.016.i1055.4, 1
+  %78 = and i8 %.016.i1055.4, 127
+  %.not.i1054.5 = icmp eq i8 %78, 0
+  br i1 %.not.i1054.5, label %79, label %doubledl.exit1060.5
+
+79:                                               ; preds = %76
+  %80 = icmp uge ptr %.131126.4, %0
+  %.not20.i1058.5 = icmp ult ptr %.131126.4, %i.s
+  %or.cond.i1059.5 = select i1 %80, i1 %.not20.i1058.5, i1 false
+  br i1 %or.cond.i1059.5, label %bb.co, label %doubledl.exit1060.thread
+
+bb.co:                                            ; preds = %79
+  %81 = load i8, ptr %.131126.4, align 1, !tbaa !15 ; 2 uses
+  %82 = shl i8 %81, 1
+  %83 = or disjoint i8 %82, 1
+  %84 = getelementptr inbounds nuw i8, ptr %.131126.4, i64 1
+  br label %doubledl.exit1060.5
+
+doubledl.exit1060.5:                              ; preds = %bb.co, %76
+  %.131126.5 = phi ptr [ %84, %bb.co ], [ %.131126.4, %76 ] ; 5 uses
+  %.016.i1055.5 = phi i8 [ %83, %bb.co ], [ %77, %76 ] ; 3 uses
+  %.0.i1056.5 = phi i8 [ %81, %bb.co ], [ %.016.i1055.4, %76 ]
+  %85 = icmp sgt i32 %75, 1073741822
+  br i1 %85, label %doubledl.exit1053.thread.a, label %bb.cp
+
+bb.cp:                                            ; preds = %doubledl.exit1060.5
+  %i.kh = lshr i8 %.0.i1056.5, 7
+  %i.ki = zext nneg i8 %i.kh to i32
+  %i.kj = shl nsw i32 %75, 1
+  %i.kk = or disjoint i32 %i.kj, %i.ki            ; 2 uses
+  %86 = shl i8 %.016.i1055.5, 1
+  %87 = and i8 %.016.i1055.5, 127
+  %.not969 = icmp eq i8 %87, 0
+  br i1 %.not969, label %88, label %doubledl.exit1060.6
+
+88:                                               ; preds = %bb.cp
+  %89 = icmp uge ptr %.131126.5, %0
+  %.not20.i1058.6 = icmp ult ptr %.131126.5, %i.s
+  %or.cond.i1059.6 = select i1 %89, i1 %.not20.i1058.6, i1 false
+  br i1 %or.cond.i1059.6, label %90, label %doubledl.exit1060.thread
+
+90:                                               ; preds = %88
+  %91 = load i8, ptr %.131126.5, align 1, !tbaa !15 ; 2 uses
+  %92 = shl i8 %91, 1
+  %93 = or disjoint i8 %92, 1
+  %94 = getelementptr inbounds nuw i8, ptr %.131126.5, i64 1
+  br label %doubledl.exit1060.6
+
+doubledl.exit1060.6:                              ; preds = %90, %bb.cp
+  %.131126.6 = phi ptr [ %94, %90 ], [ %.131126.5, %bb.cp ] ; 6 uses
+  %.016.i1055.6 = phi i8 [ %93, %90 ], [ %86, %bb.cp ] ; 4 uses
+  %.0.i1056.6 = phi i8 [ %91, %90 ], [ %.016.i1055.5, %bb.cp ]
+  %95 = icmp sgt i32 %i.kk, 1073741822
+  br i1 %95, label %doubledl.exit1053.thread.a, label %96
+
+96:                                               ; preds = %doubledl.exit1060.6
+  %97 = lshr i8 %.0.i1056.6, 7
+  %98 = zext nneg i8 %97 to i32
+  %99 = shl nsw i32 %i.kk, 1
+  %100 = or disjoint i32 %99, %98                 ; 3 uses
+  br i1 %i.hv, label %bb.cq, label %101
+
+101:                                              ; preds = %96
+  %102 = shl i8 %.016.i1055.6, 1
+  %103 = and i8 %.016.i1055.6, 127
+  %.not.i1054.7 = icmp eq i8 %103, 0
+  br i1 %.not.i1054.7, label %104, label %doubledl.exit1060.7
+
+104:                                              ; preds = %101
+  %105 = icmp uge ptr %.131126.6, %0
+  %.not20.i1058.7 = icmp ult ptr %.131126.6, %i.s
+  %or.cond.i1059.7 = select i1 %105, i1 %.not20.i1058.7, i1 false
+  br i1 %or.cond.i1059.7, label %106, label %doubledl.exit1060.thread
+
+106:                                              ; preds = %104
+  %107 = load i8, ptr %.131126.6, align 1, !tbaa !15 ; 2 uses
+  %108 = shl i8 %107, 1
+  %109 = or disjoint i8 %108, 1
+  %110 = getelementptr inbounds nuw i8, ptr %.131126.6, i64 1
+  br label %doubledl.exit1060.7
+
+doubledl.exit1060.7:                              ; preds = %106, %101
+  %.131126.7 = phi ptr [ %110, %106 ], [ %.131126.6, %101 ]
+  %.016.i1055.7 = phi i8 [ %109, %106 ], [ %102, %101 ]
+  %.0.i1056.7 = phi i8 [ %107, %106 ], [ %.016.i1055.6, %101 ]
+  %111 = icmp sgt i32 %100, 1073741822
+  br i1 %111, label %doubledl.exit1053.thread.a, label %112
+
+112:                                              ; preds = %doubledl.exit1060.7
+  %113 = lshr i8 %.0.i1056.7, 7
+  %114 = zext nneg i8 %113 to i32
+  %115 = shl nsw i32 %100, 1
+  %116 = or disjoint i32 %115, %114
+  br label %bb.cq
+
+bb.cq:                                            ; preds = %112, %96, %71
+  %.lcssa2107 = phi i32 [ %116, %112 ], [ %100, %96 ], [ %75, %71 ] ; 3 uses
+  %.131126.lcssa2106 = phi ptr [ %.131126.7, %112 ], [ %.131126.6, %96 ], [ %.131126.4, %71 ]
+  %.016.i1055.lcssa2105 = phi i8 [ %.016.i1055.7, %112 ], [ %.016.i1055.6, %96 ], [ %.016.i1055.4, %71 ]
+  %i.kl = xor i32 %.lcssa2107, -1
+  %i.km = icmp slt i32 %.0737, %.lcssa2107
   %i.kn = select i1 %i.km, i32 2, i32 1
-  %i.ko = icmp slt i32 %i.hw, %i.kk
+  %i.ko = icmp slt i32 %i.hx, %.lcssa2107
   %i.kp = zext i1 %i.ko to i32
   %i.kq = add nuw nsw i32 %i.kn, %i.kp
   br label %bb.cs
 
-bb.cr:                                            ; preds = %bb.cj
+bb.cr:                                            ; preds = %19
   %i.kr = shl i32 %i.jq, 1
   %i.ks = add i32 %i.kr, -4
   br label %bb.cs
 
 bb.cs:                                            ; preds = %bb.cr, %bb.cq
-  %.31116 = phi ptr [ %.131126, %bb.cq ], [ %.111124.a, %bb.cr ] ; 5 uses
-  %.31106 = phi i8 [ %.016.i1055, %bb.cq ], [ %.016.i1048.a, %bb.cr ] ; 3 uses
+  %.31116 = phi ptr [ %.131126.lcssa2106, %bb.cq ], [ %.111124, %bb.cr ] ; 5 uses
+  %.31106 = phi i8 [ %.016.i1055.lcssa2105, %bb.cq ], [ %.016.i1048, %bb.cr ] ; 3 uses
   %.1772 = phi i32 [ %i.kl, %bb.cq ], [ %.07711428, %bb.cr ] ; 6 uses
   %.0770 = phi i32 [ %i.kq, %bb.cq ], [ 0, %bb.cr ]
   %.1766 = phi i32 [ 0, %bb.cq ], [ %i.ks, %bb.cr ]
@@ -1132,8 +1341,8 @@ bb.dw:                                            ; preds = %bb.dp, %.thread1165
   %.not = icmp ult ptr %.5832, %0
   br i1 %.not, label %._crit_edge1441, label %.lr.ph2076
 
-.thread1189:                                      ; preds = %bb.c, %bb.bf, %.loopexit1231.thread, %doubledl.exit.thread, %doubledl.exit1046.thread, %bb.cf, %doubledl.exit1053.thread.a, %doubledl.exit1060.thread.a, %bb.co, %doubledl.exit1067.thread, %doubledl.exit1074.thread, %bb.dg, %doubledl.exit1081.thread, %doubledl.exit1088.thread, %bb.cb, %bb.bu, %bb.bh, %bb.bc, %bb.bd, %bb.bi, %bb.ay, %bb.at, %bb.aq, %bb.al, %bb.f, %bb.d, %._crit_edge1441, %bb.ak, %bb.as, %bb.ax, %bb.ap
-  %.48371201 = phi i32 [ 1, %bb.ap ], [ 1, %bb.ay ], [ 1, %bb.at ], [ 1, %bb.aq ], [ 0, %bb.al ], [ 1, %bb.ak ], [ 1, %bb.d ], [ 1, %._crit_edge1441 ], [ 1, %bb.f ], [ 1, %bb.as ], [ 1, %bb.ax ], [ 1, %bb.bi ], [ 1, %bb.bd ], [ 1, %bb.bc ], [ 1, %bb.bh ], [ 1, %bb.bu ], [ 1, %bb.cb ], [ 1, %doubledl.exit1088.thread ], [ 1, %doubledl.exit1081.thread ], [ 1, %bb.dg ], [ 1, %doubledl.exit1074.thread ], [ 1, %doubledl.exit1067.thread ], [ 1, %bb.co ], [ 1, %doubledl.exit1060.thread.a ], [ 1, %doubledl.exit1053.thread.a ], [ 1, %bb.cf ], [ 1, %doubledl.exit1046.thread ], [ 1, %doubledl.exit.thread ], [ 1, %.loopexit1231.thread ], [ 1, %bb.bf ], [ 1, %bb.c ]
+.thread1189:                                      ; preds = %bb.c, %bb.bf, %.loopexit1231.thread, %doubledl.exit.thread, %doubledl.exit1046.thread, %bb.cf, %doubledl.exit1053.thread, %doubledl.exit1060.thread, %doubledl.exit1053.thread.a, %doubledl.exit1067.thread, %doubledl.exit1074.thread, %bb.dg, %doubledl.exit1081.thread, %doubledl.exit1088.thread, %bb.cb, %bb.bu, %bb.bh, %bb.bc, %bb.bd, %bb.bi, %bb.ay, %bb.at, %bb.aq, %bb.al, %bb.f, %bb.d, %._crit_edge1441, %bb.ak, %bb.as, %bb.ax, %bb.ap
+  %.48371201 = phi i32 [ 1, %bb.ap ], [ 1, %bb.ay ], [ 1, %bb.at ], [ 1, %bb.aq ], [ 0, %bb.al ], [ 1, %bb.ak ], [ 1, %bb.d ], [ 1, %._crit_edge1441 ], [ 1, %bb.f ], [ 1, %bb.as ], [ 1, %bb.ax ], [ 1, %bb.bi ], [ 1, %bb.bd ], [ 1, %bb.bc ], [ 1, %bb.bh ], [ 1, %bb.bu ], [ 1, %bb.cb ], [ 1, %doubledl.exit1088.thread ], [ 1, %doubledl.exit1081.thread ], [ 1, %bb.dg ], [ 1, %doubledl.exit1074.thread ], [ 1, %doubledl.exit1067.thread ], [ 1, %doubledl.exit1053.thread.a ], [ 1, %doubledl.exit1060.thread ], [ 1, %doubledl.exit1053.thread ], [ 1, %bb.cf ], [ 1, %doubledl.exit1046.thread ], [ 1, %doubledl.exit.thread ], [ 1, %.loopexit1231.thread ], [ 1, %bb.bf ], [ 1, %bb.c ]
   ret i32 %.48371201
 }
 

@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %._crit_edge
   %i.u = call ptr @proto_item_add_subtree(ptr noundef %i.f, i32 noundef %i.t)
   %i.v = load i32, ptr @hf_oap_1_interfaceid, align 4
   %i.w = getelementptr i8, ptr %i.s, i64 16
-  %i.x = load ptr, ptr %i.w, align 8              ; 9 uses
+  %i.x = load ptr, ptr %i.w, align 8              ; 6 uses
   %i.y = getelementptr i8, ptr %3, i64 416        ; 2 uses
   %i.z = load ptr, ptr %i.y, align 8
   %i.aa = getelementptr i8, ptr %i.s, i64 24
@@ -213,14 +213,14 @@ bb.c:                                             ; preds = %._crit_edge
   %i.ac = zext i16 %i.ab to i64
   %i.ad = shl nuw nsw i64 %i.ac, 1
   %i.ae = add nuw nsw i64 %i.ad, 8
-  %i.af = call noalias ptr @wmem_alloc(ptr noundef %i.z, i64 noundef %i.ae) #22 ; 26 uses
+  %i.af = call noalias ptr @wmem_alloc(ptr noundef %i.z, i64 noundef %i.ae) #22 ; 20 uses
   %.not.i = icmp eq ptr %i.af, null
   br i1 %.not.i, label %dof_iid_create_standard_string.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.ag = load i8, ptr %i.x, align 1              ; 3 uses
   %i.ah = and i8 %i.ag, 3                         ; 2 uses
-  %i.ai = icmp eq i8 %i.ah, 3                     ; 2 uses
+  %i.ai = icmp eq i8 %i.ah, 3
   %narrow.i.i = select i1 %i.ai, i8 4, i8 %i.ah   ; 3 uses
   store i8 91, ptr %i.af, align 1
   %i.aj = getelementptr i8, ptr %i.af, i64 1
@@ -281,86 +281,41 @@ bb.d:                                             ; preds = %bb.c
   %i.bv = getelementptr i8, ptr %i.af, i64 10
   store i8 %i.bu, ptr %i.bv, align 1
   %exitcond.not.i.i.1 = icmp eq i8 %narrow.i.i, 2
-  br i1 %exitcond.not.i.i.1, label %InterfaceID_ToString.exit.i, label %.lr.ph.i.i.2
+  br i1 %exitcond.not.i.i.1, label %InterfaceID_ToString.exit.i, label %.lr.ph.i.i.4
 
-.lr.ph.i.i.2:                                     ; preds = %.lr.ph.i.i.1
-  %8 = getelementptr i8, ptr %i.x, i64 3
-  %9 = load i8, ptr %8, align 1                   ; 2 uses
-  %10 = lshr i8 %9, 4
-  %11 = zext nneg i8 %10 to i64
-  %12 = getelementptr i8, ptr @OALString_HexChar, i64 %11
-  %13 = load i8, ptr %12, align 1
-  %14 = getelementptr i8, ptr %i.af, i64 11
-  store i8 %13, ptr %14, align 1
-  %15 = and i8 %9, 15
-  %16 = zext nneg i8 %15 to i64
-  %17 = getelementptr i8, ptr @OALString_HexChar, i64 %16
-  %18 = load i8, ptr %17, align 1
-  %19 = getelementptr i8, ptr %i.af, i64 12
-  store i8 %18, ptr %19, align 1
-  %20 = getelementptr i8, ptr %i.x, i64 4
-  %21 = load i8, ptr %20, align 1                 ; 2 uses
-  %22 = lshr i8 %21, 4
-  %23 = zext nneg i8 %22 to i64
-  %24 = getelementptr i8, ptr @OALString_HexChar, i64 %23
-  %25 = load i8, ptr %24, align 1
-  %26 = getelementptr i8, ptr %i.af, i64 13
-  store i8 %25, ptr %26, align 1
-  %27 = and i8 %21, 15
-  %28 = zext nneg i8 %27 to i64
-  %29 = getelementptr i8, ptr @OALString_HexChar, i64 %28
-  %30 = load i8, ptr %29, align 1
-  %31 = getelementptr i8, ptr %i.af, i64 14
-  store i8 %30, ptr %31, align 1
-  br i1 %i.ai, label %InterfaceID_ToString.exit.i, label %.lr.ph.i.i.4
-
-.lr.ph.i.i.4:                                     ; preds = %.lr.ph.i.i.2
-  %32 = getelementptr i8, ptr %i.x, i64 5
-  %33 = load i8, ptr %32, align 1                 ; 2 uses
-  %34 = lshr i8 %33, 4
-  %35 = zext nneg i8 %34 to i64
-  %36 = getelementptr i8, ptr @OALString_HexChar, i64 %35
-  %37 = load i8, ptr %36, align 1
-  %38 = getelementptr i8, ptr %i.af, i64 15
-  store i8 %37, ptr %38, align 1
-  %39 = and i8 %33, 15
-  %40 = zext nneg i8 %39 to i64
-  %41 = getelementptr i8, ptr @OALString_HexChar, i64 %40
-  %42 = load i8, ptr %41, align 1
-  %43 = getelementptr i8, ptr %i.af, i64 16
-  store i8 %42, ptr %43, align 1
-  %i.bw = getelementptr i8, ptr %i.x, i64 6
+.lr.ph.i.i.4:                                     ; preds = %.lr.ph.i.i.1
+  %i.bw = getelementptr i8, ptr %i.x, i64 3
   %i.bx = load i8, ptr %i.bw, align 1             ; 2 uses
   %i.by = lshr i8 %i.bx, 4
   %i.bz = zext nneg i8 %i.by to i64
   %i.ca = getelementptr i8, ptr @OALString_HexChar, i64 %i.bz
   %i.cb = load i8, ptr %i.ca, align 1
-  %i.cc = getelementptr i8, ptr %i.af, i64 17
+  %i.cc = getelementptr i8, ptr %i.af, i64 11
   store i8 %i.cb, ptr %i.cc, align 1
   %i.cd = and i8 %i.bx, 15
   %i.ce = zext nneg i8 %i.cd to i64
   %i.cf = getelementptr i8, ptr @OALString_HexChar, i64 %i.ce
   %i.cg = load i8, ptr %i.cf, align 1
-  %i.ch = getelementptr i8, ptr %i.af, i64 18
+  %i.ch = getelementptr i8, ptr %i.af, i64 12
   store i8 %i.cg, ptr %i.ch, align 1
-  %i.ci = getelementptr i8, ptr %i.x, i64 7
+  %i.ci = getelementptr i8, ptr %i.x, i64 4
   %i.cj = load i8, ptr %i.ci, align 1             ; 2 uses
   %i.ck = lshr i8 %i.cj, 4
   %i.cl = zext nneg i8 %i.ck to i64
   %i.cm = getelementptr i8, ptr @OALString_HexChar, i64 %i.cl
   %i.cn = load i8, ptr %i.cm, align 1
-  %i.co = getelementptr i8, ptr %i.af, i64 19
+  %i.co = getelementptr i8, ptr %i.af, i64 13
   store i8 %i.cn, ptr %i.co, align 1
   %i.cp = and i8 %i.cj, 15
   %i.cq = zext nneg i8 %i.cp to i64
   %i.cr = getelementptr i8, ptr @OALString_HexChar, i64 %i.cq
   %i.cs = load i8, ptr %i.cr, align 1
-  %i.ct = getelementptr i8, ptr %i.af, i64 20
+  %i.ct = getelementptr i8, ptr %i.af, i64 14
   store i8 %i.cs, ptr %i.ct, align 1
   br label %InterfaceID_ToString.exit.i
 
-InterfaceID_ToString.exit.i:                      ; preds = %.lr.ph.i.i, %.lr.ph.i.i.1, %.lr.ph.i.i.2, %.lr.ph.i.i.4, %bb.d
-  %.033.lcssa.i.i = phi i32 [ 7, %bb.d ], [ 9, %.lr.ph.i.i ], [ 11, %.lr.ph.i.i.1 ], [ 21, %.lr.ph.i.i.4 ], [ 15, %.lr.ph.i.i.2 ] ; 3 uses
+InterfaceID_ToString.exit.i:                      ; preds = %.lr.ph.i.i, %.lr.ph.i.i.1, %.lr.ph.i.i.4, %bb.d
+  %.033.lcssa.i.i = phi i32 [ 7, %bb.d ], [ 9, %.lr.ph.i.i ], [ 11, %.lr.ph.i.i.1 ], [ 15, %.lr.ph.i.i.4 ] ; 3 uses
   %i.cu = add i32 %.033.lcssa.i.i, 1
   %i.cv = zext i32 %.033.lcssa.i.i to i64
   %i.cw = getelementptr i8, ptr %i.af, i64 %i.cv

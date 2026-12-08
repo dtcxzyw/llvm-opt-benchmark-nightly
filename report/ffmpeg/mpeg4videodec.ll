@@ -205,14 +205,10 @@ scalar.ph.preheader:                              ; preds = %.preheader.us
 
 vector.body:                                      ; preds = %.preheader.us, %vector.body
   %index = phi i64 [ %index.next, %vector.body ], [ 0, %.preheader.us ] ; 3 uses
-  %i.bz = getelementptr inbounds nuw [2 x i8], ptr %.0151160.us, i64 %index ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %i.bz, i64 8
-  %wide.load = load <4 x i16>, ptr %i.bz, align 2, !tbaa !66, !alias.scope !207
-  %wide.load221 = load <4 x i16>, ptr %8, align 2, !tbaa !66, !alias.scope !207
-  %i.ca = getelementptr inbounds nuw [2 x i8], ptr %i.by, i64 %index ; 2 uses
-  %9 = getelementptr inbounds nuw i8, ptr %i.ca, i64 8
-  store <4 x i16> %wide.load, ptr %i.ca, align 2, !tbaa !66, !alias.scope !208, !noalias !207
-  store <4 x i16> %wide.load221, ptr %9, align 2, !tbaa !66, !alias.scope !208, !noalias !207
+  %i.bz = getelementptr inbounds nuw [2 x i8], ptr %.0151160.us, i64 %index
+  %wide.load = load <8 x i16>, ptr %i.bz, align 2, !tbaa !66, !alias.scope !207
+  %i.ca = getelementptr inbounds nuw [2 x i8], ptr %i.by, i64 %index
+  store <8 x i16> %wide.load, ptr %i.ca, align 2, !tbaa !66, !alias.scope !208, !noalias !207
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.cb = icmp eq i64 %index.next, %wide.trip.count
   br i1 %i.cb, label %._crit_edge.us, label %vector.body, !llvm.loop !172

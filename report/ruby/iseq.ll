@@ -205,7 +205,7 @@ bb.a:
 
 bb.b:                                             ; preds = %.preheader45.i
   %i.w = getelementptr i8, ptr %.04049.i, i64 4
-  %i.x = trunc nuw i64 %i.r to i32
+  %i.x = trunc nuw nsw i64 %i.r to i32
   store i32 %i.x, ptr %.04049.i, align 4, !tbaa !17
   br label %bb.c
 

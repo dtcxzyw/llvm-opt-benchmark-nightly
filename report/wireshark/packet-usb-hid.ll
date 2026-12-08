@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %bb.e
   %i.ce = or disjoint i32 %i.cd, %i.bx
   br label %hid_unpack_value.exit.i
 
-hid_unpack_value.exit.i:                          ; preds = %.lr.ph.i.i.3, %.lr.ph.preheader.i.i, %.lr.ph.i.i.1, %.lr.ph.i.i.2, %bb.f
+hid_unpack_value.exit.i:                          ; preds = %.lr.ph.preheader.i.i, %.lr.ph.i.i.1, %.lr.ph.i.i.2, %.lr.ph.i.i.3, %bb.f
   %.08.lcssa.i.i = phi i32 [ 0, %bb.f ], [ %i.bj, %.lr.ph.preheader.i.i ], [ %i.bq, %.lr.ph.i.i.1 ], [ %i.bx, %.lr.ph.i.i.2 ], [ %i.ce, %.lr.ph.i.i.3 ]
   store i32 %.08.lcssa.i.i, ptr %i.au, align 4
   %i.cf = and i32 %.0124251.i, 120
@@ -265,7 +265,7 @@ bb.h:                                             ; preds = %bb.e
   %i.dk = or disjoint i32 %i.dj, %i.dd
   br label %hid_unpack_value.exit150.i
 
-hid_unpack_value.exit150.i:                       ; preds = %.lr.ph.i143.i.3, %.lr.ph.preheader.i141.i, %.lr.ph.i143.i.1, %.lr.ph.i143.i.2, %bb.h
+hid_unpack_value.exit150.i:                       ; preds = %.lr.ph.preheader.i141.i, %.lr.ph.i143.i.1, %.lr.ph.i143.i.2, %.lr.ph.i143.i.3, %bb.h
   %.08.lcssa.i149.i = phi i32 [ 0, %bb.h ], [ %i.cp, %.lr.ph.preheader.i141.i ], [ %i.cw, %.lr.ph.i143.i.1 ], [ %i.dd, %.lr.ph.i143.i.2 ], [ %i.dk, %.lr.ph.i143.i.3 ]
   store i32 %.08.lcssa.i149.i, ptr %i.au, align 4
   %i.dl = and i32 %.0124251.i, 120
@@ -535,7 +535,7 @@ bb.q:                                             ; preds = %bb.k
   %i.jj = or disjoint i32 %i.ji, %i.jc
   br label %hid_unpack_value.exit179.i
 
-hid_unpack_value.exit179.i:                       ; preds = %.lr.ph.i172.i.3, %.lr.ph.preheader.i170.i, %.lr.ph.i172.i.1, %.lr.ph.i172.i.2, %bb.q
+hid_unpack_value.exit179.i:                       ; preds = %.lr.ph.preheader.i170.i, %.lr.ph.i172.i.1, %.lr.ph.i172.i.2, %.lr.ph.i172.i.3, %bb.q
   %.08.lcssa.i178.i = phi i32 [ 0, %bb.q ], [ %i.io, %.lr.ph.preheader.i170.i ], [ %i.iv, %.lr.ph.i172.i.1 ], [ %i.jc, %.lr.ph.i172.i.2 ], [ %i.jj, %.lr.ph.i172.i.3 ]
   store i32 %.08.lcssa.i178.i, ptr %i.ar, align 8
   %i.jk = or i32 %.0124251.i, 16
@@ -596,7 +596,7 @@ bb.t:                                             ; preds = %bb.s, %bb.r
   %i.kn = or disjoint i32 %i.km, %i.kg
   br label %hid_unpack_value.exit190.i
 
-hid_unpack_value.exit190.i:                       ; preds = %.lr.ph.i183.i.3, %.lr.ph.preheader.i181.i, %.lr.ph.i183.i.1, %.lr.ph.i183.i.2, %bb.t
+hid_unpack_value.exit190.i:                       ; preds = %.lr.ph.preheader.i181.i, %.lr.ph.i183.i.1, %.lr.ph.i183.i.2, %.lr.ph.i183.i.3, %bb.t
   %.08.lcssa.i189.i = phi i32 [ 0, %bb.t ], [ %i.js, %.lr.ph.preheader.i181.i ], [ %i.jz, %.lr.ph.i183.i.1 ], [ %i.kg, %.lr.ph.i183.i.2 ], [ %i.kn, %.lr.ph.i183.i.3 ]
   store i32 %.08.lcssa.i189.i, ptr %i.ah, align 8
   br label %bb.am
@@ -647,7 +647,7 @@ bb.u:                                             ; preds = %bb.k
   %i.lo = or disjoint i32 %i.ln, %i.lh
   br label %hid_unpack_value.exit201.i
 
-hid_unpack_value.exit201.i:                       ; preds = %.lr.ph.i194.i.3, %.lr.ph.preheader.i192.i, %.lr.ph.i194.i.1, %.lr.ph.i194.i.2, %bb.u
+hid_unpack_value.exit201.i:                       ; preds = %.lr.ph.preheader.i192.i, %.lr.ph.i194.i.1, %.lr.ph.i194.i.2, %.lr.ph.i194.i.3, %bb.u
   %.08.lcssa.i200.i = phi i32 [ 0, %bb.u ], [ %i.kt, %.lr.ph.preheader.i192.i ], [ %i.la, %.lr.ph.i194.i.1 ], [ %i.lh, %.lr.ph.i194.i.2 ], [ %i.lo, %.lr.ph.i194.i.3 ]
   store i32 %.08.lcssa.i200.i, ptr %i.ap, align 4
   %i.lp = or i32 %.0124251.i, 8
@@ -706,7 +706,7 @@ bb.w:                                             ; preds = %bb.v
   %i.mq = or disjoint i32 %i.mp, %i.mj
   br label %hid_unpack_value.exit212.i
 
-hid_unpack_value.exit212.i:                       ; preds = %.lr.ph.i205.i.3, %.lr.ph.preheader.i203.i, %.lr.ph.i205.i.1, %.lr.ph.i205.i.2, %bb.w
+hid_unpack_value.exit212.i:                       ; preds = %.lr.ph.preheader.i203.i, %.lr.ph.i205.i.1, %.lr.ph.i205.i.2, %.lr.ph.i205.i.3, %bb.w
   %.08.lcssa.i211.i = phi i32 [ 0, %bb.w ], [ %i.lv, %.lr.ph.preheader.i203.i ], [ %i.mc, %.lr.ph.i205.i.1 ], [ %i.mj, %.lr.ph.i205.i.2 ], [ %i.mq, %.lr.ph.i205.i.3 ] ; 2 uses
   store i32 %.08.lcssa.i211.i, ptr %i.d, align 4
   br i1 %i.bd, label %bb.z, label %bb.x
@@ -773,7 +773,7 @@ bb.aa:                                            ; preds = %bb.v
   %i.nw = or disjoint i32 %i.nv, %i.np
   br label %hid_unpack_value.exit223.i
 
-hid_unpack_value.exit223.i:                       ; preds = %.lr.ph.i216.i.3, %.lr.ph.preheader.i214.i, %.lr.ph.i216.i.1, %.lr.ph.i216.i.2, %bb.aa
+hid_unpack_value.exit223.i:                       ; preds = %.lr.ph.preheader.i214.i, %.lr.ph.i216.i.1, %.lr.ph.i216.i.2, %.lr.ph.i216.i.3, %bb.aa
   %.08.lcssa.i222.i = phi i32 [ 0, %bb.aa ], [ %i.nb, %.lr.ph.preheader.i214.i ], [ %i.ni, %.lr.ph.i216.i.1 ], [ %i.np, %.lr.ph.i216.i.2 ], [ %i.nw, %.lr.ph.i216.i.3 ] ; 2 uses
   br i1 %i.bd, label %bb.ab, label %bb.ac
 
@@ -848,7 +848,7 @@ bb.ag:                                            ; preds = %bb.af
   %i.pd = or disjoint i32 %i.pc, %i.ow
   br label %hid_unpack_value.exit234.i
 
-hid_unpack_value.exit234.i:                       ; preds = %.lr.ph.i227.i.3, %.lr.ph.preheader.i225.i, %.lr.ph.i227.i.1, %.lr.ph.i227.i.2, %bb.ag
+hid_unpack_value.exit234.i:                       ; preds = %.lr.ph.preheader.i225.i, %.lr.ph.i227.i.1, %.lr.ph.i227.i.2, %.lr.ph.i227.i.3, %bb.ag
   %.08.lcssa.i233.i = phi i32 [ 0, %bb.ag ], [ %i.oi, %.lr.ph.preheader.i225.i ], [ %i.op, %.lr.ph.i227.i.1 ], [ %i.ow, %.lr.ph.i227.i.2 ], [ %i.pd, %.lr.ph.i227.i.3 ] ; 2 uses
   %i.pe = and i32 %.0124251.i, 2048
   %.not129.i = icmp eq i32 %i.pe, 0

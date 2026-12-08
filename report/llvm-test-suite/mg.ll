@@ -204,23 +204,23 @@ bb.ck:                                            ; preds = %.split.us
   %.1502609.us.us.us.us.us.us.us.us.us.us.us.us = phi i32 [ 0, %.preheader565.us.us.us.us.us.us.us.us.us.us.us ], [ %i.ami, %._crit_edge607.us.us.us.us.us.us.us.us.us.us.us.us ] ; 3 uses
   %reass.add.us.us.us.us.us.us.us.us.us.us.us.us = add i32 %.1502609.us.us.us.us.us.us.us.us.us.us.us.us, %i.adj
   %reass.mul.us.us.us.us.us.us.us.us.us.us.us.us = mul i32 %reass.add.us.us.us.us.us.us.us.us.us.us.us.us, %4
-  %i.adm = add i32 %.1502609.us.us.us.us.us.us.us.us.us.us.us.us, %i.ada ; 4 uses
+  %i.adm = add nsw i32 %.1502609.us.us.us.us.us.us.us.us.us.us.us.us, %i.ada ; 4 uses
   %.lobit83.i548.us.us.us.us.us.us.us.us.us.us.us.us = ashr i32 %i.adm, 31
   %.068.i549.us.us.us.us.us.us.us.us.us.us.us.us = add nsw i32 %.lobit83.i548.us.us.us.us.us.us.us.us.us.us.us.us, %i.r
   %i.adn = insertelement <2 x i32> %i.adl, i32 %i.adm, i64 0
   br label %bb.cl
 
 bb.cl:                                            ; preds = %bb.dj, %.preheader.us.us.us.us.us.us.us.us.us.us.us.us
-  %indvars.iv778 = phi i64 [ %indvars.iv.next779, %bb.dj ], [ 0, %.preheader.us.us.us.us.us.us.us.us.us.us.us.us ] ; 3 uses
+  %indvars.iv778 = phi i64 [ %indvars.iv.next779, %bb.dj ], [ 0, %.preheader.us.us.us.us.us.us.us.us.us.us.us.us ] ; 4 uses
   %.3605.us.us.us.us.us.us.us.us.us.us.us.us = phi i32 [ %.4.us.us.us.us.us.us.us.us.us.us.us.us, %bb.dj ], [ %.2610.us.us.us.us.us.us.us.us.us.us.us.us, %.preheader.us.us.us.us.us.us.us.us.us.us.us.us ] ; 3 uses
-  %i.ado = trunc nuw nsw i64 %indvars.iv778 to i32 ; 3 uses
+  %i.ado = trunc i64 %indvars.iv778 to i32        ; 2 uses
   %i.adp = add i32 %reass.mul.us.us.us.us.us.us.us.us.us.us.us.us, %i.ado ; 11 uses
   br i1 %.not.i534.us.us.us.us.us.us.us.us.us.us.us.us, label %bb.co, label %bb.cm
 
 bb.cm:                                            ; preds = %bb.cl
   %i.adq = load i32, ptr %i.w, align 8, !tbaa !37
   %i.adr = mul nsw i32 %i.adq, %.recomposed985
-  %i.ads = add i32 %i.acx, %i.ado
+  %i.ads = add nsw i32 %i.acx, %i.ado
   %i.adt = add i32 %i.ads, %i.adr                 ; 2 uses
   %i.adu = icmp slt i32 %i.adt, 0
   br i1 %i.adu, label %calculate_neighboring_subdomain_rank.exit560.us.us.us.us.us.us.us.us.us.us.us.us, label %bb.cn
@@ -303,7 +303,8 @@ calculate_neighboring_subdomain_rank.exit560.us.us.us.us.us.us.us.us.us.us.us.us
 
 bb.cu:                                            ; preds = %calculate_neighboring_subdomain_rank.exit560.us.us.us.us.us.us.us.us.us.us.us.us
   %i.afa = load i32, ptr %i.w, align 8, !tbaa !37 ; 3 uses
-  %i.afb = add i32 %i.acx, %i.ado
+  %15 = trunc i64 %indvars.iv778 to i32
+  %i.afb = add i32 %i.acx, %15
   %i.afc = add i32 %i.afb, %i.afa
   %i.afd = srem i32 %i.afc, %i.afa
   %i.afe = load <2 x i32>, ptr %i.x, align 4, !tbaa !8 ; 2 uses

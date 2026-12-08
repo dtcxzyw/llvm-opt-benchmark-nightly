@@ -205,11 +205,11 @@ bb.an:                                            ; preds = %.loopexit509.i
   br label %bb.ao
 
 bb.ao:                                            ; preds = %bb.ar, %bb.an
-  %indvars.iv610.i = phi i64 [ %i.ht, %bb.an ], [ %indvars.iv.next611.i, %bb.ar ] ; 3 uses
+  %indvars.iv610.i = phi i64 [ %i.ht, %bb.an ], [ %indvars.iv.next611.i, %bb.ar ] ; 4 uses
   %.0328553.i = phi i32 [ %i.hr, %bb.an ], [ %.2330.i, %bb.ar ] ; 4 uses
   %.0331552.i = phi i32 [ -1, %bb.an ], [ %.0.i378.i, %bb.ar ]
   %.2334551.i = phi i32 [ %i.hs, %bb.an ], [ %.4.i, %bb.ar ] ; 3 uses
-  %i.hx = trunc i64 %indvars.iv610.i to i32       ; 3 uses
+  %i.hx = trunc i64 %indvars.iv610.i to i32       ; 2 uses
   %i.hy = add i32 %i.hx, 1
   %i.hz = mul i32 %i.hy, %i.hv
   %i.ia = sdiv i32 %i.hz, %i.hq                   ; 2 uses
@@ -247,7 +247,7 @@ bb.ar:                                            ; preds = %bb.aq, %bb.ap, %bb.
   %.4.i = phi i32 [ %spec.select371.i, %bb.aq ], [ %.2334551.i, %bb.ao ], [ %.2334551.i, %bb.ap ] ; 2 uses
   %.2330.i = phi i32 [ %spec.select372.i, %bb.aq ], [ %.0328553.i, %bb.ao ], [ %.0328553.i, %bb.ap ]
   %indvars.iv.next611.i = add nsw i64 %indvars.iv610.i, -1
-  %i.ir = icmp sgt i32 %i.hx, 0
+  %i.ir = icmp sgt i64 %indvars.iv610.i, 0
   br i1 %i.ir, label %bb.ao, label %bb.as, !llvm.loop !180
 
 bb.as:                                            ; preds = %bb.ar

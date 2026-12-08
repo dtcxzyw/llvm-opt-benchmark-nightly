@@ -206,7 +206,7 @@ bb.d:                                             ; preds = %_ZN4core5alloc6layo
   %i.v = getelementptr inbounds nuw [32 x i8], ptr %i.j, i64 %i.m
   %.sroa.43.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i.i.7 = getelementptr inbounds nuw i8, ptr %i.v, i64 248
   store i8 0, ptr %.sroa.43.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i.i.7, align 8, !noalias !39811
-  %niter.next.7 = add i64 %niter, 8               ; 2 uses
+  %niter.next.7 = add nuw i64 %niter, 8           ; 2 uses
   %niter.ncmp.7 = icmp eq i64 %niter.next.7, %unroll_iter
   br i1 %niter.ncmp.7, label %_ZN4core4iter6traits8iterator8Iterator7collect17h4f50b023add05781E.exit, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i
 
@@ -320,7 +320,7 @@ bb.d:                                             ; preds = %_ZN4core5alloc6layo
   %i.v = getelementptr inbounds nuw [96 x i8], ptr %i.j, i64 %i.m
   %.sroa.43.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i.i.7 = getelementptr inbounds nuw i8, ptr %i.v, i64 760
   store i8 0, ptr %.sroa.43.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i.i.7, align 8, !noalias !39844
-  %niter.next.7 = add i64 %niter, 8               ; 2 uses
+  %niter.next.7 = add nuw i64 %niter, 8           ; 2 uses
   %niter.ncmp.7 = icmp eq i64 %niter.next.7, %unroll_iter
   br i1 %niter.ncmp.7, label %_ZN4core4iter6traits8iterator8Iterator7collect17h2980ce4812568afcE.exit, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i
 
@@ -432,7 +432,7 @@ bb.d:                                             ; preds = %_ZN4core5alloc6layo
   %i.v = getelementptr inbounds nuw [104 x i8], ptr %i.j, i64 %i.m
   %.sroa.43.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i.i.7 = getelementptr inbounds nuw i8, ptr %i.v, i64 824
   store i8 0, ptr %.sroa.43.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i.i.7, align 8, !noalias !39877
-  %niter.next.7 = add i64 %niter, 8               ; 2 uses
+  %niter.next.7 = add nuw i64 %niter, 8           ; 2 uses
   %niter.ncmp.7 = icmp eq i64 %niter.next.7, %unroll_iter
   br i1 %niter.ncmp.7, label %_ZN4core4iter6traits8iterator8Iterator7collect17h3eb9ff489814ab77E.exit, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i
 
@@ -599,7 +599,7 @@ bb.d:                                             ; preds = %_ZN4core5alloc6layo
   %i.v = getelementptr inbounds nuw [64 x i8], ptr %i.j, i64 %i.m
   %.sroa.43.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i.i.7 = getelementptr inbounds nuw i8, ptr %i.v, i64 504
   store i8 0, ptr %.sroa.43.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i.i.7, align 8, !noalias !39942
-  %niter.next.7 = add i64 %niter, 8               ; 2 uses
+  %niter.next.7 = add nuw i64 %niter, 8           ; 2 uses
   %niter.ncmp.7 = icmp eq i64 %niter.next.7, %unroll_iter
   br i1 %niter.ncmp.7, label %_ZN4core4iter6traits8iterator8Iterator7collect17h28e927169702f42eE.exit, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i
 
@@ -713,7 +713,7 @@ bb.d:                                             ; preds = %_ZN4core5alloc6layo
   %i.v = getelementptr inbounds nuw [144 x i8], ptr %i.j, i64 %i.m
   %.sroa.43.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i.i.7 = getelementptr inbounds nuw i8, ptr %i.v, i64 1144
   store i8 0, ptr %.sroa.43.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i.i.7, align 8, !noalias !39975
-  %niter.next.7 = add i64 %niter, 8               ; 2 uses
+  %niter.next.7 = add nuw i64 %niter, 8           ; 2 uses
   %niter.ncmp.7 = icmp eq i64 %niter.next.7, %unroll_iter
   br i1 %niter.ncmp.7, label %_ZN4core4iter6traits8iterator8Iterator7collect17h83944a219d16fb9bE.exit, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i
 
@@ -825,7 +825,7 @@ bb.d:                                             ; preds = %_ZN4core5alloc6layo
   %i.v = getelementptr inbounds nuw [32 x i8], ptr %i.j, i64 %i.m
   %.sroa.43.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i.i.7 = getelementptr inbounds nuw i8, ptr %i.v, i64 248
   store i8 0, ptr %.sroa.43.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i.i.7, align 8, !noalias !40008
-  %niter.next.7 = add i64 %niter, 8               ; 2 uses
+  %niter.next.7 = add nuw i64 %niter, 8           ; 2 uses
   %niter.ncmp.7 = icmp eq i64 %niter.next.7, %unroll_iter
   br i1 %niter.ncmp.7, label %_ZN4core4iter6traits8iterator8Iterator7collect17he3e55cd908052016E.exit, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i
 
