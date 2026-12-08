@@ -204,9 +204,9 @@ _ZNK5boost9date_time11int_adapterIlE10as_specialEv.exit.i.i: ; preds = %bb.n
   br label %_ZNK5boost9date_time9base_timeINS_10posix_time5ptimeENS0_19counted_time_systemINS0_16counted_time_repINS2_33millisec_posix_time_system_configEEEEEE11time_of_dayEv.exit
 
 bb.o:                                             ; preds = %bb.m
-  %37 = srem i64 %i.bb, 86400000000
-  %38 = srem i64 %37, 1000000
-  %39 = call i64 @llvm.abs.i64(i64 %38, i1 true)
+  %37 = call i64 @llvm.abs.i64(i64 %i.bb, i1 true)
+  %38 = urem i64 %37, 86400000000
+  %39 = urem i64 %38, 1000000
   br label %_ZNK5boost9date_time9base_timeINS_10posix_time5ptimeENS0_19counted_time_systemINS0_16counted_time_repINS2_33millisec_posix_time_system_configEEEEEE11time_of_dayEv.exit
 
 _ZNK5boost9date_time9base_timeINS_10posix_time5ptimeENS0_19counted_time_systemINS0_16counted_time_repINS2_33millisec_posix_time_system_configEEEEEE11time_of_dayEv.exit: ; preds = %bb.o, %_ZNK5boost9date_time11int_adapterIlE10as_specialEv.exit.i.i, %_ZNK5boost9date_time11int_adapterIlE10as_specialEv.exit.thread.i.i, %bb.n
@@ -609,9 +609,9 @@ _ZNK5boost9date_time11int_adapterIlE10as_specialEv.exit.i.i441: ; preds = %bb.cl
   br label %_ZNK5boost9date_time9base_timeINS_10posix_time5ptimeENS0_19counted_time_systemINS0_16counted_time_repINS2_33millisec_posix_time_system_configEEEEEE11time_of_dayEv.exit444
 
 bb.cm:                                            ; preds = %bb.ck
-  %40 = srem i64 %i.nc, 86400000000
-  %41 = srem i64 %40, 1000000
-  %42 = call i64 @llvm.abs.i64(i64 %41, i1 true)
+  %40 = call i64 @llvm.abs.i64(i64 %i.nc, i1 true)
+  %41 = urem i64 %40, 86400000000
+  %42 = urem i64 %41, 1000000
   br label %_ZNK5boost9date_time9base_timeINS_10posix_time5ptimeENS0_19counted_time_systemINS0_16counted_time_repINS2_33millisec_posix_time_system_configEEEEEE11time_of_dayEv.exit444
 
 _ZNK5boost9date_time9base_timeINS_10posix_time5ptimeENS0_19counted_time_systemINS0_16counted_time_repINS2_33millisec_posix_time_system_configEEEEEE11time_of_dayEv.exit444: ; preds = %bb.cm, %_ZNK5boost9date_time11int_adapterIlE10as_specialEv.exit.i.i441, %_ZNK5boost9date_time11int_adapterIlE10as_specialEv.exit.thread.i.i442, %bb.cl

@@ -206,8 +206,8 @@ bb.de:                                            ; preds = %"_ZN114_$LT$time..o
   br i1 %i.rx, label %bb.dm, label %bb.dl
 
 bb.df:                                            ; preds = %"_ZN114_$LT$time..offset_date_time..OffsetDateTime$u20$as$u20$time..formatting..component_provider..ComponentProvider$GT$8iso_year17h57fc8a8108d781a0E.exit.i"
-  %5 = srem i32 %.sroa.067.0.i, 100
-  %.sroa.03.2.i.i = tail call i32 @llvm.abs.i32(i32 %5, i1 true)
+  %5 = tail call i32 @llvm.abs.i32(i32 %.sroa.067.0.i, i1 false)
+  %.sroa.03.2.i.i = urem i32 %5, 100
   br label %bb.dr
 
 bb.dg:                                            ; preds = %"_ZN114_$LT$time..offset_date_time..OffsetDateTime$u20$as$u20$time..formatting..component_provider..ComponentProvider$GT$8iso_year17h57fc8a8108d781a0E.exit.i"

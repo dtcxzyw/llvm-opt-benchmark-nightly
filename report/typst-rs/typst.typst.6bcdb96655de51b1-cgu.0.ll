@@ -206,8 +206,8 @@ bb.h:                                             ; preds = %_RINvNtCs9fPPV5zPXB
 
 bb.i:                                             ; preds = %bb.h
   %.lhs.trunc27.i = trunc nsw i32 %i.dd to i16    ; 2 uses
-  %2 = srem i16 %.lhs.trunc27.i, 60
-  %3 = call i16 @llvm.abs.i16(i16 %2, i1 true)
+  %2 = call i16 @llvm.abs.i16(i16 %.lhs.trunc27.i, i1 true)
+  %3 = urem i16 %2, 60
   %i.df = sdiv i16 %.lhs.trunc27.i, 60
   %i.dg = trunc nsw i16 %i.df to i8
   %i.dh = trunc nuw nsw i16 %3 to i8

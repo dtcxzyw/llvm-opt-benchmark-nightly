@@ -206,12 +206,12 @@ bb.d:                                             ; preds = %bb.a
   %.zext = zext nneg i32 %i.n to i64
   %i.o = sdiv i64 %0, %.zext                      ; 2 uses
   %i.p = sdiv i64 %i.o, 10
-  %4 = srem i64 %i.o, 10
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #52
   %i.q = select i1 %.not51, ptr @.str.10, ptr @.str.154
   %i.r = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.b, i64 noundef 8, ptr noundef nonnull @.str.153, ptr noundef nonnull %.1, ptr noundef nonnull %i.q, ptr noundef nonnull %i.d) #52 ; 0 uses
-  %i.s = tail call i64 @llvm.abs.i64(i64 %4, i1 true)
-  %i.t = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.a, i64 noundef 32, ptr noundef nonnull @.str.155, i64 noundef %i.p, i64 noundef %i.s, ptr noundef nonnull %i.b) #52 ; 0 uses
+  %i.s = tail call i64 @llvm.abs.i64(i64 %i.o, i1 true)
+  %4 = urem i64 %i.s, 10
+  %i.t = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.a, i64 noundef 32, ptr noundef nonnull @.str.155, i64 noundef %i.p, i64 noundef %4, ptr noundef nonnull %i.b) #52 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #52
   br label %bb.e
 

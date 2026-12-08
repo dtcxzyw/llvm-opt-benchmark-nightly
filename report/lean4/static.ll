@@ -206,12 +206,12 @@ bb.d:                                             ; preds = %bb.a
   %.zext = zext nneg i32 %i.m to i64
   %i.n = sdiv i64 %0, %.zext                      ; 2 uses
   %i.o = sdiv i64 %i.n, 10
-  %4 = srem i64 %i.n, 10
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #50
   %i.p = select i1 %.not52, ptr @.str.11, ptr @.str.224
   %i.q = call noundef i32 (ptr, i64, ptr, ...) @_Z12_mi_snprintfPcmPKcz(ptr noundef nonnull %i.b, i64 noundef 8, ptr noundef nonnull @.str.223, ptr noundef nonnull %.1, ptr noundef nonnull %i.p, ptr noundef nonnull %.str.215..str.218) ; 0 uses
-  %i.r = call i64 @llvm.abs.i64(i64 %4, i1 true)
-  %i.s = call noundef i32 (ptr, i64, ptr, ...) @_Z12_mi_snprintfPcmPKcz(ptr noundef nonnull %i.a, i64 noundef 32, ptr noundef nonnull @.str.225, i64 noundef %i.o, i64 noundef %i.r, ptr noundef nonnull %i.b) ; 0 uses
+  %i.r = call i64 @llvm.abs.i64(i64 %i.n, i1 true)
+  %4 = urem i64 %i.r, 10
+  %i.s = call noundef i32 (ptr, i64, ptr, ...) @_Z12_mi_snprintfPcmPKcz(ptr noundef nonnull %i.a, i64 noundef 32, ptr noundef nonnull @.str.225, i64 noundef %i.o, i64 noundef %4, ptr noundef nonnull %i.b) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #50
   br label %bb.e
 

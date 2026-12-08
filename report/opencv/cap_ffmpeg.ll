@@ -204,8 +204,8 @@ _ZNK2cv16VideoCaptureBase21shouldSwapWidthHeightEv.exit: ; preds = %bb.c
   %i.j = load ptr, ptr %i.i, align 8
   %i.k = tail call noundef double %i.j(ptr noundef nonnull align 8 dereferenceable(9) %0, i32 noundef 48), !inline_history !809
   %i.l = fptosi double %i.k to i32
-  %2 = srem i32 %i.l, 180
-  %3 = tail call i32 @llvm.abs.i32(i32 %2, i1 true)
+  %2 = tail call i32 @llvm.abs.i32(i32 %i.l, i1 false)
+  %3 = urem i32 %2, 180
   %i.m = icmp eq i32 %3, 90
   br i1 %i.m, label %bb.d, label %_ZNK2cv16VideoCaptureBase21shouldSwapWidthHeightEv.exit.thread
 
@@ -235,8 +235,8 @@ _ZNK2cv16VideoCaptureBase21shouldSwapWidthHeightEv.exit4: ; preds = %bb.e
   %i.aa = load ptr, ptr %i.z, align 8
   %i.ab = tail call noundef double %i.aa(ptr noundef nonnull align 8 dereferenceable(9) %0, i32 noundef 48), !inline_history !809
   %i.ac = fptosi double %i.ab to i32
-  %4 = srem i32 %i.ac, 180
-  %5 = tail call i32 @llvm.abs.i32(i32 %4, i1 true)
+  %4 = tail call i32 @llvm.abs.i32(i32 %i.ac, i1 false)
+  %5 = urem i32 %4, 180
   %i.ad = icmp eq i32 %5, 90
   br i1 %i.ad, label %bb.f, label %_ZNK2cv16VideoCaptureBase21shouldSwapWidthHeightEv.exit4.thread
 
