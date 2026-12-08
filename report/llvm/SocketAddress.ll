@@ -202,7 +202,7 @@ _ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EED2Ev.exit: ; preds = %_ZSt8_
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define dso_local void @_ZN12lldb_private13SocketAddress14GetAddressInfoEPKcS2_iiii(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.std::vector") align 8 captures(none) initializes((0, 24)) %0, ptr noundef %1, ptr noundef %2, i32 noundef %3, i32 noundef %4, i32 noundef %5, i32 noundef %6) local_unnamed_addr #7 align 2 {
+define dso_local void @_ZN12lldb_private13SocketAddress14GetAddressInfoEPKcS2_iiii(ptr dead_on_unwind noalias nofree writable sret(%"class.std::vector") align 8 captures(none) initializes((0, 24)) %0, ptr noundef %1, ptr noundef %2, i32 noundef %3, i32 noundef %4, i32 noundef %5, i32 noundef %6) local_unnamed_addr #7 align 2 {
 bb.a:
   %7 = alloca %struct.addrinfo, align 8           ; 8 uses
   %i.a = alloca ptr, align 8                      ; 6 uses
@@ -229,34 +229,34 @@ bb.a:
 
 .preheader:                                       ; preds = %bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   br label %bb.b
 
 bb.b:                                             ; preds = %.preheader, %_ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE12emplace_backIJS1_EEERS1_DpOT_.exit
-  %i.l = phi ptr [ null, %.preheader ], [ %10, %_ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE12emplace_backIJS1_EEERS1_DpOT_.exit ] ; 5 uses
-  %i.m = phi ptr [ null, %.preheader ], [ %i.ae, %_ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE12emplace_backIJS1_EEERS1_DpOT_.exit ] ; 3 uses
-  %.016 = phi ptr [ %i.h, %.preheader ], [ %i.ah, %_ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE12emplace_backIJS1_EEERS1_DpOT_.exit ] ; 2 uses
-  %9 = phi ptr [ null, %.preheader ], [ %i.af, %_ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE12emplace_backIJS1_EEERS1_DpOT_.exit ] ; 7 uses
+  %i.l = phi ptr [ null, %.preheader ], [ %i.ae, %_ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE12emplace_backIJS1_EEERS1_DpOT_.exit ] ; 6 uses
+  %i.m = phi ptr [ %i.h, %.preheader ], [ %i.ah, %_ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE12emplace_backIJS1_EEERS1_DpOT_.exit ] ; 2 uses
+  %.016 = phi ptr [ null, %.preheader ], [ %i.af, %_ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE12emplace_backIJS1_EEERS1_DpOT_.exit ] ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #18
-  call void @_ZN12lldb_private13SocketAddressC1EPK8addrinfo(ptr noundef nonnull align 8 dereferenceable(128) %8, ptr noundef nonnull %.016) #18
-  %.not.i = icmp eq ptr %i.m, %i.l
+  call void @_ZN12lldb_private13SocketAddressC1EPK8addrinfo(ptr noundef nonnull align 8 dereferenceable(128) %8, ptr noundef nonnull %i.m) #18
+  %9 = load ptr, ptr %i.k, align 8, !tbaa !30
+  %.not.i = icmp eq ptr %i.l, %9
   br i1 %.not.i, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %i.m, ptr noundef nonnull align 8 dereferenceable(128) %8, i64 128, i1 false), !tbaa.struct !27
-  %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 128 ; 2 uses
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %i.l, ptr noundef nonnull align 8 dereferenceable(128) %8, i64 128, i1 false), !tbaa.struct !27
+  %i.n = getelementptr inbounds nuw i8, ptr %i.l, i64 128 ; 2 uses
   store ptr %i.n, ptr %i.j, align 8, !tbaa !48
   br label %_ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE12emplace_backIJS1_EEERS1_DpOT_.exit
 
 bb.d:                                             ; preds = %bb.b
   %i.o = ptrtoint ptr %i.l to i64
-  %i.p = ptrtoint ptr %9 to i64
+  %i.p = ptrtoint ptr %.016 to i64
   %i.q = sub i64 %i.o, %i.p                       ; 4 uses
   %i.r = icmp eq i64 %i.q, 9223372036854775680
   br i1 %i.r, label %bb.e, label %_ZNKSt6vectorIN12lldb_private13SocketAddressESaIS1_EE12_M_check_lenEmPKc.exit.i.i
 
 bb.e:                                             ; preds = %bb.d
-  store ptr %9, ptr %0, align 8
+  store ptr %.016, ptr %0, align 8
   call void @_ZSt20__throw_length_errorPKc(ptr noundef nonnull @.str.2) #20
   unreachable
 
@@ -273,12 +273,12 @@ _ZNKSt6vectorIN12lldb_private13SocketAddressESaIS1_EE12_M_check_lenEmPKc.exit.i.
   %i.y = call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.x) #21 ; 5 uses
   %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 %i.q
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %i.z, ptr noundef nonnull align 8 dereferenceable(128) %8, i64 128, i1 false), !tbaa.struct !27
-  %.not10.i.i.i.i.i = icmp eq ptr %9, %i.l
+  %.not10.i.i.i.i.i = icmp eq ptr %.016, %i.l
   br i1 %.not10.i.i.i.i.i, label %_ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit22.i.i, label %.lr.ph.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %_ZNKSt6vectorIN12lldb_private13SocketAddressESaIS1_EE12_M_check_lenEmPKc.exit.i.i, %.lr.ph.i.i.i.i.i
   %.012.i.i.i.i.i = phi ptr [ %i.ab, %.lr.ph.i.i.i.i.i ], [ %i.y, %_ZNKSt6vectorIN12lldb_private13SocketAddressESaIS1_EE12_M_check_lenEmPKc.exit.i.i ] ; 2 uses
-  %.0911.i.i.i.i.i = phi ptr [ %i.aa, %.lr.ph.i.i.i.i.i ], [ %9, %_ZNKSt6vectorIN12lldb_private13SocketAddressESaIS1_EE12_M_check_lenEmPKc.exit.i.i ] ; 3 uses
+  %.0911.i.i.i.i.i = phi ptr [ %i.aa, %.lr.ph.i.i.i.i.i ], [ %.016, %_ZNKSt6vectorIN12lldb_private13SocketAddressESaIS1_EE12_M_check_lenEmPKc.exit.i.i ] ; 3 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !49)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %.012.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(128) %.0911.i.i.i.i.i, i64 128, i1 false), !tbaa.struct !27, !alias.scope !50
   call void @_ZN12lldb_private13SocketAddressD1Ev(ptr noundef nonnull align 8 dead_on_return(128) dereferenceable(128) %.0911.i.i.i.i.i) #18, !noalias !49
@@ -290,26 +290,25 @@ _ZNKSt6vectorIN12lldb_private13SocketAddressESaIS1_EE12_M_check_lenEmPKc.exit.i.
 _ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit22.i.i: ; preds = %.lr.ph.i.i.i.i.i, %_ZNKSt6vectorIN12lldb_private13SocketAddressESaIS1_EE12_M_check_lenEmPKc.exit.i.i
   %.0.lcssa.i.i.i.i.i = phi ptr [ %i.y, %_ZNKSt6vectorIN12lldb_private13SocketAddressESaIS1_EE12_M_check_lenEmPKc.exit.i.i ], [ %i.ab, %.lr.ph.i.i.i.i.i ]
   %i.ac = getelementptr inbounds nuw i8, ptr %.0.lcssa.i.i.i.i.i, i64 128 ; 2 uses
-  %.not.i23.i.i = icmp eq ptr %9, null
+  %.not.i23.i.i = icmp eq ptr %.016, null
   br i1 %.not.i23.i.i, label %_ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i, label %bb.f
 
 bb.f:                                             ; preds = %_ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit22.i.i
-  call void @_ZdlPvm(ptr noundef nonnull %9, i64 noundef %i.q) #19
+  call void @_ZdlPvm(ptr noundef nonnull %.016, i64 noundef %i.q) #19
   br label %_ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i
 
 _ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i: ; preds = %bb.f, %_ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit22.i.i
   store ptr %i.ac, ptr %i.j, align 8, !tbaa !48
-  %i.ad = getelementptr inbounds nuw [128 x i8], ptr %i.y, i64 %i.w ; 2 uses
+  %i.ad = getelementptr inbounds nuw [128 x i8], ptr %i.y, i64 %i.w
   store ptr %i.ad, ptr %i.k, align 8, !tbaa !30
   br label %_ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE12emplace_backIJS1_EEERS1_DpOT_.exit
 
 _ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE12emplace_backIJS1_EEERS1_DpOT_.exit: ; preds = %bb.c, %_ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i
-  %10 = phi ptr [ %i.l, %bb.c ], [ %i.ad, %_ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i ]
   %i.ae = phi ptr [ %i.n, %bb.c ], [ %i.ac, %_ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i ]
-  %i.af = phi ptr [ %9, %bb.c ], [ %i.y, %_ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i ] ; 2 uses
+  %i.af = phi ptr [ %.016, %bb.c ], [ %i.y, %_ZNSt6vectorIN12lldb_private13SocketAddressESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i ] ; 2 uses
   call void @_ZN12lldb_private13SocketAddressD1Ev(ptr noundef nonnull align 8 dead_on_return(128) dereferenceable(128) %8) #18
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #18
-  %i.ag = getelementptr inbounds nuw i8, ptr %.016, i64 40
+  %i.ag = getelementptr inbounds nuw i8, ptr %i.m, i64 40
   %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !51 ; 2 uses
   %.not = icmp eq ptr %i.ah, null
   br i1 %.not, label %thread-pre-split, label %bb.b, !llvm.loop !42

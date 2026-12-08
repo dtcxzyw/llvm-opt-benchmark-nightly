@@ -205,7 +205,7 @@ _ZNSt6vectorIiSaIiEED2Ev.exit141:                 ; preds = %bb.aj, %.loopexit.s
 }
 
 ; Function Attrs: mustprogress uwtable
-define void @_ZN3gmx17buildLinkFrontierEP10gmx_mtop_tRKSt3setIiSt4lessIiESaIiEERKSt6vectorIbSaIbEERKNS_8MDLoggerE(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.std::vector.86") align 8 captures(none) initializes((0, 24)) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef nonnull readonly align 8 captures(address) dereferenceable(48) %2, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(40) %3, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(40) %4) local_unnamed_addr #10 personality ptr @__gxx_personality_v0 {
+define void @_ZN3gmx17buildLinkFrontierEP10gmx_mtop_tRKSt3setIiSt4lessIiESaIiEERKSt6vectorIbSaIbEERKNS_8MDLoggerE(ptr dead_on_unwind noalias nofree writable sret(%"class.std::vector.86") align 8 captures(none) initializes((0, 24)) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef nonnull readonly align 8 captures(address) dereferenceable(48) %2, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(40) %3, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(40) %4) local_unnamed_addr #10 personality ptr @__gxx_personality_v0 {
 bb.a:
   %5 = alloca %"class.gmx::LinkFrontierAtom", align 4 ; 6 uses
   %6 = alloca %"class.gmx::LinkFrontierAtom", align 4 ; 6 uses
@@ -224,7 +224,7 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 8 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
   br label %bb.b
 
 ._crit_edge:                                      ; preds = %.loopexit152
@@ -232,10 +232,8 @@ bb.a:
   br i1 %i.k, label %bb.t, label %._crit_edge.thread
 
 bb.b:                                             ; preds = %.lr.ph179, %.loopexit152
-  %8 = phi ptr [ %i.d, %.lr.ph179 ], [ %25, %.loopexit152 ] ; 2 uses
-  %9 = phi ptr [ %i.c, %.lr.ph179 ], [ %26, %.loopexit152 ]
-  %i.l = phi ptr [ null, %.lr.ph179 ], [ %i.en, %.loopexit152 ] ; 2 uses
-  %i.m = phi ptr [ null, %.lr.ph179 ], [ %i.eo, %.loopexit152 ] ; 2 uses
+  %i.l = phi ptr [ %i.d, %.lr.ph179 ], [ %i.en, %.loopexit152 ] ; 2 uses
+  %i.m = phi ptr [ %i.c, %.lr.ph179 ], [ %i.eo, %.loopexit152 ]
   %i.n = phi ptr [ null, %.lr.ph179 ], [ %i.ep, %.loopexit152 ] ; 2 uses
   %.promoted197 = phi ptr [ null, %.lr.ph179 ], [ %.promoted198, %.loopexit152 ] ; 2 uses
   %.051178 = phi i32 [ 0, %.lr.ph179 ], [ %.6, %.loopexit152 ] ; 2 uses
@@ -255,7 +253,7 @@ bb.b:                                             ; preds = %.lr.ph179, %.loopex
   br i1 %.not140, label %.loopexit152, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.x = getelementptr inbounds nuw [56 x i8], ptr %8, i64 %.062177
+  %i.x = getelementptr inbounds nuw [56 x i8], ptr %i.l, i64 %.062177
   %i.y = load i32, ptr %i.x, align 8, !tbaa !49
   %i.z = sext i32 %i.y to i64
   %i.aa = load ptr, ptr %i.e, align 8, !tbaa !38
@@ -268,8 +266,6 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.s
-  %10 = phi ptr [ %i.l, %bb.c ], [ %23, %bb.s ]   ; 6 uses
-  %11 = phi ptr [ %i.m, %bb.c ], [ %24, %bb.s ]   ; 6 uses
   %i.ah = phi ptr [ %i.n, %bb.c ], [ %i.em, %bb.s ] ; 6 uses
   %.promoted = phi ptr [ %.promoted197, %bb.c ], [ %.promoted199, %bb.s ] ; 6 uses
   %indvars.iv193 = phi i64 [ 0, %bb.c ], [ %indvars.iv.next194, %bb.s ] ; 3 uses
@@ -310,9 +306,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.ba, label %.loopexit, label %.lr.ph.split
 
 .lr.ph.split:                                     ; preds = %.lr.ph, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95.thread
-  %12 = phi ptr [ %19, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95.thread ], [ %10, %.lr.ph ] ; 6 uses
-  %13 = phi ptr [ %20, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95.thread ], [ %11, %.lr.ph ] ; 9 uses
-  %i.bb = phi ptr [ %i.ea, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95.thread ], [ %i.ah, %.lr.ph ] ; 7 uses
+  %i.bb = phi ptr [ %i.ea, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95.thread ], [ %i.ah, %.lr.ph ] ; 10 uses
   %indvars.iv = phi i64 [ %indvars.iv.next, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95.thread ], [ 0, %.lr.ph ] ; 2 uses
   %i.bc = phi ptr [ %i.ed, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95.thread ], [ %i.ap, %.lr.ph ]
   %.2171 = phi i32 [ %.4, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95.thread ], [ %.1176, %.lr.ph ] ; 5 uses
@@ -380,17 +374,18 @@ _ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit81.thread: ; preds = %_
           to label %bb.g unwind label %.loopexit146
 
 bb.g:                                             ; preds = %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit81.thread
-  %.not.i.i = icmp eq ptr %i.bb, %13
+  %8 = load ptr, ptr %i.j, align 8, !tbaa !224
+  %.not.i.i = icmp eq ptr %i.bb, %8
   br i1 %.not.i.i, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(60) %i.bb, ptr noundef nonnull align 4 dereferenceable(60) %5, i64 60, i1 false), !tbaa.struct !223
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(60) %i.bb, ptr noundef nonnull align 4 dereferenceable(60) %5, i64 60, i1 false), !tbaa.struct !225
   %i.by = getelementptr inbounds nuw i8, ptr %i.bb, i64 60 ; 2 uses
-  store ptr %i.by, ptr %i.i, align 8, !tbaa !225
+  store ptr %i.by, ptr %i.i, align 8, !tbaa !226
   br label %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit.thread
 
 bb.i:                                             ; preds = %bb.g
-  %i.bz = ptrtoint ptr %13 to i64
+  %i.bz = ptrtoint ptr %i.bb to i64
   %i.ca = ptrtoint ptr %i.bd to i64
   %i.cb = sub i64 %i.bz, %i.ca                    ; 4 uses
   %i.cc = icmp eq i64 %i.cb, 9223372036854775800
@@ -419,17 +414,17 @@ _ZNKSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE12_M_check_lenEmPKc.exit.i.i.i: ; 
 
 .noexc83:                                         ; preds = %_ZNKSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE12_M_check_lenEmPKc.exit.i.i.i
   %i.ck = getelementptr inbounds nuw i8, ptr %i.cj, i64 %i.cb
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(60) %i.ck, ptr noundef nonnull align 4 dereferenceable(60) %5, i64 60, i1 false), !tbaa.struct !223
-  %.not10.i.i.i.i.i.i = icmp eq ptr %i.bd, %13
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(60) %i.ck, ptr noundef nonnull align 4 dereferenceable(60) %5, i64 60, i1 false), !tbaa.struct !225
+  %.not10.i.i.i.i.i.i = icmp eq ptr %i.bd, %i.bb
   br i1 %.not10.i.i.i.i.i.i, label %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit22.i.i.i, label %.lr.ph.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i:                               ; preds = %.noexc83, %.lr.ph.i.i.i.i.i.i
   %.012.i.i.i.i.i.i = phi ptr [ %i.cm, %.lr.ph.i.i.i.i.i.i ], [ %i.cj, %.noexc83 ] ; 2 uses
   %.0911.i.i.i.i.i.i = phi ptr [ %i.cl, %.lr.ph.i.i.i.i.i.i ], [ %i.bd, %.noexc83 ] ; 2 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(60) %.012.i.i.i.i.i.i, ptr noundef nonnull align 4 dereferenceable(60) %.0911.i.i.i.i.i.i, i64 60, i1 false), !tbaa.struct !223, !alias.scope !226
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(60) %.012.i.i.i.i.i.i, ptr noundef nonnull align 4 dereferenceable(60) %.0911.i.i.i.i.i.i, i64 60, i1 false), !tbaa.struct !225, !alias.scope !227
   %i.cl = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i.i.i, i64 60 ; 2 uses
   %i.cm = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i.i.i, i64 60 ; 2 uses
-  %.not.i.i.i.i.i.i = icmp eq ptr %i.cl, %13
+  %.not.i.i.i.i.i.i = icmp eq ptr %i.cl, %i.bb
   br i1 %.not.i.i.i.i.i.i, label %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit22.i.i.i, label %.lr.ph.i.i.i.i.i.i, !llvm.loop !215
 
 _ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit22.i.i.i: ; preds = %.lr.ph.i.i.i.i.i.i, %.noexc83
@@ -443,9 +438,9 @@ bb.k:                                             ; preds = %_ZNSt6vectorIN3gmx1
   br label %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i
 
 _ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i: ; preds = %bb.k, %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit22.i.i.i
-  store ptr %i.cn, ptr %i.i, align 8, !tbaa !225
-  %i.co = getelementptr inbounds nuw [60 x i8], ptr %i.cj, i64 %i.ch ; 3 uses
-  store ptr %i.co, ptr %i.j, align 8, !tbaa !227
+  store ptr %i.cn, ptr %i.i, align 8, !tbaa !226
+  %i.co = getelementptr inbounds nuw [60 x i8], ptr %i.cj, i64 %i.ch
+  store ptr %i.co, ptr %i.j, align 8, !tbaa !224
   br label %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit.thread
 
 .loopexit146:                                     ; preds = %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit81.thread, %_ZNKSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE12_M_check_lenEmPKc.exit.i.i.i
@@ -465,8 +460,6 @@ bb.l:                                             ; preds = %.loopexit.split-lp,
   br label %bb.x
 
 _ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit.thread: ; preds = %bb.h, %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i
-  %14 = phi ptr [ %i.co, %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i ], [ %12, %bb.h ] ; 2 uses
-  %15 = phi ptr [ %i.co, %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i ], [ %13, %bb.h ] ; 2 uses
   %i.cp = phi ptr [ %i.cn, %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i ], [ %i.by, %bb.h ] ; 2 uses
   %i.cq = phi ptr [ %i.cj, %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i ], [ %i.bd, %bb.h ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #22
@@ -478,10 +471,8 @@ _ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit.thread: ; preds = %bb.
 .lr.ph.i.i.i.i85.preheader:                       ; preds = %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit81, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit, %_ZNKSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE14_M_lower_boundEPKSt13_Rb_tree_nodeIiEPKSt18_Rb_tree_node_baseRKi.exit.i.i.i, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit.thread
   %.3.ph232 = phi i32 [ %i.cr, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit.thread ], [ %.2171, %_ZNKSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE14_M_lower_boundEPKSt13_Rb_tree_nodeIiEPKSt18_Rb_tree_node_baseRKi.exit.i.i.i ], [ %.2171, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit ], [ %.2171, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit81 ] ; 4 uses
   %i.cs = phi ptr [ %i.cq, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit.thread ], [ %i.bd, %_ZNKSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE14_M_lower_boundEPKSt13_Rb_tree_nodeIiEPKSt18_Rb_tree_node_baseRKi.exit.i.i.i ], [ %i.bd, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit ], [ %i.bd, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit81 ] ; 12 uses
-  %i.ct = phi ptr [ %i.cp, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit.thread ], [ %i.bb, %_ZNKSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE14_M_lower_boundEPKSt13_Rb_tree_nodeIiEPKSt18_Rb_tree_node_baseRKi.exit.i.i.i ], [ %i.bb, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit ], [ %i.bb, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit81 ] ; 6 uses
-  %16 = phi ptr [ %15, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit.thread ], [ %13, %_ZNKSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE14_M_lower_boundEPKSt13_Rb_tree_nodeIiEPKSt18_Rb_tree_node_baseRKi.exit.i.i.i ], [ %13, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit ], [ %13, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit81 ] ; 3 uses
+  %i.ct = phi ptr [ %i.cp, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit.thread ], [ %i.bb, %_ZNKSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE14_M_lower_boundEPKSt13_Rb_tree_nodeIiEPKSt18_Rb_tree_node_baseRKi.exit.i.i.i ], [ %i.bb, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit ], [ %i.bb, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit81 ] ; 9 uses
   %.pr231 = phi ptr [ %.pr.pre, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit.thread ], [ %i.bl, %_ZNKSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE14_M_lower_boundEPKSt13_Rb_tree_nodeIiEPKSt18_Rb_tree_node_baseRKi.exit.i.i.i ], [ %i.bl, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit ], [ %i.bl, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit81 ] ; 2 uses
-  %17 = phi ptr [ %14, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit.thread ], [ %12, %_ZNKSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE14_M_lower_boundEPKSt13_Rb_tree_nodeIiEPKSt18_Rb_tree_node_baseRKi.exit.i.i.i ], [ %12, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit ], [ %12, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit81 ] ; 9 uses
   br label %.lr.ph.i.i.i.i85
 
 .lr.ph.i.i.i.i85:                                 ; preds = %.lr.ph.i.i.i.i85.preheader, %.lr.ph.i.i.i.i85
@@ -536,17 +527,18 @@ _ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit107.thread: ; preds = %
           to label %bb.m unwind label %.loopexit147
 
 bb.m:                                             ; preds = %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit107.thread
-  %.not.i.i108 = icmp eq ptr %i.ct, %17
+  %9 = load ptr, ptr %i.j, align 8, !tbaa !224
+  %.not.i.i108 = icmp eq ptr %i.ct, %9
   br i1 %.not.i.i108, label %bb.o, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(60) %i.ct, ptr noundef nonnull align 4 dereferenceable(60) %6, i64 60, i1 false), !tbaa.struct !223
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(60) %i.ct, ptr noundef nonnull align 4 dereferenceable(60) %6, i64 60, i1 false), !tbaa.struct !225
   %i.dg = getelementptr inbounds nuw i8, ptr %i.ct, i64 60 ; 2 uses
-  store ptr %i.dg, ptr %i.i, align 8, !tbaa !225
+  store ptr %i.dg, ptr %i.i, align 8, !tbaa !226
   br label %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE9push_backEOS1_.exit123
 
 bb.o:                                             ; preds = %bb.m
-  %i.dh = ptrtoint ptr %17 to i64
+  %i.dh = ptrtoint ptr %i.ct to i64
   %i.di = ptrtoint ptr %i.cs to i64
   %i.dj = sub i64 %i.dh, %i.di                    ; 4 uses
   %i.dk = icmp eq i64 %i.dj, 9223372036854775800
@@ -575,17 +567,17 @@ _ZNKSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE12_M_check_lenEmPKc.exit.i.i.i109:
 
 .noexc122:                                        ; preds = %_ZNKSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE12_M_check_lenEmPKc.exit.i.i.i109
   %i.ds = getelementptr inbounds nuw i8, ptr %i.dr, i64 %i.dj
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(60) %i.ds, ptr noundef nonnull align 4 dereferenceable(60) %6, i64 60, i1 false), !tbaa.struct !223
-  %.not10.i.i.i.i.i.i112 = icmp eq ptr %i.cs, %17
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(60) %i.ds, ptr noundef nonnull align 4 dereferenceable(60) %6, i64 60, i1 false), !tbaa.struct !225
+  %.not10.i.i.i.i.i.i112 = icmp eq ptr %i.cs, %i.ct
   br i1 %.not10.i.i.i.i.i.i112, label %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit22.i.i.i117, label %.lr.ph.i.i.i.i.i.i113
 
 .lr.ph.i.i.i.i.i.i113:                            ; preds = %.noexc122, %.lr.ph.i.i.i.i.i.i113
   %.012.i.i.i.i.i.i114 = phi ptr [ %i.du, %.lr.ph.i.i.i.i.i.i113 ], [ %i.dr, %.noexc122 ] ; 2 uses
   %.0911.i.i.i.i.i.i115 = phi ptr [ %i.dt, %.lr.ph.i.i.i.i.i.i113 ], [ %i.cs, %.noexc122 ] ; 2 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(60) %.012.i.i.i.i.i.i114, ptr noundef nonnull align 4 dereferenceable(60) %.0911.i.i.i.i.i.i115, i64 60, i1 false), !tbaa.struct !223, !alias.scope !228
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(60) %.012.i.i.i.i.i.i114, ptr noundef nonnull align 4 dereferenceable(60) %.0911.i.i.i.i.i.i115, i64 60, i1 false), !tbaa.struct !225, !alias.scope !228
   %i.dt = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i.i.i115, i64 60 ; 2 uses
   %i.du = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i.i.i114, i64 60 ; 2 uses
-  %.not.i.i.i.i.i.i116 = icmp eq ptr %i.dt, %17
+  %.not.i.i.i.i.i.i116 = icmp eq ptr %i.dt, %i.ct
   br i1 %.not.i.i.i.i.i.i116, label %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit22.i.i.i117, label %.lr.ph.i.i.i.i.i.i113, !llvm.loop !215
 
 _ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit22.i.i.i117: ; preds = %.lr.ph.i.i.i.i.i.i113, %.noexc122
@@ -599,13 +591,12 @@ bb.q:                                             ; preds = %_ZNSt6vectorIN3gmx1
   br label %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i120
 
 _ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i120: ; preds = %bb.q, %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit22.i.i.i117
-  store ptr %i.dv, ptr %i.i, align 8, !tbaa !225
-  %i.dw = getelementptr inbounds nuw [60 x i8], ptr %i.dr, i64 %i.dp ; 2 uses
-  store ptr %i.dw, ptr %i.j, align 8, !tbaa !227
+  store ptr %i.dv, ptr %i.i, align 8, !tbaa !226
+  %i.dw = getelementptr inbounds nuw [60 x i8], ptr %i.dr, i64 %i.dp
+  store ptr %i.dw, ptr %i.j, align 8, !tbaa !224
   br label %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE9push_backEOS1_.exit123
 
 _ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE9push_backEOS1_.exit123: ; preds = %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i120, %bb.n
-  %18 = phi ptr [ %i.dw, %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i120 ], [ %17, %bb.n ] ; 2 uses
   %i.dx = phi ptr [ %i.dv, %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i120 ], [ %i.dg, %bb.n ]
   %i.dy = phi ptr [ %i.dr, %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i120 ], [ %i.cs, %bb.n ]
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #22
@@ -629,8 +620,6 @@ bb.r:                                             ; preds = %.loopexit.split-lp1
   br label %bb.x
 
 _ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95.thread: ; preds = %.lr.ph.split, %_ZNKSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE14_M_lower_boundEPKSt13_Rb_tree_nodeIiEPKSt18_Rb_tree_node_baseRKi.exit.i.i.i93, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit.thread, %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE9push_backEOS1_.exit123, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit107, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95
-  %19 = phi ptr [ %17, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit107 ], [ %18, %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE9push_backEOS1_.exit123 ], [ %17, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95 ], [ %14, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit.thread ], [ %17, %_ZNKSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE14_M_lower_boundEPKSt13_Rb_tree_nodeIiEPKSt18_Rb_tree_node_baseRKi.exit.i.i.i93 ], [ %12, %.lr.ph.split ] ; 2 uses
-  %20 = phi ptr [ %16, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit107 ], [ %18, %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE9push_backEOS1_.exit123 ], [ %16, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95 ], [ %15, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit.thread ], [ %16, %_ZNKSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE14_M_lower_boundEPKSt13_Rb_tree_nodeIiEPKSt18_Rb_tree_node_baseRKi.exit.i.i.i93 ], [ %13, %.lr.ph.split ] ; 2 uses
   %i.ea = phi ptr [ %i.ct, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit107 ], [ %i.dx, %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE9push_backEOS1_.exit123 ], [ %i.ct, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95 ], [ %i.cp, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit.thread ], [ %i.ct, %_ZNKSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE14_M_lower_boundEPKSt13_Rb_tree_nodeIiEPKSt18_Rb_tree_node_baseRKi.exit.i.i.i93 ], [ %i.bb, %.lr.ph.split ] ; 2 uses
   %i.eb = phi ptr [ %i.cs, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit107 ], [ %i.dy, %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE9push_backEOS1_.exit123 ], [ %i.cs, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95 ], [ %i.cq, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit.thread ], [ %i.cs, %_ZNKSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE14_M_lower_boundEPKSt13_Rb_tree_nodeIiEPKSt18_Rb_tree_node_baseRKi.exit.i.i.i93 ], [ %i.bd, %.lr.ph.split ] ; 2 uses
   %.4 = phi i32 [ %.3.ph232, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit107 ], [ %i.dz, %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EE9push_backEOS1_.exit123 ], [ %.3.ph232, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95 ], [ %i.cr, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit.thread ], [ %.3.ph232, %_ZNKSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE14_M_lower_boundEPKSt13_Rb_tree_nodeIiEPKSt18_Rb_tree_node_baseRKi.exit.i.i.i93 ], [ %.2171, %.lr.ph.split ] ; 2 uses
@@ -647,8 +636,6 @@ _ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95.thread: ; preds = %.
   br i1 %i.ek, label %.lr.ph.split, label %.loopexit, !llvm.loop !219
 
 .loopexit:                                        ; preds = %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95.thread, %.lr.ph, %.preheader
-  %21 = phi ptr [ %10, %.preheader ], [ %10, %.lr.ph ], [ %19, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95.thread ]
-  %22 = phi ptr [ %11, %.preheader ], [ %11, %.lr.ph ], [ %20, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95.thread ]
   %i.el = phi ptr [ %i.ah, %.preheader ], [ %i.ah, %.lr.ph ], [ %i.ea, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95.thread ]
   %.lcssa166 = phi ptr [ %.promoted, %.preheader ], [ %.promoted, %.lr.ph ], [ %i.eb, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95.thread ] ; 2 uses
   %.2.lcssa = phi i32 [ %.1176, %.preheader ], [ %.1176, %.lr.ph ], [ %.4, %_ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95.thread ]
@@ -656,8 +643,6 @@ _ZN3gmxL14isEmbeddedAtomElRKSt3setIiSt4lessIiESaIiEE.exit95.thread: ; preds = %.
   br label %bb.s
 
 bb.s:                                             ; preds = %.loopexit, %bb.d, %bb.e, %bb.f
-  %23 = phi ptr [ %10, %bb.d ], [ %10, %bb.f ], [ %10, %bb.e ], [ %21, %.loopexit ] ; 2 uses
-  %24 = phi ptr [ %11, %bb.d ], [ %11, %bb.f ], [ %11, %bb.e ], [ %22, %.loopexit ] ; 2 uses
   %i.em = phi ptr [ %i.ah, %bb.d ], [ %i.ah, %bb.f ], [ %i.ah, %bb.e ], [ %i.el, %.loopexit ] ; 2 uses
   %.promoted199 = phi ptr [ %.promoted, %bb.d ], [ %.promoted, %bb.f ], [ %.promoted, %bb.e ], [ %.lcssa166, %.loopexit ] ; 2 uses
   %.5 = phi i32 [ %.1176, %bb.d ], [ %.1176, %bb.f ], [ %.1176, %bb.e ], [ %.2.lcssa, %.loopexit ] ; 2 uses
@@ -671,16 +656,14 @@ bb.s:                                             ; preds = %.loopexit, %bb.d, %
   br label %.loopexit152
 
 .loopexit152:                                     ; preds = %.loopexit152.loopexit, %bb.b
-  %25 = phi ptr [ %8, %bb.b ], [ %.pre201, %.loopexit152.loopexit ] ; 2 uses
-  %26 = phi ptr [ %9, %bb.b ], [ %.pre, %.loopexit152.loopexit ] ; 2 uses
-  %i.en = phi ptr [ %i.l, %bb.b ], [ %23, %.loopexit152.loopexit ] ; 2 uses
-  %i.eo = phi ptr [ %i.m, %bb.b ], [ %24, %.loopexit152.loopexit ]
+  %i.en = phi ptr [ %i.l, %bb.b ], [ %.pre201, %.loopexit152.loopexit ] ; 2 uses
+  %i.eo = phi ptr [ %i.m, %bb.b ], [ %.pre, %.loopexit152.loopexit ] ; 2 uses
   %i.ep = phi ptr [ %i.n, %bb.b ], [ %i.em, %.loopexit152.loopexit ]
   %.promoted198 = phi ptr [ %.promoted197, %bb.b ], [ %.promoted199, %.loopexit152.loopexit ] ; 2 uses
   %.6 = phi i32 [ %.051178, %bb.b ], [ %.5, %.loopexit152.loopexit ] ; 3 uses
   %i.eq = add nuw i64 %.062177, 1                 ; 2 uses
-  %i.er = ptrtoint ptr %26 to i64
-  %i.es = ptrtoint ptr %25 to i64
+  %i.er = ptrtoint ptr %i.eo to i64
+  %i.es = ptrtoint ptr %i.en to i64
   %i.et = sub i64 %i.er, %i.es
   %i.eu = sdiv exact i64 %i.et, 56
   %i.ev = icmp ult i64 %i.eq, %i.eu
@@ -745,14 +728,15 @@ _ZN3gmx14LogEntryWriterD2Ev.exit127:              ; preds = %bb.w, %_ZNKSt7__cxx
   br label %bb.x
 
 bb.x:                                             ; preds = %_ZN3gmx14LogEntryWriterD2Ev.exit127, %bb.l, %bb.r
-  %27 = phi ptr [ %12, %bb.l ], [ %i.en, %_ZN3gmx14LogEntryWriterD2Ev.exit127 ], [ %17, %bb.r ]
   %i.fq = phi ptr [ %i.bd, %bb.l ], [ %.promoted198, %_ZN3gmx14LogEntryWriterD2Ev.exit127 ], [ %i.cs, %bb.r ] ; 3 uses
   %.pn66.pn.pn = phi { ptr, i32 } [ %lpad.phi, %bb.l ], [ %i.fl, %_ZN3gmx14LogEntryWriterD2Ev.exit127 ], [ %lpad.phi151, %bb.r ]
   %.not.i.i.i = icmp eq ptr %i.fq, null
   br i1 %.not.i.i.i, label %_ZNSt6vectorIN3gmx16LinkFrontierAtomESaIS1_EED2Ev.exit, label %bb.y
 
 bb.y:                                             ; preds = %bb.x
-  %i.fr = ptrtoint ptr %27 to i64
+  %10 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %11 = load ptr, ptr %10, align 8, !tbaa !224
+  %i.fr = ptrtoint ptr %11 to i64
   %i.fs = ptrtoint ptr %i.fq to i64
   %i.ft = sub i64 %i.fr, %i.fs
   call void @_ZdlPvm(ptr noundef nonnull %i.fq, i64 noundef %i.ft) #26
@@ -1155,11 +1139,11 @@ begin_hunk_1_@llvm.masked.store.v3f32.p0
 !220 = distinct !{!220, !50}
 !221 = !{!"p1 _ZTSN3gmx16LinkFrontierAtomE", !27, i64 0}
 !222 = !{!221, !221, i64 0}
-!223 = !{i64 0, i64 4, !26, i64 4, i64 4, !26, i64 8, i64 4, !26, i64 12, i64 4, !26, i64 16, i64 12, !23, i64 28, i64 12, !23, i64 40, i64 12, !23, i64 52, i64 4, !25, i64 56, i64 4, !26}
-!224 = !{!"_ZTSNSt12_Vector_baseIN3gmx16LinkFrontierAtomESaIS1_EE17_Vector_impl_dataE", !221, i64 0, !221, i64 8, !221, i64 16}
-!225 = !{!224, !221, i64 8}
-!226 = !{!214, !213}
-!227 = !{!224, !221, i64 16}
+!223 = !{!"_ZTSNSt12_Vector_baseIN3gmx16LinkFrontierAtomESaIS1_EE17_Vector_impl_dataE", !221, i64 0, !221, i64 8, !221, i64 16}
+!224 = !{!223, !221, i64 16}
+!225 = !{i64 0, i64 4, !26, i64 4, i64 4, !26, i64 8, i64 4, !26, i64 12, i64 4, !26, i64 16, i64 12, !23, i64 28, i64 12, !23, i64 40, i64 12, !23, i64 52, i64 4, !25, i64 56, i64 4, !26}
+!226 = !{!223, !221, i64 8}
+!227 = !{!214, !213}
 !228 = !{!218, !217}
 !229 = !{!"llvm.loop.unswitch.partial.disable"}
 !230 = distinct !{!230, !50}

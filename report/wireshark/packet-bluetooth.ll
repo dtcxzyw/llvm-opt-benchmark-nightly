@@ -202,7 +202,7 @@ declare ptr @wmem_file_scope() local_unnamed_addr #3
 declare void @wmem_tree_insert32_array(ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
-define hidden void @get_bluetooth_uuid(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct._uuid_t) align 2 captures(none) initializes((0, 20)) %0, ptr noundef %1, i32 noundef %2, i32 noundef %3) local_unnamed_addr #0 {
+define hidden void @get_bluetooth_uuid(ptr dead_on_unwind noalias writable sret(%struct._uuid_t) align 2 %0, ptr noundef %1, i32 noundef %2, i32 noundef %3) local_unnamed_addr #0 {
 bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef align 2 dereferenceable(20) %0, i8 noundef 0, i64 noundef 20, i1 noundef false) #15
   switch i32 %3, label %bb.f [
@@ -213,8 +213,8 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.a = add i32 %2, 1
-  %i.b = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.a) ; 2 uses
-  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 3
+  %i.b = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.a)
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 3 ; 2 uses
   store i8 %i.b, ptr %i.c, align 1
   %i.d = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %2) ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 4
@@ -223,123 +223,121 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.f = add i32 %2, 3
-  %i.g = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.f) ; 2 uses
-  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 3
+  %i.g = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.f)
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 3 ; 2 uses
   store i8 %i.g, ptr %i.h, align 1
   %i.i = add i32 %2, 2
-  %i.j = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.i) ; 2 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 4
+  %i.j = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.i)
+  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
   store i8 %i.j, ptr %i.k, align 2
   %i.l = add i32 %2, 1
-  %i.m = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.l) ; 2 uses
-  %i.n = getelementptr inbounds nuw i8, ptr %0, i64 5
+  %i.m = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.l)
+  %i.n = getelementptr inbounds nuw i8, ptr %0, i64 5 ; 2 uses
   store i8 %i.m, ptr %i.n, align 1
   %i.o = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %2) ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 6
   store i8 %i.o, ptr %i.p, align 2
-  %i.q = icmp eq i8 %i.g, 0
-  %i.r = icmp eq i8 %i.j, 0
+  %4 = load i8, ptr %i.h, align 1
+  %i.q = icmp eq i8 %4, 0
+  %5 = load i8, ptr %i.k, align 2
+  %i.r = icmp eq i8 %5, 0
   %or.cond8 = select i1 %i.q, i1 %i.r, i1 false
   br i1 %or.cond8, label %.sink.split, label %bb.e
 
 bb.d:                                             ; preds = %bb.a
   %i.s = add i32 %2, 15
-  %i.t = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.s) ; 2 uses
-  %i.u = getelementptr inbounds nuw i8, ptr %0, i64 3
+  %i.t = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.s)
+  %i.u = getelementptr inbounds nuw i8, ptr %0, i64 3 ; 2 uses
   store i8 %i.t, ptr %i.u, align 1
   %i.v = add i32 %2, 14
-  %i.w = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.v) ; 2 uses
+  %i.w = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.v)
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 4
   store i8 %i.w, ptr %i.x, align 2
   %i.y = add i32 %2, 13
-  %i.z = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.y) ; 2 uses
-  %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 5
+  %i.z = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.y)
+  %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 5 ; 2 uses
   store i8 %i.z, ptr %i.aa, align 1
   %i.ab = add i32 %2, 12
-  %i.ac = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.ab) ; 2 uses
-  %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 6
+  %i.ac = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.ab)
+  %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 6 ; 2 uses
   store i8 %i.ac, ptr %i.ad, align 2
   %i.ae = add i32 %2, 11
-  %i.af = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.ae) ; 2 uses
+  %i.af = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.ae)
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 7
   store i8 %i.af, ptr %i.ag, align 1
   %i.ah = add i32 %2, 10
-  %i.ai = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.ah) ; 2 uses
+  %i.ai = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.ah)
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %i.ai, ptr %i.aj, align 2
   %i.ak = add i32 %2, 9
-  %i.al = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.ak) ; 2 uses
+  %i.al = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.ak)
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 9
   store i8 %i.al, ptr %i.am, align 1
   %i.an = add i32 %2, 8
-  %i.ao = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.an) ; 2 uses
+  %i.ao = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.an)
   %i.ap = getelementptr inbounds nuw i8, ptr %0, i64 10
   store i8 %i.ao, ptr %i.ap, align 2
   %i.aq = add i32 %2, 7
-  %i.ar = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.aq) ; 2 uses
+  %i.ar = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.aq)
   %i.as = getelementptr inbounds nuw i8, ptr %0, i64 11
   store i8 %i.ar, ptr %i.as, align 1
   %i.at = add i32 %2, 6
-  %i.au = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.at) ; 2 uses
+  %i.au = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.at)
   %i.av = getelementptr inbounds nuw i8, ptr %0, i64 12
   store i8 %i.au, ptr %i.av, align 2
   %i.aw = add i32 %2, 5
-  %i.ax = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.aw) ; 2 uses
-  %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 13
+  %i.ax = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.aw)
+  %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 13 ; 2 uses
   store i8 %i.ax, ptr %i.ay, align 1
   %i.az = add i32 %2, 4
-  %i.ba = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.az) ; 2 uses
+  %i.ba = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.az)
   %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 14
   store i8 %i.ba, ptr %i.bb, align 2
   %i.bc = add i32 %2, 3
-  %i.bd = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.bc) ; 2 uses
+  %i.bd = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.bc)
   %i.be = getelementptr inbounds nuw i8, ptr %0, i64 15
   store i8 %i.bd, ptr %i.be, align 1
   %i.bf = add i32 %2, 2
-  %i.bg = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.bf) ; 2 uses
+  %i.bg = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.bf)
   %i.bh = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %i.bg, ptr %i.bh, align 2
   %i.bi = add i32 %2, 1
-  %i.bj = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.bi) ; 2 uses
-  %i.bk = getelementptr inbounds nuw i8, ptr %0, i64 17
+  %i.bj = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %i.bi)
+  %i.bk = getelementptr inbounds nuw i8, ptr %0, i64 17 ; 2 uses
   store i8 %i.bj, ptr %i.bk, align 1
   %i.bl = tail call zeroext i8 @tvb_get_uint8(ptr noundef %1, i32 noundef %2) ; 2 uses
   %i.bm = getelementptr inbounds nuw i8, ptr %0, i64 18
   store i8 %i.bl, ptr %i.bm, align 2
-  %4 = icmp eq i8 %i.t, 0
-  %5 = icmp eq i8 %i.w, 0
-  %or.cond13 = select i1 %4, i1 %5, i1 false
-  %6 = icmp eq i8 %i.af, 0
-  %or.cond18 = select i1 %or.cond13, i1 %6, i1 false
-  %7 = icmp eq i8 %i.ai, 0
-  %or.cond23 = select i1 %or.cond18, i1 %7, i1 false
-  %8 = icmp eq i8 %i.al, 16
-  %or.cond28 = select i1 %or.cond23, i1 %8, i1 false
-  %9 = icmp eq i8 %i.ao, 0
-  %or.cond33 = select i1 %or.cond28, i1 %9, i1 false
-  %10 = icmp eq i8 %i.ar, -128
-  %or.cond38 = select i1 %or.cond33, i1 %10, i1 false
-  %11 = icmp eq i8 %i.au, 0
-  %or.cond43 = select i1 %or.cond38, i1 %11, i1 false
-  %i.bn = icmp eq i8 %i.ax, 0
-  %or.cond48 = select i1 %or.cond43, i1 %i.bn, i1 false
-  %i.bo = icmp eq i8 %i.ba, -128
-  %or.cond53 = select i1 %or.cond48, i1 %i.bo, i1 false
-  %12 = icmp eq i8 %i.bd, 95
-  %or.cond58 = select i1 %or.cond53, i1 %12, i1 false
-  %13 = icmp eq i8 %i.bg, -101
-  %or.cond63 = select i1 %or.cond58, i1 %13, i1 false
-  %i.bp = icmp eq i8 %i.bj, 52
-  %or.cond68 = select i1 %or.cond63, i1 %i.bp, i1 false
-  %14 = icmp eq i8 %i.bl, -5
-  %or.cond73 = select i1 %or.cond68, i1 %14, i1 false
-  br i1 %or.cond73, label %.sink.split, label %bb.e
+  %6 = load <10 x i8>, ptr %i.u, align 1
+  %7 = shufflevector <10 x i8> %6, <10 x i8> poison, <8 x i32> <i32 0, i32 1, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9>
+  %.fr = freeze <8 x i8> %7
+  %8 = icmp eq <8 x i8> %.fr, <i8 0, i8 0, i8 0, i8 0, i8 16, i8 0, i8 -128, i8 0> ; 2 uses
+  %9 = load <4 x i8>, ptr %i.ay, align 1
+  %.fr127 = freeze <4 x i8> %9
+  %10 = icmp eq <4 x i8> %.fr127, <i8 0, i8 -128, i8 95, i8 -101>
+  %11 = load i8, ptr %i.bk, align 1
+  %i.bn = icmp eq i8 %11, 52
+  %i.bo = icmp eq i8 %i.bl, -5
+  %12 = shufflevector <8 x i1> %8, <8 x i1> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
+  %rdx.op = and <4 x i1> %12, %10
+  %13 = shufflevector <4 x i1> %rdx.op, <4 x i1> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 poison, i32 poison, i32 poison, i32 poison>
+  %14 = shufflevector <8 x i1> %13, <8 x i1> %8, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 12, i32 13, i32 14, i32 15>
+  %15 = bitcast <8 x i1> %14 to i8
+  %i.bp = icmp eq i8 %15, -1
+  %or.cond68 = select i1 %i.bp, i1 %i.bn, i1 false
+  %or.cond73 = select i1 %or.cond68, i1 %i.bo, i1 false
+  br i1 %or.cond73, label %16, label %bb.e
 
-.sink.split:                                      ; preds = %bb.d, %bb.c, %bb.b
-  %.sink = phi i8 [ %i.d, %bb.b ], [ %i.o, %bb.c ], [ %i.ac, %bb.d ]
-  %.sink125.a = phi i8 [ %i.b, %bb.b ], [ %i.m, %bb.c ], [ %i.z, %bb.d ]
-  %i.bq = zext i8 %.sink to i16
-  %i.br = zext i8 %.sink125.a to i16
+16:                                               ; preds = %bb.d
+  %17 = load i8, ptr %i.ad, align 2
+  br label %.sink.split
+
+.sink.split:                                      ; preds = %bb.c, %bb.b, %16
+  %.sink125.in = phi ptr [ %i.c, %bb.b ], [ %i.aa, %16 ], [ %i.n, %bb.c ]
+  %.sink125.a = phi i8 [ %i.d, %bb.b ], [ %17, %16 ], [ %i.o, %bb.c ]
+  %i.bq = zext i8 %.sink125.a to i16
+  %.sink125 = load i8, ptr %.sink125.in, align 1
+  %i.br = zext i8 %.sink125 to i16
   %i.bs = shl nuw i16 %i.br, 8
   %i.bt = or disjoint i16 %i.bs, %i.bq
   store i16 %i.bt, ptr %0, align 2
@@ -356,7 +354,7 @@ bb.f:                                             ; preds = %bb.a, %bb.e
 }
 
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
-define hidden void @get_bluetooth_uuid_be(ptr dead_on_unwind noalias writable sret(%struct._uuid_t) align 2 initializes((0, 20)) %0, ptr noundef %1, i32 noundef %2, i32 noundef %3) local_unnamed_addr #0 {
+define hidden void @get_bluetooth_uuid_be(ptr dead_on_unwind noalias writable sret(%struct._uuid_t) align 2 %0, ptr noundef %1, i32 noundef %2, i32 noundef %3) local_unnamed_addr #0 {
 bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef align 2 dereferenceable(20) %0, i8 noundef 0, i64 noundef 20, i1 noundef false) #15
   switch i32 %3, label %bb.h [

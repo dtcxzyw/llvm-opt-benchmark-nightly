@@ -205,7 +205,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.v,
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
   %i.bz = add nsw i64 %i.bx, 59                   ; 3 uses
-  %i.ca = load ptr, ptr %0, align 8, !tbaa !493   ; 3 uses
+  %i.ca = load ptr, ptr %0, align 8, !tbaa !493   ; 2 uses
   %i.cb = icmp eq ptr %i.ca, %i.a
   br i1 %i.cb, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
@@ -230,15 +230,11 @@ bb.w:                                             ; preds = %_ZNKSt7__cxx1112bas
 
 bb.x:                                             ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %i.bx, i64 noundef 0, ptr noundef nonnull @.str.1374, i64 noundef 59)
-          to label %._crit_edge unwind label %bb.af
+          to label %bb.y unwind label %bb.af
 
-._crit_edge:                                      ; preds = %bb.x
-  %.pre = load ptr, ptr %0, align 8, !tbaa !493
-  br label %bb.y
-
-bb.y:                                             ; preds = %._crit_edge, %bb.w
-  %10 = phi ptr [ %.pre, %._crit_edge ], [ %i.ca, %bb.w ]
+bb.y:                                             ; preds = %bb.w, %bb.x
   store i64 %i.bz, ptr %i.b, align 8, !tbaa !494
+  %10 = load ptr, ptr %0, align 8, !tbaa !493
   %i.cg = getelementptr inbounds nuw i8, ptr %10, i64 %i.bz
   store i8 0, ptr %i.cg, align 1, !tbaa !485
   %i.ch = load i64, ptr %8, align 8, !tbaa !713   ; 6 uses
@@ -327,7 +323,7 @@ bb.ag:                                            ; preds = %_ZNSt7__cxx1112basi
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i27: ; preds = %bb.ag
   %i.de = add nsw i64 %i.dc, 41                   ; 3 uses
-  %i.df = load ptr, ptr %0, align 8, !tbaa !493   ; 3 uses
+  %i.df = load ptr, ptr %0, align 8, !tbaa !493   ; 2 uses
   %i.dg = icmp eq ptr %i.df, %i.a
   br i1 %i.dg, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i33, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i28
 
@@ -352,15 +348,11 @@ bb.ah:                                            ; preds = %_ZNKSt7__cxx1112bas
 
 bb.ai:                                            ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i29
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %i.dc, i64 noundef 0, ptr noundef nonnull @.str.1375, i64 noundef 41)
-          to label %._crit_edge150 unwind label %bb.af
+          to label %bb.aj unwind label %bb.af
 
-._crit_edge150:                                   ; preds = %bb.ai
-  %.pre151 = load ptr, ptr %0, align 8, !tbaa !493
-  br label %bb.aj
-
-bb.aj:                                            ; preds = %._crit_edge150, %bb.ah
-  %11 = phi ptr [ %.pre151, %._crit_edge150 ], [ %i.df, %bb.ah ]
+bb.aj:                                            ; preds = %bb.ah, %bb.ai
   store i64 %i.de, ptr %i.b, align 8, !tbaa !494
+  %11 = load ptr, ptr %0, align 8, !tbaa !493
   %i.dl = getelementptr inbounds nuw i8, ptr %11, i64 %i.de
   store i8 0, ptr %i.dl, align 1, !tbaa !485
   %i.dm = load i64, ptr %i.b, align 8, !tbaa !494 ; 5 uses
@@ -763,7 +755,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.w,
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i27: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
   %i.cm = add nsw i64 %i.ck, 45                   ; 3 uses
-  %i.cn = load ptr, ptr %0, align 8, !tbaa !493   ; 3 uses
+  %i.cn = load ptr, ptr %0, align 8, !tbaa !493   ; 2 uses
   %i.co = icmp eq ptr %i.cn, %i.a
   br i1 %i.co, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i33, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i28
 
@@ -788,15 +780,11 @@ bb.x:                                             ; preds = %_ZNKSt7__cxx1112bas
 
 bb.y:                                             ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i29
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %i.ck, i64 noundef 0, ptr noundef nonnull @.str.1380, i64 noundef 45)
-          to label %._crit_edge69 unwind label %bb.ai
+          to label %bb.z unwind label %bb.ai
 
-._crit_edge69:                                    ; preds = %bb.y
-  %.pre70 = load ptr, ptr %0, align 8, !tbaa !493
-  br label %bb.z
-
-bb.z:                                             ; preds = %._crit_edge69, %bb.x
-  %4 = phi ptr [ %.pre70, %._crit_edge69 ], [ %i.cn, %bb.x ]
+bb.z:                                             ; preds = %bb.x, %bb.y
   store i64 %i.cm, ptr %i.c, align 8, !tbaa !494
+  %4 = load ptr, ptr %0, align 8, !tbaa !493
   %i.ct = getelementptr inbounds nuw i8, ptr %4, i64 %i.cm
   store i8 0, ptr %i.ct, align 1, !tbaa !485
   %i.cu = load ptr, ptr @_ZN7cinatraL8BOUNDARYB5cxx11E, align 8, !tbaa !493 ; 3 uses

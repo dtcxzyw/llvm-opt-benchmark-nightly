@@ -202,14 +202,13 @@ select.unfold.preheader:                          ; preds = %_ZNSt10lock_guardIS
 
 .lr.ph:                                           ; preds = %select.unfold.preheader
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 5 uses
   %i.h = getelementptr inbounds nuw i8, ptr %5, i64 8
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %select.unfold
-  %6 = phi ptr [ null, %.lr.ph ], [ %8, %select.unfold ] ; 7 uses
-  %i.i = phi ptr [ null, %.lr.ph ], [ %i.ca, %select.unfold ] ; 5 uses
+  %i.i = phi ptr [ null, %.lr.ph ], [ %i.ca, %select.unfold ] ; 8 uses
   %.01140 = phi ptr [ %i.d, %.lr.ph ], [ %.011.val, %select.unfold ] ; 9 uses
   %i.j = phi ptr [ null, %.lr.ph ], [ %i.cb, %select.unfold ] ; 11 uses
   %i.k = getelementptr inbounds nuw i8, ptr %.01140, i64 8
@@ -224,17 +223,18 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not12, label %select.unfold, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
+  %6 = load ptr, ptr %i.f, align 8, !tbaa !77
   %.not.i = icmp eq ptr %i.i, %6
   br i1 %.not.i, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(4128) %i.i, i8 0, i64 4128, i1 false)
   %i.p = getelementptr inbounds nuw i8, ptr %i.i, i64 4128 ; 2 uses
-  store ptr %i.p, ptr %i.e, align 8, !tbaa !77
+  store ptr %i.p, ptr %i.e, align 8, !tbaa !78
   br label %_ZNSt6vectorI19gmx_file_position_tSaIS0_EE12emplace_backIJEEERS0_DpOT_.exit
 
 bb.f:                                             ; preds = %bb.d
-  %i.q = ptrtoint ptr %6 to i64
+  %i.q = ptrtoint ptr %i.i to i64
   %i.r = ptrtoint ptr %i.j to i64
   %i.s = sub i64 %i.q, %i.r                       ; 4 uses
   %i.t = icmp eq i64 %i.s, 9223372036854775680
@@ -263,17 +263,17 @@ _ZNKSt6vectorI19gmx_file_position_tSaIS0_EE12_M_check_lenEmPKc.exit.i.i: ; preds
 
 .noexc16:                                         ; preds = %_ZNKSt6vectorI19gmx_file_position_tSaIS0_EE12_M_check_lenEmPKc.exit.i.i
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 %i.s
-  %.not10.i.i.i.i.i = icmp eq ptr %i.j, %6
+  %.not10.i.i.i.i.i = icmp eq ptr %i.j, %i.i
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(4128) %i.ab, i8 0, i64 4128, i1 false)
   br i1 %.not10.i.i.i.i.i, label %_ZNSt6vectorI19gmx_file_position_tSaIS0_EE11_S_relocateEPS0_S3_S3_RS1_.exit21.i.i, label %.lr.ph.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %.noexc16, %.lr.ph.i.i.i.i.i
   %.012.i.i.i.i.i = phi ptr [ %i.ad, %.lr.ph.i.i.i.i.i ], [ %i.aa, %.noexc16 ] ; 2 uses
   %.0911.i.i.i.i.i = phi ptr [ %i.ac, %.lr.ph.i.i.i.i.i ], [ %i.j, %.noexc16 ] ; 2 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(4128) %.012.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(4128) %.0911.i.i.i.i.i, i64 4128, i1 false), !tbaa.struct !78, !alias.scope !79
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(4128) %.012.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(4128) %.0911.i.i.i.i.i, i64 4128, i1 false), !tbaa.struct !79, !alias.scope !80
   %i.ac = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i.i, i64 4128 ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i.i, i64 4128 ; 2 uses
-  %.not.i.i.i.i.i = icmp eq ptr %i.ac, %6
+  %.not.i.i.i.i.i = icmp eq ptr %i.ac, %i.i
   br i1 %.not.i.i.i.i.i, label %_ZNSt6vectorI19gmx_file_position_tSaIS0_EE11_S_relocateEPS0_S3_S3_RS1_.exit21.i.i, label %.lr.ph.i.i.i.i.i, !llvm.loop !69
 
 _ZNSt6vectorI19gmx_file_position_tSaIS0_EE11_S_relocateEPS0_S3_S3_RS1_.exit21.i.i: ; preds = %.lr.ph.i.i.i.i.i, %.noexc16
@@ -287,14 +287,13 @@ bb.h:                                             ; preds = %_ZNSt6vectorI19gmx_
   br label %_ZNSt6vectorI19gmx_file_position_tSaIS0_EE17_M_realloc_insertIJEEEvN9__gnu_cxx17__normal_iteratorIPS0_S2_EEDpOT_.exit.i
 
 _ZNSt6vectorI19gmx_file_position_tSaIS0_EE17_M_realloc_insertIJEEEvN9__gnu_cxx17__normal_iteratorIPS0_S2_EEDpOT_.exit.i: ; preds = %bb.h, %_ZNSt6vectorI19gmx_file_position_tSaIS0_EE11_S_relocateEPS0_S3_S3_RS1_.exit21.i.i
-  store ptr %i.ae, ptr %i.e, align 8, !tbaa !77
-  %i.af = getelementptr inbounds nuw [4128 x i8], ptr %i.aa, i64 %i.y ; 2 uses
-  store ptr %i.af, ptr %i.f, align 8, !tbaa !81
+  store ptr %i.ae, ptr %i.e, align 8, !tbaa !78
+  %i.af = getelementptr inbounds nuw [4128 x i8], ptr %i.aa, i64 %i.y
+  store ptr %i.af, ptr %i.f, align 8, !tbaa !77
   br label %_ZNSt6vectorI19gmx_file_position_tSaIS0_EE12emplace_backIJEEERS0_DpOT_.exit
 
 _ZNSt6vectorI19gmx_file_position_tSaIS0_EE12emplace_backIJEEERS0_DpOT_.exit: ; preds = %_ZNSt6vectorI19gmx_file_position_tSaIS0_EE17_M_realloc_insertIJEEEvN9__gnu_cxx17__normal_iteratorIPS0_S2_EEDpOT_.exit.i, %bb.e
   %i.ag = phi ptr [ %i.ae, %_ZNSt6vectorI19gmx_file_position_tSaIS0_EE17_M_realloc_insertIJEEEvN9__gnu_cxx17__normal_iteratorIPS0_S2_EEDpOT_.exit.i ], [ %i.p, %bb.e ] ; 5 uses
-  %7 = phi ptr [ %i.af, %_ZNSt6vectorI19gmx_file_position_tSaIS0_EE17_M_realloc_insertIJEEEvN9__gnu_cxx17__normal_iteratorIPS0_S2_EEDpOT_.exit.i ], [ %6, %bb.e ]
   %i.ah = phi ptr [ %i.aa, %_ZNSt6vectorI19gmx_file_position_tSaIS0_EE17_M_realloc_insertIJEEEvN9__gnu_cxx17__normal_iteratorIPS0_S2_EEDpOT_.exit.i ], [ %i.j, %bb.e ] ; 10 uses
   %i.ai = getelementptr inbounds i8, ptr %i.ag, i64 -4128
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #22
@@ -502,7 +501,6 @@ bb.u:                                             ; preds = %.loopexit.split-lp2
   br label %bb.v
 
 select.unfold:                                    ; preds = %bb.t, %bb.c, %bb.b
-  %8 = phi ptr [ %7, %bb.t ], [ %6, %bb.c ], [ %6, %bb.b ]
   %i.ca = phi ptr [ %i.ag, %bb.t ], [ %i.i, %bb.c ], [ %i.i, %bb.b ]
   %i.cb = phi ptr [ %i.ah, %bb.t ], [ %i.j, %bb.c ], [ %i.j, %bb.b ] ; 2 uses
   %i.cc = getelementptr i8, ptr %.01140, i64 72
@@ -528,7 +526,7 @@ bb.v:                                             ; preds = %bb.u, %_ZNSt7__cxx1
 
 bb.w:                                             ; preds = %bb.v
   %i.ci = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.cj = load ptr, ptr %i.ci, align 8, !tbaa !81
+  %i.cj = load ptr, ptr %i.ci, align 8, !tbaa !77
   %i.ck = ptrtoint ptr %i.cj to i64
   %i.cl = ptrtoint ptr %i.cg to i64
   %i.cm = sub i64 %i.ck, %i.cl
@@ -931,7 +929,7 @@ attributes #28 = { cold nounwind }
 !66 = distinct !{!66, i1 true, !"_ZSt19__relocate_object_aI19gmx_file_position_tS0_SaIS0_EEvPT_PT0_RT1_"}
 !67 = distinct !{!67, !66, !"_ZSt19__relocate_object_aI19gmx_file_position_tS0_SaIS0_EEvPT_PT0_RT1_: argument 1"}
 !68 = distinct !{!68, !66, !"_ZSt19__relocate_object_aI19gmx_file_position_tS0_SaIS0_EEvPT_PT0_RT1_: argument 0"}
-!69 = distinct !{!69, !80}
+!69 = distinct !{!69, !81}
 !70 = distinct !{!70, i1 true, !"_ZNKSt10filesystem7__cxx114path6stringEv"}
 !71 = distinct !{!71, !70, !"_ZNKSt10filesystem7__cxx114path6stringEv: argument 0"}
 !72 = distinct !{!72, i1 true, !"_ZNKSt10filesystem7__cxx114path6stringIcSt11char_traitsIcESaIcEEENSt7__cxx1112basic_stringIT_T0_T1_EERKSA_"}
@@ -939,11 +937,11 @@ attributes #28 = { cold nounwind }
 !74 = !{!"p1 _ZTS19gmx_file_position_t", !11, i64 0}
 !75 = !{!74, !74, i64 0}
 !76 = !{!"_ZTSNSt12_Vector_baseI19gmx_file_position_tSaIS0_EE17_Vector_impl_dataE", !74, i64 0, !74, i64 8, !74, i64 16}
-!77 = !{!76, !74, i64 8}
-!78 = !{i64 0, i64 4096, !10, i64 4096, i64 8, !43, i64 4104, i64 16, !10, i64 4120, i64 4, !53}
-!79 = !{!68, !67}
-!80 = !{!"llvm.loop.mustprogress"}
-!81 = !{!76, !74, i64 16}
+!77 = !{!76, !74, i64 16}
+!78 = !{!76, !74, i64 8}
+!79 = !{i64 0, i64 4096, !10, i64 4096, i64 8, !43, i64 4104, i64 16, !10, i64 4120, i64 4, !53}
+!80 = !{!68, !67}
+!81 = !{!"llvm.loop.mustprogress"}
 !82 = !{!71}
 !83 = !{!73}
 !84 = !{!73, !71}

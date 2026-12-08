@@ -205,7 +205,7 @@ bb.r:                                             ; preds = %bb.q
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i134: ; preds = %bb.r
   %i.bi = add nsw i64 %i.bg, 33                   ; 3 uses
-  %i.bj = load ptr, ptr %0, align 8, !tbaa !24    ; 3 uses
+  %i.bj = load ptr, ptr %0, align 8, !tbaa !24    ; 2 uses
   %i.bk = icmp eq ptr %i.bj, %i.a
   br i1 %i.bk, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i140, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i135
 
@@ -230,15 +230,11 @@ bb.s:                                             ; preds = %_ZNKSt7__cxx1112bas
 
 bb.t:                                             ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i136
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %i.bg, i64 noundef 0, ptr noundef nonnull @.str.87, i64 noundef 33)
-          to label %._crit_edge1036 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %bb.u unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
-._crit_edge1036:                                  ; preds = %bb.t
-  %.pre1037 = load ptr, ptr %0, align 8, !tbaa !24
-  br label %bb.u
-
-bb.u:                                             ; preds = %._crit_edge1036, %bb.s
-  %20 = phi ptr [ %.pre1037, %._crit_edge1036 ], [ %i.bj, %bb.s ]
+bb.u:                                             ; preds = %bb.s, %bb.t
   store i64 %i.bi, ptr %i.b, align 8, !tbaa !67
+  %20 = load ptr, ptr %0, align 8, !tbaa !24
   %i.bp = getelementptr inbounds nuw i8, ptr %20, i64 %i.bi
   store i8 0, ptr %i.bp, align 1, !tbaa !25
   %i.bq = getelementptr inbounds nuw i8, ptr %1, i64 392
@@ -641,7 +637,7 @@ bb.gr:                                            ; preds = %bb.gq
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i529: ; preds = %bb.gr
   %i.zu = add nsw i64 %i.zs, 36                   ; 3 uses
-  %i.zv = load ptr, ptr %0, align 8, !tbaa !24    ; 3 uses
+  %i.zv = load ptr, ptr %0, align 8, !tbaa !24    ; 2 uses
   %i.zw = icmp eq ptr %i.zv, %i.a
   br i1 %i.zw, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i535, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i530
 
@@ -666,15 +662,11 @@ bb.gs:                                            ; preds = %_ZNKSt7__cxx1112bas
 
 bb.gt:                                            ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i531
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %i.zs, i64 noundef 0, ptr noundef nonnull @.str.111, i64 noundef 36)
-          to label %._crit_edge1039 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %bb.gu unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
-._crit_edge1039:                                  ; preds = %bb.gt
-  %.pre1040 = load ptr, ptr %0, align 8, !tbaa !24
-  br label %bb.gu
-
-bb.gu:                                            ; preds = %._crit_edge1039, %bb.gs
-  %21 = phi ptr [ %.pre1040, %._crit_edge1039 ], [ %i.zv, %bb.gs ]
+bb.gu:                                            ; preds = %bb.gs, %bb.gt
   store i64 %i.zu, ptr %i.b, align 8, !tbaa !67
+  %21 = load ptr, ptr %0, align 8, !tbaa !24
   %i.aab = getelementptr inbounds nuw i8, ptr %21, i64 %i.zu
   store i8 0, ptr %i.aab, align 1, !tbaa !25
   %i.aac = getelementptr inbounds nuw i8, ptr %i.ko, i64 320
@@ -1077,7 +1069,7 @@ bb.lj:                                            ; preds = %bb.li
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i775: ; preds = %bb.lj
   %i.apc = add nsw i64 %i.apa, 34                 ; 3 uses
-  %i.apd = load ptr, ptr %0, align 8, !tbaa !24   ; 3 uses
+  %i.apd = load ptr, ptr %0, align 8, !tbaa !24   ; 2 uses
   %i.ape = icmp eq ptr %i.apd, %i.a
   br i1 %i.ape, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i781, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i776
 
@@ -1102,15 +1094,11 @@ bb.lk:                                            ; preds = %_ZNKSt7__cxx1112bas
 
 bb.ll:                                            ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i777
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %i.apa, i64 noundef 0, ptr noundef nonnull @.str.124, i64 noundef 34)
-          to label %._crit_edge1043 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %bb.lm unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
-._crit_edge1043:                                  ; preds = %bb.ll
-  %.pre1044 = load ptr, ptr %0, align 8, !tbaa !24
-  br label %bb.lm
-
-bb.lm:                                            ; preds = %._crit_edge1043, %bb.lk
-  %22 = phi ptr [ %.pre1044, %._crit_edge1043 ], [ %i.apd, %bb.lk ]
+bb.lm:                                            ; preds = %bb.lk, %bb.ll
   store i64 %i.apc, ptr %i.b, align 8, !tbaa !67
+  %22 = load ptr, ptr %0, align 8, !tbaa !24
   %i.apj = getelementptr inbounds nuw i8, ptr %22, i64 %i.apc
   store i8 0, ptr %i.apj, align 1, !tbaa !25
   %i.apk = getelementptr inbounds nuw i8, ptr %1, i64 7344
