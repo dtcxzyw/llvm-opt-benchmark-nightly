@@ -1,0 +1,207 @@
+diff --git a/llvm/lib/Analysis/ScalarEvolution.cpp b/llvm/lib/Analysis/ScalarEvolution.cpp
+index 56d9e2209b67b..5496f61b9b98f 100644
+--- a/llvm/lib/Analysis/ScalarEvolution.cpp
++++ b/llvm/lib/Analysis/ScalarEvolution.cpp
+@@ -6301,21 +6301,6 @@ uint32_t ScalarEvolution::getMinTrailingZeros(const SCEV *S,
+ }
+ 
+ /// Helper method to assign a range to V from metadata present in the IR.
+-static std::optional<ConstantRange> GetRangeFromMetadata(Value *V) {
+-  if (Instruction *I = dyn_cast<Instruction>(V)) {
+-    if (MDNode *MD = I->getMetadata(LLVMContext::MD_range))
+-      return getConstantRangeFromMetadata(*MD);
+-    if (const auto *CB = dyn_cast<CallBase>(V))
+-      if (std::optional<ConstantRange> Range = CB->getRange())
+-        return Range;
+-  }
+-  if (auto *A = dyn_cast<Argument>(V))
+-    if (std::optional<ConstantRange> Range = A->getRange())
+-      return Range;
+-
+-  return std::nullopt;
+-}
+-
+ void ScalarEvolution::setNoWrapFlags(SCEVAddRecExpr *AddRec, SCEVFlags Flags) {
+   SCEVFlags NWFlags = Flags & SCEV::FlagsNoWrapMask;
+   if (AddRec->getNoWrapFlags(NWFlags) != NWFlags) {
+@@ -6787,20 +6772,20 @@ const ConstantRange &ScalarEvolution::getRangeRef(
+     const SCEVUnknown *U = cast<SCEVUnknown>(S);
+     Value *V = U->getValue();
+ 
+-    // Check if the IR explicitly contains !range metadata.
+-    std::optional<ConstantRange> MDRange = GetRangeFromMetadata(V);
+-    if (MDRange)
+-      ConservativeResult =
+-          ConservativeResult.intersectWith(*MDRange, RangeType);
+-
+     // Use facts about recurrences in the underlying IR.  Note that add
+     // recurrences are AddRecExprs and thus don't hit this path.  This
+     // primarily handles shift recurrences.
+     auto CR = getRangeForUnknownRecurrence(U);
+     ConservativeResult = ConservativeResult.intersectWith(CR);
+ 
+-    // See if ValueTracking can give us a useful range.
++    // See if ValueTracking can give us a useful range. computeConstantRange
++    // also covers !range metadata and range attributes.
+     const DataLayout &DL = getDataLayout();
++    if (U->getType()->isIntegerTy())
++      ConservativeResult = ConservativeResult.intersectWith(
++          computeConstantRange(V, RangeType == HINT_RANGE_SIGNED,
++                               SimplifyQuery(DL, &DT, &AC)),
++          RangeType);
+     KnownBits Known = computeKnownBits(V, DL, &AC, nullptr, &DT);
+     if (Known.getBitWidth() != BitWidth)
+       Known = Known.zextOrTrunc(BitWidth);
+diff --git a/llvm/test/Analysis/ScalarEvolution/extract-lowbits-variablemask.ll b/llvm/test/Analysis/ScalarEvolution/extract-lowbits-variablemask.ll
+index 8ff829fe0e0e2..87d5054efee68 100644
+--- a/llvm/test/Analysis/ScalarEvolution/extract-lowbits-variablemask.ll
++++ b/llvm/test/Analysis/ScalarEvolution/extract-lowbits-variablemask.ll
+@@ -28,9 +28,9 @@ define i32 @mask_a(i32 %val, i32 %numlowbits) nounwind {
+ ; CHECK-LABEL: 'mask_a'
+ ; CHECK-NEXT:  Classifying expressions for: @mask_a
+ ; CHECK-NEXT:    %onebit = shl i32 1, %numlowbits
+-; CHECK-NEXT:    --> %onebit U: full-set S: full-set
++; CHECK-NEXT:    --> %onebit U: [1,-2147483647) S: [1,-2147483647)
+ ; CHECK-NEXT:    %mask = add nsw i32 %onebit, -1
+-; CHECK-NEXT:    --> (-1 + %onebit) U: full-set S: full-set
++; CHECK-NEXT:    --> (-1 + %onebit) U: [0,-2147483648) S: [0,-2147483648)
+ ; CHECK-NEXT:    %masked = and i32 %mask, %val
+ ; CHECK-NEXT:    --> %masked U: full-set S: full-set
+ ; CHECK-NEXT:  Determining loop execution counts for: @mask_a
+diff --git a/llvm/test/Analysis/ScalarEvolution/pr123550.ll b/llvm/test/Analysis/ScalarEvolution/pr123550.ll
+index 81bd58bf2ae36..84b802eda8f77 100644
+--- a/llvm/test/Analysis/ScalarEvolution/pr123550.ll
++++ b/llvm/test/Analysis/ScalarEvolution/pr123550.ll
+@@ -10,7 +10,7 @@ define i32 @test() {
+ ; CHECK-NEXT:    %iv2 = phi i32 [ 1, %bb ], [ %iv2.inc, %loop ]
+ ; CHECK-NEXT:    --> {1,+,1}<nuw><nsw><%loop> U: [1,2) S: [1,2) Exits: 1 LoopDispositions: { %loop: Computable }
+ ; CHECK-NEXT:    %srem = srem i32 729259140, %phi
+-; CHECK-NEXT:    --> %srem U: [0,1073741824) S: [0,1073741824) Exits: 130 LoopDispositions: { %loop: Variant }
++; CHECK-NEXT:    --> %srem U: [0,729259141) S: [0,729259141) Exits: 130 LoopDispositions: { %loop: Variant }
+ ; CHECK-NEXT:    %trunc = trunc i32 %iv2 to i8
+ ; CHECK-NEXT:    --> {1,+,1}<nuw><nsw><%loop> U: [1,2) S: [1,2) Exits: 1 LoopDispositions: { %loop: Computable }
+ ; CHECK-NEXT:    %urem = urem i8 -83, %trunc
+@@ -22,7 +22,7 @@ define i32 @test() {
+ ; CHECK-NEXT:    %iv2.inc = add i32 %iv2, 1
+ ; CHECK-NEXT:    --> {2,+,1}<nuw><nsw><%loop> U: [2,3) S: [2,3) Exits: 2 LoopDispositions: { %loop: Computable }
+ ; CHECK-NEXT:    %srem.lcssa = phi i32 [ %srem, %loop ]
+-; CHECK-NEXT:    --> %srem U: [0,1073741824) S: [0,1073741824) --> 130 U: [130,131) S: [130,131)
++; CHECK-NEXT:    --> %srem U: [0,729259141) S: [0,729259141) --> 130 U: [130,131) S: [130,131)
+ ; CHECK-NEXT:  Determining loop execution counts for: @test
+ ; CHECK-NEXT:  Loop %loop: backedge-taken count is i32 0
+ ; CHECK-NEXT:  Loop %loop: constant max backedge-taken count is i32 0
+diff --git a/llvm/test/Analysis/ScalarEvolution/ptrtoint-constantexpr-loop.ll b/llvm/test/Analysis/ScalarEvolution/ptrtoint-constantexpr-loop.ll
+index 99ecb3c9a7cb9..5b2d205621eb0 100644
+--- a/llvm/test/Analysis/ScalarEvolution/ptrtoint-constantexpr-loop.ll
++++ b/llvm/test/Analysis/ScalarEvolution/ptrtoint-constantexpr-loop.ll
+@@ -327,7 +327,7 @@ define i64 @sext_like_noop(i32 %n) {
+ ; PTR64_IDX64-NEXT:    %ii = sext i32 %i to i64
+ ; PTR64_IDX64-NEXT:    --> (sext i32 {1,+,1}<nuw><%for.body> to i64) U: [-2147483648,2147483648) S: [-2147483648,2147483648) --> (sext i32 (-1 + ptrtoint (ptr @sext_like_noop to i32)) to i64) U: [-2147483648,2147483648) S: [-2147483648,2147483648)
+ ; PTR64_IDX64-NEXT:    %div = sdiv i64 55555, %ii
+-; PTR64_IDX64-NEXT:    --> %div U: full-set S: full-set
++; PTR64_IDX64-NEXT:    --> %div U: [-55555,55556) S: [-55555,55556)
+ ; PTR64_IDX64-NEXT:    %i = phi i32 [ %inc, %for.body ], [ 1, %entry ]
+ ; PTR64_IDX64-NEXT:    --> {1,+,1}<nuw><%for.body> U: [1,0) S: [1,0) Exits: (-1 + ptrtoint (ptr @sext_like_noop to i32)) LoopDispositions: { %for.body: Computable }
+ ; PTR64_IDX64-NEXT:    %inc = add nuw i32 %i, 1
+@@ -343,7 +343,7 @@ define i64 @sext_like_noop(i32 %n) {
+ ; PTR64_IDX32-NEXT:    %ii = sext i32 %i to i64
+ ; PTR64_IDX32-NEXT:    --> (sext i32 {1,+,1}<nuw><%for.body> to i64) U: [-2147483648,2147483648) S: [-2147483648,2147483648) --> (sext i32 (-1 + ptrtoint (ptr @sext_like_noop to i32)) to i64) U: [-2147483648,2147483648) S: [-2147483648,2147483648)
+ ; PTR64_IDX32-NEXT:    %div = sdiv i64 55555, %ii
+-; PTR64_IDX32-NEXT:    --> %div U: full-set S: full-set
++; PTR64_IDX32-NEXT:    --> %div U: [-55555,55556) S: [-55555,55556)
+ ; PTR64_IDX32-NEXT:    %i = phi i32 [ %inc, %for.body ], [ 1, %entry ]
+ ; PTR64_IDX32-NEXT:    --> {1,+,1}<nuw><%for.body> U: [1,0) S: [1,0) Exits: (-1 + ptrtoint (ptr @sext_like_noop to i32)) LoopDispositions: { %for.body: Computable }
+ ; PTR64_IDX32-NEXT:    %inc = add nuw i32 %i, 1
+@@ -359,7 +359,7 @@ define i64 @sext_like_noop(i32 %n) {
+ ; PTR16_IDX16-NEXT:    %ii = sext i32 %i to i64
+ ; PTR16_IDX16-NEXT:    --> (sext i32 {1,+,1}<nuw><%for.body> to i64) U: [-2147483648,2147483648) S: [-2147483648,2147483648) --> (-1 + (zext i32 ptrtoint (ptr @sext_like_noop to i32) to i64))<nsw> U: [-1,65535) S: [-1,65535)
+ ; PTR16_IDX16-NEXT:    %div = sdiv i64 55555, %ii
+-; PTR16_IDX16-NEXT:    --> %div U: full-set S: full-set
++; PTR16_IDX16-NEXT:    --> %div U: [-55555,55556) S: [-55555,55556)
+ ; PTR16_IDX16-NEXT:    %i = phi i32 [ %inc, %for.body ], [ 1, %entry ]
+ ; PTR16_IDX16-NEXT:    --> {1,+,1}<nuw><%for.body> U: [1,0) S: [1,0) Exits: (-1 + ptrtoint (ptr @sext_like_noop to i32))<nsw> LoopDispositions: { %for.body: Computable }
+ ; PTR16_IDX16-NEXT:    %inc = add nuw i32 %i, 1
+diff --git a/llvm/test/Analysis/ScalarEvolution/srem-constant-range.ll b/llvm/test/Analysis/ScalarEvolution/srem-constant-range.ll
+new file mode 100644
+index 0000000000000..f93a6b27d06fc
+--- /dev/null
++++ b/llvm/test/Analysis/ScalarEvolution/srem-constant-range.ll
+@@ -0,0 +1,53 @@
++; NOTE: Assertions have been autogenerated by utils/update_analyze_test_checks.py UTC_ARGS: --version 6
++; RUN: opt -disable-output "-passes=print<scalar-evolution>" %s 2>&1 | FileCheck %s
++
++; ScalarEvolution uses computeConstantRange for SCEVUnknown ranges; e.g. srem X, C
++; has |result| < |C|.
++
++define void @srem_pos(i32 %x) {
++; CHECK-LABEL: 'srem_pos'
++; CHECK-NEXT:  Classifying expressions for: @srem_pos
++; CHECK-NEXT:    %r = srem i32 %x, 2
++; CHECK-NEXT:    --> %r U: [-1,2) S: [-1,2)
++; CHECK-NEXT:    %r.ext = sext i32 %r to i64
++; CHECK-NEXT:    --> (sext i32 %r to i64) U: [-1,2) S: [-1,2)
++; CHECK-NEXT:  Determining loop execution counts for: @srem_pos
++;
++  %r = srem i32 %x, 2
++  %r.ext = sext i32 %r to i64
++  ret void
++}
++
++define void @srem_neg_divisor(i32 %x) {
++; CHECK-LABEL: 'srem_neg_divisor'
++; CHECK-NEXT:  Classifying expressions for: @srem_neg_divisor
++; CHECK-NEXT:    %r = srem i32 %x, -7
++; CHECK-NEXT:    --> %r U: [-6,7) S: [-6,7)
++; CHECK-NEXT:  Determining loop execution counts for: @srem_neg_divisor
++;
++  %r = srem i32 %x, -7
++  ret void
++}
++
++define void @srem_one(i32 %x) {
++; CHECK-LABEL: 'srem_one'
++; CHECK-NEXT:  Classifying expressions for: @srem_one
++; CHECK-NEXT:    %r = srem i32 %x, 1
++; CHECK-NEXT:    --> %r U: [0,1) S: [0,1)
++; CHECK-NEXT:  Determining loop execution counts for: @srem_one
++;
++  %r = srem i32 %x, 1
++  ret void
++}
++
++; Negative test: dividing by INT_MIN only excludes INT_MIN.
++define void @srem_int_min(i32 %x) {
++; CHECK-LABEL: 'srem_int_min'
++; CHECK-NEXT:  Classifying expressions for: @srem_int_min
++; CHECK-NEXT:    %r = srem i32 %x, -2147483648
++; CHECK-NEXT:    --> %r U: [-2147483647,-2147483648) S: [-2147483647,-2147483648)
++; CHECK-NEXT:  Determining loop execution counts for: @srem_int_min
++;
++  %r = srem i32 %x, -2147483648
++  ret void
++}
+diff --git a/llvm/test/Analysis/ScalarEvolution/urem-0.ll b/llvm/test/Analysis/ScalarEvolution/urem-0.ll
+index fbfd28d3ec83d..3ea18a60c005f 100644
+--- a/llvm/test/Analysis/ScalarEvolution/urem-0.ll
++++ b/llvm/test/Analysis/ScalarEvolution/urem-0.ll
+@@ -251,9 +251,9 @@ define i64 @urem_shl_by_pow2_mul(i64 %n, i64 range(i64 0, 5) %e) {
+ ; CHECK-LABEL: 'urem_shl_by_pow2_mul'
+ ; CHECK-NEXT:  Classifying expressions for: @urem_shl_by_pow2_mul
+ ; CHECK-NEXT:    %pow2 = shl nuw i64 1, %e
+-; CHECK-NEXT:    --> %pow2 U: [0,256) S: [0,256)
++; CHECK-NEXT:    --> %pow2 U: [1,256) S: [1,256)
+ ; CHECK-NEXT:    %step = shl nuw nsw i64 %pow2, 5
+-; CHECK-NEXT:    --> (32 * %pow2)<nuw><nsw> U: [0,8161) S: [0,8161)
++; CHECK-NEXT:    --> (32 * %pow2)<nuw><nsw> U: [32,8161) S: [32,8161)
+ ; CHECK-NEXT:    %x = shl i64 %n, 10
+ ; CHECK-NEXT:    --> (1024 * %n) U: [0,-1023) S: [-9223372036854775808,9223372036854774785)
+ ; CHECK-NEXT:    %r = urem i64 %x, %step
+@@ -271,7 +271,7 @@ define i64 @urem_shl_by_pow2(i64 %n, i64 range(i64 0, 5) %e) {
+ ; CHECK-LABEL: 'urem_shl_by_pow2'
+ ; CHECK-NEXT:  Classifying expressions for: @urem_shl_by_pow2
+ ; CHECK-NEXT:    %pow2 = shl nuw i64 1, %e
+-; CHECK-NEXT:    --> %pow2 U: [0,256) S: [0,256)
++; CHECK-NEXT:    --> %pow2 U: [1,256) S: [1,256)
+ ; CHECK-NEXT:    %x = shl i64 %n, 4
+ ; CHECK-NEXT:    --> (16 * %n) U: [0,-15) S: [-9223372036854775808,9223372036854775793)
+ ; CHECK-NEXT:    %r = urem i64 %x, %pow2
