@@ -205,10 +205,10 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.i: ; preds = %_ZNK6duckdb15Sele
   %i.l = trunc i64 %.02023.us.i to i32            ; 2 uses
   %i.m = getelementptr inbounds nuw [4 x i8], ptr %i.f, i64 %.025.us.i
   store i32 %i.l, ptr %i.m, align 4, !tbaa !207
-  %i.n = add nuw i64 %.025.us.i, %i.g             ; 2 uses
+  %i.n = add nuw nsw i64 %.025.us.i, %i.g         ; 2 uses
   %i.o = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %.01924.us.i
   store i32 %i.l, ptr %i.o, align 4, !tbaa !207
-  %i.p = add nuw i64 %.01924.us.i, %i.i           ; 2 uses
+  %i.p = add nuw nsw i64 %.01924.us.i, %i.i       ; 2 uses
   %i.q = trunc i64 %.02023.us.i to i32
   %i.r = or disjoint i32 %i.q, 1                  ; 2 uses
   %i.s = getelementptr inbounds nuw [4 x i8], ptr %i.f, i64 %i.n
@@ -231,10 +231,10 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.i:  ; preds = %_ZNK6duckdb15Select
   %i.y = load i32, ptr %i.x, align 4, !tbaa !207  ; 2 uses
   %i.z = getelementptr inbounds nuw [4 x i8], ptr %i.f, i64 %.025.i
   store i32 %i.y, ptr %i.z, align 4, !tbaa !207
-  %i.aa = add nuw i64 %.025.i, %i.g               ; 2 uses
+  %i.aa = add nuw nsw i64 %.025.i, %i.g           ; 2 uses
   %i.ab = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %.01924.i
   store i32 %i.y, ptr %i.ab, align 4, !tbaa !207
-  %i.ac = add nuw i64 %.01924.i, %i.i             ; 2 uses
+  %i.ac = add nuw nsw i64 %.01924.i, %i.i         ; 2 uses
   %i.ad = getelementptr inbounds nuw [4 x i8], ptr %i.c, i64 %.02023.i
   %i.ae = getelementptr inbounds nuw i8, ptr %i.ad, i64 4
   %i.af = load i32, ptr %i.ae, align 4, !tbaa !207 ; 2 uses
@@ -289,7 +289,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.i36: ; preds = %_ZNK6duckdb15Se
   %i.as = trunc i64 %.01417.us.i to i32
   %i.at = getelementptr inbounds nuw [4 x i8], ptr %i.ao, i64 %.018.us.i
   store i32 %i.as, ptr %i.at, align 4, !tbaa !207
-  %i.au = add nuw i64 %.018.us.i, %i.ap           ; 2 uses
+  %i.au = add nuw nsw i64 %.018.us.i, %i.ap       ; 2 uses
   %i.av = trunc i64 %.01417.us.i to i32
   %i.aw = or disjoint i32 %i.av, 1
   %i.ax = getelementptr inbounds nuw [4 x i8], ptr %i.ao, i64 %i.au
@@ -299,7 +299,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.i36: ; preds = %_ZNK6duckdb15Se
   %i.ba = or disjoint i32 %i.az, 2
   %i.bb = getelementptr inbounds nuw [4 x i8], ptr %i.ao, i64 %i.ay
   store i32 %i.ba, ptr %i.bb, align 4, !tbaa !207
-  %i.bc = add nuw i64 %i.ay, %i.ap                ; 2 uses
+  %i.bc = add nuw nsw i64 %i.ay, %i.ap            ; 2 uses
   %i.bd = trunc i64 %.01417.us.i to i32
   %i.be = or disjoint i32 %i.bd, 3
   %i.bf = getelementptr inbounds nuw [4 x i8], ptr %i.ao, i64 %i.bc
@@ -318,7 +318,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.i33: ; preds = %_ZNK6duckdb15Selec
   %i.bj = load i32, ptr %i.bi, align 4, !tbaa !207
   %i.bk = getelementptr inbounds nuw [4 x i8], ptr %i.ao, i64 %.018.i
   store i32 %i.bj, ptr %i.bk, align 4, !tbaa !207
-  %i.bl = add nuw i64 %.018.i, %i.ap              ; 2 uses
+  %i.bl = add nuw nsw i64 %.018.i, %i.ap          ; 2 uses
   %i.bm = getelementptr inbounds nuw [4 x i8], ptr %i.al, i64 %.01417.i
   %i.bn = getelementptr inbounds nuw i8, ptr %i.bm, i64 4
   %i.bo = load i32, ptr %i.bn, align 4, !tbaa !207
@@ -330,7 +330,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.i33: ; preds = %_ZNK6duckdb15Selec
   %i.bt = load i32, ptr %i.bs, align 4, !tbaa !207
   %i.bu = getelementptr inbounds nuw [4 x i8], ptr %i.ao, i64 %i.bq
   store i32 %i.bt, ptr %i.bu, align 4, !tbaa !207
-  %i.bv = add nuw i64 %i.bq, %i.ap                ; 2 uses
+  %i.bv = add nuw nsw i64 %i.bq, %i.ap            ; 2 uses
   %i.bw = getelementptr inbounds nuw [4 x i8], ptr %i.al, i64 %.01417.i
   %i.bx = getelementptr inbounds nuw i8, ptr %i.bw, i64 12
   %i.by = load i32, ptr %i.bx, align 4, !tbaa !207
@@ -380,7 +380,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.i43: ; preds = %_ZNK6duckdb15Se
   %i.ck = trunc i64 %.01519.us.i to i32
   %i.cl = getelementptr inbounds nuw [4 x i8], ptr %i.cf, i64 %.020.us.i
   store i32 %i.ck, ptr %i.cl, align 4, !tbaa !207
-  %i.cm = add nuw i64 %.020.us.i, %i.ch           ; 2 uses
+  %i.cm = add nuw nsw i64 %.020.us.i, %i.ch       ; 2 uses
   %i.cn = trunc i64 %.01519.us.i to i32
   %i.co = or disjoint i32 %i.cn, 1
   %i.cp = getelementptr inbounds nuw [4 x i8], ptr %i.cf, i64 %i.cm
@@ -390,7 +390,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.i43: ; preds = %_ZNK6duckdb15Se
   %i.cs = or disjoint i32 %i.cr, 2
   %i.ct = getelementptr inbounds nuw [4 x i8], ptr %i.cf, i64 %i.cq
   store i32 %i.cs, ptr %i.ct, align 4, !tbaa !207
-  %i.cu = add nuw i64 %i.cq, %i.ch                ; 2 uses
+  %i.cu = add nuw nsw i64 %i.cq, %i.ch            ; 2 uses
   %i.cv = trunc i64 %.01519.us.i to i32
   %i.cw = or disjoint i32 %i.cv, 3
   %i.cx = getelementptr inbounds nuw [4 x i8], ptr %i.cf, i64 %i.cu
@@ -409,7 +409,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.i40: ; preds = %_ZNK6duckdb15Selec
   %i.db = load i32, ptr %i.da, align 4, !tbaa !207
   %i.dc = getelementptr inbounds nuw [4 x i8], ptr %i.cf, i64 %.020.i
   store i32 %i.db, ptr %i.dc, align 4, !tbaa !207
-  %i.dd = add nuw i64 %.020.i, %i.ch              ; 2 uses
+  %i.dd = add nuw nsw i64 %.020.i, %i.ch          ; 2 uses
   %i.de = getelementptr inbounds nuw [4 x i8], ptr %i.cc, i64 %.01519.i
   %i.df = getelementptr inbounds nuw i8, ptr %i.de, i64 4
   %i.dg = load i32, ptr %i.df, align 4, !tbaa !207
@@ -421,7 +421,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.i40: ; preds = %_ZNK6duckdb15Selec
   %i.dl = load i32, ptr %i.dk, align 4, !tbaa !207
   %i.dm = getelementptr inbounds nuw [4 x i8], ptr %i.cf, i64 %i.di
   store i32 %i.dl, ptr %i.dm, align 4, !tbaa !207
-  %i.dn = add nuw i64 %i.di, %i.ch                ; 2 uses
+  %i.dn = add nuw nsw i64 %i.di, %i.ch            ; 2 uses
   %i.do = getelementptr inbounds nuw [4 x i8], ptr %i.cc, i64 %.01519.i
   %i.dp = getelementptr inbounds nuw i8, ptr %i.do, i64 12
   %i.dq = load i32, ptr %i.dp, align 4, !tbaa !207
@@ -631,10 +631,10 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us.us: ; preds = %_ZNK6duckdb15
   %i.l = trunc i64 %.029.us.us.us to i32          ; 2 uses
   %i.m = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %.02227.us.us.us
   store i32 %i.l, ptr %i.m, align 4, !tbaa !207
-  %i.n = add nuw i64 %i.h, %.02227.us.us.us       ; 2 uses
+  %i.n = add nuw nsw i64 %i.h, %.02227.us.us.us   ; 2 uses
   %i.o = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %.02128.us.us.us
   store i32 %i.l, ptr %i.o, align 4, !tbaa !207
-  %i.p = add nuw i64 %i.i, %.02128.us.us.us       ; 2 uses
+  %i.p = add nuw nsw i64 %i.i, %.02128.us.us.us   ; 2 uses
   %i.q = trunc i64 %.029.us.us.us to i32
   %i.r = or disjoint i32 %i.q, 1                  ; 2 uses
   %i.s = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.n
@@ -656,10 +656,10 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us: ; preds = %_ZNK6duckdb15Sel
   %i.x = trunc i64 %.029.us.us to i32             ; 2 uses
   %i.y = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %.02227.us.us
   store i32 %i.x, ptr %i.y, align 4, !tbaa !207
-  %i.z = add nuw i64 %i.h, %.02227.us.us          ; 2 uses
+  %i.z = add nuw nsw i64 %i.h, %.02227.us.us      ; 2 uses
   %i.aa = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %.02128.us.us
   store i32 %i.x, ptr %i.aa, align 4, !tbaa !207
-  %i.ab = add nuw i64 %i.i, %.02128.us.us         ; 2 uses
+  %i.ab = add nuw nsw i64 %i.i, %.02128.us.us     ; 2 uses
   %i.ac = trunc i64 %.029.us.us to i32
   %i.ad = or disjoint i32 %i.ac, 1                ; 2 uses
   %i.ae = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.z
@@ -703,10 +703,10 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us49: ; preds = %_ZNK6duckdb15S
   %i.am = load i32, ptr %i.al, align 4, !tbaa !207 ; 2 uses
   %i.an = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %.02227.us.us52
   store i32 %i.am, ptr %i.an, align 4, !tbaa !207
-  %i.ao = add nuw i64 %i.h, %.02227.us.us52       ; 2 uses
+  %i.ao = add nuw nsw i64 %i.h, %.02227.us.us52   ; 2 uses
   %i.ap = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %.02128.us.us51
   store i32 %i.am, ptr %i.ap, align 4, !tbaa !207
-  %i.aq = add nuw i64 %i.i, %.02128.us.us51       ; 2 uses
+  %i.aq = add nuw nsw i64 %i.i, %.02128.us.us51   ; 2 uses
   %i.ar = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.029.us.us50
   %i.as = getelementptr inbounds nuw i8, ptr %i.ar, i64 4
   %i.at = load i32, ptr %i.as, align 4, !tbaa !207 ; 2 uses
@@ -730,10 +730,10 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us: ; preds = %_ZNK6duckdb15Select
   %i.ba = load i32, ptr %i.az, align 4, !tbaa !207 ; 2 uses
   %i.bb = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %.02227.us
   store i32 %i.ba, ptr %i.bb, align 4, !tbaa !207
-  %i.bc = add nuw i64 %i.h, %.02227.us            ; 2 uses
+  %i.bc = add nuw nsw i64 %i.h, %.02227.us        ; 2 uses
   %i.bd = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %.02128.us
   store i32 %i.ba, ptr %i.bd, align 4, !tbaa !207
-  %i.be = add nuw i64 %i.i, %.02128.us            ; 2 uses
+  %i.be = add nuw nsw i64 %i.i, %.02128.us        ; 2 uses
   %i.bf = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.029.us
   %i.bg = getelementptr inbounds nuw i8, ptr %i.bf, i64 4
   %i.bh = load i32, ptr %i.bg, align 4, !tbaa !207 ; 2 uses
@@ -1034,7 +1034,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us.us: ; preds = %_ZNK6duckdb15
   %i.j = trunc i64 %.022.us.us.us to i32
   %i.k = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %.01621.us.us.us
   store i32 %i.j, ptr %i.k, align 4, !tbaa !207
-  %i.l = add nuw i64 %i.g, %.01621.us.us.us       ; 2 uses
+  %i.l = add nuw nsw i64 %i.g, %.01621.us.us.us   ; 2 uses
   %i.m = trunc i64 %.022.us.us.us to i32
   %i.n = or disjoint i32 %i.m, 1
   %i.o = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.l
@@ -1044,7 +1044,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us.us: ; preds = %_ZNK6duckdb15
   %i.r = or disjoint i32 %i.q, 2
   %i.s = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.p
   store i32 %i.r, ptr %i.s, align 4, !tbaa !207
-  %i.t = add nuw i64 %i.g, %i.p                   ; 2 uses
+  %i.t = add nuw nsw i64 %i.g, %i.p               ; 2 uses
   %i.u = trunc i64 %.022.us.us.us to i32
   %i.v = or disjoint i32 %i.u, 3
   %i.w = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.t
@@ -1062,7 +1062,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us: ; preds = %_ZNK6duckdb15Sel
   %i.z = trunc i64 %.022.us.us to i32
   %i.aa = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %.01621.us.us
   store i32 %i.z, ptr %i.aa, align 4, !tbaa !207
-  %i.ab = add nuw i64 %i.g, %.01621.us.us         ; 2 uses
+  %i.ab = add nuw nsw i64 %i.g, %.01621.us.us     ; 2 uses
   %i.ac = trunc i64 %.022.us.us to i32
   %i.ad = or disjoint i32 %i.ac, 1
   %i.ae = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.ab
@@ -1072,7 +1072,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us: ; preds = %_ZNK6duckdb15Sel
   %i.ah = or disjoint i32 %i.ag, 2
   %i.ai = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.af
   store i32 %i.ah, ptr %i.ai, align 4, !tbaa !207
-  %i.aj = add nuw i64 %i.g, %i.af                 ; 2 uses
+  %i.aj = add nuw nsw i64 %i.g, %i.af             ; 2 uses
   %i.ak = trunc i64 %.022.us.us to i32
   %i.al = or disjoint i32 %i.ak, 3
   %i.am = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.aj
@@ -1112,7 +1112,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us40: ; preds = %_ZNK6duckdb15S
   %i.as = load i32, ptr %i.ar, align 4, !tbaa !207
   %i.at = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %.01621.us.us42
   store i32 %i.as, ptr %i.at, align 4, !tbaa !207
-  %i.au = add nuw i64 %i.g, %.01621.us.us42       ; 2 uses
+  %i.au = add nuw nsw i64 %i.g, %.01621.us.us42   ; 2 uses
   %i.av = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.022.us.us41
   %i.aw = getelementptr inbounds nuw i8, ptr %i.av, i64 4
   %i.ax = load i32, ptr %i.aw, align 4, !tbaa !207
@@ -1124,7 +1124,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us40: ; preds = %_ZNK6duckdb15S
   %i.bc = load i32, ptr %i.bb, align 4, !tbaa !207
   %i.bd = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.az
   store i32 %i.bc, ptr %i.bd, align 4, !tbaa !207
-  %i.be = add nuw i64 %i.g, %i.az                 ; 2 uses
+  %i.be = add nuw nsw i64 %i.g, %i.az             ; 2 uses
   %i.bf = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.022.us.us41
   %i.bg = getelementptr inbounds nuw i8, ptr %i.bf, i64 12
   %i.bh = load i32, ptr %i.bg, align 4, !tbaa !207
@@ -1144,7 +1144,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us: ; preds = %_ZNK6duckdb15Select
   %i.bm = load i32, ptr %i.bl, align 4, !tbaa !207
   %i.bn = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %.01621.us
   store i32 %i.bm, ptr %i.bn, align 4, !tbaa !207
-  %i.bo = add nuw i64 %i.g, %.01621.us            ; 2 uses
+  %i.bo = add nuw nsw i64 %i.g, %.01621.us        ; 2 uses
   %i.bp = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.022.us
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bp, i64 4
   %i.br = load i32, ptr %i.bq, align 4, !tbaa !207
@@ -1156,7 +1156,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us: ; preds = %_ZNK6duckdb15Select
   %i.bw = load i32, ptr %i.bv, align 4, !tbaa !207
   %i.bx = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.bt
   store i32 %i.bw, ptr %i.bx, align 4, !tbaa !207
-  %i.by = add nuw i64 %i.g, %i.bt                 ; 2 uses
+  %i.by = add nuw nsw i64 %i.g, %i.bt             ; 2 uses
   %i.bz = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.022.us
   %i.ca = getelementptr inbounds nuw i8, ptr %i.bz, i64 12
   %i.cb = load i32, ptr %i.ca, align 4, !tbaa !207
@@ -1451,7 +1451,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us.us: ; preds = %_ZNK6duckdb15
   %i.k = trunc i64 %.024.us.us.us to i32
   %i.l = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %.01723.us.us.us
   store i32 %i.k, ptr %i.l, align 4, !tbaa !207
-  %i.m = add nuw i64 %i.h, %.01723.us.us.us       ; 2 uses
+  %i.m = add nuw nsw i64 %i.h, %.01723.us.us.us   ; 2 uses
   %i.n = trunc i64 %.024.us.us.us to i32
   %i.o = or disjoint i32 %i.n, 1
   %i.p = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.m
@@ -1461,7 +1461,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us.us: ; preds = %_ZNK6duckdb15
   %i.s = or disjoint i32 %i.r, 2
   %i.t = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.q
   store i32 %i.s, ptr %i.t, align 4, !tbaa !207
-  %i.u = add nuw i64 %i.h, %i.q                   ; 2 uses
+  %i.u = add nuw nsw i64 %i.h, %i.q               ; 2 uses
   %i.v = trunc i64 %.024.us.us.us to i32
   %i.w = or disjoint i32 %i.v, 3
   %i.x = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.u
@@ -1479,7 +1479,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us: ; preds = %_ZNK6duckdb15Sel
   %i.aa = trunc i64 %.024.us.us to i32
   %i.ab = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %.01723.us.us
   store i32 %i.aa, ptr %i.ab, align 4, !tbaa !207
-  %i.ac = add nuw i64 %i.h, %.01723.us.us         ; 2 uses
+  %i.ac = add nuw nsw i64 %i.h, %.01723.us.us     ; 2 uses
   %i.ad = trunc i64 %.024.us.us to i32
   %i.ae = or disjoint i32 %i.ad, 1
   %i.af = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.ac
@@ -1489,7 +1489,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us: ; preds = %_ZNK6duckdb15Sel
   %i.ai = or disjoint i32 %i.ah, 2
   %i.aj = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.ag
   store i32 %i.ai, ptr %i.aj, align 4, !tbaa !207
-  %i.ak = add nuw i64 %i.h, %i.ag                 ; 2 uses
+  %i.ak = add nuw nsw i64 %i.h, %i.ag             ; 2 uses
   %i.al = trunc i64 %.024.us.us to i32
   %i.am = or disjoint i32 %i.al, 3
   %i.an = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.ak
@@ -1529,7 +1529,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us42: ; preds = %_ZNK6duckdb15S
   %i.at = load i32, ptr %i.as, align 4, !tbaa !207
   %i.au = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %.01723.us.us44
   store i32 %i.at, ptr %i.au, align 4, !tbaa !207
-  %i.av = add nuw i64 %i.h, %.01723.us.us44       ; 2 uses
+  %i.av = add nuw nsw i64 %i.h, %.01723.us.us44   ; 2 uses
   %i.aw = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.024.us.us43
   %i.ax = getelementptr inbounds nuw i8, ptr %i.aw, i64 4
   %i.ay = load i32, ptr %i.ax, align 4, !tbaa !207
@@ -1541,7 +1541,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us42: ; preds = %_ZNK6duckdb15S
   %i.bd = load i32, ptr %i.bc, align 4, !tbaa !207
   %i.be = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.ba
   store i32 %i.bd, ptr %i.be, align 4, !tbaa !207
-  %i.bf = add nuw i64 %i.h, %i.ba                 ; 2 uses
+  %i.bf = add nuw nsw i64 %i.h, %i.ba             ; 2 uses
   %i.bg = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.024.us.us43
   %i.bh = getelementptr inbounds nuw i8, ptr %i.bg, i64 12
   %i.bi = load i32, ptr %i.bh, align 4, !tbaa !207
@@ -1561,7 +1561,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us: ; preds = %_ZNK6duckdb15Select
   %i.bn = load i32, ptr %i.bm, align 4, !tbaa !207
   %i.bo = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %.01723.us
   store i32 %i.bn, ptr %i.bo, align 4, !tbaa !207
-  %i.bp = add nuw i64 %i.h, %.01723.us            ; 2 uses
+  %i.bp = add nuw nsw i64 %i.h, %.01723.us        ; 2 uses
   %i.bq = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.024.us
   %i.br = getelementptr inbounds nuw i8, ptr %i.bq, i64 4
   %i.bs = load i32, ptr %i.br, align 4, !tbaa !207
@@ -1573,7 +1573,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us: ; preds = %_ZNK6duckdb15Select
   %i.bx = load i32, ptr %i.bw, align 4, !tbaa !207
   %i.by = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.bu
   store i32 %i.bx, ptr %i.by, align 4, !tbaa !207
-  %i.bz = add nuw i64 %i.h, %i.bu                 ; 2 uses
+  %i.bz = add nuw nsw i64 %i.h, %i.bu             ; 2 uses
   %i.ca = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.024.us
   %i.cb = getelementptr inbounds nuw i8, ptr %i.ca, i64 12
   %i.cc = load i32, ptr %i.cb, align 4, !tbaa !207

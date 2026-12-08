@@ -156,20 +156,20 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a, %._crit_edge48
   %.03750 = phi i32 [ 256, %bb.a ], [ %i.a, %._crit_edge48 ] ; 2 uses
-  %.03849 = phi i32 [ 1, %bb.a ], [ %.pre-phi, %._crit_edge48 ] ; 4 uses
+  %.03849 = phi i32 [ 1, %bb.a ], [ %.pre-phi, %._crit_edge48 ] ; 3 uses
   %i.a = lshr i32 %.03750, 1                      ; 3 uses
   %.not = icmp eq i32 %i.a, 0
   br i1 %.not, label %.._crit_edge48_crit_edge, label %.lr.ph47
 
 .._crit_edge48_crit_edge:                         ; preds = %bb.b
-  %.pre = shl i32 %.03849, 1
+  %.pre = shl nsw i32 %.03849, 1
   br label %._crit_edge48
 
 .lr.ph47:                                         ; preds = %bb.b
   %reass.add = and i32 %.03750, 510
-  %i.b = shl i32 %.03849, 1                       ; 3 uses
-  %i.c = zext nneg i32 %i.b to i64
-  %i.d = sext i32 %.03849 to i64
+  %i.b = shl nsw i32 %.03849, 1                   ; 2 uses
+  %i.c = zext i32 %i.b to i64                     ; 2 uses
+  %i.d = sext i32 %.03849 to i64                  ; 2 uses
   %i.e = zext nneg i32 %reass.add to i64
   %wide.trip.count62 = zext nneg i32 %i.a to i64
   %i.f = getelementptr [4 x i8], ptr @zetas_montgomery, i64 %i.e
@@ -178,14 +178,13 @@ bb.b:                                             ; preds = %bb.a, %._crit_edge4
 
 .lr.ph:                                           ; preds = %._crit_edge, %.lr.ph47
   %indvars.iv57.a = phi i64 [ 0, %.lr.ph47 ], [ %indvars.iv.next58.a, %._crit_edge ] ; 2 uses
-  %indvars.iv55 = phi i32 [ %.03849, %.lr.ph47 ], [ %indvars.iv.next56, %._crit_edge ] ; 2 uses
+  %indvars.iv57 = phi i64 [ %i.d, %.lr.ph47 ], [ %indvars.iv.next58, %._crit_edge ] ; 2 uses
   %indvars.iv = phi i64 [ 0, %.lr.ph47 ], [ %indvars.iv.next, %._crit_edge ] ; 2 uses
   %i.g = xor i64 %indvars.iv57.a, -1
   %i.h = getelementptr [4 x i8], ptr %i.f, i64 %i.g
   %i.i = load i32, ptr %i.h, align 4, !tbaa !8
   %i.j = sub i32 8380417, %i.i
-  %1 = zext i32 %i.j to i64
-  %wide.trip.count = zext i32 %indvars.iv55 to i64
+  %wide.trip.count = zext i32 %i.j to i64
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph, %bb.c
@@ -209,7 +208,7 @@ bb.c:                                             ; preds = %.lr.ph, %bb.c
   %i.x = add i32 %i.l, 8380417
   %i.y = sub i32 %i.x, %i.m
   %i.z = zext i32 %i.y to i64
-  %i.aa = mul nuw i64 %i.z, %1                    ; 2 uses
+  %i.aa = mul nuw i64 %i.z, %wide.trip.count      ; 2 uses
   %i.ab = mul i64 %i.aa, 4236238847
   %i.ac = and i64 %i.ab, 4294967295
   %i.ad = mul nuw nsw i64 %i.ac, 8380417
@@ -228,13 +227,13 @@ bb.c:                                             ; preds = %.lr.ph, %bb.c
   %i.ap = or i32 %i.ao, %i.al
   store i32 %i.ap, ptr %gep, align 4, !tbaa !8
   %indvars.iv.next53 = add nuw nsw i64 %indvars.iv52, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next53, %wide.trip.count
+  %exitcond.not = icmp eq i64 %indvars.iv.next53, %indvars.iv57
   br i1 %exitcond.not, label %._crit_edge, label %bb.c, !llvm.loop !15
 
 ._crit_edge:                                      ; preds = %bb.c
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, %i.c
   %indvars.iv.next58.a = add nuw nsw i64 %indvars.iv57.a, 1 ; 2 uses
-  %indvars.iv.next56 = add i32 %indvars.iv55, %i.b
+  %indvars.iv.next58 = add nuw nsw i64 %indvars.iv57, %i.c
   %exitcond63.not = icmp eq i64 %indvars.iv.next58.a, %wide.trip.count62
   br i1 %exitcond63.not, label %._crit_edge48, label %.lr.ph, !llvm.loop !16
 

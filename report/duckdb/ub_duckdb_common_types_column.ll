@@ -204,7 +204,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit: ; preds = %_ZNK6duckdb
 bb.i:                                             ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit
   %i.be = load i16, ptr %i.p, align 8, !tbaa !474
   %i.bf = zext i16 %i.be to i64
-  %i.bg = add nuw i64 %.065106, %i.bf             ; 2 uses
+  %i.bg = add nuw nsw i64 %.065106, %i.bf         ; 2 uses
   %.not.i77 = icmp eq ptr %i.ap, null
   br i1 %.not.i77, label %bb.j, label %_ZN6duckdb21TemplatedValidityMaskImE10SetInvalidEm.exit
 
@@ -607,7 +607,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread.i: ; preds = %_Z
 
 bb.g:                                             ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.i
   %i.dk = zext i16 %.pre126.i to i64
-  %i.dl = add nuw i64 %.065106.i, %i.dk           ; 2 uses
+  %i.dl = add nuw nsw i64 %.065106.i, %i.dk       ; 2 uses
   %.not.i77.i = icmp eq ptr %i.co, null
   br i1 %.not.i77.i, label %bb.h, label %_ZN6duckdb21TemplatedValidityMaskImE10SetInvalidEm.exit.i
 
@@ -1010,7 +1010,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread.i: ; preds = %_Z
 
 bb.j:                                             ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.i
   %i.cr = zext i16 %.pre122.i to i64
-  %i.cs = add nuw i64 %.065106.i, %i.cr           ; 2 uses
+  %i.cs = add nuw nsw i64 %.065106.i, %i.cr       ; 2 uses
   %.not.i77.i = icmp eq ptr %i.bv, null
   br i1 %.not.i77.i, label %bb.k, label %_ZN6duckdb21TemplatedValidityMaskImE10SetInvalidEm.exit.i
 
@@ -1413,7 +1413,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread.i: ; preds = %_Z
 
 bb.g:                                             ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.i
   %i.dz = zext i16 %.pre126.i to i64
-  %i.ea = add nuw i64 %.065106.i, %i.dz           ; 2 uses
+  %i.ea = add nuw nsw i64 %.065106.i, %i.dz       ; 2 uses
   %.not.i77.i = icmp eq ptr %i.dd, null
   br i1 %.not.i77.i, label %bb.h, label %_ZN6duckdb21TemplatedValidityMaskImE10SetInvalidEm.exit.i
 
@@ -1816,7 +1816,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread.i: ; preds = %_Z
 
 bb.g:                                             ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.i
   %i.di = zext i16 %.pre126.i to i64
-  %i.dj = add nuw i64 %.065106.i, %i.di           ; 2 uses
+  %i.dj = add nuw nsw i64 %.065106.i, %i.di       ; 2 uses
   %.not.i77.i = icmp eq ptr %i.cm, null
   br i1 %.not.i77.i, label %bb.h, label %_ZN6duckdb21TemplatedValidityMaskImE10SetInvalidEm.exit.i
 
@@ -2219,7 +2219,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread.i: ; preds = %_Z
 
 bb.g:                                             ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.i
   %i.di = zext i16 %.pre126.i to i64
-  %i.dj = add nuw i64 %.065106.i, %i.di           ; 2 uses
+  %i.dj = add nuw nsw i64 %.065106.i, %i.di       ; 2 uses
   %.not.i77.i = icmp eq ptr %i.cm, null
   br i1 %.not.i77.i, label %bb.h, label %_ZN6duckdb21TemplatedValidityMaskImE10SetInvalidEm.exit.i
 
@@ -2622,7 +2622,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread.i: ; preds = %_Z
 
 bb.g:                                             ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.i
   %i.dh = zext i16 %.pre130.i to i64
-  %i.di = add nuw i64 %.065110.i, %i.dh           ; 2 uses
+  %i.di = add nuw nsw i64 %.065110.i, %i.dh       ; 2 uses
   %.not.i81.i = icmp eq ptr %i.cl, null
   br i1 %.not.i81.i, label %bb.h, label %_ZN6duckdb21TemplatedValidityMaskImE10SetInvalidEm.exit.i
 
@@ -3025,7 +3025,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread.i: ; preds = %_Z
 
 bb.j:                                             ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.i
   %i.cr = zext i16 %.pre122.i to i64
-  %i.cs = add nuw i64 %.065106.i, %i.cr           ; 2 uses
+  %i.cs = add nuw nsw i64 %.065106.i, %i.cr       ; 2 uses
   %.not.i77.i = icmp eq ptr %i.bv, null
   br i1 %.not.i77.i, label %bb.k, label %_ZN6duckdb21TemplatedValidityMaskImE10SetInvalidEm.exit.i
 
@@ -3428,7 +3428,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread.i: ; preds = %_Z
 
 bb.g:                                             ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.i
   %i.dz = zext i16 %.pre126.i to i64
-  %i.ea = add nuw i64 %.065106.i, %i.dz           ; 2 uses
+  %i.ea = add nuw nsw i64 %.065106.i, %i.dz       ; 2 uses
   %.not.i77.i = icmp eq ptr %i.dd, null
   br i1 %.not.i77.i, label %bb.h, label %_ZN6duckdb21TemplatedValidityMaskImE10SetInvalidEm.exit.i
 
@@ -3831,7 +3831,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread.i: ; preds = %_Z
 
 bb.g:                                             ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.i
   %i.di = zext i16 %.pre126.i to i64
-  %i.dj = add nuw i64 %.065106.i, %i.di           ; 2 uses
+  %i.dj = add nuw nsw i64 %.065106.i, %i.di       ; 2 uses
   %.not.i77.i = icmp eq ptr %i.cm, null
   br i1 %.not.i77.i, label %bb.h, label %_ZN6duckdb21TemplatedValidityMaskImE10SetInvalidEm.exit.i
 
@@ -4234,7 +4234,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread.i: ; preds = %_Z
 
 bb.g:                                             ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.i
   %i.di = zext i16 %.pre126.i to i64
-  %i.dj = add nuw i64 %.065106.i, %i.di           ; 2 uses
+  %i.dj = add nuw nsw i64 %.065106.i, %i.di       ; 2 uses
   %.not.i77.i = icmp eq ptr %i.cm, null
   br i1 %.not.i77.i, label %bb.h, label %_ZN6duckdb21TemplatedValidityMaskImE10SetInvalidEm.exit.i
 
@@ -4637,7 +4637,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread.i: ; preds = %_Z
 
 bb.g:                                             ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.i
   %i.dh = zext i16 %.pre130.i to i64
-  %i.di = add nuw i64 %.065110.i, %i.dh           ; 2 uses
+  %i.di = add nuw nsw i64 %.065110.i, %i.dh       ; 2 uses
   %.not.i81.i = icmp eq ptr %i.cl, null
   br i1 %.not.i81.i, label %bb.h, label %_ZN6duckdb21TemplatedValidityMaskImE10SetInvalidEm.exit.i
 
@@ -5040,7 +5040,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread.i: ; preds = %_Z
 
 bb.g:                                             ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.i
   %i.di = zext i16 %.pre126.i to i64
-  %i.dj = add nuw i64 %.065106.i, %i.di           ; 2 uses
+  %i.dj = add nuw nsw i64 %.065106.i, %i.di       ; 2 uses
   %.not.i77.i = icmp eq ptr %i.cm, null
   br i1 %.not.i77.i, label %bb.h, label %_ZN6duckdb21TemplatedValidityMaskImE10SetInvalidEm.exit.i
 
@@ -5443,7 +5443,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread.i: ; preds = %_Z
 
 bb.g:                                             ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.i
   %i.di = zext i16 %.pre126.i to i64
-  %i.dj = add nuw i64 %.065106.i, %i.di           ; 2 uses
+  %i.dj = add nuw nsw i64 %.065106.i, %i.di       ; 2 uses
   %.not.i77.i = icmp eq ptr %i.cm, null
   br i1 %.not.i77.i, label %bb.h, label %_ZN6duckdb21TemplatedValidityMaskImE10SetInvalidEm.exit.i
 
@@ -5846,7 +5846,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread.i: ; preds = %_Z
 
 bb.g:                                             ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.i
   %i.dq = zext i16 %.pre130.i to i64
-  %i.dr = add nuw i64 %.065110.i, %i.dq           ; 2 uses
+  %i.dr = add nuw nsw i64 %.065110.i, %i.dq       ; 2 uses
   %.not.i81.i = icmp eq ptr %i.cu, null
   br i1 %.not.i81.i, label %bb.h, label %_ZN6duckdb21TemplatedValidityMaskImE10SetInvalidEm.exit.i
 
@@ -6249,7 +6249,7 @@ common.resume:                                    ; preds = %bb.ac, %_ZN9__gnu_c
 
 bb.ad:                                            ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.i
   %i.em = zext i16 %.pre166.i to i64
-  %i.en = add nuw i64 %.065148.i, %i.em           ; 2 uses
+  %i.en = add nuw nsw i64 %.065148.i, %i.em       ; 2 uses
   %.not.i87.i = icmp eq ptr %i.ci, null
   br i1 %.not.i87.i, label %bb.ae, label %_ZN6duckdb21TemplatedValidityMaskImE10SetInvalidEm.exit.i
 
@@ -6652,7 +6652,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread.i: ; preds = %_Z
 
 bb.ak:                                            ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.i
   %i.gz = zext i16 %.pre129.i to i64
-  %i.ha = add nuw i64 %.065109.i, %i.gz           ; 2 uses
+  %i.ha = add nuw nsw i64 %.065109.i, %i.gz       ; 2 uses
   %.not.i80.i = icmp eq ptr %i.gd, null
   br i1 %.not.i80.i, label %bb.al, label %_ZN6duckdb21TemplatedValidityMaskImE10SetInvalidEm.exit.i
 
@@ -7055,7 +7055,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread.i89: ; preds = %
 
 bb.bv:                                            ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.i86
   %i.nv = zext i16 %.pre129.i88 to i64
-  %i.nw = add nuw i64 %.065109.i82, %i.nv         ; 2 uses
+  %i.nw = add nuw nsw i64 %.065109.i82, %i.nv     ; 2 uses
   %.not.i80.i112 = icmp eq ptr %i.my, null
   br i1 %.not.i80.i112, label %bb.bw, label %_ZN6duckdb21TemplatedValidityMaskImE10SetInvalidEm.exit.i113
 

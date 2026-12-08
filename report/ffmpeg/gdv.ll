@@ -205,7 +205,7 @@ read_bits32.exit186:                              ; preds = %.preheader50, %byte
   %notmask.i = shl nsw i32 -2, %.0135
   %i.dk = xor i32 %notmask.i, -1
   %i.dl = and i32 %.sroa.0.3, %i.dk               ; 2 uses
-  %i.dm = add i32 %i.dl, %.0136                   ; 2 uses
+  %i.dm = add nuw i32 %i.dl, %.0136               ; 2 uses
   %i.dn = shl nuw i32 2, %.0135
   %i.do = add nsw i32 %i.dn, -1
   %.not144 = icmp eq i32 %i.dl, %i.do
@@ -214,18 +214,14 @@ read_bits32.exit186:                              ; preds = %.preheader50, %byte
   %.0128 = select i1 %.not144, i32 %., i32 5
   switch i32 %.0128, label %bytestream2_put_byte.exit179 [
     i32 0, label %.preheader50
-    i32 5, label %.preheader
+    i32 5, label %bb.y
   ]
 
-.preheader:                                       ; preds = %read_bits32.exit186
-  %umax = tail call i32 @llvm.umax.i32(i32 %i.dm, i32 1)
-  br label %bb.y
-
-bb.y:                                             ; preds = %.preheader, %bytestream2_put_byte.exit177
-  %i.dq = phi ptr [ %i.av, %.preheader ], [ %i.ei, %bytestream2_put_byte.exit177 ] ; 3 uses
-  %i.dr = phi ptr [ %.pre80, %.preheader ], [ %i.ej, %bytestream2_put_byte.exit177 ] ; 3 uses
-  %i.ds = phi ptr [ %i.aw, %.preheader ], [ %i.ek, %bytestream2_put_byte.exit177 ] ; 4 uses
-  %.013759 = phi i32 [ 0, %.preheader ], [ %i.el, %bytestream2_put_byte.exit177 ]
+bb.y:                                             ; preds = %read_bits32.exit186, %bytestream2_put_byte.exit177
+  %i.dq = phi ptr [ %i.ei, %bytestream2_put_byte.exit177 ], [ %i.av, %read_bits32.exit186 ] ; 3 uses
+  %i.dr = phi ptr [ %i.ej, %bytestream2_put_byte.exit177 ], [ %.pre80, %read_bits32.exit186 ] ; 3 uses
+  %i.ds = phi ptr [ %i.ek, %bytestream2_put_byte.exit177 ], [ %i.aw, %read_bits32.exit186 ] ; 4 uses
+  %.013759 = phi i32 [ %i.el, %bytestream2_put_byte.exit177 ], [ 0, %read_bits32.exit186 ]
   %i.dt = ptrtoint ptr %i.ds to i64
   %i.du = ptrtoint ptr %i.dr to i64
   %i.dv = sub i64 %i.dt, %i.du
@@ -275,7 +271,7 @@ bytestream2_put_byte.exit177:                     ; preds = %bb.ac, %bb.ad
   %i.ej = phi ptr [ %.pre79, %bb.ac ], [ %i.dz, %bb.ad ]
   %i.ek = phi ptr [ %.pre77, %bb.ac ], [ %i.ds, %bb.ad ]
   %i.el = add nuw nsw i32 %.013759, 1             ; 2 uses
-  %exitcond75.not = icmp eq i32 %i.el, %umax
+  %exitcond75.not = icmp eq i32 %i.el, %i.dm
   br i1 %exitcond75.not, label %bytestream2_put_byte.exit179.thread21, label %bb.y, !llvm.loop !75
 
 bytestream2_put_byte.exit179:                     ; preds = %read_bits32.exit186
@@ -677,9 +673,6 @@ declare i32 @llvm.smin.i32(i32, i32) #7
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.smin.i64(i64, i64) #7
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umax.i32(i32, i32) #7
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
 declare void @llvm.assume(i1 noundef) #8

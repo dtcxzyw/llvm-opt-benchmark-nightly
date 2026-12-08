@@ -204,7 +204,7 @@ iter.check:                                       ; preds = %bb.be
   br i1 %min.iters.check, label %.lr.ph793.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %iter.check
-  %i.pl = mul i64 %indvars.iv999, %i.dh
+  %i.pl = mul nsw i64 %indvars.iv999, %i.dh
   %i.pm = sub i64 %i.pl, %i.cx
   %i.pn = shl nsw i64 %i.ph, 1
   %i.po = add i64 %i.pm, %i.pf
@@ -607,7 +607,7 @@ iter.check1437:                                   ; preds = %bb.dx
   br i1 %min.iters.check1423, label %vec.epilog.scalar.ph1439.preheader, label %vector.memcheck1424
 
 vector.memcheck1424:                              ; preds = %iter.check1437
-  %i.axq = mul i64 %indvars.iv769.i, %i.axh
+  %i.axq = mul nsw i64 %indvars.iv769.i, %i.axh
   %i.axr = sub i64 %i.axq, %i.amo
   %i.axs = shl nsw i64 %i.axn, 1
   %i.axt = add i64 %i.axr, %i.axl

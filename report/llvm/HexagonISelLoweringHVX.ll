@@ -205,8 +205,8 @@ _ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit: ; preds 
 .preheader:                                       ; preds = %bb.a, %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit145
   %.1185 = phi i1 [ %i.dl, %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit145 ], [ true, %bb.a ]
   %.1117184 = phi i1 [ %i.ds, %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit145 ], [ true, %bb.a ]
-  %.0121183 = phi i32 [ %i.ec, %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit145 ], [ 0, %bb.a ] ; 10 uses
-  %i.br = zext i32 %.0121183 to i64
+  %.0121183 = phi i32 [ %i.ec, %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit145 ], [ 0, %bb.a ] ; 3 uses
+  %i.br = zext i32 %.0121183 to i64               ; 8 uses
   %i.bs = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %i.br
   %i.bt = load ptr, ptr %i.bs, align 8, !tbaa !199
   %i.bu = getelementptr inbounds nuw i8, ptr %i.bt, i64 24
@@ -216,10 +216,9 @@ _ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit: ; preds 
   br i1 %spec.select.i.i138, label %bb.k, label %bb.r
 
 bb.k:                                             ; preds = %.preheader
-  %10 = or disjoint i32 %.0121183, 1
-  %11 = zext i32 %10 to i64
-  %12 = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %11
-  %i.bx = load ptr, ptr %12, align 8, !tbaa !199
+  %10 = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %i.br
+  %11 = getelementptr inbounds nuw i8, ptr %10, i64 16
+  %i.bx = load ptr, ptr %11, align 8, !tbaa !199
   %i.by = getelementptr inbounds nuw i8, ptr %i.bx, i64 24
   %i.bz = load i32, ptr %i.by, align 8, !tbaa !189
   %i.ca = add i32 %i.bz, -53
@@ -227,10 +226,9 @@ bb.k:                                             ; preds = %.preheader
   br i1 %spec.select.i.i138.1, label %bb.l, label %bb.r
 
 bb.l:                                             ; preds = %bb.k
-  %13 = or disjoint i32 %.0121183, 2
-  %14 = zext i32 %13 to i64
-  %15 = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %14
-  %i.cb = load ptr, ptr %15, align 8, !tbaa !199
+  %12 = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %i.br
+  %13 = getelementptr inbounds nuw i8, ptr %12, i64 32
+  %i.cb = load ptr, ptr %13, align 8, !tbaa !199
   %i.cc = getelementptr inbounds nuw i8, ptr %i.cb, i64 24
   %i.cd = load i32, ptr %i.cc, align 8, !tbaa !189
   %i.ce = add i32 %i.cd, -53
@@ -238,10 +236,9 @@ bb.l:                                             ; preds = %bb.k
   br i1 %spec.select.i.i138.2, label %bb.m, label %bb.r
 
 bb.m:                                             ; preds = %bb.l
-  %16 = or disjoint i32 %.0121183, 3
-  %17 = zext i32 %16 to i64
-  %18 = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %17
-  %i.cf = load ptr, ptr %18, align 8, !tbaa !199
+  %14 = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %i.br
+  %15 = getelementptr inbounds nuw i8, ptr %14, i64 48
+  %i.cf = load ptr, ptr %15, align 8, !tbaa !199
   %i.cg = getelementptr inbounds nuw i8, ptr %i.cf, i64 24
   %i.ch = load i32, ptr %i.cg, align 8, !tbaa !189
   %i.ci = add i32 %i.ch, -53
@@ -249,10 +246,9 @@ bb.m:                                             ; preds = %bb.l
   br i1 %spec.select.i.i138.3, label %bb.n, label %bb.r
 
 bb.n:                                             ; preds = %bb.m
-  %19 = or disjoint i32 %.0121183, 4
-  %20 = zext i32 %19 to i64
-  %21 = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %20
-  %i.cj = load ptr, ptr %21, align 8, !tbaa !199
+  %16 = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %i.br
+  %17 = getelementptr inbounds nuw i8, ptr %16, i64 64
+  %i.cj = load ptr, ptr %17, align 8, !tbaa !199
   %i.ck = getelementptr inbounds nuw i8, ptr %i.cj, i64 24
   %i.cl = load i32, ptr %i.ck, align 8, !tbaa !189
   %i.cm = add i32 %i.cl, -53
@@ -260,10 +256,9 @@ bb.n:                                             ; preds = %bb.m
   br i1 %spec.select.i.i138.4, label %bb.o, label %bb.r
 
 bb.o:                                             ; preds = %bb.n
-  %22 = or disjoint i32 %.0121183, 5
-  %23 = zext i32 %22 to i64
-  %24 = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %23
-  %i.cn = load ptr, ptr %24, align 8, !tbaa !199
+  %18 = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %i.br
+  %19 = getelementptr inbounds nuw i8, ptr %18, i64 80
+  %i.cn = load ptr, ptr %19, align 8, !tbaa !199
   %i.co = getelementptr inbounds nuw i8, ptr %i.cn, i64 24
   %i.cp = load i32, ptr %i.co, align 8, !tbaa !189
   %i.cq = add i32 %i.cp, -53
@@ -271,10 +266,9 @@ bb.o:                                             ; preds = %bb.n
   br i1 %spec.select.i.i138.5, label %bb.p, label %bb.r
 
 bb.p:                                             ; preds = %bb.o
-  %25 = or disjoint i32 %.0121183, 6
-  %26 = zext i32 %25 to i64
-  %27 = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %26
-  %i.cr = load ptr, ptr %27, align 8, !tbaa !199
+  %20 = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %i.br
+  %21 = getelementptr inbounds nuw i8, ptr %20, i64 96
+  %i.cr = load ptr, ptr %21, align 8, !tbaa !199
   %i.cs = getelementptr inbounds nuw i8, ptr %i.cr, i64 24
   %i.ct = load i32, ptr %i.cs, align 8, !tbaa !189
   %i.cu = add i32 %i.ct, -53
@@ -282,10 +276,9 @@ bb.p:                                             ; preds = %bb.o
   br i1 %spec.select.i.i138.6, label %bb.q, label %bb.r
 
 bb.q:                                             ; preds = %bb.p
-  %28 = or disjoint i32 %.0121183, 7
-  %29 = zext i32 %28 to i64
-  %30 = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %29
-  %i.cv = load ptr, ptr %30, align 8, !tbaa !199
+  %22 = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %i.br
+  %23 = getelementptr inbounds nuw i8, ptr %22, i64 112
+  %i.cv = load ptr, ptr %23, align 8, !tbaa !199
   %i.cw = getelementptr inbounds nuw i8, ptr %i.cv, i64 24
   %i.cx = load i32, ptr %i.cw, align 8, !tbaa !189
   %i.cy = add i32 %i.cx, -55

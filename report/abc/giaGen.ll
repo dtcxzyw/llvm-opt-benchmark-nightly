@@ -205,14 +205,14 @@ bb.f:                                             ; preds = %bb.e
   %i.ag = getelementptr inbounds [8 x i8], ptr %.val61.val.i, i64 %i.af ; 18 uses
   %i.ah = trunc i64 %.val24 to i32                ; 2 uses
   %i.ai = and i32 %i.ah, 536870911
-  %i.aj = sub i32 %i.ad, %i.ai
+  %i.aj = sub nsw i32 %i.ad, %i.ai
   %i.ak = mul i32 %.val60.i, %i.aj
   %i.al = sext i32 %i.ak to i64                   ; 5 uses
   %i.am = getelementptr inbounds [8 x i8], ptr %.val61.val.i, i64 %i.al ; 18 uses
   %i.an = lshr i64 %.val24, 32
   %i.ao = trunc nuw i64 %i.an to i32
   %i.ap = and i32 %i.ao, 536870911
-  %i.aq = sub i32 %i.ad, %i.ap
+  %i.aq = sub nsw i32 %i.ad, %i.ap
   %i.ar = mul i32 %.val60.i, %i.aq
   %i.as = sext i32 %i.ar to i64                   ; 5 uses
   %i.at = getelementptr inbounds [8 x i8], ptr %.val61.val.i, i64 %i.as ; 18 uses
@@ -615,7 +615,7 @@ bb.l:                                             ; preds = %bb.k
   %i.hv = getelementptr inbounds [8 x i8], ptr %.val24.val.i, i64 %i.hu ; 12 uses
   %i.hw = trunc i64 %.val24 to i32                ; 2 uses
   %i.hx = and i32 %i.hw, 536870911
-  %i.hy = sub i32 %i.hs, %i.hx
+  %i.hy = sub nsw i32 %i.hs, %i.hx
   %i.hz = mul i32 %.val23.i, %i.hy
   %i.ia = sext i32 %i.hz to i64                   ; 3 uses
   %i.ib = getelementptr inbounds [8 x i8], ptr %.val24.val.i, i64 %i.ia ; 12 uses
@@ -962,14 +962,14 @@ bb.h:                                             ; preds = %bb.g
   %i.bf = getelementptr inbounds [8 x i8], ptr %.val61.val.i, i64 %i.be ; 18 uses
   %i.bg = trunc i64 %.val45 to i32                ; 2 uses
   %i.bh = and i32 %i.bg, 536870911
-  %i.bi = sub i32 %i.bc, %i.bh
+  %i.bi = sub nsw i32 %i.bc, %i.bh
   %i.bj = mul i32 %.val60.i, %i.bi
   %i.bk = sext i32 %i.bj to i64                   ; 5 uses
   %i.bl = getelementptr inbounds [8 x i8], ptr %.val61.val.i, i64 %i.bk ; 18 uses
   %i.bm = lshr i64 %.val45, 32
   %i.bn = trunc nuw i64 %i.bm to i32
   %i.bo = and i32 %i.bn, 536870911
-  %i.bp = sub i32 %i.bc, %i.bo
+  %i.bp = sub nsw i32 %i.bc, %i.bo
   %i.bq = mul i32 %.val60.i, %i.bp
   %i.br = sext i32 %i.bq to i64                   ; 5 uses
   %i.bs = getelementptr inbounds [8 x i8], ptr %.val61.val.i, i64 %i.br ; 18 uses
@@ -1372,7 +1372,7 @@ bb.l:                                             ; preds = %bb.k
   %i.ii = getelementptr inbounds [8 x i8], ptr %.val24.val.i, i64 %i.ih ; 12 uses
   %i.ij = trunc i64 %.val45 to i32                ; 2 uses
   %i.ik = and i32 %i.ij, 536870911
-  %i.il = sub i32 %i.if, %i.ik
+  %i.il = sub nsw i32 %i.if, %i.ik
   %i.im = mul i32 %.val23.i, %i.il
   %i.in = sext i32 %i.im to i64                   ; 3 uses
   %i.io = getelementptr inbounds [8 x i8], ptr %.val24.val.i, i64 %i.in ; 12 uses
@@ -1754,14 +1754,14 @@ bb.i:                                             ; preds = %bb.h
   %i.by = getelementptr inbounds [8 x i8], ptr %.val61.val.i, i64 %i.bx ; 18 uses
   %i.bz = trunc i64 %.val71 to i32                ; 2 uses
   %i.ca = and i32 %i.bz, 536870911
-  %i.cb = sub i32 %i.bv, %i.ca
+  %i.cb = sub nsw i32 %i.bv, %i.ca
   %i.cc = mul i32 %.val60.i, %i.cb
   %i.cd = sext i32 %i.cc to i64                   ; 5 uses
   %i.ce = getelementptr inbounds [8 x i8], ptr %.val61.val.i, i64 %i.cd ; 18 uses
   %i.cf = lshr i64 %.val71, 32
   %i.cg = trunc nuw i64 %i.cf to i32
   %i.ch = and i32 %i.cg, 536870911
-  %i.ci = sub i32 %i.bv, %i.ch
+  %i.ci = sub nsw i32 %i.bv, %i.ch
   %i.cj = mul i32 %.val60.i, %i.ci
   %i.ck = sext i32 %i.cj to i64                   ; 5 uses
   %i.cl = getelementptr inbounds [8 x i8], ptr %.val61.val.i, i64 %i.ck ; 18 uses
@@ -2164,7 +2164,7 @@ bb.m:                                             ; preds = %bb.l
   %i.jb = getelementptr inbounds [8 x i8], ptr %.val24.val.i, i64 %i.ja ; 12 uses
   %i.jc = trunc i64 %.val71 to i32                ; 2 uses
   %i.jd = and i32 %i.jc, 536870911
-  %i.je = sub i32 %i.iy, %i.jd
+  %i.je = sub nsw i32 %i.iy, %i.jd
   %i.jf = mul i32 %.val23.i, %i.je
   %i.jg = sext i32 %i.jf to i64                   ; 3 uses
   %i.jh = getelementptr inbounds [8 x i8], ptr %.val24.val.i, i64 %i.jg ; 12 uses
@@ -2567,7 +2567,7 @@ bb.a:
   br label %.preheader.us
 
 .preheader.us:                                    ; preds = %._crit_edge.us, %.split.us
-  %.01826.us = phi i32 [ 1, %.split.us ], [ %i.af, %._crit_edge.us ] ; 4 uses
+  %.01826.us = phi i32 [ 1, %.split.us ], [ %i.af, %._crit_edge.us ] ; 5 uses
   br label %bb.b
 
 bb.b:                                             ; preds = %.preheader.us, %Gia_ManSumCount.exit.us
@@ -2623,8 +2623,8 @@ Gia_ManSumCount.exit.us:                          ; preds = %bb.c, %bb.b
 
 ._crit_edge.us:                                   ; preds = %Gia_ManSumCount.exit.us
   %i.ae = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.61, i32 noundef %spec.select.us) ; 0 uses
-  %i.af = shl i32 %.01826.us, 1                   ; 2 uses
-  %i.ag = icmp slt i32 %i.af, 257
+  %i.af = shl nsw i32 %.01826.us, 1
+  %i.ag = icmp slt i32 %.01826.us, 129
   br i1 %i.ag, label %.preheader.us, label %.split28.us.thread, !llvm.loop !187
 
 .split28.us:                                      ; preds = %bb.a
@@ -3027,12 +3027,12 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.c = lshr i32 %i.a, 1
-  %i.d = add nuw i32 %i.c, %2                     ; 3 uses
+  %i.d = add nuw i32 %i.c, %2                     ; 2 uses
   %i.e = add nuw nsw i32 %i.a, 1
   %i.f = lshr i32 %i.e, 1
   %i.g = zext nneg i32 %2 to i64
   %i.h = zext nneg i32 %i.f to i64
-  %i.i = add nuw i32 %i.d, 1
+  %i.i = add nuw i32 %i.d, 1                      ; 2 uses
   %wide.trip.count = zext i32 %i.i to i64
   %invariant.gep = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.h
   br label %bb.c
@@ -3061,8 +3061,7 @@ common.ret30:                                     ; preds = %bb.a, %bb.d
 
 bb.d:                                             ; preds = %bb.c
   tail call fastcc void @Gia_ManGenSorterConstrRange(ptr noundef %0, ptr noundef nonnull %1, i32 noundef %2, i32 noundef %i.d)
-  %4 = add nuw nsw i32 %i.d, 1
-  tail call fastcc void @Gia_ManGenSorterConstrRange(ptr noundef %0, ptr noundef nonnull %1, i32 noundef %4, i32 noundef %3)
+  tail call fastcc void @Gia_ManGenSorterConstrRange(ptr noundef %0, ptr noundef nonnull %1, i32 noundef %i.i, i32 noundef %3)
   tail call fastcc void @Gia_ManGenSorterConstrMerge(ptr noundef %0, ptr noundef nonnull %1, i32 noundef %2, i32 noundef %3, i32 noundef 1)
   br label %common.ret30
 }

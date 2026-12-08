@@ -205,7 +205,7 @@ bb.n:                                             ; preds = %bb.m
   %i.bq = zext i32 %i.bp to i64
   %i.br = getelementptr inbounds nuw [6 x i8], ptr %i.be, i64 %i.bq
   %i.bs = zext i16 %i.bl to i64
-  %i.bt = mul nuw i64 %indvars.iv, %i.bs
+  %i.bt = mul nuw nsw i64 %indvars.iv, %i.bs
   %i.bu = getelementptr inbounds nuw [6 x i8], ptr %i.c, i64 %i.bt
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.bu, ptr nonnull readonly align 1 %i.br, i64 %i.bo, i1 false), !alias.scope !3060
   %.pre = load i32, ptr %i.ba, align 4, !tbaa !278

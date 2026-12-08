@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %bb.g
   %.pre1277.i.us = load <8 x float>, ptr %.phi.trans.insert1276.i, align 32, !tbaa !9, !noalias !99
   %.pre1279.i.us = load <8 x float>, ptr %.phi.trans.insert1278.i, align 32, !tbaa !9, !noalias !99
   %.pre1281.i.us = load <8 x float>, ptr %.phi.trans.insert1280.i, align 32, !tbaa !9, !noalias !99
-  %.idx1009.us.i.us = shl i64 %.09991077.us.i.us, 5
+  %.idx1009.us.i.us = shl nsw i64 %.09991077.us.i.us, 5
   %invariant.gep.us1083.i.us = getelementptr i8, ptr %1, i64 %.idx1009.us.i.us ; 16 uses
   %gep.us1084.i.us = getelementptr [4 x i8], ptr %invariant.gep.us1083.i.us, i64 %i.add
   store <8 x float> %.pre1251.i.us, ptr %gep.us1084.i.us, align 1, !tbaa !9, !alias.scope !96
@@ -540,7 +540,7 @@ bb.i:                                             ; preds = %bb.i, %.preheader10
   br i1 %exitcond1187.not.i, label %..preheader_crit_edge.us.us.i, label %bb.i, !llvm.loop !92
 
 ..preheader_crit_edge.us.us.i:                    ; preds = %bb.i
-  %.idx.us.us.i = shl i64 %.010031099.us.us.i, 5
+  %.idx.us.us.i = shl nsw i64 %.010031099.us.us.i, 5
   %invariant.gep.us1101.us.i = getelementptr i8, ptr %1, i64 %.idx.us.us.i ; 4 uses
   %gep.us1102.us.i = getelementptr [4 x i8], ptr %invariant.gep.us1101.us.i, i64 %i.aoh
   store <8 x float> %i.awh, ptr %gep.us1102.us.i, align 1, !tbaa !9, !alias.scope !96
@@ -943,7 +943,7 @@ bb.n:                                             ; preds = %bb.m
   %i.brv = phi <8 x float> [ %i.brk, %.preheader2264.us.loopexit ], [ zeroinitializer, %.preheader2265.us ]
   %i.brw = phi <8 x float> [ %i.brl, %.preheader2264.us.loopexit ], [ zeroinitializer, %.preheader2265.us ]
   %i.brx = phi <8 x float> [ %i.brm, %.preheader2264.us.loopexit ], [ zeroinitializer, %.preheader2265.us ]
-  %.idx2259.us = shl i64 %.022452361.us, 5
+  %.idx2259.us = shl nsw i64 %.022452361.us, 5
   %invariant.gep.us2367 = getelementptr i8, ptr %1, i64 %.idx2259.us ; 16 uses
   %gep.us2368 = getelementptr [4 x i8], ptr %invariant.gep.us2367, i64 %i.ayc
   store <8 x float> %i.brn, ptr %gep.us2368, align 1, !tbaa !9
@@ -1346,7 +1346,7 @@ bb.q:                                             ; preds = %bb.p
   br i1 %exitcond2539.not, label %..preheader_crit_edge.us.us, label %bb.o, !llvm.loop !117
 
 ..preheader_crit_edge.us.us:                      ; preds = %bb.q
-  %.idx.us.us = shl i64 %.022542411.us.us, 5
+  %.idx.us.us = shl nsw i64 %.022542411.us.us, 5
   %invariant.gep.us2413.us = getelementptr i8, ptr %1, i64 %.idx.us.us ; 4 uses
   %gep.us2414.us = getelementptr [4 x i8], ptr %invariant.gep.us2413.us, i64 %i.btb
   %i.ckp = fsub <8 x float> %i.cjr, %i.ckh
@@ -1390,7 +1390,7 @@ bb.q:                                             ; preds = %bb.p
 .preheader2262.prol:                              ; preds = %.lr.ph2412, %.preheader2262.prol
   %.022542411.prol = phi i64 [ %i.clf, %.preheader2262.prol ], [ %.02229, %.lr.ph2412 ] ; 2 uses
   %prol.iter = phi i64 [ %prol.iter.next, %.preheader2262.prol ], [ 0, %.lr.ph2412 ]
-  %.idx.prol = shl i64 %.022542411.prol, 5
+  %.idx.prol = shl nsw i64 %.022542411.prol, 5
   %invariant.gep.prol = getelementptr i8, ptr %1, i64 %.idx.prol ; 4 uses
   %gep.prol = getelementptr [4 x i8], ptr %invariant.gep.prol, i64 %i.cky
   store <8 x float> zeroinitializer, ptr %gep.prol, align 1, !tbaa !9
@@ -1416,7 +1416,7 @@ bb.q:                                             ; preds = %bb.p
 
 .preheader2262:                                   ; preds = %.preheader2262.prol.loopexit, %.preheader2262
   %.022542411 = phi i64 [ %i.cln, %.preheader2262 ], [ %.022542411.unr, %.preheader2262.prol.loopexit ] ; 5 uses
-  %.idx = shl i64 %.022542411, 5
+  %.idx = shl nsw i64 %.022542411, 5
   %invariant.gep = getelementptr i8, ptr %1, i64 %.idx ; 4 uses
   %gep = getelementptr [4 x i8], ptr %invariant.gep, i64 %i.cky
   store <8 x float> zeroinitializer, ptr %gep, align 1, !tbaa !9
@@ -1819,7 +1819,7 @@ bb.h:                                             ; preds = %bb.g
   %.pre1277.i.us = load <8 x float>, ptr %.phi.trans.insert1276.i, align 32, !tbaa !9, !noalias !144
   %.pre1279.i.us = load <8 x float>, ptr %.phi.trans.insert1278.i, align 32, !tbaa !9, !noalias !144
   %.pre1281.i.us = load <8 x float>, ptr %.phi.trans.insert1280.i, align 32, !tbaa !9, !noalias !144
-  %.idx1009.us.i.us = shl i64 %.09991077.us.i.us, 5
+  %.idx1009.us.i.us = shl nsw i64 %.09991077.us.i.us, 5
   %invariant.gep.us1083.i.us = getelementptr i8, ptr %1, i64 %.idx1009.us.i.us ; 16 uses
   %gep.us1084.i.us = getelementptr [4 x i8], ptr %invariant.gep.us1083.i.us, i64 %i.add
   store <8 x float> %.pre1251.i.us, ptr %gep.us1084.i.us, align 1, !tbaa !9, !alias.scope !141
@@ -2154,7 +2154,7 @@ bb.i:                                             ; preds = %bb.i, %.preheader10
   br i1 %exitcond1187.not.i, label %..preheader_crit_edge.us.us.i, label %bb.i, !llvm.loop !137
 
 ..preheader_crit_edge.us.us.i:                    ; preds = %bb.i
-  %.idx.us.us.i = shl i64 %.010031099.us.us.i, 5
+  %.idx.us.us.i = shl nsw i64 %.010031099.us.us.i, 5
   %invariant.gep.us1101.us.i = getelementptr i8, ptr %1, i64 %.idx.us.us.i ; 4 uses
   %gep.us1102.us.i = getelementptr [4 x i8], ptr %invariant.gep.us1101.us.i, i64 %i.aoh
   store <8 x float> %i.awh, ptr %gep.us1102.us.i, align 1, !tbaa !9, !alias.scope !141
@@ -2557,7 +2557,7 @@ bb.h:                                             ; preds = %bb.g
   %.pre1361.i.us = load <8 x float>, ptr %.phi.trans.insert1360.i, align 32, !tbaa !9, !noalias !169
   %.pre1363.i.us = load <8 x float>, ptr %.phi.trans.insert1362.i, align 32, !tbaa !9, !noalias !169
   %.pre1365.i.us = load <8 x float>, ptr %.phi.trans.insert1364.i, align 32, !tbaa !9, !noalias !169
-  %.idx1093.us.i.us = shl i64 %.010831161.us.i.us, 5
+  %.idx1093.us.i.us = shl nsw i64 %.010831161.us.i.us, 5
   %invariant.gep.us1167.i.us = getelementptr i8, ptr %1, i64 %.idx1093.us.i.us ; 16 uses
   %gep.us1168.i.us = getelementptr [4 x i8], ptr %invariant.gep.us1167.i.us, i64 %i.adf
   store <8 x float> %.pre1335.i.us, ptr %gep.us1168.i.us, align 1, !tbaa !9, !alias.scope !166
@@ -2894,7 +2894,7 @@ bb.i:                                             ; preds = %bb.i, %.preheader10
   br i1 %exitcond1271.not.i, label %..preheader_crit_edge.us.us.i, label %bb.i, !llvm.loop !162
 
 ..preheader_crit_edge.us.us.i:                    ; preds = %bb.i
-  %.idx.us.us.i = shl i64 %.010871183.us.us.i, 5
+  %.idx.us.us.i = shl nsw i64 %.010871183.us.us.i, 5
   %invariant.gep.us1185.us.i = getelementptr i8, ptr %1, i64 %.idx.us.us.i ; 4 uses
   %gep.us1186.us.i = getelementptr [4 x i8], ptr %invariant.gep.us1185.us.i, i64 %i.aol
   store <8 x float> %i.awn, ptr %gep.us1186.us.i, align 1, !tbaa !9, !alias.scope !166
@@ -3297,7 +3297,7 @@ bb.n:                                             ; preds = %bb.m
   %i.dou = phi <8 x float> [ %i.doj, %.preheader4044.us.loopexit ], [ zeroinitializer, %.preheader4045.us ]
   %i.dov = phi <8 x float> [ %i.dok, %.preheader4044.us.loopexit ], [ zeroinitializer, %.preheader4045.us ]
   %i.dow = phi <8 x float> [ %i.dol, %.preheader4044.us.loopexit ], [ zeroinitializer, %.preheader4045.us ]
-  %.idx4039.us = shl i64 %.040254141.us, 5
+  %.idx4039.us = shl nsw i64 %.040254141.us, 5
   %invariant.gep.us4147 = getelementptr i8, ptr %1, i64 %.idx4039.us ; 16 uses
   %gep.us4148 = getelementptr [4 x i8], ptr %invariant.gep.us4147, i64 %i.cei
   store <8 x float> %i.dom, ptr %gep.us4148, align 1, !tbaa !9
@@ -3700,7 +3700,7 @@ bb.q:                                             ; preds = %bb.p
   br i1 %exitcond4315.not, label %..preheader_crit_edge.us.us, label %bb.o, !llvm.loop !187
 
 ..preheader_crit_edge.us.us:                      ; preds = %bb.q
-  %.idx.us.us = shl i64 %.040324191.us.us, 5
+  %.idx.us.us = shl nsw i64 %.040324191.us.us, 5
   %invariant.gep.us4193.us = getelementptr i8, ptr %1, i64 %.idx.us.us ; 4 uses
   %gep.us4194.us = getelementptr [4 x i8], ptr %invariant.gep.us4193.us, i64 %i.dqa
   %i.eyh = fsub <8 x float> %i.evj, %i.exz
@@ -3744,7 +3744,7 @@ bb.q:                                             ; preds = %bb.p
 .preheader4042.prol:                              ; preds = %.lr.ph4192, %.preheader4042.prol
   %.040324191.prol = phi i64 [ %i.eyx, %.preheader4042.prol ], [ %.04009, %.lr.ph4192 ] ; 2 uses
   %prol.iter = phi i64 [ %prol.iter.next, %.preheader4042.prol ], [ 0, %.lr.ph4192 ]
-  %.idx.prol = shl i64 %.040324191.prol, 5
+  %.idx.prol = shl nsw i64 %.040324191.prol, 5
   %invariant.gep.prol = getelementptr i8, ptr %1, i64 %.idx.prol ; 4 uses
   %gep.prol = getelementptr [4 x i8], ptr %invariant.gep.prol, i64 %i.eyq
   store <8 x float> zeroinitializer, ptr %gep.prol, align 1, !tbaa !9
@@ -3770,7 +3770,7 @@ bb.q:                                             ; preds = %bb.p
 
 .preheader4042:                                   ; preds = %.preheader4042.prol.loopexit, %.preheader4042
   %.040324191 = phi i64 [ %i.ezf, %.preheader4042 ], [ %.040324191.unr, %.preheader4042.prol.loopexit ] ; 5 uses
-  %.idx = shl i64 %.040324191, 5
+  %.idx = shl nsw i64 %.040324191, 5
   %invariant.gep = getelementptr i8, ptr %1, i64 %.idx ; 4 uses
   %gep = getelementptr [4 x i8], ptr %invariant.gep, i64 %i.eyq
   store <8 x float> zeroinitializer, ptr %gep, align 1, !tbaa !9

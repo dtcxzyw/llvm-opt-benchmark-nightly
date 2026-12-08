@@ -205,7 +205,7 @@ bb.m:                                             ; preds = %.lr.ph305
 _ZN4core5slice4sort6shared9smallsort11insert_tail17hb409983992d11d1dE.exit.1.i: ; preds = %._crit_edge306, %.noexc38.1.i
   %i.cm = icmp samesign ult i64 %.sroa.08.112.1.i, %i.bz ; 2 uses
   %i.cn = zext i1 %i.cm to i64
-  %.sroa.08.1.1.i = add nuw i64 %.sroa.08.112.1.i, %i.cn
+  %.sroa.08.1.1.i = add nuw nsw i64 %.sroa.08.112.1.i, %i.cn
   br i1 %i.cm, label %.noexc38.1.i, label %.loopexit4.1.i
 
 .loopexit4.1.i:                                   ; preds = %_ZN4core5slice4sort6shared9smallsort11insert_tail17hb409983992d11d1dE.exit.1.i, %.loopexit4.i
@@ -358,7 +358,7 @@ bb.u:                                             ; preds = %.loopexit.split-lp2
 _ZN4core5slice4sort6shared9smallsort11insert_tail17hb409983992d11d1dE.exit.i: ; preds = %._crit_edge299, %.noexc38.i
   %i.ea = icmp samesign ult i64 %.sroa.08.112.i, %i.k ; 2 uses
   %i.eb = zext i1 %i.ea to i64
-  %.sroa.08.1.i = add nuw i64 %.sroa.08.112.i, %i.eb
+  %.sroa.08.1.i = add nuw nsw i64 %.sroa.08.112.i, %i.eb
   br i1 %i.ea, label %.noexc38.i, label %.loopexit4.i
 
 .lr.ph._crit_edge:                                ; preds = %.lr.ph, %bb.b
@@ -761,7 +761,7 @@ bb.m:                                             ; preds = %.lr.ph303
 _ZN4core5slice4sort6shared9smallsort11insert_tail17hba2f81c6c6dfce46E.exit.1.i: ; preds = %._crit_edge304, %.noexc32.1.i
   %i.cm = icmp samesign ult i64 %.sroa.08.112.1.i, %i.bz ; 2 uses
   %i.cn = zext i1 %i.cm to i64
-  %.sroa.08.1.1.i = add nuw i64 %.sroa.08.112.1.i, %i.cn
+  %.sroa.08.1.1.i = add nuw nsw i64 %.sroa.08.112.1.i, %i.cn
   br i1 %i.cm, label %.noexc32.1.i, label %.loopexit4.1.i
 
 .loopexit4.1.i:                                   ; preds = %_ZN4core5slice4sort6shared9smallsort11insert_tail17hba2f81c6c6dfce46E.exit.1.i, %.loopexit4.i
@@ -912,7 +912,7 @@ bb.t:                                             ; preds = %.loopexit.split-lp1
 _ZN4core5slice4sort6shared9smallsort11insert_tail17hba2f81c6c6dfce46E.exit.i: ; preds = %._crit_edge297, %.noexc32.i
   %i.ea = icmp samesign ult i64 %.sroa.08.112.i, %i.k ; 2 uses
   %i.eb = zext i1 %i.ea to i64
-  %.sroa.08.1.i = add nuw i64 %.sroa.08.112.i, %i.eb
+  %.sroa.08.1.i = add nuw nsw i64 %.sroa.08.112.i, %i.eb
   br i1 %i.ea, label %.noexc32.i, label %.loopexit4.i
 
 .lr.ph._crit_edge:                                ; preds = %.lr.ph, %bb.b
@@ -1315,7 +1315,7 @@ bb.m:                                             ; preds = %.lr.ph303
 _ZN4core5slice4sort6shared9smallsort11insert_tail17hc4996c539606305fE.exit.1.i: ; preds = %._crit_edge304, %.noexc32.1.i
   %i.cm = icmp samesign ult i64 %.sroa.08.112.1.i, %i.bz ; 2 uses
   %i.cn = zext i1 %i.cm to i64
-  %.sroa.08.1.1.i = add nuw i64 %.sroa.08.112.1.i, %i.cn
+  %.sroa.08.1.1.i = add nuw nsw i64 %.sroa.08.112.1.i, %i.cn
   br i1 %i.cm, label %.noexc32.1.i, label %.loopexit4.1.i
 
 .loopexit4.1.i:                                   ; preds = %_ZN4core5slice4sort6shared9smallsort11insert_tail17hc4996c539606305fE.exit.1.i, %.loopexit4.i
@@ -1466,7 +1466,7 @@ bb.t:                                             ; preds = %.loopexit.split-lp1
 _ZN4core5slice4sort6shared9smallsort11insert_tail17hc4996c539606305fE.exit.i: ; preds = %._crit_edge297, %.noexc32.i
   %i.ea = icmp samesign ult i64 %.sroa.08.112.i, %i.k ; 2 uses
   %i.eb = zext i1 %i.ea to i64
-  %.sroa.08.1.i = add nuw i64 %.sroa.08.112.i, %i.eb
+  %.sroa.08.1.i = add nuw nsw i64 %.sroa.08.112.i, %i.eb
   br i1 %i.ea, label %.noexc32.i, label %.loopexit4.i
 
 .lr.ph._crit_edge:                                ; preds = %.lr.ph, %bb.b
@@ -1869,14 +1869,15 @@ _ZN9hashbrown3raw13RawTableInner23prepare_rehash_in_place17he54fe5d713f70050E.ex
   br label %._crit_edge
 
 .lr.ph.i:                                         ; preds = %bb.a
-  %i.e = lshr i64 %i.c, 4
+  %i.e = lshr i64 %i.c, 4                         ; 2 uses
   %i.f = and i64 %i.c, 15
   %.not9.i.i.i = icmp ne i64 %i.f, 0
-  %i.g = zext i1 %.not9.i.i.i to i64
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.e, %i.g  ; 4 uses
+  %i.g = zext i1 %.not9.i.i.i to i64              ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.e, %i.g  ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val13) ]
+  %4 = add nuw nsw i64 %i.e, %i.g
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1
-  %i.h = icmp eq i64 %.sroa.05.0.i.i.i, 1
+  %i.h = icmp eq i64 %4, 1
   br i1 %i.h, label %.epil.preheader, label %.lr.ph.i.new
 
 .lr.ph.i.new:                                     ; preds = %.lr.ph.i

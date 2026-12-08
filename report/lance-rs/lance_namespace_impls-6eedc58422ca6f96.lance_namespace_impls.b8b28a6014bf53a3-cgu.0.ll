@@ -206,12 +206,12 @@ bb.i:                                             ; preds = %bb.d
   br i1 %i.am, label %bb.k, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %.sroa.0.0.i.i.i.i.i = tail call noundef range(i32 0, 7) i32 @llvm.umin.i32(i32 %.sroa.0.028.i.i.i, i32 6) ; 2 uses
-  %1 = mul nuw nsw i32 %.sroa.0.0.i.i.i.i.i, %.sroa.0.0.i.i.i.i.i ; 2 uses
   %.not.i11.i.i.i = icmp eq i32 %.sroa.0.028.i.i.i, 0
   br i1 %.not.i11.i.i.i, label %_RNvMs1_NtNtNtCsgczF5crJ4sT_3std4sync4mpmc5utilsNtB5_7Backoff10spin_light.exit22.i.i.i, label %.lr.ph.i12.i.i.i.preheader
 
 .lr.ph.i12.i.i.i.preheader:                       ; preds = %bb.j
+  %.sroa.0.0.i.i.i.i.i = tail call noundef range(i32 0, 7) i32 @llvm.umin.i32(i32 %.sroa.0.028.i.i.i, i32 6) ; 2 uses
+  %1 = mul nuw nsw i32 %.sroa.0.0.i.i.i.i.i, %.sroa.0.0.i.i.i.i.i ; 2 uses
   %xtraiter171 = and i32 %1, 5                    ; 3 uses
   %i.an = icmp ult i32 %.sroa.0.028.i.i.i, 3
   br i1 %i.an, label %.lr.ph.i12.i.i.i.epil.preheader, label %.lr.ph.i12.i.i.i.preheader.new
@@ -276,12 +276,12 @@ bb.m:                                             ; preds = %bb.l, %bb.e
   br i1 %.sroa.18.0.in.i.i.i.i, label %bb.o, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %.sroa.0.0.i.i15.i.i.i = tail call noundef range(i32 0, 7) i32 @llvm.umin.i32(i32 %.sroa.0.028.i.i.i, i32 6) ; 2 uses
-  %2 = mul nuw nsw i32 %.sroa.0.0.i.i15.i.i.i, %.sroa.0.0.i.i15.i.i.i ; 2 uses
   %.not.i16.i.i.i = icmp eq i32 %.sroa.0.028.i.i.i, 0
   br i1 %.not.i16.i.i.i, label %_RNvMs1_NtNtNtCsgczF5crJ4sT_3std4sync4mpmc5utilsNtB5_7Backoff10spin_light.exit22.i.i.i, label %.lr.ph.i17.i.i.i.preheader
 
 .lr.ph.i17.i.i.i.preheader:                       ; preds = %bb.n
+  %.sroa.0.0.i.i15.i.i.i = tail call noundef range(i32 0, 7) i32 @llvm.umin.i32(i32 %.sroa.0.028.i.i.i, i32 6) ; 2 uses
+  %2 = mul nuw nsw i32 %.sroa.0.0.i.i15.i.i.i, %.sroa.0.0.i.i15.i.i.i ; 2 uses
   %xtraiter177 = and i32 %2, 5                    ; 3 uses
   %i.av = icmp ult i32 %.sroa.0.028.i.i.i, 3
   br i1 %i.av, label %.lr.ph.i17.i.i.i.epil.preheader, label %.lr.ph.i17.i.i.i.preheader.new
@@ -684,12 +684,12 @@ bb.bf:                                            ; preds = %bb.bc
   br i1 %.sroa.18.0.in.i.i.i2.i, label %bb.bh, label %bb.bg
 
 bb.bg:                                            ; preds = %bb.bf
-  %.sroa.0.0.i.i.i.i3.i = tail call noundef range(i32 0, 7) i32 @llvm.umin.i32(i32 %.sroa.0.034.i.i.i, i32 6) ; 2 uses
-  %3 = mul nuw nsw i32 %.sroa.0.0.i.i.i.i3.i, %.sroa.0.0.i.i.i.i3.i ; 2 uses
   %.not.i23.i.i.i = icmp eq i32 %.sroa.0.034.i.i.i, 0
   br i1 %.not.i23.i.i.i, label %_RNvMs1_NtNtNtCsgczF5crJ4sT_3std4sync4mpmc5utilsNtB5_7Backoff10spin_light.exit.i.i.i, label %.lr.ph.i24.i.i.i.preheader
 
 .lr.ph.i24.i.i.i.preheader:                       ; preds = %bb.bg
+  %.sroa.0.0.i.i.i.i3.i = tail call noundef range(i32 0, 7) i32 @llvm.umin.i32(i32 %.sroa.0.034.i.i.i, i32 6) ; 2 uses
+  %3 = mul nuw nsw i32 %.sroa.0.0.i.i.i.i3.i, %.sroa.0.0.i.i.i.i3.i ; 2 uses
   %xtraiter135 = and i32 %3, 5                    ; 3 uses
   %i.fd = icmp ult i32 %.sroa.0.034.i.i.i, 3
   br i1 %i.fd, label %.lr.ph.i24.i.i.i.epil.preheader, label %.lr.ph.i24.i.i.i.preheader.new
@@ -1092,14 +1092,15 @@ _RNvMsa_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_13RawTableInner23prepare_rehash_in_pl
   br label %._crit_edge
 
 .lr.ph.i:                                         ; preds = %bb.a
-  %i.e = lshr i64 %i.c, 4
+  %i.e = lshr i64 %i.c, 4                         ; 2 uses
   %i.f = and i64 %i.c, 15
   %.not.i.i.i = icmp ne i64 %i.f, 0
-  %i.g = zext i1 %.not.i.i.i to i64
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.e, %i.g  ; 4 uses
+  %i.g = zext i1 %.not.i.i.i to i64               ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.e, %i.g  ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val16) ]
+  %4 = add nuw nsw i64 %i.e, %i.g
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1
-  %i.h = icmp eq i64 %.sroa.05.0.i.i.i, 1
+  %i.h = icmp eq i64 %4, 1
   br i1 %i.h, label %.epil.preheader, label %.lr.ph.i.new
 
 .lr.ph.i.new:                                     ; preds = %.lr.ph.i

@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %bb.b
   %.08.i = phi i64 [ %i.h, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %i.i = sub i64 0, %.08.i
+  %i.i = sub nsw i64 0, %.08.i
   %i.j = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !215
@@ -608,7 +608,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %bb.b
   %.08.i = phi i64 [ %i.h, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %i.i = sub i64 0, %.08.i
+  %i.i = sub nsw i64 0, %.08.i
   %i.j = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !215
@@ -1011,7 +1011,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %bb.b
   %.08.i = phi i64 [ %i.h, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %i.i = sub i64 0, %.08.i
+  %i.i = sub nsw i64 0, %.08.i
   %i.j = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !215
@@ -1414,7 +1414,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %bb.b
   %.08.i = phi i64 [ %i.h, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %i.i = sub i64 0, %.08.i
+  %i.i = sub nsw i64 0, %.08.i
   %i.j = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !215
@@ -1817,7 +1817,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %bb.b
   %.08.i = phi i64 [ %i.h, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %i.i = sub i64 0, %.08.i
+  %i.i = sub nsw i64 0, %.08.i
   %i.j = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !215
@@ -2220,7 +2220,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %bb.b
   %.08.i = phi i64 [ %i.h, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %i.i = sub i64 0, %.08.i
+  %i.i = sub nsw i64 0, %.08.i
   %i.j = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !215
@@ -2623,7 +2623,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %bb.b
   %.08.i = phi i64 [ %i.h, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %i.i = sub i64 0, %.08.i
+  %i.i = sub nsw i64 0, %.08.i
   %i.j = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !215
@@ -3026,7 +3026,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %bb.b
   %.08.i = phi i64 [ %i.h, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %i.i = sub i64 0, %.08.i
+  %i.i = sub nsw i64 0, %.08.i
   %i.j = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !215
@@ -3429,7 +3429,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %bb.b
   %.08.i = phi i64 [ %i.h, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %i.i = sub i64 0, %.08.i
+  %i.i = sub nsw i64 0, %.08.i
   %i.j = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !215
@@ -3832,7 +3832,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %bb.b
   %.08.i = phi i64 [ %i.h, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %i.i = sub i64 0, %.08.i
+  %i.i = sub nsw i64 0, %.08.i
   %i.j = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !215
@@ -4235,7 +4235,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %bb.b
   %.08.i = phi i64 [ %i.h, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %i.i = sub i64 0, %.08.i
+  %i.i = sub nsw i64 0, %.08.i
   %i.j = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !215
@@ -4638,7 +4638,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %bb.b
   %.08.i = phi i64 [ %i.h, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %i.i = sub i64 0, %.08.i
+  %i.i = sub nsw i64 0, %.08.i
   %i.j = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !215
@@ -5041,7 +5041,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %bb.b
   %.08.i = phi i64 [ %i.h, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %i.i = sub i64 0, %.08.i
+  %i.i = sub nsw i64 0, %.08.i
   %i.j = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !215
@@ -5444,7 +5444,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %bb.b
   %.08.i = phi i64 [ %i.h, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %i.i = sub i64 0, %.08.i
+  %i.i = sub nsw i64 0, %.08.i
   %i.j = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !215
@@ -5847,7 +5847,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %bb.b
   %.08.i = phi i64 [ %i.h, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %i.i = sub i64 0, %.08.i
+  %i.i = sub nsw i64 0, %.08.i
   %i.j = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !215
@@ -6250,7 +6250,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %bb.b
   %.08.i = phi i64 [ %i.h, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %i.i = sub i64 0, %.08.i
+  %i.i = sub nsw i64 0, %.08.i
   %i.j = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !215
@@ -6653,7 +6653,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %bb.b
   %.08.i = phi i64 [ %i.h, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %i.i = sub i64 0, %.08.i
+  %i.i = sub nsw i64 0, %.08.i
   %i.j = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !215
@@ -7056,7 +7056,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %bb.b
   %.08.i = phi i64 [ %i.h, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %i.i = sub i64 0, %.08.i
+  %i.i = sub nsw i64 0, %.08.i
   %i.j = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !215
@@ -7459,7 +7459,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %bb.b
   %.08.i = phi i64 [ %i.h, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %i.i = sub i64 0, %.08.i
+  %i.i = sub nsw i64 0, %.08.i
   %i.j = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !215
@@ -7862,7 +7862,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %bb.b
   %.08.i = phi i64 [ %i.h, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %i.i = sub i64 0, %.08.i
+  %i.i = sub nsw i64 0, %.08.i
   %i.j = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !215
@@ -8265,7 +8265,7 @@ bb.b:                                             ; preds = %.lr.ph._crit_edge
 
 .split.us.i.i.i:                                  ; preds = %bb.b, %"_ZSt13__adjust_heapISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN11StorageBase9my_entityESt6vectorIS4_SaIS4_EEEEElS4_NS1_5__ops15_Iter_comp_iterIZN50StorageDeathTest_DISABLED_NonMovableComponent_Test8TestBodyEvE3$_0EEEvT_T0_SH_T1_T2_.exit.us.i.i.i"
   %.08.us.i.i.i = phi i64 [ %i.bf, %"_ZSt13__adjust_heapISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN11StorageBase9my_entityESt6vectorIS4_SaIS4_EEEEElS4_NS1_5__ops15_Iter_comp_iterIZN50StorageDeathTest_DISABLED_NonMovableComponent_Test8TestBodyEvE3$_0EEEvT_T0_SH_T1_T2_.exit.us.i.i.i" ], [ %i.m, %bb.b ] ; 6 uses
-  %i.y = sub i64 0, %.08.us.i.i.i                 ; 2 uses
+  %i.y = sub nsw i64 0, %.08.us.i.i.i             ; 2 uses
   %i.z = getelementptr inbounds [4 x i8], ptr %i.h, i64 %i.y
   %i.aa = getelementptr inbounds i8, ptr %i.z, i64 -4
   %i.ab = load i32, ptr %i.aa, align 4, !tbaa !215 ; 2 uses
@@ -8328,7 +8328,7 @@ bb.c:                                             ; preds = %.lr.ph.i.i.us.i.i.i
 
 .split.i.i.i:                                     ; preds = %"_ZSt13__adjust_heapISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN11StorageBase9my_entityESt6vectorIS4_SaIS4_EEEEElS4_NS1_5__ops15_Iter_comp_iterIZN50StorageDeathTest_DISABLED_NonMovableComponent_Test8TestBodyEvE3$_0EEEvT_T0_SH_T1_T2_.exit.i.i.i", %.split.preheader.i.i.i
   %.08.i.i.i = phi i64 [ %i.cr, %"_ZSt13__adjust_heapISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN11StorageBase9my_entityESt6vectorIS4_SaIS4_EEEEElS4_NS1_5__ops15_Iter_comp_iterIZN50StorageDeathTest_DISABLED_NonMovableComponent_Test8TestBodyEvE3$_0EEEvT_T0_SH_T1_T2_.exit.i.i.i" ], [ %i.m, %.split.preheader.i.i.i ] ; 8 uses
-  %i.bg = sub i64 0, %.08.i.i.i
+  %i.bg = sub nsw i64 0, %.08.i.i.i
   %i.bh = getelementptr inbounds [4 x i8], ptr %i.h, i64 %i.bg
   %i.bi = getelementptr inbounds i8, ptr %i.bh, i64 -4
   %i.bj = load i32, ptr %i.bi, align 4, !tbaa !215 ; 2 uses

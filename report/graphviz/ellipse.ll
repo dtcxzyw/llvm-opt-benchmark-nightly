@@ -104,8 +104,8 @@ bb.b:                                             ; preds = %bb.a
   unreachable
 
 bb.c:                                             ; preds = %gv_alloc.exit.i, %gv_alloc.exit.preheader.i
-  %.089104.i = phi i32 [ 1, %gv_alloc.exit.preheader.i ], [ %i.db, %gv_alloc.exit.i ] ; 3 uses
-  %7 = sitofp i32 %.089104.i to double
+  %.089104.i = phi i32 [ 1, %gv_alloc.exit.preheader.i ], [ %i.db, %gv_alloc.exit.i ] ; 4 uses
+  %7 = uitofp nneg i32 %.089104.i to double
   %i.bx = fdiv double %i.bl, %7                   ; 2 uses
   %i.by = fcmp ugt double %i.bx, f0x3FF921FB54442D18
   br i1 %i.by, label %gv_alloc.exit.i, label %.lr.ph.i
@@ -145,13 +145,13 @@ bb.c:                                             ; preds = %gv_alloc.exit.i, %g
 
 gv_alloc.exit.i:                                  ; preds = %.lr.ph.i, %bb.c
   %.2.i = phi i1 [ false, %bb.c ], [ %i.cx, %.lr.ph.i ]
-  %i.db = shl i32 %.089104.i, 1                   ; 5 uses
-  %8 = icmp sgt i32 %i.db, 1023
+  %i.db = shl nuw nsw i32 %.089104.i, 1           ; 3 uses
+  %8 = icmp samesign ugt i32 %.089104.i, 511
   %.not97.i = or i1 %8, %.2.i
   br i1 %.not97.i, label %bb.d, label %bb.c, !llvm.loop !9
 
 bb.d:                                             ; preds = %gv_alloc.exit.i
-  %9 = sitofp i32 %i.db to double
+  %9 = uitofp nneg i32 %i.db to double
   %i.dc = fdiv double %i.bl, %9                   ; 3 uses
   %i.dd = tail call double @cos(double noundef %i.e) #10 ; 2 uses
   %i.de = tail call double @sin(double noundef %i.e) #10 ; 2 uses
@@ -201,34 +201,30 @@ bb.d:                                             ; preds = %gv_alloc.exit.i
   %i.ej = fmul double %i.eh, 3.000000e+00
   %i.ek = call double @llvm.fmuladd.f64(double %i.ej, double %i.eh, double 4.000000e+00)
   %i.el = call double @sqrt(double noundef %i.ek) #10
-  %10 = icmp sgt i32 %i.db, 0
-  br i1 %10, label %.lr.ph111.i, label %genEllipticPath.exit
-
-.lr.ph111.i:                                      ; preds = %bb.d
-  %11 = fadd double %i.el, -1.000000e+00
-  %12 = fmul double %i.ei, %11
-  %13 = fdiv double %12, 3.000000e+00             ; 2 uses
-  %14 = fneg double %i.de
-  %15 = insertelement <2 x double> poison, double %14, i64 0
-  %16 = insertelement <2 x double> %15, double %i.dd, i64 1
-  %17 = fmul <2 x double> %i.dg, %16
-  %18 = fneg double %13
-  %19 = insertelement <2 x double> poison, double %18, i64 0
-  %20 = shufflevector <2 x double> %19, <2 x double> poison, <2 x i32> zeroinitializer
-  %21 = insertelement <2 x double> poison, double %13, i64 0
-  %22 = shufflevector <2 x double> %21, <2 x double> poison, <2 x i32> zeroinitializer
+  %10 = fadd double %i.el, -1.000000e+00
+  %11 = fmul double %i.ei, %10
+  %12 = fdiv double %11, 3.000000e+00             ; 2 uses
+  %13 = fneg double %i.de
+  %14 = insertelement <2 x double> poison, double %13, i64 0
+  %15 = insertelement <2 x double> %14, double %i.dd, i64 1
+  %16 = fmul <2 x double> %i.dg, %15
+  %17 = fneg double %12
+  %18 = insertelement <2 x double> poison, double %17, i64 0
+  %19 = shufflevector <2 x double> %18, <2 x double> poison, <2 x i32> zeroinitializer
+  %20 = insertelement <2 x double> poison, double %12, i64 0
+  %21 = shufflevector <2 x double> %20, <2 x double> poison, <2 x i32> zeroinitializer
   br label %bb.e
 
-bb.e:                                             ; preds = %bb.e, %.lr.ph111.i
-  %.188110.i = phi i32 [ 0, %.lr.ph111.i ], [ %i.fm, %bb.e ]
-  %.094105.i = phi double [ %i.e, %.lr.ph111.i ], [ %i.eo, %bb.e ]
-  %i.em = phi <2 x double> [ %17, %.lr.ph111.i ], [ %i.fc, %bb.e ]
-  %i.en = phi <2 x double> [ %i.dm, %.lr.ph111.i ], [ %i.ez, %bb.e ]
+bb.e:                                             ; preds = %bb.e, %bb.d
+  %.188110.i = phi i32 [ 0, %bb.d ], [ %i.fm, %bb.e ]
+  %.094105.i = phi double [ %i.e, %bb.d ], [ %i.eo, %bb.e ]
+  %i.em = phi <2 x double> [ %16, %bb.d ], [ %i.fc, %bb.e ]
+  %i.en = phi <2 x double> [ %i.dm, %bb.d ], [ %i.ez, %bb.e ]
   %i.eo = fadd double %i.dc, %.094105.i           ; 3 uses
   %i.ep = call double @cos(double noundef %i.eo) #10 ; 2 uses
   %i.eq = call double @sin(double noundef %i.eo) #10 ; 2 uses
   %i.er = fneg double %i.eq
-  %i.es = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %22, <2 x double> %i.em, <2 x double> %i.en)
+  %i.es = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %21, <2 x double> %i.em, <2 x double> %i.en)
   store <2 x double> %i.es, ptr %i.dn, align 8, !tbaa !16
   %i.et = call i64 @gv_list_append_slot_(ptr noundef nonnull %6, i64 noundef 16) #10
   %i.eu = load ptr, ptr %6, align 8, !tbaa !17
@@ -241,7 +237,7 @@ bb.e:                                             ; preds = %bb.e, %.lr.ph111.i
   %i.fa = insertelement <2 x double> poison, double %i.er, i64 0
   %i.fb = insertelement <2 x double> %i.fa, double %i.ep, i64 1
   %i.fc = fmul <2 x double> %i.dg, %i.fb          ; 2 uses
-  %i.fd = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %20, <2 x double> %i.fc, <2 x double> %i.ez)
+  %i.fd = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %19, <2 x double> %i.fc, <2 x double> %i.ez)
   store <2 x double> %i.fd, ptr %i.dn, align 8, !tbaa !16
   %i.fe = call i64 @gv_list_append_slot_(ptr noundef nonnull %6, i64 noundef 16) #10
   %i.ff = load ptr, ptr %6, align 8, !tbaa !17
@@ -259,7 +255,7 @@ bb.e:                                             ; preds = %bb.e, %.lr.ph111.i
   %exitcond.not.i = icmp eq i32 %i.fm, %i.db
   br i1 %exitcond.not.i, label %genEllipticPath.exit, label %bb.e, !llvm.loop !10
 
-genEllipticPath.exit:                             ; preds = %bb.e, %bb.d
+genEllipticPath.exit:                             ; preds = %bb.e
   %i.fn = load ptr, ptr %6, align 8, !tbaa !17
   %i.fo = call i64 @gv_list_get_(ptr noundef nonnull byval(%struct.list_t_) align 8 %6, i64 noundef 0) #10
   %i.fp = getelementptr inbounds nuw [16 x i8], ptr %i.fn, i64 %i.fo

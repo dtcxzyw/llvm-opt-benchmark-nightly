@@ -205,7 +205,7 @@ bb.j:                                             ; preds = %bb.j, %bb.i
   %i.ck = call zeroext i8 @cpu_ldb_mmu(ptr noundef %0, i64 noundef %i.cj, i32 noundef 0, i64 noundef %i.c) #26
   %i.cl = getelementptr inbounds i8, ptr %i.cf, i64 %.1161.i
   store i8 %i.ck, ptr %i.cl, align 1
-  %i.cm = add i64 %.1161.i, %i.cc                 ; 2 uses
+  %i.cm = add nsw i64 %.1161.i, %i.cc             ; 2 uses
   %i.cn = add i64 %.1.i, %i.cc                    ; 3 uses
   %.not185.i = icmp sgt i64 %i.cm, %i.ce
   br i1 %.not185.i, label %bb.k, label %bb.j, !llvm.loop !54
@@ -387,7 +387,7 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   %.val4 = load i8, ptr %i.fh, align 1
   %i.fi = getelementptr inbounds i8, ptr %i.ei, i64 %.3163.i
   store i8 %.val4, ptr %i.fi, align 1
-  %i.fj = add i64 %.3163.i, %i.do                 ; 2 uses
+  %i.fj = add nsw i64 %.3163.i, %i.do             ; 2 uses
   %i.fk = add i64 %.3.i, %i.do                    ; 2 uses
   %.not181.i = icmp sgt i64 %i.fj, %i.eg
   br i1 %.not181.i, label %.loopexit85, label %vec.epilog.scalar.ph, !llvm.loop !3089
@@ -537,7 +537,7 @@ vec.epilog.scalar.ph72:                           ; preds = %vec.epilog.scalar.p
   %.val = load i8, ptr %i.ho, align 1
   %i.hp = getelementptr inbounds i8, ptr %i.gp, i64 %.5165.i
   store i8 %.val, ptr %i.hp, align 1
-  %i.hq = add i64 %.5165.i, %i.do                 ; 2 uses
+  %i.hq = add nsw i64 %.5165.i, %i.do             ; 2 uses
   %i.hr = add i64 %.5.i, %i.do                    ; 2 uses
   %.not183.i = icmp sgt i64 %i.hq, %i.gn
   br i1 %.not183.i, label %.loopexit, label %vec.epilog.scalar.ph72, !llvm.loop !3092
@@ -723,7 +723,7 @@ bb.j:                                             ; preds = %bb.j, %bb.i
   %i.cj = call zeroext i16 @cpu_ldw_mmu(ptr noundef %0, i64 noundef %i.ci, i32 noundef 32, i64 noundef %i.b) #26
   %i.ck = getelementptr inbounds i8, ptr %i.ce, i64 %.1161.i
   store i16 %i.cj, ptr %i.ck, align 2
-  %i.cl = add i64 %.1161.i, %i.cb                 ; 2 uses
+  %i.cl = add nsw i64 %.1161.i, %i.cb             ; 2 uses
   %i.cm = add i64 %.1.i, %i.cb                    ; 3 uses
   %.not185.i = icmp sgt i64 %i.cl, %i.cd
   br i1 %.not185.i, label %bb.k, label %bb.j, !llvm.loop !54
@@ -818,7 +818,7 @@ bb.o:                                             ; preds = %bb.o, %bb.n
   %.val4 = load i16, ptr %i.eb, align 1
   %i.ec = getelementptr inbounds i8, ptr %i.ea, i64 %.3163.i
   store i16 %.val4, ptr %i.ec, align 2
-  %i.ed = add i64 %.3163.i, %i.dm                 ; 2 uses
+  %i.ed = add nsw i64 %.3163.i, %i.dm             ; 2 uses
   %i.ee = add i64 %.3.i, %i.dm                    ; 3 uses
   %.not181.i = icmp sgt i64 %i.ed, %i.dy
   br i1 %.not181.i, label %bb.p, label %bb.o, !llvm.loop !58
@@ -887,7 +887,7 @@ bb.v:                                             ; preds = %bb.v, %bb.u
   %.val = load i16, ptr %i.fj, align 1
   %i.fk = getelementptr inbounds i8, ptr %i.fi, i64 %.5165.i
   store i16 %.val, ptr %i.fk, align 2
-  %i.fl = add i64 %.5165.i, %i.dm                 ; 2 uses
+  %i.fl = add nsw i64 %.5165.i, %i.dm             ; 2 uses
   %i.fm = add i64 %.5.i, %i.dm                    ; 3 uses
   %.not183.i = icmp sgt i64 %i.fl, %i.fg
   br i1 %.not183.i, label %bb.w, label %bb.v, !llvm.loop !59
@@ -1072,7 +1072,7 @@ bb.j:                                             ; preds = %bb.j, %bb.i
   %i.cj = call zeroext i16 @cpu_ldw_mmu(ptr noundef %0, i64 noundef %i.ci, i32 noundef 544, i64 noundef %i.b) #26
   %i.ck = getelementptr inbounds i8, ptr %i.ce, i64 %.1161.i
   store i16 %i.cj, ptr %i.ck, align 2
-  %i.cl = add i64 %.1161.i, %i.cb                 ; 2 uses
+  %i.cl = add nsw i64 %.1161.i, %i.cb             ; 2 uses
   %i.cm = add i64 %.1.i, %i.cb                    ; 3 uses
   %.not185.i = icmp sgt i64 %i.cl, %i.cd
   br i1 %.not185.i, label %bb.k, label %bb.j, !llvm.loop !54
@@ -1168,7 +1168,7 @@ bb.o:                                             ; preds = %bb.o, %bb.n
   %i.ec = call i16 @llvm.bswap.i16(i16 %.val4)
   %i.ed = getelementptr inbounds i8, ptr %i.ea, i64 %.3163.i
   store i16 %i.ec, ptr %i.ed, align 2
-  %i.ee = add i64 %.3163.i, %i.dm                 ; 2 uses
+  %i.ee = add nsw i64 %.3163.i, %i.dm             ; 2 uses
   %i.ef = add i64 %.3.i, %i.dm                    ; 3 uses
   %.not181.i = icmp sgt i64 %i.ee, %i.dy
   br i1 %.not181.i, label %bb.p, label %bb.o, !llvm.loop !58
@@ -1238,7 +1238,7 @@ bb.v:                                             ; preds = %bb.v, %bb.u
   %i.fl = call i16 @llvm.bswap.i16(i16 %.val)
   %i.fm = getelementptr inbounds i8, ptr %i.fj, i64 %.5165.i
   store i16 %i.fl, ptr %i.fm, align 2
-  %i.fn = add i64 %.5165.i, %i.dm                 ; 2 uses
+  %i.fn = add nsw i64 %.5165.i, %i.dm             ; 2 uses
   %i.fo = add i64 %.5.i, %i.dm                    ; 3 uses
   %.not183.i = icmp sgt i64 %i.fn, %i.fh
   br i1 %.not183.i, label %bb.w, label %bb.v, !llvm.loop !59
@@ -1423,7 +1423,7 @@ bb.j:                                             ; preds = %bb.j, %bb.i
   %i.cj = call i32 @cpu_ldl_mmu(ptr noundef %0, i64 noundef %i.ci, i32 noundef 64, i64 noundef %i.b) #26
   %i.ck = getelementptr inbounds i8, ptr %i.ce, i64 %.1161.i
   store i32 %i.cj, ptr %i.ck, align 4
-  %i.cl = add i64 %.1161.i, %i.cb                 ; 2 uses
+  %i.cl = add nsw i64 %.1161.i, %i.cb             ; 2 uses
   %i.cm = add i64 %.1.i, %i.cb                    ; 3 uses
   %.not185.i = icmp sgt i64 %i.cl, %i.cd
   br i1 %.not185.i, label %bb.k, label %bb.j, !llvm.loop !54
@@ -1518,7 +1518,7 @@ bb.o:                                             ; preds = %bb.o, %bb.n
   %.val4 = load i32, ptr %i.eb, align 1
   %i.ec = getelementptr inbounds i8, ptr %i.ea, i64 %.3163.i
   store i32 %.val4, ptr %i.ec, align 4
-  %i.ed = add i64 %.3163.i, %i.dm                 ; 2 uses
+  %i.ed = add nsw i64 %.3163.i, %i.dm             ; 2 uses
   %i.ee = add i64 %.3.i, %i.dm                    ; 3 uses
   %.not181.i = icmp sgt i64 %i.ed, %i.dy
   br i1 %.not181.i, label %bb.p, label %bb.o, !llvm.loop !58
@@ -1587,7 +1587,7 @@ bb.v:                                             ; preds = %bb.v, %bb.u
   %.val = load i32, ptr %i.fj, align 1
   %i.fk = getelementptr inbounds i8, ptr %i.fi, i64 %.5165.i
   store i32 %.val, ptr %i.fk, align 4
-  %i.fl = add i64 %.5165.i, %i.dm                 ; 2 uses
+  %i.fl = add nsw i64 %.5165.i, %i.dm             ; 2 uses
   %i.fm = add i64 %.5.i, %i.dm                    ; 3 uses
   %.not183.i = icmp sgt i64 %i.fl, %i.fg
   br i1 %.not183.i, label %bb.w, label %bb.v, !llvm.loop !59
@@ -1772,7 +1772,7 @@ bb.j:                                             ; preds = %bb.j, %bb.i
   %i.cj = call i32 @cpu_ldl_mmu(ptr noundef %0, i64 noundef %i.ci, i32 noundef 576, i64 noundef %i.b) #26
   %i.ck = getelementptr inbounds i8, ptr %i.ce, i64 %.1161.i
   store i32 %i.cj, ptr %i.ck, align 4
-  %i.cl = add i64 %.1161.i, %i.cb                 ; 2 uses
+  %i.cl = add nsw i64 %.1161.i, %i.cb             ; 2 uses
   %i.cm = add i64 %.1.i, %i.cb                    ; 3 uses
   %.not185.i = icmp sgt i64 %i.cl, %i.cd
   br i1 %.not185.i, label %bb.k, label %bb.j, !llvm.loop !54
@@ -1868,7 +1868,7 @@ bb.o:                                             ; preds = %bb.o, %bb.n
   %i.ec = call i32 @llvm.bswap.i32(i32 %.val4)
   %i.ed = getelementptr inbounds i8, ptr %i.ea, i64 %.3163.i
   store i32 %i.ec, ptr %i.ed, align 4
-  %i.ee = add i64 %.3163.i, %i.dm                 ; 2 uses
+  %i.ee = add nsw i64 %.3163.i, %i.dm             ; 2 uses
   %i.ef = add i64 %.3.i, %i.dm                    ; 3 uses
   %.not181.i = icmp sgt i64 %i.ee, %i.dy
   br i1 %.not181.i, label %bb.p, label %bb.o, !llvm.loop !58
@@ -1938,7 +1938,7 @@ bb.v:                                             ; preds = %bb.v, %bb.u
   %i.fl = call i32 @llvm.bswap.i32(i32 %.val)
   %i.fm = getelementptr inbounds i8, ptr %i.fj, i64 %.5165.i
   store i32 %i.fl, ptr %i.fm, align 4
-  %i.fn = add i64 %.5165.i, %i.dm                 ; 2 uses
+  %i.fn = add nsw i64 %.5165.i, %i.dm             ; 2 uses
   %i.fo = add i64 %.5.i, %i.dm                    ; 3 uses
   %.not183.i = icmp sgt i64 %i.fn, %i.fh
   br i1 %.not183.i, label %bb.w, label %bb.v, !llvm.loop !59
@@ -2123,7 +2123,7 @@ bb.j:                                             ; preds = %bb.j, %bb.i
   %i.cj = call i64 @cpu_ldq_mmu(ptr noundef %0, i64 noundef %i.ci, i32 noundef 96, i64 noundef %i.b) #26
   %i.ck = getelementptr inbounds i8, ptr %i.ce, i64 %.1161.i
   store i64 %i.cj, ptr %i.ck, align 8
-  %i.cl = add i64 %.1161.i, %i.cb                 ; 2 uses
+  %i.cl = add nsw i64 %.1161.i, %i.cb             ; 2 uses
   %i.cm = add i64 %.1.i, %i.cb                    ; 3 uses
   %.not185.i = icmp sgt i64 %i.cl, %i.cd
   br i1 %.not185.i, label %bb.k, label %bb.j, !llvm.loop !54
@@ -2218,7 +2218,7 @@ bb.o:                                             ; preds = %bb.o, %bb.n
   %.val4 = load i64, ptr %i.eb, align 1
   %i.ec = getelementptr inbounds i8, ptr %i.ea, i64 %.3163.i
   store i64 %.val4, ptr %i.ec, align 8
-  %i.ed = add i64 %.3163.i, %i.dm                 ; 2 uses
+  %i.ed = add nsw i64 %.3163.i, %i.dm             ; 2 uses
   %i.ee = add i64 %.3.i, %i.dm                    ; 3 uses
   %.not181.i = icmp sgt i64 %i.ed, %i.dy
   br i1 %.not181.i, label %bb.p, label %bb.o, !llvm.loop !58
@@ -2287,7 +2287,7 @@ bb.v:                                             ; preds = %bb.v, %bb.u
   %.val = load i64, ptr %i.fj, align 1
   %i.fk = getelementptr inbounds i8, ptr %i.fi, i64 %.5165.i
   store i64 %.val, ptr %i.fk, align 8
-  %i.fl = add i64 %.5165.i, %i.dm                 ; 2 uses
+  %i.fl = add nsw i64 %.5165.i, %i.dm             ; 2 uses
   %i.fm = add i64 %.5.i, %i.dm                    ; 3 uses
   %.not183.i = icmp sgt i64 %i.fl, %i.fg
   br i1 %.not183.i, label %bb.w, label %bb.v, !llvm.loop !59
@@ -2472,7 +2472,7 @@ bb.j:                                             ; preds = %bb.j, %bb.i
   %i.cj = call i64 @cpu_ldq_mmu(ptr noundef %0, i64 noundef %i.ci, i32 noundef 608, i64 noundef %i.b) #26
   %i.ck = getelementptr inbounds i8, ptr %i.ce, i64 %.1161.i
   store i64 %i.cj, ptr %i.ck, align 8
-  %i.cl = add i64 %.1161.i, %i.cb                 ; 2 uses
+  %i.cl = add nsw i64 %.1161.i, %i.cb             ; 2 uses
   %i.cm = add i64 %.1.i, %i.cb                    ; 3 uses
   %.not185.i = icmp sgt i64 %i.cl, %i.cd
   br i1 %.not185.i, label %bb.k, label %bb.j, !llvm.loop !54
@@ -2568,7 +2568,7 @@ bb.o:                                             ; preds = %bb.o, %bb.n
   %i.ec = call i64 @llvm.bswap.i64(i64 %.val4)
   %i.ed = getelementptr inbounds i8, ptr %i.ea, i64 %.3163.i
   store i64 %i.ec, ptr %i.ed, align 8
-  %i.ee = add i64 %.3163.i, %i.dm                 ; 2 uses
+  %i.ee = add nsw i64 %.3163.i, %i.dm             ; 2 uses
   %i.ef = add i64 %.3.i, %i.dm                    ; 3 uses
   %.not181.i = icmp sgt i64 %i.ee, %i.dy
   br i1 %.not181.i, label %bb.p, label %bb.o, !llvm.loop !58
@@ -2638,7 +2638,7 @@ bb.v:                                             ; preds = %bb.v, %bb.u
   %i.fl = call i64 @llvm.bswap.i64(i64 %.val)
   %i.fm = getelementptr inbounds i8, ptr %i.fj, i64 %.5165.i
   store i64 %i.fl, ptr %i.fm, align 8
-  %i.fn = add i64 %.5165.i, %i.dm                 ; 2 uses
+  %i.fn = add nsw i64 %.5165.i, %i.dm             ; 2 uses
   %i.fo = add i64 %.5.i, %i.dm                    ; 3 uses
   %.not183.i = icmp sgt i64 %i.fn, %i.fh
   br i1 %.not183.i, label %bb.w, label %bb.v, !llvm.loop !59
@@ -2803,7 +2803,7 @@ bb.j:                                             ; preds = %bb.j, %bb.i
   %i.cc = ashr exact i64 %i.cb, 8
   %i.cd = and i64 %i.cc, %i.by
   call void @cpu_stb_mmu(ptr noundef %0, i64 noundef %i.cd, i8 noundef zeroext %i.ca, i32 noundef 0, i64 noundef %i.c) #26
-  %i.ce = add i64 %.1139.i, %i.bt                 ; 2 uses
+  %i.ce = add nsw i64 %.1139.i, %i.bt             ; 2 uses
   %i.cf = add i64 %.1.i, %i.bt                    ; 3 uses
   %.not162.i = icmp sgt i64 %i.ce, %i.bv
   br i1 %.not162.i, label %bb.k, label %bb.j, !llvm.loop !60
@@ -2940,7 +2940,7 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   %i.eg = getelementptr inbounds i8, ptr %i.dg, i64 %.3141.i
   %i.eh = load i8, ptr %i.eg, align 1
   store i8 %i.eh, ptr %i.ef, align 1
-  %i.ei = add i64 %.3141.i, %i.cv                 ; 2 uses
+  %i.ei = add nsw i64 %.3141.i, %i.cv             ; 2 uses
   %i.ej = add i64 %.3.i, %i.cv                    ; 2 uses
   %.not158.i = icmp sgt i64 %i.ei, %i.de
   br i1 %.not158.i, label %.loopexit77, label %vec.epilog.scalar.ph, !llvm.loop !3095
@@ -3090,7 +3090,7 @@ vec.epilog.scalar.ph64:                           ; preds = %vec.epilog.scalar.p
   %i.go = getelementptr inbounds i8, ptr %i.fo, i64 %.5143.i
   %i.gp = load i8, ptr %i.go, align 1
   store i8 %i.gp, ptr %i.gn, align 1
-  %i.gq = add i64 %.5143.i, %i.cv                 ; 2 uses
+  %i.gq = add nsw i64 %.5143.i, %i.cv             ; 2 uses
   %i.gr = add i64 %.5.i, %i.cv                    ; 2 uses
   %.not160.i = icmp sgt i64 %i.gq, %i.fm
   br i1 %.not160.i, label %.loopexit, label %vec.epilog.scalar.ph64, !llvm.loop !3098
@@ -3255,7 +3255,7 @@ bb.j:                                             ; preds = %bb.j, %bb.i
   %i.cb = ashr exact i64 %i.ca, 8
   %i.cc = and i64 %i.cb, %i.bx
   call void @cpu_stw_mmu(ptr noundef %0, i64 noundef %i.cc, i16 noundef zeroext %i.bz, i32 noundef 32, i64 noundef %i.b) #26
-  %i.cd = add i64 %.1139.i, %i.bs                 ; 2 uses
+  %i.cd = add nsw i64 %.1139.i, %i.bs             ; 2 uses
   %i.ce = add i64 %.1.i, %i.bs                    ; 3 uses
   %.not162.i = icmp sgt i64 %i.cd, %i.bu
   br i1 %.not162.i, label %bb.k, label %bb.j, !llvm.loop !60
@@ -3305,7 +3305,7 @@ bb.n:                                             ; preds = %bb.n, %bb.m
   %i.da = getelementptr inbounds i8, ptr %i.cy, i64 %.3141.i
   %i.db = load i16, ptr %i.da, align 2
   store i16 %i.db, ptr %i.cz, align 1
-  %i.dc = add i64 %.3141.i, %i.ct                 ; 2 uses
+  %i.dc = add nsw i64 %.3141.i, %i.ct             ; 2 uses
   %i.dd = add i64 %.3.i, %i.ct                    ; 3 uses
   %.not158.i = icmp sgt i64 %i.dc, %i.cw
   br i1 %.not158.i, label %bb.o, label %bb.n, !llvm.loop !64
@@ -3374,7 +3374,7 @@ bb.u:                                             ; preds = %bb.u, %bb.t
   %i.ej = getelementptr inbounds i8, ptr %i.eh, i64 %.5143.i
   %i.ek = load i16, ptr %i.ej, align 2
   store i16 %i.ek, ptr %i.ei, align 1
-  %i.el = add i64 %.5143.i, %i.ct                 ; 2 uses
+  %i.el = add nsw i64 %.5143.i, %i.ct             ; 2 uses
   %i.em = add i64 %.5.i, %i.ct                    ; 3 uses
   %.not160.i = icmp sgt i64 %i.el, %i.ef
   br i1 %.not160.i, label %bb.v, label %bb.u, !llvm.loop !65
@@ -3538,7 +3538,7 @@ bb.j:                                             ; preds = %bb.j, %bb.i
   %i.cb = ashr exact i64 %i.ca, 8
   %i.cc = and i64 %i.cb, %i.bx
   call void @cpu_stw_mmu(ptr noundef %0, i64 noundef %i.cc, i16 noundef zeroext %i.bz, i32 noundef 544, i64 noundef %i.b) #26
-  %i.cd = add i64 %.1139.i, %i.bs                 ; 2 uses
+  %i.cd = add nsw i64 %.1139.i, %i.bs             ; 2 uses
   %i.ce = add i64 %.1.i, %i.bs                    ; 3 uses
   %.not162.i = icmp sgt i64 %i.cd, %i.bu
   br i1 %.not162.i, label %bb.k, label %bb.j, !llvm.loop !60
@@ -3589,7 +3589,7 @@ bb.n:                                             ; preds = %bb.n, %bb.m
   %i.db = load i16, ptr %i.da, align 2
   %i.dc = call i16 @llvm.bswap.i16(i16 %i.db)
   store i16 %i.dc, ptr %i.cz, align 1
-  %i.dd = add i64 %.3141.i, %i.ct                 ; 2 uses
+  %i.dd = add nsw i64 %.3141.i, %i.ct             ; 2 uses
   %i.de = add i64 %.3.i, %i.ct                    ; 3 uses
   %.not158.i = icmp sgt i64 %i.dd, %i.cw
   br i1 %.not158.i, label %bb.o, label %bb.n, !llvm.loop !64
@@ -3659,7 +3659,7 @@ bb.u:                                             ; preds = %bb.u, %bb.t
   %i.el = load i16, ptr %i.ek, align 2
   %i.em = call i16 @llvm.bswap.i16(i16 %i.el)
   store i16 %i.em, ptr %i.ej, align 1
-  %i.en = add i64 %.5143.i, %i.ct                 ; 2 uses
+  %i.en = add nsw i64 %.5143.i, %i.ct             ; 2 uses
   %i.eo = add i64 %.5.i, %i.ct                    ; 3 uses
   %.not160.i = icmp sgt i64 %i.en, %i.eg
   br i1 %.not160.i, label %bb.v, label %bb.u, !llvm.loop !65
@@ -3823,7 +3823,7 @@ bb.j:                                             ; preds = %bb.j, %bb.i
   %i.cb = ashr exact i64 %i.ca, 8
   %i.cc = and i64 %i.cb, %i.bx
   call void @cpu_stl_mmu(ptr noundef %0, i64 noundef %i.cc, i32 noundef %i.bz, i32 noundef 64, i64 noundef %i.b) #26
-  %i.cd = add i64 %.1139.i, %i.bs                 ; 2 uses
+  %i.cd = add nsw i64 %.1139.i, %i.bs             ; 2 uses
   %i.ce = add i64 %.1.i, %i.bs                    ; 3 uses
   %.not162.i = icmp sgt i64 %i.cd, %i.bu
   br i1 %.not162.i, label %bb.k, label %bb.j, !llvm.loop !60
@@ -3873,7 +3873,7 @@ bb.n:                                             ; preds = %bb.n, %bb.m
   %i.da = getelementptr inbounds i8, ptr %i.cy, i64 %.3141.i
   %i.db = load i32, ptr %i.da, align 4
   store i32 %i.db, ptr %i.cz, align 1
-  %i.dc = add i64 %.3141.i, %i.ct                 ; 2 uses
+  %i.dc = add nsw i64 %.3141.i, %i.ct             ; 2 uses
   %i.dd = add i64 %.3.i, %i.ct                    ; 3 uses
   %.not158.i = icmp sgt i64 %i.dc, %i.cw
   br i1 %.not158.i, label %bb.o, label %bb.n, !llvm.loop !64
@@ -3942,7 +3942,7 @@ bb.u:                                             ; preds = %bb.u, %bb.t
   %i.ej = getelementptr inbounds i8, ptr %i.eh, i64 %.5143.i
   %i.ek = load i32, ptr %i.ej, align 4
   store i32 %i.ek, ptr %i.ei, align 1
-  %i.el = add i64 %.5143.i, %i.ct                 ; 2 uses
+  %i.el = add nsw i64 %.5143.i, %i.ct             ; 2 uses
   %i.em = add i64 %.5.i, %i.ct                    ; 3 uses
   %.not160.i = icmp sgt i64 %i.el, %i.ef
   br i1 %.not160.i, label %bb.v, label %bb.u, !llvm.loop !65
@@ -4106,7 +4106,7 @@ bb.j:                                             ; preds = %bb.j, %bb.i
   %i.cb = ashr exact i64 %i.ca, 8
   %i.cc = and i64 %i.cb, %i.bx
   call void @cpu_stl_mmu(ptr noundef %0, i64 noundef %i.cc, i32 noundef %i.bz, i32 noundef 576, i64 noundef %i.b) #26
-  %i.cd = add i64 %.1139.i, %i.bs                 ; 2 uses
+  %i.cd = add nsw i64 %.1139.i, %i.bs             ; 2 uses
   %i.ce = add i64 %.1.i, %i.bs                    ; 3 uses
   %.not162.i = icmp sgt i64 %i.cd, %i.bu
   br i1 %.not162.i, label %bb.k, label %bb.j, !llvm.loop !60
@@ -4157,7 +4157,7 @@ bb.n:                                             ; preds = %bb.n, %bb.m
   %i.db = load i32, ptr %i.da, align 4
   %i.dc = call i32 @llvm.bswap.i32(i32 %i.db)
   store i32 %i.dc, ptr %i.cz, align 1
-  %i.dd = add i64 %.3141.i, %i.ct                 ; 2 uses
+  %i.dd = add nsw i64 %.3141.i, %i.ct             ; 2 uses
   %i.de = add i64 %.3.i, %i.ct                    ; 3 uses
   %.not158.i = icmp sgt i64 %i.dd, %i.cw
   br i1 %.not158.i, label %bb.o, label %bb.n, !llvm.loop !64
@@ -4227,7 +4227,7 @@ bb.u:                                             ; preds = %bb.u, %bb.t
   %i.el = load i32, ptr %i.ek, align 4
   %i.em = call i32 @llvm.bswap.i32(i32 %i.el)
   store i32 %i.em, ptr %i.ej, align 1
-  %i.en = add i64 %.5143.i, %i.ct                 ; 2 uses
+  %i.en = add nsw i64 %.5143.i, %i.ct             ; 2 uses
   %i.eo = add i64 %.5.i, %i.ct                    ; 3 uses
   %.not160.i = icmp sgt i64 %i.en, %i.eg
   br i1 %.not160.i, label %bb.v, label %bb.u, !llvm.loop !65
@@ -4391,7 +4391,7 @@ bb.j:                                             ; preds = %bb.j, %bb.i
   %i.cb = ashr exact i64 %i.ca, 8
   %i.cc = and i64 %i.cb, %i.bx
   call void @cpu_stq_mmu(ptr noundef %0, i64 noundef %i.cc, i64 noundef %i.bz, i32 noundef 96, i64 noundef %i.b) #26
-  %i.cd = add i64 %.1139.i, %i.bs                 ; 2 uses
+  %i.cd = add nsw i64 %.1139.i, %i.bs             ; 2 uses
   %i.ce = add i64 %.1.i, %i.bs                    ; 3 uses
   %.not162.i = icmp sgt i64 %i.cd, %i.bu
   br i1 %.not162.i, label %bb.k, label %bb.j, !llvm.loop !60
@@ -4441,7 +4441,7 @@ bb.n:                                             ; preds = %bb.n, %bb.m
   %i.da = getelementptr inbounds i8, ptr %i.cy, i64 %.3141.i
   %i.db = load i64, ptr %i.da, align 8
   store i64 %i.db, ptr %i.cz, align 1
-  %i.dc = add i64 %.3141.i, %i.ct                 ; 2 uses
+  %i.dc = add nsw i64 %.3141.i, %i.ct             ; 2 uses
   %i.dd = add i64 %.3.i, %i.ct                    ; 3 uses
   %.not158.i = icmp sgt i64 %i.dc, %i.cw
   br i1 %.not158.i, label %bb.o, label %bb.n, !llvm.loop !64
@@ -4510,7 +4510,7 @@ bb.u:                                             ; preds = %bb.u, %bb.t
   %i.ej = getelementptr inbounds i8, ptr %i.eh, i64 %.5143.i
   %i.ek = load i64, ptr %i.ej, align 8
   store i64 %i.ek, ptr %i.ei, align 1
-  %i.el = add i64 %.5143.i, %i.ct                 ; 2 uses
+  %i.el = add nsw i64 %.5143.i, %i.ct             ; 2 uses
   %i.em = add i64 %.5.i, %i.ct                    ; 3 uses
   %.not160.i = icmp sgt i64 %i.el, %i.ef
   br i1 %.not160.i, label %bb.v, label %bb.u, !llvm.loop !65
@@ -4674,7 +4674,7 @@ bb.j:                                             ; preds = %bb.j, %bb.i
   %i.cb = ashr exact i64 %i.ca, 8
   %i.cc = and i64 %i.cb, %i.bx
   call void @cpu_stq_mmu(ptr noundef %0, i64 noundef %i.cc, i64 noundef %i.bz, i32 noundef 608, i64 noundef %i.b) #26
-  %i.cd = add i64 %.1139.i, %i.bs                 ; 2 uses
+  %i.cd = add nsw i64 %.1139.i, %i.bs             ; 2 uses
   %i.ce = add i64 %.1.i, %i.bs                    ; 3 uses
   %.not162.i = icmp sgt i64 %i.cd, %i.bu
   br i1 %.not162.i, label %bb.k, label %bb.j, !llvm.loop !60
@@ -4725,7 +4725,7 @@ bb.n:                                             ; preds = %bb.n, %bb.m
   %i.db = load i64, ptr %i.da, align 8
   %i.dc = call i64 @llvm.bswap.i64(i64 %i.db)
   store i64 %i.dc, ptr %i.cz, align 1
-  %i.dd = add i64 %.3141.i, %i.ct                 ; 2 uses
+  %i.dd = add nsw i64 %.3141.i, %i.ct             ; 2 uses
   %i.de = add i64 %.3.i, %i.ct                    ; 3 uses
   %.not158.i = icmp sgt i64 %i.dd, %i.cw
   br i1 %.not158.i, label %bb.o, label %bb.n, !llvm.loop !64
@@ -4795,7 +4795,7 @@ bb.u:                                             ; preds = %bb.u, %bb.t
   %i.el = load i64, ptr %i.ek, align 8
   %i.em = call i64 @llvm.bswap.i64(i64 %i.el)
   store i64 %i.em, ptr %i.ej, align 1
-  %i.en = add i64 %.5143.i, %i.ct                 ; 2 uses
+  %i.en = add nsw i64 %.5143.i, %i.ct             ; 2 uses
   %i.eo = add i64 %.5.i, %i.ct                    ; 3 uses
   %.not160.i = icmp sgt i64 %i.en, %i.eg
   br i1 %.not160.i, label %bb.v, label %bb.u, !llvm.loop !65
