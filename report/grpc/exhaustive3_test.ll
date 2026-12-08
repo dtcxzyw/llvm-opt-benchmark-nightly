@@ -202,7 +202,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit41: ; preds = %bb.
   br label %bb.al
 
 .preheader74:                                     ; preds = %.preheader76, %bb.t
-  %.01891 = phi i32 [ 512, %.preheader76 ], [ %i.cn, %bb.t ] ; 2 uses
+  %.01891 = phi i32 [ 512, %.preheader76 ], [ %i.cn, %bb.t ] ; 3 uses
   br label %bb.u
 
 .preheader:                                       ; preds = %bb.t
@@ -211,8 +211,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit41: ; preds = %bb.
   br label %bb.ae
 
 bb.t:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit52
-  %i.cn = shl i32 %.01891, 1                      ; 2 uses
-  %i.co = icmp slt i32 %i.cn, 1114111
+  %i.cn = shl nsw i32 %.01891, 1
+  %i.co = icmp slt i32 %.01891, 557056
   br i1 %i.co, label %.preheader74, label %.preheader, !llvm.loop !37
 
 bb.u:                                             ; preds = %.preheader74, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit52

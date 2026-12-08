@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.d, %bb.b
   %i.h = lshr i64 %store_forwarded12, 30
   %i.i = xor i64 %i.h, %store_forwarded12
   %i.j = mul nuw nsw i64 %i.i, 1812433253
-  %i.k = add nuw i64 %i.j, %.011.i.i              ; 2 uses
+  %i.k = add nuw nsw i64 %i.j, %.011.i.i          ; 2 uses
   %i.l = and i64 %i.k, 4294967295                 ; 2 uses
   store i64 %i.l, ptr %i.g, align 8, !tbaa !113
   %i.m = add nuw nsw i64 %.011.i.i, 1             ; 3 uses
@@ -239,7 +239,7 @@ bb.f:                                             ; preds = %bb.g, %bb.e
   %i.y = lshr i64 %store_forwarded, 30
   %i.z = xor i64 %i.y, %store_forwarded
   %i.aa = mul nuw nsw i64 %i.z, 1812433253
-  %i.ab = add nuw i64 %i.aa, %.011.i.i8           ; 2 uses
+  %i.ab = add nuw nsw i64 %i.aa, %.011.i.i8       ; 2 uses
   %i.ac = and i64 %i.ab, 4294967295               ; 2 uses
   store i64 %i.ac, ptr %i.x, align 8, !tbaa !113
   %i.ad = add nuw nsw i64 %.011.i.i8, 1           ; 3 uses
@@ -642,7 +642,7 @@ bb.d:                                             ; preds = %bb.e, %bb.c
   %i.n = lshr i64 %store_forwarded, 30
   %i.o = xor i64 %i.n, %store_forwarded
   %i.p = mul nuw nsw i64 %i.o, 1812433253
-  %i.q = add nuw i64 %i.p, %.011.i.i              ; 2 uses
+  %i.q = add nuw nsw i64 %i.p, %.011.i.i          ; 2 uses
   %i.r = and i64 %i.q, 4294967295                 ; 2 uses
   store i64 %i.r, ptr %i.m, align 8, !tbaa !113
   %i.s = add nuw nsw i64 %.011.i.i, 1             ; 3 uses
@@ -706,7 +706,7 @@ bb.b:                                             ; preds = %bb.c, %bb.a
   %i.m = lshr i64 %store_forwarded, 30
   %i.n = xor i64 %i.m, %store_forwarded
   %i.o = mul nuw nsw i64 %i.n, 1812433253
-  %i.p = add nuw i64 %i.o, %.011.i.i              ; 2 uses
+  %i.p = add nuw nsw i64 %i.o, %.011.i.i          ; 2 uses
   %i.q = and i64 %i.p, 4294967295                 ; 2 uses
   store i64 %i.q, ptr %i.l, align 8, !tbaa !113
   %i.r = add nuw nsw i64 %.011.i.i, 1             ; 3 uses
@@ -761,7 +761,7 @@ bb.b:                                             ; preds = %bb.c, %bb.a
   %i.k = lshr i64 %store_forwarded, 30
   %i.l = xor i64 %i.k, %store_forwarded
   %i.m = mul nuw nsw i64 %i.l, 1812433253
-  %i.n = add nuw i64 %i.m, %.011.i.i              ; 2 uses
+  %i.n = add nuw nsw i64 %i.m, %.011.i.i          ; 2 uses
   %i.o = and i64 %i.n, 4294967295                 ; 2 uses
   store i64 %i.o, ptr %i.j, align 8, !tbaa !113
   %i.p = add nuw nsw i64 %.011.i.i, 1             ; 3 uses
@@ -1164,7 +1164,7 @@ bb.b:                                             ; preds = %bb.c, %bb.a
   %i.l = lshr i64 %store_forwarded, 30
   %i.m = xor i64 %i.l, %store_forwarded
   %i.n = mul nuw nsw i64 %i.m, 1812433253
-  %i.o = add nuw i64 %i.n, %.011.i.i              ; 2 uses
+  %i.o = add nuw nsw i64 %i.n, %.011.i.i          ; 2 uses
   %i.p = and i64 %i.o, 4294967295                 ; 2 uses
   store i64 %i.p, ptr %i.k, align 8, !tbaa !113
   %i.q = add nuw nsw i64 %.011.i.i, 1             ; 3 uses
@@ -1567,7 +1567,7 @@ bb.b:                                             ; preds = %bb.c, %bb.a
   %i.j = lshr i64 %store_forwarded, 30
   %i.k = xor i64 %i.j, %store_forwarded
   %i.l = mul nuw nsw i64 %i.k, 1812433253
-  %i.m = add nuw i64 %i.l, %.011.i                ; 2 uses
+  %i.m = add nuw nsw i64 %i.l, %.011.i            ; 2 uses
   %i.n = and i64 %i.m, 4294967295                 ; 2 uses
   store i64 %i.n, ptr %i.i, align 8, !tbaa !113
   %i.o = add nuw nsw i64 %.011.i, 1               ; 3 uses
@@ -1970,7 +1970,7 @@ bb.b:                                             ; preds = %bb.c, %bb.a
   %i.j = lshr i64 %store_forwarded, 30
   %i.k = xor i64 %i.j, %store_forwarded
   %i.l = mul nuw nsw i64 %i.k, 1812433253
-  %i.m = add nuw i64 %i.l, %.011.i                ; 2 uses
+  %i.m = add nuw nsw i64 %i.l, %.011.i            ; 2 uses
   %i.n = and i64 %i.m, 4294967295                 ; 2 uses
   store i64 %i.n, ptr %i.i, align 8, !tbaa !113
   %i.o = add nuw nsw i64 %.011.i, 1               ; 3 uses
@@ -2038,7 +2038,7 @@ bb.d:                                             ; preds = %bb.e, %bb.c
   %i.v = lshr i64 %store_forwarded, 30
   %i.w = xor i64 %i.v, %store_forwarded
   %i.x = mul nuw nsw i64 %i.w, 1812433253
-  %i.y = add nuw i64 %i.x, %.011.i.i.i            ; 2 uses
+  %i.y = add nuw nsw i64 %i.x, %.011.i.i.i        ; 2 uses
   %i.z = and i64 %i.y, 4294967295                 ; 2 uses
   store i64 %i.z, ptr %i.u, align 8, !tbaa !113
   %i.aa = add nuw nsw i64 %.011.i.i.i, 1          ; 3 uses
@@ -2238,7 +2238,7 @@ bb.b:                                             ; preds = %bb.c, %bb.a
   %i.n = lshr i64 %store_forwarded, 30
   %i.o = xor i64 %i.n, %store_forwarded
   %i.p = mul nuw nsw i64 %i.o, 1812433253
-  %i.q = add nuw i64 %i.p, %.011.i                ; 2 uses
+  %i.q = add nuw nsw i64 %i.p, %.011.i            ; 2 uses
   %i.r = and i64 %i.q, 4294967295                 ; 2 uses
   store i64 %i.r, ptr %i.m, align 8, !tbaa !113
   %i.s = add nuw nsw i64 %.011.i, 1               ; 3 uses
@@ -2299,7 +2299,7 @@ bb.b:                                             ; preds = %bb.c, %bb.a
   %i.u = lshr i64 %store_forwarded, 30
   %i.v = xor i64 %i.u, %store_forwarded
   %i.w = mul nuw nsw i64 %i.v, 1812433253
-  %i.x = add nuw i64 %i.w, %.011.i.i.i            ; 2 uses
+  %i.x = add nuw nsw i64 %i.w, %.011.i.i.i        ; 2 uses
   %i.y = and i64 %i.x, 4294967295                 ; 2 uses
   store i64 %i.y, ptr %i.t, align 8, !tbaa !113
   %i.z = add nuw nsw i64 %.011.i.i.i, 1           ; 3 uses
@@ -2702,7 +2702,7 @@ bb.b:                                             ; preds = %bb.c, %bb.a
   %i.m = lshr i64 %store_forwarded, 30
   %i.n = xor i64 %i.m, %store_forwarded
   %i.o = mul nuw nsw i64 %i.n, 1812433253
-  %i.p = add nuw i64 %i.o, %.011.i                ; 2 uses
+  %i.p = add nuw nsw i64 %i.o, %.011.i            ; 2 uses
   %i.q = and i64 %i.p, 4294967295                 ; 2 uses
   store i64 %i.q, ptr %i.l, align 8, !tbaa !113
   %i.r = add nuw nsw i64 %.011.i, 1               ; 3 uses
@@ -2757,7 +2757,7 @@ bb.b:                                             ; preds = %bb.c, %bb.a
   %i.p = lshr i64 %store_forwarded, 30
   %i.q = xor i64 %i.p, %store_forwarded
   %i.r = mul nuw nsw i64 %i.q, 1812433253
-  %i.s = add nuw i64 %i.r, %.011.i.i.i            ; 2 uses
+  %i.s = add nuw nsw i64 %i.r, %.011.i.i.i        ; 2 uses
   %i.t = and i64 %i.s, 4294967295                 ; 2 uses
   store i64 %i.t, ptr %i.o, align 8, !tbaa !113
   %i.u = add nuw nsw i64 %.011.i.i.i, 1           ; 3 uses
@@ -3160,7 +3160,7 @@ bb.b:                                             ; preds = %bb.c, %bb.a
   %i.u = lshr i64 %store_forwarded, 30
   %i.v = xor i64 %i.u, %store_forwarded
   %i.w = mul nuw nsw i64 %i.v, 1812433253
-  %i.x = add nuw i64 %i.w, %.011.i                ; 2 uses
+  %i.x = add nuw nsw i64 %i.w, %.011.i            ; 2 uses
   %i.y = and i64 %i.x, 4294967295                 ; 2 uses
   store i64 %i.y, ptr %i.t, align 8, !tbaa !113
   %i.z = add nuw nsw i64 %.011.i, 1               ; 3 uses
@@ -3219,7 +3219,7 @@ bb.b:                                             ; preds = %bb.c, %bb.a
   %i.s = lshr i64 %store_forwarded, 30
   %i.t = xor i64 %i.s, %store_forwarded
   %i.u = mul nuw nsw i64 %i.t, 1812433253
-  %i.v = add nuw i64 %i.u, %.011.i.i.i            ; 2 uses
+  %i.v = add nuw nsw i64 %i.u, %.011.i.i.i        ; 2 uses
   %i.w = and i64 %i.v, 4294967295                 ; 2 uses
   store i64 %i.w, ptr %i.r, align 8, !tbaa !113
   %i.x = add nuw nsw i64 %.011.i.i.i, 1           ; 3 uses

@@ -204,7 +204,7 @@ _ZNK2v88internal15TransitionArray21number_of_transitionsEv.exit.i.i: ; preds = %
 
 .lr.ph.i.i:                                       ; preds = %bb.bd, %.lr.ph.preheader.i.i
   %indvars.iv.i.i = phi i64 [ %i.nd, %.lr.ph.preheader.i.i ], [ %indvars.iv.next.i.i, %bb.bd ] ; 5 uses
-  %.idx.i.i = shl i64 %indvars.iv.i.i, 4
+  %.idx.i.i = shl nsw i64 %indvars.iv.i.i, 4
   %i.ne = getelementptr i8, ptr %i.kr, i64 %.idx.i.i ; 2 uses
   %i.nf = getelementptr i8, ptr %i.ne, i64 40
   %i.ng = load atomic volatile i64, ptr %i.nf monotonic, align 8
@@ -607,7 +607,7 @@ _ZNK2v88internal15TransitionArray21number_of_transitionsEv.exit.i.i199: ; preds 
 
 .lr.ph.i.i205:                                    ; preds = %bb.cq, %.lr.ph.preheader.i.i204
   %indvars.iv.i.i206 = phi i64 [ %i.wt, %.lr.ph.preheader.i.i204 ], [ %indvars.iv.next.i.i211, %bb.cq ] ; 6 uses
-  %.idx.i.i207 = shl i64 %indvars.iv.i.i206, 4
+  %.idx.i.i207 = shl nsw i64 %indvars.iv.i.i206, 4
   %i.wu = getelementptr i8, ptr %i.sq, i64 %.idx.i.i207 ; 2 uses
   %i.wv = getelementptr i8, ptr %i.wu, i64 40
   %i.ww = load atomic volatile i64, ptr %i.wv monotonic, align 8
@@ -1010,7 +1010,7 @@ _ZNK2v88internal15TransitionArray21number_of_transitionsEv.exit.i: ; preds = %bb
 
 .lr.ph.i:                                         ; preds = %bb.h, %.lr.ph.preheader.i
   %indvars.iv.i = phi i64 [ %i.t, %.lr.ph.preheader.i ], [ %indvars.iv.next.i, %bb.h ] ; 6 uses
-  %.idx.i = shl i64 %indvars.iv.i, 4
+  %.idx.i = shl nsw i64 %indvars.iv.i, 4
   %i.u = getelementptr i8, ptr %0, i64 %.idx.i    ; 2 uses
   %i.v = getelementptr i8, ptr %i.u, i64 40
   %i.w = load atomic volatile i64, ptr %i.v monotonic, align 8
@@ -1318,7 +1318,7 @@ _ZNK2v88internal15TransitionArray21number_of_transitionsEv.exit.i5: ; preds = %b
 
 .lr.ph.i:                                         ; preds = %bb.j, %.lr.ph.preheader.i
   %indvars.iv.i = phi i64 [ %i.ar, %.lr.ph.preheader.i ], [ %indvars.iv.next.i, %bb.j ] ; 2 uses
-  %.idx.i = shl i64 %indvars.iv.i, 4
+  %.idx.i = shl nsw i64 %indvars.iv.i, 4
   %i.as = getelementptr i8, ptr %0, i64 %.idx.i   ; 2 uses
   %i.at = getelementptr i8, ptr %i.as, i64 40
   %i.au = load atomic volatile i64, ptr %i.at monotonic, align 8

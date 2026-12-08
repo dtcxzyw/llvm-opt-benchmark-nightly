@@ -205,7 +205,7 @@ fcol.exit56.us.us:                                ; preds = %fcol.exit56.us.us.p
   %indvars.iv66 = phi i64 [ %indvars.iv.next67, %._crit_edge.split ], [ %i.am, %.preheader57.preheader ] ; 3 uses
   %i.da = mul nsw i64 %indvars.iv66, %i.ai
   %i.db = getelementptr [4 x i8], ptr %0, i64 %i.da ; 3 uses
-  %i.dc = trunc nuw nsw i64 %indvars.iv66 to i32
+  %i.dc = trunc nuw i64 %indvars.iv66 to i32
   %i.dd = shl nuw i32 %i.dc, 1
   %i.de = and i32 %i.dd, 14                       ; 3 uses
   br i1 %lcmp.mod.not.not, label %fcol.exit56.prol, label %fcol.exit56.prol.loopexit

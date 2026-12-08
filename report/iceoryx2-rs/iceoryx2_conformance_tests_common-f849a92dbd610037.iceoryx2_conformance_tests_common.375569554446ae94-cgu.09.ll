@@ -205,7 +205,7 @@ bb.k:                                             ; preds = %bb.g
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ad)
   %i.ek = icmp ult i64 %i.eg, 6477087104532849
   call void @llvm.assume(i1 %i.ek)
-  %i.el = add nuw i64 %i.eg, %.sroa.7157.0172     ; 2 uses
+  %i.el = add nuw nsw i64 %i.eg, %.sroa.7157.0172 ; 2 uses
   store i64 %i.el, ptr %i.ad, align 8
   store ptr %i.ad, ptr %i.ae, align 8
   %i.em = icmp eq i64 %i.ej, %i.el
@@ -479,7 +479,7 @@ _RNvMsG_NtCsbqH9stoieM8_5alloc3vecINtB5_3VecINtNtCsg6ZEkMtNi4J_8iceoryx27waitset
   %i.gs = load i64, ptr %i.ci, align 8, !noundef !5 ; 3 uses
   %i.gt = icmp ult i64 %i.gs, 6477087104532849
   call void @llvm.assume(i1 %i.gt)
-  %i.gu = add nuw i64 %i.ei, %i.gs                ; 2 uses
+  %i.gu = add nuw nsw i64 %i.ei, %i.gs            ; 2 uses
   store i64 %i.gu, ptr %i.u, align 8
   store ptr %i.u, ptr %i.v, align 8
   %i.gv = icmp eq i64 %i.gr, %i.gu
@@ -882,7 +882,7 @@ bb.l:                                             ; preds = %bb.h
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ad)
   %i.em = icmp ult i64 %i.ei, 8119165525400331
   call void @llvm.assume(i1 %i.em)
-  %i.en = add nuw i64 %i.ei, %.sroa.7157.0172     ; 2 uses
+  %i.en = add nuw nsw i64 %i.ei, %.sroa.7157.0172 ; 2 uses
   store i64 %i.en, ptr %i.ad, align 8
   store ptr %i.ad, ptr %i.ae, align 8
   %i.eo = icmp eq i64 %i.el, %i.en
@@ -1156,7 +1156,7 @@ _RNvMsG_NtCsbqH9stoieM8_5alloc3vecINtB5_3VecINtNtCsg6ZEkMtNi4J_8iceoryx27waitset
   %i.gu = load i64, ptr %i.ci, align 8, !noundef !5 ; 3 uses
   %i.gv = icmp ult i64 %i.gu, 8119165525400331
   call void @llvm.assume(i1 %i.gv)
-  %i.gw = add nuw i64 %i.ek, %i.gu                ; 2 uses
+  %i.gw = add nuw nsw i64 %i.ek, %i.gu            ; 2 uses
   store i64 %i.gw, ptr %i.u, align 8
   store ptr %i.u, ptr %i.v, align 8
   %i.gx = icmp eq i64 %i.gt, %i.gw
@@ -1559,7 +1559,7 @@ bb.k:                                             ; preds = %bb.g
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ad)
   %i.el = icmp ult i64 %i.eh, 6477087104532849
   call void @llvm.assume(i1 %i.el)
-  %i.em = add nuw i64 %i.eh, %.sroa.7157.0172     ; 2 uses
+  %i.em = add nuw nsw i64 %i.eh, %.sroa.7157.0172 ; 2 uses
   store i64 %i.em, ptr %i.ad, align 8
   store ptr %i.ad, ptr %i.ae, align 8
   %i.en = icmp eq i64 %i.ek, %i.em
@@ -1828,7 +1828,7 @@ _RNvMsG_NtCsbqH9stoieM8_5alloc3vecINtB5_3VecINtNtCsg6ZEkMtNi4J_8iceoryx27waitset
   %i.gs = load i64, ptr %i.ci, align 8, !noundef !5 ; 3 uses
   %i.gt = icmp ult i64 %i.gs, 6477087104532849
   call void @llvm.assume(i1 %i.gt)
-  %i.gu = add nuw i64 %i.ej, %i.gs                ; 2 uses
+  %i.gu = add nuw nsw i64 %i.ej, %i.gs            ; 2 uses
   store i64 %i.gu, ptr %i.u, align 8
   store ptr %i.u, ptr %i.v, align 8
   %i.gv = icmp eq i64 %i.gr, %i.gu

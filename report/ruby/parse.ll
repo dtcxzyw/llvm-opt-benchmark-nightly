@@ -205,12 +205,12 @@ bb.b:                                             ; preds = %bb.a
   %.val.val.i = load i16, ptr %.0.val1, align 2, !tbaa !1048
   %i.c = sext i16 %.val.val.i to i64
   %i.d = getelementptr [2 x i8], ptr @yypact, i64 %i.c
-  %i.e = load i16, ptr %i.d, align 2, !tbaa !1048 ; 3 uses
-  %2 = sext i16 %i.e to i32                       ; 3 uses
+  %i.e = load i16, ptr %i.d, align 2, !tbaa !1048 ; 4 uses
   %i.f = icmp eq i16 %i.e, -1154
   br i1 %i.f, label %.critedge.i.i.thread, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
+  %2 = sext i16 %i.e to i32                       ; 2 uses
   %i.g = icmp slt i16 %i.e, 0
   %i.h = sub nsw i32 0, %2
   %i.i = select i1 %i.g, i32 %i.h, i32 0          ; 2 uses
@@ -221,25 +221,25 @@ bb.c:                                             ; preds = %bb.b
 
 .lr.ph.i.i:                                       ; preds = %bb.c
   %i.l = sext i32 %i.i to i64
+  %3 = sext i16 %i.e to i64
   %i.m = sext i32 %i.k to i64
   br label %.lr.ph.split.i.i
 
 .lr.ph.split.i.i:                                 ; preds = %.lr.ph.i.i, %bb.g
   %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %bb.g ], [ %i.l, %.lr.ph.i.i ] ; 4 uses
   %.0363.i.i = phi i32 [ %.1.i.i, %bb.g ], [ 0, %.lr.ph.i.i ] ; 5 uses
-  %3 = trunc nsw i64 %indvars.iv.i.i to i32       ; 2 uses
-  %4 = add nsw i32 %3, %2
-  %5 = sext i32 %4 to i64                         ; 2 uses
-  %6 = getelementptr [2 x i8], ptr @yycheck, i64 %5
-  %7 = load i16, ptr %6, align 2, !tbaa !1048
-  %8 = sext i16 %7 to i64
-  %i.n = icmp eq i64 %indvars.iv.i.i, %8
+  %4 = add nsw i64 %indvars.iv.i.i, %3            ; 2 uses
+  %5 = getelementptr [2 x i8], ptr @yycheck, i64 %4
+  %6 = load i16, ptr %5, align 2, !tbaa !1048
+  %7 = sext i16 %6 to i32                         ; 2 uses
+  %8 = trunc nsw i64 %indvars.iv.i.i to i32
+  %i.n = icmp eq i32 %8, %7
   %i.o = icmp ne i64 %indvars.iv.i.i, 1
   %or.cond.i.i = and i1 %i.o, %i.n
   br i1 %or.cond.i.i, label %bb.d, label %bb.g
 
 bb.d:                                             ; preds = %.lr.ph.split.i.i
-  %i.p = getelementptr [2 x i8], ptr @yytable, i64 %5
+  %i.p = getelementptr [2 x i8], ptr @yytable, i64 %4
   %i.q = load i16, ptr %i.p, align 2, !tbaa !1048
   %i.r = icmp eq i16 %i.q, -816
   br i1 %i.r, label %bb.g, label %bb.e
@@ -252,7 +252,7 @@ bb.f:                                             ; preds = %bb.e
   %i.t = add i32 %.0363.i.i, 1
   %i.u = sext i32 %.0363.i.i to i64
   %i.v = getelementptr [4 x i8], ptr %i.b, i64 %i.u
-  store i32 %3, ptr %i.v, align 4, !tbaa !26
+  store i32 %7, ptr %i.v, align 4, !tbaa !26
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.d, %.lr.ph.split.i.i

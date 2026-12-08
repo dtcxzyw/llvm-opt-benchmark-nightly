@@ -205,7 +205,7 @@ bb.nz:                                            ; preds = %.loopexit306.i.i123
   %.sroa.04.1349.i.i106 = phi i64 [ %i.bic, %.loopexit306.i.i123 ], [ 704, %bb.qb ]
   %i.bic = add nsw i64 %.sroa.04.1349.i.i106, -1  ; 4 uses
   %invariant.gep.i.i107 = getelementptr [4 x i8], ptr %i.apc, i64 %i.bic
-  %i.bid = mul i64 %i.bic, %.sroa.0.0602.i
+  %i.bid = mul nuw nsw i64 %i.bic, %.sroa.0.0602.i
   br label %bb.pt
 
 .lr.ph351.i.i124:                                 ; preds = %bb.nz, %.noexc153.i128
@@ -608,7 +608,7 @@ bb.xd:                                            ; preds = %.loopexit306.i.i622
   %.sroa.04.1349.i.i604 = phi i64 [ %i.ctq, %.loopexit306.i.i622 ], [ 544, %bb.zf ]
   %i.ctq = add nsw i64 %.sroa.04.1349.i.i604, -1  ; 4 uses
   %invariant.gep.i.i605 = getelementptr [4 x i8], ptr %i.caq, i64 %i.ctq
-  %i.ctr = mul nuw i64 %i.ctq, %.sroa.0.0602.i593
+  %i.ctr = mul nuw nsw i64 %i.ctq, %.sroa.0.0602.i593
   br label %bb.yx
 
 .lr.ph351.i.i623:                                 ; preds = %bb.xd, %.noexc153.i627
@@ -1011,10 +1011,10 @@ declare i64 @llvm.umin.i64(i64, i64) #11
 declare void @llvm.experimental.noalias.scope.decl(metadata) #20
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umax.i64(i64, i64) #11
+declare i8 @llvm.umax.i8(i8, i8) #11
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i8 @llvm.umax.i8(i8, i8) #11
+declare i64 @llvm.umax.i64(i64, i64) #11
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.memmove.p0.p0.i64(ptr writeonly captures(none), ptr readonly captures(none), i64, i1 immarg) #5

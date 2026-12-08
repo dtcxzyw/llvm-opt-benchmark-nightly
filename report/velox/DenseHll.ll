@@ -205,9 +205,9 @@ bb.e:                                             ; preds = %.critedge.i
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 4
   %i.v = getelementptr inbounds nuw i8, ptr %i.t, i64 2
   %i.w = trunc nuw nsw i64 %indvars.iv.i to i32
-  %i.x = sub i32 %i.w, %.023.in.lcssa.i
+  %i.x = sub nsw i32 %i.w, %.023.in.lcssa.i
   %i.y = sext i32 %i.x to i64                     ; 2 uses
-  %i.z = shl nsw i64 %i.y, 1
+  %i.z = shl nuw nsw i64 %i.y, 1
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 2 %i.u, ptr nonnull align 2 %i.v, i64 %i.z, i1 false)
   %i.aa = load ptr, ptr %i.e, align 8, !tbaa !95
   %i.ab = getelementptr inbounds i8, ptr %i.aa, i64 %.023.lcssa.i ; 2 uses
@@ -338,7 +338,7 @@ bb.e:                                             ; preds = %.critedge
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 4
   %i.v = getelementptr inbounds nuw i8, ptr %i.t, i64 2
   %i.w = trunc nuw nsw i64 %indvars.iv to i32
-  %i.x = sub i32 %i.w, %.023.in.lcssa
+  %i.x = sub nsw i32 %i.w, %.023.in.lcssa
   %i.y = sext i32 %i.x to i64                     ; 2 uses
   %i.z = shl nsw i64 %i.y, 1
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 2 %i.u, ptr nonnull align 2 %i.v, i64 %i.z, i1 false)
@@ -741,9 +741,9 @@ bb.e:                                             ; preds = %.critedge.i
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 4
   %i.v = getelementptr inbounds nuw i8, ptr %i.t, i64 2
   %i.w = trunc nuw nsw i64 %indvars.iv.i to i32
-  %i.x = sub i32 %i.w, %.023.in.lcssa.i
+  %i.x = sub nsw i32 %i.w, %.023.in.lcssa.i
   %i.y = sext i32 %i.x to i64                     ; 2 uses
-  %i.z = shl nsw i64 %i.y, 1
+  %i.z = shl nuw nsw i64 %i.y, 1
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 2 %i.u, ptr nonnull align 2 %i.v, i64 %i.z, i1 false)
   %i.aa = load ptr, ptr %i.e, align 8, !tbaa !180
   %i.ab = getelementptr inbounds i8, ptr %i.aa, i64 %.023.lcssa.i ; 2 uses
@@ -874,7 +874,7 @@ bb.e:                                             ; preds = %.critedge
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 4
   %i.v = getelementptr inbounds nuw i8, ptr %i.t, i64 2
   %i.w = trunc nuw nsw i64 %indvars.iv to i32
-  %i.x = sub i32 %i.w, %.023.in.lcssa
+  %i.x = sub nsw i32 %i.w, %.023.in.lcssa
   %i.y = sext i32 %i.x to i64                     ; 2 uses
   %i.z = shl nsw i64 %i.y, 1
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 2 %i.u, ptr nonnull align 2 %i.v, i64 %i.z, i1 false)
