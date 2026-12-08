@@ -22,10 +22,9 @@ target triple = "x86_64-pc-linux-gnu"
 @12 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 46, i32 2 }, ptr @0, i8 2, i8 1 }
 
 ; Function Attrs: nounwind uwtable
-define hidden void @b3CreateIdPool(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3IdPool) align 8 captures(none) initializes((0, 24)) %0) local_unnamed_addr #0 !func_sanitize !21 {
+define hidden void @b3CreateIdPool(ptr dead_on_unwind noalias writable sret(%struct.b3IdPool) align 8 initializes((0, 24)) %0) local_unnamed_addr #0 !func_sanitize !21 {
 bb.a:
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %1, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false)
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 12
   %i.b = tail call ptr @b3GrowAlloc(ptr noundef null, i32 noundef 0, i32 noundef 128) #6
   store ptr %i.b, ptr %0, align 8, !tbaa !13

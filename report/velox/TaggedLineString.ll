@@ -202,7 +202,7 @@ bb.e:                                             ; preds = %bb.a
 ; Function Attrs: mustprogress uwtable
 define void @_ZN4geos8simplify16TaggedLineString18extractCoordinatesERKSt6vectorIPNS0_17TaggedLineSegmentESaIS4_EE(ptr dead_on_unwind noalias writable sret(%"class.std::unique_ptr.10") align 8 initializes((0, 8)) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %1) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !79 {
 bb.a:
-  %i.a = tail call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #15 ; 10 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #15 ; 6 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, i8 0, i64 24, i1 false)
   store ptr %i.a, ptr %0, align 8, !tbaa !32
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
@@ -221,26 +221,31 @@ bb.a:
   br label %bb.e
 
 ._crit_edge:                                      ; preds = %_ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE9push_backERKS2_.exit32
+  %.pre38 = load ptr, ptr %0, align 8, !tbaa !32  ; 6 uses
+  %.phi.trans.insert42 = getelementptr inbounds nuw i8, ptr %.pre38, i64 8
+  %.pre43 = load ptr, ptr %.phi.trans.insert42, align 8, !tbaa !80 ; 2 uses
+  %.phi.trans.insert44 = getelementptr inbounds nuw i8, ptr %.pre38, i64 16
+  %.pre45 = load ptr, ptr %.phi.trans.insert44, align 8, !tbaa !81 ; 4 uses
   %.pre38.a = load ptr, ptr %1, align 8, !tbaa !23
   %.phi.trans.insert = getelementptr i8, ptr %.pre38.a, i64 %i.g
   %.phi.trans.insert39 = getelementptr i8, ptr %.phi.trans.insert, i64 -8
   %.pre40 = load ptr, ptr %.phi.trans.insert39, align 8, !tbaa !29
   %i.k = getelementptr inbounds nuw i8, ptr %.pre40, i64 24 ; 2 uses
-  %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 3 uses
-  %i.m = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  %.not.i = icmp eq ptr %i.bf, %i.be
+  %i.l = getelementptr inbounds nuw i8, ptr %.pre38, i64 8 ; 3 uses
+  %i.m = getelementptr inbounds nuw i8, ptr %.pre38, i64 16
+  %.not.i = icmp eq ptr %.pre43, %.pre45
   br i1 %.not.i, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %._crit_edge
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bf, ptr noundef nonnull align 8 dereferenceable(24) %i.k, i64 24, i1 false), !tbaa.struct !81
-  %i.n = load ptr, ptr %i.l, align 8, !tbaa !82
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.pre43, ptr noundef nonnull align 8 dereferenceable(24) %i.k, i64 24, i1 false), !tbaa.struct !83
+  %i.n = load ptr, ptr %i.l, align 8, !tbaa !80
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 24
-  store ptr %i.o, ptr %i.l, align 8, !tbaa !82
+  store ptr %i.o, ptr %i.l, align 8, !tbaa !80
   br label %_ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE9push_backERKS2_.exit
 
 bb.c:                                             ; preds = %._crit_edge
-  %i.p = load ptr, ptr %i.a, align 8, !tbaa !52   ; 5 uses
-  %i.q = ptrtoint ptr %i.be to i64
+  %i.p = load ptr, ptr %.pre38, align 8, !tbaa !52 ; 5 uses
+  %i.q = ptrtoint ptr %.pre45 to i64
   %i.r = ptrtoint ptr %i.p to i64
   %i.s = sub i64 %i.q, %i.r                       ; 3 uses
   %i.t = icmp eq i64 %i.s, 9223372036854775800
@@ -261,17 +266,17 @@ _ZNKSt6vectorIN4geos4geom10CoordinateESaIS2_EE12_M_check_lenEmPKc.exit.i.i: ; pr
 
 .noexc16:                                         ; preds = %_ZNKSt6vectorIN4geos4geom10CoordinateESaIS2_EE12_M_check_lenEmPKc.exit.i.i
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 %i.s
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ab, ptr noundef nonnull align 8 dereferenceable(24) %i.k, i64 24, i1 false), !tbaa.struct !81
-  %.not10.i.i.i.i.i.i = icmp eq ptr %i.p, %i.be
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ab, ptr noundef nonnull align 8 dereferenceable(24) %i.k, i64 24, i1 false), !tbaa.struct !83
+  %.not10.i.i.i.i.i.i = icmp eq ptr %i.p, %.pre45
   br i1 %.not10.i.i.i.i.i.i, label %_ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i, label %.lr.ph.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i:                               ; preds = %.noexc16, %.lr.ph.i.i.i.i.i.i
   %.012.i.i.i.i.i.i = phi ptr [ %i.ad, %.lr.ph.i.i.i.i.i.i ], [ %i.aa, %.noexc16 ] ; 2 uses
   %.0911.i.i.i.i.i.i = phi ptr [ %i.ac, %.lr.ph.i.i.i.i.i.i ], [ %i.p, %.noexc16 ] ; 2 uses
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.012.i.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(24) %.0911.i.i.i.i.i.i, i64 24, i1 false), !tbaa.struct !81, !alias.scope !83
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.012.i.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(24) %.0911.i.i.i.i.i.i, i64 24, i1 false), !tbaa.struct !83, !alias.scope !84
   %i.ac = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i.i.i, i64 24 ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i.i.i, i64 24 ; 2 uses
-  %.not.i.i.i.i.i.i = icmp eq ptr %i.ac, %i.be
+  %.not.i.i.i.i.i.i = icmp eq ptr %i.ac, %.pre45
   br i1 %.not.i.i.i.i.i.i, label %_ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i, label %.lr.ph.i.i.i.i.i.i, !llvm.loop !74
 
 _ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i: ; preds = %.lr.ph.i.i.i.i.i.i, %.noexc16
@@ -285,10 +290,10 @@ bb.d:                                             ; preds = %_ZNSt6vectorIN4geos
   br label %_ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i
 
 _ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i: ; preds = %bb.d, %_ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i
-  store ptr %i.aa, ptr %i.a, align 8, !tbaa !52
-  store ptr %i.ae, ptr %i.l, align 8, !tbaa !82
+  store ptr %i.aa, ptr %.pre38, align 8, !tbaa !52
+  store ptr %i.ae, ptr %i.l, align 8, !tbaa !80
   %i.af = getelementptr inbounds nuw [24 x i8], ptr %i.aa, i64 %i.y
-  store ptr %i.af, ptr %i.m, align 8, !tbaa !84
+  store ptr %i.af, ptr %i.m, align 8, !tbaa !81
   br label %_ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE9push_backERKS2_.exit
 
 bb.e:                                             ; preds = %.lr.ph, %_ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE9push_backERKS2_.exit32
@@ -302,11 +307,11 @@ bb.e:                                             ; preds = %.lr.ph, %_ZNSt6vect
   br i1 %.not.i17, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ah, ptr noundef nonnull align 8 dereferenceable(24) %i.ak, i64 24, i1 false), !tbaa.struct !81
-  %i.al = load ptr, ptr %i.i, align 8, !tbaa !82
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ah, ptr noundef nonnull align 8 dereferenceable(24) %i.ak, i64 24, i1 false), !tbaa.struct !83
+  %i.al = load ptr, ptr %i.i, align 8, !tbaa !80
   %i.am = getelementptr inbounds nuw i8, ptr %i.al, i64 24 ; 2 uses
-  store ptr %i.am, ptr %i.i, align 8, !tbaa !82
-  %.pre = load ptr, ptr %i.j, align 8, !tbaa !84
+  store ptr %i.am, ptr %i.i, align 8, !tbaa !80
+  %.pre = load ptr, ptr %i.j, align 8, !tbaa !81
   br label %_ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE9push_backERKS2_.exit32
 
 bb.g:                                             ; preds = %bb.e
@@ -339,14 +344,14 @@ _ZNKSt6vectorIN4geos4geom10CoordinateESaIS2_EE12_M_check_lenEmPKc.exit.i.i18: ; 
 
 .noexc31:                                         ; preds = %_ZNKSt6vectorIN4geos4geom10CoordinateESaIS2_EE12_M_check_lenEmPKc.exit.i.i18
   %i.az = getelementptr inbounds nuw i8, ptr %i.ay, i64 %i.aq
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.az, ptr noundef nonnull align 8 dereferenceable(24) %i.ak, i64 24, i1 false), !tbaa.struct !81
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.az, ptr noundef nonnull align 8 dereferenceable(24) %i.ak, i64 24, i1 false), !tbaa.struct !83
   %.not10.i.i.i.i.i.i21 = icmp eq ptr %i.an, %i.ag
   br i1 %.not10.i.i.i.i.i.i21, label %_ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i26, label %.lr.ph.i.i.i.i.i.i22
 
 .lr.ph.i.i.i.i.i.i22:                             ; preds = %.noexc31, %.lr.ph.i.i.i.i.i.i22
   %.012.i.i.i.i.i.i23 = phi ptr [ %i.bb, %.lr.ph.i.i.i.i.i.i22 ], [ %i.ay, %.noexc31 ] ; 2 uses
   %.0911.i.i.i.i.i.i24 = phi ptr [ %i.ba, %.lr.ph.i.i.i.i.i.i22 ], [ %i.an, %.noexc31 ] ; 2 uses
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.012.i.i.i.i.i.i23, ptr noundef nonnull align 8 dereferenceable(24) %.0911.i.i.i.i.i.i24, i64 24, i1 false), !tbaa.struct !81, !alias.scope !85
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.012.i.i.i.i.i.i23, ptr noundef nonnull align 8 dereferenceable(24) %.0911.i.i.i.i.i.i24, i64 24, i1 false), !tbaa.struct !83, !alias.scope !85
   %i.ba = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i.i.i24, i64 24 ; 2 uses
   %i.bb = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i.i.i23, i64 24 ; 2 uses
   %.not.i.i.i.i.i.i25 = icmp eq ptr %i.ba, %i.ag
@@ -364,14 +369,14 @@ bb.h:                                             ; preds = %_ZNSt6vectorIN4geos
 
 _ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i29: ; preds = %bb.h, %_ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i26
   store ptr %i.ay, ptr %i.a, align 8, !tbaa !52
-  store ptr %i.bc, ptr %i.i, align 8, !tbaa !82
+  store ptr %i.bc, ptr %i.i, align 8, !tbaa !80
   %i.bd = getelementptr inbounds nuw [24 x i8], ptr %i.ay, i64 %i.aw ; 2 uses
-  store ptr %i.bd, ptr %i.j, align 8, !tbaa !84
+  store ptr %i.bd, ptr %i.j, align 8, !tbaa !81
   br label %_ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE9push_backERKS2_.exit32
 
 _ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE9push_backERKS2_.exit32: ; preds = %_ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i29, %bb.f
-  %i.be = phi ptr [ %i.bd, %_ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i29 ], [ %.pre, %bb.f ] ; 5 uses
-  %i.bf = phi ptr [ %i.bc, %_ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i29 ], [ %i.am, %bb.f ] ; 3 uses
+  %i.be = phi ptr [ %i.bd, %_ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i29 ], [ %.pre, %bb.f ]
+  %i.bf = phi ptr [ %i.bc, %_ZNSt6vectorIN4geos4geom10CoordinateESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i29 ], [ %i.am, %bb.f ]
   %i.bg = add nuw i64 %.01334, 1                  ; 2 uses
   %exitcond.not = icmp eq i64 %i.bg, %i.h
   br i1 %exitcond.not, label %._crit_edge, label %bb.e, !llvm.loop !78
@@ -774,11 +779,11 @@ attributes #16 = { nounwind }
 !77 = distinct !{!77, !75, !"_ZSt19__relocate_object_aIN4geos4geom10CoordinateES2_SaIS2_EEvPT_PT0_RT1_: argument 0"}
 !78 = distinct !{!78, !30}
 !79 = !{i64 3527760001336390582}
-!80 = !{!44, !44, i64 0}
-!81 = !{i64 0, i64 8, !80, i64 8, i64 8, !80, i64 16, i64 8, !80}
-!82 = !{!51, !50, i64 8}
-!83 = !{!73, !72}
-!84 = !{!51, !50, i64 16}
+!80 = !{!51, !50, i64 8}
+!81 = !{!51, !50, i64 16}
+!82 = !{!44, !44, i64 0}
+!83 = !{i64 0, i64 8, !82, i64 8, i64 8, !82, i64 16, i64 8, !82}
+!84 = !{!73, !72}
 !85 = !{!77, !76}
 !86 = !{i64 -3176821613173365544}
 !87 = !{i64 -2102032426492478508}

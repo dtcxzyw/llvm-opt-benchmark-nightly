@@ -205,14 +205,15 @@ define void @_ZNK9grpc_core15CompositeFilter19ExecuteFilterAction8ToStringB5cxx1
   store ptr %i.c, ptr %0, align 8, !tbaa !57
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #40
   store i64 34, ptr %i.b, align 8, !tbaa !59
-  %i.d = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.b, i64 noundef 0) ; 3 uses
+  %i.d = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.b, i64 noundef 0) ; 2 uses
   store ptr %i.d, ptr %0, align 8, !tbaa !61
   %i.e = load i64, ptr %i.b, align 8, !tbaa !59   ; 3 uses
   store i64 %i.e, ptr %i.c, align 8, !tbaa !62
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(34) %i.d, ptr noundef nonnull align 1 dereferenceable(34) @.str, i64 34, i1 false)
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.e, ptr %i.f, align 8, !tbaa !63
-  %i.g = getelementptr inbounds nuw i8, ptr %i.d, i64 %i.e
+  %5 = load ptr, ptr %0, align 8, !tbaa !61
+  %i.g = getelementptr inbounds nuw i8, ptr %5, i64 %i.e
   store i8 0, ptr %i.g, align 1, !tbaa !62
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #40
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 8

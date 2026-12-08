@@ -204,7 +204,7 @@ bb.y:                                             ; preds = %bb.x
 
 bb.z:                                             ; preds = %bb.y
   %i.cc = getelementptr inbounds nuw i8, ptr %i.cb, i64 56 ; 2 uses
-  %i.cd = load i64, ptr %i.cc, align 8, !tbaa !514 ; 2 uses
+  %i.cd = load i64, ptr %i.cc, align 8, !tbaa !514
   store i64 %i.cd, ptr %0, align 8, !tbaa !514
   store ptr null, ptr %i.cc, align 8, !tbaa !514
   %i.ce = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
@@ -216,7 +216,8 @@ bb.aa:                                            ; preds = %bb.z
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #32
   %i.cg = getelementptr inbounds nuw i8, ptr %1, i64 64
   %i.ch = load ptr, ptr %i.cg, align 8, !tbaa !798
-  store i64 %i.cd, ptr %14, align 8, !tbaa !514
+  %18 = load i64, ptr %0, align 8, !tbaa !514
+  store i64 %18, ptr %14, align 8, !tbaa !514
   store ptr null, ptr %0, align 8, !tbaa !514
   invoke void @_ZN6duckdb19BoundCastExpression13AddCastToTypeERNS_13ClientContextENS_10unique_ptrINS_10ExpressionESt14default_deleteIS4_ELb1EEERKNS_11LogicalTypeEb(ptr dead_on_unwind nonnull writable sret(%"class.duckdb::unique_ptr.31") align 8 %13, ptr noundef nonnull align 1 %i.ch, ptr noundef nonnull %14, ptr noundef nonnull align 8 dereferenceable(24) %i.ce, i1 noundef zeroext false)
           to label %bb.ab unwind label %bb.ae

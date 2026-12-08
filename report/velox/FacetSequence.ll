@@ -202,8 +202,8 @@ bb.e:                                             ; preds = %bb.d
           to label %bb.f unwind label %bb.n
 
 bb.f:                                             ; preds = %bb.e
-  %i.ad = load ptr, ptr %0, align 8, !tbaa !39    ; 9 uses
-  %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 6 uses
+  %i.ad = load ptr, ptr %0, align 8, !tbaa !39    ; 8 uses
+  %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 8 uses
   %i.af = load ptr, ptr %i.ae, align 8, !tbaa !40 ; 2 uses
   %.not.i.i = icmp eq ptr %i.af, %i.ad
   br i1 %.not.i.i, label %_ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE5clearEv.exit, label %_ZSt8_DestroyIPN4geos9operation8distance16GeometryLocationES3_EvT_S5_RSaIT0_E.exit.i.i
@@ -213,16 +213,18 @@ _ZSt8_DestroyIPN4geos9operation8distance16GeometryLocationES3_EvT_S5_RSaIT0_E.ex
   br label %_ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE5clearEv.exit
 
 _ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE5clearEv.exit: ; preds = %bb.f, %_ZSt8_DestroyIPN4geos9operation8distance16GeometryLocationES3_EvT_S5_RSaIT0_E.exit.i.i
-  %i.ag = phi ptr [ %i.af, %bb.f ], [ %i.ad, %_ZSt8_DestroyIPN4geos9operation8distance16GeometryLocationES3_EvT_S5_RSaIT0_E.exit.i.i ] ; 6 uses
-  %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
-  %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !41 ; 2 uses
+  %i.ag = phi ptr [ %i.af, %bb.f ], [ %i.ad, %_ZSt8_DestroyIPN4geos9operation8distance16GeometryLocationES3_EvT_S5_RSaIT0_E.exit.i.i ] ; 5 uses
+  %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
+  %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !41
   %.not.i = icmp eq ptr %i.ag, %i.ai
   br i1 %.not.i, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %_ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE5clearEv.exit
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.ag, ptr noundef nonnull align 8 dereferenceable(48) %3, i64 48, i1 false), !tbaa.struct !46
-  %i.aj = getelementptr inbounds nuw i8, ptr %i.ag, i64 48 ; 2 uses
+  %6 = load ptr, ptr %i.ae, align 8, !tbaa !40
+  %i.aj = getelementptr inbounds nuw i8, ptr %6, i64 48 ; 2 uses
   store ptr %i.aj, ptr %i.ae, align 8, !tbaa !40
+  %.pre = load ptr, ptr %i.ah, align 8, !tbaa !41
   br label %_ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE9push_backERKS3_.exit
 
 bb.h:                                             ; preds = %_ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE5clearEv.exit
@@ -243,7 +245,7 @@ _ZNKSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE12_M_check_len
   call void @llvm.assume(i1 %.not.i.i.i)
   %i.at = mul nuw nsw i64 %i.as, 48
   %i.au = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.at) #14
-          to label %.noexc29 unwind label %bb.n   ; 6 uses
+          to label %.noexc29 unwind label %bb.n   ; 5 uses
 
 .noexc29:                                         ; preds = %_ZNKSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE12_M_check_lenEmPKc.exit.i.i
   %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 %i.am
@@ -278,21 +280,22 @@ _ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE17_M_realloc_in
   br label %_ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE9push_backERKS3_.exit
 
 _ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE9push_backERKS3_.exit: ; preds = %_ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i, %bb.g
-  %6 = phi ptr [ %i.au, %_ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %i.ad, %bb.g ] ; 5 uses
-  %i.ba = phi ptr [ %i.az, %_ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %i.ai, %bb.g ] ; 4 uses
-  %i.bb = phi ptr [ %i.ay, %_ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %i.aj, %bb.g ] ; 3 uses
+  %i.ba = phi ptr [ %i.az, %_ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %.pre, %bb.g ] ; 4 uses
+  %i.bb = phi ptr [ %i.ay, %_ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %i.aj, %bb.g ] ; 2 uses
   %.not.i30 = icmp eq ptr %i.bb, %i.ba
   br i1 %.not.i30, label %bb.k, label %bb.j
 
 bb.j:                                             ; preds = %_ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE9push_backERKS3_.exit
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.bb, ptr noundef nonnull align 8 dereferenceable(48) %4, i64 48, i1 false), !tbaa.struct !46
-  %i.bc = getelementptr inbounds nuw i8, ptr %i.bb, i64 48
+  %7 = load ptr, ptr %i.ae, align 8, !tbaa !40
+  %i.bc = getelementptr inbounds nuw i8, ptr %7, i64 48
   store ptr %i.bc, ptr %i.ae, align 8, !tbaa !40
   br label %_ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE9push_backERKS3_.exit45
 
 bb.k:                                             ; preds = %_ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE9push_backERKS3_.exit
+  %8 = load ptr, ptr %0, align 8, !tbaa !39       ; 5 uses
   %i.bd = ptrtoint ptr %i.ba to i64
-  %i.be = ptrtoint ptr %6 to i64
+  %i.be = ptrtoint ptr %8 to i64
   %i.bf = sub i64 %i.bd, %i.be                    ; 3 uses
   %i.bg = icmp eq i64 %i.bf, 9223372036854775776
   br i1 %i.bg, label %.invoke, label %_ZNKSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE12_M_check_lenEmPKc.exit.i.i31
@@ -320,12 +323,12 @@ _ZNKSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE12_M_check_len
 .noexc44:                                         ; preds = %_ZNKSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE12_M_check_lenEmPKc.exit.i.i31
   %i.bo = getelementptr inbounds nuw i8, ptr %i.bn, i64 %i.bf
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.bo, ptr noundef nonnull align 8 dereferenceable(48) %4, i64 48, i1 false), !tbaa.struct !46
-  %.not10.i.i.i.i.i.i34 = icmp eq ptr %6, %i.ba
+  %.not10.i.i.i.i.i.i34 = icmp eq ptr %8, %i.ba
   br i1 %.not10.i.i.i.i.i.i34, label %_ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit22.i.i39, label %.lr.ph.i.i.i.i.i.i35
 
 .lr.ph.i.i.i.i.i.i35:                             ; preds = %.noexc44, %.lr.ph.i.i.i.i.i.i35
   %.012.i.i.i.i.i.i36 = phi ptr [ %i.bq, %.lr.ph.i.i.i.i.i.i35 ], [ %i.bn, %.noexc44 ] ; 2 uses
-  %.0911.i.i.i.i.i.i37 = phi ptr [ %i.bp, %.lr.ph.i.i.i.i.i.i35 ], [ %6, %.noexc44 ] ; 2 uses
+  %.0911.i.i.i.i.i.i37 = phi ptr [ %i.bp, %.lr.ph.i.i.i.i.i.i35 ], [ %8, %.noexc44 ] ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.012.i.i.i.i.i.i36, ptr noundef nonnull align 8 dereferenceable(48) %.0911.i.i.i.i.i.i37, i64 48, i1 false), !tbaa.struct !46, !alias.scope !66
   %i.bp = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i.i.i37, i64 48 ; 2 uses
   %i.bq = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i.i.i36, i64 48 ; 2 uses
@@ -335,11 +338,11 @@ _ZNKSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE12_M_check_len
 _ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit22.i.i39: ; preds = %.lr.ph.i.i.i.i.i.i35, %.noexc44
   %.0.lcssa.i.i.i.i.i.i40 = phi ptr [ %i.bn, %.noexc44 ], [ %i.bq, %.lr.ph.i.i.i.i.i.i35 ]
   %i.br = getelementptr inbounds nuw i8, ptr %.0.lcssa.i.i.i.i.i.i40, i64 48
-  %.not.i23.i.i41 = icmp eq ptr %6, null
+  %.not.i23.i.i41 = icmp eq ptr %8, null
   br i1 %.not.i23.i.i41, label %_ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i42, label %bb.l
 
 bb.l:                                             ; preds = %_ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit22.i.i39
-  call void @_ZdlPv(ptr noundef nonnull %6) #15
+  call void @_ZdlPv(ptr noundef nonnull %8) #15
   br label %_ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i42
 
 _ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i42: ; preds = %bb.l, %_ZNSt6vectorIN4geos9operation8distance16GeometryLocationESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit22.i.i39
@@ -519,9 +522,11 @@ _ZNK4geos9operation8distance13FacetSequence24computeDistancePointLineERKNS_4geom
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   %i.dz = load ptr, ptr %0, align 8, !tbaa !39    ; 3 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %5, ptr noundef nonnull align 8 dereferenceable(48) %i.dz, i64 48, i1 false), !tbaa.struct !46
-  %i.ea = getelementptr inbounds nuw i8, ptr %i.dz, i64 48 ; 2 uses
+  %i.ea = getelementptr inbounds nuw i8, ptr %i.dz, i64 48
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.dz, ptr noundef nonnull align 8 dereferenceable(48) %i.ea, i64 48, i1 false), !tbaa.struct !46
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.ea, ptr noundef nonnull align 8 dereferenceable(48) %5, i64 48, i1 false), !tbaa.struct !46
+  %9 = load ptr, ptr %0, align 8, !tbaa !39
+  %10 = getelementptr inbounds nuw i8, ptr %9, i64 48
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %10, ptr noundef nonnull align 8 dereferenceable(48) %5, i64 48, i1 false), !tbaa.struct !46
   call void @llvm.lifetime.end.p0(ptr nonnull %5)
   br label %_ZNK4geos9operation8distance13FacetSequence24computeDistancePointLineERKNS_4geom10CoordinateERKS2_PSt6vectorINS1_16GeometryLocationESaISA_EE.exit
 

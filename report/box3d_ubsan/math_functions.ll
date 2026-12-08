@@ -202,8 +202,8 @@ b3NormalizeQuat.exit:                             ; preds = %bb.g, %bb.h
   ret { <2 x float>, <2 x float> } %.fca.1.insert.i40
 }
 
-; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
-define void @b3LineDistance(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3SegmentDistanceResult) align 4 captures(none) initializes((0, 32)) %0, <2 x float> %1, float %2, <2 x float> %3, float %4, <2 x float> %5, float %6, <2 x float> %7, float %8) local_unnamed_addr #9 !func_sanitize !17 {
+; Function Attrs: nounwind uwtable
+define void @b3LineDistance(ptr dead_on_unwind noalias writable sret(%struct.b3SegmentDistanceResult) align 4 %0, <2 x float> %1, float %2, <2 x float> %3, float %4, <2 x float> %5, float %6, <2 x float> %7, float %8) local_unnamed_addr #7 !func_sanitize !17 {
 bb.a:
   %i.a = insertelement <2 x float> poison, float %4, i64 0 ; 2 uses
   %i.b = shufflevector <2 x float> %i.a, <2 x float> poison, <2 x i32> zeroinitializer
@@ -273,30 +273,30 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.ax = shufflevector <2 x float> %i.av, <2 x float> poison, <2 x i32> <i32 1, i32 1>
   %i.ay = fmul <2 x float> %3, %i.ax
   %i.az = fadd <2 x float> %1, %i.ay
+  %9 = fmul float %4, %i.aw
+  %10 = fadd float %2, %9
   store <2 x float> %i.az, ptr %0, align 4, !tbaa !16
-  %9 = extractelement <2 x float> %i.av, i64 0    ; 2 uses
-  %10 = shufflevector <2 x float> %i.av, <2 x float> poison, <2 x i32> zeroinitializer
-  %11 = fmul <2 x float> %7, %10
-  %12 = fadd <2 x float> %5, %11
-  %13 = fmul float %8, %9
-  %.sink212 = fadd float %6, %13
-  %.pn = fmul float %4, %i.aw
-  %.sink214 = fadd float %2, %.pn
-  %14 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store float %.sink214, ptr %14, align 4, !tbaa !16
-  %15 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store float %i.aw, ptr %15, align 4, !tbaa !19
-  %16 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store <2 x float> %12, ptr %16, align 4, !tbaa !16
+  %.sroa.415.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store float %10, ptr %.sroa.415.0..sroa_idx, align 4, !tbaa !16
+  %11 = getelementptr inbounds nuw i8, ptr %0, i64 12
+  store float %i.aw, ptr %11, align 4, !tbaa !19
+  %12 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %13 = extractelement <2 x float> %i.av, i64 0   ; 2 uses
+  %14 = shufflevector <2 x float> %i.av, <2 x float> poison, <2 x i32> zeroinitializer
+  %15 = fmul <2 x float> %7, %14
+  %16 = fadd <2 x float> %5, %15
+  %17 = fmul float %8, %13
+  %18 = fadd float %6, %17
+  store <2 x float> %16, ptr %12, align 4, !tbaa !16
   %i.ba = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store float %.sink212, ptr %i.ba, align 4, !tbaa !16
+  store float %18, ptr %i.ba, align 4, !tbaa !16
   %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 28
-  store float %9, ptr %i.bb, align 4, !tbaa !20
+  store float %13, ptr %i.bb, align 4, !tbaa !20
   ret void
 }
 
-; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
-define void @b3SegmentDistance(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3SegmentDistanceResult) align 4 captures(none) initializes((0, 32)) %0, <2 x float> %1, float %2, <2 x float> %3, float %4, <2 x float> %5, float %6, <2 x float> %7, float %8) local_unnamed_addr #9 !func_sanitize !17 {
+; Function Attrs: nounwind uwtable
+define void @b3SegmentDistance(ptr dead_on_unwind noalias writable sret(%struct.b3SegmentDistanceResult) align 4 %0, <2 x float> %1, float %2, <2 x float> %3, float %4, <2 x float> %5, float %6, <2 x float> %7, float %8) local_unnamed_addr #7 !func_sanitize !17 {
 bb.a:
   %i.a = fsub <2 x float> %3, %1                  ; 7 uses
   %i.b = fsub float %4, %2                        ; 6 uses
@@ -699,7 +699,7 @@ bb.k:                                             ; preds = %bb.g, %bb.j, %bb.i,
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
-define hidden void @b3SphereInertia(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3Matrix3) align 4 captures(none) initializes((0, 36)) %0, float noundef %1, float noundef %2) local_unnamed_addr #10 !func_sanitize !41 {
+define hidden void @b3SphereInertia(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3Matrix3) align 4 captures(none) initializes((0, 36)) %0, float noundef %1, float noundef %2) local_unnamed_addr #9 !func_sanitize !41 {
 bb.a:
   %.scalar = fmul float %1, 4.000000e-01
   %.scalar6 = fmul float %.scalar, %2
@@ -717,7 +717,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
-define hidden void @b3CylinderInertia(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3Matrix3) align 4 captures(none) initializes((0, 36)) %0, float noundef %1, float noundef %2, float noundef %3) local_unnamed_addr #10 !func_sanitize !45 {
+define hidden void @b3CylinderInertia(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3Matrix3) align 4 captures(none) initializes((0, 36)) %0, float noundef %1, float noundef %2, float noundef %3) local_unnamed_addr #9 !func_sanitize !45 {
 bb.a:
   %i.a = fmul float %2, 3.000000e+00
   %i.b = fmul float %2, %i.a
@@ -740,7 +740,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
-define hidden void @b3BoxInertia(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3Matrix3) align 4 captures(none) initializes((0, 36)) %0, float noundef %1, <2 x float> %2, float %3, <2 x float> %4, float %5) local_unnamed_addr #9 !func_sanitize !49 {
+define hidden void @b3BoxInertia(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3Matrix3) align 4 captures(none) initializes((0, 36)) %0, float noundef %1, <2 x float> %2, float %3, <2 x float> %4, float %5) local_unnamed_addr #10 !func_sanitize !49 {
 bb.a:
   %i.a = fsub float %5, %3                        ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -772,13 +772,14 @@ bb.a:
 }
 
 ; Function Attrs: nounwind uwtable
-define void @b3Steiner(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3Matrix3) align 4 captures(address_is_null) %0, float noundef %1, <2 x float> %2, float %3) local_unnamed_addr #7 !func_sanitize !51 {
+define void @b3Steiner(ptr dead_on_unwind noalias writable sret(%struct.b3Matrix3) align 4 %0, float noundef %1, <2 x float> %2, float %3) local_unnamed_addr #7 !func_sanitize !51 {
 bb.a:
   %.not = icmp eq ptr %0, null, !nosanitize !14
   br i1 %.not, label %bb.b, label %bb.c, !prof !52, !nosanitize !14
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @__ubsan_handle_type_mismatch_v1_abort(ptr nonnull @3, i64 0) #14, !nosanitize !14
+  %4 = ptrtoint ptr %0 to i64, !nosanitize !14
+  tail call void @__ubsan_handle_type_mismatch_v1_abort(ptr nonnull @3, i64 %4) #14, !nosanitize !14
   unreachable, !nosanitize !14
 
 bb.c:                                             ; preds = %bb.a
@@ -920,8 +921,8 @@ attributes #5 = { nounwind uwtable "frame-pointer"="all" "min-legal-vector-width
 attributes #6 = { "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #7 = { nounwind uwtable "frame-pointer"="all" "min-legal-vector-width"="64" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #8 = { mustprogress nofree norecurse nosync nounwind willreturn memory(errnomem: write) uwtable "frame-pointer"="all" "min-legal-vector-width"="64" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #9 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable "frame-pointer"="all" "min-legal-vector-width"="64" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #10 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #9 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #10 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable "frame-pointer"="all" "min-legal-vector-width"="64" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #11 = { mustprogress nocallback nofree nosync nounwind willreturn memory(errnomem: write) "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #12 = { memory(none) }
 attributes #13 = { nounwind }

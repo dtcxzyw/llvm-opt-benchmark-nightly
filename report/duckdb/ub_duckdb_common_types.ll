@@ -205,7 +205,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #46
   store i64 40, ptr %i.b, align 8, !tbaa !853
   %i.i = invoke noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.b, i64 noundef 0)
-          to label %bb.b unwind label %bb.t       ; 3 uses
+          to label %bb.b unwind label %bb.t       ; 2 uses
 
 bb.b:                                             ; preds = %.noexc.i
   store ptr %i.i, ptr %0, align 8, !tbaa !843
@@ -214,7 +214,8 @@ bb.b:                                             ; preds = %.noexc.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(40) %i.i, ptr noundef nonnull align 1 dereferenceable(40) @.str.20, i64 40, i1 false)
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.j, ptr %i.k, align 8, !tbaa !881
-  %i.l = getelementptr inbounds nuw i8, ptr %i.i, i64 %i.j
+  %8 = load ptr, ptr %0, align 8, !tbaa !843
+  %i.l = getelementptr inbounds nuw i8, ptr %8, i64 %i.j
   store i8 0, ptr %i.l, align 1, !tbaa !826
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #46
   br label %_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_RKS8_.exit

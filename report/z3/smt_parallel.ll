@@ -205,8 +205,8 @@ bb.s:                                             ; preds = %bb.r, %bb.q
   br label %bb.t
 
 bb.t:                                             ; preds = %.noexc37, %bb.r
-  %i.cl = phi i32 [ %.pre2.i, %.noexc37 ], [ %i.ch, %bb.r ] ; 2 uses
-  %i.cm = phi ptr [ %.pre.i, %.noexc37 ], [ %i.ce, %bb.r ] ; 4 uses
+  %i.cl = phi i32 [ %.pre2.i, %.noexc37 ], [ %i.ch, %bb.r ]
+  %i.cm = phi ptr [ %.pre.i, %.noexc37 ], [ %i.ce, %bb.r ]
   %i.cn = zext i32 %i.cl to i64
   %i.co = getelementptr inbounds nuw [32 x i8], ptr %i.cm, i64 %i.cn ; 4 uses
   store ptr %i.bs, ptr %i.co, align 8, !tbaa !710
@@ -217,8 +217,10 @@ bb.t:                                             ; preds = %.noexc37, %bb.r
 .thread:                                          ; preds = %bb.t
   %i.cq = getelementptr inbounds nuw i8, ptr %i.co, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %i.cq, ptr noundef nonnull align 8 dereferenceable(12) %i.m, i64 12, i1 false)
-  %i.cr = getelementptr inbounds i8, ptr %i.cm, i64 -4
-  %i.cs = add i32 %i.cl, 1
+  %6 = load ptr, ptr %0, align 8, !tbaa !704
+  %i.cr = getelementptr inbounds i8, ptr %6, i64 -4 ; 2 uses
+  %7 = load i32, ptr %i.cr, align 4, !tbaa !171
+  %i.cs = add i32 %7, 1
   store i32 %i.cs, ptr %i.cr, align 4, !tbaa !171
   br label %_ZN3smt8parallel12bb_candidateD2Ev.exit
 
@@ -227,13 +229,13 @@ bb.u:                                             ; preds = %bb.t
   %i.cu = load i32, ptr %i.ct, align 4, !tbaa !712
   %i.cv = add i32 %i.cu, 1
   store i32 %i.cv, ptr %i.ct, align 4, !tbaa !712
-  %.phi.trans.insert = getelementptr inbounds i8, ptr %i.cm, i64 -4
-  %.pre = load i32, ptr %.phi.trans.insert, align 4, !tbaa !171
-  %6 = getelementptr inbounds nuw i8, ptr %i.co, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %6, ptr noundef nonnull align 8 dereferenceable(12) %i.m, i64 12, i1 false)
-  %7 = getelementptr inbounds i8, ptr %i.cm, i64 -4
-  %i.cw = add i32 %.pre, 1
-  store i32 %i.cw, ptr %7, align 4, !tbaa !171
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.co, i64 16
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %.phi.trans.insert, ptr noundef nonnull align 8 dereferenceable(12) %i.m, i64 12, i1 false)
+  %8 = load ptr, ptr %0, align 8, !tbaa !704
+  %9 = getelementptr inbounds i8, ptr %8, i64 -4  ; 2 uses
+  %10 = load i32, ptr %9, align 4, !tbaa !171
+  %i.cw = add i32 %10, 1
+  store i32 %i.cw, ptr %9, align 4, !tbaa !171
   %i.cx = getelementptr inbounds nuw i8, ptr %i.bs, i64 8 ; 2 uses
   %i.cy = load i32, ptr %i.cx, align 4, !tbaa !712
   %i.cz = add i32 %i.cy, -1                       ; 2 uses

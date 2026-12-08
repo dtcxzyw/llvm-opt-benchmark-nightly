@@ -57,10 +57,9 @@ target triple = "x86_64-pc-linux-gnu"
 @46 = private unnamed_addr global { { ptr, i32, i32 }, ptr } { { ptr, i32, i32 } { ptr @.src, i32 170, i32 28 }, ptr @0 }
 
 ; Function Attrs: nounwind uwtable
-define hidden void @b3CreateStack(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3Stack) align 8 captures(none) initializes((0, 800)) %0, i32 noundef %1) local_unnamed_addr #0 !func_sanitize !44 {
+define hidden void @b3CreateStack(ptr dead_on_unwind noalias writable sret(%struct.b3Stack) align 8 initializes((0, 800)) %0, i32 noundef %1) local_unnamed_addr #0 !func_sanitize !44 {
 bb.a:
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(792) %2, i8 0, i64 792, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(800) %0, i8 0, i64 800, i1 false)
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i32 %1, ptr %i.a, align 8, !tbaa !12
   %i.b = sext i32 %1 to i64

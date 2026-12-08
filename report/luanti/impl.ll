@@ -204,10 +204,11 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
   call void @_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EEC2IN3con14BufferedPacketESaIvEJRjEEERPT_St20_Sp_alloc_shared_tagIT0_EDpOT1_(ptr noundef nonnull align 8 dereferenceable(8) %i.f, ptr noundef nonnull align 8 dereferenceable(16) %0, ptr nonnull %6, ptr noundef nonnull align 4 dereferenceable(4) %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #29, !noalias !342
-  %i.g = load ptr, ptr %0, align 8, !tbaa !51     ; 2 uses
+  %i.g = load ptr, ptr %0, align 8, !tbaa !51
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 28
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(22) %i.h, ptr noundef nonnull align 4 dereferenceable(22) %1, i64 22, i1 false), !tbaa.struct !54
-  %i.i = load ptr, ptr %i.g, align 8, !tbaa !42
+  %7 = load ptr, ptr %0, align 8, !tbaa !51
+  %i.i = load ptr, ptr %7, align 8, !tbaa !42
   %i.j = call noundef i32 @llvm.bswap.i32(i32 %3)
   store i32 %i.j, ptr %i.i, align 1
   %i.k = load ptr, ptr %0, align 8, !tbaa !51

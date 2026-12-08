@@ -204,12 +204,12 @@ begin_hunk_0_@_GLOBAL__sub_I_xray_graph_diff.cpp:bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %23) #21
   %i.an = getelementptr inbounds nuw i8, ptr %23, i64 16 ; 3 uses
   store ptr %i.an, ptr %23, align 8, !tbaa !25, !alias.scope !730
-  %i.ao = getelementptr inbounds nuw i8, ptr %23, i64 8 ; 3 uses
+  %i.ao = getelementptr inbounds nuw i8, ptr %23, i64 8 ; 4 uses
   store i32 0, ptr %i.ao, align 8, !tbaa !137, !alias.scope !730
   %i.ap = getelementptr inbounds nuw i8, ptr %23, i64 12
   store i32 4, ptr %i.ap, align 4, !tbaa !146, !alias.scope !730
   call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(176) %23, ptr noundef nonnull %i.an, i64 noundef 8, i64 noundef 40) #21
-  %.pre8.pre.i.i.i.i.i.i = load i32, ptr %i.ao, align 8, !tbaa !137, !alias.scope !730 ; 2 uses
+  %.pre8.pre.i.i.i.i.i.i = load i32, ptr %i.ao, align 8, !tbaa !137, !alias.scope !730
   %i.aq = zext i32 %.pre8.pre.i.i.i.i.i.i to i64
   %.pre.i.i.i.i = load ptr, ptr %23, align 8, !tbaa !25, !alias.scope !730
   %i.ar = getelementptr inbounds nuw [40 x i8], ptr %.pre.i.i.i.i, i64 %i.aq ; 40 uses
@@ -292,7 +292,8 @@ begin_hunk_0_@_GLOBAL__sub_I_xray_graph_diff.cpp:bb.a
   store ptr @.str.79, ptr %.sroa.49.0..sroa_idx.i, align 1
   %.sroa.50.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ar, i64 312
   store i64 21, ptr %.sroa.50.0..sroa_idx.i, align 1
-  %i.as = add i32 %.pre8.pre.i.i.i.i.i.i, 8
+  %.pre.i.i.i.i.i.i = load i32, ptr %i.ao, align 8, !tbaa !137, !alias.scope !730
+  %i.as = add i32 %.pre.i.i.i.i.i.i, 8
   store i32 %i.as, ptr %i.ao, align 8, !tbaa !137, !alias.scope !730
   call void @_ZN4llvm2cl6OptionC2ENS0_18NumOccurrencesFlagENS0_12OptionHiddenE(ptr noundef nonnull align 8 dereferenceable(120) @_ZL18GraphDiffEdgeLabel, i32 noundef 0, i32 noundef 0) #21
   store i32 0, ptr getelementptr inbounds nuw (i8, ptr @_ZL18GraphDiffEdgeLabel, i64 120), align 8, !tbaa !142
@@ -345,12 +346,12 @@ __cxx_global_var_init.60.exit:                    ; preds = %bb.a, %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #21
   %i.ay = getelementptr inbounds nuw i8, ptr %19, i64 16 ; 3 uses
   store ptr %i.ay, ptr %19, align 8, !tbaa !25, !alias.scope !731
-  %i.az = getelementptr inbounds nuw i8, ptr %19, i64 8 ; 3 uses
+  %i.az = getelementptr inbounds nuw i8, ptr %19, i64 8 ; 4 uses
   store i32 0, ptr %i.az, align 8, !tbaa !137, !alias.scope !731
   %i.ba = getelementptr inbounds nuw i8, ptr %19, i64 12
   store i32 4, ptr %i.ba, align 4, !tbaa !146, !alias.scope !731
   call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(176) %19, ptr noundef nonnull %i.ay, i64 noundef 8, i64 noundef 40) #21
-  %.pre8.pre.i.i.i.i.i.i10 = load i32, ptr %i.az, align 8, !tbaa !137, !alias.scope !731 ; 2 uses
+  %.pre8.pre.i.i.i.i.i.i10 = load i32, ptr %i.az, align 8, !tbaa !137, !alias.scope !731
   %i.bb = zext i32 %.pre8.pre.i.i.i.i.i.i10 to i64
   %.pre.i.i.i.i11 = load ptr, ptr %19, align 8, !tbaa !25, !alias.scope !731
   %i.bc = getelementptr inbounds nuw [40 x i8], ptr %.pre.i.i.i.i11, i64 %i.bb ; 40 uses
@@ -433,7 +434,8 @@ __cxx_global_var_init.60.exit:                    ; preds = %bb.a, %bb.b
   store ptr @.str.79, ptr %.sroa.49.0..sroa_idx.i49, align 1
   %.sroa.50.0..sroa_idx.i50 = getelementptr inbounds nuw i8, ptr %i.bc, i64 312
   store i64 21, ptr %.sroa.50.0..sroa_idx.i50, align 1
-  %i.bd = add i32 %.pre8.pre.i.i.i.i.i.i10, 8
+  %.pre.i.i.i.i.i.i51 = load i32, ptr %i.az, align 8, !tbaa !137, !alias.scope !731
+  %i.bd = add i32 %.pre.i.i.i.i.i.i51, 8
   store i32 %i.bd, ptr %i.az, align 8, !tbaa !137, !alias.scope !731
   call void @_ZN4llvm2cl6OptionC2ENS0_18NumOccurrencesFlagENS0_12OptionHiddenE(ptr noundef nonnull align 8 dereferenceable(120) @_ZL18GraphDiffEdgeColor, i32 noundef 0, i32 noundef 0) #21
   store i32 0, ptr getelementptr inbounds nuw (i8, ptr @_ZL18GraphDiffEdgeColor, i64 120), align 8, !tbaa !142
@@ -486,12 +488,12 @@ __cxx_global_var_init.83.exit:                    ; preds = %__cxx_global_var_in
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #21
   %i.bj = getelementptr inbounds nuw i8, ptr %15, i64 16 ; 3 uses
   store ptr %i.bj, ptr %15, align 8, !tbaa !25, !alias.scope !732
-  %i.bk = getelementptr inbounds nuw i8, ptr %15, i64 8 ; 3 uses
+  %i.bk = getelementptr inbounds nuw i8, ptr %15, i64 8 ; 4 uses
   store i32 0, ptr %i.bk, align 8, !tbaa !137, !alias.scope !732
   %i.bl = getelementptr inbounds nuw i8, ptr %15, i64 12
   store i32 4, ptr %i.bl, align 4, !tbaa !146, !alias.scope !732
   call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(176) %15, ptr noundef nonnull %i.bj, i64 noundef 8, i64 noundef 40) #21
-  %.pre8.pre.i.i.i.i.i.i52 = load i32, ptr %i.bk, align 8, !tbaa !137, !alias.scope !732 ; 2 uses
+  %.pre8.pre.i.i.i.i.i.i52 = load i32, ptr %i.bk, align 8, !tbaa !137, !alias.scope !732
   %i.bm = zext i32 %.pre8.pre.i.i.i.i.i.i52 to i64
   %.pre.i.i.i.i53 = load ptr, ptr %15, align 8, !tbaa !25, !alias.scope !732
   %i.bn = getelementptr inbounds nuw [40 x i8], ptr %.pre.i.i.i.i53, i64 %i.bm ; 40 uses
@@ -574,7 +576,8 @@ __cxx_global_var_init.83.exit:                    ; preds = %__cxx_global_var_in
   store ptr @.str.79, ptr %.sroa.49.0..sroa_idx.i91, align 1
   %.sroa.50.0..sroa_idx.i92 = getelementptr inbounds nuw i8, ptr %i.bn, i64 312
   store i64 21, ptr %.sroa.50.0..sroa_idx.i92, align 1
-  %i.bo = add i32 %.pre8.pre.i.i.i.i.i.i52, 8
+  %.pre.i.i.i.i.i.i94 = load i32, ptr %i.bk, align 8, !tbaa !137, !alias.scope !732
+  %i.bo = add i32 %.pre.i.i.i.i.i.i94, 8
   store i32 %i.bo, ptr %i.bk, align 8, !tbaa !137, !alias.scope !732
   call void @_ZN4llvm2cl6OptionC2ENS0_18NumOccurrencesFlagENS0_12OptionHiddenE(ptr noundef nonnull align 8 dereferenceable(120) @_ZL20GraphDiffVertexLabel, i32 noundef 0, i32 noundef 0) #21
   store i32 0, ptr getelementptr inbounds nuw (i8, ptr @_ZL20GraphDiffVertexLabel, i64 120), align 8, !tbaa !142
@@ -627,12 +630,12 @@ __cxx_global_var_init.90.exit:                    ; preds = %__cxx_global_var_in
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #21
   %i.bu = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 3 uses
   store ptr %i.bu, ptr %11, align 8, !tbaa !25, !alias.scope !733
-  %i.bv = getelementptr inbounds nuw i8, ptr %11, i64 8 ; 3 uses
+  %i.bv = getelementptr inbounds nuw i8, ptr %11, i64 8 ; 4 uses
   store i32 0, ptr %i.bv, align 8, !tbaa !137, !alias.scope !733
   %i.bw = getelementptr inbounds nuw i8, ptr %11, i64 12
   store i32 4, ptr %i.bw, align 4, !tbaa !146, !alias.scope !733
   call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(176) %11, ptr noundef nonnull %i.bu, i64 noundef 8, i64 noundef 40) #21
-  %.pre8.pre.i.i.i.i.i.i94 = load i32, ptr %i.bv, align 8, !tbaa !137, !alias.scope !733 ; 2 uses
+  %.pre8.pre.i.i.i.i.i.i94 = load i32, ptr %i.bv, align 8, !tbaa !137, !alias.scope !733
   %i.bx = zext i32 %.pre8.pre.i.i.i.i.i.i94 to i64
   %.pre.i.i.i.i95 = load ptr, ptr %11, align 8, !tbaa !25, !alias.scope !733
   %i.by = getelementptr inbounds nuw [40 x i8], ptr %.pre.i.i.i.i95, i64 %i.bx ; 40 uses
@@ -715,7 +718,8 @@ __cxx_global_var_init.90.exit:                    ; preds = %__cxx_global_var_in
   store ptr @.str.79, ptr %.sroa.49.0..sroa_idx.i133, align 1
   %.sroa.50.0..sroa_idx.i134 = getelementptr inbounds nuw i8, ptr %i.by, i64 312
   store i64 21, ptr %.sroa.50.0..sroa_idx.i134, align 1
-  %i.bz = add i32 %.pre8.pre.i.i.i.i.i.i94, 8
+  %.pre.i.i.i.i.i.i137 = load i32, ptr %i.bv, align 8, !tbaa !137, !alias.scope !733
+  %i.bz = add i32 %.pre.i.i.i.i.i.i137, 8
   store i32 %i.bz, ptr %i.bv, align 8, !tbaa !137, !alias.scope !733
   call void @_ZN4llvm2cl6OptionC2ENS0_18NumOccurrencesFlagENS0_12OptionHiddenE(ptr noundef nonnull align 8 dereferenceable(120) @_ZL20GraphDiffVertexColor, i32 noundef 0, i32 noundef 0) #21
   store i32 0, ptr getelementptr inbounds nuw (i8, ptr @_ZL20GraphDiffVertexColor, i64 120), align 8, !tbaa !142

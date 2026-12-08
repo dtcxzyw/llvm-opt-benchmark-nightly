@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.a
 _ZNSt12_Vector_baseIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EE11_M_allocateEm.exit.i: ; preds = %bb.c
   %i.e = mul nuw nsw i64 %i.b, 40
   %i.f = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.e) #15
-          to label %_ZNSt6vectorIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EE7reserveEm.exit unwind label %.loopexit.split-lp ; 7 uses
+          to label %_ZNSt6vectorIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EE7reserveEm.exit unwind label %.loopexit.split-lp ; 6 uses
 
 _ZNSt6vectorIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EE7reserveEm.exit: ; preds = %_ZNSt12_Vector_baseIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EE11_M_allocateEm.exit.i
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -222,13 +222,12 @@ _ZNSt6vectorIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EE
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 %.fr
   %i.l = ptrtoint ptr %i.k to i64
   %i.m = ptrtoint ptr %2 to i64
-  %i.n = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
+  %i.n = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   br i1 %.not.i.i, label %._crit_edge, label %.lr.ph70.split
 
 .lr.ph70.split:                                   ; preds = %.lr.ph70, %.critedge
-  %5 = phi ptr [ %6, %.critedge ], [ %i.f, %.lr.ph70 ] ; 17 uses
   %.02068 = phi ptr [ %i.bz, %.critedge ], [ %i.i, %.lr.ph70 ] ; 6 uses
-  %i.o = phi ptr [ %i.by, %.critedge ], [ %i.h, %.lr.ph70 ] ; 9 uses
+  %i.o = phi ptr [ %i.by, %.critedge ], [ %i.h, %.lr.ph70 ] ; 14 uses
   %i.p = phi ptr [ %i.bx, %.critedge ], [ %i.f, %.lr.ph70 ] ; 15 uses
   %.sroa.0.0.copyload45 = load i64, ptr %.02068, align 8, !tbaa !18 ; 6 uses
   %.sroa.8.0..020.sroa_idx = getelementptr inbounds nuw i8, ptr %.02068, i64 8
@@ -275,6 +274,7 @@ _ZNKSt17basic_string_viewIcSt11char_traitsIcEE4findES2_m.exit: ; preds = %_ZNSt1
 
 bb.f:                                             ; preds = %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4findES2_m.exit
   %i.ac = getelementptr inbounds nuw i8, ptr %.02068, i64 16 ; 2 uses
+  %5 = load ptr, ptr %i.n, align 8, !tbaa !23     ; 7 uses
   %.not.i = icmp eq ptr %5, %i.o
   br i1 %.not.i, label %bb.h, label %bb.g
 
@@ -296,7 +296,7 @@ bb.g:                                             ; preds = %bb.f
   br label %_ZNSt6vectorIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EE12emplace_backIJRSt17basic_string_viewIcSt11char_traitsIcEERKSA_RmEEERS3_DpOT_.exit
 
 bb.h:                                             ; preds = %bb.f
-  %i.ag = ptrtoint ptr %5 to i64
+  %i.ag = ptrtoint ptr %i.o to i64
   %i.ah = ptrtoint ptr %i.p to i64
   %i.ai = sub i64 %i.ag, %i.ah                    ; 4 uses
   %i.aj = icmp eq i64 %i.ai, 9223372036854775800
@@ -338,7 +338,7 @@ _ZNKSt6vectorIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_E
   store ptr %.sroa.2.0.copyload.i.i34, ptr %.sroa.2.0..sroa_idx.i29.i, align 8, !tbaa !19
   %i.at = getelementptr inbounds nuw i8, ptr %i.ar, i64 32
   store i64 %i.aa, ptr %i.at, align 8, !tbaa !17
-  %.not10.i.i.i.i35 = icmp eq ptr %i.p, %5
+  %.not10.i.i.i.i35 = icmp eq ptr %i.p, %i.o
   br i1 %.not10.i.i.i.i35, label %_ZNSt6vectorIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit36.i, label %.lr.ph.i.i.i.i36
 
 .lr.ph.i.i.i.i36:                                 ; preds = %.noexc43, %.lr.ph.i.i.i.i36
@@ -347,7 +347,7 @@ _ZNKSt6vectorIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_E
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.012.i.i.i.i37, ptr noundef nonnull align 8 dereferenceable(40) %.0911.i.i.i.i38, i64 40, i1 false), !tbaa.struct !25, !alias.scope !43
   %i.au = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i38, i64 40 ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i37, i64 40 ; 2 uses
-  %.not.i.i.i.i39 = icmp eq ptr %i.au, %5
+  %.not.i.i.i.i39 = icmp eq ptr %i.au, %i.o
   br i1 %.not.i.i.i.i39, label %_ZNSt6vectorIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit36.i, label %.lr.ph.i.i.i.i36, !llvm.loop !37
 
 _ZNSt6vectorIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit36.i: ; preds = %.lr.ph.i.i.i.i36, %.noexc43
@@ -366,7 +366,7 @@ bb.j:                                             ; preds = %_ZNSt6vectorIN4absl
   br label %_ZNSt6vectorIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EE12emplace_backIJRSt17basic_string_viewIcSt11char_traitsIcEERKSA_RmEEERS3_DpOT_.exit
 
 _ZNSt6vectorIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EE12emplace_backIJRSt17basic_string_viewIcSt11char_traitsIcEERKSA_RmEEERS3_DpOT_.exit: ; preds = %.noexc26, %bb.g
-  %i.ay = phi ptr [ %i.aw, %.noexc26 ], [ %i.af, %bb.g ] ; 4 uses
+  %i.ay = phi ptr [ %i.aw, %.noexc26 ], [ %i.af, %bb.g ]
   %i.az = phi ptr [ %i.aq, %.noexc26 ], [ %i.p, %bb.g ] ; 6 uses
   %i.ba = phi ptr [ %i.ax, %.noexc26 ], [ %i.o, %bb.g ] ; 3 uses
   %i.bb = ptrtoint ptr %i.ay to i64
@@ -413,21 +413,20 @@ bb.k:                                             ; preds = %.lr.ph
   br label %bb.l
 
 .loopexit.split-lp:                               ; preds = %bb.i, %_ZNSt12_Vector_baseIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EE11_M_allocateEm.exit.i, %bb.b
-  %i.bt = phi ptr [ %5, %bb.i ], [ null, %_ZNSt12_Vector_baseIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EE11_M_allocateEm.exit.i ], [ null, %bb.b ]
+  %i.bt = phi ptr [ %i.o, %bb.i ], [ null, %_ZNSt12_Vector_baseIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EE11_M_allocateEm.exit.i ], [ null, %bb.b ]
   %i.bu = phi ptr [ %i.p, %bb.i ], [ null, %_ZNSt12_Vector_baseIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EE11_M_allocateEm.exit.i ], [ null, %bb.b ]
   %lpad.loopexit.split-lp = landingpad { ptr, i32 }
           cleanup
   br label %bb.l
 
 bb.l:                                             ; preds = %.loopexit.split-lp, %.loopexit
-  %i.bv = phi ptr [ %5, %.loopexit ], [ %i.bt, %.loopexit.split-lp ]
+  %i.bv = phi ptr [ %i.o, %.loopexit ], [ %i.bt, %.loopexit.split-lp ]
   %i.bw = phi ptr [ %i.p, %.loopexit ], [ %i.bu, %.loopexit.split-lp ] ; 3 uses
   %lpad.phi = phi { ptr, i32 } [ %lpad.loopexit, %.loopexit ], [ %lpad.loopexit.split-lp, %.loopexit.split-lp ]
   %.not.i.i.i = icmp eq ptr %i.bw, null
   br i1 %.not.i.i.i, label %_ZNSt6vectorIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EED2Ev.exit, label %bb.m
 
 .critedge:                                        ; preds = %_ZNSt11char_traitsIcE4findEPKcmRS1_.exit.i.i, %bb.e, %bb.d, %bb.k, %.lr.ph, %_ZNSt6vectorIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EE12emplace_backIJRSt17basic_string_viewIcSt11char_traitsIcEERKSA_RmEEERS3_DpOT_.exit, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4findES2_m.exit, %.lr.ph70.split
-  %6 = phi ptr [ %i.ay, %_ZNSt6vectorIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EE12emplace_backIJRSt17basic_string_viewIcSt11char_traitsIcEERKSA_RmEEERS3_DpOT_.exit ], [ %5, %.lr.ph70.split ], [ %5, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4findES2_m.exit ], [ %i.ay, %bb.k ], [ %i.ay, %.lr.ph ], [ %5, %bb.d ], [ %5, %bb.e ], [ %5, %_ZNSt11char_traitsIcE4findEPKcmRS1_.exit.i.i ]
   %i.bx = phi ptr [ %i.az, %_ZNSt6vectorIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EE12emplace_backIJRSt17basic_string_viewIcSt11char_traitsIcEERKSA_RmEEERS3_DpOT_.exit ], [ %i.p, %.lr.ph70.split ], [ %i.p, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4findES2_m.exit ], [ %i.az, %bb.k ], [ %i.az, %.lr.ph ], [ %i.p, %bb.d ], [ %i.p, %bb.e ], [ %i.p, %_ZNSt11char_traitsIcE4findEPKcmRS1_.exit.i.i ] ; 2 uses
   %i.by = phi ptr [ %i.ba, %_ZNSt6vectorIN4absl12lts_2026052616strings_internal18ViableSubstitutionESaIS3_EE12emplace_backIJRSt17basic_string_viewIcSt11char_traitsIcEERKSA_RmEEERS3_DpOT_.exit ], [ %i.o, %.lr.ph70.split ], [ %i.o, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4findES2_m.exit ], [ %i.ba, %bb.k ], [ %i.ba, %.lr.ph ], [ %i.o, %bb.d ], [ %i.o, %bb.e ], [ %i.o, %_ZNSt11char_traitsIcE4findEPKcmRS1_.exit.i.i ] ; 2 uses
   %i.bz = getelementptr inbounds nuw i8, ptr %.02068, i64 32 ; 2 uses

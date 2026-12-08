@@ -37,7 +37,7 @@ target triple = "x86_64-pc-linux-gnu"
 @27 = private unnamed_addr global { { ptr, i32, i32 }, ptr, i8, i8 } { { ptr, i32, i32 } { ptr @.src, i32 93, i32 2 }, ptr @3, i8 3, i8 1 }
 
 ; Function Attrs: nounwind uwtable
-define hidden void @b3CreateBlockAllocator(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3BlockAllocator) align 8 captures(none) %0, i32 noundef %1, i32 noundef %2) local_unnamed_addr #0 !func_sanitize !29 {
+define hidden void @b3CreateBlockAllocator(ptr dead_on_unwind noalias writable sret(%struct.b3BlockAllocator) align 8 %0, i32 noundef %1, i32 noundef %2) local_unnamed_addr #0 !func_sanitize !29 {
 bb.a:
   %i.a = tail call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %1, i32 -1) ; 2 uses
   %i.b = extractvalue { i32, i1 } %i.a, 1, !nosanitize !9
@@ -62,13 +62,19 @@ bb.d:                                             ; preds = %bb.c
   unreachable, !nosanitize !9
 
 bb.e:                                             ; preds = %bb.c
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 12
-  %i.l = getelementptr inbounds nuw i8, ptr %0, i64 24
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %0, i8 0, i64 40, i1 false)
-  store i32 %i.g, ptr %i.l, align 8, !tbaa !15
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
+  store i32 0, ptr %i.j, align 8, !tbaa !15
+  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
+  store i32 0, ptr %i.k, align 4, !tbaa !16
+  %i.l = getelementptr inbounds nuw i8, ptr %0, i64 24
+  store i32 %i.g, ptr %i.l, align 8, !tbaa !17
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store ptr null, ptr %3, align 8, !tbaa !18
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 28
-  store i32 0, ptr %i.m, align 4, !tbaa !16
+  store i32 0, ptr %i.m, align 4, !tbaa !19
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 32
+  store i32 0, ptr %4, align 8, !tbaa !20
   %i.n = icmp sgt i32 %2, 0
   br i1 %i.n, label %bb.f, label %.loopexit
 
@@ -85,40 +91,37 @@ bb.g:                                             ; preds = %bb.f
 .lr.ph:                                           ; preds = %bb.f
   %i.r = extractvalue { i32, i1 } %i.o, 0, !nosanitize !9
   %i.s = add nsw i32 %i.r, -1
-  %i.t = lshr i32 %i.s, 8                         ; 4 uses
+  %i.t = lshr i32 %i.s, 8                         ; 3 uses
   %i.u = shl nuw nsw i32 %i.t, 3
   %i.v = tail call ptr @b3GrowAlloc(ptr noundef null, i32 noundef 0, i32 noundef %i.u) #6
-  %3 = freeze ptr %i.v                            ; 4 uses
-  store ptr %3, ptr %0, align 8, !tbaa !17
-  store i32 %i.t, ptr %i.k, align 4, !tbaa !18
-  store i32 %i.t, ptr %i.j, align 8, !tbaa !19
+  store ptr %i.v, ptr %0, align 8, !tbaa !21
+  store i32 %i.t, ptr %i.k, align 4, !tbaa !16
+  store i32 %i.t, ptr %i.j, align 8, !tbaa !15
   %i.w = add i32 %i.g, 8388608
   %i.x = icmp ult i32 %i.w, 16777216
   %i.y = shl nsw i32 %i.g, 8
-  %i.z = sext i32 %i.y to i64                     ; 2 uses
-  %4 = ptrtoint ptr %3 to i64                     ; 3 uses
-  br i1 %i.x, label %.lr.ph.split, label %bb.h, !prof !20, !nosanitize !9
+  %i.z = sext i32 %i.y to i64
+  br i1 %i.x, label %.split27.us, label %bb.h, !prof !22, !nosanitize !9
 
-.lr.ph.split:                                     ; preds = %.lr.ph
-  %.not = icmp eq ptr %3, null
-  br i1 %.not, label %.split27.us, label %.lr.ph.split.split.preheader, !prof !10
-
-.lr.ph.split.split.preheader:                     ; preds = %.lr.ph.split
-  %wide.trip.count = zext nneg i32 %i.t to i64
+.split27.us:                                      ; preds = %.lr.ph
+  %5 = load ptr, ptr %0, align 8                  ; 3 uses
+  %6 = ptrtoint ptr %5 to i64                     ; 3 uses
+  %7 = icmp ne ptr %5, null                       ; 2 uses
+  %8 = load i32, ptr %i.j, align 8
+  %9 = sext i32 %8 to i64
   br label %.lr.ph.split.split
 
-.split27.us:                                      ; preds = %.lr.ph.split
-  %5 = tail call ptr @b3Alloc(i64 noundef %i.z) #6 ; 0 uses
-  br label %.split27
-
-.lr.ph.split.split:                               ; preds = %.lr.ph.split.split.preheader, %bb.j
-  %indvars.iv = phi i64 [ 0, %.lr.ph.split.split.preheader ], [ %indvars.iv.next, %bb.j ] ; 3 uses
+.lr.ph.split.split:                               ; preds = %.split27.us, %bb.j
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.j ], [ 0, %.split27.us ] ; 3 uses
   %i.aa = tail call ptr @b3Alloc(i64 noundef %i.z) #6
-  %i.ab = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %indvars.iv ; 2 uses
+  %i.ab = getelementptr inbounds nuw [8 x i8], ptr %5, i64 %indvars.iv ; 2 uses
   %i.ac = shl nuw nsw i64 %indvars.iv, 3
-  %i.ad = add i64 %i.ac, %4, !nosanitize !9       ; 2 uses
-  %.not30 = icmp ult i64 %i.ad, %4, !nosanitize !9
-  br i1 %.not30, label %.split.us, label %bb.i, !prof !10, !nosanitize !9
+  %i.ad = add i64 %i.ac, %6, !nosanitize !9       ; 3 uses
+  %10 = icmp eq i64 %i.ad, 0
+  %11 = xor i1 %7, %10
+  %12 = icmp uge i64 %i.ad, %6, !nosanitize !9
+  %13 = and i1 %12, %11, !nosanitize !9
+  br i1 %13, label %bb.i, label %.split.us, !prof !22, !nosanitize !9
 
 bb.h:                                             ; preds = %.lr.ph
   %i.ae = zext i32 %i.g to i64, !nosanitize !9
@@ -126,25 +129,25 @@ bb.h:                                             ; preds = %.lr.ph
   unreachable, !nosanitize !9
 
 .split.us:                                        ; preds = %.lr.ph.split.split
-  tail call void @__ubsan_handle_pointer_overflow_abort(ptr nonnull @6, i64 %4, i64 %i.ad) #5, !nosanitize !9
+  tail call void @__ubsan_handle_pointer_overflow_abort(ptr nonnull @6, i64 %6, i64 %i.ad) #5, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.i:                                             ; preds = %.lr.ph.split.split
   %i.af = ptrtoint ptr %i.ab to i64, !nosanitize !9 ; 2 uses
   %i.ag = and i64 %i.af, 7, !nosanitize !9
   %i.ah = icmp eq i64 %i.ag, 0, !nosanitize !9
-  br i1 %i.ah, label %bb.j, label %.split27, !prof !20, !nosanitize !9
+  %14 = and i1 %7, %i.ah
+  br i1 %14, label %bb.j, label %.split27, !prof !22, !nosanitize !9
 
-.split27:                                         ; preds = %bb.i, %.split27.us
-  %.us-phi28 = phi i64 [ 0, %.split27.us ], [ %i.af, %bb.i ]
-  tail call void @__ubsan_handle_type_mismatch_v1_abort(ptr nonnull @8, i64 %.us-phi28) #5, !nosanitize !9
+.split27:                                         ; preds = %bb.i
+  tail call void @__ubsan_handle_type_mismatch_v1_abort(ptr nonnull @8, i64 %i.af) #5, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.j:                                             ; preds = %bb.i
-  store ptr %i.aa, ptr %i.ab, align 8, !tbaa !23
+  store ptr %i.aa, ptr %i.ab, align 8, !tbaa !25
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %.loopexit, label %.lr.ph.split.split, !llvm.loop !28
+  %15 = icmp slt i64 %indvars.iv.next, %9
+  br i1 %15, label %.lr.ph.split.split, label %.loopexit, !llvm.loop !28
 
 .loopexit:                                        ; preds = %bb.j, %bb.e
   ret void
@@ -191,13 +194,13 @@ bb.a:
 .lr.ph:                                           ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.h = load i32, ptr %i.f, align 8, !tbaa !19
+  %i.h = load i32, ptr %i.f, align 8, !tbaa !15
   %i.i = icmp sgt i32 %i.h, 0
   br i1 %i.i, label %.lr.ph57, label %.split.us
 
 .lr.ph57:                                         ; preds = %.lr.ph, %bb.d
   %indvars.iv = phi i64 [ %indvars.iv.next, %bb.d ], [ 0, %.lr.ph ] ; 3 uses
-  %i.j = load ptr, ptr %0, align 8, !tbaa !17     ; 3 uses
+  %i.j = load ptr, ptr %0, align 8, !tbaa !21     ; 3 uses
   %i.k = getelementptr inbounds nuw [8 x i8], ptr %i.j, i64 %indvars.iv ; 2 uses
   %i.l = shl nuw nsw i64 %indvars.iv, 3
   %i.m = ptrtoint ptr %i.j to i64, !nosanitize !9 ; 3 uses
@@ -207,28 +210,28 @@ bb.a:
   %i.q = xor i1 %i.o, %i.p
   %i.r = icmp uge i64 %i.n, %i.m, !nosanitize !9
   %i.s = and i1 %i.r, %i.q, !nosanitize !9
-  br i1 %i.s, label %bb.b, label %.split41.us, !prof !20, !nosanitize !9
+  br i1 %i.s, label %bb.b, label %.split41.us, !prof !22, !nosanitize !9
 
 bb.b:                                             ; preds = %.lr.ph57
   %i.t = ptrtoint ptr %i.k to i64, !nosanitize !9 ; 2 uses
   %i.u = and i64 %i.t, 7, !nosanitize !9
   %i.v = icmp eq i64 %i.u, 0, !nosanitize !9
   %i.w = and i1 %i.o, %i.v
-  br i1 %i.w, label %bb.c, label %.split45.us, !prof !20, !nosanitize !9
+  br i1 %i.w, label %bb.c, label %.split45.us, !prof !22, !nosanitize !9
 
 bb.c:                                             ; preds = %bb.b
-  %i.x = load i32, ptr %i.g, align 8, !tbaa !15   ; 3 uses
+  %i.x = load i32, ptr %i.g, align 8, !tbaa !17   ; 3 uses
   %i.y = add i32 %i.x, 8388608
   %i.z = icmp ult i32 %i.y, 16777216
-  br i1 %i.z, label %bb.d, label %.split48.us, !prof !20, !nosanitize !9
+  br i1 %i.z, label %bb.d, label %.split48.us, !prof !22, !nosanitize !9
 
 bb.d:                                             ; preds = %bb.c
-  %i.aa = load ptr, ptr %i.k, align 8, !tbaa !23
+  %i.aa = load ptr, ptr %i.k, align 8, !tbaa !25
   %i.ab = shl nsw i32 %i.x, 8
   %i.ac = sext i32 %i.ab to i64
   tail call void @b3Free(ptr noundef %i.aa, i64 noundef %i.ac) #6
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %i.ad = load i32, ptr %i.f, align 8, !tbaa !19
+  %i.ad = load i32, ptr %i.f, align 8, !tbaa !15
   %i.ae = sext i32 %i.ad to i64
   %i.af = icmp slt i64 %indvars.iv.next, %i.ae
   br i1 %i.af, label %.lr.ph57, label %.split.us
@@ -252,8 +255,8 @@ bb.e:                                             ; preds = %bb.a
 
 .split.us:                                        ; preds = %bb.d, %.lr.ph
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 12
-  %i.ai = load ptr, ptr %0, align 8, !tbaa !17
-  %i.aj = load i32, ptr %i.ah, align 4, !tbaa !18
+  %i.ai = load ptr, ptr %0, align 8, !tbaa !21
+  %i.aj = load i32, ptr %i.ah, align 4, !tbaa !16
   %i.ak = sext i32 %i.aj to i64
   %i.al = shl nsw i64 %i.ak, 3
   tail call void @b3Free(ptr noundef %i.ai, i64 noundef %i.al) #6
@@ -271,7 +274,7 @@ bb.a:
   %i.c = and i64 %i.b, 7, !nosanitize !9
   %i.d = icmp eq i64 %i.c, 0, !nosanitize !9
   %i.e = and i1 %i.a, %i.d, !nosanitize !9
-  br i1 %i.e, label %bb.c, label %bb.b, !prof !20, !nosanitize !9
+  br i1 %i.e, label %bb.c, label %bb.b, !prof !22, !nosanitize !9
 
 bb.b:                                             ; preds = %bb.a
   tail call void @__ubsan_handle_type_mismatch_v1_abort(ptr nonnull @14, i64 %i.b) #5, !nosanitize !9
@@ -279,7 +282,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
-  %i.g = load i32, ptr %i.f, align 8, !tbaa !25   ; 2 uses
+  %i.g = load i32, ptr %i.f, align 8, !tbaa !20   ; 2 uses
   %i.h = tail call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %i.g, i32 1), !nosanitize !9 ; 2 uses
   %i.i = extractvalue { i32, i1 } %i.h, 1, !nosanitize !9
   br i1 %i.i, label %bb.d, label %bb.e, !prof !10, !nosanitize !9
@@ -291,9 +294,9 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.c
   %i.k = extractvalue { i32, i1 } %i.h, 0, !nosanitize !9
-  store i32 %i.k, ptr %i.f, align 8, !tbaa !25
+  store i32 %i.k, ptr %i.f, align 8, !tbaa !20
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.m = load ptr, ptr %i.l, align 8, !tbaa !26   ; 4 uses
+  %i.m = load ptr, ptr %i.l, align 8, !tbaa !18   ; 4 uses
   %.not = icmp eq ptr %i.m, null
   br i1 %.not, label %bb.i, label %bb.f
 
@@ -301,7 +304,7 @@ bb.f:                                             ; preds = %bb.e
   %i.n = ptrtoint ptr %i.m to i64, !nosanitize !9 ; 2 uses
   %i.o = and i64 %i.n, 7, !nosanitize !9
   %i.p = icmp eq i64 %i.o, 0, !nosanitize !9
-  br i1 %i.p, label %bb.h, label %bb.g, !prof !20, !nosanitize !9
+  br i1 %i.p, label %bb.h, label %bb.g, !prof !22, !nosanitize !9
 
 bb.g:                                             ; preds = %bb.f
   tail call void @__ubsan_handle_type_mismatch_v1_abort(ptr nonnull @16, i64 %i.n) #5, !nosanitize !9
@@ -309,12 +312,12 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.f
   %i.q = load ptr, ptr %i.m, align 8, !tbaa !27
-  store ptr %i.q, ptr %i.l, align 8, !tbaa !26
+  store ptr %i.q, ptr %i.l, align 8, !tbaa !18
   br label %bb.ab
 
 bb.i:                                             ; preds = %bb.e
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 2 uses
-  %i.s = load i32, ptr %i.r, align 4, !tbaa !16   ; 4 uses
+  %i.s = load i32, ptr %i.r, align 4, !tbaa !19   ; 4 uses
   %i.t = tail call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %i.s, i32 1), !nosanitize !9 ; 2 uses
   %i.u = extractvalue { i32, i1 } %i.t, 1, !nosanitize !9
   br i1 %i.u, label %bb.j, label %bb.k, !prof !10, !nosanitize !9
@@ -326,40 +329,40 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.i
   %i.w = extractvalue { i32, i1 } %i.t, 0, !nosanitize !9
-  store i32 %i.w, ptr %i.r, align 4, !tbaa !16
+  store i32 %i.w, ptr %i.r, align 4, !tbaa !19
   %i.x = ashr i32 %i.s, 8                         ; 6 uses
   %i.y = add nsw i32 %i.x, 1                      ; 3 uses
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.aa = load i32, ptr %i.z, align 8, !tbaa !19  ; 2 uses
+  %i.aa = load i32, ptr %i.z, align 8, !tbaa !15  ; 2 uses
   %.not45 = icmp slt i32 %i.x, %i.aa
   br i1 %.not45, label %.loopexit, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
-  %i.ac = load i32, ptr %i.ab, align 4, !tbaa !18 ; 2 uses
+  %i.ac = load i32, ptr %i.ab, align 4, !tbaa !16 ; 2 uses
   %.not46 = icmp sgt i32 %i.ac, %i.x
   br i1 %.not46, label %.lr.ph, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
   %i.ad = shl i32 %i.ac, 3
   %i.ae = shl nsw i32 %i.y, 3
-  %i.af = load ptr, ptr %0, align 8, !tbaa !17
+  %i.af = load ptr, ptr %0, align 8, !tbaa !21
   %i.ag = tail call ptr @b3GrowAlloc(ptr noundef %i.af, i32 noundef %i.ad, i32 noundef %i.ae) #6
-  store ptr %i.ag, ptr %0, align 8, !tbaa !17
-  store i32 %i.y, ptr %i.ab, align 4, !tbaa !18
+  store ptr %i.ag, ptr %0, align 8, !tbaa !21
+  store i32 %i.y, ptr %i.ab, align 4, !tbaa !16
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.m, %bb.l
-  store i32 %i.y, ptr %i.z, align 8, !tbaa !19
+  store i32 %i.y, ptr %i.z, align 8, !tbaa !15
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 24
   br label %.lr.ph.split
 
 .lr.ph.split:                                     ; preds = %.lr.ph, %bb.s
   %.060 = phi i32 [ %i.bg, %bb.s ], [ %i.aa, %.lr.ph ] ; 4 uses
-  %i.ai = load i32, ptr %i.ah, align 8, !tbaa !15 ; 3 uses
+  %i.ai = load i32, ptr %i.ah, align 8, !tbaa !17 ; 3 uses
   %i.aj = add i32 %i.ai, 8388608
   %i.ak = icmp ult i32 %i.aj, 16777216
-  br i1 %i.ak, label %bb.o, label %bb.n, !prof !20, !nosanitize !9
+  br i1 %i.ak, label %bb.o, label %bb.n, !prof !22, !nosanitize !9
 
 bb.n:                                             ; preds = %.lr.ph.split
   %i.al = zext i32 %i.ai to i64, !nosanitize !9
@@ -370,7 +373,7 @@ bb.o:                                             ; preds = %.lr.ph.split
   %i.am = shl nsw i32 %i.ai, 8
   %i.an = sext i32 %i.am to i64
   %i.ao = tail call ptr @b3Alloc(i64 noundef %i.an) #6
-  %i.ap = load ptr, ptr %0, align 8, !tbaa !17    ; 3 uses
+  %i.ap = load ptr, ptr %0, align 8, !tbaa !21    ; 3 uses
   %i.aq = sext i32 %.060 to i64                   ; 2 uses
   %i.ar = getelementptr inbounds [8 x i8], ptr %i.ap, i64 %i.aq ; 2 uses
   %i.as = shl nsw i64 %i.aq, 3
@@ -383,7 +386,7 @@ bb.o:                                             ; preds = %.lr.ph.split
   %i.az = icmp slt i32 %.060, 0
   %i.ba = xor i1 %i.az, %i.ay
   %i.bb = and i1 %i.ax, %i.ba, !nosanitize !9
-  br i1 %i.bb, label %bb.q, label %bb.p, !prof !20, !nosanitize !9
+  br i1 %i.bb, label %bb.q, label %bb.p, !prof !22, !nosanitize !9
 
 bb.p:                                             ; preds = %bb.o
   tail call void @__ubsan_handle_pointer_overflow_abort(ptr nonnull @19, i64 %i.at, i64 %i.au) #5, !nosanitize !9
@@ -394,21 +397,21 @@ bb.q:                                             ; preds = %bb.o
   %i.bd = and i64 %i.bc, 7, !nosanitize !9
   %i.be = icmp eq i64 %i.bd, 0, !nosanitize !9
   %i.bf = and i1 %i.av, %i.be
-  br i1 %i.bf, label %bb.s, label %bb.r, !prof !20, !nosanitize !9
+  br i1 %i.bf, label %bb.s, label %bb.r, !prof !22, !nosanitize !9
 
 bb.r:                                             ; preds = %bb.q
   tail call void @__ubsan_handle_type_mismatch_v1_abort(ptr nonnull @20, i64 %i.bc) #5, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.s:                                             ; preds = %bb.q
-  store ptr %i.ao, ptr %i.ar, align 8, !tbaa !23
+  store ptr %i.ao, ptr %i.ar, align 8, !tbaa !25
   %i.bg = add nsw i32 %.060, 1
   %exitcond = icmp eq i32 %.060, %i.x
   br i1 %exitcond, label %.loopexit, label %.lr.ph.split, !llvm.loop !33
 
 .loopexit:                                        ; preds = %bb.s, %bb.k
   %i.bh = and i32 %i.s, 255                       ; 2 uses
-  %i.bi = load ptr, ptr %0, align 8, !tbaa !17    ; 3 uses
+  %i.bi = load ptr, ptr %0, align 8, !tbaa !21    ; 3 uses
   %i.bj = sext i32 %i.x to i64                    ; 2 uses
   %i.bk = getelementptr inbounds [8 x i8], ptr %i.bi, i64 %i.bj ; 2 uses
   %i.bl = shl nsw i64 %i.bj, 3
@@ -421,7 +424,7 @@ bb.s:                                             ; preds = %bb.q
   %i.bs = icmp slt i32 %i.x, 0
   %i.bt = xor i1 %i.bs, %i.br
   %i.bu = and i1 %i.bq, %i.bt, !nosanitize !9
-  br i1 %i.bu, label %bb.u, label %bb.t, !prof !20, !nosanitize !9
+  br i1 %i.bu, label %bb.u, label %bb.t, !prof !22, !nosanitize !9
 
 bb.t:                                             ; preds = %.loopexit
   tail call void @__ubsan_handle_pointer_overflow_abort(ptr nonnull @21, i64 %i.bm, i64 %i.bn) #5, !nosanitize !9
@@ -432,16 +435,16 @@ bb.u:                                             ; preds = %.loopexit
   %i.bw = and i64 %i.bv, 7, !nosanitize !9
   %i.bx = icmp eq i64 %i.bw, 0, !nosanitize !9
   %i.by = and i1 %i.bo, %i.bx
-  br i1 %i.by, label %bb.w, label %bb.v, !prof !20, !nosanitize !9
+  br i1 %i.by, label %bb.w, label %bb.v, !prof !22, !nosanitize !9
 
 bb.v:                                             ; preds = %bb.u
   tail call void @__ubsan_handle_type_mismatch_v1_abort(ptr nonnull @22, i64 %i.bv) #5, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.w:                                             ; preds = %bb.u
-  %i.bz = load ptr, ptr %i.bk, align 8, !tbaa !23 ; 3 uses
+  %i.bz = load ptr, ptr %i.bk, align 8, !tbaa !25 ; 3 uses
   %i.ca = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.cb = load i32, ptr %i.ca, align 8, !tbaa !15 ; 2 uses
+  %i.cb = load i32, ptr %i.ca, align 8, !tbaa !17 ; 2 uses
   %i.cc = tail call { i32, i1 } @llvm.smul.with.overflow.i32(i32 %i.bh, i32 %i.cb), !nosanitize !9 ; 2 uses
   %i.cd = extractvalue { i32, i1 } %i.cc, 1, !nosanitize !9
   br i1 %i.cd, label %bb.x, label %bb.y, !prof !10, !nosanitize !9
@@ -464,7 +467,7 @@ bb.y:                                             ; preds = %bb.w
   %i.co = icmp slt i32 %i.cg, 0
   %i.cp = xor i1 %i.co, %i.cn
   %i.cq = and i1 %i.cm, %i.cp, !nosanitize !9
-  br i1 %i.cq, label %bb.aa, label %bb.z, !prof !20, !nosanitize !9
+  br i1 %i.cq, label %bb.aa, label %bb.z, !prof !22, !nosanitize !9
 
 bb.z:                                             ; preds = %bb.y
   tail call void @__ubsan_handle_pointer_overflow_abort(ptr nonnull @24, i64 %i.ci, i64 %i.cj) #5, !nosanitize !9
@@ -487,7 +490,7 @@ bb.a:
   %i.c = and i64 %i.b, 7, !nosanitize !9
   %i.d = icmp eq i64 %i.c, 0, !nosanitize !9
   %i.e = and i1 %i.a, %i.d, !nosanitize !9
-  br i1 %i.e, label %bb.c, label %bb.b, !prof !20, !nosanitize !9
+  br i1 %i.e, label %bb.c, label %bb.b, !prof !22, !nosanitize !9
 
 bb.b:                                             ; preds = %bb.a
   tail call void @__ubsan_handle_type_mismatch_v1_abort(ptr nonnull @25, i64 %i.b) #5, !nosanitize !9
@@ -495,7 +498,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
-  %i.g = load i32, ptr %i.f, align 8, !tbaa !25   ; 2 uses
+  %i.g = load i32, ptr %i.f, align 8, !tbaa !20   ; 2 uses
   %i.h = tail call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %i.g, i32 -1) ; 2 uses
   %i.i = extractvalue { i32, i1 } %i.h, 1, !nosanitize !9
   br i1 %i.i, label %bb.d, label %bb.e, !prof !10, !nosanitize !9
@@ -507,13 +510,13 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.c
   %i.k = extractvalue { i32, i1 } %i.h, 0, !nosanitize !9
-  store i32 %i.k, ptr %i.f, align 8, !tbaa !25
+  store i32 %i.k, ptr %i.f, align 8, !tbaa !20
   %i.l = icmp ne ptr %1, null, !nosanitize !9
   %i.m = ptrtoint ptr %1 to i64, !nosanitize !9   ; 2 uses
   %i.n = and i64 %i.m, 7, !nosanitize !9
   %i.o = icmp eq i64 %i.n, 0, !nosanitize !9
   %i.p = and i1 %i.l, %i.o, !nosanitize !9
-  br i1 %i.p, label %bb.g, label %bb.f, !prof !20, !nosanitize !9
+  br i1 %i.p, label %bb.g, label %bb.f, !prof !22, !nosanitize !9
 
 bb.f:                                             ; preds = %bb.e
   tail call void @__ubsan_handle_type_mismatch_v1_abort(ptr nonnull @27, i64 %i.m) #5, !nosanitize !9
@@ -521,9 +524,9 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.e
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.r = load ptr, ptr %i.q, align 8, !tbaa !26
+  %i.r = load ptr, ptr %i.q, align 8, !tbaa !18
   store ptr %i.r, ptr %1, align 8, !tbaa !27
-  store ptr %1, ptr %i.q, align 8, !tbaa !26
+  store ptr %1, ptr %i.q, align 8, !tbaa !18
   ret void
 }
 
@@ -554,25 +557,25 @@ attributes #6 = { nounwind }
 !12 = !{!"p1 _ZTS7b3Block", !11, i64 0}
 !13 = !{!"b3DynamicArray_b3Block", !12, i64 0, !6, i64 8, !6, i64 12}
 !14 = !{!"b3BlockAllocator", !13, i64 0, !11, i64 16, !6, i64 24, !6, i64 28, !6, i64 32}
-!15 = !{!14, !6, i64 24}
-!16 = !{!14, !6, i64 28}
-!17 = !{!14, !12, i64 0}
-!18 = !{!14, !6, i64 12}
-!19 = !{!14, !6, i64 8}
-!20 = !{!"branch_weights", i32 1048575, i32 1}
-!21 = !{!"p1 omnipotent char", !11, i64 0}
-!22 = !{!"b3Block", !21, i64 0}
-!23 = !{!22, !21, i64 0}
-!24 = !{!"llvm.loop.mustprogress"}
-!25 = !{!14, !6, i64 32}
-!26 = !{!14, !11, i64 16}
+!15 = !{!14, !6, i64 8}
+!16 = !{!14, !6, i64 12}
+!17 = !{!14, !6, i64 24}
+!18 = !{!14, !11, i64 16}
+!19 = !{!14, !6, i64 28}
+!20 = !{!14, !6, i64 32}
+!21 = !{!14, !12, i64 0}
+!22 = !{!"branch_weights", i32 1048575, i32 1}
+!23 = !{!"p1 omnipotent char", !11, i64 0}
+!24 = !{!"b3Block", !23, i64 0}
+!25 = !{!24, !23, i64 0}
+!26 = !{!"llvm.loop.mustprogress"}
 !27 = !{!11, !11, i64 0}
-!28 = distinct !{!28, !24}
+!28 = distinct !{!28, !26}
 !29 = !{i32 -1056584962, i32 -1195907103}
 !30 = !{i32 -1056584962, i32 -884914999}
 !31 = !{!"branch_weights", i32 127, i32 1}
 !32 = !{!5, !5, i64 0}
-!33 = distinct !{!33, !24}
+!33 = distinct !{!33, !26}
 !34 = !{i32 -1056584962, i32 2066812210}
 !35 = !{i32 -1056584962, i32 732327394}
 end_hunk_0

@@ -205,8 +205,8 @@ bb.ae:                                            ; preds = %bb.ad, %bb.ac
   br label %_ZNK6vectorIN15parallel_solver12bb_candidateELb1EjE4sizeEv.exit
 
 _ZNK6vectorIN15parallel_solver12bb_candidateELb1EjE4sizeEv.exit: ; preds = %bb.ad, %.noexc66
-  %i.dw = phi i32 [ %.pre2.i, %.noexc66 ], [ %i.ds, %bb.ad ] ; 2 uses
-  %i.dx = phi ptr [ %.pre.i, %.noexc66 ], [ %i.dp, %bb.ad ] ; 2 uses
+  %i.dw = phi i32 [ %.pre2.i, %.noexc66 ], [ %i.ds, %bb.ad ]
+  %i.dx = phi ptr [ %.pre.i, %.noexc66 ], [ %i.dp, %bb.ad ]
   %i.dy = zext i32 %i.dw to i64
   %i.dz = getelementptr inbounds nuw [32 x i8], ptr %i.dx, i64 %i.dy ; 3 uses
   store ptr %i.cz, ptr %i.dz, align 8, !tbaa !266
@@ -215,8 +215,10 @@ _ZNK6vectorIN15parallel_solver12bb_candidateELb1EjE4sizeEv.exit: ; preds = %bb.a
   store ptr null, ptr %9, align 8, !tbaa !266
   %i.eb = getelementptr inbounds nuw i8, ptr %i.dz, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %i.eb, ptr noundef nonnull align 8 dereferenceable(12) %i.cx, i64 12, i1 false)
-  %i.ec = getelementptr inbounds i8, ptr %i.dx, i64 -4
-  %i.ed = add i32 %i.dw, 1                        ; 2 uses
+  %10 = load ptr, ptr %0, align 8, !tbaa !274
+  %i.ec = getelementptr inbounds i8, ptr %10, i64 -4 ; 2 uses
+  %11 = load i32, ptr %i.ec, align 4, !tbaa !156
+  %i.ed = add i32 %11, 1                          ; 2 uses
   store i32 %i.ed, ptr %i.ec, align 4, !tbaa !156
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #21
   %.not51 = icmp uge i32 %i.ed, %3

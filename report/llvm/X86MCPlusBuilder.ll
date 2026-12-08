@@ -205,8 +205,8 @@ _ZN4llvm6any_ofINS_14iterator_rangeIPNS_9MCOperandEEEZN12_GLOBAL__N_116X86MCPlus
   %i.dw = getelementptr inbounds nuw i8, ptr %i.dv, i64 216
   %i.dx = load ptr, ptr %i.dw, align 8
   %i.dy = tail call noundef zeroext i16 %i.dx(ptr noundef nonnull align 8 dereferenceable(536) %1, i32 noundef 0) #24 ; 6 uses
-  %i.dz = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 28 uses
-  %i.ea = load ptr, ptr %i.dz, align 8, !tbaa !141 ; 7 uses
+  %i.dz = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 34 uses
+  %i.ea = load ptr, ptr %i.dz, align 8, !tbaa !141 ; 6 uses
   %i.eb = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 7 uses
   %i.ec = load ptr, ptr %i.eb, align 8, !tbaa !139
   %.not.i = icmp eq ptr %i.ea, %i.ec
@@ -219,7 +219,8 @@ bb.j:                                             ; preds = %_ZN4llvm6any_ofINS_
   store ptr %i.ee, ptr %i.ed, align 8, !tbaa !41
   %i.ef = getelementptr inbounds nuw i8, ptr %i.ea, i64 28
   store i32 6, ptr %i.ef, align 4, !tbaa !84
-  %i.eg = getelementptr inbounds nuw i8, ptr %i.ea, i64 128 ; 2 uses
+  %7 = load ptr, ptr %i.dz, align 8, !tbaa !141
+  %i.eg = getelementptr inbounds nuw i8, ptr %7, i64 128 ; 2 uses
   store ptr %i.eg, ptr %i.dz, align 8, !tbaa !141
   br label %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit
 
@@ -235,7 +236,7 @@ _ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit: ; preds = 
   %i.ek = getelementptr inbounds nuw i8, ptr %i.ej, i64 136
   %i.el = load ptr, ptr %i.ek, align 8
   tail call void %i.el(ptr noundef nonnull align 8 dereferenceable(536) %1, ptr noundef nonnull align 8 dereferenceable(128) %i.ei, i16 noundef zeroext %i.dy, i32 noundef 8) #24
-  %i.em = load ptr, ptr %i.dz, align 8, !tbaa !141 ; 14 uses
+  %i.em = load ptr, ptr %i.dz, align 8, !tbaa !141 ; 13 uses
   %i.en = load ptr, ptr %i.eb, align 8, !tbaa !139
   %.not.i29 = icmp eq ptr %i.em, %i.en            ; 2 uses
   br i1 %.not60, label %.critedge, label %bb.l
@@ -250,7 +251,8 @@ bb.m:                                             ; preds = %bb.l
   store ptr %i.ep, ptr %i.eo, align 8, !tbaa !41
   %i.eq = getelementptr inbounds nuw i8, ptr %i.em, i64 28
   store i32 6, ptr %i.eq, align 4, !tbaa !84
-  %i.er = getelementptr inbounds nuw i8, ptr %i.em, i64 128 ; 2 uses
+  %8 = load ptr, ptr %i.dz, align 8, !tbaa !141
+  %i.er = getelementptr inbounds nuw i8, ptr %8, i64 128 ; 2 uses
   store ptr %i.er, ptr %i.dz, align 8, !tbaa !141
   br label %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit23
 
@@ -335,7 +337,7 @@ _ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJRS1_EEES5_DpOT_.exit: ; preds
   %i.fs = getelementptr inbounds nuw i8, ptr %i.fr, i64 1112
   %i.ft = load ptr, ptr %i.fs, align 8
   tail call void %i.ft(ptr noundef nonnull align 8 dereferenceable(536) %1, ptr noundef nonnull align 8 dereferenceable(128) %i.fq, i16 noundef zeroext %i.dy) #24
-  %i.fu = load ptr, ptr %i.dz, align 8, !tbaa !141 ; 7 uses
+  %i.fu = load ptr, ptr %i.dz, align 8, !tbaa !141 ; 6 uses
   %i.fv = load ptr, ptr %i.eb, align 8, !tbaa !139
   %.not.i26 = icmp eq ptr %i.fu, %i.fv
   br i1 %.not.i26, label %bb.s, label %bb.r
@@ -347,7 +349,8 @@ bb.r:                                             ; preds = %_ZNSt6vectorIN4llvm
   store ptr %i.fx, ptr %i.fw, align 8, !tbaa !41
   %i.fy = getelementptr inbounds nuw i8, ptr %i.fu, i64 28
   store i32 6, ptr %i.fy, align 4, !tbaa !84
-  %i.fz = getelementptr inbounds nuw i8, ptr %i.fu, i64 128 ; 2 uses
+  %9 = load ptr, ptr %i.dz, align 8, !tbaa !141
+  %i.fz = getelementptr inbounds nuw i8, ptr %9, i64 128 ; 2 uses
   store ptr %i.fz, ptr %i.dz, align 8, !tbaa !141
   br label %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit28
 
@@ -435,7 +438,7 @@ _ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJRS1_EEES5_DpOT_.exit42: ; pre
   br label %bb.w
 
 bb.w:                                             ; preds = %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJRS1_EEES5_DpOT_.exit42, %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit28
-  %i.ha = load ptr, ptr %i.dz, align 8, !tbaa !141 ; 7 uses
+  %i.ha = load ptr, ptr %i.dz, align 8, !tbaa !141 ; 6 uses
   %i.hb = load ptr, ptr %i.eb, align 8, !tbaa !139
   %.not.i43 = icmp eq ptr %i.ha, %i.hb
   br i1 %.not.i43, label %bb.y, label %bb.x
@@ -447,7 +450,8 @@ bb.x:                                             ; preds = %bb.w
   store ptr %i.hd, ptr %i.hc, align 8, !tbaa !41
   %i.he = getelementptr inbounds nuw i8, ptr %i.ha, i64 28
   store i32 6, ptr %i.he, align 4, !tbaa !84
-  %i.hf = getelementptr inbounds nuw i8, ptr %i.ha, i64 128 ; 2 uses
+  %10 = load ptr, ptr %i.dz, align 8, !tbaa !141
+  %i.hf = getelementptr inbounds nuw i8, ptr %10, i64 128 ; 2 uses
   store ptr %i.hf, ptr %i.dz, align 8, !tbaa !141
   br label %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit45
 
@@ -478,7 +482,7 @@ _ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit45: ; preds 
   %i.hv = sub i64 %i.ht, %i.hu
   %i.hw = getelementptr inbounds i8, ptr %i.hs, i64 %i.hv
   call void @_ZNSt6vectorIN4llvm6MCInstESaIS1_EE15_M_range_insertIN9__gnu_cxx17__normal_iteratorIPS1_S3_EEEEvS8_T_S9_St20forward_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr %i.hw, ptr %i.hp, ptr %i.hr)
-  %i.hx = load ptr, ptr %i.dz, align 8, !tbaa !141 ; 7 uses
+  %i.hx = load ptr, ptr %i.dz, align 8, !tbaa !141 ; 6 uses
   %i.hy = load ptr, ptr %i.eb, align 8, !tbaa !139
   %.not.i46 = icmp eq ptr %i.hx, %i.hy
   br i1 %.not.i46, label %bb.aa, label %bb.z
@@ -490,7 +494,8 @@ bb.z:                                             ; preds = %_ZNSt6vectorIN4llvm
   store ptr %i.ia, ptr %i.hz, align 8, !tbaa !41
   %i.ib = getelementptr inbounds nuw i8, ptr %i.hx, i64 28
   store i32 6, ptr %i.ib, align 4, !tbaa !84
-  %i.ic = getelementptr inbounds nuw i8, ptr %i.hx, i64 128 ; 2 uses
+  %11 = load ptr, ptr %i.dz, align 8, !tbaa !141
+  %i.ic = getelementptr inbounds nuw i8, ptr %11, i64 128 ; 2 uses
   store ptr %i.ic, ptr %i.dz, align 8, !tbaa !141
   br label %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit48
 
@@ -506,7 +511,7 @@ _ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit48: ; preds 
   %i.ig = getelementptr inbounds nuw i8, ptr %i.if, i64 136
   %i.ih = load ptr, ptr %i.ig, align 8
   call void %i.ih(ptr noundef nonnull align 8 dereferenceable(536) %1, ptr noundef nonnull align 8 dereferenceable(128) %i.ie, i16 noundef zeroext %i.dy, i32 noundef 8) #24
-  %i.ii = load ptr, ptr %i.dz, align 8, !tbaa !141 ; 7 uses
+  %i.ii = load ptr, ptr %i.dz, align 8, !tbaa !141 ; 6 uses
   %i.ij = load ptr, ptr %i.eb, align 8, !tbaa !139
   %.not.i49 = icmp eq ptr %i.ii, %i.ij
   br i1 %.not.i49, label %bb.ac, label %bb.ab
@@ -518,7 +523,8 @@ bb.ab:                                            ; preds = %_ZNSt6vectorIN4llvm
   store ptr %i.il, ptr %i.ik, align 8, !tbaa !41
   %i.im = getelementptr inbounds nuw i8, ptr %i.ii, i64 28
   store i32 6, ptr %i.im, align 4, !tbaa !84
-  %i.in = getelementptr inbounds nuw i8, ptr %i.ii, i64 128 ; 2 uses
+  %12 = load ptr, ptr %i.dz, align 8, !tbaa !141
+  %i.in = getelementptr inbounds nuw i8, ptr %12, i64 128 ; 2 uses
   store ptr %i.in, ptr %i.dz, align 8, !tbaa !141
   br label %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit51
 
@@ -921,7 +927,7 @@ _ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit:
   %i.c = load ptr, ptr %i.b, align 8
   %i.d = tail call noundef zeroext i16 %i.c(ptr noundef nonnull align 8 dereferenceable(536) %1, i32 noundef 0) #24 ; 3 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false), !tbaa !142
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 11 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 14 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   tail call void @_ZNSt6vectorIN4llvm6MCInstESaIS1_EE17_M_realloc_insertIJEEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr null)
   %i.g = load ptr, ptr %i.e, align 8, !tbaa !142
@@ -930,7 +936,7 @@ _ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit:
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 152
   %i.k = load ptr, ptr %i.j, align 8
   tail call void %i.k(ptr noundef nonnull align 8 dereferenceable(536) %1, ptr noundef nonnull align 8 dereferenceable(128) %i.h, i32 noundef 8) #24
-  %i.l = load ptr, ptr %i.e, align 8, !tbaa !141  ; 7 uses
+  %i.l = load ptr, ptr %i.e, align 8, !tbaa !141  ; 6 uses
   %i.m = load ptr, ptr %i.f, align 8, !tbaa !139
   %.not.i13 = icmp eq ptr %i.l, %i.m
   br i1 %.not.i13, label %bb.b, label %bb.a
@@ -942,7 +948,8 @@ bb.a:                                             ; preds = %_ZNSt6vectorIN4llvm
   store ptr %i.o, ptr %i.n, align 8, !tbaa !41
   %i.p = getelementptr inbounds nuw i8, ptr %i.l, i64 28
   store i32 6, ptr %i.p, align 4, !tbaa !84
-  %i.q = getelementptr inbounds nuw i8, ptr %i.l, i64 128 ; 2 uses
+  %6 = load ptr, ptr %i.e, align 8, !tbaa !141
+  %i.q = getelementptr inbounds nuw i8, ptr %6, i64 128 ; 2 uses
   store ptr %i.q, ptr %i.e, align 8, !tbaa !141
   br label %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit15
 
@@ -971,7 +978,7 @@ _ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit15: ; preds 
   %i.ae = sub i64 %i.ac, %i.ad
   %i.af = getelementptr inbounds i8, ptr %i.ab, i64 %i.ae
   call void @_ZNSt6vectorIN4llvm6MCInstESaIS1_EE15_M_range_insertIN9__gnu_cxx17__normal_iteratorIPS1_S3_EEEEvS8_T_S9_St20forward_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr %i.af, ptr %i.y, ptr %i.aa)
-  %i.ag = load ptr, ptr %i.e, align 8, !tbaa !141 ; 7 uses
+  %i.ag = load ptr, ptr %i.e, align 8, !tbaa !141 ; 6 uses
   %i.ah = load ptr, ptr %i.f, align 8, !tbaa !139
   %.not.i16 = icmp eq ptr %i.ag, %i.ah
   br i1 %.not.i16, label %bb.d, label %bb.c
@@ -983,7 +990,8 @@ bb.c:                                             ; preds = %_ZNSt6vectorIN4llvm
   store ptr %i.aj, ptr %i.ai, align 8, !tbaa !41
   %i.ak = getelementptr inbounds nuw i8, ptr %i.ag, i64 28
   store i32 6, ptr %i.ak, align 4, !tbaa !84
-  %i.al = getelementptr inbounds nuw i8, ptr %i.ag, i64 128 ; 2 uses
+  %7 = load ptr, ptr %i.e, align 8, !tbaa !141
+  %i.al = getelementptr inbounds nuw i8, ptr %7, i64 128 ; 2 uses
   store ptr %i.al, ptr %i.e, align 8, !tbaa !141
   br label %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit18
 
@@ -1022,7 +1030,7 @@ bb.f:                                             ; preds = %_ZNSt6vectorIN4llvm
   br label %_ZN4llvm6MCInst10addOperandENS_9MCOperandE.exit
 
 _ZN4llvm6MCInst10addOperandENS_9MCOperandE.exit:  ; preds = %bb.e, %bb.f
-  %i.ay = load ptr, ptr %i.e, align 8, !tbaa !141 ; 7 uses
+  %i.ay = load ptr, ptr %i.e, align 8, !tbaa !141 ; 6 uses
   %i.az = load ptr, ptr %i.f, align 8, !tbaa !139
   %.not.i19 = icmp eq ptr %i.ay, %i.az
   br i1 %.not.i19, label %bb.h, label %bb.g
@@ -1034,7 +1042,8 @@ bb.g:                                             ; preds = %_ZN4llvm6MCInst10ad
   store ptr %i.bb, ptr %i.ba, align 8, !tbaa !41
   %i.bc = getelementptr inbounds nuw i8, ptr %i.ay, i64 28
   store i32 6, ptr %i.bc, align 4, !tbaa !84
-  %i.bd = getelementptr inbounds nuw i8, ptr %i.ay, i64 128 ; 2 uses
+  %8 = load ptr, ptr %i.e, align 8, !tbaa !141
+  %i.bd = getelementptr inbounds nuw i8, ptr %8, i64 128 ; 2 uses
   store ptr %i.bd, ptr %i.e, align 8, !tbaa !141
   br label %_ZNSt6vectorIN4llvm6MCInstESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit21
 

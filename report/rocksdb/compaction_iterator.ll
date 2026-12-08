@@ -205,7 +205,7 @@ _ZN7rocksdb6StatusD2Ev.exit:                      ; preds = %_ZNKSt14default_del
 }
 
 ; Function Attrs: mustprogress uwtable
-define void @_ZN7rocksdb18CompactionIterator18RelocateBlobValuesERKSt6vectorISt4pairImNS_13PinnableSliceEESaIS4_EE(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.std::vector.77") align 8 captures(none) initializes((0, 24)) %0, ptr noundef nonnull align 8 dereferenceable(1505) %1, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %2) local_unnamed_addr #6 align 2 personality ptr @__gxx_personality_v0 {
+define void @_ZN7rocksdb18CompactionIterator18RelocateBlobValuesERKSt6vectorISt4pairImNS_13PinnableSliceEESaIS4_EE(ptr dead_on_unwind noalias nofree writable sret(%"class.std::vector.77") align 8 captures(none) initializes((0, 24)) %0, ptr noundef nonnull align 8 dereferenceable(1505) %1, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %2) local_unnamed_addr #6 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %3 = alloca %"class.std::unique_ptr", align 8   ; 6 uses
   %4 = alloca %"class.std::unique_ptr", align 8   ; 6 uses
@@ -246,14 +246,13 @@ bb.b:                                             ; preds = %bb.a
   %i.v = getelementptr inbounds nuw i8, ptr %9, i64 4 ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %9, i64 5 ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 3 uses
-  %i.y = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %i.y = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 1448 ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %5, i64 8
   br label %bb.c
 
 bb.c:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %.lr.ph
-  %10 = phi ptr [ null, %.lr.ph ], [ %12, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ] ; 9 uses
-  %i.ab = phi ptr [ null, %.lr.ph ], [ %i.cj, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ] ; 9 uses
+  %i.ab = phi ptr [ null, %.lr.ph ], [ %i.cj, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ] ; 12 uses
   %.sroa.053.075 = phi ptr [ %i.c, %.lr.ph ], [ %i.cq, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ] ; 3 uses
   %i.ac = phi ptr [ null, %.lr.ph ], [ %i.ck, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ] ; 21 uses
   %i.ad = load i64, ptr %.sroa.053.075, align 8, !tbaa !477 ; 2 uses
@@ -451,6 +450,7 @@ bb.q:                                             ; preds = %bb.l
   br label %bb.w
 
 bb.r:                                             ; preds = %_ZN7rocksdb6StatusaSEOS0_.exit.thread
+  %10 = load ptr, ptr %i.y, align 8, !tbaa !417
   %.not.i = icmp eq ptr %i.ab, %10
   br i1 %.not.i, label %bb.t, label %bb.s
 
@@ -463,7 +463,7 @@ bb.s:                                             ; preds = %bb.r
   br label %_ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE5clearEv.exit37
 
 bb.t:                                             ; preds = %bb.r
-  %i.bm = ptrtoint ptr %10 to i64
+  %i.bm = ptrtoint ptr %i.ab to i64
   %i.bn = ptrtoint ptr %i.ac to i64
   %i.bo = sub i64 %i.bm, %i.bn                    ; 4 uses
   %i.bp = icmp eq i64 %i.bo, 9223372036854775800
@@ -495,7 +495,7 @@ _ZNKSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE12_M_check_lenEmPKc.exit.i.i
   store i64 %i.ad, ptr %i.bx, align 8, !tbaa !101
   %i.by = getelementptr inbounds nuw i8, ptr %i.bx, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.by, ptr noundef nonnull align 8 dereferenceable(64) %8, i64 64, i1 false), !tbaa.struct !471
-  %.not10.i.i.i.i.i = icmp eq ptr %i.ac, %10
+  %.not10.i.i.i.i.i = icmp eq ptr %i.ac, %i.ab
   br i1 %.not10.i.i.i.i.i, label %_ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit23.i.i, label %.lr.ph.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %.noexc40, %.lr.ph.i.i.i.i.i
@@ -504,7 +504,7 @@ _ZNKSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE12_M_check_lenEmPKc.exit.i.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %.012.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(72) %.0911.i.i.i.i.i, i64 72, i1 false), !alias.scope !815
   %i.bz = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i.i, i64 72 ; 2 uses
   %i.ca = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i.i, i64 72 ; 2 uses
-  %.not.i.i.i.i.i38 = icmp eq ptr %i.bz, %10
+  %.not.i.i.i.i.i38 = icmp eq ptr %i.bz, %i.ab
   br i1 %.not.i.i.i.i.i38, label %_ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit23.i.i, label %.lr.ph.i.i.i.i.i, !llvm.loop !11
 
 _ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit23.i.i: ; preds = %.lr.ph.i.i.i.i.i, %.noexc40
@@ -519,12 +519,11 @@ bb.v:                                             ; preds = %_ZNSt6vectorISt4pai
 
 _ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE17_M_realloc_insertIJRKmRS2_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i: ; preds = %bb.v, %_ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit23.i.i
   store ptr %i.cb, ptr %i.r, align 8, !tbaa !445
-  %i.cc = getelementptr inbounds nuw [72 x i8], ptr %i.bw, i64 %i.bu ; 2 uses
+  %i.cc = getelementptr inbounds nuw [72 x i8], ptr %i.bw, i64 %i.bu
   store ptr %i.cc, ptr %i.y, align 8, !tbaa !417
   br label %_ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE5clearEv.exit37
 
 _ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE5clearEv.exit37: ; preds = %bb.s, %_ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE17_M_realloc_insertIJRKmRS2_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i
-  %11 = phi ptr [ %10, %bb.s ], [ %i.cc, %_ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE17_M_realloc_insertIJRKmRS2_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ]
   %i.cd = phi ptr [ %i.bl, %bb.s ], [ %i.cb, %_ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE17_M_realloc_insertIJRKmRS2_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ]
   %i.ce = phi ptr [ %i.ac, %bb.s ], [ %i.bw, %_ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE17_M_realloc_insertIJRKmRS2_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ]
   %i.cf = load i64, ptr %i.aa, align 8, !tbaa !28
@@ -541,7 +540,6 @@ bb.w:                                             ; preds = %.loopexit59, %.loop
   br label %bb.x
 
 _ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE5clearEv.exit: ; preds = %bb.h, %bb.k, %_ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE5clearEv.exit37, %_ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE5clearEv.exit37.thread
-  %12 = phi ptr [ %10, %bb.k ], [ %10, %_ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE5clearEv.exit37.thread ], [ %10, %bb.h ], [ %11, %_ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE5clearEv.exit37 ]
   %i.cj = phi ptr [ %i.ab, %bb.k ], [ %spec.store.select58, %_ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE5clearEv.exit37.thread ], [ %spec.store.select, %bb.h ], [ %i.cd, %_ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE5clearEv.exit37 ]
   %i.ck = phi ptr [ %i.ac, %bb.k ], [ %i.ac, %_ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE5clearEv.exit37.thread ], [ %i.ac, %bb.h ], [ %i.ce, %_ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE5clearEv.exit37 ] ; 2 uses
   %cond.not = phi i1 [ false, %bb.k ], [ true, %_ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE5clearEv.exit37.thread ], [ true, %bb.h ], [ false, %_ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EE5clearEv.exit37 ]
@@ -603,7 +601,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit49: ; preds = %_ZN
   br i1 %.not.i.i.i50, label %_ZNSt6vectorISt4pairImN7rocksdb9BlobIndexEESaIS3_EED2Ev.exit, label %bb.y
 
 bb.y:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit49
-  %i.cx = ptrtoint ptr %10 to i64
+  %11 = load ptr, ptr %i.y, align 8, !tbaa !417
+  %i.cx = ptrtoint ptr %11 to i64
   %i.cy = ptrtoint ptr %i.ac to i64
   %i.cz = sub i64 %i.cx, %i.cy
   call void @_ZdlPvm(ptr noundef nonnull %i.ac, i64 noundef %i.cz) #29

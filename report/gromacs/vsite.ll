@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %.lr.ph151.us
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #12
   store i64 71, ptr %i.b, align 8, !tbaa !78
   %i.da = invoke noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.b, i64 noundef 0)
-          to label %.thread unwind label %_ZNSt6vectorI19InteractionFunctionSaIS0_EED2Ev.exit ; 3 uses
+          to label %.thread unwind label %_ZNSt6vectorI19InteractionFunctionSaIS0_EED2Ev.exit ; 2 uses
 
 .thread:                                          ; preds = %.noexc.i.i.i.i.i.i.i
   store ptr %i.da, ptr %0, align 8, !tbaa !80
@@ -214,7 +214,8 @@ bb.e:                                             ; preds = %.lr.ph151.us
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(71) %i.da, ptr noundef nonnull align 1 dereferenceable(72) @.str.66, i64 71, i1 false)
   %i.dc = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.db, ptr %i.dc, align 8, !tbaa !82
-  %i.dd = getelementptr inbounds nuw i8, ptr %i.da, i64 %i.db
+  %2 = load ptr, ptr %0, align 8, !tbaa !80
+  %i.dd = getelementptr inbounds nuw i8, ptr %2, i64 %i.db
   store i8 0, ptr %i.dd, align 1, !tbaa !81
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #12
   br label %bb.j
@@ -240,7 +241,7 @@ bb.g:                                             ; preds = %.lr.ph147, %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
   store i64 127, ptr %i.a, align 8, !tbaa !78
   %i.dj = invoke noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0)
-          to label %bb.h unwind label %_ZNSt6vectorI19InteractionFunctionSaIS0_EED2Ev.exit ; 3 uses
+          to label %bb.h unwind label %_ZNSt6vectorI19InteractionFunctionSaIS0_EED2Ev.exit ; 2 uses
 
 _ZNSt6vectorI19InteractionFunctionSaIS0_EED2Ev.exit: ; preds = %.noexc.i.i.i.i.i.i.i98, %.noexc.i.i.i.i.i.i.i
   %i.dk = landingpad { ptr, i32 }
@@ -257,7 +258,8 @@ bb.h:                                             ; preds = %.noexc.i.i.i.i.i.i.
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(127) %i.dj, ptr noundef nonnull align 1 dereferenceable(128) @.str.67, i64 127, i1 false)
   %i.do = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.dn, ptr %i.do, align 8, !tbaa !82
-  %i.dp = getelementptr inbounds nuw i8, ptr %i.dj, i64 %i.dn
+  %3 = load ptr, ptr %0, align 8, !tbaa !80
+  %i.dp = getelementptr inbounds nuw i8, ptr %3, i64 %i.dn
   store i8 0, ptr %i.dp, align 1, !tbaa !81
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #12
   br label %bb.j

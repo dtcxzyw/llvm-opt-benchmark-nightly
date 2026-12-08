@@ -23,11 +23,11 @@ target triple = "x86_64-pc-linux-gnu"
 @__const.b3DefaultQueryFilter.filter = private unnamed_addr constant %struct.b3QueryFilter { i64 -1, i64 -1, i64 0, ptr null }, align 8
 
 ; Function Attrs: nounwind uwtable
-define void @b3DefaultWorldDef(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3WorldDef) align 8 captures(none) initializes((0, 144)) %0) local_unnamed_addr #0 !func_sanitize !17 {
+define void @b3DefaultWorldDef(ptr dead_on_unwind noalias writable sret(%struct.b3WorldDef) align 8 initializes((0, 144)) %0) local_unnamed_addr #0 !func_sanitize !17 {
 bb.a:
-  %i.a = tail call float @b3GetLengthUnitsPerMeter() #8 ; 3 uses
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 4
+  %i.a = tail call float @b3GetLengthUnitsPerMeter() #7 ; 3 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(144) %0, i8 0, i64 144, i1 false)
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 4
   store float -1.000000e+01, ptr %1, align 4, !tbaa !20
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
   store float %i.a, ptr %i.b, align 8, !tbaa !21
@@ -55,12 +55,12 @@ declare float @b3GetLengthUnitsPerMeter() local_unnamed_addr #1
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #2
 
 ; Function Attrs: nounwind uwtable
-define void @b3DefaultBodyDef(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3BodyDef) align 8 captures(none) initializes((0, 104)) %0) local_unnamed_addr #0 !func_sanitize !26 {
+define void @b3DefaultBodyDef(ptr dead_on_unwind noalias writable sret(%struct.b3BodyDef) align 8 initializes((0, 104)) %0) local_unnamed_addr #0 !func_sanitize !26 {
 bb.a:
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 16
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(104) %0, i8 0, i64 104, i1 false)
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %1, ptr noundef nonnull align 4 dereferenceable(16) @b3Quat_identity, i64 16, i1 false), !tbaa.struct !27
-  %i.a = tail call float @b3GetLengthUnitsPerMeter() #8
+  %i.a = tail call float @b3GetLengthUnitsPerMeter() #7
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 68
   %i.c = fmul float %i.a, 5.000000e-02
   store float %i.c, ptr %i.b, align 4, !tbaa !31
@@ -96,8 +96,8 @@ bb.a:
   ret void
 }
 
-; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
-define void @b3DefaultSurfaceMaterial(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3SurfaceMaterial) align 8 captures(none) initializes((0, 40)) %0) local_unnamed_addr #5 !func_sanitize !40 {
+; Function Attrs: nounwind uwtable
+define void @b3DefaultSurfaceMaterial(ptr dead_on_unwind noalias writable sret(%struct.b3SurfaceMaterial) align 8 initializes((0, 40)) %0) local_unnamed_addr #0 !func_sanitize !40 {
 bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %0, i8 0, i64 40, i1 false)
   store float 6.000000e-01, ptr %0, align 8, !tbaa !41
@@ -105,9 +105,9 @@ bb.a:
 }
 
 ; Function Attrs: nounwind uwtable
-define void @b3DefaultShapeDef(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3ShapeDef) align 8 captures(none) initializes((0, 120)) %0) local_unnamed_addr #0 !func_sanitize !42 {
+define void @b3DefaultShapeDef(ptr dead_on_unwind noalias writable sret(%struct.b3ShapeDef) align 8 initializes((0, 120)) %0) local_unnamed_addr #0 !func_sanitize !42 {
 bb.a:
-  %i.a = tail call float @b3GetLengthUnitsPerMeter() #8 ; 3 uses
+  %i.a = tail call float @b3GetLengthUnitsPerMeter() #7 ; 3 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(120) %0, i8 0, i64 120, i1 false)
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 36
@@ -134,10 +134,9 @@ bb.a:
 }
 
 ; Function Attrs: nounwind uwtable
-define void @b3DefaultDebugDraw(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b3DebugDraw) align 8 captures(none) initializes((0, 128)) %0) local_unnamed_addr #0 !func_sanitize !55 {
+define void @b3DefaultDebugDraw(ptr dead_on_unwind noalias writable sret(%struct.b3DebugDraw) align 8 initializes((0, 128)) %0) local_unnamed_addr #0 !func_sanitize !55 {
 bb.a:
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 104
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %0, i8 0, i64 128, i1 false)
   store ptr @b3EmptyDrawShape, ptr %0, align 8, !tbaa !58
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr @b3EmptyDrawSegment, ptr %i.a, align 8, !tbaa !59
@@ -155,7 +154,7 @@ bb.a:
   store ptr @b3EmptyDrawBox, ptr %i.g, align 8, !tbaa !65
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 64
   store ptr @b3EmptyDrawString, ptr %i.h, align 8, !tbaa !66
-  %i.i = tail call float @b3GetLengthUnitsPerMeter() #8
+  %i.i = tail call float @b3GetLengthUnitsPerMeter() #7
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 72
   %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 76
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 80
@@ -174,55 +173,55 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define internal void @b3EmptyDrawShape(ptr nofree readnone captures(none) %0, ptr nofree noundef readnone byval(%struct.b3Transform) align 8 captures(none) %1, i32 %2, ptr nofree readnone captures(none) %3) #6 !func_sanitize !68 {
+define internal void @b3EmptyDrawShape(ptr nofree readnone captures(none) %0, ptr nofree noundef readnone byval(%struct.b3Transform) align 8 captures(none) %1, i32 %2, ptr nofree readnone captures(none) %3) #5 !func_sanitize !68 {
 bb.a:
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define internal void @b3EmptyDrawSegment(<2 x float> %0, float %1, <2 x float> %2, float %3, i32 %4, ptr nofree readnone captures(none) %5) #7 !func_sanitize !69 {
+define internal void @b3EmptyDrawSegment(<2 x float> %0, float %1, <2 x float> %2, float %3, i32 %4, ptr nofree readnone captures(none) %5) #6 !func_sanitize !69 {
 bb.a:
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define internal void @b3EmptyDrawTransform(ptr nofree noundef readnone byval(%struct.b3Transform) align 8 captures(none) %0, ptr nofree readnone captures(none) %1) #6 !func_sanitize !70 {
+define internal void @b3EmptyDrawTransform(ptr nofree noundef readnone byval(%struct.b3Transform) align 8 captures(none) %0, ptr nofree readnone captures(none) %1) #5 !func_sanitize !70 {
 bb.a:
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define internal void @b3EmptyDrawPoint(<2 x float> %0, float %1, float %2, i32 %3, ptr nofree readnone captures(none) %4) #7 !func_sanitize !71 {
+define internal void @b3EmptyDrawPoint(<2 x float> %0, float %1, float %2, i32 %3, ptr nofree readnone captures(none) %4) #6 !func_sanitize !71 {
 bb.a:
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define internal void @b3EmptyDrawSphere(<2 x float> %0, float %1, float %2, i32 %3, float %4, ptr nofree readnone captures(none) %5) #7 !func_sanitize !72 {
+define internal void @b3EmptyDrawSphere(<2 x float> %0, float %1, float %2, i32 %3, float %4, ptr nofree readnone captures(none) %5) #6 !func_sanitize !72 {
 bb.a:
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define internal void @b3EmptyDrawCapsule(<2 x float> %0, float %1, <2 x float> %2, float %3, float %4, i32 %5, float %6, ptr nofree readnone captures(none) %7) #7 !func_sanitize !73 {
+define internal void @b3EmptyDrawCapsule(<2 x float> %0, float %1, <2 x float> %2, float %3, float %4, i32 %5, float %6, ptr nofree readnone captures(none) %7) #6 !func_sanitize !73 {
 bb.a:
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define internal void @b3EmptyDrawBounds(ptr nofree noundef readnone byval(%struct.b3AABB) align 8 captures(none) %0, i32 %1, ptr nofree readnone captures(none) %2) #6 !func_sanitize !74 {
+define internal void @b3EmptyDrawBounds(ptr nofree noundef readnone byval(%struct.b3AABB) align 8 captures(none) %0, i32 %1, ptr nofree readnone captures(none) %2) #5 !func_sanitize !74 {
 bb.a:
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define internal void @b3EmptyDrawBox(<2 x float> %0, float %1, ptr nofree noundef readnone byval(%struct.b3Transform) align 8 captures(none) %2, i32 %3, ptr nofree readnone captures(none) %4) #7 !func_sanitize !75 {
+define internal void @b3EmptyDrawBox(<2 x float> %0, float %1, ptr nofree noundef readnone byval(%struct.b3Transform) align 8 captures(none) %2, i32 %3, ptr nofree readnone captures(none) %4) #6 !func_sanitize !75 {
 bb.a:
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define internal void @b3EmptyDrawString(<2 x float> %0, float %1, ptr nofree readnone captures(none) %2, i32 %3, ptr nofree readnone captures(none) %4) #7 !func_sanitize !76 {
+define internal void @b3EmptyDrawString(<2 x float> %0, float %1, ptr nofree readnone captures(none) %2, i32 %3, ptr nofree readnone captures(none) %4) #6 !func_sanitize !76 {
 bb.a:
   ret void
 }
@@ -232,10 +231,9 @@ attributes #1 = { "frame-pointer"="all" "no-trapping-math"="true" "stack-protect
 attributes #2 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
 attributes #3 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #4 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #5 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "frame-pointer"="all" "min-legal-vector-width"="64" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #8 = { nounwind }
+attributes #5 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #6 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "frame-pointer"="all" "min-legal-vector-width"="64" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #7 = { nounwind }
 
 !llvm.module.flags = !{!0, !1, !2}
 !llvm.ident = !{!3}

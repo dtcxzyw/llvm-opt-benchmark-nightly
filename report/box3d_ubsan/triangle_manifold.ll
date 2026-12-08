@@ -204,8 +204,8 @@ bb.dd:                                            ; preds = %bb.dc
 bb.de:                                            ; preds = %bb.dc
   call void @llvm.lifetime.start.p0(ptr nonnull %23) #9
   call fastcc void @b3QueryTriangleAndHullEdges(ptr dead_on_unwind noalias writable align 4 %23, ptr noundef %14, ptr noundef %9)
-  %i.qd = getelementptr inbounds nuw i8, ptr %23, i64 12
-  %i.qe = load float, ptr %i.qd, align 4, !tbaa !37 ; 4 uses
+  %i.qd = getelementptr inbounds nuw i8, ptr %23, i64 12 ; 2 uses
+  %i.qe = load float, ptr %i.qd, align 4, !tbaa !37 ; 2 uses
   %i.qf = fcmp ogt float %i.qe, %i.dg
   br i1 %i.qf, label %bb.df, label %bb.dg
 
@@ -259,14 +259,15 @@ bb.dk:                                            ; preds = %bb.dj
   %i.qy = fcmp ogt float %i.pn, %i.pt
   %i.qz = select i1 %i.qy, float %i.pn, float %i.pt
   %i.ra = icmp eq i32 %.pre680, 0
-  %i.rb = fcmp ogt float %i.qe, %i.qz
-  %or.cond494 = and i1 %i.rb, %i.ra
+  %28 = load float, ptr %i.qd, align 4            ; 2 uses
+  %i.rb = fcmp ogt float %28, %i.qz
+  %or.cond494 = select i1 %i.ra, i1 %i.rb, i1 false
   br i1 %or.cond494, label %bb.dm, label %bb.dl
 
 bb.dl:                                            ; preds = %bb.dk
   %i.rc = icmp eq i32 %.pre680, 1
   %i.rd = fadd float %i.ap, %.0403
-  %i.re = fcmp ogt float %i.qe, %i.rd
+  %i.re = fcmp ogt float %28, %i.rd
   %or.cond670 = select i1 %i.rc, i1 %i.re, i1 false
   br i1 %or.cond670, label %bb.dm, label %bb.dt
 
@@ -669,7 +670,7 @@ bb.m:                                             ; preds = %bb.k, %bb.l
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @b3QueryTriangleAndHullEdges(ptr dead_on_unwind noalias nofree nonnull writable writeonly align 4 captures(none) initializes((0, 28)) %0, ptr noundef nonnull %1, ptr noundef nonnull %2) unnamed_addr #0 !func_sanitize !65 {
+define internal fastcc void @b3QueryTriangleAndHullEdges(ptr dead_on_unwind noalias nonnull writable align 4 initializes((0, 28)) %0, ptr noundef nonnull %1, ptr noundef nonnull %2) unnamed_addr #0 !func_sanitize !65 {
 bb.a:
   %3 = alloca [3 x %struct.b3Vec3], align 16      ; 11 uses
   %4 = alloca [3 x %struct.b3Vec3], align 16      ; 11 uses

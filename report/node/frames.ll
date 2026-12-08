@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %_ZN2v88internal11Ha
   %.sroa.967.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 32 ; 2 uses
   %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 40 ; 2 uses
   %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 44 ; 2 uses
-  %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
+  %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 6 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #25
   %i.ai = lshr i64 %i.y, 31
@@ -227,14 +227,15 @@ bb.c:                                             ; preds = %_ZN2v88internal11Ha
   store ptr %i.d, ptr %.sroa.967.0..sroa_idx, align 8
   store i32 %i.aq, ptr %.sroa.10.0..sroa_idx, align 8
   store i32 %i.ar, ptr %.sroa.11.0..sroa_idx, align 4
-  %i.as = load ptr, ptr %i.ag, align 8            ; 4 uses
+  %i.as = load ptr, ptr %i.ag, align 8            ; 3 uses
   %i.at = load ptr, ptr %i.ah, align 8
   %.not.i.i.peel = icmp eq ptr %i.as, %i.at
   br i1 %.not.i.i.peel, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.as, ptr noundef nonnull align 8 dereferenceable(56) %3, i64 56, i1 false)
-  %i.au = getelementptr inbounds nuw i8, ptr %i.as, i64 56
+  %5 = load ptr, ptr %i.ag, align 8
+  %i.au = getelementptr inbounds nuw i8, ptr %5, i64 56
   store ptr %i.au, ptr %i.ag, align 8
   br label %_ZNSt6vectorIN2v88internal12FrameSummaryESaIS2_EE9push_backEOS2_.exit.peel
 
@@ -285,14 +286,15 @@ bb.g:                                             ; preds = %.peel.next
   store ptr %i.d, ptr %.sroa.967.0..sroa_idx, align 8
   store i32 %i.bk, ptr %.sroa.10.0..sroa_idx, align 8
   store i32 %i.bl, ptr %.sroa.11.0..sroa_idx, align 4
-  %i.bm = load ptr, ptr %i.ag, align 8            ; 4 uses
+  %i.bm = load ptr, ptr %i.ag, align 8            ; 3 uses
   %i.bn = load ptr, ptr %i.ah, align 8
   %.not.i.i = icmp eq ptr %i.bm, %i.bn
   br i1 %.not.i.i, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.bm, ptr noundef nonnull align 8 dereferenceable(56) %3, i64 56, i1 false)
-  %i.bo = getelementptr inbounds nuw i8, ptr %i.bm, i64 56
+  %6 = load ptr, ptr %i.ag, align 8
+  %i.bo = getelementptr inbounds nuw i8, ptr %6, i64 56
   store ptr %i.bo, ptr %i.ag, align 8
   br label %_ZNSt6vectorIN2v88internal12FrameSummaryESaIS2_EE9push_backEOS2_.exit
 
@@ -353,8 +355,8 @@ bb.j:                                             ; preds = %_ZN2v88internal12Fr
   store i32 %i.cc, ptr %.sroa.1075.0..sroa_idx, align 8
   %.sroa.1176.0..sroa_idx = getelementptr inbounds nuw i8, ptr %4, i64 44
   store i32 %i.bx, ptr %.sroa.1176.0..sroa_idx, align 4
-  %i.cd = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.ce = load ptr, ptr %i.cd, align 8            ; 4 uses
+  %i.cd = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
+  %i.ce = load ptr, ptr %i.cd, align 8            ; 3 uses
   %i.cf = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.cg = load ptr, ptr %i.cf, align 8
   %.not.i.i23 = icmp eq ptr %i.ce, %i.cg
@@ -362,7 +364,8 @@ bb.j:                                             ; preds = %_ZN2v88internal12Fr
 
 _ZNSt6vectorIN2v88internal12FrameSummaryESaIS2_EE9push_backEOS2_.exit24.thread: ; preds = %._crit_edge.thread
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.ce, ptr noundef nonnull align 8 dereferenceable(56) %4, i64 56, i1 false)
-  %i.ch = getelementptr inbounds nuw i8, ptr %i.ce, i64 56
+  %7 = load ptr, ptr %i.cd, align 8
+  %i.ch = getelementptr inbounds nuw i8, ptr %7, i64 56
   store ptr %i.ch, ptr %i.cd, align 8
   br label %_ZN2v88internal12FrameSummaryD2Ev.exit26
 

@@ -204,32 +204,35 @@ bb.e:                                             ; preds = %bb.c
   br i1 %i.k, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  %.sroa.09.0.copyload = load <2 x float>, ptr %1, align 8 ; 2 uses
-  %.sroa.410.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.sroa.410.0.copyload = load float, ptr %.sroa.410.0..sroa_idx, align 8 ; 2 uses
-  %.sroa.511.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 12
+  %.sroa.57.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 12
+  %.sroa.09.0.copyload = load <2 x float>, ptr %.sroa.57.0..sroa_idx, align 4 ; 2 uses
+  %.sroa.410.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 20
+  %.sroa.410.0.copyload = load float, ptr %.sroa.410.0..sroa_idx, align 4 ; 2 uses
+  %.sroa.511.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 100
   %.sroa.511.0.copyload = load <2 x float>, ptr %.sroa.511.0..sroa_idx, align 4 ; 2 uses
-  %.sroa.612.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 20
+  %.sroa.612.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 108
   %.sroa.612.0.copyload = load float, ptr %.sroa.612.0..sroa_idx, align 4 ; 2 uses
-  %.sroa.05.0.copyload = load <2 x float>, ptr %i.f, align 8 ; 2 uses
-  %.sroa.46.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 2 uses
+  %.sroa.46.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 96
   %.sroa.46.0.copyload.a = load float, ptr %.sroa.46.0..sroa_idx.a, align 8 ; 2 uses
-  %.sroa.57.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 100 ; 2 uses
-  %.sroa.57.0.copyload = load <2 x float>, ptr %.sroa.57.0..sroa_idx, align 4 ; 2 uses
-  %.sroa.68.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 108 ; 2 uses
-  %.sroa.68.0.copyload = load float, ptr %.sroa.68.0..sroa_idx, align 4 ; 2 uses
-  %i.l = fcmp olt <2 x float> %.sroa.05.0.copyload, %.sroa.09.0.copyload
-  %i.m = select <2 x i1> %i.l, <2 x float> %.sroa.05.0.copyload, <2 x float> %.sroa.09.0.copyload
-  %i.n = fcmp olt float %.sroa.46.0.copyload.a, %.sroa.410.0.copyload
-  %i.o = select i1 %i.n, float %.sroa.46.0.copyload.a, float %.sroa.410.0.copyload
-  %i.p = fcmp ogt <2 x float> %.sroa.57.0.copyload, %.sroa.511.0.copyload
-  %i.q = select <2 x i1> %i.p, <2 x float> %.sroa.57.0.copyload, <2 x float> %.sroa.511.0.copyload
-  %i.r = fcmp ogt float %.sroa.68.0.copyload, %.sroa.612.0.copyload
-  %i.s = select i1 %i.r, float %.sroa.68.0.copyload, float %.sroa.612.0.copyload
+  %.sroa.57.0.copyload = load <2 x float>, ptr %i.f, align 8 ; 2 uses
+  %.sroa.68.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %.sroa.68.0.copyload = load float, ptr %.sroa.68.0..sroa_idx, align 8 ; 2 uses
+  %.sroa.05.0.copyload = load <2 x float>, ptr %1, align 8 ; 2 uses
+  %i.l = fcmp olt <2 x float> %.sroa.57.0.copyload, %.sroa.05.0.copyload
+  %i.m = select <2 x i1> %i.l, <2 x float> %.sroa.57.0.copyload, <2 x float> %.sroa.05.0.copyload
+  %i.n = fcmp olt float %.sroa.46.0.copyload.a, %.sroa.68.0.copyload
+  %i.o = select i1 %i.n, float %.sroa.46.0.copyload.a, float %.sroa.68.0.copyload
+  %i.p = fcmp ogt <2 x float> %.sroa.511.0.copyload, %.sroa.09.0.copyload
+  %i.q = select <2 x i1> %i.p, <2 x float> %.sroa.511.0.copyload, <2 x float> %.sroa.09.0.copyload
+  %i.r = fcmp ogt float %.sroa.612.0.copyload, %.sroa.410.0.copyload
+  %i.s = select i1 %i.r, float %.sroa.612.0.copyload, float %.sroa.410.0.copyload
   store <2 x float> %i.m, ptr %i.f, align 8, !tbaa !44
-  store float %i.o, ptr %.sroa.46.0..sroa_idx.a, align 8, !tbaa !44
-  store <2 x float> %i.q, ptr %.sroa.57.0..sroa_idx, align 4, !tbaa !44
-  store float %i.s, ptr %.sroa.68.0..sroa_idx, align 4, !tbaa !44
+  %.sroa.4.0..sroa_idx10 = getelementptr inbounds nuw i8, ptr %0, i64 96
+  store float %i.o, ptr %.sroa.4.0..sroa_idx10, align 8, !tbaa !44
+  %.sroa.5.0..sroa_idx12 = getelementptr inbounds nuw i8, ptr %0, i64 100
+  store <2 x float> %i.q, ptr %.sroa.5.0..sroa_idx12, align 4, !tbaa !44
+  %.sroa.6.0..sroa_idx14 = getelementptr inbounds nuw i8, ptr %0, i64 108
+  store float %i.s, ptr %.sroa.6.0..sroa_idx14, align 4, !tbaa !44
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.e

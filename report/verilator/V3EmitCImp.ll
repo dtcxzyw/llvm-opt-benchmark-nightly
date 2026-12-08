@@ -204,14 +204,15 @@ bb.a:
   store ptr %i.g, ptr %0, align 8, !tbaa !142
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #24
   store i64 33, ptr %i.d, align 8, !tbaa !143
-  %i.h = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.d, i64 noundef 0) ; 3 uses
+  %i.h = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.d, i64 noundef 0) ; 2 uses
   store ptr %i.h, ptr %0, align 8, !tbaa !36
   %i.i = load i64, ptr %i.d, align 8, !tbaa !143  ; 3 uses
   store i64 %i.i, ptr %i.g, align 8, !tbaa !38
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(33) %i.h, ptr noundef nonnull align 1 dereferenceable(33) @.str.962, i64 33, i1 false)
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.i, ptr %i.j, align 8, !tbaa !37
-  %i.k = getelementptr inbounds nuw i8, ptr %i.h, i64 %i.i
+  %2 = load ptr, ptr %0, align 8, !tbaa !36
+  %i.k = getelementptr inbounds nuw i8, ptr %2, i64 %i.i
   store i8 0, ptr %i.k, align 1, !tbaa !38
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #24
   br label %bb.d
@@ -226,14 +227,15 @@ bb.b:                                             ; preds = %bb.a
 .noexc.i5:                                        ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #24
   store i64 34, ptr %i.c, align 8, !tbaa !143
-  %i.m = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.c, i64 noundef 0) ; 3 uses
+  %i.m = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.c, i64 noundef 0) ; 2 uses
   store ptr %i.m, ptr %0, align 8, !tbaa !36
   %i.n = load i64, ptr %i.c, align 8, !tbaa !143  ; 3 uses
   store i64 %i.n, ptr %i.l, align 8, !tbaa !38
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(34) %i.m, ptr noundef nonnull align 1 dereferenceable(34) @.str.963, i64 34, i1 false)
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.n, ptr %i.o, align 8, !tbaa !37
-  %i.p = getelementptr inbounds nuw i8, ptr %i.m, i64 %i.n
+  %3 = load ptr, ptr %0, align 8, !tbaa !36
+  %i.p = getelementptr inbounds nuw i8, ptr %3, i64 %i.n
   store i8 0, ptr %i.p, align 1, !tbaa !38
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #24
   br label %bb.d
@@ -248,13 +250,14 @@ bb.c:                                             ; preds = %bb.b
 .noexc.i9:                                        ; preds = %bb.c, %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #24
   store i64 33, ptr %i.b, align 8, !tbaa !143
-  %i.r = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.b, i64 noundef 0) ; 3 uses
+  %i.r = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.b, i64 noundef 0) ; 2 uses
   store ptr %i.r, ptr %0, align 8, !tbaa !36
   %i.s = load i64, ptr %i.b, align 8, !tbaa !143  ; 3 uses
   store i64 %i.s, ptr %i.l, align 8, !tbaa !38
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(33) %i.r, ptr noundef nonnull align 1 dereferenceable(33) @.str.964, i64 33, i1 false)
   store i64 %i.s, ptr %i.q, align 8, !tbaa !37
-  %i.t = getelementptr inbounds nuw i8, ptr %i.r, i64 %i.s
+  %4 = load ptr, ptr %0, align 8, !tbaa !36
+  %i.t = getelementptr inbounds nuw i8, ptr %4, i64 %i.s
   store i8 0, ptr %i.t, align 1, !tbaa !38
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #24
   br label %bb.d

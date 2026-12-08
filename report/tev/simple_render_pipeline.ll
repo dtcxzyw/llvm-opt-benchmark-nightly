@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %.lr.ph, %_ZNSt3__16
   %i.n = phi ptr [ null, %.lr.ph ], [ %.0.i, %_ZNSt3__16vectorINS_4pairIPN3jxl5PlaneIfEENS2_5RectTImEEEENS_9allocatorIS8_EEE12emplace_backIJS5_S7_EEERS8_DpOT_.exit ] ; 10 uses
   %i.o = phi ptr [ %i.d, %.lr.ph ], [ %i.cm, %_ZNSt3__16vectorINS_4pairIPN3jxl5PlaneIfEENS2_5RectTImEEEENS_9allocatorIS8_EEE12emplace_backIJS5_S7_EEERS8_DpOT_.exit ]
   %.020 = phi i64 [ 0, %.lr.ph ], [ %i.ck, %_ZNSt3__16vectorINS_4pairIPN3jxl5PlaneIfEENS2_5RectTImEEEENS_9allocatorIS8_EEE12emplace_backIJS5_S7_EEERS8_DpOT_.exit ] ; 3 uses
-  %.sroa.2.0.copyload.i.i.i.i1619 = phi ptr [ null, %.lr.ph ], [ %.sroa.2.0.copyload.i.i.i.i15, %_ZNSt3__16vectorINS_4pairIPN3jxl5PlaneIfEENS2_5RectTImEEEENS_9allocatorIS8_EEE12emplace_backIJS5_S7_EEERS8_DpOT_.exit ] ; 8 uses
+  %.sroa.2.0.copyload.i.i.i.i1619 = phi ptr [ null, %.lr.ph ], [ %.sroa.2.0.copyload.i.i.i.i15, %_ZNSt3__16vectorINS_4pairIPN3jxl5PlaneIfEENS2_5RectTImEEEENS_9allocatorIS8_EEE12emplace_backIJS5_S7_EEERS8_DpOT_.exit ] ; 6 uses
   %i.p = getelementptr inbounds nuw [56 x i8], ptr %i.o, i64 %.020 ; 2 uses
   %i.q = load i64, ptr %i.e, align 8, !tbaa !56, !noalias !99
   %i.r = load i64, ptr %i.f, align 8, !tbaa !57, !noalias !99
@@ -283,7 +283,6 @@ bb.d:                                             ; preds = %bb.b
   br i1 %i.bu, label %bb.e, label %_ZNKSt3__16vectorINS_4pairIPN3jxl5PlaneIfEENS2_5RectTImEEEENS_9allocatorIS8_EEE11__recommendB8nn180100Em.exit.i.i
 
 bb.e:                                             ; preds = %bb.d
-  store ptr %.sroa.2.0.copyload.i.i.i.i1619, ptr %0, align 8
   tail call void @_ZNKSt3__16vectorINS_4pairIPN3jxl5PlaneIfEENS2_5RectTImEEEENS_9allocatorIS8_EEE20__throw_length_errorB8nn180100Ev(ptr noundef nonnull align 8 dereferenceable(24) %0) #20
   unreachable
 
@@ -301,7 +300,6 @@ _ZNKSt3__16vectorINS_4pairIPN3jxl5PlaneIfEENS2_5RectTImEEEENS_9allocatorIS8_EEE1
   br i1 %i.ca, label %bb.f, label %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorINS_4pairIPN3jxl5PlaneIfEENS3_5RectTImEEEEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERSD_m.exit.i.i.i
 
 bb.f:                                             ; preds = %_ZNKSt3__16vectorINS_4pairIPN3jxl5PlaneIfEENS2_5RectTImEEEENS_9allocatorIS8_EEE11__recommendB8nn180100Em.exit.i.i
-  store ptr %.sroa.2.0.copyload.i.i.i.i1619, ptr %0, align 8
   tail call void @_ZSt28__throw_bad_array_new_lengthB8nn180100v() #20
   unreachable
 
@@ -333,7 +331,8 @@ _ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorINS_4pairIPN3jxl5PlaneIfEE
   br i1 %.not.i.i.i.i, label %_ZNSt3__16vectorINS_4pairIPN3jxl5PlaneIfEENS2_5RectTImEEEENS_9allocatorIS8_EEE26__swap_out_circular_bufferERNS_14__split_bufferIS8_RSA_EE.exit.i.i, label %.lr.ph.i.i.i.i, !llvm.loop !95
 
 _ZNSt3__16vectorINS_4pairIPN3jxl5PlaneIfEENS2_5RectTImEEEENS_9allocatorIS8_EEE26__swap_out_circular_bufferERNS_14__split_bufferIS8_RSA_EE.exit.i.i: ; preds = %.lr.ph.i.i.i.i, %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorINS_4pairIPN3jxl5PlaneIfEENS3_5RectTImEEEEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERSD_m.exit.i.i.i
-  %.sroa.2.0.copyload.i.i.i.i = phi ptr [ %i.cd, %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorINS_4pairIPN3jxl5PlaneIfEENS3_5RectTImEEEEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERSD_m.exit.i.i.i ], [ %i.ci, %.lr.ph.i.i.i.i ] ; 2 uses
+  %.sroa.2.0.copyload.i.i.i.i = phi ptr [ %i.cd, %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorINS_4pairIPN3jxl5PlaneIfEENS3_5RectTImEEEEEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERSD_m.exit.i.i.i ], [ %i.ci, %.lr.ph.i.i.i.i ] ; 3 uses
+  store ptr %.sroa.2.0.copyload.i.i.i.i, ptr %0, align 8, !tbaa !98
   store ptr %i.cg, ptr %i.l, align 8, !tbaa !98
   store ptr %i.ce, ptr %i.m, align 8, !tbaa !98
   %.not.i5.i.i = icmp eq ptr %.sroa.2.0.copyload.i.i.i.i1619, null
@@ -344,7 +343,7 @@ bb.g:                                             ; preds = %_ZNSt3__16vectorINS
   br label %_ZNSt3__16vectorINS_4pairIPN3jxl5PlaneIfEENS2_5RectTImEEEENS_9allocatorIS8_EEE12emplace_backIJS5_S7_EEERS8_DpOT_.exit
 
 _ZNSt3__16vectorINS_4pairIPN3jxl5PlaneIfEENS2_5RectTImEEEENS_9allocatorIS8_EEE12emplace_backIJS5_S7_EEERS8_DpOT_.exit: ; preds = %bb.c, %_ZNSt3__16vectorINS_4pairIPN3jxl5PlaneIfEENS2_5RectTImEEEENS_9allocatorIS8_EEE26__swap_out_circular_bufferERNS_14__split_bufferIS8_RSA_EE.exit.i.i, %bb.g
-  %.sroa.2.0.copyload.i.i.i.i15 = phi ptr [ %.sroa.2.0.copyload.i.i.i.i1619, %bb.c ], [ %.sroa.2.0.copyload.i.i.i.i, %_ZNSt3__16vectorINS_4pairIPN3jxl5PlaneIfEENS2_5RectTImEEEENS_9allocatorIS8_EEE26__swap_out_circular_bufferERNS_14__split_bufferIS8_RSA_EE.exit.i.i ], [ %.sroa.2.0.copyload.i.i.i.i, %bb.g ] ; 2 uses
+  %.sroa.2.0.copyload.i.i.i.i15 = phi ptr [ %.sroa.2.0.copyload.i.i.i.i1619, %bb.c ], [ %.sroa.2.0.copyload.i.i.i.i, %_ZNSt3__16vectorINS_4pairIPN3jxl5PlaneIfEENS2_5RectTImEEEENS_9allocatorIS8_EEE26__swap_out_circular_bufferERNS_14__split_bufferIS8_RSA_EE.exit.i.i ], [ %.sroa.2.0.copyload.i.i.i.i, %bb.g ]
   %.0.i = phi ptr [ %i.bo, %bb.c ], [ %i.cg, %_ZNSt3__16vectorINS_4pairIPN3jxl5PlaneIfEENS2_5RectTImEEEENS_9allocatorIS8_EEE26__swap_out_circular_bufferERNS_14__split_bufferIS8_RSA_EE.exit.i.i ], [ %i.cg, %bb.g ] ; 2 uses
   store ptr %.0.i, ptr %i.l, align 8, !tbaa !106
   %i.ck = add nuw i64 %.020, 1                    ; 2 uses
@@ -358,8 +357,6 @@ _ZNSt3__16vectorINS_4pairIPN3jxl5PlaneIfEENS2_5RectTImEEEENS_9allocatorIS8_EEE12
   br i1 %i.cr, label %bb.b, label %._crit_edge, !llvm.loop !96
 
 ._crit_edge:                                      ; preds = %_ZNSt3__16vectorINS_4pairIPN3jxl5PlaneIfEENS2_5RectTImEEEENS_9allocatorIS8_EEE12emplace_backIJS5_S7_EEERS8_DpOT_.exit, %bb.a
-  %.sroa.2.0.copyload.i.i.i.i16.lcssa = phi ptr [ null, %bb.a ], [ %.sroa.2.0.copyload.i.i.i.i15, %_ZNSt3__16vectorINS_4pairIPN3jxl5PlaneIfEENS2_5RectTImEEEENS_9allocatorIS8_EEE12emplace_backIJS5_S7_EEERS8_DpOT_.exit ]
-  store ptr %.sroa.2.0.copyload.i.i.i.i16.lcssa, ptr %0, align 8
   ret void
 }
 

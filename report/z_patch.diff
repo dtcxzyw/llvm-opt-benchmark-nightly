@@ -1,0 +1,236 @@
+diff --git a/llvm/lib/Analysis/MemoryBuiltins.cpp b/llvm/lib/Analysis/MemoryBuiltins.cpp
+index 6918c29766c20a..cad7db85633845 100644
+--- a/llvm/lib/Analysis/MemoryBuiltins.cpp
++++ b/llvm/lib/Analysis/MemoryBuiltins.cpp
+@@ -311,6 +311,16 @@ bool llvm::getObjectSize(const Value *Ptr, uint64_t &Size, const DataLayout &DL,
+   return true;
+ }
+ 
++/// Return the type of the object that argument \p A points to, or nullptr if
++/// it is not known. A byval or preallocated argument points to an object of
++/// its type, made for the call. An sret, byref or inalloca argument may point
++/// into a larger object, so its type does not bound the object.
++static Type *getArgumentObjectType(const Argument &A) {
++  if (!A.hasByValAttr() && !A.hasPreallocatedAttr())
++    return nullptr;
++  return A.getPointeeInMemoryValueType();
++}
++
+ std::optional<TypeSize> llvm::getBaseObjectSize(const Value *Ptr,
+                                                 const DataLayout &DL,
+                                                 const TargetLibraryInfo *TLI,
+@@ -341,7 +351,7 @@ std::optional<TypeSize> llvm::getBaseObjectSize(const Value *Ptr,
+   }
+ 
+   if (auto *A = dyn_cast<Argument>(Ptr)) {
+-    Type *MemoryTy = A->getPointeeInMemoryValueType();
++    Type *MemoryTy = getArgumentObjectType(*A);
+     if (!MemoryTy || !MemoryTy->isSized())
+       return std::nullopt;
+     return Align(DL.getTypeAllocSize(MemoryTy), A->getParamAlign());
+@@ -701,7 +711,7 @@ OffsetSpan ObjectSizeOffsetVisitor::visitAllocaInst(AllocaInst &I) {
+ }
+ 
+ OffsetSpan ObjectSizeOffsetVisitor::visitArgument(Argument &A) {
+-  Type *MemoryTy = A.getPointeeInMemoryValueType();
++  Type *MemoryTy = getArgumentObjectType(A);
+   // No interprocedural analysis is done at the moment.
+   if (!MemoryTy || !MemoryTy->isSized()) {
+     ++ObjectVisitorArgument;
+diff --git a/llvm/test/Analysis/BasicAA/dereferenceable.ll b/llvm/test/Analysis/BasicAA/dereferenceable.ll
+index cde212b6fdbec8..0edf0a0a946e95 100644
+--- a/llvm/test/Analysis/BasicAA/dereferenceable.ll
++++ b/llvm/test/Analysis/BasicAA/dereferenceable.ll
+@@ -147,3 +147,155 @@ bb:
+   %tmp = load i32, ptr %obj, align 4
+   ret i32 %tmp
+ }
++
++; The pointer arguments below have an sret, byref, inalloca, byval or
++; preallocated type. https://github.com/llvm/llvm-project/issues/249758
++
++declare ptr @id(ptr)
++
++; The accesses overlap at byte 1, within the dereferenceable bytes of %p.
++define void @sret_deref_arg(ptr noalias sret(i32) dereferenceable(8) %p) {
++; CHECK:     Function: sret_deref_arg: 2 pointers, 0 call sites
++; CHECK-NEXT:  PartialAlias (off 1):	i16* %p, i8* %q
++  %q = getelementptr inbounds i8, ptr %p, i64 1
++  load i16, ptr %p
++  load i8, ptr %q
++  ret void
++}
++
++define void @byref_deref_arg(ptr noalias byref(i32) dereferenceable(8) %p) {
++; CHECK:     Function: byref_deref_arg: 2 pointers, 0 call sites
++; CHECK-NEXT:  PartialAlias (off 1):	i16* %p, i8* %q
++  %q = getelementptr inbounds i8, ptr %p, i64 1
++  load i16, ptr %p
++  load i8, ptr %q
++  ret void
++}
++
++define void @inalloca_deref_arg(ptr noalias inalloca(i32) dereferenceable(8) %p) {
++; CHECK:     Function: inalloca_deref_arg: 2 pointers, 0 call sites
++; CHECK-NEXT:  PartialAlias (off 1):	i16* %p, i8* %q
++  %q = getelementptr inbounds i8, ptr %p, i64 1
++  load i16, ptr %p
++  load i8, ptr %q
++  ret void
++}
++
++; The access through %p is larger than the type of %p.
++define void @sret_larger_access(ptr noalias sret(i32) %p) {
++; CHECK:     Function: sret_larger_access: 2 pointers, 0 call sites
++; CHECK-NEXT:  PartialAlias (off 1):	i64* %p, i8* %q
++  %q = getelementptr inbounds i8, ptr %p, i64 1
++  load i64, ptr %p
++  load i8, ptr %q
++  ret void
++}
++
++define void @byval_larger_access(ptr byval(i32) %p) {
++; CHECK:     Function: byval_larger_access: 2 pointers, 0 call sites
++; CHECK-NEXT:  NoAlias:	i64* %p, i8* %q
++  %q = getelementptr inbounds i8, ptr %p, i64 1
++  load i64, ptr %p
++  load i8, ptr %q
++  ret void
++}
++
++define void @preallocated_larger_access(ptr noalias preallocated(i32) %p) {
++; CHECK:     Function: preallocated_larger_access: 2 pointers, 0 call sites
++; CHECK-NEXT:  NoAlias:	i64* %p, i8* %q
++  %q = getelementptr inbounds i8, ptr %p, i64 1
++  load i64, ptr %p
++  load i8, ptr %q
++  ret void
++}
++
++; %r is %p passed through a call, through memory or through inttoptr, and
++; has more dereferenceable bytes than the type of %p. The accesses through %p
++; and %r are at the same address.
++define void @sret_call_deref(ptr noalias sret(i32) %p) {
++; CHECK:     Function: sret_call_deref: 2 pointers, 1 call sites
++; CHECK-NEXT:  MayAlias:	i8* %p, i8* %r
++  %r = call dereferenceable(16) ptr @id(ptr %p)
++  load i8, ptr %r
++  load i8, ptr %p
++  ret void
++}
++
++define void @sret_load_deref(ptr noalias sret(i32) %p, ptr %slot) {
++; CHECK:     Function: sret_load_deref: 3 pointers, 0 call sites
++; CHECK-NEXT:  MayAlias:	i8* %r, ptr* %slot
++; CHECK-NEXT:  NoAlias:	i8* %p, ptr* %slot
++; CHECK-NEXT:  MayAlias:	i8* %p, i8* %r
++  store ptr %p, ptr %slot
++  %r = load ptr, ptr %slot, !dereferenceable !0
++  load i8, ptr %r
++  load i8, ptr %p
++  ret void
++}
++
++define void @sret_inttoptr_deref(ptr noalias sret(i32) %p) {
++; CHECK:     Function: sret_inttoptr_deref: 2 pointers, 0 call sites
++; CHECK-NEXT:  MayAlias:	i8* %p, i8* %r
++  %a = ptrtoint ptr %p to i64
++  %r = inttoptr i64 %a to ptr, !dereferenceable !0
++  load i8, ptr %r
++  load i8, ptr %p
++  ret void
++}
++
++define void @byref_call_deref(ptr noalias byref(i32) %p) {
++; CHECK:     Function: byref_call_deref: 2 pointers, 1 call sites
++; CHECK-NEXT:  MayAlias:	i8* %p, i8* %r
++  %r = call dereferenceable(16) ptr @id(ptr %p)
++  load i8, ptr %r
++  load i8, ptr %p
++  ret void
++}
++
++define void @inalloca_call_deref(ptr noalias inalloca(i32) %p) {
++; CHECK:     Function: inalloca_call_deref: 2 pointers, 1 call sites
++; CHECK-NEXT:  MayAlias:	i8* %p, i8* %r
++  %r = call dereferenceable(16) ptr @id(ptr %p)
++  load i8, ptr %r
++  load i8, ptr %p
++  ret void
++}
++
++define void @byval_call_deref(ptr byval(i32) %p) {
++; CHECK:     Function: byval_call_deref: 2 pointers, 1 call sites
++; CHECK-NEXT:  NoAlias:	i8* %p, i8* %r
++  %r = call dereferenceable(16) ptr @id(ptr %p)
++  load i8, ptr %r
++  load i8, ptr %p
++  ret void
++}
++
++define void @preallocated_call_deref(ptr noalias preallocated(i32) %p) {
++; CHECK:     Function: preallocated_call_deref: 2 pointers, 1 call sites
++; CHECK-NEXT:  NoAlias:	i8* %p, i8* %r
++  %r = call dereferenceable(16) ptr @id(ptr %p)
++  load i8, ptr %r
++  load i8, ptr %p
++  ret void
++}
++
++; The access through %p has the size of the type of %p.
++define void @sret_type_size_access(ptr sret(i32) %p, i64 %i) {
++; CHECK:     Function: sret_type_size_access: 2 pointers, 0 call sites
++; CHECK-NEXT:  MayAlias:	i32* %p, i8* %q
++  %q = getelementptr inbounds i8, ptr %p, i64 %i
++  load i32, ptr %p
++  load i8, ptr %q
++  ret void
++}
++
++define void @byval_type_size_access(ptr byval(i32) %p, i64 %i) {
++; CHECK:     Function: byval_type_size_access: 2 pointers, 0 call sites
++; CHECK-NEXT:  PartialAlias:	i32* %p, i8* %q
++  %q = getelementptr inbounds i8, ptr %p, i64 %i
++  load i32, ptr %p
++  load i8, ptr %q
++  ret void
++}
++
++!0 = !{i64 16}
+diff --git a/llvm/test/Transforms/LowerConstantIntrinsics/objectsize_basic.ll b/llvm/test/Transforms/LowerConstantIntrinsics/objectsize_basic.ll
+index ba2ee3c7c10fe4..e612b83c1f60c4 100644
+--- a/llvm/test/Transforms/LowerConstantIntrinsics/objectsize_basic.ll
++++ b/llvm/test/Transforms/LowerConstantIntrinsics/objectsize_basic.ll
+@@ -107,6 +107,32 @@ define i64 @test_objectsize_byval_arg(ptr byval([42 x i8]) %ptr) {
+ 
+ define i64 @test_objectsize_byref_arg(ptr byref([42 x i8]) %ptr) {
+ ; CHECK-LABEL: @test_objectsize_byref_arg(
++; CHECK-NEXT:    ret i64 0
++;
++  %size = tail call i64 @llvm.objectsize.i64(ptr %ptr, i1 true, i1 false, i1 false)
++  ret i64 %size
++}
++
++define void @test_objectsize_sret_arg(ptr sret([42 x i8]) %ptr, ptr %out) {
++; CHECK-LABEL: @test_objectsize_sret_arg(
++; CHECK-NEXT:    store i64 0, ptr [[OUT:%.*]], align 8
++; CHECK-NEXT:    ret void
++;
++  %size = tail call i64 @llvm.objectsize.i64(ptr %ptr, i1 true, i1 false, i1 false)
++  store i64 %size, ptr %out
++  ret void
++}
++
++define i64 @test_objectsize_inalloca_arg(ptr inalloca([42 x i8]) %ptr) {
++; CHECK-LABEL: @test_objectsize_inalloca_arg(
++; CHECK-NEXT:    ret i64 0
++;
++  %size = tail call i64 @llvm.objectsize.i64(ptr %ptr, i1 true, i1 false, i1 false)
++  ret i64 %size
++}
++
++define i64 @test_objectsize_preallocated_arg(ptr preallocated([42 x i8]) %ptr) {
++; CHECK-LABEL: @test_objectsize_preallocated_arg(
+ ; CHECK-NEXT:    ret i64 42
+ ;
+   %size = tail call i64 @llvm.objectsize.i64(ptr %ptr, i1 true, i1 false, i1 false)

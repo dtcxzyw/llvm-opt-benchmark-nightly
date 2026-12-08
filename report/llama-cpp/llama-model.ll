@@ -205,7 +205,7 @@ bb.pm:                                            ; preds = %.lr.ph412, %._crit_
   store i64 %i.axr, ptr %gep563, align 8, !tbaa !141
   %i.axs = getelementptr inbounds nuw [4 x i8], ptr %i.avs, i64 %.060411
   store i32 %i.awm, ptr %i.axs, align 4, !tbaa !182
-  %i.axt = add nuw nsw i64 %.060411, 1            ; 2 uses
+  %i.axt = add nuw i64 %.060411, 1                ; 2 uses
   %exitcond438.not = icmp eq i64 %i.axt, %umax
   br i1 %exitcond438.not, label %._crit_edge413.thread, label %bb.pm, !llvm.loop !784
 

@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.h
           to label %_ZN10tiniergltfL2asINS_6CameraEEET_RKN4Json5ValueE.exit unwind label %bb.o
 
 _ZN10tiniergltfL2asINS_6CameraEEET_RKN4Json5ValueE.exit: ; preds = %bb.i
-  %i.o = load ptr, ptr %i.f, align 8, !tbaa !223  ; 9 uses
+  %i.o = load ptr, ptr %i.f, align 8, !tbaa !223  ; 8 uses
   %i.p = load ptr, ptr %i.g, align 8, !tbaa !112
   %.not.i.i = icmp eq ptr %i.o, %i.p
   br i1 %.not.i.i, label %bb.m, label %bb.j
@@ -247,13 +247,12 @@ _ZNSt22_Optional_payload_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcE
   store i64 0, ptr %i.j, align 8, !tbaa !59
   store i8 0, ptr %i.i, align 8, !tbaa !60
   store i8 1, ptr %i.q, align 8, !tbaa !94
-  %.pre20 = load ptr, ptr %i.f, align 8, !tbaa !223
   br label %_ZN10tiniergltf6CameraC2EOS0_.exit.i.i
 
 _ZN10tiniergltf6CameraC2EOS0_.exit.i.i:           ; preds = %_ZNSt22_Optional_payload_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE12_M_constructIJS5_EEEvDpOT_.exit.i.i.i.i.i.i.i.i, %bb.j
-  %3 = phi ptr [ %.pre20, %_ZNSt22_Optional_payload_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE12_M_constructIJS5_EEEvDpOT_.exit.i.i.i.i.i.i.i.i ], [ %i.o, %bb.j ]
   %i.ac = getelementptr inbounds nuw i8, ptr %i.o, i64 40
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(100) %i.ac, ptr noundef nonnull align 8 dereferenceable(100) %i.k, i64 100, i1 false)
+  %3 = load ptr, ptr %i.f, align 8, !tbaa !223
   %i.ad = getelementptr inbounds nuw i8, ptr %3, i64 144
   store ptr %i.ad, ptr %i.f, align 8, !tbaa !223
   br label %_ZNSt6vectorIN10tiniergltf6CameraESaIS1_EE9push_backEOS1_.exit
@@ -656,7 +655,7 @@ bb.i:                                             ; preds = %bb.h
           to label %_ZN10tiniergltfL2asINS_8MaterialEEET_RKN4Json5ValueE.exit unwind label %bb.o
 
 _ZN10tiniergltfL2asINS_8MaterialEEET_RKN4Json5ValueE.exit: ; preds = %bb.i
-  %i.p = load ptr, ptr %i.f, align 8, !tbaa !217  ; 9 uses
+  %i.p = load ptr, ptr %i.f, align 8, !tbaa !217  ; 8 uses
   %i.q = load ptr, ptr %i.g, align 8, !tbaa !130
   %.not.i.i = icmp eq ptr %i.p, %i.q
   br i1 %.not.i.i, label %bb.m, label %bb.j
@@ -700,13 +699,12 @@ _ZNSt22_Optional_payload_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcE
   store i64 0, ptr %i.k, align 8, !tbaa !59
   store i8 0, ptr %i.j, align 8, !tbaa !60
   store i8 1, ptr %i.s, align 8, !tbaa !94
-  %.pre20 = load ptr, ptr %i.f, align 8, !tbaa !217
   br label %_ZN10tiniergltf8MaterialC2EOS0_.exit.i.i
 
 _ZN10tiniergltf8MaterialC2EOS0_.exit.i.i:         ; preds = %_ZNSt22_Optional_payload_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE12_M_constructIJS5_EEEvDpOT_.exit.i.i.i.i.i.i.i.i, %bb.j
-  %3 = phi ptr [ %.pre20, %_ZNSt22_Optional_payload_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE12_M_constructIJS5_EEEvDpOT_.exit.i.i.i.i.i.i.i.i ], [ %i.p, %bb.j ]
   %i.ae = getelementptr inbounds nuw i8, ptr %i.p, i64 104
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(168) %i.ae, ptr noundef nonnull align 8 dereferenceable(168) %i.l, i64 168, i1 false)
+  %3 = load ptr, ptr %i.f, align 8, !tbaa !217
   %i.af = getelementptr inbounds nuw i8, ptr %3, i64 272
   store ptr %i.af, ptr %i.f, align 8, !tbaa !217
   br label %_ZNSt6vectorIN10tiniergltf8MaterialESaIS1_EE9push_backEOS1_.exit
@@ -1109,7 +1107,7 @@ bb.i:                                             ; preds = %bb.h
           to label %_ZN10tiniergltfL2asINS_7TextureEEET_RKN4Json5ValueE.exit unwind label %bb.o
 
 _ZN10tiniergltfL2asINS_7TextureEEET_RKN4Json5ValueE.exit: ; preds = %bb.i
-  %i.o = load ptr, ptr %i.f, align 8, !tbaa !201  ; 9 uses
+  %i.o = load ptr, ptr %i.f, align 8, !tbaa !201  ; 8 uses
   %i.p = load ptr, ptr %i.g, align 8, !tbaa !166
   %.not.i.i = icmp eq ptr %i.o, %i.p
   br i1 %.not.i.i, label %bb.m, label %bb.j
@@ -1151,13 +1149,12 @@ _ZNSt22_Optional_payload_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcE
   store i64 0, ptr %i.j, align 8, !tbaa !59
   store i8 0, ptr %i.i, align 8, !tbaa !60
   store i8 1, ptr %i.q, align 8, !tbaa !94
-  %.pre20 = load ptr, ptr %i.f, align 8, !tbaa !201
   br label %_ZN10tiniergltf7TextureC2EOS0_.exit.i.i
 
 _ZN10tiniergltf7TextureC2EOS0_.exit.i.i:          ; preds = %_ZNSt22_Optional_payload_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE12_M_constructIJS5_EEEvDpOT_.exit.i.i.i.i.i.i.i.i, %bb.j
-  %3 = phi ptr [ %.pre20, %_ZNSt22_Optional_payload_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE12_M_constructIJS5_EEEvDpOT_.exit.i.i.i.i.i.i.i.i ], [ %i.o, %bb.j ]
   %i.ac = getelementptr inbounds nuw i8, ptr %i.o, i64 40
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.ac, ptr noundef nonnull align 8 dereferenceable(32) %i.k, i64 32, i1 false)
+  %3 = load ptr, ptr %i.f, align 8, !tbaa !201
   %i.ad = getelementptr inbounds nuw i8, ptr %3, i64 72
   store ptr %i.ad, ptr %i.f, align 8, !tbaa !201
   br label %_ZNSt6vectorIN10tiniergltf7TextureESaIS1_EE9push_backEOS1_.exit
@@ -1560,7 +1557,7 @@ bb.e:                                             ; preds = %_ZN10tiniergltfL5ch
           to label %.preheader unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .preheader:                                       ; preds = %bb.e
-  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 72 ; 3 uses
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 48 ; 3 uses
@@ -1594,7 +1591,7 @@ bb.i:                                             ; preds = %bb.h
           to label %_ZN10tiniergltfL2asINS_13MeshPrimitive12MorphTargetsEEET_RKN4Json5ValueE.exit unwind label %bb.r
 
 _ZN10tiniergltfL2asINS_13MeshPrimitive12MorphTargetsEEET_RKN4Json5ValueE.exit: ; preds = %bb.i
-  %i.q = load ptr, ptr %i.f, align 8, !tbaa !587  ; 10 uses
+  %i.q = load ptr, ptr %i.f, align 8, !tbaa !587  ; 9 uses
   %i.r = load ptr, ptr %i.g, align 8, !tbaa !588
   %.not.i.i = icmp eq ptr %i.q, %i.r
   br i1 %.not.i.i, label %bb.m, label %bb.j
@@ -1637,7 +1634,8 @@ bb.l:                                             ; preds = %_ZNSt8optionalISt6v
   br label %_ZN10tiniergltf13MeshPrimitive12MorphTargetsC2EOS1_.exit.i.i
 
 _ZN10tiniergltf13MeshPrimitive12MorphTargetsC2EOS1_.exit.i.i: ; preds = %bb.l, %_ZNSt8optionalISt6vectorImSaImEEEC2EOS3_.exit.i.i.i
-  %i.ag = getelementptr inbounds nuw i8, ptr %i.q, i64 112
+  %3 = load ptr, ptr %i.f, align 8, !tbaa !587
+  %i.ag = getelementptr inbounds nuw i8, ptr %3, i64 112
   store ptr %i.ag, ptr %i.f, align 8, !tbaa !587
   br label %_ZNSt6vectorIN10tiniergltf13MeshPrimitive12MorphTargetsESaIS2_EE9push_backEOS2_.exit
 

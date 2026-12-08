@@ -204,16 +204,16 @@ _ZN9grpc_core8EventLog6AppendESt17basic_string_viewIcSt11char_traitsIcEEl.exit: 
 .lr.ph58:                                         ; preds = %_ZN9grpc_core8EventLog6AppendESt17basic_string_viewIcSt11char_traitsIcEEl.exit
   %i.h = getelementptr inbounds nuw [16 x i8], ptr %2, i64 %3 ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   br label %bb.k
 
 ._crit_edge59:                                    ; preds = %_ZN4absl12lts_202505129MutexLockD2Ev.exit
-  %i.k = icmp eq ptr %.lcssa5197, %i.aw
+  %i.k = icmp eq ptr %i.aw, %i.ax
   br i1 %i.k, label %"_ZSt11stable_sortIN9__gnu_cxx17__normal_iteratorIPN9grpc_core8EventLog5EntryESt6vectorIS4_SaIS4_EEEEZNS3_13EndCollectionEN4absl12lts_202505124SpanIKSt17basic_string_viewIcSt11char_traitsIcEEEEE3$_0EvT_SK_T0_.exit", label %bb.c
 
 bb.c:                                             ; preds = %._crit_edge59
-  %i.l = ptrtoint ptr %i.aw to i64                ; 2 uses
-  %i.m = ptrtoint ptr %.lcssa5197 to i64
+  %i.l = ptrtoint ptr %i.ax to i64                ; 2 uses
+  %i.m = ptrtoint ptr %i.aw to i64
   %i.n = sub i64 %i.l, %i.m
   %i.o = ashr exact i64 %i.n, 5                   ; 2 uses
   %i.p = add nsw i64 %i.o, 1
@@ -236,7 +236,7 @@ select.unfold.i.i.i.i:                            ; preds = %.lr.ph.i.i.i.i
 
 bb.d:                                             ; preds = %.lr.ph.i.i.i.i
   %i.x = getelementptr inbounds nuw i8, ptr %i.t, i64 %i.s
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.t, ptr noundef nonnull align 8 dereferenceable(32) %.lcssa5197, i64 32, i1 false), !tbaa.struct !45
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.t, ptr noundef nonnull align 8 dereferenceable(32) %i.aw, i64 32, i1 false), !tbaa.struct !45
   %.not18.i.i.i.i.i = icmp eq i64 %.010.i.i.i.i, 1
   br i1 %.not18.i.i.i.i.i, label %_ZSt29__uninitialized_construct_bufIPN9grpc_core8EventLog5EntryEN9__gnu_cxx17__normal_iteratorIS3_St6vectorIS2_SaIS2_EEEEEvT_SA_T0_.exit.i.i.i, label %.lr.ph.i.i.preheader.i.i.i
 
@@ -287,7 +287,7 @@ bb.d:                                             ; preds = %.lr.ph.i.i.i.i
 
 _ZSt29__uninitialized_construct_bufIPN9grpc_core8EventLog5EntryEN9__gnu_cxx17__normal_iteratorIS3_St6vectorIS2_SaIS2_EEEEEvT_SA_T0_.exit.i.i.i: ; preds = %.lr.ph.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i, %bb.d
   %.0.lcssa.i.i.i.i.i = phi ptr [ %i.t, %bb.d ], [ %.lcssa.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %i.ag, %.lr.ph.i.i.i.i.i ]
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.lcssa5197, ptr noundef nonnull align 8 dereferenceable(32) %.0.lcssa.i.i.i.i.i, i64 32, i1 false), !tbaa.struct !45
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.aw, ptr noundef nonnull align 8 dereferenceable(32) %.0.lcssa.i.i.i.i.i, i64 32, i1 false), !tbaa.struct !45
   br label %_ZNSt17_Temporary_bufferIN9__gnu_cxx17__normal_iteratorIPN9grpc_core8EventLog5EntryESt6vectorIS4_SaIS4_EEEES4_EC2ES9_l.exit.i.i
 
 _ZNSt17_Temporary_bufferIN9__gnu_cxx17__normal_iteratorIPN9grpc_core8EventLog5EntryESt6vectorIS4_SaIS4_EEEES4_EC2ES9_l.exit.i.i: ; preds = %select.unfold.i.i.i.i, %_ZSt29__uninitialized_construct_bufIPN9grpc_core8EventLog5EntryEN9__gnu_cxx17__normal_iteratorIS3_St6vectorIS2_SaIS2_EEEEEvT_SA_T0_.exit.i.i.i, %bb.c
@@ -297,13 +297,13 @@ _ZNSt17_Temporary_bufferIN9__gnu_cxx17__normal_iteratorIPN9grpc_core8EventLog5En
   br i1 %i.ah, label %bb.e, label %bb.g, !prof !47
 
 bb.e:                                             ; preds = %_ZNSt17_Temporary_bufferIN9__gnu_cxx17__normal_iteratorIPN9grpc_core8EventLog5EntryESt6vectorIS4_SaIS4_EEEES4_EC2ES9_l.exit.i.i
-  %i.ai = getelementptr inbounds [32 x i8], ptr %.lcssa5197, i64 %i.q ; 4 uses
-  tail call fastcc void @"_ZSt24__merge_sort_with_bufferIN9__gnu_cxx17__normal_iteratorIPN9grpc_core8EventLog5EntryESt6vectorIS4_SaIS4_EEEES5_NS0_5__ops15_Iter_comp_iterIZNS3_13EndCollectionEN4absl12lts_202505124SpanIKSt17basic_string_viewIcSt11char_traitsIcEEEEE3$_0EEEvT_SN_T0_T1_"(ptr %.lcssa5197, ptr %i.ai, ptr noundef %.sroa.12.0.i.i)
-  tail call fastcc void @"_ZSt24__merge_sort_with_bufferIN9__gnu_cxx17__normal_iteratorIPN9grpc_core8EventLog5EntryESt6vectorIS4_SaIS4_EEEES5_NS0_5__ops15_Iter_comp_iterIZNS3_13EndCollectionEN4absl12lts_202505124SpanIKSt17basic_string_viewIcSt11char_traitsIcEEEEE3$_0EEEvT_SN_T0_T1_"(ptr %i.ai, ptr %i.aw, ptr noundef %.sroa.12.0.i.i)
+  %i.ai = getelementptr inbounds [32 x i8], ptr %i.aw, i64 %i.q ; 4 uses
+  tail call fastcc void @"_ZSt24__merge_sort_with_bufferIN9__gnu_cxx17__normal_iteratorIPN9grpc_core8EventLog5EntryESt6vectorIS4_SaIS4_EEEES5_NS0_5__ops15_Iter_comp_iterIZNS3_13EndCollectionEN4absl12lts_202505124SpanIKSt17basic_string_viewIcSt11char_traitsIcEEEEE3$_0EEEvT_SN_T0_T1_"(ptr %i.aw, ptr %i.ai, ptr noundef %.sroa.12.0.i.i)
+  tail call fastcc void @"_ZSt24__merge_sort_with_bufferIN9__gnu_cxx17__normal_iteratorIPN9grpc_core8EventLog5EntryESt6vectorIS4_SaIS4_EEEES5_NS0_5__ops15_Iter_comp_iterIZNS3_13EndCollectionEN4absl12lts_202505124SpanIKSt17basic_string_viewIcSt11char_traitsIcEEEEE3$_0EEEvT_SN_T0_T1_"(ptr %i.ai, ptr %i.ax, ptr noundef %.sroa.12.0.i.i)
   %i.aj = ptrtoint ptr %i.ai to i64
   %i.ak = sub i64 %i.l, %i.aj
   %i.al = ashr exact i64 %i.ak, 5
-  tail call fastcc void @"_ZSt16__merge_adaptiveIN9__gnu_cxx17__normal_iteratorIPN9grpc_core8EventLog5EntryESt6vectorIS4_SaIS4_EEEElS5_NS0_5__ops15_Iter_comp_iterIZNS3_13EndCollectionEN4absl12lts_202505124SpanIKSt17basic_string_viewIcSt11char_traitsIcEEEEE3$_0EEEvT_SN_SN_T0_SO_T1_T2_"(ptr %.lcssa5197, ptr %i.ai, ptr %i.aw, i64 noundef %i.q, i64 noundef %i.al, ptr noundef %.sroa.12.0.i.i)
+  tail call fastcc void @"_ZSt16__merge_adaptiveIN9__gnu_cxx17__normal_iteratorIPN9grpc_core8EventLog5EntryESt6vectorIS4_SaIS4_EEEElS5_NS0_5__ops15_Iter_comp_iterIZNS3_13EndCollectionEN4absl12lts_202505124SpanIKSt17basic_string_viewIcSt11char_traitsIcEEEEE3$_0EEEvT_SN_SN_T0_SO_T1_T2_"(ptr %i.aw, ptr %i.ai, ptr %i.ax, i64 noundef %i.q, i64 noundef %i.al, ptr noundef %.sroa.12.0.i.i)
   br label %bb.j
 
 bb.f:                                             ; preds = %bb.i
@@ -319,11 +319,11 @@ bb.g:                                             ; preds = %_ZNSt17_Temporary_b
   br i1 %i.ao, label %bb.h, label %bb.i, !prof !17
 
 bb.h:                                             ; preds = %bb.g
-  tail call fastcc void @"_ZSt21__inplace_stable_sortIN9__gnu_cxx17__normal_iteratorIPN9grpc_core8EventLog5EntryESt6vectorIS4_SaIS4_EEEENS0_5__ops15_Iter_comp_iterIZNS3_13EndCollectionEN4absl12lts_202505124SpanIKSt17basic_string_viewIcSt11char_traitsIcEEEEE3$_0EEEvT_SN_T0_"(ptr %.lcssa5197, ptr %i.aw)
+  tail call fastcc void @"_ZSt21__inplace_stable_sortIN9__gnu_cxx17__normal_iteratorIPN9grpc_core8EventLog5EntryESt6vectorIS4_SaIS4_EEEENS0_5__ops15_Iter_comp_iterIZNS3_13EndCollectionEN4absl12lts_202505124SpanIKSt17basic_string_viewIcSt11char_traitsIcEEEEE3$_0EEEvT_SN_T0_"(ptr %i.aw, ptr %i.ax)
   br label %bb.j
 
 bb.i:                                             ; preds = %bb.g
-  invoke fastcc void @"_ZSt29__stable_sort_adaptive_resizeIN9__gnu_cxx17__normal_iteratorIPN9grpc_core8EventLog5EntryESt6vectorIS4_SaIS4_EEEES5_lNS0_5__ops15_Iter_comp_iterIZNS3_13EndCollectionEN4absl12lts_202505124SpanIKSt17basic_string_viewIcSt11char_traitsIcEEEEE3$_0EEEvT_SN_T0_T1_T2_"(ptr %.lcssa5197, ptr %i.aw, ptr noundef nonnull %.sroa.12.0.i.i, i64 noundef %.sroa.5.0.i.i)
+  invoke fastcc void @"_ZSt29__stable_sort_adaptive_resizeIN9__gnu_cxx17__normal_iteratorIPN9grpc_core8EventLog5EntryESt6vectorIS4_SaIS4_EEEES5_lNS0_5__ops15_Iter_comp_iterIZNS3_13EndCollectionEN4absl12lts_202505124SpanIKSt17basic_string_viewIcSt11char_traitsIcEEEEE3$_0EEEvT_SN_T0_T1_T2_"(ptr %i.aw, ptr %i.ax, ptr noundef nonnull %.sroa.12.0.i.i, i64 noundef %.sroa.5.0.i.i)
           to label %bb.j unwind label %bb.f
 
 bb.j:                                             ; preds = %bb.i, %bb.h, %bb.e
@@ -332,9 +332,8 @@ bb.j:                                             ; preds = %bb.i, %bb.h, %bb.e
   br label %"_ZSt11stable_sortIN9__gnu_cxx17__normal_iteratorIPN9grpc_core8EventLog5EntryESt6vectorIS4_SaIS4_EEEEZNS3_13EndCollectionEN4absl12lts_202505124SpanIKSt17basic_string_viewIcSt11char_traitsIcEEEEE3$_0EvT_SK_T0_.exit"
 
 bb.k:                                             ; preds = %.lr.ph58, %_ZN4absl12lts_202505129MutexLockD2Ev.exit
-  %4 = phi ptr [ null, %.lr.ph58 ], [ %i.ax, %_ZN4absl12lts_202505129MutexLockD2Ev.exit ] ; 2 uses
-  %i.aq = phi ptr [ null, %.lr.ph58 ], [ %i.aw, %_ZN4absl12lts_202505129MutexLockD2Ev.exit ] ; 2 uses
-  %.promoted = phi ptr [ null, %.lr.ph58 ], [ %.lcssa5197, %_ZN4absl12lts_202505129MutexLockD2Ev.exit ] ; 4 uses
+  %i.aq = phi ptr [ null, %.lr.ph58 ], [ %i.ax, %_ZN4absl12lts_202505129MutexLockD2Ev.exit ] ; 2 uses
+  %.promoted = phi ptr [ null, %.lr.ph58 ], [ %i.aw, %_ZN4absl12lts_202505129MutexLockD2Ev.exit ] ; 4 uses
   %.01957 = phi ptr [ %i.d, %.lr.ph58 ], [ %i.ba, %_ZN4absl12lts_202505129MutexLockD2Ev.exit ] ; 6 uses
   invoke void @_ZN4absl12lts_202505125Mutex4LockEv(ptr noundef nonnull align 8 dereferenceable(8) %.01957)
           to label %_ZN4absl12lts_202505129MutexLockC2EPNS0_5MutexE.exit unwind label %bb.m
@@ -363,9 +362,8 @@ _ZSt8_DestroyIPN9grpc_core8EventLog5EntryES2_EvT_S4_RSaIT0_E.exit.i.i: ; preds =
   br label %_ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE5clearEv.exit
 
 _ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE5clearEv.exit: ; preds = %._crit_edge.thread, %._crit_edge, %_ZSt8_DestroyIPN9grpc_core8EventLog5EntryES2_EvT_S4_RSaIT0_E.exit.i.i
-  %.lcssa5197 = phi ptr [ %.promoted, %._crit_edge.thread ], [ %i.ca, %._crit_edge ], [ %i.ca, %_ZSt8_DestroyIPN9grpc_core8EventLog5EntryES2_EvT_S4_RSaIT0_E.exit.i.i ] ; 10 uses
-  %i.aw = phi ptr [ %i.aq, %._crit_edge.thread ], [ %i.bz, %._crit_edge ], [ %i.bz, %_ZSt8_DestroyIPN9grpc_core8EventLog5EntryES2_EvT_S4_RSaIT0_E.exit.i.i ] ; 7 uses
-  %i.ax = phi ptr [ %4, %._crit_edge.thread ], [ %6, %._crit_edge ], [ %6, %_ZSt8_DestroyIPN9grpc_core8EventLog5EntryES2_EvT_S4_RSaIT0_E.exit.i.i ]
+  %i.aw = phi ptr [ %.promoted, %._crit_edge.thread ], [ %i.ca, %._crit_edge ], [ %i.ca, %_ZSt8_DestroyIPN9grpc_core8EventLog5EntryES2_EvT_S4_RSaIT0_E.exit.i.i ] ; 10 uses
+  %i.ax = phi ptr [ %i.aq, %._crit_edge.thread ], [ %i.bz, %._crit_edge ], [ %i.bz, %_ZSt8_DestroyIPN9grpc_core8EventLog5EntryES2_EvT_S4_RSaIT0_E.exit.i.i ] ; 7 uses
   invoke void @_ZN4absl12lts_202505125Mutex6UnlockEv(ptr noundef nonnull align 8 dereferenceable(8) %.01957)
           to label %_ZN4absl12lts_202505129MutexLockD2Ev.exit unwind label %bb.l
 
@@ -387,8 +385,7 @@ bb.m:                                             ; preds = %bb.k
   br label %_ZN4absl12lts_202505129MutexLockD2Ev.exit27
 
 .lr.ph:                                           ; preds = %_ZN4absl12lts_202505129MutexLockC2EPNS0_5MutexE.exit, %_ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE9push_backERKS2_.exit
-  %5 = phi ptr [ %6, %_ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE9push_backERKS2_.exit ], [ %4, %_ZN4absl12lts_202505129MutexLockC2EPNS0_5MutexE.exit ] ; 6 uses
-  %i.bc = phi ptr [ %i.bz, %_ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE9push_backERKS2_.exit ], [ %i.aq, %_ZN4absl12lts_202505129MutexLockC2EPNS0_5MutexE.exit ] ; 4 uses
+  %i.bc = phi ptr [ %i.bz, %_ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE9push_backERKS2_.exit ], [ %i.aq, %_ZN4absl12lts_202505129MutexLockC2EPNS0_5MutexE.exit ] ; 7 uses
   %.sroa.029.055 = phi ptr [ %i.cb, %_ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE9push_backERKS2_.exit ], [ %i.as, %_ZN4absl12lts_202505129MutexLockC2EPNS0_5MutexE.exit ] ; 4 uses
   %i.bd = phi ptr [ %i.ca, %_ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE9push_backERKS2_.exit ], [ %.promoted, %_ZN4absl12lts_202505129MutexLockC2EPNS0_5MutexE.exit ] ; 10 uses
   %i.be = getelementptr inbounds nuw i8, ptr %.sroa.029.055, i64 8
@@ -400,7 +397,8 @@ _ZSt4findIPKSt17basic_string_viewIcSt11char_traitsIcEES3_ET_S6_S6_RKT0_.exit: ; 
   br i1 %.not20, label %_ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE9push_backERKS2_.exit, label %bb.n
 
 bb.n:                                             ; preds = %_ZSt4findIPKSt17basic_string_viewIcSt11char_traitsIcEES3_ET_S6_S6_RKT0_.exit
-  %.not.i = icmp eq ptr %i.bc, %5
+  %4 = load ptr, ptr %i.j, align 8, !tbaa !24
+  %.not.i = icmp eq ptr %i.bc, %4
   br i1 %.not.i, label %bb.p, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
@@ -410,7 +408,7 @@ bb.o:                                             ; preds = %bb.n
   br label %_ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE9push_backERKS2_.exit
 
 bb.p:                                             ; preds = %bb.n
-  %i.bh = ptrtoint ptr %5 to i64
+  %i.bh = ptrtoint ptr %i.bc to i64
   %i.bi = ptrtoint ptr %i.bd to i64
   %i.bj = sub i64 %i.bh, %i.bi                    ; 4 uses
   %i.bk = icmp eq i64 %i.bj, 9223372036854775776
@@ -440,7 +438,7 @@ _ZNKSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE12_M_check_lenEmPKc.exit.i.i: ;
 .noexc26:                                         ; preds = %_ZNKSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE12_M_check_lenEmPKc.exit.i.i
   %i.bs = getelementptr inbounds nuw i8, ptr %i.br, i64 %i.bj
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.bs, ptr noundef nonnull align 8 dereferenceable(32) %.sroa.029.055, i64 32, i1 false), !tbaa.struct !45
-  %.not10.i.i.i.i.i = icmp eq ptr %i.bd, %5
+  %.not10.i.i.i.i.i = icmp eq ptr %i.bd, %i.bc
   br i1 %.not10.i.i.i.i.i, label %_ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i, label %.lr.ph.i.i.i.i.i23
 
 .lr.ph.i.i.i.i.i23:                               ; preds = %.noexc26, %.lr.ph.i.i.i.i.i23
@@ -449,7 +447,7 @@ _ZNKSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE12_M_check_lenEmPKc.exit.i.i: ;
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.012.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(32) %.0911.i.i.i.i.i, i64 32, i1 false), !tbaa.struct !45, !alias.scope !66
   %i.bt = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i.i, i64 32 ; 2 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i.i, i64 32 ; 2 uses
-  %.not.i.i.i.i.i24 = icmp eq ptr %i.bt, %5
+  %.not.i.i.i.i.i24 = icmp eq ptr %i.bt, %i.bc
   br i1 %.not.i.i.i.i.i24, label %_ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i, label %.lr.ph.i.i.i.i.i23, !llvm.loop !0
 
 _ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i: ; preds = %.lr.ph.i.i.i.i.i23, %.noexc26
@@ -464,7 +462,7 @@ bb.r:                                             ; preds = %_ZNSt6vectorIN9grpc
 
 _ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i: ; preds = %bb.r, %_ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i
   store ptr %i.bv, ptr %i.i, align 8, !tbaa !38
-  %i.bw = getelementptr inbounds nuw [32 x i8], ptr %i.br, i64 %i.bp ; 2 uses
+  %i.bw = getelementptr inbounds nuw [32 x i8], ptr %i.br, i64 %i.bp
   store ptr %i.bw, ptr %i.j, align 8, !tbaa !24
   br label %_ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE9push_backERKS2_.exit
 
@@ -492,7 +490,6 @@ bb.t:                                             ; preds = %bb.s
   unreachable
 
 _ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE9push_backERKS2_.exit: ; preds = %_ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i, %bb.o, %_ZSt4findIPKSt17basic_string_viewIcSt11char_traitsIcEES3_ET_S6_S6_RKT0_.exit
-  %6 = phi ptr [ %i.bw, %_ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i ], [ %5, %bb.o ], [ %5, %_ZSt4findIPKSt17basic_string_viewIcSt11char_traitsIcEES3_ET_S6_S6_RKT0_.exit ] ; 3 uses
   %i.bz = phi ptr [ %i.bv, %_ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i ], [ %i.bg, %bb.o ], [ %i.bc, %_ZSt4findIPKSt17basic_string_viewIcSt11char_traitsIcEES3_ET_S6_S6_RKT0_.exit ] ; 3 uses
   %i.ca = phi ptr [ %i.br, %_ZNSt6vectorIN9grpc_core8EventLog5EntryESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i ], [ %i.bd, %bb.o ], [ %i.bd, %_ZSt4findIPKSt17basic_string_viewIcSt11char_traitsIcEES3_ET_S6_S6_RKT0_.exit ] ; 4 uses
   %i.cb = getelementptr inbounds nuw i8, ptr %.sroa.029.055, i64 32 ; 2 uses

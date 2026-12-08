@@ -205,12 +205,12 @@ __cxx_global_var_init.exit:                       ; preds = %bb.a, %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #30
   %i.p = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 3 uses
   store ptr %i.p, ptr %5, align 8, !tbaa !48, !alias.scope !1803
-  %i.q = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 3 uses
+  %i.q = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 4 uses
   store i32 0, ptr %i.q, align 8, !tbaa !220, !alias.scope !1803
   %i.r = getelementptr inbounds nuw i8, ptr %5, i64 12
   store i32 4, ptr %i.r, align 4, !tbaa !581, !alias.scope !1803
   call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(176) %5, ptr noundef nonnull %i.p, i64 noundef 5, i64 noundef 40) #30
-  %.pre8.pre.i.i.i.i.i.i = load i32, ptr %i.q, align 8, !tbaa !220, !alias.scope !1803 ; 2 uses
+  %.pre8.pre.i.i.i.i.i.i = load i32, ptr %i.q, align 8, !tbaa !220, !alias.scope !1803
   %i.s = zext i32 %.pre8.pre.i.i.i.i.i.i to i64
   %.pre.i.i.i.i = load ptr, ptr %5, align 8, !tbaa !48, !alias.scope !1803
   %i.t = getelementptr inbounds nuw [40 x i8], ptr %.pre.i.i.i.i, i64 %i.s ; 25 uses
@@ -263,7 +263,8 @@ __cxx_global_var_init.exit:                       ; preds = %bb.a, %bb.b
   store ptr @.str.26, ptr %.sroa.31.0..sroa_idx.i, align 1
   %.sroa.32.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.t, i64 192
   store i64 33, ptr %.sroa.32.0..sroa_idx.i, align 1
-  %i.u = add i32 %.pre8.pre.i.i.i.i.i.i, 5
+  %.pre.i.i.i.i.i.i = load i32, ptr %i.q, align 8, !tbaa !220, !alias.scope !1803
+  %i.u = add i32 %.pre.i.i.i.i.i.i, 5
   store i32 %i.u, ptr %i.q, align 8, !tbaa !220, !alias.scope !1803
   call void @_ZN4llvm2cl6OptionC2ENS0_18NumOccurrencesFlagENS0_12OptionHiddenE(ptr noundef nonnull align 8 dereferenceable(120) @_ZN4optsL9PeepholesE, i32 noundef 1, i32 noundef 0) #30
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(49) getelementptr inbounds nuw (i8, ptr @_ZN4optsL9PeepholesE, i64 120), i8 0, i64 49, i1 false), !tbaa !68
@@ -526,12 +527,12 @@ _ZN4llvm9StringRefC2EPKc.exit73.i:                ; preds = %bb.v, %_ZN4llvm9Str
   %.sroa.0.0.i72.i = phi i64 [ %i.bq, %bb.v ], [ 0, %_ZN4llvm9StringRefC2EPKc.exit69.i ]
   %i.br = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 3 uses
   store ptr %i.br, ptr %4, align 8, !tbaa !48, !alias.scope !1806
-  %i.bs = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
+  %i.bs = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 4 uses
   store i32 0, ptr %i.bs, align 8, !tbaa !220, !alias.scope !1806
   %i.bt = getelementptr inbounds nuw i8, ptr %4, i64 12
   store i32 4, ptr %i.bt, align 4, !tbaa !581, !alias.scope !1806
   call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(176) %4, ptr noundef nonnull %i.br, i64 noundef 20, i64 noundef 40) #30
-  %.pre8.pre.i.i.i.i.i.i6 = load i32, ptr %i.bs, align 8, !tbaa !220, !alias.scope !1806 ; 2 uses
+  %.pre8.pre.i.i.i.i.i.i6 = load i32, ptr %i.bs, align 8, !tbaa !220, !alias.scope !1806
   %i.bu = zext i32 %.pre8.pre.i.i.i.i.i.i6 to i64
   %.pre.i.i.i.i7 = load ptr, ptr %4, align 8, !tbaa !48, !alias.scope !1806
   %i.bv = getelementptr inbounds nuw [40 x i8], ptr %.pre.i.i.i.i7, i64 %i.bu ; 100 uses
@@ -734,7 +735,8 @@ _ZN4llvm9StringRefC2EPKc.exit73.i:                ; preds = %bb.v, %_ZN4llvm9Str
   store ptr @.str.56, ptr %.sroa.121.0..sroa_idx.i, align 1
   %.sroa.122.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bv, i64 792
   store i64 19, ptr %.sroa.122.0..sroa_idx.i, align 1
-  %i.bw = add i32 %.pre8.pre.i.i.i.i.i.i6, 20
+  %.pre.i.i.i.i.i.i27 = load i32, ptr %i.bs, align 8, !tbaa !220, !alias.scope !1806
+  %i.bw = add i32 %.pre.i.i.i.i.i.i27, 20
   store i32 %i.bw, ptr %i.bs, align 8, !tbaa !220, !alias.scope !1806
   call void @_ZN4llvm2cl6OptionC2ENS0_18NumOccurrencesFlagENS0_12OptionHiddenE(ptr noundef nonnull align 8 dereferenceable(120) @_ZN4optsL13PrintSortedByE, i32 noundef 1, i32 noundef 0) #30
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(49) getelementptr inbounds nuw (i8, ptr @_ZN4optsL13PrintSortedByE, i64 120), i8 0, i64 49, i1 false), !tbaa !68
@@ -809,12 +811,12 @@ __cxx_global_var_init.33.exit:                    ; preds = %_ZN4llvm9StringRefC
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #30
   %i.cn = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
   store ptr %i.cn, ptr %1, align 8, !tbaa !48, !alias.scope !1807
-  %i.co = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
+  %i.co = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 4 uses
   store i32 0, ptr %i.co, align 8, !tbaa !220, !alias.scope !1807
   %i.cp = getelementptr inbounds nuw i8, ptr %1, i64 12
   store i32 4, ptr %i.cp, align 4, !tbaa !581, !alias.scope !1807
   call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(176) %1, ptr noundef nonnull %i.cn, i64 noundef 8, i64 noundef 40) #30
-  %.pre8.pre.i.i.i.i.i.i27 = load i32, ptr %i.co, align 8, !tbaa !220, !alias.scope !1807 ; 2 uses
+  %.pre8.pre.i.i.i.i.i.i27 = load i32, ptr %i.co, align 8, !tbaa !220, !alias.scope !1807
   %i.cq = zext i32 %.pre8.pre.i.i.i.i.i.i27 to i64
   %.pre.i.i.i.i28 = load ptr, ptr %1, align 8, !tbaa !48, !alias.scope !1807
   %i.cr = getelementptr inbounds nuw [40 x i8], ptr %.pre.i.i.i.i28, i64 %i.cq ; 40 uses
@@ -897,7 +899,8 @@ __cxx_global_var_init.33.exit:                    ; preds = %_ZN4llvm9StringRefC
   store ptr @.str.79, ptr %.sroa.49.0..sroa_idx.i56, align 1
   %.sroa.50.0..sroa_idx.i57 = getelementptr inbounds nuw i8, ptr %i.cr, i64 312
   store i64 33, ptr %.sroa.50.0..sroa_idx.i57, align 1
-  %i.cs = add i32 %.pre8.pre.i.i.i.i.i.i27, 8
+  %.pre.i.i.i.i.i.i59 = load i32, ptr %i.co, align 8, !tbaa !220, !alias.scope !1807
+  %i.cs = add i32 %.pre.i.i.i.i.i.i59, 8
   store i32 %i.cs, ptr %i.co, align 8, !tbaa !220, !alias.scope !1807
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
   store i32 1, ptr %i.a, align 4, !tbaa !832
