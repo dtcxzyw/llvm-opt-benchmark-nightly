@@ -205,10 +205,9 @@ bb.oj:                                            ; preds = %_ZNSt6vectorItSaItE
   %exitcond517.not.i = icmp eq i32 %i.jzf, 0
   %exitcond517.not.i.1 = icmp eq i32 %i.jzg, 2
   %exitcond517.not.i.2 = icmp eq i32 %i.jzg, 3
-  %i.kcf = add i32 %i.jzz, -2                     ; 2 uses
+  %i.kcf = add i32 %i.jzz, -2
   %i.kcg = zext i32 %i.kcf to i64
   %i.kch = add nuw nsw i64 %i.kcg, 2              ; 2 uses
-  %min.iters.check1793 = icmp ult i32 %i.kcf, 6
   %bound11796 = icmp ugt ptr %i.kbl, %i.kaw
   %n.vec1799 = and i64 %i.kch, 8589934584         ; 4 uses
   %i.kci = shl nuw nsw i64 %n.vec1799, 5
@@ -611,8 +610,7 @@ bb.oz:                                            ; preds = %bb.oz, %.lr.ph468.i
   %i.kse = mul nsw i64 %indvars.iv560.i, %i.kdq
   %i.ksf = getelementptr inbounds [2 x i8], ptr %i.kaw, i64 %i.kse ; 10 uses
   %i.ksg = load <16 x i16>, ptr %6, align 16, !tbaa !127 ; 17 uses
-  %brmerge2035 = select i1 %min.iters.check1793, i1 true, i1 %i.kdt
-  br i1 %brmerge2035, label %.preheader446.i.preheader, label %vector.ph1798
+  br i1 %i.kdt, label %.preheader446.i.preheader, label %vector.ph1798
 
 vector.ph1798:                                    ; preds = %.preheader446.preheader.i
   %i.ksh = getelementptr i8, ptr %i.ksf, i64 %i.kci
@@ -1015,9 +1013,9 @@ middle.block1827:                                 ; preds = %vector.body1800
   br i1 %cmp.n1828, label %.preheader448.i, label %.preheader446.i.preheader
 
 .preheader446.i.preheader:                        ; preds = %.preheader446.preheader.i, %middle.block1827
-  %.0306473.i.ph = phi ptr [ %i.ksh, %middle.block1827 ], [ %i.ksf, %.preheader446.preheader.i ] ; 2 uses
-  %.3472.i.ph = phi i32 [ %i.kcj, %middle.block1827 ], [ 0, %.preheader446.preheader.i ] ; 4 uses
-  %.ph1871 = phi <16 x i16> [ %i.ljx, %middle.block1827 ], [ %i.ksg, %.preheader446.preheader.i ] ; 2 uses
+  %.0306473.i.ph = phi ptr [ %i.ksf, %.preheader446.preheader.i ], [ %i.ksh, %middle.block1827 ] ; 2 uses
+  %.3472.i.ph = phi i32 [ 0, %.preheader446.preheader.i ], [ %i.kcj, %middle.block1827 ] ; 4 uses
+  %.ph1871 = phi <16 x i16> [ %i.ksg, %.preheader446.preheader.i ], [ %i.ljx, %middle.block1827 ] ; 2 uses
   %i.ljy = sub i32 %i.jzz, %.3472.i.ph
   %xtraiter = and i32 %i.ljy, 3                   ; 2 uses
   %lcmp.mod.not = icmp eq i32 %xtraiter, 0

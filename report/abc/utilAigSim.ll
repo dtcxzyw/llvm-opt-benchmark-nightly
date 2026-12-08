@@ -205,7 +205,7 @@ bb.ab:                                            ; preds = %bb.z
   %i.gc = select i1 %i.fz, i64 0, i64 %i.gb
   %i.gd = select i1 %i.fy, i64 -1, i64 %i.gc      ; 2 uses
   %i.ge = zext nneg i32 %.18993 to i128
-  %i.gf = shl nuw i128 1, %i.ge                   ; 6 uses
+  %i.gf = shl nuw i128 1, %i.ge                   ; 5 uses
   %i.gg = sext i32 %i.fj to i64
   %i.gh = shl nsw i64 %i.gg, 2                    ; 2 uses
   %i.gi = tail call noalias ptr @malloc(i64 noundef %i.gh) #23 ; 8 uses
@@ -371,7 +371,7 @@ scalar.ph522:                                     ; preds = %scalar.ph522.prol.l
 bb.ac:                                            ; preds = %bb.au, %._crit_edge.i34
   %indvars.iv246 = phi i128 [ %indvars.iv.next247, %bb.au ], [ %i.gf, %._crit_edge.i34 ] ; 2 uses
   %indvar242 = phi i128 [ %indvar.next243, %bb.au ], [ 0, %._crit_edge.i34 ] ; 2 uses
-  %.0208414.i = phi i128 [ %i.agr, %bb.au ], [ 0, %._crit_edge.i34 ] ; 4 uses
+  %.0208414.i = phi i128 [ %i.agr, %bb.au ], [ 0, %._crit_edge.i34 ] ; 3 uses
   %.0209413.i = phi i128 [ %i.afl, %bb.au ], [ 0, %._crit_edge.i34 ] ; 2 uses
   %umin248 = call i128 @llvm.umin.i128(i128 %indvars.iv246, i128 4096)
   %i.jq = trunc nuw nsw i128 %umin248 to i64
@@ -388,12 +388,12 @@ bb.ac:                                            ; preds = %bb.au, %._crit_edge
   br label %bb.ad
 
 .preheader379.i:                                  ; preds = %bb.ai
-  br i1 %i.io, label %.lr.ph394.preheader.i, label %.preheader378.i
+  br i1 %i.io, label %.lr.ph394.preheader.i, label %.lr.ph407.preheader.i
 
 .lr.ph394.preheader.i:                            ; preds = %.preheader379.i
   call void @llvm.memset.p0.i64(ptr align 8 %scevgep444.i, i8 0, i64 %i.ir, i1 false), !tbaa !82
   call void @llvm.memset.p0.i64(ptr align 8 %scevgep445.i, i8 0, i64 %i.ir, i1 false), !tbaa !82
-  br label %.preheader378.i
+  br label %.lr.ph407.preheader.i
 
 bb.ad:                                            ; preds = %bb.ai, %bb.ac
   %indvars.iv436.i = phi i64 [ 0, %bb.ac ], [ %indvars.iv.next437.i, %bb.ai ] ; 4 uses
@@ -430,11 +430,7 @@ bb.ai:                                            ; preds = %bb.ah, %bb.ag, %bb.
   %exitcond439.not.i = icmp eq i64 %indvars.iv.next437.i, 64
   br i1 %exitcond439.not.i, label %.preheader379.i, label %bb.ad, !llvm.loop !42
 
-.preheader378.i:                                  ; preds = %.lr.ph394.preheader.i, %.preheader379.i
-  %.not425.i = icmp eq i128 %i.gf, %.0208414.i
-  br i1 %.not425.i, label %._crit_edge408.i, label %.lr.ph407.preheader.i
-
-.lr.ph407.preheader.i:                            ; preds = %.preheader378.i
+.lr.ph407.preheader.i:                            ; preds = %.lr.ph394.preheader.i, %.preheader379.i
   %i.kf = trunc i128 %.0208414.i to i64
   br i1 %i.in, label %.lr.ph407.i.us, label %.lr.ph407.i.preheader
 
@@ -541,7 +537,7 @@ bb.an:                                            ; preds = %bb.an, %.lr.ph404.i
   %exitcond250.not = icmp eq i64 %indvars.iv.next453.i.us, %umax249
   br i1 %exitcond250.not, label %._crit_edge408.i, label %.lr.ph407.i.us, !llvm.loop !45
 
-._crit_edge408.i:                                 ; preds = %._crit_edge405.i.us, %.lr.ph407.i.preheader, %.preheader378.i
+._crit_edge408.i:                                 ; preds = %._crit_edge405.i.us, %.lr.ph407.i.preheader
   br i1 %.not.not27.i.i, label %.lr.ph.i.i39, label %SimulateOne.exit.i
 
 .lr.ph.i.i39:                                     ; preds = %._crit_edge408.i
@@ -944,7 +940,7 @@ bb.ar:                                            ; preds = %.thread.i38.1
   br i1 %exitcond463.not.i, label %._crit_edge411.i, label %.preheader.i36, !llvm.loop !53
 
 ._crit_edge411.i:                                 ; preds = %bb.ar, %SimulateOne.exit264.i
-  %indvar.next243 = add i128 %indvar242, 1        ; 2 uses
+  %indvar.next243 = add nuw nsw i128 %indvar242, 1 ; 2 uses
   %indvars251 = trunc i128 %indvar.next243 to i64 ; 3 uses
   %i.afl = add i128 %i.jw, %.0209413.i            ; 3 uses
   %i.afm = and i64 %indvars251, 255
@@ -1074,7 +1070,7 @@ u128_to_dec.exit295.i:                            ; preds = %.loopexit666, %bb.a
   br label %bb.au
 
 bb.au:                                            ; preds = %u128_to_dec.exit295.i, %._crit_edge411.i
-  %i.agr = add i128 %.0208414.i, 4096             ; 2 uses
+  %i.agr = add nuw i128 %.0208414.i, 4096         ; 2 uses
   %i.ags = icmp ult i128 %i.agr, %i.gf
   %indvars.iv.next247 = add i128 %indvars.iv246, -4096
   br i1 %i.ags, label %bb.ac, label %bb.av, !llvm.loop !57
@@ -1242,7 +1238,7 @@ bb.ay:                                            ; preds = %ends_with.exit.thre
   %i.aip = select i1 %i.aim, i64 0, i64 %i.aio
   %i.aiq = select i1 %i.ail, i64 -1, i64 %i.aip   ; 2 uses
   %i.air = zext nneg i32 %.18993 to i128
-  %i.ais = shl nuw i128 1, %i.air                 ; 6 uses
+  %i.ais = shl nuw i128 1, %i.air                 ; 5 uses
   %i.ait = sext i32 %.pre.i to i64                ; 3 uses
   %i.aiu = shl nsw i64 %i.ait, 2
   %i.aiv = tail call noalias ptr @malloc(i64 noundef %i.aiu) #23 ; 10 uses
@@ -1423,7 +1419,7 @@ bb.ba:                                            ; preds = %bb.az
 bb.bb:                                            ; preds = %bb.bw, %bb.ba
   %indvars.iv = phi i128 [ %indvars.iv.next, %bb.bw ], [ %i.ais, %bb.ba ] ; 2 uses
   %indvar = phi i128 [ %indvar.next, %bb.bw ], [ 0, %bb.ba ] ; 2 uses
-  %.0177327.i = phi i128 [ %i.bbe, %bb.bw ], [ 0, %bb.ba ] ; 4 uses
+  %.0177327.i = phi i128 [ %i.bbe, %bb.bw ], [ 0, %bb.ba ] ; 3 uses
   %.0178326.i = phi i128 [ %i.azy, %bb.bw ], [ 0, %bb.ba ] ; 2 uses
   %umin239 = call i128 @llvm.umin.i128(i128 %indvars.iv, i128 4096)
   %i.amc = trunc nuw nsw i128 %umin239 to i64
@@ -1440,11 +1436,11 @@ bb.bb:                                            ; preds = %bb.bw, %bb.ba
   br label %bb.bc
 
 .preheader284.i:                                  ; preds = %bb.bh
-  br i1 %i.alt, label %.lr.ph307.preheader.i, label %.preheader283.i
+  br i1 %i.alt, label %.lr.ph307.preheader.i, label %.lr.ph320.preheader.i
 
 .lr.ph307.preheader.i:                            ; preds = %.preheader284.i
   call void @llvm.memset.p0.i64(ptr align 8 %i.als, i8 0, i64 %i.alv, i1 false), !tbaa !82
-  br label %.preheader283.i
+  br label %.lr.ph320.preheader.i
 
 bb.bc:                                            ; preds = %bb.bh, %bb.bb
   %indvars.iv358.i = phi i64 [ 0, %bb.bb ], [ %indvars.iv.next359.i, %bb.bh ] ; 4 uses
@@ -1481,11 +1477,7 @@ bb.bh:                                            ; preds = %bb.bg, %bb.bf, %bb.
   %exitcond361.not.i = icmp eq i64 %indvars.iv.next359.i, 64
   br i1 %exitcond361.not.i, label %.preheader284.i, label %bb.bc, !llvm.loop !64
 
-.preheader283.i:                                  ; preds = %.lr.ph307.preheader.i, %.preheader284.i
-  %.not338.i = icmp eq i128 %i.ais, %.0177327.i
-  br i1 %.not338.i, label %._crit_edge321.i, label %.lr.ph320.preheader.i
-
-.lr.ph320.preheader.i:                            ; preds = %.preheader283.i
+.lr.ph320.preheader.i:                            ; preds = %.lr.ph307.preheader.i, %.preheader284.i
   %i.amr = trunc i128 %.0177327.i to i64
   br i1 %i.alr, label %.lr.ph320.i.us, label %.lr.ph320.i.preheader
 
@@ -1587,7 +1579,7 @@ bb.bm:                                            ; preds = %bb.bm, %.lr.ph317.i
   %exitcond.not = icmp eq i64 %indvars.iv.next374.i.us, %umax240
   br i1 %exitcond.not, label %._crit_edge321.i, label %.lr.ph320.i.us, !llvm.loop !67
 
-._crit_edge321.i:                                 ; preds = %._crit_edge318.i.us, %.lr.ph320.i.preheader, %.preheader283.i
+._crit_edge321.i:                                 ; preds = %._crit_edge318.i.us, %.lr.ph320.i.preheader
   br i1 %.not.not27.i.i46, label %.lr.ph.i.i67, label %SimulateOne.exit.i47
 
 .lr.ph.i.i67:                                     ; preds = %._crit_edge321.i
@@ -1990,7 +1982,7 @@ bb.bt:                                            ; preds = %.thread.i66.1
   br i1 %exitcond384.not.i, label %._crit_edge324.i, label %.preheader.i52, !llvm.loop !73
 
 ._crit_edge324.i:                                 ; preds = %bb.bt, %.preheader282.i
-  %indvar.next = add i128 %indvar, 1              ; 2 uses
+  %indvar.next = add nuw nsw i128 %indvar, 1      ; 2 uses
   %indvars = trunc i128 %indvar.next to i64       ; 3 uses
   %i.azy = add i128 %i.ami, %.0178326.i           ; 3 uses
   %i.azz = and i64 %indvars, 255
@@ -2120,7 +2112,7 @@ u128_to_dec.exit239.i:                            ; preds = %.loopexit668, %bb.b
   br label %bb.bw
 
 bb.bw:                                            ; preds = %u128_to_dec.exit239.i, %._crit_edge324.i
-  %i.bbe = add i128 %.0177327.i, 4096             ; 2 uses
+  %i.bbe = add nuw i128 %.0177327.i, 4096         ; 2 uses
   %i.bbf = icmp ult i128 %i.bbe, %i.ais
   %indvars.iv.next = add i128 %indvars.iv, -4096
   br i1 %i.bbf, label %bb.bb, label %bb.bx, !llvm.loop !77

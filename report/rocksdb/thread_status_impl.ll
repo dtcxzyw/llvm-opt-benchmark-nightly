@@ -204,7 +204,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %bb.u
-  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.u ] ; 8 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.u ] ; 7 uses
   %i.ae = icmp eq i64 %indvars.iv, 1
   %or.cond = and i1 %switch.selectcmp58, %i.ae
   br i1 %or.cond, label %bb.c, label %bb.f
@@ -431,15 +431,11 @@ _ZNSt4pairIKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmED2Ev.exit125: 
 bb.k:                                             ; preds = %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #19
   switch i32 %1, label %_ZN7rocksdb12ThreadStatus24GetOperationPropertyNameB5cxx11ENS0_13OperationTypeEi.exit [
-    i32 1, label %9
+    i32 1, label %bb.l
     i32 2, label %bb.m
   ]
 
-9:                                                ; preds = %bb.k
-  %10 = icmp samesign ugt i64 %indvars.iv, 5
-  br i1 %10, label %_ZN7rocksdb12ThreadStatus24GetOperationPropertyNameB5cxx11ENS0_13OperationTypeEi.exit, label %bb.l
-
-bb.l:                                             ; preds = %9
+bb.l:                                             ; preds = %bb.k
   %i.cr = getelementptr inbounds nuw [40 x i8], ptr @_ZN7rocksdbL31compaction_operation_propertiesE, i64 %indvars.iv
   %i.cs = getelementptr inbounds nuw i8, ptr %i.cr, i64 8
   br label %_ZN7rocksdb12ThreadStatus24GetOperationPropertyNameB5cxx11ENS0_13OperationTypeEi.exit
@@ -453,8 +449,8 @@ bb.n:                                             ; preds = %bb.m
   %i.cv = getelementptr inbounds nuw i8, ptr %i.cu, i64 8
   br label %_ZN7rocksdb12ThreadStatus24GetOperationPropertyNameB5cxx11ENS0_13OperationTypeEi.exit
 
-_ZN7rocksdb12ThreadStatus24GetOperationPropertyNameB5cxx11ENS0_13OperationTypeEi.exit: ; preds = %bb.k, %9, %bb.l, %bb.m, %bb.n
-  %.0.i = phi ptr [ @_ZZN7rocksdb12ThreadStatus24GetOperationPropertyNameB5cxx11ENS0_13OperationTypeEiE9empty_strB5cxx11, %bb.m ], [ %i.cv, %bb.n ], [ %i.cs, %bb.l ], [ @_ZZN7rocksdb12ThreadStatus24GetOperationPropertyNameB5cxx11ENS0_13OperationTypeEiE9empty_strB5cxx11, %9 ], [ @_ZZN7rocksdb12ThreadStatus24GetOperationPropertyNameB5cxx11ENS0_13OperationTypeEiE9empty_strB5cxx11, %bb.k ] ; 2 uses
+_ZN7rocksdb12ThreadStatus24GetOperationPropertyNameB5cxx11ENS0_13OperationTypeEi.exit: ; preds = %bb.k, %bb.l, %bb.m, %bb.n
+  %.0.i = phi ptr [ @_ZZN7rocksdb12ThreadStatus24GetOperationPropertyNameB5cxx11ENS0_13OperationTypeEiE9empty_strB5cxx11, %bb.m ], [ %i.cv, %bb.n ], [ %i.cs, %bb.l ], [ @_ZZN7rocksdb12ThreadStatus24GetOperationPropertyNameB5cxx11ENS0_13OperationTypeEiE9empty_strB5cxx11, %bb.k ] ; 2 uses
   %i.cw = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %indvars.iv
   store ptr %i.f, ptr %8, align 8, !tbaa !16
   %i.cx = load ptr, ptr %.0.i, align 8, !tbaa !14 ; 2 uses

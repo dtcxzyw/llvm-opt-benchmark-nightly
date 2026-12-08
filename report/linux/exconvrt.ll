@@ -202,7 +202,6 @@ bb.c:                                             ; preds = %bb.b, %bb.g
   %.059 = phi i8 [ %i.c, %bb.b ], [ %spec.select, %bb.g ]
   %.03658 = phi i32 [ 0, %bb.b ], [ %.137, %bb.g ] ; 3 uses
   %.04257 = phi i32 [ %switch.select49, %bb.b ], [ %i.m, %bb.g ] ; 2 uses
-  %umax = call i32 @llvm.umax.i32(i32 %.04257, i32 1)
   store i64 %0, ptr %i.a, align 8
   br label %bb.d
 
@@ -211,7 +210,7 @@ bb.d:                                             ; preds = %bb.c, %bb.d
   %i.d = load i64, ptr %i.a, align 8
   %i.e = call i32 @acpi_ut_short_divide(i64 noundef %i.d, i32 noundef 10, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #5 ; 0 uses
   %i.f = add nuw i32 %.04056, 1                   ; 2 uses
-  %exitcond62.not = icmp eq i32 %i.f, %umax
+  %exitcond62.not = icmp eq i32 %i.f, %.04257
   br i1 %exitcond62.not, label %bb.e, label %bb.d, !llvm.loop !18
 
 bb.e:                                             ; preds = %bb.d
@@ -412,9 +411,6 @@ declare dso_local zeroext i8 @acpi_ut_hex_to_ascii_char(i64 noundef, i32 noundef
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.umin.i32(i32, i32) #3
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umax.i32(i32, i32) #3
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.usub.sat.i32(i32, i32) #3

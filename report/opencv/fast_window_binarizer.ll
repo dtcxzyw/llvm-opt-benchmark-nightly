@@ -205,7 +205,6 @@ bb.i:                                             ; preds = %bb.a
 _ZN5zxing19FastWindowBinarizer12fastIntegralEPKhPj.exit: ; preds = %.loopexit.i, %.preheader.i
   %i.cq = phi i32 [ %i.ar, %.preheader.i ], [ %i.bj, %.loopexit.i ] ; 3 uses
   %i.cr = phi i32 [ %i.aq, %.preheader.i ], [ %i.bi, %.loopexit.i ] ; 3 uses
-  %5 = sdiv i32 %i.cr, 6
   %i.cs = sdiv i32 %i.cq, 6
   %i.ct = sext i32 %i.cq to i64
   %i.cu = sext i32 %i.cr to i64
@@ -217,18 +216,18 @@ _ZN5zxing19FastWindowBinarizer12fastIntegralEPKhPj.exit: ; preds = %.loopexit.i,
   br i1 %or.cond85, label %.lr.ph81.preheader, label %.loopexit
 
 .lr.ph81.preheader:                               ; preds = %_ZN5zxing19FastWindowBinarizer12fastIntegralEPKhPj.exit
-  %.pre = load i32, ptr %i.c, align 8, !tbaa !33  ; 3 uses
-  %.pre96 = load i32, ptr %i.a, align 4, !tbaa !32 ; 4 uses
+  %5 = udiv i32 %i.cr, 6
+  %.pre = load i32, ptr %i.c, align 8, !tbaa !33  ; 2 uses
+  %.pre96 = load i32, ptr %i.a, align 4, !tbaa !32 ; 3 uses
+  %wide.trip.count = zext nneg i32 %5 to i64
   br label %.lr.ph81
 
-.lr.ph81:                                         ; preds = %.lr.ph81.preheader, %._crit_edge
-  %6 = phi i32 [ %9, %._crit_edge ], [ %.pre, %.lr.ph81.preheader ] ; 2 uses
-  %7 = phi i32 [ %10, %._crit_edge ], [ %.pre96, %.lr.ph81.preheader ] ; 2 uses
-  %i.cy = phi i32 [ %11, %._crit_edge ], [ %.pre96, %.lr.ph81.preheader ] ; 2 uses
-  %i.cz = phi i32 [ %12, %._crit_edge ], [ %.pre, %.lr.ph81.preheader ] ; 2 uses
-  %i.da = phi i32 [ %13, %._crit_edge ], [ %.pre96, %.lr.ph81.preheader ] ; 2 uses
-  %i.db = phi i32 [ %14, %._crit_edge ], [ %.pre96, %.lr.ph81.preheader ] ; 2 uses
-  %i.dc = phi i32 [ %15, %._crit_edge ], [ %.pre, %.lr.ph81.preheader ] ; 2 uses
+.lr.ph81:                                         ; preds = %._crit_edge, %.lr.ph81.preheader
+  %i.cy = phi i32 [ %16, %._crit_edge ], [ %.pre, %.lr.ph81.preheader ]
+  %i.cz = phi i32 [ %17, %._crit_edge ], [ %.pre96, %.lr.ph81.preheader ]
+  %i.da = phi i32 [ %18, %._crit_edge ], [ %.pre96, %.lr.ph81.preheader ]
+  %i.db = phi i32 [ %20, %._crit_edge ], [ %.pre96, %.lr.ph81.preheader ] ; 2 uses
+  %i.dc = phi i32 [ %19, %._crit_edge ], [ %.pre, %.lr.ph81.preheader ] ; 2 uses
   %.06283 = phi i32 [ %i.dv, %._crit_edge ], [ 0, %.lr.ph81.preheader ] ; 4 uses
   %i.dd = sub nsw i32 %.06283, %i.k
   %i.de = mul i32 %i.dd, 6
@@ -246,37 +245,31 @@ _ZN5zxing19FastWindowBinarizer12fastIntegralEPKhPj.exit: ; preds = %.loopexit.i,
   %i.dq = sext i32 %i.dp to i64
   %i.dr = getelementptr inbounds [4 x i8], ptr %i.dk, i64 %i.dq ; 2 uses
   %i.ds = sub nsw i32 %i.dj, %i.dg
-  %i.dt = mul nuw i32 %.06283, 6                  ; 4 uses
-  %i.du = add nuw i32 %i.dt, 6
-  %8 = icmp slt i32 %i.dt, 2147483642
-  br i1 %8, label %.lr.ph81.split, label %._crit_edge
+  %i.dt = mul nuw nsw i32 %.06283, 6              ; 3 uses
+  %i.du = add nuw nsw i32 %i.dt, 6
+  br label %.lr.ph81.split
 
-._crit_edge:                                      ; preds = %.critedge, %.lr.ph81
-  %9 = phi i32 [ %6, %.lr.ph81 ], [ %29, %.critedge ]
-  %10 = phi i32 [ %7, %.lr.ph81 ], [ %30, %.critedge ]
-  %11 = phi i32 [ %i.cy, %.lr.ph81 ], [ %31, %.critedge ]
-  %12 = phi i32 [ %i.cz, %.lr.ph81 ], [ %32, %.critedge ]
-  %13 = phi i32 [ %i.da, %.lr.ph81 ], [ %33, %.critedge ]
-  %14 = phi i32 [ %i.db, %.lr.ph81 ], [ %33, %.critedge ]
-  %15 = phi i32 [ %i.dc, %.lr.ph81 ], [ %32, %.critedge ]
+._crit_edge:                                      ; preds = %.critedge
   %i.dv = add nuw nsw i32 %.06283, 1              ; 2 uses
   %exitcond95.not = icmp eq i32 %i.dv, %i.cs
   br i1 %exitcond95.not, label %.loopexit, label %.lr.ph81, !llvm.loop !74
 
 .lr.ph81.split:                                   ; preds = %.lr.ph81, %.critedge
-  %i.dw = phi i32 [ %29, %.critedge ], [ %6, %.lr.ph81 ] ; 4 uses
-  %i.dx = phi i32 [ %30, %.critedge ], [ %7, %.lr.ph81 ] ; 4 uses
-  %i.dy = phi i32 [ %31, %.critedge ], [ %i.cy, %.lr.ph81 ] ; 5 uses
-  %i.dz = phi i32 [ %32, %.critedge ], [ %i.cz, %.lr.ph81 ] ; 4 uses
-  %i.ea = phi i32 [ %33, %.critedge ], [ %i.da, %.lr.ph81 ] ; 3 uses
-  %indvars.iv = phi i64 [ %indvars.iv.next, %.critedge ], [ 0, %.lr.ph81 ] ; 8 uses
-  %.06180 = phi i32 [ %34, %.critedge ], [ 0, %.lr.ph81 ] ; 4 uses
-  %i.eb = sub nsw i32 %.06180, %i.k
+  %i.dw = phi i32 [ %i.cy, %.lr.ph81 ], [ %16, %.critedge ] ; 3 uses
+  %i.dx = phi i32 [ %i.cz, %.lr.ph81 ], [ %17, %.critedge ] ; 3 uses
+  %i.dy = phi i32 [ %i.da, %.lr.ph81 ], [ %18, %.critedge ] ; 4 uses
+  %i.dz = phi i32 [ %i.dc, %.lr.ph81 ], [ %19, %.critedge ] ; 3 uses
+  %i.ea = phi i32 [ %i.db, %.lr.ph81 ], [ %20, %.critedge ] ; 2 uses
+  %indvars.iv95 = phi i64 [ 0, %.lr.ph81 ], [ %indvars.iv.next96, %.critedge ] ; 4 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph81 ], [ %indvars.iv.next, %.critedge ] ; 8 uses
+  %6 = trunc i64 %indvars.iv95 to i32
+  %i.eb = sub i32 %6, %i.k
   %i.ec = mul i32 %i.eb, 6
   %i.ed = add i32 %i.ec, 6
   %i.ee = tail call noundef range(i32 0, -2147483648) i32 @llvm.smax.i32(i32 %i.ed, i32 0) ; 2 uses
-  %i.ef = add nsw i32 %.06180, %i.k
-  %i.eg = mul nsw i32 %i.ef, 6
+  %7 = trunc i64 %indvars.iv95 to i32
+  %i.ef = add i32 %7, %i.k
+  %i.eg = mul i32 %i.ef, 6
   %i.eh = tail call noundef i32 @llvm.smin.i32(i32 %i.ea, i32 %i.eg) ; 2 uses
   %i.ei = sext i32 %i.eh to i64                   ; 2 uses
   %i.ej = getelementptr inbounds [4 x i8], ptr %i.dr, i64 %i.ei
@@ -298,42 +291,34 @@ _ZN5zxing19FastWindowBinarizer12fastIntegralEPKhPj.exit: ; preds = %.loopexit.i,
   br i1 %i.ex, label %.lr.ph75, label %.critedge
 
 .lr.ph75:                                         ; preds = %.lr.ph81.split
-  %16 = mul nuw i32 %.06180, 6                    ; 4 uses
-  %17 = add nuw i32 %16, 6                        ; 5 uses
-  %i.ey = icmp slt i32 %16, 2147483642
-  br i1 %i.ey, label %.lr.ph75.split, label %.critedge
+  %8 = mul nuw nsw i64 %indvars.iv95, 6           ; 3 uses
+  %9 = add nuw nsw i64 %8, 6                      ; 5 uses
+  %10 = sext i32 %i.dy to i64
+  %i.ey = icmp slt i64 %8, %10
+  br i1 %i.ey, label %.lr.ph75.split.split.preheader, label %.critedge
 
-.lr.ph75.split:                                   ; preds = %.lr.ph75
-  %18 = icmp slt i32 %16, %i.dy
-  br i1 %18, label %.lr.ph75.split.split.preheader, label %.critedge
-
-.lr.ph75.split.split.preheader:                   ; preds = %.lr.ph75.split
-  %indvars.iv.next93 = or disjoint i64 %indvars.iv, 1 ; 3 uses
-  %19 = trunc nuw i64 %indvars.iv.next93 to i32   ; 2 uses
-  %20 = icmp sgt i32 %17, %19
-  %indvars.iv.next93.1 = add nuw nsw i64 %indvars.iv, 2 ; 3 uses
-  %21 = trunc nuw i64 %indvars.iv.next93.1 to i32 ; 2 uses
-  %22 = icmp sgt i32 %17, %21
-  %indvars.iv.next93.2 = add nuw nsw i64 %indvars.iv, 3 ; 3 uses
-  %23 = trunc nuw i64 %indvars.iv.next93.2 to i32 ; 2 uses
-  %24 = icmp sgt i32 %17, %23
-  %indvars.iv.next93.3 = add nuw nsw i64 %indvars.iv, 4 ; 3 uses
-  %25 = trunc nuw i64 %indvars.iv.next93.3 to i32 ; 2 uses
-  %26 = icmp sgt i32 %17, %25
-  %indvars.iv.next93.4 = add nuw nsw i64 %indvars.iv, 5 ; 3 uses
-  %27 = trunc nuw i64 %indvars.iv.next93.4 to i32 ; 2 uses
-  %28 = icmp sgt i32 %17, %27
+.lr.ph75.split.split.preheader:                   ; preds = %.lr.ph75
+  %indvars.iv.next93 = or disjoint i64 %indvars.iv, 1 ; 4 uses
+  %11 = icmp samesign ult i64 %indvars.iv.next93, %9
+  %indvars.iv.next93.1 = add nuw nsw i64 %indvars.iv, 2 ; 4 uses
+  %12 = icmp samesign ult i64 %indvars.iv.next93.1, %9
+  %indvars.iv.next93.2 = add nuw nsw i64 %indvars.iv, 3 ; 4 uses
+  %13 = icmp samesign ult i64 %indvars.iv.next93.2, %9
+  %indvars.iv.next93.3 = add nuw nsw i64 %indvars.iv, 4 ; 4 uses
+  %14 = icmp samesign ult i64 %indvars.iv.next93.3, %9
+  %indvars.iv.next93.4 = add nuw nsw i64 %indvars.iv, 5 ; 4 uses
+  %15 = icmp samesign ult i64 %indvars.iv.next93.4, %9
   br label %.lr.ph75.split.split
 
-.critedge:                                        ; preds = %.critedge2, %.lr.ph75.split, %.lr.ph75, %.lr.ph81.split
-  %29 = phi i32 [ %i.dw, %.lr.ph81.split ], [ %i.dw, %.lr.ph75 ], [ %i.dw, %.lr.ph75.split ], [ %i.fg, %.critedge2 ] ; 2 uses
-  %30 = phi i32 [ %i.dx, %.lr.ph81.split ], [ %i.dx, %.lr.ph75 ], [ %i.dx, %.lr.ph75.split ], [ %i.fh, %.critedge2 ] ; 2 uses
-  %31 = phi i32 [ %i.dy, %.lr.ph81.split ], [ %i.dy, %.lr.ph75 ], [ %i.dy, %.lr.ph75.split ], [ %i.fh, %.critedge2 ] ; 2 uses
-  %32 = phi i32 [ %i.dz, %.lr.ph81.split ], [ %i.dz, %.lr.ph75 ], [ %i.dz, %.lr.ph75.split ], [ %i.fg, %.critedge2 ] ; 3 uses
-  %33 = phi i32 [ %i.ea, %.lr.ph81.split ], [ %i.ea, %.lr.ph75 ], [ %i.dy, %.lr.ph75.split ], [ %i.fh, %.critedge2 ] ; 3 uses
-  %34 = add nuw nsw i32 %.06180, 1                ; 2 uses
+.critedge:                                        ; preds = %.critedge2, %.lr.ph75, %.lr.ph81.split
+  %16 = phi i32 [ %i.dw, %.lr.ph81.split ], [ %i.dw, %.lr.ph75 ], [ %i.fg, %.critedge2 ] ; 2 uses
+  %17 = phi i32 [ %i.dx, %.lr.ph81.split ], [ %i.dx, %.lr.ph75 ], [ %i.fh, %.critedge2 ] ; 2 uses
+  %18 = phi i32 [ %i.dy, %.lr.ph81.split ], [ %i.dy, %.lr.ph75 ], [ %i.fh, %.critedge2 ] ; 2 uses
+  %19 = phi i32 [ %i.dz, %.lr.ph81.split ], [ %i.dz, %.lr.ph75 ], [ %i.fg, %.critedge2 ] ; 2 uses
+  %20 = phi i32 [ %i.ea, %.lr.ph81.split ], [ %i.dy, %.lr.ph75 ], [ %i.fh, %.critedge2 ] ; 2 uses
+  %indvars.iv.next96 = add nuw nsw i64 %indvars.iv95, 1 ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 6
-  %exitcond.not = icmp eq i32 %34, %5
+  %exitcond.not = icmp eq i64 %indvars.iv.next96, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph81.split, !llvm.loop !75
 
 .lr.ph75.split.split:                             ; preds = %.lr.ph75.split.split.preheader, %.critedge2
@@ -344,7 +329,8 @@ _ZN5zxing19FastWindowBinarizer12fastIntegralEPKhPj.exit: ; preds = %.loopexit.i,
   %i.fc = sext i32 %i.fb to i64                   ; 2 uses
   %i.fd = getelementptr inbounds i8, ptr %1, i64 %i.fc ; 6 uses
   %i.fe = getelementptr inbounds i8, ptr %2, i64 %i.fc ; 6 uses
-  %i.ff = icmp slt i32 %16, %i.fa
+  %21 = sext i32 %i.fa to i64
+  %i.ff = icmp slt i64 %8, %21
   br i1 %i.ff, label %.lr.ph, label %.critedge2
 
 .critedge2.loopexit:                              ; preds = %.lr.ph.5, %.lr.ph.4, %.lr.ph.3, %.lr.ph.2, %.lr.ph.1, %.lr.ph
@@ -357,8 +343,8 @@ _ZN5zxing19FastWindowBinarizer12fastIntegralEPKhPj.exit: ; preds = %.loopexit.i,
   %i.fh = phi i32 [ %.lcssa, %.critedge2.loopexit ], [ %i.fa, %.lr.ph75.split.split ] ; 4 uses
   %i.fi = add nuw nsw i32 %.06074, 1              ; 3 uses
   %i.fj = icmp slt i32 %i.fi, %i.fg
-  %35 = icmp slt i32 %i.fi, %i.du
-  %or.cond65 = and i1 %35, %i.fj
+  %22 = icmp samesign ult i32 %i.fi, %i.du
+  %or.cond65 = and i1 %22, %i.fj
   br i1 %or.cond65, label %.lr.ph75.split.split, label %.critedge, !llvm.loop !76
 
 .lr.ph:                                           ; preds = %.lr.ph75.split.split
@@ -370,8 +356,9 @@ _ZN5zxing19FastWindowBinarizer12fastIntegralEPKhPj.exit: ; preds = %.loopexit.i,
   %i.fo = getelementptr inbounds nuw i8, ptr %i.fe, i64 %indvars.iv
   store i8 %spec.select, ptr %i.fo, align 1, !tbaa !62
   %i.fp = load i32, ptr %i.a, align 4, !tbaa !32  ; 2 uses
-  %36 = icmp sgt i32 %i.fp, %19
-  %or.cond67 = and i1 %20, %36
+  %23 = sext i32 %i.fp to i64
+  %24 = icmp slt i64 %indvars.iv.next93, %23
+  %or.cond67 = and i1 %11, %24
   br i1 %or.cond67, label %.lr.ph.1, label %.critedge2.loopexit
 
 .lr.ph.1:                                         ; preds = %.lr.ph
@@ -383,8 +370,9 @@ _ZN5zxing19FastWindowBinarizer12fastIntegralEPKhPj.exit: ; preds = %.loopexit.i,
   %i.fu = getelementptr inbounds nuw i8, ptr %i.fe, i64 %indvars.iv.next93
   store i8 %spec.select.1, ptr %i.fu, align 1, !tbaa !62
   %i.fv = load i32, ptr %i.a, align 4, !tbaa !32  ; 2 uses
-  %37 = icmp sgt i32 %i.fv, %21
-  %or.cond67.1 = and i1 %22, %37
+  %25 = sext i32 %i.fv to i64
+  %26 = icmp slt i64 %indvars.iv.next93.1, %25
+  %or.cond67.1 = and i1 %12, %26
   br i1 %or.cond67.1, label %.lr.ph.2, label %.critedge2.loopexit
 
 .lr.ph.2:                                         ; preds = %.lr.ph.1
@@ -396,8 +384,9 @@ _ZN5zxing19FastWindowBinarizer12fastIntegralEPKhPj.exit: ; preds = %.loopexit.i,
   %i.ga = getelementptr inbounds nuw i8, ptr %i.fe, i64 %indvars.iv.next93.1
   store i8 %spec.select.2, ptr %i.ga, align 1, !tbaa !62
   %i.gb = load i32, ptr %i.a, align 4, !tbaa !32  ; 2 uses
-  %38 = icmp sgt i32 %i.gb, %23
-  %or.cond67.2 = and i1 %24, %38
+  %27 = sext i32 %i.gb to i64
+  %28 = icmp slt i64 %indvars.iv.next93.2, %27
+  %or.cond67.2 = and i1 %13, %28
   br i1 %or.cond67.2, label %.lr.ph.3, label %.critedge2.loopexit
 
 .lr.ph.3:                                         ; preds = %.lr.ph.2
@@ -409,8 +398,9 @@ _ZN5zxing19FastWindowBinarizer12fastIntegralEPKhPj.exit: ; preds = %.loopexit.i,
   %i.gg = getelementptr inbounds nuw i8, ptr %i.fe, i64 %indvars.iv.next93.2
   store i8 %spec.select.3, ptr %i.gg, align 1, !tbaa !62
   %i.gh = load i32, ptr %i.a, align 4, !tbaa !32  ; 2 uses
-  %39 = icmp sgt i32 %i.gh, %25
-  %or.cond67.3 = and i1 %26, %39
+  %29 = sext i32 %i.gh to i64
+  %30 = icmp slt i64 %indvars.iv.next93.3, %29
+  %or.cond67.3 = and i1 %14, %30
   br i1 %or.cond67.3, label %.lr.ph.4, label %.critedge2.loopexit
 
 .lr.ph.4:                                         ; preds = %.lr.ph.3
@@ -422,8 +412,9 @@ _ZN5zxing19FastWindowBinarizer12fastIntegralEPKhPj.exit: ; preds = %.loopexit.i,
   %i.gm = getelementptr inbounds nuw i8, ptr %i.fe, i64 %indvars.iv.next93.3
   store i8 %spec.select.4, ptr %i.gm, align 1, !tbaa !62
   %i.gn = load i32, ptr %i.a, align 4, !tbaa !32  ; 2 uses
-  %40 = icmp sgt i32 %i.gn, %27
-  %or.cond67.4 = and i1 %28, %40
+  %31 = sext i32 %i.gn to i64
+  %32 = icmp slt i64 %indvars.iv.next93.4, %31
+  %or.cond67.4 = and i1 %15, %32
   br i1 %or.cond67.4, label %.lr.ph.5, label %.critedge2.loopexit
 
 .lr.ph.5:                                         ; preds = %.lr.ph.4
