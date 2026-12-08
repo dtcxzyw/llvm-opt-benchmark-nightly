@@ -205,7 +205,7 @@ bb.j:                                             ; preds = %.lr.ph269
 _ZN4core5slice4sort6shared9smallsort11insert_tail17he82ce2cef5429549E.exit.1.i: ; preds = %._crit_edge270, %.lr.ph.1.i
   %i.ap = icmp samesign ult i64 %.sroa.08.110.1.i, %i.r ; 2 uses
   %i.aq = zext i1 %i.ap to i64
-  %.sroa.08.1.1.i = add nuw i64 %.sroa.08.110.1.i, %i.aq
+  %.sroa.08.1.1.i = add nuw nsw i64 %.sroa.08.110.1.i, %i.aq
   br i1 %i.ap, label %.lr.ph.1.i, label %.loopexit.1.i
 
 .loopexit.1.i:                                    ; preds = %_ZN4core5slice4sort6shared9smallsort11insert_tail17he82ce2cef5429549E.exit.1.i, %.loopexit.i
@@ -385,7 +385,7 @@ bb.p:                                             ; preds = %.lr.ph258
 _ZN4core5slice4sort6shared9smallsort11insert_tail17he82ce2cef5429549E.exit.i: ; preds = %._crit_edge259, %.lr.ph.i
   %i.de = icmp samesign ult i64 %.sroa.08.110.i, %i.n ; 2 uses
   %i.df = zext i1 %i.de to i64
-  %.sroa.08.1.i = add nuw i64 %.sroa.08.110.i, %i.df
+  %.sroa.08.1.i = add nuw nsw i64 %.sroa.08.110.i, %i.df
   br i1 %i.de, label %.lr.ph.i, label %.loopexit.i
 
 .lr.ph._crit_edge:                                ; preds = %.lr.ph, %bb.b
@@ -788,14 +788,15 @@ _ZN9hashbrown3raw13RawTableInner23prepare_rehash_in_place17he54fe5d713f70050E.ex
   br label %._crit_edge
 
 .lr.ph.i:                                         ; preds = %bb.a
-  %i.e = lshr i64 %i.c, 4
+  %i.e = lshr i64 %i.c, 4                         ; 2 uses
   %i.f = and i64 %i.c, 15
   %.not9.i.i.i = icmp ne i64 %i.f, 0
-  %i.g = zext i1 %.not9.i.i.i to i64
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.e, %i.g  ; 4 uses
+  %i.g = zext i1 %.not9.i.i.i to i64              ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.e, %i.g  ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val13) ]
+  %4 = add nuw nsw i64 %i.e, %i.g
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1
-  %i.h = icmp eq i64 %.sroa.05.0.i.i.i, 1
+  %i.h = icmp eq i64 %4, 1
   br i1 %i.h, label %.epil.preheader, label %.lr.ph.i.new
 
 .lr.ph.i.new:                                     ; preds = %.lr.ph.i

@@ -204,6 +204,7 @@ bb.b:                                             ; preds = %bb.c, %bb.a
   %i.bc = zext nneg i32 %14 to i64
   %i.bd = getelementptr inbounds nuw [16 x i8], ptr @fguv_32x32xn_c.w, i64 %i.bc ; 2 uses
   %i.be = sext i32 %i.ag to i64
+  %16 = zext nneg i32 %invariant.op416 to i64
   %wide.trip.count446 = sext i32 %7 to i64
   %wide.trip.count461 = zext nneg i32 %i.ag to i64
   br label %.loopexit
@@ -600,12 +601,13 @@ bb.n:                                             ; preds = %._crit_edge468, %bb
   br i1 %i.du, label %.lr.ph410, label %._crit_edge411
 
 .lr.ph410:                                        ; preds = %.preheader
-  %16 = trunc i64 %indvars.iv456 to i32
-  %17 = add i32 %invariant.op416, %16             ; 2 uses
-  %i.ky = add i32 %i.dt, %17
+  %17 = add nuw nsw i64 %indvars.iv456, %16       ; 2 uses
+  %18 = trunc i64 %17 to i32
+  %i.ky = add i32 %i.dt, %18
   %i.kz = sext i32 %i.ky to i64
   %i.la = getelementptr inbounds [164 x i8], ptr %6, i64 %i.kz
-  %i.lb = add i32 %i.ea, %17
+  %19 = trunc i64 %17 to i32
+  %i.lb = add i32 %i.ea, %19
   %i.lc = sext i32 %i.lb to i64
   %i.ld = getelementptr inbounds [164 x i8], ptr %6, i64 %i.lc
   %i.le = add nuw nsw i64 %indvars.iv456, 3       ; 2 uses
