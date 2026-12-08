@@ -205,7 +205,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.ga = or <2 x i64> %i.fy, %i.ft
   %i.gb = or <2 x i64> %i.fz, %i.fu
   %i.gc = trunc nuw i64 %i.fp to i32
-  %i.gd = add i32 %i.gc, %i.eq
+  %i.gd = add nsw i32 %i.gc, %i.eq
   %i.ge = zext i32 %i.gd to i64
   %i.gf = getelementptr inbounds nuw [8 x i8], ptr %i.de, i64 %i.ge ; 2 uses
   %i.gg = getelementptr inbounds i8, ptr %i.gf, i64 -8
@@ -236,8 +236,8 @@ middle.block:                                     ; preds = %vector.body
   %i.gp = lshr i64 %i.go, %i.ex
   %i.gq = or i64 %i.gp, %i.gl
   %i.gr = trunc nuw nsw i64 %indvars.iv.i185.ph to i32
-  %i.gs = add nuw i32 %i.gr, %i.eq
-  %i.gt = zext i32 %i.gs to i64
+  %i.gs = add nuw nsw i32 %i.gr, %i.eq
+  %i.gt = zext nneg i32 %i.gs to i64
   %i.gu = getelementptr inbounds nuw [8 x i8], ptr %i.de, i64 %i.gt
   store i64 %i.gq, ptr %i.gu, align 8, !tbaa !36
   br label %.lr.ph.i.prol.loopexit
@@ -262,7 +262,7 @@ bb.af:                                            ; preds = %bb.ad
   %i.hc = lshr i64 %i.hb, %i.ex
   %i.hd = or i64 %i.hc, %i.gy
   %i.he = trunc nuw i64 %indvars.iv.i185 to i32
-  %i.hf = add i32 %i.he, %i.eq
+  %i.hf = add nsw i32 %i.he, %i.eq
   %i.hg = zext i32 %i.hf to i64
   %i.hh = getelementptr inbounds nuw [8 x i8], ptr %i.de, i64 %i.hg
   store i64 %i.hd, ptr %i.hh, align 8, !tbaa !36
@@ -275,7 +275,7 @@ bb.af:                                            ; preds = %bb.ad
   %i.ho = lshr i64 %i.hn, %i.ex
   %i.hp = or i64 %i.ho, %i.hk
   %i.hq = trunc nuw i64 %i.gz to i32
-  %i.hr = add i32 %i.hq, %i.eq
+  %i.hr = add nsw i32 %i.hq, %i.eq
   %i.hs = zext i32 %i.hr to i64
   %i.ht = getelementptr inbounds nuw [8 x i8], ptr %i.de, i64 %i.hs
   store i64 %i.hp, ptr %i.ht, align 8, !tbaa !36
@@ -405,7 +405,7 @@ vector.body439:                                   ; preds = %vector.body439, %ve
   %i.ka = or <2 x i64> %i.jy, %i.jt
   %i.kb = or <2 x i64> %i.jz, %i.ju
   %i.kc = trunc nuw i64 %i.jp to i32
-  %i.kd = add i32 %i.kc, %i.io
+  %i.kd = add nsw i32 %i.kc, %i.io
   %i.ke = zext i32 %i.kd to i64
   %i.kf = getelementptr inbounds nuw [8 x i8], ptr %i.dm, i64 %i.ke ; 2 uses
   %i.kg = getelementptr inbounds i8, ptr %i.kf, i64 -8
@@ -436,8 +436,8 @@ middle.block446:                                  ; preds = %vector.body439
   %i.kp = lshr i64 %i.ko, %i.ix
   %i.kq = or i64 %i.kp, %i.kl
   %i.kr = trunc nuw nsw i64 %indvars.iv.i198.ph to i32
-  %i.ks = add nuw i32 %i.kr, %i.io
-  %i.kt = zext i32 %i.ks to i64
+  %i.ks = add nuw nsw i32 %i.kr, %i.io
+  %i.kt = zext nneg i32 %i.ks to i64
   %i.ku = getelementptr inbounds nuw [8 x i8], ptr %i.dm, i64 %i.kt
   store i64 %i.kq, ptr %i.ku, align 8, !tbaa !36
   br label %.lr.ph.i197.prol.loopexit
@@ -462,7 +462,7 @@ bb.ak:                                            ; preds = %bb.ai
   %i.lc = lshr i64 %i.lb, %i.ix
   %i.ld = or i64 %i.lc, %i.ky
   %i.le = trunc nuw i64 %indvars.iv.i198 to i32
-  %i.lf = add i32 %i.le, %i.io
+  %i.lf = add nsw i32 %i.le, %i.io
   %i.lg = zext i32 %i.lf to i64
   %i.lh = getelementptr inbounds nuw [8 x i8], ptr %i.dm, i64 %i.lg
   store i64 %i.ld, ptr %i.lh, align 8, !tbaa !36
@@ -475,7 +475,7 @@ bb.ak:                                            ; preds = %bb.ai
   %i.lo = lshr i64 %i.ln, %i.ix
   %i.lp = or i64 %i.lo, %i.lk
   %i.lq = trunc nuw i64 %i.kz to i32
-  %i.lr = add i32 %i.lq, %i.io
+  %i.lr = add nsw i32 %i.lq, %i.io
   %i.ls = zext i32 %i.lr to i64
   %i.lt = getelementptr inbounds nuw [8 x i8], ptr %i.dm, i64 %i.ls
   store i64 %i.lp, ptr %i.lt, align 8, !tbaa !36
@@ -878,7 +878,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.bx = or <2 x i64> %i.bv, %i.bq
   %i.by = or <2 x i64> %i.bw, %i.br
   %i.bz = trunc nuw i64 %i.bm to i32
-  %i.ca = add i32 %i.bz, %i.am
+  %i.ca = add nsw i32 %i.bz, %i.am
   %i.cb = zext i32 %i.ca to i64
   %i.cc = getelementptr inbounds nuw [8 x i8], ptr %i.ao, i64 %i.cb ; 2 uses
   %i.cd = getelementptr inbounds i8, ptr %i.cc, i64 -8
@@ -909,8 +909,8 @@ middle.block:                                     ; preds = %vector.body
   %i.cm = lshr i64 %i.cl, %i.au
   %i.cn = or i64 %i.cm, %i.ci
   %i.co = trunc nuw nsw i64 %indvars.iv.i27.ph to i32
-  %i.cp = add nuw i32 %i.co, %i.am
-  %i.cq = zext i32 %i.cp to i64
+  %i.cp = add nuw nsw i32 %i.co, %i.am
+  %i.cq = zext nneg i32 %i.cp to i64
   %i.cr = getelementptr inbounds nuw [8 x i8], ptr %i.ao, i64 %i.cq
   store i64 %i.cn, ptr %i.cr, align 8, !tbaa !36
   br label %.lr.ph.i.prol.loopexit
@@ -937,7 +937,7 @@ bb.n:                                             ; preds = %bb.m
   %i.db = lshr i64 %i.da, %i.au
   %i.dc = or i64 %i.db, %i.cx
   %i.dd = trunc nuw i64 %indvars.iv.i27 to i32
-  %i.de = add i32 %i.dd, %i.am
+  %i.de = add nsw i32 %i.dd, %i.am
   %i.df = zext i32 %i.de to i64
   %i.dg = getelementptr inbounds nuw [8 x i8], ptr %i.ao, i64 %i.df
   store i64 %i.dc, ptr %i.dg, align 8, !tbaa !36
@@ -950,7 +950,7 @@ bb.n:                                             ; preds = %bb.m
   %i.dn = lshr i64 %i.dm, %i.au
   %i.do = or i64 %i.dn, %i.dj
   %i.dp = trunc nuw i64 %i.cy to i32
-  %i.dq = add i32 %i.dp, %i.am
+  %i.dq = add nsw i32 %i.dp, %i.am
   %i.dr = zext i32 %i.dq to i64
   %i.ds = getelementptr inbounds nuw [8 x i8], ptr %i.ao, i64 %i.dr
   store i64 %i.do, ptr %i.ds, align 8, !tbaa !36
@@ -1353,11 +1353,12 @@ bb.j:                                             ; preds = %.loopexit185
   store volatile i64 %i.bl, ptr %i.b, align 8, !tbaa !36
   %i.bm = zext i16 %i.bh to i32                   ; 2 uses
   %i.bn = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
-  %i.bo = add nsw i32 %i.bm, -1                   ; 4 uses
+  %i.bo = add nsw i32 %i.bm, -1                   ; 3 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 5 uses
   %.not275 = icmp eq i16 %i.bh, 2
   %i.bq = zext nneg i32 %i.bo to i64              ; 2 uses
   %wide.trip.count227 = zext i16 %i.bh to i64
+  %4 = zext nneg i32 %i.bo to i64                 ; 2 uses
   %i.br = add nsw i64 %i.bq, -1                   ; 3 uses
   %xtraiter51 = and i64 %i.br, 1
   %i.bs = icmp eq i32 %i.bo, 2
@@ -1458,19 +1459,16 @@ bb.n:                                             ; preds = %bb.m, %bb.l, %bb.k
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %.lr.ph201.epil.preheader, %._crit_edge.loopexit.unr-lcssa, %bb.n
-  %.0125.lcssa = phi i32 [ 1, %bb.n ], [ %i.bo, %._crit_edge.loopexit.unr-lcssa ], [ %i.bo, %.lr.ph201.epil.preheader ] ; 2 uses
+  %.0125.lcssa = phi i64 [ 1, %bb.n ], [ %4, %._crit_edge.loopexit.unr-lcssa ], [ %4, %.lr.ph201.epil.preheader ] ; 2 uses
   %.0128.lcssa = phi i128 [ %.0128198, %bb.n ], [ %.0128.1, %._crit_edge.loopexit.unr-lcssa ], [ %.0128.epil, %.lr.ph201.epil.preheader ]
   %i.dg = add nuw nsw i128 %.0128.lcssa, %.0126205
-  %4 = trunc nuw nsw i64 %indvars.iv224 to i32
-  %5 = add i32 %.0125.lcssa, %4
-  %6 = zext i32 %5 to i64
-  %i.dh = getelementptr inbounds nuw [8 x i8], ptr %i.bn, i64 %6 ; 2 uses
+  %5 = getelementptr inbounds nuw [8 x i8], ptr %i.bn, i64 %.0125.lcssa
+  %i.dh = getelementptr inbounds nuw [8 x i8], ptr %5, i64 %indvars.iv224 ; 2 uses
   %i.di = load i64, ptr %i.dh, align 8, !tbaa !36
   %i.dj = zext i64 %i.di to i128
   %i.dk = add nuw nsw i128 %i.dg, %i.dj           ; 2 uses
   %i.dl = lshr i128 %i.dk, 64
-  %7 = zext nneg i32 %.0125.lcssa to i64
-  %i.dm = getelementptr inbounds nuw [8 x i8], ptr %i.bp, i64 %7
+  %i.dm = getelementptr inbounds nuw [8 x i8], ptr %i.bp, i64 %.0125.lcssa
   %i.dn = load i64, ptr %i.dm, align 8, !tbaa !36
   %i.do = zext i64 %i.dn to i128
   %i.dp = mul nuw i128 %i.do, %i.bz
