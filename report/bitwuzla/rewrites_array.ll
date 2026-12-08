@@ -66,7 +66,7 @@ bb.e:                                             ; preds = %bb.d
           to label %bb.f unwind label %.loopexit.loopexit47
 
 bb.f:                                             ; preds = %bb.e
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %3, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %3, i8 0, i64 24, i1 false), !tbaa !16
   %i.k = invoke noalias noundef nonnull dereferenceable(16) ptr @_Znwm(i64 noundef 16) #11
           to label %.noexc unwind label %.body29.thread ; 7 uses
 
@@ -141,13 +141,13 @@ bb.j:                                             ; preds = %_ZSt10_ConstructIN4
           to label %bb.k unwind label %bb.n
 
 bb.k:                                             ; preds = %bb.j
-  %i.ab = load ptr, ptr %5, align 8, !tbaa !18    ; 3 uses
+  %i.ab = load ptr, ptr %5, align 8, !tbaa !19    ; 3 uses
   %.not.i.i.i24 = icmp eq ptr %i.ab, null
   br i1 %.not.i.i.i24, label %_ZNSt6vectorImSaImEED2Ev.exit, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
   %i.ac = getelementptr inbounds nuw i8, ptr %5, i64 16
-  %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !19
+  %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !20
   %i.ae = ptrtoint ptr %i.ad to i64
   %i.af = ptrtoint ptr %i.ab to i64
   %i.ag = sub i64 %i.ae, %i.af
@@ -201,13 +201,13 @@ _ZNSt6vectorIN4bzla4NodeESaIS1_EED2Ev.exit:       ; preds = %_ZSt8_DestroyIPN4bz
 bb.n:                                             ; preds = %bb.j, %_ZSt10_ConstructIN4bzla4NodeEJRKS1_EEvPT_DpOT0_.exit.i.i.i.i.i.1
   %i.ar = landingpad { ptr, i32 }
           cleanup
-  %i.as = load ptr, ptr %5, align 8, !tbaa !18    ; 3 uses
+  %i.as = load ptr, ptr %5, align 8, !tbaa !19    ; 3 uses
   %.not.i.i.i27 = icmp eq ptr %i.as, null
   br i1 %.not.i.i.i27, label %_ZNSt6vectorImSaImEED2Ev.exit28, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
   %i.at = getelementptr inbounds nuw i8, ptr %5, i64 16
-  %i.au = load ptr, ptr %i.at, align 8, !tbaa !19
+  %i.au = load ptr, ptr %i.at, align 8, !tbaa !20
   %i.av = ptrtoint ptr %i.au to i64
   %i.aw = ptrtoint ptr %i.as to i64
   %i.ax = sub i64 %i.av, %i.aw
@@ -382,8 +382,9 @@ attributes #14 = { builtin nounwind }
 !13 = !{!11, !10, i64 16}
 !14 = !{!11, !10, i64 8}
 !15 = !{!"llvm.loop.mustprogress"}
-!16 = !{!"p1 long", !9, i64 0}
-!17 = !{!"_ZTSNSt12_Vector_baseImSaImEE17_Vector_impl_dataE", !16, i64 0, !16, i64 8, !16, i64 16}
-!18 = !{!17, !16, i64 0}
-!19 = !{!17, !16, i64 16}
+!16 = !{!10, !10, i64 0}
+!17 = !{!"p1 long", !9, i64 0}
+!18 = !{!"_ZTSNSt12_Vector_baseImSaImEE17_Vector_impl_dataE", !17, i64 0, !17, i64 8, !17, i64 16}
+!19 = !{!18, !17, i64 0}
+!20 = !{!18, !17, i64 16}
 end_hunk_0

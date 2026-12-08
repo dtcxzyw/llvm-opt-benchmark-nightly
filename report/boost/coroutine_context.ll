@@ -14,7 +14,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define void @_ZN5boost10coroutines6detail17coroutine_contextC2Ev(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(40) initializes((0, 40)) %0) unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %0, i8 0, i64 40, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %0, i8 0, i64 40, i1 false), !tbaa !17
   ret void
 }
 
@@ -23,9 +23,9 @@ define void @_ZN5boost10coroutines6detail17coroutine_contextC2EPFvNS_7context6de
 bb.a:
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(32) %2, i64 32, i1 false), !tbaa.struct !12
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.b = load ptr, ptr %0, align 8, !tbaa !17
+  %i.b = load ptr, ptr %0, align 8, !tbaa !18
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.d = load i64, ptr %i.c, align 8, !tbaa !18
+  %i.d = load i64, ptr %i.c, align 8, !tbaa !19
   %i.e = tail call noundef ptr @_ZN5boost7context6detail13make_fcontextEPvmPFvNS1_10transfer_tEE(ptr noundef %i.b, i64 noundef %i.d, ptr noundef %1)
   store ptr %i.e, ptr %i.a, align 8, !tbaa !16
   ret void
@@ -70,19 +70,19 @@ define noundef ptr @_ZN5boost10coroutines6detail17coroutine_context4jumpERS2_Pv(
 bb.a:
   %3 = alloca %"struct.boost::coroutines::detail::data_t", align 8 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #6
-  store ptr %0, ptr %3, align 8, !tbaa !21
+  store ptr %0, ptr %3, align 8, !tbaa !22
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store ptr %2, ptr %i.a, align 8, !tbaa !22
+  store ptr %2, ptr %i.a, align 8, !tbaa !23
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !16
   %i.d = call { ptr, ptr } @_ZN5boost7context6detail13jump_fcontextEPvS2_(ptr noundef %i.c, ptr noundef nonnull %3) ; 2 uses
   %i.e = extractvalue { ptr, ptr } %i.d, 0
   %i.f = extractvalue { ptr, ptr } %i.d, 1        ; 2 uses
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !21
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !22
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 32
   store ptr %i.e, ptr %i.h, align 8, !tbaa !16
   %i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 8
-  %i.j = load ptr, ptr %i.i, align 8, !tbaa !22
+  %i.j = load ptr, ptr %i.i, align 8, !tbaa !23
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #6
   ret ptr %i.j
 }
@@ -129,10 +129,11 @@ attributes #6 = { nounwind }
 !14 = !{!"_ZTSN5boost10coroutines6detail12preallocatedE", !8, i64 0, !10, i64 8, !13, i64 16}
 !15 = !{!"_ZTSN5boost10coroutines6detail17coroutine_contextE", !14, i64 0, !8, i64 32}
 !16 = !{!15, !8, i64 32}
-!17 = !{!15, !8, i64 0}
-!18 = !{!15, !10, i64 8}
-!19 = !{!"p1 _ZTSN5boost10coroutines6detail17coroutine_contextE", !8, i64 0}
-!20 = !{!"_ZTSN5boost10coroutines6detail6data_tE", !19, i64 0, !8, i64 8}
-!21 = !{!20, !19, i64 0}
-!22 = !{!20, !8, i64 8}
+!17 = !{!4, !4, i64 0}
+!18 = !{!15, !8, i64 0}
+!19 = !{!15, !10, i64 8}
+!20 = !{!"p1 _ZTSN5boost10coroutines6detail17coroutine_contextE", !8, i64 0}
+!21 = !{!"_ZTSN5boost10coroutines6detail6data_tE", !20, i64 0, !8, i64 8}
+!22 = !{!21, !20, i64 0}
+!23 = !{!21, !8, i64 8}
 end_hunk_0

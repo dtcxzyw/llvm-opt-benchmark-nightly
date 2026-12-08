@@ -205,8 +205,9 @@ _RNvXs2_NtNtCs9Jn0q30Ea0B_6object5write4utilINtB5_15StreamingBufferINtNtNtNtCsex
   br i1 %i.x, label %bb.b, label %_RNvXs2_NtNtCs9Jn0q30Ea0B_6object5write4utilINtB5_15StreamingBufferINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtCsG258MDvU3F_3std2fs4FileEENtB5_14WritableBuffer11write_bytesCs8GyQQEoxZtT_7convert.exit
 
 bb.b:                                             ; preds = %.lr.ph.split
-  %i.y = load i64, ptr %0, align 8, !range !8, !alias.scope !576, !noundef !6
-  %i.z = load i64, ptr %i.f, align 8, !alias.scope !576, !noundef !6 ; 4 uses
+  call void @llvm.experimental.noalias.scope.decl(metadata !576)
+  %i.y = load i64, ptr %0, align 8, !range !8, !alias.scope !577, !noundef !6
+  %i.z = load i64, ptr %i.f, align 8, !alias.scope !577, !noundef !6 ; 4 uses
   %i.aa = icmp sgt i64 %i.z, -1
   call void @llvm.assume(i1 %i.aa)
   %i.ab = sub nsw i64 %i.y, %i.z
@@ -214,11 +215,12 @@ bb.b:                                             ; preds = %.lr.ph.split
   br i1 %i.ac, label %_RNvXs4_NtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriterINtB5_9BufWriterNtNtCsG258MDvU3F_3std2fs4FileENtNtNtCskKLDkoKarTP_4core2io5write5Write9write_allCs8GyQQEoxZtT_7convert.exit.thread.i, label %_RNvXs4_NtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriterINtB5_9BufWriterNtNtCsG258MDvU3F_3std2fs4FileENtNtNtCskKLDkoKarTP_4core2io5write5Write9write_allCs8GyQQEoxZtT_7convert.exit.i, !prof !22
 
 _RNvXs4_NtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriterINtB5_9BufWriterNtNtCsG258MDvU3F_3std2fs4FileENtNtNtCskKLDkoKarTP_4core2io5write5Write9write_allCs8GyQQEoxZtT_7convert.exit.thread.i: ; preds = %bb.b
-  %i.ad = load ptr, ptr %i.h, align 8, !alias.scope !577, !nonnull !6, !noundef !6
+  call void @llvm.experimental.noalias.scope.decl(metadata !578)
+  %i.ad = load ptr, ptr %i.h, align 8, !alias.scope !579, !nonnull !6, !noundef !6
   %i.ae = getelementptr inbounds nuw i8, ptr %i.ad, i64 %i.z
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.ae, i8 0, i64 %i.w, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.ae, i8 0, i64 %i.w, i1 false), !noalias !579
   %i.af = add nuw i64 %i.z, %i.w
-  store i64 %i.af, ptr %i.f, align 8, !alias.scope !577
+  store i64 %i.af, ptr %i.f, align 8, !alias.scope !579
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorEECs8GyQQEoxZtT_7convert.exit.i
 
 _RNvXs4_NtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriterINtB5_9BufWriterNtNtCsG258MDvU3F_3std2fs4FileENtNtNtCskKLDkoKarTP_4core2io5write5Write9write_allCs8GyQQEoxZtT_7convert.exit.i: ; preds = %bb.b
@@ -228,7 +230,7 @@ _RNvXs4_NtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriterINtB5_9BufWriterNtNtCsG2
   br i1 %i.ah, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorEECs8GyQQEoxZtT_7convert.exit.i, label %bb.c
 
 bb.c:                                             ; preds = %_RNvXs4_NtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriterINtB5_9BufWriterNtNtCsG258MDvU3F_3std2fs4FileENtNtNtCskKLDkoKarTP_4core2io5write5Write9write_allCs8GyQQEoxZtT_7convert.exit.i
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !578
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !580
   %i.ai = ptrtoint ptr %.val.pre.i to i64         ; 2 uses
   %i.aj = and i64 %i.ai, 3
   switch i64 %i.aj, label %default.unreachable [
@@ -252,13 +254,13 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.c
   %i.an = getelementptr i8, ptr %.val.pre.i, i64 -1 ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.an) ]
-  store ptr %i.an, ptr %i.g, align 8, !alias.scope !579, !noalias !578
-  store i8 3, ptr %i.a, align 8, !alias.scope !579, !noalias !578
+  store ptr %i.an, ptr %i.g, align 8, !alias.scope !581, !noalias !580
+  store i8 3, ptr %i.a, align 8, !alias.scope !581, !noalias !580
   invoke void @_RNvXsd_NtNtCskKLDkoKarTP_4core2io5errorNtB5_11CustomOwnerNtNtNtB9_3ops4drop4Drop4drop(ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.g)
-          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs8GyQQEoxZtT_7convert.exit.i.i unwind label %bb.f, !noalias !580
+          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs8GyQQEoxZtT_7convert.exit.i.i unwind label %bb.f, !noalias !582
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs8GyQQEoxZtT_7convert.exit.i.i: ; preds = %bb.e, %bb.d, %bb.c, %bb.c
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !578
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !580
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorEECs8GyQQEoxZtT_7convert.exit.i
 
 bb.f:                                             ; preds = %bb.e
@@ -293,7 +295,7 @@ define internal noundef zeroext i1 @_RNvXs2_NtNtCsi68uqYEhoRA_5gimli5write7conve
 bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 4 uses
   %i.b = alloca [8 x i8], align 8                 ; 4 uses
-  %i.c = load i8, ptr %0, align 8, !range !582, !noundef !6 ; 2 uses
+  %i.c = load i8, ptr %0, align 8, !range !584, !noundef !6 ; 2 uses
   %i.d = icmp samesign ugt i8 %i.c, 76
   %i.e = zext nneg i8 %i.c to i64
   %i.f = add nsw i64 %i.e, -76
@@ -435,14 +437,14 @@ bb.z:                                             ; preds = %bb.y, %bb.x, %bb.w,
 define hidden void @_RNvXs2_NtNtNtCskKLDkoKarTP_4core3ops8function5implsQNCNCNvCs8GyQQEoxZtT_7convert4mains2_00INtB7_6FnOnceTNtNtCsi68uqYEhoRA_5gimli6common9SectionIdEE9call_onceBU_(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(8) %1, i8 noundef range(i8 0, 25) %2) unnamed_addr #0 {
 switch.hole_check:
   %.val = load ptr, ptr %1, align 8, !nonnull !6, !align !7, !noundef !6
-  %i.a = load ptr, ptr %.val, align 8, !noalias !585, !nonnull !6, !align !7, !noundef !6
+  %i.a = load ptr, ptr %.val, align 8, !noalias !587, !nonnull !6, !align !7, !noundef !6
   %switch.maskindex = zext nneg i8 %2 to i32
   %switch.shifted = lshr i32 32568841, %switch.maskindex
   %switch.lobit = trunc i32 %switch.shifted to i1
   br i1 %switch.lobit, label %switch.lookup, label %bb.a
 
 bb.a:                                             ; preds = %switch.hole_check
-  tail call void @_RNvNtCskKLDkoKarTP_4core6option13unwrap_failed(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @22) #32, !noalias !585
+  tail call void @_RNvNtCskKLDkoKarTP_4core6option13unwrap_failed(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @22) #32, !noalias !587
   unreachable
 
 switch.lookup:                                    ; preds = %switch.hole_check
@@ -845,16 +847,18 @@ begin_hunk_1_@llvm.memmove.p0.p0.i64
 !571 = distinct !{!571, !570, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs8GyQQEoxZtT_7convert: argument 0"}
 !572 = distinct !{!572, i1 true, !"_RINvNtNtNtCskKLDkoKarTP_4core2io5error4repr11decode_reprNtB4_11CustomOwnerNCNvXs1_B2_NtB2_4ReprNtNtNtB8_3ops4drop4Drop4drop0ECs8GyQQEoxZtT_7convert"}
 !573 = distinct !{!573, !572, !"_RINvNtNtNtCskKLDkoKarTP_4core2io5error4repr11decode_reprNtB4_11CustomOwnerNCNvXs1_B2_NtB2_4ReprNtNtNtB8_3ops4drop4Drop4drop0ECs8GyQQEoxZtT_7convert: argument 0"}
-!574 = distinct !{!574, !581}
+!574 = distinct !{!574, !583}
 !575 = !{!564}
-!576 = !{!566, !564}
-!577 = !{!568, !566, !564}
-!578 = !{!571, !564, !569}
-!579 = !{!573}
-!580 = !{!571}
-!581 = !{!"llvm.loop.unswitch.partial.disable"}
-!582 = !{i8 0, i8 99}
-!583 = distinct !{!583, i1 true, !"_RNCNCNvCs8GyQQEoxZtT_7convert4mains2_00B5_"}
-!584 = distinct !{!584, !583, !"_RNCNCNvCs8GyQQEoxZtT_7convert4mains2_00B5_: argument 0"}
-!585 = !{!584}
+!576 = !{!566}
+!577 = !{!566, !564}
+!578 = !{!568}
+!579 = !{!568, !566, !564}
+!580 = !{!571, !564, !569}
+!581 = !{!573}
+!582 = !{!571}
+!583 = !{!"llvm.loop.unswitch.partial.disable"}
+!584 = !{i8 0, i8 99}
+!585 = distinct !{!585, i1 true, !"_RNCNCNvCs8GyQQEoxZtT_7convert4mains2_00B5_"}
+!586 = distinct !{!586, !585, !"_RNCNCNvCs8GyQQEoxZtT_7convert4mains2_00B5_: argument 0"}
+!587 = !{!586}
 end_hunk_1

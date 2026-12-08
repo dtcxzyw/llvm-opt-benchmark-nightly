@@ -202,7 +202,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 473
   store i8 0, ptr %i.d, align 1, !tbaa !79
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 480
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.e, i8 0, i64 32, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.e, i8 0, i64 32, i1 false), !tbaa !80
   store ptr getelementptr inbounds nuw inrange(-24, 16) (i8, ptr @_ZTCN5boost10filesystem14basic_ofstreamIcSt11char_traitsIcEEE0_So, i64 24), ptr %0, align 8, !tbaa !41
   store ptr getelementptr inbounds nuw inrange(-24, 16) (i8, ptr @_ZTCN5boost10filesystem14basic_ofstreamIcSt11char_traitsIcEEE0_So, i64 64), ptr %i.a, align 8, !tbaa !41
   invoke void @_ZNSt9basic_iosIcSt11char_traitsIcEE4initEPSt15basic_streambufIcS1_E(ptr noundef nonnull align 8 dereferenceable(264) %i.a, ptr noundef null)
@@ -400,31 +400,31 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %i.d, i64 8 ; 3 uses
   store ptr getelementptr inbounds nuw inrange(-16, 112) (i8, ptr @_ZTVSt13basic_filebufIcSt11char_traitsIcEE, i64 16), ptr %i.f, align 8, !tbaa !41
   %i.g = invoke noundef ptr @_ZNSt13basic_filebufIcSt11char_traitsIcEE5closeEv(ptr noundef nonnull align 8 dereferenceable(240) %i.f)
-          to label %_ZN5boost10filesystem14basic_ofstreamIcSt11char_traitsIcEED0Ev.exit unwind label %bb.b, !inline_history !80 ; 0 uses
+          to label %_ZN5boost10filesystem14basic_ofstreamIcSt11char_traitsIcEED0Ev.exit unwind label %bb.b, !inline_history !81 ; 0 uses
 
 bb.b:                                             ; preds = %bb.a
   %i.h = landingpad { ptr, i32 }
           catch ptr null
   %i.i = extractvalue { ptr, i32 } %i.h, 0
-  %i.j = tail call ptr @__cxa_begin_catch(ptr %i.i) #16, !inline_history !80 ; 0 uses
+  %i.j = tail call ptr @__cxa_begin_catch(ptr %i.i) #16, !inline_history !81 ; 0 uses
   invoke void @__cxa_end_catch()
-          to label %_ZN5boost10filesystem14basic_ofstreamIcSt11char_traitsIcEED0Ev.exit unwind label %bb.c, !inline_history !80
+          to label %_ZN5boost10filesystem14basic_ofstreamIcSt11char_traitsIcEED0Ev.exit unwind label %bb.c, !inline_history !81
 
 bb.c:                                             ; preds = %bb.b
   %i.k = landingpad { ptr, i32 }
           catch ptr null
   %i.l = extractvalue { ptr, i32 } %i.k, 0
-  tail call void @__clang_call_terminate(ptr %i.l) #17, !inline_history !80
+  tail call void @__clang_call_terminate(ptr %i.l) #17, !inline_history !81
   unreachable
 
 _ZN5boost10filesystem14basic_ofstreamIcSt11char_traitsIcEED0Ev.exit: ; preds = %bb.a, %bb.b
   %i.m = getelementptr inbounds nuw i8, ptr %i.d, i64 112
-  tail call void @_ZNSt12__basic_fileIcED1Ev(ptr noundef nonnull align 8 dead_on_return(9) dereferenceable(9) %i.m) #16, !inline_history !80
+  tail call void @_ZNSt12__basic_fileIcED1Ev(ptr noundef nonnull align 8 dead_on_return(9) dereferenceable(9) %i.m) #16, !inline_history !81
   store ptr getelementptr inbounds nuw inrange(-16, 112) (i8, ptr @_ZTVSt15basic_streambufIcSt11char_traitsIcEE, i64 16), ptr %i.f, align 8, !tbaa !41
   %i.n = getelementptr inbounds nuw i8, ptr %i.d, i64 64
-  tail call void @_ZNSt6localeD1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.n) #16, !inline_history !80
-  tail call void @_ZNSt8ios_baseD2Ev(ptr noundef nonnull align 8 dead_on_return(264) dereferenceable(264) %i.e) #16, !inline_history !80
-  tail call void @_ZdlPvm(ptr noundef nonnull align 8 dereferenceable(248) %i.d, i64 noundef 512) #19, !inline_history !81
+  tail call void @_ZNSt6localeD1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.n) #16, !inline_history !81
+  tail call void @_ZNSt8ios_baseD2Ev(ptr noundef nonnull align 8 dead_on_return(264) dereferenceable(264) %i.e) #16, !inline_history !81
+  tail call void @_ZdlPvm(ptr noundef nonnull align 8 dereferenceable(248) %i.d, i64 noundef 512) #19, !inline_history !82
   ret void
 }
 
@@ -578,6 +578,7 @@ attributes #20 = { nounwind willreturn memory(read) }
 !77 = !{!76, !71, i64 216}
 !78 = !{!76, !4, i64 224}
 !79 = !{!76, !26, i64 225}
-!80 = !{ptr @_ZN5boost10filesystem14basic_ofstreamIcSt11char_traitsIcEED0Ev, ptr @_ZN5boost10filesystem14basic_ofstreamIcSt11char_traitsIcEED1Ev}
-!81 = !{ptr @_ZN5boost10filesystem14basic_ofstreamIcSt11char_traitsIcEED0Ev}
+!80 = !{!8, !8, i64 0}
+!81 = !{ptr @_ZN5boost10filesystem14basic_ofstreamIcSt11char_traitsIcEED0Ev, ptr @_ZN5boost10filesystem14basic_ofstreamIcSt11char_traitsIcEED1Ev}
+!82 = !{ptr @_ZN5boost10filesystem14basic_ofstreamIcSt11char_traitsIcEED0Ev}
 end_hunk_0

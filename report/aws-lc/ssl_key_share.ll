@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.g
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #17
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %5, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %5, i8 0, i64 16, i1 false), !tbaa !35
   %i.s = load ptr, ptr %i.a, align 8, !tbaa !22
   %i.t = tail call i32 @EC_GROUP_get_degree(ptr noundef %i.s) #17
   %i.u = add i32 %i.t, 7
@@ -234,7 +234,7 @@ bb.j:                                             ; preds = %bb.i
   store ptr %i.ad, ptr %1, align 8, !tbaa !41
   %i.ae = load i64, ptr %i.y, align 8, !tbaa !46
   store i64 %i.ae, ptr %i.ac, align 8, !tbaa !47
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %5, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %5, i8 0, i64 16, i1 false), !tbaa !35
   br label %bb.k
 
 bb.k:                                             ; preds = %._crit_edge, %bb.h, %bb.j
@@ -336,7 +336,7 @@ define linkonce_odr hidden noundef zeroext i1 @_ZN4bssl5ArrayIhE4InitEm(ptr noun
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !45
   tail call void @OPENSSL_free(ptr noundef %i.a) #17
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !35
   %i.b = icmp eq i64 %1, 0
   br i1 %i.b, label %.loopexit, label %bb.b
 
@@ -739,7 +739,7 @@ bb.r:                                             ; preds = %bb.q
 
 bb.s:                                             ; preds = %bb.q
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #17
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %6, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %6, i8 0, i64 16, i1 false), !tbaa !35
   %i.r = load i64, ptr %i.b, align 8, !tbaa !47
   %i.s = call noundef zeroext i1 @_ZN4bssl5ArrayIhE4InitEm(ptr noundef nonnull align 8 dereferenceable(16) %6, i64 noundef %i.r)
   br i1 %i.s, label %bb.u, label %bb.t
@@ -794,7 +794,7 @@ bb.z:                                             ; preds = %bb.x
   %i.ah = getelementptr inbounds nuw i8, ptr %6, i64 8
   %i.ai = load i64, ptr %i.ah, align 8, !tbaa !46
   store i64 %i.ai, ptr %i.af, align 8, !tbaa !47
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %6, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %6, i8 0, i64 16, i1 false), !tbaa !35
   store i8 0, ptr %3, align 1, !tbaa !35
   br label %bb.aa
 
@@ -983,7 +983,7 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 10
   store i8 0, ptr %i.e, align 2, !tbaa !56
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.f, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.f, i8 0, i64 24, i1 false), !tbaa !99
   %switch.tableidx = add i16 %i.c, -4587          ; 2 uses
   %i.g = icmp ult i16 %switch.tableidx, 3
   br i1 %i.g, label %switch.lookup, label %_ZN4bssl12_GLOBAL__N_114HybridKeyShareC2Et.exit
@@ -1051,7 +1051,7 @@ bb.a:
 _ZN4bssl8internal7DeleterclINS_11SSLKeyShareEEEvPT_.exit.i: ; preds = %bb.a
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !9
   %i.c = load ptr, ptr %i.b, align 8
-  tail call void %i.c(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.a) #17, !inline_history !99
+  tail call void %i.c(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.a) #17, !inline_history !100
   tail call void @OPENSSL_free(ptr noundef nonnull %i.a) #17
   br label %_ZNSt10unique_ptrIN4bssl11SSLKeyShareENS0_8internal7DeleterEED2Ev.exit
 
@@ -1064,7 +1064,7 @@ _ZNSt10unique_ptrIN4bssl11SSLKeyShareENS0_8internal7DeleterEED2Ev.exit: ; preds 
 _ZN4bssl8internal7DeleterclINS_11SSLKeyShareEEEvPT_.exit.i.1: ; preds = %_ZNSt10unique_ptrIN4bssl11SSLKeyShareENS0_8internal7DeleterEED2Ev.exit
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !9
   %i.f = load ptr, ptr %i.e, align 8
-  tail call void %i.f(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.d) #17, !inline_history !99
+  tail call void %i.f(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.d) #17, !inline_history !100
   tail call void @OPENSSL_free(ptr noundef nonnull %i.d) #17
   br label %_ZNSt10unique_ptrIN4bssl11SSLKeyShareENS0_8internal7DeleterEED2Ev.exit.1
 
@@ -1084,8 +1084,8 @@ bb.a:
 _ZN4bssl8internal7DeleterclINS_11SSLKeyShareEEEvPT_.exit.i.i: ; preds = %bb.a
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !9
   %i.c = load ptr, ptr %i.b, align 8
-  tail call void %i.c(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.a) #17, !inline_history !100
-  tail call void @OPENSSL_free(ptr noundef nonnull %i.a) #17, !inline_history !101
+  tail call void %i.c(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.a) #17, !inline_history !101
+  tail call void @OPENSSL_free(ptr noundef nonnull %i.a) #17, !inline_history !102
   br label %_ZNSt10unique_ptrIN4bssl11SSLKeyShareENS0_8internal7DeleterEED2Ev.exit.i
 
 _ZNSt10unique_ptrIN4bssl11SSLKeyShareENS0_8internal7DeleterEED2Ev.exit.i: ; preds = %_ZN4bssl8internal7DeleterclINS_11SSLKeyShareEEEvPT_.exit.i.i, %bb.a
@@ -1097,8 +1097,8 @@ _ZNSt10unique_ptrIN4bssl11SSLKeyShareENS0_8internal7DeleterEED2Ev.exit.i: ; pred
 _ZN4bssl8internal7DeleterclINS_11SSLKeyShareEEEvPT_.exit.i.1.i: ; preds = %_ZNSt10unique_ptrIN4bssl11SSLKeyShareENS0_8internal7DeleterEED2Ev.exit.i
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !9
   %i.f = load ptr, ptr %i.e, align 8
-  tail call void %i.f(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.d) #17, !inline_history !100
-  tail call void @OPENSSL_free(ptr noundef nonnull %i.d) #17, !inline_history !101
+  tail call void %i.f(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.d) #17, !inline_history !101
+  tail call void @OPENSSL_free(ptr noundef nonnull %i.d) #17, !inline_history !102
   br label %_ZN4bssl12_GLOBAL__N_114HybridKeyShareD2Ev.exit
 
 _ZN4bssl12_GLOBAL__N_114HybridKeyShareD2Ev.exit:  ; preds = %_ZNSt10unique_ptrIN4bssl11SSLKeyShareENS0_8internal7DeleterEED2Ev.exit.i, %_ZN4bssl8internal7DeleterclINS_11SSLKeyShareEEEvPT_.exit.i.1.i
@@ -1295,7 +1295,7 @@ bb.r:                                             ; preds = %bb.z, %bb.q
 
 _ZNK4bssl4SpanIKhE7subspanEmm.exit:               ; preds = %bb.q
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #17
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %7, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %7, i8 0, i64 16, i1 false), !tbaa !35
   %i.o = load ptr, ptr %i.i, align 8, !tbaa !58   ; 3 uses
   %.not62 = icmp eq ptr %i.o, null
   br i1 %.not62, label %bb.u, label %bb.s
@@ -1358,7 +1358,7 @@ bb.z:                                             ; preds = %.sink.split.i.1, %b
 
 _ZNK4bssl4SpanIKhE7subspanEmm.exit.1:             ; preds = %bb.z
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #17
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %7, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %7, i8 0, i64 16, i1 false), !tbaa !35
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !58 ; 3 uses
   %.not62.1 = icmp eq ptr %i.ae, null
@@ -1508,7 +1508,7 @@ bb.m:                                             ; preds = %bb.u, %bb.l
 
 _ZNK4bssl4SpanIKhE7subspanEmm.exit:               ; preds = %bb.l
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #17
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %6, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %6, i8 0, i64 16, i1 false), !tbaa !35
   %i.m = load ptr, ptr %i.g, align 8, !tbaa !58   ; 3 uses
   %.not57 = icmp eq ptr %i.m, null
   br i1 %.not57, label %bb.p, label %bb.n
@@ -1571,7 +1571,7 @@ bb.u:                                             ; preds = %.sink.split.i.1, %b
 
 _ZNK4bssl4SpanIKhE7subspanEmm.exit.1:             ; preds = %bb.u
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #17
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %6, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %6, i8 0, i64 16, i1 false), !tbaa !35
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !58 ; 3 uses
   %.not57.1 = icmp eq ptr %i.ac, null
@@ -1766,7 +1766,8 @@ attributes #19 = { noreturn nounwind }
 !96 = !{!95, !95, i64 0}
 !97 = distinct !{null}
 !98 = distinct !{null, null, null, null, null, null, null, null}
-!99 = distinct !{null, null, null, null}
-!100 = distinct !{ptr @_ZN4bssl12_GLOBAL__N_114HybridKeyShareD2Ev, null, null, null, null}
-!101 = !{ptr @_ZN4bssl12_GLOBAL__N_114HybridKeyShareD2Ev}
+!99 = !{!10, !10, i64 0}
+!100 = distinct !{null, null, null, null}
+!101 = distinct !{ptr @_ZN4bssl12_GLOBAL__N_114HybridKeyShareD2Ev, null, null, null, null}
+!102 = !{ptr @_ZN4bssl12_GLOBAL__N_114HybridKeyShareD2Ev}
 end_hunk_1

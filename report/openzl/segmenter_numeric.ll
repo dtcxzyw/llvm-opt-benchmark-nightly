@@ -202,8 +202,8 @@ bb.h:                                             ; preds = %bb.f
   store i64 1, ptr %i.ad, align 8, !tbaa !38
   %i.ae = getelementptr inbounds nuw i8, ptr %8, i64 32
   %i.af = getelementptr inbounds nuw i8, ptr %8, i64 48
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ae, i8 0, i64 16, i1 false)
-  store ptr %7, ptr %i.af, align 8, !tbaa !39
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ae, i8 0, i64 16, i1 false), !tbaa !39
+  store ptr %7, ptr %i.af, align 8, !tbaa !40
   %i.ag = getelementptr inbounds nuw i8, ptr %8, i64 56
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.ag, i8 0, i64 48, i1 false)
   %i.ah = call i32 @ZL_Compressor_registerParameterizedGraph(ptr noundef %0, ptr noundef nonnull %8) #7 ; 2 uses
@@ -329,5 +329,6 @@ attributes #8 = { nounwind willreturn memory(none) }
 !36 = !{!35, !14, i64 0}
 !37 = !{!35, !11, i64 16}
 !38 = !{!35, !18, i64 24}
-!39 = !{!35, !11, i64 48}
+!39 = !{!7, !7, i64 0}
+!40 = !{!35, !11, i64 48}
 end_hunk_0

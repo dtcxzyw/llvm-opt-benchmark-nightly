@@ -20,7 +20,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
 define dso_local void @genCases_i64_a_init() local_unnamed_addr #0 {
 bb.a:
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(9) @sequenceA, i8 0, i64 9, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(9) @sequenceA, i8 0, i64 9, i1 false), !tbaa !17
   store i32 0, ptr @subcase, align 4, !tbaa !12
   %i.a = load i32, ptr @genCases_level, align 4, !tbaa !12
   %i.b = icmp eq i32 %i.a, 1
@@ -77,7 +77,7 @@ bb.d:                                             ; preds = %bb.b
   br label %bb.o
 
 bb.e:                                             ; preds = %bb.b
-  %i.aa = load i32, ptr @sequenceA, align 4, !tbaa !18 ; 3 uses
+  %i.aa = load i32, ptr @sequenceA, align 4, !tbaa !19 ; 3 uses
   %i.ab = sext i32 %i.aa to i64
   %i.ac = getelementptr inbounds [8 x i8], ptr @i64P1, i64 %i.ab
   %i.ad = load i64, ptr %i.ac, align 8, !tbaa !14
@@ -86,17 +86,17 @@ bb.e:                                             ; preds = %bb.b
 
 .i64NextP1.exit_crit_edge:                        ; preds = %bb.e
   %i.af = add nsw i32 %i.aa, 1
-  %.pre = load i8, ptr getelementptr inbounds nuw (i8, ptr @sequenceA, i64 8), align 4, !tbaa !19, !range !20
+  %.pre = load i8, ptr getelementptr inbounds nuw (i8, ptr @sequenceA, i64 8), align 4, !tbaa !20, !range !21
   br label %i64NextP1.exit
 
 bb.f:                                             ; preds = %bb.e
-  store i8 1, ptr getelementptr inbounds nuw (i8, ptr @sequenceA, i64 8), align 4, !tbaa !19
+  store i8 1, ptr getelementptr inbounds nuw (i8, ptr @sequenceA, i64 8), align 4, !tbaa !20
   br label %i64NextP1.exit
 
 i64NextP1.exit:                                   ; preds = %.i64NextP1.exit_crit_edge, %bb.f
   %i.ag = phi i8 [ 1, %bb.f ], [ %.pre, %.i64NextP1.exit_crit_edge ]
   %.0.i = phi i32 [ 0, %bb.f ], [ %i.af, %.i64NextP1.exit_crit_edge ]
-  store i32 %.0.i, ptr @sequenceA, align 4, !tbaa !18
+  store i32 %.0.i, ptr @sequenceA, align 4, !tbaa !19
   store i64 %i.ad, ptr @genCases_i64_a, align 8, !tbaa !14
   store i8 %i.ag, ptr @genCases_done, align 1, !tbaa !16
   store i32 -1, ptr @subcase, align 4, !tbaa !12
@@ -146,8 +146,8 @@ bb.j:                                             ; preds = %bb.g
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.g
-  %i.be = load i32, ptr getelementptr inbounds nuw (i8, ptr @sequenceA, i64 4), align 4, !tbaa !21 ; 3 uses
-  %i.bf = load i32, ptr @sequenceA, align 4, !tbaa !18 ; 3 uses
+  %i.be = load i32, ptr getelementptr inbounds nuw (i8, ptr @sequenceA, i64 4), align 4, !tbaa !22 ; 3 uses
+  %i.bf = load i32, ptr @sequenceA, align 4, !tbaa !19 ; 3 uses
   %i.bg = sext i32 %i.bf to i64
   %i.bh = getelementptr inbounds [8 x i8], ptr @i64P1, i64 %i.bg
   %i.bi = load i64, ptr %i.bh, align 8, !tbaa !14
@@ -164,20 +164,20 @@ bb.l:                                             ; preds = %bb.k
   br i1 %i.bp, label %bb.m, label %bb.n
 
 bb.m:                                             ; preds = %bb.l
-  store i8 1, ptr getelementptr inbounds nuw (i8, ptr @sequenceA, i64 8), align 4, !tbaa !19
+  store i8 1, ptr getelementptr inbounds nuw (i8, ptr @sequenceA, i64 8), align 4, !tbaa !20
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.m, %bb.l
   %.013.i = phi i32 [ 0, %bb.m ], [ %i.bo, %bb.l ] ; 2 uses
-  store i32 %.013.i, ptr @sequenceA, align 4, !tbaa !18
+  store i32 %.013.i, ptr @sequenceA, align 4, !tbaa !19
   br label %i64NextP2.exit
 
 i64NextP2.exit:                                   ; preds = %bb.k, %bb.n
   %.0.i1 = phi i32 [ %.013.i, %bb.n ], [ %i.bm, %bb.k ]
   %i.bq = add i64 %i.bl, %i.bi
-  store i32 %.0.i1, ptr getelementptr inbounds nuw (i8, ptr @sequenceA, i64 4), align 4, !tbaa !21
+  store i32 %.0.i1, ptr getelementptr inbounds nuw (i8, ptr @sequenceA, i64 4), align 4, !tbaa !22
   store i64 %i.bq, ptr @genCases_i64_a, align 8, !tbaa !14
-  %i.br = load i8, ptr getelementptr inbounds nuw (i8, ptr @sequenceA, i64 8), align 4, !tbaa !19, !range !20, !noundef !22
+  %i.br = load i8, ptr getelementptr inbounds nuw (i8, ptr @sequenceA, i64 8), align 4, !tbaa !20, !range !21, !noundef !23
   store i8 %i.br, ptr @genCases_done, align 1, !tbaa !16
   br label %bb.o
 
@@ -222,10 +222,11 @@ attributes #4 = { nounwind }
 !14 = !{!13, !13, i64 0}
 !15 = !{!"_Bool", !8, i64 0}
 !16 = !{!15, !15, i64 0}
-!17 = !{!"sequence", !9, i64 0, !9, i64 4, !15, i64 8}
-!18 = !{!17, !9, i64 0}
-!19 = !{!17, !15, i64 8}
-!20 = !{i8 0, i8 2}
-!21 = !{!17, !9, i64 4}
-!22 = !{}
+!17 = !{!8, !8, i64 0}
+!18 = !{!"sequence", !9, i64 0, !9, i64 4, !15, i64 8}
+!19 = !{!18, !9, i64 0}
+!20 = !{!18, !15, i64 8}
+!21 = !{i8 0, i8 2}
+!22 = !{!18, !9, i64 4}
+!23 = !{}
 end_hunk_0

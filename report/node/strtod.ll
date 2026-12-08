@@ -55,19 +55,22 @@ _ZNK2v84base6VectorIKcE6lengthEv.exit.us.i:       ; preds = %.lr.ph.i
 
 _ZNK2v84base6VectorIKcE6lengthEv.exit.i.preheader: ; preds = %_ZNK2v84base6VectorIKcE6lengthEv.exit.us.i, %.split.us.i, %_ZNK2v84base6VectorIKcE6lengthEv.exit.lr.ph.i
   %.sroa.010.1.i = phi ptr [ %i.f, %.split.us.i ], [ %0, %_ZNK2v84base6VectorIKcE6lengthEv.exit.lr.ph.i ], [ %0, %_ZNK2v84base6VectorIKcE6lengthEv.exit.us.i ] ; 8 uses
-  %.sroa.3.1.i = phi i64 [ %i.g, %.split.us.i ], [ 0, %_ZNK2v84base6VectorIKcE6lengthEv.exit.lr.ph.i ], [ 0, %_ZNK2v84base6VectorIKcE6lengthEv.exit.us.i ] ; 3 uses
-  %6 = trunc nuw i64 %.sroa.3.1.i to i32          ; 2 uses
-  %i.h = icmp sgt i32 %6, 0
-  br i1 %i.h, label %.lr.ph.a, label %_ZNK2v84base6VectorIKcE6lengthEv.exit24.thread
+  %.sroa.3.1.i = phi i64 [ %i.g, %.split.us.i ], [ 0, %_ZNK2v84base6VectorIKcE6lengthEv.exit.lr.ph.i ], [ 0, %_ZNK2v84base6VectorIKcE6lengthEv.exit.us.i ] ; 4 uses
+  %i.h = icmp sgt i64 %.sroa.3.1.i, 0
+  br i1 %i.h, label %.lr.ph, label %_ZNK2v84base6VectorIKcE6lengthEv.exit24.thread
+
+.lr.ph:                                           ; preds = %_ZNK2v84base6VectorIKcE6lengthEv.exit.i.preheader
+  %6 = trunc nuw nsw i64 %.sroa.3.1.i to i32
+  br label %.lr.ph.a
 
 _ZNK2v84base6VectorIKcE6lengthEv.exit.i:          ; preds = %.lr.ph.a
   %i.i = trunc nuw i64 %i.l to i32                ; 2 uses
   %i.j = icmp sgt i32 %i.i, 0
   br i1 %i.j, label %.lr.ph.a, label %_ZNK2v84base6VectorIKcE6lengthEv.exit24.thread, !llvm.loop !9
 
-.lr.ph.a:                                         ; preds = %_ZNK2v84base6VectorIKcE6lengthEv.exit.i.preheader, %_ZNK2v84base6VectorIKcE6lengthEv.exit.i
-  %i.k = phi i32 [ %i.i, %_ZNK2v84base6VectorIKcE6lengthEv.exit.i ], [ %6, %_ZNK2v84base6VectorIKcE6lengthEv.exit.i.preheader ] ; 4 uses
-  %indvars.iv.i19152 = phi i64 [ %i.l, %_ZNK2v84base6VectorIKcE6lengthEv.exit.i ], [ %.sroa.3.1.i, %_ZNK2v84base6VectorIKcE6lengthEv.exit.i.preheader ] ; 10 uses
+.lr.ph.a:                                         ; preds = %.lr.ph, %_ZNK2v84base6VectorIKcE6lengthEv.exit.i
+  %i.k = phi i32 [ %6, %.lr.ph ], [ %i.i, %_ZNK2v84base6VectorIKcE6lengthEv.exit.i ] ; 4 uses
+  %indvars.iv.i19152 = phi i64 [ %.sroa.3.1.i, %.lr.ph ], [ %i.l, %_ZNK2v84base6VectorIKcE6lengthEv.exit.i ] ; 10 uses
   %i.l = add nsw i64 %indvars.iv.i19152, -1       ; 3 uses
   %i.m = getelementptr inbounds nuw i8, ptr %.sroa.010.1.i, i64 %i.l
   %i.n = load i8, ptr %i.m, align 1

@@ -202,25 +202,26 @@ bb.b:                                             ; preds = %bb.a
   %i.i = trunc nuw i8 %i.h to i1                  ; 2 uses
   %not. = xor i1 %i.i, true
   %. = zext i1 %not. to i64                       ; 3 uses
-  br i1 %i.i, label %_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE15append_elementsCshIHN1uIN4L_3dot.exit22, label %_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE7reserveCshIHN1uIN4L_3dot.exit.thread.i20, !prof !290
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !290)
+  br i1 %i.i, label %_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE15append_elementsCshIHN1uIN4L_3dot.exit22, label %_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE7reserveCshIHN1uIN4L_3dot.exit.thread.i20, !prof !291
 
 _RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE7reserveCshIHN1uIN4L_3dot.exit.thread.i20: ; preds = %bb.b
   invoke fastcc void @_RINvNvMs2_NtCsbSS6DM8SDEO_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECshIHN1uIN4L_3dot(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.a, i64 noundef 0, i64 noundef %.)
           to label %.noexc21 unwind label %bb.e
 
 .noexc21:                                         ; preds = %_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE7reserveCshIHN1uIN4L_3dot.exit.thread.i20
-  %i.j = load i64, ptr %.sroa.5.0..sroa_idx, align 8, !alias.scope !291, !noundef !5 ; 3 uses
+  %i.j = load i64, ptr %.sroa.5.0..sroa_idx, align 8, !alias.scope !290, !noundef !5 ; 3 uses
   %i.k = icmp sgt i64 %i.j, -1
   tail call void @llvm.assume(i1 %i.k)
-  %i.l = load ptr, ptr %.sroa.412.0..sroa_idx, align 8, !alias.scope !291, !nonnull !5, !noundef !5
+  %i.l = load ptr, ptr %.sroa.412.0..sroa_idx, align 8, !alias.scope !290, !nonnull !5, !noundef !5
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 %i.j
-  tail call void @llvm.memset.p0.i64(ptr nonnull align 1 %i.m, i8 111, i64 %., i1 false)
+  tail call void @llvm.memset.p0.i64(ptr nonnull align 1 %i.m, i8 111, i64 %., i1 false), !noalias !290
   br label %_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE15append_elementsCshIHN1uIN4L_3dot.exit22
 
 _RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE15append_elementsCshIHN1uIN4L_3dot.exit22: ; preds = %bb.b, %.noexc21
   %i.n = phi i64 [ %i.j, %.noexc21 ], [ 0, %bb.b ]
   %i.o = add nuw i64 %i.n, %.                     ; 2 uses
-  store i64 %i.o, ptr %.sroa.5.0..sroa_idx, align 8, !alias.scope !291
+  store i64 %i.o, ptr %.sroa.5.0..sroa_idx, align 8, !alias.scope !290
   br label %bb.f
 
 bb.c:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.a
@@ -231,7 +232,8 @@ bb.c:                                             ; preds = %bb.a, %bb.a, %bb.a,
   %i.p = trunc nuw i8 %.sroa.0.0 to i1            ; 2 uses
   %not.75 = xor i1 %i.p, true
   %.16 = zext i1 %not.75 to i64                   ; 3 uses
-  br i1 %i.p, label %_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE7reserveCshIHN1uIN4L_3dot.exit.i23, label %_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE7reserveCshIHN1uIN4L_3dot.exit.thread.i24, !prof !290
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !293)
+  br i1 %i.p, label %_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE7reserveCshIHN1uIN4L_3dot.exit.i23, label %_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE7reserveCshIHN1uIN4L_3dot.exit.thread.i24, !prof !291
 
 _RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE7reserveCshIHN1uIN4L_3dot.exit.thread.i24: ; preds = %bb.c
   invoke fastcc void @_RINvNvMs2_NtCsbSS6DM8SDEO_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECshIHN1uIN4L_3dot(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.a, i64 noundef 0, i64 noundef %.16)
@@ -243,7 +245,7 @@ _RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE7reserveCshIHN1uIN4L_3dot.exit.thre
   tail call void @llvm.assume(i1 %i.r)
   %i.s = load ptr, ptr %.sroa.412.0..sroa_idx, align 8, !alias.scope !293, !nonnull !5, !noundef !5 ; 2 uses
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 %i.q
-  tail call void @llvm.memset.p0.i64(ptr nonnull align 1 %i.t, i8 111, i64 %.16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr nonnull align 1 %i.t, i8 111, i64 %.16, i1 false), !noalias !293
   br label %_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE7reserveCshIHN1uIN4L_3dot.exit.i23
 
 bb.d:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a
@@ -646,8 +648,8 @@ begin_hunk_1_@llvm.umax.i64
 !287 = !{i8 0, i8 11}
 !288 = !{!235}
 !289 = !{i8 0, i8 2}
-!290 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!291 = !{!237}
+!290 = !{!237}
+!291 = !{!"branch_weights", !"expected", i32 2000, i32 1}
 !292 = !{i8 0, i8 3}
 !293 = !{!239}
 !294 = !{!241}

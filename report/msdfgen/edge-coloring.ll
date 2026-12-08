@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %_ZNSt11_Deque_baseI
   %i.ab = load i64, ptr %i.d, align 8, !tbaa !50
   %i.ac = shl i64 %i.ab, 3
   tail call void @_ZdlPvm(ptr noundef %i.aa, i64 noundef %i.ac) #16
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !112
   invoke void @__cxa_rethrow() #17
           to label %bb.h unwind label %bb.e
 
@@ -393,7 +393,7 @@ bb.c:                                             ; preds = %bb.b
   %i.w = ptrtoint ptr %i.v to i64
   %i.x = sub i64 %i.w, %i.f                       ; 3 uses
   %i.y = icmp sgt i64 %i.x, 8
-  br i1 %i.y, label %bb.d, label %bb.e, !prof !112
+  br i1 %i.y, label %bb.d, label %bb.e, !prof !113
 
 bb.d:                                             ; preds = %bb.c
   tail call void @llvm.memmove.p0.p0.i64(ptr align 8 %i.t, ptr nonnull align 8 %i.d, i64 %i.x, i1 false)
@@ -414,7 +414,7 @@ bb.g:                                             ; preds = %bb.b
   %i.ad = sub i64 %i.ac, %i.f                     ; 3 uses
   %i.ae = ashr exact i64 %i.ad, 3                 ; 2 uses
   %i.af = icmp sgt i64 %i.ae, 1
-  br i1 %i.af, label %bb.h, label %bb.i, !prof !112
+  br i1 %i.af, label %bb.h, label %bb.i, !prof !113
 
 bb.h:                                             ; preds = %bb.g
   %i.ag = sub nsw i64 0, %i.ae
@@ -437,7 +437,7 @@ bb.k:                                             ; preds = %bb.a
   %i.al = add i64 %i.l, 2
   %i.am = add i64 %i.al, %.sroa.speculated        ; 5 uses
   %i.an = icmp ugt i64 %i.am, 1152921504606846975
-  br i1 %i.an, label %bb.l, label %_ZNSt11_Deque_baseIiSaIiEE15_M_allocate_mapEm.exit, !prof !113
+  br i1 %i.an, label %bb.l, label %_ZNSt11_Deque_baseIiSaIiEE15_M_allocate_mapEm.exit, !prof !114
 
 bb.l:                                             ; preds = %bb.k
   %i.ao = icmp ugt i64 %i.am, 2305843009213693951
@@ -466,7 +466,7 @@ _ZNSt11_Deque_baseIiSaIiEE15_M_allocate_mapEm.exit: ; preds = %bb.k
   %i.ba = ptrtoint ptr %i.aw to i64
   %i.bb = sub i64 %i.az, %i.ba                    ; 3 uses
   %i.bc = icmp sgt i64 %i.bb, 8
-  br i1 %i.bc, label %bb.m, label %bb.n, !prof !112
+  br i1 %i.bc, label %bb.m, label %bb.n, !prof !113
 
 bb.m:                                             ; preds = %_ZNSt11_Deque_baseIiSaIiEE15_M_allocate_mapEm.exit
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %i.av, ptr align 8 %i.aw, i64 %i.bb, i1 false)
@@ -561,7 +561,7 @@ _ZSt10_ConstructIN7msdfgen10EdgeHolderEJRKS1_EEvPT_DpOT0_.exit.i.i.i.i.i: ; pred
   %i.r = getelementptr inbounds nuw i8, ptr %.01215.i.i.i.i.i, i64 8 ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %.016.i.i.i.i.i, i64 8 ; 2 uses
   %.not.i.i.i.i.i = icmp eq ptr %i.r, %1
-  br i1 %.not.i.i.i.i.i, label %_ZSt34__uninitialized_move_if_noexcept_aIPN7msdfgen10EdgeHolderES2_SaIS1_EET0_T_S5_S4_RT1_.exit, label %.lr.ph.i.i.i.i.i, !llvm.loop !114
+  br i1 %.not.i.i.i.i.i, label %_ZSt34__uninitialized_move_if_noexcept_aIPN7msdfgen10EdgeHolderES2_SaIS1_EET0_T_S5_S4_RT1_.exit, label %.lr.ph.i.i.i.i.i, !llvm.loop !115
 
 bb.c:                                             ; preds = %.lr.ph.i.i.i.i.i
   %i.t = landingpad { ptr, i32 }
@@ -615,7 +615,7 @@ _ZSt10_ConstructIN7msdfgen10EdgeHolderEJRKS1_EEvPT_DpOT0_.exit.i.i.i.i.i37: ; pr
   %i.aa = getelementptr inbounds nuw i8, ptr %.01215.i.i.i.i.i31, i64 8 ; 2 uses
   %.016.i.i.i.i.i30.add = add nuw nsw i64 %.016.i.i.i.i.i30.idx, 8 ; 2 uses
   %.not.i.i.i.i.i38 = icmp eq ptr %i.aa, %i.b
-  br i1 %.not.i.i.i.i.i38, label %_ZSt34__uninitialized_move_if_noexcept_aIPN7msdfgen10EdgeHolderES2_SaIS1_EET0_T_S5_S4_RT1_.exit43.loopexit, label %.lr.ph.i.i.i.i.i29, !llvm.loop !114
+  br i1 %.not.i.i.i.i.i38, label %_ZSt34__uninitialized_move_if_noexcept_aIPN7msdfgen10EdgeHolderES2_SaIS1_EET0_T_S5_S4_RT1_.exit43.loopexit, label %.lr.ph.i.i.i.i.i29, !llvm.loop !115
 
 bb.g:                                             ; preds = %.lr.ph.i.i.i.i.i29
   %i.ab = landingpad { ptr, i32 }
@@ -900,7 +900,8 @@ attributes #19 = { noreturn nounwind }
 !109 = distinct !{!109, !20}
 !110 = !{!42, !35, i64 64}
 !111 = distinct !{!111, !20}
-!112 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!113 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!114 = distinct !{!114, !20}
+!112 = !{!6, !6, i64 0}
+!113 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!114 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!115 = distinct !{!115, !20}
 end_hunk_0

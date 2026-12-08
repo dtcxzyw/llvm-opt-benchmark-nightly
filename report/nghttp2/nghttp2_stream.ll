@@ -29,11 +29,11 @@ bb.a:
   store i64 -1, ptr %.sroa.4.0..sroa_idx, align 8, !tbaa !19
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 56
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.5.0..sroa_idx, i8 0, i64 32, i1 false)
-  store ptr %6, ptr %.sroa.9.0..sroa_idx, align 8, !tbaa !20
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.5.0..sroa_idx, i8 0, i64 32, i1 false), !tbaa !20
+  store ptr %6, ptr %.sroa.9.0..sroa_idx, align 8, !tbaa !21
   %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 64
   %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 80
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.10.0..sroa_idx, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.10.0..sroa_idx, i8 0, i64 16, i1 false), !tbaa !20
   store i32 %1, ptr %.sroa.12.0..sroa_idx, align 8, !tbaa !8
   %.sroa.13.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 84
   store i32 %4, ptr %.sroa.13.0..sroa_idx, align 4, !tbaa !8
@@ -52,13 +52,13 @@ bb.a:
   %.sroa.20.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 112
   store i32 0, ptr %.sroa.20.0..sroa_idx, align 8, !tbaa !8
   %.sroa.21.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 116
-  store i8 %2, ptr %.sroa.21.0..sroa_idx, align 4, !tbaa !21
+  store i8 %2, ptr %.sroa.21.0..sroa_idx, align 4, !tbaa !20
   %.sroa.22.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 117
-  store <4 x i8> <i8 0, i8 0, i8 0, i8 3>, ptr %.sroa.22.0..sroa_idx, align 1, !tbaa !21
+  store <4 x i8> <i8 0, i8 0, i8 0, i8 3>, ptr %.sroa.22.0..sroa_idx, align 1, !tbaa !20
   %.sroa.26.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 121
-  store i8 3, ptr %.sroa.26.0..sroa_idx, align 1, !tbaa !21
+  store i8 3, ptr %.sroa.26.0..sroa_idx, align 1, !tbaa !20
   %.sroa.27.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 122
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.27.0..sroa_idx, i8 0, i64 6, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.27.0..sroa_idx, i8 0, i64 6, i1 false), !tbaa.struct !22
   ret void
 }
 
@@ -359,7 +359,7 @@ bb.a:
 define i32 @nghttp2_stream_get_stream_id(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #6 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 80
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !22
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !23
   ret i32 %i.b
 }
 
@@ -396,7 +396,8 @@ attributes #7 = { noreturn nounwind }
 !17 = !{!14, !13, i64 64}
 !18 = !{!14, !5, i64 0}
 !19 = !{!9, !9, i64 0}
-!20 = !{!10, !10, i64 0}
-!21 = !{!4, !4, i64 0}
-!22 = !{!14, !5, i64 80}
+!20 = !{!4, !4, i64 0}
+!21 = !{!10, !10, i64 0}
+!22 = !{}
+!23 = !{!14, !5, i64 80}
 end_hunk_0

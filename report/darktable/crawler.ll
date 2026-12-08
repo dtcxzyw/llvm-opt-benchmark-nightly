@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.b, %bb.d
   call void @g_free(ptr noundef %i.ea) #13
   %i.eb = load ptr, ptr %i.du, align 8, !tbaa !71
   call void @g_free(ptr noundef %i.eb) #13
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ds, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ds, i8 0, i64 16, i1 false), !tbaa !100
   call void @g_free(ptr noundef %i.dq) #13
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #13
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #13
@@ -581,7 +581,7 @@ bb.a:
   %i.i = tail call i32 @dt_mipmap_cache_get_min_mip_from_pref(ptr noundef %i.h) #13 ; 5 uses
   %i.j = tail call i32 @dt_conf_get_bool(ptr noundef nonnull @.str.37) #13
   %i.k = tail call i32 @dt_conf_get_bool(ptr noundef nonnull @.str.38) #13
-  store i32 3, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 3592), align 8, !tbaa !100
+  store i32 3, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 3592), align 8, !tbaa !101
   %.not = icmp eq i32 %i.j, 0
   %i.l = add i32 %i.i, -10
   %i.m = icmp ult i32 %i.l, -9
@@ -591,7 +591,7 @@ bb.a:
 .preheader42.preheader:                           ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #13
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(4096) %i.e, i8 0, i64 4096, i1 false)
-  %i.n = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 112), align 8, !tbaa !101
+  %i.n = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 112), align 8, !tbaa !102
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 664
   %i.p = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.e, i64 noundef 4096, ptr noundef nonnull @.str.40, ptr noundef nonnull %i.o, i32 noundef 1) #13 ; 0 uses
   %i.q = call i32 @g_mkdir_with_parents(ptr noundef nonnull %i.e, i32 noundef 488) #13
@@ -622,7 +622,7 @@ bb.e:                                             ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #13
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(4096) %i.e, i8 0, i64 4096, i1 false)
-  %i.v = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 112), align 8, !tbaa !101
+  %i.v = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 112), align 8, !tbaa !102
   %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 664
   %i.x = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.e, i64 noundef 4096, ptr noundef nonnull @.str.40, ptr noundef nonnull %i.w, i32 noundef 2) #13 ; 0 uses
   %i.y = call i32 @g_mkdir_with_parents(ptr noundef nonnull %i.e, i32 noundef 488) #13
@@ -633,7 +633,7 @@ bb.e:                                             ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #13
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(4096) %i.e, i8 0, i64 4096, i1 false)
-  %i.z = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 112), align 8, !tbaa !101
+  %i.z = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 112), align 8, !tbaa !102
   %i.aa = getelementptr inbounds nuw i8, ptr %i.z, i64 664
   %i.ab = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.e, i64 noundef 4096, ptr noundef nonnull @.str.40, ptr noundef nonnull %i.aa, i32 noundef 3) #13 ; 0 uses
   %i.ac = call i32 @g_mkdir_with_parents(ptr noundef nonnull %i.e, i32 noundef 488) #13
@@ -644,7 +644,7 @@ bb.e:                                             ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #13
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(4096) %i.e, i8 0, i64 4096, i1 false)
-  %i.ad = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 112), align 8, !tbaa !101
+  %i.ad = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 112), align 8, !tbaa !102
   %i.ae = getelementptr inbounds nuw i8, ptr %i.ad, i64 664
   %i.af = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.e, i64 noundef 4096, ptr noundef nonnull @.str.40, ptr noundef nonnull %i.ae, i32 noundef 4) #13 ; 0 uses
   %i.ag = call i32 @g_mkdir_with_parents(ptr noundef nonnull %i.e, i32 noundef 488) #13
@@ -655,7 +655,7 @@ bb.e:                                             ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #13
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(4096) %i.e, i8 0, i64 4096, i1 false)
-  %i.ah = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 112), align 8, !tbaa !101
+  %i.ah = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 112), align 8, !tbaa !102
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ah, i64 664
   %i.aj = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.e, i64 noundef 4096, ptr noundef nonnull @.str.40, ptr noundef nonnull %i.ai, i32 noundef 5) #13 ; 0 uses
   %i.ak = call i32 @g_mkdir_with_parents(ptr noundef nonnull %i.e, i32 noundef 488) #13
@@ -666,7 +666,7 @@ bb.e:                                             ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #13
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(4096) %i.e, i8 0, i64 4096, i1 false)
-  %i.al = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 112), align 8, !tbaa !101
+  %i.al = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 112), align 8, !tbaa !102
   %i.am = getelementptr inbounds nuw i8, ptr %i.al, i64 664
   %i.an = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.e, i64 noundef 4096, ptr noundef nonnull @.str.40, ptr noundef nonnull %i.am, i32 noundef 6) #13 ; 0 uses
   %i.ao = call i32 @g_mkdir_with_parents(ptr noundef nonnull %i.e, i32 noundef 488) #13
@@ -677,7 +677,7 @@ bb.e:                                             ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #13
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(4096) %i.e, i8 0, i64 4096, i1 false)
-  %i.ap = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 112), align 8, !tbaa !101
+  %i.ap = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 112), align 8, !tbaa !102
   %i.aq = getelementptr inbounds nuw i8, ptr %i.ap, i64 664
   %i.ar = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.e, i64 noundef 4096, ptr noundef nonnull @.str.40, ptr noundef nonnull %i.aq, i32 noundef 7) #13 ; 0 uses
   %i.as = call i32 @g_mkdir_with_parents(ptr noundef nonnull %i.e, i32 noundef 488) #13
@@ -688,7 +688,7 @@ bb.e:                                             ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #13
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(4096) %i.e, i8 0, i64 4096, i1 false)
-  %i.at = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 112), align 8, !tbaa !101
+  %i.at = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 112), align 8, !tbaa !102
   %i.au = getelementptr inbounds nuw i8, ptr %i.at, i64 664
   %i.av = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.e, i64 noundef 4096, ptr noundef nonnull @.str.40, ptr noundef nonnull %i.au, i32 noundef 8) #13 ; 0 uses
   %i.aw = call i32 @g_mkdir_with_parents(ptr noundef nonnull %i.e, i32 noundef 488) #13
@@ -699,7 +699,7 @@ bb.e:                                             ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #13
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(4096) %i.e, i8 0, i64 4096, i1 false)
-  %i.ax = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 112), align 8, !tbaa !101
+  %i.ax = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 112), align 8, !tbaa !102
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ax, i64 664
   %i.az = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.e, i64 noundef 4096, ptr noundef nonnull @.str.40, ptr noundef nonnull %i.ay, i32 noundef 9) #13 ; 0 uses
   %i.ba = call i32 @g_mkdir_with_parents(ptr noundef nonnull %i.e, i32 noundef 488) #13
@@ -722,7 +722,7 @@ bb.g:                                             ; preds = %.critedge36
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %.critedge36
-  store i32 2, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 3592), align 8, !tbaa !100
+  store i32 2, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 3592), align 8, !tbaa !101
   %.not29 = icmp eq i32 %i.k, 0
   br i1 %.not29, label %bb.o, label %bb.i
 
@@ -829,7 +829,7 @@ _lighttable_silent.exit:                          ; preds = %bb.q
   %i.ct = fmul reassoc nnan nsz arcp contract afn double %i.cs, f0x3EB0C6F7A0B5ED8D
   %i.cu = fadd reassoc nsz arcp contract afn double %i.ct, %i.cq
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #13
-  %i.cv = load double, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 3576), align 8, !tbaa !102
+  %i.cv = load double, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 3576), align 8, !tbaa !103
   %i.cw = fcmp reassoc nsz arcp contract afn ule double %i.cu, %i.cv
   br i1 %i.cw, label %_lighttable_silent.exit.thread, label %bb.r
 
@@ -905,7 +905,7 @@ _still_thumbing.exit.i:                           ; preds = %.lr.ph.i
   %i.ed = fmul reassoc nnan nsz arcp contract afn double %i.ec, f0x3EB0C6F7A0B5ED8D
   %i.ee = fadd reassoc nsz arcp contract afn double %i.ed, %i.ea
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #13
-  %i.ef = load double, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 3576), align 8, !tbaa !102
+  %i.ef = load double, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 3576), align 8, !tbaa !103
   %i.eg = fcmp reassoc nsz arcp contract afn ule double %i.ee, %i.ef
   br i1 %i.eg, label %.critedge.i, label %bb.y
 
@@ -1069,7 +1069,7 @@ bb.ao:                                            ; preds = %.critedge.i
   br i1 %.not22.i, label %_update_all_thumbs.exit, label %bb.ap
 
 bb.ap:                                            ; preds = %bb.ao
-  %i.gs = load i32, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 3592), align 8, !tbaa !103
+  %i.gs = load i32, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 3592), align 8, !tbaa !104
   %i.gt = icmp eq i32 %i.gs, 2
   br i1 %i.gt, label %bb.aq, label %_still_thumbing.exit26.thread.i
 
@@ -1089,7 +1089,7 @@ _still_thumbing.exit26.i:                         ; preds = %bb.aq
   %i.hc = fmul reassoc nnan nsz arcp contract afn double %i.hb, f0x3EB0C6F7A0B5ED8D
   %i.hd = fadd reassoc nsz arcp contract afn double %i.hc, %i.gz
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #13
-  %i.he = load double, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 3576), align 8, !tbaa !102
+  %i.he = load double, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 3576), align 8, !tbaa !103
   %i.hf = fcmp reassoc nsz arcp contract afn ule double %i.hd, %i.he
   %cond.fr.i = freeze i1 %i.hf
   br i1 %cond.fr.i, label %_still_thumbing.exit26.thread.i, label %bb.ar
@@ -1126,7 +1126,7 @@ bb.as:                                            ; preds = %._crit_edge
   br label %bb.at
 
 bb.at:                                            ; preds = %bb.as, %._crit_edge
-  store i32 3, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 3592), align 8, !tbaa !100
+  store i32 3, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 3592), align 8, !tbaa !101
   br label %bb.au
 
 bb.au:                                            ; preds = %bb.f, %bb.b, %bb.c, %bb.at
@@ -1529,8 +1529,9 @@ attributes #17 = { nounwind allocsize(0,1) }
 !97 = !{!96, !46, i64 1432}
 !98 = !{!96, !92, i64 0}
 !99 = !{!12, !12, i64 0}
-!100 = !{!52, !8, i64 16}
-!101 = !{!56, !22, i64 112}
-!102 = !{!56, !46, i64 3576}
-!103 = !{!56, !8, i64 3592}
+!100 = !{!38, !38, i64 0}
+!101 = !{!52, !8, i64 16}
+!102 = !{!56, !22, i64 112}
+!103 = !{!56, !46, i64 3576}
+!104 = !{!56, !8, i64 3592}
 end_hunk_1

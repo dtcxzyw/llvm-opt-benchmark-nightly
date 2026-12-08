@@ -133,7 +133,7 @@ bb.e:                                             ; preds = %bb.d
   %i.bi = add nsw i64 %i.bh, %i.bg
   %i.bj = add nsw i64 %i.bi, %i.r
   %i.bk = add nsw i64 %i.bj, %i.be
-  store i64 %i.bk, ptr %1, align 8, !tbaa !9
+  store i64 %i.bk, ptr %1, align 8, !tbaa !11
   br label %posix_time_from_utc.exit
 
 posix_time_from_utc.exit:                         ; preds = %bb.a, %bb.b, %.split47.i, %.split46.i, %.split.i, %is_valid_date.exit.i, %bb.d, %bb.e
@@ -217,19 +217,19 @@ bb.d:                                             ; preds = %bb.c
   %spec.select = add nsw i32 %i.aj, %i.q
   %i.ak = add nsw i32 %spec.select, %i.z
   %i.al = add nsw i32 %i.x, -1
-  store i32 %i.ai, ptr %1, align 8, !tbaa !10
+  store i32 %i.ai, ptr %1, align 8, !tbaa !12
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 4
-  store i32 %i.ag, ptr %.sroa.5.0..sroa_idx, align 4, !tbaa !10
+  store i32 %i.ag, ptr %.sroa.5.0..sroa_idx, align 4, !tbaa !12
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i32 %i.ad, ptr %.sroa.6.0..sroa_idx, align 8, !tbaa !10
+  store i32 %i.ad, ptr %.sroa.6.0..sroa_idx, align 8, !tbaa !12
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 12
-  store i32 %i.ac, ptr %.sroa.7.0..sroa_idx, align 4, !tbaa !10
+  store i32 %i.ac, ptr %.sroa.7.0..sroa_idx, align 4, !tbaa !12
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i32 %i.al, ptr %.sroa.8.0..sroa_idx, align 8, !tbaa !10
+  store i32 %i.al, ptr %.sroa.8.0..sroa_idx, align 8, !tbaa !12
   %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 20
-  store i32 %i.ak, ptr %.sroa.11.0..sroa_idx, align 4, !tbaa !10
+  store i32 %i.ak, ptr %.sroa.11.0..sroa_idx, align 4, !tbaa !12
   %.sroa.16.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 24
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.16.0..sroa_idx, i8 0, i64 32, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.16.0..sroa_idx, i8 0, i64 32, i1 false), !tbaa.struct !21
   br label %utc_from_posix_time.exit.thread
 
 utc_from_posix_time.exit.thread:                  ; preds = %bb.d, %bb.c, %bb.b
@@ -255,8 +255,8 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = load i64, ptr %i.a, align 8, !tbaa !9
-  store i64 %i.c, ptr %1, align 8, !tbaa !9
+  %i.c = load i64, ptr %i.a, align 8, !tbaa !11
+  store i64 %i.c, ptr %1, align 8, !tbaa !11
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -268,7 +268,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 ; Function Attrs: nounwind uwtable
 define ptr @OPENSSL_gmtime(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef writeonly captures(address_is_null, ret: address, provenance) %1) local_unnamed_addr #1 {
 bb.a:
-  %i.a = load i64, ptr %0, align 8, !tbaa !9
+  %i.a = load i64, ptr %0, align 8, !tbaa !11
   %i.b = tail call i32 @OPENSSL_posix_to_tm(i64 noundef %i.a, ptr noundef %1)
   %.not = icmp eq i32 %i.b, 0
   %. = select i1 %.not, ptr null, ptr %1
@@ -287,7 +287,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = sext i32 %1 to i64
   %i.d = mul nsw i64 %i.c, 86400
-  %i.e = load i64, ptr %i.a, align 8, !tbaa !9
+  %i.e = load i64, ptr %i.a, align 8, !tbaa !11
   %i.f = add nsw i64 %i.e, %i.d                   ; 5 uses
   %i.g = icmp sgt i64 %i.f, 0
   %i.h = sub nuw nsw i64 9223372036854775807, %i.f
@@ -330,15 +330,15 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not8, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.e = load i64, ptr %i.a, align 8, !tbaa !9
-  %i.f = load i64, ptr %i.b, align 8, !tbaa !9
+  %i.e = load i64, ptr %i.a, align 8, !tbaa !11
+  %i.f = load i64, ptr %i.b, align 8, !tbaa !11
   %i.g = sub nsw i64 %i.e, %i.f                   ; 2 uses
   %i.h = sdiv i64 %i.g, 86400
   %i.i = srem i64 %i.g, 86400
   %i.j = trunc nsw i64 %i.i to i32
-  store i32 %i.j, ptr %1, align 4, !tbaa !10
+  store i32 %i.j, ptr %1, align 4, !tbaa !12
   %i.k = trunc i64 %i.h to i32
-  store i32 %i.k, ptr %0, align 4, !tbaa !10
+  store i32 %i.k, ptr %0, align 4, !tbaa !12
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.a, %bb.b, %bb.c
@@ -371,15 +371,17 @@ attributes #5 = { nounwind }
 !6 = !{!"__libc_errno", !5, i64 0}
 !7 = !{!6, !5, i64 0}
 !8 = !{!"long", !4, i64 0}
-!9 = !{!8, !8, i64 0}
-!10 = !{!5, !5, i64 0}
-!11 = !{!"any pointer", !4, i64 0}
-!12 = !{!"p1 omnipotent char", !11, i64 0}
-!13 = !{!"tm", !5, i64 0, !5, i64 4, !5, i64 8, !5, i64 12, !5, i64 16, !5, i64 20, !5, i64 24, !5, i64 28, !5, i64 32, !8, i64 40, !12, i64 48}
+!9 = !{!"any pointer", !4, i64 0}
+!10 = !{!"p1 omnipotent char", !9, i64 0}
+!11 = !{!8, !8, i64 0}
+!12 = !{!5, !5, i64 0}
+!13 = !{!"tm", !5, i64 0, !5, i64 4, !5, i64 8, !5, i64 12, !5, i64 16, !5, i64 20, !5, i64 24, !5, i64 28, !5, i64 32, !8, i64 40, !10, i64 48}
 !14 = !{!13, !5, i64 20}
 !15 = !{!13, !5, i64 16}
 !16 = !{!13, !5, i64 12}
 !17 = !{!13, !5, i64 8}
 !18 = !{!13, !5, i64 4}
 !19 = !{!13, !5, i64 0}
+!20 = !{!10, !10, i64 0}
+!21 = !{i64 0, i64 4, !12, i64 4, i64 4, !12, i64 8, i64 4, !12, i64 16, i64 8, !11, i64 24, i64 8, !20}
 end_hunk_0

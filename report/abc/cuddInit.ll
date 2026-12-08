@@ -178,7 +178,7 @@ bb.o:                                             ; preds = %bb.n, %._crit_edge
   %i.cs = add i64 %i.cp, %i.cr
   store i64 %i.cs, ptr %i.cq, align 8, !tbaa !44
   %i.ct = getelementptr inbounds nuw i8, ptr %i.f, i64 744
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ct, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ct, i8 0, i64 24, i1 false), !tbaa !45
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.lr.ph, %bb.j, %bb.i, %bb.h, %bb.g, %bb.d, %bb.c, %bb.o, %bb.l
@@ -239,9 +239,9 @@ bb.d:                                             ; preds = %.lr.ph, %bb.g
   %indvars.iv = phi i64 [ %i.s, %.lr.ph ], [ %indvars.iv.next, %bb.g ] ; 2 uses
   %.02936 = phi ptr [ %i.j, %.lr.ph ], [ %i.w, %bb.g ] ; 4 uses
   %indvars.iv.next = add nsw i64 %indvars.iv, -1  ; 3 uses
-  %i.t = load ptr, ptr %i.r, align 8, !tbaa !46
+  %i.t = load ptr, ptr %i.r, align 8, !tbaa !47
   %i.u = getelementptr inbounds nuw [4 x i8], ptr %i.t, i64 %indvars.iv.next
-  %i.v = load i32, ptr %i.u, align 4, !tbaa !47
+  %i.v = load i32, ptr %i.u, align 4, !tbaa !48
   %i.w = tail call ptr @cuddUniqueInterZdd(ptr noundef nonnull %0, i32 noundef %i.v, ptr noundef %.02936, ptr noundef %.02936) #6 ; 4 uses
   %.not33 = icmp eq ptr %i.w, null
   br i1 %.not33, label %bb.e, label %bb.g
@@ -276,7 +276,7 @@ bb.g:                                             ; preds = %bb.d
   %i.al = getelementptr inbounds nuw [8 x i8], ptr %i.ak, i64 %indvars.iv.next
   store ptr %i.w, ptr %i.al, align 8, !tbaa !30
   %i.am = icmp samesign ugt i64 %indvars.iv, 1
-  br i1 %i.am, label %bb.d, label %.thread, !llvm.loop !45
+  br i1 %i.am, label %bb.d, label %.thread, !llvm.loop !46
 
 .thread:                                          ; preds = %bb.g, %bb.c, %bb.e, %bb.f, %bb.b
   %.2 = phi i32 [ 0, %bb.b ], [ 0, %bb.e ], [ 0, %bb.f ], [ 1, %bb.c ], [ 1, %bb.g ]
@@ -398,7 +398,8 @@ attributes #7 = { nounwind allocsize(0) }
 !42 = !{!25, !16, i64 352}
 !43 = !{!25, !5, i64 136}
 !44 = !{!25, !10, i64 640}
-!45 = distinct !{!45, !31}
-!46 = !{!25, !18, i64 344}
-!47 = !{!5, !5, i64 0}
+!45 = !{!4, !4, i64 0}
+!46 = distinct !{!46, !31}
+!47 = !{!25, !18, i64 344}
+!48 = !{!5, !5, i64 0}
 end_hunk_0

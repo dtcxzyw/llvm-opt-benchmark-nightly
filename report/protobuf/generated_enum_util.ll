@@ -202,7 +202,7 @@ bb.ak:                                            ; preds = %_ZNSt6vectorIiSaIiE
   unreachable
 
 _ZNSt6vectorIjSaIjEE17_S_check_init_lenEmRKS0_.exit.i: ; preds = %_ZNSt6vectorIiSaIiEEaSEOS1_.exit
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false), !tbaa !44
   %.not.i.i.i.i = icmp eq i64 %i.ey, 0
   br i1 %.not.i.i.i.i, label %_ZNSt12_Vector_baseIjSaIjEEC2EmRKS0_.exit.thread.i, label %bb.al
 
@@ -212,10 +212,10 @@ bb.al:                                            ; preds = %_ZNSt6vectorIjSaIjE
           to label %.noexc79 unwind label %bb.ap  ; 6 uses
 
 .noexc79:                                         ; preds = %bb.al
-  store ptr %i.fb, ptr %0, align 8, !tbaa !45
+  store ptr %i.fb, ptr %0, align 8, !tbaa !46
   %i.fc = getelementptr inbounds nuw [4 x i8], ptr %i.fb, i64 %i.ey ; 3 uses
   %i.fd = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %i.fc, ptr %i.fd, align 8, !tbaa !46
+  store ptr %i.fc, ptr %i.fd, align 8, !tbaa !47
   store i32 0, ptr %i.fb, align 4, !tbaa !6
   %i.fe = getelementptr i8, ptr %i.fb, i64 4      ; 3 uses
   %i.ff = add nsw i64 %i.ey, -1                   ; 2 uses
@@ -233,7 +233,7 @@ _ZNSt12_Vector_baseIjSaIjEEC2EmRKS0_.exit.thread.i: ; preds = %_ZNSt6vectorIjSaI
   %i.fj = phi ptr [ %i.fb, %_ZSt6fill_nIPjmjET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i ], [ %i.fb, %.noexc79 ], [ null, %_ZNSt6vectorIjSaIjEE17_S_check_init_lenEmRKS0_.exit.i ] ; 5 uses
   %.0.i.i.i.i.i = phi ptr [ %i.fh, %_ZSt6fill_nIPjmjET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i ], [ %i.fe, %.noexc79 ], [ null, %_ZNSt6vectorIjSaIjEE17_S_check_init_lenEmRKS0_.exit.i ]
   %i.fk = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %.0.i.i.i.i.i, ptr %i.fk, align 8, !tbaa !47
+  store ptr %.0.i.i.i.i.i, ptr %i.fk, align 8, !tbaa !48
   %i.fl = getelementptr inbounds nuw i8, ptr %i.fj, i64 4
   store i32 %.0207.lcssa364, ptr %i.fj, align 4, !tbaa !6
   %.tr = trunc i64 %i.es to i32
@@ -393,7 +393,7 @@ _ZNSt6vectorIiSaIiEED2Ev.exit95:                  ; preds = %_ZNSt6vectorIiSaIiE
 declare i32 @__gxx_personality_v0(...)
 
 ; Function Attrs: mustprogress uwtable
-define linkonce_odr hidden void @_ZN6google8protobuf8internal21EytzingerLayoutSorter4SortEm(ptr noundef nonnull align 8 dereferenceable(40) %0, i64 noundef %1) local_unnamed_addr #3 comdat align 2 !guid !48 {
+define linkonce_odr hidden void @_ZN6google8protobuf8internal21EytzingerLayoutSorter4SortEm(ptr noundef nonnull align 8 dereferenceable(40) %0, i64 noundef %1) local_unnamed_addr #3 comdat align 2 !guid !49 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !24
@@ -416,7 +416,7 @@ tailrecurse:                                      ; preds = %.lr.ph, %tailrecurs
   %i.j = load ptr, ptr %0, align 8, !tbaa !23
   %i.k = getelementptr inbounds nuw [4 x i8], ptr %i.j, i64 %i.h
   %i.l = load i32, ptr %i.k, align 4, !tbaa !6
-  %i.m = load ptr, ptr %i.e, align 8, !tbaa !49
+  %i.m = load ptr, ptr %i.e, align 8, !tbaa !50
   %i.n = getelementptr inbounds nuw [4 x i8], ptr %i.m, i64 %.tr45
   store i32 %i.l, ptr %i.n, align 4, !tbaa !6
   %i.o = add i64 %i.f, 2                          ; 2 uses
@@ -542,10 +542,11 @@ attributes #16 = { builtin nounwind }
 !41 = !{i64 -8832215358861140158}
 !42 = distinct !{!42, !16}
 !43 = !{i64 1523227228136455156}
-!44 = !{!"_ZTSNSt12_Vector_baseIjSaIjEE17_Vector_impl_dataE", !21, i64 0, !21, i64 8, !21, i64 16}
-!45 = !{!44, !21, i64 0}
-!46 = !{!44, !21, i64 16}
-!47 = !{!44, !21, i64 8}
-!48 = !{i64 4662761895701014626}
-!49 = !{!25, !21, i64 0}
+!44 = !{!21, !21, i64 0}
+!45 = !{!"_ZTSNSt12_Vector_baseIjSaIjEE17_Vector_impl_dataE", !21, i64 0, !21, i64 8, !21, i64 16}
+!46 = !{!45, !21, i64 0}
+!47 = !{!45, !21, i64 16}
+!48 = !{!45, !21, i64 8}
+!49 = !{i64 4662761895701014626}
+!50 = !{!25, !21, i64 0}
 end_hunk_0

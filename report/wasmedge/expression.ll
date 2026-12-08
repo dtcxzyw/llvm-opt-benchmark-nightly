@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %9, i64 24
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !26, !noalias !116
   %i.h = load <2 x ptr>, ptr %i.c, align 8, !tbaa !27, !noalias !116
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.c, i8 0, i64 24, i1 false), !noalias !116
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.c, i8 0, i64 24, i1 false), !tbaa !27, !noalias !116
   store i8 1, ptr %8, align 8, !tbaa !18, !alias.scope !116
   call void @llvm.experimental.noalias.scope.decl(metadata !120)
   call void @llvm.experimental.noalias.scope.decl(metadata !121)
@@ -214,7 +214,7 @@ bb.c:                                             ; preds = %bb.a
   store <2 x ptr> %i.h, ptr %5, align 16, !tbaa !27, !noalias !124
   %i.i = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
   store ptr %i.g, ptr %i.i, align 16, !tbaa !26, !noalias !124
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.e, i8 0, i64 24, i1 false), !noalias !124
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.e, i8 0, i64 24, i1 false), !tbaa !27, !noalias !124
   call void @llvm.experimental.noalias.scope.decl(metadata !125)
   %i.j = invoke noundef nonnull align 8 dereferenceable(24) ptr @_ZNSt6vectorIN8WasmEdge3AST11InstructionESaIS2_EEaSERKS4_(ptr noundef nonnull align 8 dereferenceable(24) %2, ptr noundef nonnull align 8 dereferenceable(24) %5)
           to label %bb.d unwind label %.body, !noalias !126 ; 0 uses
@@ -617,14 +617,14 @@ bb.p:                                             ; preds = %bb.o
   %i.ao = ptrtoint ptr %i.am to i64
   %i.ap = ptrtoint ptr %i.an to i64
   %i.aq = sub i64 %i.ao, %i.ap                    ; 7 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.aj, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.aj, i8 0, i64 24, i1 false), !tbaa !245
   %.not.i.i.i.i.i = icmp eq ptr %i.am, %i.an
   br i1 %.not.i.i.i.i.i, label %.thread, label %bb.q
 
 .thread:                                          ; preds = %bb.p
   %i.ar = getelementptr inbounds i8, ptr null, i64 %i.aq ; 2 uses
   %i.as = getelementptr inbounds nuw i8, ptr %i.ah, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.aj, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.aj, i8 0, i64 16, i1 false), !tbaa !245
   store ptr %i.ar, ptr %i.as, align 8, !tbaa !89
   br label %bb.u
 
@@ -650,7 +650,7 @@ _ZNSt15__new_allocatorIN8WasmEdge3AST11Instruction15CatchDescriptorEE8allocateEm
   %i.ax = getelementptr inbounds nuw i8, ptr %i.ah, i64 32
   store ptr %i.aw, ptr %i.ax, align 8, !tbaa !89
   %i.ay = icmp sgt i64 %i.aq, 28
-  br i1 %i.ay, label %bb.r, label %bb.s, !prof !245
+  br i1 %i.ay, label %bb.r, label %bb.s, !prof !246
 
 bb.r:                                             ; preds = %.noexc14
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 4 %i.av, ptr align 4 %i.an, i64 %i.aq, i1 false)
@@ -661,7 +661,7 @@ bb.s:                                             ; preds = %.noexc14
   br i1 %i.az, label %bb.t, label %bb.u
 
 bb.t:                                             ; preds = %bb.s
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(28) %i.av, ptr noundef nonnull align 4 dereferenceable(28) %i.an, i64 28, i1 false), !tbaa.struct !246
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(28) %i.av, ptr noundef nonnull align 4 dereferenceable(28) %i.an, i64 28, i1 false), !tbaa.struct !247
   br label %bb.u
 
 bb.u:                                             ; preds = %.thread, %bb.t, %bb.s, %bb.r
@@ -1064,6 +1064,7 @@ begin_hunk_2_@bcmp
 !242 = !{i64 0, i64 4, !50, i64 4, i64 4, !50, i64 8, i64 4, !50, i64 12, i64 4, !50}
 !243 = !{i64 0, i64 4, !50, i64 4, i64 4, !50, i64 8, i64 4, !50, i64 12, i64 4, !50, i64 16, i64 8, !21, i64 24, i64 8, !21}
 !244 = !{!87, !86, i64 8}
-!245 = !{!"branch_weights", !"expected", i32 -2147483648, i32 0}
-!246 = !{i64 0, i64 1, !21, i64 4, i64 4, !50, i64 8, i64 4, !50, i64 12, i64 4, !50, i64 16, i64 4, !50, i64 20, i64 4, !50, i64 24, i64 4, !50}
+!245 = !{!86, !86, i64 0}
+!246 = !{!"branch_weights", !"expected", i32 -2147483648, i32 0}
+!247 = !{i64 0, i64 1, !21, i64 4, i64 4, !50, i64 8, i64 4, !50, i64 12, i64 4, !50, i64 16, i64 4, !50, i64 20, i64 4, !50, i64 24, i64 4, !50}
 end_hunk_2

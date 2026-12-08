@@ -204,7 +204,7 @@ bb.a:
   %3 = alloca %"class.cvc5::internal::Sequence", align 8 ; 7 uses
   %4 = alloca %"class.cvc5::internal::TypeNode", align 8 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #15
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %2, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %2, i8 0, i64 24, i1 false), !tbaa !286
   %i.a = load ptr, ptr %1, align 8, !tbaa !12
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !19
@@ -607,4 +607,5 @@ begin_hunk_1_@llvm.memset.p0.i64
 !283 = distinct !{!283, i1 true, !"_ZNK4cvc58internal8TypeNodeixEi"}
 !284 = distinct !{!284, !283, !"_ZNK4cvc58internal8TypeNodeixEi: argument 0"}
 !285 = !{!284}
+!286 = !{!26, !26, i64 0}
 end_hunk_1

@@ -193,7 +193,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   tail call void %i.d(ptr noundef nonnull %1) #7
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, i8 0, i64 24, i1 false), !tbaa !44
   br label %.thread
 
 .thread:                                          ; preds = %bb.a, %bb.c
@@ -203,10 +203,10 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %.thread
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !44
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !45
   %i.h = tail call i32 @fileno(ptr noundef %i.g) #7 ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %i.j = load i32, ptr %i.i, align 8, !tbaa !45
+  %i.j = load i32, ptr %i.i, align 8, !tbaa !46
   %i.k = and i32 %i.j, -2
   %switch = icmp eq i32 %i.k, 6
   br i1 %switch, label %bb.e, label %thread-pre-split39
@@ -218,12 +218,12 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 28
-  store i8 1, ptr %i.n, align 4, !tbaa !46
+  store i8 1, ptr %i.n, align 4, !tbaa !47
   br label %thread-pre-split39
 
 bb.g:                                             ; preds = %bb.e
   %i.o = getelementptr inbounds nuw i8, ptr %4, i64 48
-  %i.p = load i64, ptr %i.o, align 8, !tbaa !49   ; 2 uses
+  %i.p = load i64, ptr %i.o, align 8, !tbaa !50   ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 104
   store i64 %i.p, ptr %i.q, align 8, !tbaa !25
   %i.r = tail call ptr @mmap(ptr noundef null, i64 noundef %i.p, i32 noundef 1, i32 noundef 2, i32 noundef %i.h, i64 noundef 0) #7 ; 2 uses
@@ -231,7 +231,7 @@ bb.g:                                             ; preds = %bb.e
   %spec.select = select i1 %i.s, ptr null, ptr %i.r ; 2 uses
   store ptr %spec.select, ptr %i.a, align 8, !tbaa !24
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 28
-  store i8 1, ptr %i.t, align 4, !tbaa !46
+  store i8 1, ptr %i.t, align 4, !tbaa !47
   br label %bb.h
 
 thread-pre-split39:                               ; preds = %bb.f, %bb.d
@@ -268,7 +268,7 @@ bb.k:                                             ; preds = %bb.h, %bb.i
   %i.ab = extractelement <2 x double> %i.z, i64 1
   tail call void (ptr, ptr, ...) @gvprintf(ptr noundef %0, ptr noundef nonnull @.str.60, double noundef %i.aa, double noundef %i.ab) #7
   %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 28
-  %i.ad = load i8, ptr %i.ac, align 4, !tbaa !46, !range !50, !noundef !51
+  %i.ad = load i8, ptr %i.ac, align 4, !tbaa !47, !range !51, !noundef !52
   %i.ae = trunc nuw i8 %i.ad to i1
   br i1 %i.ae, label %bb.l, label %bb.m
 
@@ -278,7 +278,7 @@ bb.l:                                             ; preds = %.thread44
 
 bb.m:                                             ; preds = %.thread44
   %i.af = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %i.ag = load i32, ptr %i.af, align 8, !tbaa !52
+  %i.ag = load i32, ptr %i.af, align 8, !tbaa !53
   tail call void (ptr, ptr, ...) @gvprintf(ptr noundef %0, ptr noundef nonnull @.str.61, i32 noundef %i.ag) #7
   br label %bb.n
 
@@ -451,13 +451,14 @@ attributes #7 = { nounwind }
 !41 = !{!"GVJ_s", !27, i64 0, !28, i64 8, !28, i64 16, !29, i64 24, !30, i64 32, !18, i64 40, !5, i64 48, !18, i64 56, !18, i64 64, !20, i64 72, !18, i64 80, !21, i64 88, !21, i64 96, !18, i64 104, !5, i64 112, !32, i64 120, !34, i64 152, !36, i64 184, !37, i64 208, !9, i64 216, !19, i64 232, !15, i64 240, !5, i64 248, !15, i64 256, !19, i64 264, !18, i64 272, !5, i64 280, !5, i64 284, !5, i64 288, !38, i64 292, !38, i64 300, !38, i64 308, !38, i64 316, !38, i64 324, !5, i64 332, !10, i64 336, !9, i64 368, !10, i64 384, !10, i64 416, !9, i64 448, !9, i64 464, !8, i64 480, !5, i64 488, !9, i64 496, !10, i64 512, !9, i64 544, !9, i64 560, !5, i64 576, !5, i64 580, !39, i64 584, !39, i64 600, !9, i64 616, !9, i64 632, !9, i64 648, !19, i64 664, !19, i64 665, !19, i64 666, !19, i64 667, !19, i64 668, !4, i64 669, !9, i64 672, !9, i64 688, !15, i64 704, !15, i64 712, !18, i64 720, !18, i64 728, !15, i64 736, !40, i64 744, !21, i64 752, !15, i64 760}
 !42 = !{!41, !5, i64 488}
 !43 = !{!22, !15, i64 112}
-!44 = !{!22, !20, i64 32}
-!45 = !{!22, !5, i64 40}
-!46 = !{!22, !19, i64 28}
-!47 = !{!"timespec", !21, i64 0, !21, i64 8}
-!48 = !{!"stat", !21, i64 0, !21, i64 8, !21, i64 16, !5, i64 24, !5, i64 28, !5, i64 32, !5, i64 36, !21, i64 40, !21, i64 48, !21, i64 56, !21, i64 64, !47, i64 72, !47, i64 88, !47, i64 104, !4, i64 120}
-!49 = !{!48, !21, i64 48}
-!50 = !{i8 0, i8 2}
-!51 = !{}
-!52 = !{!22, !5, i64 24}
+!44 = !{!4, !4, i64 0}
+!45 = !{!22, !20, i64 32}
+!46 = !{!22, !5, i64 40}
+!47 = !{!22, !19, i64 28}
+!48 = !{!"timespec", !21, i64 0, !21, i64 8}
+!49 = !{!"stat", !21, i64 0, !21, i64 8, !21, i64 16, !5, i64 24, !5, i64 28, !5, i64 32, !5, i64 36, !21, i64 40, !21, i64 48, !21, i64 56, !21, i64 64, !48, i64 72, !48, i64 88, !48, i64 104, !4, i64 120}
+!50 = !{!49, !21, i64 48}
+!51 = !{i8 0, i8 2}
+!52 = !{}
+!53 = !{!22, !5, i64 24}
 end_hunk_0

@@ -205,7 +205,7 @@ bb.a:
   br i1 %.not6.i.i.i.i.i, label %_ZN14core_hashtableIN7obj_mapI4expr8uint_setE13obj_map_entryE8obj_hashINS3_8key_dataEE10default_eqIS6_EE11alloc_tableEj.exit, label %.lr.ph.preheader.i.i.i.i.i
 
 .lr.ph.preheader.i.i.i.i.i:                       ; preds = %bb.a
-  tail call void @llvm.memset.p0.i64(ptr align 8 %i.f, i8 0, i64 %i.e, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr align 8 %i.f, i8 0, i64 %i.e, i1 false), !tbaa !179
   br label %_ZN14core_hashtableIN7obj_mapI4expr8uint_setE13obj_map_entryE8obj_hashINS3_8key_dataEE10default_eqIS6_EE11alloc_tableEj.exit
 
 _ZN14core_hashtableIN7obj_mapI4expr8uint_setE13obj_map_entryE8obj_hashINS3_8key_dataEE10default_eqIS6_EE11alloc_tableEj.exit: ; preds = %bb.a, %.lr.ph.preheader.i.i.i.i.i
@@ -337,7 +337,7 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %.lr.ph
   %i.w = getelementptr inbounds nuw i8, ptr %.037, i64 16 ; 2 uses
   %.not29 = icmp eq ptr %i.w, %i.e
-  br i1 %.not29, label %.preheader, label %.lr.ph, !llvm.loop !179
+  br i1 %.not29, label %.preheader, label %.lr.ph, !llvm.loop !180
 
 .lr.ph40:                                         ; preds = %.preheader, %bb.l
   %.139 = phi ptr [ %i.ah, %bb.l ], [ %2, %.preheader ] ; 5 uses
@@ -378,7 +378,7 @@ bb.k:                                             ; preds = %bb.j
 bb.l:                                             ; preds = %.lr.ph40
   %i.ah = getelementptr inbounds nuw i8, ptr %.139, i64 16 ; 2 uses
   %.not30 = icmp eq ptr %i.ah, %i.l
-  br i1 %.not30, label %._crit_edge, label %.lr.ph40, !llvm.loop !180
+  br i1 %.not30, label %._crit_edge, label %.lr.ph40, !llvm.loop !181
 
 ._crit_edge:                                      ; preds = %bb.l, %.preheader
   tail call void @_Z26notify_assertion_violationPKciS0_(ptr noundef nonnull @.str.6, i32 noundef 213, ptr noundef nonnull @.str.7)
@@ -388,7 +388,7 @@ bb.l:                                             ; preds = %.lr.ph40
 _ZN7obj_mapI4expr8uint_setE13obj_map_entryaSEOS3_.exit: ; preds = %.lr.ph45, %_ZN6vectorIjLb0EjE7destroyEv.exit.i.i.i.i.i32, %bb.h, %_ZN6vectorIjLb0EjE7destroyEv.exit.i.i.i.i.i, %bb.c, %._crit_edge
   %i.ai = getelementptr inbounds nuw i8, ptr %.02842, i64 16 ; 2 uses
   %.not = icmp eq ptr %i.ai, %i.c
-  br i1 %.not, label %._crit_edge46, label %.lr.ph45, !llvm.loop !181
+  br i1 %.not, label %._crit_edge46, label %.lr.ph45, !llvm.loop !182
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -791,7 +791,8 @@ attributes #21 = { builtin allocsize(0) }
 !176 = !{!174, !172, i64 8}
 !177 = distinct !{!177, !67}
 !178 = distinct !{!178, !67}
-!179 = distinct !{!179, !67}
+!179 = !{!16, !16, i64 0}
 !180 = distinct !{!180, !67}
 !181 = distinct !{!181, !67}
+!182 = distinct !{!182, !67}
 end_hunk_1

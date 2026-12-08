@@ -16,7 +16,7 @@ bb.a:
   store ptr null, ptr %i.a, align 8, !tbaa !24
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 3 uses
   store ptr null, ptr %i.e, align 8, !tbaa !25
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false), !tbaa !26
   switch i32 %0, label %..thread_crit_edge [
     i32 1, label %.thread64
     i32 2, label %bb.b
@@ -46,7 +46,7 @@ choose_twshft.exit:                               ; preds = %.lr.ph.i, %bb.b
   store i64 %.0.lcssa.i, ptr %i.i, align 8, !tbaa !15
   %i.j = shl nuw i64 1, %.0.lcssa.i               ; 5 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.a, i64 32 ; 2 uses
-  store i64 %i.j, ptr %i.k, align 8, !tbaa !27
+  store i64 %i.j, ptr %i.k, align 8, !tbaa !28
   %i.l = add nsw i64 %i.j, -1
   %i.m = getelementptr inbounds nuw i8, ptr %i.a, i64 40
   store i64 %i.l, ptr %i.m, align 8, !tbaa !16
@@ -74,7 +74,7 @@ choose_twshft.exit:                               ; preds = %.lr.ph.i, %bb.b
   br i1 %i.x, label %.lr.ph68, label %.loopexit
 
 .lr.ph68:                                         ; preds = %.preheader
-  %i.y = load i64, ptr %i.k, align 8, !tbaa !27
+  %i.y = load i64, ptr %i.k, align 8, !tbaa !28
   %i.z = shl nsw i64 %1, 2                        ; 3 uses
   %i.aa = sitofp i64 %i.z to double
   br label %bb.d
@@ -318,14 +318,14 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define internal void @cexp_zero(ptr nofree readnone captures(none) %0, i64 %1, ptr nofree noundef writeonly captures(none) initializes((0, 16)) %2) #5 {
 bb.a:
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %2, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %2, i8 0, i64 16, i1 false), !tbaa !20
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define internal void @cexpl_zero(ptr nofree readnone captures(none) %0, i64 %1, ptr nofree noundef writeonly captures(none) initializes((0, 16)) %2) #5 {
 bb.a:
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %2, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %2, i8 0, i64 16, i1 false), !tbaa !20
   ret void
 }
 
@@ -425,11 +425,12 @@ attributes #9 = { nounwind }
 !18 = !{!12, !11, i64 56}
 !19 = !{!"double", !5, i64 0}
 !20 = !{!19, !19, i64 0}
-!21 = distinct !{!21, !26}
-!22 = distinct !{!22, !26}
-!23 = distinct !{!23, !26}
+!21 = distinct !{!21, !27}
+!22 = distinct !{!22, !27}
+!23 = distinct !{!23, !27}
 !24 = !{!12, !9, i64 0}
 !25 = !{!12, !9, i64 16}
-!26 = !{!"llvm.loop.mustprogress"}
-!27 = !{!12, !10, i64 32}
+!26 = !{!11, !11, i64 0}
+!27 = !{!"llvm.loop.mustprogress"}
+!28 = !{!12, !10, i64 32}
 end_hunk_0

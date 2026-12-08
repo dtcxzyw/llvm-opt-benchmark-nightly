@@ -180,7 +180,7 @@ bb.c:                                             ; preds = %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 24 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.e, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.e, i8 0, i64 24, i1 false), !tbaa !27
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !16   ; 2 uses
   %.not25 = icmp eq ptr %i.i, null
   br i1 %.not25, label %bb.e, label %bb.d
@@ -352,7 +352,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.d = tail call ptr @ossl_prov_ctx_get0_libctx(ptr noundef %0) #3 ; 2 uses
-  store ptr %i.d, ptr %i.b, align 8, !tbaa !27
+  store ptr %i.d, ptr %i.b, align 8, !tbaa !28
   %.not23 = icmp eq ptr %1, null
   br i1 %.not23, label %bb.e, label %bb.d
 
@@ -477,5 +477,6 @@ attributes #3 = { nounwind }
 !24 = !{!21, !10, i64 16}
 !25 = !{!21, !18, i64 24}
 !26 = !{!9, !9, i64 0}
-!27 = !{!13, !9, i64 0}
+!27 = !{!8, !8, i64 0}
+!28 = !{!13, !9, i64 0}
 end_hunk_0

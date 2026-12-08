@@ -10,7 +10,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define noundef i32 @partition_intersection_list_init(ptr nofree noundef writeonly captures(none) initializes((0, 16)) %0) local_unnamed_addr #0 {
 bb.a:
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !16
   ret i32 0
 }
 
@@ -20,8 +20,8 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !12   ; 2 uses
   %i.c = trunc i64 %i.b to i32                    ; 2 uses
-  store i32 %i.c, ptr %1, align 4, !tbaa !16
-  %.02836 = load ptr, ptr %0, align 8, !tbaa !17  ; 3 uses
+  store i32 %i.c, ptr %1, align 4, !tbaa !17
+  %.02836 = load ptr, ptr %0, align 8, !tbaa !18  ; 3 uses
   %.not37 = icmp eq ptr %.02836, null
   br i1 %.not37, label %bb.f, label %.lr.ph
 
@@ -33,13 +33,13 @@ bb.b:                                             ; preds = %.lr.ph, %bb.e
   %i.e = phi i32 [ %i.c, %.lr.ph ], [ %i.f, %bb.e ]
   %.02838 = phi ptr [ %.02836, %.lr.ph ], [ %.028, %bb.e ] ; 3 uses
   %i.f = add i32 %i.e, -1                         ; 2 uses
-  %i.g = load i64, ptr %.02838, align 8, !tbaa !18 ; 4 uses
+  %i.g = load i64, ptr %.02838, align 8, !tbaa !19 ; 4 uses
   %i.h = icmp sgt i64 %2, %i.g
   br i1 %i.h, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
   %i.i = getelementptr inbounds nuw i8, ptr %.02838, i64 8
-  %i.j = load i64, ptr %i.i, align 8, !tbaa !19
+  %i.j = load i64, ptr %i.i, align 8, !tbaa !20
   %i.k = add i64 %i.j, %i.g
   %i.l = icmp ugt i64 %i.k, %2
   br i1 %i.l, label %.sink.split, label %bb.e
@@ -52,13 +52,13 @@ bb.d:                                             ; preds = %bb.b
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %i.o = getelementptr inbounds nuw i8, ptr %.02838, i64 16
-  %.028 = load ptr, ptr %i.o, align 8, !tbaa !17  ; 2 uses
+  %.028 = load ptr, ptr %i.o, align 8, !tbaa !18  ; 2 uses
   %.not = icmp eq ptr %.028, null
   br i1 %.not, label %.sink.split, label %bb.b
 
 .sink.split:                                      ; preds = %bb.e, %bb.c, %bb.d
   %.0.ph = phi i32 [ 1, %bb.c ], [ 1, %bb.d ], [ 0, %bb.e ]
-  store i32 %i.f, ptr %1, align 4, !tbaa !16
+  store i32 %i.f, ptr %1, align 4, !tbaa !17
   br label %bb.f
 
 bb.f:                                             ; preds = %.sink.split, %bb.a
@@ -86,9 +86,9 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.v, label %partition_intersection_list_free.exit, label %.lr.ph.i
 
 bb.h:                                             ; preds = %bb.f
-  store i64 %2, ptr %i.p, align 8, !tbaa !18
+  store i64 %2, ptr %i.p, align 8, !tbaa !19
   %i.w = getelementptr inbounds nuw i8, ptr %i.p, i64 8
-  store i64 %3, ptr %i.w, align 8, !tbaa !19
+  store i64 %3, ptr %i.w, align 8, !tbaa !20
   %i.x = getelementptr inbounds nuw i8, ptr %i.p, i64 16
   store ptr %.02836, ptr %i.x, align 8, !tbaa !15
   store ptr %i.p, ptr %0, align 8, !tbaa !14
@@ -169,8 +169,9 @@ attributes #8 = { nounwind }
 !13 = !{!"partition_intersection_node", !10, i64 0, !10, i64 8, !9, i64 16}
 !14 = !{!11, !9, i64 0}
 !15 = !{!13, !9, i64 16}
-!16 = !{!5, !5, i64 0}
-!17 = !{!9, !9, i64 0}
-!18 = !{!13, !10, i64 0}
-!19 = !{!13, !10, i64 8}
+!16 = !{!4, !4, i64 0}
+!17 = !{!5, !5, i64 0}
+!18 = !{!9, !9, i64 0}
+!19 = !{!13, !10, i64 0}
+!20 = !{!13, !10, i64 8}
 end_hunk_0

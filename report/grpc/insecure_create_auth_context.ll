@@ -15,7 +15,7 @@ module asm(target_features: "+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87", target_cpu:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define void @_ZN4grpc17CreateAuthContextEP9grpc_call(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.std::shared_ptr") align 8 captures(none) initializes((0, 16)) %0, ptr nofree noundef readnone captures(none) %1) local_unnamed_addr #0 {
 bb.a:
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !9
   ret void
 }
 
@@ -37,4 +37,6 @@ attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: wr
 !5 = !{!"int", !4, i64 0}
 !6 = !{!"__libc_errno", !5, i64 0}
 !7 = !{!6, !5, i64 0}
+!8 = !{!"any pointer", !4, i64 0}
+!9 = !{!8, !8, i64 0}
 end_hunk_0

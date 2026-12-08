@@ -202,7 +202,7 @@ bb.ap:                                            ; preds = %bb.ad
   %.sroa.432.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 152
   %.sroa.432.0.copyload.i.i = load ptr, ptr %.sroa.432.0..sroa_idx.i.i, align 8, !noalias !1566
   %.sroa.533.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 160
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.935.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.533.0..sroa_idx.i.i, i64 16, i1 false), !noalias !1564
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.935.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.533.0..sroa_idx.i.i, i64 16, i1 false), !noalias !1573
   store i8 1, ptr %i.ax, align 4, !noalias !1566
   %i.bz = icmp eq i64 %.sroa.031.0.copyload.i.i, -1
   br i1 %i.bz, label %bb.at, label %bb.aq
@@ -289,9 +289,9 @@ _RNvYNCNKNvNtNtCsjZG7hsAZr3B_5tokio7runtime7context7CONTEXT00INtNtNtCskKLDkoKarT
 _RINvMs2_NtNtCsG258MDvU3F_3std6thread5localINtB6_8LocalKeyNtNtNtCsjZG7hsAZr3B_5tokio7runtime7context7ContextE8try_withNCINvBV_6budgetbNCNvNtNtBZ_4task4coop20has_budget_remaining0E0bECsgGgPqgSfnMH_7storage.exit: ; preds = %_RNvYNCNKNvNtNtCsjZG7hsAZr3B_5tokio7runtime7context7CONTEXT00INtNtNtCskKLDkoKarTP_4core3ops8function6FnOnceTINtNtB13_6option6OptionQIB1I_NtB8_7ContextEEEE9call_onceCsgGgPqgSfnMH_7storage.exit.i, %_RNvYNCNKNvNtNtCsjZG7hsAZr3B_5tokio7runtime7context7CONTEXT00INtNtNtCskKLDkoKarTP_4core3ops8function6FnOnceTINtNtB13_6option6OptionQIB1I_NtB8_7ContextEEEE9call_onceCsgGgPqgSfnMH_7storage.exit.thread.i
   %.sroa.0.0.i = phi i1 [ %i.l, %_RNvYNCNKNvNtNtCsjZG7hsAZr3B_5tokio7runtime7context7CONTEXT00INtNtNtCskKLDkoKarTP_4core3ops8function6FnOnceTINtNtB13_6option6OptionQIB1I_NtB8_7ContextEEEE9call_onceCsgGgPqgSfnMH_7storage.exit.thread.i ], [ true, %_RNvYNCNKNvNtNtCsjZG7hsAZr3B_5tokio7runtime7context7CONTEXT00INtNtNtCskKLDkoKarTP_4core3ops8function6FnOnceTINtNtB13_6option6OptionQIB1I_NtB8_7ContextEEEE9call_onceCsgGgPqgSfnMH_7storage.exit.i ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !1577)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1578)
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 168 ; 4 uses
-  %i.n = load i8, ptr %i.m, align 8, !range !15, !noalias !1578, !noundef !4
+  %i.n = load i8, ptr %i.m, align 8, !range !15, !noalias !1579, !noundef !4
   switch i8 %i.n, label %default.unreachable [
     i8 0, label %bb.b
     i8 1, label %bb.c
@@ -303,26 +303,26 @@ default.unreachable:                              ; preds = %_RINvMs2_NtNtCsG258
   unreachable
 
 bb.b:                                             ; preds = %_RINvMs2_NtNtCsG258MDvU3F_3std6thread5localINtB6_8LocalKeyNtNtNtCsjZG7hsAZr3B_5tokio7runtime7context7ContextE8try_withNCINvBV_6budgetbNCNvNtNtBZ_4task4coop20has_budget_remaining0E0bECsgGgPqgSfnMH_7storage.exit
-  %i.o = load ptr, ptr %i.b, align 8, !noalias !1578, !nonnull !4, !align !5, !noundef !4
+  %i.o = load ptr, ptr %i.b, align 8, !noalias !1579, !nonnull !4, !align !5, !noundef !4
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 120
-  store ptr %i.o, ptr %i.p, align 8, !noalias !1578
+  store ptr %i.o, ptr %i.p, align 8, !noalias !1579
   %.sroa.712.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 128
-  store ptr null, ptr %.sroa.712.0..sroa_idx.i, align 8, !noalias !1578
+  store ptr null, ptr %.sroa.712.0..sroa_idx.i, align 8, !noalias !1579
   %i.q = getelementptr i8, ptr %1, i64 144
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(17) %i.q, i8 0, i64 17, i1 false), !noalias !1578
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(17) %i.q, i8 0, i64 17, i1 false), !noalias !1579
   br label %bb.e
 
 .body.i:                                          ; preds = %bb.n, %bb.j, %bb.i, %bb.f
   %.pn4.i = phi { ptr, i32 } [ %i.v, %bb.i ], [ %i.s, %bb.f ], [ %i.ah, %bb.n ], [ %i.v, %bb.j ]
-  store i8 2, ptr %i.m, align 8, !noalias !1578
+  store i8 2, ptr %i.m, align 8, !noalias !1579
   resume { ptr, i32 } %.pn4.i
 
 bb.c:                                             ; preds = %_RINvMs2_NtNtCsG258MDvU3F_3std6thread5localINtB6_8LocalKeyNtNtNtCsjZG7hsAZr3B_5tokio7runtime7context7ContextE8try_withNCINvBV_6budgetbNCNvNtNtBZ_4task4coop20has_budget_remaining0E0bECsgGgPqgSfnMH_7storage.exit
-  tail call void @_RNvNtNtCskKLDkoKarTP_4core9panicking11panic_const28panic_const_async_fn_resumed(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @7) #20, !noalias !1578
+  tail call void @_RNvNtNtCskKLDkoKarTP_4core9panicking11panic_const28panic_const_async_fn_resumed(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @7) #20, !noalias !1579
   unreachable
 
 bb.d:                                             ; preds = %_RINvMs2_NtNtCsG258MDvU3F_3std6thread5localINtB6_8LocalKeyNtNtNtCsjZG7hsAZr3B_5tokio7runtime7context7ContextE8try_withNCINvBV_6budgetbNCNvNtNtBZ_4task4coop20has_budget_remaining0E0bECsgGgPqgSfnMH_7storage.exit
-  tail call void @_RNvNtNtCskKLDkoKarTP_4core9panicking11panic_const34panic_const_async_fn_resumed_panic(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @7) #20, !noalias !1578
+  tail call void @_RNvNtNtCskKLDkoKarTP_4core9panicking11panic_const34panic_const_async_fn_resumed_panic(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @7) #20, !noalias !1579
   unreachable
 
 bb.e:                                             ; preds = %_RINvMs2_NtNtCsG258MDvU3F_3std6thread5localINtB6_8LocalKeyNtNtNtCsjZG7hsAZr3B_5tokio7runtime7context7ContextE8try_withNCINvBV_6budgetbNCNvNtNtBZ_4task4coop20has_budget_remaining0E0bECsgGgPqgSfnMH_7storage.exit, %bb.b
@@ -334,51 +334,51 @@ bb.f:                                             ; preds = %bb.e
   %i.s = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsjZG7hsAZr3B_5tokio4task4coop4CoopINtNtNtBI_4sync9broadcast4RecvINtNtB4_6result6ResultbNtNtNtCsgGgPqgSfnMH_7storage15content_manager6errors12StorageErrorEEEEB2e_(ptr noundef nonnull align 8 %i.r) #16
-          to label %.body.i unwind label %bb.o, !noalias !1577
+          to label %.body.i unwind label %bb.o, !noalias !1578
 
 bb.g:                                             ; preds = %bb.e
-  %i.t = load i32, ptr %i.a, align 8, !range !1579, !alias.scope !1577, !noundef !4
+  %i.t = load i32, ptr %i.a, align 8, !range !1580, !alias.scope !1578, !noundef !4
   %i.u = icmp eq i32 %i.t, -3
   br i1 %i.u, label %bb.p, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   invoke void @_RNvXsf_NtNtCsjZG7hsAZr3B_5tokio4sync9broadcastINtB5_4RecvINtNtCskKLDkoKarTP_4core6result6ResultbNtNtNtCsgGgPqgSfnMH_7storage15content_manager6errors12StorageErrorEENtNtNtBY_3ops4drop4Drop4dropB1C_(ptr noundef nonnull align 8 %i.r)
-          to label %bb.k unwind label %bb.i, !noalias !1577
+          to label %bb.k unwind label %bb.i, !noalias !1578
 
 bb.i:                                             ; preds = %bb.h
   %i.v = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %1, i64 128
-  %.val2.i.i.i = load ptr, ptr %i.w, align 8, !noalias !1578, !align !5, !noundef !4 ; 2 uses
+  %.val2.i.i.i = load ptr, ptr %i.w, align 8, !noalias !1579, !align !5, !noundef !4 ; 2 uses
   %i.x = icmp eq ptr %.val2.i.i.i, null
   br i1 %i.x, label %.body.i, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
   %i.y = getelementptr i8, ptr %1, i64 136
-  %.val3.i.i.i = load ptr, ptr %i.y, align 8, !noalias !1578
+  %.val3.i.i.i = load ptr, ptr %i.y, align 8, !noalias !1579
   %i.z = getelementptr inbounds nuw i8, ptr %.val2.i.i.i, i64 24
-  %i.aa = load ptr, ptr %i.z, align 8, !noalias !1577, !nonnull !4, !noundef !4
+  %i.aa = load ptr, ptr %i.z, align 8, !noalias !1578, !nonnull !4, !noundef !4
   invoke void %i.aa(ptr noundef %.val3.i.i.i)
-          to label %.body.i unwind label %bb.m, !noalias !1577, !inline_history !1576
+          to label %.body.i unwind label %bb.m, !noalias !1578, !inline_history !1577
 
 bb.k:                                             ; preds = %bb.h
   %i.ab = getelementptr inbounds nuw i8, ptr %1, i64 128
-  %.val.i.i.i = load ptr, ptr %i.ab, align 8, !noalias !1578, !align !5, !noundef !4 ; 2 uses
+  %.val.i.i.i = load ptr, ptr %i.ab, align 8, !noalias !1579, !align !5, !noundef !4 ; 2 uses
   %i.ac = icmp eq ptr %.val.i.i.i, null
   br i1 %i.ac, label %bb.q, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
   %i.ad = getelementptr i8, ptr %1, i64 136
-  %.val1.i.i.i = load ptr, ptr %i.ad, align 8, !noalias !1578
+  %.val1.i.i.i = load ptr, ptr %i.ad, align 8, !noalias !1579
   %i.ae = getelementptr inbounds nuw i8, ptr %.val.i.i.i, i64 24
-  %i.af = load ptr, ptr %i.ae, align 8, !noalias !1577, !nonnull !4, !noundef !4
+  %i.af = load ptr, ptr %i.ae, align 8, !noalias !1578, !nonnull !4, !noundef !4
   invoke void %i.af(ptr noundef %.val1.i.i.i)
-          to label %bb.q unwind label %bb.n, !noalias !1577, !inline_history !1576
+          to label %bb.q unwind label %bb.n, !noalias !1578, !inline_history !1577
 
 bb.m:                                             ; preds = %bb.j
   %i.ag = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #17, !noalias !1577
+  call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #17, !noalias !1578
   unreachable
 
 bb.n:                                             ; preds = %bb.l
@@ -389,17 +389,17 @@ bb.n:                                             ; preds = %bb.l
 bb.o:                                             ; preds = %bb.f
   %i.ai = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #17, !noalias !1577
+  call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #17, !noalias !1578
   unreachable
 
 bb.p:                                             ; preds = %bb.g
-  store i8 3, ptr %i.m, align 8, !noalias !1578
+  store i8 3, ptr %i.m, align 8, !noalias !1579
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.aj = call noundef zeroext i1 @_RNvNtNtCsjZG7hsAZr3B_5tokio4time7timeout10poll_delay(i1 noundef zeroext %.sroa.0.0.i, ptr noundef nonnull align 8 %1, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %2)
   br i1 %i.aj, label %bb.s, label %bb.t
 
 bb.q:                                             ; preds = %bb.k, %bb.l
-  store i8 1, ptr %i.m, align 8, !noalias !1578
+  store i8 1, ptr %i.m, align 8, !noalias !1579
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %0, ptr noundef nonnull align 8 dereferenceable(56) %i.a, i64 56, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   br label %bb.r
@@ -802,11 +802,12 @@ begin_hunk_1_@llvm.memset.p0.i64
 !1570 = !{!1559, !1558}
 !1571 = !{!1556, !1553}
 !1572 = !{!1563, !1561}
-!1573 = distinct !{!1573, i1 true, !"_RNCNvMsb_NtNtCsjZG7hsAZr3B_5tokio4sync9broadcastINtB7_8ReceiverINtNtCskKLDkoKarTP_4core6result6ResultbNtNtNtCsgGgPqgSfnMH_7storage15content_manager6errors12StorageErrorEE4recv0B1I_"}
-!1574 = distinct !{!1574, !1573, !"_RNCNvMsb_NtNtCsjZG7hsAZr3B_5tokio4sync9broadcastINtB7_8ReceiverINtNtCskKLDkoKarTP_4core6result6ResultbNtNtNtCsgGgPqgSfnMH_7storage15content_manager6errors12StorageErrorEE4recv0B1I_: argument 0"}
-!1575 = distinct !{!1575, !1573, !"_RNCNvMsb_NtNtCsjZG7hsAZr3B_5tokio4sync9broadcastINtB7_8ReceiverINtNtCskKLDkoKarTP_4core6result6ResultbNtNtNtCsgGgPqgSfnMH_7storage15content_manager6errors12StorageErrorEE4recv0B1I_: argument 1"}
-!1576 = distinct !{null, ptr @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsjZG7hsAZr3B_5tokio4task4coop4CoopINtNtNtBI_4sync9broadcast4RecvINtNtB4_6result6ResultbNtNtNtCsgGgPqgSfnMH_7storage15content_manager6errors12StorageErrorEEEEB2e_, null, null, null, null, null, null, null, null}
-!1577 = !{!1574}
-!1578 = !{!1574, !1575}
-!1579 = !{i32 -3, i32 16}
+!1573 = !{!1555, !1553, !1552}
+!1574 = distinct !{!1574, i1 true, !"_RNCNvMsb_NtNtCsjZG7hsAZr3B_5tokio4sync9broadcastINtB7_8ReceiverINtNtCskKLDkoKarTP_4core6result6ResultbNtNtNtCsgGgPqgSfnMH_7storage15content_manager6errors12StorageErrorEE4recv0B1I_"}
+!1575 = distinct !{!1575, !1574, !"_RNCNvMsb_NtNtCsjZG7hsAZr3B_5tokio4sync9broadcastINtB7_8ReceiverINtNtCskKLDkoKarTP_4core6result6ResultbNtNtNtCsgGgPqgSfnMH_7storage15content_manager6errors12StorageErrorEE4recv0B1I_: argument 0"}
+!1576 = distinct !{!1576, !1574, !"_RNCNvMsb_NtNtCsjZG7hsAZr3B_5tokio4sync9broadcastINtB7_8ReceiverINtNtCskKLDkoKarTP_4core6result6ResultbNtNtNtCsgGgPqgSfnMH_7storage15content_manager6errors12StorageErrorEE4recv0B1I_: argument 1"}
+!1577 = distinct !{null, ptr @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsjZG7hsAZr3B_5tokio4task4coop4CoopINtNtNtBI_4sync9broadcast4RecvINtNtB4_6result6ResultbNtNtNtCsgGgPqgSfnMH_7storage15content_manager6errors12StorageErrorEEEEB2e_, null, null, null, null, null, null, null, null}
+!1578 = !{!1575}
+!1579 = !{!1575, !1576}
+!1580 = !{i32 -3, i32 16}
 end_hunk_1

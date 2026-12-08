@@ -202,7 +202,7 @@ bb.ba:                                            ; preds = %bb.ar
   %.sroa.08.0.copyload.i.i = load i64, ptr %i.el, align 8, !noalias !3236 ; 3 uses
   %.sroa.49.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %.val, i64 136
   store i8 0, ptr %i.ek, align 1, !noalias !3236
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.759.i, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.49.0..sroa_idx.i.i, i64 48, i1 false), !noalias !3235
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.759.i, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.49.0..sroa_idx.i.i, i64 48, i1 false), !noalias !3245
   store i8 1, ptr %i.dq, align 8, !noalias !3236
   %i.em = icmp eq i64 %.sroa.08.0.copyload.i.i, -1
   br i1 %i.em, label %bb.bb, label %bb.bc
@@ -272,11 +272,11 @@ bb.bl:                                            ; preds = %bb.bk
   %.val34.i = load ptr, ptr %i.fa, align 8, !nonnull !6, !noundef !6
   %i.fb = getelementptr i8, ptr %i.ez, i64 40
   %.val35.i = load i64, ptr %i.fb, align 8, !noundef !6
-  store i64 1, ptr %i.f, align 8, !alias.scope !3245, !noalias !3235
+  store i64 1, ptr %i.f, align 8, !alias.scope !3246, !noalias !3235
   %.sroa.670.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.f, i64 8
-  store ptr %.val34.i, ptr %.sroa.670.0..sroa_idx.i, align 8, !alias.scope !3245, !noalias !3235
+  store ptr %.val34.i, ptr %.sroa.670.0..sroa_idx.i, align 8, !alias.scope !3246, !noalias !3235
   %.sroa.871.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.f, i64 16
-  store i64 %.val35.i, ptr %.sroa.871.0..sroa_idx.i, align 8, !alias.scope !3245, !noalias !3235
+  store i64 %.val35.i, ptr %.sroa.871.0..sroa_idx.i, align 8, !alias.scope !3246, !noalias !3235
   %i.fc = invoke { ptr, ptr } @_RNvCsbKm4k1ctY99_3log6logger()
           to label %bb.bm unwind label %bb.bn     ; 2 uses
 
@@ -318,13 +318,13 @@ bb.bq:                                            ; preds = %bb.bo
   store ptr %i.b, ptr %i.fn, align 8, !noalias !3235
   %i.fo = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   store ptr @41, ptr %i.fo, align 8, !noalias !3235
-  store i64 1, ptr %i.e, align 8, !alias.scope !3246, !noalias !3235
+  store i64 1, ptr %i.e, align 8, !alias.scope !3247, !noalias !3235
   %.sroa.4.0..sroa_idx.i46.i = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  store ptr %i.d, ptr %.sroa.4.0..sroa_idx.i46.i, align 8, !alias.scope !3246, !noalias !3235
+  store ptr %i.d, ptr %.sroa.4.0..sroa_idx.i46.i, align 8, !alias.scope !3247, !noalias !3235
   %.sroa.5.0..sroa_idx.i47.i = getelementptr inbounds nuw i8, ptr %i.e, i64 16
-  store i64 2, ptr %.sroa.5.0..sroa_idx.i47.i, align 8, !alias.scope !3246, !noalias !3235
+  store i64 2, ptr %.sroa.5.0..sroa_idx.i47.i, align 8, !alias.scope !3247, !noalias !3235
   %i.fp = getelementptr inbounds nuw i8, ptr %i.e, i64 24
-  store ptr %i.fk, ptr %i.fp, align 8, !alias.scope !3246, !noalias !3235
+  store ptr %i.fk, ptr %i.fp, align 8, !alias.scope !3247, !noalias !3235
   invoke void @_RNvNtCsjXURJ4PNQnW_7tracing15___macro_support13___tracing_log(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(120) %i.ez, ptr noundef nonnull %i.fd, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.fe, ptr noalias noundef nonnull readonly align 8 captures(none) dereferenceable(24) %i.f, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.e)
           to label %bb.bs unwind label %bb.br
 
@@ -419,10 +419,10 @@ bb.bz:                                            ; preds = %_RINvNtCs4NRVxsYgnA
 bb.ca:                                            ; preds = %bb.bz
   %i.ga = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  call void @llvm.experimental.noalias.scope.decl(metadata !3247)
   call void @llvm.experimental.noalias.scope.decl(metadata !3248)
-  %i.gb = load ptr, ptr %i.fz, align 8, !alias.scope !3249, !noalias !3235, !nonnull !6, !noundef !6
-  %i.gc = atomicrmw add ptr %i.gb, i64 -1 release, align 8, !noalias !3250
+  call void @llvm.experimental.noalias.scope.decl(metadata !3249)
+  %i.gb = load ptr, ptr %i.fz, align 8, !alias.scope !3250, !noalias !3235, !nonnull !6, !noundef !6
+  %i.gc = atomicrmw add ptr %i.gb, i64 -1 release, align 8, !noalias !3251
   %i.gd = icmp eq i64 %i.gc, 1
   br i1 %i.gd, label %bb.cb, label %.body52.i
 
@@ -432,10 +432,10 @@ bb.cb:                                            ; preds = %bb.ca
           to label %.body52.i unwind label %bb.ce
 
 bb.cc:                                            ; preds = %bb.bz
-  call void @llvm.experimental.noalias.scope.decl(metadata !3251)
   call void @llvm.experimental.noalias.scope.decl(metadata !3252)
-  %i.ge = load ptr, ptr %i.fz, align 8, !alias.scope !3253, !noalias !3235, !nonnull !6, !noundef !6
-  %i.gf = atomicrmw add ptr %i.ge, i64 -1 release, align 8, !noalias !3254
+  call void @llvm.experimental.noalias.scope.decl(metadata !3253)
+  %i.ge = load ptr, ptr %i.fz, align 8, !alias.scope !3254, !noalias !3235, !nonnull !6, !noundef !6
+  %i.gf = atomicrmw add ptr %i.ge, i64 -1 release, align 8, !noalias !3255
   %i.gg = icmp eq i64 %i.gf, 1
   br i1 %i.gg, label %bb.cd, label %_RNCNvXs2_NtCsidB8gjke19X_15influxdb3_cache13parquet_cacheNtB7_14MemCacheOracleNtB7_18ParquetCacheOracle8register0B9_.exit
 
@@ -480,19 +480,19 @@ _RNCNvXs2_NtCsidB8gjke19X_15influxdb3_cache13parquet_cacheNtB7_14MemCacheOracleN
 }
 
 ; Function Attrs: nonlazybind uwtable
-define hidden void @_RNvYINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtCsi0Uwx9p0WRp_12futures_core6stream6Streamp4ItemINtNtB7_6result6ResultNtNtCsuxFxh2mtOX_5bytes5bytes5BytesNtCs1LivM9IBWqb_12object_store5ErrorENtNtB7_6marker4SendEL_EENtNtNtCs5SRHcsv2kA9_12futures_util6stream6stream9StreamExt15poll_next_unpinCsidB8gjke19X_15influxdb3_cache(ptr dead_on_unwind noalias noundef writable sret([72 x i8]) align 8 captures(address) dereferenceable(72) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(16) %1, ptr noalias noundef align 8 dereferenceable(32) %2) unnamed_addr #0 !guid !3259 {
+define hidden void @_RNvYINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtCsi0Uwx9p0WRp_12futures_core6stream6Streamp4ItemINtNtB7_6result6ResultNtNtCsuxFxh2mtOX_5bytes5bytes5BytesNtCs1LivM9IBWqb_12object_store5ErrorENtNtB7_6marker4SendEL_EENtNtNtCs5SRHcsv2kA9_12futures_util6stream6stream9StreamExt15poll_next_unpinCsidB8gjke19X_15influxdb3_cache(ptr dead_on_unwind noalias noundef writable sret([72 x i8]) align 8 captures(address) dereferenceable(72) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(16) %1, ptr noalias noundef align 8 dereferenceable(32) %2) unnamed_addr #0 !guid !3260 {
 bb.a:
   %.val = load ptr, ptr %1, align 8, !nonnull !6, !noundef !6
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
   %.val1 = load ptr, ptr %i.a, align 8, !nonnull !6, !align !10, !noundef !6
   %i.b = getelementptr inbounds nuw i8, ptr %.val1, i64 24
-  %i.c = load ptr, ptr %i.b, align 8, !invariant.load !6, !noalias !3260, !nonnull !6
-  tail call void %i.c(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(address) dereferenceable(72) %0, ptr noundef nonnull %.val, ptr noalias noundef nonnull align 8 dereferenceable(32) %2), !inline_history !3258
+  %i.c = load ptr, ptr %i.b, align 8, !invariant.load !6, !noalias !3261, !nonnull !6
+  tail call void %i.c(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(address) dereferenceable(72) %0, ptr noundef nonnull %.val, ptr noalias noundef nonnull align 8 dereferenceable(32) %2), !inline_history !3259
   ret void
 }
 
 ; Function Attrs: nonlazybind uwtable
-define hidden { ptr, i64 } @_RNvYINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtNtB7_6future6future6Futurep6OutputINtNtB7_6result6ResultINtNtBD_4sync3ArcNtNtCsidB8gjke19X_15influxdb3_cache13parquet_cache10CacheValueEIB26_DNtNtB7_5error5ErrorNtNtB7_6marker4SendNtB3O_4SyncEL_EEB3M_EL_EENtNtNtCs5SRHcsv2kA9_12futures_util6future6future9FutureExt6sharedB2q_(ptr noundef nonnull %0, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) %1) unnamed_addr #0 !guid !3261 {
+define hidden { ptr, i64 } @_RNvYINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtNtB7_6future6future6Futurep6OutputINtNtB7_6result6ResultINtNtBD_4sync3ArcNtNtCsidB8gjke19X_15influxdb3_cache13parquet_cache10CacheValueEIB26_DNtNtB7_5error5ErrorNtNtB7_6marker4SendNtB3O_4SyncEL_EEB3M_EL_EENtNtNtCs5SRHcsv2kA9_12futures_util6future6future9FutureExt6sharedB2q_(ptr noundef nonnull %0, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) %1) unnamed_addr #0 !guid !3262 {
 bb.a:
   %i.a = tail call { ptr, i64 } @_RNvMs4_NtNtNtCs5SRHcsv2kA9_12futures_util6future6future6sharedINtB5_6SharedINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtNtB1g_6future6future6Futurep6OutputINtNtB1g_6result6ResultINtNtB1M_4sync3ArcNtNtCsidB8gjke19X_15influxdb3_cache13parquet_cache10CacheValueEIB3h_DNtNtB1g_5error5ErrorNtNtB1g_6marker4SendNtB51_4SyncEL_EEB4Z_EL_EEE3newB3C_(ptr noundef nonnull %0, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %1)
   ret { ptr, i64 } %i.a
@@ -895,21 +895,22 @@ begin_hunk_1_@llvm.memset.p0.i64
 !3242 = !{!3211}
 !3243 = !{!3213, !3202}
 !3244 = !{!3215, !3202}
-!3245 = !{!3218, !3217}
-!3246 = !{!3221}
-!3247 = !{!3223}
-!3248 = !{!3225}
-!3249 = !{!3225, !3223, !3229, !3227}
-!3250 = !{!3225, !3223}
-!3251 = !{!3231}
-!3252 = !{!3233}
-!3253 = !{!3233, !3231, !3229, !3227}
-!3254 = !{!3233, !3231}
-!3255 = distinct !{!3255, i1 true, !"_RNvXs_NtCsi0Uwx9p0WRp_12futures_core6streamINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtB4_6Streamp4ItemINtNtBK_6result6ResultNtNtCsuxFxh2mtOX_5bytes5bytes5BytesNtCs1LivM9IBWqb_12object_store5ErrorENtNtBK_6marker4SendEL_EEB1K_9poll_nextCsidB8gjke19X_15influxdb3_cache"}
-!3256 = distinct !{!3256, !3255, !"_RNvXs_NtCsi0Uwx9p0WRp_12futures_core6streamINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtB4_6Streamp4ItemINtNtBK_6result6ResultNtNtCsuxFxh2mtOX_5bytes5bytes5BytesNtCs1LivM9IBWqb_12object_store5ErrorENtNtBK_6marker4SendEL_EEB1K_9poll_nextCsidB8gjke19X_15influxdb3_cache: argument 1"}
-!3257 = distinct !{!3257, !3255, !"_RNvXs_NtCsi0Uwx9p0WRp_12futures_core6streamINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtB4_6Streamp4ItemINtNtBK_6result6ResultNtNtCsuxFxh2mtOX_5bytes5bytes5BytesNtCs1LivM9IBWqb_12object_store5ErrorENtNtBK_6marker4SendEL_EEB1K_9poll_nextCsidB8gjke19X_15influxdb3_cache: argument 0"}
-!3258 = distinct !{null}
-!3259 = !{i64 -4997348290753862580}
-!3260 = !{!3257, !3256}
-!3261 = !{i64 8271358125948213816}
+!3245 = !{!3201, !3199}
+!3246 = !{!3218, !3217}
+!3247 = !{!3221}
+!3248 = !{!3223}
+!3249 = !{!3225}
+!3250 = !{!3225, !3223, !3229, !3227}
+!3251 = !{!3225, !3223}
+!3252 = !{!3231}
+!3253 = !{!3233}
+!3254 = !{!3233, !3231, !3229, !3227}
+!3255 = !{!3233, !3231}
+!3256 = distinct !{!3256, i1 true, !"_RNvXs_NtCsi0Uwx9p0WRp_12futures_core6streamINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtB4_6Streamp4ItemINtNtBK_6result6ResultNtNtCsuxFxh2mtOX_5bytes5bytes5BytesNtCs1LivM9IBWqb_12object_store5ErrorENtNtBK_6marker4SendEL_EEB1K_9poll_nextCsidB8gjke19X_15influxdb3_cache"}
+!3257 = distinct !{!3257, !3256, !"_RNvXs_NtCsi0Uwx9p0WRp_12futures_core6streamINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtB4_6Streamp4ItemINtNtBK_6result6ResultNtNtCsuxFxh2mtOX_5bytes5bytes5BytesNtCs1LivM9IBWqb_12object_store5ErrorENtNtBK_6marker4SendEL_EEB1K_9poll_nextCsidB8gjke19X_15influxdb3_cache: argument 1"}
+!3258 = distinct !{!3258, !3256, !"_RNvXs_NtCsi0Uwx9p0WRp_12futures_core6streamINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtB4_6Streamp4ItemINtNtBK_6result6ResultNtNtCsuxFxh2mtOX_5bytes5bytes5BytesNtCs1LivM9IBWqb_12object_store5ErrorENtNtBK_6marker4SendEL_EEB1K_9poll_nextCsidB8gjke19X_15influxdb3_cache: argument 0"}
+!3259 = distinct !{null}
+!3260 = !{i64 -4997348290753862580}
+!3261 = !{!3258, !3257}
+!3262 = !{i64 8271358125948213816}
 end_hunk_1

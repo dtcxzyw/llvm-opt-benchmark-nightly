@@ -24,7 +24,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 544 ; 2 uses
   store i32 0, ptr %i.d, align 8, !tbaa !28
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 548
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false), !tbaa !27
   store i8 1, ptr %i.e, align 4, !tbaa !29
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 1304
   store ptr null, ptr %i.f, align 8, !tbaa !24
@@ -62,12 +62,12 @@ bb.a:
   store i32 0, ptr %i.y, align 4, !tbaa !44
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 1224
   store i32 0, ptr %i.z, align 8, !tbaa !45
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(25) %i.w, i8 0, i64 25, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(25) %i.w, i8 0, i64 25, i1 false), !tbaa !46
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 1248
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.aa, i8 0, i64 56, i1 false)
-  store ptr %i.d, ptr %i.u, align 8, !tbaa !46
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.aa, i8 0, i64 56, i1 false), !tbaa !46
+  store ptr %i.d, ptr %i.u, align 8, !tbaa !47
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 1312
-  store i32 11, ptr %i.ab, align 8, !tbaa !47
+  store i32 11, ptr %i.ab, align 8, !tbaa !48
   ret void
 }
 
@@ -86,12 +86,12 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph, %bb.b
   %.019 = phi i64 [ 0, %.lr.ph ], [ %i.f, %bb.b ] ; 2 uses
   %i.d = getelementptr inbounds nuw [8 x i8], ptr %i.c, i64 %.019
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !51
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !52
   tail call void @DestroyPreparedDictionary(ptr noundef %0, ptr noundef %i.e) #3
   %i.f = add nuw i64 %.019, 1                     ; 2 uses
   %i.g = load i64, ptr %i.a, align 8, !tbaa !23
   %i.h = icmp ult i64 %i.f, %i.g
-  br i1 %i.h, label %bb.b, label %._crit_edge, !llvm.loop !48
+  br i1 %i.h, label %bb.b, label %._crit_edge, !llvm.loop !49
 
 ._crit_edge:                                      ; preds = %bb.b, %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 1128 ; 2 uses
@@ -107,19 +107,19 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
 
 bb.c:                                             ; preds = %._crit_edge
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 1248
-  %i.m = load ptr, ptr %i.l, align 8, !tbaa !53
+  %i.m = load ptr, ptr %i.l, align 8, !tbaa !54
   tail call void @BrotliFree(ptr noundef %0, ptr noundef %i.m) #3
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 1256
-  %i.o = load ptr, ptr %i.n, align 8, !tbaa !54
+  %i.o = load ptr, ptr %i.n, align 8, !tbaa !55
   tail call void @BrotliFree(ptr noundef %0, ptr noundef %i.o) #3
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 1272
-  %i.q = load ptr, ptr %i.p, align 8, !tbaa !55
+  %i.q = load ptr, ptr %i.p, align 8, !tbaa !56
   tail call void @BrotliFree(ptr noundef %0, ptr noundef %i.q) #3
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 1288
-  %i.s = load ptr, ptr %i.r, align 8, !tbaa !56
+  %i.s = load ptr, ptr %i.r, align 8, !tbaa !57
   tail call void @BrotliFree(ptr noundef %0, ptr noundef %i.s) #3
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 1296
-  %i.u = load ptr, ptr %i.t, align 8, !tbaa !57
+  %i.u = load ptr, ptr %i.t, align 8, !tbaa !58
   tail call void @BrotliFree(ptr noundef %0, ptr noundef %i.u) #3
   br label %.sink.split
 
@@ -128,32 +128,32 @@ bb.d:                                             ; preds = %.lr.ph21, %bb.d
   %i.v = load ptr, ptr %i.k, align 8, !tbaa !24
   %i.w = getelementptr inbounds nuw [168 x i8], ptr %i.v, i64 %.120 ; 6 uses
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 112
-  %i.y = load ptr, ptr %i.x, align 8, !tbaa !53
+  %i.y = load ptr, ptr %i.x, align 8, !tbaa !54
   tail call void @BrotliFree(ptr noundef %0, ptr noundef %i.y) #3
   %i.z = getelementptr inbounds nuw i8, ptr %i.w, i64 120
-  %i.aa = load ptr, ptr %i.z, align 8, !tbaa !54
+  %i.aa = load ptr, ptr %i.z, align 8, !tbaa !55
   tail call void @BrotliFree(ptr noundef %0, ptr noundef %i.aa) #3
   %i.ab = getelementptr inbounds nuw i8, ptr %i.w, i64 136
-  %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !55
+  %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !56
   tail call void @BrotliFree(ptr noundef %0, ptr noundef %i.ac) #3
   %i.ad = getelementptr inbounds nuw i8, ptr %i.w, i64 152
-  %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !56
+  %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !57
   tail call void @BrotliFree(ptr noundef %0, ptr noundef %i.ae) #3
   %i.af = getelementptr inbounds nuw i8, ptr %i.w, i64 160
-  %i.ag = load ptr, ptr %i.af, align 8, !tbaa !57
+  %i.ag = load ptr, ptr %i.af, align 8, !tbaa !58
   tail call void @BrotliFree(ptr noundef %0, ptr noundef %i.ag) #3
   %i.ah = getelementptr inbounds nuw i8, ptr %i.w, i64 56
-  %.val.i18 = load ptr, ptr %i.ah, align 8, !tbaa !58
+  %.val.i18 = load ptr, ptr %i.ah, align 8, !tbaa !59
   tail call void @BrotliFree(ptr noundef %0, ptr noundef %.val.i18) #3
   %i.ai = add nuw i64 %.120, 1                    ; 2 uses
   %i.aj = load i64, ptr %i.i, align 8, !tbaa !25
   %i.ak = icmp ult i64 %i.ai, %i.aj
-  br i1 %i.ak, label %bb.d, label %.sink.split, !llvm.loop !49
+  br i1 %i.ak, label %bb.d, label %.sink.split, !llvm.loop !50
 
 .sink.split:                                      ; preds = %bb.d, %bb.c
   %.sink = phi i64 [ 1192, %bb.c ], [ 1304, %bb.d ]
   %i.al = getelementptr inbounds nuw i8, ptr %1, i64 %.sink
-  %i.am = load ptr, ptr %i.al, align 8, !tbaa !59
+  %i.am = load ptr, ptr %i.al, align 8, !tbaa !60
   tail call void @BrotliFree(ptr noundef %0, ptr noundef %i.am) #3
   br label %bb.e
 
@@ -173,11 +173,11 @@ bb.a:
   br i1 %i.b, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  store i32 -558043678, ptr %i.a, align 8, !tbaa !63
+  store i32 -558043678, ptr %i.a, align 8, !tbaa !64
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   tail call void @BrotliInitMemoryManager(ptr noundef nonnull %i.c, ptr noundef %0, ptr noundef %1, ptr noundef %2) #3
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 32
-  store ptr null, ptr %i.d, align 8, !tbaa !64
+  store ptr null, ptr %i.d, align 8, !tbaa !65
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -267,23 +267,24 @@ attributes #3 = { nounwind }
 !43 = !{!17, !4, i64 26}
 !44 = !{!17, !5, i64 28}
 !45 = !{!17, !5, i64 32}
-!46 = !{!22, !18, i64 1240}
-!47 = !{!22, !5, i64 1312}
-!48 = distinct !{!48, !52}
-!49 = distinct !{!49, !52}
-!50 = !{!"p1 _ZTS18PreparedDictionary", !10, i64 0}
-!51 = !{!50, !50, i64 0}
-!52 = !{!"llvm.loop.mustprogress"}
-!53 = !{!19, !12, i64 112}
-!54 = !{!19, !13, i64 120}
-!55 = !{!19, !12, i64 136}
-!56 = !{!19, !14, i64 152}
-!57 = !{!19, !11, i64 160}
-!58 = !{!17, !15, i64 0}
-!59 = !{!10, !10, i64 0}
-!60 = !{!"MemoryManager", !10, i64 0, !10, i64 8, !10, i64 16}
-!61 = !{!"p1 int", !10, i64 0}
-!62 = !{!"ManagedDictionary", !5, i64 0, !60, i64 8, !61, i64 32}
-!63 = !{!62, !5, i64 0}
-!64 = !{!62, !61, i64 32}
+!46 = !{!4, !4, i64 0}
+!47 = !{!22, !18, i64 1240}
+!48 = !{!22, !5, i64 1312}
+!49 = distinct !{!49, !53}
+!50 = distinct !{!50, !53}
+!51 = !{!"p1 _ZTS18PreparedDictionary", !10, i64 0}
+!52 = !{!51, !51, i64 0}
+!53 = !{!"llvm.loop.mustprogress"}
+!54 = !{!19, !12, i64 112}
+!55 = !{!19, !13, i64 120}
+!56 = !{!19, !12, i64 136}
+!57 = !{!19, !14, i64 152}
+!58 = !{!19, !11, i64 160}
+!59 = !{!17, !15, i64 0}
+!60 = !{!10, !10, i64 0}
+!61 = !{!"MemoryManager", !10, i64 0, !10, i64 8, !10, i64 16}
+!62 = !{!"p1 int", !10, i64 0}
+!63 = !{!"ManagedDictionary", !5, i64 0, !61, i64 8, !62, i64 32}
+!64 = !{!63, !5, i64 0}
+!65 = !{!63, !62, i64 32}
 end_hunk_0

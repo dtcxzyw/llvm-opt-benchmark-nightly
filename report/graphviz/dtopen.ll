@@ -19,20 +19,20 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 56 ; 2 uses
   store ptr null, ptr %i.d, align 8, !tbaa !14
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i8 0, i64 16, i1 false), !tbaa !15
   %i.e = tail call ptr @dtdisc(ptr noundef nonnull %i.c, ptr noundef nonnull %0) #5 ; 0 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 64
-  store i32 0, ptr %i.f, align 8, !tbaa !15
+  store i32 0, ptr %i.f, align 8, !tbaa !16
   %i.g = getelementptr inbounds nuw i8, ptr %i.c, i64 72
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 16
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.g, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.g, i8 0, i64 24, i1 false), !tbaa !15
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 20
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(36) %.sroa.3.0..sroa_idx, i8 0, i64 36, i1 false)
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.j = load i32, ptr %i.i, align 8, !tbaa !17
-  store i32 %i.j, ptr %i.h, align 8, !tbaa !18
-  %i.k = load ptr, ptr %1, align 8, !tbaa !19
-  store ptr %i.k, ptr %i.c, align 8, !tbaa !20
+  %i.j = load i32, ptr %i.i, align 8, !tbaa !18
+  store i32 %i.j, ptr %i.h, align 8, !tbaa !19
+  %i.k = load ptr, ptr %1, align 8, !tbaa !20
+  store ptr %i.k, ptr %i.c, align 8, !tbaa !21
   store ptr %1, ptr %i.d, align 8, !tbaa !14
   br label %bb.d
 
@@ -75,10 +75,11 @@ attributes #5 = { nounwind }
 !12 = !{!"p1 _ZTS5dt_s_", !8, i64 0}
 !13 = !{!"dt_s_", !8, i64 0, !9, i64 8, !11, i64 16, !8, i64 56, !5, i64 64, !12, i64 72, !12, i64 80, !8, i64 88}
 !14 = !{!13, !8, i64 56}
-!15 = !{!13, !5, i64 64}
-!16 = !{!"", !8, i64 0, !5, i64 8}
-!17 = !{!16, !5, i64 8}
-!18 = !{!5, !5, i64 0}
-!19 = !{!16, !8, i64 0}
-!20 = !{!13, !8, i64 0}
+!15 = !{!8, !8, i64 0}
+!16 = !{!13, !5, i64 64}
+!17 = !{!"", !8, i64 0, !5, i64 8}
+!18 = !{!17, !5, i64 8}
+!19 = !{!5, !5, i64 0}
+!20 = !{!17, !8, i64 0}
+!21 = !{!13, !8, i64 0}
 end_hunk_0

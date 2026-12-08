@@ -18,7 +18,7 @@ $_ZNSt6vectorIjSaIjEE17_M_default_appendEm = comdat any
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define void @_ZN5draco16DirectBitDecoderC2Ev(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(36) initializes((0, 36)) %0) unnamed_addr #0 align 2 {
 bb.a:
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(36) %0, i8 0, i64 36, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(36) %0, i8 0, i64 36, i1 false), !tbaa !21
   ret void
 }
 
@@ -100,18 +100,18 @@ _ZN5draco16DirectBitDecoder5ClearEv.exit:         ; preds = %bb.a, %_ZSt8_Destro
   %i.f = ptrtoint ptr %i.a to i64
   store i64 %i.f, ptr %i.e, align 8, !tbaa !19
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  %i.h = load i64, ptr %i.g, align 8, !tbaa !27   ; 2 uses
+  %i.h = load i64, ptr %i.g, align 8, !tbaa !28   ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 5 uses
-  %i.j = load i64, ptr %i.i, align 8, !tbaa !28   ; 2 uses
+  %i.j = load i64, ptr %i.i, align 8, !tbaa !29   ; 2 uses
   %i.k = add i64 %i.j, 4                          ; 3 uses
   %.not11 = icmp slt i64 %i.h, %i.k
   br i1 %.not11, label %_ZN5draco13DecoderBuffer6DecodeIjEEbPT_.exit, label %bb.b
 
 bb.b:                                             ; preds = %_ZN5draco16DirectBitDecoder5ClearEv.exit
-  %i.l = load ptr, ptr %1, align 8, !tbaa !29
+  %i.l = load ptr, ptr %1, align 8, !tbaa !30
   %i.m = getelementptr inbounds i8, ptr %i.l, i64 %i.j
   %i.n = load i32, ptr %i.m, align 1              ; 4 uses
-  store i64 %i.k, ptr %i.i, align 8, !tbaa !28
+  store i64 %i.k, ptr %i.i, align 8, !tbaa !29
   %i.o = icmp ne i32 %i.n, 0
   %i.p = and i32 %i.n, 3
   %.not = icmp eq i32 %i.p, 0
@@ -128,20 +128,20 @@ _ZNSt6vectorIjSaIjEE6resizeEm.exit:               ; preds = %bb.c
   %i.t = lshr exact i32 %i.n, 2
   %i.u = zext nneg i32 %i.t to i64
   tail call void @_ZNSt6vectorIjSaIjEE17_M_default_appendEm(ptr noundef nonnull align 8 dereferenceable(24) %0, i64 noundef %i.u)
-  %.pre13 = load i64, ptr %i.i, align 8, !tbaa !28 ; 2 uses
-  %.pre = load i64, ptr %i.g, align 8, !tbaa !27
+  %.pre13 = load i64, ptr %i.i, align 8, !tbaa !29 ; 2 uses
+  %.pre = load i64, ptr %i.g, align 8, !tbaa !28
   %i.v = add i64 %.pre13, %i.q
   %.not12 = icmp slt i64 %.pre, %i.v
   br i1 %.not12, label %_ZN5draco13DecoderBuffer6DecodeIjEEbPT_.exit, label %bb.d
 
 bb.d:                                             ; preds = %_ZNSt6vectorIjSaIjEE6resizeEm.exit
   %i.w = load ptr, ptr %0, align 8, !tbaa !11
-  %i.x = load ptr, ptr %1, align 8, !tbaa !29
+  %i.x = load ptr, ptr %1, align 8, !tbaa !30
   %i.y = getelementptr inbounds i8, ptr %i.x, i64 %.pre13
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.w, ptr align 1 %i.y, i64 %i.q, i1 false)
-  %i.z = load i64, ptr %i.i, align 8, !tbaa !28
+  %i.z = load i64, ptr %i.i, align 8, !tbaa !29
   %i.aa = add i64 %i.z, %i.q
-  store i64 %i.aa, ptr %i.i, align 8, !tbaa !28
+  store i64 %i.aa, ptr %i.i, align 8, !tbaa !29
   %i.ab = load ptr, ptr %0, align 8, !tbaa !19
   %i.ac = ptrtoint ptr %i.ab to i64
   store i64 %i.ac, ptr %i.e, align 8, !tbaa !19
@@ -187,7 +187,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not28, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  store i32 0, ptr %i.b, align 4, !tbaa !30
+  store i32 0, ptr %i.b, align 4, !tbaa !31
   %i.p = getelementptr i8, ptr %i.b, i64 4        ; 3 uses
   %i.q = add nsw i64 %1, -1                       ; 2 uses
   %i.r = icmp eq i64 %i.q, 0
@@ -195,7 +195,7 @@ bb.c:                                             ; preds = %bb.b
 
 _ZSt6fill_nIPjmjET_S1_T0_RKT1_.exit.loopexit.i.i.i: ; preds = %bb.c
   %.idx.i.i.i.i.i = shl nuw nsw i64 %i.q, 2       ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr align 4 %i.p, i8 0, i64 %.idx.i.i.i.i.i, i1 false), !tbaa !30
+  tail call void @llvm.memset.p0.i64(ptr align 4 %i.p, i8 0, i64 %.idx.i.i.i.i.i, i1 false), !tbaa !31
   %i.s = getelementptr inbounds nuw i8, ptr %i.p, i64 %.idx.i.i.i.i.i
   br label %_ZSt27__uninitialized_default_n_aIPjmjET_S1_T0_RSaIT1_E.exit
 
@@ -219,7 +219,7 @@ _ZNKSt6vectorIjSaIjEE12_M_check_lenEmPKc.exit:    ; preds = %bb.d
   %i.w = shl nuw nsw i64 %i.v, 2
   %i.x = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.w) #13 ; 4 uses
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 %i.f ; 3 uses
-  store i32 0, ptr %i.y, align 4, !tbaa !30
+  store i32 0, ptr %i.y, align 4, !tbaa !31
   %i.z = add nsw i64 %1, -1                       ; 2 uses
   %i.aa = icmp eq i64 %i.z, 0
   br i1 %i.aa, label %_ZSt27__uninitialized_default_n_aIPjmjET_S1_T0_RSaIT1_E.exit33, label %_ZSt6fill_nIPjmjET_S1_T0_RKT1_.exit.loopexit.i.i.i30
@@ -227,7 +227,7 @@ _ZNKSt6vectorIjSaIjEE12_M_check_lenEmPKc.exit:    ; preds = %bb.d
 _ZSt6fill_nIPjmjET_S1_T0_RKT1_.exit.loopexit.i.i.i30: ; preds = %_ZNKSt6vectorIjSaIjEE12_M_check_lenEmPKc.exit
   %i.ab = getelementptr i8, ptr %i.y, i64 4
   %.idx.i.i.i.i.i31 = shl nuw nsw i64 %i.z, 2
-  tail call void @llvm.memset.p0.i64(ptr align 4 %i.ab, i8 0, i64 %.idx.i.i.i.i.i31, i1 false), !tbaa !30
+  tail call void @llvm.memset.p0.i64(ptr align 4 %i.ab, i8 0, i64 %.idx.i.i.i.i.i31, i1 false), !tbaa !31
   br label %_ZSt27__uninitialized_default_n_aIPjmjET_S1_T0_RSaIT1_E.exit33
 
 _ZSt27__uninitialized_default_n_aIPjmjET_S1_T0_RSaIT1_E.exit33: ; preds = %_ZSt6fill_nIPjmjET_S1_T0_RKT1_.exit.loopexit.i.i.i30, %_ZNKSt6vectorIjSaIjEE12_M_check_lenEmPKc.exit
@@ -320,14 +320,15 @@ attributes #13 = { builtin allocsize(0) memory(inaccessiblemem: readwrite, errno
 !18 = !{!17, !5, i64 32}
 !19 = !{!9, !9, i64 0}
 !20 = !{!10, !9, i64 16}
-!21 = !{!"p1 omnipotent char", !8, i64 0}
-!22 = !{!"long", !4, i64 0}
-!23 = !{!"_ZTSN5draco13DecoderBuffer10BitDecoderE", !21, i64 0, !21, i64 8, !22, i64 16}
-!24 = !{!"bool", !4, i64 0}
-!25 = !{!"short", !4, i64 0}
-!26 = !{!"_ZTSN5draco13DecoderBufferE", !21, i64 0, !22, i64 8, !22, i64 16, !23, i64 24, !24, i64 48, !25, i64 50}
-!27 = !{!26, !22, i64 8}
-!28 = !{!26, !22, i64 16}
-!29 = !{!26, !21, i64 0}
-!30 = !{!5, !5, i64 0}
+!21 = !{!4, !4, i64 0}
+!22 = !{!"p1 omnipotent char", !8, i64 0}
+!23 = !{!"long", !4, i64 0}
+!24 = !{!"_ZTSN5draco13DecoderBuffer10BitDecoderE", !22, i64 0, !22, i64 8, !23, i64 16}
+!25 = !{!"bool", !4, i64 0}
+!26 = !{!"short", !4, i64 0}
+!27 = !{!"_ZTSN5draco13DecoderBufferE", !22, i64 0, !23, i64 8, !23, i64 16, !24, i64 24, !25, i64 48, !26, i64 50}
+!28 = !{!27, !23, i64 8}
+!29 = !{!27, !23, i64 16}
+!30 = !{!27, !22, i64 0}
+!31 = !{!5, !5, i64 0}
 end_hunk_0

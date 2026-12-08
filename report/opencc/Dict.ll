@@ -204,7 +204,7 @@ define void @_ZNK6opencc4Dict16MatchAllPrefixesEPKcm(ptr dead_on_unwind noalias 
   %i.a = alloca i64, align 8                      ; 6 uses
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false), !tbaa !32
   %i.b = load ptr, ptr %1, align 8, !tbaa !20
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   %i.d = load ptr, ptr %i.c, align 8
@@ -314,9 +314,9 @@ bb.g:                                             ; preds = %_ZNSt7__cxx1112basi
   br i1 %.not.i, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  store ptr %i.ad, ptr %i.l, align 8, !tbaa !31
+  store ptr %i.ad, ptr %i.l, align 8, !tbaa !34
   %i.aj = getelementptr inbounds nuw i8, ptr %i.l, i64 8 ; 2 uses
-  store ptr %i.aj, ptr %i.i, align 8, !tbaa !35
+  store ptr %i.aj, ptr %i.i, align 8, !tbaa !36
   br label %_ZNSt6vectorIPKN6opencc9DictEntryESaIS3_EE9push_backERKS3_.exit
 
 bb.i:                                             ; preds = %bb.g
@@ -349,7 +349,7 @@ _ZNKSt6vectorIPKN6opencc9DictEntryESaIS3_EE12_M_check_lenEmPKc.exit.i.i: ; preds
 
 .noexc29:                                         ; preds = %_ZNKSt6vectorIPKN6opencc9DictEntryESaIS3_EE12_M_check_lenEmPKc.exit.i.i
   %i.av = getelementptr inbounds i8, ptr %i.au, i64 %i.am ; 2 uses
-  store ptr %i.ad, ptr %i.av, align 8, !tbaa !31
+  store ptr %i.ad, ptr %i.av, align 8, !tbaa !34
   %i.aw = icmp sgt i64 %i.am, 0
   br i1 %i.aw, label %bb.k, label %_ZNSt6vectorIPKN6opencc9DictEntryESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit16.i.i
 
@@ -367,9 +367,9 @@ bb.l:                                             ; preds = %_ZNSt6vectorIPKN6op
   br label %_ZNSt6vectorIPKN6opencc9DictEntryESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i
 
 _ZNSt6vectorIPKN6opencc9DictEntryESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i: ; preds = %bb.l, %_ZNSt6vectorIPKN6opencc9DictEntryESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit16.i.i
-  store ptr %i.ax, ptr %i.i, align 8, !tbaa !35
+  store ptr %i.ax, ptr %i.i, align 8, !tbaa !36
   %i.ay = getelementptr inbounds nuw [8 x i8], ptr %i.au, i64 %i.as ; 2 uses
-  store ptr %i.ay, ptr %i.j, align 8, !tbaa !36
+  store ptr %i.ay, ptr %i.j, align 8, !tbaa !37
   br label %_ZNSt6vectorIPKN6opencc9DictEntryESaIS3_EE9push_backERKS3_.exit
 
 .loopexit46:                                      ; preds = %.noexc.i
@@ -499,9 +499,9 @@ bb.a:
 ; Function Attrs: mustprogress nounwind uwtable
 define linkonce_odr void @_ZNK6opencc4Dict16MatchPrefixValueEPKcm(ptr dead_on_unwind noalias writable sret(%"struct.opencc::PrefixMatchView") align 8 %0, ptr noundef nonnull align 8 dereferenceable(8) %1, ptr noundef %2, i64 noundef %3) unnamed_addr #2 comdat align 2 {
 bb.a:
-  store i8 0, ptr %0, align 8, !tbaa !40
+  store i8 0, ptr %0, align 8, !tbaa !41
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.a, i8 0, i64 40, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.a, i8 0, i64 40, i1 false), !tbaa !17
   ret void
 }
 
@@ -622,21 +622,21 @@ bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 13 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #18
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !45)
-  %i.b = load ptr, ptr %1, align 8, !tbaa !16, !noalias !45
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !46)
+  %i.b = load ptr, ptr %1, align 8, !tbaa !16, !noalias !46
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.d = load i64, ptr %i.c, align 8, !tbaa !18, !noalias !45 ; 3 uses
+  %i.d = load i64, ptr %i.c, align 8, !tbaa !18, !noalias !46 ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 8 uses
-  store ptr %i.e, ptr %2, align 8, !tbaa !12, !alias.scope !46
+  store ptr %i.e, ptr %2, align 8, !tbaa !12, !alias.scope !47
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 4 uses
-  store i64 0, ptr %i.f, align 8, !tbaa !18, !alias.scope !46
-  store i8 0, ptr %i.e, align 8, !tbaa !17, !alias.scope !46
+  store i64 0, ptr %i.f, align 8, !tbaa !18, !alias.scope !47
+  store i8 0, ptr %i.e, align 8, !tbaa !17, !alias.scope !47
   %i.g = add i64 %i.d, 14
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEm(ptr noundef nonnull align 8 dereferenceable(32) %2, i64 noundef %i.g)
           to label %bb.b unwind label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.h = load i64, ptr %i.f, align 8, !tbaa !18, !alias.scope !46
+  %i.h = load i64, ptr %i.f, align 8, !tbaa !18, !alias.scope !47
   %i.i = add i64 %i.h, -4611686018427387890
   %i.j = icmp ult i64 %i.i, 14
   br i1 %i.j, label %.invoke.i.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i.i.i
@@ -646,7 +646,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.ex
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKcm.exit.i.i unwind label %bb.c ; 0 uses
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKcm.exit.i.i: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i.i.i
-  %i.l = load i64, ptr %i.f, align 8, !tbaa !18, !alias.scope !46
+  %i.l = load i64, ptr %i.f, align 8, !tbaa !18, !alias.scope !47
   %i.m = sub i64 4611686018427387903, %i.l
   %i.n = icmp ult i64 %i.m, %i.d
   br i1 %i.n, label %.invoke.i.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i10.i.i
@@ -665,12 +665,12 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.ex
 bb.c:                                             ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i10.i.i, %.invoke.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i.i.i, %bb.a
   %i.p = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %i.q = load ptr, ptr %2, align 8, !tbaa !16, !alias.scope !46 ; 2 uses
+  %i.q = load ptr, ptr %2, align 8, !tbaa !16, !alias.scope !47 ; 2 uses
   %i.r = icmp eq ptr %i.q, %i.e
   br i1 %i.r, label %common.resume, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i: ; preds = %bb.c
-  %i.s = load i64, ptr %i.e, align 8, !tbaa !17, !alias.scope !46
+  %i.s = load i64, ptr %i.e, align 8, !tbaa !17, !alias.scope !47
   %i.t = add i64 %i.s, 1
   call void @_ZdlPvm(ptr noundef %i.q, i64 noundef %i.t) #19
   br label %common.resume
@@ -972,21 +972,22 @@ attributes #21 = { noreturn nounwind }
 !27 = !{!26}
 !28 = !{!"branch_weights", !"expected", i32 1, i32 2000}
 !29 = distinct !{!29, !21}
-!30 = !{!"p1 _ZTSN6opencc9DictEntryE", !9, i64 0}
-!31 = !{!30, !30, i64 0}
-!32 = !{!"any p2 pointer", !9, i64 0}
-!33 = !{!"p2 _ZTSN6opencc9DictEntryE", !32, i64 0}
-!34 = !{!"_ZTSNSt12_Vector_baseIPKN6opencc9DictEntryESaIS3_EE17_Vector_impl_dataE", !33, i64 0, !33, i64 8, !33, i64 16}
-!35 = !{!34, !33, i64 8}
-!36 = !{!34, !33, i64 16}
-!37 = !{!"bool", !5, i64 0}
-!38 = !{!"_ZTSSt17basic_string_viewIcSt11char_traitsIcEE", !13, i64 0, !10, i64 8}
-!39 = !{!"_ZTSN6opencc15PrefixMatchViewE", !37, i64 0, !13, i64 8, !38, i64 16, !38, i64 32}
-!40 = !{!39, !37, i64 0}
-!41 = distinct !{!41, i1 true, !"_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_RKS8_"}
-!42 = distinct !{!42, !41, !"_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_RKS8_: argument 0"}
-!43 = distinct !{!43, i1 true, !"_ZSt12__str_concatINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEET_PKNS6_10value_typeENS6_9size_typeES9_SA_RKNS6_14allocator_typeE"}
-!44 = distinct !{!44, !43, !"_ZSt12__str_concatINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEET_PKNS6_10value_typeENS6_9size_typeES9_SA_RKNS6_14allocator_typeE: argument 0"}
-!45 = !{!42}
-!46 = !{!44, !42}
+!30 = !{!"any p2 pointer", !9, i64 0}
+!31 = !{!"p2 _ZTSN6opencc9DictEntryE", !30, i64 0}
+!32 = !{!31, !31, i64 0}
+!33 = !{!"p1 _ZTSN6opencc9DictEntryE", !9, i64 0}
+!34 = !{!33, !33, i64 0}
+!35 = !{!"_ZTSNSt12_Vector_baseIPKN6opencc9DictEntryESaIS3_EE17_Vector_impl_dataE", !31, i64 0, !31, i64 8, !31, i64 16}
+!36 = !{!35, !31, i64 8}
+!37 = !{!35, !31, i64 16}
+!38 = !{!"bool", !5, i64 0}
+!39 = !{!"_ZTSSt17basic_string_viewIcSt11char_traitsIcEE", !13, i64 0, !10, i64 8}
+!40 = !{!"_ZTSN6opencc15PrefixMatchViewE", !38, i64 0, !13, i64 8, !39, i64 16, !39, i64 32}
+!41 = !{!40, !38, i64 0}
+!42 = distinct !{!42, i1 true, !"_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_RKS8_"}
+!43 = distinct !{!43, !42, !"_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_RKS8_: argument 0"}
+!44 = distinct !{!44, i1 true, !"_ZSt12__str_concatINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEET_PKNS6_10value_typeENS6_9size_typeES9_SA_RKNS6_14allocator_typeE"}
+!45 = distinct !{!45, !44, !"_ZSt12__str_concatINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEET_PKNS6_10value_typeENS6_9size_typeES9_SA_RKNS6_14allocator_typeE: argument 0"}
+!46 = !{!43}
+!47 = !{!45, !43}
 end_hunk_0

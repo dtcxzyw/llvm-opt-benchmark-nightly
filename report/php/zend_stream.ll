@@ -202,7 +202,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   tail call void @zend_llist_del_element(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @compiler_globals, i64 88), ptr noundef nonnull %0, ptr noundef nonnull @zend_compare_file_handles) #15
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 40
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false), !tbaa !46
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
@@ -310,7 +310,7 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %.sink.split, %bb.b, %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !46   ; 5 uses
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !47   ; 5 uses
   %.not25 = icmp eq ptr %i.i, null
   br i1 %.not25, label %bb.k, label %bb.h
 
@@ -335,7 +335,7 @@ bb.j:                                             ; preds = %bb.i
   br label %zend_string_release_ex.exit
 
 zend_string_release_ex.exit:                      ; preds = %bb.h, %bb.i, %bb.j
-  store ptr null, ptr %i.h, align 8, !tbaa !46
+  store ptr null, ptr %i.h, align 8, !tbaa !47
   br label %bb.k
 
 bb.k:                                             ; preds = %zend_string_release_ex.exit, %bb.g
@@ -495,5 +495,6 @@ attributes #16 = { nounwind allocsize(1) }
 !43 = !{!17, !14, i64 58}
 !44 = !{i8 0, i8 2}
 !45 = !{}
-!46 = !{!17, !13, i64 48}
+!46 = !{!13, !13, i64 0}
+!47 = !{!17, !13, i64 48}
 end_hunk_0

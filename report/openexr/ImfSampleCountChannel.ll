@@ -48,7 +48,7 @@ bb.a:
   tail call void @_ZN7Imf_3_412ImageChannelC2ERNS_10ImageLevelEiib(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(40) %1, i32 noundef 1, i32 noundef 1, i1 noundef zeroext false)
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN7Imf_3_418SampleCountChannelE, i64 16), ptr %0, align 8, !tbaa !9
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 48
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.a, i8 0, i64 56, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.a, i8 0, i64 56, i1 false), !tbaa !42
   invoke void @_ZN7Imf_3_418SampleCountChannel6resizeEv(ptr noundef nonnull align 8 dereferenceable(104) %0)
           to label %bb.b unwind label %bb.c
 
@@ -137,9 +137,9 @@ bb.a:
   %i.e = sext i32 %i.d to i64
   %i.f = shl nsw i64 %i.e, 2
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.h = load i32, ptr %i.g, align 8, !tbaa !42
+  %i.h = load i32, ptr %i.g, align 8, !tbaa !43
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 20
-  %i.j = load i32, ptr %i.i, align 4, !tbaa !43
+  %i.j = load i32, ptr %i.i, align 4, !tbaa !44
   tail call void @_ZN7Imf_3_45SliceC1ENS_9PixelTypeEPcmmiidbb(ptr noundef nonnull align 8 dereferenceable(50) %0, i32 noundef 0, ptr noundef %i.b, i64 noundef 4, i64 noundef %i.f, i32 noundef %i.h, i32 noundef %i.j, double noundef 0.000000e+00, i1 noundef zeroext false, i1 noundef zeroext false)
   ret void
 }
@@ -394,7 +394,7 @@ bb.u:                                             ; preds = %bb.t
   %i.dt = add nuw i64 %.069, 1                    ; 2 uses
   %i.du = load i64, ptr %i.br, align 8, !tbaa !31
   %i.dv = icmp ult i64 %i.dt, %i.du
-  br i1 %i.dv, label %.lr.ph, label %._crit_edge.loopexit, !llvm.loop !44
+  br i1 %i.dv, label %.lr.ph, label %._crit_edge.loopexit, !llvm.loop !45
 
 ._crit_edge.loopexit:                             ; preds = %bb.u
   %.pre71 = load ptr, ptr %i.cl, align 8, !tbaa !20
@@ -525,7 +525,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %.0 = phi i32 [ %i.l, %.preheader ], [ 1, %bb.b ] ; 3 uses
   %i.k = icmp ult i32 %.0, %0
   %i.l = shl nuw i32 %.0, 1
-  br i1 %i.k, label %.preheader, label %.loopexit, !llvm.loop !45
+  br i1 %i.k, label %.preheader, label %.loopexit, !llvm.loop !46
 
 .loopexit:                                        ; preds = %.preheader, %bb.a
   %.011 = phi i32 [ 0, %bb.a ], [ %.0, %.preheader ]
@@ -617,7 +617,7 @@ bb.c:                                             ; preds = %_ZStlsISt11char_tra
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit18 unwind label %bb.f ; 0 uses
 
 _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit18: ; preds = %bb.c
-  %i.h = load i32, ptr %i.b, align 8, !tbaa !47
+  %i.h = load i32, ptr %i.b, align 8, !tbaa !48
   %i.i = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSolsEi(ptr noundef nonnull align 8 dereferenceable(8) %i.f, i32 noundef %i.h)
           to label %bb.d unwind label %bb.f
 
@@ -681,7 +681,7 @@ bb.i:                                             ; preds = %bb.a
   %i.aa = load i32, ptr %i.s, align 4, !tbaa !22
   %i.ab = sext i32 %i.aa to i64
   %i.ac = icmp slt i64 %indvars.iv.next, %i.ab
-  br i1 %i.ac, label %.lr.ph, label %._crit_edge, !llvm.loop !46
+  br i1 %i.ac, label %.lr.ph, label %._crit_edge, !llvm.loop !47
 
 bb.j:                                             ; preds = %bb.e
   unreachable
@@ -738,12 +738,12 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.l = add nuw i64 %.0913, 1                    ; 2 uses
   %i.m = load i64, ptr %i.a, align 8, !tbaa !31
   %i.n = icmp ult i64 %i.l, %i.m
-  br i1 %i.n, label %bb.b, label %._crit_edge, !llvm.loop !48
+  br i1 %i.n, label %bb.b, label %._crit_edge, !llvm.loop !49
 
 ._crit_edge:                                      ; preds = %bb.b, %bb.a
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.o, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.o, i8 0, i64 24, i1 false), !tbaa !30
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !23, !nonnull !24, !align !25
   invoke void @_ZN7Imf_3_414DeepImageLevel21initializeSampleListsEv(ptr noundef nonnull align 8 dereferenceable(192) %i.q)
           to label %bb.h unwind label %bb.c
@@ -822,7 +822,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false), !tbaa !30
   %i.d = load i64, ptr %i.c, align 8, !tbaa !31
   %.not = icmp eq i64 %i.d, 0
   br i1 %.not, label %._crit_edge, label %.lr.ph
@@ -863,7 +863,7 @@ bb.c:                                             ; preds = %bb.b
   %i.y = add nuw i64 %.01116, 1                   ; 2 uses
   %i.z = load i64, ptr %i.c, align 8, !tbaa !31
   %i.aa = icmp ult i64 %i.y, %i.z
-  br i1 %i.aa, label %bb.b, label %._crit_edge, !llvm.loop !49
+  br i1 %i.aa, label %bb.b, label %._crit_edge, !llvm.loop !50
 
 ._crit_edge:                                      ; preds = %bb.c, %bb.a
   %i.ab = phi i64 [ 0, %bb.a ], [ %i.x, %bb.c ]   ; 2 uses
@@ -970,7 +970,7 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.f, %bb.e
   store ptr null, ptr %i.a, align 8, !tbaa !18
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 4 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false), !tbaa !51
   %i.k = load i64, ptr %i.j, align 8, !tbaa !31   ; 2 uses
   %i.l = icmp ugt i64 %i.k, 4611686018427387903
   %i.m = shl i64 %i.k, 2
@@ -1022,7 +1022,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.g
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 80
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.au, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.au, i8 0, i64 24, i1 false), !tbaa !30
   ret void
 }
 
@@ -1101,12 +1101,14 @@ attributes #18 = { noreturn nounwind }
 !39 = !{!"llvm.loop.mustprogress"}
 !40 = !{!32, !5, i64 0}
 !41 = !{!32, !5, i64 4}
-!42 = !{!14, !5, i64 16}
-!43 = !{!14, !5, i64 20}
-!44 = distinct !{!44, !39}
+!42 = !{!4, !4, i64 0}
+!43 = !{!14, !5, i64 16}
+!44 = !{!14, !5, i64 20}
 !45 = distinct !{!45, !39}
 !46 = distinct !{!46, !39}
-!47 = !{!14, !5, i64 32}
-!48 = distinct !{!48, !39}
+!47 = distinct !{!47, !39}
+!48 = !{!14, !5, i64 32}
 !49 = distinct !{!49, !39}
+!50 = distinct !{!50, !39}
+!51 = !{!10, !10, i64 0}
 end_hunk_0

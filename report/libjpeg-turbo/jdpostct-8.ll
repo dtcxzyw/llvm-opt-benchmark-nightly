@@ -46,28 +46,28 @@ bb.d:                                             ; preds = %.sink.split, %bb.b,
   %i.r = getelementptr inbounds nuw i8, ptr %i.p, i64 32 ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.p, i64 40
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 108
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.r, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.r, i8 0, i64 16, i1 false), !tbaa !65
   %i.u = load i32, ptr %i.t, align 4, !tbaa !43
   %.not39 = icmp eq i32 %i.u, 0
   br i1 %.not39, label %bb.h, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 412
-  %i.w = load i32, ptr %i.v, align 4, !tbaa !65   ; 3 uses
+  %i.w = load i32, ptr %i.v, align 4, !tbaa !66   ; 3 uses
   %i.x = getelementptr inbounds nuw i8, ptr %i.p, i64 48 ; 2 uses
   store i32 %i.w, ptr %i.x, align 8, !tbaa !44
   %.not40 = icmp eq i32 %1, 0
   %i.y = load ptr, ptr %i.m, align 8, !tbaa !37   ; 2 uses
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 136
-  %i.aa = load i32, ptr %i.z, align 8, !tbaa !66
+  %i.aa = load i32, ptr %i.z, align 8, !tbaa !67
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 144
-  %i.ac = load i32, ptr %i.ab, align 8, !tbaa !67
+  %i.ac = load i32, ptr %i.ab, align 8, !tbaa !68
   %i.ad = mul i32 %i.ac, %i.aa                    ; 2 uses
   br i1 %.not40, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.ae = getelementptr inbounds nuw i8, ptr %i.y, i64 32
-  %i.af = load ptr, ptr %i.ae, align 8, !tbaa !68
+  %i.af = load ptr, ptr %i.ae, align 8, !tbaa !69
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 140
   %i.ah = load i32, ptr %i.ag, align 4, !tbaa !45
   %i.ai = zext i32 %i.ah to i64
@@ -81,7 +81,7 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.e
   %i.ao = getelementptr inbounds nuw i8, ptr %i.y, i64 16
-  %i.ap = load ptr, ptr %i.ao, align 8, !tbaa !69
+  %i.ap = load ptr, ptr %i.ao, align 8, !tbaa !70
   %i.aq = tail call ptr %i.ap(ptr noundef nonnull %0, i32 noundef 1, i32 noundef %i.ad, i32 noundef %i.w) #5
   store ptr %i.aq, ptr %i.s, align 8, !tbaa !47
   br label %bb.h
@@ -112,7 +112,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store ptr @post_process_1pass, ptr %i.e, align 8, !tbaa !70
+  store ptr @post_process_1pass, ptr %i.e, align 8, !tbaa !71
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 40 ; 2 uses
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !47
   %i.h = icmp eq ptr %i.g, null
@@ -137,7 +137,7 @@ bb.e:                                             ; preds = %bb.b
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 8
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !51
   %i.v = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store ptr %i.u, ptr %i.v, align 8, !tbaa !70
+  store ptr %i.u, ptr %i.v, align 8, !tbaa !71
   br label %bb.m
 
 bb.f:                                             ; preds = %bb.a
@@ -156,7 +156,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.g, %bb.f
   %i.ac = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store ptr @post_process_prepass, ptr %i.ac, align 8, !tbaa !70
+  store ptr @post_process_prepass, ptr %i.ac, align 8, !tbaa !71
   br label %bb.m
 
 bb.i:                                             ; preds = %bb.a
@@ -175,7 +175,7 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.j, %bb.i
   %i.aj = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store ptr @post_process_2pass, ptr %i.aj, align 8, !tbaa !70
+  store ptr @post_process_2pass, ptr %i.aj, align 8, !tbaa !71
   br label %bb.m
 
 bb.l:                                             ; preds = %bb.a
@@ -477,10 +477,11 @@ attributes #5 = { nounwind }
 !62 = !{!4, !4, i64 0}
 !63 = !{!38, !8, i64 0}
 !64 = !{!42, !8, i64 0}
-!65 = !{!31, !5, i64 412}
-!66 = !{!31, !5, i64 136}
-!67 = !{!31, !5, i64 144}
-!68 = !{!38, !8, i64 32}
-!69 = !{!38, !8, i64 16}
-!70 = !{!42, !8, i64 8}
+!65 = !{!8, !8, i64 0}
+!66 = !{!31, !5, i64 412}
+!67 = !{!31, !5, i64 136}
+!68 = !{!31, !5, i64 144}
+!69 = !{!38, !8, i64 32}
+!70 = !{!38, !8, i64 16}
+!71 = !{!42, !8, i64 8}
 end_hunk_0

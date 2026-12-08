@@ -22,7 +22,7 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define void @_Z14toku_empty_dbtv(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.__toku_dbt) align 8 captures(none) initializes((0, 32)) %0) local_unnamed_addr #0 {
 bb.a:
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, i8 0, i64 32, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, i8 0, i64 32, i1 false), !tbaa.struct !18
   ret void
 }
 
@@ -89,7 +89,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i32 0, ptr %i.a, align 8, !tbaa !12
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 0, ptr %i.b, align 8, !tbaa !15
+  store i64 0, ptr %i.b, align 8, !tbaa !19
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.d = load i64, ptr %i.c, align 8, !tbaa !14
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -119,7 +119,7 @@ bb.a:
 define void @_Z17toku_sdbt_cleanupP10simple_dbt(ptr nofree noundef captures(none) initializes((0, 8)) %0) local_unnamed_addr #2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !17   ; 2 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !21   ; 2 uses
   %.not = icmp eq ptr %i.b, null
   br i1 %.not, label %bb.c, label %bb.b
 
@@ -247,7 +247,11 @@ attributes #6 = { mustprogress nofree norecurse nosync nounwind willreturn memor
 !12 = !{!11, !6, i64 24}
 !13 = !{!11, !9, i64 0}
 !14 = !{!11, !10, i64 8}
-!15 = !{!11, !10, i64 16}
-!16 = !{!"_ZTS10simple_dbt", !6, i64 0, !9, i64 8}
-!17 = !{!16, !9, i64 8}
+!15 = !{!9, !9, i64 0}
+!16 = !{!10, !10, i64 0}
+!17 = !{!6, !6, i64 0}
+!18 = !{i64 0, i64 8, !15, i64 8, i64 8, !16, i64 16, i64 8, !16, i64 24, i64 4, !17}
+!19 = !{!11, !10, i64 16}
+!20 = !{!"_ZTS10simple_dbt", !6, i64 0, !9, i64 8}
+!21 = !{!20, !9, i64 8}
 end_hunk_0

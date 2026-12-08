@@ -45,11 +45,11 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d
   %i.k = getelementptr inbounds nuw i8, ptr %i.i, i64 24 ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %i.i, i64 8
-  store ptr %0, ptr %i.l, align 8, !tbaa !36
+  store ptr %0, ptr %i.l, align 8, !tbaa !37
   store ptr %1, ptr %i.i, align 8, !tbaa !19
   %i.m = load ptr, ptr %i.h, align 8, !tbaa !14
   %i.n = getelementptr inbounds nuw i8, ptr %i.i, i64 16
-  store ptr %i.m, ptr %i.n, align 8, !tbaa !37
+  store ptr %i.m, ptr %i.n, align 8, !tbaa !38
   %i.o = getelementptr inbounds nuw i8, ptr %i.i, i64 8336 ; 3 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.i, i64 8352
   store ptr %i.o, ptr %i.p, align 8, !tbaa !20
@@ -158,8 +158,8 @@ bb.p:                                             ; preds = %bb.l
   store ptr null, ptr %i.au, align 8, !tbaa !32
   %i.av = getelementptr inbounds nuw i8, ptr %i.i, i64 56
   store i32 0, ptr %i.av, align 8, !tbaa !33
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(36) %i.i, i8 0, i64 36, i1 false)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.at, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(36) %i.i, i8 0, i64 36, i1 false), !tbaa !29
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.at, i8 0, i64 24, i1 false), !tbaa !34
   call void @ft_mem_free(ptr noundef %i.f, ptr noundef nonnull %i.i) #5
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr null, ptr %i.aw, align 8, !tbaa !29
@@ -167,11 +167,11 @@ bb.p:                                             ; preds = %bb.l
   store i64 %spec.store.select.i, ptr %i.ax, align 8, !tbaa !31
   %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 0, ptr %i.ay, align 8, !tbaa !30
-  store ptr %i.an, ptr %0, align 8, !tbaa !34
+  store ptr %i.an, ptr %0, align 8, !tbaa !35
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store ptr null, ptr %i.az, align 8, !tbaa !35
+  store ptr null, ptr %i.az, align 8, !tbaa !36
   %i.ba = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store ptr @ft_gzip_stream_close, ptr %i.ba, align 8, !tbaa !38
+  store ptr @ft_gzip_stream_close, ptr %i.ba, align 8, !tbaa !39
   br label %bb.r
 
 bb.q:                                             ; preds = %bb.n, %.thread73, %bb.o
@@ -180,11 +180,11 @@ bb.q:                                             ; preds = %bb.n, %.thread73, %
   store i64 %.sink, ptr %i.bb, align 8, !tbaa !31
   %i.bc = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 0, ptr %i.bc, align 8, !tbaa !30
-  store ptr null, ptr %0, align 8, !tbaa !34
+  store ptr null, ptr %0, align 8, !tbaa !35
   %i.bd = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store ptr @ft_gzip_stream_io, ptr %i.bd, align 8, !tbaa !35
+  store ptr @ft_gzip_stream_io, ptr %i.bd, align 8, !tbaa !36
   %i.be = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store ptr @ft_gzip_stream_close, ptr %i.be, align 8, !tbaa !38
+  store ptr @ft_gzip_stream_close, ptr %i.be, align 8, !tbaa !39
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.p, %bb.c, %bb.q, %bb.h, %bb.b
@@ -467,22 +467,22 @@ bb.b:                                             ; preds = %bb.a
   store ptr null, ptr %i.h, align 8, !tbaa !32
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 56
   store i32 0, ptr %i.i, align 8, !tbaa !33
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(36) %i.b, i8 0, i64 36, i1 false)
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.g, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(36) %i.b, i8 0, i64 36, i1 false), !tbaa !29
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.g, i8 0, i64 24, i1 false), !tbaa !34
   tail call void @ft_mem_free(ptr noundef %i.d, ptr noundef nonnull %i.b) #5
   store ptr null, ptr %i.a, align 8, !tbaa !29
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.k = load ptr, ptr %i.j, align 8, !tbaa !35
+  %i.k = load ptr, ptr %i.j, align 8, !tbaa !36
   %.not11 = icmp eq ptr %i.k, null
   br i1 %.not11, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %i.l = load ptr, ptr %0, align 8, !tbaa !34
+  %i.l = load ptr, ptr %0, align 8, !tbaa !35
   tail call void @ft_mem_free(ptr noundef %i.d, ptr noundef %i.l) #5
-  store ptr null, ptr %0, align 8, !tbaa !34
+  store ptr null, ptr %0, align 8, !tbaa !35
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
@@ -520,7 +520,7 @@ bb.b:                                             ; preds = %bb.a
   store i32 %i.d, ptr %i.e, align 8, !tbaa !27
   %i.f = getelementptr inbounds nuw i8, ptr %5, i64 24
   store ptr %1, ptr %i.f, align 8, !tbaa !32
-  %i.g = load i64, ptr %2, align 8, !tbaa !39
+  %i.g = load i64, ptr %2, align 8, !tbaa !40
   %i.h = trunc i64 %i.g to i32
   %i.i = getelementptr inbounds nuw i8, ptr %5, i64 32
   store i32 %i.h, ptr %i.i, align 8, !tbaa !33
@@ -546,8 +546,8 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.c
   %i.q = getelementptr inbounds nuw i8, ptr %5, i64 40
-  %i.r = load i64, ptr %i.q, align 8, !tbaa !40
-  store i64 %i.r, ptr %2, align 8, !tbaa !39
+  %i.r = load i64, ptr %i.q, align 8, !tbaa !41
+  store i64 %i.r, ptr %2, align 8, !tbaa !40
   %i.s = call i32 @inflateEnd(ptr noundef nonnull %5) #5
   br label %bb.f
 
@@ -641,14 +641,14 @@ bb.b:                                             ; preds = %bb.a, %thread-pre-s
 bb.c:                                             ; preds = %bb.b
   %i.j = load ptr, ptr %0, align 8, !tbaa !19     ; 7 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 40
-  %i.l = load ptr, ptr %i.k, align 8, !tbaa !35   ; 2 uses
+  %i.l = load ptr, ptr %i.k, align 8, !tbaa !36   ; 2 uses
   %.not.i = icmp eq ptr %i.l, null
   br i1 %.not.i, label %bb.f, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.m = getelementptr inbounds nuw i8, ptr %i.j, i64 16
   %i.n = load i64, ptr %i.m, align 8, !tbaa !30
-  %i.o = tail call i64 %i.l(ptr noundef nonnull %i.j, i64 noundef %i.n, ptr noundef nonnull %i.g, i64 noundef 4096) #5, !inline_history !41 ; 2 uses
+  %i.o = tail call i64 %i.l(ptr noundef nonnull %i.j, i64 noundef %i.n, ptr noundef nonnull %i.g, i64 noundef 4096) #5, !inline_history !42 ; 2 uses
   %i.p = icmp eq i64 %i.o, 0
   br i1 %i.p, label %bb.e, label %ft_gzip_file_fill_input.exit
 
@@ -675,7 +675,7 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.f
   %i.z = sub i64 %i.t, %i.v
   %spec.store.select.i = tail call i64 @llvm.umin.i64(i64 %i.z, i64 4096) ; 2 uses
-  %i.aa = load ptr, ptr %i.j, align 8, !tbaa !34
+  %i.aa = load ptr, ptr %i.j, align 8, !tbaa !35
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 %i.v
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.g, ptr align 1 %i.ab, i64 %spec.store.select.i, i1 false)
   br label %ft_gzip_file_fill_input.exit
@@ -770,12 +770,13 @@ attributes #5 = { nounwind }
 !31 = !{!13, !11, i64 8}
 !32 = !{!17, !10, i64 24}
 !33 = !{!17, !5, i64 32}
-!34 = !{!13, !10, i64 0}
-!35 = !{!13, !9, i64 40}
-!36 = !{!18, !15, i64 8}
-!37 = !{!18, !12, i64 16}
-!38 = !{!13, !9, i64 48}
-!39 = !{!11, !11, i64 0}
-!40 = !{!17, !11, i64 40}
-!41 = distinct !{null}
+!34 = !{!9, !9, i64 0}
+!35 = !{!13, !10, i64 0}
+!36 = !{!13, !9, i64 40}
+!37 = !{!18, !15, i64 8}
+!38 = !{!18, !12, i64 16}
+!39 = !{!13, !9, i64 48}
+!40 = !{!11, !11, i64 0}
+!41 = !{!17, !11, i64 40}
+!42 = distinct !{null}
 end_hunk_0

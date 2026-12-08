@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %bb.d
   %i.ac = tail call noalias dereferenceable_or_null(24) ptr @zmalloc(i64 noundef 24) #13, !inline_history !321 ; 3 uses
   store ptr @defragLuaScripts, ptr %i.ac, align 8, !tbaa !127
   %i.ad = getelementptr inbounds nuw i8, ptr %i.ac, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ad, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ad, i8 0, i64 16, i1 false), !tbaa !144
   %i.ae = load ptr, ptr @defrag.5, align 8, !tbaa !194
   %i.af = tail call ptr @listAddNodeTail(ptr noundef %i.ae, ptr noundef nonnull %i.ac) #11, !inline_history !321 ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #11
@@ -607,8 +607,8 @@ bb.d:                                             ; preds = %bb.c
   store i32 0, ptr %i.l, align 4
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 32
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 48
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.m, i8 -1, i64 16, i1 false)
-  store i32 0, ptr %i.n, align 8, !tbaa !356
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.m, i8 -1, i64 16, i1 false), !tbaa !356
+  store i32 0, ptr %i.n, align 8, !tbaa !357
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 52
   store i32 0, ptr %i.o, align 4
   %i.p = getelementptr inbounds nuw i8, ptr %i.b, i64 104
@@ -647,7 +647,7 @@ bb.j:                                             ; preds = %bb.a, %bb.i
 }
 
 ; Function Attrs: nounwind uwtable
-define internal void @freeDefragModelContext(ptr noundef %0) #0 !guid !357 {
+define internal void @freeDefragModelContext(ptr noundef %0) #0 !guid !358 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !206
   tail call void @sdsfree(ptr noundef %i.a) #11
@@ -658,37 +658,37 @@ bb.a:
 declare i64 @aeCreateTimeEvent(ptr noundef, i64 noundef, ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 0, 2) i32 @defragStageKvstoreHelper(i64 noundef %0, ptr noundef %1, ptr noundef %2, ptr nofree noundef readonly captures(address_is_null) %3, ptr noundef %4) unnamed_addr #0 !guid !359 {
+define internal fastcc range(i32 0, 2) i32 @defragStageKvstoreHelper(i64 noundef %0, ptr noundef %1, ptr noundef %2, ptr nofree noundef readonly captures(address_is_null) %3, ptr noundef %4) unnamed_addr #0 !guid !360 {
 bb.a:
   %i.a = load i64, ptr getelementptr inbounds nuw (i8, ptr @server, i64 2664), align 8, !tbaa !102 ; 2 uses
   %i.b = load i64, ptr getelementptr inbounds nuw (i8, ptr @server, i64 2696), align 8, !tbaa !143 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 6 uses
-  %i.d = load i32, ptr %i.c, align 8, !tbaa !360
+  %i.d = load i32, ptr %i.c, align 8, !tbaa !361
   %i.e = icmp eq i32 %i.d, -2
   br i1 %i.e, label %.preheader, label %bb.e
 
 .preheader:                                       ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
-  %.pre = load i64, ptr %i.f, align 8, !tbaa !361
+  %.pre = load i64, ptr %i.f, align 8, !tbaa !362
   br label %bb.b
 
 bb.b:                                             ; preds = %.preheader, %bb.c
   %i.g = phi i64 [ %.pre, %.preheader ], [ %i.l, %bb.c ]
-  %i.h = load ptr, ptr %1, align 8, !tbaa !362
+  %i.h = load ptr, ptr %1, align 8, !tbaa !363
   %i.i = tail call i64 @kvstoreDictLUTDefrag(ptr noundef %i.h, i64 noundef %i.g, ptr noundef nonnull @dictDefragTables) #11
-  store i64 %i.i, ptr %i.f, align 8, !tbaa !361
+  store i64 %i.i, ptr %i.f, align 8, !tbaa !362
   %i.j = load ptr, ptr @getMonotonicUs, align 8, !tbaa !144
   %i.k = tail call i64 %i.j() #11
   %.not = icmp ult i64 %i.k, %0
   br i1 %.not, label %bb.c, label %.loopexit
 
 bb.c:                                             ; preds = %bb.b
-  %i.l = load i64, ptr %i.f, align 8, !tbaa !361  ; 2 uses
+  %i.l = load i64, ptr %i.f, align 8, !tbaa !362  ; 2 uses
   %.not39 = icmp eq i64 %i.l, 0
-  br i1 %.not39, label %bb.d, label %bb.b, !llvm.loop !358
+  br i1 %.not39, label %bb.d, label %bb.b, !llvm.loop !359
 
 bb.d:                                             ; preds = %bb.c
-  store i32 -1, ptr %i.c, align 8, !tbaa !360
+  store i32 -1, ptr %i.c, align 8, !tbaa !361
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.a
@@ -731,14 +731,14 @@ bb.j:                                             ; preds = %bb.i, %bb.g
   %.134.us = phi i32 [ 0, %bb.i ], [ %i.n, %bb.g ]
   %.132.us = phi i64 [ %i.x, %bb.i ], [ %.031.us, %bb.g ]
   %.1.us = phi i64 [ %i.y, %bb.i ], [ %.0.us, %bb.g ]
-  %i.z = load i64, ptr %i.m, align 8, !tbaa !361  ; 2 uses
+  %i.z = load i64, ptr %i.m, align 8, !tbaa !362  ; 2 uses
   %.not42.us = icmp eq i64 %i.z, 0
-  %.pre49 = load i32, ptr %i.c, align 8, !tbaa !360 ; 3 uses
+  %.pre49 = load i32, ptr %i.c, align 8, !tbaa !361 ; 3 uses
   br i1 %.not42.us, label %bb.k, label %bb.o
 
 bb.k:                                             ; preds = %bb.j
   %i.aa = icmp eq i32 %.pre49, -1
-  %i.ab = load ptr, ptr %1, align 8, !tbaa !362   ; 2 uses
+  %i.ab = load ptr, ptr %1, align 8, !tbaa !363   ; 2 uses
   br i1 %i.aa, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
@@ -751,20 +751,20 @@ bb.m:                                             ; preds = %bb.k
 
 bb.n:                                             ; preds = %bb.m, %bb.l
   %storemerge.us = phi i32 [ %i.ac, %bb.l ], [ %i.ad, %bb.m ] ; 3 uses
-  store i32 %storemerge.us, ptr %i.c, align 8, !tbaa !360
+  store i32 %storemerge.us, ptr %i.c, align 8, !tbaa !361
   %i.ae = icmp eq i32 %storemerge.us, -1
   br i1 %i.ae, label %.loopexit, label %._crit_edge50
 
 ._crit_edge50:                                    ; preds = %bb.n
-  %.pre51 = load i64, ptr %i.m, align 8, !tbaa !361
+  %.pre51 = load i64, ptr %i.m, align 8, !tbaa !362
   br label %bb.o
 
 bb.o:                                             ; preds = %._crit_edge50, %bb.j
   %i.af = phi i64 [ %.pre51, %._crit_edge50 ], [ %i.z, %bb.j ]
   %i.ag = phi i32 [ %storemerge.us, %._crit_edge50 ], [ %.pre49, %bb.j ]
-  %i.ah = load ptr, ptr %1, align 8, !tbaa !362
+  %i.ah = load ptr, ptr %1, align 8, !tbaa !363
   %i.ai = tail call i64 @kvstoreDictScanDefrag(ptr noundef %i.ah, i32 noundef %i.ag, i64 noundef %i.af, ptr noundef %2, ptr noundef %4, ptr noundef nonnull %1) #11
-  store i64 %i.ai, ptr %i.m, align 8, !tbaa !361
+  store i64 %i.ai, ptr %i.m, align 8, !tbaa !362
   br label %.split.us
 
 .split:                                           ; preds = %bb.e, %bb.z
@@ -802,19 +802,19 @@ bb.t:                                             ; preds = %bb.s, %bb.q
   %.134 = phi i32 [ 0, %bb.s ], [ %i.aj, %bb.q ]
   %.132 = phi i64 [ %i.at, %bb.s ], [ %.031, %bb.q ]
   %.1 = phi i64 [ %i.au, %bb.s ], [ %.0, %bb.q ]
-  %i.av = tail call i32 %3(ptr noundef nonnull %1, i64 noundef %0) #11, !callees !363
+  %i.av = tail call i32 %3(ptr noundef nonnull %1, i64 noundef %0) #11, !callees !364
   %i.aw = icmp eq i32 %i.av, 0
   br i1 %i.aw, label %.loopexit, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
-  %i.ax = load i64, ptr %i.m, align 8, !tbaa !361 ; 2 uses
+  %i.ax = load i64, ptr %i.m, align 8, !tbaa !362 ; 2 uses
   %.not42 = icmp eq i64 %i.ax, 0
-  %.pre47 = load i32, ptr %i.c, align 8, !tbaa !360 ; 3 uses
+  %.pre47 = load i32, ptr %i.c, align 8, !tbaa !361 ; 3 uses
   br i1 %.not42, label %bb.v, label %bb.z
 
 bb.v:                                             ; preds = %bb.u
   %i.ay = icmp eq i32 %.pre47, -1
-  %i.az = load ptr, ptr %1, align 8, !tbaa !362   ; 2 uses
+  %i.az = load ptr, ptr %1, align 8, !tbaa !363   ; 2 uses
   br i1 %i.ay, label %bb.w, label %bb.x
 
 bb.w:                                             ; preds = %bb.v
@@ -827,20 +827,20 @@ bb.x:                                             ; preds = %bb.v
 
 bb.y:                                             ; preds = %bb.x, %bb.w
   %storemerge = phi i32 [ %i.bb, %bb.x ], [ %i.ba, %bb.w ] ; 3 uses
-  store i32 %storemerge, ptr %i.c, align 8, !tbaa !360
+  store i32 %storemerge, ptr %i.c, align 8, !tbaa !361
   %i.bc = icmp eq i32 %storemerge, -1
   br i1 %i.bc, label %.loopexit, label %._crit_edge
 
 ._crit_edge:                                      ; preds = %bb.y
-  %.pre48 = load i64, ptr %i.m, align 8, !tbaa !361
+  %.pre48 = load i64, ptr %i.m, align 8, !tbaa !362
   br label %bb.z
 
 bb.z:                                             ; preds = %._crit_edge, %bb.u
   %i.bd = phi i64 [ %.pre48, %._crit_edge ], [ %i.ax, %bb.u ]
   %i.be = phi i32 [ %storemerge, %._crit_edge ], [ %.pre47, %bb.u ]
-  %i.bf = load ptr, ptr %1, align 8, !tbaa !362
+  %i.bf = load ptr, ptr %1, align 8, !tbaa !363
   %i.bg = tail call i64 @kvstoreDictScanDefrag(ptr noundef %i.bf, i32 noundef %i.be, i64 noundef %i.bd, ptr noundef %2, ptr noundef %4, ptr noundef nonnull %1) #11
-  store i64 %i.bg, ptr %i.m, align 8, !tbaa !361
+  store i64 %i.bg, ptr %i.m, align 8, !tbaa !362
   br label %.split
 
 .loopexit:                                        ; preds = %bb.b, %bb.t, %bb.y, %bb.r, %bb.n, %bb.h
@@ -849,7 +849,7 @@ bb.z:                                             ; preds = %._crit_edge, %bb.u
 }
 
 ; Function Attrs: nounwind uwtable
-define internal void @dbKeysScanCallback(ptr nofree noundef captures(none) %0, ptr noundef %1, ptr noundef %2) #0 !guid !364 {
+define internal void @dbKeysScanCallback(ptr nofree noundef captures(none) %0, ptr noundef %1, ptr noundef %2) #0 !guid !365 {
 bb.a:
   %i.a = load i64, ptr getelementptr inbounds nuw (i8, ptr @server, i64 2664), align 8, !tbaa !102
   tail call void @defragKey(ptr noundef %0, ptr noundef %1, ptr noundef %2)
@@ -877,7 +877,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define internal range(i32 0, 2) i32 @defragLaterStep(ptr noundef %0, i64 noundef %1) #0 !guid !365 {
+define internal range(i32 0, 2) i32 @defragLaterStep(ptr noundef %0, i64 noundef %1) #0 !guid !366 {
 bb.a:
   %i.a = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 64), align 8, !tbaa !178
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
@@ -1280,14 +1280,15 @@ begin_hunk_2_@llvm.assume
 !353 = !{!351, !173, i64 8}
 !354 = !{!351, !108, i64 16}
 !355 = !{!351, !15, i64 24}
-!356 = !{!351, !15, i64 48}
-!357 = !{i64 -3099641661690166684}
-!358 = distinct !{!358, !117}
-!359 = !{i64 8604786849532818015}
-!360 = !{!137, !15, i64 8}
-!361 = !{!137, !68, i64 16}
-!362 = !{!137, !95, i64 0}
-!363 = !{ptr @defragLaterStep}
-!364 = !{i64 222028297285976078}
-!365 = !{i64 -780109904469361279}
+!356 = !{!77, !77, i64 0}
+!357 = !{!351, !15, i64 48}
+!358 = !{i64 -3099641661690166684}
+!359 = distinct !{!359, !117}
+!360 = !{i64 8604786849532818015}
+!361 = !{!137, !15, i64 8}
+!362 = !{!137, !68, i64 16}
+!363 = !{!137, !95, i64 0}
+!364 = !{ptr @defragLaterStep}
+!365 = !{i64 222028297285976078}
+!366 = !{i64 -780109904469361279}
 end_hunk_2

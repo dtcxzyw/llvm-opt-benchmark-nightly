@@ -19,7 +19,7 @@ bb.a:
   store ptr %2, ptr %.sroa.2.0..sroa_idx, align 8, !tbaa !13
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.3.0..sroa_idx, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.3.0..sroa_idx, i8 0, i64 16, i1 false), !tbaa !24
   store ptr %1, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !13
   ret void
 }
@@ -41,7 +41,7 @@ declare void @nghttp2_mem_free(ptr noundef, ptr noundef) local_unnamed_addr #2
 define hidden range(i32 -901, 1) i32 @nghttp2_pq_push(ptr nofree noundef captures(none) %0, ptr noundef %1) local_unnamed_addr #1 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !24   ; 2 uses
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !25   ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.d = load i64, ptr %i.c, align 8, !tbaa !18   ; 2 uses
   %.not = icmp ugt i64 %i.b, %i.d
@@ -59,7 +59,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.k, label %bubble_up.exit, label %.thread
 
 .thread:                                          ; preds = %bb.b
-  store i64 %i.f, ptr %i.a, align 8, !tbaa !24
+  store i64 %i.f, ptr %i.a, align 8, !tbaa !25
   store ptr %i.j, ptr %0, align 8, !tbaa !17
   %.pr = load i64, ptr %i.c, align 8, !tbaa !18
   br label %bb.c
@@ -261,7 +261,7 @@ bb.e:                                             ; preds = %bb.d
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !13
   %i.v = getelementptr inbounds nuw [8 x i8], ptr %i.s, i64 %.020.i8.i
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !13
-  %i.x = tail call i32 %i.r(ptr noundef %i.u, ptr noundef %i.w) #8, !inline_history !25
+  %i.x = tail call i32 %i.r(ptr noundef %i.u, ptr noundef %i.w) #8, !inline_history !26
   %.not21.i.i = icmp eq i32 %i.x, 0
   %spec.select.i.i = select i1 %.not21.i.i, i64 %.020.i8.i, i64 %i.p ; 3 uses
   %i.y = add nuw i64 %i.q, 2                      ; 3 uses
@@ -276,7 +276,7 @@ bb.f:                                             ; preds = %.lr.ph.i
   %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !13
   %i.ae = getelementptr inbounds nuw [8 x i8], ptr %i.ab, i64 %spec.select.i.i
   %i.af = load ptr, ptr %i.ae, align 8, !tbaa !13
-  %i.ag = tail call i32 %i.aa(ptr noundef %i.ad, ptr noundef %i.af) #8, !inline_history !25
+  %i.ag = tail call i32 %i.aa(ptr noundef %i.ad, ptr noundef %i.af) #8, !inline_history !26
   %.not21.1.i.i = icmp eq i32 %i.ag, 0
   %spec.select.1.i.i = select i1 %.not21.1.i.i, i64 %spec.select.i.i, i64 %i.y
   br label %bb.g
@@ -469,7 +469,7 @@ bb.a:
   %i.i = add nuw i64 %.01418, 1                   ; 2 uses
   %i.j = load i64, ptr %i.a, align 8, !tbaa !18   ; 3 uses
   %i.k = icmp ult i64 %i.i, %i.j
-  br i1 %i.k, label %.lr.ph, label %._crit_edge, !llvm.loop !26
+  br i1 %i.k, label %.lr.ph, label %._crit_edge, !llvm.loop !27
 
 ._crit_edge:                                      ; preds = %.lr.ph
   %.not = icmp eq i32 %i.h, 0
@@ -545,7 +545,7 @@ bb.e:                                             ; preds = %bb.d
 
 bubble_down.exit:                                 ; preds = %bb.d, %bb.e, %bb.b
   %.not16 = icmp eq i64 %i.m, 0
-  br i1 %.not16, label %.loopexit, label %bb.b, !llvm.loop !27
+  br i1 %.not16, label %.loopexit, label %bb.b, !llvm.loop !28
 
 .loopexit:                                        ; preds = %bubble_down.exit, %._crit_edge, %bb.a
   ret void
@@ -563,7 +563,7 @@ bb.b:                                             ; preds = %.lr.ph
   %i.d = add nuw i64 %.09, 1                      ; 2 uses
   %i.e = load i64, ptr %i.a, align 8, !tbaa !18
   %i.f = icmp ult i64 %i.d, %i.e
-  br i1 %i.f, label %.lr.ph, label %.loopexit, !llvm.loop !28
+  br i1 %i.f, label %.lr.ph, label %.loopexit, !llvm.loop !29
 
 .lr.ph:                                           ; preds = %bb.a, %bb.b
   %.09 = phi i64 [ %i.d, %bb.b ], [ 0, %bb.a ]    ; 2 uses
@@ -624,9 +624,10 @@ attributes #9 = { noreturn nounwind }
 !21 = !{!15, !11, i64 32}
 !22 = !{!"llvm.loop.mustprogress"}
 !23 = !{!12, !12, i64 0}
-!24 = !{!15, !14, i64 24}
-!25 = distinct !{ptr @nghttp2_pq_pop, null}
-!26 = distinct !{!26, !22}
+!24 = !{!14, !14, i64 0}
+!25 = !{!15, !14, i64 24}
+!26 = distinct !{ptr @nghttp2_pq_pop, null}
 !27 = distinct !{!27, !22}
 !28 = distinct !{!28, !22}
+!29 = distinct !{!29, !22}
 end_hunk_0

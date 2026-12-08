@@ -30,20 +30,20 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 4 uses
   store i32 0, ptr %i.d, align 8, !tbaa !17
   %i.e = getelementptr inbounds nuw i8, ptr %4, i64 64
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.e, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.e, i8 0, i64 24, i1 false), !tbaa !18
   %i.f = call i32 @inflateInit_(ptr noundef nonnull %4, ptr noundef nonnull @.str, i32 noundef 112) #5 ; 2 uses
   %.not33 = icmp eq i32 %i.f, 0
   br i1 %.not33, label %bb.d, label %bb.p
 
 bb.d:                                             ; preds = %bb.c
   %i.g = getelementptr inbounds nuw i8, ptr %4, i64 24
-  store ptr %.029, ptr %i.g, align 8, !tbaa !18
+  store ptr %.029, ptr %i.g, align 8, !tbaa !19
   %i.h = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 4 uses
-  store i32 0, ptr %i.h, align 8, !tbaa !19
+  store i32 0, ptr %i.h, align 8, !tbaa !20
   br label %bb.e
 
 thread-pre-split:                                 ; preds = %bb.i
-  %.pr = load i32, ptr %i.h, align 8, !tbaa !19
+  %.pr = load i32, ptr %i.h, align 8, !tbaa !20
   br label %bb.e
 
 bb.e:                                             ; preds = %thread-pre-split, %bb.d
@@ -56,7 +56,7 @@ bb.e:                                             ; preds = %thread-pre-split, %
 bb.f:                                             ; preds = %bb.e
   %i.k = call i64 @llvm.umin.i64(i64 %.1, i64 4294967295) ; 2 uses
   %i.l = trunc nuw i64 %i.k to i32
-  store i32 %i.l, ptr %i.h, align 8, !tbaa !19
+  store i32 %i.l, ptr %i.h, align 8, !tbaa !20
   %i.m = sub i64 %.1, %i.k
   br label %bb.g
 
@@ -88,7 +88,7 @@ bb.j:                                             ; preds = %bb.i
   store i64 %i.y, ptr %3, align 8, !tbaa !10
   %.not34 = icmp eq ptr %.029, %i.a
   %i.z = getelementptr inbounds nuw i8, ptr %4, i64 40
-  %i.aa = load i64, ptr %i.z, align 8, !tbaa !21  ; 2 uses
+  %i.aa = load i64, ptr %i.z, align 8, !tbaa !22  ; 2 uses
   br i1 %.not34, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
@@ -112,7 +112,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   ]
 
 bb.n:                                             ; preds = %bb.m
-  %i.ae = load i32, ptr %i.h, align 8, !tbaa !19
+  %i.ae = load i32, ptr %i.h, align 8, !tbaa !20
   %i.af = zext i32 %i.ae to i64
   %i.ag = sub nsw i64 0, %i.af
   %.not35 = icmp eq i64 %.3, %i.ag
@@ -180,15 +180,16 @@ attributes #5 = { nounwind }
 !8 = !{!7, !6, i64 0}
 !9 = !{!"long", !5, i64 0}
 !10 = !{!9, !9, i64 0}
-!11 = distinct !{!11, !20}
+!11 = distinct !{!11, !21}
 !12 = !{!"any pointer", !5, i64 0}
 !13 = !{!"p1 omnipotent char", !12, i64 0}
 !14 = !{!"p1 _ZTS14internal_state", !12, i64 0}
 !15 = !{!"z_stream_s", !13, i64 0, !6, i64 8, !9, i64 16, !13, i64 24, !6, i64 32, !9, i64 40, !13, i64 48, !14, i64 56, !12, i64 64, !12, i64 72, !12, i64 80, !6, i64 88, !9, i64 96, !9, i64 104}
 !16 = !{!15, !13, i64 0}
 !17 = !{!15, !6, i64 8}
-!18 = !{!15, !13, i64 24}
-!19 = !{!15, !6, i64 32}
-!20 = !{!"llvm.loop.mustprogress"}
-!21 = !{!15, !9, i64 40}
+!18 = !{!12, !12, i64 0}
+!19 = !{!15, !13, i64 24}
+!20 = !{!15, !6, i64 32}
+!21 = !{!"llvm.loop.mustprogress"}
+!22 = !{!15, !9, i64 40}
 end_hunk_0

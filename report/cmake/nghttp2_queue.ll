@@ -6,7 +6,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define dso_local void @nghttp2_queue_init(ptr nofree noundef writeonly captures(none) initializes((0, 16)) %0) local_unnamed_addr #0 {
 bb.a:
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !17
   ret void
 }
 
@@ -27,7 +27,7 @@ bb.b:                                             ; preds = %bb.a
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !14   ; 2 uses
   tail call void @free(ptr noundef nonnull %.09) #9
   %.not7 = icmp eq ptr %i.c, null
-  br i1 %.not7, label %.loopexit, label %.lr.ph, !llvm.loop !17
+  br i1 %.not7, label %.loopexit, label %.lr.ph, !llvm.loop !18
 
 .loopexit:                                        ; preds = %.lr.ph, %bb.b, %bb.a
   ret void
@@ -154,6 +154,7 @@ attributes #10 = { nounwind allocsize(0) }
 !14 = !{!13, !10, i64 8}
 !15 = !{!13, !9, i64 0}
 !16 = !{!11, !10, i64 8}
-!17 = distinct !{!17, !18}
-!18 = !{!"llvm.loop.mustprogress"}
+!17 = !{!10, !10, i64 0}
+!18 = distinct !{!18, !19}
+!19 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

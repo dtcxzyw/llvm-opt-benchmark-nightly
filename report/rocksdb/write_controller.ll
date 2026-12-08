@@ -50,7 +50,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 16
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false), !tbaa !29
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -105,33 +105,33 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 6 uses
-  %i.g = load i64, ptr %i.f, align 8, !tbaa !29   ; 2 uses
+  %i.g = load i64, ptr %i.f, align 8, !tbaa !30   ; 2 uses
   %.not = icmp ult i64 %i.g, %2
   br i1 %.not, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.h = sub nuw i64 %i.g, %2
-  store i64 %i.h, ptr %i.f, align 8, !tbaa !29
+  store i64 %i.h, ptr %i.f, align 8, !tbaa !30
   br label %bb.i
 
 bb.e:                                             ; preds = %bb.c
   %i.i = load ptr, ptr %1, align 8, !tbaa !14
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 160
   %i.k = load ptr, ptr %i.j, align 8
-  %i.l = tail call noundef i64 %i.k(ptr noundef nonnull align 8 dereferenceable(32) %1), !inline_history !30
+  %i.l = tail call noundef i64 %i.k(ptr noundef nonnull align 8 dereferenceable(32) %1), !inline_history !31
   %i.m = udiv i64 %i.l, 1000                      ; 4 uses
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 3 uses
-  %i.o = load i64, ptr %i.n, align 8, !tbaa !31   ; 4 uses
+  %i.o = load i64, ptr %i.n, align 8, !tbaa !32   ; 4 uses
   %i.p = icmp eq i64 %i.o, 0
   br i1 %i.p, label %.thread, label %bb.f
 
 .thread:                                          ; preds = %bb.e
-  %.pre37 = load i64, ptr %i.f, align 8, !tbaa !29
+  %.pre37 = load i64, ptr %i.f, align 8, !tbaa !30
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.e
   %.not22 = icmp ugt i64 %i.o, %i.m
-  %.pre = load i64, ptr %i.f, align 8, !tbaa !29  ; 2 uses
+  %.pre = load i64, ptr %i.f, align 8, !tbaa !30  ; 2 uses
   br i1 %.not22, label %..critedge_crit_edge, label %bb.g
 
 ..critedge_crit_edge:                             ; preds = %bb.f
@@ -153,13 +153,13 @@ bb.g:                                             ; preds = %.thread, %bb.f
   %i.y = tail call double @llvm.fmuladd.f64(double %i.u, double %i.x, double f0x3FEFFFFDE7210BE9)
   %i.z = fptoui double %i.y to i64
   %i.aa = add i64 %.pre38, %i.z                   ; 3 uses
-  store i64 %i.r, ptr %i.n, align 8, !tbaa !31
+  store i64 %i.r, ptr %i.n, align 8, !tbaa !32
   %.not23 = icmp ult i64 %i.aa, %2
   br i1 %.not23, label %.critedge, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.ab = sub nuw i64 %i.aa, %2
-  store i64 %i.ab, ptr %i.f, align 8, !tbaa !29
+  store i64 %i.ab, ptr %i.f, align 8, !tbaa !30
   br label %bb.i
 
 .critedge:                                        ; preds = %..critedge_crit_edge, %bb.g
@@ -171,9 +171,9 @@ bb.h:                                             ; preds = %bb.g
   %i.ag = fdiv double %i.af, %.pre-phi
   %i.ah = fmul double %i.ag, 1.000000e+06
   %i.ai = fptoui double %i.ah to i64
-  store i64 0, ptr %i.f, align 8, !tbaa !29
+  store i64 0, ptr %i.f, align 8, !tbaa !30
   %i.aj = add i64 %i.ac, %i.ai                    ; 2 uses
-  store i64 %i.aj, ptr %i.n, align 8, !tbaa !31
+  store i64 %i.aj, ptr %i.n, align 8, !tbaa !32
   %i.ak = sub i64 %i.aj, %i.m
   %.sroa.speculated = tail call i64 @llvm.umax.i64(i64 %i.ak, i64 1000)
   br label %bb.i
@@ -295,9 +295,9 @@ attributes #10 = { builtin nounwind }
 !14 = !{!13, !13, i64 0}
 !15 = !{!"p1 _ZTSN7rocksdb20WriteControllerTokenE", !9, i64 0}
 !16 = !{!15, !15, i64 0}
-!17 = !{!"_ZTSSt13__atomic_baseIiE", !6, i64 0}
-!18 = !{!"_ZTSSt6atomicIiE", !17, i64 0}
-!19 = !{!"long", !5, i64 0}
+!17 = !{!"long", !5, i64 0}
+!18 = !{!"_ZTSSt13__atomic_baseIiE", !6, i64 0}
+!19 = !{!"_ZTSSt6atomicIiE", !18, i64 0}
 !20 = !{!"p1 _ZTSN7rocksdb11RateLimiterE", !9, i64 0}
 !21 = !{!"_ZTSSt10_Head_baseILm0EPN7rocksdb11RateLimiterELb0EE", !20, i64 0}
 !22 = !{!"_ZTSSt11_Tuple_implILm0EJPN7rocksdb11RateLimiterESt14default_deleteIS1_EEE", !21, i64 0}
@@ -305,9 +305,10 @@ attributes #10 = { builtin nounwind }
 !24 = !{!"_ZTSSt15__uniq_ptr_implIN7rocksdb11RateLimiterESt14default_deleteIS1_EE", !23, i64 0}
 !25 = !{!"_ZTSSt15__uniq_ptr_dataIN7rocksdb11RateLimiterESt14default_deleteIS1_ELb1ELb1EE", !24, i64 0}
 !26 = !{!"_ZTSSt10unique_ptrIN7rocksdb11RateLimiterESt14default_deleteIS1_EE", !25, i64 0}
-!27 = !{!"_ZTSN7rocksdb15WriteControllerE", !18, i64 0, !18, i64 4, !18, i64 8, !19, i64 16, !19, i64 24, !19, i64 32, !19, i64 40, !26, i64 48}
-!28 = !{!27, !19, i64 40}
-!29 = !{!27, !19, i64 16}
-!30 = !{ptr @_ZN7rocksdb15WriteController18NowMicrosMonotonicEPNS_11SystemClockE}
-!31 = !{!27, !19, i64 24}
+!27 = !{!"_ZTSN7rocksdb15WriteControllerE", !19, i64 0, !19, i64 4, !19, i64 8, !17, i64 16, !17, i64 24, !17, i64 32, !17, i64 40, !26, i64 48}
+!28 = !{!27, !17, i64 40}
+!29 = !{!17, !17, i64 0}
+!30 = !{!27, !17, i64 16}
+!31 = !{ptr @_ZN7rocksdb15WriteController18NowMicrosMonotonicEPNS_11SystemClockE}
+!32 = !{!27, !17, i64 24}
 end_hunk_0

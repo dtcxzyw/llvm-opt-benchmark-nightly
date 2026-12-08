@@ -10,15 +10,15 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define dso_local void @_ZN3ozz9animation7offline12RawAnimationC2Ev(ptr noundef nonnull align 8 dereferenceable(64) initializes((0, 28)) %0) unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false), !tbaa !37
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
   store float 1.000000e+00, ptr %i.a, align 8, !tbaa !24
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
-  store ptr %i.c, ptr %i.b, align 8, !tbaa !37
+  store ptr %i.c, ptr %i.b, align 8, !tbaa !38
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 40
   store i64 0, ptr %i.d, align 8, !tbaa !25
-  store i8 0, ptr %i.c, align 8, !tbaa !38
+  store i8 0, ptr %i.c, align 8, !tbaa !39
   ret void
 }
 
@@ -245,7 +245,7 @@ bb.e:                                             ; preds = %.lr.ph.i20.i
 _ZNK3ozz9animation7offline12RawAnimation10JointTrack8ValidateEf.exit: ; preds = %bb.e, %.loopexit.i
   %i.av = add nuw i64 %.01027, 1                  ; 2 uses
   %exitcond.not = icmp eq i64 %i.av, %i.j
-  br i1 %exitcond.not, label %.critedge, label %.lr.ph, !llvm.loop !39
+  br i1 %exitcond.not, label %.critedge, label %.lr.ph, !llvm.loop !40
 
 .critedge:                                        ; preds = %_ZNK3ozz9animation7offline12RawAnimation10JointTrack8ValidateEf.exit, %.lr.ph.i.i, %.lr.ph.i11.i, %.lr.ph.i20.i, %.preheader.preheader, %bb.b, %bb.a
   %.07 = phi i1 [ false, %bb.b ], [ false, %bb.a ], [ false, %.lr.ph.i20.i ], [ false, %.lr.ph.i.i ], [ true, %.preheader.preheader ], [ false, %.lr.ph.i11.i ], [ true, %_ZNK3ozz9animation7offline12RawAnimation10JointTrack8ValidateEf.exit ]
@@ -281,20 +281,20 @@ bb.a:
   %.01317 = phi i64 [ %i.ai, %.lr.ph ], [ 64, %.lr.ph.preheader ]
   %i.l = getelementptr inbounds nuw [72 x i8], ptr %i.c, i64 %.018 ; 6 uses
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 8
-  %i.n = load ptr, ptr %i.m, align 8, !tbaa !43
-  %i.o = load ptr, ptr %i.l, align 8, !tbaa !44
+  %i.n = load ptr, ptr %i.m, align 8, !tbaa !44
+  %i.o = load ptr, ptr %i.l, align 8, !tbaa !45
   %i.p = ptrtoint ptr %i.n to i64
   %i.q = ptrtoint ptr %i.o to i64
   %i.r = getelementptr inbounds nuw i8, ptr %i.l, i64 24
   %i.s = getelementptr inbounds nuw i8, ptr %i.l, i64 32
-  %i.t = load ptr, ptr %i.s, align 8, !tbaa !47
-  %i.u = load ptr, ptr %i.r, align 8, !tbaa !48
+  %i.t = load ptr, ptr %i.s, align 8, !tbaa !48
+  %i.u = load ptr, ptr %i.r, align 8, !tbaa !49
   %i.v = ptrtoint ptr %i.t to i64
   %i.w = ptrtoint ptr %i.u to i64
   %i.x = getelementptr inbounds nuw i8, ptr %i.l, i64 48
   %i.y = getelementptr inbounds nuw i8, ptr %i.l, i64 56
-  %i.z = load ptr, ptr %i.y, align 8, !tbaa !51
-  %i.aa = load ptr, ptr %i.x, align 8, !tbaa !52
+  %i.z = load ptr, ptr %i.y, align 8, !tbaa !52
+  %i.aa = load ptr, ptr %i.x, align 8, !tbaa !53
   %i.ab = ptrtoint ptr %i.z to i64
   %i.ac = ptrtoint ptr %i.aa to i64
   %i.ad = add i64 %.01317, %i.p
@@ -305,7 +305,7 @@ bb.a:
   %i.ai = sub i64 %i.ag, %i.ah                    ; 2 uses
   %i.aj = add nuw i64 %.018, 1                    ; 2 uses
   %exitcond.not = icmp eq i64 %i.aj, %i.g
-  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !40
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !41
 }
 
 declare i32 @__gxx_personality_v0(...)
@@ -358,20 +358,21 @@ attributes #2 = { nocallback nofree nosync nounwind willreturn memory(argmem: wr
 !34 = !{!33, !18, i64 0}
 !35 = !{!14, !13, i64 8}
 !36 = !{!14, !13, i64 0}
-!37 = !{!20, !19, i64 0}
-!38 = !{!8, !8, i64 0}
-!39 = distinct !{!39, !26}
+!37 = !{!13, !13, i64 0}
+!38 = !{!20, !19, i64 0}
+!39 = !{!8, !8, i64 0}
 !40 = distinct !{!40, !26}
-!41 = !{!"p1 _ZTSN3ozz9animation7offline12RawAnimation14TranslationKeyE", !12, i64 0}
-!42 = !{!"_ZTSNSt12_Vector_baseIN3ozz9animation7offline12RawAnimation14TranslationKeyENS0_12StdAllocatorIS4_EEE17_Vector_impl_dataE", !41, i64 0, !41, i64 8, !41, i64 16}
-!43 = !{!42, !41, i64 8}
-!44 = !{!42, !41, i64 0}
-!45 = !{!"p1 _ZTSN3ozz9animation7offline12RawAnimation11RotationKeyE", !12, i64 0}
-!46 = !{!"_ZTSNSt12_Vector_baseIN3ozz9animation7offline12RawAnimation11RotationKeyENS0_12StdAllocatorIS4_EEE17_Vector_impl_dataE", !45, i64 0, !45, i64 8, !45, i64 16}
-!47 = !{!46, !45, i64 8}
-!48 = !{!46, !45, i64 0}
-!49 = !{!"p1 _ZTSN3ozz9animation7offline12RawAnimation8ScaleKeyE", !12, i64 0}
-!50 = !{!"_ZTSNSt12_Vector_baseIN3ozz9animation7offline12RawAnimation8ScaleKeyENS0_12StdAllocatorIS4_EEE17_Vector_impl_dataE", !49, i64 0, !49, i64 8, !49, i64 16}
-!51 = !{!50, !49, i64 8}
-!52 = !{!50, !49, i64 0}
+!41 = distinct !{!41, !26}
+!42 = !{!"p1 _ZTSN3ozz9animation7offline12RawAnimation14TranslationKeyE", !12, i64 0}
+!43 = !{!"_ZTSNSt12_Vector_baseIN3ozz9animation7offline12RawAnimation14TranslationKeyENS0_12StdAllocatorIS4_EEE17_Vector_impl_dataE", !42, i64 0, !42, i64 8, !42, i64 16}
+!44 = !{!43, !42, i64 8}
+!45 = !{!43, !42, i64 0}
+!46 = !{!"p1 _ZTSN3ozz9animation7offline12RawAnimation11RotationKeyE", !12, i64 0}
+!47 = !{!"_ZTSNSt12_Vector_baseIN3ozz9animation7offline12RawAnimation11RotationKeyENS0_12StdAllocatorIS4_EEE17_Vector_impl_dataE", !46, i64 0, !46, i64 8, !46, i64 16}
+!48 = !{!47, !46, i64 8}
+!49 = !{!47, !46, i64 0}
+!50 = !{!"p1 _ZTSN3ozz9animation7offline12RawAnimation8ScaleKeyE", !12, i64 0}
+!51 = !{!"_ZTSNSt12_Vector_baseIN3ozz9animation7offline12RawAnimation8ScaleKeyENS0_12StdAllocatorIS4_EEE17_Vector_impl_dataE", !50, i64 0, !50, i64 8, !50, i64 16}
+!52 = !{!51, !50, i64 8}
+!53 = !{!51, !50, i64 0}
 end_hunk_0

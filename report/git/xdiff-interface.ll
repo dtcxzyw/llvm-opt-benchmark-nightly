@@ -203,7 +203,7 @@ bb.c:                                             ; preds = %.lr.ph, %bb.c
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !39
   tail call void @free(ptr noundef %i.n) #14
   tail call void @free(ptr noundef nonnull %i.d) #14
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false), !tbaa !68
   br label %bb.d
 
 bb.d:                                             ; preds = %._crit_edge, %bb.a
@@ -307,18 +307,18 @@ bb.e:                                             ; preds = %bb.d
 
 parse_conflict_style_name.exit.thread:            ; preds = %bb.e, %bb.d
   %.0.i.ph = phi i32 [ 1, %bb.d ], [ 2, %bb.e ]
-  store i32 %.0.i.ph, ptr @git_xmerge_style, align 4, !tbaa !68
+  store i32 %.0.i.ph, ptr @git_xmerge_style, align 4, !tbaa !69
   br label %bb.i
 
 parse_conflict_style_name.exit:                   ; preds = %bb.e
   %i.e = tail call i32 @strcmp(ptr noundef nonnull readonly dereferenceable(1) %1, ptr noundef nonnull dereferenceable(6) @.str.12) #16
   %.not4.i = icmp ne i32 %i.e, 0                  ; 2 uses
   %..i = sext i1 %.not4.i to i32
-  store i32 %..i, ptr @git_xmerge_style, align 4, !tbaa !68
+  store i32 %..i, ptr @git_xmerge_style, align 4, !tbaa !69
   br i1 %.not4.i, label %bb.f, label %bb.i
 
 bb.f:                                             ; preds = %parse_conflict_style_name.exit
-  %i.f = load i32, ptr @git_gettext_enabled, align 4, !tbaa !68
+  %i.f = load i32, ptr @git_gettext_enabled, align 4, !tbaa !69
   %.not.i12 = icmp eq i32 %i.f, 0
   br i1 %.not.i12, label %_.exit, label %bb.g
 
@@ -460,5 +460,6 @@ attributes #16 = { nounwind willreturn memory(read) }
 !65 = !{!64, !11, i64 0}
 !66 = !{!64, !11, i64 4}
 !67 = distinct !{!67, !26}
-!68 = !{!11, !11, i64 0}
+!68 = !{!14, !14, i64 0}
+!69 = !{!11, !11, i64 0}
 end_hunk_0

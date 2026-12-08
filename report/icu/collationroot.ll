@@ -202,7 +202,7 @@ declare noundef nonnull align 8 dereferenceable(40) ptr @_ZN6icu_786Locale7getRo
 define linkonce_odr void @_ZN6icu_7819CollationCacheEntryC2ERKNS_6LocaleEPKNS_18CollationTailoringE(ptr noundef nonnull align 8 dereferenceable(72) %0, ptr noundef nonnull align 8 dereferenceable(40) %1, ptr noundef %2) unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false), !tbaa !50
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN6icu_7819CollationCacheEntryE, i64 16), ptr %0, align 8, !tbaa !43
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
   invoke void @_ZN6icu_786LocaleC1ERKS0_(ptr noundef nonnull align 8 dereferenceable(40) %i.b, ptr noundef nonnull align 8 dereferenceable(40) %1)
@@ -373,7 +373,7 @@ bb.g:                                             ; preds = %_ZN6icu_7813umtx_in
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 64
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !46
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 24
-  %i.m = load ptr, ptr %i.l, align 8, !tbaa !50
+  %i.m = load ptr, ptr %i.l, align 8, !tbaa !51
   br label %_ZN6icu_7813CollationRoot7getRootER10UErrorCode.exit.thread
 
 _ZN6icu_7813CollationRoot7getRootER10UErrorCode.exit.thread: ; preds = %bb.f, %bb.a, %_ZN6icu_7813umtx_initOnceIPKcEEvRNS_9UInitOnceEPFvT_R10UErrorCodeES5_S7_.exit.i, %bb.g
@@ -547,5 +547,6 @@ attributes #5 = { nounwind }
 !47 = !{!37, !9, i64 4}
 !48 = distinct !{null}
 !49 = !{!38, !32, i64 168}
-!50 = !{!38, !26, i64 24}
+!50 = !{!5, !5, i64 0}
+!51 = !{!38, !26, i64 24}
 end_hunk_0

@@ -126,7 +126,7 @@ bb.k:                                             ; preds = %bb.j
 
 bb.l:                                             ; preds = %bb.j
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 128
-  %i.z = load ptr, ptr %i.y, align 8, !tbaa !83
+  %i.z = load ptr, ptr %i.y, align 8, !tbaa !84
   %i.aa = load ptr, ptr %i.a, align 8, !tbaa !72
   %i.ab = tail call i32 %i.z(ptr noundef nonnull %0, ptr noundef %i.aa) #9
   br label %bb.n
@@ -236,7 +236,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.f
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 32
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.o, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.o, i8 0, i64 24, i1 false), !tbaa !82
   %i.t = call ptr @Curl_pgrs_now(ptr noundef nonnull %0) #9
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.s, ptr noundef nonnull align 8 dereferenceable(16) %i.t, i64 16, i1 false), !tbaa.struct !79
   br label %bb.i
@@ -299,16 +299,16 @@ bb.a:
 
 bb.b:                                             ; preds = %._crit_edge, %bb.a
   store i64 0, ptr %i.a, align 8, !tbaa !78
-  %i.j = load i64, ptr %i.e, align 8, !tbaa !82
+  %i.j = load i64, ptr %i.e, align 8, !tbaa !83
   %.not = icmp eq i64 %i.j, 0
   br i1 %.not, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.k = call i64 @curlx_dyn_len(ptr noundef nonnull %i.f) #9
-  %i.l = load i64, ptr %i.e, align 8, !tbaa !82
+  %i.l = load i64, ptr %i.e, align 8, !tbaa !83
   %i.m = sub i64 %i.k, %i.l
   %i.n = call i32 @curlx_dyn_tail(ptr noundef nonnull %i.f, i64 noundef %i.m) #9 ; 0 uses
-  store i64 0, ptr %i.e, align 8, !tbaa !82
+  store i64 0, ptr %i.e, align 8, !tbaa !83
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
@@ -342,9 +342,9 @@ bb.h:                                             ; preds = %bb.f
 bb.i:                                             ; preds = %bb.h
   %i.u = load i64, ptr %i.a, align 8, !tbaa !78   ; 2 uses
   %i.v = trunc i64 %i.u to i32
-  %i.w = load i32, ptr %i.h, align 8, !tbaa !85
+  %i.w = load i32, ptr %i.h, align 8, !tbaa !86
   %i.x = add i32 %i.w, %i.v
-  store i32 %i.x, ptr %i.h, align 8, !tbaa !85
+  store i32 %i.x, ptr %i.h, align 8, !tbaa !86
   %i.y = load i64, ptr %2, align 8, !tbaa !77
   %i.z = add i64 %i.y, %i.u
   store i64 %i.z, ptr %2, align 8, !tbaa !77
@@ -379,12 +379,12 @@ bb.l:                                             ; preds = %.lr.ph
   br i1 %.not88, label %bb.m, label %.thread
 
 bb.m:                                             ; preds = %bb.l
-  %i.al = load ptr, ptr %i.i, align 8, !tbaa !86
+  %i.al = load ptr, ptr %i.i, align 8, !tbaa !87
   %i.am = call zeroext i1 %i.al(ptr noundef %0, ptr noundef %i.d, ptr noundef %i.ae, i64 noundef %i.ai, ptr noundef nonnull %3) #9
   br i1 %i.am, label %bb.n, label %bb.p
 
 bb.n:                                             ; preds = %bb.m
-  store i64 %i.ai, ptr %i.e, align 8, !tbaa !82
+  store i64 %i.ai, ptr %i.e, align 8, !tbaa !83
   %i.an = call i64 @curlx_dyn_len(ptr noundef nonnull %i.f) #9
   %i.ao = icmp ugt i64 %i.an, %i.ai
   br i1 %i.ao, label %bb.o, label %.thread99
@@ -428,7 +428,7 @@ bb.s:                                             ; preds = %bb.r, %bb.q
   store i64 0, ptr %i.g, align 8, !tbaa !75
   %.pr = load i64, ptr %i.a, align 8, !tbaa !78
   %i.ba = icmp eq i64 %.pr, 900
-  br i1 %i.ba, label %bb.b, label %.loopexit, !llvm.loop !84
+  br i1 %i.ba, label %bb.b, label %.loopexit, !llvm.loop !85
 
 .loopexit:                                        ; preds = %._crit_edge, %.thread99
   %i.bb = getelementptr inbounds nuw i8, ptr %2, i64 144 ; 2 uses
@@ -528,7 +528,7 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.c
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 32
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.d, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.d, i8 0, i64 24, i1 false), !tbaa !82
   %i.p = call ptr @Curl_pgrs_now(ptr noundef %0) #9
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.o, ptr noundef nonnull align 8 dereferenceable(16) %i.p, i64 16, i1 false), !tbaa.struct !79
   br label %bb.f
@@ -577,7 +577,7 @@ bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.d = tail call i64 @curlx_dyn_len(ptr noundef nonnull %i.c) #9
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 120
-  %i.f = load i64, ptr %i.e, align 8, !tbaa !82
+  %i.f = load i64, ptr %i.e, align 8, !tbaa !83
   %i.g = icmp ugt i64 %i.d, %i.f
   br label %bb.c
 
@@ -693,10 +693,11 @@ attributes #11 = { nounwind willreturn memory(read) }
 !79 = !{i64 0, i64 8, !78, i64 8, i64 4, !73}
 !80 = !{!74, !28, i64 8}
 !81 = !{!74, !8, i64 24}
-!82 = !{!74, !8, i64 120}
-!83 = !{!74, !9, i64 128}
-!84 = distinct !{!84, !87}
-!85 = !{!70, !5, i64 240}
-!86 = !{!74, !9, i64 136}
-!87 = !{!"llvm.loop.mustprogress"}
+!82 = !{!4, !4, i64 0}
+!83 = !{!74, !8, i64 120}
+!84 = !{!74, !9, i64 128}
+!85 = distinct !{!85, !88}
+!86 = !{!70, !5, i64 240}
+!87 = !{!74, !9, i64 136}
+!88 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

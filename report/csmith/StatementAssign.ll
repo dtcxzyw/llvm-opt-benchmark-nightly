@@ -202,7 +202,7 @@ declare noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIc
 define internal void @_GLOBAL__sub_I_StatementAssign.cpp() #14 section ".text.startup" {
 bb.a:
   store i32 0, ptr @_ZN15StatementAssign15assignOpsTable_E, align 8, !tbaa !160
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) getelementptr inbounds nuw (i8, ptr @_ZN15StatementAssign15assignOpsTable_E, i64 8), i8 0, i64 48, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) getelementptr inbounds nuw (i8, ptr @_ZN15StatementAssign15assignOpsTable_E, i64 8), i8 0, i64 48, i1 false), !tbaa !161
   %i.a = tail call i32 @__cxa_atexit(ptr nonnull @_ZN17DistributionTableD2Ev, ptr nonnull @_ZN15StatementAssign15assignOpsTable_E, ptr nonnull @__dso_handle) #19 ; 0 uses
   ret void
 }
@@ -409,4 +409,5 @@ attributes #23 = { nounwind willreturn memory(read) }
 !158 = !{!48, !47, i64 24}
 !159 = !{!"_ZTS17DistributionTable", !6, i64 0, !33, i64 8, !33, i64 32}
 !160 = !{!159, !6, i64 0}
+!161 = !{!10, !10, i64 0}
 end_hunk_0

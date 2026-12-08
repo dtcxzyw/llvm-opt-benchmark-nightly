@@ -47,7 +47,7 @@ bb.a:
   store i64 1, ptr %i.l, align 16, !tbaa !26
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 72
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 96
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.m, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.m, i8 0, i64 24, i1 false), !tbaa !27
   store i32 9, ptr %i.n, align 16, !tbaa !17
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 100
   store i32 0, ptr %i.o, align 4, !tbaa !18
@@ -71,12 +71,12 @@ bb.a:
   store i64 1, ptr %i.x, align 16, !tbaa !26
   %i.y = getelementptr inbounds nuw i8, ptr %2, i64 168
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(120) %i.y, i8 0, i64 120, i1 false)
-  %i.z = load ptr, ptr @the_repository, align 8, !tbaa !28
+  %i.z = load ptr, ptr @the_repository, align 8, !tbaa !29
   %i.aa = call ptr @setup_git_directory(ptr noundef %i.z) #4
   %i.ab = call i32 @parse_options(i32 noundef %0, ptr noundef %1, ptr noundef %i.aa, ptr noundef nonnull %2, ptr noundef nonnull @serve_usage, i32 noundef 9) #4 ; 0 uses
   %i.ac = load i32, ptr %i.b, align 4, !tbaa !12
   %.not = icmp eq i32 %i.ac, 0
-  %i.ad = load ptr, ptr @the_repository, align 8, !tbaa !28 ; 2 uses
+  %i.ad = load ptr, ptr @the_repository, align 8, !tbaa !29 ; 2 uses
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -149,6 +149,7 @@ attributes #4 = { nounwind }
 !24 = !{!16, !9, i64 48}
 !25 = !{!16, !13, i64 56}
 !26 = !{!16, !15, i64 64}
-!27 = !{!"p1 _ZTS10repository", !13, i64 0}
-!28 = !{!27, !27, i64 0}
+!27 = !{!8, !8, i64 0}
+!28 = !{!"p1 _ZTS10repository", !13, i64 0}
+!29 = !{!28, !28, i64 0}
 end_hunk_0

@@ -205,7 +205,7 @@ bb.s:                                             ; preds = %bb.h
   %i.cp = shl i64 %1, 1                           ; 4 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !22)
   %.not.i.i.i = icmp eq i64 %i.cp, 0
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %5, i8 0, i64 24, i1 false), !alias.scope !22
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %5, i8 0, i64 24, i1 false), !tbaa !25, !alias.scope !22
   br i1 %.not.i.i.i, label %_ZN3jxl25make_uninitialized_vectorIhEENSt3__16vectorIT_NS_22UninitializedAllocatorIS3_EEEEm.exit.i, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
@@ -608,7 +608,7 @@ bb.ak:                                            ; preds = %bb.aj, %_ZN3jxl12_G
   %i.jh = load i8, ptr %i.jg, align 1, !tbaa !21
   %i.ji = zext i8 %i.jh to i64
   %i.jj = getelementptr inbounds nuw [2 x i8], ptr %i.d, i64 %i.jf
-  %i.jk = load i16, ptr %i.jj, align 2, !tbaa !25
+  %i.jk = load i16, ptr %i.jj, align 2, !tbaa !28
   %i.jl = zext i16 %i.jk to i64
   call void @_ZN3jxl9BitWriter5WriteEmm(ptr noundef nonnull align 8 dereferenceable(64) %4, i64 noundef %i.ji, i64 noundef %i.jl) #13
   %i.jm = icmp ult i8 %i.je, 18
@@ -768,7 +768,7 @@ attributes #17 = { noreturn nounwind "no-builtin-fread" "no-builtin-fwrite" }
 !10 = distinct !{!10, !20}
 !11 = distinct !{!11, i1 true, !"_ZN3jxl25make_uninitialized_vectorIhEENSt3__16vectorIT_NS_22UninitializedAllocatorIS3_EEEEm"}
 !12 = distinct !{!12, !11, !"_ZN3jxl25make_uninitialized_vectorIhEENSt3__16vectorIT_NS_22UninitializedAllocatorIS3_EEEEm: argument 0"}
-!13 = distinct !{!13, !23}
+!13 = distinct !{!13, !26}
 !14 = distinct !{!14, !20}
 !15 = distinct !{!15, !20}
 !16 = distinct !{!16, !20}
@@ -778,7 +778,10 @@ attributes #17 = { noreturn nounwind "no-builtin-fread" "no-builtin-fwrite" }
 !20 = !{!"llvm.loop.mustprogress"}
 !21 = !{!5, !5, i64 0}
 !22 = !{!12}
-!23 = !{!"llvm.loop.unroll.disable"}
-!24 = !{!"short", !5, i64 0}
+!23 = !{!"any pointer", !5, i64 0}
+!24 = !{!"p1 omnipotent char", !23, i64 0}
 !25 = !{!24, !24, i64 0}
+!26 = !{!"llvm.loop.unroll.disable"}
+!27 = !{!"short", !5, i64 0}
+!28 = !{!27, !27, i64 0}
 end_hunk_1

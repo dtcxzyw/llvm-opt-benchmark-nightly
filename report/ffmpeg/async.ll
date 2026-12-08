@@ -202,7 +202,7 @@ bb.m:                                             ; preds = %bb.l
   %i.ao = getelementptr inbounds nuw i8, ptr %i.b, i64 32
   %i.ap = getelementptr inbounds nuw i8, ptr %i.b, i64 36
   %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 40
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ao, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ao, i8 0, i64 16, i1 false), !tbaa !44
   %i.ar = load ptr, ptr %i.a, align 8, !tbaa !16  ; 2 uses
   %i.as = getelementptr inbounds nuw i8, ptr %i.ar, i64 240 ; 2 uses
   %i.at = load i32, ptr %i.as, align 8, !tbaa !29
@@ -278,7 +278,7 @@ bb.a:
   %i.h = tail call i32 @pthread_cond_signal(ptr noundef nonnull %i.g) #6 ; 0 uses
   %i.i = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull %i.d) #6 ; 0 uses
   %i.j = getelementptr inbounds nuw i8, ptr %i.c, i64 232
-  %i.k = load i64, ptr %i.j, align 8, !tbaa !44
+  %i.k = load i64, ptr %i.j, align 8, !tbaa !45
   %i.l = tail call i32 @pthread_join(i64 noundef %i.k, ptr noundef null) #6 ; 2 uses
   %.not = icmp eq i32 %i.l, 0
   br i1 %.not, label %bb.c, label %bb.b
@@ -412,7 +412,7 @@ bb.d:                                             ; preds = %async_check_interru
 bb.e:                                             ; preds = %bb.d
   %i.ab = load ptr, ptr %i.l, align 8, !tbaa !23
   %i.ac = load i64, ptr %i.m, align 8, !tbaa !28
-  %i.ad = load i32, ptr %i.n, align 8, !tbaa !45
+  %i.ad = load i32, ptr %i.n, align 8, !tbaa !46
   %i.ae = call i64 @ffurl_seek2(ptr noundef %i.ab, i64 noundef %i.ac, i32 noundef %i.ad) #6 ; 2 uses
   %i.af = icmp sgt i64 %i.ae, -1
   br i1 %i.af, label %bb.f, label %bb.g
@@ -768,6 +768,7 @@ attributes #6 = { nounwind }
 !41 = !{!15, !10, i64 72}
 !42 = !{!15, !10, i64 80}
 !43 = !{!15, !6, i64 40}
-!44 = !{!22, !14, i64 232}
-!45 = !{!22, !6, i64 32}
+!44 = !{!5, !5, i64 0}
+!45 = !{!22, !14, i64 232}
+!46 = !{!22, !6, i64 32}
 end_hunk_0

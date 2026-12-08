@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %.noexc.i.i.i.i.i.i
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 64
   store ptr %i.q, ptr %i.s, align 8, !tbaa !73
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 72
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.t, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.t, i8 0, i64 16, i1 false), !tbaa !74
   ret void
 }
 
@@ -227,7 +227,7 @@ define linkonce_odr void @_ZNSt23_Sp_counted_ptr_inplaceIN4YAML6detail4nodeESaIv
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !75
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !76
   invoke void @_ZNSt8_Rb_treeIPN4YAML6detail4nodeES3_St9_IdentityIS3_ENS2_4lessESaIS3_EE8_M_eraseEPSt13_Rb_tree_nodeIS3_E(ptr noundef nonnull align 8 dereferenceable(48) %i.a, ptr noundef %i.c)
           to label %_ZNSt3setIPN4YAML6detail4nodeENS2_4lessESaIS3_EED2Ev.exit.i.i unwind label %bb.b
 
@@ -258,11 +258,11 @@ bb.d:                                             ; preds = %bb.c
   %i.m = load ptr, ptr %i.g, align 8, !tbaa !26
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 16
   %i.o = load ptr, ptr %i.n, align 8
-  tail call void %i.o(ptr noundef nonnull align 8 dereferenceable(16) %i.g) #15, !inline_history !74
+  tail call void %i.o(ptr noundef nonnull align 8 dereferenceable(16) %i.g) #15, !inline_history !75
   %i.p = load ptr, ptr %i.g, align 8, !tbaa !26
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 24
   %i.r = load ptr, ptr %i.q, align 8
-  tail call void %i.r(ptr noundef nonnull align 8 dereferenceable(16) %i.g) #15, !inline_history !74
+  tail call void %i.r(ptr noundef nonnull align 8 dereferenceable(16) %i.g) #15, !inline_history !75
   br label %_ZSt8_DestroyIN4YAML6detail4nodeEEvPT_.exit
 
 bb.e:                                             ; preds = %bb.c
@@ -363,11 +363,11 @@ bb.c:                                             ; preds = %bb.b
   %i.h = load ptr, ptr %i.b, align 8, !tbaa !26
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 16
   %i.j = load ptr, ptr %i.i, align 8
-  tail call void %i.j(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #15, !inline_history !76
+  tail call void %i.j(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #15, !inline_history !77
   %i.k = load ptr, ptr %i.b, align 8, !tbaa !26
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 24
   %i.m = load ptr, ptr %i.l, align 8
-  tail call void %i.m(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #15, !inline_history !76
+  tail call void %i.m(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #15, !inline_history !77
   br label %_ZSt8_DestroyIN4YAML6detail8node_refEEvPT_.exit
 
 bb.d:                                             ; preds = %bb.b
@@ -447,20 +447,20 @@ bb.a:
 define linkonce_odr void @_ZNSt23_Sp_counted_ptr_inplaceIN4YAML6detail9node_dataESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv(ptr noundef nonnull align 8 dereferenceable(192) %0) unnamed_addr #3 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 3 uses
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !80   ; 2 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !81   ; 2 uses
   %.not8.i.i.i.i = icmp eq ptr %i.b, %i.a
   br i1 %.not8.i.i.i.i, label %_ZNSt7__cxx1110_List_baseISt4pairIPN4YAML6detail4nodeES5_ESaIS6_EED2Ev.exit.i.i, label %.lr.ph.i.i.i.i
 
 .lr.ph.i.i.i.i:                                   ; preds = %bb.a, %.lr.ph.i.i.i.i
   %.09.i.i.i.i = phi ptr [ %i.c, %.lr.ph.i.i.i.i ], [ %i.b, %bb.a ] ; 2 uses
-  %i.c = load ptr, ptr %.09.i.i.i.i, align 8, !tbaa !80 ; 2 uses
+  %i.c = load ptr, ptr %.09.i.i.i.i, align 8, !tbaa !81 ; 2 uses
   tail call void @_ZdlPv(ptr noundef nonnull %.09.i.i.i.i) #17
   %.not.i.i.i.i = icmp eq ptr %i.c, %i.a
-  br i1 %.not.i.i.i.i, label %_ZNSt7__cxx1110_List_baseISt4pairIPN4YAML6detail4nodeES5_ESaIS6_EED2Ev.exit.i.i, label %.lr.ph.i.i.i.i, !llvm.loop !77
+  br i1 %.not.i.i.i.i, label %_ZNSt7__cxx1110_List_baseISt4pairIPN4YAML6detail4nodeES5_ESaIS6_EED2Ev.exit.i.i, label %.lr.ph.i.i.i.i, !llvm.loop !78
 
 _ZNSt7__cxx1110_List_baseISt4pairIPN4YAML6detail4nodeES5_ESaIS6_EED2Ev.exit.i.i: ; preds = %.lr.ph.i.i.i.i, %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 144
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !83   ; 2 uses
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !84   ; 2 uses
   %.not.i.i.i.i.i = icmp eq ptr %i.e, null
   br i1 %.not.i.i.i.i.i, label %_ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EED2Ev.exit.i.i, label %bb.b
 
@@ -470,7 +470,7 @@ bb.b:                                             ; preds = %_ZNSt7__cxx1110_Lis
 
 _ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EED2Ev.exit.i.i: ; preds = %bb.b, %_ZNSt7__cxx1110_List_baseISt4pairIPN4YAML6detail4nodeES5_ESaIS6_EED2Ev.exit.i.i
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 112
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !87   ; 2 uses
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !88   ; 2 uses
   %.not.i.i.i1.i.i = icmp eq ptr %i.g, null
   br i1 %.not.i.i.i1.i.i, label %_ZNSt6vectorIPN4YAML6detail4nodeESaIS3_EED2Ev.exit.i.i, label %bb.c
 
@@ -480,7 +480,7 @@ bb.c:                                             ; preds = %_ZNSt6vectorISt4pai
 
 _ZNSt6vectorIPN4YAML6detail4nodeESaIS3_EED2Ev.exit.i.i: ; preds = %bb.c, %_ZNSt6vectorISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EED2Ev.exit.i.i
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 80
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !90   ; 2 uses
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !91   ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 96
   %i.k = icmp eq ptr %i.i, %i.j
   br i1 %i.k, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
@@ -491,7 +491,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i: ; preds = %_ZNSt6vectorIPN4YAML6detail4nodeESaIS3_EED2Ev.exit.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.m = load ptr, ptr %i.l, align 8, !tbaa !90   ; 2 uses
+  %i.m = load ptr, ptr %i.l, align 8, !tbaa !91   ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.o = icmp eq ptr %i.m, %i.n
   br i1 %i.o, label %_ZSt8_DestroyIN4YAML6detail9node_dataEEvPT_.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i2.i.i
@@ -563,10 +563,10 @@ bb.a:
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !35
   tail call void @_ZNSt8_Rb_treeIPN4YAML6detail4nodeES3_St9_IdentityIS3_ENS2_4lessESaIS3_EE8_M_eraseEPSt13_Rb_tree_nodeIS3_E(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef %i.b)
   %i.c = getelementptr inbounds nuw i8, ptr %.07, i64 16
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !92   ; 2 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !93   ; 2 uses
   tail call void @_ZdlPv(ptr noundef nonnull %.07) #17
   %.not = icmp eq ptr %i.d, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !91
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !92
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.a
   ret void
@@ -748,7 +748,7 @@ _ZNSt8_Rb_treeISt10shared_ptrIN4YAML6detail4nodeEES4_St9_IdentityIS4_ESt4lessIS4
 _ZNSt8_Rb_treeISt10shared_ptrIN4YAML6detail4nodeEES4_St9_IdentityIS4_ESt4lessIS4_ESaIS4_EE17_M_insert_unique_IRKS4_NSA_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS4_ESt23_Rb_tree_const_iteratorIS4_EOT_RT0_.exit: ; preds = %bb.b, %_ZNSt8_Rb_treeISt10shared_ptrIN4YAML6detail4nodeEES4_St9_IdentityIS4_ESt4lessIS4_ESaIS4_EE10_M_insert_IRKS4_NSA_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS4_EPSt18_Rb_tree_node_baseSI_OT_RT0_.exit.i
   %i.x = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.04.08) #19 ; 2 uses
   %.not = icmp eq ptr %i.x, %2
-  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !93
+  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !94
 
 ._crit_edge:                                      ; preds = %_ZNSt8_Rb_treeISt10shared_ptrIN4YAML6detail4nodeEES4_St9_IdentityIS4_ESt4lessIS4_ESaIS4_EE17_M_insert_unique_IRKS4_NSA_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS4_ESt23_Rb_tree_const_iteratorIS4_EOT_RT0_.exit, %bb.a
   ret void
@@ -1075,24 +1075,25 @@ attributes #19 = { nounwind willreturn memory(read) }
 !71 = !{!66, !66, i64 0}
 !72 = !{!61, !61, i64 0}
 !73 = !{!16, !13, i64 24}
-!74 = distinct !{null, null, null, null, null}
-!75 = !{!16, !13, i64 8}
-!76 = distinct !{null, null, null, null, null}
-!77 = distinct !{!77, !34}
-!78 = !{!"p1 _ZTSNSt8__detail15_List_node_baseE", !9, i64 0}
-!79 = !{!"_ZTSNSt8__detail15_List_node_baseE", !78, i64 0, !78, i64 8}
-!80 = !{!79, !78, i64 0}
-!81 = !{!"p1 _ZTSSt4pairIPN4YAML6detail4nodeES3_E", !9, i64 0}
-!82 = !{!"_ZTSNSt12_Vector_baseISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE17_Vector_impl_dataE", !81, i64 0, !81, i64 8, !81, i64 16}
-!83 = !{!82, !81, i64 0}
-!84 = !{!"any p2 pointer", !9, i64 0}
-!85 = !{!"p2 _ZTSN4YAML6detail4nodeE", !84, i64 0}
-!86 = !{!"_ZTSNSt12_Vector_baseIPN4YAML6detail4nodeESaIS3_EE17_Vector_impl_dataE", !85, i64 0, !85, i64 8, !85, i64 16}
-!87 = !{!86, !85, i64 0}
-!88 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_Alloc_hiderE", !31, i64 0}
-!89 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE", !88, i64 0, !15, i64 8, !5, i64 16}
-!90 = !{!89, !31, i64 0}
-!91 = distinct !{!91, !34}
-!92 = !{!14, !13, i64 16}
-!93 = distinct !{!93, !34}
+!74 = !{!15, !15, i64 0}
+!75 = distinct !{null, null, null, null, null}
+!76 = !{!16, !13, i64 8}
+!77 = distinct !{null, null, null, null, null}
+!78 = distinct !{!78, !34}
+!79 = !{!"p1 _ZTSNSt8__detail15_List_node_baseE", !9, i64 0}
+!80 = !{!"_ZTSNSt8__detail15_List_node_baseE", !79, i64 0, !79, i64 8}
+!81 = !{!80, !79, i64 0}
+!82 = !{!"p1 _ZTSSt4pairIPN4YAML6detail4nodeES3_E", !9, i64 0}
+!83 = !{!"_ZTSNSt12_Vector_baseISt4pairIPN4YAML6detail4nodeES4_ESaIS5_EE17_Vector_impl_dataE", !82, i64 0, !82, i64 8, !82, i64 16}
+!84 = !{!83, !82, i64 0}
+!85 = !{!"any p2 pointer", !9, i64 0}
+!86 = !{!"p2 _ZTSN4YAML6detail4nodeE", !85, i64 0}
+!87 = !{!"_ZTSNSt12_Vector_baseIPN4YAML6detail4nodeESaIS3_EE17_Vector_impl_dataE", !86, i64 0, !86, i64 8, !86, i64 16}
+!88 = !{!87, !86, i64 0}
+!89 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_Alloc_hiderE", !31, i64 0}
+!90 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE", !89, i64 0, !15, i64 8, !5, i64 16}
+!91 = !{!90, !31, i64 0}
+!92 = distinct !{!92, !34}
+!93 = !{!14, !13, i64 16}
+!94 = distinct !{!94, !34}
 end_hunk_0

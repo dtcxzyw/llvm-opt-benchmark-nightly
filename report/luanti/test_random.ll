@@ -204,21 +204,21 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not.i, label %_ZN11TestManager14getTestModulesEv.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, i8 0, i64 24, i1 false), !tbaa !52
   %i.d = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt6vectorIP8TestBaseSaIS1_EED2Ev, ptr nonnull @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, ptr nonnull @__dso_handle) #23 ; 0 uses
   tail call void @__cxa_guard_release(ptr nonnull @_ZGVZN11TestManager14getTestModulesEvE17m_modules_to_test) #23
   br label %_ZN11TestManager14getTestModulesEv.exit
 
 _ZN11TestManager14getTestModulesEv.exit:          ; preds = %bb.a, %bb.b, %bb.c
-  %i.e = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, i64 8), align 8, !tbaa !52 ; 4 uses
+  %i.e = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, i64 8), align 8, !tbaa !53 ; 4 uses
   %i.f = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, i64 16), align 8, !tbaa !31
   %.not.i1 = icmp eq ptr %i.e, %i.f
   br i1 %.not.i1, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %_ZN11TestManager14getTestModulesEv.exit
-  store ptr %0, ptr %i.e, align 8, !tbaa !54
+  store ptr %0, ptr %i.e, align 8, !tbaa !55
   %i.g = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  store ptr %i.g, ptr getelementptr inbounds nuw (i8, ptr @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, i64 8), align 8, !tbaa !52
+  store ptr %i.g, ptr getelementptr inbounds nuw (i8, ptr @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, i64 8), align 8, !tbaa !53
   br label %_ZNSt6vectorIP8TestBaseSaIS1_EE9push_backERKS1_.exit
 
 bb.e:                                             ; preds = %_ZN11TestManager14getTestModulesEv.exit
@@ -245,7 +245,7 @@ _ZNKSt6vectorIP8TestBaseSaIS1_EE12_M_check_lenEmPKc.exit.i.i: ; preds = %bb.e
   %i.r = shl nuw nsw i64 %i.q, 3
   %i.s = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.r) #26 ; 4 uses
   %i.t = getelementptr inbounds i8, ptr %i.s, i64 %i.k ; 2 uses
-  store ptr %0, ptr %i.t, align 8, !tbaa !54
+  store ptr %0, ptr %i.t, align 8, !tbaa !55
   %i.u = icmp sgt i64 %i.k, 0
   br i1 %i.u, label %bb.g, label %_ZNSt6vectorIP8TestBaseSaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit16.i.i
 
@@ -267,7 +267,7 @@ bb.h:                                             ; preds = %_ZNSt6vectorIP8Test
 
 _ZNSt6vectorIP8TestBaseSaIS1_EE17_M_realloc_insertIJRKS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i: ; preds = %bb.h, %_ZNSt6vectorIP8TestBaseSaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit16.i.i
   store ptr %i.s, ptr @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, align 8, !tbaa !32
-  store ptr %i.v, ptr getelementptr inbounds nuw (i8, ptr @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, i64 8), align 8, !tbaa !52
+  store ptr %i.v, ptr getelementptr inbounds nuw (i8, ptr @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, i64 8), align 8, !tbaa !53
   %i.z = getelementptr inbounds nuw [8 x i8], ptr %i.s, i64 %i.q
   store ptr %i.z, ptr getelementptr inbounds nuw (i8, ptr @_ZZN11TestManager14getTestModulesEvE17m_modules_to_test, i64 16), align 8, !tbaa !31
   br label %_ZNSt6vectorIP8TestBaseSaIS1_EE9push_backERKS1_.exit
@@ -670,7 +670,8 @@ attributes #26 = { builtin allocsize(0) }
 !49 = distinct !{!49, !22}
 !50 = distinct !{!50, !22}
 !51 = !{!"branch_weights", i32 1, i32 1048575}
-!52 = !{!30, !29, i64 8}
-!53 = !{!"p1 _ZTS8TestBase", !12, i64 0}
-!54 = !{!53, !53, i64 0}
+!52 = !{!29, !29, i64 0}
+!53 = !{!30, !29, i64 8}
+!54 = !{!"p1 _ZTS8TestBase", !12, i64 0}
+!55 = !{!54, !54, i64 0}
 end_hunk_1

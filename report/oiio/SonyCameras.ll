@@ -202,7 +202,7 @@ bb.a:
   store <2 x double> <double f0x3FB6C8B439581062, double f0xBFB645A1CAC08312>, ptr getelementptr inbounds nuw (i8, ptr @_ZN16OpenColorIO_v2_517SONY_SGAMUT3_CINEL9primariesE, i64 32), align 16, !tbaa !84
   store <2 x double> <double 3.127000e-01, double 3.290000e-01>, ptr getelementptr inbounds nuw (i8, ptr @_ZN16OpenColorIO_v2_517SONY_SGAMUT3_CINEL9primariesE, i64 48), align 16, !tbaa !84
   %i.j = tail call ptr @llvm.invariant.start.p0(i64 64, ptr nonnull @_ZN16OpenColorIO_v2_517SONY_SGAMUT3_CINEL9primariesE) ; 0 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) @_ZN16OpenColorIO_v2_520SONY_SLOG3_to_LINEARL6paramsE, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) @_ZN16OpenColorIO_v2_520SONY_SLOG3_to_LINEARL6paramsE, i8 0, i64 24, i1 false), !tbaa !85
   %i.k = invoke noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #17
           to label %__cxx_global_var_init.10.exit unwind label %bb.b ; 3 uses
 
@@ -229,7 +229,7 @@ __cxx_global_var_init.10.exit:                    ; preds = %bb.a
   %i.r = getelementptr inbounds nuw i8, ptr %i.k, i64 48 ; 2 uses
   store ptr %i.r, ptr getelementptr inbounds nuw (i8, ptr @_ZN16OpenColorIO_v2_520SONY_SLOG3_to_LINEARL6paramsE, i64 16), align 8, !tbaa !44
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.k, ptr noundef nonnull align 8 dereferenceable(48) @constinit, i64 48, i1 false)
-  store ptr %i.r, ptr getelementptr inbounds nuw (i8, ptr @_ZN16OpenColorIO_v2_520SONY_SLOG3_to_LINEARL6paramsE, i64 8), align 8, !tbaa !85
+  store ptr %i.r, ptr getelementptr inbounds nuw (i8, ptr @_ZN16OpenColorIO_v2_520SONY_SLOG3_to_LINEARL6paramsE, i64 8), align 8, !tbaa !86
   %i.s = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt6vectorIdSaIdEED2Ev, ptr nonnull @_ZN16OpenColorIO_v2_520SONY_SLOG3_to_LINEARL6paramsE, ptr nonnull @__dso_handle) #16 ; 0 uses
   tail call void @_ZN16OpenColorIO_v2_59LogOpDataC1EdRKSt6vectorIdSaIdEES5_S5_NS_18TransformDirectionE(ptr noundef nonnull align 8 dereferenceable(252) @_ZN16OpenColorIO_v2_520SONY_SLOG3_to_LINEARL3logE, double noundef 1.000000e+01, ptr noundef nonnull align 8 dereferenceable(24) @_ZN16OpenColorIO_v2_520SONY_SLOG3_to_LINEARL6paramsE, ptr noundef nonnull align 8 dereferenceable(24) @_ZN16OpenColorIO_v2_520SONY_SLOG3_to_LINEARL6paramsE, ptr noundef nonnull align 8 dereferenceable(24) @_ZN16OpenColorIO_v2_520SONY_SLOG3_to_LINEARL6paramsE, i32 noundef 1)
   %i.t = tail call i32 @__cxa_atexit(ptr nonnull @_ZN16OpenColorIO_v2_59LogOpDataD1Ev, ptr nonnull @_ZN16OpenColorIO_v2_520SONY_SLOG3_to_LINEARL3logE, ptr nonnull @__dso_handle) #16 ; 0 uses
@@ -344,5 +344,6 @@ attributes #17 = { builtin allocsize(0) }
 !82 = !{i64 660308843655096207}
 !83 = !{!"double", !5, i64 0}
 !84 = !{!83, !83, i64 0}
-!85 = !{!42, !41, i64 8}
+!85 = !{!41, !41, i64 0}
+!86 = !{!42, !41, i64 8}
 end_hunk_0

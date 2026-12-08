@@ -19,7 +19,7 @@ module asm(target_features: "+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87", target_cpu:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define hidden void @_ZN4cvc58internal6theory2eq17EqClassesIteratorC2Ev(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(16) initializes((0, 16)) %0) unnamed_addr #0 align 2 {
 bb.a:
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !38
   ret void
 }
 
@@ -280,7 +280,7 @@ bb.a:
   %3 = alloca %"class.cvc5::internal::NodeTemplate.126", align 8 ; 2 uses
   store ptr %2, ptr %0, align 8, !tbaa !34
   %i.a = load ptr, ptr %1, align 8, !tbaa !28
-  store ptr %i.a, ptr %3, align 8, !tbaa !39
+  store ptr %i.a, ptr %3, align 8, !tbaa !40
   %i.b = call noundef i32 @_ZNK4cvc58internal6theory2eq14EqualityEngine9getNodeIdENS0_12NodeTemplateILb0EEE(ptr noundef nonnull align 8 dereferenceable(1784) %2, ptr noundef nonnull align 8 %3) ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i32 %i.b, ptr %i.c, align 8, !tbaa !35
@@ -518,6 +518,7 @@ attributes #5 = { nocallback nofree nosync nounwind willreturn memory(argmem: wr
 !35 = !{!33, !7, i64 8}
 !36 = !{!33, !7, i64 12}
 !37 = !{!21, !7, i64 8}
-!38 = !{!"_ZTSN4cvc58internal12NodeTemplateILb0EEE", !26, i64 0}
-!39 = !{!38, !26, i64 0}
+!38 = !{!6, !6, i64 0}
+!39 = !{!"_ZTSN4cvc58internal12NodeTemplateILb0EEE", !26, i64 0}
+!40 = !{!39, !26, i64 0}
 end_hunk_0

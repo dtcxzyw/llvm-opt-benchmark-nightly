@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   %i.v = getelementptr inbounds nuw [32 x i8], ptr %i.u, i64 %i.j ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 24
   %i.x = load ptr, ptr %i.w, align 8, !tbaa !26
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.v, i8 0, i64 32, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.v, i8 0, i64 32, i1 false), !tbaa.struct !120
   tail call void @free(ptr noundef %i.x) #31
   %i.y = load i32, ptr @FLAC__STREAM_METADATA_CUESHEET_MEDIA_CATALOG_NUMBER_LEN, align 4, !tbaa !15
   %i.z = load i32, ptr @FLAC__STREAM_METADATA_CUESHEET_LEAD_IN_LEN, align 4, !tbaa !15
@@ -443,14 +443,14 @@ get_index_01_offset_.exit:                        ; preds = %bb.g, %bb.d
   %i.ad = add i32 %i.ac, %.08.i                   ; 2 uses
   %i.ae = udiv i32 %.057.i, 10
   %.not.i18 = icmp ult i32 %.057.i, 10
-  br i1 %.not.i18, label %cddb_add_digits_.exit, label %.lr.ph.i, !llvm.loop !119
+  br i1 %.not.i18, label %cddb_add_digits_.exit, label %.lr.ph.i, !llvm.loop !121
 
 cddb_add_digits_.exit:                            ; preds = %.lr.ph.i, %bb.f, %bb.b, %bb.c, %bb.e, %get_index_01_offset_.exit
   %.0.lcssa.i = phi i32 [ 0, %get_index_01_offset_.exit ], [ 0, %bb.f ], [ 0, %bb.e ], [ 0, %bb.c ], [ 0, %bb.b ], [ %i.ad, %.lr.ph.i ]
   %i.af = add i32 %.0.lcssa.i, %.029              ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %i.g
-  br i1 %exitcond.not, label %bb.h, label %bb.b, !llvm.loop !120
+  br i1 %exitcond.not, label %bb.h, label %bb.b, !llvm.loop !122
 
 bb.h:                                             ; preds = %cddb_add_digits_.exit
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 168
@@ -853,6 +853,8 @@ attributes #32 = { nounwind allocsize(1) }
 !116 = distinct !{!116, !47}
 !117 = distinct !{!117, !47}
 !118 = distinct !{!118, !47}
-!119 = distinct !{!119, !23}
-!120 = distinct !{!120, !23}
+!119 = !{!16, !16, i64 0}
+!120 = !{i64 0, i64 8, !46, i64 8, i64 1, !19, i64 9, i64 13, !19, i64 22, i64 1, !19, i64 23, i64 1, !19, i64 24, i64 8, !119}
+!121 = distinct !{!121, !23}
+!122 = distinct !{!122, !23}
 end_hunk_1
