@@ -204,8 +204,8 @@ switch.hole_check:                                ; preds = %bb.d
 switch.lookup:                                    ; preds = %switch.hole_check
   %i.l = zext nneg i8 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [4 x i8], ptr @switch.table.parse_limit, i64 %i.l
-  %switch.load = load i32, ptr %switch.gep, align 4
-  %switch.ext = zext i32 %switch.load to i64
+  %switch.load = load i32, ptr %switch.gep, align 4, !range !28
+  %switch.ext = zext nneg i32 %switch.load to i64
   %i.m = load i8, ptr %i.h, align 1, !tbaa !14
   %.not11 = icmp eq i8 %i.m, 0
   br i1 %.not11, label %bb.g, label %bb.f
@@ -280,7 +280,7 @@ bb.b:                                             ; preds = %bb.a
   %i.w = load i32, ptr @qjs__argc, align 4, !tbaa !9
   %i.x = sext i32 %i.w to i64
   %i.y = icmp slt i64 %indvars.iv.next, %i.x
-  br i1 %i.y, label %.lr.ph, label %._crit_edge, !llvm.loop !28
+  br i1 %i.y, label %.lr.ph, label %._crit_edge, !llvm.loop !29
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.b
   %i.z = tail call i32 @JS_SetPropertyStr(ptr noundef nonnull %i.a, i64 %i.f, i64 %i.g, ptr noundef nonnull @.str.57, i64 %i.j, i64 %i.k) #19 ; 0 uses
@@ -647,7 +647,7 @@ bb.e:                                             ; preds = %bb.c
 
 bb.f:                                             ; preds = %bb.e, %bb.d
   %i.o = phi ptr [ %i.k, %bb.d ], [ %i.m, %bb.e ]
-  %i.p = load ptr, ptr %i.o, align 8, !tbaa !29   ; 3 uses
+  %i.p = load ptr, ptr %i.o, align 8, !tbaa !30   ; 3 uses
   %i.q = icmp eq ptr %i.p, null
   br i1 %i.q, label %bb.g, label %bb.h
 
@@ -877,6 +877,7 @@ attributes #27 = { nounwind allocsize(1) }
 !25 = distinct !{!25, !19}
 !26 = distinct !{!26, !19, !27}
 !27 = !{!"llvm.loop.peeled.count", i32 1}
-!28 = distinct !{!28, !19}
-!29 = !{!10, !10, i64 0}
+!28 = !{i32 1, i32 1073741825}
+!29 = distinct !{!29, !19}
+!30 = !{!10, !10, i64 0}
 end_hunk_0

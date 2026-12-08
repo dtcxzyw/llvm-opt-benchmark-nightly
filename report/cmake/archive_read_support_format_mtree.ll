@@ -205,7 +205,7 @@ bb.ab:                                            ; preds = %bb.aa
   %i.de = getelementptr inbounds nuw i8, ptr %i.db, i64 40 ; 4 uses
   %i.df = getelementptr inbounds nuw i8, ptr %i.db, i64 48 ; 2 uses
   %i.dg = getelementptr inbounds nuw i8, ptr %i.db, i64 56
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(26) %i.dd, i8 0, i64 26, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(26) %i.dd, i8 0, i64 26, i1 false), !tbaa !42
   %i.dh = icmp eq ptr %.0202.i, null
   br i1 %i.dh, label %bb.ac, label %bb.ad
 
@@ -608,7 +608,7 @@ switch.lookup:
   %i.b = zext nneg i32 %3 to i64
   %i.c = getelementptr i8, ptr @switch.table.parse_digest, i64 %i.b
   %switch.gep = getelementptr i8, ptr %i.c, i64 -1
-  %switch.load = load i8, ptr %switch.gep, align 1
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !119, !noundef !120
   %switch.ext = zext i8 %switch.load to i64       ; 3 uses
   %i.d = or disjoint i64 %switch.ext, 1
   %i.e = tail call i64 @strnlen(ptr noundef nonnull dereferenceable(1) %2, i64 noundef %i.d) #20
@@ -871,4 +871,6 @@ attributes #22 = { nounwind allocsize(0) }
 !116 = distinct !{!116, !48}
 !117 = distinct !{!117, !48}
 !118 = distinct !{!118, !48}
+!119 = !{i8 32, i8 -127}
+!120 = !{}
 end_hunk_1

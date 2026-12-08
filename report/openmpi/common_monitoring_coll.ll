@@ -202,7 +202,7 @@ define internal void @mca_monitoring_coll_construct(ptr nofree noundef captures(
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false), !tbaa !84
   store i32 -1, ptr %i.b, align 8, !tbaa !50
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 40
   store ptr null, ptr %i.c, align 8, !tbaa !44
@@ -357,4 +357,5 @@ attributes #17 = { nounwind allocsize(1) }
 !81 = !{!6, !6, i64 0}
 !82 = distinct !{!82, !49}
 !83 = distinct !{!83, !49}
+!84 = !{!22, !22, i64 0}
 end_hunk_0

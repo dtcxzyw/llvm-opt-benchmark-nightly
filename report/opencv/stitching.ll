@@ -202,7 +202,7 @@ declare void @__cxa_end_catch() local_unnamed_addr
 ; Function Attrs: nofree nounwind uwtable
 define internal void @_GLOBAL__sub_I_stitching.cpp() #15 section ".text.startup" personality ptr @__gxx_personality_v0 {
 bb.a:
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) @imgs, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) @imgs, i8 0, i64 24, i1 false), !tbaa !96
   %i.a = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt6vectorIN2cv3MatESaIS1_EED2Ev, ptr nonnull @imgs, ptr nonnull @__dso_handle) #18 ; 0 uses
   store ptr getelementptr inbounds nuw (i8, ptr @_Z11result_nameB5cxx11, i64 16), ptr @_Z11result_nameB5cxx11, align 8, !tbaa !46
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(10) getelementptr inbounds nuw (i8, ptr @_Z11result_nameB5cxx11, i64 16), ptr noundef nonnull align 1 dereferenceable(10) @.str, i64 10, i1 false)
@@ -345,4 +345,5 @@ attributes #22 = { builtin allocsize(0) }
 !93 = !{!89, !7, i64 12}
 !94 = distinct !{null, null}
 !95 = distinct !{null}
+!96 = !{!11, !11, i64 0}
 end_hunk_0

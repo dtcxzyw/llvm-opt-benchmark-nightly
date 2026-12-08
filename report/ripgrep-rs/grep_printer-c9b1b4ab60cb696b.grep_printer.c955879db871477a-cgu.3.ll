@@ -205,17 +205,17 @@ bb.a:
 ; Function Attrs: nonlazybind uwtable
 define hidden noundef zeroext i1 @_RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCshhHc5tDBDRu_12grep_printer(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(8) %0, ptr noalias nofree noundef align 8 dereferenceable(24) %1) unnamed_addr #0 !dbg !2301 {
 switch.lookup:
-  %i.a = load ptr, ptr %0, align 8, !dbg !2308, !nonnull !60, !noundef !60
-  %.val = load i8, ptr %i.a, align 1, !dbg !2309, !range !2304, !noundef !60 ; 2 uses
-  %i.b = zext nneg i8 %.val to i64, !dbg !2310
-  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCshhHc5tDBDRu_12grep_printer, i64 %i.b, !dbg !2310
-  %switch.load = load i8, ptr %switch.gep, align 1, !dbg !2310
-  %switch.ext = zext i8 %switch.load to i64, !dbg !2310
-  %i.c = zext nneg i8 %.val to i64, !dbg !2310
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCshhHc5tDBDRu_12grep_printer.16, i64 %i.c, !dbg !2310
-  %switch.load2 = load ptr, ptr %switch.gep1, align 8, !dbg !2310
-  %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCskKLDkoKarTP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext), !dbg !2310
-  ret i1 %i.d, !dbg !2311
+  %i.a = load ptr, ptr %0, align 8, !dbg !2309, !nonnull !60, !noundef !60
+  %.val = load i8, ptr %i.a, align 1, !dbg !2310, !range !2304, !noundef !60 ; 2 uses
+  %i.b = zext nneg i8 %.val to i64, !dbg !2311
+  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCshhHc5tDBDRu_12grep_printer, i64 %i.b, !dbg !2311
+  %switch.load = load i8, ptr %switch.gep, align 1, !dbg !2311, !range !2308, !noundef !60
+  %switch.ext = zext nneg i8 %switch.load to i64, !dbg !2311
+  %i.c = zext nneg i8 %.val to i64, !dbg !2311
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCshhHc5tDBDRu_12grep_printer.16, i64 %i.c, !dbg !2311
+  %switch.load2 = load ptr, ptr %switch.gep1, align 8, !dbg !2311
+  %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCskKLDkoKarTP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext), !dbg !2311
+  ret i1 %i.d, !dbg !2312
 }
 
 ; Function Attrs: nounwind nonlazybind uwtable
@@ -618,8 +618,9 @@ begin_hunk_1_@llvm.memset.p0.i64
 !2305 = !DIFile(filename: "library/core/src/num/error.rs", directory: "/rustc/bff8e12ff5e6bcd53dfb1dbccdcec80a60a856ed", checksumkind: CSK_MD5, checksum: "0c87095a3417151834e6e3681908ba3a")
 !2306 = !DINamespace(name: "error", scope: !92)
 !2307 = !DINamespace(name: "{impl#19}", scope: !2306)
-!2308 = !DILocation(line: 2887, column: 71, scope: !2301)
-!2309 = !DILocation(line: 2887, column: 62, scope: !2301)
-!2310 = !DILocation(line: 86, column: 10, scope: !2302, inlinedAt: !2303)
-!2311 = !DILocation(line: 2887, column: 84, scope: !2301)
+!2308 = !{i8 4, i8 15}
+!2309 = !DILocation(line: 2887, column: 71, scope: !2301)
+!2310 = !DILocation(line: 2887, column: 62, scope: !2301)
+!2311 = !DILocation(line: 86, column: 10, scope: !2302, inlinedAt: !2303)
+!2312 = !DILocation(line: 2887, column: 84, scope: !2301)
 end_hunk_1

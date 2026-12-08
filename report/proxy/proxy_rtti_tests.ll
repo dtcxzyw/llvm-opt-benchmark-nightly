@@ -202,7 +202,7 @@ bb.a:
           to label %_ZNSt15__new_allocatorIiE8allocateEmPKv.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i unwind label %bb.m, !noalias !117 ; 6 uses
 
 _ZNSt15__new_allocatorIiE8allocateEmPKv.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %bb.a
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.e, i8 0, i64 24, i1 false), !noalias !117
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.e, i8 0, i64 24, i1 false), !tbaa !25, !noalias !117
   %i.f = invoke noalias noundef nonnull dereferenceable(12) ptr @_Znwm(i64 noundef 12) #24
           to label %.noexc4.i.i.i.i.i.i.i.i unwind label %_ZNSt10unique_ptrIN3pro2v46detail11inplace_ptrISt6vectorIiSaIiEEEEZNS2_8allocateIS7_SaIvEJRKSt10in_place_tRKS6_EEEPT_RKT0_DpOT1_EUlPS7_E_ED2Ev.exit6.i.i.i.i.i.i.i.i, !noalias !117 ; 6 uses
 
@@ -605,7 +605,7 @@ _ZNSt19_Optional_base_implISt6vectorIiSaIiEESt14_Optional_baseIS2_Lb0ELb0EEE8_M_
   %i.aa = ptrtoint ptr %i.y to i64
   %i.ab = ptrtoint ptr %i.z to i64
   %i.ac = sub i64 %i.aa, %i.ab                    ; 3 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.n, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.n, i8 0, i64 24, i1 false), !tbaa !25
   %.not.i.i.i.i.i.i.i.i = icmp eq ptr %i.y, %i.z
   br i1 %.not.i.i.i.i.i.i.i.i, label %bb.g, label %bb.f
 
@@ -718,7 +718,7 @@ _ZNSt19_Optional_base_implISt6vectorIiSaIiEESt14_Optional_baseIS2_Lb0ELb0EEE8_M_
   %i.aa = ptrtoint ptr %i.y to i64
   %i.ab = ptrtoint ptr %i.z to i64
   %i.ac = sub i64 %i.aa, %i.ab                    ; 3 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.n, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.n, i8 0, i64 24, i1 false), !tbaa !25
   %.not.i.i.i.i.i.i.i.i = icmp eq ptr %i.y, %i.z
   br i1 %.not.i.i.i.i.i.i.i.i, label %bb.g, label %bb.f
 
@@ -777,7 +777,7 @@ bb.k:                                             ; preds = %bb.b, %_ZNSt8option
 define linkonce_odr dso_local void @_ZN3pro2v46detail18reinterpret_invokeINS1_13allocated_ptrISt6vectorIiSaIiEESaIvEEEN23proxy_rtti_tests_detail10TestFacadeELb0ELNS1_14qualifier_typeE2ENS1_19proxy_cast_dispatchEvJNS1_18proxy_cast_contextEEEET4_NS1_20add_qualifier_traitsINSt11conditionalIXT1_ENS0_5proxyIT0_EENS0_23proxy_indirect_accessorISI_EEE4typeEXT2_EE4typeEDpOT5_(ptr noundef nonnull align 1 dereferenceable(1) %0, ptr noundef nonnull align 8 dereferenceable(24) %1) local_unnamed_addr #2 comdat personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !65   ; 4 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !65   ; 6 uses
   %.sroa.03.0.copyload.i = load ptr, ptr %1, align 8, !tbaa !195
   %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 8
   %.sroa.2.0.copyload.i = load i8, ptr %.sroa.2.0..sroa_idx.i, align 8, !tbaa !196
@@ -822,18 +822,19 @@ bb.e:                                             ; preds = %bb.d
   %i.s = ptrtoint ptr %i.o to i64
   %i.t = sub i64 %i.r, %i.s
   tail call void @_ZdlPvm(ptr noundef nonnull %i.o, i64 noundef %i.t) #22
+  %.pre.pre = load ptr, ptr %i.a, align 8, !tbaa !65
   br label %_ZNSt8optionalISt6vectorIiSaIiEEE7emplaceIJS2_EEENSt9enable_ifIX18is_constructible_vIS2_DpT_EERS2_E4typeEDpOS6_.exit.i.i
 
 _ZNSt8optionalISt6vectorIiSaIiEEE7emplaceIJS2_EEENSt9enable_ifIX18is_constructible_vIS2_DpT_EERS2_E4typeEDpOS6_.exit.i.i: ; preds = %bb.e, %bb.d, %bb.c
+  %.pre = phi ptr [ %.pre.pre, %bb.e ], [ %i.b, %bb.d ], [ %i.b, %bb.c ]
   %i.u = load <2 x ptr>, ptr %i.b, align 8, !tbaa !25
   store <2 x ptr> %i.u, ptr %.sroa.44.0.copyload.i, align 8, !tbaa !25
   %i.v = getelementptr inbounds nuw i8, ptr %.sroa.44.0.copyload.i, i64 16
   %i.w = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %i.x = load ptr, ptr %i.w, align 8, !tbaa !60
   store ptr %i.x, ptr %i.v, align 8, !tbaa !60
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.b, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.b, i8 0, i64 24, i1 false), !tbaa !25
   store i8 1, ptr %i.l, align 8, !tbaa !67
-  %.pre = load ptr, ptr %i.a, align 8, !tbaa !65
   br label %_ZN3pro2v46detail15invoke_dispatchINS1_19proxy_cast_dispatchEvJSt6vectorIiSaIiEENS1_18proxy_cast_contextEEEET0_DpOT1_.exit
 
 _ZN3pro2v46detail15invoke_dispatchINS1_19proxy_cast_dispatchEvJSt6vectorIiSaIiEENS1_18proxy_cast_contextEEEET0_DpOT1_.exit: ; preds = %_ZNSt8optionalISt6vectorIiSaIiEEE7emplaceIJS2_EEENSt9enable_ifIX18is_constructible_vIS2_DpT_EERS2_E4typeEDpOS6_.exit.i.i, %_ZNKSt9type_infoeqERKS_.exit.i.i
@@ -894,7 +895,7 @@ _ZNSt19_Optional_base_implIN3pro2v46detail13allocated_ptrISt6vectorIiSaIiEESaIvE
   %i.p = ptrtoint ptr %i.n to i64                 ; 2 uses
   %i.q = ptrtoint ptr %i.o to i64                 ; 2 uses
   %i.r = sub i64 %i.p, %i.q                       ; 3 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.l, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.l, i8 0, i64 24, i1 false), !tbaa !25
   %.not.i.i.i.i.i.i.i.i.i.i.i = icmp eq ptr %i.n, %i.o
   br i1 %.not.i.i.i.i.i.i.i.i.i.i.i, label %.noexc4.i.i.i.i.i, label %bb.d
 
@@ -999,7 +1000,7 @@ _ZNSt19_Optional_base_implIN3pro2v46detail13allocated_ptrISt6vectorIiSaIiEESaIvE
   %i.p = ptrtoint ptr %i.n to i64                 ; 2 uses
   %i.q = ptrtoint ptr %i.o to i64                 ; 2 uses
   %i.r = sub i64 %i.p, %i.q                       ; 3 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.l, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.l, i8 0, i64 24, i1 false), !tbaa !25
   %.not.i.i.i.i.i.i.i.i.i.i.i = icmp eq ptr %i.n, %i.o
   br i1 %.not.i.i.i.i.i.i.i.i.i.i.i, label %.noexc4.i.i.i.i.i, label %bb.d
 

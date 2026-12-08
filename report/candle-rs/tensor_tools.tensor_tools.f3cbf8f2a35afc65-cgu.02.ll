@@ -202,8 +202,8 @@ switch.lookup:
   %i.a = load i8, ptr %0, align 1, !range !492, !noundef !6 ; 2 uses
   %i.b = zext nneg i8 %i.a to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsc_NtCsltEA4u8Pgfu_11candle_core5dtypeNtB5_5DTypeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !493, !noundef !6
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
   %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsc_NtCsltEA4u8Pgfu_11candle_core5dtypeNtB5_5DTypeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.51, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
@@ -341,9 +341,9 @@ bb.l:                                             ; preds = %bb.k
 
 bb.m:                                             ; preds = %.lr.ph
   %i.bn = getelementptr inbounds nuw i8, ptr %.tr41, i64 8
-  %i.bo = load i8, ptr %i.bn, align 8, !range !495, !noundef !6
+  %i.bo = load i8, ptr %i.bn, align 8, !range !496, !noundef !6
   %i.bp = getelementptr inbounds nuw i8, ptr %.tr1642, i64 8
-  %i.bq = load i8, ptr %i.bp, align 8, !range !495, !noundef !6
+  %i.bq = load i8, ptr %i.bp, align 8, !range !496, !noundef !6
   %i.br = icmp eq i8 %i.bo, %i.bq
   br label %_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpNtNtCsltEA4u8Pgfu_11candle_core6pickle6ObjectINtB5_14SlicePartialEqBC_E17equal_same_lengthCskVIURZGHVHJ_12tensor_tools.exit
 
@@ -367,7 +367,7 @@ bb.o:                                             ; preds = %bb.n
   %.sroa.01.0.i62 = phi i64 [ %i.ce, %.lr.ph63 ], [ 0, %bb.o ] ; 3 uses
   %i.cb = getelementptr inbounds nuw [48 x i8], ptr %i.ca, i64 %.sroa.01.0.i62
   %i.cc = getelementptr inbounds nuw [48 x i8], ptr %i.by, i64 %.sroa.01.0.i62
-  %i.cd = tail call fastcc noundef zeroext i1 @_RNvXse_NtCsltEA4u8Pgfu_11candle_core6pickleNtB5_6ObjectNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.cb, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.cc) #24, !inline_history !493 ; 2 uses
+  %i.cd = tail call fastcc noundef zeroext i1 @_RNvXse_NtCsltEA4u8Pgfu_11candle_core6pickleNtB5_6ObjectNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.cb, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.cc) #24, !inline_history !494 ; 2 uses
   %i.ce = add nuw i64 %.sroa.01.0.i62, 1          ; 2 uses
   %exitcond92.not = icmp ne i64 %i.ce, %i.bt
   %or.cond.not = select i1 %i.cd, i1 %exitcond92.not, i1 false
@@ -393,7 +393,7 @@ bb.q:                                             ; preds = %bb.p
   %.sroa.01.0.i1056 = phi i64 [ %i.cr, %.lr.ph57 ], [ 0, %bb.q ] ; 3 uses
   %i.co = getelementptr inbounds nuw [48 x i8], ptr %i.cn, i64 %.sroa.01.0.i1056
   %i.cp = getelementptr inbounds nuw [48 x i8], ptr %i.cl, i64 %.sroa.01.0.i1056
-  %i.cq = tail call fastcc noundef zeroext i1 @_RNvXse_NtCsltEA4u8Pgfu_11candle_core6pickleNtB5_6ObjectNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.co, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.cp) #24, !inline_history !493 ; 2 uses
+  %i.cq = tail call fastcc noundef zeroext i1 @_RNvXse_NtCsltEA4u8Pgfu_11candle_core6pickleNtB5_6ObjectNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.co, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.cp) #24, !inline_history !494 ; 2 uses
   %i.cr = add nuw i64 %.sroa.01.0.i1056, 1        ; 2 uses
   %exitcond91.not = icmp ne i64 %i.cr, %i.cg
   %or.cond153.not = select i1 %i.cq, i1 %exitcond91.not, i1 false
@@ -424,13 +424,13 @@ bb.t:                                             ; preds = %_RNvXs8_NtCsf3Ta7LF
   %.sroa.01.0.i1249 = phi i64 [ %i.db, %bb.t ], [ 0, %bb.s ] ; 3 uses
   %i.dc = getelementptr inbounds nuw [96 x i8], ptr %i.da, i64 %.sroa.01.0.i1249 ; 2 uses
   %i.dd = getelementptr inbounds nuw [96 x i8], ptr %i.cy, i64 %.sroa.01.0.i1249 ; 2 uses
-  %i.de = tail call fastcc noundef zeroext i1 @_RNvXse_NtCsltEA4u8Pgfu_11candle_core6pickleNtB5_6ObjectNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(96) %i.dc, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(96) %i.dd) #24, !inline_history !494
+  %i.de = tail call fastcc noundef zeroext i1 @_RNvXse_NtCsltEA4u8Pgfu_11candle_core6pickleNtB5_6ObjectNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(96) %i.dc, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(96) %i.dd) #24, !inline_history !495
   br i1 %i.de, label %_RNvXs8_NtCsf3Ta7LF998c_4core5tupleTNtNtCsltEA4u8Pgfu_11candle_core6pickle6ObjectBx_ENtNtB7_3cmp9PartialEq2neCskVIURZGHVHJ_12tensor_tools.exit, label %_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpNtNtCsltEA4u8Pgfu_11candle_core6pickle6ObjectINtB5_14SlicePartialEqBC_E17equal_same_lengthCskVIURZGHVHJ_12tensor_tools.exit
 
 _RNvXs8_NtCsf3Ta7LF998c_4core5tupleTNtNtCsltEA4u8Pgfu_11candle_core6pickle6ObjectBx_ENtNtB7_3cmp9PartialEq2neCskVIURZGHVHJ_12tensor_tools.exit: ; preds = %.lr.ph50
   %i.df = getelementptr inbounds nuw i8, ptr %i.dc, i64 48
   %i.dg = getelementptr inbounds nuw i8, ptr %i.dd, i64 48
-  %i.dh = tail call fastcc noundef zeroext i1 @_RNvXse_NtCsltEA4u8Pgfu_11candle_core6pickleNtB5_6ObjectNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.df, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.dg) #24, !inline_history !494
+  %i.dh = tail call fastcc noundef zeroext i1 @_RNvXse_NtCsltEA4u8Pgfu_11candle_core6pickleNtB5_6ObjectNtNtCsf3Ta7LF998c_4core3cmp9PartialEq2eq(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.df, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.dg) #24, !inline_history !495
   br i1 %i.dh, label %bb.t, label %_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpNtNtCsltEA4u8Pgfu_11candle_core6pickle6ObjectINtB5_14SlicePartialEqBC_E17equal_same_lengthCskVIURZGHVHJ_12tensor_tools.exit
 
 tailrecurse.backedge:                             ; preds = %bb.b, %.lr.ph, %bb.c
@@ -833,7 +833,8 @@ begin_hunk_1_@llvm.experimental.noalias.scope.decl
 !490 = distinct !{null}
 !491 = distinct !{null, null}
 !492 = !{i8 0, i8 14}
-!493 = distinct !{ptr @_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpNtNtCsltEA4u8Pgfu_11candle_core6pickle6ObjectINtB5_14SlicePartialEqBC_E17equal_same_lengthCskVIURZGHVHJ_12tensor_tools, null}
-!494 = distinct !{null, ptr @_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpTNtNtCsltEA4u8Pgfu_11candle_core6pickle6ObjectBD_EINtB5_14SlicePartialEqBC_E17equal_same_lengthCskVIURZGHVHJ_12tensor_tools, null}
-!495 = !{i8 0, i8 2}
+!493 = !{i8 2, i8 7}
+!494 = distinct !{ptr @_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpNtNtCsltEA4u8Pgfu_11candle_core6pickle6ObjectINtB5_14SlicePartialEqBC_E17equal_same_lengthCskVIURZGHVHJ_12tensor_tools, null}
+!495 = distinct !{null, ptr @_RNvXs2_NtNtCsf3Ta7LF998c_4core5slice3cmpTNtNtCsltEA4u8Pgfu_11candle_core6pickle6ObjectBD_EINtB5_14SlicePartialEqBC_E17equal_same_lengthCskVIURZGHVHJ_12tensor_tools, null}
+!496 = !{i8 0, i8 2}
 end_hunk_1

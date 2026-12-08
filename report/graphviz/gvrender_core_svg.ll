@@ -202,7 +202,7 @@ bb.a:
   %i.g = sitofp i32 %i.f to double
   %i.h = fmul nnan double %i.g, f0x400921FB54442D18
   %i.i = fdiv double %i.h, 1.800000e+02
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %3, i8 0, i64 32, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %3, i8 0, i64 32, i1 false), !tbaa !115
   call void @get_gradient_points(ptr noundef %1, ptr noundef nonnull %3, i64 noundef %2, double noundef %i.i, i32 noundef 0) #11
   %i.j = call i32 @gvputs(ptr noundef %0, ptr noundef nonnull @.str.87) #11 ; 0 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.d, i64 256
@@ -234,13 +234,13 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   call void @gvprintdouble(ptr noundef nonnull %0, double noundef %i.y) #11
   %i.z = call i32 @gvputs(ptr noundef nonnull %0, ptr noundef nonnull @.str.93) #11 ; 0 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %i.d, i64 160 ; 2 uses
-  %i.ab = load double, ptr %i.aa, align 8, !tbaa !115 ; 2 uses
+  %i.ab = load double, ptr %i.aa, align 8, !tbaa !116 ; 2 uses
   %i.ac = fcmp ogt double %i.ab, 0.000000e+00
   %i.ad = fadd double %i.ab, -1.000000e-03
   %i.ae = select i1 %i.ac, double %i.ad, double 0.000000e+00
   %i.af = getelementptr inbounds nuw i8, ptr %i.d, i64 72
   call fastcc void @svg_print_stop(ptr noundef nonnull %0, double noundef %i.ae, ptr noundef nonnull byval(%struct.color_s) align 8 %i.af)
-  %i.ag = load double, ptr %i.aa, align 8, !tbaa !115 ; 2 uses
+  %i.ag = load double, ptr %i.aa, align 8, !tbaa !116 ; 2 uses
   %i.ah = fcmp ogt double %i.ag, 0.000000e+00
   %i.ai = select i1 %i.ah, double %i.ag, double 1.000000e+00
   %i.aj = getelementptr inbounds nuw i8, ptr %i.d, i64 112
@@ -349,7 +349,7 @@ bb.h:                                             ; preds = %bb.a
   %i.n = getelementptr inbounds nuw i8, ptr %i.b, i64 72
   tail call fastcc void @svg_print_paint(ptr noundef nonnull %0, ptr noundef nonnull byval(%struct.color_s) align 8 %i.n)
   %i.o = getelementptr inbounds nuw i8, ptr %i.b, i64 104
-  %i.p = load i32, ptr %i.o, align 8, !tbaa !116
+  %i.p = load i32, ptr %i.o, align 8, !tbaa !117
   %i.q = icmp eq i32 %i.p, 1
   br i1 %i.q, label %bb.i, label %bb.l
 
@@ -375,7 +375,7 @@ bb.l:                                             ; preds = %bb.i, %bb.g, %bb.h,
   %i.x = getelementptr inbounds nuw i8, ptr %i.b, i64 32
   tail call fastcc void @svg_print_paint(ptr noundef nonnull %0, ptr noundef nonnull byval(%struct.color_s) align 8 %i.x)
   %i.y = getelementptr inbounds nuw i8, ptr %i.b, i64 176 ; 2 uses
-  %i.z = load double, ptr %i.y, align 8, !tbaa !117
+  %i.z = load double, ptr %i.y, align 8, !tbaa !118
   %i.aa = fadd double %i.z, -1.000000e+00
   %i.ab = tail call double @llvm.fabs.f64(double %i.aa)
   %i.ac = fcmp olt double %i.ab, 5.000000e-03
@@ -383,13 +383,13 @@ bb.l:                                             ; preds = %bb.i, %bb.g, %bb.h,
 
 bb.m:                                             ; preds = %bb.l
   %i.ad = tail call i32 @gvputs(ptr noundef nonnull %0, ptr noundef nonnull @.str.114) #11 ; 0 uses
-  %i.ae = load double, ptr %i.y, align 8, !tbaa !117
+  %i.ae = load double, ptr %i.y, align 8, !tbaa !118
   tail call void @gvprintdouble(ptr noundef nonnull %0, double noundef %i.ae) #11
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.m, %bb.l
   %i.af = getelementptr inbounds nuw i8, ptr %i.b, i64 168
-  %i.ag = load i32, ptr %i.af, align 8, !tbaa !118
+  %i.ag = load i32, ptr %i.af, align 8, !tbaa !119
   switch i32 %i.ag, label %bb.p [
     i32 1, label %.sink.split
     i32 2, label %bb.o
@@ -549,7 +549,7 @@ declare double @sin(double noundef) local_unnamed_addr #9
 define internal fastcc void @svg_print_paint(ptr noundef %0, ptr nofree noundef readonly byval(%struct.color_s) align 8 captures(none) %1) unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !119
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !120
   switch i32 %i.b, label %bb.h [
     i32 4, label %bb.b
     i32 1, label %bb.e
@@ -741,9 +741,10 @@ attributes #14 = { noreturn nounwind }
 !112 = distinct !{!112, !60}
 !113 = distinct !{!113, !60, !61}
 !114 = distinct !{!114, !60, !61}
-!115 = !{!54, !23, i64 160}
-!116 = !{!54, !5, i64 104}
-!117 = !{!54, !23, i64 176}
-!118 = !{!54, !5, i64 168}
-!119 = !{!46, !5, i64 32}
+!115 = !{!23, !23, i64 0}
+!116 = !{!54, !23, i64 160}
+!117 = !{!54, !5, i64 104}
+!118 = !{!54, !23, i64 176}
+!119 = !{!54, !5, i64 168}
+!120 = !{!46, !5, i64 32}
 end_hunk_0

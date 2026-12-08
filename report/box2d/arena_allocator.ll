@@ -47,7 +47,7 @@ bb.a:
   %i.e = sext i32 %i.d to i64
   %i.f = mul nsw i64 %i.e, 24
   tail call void @b2Free(ptr noundef %i.b, i64 noundef %i.f) #4
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false), !tbaa !22
   %i.g = load ptr, ptr %0, align 8, !tbaa !14
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.i = load i32, ptr %i.h, align 8, !tbaa !13
@@ -128,13 +128,13 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %i.ag = phi ptr [ %i.ae, %bb.g ], [ %.pre, %bb.f ]
   %i.ah = sext i32 %i.af to i64
   %i.ai = getelementptr inbounds [24 x i8], ptr %i.ag, i64 %i.ah ; 4 uses
-  store ptr %.sroa.0.0, ptr %i.ai, align 8, !tbaa !22
+  store ptr %.sroa.0.0, ptr %i.ai, align 8, !tbaa !23
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ai, i64 8
-  store ptr %2, ptr %.sroa.6.0..sroa_idx, align 8, !tbaa !22
+  store ptr %2, ptr %.sroa.6.0..sroa_idx, align 8, !tbaa !23
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ai, i64 16
-  store i32 %i.b, ptr %.sroa.7.0..sroa_idx, align 8, !tbaa !23
+  store i32 %i.b, ptr %.sroa.7.0..sroa_idx, align 8, !tbaa !24
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ai, i64 20
-  store i8 %.sroa.8.0, ptr %.sroa.8.0..sroa_idx, align 4, !tbaa !24
+  store i8 %.sroa.8.0, ptr %.sroa.8.0..sroa_idx, align 4, !tbaa !25
   %i.aj = load i32, ptr %i.u, align 8, !tbaa !19
   %i.ak = add nsw i32 %i.aj, 1
   store i32 %i.ak, ptr %i.u, align 8, !tbaa !19
@@ -151,16 +151,16 @@ bb.a:
   %i.e = sext i32 %i.c to i64
   %i.f = getelementptr [24 x i8], ptr %i.d, i64 %i.e ; 2 uses
   %i.g = getelementptr i8, ptr %i.f, i64 -4
-  %i.h = load i8, ptr %i.g, align 4, !tbaa !26, !range !27, !noundef !28
+  %i.h = load i8, ptr %i.g, align 4, !tbaa !27, !range !28, !noundef !29
   %i.i = trunc nuw i8 %i.h to i1
   %i.j = getelementptr i8, ptr %i.f, i64 -8       ; 2 uses
-  %i.k = load i32, ptr %i.j, align 8, !tbaa !29   ; 3 uses
+  %i.k = load i32, ptr %i.j, align 8, !tbaa !30   ; 3 uses
   br i1 %i.i, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   %i.l = sext i32 %i.k to i64
   tail call void @b2Free(ptr noundef %1, i64 noundef %i.l) #4
-  %.pre = load i32, ptr %i.j, align 8, !tbaa !29
+  %.pre = load i32, ptr %i.j, align 8, !tbaa !30
   %.pre10 = load i32, ptr %i.b, align 8, !tbaa !19
   br label %bb.d
 
@@ -266,12 +266,13 @@ attributes #4 = { nounwind }
 !19 = !{!12, !5, i64 32}
 !20 = !{!12, !5, i64 36}
 !21 = !{!"_Bool", !4, i64 0}
-!22 = !{!9, !9, i64 0}
-!23 = !{!5, !5, i64 0}
-!24 = !{!21, !21, i64 0}
-!25 = !{!"b2StackEntry", !9, i64 0, !9, i64 8, !5, i64 16, !21, i64 20}
-!26 = !{!25, !21, i64 20}
-!27 = !{i8 0, i8 2}
-!28 = !{}
-!29 = !{!25, !5, i64 16}
+!22 = !{!4, !4, i64 0}
+!23 = !{!9, !9, i64 0}
+!24 = !{!5, !5, i64 0}
+!25 = !{!21, !21, i64 0}
+!26 = !{!"b2StackEntry", !9, i64 0, !9, i64 8, !5, i64 16, !21, i64 20}
+!27 = !{!26, !21, i64 20}
+!28 = !{i8 0, i8 2}
+!29 = !{}
+!30 = !{!26, !5, i64 16}
 end_hunk_0

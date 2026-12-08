@@ -204,7 +204,7 @@ ucnv_getType_78.exit:                             ; preds = %bb.e, %bb.f
 switch.lookup:                                    ; preds = %ucnv_getType_78.exit
   %i.n = zext nneg i32 %.0.i to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.ucnv_isFixedWidth_78, i64 %i.n
-  %switch.load = load i8, ptr %switch.gep, align 1
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !115, !noundef !116
   br label %bb.g
 
 bb.g:                                             ; preds = %ucnv_getType_78.exit, %switch.lookup, %bb.a, %bb.c
@@ -374,4 +374,6 @@ attributes #16 = { nounwind willreturn memory(read) }
 !112 = !{i64 8717710927000991467}
 !113 = !{i64 -2603127767885281919}
 !114 = !{i64 -7451120621879680492}
+!115 = !{i8 0, i8 2}
+!116 = !{}
 end_hunk_0

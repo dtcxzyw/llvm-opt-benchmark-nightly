@@ -67,7 +67,7 @@ bb.e:                                             ; preds = %bb.d
   %i.h = icmp ne ptr %0, null
   %i.i = icmp ne i64 %1, 0
   %or.cond = and i1 %i.h, %i.i
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.g, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.g, i8 0, i64 16, i1 false), !tbaa !21
   br i1 %or.cond, label %bb.f, label %bb.i
 
 bb.f:                                             ; preds = %bb.e
@@ -77,7 +77,7 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.f
   %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 72
-  %i.m = load i64, ptr %i.l, align 8, !tbaa !21
+  %i.m = load i64, ptr %i.l, align 8, !tbaa !22
   tail call void (i32, ptr, ...) @mprintf(i32 noundef 2, ptr noundef nonnull @.str.4, i64 noundef %i.m) #7
   br label %bb.i
 
@@ -167,5 +167,6 @@ attributes #9 = { nounwind willreturn memory(none) }
 !18 = !{!17, !12, i64 40}
 !19 = !{i8 0, i8 2}
 !20 = !{}
-!21 = !{!17, !15, i64 72}
+!21 = !{!4, !4, i64 0}
+!22 = !{!17, !15, i64 72}
 end_hunk_0

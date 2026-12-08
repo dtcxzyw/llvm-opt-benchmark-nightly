@@ -202,8 +202,8 @@ switch.lookup:
   %i.d = load ptr, ptr %.val.i, align 8, !noalias !591, !nonnull !5, !align !6, !noundef !5
   %i.e = zext nneg i8 %2 to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs2_NtNtNtCskKLDkoKarTP_4core3ops8function5implsQRNCNvCsjQ7aQP35kzr_11simple_line9dump_file0INtB7_6FnOnceTNtNtCsi68uqYEhoRA_5gimli6common9SectionIdEE9call_onceBT_, i64 %i.e
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !592, !noundef !5
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.f = zext nneg i8 %2 to i64
   %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs2_NtNtNtCskKLDkoKarTP_4core3ops8function5implsQRNCNvCsjQ7aQP35kzr_11simple_line9dump_file0INtB7_6FnOnceTNtNtCsi68uqYEhoRA_5gimli6common9SectionIdEE9call_onceBT_.22, i64 %i.f
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
@@ -238,17 +238,17 @@ bb.b:                                             ; preds = %bb.e, %switch.looku
   br label %_RNvXs_NtNtNtCskKLDkoKarTP_4core3ops8function5implsRNCNvCsjQ7aQP35kzr_11simple_line9dump_file0INtB6_5FnMutTNtNtCsi68uqYEhoRA_5gimli6common9SectionIdEE8call_mutBR_.exit
 
 bb.c:                                             ; preds = %bb.a
-  call void @_RNvCsbkii2mvYdKU_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #17, !noalias !592
-  %i.n = call noundef align 8 dereferenceable_or_null(16) ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef 16, i64 noundef 8) #17, !noalias !592 ; 4 uses
+  call void @_RNvCsbkii2mvYdKU_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #17, !noalias !593
+  %i.n = call noundef align 8 dereferenceable_or_null(16) ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef 16, i64 noundef 8) #17, !noalias !593 ; 4 uses
   %i.o = icmp eq ptr %i.n, null
   br i1 %i.o, label %bb.d, label %_RNvNtCsexYYUdYSQU6_5alloc5boxed14box_new_uninit.exit.i.i, !prof !10
 
 bb.d:                                             ; preds = %bb.c
-  call void @_RNvNtCsexYYUdYSQU6_5alloc5alloc18handle_alloc_error(i64 noundef 8, i64 noundef 16) #20, !noalias !592
+  call void @_RNvNtCsexYYUdYSQU6_5alloc5alloc18handle_alloc_error(i64 noundef 8, i64 noundef 16) #20, !noalias !593
   unreachable
 
 _RNvNtCsexYYUdYSQU6_5alloc5boxed14box_new_uninit.exit.i.i: ; preds = %bb.c
-  store ptr %i.k, ptr %i.n, align 8, !noalias !592
+  store ptr %i.k, ptr %i.n, align 8, !noalias !593
   %i.p = getelementptr inbounds nuw i8, ptr %i.n, i64 8
   store i64 %i.m, ptr %i.p, align 8, !noalias !591
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -318,7 +318,7 @@ bb.a:
   %i.ah = alloca [8 x i8], align 8                ; 4 uses
   %i.ai = alloca [8 x i8], align 8                ; 4 uses
   %i.aj = alloca [8 x i8], align 8                ; 4 uses
-  %i.ak = load i8, ptr %0, align 8, !range !593, !noundef !5
+  %i.ak = load i8, ptr %0, align 8, !range !594, !noundef !5
   switch i8 %i.ak, label %default.unreachable1 [
     i8 0, label %bb.b
     i8 1, label %bb.c
@@ -721,6 +721,7 @@ begin_hunk_1_@llvm.experimental.noalias.scope.decl
 !589 = !{!584}
 !590 = !{!586}
 !591 = !{!586, !584}
-!592 = !{!588, !586, !584}
-!593 = !{i8 0, i8 77}
+!592 = !{i8 9, i8 20}
+!593 = !{!588, !586, !584}
+!594 = !{i8 0, i8 77}
 end_hunk_1

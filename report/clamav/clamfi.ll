@@ -202,8 +202,8 @@ bb.o:                                             ; preds = %bb.n
 switch.lookup:                                    ; preds = %bb.n
   %i.aj = zext nneg i32 %i.af to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.init_actions, i64 %i.aj
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i32
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !45, !noundef !46
+  %switch.ext = zext nneg i8 %switch.load to i32
   br label %bb.p
 
 bb.p:                                             ; preds = %switch.lookup, %bb.m
@@ -542,7 +542,7 @@ bb.h:                                             ; preds = %bb.f
   %i.m = getelementptr inbounds nuw i8, ptr %i.h, i64 64
   store i32 0, ptr %i.m, align 8, !tbaa !30
   %i.n = getelementptr inbounds nuw i8, ptr %i.h, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.n, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.n, i8 0, i64 24, i1 false), !tbaa !26
   %i.o = load i32, ptr @multircpt, align 4, !tbaa !16
   %.not26 = icmp eq i32 %i.o, 0
   br i1 %.not26, label %bb.j, label %bb.i
@@ -746,4 +746,6 @@ attributes #23 = { nounwind allocsize(1) }
 !42 = !{!"optstruct", !10, i64 0, !10, i64 8, !10, i64 16, !40, i64 24, !6, i64 32, !6, i64 36, !6, i64 40, !6, i64 44, !41, i64 48, !41, i64 56, !12, i64 64}
 !43 = !{!42, !6, i64 32}
 !44 = !{!42, !10, i64 16}
+!45 = !{i8 1, i8 5}
+!46 = !{}
 end_hunk_0

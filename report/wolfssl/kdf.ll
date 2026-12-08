@@ -31,12 +31,12 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.d = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.wc_PRF, i64 %i.d
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i32
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !12
+  %switch.ext = zext nneg i8 %switch.load to i32
   %i.e = zext nneg i32 %switch.tableidx to i64
   %switch.gep122 = getelementptr inbounds nuw i8, ptr @switch.table.wc_PRF.1, i64 %i.e
-  %switch.load123 = load i8, ptr %switch.gep122, align 1
-  %switch.ext124 = zext i8 %switch.load123 to i32 ; 8 uses
+  %switch.load123 = load i8, ptr %switch.gep122, align 1, !range !13
+  %switch.ext124 = zext nneg i8 %switch.load123 to i32 ; 8 uses
   %i.f = udiv i32 %1, %switch.ext124
   %i.g = urem i32 %1, %switch.ext124              ; 2 uses
   %i.h = icmp ne i32 %i.g, 0                      ; 2 uses
@@ -147,11 +147,11 @@ bb.q:                                             ; preds = %bb.p
   %i.am = zext i32 %.097 to i64
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 %i.am
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  store volatile i32 0, ptr %i.a, align 4, !tbaa !13
-  %.0..0..0..0..0..0..i = load volatile i32, ptr %i.a, align 4, !tbaa !13
+  store volatile i32 0, ptr %i.a, align 4, !tbaa !15
+  %.0..0..0..0..0..0..i = load volatile i32, ptr %i.a, align 4, !tbaa !15
   %i.ao = xor i32 %.0..0..0..0..0..0..i, -1
   %i.ap = and i32 %i.g, %i.ao
-  %.0..0..0..0..0..0.2.i = load volatile i32, ptr %i.a, align 4, !tbaa !13
+  %.0..0..0..0..0..0.2.i = load volatile i32, ptr %i.a, align 4, !tbaa !15
   %i.aq = and i32 %.0..0..0..0..0..0.2.i, 64
   %i.ar = or disjoint i32 %i.aq, %i.ap
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
@@ -549,7 +549,9 @@ attributes #6 = { nounwind }
 !8 = !{!"long", !4, i64 0}
 !9 = !{!8, !8, i64 0}
 !10 = !{!4, !4, i64 0}
-!11 = distinct !{!11, !12}
-!12 = !{!"llvm.loop.mustprogress"}
-!13 = !{!5, !5, i64 0}
+!11 = distinct !{!11, !14}
+!12 = !{i8 4, i8 9}
+!13 = !{i8 20, i8 65}
+!14 = !{!"llvm.loop.mustprogress"}
+!15 = !{!5, !5, i64 0}
 end_hunk_0

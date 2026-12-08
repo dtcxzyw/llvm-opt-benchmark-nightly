@@ -19,15 +19,15 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i8 %1 to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._ZNK8WasmEdge4Host4WASI7Environ9procRaiseE15__wasi_signal_t, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i32
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !8, !noundef !9
+  %switch.ext = zext nneg i8 %switch.load to i32
   %i.c = tail call i32 @raise(i32 noundef %switch.ext) #4
   %.not = icmp eq i32 %i.c, 0
   br i1 %.not, label %.critedge, label %bb.b
 
 bb.b:                                             ; preds = %switch.lookup
   %i.d = tail call ptr @__errno_location() #5
-  %i.e = load i32, ptr %i.d, align 4, !tbaa !8
+  %i.e = load i32, ptr %i.d, align 4, !tbaa !10
   %i.f = tail call noundef zeroext i16 @_ZN8WasmEdge4Host4WASI6detail9fromErrNoEi(i32 noundef %i.e) #4
   %i.g = zext i16 %i.f to i32
   %i.h = shl nuw i32 %i.g, 16
@@ -48,8 +48,8 @@ define linkonce_odr hidden noundef zeroext i16 @_ZN8WasmEdge4Host4WASI6detail9fr
 switch.lookup:
   %i.a = zext nneg i32 %0 to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._ZN8WasmEdge4Host4WASI6detail9fromErrNoEi, i64 %i.a
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i16
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !11
+  %switch.ext = zext nneg i8 %switch.load to i16
   ret i16 %switch.ext
 }
 
@@ -85,5 +85,8 @@ attributes #5 = { nounwind willreturn memory(none) }
 !5 = !{!"int", !4, i64 0}
 !6 = !{!"__libc_errno", !5, i64 0}
 !7 = !{!6, !5, i64 0}
-!8 = !{!5, !5, i64 0}
+!8 = !{i8 0, i8 32}
+!9 = !{}
+!10 = !{!5, !5, i64 0}
+!11 = !{i8 0, i8 76}
 end_hunk_0

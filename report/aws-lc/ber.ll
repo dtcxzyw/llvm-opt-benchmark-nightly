@@ -202,12 +202,12 @@ bb.i:                                             ; preds = %bb.h
 switch.lookup:                                    ; preds = %bb.i
   %i.w = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.cbs_convert_ber.1, i64 %i.w
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i32
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !18
+  %switch.ext = zext nneg i8 %switch.load to i32
   %i.x = zext nneg i32 %switch.tableidx to i64
   %switch.gep66 = getelementptr inbounds nuw i8, ptr @switch.table.cbs_convert_ber.1, i64 %i.x
-  %switch.load67 = load i8, ptr %switch.gep66, align 1
-  %switch.ext68 = zext i8 %switch.load67 to i32
+  %switch.load67 = load i8, ptr %switch.gep66, align 1, !range !18
+  %switch.ext68 = zext nneg i8 %switch.load67 to i32
   br label %is_string_type.exit
 
 is_string_type.exit:                              ; preds = %bb.i, %switch.lookup, %bb.h
@@ -432,4 +432,5 @@ attributes #3 = { nounwind }
 !15 = !{i64 0, i64 8, !11, i64 8, i64 8, !13}
 !16 = !{!"llvm.loop.mustprogress"}
 !17 = !{!4, !4, i64 0}
+!18 = !{i8 4, i8 31}
 end_hunk_0

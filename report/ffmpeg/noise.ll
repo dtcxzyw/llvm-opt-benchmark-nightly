@@ -204,7 +204,7 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 40
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !26
   tail call void @av_expr_free(ptr noundef %i.f) #5
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i8 0, i64 16, i1 false), !tbaa !59
   ret void
 }
 
@@ -303,4 +303,5 @@ attributes #5 = { nounwind }
 !56 = !{!"llvm.loop.unroll.runtime.disable"}
 !57 = !{!36}
 !58 = !{!"llvm.loop.unroll.disable"}
+!59 = !{!17, !17, i64 0}
 end_hunk_0

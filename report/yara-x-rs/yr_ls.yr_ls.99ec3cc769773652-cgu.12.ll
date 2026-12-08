@@ -202,7 +202,7 @@ _RNCNvMs3_Cs6m2LFPinx2P_9async_lspINtB7_8MainLoopINtNtCs4KzxGwe94yc_9yara_x_ls7t
   %i.cc = getelementptr inbounds nuw i8, ptr %1, i64 353
   store i8 0, ptr %i.cc, align 1, !noalias !200
   store i8 0, ptr %i.av, align 2, !noalias !200
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %.sroa.9, ptr noundef nonnull align 8 dereferenceable(96) %.sroa.3.i, i64 96, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %.sroa.9, ptr noundef nonnull align 8 dereferenceable(96) %.sroa.3.i, i64 96, i1 false), !noalias !209
   store i8 1, ptr %i.m, align 8, !noalias !200
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.764.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i)
@@ -259,8 +259,8 @@ switch.lookup:
   %i.a = load i8, ptr %0, align 1, !range !18, !noundef !5 ; 2 uses
   %i.b = zext nneg i8 %i.a to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs3_NtCs6m2LFPinx2P_9async_lsp6serverNtB5_5StateNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !211, !noundef !5
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
   %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs3_NtCs6m2LFPinx2P_9async_lsp6serverNtB5_5StateNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.41, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
@@ -663,4 +663,5 @@ begin_hunk_1_@llvm.abs.i32
 !208 = !{i8 0, i8 2}
 !209 = !{!185}
 !210 = !{!199, !197, !196}
+!211 = !{i8 5, i8 14}
 end_hunk_1

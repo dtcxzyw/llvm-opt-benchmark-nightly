@@ -206,8 +206,8 @@ switch.lookup:
   %switch.tableidx = xor i8 %trunc, -128          ; 2 uses
   %i.b = zext i8 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs2_NtNtCse7JGOylGlDZ_3nix5errno6constsNtB5_5ErrnoNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !1083
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext i8 %switch.tableidx to i64
   %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs2_NtNtCse7JGOylGlDZ_3nix5errno6constsNtB5_5ErrnoNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt.51, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
@@ -610,4 +610,5 @@ begin_hunk_1_@llvm.umax.i64
 !1080 = distinct !{!1080, !1079, !"_RNvMs_NtCs1xwejQucwHj_5alloc3vecINtB4_3VechE15append_elementsCs4RW8js5ES7g_4fish: argument 0"}
 !1081 = !{!1078}
 !1082 = !{!1080}
+!1083 = !{i8 3, i8 16}
 end_hunk_1

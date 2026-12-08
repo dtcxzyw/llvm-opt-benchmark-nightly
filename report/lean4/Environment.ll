@@ -205,8 +205,8 @@ lean_obj_tag.exit.i:                              ; preds = %bb.c, %bb.b
 switch.lookup:                                    ; preds = %lean_obj_tag.exit.i
   %i.h = zext nneg i32 %.0.i.i to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.l_Lean_ConstantKind_ofConstantInfo___boxed, i64 %i.h
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !30, !noundef !31
+  %switch.ext = zext nneg i8 %switch.load to i64
   br label %l_Lean_ConstantKind_ofConstantInfo.exit
 
 l_Lean_ConstantKind_ofConstantInfo.exit:          ; preds = %lean_obj_tag.exit.i, %switch.lookup
@@ -609,7 +609,7 @@ bb.a:
   %i.g = add i64 %.val.prol, %.01725.prol         ; 3 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.prol.loopexit, label %.prol.preheader, !llvm.loop !30
+  br i1 %prol.iter.cmp.not, label %.prol.loopexit, label %.prol.preheader, !llvm.loop !32
 
 .prol.loopexit:                                   ; preds = %.prol.preheader, %.lr.ph
   %.lcssa.unr = phi i64 [ poison, %.lr.ph ], [ %i.g, %.prol.preheader ]
@@ -738,7 +738,7 @@ lean_dec.exit:                                    ; preds = %bb.j, %bb.i, %bb.h
   %i.s = add i64 %.val.i.prol, %.01725.i.prol     ; 3 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.prol.loopexit, label %.prol.preheader, !llvm.loop !31
+  br i1 %prol.iter.cmp.not, label %.prol.loopexit, label %.prol.preheader, !llvm.loop !33
 
 .prol.loopexit:                                   ; preds = %.prol.preheader, %.lr.ph.i
   %.lcssa.unr = phi i64 [ poison, %.lr.ph.i ], [ %i.s, %.prol.preheader ]
@@ -1141,7 +1141,7 @@ bb.he:                                            ; preds = %bb.he, %.epil.prehe
   %i.ng = add i64 %.val.i468.epil, %.01725.i.epil ; 2 uses
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %l___private_Init_Data_Array_Basic_0__Array_foldrMUnsafe_fold___at___00Lean_Environment_displayStats_spec__6.exit, label %bb.he, !llvm.loop !32
+  br i1 %epil.iter.cmp.not, label %l___private_Init_Data_Array_Basic_0__Array_foldrMUnsafe_fold___at___00Lean_Environment_displayStats_spec__6.exit, label %bb.he, !llvm.loop !34
 
 l___private_Init_Data_Array_Basic_0__Array_foldrMUnsafe_fold___at___00Lean_Environment_displayStats_spec__6.exit: ; preds = %bb.he, %l___private_Init_Data_Array_Basic_0__Array_foldrMUnsafe_fold___at___00Lean_Environment_displayStats_spec__6.exit.unr-lcssa
   %.lcssa = phi i64 [ %i.nb, %l___private_Init_Data_Array_Basic_0__Array_foldrMUnsafe_fold___at___00Lean_Environment_displayStats_spec__6.exit.unr-lcssa ], [ %i.ng, %bb.he ] ; 3 uses
@@ -1224,7 +1224,7 @@ bb.hs:                                            ; preds = %bb.hr
 
 lean_dec_ref.exit295:                             ; preds = %bb.hh, %bb.hg, %bb.hf
   %i.nv = icmp sgt i64 %.lcssa, -1
-  br i1 %i.nv, label %lean_dec_ref.exit295.thread, label %bb.bm, !prof !33
+  br i1 %i.nv, label %lean_dec_ref.exit295.thread, label %bb.bm, !prof !35
 
 bb.ht:                                            ; preds = %lean_obj_tag.exit373
   %i.nw = load i32, ptr %i.t, align 8, !tbaa !11  ; 3 uses
@@ -1627,8 +1627,10 @@ attributes #14 = { "function-inline-cost-multiplier"="2" }
 !27 = !{!"llvm.loop.unroll.disable"}
 !28 = distinct !{!28, !29}
 !29 = !{!"llvm.loop.mustprogress"}
-!30 = distinct !{!30, !27}
-!31 = distinct !{!31, !27}
+!30 = !{i8 1, i8 14}
+!31 = !{}
 !32 = distinct !{!32, !27}
-!33 = !{!"branch_weights", !"expected", i32 -2147483648, i32 0}
+!33 = distinct !{!33, !27}
+!34 = distinct !{!34, !27}
+!35 = !{!"branch_weights", !"expected", i32 -2147483648, i32 0}
 end_hunk_3

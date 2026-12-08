@@ -202,8 +202,8 @@ switch.lookup:
   %.val = load i8, ptr %i.a, align 1, !range !423, !noundef !5 ; 2 uses
   %i.b = zext nneg i8 %.val to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCskSxPPlr6ODt_13fontra2fontir, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !424, !noundef !5
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
   %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCskSxPPlr6ODt_13fontra2fontir.38, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
@@ -239,11 +239,11 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 192
-  %i.q = load i16, ptr %i.p, align 8, !range !424, !noundef !5
+  %i.q = load i16, ptr %i.p, align 8, !range !425, !noundef !5
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 194
   %i.s = trunc nuw i16 %i.q to i1
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 192
-  %i.u = load i16, ptr %i.t, align 8, !range !424, !noundef !5
+  %i.u = load i16, ptr %i.t, align 8, !range !425, !noundef !5
   %i.v = trunc nuw i16 %i.u to i1                 ; 2 uses
   br i1 %i.s, label %bb.e, label %bb.f
 
@@ -262,10 +262,10 @@ bb.f:                                             ; preds = %bb.d
 
 bb.g:                                             ; preds = %.split, %bb.f
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 249
-  %i.ab = load i8, ptr %i.aa, align 1, !range !425, !noundef !5 ; 2 uses
+  %i.ab = load i8, ptr %i.aa, align 1, !range !426, !noundef !5 ; 2 uses
   %.not = icmp eq i8 %i.ab, 2
   %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 249
-  %i.ad = load i8, ptr %i.ac, align 1, !range !425, !noundef !5 ; 2 uses
+  %i.ad = load i8, ptr %i.ac, align 1, !range !426, !noundef !5 ; 2 uses
   br i1 %.not, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
@@ -334,11 +334,11 @@ bb.p:                                             ; preds = %bb.n
 
 bb.q:                                             ; preds = %.split24, %bb.o
   %i.bl = getelementptr inbounds nuw i8, ptr %0, i64 196
-  %i.bm = load i16, ptr %i.bl, align 4, !range !424, !noundef !5
+  %i.bm = load i16, ptr %i.bl, align 4, !range !425, !noundef !5
   %i.bn = getelementptr inbounds nuw i8, ptr %0, i64 198
   %i.bo = trunc nuw i16 %i.bm to i1
   %i.bp = getelementptr inbounds nuw i8, ptr %1, i64 196
-  %i.bq = load i16, ptr %i.bp, align 4, !range !424, !noundef !5
+  %i.bq = load i16, ptr %i.bp, align 4, !range !425, !noundef !5
   %i.br = trunc nuw i16 %i.bq to i1               ; 2 uses
   br i1 %i.bo, label %bb.r, label %bb.s
 
@@ -435,11 +435,11 @@ bb.ae:                                            ; preds = %bb.ac
 
 bb.af:                                            ; preds = %.split29, %bb.ae
   %i.cx = getelementptr inbounds nuw i8, ptr %0, i64 200
-  %i.cy = load i16, ptr %i.cx, align 8, !range !424, !noundef !5
+  %i.cy = load i16, ptr %i.cx, align 8, !range !425, !noundef !5
   %i.cz = getelementptr inbounds nuw i8, ptr %0, i64 202
   %i.da = trunc nuw i16 %i.cy to i1
   %i.db = getelementptr inbounds nuw i8, ptr %1, i64 200
-  %i.dc = load i16, ptr %i.db, align 8, !range !424, !noundef !5
+  %i.dc = load i16, ptr %i.db, align 8, !range !425, !noundef !5
   %i.dd = trunc nuw i16 %i.dc to i1               ; 2 uses
   br i1 %i.da, label %bb.ag, label %bb.ah
 
@@ -458,11 +458,11 @@ bb.ah:                                            ; preds = %bb.af
 
 bb.ai:                                            ; preds = %.split30, %bb.ah
   %i.di = getelementptr inbounds nuw i8, ptr %0, i64 204
-  %i.dj = load i16, ptr %i.di, align 4, !range !424, !noundef !5
+  %i.dj = load i16, ptr %i.di, align 4, !range !425, !noundef !5
   %i.dk = getelementptr inbounds nuw i8, ptr %0, i64 206
   %i.dl = trunc nuw i16 %i.dj to i1
   %i.dm = getelementptr inbounds nuw i8, ptr %1, i64 204
-  %i.dn = load i16, ptr %i.dm, align 4, !range !424, !noundef !5
+  %i.dn = load i16, ptr %i.dm, align 4, !range !425, !noundef !5
   %i.do = trunc nuw i16 %i.dn to i1               ; 2 uses
   br i1 %i.dl, label %bb.aj, label %bb.ak
 
@@ -865,6 +865,7 @@ begin_hunk_1_@llvm.experimental.noalias.scope.decl
 !421 = !{i64 0, i64 13}
 !422 = !{!417, !418}
 !423 = !{i8 0, i8 6}
-!424 = !{i16 0, i16 2}
-!425 = !{i8 0, i8 3}
+!424 = !{i8 4, i8 15}
+!425 = !{i16 0, i16 2}
+!426 = !{i8 0, i8 3}
 end_hunk_1

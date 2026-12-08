@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store i32 0, ptr %i.b, align 8, !tbaa !37
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.c, i8 -1, i64 56, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.c, i8 -1, i64 56, i1 false), !tbaa !38
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -271,4 +271,5 @@ attributes #13 = { noreturn nounwind }
 !35 = !{!"long", !6, i64 0}
 !36 = !{!"AVIODirEntry", !12, i64 0, !7, i64 8, !7, i64 12, !35, i64 16, !35, i64 24, !35, i64 32, !35, i64 40, !35, i64 48, !35, i64 56, !35, i64 64}
 !37 = !{!36, !7, i64 8}
+!38 = !{!35, !35, i64 0}
 end_hunk_0

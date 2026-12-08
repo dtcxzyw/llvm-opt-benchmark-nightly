@@ -204,14 +204,14 @@ bb.a:
   %i.c = getelementptr i8, ptr %0, i64 10888
   %i.d = getelementptr i8, ptr %0, i64 10920
   store ptr null, ptr %i.d, align 8, !tbaa !25
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.c, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.c, i8 0, i64 24, i1 false), !tbaa !129
   ret void
 }
 
 declare void @PyMem_RawFree(ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define hidden void @_Py_qsbr_after_fork(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #4 !guid !130 {
+define hidden void @_Py_qsbr_after_fork(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #4 !guid !131 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 1024
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !49   ; 4 uses
@@ -316,7 +316,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h, %bb.g
   %i.ah = add nuw i64 %.019, 2                    ; 2 uses
   %niter.next.1 = add nuw i64 %niter, 2           ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %._crit_edge.loopexit.unr-lcssa, label %bb.d, !llvm.loop !129
+  br i1 %niter.ncmp.1, label %._crit_edge.loopexit.unr-lcssa, label %bb.d, !llvm.loop !130
 }
 
 declare void @PyMutex_Lock(ptr noundef) local_unnamed_addr #3
@@ -481,6 +481,7 @@ attributes #9 = { nounwind }
 !126 = !{i64 7904678570921908666}
 !127 = !{!41, !30, i64 16}
 !128 = !{i64 -3465046613563647422}
-!129 = distinct !{!129, !24}
-!130 = !{i64 2447732319603291577}
+!129 = !{!8, !8, i64 0}
+!130 = distinct !{!130, !24}
+!131 = !{i64 2447732319603291577}
 end_hunk_0

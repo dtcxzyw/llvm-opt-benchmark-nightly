@@ -142,12 +142,12 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.d = zext nneg i32 %1 to i64
   %switch.gep = getelementptr inbounds nuw [4 x i8], ptr @switch.table._ZN5folly7logging23BridgeFromGoogleLogging4sendEiPKcS3_iPK2tmS3_mi, i64 %i.d
-  %switch.load = load i32, ptr %switch.gep, align 4
+  %switch.load = load i32, ptr %switch.gep, align 4, !range !25, !noundef !26
   br label %_ZN5folly7logging12_GLOBAL__N_115asFollyLogLevelEi.exit
 
 _ZN5folly7logging12_GLOBAL__N_115asFollyLogLevelEi.exit: ; preds = %bb.a, %switch.lookup
   %.0.i = phi i32 [ %switch.load, %switch.lookup ], [ 2997, %bb.a ] ; 2 uses
-  %i.e = load ptr, ptr %10, align 8, !tbaa !27    ; 2 uses
+  %i.e = load ptr, ptr %10, align 8, !tbaa !29    ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 4
   %i.g = load atomic i32, ptr %i.f monotonic, align 4
   %.not = icmp ugt i32 %i.g, %.0.i
@@ -162,10 +162,10 @@ bb.b:                                             ; preds = %_ZN5folly7logging12
   %i.l = add nsw i64 %i.i, %i.k
   %i.m = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %3) #14
   %i.n = getelementptr inbounds nuw i8, ptr %3, i64 %i.m
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %12, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %12, i8 0, i64 16, i1 false), !tbaa !17
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #14
   %i.o = getelementptr inbounds nuw i8, ptr %13, i64 16 ; 7 uses
-  store ptr %i.o, ptr %13, align 8, !tbaa !28
+  store ptr %i.o, ptr %13, align 8, !tbaa !30
   %i.p = icmp eq ptr %6, null
   %i.q = icmp ne i64 %7, 0
   %or.cond.i = and i1 %i.p, %i.q
@@ -196,7 +196,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.e
   %i.t = add nuw i64 %7, 1                        ; 2 uses
   %i.u = icmp slt i64 %i.t, 0
-  br i1 %i.u, label %.noexc9.i, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i, !prof !29
+  br i1 %i.u, label %.noexc9.i, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i, !prof !31
 
 .noexc9.i:                                        ; preds = %bb.f
   invoke void @_ZSt17__throw_bad_allocv() #17
@@ -232,7 +232,7 @@ bb.h:                                             ; preds = %._crit_edge.i.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g, %._crit_edge.i.i
   %i.y = getelementptr inbounds nuw i8, ptr %13, i64 8
-  store i64 %7, ptr %i.y, align 8, !tbaa !30
+  store i64 %7, ptr %i.y, align 8, !tbaa !32
   %i.z = getelementptr inbounds nuw i8, ptr %i.w, i64 %7
   store i8 0, ptr %i.z, align 1, !tbaa !24
   invoke void @_ZN5folly10LogMessageC1EPKNS_11LogCategoryENS_8LogLevelENSt6chrono10time_pointINS5_3_V212system_clockENS5_8durationIlSt5ratioILl1ELl1000000000EEEEEENS_5RangeIPKcEEjSH_ONSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(176) %11, ptr noundef nonnull %i.e, i32 noundef %.0.i, i64 %i.l, ptr nonnull %3, ptr nonnull %i.n, i32 noundef %4, ptr noundef nonnull byval(%"class.folly::Range") align 8 %12, ptr noundef nonnull align 8 dereferenceable(32) %13)
@@ -251,7 +251,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.j, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #14
-  %i.ae = load ptr, ptr %10, align 8, !tbaa !27
+  %i.ae = load ptr, ptr %10, align 8, !tbaa !29
   invoke void @_ZNK5folly11LogCategory12admitMessageERKNS_10LogMessageEb(ptr noundef nonnull align 8 dereferenceable(136) %i.ae, ptr noundef nonnull align 8 dereferenceable(176) %11, i1 noundef zeroext true)
           to label %bb.k unwind label %bb.n
 
@@ -479,10 +479,12 @@ attributes #18 = { builtin allocsize(0) }
 !22 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE", !21, i64 0, !13, i64 8, !8, i64 16}
 !23 = !{!22, !16, i64 0}
 !24 = !{!8, !8, i64 0}
-!25 = !{!"p1 _ZTSN5folly11LogCategoryE", !15, i64 0}
-!26 = !{!"_ZTSN5folly6LoggerE", !25, i64 0}
-!27 = !{!26, !25, i64 0}
-!28 = !{!21, !16, i64 0}
-!29 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!30 = !{!22, !13, i64 8}
+!25 = !{i32 2000, i32 -2147483648}
+!26 = !{}
+!27 = !{!"p1 _ZTSN5folly11LogCategoryE", !15, i64 0}
+!28 = !{!"_ZTSN5folly6LoggerE", !27, i64 0}
+!29 = !{!28, !27, i64 0}
+!30 = !{!21, !16, i64 0}
+!31 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!32 = !{!22, !13, i64 8}
 end_hunk_0

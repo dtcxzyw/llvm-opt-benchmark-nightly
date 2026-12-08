@@ -202,8 +202,8 @@ sdslen.exit:                                      ; preds = %bb.a, %bb.b, %bb.c,
 switch.lookup:                                    ; preds = %sdslen.exit
   %i.ac = zext nneg i8 %i.aa to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.setEntryWriteInfo, i64 %i.ac
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !75, !noundef !76
+  %switch.ext = zext nneg i8 %switch.load to i64
   br label %sdsReqSize.exit
 
 sdsReqSize.exit:                                  ; preds = %sdslen.exit, %switch.lookup
@@ -300,7 +300,7 @@ bb.r:                                             ; preds = %bb.o, %bb.q, %bb.p,
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc ptr @entryWriteNew(ptr nofree noundef nonnull captures(none) %0, ptr noundef %1, ptr noundef %2) unnamed_addr #1 !guid !75 {
+define internal fastcc ptr @entryWriteNew(ptr nofree noundef nonnull captures(none) %0, ptr noundef %1, ptr noundef %2) unnamed_addr #1 !guid !77 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.b = load i64, ptr %i.a, align 8, !tbaa !33
@@ -494,7 +494,7 @@ sdsSetAuxBit.exit47:                              ; preds = %sdslen.exit41, %sds
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local noundef ptr @entryUpdate(ptr noundef %0, ptr noundef %1, i32 noundef %2, ptr nofree noundef writeonly captures(address_is_null) %3) local_unnamed_addr #1 !guid !76 {
+define dso_local noundef ptr @entryUpdate(ptr noundef %0, ptr noundef %1, i32 noundef %2, ptr nofree noundef writeonly captures(address_is_null) %3) local_unnamed_addr #1 !guid !78 {
 bb.a:
   %4 = alloca %struct.EntryWriteInfo, align 8     ; 11 uses
   %i.a = getelementptr i8, ptr %0, i64 -1         ; 8 uses
@@ -897,7 +897,7 @@ bb.ba:                                            ; preds = %entryWriteOver.exit
 
 bb.bb:                                            ; preds = %bb.ba, %entryWriteOver.exit
   %.not52 = icmp eq ptr %.sink, null
-  br i1 %.not52, label %bb.bc, label %bb.bd, !prof !77
+  br i1 %.not52, label %bb.bc, label %bb.bd, !prof !79
 
 bb.bc:                                            ; preds = %bb.bb
   tail call void @_serverAssert(ptr noundef nonnull @.str, ptr noundef nonnull @.str.1, i32 noundef 372) #7
@@ -919,7 +919,7 @@ declare void @_serverAssert(ptr noundef, ptr noundef, i32 noundef) local_unnamed
 declare void @abort() local_unnamed_addr #5
 
 ; Function Attrs: nounwind uwtable
-define dso_local ptr @entryDefrag(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef readonly captures(none) %2) local_unnamed_addr #1 !guid !78 {
+define dso_local ptr @entryDefrag(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef readonly captures(none) %2) local_unnamed_addr #1 !guid !80 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 -1         ; 2 uses
   %.val = load i8, ptr %i.a, align 1, !tbaa !15   ; 2 uses
@@ -970,7 +970,7 @@ bb.c:                                             ; preds = %entryGetValueRef.ex
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local void @entryDismissMemory(ptr noundef %0) local_unnamed_addr #1 !guid !79 {
+define dso_local void @entryDismissMemory(ptr noundef %0) local_unnamed_addr #1 !guid !81 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 -1
   %.val = load i8, ptr %i.a, align 1, !tbaa !15   ; 2 uses
@@ -1093,9 +1093,11 @@ attributes #9 = { noreturn nounwind }
 !72 = !{i64 -8152312155361403569}
 !73 = !{i64 -4264653375170699989}
 !74 = !{i64 6050104637691746464}
-!75 = !{i64 9180793591538591206}
-!76 = !{i64 3577448760670446807}
-!77 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!78 = !{i64 4731390981496335390}
-!79 = !{i64 4722185383109327743}
+!75 = !{i8 1, i8 18}
+!76 = !{}
+!77 = !{i64 9180793591538591206}
+!78 = !{i64 3577448760670446807}
+!79 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!80 = !{i64 4731390981496335390}
+!81 = !{i64 4722185383109327743}
 end_hunk_1

@@ -204,8 +204,8 @@ define internal { ptr, i64 } @_RNvXs5_CskVyUMSjkkSy_10rayon_coreNtB5_20ThreadPoo
 switch.lookup:
   %i.a = load i64, ptr %0, align 8, !range !10, !noundef !4 ; 2 uses
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs5_CskVyUMSjkkSy_10rayon_coreNtB5_20ThreadPoolBuildErrorNtNtCs3oUPovFnLWP_4core5error5Error11description, i64 %i.a
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !276, !noundef !4
+  %switch.ext = zext nneg i8 %switch.load to i64
   %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs5_CskVyUMSjkkSy_10rayon_coreNtB5_20ThreadPoolBuildErrorNtNtCs3oUPovFnLWP_4core5error5Error11description.52, i64 %i.a
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.b = insertvalue { ptr, i64 } poison, ptr %switch.load3, 0
@@ -266,39 +266,39 @@ bb.a:
   %i.e = alloca [1 x i8], align 1                 ; 4 uses
   %i.f = alloca [8 x i8], align 8                 ; 4 uses
   %i.g = alloca [8 x i8], align 8                 ; 4 uses
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !279)
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !noalias !280
-  store ptr %0, ptr %i.g, align 8, !noalias !280
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !280
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !280)
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !noalias !281
+  store ptr %0, ptr %i.g, align 8, !noalias !281
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !281
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 89
-  store ptr %i.h, ptr %i.f, align 8, !noalias !280
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !280
+  store ptr %i.h, ptr %i.f, align 8, !noalias !281
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !281
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.j = load ptr, ptr %i.i, align 8, !alias.scope !279, !noundef !4
+  %i.j = load ptr, ptr %i.i, align 8, !alias.scope !280, !noundef !4
   %.not.i = icmp ne ptr %i.j, null
   %..i = zext i1 %.not.i to i8
-  store i8 %..i, ptr %i.e, align 1, !noalias !280
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !280
+  store i8 %..i, ptr %i.e, align 1, !noalias !281
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !281
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.l = load ptr, ptr %i.k, align 8, !alias.scope !279, !noundef !4
+  %i.l = load ptr, ptr %i.k, align 8, !alias.scope !280, !noundef !4
   %.not1.i = icmp ne ptr %i.l, null
   %storemerge2.i = zext i1 %.not1.i to i8
-  store i8 %storemerge2.i, ptr %i.d, align 1, !noalias !280
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !280
+  store i8 %storemerge2.i, ptr %i.d, align 1, !noalias !281
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !281
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.n = load ptr, ptr %i.m, align 8, !alias.scope !279, !noundef !4
+  %i.n = load ptr, ptr %i.m, align 8, !alias.scope !280, !noundef !4
   %.not3.i = icmp ne ptr %i.n, null
   %storemerge4.i = zext i1 %.not3.i to i8
-  store i8 %storemerge4.i, ptr %i.c, align 1, !noalias !280
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !280
+  store i8 %storemerge4.i, ptr %i.c, align 1, !noalias !281
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !281
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 72
-  %i.p = load ptr, ptr %i.o, align 8, !alias.scope !279, !noundef !4
+  %i.p = load ptr, ptr %i.o, align 8, !alias.scope !280, !noundef !4
   %.not5.i = icmp ne ptr %i.p, null
   %storemerge6.i = zext i1 %.not5.i to i8
-  store i8 %storemerge6.i, ptr %i.b, align 1, !noalias !280
+  store i8 %storemerge6.i, ptr %i.b, align 1, !noalias !281
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 88
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 16
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !280
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !281
   call void @_RNvMsa_NtCs3oUPovFnLWP_4core3fmtNtB5_9Formatter12debug_struct(ptr noalias nofree noundef nonnull sret([16 x i8]) align 8 captures(address) dereferenceable(16) %i.a, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @22, i64 noundef 17)
   %i.s = call noundef nonnull align 8 ptr @_RNvMs2_NtNtCs3oUPovFnLWP_4core3fmt8buildersNtB5_11DebugStruct5field(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.a, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @24, i64 noundef 11, ptr noundef nonnull readonly %i.r, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @23)
   %i.t = call noundef nonnull align 8 ptr @_RNvMs2_NtNtCs3oUPovFnLWP_4core3fmt8buildersNtB5_11DebugStruct5field(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.s, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @26, i64 noundef 18, ptr noundef nonnull readonly %i.q, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @25)
@@ -309,13 +309,13 @@ bb.a:
   %i.y = call noundef nonnull align 8 ptr @_RNvMs2_NtNtCs3oUPovFnLWP_4core3fmt8buildersNtB5_11DebugStruct5field(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.x, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @33, i64 noundef 12, ptr noundef nonnull %i.b, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @27)
   %i.z = call noundef nonnull align 8 ptr @_RNvMs2_NtNtCs3oUPovFnLWP_4core3fmt8buildersNtB5_11DebugStruct5field(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.y, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @35, i64 noundef 13, ptr noundef nonnull %i.f, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @34)
   %i.aa = call noundef zeroext i1 @_RNvMs2_NtNtCs3oUPovFnLWP_4core3fmt8buildersNtB5_11DebugStruct6finish(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.z)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !280
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !280
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !280
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !280
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !280
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !280
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !280
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !281
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !281
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !281
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !281
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !281
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !281
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !281
   ret i1 %i.aa
 }
 
@@ -407,7 +407,7 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: read) uwtable
 define hidden { ptr, ptr } @_RNvYNtCskVyUMSjkkSy_10rayon_core20ThreadPoolBuildErrorNtNtCs3oUPovFnLWP_4core5error5Error5causeB4_(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(16) %0) unnamed_addr #10 {
 bb.a:
-  %i.a = load i64, ptr %0, align 8, !range !10, !alias.scope !283, !noundef !4
+  %i.a = load i64, ptr %0, align 8, !range !10, !alias.scope !284, !noundef !4
   %i.b = icmp eq i64 %i.a, 2
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
   %.sroa.0.0.i = select i1 %i.b, ptr %i.c, ptr null
@@ -810,12 +810,13 @@ begin_hunk_1_@llvm.memset.p0.i64
 !273 = distinct !{!273, !271, !"_RNvXsc_CskVyUMSjkkSy_10rayon_coreNtB5_9ErrorKindNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt: argument 1"}
 !274 = !{!272}
 !275 = !{!272, !273}
-!276 = distinct !{!276, i1 true, !"_RNvXs7_CskVyUMSjkkSy_10rayon_coreNtB5_17ThreadPoolBuilderNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmtB5_"}
-!277 = distinct !{!277, !276, !"_RNvXs7_CskVyUMSjkkSy_10rayon_coreNtB5_17ThreadPoolBuilderNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmtB5_: argument 0"}
-!278 = distinct !{!278, !276, !"_RNvXs7_CskVyUMSjkkSy_10rayon_coreNtB5_17ThreadPoolBuilderNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmtB5_: argument 1"}
-!279 = !{!277}
-!280 = !{!277, !278}
-!281 = distinct !{!281, i1 true, !"_RNvXs5_CskVyUMSjkkSy_10rayon_coreNtB5_20ThreadPoolBuildErrorNtNtCs3oUPovFnLWP_4core5error5Error6source"}
-!282 = distinct !{!282, !281, !"_RNvXs5_CskVyUMSjkkSy_10rayon_coreNtB5_20ThreadPoolBuildErrorNtNtCs3oUPovFnLWP_4core5error5Error6source: argument 0"}
-!283 = !{!282}
+!276 = !{i8 40, i8 59}
+!277 = distinct !{!277, i1 true, !"_RNvXs7_CskVyUMSjkkSy_10rayon_coreNtB5_17ThreadPoolBuilderNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmtB5_"}
+!278 = distinct !{!278, !277, !"_RNvXs7_CskVyUMSjkkSy_10rayon_coreNtB5_17ThreadPoolBuilderNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmtB5_: argument 0"}
+!279 = distinct !{!279, !277, !"_RNvXs7_CskVyUMSjkkSy_10rayon_coreNtB5_17ThreadPoolBuilderNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmtB5_: argument 1"}
+!280 = !{!278}
+!281 = !{!278, !279}
+!282 = distinct !{!282, i1 true, !"_RNvXs5_CskVyUMSjkkSy_10rayon_coreNtB5_20ThreadPoolBuildErrorNtNtCs3oUPovFnLWP_4core5error5Error6source"}
+!283 = distinct !{!283, !282, !"_RNvXs5_CskVyUMSjkkSy_10rayon_coreNtB5_20ThreadPoolBuildErrorNtNtCs3oUPovFnLWP_4core5error5Error6source: argument 0"}
+!284 = !{!283}
 end_hunk_1

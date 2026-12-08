@@ -204,7 +204,7 @@ bb.a:
   br i1 %or.cond, label %bb.b, label %_ZN11CStringBaseIwEC2Ev.exit
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !42
   %i.h = add nsw i32 %i.c, 1                      ; 3 uses
   %i.i = icmp eq i32 %i.h, 0
   br i1 %i.i, label %_ZN11CStringBaseIwE11SetCapacityEi.exit.i, label %._crit_edge.i.i
@@ -404,4 +404,5 @@ attributes #7 = { nounwind }
 !39 = distinct !{!39, !17, !19, !20}
 !40 = distinct !{!40, !17, !19}
 !41 = !{i64 3794125756644955121}
+!42 = !{!7, !7, i64 0}
 end_hunk_0

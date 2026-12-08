@@ -22,7 +22,7 @@ bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 28
   store i32 0, ptr %i.c, align 4, !tbaa !15
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 32
-  store i8 1, ptr %i.d, align 8, !tbaa !20
+  store i8 1, ptr %i.d, align 8, !tbaa !21
   %i.e = getelementptr i8, ptr %i.a, i64 12
   %.val.i = load i32, ptr %i.e, align 4, !tbaa !16 ; 2 uses
   %i.f = getelementptr i8, ptr %i.a, i64 8
@@ -67,7 +67,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void @lv_array_init_from_buf(ptr noundef nonnull %i.a, ptr noundef nonnull %0, i32 noundef %1, i32 noundef %2) #7
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   %i.c = getelementptr i8, ptr %i.a, i64 12
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(9) %i.b, i8 0, i64 9, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(9) %i.b, i8 0, i64 9, i1 false), !tbaa !19
   %.val.i = load i32, ptr %i.c, align 4, !tbaa !16 ; 2 uses
   %i.d = getelementptr i8, ptr %i.a, i64 8
   %.val5.i = load i32, ptr %i.d, align 8, !tbaa !17 ; 2 uses
@@ -106,10 +106,10 @@ bb.b:                                             ; preds = %bb.a
   br label %.preheader15
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, ptr noundef nonnull align 8 dereferenceable(24) %0, i64 24, i1 false), !tbaa.struct !24
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, ptr noundef nonnull align 8 dereferenceable(24) %0, i64 24, i1 false), !tbaa.struct !25
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   %i.c = getelementptr i8, ptr %i.a, i64 12
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(9) %i.b, i8 0, i64 9, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(9) %i.b, i8 0, i64 9, i1 false), !tbaa !19
   %.val.i = load i32, ptr %i.c, align 4, !tbaa !16 ; 2 uses
   %i.d = getelementptr i8, ptr %i.a, i64 8
   %.val5.i = load i32, ptr %i.d, align 8, !tbaa !17 ; 2 uses
@@ -376,7 +376,7 @@ lv_circle_buf_peek_at.exit:                       ; preds = %bb.c
   %i.f = urem i32 %i.d, %.val.i.i
   %i.g = tail call ptr @lv_array_at(ptr noundef nonnull %0, i32 noundef %i.f) #7
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.i = load i32, ptr %i.h, align 8, !tbaa !19
+  %i.i = load i32, ptr %i.h, align 8, !tbaa !20
   %i.j = zext i32 %i.i to i64
   %i.k = tail call ptr @lv_memcpy(ptr noundef nonnull %1, ptr noundef %i.g, i64 noundef %i.j) #7 ; 0 uses
   %i.l = load i32, ptr %i.c, align 8, !tbaa !14
@@ -418,7 +418,7 @@ lv_circle_buf_capacity.exit:                      ; preds = %bb.b
   %i.i = urem i32 %i.g, %.val.i
   %i.j = tail call ptr @lv_array_at(ptr noundef nonnull %0, i32 noundef %i.i) #7
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.l = load i32, ptr %i.k, align 8, !tbaa !19
+  %i.l = load i32, ptr %i.k, align 8, !tbaa !20
   %i.m = zext i32 %i.l to i64
   %i.n = tail call ptr @lv_memcpy(ptr noundef nonnull %2, ptr noundef %i.j, i64 noundef %i.m) #7 ; 0 uses
   ret i32 1
@@ -502,7 +502,7 @@ lv_circle_buf_is_full.exit:                       ; preds = %lv_circle_buf_is_fu
 lv_circle_buf_tail.exit:                          ; preds = %lv_circle_buf_is_full.exit
   %i.h = urem i32 %i.e, %.val.i.i.i
   %i.i = tail call ptr @lv_array_at(ptr noundef nonnull %0, i32 noundef %i.h) #7
-  %i.j = load i32, ptr %i.d, align 8, !tbaa !19
+  %i.j = load i32, ptr %i.d, align 8, !tbaa !20
   %i.k = tail call zeroext i1 %2(ptr noundef %i.i, i32 noundef %i.j, i32 noundef %.01430, ptr noundef %3) #7
   br i1 %i.k, label %bb.c, label %.critedge
 
@@ -576,7 +576,7 @@ lv_circle_buf_peek_at.exit:                       ; preds = %bb.b
   %i.d = urem i32 %i.b, %.val.i.i
   %i.e = tail call ptr @lv_array_at(ptr noundef nonnull %0, i32 noundef %i.d) #7
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.g = load i32, ptr %i.f, align 8, !tbaa !19
+  %i.g = load i32, ptr %i.f, align 8, !tbaa !20
   %i.h = zext i32 %i.g to i64
   %i.i = tail call ptr @lv_memcpy(ptr noundef nonnull %1, ptr noundef %i.e, i64 noundef %i.h) #7 ; 0 uses
   ret i32 1
@@ -621,10 +621,11 @@ attributes #7 = { nounwind }
 !16 = !{!12, !6, i64 12}
 !17 = !{!12, !6, i64 8}
 !18 = !{!"llvm.loop.mustprogress"}
-!19 = !{!13, !6, i64 16}
-!20 = !{!13, !11, i64 32}
-!21 = !{!10, !10, i64 0}
-!22 = !{!6, !6, i64 0}
-!23 = !{!11, !11, i64 0}
-!24 = !{i64 0, i64 8, !21, i64 8, i64 4, !22, i64 12, i64 4, !22, i64 16, i64 4, !22, i64 20, i64 1, !23}
+!19 = !{!5, !5, i64 0}
+!20 = !{!13, !6, i64 16}
+!21 = !{!13, !11, i64 32}
+!22 = !{!10, !10, i64 0}
+!23 = !{!6, !6, i64 0}
+!24 = !{!11, !11, i64 0}
+!25 = !{i64 0, i64 8, !22, i64 8, i64 4, !23, i64 12, i64 4, !23, i64 16, i64 4, !23, i64 20, i64 1, !24}
 end_hunk_0

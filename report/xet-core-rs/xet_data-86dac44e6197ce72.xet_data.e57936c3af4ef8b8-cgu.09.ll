@@ -204,8 +204,8 @@ switch.lookup:
   %i.a = load i8, ptr %0, align 1, !range !13, !noundef !9 ; 2 uses
   %i.b = zext nneg i8 %i.a to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsn_NtCs7SkU8gPisFf_4redb5typesNtB5_18TypeClassificationNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !1934, !noundef !9
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
   %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsn_NtCs7SkU8gPisFf_4redb5typesNtB5_18TypeClassificationNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.213, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
@@ -276,7 +276,7 @@ bb.a:
   %i.c = extractvalue { ptr, ptr } %i.a, 1
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 48
   %i.e = load ptr, ptr %i.d, align 8, !invariant.load !9, !nonnull !9
-  %i.f = tail call { ptr, ptr } %i.e(ptr noundef %i.b) #34, !inline_history !1934
+  %i.f = tail call { ptr, ptr } %i.e(ptr noundef %i.b) #34, !inline_history !1935
   ret { ptr, ptr } %i.f
 }
 
@@ -299,7 +299,7 @@ define internal noundef ptr @_RNvYNCNKNvNvMNtNtCsG258MDvU3F_3std4hash6randomNtBb
 bb.a:
   %i.a = tail call align 8 ptr @llvm.threadlocal.address.p0(ptr @_RNvNCNKNvNvMNtNtCsG258MDvU3F_3std4hash6randomNtBa_11RandomState3new4KEYS0s_023___RUST_STD_INTERNAL_VAL) ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  %i.c = load i8, ptr %i.b, align 8, !range !15, !noalias !1939, !noundef !9
+  %i.c = load i8, ptr %i.b, align 8, !range !15, !noalias !1940, !noundef !9
   %i.d = trunc nuw i8 %i.c to i1
   br i1 %i.d, label %_RNCNKNvNvMNtNtCsG258MDvU3F_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0CsjHtSR7YjKD4_8xet_data.exit, label %bb.b, !prof !14
 
@@ -321,7 +321,7 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: read) uwtable
 define internal { ptr, ptr } @_RNvYNtNtCs31YAwBA1AlL_19xet_core_structures5error9CoreErrorNtNtCskKLDkoKarTP_4core5error5Error5causeCsjHtSR7YjKD4_8xet_data(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(40) %0) unnamed_addr #4 {
 bb.a:
-  %i.a = load i64, ptr %0, align 8, !range !31, !alias.scope !1942, !noundef !9
+  %i.a = load i64, ptr %0, align 8, !range !31, !alias.scope !1943, !noundef !9
   switch i64 %i.a, label %default.unreachable [
     i64 0, label %bb.b
     i64 1, label %_RNvXs1_NtCs31YAwBA1AlL_19xet_core_structures5errorNtB5_9CoreErrorNtNtCskKLDkoKarTP_4core5error5Error6source.exit
@@ -536,7 +536,7 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: read) uwtable
 define internal { ptr, ptr } @_RNvYNtNtCsiAynQAjgDuT_10xet_client5error11ClientErrorNtNtCskKLDkoKarTP_4core5error5Error5causeCsjHtSR7YjKD4_8xet_data(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(40) %0) unnamed_addr #4 {
 bb.a:
-  %i.a = load i64, ptr %0, align 8, !range !35, !alias.scope !1945, !noundef !9
+  %i.a = load i64, ptr %0, align 8, !range !35, !alias.scope !1946, !noundef !9
   %i.b = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 20)
   switch i64 %i.b, label %default.unreachable [
     i64 0, label %_RNvXsa_NtCsiAynQAjgDuT_10xet_client5errorNtB5_11ClientErrorNtNtCskKLDkoKarTP_4core5error5Error6source.exit
@@ -939,16 +939,17 @@ begin_hunk_1_@llvm.experimental.noalias.scope.decl
 !1931 = distinct !{!1931, i1 true, !"_RNvMsa_NtNtNtCsUrhh0HcRih_5tokio4sync4mpsc4chanINtB5_2RxNtNtNtNtCsjHtSR7YjKD4_8xet_data19file_reconstruction11data_writer17sequential_writer23SequentialRetrievalItemNtNtB7_9unbounded9SemaphoreE5closeB10_"}
 !1932 = distinct !{!1932, !1931, !"_RNvMsa_NtNtNtCsUrhh0HcRih_5tokio4sync4mpsc4chanINtB5_2RxNtNtNtNtCsjHtSR7YjKD4_8xet_data19file_reconstruction11data_writer17sequential_writer23SequentialRetrievalItemNtNtB7_9unbounded9SemaphoreE5closeB10_: argument 0"}
 !1933 = !{!1932}
-!1934 = !{ptr @_RNvXs7_NtCsbdFR6LubKyl_6anyhow5errorINtB5_9ErrorImplNtNtCsiAynQAjgDuT_10xet_client5error11ClientErrorENtNtCskKLDkoKarTP_4core5error5Error6sourceCsjHtSR7YjKD4_8xet_data}
-!1935 = distinct !{!1935, i1 true, !"_RNCNKNvNvMNtNtCsG258MDvU3F_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0CsjHtSR7YjKD4_8xet_data"}
-!1936 = distinct !{!1936, !1935, !"_RNCNKNvNvMNtNtCsG258MDvU3F_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0CsjHtSR7YjKD4_8xet_data: argument 0"}
-!1937 = distinct !{!1937, i1 true, !"_RINvMs0_NtNtNtNtCsG258MDvU3F_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCskKLDkoKarTP_4core4cell4CellTyyEEzE11get_or_initNvNvNvMNtNtBe_4hash6randomNtB2c_11RandomState3new4KEYS27___rust_std_internal_init_fnECsjHtSR7YjKD4_8xet_data"}
-!1938 = distinct !{!1938, !1937, !"_RINvMs0_NtNtNtNtCsG258MDvU3F_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCskKLDkoKarTP_4core4cell4CellTyyEEzE11get_or_initNvNvNvMNtNtBe_4hash6randomNtB2c_11RandomState3new4KEYS27___rust_std_internal_init_fnECsjHtSR7YjKD4_8xet_data: argument 0"}
-!1939 = !{!1938, !1936}
-!1940 = distinct !{!1940, i1 true, !"_RNvXs1_NtCs31YAwBA1AlL_19xet_core_structures5errorNtB5_9CoreErrorNtNtCskKLDkoKarTP_4core5error5Error6source"}
-!1941 = distinct !{!1941, !1940, !"_RNvXs1_NtCs31YAwBA1AlL_19xet_core_structures5errorNtB5_9CoreErrorNtNtCskKLDkoKarTP_4core5error5Error6source: argument 0"}
-!1942 = !{!1941}
-!1943 = distinct !{!1943, i1 true, !"_RNvXsa_NtCsiAynQAjgDuT_10xet_client5errorNtB5_11ClientErrorNtNtCskKLDkoKarTP_4core5error5Error6source"}
-!1944 = distinct !{!1944, !1943, !"_RNvXsa_NtCsiAynQAjgDuT_10xet_client5errorNtB5_11ClientErrorNtNtCskKLDkoKarTP_4core5error5Error6source: argument 0"}
-!1945 = !{!1944}
+!1934 = !{i8 8, i8 12}
+!1935 = !{ptr @_RNvXs7_NtCsbdFR6LubKyl_6anyhow5errorINtB5_9ErrorImplNtNtCsiAynQAjgDuT_10xet_client5error11ClientErrorENtNtCskKLDkoKarTP_4core5error5Error6sourceCsjHtSR7YjKD4_8xet_data}
+!1936 = distinct !{!1936, i1 true, !"_RNCNKNvNvMNtNtCsG258MDvU3F_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0CsjHtSR7YjKD4_8xet_data"}
+!1937 = distinct !{!1937, !1936, !"_RNCNKNvNvMNtNtCsG258MDvU3F_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0CsjHtSR7YjKD4_8xet_data: argument 0"}
+!1938 = distinct !{!1938, i1 true, !"_RINvMs0_NtNtNtNtCsG258MDvU3F_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCskKLDkoKarTP_4core4cell4CellTyyEEzE11get_or_initNvNvNvMNtNtBe_4hash6randomNtB2c_11RandomState3new4KEYS27___rust_std_internal_init_fnECsjHtSR7YjKD4_8xet_data"}
+!1939 = distinct !{!1939, !1938, !"_RINvMs0_NtNtNtNtCsG258MDvU3F_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCskKLDkoKarTP_4core4cell4CellTyyEEzE11get_or_initNvNvNvMNtNtBe_4hash6randomNtB2c_11RandomState3new4KEYS27___rust_std_internal_init_fnECsjHtSR7YjKD4_8xet_data: argument 0"}
+!1940 = !{!1939, !1937}
+!1941 = distinct !{!1941, i1 true, !"_RNvXs1_NtCs31YAwBA1AlL_19xet_core_structures5errorNtB5_9CoreErrorNtNtCskKLDkoKarTP_4core5error5Error6source"}
+!1942 = distinct !{!1942, !1941, !"_RNvXs1_NtCs31YAwBA1AlL_19xet_core_structures5errorNtB5_9CoreErrorNtNtCskKLDkoKarTP_4core5error5Error6source: argument 0"}
+!1943 = !{!1942}
+!1944 = distinct !{!1944, i1 true, !"_RNvXsa_NtCsiAynQAjgDuT_10xet_client5errorNtB5_11ClientErrorNtNtCskKLDkoKarTP_4core5error5Error6source"}
+!1945 = distinct !{!1945, !1944, !"_RNvXsa_NtCsiAynQAjgDuT_10xet_client5errorNtB5_11ClientErrorNtNtCskKLDkoKarTP_4core5error5Error6source: argument 0"}
+!1946 = !{!1945}
 end_hunk_1

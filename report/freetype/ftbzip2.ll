@@ -202,8 +202,8 @@ bb.b:                                             ; preds = %bb.a
   store ptr null, ptr %i.h, align 8, !tbaa !30
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 56
   store i32 0, ptr %i.i, align 8, !tbaa !29
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(36) %i.b, i8 0, i64 36, i1 false)
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.g, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(36) %i.b, i8 0, i64 36, i1 false), !tbaa !14
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.g, i8 0, i64 24, i1 false), !tbaa !38
   tail call void @ft_mem_free(ptr noundef %i.d, ptr noundef nonnull %i.b) #5
   store ptr null, ptr %i.a, align 8, !tbaa !14
   br label %bb.c
@@ -279,7 +279,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   %i.m = getelementptr inbounds nuw i8, ptr %i.j, i64 16
   %i.n = load i64, ptr %i.m, align 8, !tbaa !26
-  %i.o = tail call i64 %i.l(ptr noundef nonnull %i.j, i64 noundef %i.n, ptr noundef nonnull %i.g, i64 noundef 4096) #5, !inline_history !38 ; 2 uses
+  %i.o = tail call i64 %i.l(ptr noundef nonnull %i.j, i64 noundef %i.n, ptr noundef nonnull %i.g, i64 noundef 4096) #5, !inline_history !39 ; 2 uses
   %i.p = icmp eq i64 %i.o, 0
   br i1 %i.p, label %bb.e, label %ft_bzip2_file_fill_input.exit
 
@@ -408,5 +408,6 @@ attributes #5 = { nounwind }
 !35 = !{!16, !8, i64 64}
 !36 = !{!16, !8, i64 72}
 !37 = !{!12, !8, i64 48}
-!38 = distinct !{null}
+!38 = !{!8, !8, i64 0}
+!39 = distinct !{null}
 end_hunk_0

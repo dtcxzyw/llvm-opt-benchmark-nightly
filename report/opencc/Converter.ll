@@ -205,8 +205,8 @@ _ZN6opencc8UTF8Util20CodePointNoExceptionEPKcm.exit: ; preds = %.lr.ph.i, %.lr.p
 switch.lookup:                                    ; preds = %_ZN6opencc8UTF8Util20CodePointNoExceptionEPKcm.exit
   %i.bg = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._ZN6opencc8UTF8Util37ConsumeIdeographicDescriptionSequenceEPKcmmmPmS3_, i64 %i.bg
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !46, !noundef !47
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.bh = add i64 %2, -1
   br label %bb.j
 
@@ -362,4 +362,6 @@ attributes #17 = { builtin nounwind }
 !43 = !{!40}
 !44 = !{!42, !40}
 !45 = distinct !{!45, !25}
+!46 = !{i8 1, i8 4}
+!47 = !{}
 end_hunk_0

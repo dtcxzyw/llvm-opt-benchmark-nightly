@@ -163,7 +163,7 @@ bb.e:                                             ; preds = %.critedge59
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 76
   store i8 %i.y, ptr %.sroa.7.0..sroa_idx, align 4, !tbaa !24
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 77
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.8.0..sroa_idx, i8 0, i64 3, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.8.0..sroa_idx, i8 0, i64 3, i1 false), !tbaa.struct !29
   %.sroa.813.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 80
   store ptr %i.u, ptr %.sroa.813.0..sroa_idx, align 8, !tbaa !25
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 88
@@ -319,4 +319,5 @@ attributes #7 = { nounwind willreturn memory(none) }
 !26 = !{!"long", !7, i64 0}
 !27 = !{!26, !26, i64 0}
 !28 = !{i64 0, i64 32, !19, i64 32, i64 32, !19, i64 64, i64 4, !22, i64 68, i64 1, !24, i64 72, i64 8, !25, i64 80, i64 8, !27, i64 88, i64 8, !27}
+!29 = !{}
 end_hunk_0

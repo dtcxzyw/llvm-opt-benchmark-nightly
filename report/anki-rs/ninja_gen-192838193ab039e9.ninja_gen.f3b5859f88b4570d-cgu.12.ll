@@ -204,8 +204,8 @@ switch.lookup:                                    ; preds = %bb.a
   %switch.load = load ptr, ptr %switch.gep, align 8
   %i.s = zext nneg i8 %1 to i64
   %switch.gep21 = getelementptr inbounds nuw i8, ptr @switch.table._ZN9ninja_gen6python8setup_uv17hcc646e37eaf006b5E.21, i64 %i.s
-  %switch.load22 = load i8, ptr %switch.gep21, align 1
-  %switch.ext = zext i8 %switch.load22 to i64
+  %switch.load22 = load i8, ptr %switch.gep21, align 1, !range !347, !noundef !4
+  %switch.ext = zext nneg i8 %switch.load22 to i64
   %i.t = zext nneg i8 %1 to i64
   %switch.gep23 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN9ninja_gen6python8setup_uv17hcc646e37eaf006b5E.22, i64 %i.t
   %switch.load24 = load ptr, ptr %switch.gep23, align 8
@@ -316,7 +316,7 @@ bb.m:                                             ; preds = %"_ZN4core3ptr42drop
 
 bb.n:                                             ; preds = %bb.l
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
-  %i.aq = load i64, ptr %i.e, align 8, !range !347, !alias.scope !348, !noundef !4
+  %i.aq = load i64, ptr %i.e, align 8, !range !348, !alias.scope !349, !noundef !4
   %switch.i = icmp slt i64 %i.aq, -9223372036854775806
   br i1 %switch.i, label %"_ZN4core3ptr99drop_in_place$LT$core..option..Option$LT$$u5b$alloc..borrow..Cow$LT$str$GT$$u3b$$u20$1$u5d$$GT$$GT$17h978dfe1ec33509a0E.exit", label %bb.o
 
@@ -719,6 +719,7 @@ begin_hunk_1_@llvm.umax.i64
 !344 = distinct !{!344, i1 true, !"_ZN4core3ptr99drop_in_place$LT$core..option..Option$LT$$u5b$alloc..borrow..Cow$LT$str$GT$$u3b$$u20$1$u5d$$GT$$GT$17h978dfe1ec33509a0E"}
 !345 = distinct !{!345, !344, !"_ZN4core3ptr99drop_in_place$LT$core..option..Option$LT$$u5b$alloc..borrow..Cow$LT$str$GT$$u3b$$u20$1$u5d$$GT$$GT$17h978dfe1ec33509a0E: argument 0"}
 !346 = !{i64 -570722474637331315}
-!347 = !{i64 0, i64 -9223372036854775806}
-!348 = !{!345}
+!347 = !{i8 86, i8 93}
+!348 = !{i64 0, i64 -9223372036854775806}
+!349 = !{!345}
 end_hunk_1

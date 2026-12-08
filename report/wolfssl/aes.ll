@@ -206,11 +206,11 @@ bb.b:                                             ; preds = %bb.a
 switch.lookup:                                    ; preds = %bb.b
   %i.f = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.wc_AesGetKeySize, i64 %i.f
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i32
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !232, !noundef !233
+  %switch.ext = zext nneg i8 %switch.load to i32
   %i.g = zext nneg i32 %switch.tableidx to i64
   %switch.gep13 = getelementptr inbounds nuw [4 x i8], ptr @switch.table.wc_AesGetKeySize.2, i64 %i.g
-  %switch.load14 = load i32, ptr %switch.gep13, align 4
+  %switch.load14 = load i32, ptr %switch.gep13, align 4, !range !234, !noundef !233
   br label %.sink.split
 
 .sink.split:                                      ; preds = %bb.b, %switch.lookup
@@ -497,4 +497,7 @@ attributes #12 = { nounwind }
 !229 = !{!222}
 !230 = !{!"p1 _ZTS3Aes", !12, i64 0}
 !231 = !{!230, !230, i64 0}
+!232 = !{i8 0, i8 33}
+!233 = !{}
+!234 = !{i32 -173, i32 1}
 end_hunk_0

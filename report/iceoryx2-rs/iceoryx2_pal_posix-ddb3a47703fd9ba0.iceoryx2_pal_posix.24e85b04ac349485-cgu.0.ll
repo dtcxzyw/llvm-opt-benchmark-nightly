@@ -204,7 +204,7 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i32 %0 to i64
   %switch.gep = getelementptr inbounds nuw [4 x i8], ptr @switch.table._RNvXs_NtNtNtCs3asqsiKBnrB_18iceoryx2_pal_posix2os5posix5errnomINtNtCs8Chj7Szqq0n_4core7convert4IntoNtB4_5ErrnoE4into, i64 %i.b
-  %switch.load = load i32, ptr %switch.gep, align 4
+  %switch.load = load i32, ptr %switch.gep, align 4, !range !11, !noundef !12
   br label %bb.b
 
 bb.b:                                             ; preds = %switch.lookup, %bb.a
@@ -607,4 +607,6 @@ attributes #34 = { noinline noreturn nounwind }
 !8 = distinct !{!8, !7, !"_RNvMNtCs8Chj7Szqq0n_4core3stre16split_whitespaceCs3asqsiKBnrB_18iceoryx2_pal_posix: argument 0"}
 !9 = !{!6}
 !10 = !{!8}
+!11 = !{i32 0, i32 -2147483648}
+!12 = !{}
 end_hunk_1

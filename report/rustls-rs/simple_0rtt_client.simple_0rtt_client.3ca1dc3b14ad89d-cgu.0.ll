@@ -205,8 +205,8 @@ switch.lookup:
   %.val = load i8, ptr %i.a, align 1, !range !9, !noundef !5 ; 2 uses
   %i.b = zext nneg i8 %.val to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs1g_NtCsj6eKBz9Db1c_4core3fmtRNtNtCs7ZUl82OSlxp_6rustls5error25EncryptedClientHelloErrorNtB6_5Debug3fmtCskaDheoimX9_18simple_0rtt_client, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !1394, !noundef !5
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
   %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsj6eKBz9Db1c_4core3fmtRNtNtCs7ZUl82OSlxp_6rustls5error25EncryptedClientHelloErrorNtB6_5Debug3fmtCskaDheoimX9_18simple_0rtt_client.69, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
@@ -285,11 +285,11 @@ bb.a:
   %i.c = ptrtoint ptr %.val to i64
   %i.d = sub nuw i64 %i.b, %i.c
   %i.e = udiv exact i64 %i.d, 72                  ; 2 uses
-  store i64 %i.e, ptr %0, align 8, !alias.scope !1396
+  store i64 %i.e, ptr %0, align 8, !alias.scope !1397
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1, ptr %i.f, align 8, !alias.scope !1396
+  store i64 1, ptr %i.f, align 8, !alias.scope !1397
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 %i.e, ptr %i.g, align 8, !alias.scope !1396
+  store i64 %i.e, ptr %i.g, align 8, !alias.scope !1397
   ret void
 }
 
@@ -692,7 +692,8 @@ begin_hunk_1_@llvm.umax.i64
 !1391 = distinct !{!1391, !1389, !"_RNvXsM_NtCs7ZUl82OSlxp_6rustls5errorNtB5_23CertRevocationListErrorNtNtCsj6eKBz9Db1c_4core3fmt5Debug3fmt: argument 1"}
 !1392 = !{!1390}
 !1393 = !{!1390, !1391}
-!1394 = distinct !{!1394, i1 true, !"_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterNtCseO5Jl7W60Eg_16rustls_pki_types11TrustAnchorENtNtNtNtBa_4iter6traits8iterator8Iterator9size_hintCskaDheoimX9_18simple_0rtt_client"}
-!1395 = distinct !{!1395, !1394, !"_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterNtCseO5Jl7W60Eg_16rustls_pki_types11TrustAnchorENtNtNtNtBa_4iter6traits8iterator8Iterator9size_hintCskaDheoimX9_18simple_0rtt_client: argument 0"}
-!1396 = !{!1395}
+!1394 = !{i8 11, i8 19}
+!1395 = distinct !{!1395, i1 true, !"_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterNtCseO5Jl7W60Eg_16rustls_pki_types11TrustAnchorENtNtNtNtBa_4iter6traits8iterator8Iterator9size_hintCskaDheoimX9_18simple_0rtt_client"}
+!1396 = distinct !{!1396, !1395, !"_RNvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_4IterNtCseO5Jl7W60Eg_16rustls_pki_types11TrustAnchorENtNtNtNtBa_4iter6traits8iterator8Iterator9size_hintCskaDheoimX9_18simple_0rtt_client: argument 0"}
+!1397 = !{!1396}
 end_hunk_1

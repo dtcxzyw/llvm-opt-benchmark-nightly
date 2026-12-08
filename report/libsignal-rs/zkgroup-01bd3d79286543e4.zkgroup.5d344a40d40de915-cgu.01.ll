@@ -204,8 +204,8 @@ switch.lookup:
   %i.a = load i8, ptr %0, align 1, !range !13, !noundef !5 ; 2 uses
   %i.b = zext nneg i8 %i.a to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXNtCsfFEWD1QhNwv_6poksho6errorsNtB2_11PokshoErrorNtNtCsgxBkk5gSRhY_4core3fmt5Debug3fmt, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !368, !noundef !5
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
   %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXNtCsfFEWD1QhNwv_6poksho6errorsNtB2_11PokshoErrorNtNtCsgxBkk5gSRhY_4core3fmt5Debug3fmt.21, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
@@ -214,7 +214,7 @@ switch.lookup:
 }
 
 ; Function Attrs: inlinehint nonlazybind uwtable
-define internal noundef zeroext i1 @_RNvXs6_NtNtCsgxBkk5gSRhY_4core3num5errorNtB5_15TryFromIntErrorNtNtB9_3fmt5Debug3fmt(ptr noalias nofree noundef readonly captures(address, read_provenance) dereferenceable(1) %0, ptr noalias nofree noundef align 8 dereferenceable(24) %1) unnamed_addr #1 !guid !368 {
+define internal noundef zeroext i1 @_RNvXs6_NtNtCsgxBkk5gSRhY_4core3num5errorNtB5_15TryFromIntErrorNtNtB9_3fmt5Debug3fmt(ptr noalias nofree noundef readonly captures(address, read_provenance) dereferenceable(1) %0, ptr noalias nofree noundef align 8 dereferenceable(24) %1) unnamed_addr #1 !guid !369 {
 bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
@@ -617,5 +617,6 @@ begin_hunk_1_@llvm.experimental.noalias.scope.decl
 !365 = !{i64 4998171798754682538}
 !366 = !{!364}
 !367 = !{i64 -6177422093532086064}
-!368 = !{i64 6842055922402558214}
+!368 = !{i8 7, i8 33}
+!369 = !{i64 6842055922402558214}
 end_hunk_1

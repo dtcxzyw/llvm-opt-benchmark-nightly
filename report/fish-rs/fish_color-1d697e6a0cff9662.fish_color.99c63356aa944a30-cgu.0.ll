@@ -204,8 +204,8 @@ switch.lookup:
   %.val = load i8, ptr %i.a, align 1, !range !204, !noundef !5 ; 2 uses
   %i.b = zext nneg i8 %.val to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCsdcxgzuWc7wi_10fish_color, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !205, !noundef !5
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
   %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCsdcxgzuWc7wi_10fish_color.38, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
@@ -218,7 +218,7 @@ define internal noundef zeroext i1 @_RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRmNtB6_5De
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !nonnull !5, !align !10, !noundef !5 ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.c = load i32, ptr %i.b, align 8, !alias.scope !207, !noundef !5 ; 2 uses
+  %i.c = load i32, ptr %i.b, align 8, !alias.scope !208, !noundef !5 ; 2 uses
   %i.d = and i32 %i.c, 33554432
   %.not.i = icmp eq i32 %i.d, 0
   br i1 %.not.i, label %bb.b, label %bb.c
@@ -583,7 +583,8 @@ attributes #22 = { noinline }
 !202 = distinct !{!202, !201, !"_RNvXs5_NtNtCslLGyqsphxMB_10widestring6utfstr4iterNtB5_10CharsUtf32NtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator4next: argument 0"}
 !203 = !{!202}
 !204 = !{i8 0, i8 6}
-!205 = distinct !{!205, i1 true, !"_RNvXsW_NtNtCs3oUPovFnLWP_4core3fmt3nummNtB7_5Debug3fmt"}
-!206 = distinct !{!206, !205, !"_RNvXsW_NtNtCs3oUPovFnLWP_4core3fmt3nummNtB7_5Debug3fmt: argument 1"}
-!207 = !{!206}
+!205 = !{i8 4, i8 15}
+!206 = distinct !{!206, i1 true, !"_RNvXsW_NtNtCs3oUPovFnLWP_4core3fmt3nummNtB7_5Debug3fmt"}
+!207 = distinct !{!207, !206, !"_RNvXsW_NtNtCs3oUPovFnLWP_4core3fmt3nummNtB7_5Debug3fmt: argument 1"}
+!208 = !{!207}
 end_hunk_0

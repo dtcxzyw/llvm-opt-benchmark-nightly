@@ -202,8 +202,8 @@ switch.lookup:
   %i.a = load i8, ptr %0, align 1, !range !10, !noundef !5 ; 2 uses
   %i.b = zext nneg i8 %i.a to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsg_NtCseo6ZV82fEK1_3url6parserNtB5_10ParseErrorNtNtCsbvkFyIu7lgC_4core3fmt5Debug3fmt, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !335, !noundef !5
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
   %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsg_NtCseo6ZV82fEK1_3url6parserNtB5_10ParseErrorNtNtCsbvkFyIu7lgC_4core3fmt5Debug3fmt.18, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
@@ -212,19 +212,19 @@ switch.lookup:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define internal noundef { ptr, i64 } @_RNvYNtNtCsjyY8HP3IvQ6_12object_store5parse5ErrorNtNtCsbvkFyIu7lgC_4core5error5Error11descriptionCs62u4JVtZyFF_13deltalake_gcp(ptr noalias readonly align 8 captures(none) %0) unnamed_addr #3 !guid !335 {
+define internal noundef { ptr, i64 } @_RNvYNtNtCsjyY8HP3IvQ6_12object_store5parse5ErrorNtNtCsbvkFyIu7lgC_4core5error5Error11descriptionCs62u4JVtZyFF_13deltalake_gcp(ptr noalias readonly align 8 captures(none) %0) unnamed_addr #3 !guid !336 {
 bb.a:
   ret { ptr, i64 } { ptr @41, i64 40 }
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define internal void @_RNvYNtNtCsjyY8HP3IvQ6_12object_store5parse5ErrorNtNtCsbvkFyIu7lgC_4core5error5Error7provideCs62u4JVtZyFF_13deltalake_gcp(ptr noalias readonly align 8 captures(none) %0, ptr nofree nonnull readnone align 8 captures(none) %1, ptr noalias readonly align 8 captures(none) %2) unnamed_addr #3 !guid !336 {
+define internal void @_RNvYNtNtCsjyY8HP3IvQ6_12object_store5parse5ErrorNtNtCsbvkFyIu7lgC_4core5error5Error7provideCs62u4JVtZyFF_13deltalake_gcp(ptr noalias readonly align 8 captures(none) %0, ptr nofree nonnull readnone align 8 captures(none) %1, ptr noalias readonly align 8 captures(none) %2) unnamed_addr #3 !guid !337 {
 bb.a:
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: readwrite) uwtable
-define internal void @_RNvYNtNtCsjyY8HP3IvQ6_12object_store5parse5ErrorNtNtCsbvkFyIu7lgC_4core5error5Error7type_idCs62u4JVtZyFF_13deltalake_gcp(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 16)) %0, ptr noalias readonly align 8 captures(none) %1) unnamed_addr #4 !guid !337 {
+define internal void @_RNvYNtNtCsjyY8HP3IvQ6_12object_store5parse5ErrorNtNtCsbvkFyIu7lgC_4core5error5Error7type_idCs62u4JVtZyFF_13deltalake_gcp(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 16)) %0, ptr noalias readonly align 8 captures(none) %1) unnamed_addr #4 !guid !338 {
 bb.a:
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(16) @42, i64 16, i1 false)
   ret void
@@ -627,7 +627,8 @@ begin_hunk_1_@llvm.experimental.noalias.scope.decl
 !332 = !{i64 -5936800336157205300}
 !333 = !{!331, !329}
 !334 = !{i64 -8065432967732563505}
-!335 = !{i64 7127927388347695638}
-!336 = !{i64 1816272529380025879}
-!337 = !{i64 -6770124895250495417}
+!335 = !{i8 8, i8 33}
+!336 = !{i64 7127927388347695638}
+!337 = !{i64 1816272529380025879}
+!338 = !{i64 -6770124895250495417}
 end_hunk_1

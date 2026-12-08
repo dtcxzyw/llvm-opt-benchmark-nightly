@@ -204,7 +204,7 @@ begin_hunk_0_@_GLOBAL__sub_I_qmmminputgenerator.cpp:bb.a
   store i64 3, ptr %i.rf, align 8, !tbaa !25
   %i.rg = getelementptr inbounds nuw i8, ptr %0, i64 3795
   store i8 0, ptr %i.rg, align 1, !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) @_ZN3gmxL15periodic_systemB5cxx11E, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) @_ZN3gmxL15periodic_systemB5cxx11E, i8 0, i64 24, i1 false), !tbaa !128
   %i.rh = getelementptr inbounds nuw i8, ptr %0, i64 3808 ; 3 uses
   %i.ri = invoke noalias noundef nonnull dereferenceable(3808) ptr @_Znwm(i64 noundef 3808) #26
           to label %_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE11_M_allocateEm.exit.i.i.i unwind label %bb.b ; 3 uses
@@ -457,4 +457,5 @@ attributes #27 = { nounwind willreturn memory(read) }
 !125 = !{!117, !115}
 !126 = !{!119}
 !127 = distinct !{!127, !22}
+!128 = !{!12, !12, i64 0}
 end_hunk_0

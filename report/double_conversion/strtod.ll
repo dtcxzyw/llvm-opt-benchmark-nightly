@@ -202,11 +202,11 @@ switch.lookup:                                    ; preds = %bb.n
   %switch.tableidx = add nsw i32 %i.cu, -1        ; 2 uses
   %i.cw = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._ZN17double_conversionL12ComputeGuessENS_6VectorIKcEEiPd, i64 %i.cw
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i32
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !24, !noundef !25
+  %switch.ext = zext nneg i8 %switch.load to i32
   %i.cx = zext nneg i32 %switch.tableidx to i64
   %switch.gep96 = getelementptr inbounds nuw [4 x i8], ptr @switch.table._ZN17double_conversionL12ComputeGuessENS_6VectorIKcEEiPd.1, i64 %i.cx
-  %switch.load97 = load i32, ptr %switch.gep96, align 4
+  %switch.load97 = load i32, ptr %switch.gep96, align 4, !range !26, !noundef !25
   %switch.ext98 = zext i32 %switch.load97 to i64  ; 2 uses
   %i.cy = lshr i64 %.19.lcssa.i.i, 32
   %i.cz = and i64 %.19.lcssa.i.i, 4294967295
@@ -411,13 +411,13 @@ bb.a:
   %5 = alloca %"class.double_conversion::Bignum", align 4 ; 8 uses
   %6 = alloca %"class.double_conversion::Bignum", align 4 ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #5
-  store i16 0, ptr %5, align 4, !tbaa !26
+  store i16 0, ptr %5, align 4, !tbaa !29
   %i.a = getelementptr inbounds nuw i8, ptr %5, i64 2
-  store i16 0, ptr %i.a, align 2, !tbaa !27
+  store i16 0, ptr %i.a, align 2, !tbaa !30
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #5
-  store i16 0, ptr %6, align 4, !tbaa !26
+  store i16 0, ptr %6, align 4, !tbaa !29
   %i.b = getelementptr inbounds nuw i8, ptr %6, i64 2
-  store i16 0, ptr %i.b, align 2, !tbaa !27
+  store i16 0, ptr %i.b, align 2, !tbaa !30
   call void @_ZN17double_conversion6Bignum19AssignDecimalStringENS_6VectorIKcEE(ptr noundef nonnull align 4 dereferenceable(516) %5, ptr %0, i32 %1)
   call void @_ZN17double_conversion6Bignum12AssignUInt64Em(ptr noundef nonnull align 4 dereferenceable(516) %6, i64 noundef %3)
   %i.c = icmp sgt i32 %2, -1
@@ -820,8 +820,11 @@ attributes #6 = { noreturn nounwind }
 !21 = !{!20, !19, i64 0}
 !22 = !{!20, !7, i64 8}
 !23 = !{!7, !7, i64 0}
-!24 = !{!"short", !6, i64 0}
-!25 = !{!"_ZTSN17double_conversion6BignumE", !24, i64 0, !24, i64 2, !6, i64 4}
-!26 = !{!25, !24, i64 0}
-!27 = !{!25, !24, i64 2}
+!24 = !{i8 4, i8 25}
+!25 = !{}
+!26 = !{i32 -1734967296, i32 -100663295}
+!27 = !{!"short", !6, i64 0}
+!28 = !{!"_ZTSN17double_conversion6BignumE", !27, i64 0, !27, i64 2, !6, i64 4}
+!29 = !{!28, !27, i64 0}
+!30 = !{!28, !27, i64 2}
 end_hunk_1

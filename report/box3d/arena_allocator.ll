@@ -200,7 +200,7 @@ bb.a:
   %i.i = sext i32 %i.h to i64
   %i.j = shl nsw i64 %i.i, 4
   tail call void @b3Free(ptr noundef %i.f, i64 noundef %i.j) #5
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.b, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.b, i8 0, i64 16, i1 false), !tbaa !44
   tail call void @b3Free(ptr noundef nonnull %i.b, i64 noundef 32) #5
   br label %bb.b
 
@@ -290,12 +290,12 @@ bb.a:
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.a
   store i32 0, ptr %i.c, align 8, !tbaa !29
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
-  %i.g = load i32, ptr %i.f, align 8, !tbaa !45
+  %i.g = load i32, ptr %i.f, align 8, !tbaa !46
   %i.h = getelementptr inbounds nuw i8, ptr %i.b, i64 20 ; 2 uses
   %i.i = load i32, ptr %i.h, align 4, !tbaa !36
   %i.j = add nsw i32 %i.i, %i.g                   ; 5 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 24 ; 2 uses
-  %i.l = load i32, ptr %i.k, align 8, !tbaa !46
+  %i.l = load i32, ptr %i.k, align 8, !tbaa !47
   %i.m = icmp sgt i32 %i.j, %i.l
   br i1 %i.m, label %bb.b, label %bb.c
 
@@ -312,10 +312,10 @@ bb.a:
   %i.t = load i32, ptr %i.c, align 8, !tbaa !29
   %i.u = sext i32 %i.t to i64
   %i.v = icmp slt i64 %indvars.iv.next, %i.u
-  br i1 %i.v, label %.lr.ph, label %._crit_edge, !llvm.loop !44
+  br i1 %i.v, label %.lr.ph, label %._crit_edge, !llvm.loop !45
 
 bb.b:                                             ; preds = %._crit_edge
-  store i32 %i.j, ptr %i.k, align 8, !tbaa !46
+  store i32 %i.j, ptr %i.k, align 8, !tbaa !47
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %._crit_edge
@@ -339,7 +339,7 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d, %bb.c
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 12
   store i32 0, ptr %i.af, align 4, !tbaa !24
-  store i32 0, ptr %i.f, align 8, !tbaa !45
+  store i32 0, ptr %i.f, align 8, !tbaa !46
   store i32 0, ptr %i.h, align 4, !tbaa !36
   ret void
 }
@@ -402,7 +402,8 @@ attributes #5 = { nounwind }
 !41 = !{}
 !42 = !{!38, !5, i64 16}
 !43 = distinct !{!43, !35}
-!44 = distinct !{!44, !35}
-!45 = !{!28, !5, i64 16}
-!46 = !{!28, !5, i64 24}
+!44 = !{!4, !4, i64 0}
+!45 = distinct !{!45, !35}
+!46 = !{!28, !5, i64 16}
+!47 = !{!28, !5, i64 24}
 end_hunk_0

@@ -42,7 +42,7 @@ bb.a:
   store i64 %2, ptr %i.b, align 8, !tbaa !13
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 40
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i8 0, i64 16, i1 false), !tbaa !27
   store i64 %3, ptr %i.d, align 8, !tbaa !14
   tail call void @_ZN5faiss8Panorama18set_derived_valuesEv(ptr noundef nonnull align 8 dereferenceable(48) %0)
   ret void
@@ -61,7 +61,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #16
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 4 uses
-  store ptr %i.c, ptr %1, align 8, !tbaa !27
+  store ptr %i.c, ptr %1, align 8, !tbaa !28
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   store i64 0, ptr %i.d, align 8, !tbaa !19
   store i8 0, ptr %i.c, align 8, !tbaa !20
@@ -129,7 +129,7 @@ bb.j:                                             ; preds = %bb.a
 bb.k:                                             ; preds = %bb.j
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #16
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 4 uses
-  store ptr %i.v, ptr %2, align 8, !tbaa !27
+  store ptr %i.v, ptr %2, align 8, !tbaa !28
   %i.w = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   store i64 0, ptr %i.w, align 8, !tbaa !19
   store i8 0, ptr %i.v, align 8, !tbaa !20
@@ -204,7 +204,7 @@ bb.s:                                             ; preds = %bb.j
   br i1 %.not27, label %bb.u, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
-  %i.av = load ptr, ptr @stderr, align 8, !tbaa !29
+  %i.av = load ptr, ptr @stderr, align 8, !tbaa !30
   %i.aw = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.av, ptr noundef nonnull @.str.5, i64 noundef %i.b, i64 noundef %spec.select) #19 ; 0 uses
   store i64 %spec.select, ptr %i.a, align 8, !tbaa !13
   br label %bb.u
@@ -309,7 +309,7 @@ declare void @__cxa_free_exception(ptr) local_unnamed_addr
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
 define linkonce_odr void @_ZN5faiss14FaissExceptionD2Ev(ptr noundef nonnull align 8 dead_on_return(40) dereferenceable(40) %0) unnamed_addr #4 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN5faiss14FaissExceptionE, i64 16), ptr %0, align 8, !tbaa !31
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN5faiss14FaissExceptionE, i64 16), ptr %0, align 8, !tbaa !32
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !21   ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
@@ -385,7 +385,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d, %bb.c
   %.0 = phi i64 [ %spec.store.select.i, %bb.e ], [ %i.f, %bb.d ], [ %i.f, %bb.c ] ; 2 uses
   %i.q = add nuw i64 %.0, 1                       ; 2 uses
   %i.r = icmp slt i64 %i.q, 0
-  br i1 %i.r, label %bb.g, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit, !prof !32
+  br i1 %i.r, label %bb.g, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit, !prof !33
 
 bb.g:                                             ; preds = %bb.f
   tail call void @_ZSt17__throw_bad_allocv() #17
@@ -536,7 +536,7 @@ bb.a:
   %i.o = phi i64 [ %.pre, %._crit_edge.loopexit ], [ %i.g, %.lr.ph29.split ]
   %i.p = add nuw i64 %.027, 1                     ; 2 uses
   %exitcond.not = icmp eq i64 %i.p, %3
-  br i1 %exitcond.not, label %._crit_edge30, label %.lr.ph29.split, !llvm.loop !33
+  br i1 %exitcond.not, label %._crit_edge30, label %.lr.ph29.split, !llvm.loop !34
 
 bb.b:                                             ; preds = %.lr.ph, %bb.b
   %.02426 = phi i64 [ 0, %.lr.ph ], [ %i.ac, %bb.b ] ; 2 uses
@@ -557,7 +557,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.ac = add nuw i64 %.02426, 1                  ; 2 uses
   %i.ad = load i64, ptr %i.c, align 8, !tbaa !13  ; 2 uses
   %i.ae = icmp ult i64 %i.ac, %i.ad
-  br i1 %i.ae, label %bb.b, label %._crit_edge.loopexit, !llvm.loop !34
+  br i1 %i.ae, label %bb.b, label %._crit_edge.loopexit, !llvm.loop !35
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(argmem: readwrite, errnomem: write) uwtable
@@ -623,7 +623,7 @@ bb.b:                                             ; preds = %._crit_edge.i.us, %
   %i.aa = tail call float @llvm.fmuladd.f32(float %i.z, float %i.z, float %.128.i.us) ; 2 uses
   %i.ab = add nuw i64 %.029.i.us, 1               ; 2 uses
   %i.ac = icmp ult i64 %i.ab, %.sroa.speculated.i.us
-  br i1 %i.ac, label %.lr.ph.i.us, label %._crit_edge.i.us, !llvm.loop !36
+  br i1 %i.ac, label %.lr.ph.i.us, label %._crit_edge.i.us, !llvm.loop !37
 
 ._crit_edge.i.us:                                 ; preds = %.lr.ph.i.us, %bb.b
   %.1.lcssa.i.us = phi float [ %.02431.i.us, %bb.b ], [ %i.aa, %.lr.ph.i.us ] ; 2 uses
@@ -634,7 +634,7 @@ bb.b:                                             ; preds = %._crit_edge.i.us, %
   %indvars.iv.next.i.us = add nsw i64 %indvars.iv.i.us, -1
   %i.af = icmp sgt i64 %indvars.iv.i.us, 0
   %indvars.iv.next40.i.us = add nsw i64 %indvars.iv39.i.us, -1
-  br i1 %i.af, label %bb.b, label %"_ZN5faiss12_GLOBAL__N_121compute_cum_sums_implIRZNKS_8Panorama23compute_cumulative_sumsEPfmmPKfE3$_0EEvS5_S3_mmmOT_.exit.loopexit.us", !llvm.loop !37
+  br i1 %i.af, label %bb.b, label %"_ZN5faiss12_GLOBAL__N_121compute_cum_sums_implIRZNKS_8Panorama23compute_cumulative_sumsEPfmmPKfE3$_0EEvS5_S3_mmmOT_.exit.loopexit.us", !llvm.loop !38
 
 "_ZN5faiss12_GLOBAL__N_121compute_cum_sums_implIRZNKS_8Panorama23compute_cumulative_sumsEPfmmPKfE3$_0EEvS5_S3_mmmOT_.exit.loopexit.us": ; preds = %._crit_edge.i.us
   %i.ag = getelementptr [4 x i8], ptr %i.n, i64 %i.u
@@ -642,7 +642,7 @@ bb.b:                                             ; preds = %._crit_edge.i.us, %
   store float 0.000000e+00, ptr %i.ah, align 4, !tbaa !26
   %i.ai = add nuw i64 %.013.us, 1                 ; 2 uses
   %exitcond15.not = icmp eq i64 %i.ai, %3
-  br i1 %exitcond15.not, label %._crit_edge, label %.lr.ph35.i.us, !llvm.loop !38
+  br i1 %exitcond15.not, label %._crit_edge, label %.lr.ph35.i.us, !llvm.loop !39
 
 ._crit_edge.loopexit20.unr-lcssa:                 ; preds = %"_ZN5faiss12_GLOBAL__N_121compute_cum_sums_implIRZNKS_8Panorama23compute_cumulative_sumsEPfmmPKfE3$_0EEvS5_S3_mmmOT_.exit"
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
@@ -685,7 +685,7 @@ bb.b:                                             ; preds = %._crit_edge.i.us, %
   %i.bc = add nuw i64 %.013, 2                    ; 2 uses
   %niter.next.1 = add nuw i64 %niter, 2           ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %._crit_edge.loopexit20.unr-lcssa, label %"_ZN5faiss12_GLOBAL__N_121compute_cum_sums_implIRZNKS_8Panorama23compute_cumulative_sumsEPfmmPKfE3$_0EEvS5_S3_mmmOT_.exit", !llvm.loop !38
+  br i1 %niter.ncmp.1, label %._crit_edge.loopexit20.unr-lcssa, label %"_ZN5faiss12_GLOBAL__N_121compute_cum_sums_implIRZNKS_8Panorama23compute_cumulative_sumsEPfmmPKfE3$_0EEvS5_S3_mmmOT_.exit", !llvm.loop !39
 }
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
@@ -730,7 +730,7 @@ bb.a:
   %indvars.iv.next.i = add nsw i64 %indvars.iv.i, -1
   %i.o = icmp sgt i64 %indvars.iv.i, 0
   %indvars.iv.next14.i = add nsw i64 %indvars.iv13.i, -1
-  br i1 %i.o, label %.lr.ph11.i, label %"_ZN5faiss12_GLOBAL__N_121compute_cum_sums_implIRZNKS_8Panorama22compute_query_cum_sumsEPKfPfE3$_0EEvS4_S5_mmmOT_.exit", !llvm.loop !39
+  br i1 %i.o, label %.lr.ph11.i, label %"_ZN5faiss12_GLOBAL__N_121compute_cum_sums_implIRZNKS_8Panorama22compute_query_cum_sumsEPKfPfE3$_0EEvS4_S5_mmmOT_.exit", !llvm.loop !40
 
 .lr.ph.i:                                         ; preds = %.lr.ph11.i, %.lr.ph.i
   %.05.i = phi i64 [ %i.s, %.lr.ph.i ], [ %i.j, %.lr.ph11.i ] ; 2 uses
@@ -740,7 +740,7 @@ bb.a:
   %i.r = tail call float @llvm.fmuladd.f32(float %i.q, float %i.q, float %.14.i) ; 2 uses
   %i.s = add nuw i64 %.05.i, 1                    ; 2 uses
   %i.t = icmp ult i64 %i.s, %.sroa.speculated.i
-  br i1 %i.t, label %.lr.ph.i, label %._crit_edge.i, !llvm.loop !40
+  br i1 %i.t, label %.lr.ph.i, label %._crit_edge.i, !llvm.loop !41
 
 "_ZN5faiss12_GLOBAL__N_121compute_cum_sums_implIRZNKS_8Panorama22compute_query_cum_sumsEPKfPfE3$_0EEvS4_S5_mmmOT_.exit": ; preds = %._crit_edge.i, %bb.a
   %i.u = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %i.c
@@ -788,7 +788,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.v = add nuw i64 %.019, 1                     ; 2 uses
   %i.w = load i64, ptr %i.e, align 8, !tbaa !13
   %i.x = icmp ult i64 %i.v, %i.w
-  br i1 %i.x, label %bb.b, label %._crit_edge, !llvm.loop !41
+  br i1 %i.x, label %bb.b, label %._crit_edge, !llvm.loop !42
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable
@@ -850,7 +850,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.aj = add nuw i64 %.037, 1                    ; 2 uses
   %i.ak = load i64, ptr %i.f, align 8, !tbaa !13
   %i.al = icmp ult i64 %i.aj, %i.ak
-  br i1 %i.al, label %bb.b, label %._crit_edge, !llvm.loop !42
+  br i1 %i.al, label %bb.b, label %._crit_edge, !llvm.loop !43
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
@@ -912,20 +912,21 @@ attributes #20 = { builtin allocsize(0) }
 !24 = !{!"llvm.loop.mustprogress"}
 !25 = !{!"float", !5, i64 0}
 !26 = !{!25, !25, i64 0}
-!27 = !{!17, !16, i64 0}
-!28 = !{!"p1 _ZTS8_IO_FILE", !15, i64 0}
-!29 = !{!28, !28, i64 0}
-!30 = !{!"vtable pointer", !4, i64 0}
-!31 = !{!30, !30, i64 0}
-!32 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!33 = distinct !{!33, !24, !35}
-!34 = distinct !{!34, !24}
-!35 = !{!"llvm.loop.unswitch.partial.disable"}
-!36 = distinct !{!36, !24}
+!27 = !{!9, !9, i64 0}
+!28 = !{!17, !16, i64 0}
+!29 = !{!"p1 _ZTS8_IO_FILE", !15, i64 0}
+!30 = !{!29, !29, i64 0}
+!31 = !{!"vtable pointer", !4, i64 0}
+!32 = !{!31, !31, i64 0}
+!33 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!34 = distinct !{!34, !24, !36}
+!35 = distinct !{!35, !24}
+!36 = !{!"llvm.loop.unswitch.partial.disable"}
 !37 = distinct !{!37, !24}
 !38 = distinct !{!38, !24}
 !39 = distinct !{!39, !24}
 !40 = distinct !{!40, !24}
 !41 = distinct !{!41, !24}
 !42 = distinct !{!42, !24}
+!43 = distinct !{!43, !24}
 end_hunk_0

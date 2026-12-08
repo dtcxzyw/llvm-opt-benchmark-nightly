@@ -204,8 +204,8 @@ switch.lookup:
   %switch.load = load ptr, ptr %switch.gep, align 8
   %i.p = zext nneg i8 %i.n to i64
   %switch.gep4 = getelementptr inbounds nuw i8, ptr @switch.table._RNvMNtCsiOEEQt9hBE2_17pyo3_build_config22pyo3_build_script_implNtB2_22MaximumVersionExceeded3new.3, i64 %i.p
-  %switch.load5 = load i8, ptr %switch.gep4, align 1
-  %switch.ext = zext i8 %switch.load5 to i64
+  %switch.load5 = load i8, ptr %switch.gep4, align 1, !range !8, !noundef !5
+  %switch.ext = zext nneg i8 %switch.load5 to i64
   %i.q = getelementptr inbounds nuw i8, ptr %i.j, i64 8
   store ptr %switch.load, ptr %i.j, align 8, !captures !6
   store i64 %switch.ext, ptr %i.q, align 8
@@ -608,7 +608,7 @@ bb.c:                                             ; preds = %bb.a
   %i.l = getelementptr inbounds nuw i8, ptr %.sroa.019.0.prol, i64 544 ; 2 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.prol.loopexit, label %.prol.preheader, !llvm.loop !8
+  br i1 %prol.iter.cmp.not, label %.prol.loopexit, label %.prol.preheader, !llvm.loop !9
 
 .prol.loopexit:                                   ; preds = %.prol.preheader, %bb.c
   %.sroa.019.0.lcssa.unr = phi ptr [ poison, %bb.c ], [ %.sroa.019.0.prol, %.prol.preheader ]
@@ -1011,5 +1011,6 @@ attributes #27 = { noinline }
 !5 = !{}
 !6 = !{!"address", !"read_provenance"}
 !7 = distinct !{!7, !4}
-!8 = distinct !{!8, !4}
+!8 = !{i8 4, i8 11}
+!9 = distinct !{!9, !4}
 end_hunk_2

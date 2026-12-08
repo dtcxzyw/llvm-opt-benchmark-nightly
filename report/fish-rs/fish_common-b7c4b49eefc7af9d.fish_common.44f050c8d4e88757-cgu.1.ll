@@ -202,8 +202,8 @@ switch.lookup:
   %.val = load i8, ptr %i.a, align 1, !range !163, !noundef !4 ; 2 uses
   %i.b = zext nneg i8 %.val to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs5UXtnEuoeIl_11fish_common, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !164, !noundef !4
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
   %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs5UXtnEuoeIl_11fish_common.41, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
@@ -224,7 +224,7 @@ define hidden noundef zeroext i1 @_RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRmNtB6_5Debu
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !nonnull !4, !align !12, !noundef !4 ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.c = load i32, ptr %i.b, align 8, !alias.scope !166, !noundef !4 ; 2 uses
+  %i.c = load i32, ptr %i.b, align 8, !alias.scope !167, !noundef !4 ; 2 uses
   %i.d = and i32 %i.c, 33554432
   %.not.i = icmp eq i32 %i.d, 0
   br i1 %.not.i, label %bb.b, label %bb.c
@@ -269,7 +269,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.d = load ptr, ptr %0, align 8, !nonnull !4, !noundef !4
-  tail call void @_RNvCsjHpjAFo4bi0_7___rustc14___rust_dealloc(ptr noundef nonnull %i.d, i64 noundef %i.b, i64 noundef range(i64 1, -9223372036854775807) 1) #24, !noalias !169
+  tail call void @_RNvCsjHpjAFo4bi0_7___rustc14___rust_dealloc(ptr noundef nonnull %i.d, i64 noundef %i.b, i64 noundef range(i64 1, -9223372036854775807) 1) #24, !noalias !170
   br label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNvXse_NtNtCs1xwejQucwHj_5alloc3vec9into_iterINtBK_8IntoIterppENtNtNtB4_3ops4drop4Drop4drop9DropGuardhNtNtBO_5alloc6GlobalEECs5UXtnEuoeIl_11fish_common.exit4
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNvXse_NtNtCs1xwejQucwHj_5alloc3vec9into_iterINtBK_8IntoIterppENtNtNtB4_3ops4drop4Drop4drop9DropGuardhNtNtBO_5alloc6GlobalEECs5UXtnEuoeIl_11fish_common.exit4: ; preds = %bb.a, %bb.b
@@ -672,10 +672,11 @@ attributes #25 = { noreturn }
 !161 = !{!160}
 !162 = !{!"branch_weights", i32 1, i32 2000, i32 2000, i32 2000}
 !163 = !{i8 0, i8 6}
-!164 = distinct !{!164, i1 true, !"_RNvXsW_NtNtCs3oUPovFnLWP_4core3fmt3nummNtB7_5Debug3fmt"}
-!165 = distinct !{!165, !164, !"_RNvXsW_NtNtCs3oUPovFnLWP_4core3fmt3nummNtB7_5Debug3fmt: argument 1"}
-!166 = !{!165}
-!167 = distinct !{!167, i1 true, !"_RNvXs1_NtCs1xwejQucwHj_5alloc7raw_vecINtB5_6RawVechENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCs5UXtnEuoeIl_11fish_common"}
-!168 = distinct !{!168, !167, !"_RNvXs1_NtCs1xwejQucwHj_5alloc7raw_vecINtB5_6RawVechENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCs5UXtnEuoeIl_11fish_common: argument 0"}
-!169 = !{!168}
+!164 = !{i8 4, i8 15}
+!165 = distinct !{!165, i1 true, !"_RNvXsW_NtNtCs3oUPovFnLWP_4core3fmt3nummNtB7_5Debug3fmt"}
+!166 = distinct !{!166, !165, !"_RNvXsW_NtNtCs3oUPovFnLWP_4core3fmt3nummNtB7_5Debug3fmt: argument 1"}
+!167 = !{!166}
+!168 = distinct !{!168, i1 true, !"_RNvXs1_NtCs1xwejQucwHj_5alloc7raw_vecINtB5_6RawVechENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCs5UXtnEuoeIl_11fish_common"}
+!169 = distinct !{!169, !168, !"_RNvXs1_NtCs1xwejQucwHj_5alloc7raw_vecINtB5_6RawVechENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCs5UXtnEuoeIl_11fish_common: argument 0"}
+!170 = !{!169}
 end_hunk_1

@@ -202,7 +202,7 @@ bb.a:
   br i1 %.not54, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %.thread, %bb.d
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.f, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.f, i8 0, i64 16, i1 false), !tbaa !112
   %i.v = load ptr, ptr %i.i, align 8, !tbaa !33
   %i.w = load ptr, ptr %i.j, align 8, !tbaa !36
   %i.x = tail call ptr %i.v(ptr noundef %i.w, ptr noundef nonnull %i.f, ptr noundef nonnull %i.h) #5 ; 3 uses
@@ -217,8 +217,8 @@ bb.b:                                             ; preds = %.lr.ph
   %i.y = tail call { i64, i32 } @curlx_now() #5   ; 2 uses
   %i.z = extractvalue { i64, i32 } %i.y, 0
   %i.aa = extractvalue { i64, i32 } %i.y, 1
-  store i64 %i.z, ptr %i.k, align 8, !tbaa !112
-  store i32 %i.aa, ptr %.sroa.43.0..sroa_idx, align 8, !tbaa !113
+  store i64 %i.z, ptr %i.k, align 8, !tbaa !113
+  store i32 %i.aa, ptr %.sroa.43.0..sroa_idx, align 8, !tbaa !114
   %i.ab = load i8, ptr %i.l, align 4
   %i.ac = and i8 %i.ab, -3
   store i8 %i.ac, ptr %i.l, align 4
@@ -265,8 +265,8 @@ bb.f:                                             ; preds = %bb.e
   %i.av = tail call { i64, i32 } @curlx_now() #5  ; 2 uses
   %i.aw = extractvalue { i64, i32 } %i.av, 0
   %i.ax = extractvalue { i64, i32 } %i.av, 1
-  store i64 %i.aw, ptr %i.k, align 8, !tbaa !112
-  store i32 %i.ax, ptr %.sroa.43.0..sroa_idx, align 8, !tbaa !113
+  store i64 %i.aw, ptr %i.k, align 8, !tbaa !113
+  store i32 %i.ax, ptr %.sroa.43.0..sroa_idx, align 8, !tbaa !114
   tail call fastcc void @thrdpool_join_zombies(ptr noundef nonnull %i.b)
   tail call void @Curl_cond_signal(ptr noundef nonnull %i.p) #5
   %i.ay = load i32, ptr %i.q, align 4, !tbaa !17
@@ -482,6 +482,7 @@ attributes #5 = { nounwind }
 !109 = !{!108, !6, i64 8}
 !110 = !{!23, !11, i64 120}
 !111 = distinct !{!111, !26}
-!112 = !{!11, !11, i64 0}
-!113 = !{!6, !6, i64 0}
+!112 = !{!5, !5, i64 0}
+!113 = !{!11, !11, i64 0}
+!114 = !{!6, !6, i64 0}
 end_hunk_0

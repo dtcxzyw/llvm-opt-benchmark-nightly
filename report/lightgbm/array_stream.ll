@@ -27,7 +27,7 @@ bb.b:                                             ; preds = %bb.a
   store i64 %2, ptr %i.d, align 8, !tbaa !17
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 80 ; 2 uses
   %i.f = icmp sgt i64 %2, 0
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i8 0, i64 16, i1 false), !tbaa !30
   br i1 %i.f, label %bb.c, label %._crit_edge
 
 bb.c:                                             ; preds = %bb.b
@@ -145,11 +145,11 @@ bb.n:                                             ; preds = %bb.c
   br i1 %epil.iter.cmp.not, label %._crit_edge, label %.lr.ph.epil, !llvm.loop !28
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit.unr-lcssa, %.lr.ph.epil, %bb.b, %bb.n
-  store ptr @ArrowBasicArrayStreamGetSchema, ptr %0, align 8, !tbaa !31
+  store ptr @ArrowBasicArrayStreamGetSchema, ptr %0, align 8, !tbaa !32
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr @ArrowBasicArrayStreamGetNext, ptr %i.ak, align 8, !tbaa !32
+  store ptr @ArrowBasicArrayStreamGetNext, ptr %i.ak, align 8, !tbaa !33
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr @ArrowBasicArrayStreamGetLastError, ptr %i.al, align 8, !tbaa !33
+  store ptr @ArrowBasicArrayStreamGetLastError, ptr %i.al, align 8, !tbaa !34
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr @ArrowBasicArrayStreamRelease, ptr %i.am, align 8, !tbaa !20
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -219,7 +219,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  tail call void %i.h(ptr noundef nonnull %i.f) #7, !inline_history !34
+  tail call void %i.h(ptr noundef nonnull %i.f) #7, !inline_history !35
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
@@ -249,7 +249,7 @@ bb.f:                                             ; preds = %.lr.ph, %bb.h
   br i1 %.not18, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  tail call void %i.s(ptr noundef nonnull %i.q) #7, !inline_history !35
+  tail call void %i.s(ptr noundef nonnull %i.q) #7, !inline_history !36
   %.pre = load i64, ptr %i.i, align 8, !tbaa !17
   br label %bb.h
 
@@ -316,7 +316,7 @@ bb.c:                                             ; preds = %bb.b
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !21   ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 88 ; 2 uses
-  %i.h = load i64, ptr %i.g, align 8, !tbaa !36   ; 3 uses
+  %i.h = load i64, ptr %i.g, align 8, !tbaa !37   ; 3 uses
   %i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 72
   %i.j = load i64, ptr %i.i, align 8, !tbaa !17
   %i.k = icmp eq i64 %i.h, %i.j
@@ -326,7 +326,7 @@ bb.d:                                             ; preds = %bb.c
   %i.l = getelementptr inbounds nuw i8, ptr %i.f, i64 80
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !18
   %i.n = add nsw i64 %i.h, 1
-  store i64 %i.n, ptr %i.g, align 8, !tbaa !36
+  store i64 %i.n, ptr %i.g, align 8, !tbaa !37
   %i.o = getelementptr inbounds [80 x i8], ptr %i.m, i64 %i.h ; 2 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %1, ptr noundef nonnull align 8 dereferenceable(80) %i.o, i64 80, i1 false)
   br label %.sink.split
@@ -477,13 +477,14 @@ attributes #7 = { nounwind }
 !25 = !{!24, !8, i64 64}
 !26 = distinct !{ptr @ArrowBasicArrayStreamRelease, null}
 !27 = distinct !{ptr @ArrowBasicArrayStreamRelease, null}
-!28 = distinct !{!28, !30}
+!28 = distinct !{!28, !31}
 !29 = !{!14, !8, i64 56}
-!30 = !{!"llvm.loop.unroll.disable"}
-!31 = !{!19, !8, i64 0}
-!32 = !{!19, !8, i64 8}
-!33 = !{!19, !8, i64 16}
-!34 = distinct !{null}
+!30 = !{!4, !4, i64 0}
+!31 = !{!"llvm.loop.unroll.disable"}
+!32 = !{!19, !8, i64 0}
+!33 = !{!19, !8, i64 8}
+!34 = !{!19, !8, i64 16}
 !35 = distinct !{null}
-!36 = !{!16, !10, i64 88}
+!36 = distinct !{null}
+!37 = !{!16, !10, i64 88}
 end_hunk_0

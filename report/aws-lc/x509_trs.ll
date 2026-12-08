@@ -204,7 +204,7 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [4 x i8], ptr @switch.table.X509_TRUST_get_by_id, i64 %i.b
-  %switch.load = load i32, ptr %switch.gep, align 4
+  %switch.load = load i32, ptr %switch.gep, align 4, !range !33, !noundef !34
   br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.a, %switch.lookup
@@ -245,7 +245,7 @@ X509_TRUST_get_by_id.exit:                        ; preds = %bb.a
   br label %bb.b
 
 .loopexit.fold.split.i:                           ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a
-  store i32 %1, ptr %0, align 4, !tbaa !33
+  store i32 %1, ptr %0, align 4, !tbaa !35
   br label %bb.b
 
 bb.b:                                             ; preds = %.loopexit.fold.split.i, %X509_TRUST_get_by_id.exit
@@ -259,7 +259,7 @@ declare void @ERR_put_error(i32 noundef, i32 noundef, i32 noundef, ptr noundef, 
 define i32 @X509_TRUST_get_flags(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #3 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !34
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !36
   ret i32 %i.b
 }
 
@@ -267,14 +267,14 @@ bb.a:
 define ptr @X509_TRUST_get0_name(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #3 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !35
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !37
   ret ptr %i.b
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
 define i32 @X509_TRUST_get_trust(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #3 {
 bb.a:
-  %i.a = load i32, ptr %0, align 8, !tbaa !36
+  %i.a = load i32, ptr %0, align 8, !tbaa !38
   ret i32 %i.a
 }
 
@@ -305,7 +305,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.g = load i32, ptr %i.f, align 8, !tbaa !37
+  %i.g = load i32, ptr %i.f, align 8, !tbaa !39
   %i.h = tail call fastcc i32 @obj_trust(i32 noundef %i.g, ptr nonnull %i.b)
   br label %trust_compat.exit
 
@@ -378,9 +378,11 @@ attributes #4 = { nounwind }
 !30 = distinct !{!30, !32}
 !31 = distinct !{!31, !32}
 !32 = !{!"llvm.loop.mustprogress"}
-!33 = !{!5, !5, i64 0}
-!34 = !{!29, !5, i64 4}
-!35 = !{!29, !28, i64 16}
-!36 = !{!29, !5, i64 0}
-!37 = !{!29, !5, i64 24}
+!33 = !{i32 -1, i32 6}
+!34 = !{}
+!35 = !{!5, !5, i64 0}
+!36 = !{!29, !5, i64 4}
+!37 = !{!29, !28, i64 16}
+!38 = !{!29, !5, i64 0}
+!39 = !{!29, !5, i64 24}
 end_hunk_0

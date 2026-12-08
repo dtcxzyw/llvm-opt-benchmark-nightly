@@ -61,7 +61,7 @@ bb.a:
   %i.x = getelementptr inbounds nuw i8, ptr %i.u, i64 88
   store double 0.000000e+00, ptr %i.x, align 8, !tbaa !20
   %i.y = getelementptr inbounds nuw i8, ptr %i.u, i64 144
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.u, i8 0, i64 64, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.u, i8 0, i64 64, i1 false), !tbaa !55
   store i32 1, ptr %i.y, align 8, !tbaa !21
   %i.z = getelementptr inbounds nuw i8, ptr %i.u, i64 72
   store i64 %spec.store.select, ptr %i.z, align 8, !tbaa !22
@@ -74,7 +74,7 @@ bb.a:
   store i64 0, ptr %i.ad, align 8, !tbaa !25
   %i.ae = getelementptr inbounds nuw i8, ptr %i.u, i64 96
   store i64 0, ptr %i.ae, align 8, !tbaa !26
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.ac, i8 0, i64 32, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.ac, i8 0, i64 32, i1 false), !tbaa !56
   %i.af = tail call ptr @N_VClone(ptr noundef %0) #13
   store ptr %i.af, ptr %i.w, align 8, !tbaa !27
   %i.ag = tail call ptr @N_VClone(ptr noundef %0) #13
@@ -477,7 +477,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 ; Function Attrs: nounwind uwtable
 define noundef i32 @SUNDomEigEstimator_Destroy_Power(ptr nofree noundef captures(none) %0) #0 {
 bb.a:
-  %i.a = load ptr, ptr %0, align 8, !tbaa !56     ; 11 uses
+  %i.a = load ptr, ptr %0, align 8, !tbaa !58     ; 11 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %bb.s, label %bb.b
 
@@ -587,7 +587,7 @@ bb.q:                                             ; preds = %bb.p
 
 bb.r:                                             ; preds = %bb.q, %bb.p
   tail call void @free(ptr noundef nonnull %i.a) #13
-  store ptr null, ptr %0, align 8, !tbaa !56
+  store ptr null, ptr %0, align 8, !tbaa !58
   br label %bb.s
 
 bb.s:                                             ; preds = %bb.a, %bb.r
@@ -990,6 +990,8 @@ attributes #14 = { nounwind allocsize(0) }
 !52 = !{!13, !8, i64 104}
 !53 = !{!13, !8, i64 112}
 !54 = !{!13, !8, i64 120}
-!55 = !{!"p1 _ZTS19SUNDomEigEstimator_", !8, i64 0}
-!56 = !{!55, !55, i64 0}
+!55 = !{!8, !8, i64 0}
+!56 = !{!4, !4, i64 0}
+!57 = !{!"p1 _ZTS19SUNDomEigEstimator_", !8, i64 0}
+!58 = !{!57, !57, i64 0}
 end_hunk_2

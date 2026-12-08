@@ -204,8 +204,8 @@ switch.lookup:                                    ; preds = %bb.a
   %switch.gep = getelementptr inbounds [8 x i8], ptr @switch.table._RNvXs_NtCskuiImRAV2ip_9elfshaker3logNtB4_6LoggerNtCse7cAXHj51Pq_3log3Log3log, i64 %switch.tableidx
   %switch.load = load ptr, ptr %switch.gep, align 8
   %switch.gep39 = getelementptr inbounds i8, ptr @switch.table._RNvXs_NtCskuiImRAV2ip_9elfshaker3logNtB4_6LoggerNtCse7cAXHj51Pq_3log3Log3log.204, i64 %switch.tableidx
-  %switch.load40 = load i8, ptr %switch.gep39, align 1
-  %switch.ext = zext i8 %switch.load40 to i64
+  %switch.load40 = load i8, ptr %switch.gep39, align 1, !range !987, !noundef !5
+  %switch.ext = zext nneg i8 %switch.load40 to i64
   store ptr %switch.load, ptr %i.j, align 8, !captures !24
   store i64 %switch.ext, ptr %i.n, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i)
@@ -231,12 +231,12 @@ switch.lookup:                                    ; preds = %bb.a
 
 .body:                                            ; preds = %bb.p, %bb.d, %bb.n
   %.pn = phi { ptr, i32 } [ %i.av, %bb.n ], [ %i.ae, %bb.d ], [ %i.aw, %bb.p ]
-  call void @llvm.experimental.noalias.scope.decl(metadata !987)
   call void @llvm.experimental.noalias.scope.decl(metadata !988)
   call void @llvm.experimental.noalias.scope.decl(metadata !989)
   call void @llvm.experimental.noalias.scope.decl(metadata !990)
-  %i.ab = load ptr, ptr %i.h, align 8, !alias.scope !991, !nonnull !5, !noundef !5
-  %i.ac = atomicrmw add ptr %i.ab, i64 -1 release, align 8, !noalias !991
+  call void @llvm.experimental.noalias.scope.decl(metadata !991)
+  %i.ab = load ptr, ptr %i.h, align 8, !alias.scope !992, !nonnull !5, !noundef !5
+  %i.ac = atomicrmw add ptr %i.ab, i64 -1 release, align 8, !noalias !992
   %i.ad = icmp eq i64 %i.ac, 1
   br i1 %i.ad, label %bb.c, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsaL1QbXo9JQH_3std6thread6thread6ThreadECskuiImRAV2ip_9elfshaker.exit
 
@@ -265,7 +265,7 @@ bb.g:                                             ; preds = %bb.e
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   %i.ah = getelementptr inbounds nuw i8, ptr %i.z, i64 16
-  %i.ai = load i64, ptr %i.ah, align 8, !range !992, !noundef !5
+  %i.ai = load i64, ptr %i.ah, align 8, !range !993, !noundef !5
   store i64 %i.ai, ptr %i.e, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   store ptr %i.e, ptr %i.d, align 8
@@ -367,12 +367,12 @@ _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VechEECsku
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs1xwejQucwHj_5alloc6string6StringECskuiImRAV2ip_9elfshaker.exit: ; preds = %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VechEECskuiImRAV2ip_9elfshaker.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
-  call void @llvm.experimental.noalias.scope.decl(metadata !993)
   call void @llvm.experimental.noalias.scope.decl(metadata !994)
   call void @llvm.experimental.noalias.scope.decl(metadata !995)
   call void @llvm.experimental.noalias.scope.decl(metadata !996)
-  %i.ay = load ptr, ptr %i.h, align 8, !alias.scope !997, !nonnull !5, !noundef !5
-  %i.az = atomicrmw add ptr %i.ay, i64 -1 release, align 8, !noalias !997
+  call void @llvm.experimental.noalias.scope.decl(metadata !997)
+  %i.ay = load ptr, ptr %i.h, align 8, !alias.scope !998, !nonnull !5, !noundef !5
+  %i.az = atomicrmw add ptr %i.ay, i64 -1 release, align 8, !noalias !998
   %i.ba = icmp eq i64 %i.az, 1
   br i1 %i.ba, label %bb.r, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsaL1QbXo9JQH_3std6thread6thread6ThreadECskuiImRAV2ip_9elfshaker.exit34
 
@@ -530,11 +530,11 @@ define hidden void @_RNvXs_NtNtNtCs3oUPovFnLWP_4core4iter8adapters6clonedINtB4_6
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 64
   %.val = load i64, ptr %i.a, align 8, !noundef !5 ; 2 uses
-  store i64 %.val, ptr %0, align 8, !alias.scope !1000
+  store i64 %.val, ptr %0, align 8, !alias.scope !1001
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1, ptr %i.b, align 8, !alias.scope !1000
+  store i64 1, ptr %i.b, align 8, !alias.scope !1001
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 %.val, ptr %i.c, align 8, !alias.scope !1000
+  store i64 %.val, ptr %i.c, align 8, !alias.scope !1001
   ret void
 }
 
@@ -937,18 +937,19 @@ begin_hunk_1_@llvm.umin.i64
 !984 = distinct !{!984, !983, !"_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc4sync3ArcNtNtNtCsaL1QbXo9JQH_3std6thread6thread5InnerNtNtB1f_5alloc6SystemEECskuiImRAV2ip_9elfshaker: argument 0"}
 !985 = distinct !{!985, i1 true, !"_RNvXsE_NtCs1xwejQucwHj_5alloc4syncINtB5_3ArcNtNtNtCsaL1QbXo9JQH_3std6thread6thread5InnerNtNtBM_5alloc6SystemENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCskuiImRAV2ip_9elfshaker"}
 !986 = distinct !{!986, !985, !"_RNvXsE_NtCs1xwejQucwHj_5alloc4syncINtB5_3ArcNtNtNtCsaL1QbXo9JQH_3std6thread6thread5InnerNtNtBM_5alloc6SystemENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCskuiImRAV2ip_9elfshaker: argument 0"}
-!987 = !{!972}
-!988 = !{!974}
-!989 = !{!976}
-!990 = !{!978}
-!991 = !{!978, !976, !974, !972}
-!992 = !{i64 1, i64 0}
-!993 = !{!980}
-!994 = !{!982}
-!995 = !{!984}
-!996 = !{!986}
-!997 = !{!986, !984, !982, !980}
-!998 = distinct !{!998, i1 true, !"_RNvXsM_NtNtNtCs1xwejQucwHj_5alloc11collections5btree3mapINtB5_6ValuesmNtNtCskuiImRAV2ip_9elfshaker7packidx14ObjectMetadataENtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator9size_hintB1a_"}
-!999 = distinct !{!999, !998, !"_RNvXsM_NtNtNtCs1xwejQucwHj_5alloc11collections5btree3mapINtB5_6ValuesmNtNtCskuiImRAV2ip_9elfshaker7packidx14ObjectMetadataENtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator9size_hintB1a_: argument 0"}
-!1000 = !{!999}
+!987 = !{i8 4, i8 6}
+!988 = !{!972}
+!989 = !{!974}
+!990 = !{!976}
+!991 = !{!978}
+!992 = !{!978, !976, !974, !972}
+!993 = !{i64 1, i64 0}
+!994 = !{!980}
+!995 = !{!982}
+!996 = !{!984}
+!997 = !{!986}
+!998 = !{!986, !984, !982, !980}
+!999 = distinct !{!999, i1 true, !"_RNvXsM_NtNtNtCs1xwejQucwHj_5alloc11collections5btree3mapINtB5_6ValuesmNtNtCskuiImRAV2ip_9elfshaker7packidx14ObjectMetadataENtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator9size_hintB1a_"}
+!1000 = distinct !{!1000, !999, !"_RNvXsM_NtNtNtCs1xwejQucwHj_5alloc11collections5btree3mapINtB5_6ValuesmNtNtCskuiImRAV2ip_9elfshaker7packidx14ObjectMetadataENtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator9size_hintB1a_: argument 0"}
+!1001 = !{!1000}
 end_hunk_1

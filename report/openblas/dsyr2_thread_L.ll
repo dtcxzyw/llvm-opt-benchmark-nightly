@@ -98,20 +98,20 @@ bb.f:                                             ; preds = %bb.b, %bb.e
   %i.aj = getelementptr inbounds nuw i8, ptr %i.af, i64 40
   %i.ak = getelementptr inbounds nuw [168 x i8], ptr %11, i64 %i.ad
   %i.al = getelementptr inbounds nuw i8, ptr %i.af, i64 64
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.aj, i8 0, i64 24, i1 false)
-  store ptr %i.ak, ptr %i.al, align 8, !tbaa !30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.aj, i8 0, i64 24, i1 false), !tbaa !30
+  store ptr %i.ak, ptr %i.al, align 8, !tbaa !31
   %i.am = add nsw i64 %.2, %.05560                ; 2 uses
   %i.an = icmp slt i64 %i.am, %0
   br i1 %i.an, label %bb.b, label %._crit_edge, !llvm.loop !23
 
 ._crit_edge:                                      ; preds = %bb.f
   %i.ao = getelementptr inbounds nuw i8, ptr %11, i64 48
-  store ptr null, ptr %i.ao, align 16, !tbaa !31
+  store ptr null, ptr %i.ao, align 16, !tbaa !32
   %i.ap = getelementptr inbounds nuw i8, ptr %11, i64 56
-  store ptr %8, ptr %i.ap, align 8, !tbaa !32
+  store ptr %8, ptr %i.ap, align 8, !tbaa !33
   %i.aq = getelementptr [168 x i8], ptr %11, i64 %i.ad
   %i.ar = getelementptr i8, ptr %i.aq, i64 -104
-  store ptr null, ptr %i.ar, align 8, !tbaa !30
+  store ptr null, ptr %i.ar, align 8, !tbaa !31
   %i.as = call i32 @exec_blas(i64 noundef %i.ad, ptr noundef nonnull %11) #6 ; 0 uses
   br label %._crit_edge.thread
 
@@ -240,7 +240,7 @@ bb.k:                                             ; preds = %bb.j, %bb.i
   %i.bb = getelementptr inbounds [8 x i8], ptr %.06776, i64 %i.k
   %i.bc = add i64 %.06477, 1                      ; 2 uses
   %exitcond.not = icmp eq i64 %i.bc, %.0
-  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !33
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !34
 
 ._crit_edge:                                      ; preds = %bb.k, %bb.g
   ret i32 0
@@ -303,8 +303,9 @@ attributes #6 = { nounwind }
 !27 = !{!25, !10, i64 0}
 !28 = !{!25, !10, i64 24}
 !29 = !{!25, !10, i64 32}
-!30 = !{!25, !24, i64 64}
-!31 = !{!25, !10, i64 48}
-!32 = !{!25, !10, i64 56}
-!33 = distinct !{!33, !22}
+!30 = !{!10, !10, i64 0}
+!31 = !{!25, !24, i64 64}
+!32 = !{!25, !10, i64 48}
+!33 = !{!25, !10, i64 56}
+!34 = distinct !{!34, !22}
 end_hunk_0

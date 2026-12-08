@@ -1,9 +1,9 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/coremark/original/core_state?download=true
 inline.NumInlined: 6
 inline.NumDeleted: 1
-loop-unroll.NumCompletelyUnrolled: 1
+loop-unroll.NumCompletelyUnrolled: 2
 loop-unroll.NumRuntimeUnrolled: 1
-loop-unroll.NumUnrolled: 2
+loop-unroll.NumUnrolled: 3
 begin_hunk_0_@core_state_transition:bb.a
 
 bb.e:                                             ; preds = %bb.b
@@ -205,7 +205,7 @@ bb.a:
   br label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.a, %switch.lookup
-  %.041 = phi ptr [ %.1, %switch.lookup ], [ null, %bb.a ] ; 7 uses
+  %.041 = phi ptr [ %.1, %switch.lookup ], [ null, %bb.a ] ; 9 uses
   %.03040 = phi i32 [ %switch.ext, %switch.lookup ], [ 0, %bb.a ] ; 4 uses
   %.03239 = phi i32 [ %.133, %switch.lookup ], [ 0, %bb.a ] ; 3 uses
   %.03438 = phi i16 [ %i.aj, %switch.lookup ], [ %1, %bb.a ]
@@ -215,7 +215,7 @@ bb.a:
 
 iter.check:                                       ; preds = %.lr.ph
   %i.i = zext i32 %.03239 to i64                  ; 2 uses
-  %i.j = getelementptr inbounds nuw i8, ptr %2, i64 %i.i ; 7 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %2, i64 %i.i ; 9 uses
   %wide.trip.count = zext nneg i32 %.03040 to i64 ; 6 uses
   %min.iters.check = icmp samesign ult i32 %.03040, 4
   br i1 %min.iters.check, label %vec.epilog.scalar.ph.preheader, label %vector.memcheck
@@ -227,20 +227,28 @@ vector.memcheck:                                  ; preds = %iter.check
   br i1 %diff.check, label %vec.epilog.scalar.ph.preheader, label %vec.epilog.ph
 
 vec.epilog.ph:                                    ; preds = %vector.memcheck
-  %n.vec56 = and i64 %wide.trip.count, 252        ; 3 uses
-  br label %vec.epilog.vector.body
+  %n.vec56 = and i64 %wide.trip.count, 124        ; 4 uses
+  %wide.load58 = load <4 x i8>, ptr %.041, align 1, !tbaa !13
+  store <4 x i8> %wide.load58, ptr %i.j, align 1, !tbaa !13
+  %3 = icmp eq i64 %n.vec56, 4
+  br i1 %3, label %vec.epilog.middle.block, label %vec.epilog.vector.body
 
-vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
-  %index57 = phi i64 [ 0, %vec.epilog.ph ], [ %index.next59, %vec.epilog.vector.body ] ; 3 uses
-  %i.m = getelementptr inbounds nuw i8, ptr %.041, i64 %index57
+vec.epilog.vector.body:                           ; preds = %vec.epilog.ph
+  %i.m = getelementptr inbounds nuw i8, ptr %.041, i64 4
   %wide.load58.a = load <4 x i8>, ptr %i.m, align 1, !tbaa !13
-  %i.n = getelementptr inbounds nuw i8, ptr %i.j, i64 %index57
+  %i.n = getelementptr inbounds nuw i8, ptr %i.j, i64 4
   store <4 x i8> %wide.load58.a, ptr %i.n, align 1, !tbaa !13
-  %index.next59 = add nuw i64 %index57, 4         ; 2 uses
-  %i.o = icmp eq i64 %index.next59, %n.vec56
-  br i1 %i.o, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !19
+  %i.o = icmp eq i64 %n.vec56, 8
+  br i1 %i.o, label %vec.epilog.middle.block, label %vec.epilog.vector.body.2
 
-vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
+vec.epilog.vector.body.2:                         ; preds = %vec.epilog.vector.body
+  %4 = getelementptr inbounds nuw i8, ptr %.041, i64 8
+  %wide.load58.2 = load <4 x i8>, ptr %4, align 1, !tbaa !13
+  %5 = getelementptr inbounds nuw i8, ptr %i.j, i64 8
+  store <4 x i8> %wide.load58.2, ptr %5, align 1, !tbaa !13
+  br label %vec.epilog.middle.block
+
+vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body.2, %vec.epilog.vector.body, %vec.epilog.ph
   %cmp.n60 = icmp eq i64 %n.vec56, %wide.trip.count
   br i1 %cmp.n60, label %.loopexit, label %vec.epilog.scalar.ph.preheader
 
@@ -260,7 +268,7 @@ vec.epilog.scalar.ph.prol:                        ; preds = %vec.epilog.scalar.p
   %indvars.iv.next.prol = add nuw nsw i64 %indvars.iv.prol, 1 ; 2 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %vec.epilog.scalar.ph.prol.loopexit, label %vec.epilog.scalar.ph.prol, !llvm.loop !20
+  br i1 %prol.iter.cmp.not, label %vec.epilog.scalar.ph.prol.loopexit, label %vec.epilog.scalar.ph.prol, !llvm.loop !19
 
 vec.epilog.scalar.ph.prol.loopexit:               ; preds = %vec.epilog.scalar.ph.prol, %vec.epilog.scalar.ph.preheader
   %indvars.iv.unr = phi i64 [ %indvars.iv.ph, %vec.epilog.scalar.ph.preheader ], [ %indvars.iv.next.prol, %vec.epilog.scalar.ph.prol ]
@@ -291,7 +299,7 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   store i8 %i.ae, ptr %i.af, align 1, !tbaa !13
   %indvars.iv.next.3 = add nuw nsw i64 %indvars.iv, 4 ; 2 uses
   %exitcond.not.3 = icmp eq i64 %indvars.iv.next.3, %wide.trip.count
-  br i1 %exitcond.not.3, label %.loopexit, label %vec.epilog.scalar.ph, !llvm.loop !21
+  br i1 %exitcond.not.3, label %.loopexit, label %vec.epilog.scalar.ph, !llvm.loop !20
 
 .loopexit:                                        ; preds = %vec.epilog.scalar.ph.prol.loopexit, %vec.epilog.scalar.ph, %vec.epilog.middle.block
   %i.ag = getelementptr inbounds nuw i8, ptr %i.j, i64 %wide.trip.count
@@ -313,14 +321,14 @@ switch.lookup:                                    ; preds = %.loopexit, %.lr.ph
   %switch.load = load ptr, ptr %switch.gep, align 8
   %i.aq = zext nneg i32 %i.al to i64
   %switch.gep61 = getelementptr inbounds nuw i8, ptr @switch.table.core_init_state.1, i64 %i.aq
-  %switch.load62 = load i8, ptr %switch.gep61, align 1
-  %switch.ext = zext i8 %switch.load62 to i32     ; 2 uses
+  %switch.load62 = load i8, ptr %switch.gep61, align 1, !range !24, !noundef !25
+  %switch.ext = zext nneg i8 %switch.load62 to i32 ; 2 uses
   %i.ar = getelementptr inbounds nuw [8 x i8], ptr %switch.load, i64 %i.ao
   %.1 = load ptr, ptr %i.ar, align 8, !tbaa !11
   %i.as = add i32 %.133, 1
   %i.at = add i32 %i.as, %switch.ext
   %i.au = icmp ult i32 %i.at, %i.b
-  br i1 %i.au, label %.lr.ph, label %.preheader, !llvm.loop !22
+  br i1 %i.au, label %.lr.ph, label %.preheader, !llvm.loop !21
 
 ._crit_edge:                                      ; preds = %.lr.ph43.preheader, %.preheader
   ret void
@@ -359,11 +367,11 @@ attributes #5 = { nounwind }
 !16 = distinct !{!16, !14}
 !17 = distinct !{!17, !14}
 !18 = distinct !{!18, !14}
-!19 = distinct !{!19, !14, !23, !24}
-!20 = distinct !{!20, !25}
-!21 = distinct !{!21, !14, !23}
-!22 = distinct !{!22, !14}
+!19 = distinct !{!19, !22}
+!20 = distinct !{!20, !14, !23}
+!21 = distinct !{!21, !14}
+!22 = !{!"llvm.loop.unroll.disable"}
 !23 = !{!"llvm.loop.isvectorized", i32 1}
-!24 = !{!"llvm.loop.unroll.runtime.disable"}
-!25 = !{!"llvm.loop.unroll.disable"}
+!24 = !{i8 4, i8 9}
+!25 = !{}
 end_hunk_0

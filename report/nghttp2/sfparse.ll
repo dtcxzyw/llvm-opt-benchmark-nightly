@@ -204,8 +204,8 @@ switch.lookup:                                    ; preds = %bb.z
   store i64 %i.dw, ptr %i.dx, align 8, !tbaa !19
   %i.dy = getelementptr [2 x i8], ptr @switch.table.parser_number, i64 %i.dt
   %switch.gep = getelementptr i8, ptr %i.dy, i64 -2
-  %switch.load = load i16, ptr %switch.gep, align 2
-  %switch.ext = zext i16 %switch.load to i64
+  %switch.load = load i16, ptr %switch.gep, align 2, !range !37, !noundef !38
+  %switch.ext = zext nneg i16 %switch.load to i64
   br label %.loopexit.sink.split
 
 .loopexit.sink.split:                             ; preds = %switch.lookup, %bb.u
@@ -271,4 +271,6 @@ attributes #8 = { nounwind willreturn memory(read) }
 !34 = !{!14, !14, i64 0}
 !35 = distinct !{!35, !20}
 !36 = distinct !{!36, !20}
+!37 = !{i16 10, i16 1001}
+!38 = !{}
 end_hunk_0

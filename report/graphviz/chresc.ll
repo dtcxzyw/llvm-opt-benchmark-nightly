@@ -109,7 +109,7 @@ switch.hole_check:                                ; preds = %.preheader
 switch.lookup:                                    ; preds = %switch.hole_check
   %i.r = zext nneg i8 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [4 x i8], ptr @switch.table.chresc, i64 %i.r
-  %switch.load = load i32, ptr %switch.gep, align 4
+  %switch.load = load i32, ptr %switch.gep, align 4, !range !12
   %i.s = shl i32 %.240, 4
   %i.t = getelementptr inbounds nuw i8, ptr %.23038, i64 1
   %i.u = zext nneg i8 %i.p to i32
@@ -130,7 +130,7 @@ bb.o:                                             ; preds = %bb.c
   br i1 %.not36, label %bb.q, label %bb.p
 
 bb.p:                                             ; preds = %.loopexit
-  store ptr %.432, ptr %1, align 8, !tbaa !14
+  store ptr %.432, ptr %1, align 8, !tbaa !15
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.p, %.loopexit
@@ -155,7 +155,8 @@ attributes #0 = { nofree norecurse nosync nounwind memory(argmem: readwrite) uwt
 !9 = distinct !{!9, !11}
 !10 = !{!4, !4, i64 0}
 !11 = !{!"llvm.loop.mustprogress"}
-!12 = !{!"any pointer", !4, i64 0}
-!13 = !{!"p1 omnipotent char", !12, i64 0}
-!14 = !{!13, !13, i64 0}
+!12 = !{i32 -87, i32 -47}
+!13 = !{!"any pointer", !4, i64 0}
+!14 = !{!"p1 omnipotent char", !13, i64 0}
+!15 = !{!14, !14, i64 0}
 end_hunk_0

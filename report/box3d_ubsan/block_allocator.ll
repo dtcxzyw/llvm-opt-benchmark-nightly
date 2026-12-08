@@ -200,14 +200,14 @@ bb.e:                                             ; preds = %bb.a
   %i.ak = sext i32 %i.aj to i64
   %i.al = shl nsw i64 %i.ak, 3
   tail call void @b3Free(ptr noundef %i.ai, i64 noundef %i.al) #6
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !32
   ret void
 }
 
 declare void @b3Free(ptr noundef, i64 noundef) local_unnamed_addr #4
 
 ; Function Attrs: nounwind uwtable
-define hidden ptr @b3AllocateElement(ptr noundef %0) local_unnamed_addr #0 !func_sanitize !33 {
+define hidden ptr @b3AllocateElement(ptr noundef %0) local_unnamed_addr #0 !func_sanitize !34 {
 bb.a:
   %i.a = icmp ne ptr %0, null, !nosanitize !9
   %i.b = ptrtoint ptr %0 to i64, !nosanitize !9   ; 2 uses
@@ -347,7 +347,7 @@ bb.s:                                             ; preds = %bb.q
   store ptr %i.ao, ptr %i.ar, align 8, !tbaa !23
   %i.bg = add nsw i32 %.060, 1
   %exitcond = icmp eq i32 %.060, %i.x
-  br i1 %exitcond, label %.loopexit, label %.lr.ph.split, !llvm.loop !32
+  br i1 %exitcond, label %.loopexit, label %.lr.ph.split, !llvm.loop !33
 
 .loopexit:                                        ; preds = %bb.s, %bb.k
   %i.bh = and i32 %i.s, 255                       ; 2 uses
@@ -423,7 +423,7 @@ bb.ab:                                            ; preds = %bb.aa, %bb.h
 }
 
 ; Function Attrs: nounwind uwtable
-define hidden void @b3FreeElement(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 !func_sanitize !34 {
+define hidden void @b3FreeElement(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 !func_sanitize !35 {
 bb.a:
   %i.a = icmp ne ptr %0, null, !nosanitize !9
   %i.b = ptrtoint ptr %0 to i64, !nosanitize !9   ; 2 uses
@@ -514,7 +514,8 @@ attributes #6 = { nounwind }
 !29 = !{i32 -1056584962, i32 -1195907103}
 !30 = !{i32 -1056584962, i32 -884914999}
 !31 = !{!"branch_weights", i32 127, i32 1}
-!32 = distinct !{!32, !24}
-!33 = !{i32 -1056584962, i32 2066812210}
-!34 = !{i32 -1056584962, i32 732327394}
+!32 = !{!5, !5, i64 0}
+!33 = distinct !{!33, !24}
+!34 = !{i32 -1056584962, i32 2066812210}
+!35 = !{i32 -1056584962, i32 732327394}
 end_hunk_0

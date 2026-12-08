@@ -202,7 +202,7 @@ bb.a:
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !27   ; 2 uses
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !135
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #18
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %2, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %2, i8 0, i64 24, i1 false), !tbaa !136
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #18
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #18
   invoke void @_ZN4cvc58internal10SortToTermC1ERKNS0_8TypeNodeE(ptr noundef nonnull align 8 dereferenceable(8) %4, ptr noundef nonnull align 8 dereferenceable(8) %1)
@@ -605,7 +605,7 @@ _ZSt10_ConstructIN4cvc58internal12NodeTemplateILb1EEEJRKS3_EEvPT_DpOT0_.exit: ; 
   %i.n = getelementptr inbounds nuw i8, ptr %.01215, i64 8 ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %.016, i64 8 ; 2 uses
   %.not = icmp eq ptr %i.n, %1
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !136
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !137
 
 bb.e:                                             ; preds = %bb.d
   %i.p = landingpad { ptr, i32 }
@@ -822,5 +822,6 @@ attributes #22 = { builtin allocsize(0) }
 !133 = !{!132}
 !134 = !{!"p1 _ZTSN4cvc58internal13SkolemManagerE", !9, i64 0}
 !135 = !{!134, !134, i64 0}
-!136 = distinct !{!136, !35}
+!136 = !{!30, !30, i64 0}
+!137 = distinct !{!137, !35}
 end_hunk_1

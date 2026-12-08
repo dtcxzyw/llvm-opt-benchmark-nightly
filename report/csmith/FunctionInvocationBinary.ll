@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.b
   %i.n = ptrtoint ptr %i.l to i64
   %i.o = ptrtoint ptr %i.m to i64
   %i.p = sub i64 %i.n, %i.o                       ; 7 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %3, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %3, i8 0, i64 24, i1 false), !tbaa !58
   %.not.i.i.i.i = icmp eq ptr %i.l, %i.m
   br i1 %.not.i.i.i.i, label %.thread31, label %bb.d
 
@@ -210,8 +210,8 @@ bb.c:                                             ; preds = %bb.b
   %i.q = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.r = getelementptr inbounds i8, ptr null, i64 %i.p ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %3, i8 0, i64 16, i1 false)
-  store ptr %i.r, ptr %i.s, align 8, !tbaa !58
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %3, i8 0, i64 16, i1 false), !tbaa !58
+  store ptr %i.r, ptr %i.s, align 8, !tbaa !59
   br label %_ZNSt6vectorIPK4FactSaIS2_EEC2ERKS4_.exit
 
 bb.d:                                             ; preds = %bb.c
@@ -229,9 +229,9 @@ bb.e:                                             ; preds = %bb.d
   store ptr %i.u, ptr %i.v, align 8, !tbaa !56
   %i.w = getelementptr inbounds nuw i8, ptr %i.u, i64 %i.p ; 4 uses
   %i.x = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 4 uses
-  store ptr %i.w, ptr %i.x, align 8, !tbaa !58
+  store ptr %i.w, ptr %i.x, align 8, !tbaa !59
   %i.y = icmp samesign ugt i64 %i.p, 8
-  br i1 %i.y, label %bb.f, label %bb.g, !prof !59
+  br i1 %i.y, label %bb.f, label %bb.g, !prof !60
 
 bb.f:                                             ; preds = %bb.e
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %i.u, ptr align 8 %i.m, i64 %i.p, i1 false)
@@ -242,8 +242,8 @@ bb.g:                                             ; preds = %bb.e
   br i1 %i.z, label %bb.h, label %_ZNSt6vectorIPK4FactSaIS2_EEC2ERKS4_.exit
 
 bb.h:                                             ; preds = %bb.g
-  %i.aa = load ptr, ptr %i.m, align 8, !tbaa !61
-  store ptr %i.aa, ptr %i.u, align 8, !tbaa !61
+  %i.aa = load ptr, ptr %i.m, align 8, !tbaa !62
+  store ptr %i.aa, ptr %i.u, align 8, !tbaa !62
   br label %_ZNSt6vectorIPK4FactSaIS2_EEC2ERKS4_.exit
 
 _ZNSt6vectorIPK4FactSaIS2_EEC2ERKS4_.exit:        ; preds = %.thread31, %bb.f, %bb.g, %bb.h
@@ -276,7 +276,7 @@ bb.k:                                             ; preds = %bb.j, %_ZNSt6vector
   br i1 %.not.i.i.i, label %_ZNSt6vectorIPK4FactSaIS2_EED2Ev.exit, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  %i.ap = load ptr, ptr %i.ac, align 8, !tbaa !58
+  %i.ap = load ptr, ptr %i.ac, align 8, !tbaa !59
   %i.aq = ptrtoint ptr %i.ap to i64
   %i.ar = ptrtoint ptr %i.ao to i64
   %i.as = sub i64 %i.aq, %i.ar
@@ -293,7 +293,7 @@ bb.m:                                             ; preds = %bb.j
   br i1 %.not.i.i.i22, label %_ZNSt6vectorIPK4FactSaIS2_EED2Ev.exit23, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %i.au = load ptr, ptr %i.ac, align 8, !tbaa !58
+  %i.au = load ptr, ptr %i.ac, align 8, !tbaa !59
   %i.av = ptrtoint ptr %i.au to i64
   %i.aw = ptrtoint ptr %i.at to i64
   %i.ax = sub i64 %i.av, %i.aw
@@ -309,7 +309,7 @@ _ZNSt6vectorIPK4FactSaIS2_EED2Ev.exit23:          ; preds = %bb.m, %bb.n
   br i1 %.not.i.i.i24, label %_ZNSt6vectorIPK4FactSaIS2_EED2Ev.exit25, label %bb.o
 
 bb.o:                                             ; preds = %.critedge
-  %i.ay = load ptr, ptr %i.ac, align 8, !tbaa !58
+  %i.ay = load ptr, ptr %i.ac, align 8, !tbaa !59
   %i.az = ptrtoint ptr %i.ay to i64
   %i.ba = ptrtoint ptr %i.ab to i64
   %i.bb = sub i64 %i.az, %i.ba
@@ -468,7 +468,7 @@ bb.c:                                             ; preds = %_ZNKSt7__cxx1112bas
   %i.q = getelementptr inbounds nuw i8, ptr %i.g, i64 %i.b
   %i.r = icmp ult ptr %i.q, %3
   %i.s = select i1 %i.p, i1 true, i1 %i.r
-  br i1 %i.s, label %bb.d, label %bb.j, !prof !62
+  br i1 %i.s, label %bb.d, label %bb.j, !prof !63
 
 bb.d:                                             ; preds = %bb.c
   %.not35 = icmp eq i64 %i.b, %i.n
@@ -763,9 +763,10 @@ attributes #21 = { cold }
 !55 = !{!"_ZTSNSt12_Vector_baseIPK4FactSaIS2_EE17_Vector_impl_dataE", !54, i64 0, !54, i64 8, !54, i64 16}
 !56 = !{!55, !54, i64 8}
 !57 = !{!55, !54, i64 0}
-!58 = !{!55, !54, i64 16}
-!59 = !{!"branch_weights", !"expected", i32 -2147483648, i32 0}
-!60 = !{!"p1 _ZTS4Fact", !9, i64 0}
-!61 = !{!60, !60, i64 0}
-!62 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!58 = !{!54, !54, i64 0}
+!59 = !{!55, !54, i64 16}
+!60 = !{!"branch_weights", !"expected", i32 -2147483648, i32 0}
+!61 = !{!"p1 _ZTS4Fact", !9, i64 0}
+!62 = !{!61, !61, i64 0}
+!63 = !{!"branch_weights", !"expected", i32 2000, i32 1}
 end_hunk_0

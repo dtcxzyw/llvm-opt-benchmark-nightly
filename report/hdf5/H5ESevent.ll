@@ -109,7 +109,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 40
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.k, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.k, i8 0, i64 16, i1 false), !tbaa !24
   %i.l = load ptr, ptr %0, align 8, !tbaa !21     ; 2 uses
   %.not13 = icmp eq ptr %i.l, null
   br i1 %.not13, label %bb.i, label %bb.e
@@ -218,4 +218,5 @@ attributes #3 = { nounwind }
 !21 = !{!20, !16, i64 0}
 !22 = !{!20, !18, i64 24}
 !23 = !{!20, !18, i64 32}
+!24 = !{!18, !18, i64 0}
 end_hunk_0

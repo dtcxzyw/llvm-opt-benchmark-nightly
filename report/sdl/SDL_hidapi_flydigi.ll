@@ -202,7 +202,7 @@ bb.o:                                             ; preds = %bb.n
 switch.lookup:                                    ; preds = %bb.o
   %i.de = zext nneg i8 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.HIDAPI_DriverFlydigi_UpdateDevice.4, i64 %i.de
-  %switch.load = load i8, ptr %switch.gep, align 1
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !10, !noundef !4
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.o, %switch.lookup
@@ -605,7 +605,7 @@ bb.bj:                                            ; preds = %bb.bi
 switch.lookup214:                                 ; preds = %bb.bj
   %i.kn = zext nneg i8 %switch.tableidx213 to i64
   %switch.gep215 = getelementptr inbounds nuw i8, ptr @switch.table.HIDAPI_DriverFlydigi_UpdateDevice.4, i64 %i.kn
-  %switch.load216 = load i8, ptr %switch.gep215, align 1
+  %switch.load216 = load i8, ptr %switch.gep215, align 1, !range !10, !noundef !4
   br label %bb.bk
 
 bb.bk:                                            ; preds = %bb.bj, %switch.lookup214
@@ -1008,4 +1008,5 @@ attributes #8 = { nounwind allocsize(0,1) }
 !7 = distinct !{!7, !5}
 !8 = distinct !{!8, !5}
 !9 = distinct !{!9, !5}
+!10 = !{i8 0, i8 13}
 end_hunk_2

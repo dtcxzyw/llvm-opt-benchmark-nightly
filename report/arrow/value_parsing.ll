@@ -205,7 +205,7 @@ bb.bf:                                            ; preds = %bb.be
 
 switch.lookup:                                    ; preds = %bb.bf
   %switch.gep = getelementptr inbounds nuw [4 x i8], ptr @switch.table._ZNK5arrow8internal12_GLOBAL__N_113ISO8601ParserclEPKcmNS_8TimeUnit4typeEPlPb, i64 %switch.tableidx
-  %switch.load = load i32, ptr %switch.gep, align 4
+  %switch.load = load i32, ptr %switch.gep, align 4, !range !234, !noundef !93
   %i.ja = load i32, ptr %i.a, align 4, !tbaa !25
   %i.jb = mul i32 %i.ja, %switch.load
   store i32 %i.jb, ptr %i.b, align 4, !tbaa !25
@@ -272,13 +272,13 @@ _ZN5arrow8internalL21ParseTimestampISO8601EPKcmNS_8TimeUnit4typeEPlPb.exit: ; pr
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define internal noundef nonnull ptr @_ZNK5arrow8internal12_GLOBAL__N_113ISO8601Parser4kindEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #4 align 2 !guid !234 {
+define internal noundef nonnull ptr @_ZNK5arrow8internal12_GLOBAL__N_113ISO8601Parser4kindEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #4 align 2 !guid !235 {
 bb.a:
   ret ptr @.str.7
 }
 
 ; Function Attrs: inlinehint mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable
-define internal fastcc noundef zeroext i1 @_ZN5arrow8internal6detailL10ParseHH_MMINSt6chrono8durationIlSt5ratioILl1ELl1EEEEEEbPKcPT_(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef nonnull writeonly captures(none) %1) unnamed_addr #17 !guid !235 {
+define internal fastcc noundef zeroext i1 @_ZN5arrow8internal6detailL10ParseHH_MMINSt6chrono8durationIlSt5ratioILl1ELl1EEEEEEbPKcPT_(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef nonnull writeonly captures(none) %1) unnamed_addr #17 !guid !236 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 2
   %i.b = load i8, ptr %i.a, align 1, !tbaa !78
@@ -340,7 +340,7 @@ _ZN5arrow8internal13ParseUnsignedEPKcmPh.exit.thread: ; preds = %bb.d, %_ZN5arro
 declare { i64, i1 } @llvm.sadd.with.overflow.i64(i64, i64) #8
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define linkonce_odr noundef zeroext i1 @_ZN5arrow8internal13ParseUnsignedEPKcmPj(ptr noundef %0, i64 noundef %1, ptr noundef %2) local_unnamed_addr #7 comdat !guid !236 {
+define linkonce_odr noundef zeroext i1 @_ZN5arrow8internal13ParseUnsignedEPKcmPj(ptr noundef %0, i64 noundef %1, ptr noundef %2) local_unnamed_addr #7 comdat !guid !237 {
 bb.a:
   %.not = icmp eq i64 %1, 0
   br i1 %.not, label %bb.v, label %bb.b
@@ -485,8 +485,8 @@ bb.u:                                             ; preds = %bb.t
   %or.cond.not = and i1 %.not146, %i.bq           ; 2 uses
   %i.br = icmp uge i32 %i.bp, %i.bn
   %. = tail call i32 @llvm.umax.i32(i32 %i.bp, i32 %i.bn)
-  %.9104 = select i1 %or.cond.not, i32 %., i32 %i.bn, !prof !237
-  %cond9 = select i1 %or.cond.not, i1 %i.br, i1 false, !prof !237
+  %.9104 = select i1 %or.cond.not, i32 %., i32 %i.bn, !prof !238
+  %cond9 = select i1 %or.cond.not, i1 %i.br, i1 false, !prof !238
   br i1 %cond9, label %bb.v, label %bb.w
 
 bb.v:                                             ; preds = %bb.u, %bb.s, %bb.q, %bb.o, %bb.m, %bb.k, %bb.i, %bb.g, %bb.e, %bb.c, %bb.a
@@ -786,8 +786,9 @@ attributes #23 = { noreturn }
 !231 = !{!"branch_weights", i32 4001, i32 4000000}
 !232 = !{!"branch_weights", i32 7818360, i32 -388717296}
 !233 = !{!"branch_weights", !"expected", i32 -2147483648, i32 0}
-!234 = !{i64 -1720911411553013405}
-!235 = !{i64 2315245221260366444}
-!236 = !{i64 -2734626600108012562}
-!237 = !{!"branch_weights", i32 4000000, i32 4001}
+!234 = !{i32 10, i32 100000001}
+!235 = !{i64 -1720911411553013405}
+!236 = !{i64 2315245221260366444}
+!237 = !{i64 -2734626600108012562}
+!238 = !{!"branch_weights", i32 4000000, i32 4001}
 end_hunk_0

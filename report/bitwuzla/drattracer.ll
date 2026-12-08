@@ -79,7 +79,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i8 %i.a, ptr %i.d, align 8, !tbaa !23
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i8 0, i64 16, i1 false), !tbaa !47
   ret void
 }
 
@@ -90,7 +90,7 @@ bb.a:
   store ptr %1, ptr %i.a, align 8, !tbaa !21
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !22
-  store ptr %1, ptr %i.c, align 8, !tbaa !47
+  store ptr %1, ptr %i.c, align 8, !tbaa !48
   ret void
 }
 
@@ -493,7 +493,7 @@ bb.o:                                             ; preds = %putc_unlocked.exit.
   store i8 %i.dn, ptr %i.do, align 1, !tbaa !38
   %i.dp = udiv i32 %.032, 10
   %.not14 = icmp samesign ult i32 %.032, 10
-  br i1 %.not14, label %._crit_edge, label %.lr.ph, !llvm.loop !48
+  br i1 %.not14, label %._crit_edge, label %.lr.ph, !llvm.loop !49
 
 ._crit_edge:                                      ; preds = %.lr.ph
   %i.dq = icmp slt i32 %1, 0
@@ -568,7 +568,7 @@ bb.r:                                             ; preds = %putc_unlocked.exit.
   %i.er = getelementptr inbounds nuw i8, ptr %.0610.i22, i64 1 ; 2 uses
   %i.es = load i8, ptr %i.er, align 1, !tbaa !38  ; 2 uses
   %.not.i26 = icmp eq i8 %i.es, 0
-  br i1 %.not.i26, label %_ZN7CaDiCaL4File3putEc.exit21, label %bb.q, !llvm.loop !49
+  br i1 %.not.i26, label %_ZN7CaDiCaL4File3putEc.exit21, label %bb.q, !llvm.loop !50
 
 _ZN7CaDiCaL4File3putEc.exit21:                    ; preds = %bb.r, %putc_unlocked.exit.i.i24, %._crit_edge.thread, %putc_unlocked.exit.i18
   %.012 = phi i1 [ false, %putc_unlocked.exit.i18 ], [ true, %._crit_edge.thread ], [ true, %bb.r ], [ false, %putc_unlocked.exit.i.i24 ]
@@ -971,7 +971,8 @@ attributes #13 = { builtin nounwind }
 !44 = !{!20, !19, i64 32}
 !45 = !{!20, !19, i64 40}
 !46 = !{!26, !25, i64 32}
-!47 = !{!26, !16, i64 0}
-!48 = distinct !{!48, !43}
+!47 = !{!19, !19, i64 0}
+!48 = !{!26, !16, i64 0}
 !49 = distinct !{!49, !43}
+!50 = distinct !{!50, !43}
 end_hunk_2

@@ -204,7 +204,7 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [4 x i8], ptr @switch.table.get_size_by_coltype, i64 %i.b
-  %switch.load = load i32, ptr %switch.gep, align 4
+  %switch.load = load i32, ptr %switch.gep, align 4, !range !53, !noundef !8
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %switch.lookup
@@ -438,4 +438,5 @@ attributes #15 = { nounwind willreturn memory(read) }
 !50 = distinct !{!50, !9}
 !51 = distinct !{!51, !9}
 !52 = distinct !{!52, !9}
+!53 = !{i32 -1, i32 17}
 end_hunk_0

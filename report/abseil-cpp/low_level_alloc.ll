@@ -204,7 +204,7 @@ _ZNK4absl12lts_2026052613base_internal8SpinLock10AssertHeldEv.exit: ; preds = %b
   %i.l = add i64 %i.k, %i.d                       ; 4 uses
   store i64 %i.l, ptr %0, align 8, !tbaa !48
   %i.m = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.m, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.m, i8 0, i64 16, i1 false), !tbaa !62
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #14
   %i.n = getelementptr inbounds nuw i8, ptr %i.h, i64 8 ; 8 uses
   %i.o = getelementptr inbounds nuw i8, ptr %i.h, i64 40 ; 5 uses
@@ -607,7 +607,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #14
   store i32 %1, ptr %3, align 4, !tbaa !57
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 4 ; 3 uses
-  store i8 0, ptr %i.a, align 4, !tbaa !63
+  store i8 0, ptr %i.a, align 4, !tbaa !64
   %i.b = icmp eq i32 %1, 0
   br i1 %i.b, label %bb.b, label %_ZN4absl12lts_2026052613base_internal16SchedulingHelperC2ENS1_14SchedulingModeE.exit
 
@@ -625,7 +625,7 @@ bb.c:                                             ; preds = %bb.b
 
 _ZN4absl12lts_2026052613base_internal15SchedulingGuard19DisableReschedulingEv.exit.i: ; preds = %bb.c, %bb.b
   %i.g = zext i1 %.not.i.i to i8
-  store i8 %i.g, ptr %i.a, align 4, !tbaa !63
+  store i8 %i.g, ptr %i.a, align 4, !tbaa !64
   br label %_ZN4absl12lts_2026052613base_internal16SchedulingHelperC2ENS1_14SchedulingModeE.exit
 
 _ZN4absl12lts_2026052613base_internal16SchedulingHelperC2ENS1_14SchedulingModeE.exit: ; preds = %_ZN4absl12lts_2026052613base_internal15SchedulingGuard19DisableReschedulingEv.exit.i, %bb.a
@@ -643,7 +643,7 @@ bb.d:                                             ; preds = %_ZNSt13__atomic_bas
 
 _ZNSt13__atomic_baseIjE23compare_exchange_strongERjjSt12memory_order.exit.thread: ; preds = %_ZN4absl12lts_2026052613base_internal16SchedulingHelperC2ENS1_14SchedulingModeE.exit, %bb.d
   invoke void %2()
-          to label %_ZSt6invokeIRFvvEJEENSt13invoke_resultIT_JDpT0_EE4typeEOS3_DpOS4_.exit unwind label %bb.f, !inline_history !62
+          to label %_ZSt6invokeIRFvvEJEENSt13invoke_resultIT_JDpT0_EE4typeEOS3_DpOS4_.exit unwind label %bb.f, !inline_history !63
 
 _ZSt6invokeIRFvvEJEENSt13invoke_resultIT_JDpT0_EE4typeEOS3_DpOS4_.exit: ; preds = %_ZNSt13__atomic_baseIjE23compare_exchange_strongERjjSt12memory_order.exit.thread
   %i.l = atomicrmw xchg ptr %0, i32 221 release, align 4
@@ -823,6 +823,7 @@ attributes #17 = { noreturn nounwind }
 !59 = !{!"branch_weights", !"expected", i32 2144510955, i32 2972693}
 !60 = distinct !{!60, !51}
 !61 = !{!"branch_weights", !"expected", i32 2145337237, i32 2146411}
-!62 = distinct !{null, null, null}
-!63 = !{!56, !39, i64 4}
+!62 = !{!13, !13, i64 0}
+!63 = distinct !{null, null, null}
+!64 = !{!56, !39, i64 4}
 end_hunk_1

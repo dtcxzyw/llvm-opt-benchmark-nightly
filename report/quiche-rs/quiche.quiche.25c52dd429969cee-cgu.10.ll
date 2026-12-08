@@ -204,16 +204,16 @@ define internal noundef zeroext i1 @_RNvXsx_NtCs3f36owOmepS_6quiche6packetNtB5_4
 switch.lookup:
     #dbg_value(ptr %0, !15751, !DIExpression(), !15754)
     #dbg_value(ptr %1, !15752, !DIExpression(), !15754)
-  %i.a = load i8, ptr %0, align 1, !dbg !15755, !range !3830, !noundef !1030 ; 2 uses
-  %i.b = zext nneg i8 %i.a to i64, !dbg !15755
-  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsx_NtCs3f36owOmepS_6quiche6packetNtB5_4TypeNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt, i64 %i.b, !dbg !15755
-  %switch.load = load i8, ptr %switch.gep, align 1, !dbg !15755
-  %switch.ext = zext i8 %switch.load to i64, !dbg !15755
-  %i.c = zext nneg i8 %i.a to i64, !dbg !15755
-  %switch.gep4 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsx_NtCs3f36owOmepS_6quiche6packetNtB5_4TypeNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.25, i64 %i.c, !dbg !15755
-  %switch.load5 = load ptr, ptr %switch.gep4, align 8, !dbg !15755
-  %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCskKLDkoKarTP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load5, i64 noundef %switch.ext), !dbg !15755
-  ret i1 %i.d, !dbg !15756
+  %i.a = load i8, ptr %0, align 1, !dbg !15756, !range !3830, !noundef !1030 ; 2 uses
+  %i.b = zext nneg i8 %i.a to i64, !dbg !15756
+  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsx_NtCs3f36owOmepS_6quiche6packetNtB5_4TypeNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt, i64 %i.b, !dbg !15756
+  %switch.load = load i8, ptr %switch.gep, align 1, !dbg !15756, !range !15755, !noundef !1030
+  %switch.ext = zext nneg i8 %switch.load to i64, !dbg !15756
+  %i.c = zext nneg i8 %i.a to i64, !dbg !15756
+  %switch.gep4 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsx_NtCs3f36owOmepS_6quiche6packetNtB5_4TypeNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.25, i64 %i.c, !dbg !15756
+  %switch.load5 = load ptr, ptr %switch.gep4, align 8, !dbg !15756
+  %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCskKLDkoKarTP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load5, i64 noundef %switch.ext), !dbg !15756
+  ret i1 %i.d, !dbg !15757
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
@@ -616,6 +616,7 @@ begin_hunk_1_@llvm.umax.i64
 !15752 = !DILocalVariable(name: "f", arg: 2, scope: !15747, file: !1031, line: 120, type: !3306)
 !15753 = !{!15751, !15752}
 !15754 = !DILocation(line: 0, scope: !15747)
-!15755 = !DILocation(line: 120, column: 23, scope: !15747)
-!15756 = !DILocation(line: 120, column: 28, scope: !15747)
+!15755 = !{i8 5, i8 19}
+!15756 = !DILocation(line: 120, column: 23, scope: !15747)
+!15757 = !DILocation(line: 120, column: 28, scope: !15747)
 end_hunk_1

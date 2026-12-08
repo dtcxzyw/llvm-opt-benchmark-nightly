@@ -120,8 +120,8 @@ switch.lookup:
   %i.a = load i8, ptr %0, align 1, !range !21, !noundef !6 ; 2 uses
   %i.b = zext nneg i8 %i.a to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs2_NtNtCs5XgW7KoffLW_12opendal_core3raw9operationNtB5_9OperationNtNtCsgxBkk5gSRhY_4core3fmt5Debug3fmt, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !22, !noundef !6
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
   %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs2_NtNtCs5XgW7KoffLW_12opendal_core3raw9operationNtB5_9OperationNtNtCsgxBkk5gSRhY_4core3fmt5Debug3fmt.4, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
@@ -130,7 +130,7 @@ switch.lookup:
 }
 
 ; Function Attrs: nonlazybind uwtable
-define void @_RNvXs6_Cs6YhYfygpSIm_19opendal_layer_retryNtB5_23DefaultRetryInterceptorNtB5_16RetryInterceptor9intercept(ptr noalias nofree noundef nonnull readonly captures(none) %0, ptr noalias nofree noundef readonly align 8 captures(address) dead_on_return dereferenceable(32) %1) unnamed_addr #0 personality ptr @rust_eh_personality !guid !26 {
+define void @_RNvXs6_Cs6YhYfygpSIm_19opendal_layer_retryNtB5_23DefaultRetryInterceptorNtB5_16RetryInterceptor9intercept(ptr noalias nofree noundef nonnull readonly captures(none) %0, ptr noalias nofree noundef readonly align 8 captures(address) dead_on_return dereferenceable(32) %1) unnamed_addr #0 personality ptr @rust_eh_personality !guid !27 {
 bb.a:
   %i.a = alloca [0 x i8], align 1
   %i.b = alloca [96 x i8], align 8                ; 16 uses
@@ -149,7 +149,7 @@ bb.b:                                             ; preds = %bb.a
   %i.j = load i64, ptr %1, align 8, !noundef !6
   %i.k = uitofp i64 %i.j to double
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.m = load i32, ptr %i.l, align 8, !range !27, !noundef !6
+  %i.m = load i32, ptr %i.l, align 8, !range !28, !noundef !6
   %i.n = uitofp nneg i32 %i.m to double
   %i.o = fdiv double %i.n, 1.000000e+09
   %i.p = fadd double %i.o, %i.k
@@ -171,34 +171,34 @@ bb.b:                                             ; preds = %bb.a
   store ptr %i.q, ptr %i.t, align 8
   %.sroa.414.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 56
   store ptr @_RNvXs1g_NtCsgxBkk5gSRhY_4core3fmtRNtNtNtCs5XgW7KoffLW_12opendal_core5types5error5ErrorNtB6_5Debug3fmtCs6YhYfygpSIm_19opendal_layer_retry, ptr %.sroa.414.0..sroa_idx, align 8
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !28
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !29
   %i.u = getelementptr inbounds nuw i8, ptr %i.b, i64 48
-  store i64 2, ptr %i.u, align 8, !noalias !28
+  store i64 2, ptr %i.u, align 8, !noalias !29
   %.sroa.422.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 56
-  store ptr @14, ptr %.sroa.422.0..sroa_idx.i.i, align 8, !noalias !28
+  store ptr @14, ptr %.sroa.422.0..sroa_idx.i.i, align 8, !noalias !29
   %.sroa.523.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 64
-  store i64 22, ptr %.sroa.523.0..sroa_idx.i.i, align 8, !noalias !28
+  store i64 22, ptr %.sroa.523.0..sroa_idx.i.i, align 8, !noalias !29
   %i.v = getelementptr inbounds nuw i8, ptr %i.b, i64 80
-  store ptr @12, ptr %i.v, align 8, !noalias !28
+  store ptr @12, ptr %i.v, align 8, !noalias !29
   %i.w = getelementptr inbounds nuw i8, ptr %i.b, i64 88
-  store ptr %i.c, ptr %i.w, align 8, !noalias !28
-  store i64 0, ptr %i.b, align 8, !noalias !28
+  store ptr %i.c, ptr %i.w, align 8, !noalias !29
+  store i64 0, ptr %i.b, align 8, !noalias !29
   %.sroa.428.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store ptr @15, ptr %.sroa.428.0..sroa_idx.i.i, align 8, !noalias !28
+  store ptr @15, ptr %.sroa.428.0..sroa_idx.i.i, align 8, !noalias !29
   %.sroa.529.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  store i64 19, ptr %.sroa.529.0..sroa_idx.i.i, align 8, !noalias !28
+  store i64 19, ptr %.sroa.529.0..sroa_idx.i.i, align 8, !noalias !29
   %i.x = getelementptr inbounds nuw i8, ptr %i.b, i64 24
-  store i64 0, ptr %i.x, align 8, !noalias !28
+  store i64 0, ptr %i.x, align 8, !noalias !29
   %.sroa.434.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 32
-  store ptr @13, ptr %.sroa.434.0..sroa_idx.i.i, align 8, !noalias !28
+  store ptr @13, ptr %.sroa.434.0..sroa_idx.i.i, align 8, !noalias !29
   %.sroa.535.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 40
-  store i64 23, ptr %.sroa.535.0..sroa_idx.i.i, align 8, !noalias !28
+  store i64 23, ptr %.sroa.535.0..sroa_idx.i.i, align 8, !noalias !29
   %i.y = getelementptr inbounds nuw i8, ptr %i.b, i64 72
-  store i32 1, ptr %i.y, align 8, !noalias !28
+  store i32 1, ptr %i.y, align 8, !noalias !29
   %i.z = getelementptr inbounds nuw i8, ptr %i.b, i64 76
-  store i32 272, ptr %i.z, align 4, !noalias !28
-  call void @_RNvXs0_NtCsbBx43SIjCL2_3log13___private_apiNtB5_12GlobalLoggerNtB7_3Log3log(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.a, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(96) %i.b), !noalias !28
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !28
+  store i32 272, ptr %i.z, align 4, !noalias !29
+  call void @_RNvXs0_NtCsbBx43SIjCL2_3log13___private_apiNtB5_12GlobalLoggerNtB7_3Log3log(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.a, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(96) %i.b), !noalias !29
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !29
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   br label %bb.c
@@ -282,11 +282,12 @@ attributes #9 = { noreturn }
 !19 = !{i64 8}
 !20 = !{i64 5097287982948175509}
 !21 = !{i8 0, i8 12}
-!22 = distinct !{!22, i1 true, !"_RINvNtCsbBx43SIjCL2_3log13___private_api3loguNtB2_12GlobalLoggerECs6YhYfygpSIm_19opendal_layer_retry"}
-!23 = distinct !{!23, !22, !"_RINvNtCsbBx43SIjCL2_3log13___private_api3loguNtB2_12GlobalLoggerECs6YhYfygpSIm_19opendal_layer_retry: argument 0"}
-!24 = distinct !{!24, i1 true, !"_RINvNtCsbBx43SIjCL2_3log13___private_api8log_implNtB2_12GlobalLoggerECs6YhYfygpSIm_19opendal_layer_retry"}
-!25 = distinct !{!25, !24, !"_RINvNtCsbBx43SIjCL2_3log13___private_api8log_implNtB2_12GlobalLoggerECs6YhYfygpSIm_19opendal_layer_retry: argument 0"}
-!26 = !{i64 1615932340262746445}
-!27 = !{i32 0, i32 1000000000}
-!28 = !{!25, !23}
+!22 = !{i8 4, i8 10}
+!23 = distinct !{!23, i1 true, !"_RINvNtCsbBx43SIjCL2_3log13___private_api3loguNtB2_12GlobalLoggerECs6YhYfygpSIm_19opendal_layer_retry"}
+!24 = distinct !{!24, !23, !"_RINvNtCsbBx43SIjCL2_3log13___private_api3loguNtB2_12GlobalLoggerECs6YhYfygpSIm_19opendal_layer_retry: argument 0"}
+!25 = distinct !{!25, i1 true, !"_RINvNtCsbBx43SIjCL2_3log13___private_api8log_implNtB2_12GlobalLoggerECs6YhYfygpSIm_19opendal_layer_retry"}
+!26 = distinct !{!26, !25, !"_RINvNtCsbBx43SIjCL2_3log13___private_api8log_implNtB2_12GlobalLoggerECs6YhYfygpSIm_19opendal_layer_retry: argument 0"}
+!27 = !{i64 1615932340262746445}
+!28 = !{i32 0, i32 1000000000}
+!29 = !{!26, !24}
 end_hunk_0

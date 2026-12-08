@@ -204,20 +204,20 @@ _ZN12_GLOBAL__N_112FeistelRoundEPN4absl12lts_202605267uint128EPKS2_.exit: ; pred
   %.sroa.098.0.copyload = load <2 x i64>, ptr %i.j, align 16, !tbaa !10 ; 2 uses
   %.sroa.094.0.copyload = load <2 x i64>, ptr %i.l, align 16, !tbaa !10 ; 2 uses
   %.sroa.092.0.copyload = load <2 x i64>, ptr %i.n, align 16, !tbaa !10
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %1, ptr noundef nonnull align 16 dereferenceable(16) %i.a, i64 16, i1 false)
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.l, ptr noundef nonnull align 16 dereferenceable(16) %i.b, i64 16, i1 false)
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.b, ptr noundef nonnull align 16 dereferenceable(16) %i.c, i64 16, i1 false)
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.g, ptr noundef nonnull align 16 dereferenceable(16) %i.d, i64 16, i1 false)
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.d, ptr noundef nonnull align 16 dereferenceable(16) %i.e, i64 16, i1 false)
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.n, ptr noundef nonnull align 16 dereferenceable(16) %i.f, i64 16, i1 false)
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %1, ptr noundef nonnull align 16 dereferenceable(16) %i.a, i64 16, i1 false), !tbaa.struct !15
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.l, ptr noundef nonnull align 16 dereferenceable(16) %i.b, i64 16, i1 false), !tbaa.struct !15
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.b, ptr noundef nonnull align 16 dereferenceable(16) %i.c, i64 16, i1 false), !tbaa.struct !15
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.g, ptr noundef nonnull align 16 dereferenceable(16) %i.d, i64 16, i1 false), !tbaa.struct !15
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.d, ptr noundef nonnull align 16 dereferenceable(16) %i.e, i64 16, i1 false), !tbaa.struct !15
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.n, ptr noundef nonnull align 16 dereferenceable(16) %i.f, i64 16, i1 false), !tbaa.struct !15
   store <2 x i64> %.sroa.0104.0.copyload, ptr %i.h, align 16, !tbaa !10
   store <2 x i64> %.sroa.0104.0.copyload106, ptr %i.a, align 16, !tbaa !10
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.f, ptr noundef nonnull align 16 dereferenceable(16) %i.i, i64 16, i1 false)
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.f, ptr noundef nonnull align 16 dereferenceable(16) %i.i, i64 16, i1 false), !tbaa.struct !15
   store <2 x i64> %.sroa.0100.0.copyload, ptr %i.j, align 16, !tbaa !10
   store <2 x i64> %.sroa.098.0.copyload, ptr %i.k, align 16, !tbaa !10
   store <2 x i64> %.sroa.098.0.copyload108, ptr %i.e, align 16, !tbaa !10
   store <2 x i64> %.sroa.094.0.copyload, ptr %i.o, align 16, !tbaa !10
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.c, ptr noundef nonnull align 16 dereferenceable(16) %i.m, i64 16, i1 false)
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.c, ptr noundef nonnull align 16 dereferenceable(16) %i.m, i64 16, i1 false), !tbaa.struct !15
   store <2 x i64> %.sroa.092.0.copyload, ptr %i.m, align 16, !tbaa !10
   store <2 x i64> %.sroa.094.0.copyload110, ptr %i.i, align 16, !tbaa !10
   %i.mh = add nuw nsw i64 %.0.i90, 1              ; 2 uses
@@ -271,4 +271,5 @@ attributes #3 = { nocallback nofree nosync nounwind willreturn memory(argmem: re
 !12 = distinct !{!12, !14}
 !13 = !{!6, !6, i64 0}
 !14 = !{!"llvm.loop.mustprogress"}
+!15 = !{i64 0, i64 8, !10, i64 8, i64 8, !10}
 end_hunk_0

@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   store ptr @_ZN4absl7debian318container_internal11kEmptyGroupE, ptr %i.g, align 8, !tbaa !44
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.h, i8 0, i64 32, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.h, i8 0, i64 32, i1 false), !tbaa !28
   store ptr %i.g, ptr %i.f, align 8, !tbaa !47
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
   %i.j = invoke noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #24
@@ -211,7 +211,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   store ptr @_ZN4absl7debian318container_internal11kEmptyGroupE, ptr %i.j, align 8, !tbaa !52
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.k, i8 0, i64 32, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.k, i8 0, i64 32, i1 false), !tbaa !28
   store ptr %i.j, ptr %i.i, align 8, !tbaa !55
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #21
   invoke void @_ZN4i18n12phonenumbers23PhoneMetadataCollectionC2EPN6google8protobuf5ArenaEb(ptr noundef nonnull align 8 dereferenceable(48) %2, ptr noundef null, i1 noundef zeroext false)
@@ -614,8 +614,8 @@ bb.d:                                             ; preds = %bb.b
 switch.lookup:                                    ; preds = %bb.d
   %i.m = zext nneg i32 %3 to i64
   %switch.gep = getelementptr inbounds nuw [2 x i8], ptr @switch.table._ZNK4i18n12phonenumbers15ShortNumberInfo28GetExampleShortNumberForCostERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS1_15ShortNumberCostE, i64 %i.m
-  %switch.load = load i16, ptr %switch.gep, align 2
-  %switch.ext = zext i16 %switch.load to i64
+  %switch.load = load i16, ptr %switch.gep, align 2, !range !166, !noundef !78
+  %switch.ext = zext nneg i16 %switch.load to i64
   %i.n = getelementptr inbounds nuw i8, ptr %i.f, i64 %switch.ext
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !28   ; 2 uses
   %.not.i.i17 = icmp eq ptr %i.o, null
@@ -902,7 +902,7 @@ _ZN4absl7debian318container_internal18hash_policy_traitsINS1_17FlatHashSetPolicy
 bb.b:                                             ; preds = %._crit_edge.i.us
   %i.as = add i64 %.sroa.12.0.i.us, 16            ; 2 uses
   %i.at = add i64 %i.as, %.sroa.6.0.i.us
-  br label %.split.us, !llvm.loop !166
+  br label %.split.us, !llvm.loop !167
 
 .split:                                           ; preds = %bb.a, %bb.c
   %.pn.i = phi i64 [ %i.bp, %bb.c ], [ %i.r, %bb.a ]
@@ -958,7 +958,7 @@ _ZN4absl7debian318container_internal18hash_policy_traitsINS1_17FlatHashSetPolicy
 bb.c:                                             ; preds = %._crit_edge.i
   %i.bo = add i64 %.sroa.12.0.i, 16               ; 2 uses
   %i.bp = add i64 %i.bo, %.sroa.6.0.i
-  br label %.split, !llvm.loop !166
+  br label %.split, !llvm.loop !167
 
 _ZN4absl7debian318container_internal12raw_hash_setINS1_17FlatHashSetPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEENS1_10StringHashENS1_8StringEqESaIS9_EE4findIS9_EENSE_8iteratorERKT_m.exit: ; preds = %._crit_edge.i, %._crit_edge.i.us, %.thread31.i
   %.sroa.0.4.ph.i = phi ptr [ %i.bj, %.thread31.i ], [ null, %._crit_edge.i.us ], [ null, %._crit_edge.i ]
@@ -1361,7 +1361,7 @@ _ZN4absl7debian318container_internal19find_first_non_fullIvEENS1_8FindInfoEPKNS1
 bb.c:                                             ; preds = %.lr.ph, %_ZN4absl7debian318container_internal19find_first_non_fullIvEENS1_8FindInfoEPKNS1_6ctrl_tEmm.exit
   %i.bp = add nuw i64 %.02129, 1                  ; 2 uses
   %.not = icmp eq i64 %i.bp, %i.e
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !167
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !168
 
 ._crit_edge:                                      ; preds = %bb.c
   %i.bq = add i64 %i.e, 23
@@ -1532,7 +1532,7 @@ bb.h:                                             ; preds = %bb.d, %bb.g, %bb.f,
   %.3 = phi i64 [ %.042, %bb.b ], [ %.042, %bb.f ], [ %i.cn, %bb.g ], [ %.042, %bb.d ]
   %i.cp = add i64 %.3, 1                          ; 2 uses
   %.not = icmp eq i64 %i.cp, %i.co
-  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !168
+  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !169
 }
 
 ; Function Attrs: noreturn
@@ -1617,7 +1617,7 @@ _ZN4i18n12phonenumbers13PhoneMetadataC2Ev.exit:   ; preds = %bb.a
 
 bb.b:                                             ; preds = %_ZN4i18n12phonenumbers13PhoneMetadataC2Ev.exit
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.c = load i64, ptr %i.b, align 8, !tbaa !170  ; 4 uses
+  %i.c = load i64, ptr %i.b, align 8, !tbaa !171  ; 4 uses
   %i.d = and i64 %i.c, 2
   %.not.i.i = icmp eq i64 %i.d, 0
   br i1 %.not.i.i, label %bb.c, label %_ZNK6google8protobuf11MessageLite14GetOwningArenaEv.exit.i
@@ -1629,7 +1629,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   %i.f = and i64 %i.c, -4
   %i.g = inttoptr i64 %i.f to ptr
-  %i.h = load ptr, ptr %i.g, align 8, !tbaa !172
+  %i.h = load ptr, ptr %i.g, align 8, !tbaa !173
   br label %_ZNK6google8protobuf11MessageLite14GetOwningArenaEv.exit.i
 
 bb.e:                                             ; preds = %bb.c
@@ -1639,7 +1639,7 @@ bb.e:                                             ; preds = %bb.c
 _ZNK6google8protobuf11MessageLite14GetOwningArenaEv.exit.i: ; preds = %bb.e, %bb.d, %bb.b
   %i.j = phi ptr [ null, %bb.b ], [ %i.h, %bb.d ], [ %i.i, %bb.e ]
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.l = load i64, ptr %i.k, align 8, !tbaa !170  ; 4 uses
+  %i.l = load i64, ptr %i.k, align 8, !tbaa !171  ; 4 uses
   %i.m = and i64 %i.l, 2
   %.not.i7.i = icmp eq i64 %i.m, 0
   br i1 %.not.i7.i, label %bb.f, label %_ZNK6google8protobuf11MessageLite14GetOwningArenaEv.exit8.i
@@ -1651,7 +1651,7 @@ bb.f:                                             ; preds = %_ZNK6google8protobu
 bb.g:                                             ; preds = %bb.f
   %i.o = and i64 %i.l, -4
   %i.p = inttoptr i64 %i.o to ptr
-  %i.q = load ptr, ptr %i.p, align 8, !tbaa !172
+  %i.q = load ptr, ptr %i.p, align 8, !tbaa !173
   br label %_ZNK6google8protobuf11MessageLite14GetOwningArenaEv.exit8.i
 
 bb.h:                                             ; preds = %bb.f
@@ -2054,7 +2054,7 @@ _ZN4absl7debian318container_internal18hash_policy_traitsINS1_17FlatHashSetPolicy
 bb.d:                                             ; preds = %.lr.ph, %_ZN4absl7debian318container_internal18hash_policy_traitsINS1_17FlatHashSetPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEvE8transferISaIS9_EEEvPT_PS9_SG_.exit
   %i.bz = add nuw i64 %.02129, 1                  ; 2 uses
   %.not = icmp eq i64 %i.bz, %i.e
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !173
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !174
 
 ._crit_edge:                                      ; preds = %bb.d
   %i.ca = add i64 %i.e, 23
@@ -2337,7 +2337,7 @@ bb.l:                                             ; preds = %bb.d, %_ZN4absl7deb
   %.3 = phi i64 [ %.048, %bb.b ], [ %.048, %_ZN4absl7debian318container_internal18hash_policy_traitsINS1_17FlatHashSetPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEvE8transferISaIS9_EEEvPT_PS9_SG_.exit ], [ %i.ef, %_ZN4absl7debian318container_internal18hash_policy_traitsINS1_17FlatHashSetPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEvE8transferISaIS9_EEEvPT_PS9_SG_.exit35 ], [ %.048, %bb.d ]
   %i.eh = add i64 %.3, 1                          ; 2 uses
   %.not = icmp eq i64 %i.eh, %i.eg
-  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !174
+  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !175
 }
 
 ; Function Attrs: cold noreturn nounwind memory(inaccessiblemem: write)
@@ -2549,13 +2549,14 @@ attributes #25 = { noreturn }
 !163 = distinct !{!163, !64}
 !164 = distinct !{!164, !64}
 !165 = distinct !{!165, !64}
-!166 = distinct !{!166, !64}
+!166 = !{i16 192, i16 281}
 !167 = distinct !{!167, !64}
 !168 = distinct !{!168, !64}
-!169 = !{!"_ZTSN6google8protobuf8internal16InternalMetadataE", !29, i64 0}
-!170 = !{!169, !29, i64 0}
-!171 = !{!"_ZTSN6google8protobuf8internal16InternalMetadata13ContainerBaseE", !56, i64 0}
-!172 = !{!171, !56, i64 0}
-!173 = distinct !{!173, !64}
+!169 = distinct !{!169, !64}
+!170 = !{!"_ZTSN6google8protobuf8internal16InternalMetadataE", !29, i64 0}
+!171 = !{!170, !29, i64 0}
+!172 = !{!"_ZTSN6google8protobuf8internal16InternalMetadata13ContainerBaseE", !56, i64 0}
+!173 = !{!172, !56, i64 0}
 !174 = distinct !{!174, !64}
+!175 = distinct !{!175, !64}
 end_hunk_3

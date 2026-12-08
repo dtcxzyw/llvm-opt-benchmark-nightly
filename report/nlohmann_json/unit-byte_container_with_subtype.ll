@@ -202,10 +202,10 @@ _ZNSt15__new_allocatorIhE8allocateEmPKv.exit.i.i.i.i.i: ; preds = %bb.ce
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(33) %36, i8 0, i64 33, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %37) #11
   %i.ca = getelementptr inbounds nuw i8, ptr %37, i64 24
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %37, i8 0, i64 24, i1 false)
-  store i64 42, ptr %i.ca, align 8, !tbaa !40
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %37, i8 0, i64 24, i1 false), !tbaa !36
+  store i64 42, ptr %i.ca, align 8, !tbaa !41
   %i.cb = getelementptr inbounds nuw i8, ptr %37, i64 32
-  store i8 1, ptr %i.cb, align 8, !tbaa !41
+  store i8 1, ptr %i.cb, align 8, !tbaa !42
   call void @llvm.lifetime.start.p0(ptr nonnull %38) #11
   %i.cc = invoke noalias noundef nonnull dereferenceable(4) ptr @_Znwm(i64 noundef 4) #12
           to label %_ZNSt15__new_allocatorIhE8allocateEmPKv.exit.i.i.i.i.i270 unwind label %bb.eo ; 3 uses
@@ -215,14 +215,14 @@ _ZNSt15__new_allocatorIhE8allocateEmPKv.exit.i.i.i.i.i270: ; preds = %_ZNSt15__n
   %i.cd = getelementptr inbounds nuw i8, ptr %38, i64 8 ; 3 uses
   %i.ce = getelementptr inbounds nuw i8, ptr %i.cc, i64 4 ; 2 uses
   %i.cf = getelementptr inbounds nuw i8, ptr %38, i64 16
-  store ptr %i.ce, ptr %i.cf, align 8, !tbaa !42
+  store ptr %i.ce, ptr %i.cf, align 8, !tbaa !43
   %i.cg = load i32, ptr %i.bz, align 1            ; 2 uses
   store i32 %i.cg, ptr %i.cc, align 1
   store ptr %i.ce, ptr %i.cd, align 8, !tbaa !18
   %i.ch = getelementptr inbounds nuw i8, ptr %38, i64 24
-  store i64 0, ptr %i.ch, align 8, !tbaa !40
+  store i64 0, ptr %i.ch, align 8, !tbaa !41
   %i.ci = getelementptr inbounds nuw i8, ptr %38, i64 32
-  store i8 0, ptr %i.ci, align 8, !tbaa !41
+  store i8 0, ptr %i.ci, align 8, !tbaa !42
   call void @llvm.lifetime.start.p0(ptr nonnull %39) #11
   %i.cj = invoke noalias noundef nonnull dereferenceable(4) ptr @_Znwm(i64 noundef 4) #12
           to label %bb.cf unwind label %bb.ep     ; 3 uses
@@ -232,13 +232,13 @@ bb.cf:                                            ; preds = %_ZNSt15__new_alloca
   %i.ck = getelementptr inbounds nuw i8, ptr %39, i64 8 ; 3 uses
   %i.cl = getelementptr inbounds nuw i8, ptr %i.cj, i64 4 ; 2 uses
   %i.cm = getelementptr inbounds nuw i8, ptr %39, i64 16
-  store ptr %i.cl, ptr %i.cm, align 8, !tbaa !42
+  store ptr %i.cl, ptr %i.cm, align 8, !tbaa !43
   store i32 %i.cg, ptr %i.cj, align 1
   store ptr %i.cl, ptr %i.ck, align 8, !tbaa !18
   %i.cn = getelementptr inbounds nuw i8, ptr %39, i64 24
-  store i64 42, ptr %i.cn, align 8, !tbaa !40
+  store i64 42, ptr %i.cn, align 8, !tbaa !41
   %i.co = getelementptr inbounds nuw i8, ptr %39, i64 32
-  store i8 1, ptr %i.co, align 8, !tbaa !41
+  store i8 1, ptr %i.co, align 8, !tbaa !42
   call void @llvm.lifetime.start.p0(ptr nonnull %40) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %41) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %42) #11
@@ -641,9 +641,9 @@ define linkonce_odr dso_local void @_ZN7doctest6detail14Expression_lhsIbEcvNS0_6
 bb.a:
   %2 = alloca %"class.doctest::String", align 8   ; 7 uses
   %3 = alloca %"class.doctest::String", align 8   ; 7 uses
-  %i.a = load i8, ptr %1, align 4, !tbaa !44, !range !19, !noundef !20 ; 2 uses
+  %i.a = load i8, ptr %1, align 4, !tbaa !45, !range !19, !noundef !20 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 4
-  %i.c = load i32, ptr %i.b, align 4, !tbaa !45
+  %i.c = load i32, ptr %i.b, align 4, !tbaa !46
   %i.d = lshr i32 %i.c, 8
   %i.e = trunc i32 %i.d to i8
   %spec.select = xor i8 %i.a, %i.e
@@ -658,7 +658,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.j, label %._crit_edge, label %bb.f
 
 ._crit_edge:                                      ; preds = %bb.b
-  %.pre = load i8, ptr %1, align 4, !tbaa !44, !range !19
+  %.pre = load i8, ptr %1, align 4, !tbaa !45, !range !19
   br label %bb.c
 
 bb.c:                                             ; preds = %._crit_edge, %bb.a
@@ -1061,14 +1061,15 @@ attributes #13 = { builtin nounwind }
 !33 = !{!16, !16, i64 0}
 !34 = !{!"_ZTSN7doctest6detail20ExpressionDecomposerE", !9, i64 0}
 !35 = !{!34, !9, i64 0}
-!36 = !{!"_ZTSNSt12_Vector_baseIhSaIhEE12_Vector_implE", !15, i64 0}
-!37 = !{!"_ZTSSt12_Vector_baseIhSaIhEE", !36, i64 0}
-!38 = !{!"_ZTSSt6vectorIhSaIhEE", !37, i64 0}
-!39 = !{!"_ZTSN8nlohmann16json_abi_v3_12_027byte_container_with_subtypeISt6vectorIhSaIhEEEE", !38, i64 0, !10, i64 24, !16, i64 32}
-!40 = !{!39, !10, i64 24}
-!41 = !{!39, !16, i64 32}
-!42 = !{!15, !14, i64 16}
-!43 = !{!"_ZTSN7doctest6detail14Expression_lhsIbEE", !16, i64 0, !9, i64 4}
-!44 = !{!43, !16, i64 0}
-!45 = !{!43, !9, i64 4}
+!36 = !{!14, !14, i64 0}
+!37 = !{!"_ZTSNSt12_Vector_baseIhSaIhEE12_Vector_implE", !15, i64 0}
+!38 = !{!"_ZTSSt12_Vector_baseIhSaIhEE", !37, i64 0}
+!39 = !{!"_ZTSSt6vectorIhSaIhEE", !38, i64 0}
+!40 = !{!"_ZTSN8nlohmann16json_abi_v3_12_027byte_container_with_subtypeISt6vectorIhSaIhEEEE", !39, i64 0, !10, i64 24, !16, i64 32}
+!41 = !{!40, !10, i64 24}
+!42 = !{!40, !16, i64 32}
+!43 = !{!15, !14, i64 16}
+!44 = !{!"_ZTSN7doctest6detail14Expression_lhsIbEE", !16, i64 0, !9, i64 4}
+!45 = !{!44, !16, i64 0}
+!46 = !{!44, !9, i64 4}
 end_hunk_2

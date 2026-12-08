@@ -204,7 +204,7 @@ _ZN9gim_arrayI17GIM_BOX_TREE_NODEE7reserveEj.exit.i: ; preds = %_ZN9gim_arrayI17
   %i.w = zext i32 %i.u to i64
   %i.x = getelementptr inbounds nuw [48 x i8], ptr %i.v, i64 %i.w
   %i.y = getelementptr i8, ptr %i.x, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %i.y, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %i.y, i8 0, i64 16, i1 false), !tbaa.struct !43
   %i.z = load i32, ptr %i.e, align 8, !tbaa !41
   %i.aa = add i32 %i.z, 1                         ; 3 uses
   store i32 %i.aa, ptr %i.e, align 8, !tbaa !41
@@ -288,4 +288,5 @@ attributes #7 = { nocallback nofree nosync nounwind willreturn memory(argmem: wr
 !40 = !{!13, !8, i64 8}
 !41 = !{!27, !8, i64 8}
 !42 = !{!27, !8, i64 12}
+!43 = !{i64 0, i64 4, !24, i64 4, i64 4, !24, i64 8, i64 4, !24, i64 12, i64 4, !24}
 end_hunk_0

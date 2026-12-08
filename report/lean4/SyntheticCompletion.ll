@@ -204,8 +204,8 @@ bb.e:                                             ; preds = %bb.d
 switch.lookup:                                    ; preds = %bb.b
   %i.m = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.l___private_Lean_Server_Completion_SyntheticCompletion_0__Lean_Server_Completion_isCursorOnWhitespace___boxed, i64 %i.m
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !27, !noundef !28
+  %switch.ext = zext nneg i8 %switch.load to i64
   br label %lean_dec.exit
 
 lean_dec.exit:                                    ; preds = %bb.b, %switch.lookup, %lean_string_utf8_at_end.exit.i, %bb.e, %bb.d, %bb.c
@@ -608,7 +608,7 @@ bb.x:                                             ; preds = %bb.w
 
 bb.y:                                             ; preds = %bb.t
   %i.ap = tail call ptr @l_Lean_Syntax_getTrailingSize(ptr noundef %i.f) #6 ; 3 uses
-  br i1 %.not.i72, label %bb.z, label %..critedge.i_crit_edge, !prof !27
+  br i1 %.not.i72, label %bb.z, label %..critedge.i_crit_edge, !prof !29
 
 ..critedge.i_crit_edge:                           ; preds = %bb.y
   %.pre119 = ptrtoint ptr %i.ap to i64
@@ -1011,5 +1011,7 @@ attributes #7 = { noreturn nounwind }
 !24 = distinct !{!24, !25}
 !25 = !{!"llvm.loop.mustprogress"}
 !26 = !{!5, !5, i64 0}
-!27 = !{!"branch_weights", !"expected", i32 1073473456, i32 1074010192}
+!27 = !{i8 1, i8 4}
+!28 = !{}
+!29 = !{!"branch_weights", !"expected", i32 1073473456, i32 1074010192}
 end_hunk_2

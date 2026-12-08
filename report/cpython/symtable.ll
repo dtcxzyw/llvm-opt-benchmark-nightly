@@ -202,7 +202,7 @@ _Py_NewRef.exit:                                  ; preds = %bb.e, %bb.f
   %i.o = getelementptr i8, ptr %i.c, i64 40       ; 3 uses
   %i.p = getelementptr i8, ptr %i.c, i64 48
   %i.q = getelementptr i8, ptr %i.c, i64 72
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.o, i8 0, i64 32, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.o, i8 0, i64 32, i1 false), !tbaa !123
   store i32 %2, ptr %i.q, align 8, !tbaa !130
   %i.r = getelementptr i8, ptr %i.c, i64 80
   store ptr null, ptr %i.r, align 8, !tbaa !173
@@ -605,15 +605,15 @@ bb.d:                                             ; preds = %bb.c
 switch.lookup:                                    ; preds = %bb.d
   %i.ad = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.symtable_handle_comprehension, i64 %i.ad
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i32
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !337, !noundef !338
+  %switch.ext = zext nneg i8 %switch.load to i32
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %switch.lookup
   %.sink = phi i32 [ %switch.ext, %switch.lookup ], [ 4, %bb.d ]
   store i32 %.sink, ptr %i.ab, align 8, !tbaa !160
   %i.ae = getelementptr i8, ptr %i.d, i64 24
-  %i.af = load i32, ptr %i.ae, align 8, !tbaa !337
+  %i.af = load i32, ptr %i.ae, align 8, !tbaa !339
   %.not112 = icmp eq i32 %i.af, 0
   br i1 %.not112, label %bb.g, label %bb.f
 
@@ -712,7 +712,7 @@ bb.m:                                             ; preds = %symtable_implicit_a
   %i.bp = load i16, ptr %i.bo, align 4
   %i.bq = or i16 %i.bp, 64
   store i16 %i.bq, ptr %i.bo, align 4
-  %i.br = load ptr, ptr %i.d, align 8, !tbaa !338
+  %i.br = load ptr, ptr %i.d, align 8, !tbaa !340
   %i.bs = tail call fastcc i32 @symtable_visit_expr(ptr noundef %0, ptr noundef %i.br)
   %.not114 = icmp eq i32 %i.bs, 0
   br i1 %.not114, label %.critedge128, label %bb.n
@@ -724,7 +724,7 @@ bb.n:                                             ; preds = %bb.m
   %i.bw = and i16 %i.bv, -65
   store i16 %i.bw, ptr %i.bu, align 4
   %i.bx = getelementptr i8, ptr %i.d, i64 16
-  %i.by = load ptr, ptr %i.bx, align 8, !tbaa !339 ; 4 uses
+  %i.by = load ptr, ptr %i.bx, align 8, !tbaa !341 ; 4 uses
   %i.bz = icmp eq ptr %i.by, null
   br i1 %i.bz, label %.critedge.preheader, label %.lr.ph
 
@@ -766,7 +766,7 @@ bb.p:                                             ; preds = %.lr.ph178
   %i.cq = load i16, ptr %i.cp, align 4
   %i.cr = or i16 %i.cq, 64
   store i16 %i.cr, ptr %i.cp, align 4
-  %i.cs = load ptr, ptr %i.cn, align 8, !tbaa !338
+  %i.cs = load ptr, ptr %i.cn, align 8, !tbaa !340
   %i.ct = tail call fastcc i32 @symtable_visit_expr(ptr noundef nonnull %0, ptr noundef %i.cs), !inline_history !330
   %.not.i130 = icmp eq i32 %i.ct, 0
   br i1 %.not.i130, label %.critedge128, label %bb.q
@@ -795,7 +795,7 @@ bb.r:                                             ; preds = %bb.q
   %i.di = add i32 %i.dh, -1
   store i32 %i.di, ptr %i.dg, align 8, !tbaa !129
   %i.dj = getelementptr i8, ptr %i.cn, i64 16
-  %i.dk = load ptr, ptr %i.dj, align 8, !tbaa !339 ; 4 uses
+  %i.dk = load ptr, ptr %i.dj, align 8, !tbaa !341 ; 4 uses
   %i.dl = icmp eq ptr %i.dk, null
   br i1 %i.dl, label %.critedge150, label %.lr.ph158
 
@@ -821,7 +821,7 @@ bb.s:                                             ; preds = %.lr.ph161
 
 .critedge150:                                     ; preds = %bb.s, %.lr.ph158, %bb.r
   %i.dv = getelementptr i8, ptr %i.cn, i64 24
-  %i.dw = load i32, ptr %i.dv, align 8, !tbaa !337
+  %i.dw = load i32, ptr %i.dv, align 8, !tbaa !339
   %.not27.i = icmp eq i32 %i.dw, 0
   br i1 %.not27.i, label %symtable_visit_comprehension.exit, label %bb.t
 
@@ -1224,7 +1224,9 @@ begin_hunk_2_@llvm.memset.p0.i64
 !334 = !{!333, !333, i64 0}
 !335 = !{!"_comprehension", !143, i64 0, !143, i64 8, !91, i64 16, !9, i64 24}
 !336 = !{!335, !143, i64 8}
-!337 = !{!335, !9, i64 24}
-!338 = !{!335, !143, i64 0}
-!339 = !{!335, !91, i64 16}
+!337 = !{i8 1, i8 4}
+!338 = !{}
+!339 = !{!335, !9, i64 24}
+!340 = !{!335, !143, i64 0}
+!341 = !{!335, !91, i64 16}
 end_hunk_2

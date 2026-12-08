@@ -202,7 +202,7 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvNtNtNtNtCsaKJjC64KgbL_3std3sys2io5error4unix17decode_error_kind, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !109, !noundef !4
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %switch.lookup
@@ -292,15 +292,15 @@ bb.f:                                             ; preds = %bb.d, %bb.e, %bb.c
 ; Function Attrs: nonlazybind uwtable
 define void @_RNvXs_NtCsam9QwBXndzI_7memmap22osNtB4_9MmapInnerNtNtNtCsj6eKBz9Db1c_4core3ops4drop4Drop4drop(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(16) %0) unnamed_addr #0 {
 bb.a:
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !112)
-  %i.a = load ptr, ptr %0, align 8, !alias.scope !112, !noundef !4 ; 3 uses
-  %i.b = load atomic i64, ptr @_RNvNvNtCsam9QwBXndzI_7memmap22os9page_size9PAGE_SIZE.0 monotonic, align 8, !noalias !113 ; 2 uses
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !113)
+  %i.a = load ptr, ptr %0, align 8, !alias.scope !113, !noundef !4 ; 3 uses
+  %i.b = load atomic i64, ptr @_RNvNvNtCsam9QwBXndzI_7memmap22os9page_size9PAGE_SIZE.0 monotonic, align 8, !noalias !114 ; 2 uses
   %i.c = icmp eq i64 %i.b, 0
   br i1 %i.c, label %_RNvNtCsam9QwBXndzI_7memmap22os9page_size.exit.i, label %_RNvNtCsam9QwBXndzI_7memmap22os9page_size.exit.thread.i
 
 _RNvNtCsam9QwBXndzI_7memmap22os9page_size.exit.i: ; preds = %bb.a
-  %i.d = tail call noundef i64 @sysconf(i32 noundef 30) #14, !noalias !113 ; 3 uses
-  store atomic i64 %i.d, ptr @_RNvNvNtCsam9QwBXndzI_7memmap22os9page_size9PAGE_SIZE.0 monotonic, align 8, !noalias !113
+  %i.d = tail call noundef i64 @sysconf(i32 noundef 30) #14, !noalias !114 ; 3 uses
+  store atomic i64 %i.d, ptr @_RNvNvNtCsam9QwBXndzI_7memmap22os9page_size9PAGE_SIZE.0 monotonic, align 8, !noalias !114
   %i.e = icmp eq i64 %i.d, 0
   br i1 %i.e, label %bb.b, label %_RNvNtCsam9QwBXndzI_7memmap22os9page_size.exit.thread.i
 
@@ -309,23 +309,23 @@ _RNvNtCsam9QwBXndzI_7memmap22os9page_size.exit.thread.i: ; preds = %_RNvNtCsam9Q
   %i.f = ptrtoint ptr %i.a to i64                 ; 2 uses
   %i.g = urem i64 %i.f, %.sroa.0.0.i6.i
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.i = load i64, ptr %i.h, align 8, !alias.scope !112, !noundef !4
+  %i.i = load i64, ptr %i.h, align 8, !alias.scope !113, !noundef !4
   %i.j = add i64 %i.i, %i.g                       ; 2 uses
   %i.k = icmp eq i64 %i.j, 0
   br i1 %i.k, label %_RNvMNtCsam9QwBXndzI_7memmap22osNtB2_9MmapInner14as_mmap_params.exit, label %bb.c
 
 bb.b:                                             ; preds = %_RNvNtCsam9QwBXndzI_7memmap22os9page_size.exit.i
-  tail call void @_RNvNtNtCsj6eKBz9Db1c_4core9panicking11panic_const23panic_const_rem_by_zero(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @3) #15, !noalias !113
+  tail call void @_RNvNtNtCsj6eKBz9Db1c_4core9panicking11panic_const23panic_const_rem_by_zero(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @3) #15, !noalias !114
   unreachable
 
 bb.c:                                             ; preds = %_RNvNtCsam9QwBXndzI_7memmap22os9page_size.exit.thread.i
-  %i.l = load atomic i64, ptr @_RNvNvNtCsam9QwBXndzI_7memmap22os9page_size9PAGE_SIZE.0 monotonic, align 8, !noalias !113 ; 2 uses
+  %i.l = load atomic i64, ptr @_RNvNvNtCsam9QwBXndzI_7memmap22os9page_size9PAGE_SIZE.0 monotonic, align 8, !noalias !114 ; 2 uses
   %i.m = icmp eq i64 %i.l, 0
   br i1 %i.m, label %_RNvNtCsam9QwBXndzI_7memmap22os9page_size.exit4.i, label %_RNvNtCsam9QwBXndzI_7memmap22os9page_size.exit4.thread.i
 
 _RNvNtCsam9QwBXndzI_7memmap22os9page_size.exit4.i: ; preds = %bb.c
-  %i.n = tail call noundef i64 @sysconf(i32 noundef 30) #14, !noalias !113 ; 3 uses
-  store atomic i64 %i.n, ptr @_RNvNvNtCsam9QwBXndzI_7memmap22os9page_size9PAGE_SIZE.0 monotonic, align 8, !noalias !113
+  %i.n = tail call noundef i64 @sysconf(i32 noundef 30) #14, !noalias !114 ; 3 uses
+  store atomic i64 %i.n, ptr @_RNvNvNtCsam9QwBXndzI_7memmap22os9page_size9PAGE_SIZE.0 monotonic, align 8, !noalias !114
   %i.o = icmp eq i64 %i.n, 0
   br i1 %i.o, label %bb.d, label %_RNvNtCsam9QwBXndzI_7memmap22os9page_size.exit4.thread.i
 
@@ -337,7 +337,7 @@ _RNvNtCsam9QwBXndzI_7memmap22os9page_size.exit4.thread.i: ; preds = %_RNvNtCsam9
   br label %_RNvMNtCsam9QwBXndzI_7memmap22osNtB2_9MmapInner14as_mmap_params.exit
 
 bb.d:                                             ; preds = %_RNvNtCsam9QwBXndzI_7memmap22os9page_size.exit4.i
-  tail call void @_RNvNtNtCsj6eKBz9Db1c_4core9panicking11panic_const23panic_const_rem_by_zero(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @4) #15, !noalias !113
+  tail call void @_RNvNtNtCsj6eKBz9Db1c_4core9panicking11panic_const23panic_const_rem_by_zero(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @4) #15, !noalias !114
   unreachable
 
 _RNvMNtCsam9QwBXndzI_7memmap22osNtB2_9MmapInner14as_mmap_params.exit: ; preds = %_RNvNtCsam9QwBXndzI_7memmap22os9page_size.exit.thread.i, %_RNvNtCsam9QwBXndzI_7memmap22os9page_size.exit4.thread.i
@@ -384,19 +384,19 @@ bb.a:
 define internal noundef zeroext i1 @_RNvYNCNvNvMNtNtCsaKJjC64KgbL_3std2io5errorNtNtNtCsj6eKBz9Db1c_4core2io5error5Error17from_raw_os_error9FUNCTIONS0INtNtNtBK_3ops8function6FnOnceTlQNtNtBK_3fmt9FormatterEE9call_onceCsam9QwBXndzI_7memmap2(i32 noundef %0, ptr noalias nofree noundef align 8 dereferenceable(24) %1) unnamed_addr #4 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 7 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !116
-  call void @_RNvNtNtNtNtCsaKJjC64KgbL_3std3sys2io5error4unix12error_string(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.a, i32 noundef %0), !noalias !116
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !117
+  call void @_RNvNtNtNtNtCsaKJjC64KgbL_3std3sys2io5error4unix12error_string(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.a, i32 noundef %0), !noalias !117
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %i.c = load ptr, ptr %i.b, align 8, !noalias !116, !nonnull !4, !noundef !4 ; 3 uses
+  %i.c = load ptr, ptr %i.b, align 8, !noalias !117, !nonnull !4, !noundef !4 ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  %i.e = load i64, ptr %i.d, align 8, !noalias !116, !noundef !4
+  %i.e = load i64, ptr %i.d, align 8, !noalias !117, !noundef !4
   %i.f = invoke noundef zeroext i1 @_RNvMsa_NtCsj6eKBz9Db1c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.c, i64 noundef %i.e)
           to label %bb.c unwind label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.g = landingpad { ptr, i32 }
           cleanup
-  %.val2.i = load i64, ptr %i.a, align 8, !noalias !116 ; 2 uses
+  %.val2.i = load i64, ptr %i.a, align 8, !noalias !117 ; 2 uses
   %i.h = icmp eq i64 %.val2.i, 0
   br i1 %i.h, label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCs4wP2HXfJTCR_5alloc6string6StringECsam9QwBXndzI_7memmap2.exit.i, label %_RNvXs1_NtCs4wP2HXfJTCR_5alloc5allocNtB5_6GlobalNtNtCsj6eKBz9Db1c_4core5alloc9Allocator10deallocate.exit.i.i.i4.i.i.i
 
@@ -405,7 +405,7 @@ _RNvXs1_NtCs4wP2HXfJTCR_5alloc5allocNtB5_6GlobalNtNtCsj6eKBz9Db1c_4core5alloc9Al
   br label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCs4wP2HXfJTCR_5alloc6string6StringECsam9QwBXndzI_7memmap2.exit.i
 
 bb.c:                                             ; preds = %bb.a
-  %.val.i = load i64, ptr %i.a, align 8, !noalias !116 ; 2 uses
+  %.val.i = load i64, ptr %i.a, align 8, !noalias !117 ; 2 uses
   %i.i = icmp eq i64 %.val.i, 0
   br i1 %i.i, label %_RNCNvNvMNtNtCsaKJjC64KgbL_3std2io5errorNtNtNtCsj6eKBz9Db1c_4core2io5error5Error17from_raw_os_error9FUNCTIONS0Csam9QwBXndzI_7memmap2.exit, label %_RNvXs1_NtCs4wP2HXfJTCR_5alloc5allocNtB5_6GlobalNtNtCsj6eKBz9Db1c_4core5alloc9Allocator10deallocate.exit.i.i.i4.i.i4.i
 
@@ -417,7 +417,7 @@ _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCs4wP2HXfJTCR_5alloc6string6StringEC
   resume { ptr, i32 } %i.g
 
 _RNCNvNvMNtNtCsaKJjC64KgbL_3std2io5errorNtNtNtCsj6eKBz9Db1c_4core2io5error5Error17from_raw_os_error9FUNCTIONS0Csam9QwBXndzI_7memmap2.exit: ; preds = %bb.c, %_RNvXs1_NtCs4wP2HXfJTCR_5alloc5allocNtB5_6GlobalNtNtCsj6eKBz9Db1c_4core5alloc9Allocator10deallocate.exit.i.i.i4.i.i4.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !116
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !117
   ret i1 %i.f
 }
 
@@ -646,12 +646,13 @@ attributes #18 = { cold noreturn nounwind }
 !106 = !{!100, !98, !96}
 !107 = !{!"branch_weights", i32 1, i32 4001}
 !108 = !{i64 0, i64 3}
-!109 = distinct !{!109, i1 true, !"_RNvMNtCsam9QwBXndzI_7memmap22osNtB2_9MmapInner14as_mmap_params"}
-!110 = distinct !{!110, !109, !"_RNvMNtCsam9QwBXndzI_7memmap22osNtB2_9MmapInner14as_mmap_params: argument 1"}
-!111 = distinct !{!111, !109, !"_RNvMNtCsam9QwBXndzI_7memmap22osNtB2_9MmapInner14as_mmap_params: argument 0"}
-!112 = !{!110}
-!113 = !{!111, !110}
-!114 = distinct !{!114, i1 true, !"_RNCNvNvMNtNtCsaKJjC64KgbL_3std2io5errorNtNtNtCsj6eKBz9Db1c_4core2io5error5Error17from_raw_os_error9FUNCTIONS0Csam9QwBXndzI_7memmap2"}
-!115 = distinct !{!115, !114, !"_RNCNvNvMNtNtCsaKJjC64KgbL_3std2io5errorNtNtNtCsj6eKBz9Db1c_4core2io5error5Error17from_raw_os_error9FUNCTIONS0Csam9QwBXndzI_7memmap2: argument 0"}
-!116 = !{!115}
+!109 = !{i8 0, i8 44}
+!110 = distinct !{!110, i1 true, !"_RNvMNtCsam9QwBXndzI_7memmap22osNtB2_9MmapInner14as_mmap_params"}
+!111 = distinct !{!111, !110, !"_RNvMNtCsam9QwBXndzI_7memmap22osNtB2_9MmapInner14as_mmap_params: argument 1"}
+!112 = distinct !{!112, !110, !"_RNvMNtCsam9QwBXndzI_7memmap22osNtB2_9MmapInner14as_mmap_params: argument 0"}
+!113 = !{!111}
+!114 = !{!112, !111}
+!115 = distinct !{!115, i1 true, !"_RNCNvNvMNtNtCsaKJjC64KgbL_3std2io5errorNtNtNtCsj6eKBz9Db1c_4core2io5error5Error17from_raw_os_error9FUNCTIONS0Csam9QwBXndzI_7memmap2"}
+!116 = distinct !{!116, !115, !"_RNCNvNvMNtNtCsaKJjC64KgbL_3std2io5errorNtNtNtCsj6eKBz9Db1c_4core2io5error5Error17from_raw_os_error9FUNCTIONS0Csam9QwBXndzI_7memmap2: argument 0"}
+!117 = !{!116}
 end_hunk_0

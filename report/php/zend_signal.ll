@@ -204,7 +204,7 @@ bb.t:                                             ; preds = %bb.s
   %i.ak = getelementptr inbounds nuw i8, ptr %i.ah, i64 24
   store ptr %i.aj, ptr %i.ak, align 8, !tbaa !22
   store ptr %i.af, ptr getelementptr inbounds nuw (i8, ptr @zend_signal_globals, i64 3128), align 8, !tbaa !25
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @zend_signal_globals, i64 3112), i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @zend_signal_globals, i64 3112), i8 0, i64 16, i1 false), !tbaa !48
   br label %bb.u
 
 bb.u:                                             ; preds = %bb.t, %bb.s
@@ -281,7 +281,7 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   store ptr %i.h, ptr %i.l, align 8, !tbaa !22
   %i.m = add nuw nsw i64 %.01.i, 4                ; 2 uses
   %exitcond.not.i.3 = icmp eq i64 %i.m, 64
-  br i1 %exitcond.not.i.3, label %zend_signal_globals_ctor.exit, label %bb.b, !llvm.loop !48
+  br i1 %exitcond.not.i.3, label %zend_signal_globals_ctor.exit, label %bb.b, !llvm.loop !49
 
 zend_signal_globals_ctor.exit:                    ; preds = %bb.b
   store ptr %i.k, ptr getelementptr inbounds nuw (i8, ptr @zend_signal_globals, i64 3128), align 8, !tbaa !25
@@ -480,5 +480,6 @@ attributes #9 = { noreturn nounwind }
 !45 = !{!21, !14, i64 16}
 !46 = !{!16, !15, i64 3120}
 !47 = !{!16, !13, i64 16}
-!48 = distinct !{!48, !30}
+!48 = !{!15, !15, i64 0}
+!49 = distinct !{!49, !30}
 end_hunk_0

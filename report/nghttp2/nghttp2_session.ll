@@ -204,7 +204,7 @@ bb.e:                                             ; preds = %bb.a
   tail call void @nghttp2_mem_free(ptr noundef nonnull %i.b, ptr noundef %i.f) #15
   store ptr null, ptr %i.e, align 8, !tbaa !84
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 720
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.g, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.g, i8 0, i64 16, i1 false), !tbaa !67
   br label %bb.q
 
 bb.f:                                             ; preds = %bb.a
@@ -286,7 +286,7 @@ bb.q:                                             ; preds = %bb.k, %bb.o, %bb.m,
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 712
   store ptr null, ptr %i.ag, align 8, !tbaa !86
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 736
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ah, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ah, i8 0, i64 16, i1 false), !tbaa !67
   ret void
 }
 
@@ -689,7 +689,7 @@ session_process_settings_frame.exit:              ; preds = %.session_process_se
   %i.afm = phi i64 [ %.pre1935, %.session_process_settings_frame.exit_crit_edge ], [ %.pre1936, %bb.lz ], [ %.pre1936, %bb.mb ], [ %i.afj, %bb.mc ]
   call void @nghttp2_frame_unpack_settings_payload(ptr noundef nonnull %i.c, ptr noundef %.pre.i, i64 noundef %i.afm) #15
   store ptr null, ptr %i.az, align 8, !tbaa !84
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ay, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ay, i8 0, i64 16, i1 false), !tbaa !67
   %i.afn = call i32 @nghttp2_session_on_settings_received(ptr noundef nonnull %0, ptr noundef nonnull %i.c, i32 noundef 0) ; 2 uses
   %i.afo = icmp sgt i32 %i.afn, -901
   br i1 %i.afo, label %bb.me, label %bb.md
@@ -1092,8 +1092,8 @@ bb.b:                                             ; preds = %bb.a
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [2 x i8], ptr @switch.table.nghttp2_session_get_remote_settings, i64 %i.b
-  %switch.load = load i16, ptr %switch.gep, align 2
-  %switch.ext = zext i16 %switch.load to i64
+  %switch.load = load i16, ptr %switch.gep, align 2, !range !296
+  %switch.ext = zext nneg i16 %switch.load to i64
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 %switch.ext
   %.0 = load i32, ptr %i.c, align 4, !tbaa !55
   ret i32 %.0
@@ -1117,8 +1117,8 @@ bb.b:                                             ; preds = %bb.a
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [2 x i8], ptr @switch.table.nghttp2_session_get_local_settings, i64 %i.b
-  %switch.load = load i16, ptr %switch.gep, align 2
-  %switch.ext = zext i16 %switch.load to i64
+  %switch.load = load i16, ptr %switch.gep, align 2, !range !297
+  %switch.ext = zext nneg i16 %switch.load to i64
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 %switch.ext
   %.0 = load i32, ptr %i.c, align 4, !tbaa !55
   ret i32 %.0
@@ -1521,7 +1521,7 @@ bb.b:                                             ; preds = %bb.a, %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 464 ; 2 uses
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !124
-  %i.j = load ptr, ptr %i.i, align 8, !tbaa !296
+  %i.j = load ptr, ptr %i.i, align 8, !tbaa !298
   store ptr %i.j, ptr %i.h, align 8, !tbaa !124
   br label %bb.p
 
@@ -1924,5 +1924,7 @@ begin_hunk_4_@llvm.smax.i32
 !293 = !{!40, !17, i64 72}
 !294 = !{!40, !17, i64 96}
 !295 = !{!40, !17, i64 120}
-!296 = !{!129, !21, i64 0}
+!296 = !{i16 2660, i16 2689}
+!297 = !{i16 2692, i16 2721}
+!298 = !{!129, !21, i64 0}
 end_hunk_4

@@ -202,8 +202,8 @@ switch.hole_check:                                ; preds = %bb.ax
 switch.lookup:                                    ; preds = %switch.hole_check
   %i.dx = zext nneg i8 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [4 x i8], ptr @switch.table.main, i64 %i.dx
-  %switch.load = load i32, ptr %switch.gep, align 4
-  %switch.ext = zext i32 %switch.load to i64
+  %switch.load = load i32, ptr %switch.gep, align 4, !range !37
+  %switch.ext = zext nneg i32 %switch.load to i64
   %i.dy = load i8, ptr %i.dt, align 1, !tbaa !24
   %.not11.i = icmp eq i8 %i.dy, 0
   br i1 %.not11.i, label %bb.ba, label %bb.az
@@ -606,4 +606,5 @@ attributes #25 = { cold }
 !34 = distinct !{!34, !21}
 !35 = distinct !{!35, !21}
 !36 = distinct !{!36, !21}
+!37 = !{i32 1, i32 1073741825}
 end_hunk_1

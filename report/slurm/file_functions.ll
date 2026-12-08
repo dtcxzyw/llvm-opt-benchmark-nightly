@@ -202,8 +202,8 @@ switch.lookup:
   store ptr null, ptr %i.a, align 8
   %i.d = zext nneg i32 %2 to i64
   %switch.gep = getelementptr inbounds nuw [2 x i8], ptr @switch.table._mod_assoc, i64 %i.d
-  %switch.load = load i16, ptr %switch.gep, align 2
-  %switch.ext = zext i16 %switch.load to i64
+  %switch.load = load i16, ptr %switch.gep, align 2, !range !37, !noundef !11
+  %switch.ext = zext nneg i16 %switch.load to i64
   %i.e = zext nneg i32 %2 to i64
   %switch.gep364 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._mod_assoc.16, i64 %i.e
   %switch.load365 = load ptr, ptr %switch.gep364, align 8 ; 23 uses
@@ -606,7 +606,7 @@ bb.w:                                             ; preds = %bb.v
   %i.bn = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) %.not1768, ptr noundef nonnull %i.bi) ; 0 uses
   %i.bo = call ptr @list_next(ptr noundef %i.be) #11 ; 2 uses
   %.not175 = icmp eq ptr %i.bo, null
-  br i1 %.not175, label %._crit_edge, label %.lr.ph, !llvm.loop !37
+  br i1 %.not175, label %._crit_edge, label %.lr.ph, !llvm.loop !38
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.w
   call void @list_iterator_destroy(ptr noundef %i.be) #11
@@ -660,7 +660,7 @@ bb.ab:                                            ; preds = %bb.aa
 .backedge:                                        ; preds = %.lr.ph10, %bb.ac
   %i.cf = call ptr @list_next(ptr noundef %i.bw) #11 ; 2 uses
   %.not202 = icmp eq ptr %i.cf, null
-  br i1 %.not202, label %.critedge, label %.lr.ph10, !llvm.loop !38
+  br i1 %.not202, label %.critedge, label %.lr.ph10, !llvm.loop !39
 
 bb.ac:                                            ; preds = %.lr.ph10
   %i.cg = load ptr, ptr %i.cc, align 8
@@ -678,7 +678,7 @@ bb.ac:                                            ; preds = %.lr.ph10
   call void @list_iterator_reset(ptr noundef %i.bw) #11
   %i.ck = call ptr @list_next(ptr noundef %i.by) #11 ; 2 uses
   %.not181 = icmp eq ptr %i.ck, null
-  br i1 %.not181, label %._crit_edge12, label %.preheader5, !llvm.loop !39
+  br i1 %.not181, label %._crit_edge12, label %.preheader5, !llvm.loop !40
 
 ._crit_edge12:                                    ; preds = %.loopexit6, %bb.ab
   call void @list_iterator_destroy(ptr noundef %i.by) #11
@@ -771,7 +771,7 @@ bb.an:                                            ; preds = %bb.am, %bb.al
   %i.do = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) %.not19014, ptr noundef nonnull %i.da) ; 0 uses
   %i.dp = call ptr @list_next(ptr noundef %i.cw) #11 ; 2 uses
   %.not188 = icmp eq ptr %i.dp, null
-  br i1 %.not188, label %._crit_edge17, label %bb.al, !llvm.loop !40
+  br i1 %.not188, label %._crit_edge17, label %bb.al, !llvm.loop !41
 
 ._crit_edge17:                                    ; preds = %bb.an, %bb.ak
   call void @list_iterator_destroy(ptr noundef %i.cw) #11
@@ -833,7 +833,7 @@ bb.au:                                            ; preds = %bb.at
   %i.ek = load ptr, ptr %i.ej, align 8
   %i.el = call i32 @xstrcmp(ptr noundef %i.ek, ptr noundef nonnull %i.eh) #11
   %.not200 = icmp eq i32 %i.el, 0
-  br i1 %.not200, label %.loopexit, label %bb.at, !llvm.loop !41
+  br i1 %.not200, label %.loopexit, label %bb.at, !llvm.loop !42
 
 .critedge206:                                     ; preds = %bb.at
   %i.em = load ptr, ptr %i.d, align 8
@@ -868,7 +868,7 @@ bb.aw:                                            ; preds = %bb.av, %.critedge20
   call void @list_iterator_reset(ptr noundef %i.ec) #11
   %i.fa = call ptr @list_next(ptr noundef %i.ee) #11 ; 2 uses
   %.not195 = icmp eq ptr %i.fa, null
-  br i1 %.not195, label %._crit_edge19, label %.preheader, !llvm.loop !42
+  br i1 %.not195, label %._crit_edge19, label %.preheader, !llvm.loop !43
 
 ._crit_edge19:                                    ; preds = %.loopexit, %bb.as
   call void @list_iterator_destroy(ptr noundef %i.ee) #11
@@ -971,7 +971,7 @@ bb.b:                                             ; preds = %_is_colon_typed_tre
 
 .preheader71:                                     ; preds = %.lr.ph104
   %.not.not.i = icmp sgt i64 %indvars.iv.next.i, %i.b
-  br i1 %.not.not.i, label %.lr.ph104, label %.critedge, !llvm.loop !43
+  br i1 %.not.not.i, label %.lr.ph104, label %.critedge, !llvm.loop !44
 
 .lr.ph104:                                        ; preds = %.preheader71.preheader, %.preheader71
   %indvars.iv.i103 = phi i64 [ %indvars.iv.next.i, %.preheader71 ], [ %indvars.iv, %.preheader71.preheader ]
@@ -985,7 +985,7 @@ bb.b:                                             ; preds = %_is_colon_typed_tre
     i8 34, label %..critedge.loopexit_crit_edge
     i8 39, label %..critedge.loopexit_crit_edge
     i8 47, label %_is_colon_typed_tres.exit.thread
-  ], !llvm.loop !43
+  ], !llvm.loop !44
 
 bb.c:                                             ; preds = %bb.b, %bb.b
   %.not60 = icmp eq i32 %.0, 0
@@ -1002,10 +1002,10 @@ _is_colon_typed_tres.exit.thread:                 ; preds = %.lr.ph104, %bb.b, %
   %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
   %i.h = trunc nsw i64 %indvars.iv.next to i32    ; 2 uses
   store i32 %i.h, ptr %5, align 4
-  br label %bb.b, !llvm.loop !44
+  br label %bb.b, !llvm.loop !45
 
 ..critedge.loopexit_crit_edge:                    ; preds = %.lr.ph104, %.lr.ph104, %.lr.ph104, %.lr.ph104, %.lr.ph104
-  br label %.critedge, !llvm.loop !43
+  br label %.critedge, !llvm.loop !44
 
 .critedge:                                        ; preds = %bb.b, %bb.b, %.preheader71.preheader, %.preheader71, %..critedge.loopexit_crit_edge
   %.not56 = icmp eq i32 %.0, 0
@@ -1030,7 +1030,7 @@ _is_colon_typed_tres.exit.thread:                 ; preds = %.lr.ph104, %bb.b, %
   %.not57 = icmp eq i8 %i.n, 0                    ; 2 uses
   %.not58 = icmp eq i8 %i.n, %.048
   %or.cond = select i1 %.not57, i1 true, i1 %.not58
-  br i1 %or.cond, label %.critedge2, label %.lr.ph, !llvm.loop !45
+  br i1 %or.cond, label %.critedge2, label %.lr.ph, !llvm.loop !46
 
 .critedge2:                                       ; preds = %.lr.ph, %.preheader
   %.lcssa = phi i32 [ %.promoted66, %.preheader ], [ %i.l, %.lr.ph ]
@@ -1203,7 +1203,7 @@ attributes #17 = { noreturn nounwind }
 !34 = distinct !{!34, !8, !9}
 !35 = distinct !{!35, !8, !9}
 !36 = distinct !{!36, !8, !9}
-!37 = distinct !{!37, !8, !9}
+!37 = !{i16 8, i16 313}
 !38 = distinct !{!38, !8, !9}
 !39 = distinct !{!39, !8, !9}
 !40 = distinct !{!40, !8, !9}
@@ -1212,4 +1212,5 @@ attributes #17 = { noreturn nounwind }
 !43 = distinct !{!43, !8, !9}
 !44 = distinct !{!44, !8, !9}
 !45 = distinct !{!45, !8, !9}
+!46 = distinct !{!46, !8, !9}
 end_hunk_1

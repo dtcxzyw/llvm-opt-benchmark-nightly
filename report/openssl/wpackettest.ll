@@ -204,7 +204,7 @@ switch.lookup:                                    ; preds = %bb.b
   %i.g = and i8 %i.f, 3
   %i.h = zext nneg i8 %i.g to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.test_WPACKET_quic_vlint_random, i64 %i.h
-  %switch.load = load i64, ptr %switch.gep, align 8
+  %switch.load = load i64, ptr %switch.gep, align 8, !range !22, !noundef !23
   %i.i = and i64 %.0.copyload, %switch.load       ; 2 uses
   %i.j = load ptr, ptr @buf, align 8, !tbaa !11
   %i.k = call i32 @WPACKET_init(ptr noundef nonnull %0, ptr noundef %i.j) #4
@@ -414,4 +414,6 @@ attributes #4 = { nounwind }
 !19 = !{!5, !5, i64 0}
 !20 = distinct !{!20, !17}
 !21 = distinct !{!21, !17}
+!22 = !{i64 63, i64 4611686018427387904}
+!23 = !{}
 end_hunk_0

@@ -202,7 +202,7 @@ bb.d:                                             ; preds = %_ZNSt11_Deque_baseI
   %i.y = tail call ptr @__cxa_begin_catch(ptr %i.x) #10 ; 0 uses
   %i.z = load ptr, ptr %0, align 8, !tbaa !20
   tail call void @_ZdlPv(ptr noundef %i.z) #11
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !29
   invoke void @__cxa_rethrow() #13
           to label %bb.h unwind label %bb.e
 
@@ -218,27 +218,27 @@ bb.f:                                             ; preds = %bb.e
 _ZNSt11_Deque_baseIN4YAML19GraphBuilderAdapter14ContainerFrameESaIS2_EE15_M_create_nodesEPPS2_S6_.exit: ; preds = %_ZNSt11_Deque_baseIN4YAML19GraphBuilderAdapter14ContainerFrameESaIS2_EE16_M_allocate_nodeEv.exit.i
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store ptr %i.i, ptr %i.ac, align 8, !tbaa !29
+  store ptr %i.i, ptr %i.ac, align 8, !tbaa !30
   %i.ad = load ptr, ptr %i.i, align 8, !tbaa !23  ; 3 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store ptr %i.ad, ptr %i.ae, align 8, !tbaa !30
+  store ptr %i.ad, ptr %i.ae, align 8, !tbaa !31
   %i.af = getelementptr inbounds nuw i8, ptr %i.ad, i64 512
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store ptr %i.af, ptr %i.ag, align 8, !tbaa !31
+  store ptr %i.af, ptr %i.ag, align 8, !tbaa !32
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.ai = getelementptr inbounds i8, ptr %i.j, i64 -8 ; 2 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 72
-  store ptr %i.ai, ptr %i.aj, align 8, !tbaa !29
+  store ptr %i.ai, ptr %i.aj, align 8, !tbaa !30
   %i.ak = load ptr, ptr %i.ai, align 8, !tbaa !23 ; 3 uses
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store ptr %i.ak, ptr %i.al, align 8, !tbaa !30
+  store ptr %i.ak, ptr %i.al, align 8, !tbaa !31
   %i.am = getelementptr inbounds nuw i8, ptr %i.ak, i64 512
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 64
-  store ptr %i.am, ptr %i.an, align 8, !tbaa !31
-  store ptr %i.ad, ptr %i.ab, align 8, !tbaa !32
+  store ptr %i.am, ptr %i.an, align 8, !tbaa !32
+  store ptr %i.ad, ptr %i.ab, align 8, !tbaa !33
   %i.ao = and i64 %1, 31
   %i.ap = getelementptr inbounds nuw [16 x i8], ptr %i.ak, i64 %i.ao
-  store ptr %i.ap, ptr %i.ah, align 8, !tbaa !33
+  store ptr %i.ap, ptr %i.ah, align 8, !tbaa !34
   ret void
 
 bb.g:                                             ; preds = %bb.e
@@ -327,9 +327,10 @@ attributes #14 = { noreturn nounwind }
 !26 = !{!25, !25, i64 0}
 !27 = distinct !{!27, !24}
 !28 = !{!19, !16, i64 8}
-!29 = !{!18, !15, i64 24}
-!30 = !{!18, !17, i64 8}
-!31 = !{!18, !17, i64 16}
-!32 = !{!19, !17, i64 16}
-!33 = !{!19, !17, i64 48}
+!29 = !{!5, !5, i64 0}
+!30 = !{!18, !15, i64 24}
+!31 = !{!18, !17, i64 8}
+!32 = !{!18, !17, i64 16}
+!33 = !{!19, !17, i64 16}
+!34 = !{!19, !17, i64 48}
 end_hunk_0

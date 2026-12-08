@@ -75,8 +75,8 @@ bb.d:                                             ; preds = %bb.c, %bb.b, %_ZN4a
 switch.lookup:                                    ; preds = %bb.a
   %i.e = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._ZN6google8protobuf8compiler4rust16GetRustFieldTypeENS0_8internal19FieldDescriptorLite4TypeE, i64 %i.e
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i32
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !25, !noundef !26
+  %switch.ext = zext nneg i8 %switch.load to i32
   ret i32 %switch.ext
 }
 
@@ -89,12 +89,12 @@ declare void @_ZN4absl12lts_2025051212log_internal10LogMessageC1EPKciNS2_8ErrorT
 declare i32 @__gxx_personality_v0(...)
 
 ; Function Attrs: mustprogress noinline uwtable
-define linkonce_odr hidden noundef nonnull align 8 dereferenceable(16) ptr @_ZN4absl12lts_2025051212log_internal10LogMessagelsIN6google8protobuf8internal19FieldDescriptorLite4TypeEEERS2_RKT_(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 4 dereferenceable(4) %1) local_unnamed_addr #3 comdat align 2 personality ptr @__gxx_personality_v0 !guid !25 {
+define linkonce_odr hidden noundef nonnull align 8 dereferenceable(16) ptr @_ZN4absl12lts_2025051212log_internal10LogMessagelsIN6google8protobuf8internal19FieldDescriptorLite4TypeEEERS2_RKT_(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 4 dereferenceable(4) %1) local_unnamed_addr #3 comdat align 2 personality ptr @__gxx_personality_v0 !guid !27 {
 bb.a:
   %2 = alloca %"class.absl::lts_20250512::log_internal::LogMessage::OstreamView", align 8 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #7
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !27
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !29
   call void @_ZN4absl12lts_2025051212log_internal10LogMessage11OstreamViewC1ERNS2_14LogMessageDataE(ptr noundef nonnull align 8 dereferenceable(120) %2, ptr noundef nonnull align 1 %i.b)
   %i.c = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZN4absl12lts_2025051212log_internal10LogMessage11OstreamView6streamEv(ptr noundef nonnull align 8 dereferenceable(120) %2)
           to label %bb.b unwind label %bb.d
@@ -176,7 +176,9 @@ attributes #9 = { cold nounwind }
 !22 = !{!"_ZTSN6google8protobuf15FieldDescriptorE", !13, i64 0, !14, i64 1, !14, i64 1, !14, i64 1, !14, i64 1, !14, i64 1, !14, i64 1, !4, i64 1, !4, i64 2, !4, i64 3, !14, i64 3, !14, i64 3, !4, i64 3, !5, i64 4, !16, i64 8, !17, i64 16, !18, i64 24, !19, i64 32, !4, i64 40, !4, i64 48, !20, i64 56, !21, i64 64, !21, i64 72, !4, i64 80}
 !23 = !{!22, !4, i64 2}
 !24 = !{i64 -2461722763175790278}
-!25 = !{i64 6308876373471468407}
-!26 = !{!"p1 _ZTSN4absl12lts_2025051212log_internal10LogMessage14LogMessageDataE", !9, i64 0}
-!27 = !{!26, !26, i64 0}
+!25 = !{i8 0, i8 11}
+!26 = !{}
+!27 = !{i64 6308876373471468407}
+!28 = !{!"p1 _ZTSN4absl12lts_2025051212log_internal10LogMessage14LogMessageDataE", !9, i64 0}
+!29 = !{!28, !28, i64 0}
 end_hunk_0

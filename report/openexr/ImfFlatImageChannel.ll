@@ -202,7 +202,7 @@ bb.a:
   tail call void @_ZN7Imf_3_412ImageChannelC2ERNS_10ImageLevelEiib(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(88) %1, i32 noundef %2, i32 noundef %3, i1 noundef zeroext %4)
   store ptr getelementptr inbounds nuw inrange(-16, 48) (i8, ptr @_ZTVN7Imf_3_421TypedFlatImageChannelIN9Imath_3_24halfEEE, i64 16), ptr %0, align 8, !tbaa !9
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false), !tbaa !40
   invoke void @_ZN7Imf_3_412ImageChannel6resizeEv(ptr noundef nonnull align 8 dereferenceable(64) %0)
           to label %.noexc unwind label %bb.b
 
@@ -231,7 +231,7 @@ bb.a:
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 40
   %i.k = load ptr, ptr %i.j, align 8
   invoke void %i.k(ptr noundef nonnull align 8 dereferenceable(64) %0)
-          to label %_ZN7Imf_3_421TypedFlatImageChannelIN9Imath_3_24halfEE6resizeEv.exit unwind label %bb.b, !inline_history !40
+          to label %_ZN7Imf_3_421TypedFlatImageChannelIN9Imath_3_24halfEE6resizeEv.exit unwind label %bb.b, !inline_history !41
 
 _ZN7Imf_3_421TypedFlatImageChannelIN9Imath_3_24halfEE6resizeEv.exit: ; preds = %._crit_edge.i
   ret void
@@ -507,7 +507,7 @@ bb.a:
   tail call void @_ZN7Imf_3_412ImageChannelC2ERNS_10ImageLevelEiib(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(88) %1, i32 noundef %2, i32 noundef %3, i1 noundef zeroext %4)
   store ptr getelementptr inbounds nuw inrange(-16, 48) (i8, ptr @_ZTVN7Imf_3_421TypedFlatImageChannelIfEE, i64 16), ptr %0, align 8, !tbaa !9
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false), !tbaa !42
   invoke void @_ZN7Imf_3_412ImageChannel6resizeEv(ptr noundef nonnull align 8 dereferenceable(64) %0)
           to label %.noexc unwind label %bb.b
 
@@ -536,7 +536,7 @@ bb.a:
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 40
   %i.l = load ptr, ptr %i.k, align 8
   invoke void %i.l(ptr noundef nonnull align 8 dereferenceable(64) %0)
-          to label %_ZN7Imf_3_421TypedFlatImageChannelIfE6resizeEv.exit unwind label %bb.b, !inline_history !41
+          to label %_ZN7Imf_3_421TypedFlatImageChannelIfE6resizeEv.exit unwind label %bb.b, !inline_history !43
 
 _ZN7Imf_3_421TypedFlatImageChannelIfE6resizeEv.exit: ; preds = %._crit_edge.i
   ret void
@@ -779,7 +779,7 @@ bb.a:
   tail call void @_ZN7Imf_3_412ImageChannelC2ERNS_10ImageLevelEiib(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(88) %1, i32 noundef %2, i32 noundef %3, i1 noundef zeroext %4)
   store ptr getelementptr inbounds nuw inrange(-16, 48) (i8, ptr @_ZTVN7Imf_3_421TypedFlatImageChannelIjEE, i64 16), ptr %0, align 8, !tbaa !9
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false), !tbaa !44
   invoke void @_ZN7Imf_3_412ImageChannel6resizeEv(ptr noundef nonnull align 8 dereferenceable(64) %0)
           to label %.noexc unwind label %bb.b
 
@@ -808,7 +808,7 @@ bb.a:
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 40
   %i.l = load ptr, ptr %i.k, align 8
   invoke void %i.l(ptr noundef nonnull align 8 dereferenceable(64) %0)
-          to label %_ZN7Imf_3_421TypedFlatImageChannelIjE6resizeEv.exit unwind label %bb.b, !inline_history !42
+          to label %_ZN7Imf_3_421TypedFlatImageChannelIjE6resizeEv.exit unwind label %bb.b, !inline_history !45
 
 _ZN7Imf_3_421TypedFlatImageChannelIjE6resizeEv.exit: ; preds = %._crit_edge.i
   ret void
@@ -1030,7 +1030,10 @@ attributes #15 = { noreturn nounwind }
 !37 = !{!"_ZTSN7Imf_3_421TypedFlatImageChannelIjEE", !15, i64 0, !36, i64 48, !36, i64 56}
 !38 = !{!37, !36, i64 56}
 !39 = !{!37, !36, i64 48}
-!40 = !{ptr @_ZN7Imf_3_421TypedFlatImageChannelIN9Imath_3_24halfEE6resizeEv}
-!41 = !{ptr @_ZN7Imf_3_421TypedFlatImageChannelIfE6resizeEv}
-!42 = !{ptr @_ZN7Imf_3_421TypedFlatImageChannelIjE6resizeEv}
+!40 = !{!16, !16, i64 0}
+!41 = !{ptr @_ZN7Imf_3_421TypedFlatImageChannelIN9Imath_3_24halfEE6resizeEv}
+!42 = !{!30, !30, i64 0}
+!43 = !{ptr @_ZN7Imf_3_421TypedFlatImageChannelIfE6resizeEv}
+!44 = !{!36, !36, i64 0}
+!45 = !{ptr @_ZN7Imf_3_421TypedFlatImageChannelIjE6resizeEv}
 end_hunk_0

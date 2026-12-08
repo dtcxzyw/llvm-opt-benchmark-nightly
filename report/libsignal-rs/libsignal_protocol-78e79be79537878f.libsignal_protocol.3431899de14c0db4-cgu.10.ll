@@ -204,8 +204,8 @@ switch.lookup:
   %switch.tableidx = add nsw i8 %i.a, -2          ; 2 uses
   %i.b = zext nneg i8 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsp_NtCs4tP8yUXWbFU_18libsignal_protocol8protocolNtB5_21CiphertextMessageTypeNtNtCsgxBkk5gSRhY_4core3fmt5Debug3fmt, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !246
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %switch.tableidx to i64
   %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsp_NtCs4tP8yUXWbFU_18libsignal_protocol8protocolNtB5_21CiphertextMessageTypeNtNtCsgxBkk5gSRhY_4core3fmt5Debug3fmt.35, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
@@ -214,11 +214,11 @@ switch.lookup:
 }
 
 ; Function Attrs: inlinehint nonlazybind uwtable
-define internal noundef ptr @_RNvYNCNKNvNvMNtNtCs9k3SxhrAWiO_3std4hash6randomNtBb_11RandomState3new4KEYS0s_0INtNtNtCsgxBkk5gSRhY_4core3ops8function6FnOnceTINtNtB1l_6option6OptionQIB20_INtNtB1l_4cell4CellTyyEEEEEE9call_onceCs4tP8yUXWbFU_18libsignal_protocol(ptr noalias nofree noundef align 8 dereferenceable_or_null(24) %0) unnamed_addr #3 personality ptr @rust_eh_personality !guid !250 {
+define internal noundef ptr @_RNvYNCNKNvNvMNtNtCs9k3SxhrAWiO_3std4hash6randomNtBb_11RandomState3new4KEYS0s_0INtNtNtCsgxBkk5gSRhY_4core3ops8function6FnOnceTINtNtB1l_6option6OptionQIB20_INtNtB1l_4cell4CellTyyEEEEEE9call_onceCs4tP8yUXWbFU_18libsignal_protocol(ptr noalias nofree noundef align 8 dereferenceable_or_null(24) %0) unnamed_addr #3 personality ptr @rust_eh_personality !guid !251 {
 bb.a:
   %i.a = tail call align 8 ptr @llvm.threadlocal.address.p0(ptr @_RNvNCNKNvNvMNtNtCs9k3SxhrAWiO_3std4hash6randomNtBa_11RandomState3new4KEYS0s_023___RUST_STD_INTERNAL_VAL) ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  %i.c = load i8, ptr %i.b, align 8, !range !14, !noalias !251, !noundef !7
+  %i.c = load i8, ptr %i.b, align 8, !range !14, !noalias !252, !noundef !7
   %i.d = trunc nuw i8 %i.c to i1
   br i1 %i.d, label %_RNCNKNvNvMNtNtCs9k3SxhrAWiO_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0Cs4tP8yUXWbFU_18libsignal_protocol.exit, label %bb.b, !prof !18
 
@@ -232,7 +232,7 @@ _RNCNKNvNvMNtNtCs9k3SxhrAWiO_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0Cs4t
 }
 
 ; Function Attrs: inlinehint nonlazybind uwtable
-define internal void @_RNvYNCNvNvMs_NtCs4tP8yUXWbFU_18libsignal_protocol13sealed_senderNtBb_17SenderCertificate6signer8CERT_MAP0INtNtNtCsgxBkk5gSRhY_4core3ops8function6FnOnceuE9call_onceBd_(ptr dead_on_unwind noalias nofree noundef writable sret([48 x i8]) align 8 captures(none) dereferenceable(48) %0) unnamed_addr #3 personality ptr @rust_eh_personality !guid !252 {
+define internal void @_RNvYNCNvNvMs_NtCs4tP8yUXWbFU_18libsignal_protocol13sealed_senderNtBb_17SenderCertificate6signer8CERT_MAP0INtNtNtCsgxBkk5gSRhY_4core3ops8function6FnOnceuE9call_onceBd_(ptr dead_on_unwind noalias nofree noundef writable sret([48 x i8]) align 8 captures(none) dereferenceable(48) %0) unnamed_addr #3 personality ptr @rust_eh_personality !guid !253 {
 bb.a:
   tail call void @_RINvXs1c_NtNtNtCs9k3SxhrAWiO_3std11collections4hash3mapINtB7_7HashMapmTNtNtCsbwPL7qM37dJ_14libsignal_core5curve9PublicKeyNtNtCs4tP8yUXWbFU_18libsignal_protocol13sealed_sender17ServerCertificateEEINtNtNtNtCsgxBkk5gSRhY_4core4iter6traits7collect12FromIteratorTmB16_EE9from_iterINtNtNtB3e_8adapters3map3MapINtNtNtB3g_5slice4iter4IterTmAhj21_RShEENCNCNvNvMs_B1X_NtB1X_17SenderCertificate6signer8CERT_MAP00EEB1Z_(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(none) dereferenceable(48) %0, ptr noundef nonnull @16, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @16, i64 168))
   ret void
@@ -635,11 +635,12 @@ begin_hunk_1_@llvm.umin.i64
 !243 = !{i64 -3219340051364562166}
 !244 = !{i64 3616558537007043393}
 !245 = !{i8 2, i8 9}
-!246 = distinct !{!246, i1 true, !"_RNCNKNvNvMNtNtCs9k3SxhrAWiO_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0Cs4tP8yUXWbFU_18libsignal_protocol"}
-!247 = distinct !{!247, !246, !"_RNCNKNvNvMNtNtCs9k3SxhrAWiO_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0Cs4tP8yUXWbFU_18libsignal_protocol: argument 0"}
-!248 = distinct !{!248, i1 true, !"_RINvMs0_NtNtNtNtCs9k3SxhrAWiO_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCsgxBkk5gSRhY_4core4cell4CellTyyEEzE11get_or_initNvNvNvMNtNtBe_4hash6randomNtB2d_11RandomState3new4KEYS27___rust_std_internal_init_fnECs4tP8yUXWbFU_18libsignal_protocol"}
-!249 = distinct !{!249, !248, !"_RINvMs0_NtNtNtNtCs9k3SxhrAWiO_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCsgxBkk5gSRhY_4core4cell4CellTyyEEzE11get_or_initNvNvNvMNtNtBe_4hash6randomNtB2d_11RandomState3new4KEYS27___rust_std_internal_init_fnECs4tP8yUXWbFU_18libsignal_protocol: argument 0"}
-!250 = !{i64 -9121218916287441790}
-!251 = !{!249, !247}
-!252 = !{i64 4224635481260818252}
+!246 = !{i8 6, i8 10}
+!247 = distinct !{!247, i1 true, !"_RNCNKNvNvMNtNtCs9k3SxhrAWiO_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0Cs4tP8yUXWbFU_18libsignal_protocol"}
+!248 = distinct !{!248, !247, !"_RNCNKNvNvMNtNtCs9k3SxhrAWiO_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0Cs4tP8yUXWbFU_18libsignal_protocol: argument 0"}
+!249 = distinct !{!249, i1 true, !"_RINvMs0_NtNtNtNtCs9k3SxhrAWiO_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCsgxBkk5gSRhY_4core4cell4CellTyyEEzE11get_or_initNvNvNvMNtNtBe_4hash6randomNtB2d_11RandomState3new4KEYS27___rust_std_internal_init_fnECs4tP8yUXWbFU_18libsignal_protocol"}
+!250 = distinct !{!250, !249, !"_RINvMs0_NtNtNtNtCs9k3SxhrAWiO_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCsgxBkk5gSRhY_4core4cell4CellTyyEEzE11get_or_initNvNvNvMNtNtBe_4hash6randomNtB2d_11RandomState3new4KEYS27___rust_std_internal_init_fnECs4tP8yUXWbFU_18libsignal_protocol: argument 0"}
+!251 = !{i64 -9121218916287441790}
+!252 = !{!250, !248}
+!253 = !{i64 4224635481260818252}
 end_hunk_1

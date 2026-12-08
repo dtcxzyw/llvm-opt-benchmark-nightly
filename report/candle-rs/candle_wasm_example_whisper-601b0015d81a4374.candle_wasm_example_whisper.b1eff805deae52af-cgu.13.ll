@@ -202,8 +202,8 @@ switch.lookup:
   %.val = load i8, ptr %i.a, align 1, !range !24, !noundef !14 ; 2 uses
   %i.b = zext nneg i8 %.val to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCsfh9HxMbthk9_27candle_wasm_example_whisper, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !1677, !noundef !14
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
   %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCsfh9HxMbthk9_27candle_wasm_example_whisper.92, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
@@ -460,12 +460,12 @@ bb.a:
 define hidden void @_RNvXsh_NtNtNtCs5Xr050g3D4S_3std4sync6poison6rwlockINtB5_15RwLockReadGuardNtNtCsltEA4u8Pgfu_11candle_core7storage7StorageENtNtNtCsf3Ta7LF998c_4core3ops4drop4Drop4dropCsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(16) %0) unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load ptr, ptr %i.a, align 8, !nonnull !14, !align !1677, !noundef !14 ; 2 uses
+  %i.b = load ptr, ptr %i.a, align 8, !nonnull !14, !align !1678, !noundef !14 ; 2 uses
   %i.c = atomicrmw add ptr %i.b, i32 -1 release, align 4
   %i.d = add i32 %i.c, -1                         ; 2 uses
   %i.e = and i32 %i.d, -1073741825
   %or.cond = icmp eq i32 %i.e, -2147483648
-  br i1 %or.cond, label %bb.c, label %bb.b, !prof !1678
+  br i1 %or.cond, label %bb.c, label %bb.b, !prof !1679
 
 bb.b:                                             ; preds = %bb.c, %bb.a
   ret void
@@ -480,7 +480,7 @@ define internal noundef ptr @_RNvYNCNKNvNvMNtNtCs5Xr050g3D4S_3std4hash6randomNtB
 bb.a:
   %i.a = tail call align 8 ptr @llvm.threadlocal.address.p0(ptr @_RNvNCNKNvNvMNtNtCs5Xr050g3D4S_3std4hash6randomNtBa_11RandomState3new4KEYS0s_023___RUST_STD_INTERNAL_VAL) ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  %i.c = load i8, ptr %i.b, align 8, !range !19, !noalias !1683, !noundef !14
+  %i.c = load i8, ptr %i.b, align 8, !range !19, !noalias !1684, !noundef !14
   %i.d = trunc nuw i8 %i.c to i1
   br i1 %i.d, label %_RNCNKNvNvMNtNtCs5Xr050g3D4S_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0Csfh9HxMbthk9_27candle_wasm_example_whisper.exit, label %bb.b, !prof !17
 
@@ -883,11 +883,12 @@ begin_hunk_1_@llvm.umin.i8
 !1674 = !{!1671}
 !1675 = !{!1672, !1671}
 !1676 = !{!1672}
-!1677 = !{i64 4}
-!1678 = !{!"branch_weights", i32 1, i32 4001}
-!1679 = distinct !{!1679, i1 true, !"_RNCNKNvNvMNtNtCs5Xr050g3D4S_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0Csfh9HxMbthk9_27candle_wasm_example_whisper"}
-!1680 = distinct !{!1680, !1679, !"_RNCNKNvNvMNtNtCs5Xr050g3D4S_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0Csfh9HxMbthk9_27candle_wasm_example_whisper: argument 0"}
-!1681 = distinct !{!1681, i1 true, !"_RINvMs0_NtNtNtNtCs5Xr050g3D4S_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCsf3Ta7LF998c_4core4cell4CellTyyEEzE11get_or_initNvNvNvMNtNtBe_4hash6randomNtB2d_11RandomState3new4KEYS27___rust_std_internal_init_fnECsfh9HxMbthk9_27candle_wasm_example_whisper"}
-!1682 = distinct !{!1682, !1681, !"_RINvMs0_NtNtNtNtCs5Xr050g3D4S_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCsf3Ta7LF998c_4core4cell4CellTyyEEzE11get_or_initNvNvNvMNtNtBe_4hash6randomNtB2d_11RandomState3new4KEYS27___rust_std_internal_init_fnECsfh9HxMbthk9_27candle_wasm_example_whisper: argument 0"}
-!1683 = !{!1682, !1680}
+!1677 = !{i8 4, i8 15}
+!1678 = !{i64 4}
+!1679 = !{!"branch_weights", i32 1, i32 4001}
+!1680 = distinct !{!1680, i1 true, !"_RNCNKNvNvMNtNtCs5Xr050g3D4S_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0Csfh9HxMbthk9_27candle_wasm_example_whisper"}
+!1681 = distinct !{!1681, !1680, !"_RNCNKNvNvMNtNtCs5Xr050g3D4S_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0Csfh9HxMbthk9_27candle_wasm_example_whisper: argument 0"}
+!1682 = distinct !{!1682, i1 true, !"_RINvMs0_NtNtNtNtCs5Xr050g3D4S_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCsf3Ta7LF998c_4core4cell4CellTyyEEzE11get_or_initNvNvNvMNtNtBe_4hash6randomNtB2d_11RandomState3new4KEYS27___rust_std_internal_init_fnECsfh9HxMbthk9_27candle_wasm_example_whisper"}
+!1683 = distinct !{!1683, !1682, !"_RINvMs0_NtNtNtNtCs5Xr050g3D4S_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCsf3Ta7LF998c_4core4cell4CellTyyEEzE11get_or_initNvNvNvMNtNtBe_4hash6randomNtB2d_11RandomState3new4KEYS27___rust_std_internal_init_fnECsfh9HxMbthk9_27candle_wasm_example_whisper: argument 0"}
+!1684 = !{!1683, !1681}
 end_hunk_1

@@ -204,7 +204,7 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [4 x i8], ptr @switch.table.add_token_with_value, i64 %i.b
-  %switch.load = load i32, ptr %switch.gep, align 4
+  %switch.load = load i32, ptr %switch.gep, align 4, !range !63, !noundef !35
   %i.c = add nsw i32 %.pre, %switch.load          ; 2 uses
   store i32 %i.c, ptr %.phi.trans.insert, align 4, !tbaa !24
   br label %._crit_edge
@@ -235,14 +235,14 @@ bb.b:                                             ; preds = %._crit_edge
   %i.v = zext nneg i32 %i.s to i64
   %i.w = getelementptr [48 x i8], ptr %i.u, i64 %i.v
   %i.x = getelementptr i8, ptr %i.w, i64 -48      ; 4 uses
-  %i.y = load i32, ptr %i.x, align 8, !tbaa !63   ; 3 uses
+  %i.y = load i32, ptr %i.x, align 8, !tbaa !64   ; 3 uses
   %i.z = icmp eq i32 %i.y, 88
   %i.aa = icmp eq i32 %1, 84
   %or.cond = and i1 %i.aa, %i.z
   br i1 %or.cond, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  store i32 15, ptr %i.x, align 8, !tbaa !63
+  store i32 15, ptr %i.x, align 8, !tbaa !64
   br label %.critedge
 
 bb.d:                                             ; preds = %bb.b
@@ -252,7 +252,7 @@ bb.d:                                             ; preds = %bb.b
   br i1 %or.cond3, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
-  store i32 14, ptr %i.x, align 8, !tbaa !63
+  store i32 14, ptr %i.x, align 8, !tbaa !64
   br label %.critedge
 
 bb.f:                                             ; preds = %bb.d
@@ -262,7 +262,7 @@ bb.f:                                             ; preds = %bb.d
   br i1 %or.cond5, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
-  store i32 16, ptr %i.x, align 8, !tbaa !63
+  store i32 16, ptr %i.x, align 8, !tbaa !64
   br label %.critedge
 
 bb.h:                                             ; preds = %bb.f
@@ -429,5 +429,6 @@ attributes #13 = { nounwind allocsize(0) }
 !60 = distinct !{!60, !40}
 !61 = distinct !{!61, !40}
 !62 = distinct !{!62, !40}
-!63 = !{!37, !6, i64 0}
+!63 = !{i32 -1, i32 2}
+!64 = !{!37, !6, i64 0}
 end_hunk_0

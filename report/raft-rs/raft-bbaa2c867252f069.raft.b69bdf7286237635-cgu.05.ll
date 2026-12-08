@@ -202,8 +202,8 @@ switch.lookup:
   %i.a = load i8, ptr %0, align 1, !range !11, !noundef !4 ; 2 uses
   %i.b = zext nneg i8 %i.a to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs_NtNtCsfG1pxJcRFT5_4raft7tracker5stateNtB4_13ProgressStateNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !128, !noundef !4
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
   %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs_NtNtCsfG1pxJcRFT5_4raft7tracker5stateNtB4_13ProgressStateNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.14, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
@@ -225,7 +225,7 @@ bb.a:
 ; Function Attrs: nonlazybind uwtable
 define hidden noundef zeroext i1 @_RNvYNtNtCsexYYUdYSQU6_5alloc6string6StringNtNtCskKLDkoKarTP_4core3fmt5Write9write_fmtCsfG1pxJcRFT5_4raft(ptr noalias nofree noundef align 8 dereferenceable(24) %0, ptr noundef nonnull %1, ptr noundef nonnull %2) unnamed_addr #0 {
 _RNvXs_NvNtNtCskKLDkoKarTP_4core3fmt5Write9write_fmtQNtNtCsexYYUdYSQU6_5alloc6string6StringNtB4_12SpecWriteFmt14spec_write_fmtCsfG1pxJcRFT5_4raft.exit:
-  %i.a = tail call noundef zeroext i1 @_RNvNtCskKLDkoKarTP_4core3fmt5write(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(48) @16, ptr noundef nonnull %1, ptr noundef nonnull %2), !inline_history !128
+  %i.a = tail call noundef zeroext i1 @_RNvNtCskKLDkoKarTP_4core3fmt5write(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(48) @16, ptr noundef nonnull %1, ptr noundef nonnull %2), !inline_history !129
   ret i1 %i.a
 }
 
@@ -552,5 +552,6 @@ attributes #22 = { inlinehint }
 !125 = distinct !{!125, !124, !"_RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VechE15append_elementsCsfG1pxJcRFT5_4raft: argument 0"}
 !126 = !{!122}
 !127 = !{!125, !123}
-!128 = distinct !{null}
+!128 = !{i8 5, i8 10}
+!129 = distinct !{null}
 end_hunk_0

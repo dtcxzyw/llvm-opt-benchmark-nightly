@@ -45,23 +45,23 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d, %bb.c
   store i64 0, ptr %1, align 8, !tbaa !18
   %i.g = getelementptr inbounds nuw i8, ptr %5, i64 64
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.g, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.g, i8 0, i64 24, i1 false), !tbaa !20
   %i.h = call i32 @zng_deflateInit(ptr noundef nonnull %5, i32 noundef %4) #6 ; 2 uses
   %.not = icmp eq i32 %i.h, 0
   br i1 %.not, label %bb.f, label %bb.p
 
 bb.f:                                             ; preds = %bb.e
   %i.i = getelementptr inbounds nuw i8, ptr %5, i64 24
-  store ptr %0, ptr %i.i, align 8, !tbaa !23
+  store ptr %0, ptr %i.i, align 8, !tbaa !24
   %i.j = getelementptr inbounds nuw i8, ptr %5, i64 32 ; 3 uses
-  store i32 0, ptr %i.j, align 8, !tbaa !24
-  store ptr %2, ptr %5, align 8, !tbaa !25
+  store i32 0, ptr %i.j, align 8, !tbaa !25
+  store ptr %2, ptr %5, align 8, !tbaa !26
   %i.k = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 3 uses
-  store i32 0, ptr %i.k, align 8, !tbaa !26
+  store i32 0, ptr %i.k, align 8, !tbaa !27
   br label %bb.g
 
 thread-pre-split:                                 ; preds = %bb.l
-  %.pr = load i32, ptr %i.j, align 8, !tbaa !24
+  %.pr = load i32, ptr %i.j, align 8, !tbaa !25
   br label %bb.g
 
 bb.g:                                             ; preds = %thread-pre-split, %bb.f
@@ -74,7 +74,7 @@ bb.g:                                             ; preds = %thread-pre-split, %
 bb.h:                                             ; preds = %bb.g
   %i.n = call i64 @llvm.umin.i64(i64 %.0, i64 4294967295) ; 3 uses
   %i.o = trunc nuw i64 %i.n to i32
-  store i32 %i.o, ptr %i.j, align 8, !tbaa !24
+  store i32 %i.o, ptr %i.j, align 8, !tbaa !25
   %i.p = call { i64, i1 } @llvm.usub.with.overflow.i64(i64 %.0, i64 %i.n), !nosanitize !12 ; 2 uses
   %i.q = extractvalue { i64, i1 } %i.p, 0, !nosanitize !12 ; 2 uses
   %i.r = extractvalue { i64, i1 } %i.p, 1, !nosanitize !12
@@ -86,14 +86,14 @@ bb.i:                                             ; preds = %bb.h
 
 bb.j:                                             ; preds = %bb.g, %bb.i, %bb.h
   %.1 = phi i64 [ %.0, %bb.g ], [ %i.q, %bb.i ], [ %i.q, %bb.h ]
-  %i.s = load i32, ptr %i.k, align 8, !tbaa !26
+  %i.s = load i32, ptr %i.k, align 8, !tbaa !27
   %i.t = icmp eq i32 %i.s, 0
   br i1 %i.t, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %bb.j
   %i.u = call i64 @llvm.umin.i64(i64 %.019, i64 4294967295) ; 2 uses
   %i.v = trunc nuw i64 %i.u to i32
-  store i32 %i.v, ptr %i.k, align 8, !tbaa !26
+  store i32 %i.v, ptr %i.k, align 8, !tbaa !27
   %i.w = sub nuw i64 %.019, %i.u
   br label %bb.l
 
@@ -107,7 +107,7 @@ bb.l:                                             ; preds = %bb.k, %bb.j
 
 bb.m:                                             ; preds = %bb.l
   %i.aa = getelementptr inbounds nuw i8, ptr %5, i64 40
-  %i.ab = load i64, ptr %i.aa, align 8, !tbaa !28
+  %i.ab = load i64, ptr %i.aa, align 8, !tbaa !29
   br i1 %i.d, label %bb.o, label %bb.n, !prof !16, !nosanitize !12
 
 bb.n:                                             ; preds = %bb.m
@@ -149,14 +149,14 @@ declare i32 @zng_deflateEnd(ptr noundef) local_unnamed_addr #3
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 
 ; Function Attrs: nounwind uwtable
-define dso_local i32 @zng_compress(ptr noundef %0, ptr noundef %1, ptr noundef %2, i64 noundef %3) local_unnamed_addr #0 !func_sanitize !29 {
+define dso_local i32 @zng_compress(ptr noundef %0, ptr noundef %1, ptr noundef %2, i64 noundef %3) local_unnamed_addr #0 !func_sanitize !30 {
 bb.a:
   %i.a = call i32 @zng_compress2(ptr noundef %0, ptr noundef %1, ptr noundef %2, i64 noundef %3, i32 noundef -1)
   ret i32 %i.a
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local i64 @zng_compressBound(i64 noundef %0) local_unnamed_addr #0 !func_sanitize !30 {
+define dso_local i64 @zng_compressBound(i64 noundef %0) local_unnamed_addr #0 !func_sanitize !31 {
 bb.a:
   %i.a = icmp eq i64 %0, 0
   %i.b = zext i1 %i.a to i64                      ; 2 uses
@@ -265,21 +265,22 @@ attributes #7 = { nomerge nounwind }
 !11 = !{!10, !9, i64 0}
 !12 = !{}
 !13 = !{!"branch_weights", i32 1, i32 1048575}
-!14 = distinct !{!14, !27}
+!14 = distinct !{!14, !28}
 !15 = !{i32 -1056584962, i32 1812014688}
 !16 = !{!"branch_weights", i32 1048575, i32 1}
 !17 = !{!"long", !8, i64 0}
 !18 = !{!17, !17, i64 0}
 !19 = !{!"any pointer", !8, i64 0}
-!20 = !{!"p1 omnipotent char", !19, i64 0}
-!21 = !{!"p1 _ZTS14internal_state", !19, i64 0}
-!22 = !{!"zng_stream_s", !20, i64 0, !9, i64 8, !17, i64 16, !20, i64 24, !9, i64 32, !17, i64 40, !20, i64 48, !21, i64 56, !19, i64 64, !19, i64 72, !19, i64 80, !9, i64 88, !9, i64 92, !17, i64 96}
-!23 = !{!22, !20, i64 24}
-!24 = !{!22, !9, i64 32}
-!25 = !{!22, !20, i64 0}
-!26 = !{!22, !9, i64 8}
-!27 = !{!"llvm.loop.mustprogress"}
-!28 = !{!22, !17, i64 40}
-!29 = !{i32 -1056584962, i32 -2084044688}
-!30 = !{i32 -1056584962, i32 -1957182722}
+!20 = !{!19, !19, i64 0}
+!21 = !{!"p1 omnipotent char", !19, i64 0}
+!22 = !{!"p1 _ZTS14internal_state", !19, i64 0}
+!23 = !{!"zng_stream_s", !21, i64 0, !9, i64 8, !17, i64 16, !21, i64 24, !9, i64 32, !17, i64 40, !21, i64 48, !22, i64 56, !19, i64 64, !19, i64 72, !19, i64 80, !9, i64 88, !9, i64 92, !17, i64 96}
+!24 = !{!23, !21, i64 24}
+!25 = !{!23, !9, i64 32}
+!26 = !{!23, !21, i64 0}
+!27 = !{!23, !9, i64 8}
+!28 = !{!"llvm.loop.mustprogress"}
+!29 = !{!23, !17, i64 40}
+!30 = !{i32 -1056584962, i32 -2084044688}
+!31 = !{i32 -1056584962, i32 -1957182722}
 end_hunk_0

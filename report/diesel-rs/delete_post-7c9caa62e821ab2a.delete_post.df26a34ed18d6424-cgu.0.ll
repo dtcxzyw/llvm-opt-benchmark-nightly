@@ -202,8 +202,8 @@ switch.lookup:
   %i.a = load i8, ptr %0, align 1, !range !536, !noundef !6 ; 2 uses
   %i.b = zext nneg i8 %i.a to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsl_NtCsjRvGck33osM_6diesel6resultNtB5_17DatabaseErrorKindNtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !537, !noundef !6
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
   %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsl_NtCsjRvGck33osM_6diesel6resultNtB5_17DatabaseErrorKindNtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt.96, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
@@ -212,7 +212,7 @@ switch.lookup:
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal noundef zeroext i1 @_RNvXsn_NtCs40k4W9msRzi_5alloc5boxedINtB5_3BoxNtNtCsjRvGck33osM_6diesel6result5ErrorENtNtCscI6d9CVNmLh_4core3fmt5Debug3fmtCsj9PhBAIfT7c_11delete_post(ptr noalias noundef readonly align 8 captures(none) dereferenceable(8) %0, ptr noalias noundef align 8 dereferenceable(24) %1) unnamed_addr #1 !guid !537 {
+define internal noundef zeroext i1 @_RNvXsn_NtCs40k4W9msRzi_5alloc5boxedINtB5_3BoxNtNtCsjRvGck33osM_6diesel6result5ErrorENtNtCscI6d9CVNmLh_4core3fmt5Debug3fmtCsj9PhBAIfT7c_11delete_post(ptr noalias noundef readonly align 8 captures(none) dereferenceable(8) %0, ptr noalias noundef align 8 dereferenceable(24) %1) unnamed_addr #1 !guid !538 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !nonnull !6, !noundef !6
   %i.b = tail call noundef zeroext i1 @_RNvXsk_NtCsjRvGck33osM_6diesel6resultNtB5_5ErrorNtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.a, ptr noalias noundef nonnull align 8 dereferenceable(24) %1)
@@ -220,7 +220,7 @@ bb.a:
 }
 
 ; Function Attrs: inlinehint nonlazybind uwtable
-define internal noundef zeroext i1 @_RNvXsq_NtCs40k4W9msRzi_5alloc6stringNtB5_6StringNtNtCscI6d9CVNmLh_4core3fmt7Display3fmt(ptr noalias noundef readonly align 8 captures(none) dereferenceable(24) %0, ptr noalias noundef align 8 dereferenceable(24) %1) unnamed_addr #3 !guid !538 {
+define internal noundef zeroext i1 @_RNvXsq_NtCs40k4W9msRzi_5alloc6stringNtB5_6StringNtNtCscI6d9CVNmLh_4core3fmt7Display3fmt(ptr noalias noundef readonly align 8 captures(none) dereferenceable(24) %0, ptr noalias noundef align 8 dereferenceable(24) %1) unnamed_addr #3 !guid !539 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !nonnull !6, !noundef !6
@@ -231,7 +231,7 @@ bb.a:
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal void @_RNvYRINtNtNtCsjRvGck33osM_6diesel13query_builder16delete_statement15DeleteStatementNtNtNtCs5j5LbXaSBog_29getting_started_step_3_sqlite6schema5posts5tableINtNtB8_12where_clause11WhereClauseINtNtNtBa_10expression7grouped7GroupedINtNtB35_9operators4LikeNtNtB1l_7columns5titleINtNtB35_5bound5BoundNtNtBa_9sql_types4TextNtNtCs40k4W9msRzi_5alloc6string6StringEEEEEINtB8_13QueryFragmentNtNtNtBa_6sqlite7backend6SqliteE13collect_bindsCsj9PhBAIfT7c_11delete_post(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) %0, ptr noalias noundef readonly align 8 captures(none) dereferenceable(8) %1, ptr noalias noundef align 8 dereferenceable(24) %2, ptr noalias noundef nonnull %3, ptr noalias noundef nonnull readonly captures(address, read_provenance) %4) unnamed_addr #1 !guid !539 {
+define internal void @_RNvYRINtNtNtCsjRvGck33osM_6diesel13query_builder16delete_statement15DeleteStatementNtNtNtCs5j5LbXaSBog_29getting_started_step_3_sqlite6schema5posts5tableINtNtB8_12where_clause11WhereClauseINtNtNtBa_10expression7grouped7GroupedINtNtB35_9operators4LikeNtNtB1l_7columns5titleINtNtB35_5bound5BoundNtNtBa_9sql_types4TextNtNtCs40k4W9msRzi_5alloc6string6StringEEEEEINtB8_13QueryFragmentNtNtNtBa_6sqlite7backend6SqliteE13collect_bindsCsj9PhBAIfT7c_11delete_post(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) %0, ptr noalias noundef readonly align 8 captures(none) dereferenceable(8) %1, ptr noalias noundef align 8 dereferenceable(24) %2, ptr noalias noundef nonnull %3, ptr noalias noundef nonnull readonly captures(address, read_provenance) %4) unnamed_addr #1 !guid !540 {
 bb.a:
   %i.a = alloca [32 x i8], align 8                ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
@@ -248,7 +248,7 @@ bb.a:
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal void @_RNvYRINtNtNtCsjRvGck33osM_6diesel13query_builder16delete_statement15DeleteStatementNtNtNtCs5j5LbXaSBog_29getting_started_step_3_sqlite6schema5posts5tableINtNtB8_12where_clause11WhereClauseINtNtNtBa_10expression7grouped7GroupedINtNtB35_9operators4LikeNtNtB1l_7columns5titleINtNtB35_5bound5BoundNtNtBa_9sql_types4TextNtNtCs40k4W9msRzi_5alloc6string6StringEEEEEINtB8_13QueryFragmentNtNtNtBa_6sqlite7backend6SqliteE25is_safe_to_cache_preparedCsj9PhBAIfT7c_11delete_post(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) initializes((0, 9)) %0, ptr noalias noundef readonly align 8 captures(none) dereferenceable(8) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %2) unnamed_addr #1 !guid !540 {
+define internal void @_RNvYRINtNtNtCsjRvGck33osM_6diesel13query_builder16delete_statement15DeleteStatementNtNtNtCs5j5LbXaSBog_29getting_started_step_3_sqlite6schema5posts5tableINtNtB8_12where_clause11WhereClauseINtNtNtBa_10expression7grouped7GroupedINtNtB35_9operators4LikeNtNtB1l_7columns5titleINtNtB35_5bound5BoundNtNtBa_9sql_types4TextNtNtCs40k4W9msRzi_5alloc6string6StringEEEEEINtB8_13QueryFragmentNtNtNtBa_6sqlite7backend6SqliteE25is_safe_to_cache_preparedCsj9PhBAIfT7c_11delete_post(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) initializes((0, 9)) %0, ptr noalias noundef readonly align 8 captures(none) dereferenceable(8) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %2) unnamed_addr #1 !guid !541 {
 bb.a:
   %i.a = alloca [32 x i8], align 8                ; 6 uses
   %i.b = alloca [32 x i8], align 8                ; 6 uses
@@ -287,7 +287,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal void @_RNvYRINtNtNtCsjRvGck33osM_6diesel13query_builder16delete_statement15DeleteStatementNtNtNtCs5j5LbXaSBog_29getting_started_step_3_sqlite6schema5posts5tableINtNtB8_12where_clause11WhereClauseINtNtNtBa_10expression7grouped7GroupedINtNtB35_9operators4LikeNtNtB1l_7columns5titleINtNtB35_5bound5BoundNtNtBa_9sql_types4TextNtNtCs40k4W9msRzi_5alloc6string6StringEEEEEINtB8_13QueryFragmentNtNtNtBa_6sqlite7backend6SqliteE6to_sqlCsj9PhBAIfT7c_11delete_post(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) %0, ptr noalias noundef readonly align 8 captures(none) dereferenceable(8) %1, ptr noalias noundef align 8 dereferenceable(24) %2, ptr noalias noundef nonnull readonly captures(address, read_provenance) %3) unnamed_addr #1 !guid !541 {
+define internal void @_RNvYRINtNtNtCsjRvGck33osM_6diesel13query_builder16delete_statement15DeleteStatementNtNtNtCs5j5LbXaSBog_29getting_started_step_3_sqlite6schema5posts5tableINtNtB8_12where_clause11WhereClauseINtNtNtBa_10expression7grouped7GroupedINtNtB35_9operators4LikeNtNtB1l_7columns5titleINtNtB35_5bound5BoundNtNtBa_9sql_types4TextNtNtCs40k4W9msRzi_5alloc6string6StringEEEEEINtB8_13QueryFragmentNtNtNtBa_6sqlite7backend6SqliteE6to_sqlCsj9PhBAIfT7c_11delete_post(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) %0, ptr noalias noundef readonly align 8 captures(none) dereferenceable(8) %1, ptr noalias noundef align 8 dereferenceable(24) %2, ptr noalias noundef nonnull readonly captures(address, read_provenance) %3) unnamed_addr #1 !guid !542 {
 bb.a:
   %i.a = alloca [32 x i8], align 8                ; 7 uses
   %i.b = alloca [1 x i8], align 1                 ; 4 uses
@@ -308,7 +308,7 @@ bb.a:
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal void @_RNvYRINtNtNtCsjRvGck33osM_6diesel13query_builder16delete_statement15DeleteStatementNtNtNtCs5j5LbXaSBog_29getting_started_step_3_sqlite6schema5posts5tableINtNtB8_12where_clause11WhereClauseINtNtNtBa_10expression7grouped7GroupedINtNtB35_9operators4LikeNtNtB1l_7columns5titleINtNtB35_5bound5BoundNtNtBa_9sql_types4TextNtNtCs40k4W9msRzi_5alloc6string6StringEEEEEINtB8_13QueryFragmentNtNtNtBa_6sqlite7backend6SqliteE7is_noopCsj9PhBAIfT7c_11delete_post(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) initializes((0, 9)) %0, ptr noalias noundef readonly align 8 captures(none) dereferenceable(8) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %2) unnamed_addr #1 !guid !542 {
+define internal void @_RNvYRINtNtNtCsjRvGck33osM_6diesel13query_builder16delete_statement15DeleteStatementNtNtNtCs5j5LbXaSBog_29getting_started_step_3_sqlite6schema5posts5tableINtNtB8_12where_clause11WhereClauseINtNtNtBa_10expression7grouped7GroupedINtNtB35_9operators4LikeNtNtB1l_7columns5titleINtNtB35_5bound5BoundNtNtBa_9sql_types4TextNtNtCs40k4W9msRzi_5alloc6string6StringEEEEEINtB8_13QueryFragmentNtNtNtBa_6sqlite7backend6SqliteE7is_noopCsj9PhBAIfT7c_11delete_post(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) initializes((0, 9)) %0, ptr noalias noundef readonly align 8 captures(none) dereferenceable(8) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %2) unnamed_addr #1 !guid !543 {
 bb.a:
   %i.a = alloca [32 x i8], align 8                ; 6 uses
   %i.b = alloca [32 x i8], align 8                ; 6 uses
@@ -503,7 +503,7 @@ declare void @_RNvMsa_NtCscI6d9CVNmLh_4core3fmtNtB5_9Formatter10debug_list(ptr d
 declare noundef zeroext i1 @_RNvMs5_NtNtCscI6d9CVNmLh_4core3fmt8buildersNtB5_9DebugList6finish(ptr noalias noundef align 8 dereferenceable(16)) unnamed_addr #1
 
 ; Function Attrs: nonlazybind
-define noundef i32 @main(i32 %0, ptr %1) unnamed_addr #14 !guid !543 {
+define noundef i32 @main(i32 %0, ptr %1) unnamed_addr #14 !guid !544 {
 bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 4 uses
   %i.b = sext i32 %0 to i64
@@ -906,11 +906,12 @@ begin_hunk_1_@llvm.experimental.noalias.scope.decl
 !534 = !{i64 8863366701129727125}
 !535 = !{i64 -2039601268497198658}
 !536 = !{i8 0, i8 11}
-!537 = !{i64 -6223275646139351270}
-!538 = !{i64 -2074678286732851105}
-!539 = !{i64 1228216851900693888}
-!540 = !{i64 -4457770651640911431}
-!541 = !{i64 4711623940600318866}
-!542 = !{i64 6644965055490208266}
-!543 = !{i64 -2624081020897602054}
+!537 = !{i8 7, i8 21}
+!538 = !{i64 -6223275646139351270}
+!539 = !{i64 -2074678286732851105}
+!540 = !{i64 1228216851900693888}
+!541 = !{i64 -4457770651640911431}
+!542 = !{i64 4711623940600318866}
+!543 = !{i64 6644965055490208266}
+!544 = !{i64 -2624081020897602054}
 end_hunk_1

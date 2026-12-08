@@ -202,7 +202,7 @@ bb.a:
   %i.d = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 88), align 8, !tbaa !62 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 3912
   %i.f = getelementptr inbounds nuw i8, ptr %i.d, i64 3872
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.e, i8 0, i64 40, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.e, i8 0, i64 40, i1 false), !tbaa !106
   %i.g = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull %i.f) #10 ; 0 uses
   ret void
 }
@@ -297,12 +297,12 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.d = tail call i64 @gtk_widget_get_type() #13 ; 2 uses
-  %i.e = load ptr, ptr %i.c, align 8, !tbaa !108  ; 2 uses
+  %i.e = load ptr, ptr %i.c, align 8, !tbaa !109  ; 2 uses
   %.not19 = icmp eq ptr %i.e, null
   br i1 %.not19, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.f = load i64, ptr %i.e, align 8, !tbaa !110
+  %i.f = load i64, ptr %i.e, align 8, !tbaa !111
   %i.g = icmp eq i64 %i.f, %i.d
   br i1 %i.g, label %.critedge, label %bb.d
 
@@ -557,9 +557,10 @@ attributes #14 = { nounwind willreturn memory(read) }
 !103 = !{!20, !20, i64 0}
 !104 = !{!"_GList", !11, i64 0, !20, i64 8, !20, i64 16}
 !105 = !{!104, !11, i64 0}
-!106 = !{!"p1 _ZTS11_GTypeClass", !11, i64 0}
-!107 = !{!"_GTypeInstance", !106, i64 0}
-!108 = !{!107, !106, i64 0}
-!109 = !{!"_GTypeClass", !55, i64 0}
-!110 = !{!109, !55, i64 0}
+!106 = !{!11, !11, i64 0}
+!107 = !{!"p1 _ZTS11_GTypeClass", !11, i64 0}
+!108 = !{!"_GTypeInstance", !107, i64 0}
+!109 = !{!108, !107, i64 0}
+!110 = !{!"_GTypeClass", !55, i64 0}
+!111 = !{!110, !55, i64 0}
 end_hunk_0

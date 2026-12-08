@@ -204,9 +204,9 @@ js_mutex_lock.exit:                               ; preds = %bb.a
 
 bb.c:                                             ; preds = %js_mutex_lock.exit
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(208) @stats_max, ptr noundef nonnull align 8 dereferenceable(208) %2, i64 208, i1 false), !tbaa.struct !82
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(208) @stats_min, ptr noundef nonnull align 8 dereferenceable(208) %2, i64 208, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(208) @stats_all, ptr noundef nonnull align 8 dereferenceable(208) %2, i64 208, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(208) @stats_avg, ptr noundef nonnull align 8 dereferenceable(208) %2, i64 208, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(208) @stats_min, ptr noundef nonnull align 8 dereferenceable(208) %2, i64 208, i1 false), !tbaa.struct !82
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(208) @stats_all, ptr noundef nonnull align 8 dereferenceable(208) %2, i64 208, i1 false), !tbaa.struct !82
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(208) @stats_avg, ptr noundef nonnull align 8 dereferenceable(208) %2, i64 208, i1 false), !tbaa.struct !82
   %i.e = load ptr, ptr @stats_min_filename, align 8, !tbaa !29
   call void @free(ptr noundef %i.e) #39
   %i.f = call noalias ptr @strdup(ptr noundef %1) #39
@@ -609,7 +609,7 @@ bb.c:                                             ; preds = %js_mutex_lock.exit
   %i.k = getelementptr inbounds nuw i8, ptr %i.h, i64 8
   store ptr %i.j, ptr %i.k, align 8, !tbaa !48
   store ptr %i.h, ptr %i.j, align 8, !tbaa !53
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.g, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.g, i8 0, i64 16, i1 false), !tbaa !131
   %i.l = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull %i.c) #39
   %.not.i17 = icmp eq i32 %i.l, 0
   br i1 %.not.i17, label %js_mutex_unlock.exit, label %bb.d
@@ -717,7 +717,7 @@ js_mutex_lock.exit:                               ; preds = %bb.e
   %i.ab = getelementptr inbounds nuw i8, ptr %.043, i64 8
   %.0 = load ptr, ptr %i.ab, align 8, !tbaa !48   ; 2 uses
   %.not35 = icmp eq ptr %.0, %i.p
-  br i1 %.not35, label %._crit_edge, label %.lr.ph, !llvm.loop !131
+  br i1 %.not35, label %._crit_edge, label %.lr.ph, !llvm.loop !132
 
 ._crit_edge:                                      ; preds = %.lr.ph, %js_mutex_lock.exit
   %i.ac = getelementptr inbounds nuw i8, ptr %i.d, i64 40 ; 2 uses
@@ -738,7 +738,7 @@ bb.h:                                             ; preds = %.lr.ph.i
   %i.ae = getelementptr inbounds nuw i8, ptr %.010.i, i64 8
   %.0.i = load ptr, ptr %i.ae, align 8, !tbaa !48 ; 2 uses
   %.not.not.i = icmp eq ptr %.0.i, %i.p
-  br i1 %.not.not.i, label %.loopexit, label %.lr.ph.i, !llvm.loop !132
+  br i1 %.not.not.i, label %.loopexit, label %.lr.ph.i, !llvm.loop !133
 
 .lr.ph.i:                                         ; preds = %js_cond_broadcast.exit, %bb.h
   %.010.i = phi ptr [ %.0.i, %bb.h ], [ %.08.i, %js_cond_broadcast.exit ] ; 2 uses
@@ -750,7 +750,7 @@ bb.h:                                             ; preds = %.lr.ph.i
 is_broadcast_pending.exit:                        ; preds = %.lr.ph.i
   %i.ai = call i32 @pthread_cond_wait(ptr noundef nonnull %i.ac, ptr noundef %i.d) #39
   %.not.i37 = icmp eq i32 %i.ai, 0
-  br i1 %.not.i37, label %js_cond_broadcast.exit, label %bb.i, !llvm.loop !133
+  br i1 %.not.i37, label %js_cond_broadcast.exit, label %bb.i, !llvm.loop !134
 
 bb.i:                                             ; preds = %is_broadcast_pending.exit
   call void @abort() #41
@@ -1062,7 +1062,7 @@ js_mutex_lock.exit:                               ; preds = %bb.j, %bb.l
 bb.l:                                             ; preds = %js_mutex_lock.exit
   %i.am = call i32 @pthread_cond_wait(ptr noundef nonnull %i.z, ptr noundef %i.c) #39
   %.not.i68 = icmp eq i32 %i.am, 0
-  br i1 %.not.i68, label %js_mutex_lock.exit, label %bb.m, !llvm.loop !134
+  br i1 %.not.i68, label %js_mutex_lock.exit, label %bb.m, !llvm.loop !135
 
 bb.m:                                             ; preds = %bb.l
   call void @abort() #41
@@ -1420,8 +1420,9 @@ attributes #47 = { cold noreturn nounwind }
 !128 = !{!127, !20, i64 18}
 !129 = distinct !{null}
 !130 = distinct !{!130, !34}
-!131 = distinct !{!131, !34}
+!131 = !{!44, !44, i64 0}
 !132 = distinct !{!132, !34}
 !133 = distinct !{!133, !34}
 !134 = distinct !{!134, !34}
+!135 = distinct !{!135, !34}
 end_hunk_1
