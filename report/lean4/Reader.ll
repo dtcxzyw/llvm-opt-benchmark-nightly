@@ -204,8 +204,8 @@ lean_obj_tag.exit.i:                              ; preds = %bb.e, %bb.d
 switch.lookup:                                    ; preds = %lean_obj_tag.exit.i
   %i.z = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.l_Std_Http_Protocol_H1_Reader_needsMoreInput___boxed, i64 %i.z
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !23, !noundef !24
+  %switch.ext = zext nneg i8 %switch.load to i64
   br label %l_Std_Http_Protocol_H1_Reader_needsMoreInput___redArg.exit
 
 l_Std_Http_Protocol_H1_Reader_needsMoreInput___redArg.exit: ; preds = %lean_obj_tag.exit.i, %switch.lookup, %lean_nat_le.exit.i
@@ -366,8 +366,8 @@ lean_obj_tag.exit.i:                              ; preds = %bb.e, %bb.d
 switch.lookup:                                    ; preds = %lean_obj_tag.exit.i
   %i.z = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.l_Std_Http_Protocol_H1_Reader_needsMoreInput___boxed, i64 %i.z
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !23, !noundef !24
+  %switch.ext = zext nneg i8 %switch.load to i64
   br label %l_Std_Http_Protocol_H1_Reader_needsMoreInput.exit
 
 l_Std_Http_Protocol_H1_Reader_needsMoreInput.exit: ; preds = %lean_obj_tag.exit.i, %switch.lookup, %lean_nat_le.exit.i
@@ -770,4 +770,6 @@ attributes #8 = { noreturn nounwind }
 !20 = !{!"short", !5, i64 0}
 !21 = !{!20, !20, i64 0}
 !22 = !{!5, !5, i64 0}
+!23 = !{i8 1, i8 4}
+!24 = !{}
 end_hunk_1

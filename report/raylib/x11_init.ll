@@ -204,7 +204,7 @@ bb.gd:                                            ; preds = %bb.bp
 
 switch.lookup:                                    ; preds = %bb.bo
   %switch.gep = getelementptr inbounds nuw [2 x i8], ptr @switch.table._glfwInitX11, i64 %switch.tableidx
-  %switch.load = load i16, ptr %switch.gep, align 2
+  %switch.load = load i16, ptr %switch.gep, align 2, !range !14
   br label %translateKeySyms.exit.i.i
 
 translateKeySyms.exit.i.i:                        ; preds = %switch.lookup, %bb.gd, %bb.gc, %bb.gb, %bb.ga, %bb.fz, %bb.fy, %bb.fx, %bb.fw, %bb.fv, %bb.fu, %bb.ft, %bb.fs, %bb.fr, %bb.fq, %bb.fp, %bb.fo, %bb.fn, %bb.fm, %bb.fl, %bb.fk, %bb.fj, %bb.fi, %bb.fh, %bb.fg, %bb.ff, %bb.fe, %bb.fd, %bb.fc, %bb.fb, %bb.fa, %bb.ez, %bb.ey, %bb.ex, %bb.ew, %bb.ev, %bb.eu, %bb.et, %bb.es, %bb.er, %bb.eq, %bb.ep, %bb.eo, %bb.en, %bb.em, %bb.el, %bb.ek, %bb.ej, %bb.ei, %bb.eh, %bb.eg, %bb.ef, %bb.ee, %bb.ed, %bb.ec, %bb.eb, %bb.ea, %bb.dz, %bb.dy, %bb.dx, %bb.dw, %bb.dv, %bb.du, %bb.dt, %bb.ds, %bb.dr, %bb.dq, %bb.dp, %bb.do, %bb.dn, %bb.dm, %bb.dl, %bb.dk, %bb.dj, %bb.di, %bb.dh, %bb.dg, %bb.df, %bb.de, %bb.dd, %bb.dc, %bb.db, %bb.da, %bb.cz, %bb.cy, %bb.cx, %bb.cw, %bb.cv, %bb.cu, %bb.ct, %bb.cs, %bb.cr, %bb.cq, %bb.cp, %bb.co, %bb.cn, %bb.cm, %bb.cl, %bb.ck, %bb.cj, %bb.ci, %bb.ch, %bb.cg, %bb.cf, %bb.ce, %bb.cd, %bb.cc, %bb.cb, %bb.ca, %bb.bz, %bb.by, %bb.bx, %bb.bw, %bb.bv, %bb.bu, %bb.bt, %bb.bs, %bb.br, %bb.bq, %bb.bp
@@ -607,7 +607,7 @@ bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
   store ptr null, ptr %i.a, align 8
   %i.f = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 137656), align 8
-  %i.g = call ptr (ptr, ...) %i.f(ptr noundef nonnull %i.e, ptr noundef nonnull @.str.337, ptr noundef nonnull %i.a, ptr noundef null) #12, !inline_history !16
+  %i.g = call ptr (ptr, ...) %i.f(ptr noundef nonnull %i.e, ptr noundef nonnull @.str.337, ptr noundef nonnull %i.a, ptr noundef null) #12, !inline_history !17
   %.not.i = icmp eq ptr %i.g, null
   br i1 %.not.i, label %.preheader.i, label %hasUsableInputMethodStyle.exit.thread
 
@@ -637,7 +637,7 @@ bb.e:                                             ; preds = %bb.d, %.lr.ph.i
 
 hasUsableInputMethodStyle.exit.thread9:           ; preds = %bb.d, %.preheader.i
   %i.o = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 137600), align 8
-  %i.p = call i32 %i.o(ptr noundef nonnull %i.h) #12, !inline_history !16 ; 0 uses
+  %i.p = call i32 %i.o(ptr noundef nonnull %i.h) #12, !inline_history !17 ; 0 uses
   br label %hasUsableInputMethodStyle.exit.thread
 
 hasUsableInputMethodStyle.exit.thread:            ; preds = %bb.c, %hasUsableInputMethodStyle.exit.thread9
@@ -650,7 +650,7 @@ hasUsableInputMethodStyle.exit.thread:            ; preds = %bb.c, %hasUsableInp
 
 bb.f:                                             ; preds = %bb.e
   %i.t = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 137600), align 8
-  %i.u = call i32 %i.t(ptr noundef nonnull %i.h) #12, !inline_history !16 ; 0 uses
+  %i.u = call i32 %i.t(ptr noundef nonnull %i.h) #12, !inline_history !17 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #12
   %.pr = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 133944), align 8 ; 2 uses
   %.not5 = icmp eq ptr %.pr, null
@@ -762,8 +762,9 @@ attributes #14 = { nounwind willreturn memory(none) }
 !10 = distinct !{null, null, null}
 !11 = distinct !{null}
 !12 = distinct !{null, ptr @_glfwCreateNativeCursorX11}
-!13 = distinct !{!13, !14, !15}
-!14 = !{!"llvm.loop.isvectorized", i32 1}
-!15 = !{!"llvm.loop.unroll.runtime.disable"}
-!16 = distinct !{null}
+!13 = distinct !{!13, !15, !16}
+!14 = !{i16 320, i16 337}
+!15 = !{!"llvm.loop.isvectorized", i32 1}
+!16 = !{!"llvm.loop.unroll.runtime.disable"}
+!17 = distinct !{null}
 end_hunk_1

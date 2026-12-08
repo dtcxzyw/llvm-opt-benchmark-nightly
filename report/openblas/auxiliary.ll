@@ -18,12 +18,12 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i8 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [4 x i8], ptr @switch.table.get_transpose_type, i64 %i.b
-  %switch.load = load i32, ptr %switch.gep, align 4
+  %switch.load = load i32, ptr %switch.gep, align 4, !range !10, !noundef !8
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %switch.lookup
   %.sink = phi i32 [ %switch.load, %switch.lookup ], [ -1, %bb.a ]
-  store i32 %.sink, ptr %1, align 4, !tbaa !8
+  store i32 %.sink, ptr %1, align 4, !tbaa !9
   ret void
 }
 
@@ -46,7 +46,7 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.a, %bb.a, %bb.b, %bb.c
   %.sink = phi i32 [ 122, %bb.b ], [ -1, %bb.c ], [ 121, %bb.a ], [ 121, %bb.a ]
-  store i32 %.sink, ptr %1, align 4, !tbaa !8
+  store i32 %.sink, ptr %1, align 4, !tbaa !9
   ret void
 }
 
@@ -61,12 +61,12 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i8 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [4 x i8], ptr @switch.table.get_diag_type, i64 %i.b
-  %switch.load = load i32, ptr %switch.gep, align 4
+  %switch.load = load i32, ptr %switch.gep, align 4, !range !11, !noundef !8
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %switch.lookup
   %.sink = phi i32 [ %switch.load, %switch.lookup ], [ -1, %bb.a ]
-  store i32 %.sink, ptr %1, align 4, !tbaa !8
+  store i32 %.sink, ptr %1, align 4, !tbaa !9
   ret void
 }
 
@@ -81,12 +81,12 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i8 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [4 x i8], ptr @switch.table.get_side_type, i64 %i.b
-  %switch.load = load i32, ptr %switch.gep, align 4
+  %switch.load = load i32, ptr %switch.gep, align 4, !range !12, !noundef !8
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %switch.lookup
   %.sink = phi i32 [ %switch.load, %switch.lookup ], [ -1, %bb.a ]
-  store i32 %.sink, ptr %1, align 4, !tbaa !8
+  store i32 %.sink, ptr %1, align 4, !tbaa !9
   ret void
 }
 
@@ -104,5 +104,9 @@ attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memor
 !5 = !{!"int", !4, i64 0}
 !6 = !{!"__libc_errno", !5, i64 0}
 !7 = !{!6, !5, i64 0}
-!8 = !{!5, !5, i64 0}
+!8 = !{}
+!9 = !{!5, !5, i64 0}
+!10 = !{i32 -1, i32 114}
+!11 = !{i32 -1, i32 133}
+!12 = !{i32 -1, i32 143}
 end_hunk_0

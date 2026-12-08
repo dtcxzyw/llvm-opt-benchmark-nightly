@@ -204,8 +204,8 @@ switch.lookup:
   %.val = load i8, ptr %i.a, align 1, !range !115, !noundef !6 ; 2 uses
   %i.b = zext nneg i8 %.val to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtCslpwiOMB70Kp_8protobuf11wire_format8WireTypeNtB6_5Debug3fmtCsfG1pxJcRFT5_4raft, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !116, !noundef !6
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
   %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtCslpwiOMB70Kp_8protobuf11wire_format8WireTypeNtB6_5Debug3fmtCsfG1pxJcRFT5_4raft.23, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
@@ -306,7 +306,7 @@ bb.i:                                             ; preds = %bb.g
 bb.j:                                             ; preds = %.lr.ph19
   %i.ak = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #18, !noalias !118
+  tail call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #18, !noalias !119
   unreachable
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueSNtNtNtCs9RMo4C3Dvu6_10raft_proto6protos7eraftpb5EntryECsfG1pxJcRFT5_4raft.exit: ; preds = %bb.f
@@ -611,7 +611,8 @@ attributes #23 = { noinline }
 !113 = !{!106, !107, !103, !104}
 !114 = !{!107, !104}
 !115 = !{i8 0, i8 6}
-!116 = distinct !{!116, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueSNtNtNtCs9RMo4C3Dvu6_10raft_proto6protos7eraftpb5EntryECsfG1pxJcRFT5_4raft"}
-!117 = distinct !{!117, !116, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueSNtNtNtCs9RMo4C3Dvu6_10raft_proto6protos7eraftpb5EntryECsfG1pxJcRFT5_4raft: argument 0"}
-!118 = !{!117}
+!116 = !{i8 14, i8 24}
+!117 = distinct !{!117, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueSNtNtNtCs9RMo4C3Dvu6_10raft_proto6protos7eraftpb5EntryECsfG1pxJcRFT5_4raft"}
+!118 = distinct !{!118, !117, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueSNtNtNtCs9RMo4C3Dvu6_10raft_proto6protos7eraftpb5EntryECsfG1pxJcRFT5_4raft: argument 0"}
+!119 = !{!118}
 end_hunk_0

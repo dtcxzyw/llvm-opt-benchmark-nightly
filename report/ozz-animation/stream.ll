@@ -202,7 +202,7 @@ define dso_local void @_ZN3ozz2io12MemoryStreamC2Ev(ptr nofree noundef nonnull w
 bb.a:
   store ptr getelementptr inbounds nuw inrange(-16, 64) (i8, ptr @_ZTVN3ozz2io12MemoryStreamE, i64 16), ptr %0, align 8, !tbaa !10
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, i8 0, i64 24, i1 false), !tbaa !24
   ret void
 }
 
@@ -240,7 +240,7 @@ define dso_local void @_ZN3ozz2io12MemoryStreamD0Ev(ptr noundef nonnull align 8 
 bb.a:
   store ptr getelementptr inbounds nuw inrange(-16, 64) (i8, ptr @_ZTVN3ozz2io12MemoryStreamE, i64 16), ptr %0, align 8, !tbaa !10
   %i.a = invoke noundef ptr @_ZN3ozz6memory17default_allocatorEv()
-          to label %bb.b unwind label %bb.c, !inline_history !24 ; 2 uses
+          to label %bb.b unwind label %bb.c, !inline_history !25 ; 2 uses
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -249,13 +249,13 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   %i.f = load ptr, ptr %i.e, align 8
   invoke void %i.f(ptr noundef nonnull align 8 dereferenceable(8) %i.a, ptr noundef %i.c)
-          to label %_ZN3ozz2io12MemoryStreamD2Ev.exit unwind label %bb.c, !inline_history !24
+          to label %_ZN3ozz2io12MemoryStreamD2Ev.exit unwind label %bb.c, !inline_history !25
 
 bb.c:                                             ; preds = %bb.b, %bb.a
   %i.g = landingpad { ptr, i32 }
           catch ptr null
   %i.h = extractvalue { ptr, i32 } %i.g, 0
-  tail call void @__clang_call_terminate(ptr %i.h) #17, !inline_history !24
+  tail call void @__clang_call_terminate(ptr %i.h) #17, !inline_history !25
   unreachable
 
 _ZN3ozz2io12MemoryStreamD2Ev.exit:                ; preds = %bb.b
@@ -335,7 +335,7 @@ bb.e:                                             ; preds = %bb.d
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !10
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 16
   %i.s = load ptr, ptr %i.r, align 8
-  %i.t = tail call noundef ptr %i.s(ptr noundef nonnull align 8 dereferenceable(8) %i.p, i64 noundef %i.o, i64 noundef 16), !inline_history !25 ; 3 uses
+  %i.t = tail call noundef ptr %i.s(ptr noundef nonnull align 8 dereferenceable(8) %i.p, i64 noundef %i.o, i64 noundef 16), !inline_history !26 ; 3 uses
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !18   ; 2 uses
   %.not.i = icmp eq ptr %i.v, null
@@ -352,7 +352,7 @@ bb.f:                                             ; preds = %bb.e
   %i.z = load ptr, ptr %i.x, align 8, !tbaa !10
   %i.aa = getelementptr inbounds nuw i8, ptr %i.z, i64 24
   %i.ab = load ptr, ptr %i.aa, align 8
-  tail call void %i.ab(ptr noundef nonnull align 8 dereferenceable(8) %i.x, ptr noundef %i.y), !inline_history !25
+  tail call void %i.ab(ptr noundef nonnull align 8 dereferenceable(8) %i.x, ptr noundef %i.y), !inline_history !26
   store ptr %i.t, ptr %i.u, align 8, !tbaa !18
   store i64 %i.o, ptr %i.k, align 8, !tbaa !21
   br label %_ZN3ozz2io12MemoryStream6ResizeEm.exit
@@ -403,7 +403,7 @@ bb.i:                                             ; preds = %bb.h
   %i.aw = load ptr, ptr %i.av, align 8, !tbaa !10
   %i.ax = getelementptr inbounds nuw i8, ptr %i.aw, i64 16
   %i.ay = load ptr, ptr %i.ax, align 8
-  %i.az = tail call noundef ptr %i.ay(ptr noundef nonnull align 8 dereferenceable(8) %i.av, i64 noundef %i.au, i64 noundef 16), !inline_history !25 ; 3 uses
+  %i.az = tail call noundef ptr %i.ay(ptr noundef nonnull align 8 dereferenceable(8) %i.av, i64 noundef %i.au, i64 noundef 16), !inline_history !26 ; 3 uses
   %i.ba = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.bb = load ptr, ptr %i.ba, align 8, !tbaa !18 ; 2 uses
   %.not.i17 = icmp eq ptr %i.bb, null
@@ -420,7 +420,7 @@ bb.j:                                             ; preds = %bb.i
   %i.bf = load ptr, ptr %i.bd, align 8, !tbaa !10
   %i.bg = getelementptr inbounds nuw i8, ptr %i.bf, i64 24
   %i.bh = load ptr, ptr %i.bg, align 8
-  tail call void %i.bh(ptr noundef nonnull align 8 dereferenceable(8) %i.bd, ptr noundef %i.be), !inline_history !25
+  tail call void %i.bh(ptr noundef nonnull align 8 dereferenceable(8) %i.bd, ptr noundef %i.be), !inline_history !26
   store ptr %i.az, ptr %i.ba, align 8, !tbaa !18
   store i64 %i.au, ptr %i.aq, align 8, !tbaa !21
   br label %_ZN3ozz2io12MemoryStream6ResizeEm.exit19
@@ -633,6 +633,7 @@ attributes #18 = { builtin nounwind }
 !21 = !{!17, !16, i64 16}
 !22 = !{ptr @_ZN3ozz2io4FileD2Ev}
 !23 = !{!6, !6, i64 0}
-!24 = !{ptr @_ZN3ozz2io12MemoryStreamD2Ev}
-!25 = !{ptr @_ZN3ozz2io12MemoryStream6ResizeEm}
+!24 = !{!5, !5, i64 0}
+!25 = !{ptr @_ZN3ozz2io12MemoryStreamD2Ev}
+!26 = !{ptr @_ZN3ozz2io12MemoryStream6ResizeEm}
 end_hunk_0

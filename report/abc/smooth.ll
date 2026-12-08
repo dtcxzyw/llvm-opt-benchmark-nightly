@@ -9,7 +9,7 @@ bb.a:
   %i.a = sitofp i32 %2 to double
   %i.b = fdiv double 1.000000e+00, %i.a           ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 16
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %1, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %1, i8 0, i64 16, i1 false), !tbaa !13
   store double %i.b, ptr %i.c, align 8, !tbaa !10
   %i.d = fsub double 1.000000e+00, %i.b
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 24
@@ -23,7 +23,7 @@ bb.a:
 define void @kissat_update_smooth(ptr nofree noundef readnone captures(none) %0, ptr nofree noundef captures(none) initializes((0, 8)) %1, double noundef %2) local_unnamed_addr #1 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  %i.b = load double, ptr %i.a, align 8, !tbaa !13 ; 2 uses
+  %i.b = load double, ptr %i.a, align 8, !tbaa !14 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.d = load double, ptr %i.c, align 8, !tbaa !10
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 24
@@ -31,7 +31,7 @@ bb.a:
   %i.g = fsub double %2, %i.b
   %i.h = fmul double %i.d, %i.g
   %i.i = fadd double %i.b, %i.h                   ; 4 uses
-  store double %i.i, ptr %i.a, align 8, !tbaa !13
+  store double %i.i, ptr %i.a, align 8, !tbaa !14
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
   %i.k = load double, ptr %i.j, align 8, !tbaa !12 ; 3 uses
   %i.l = fcmp une double %i.k, 0.000000e+00
@@ -49,7 +49,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a, %bb.b
   %.1 = phi double [ %.0, %bb.b ], [ %i.i, %bb.a ]
-  store double %.1, ptr %1, align 8, !tbaa !14
+  store double %.1, ptr %1, align 8, !tbaa !15
   ret void
 }
 
@@ -77,6 +77,7 @@ attributes #2 = { nocallback nofree nosync nounwind willreturn memory(argmem: wr
 !10 = !{!9, !8, i64 16}
 !11 = !{!9, !8, i64 24}
 !12 = !{!9, !8, i64 32}
-!13 = !{!9, !8, i64 8}
-!14 = !{!9, !8, i64 0}
+!13 = !{!8, !8, i64 0}
+!14 = !{!9, !8, i64 8}
+!15 = !{!9, !8, i64 0}
 end_hunk_0

@@ -202,15 +202,15 @@ string_type_to_encoding.exit:                     ; preds = %bb.b
 switch.lookup:                                    ; preds = %bb.b
   %i.e = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [2 x i8], ptr @switch.table.ASN1_STRING_to_UTF8, i64 %i.e
-  %switch.load = load i16, ptr %switch.gep, align 2
-  %switch.ext = zext i16 %switch.load to i32
+  %switch.load = load i16, ptr %switch.gep, align 2, !range !29
+  %switch.ext = zext nneg i16 %switch.load to i32
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
-  store ptr %2, ptr %i.a, align 8, !tbaa !30
+  store ptr %2, ptr %i.a, align 8, !tbaa !31
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   store i32 0, ptr %2, align 8, !tbaa !13
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.f, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.f, i8 0, i64 16, i1 false), !tbaa !16
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !14
   %i.i = load i32, ptr %1, align 8, !tbaa !13
   %i.j = sext i32 %i.i to i64
@@ -299,7 +299,7 @@ bb.f:                                             ; preds = %._crit_edge36, %bb.
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.s = sext i32 %i.r to i64
   %i.t = icmp slt i64 %indvars.iv.next, %i.s
-  br i1 %i.t, label %.lr.ph, label %._crit_edge, !llvm.loop !31
+  br i1 %i.t, label %.lr.ph, label %._crit_edge, !llvm.loop !32
 
 ._crit_edge:                                      ; preds = %bb.f
   %i.u = icmp sgt i32 %.1, 0
@@ -702,7 +702,8 @@ attributes #7 = { nounwind willreturn memory(read) }
 !26 = distinct !{!26, !15}
 !27 = distinct !{!27, !15}
 !28 = !{!5, !5, i64 0}
-!29 = !{!"p1 _ZTS14asn1_string_st", !8, i64 0}
-!30 = !{!29, !29, i64 0}
-!31 = distinct !{!31, !15}
+!29 = !{i16 4096, i16 4101}
+!30 = !{!"p1 _ZTS14asn1_string_st", !8, i64 0}
+!31 = !{!30, !30, i64 0}
+!32 = distinct !{!32, !15}
 end_hunk_1

@@ -149,13 +149,13 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   store i8 %i.ab, ptr %i.ae, align 1, !tbaa !50
   %i.af = getelementptr inbounds nuw i8, ptr %7, i64 64
   %i.ag = getelementptr inbounds nuw i8, ptr %7, i64 96
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.af, i8 0, i64 32, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.af, i8 0, i64 32, i1 false), !tbaa !64
   %i.ah = tail call ptr (...) @py_NIL() #9
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ag, ptr noundef nonnull align 8 dereferenceable(24) %i.ah, i64 24, i1 false), !tbaa.struct !61
   %i.ai = getelementptr inbounds nuw i8, ptr %7, i64 120
   store ptr %.0, ptr %i.ai, align 8, !tbaa !45
   %i.aj = getelementptr inbounds nuw i8, ptr %7, i64 128
-  store ptr null, ptr %i.aj, align 8, !tbaa !64
+  store ptr null, ptr %i.aj, align 8, !tbaa !65
   ret void
 }
 
@@ -331,5 +331,6 @@ attributes #11 = { noreturn nounwind }
 !61 = !{i64 0, i64 2, !57, i64 2, i64 1, !58, i64 4, i64 4, !59, i64 8, i64 16, !60}
 !62 = !{!15, !14, i64 48}
 !63 = !{!15, !12, i64 56}
-!64 = !{!15, !8, i64 128}
+!64 = !{!8, !8, i64 0}
+!65 = !{!15, !8, i64 128}
 end_hunk_0

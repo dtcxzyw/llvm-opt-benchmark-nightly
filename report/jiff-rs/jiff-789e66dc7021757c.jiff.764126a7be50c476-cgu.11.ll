@@ -205,8 +205,8 @@ switch.lookup:
   %switch.tableidx = add nsw i8 %i.a, -1          ; 2 uses
   %i.b = zext nneg i8 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsr_NtNtCsa9sSWSfjDbm_4jiff5civil7weekdayNtB5_7WeekdayNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !756, !noundef !4
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %switch.tableidx to i64
   %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsr_NtNtCsa9sSWSfjDbm_4jiff5civil7weekdayNtB5_7WeekdayNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt.37, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
@@ -262,7 +262,7 @@ _RNvNtNtCs3oUPovFnLWP_4core4char7methods15encode_utf8_raw.exit: ; preds = %bb.e,
   %exitcond.not.i.i.1 = phi i1 [ false, %bb.c ], [ true, %bb.d ], [ false, %bb.f ], [ false, %bb.e ]
   %exitcond.not.i.i.2 = phi i1 [ false, %bb.c ], [ false, %bb.d ], [ true, %bb.f ], [ false, %bb.e ]
   %.sroa.0.05.i = phi i64 [ 1, %bb.c ], [ 2, %bb.d ], [ 3, %bb.f ], [ 4, %bb.e ]
-  %i.u = load i8, ptr %0, align 1, !alias.scope !760, !noundef !4
+  %i.u = load i8, ptr %0, align 1, !alias.scope !761, !noundef !4
   %i.v = zext i8 %i.u to i64                      ; 5 uses
   %i.w = add nuw nsw i64 %.sroa.0.05.i, %i.v      ; 2 uses
   %i.x = icmp samesign ugt i64 %i.w, 9            ; 2 uses
@@ -271,30 +271,30 @@ _RNvNtNtCs3oUPovFnLWP_4core4char7methods15encode_utf8_raw.exit: ; preds = %bb.e,
 .lr.ph.i.i:                                       ; preds = %_RNvNtNtCs3oUPovFnLWP_4core4char7methods15encode_utf8_raw.exit
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 1 ; 4 uses
   %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 %i.v
-  store i8 %.sroa.0.0, ptr %i.z, align 1, !alias.scope !760
+  store i8 %.sroa.0.0, ptr %i.z, align 1, !alias.scope !761
   br i1 %i.a, label %._crit_edge.i.i, label %bb.g
 
 ._crit_edge.i.i:                                  ; preds = %bb.i, %bb.h, %bb.g, %.lr.ph.i.i
   %i.aa = trunc nuw nsw i64 %i.w to i8
-  store i8 %i.aa, ptr %0, align 1, !alias.scope !760
+  store i8 %i.aa, ptr %0, align 1, !alias.scope !761
   br label %_RNvXsr_NtCsb09rMIQFAXO_9jiff_core4utilINtB5_8ArrayStrKj9_ENtNtCs3oUPovFnLWP_4core3fmt5Write9write_strCsa9sSWSfjDbm_4jiff.exit
 
 bb.g:                                             ; preds = %.lr.ph.i.i
   %i.ab = getelementptr inbounds nuw i8, ptr %i.y, i64 %i.v
   %i.ac = getelementptr inbounds nuw i8, ptr %i.ab, i64 1
-  store i8 %.sroa.8.0, ptr %i.ac, align 1, !alias.scope !760
+  store i8 %.sroa.8.0, ptr %i.ac, align 1, !alias.scope !761
   br i1 %exitcond.not.i.i.1, label %._crit_edge.i.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.ad = getelementptr inbounds nuw i8, ptr %i.y, i64 %i.v
   %i.ae = getelementptr inbounds nuw i8, ptr %i.ad, i64 2
-  store i8 %.sroa.12.0, ptr %i.ae, align 1, !alias.scope !760
+  store i8 %.sroa.12.0, ptr %i.ae, align 1, !alias.scope !761
   br i1 %exitcond.not.i.i.2, label %._crit_edge.i.i, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   %i.af = getelementptr inbounds nuw i8, ptr %i.y, i64 %i.v
   %i.ag = getelementptr inbounds nuw i8, ptr %i.af, i64 3
-  store i8 %.sroa.15.0, ptr %i.ag, align 1, !alias.scope !760
+  store i8 %.sroa.15.0, ptr %i.ag, align 1, !alias.scope !761
   br label %._crit_edge.i.i
 
 _RNvXsr_NtCsb09rMIQFAXO_9jiff_core4utilINtB5_8ArrayStrKj9_ENtNtCs3oUPovFnLWP_4core3fmt5Write9write_strCsa9sSWSfjDbm_4jiff.exit: ; preds = %_RNvNtNtCs3oUPovFnLWP_4core4char7methods15encode_utf8_raw.exit, %._crit_edge.i.i
@@ -304,14 +304,14 @@ _RNvXsr_NtCsb09rMIQFAXO_9jiff_core4utilINtB5_8ArrayStrKj9_ENtNtCs3oUPovFnLWP_4co
 ; Function Attrs: nonlazybind uwtable
 define hidden noundef zeroext i1 @_RNvYINtNtCsb09rMIQFAXO_9jiff_core4util8ArrayStrKj9_ENtNtCs3oUPovFnLWP_4core3fmt5Write9write_fmtCsa9sSWSfjDbm_4jiff(ptr noalias nofree noundef dereferenceable(10) %0, ptr noundef nonnull %1, ptr noundef nonnull %2) unnamed_addr #0 {
 _RNvXs_NvNtNtCs3oUPovFnLWP_4core3fmt5Write9write_fmtQINtNtCsb09rMIQFAXO_9jiff_core4util8ArrayStrKj9_ENtB4_12SpecWriteFmt14spec_write_fmtCsa9sSWSfjDbm_4jiff.exit:
-  %i.a = tail call noundef zeroext i1 @_RNvNtCs3oUPovFnLWP_4core3fmt5write(ptr noundef nonnull dereferenceable(10) %0, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(48) @191, ptr noundef nonnull %1, ptr noundef nonnull %2), !inline_history !761
+  %i.a = tail call noundef zeroext i1 @_RNvNtCs3oUPovFnLWP_4core3fmt5write(ptr noundef nonnull dereferenceable(10) %0, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(48) @191, ptr noundef nonnull %1, ptr noundef nonnull %2), !inline_history !762
   ret i1 %i.a
 }
 
 ; Function Attrs: nonlazybind uwtable
 define hidden noundef zeroext i1 @_RNvYNtNtCs1xwejQucwHj_5alloc6string6StringNtNtCs3oUPovFnLWP_4core3fmt5Write9write_fmtCsa9sSWSfjDbm_4jiff(ptr noalias nofree noundef align 8 dereferenceable(24) %0, ptr noundef nonnull %1, ptr noundef nonnull %2) unnamed_addr #0 {
 _RNvXs_NvNtNtCs3oUPovFnLWP_4core3fmt5Write9write_fmtQNtNtCs1xwejQucwHj_5alloc6string6StringNtB4_12SpecWriteFmt14spec_write_fmtCsa9sSWSfjDbm_4jiff.exit:
-  %i.a = tail call noundef zeroext i1 @_RNvNtCs3oUPovFnLWP_4core3fmt5write(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(48) @192, ptr noundef nonnull %1, ptr noundef nonnull %2), !inline_history !762
+  %i.a = tail call noundef zeroext i1 @_RNvNtCs3oUPovFnLWP_4core3fmt5write(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(48) @192, ptr noundef nonnull %1, ptr noundef nonnull %2), !inline_history !763
   ret i1 %i.a
 }
 
@@ -714,11 +714,12 @@ begin_hunk_1_@llvm.abs.i8
 !753 = !{!749}
 !754 = !{!750}
 !755 = !{!749, !750}
-!756 = distinct !{!756, i1 true, !"_RNvXsr_NtCsb09rMIQFAXO_9jiff_core4utilINtB5_8ArrayStrKj9_ENtNtCs3oUPovFnLWP_4core3fmt5Write9write_strCsa9sSWSfjDbm_4jiff"}
-!757 = distinct !{!757, !756, !"_RNvXsr_NtCsb09rMIQFAXO_9jiff_core4utilINtB5_8ArrayStrKj9_ENtNtCs3oUPovFnLWP_4core3fmt5Write9write_strCsa9sSWSfjDbm_4jiff: argument 0"}
-!758 = distinct !{!758, i1 true, !"_RNvMsg_NtCsb09rMIQFAXO_9jiff_core4utilINtB5_8ArrayStrKj9_E8push_strCsa9sSWSfjDbm_4jiff"}
-!759 = distinct !{!759, !758, !"_RNvMsg_NtCsb09rMIQFAXO_9jiff_core4utilINtB5_8ArrayStrKj9_E8push_strCsa9sSWSfjDbm_4jiff: argument 0"}
-!760 = !{!759, !757}
-!761 = distinct !{null}
+!756 = !{i8 6, i8 10}
+!757 = distinct !{!757, i1 true, !"_RNvXsr_NtCsb09rMIQFAXO_9jiff_core4utilINtB5_8ArrayStrKj9_ENtNtCs3oUPovFnLWP_4core3fmt5Write9write_strCsa9sSWSfjDbm_4jiff"}
+!758 = distinct !{!758, !757, !"_RNvXsr_NtCsb09rMIQFAXO_9jiff_core4utilINtB5_8ArrayStrKj9_ENtNtCs3oUPovFnLWP_4core3fmt5Write9write_strCsa9sSWSfjDbm_4jiff: argument 0"}
+!759 = distinct !{!759, i1 true, !"_RNvMsg_NtCsb09rMIQFAXO_9jiff_core4utilINtB5_8ArrayStrKj9_E8push_strCsa9sSWSfjDbm_4jiff"}
+!760 = distinct !{!760, !759, !"_RNvMsg_NtCsb09rMIQFAXO_9jiff_core4utilINtB5_8ArrayStrKj9_E8push_strCsa9sSWSfjDbm_4jiff: argument 0"}
+!761 = !{!760, !758}
 !762 = distinct !{null}
+!763 = distinct !{null}
 end_hunk_1

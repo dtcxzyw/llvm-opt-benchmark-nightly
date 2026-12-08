@@ -29,8 +29,8 @@ bb.c:                                             ; preds = %bb.b
 switch.lookup:                                    ; preds = %bb.a
   %i.e = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [2 x i8], ptr @switch.table.fpathconf, i64 %i.e
-  %switch.load = load i16, ptr %switch.gep, align 2
-  %switch.ext = zext i16 %switch.load to i64
+  %switch.load = load i16, ptr %switch.gep, align 2, !range !8
+  %switch.ext = zext nneg i16 %switch.load to i64
   br label %bb.d
 
 bb.d:                                             ; preds = %switch.lookup, %bb.c, %bb.b
@@ -65,4 +65,5 @@ attributes #4 = { noredzone optsize }
 !5 = !{i32 7, !"debug-info-assignment-tracking", i1 true}
 !6 = !{!"Ubuntu clang version 24.0.0 (++20260903081701+7ece48b9e5bb-1~exp1~20260903201841.1826)"}
 !7 = !{i64 179785}
+!8 = !{i16 1, i16 513}
 end_hunk_0

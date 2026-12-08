@@ -76,20 +76,20 @@ bb.h:                                             ; preds = %.thread, %bb.e
   %i.p = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 4 uses
   store i32 0, ptr %i.p, align 8, !tbaa !23
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 64
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.q, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.q, i8 0, i64 24, i1 false), !tbaa !24
   %i.r = call i32 @zng_inflateInit(ptr noundef nonnull %4) #6 ; 2 uses
   %.not32 = icmp eq i32 %i.r, 0
   br i1 %.not32, label %bb.i, label %bb.ag
 
 bb.i:                                             ; preds = %bb.h
   %i.s = getelementptr inbounds nuw i8, ptr %4, i64 24
-  store ptr %.029, ptr %i.s, align 8, !tbaa !24
+  store ptr %.029, ptr %i.s, align 8, !tbaa !25
   %i.t = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 4 uses
-  store i32 0, ptr %i.t, align 8, !tbaa !25
+  store i32 0, ptr %i.t, align 8, !tbaa !26
   br label %bb.j
 
 thread-pre-split:                                 ; preds = %bb.p
-  %.pr = load i32, ptr %i.t, align 8, !tbaa !25
+  %.pr = load i32, ptr %i.t, align 8, !tbaa !26
   br label %bb.j
 
 bb.j:                                             ; preds = %thread-pre-split, %bb.i
@@ -102,11 +102,11 @@ bb.j:                                             ; preds = %thread-pre-split, %
 bb.k:                                             ; preds = %bb.j
   %i.w = call i64 @llvm.umin.i64(i64 %.1, i64 4294967295) ; 3 uses
   %i.x = trunc nuw i64 %i.w to i32
-  store i32 %i.x, ptr %i.t, align 8, !tbaa !25
+  store i32 %i.x, ptr %i.t, align 8, !tbaa !26
   %i.y = call { i64, i1 } @llvm.usub.with.overflow.i64(i64 %.1, i64 %i.w), !nosanitize !16 ; 2 uses
   %i.z = extractvalue { i64, i1 } %i.y, 0, !nosanitize !16 ; 2 uses
   %i.aa = extractvalue { i64, i1 } %i.y, 1, !nosanitize !16
-  br i1 %i.aa, label %bb.l, label %bb.m, !prof !26, !nosanitize !16
+  br i1 %i.aa, label %bb.l, label %bb.m, !prof !27, !nosanitize !16
 
 bb.l:                                             ; preds = %bb.k
   call void @__ubsan_handle_sub_overflow(ptr nonnull @5, i64 %.1, i64 %i.w) #7, !nosanitize !16
@@ -125,7 +125,7 @@ bb.n:                                             ; preds = %bb.m
   %i.af = call { i64, i1 } @llvm.usub.with.overflow.i64(i64 %.026, i64 %i.ad), !nosanitize !16 ; 2 uses
   %i.ag = extractvalue { i64, i1 } %i.af, 0, !nosanitize !16 ; 2 uses
   %i.ah = extractvalue { i64, i1 } %i.af, 1, !nosanitize !16
-  br i1 %i.ah, label %bb.o, label %bb.p, !prof !26, !nosanitize !16
+  br i1 %i.ah, label %bb.o, label %bb.p, !prof !27, !nosanitize !16
 
 bb.o:                                             ; preds = %bb.n
   call void @__ubsan_handle_sub_overflow(ptr nonnull @6, i64 %.026, i64 %i.ad) #7, !nosanitize !16
@@ -143,7 +143,7 @@ bb.q:                                             ; preds = %bb.p
   %i.am = call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %.127, i64 %i.al), !nosanitize !16 ; 2 uses
   %i.an = extractvalue { i64, i1 } %i.am, 0, !nosanitize !16 ; 2 uses
   %i.ao = extractvalue { i64, i1 } %i.am, 1, !nosanitize !16
-  br i1 %i.ao, label %bb.r, label %bb.s, !prof !26, !nosanitize !16
+  br i1 %i.ao, label %bb.r, label %bb.s, !prof !27, !nosanitize !16
 
 bb.r:                                             ; preds = %bb.q
   call void @__ubsan_handle_add_overflow(ptr nonnull @7, i64 %.127, i64 %i.al) #7, !nosanitize !16
@@ -161,7 +161,7 @@ bb.u:                                             ; preds = %bb.t, %bb.s
   %i.aq = call { i64, i1 } @llvm.usub.with.overflow.i64(i64 %i.ap, i64 %i.an), !nosanitize !16 ; 2 uses
   %i.ar = extractvalue { i64, i1 } %i.aq, 0, !nosanitize !16
   %i.as = extractvalue { i64, i1 } %i.aq, 1, !nosanitize !16
-  br i1 %i.as, label %bb.v, label %bb.w, !prof !26, !nosanitize !16
+  br i1 %i.as, label %bb.v, label %bb.w, !prof !27, !nosanitize !16
 
 bb.v:                                             ; preds = %bb.u
   call void @__ubsan_handle_sub_overflow(ptr nonnull @9, i64 %i.ap, i64 %i.an) #7, !nosanitize !16
@@ -171,7 +171,7 @@ bb.w:                                             ; preds = %bb.v, %bb.u
   store i64 %i.ar, ptr %3, align 8, !tbaa !13
   %.not33 = icmp eq ptr %.029, %i.a
   %i.at = getelementptr inbounds nuw i8, ptr %4, i64 40
-  %i.au = load i64, ptr %i.at, align 8, !tbaa !28 ; 2 uses
+  %i.au = load i64, ptr %i.at, align 8, !tbaa !29 ; 2 uses
   br i1 %.not33, label %bb.aa, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
@@ -202,12 +202,12 @@ bb.ab:                                            ; preds = %bb.aa, %bb.z
   ]
 
 bb.ac:                                            ; preds = %bb.ab
-  %i.ay = load i32, ptr %i.t, align 8, !tbaa !25
+  %i.ay = load i32, ptr %i.t, align 8, !tbaa !26
   %i.az = zext i32 %i.ay to i64                   ; 2 uses
   %i.ba = call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %.3, i64 %i.az), !nosanitize !16 ; 2 uses
   %i.bb = extractvalue { i64, i1 } %i.ba, 0, !nosanitize !16
   %i.bc = extractvalue { i64, i1 } %i.ba, 1, !nosanitize !16
-  br i1 %i.bc, label %bb.ad, label %bb.ae, !prof !26, !nosanitize !16
+  br i1 %i.bc, label %bb.ad, label %bb.ae, !prof !27, !nosanitize !16
 
 bb.ad:                                            ; preds = %bb.ac
   call void @__ubsan_handle_add_overflow(ptr nonnull @11, i64 %.3, i64 %i.az) #7, !nosanitize !16
@@ -258,7 +258,7 @@ declare i32 @zng_inflateEnd(ptr noundef) local_unnamed_addr #3
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 
 ; Function Attrs: nounwind uwtable
-define dso_local i32 @zng_uncompress(ptr noundef %0, ptr noundef %1, ptr noundef %2, i64 noundef %3) local_unnamed_addr #0 !func_sanitize !29 {
+define dso_local i32 @zng_uncompress(ptr noundef %0, ptr noundef %1, ptr noundef %2, i64 noundef %3) local_unnamed_addr #0 !func_sanitize !30 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 2 uses
   store i64 %3, ptr %i.a, align 8, !tbaa !13
@@ -299,7 +299,7 @@ attributes #7 = { nomerge nounwind }
 !11 = !{!10, !9, i64 0}
 !12 = !{!"long", !8, i64 0}
 !13 = !{!12, !12, i64 0}
-!14 = distinct !{!14, !27}
+!14 = distinct !{!14, !28}
 !15 = !{i32 -1056584962, i32 1526326350}
 !16 = !{}
 !17 = !{!"branch_weights", i32 1048575, i32 1}
@@ -309,10 +309,11 @@ attributes #7 = { nomerge nounwind }
 !21 = !{!"zng_stream_s", !19, i64 0, !9, i64 8, !12, i64 16, !19, i64 24, !9, i64 32, !12, i64 40, !19, i64 48, !20, i64 56, !18, i64 64, !18, i64 72, !18, i64 80, !9, i64 88, !9, i64 92, !12, i64 96}
 !22 = !{!21, !19, i64 0}
 !23 = !{!21, !9, i64 8}
-!24 = !{!21, !19, i64 24}
-!25 = !{!21, !9, i64 32}
-!26 = !{!"branch_weights", i32 1, i32 1048575}
-!27 = !{!"llvm.loop.mustprogress"}
-!28 = !{!21, !12, i64 40}
-!29 = !{i32 -1056584962, i32 -2084044688}
+!24 = !{!18, !18, i64 0}
+!25 = !{!21, !19, i64 24}
+!26 = !{!21, !9, i64 32}
+!27 = !{!"branch_weights", i32 1, i32 1048575}
+!28 = !{!"llvm.loop.mustprogress"}
+!29 = !{!21, !12, i64 40}
+!30 = !{i32 -1056584962, i32 -2084044688}
 end_hunk_0

@@ -205,8 +205,8 @@ switch.lookup:
   %i.a = load i8, ptr %0, align 1, !range !45, !noundef !21 ; 2 uses
   %i.b = zext nneg i8 %i.a to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXse_NtNtCseKCDlm5CXZl_4rand5distr8weightedNtB5_5ErrorNtNtCs4NRVxsYgnAr_4core3fmt5Debug3fmt, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !3365, !noundef !21
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
   %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXse_NtNtCseKCDlm5CXZl_4rand5distr8weightedNtB5_5ErrorNtNtCs4NRVxsYgnAr_4core3fmt5Debug3fmt.137, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
@@ -215,7 +215,7 @@ switch.lookup:
 }
 
 ; Function Attrs: nonlazybind uwtable
-define hidden noundef zeroext i1 @_RNvXsr_NtCs4NRVxsYgnAr_4core3fmtSNtNtNtNtCs2JiOgHzbbc7_10tokenizers6models3bpe4word6SymbolNtB5_5Debug3fmtBD_(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) %0, i64 noundef range(i64 0, 288230376151711744) %1, ptr noalias noundef align 8 dereferenceable(24) %2) unnamed_addr #2 !guid !3365 {
+define hidden noundef zeroext i1 @_RNvXsr_NtCs4NRVxsYgnAr_4core3fmtSNtNtNtNtCs2JiOgHzbbc7_10tokenizers6models3bpe4word6SymbolNtB5_5Debug3fmtBD_(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) %0, i64 noundef range(i64 0, 288230376151711744) %1, ptr noalias noundef align 8 dereferenceable(24) %2) unnamed_addr #2 !guid !3366 {
 bb.a:
   %i.a = alloca [16 x i8], align 8                ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
@@ -228,7 +228,7 @@ bb.a:
 }
 
 ; Function Attrs: inlinehint nonlazybind uwtable
-define internal noundef zeroext i1 @_RNvXsr_NtCscdodAO9FK5_5alloc6stringNtB5_6StringNtNtCs4NRVxsYgnAr_4core3fmt5Debug3fmt(ptr noalias noundef readonly align 8 captures(none) dereferenceable(24) %0, ptr noalias noundef align 8 dereferenceable(24) %1) unnamed_addr #9 !guid !3366 {
+define internal noundef zeroext i1 @_RNvXsr_NtCscdodAO9FK5_5alloc6stringNtB5_6StringNtNtCs4NRVxsYgnAr_4core3fmt5Debug3fmt(ptr noalias noundef readonly align 8 captures(none) dereferenceable(24) %0, ptr noalias noundef align 8 dereferenceable(24) %1) unnamed_addr #9 !guid !3367 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !nonnull !21, !noundef !21
@@ -631,6 +631,7 @@ begin_hunk_1_@llvm.memset.p0.i64
 !3362 = !{i64 2732560887548727247}
 !3363 = !{!3361}
 !3364 = !{i64 -8604370247319572357}
-!3365 = !{i64 4742033550847360272}
-!3366 = !{i64 714419744731001026}
+!3365 = !{i8 8, i8 20}
+!3366 = !{i64 4742033550847360272}
+!3367 = !{i64 714419744731001026}
 end_hunk_1

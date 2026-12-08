@@ -204,8 +204,8 @@ switch.lookup:
   %i.a = load i8, ptr %0, align 1, !range !7, !noundef !5 ; 2 uses
   %i.b = zext nneg i8 %i.a to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs6_NtNtCs8lmMd0ZksV9_6statrs8function4betaNtB5_13BetaFuncErrorNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !99, !noundef !5
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
   %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs6_NtNtCs8lmMd0ZksV9_6statrs8function4betaNtB5_13BetaFuncErrorNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt.21, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
@@ -275,10 +275,10 @@ bb.a:
   br i1 %or.cond.i, label %_RNvXs8_NtNtCs8lmMd0ZksV9_6statrs12distribution13inverse_gammaNtB5_12InverseGammaINtB7_10ContinuousddE3pdf.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.a = load double, ptr %0, align 8, !alias.scope !101, !noundef !5 ; 4 uses
+  %i.a = load double, ptr %0, align 8, !alias.scope !102, !noundef !5 ; 4 uses
   %i.b = fcmp oeq double %i.a, 1.000000e+00
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.d = load double, ptr %i.c, align 8, !alias.scope !101, !noundef !5 ; 4 uses
+  %i.d = load double, ptr %i.c, align 8, !alias.scope !102, !noundef !5 ; 4 uses
   br i1 %i.b, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
@@ -504,7 +504,8 @@ attributes #17 = { inlinehint }
 !96 = distinct !{!96, !94, !"_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultdNtNtNtCs8lmMd0ZksV9_6statrs8function5gamma14GammaFuncErrorE6unwrapBO_: argument 1"}
 !97 = !{!95}
 !98 = !{!95, !96}
-!99 = distinct !{!99, i1 true, !"_RNvXs8_NtNtCs8lmMd0ZksV9_6statrs12distribution13inverse_gammaNtB5_12InverseGammaINtB7_10ContinuousddE3pdf"}
-!100 = distinct !{!100, !99, !"_RNvXs8_NtNtCs8lmMd0ZksV9_6statrs12distribution13inverse_gammaNtB5_12InverseGammaINtB7_10ContinuousddE3pdf: argument 0"}
-!101 = !{!100}
+!99 = !{i8 11, i8 20}
+!100 = distinct !{!100, i1 true, !"_RNvXs8_NtNtCs8lmMd0ZksV9_6statrs12distribution13inverse_gammaNtB5_12InverseGammaINtB7_10ContinuousddE3pdf"}
+!101 = distinct !{!101, !100, !"_RNvXs8_NtNtCs8lmMd0ZksV9_6statrs12distribution13inverse_gammaNtB5_12InverseGammaINtB7_10ContinuousddE3pdf: argument 0"}
+!102 = !{!101}
 end_hunk_0

@@ -204,7 +204,7 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i8 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [4 x i8], ptr @switch.table.evutil_hex_char_to_int_, i64 %i.b
-  %switch.load = load i32, ptr %switch.gep, align 4
+  %switch.load = load i32, ptr %switch.gep, align 4, !range !20, !noundef !21
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %switch.lookup
@@ -567,7 +567,7 @@ bb.d:                                             ; preds = %.lr.ph.i
   %i.m = getelementptr inbounds nuw i8, ptr %.08.i, i64 40
   %i.n = load ptr, ptr %i.m, align 8              ; 2 uses
   %.not.i = icmp eq ptr %i.n, null
-  br i1 %.not.i, label %ai_find_protocol.exit.thread, label %.lr.ph.i, !llvm.loop !20
+  br i1 %.not.i, label %ai_find_protocol.exit.thread, label %.lr.ph.i, !llvm.loop !22
 
 ai_find_protocol.exit:                            ; preds = %.lr.ph.i
   %i.o = load ptr, ptr %i.c, align 8              ; 2 uses
@@ -585,7 +585,7 @@ bb.e:                                             ; preds = %.lr.ph.i10
   %i.r = getelementptr inbounds nuw i8, ptr %.08.i11, i64 40
   %i.s = load ptr, ptr %i.r, align 8              ; 2 uses
   %.not.i14 = icmp eq ptr %i.s, null
-  br i1 %.not.i14, label %ai_find_protocol.exit.thread, label %.lr.ph.i10, !llvm.loop !20
+  br i1 %.not.i14, label %ai_find_protocol.exit.thread, label %.lr.ph.i10, !llvm.loop !22
 
 ai_find_protocol.exit.thread:                     ; preds = %bb.d, %bb.e, %ai_find_protocol.exit, %bb.c
   store i1 true, ptr @need_socktype_protocol_hack_, align 4
@@ -703,5 +703,7 @@ attributes #23 = { nounwind willreturn memory(read) }
 !17 = distinct !{!17, !5}
 !18 = distinct !{!18, !5}
 !19 = distinct !{!19, !5}
-!20 = distinct !{!20, !5}
+!20 = !{i32 -1, i32 16}
+!21 = !{}
+!22 = distinct !{!22, !5}
 end_hunk_0

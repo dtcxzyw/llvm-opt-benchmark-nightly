@@ -202,7 +202,7 @@ bb.r:                                             ; preds = %.lr.ph.i
 uv__io_cb.exit:                                   ; preds = %bb.j, %bb.m, %bb.n, %bb.o, %bb.p, %bb.q
   %i.ax = load ptr, ptr %3, align 8               ; 2 uses
   %.not.i55 = icmp eq ptr %3, %i.ax
-  br i1 %.not.i55, label %uv__run_pending.exit, label %.lr.ph.i, !llvm.loop !7
+  br i1 %.not.i55, label %uv__run_pending.exit, label %.lr.ph.i, !llvm.loop !8
 
 uv__run_pending.exit:                             ; preds = %uv__io_cb.exit, %.thread, %uv__queue_move.exit.i
   %i.ay = phi i1 [ %i.aj, %.thread ], [ false, %uv__queue_move.exit.i ], [ false, %uv__io_cb.exit ]
@@ -354,13 +354,13 @@ bb.ak:                                            ; preds = %.lr.ph.i61
 uv__io_cb.exit71:                                 ; preds = %bb.ac, %bb.af, %bb.ag, %bb.ah, %bb.ai, %bb.aj
   %i.cd = load ptr, ptr %2, align 8               ; 2 uses
   %.not.i62 = icmp eq ptr %2, %i.cd
-  br i1 %.not.i62, label %uv__run_pending.exit63, label %.lr.ph.i61, !llvm.loop !7
+  br i1 %.not.i62, label %uv__run_pending.exit63, label %.lr.ph.i61, !llvm.loop !8
 
 uv__run_pending.exit63:                           ; preds = %uv__io_cb.exit71, %uv__queue_move.exit.i58
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #23
   %i.ce = add nuw nsw i32 %.176, 1                ; 2 uses
   %exitcond.not = icmp eq i32 %i.ce, 8
-  br i1 %exitcond.not, label %.critedge7, label %bb.aa, !llvm.loop !8
+  br i1 %exitcond.not, label %.critedge7, label %bb.aa, !llvm.loop !9
 
 .critedge7:                                       ; preds = %uv__run_pending.exit63, %bb.aa
   call void @uv__metrics_update_idle_time(ptr noundef nonnull %0) #23
@@ -452,12 +452,12 @@ bb.as:                                            ; preds = %bb.ar, %bb.aq, %bb.
   br i1 %.not19.i.i, label %uv__finish_close.exit.i, label %bb.at
 
 bb.at:                                            ; preds = %bb.as
-  call void %i.do(ptr noundef nonnull %.07.i) #23, !inline_history !9
+  call void %i.do(ptr noundef nonnull %.07.i) #23, !inline_history !10
   br label %uv__finish_close.exit.i
 
 uv__finish_close.exit.i:                          ; preds = %bb.at, %bb.as, %bb.am
   %.not.i66 = icmp eq ptr %i.ch, null
-  br i1 %.not.i66, label %uv__run_closing_handles.exit, label %.lr.ph.i65, !llvm.loop !10
+  br i1 %.not.i66, label %uv__run_closing_handles.exit, label %.lr.ph.i65, !llvm.loop !11
 
 uv__run_closing_handles.exit:                     ; preds = %uv__finish_close.exit.i, %.critedge7
   %i.dp = call i64 @uv__hrtime(i32 noundef 1) #23
@@ -488,7 +488,7 @@ uv__loop_alive.exit70:                            ; preds = %uv__run_closing_han
   %i.dx = phi i32 [ 1, %bb.av ], [ 1, %bb.au ], [ 1, %uv__run_closing_handles.exit ], [ %i.dw, %bb.aw ] ; 2 uses
   %i.dy = icmp ne i32 %i.dx, 0
   %or.cond11 = select i1 %or.cond9, i1 %i.dy, i1 false
-  br i1 %or.cond11, label %bb.g, label %.critedge, !llvm.loop !11
+  br i1 %or.cond11, label %bb.g, label %.critedge, !llvm.loop !12
 
 .critedge:                                        ; preds = %uv__loop_alive.exit70, %bb.g, %.thread73
   %.2 = phi i32 [ 0, %.thread73 ], [ 1, %bb.g ], [ %i.dx, %uv__loop_alive.exit70 ]
@@ -812,7 +812,7 @@ bb.c:                                             ; preds = %bb.b
   %i.c = tail call ptr @__errno_location() #24
   %i.d = load i32, ptr %i.c, align 4              ; 2 uses
   %i.e = icmp eq i32 %i.d, 4
-  br i1 %i.e, label %bb.b, label %.critedge, !llvm.loop !12
+  br i1 %i.e, label %bb.b, label %.critedge, !llvm.loop !13
 
 .critedge:                                        ; preds = %bb.c
   %i.f = sub nsw i32 0, %i.d
@@ -878,7 +878,7 @@ bb.c:                                             ; preds = %bb.b
   %i.c = tail call ptr @__errno_location() #24
   %i.d = load i32, ptr %i.c, align 4              ; 2 uses
   %i.e = icmp eq i32 %i.d, 4
-  br i1 %i.e, label %bb.b, label %.critedge, !llvm.loop !13
+  br i1 %i.e, label %bb.b, label %.critedge, !llvm.loop !14
 
 .critedge:                                        ; preds = %bb.c
   %i.f = sub nsw i32 0, %i.d
@@ -912,7 +912,7 @@ bb.f:                                             ; preds = %bb.e
   %i.m = tail call ptr @__errno_location() #24    ; 2 uses
   %i.n = load i32, ptr %i.m, align 4
   %i.o = icmp eq i32 %i.n, 4
-  br i1 %i.o, label %bb.e, label %.critedge2, !llvm.loop !14
+  br i1 %i.o, label %bb.e, label %.critedge2, !llvm.loop !15
 
 .critedge2:                                       ; preds = %bb.f, %..critedge2_crit_edge
   %.pre-phi = phi ptr [ %.pre, %..critedge2_crit_edge ], [ %i.m, %bb.f ]
@@ -1109,7 +1109,7 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.d = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.uv__getsockpeername, i64 %i.d
-  %switch.load = load i8, ptr %switch.gep, align 1
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !7
   %switch.ext = zext i8 %switch.load to i64
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 %switch.ext
   %.0 = load i32, ptr %i.e, align 8               ; 2 uses
@@ -1512,7 +1512,7 @@ bb.c:                                             ; preds = %.preheader, %bb.d
 bb.d:                                             ; preds = %bb.c
   %i.k = load i32, ptr %i.j, align 4
   %i.l = icmp eq i32 %i.k, 4
-  br i1 %i.l, label %bb.c, label %.critedge, !llvm.loop !15
+  br i1 %i.l, label %bb.c, label %.critedge, !llvm.loop !16
 
 .critedge:                                        ; preds = %bb.d, %bb.c
   %i.m = load i32, ptr %i.j, align 4
@@ -1812,7 +1812,7 @@ bb.b:                                             ; preds = %bb.e
 bb.c:                                             ; preds = %.preheader, %bb.c
   %i.i = call i32 @getgrgid_r(i32 noundef %1, ptr noundef nonnull %2, ptr noundef nonnull %i.h, i64 noundef %.04969, ptr noundef nonnull %i.a) #23 ; 4 uses
   %i.j = icmp eq i32 %i.i, 4
-  br i1 %i.j, label %bb.c, label %bb.d, !llvm.loop !16
+  br i1 %i.j, label %bb.c, label %bb.d, !llvm.loop !17
 
 bb.d:                                             ; preds = %bb.c
   %i.k = icmp ne i32 %i.i, 0                      ; 2 uses
@@ -1859,7 +1859,7 @@ bb.h:                                             ; preds = %bb.f
   %i.aa = getelementptr inbounds nuw [8 x i8], ptr %i.t, i64 %i.z
   %i.ab = load ptr, ptr %i.aa, align 8            ; 2 uses
   %.not57 = icmp eq ptr %i.ab, null
-  br i1 %.not57, label %._crit_edge, label %.lr.ph, !llvm.loop !17
+  br i1 %.not57, label %._crit_edge, label %.lr.ph, !llvm.loop !18
 
 ._crit_edge:                                      ; preds = %.lr.ph, %.thread60
   %.048.lcssa = phi i64 [ 0, %.thread60 ], [ %i.z, %.lr.ph ] ; 4 uses
@@ -1899,7 +1899,7 @@ bb.j:                                             ; preds = %._crit_edge
   %i.as = getelementptr i8, ptr %i.ar, i64 1      ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %.048.lcssa
-  br i1 %exitcond.not, label %._crit_edge79, label %.lr.ph78, !llvm.loop !18
+  br i1 %exitcond.not, label %._crit_edge79, label %.lr.ph78, !llvm.loop !19
 
 ._crit_edge79:                                    ; preds = %.lr.ph78, %bb.j
   %.050.lcssa = phi ptr [ %i.aj, %bb.j ], [ %i.as, %.lr.ph78 ] ; 2 uses
@@ -1959,7 +1959,7 @@ bb.b:                                             ; preds = %bb.e
 bb.c:                                             ; preds = %.preheader, %bb.c
   %i.i = call i32 @getpwuid_r(i32 noundef %1, ptr noundef nonnull %2, ptr noundef nonnull %i.h, i64 noundef %.049, ptr noundef nonnull %i.a) #23 ; 4 uses
   %i.j = icmp eq i32 %i.i, 4
-  br i1 %i.j, label %bb.c, label %bb.d, !llvm.loop !19
+  br i1 %i.j, label %bb.c, label %bb.d, !llvm.loop !20
 
 bb.d:                                             ; preds = %bb.c
   %i.k = icmp ne i32 %i.i, 0                      ; 2 uses
@@ -2072,7 +2072,7 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   %.not = icmp eq ptr %i.c, null
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
   %indvars.iv.next65 = add nuw i32 %indvars.iv64, 1
-  br i1 %.not, label %bb.c, label %bb.b, !llvm.loop !20
+  br i1 %.not, label %bb.c, label %bb.b, !llvm.loop !21
 
 bb.c:                                             ; preds = %bb.b
   %i.d = tail call ptr @uv__calloc(i64 noundef %indvars.iv, i64 noundef 16) #23 ; 2 uses
@@ -2135,7 +2135,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %.1.ph = phi i32 [ %.03653, %bb.f ], [ %i.t, %bb.g ] ; 2 uses
   %indvars.iv.next62 = add nuw nsw i64 %indvars.iv61, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next62, %wide.trip.count
-  br i1 %exitcond.not, label %.sink.split, label %.lr.ph, !llvm.loop !21
+  br i1 %exitcond.not, label %.sink.split, label %.lr.ph, !llvm.loop !22
 
 .lr.ph57:                                         ; preds = %.lr.ph57.preheader, %.lr.ph57
   %indvars.iv66 = phi i64 [ 0, %.lr.ph57.preheader ], [ %indvars.iv.next67, %.lr.ph57 ] ; 2 uses
@@ -2145,7 +2145,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   tail call void @uv__free(ptr noundef %i.w) #23
   %indvars.iv.next67 = add nuw nsw i64 %indvars.iv66, 1 ; 2 uses
   %exitcond71.not = icmp eq i64 %indvars.iv.next67, %wide.trip.count70
-  br i1 %exitcond71.not, label %._crit_edge, label %.lr.ph57, !llvm.loop !22
+  br i1 %exitcond71.not, label %._crit_edge, label %.lr.ph57, !llvm.loop !23
 
 ._crit_edge:                                      ; preds = %.lr.ph57, %.preheader
   %i.x = load ptr, ptr %0, align 8
@@ -2548,7 +2548,7 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.e = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.uv__getsockpeername, i64 %i.e
-  %switch.load = load i8, ptr %switch.gep, align 1
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !7
   %switch.ext = zext i8 %switch.load to i64
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 %switch.ext
   %.0.i = load i32, ptr %i.f, align 8             ; 2 uses
@@ -2646,7 +2646,7 @@ bb.c:                                             ; preds = %bb.b
   %i.i = tail call ptr @__errno_location() #24
   %i.j = load i32, ptr %i.i, align 4
   %i.k = icmp eq i32 %i.j, 4
-  br i1 %i.k, label %bb.b, label %.critedge, !llvm.loop !23
+  br i1 %i.k, label %bb.b, label %.critedge, !llvm.loop !24
 
 .critedge:                                        ; preds = %bb.b, %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #23
@@ -2745,7 +2745,7 @@ bb.k:                                             ; preds = %bb.j
 bb.l:                                             ; preds = %bb.j, %.lr.ph
   %i.ag = call ptr @uv__strtok(ptr noundef null, ptr noundef nonnull @.str.8, ptr noundef nonnull %i.c) #23 ; 2 uses
   %.not41 = icmp eq ptr %i.ag, null
-  br i1 %.not41, label %._crit_edge, label %.lr.ph, !llvm.loop !24
+  br i1 %.not41, label %._crit_edge, label %.lr.ph, !llvm.loop !25
 
 ._crit_edge:                                      ; preds = %bb.l, %bb.i
   call void @uv__free(ptr noundef nonnull %i.t) #23
@@ -2936,10 +2936,10 @@ attributes #26 = { nounwind willreturn memory(read) }
 !4 = !{i32 7, !"uwtable", i32 2}
 !5 = !{!"Ubuntu clang version 24.0.0 (++20260903081701+7ece48b9e5bb-1~exp1~20260903201841.1826)"}
 !6 = !{!"llvm.loop.mustprogress"}
-!7 = distinct !{!7, !6}
+!7 = !{i8 -104, i8 -71}
 !8 = distinct !{!8, !6}
-!9 = distinct !{null, null}
-!10 = distinct !{!10, !6}
+!9 = distinct !{!9, !6}
+!10 = distinct !{null, null}
 !11 = distinct !{!11, !6}
 !12 = distinct !{!12, !6}
 !13 = distinct !{!13, !6}
@@ -2954,4 +2954,5 @@ attributes #26 = { nounwind willreturn memory(read) }
 !22 = distinct !{!22, !6}
 !23 = distinct !{!23, !6}
 !24 = distinct !{!24, !6}
+!25 = distinct !{!25, !6}
 end_hunk_2

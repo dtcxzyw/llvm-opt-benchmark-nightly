@@ -205,10 +205,10 @@ gcd.exit:                                         ; preds = %bb.x
   %i.eb = getelementptr inbounds nuw i8, ptr %i.dd, i64 8
   call void @fftw_ops_zero(ptr noundef nonnull %i.eb) #9
   %i.ec = getelementptr inbounds nuw i8, ptr %i.dd, i64 136
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ec, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ec, i8 0, i64 24, i1 false), !tbaa !72
   %i.ed = load ptr, ptr %i.cp, align 8, !tbaa !13
   %i.ee = getelementptr inbounds nuw i8, ptr %i.ed, i64 16
-  %i.ef = load ptr, ptr %i.ee, align 8, !tbaa !72
+  %i.ef = load ptr, ptr %i.ee, align 8, !tbaa !73
   %i.eg = call i32 %i.ef(ptr noundef nonnull %1, ptr noundef nonnull %2, ptr noundef nonnull %i.dd) #9
   %.not35 = icmp eq i32 %i.eg, 0
   br i1 %.not35, label %bb.y, label %applicable.exit.thread
@@ -245,13 +245,13 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define internal void @print(ptr nofree noundef readonly captures(none) %0, ptr noundef %1) #0 {
 bb.a:
-  %i.a = load ptr, ptr %1, align 8, !tbaa !74
+  %i.a = load ptr, ptr %1, align 8, !tbaa !75
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 160
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !50
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !13
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 24
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !75
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !76
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.i = load i64, ptr %i.h, align 8, !tbaa !44
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 72
@@ -265,7 +265,7 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.p = load ptr, ptr %1, align 8, !tbaa !74
+  %i.p = load ptr, ptr %1, align 8, !tbaa !75
   tail call void (ptr, ptr, ...) %i.p(ptr noundef nonnull %1, ptr noundef nonnull @.str.4, ptr noundef nonnull %i.o) #9
   br label %bb.c
 
@@ -276,7 +276,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   br i1 %.not23, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.s = load ptr, ptr %1, align 8, !tbaa !74
+  %i.s = load ptr, ptr %1, align 8, !tbaa !75
   tail call void (ptr, ptr, ...) %i.s(ptr noundef nonnull %1, ptr noundef nonnull @.str.4, ptr noundef nonnull %i.r) #9
   br label %bb.e
 
@@ -287,12 +287,12 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   br i1 %.not24, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.v = load ptr, ptr %1, align 8, !tbaa !74
+  %i.v = load ptr, ptr %1, align 8, !tbaa !75
   tail call void (ptr, ptr, ...) %i.v(ptr noundef nonnull %1, ptr noundef nonnull @.str.4, ptr noundef nonnull %i.u) #9
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
-  %i.w = load ptr, ptr %1, align 8, !tbaa !74
+  %i.w = load ptr, ptr %1, align 8, !tbaa !75
   tail call void (ptr, ptr, ...) %i.w(ptr noundef nonnull %1, ptr noundef nonnull @.str.5) #9
   ret void
 }
@@ -418,8 +418,9 @@ attributes #9 = { nounwind }
 !69 = !{!33, !10, i64 8}
 !70 = !{!49, !10, i64 8}
 !71 = !{!49, !10, i64 0}
-!72 = !{!49, !10, i64 16}
-!73 = !{!"printer_s", !10, i64 0, !10, i64 8, !10, i64 16, !10, i64 24, !7, i64 32, !7, i64 36}
-!74 = !{!73, !10, i64 0}
-!75 = !{!49, !48, i64 24}
+!72 = !{!19, !19, i64 0}
+!73 = !{!49, !10, i64 16}
+!74 = !{!"printer_s", !10, i64 0, !10, i64 8, !10, i64 16, !10, i64 24, !7, i64 32, !7, i64 36}
+!75 = !{!74, !10, i64 0}
+!76 = !{!49, !48, i64 24}
 end_hunk_0

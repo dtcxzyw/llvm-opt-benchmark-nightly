@@ -205,8 +205,8 @@ bb.q:                                             ; preds = %bb.p
 switch.lookup:                                    ; preds = %bb.q
   %i.gj = zext nneg i8 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.lj_snap_restore, i64 %i.gj
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i32
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !163, !noundef !164
+  %switch.ext = zext nneg i8 %switch.load to i32
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.q, %switch.lookup, %bb.p
@@ -371,7 +371,7 @@ bb.af:                                            ; preds = %bb.ae
   br i1 %i.jf, label %bb.ag, label %bb.ah
 
 bb.ag:                                            ; preds = %bb.af
-  store i64 0, ptr %i.ht, align 8, !tbaa !164
+  store i64 0, ptr %i.ht, align 8, !tbaa !166
   br label %bb.al
 
 bb.ah:                                            ; preds = %bb.af
@@ -379,7 +379,7 @@ bb.ah:                                            ; preds = %bb.af
   call fastcc void @snap_restoreval(ptr noundef readonly %0, ptr noundef nonnull readonly %i.k, ptr noundef readonly %1, i32 noundef %i.c, i64 noundef %.08.lcssa.i, i32 noundef %i.jg, ptr noundef nonnull %2)
   %i.jh = load i64, ptr %2, align 8, !tbaa !40
   %i.ji = and i64 %i.jh, 140737488355327
-  store i64 %i.ji, ptr %i.ht, align 8, !tbaa !164
+  store i64 %i.ji, ptr %i.ht, align 8, !tbaa !166
   br label %bb.al
 
 bb.ai:                                            ; preds = %bb.ad
@@ -782,6 +782,8 @@ attributes #10 = { nounwind }
 !160 = !{!"CCallback", !8, i64 0, !8, i64 64, !158, i64 128, !16, i64 136, !159, i64 144, !9, i64 152, !9, i64 156, !9, i64 160}
 !161 = !{!"CTState", !155, i64 0, !9, i64 8, !9, i64 12, !24, i64 16, !156, i64 24, !157, i64 32, !160, i64 40, !8, i64 208}
 !162 = !{!161, !24, i64 16}
-!163 = !{!"GCtab", !14, i64 0, !8, i64 8, !8, i64 9, !8, i64 10, !8, i64 11, !20, i64 16, !14, i64 24, !14, i64 32, !20, i64 40, !9, i64 48, !9, i64 52, !20, i64 56}
-!164 = !{!163, !13, i64 32}
+!163 = !{i8 1, i8 3}
+!164 = !{}
+!165 = !{!"GCtab", !14, i64 0, !8, i64 8, !8, i64 9, !8, i64 10, !8, i64 11, !20, i64 16, !14, i64 24, !14, i64 32, !20, i64 40, !9, i64 48, !9, i64 52, !20, i64 56}
+!166 = !{!165, !13, i64 32}
 end_hunk_1

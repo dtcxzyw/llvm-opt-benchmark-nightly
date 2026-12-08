@@ -202,7 +202,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit80: ; preds = %bb.
 
 bb.t:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit80
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #13
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %7, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %7, i8 0, i64 24, i1 false), !tbaa !50
   %i.bd = invoke noalias noundef nonnull dereferenceable(4) ptr @_Znwm(i64 noundef 4) #16
           to label %bb.v unwind label %bb.u       ; 3 uses
 
@@ -566,7 +566,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit90: ; preds = %.bo
   store i8 0, ptr %i.ez, align 8, !tbaa !81
   %i.fa = getelementptr inbounds nuw i8, ptr %10, i64 9
   %i.fb = getelementptr inbounds nuw i8, ptr %10, i64 19
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(10) %i.fa, i8 1, i64 10, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(10) %i.fa, i8 1, i64 10, i1 false), !tbaa !60
   %i.fc = getelementptr inbounds nuw i8, ptr %10, i64 20
   store i8 0, ptr %i.fc, align 4, !tbaa !82
   %i.fd = getelementptr inbounds nuw i8, ptr %10, i64 21
@@ -905,7 +905,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNKS
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %i.w, ptr %i.x, align 8, !tbaa !20
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 40
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.y, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.y, i8 0, i64 24, i1 false), !tbaa !16
   store ptr getelementptr inbounds nuw inrange(-16, 128) (i8, ptr @_ZTVN4LIEF3ELF7SectionE, i64 16), ptr %0, align 8, !tbaa !12
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 64
   store i32 0, ptr %i.z, align 8, !tbaa !85
@@ -913,8 +913,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNKS
   store i64 %2, ptr %i.aa, align 8, !tbaa !38
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 152
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(65) %i.ab, i8 0, i64 65, i1 false)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.ac, i8 0, i64 32, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(65) %i.ab, i8 0, i64 65, i1 false), !tbaa !19
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.ac, i8 0, i64 32, i1 false), !tbaa !86
   ret void
 
 bb.e:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2ERKS4_.exit
@@ -1132,4 +1132,5 @@ attributes #16 = { builtin allocsize(0) }
 !83 = !{!80, !21, i64 21}
 !84 = !{!80, !21, i64 19}
 !85 = !{!37, !24, i64 64}
+!86 = !{!9, !9, i64 0}
 end_hunk_0

@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
   store i32 -1, ptr %.sroa.4.0..sroa_idx.i, align 4, !tbaa !10, !alias.scope !86
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 12
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.d, ptr noundef nonnull align 4 dereferenceable(12) %i.c, i64 12, i1 false), !tbaa.struct !87, !alias.scope !86
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %0, ptr noundef nonnull align 4 dereferenceable(12) %i.c, i64 12, i1 false), !alias.scope !86
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %0, ptr noundef nonnull align 4 dereferenceable(12) %i.c, i64 12, i1 false), !tbaa.struct !87, !alias.scope !86
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 36
   store i32 0, ptr %i.e, align 4, !tbaa !90, !alias.scope !86
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 40
@@ -220,7 +220,7 @@ bb.d:                                             ; preds = %bb.c
   store i32 -1, ptr %.sroa.4.0..sroa_idx.i19, align 4, !tbaa !10, !alias.scope !92
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 12
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.i, ptr noundef nonnull align 4 dereferenceable(12) %i.h, i64 12, i1 false), !tbaa.struct !87, !alias.scope !92
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %0, ptr noundef nonnull align 4 dereferenceable(12) %i.h, i64 12, i1 false), !alias.scope !92
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %0, ptr noundef nonnull align 4 dereferenceable(12) %i.h, i64 12, i1 false), !tbaa.struct !87, !alias.scope !92
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 36
   store i32 0, ptr %i.j, align 4, !tbaa !90, !alias.scope !92
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 40
@@ -500,10 +500,10 @@ bb.g:                                             ; preds = %bb.e, %_ZNK4absl12l
 switch.lookup:                                    ; preds = %bb.g
   %i.at = zext nneg i32 %i.ar to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._ZN4absl12lts_202605264ToTMENS0_4TimeENS0_8TimeZoneE, i64 %i.at
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i32
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !103, !noundef !26
+  %switch.ext = zext nneg i8 %switch.load to i32
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i32 %switch.ext, ptr %i.au, align 8, !tbaa !103
+  store i32 %switch.ext, ptr %i.au, align 8, !tbaa !104
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %switch.lookup
@@ -531,7 +531,7 @@ _ZN4absl12lts_2026052610GetYearDayENS0_13time_internal4cctz6detail10civil_timeIN
   %i.bf = add nsw i32 %i.be, %i.bb
   %i.bg = add i32 %i.bf, %i.bd
   %i.bh = getelementptr inbounds nuw i8, ptr %0, i64 28
-  store i32 %i.bg, ptr %i.bh, align 4, !tbaa !104
+  store i32 %i.bg, ptr %i.bh, align 4, !tbaa !105
   %i.bi = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i32 %.sroa.29.0, ptr %i.bi, align 8, !tbaa !45
   ret void
@@ -934,6 +934,7 @@ attributes #14 = { nounwind willreturn memory(none) }
 !100 = distinct !{!100, !99, !"_ZN4absl12lts_2026052612_GLOBAL__N_123InfiniteFutureCivilInfoEv: argument 0"}
 !101 = !{!100, !98}
 !102 = !{!98}
-!103 = !{!38, !7, i64 24}
-!104 = !{!38, !7, i64 28}
+!103 = !{i8 0, i8 7}
+!104 = !{!38, !7, i64 24}
+!105 = !{!38, !7, i64 28}
 end_hunk_1

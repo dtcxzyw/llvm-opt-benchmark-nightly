@@ -201,7 +201,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.d
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 200
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 96
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.p, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.p, i8 0, i64 24, i1 false), !tbaa !40
   %i.r = load i32, ptr %i.q, align 8, !tbaa !28
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 100
   %i.t = load i32, ptr %i.s, align 4, !tbaa !29
@@ -391,7 +391,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 
 bb.d:                                             ; preds = %.lr.ph, %bb.h
   %i.n = phi ptr [ %.pre, %.lr.ph ], [ %i.ac, %bb.h ]
-  store i32 0, ptr %i.k, align 4, !tbaa !43
+  store i32 0, ptr %i.k, align 4, !tbaa !44
   store i32 0, ptr %i.l, align 4, !tbaa !17
   %i.o = load i32, ptr %i.i, align 8, !tbaa !23
   %narrow = tail call i32 @llvm.umin.i32(i32 %i.o, i32 1073741824)
@@ -403,13 +403,13 @@ bb.d:                                             ; preds = %.lr.ph, %bb.h
   br i1 %i.t, label %bb.e, label %bb.h
 
 bb.e:                                             ; preds = %bb.d
-  %i.u = load i32, ptr %i.k, align 4, !tbaa !43   ; 2 uses
+  %i.u = load i32, ptr %i.k, align 4, !tbaa !44   ; 2 uses
   %i.v = icmp eq i32 %i.u, 11
   br i1 %i.v, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
   store i32 1, ptr %i.l, align 4, !tbaa !17
-  %.pre88 = load i32, ptr %i.k, align 4, !tbaa !43
+  %.pre88 = load i32, ptr %i.k, align 4, !tbaa !44
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.e, %bb.f
@@ -427,11 +427,11 @@ bb.h:                                             ; preds = %bb.d
   %i.ac = getelementptr inbounds nuw i8, ptr %i.aa, i64 %i.ab ; 2 uses
   store ptr %i.ac, ptr %i.a, align 8, !tbaa !24
   %.not77 = icmp eq i32 %i.y, %i.s
-  br i1 %.not77, label %.loopexit, label %bb.d, !llvm.loop !40
+  br i1 %.not77, label %.loopexit, label %bb.d, !llvm.loop !41
 
 bb.i:                                             ; preds = %bb.c
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 3 uses
-  %i.ae = load i32, ptr %i.ad, align 8, !tbaa !44
+  %i.ae = load i32, ptr %i.ad, align 8, !tbaa !45
   %.not73 = icmp eq i32 %i.ae, 0
   br i1 %.not73, label %bb.l, label %bb.j
 
@@ -444,7 +444,7 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.j
   %i.ai = tail call i32 @deflateReset(ptr noundef nonnull %i.a) #13 ; 0 uses
-  store i32 0, ptr %i.ad, align 8, !tbaa !44
+  store i32 0, ptr %i.ad, align 8, !tbaa !45
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %bb.i
@@ -484,7 +484,7 @@ bb.o:                                             ; preds = %bb.n, %bb.m
 bb.p:                                             ; preds = %.lr.ph86, %bb.t
   %i.ax = phi ptr [ %i.au, %.lr.ph86 ], [ %i.bn, %bb.t ] ; 2 uses
   %i.ay = phi ptr [ %i.at, %.lr.ph86 ], [ %i.bo, %bb.t ]
-  store i32 0, ptr %i.aw, align 4, !tbaa !43
+  store i32 0, ptr %i.aw, align 4, !tbaa !44
   store i32 0, ptr %i.an, align 4, !tbaa !17
   %i.az = ptrtoint ptr %i.ay to i64
   %i.ba = ptrtoint ptr %i.ax to i64
@@ -498,13 +498,13 @@ bb.p:                                             ; preds = %.lr.ph86, %bb.t
   br i1 %.not76, label %bb.t, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  %i.bh = load i32, ptr %i.aw, align 4, !tbaa !43 ; 2 uses
+  %i.bh = load i32, ptr %i.aw, align 4, !tbaa !44 ; 2 uses
   %i.bi = icmp eq i32 %i.bh, 11
   br i1 %i.bi, label %bb.r, label %bb.s
 
 bb.r:                                             ; preds = %bb.q
   store i32 1, ptr %i.an, align 4, !tbaa !17
-  %.pre90 = load i32, ptr %i.aw, align 4, !tbaa !43
+  %.pre90 = load i32, ptr %i.aw, align 4, !tbaa !44
   br label %bb.s
 
 bb.s:                                             ; preds = %bb.q, %bb.r
@@ -520,7 +520,7 @@ bb.t:                                             ; preds = %bb.p
   store ptr %i.bn, ptr %i.am, align 8, !tbaa !32
   %i.bo = load ptr, ptr %i.al, align 8, !tbaa !31 ; 2 uses
   %i.bp = icmp ugt ptr %i.bo, %i.bn
-  br i1 %i.bp, label %bb.p, label %._crit_edge.loopexit, !llvm.loop !41
+  br i1 %i.bp, label %bb.p, label %._crit_edge.loopexit, !llvm.loop !42
 
 ._crit_edge.loopexit:                             ; preds = %bb.t
   %.pre91 = load i32, ptr %i.aj, align 8, !tbaa !30
@@ -552,13 +552,13 @@ bb.w:                                             ; preds = %bb.v
 bb.x:                                             ; preds = %bb.v
   %i.bx = load i32, ptr %i.aj, align 8, !tbaa !30 ; 2 uses
   %.not75 = icmp eq i32 %i.bu, %i.bx
-  br i1 %.not75, label %bb.y, label %bb.m, !llvm.loop !42
+  br i1 %.not75, label %bb.y, label %bb.m, !llvm.loop !43
 
 bb.y:                                             ; preds = %bb.x
   br i1 %i.ak, label %.loopexit, label %bb.z
 
 bb.z:                                             ; preds = %bb.y
-  store i32 1, ptr %i.ad, align 8, !tbaa !44
+  store i32 1, ptr %i.ad, align 8, !tbaa !45
   br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.h, %.preheader, %bb.y, %bb.z, %bb.j, %bb.b, %bb.w, %bb.s, %bb.g
@@ -732,7 +732,7 @@ bb.k:                                             ; preds = %bb.j, %bb.i
 bb.l:                                             ; preds = %bb.k, %bb.h
   tail call void @gz_error(ptr noundef nonnull %0, i32 noundef 0, ptr noundef null) #13
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.y = load ptr, ptr %i.x, align 8, !tbaa !45
+  %i.y = load ptr, ptr %i.x, align 8, !tbaa !46
   tail call void @free(ptr noundef %i.y) #13
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 28
   %i.aa = load i32, ptr %i.z, align 4, !tbaa !33
@@ -855,10 +855,11 @@ attributes #16 = { nounwind willreturn memory(none) }
 !37 = distinct !{!37, !22, !38}
 !38 = !{!"llvm.loop.peeled.count", i32 1}
 !39 = !{!14, !5, i64 44}
-!40 = distinct !{!40, !22}
+!40 = !{!8, !8, i64 0}
 !41 = distinct !{!41, !22}
 !42 = distinct !{!42, !22}
-!43 = !{!5, !5, i64 0}
-!44 = !{!14, !5, i64 104}
-!45 = !{!14, !9, i64 32}
+!43 = distinct !{!43, !22}
+!44 = !{!5, !5, i64 0}
+!45 = !{!14, !5, i64 104}
+!46 = !{!14, !9, i64 32}
 end_hunk_0

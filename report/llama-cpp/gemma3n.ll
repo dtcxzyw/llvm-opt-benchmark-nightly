@@ -202,8 +202,8 @@ _ZSt11make_uniqueI20llm_graph_input_embdJRKlEENSt8__detail9_MakeUniqIT_E15__sing
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTV20llm_graph_input_embd, i64 16), ptr %i.b, align 8, !tbaa !137, !noalias !377
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 3 uses
   %i.j = getelementptr inbounds nuw i8, ptr %i.b, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.i, i8 0, i64 16, i1 false), !noalias !377
-  store i64 %i.c, ptr %i.j, align 8, !tbaa !381, !noalias !377
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.i, i8 0, i64 16, i1 false), !tbaa !380, !noalias !377
+  store i64 %i.c, ptr %i.j, align 8, !tbaa !382, !noalias !377
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 352 ; 3 uses
   %i.l = load i64, ptr %i.k, align 8, !tbaa !162
   %i.m = sitofp i64 %i.l to float
@@ -219,22 +219,22 @@ bb.c:                                             ; preds = %_ZSt11make_uniqueI2
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 320 ; 4 uses
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !166
   %i.u = getelementptr inbounds nuw i8, ptr %i.p, i64 4
-  %i.v = load i32, ptr %i.u, align 4, !tbaa !382
+  %i.v = load i32, ptr %i.u, align 4, !tbaa !383
   %i.w = zext i32 %i.v to i64
   %i.x = invoke ptr @ggml_new_tensor_1d(ptr noundef %i.t, i32 noundef 26, i64 noundef %i.w)
           to label %bb.d unwind label %_ZNKSt14default_deleteI20llm_graph_input_embdEclEPS0_.exit.i21 ; 2 uses
 
 bb.d:                                             ; preds = %bb.c
-  store ptr %i.x, ptr %i.i, align 8, !tbaa !383
+  store ptr %i.x, ptr %i.i, align 8, !tbaa !384
   invoke void @ggml_set_input(ptr noundef %i.x)
           to label %bb.e unwind label %_ZNKSt14default_deleteI20llm_graph_input_embdEclEPS0_.exit.i21
 
 bb.e:                                             ; preds = %bb.d
-  %i.y = load ptr, ptr %i.i, align 8, !tbaa !383  ; 2 uses
+  %i.y = load ptr, ptr %i.i, align 8, !tbaa !384  ; 2 uses
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 312 ; 2 uses
   %i.aa = load ptr, ptr %i.z, align 8, !tbaa !187
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 8
-  store ptr %i.y, ptr %i.ab, align 8, !tbaa !384
+  store ptr %i.y, ptr %i.ab, align 8, !tbaa !385
   %i.ac = load ptr, ptr %i.s, align 8, !tbaa !166
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 336
   %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !186, !nonnull !168, !align !169
@@ -264,12 +264,12 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.h
   %i.ar = load ptr, ptr %i.z, align 8, !tbaa !187
-  store ptr %i.b, ptr %1, align 8, !tbaa !387
+  store ptr %i.b, ptr %1, align 8, !tbaa !388
   %i.as = invoke noundef ptr @_ZN16llm_graph_result9add_inputESt10unique_ptrI17llm_graph_input_iSt14default_deleteIS1_EE(ptr noundef nonnull align 8 dereferenceable(36772) %i.ar, ptr nofreeobj noundef nonnull align 8 dereferenceable(8) %1)
           to label %bb.j unwind label %bb.k       ; 0 uses
 
 bb.j:                                             ; preds = %bb.i
-  %i.at = load ptr, ptr %1, align 8, !tbaa !388   ; 3 uses
+  %i.at = load ptr, ptr %1, align 8, !tbaa !389   ; 3 uses
   %.not.i = icmp eq ptr %i.at, null
   br i1 %.not.i, label %_ZNSt10unique_ptrI20llm_graph_input_embdSt14default_deleteIS0_EED2Ev.exit, label %_ZNKSt14default_deleteI17llm_graph_input_iEclEPS0_.exit.i
 
@@ -283,7 +283,7 @@ _ZNKSt14default_deleteI17llm_graph_input_iEclEPS0_.exit.i: ; preds = %bb.j
 bb.k:                                             ; preds = %bb.i
   %i.ax = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %i.ay = load ptr, ptr %1, align 8, !tbaa !388   ; 3 uses
+  %i.ay = load ptr, ptr %1, align 8, !tbaa !389   ; 3 uses
   %.not.i16 = icmp eq ptr %i.ay, null
   br i1 %.not.i16, label %_ZNSt10unique_ptrI20llm_graph_input_embdSt14default_deleteIS0_EED2Ev.exit22, label %_ZNKSt14default_deleteI17llm_graph_input_iEclEPS0_.exit.i17
 
@@ -686,13 +686,13 @@ bb.a:
 .lr.ph:                                           ; preds = %bb.a, %.lr.ph
   %.07 = phi ptr [ %i.d, %.lr.ph ], [ %1, %bb.a ] ; 3 uses
   %i.a = getelementptr inbounds nuw i8, ptr %.07, i64 24
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !390
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !391
   tail call void @_ZNSt8_Rb_treeIiSt4pairIKiP13llama_samplerESt10_Select1stIS4_ESt4lessIiESaIS4_EE8_M_eraseEPSt13_Rb_tree_nodeIS4_E(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef %i.b)
   %i.c = getelementptr inbounds nuw i8, ptr %.07, i64 16
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !391  ; 2 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !392  ; 2 uses
   tail call void @_ZdlPvm(ptr noundef nonnull %.07, i64 noundef 48) #16
   %.not = icmp eq ptr %i.d, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !389
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !390
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.a
   ret void
@@ -1095,16 +1095,17 @@ begin_hunk_2_@llvm.memset.p0.i64
 !377 = !{!373}
 !378 = !{!"_ZTS17llm_graph_input_i", !5, i64 8}
 !379 = !{!378, !5, i64 8}
-!380 = !{!"_ZTS20llm_graph_input_embd", !378, i64 0, !47, i64 16, !47, i64 24, !13, i64 32}
-!381 = !{!380, !13, i64 32}
-!382 = !{!176, !5, i64 4}
-!383 = !{!380, !47, i64 16}
-!384 = !{!226, !47, i64 8}
-!385 = !{!"p1 _ZTS17llm_graph_input_i", !10, i64 0}
-!386 = !{!"_ZTSSt10_Head_baseILm0EP17llm_graph_input_iLb0EE", !385, i64 0}
-!387 = !{!386, !385, i64 0}
-!388 = !{!385, !385, i64 0}
-!389 = distinct !{!389, !135}
-!390 = !{!151, !150, i64 24}
-!391 = !{!151, !150, i64 16}
+!380 = !{!47, !47, i64 0}
+!381 = !{!"_ZTS20llm_graph_input_embd", !378, i64 0, !47, i64 16, !47, i64 24, !13, i64 32}
+!382 = !{!381, !13, i64 32}
+!383 = !{!176, !5, i64 4}
+!384 = !{!381, !47, i64 16}
+!385 = !{!226, !47, i64 8}
+!386 = !{!"p1 _ZTS17llm_graph_input_i", !10, i64 0}
+!387 = !{!"_ZTSSt10_Head_baseILm0EP17llm_graph_input_iLb0EE", !386, i64 0}
+!388 = !{!387, !386, i64 0}
+!389 = !{!386, !386, i64 0}
+!390 = distinct !{!390, !135}
+!391 = !{!151, !150, i64 24}
+!392 = !{!151, !150, i64 16}
 end_hunk_2

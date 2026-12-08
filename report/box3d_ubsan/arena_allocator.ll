@@ -200,7 +200,7 @@ bb.f:                                             ; preds = %.preheader
   %i.al = sext i32 %i.ak to i64
   %i.am = shl nsw i64 %i.al, 4
   tail call void @b3Free(ptr noundef %i.aj, i64 noundef %i.am) #5
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.g, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.g, i8 0, i64 16, i1 false), !tbaa !52
   tail call void @b3Free(ptr noundef nonnull %i.g, i64 noundef 32) #5
   br label %bb.g
 
@@ -215,7 +215,7 @@ bb.g:                                             ; preds = %bb.c, %.split.us
 }
 
 ; Function Attrs: nounwind uwtable
-define hidden ptr @b3ArenaOverflowAlloc(ptr noundef %0, i32 noundef %1) local_unnamed_addr #0 !func_sanitize !52 {
+define hidden ptr @b3ArenaOverflowAlloc(ptr noundef %0, i32 noundef %1) local_unnamed_addr #0 !func_sanitize !53 {
 bb.a:
   %i.a = icmp ne ptr %0, null, !nosanitize !15
   %i.b = ptrtoint ptr %0 to i64, !nosanitize !15  ; 2 uses
@@ -429,7 +429,7 @@ bb.f:                                             ; preds = %bb.c
 .split.us:                                        ; preds = %bb.e, %.lr.ph
   store i32 0, ptr %i.m, align 8, !tbaa !37
   %i.ak = getelementptr inbounds nuw i8, ptr %i.g, i64 16 ; 2 uses
-  %i.al = load i32, ptr %i.ak, align 8, !tbaa !53 ; 2 uses
+  %i.al = load i32, ptr %i.ak, align 8, !tbaa !54 ; 2 uses
   %i.am = getelementptr inbounds nuw i8, ptr %i.g, i64 20 ; 2 uses
   %i.an = load i32, ptr %i.am, align 4, !tbaa !43 ; 2 uses
   %i.ao = tail call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %i.al, i32 %i.an), !nosanitize !15 ; 2 uses
@@ -445,12 +445,12 @@ bb.g:                                             ; preds = %.split.us
 
 bb.h:                                             ; preds = %.split.us
   %i.at = getelementptr inbounds nuw i8, ptr %i.g, i64 24 ; 2 uses
-  %i.au = load i32, ptr %i.at, align 8, !tbaa !54
+  %i.au = load i32, ptr %i.at, align 8, !tbaa !55
   %i.av = icmp sgt i32 %i.ap, %i.au
   br i1 %i.av, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
-  store i32 %i.ap, ptr %i.at, align 8, !tbaa !54
+  store i32 %i.ap, ptr %i.at, align 8, !tbaa !55
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.h, %bb.i
@@ -485,7 +485,7 @@ bb.m:                                             ; preds = %bb.k
 bb.n:                                             ; preds = %bb.m, %bb.j
   %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 12
   store i32 0, ptr %i.bj, align 4, !tbaa !30
-  store i32 0, ptr %i.ak, align 8, !tbaa !53
+  store i32 0, ptr %i.ak, align 8, !tbaa !54
   store i32 0, ptr %i.am, align 4, !tbaa !43
   ret void
 }
@@ -557,7 +557,8 @@ attributes #6 = { noreturn nounwind }
 !49 = !{!48, !24, i64 20}
 !50 = !{!48, !6, i64 16}
 !51 = !{i32 -1056584962, i32 1606060426}
-!52 = !{i32 -1056584962, i32 1252827868}
-!53 = !{!36, !6, i64 16}
-!54 = !{!36, !6, i64 24}
+!52 = !{!5, !5, i64 0}
+!53 = !{i32 -1056584962, i32 1252827868}
+!54 = !{!36, !6, i64 16}
+!55 = !{!36, !6, i64 24}
 end_hunk_0

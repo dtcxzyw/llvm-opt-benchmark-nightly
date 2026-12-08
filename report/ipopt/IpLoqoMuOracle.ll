@@ -51,7 +51,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i32 0, ptr %i.a, align 8, !tbaa !9
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(33) %i.b, i8 0, i64 33, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(33) %i.b, i8 0, i64 33, i1 false), !tbaa !25
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN5Ipopt12LoqoMuOracleE, i64 16), ptr %0, align 8, !tbaa !11
   ret void
 }
@@ -77,7 +77,7 @@ bb.c:                                             ; preds = %bb.b
   %i.g = load ptr, ptr %i.b, align 8, !tbaa !11
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   %i.i = load ptr, ptr %i.h, align 8
-  tail call void %i.i(ptr noundef nonnull align 8 dereferenceable(2185) %i.b) #9, !inline_history !25
+  tail call void %i.i(ptr noundef nonnull align 8 dereferenceable(2185) %i.b) #9, !inline_history !26
   br label %_ZN5Ipopt8SmartPtrINS_25IpoptCalculatedQuantitiesEED2Ev.exit.i
 
 _ZN5Ipopt8SmartPtrINS_25IpoptCalculatedQuantitiesEED2Ev.exit.i: ; preds = %bb.c, %bb.b, %bb.a
@@ -98,7 +98,7 @@ bb.e:                                             ; preds = %bb.d
   %i.p = load ptr, ptr %i.k, align 8, !tbaa !11
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 8
   %i.r = load ptr, ptr %i.q, align 8
-  tail call void %i.r(ptr noundef nonnull align 8 dereferenceable(2232) %i.k) #9, !inline_history !26
+  tail call void %i.r(ptr noundef nonnull align 8 dereferenceable(2232) %i.k) #9, !inline_history !27
   br label %_ZN5Ipopt8SmartPtrINS_9IpoptDataEED2Ev.exit.i
 
 _ZN5Ipopt8SmartPtrINS_9IpoptDataEED2Ev.exit.i:    ; preds = %bb.e, %bb.d, %_ZN5Ipopt8SmartPtrINS_25IpoptCalculatedQuantitiesEED2Ev.exit.i
@@ -119,7 +119,7 @@ bb.g:                                             ; preds = %bb.f
   %i.y = load ptr, ptr %i.t, align 8, !tbaa !11
   %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 8
   %i.aa = load ptr, ptr %i.z, align 8
-  tail call void %i.aa(ptr noundef nonnull align 8 dereferenceable(24) %i.t) #9, !inline_history !27
+  tail call void %i.aa(ptr noundef nonnull align 8 dereferenceable(24) %i.t) #9, !inline_history !28
   br label %_ZN5Ipopt8SmartPtrINS_8IpoptNLPEED2Ev.exit.i
 
 _ZN5Ipopt8SmartPtrINS_8IpoptNLPEED2Ev.exit.i:     ; preds = %bb.g, %bb.f, %_ZN5Ipopt8SmartPtrINS_9IpoptDataEED2Ev.exit.i
@@ -140,7 +140,7 @@ bb.i:                                             ; preds = %bb.h
   %i.ah = load ptr, ptr %i.ac, align 8, !tbaa !11
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ah, i64 8
   %i.aj = load ptr, ptr %i.ai, align 8
-  tail call void %i.aj(ptr noundef nonnull align 8 dereferenceable(40) %i.ac) #9, !inline_history !28
+  tail call void %i.aj(ptr noundef nonnull align 8 dereferenceable(40) %i.ac) #9, !inline_history !29
   br label %_ZN5Ipopt23AlgorithmStrategyObjectD2Ev.exit
 
 _ZN5Ipopt23AlgorithmStrategyObjectD2Ev.exit:      ; preds = %_ZN5Ipopt8SmartPtrINS_8IpoptNLPEED2Ev.exit.i, %bb.h, %bb.i
@@ -203,7 +203,7 @@ bb.a:
   %.sroa.speculated.i13 = select i1 %i.ac, double %i.x, double %2 ; 2 uses
   %i.ad = fcmp olt double %.sroa.speculated.i13, %1
   %.sroa.speculated.i14 = select i1 %i.ad, double %1, double %.sroa.speculated.i13
-  store double %.sroa.speculated.i14, ptr %3, align 8, !tbaa !30
+  store double %.sroa.speculated.i14, ptr %3, align 8, !tbaa !31
   ret i1 true
 }
 
@@ -233,7 +233,7 @@ bb.c:                                             ; preds = %bb.b
   %i.g = load ptr, ptr %i.b, align 8, !tbaa !11
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   %i.i = load ptr, ptr %i.h, align 8
-  tail call void %i.i(ptr noundef nonnull align 8 dereferenceable(2185) %i.b) #9, !inline_history !31
+  tail call void %i.i(ptr noundef nonnull align 8 dereferenceable(2185) %i.b) #9, !inline_history !32
   br label %_ZN5Ipopt8SmartPtrINS_25IpoptCalculatedQuantitiesEED2Ev.exit
 
 _ZN5Ipopt8SmartPtrINS_25IpoptCalculatedQuantitiesEED2Ev.exit: ; preds = %bb.a, %bb.b, %bb.c
@@ -254,7 +254,7 @@ bb.e:                                             ; preds = %bb.d
   %i.p = load ptr, ptr %i.k, align 8, !tbaa !11
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 8
   %i.r = load ptr, ptr %i.q, align 8
-  tail call void %i.r(ptr noundef nonnull align 8 dereferenceable(2232) %i.k) #9, !inline_history !32
+  tail call void %i.r(ptr noundef nonnull align 8 dereferenceable(2232) %i.k) #9, !inline_history !33
   br label %_ZN5Ipopt8SmartPtrINS_9IpoptDataEED2Ev.exit
 
 _ZN5Ipopt8SmartPtrINS_9IpoptDataEED2Ev.exit:      ; preds = %_ZN5Ipopt8SmartPtrINS_25IpoptCalculatedQuantitiesEED2Ev.exit, %bb.d, %bb.e
@@ -275,7 +275,7 @@ bb.g:                                             ; preds = %bb.f
   %i.y = load ptr, ptr %i.t, align 8, !tbaa !11
   %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 8
   %i.aa = load ptr, ptr %i.z, align 8
-  tail call void %i.aa(ptr noundef nonnull align 8 dereferenceable(24) %i.t) #9, !inline_history !33
+  tail call void %i.aa(ptr noundef nonnull align 8 dereferenceable(24) %i.t) #9, !inline_history !34
   br label %_ZN5Ipopt8SmartPtrINS_8IpoptNLPEED2Ev.exit
 
 _ZN5Ipopt8SmartPtrINS_8IpoptNLPEED2Ev.exit:       ; preds = %_ZN5Ipopt8SmartPtrINS_9IpoptDataEED2Ev.exit, %bb.f, %bb.g
@@ -296,7 +296,7 @@ bb.i:                                             ; preds = %bb.h
   %i.ah = load ptr, ptr %i.ac, align 8, !tbaa !11
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ah, i64 8
   %i.aj = load ptr, ptr %i.ai, align 8
-  tail call void %i.aj(ptr noundef nonnull align 8 dereferenceable(40) %i.ac) #9, !inline_history !34
+  tail call void %i.aj(ptr noundef nonnull align 8 dereferenceable(40) %i.ac) #9, !inline_history !35
   br label %_ZN5Ipopt8SmartPtrIKNS_10JournalistEED2Ev.exit
 
 _ZN5Ipopt8SmartPtrIKNS_10JournalistEED2Ev.exit:   ; preds = %_ZN5Ipopt8SmartPtrINS_8IpoptNLPEED2Ev.exit, %bb.h, %bb.i
@@ -362,14 +362,15 @@ attributes #11 = { noreturn nounwind }
 !22 = !{!"p1 _ZTSN5Ipopt10JournalistE", !12, i64 0}
 !23 = !{!"_ZTSN5Ipopt8SmartPtrIKNS_10JournalistEEE", !22, i64 0}
 !24 = !{!23, !22, i64 0}
-!25 = distinct !{ptr @_ZN5Ipopt23AlgorithmStrategyObjectD2Ev, null, null}
+!25 = !{!4, !4, i64 0}
 !26 = distinct !{ptr @_ZN5Ipopt23AlgorithmStrategyObjectD2Ev, null, null}
 !27 = distinct !{ptr @_ZN5Ipopt23AlgorithmStrategyObjectD2Ev, null, null}
 !28 = distinct !{ptr @_ZN5Ipopt23AlgorithmStrategyObjectD2Ev, null, null}
-!29 = !{!"double", !4, i64 0}
-!30 = !{!29, !29, i64 0}
-!31 = distinct !{null, null}
+!29 = distinct !{ptr @_ZN5Ipopt23AlgorithmStrategyObjectD2Ev, null, null}
+!30 = !{!"double", !4, i64 0}
+!31 = !{!30, !30, i64 0}
 !32 = distinct !{null, null}
 !33 = distinct !{null, null}
 !34 = distinct !{null, null}
+!35 = distinct !{null, null}
 end_hunk_0

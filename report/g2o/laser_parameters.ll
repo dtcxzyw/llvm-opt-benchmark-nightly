@@ -16,8 +16,8 @@ bb.a:
   store double 0.000000e+00, ptr %0, align 16, !tbaa !10
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
-  store i32 %1, ptr %i.b, align 16, !tbaa !24
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.a, i8 0, i64 16, i1 false), !tbaa !24
+  store i32 %1, ptr %i.b, align 16, !tbaa !25
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 40
   store double %3, ptr %i.c, align 8, !tbaa !17
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 48
@@ -43,7 +43,7 @@ bb.a:
   store double 0.000000e+00, ptr %0, align 16, !tbaa !10
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 40
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(20) %i.a, i8 0, i64 20, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(20) %i.a, i8 0, i64 20, i1 false), !tbaa !26
   store double %2, ptr %i.b, align 8, !tbaa !17
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.d = sitofp i32 %1 to double
@@ -96,5 +96,7 @@ attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: wr
 !21 = !{!16, !5, i64 72}
 !22 = !{!16, !8, i64 80}
 !23 = !{!16, !8, i64 88}
-!24 = !{!16, !5, i64 32}
+!24 = !{!8, !8, i64 0}
+!25 = !{!16, !5, i64 32}
+!26 = !{!4, !4, i64 0}
 end_hunk_0

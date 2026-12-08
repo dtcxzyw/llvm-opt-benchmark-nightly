@@ -78,7 +78,7 @@ target triple = "x86_64-pc-linux-gnu"
 @switch.table._PyToken_TwoChars = private unnamed_addr constant [3 x i8] c"!\1D\1C", align 4
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define dso_local range(i32 7, 56) i32 @_PyToken_OneChar(i32 noundef %0) local_unnamed_addr #0 !guid !82 {
+define dso_local range(i32 7, 56) i32 @_PyToken_OneChar(i32 noundef %0) local_unnamed_addr #0 !guid !83 {
 bb.a:
   %switch.tableidx = add i32 %0, -33              ; 2 uses
   %i.a = icmp ult i32 %switch.tableidx, 94
@@ -87,8 +87,8 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._PyToken_OneChar, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i32
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !84, !noundef !82
+  %switch.ext = zext nneg i8 %switch.load to i32
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %switch.lookup
@@ -97,7 +97,7 @@ bb.b:                                             ; preds = %bb.a, %switch.looku
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define dso_local range(i32 27, 56) i32 @_PyToken_TwoChars(i32 noundef %0, i32 noundef %1) local_unnamed_addr #0 !guid !83 {
+define dso_local range(i32 27, 56) i32 @_PyToken_TwoChars(i32 noundef %0, i32 noundef %1) local_unnamed_addr #0 !guid !85 {
 bb.a:
   switch i32 %0, label %bb.p [
     i32 33, label %bb.b
@@ -191,8 +191,8 @@ bb.p:                                             ; preds = %bb.j, %bb.o, %bb.n,
 switch.lookup:                                    ; preds = %bb.j
   %i.b = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._PyToken_TwoChars, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i32
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !86, !noundef !82
+  %switch.ext = zext nneg i8 %switch.load to i32
   br label %bb.q
 
 bb.q:                                             ; preds = %switch.lookup, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b, %bb.p
@@ -201,7 +201,7 @@ bb.q:                                             ; preds = %switch.lookup, %bb.
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define dso_local range(i32 44, 56) i32 @_PyToken_ThreeChars(i32 noundef %0, i32 noundef %1, i32 noundef %2) local_unnamed_addr #0 !guid !84 {
+define dso_local range(i32 44, 56) i32 @_PyToken_ThreeChars(i32 noundef %0, i32 noundef %1, i32 noundef %2) local_unnamed_addr #0 !guid !87 {
 bb.a:
   switch i32 %0, label %bb.g [
     i32 42, label %bb.b
@@ -337,7 +337,10 @@ attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memor
 !79 = !{i64 2542980902540431466}
 !80 = !{i64 -7637553444560142695}
 !81 = !{i64 -40303325747374865}
-!82 = !{i64 -3483813658006288922}
-!83 = !{i64 -4460366977213177844}
-!84 = !{i64 5390401851232297255}
+!82 = !{}
+!83 = !{i64 -3483813658006288922}
+!84 = !{i8 7, i8 56}
+!85 = !{i64 -4460366977213177844}
+!86 = !{i8 28, i8 34}
+!87 = !{i64 5390401851232297255}
 end_hunk_0

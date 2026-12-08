@@ -19,7 +19,7 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.c = zext nneg i8 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._ZN5boost4urls6detail10decode_oneEPKc, i64 %i.c
-  %switch.load = load i8, ptr %switch.gep, align 1
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !10, !noundef !11
   br label %_ZN5boost4urls7grammar12hexdig_valueEc.exit
 
 _ZN5boost4urls7grammar12hexdig_valueEc.exit:      ; preds = %switch.lookup, %bb.a
@@ -33,7 +33,7 @@ _ZN5boost4urls7grammar12hexdig_valueEc.exit:      ; preds = %switch.lookup, %bb.
 switch.lookup6:                                   ; preds = %_ZN5boost4urls7grammar12hexdig_valueEc.exit
   %i.g = zext nneg i8 %switch.tableidx5 to i64
   %switch.gep7 = getelementptr inbounds nuw i8, ptr @switch.table._ZN5boost4urls6detail10decode_oneEPKc.1, i64 %i.g
-  %switch.load8 = load i8, ptr %switch.gep7, align 1
+  %switch.load8 = load i8, ptr %switch.gep7, align 1, !range !12, !noundef !11
   br label %_ZN5boost4urls7grammar12hexdig_valueEc.exit4
 
 _ZN5boost4urls7grammar12hexdig_valueEc.exit4:     ; preds = %switch.lookup6, %_ZN5boost4urls7grammar12hexdig_valueEc.exit
@@ -63,7 +63,7 @@ bb.b:                                             ; preds = %bb.a
   %.111 = getelementptr inbounds nuw i8, ptr %.01014, i64 %.111.v ; 3 uses
   %i.f = add i64 %.015, 1                         ; 2 uses
   %i.g = icmp ult ptr %.111, %i.c
-  br i1 %i.g, label %.lr.ph, label %.loopexit, !llvm.loop !10
+  br i1 %i.g, label %.lr.ph, label %.loopexit, !llvm.loop !13
 
 .loopexit:                                        ; preds = %.lr.ph, %bb.b, %bb.a
   %.2 = phi ptr [ %0, %bb.a ], [ %0, %bb.b ], [ %.111, %.lr.ph ]
@@ -107,7 +107,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %.backedge.i
   %i.e = icmp eq ptr %.0.be.i, %1
-  br i1 %i.e, label %._crit_edge41, label %.lr.ph40, !llvm.loop !11
+  br i1 %i.e, label %._crit_edge41, label %.lr.ph40, !llvm.loop !14
 
 ._crit_edge41:                                    ; preds = %bb.c, %.lr.ph.i
   %i.f = ptrtoint ptr %1 to i64
@@ -131,7 +131,7 @@ bb.d:                                             ; preds = %.lr.ph40
   %.027.be.i = phi ptr [ %i.h, %bb.d ], [ %i.q, %bb.g ], [ %i.r, %bb.h ] ; 2 uses
   %.0.be.i = getelementptr inbounds nuw i8, ptr %.037.i38, i64 1 ; 3 uses
   %.not.i = icmp eq ptr %.027.be.i, %i.b
-  br i1 %.not.i, label %._crit_edge.i, label %bb.c, !llvm.loop !11
+  br i1 %.not.i, label %._crit_edge.i, label %bb.c, !llvm.loop !14
 
 bb.e:                                             ; preds = %.lr.ph40
   %i.i = getelementptr inbounds nuw i8, ptr %.02736.i39, i64 1 ; 2 uses
@@ -173,7 +173,7 @@ bb.i:                                             ; preds = %bb.a
 
 bb.j:                                             ; preds = %.backedge.i11
   %i.v = icmp eq ptr %.0.be.i13, %1
-  br i1 %i.v, label %._crit_edge, label %.lr.ph, !llvm.loop !12
+  br i1 %i.v, label %._crit_edge, label %.lr.ph, !llvm.loop !15
 
 ._crit_edge:                                      ; preds = %bb.j, %.lr.ph.i10
   %i.w = ptrtoint ptr %1 to i64
@@ -210,7 +210,7 @@ bb.m:                                             ; preds = %bb.k
   %.027.be.i12 = phi ptr [ %i.z, %bb.n ], [ %i.ah, %bb.m ] ; 2 uses
   %.0.be.i13 = getelementptr inbounds nuw i8, ptr %.035.i36, i64 1 ; 3 uses
   %.not.i14 = icmp eq ptr %.027.be.i12, %i.b
-  br i1 %.not.i14, label %._crit_edge.i15, label %bb.j, !llvm.loop !12
+  br i1 %.not.i14, label %._crit_edge.i15, label %bb.j, !llvm.loop !15
 
 bb.n:                                             ; preds = %.lr.ph
   store i8 %i.x, ptr %.035.i36, align 1, !tbaa !8
@@ -251,7 +251,10 @@ attributes #4 = { nounwind }
 !7 = !{!6, !5, i64 0}
 !8 = !{!4, !4, i64 0}
 !9 = !{!"llvm.loop.mustprogress"}
-!10 = distinct !{!10, !9}
-!11 = distinct !{!11, !9}
-!12 = distinct !{!12, !9}
+!10 = !{i8 -32, i8 -47}
+!11 = !{}
+!12 = !{i8 -1, i8 16}
+!13 = distinct !{!13, !9}
+!14 = distinct !{!14, !9}
+!15 = distinct !{!15, !9}
 end_hunk_0

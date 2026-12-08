@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %4, i64 40
   store i64 %3, ptr %i.f, align 8, !tbaa !71
   %i.g = getelementptr inbounds nuw i8, ptr %4, i64 48
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.g, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.g, i8 0, i64 16, i1 false), !tbaa !72
   %i.h = call i32 @ZL_Compressor_registerMLSelectorGraph(ptr noundef %0, ptr noundef nonnull %4) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #11
   br label %bb.c
@@ -311,4 +311,5 @@ attributes #15 = { memory(none) }
 !69 = !{!68, !11, i64 24}
 !70 = !{!68, !15, i64 32}
 !71 = !{!68, !14, i64 40}
+!72 = !{!10, !10, i64 0}
 end_hunk_0

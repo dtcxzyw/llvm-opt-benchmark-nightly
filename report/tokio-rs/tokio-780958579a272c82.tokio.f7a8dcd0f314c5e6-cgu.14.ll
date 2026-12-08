@@ -202,8 +202,8 @@ switch.lookup:
   %switch.load = load ptr, ptr %switch.gep, align 8
   %i.e = zext nneg i8 %switch.tableidx to i64
   %switch.gep17 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs1_NtNtCslghKHtsL3a4_5tokio4time5errorNtB5_5ErrorNtNtCs3oUPovFnLWP_4core3fmt7Display3fmt.134, i64 %i.e
-  %switch.load18 = load i8, ptr %switch.gep17, align 1
-  %switch.ext = zext i8 %switch.load18 to i64
+  %switch.load18 = load i8, ptr %switch.gep17, align 1, !range !1922, !noundef !6
+  %switch.ext = zext nneg i8 %switch.load18 to i64
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   store ptr %switch.load, ptr %i.b, align 8, !captures !22
   store i64 %switch.ext, ptr %i.f, align 8
@@ -265,8 +265,8 @@ switch.lookup:
   %switch.tableidx = add nsw i8 %.val, -1         ; 2 uses
   %i.b = zext nneg i8 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtCslghKHtsL3a4_5tokio4time5error4KindNtB6_5Debug3fmtBC_, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !1923, !noundef !6
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %switch.tableidx to i64
   %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtCslghKHtsL3a4_5tokio4time5error4KindNtB6_5Debug3fmtBC_.135, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
@@ -279,10 +279,10 @@ define hidden noundef zeroext i1 @_RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtCslgh
 bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 4 uses
   %i.b = load ptr, ptr %0, align 8, !nonnull !6, !noundef !6
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !1925
-  store ptr %i.b, ptr %i.a, align 8, !noalias !1925
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !1927
+  store ptr %i.b, ptr %i.a, align 8, !noalias !1927
   %i.c = call noundef zeroext i1 @_RNvMsa_NtCs3oUPovFnLWP_4core3fmtNtB5_9Formatter25debug_tuple_field1_finish(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @23, i64 noundef 5, ptr noundef nonnull %i.a, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @22)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !1925
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !1927
   ret i1 %i.c
 }
 
@@ -337,7 +337,7 @@ bb.a:
   %i.c = load ptr, ptr %i.b, align 8, !nonnull !6, !align !7, !noundef !6
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 40
   %i.e = load ptr, ptr %i.d, align 8, !nonnull !6, !noundef !6
-  tail call void %i.e(ptr noundef nonnull %i.a), !inline_history !1926
+  tail call void %i.e(ptr noundef nonnull %i.a), !inline_history !1928
   ret void
 }
 
@@ -740,9 +740,11 @@ begin_hunk_1_@llvm.umin.i64
 !1919 = !{!1917}
 !1920 = !{!1918, !1917}
 !1921 = !{!1918}
-!1922 = distinct !{!1922, i1 true, !"_RNvXs6_NtNtCslghKHtsL3a4_5tokio4time5errorNtB5_5ErrorNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt"}
-!1923 = distinct !{!1923, !1922, !"_RNvXs6_NtNtCslghKHtsL3a4_5tokio4time5errorNtB5_5ErrorNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt: argument 1"}
-!1924 = distinct !{!1924, !1922, !"_RNvXs6_NtNtCslghKHtsL3a4_5tokio4time5errorNtB5_5ErrorNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt: argument 0"}
-!1925 = !{!1924, !1923}
-!1926 = distinct !{null}
+!1922 = !{i8 39, i8 72}
+!1923 = !{i8 7, i8 11}
+!1924 = distinct !{!1924, i1 true, !"_RNvXs6_NtNtCslghKHtsL3a4_5tokio4time5errorNtB5_5ErrorNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt"}
+!1925 = distinct !{!1925, !1924, !"_RNvXs6_NtNtCslghKHtsL3a4_5tokio4time5errorNtB5_5ErrorNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt: argument 1"}
+!1926 = distinct !{!1926, !1924, !"_RNvXs6_NtNtCslghKHtsL3a4_5tokio4time5errorNtB5_5ErrorNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt: argument 0"}
+!1927 = !{!1926, !1925}
+!1928 = distinct !{null}
 end_hunk_1

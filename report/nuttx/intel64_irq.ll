@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.b
 switch.lookup:                                    ; preds = %bb.c
   %i.h = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [2 x i8], ptr @switch.table.up_set_irq_type, i64 %i.h
-  %switch.load = load i16, ptr %switch.gep, align 2
+  %switch.load = load i16, ptr %switch.gep, align 2, !range !30, !noundef !17
   %switch.ext = zext i16 %switch.load to i32
   br label %bb.d
 
@@ -438,4 +438,5 @@ attributes #11 = { noredzone noreturn nounwind optsize }
 !27 = distinct !{!27, !11}
 !28 = !{!"branch_weights", !"expected", i32 2000, i32 1}
 !29 = distinct !{!29, !11}
+!30 = !{i16 0, i16 -24575}
 end_hunk_0

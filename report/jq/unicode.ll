@@ -205,8 +205,8 @@ bb.aj:                                            ; preds = %.lr.ph358
 switch.lookup:                                    ; preds = %bb.ah
   %i.dk = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.onigenc_wb_is_break_position, i64 %i.dk
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i32
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !77, !noundef !78
+  %switch.ext = zext nneg i8 %switch.load to i32
   br label %._crit_edge359.thread
 
 ._crit_edge359.thread:                            ; preds = %.lr.ph333, %.lr.ph333, %.lr.ph340, %.lr.ph349, %switch.lookup, %.preheader, %bb.ad, %bb.ad, %bb.ab, %bb.ab, %bb.ab, %bb.t, %bb.t, %.thread298, %bb.af, %bb.ae, %._crit_edge350, %._crit_edge341, %bb.z, %bb.y, %._crit_edge, %._crit_edge, %bb.v, %bb.v, %.thread, %.thread, %.thread, %bb.r, %bb.q, %bb.o, %bb.o, %bb.o, %bb.n, %bb.n, %bb.n, %bb.m, %bb.c, %bb.a, %._crit_edge359, %.thread300
@@ -407,7 +407,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.i = load ptr, ptr %i.f, align 8, !tbaa !16
   %i.j = tail call i32 %i.i(ptr noundef %1, ptr noundef %4) #9 ; 4 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 144
-  %i.l = load i32, ptr %i.k, align 8, !tbaa !80
+  %i.l = load i32, ptr %i.k, align 8, !tbaa !82
   %i.m = and i32 %i.l, 2
   %.not = icmp eq i32 %i.m, 0
   br i1 %.not, label %bb.e, label %.preheader72
@@ -433,7 +433,7 @@ bb.e:                                             ; preds = %bb.d
   %.114.i.i = select i1 %i.x, i32 %i.y, i32 %.01315.i.i ; 4 uses
   %.1.i.i = select i1 %i.x, i32 %.016.i.i, i32 %i.s ; 2 uses
   %i.z = icmp ult i32 %.114.i.i, %.1.i.i
-  br i1 %i.z, label %.preheader72, label %bb.f, !llvm.loop !77
+  br i1 %i.z, label %.preheader72, label %bb.f, !llvm.loop !79
 
 bb.f:                                             ; preds = %.preheader72
   %i.aa = icmp ult i32 %.114.i.i, 1376
@@ -469,7 +469,7 @@ bb.i:                                             ; preds = %bb.i, %egcb_get_typ
   %.114.i58.i = select i1 %i.an, i32 %i.ao, i32 %.01315.i57.i ; 4 uses
   %.1.i59.i = select i1 %i.an, i32 %.016.i56.i, i32 %i.ai ; 2 uses
   %i.ap = icmp ult i32 %.114.i58.i, %.1.i59.i
-  br i1 %i.ap, label %bb.i, label %bb.j, !llvm.loop !77
+  br i1 %i.ap, label %bb.i, label %bb.j, !llvm.loop !79
 
 bb.j:                                             ; preds = %bb.i
   %i.aq = icmp ult i32 %.114.i58.i, 1376
@@ -593,7 +593,7 @@ bb.x:                                             ; preds = %unicode_egcb_is_bre
   %.114.i = select i1 %i.bx, i32 %i.by, i32 %.01315.i ; 4 uses
   %.1.i = select i1 %i.bx, i32 %.016.i, i32 %i.bs ; 2 uses
   %i.bz = icmp ult i32 %.114.i, %.1.i
-  br i1 %i.bz, label %.preheader, label %bb.y, !llvm.loop !77
+  br i1 %i.bz, label %.preheader, label %bb.y, !llvm.loop !79
 
 bb.y:                                             ; preds = %.preheader
   %i.ca = icmp ult i32 %.114.i, 1376
@@ -610,7 +610,7 @@ egcb_get_type.exit:                               ; preds = %bb.z
   %i.ce = getelementptr inbounds nuw i8, ptr %i.cc, i64 8
   %i.cf = load i32, ptr %i.ce, align 4, !tbaa !28
   %.not57 = icmp eq i32 %i.cf, 4
-  br i1 %.not57, label %unicode_egcb_is_break_2code.exit, label %egcb_get_type.exit.thread, !llvm.loop !78
+  br i1 %.not57, label %unicode_egcb_is_break_2code.exit, label %egcb_get_type.exit.thread, !llvm.loop !80
 
 .lr.ph:                                           ; preds = %.critedge.preheader, %.critedge
   %i.cg = phi ptr [ %i.cz, %.critedge ], [ %i.bm, %.critedge.preheader ] ; 2 uses
@@ -633,7 +633,7 @@ bb.aa:                                            ; preds = %bb.aa, %.lr.ph
   %.114.i62 = select i1 %i.cp, i32 %i.cq, i32 %.01315.i61 ; 4 uses
   %.1.i63 = select i1 %i.cp, i32 %.016.i60, i32 %i.ck ; 2 uses
   %i.cr = icmp ult i32 %.114.i62, %.1.i63
-  br i1 %i.cr, label %bb.aa, label %bb.ab, !llvm.loop !77
+  br i1 %i.cr, label %bb.aa, label %bb.ab, !llvm.loop !79
 
 bb.ab:                                            ; preds = %bb.aa
   %i.cs = icmp ult i32 %.114.i62, 1376
@@ -656,7 +656,7 @@ egcb_get_type.exit65:                             ; preds = %bb.ac
   %i.cy = add nuw nsw i32 %.074, 1                ; 2 uses
   %i.cz = tail call ptr @onigenc_get_prev_char_head(ptr noundef nonnull %0, ptr noundef %3, ptr noundef nonnull %i.cg) #9 ; 2 uses
   %.not52 = icmp eq ptr %i.cz, null
-  br i1 %.not52, label %egcb_get_type.exit65.thread, label %.lr.ph, !llvm.loop !79
+  br i1 %.not52, label %egcb_get_type.exit65.thread, label %.lr.ph, !llvm.loop !81
 
 egcb_get_type.exit65.thread:                      ; preds = %.critedge, %egcb_get_type.exit65, %bb.ac, %bb.ab
   %.0.lcssa.ph = phi i32 [ %i.cy, %.critedge ], [ %.074, %egcb_get_type.exit65 ], [ %.074, %bb.ac ], [ %.074, %bb.ab ]
@@ -731,7 +731,7 @@ bb.g:                                             ; preds = %bb.e, %bb.e, %bb.e,
   %.1 = phi i32 [ %i.o, %bb.f ], [ %.045, %bb.e ], [ %.045, %bb.e ], [ %.045, %bb.e ] ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !81
+  br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !83
 
 ._crit_edge.loopexit:                             ; preds = %bb.g
   %i.p = sext i32 %.1 to i64
@@ -912,7 +912,7 @@ bb.e:                                             ; preds = %bb.c, %bb.c, %bb.c,
   %i.o = sext i32 %i.n to i64
   %i.p = getelementptr inbounds i8, ptr %.02541, i64 %i.o ; 2 uses
   %i.q = icmp ult ptr %i.p, %2
-  br i1 %i.q, label %bb.b, label %._crit_edge, !llvm.loop !82
+  br i1 %i.q, label %bb.b, label %._crit_edge, !llvm.loop !84
 
 ._crit_edge:                                      ; preds = %bb.e, %bb.a
   %.026.lcssa = phi i32 [ 0, %bb.a ], [ %.1, %bb.e ] ; 19 uses
@@ -925,9 +925,9 @@ bb.e:                                             ; preds = %bb.c, %bb.c, %bb.c,
 
 bb.f:                                             ; preds = %._crit_edge
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #9
-  store ptr null, ptr %i.b, align 8, !tbaa !83
+  store ptr null, ptr %i.b, align 8, !tbaa !85
   %i.u = call i32 @onig_st_lookup_strend(ptr noundef nonnull %i.t, ptr noundef nonnull %i.a, ptr noundef nonnull %i.s, ptr noundef nonnull %i.b) #9 ; 0 uses
-  %i.v = load ptr, ptr %i.b, align 8, !tbaa !83   ; 2 uses
+  %i.v = load ptr, ptr %i.b, align 8, !tbaa !85   ; 2 uses
   %.not34 = icmp eq ptr %i.v, null
   br i1 %.not34, label %.thread, label %bb.g
 
@@ -1051,7 +1051,7 @@ hash.exit.i:                                      ; preds = %bb.o, %bb.i
 bb.p:                                             ; preds = %hash.exit.i
   %i.cd = zext nneg i32 %i.cb to i64
   %i.ce = getelementptr inbounds nuw [4 x i8], ptr @unicode_lookup_property_name.wordlist, i64 %i.cd ; 2 uses
-  %i.cf = load i16, ptr %i.ce, align 4, !tbaa !85 ; 2 uses
+  %i.cf = load i16, ptr %i.ce, align 4, !tbaa !87 ; 2 uses
   %i.cg = icmp sgt i16 %i.cf, -1
   br i1 %i.cg, label %bb.q, label %unicode_lookup_property_name.exit.thread
 
@@ -1103,7 +1103,7 @@ gperf_case_strncmp.exit.thread.i:                 ; preds = %.preheader.i, %.pre
 
 unicode_lookup_property_name.exit:                ; preds = %gperf_case_strncmp.exit.thread.i
   %i.dc = getelementptr inbounds nuw i8, ptr %i.ce, i64 2
-  %i.dd = load i16, ptr %i.dc, align 2, !tbaa !86
+  %i.dd = load i16, ptr %i.dc, align 2, !tbaa !88
   %i.de = sext i16 %i.dd to i32
   br label %unicode_lookup_property_name.exit.thread
 
@@ -1215,14 +1215,16 @@ attributes #11 = { nounwind allocsize(0) }
 !74 = !{!73, !10, i64 0}
 !75 = !{!73, !10, i64 4}
 !76 = distinct !{!76, !23}
-!77 = distinct !{!77, !23}
-!78 = distinct !{!78, !23}
+!77 = !{i8 0, i8 2}
+!78 = !{}
 !79 = distinct !{!79, !23}
-!80 = !{!15, !10, i64 144}
+!80 = distinct !{!80, !23}
 !81 = distinct !{!81, !23}
-!82 = distinct !{!82, !23}
-!83 = !{!13, !13, i64 0}
-!84 = !{!"PoolPropertyNameCtype", !18, i64 0, !18, i64 2}
-!85 = !{!84, !18, i64 0}
-!86 = !{!84, !18, i64 2}
+!82 = !{!15, !10, i64 144}
+!83 = distinct !{!83, !23}
+!84 = distinct !{!84, !23}
+!85 = !{!13, !13, i64 0}
+!86 = !{!"PoolPropertyNameCtype", !18, i64 0, !18, i64 2}
+!87 = !{!86, !18, i64 0}
+!88 = !{!86, !18, i64 2}
 end_hunk_0

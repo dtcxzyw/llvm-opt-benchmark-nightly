@@ -200,8 +200,8 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i16 %0 to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvMsf_NtCsi68uqYEhoRA_5gimli4archNtB5_9LoongArch13register_name, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !5, !noundef !4
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i16 %0 to i64
   %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvMsf_NtCsi68uqYEhoRA_5gimli4archNtB5_9LoongArch13register_name.5, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
@@ -604,8 +604,8 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i16 %0 to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvMsl_NtCsi68uqYEhoRA_5gimli4archNtB5_4MIPS13register_name, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !6, !noundef !4
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i16 %0 to i64
   %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvMsl_NtCsi68uqYEhoRA_5gimli4archNtB5_4MIPS13register_name.6, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
@@ -1008,4 +1008,7 @@ attributes #1 = { mustprogress nofree norecurse nosync nounwind nonlazybind will
 !1 = !{i32 2, !"RtLibUseGOT", i32 1}
 !2 = !{i32 7, !"uwtable", i32 2}
 !3 = !{!"rustc version 1.100.0-nightly (bff8e12ff 2026-08-26)"}
+!4 = !{}
+!5 = !{i8 3, i8 6}
+!6 = !{i8 2, i8 5}
 end_hunk_2

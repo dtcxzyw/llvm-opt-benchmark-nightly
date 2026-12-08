@@ -41,8 +41,8 @@ _ZNSt10unique_ptrIA_hSt14default_deleteIS0_EED2Ev.exit:
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 32
   store i64 0, ptr %i.g, align 8, !tbaa !17
   %i.h = getelementptr inbounds nuw i8, ptr %i.f, i64 40
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.f, i8 0, i64 28, i1 false)
-  store ptr %i.h, ptr %0, align 8, !tbaa !19
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.f, i8 0, i64 28, i1 false), !tbaa !18
+  store ptr %i.h, ptr %0, align 8, !tbaa !20
   ret void
 }
 
@@ -102,6 +102,7 @@ attributes #7 = { builtin allocsize(0) }
 !15 = !{!"long", !5, i64 0}
 !16 = !{!"_ZTSN4Luau7CodeGen25NativeProtoExecDataHeaderE", !13, i64 0, !14, i64 8, !6, i64 16, !6, i64 20, !6, i64 24, !15, i64 32}
 !17 = !{!16, !15, i64 32}
-!18 = !{!"p1 int", !12, i64 0}
-!19 = !{!18, !18, i64 0}
+!18 = !{!5, !5, i64 0}
+!19 = !{!"p1 int", !12, i64 0}
+!20 = !{!19, !19, i64 0}
 end_hunk_0

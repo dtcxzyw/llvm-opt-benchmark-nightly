@@ -16,7 +16,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 3 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false), !tbaa !33
   store i32 %1, ptr %i.c, align 8, !tbaa !15
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 2 uses
   store i32 %2, ptr %i.d, align 4, !tbaa !16
@@ -293,7 +293,7 @@ bb.e:                                             ; preds = %._crit_edge
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 20 ; 2 uses
   %i.au = load i32, ptr %i.at, align 4
   %i.av = getelementptr inbounds nuw i8, ptr %i.as, i64 12
-  store <2 x float> zeroinitializer, ptr %i.av, align 4, !tbaa !33
+  store <2 x float> zeroinitializer, ptr %i.av, align 4, !tbaa !34
   %i.aw = getelementptr inbounds nuw i8, ptr %i.as, i64 24
   store i32 %1, ptr %i.aw, align 4, !tbaa !25
   %i.ax = and i8 %2, 3
@@ -322,7 +322,7 @@ define void @_ZN11dtNodeQueueC2Ei(ptr nofree noundef nonnull writeonly align 8 c
 bb.a:
   store ptr null, ptr %0, align 8, !tbaa !30
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 %1, ptr %i.a, align 8, !tbaa !34
+  store i32 %1, ptr %i.a, align 8, !tbaa !35
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 12
   store i32 0, ptr %i.b, align 4, !tbaa !31
   %i.c = add nsw i32 %1, 1
@@ -513,6 +513,7 @@ attributes #7 = { nounwind }
 !30 = !{!29, !28, i64 0}
 !31 = !{!29, !8, i64 12}
 !32 = !{!24, !23, i64 16}
-!33 = !{!23, !23, i64 0}
-!34 = !{!29, !8, i64 8}
+!33 = !{!11, !11, i64 0}
+!34 = !{!23, !23, i64 0}
+!35 = !{!29, !8, i64 8}
 end_hunk_0

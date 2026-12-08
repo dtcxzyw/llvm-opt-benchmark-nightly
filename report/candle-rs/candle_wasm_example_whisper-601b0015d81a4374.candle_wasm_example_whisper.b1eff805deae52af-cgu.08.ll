@@ -202,8 +202,8 @@ switch.lookup:
   %i.a = load i8, ptr %0, align 1, !range !35, !noundef !6 ; 2 uses
   %i.b = zext nneg i8 %i.a to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXse_NtNtCsVG4f6i5f9f_4rand5distr8weightedNtB5_5ErrorNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !841, !noundef !6
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
   %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXse_NtNtCsVG4f6i5f9f_4rand5distr8weightedNtB5_5ErrorNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.96, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
@@ -272,8 +272,8 @@ switch.lookup:
   %i.a = load i8, ptr %0, align 1, !range !20, !noundef !6 ; 2 uses
   %i.b = zext nneg i8 %i.a to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsn_NtCsOwuIBbUsgI_11safetensors6tensorNtB5_5DtypeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !842, !noundef !6
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
   %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsn_NtCsOwuIBbUsgI_11safetensors6tensorNtB5_5DtypeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.97, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
@@ -676,4 +676,6 @@ begin_hunk_1_@llvm.abs.i64
 !838 = distinct !{!838, !837, !"_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VechE15append_elementsCsfh9HxMbthk9_27candle_wasm_example_whisper: argument 0"}
 !839 = !{!835}
 !840 = !{!838, !836}
+!841 = !{i8 8, i8 20}
+!842 = !{i8 2, i8 12}
 end_hunk_1

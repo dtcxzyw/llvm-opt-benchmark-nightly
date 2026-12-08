@@ -202,8 +202,8 @@ switch.lookup:
   %.val = load i8, ptr %i.a, align 1, !range !17, !noundef !7 ; 2 uses
   %i.b = zext nneg i8 %.val to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtCsfPnYm3bSk7z_15unsigned_varint6decode5ErrorNtB6_5Debug3fmtCsg9QLscIEtAL_17libp2p_rendezvous, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !726, !noundef !7
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
   %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtCsfPnYm3bSk7z_15unsigned_varint6decode5ErrorNtB6_5Debug3fmtCsg9QLscIEtAL_17libp2p_rendezvous.55, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
@@ -223,7 +223,7 @@ bb.a:
 define noundef nonnull ptr @_RNvXs8_NtCsg9QLscIEtAL_17libp2p_rendezvous5codecNtNtNtCskKLDkoKarTP_4core2io5error5ErrorINtNtBQ_7convert4FromNtB5_5ErrorE4from(ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(48) %0) unnamed_addr #2 {
 bb.a:
   %i.a = alloca [48 x i8], align 8                ; 4 uses
-  %i.b = load i64, ptr %0, align 8, !range !726, !noundef !7
+  %i.b = load i64, ptr %0, align 8, !range !727, !noundef !7
   switch i64 %i.b, label %bb.d [
     i64 -9223372036854775793, label %bb.b
     i64 -9223372036854775792, label %bb.c
@@ -626,5 +626,6 @@ begin_hunk_1_@llvm.umax.i64
 !723 = distinct !{!723, !722, !"_RNvXsn_NtCsexYYUdYSQU6_5alloc5boxedINtB5_3BoxDNtNtCskKLDkoKarTP_4core5error5ErrorNtNtBM_6marker4SendNtB1j_4SyncEL_ENtNtBM_3fmt5Debug3fmtCsg9QLscIEtAL_17libp2p_rendezvous: argument 0"}
 !724 = distinct !{null}
 !725 = !{!723}
-!726 = !{i64 -1, i64 -9223372036854775791}
+!726 = !{i8 8, i8 13}
+!727 = !{i64 -1, i64 -9223372036854775791}
 end_hunk_1

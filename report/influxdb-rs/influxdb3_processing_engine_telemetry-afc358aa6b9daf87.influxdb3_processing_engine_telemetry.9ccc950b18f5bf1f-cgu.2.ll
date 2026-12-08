@@ -204,8 +204,8 @@ switch.lookup:
   %.val = load i8, ptr %i.a, align 1, !range !5, !noundef !4 ; 2 uses
   %i.b = zext nneg i8 %.val to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs1g_NtCs4NRVxsYgnAr_4core3fmtRNtCsdsDzd1zQknb_37influxdb3_processing_engine_telemetry23PluginTriggerEntrypointNtB6_5Debug3fmtBy_, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !310, !noundef !4
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
   %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCs4NRVxsYgnAr_4core3fmtRNtCsdsDzd1zQknb_37influxdb3_processing_engine_telemetry23PluginTriggerEntrypointNtB6_5Debug3fmtBy_.27, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
@@ -214,22 +214,22 @@ switch.lookup:
 }
 
 ; Function Attrs: nonlazybind uwtable
-define hidden noundef zeroext i1 @_RNvXs1g_NtCs4NRVxsYgnAr_4core3fmtRNtCsdsDzd1zQknb_37influxdb3_processing_engine_telemetry26PluginTriggerInvocationKeyNtB6_5Debug3fmtBy_(ptr noalias noundef readonly align 8 captures(none) dereferenceable(8) %0, ptr noalias noundef align 8 dereferenceable(24) %1) unnamed_addr #0 !guid !313 {
+define hidden noundef zeroext i1 @_RNvXs1g_NtCs4NRVxsYgnAr_4core3fmtRNtCsdsDzd1zQknb_37influxdb3_processing_engine_telemetry26PluginTriggerInvocationKeyNtB6_5Debug3fmtBy_(ptr noalias noundef readonly align 8 captures(none) dereferenceable(8) %0, ptr noalias noundef align 8 dereferenceable(24) %1) unnamed_addr #0 !guid !314 {
 bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 4 uses
-  %i.b = load ptr, ptr %0, align 8, !nonnull !4, !align !314, !noundef !4 ; 4 uses
+  %i.b = load ptr, ptr %0, align 8, !nonnull !4, !align !315, !noundef !4 ; 4 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 32
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !315
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !316
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 48
-  store ptr %i.e, ptr %i.a, align 8, !noalias !315
+  store ptr %i.e, ptr %i.a, align 8, !noalias !316
   %i.f = call noundef zeroext i1 @_RNvMsa_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Formatter26debug_struct_field4_finish(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) @11, i64 noundef 26, ptr noalias noundef nonnull readonly captures(address, read_provenance) @12, i64 noundef 13, ptr noundef nonnull readonly align 8 dereferenceable(56) %i.b, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @9, ptr noalias noundef nonnull readonly captures(address, read_provenance) @13, i64 noundef 12, ptr noundef nonnull readonly %i.c, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @9, ptr noalias noundef nonnull readonly captures(address, read_provenance) @14, i64 noundef 11, ptr noundef nonnull readonly %i.d, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @9, ptr noalias noundef nonnull readonly captures(address, read_provenance) @15, i64 noundef 10, ptr noundef nonnull %i.a, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @10)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !315
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !316
   ret i1 %i.f
 }
 
 ; Function Attrs: inlinehint nonlazybind uwtable
-define internal noundef zeroext i1 @_RNvXsp_CsdsDzd1zQknb_37influxdb3_processing_engine_telemetryNtB5_36PluginTriggerInvocationTelemetryImplNtNtCs4NRVxsYgnAr_4core3fmt5Debug3fmt(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(8) %0, ptr noalias noundef align 8 dereferenceable(24) %1) unnamed_addr #1 !guid !316 {
+define internal noundef zeroext i1 @_RNvXsp_CsdsDzd1zQknb_37influxdb3_processing_engine_telemetryNtB5_36PluginTriggerInvocationTelemetryImplNtNtCs4NRVxsYgnAr_4core3fmt5Debug3fmt(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(8) %0, ptr noalias noundef align 8 dereferenceable(24) %1) unnamed_addr #1 !guid !317 {
 bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
@@ -632,11 +632,12 @@ begin_hunk_1_@llvm.experimental.noalias.scope.decl
 !307 = !{i64 0, i64 -9223372036854775808}
 !308 = !{i64 7925359577641498557}
 !309 = !{i64 -6660027376283497538}
-!310 = distinct !{!310, i1 true, !"_RNvXsh_CsdsDzd1zQknb_37influxdb3_processing_engine_telemetryNtB5_26PluginTriggerInvocationKeyNtNtCs4NRVxsYgnAr_4core3fmt5Debug3fmt"}
-!311 = distinct !{!311, !310, !"_RNvXsh_CsdsDzd1zQknb_37influxdb3_processing_engine_telemetryNtB5_26PluginTriggerInvocationKeyNtNtCs4NRVxsYgnAr_4core3fmt5Debug3fmt: argument 1"}
-!312 = distinct !{!312, !310, !"_RNvXsh_CsdsDzd1zQknb_37influxdb3_processing_engine_telemetryNtB5_26PluginTriggerInvocationKeyNtNtCs4NRVxsYgnAr_4core3fmt5Debug3fmt: argument 0"}
-!313 = !{i64 -6407300500954491156}
-!314 = !{i64 8}
-!315 = !{!312, !311}
-!316 = !{i64 2294550121220955086}
+!310 = !{i8 6, i8 14}
+!311 = distinct !{!311, i1 true, !"_RNvXsh_CsdsDzd1zQknb_37influxdb3_processing_engine_telemetryNtB5_26PluginTriggerInvocationKeyNtNtCs4NRVxsYgnAr_4core3fmt5Debug3fmt"}
+!312 = distinct !{!312, !311, !"_RNvXsh_CsdsDzd1zQknb_37influxdb3_processing_engine_telemetryNtB5_26PluginTriggerInvocationKeyNtNtCs4NRVxsYgnAr_4core3fmt5Debug3fmt: argument 1"}
+!313 = distinct !{!313, !311, !"_RNvXsh_CsdsDzd1zQknb_37influxdb3_processing_engine_telemetryNtB5_26PluginTriggerInvocationKeyNtNtCs4NRVxsYgnAr_4core3fmt5Debug3fmt: argument 0"}
+!314 = !{i64 -6407300500954491156}
+!315 = !{i64 8}
+!316 = !{!313, !312}
+!317 = !{i64 2294550121220955086}
 end_hunk_1

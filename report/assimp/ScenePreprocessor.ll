@@ -204,8 +204,8 @@ bb.g:                                             ; preds = %bb.i, %.lr.ph93.new
 switch.lookup:                                    ; preds = %bb.g
   %i.aj = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._ZN6Assimp17ScenePreprocessor11ProcessMeshEP6aiMesh, i64 %i.aj
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i32
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !24, !noundef !25
+  %switch.ext = zext nneg i8 %switch.load to i32
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %switch.lookup
@@ -222,8 +222,8 @@ bb.h:                                             ; preds = %bb.g, %switch.looku
 switch.lookup.1:                                  ; preds = %bb.h
   %i.ap = zext nneg i32 %switch.tableidx.1 to i64
   %switch.gep.1 = getelementptr inbounds nuw i8, ptr @switch.table._ZN6Assimp17ScenePreprocessor11ProcessMeshEP6aiMesh, i64 %i.ap
-  %switch.load.1 = load i8, ptr %switch.gep.1, align 1
-  %switch.ext.1 = zext i8 %switch.load.1 to i32
+  %switch.load.1 = load i8, ptr %switch.gep.1, align 1, !range !24, !noundef !25
+  %switch.ext.1 = zext nneg i8 %switch.load.1 to i32
   br label %bb.i
 
 bb.i:                                             ; preds = %switch.lookup.1, %bb.h
@@ -253,8 +253,8 @@ bb.i:                                             ; preds = %switch.lookup.1, %b
 switch.lookup.epil:                               ; preds = %.epil.preheader
   %i.au = zext nneg i32 %switch.tableidx.epil to i64
   %switch.gep.epil = getelementptr inbounds nuw i8, ptr @switch.table._ZN6Assimp17ScenePreprocessor11ProcessMeshEP6aiMesh, i64 %i.au
-  %switch.load.epil = load i8, ptr %switch.gep.epil, align 1
-  %switch.ext.epil = zext i8 %switch.load.epil to i32
+  %switch.load.epil = load i8, ptr %switch.gep.epil, align 1, !range !24, !noundef !25
+  %switch.ext.epil = zext nneg i8 %switch.load.epil to i32
   br label %.loopexit76.loopexit.epilog-lcssa
 
 .loopexit76.loopexit.epilog-lcssa:                ; preds = %switch.lookup.epil, %.epil.preheader
@@ -351,7 +351,7 @@ bb.l:                                             ; preds = %bb.k
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 
 ; Function Attrs: mustprogress uwtable
-define void @_ZN6Assimp17ScenePreprocessor16ProcessAnimationEP11aiAnimation(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0, ptr nofree noundef captures(none) %1) local_unnamed_addr #0 align 2 !guid !28 {
+define void @_ZN6Assimp17ScenePreprocessor16ProcessAnimationEP11aiAnimation(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0, ptr nofree noundef captures(none) %1) local_unnamed_addr #0 align 2 !guid !30 {
 bb.a:
   %2 = alloca %class.aiVector3t, align 8          ; 6 uses
   %3 = alloca %class.aiVector3t, align 8          ; 6 uses
@@ -464,7 +464,7 @@ bb.c:                                             ; preds = %bb.c, %.lr.ph.new
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv, 2 ; 2 uses
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %.preheader115.loopexit.unr-lcssa, label %bb.c, !llvm.loop !24
+  br i1 %niter.ncmp.1, label %.preheader115.loopexit.unr-lcssa, label %bb.c, !llvm.loop !26
 
 .preheader.loopexit.unr-lcssa:                    ; preds = %bb.d
   %lcmp.mod181.not = icmp eq i64 %xtraiter180, 0
@@ -529,7 +529,7 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph124.ne
   %indvars.iv.next145.1 = add nuw nsw i64 %indvars.iv144, 2 ; 2 uses
   %niter186.next.1 = add i64 %niter186, 2         ; 2 uses
   %niter186.ncmp.1 = icmp eq i64 %niter186.next.1, %unroll_iter185
-  br i1 %niter186.ncmp.1, label %.preheader.loopexit.unr-lcssa, label %bb.d, !llvm.loop !25
+  br i1 %niter186.ncmp.1, label %.preheader.loopexit.unr-lcssa, label %bb.d, !llvm.loop !27
 
 bb.e:                                             ; preds = %bb.e, %.lr.ph130.new
   %indvars.iv149 = phi i64 [ 0, %.lr.ph130.new ], [ %indvars.iv.next150.1, %bb.e ] ; 3 uses
@@ -552,7 +552,7 @@ bb.e:                                             ; preds = %bb.e, %.lr.ph130.ne
   %indvars.iv.next150.1 = add nuw nsw i64 %indvars.iv149, 2 ; 2 uses
   %niter194.next.1 = add i64 %niter194, 2         ; 2 uses
   %niter194.ncmp.1 = icmp eq i64 %niter194.next.1, %unroll_iter193
-  br i1 %niter194.ncmp.1, label %.loopexit.thread170.unr-lcssa, label %bb.e, !llvm.loop !26
+  br i1 %niter194.ncmp.1, label %.loopexit.thread170.unr-lcssa, label %bb.e, !llvm.loop !28
 
 .loopexit.thread170.unr-lcssa:                    ; preds = %bb.e
   %lcmp.mod189.not = icmp eq i64 %xtraiter188, 0
@@ -724,7 +724,7 @@ bb.v:                                             ; preds = %bb.h, %bb.u, %bb.g
   %i.dd = load i32, ptr %i.a, align 8
   %i.de = zext i32 %i.dd to i64
   %i.df = icmp samesign ult i64 %indvars.iv.next155, %i.de
-  br i1 %i.df, label %bb.b, label %._crit_edge, !llvm.loop !27
+  br i1 %i.df, label %bb.b, label %._crit_edge, !llvm.loop !29
 
 bb.w:                                             ; preds = %._crit_edge
   %i.dg = call noundef ptr @_ZN6Assimp13DefaultLogger3getEv()
@@ -764,7 +764,7 @@ declare void @_ZN6Assimp6Logger4warnEPKc(ptr noundef nonnull align 8 dereference
 declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #1
 
 ; Function Attrs: inlinehint mustprogress uwtable
-define linkonce_odr hidden void @_ZNK12aiMatrix4x4tIfE9DecomposeER10aiVector3tIfER13aiQuaterniontIfES3_(ptr noundef nonnull align 4 dereferenceable(64) %0, ptr noundef nonnull align 4 dereferenceable(12) %1, ptr noundef nonnull align 4 dereferenceable(16) %2, ptr noundef nonnull align 4 dereferenceable(12) %3) local_unnamed_addr #6 comdat align 2 !guid !29 {
+define linkonce_odr hidden void @_ZNK12aiMatrix4x4tIfE9DecomposeER10aiVector3tIfER13aiQuaterniontIfES3_(ptr noundef nonnull align 4 dereferenceable(64) %0, ptr noundef nonnull align 4 dereferenceable(12) %1, ptr noundef nonnull align 4 dereferenceable(16) %2, ptr noundef nonnull align 4 dereferenceable(12) %3) local_unnamed_addr #6 comdat align 2 !guid !31 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
   %i.b = load float, ptr %i.a, align 4
@@ -1120,10 +1120,12 @@ attributes #13 = { builtin nounwind }
 !21 = distinct !{!21, !12}
 !22 = distinct !{!22, !12}
 !23 = !{i64 3031635132353824074}
-!24 = distinct !{!24, !12}
-!25 = distinct !{!25, !12}
+!24 = !{i8 1, i8 5}
+!25 = !{}
 !26 = distinct !{!26, !12}
 !27 = distinct !{!27, !12}
-!28 = !{i64 -9064250116795445499}
-!29 = !{i64 -3925793101135446697}
+!28 = distinct !{!28, !12}
+!29 = distinct !{!29, !12}
+!30 = !{i64 -9064250116795445499}
+!31 = !{i64 -3925793101135446697}
 end_hunk_0

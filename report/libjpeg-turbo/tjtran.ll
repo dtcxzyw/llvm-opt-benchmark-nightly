@@ -201,8 +201,8 @@ bb.cr:                                            ; preds = %bb.cq, %bb.cq, %bb.
 switch.lookup:                                    ; preds = %bb.cr
   %i.iv = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.main, i64 %i.iv
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i32
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !21
+  %switch.ext = zext nneg i8 %switch.load to i32
   br label %bb.cs
 
 bb.cs:                                            ; preds = %bb.cr, %switch.lookup, %bb.cq
@@ -394,7 +394,7 @@ bb.ds:                                            ; preds = %bb.dr
 
 bb.dt:                                            ; preds = %bb.dr
   %i.ml = load ptr, ptr %i.b, align 8, !tbaa !13
-  %i.mm = load i64, ptr %i.a, align 8, !tbaa !22
+  %i.mm = load i64, ptr %i.a, align 8, !tbaa !23
   %i.mn = call i64 @fwrite(ptr noundef %i.ml, i64 noundef %i.mm, i64 noundef 1, ptr noundef nonnull %i.mf)
   %i.mo = icmp eq i64 %i.mn, 0
   br i1 %i.mo, label %bb.du, label %bb.dv
@@ -639,6 +639,7 @@ attributes #20 = { cold noreturn nounwind }
 !18 = !{!16, !6, i64 16}
 !19 = !{!6, !6, i64 0}
 !20 = !{!"llvm.loop.mustprogress"}
-!21 = !{!"long", !5, i64 0}
-!22 = !{!21, !21, i64 0}
+!21 = !{i8 1, i8 9}
+!22 = !{!"long", !5, i64 0}
+!23 = !{!22, !22, i64 0}
 end_hunk_0

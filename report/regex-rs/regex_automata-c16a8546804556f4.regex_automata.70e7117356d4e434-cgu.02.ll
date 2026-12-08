@@ -204,7 +204,7 @@ switch.lookup:                                    ; preds = %bb.a
   %i.fz = tail call range(i32 0, 33) i32 @llvm.cttz.i32(i32 %.val, i1 true), !dbg !16366
   %i.ga = zext nneg i32 %i.fz to i64, !dbg !16366
   %switch.gep = getelementptr inbounds nuw [4 x i8], ptr @switch.table._RNvMs2_NtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson8compilerNtB5_8Compiler1c, i64 %i.ga, !dbg !16366
-  %switch.load = load i32, ptr %switch.gep, align 4, !dbg !16366 ; 2 uses
+  %switch.load = load i32, ptr %switch.gep, align 4, !dbg !16366, !range !14909, !noundef !1073 ; 2 uses
     #dbg_value(i32 %switch.load, !14921, !DIExpression(), !12147)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bc), !dbg !16367, !noalias !14910
     #dbg_value(i32 %switch.load, !14930, !DIExpression(), !12150)
@@ -237,7 +237,7 @@ switch.lookup392:                                 ; preds = %switch.lookup
   %i.gh = tail call range(i32 0, 33) i32 @llvm.cttz.i32(i32 range(i32 1, 131073) %switch.load, i1 true), !dbg !16373
   %i.gi = zext nneg i32 %i.gh to i64, !dbg !16373
   %switch.gep393 = getelementptr inbounds nuw [4 x i8], ptr @switch.table._RNvMs2_NtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson8compilerNtB5_8Compiler1c.61, i64 %i.gi, !dbg !16373
-  %switch.load394 = load i32, ptr %switch.gep393, align 4, !dbg !16373
+  %switch.load394 = load i32, ptr %switch.gep393, align 4, !dbg !16373, !range !14909, !noundef !1073
   br label %_RNvMNtNtCs9GYDdpCSJ4S_14regex_automata4util4lookNtB2_4Look8reversed.exit.i.i, !dbg !16373
 
 bb.az:                                            ; preds = %_RNvMNtNtCs9GYDdpCSJ4S_14regex_automata4util4lookNtB2_4Look8reversed.exit.i.i
@@ -640,32 +640,32 @@ define hidden noundef zeroext i1 @_RNvXs1g_NtCsj6eKBz9Db1c_4core3fmtRNtNtNtNtCs9
 switch.lookup:
     #dbg_value(ptr %0, !21374, !DIExpression(), !21377)
     #dbg_value(ptr %1, !21375, !DIExpression(), !21377)
-  %i.a = load ptr, ptr %0, align 8, !dbg !21384, !nonnull !1073, !noundef !1073
-  %.val = load i8, ptr %i.a, align 1, !dbg !21385, !range !2289, !noundef !1073 ; 2 uses
+  %i.a = load ptr, ptr %0, align 8, !dbg !21385, !nonnull !1073, !noundef !1073
+  %.val = load i8, ptr %i.a, align 1, !dbg !21386, !range !2289, !noundef !1073 ; 2 uses
     #dbg_value(ptr poison, !21378, !DIExpression(), !21368)
     #dbg_value(ptr %1, !21382, !DIExpression(), !21368)
-  %i.b = zext nneg i8 %.val to i64, !dbg !21386
-  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs1g_NtCsj6eKBz9Db1c_4core3fmtRNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson8compiler13WhichCapturesNtB6_5Debug3fmtBE_, i64 %i.b, !dbg !21386
-  %switch.load = load i8, ptr %switch.gep, align 1, !dbg !21386
-  %switch.ext = zext i8 %switch.load to i64, !dbg !21386
-  %i.c = zext nneg i8 %.val to i64, !dbg !21386
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsj6eKBz9Db1c_4core3fmtRNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson8compiler13WhichCapturesNtB6_5Debug3fmtBE_.62, i64 %i.c, !dbg !21386
-  %switch.load3 = load ptr, ptr %switch.gep2, align 8, !dbg !21386
-  %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsj6eKBz9Db1c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext), !dbg !21386
-  ret i1 %i.d, !dbg !21387
+  %i.b = zext nneg i8 %.val to i64, !dbg !21387
+  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs1g_NtCsj6eKBz9Db1c_4core3fmtRNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson8compiler13WhichCapturesNtB6_5Debug3fmtBE_, i64 %i.b, !dbg !21387
+  %switch.load = load i8, ptr %switch.gep, align 1, !dbg !21387, !range !21384, !noundef !1073
+  %switch.ext = zext nneg i8 %switch.load to i64, !dbg !21387
+  %i.c = zext nneg i8 %.val to i64, !dbg !21387
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsj6eKBz9Db1c_4core3fmtRNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson8compiler13WhichCapturesNtB6_5Debug3fmtBE_.62, i64 %i.c, !dbg !21387
+  %switch.load3 = load ptr, ptr %switch.gep2, align 8, !dbg !21387
+  %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsj6eKBz9Db1c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext), !dbg !21387
+  ret i1 %i.d, !dbg !21388
 }
 
 ; Function Attrs: inlinehint nonlazybind uwtable
-define internal noundef zeroext i1 @_RNvXs6_NtNtCsj6eKBz9Db1c_4core3num5errorNtB5_15TryFromIntErrorNtNtB9_3fmt5Debug3fmt(ptr noalias nofree noundef readonly captures(address, read_provenance) dereferenceable(1) %0, ptr noalias nofree noundef align 8 dereferenceable(24) %1) unnamed_addr #3 !dbg !21388 {
+define internal noundef zeroext i1 @_RNvXs6_NtNtCsj6eKBz9Db1c_4core3num5errorNtB5_15TryFromIntErrorNtNtB9_3fmt5Debug3fmt(ptr noalias nofree noundef readonly captures(address, read_provenance) dereferenceable(1) %0, ptr noalias nofree noundef align 8 dereferenceable(24) %1) unnamed_addr #3 !dbg !21389 {
 bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 4 uses
-    #dbg_value(ptr %0, !21394, !DIExpression(), !21397)
-    #dbg_value(ptr %1, !21395, !DIExpression(), !21397)
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !dbg !21398
-  store ptr %0, ptr %i.a, align 8, !dbg !21398
-  %i.b = call noundef zeroext i1 @_RNvMsa_NtCsj6eKBz9Db1c_4core3fmtNtB5_9Formatter25debug_tuple_field1_finish(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @46, i64 noundef 15, ptr noundef nonnull %i.a, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @45), !dbg !21399
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !dbg !21400
-  ret i1 %i.b, !dbg !21401
+    #dbg_value(ptr %0, !21395, !DIExpression(), !21398)
+    #dbg_value(ptr %1, !21396, !DIExpression(), !21398)
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !dbg !21399
+  store ptr %0, ptr %i.a, align 8, !dbg !21399
+  %i.b = call noundef zeroext i1 @_RNvMsa_NtCsj6eKBz9Db1c_4core3fmtNtB5_9Formatter25debug_tuple_field1_finish(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @46, i64 noundef 15, ptr noundef nonnull %i.a, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @45), !dbg !21400
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !dbg !21401
+  ret i1 %i.b, !dbg !21402
 }
 
 ; Function Attrs: nounwind nonlazybind uwtable
@@ -1068,22 +1068,23 @@ begin_hunk_2_@llvm.memset.p0.i64
 !21381 = !DISubroutineType(cc: DW_CC_nocall, types: !21380)
 !21382 = !DILocalVariable(name: "f", arg: 2, scope: !21366, file: !1081, line: 546, type: !3975)
 !21383 = !{!21378, !21382}
-!21384 = !DILocation(line: 2887, column: 71, scope: !21365)
-!21385 = !DILocation(line: 2887, column: 62, scope: !21365)
-!21386 = !DILocation(line: 546, column: 23, scope: !21366, inlinedAt: !21367)
-!21387 = !DILocation(line: 2887, column: 84, scope: !21365)
-!21388 = distinct !DISubprogram(name: "fmt", linkageName: "_RNvXs6_NtNtCsj6eKBz9Db1c_4core3num5errorNtB5_15TryFromIntErrorNtNtB9_3fmt5Debug3fmt", scope: !21390, file: !21389, line: 9, type: !21393, scopeLine: 9, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !5, templateParams: !1073, retainedNodes: !21396)
-!21389 = !DIFile(filename: "library/core/src/num/error.rs", directory: "/rustc/67854e511de21d881bb16426996cd4259d44aa2e", checksumkind: CSK_MD5, checksum: "1aef2b0e0fa67bd941d8fc8aad458f9c")
-!21390 = !DINamespace(name: "{impl#8}", scope: !1035)
-!21391 = !DIDerivedType(tag: DW_TAG_pointer_type, name: "&core::num::error::TryFromIntError", baseType: !2, size: 64, align: 64, dwarfAddressSpace: 0)
-!21392 = !{!841, !21391, !3975}
-!21393 = !DISubroutineType(types: !21392)
-!21394 = !DILocalVariable(name: "self", arg: 1, scope: !21388, file: !21389, line: 9, type: !21391)
-!21395 = !DILocalVariable(name: "f", arg: 2, scope: !21388, file: !21389, line: 9, type: !3975)
-!21396 = !{!21394, !21395}
-!21397 = !DILocation(line: 0, scope: !21388)
-!21398 = !DILocation(line: 10, column: 28, scope: !21388)
-!21399 = !DILocation(line: 9, column: 10, scope: !21388)
-!21400 = !DILocation(line: 9, column: 14, scope: !21388)
-!21401 = !DILocation(line: 9, column: 15, scope: !21388)
+!21384 = !{i8 3, i8 9}
+!21385 = !DILocation(line: 2887, column: 71, scope: !21365)
+!21386 = !DILocation(line: 2887, column: 62, scope: !21365)
+!21387 = !DILocation(line: 546, column: 23, scope: !21366, inlinedAt: !21367)
+!21388 = !DILocation(line: 2887, column: 84, scope: !21365)
+!21389 = distinct !DISubprogram(name: "fmt", linkageName: "_RNvXs6_NtNtCsj6eKBz9Db1c_4core3num5errorNtB5_15TryFromIntErrorNtNtB9_3fmt5Debug3fmt", scope: !21391, file: !21390, line: 9, type: !21394, scopeLine: 9, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !5, templateParams: !1073, retainedNodes: !21397)
+!21390 = !DIFile(filename: "library/core/src/num/error.rs", directory: "/rustc/67854e511de21d881bb16426996cd4259d44aa2e", checksumkind: CSK_MD5, checksum: "1aef2b0e0fa67bd941d8fc8aad458f9c")
+!21391 = !DINamespace(name: "{impl#8}", scope: !1035)
+!21392 = !DIDerivedType(tag: DW_TAG_pointer_type, name: "&core::num::error::TryFromIntError", baseType: !2, size: 64, align: 64, dwarfAddressSpace: 0)
+!21393 = !{!841, !21392, !3975}
+!21394 = !DISubroutineType(types: !21393)
+!21395 = !DILocalVariable(name: "self", arg: 1, scope: !21389, file: !21390, line: 9, type: !21392)
+!21396 = !DILocalVariable(name: "f", arg: 2, scope: !21389, file: !21390, line: 9, type: !3975)
+!21397 = !{!21395, !21396}
+!21398 = !DILocation(line: 0, scope: !21389)
+!21399 = !DILocation(line: 10, column: 28, scope: !21389)
+!21400 = !DILocation(line: 9, column: 10, scope: !21389)
+!21401 = !DILocation(line: 9, column: 14, scope: !21389)
+!21402 = !DILocation(line: 9, column: 15, scope: !21389)
 end_hunk_2

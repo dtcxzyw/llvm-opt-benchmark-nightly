@@ -202,12 +202,12 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.d = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.uv_cancel, i64 %i.d
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !10, !noundef !11
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.e = zext nneg i32 %switch.tableidx to i64
   %switch.gep19 = getelementptr inbounds nuw [2 x i8], ptr @switch.table.uv_cancel.4, i64 %i.e
-  %switch.load20 = load i16, ptr %switch.gep19, align 2
-  %switch.ext21 = zext i16 %switch.load20 to i64
+  %switch.load20 = load i16, ptr %switch.gep19, align 2, !range !12, !noundef !11
+  %switch.ext21 = zext nneg i16 %switch.load20 to i64
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 %switch.ext
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 %switch.ext21 ; 5 uses
   %.0 = load ptr, ptr %i.f, align 8               ; 4 uses
@@ -482,4 +482,7 @@ attributes #8 = { noreturn nounwind }
 !7 = distinct !{!7, !4}
 !8 = distinct !{!8, !4}
 !9 = distinct !{!9, !4}
+!10 = !{i8 64, i8 73}
+!11 = !{}
+!12 = !{i16 72, i16 337}
 end_hunk_0

@@ -204,12 +204,12 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i32 %1 to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._ZNK10btBoxShape7getEdgeEiR9btVector3S1_, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i32
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !44, !noundef !45
+  %switch.ext = zext nneg i8 %switch.load to i32
   %i.c = zext nneg i32 %1 to i64
   %switch.gep6 = getelementptr inbounds nuw i8, ptr @switch.table._ZNK10btBoxShape7getEdgeEiR9btVector3S1_.3, i64 %i.c
-  %switch.load7 = load i8, ptr %switch.gep6, align 1
-  %switch.ext8 = zext i8 %switch.load7 to i32
+  %switch.load7 = load i8, ptr %switch.gep6, align 1, !range !46, !noundef !45
+  %switch.ext8 = zext nneg i8 %switch.load7 to i32
   br label %bb.b
 
 bb.b:                                             ; preds = %switch.lookup, %bb.a
@@ -512,4 +512,7 @@ attributes #12 = { noreturn nounwind }
 !41 = !{!"llvm.loop.mustprogress"}
 !42 = !{!"llvm.loop.isvectorized", i32 1}
 !43 = !{!"llvm.loop.unroll.runtime.disable"}
+!44 = !{i8 0, i8 7}
+!45 = !{}
+!46 = !{i8 1, i8 8}
 end_hunk_0

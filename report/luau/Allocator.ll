@@ -200,7 +200,7 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.d = load i64, ptr %i.c, align 8, !tbaa !15
   store i64 %i.d, ptr %i.b, align 8, !tbaa !15
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %1, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %1, i8 0, i64 16, i1 false), !tbaa !18
   ret void
 }
 
@@ -216,7 +216,7 @@ bb.a:
   %i.b = load ptr, ptr %.06, align 8, !tbaa !17   ; 2 uses
   tail call void @_ZdlPv(ptr noundef nonnull %.06) #10
   %.not = icmp eq ptr %i.b, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !18
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !19
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.a
   ret void
@@ -309,6 +309,7 @@ attributes #10 = { nounwind }
 !15 = !{!13, !12, i64 8}
 !16 = !{!"_ZTSN4Luau9Allocator4PageE", !11, i64 0, !5, i64 8}
 !17 = !{!16, !11, i64 0}
-!18 = distinct !{!18, !19}
-!19 = !{!"llvm.loop.mustprogress"}
+!18 = !{!5, !5, i64 0}
+!19 = distinct !{!19, !20}
+!20 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

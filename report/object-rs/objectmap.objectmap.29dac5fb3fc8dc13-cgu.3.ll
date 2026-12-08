@@ -202,8 +202,8 @@ switch.lookup:
   %.val = load i8, ptr %i.a, align 1, !range !118, !noundef !5 ; 2 uses
   %i.b = zext nneg i8 %.val to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs3AN2tfOYZTH_9objectmap, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !119, !noundef !5
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
   %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs3AN2tfOYZTH_9objectmap.37, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
@@ -362,8 +362,8 @@ bb.i:                                             ; preds = %bb.a
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
 define hidden noundef range(i32 0, -1) i32 @_RNvXs_CsgQ7e0lqRvgo_7memmap2RNtNtCsG258MDvU3F_3std2fs4FileNtB4_13MmapAsRawDesc11as_raw_descCs3AN2tfOYZTH_9objectmap(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(8) %0) unnamed_addr #7 {
 bb.a:
-  %i.a = load ptr, ptr %0, align 8, !nonnull !5, !align !119, !noundef !5
-  %.val = load i32, ptr %i.a, align 4, !range !120, !noundef !5
+  %i.a = load ptr, ptr %0, align 8, !nonnull !5, !align !120, !noundef !5
+  %.val = load i32, ptr %i.a, align 4, !range !121, !noundef !5
   ret i32 %.val
 }
 
@@ -414,25 +414,25 @@ bb.b:                                             ; preds = %.body
 bb.c:                                             ; preds = %.lr.ph.i
   %i.o = landingpad { ptr, i32 }
           cleanup
-  %.val2.i.i.i.i = load i64, ptr %i.m, align 8, !range !6, !alias.scope !135, !noundef !5 ; 2 uses
+  %.val2.i.i.i.i = load i64, ptr %i.m, align 8, !range !6, !alias.scope !136, !noundef !5 ; 2 uses
   %i.p = icmp eq i64 %.val2.i.i.i.i, 0
   br i1 %i.p, label %.body.i, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.q = getelementptr inbounds nuw i8, ptr %i.m, i64 8
-  %.val3.i.i.i.i = load ptr, ptr %i.q, align 8, !alias.scope !136, !nonnull !5, !noundef !5
-  tail call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val3.i.i.i.i, i64 noundef %.val2.i.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #20, !noalias !137
+  %.val3.i.i.i.i = load ptr, ptr %i.q, align 8, !alias.scope !137, !nonnull !5, !noundef !5
+  tail call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val3.i.i.i.i, i64 noundef %.val2.i.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #20, !noalias !138
   br label %.body.i
 
 bb.e:                                             ; preds = %.lr.ph.i
-  %.val.i.i.i.i = load i64, ptr %i.m, align 8, !range !6, !alias.scope !135, !noundef !5 ; 2 uses
+  %.val.i.i.i.i = load i64, ptr %i.m, align 8, !range !6, !alias.scope !136, !noundef !5 ; 2 uses
   %i.r = icmp eq i64 %.val.i.i.i.i, 0
   br i1 %i.r, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsG258MDvU3F_3std3ffi6os_str8OsStringECs3AN2tfOYZTH_9objectmap.exit.i, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.s = getelementptr inbounds nuw i8, ptr %i.m, i64 8
-  %.val1.i.i.i.i = load ptr, ptr %i.s, align 8, !alias.scope !136, !nonnull !5, !noundef !5
-  tail call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val1.i.i.i.i, i64 noundef %.val.i.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #20, !noalias !138
+  %.val1.i.i.i.i = load ptr, ptr %i.s, align 8, !alias.scope !137, !nonnull !5, !noundef !5
+  tail call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val1.i.i.i.i, i64 noundef %.val.i.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #20, !noalias !139
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsG258MDvU3F_3std3ffi6os_str8OsStringECs3AN2tfOYZTH_9objectmap.exit.i
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsG258MDvU3F_3std3ffi6os_str8OsStringECs3AN2tfOYZTH_9objectmap.exit.i: ; preds = %bb.f, %bb.e
@@ -791,24 +791,25 @@ attributes #23 = { cold noreturn nounwind }
 !116 = !{!115}
 !117 = !{i64 0, i64 10}
 !118 = !{i8 0, i8 6}
-!119 = !{i64 4}
-!120 = !{i32 0, i32 -1}
-!121 = distinct !{!121, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueSNtNtNtCsG258MDvU3F_3std3ffi6os_str8OsStringECs3AN2tfOYZTH_9objectmap"}
-!122 = distinct !{!122, !121, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueSNtNtNtCsG258MDvU3F_3std3ffi6os_str8OsStringECs3AN2tfOYZTH_9objectmap: argument 0"}
-!123 = distinct !{!123, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsG258MDvU3F_3std3ffi6os_str8OsStringECs3AN2tfOYZTH_9objectmap"}
-!124 = distinct !{!124, !123, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsG258MDvU3F_3std3ffi6os_str8OsStringECs3AN2tfOYZTH_9objectmap: argument 0"}
-!125 = distinct !{!125, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCsG258MDvU3F_3std3sys6os_str5bytes3BufECs3AN2tfOYZTH_9objectmap"}
-!126 = distinct !{!126, !125, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCsG258MDvU3F_3std3sys6os_str5bytes3BufECs3AN2tfOYZTH_9objectmap: argument 0"}
-!127 = distinct !{!127, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECs3AN2tfOYZTH_9objectmap"}
-!128 = distinct !{!128, !127, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECs3AN2tfOYZTH_9objectmap: argument 0"}
-!129 = distinct !{!129, i1 true, !"_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs3AN2tfOYZTH_9objectmap"}
-!130 = distinct !{!130, !129, !"_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs3AN2tfOYZTH_9objectmap: argument 0"}
-!131 = distinct !{!131, i1 true, !"_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs3AN2tfOYZTH_9objectmap"}
-!132 = distinct !{!132, !131, !"_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs3AN2tfOYZTH_9objectmap: argument 0"}
-!133 = distinct !{!133, i1 true, !"_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs3AN2tfOYZTH_9objectmap"}
-!134 = distinct !{!134, !133, !"_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs3AN2tfOYZTH_9objectmap: argument 0"}
-!135 = !{!130, !128, !126, !124, !122}
-!136 = !{!128, !126, !124, !122}
-!137 = !{!132}
-!138 = !{!134}
+!119 = !{i8 4, i8 15}
+!120 = !{i64 4}
+!121 = !{i32 0, i32 -1}
+!122 = distinct !{!122, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueSNtNtNtCsG258MDvU3F_3std3ffi6os_str8OsStringECs3AN2tfOYZTH_9objectmap"}
+!123 = distinct !{!123, !122, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueSNtNtNtCsG258MDvU3F_3std3ffi6os_str8OsStringECs3AN2tfOYZTH_9objectmap: argument 0"}
+!124 = distinct !{!124, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsG258MDvU3F_3std3ffi6os_str8OsStringECs3AN2tfOYZTH_9objectmap"}
+!125 = distinct !{!125, !124, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsG258MDvU3F_3std3ffi6os_str8OsStringECs3AN2tfOYZTH_9objectmap: argument 0"}
+!126 = distinct !{!126, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCsG258MDvU3F_3std3sys6os_str5bytes3BufECs3AN2tfOYZTH_9objectmap"}
+!127 = distinct !{!127, !126, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCsG258MDvU3F_3std3sys6os_str5bytes3BufECs3AN2tfOYZTH_9objectmap: argument 0"}
+!128 = distinct !{!128, i1 true, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECs3AN2tfOYZTH_9objectmap"}
+!129 = distinct !{!129, !128, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECs3AN2tfOYZTH_9objectmap: argument 0"}
+!130 = distinct !{!130, i1 true, !"_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs3AN2tfOYZTH_9objectmap"}
+!131 = distinct !{!131, !130, !"_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs3AN2tfOYZTH_9objectmap: argument 0"}
+!132 = distinct !{!132, i1 true, !"_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs3AN2tfOYZTH_9objectmap"}
+!133 = distinct !{!133, !132, !"_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs3AN2tfOYZTH_9objectmap: argument 0"}
+!134 = distinct !{!134, i1 true, !"_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs3AN2tfOYZTH_9objectmap"}
+!135 = distinct !{!135, !134, !"_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs3AN2tfOYZTH_9objectmap: argument 0"}
+!136 = !{!131, !129, !127, !125, !123}
+!137 = !{!129, !127, !125, !123}
+!138 = !{!133}
+!139 = !{!135}
 end_hunk_0

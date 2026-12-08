@@ -202,7 +202,7 @@ bb.an:                                            ; preds = %bb.am
 switch.lookup:                                    ; preds = %bb.an
   %i.cm = zext nneg i32 %.050160 to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.fmtquote, i64 %i.cm
-  %switch.load = load i8, ptr %switch.gep, align 1
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !13, !noundef !14
   br label %agxbputc.exit102
 
 agxbputc.exit102:                                 ; preds = %bb.an, %switch.lookup, %bb.ak, %bb.al, %bb.ai, %bb.ah, %agxbputc.exit91, %bb.u, %bb.t, %bb.s, %bb.r, %bb.q, %bb.p, %bb.o, %bb.n, %agxbputc.exit, %bb.aj, %bb.am
@@ -605,6 +605,8 @@ attributes #20 = { cold noreturn nounwind }
 !9 = !{!"any pointer", !4, i64 0}
 !10 = !{!"p1 _ZTS8_IO_FILE", !9, i64 0}
 !11 = !{!10, !10, i64 0}
-!12 = distinct !{!12, !13}
-!13 = !{!"llvm.loop.mustprogress"}
+!12 = distinct !{!12, !15}
+!13 = !{i8 0, i8 2}
+!14 = !{}
+!15 = !{!"llvm.loop.mustprogress"}
 end_hunk_1

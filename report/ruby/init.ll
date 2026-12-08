@@ -204,8 +204,8 @@ bb.k:                                             ; preds = %bb.j
 switch.lookup:                                    ; preds = %bb.d
   %i.ag = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.rsock_connect, i64 %i.ag
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i32
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !114
+  %switch.ext = zext nneg i8 %switch.load to i32
   br label %.sink.split.i
 
 .sink.split.i:                                    ; preds = %switch.lookup, %bb.k
@@ -229,7 +229,7 @@ bb.l:                                             ; preds = %bb.a, %bb.b, %wait_
 declare i32 @rb_io_descriptor(i64 noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal range(i64 -2147483648, 2147483648) i64 @connect_blocking(ptr nofree noundef readonly captures(none) %0) #5 !guid !114 {
+define internal range(i64 -2147483648, 2147483648) i64 @connect_blocking(ptr nofree noundef readonly captures(none) %0) #5 !guid !115 {
 bb.a:
   %i.a = load i32, ptr %0, align 8, !tbaa !88
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -244,7 +244,7 @@ bb.a:
 declare i64 @rb_io_blocking_region(ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define void @rsock_make_fd_nonblock(i32 noundef %0) local_unnamed_addr #5 !guid !115 {
+define void @rsock_make_fd_nonblock(i32 noundef %0) local_unnamed_addr #5 !guid !116 {
 bb.a:
   %i.a = tail call i32 (i32, i32, ...) @fcntl(i32 noundef %0, i32 noundef 3) #9 ; 2 uses
   %i.b = icmp eq i32 %i.a, -1
@@ -275,7 +275,7 @@ bb.e:                                             ; preds = %bb.c
 declare i32 @fcntl(i32 noundef, i32 noundef, ...) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define i64 @rsock_s_accept_nonblock(i64 noundef %0, i64 noundef %1, ptr noundef %2, ptr noundef %3, ptr noundef %4) local_unnamed_addr #5 !guid !116 {
+define i64 @rsock_s_accept_nonblock(i64 noundef %0, i64 noundef %1, ptr noundef %2, ptr noundef %3, ptr noundef %4) local_unnamed_addr #5 !guid !117 {
 bb.a:
   tail call void @rb_io_set_nonblock(ptr noundef %2) #9
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 16
@@ -366,7 +366,7 @@ declare void @rb_io_set_nonblock(ptr noundef) local_unnamed_addr #2
 declare i64 @rb_obj_alloc(i64 noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define i64 @rsock_s_accept(i64 noundef %0, i64 noundef %1, ptr noundef %2, ptr noundef %3) local_unnamed_addr #5 !guid !117 {
+define i64 @rsock_s_accept(i64 noundef %0, i64 noundef %1, ptr noundef %2, ptr noundef %3) local_unnamed_addr #5 !guid !118 {
 bb.a:
   %4 = alloca %struct.accept_arg, align 8         ; 8 uses
   %i.a = tail call i64 @rb_io_taint_check(i64 noundef %1) #9
@@ -466,7 +466,7 @@ bb.j:                                             ; preds = %rsock_init_sock.exi
 }
 
 ; Function Attrs: nounwind uwtable
-define internal range(i64 -2147483648, 2147483648) i64 @accept_blocking(ptr nofree noundef readonly captures(none) %0) #5 !guid !118 {
+define internal range(i64 -2147483648, 2147483648) i64 @accept_blocking(ptr nofree noundef readonly captures(none) %0) #5 !guid !119 {
 bb.a:
   %i.a = load i32, ptr %0, align 8, !tbaa !93     ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -504,7 +504,7 @@ cloexec_accept.exit:                              ; preds = %.thread.i, %bb.b, %
 declare void @rb_gc() local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define range(i32 0, 65536) i32 @rsock_getfamily(ptr nofree noundef captures(none) %0) local_unnamed_addr #5 !guid !119 {
+define range(i32 0, 65536) i32 @rsock_getfamily(ptr nofree noundef captures(none) %0) local_unnamed_addr #5 !guid !120 {
 bb.a:
   %1 = alloca %union.union_sockaddr, align 8      ; 5 uses
   %i.a = alloca i32, align 4                      ; 4 uses
@@ -570,7 +570,7 @@ bb.i:                                             ; preds = %bb.d, %bb.a, %bb.h,
 declare i32 @getsockname(i32 noundef, ptr, ptr noundef) local_unnamed_addr #4
 
 ; Function Attrs: nounwind uwtable
-define void @rsock_init_socket_init() local_unnamed_addr #5 !guid !120 {
+define void @rsock_init_socket_init() local_unnamed_addr #5 !guid !121 {
 bb.a:
   %i.a = load i64, ptr @rb_eStandardError, align 8, !tbaa !50
   %i.b = tail call i64 @rb_define_class(ptr noundef nonnull @.str.14, i64 noundef %i.a) #9 ; 2 uses
@@ -609,7 +609,7 @@ declare i64 @rb_define_class_under(i64 noundef, ptr noundef, i64 noundef) local_
 declare extern_weak void @rb_define_method(i64 noundef, ptr noundef, ptr noundef, i32 noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal i64 @sock_resolv_error_code(i64 noundef %0) #5 !guid !121 {
+define internal i64 @sock_resolv_error_code(i64 noundef %0) #5 !guid !122 {
 bb.a:
   %i.a = load i64, ptr @id_error_code, align 8, !tbaa !50
   %i.b = tail call i64 @rb_attr_get(i64 noundef %0, i64 noundef %i.a) #9
@@ -656,7 +656,7 @@ declare i64 @rb_str_new(ptr noundef, i64 noundef) local_unnamed_addr #2
 declare void @rb_str_modify_expand(i64 noundef, i64 noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal i64 @recvfrom_blocking(ptr noundef %0) #5 !guid !122 {
+define internal i64 @recvfrom_blocking(ptr noundef %0) #5 !guid !123 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 4 uses
   %i.b = load i32, ptr %i.a, align 8, !tbaa !83   ; 2 uses
@@ -858,13 +858,14 @@ attributes #12 = { cold noreturn nounwind }
 !111 = !{!63, !10, i64 60}
 !112 = !{i64 1666893859613033073}
 !113 = !{i64 -984439542171710162}
-!114 = !{i64 -1207970027989916669}
-!115 = !{i64 438977826433867246}
-!116 = !{i64 -930940997897648763}
-!117 = !{i64 8663514584059557044}
-!118 = !{i64 -6798455315362550812}
-!119 = !{i64 -3238486255031295870}
-!120 = !{i64 3406744132296586648}
-!121 = !{i64 -8521778696564519237}
-!122 = !{i64 -847505060914719291}
+!114 = !{i8 106, i8 115}
+!115 = !{i64 -1207970027989916669}
+!116 = !{i64 438977826433867246}
+!117 = !{i64 -930940997897648763}
+!118 = !{i64 8663514584059557044}
+!119 = !{i64 -6798455315362550812}
+!120 = !{i64 -3238486255031295870}
+!121 = !{i64 3406744132296586648}
+!122 = !{i64 -8521778696564519237}
+!123 = !{i64 -847505060914719291}
 end_hunk_0

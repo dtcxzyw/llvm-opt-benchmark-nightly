@@ -204,7 +204,7 @@ switch.hole_check:                                ; preds = %thread-pre-split
 switch.lookup:                                    ; preds = %switch.hole_check
   %i.ad = zext nneg i8 %i.ab to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.decode_op, i64 %i.ad
-  %switch.load = load i8, ptr %switch.gep, align 1
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !58
   br label %thread-pre-split.thread
 
 thread-pre-split.thread:                          ; preds = %switch.lookup, %bb.d, %bb.c
@@ -607,4 +607,5 @@ attributes #16 = { noreturn nounwind }
 !55 = distinct !{!55, !21}
 !56 = distinct !{null}
 !57 = !{ptr @gen_helper_sqrtpd_xmm, ptr @gen_helper_sqrtps_xmm, ptr @gen_helper_sqrtpd_ymm, ptr @gen_helper_sqrtps_ymm}
+!58 = !{i8 0, i8 9}
 end_hunk_1

@@ -202,7 +202,7 @@ bb.e:                                             ; preds = %bb.d
 switch.lookup:                                    ; preds = %bb.e
   %i.x = zext nneg i16 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.dir_read, i64 %i.x
-  %switch.load = load i8, ptr %switch.gep, align 1
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !8
   store i8 %switch.load, ptr %i.p, align 4
   %.pre = load ptr, ptr %i.j, align 8
   br label %bb.f
@@ -317,7 +317,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not.i, label %seek_mountptdir.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.n = tail call i32 %i.m(ptr noundef nonnull %i.c, ptr noundef nonnull %i.b) #11, !inline_history !8 ; 0 uses
+  %i.n = tail call i32 %i.m(ptr noundef nonnull %i.c, ptr noundef nonnull %i.b) #11, !inline_history !9 ; 0 uses
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.c
@@ -330,19 +330,19 @@ bb.f:                                             ; preds = %bb.e, %bb.c
 bb.g:                                             ; preds = %.lr.ph
   %i.p = add nsw i32 %.1.i34, 1                   ; 2 uses
   %exitcond.not.i = icmp eq i32 %i.p, %smax.i
-  br i1 %exitcond.not.i, label %seek_mountptdir.exit, label %.lr.ph, !llvm.loop !9
+  br i1 %exitcond.not.i, label %seek_mountptdir.exit, label %.lr.ph, !llvm.loop !10
 
 .lr.ph:                                           ; preds = %bb.f, %bb.g
   %.1.i34 = phi i32 [ %i.p, %bb.g ], [ %.019.i, %bb.f ]
   %i.q = load ptr, ptr %i.o, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 136
   %i.s = load ptr, ptr %i.r, align 8
-  %i.t = call i32 %i.s(ptr noundef nonnull %i.c, ptr noundef nonnull %i.b, ptr noundef nonnull %3) #11, !inline_history !8 ; 2 uses
+  %i.t = call i32 %i.s(ptr noundef nonnull %i.c, ptr noundef nonnull %i.b, ptr noundef nonnull %3) #11, !inline_history !9 ; 2 uses
   %i.u = icmp sgt i32 %i.t, -1
-  br i1 %i.u, label %bb.g, label %.seek_mountptdir.exit.loopexit_crit_edge, !llvm.loop !9
+  br i1 %i.u, label %bb.g, label %.seek_mountptdir.exit.loopexit_crit_edge, !llvm.loop !10
 
 .seek_mountptdir.exit.loopexit_crit_edge:         ; preds = %.lr.ph
-  br label %seek_mountptdir.exit, !llvm.loop !9
+  br label %seek_mountptdir.exit, !llvm.loop !10
 
 seek_mountptdir.exit:                             ; preds = %bb.g, %bb.f, %.seek_mountptdir.exit.loopexit_crit_edge, %bb.d
   %.222.i = phi i32 [ -138, %bb.d ], [ %smax.i, %bb.f ], [ %i.t, %.seek_mountptdir.exit.loopexit_crit_edge ], [ %smax.i, %bb.g ]
@@ -370,7 +370,7 @@ bb.h:                                             ; preds = %bb.b
   %i.ac = icmp ne ptr %i.ab, null                 ; 2 uses
   %i.ad = icmp ne i32 %i.z, %1
   %i.ae = select i1 %i.ac, i1 %i.ad, i1 false
-  br i1 %i.ae, label %.lr.ph.i, label %._crit_edge.i, !llvm.loop !10
+  br i1 %i.ae, label %.lr.ph.i, label %._crit_edge.i, !llvm.loop !11
 
 ._crit_edge.i:                                    ; preds = %.lr.ph.i, %bb.h
   %.120.lcssa.i = phi i32 [ %spec.select, %bb.h ], [ %i.z, %.lr.ph.i ] ; 2 uses
@@ -484,8 +484,9 @@ attributes #13 = { noredzone optsize }
 !5 = !{i32 7, !"debug-info-assignment-tracking", i1 true}
 !6 = !{!"Ubuntu clang version 24.0.0 (++20260903081701+7ece48b9e5bb-1~exp1~20260903201841.1826)"}
 !7 = distinct !{null}
-!8 = distinct !{null}
-!9 = distinct !{!9, !11}
-!10 = distinct !{!10, !11}
-!11 = !{!"llvm.loop.mustprogress"}
+!8 = !{i8 1, i8 10}
+!9 = distinct !{null}
+!10 = distinct !{!10, !12}
+!11 = distinct !{!11, !12}
+!12 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

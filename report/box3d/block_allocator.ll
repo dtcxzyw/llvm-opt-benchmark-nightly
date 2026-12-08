@@ -73,7 +73,7 @@ bb.a:
   %i.h = sext i32 %i.g to i64
   %i.i = shl nsw i64 %i.h, 3
   tail call void @b3Free(ptr noundef %i.e, i64 noundef %i.i) #4
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !26
   ret void
 
 bb.b:                                             ; preds = %.lr.ph, %bb.b
@@ -156,7 +156,7 @@ bb.f:                                             ; preds = %.lr.ph, %bb.f
   %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
   %lftr.wideiv = trunc i64 %indvars.iv.next to i32
   %exitcond.not = icmp eq i32 %i.k, %lftr.wideiv
-  br i1 %exitcond.not, label %.loopexit, label %bb.f, !llvm.loop !26
+  br i1 %exitcond.not, label %.loopexit, label %bb.f, !llvm.loop !27
 
 .loopexit:                                        ; preds = %bb.f, %bb.c
   %i.ab = and i32 %i.h, 255
@@ -226,5 +226,6 @@ attributes #4 = { nounwind }
 !23 = !{!8, !8, i64 0}
 !24 = distinct !{!24, !20}
 !25 = distinct !{!25, !20}
-!26 = distinct !{!26, !20}
+!26 = !{!4, !4, i64 0}
+!27 = distinct !{!27, !20}
 end_hunk_0

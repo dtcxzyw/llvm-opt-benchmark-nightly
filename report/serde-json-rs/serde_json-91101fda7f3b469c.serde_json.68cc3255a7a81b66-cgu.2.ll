@@ -202,8 +202,8 @@ switch.lookup:
   %.val = load i8, ptr %i.a, align 1, !range !10, !noundef !4 ; 2 uses
   %i.b = zext nneg i8 %.val to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs1g_NtCs8Chj7Szqq0n_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs8ZPNfZ0ciAA_10serde_json, i64 %i.b
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !181, !noundef !4
+  %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
   %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCs8Chj7Szqq0n_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs8ZPNfZ0ciAA_10serde_json.82, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
@@ -261,7 +261,7 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.d
   %i.p = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.n
-  store i8 45, ptr %i.p, align 1, !alias.scope !183
+  store i8 45, ptr %i.p, align 1, !alias.scope !184
   br label %_RNvXsi_CsgnlcHz8PRH9_4itoaxNtNtB5_7private6Sealed5write.exit
 
 bb.f:                                             ; preds = %bb.d
@@ -339,7 +339,7 @@ bb.b:                                             ; preds = %bb.a
           to label %common.resume unwind label %bb.j
 
 bb.c:                                             ; preds = %bb.a
-  %i.f = load i64, ptr %i.b, align 8, !range !194, !noundef !4 ; 2 uses
+  %i.f = load i64, ptr %i.b, align 8, !range !195, !noundef !4 ; 2 uses
   %i.g = icmp eq i64 %i.f, -1
   %i.h = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
   br i1 %i.g, label %bb.d, label %switch.lookup
@@ -354,8 +354,8 @@ bb.d:                                             ; preds = %bb.c
 switch.lookup:                                    ; preds = %bb.c
   %.sroa.48.0.copyload = load i64, ptr %i.h, align 8
   %switch.gep = getelementptr inbounds i8, ptr @switch.table._RNvXs4_NtCs8ZPNfZ0ciAA_10serde_json2deNtNtB7_6number6NumberNtNtNtCs8Chj7Szqq0n_4core3str6traits7FromStr8from_str, i64 %i.f
-  %switch.load = load i8, ptr %switch.gep, align 1
-  %switch.ext = zext i8 %switch.load to i64
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !12, !noundef !4
+  %switch.ext = zext nneg i8 %switch.load to i64
   store i64 %switch.ext, ptr %0, align 8
   %.sroa.412.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %.sroa.48.0.copyload, ptr %.sroa.412.0..sroa_idx, align 8
@@ -369,23 +369,23 @@ bb.e:                                             ; preds = %switch.lookup, %bb.
 bb.f:                                             ; preds = %bb.e
   %i.k = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %.val2.i.i = load i64, ptr %i.a, align 8, !alias.scope !195 ; 2 uses
+  %.val2.i.i = load i64, ptr %i.a, align 8, !alias.scope !196 ; 2 uses
   %i.l = icmp eq i64 %.val2.i.i, 0
   br i1 %i.l, label %common.resume, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %.val3.i.i = load ptr, ptr %.sroa.45.0..sroa_idx, align 8, !alias.scope !196, !nonnull !4, !noundef !4
-  call void @_RNvCsicpYtSlSgpD_7___rustc14___rust_dealloc(ptr noundef nonnull %.val3.i.i, i64 noundef %.val2.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #20, !noalias !197
+  %.val3.i.i = load ptr, ptr %.sroa.45.0..sroa_idx, align 8, !alias.scope !197, !nonnull !4, !noundef !4
+  call void @_RNvCsicpYtSlSgpD_7___rustc14___rust_dealloc(ptr noundef nonnull %.val3.i.i, i64 noundef %.val2.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #20, !noalias !198
   br label %common.resume
 
 bb.h:                                             ; preds = %bb.e
-  %.val.i.i = load i64, ptr %i.a, align 8, !alias.scope !195 ; 2 uses
+  %.val.i.i = load i64, ptr %i.a, align 8, !alias.scope !196 ; 2 uses
   %i.m = icmp eq i64 %.val.i.i, 0
   br i1 %i.m, label %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCs8ZPNfZ0ciAA_10serde_json2de12DeserializerNtNtBG_4read7StrReadEEBG_.exit, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %.val1.i.i = load ptr, ptr %.sroa.45.0..sroa_idx, align 8, !alias.scope !196, !nonnull !4, !noundef !4
-  call void @_RNvCsicpYtSlSgpD_7___rustc14___rust_dealloc(ptr noundef nonnull %.val1.i.i, i64 noundef %.val.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #20, !noalias !198
+  %.val1.i.i = load ptr, ptr %.sroa.45.0..sroa_idx, align 8, !alias.scope !197, !nonnull !4, !noundef !4
+  call void @_RNvCsicpYtSlSgpD_7___rustc14___rust_dealloc(ptr noundef nonnull %.val1.i.i, i64 noundef %.val.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #20, !noalias !199
   br label %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCs8ZPNfZ0ciAA_10serde_json2de12DeserializerNtNtBG_4read7StrReadEEBG_.exit
 
 common.resume:                                    ; preds = %bb.b, %bb.f, %bb.g
@@ -408,7 +408,7 @@ define hidden { ptr, ptr } @_RNvXse_NtNtCsbqH9stoieM8_5alloc5boxed7convertINtB7_
 bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  store ptr %0, ptr %i.a, align 8, !noalias !201
+  store ptr %0, ptr %i.a, align 8, !noalias !202
   tail call void @_RNvCsicpYtSlSgpD_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #20
   %i.b = tail call noundef align 8 dereferenceable_or_null(8) ptr @_RNvCsicpYtSlSgpD_7___rustc12___rust_alloc(i64 noundef 8, i64 noundef 8) #20 ; 3 uses
   %i.c = icmp eq ptr %i.b, null
@@ -776,25 +776,26 @@ attributes #25 = { cold noreturn nounwind }
 !178 = distinct !{!178, i1 true, !"_RNvMs5_NtCsbqH9stoieM8_5alloc7raw_vecNtB5_11RawVecInner14grow_amortizedCs8ZPNfZ0ciAA_10serde_json"}
 !179 = distinct !{!179, !178, !"_RNvMs5_NtCsbqH9stoieM8_5alloc7raw_vecNtB5_11RawVecInner14grow_amortizedCs8ZPNfZ0ciAA_10serde_json: argument 0"}
 !180 = !{!179}
-!181 = distinct !{!181, i1 true, !"_RNvXsi_CsgnlcHz8PRH9_4itoaxNtNtB5_7private6Sealed5write"}
-!182 = distinct !{!182, !181, !"_RNvXsi_CsgnlcHz8PRH9_4itoaxNtNtB5_7private6Sealed5write: argument 0"}
-!183 = !{!182}
-!184 = distinct !{!184, i1 true, !"_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCs8ZPNfZ0ciAA_10serde_json2de12DeserializerNtNtBG_4read7StrReadEEBG_"}
-!185 = distinct !{!185, !184, !"_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCs8ZPNfZ0ciAA_10serde_json2de12DeserializerNtNtBG_4read7StrReadEEBG_: argument 0"}
-!186 = distinct !{!186, i1 true, !"_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc3vec3VechEECs8ZPNfZ0ciAA_10serde_json"}
-!187 = distinct !{!187, !186, !"_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc3vec3VechEECs8ZPNfZ0ciAA_10serde_json: argument 0"}
-!188 = distinct !{!188, i1 true, !"_RNvXs1_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCs8ZPNfZ0ciAA_10serde_json"}
-!189 = distinct !{!189, !188, !"_RNvXs1_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCs8ZPNfZ0ciAA_10serde_json: argument 0"}
-!190 = distinct !{!190, i1 true, !"_RNvXs1_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCs8ZPNfZ0ciAA_10serde_json"}
-!191 = distinct !{!191, !190, !"_RNvXs1_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCs8ZPNfZ0ciAA_10serde_json: argument 0"}
-!192 = distinct !{!192, i1 true, !"_RNvXs1_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCs8ZPNfZ0ciAA_10serde_json"}
-!193 = distinct !{!193, !192, !"_RNvXs1_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCs8ZPNfZ0ciAA_10serde_json: argument 0"}
-!194 = !{i64 -1, i64 3}
-!195 = !{!189, !187, !185}
-!196 = !{!187, !185}
-!197 = !{!191}
-!198 = !{!193}
-!199 = distinct !{!199, i1 true, !"_RNvMNtCsbqH9stoieM8_5alloc5boxedINtB2_3BoxNtNtCs8ZPNfZ0ciAA_10serde_json5error5ErrorE3newBI_"}
-!200 = distinct !{!200, !199, !"_RNvMNtCsbqH9stoieM8_5alloc5boxedINtB2_3BoxNtNtCs8ZPNfZ0ciAA_10serde_json5error5ErrorE3newBI_: argument 0"}
-!201 = !{!200}
+!181 = !{i8 4, i8 15}
+!182 = distinct !{!182, i1 true, !"_RNvXsi_CsgnlcHz8PRH9_4itoaxNtNtB5_7private6Sealed5write"}
+!183 = distinct !{!183, !182, !"_RNvXsi_CsgnlcHz8PRH9_4itoaxNtNtB5_7private6Sealed5write: argument 0"}
+!184 = !{!183}
+!185 = distinct !{!185, i1 true, !"_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCs8ZPNfZ0ciAA_10serde_json2de12DeserializerNtNtBG_4read7StrReadEEBG_"}
+!186 = distinct !{!186, !185, !"_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCs8ZPNfZ0ciAA_10serde_json2de12DeserializerNtNtBG_4read7StrReadEEBG_: argument 0"}
+!187 = distinct !{!187, i1 true, !"_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc3vec3VechEECs8ZPNfZ0ciAA_10serde_json"}
+!188 = distinct !{!188, !187, !"_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc3vec3VechEECs8ZPNfZ0ciAA_10serde_json: argument 0"}
+!189 = distinct !{!189, i1 true, !"_RNvXs1_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCs8ZPNfZ0ciAA_10serde_json"}
+!190 = distinct !{!190, !189, !"_RNvXs1_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCs8ZPNfZ0ciAA_10serde_json: argument 0"}
+!191 = distinct !{!191, i1 true, !"_RNvXs1_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCs8ZPNfZ0ciAA_10serde_json"}
+!192 = distinct !{!192, !191, !"_RNvXs1_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCs8ZPNfZ0ciAA_10serde_json: argument 0"}
+!193 = distinct !{!193, i1 true, !"_RNvXs1_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCs8ZPNfZ0ciAA_10serde_json"}
+!194 = distinct !{!194, !193, !"_RNvXs1_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCs8ZPNfZ0ciAA_10serde_json: argument 0"}
+!195 = !{i64 -1, i64 3}
+!196 = !{!190, !188, !186}
+!197 = !{!188, !186}
+!198 = !{!192}
+!199 = !{!194}
+!200 = distinct !{!200, i1 true, !"_RNvMNtCsbqH9stoieM8_5alloc5boxedINtB2_3BoxNtNtCs8ZPNfZ0ciAA_10serde_json5error5ErrorE3newBI_"}
+!201 = distinct !{!201, !200, !"_RNvMNtCsbqH9stoieM8_5alloc5boxedINtB2_3BoxNtNtCs8ZPNfZ0ciAA_10serde_json5error5ErrorE3newBI_: argument 0"}
+!202 = !{!201}
 end_hunk_0
