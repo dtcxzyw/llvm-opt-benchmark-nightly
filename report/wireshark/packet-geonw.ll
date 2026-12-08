@@ -202,18 +202,17 @@ bb.a:
 ; Function Attrs: nofree null_pointer_is_valid sspstrong uwtable
 define internal void @display_latitude(ptr noundef %0, i32 noundef %1) #2 {
 bb.a:
-  %i.a = tail call i32 @llvm.abs.i32(i32 %1, i1 false)
+  %i.a = tail call i32 @llvm.abs.i32(i32 %1, i1 false) ; 2 uses
   %i.b = sdiv i32 %i.a, 10000000
-  %2 = srem i32 %1, 10000000
-  %3 = tail call i32 @llvm.abs.i32(i32 %2, i1 true)
-  %i.c = mul nuw nsw i32 %3, 3
+  %2 = urem i32 %i.a, 10000000
+  %i.c = mul nuw nsw i32 %2, 3
   %i.d = udiv i32 %i.c, 500000
   %i.e = mul i32 %1, 6
-  %4 = srem i32 %i.e, 1000000
-  %5 = tail call i32 @llvm.abs.i32(i32 %4, i1 true)
+  %3 = tail call i32 @llvm.abs.i32(i32 %i.e, i1 false)
+  %4 = urem i32 %3, 1000000
+  %5 = mul nuw nsw i32 %4, 6
   %6 = uitofp nneg i32 %5 to double
-  %7 = fmul nnan double %6, 6.000000e+00
-  %i.f = fdiv double %7, 1.000000e+05
+  %i.f = fdiv double %6, 1.000000e+05
   %i.g = icmp sgt i32 %1, -1
   %i.h = select i1 %i.g, i32 78, i32 83
   %i.i = tail call i32 (ptr, i64, i32, i64, ptr, ...) @__snprintf_chk(ptr noundef %0, i64 noundef 240, i32 noundef 2, i64 noundef -1, ptr noundef @.str.366, i32 noundef %i.b, i32 noundef %i.d, double noundef %i.f, i32 noundef %i.h, i32 noundef %1) ; 0 uses
@@ -223,18 +222,17 @@ bb.a:
 ; Function Attrs: nofree null_pointer_is_valid sspstrong uwtable
 define internal void @display_longitude(ptr noundef %0, i32 noundef %1) #2 {
 bb.a:
-  %i.a = tail call i32 @llvm.abs.i32(i32 %1, i1 false)
+  %i.a = tail call i32 @llvm.abs.i32(i32 %1, i1 false) ; 2 uses
   %i.b = sdiv i32 %i.a, 10000000
-  %2 = srem i32 %1, 10000000
-  %3 = tail call i32 @llvm.abs.i32(i32 %2, i1 true)
-  %i.c = mul nuw nsw i32 %3, 3
+  %2 = urem i32 %i.a, 10000000
+  %i.c = mul nuw nsw i32 %2, 3
   %i.d = udiv i32 %i.c, 500000
   %i.e = mul i32 %1, 6
-  %4 = srem i32 %i.e, 1000000
-  %5 = tail call i32 @llvm.abs.i32(i32 %4, i1 true)
+  %3 = tail call i32 @llvm.abs.i32(i32 %i.e, i1 false)
+  %4 = urem i32 %3, 1000000
+  %5 = mul nuw nsw i32 %4, 6
   %6 = uitofp nneg i32 %5 to double
-  %7 = fmul nnan double %6, 6.000000e+00
-  %i.f = fdiv double %7, 1.000000e+05
+  %i.f = fdiv double %6, 1.000000e+05
   %i.g = icmp sgt i32 %1, -1
   %i.h = select i1 %i.g, i32 69, i32 87
   %i.i = tail call i32 (ptr, i64, i32, i64, ptr, ...) @__snprintf_chk(ptr noundef %0, i64 noundef 240, i32 noundef 2, i64 noundef -1, ptr noundef @.str.366, i32 noundef %i.b, i32 noundef %i.d, double noundef %i.f, i32 noundef %i.h, i32 noundef %1) ; 0 uses

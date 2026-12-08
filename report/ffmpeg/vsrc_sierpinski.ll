@@ -204,20 +204,20 @@ bb.b:                                             ; preds = %.preheader, %fill_s
 
 .lr.ph.i:                                         ; preds = %bb.b, %bb.d
   %.02.i = phi i32 [ %i.ah, %bb.d ], [ %i.ab, %bb.b ] ; 3 uses
-  %.0141.i = phi i32 [ %5, %bb.d ], [ %i.aa, %bb.b ] ; 3 uses
-  %4 = srem i32 %.0141.i, 3
-  %5 = sdiv i32 %.0141.i, 3
-  %6 = tail call i32 @llvm.abs.i32(i32 %4, i1 true)
-  %i.af = icmp eq i32 %6, 1
+  %.0141.i = phi i32 [ %8, %bb.d ], [ %i.aa, %bb.b ] ; 3 uses
+  %4 = tail call i32 @llvm.abs.i32(i32 %.0141.i, i1 false)
+  %5 = urem i32 %4, 3
+  %i.af = icmp eq i32 %5, 1
   br i1 %i.af, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %.lr.ph.i
-  %7 = srem i32 %.02.i, 3
-  %8 = tail call i32 @llvm.abs.i32(i32 %7, i1 true)
-  %i.ag = icmp eq i32 %8, 1
+  %6 = tail call i32 @llvm.abs.i32(i32 %.02.i, i1 false)
+  %7 = urem i32 %6, 3
+  %i.ag = icmp eq i32 %7, 1
   br i1 %i.ag, label %fill_sierpinski.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %.lr.ph.i
+  %8 = sdiv i32 %.0141.i, 3
   %i.ah = sdiv i32 %.02.i, 3
   %i.ai = add i32 %.0141.i, -3
   %i.aj = icmp ult i32 %i.ai, -5

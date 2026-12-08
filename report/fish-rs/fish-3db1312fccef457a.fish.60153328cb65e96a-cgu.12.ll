@@ -206,9 +206,9 @@ _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VechEECs8f
 
 bb.an:                                            ; preds = %bb.n, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VechEECs8frGy5WneL6_4fish.exit
   %i.em = add nsw i32 %spec.store.select2, 256
-  %4 = srem i32 %i.em, 256                        ; 2 uses
-  %.sroa.022.2 = call i32 @llvm.abs.i32(i32 %4, i1 true)
-  %i.en = icmp eq i32 %4, 0
+  %4 = call i32 @llvm.abs.i32(i32 %i.em, i1 true)
+  %.sroa.022.2 = and i32 %4, 255                  ; 2 uses
+  %i.en = icmp eq i32 %.sroa.022.2, 0
   %spec.store.select1 = select i1 %i.en, i32 255, i32 %.sroa.022.2
   br label %bb.o
 
