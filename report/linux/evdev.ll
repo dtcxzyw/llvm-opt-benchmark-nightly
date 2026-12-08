@@ -204,8 +204,7 @@ bb.j:                                             ; preds = %bb.a, %bb.i, %bb.h,
   br i1 %.not.i, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  %5 = add nuw nsw i32 %.0, 1023
-  %i.b = lshr i32 %5, 3
+  %i.b = lshr i32 %.0, 3
   %narrow.i = and i32 %i.b, 92
   %i.c = add nuw nsw i32 %narrow.i, 4
   br label %check_copy_size.exit.i

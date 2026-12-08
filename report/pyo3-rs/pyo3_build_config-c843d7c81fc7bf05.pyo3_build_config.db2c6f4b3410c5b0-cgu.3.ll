@@ -202,8 +202,7 @@ bb.u:                                             ; preds = %._crit_edge
   br i1 %.not30, label %bb.v, label %bb.w
 
 bb.v:                                             ; preds = %bb.u
-  %6 = or i64 %1, 1
-  %i.ct = call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %6, i1 true)
+  %i.ct = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.cu = trunc nuw nsw i64 %i.ct to i32
   %i.cv = shl nuw nsw i32 %i.cu, 1
   %i.cw = xor i32 %i.cv, 126

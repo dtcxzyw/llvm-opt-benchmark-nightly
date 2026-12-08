@@ -205,8 +205,7 @@ _RINvNtNtNtCsbvkFyIu7lgC_4core5slice4sort6shared17find_existing_runNtCs8ulvy0Wg6
   br i1 %i.j, label %.lr.ph.preheader.i.i, label %_RNvMNtCsbvkFyIu7lgC_4core5sliceSNtCs8ulvy0Wg6Ot_12delta_kernel8FileMeta7reverseCs14kWLkQVSKO_14deltalake_core.exit
 
 bb.e:                                             ; preds = %_RINvNtNtNtCsbvkFyIu7lgC_4core5slice4sort6shared17find_existing_runNtCs8ulvy0Wg6Ot_12delta_kernel8FileMetaNvYB12_NtNtB8_3cmp10PartialOrd2ltECs14kWLkQVSKO_14deltalake_core.exit
-  %3 = or i64 %1, 1
-  %i.ae = tail call range(i64 7, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.ae = tail call range(i64 7, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.af = trunc nuw nsw i64 %i.ae to i32
   %i.ag = shl nuw nsw i32 %i.af, 1
   %i.ah = xor i32 %i.ag, 126
@@ -329,8 +328,7 @@ _RINvNtNtNtCsbvkFyIu7lgC_4core5slice4sort6shared17find_existing_runTjNtCslnB3YlO
   br i1 %i.j, label %.lr.ph.preheader.i.i, label %_RNvMNtCsbvkFyIu7lgC_4core5sliceSTjNtCslnB3YlOUCfj_9arrow_row3RowE7reverseCs14kWLkQVSKO_14deltalake_core.exit
 
 bb.e:                                             ; preds = %_RINvNtNtNtCsbvkFyIu7lgC_4core5slice4sort6shared17find_existing_runTjNtCslnB3YlOUCfj_9arrow_row3RowENCINvMB6_SB12_16sort_unstable_byNCNvNtNtCs14kWLkQVSKO_14deltalake_core6writer12record_batch18lexsort_to_indicess_0E0EB2d_.exit
-  %3 = or i64 %1, 1
-  %i.ae = tail call range(i64 6, 64) i64 @llvm.ctlz.i64(i64 %3, i1 true)
+  %i.ae = tail call range(i64 6, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.af = trunc nuw nsw i64 %i.ae to i32
   %i.ag = shl nuw nsw i32 %i.af, 1
   %i.ah = xor i32 %i.ag, 126

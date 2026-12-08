@@ -205,7 +205,7 @@ bb.ax:                                            ; preds = %bb.au, %bb.at
   %i.di = add i64 %i.da, 1
   store i64 %i.di, ptr %i.cl, align 8, !alias.scope !2425, !noalias !2419
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !2419
-  %i.dj = add nuw i64 %.sroa.0.013.i, 1           ; 2 uses
+  %i.dj = add nuw nsw i64 %.sroa.0.013.i, 1       ; 2 uses
   %exitcond.not.i20 = icmp eq i64 %i.dj, %i.bz
   br i1 %exitcond.not.i20, label %bb.bb, label %bb.an
 
@@ -608,8 +608,7 @@ bb.ad:                                            ; preds = %._crit_edge
   br i1 %.not30, label %bb.ae, label %bb.af
 
 bb.ae:                                            ; preds = %bb.ad
-  %6 = or i64 %1, 1
-  %i.gr = tail call range(i64 6, 64) i64 @llvm.ctlz.i64(i64 %6, i1 true)
+  %i.gr = tail call range(i64 6, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.gs = trunc nuw nsw i64 %i.gr to i32
   %i.gt = shl nuw nsw i32 %i.gs, 1
   %i.gu = xor i32 %i.gt, 126
@@ -1012,7 +1011,7 @@ _RNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB4_3VecTNtNtB6_6string6StringBF_EE7reserveCs
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ap, i64 16
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ap, i64 24
   %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ap, i64 32
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.7.0..sroa_idx, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.7.0..sroa_idx, i8 0, i64 16, i1 false), !noalias !5344
   store ptr inttoptr (i64 1 to ptr), ptr %.sroa.10.0..sroa_idx, align 8, !noalias !5344
   %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ap, i64 40
   store i64 0, ptr %.sroa.12.0..sroa_idx, align 8, !noalias !5344
