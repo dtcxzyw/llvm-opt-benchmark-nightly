@@ -205,7 +205,7 @@ bb.m:                                             ; preds = %.thread217.i, %.lr.
   %.sroa.0.0317.i = phi i64 [ %.sroa.0.0.ph325.i, %.lr.ph.i ], [ %i.ch, %.thread217.i ]
   %.sroa.5.0316.i = phi ptr [ %.sroa.5.0.ph324.i, %.lr.ph.i ], [ %i.fj, %.thread217.i ] ; 3 uses
   %.sroa.8.0315.i = phi i64 [ %.sroa.8.0.ph323.i, %.lr.ph.i ], [ %i.fk, %.thread217.i ] ; 3 uses
-  %i.ch = add i64 %.sroa.0.0317.i, -1             ; 4 uses
+  %i.ch = add nsw i64 %.sroa.0.0317.i, -1         ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m), !noalias !6266
   store ptr %.sroa.5.0316.i, ptr %i.m, align 8, !noalias !6267
   store i64 %.sroa.8.0315.i, ptr %i.bn, align 8, !noalias !6267
@@ -608,7 +608,7 @@ bb.m:                                             ; preds = %.thread254.i, %.lr.
   %.sroa.0.0367.i = phi i64 [ %.sroa.0.0.ph376.i, %.lr.ph.i ], [ %i.ct, %.thread254.i ]
   %.sroa.5.0366.i = phi ptr [ %.sroa.5.0.ph375.i, %.lr.ph.i ], [ %i.hm, %.thread254.i ] ; 3 uses
   %.sroa.8.0365.i = phi i64 [ %.sroa.8.0.ph374.i, %.lr.ph.i ], [ %i.hn, %.thread254.i ] ; 3 uses
-  %i.ct = add i64 %.sroa.0.0367.i, -1             ; 4 uses
+  %i.ct = add nsw i64 %.sroa.0.0367.i, -1         ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s), !noalias !7805
   store ptr %.sroa.5.0366.i, ptr %i.s, align 8, !noalias !7806
   store i64 %.sroa.8.0365.i, ptr %i.bv, align 8, !noalias !7806

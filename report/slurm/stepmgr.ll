@@ -202,7 +202,7 @@ bb.k:                                             ; preds = %bb.d
   %i.ay = sext i32 %i.l to i64
   %i.az = tail call ptr @slurm_xcalloc(i64 noundef %i.ay, i64 noundef 4, i1 noundef zeroext true, i1 noundef zeroext false, ptr noundef nonnull @.str.2, i32 noundef 1118, ptr noundef nonnull @__func__._pick_step_nodes_cpus) #15
   store ptr %i.az, ptr %i.b, align 8
-  %exitcond.not.i110384 = icmp slt i32 %6, 1
+  %exitcond.not.i110384 = icmp eq i32 %6, 0
   br label %.outer192
 
 .outer192:                                        ; preds = %bb.u, %bb.k
@@ -231,7 +231,7 @@ bb.m:                                             ; preds = %.lr.ph, %bb.l
 
 bb.n:                                             ; preds = %bb.o
   %i.be = add nuw nsw i32 %.026.i109386, 1        ; 2 uses
-  %exitcond.not.i110 = icmp eq i32 %6, %i.be
+  %exitcond.not.i110 = icmp eq i32 %i.be, %6
   br i1 %exitcond.not.i110, label %.loopexit189, label %.lr.ph388
 
 .lr.ph388:                                        ; preds = %bb.m, %bb.n
@@ -287,7 +287,7 @@ bb.s:                                             ; preds = %bb.r
   %i.cg = srem i32 %i.cf, %6                      ; 4 uses
   %i.ch = getelementptr inbounds nuw i8, ptr %5, i64 4
   %i.ci = load i32, ptr %i.ch, align 4
-  %7 = zext nneg i32 %6 to i64
+  %7 = sext i32 %6 to i64
   %i.cj = getelementptr [8 x i8], ptr %5, i64 %7
   %i.ck = getelementptr i8, ptr %i.cj, i64 -4
   %i.cl = load i32, ptr %i.ck, align 4
@@ -411,7 +411,7 @@ bb.ad:                                            ; preds = %bb.ab, %bb.ac, %.lr
   br i1 %or.cond5, label %bb.ae, label %.outer.preheader
 
 .outer.preheader:                                 ; preds = %._crit_edge
-  %exitcond.not.i128399 = icmp slt i32 %6, 1
+  %exitcond.not.i128399 = icmp eq i32 %6, 0
   br label %.outer
 
 bb.ae:                                            ; preds = %._crit_edge
@@ -456,7 +456,7 @@ bb.aj:                                            ; preds = %.lr.ph403
   %i.ei = srem i32 %i.eh, %6                      ; 2 uses
   %i.ej = icmp eq i32 %i.ei, %spec.store.select
   %i.ek = add nuw nsw i32 %.026.i127401, 1        ; 2 uses
-  %exitcond.not.i128 = icmp eq i32 %6, %i.ek
+  %exitcond.not.i128 = icmp eq i32 %i.ek, %6
   %or.cond = select i1 %i.ej, i1 true, i1 %exitcond.not.i128
   br i1 %or.cond, label %_next_node_inx.exit131.thread, label %.lr.ph403
 

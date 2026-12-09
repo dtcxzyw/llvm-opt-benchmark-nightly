@@ -205,7 +205,7 @@ BN_CTX_start.exit:                                ; preds = %bb.g, %BN_STACK_pus
 
 bb.m:                                             ; preds = %.lr.ph, %.backedge
   %.040127 = phi i32 [ %.040.ph137, %.lr.ph ], [ %i.bu, %.backedge ] ; 3 uses
-  %i.bu = add nsw i32 %.040127, 1                 ; 2 uses
+  %i.bu = add nuw nsw i32 %.040127, 1             ; 2 uses
   br i1 %.not.i64, label %BN_GENCB_call.exit.thread, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
