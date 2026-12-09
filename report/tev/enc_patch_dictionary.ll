@@ -205,7 +205,7 @@ bb.cy:                                            ; preds = %_ZNSt3__114__split_
 _ZNSt3__16vectorINS_4pairIjjEENS_9allocatorIS2_EEE12emplace_backIJjjEEERS2_DpOT_.exit489.i: ; preds = %bb.cy, %_ZNSt3__114__split_bufferINS_4pairIjjEERNS_9allocatorIS2_EEE5clearB8nn180100Ev.exit.i.i.i485.i, %bb.cu
   %.0.i488.i = phi ptr [ %i.ajx, %bb.cu ], [ %i.akp, %_ZNSt3__114__split_bufferINS_4pairIjjEERNS_9allocatorIS2_EEE5clearB8nn180100Ev.exit.i.i.i485.i ], [ %i.akp, %bb.cy ]
   store ptr %.0.i488.i, ptr %i.ajr, align 8, !tbaa !219, !noalias !661
-  %i.ala = load ptr, ptr %i.wn, align 8, !tbaa !206, !noalias !661 ; 10 uses
+  %i.ala = load ptr, ptr %i.wn, align 8, !tbaa !206, !noalias !661 ; 9 uses
   %i.alb = getelementptr inbounds i8, ptr %i.ala, i64 -184 ; 4 uses
   %i.alc = add nuw nsw i64 %i.agj, 1
   store i64 %i.alc, ptr %i.alb, align 8, !tbaa !224, !noalias !661
@@ -215,13 +215,14 @@ _ZNSt3__16vectorINS_4pairIjjEENS_9allocatorIS2_EEE12emplace_backIJjjEEERS2_DpOT_
   %.not352475.i = icmp ugt i64 %.2323.i, %.2320.i
   %i.alf = getelementptr inbounds i8, ptr %i.ala, i64 -96
   %i.alg = getelementptr inbounds i8, ptr %i.ala, i64 -168
-  br i1 %.not352475.i, label %.split484.us.thread.i, label %.preheader.lr.ph.preheader.i
+  %.not353469.i = icmp ugt i64 %.2329.i, %.2326.i
+  %or.cond.i = select i1 %.not352475.i, i1 true, i1 %.not353469.i
+  br i1 %or.cond.i, label %.split484.us.thread.i, label %.preheader.lr.ph.preheader.i
 
 .preheader.lr.ph.preheader.i:                     ; preds = %_ZNSt3__16vectorINS_4pairIjjEENS_9allocatorIS2_EEE12emplace_backIJjjEEERS2_DpOT_.exit489.i
-  %.not353469.i = icmp ugt i64 %.2329.i, %.2326.i
   %i.alh = getelementptr inbounds i8, ptr %i.ala, i64 -72
   %i.ali = getelementptr inbounds i8, ptr %i.ala, i64 -144
-  br i1 %.not353469.i, label %.split484.us.thread.i, label %.preheader.i
+  br label %.preheader.i
 
 .split484.us.i:                                   ; preds = %._crit_edge473.2.i
   %i.alj = icmp samesign ult i32 %.sroa.speculated.2.i, 2
@@ -231,9 +232,9 @@ _ZNSt3__16vectorINS_4pairIjjEENS_9allocatorIS2_EEE12emplace_backIJjjEEERS2_DpOT_
   %.pre = load ptr, ptr %i.wn, align 8, !tbaa !206, !noalias !661
   br label %.split484.us.thread.i
 
-.preheader.i:                                     ; preds = %.preheader.lr.ph.preheader.i, %._crit_edge473.i
-  %.0295477.i = phi i64 [ %i.ane, %._crit_edge473.i ], [ %.2323.i, %.preheader.lr.ph.preheader.i ] ; 3 uses
-  %.1476.i = phi i32 [ %.sroa.speculated.i, %._crit_edge473.i ], [ 0, %.preheader.lr.ph.preheader.i ]
+.preheader.i:                                     ; preds = %._crit_edge473.i, %.preheader.lr.ph.preheader.i
+  %.0295477.i = phi i64 [ %.2323.i, %.preheader.lr.ph.preheader.i ], [ %i.ane, %._crit_edge473.i ] ; 3 uses
+  %.1476.i = phi i32 [ 0, %.preheader.lr.ph.preheader.i ], [ %.sroa.speculated.i, %._crit_edge473.i ]
   %i.alk = sub i64 %.0295477.i, %.2323.i
   %i.all = mul i64 %.0295477.i, %i.m
   br label %bb.db
@@ -283,8 +284,8 @@ bb.cz:                                            ; preds = %bb.cz, %.preheader.
   br label %.preheader.2.i
 
 .preheader.2.i:                                   ; preds = %._crit_edge473.2.i, %._crit_edge478.1.i
-  %.0295477.2.i = phi i64 [ %i.and, %._crit_edge473.2.i ], [ %.2323.i, %._crit_edge478.1.i ] ; 3 uses
-  %.1476.2.i = phi i32 [ %.sroa.speculated.2.i, %._crit_edge473.2.i ], [ %.sroa.speculated.1.i, %._crit_edge478.1.i ]
+  %.0295477.2.i = phi i64 [ %.2323.i, %._crit_edge478.1.i ], [ %i.and, %._crit_edge473.2.i ] ; 3 uses
+  %.1476.2.i = phi i32 [ %.sroa.speculated.1.i, %._crit_edge478.1.i ], [ %.sroa.speculated.2.i, %._crit_edge473.2.i ]
   %i.amj = sub i64 %.0295477.2.i, %.2323.i
   %i.amk = mul i64 %.0295477.2.i, %i.m
   br label %bb.da
@@ -353,8 +354,8 @@ bb.db:                                            ; preds = %bb.db, %.preheader.
   %.not353.i = icmp ugt i64 %i.anw, %.2326.i
   br i1 %.not353.i, label %._crit_edge473.i, label %bb.db, !llvm.loop !594
 
-.split484.us.thread.i:                            ; preds = %.split484.us.i..split484.us.thread.i_crit_edge, %.preheader.lr.ph.preheader.i, %_ZNSt3__16vectorINS_4pairIjjEENS_9allocatorIS2_EEE12emplace_backIJjjEEERS2_DpOT_.exit489.i
-  %47 = phi ptr [ %.pre, %.split484.us.i..split484.us.thread.i_crit_edge ], [ %i.ala, %.preheader.lr.ph.preheader.i ], [ %i.ala, %_ZNSt3__16vectorINS_4pairIjjEENS_9allocatorIS2_EEE12emplace_backIJjjEEERS2_DpOT_.exit489.i ] ; 4 uses
+.split484.us.thread.i:                            ; preds = %.split484.us.i..split484.us.thread.i_crit_edge, %_ZNSt3__16vectorINS_4pairIjjEENS_9allocatorIS2_EEE12emplace_backIJjjEEERS2_DpOT_.exit489.i
+  %47 = phi ptr [ %.pre, %.split484.us.i..split484.us.thread.i_crit_edge ], [ %i.ala, %_ZNSt3__16vectorINS_4pairIjjEENS_9allocatorIS2_EEE12emplace_backIJjjEEERS2_DpOT_.exit489.i ] ; 4 uses
   %i.anx = getelementptr inbounds i8, ptr %47, i64 -24
   %i.any = load ptr, ptr %i.anx, align 8, !tbaa !218, !noalias !661 ; 4 uses
   %.not.i.i.i.i.i.i.i.i.i = icmp eq ptr %i.any, null
