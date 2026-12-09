@@ -205,7 +205,7 @@ bb.a:
   br i1 %min.iters.check, label %.lr.ph61.preheader136, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph61.preheader
-  %i.ak = shl i64 %.050.lcssa, 2                  ; 2 uses
+  %i.ak = shl nuw i64 %.050.lcssa, 2              ; 2 uses
   %i.al = getelementptr i8, ptr %0, i64 %i.ak
   %i.am = shl i64 %i.y, 2                         ; 2 uses
   %i.an = getelementptr i8, ptr %0, i64 %i.am
@@ -608,7 +608,7 @@ _vorbis_block_alloc.exit377:                      ; preds = %bb.k, %bb.n
   br i1 %min.iters.check621, label %.lr.ph61.i.preheader778, label %vector.memcheck622
 
 vector.memcheck622:                               ; preds = %.lr.ph61.i.preheader
-  %i.ga = shl i64 %.050.lcssa.i, 2                ; 2 uses
+  %i.ga = shl nuw i64 %.050.lcssa.i, 2            ; 2 uses
   %i.gb = getelementptr i8, ptr %i.dt, i64 %i.ga
   %i.gc = shl i64 %i.fo, 2                        ; 2 uses
   %i.gd = getelementptr i8, ptr %i.dt, i64 %i.gc

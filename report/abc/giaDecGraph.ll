@@ -205,10 +205,9 @@ _ZN8DecGraph10TruthTable6assignEim.exit:          ; preds = %.split.split
   %i.kd = getelementptr [8 x i8], ptr %.0.i, i64 %i.kc
   %i.ke = getelementptr [8 x i8], ptr %i.kd, i64 %.2121216
   %i.kf = load i64, ptr %i.ke, align 8, !tbaa !52
-  %9 = shl nuw i64 %.2121216, 32
   %i.kg = load ptr, ptr %i.jw, align 8, !tbaa !48
-  %10 = ashr exact i64 %9, 29
-  %i.kh = getelementptr inbounds nuw i8, ptr %i.kg, i64 %10
+  %9 = shl nuw nsw i64 %.2121216, 3
+  %i.kh = getelementptr inbounds nuw i8, ptr %i.kg, i64 %9
   store i64 %i.kf, ptr %i.kh, align 8, !tbaa !52
   %.pre257 = load i64, ptr %i.jn, align 8
   %i.ki = icmp eq i64 %.pre257, 0
@@ -221,10 +220,9 @@ bb.bl:                                            ; preds = %_ZN8DecGraph10Truth
   %i.km = getelementptr [8 x i8], ptr %.0.i, i64 %i.kl
   %i.kn = getelementptr [8 x i8], ptr %i.km, i64 %i.kj
   %i.ko = load i64, ptr %i.kn, align 8, !tbaa !52
-  %11 = shl nuw i64 %i.kj, 32
   %i.kp = load ptr, ptr %i.jw, align 8, !tbaa !48
-  %12 = ashr exact i64 %11, 29
-  %i.kq = getelementptr inbounds nuw i8, ptr %i.kp, i64 %12
+  %10 = shl nuw nsw i64 %i.kj, 3
+  %i.kq = getelementptr inbounds nuw i8, ptr %i.kp, i64 %10
   store i64 %i.ko, ptr %i.kq, align 8, !tbaa !52
   %.pre257.1 = load i64, ptr %i.jn, align 8
   br label %_ZN8DecGraph10TruthTable6assignEim.exit.1
@@ -252,10 +250,9 @@ bb.bm:                                            ; preds = %.split.split.epil.p
   %i.kw = getelementptr [8 x i8], ptr %.0.i, i64 %i.kv
   %i.kx = getelementptr [8 x i8], ptr %i.kw, i64 %.2121216.epil.init
   %i.ky = load i64, ptr %i.kx, align 8, !tbaa !52
-  %13 = shl nuw i64 %.2121216.epil.init, 32
   %i.kz = load ptr, ptr %i.jw, align 8, !tbaa !48
-  %14 = ashr exact i64 %13, 29
-  %i.la = getelementptr inbounds nuw i8, ptr %i.kz, i64 %14
+  %11 = shl nuw nsw i64 %.2121216.epil.init, 3
+  %i.la = getelementptr inbounds nuw i8, ptr %i.kz, i64 %11
   store i64 %i.ky, ptr %i.la, align 8, !tbaa !52
   br label %.split218.us
 

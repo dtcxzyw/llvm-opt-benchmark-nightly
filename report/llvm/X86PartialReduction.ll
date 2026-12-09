@@ -204,10 +204,10 @@ select.unfold.i:                                  ; preds = %bb.l, %bb.k
   br i1 %.not76.i, label %bb.m, label %_ZL17matchAddReductionRKN4llvm18ExtractElementInstERb.exit.thread
 
 bb.m:                                             ; preds = %select.unfold.i
-  %i.et = shl nuw i32 1, %.051102.i               ; 2 uses
+  %i.et = shl nuw i32 1, %.051102.i
   %i.eu = getelementptr inbounds nuw i8, ptr %.050.ph.i, i64 72
   %i.ev = load ptr, ptr %i.eu, align 8, !tbaa !54
-  %wide.trip.count.i = zext i32 %i.et to i64
+  %wide.trip.count.i = zext i32 %i.et to i64      ; 2 uses
   br label %bb.o
 
 bb.n:                                             ; preds = %bb.o
@@ -217,11 +217,11 @@ bb.n:                                             ; preds = %bb.o
 
 bb.o:                                             ; preds = %bb.n, %bb.m
   %indvars.iv.i = phi i64 [ 0, %bb.m ], [ %indvars.iv.next.i, %bb.n ] ; 3 uses
-  %indvars113.i = trunc i64 %indvars.iv.i to i32
   %53 = getelementptr inbounds nuw [4 x i8], ptr %i.ev, i64 %indvars.iv.i
   %54 = load i32, ptr %53, align 4, !tbaa !56
-  %55 = add i32 %i.et, %indvars113.i
-  %.not77.i = icmp eq i32 %54, %55
+  %55 = add nuw nsw i64 %indvars.iv.i, %wide.trip.count.i
+  %56 = zext i32 %54 to i64
+  %.not77.i = icmp eq i64 %55, %56
   br i1 %.not77.i, label %bb.n, label %_ZL17matchAddReductionRKN4llvm18ExtractElementInstERb.exit.thread
 
 bb.p:                                             ; preds = %bb.n
@@ -624,6 +624,7 @@ bb.eq:                                            ; preds = %.loopexit.i, %.lr.p
   %i.amg = zext i32 %i.amd to i64                 ; 3 uses
   %i.amh = icmp eq i32 %i.amd, 0
   %i.ami = icmp ugt i32 %i.amd, 64
+  %57 = zext i32 %i.amf to i64
   %.idx197.i = shl nuw nsw i64 %i.amg, 2          ; 2 uses
   %i.amj = add nsw i64 %.idx197.i, -4             ; 2 uses
   %i.amk = lshr exact i64 %i.amj, 2
@@ -715,16 +716,12 @@ _ZSt4iotaIPiiEvT_S1_T0_.exit.loopexit.i:          ; preds = %.lr.ph.i160.i, %mid
 _ZSt4iotaIPiiEvT_S1_T0_.exit.i56:                 ; preds = %_ZSt4iotaIPiiEvT_S1_T0_.exit.loopexit.i, %bb.er
   %i.ana = phi ptr [ %.pre236.i, %_ZSt4iotaIPiiEvT_S1_T0_.exit.loopexit.i ], [ %i.co, %bb.er ] ; 2 uses
   %i.anb = phi i64 [ %i.amz, %_ZSt4iotaIPiiEvT_S1_T0_.exit.loopexit.i ], [ 0, %bb.er ] ; 2 uses
-  %56 = trunc nuw i64 %indvars.iv229.i to i32
-  %57 = shl i32 %56, 1                            ; 2 uses
-  %58 = zext i32 %57 to i64
-  %i.anc = load ptr, ptr %30, align 8, !tbaa !54  ; 2 uses
-  %59 = getelementptr inbounds nuw [8 x i8], ptr %i.anc, i64 %58
-  %60 = load ptr, ptr %59, align 8, !tbaa !59     ; 2 uses
-  %61 = or disjoint i32 %57, 1
-  %62 = zext i32 %61 to i64
-  %63 = getelementptr inbounds nuw [8 x i8], ptr %i.anc, i64 %62
-  %i.and = load ptr, ptr %63, align 8, !tbaa !59  ; 2 uses
+  %i.anc = load ptr, ptr %30, align 8, !tbaa !54
+  %.idx286 = shl nuw nsw i64 %indvars.iv229.i, 4
+  %58 = getelementptr inbounds nuw i8, ptr %i.anc, i64 %.idx286 ; 2 uses
+  %59 = load ptr, ptr %58, align 8, !tbaa !59     ; 2 uses
+  %60 = getelementptr inbounds nuw i8, ptr %58, i64 8
+  %i.and = load ptr, ptr %60, align 8, !tbaa !59  ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %37) #17
   store i16 257, ptr %i.cr, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %21)
@@ -732,7 +729,7 @@ _ZSt4iotaIPiiEvT_S1_T0_.exit.i56:                 ; preds = %_ZSt4iotaIPiiEvT_S1
   %i.anf = load ptr, ptr %i.ane, align 8, !tbaa !18
   %i.ang = getelementptr inbounds nuw i8, ptr %i.anf, i64 112
   %i.anh = load ptr, ptr %i.ang, align 8
-  %i.ani = call noundef ptr %i.anh(ptr noundef nonnull align 8 dereferenceable(8) %i.ane, ptr noundef %60, ptr noundef %i.and, ptr %i.ana, i64 %i.anb) #17, !inline_history !132 ; 2 uses
+  %i.ani = call noundef ptr %i.anh(ptr noundef nonnull align 8 dereferenceable(8) %i.ane, ptr noundef %59, ptr noundef %i.and, ptr %i.ana, i64 %i.anb) #17, !inline_history !132 ; 2 uses
   %.not.not.i164.i = icmp eq ptr %i.ani, null
   br i1 %.not.not.i164.i, label %bb.et, label %_ZN4llvm13IRBuilderBase19CreateShuffleVectorEPNS_5ValueES2_NS_8ArrayRefIiEERKNS_5TwineE.exit169.i
 
@@ -741,7 +738,7 @@ bb.et:                                            ; preds = %_ZSt4iotaIPiiEvT_S1
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #17
   store i16 257, ptr %i.cs, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %21, i8 0, i64 16, i1 false)
-  call void @_ZN4llvm17ShuffleVectorInstC1EPNS_5ValueES2_NS_8ArrayRefIiEERKNS_5TwineENS_14InsertPositionE(ptr noundef nonnull align 8 dereferenceable(112) %i.anj, ptr noundef %60, ptr noundef %i.and, ptr %i.ana, i64 %i.anb, ptr noundef nonnull align 8 dereferenceable(34) %20, ptr noundef nonnull byval(%"class.llvm::InsertPosition") align 8 %21) #17
+  call void @_ZN4llvm17ShuffleVectorInstC1EPNS_5ValueES2_NS_8ArrayRefIiEERKNS_5TwineENS_14InsertPositionE(ptr noundef nonnull align 8 dereferenceable(112) %i.anj, ptr noundef %59, ptr noundef %i.and, ptr %i.ana, i64 %i.anb, ptr noundef nonnull align 8 dereferenceable(34) %20, ptr noundef nonnull byval(%"class.llvm::InsertPosition") align 8 %21) #17
   %i.ank = load ptr, ptr %i.bk, align 8, !tbaa !82, !nonnull !61, !align !66 ; 2 uses
   %.sroa.0.0.copyload.i.i166.i = load ptr, ptr %i.bs, align 8
   %.sroa.2.0.copyload.i.i168.i = load i64, ptr %.sroa.4.0..sroa_idx.i.i.i51, align 8
@@ -771,8 +768,7 @@ bb.eu:                                            ; preds = %_ZN4llvm13IRBuilder
 _ZN4llvm11SmallVectorIiLj64EED2Ev.exit170.i:      ; preds = %bb.eu, %_ZN4llvm13IRBuilderBase19CreateShuffleVectorEPNS_5ValueES2_NS_8ArrayRefIiEERKNS_5TwineE.exit169.i
   call void @llvm.lifetime.end.p0(ptr nonnull %36) #17
   %indvars.iv.next230.i = add nuw nsw i64 %indvars.iv229.i, 1 ; 2 uses
-  %lftr.wideiv = trunc i64 %indvars.iv.next230.i to i32
-  %exitcond = icmp eq i32 %i.amf, %lftr.wideiv
+  %exitcond = icmp eq i64 %indvars.iv.next230.i, %57
   br i1 %exitcond, label %.loopexit.i, label %bb.er, !llvm.loop !140
 
 bb.ev:                                            ; preds = %._crit_edge213.i

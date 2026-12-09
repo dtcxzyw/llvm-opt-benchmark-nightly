@@ -1,8 +1,8 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/abc/original/lpkAbcMux?download=true
 inline.NumInlined: 28
 inline.NumDeleted: 8
-loop-unroll.NumCompletelyUnrolled: 1
-loop-unroll.NumUnrolled: 1
+loop-unroll.NumCompletelyUnrolled: 3
+loop-unroll.NumUnrolled: 3
 begin_hunk_0_@Lpk_MuxSplit
 define ptr @Lpk_MuxSplit(ptr nofree noundef readnone captures(none) %0, ptr noundef %1, i32 noundef %2, i32 noundef %3) local_unnamed_addr #0 {
 bb.a:
@@ -204,19 +204,19 @@ Kit_WordFindFirstBit.exit:                        ; preds = %bb.af, %bb.a, %bb.b
   %i.bj = icmp samesign ult i32 %i.bi, 6
   %i.bk = add nsw i32 %i.bi, -5
   %i.bl = shl nuw nsw i32 1, %i.bk
-  %i.bm = select i1 %i.bj, i32 1, i32 %i.bl       ; 4 uses
+  %i.bm = select i1 %i.bj, i32 1, i32 %i.bl       ; 10 uses
   %i.bn = icmp slt i32 %.06.i, 5
   br i1 %i.bn, label %.preheader.i, label %.preheader19.i
 
 .preheader19.i:                                   ; preds = %Kit_WordFindFirstBit.exit
-  %i.bo = add nsw i32 %.06.i, -5
-  %i.bp = shl nuw nsw i32 1, %i.bo                ; 2 uses
-  %wide.trip.count.i = zext nneg i32 %i.bm to i64 ; 2 uses
+  %i.bo = add nsw i32 %.06.i, -5                  ; 5 uses
+  %i.bp = shl nuw nsw i32 1, %i.bo                ; 3 uses
   %min.iters.check = icmp samesign ult i32 %i.bm, 8
-  br i1 %min.iters.check, label %scalar.ph.a, label %vector.ph
+  br i1 %min.iters.check, label %scalar.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %.preheader19.i
-  %n.vec = and i64 %wide.trip.count.i, 2147483640
+  %4 = and i32 %i.bm, 2147483640
+  %n.vec = zext nneg i32 %4 to i64
   %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %i.bp, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   br label %vector.body
@@ -243,13 +243,13 @@ vector.body:                                      ; preds = %vector.body, %vecto
 .preheader.i:                                     ; preds = %Kit_WordFindFirstBit.exit
   %i.bz = sext i32 %.06.i to i64
   %i.ca = getelementptr inbounds [4 x i8], ptr @__const.Kit_TruthIthVar.Masks, i64 %i.bz
-  %i.cb = load i32, ptr %i.ca, align 4, !tbaa !12 ; 2 uses
-  %wide.trip.count28.i = zext nneg i32 %i.bm to i64 ; 2 uses
+  %i.cb = load i32, ptr %i.ca, align 4, !tbaa !12 ; 8 uses
   %min.iters.check87 = icmp samesign ult i32 %i.bm, 8
-  br i1 %min.iters.check87, label %scalar.ph86.a, label %vector.ph88
+  br i1 %min.iters.check87, label %scalar.ph86, label %vector.ph88
 
 vector.ph88:                                      ; preds = %.preheader.i
-  %n.vec89 = and i64 %wide.trip.count28.i, 2147483640
+  %5 = and i32 %i.bm, 2147483640
+  %n.vec89 = zext nneg i32 %5 to i64
   %broadcast.splatinsert90 = insertelement <4 x i32> poison, i32 %i.cb, i64 0
   %broadcast.splat91 = shufflevector <4 x i32> %broadcast.splatinsert90, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   br label %vector.body92
@@ -264,27 +264,77 @@ vector.body92:                                    ; preds = %vector.body92, %vec
   %i.ce = icmp eq i64 %index.next94, %n.vec89
   br i1 %i.ce, label %Kit_TruthIthVar.exit, label %vector.body92, !llvm.loop !24
 
-scalar.ph86.a:                                    ; preds = %.preheader.i, %scalar.ph86.a
-  %indvars.iv25.i = phi i64 [ %indvars.iv.next26.i, %scalar.ph86.a ], [ 0, %.preheader.i ] ; 2 uses
-  %4 = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %indvars.iv25.i
-  store i32 %i.cb, ptr %4, align 4, !tbaa !12
-  %indvars.iv.next26.i = add nuw nsw i64 %indvars.iv25.i, 1 ; 2 uses
-  %exitcond29.not.i.a = icmp eq i64 %indvars.iv.next26.i, %wide.trip.count28.i
-  br i1 %exitcond29.not.i.a, label %Kit_TruthIthVar.exit, label %scalar.ph86.a, !llvm.loop !25
+scalar.ph86:                                      ; preds = %.preheader.i
+  store i32 %i.cb, ptr %i.a, align 4, !tbaa !12
+  %exitcond29.not.i = icmp eq i32 %i.bm, 1
+  br i1 %exitcond29.not.i, label %Kit_TruthIthVar.exit, label %scalar.ph86.1
 
-scalar.ph.a:                                      ; preds = %.preheader19.i, %scalar.ph.a
-  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %scalar.ph.a ], [ 0, %.preheader19.i ] ; 3 uses
-  %5 = trunc nuw nsw i64 %indvars.iv.i to i32
-  %i.cf = and i32 %i.bp, %5
+scalar.ph86.1:                                    ; preds = %scalar.ph86
+  %6 = getelementptr inbounds nuw i8, ptr %1, i64 232
+  store i32 %i.cb, ptr %6, align 8, !tbaa !12
+  %exitcond29.not.i.1 = icmp eq i32 %i.bm, 2
+  br i1 %exitcond29.not.i.1, label %Kit_TruthIthVar.exit, label %scalar.ph86.2
+
+scalar.ph86.2:                                    ; preds = %scalar.ph86.1
+  %7 = getelementptr inbounds nuw i8, ptr %1, i64 236
+  store i32 %i.cb, ptr %7, align 4, !tbaa !12
+  %8 = getelementptr inbounds nuw i8, ptr %1, i64 240
+  store i32 %i.cb, ptr %8, align 8, !tbaa !12
+  %exitcond29.not.i.3 = icmp eq i32 %i.bm, 4
+  br i1 %exitcond29.not.i.3, label %Kit_TruthIthVar.exit, label %scalar.ph86.4
+
+scalar.ph86.4:                                    ; preds = %scalar.ph86.2
+  %9 = getelementptr inbounds nuw i8, ptr %1, i64 244
+  store i32 %i.cb, ptr %9, align 4, !tbaa !12
+  %10 = getelementptr inbounds nuw i8, ptr %1, i64 248
+  store i32 %i.cb, ptr %10, align 8, !tbaa !12
+  %11 = getelementptr inbounds nuw i8, ptr %1, i64 252
+  store i32 %i.cb, ptr %11, align 4, !tbaa !12
+  br label %Kit_TruthIthVar.exit
+
+scalar.ph:                                        ; preds = %.preheader19.i
+  store i32 0, ptr %i.a, align 4, !tbaa !12
+  %exitcond.not.i = icmp eq i32 %i.bm, 1
+  br i1 %exitcond.not.i, label %Kit_TruthIthVar.exit, label %scalar.ph.1
+
+scalar.ph.1:                                      ; preds = %scalar.ph
+  %.not.i79.1 = icmp eq i32 %i.bo, 0
+  %spec.select.i80.1 = sext i1 %.not.i79.1 to i32
+  %12 = getelementptr inbounds nuw i8, ptr %1, i64 232
+  store i32 %spec.select.i80.1, ptr %12, align 8, !tbaa !12
+  %exitcond.not.i.1 = icmp eq i32 %i.bm, 2
+  br i1 %exitcond.not.i.1, label %Kit_TruthIthVar.exit, label %scalar.ph86.a
+
+scalar.ph86.a:                                    ; preds = %scalar.ph.1
+  %13 = icmp eq i32 %i.bo, 1
+  %sext = sext i1 %13 to i32
+  %14 = getelementptr inbounds nuw i8, ptr %1, i64 236
+  store i32 %sext, ptr %14, align 4, !tbaa !12
+  %.not.i79.3 = icmp ult i32 %i.bo, 2
+  %spec.select.i80.3 = sext i1 %.not.i79.3 to i32
+  %15 = getelementptr inbounds nuw i8, ptr %1, i64 240
+  store i32 %spec.select.i80.3, ptr %15, align 8, !tbaa !12
+  %exitcond29.not.i.a = icmp eq i32 %i.bm, 4
+  br i1 %exitcond29.not.i.a, label %Kit_TruthIthVar.exit, label %scalar.ph.a
+
+scalar.ph.a:                                      ; preds = %scalar.ph86.a
+  %16 = icmp eq i32 %i.bo, 2
+  %sext101 = sext i1 %16 to i32
+  %17 = getelementptr inbounds nuw i8, ptr %1, i64 244
+  store i32 %sext101, ptr %17, align 4, !tbaa !12
+  %i.cf = and i32 %i.bp, 5
   %.not.i79 = icmp ne i32 %i.cf, 0
   %spec.select.i80 = sext i1 %.not.i79 to i32
-  %6 = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %indvars.iv.i
-  store i32 %spec.select.i80, ptr %6, align 4, !tbaa !12
-  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
-  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i
-  br i1 %exitcond.not.i, label %Kit_TruthIthVar.exit, label %scalar.ph.a, !llvm.loop !26
+  %18 = getelementptr inbounds nuw i8, ptr %1, i64 248
+  store i32 %spec.select.i80, ptr %18, align 8, !tbaa !12
+  %19 = and i32 %i.bp, 6
+  %.not.i79.6 = icmp ne i32 %19, 0
+  %spec.select.i80.6 = sext i1 %.not.i79.6 to i32
+  %20 = getelementptr inbounds nuw i8, ptr %1, i64 252
+  store i32 %spec.select.i80.6, ptr %20, align 4, !tbaa !12
+  br label %Kit_TruthIthVar.exit
 
-Kit_TruthIthVar.exit:                             ; preds = %vector.body, %scalar.ph.a, %vector.body92, %scalar.ph86.a
+Kit_TruthIthVar.exit:                             ; preds = %vector.body, %scalar.ph, %scalar.ph.1, %scalar.ph86.a, %scalar.ph.a, %vector.body92, %scalar.ph86, %scalar.ph86.1, %scalar.ph86.2, %scalar.ph86.4
   br i1 %.not, label %bb.ah, label %bb.ag
 
 bb.ag:                                            ; preds = %Kit_TruthIthVar.exit
@@ -303,7 +353,7 @@ bb.ai:                                            ; preds = %bb.ah, %bb.ag
   %i.ck = getelementptr inbounds nuw i8, ptr %1, i64 212
   %i.cl = sext i32 %.06.i to i64                  ; 2 uses
   %i.cm = getelementptr inbounds i8, ptr %i.ck, i64 %i.cl
-  store i8 %i.cj, ptr %i.cm, align 1, !tbaa !29
+  store i8 %i.cj, ptr %i.cm, align 1, !tbaa !27
   %i.cn = getelementptr inbounds nuw i8, ptr %1, i64 144 ; 2 uses
   %i.co = load i32, ptr %i.cn, align 8, !tbaa !13
   %i.cp = add i32 %i.co, -1
@@ -474,11 +524,9 @@ attributes #4 = { nounwind }
 !20 = !{!16, !5, i64 20}
 !21 = !{!16, !5, i64 36}
 !22 = !{!16, !5, i64 24}
-!23 = distinct !{!23, !14, !27, !28}
-!24 = distinct !{!24, !14, !27, !28}
-!25 = distinct !{!25, !14, !28, !27}
-!26 = distinct !{!26, !14, !28, !27}
-!27 = !{!"llvm.loop.isvectorized", i32 1}
-!28 = !{!"llvm.loop.unroll.runtime.disable"}
-!29 = !{!4, !4, i64 0}
+!23 = distinct !{!23, !14, !25, !26}
+!24 = distinct !{!24, !14, !25, !26}
+!25 = !{!"llvm.loop.isvectorized", i32 1}
+!26 = !{!"llvm.loop.unroll.runtime.disable"}
+!27 = !{!4, !4, i64 0}
 end_hunk_0

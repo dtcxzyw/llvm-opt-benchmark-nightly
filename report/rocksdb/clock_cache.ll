@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %.epil.preheader
 bb.h:                                             ; preds = %bb.n, %.new
   %.03945 = phi i64 [ 0, %.new ], [ %i.cv, %bb.n ] ; 5 uses
   %niter = phi i64 [ 0, %.new ], [ %niter.next.1, %bb.n ]
-  %i.ca = add i64 %.03945, %i.bl                  ; 3 uses
+  %i.ca = add nuw i64 %.03945, %i.bl              ; 3 uses
   %i.cb = icmp ult i64 %i.ca, %i.bq
   %i.cc = load ptr, ptr %i.k, align 32, !tbaa !140
   %i.cd = getelementptr inbounds nuw [64 x i8], ptr %i.cc, i64 %.03945
@@ -231,7 +231,7 @@ bb.j:                                             ; preds = %bb.h
 
 bb.k:                                             ; preds = %bb.i, %bb.j
   %i.ck = or disjoint i64 %.03945, 1              ; 3 uses
-  %i.cl = add i64 %i.ck, %i.bl                    ; 3 uses
+  %i.cl = add nuw i64 %i.ck, %i.bl                ; 3 uses
   %i.cm = icmp ult i64 %i.cl, %i.bq
   %i.cn = load ptr, ptr %i.k, align 32, !tbaa !140
   %i.co = getelementptr inbounds nuw [64 x i8], ptr %i.cn, i64 %i.ck
@@ -257,7 +257,7 @@ bb.m:                                             ; preds = %bb.k
 
 bb.n:                                             ; preds = %bb.m, %bb.l
   %i.cv = add nuw i64 %.03945, 2
-  %niter.next.1 = add i64 %niter, 2               ; 2 uses
+  %niter.next.1 = add nuw i64 %niter, 2           ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
   br i1 %niter.ncmp.1, label %.unr-lcssa, label %bb.h, !llvm.loop !313
 }
@@ -313,20 +313,15 @@ bb.b:                                             ; preds = %.lr.ph, %bb.c
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 48
   %i.o = load atomic i64, ptr %i.n monotonic, align 8
   %.not = icmp eq i64 %i.o, 0
-  br i1 %.not, label %.critedge.loopexit, label %bb.c
+  br i1 %.not, label %.critedge, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.p = add i64 %.0912, 1                        ; 2 uses
+  %i.p = add nuw i64 %.0912, 1                    ; 2 uses
   %exitcond.not = icmp eq i64 %i.p, %i.j
-  br i1 %exitcond.not, label %.critedge.loopexit, label %bb.b, !llvm.loop !316
+  br i1 %exitcond.not, label %.critedge, label %bb.b, !llvm.loop !316
 
-.critedge.loopexit:                               ; preds = %bb.c, %bb.b
-  %.09.lcssa.ph = phi i64 [ %.0912, %bb.b ], [ %i.j, %bb.c ]
-  %1 = tail call i64 @llvm.umax.i64(i64 %.09.lcssa.ph, i64 1)
-  br label %.critedge
-
-.critedge:                                        ; preds = %.critedge.loopexit, %bb.a
-  %.09.lcssa = phi i64 [ %i.f, %bb.a ], [ %1, %.critedge.loopexit ]
+.critedge:                                        ; preds = %bb.b, %bb.c, %bb.a
+  %.09.lcssa = phi i64 [ %i.f, %bb.a ], [ %i.j, %bb.c ], [ %.0912, %bb.b ]
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 136
   br label %bb.e
 

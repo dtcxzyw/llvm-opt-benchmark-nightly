@@ -205,18 +205,12 @@ vector.ph438:                                     ; preds = %vector.main.loop.it
 
 vector.body440:                                   ; preds = %vector.ph438, %vector.body440
   %index441 = phi i64 [ 0, %vector.ph438 ], [ %index.next446, %vector.body440 ] ; 3 uses
-  %20 = getelementptr inbounds nuw i8, ptr %i.gn, i64 %index441 ; 2 uses
-  %i.gs = getelementptr inbounds nuw i8, ptr %20, i64 8
-  %wide.load442 = load <8 x i8>, ptr %20, align 16, !tbaa !86, !alias.scope !516
-  %wide.load443 = load <8 x i8>, ptr %i.gs, align 8, !tbaa !86, !alias.scope !516
-  %21 = getelementptr inbounds nuw i8, ptr %i.c, i64 %index441 ; 3 uses
-  %i.gt = getelementptr inbounds nuw i8, ptr %21, i64 8 ; 2 uses
-  %wide.load444 = load <8 x i8>, ptr %21, align 16, !tbaa !86, !alias.scope !517, !noalias !516
-  %wide.load445 = load <8 x i8>, ptr %i.gt, align 8, !tbaa !86, !alias.scope !517, !noalias !516
-  %22 = add <8 x i8> %wide.load444, %wide.load442
-  %23 = add <8 x i8> %wide.load445, %wide.load443
-  store <8 x i8> %22, ptr %21, align 16, !tbaa !86, !alias.scope !517, !noalias !516
-  store <8 x i8> %23, ptr %i.gt, align 8, !tbaa !86, !alias.scope !517, !noalias !516
+  %i.gs = getelementptr inbounds nuw i8, ptr %i.gn, i64 %index441
+  %wide.load440 = load <16 x i8>, ptr %i.gs, align 16, !tbaa !86, !alias.scope !516
+  %i.gt = getelementptr inbounds nuw i8, ptr %i.c, i64 %index441 ; 2 uses
+  %wide.load441 = load <16 x i8>, ptr %i.gt, align 16, !tbaa !86, !alias.scope !517, !noalias !516
+  %20 = add <16 x i8> %wide.load441, %wide.load440
+  store <16 x i8> %20, ptr %i.gt, align 16, !tbaa !86, !alias.scope !517, !noalias !516
   %index.next446 = add nuw i64 %index441, 16      ; 2 uses
   %i.gu = icmp eq i64 %index.next446, %n.vec439
   br i1 %i.gu, label %middle.block447, label %vector.body440, !llvm.loop !461
@@ -396,18 +390,12 @@ vector.ph405:                                     ; preds = %vector.main.loop.it
 
 vector.body407:                                   ; preds = %vector.ph405, %vector.body407
   %index408 = phi i64 [ 0, %vector.ph405 ], [ %index.next413, %vector.body407 ] ; 3 uses
-  %24 = getelementptr inbounds nuw i8, ptr %i.im, i64 %index408 ; 2 uses
-  %i.iv = getelementptr inbounds nuw i8, ptr %24, i64 8
-  %wide.load409 = load <8 x i8>, ptr %24, align 16, !tbaa !86, !alias.scope !518
-  %wide.load410 = load <8 x i8>, ptr %i.iv, align 8, !tbaa !86, !alias.scope !518
-  %25 = getelementptr inbounds nuw i8, ptr %i.io, i64 %index408 ; 3 uses
-  %i.iw = getelementptr inbounds nuw i8, ptr %25, i64 8 ; 2 uses
-  %wide.load411 = load <8 x i8>, ptr %25, align 16, !tbaa !86, !alias.scope !519, !noalias !518
-  %wide.load412 = load <8 x i8>, ptr %i.iw, align 8, !tbaa !86, !alias.scope !519, !noalias !518
-  %26 = add <8 x i8> %wide.load411, %wide.load409
-  %27 = add <8 x i8> %wide.load412, %wide.load410
-  store <8 x i8> %26, ptr %25, align 16, !tbaa !86, !alias.scope !519, !noalias !518
-  store <8 x i8> %27, ptr %i.iw, align 8, !tbaa !86, !alias.scope !519, !noalias !518
+  %i.iv = getelementptr inbounds nuw i8, ptr %i.im, i64 %index408
+  %wide.load409 = load <16 x i8>, ptr %i.iv, align 16, !tbaa !86, !alias.scope !518
+  %i.iw = getelementptr inbounds nuw i8, ptr %i.io, i64 %index408 ; 2 uses
+  %wide.load410 = load <16 x i8>, ptr %i.iw, align 16, !tbaa !86, !alias.scope !519, !noalias !518
+  %21 = add <16 x i8> %wide.load410, %wide.load409
+  store <16 x i8> %21, ptr %i.iw, align 16, !tbaa !86, !alias.scope !519, !noalias !518
   %index.next413 = add nuw i64 %index408, 16      ; 2 uses
   %i.ix = icmp eq i64 %index.next413, %n.vec406
   br i1 %i.ix, label %middle.block414, label %vector.body407, !llvm.loop !470
@@ -810,7 +798,7 @@ bb.a:
   %i.z = add nsw i32 %i.y, %2
   %i.aa = shl i32 %i.z, %i.x                      ; 8 uses
   %i.ab = sub nsw i32 4, %1                       ; 14 uses
-  %i.ac = shl nuw i32 1, %i.ab                    ; 14 uses
+  %i.ac = shl nuw i32 1, %i.ab                    ; 13 uses
   %i.ad = add nsw i32 %2, 1
   %i.ae = shl i32 %i.ad, %i.x
   %i.af = add nsw i32 %3, 1
@@ -1213,10 +1201,9 @@ pred_mv.exit:                                     ; preds = %bb.bo, %bb.bp
 .preheader.lr.ph.i525:                            ; preds = %pred_mv.exit
   %i.za = sub nsw i32 %i.co, %i.ac
   %i.zb = sext i32 %i.za to i64                   ; 2 uses
-  %i.zc = zext nneg i32 %i.ac to i64              ; 2 uses
+  %i.zc = zext i32 %i.ac to i64                   ; 3 uses
   %min.iters.check = icmp ult i32 %i.ab, 3
-  %6 = and i32 %i.ac, -8
-  %n.vec = zext i32 %6 to i64
+  %n.vec = and i64 %i.zc, 4294967288
   br label %.preheader.us.i
 
 .preheader.us.i:                                  ; preds = %._crit_edge.us.i, %.preheader.lr.ph.i525
@@ -1310,7 +1297,7 @@ scalar.ph:                                        ; preds = %.preheader.us.i, %s
   %i.aao = load i32, ptr %i.aan, align 4, !tbaa !87
   %i.aap = add i32 %i.aao, %i.aaj                 ; 2 uses
   %i.aaq = getelementptr inbounds nuw i8, ptr %.11618.us.i, i64 4
-  %niter823.next.3 = add i32 %niter823, 4         ; 2 uses
+  %niter823.next.3 = add nuw i32 %niter823, 4     ; 2 uses
   %niter823.ncmp.3 = icmp eq i32 %niter823.next.3, %unroll_iter822
   br i1 %niter823.ncmp.3, label %._crit_edge.us.i530, label %.preheader.us.i528.new, !llvm.loop !546
 
