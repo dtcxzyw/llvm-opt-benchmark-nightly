@@ -205,18 +205,18 @@ bb.a:
   %i.e = sext i32 %3 to i64
   %i.f = add i32 %1, 1
   %i.g = sub i32 %i.f, %4                         ; 12 uses
-  %wide.trip.count = zext i32 %i.g to i64
+  %wide.trip.count = zext i32 %i.g to i64         ; 6 uses
   %wide.trip.count172 = zext i32 %i.g to i64
-  %wide.trip.count182 = zext i32 %i.g to i64      ; 6 uses
-  %i.h = add nsw i64 %wide.trip.count182, -1      ; 2 uses
-  %xtraiter = and i64 %wide.trip.count182, 1
+  %wide.trip.count182 = zext i32 %i.g to i64
+  %i.h = add nsw i64 %wide.trip.count, -1         ; 2 uses
+  %xtraiter = and i64 %wide.trip.count, 1
   %i.i = icmp eq i64 %i.h, 0
-  %unroll_iter = and i64 %wide.trip.count182, 4294967294
+  %unroll_iter = and i64 %wide.trip.count, 4294967294
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   %lcmp.mod215 = trunc i32 %i.g to i1
-  %xtraiter216 = and i64 %wide.trip.count182, 1
+  %xtraiter216 = and i64 %wide.trip.count, 1
   %i.j = icmp eq i64 %i.h, 0
-  %unroll_iter220 = and i64 %wide.trip.count182, 4294967294
+  %unroll_iter220 = and i64 %wide.trip.count, 4294967294
   %lcmp.mod217.not = icmp eq i64 %xtraiter216, 0
   %lcmp.mod219 = trunc i32 %i.g to i1
   br label %bb.b

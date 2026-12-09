@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %_ZN4absl12lts_20250
 
 bb.i:                                             ; preds = %bb.i, %.lr.ph.i.i6.i
   %.016.i.i.i = phi i64 [ 5, %.lr.ph.i.i6.i ], [ %.0.i.i.i, %bb.i ] ; 3 uses
-  %i.do = sub i64 %.016.i.i.i, %i.dj
+  %i.do = sub nsw i64 %.016.i.i.i, %i.dj
   %i.dp = getelementptr inbounds nuw [8 x i8], ptr %i.dn, i64 %i.do
   %i.dq = load ptr, ptr %i.dp, align 8, !tbaa !69
   %i.dr = getelementptr inbounds nuw [8 x i8], ptr %i.dn, i64 %.016.i.i.i
@@ -427,7 +427,7 @@ bb.h:                                             ; preds = %_ZN4absl12lts_20250
 
 bb.i:                                             ; preds = %bb.i, %.lr.ph.i.i6.i
   %.016.i.i.i = phi i64 [ 5, %.lr.ph.i.i6.i ], [ %.0.i.i.i, %bb.i ] ; 3 uses
-  %i.cc = sub i64 %.016.i.i.i, %i.ca
+  %i.cc = sub nsw i64 %.016.i.i.i, %i.ca
   %i.cd = getelementptr inbounds nuw [8 x i8], ptr %i.cb, i64 %i.cc
   %i.ce = load ptr, ptr %i.cd, align 8, !tbaa !69
   %i.cf = getelementptr inbounds nuw [8 x i8], ptr %i.cb, i64 %.016.i.i.i
@@ -830,7 +830,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.c, %.lr.ph.i
   %.016.i = phi i64 [ 5, %.lr.ph.i ], [ %.0.i, %bb.c ] ; 3 uses
-  %i.k = sub i64 %.016.i, %i.d
+  %i.k = sub nsw i64 %.016.i, %i.d
   %i.l = getelementptr inbounds nuw [8 x i8], ptr %i.j, i64 %i.k
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !69
   %i.n = getelementptr inbounds nuw [8 x i8], ptr %i.j, i64 %.016.i
@@ -1233,7 +1233,7 @@ bb.g:                                             ; preds = %_ZN4absl12lts_20250
 
 bb.h:                                             ; preds = %bb.h, %.lr.ph.i.i47
   %.016.i.i = phi i64 [ 5, %.lr.ph.i.i47 ], [ %.0.i.i, %bb.h ] ; 3 uses
-  %i.cn = sub i64 %.016.i.i, %i.ci
+  %i.cn = sub nsw i64 %.016.i.i, %i.ci
   %i.co = getelementptr inbounds nuw [8 x i8], ptr %i.cm, i64 %i.cn
   %i.cp = load ptr, ptr %i.co, align 8, !tbaa !69
   %i.cq = getelementptr inbounds nuw [8 x i8], ptr %i.cm, i64 %.016.i.i
