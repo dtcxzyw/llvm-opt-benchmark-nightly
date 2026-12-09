@@ -204,36 +204,36 @@ bb.at:                                            ; preds = %bb.as
   %.0140.lcssa = phi i64 [ 0, %bb.at ], [ %spec.select, %.lr.ph.6 ], [ 1, %.lr.ph.1 ], [ 2, %.lr.ph.2 ], [ 3, %.lr.ph.3 ], [ 4, %.lr.ph.4 ], [ 5, %.lr.ph.5 ] ; 2 uses
   %i.ey = fmul float %i.ev, 5.000000e-01          ; 5 uses
   %i.ez = fmul float %i.ey, 5.000000e-01          ; 5 uses
-  %i.fa = fmul float %i.ez, 5.000000e-01          ; 4 uses
-  %i.fb = fmul float %i.fa, 5.000000e-01          ; 4 uses
-  %i.fc = fmul float %i.fb, 5.000000e-01          ; 4 uses
-  %i.fd = fmul float %i.fc, 5.000000e-01          ; 3 uses
-  %38 = insertelement <2 x float> poison, float %i.ey, i64 0
-  %39 = insertelement <2 x float> %38, float %i.ez, i64 1 ; 3 uses
-  %40 = fmul <2 x float> %39, splat (float f0x43DBB17B)
-  %41 = fmul <2 x float> %39, splat (float f0xBEAA6E0C)
-  %42 = call <2 x float> @llvm.exp.v2f32(<2 x float> %41)
-  %43 = fmul <2 x float> %40, %42
-  %44 = fmul <2 x float> %39, splat (float f0x3EAA6E0C)
-  %45 = call <2 x float> @llvm.exp.v2f32(<2 x float> %44)
-  %46 = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %45, <2 x float> splat (float 6.000000e-02), <2 x float> splat (float 1.000000e+00))
-  %47 = call <2 x float> @llvm.sqrt.v2f32(<2 x float> %46)
-  %48 = fmul <2 x float> %43, %47
-  %49 = fdiv <2 x float> splat (float f0x440349D5), %48 ; 2 uses
-  %50 = insertelement <4 x float> poison, float %i.fa, i64 0
-  %51 = insertelement <4 x float> %50, float %i.fb, i64 1
-  %52 = insertelement <4 x float> %51, float %i.fc, i64 2
-  %53 = insertelement <4 x float> %52, float %i.fd, i64 3 ; 4 uses
-  %54 = fmul <4 x float> %53, splat (float f0x43DBB17B)
-  %55 = fmul <4 x float> %53, splat (float f0xBEAA6E0C)
-  %56 = call <4 x float> @llvm.exp.v4f32(<4 x float> %55)
-  %57 = fmul <4 x float> %54, %56
-  %58 = fmul <4 x float> %53, splat (float f0x3EAA6E0C)
-  %59 = call <4 x float> @llvm.exp.v4f32(<4 x float> %58)
-  %60 = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %59, <4 x float> splat (float 6.000000e-02), <4 x float> splat (float 1.000000e+00))
-  %61 = call <4 x float> @llvm.sqrt.v4f32(<4 x float> %60)
-  %62 = fmul <4 x float> %57, %61
-  %63 = fdiv <4 x float> splat (float f0x440349D5), %62
+  %i.fa = fmul float %i.ez, 5.000000e-01          ; 5 uses
+  %i.fb = fmul float %i.fa, 5.000000e-01          ; 5 uses
+  %i.fc = fmul float %i.fb, 5.000000e-01          ; 5 uses
+  %i.fd = fmul float %i.fc, 5.000000e-01          ; 4 uses
+  %38 = insertelement <4 x float> poison, float %i.ey, i64 0
+  %39 = insertelement <4 x float> %38, float %i.ez, i64 1
+  %40 = insertelement <4 x float> %39, float %i.fa, i64 2
+  %41 = insertelement <4 x float> %40, float %i.fb, i64 3 ; 3 uses
+  %42 = fmul <4 x float> %41, splat (float f0x43DBB17B)
+  %43 = fmul <4 x float> %41, splat (float f0xBEAA6E0C)
+  %44 = call <4 x float> @llvm.exp.v4f32(<4 x float> %43)
+  %45 = fmul <4 x float> %42, %44
+  %46 = fmul <4 x float> %41, splat (float f0x3EAA6E0C)
+  %47 = call <4 x float> @llvm.exp.v4f32(<4 x float> %46)
+  %48 = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %47, <4 x float> splat (float 6.000000e-02), <4 x float> splat (float 1.000000e+00))
+  %49 = call <4 x float> @llvm.sqrt.v4f32(<4 x float> %48)
+  %50 = fmul <4 x float> %45, %49
+  %51 = fdiv <4 x float> splat (float f0x440349D5), %50 ; 3 uses
+  %52 = insertelement <2 x float> poison, float %i.fc, i64 0
+  %53 = insertelement <2 x float> %52, float %i.fd, i64 1 ; 3 uses
+  %54 = fmul <2 x float> %53, splat (float f0x43DBB17B)
+  %55 = fmul <2 x float> %53, splat (float f0xBEAA6E0C)
+  %56 = call <2 x float> @llvm.exp.v2f32(<2 x float> %55)
+  %57 = fmul <2 x float> %54, %56
+  %58 = fmul <2 x float> %53, splat (float f0x3EAA6E0C)
+  %59 = call <2 x float> @llvm.exp.v2f32(<2 x float> %58)
+  %60 = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %59, <2 x float> splat (float 6.000000e-02), <2 x float> splat (float 1.000000e+00))
+  %61 = call <2 x float> @llvm.sqrt.v2f32(<2 x float> %60)
+  %62 = fmul <2 x float> %57, %61
+  %63 = fdiv <2 x float> splat (float f0x440349D5), %62
   %i.fe = icmp sgt i32 %i.aw, 0
   br i1 %i.fe, label %.preheader281.lr.ph, label %._crit_edge297.split
 
@@ -333,8 +333,14 @@ bb.bf:                                            ; preds = %bb.as
 .preheader281.preheader:                          ; preds = %.preheader281.lr.ph
   %i.ga = getelementptr inbounds nuw i8, ptr %i.d, i64 4
   %i.gb = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %i.gc = extractelement <2 x float> %49, i64 0
-  %i.gd = extractelement <2 x float> %49, i64 1
+  %i.gc = extractelement <4 x float> %51, i64 0
+  %i.gd = extractelement <4 x float> %51, i64 1
+  %64 = shufflevector <2 x float> %63, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %65 = shufflevector <4 x float> %51, <4 x float> %64, <4 x i32> <i32 2, i32 3, i32 4, i32 5>
+  %66 = insertelement <4 x float> poison, float %i.fa, i64 0
+  %67 = insertelement <4 x float> %66, float %i.fb, i64 1
+  %68 = insertelement <4 x float> %67, float %i.fc, i64 2
+  %69 = insertelement <4 x float> %68, float %i.fd, i64 3
   br label %.preheader281
 
 .preheader281:                                    ; preds = %.preheader281.preheader, %._crit_edge295
@@ -633,7 +639,7 @@ _ZNK11OpenImageIO4v3_112_GLOBAL__N_115GaussianPyramid5valueEiii.exit205: ; preds
   %i.mc = load <4 x float>, ptr %i.gb, align 8, !tbaa !18 ; 2 uses
   %i.md = insertelement <4 x float> poison, float %i.jn, i64 0
   %i.me = shufflevector <4 x float> %i.md, <4 x float> poison, <4 x i32> zeroinitializer
-  %i.mf = fmul <4 x float> %i.me, %53
+  %i.mf = fmul <4 x float> %i.me, %69
   %i.mg = call float @llvm.exp.f32(float %i.ln)
   %i.mh = insertelement <4 x float> poison, float %i.lz, i64 0
   %i.mi = insertelement <4 x float> %i.mh, float %i.ma, i64 1
@@ -654,7 +660,7 @@ _ZNK11OpenImageIO4v3_112_GLOBAL__N_115GaussianPyramid5valueEiii.exit205: ; preds
   %i.mx = call <4 x float> @llvm.pow.v4f32(<4 x float> %i.mw, <4 x float> splat (float 4.000000e+00))
   %i.my = fadd <4 x float> %i.mx, splat (float 1.000000e+00)
   %i.mz = call <4 x float> @llvm.pow.v4f32(<4 x float> %i.my, <4 x float> splat (float 2.500000e-01))
-  %i.na = fmul <4 x float> %i.mc, %63
+  %i.na = fmul <4 x float> %i.mc, %65
   %i.nb = fmul <4 x float> %i.na, %i.mz
   %i.nc = insertelement <4 x float> poison, float %spec.store.select1, i64 0
   %i.nd = shufflevector <4 x float> %i.nc, <4 x float> poison, <4 x i32> zeroinitializer
@@ -1057,16 +1063,16 @@ declare <4 x float> @llvm.fmuladd.v4f32(<4 x float>, <4 x float>, <4 x float>) #
 declare <4 x float> @llvm.sqrt.v4f32(<4 x float>) #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <4 x float> @llvm.pow.v4f32(<4 x float>, <4 x float>) #6
+declare <2 x float> @llvm.exp.v2f32(<2 x float>) #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x float> @llvm.fmuladd.v2f32(<2 x float>, <2 x float>, <2 x float>) #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x float> @llvm.exp.v2f32(<2 x float>) #6
+declare <2 x float> @llvm.sqrt.v2f32(<2 x float>) #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x float> @llvm.sqrt.v2f32(<2 x float>) #6
+declare <4 x float> @llvm.pow.v4f32(<4 x float>, <4 x float>) #6
 
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

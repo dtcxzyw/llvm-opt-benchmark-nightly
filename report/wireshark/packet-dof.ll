@@ -205,7 +205,7 @@ bb.a:
   br i1 %.not102, label %.thread, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %bb.a
-  %wide.trip.count = zext nneg i32 %1 to i64      ; 3 uses
+  %wide.trip.count = zext nneg i32 %1 to i64      ; 5 uses
   %min.iters.check = icmp samesign ult i32 %1, 4
   br i1 %min.iters.check, label %.lr.ph.preheader132, label %vector.ph
 
@@ -359,13 +359,12 @@ bb.k:                                             ; preds = %._crit_edge
 
 .lr.ph95.preheader:                               ; preds = %bb.k
   store i8 123, ptr %2, align 1
-  %wide.trip.count113 = zext nneg i32 %1 to i64   ; 2 uses
-  %xtraiter = and i64 %wide.trip.count113, 1
+  %xtraiter = and i64 %wide.trip.count, 1
   %i.am = icmp eq i32 %1, 1
   br i1 %i.am, label %.lr.ph95.epil.preheader, label %.lr.ph95.preheader.new
 
 .lr.ph95.preheader.new:                           ; preds = %.lr.ph95.preheader
-  %unroll_iter = and i64 %wide.trip.count113, 254
+  %unroll_iter = and i64 %wide.trip.count, 254
   br label %.lr.ph95
 
 .lr.ph95:                                         ; preds = %.lr.ph95, %.lr.ph95.preheader.new

@@ -205,7 +205,7 @@ _ZL13crxFillBufferP12CrxBitstream.exit:           ; preds = %bb.k, %bb.h, %_ZN13
 define noundef range(i32 -1, 1) i32 @_Z19crxSetupSubbandDataP8CrxImageP12CrxPlaneCompPK7CrxTilem(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef captures(none) %1, ptr nofree noundef readonly captures(none) %2, i64 noundef %3) local_unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 9
-  %i.b = load i8, ptr %i.a, align 1, !tbaa !114   ; 9 uses
+  %i.b = load i8, ptr %i.a, align 1, !tbaa !114   ; 10 uses
   %i.c = zext i8 %i.b to i32                      ; 3 uses
   %i.d = mul nuw nsw i32 %i.c, 3
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 8
@@ -302,25 +302,26 @@ bb.c:                                             ; preds = %bb.c, %.new
 bb.d:                                             ; preds = %.epilog-lcssa
   %i.aw = add nuw nsw i64 %.lcssa, 4
   %i.ax = and i64 %i.aw, 9223372036854775800      ; 3 uses
-  %i.ay = zext i8 %i.b to i64                     ; 3 uses
+  %i.ay = zext i8 %i.b to i64
   %i.az = mul nuw nsw i64 %i.ay, 112
   %i.ba = add nuw i64 %i.ax, %i.az                ; 4 uses
   %i.bb = add nsw i32 %i.c, -1
   %i.bc = getelementptr inbounds nuw i8, ptr %2, i64 28 ; 3 uses
-  %i.bd = zext nneg i32 %i.bb to i64              ; 3 uses
-  %xtraiter241 = and i64 %i.ay, 1
+  %4 = zext nneg i32 %i.bb to i64                 ; 3 uses
+  %i.bd = zext i8 %i.b to i64                     ; 2 uses
+  %xtraiter241 = and i64 %i.bd, 1
   %i.be = icmp eq i8 %i.b, 1
   br i1 %i.be, label %.epil.preheader240, label %.new239
 
 .new239:                                          ; preds = %bb.d
-  %unroll_iter246 = and i64 %i.ay, 254
+  %unroll_iter246 = and i64 %i.bd, 254
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.e, %.new239
   %indvars.iv207 = phi i64 [ 0, %.new239 ], [ %indvars.iv.next208.1, %bb.e ] ; 4 uses
   %.1175197 = phi i64 [ %i.ba, %.new239 ], [ %.2.1, %bb.e ]
   %niter247 = phi i64 [ 0, %.new239 ], [ %niter247.next.1, %bb.e ]
-  %i.bf = icmp samesign ult i64 %indvars.iv207, %i.bd
+  %i.bf = icmp samesign ult i64 %indvars.iv207, %4
   %.idx = mul nuw nsw i64 %indvars.iv207, 264
   %i.bg = getelementptr inbounds nuw i8, ptr %i.f, i64 %.idx
   %i.bh = getelementptr inbounds nuw i8, ptr %i.bg, i64 464
@@ -328,7 +329,7 @@ bb.e:                                             ; preds = %bb.e, %.new239
   %.pn.in.in = load i16, ptr %.pn.in.in.in, align 4, !tbaa !92
   %.pn.in = zext i16 %.pn.in.in to i64
   %indvars.iv.next208 = or disjoint i64 %indvars.iv207, 1 ; 2 uses
-  %i.bi = icmp samesign ult i64 %indvars.iv.next208, %i.bd
+  %i.bi = icmp samesign ult i64 %indvars.iv.next208, %4
   %.idx.1 = mul nuw nsw i64 %indvars.iv.next208, 264
   %i.bj = getelementptr inbounds nuw i8, ptr %i.f, i64 %.idx.1
   %i.bk = getelementptr inbounds nuw i8, ptr %i.bj, i64 464
@@ -352,7 +353,7 @@ bb.e:                                             ; preds = %bb.e, %.new239
   %.1175197.epil.init = phi i64 [ %i.ba, %bb.d ], [ %.2.1, %.loopexit193.loopexit.unr-lcssa ]
   %lcmp.mod245 = trunc i8 %i.b to i1
   tail call void @llvm.assume(i1 %lcmp.mod245)
-  %i.bn = icmp samesign ult i64 %indvars.iv207.epil.init, %i.bd
+  %i.bn = icmp samesign ult i64 %indvars.iv207.epil.init, %4
   %.idx.epil = mul nuw nsw i64 %indvars.iv207.epil.init, 264
   %i.bo = getelementptr inbounds nuw i8, ptr %i.f, i64 %.idx.epil
   %i.bp = getelementptr inbounds nuw i8, ptr %i.bo, i64 464

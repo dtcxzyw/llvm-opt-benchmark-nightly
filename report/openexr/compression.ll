@@ -205,8 +205,8 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 .lr.ph167:                                        ; preds = %bb.c, %._crit_edge
   %.2165 = phi ptr [ %.7.lcssa, %._crit_edge ], [ %.1, %bb.c ] ; 2 uses
   %.287164 = phi i64 [ %i.v, %._crit_edge ], [ %.186, %bb.c ] ; 3 uses
-  %.2123163 = phi i32 [ %6, %._crit_edge ], [ %.1122, %bb.c ] ; 2 uses
-  %.2129162 = phi i32 [ %7, %._crit_edge ], [ %.1128, %bb.c ] ; 3 uses
+  %.2123163 = phi i32 [ %4, %._crit_edge ], [ %.1122, %bb.c ] ; 2 uses
+  %.2129162 = phi i32 [ %3, %._crit_edge ], [ %.1128, %bb.c ] ; 3 uses
   %i.u = tail call i64 @llvm.umin.i64(i64 %.287164, i64 5504) ; 4 uses
   %i.v = sub nuw i64 %.287164, %i.u               ; 2 uses
   %i.w = icmp ugt i64 %.287164, 63
@@ -389,17 +389,14 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %.6133.lcssa = phi i32 [ %.5132, %bb.g ], [ %.lcssa262, %._crit_edge.loopexit ]
   %.5126.lcssa = phi i32 [ %.4125, %bb.g ], [ %.lcssa261, %._crit_edge.loopexit ]
   %.7.lcssa = phi ptr [ %.6, %bb.g ], [ %scevgep, %._crit_edge.loopexit ]
-  %3 = insertelement <2 x i32> poison, i32 %.5126.lcssa, i64 0
-  %4 = insertelement <2 x i32> %3, i32 %.6133.lcssa, i64 1
-  %5 = urem <2 x i32> %4, splat (i32 65521)       ; 2 uses
+  %3 = urem i32 %.6133.lcssa, 65521               ; 2 uses
+  %4 = urem i32 %.5126.lcssa, 65521               ; 2 uses
   %.not104 = icmp eq i64 %i.v, 0
-  %6 = extractelement <2 x i32> %5, i64 0         ; 2 uses
-  %7 = extractelement <2 x i32> %5, i64 1         ; 2 uses
   br i1 %.not104, label %._crit_edge168, label %.lr.ph167, !llvm.loop !367
 
 ._crit_edge168:                                   ; preds = %._crit_edge, %bb.c
-  %.2129.lcssa = phi i32 [ %.1128, %bb.c ], [ %7, %._crit_edge ]
-  %.2123.lcssa = phi i32 [ %.1122, %bb.c ], [ %6, %._crit_edge ]
+  %.2129.lcssa = phi i32 [ %.1128, %bb.c ], [ %3, %._crit_edge ]
+  %.2123.lcssa = phi i32 [ %.1122, %bb.c ], [ %4, %._crit_edge ]
   %i.ec = shl nuw i32 %.2123.lcssa, 16
   %i.ed = or i32 %i.ec, %.2129.lcssa
   ret i32 %i.ed

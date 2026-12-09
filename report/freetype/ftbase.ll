@@ -205,9 +205,8 @@ bb.a:
   br i1 %.not, label %.loopexit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %3 = insertelement <2 x i64> poison, i64 %1, i64 0
-  %4 = insertelement <2 x i64> %3, i64 %2, i64 1
-  %5 = sdiv <2 x i64> %4, splat (i64 2)           ; 3 uses
+  %3 = sdiv i64 %1, 2                             ; 3 uses
+  %4 = sdiv i64 %2, 2                             ; 3 uses
   %.off = add i64 %1, 1
   %i.a = icmp ult i64 %.off, 3
   %.off117 = add i64 %2, 1
@@ -237,13 +236,13 @@ bb.e:                                             ; preds = %bb.c
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !145
   %i.k = icmp eq i32 %i.c, 0                      ; 3 uses
-  %6 = extractelement <2 x i64> %5, i64 0         ; 2 uses
-  %.021.i = tail call i64 @llvm.abs.i64(i64 %6, i1 true)
+  %.021.i = tail call i64 @llvm.abs.i64(i64 %3, i1 true)
   %i.l = icmp slt i64 %1, -1
-  %7 = extractelement <2 x i64> %5, i64 1         ; 2 uses
-  %.021.i136 = tail call i64 @llvm.abs.i64(i64 %7, i1 true)
+  %.021.i136 = tail call i64 @llvm.abs.i64(i64 %4, i1 true)
   %i.m = icmp slt i64 %2, -1
   %wide.trip.count = zext i16 %i.h to i64
+  %5 = insertelement <2 x i64> poison, i64 %3, i64 0
+  %6 = insertelement <2 x i64> %5, i64 %4, i64 1
   br label %bb.f
 
 bb.f:                                             ; preds = %.lr.ph188, %._crit_edge
@@ -451,7 +450,7 @@ bb.v:                                             ; preds = %bb.u
   %i.dt = sub nsw i64 0, %i.ds
   %.0102 = select i1 %i.k, i64 %i.dt, i64 %i.ds   ; 4 uses
   %i.du = tail call i64 @llvm.smin.i64(i64 %.0108176, i64 %.0107) ; 3 uses
-  %i.dv = mul i64 %.0102, %6                      ; 2 uses
+  %i.dv = mul i64 %.0102, %3                      ; 2 uses
   %i.dw = ashr i64 %i.dv, 63
   %i.dx = add i64 %i.dv, 32768
   %i.dy = add i64 %i.dx, %i.dw
@@ -500,7 +499,7 @@ FT_MulDiv.exit133:                                ; preds = %bb.w, %bb.x
 
 bb.y:                                             ; preds = %FT_MulDiv.exit133, %FT_MulDiv.exit
   %.sroa.0.1 = phi i64 [ %i.em, %FT_MulDiv.exit ], [ %i.ev, %FT_MulDiv.exit133 ] ; 2 uses
-  %i.ew = mul i64 %.0102, %7                      ; 2 uses
+  %i.ew = mul i64 %.0102, %4                      ; 2 uses
   %i.ex = ashr i64 %i.ew, 63
   %i.ey = add i64 %i.ew, 32768
   %i.ez = add i64 %i.ey, %i.ex
@@ -551,7 +550,7 @@ bb.ab:                                            ; preds = %bb.u, %FT_MulDiv.ex
 .lr.ph:                                           ; preds = %bb.ab
   %i.fs = insertelement <2 x i64> poison, i64 %.sroa.0.2, i64 0
   %i.ft = insertelement <2 x i64> %i.fs, i64 %.sroa.11.1, i64 1
-  %i.fu = add nsw <2 x i64> %i.ft, %5
+  %i.fu = add nsw <2 x i64> %i.ft, %6
   br label %bb.ac
 
 bb.ac:                                            ; preds = %.lr.ph, %bb.ac

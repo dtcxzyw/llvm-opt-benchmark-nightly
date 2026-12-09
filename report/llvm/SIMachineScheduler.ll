@@ -205,7 +205,7 @@ bb.a:
   %i.g = ptrtoint ptr %i.e to i64
   %i.h = ptrtoint ptr %i.f to i64
   %i.i = sub i64 %i.g, %i.h
-  %i.j = sdiv exact i64 %i.i, 264                 ; 4 uses
+  %i.j = sdiv exact i64 %i.i, 264                 ; 5 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 5 uses
   %i.l = load i32, ptr %i.k, align 8, !tbaa !366
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #26
@@ -219,15 +219,16 @@ bb.a:
   store ptr %i.m, ptr %i.p, align 8, !tbaa !307
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 7 uses
   store i64 0, ptr %i.q, align 8, !tbaa !45
-  %i.r = and i64 %i.j, 4294967295                 ; 2 uses
+  %i.r = and i64 %i.j, 4294967295
   %.not159 = icmp eq i64 %i.r, 0
   br i1 %.not159, label %.loopexit157, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a
   %i.s = getelementptr inbounds nuw i8, ptr %i.b, i64 6160
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !70   ; 3 uses
+  %4 = and i64 %i.j, 4294967295
   %xtraiter = and i64 %i.j, 1
-  %i.u = icmp eq i64 %i.r, 1
+  %i.u = icmp eq i64 %4, 1
   br i1 %i.u, label %.epil.preheader, label %.lr.ph.new
 
 .lr.ph.new:                                       ; preds = %.lr.ph

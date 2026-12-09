@@ -203,7 +203,7 @@ bb.d:                                             ; preds = %bb.d, %.preheader86
   %i.aj = load float, ptr %i.ai, align 4, !tbaa !174
   %i.ak = insertelement <2 x float> poison, float %i.aj, i64 0
   %i.al = insertelement <2 x float> %i.ak, float %i.ah, i64 1
-  %i.am = fadd <2 x float> %i.ac, %i.al           ; 9 uses
+  %i.am = fadd <2 x float> %i.ac, %i.al           ; 8 uses
   %i.an = getelementptr inbounds nuw [4 x i8], ptr %i.u, i64 %indvars.iv.next114
   %i.ao = load float, ptr %i.an, align 4, !tbaa !174
   %i.ap = fadd float %i.af, %i.ao                 ; 4 uses
@@ -325,9 +325,7 @@ bb.q:                                             ; preds = %bb.e
   br label %.sink.split
 
 bb.r:                                             ; preds = %bb.e
-  %shift144 = shufflevector <2 x float> %i.am, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %foldExtExtBinop145 = fadd <2 x float> %shift144, %i.am
-  %1 = extractelement <2 x float> %foldExtExtBinop145, i64 0
+  %1 = tail call reassoc float @llvm.vector.reduce.fadd.v2f32(float -0.000000e+00, <2 x float> %i.am)
   br label %.sink.split
 
 bb.s:                                             ; preds = %bb.e
@@ -729,6 +727,9 @@ declare noundef i32 @puts(ptr noundef readonly captures(none)) local_unnamed_add
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #14
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.vector.reduce.fadd.v2f32(float, <2 x float>) #8
 
 attributes #0 = { nofree norecurse nosync nounwind memory(argmem: write) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

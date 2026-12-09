@@ -205,10 +205,8 @@ bb.b:                                             ; preds = %bb.a, %bb.b
 bb.c:                                             ; preds = %bb.b
   %i.j = shufflevector <4 x float> %i.h, <4 x float> poison, <2 x i32> <i32 1, i32 2>
   %i.k = shufflevector <4 x float> %i.h, <4 x float> poison, <2 x i32> <i32 0, i32 3>
-  %2 = fadd <2 x float> %i.j, %i.k                ; 2 uses
-  %shift = shufflevector <2 x float> %2, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %foldExtExtBinop = fadd <2 x float> %shift, %2
-  %3 = extractelement <2 x float> %foldExtExtBinop, i64 0 ; 3 uses
+  %foldExtExtBinop = fadd <2 x float> %i.j, %i.k
+  %2 = tail call reassoc float @llvm.vector.reduce.fadd.v2f32(float -0.000000e+00, <2 x float> %foldExtExtBinop) ; 3 uses
   %i.l = icmp ult i64 %i.i, %i.c
   br i1 %i.l, label %.lr.ph.preheader, label %._crit_edge
 
@@ -223,7 +221,7 @@ bb.c:                                             ; preds = %bb.b
 
 .lr.ph.prol:                                      ; preds = %.lr.ph.preheader, %.lr.ph.prol
   %.1140.prol = phi i64 [ %i.t, %.lr.ph.prol ], [ %i.i, %.lr.ph.preheader ] ; 2 uses
-  %.0105139.prol = phi float [ %i.s, %.lr.ph.prol ], [ %3, %.lr.ph.preheader ]
+  %.0105139.prol = phi float [ %i.s, %.lr.ph.prol ], [ %2, %.lr.ph.preheader ]
   %prol.iter = phi i64 [ %prol.iter.next, %.lr.ph.prol ], [ 0, %.lr.ph.preheader ]
   %i.q = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %.1140.prol
   %i.r = load float, ptr %i.q, align 4, !tbaa !53 ; 2 uses
@@ -236,7 +234,7 @@ bb.c:                                             ; preds = %bb.b
 .lr.ph.prol.loopexit:                             ; preds = %.lr.ph.prol, %.lr.ph.preheader
   %.lcssa203.unr = phi float [ poison, %.lr.ph.preheader ], [ %i.s, %.lr.ph.prol ]
   %.1140.unr = phi i64 [ %i.i, %.lr.ph.preheader ], [ %i.t, %.lr.ph.prol ]
-  %.0105139.unr = phi float [ %3, %.lr.ph.preheader ], [ %i.s, %.lr.ph.prol ]
+  %.0105139.unr = phi float [ %2, %.lr.ph.preheader ], [ %i.s, %.lr.ph.prol ]
   %i.u = icmp ult i64 %i.o, 3
   br i1 %i.u, label %._crit_edge, label %.lr.ph
 
@@ -263,7 +261,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %exitcond.not.3, label %._crit_edge, label %.lr.ph, !llvm.loop !266
 
 ._crit_edge:                                      ; preds = %.lr.ph.prol.loopexit, %.lr.ph, %bb.c
-  %.0105.lcssa = phi float [ %3, %bb.c ], [ %.lcssa203.unr, %.lr.ph.prol.loopexit ], [ %i.aj, %.lr.ph ]
+  %.0105.lcssa = phi float [ %2, %bb.c ], [ %.lcssa203.unr, %.lr.ph.prol.loopexit ], [ %i.aj, %.lr.ph ]
   %i.al = tail call noundef float @sqrtf(float noundef %.0105.lcssa) #23
   %i.am = uitofp i64 %i.c to float
   %i.an = tail call float @llvm.fmuladd.f32(float %i.am, float 1.000000e-01, float %i.al)
@@ -283,12 +281,22 @@ bb.d:                                             ; preds = %._crit_edge, %bb.d
   %indvar206 = phi i64 [ 0, %._crit_edge ], [ %indvar.next207, %bb.d ] ; 2 uses
   %.2145 = phi i64 [ 0, %._crit_edge ], [ %i.bf, %bb.d ] ; 3 uses
   %i.ay = phi <4 x float> [ zeroinitializer, %._crit_edge ], [ %i.be, %bb.d ]
-  %i.az = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %.2145 ; 2 uses
+  %i.az = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %.2145 ; 5 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.az, i64 4
+  %4 = getelementptr inbounds nuw i8, ptr %i.az, i64 8
+  %5 = getelementptr inbounds nuw i8, ptr %i.az, i64 12
   %i.ba = load <4 x float>, ptr %i.az, align 4, !tbaa !53
   %i.bb = fmul <4 x float> %i.av, %i.ba           ; 2 uses
   %i.bc = fcmp ogt <4 x float> %i.bb, %i.ax
-  %i.bd = select <4 x i1> %i.bc, <4 x float> %i.ax, <4 x float> %i.bb ; 3 uses
-  store <4 x float> %i.bd, ptr %i.az, align 4, !tbaa !53
+  %i.bd = select <4 x i1> %i.bc, <4 x float> %i.ax, <4 x float> %i.bb ; 6 uses
+  %6 = extractelement <4 x float> %i.bd, i64 0
+  store float %6, ptr %i.az, align 4, !tbaa !53
+  %7 = extractelement <4 x float> %i.bd, i64 1
+  store float %7, ptr %3, align 4, !tbaa !53
+  %8 = extractelement <4 x float> %i.bd, i64 2
+  store float %8, ptr %4, align 4, !tbaa !53
+  %9 = extractelement <4 x float> %i.bd, i64 3
+  store float %9, ptr %5, align 4, !tbaa !53
   %i.be = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.bd, <4 x float> %i.bd, <4 x float> %i.ay) ; 3 uses
   %i.bf = add i64 %.2145, 4                       ; 5 uses
   %.not109 = icmp ugt i64 %i.bf, %i.d
@@ -298,10 +306,8 @@ bb.d:                                             ; preds = %._crit_edge, %bb.d
 bb.e:                                             ; preds = %bb.d
   %i.bg = shufflevector <4 x float> %i.be, <4 x float> poison, <2 x i32> <i32 1, i32 2>
   %i.bh = shufflevector <4 x float> %i.be, <4 x float> poison, <2 x i32> <i32 0, i32 3>
-  %4 = fadd <2 x float> %i.bg, %i.bh              ; 2 uses
-  %shift197 = shufflevector <2 x float> %4, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %foldExtExtBinop198 = fadd <2 x float> %shift197, %4
-  %5 = extractelement <2 x float> %foldExtExtBinop198, i64 0 ; 3 uses
+  %foldExtExtBinop198 = fadd <2 x float> %i.bg, %i.bh
+  %10 = tail call reassoc float @llvm.vector.reduce.fadd.v2f32(float -0.000000e+00, <2 x float> %foldExtExtBinop198) ; 3 uses
   %i.bi = icmp ult i64 %i.bf, %i.c
   br i1 %i.bi, label %.lr.ph149.preheader, label %._crit_edge150
 
@@ -319,14 +325,14 @@ bb.e:                                             ; preds = %bb.d
   %i.bp = fcmp ogt float %i.bo, %i.at
   %.sroa.speculated.prol = select i1 %i.bp, float %i.at, float %i.bo ; 3 uses
   store float %.sroa.speculated.prol, ptr %i.bm, align 4, !tbaa !53
-  %i.bq = tail call float @llvm.fmuladd.f32(float %.sroa.speculated.prol, float %.sroa.speculated.prol, float %5) ; 2 uses
+  %i.bq = tail call float @llvm.fmuladd.f32(float %.sroa.speculated.prol, float %.sroa.speculated.prol, float %10) ; 2 uses
   %i.br = add i64 %.2145, 5
   br label %.lr.ph149.prol.loopexit
 
 .lr.ph149.prol.loopexit:                          ; preds = %.lr.ph149.prol, %.lr.ph149.preheader
   %.lcssa.unr = phi float [ poison, %.lr.ph149.preheader ], [ %i.bq, %.lr.ph149.prol ]
   %.3147.unr = phi i64 [ %i.bf, %.lr.ph149.preheader ], [ %i.br, %.lr.ph149.prol ]
-  %.1106146.unr = phi float [ %5, %.lr.ph149.preheader ], [ %i.bq, %.lr.ph149.prol ]
+  %.1106146.unr = phi float [ %10, %.lr.ph149.preheader ], [ %i.bq, %.lr.ph149.prol ]
   %i.bs = icmp eq i64 %i.bj, %i.bk
   br i1 %i.bs, label %._crit_edge150, label %.lr.ph149
 
@@ -353,7 +359,7 @@ bb.e:                                             ; preds = %bb.d
   br i1 %exitcond168.not.1, label %._crit_edge150, label %.lr.ph149, !llvm.loop !268
 
 ._crit_edge150:                                   ; preds = %.lr.ph149.prol.loopexit, %.lr.ph149, %bb.e
-  %.1106.lcssa = phi float [ %5, %bb.e ], [ %.lcssa.unr, %.lr.ph149.prol.loopexit ], [ %i.cd, %.lr.ph149 ]
+  %.1106.lcssa = phi float [ %10, %bb.e ], [ %.lcssa.unr, %.lr.ph149.prol.loopexit ], [ %i.cd, %.lr.ph149 ]
   %i.cf = tail call noundef float @sqrtf(float noundef %.1106.lcssa) #23
   %i.cg = fadd float %i.cf, 1.000000e-03
   %i.ch = fdiv float 1.000000e+00, %i.cg          ; 2 uses
@@ -754,6 +760,9 @@ declare <4 x float> @llvm.sqrt.v4f32(<4 x float>) #7
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x float> @llvm.fmuladd.v4f32(<4 x float>, <4 x float>, <4 x float>) #7
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.vector.reduce.fadd.v2f32(float, <2 x float>) #7
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x i32> @llvm.smax.v2i32(<2 x i32>, <2 x i32>) #7

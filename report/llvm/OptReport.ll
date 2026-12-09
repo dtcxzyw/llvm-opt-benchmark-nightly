@@ -202,9 +202,9 @@ bb.dc:                                            ; preds = %bb.cu
   %i.aag = getelementptr inbounds nuw i8, ptr %19, i64 16
   %i.aah = getelementptr inbounds nuw i8, ptr %19, i64 24
   %i.aai = getelementptr inbounds nuw i8, ptr %19, i64 40
-  %i.aaj = insertelement <2 x ptr> poison, ptr %i.aaf, i64 0
+  %i.aaj = insertelement <2 x ptr> poison, ptr %i.aaa, i64 0
   %i.aak = shufflevector <2 x ptr> %i.aaj, <2 x ptr> poison, <2 x i32> zeroinitializer
-  %i.aal = insertelement <2 x ptr> poison, ptr %i.aaa, i64 0
+  %i.aal = insertelement <2 x ptr> poison, ptr %i.aaf, i64 0
   %i.aam = shufflevector <2 x ptr> %i.aal, <2 x ptr> poison, <2 x i32> zeroinitializer
   br label %bb.dd
 
@@ -503,12 +503,16 @@ _ZN4llvm11raw_ostreamlsEPKc.exit119.i:            ; preds = %bb.dv, %bb.du
 .lr.ph.i.preheader.i:                             ; preds = %._crit_edge915.i, %._crit_edge915.thread.i
   %.sroa.18708.0.off32.lcssa1186.i = phi i32 [ 0, %._crit_edge915.thread.i ], [ %i.aek, %._crit_edge915.i ]
   %.sroa.18708.0.off0.lcssa1184.i = phi i32 [ 1, %._crit_edge915.thread.i ], [ %.sroa.18708.1.off0.lcssa.i, %._crit_edge915.i ]
-  %i.aem = phi <2 x i32> [ splat (i32 1), %._crit_edge915.thread.i ], [ %i.afn, %._crit_edge915.i ]
+  %i.aem = phi <2 x i32> [ splat (i32 1), %._crit_edge915.thread.i ], [ %i.afn, %._crit_edge915.i ] ; 2 uses
   %i.aen = zext i32 %.sroa.18708.0.off0.lcssa1184.i to i64
+  %47 = extractelement <2 x i32> %i.aem, i64 0
+  %48 = extractelement <2 x i32> %i.aem, i64 1
   br label %.lr.ph.i.i
 
 .thread.i.i:                                      ; preds = %._crit_edge915.i
   store i8 48, ptr %i.yt, align 4, !tbaa !21, !noalias !282
+  %49 = extractelement <2 x i32> %i.afn, i64 0
+  %50 = extractelement <2 x i32> %i.afn, i64 1
   br label %._crit_edge.i.i
 
 .lr.ph.i.i:                                       ; preds = %.lr.ph.i.i, %.lr.ph.i.preheader.i
@@ -525,8 +529,11 @@ _ZN4llvm11raw_ostreamlsEPKc.exit119.i:            ; preds = %bb.dv, %bb.du
 
 ._crit_edge.i.i:                                  ; preds = %.lr.ph.i.i, %.thread.i.i
   %.sroa.18708.0.off32.lcssa1185.i = phi i32 [ %i.aek, %.thread.i.i ], [ %.sroa.18708.0.off32.lcssa1186.i, %.lr.ph.i.i ]
+  %.sroa.24714.0.lcssa1182.i.in = phi i32 [ %49, %.thread.i.i ], [ %47, %.lr.ph.i.i ]
+  %.sroa.28.0.lcssa1180.i.in = phi i32 [ %50, %.thread.i.i ], [ %48, %.lr.ph.i.i ]
   %.1.lcssa.i.i = phi ptr [ %i.yt, %.thread.i.i ], [ %i.aer, %.lr.ph.i.i ] ; 3 uses
-  %47 = phi <2 x i32> [ %i.afn, %.thread.i.i ], [ %i.aem, %.lr.ph.i.i ] ; 2 uses
+  %.sroa.28.0.lcssa1180.i = zext i32 %.sroa.28.0.lcssa1180.i.in to i64
+  %.sroa.24714.0.lcssa1182.i = zext i32 %.sroa.24714.0.lcssa1182.i.in to i64
   store ptr %i.yu, ptr %10, align 8, !tbaa !56, !alias.scope !282
   store i64 0, ptr %i.yv, align 8, !tbaa !46, !alias.scope !282
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #22, !noalias !282
@@ -592,8 +599,6 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i12
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #22
   call void @llvm.experimental.noalias.scope.decl(metadata !283)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #22, !noalias !283
-  %48 = extractelement <2 x i32> %47, i64 0
-  %49 = sext i32 %48 to i64
   br label %.lr.ph.i125.i
 
 .lr.ph914.i:                                      ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit119.i, %._crit_edge891.i
@@ -616,7 +621,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i12
   %.sroa.18708.1.off0.lcssa.i = phi i32 [ %.sroa.18708.0.off0910.i, %.lr.ph914.i ], [ %.sroa.18708.2.off0.lcssa.i, %._crit_edge.i10 ] ; 3 uses
   %.sroa.18708.1.off32.lcssa.i = phi i8 [ %.sroa.18708.0.off32911.i, %.lr.ph914.i ], [ %.sroa.18708.2.off32.lcssa.i, %._crit_edge.i10 ] ; 2 uses
   %.sroa.15705.1.lcssa.i = phi i8 [ %.sroa.15705.0912.i, %.lr.ph914.i ], [ %.sroa.15705.2.lcssa.i, %._crit_edge.i10 ] ; 2 uses
-  %i.afn = phi <2 x i32> [ %i.afk, %.lr.ph914.i ], [ %i.afs, %._crit_edge.i10 ] ; 3 uses
+  %i.afn = phi <2 x i32> [ %i.afk, %.lr.ph914.i ], [ %i.afs, %._crit_edge.i10 ] ; 4 uses
   %i.afo = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.0697.0913.i) #26 ; 2 uses
   %.not794.i = icmp eq ptr %i.afo, %i.aef
   br i1 %.not794.i, label %._crit_edge915.i, label %.lr.ph914.i
@@ -694,7 +699,7 @@ _ZN12_GLOBAL__N_121OptReportLocationInfooRERKS0_.exit.i: ; preds = %bb.dz, %.lr.
 
 .lr.ph.i125.i:                                    ; preds = %.lr.ph.i125.i, %.lr.ph.i125.preheader.i
   %.111.i126.i = phi ptr [ %i.agp, %.lr.ph.i125.i ], [ %i.yx, %.lr.ph.i125.preheader.i ]
-  %.0810.i127.i = phi i64 [ %i.agq, %.lr.ph.i125.i ], [ %49, %.lr.ph.i125.preheader.i ] ; 3 uses
+  %.0810.i127.i = phi i64 [ %i.agq, %.lr.ph.i125.i ], [ %.sroa.24714.0.lcssa1182.i, %.lr.ph.i125.preheader.i ] ; 3 uses
   %i.agm = urem i64 %.0810.i127.i, 10
   %i.agn = trunc nuw nsw i64 %i.agm to i8
   %i.ago = or disjoint i8 %i.agn, 48
@@ -769,13 +774,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i13
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #22
   call void @llvm.experimental.noalias.scope.decl(metadata !284)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #22, !noalias !284
-  %50 = extractelement <2 x i32> %47, i64 1
-  %51 = sext i32 %50 to i64
   br label %.lr.ph.i137.i
 
 .lr.ph.i137.i:                                    ; preds = %.lr.ph.i137.i, %.lr.ph.i137.preheader.i
   %.111.i138.i = phi ptr [ %i.ahl, %.lr.ph.i137.i ], [ %i.zb, %.lr.ph.i137.preheader.i ]
-  %.0810.i139.i = phi i64 [ %i.ahm, %.lr.ph.i137.i ], [ %51, %.lr.ph.i137.preheader.i ] ; 3 uses
+  %.0810.i139.i = phi i64 [ %i.ahm, %.lr.ph.i137.i ], [ %.sroa.28.0.lcssa1180.i, %.lr.ph.i137.preheader.i ] ; 3 uses
   %i.ahi = urem i64 %.0810.i139.i, 10
   %i.ahj = trunc nuw nsw i64 %i.ahi to i8
   %i.ahk = or disjoint i8 %i.ahj, 48
@@ -1059,7 +1062,7 @@ _ZNKSt3mapIiS_INSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES_IiN12_GLOBA
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #22
   store i32 0, ptr %i.aaa, align 8, !tbaa !36
   store ptr null, ptr %i.aab, align 8, !tbaa !37
-  store <2 x ptr> %i.aam, ptr %i.aac, align 8, !tbaa !66
+  store <2 x ptr> %i.aak, ptr %i.aac, align 8, !tbaa !66
   store i64 0, ptr %i.aae, align 8, !tbaa !40
   %.not797.i = icmp eq ptr %.sroa.0.0.i.i.i, %i.aef
   br i1 %.not797.i, label %.thread.i14, label %bb.em
@@ -1462,7 +1465,7 @@ bb.nj:                                            ; preds = %bb.ni
 .thread.i14:                                      ; preds = %bb.ni, %bb.em, %_ZNKSt3mapIiS_INSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES_IiN12_GLOBAL__N_121OptReportLocationInfoESt4lessIiESaISt4pairIKiS7_EEES8_IS5_ESaISA_IKS5_SE_EEES9_SaISA_ISB_SJ_EEE4findERSB_.exit.i
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #22
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %19, i8 0, i64 24, i1 false)
-  store <2 x ptr> %i.aak, ptr %i.aah, align 8, !tbaa !66
+  store <2 x ptr> %i.aam, ptr %i.aah, align 8, !tbaa !66
   store i64 0, ptr %i.aai, align 8, !tbaa !40
   call fastcc void @"_ZZL11writeReportRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES_IiS_IS5_S_IiN12_GLOBAL__N_121OptReportLocationInfoESt4lessIiESaISt4pairIKiS7_EEES8_IS5_ESaISA_IKS5_SE_EEES9_SaISA_ISB_SJ_EEESF_SaISA_ISG_SM_EEEENK3$_0clEbRKSt3setIS5_SF_SaIS5_EE"(ptr noundef nonnull align 8 dereferenceable(96) %17, i1 noundef zeroext false, ptr noundef nonnull align 8 dereferenceable(48) %19)
   %i.ccg = load ptr, ptr %i.aag, align 8, !tbaa !37

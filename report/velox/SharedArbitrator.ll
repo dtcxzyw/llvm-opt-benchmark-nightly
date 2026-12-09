@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b, %._cri
   %i.x = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.y = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
   %i.z = getelementptr inbounds nuw i8, ptr %4, i64 24
-  %i.aa = load <4 x ptr>, ptr %3, align 8, !tbaa !736 ; 3 uses
+  %i.aa = load <4 x ptr>, ptr %3, align 8, !tbaa !736 ; 2 uses
   store <4 x ptr> %i.aa, ptr %4, align 8, !tbaa !736
   store <4 x ptr> splat (ptr null), ptr %3, align 8, !tbaa !736
   %i.ab = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 2 uses
@@ -235,12 +235,10 @@ bb.e:                                             ; preds = %.noexc
   %.0.lcssa.i = phi i64 [ %.1, %bb.d ], [ %.010.i, %.noexc ], [ %.0911.i, %bb.e ]
   %i.aj = getelementptr inbounds [56 x i8], ptr %0, i64 %.0.lcssa.i ; 5 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %4, i8 0, i64 16, i1 false), !tbaa !736
-  %5 = extractelement <4 x ptr> %i.aa, i64 0
-  store ptr %5, ptr %i.aj, align 8, !tbaa !986
-  %i.ak = getelementptr inbounds nuw i8, ptr %i.aj, i64 8 ; 2 uses
+  %i.ak = getelementptr inbounds nuw i8, ptr %i.aj, i64 8
   %i.al = load ptr, ptr %i.ak, align 8, !tbaa !753 ; 8 uses
-  %6 = extractelement <4 x ptr> %i.aa, i64 1
-  store ptr %6, ptr %i.ak, align 8, !tbaa !753
+  %5 = shufflevector <4 x ptr> %i.aa, <4 x ptr> poison, <2 x i32> <i32 0, i32 1>
+  store <2 x ptr> %5, ptr %i.aj, align 8, !tbaa !736
   %.not.i.i.i.i.i.i = icmp eq ptr %i.al, null
   br i1 %.not.i.i.i.i.i.i, label %_ZNSt10shared_ptrIN8facebook5velox6memory22ArbitrationParticipantEEaSEOS4_.exit.i.i, label %bb.f
 
@@ -643,7 +641,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d, %._cri
   %i.av = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.aw = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
   %i.ax = getelementptr inbounds nuw i8, ptr %4, i64 24
-  %i.ay = load <4 x ptr>, ptr %3, align 8, !tbaa !736 ; 4 uses
+  %i.ay = load <4 x ptr>, ptr %3, align 8, !tbaa !736 ; 3 uses
   store <4 x ptr> %i.ay, ptr %4, align 8, !tbaa !736
   store <4 x ptr> splat (ptr null), ptr %3, align 8, !tbaa !736
   %i.az = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 2 uses
@@ -718,12 +716,10 @@ bb.g:                                             ; preds = %.noexc27, %.split.i
   %.0.lcssa.i = phi i64 [ %.1, %bb.f ], [ %.010.i, %.noexc27 ], [ %.0911.i, %bb.g ], [ %.010.i, %.split.i ]
   %i.cf = getelementptr inbounds [56 x i8], ptr %0, i64 %.0.lcssa.i ; 5 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %4, i8 0, i64 16, i1 false), !tbaa !736
-  %5 = extractelement <4 x ptr> %i.ay, i64 0
-  store ptr %5, ptr %i.cf, align 8, !tbaa !986
-  %i.cg = getelementptr inbounds nuw i8, ptr %i.cf, i64 8 ; 2 uses
+  %i.cg = getelementptr inbounds nuw i8, ptr %i.cf, i64 8
   %i.ch = load ptr, ptr %i.cg, align 8, !tbaa !753 ; 8 uses
-  %6 = extractelement <4 x ptr> %i.ay, i64 1
-  store ptr %6, ptr %i.cg, align 8, !tbaa !753
+  %5 = shufflevector <4 x ptr> %i.ay, <4 x ptr> poison, <2 x i32> <i32 0, i32 1>
+  store <2 x ptr> %5, ptr %i.cf, align 8, !tbaa !736
   %.not.i.i.i.i.i.i = icmp eq ptr %i.ch, null
   br i1 %.not.i.i.i.i.i.i, label %_ZNSt10shared_ptrIN8facebook5velox6memory22ArbitrationParticipantEEaSEOS4_.exit.i.i, label %bb.h
 

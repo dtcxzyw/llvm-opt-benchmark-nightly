@@ -188,7 +188,12 @@ bb.b:                                             ; preds = %bb.a
   %.038.lcssa.i = phi float [ 1.000000e+00, %bb.b ], [ %i.d, %.preheader.i.loopexit ] ; 2 uses
   %.0.lcssa.i = phi float [ %0, %bb.b ], [ %i.h, %.preheader.i.loopexit ] ; 3 uses
   %i.e = fcmp ogt float %.0.lcssa.i, 8.000000e+00
-  br i1 %i.e, label %.lr.ph47.i, label %_ZL6_root3f.exit
+  br i1 %i.e, label %.lr.ph47.i.preheader, label %_ZL6_root3f.exit
+
+.lr.ph47.i.preheader:                             ; preds = %.preheader.i
+  %1 = insertelement <2 x float> poison, float %.038.lcssa.i, i64 0
+  %2 = insertelement <2 x float> %1, float %.0.lcssa.i, i64 1
+  br label %.lr.ph47.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader, %.lr.ph.i
   %i.f = phi <2 x float> [ %i.g, %.lr.ph.i ], [ %i.c, %.lr.ph.i.preheader ]
@@ -197,17 +202,20 @@ bb.b:                                             ; preds = %bb.a
   %i.i = fcmp olt float %i.h, 1.000000e+00
   br i1 %i.i, label %.lr.ph.i, label %.preheader.i.loopexit, !llvm.loop !12
 
-.lr.ph47.i:                                       ; preds = %.preheader.i, %.lr.ph47.i
-  %.146.i = phi float [ %1, %.lr.ph47.i ], [ %.0.lcssa.i, %.preheader.i ]
-  %.13945.i = phi float [ %2, %.lr.ph47.i ], [ %.038.lcssa.i, %.preheader.i ]
-  %1 = fmul nnan float %.146.i, 1.250000e-01      ; 3 uses
-  %2 = fmul float %.13945.i, 2.000000e+00         ; 2 uses
-  %i.j = fcmp ogt float %1, 8.000000e+00
-  br i1 %i.j, label %.lr.ph47.i, label %_ZL6_root3f.exit, !llvm.loop !13
+.lr.ph47.i:                                       ; preds = %.lr.ph47.i.preheader, %.lr.ph47.i
+  %3 = phi <2 x float> [ %4, %.lr.ph47.i ], [ %2, %.lr.ph47.i.preheader ]
+  %4 = fmul <2 x float> %3, <float 2.000000e+00, float 1.250000e-01> ; 3 uses
+  %5 = extractelement <2 x float> %4, i64 1       ; 2 uses
+  %i.j = fcmp ogt float %5, 8.000000e+00
+  br i1 %i.j, label %.lr.ph47.i, label %_ZL6_root3f.exit.loopexit, !llvm.loop !13
 
-_ZL6_root3f.exit:                                 ; preds = %.lr.ph47.i, %.preheader.i
-  %.139.lcssa.i = phi float [ %.038.lcssa.i, %.preheader.i ], [ %2, %.lr.ph47.i ]
-  %.1.lcssa.i = phi float [ %.0.lcssa.i, %.preheader.i ], [ %1, %.lr.ph47.i ] ; 6 uses
+_ZL6_root3f.exit.loopexit:                        ; preds = %.lr.ph47.i
+  %6 = extractelement <2 x float> %4, i64 0
+  br label %_ZL6_root3f.exit
+
+_ZL6_root3f.exit:                                 ; preds = %_ZL6_root3f.exit.loopexit, %.preheader.i
+  %.139.lcssa.i = phi float [ %.038.lcssa.i, %.preheader.i ], [ %6, %_ZL6_root3f.exit.loopexit ]
+  %.1.lcssa.i = phi float [ %.0.lcssa.i, %.preheader.i ], [ %5, %_ZL6_root3f.exit.loopexit ] ; 6 uses
   %i.k = fdiv float %.1.lcssa.i, 2.250000e+00
   %i.l = fsub float 1.500000e+00, %i.k
   %i.m = fpext float %i.l to double
@@ -258,82 +266,76 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c
   %i.ba = fneg float %0                           ; 2 uses
   %i.bb = fcmp ogt float %0, -1.000000e+00
-  br i1 %i.bb, label %.lr.ph.i14.preheader, label %.preheader.i6
+  %7 = insertelement <2 x float> <float poison, float 1.000000e+00>, float %i.ba, i64 0 ; 2 uses
+  br i1 %i.bb, label %.lr.ph.i14, label %.preheader.i6
 
-.lr.ph.i14.preheader:                             ; preds = %bb.d
-  %3 = insertelement <2 x float> <float poison, float 1.000000e+00>, float %i.ba, i64 0
-  br label %.lr.ph.i14
-
-.preheader.i6.loopexit:                           ; preds = %.lr.ph.i14
-  %4 = extractelement <2 x float> %i.be, i64 1
-  br label %.preheader.i6
-
-.preheader.i6:                                    ; preds = %.preheader.i6.loopexit, %bb.d
-  %.038.lcssa.i7 = phi float [ 1.000000e+00, %bb.d ], [ %4, %.preheader.i6.loopexit ] ; 2 uses
-  %.0.lcssa.i8 = phi float [ %i.ba, %bb.d ], [ %i.bf, %.preheader.i6.loopexit ] ; 3 uses
-  %i.bc = fcmp ogt float %.0.lcssa.i8, 8.000000e+00
+.preheader.i6:                                    ; preds = %.lr.ph.i14, %bb.d
+  %.038.lcssa.i7 = phi float [ %i.ba, %bb.d ], [ %i.bf, %.lr.ph.i14 ]
+  %8 = phi <2 x float> [ %7, %bb.d ], [ %i.be, %.lr.ph.i14 ]
+  %9 = shufflevector <2 x float> %8, <2 x float> poison, <2 x i32> <i32 1, i32 0> ; 2 uses
+  %i.bc = fcmp ogt float %.038.lcssa.i7, 8.000000e+00
   br i1 %i.bc, label %.lr.ph47.i11, label %_ZL6_root3f.exit17
 
-.lr.ph.i14:                                       ; preds = %.lr.ph.i14.preheader, %.lr.ph.i14
-  %i.bd = phi <2 x float> [ %i.be, %.lr.ph.i14 ], [ %3, %.lr.ph.i14.preheader ]
+.lr.ph.i14:                                       ; preds = %bb.d, %.lr.ph.i14
+  %i.bd = phi <2 x float> [ %i.be, %.lr.ph.i14 ], [ %7, %bb.d ]
   %i.be = fmul <2 x float> %i.bd, <float 8.000000e+00, float 5.000000e-01> ; 3 uses
   %i.bf = extractelement <2 x float> %i.be, i64 0 ; 2 uses
   %i.bg = fcmp olt float %i.bf, 1.000000e+00
-  br i1 %i.bg, label %.lr.ph.i14, label %.preheader.i6.loopexit, !llvm.loop !12
+  br i1 %i.bg, label %.lr.ph.i14, label %.preheader.i6, !llvm.loop !12
 
 .lr.ph47.i11:                                     ; preds = %.preheader.i6, %.lr.ph47.i11
-  %.146.i12 = phi float [ %5, %.lr.ph47.i11 ], [ %.0.lcssa.i8, %.preheader.i6 ]
-  %.13945.i13 = phi float [ %6, %.lr.ph47.i11 ], [ %.038.lcssa.i7, %.preheader.i6 ]
-  %5 = fmul nnan float %.146.i12, 1.250000e-01    ; 3 uses
-  %6 = fmul float %.13945.i13, 2.000000e+00       ; 2 uses
-  %i.bh = fcmp ogt float %5, 8.000000e+00
+  %10 = phi <2 x float> [ %11, %.lr.ph47.i11 ], [ %9, %.preheader.i6 ]
+  %11 = fmul <2 x float> %10, <float 2.000000e+00, float 1.250000e-01> ; 3 uses
+  %12 = extractelement <2 x float> %11, i64 1
+  %i.bh = fcmp ogt float %12, 8.000000e+00
   br i1 %i.bh, label %.lr.ph47.i11, label %_ZL6_root3f.exit17, !llvm.loop !13
 
 _ZL6_root3f.exit17:                               ; preds = %.lr.ph47.i11, %.preheader.i6
-  %.139.lcssa.i9 = phi float [ %.038.lcssa.i7, %.preheader.i6 ], [ %6, %.lr.ph47.i11 ]
-  %.1.lcssa.i10 = phi float [ %.0.lcssa.i8, %.preheader.i6 ], [ %5, %.lr.ph47.i11 ] ; 6 uses
-  %i.bi = fdiv float %.1.lcssa.i10, 2.250000e+00
+  %13 = phi <2 x float> [ %9, %.preheader.i6 ], [ %11, %.lr.ph47.i11 ] ; 2 uses
+  %14 = extractelement <2 x float> %13, i64 1     ; 6 uses
+  %i.bi = fdiv float %14, 2.250000e+00
   %i.bj = fsub float 1.500000e+00, %i.bi
   %i.bk = fpext float %i.bj to double
   %i.bl = tail call double @llvm.fmuladd.f64(double %i.bk, double f0xBFD5555555555555, double 1.500000e+00)
   %i.bm = fptrunc double %i.bl to float           ; 4 uses
   %i.bn = fmul float %i.bm, %i.bm
-  %i.bo = fdiv float %.1.lcssa.i10, %i.bn
+  %i.bo = fdiv float %14, %i.bn
   %i.bp = fsub float %i.bm, %i.bo
   %i.bq = fpext float %i.bp to double
   %i.br = fpext float %i.bm to double
   %i.bs = tail call double @llvm.fmuladd.f64(double %i.bq, double f0xBFD5555555555555, double %i.br)
   %i.bt = fptrunc double %i.bs to float           ; 4 uses
   %i.bu = fmul float %i.bt, %i.bt
-  %i.bv = fdiv float %.1.lcssa.i10, %i.bu
+  %i.bv = fdiv float %14, %i.bu
   %i.bw = fsub float %i.bt, %i.bv
   %i.bx = fpext float %i.bw to double
   %i.by = fpext float %i.bt to double
   %i.bz = tail call double @llvm.fmuladd.f64(double %i.bx, double f0xBFD5555555555555, double %i.by)
   %i.ca = fptrunc double %i.bz to float           ; 4 uses
   %i.cb = fmul float %i.ca, %i.ca
-  %i.cc = fdiv float %.1.lcssa.i10, %i.cb
+  %i.cc = fdiv float %14, %i.cb
   %i.cd = fsub float %i.ca, %i.cc
   %i.ce = fpext float %i.cd to double
   %i.cf = fpext float %i.ca to double
   %i.cg = tail call double @llvm.fmuladd.f64(double %i.ce, double f0xBFD5555555555555, double %i.cf)
   %i.ch = fptrunc double %i.cg to float           ; 4 uses
   %i.ci = fmul float %i.ch, %i.ch
-  %i.cj = fdiv float %.1.lcssa.i10, %i.ci
+  %i.cj = fdiv float %14, %i.ci
   %i.ck = fsub float %i.ch, %i.cj
   %i.cl = fpext float %i.ck to double
   %i.cm = fpext float %i.ch to double
   %i.cn = tail call double @llvm.fmuladd.f64(double %i.cl, double f0xBFD5555555555555, double %i.cm)
   %i.co = fptrunc double %i.cn to float           ; 4 uses
   %i.cp = fmul float %i.co, %i.co
-  %i.cq = fdiv float %.1.lcssa.i10, %i.cp
+  %i.cq = fdiv float %14, %i.cp
   %i.cr = fsub float %i.co, %i.cq
   %i.cs = fpext float %i.cr to double
   %i.ct = fpext float %i.co to double
   %i.cu = tail call double @llvm.fmuladd.f64(double %i.cs, double f0xBFD5555555555555, double %i.ct)
   %i.cv = fptrunc double %i.cu to float
   %i.cw = fneg float %i.cv
-  %i.cx = fmul float %.139.lcssa.i9, %i.cw
+  %15 = extractelement <2 x float> %13, i64 0
+  %i.cx = fmul float %15, %i.cw
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.c, %_ZL6_root3f.exit17, %_ZL6_root3f.exit

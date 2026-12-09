@@ -202,7 +202,7 @@ bb.t:                                             ; preds = %bb.s
 
 bb.u:                                             ; preds = %bb.t, %bb.s, %bb.r
   %i.dg = load i32, ptr %3, align 4, !tbaa !104   ; 48 uses
-  %i.dh = sdiv i32 %i.dg, 2                       ; 82 uses
+  %i.dh = sdiv i32 %i.dg, 2                       ; 83 uses
   store i32 %i.dh, ptr %i.e, align 4, !tbaa !104
   %.not946 = icmp eq i32 %spec.store.select, 0    ; 2 uses
   br i1 %.not, label %bb.v, label %bb.av
@@ -605,7 +605,7 @@ bb.be:                                            ; preds = %bb.aw
   %i.afm = sext i32 %.0784 to i64
   %i.afn = zext nneg i32 %i.xq to i64
   %i.afo = zext nneg i32 %i.xr to i64
-  %wide.trip.count1739 = zext nneg i32 %i.dh to i64 ; 3 uses
+  %wide.trip.count1739 = zext nneg i32 %i.dh to i64
   br label %.lr.ph1242
 
 .lr.ph1242:                                       ; preds = %.lr.ph1242.preheader, %._crit_edge1231
@@ -780,14 +780,15 @@ bb.bg:                                            ; preds = %bb.bg, %.epil.prehe
   store double %.lcssa12321236, ptr %i.f, align 8, !tbaa !106
   %i.aiq = mul nsw i32 %i.dh, %.0784              ; 3 uses
   %i.air = sext i32 %i.aiq to i64
+  %wide.trip.count1744 = zext nneg i32 %i.dh to i64 ; 2 uses
   %invariant.gep2191 = getelementptr [8 x i8], ptr %4, i64 %i.air ; 5 uses
-  %xtraiter2373 = and i64 %wide.trip.count1739, 3 ; 3 uses
+  %xtraiter2373 = and i64 %wide.trip.count1744, 3 ; 3 uses
   %i.ais = add nsw i32 %i.dh, -1
   %i.ait = icmp ult i32 %i.ais, 3
   br i1 %i.ait, label %.epil.preheader2372, label %.lr.ph1252.new
 
 .lr.ph1252.new:                                   ; preds = %.lr.ph1252
-  %unroll_iter2380 = and i64 %wide.trip.count1739, 1073741820
+  %unroll_iter2380 = and i64 %wide.trip.count1744, 1073741820
   br label %bb.bh
 
 bb.bh:                                            ; preds = %bb.bh, %.lr.ph1252.new

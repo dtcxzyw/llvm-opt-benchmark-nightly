@@ -204,11 +204,9 @@ bb.t:                                             ; preds = %modnn.exit277
 bb.u:                                             ; preds = %.preheader300, %bb.x
   %indvars.iv454 = phi i64 [ %umin, %.preheader300 ], [ %indvars.iv.next455, %bb.x ] ; 4 uses
   %.0191361 = phi i32 [ 0, %.preheader300 ], [ %.1192, %bb.x ] ; 3 uses
-  %i.ach = sub i64 %indvars.iv.next453, %indvars.iv454
-  %sext = shl i64 %i.ach, 32
-  %3 = ashr exact i64 %sext, 30
-  %4 = getelementptr i8, ptr %i.b, i64 %3
-  %i.aci = load i32, ptr %4, align 4              ; 2 uses
+  %i.ach = sub nsw i64 %indvars.iv.next453, %indvars.iv454
+  %3 = getelementptr [4 x i8], ptr %i.b, i64 %i.ach
+  %i.aci = load i32, ptr %3, align 4              ; 2 uses
   %.not235 = icmp eq i32 %i.aci, 255
   br i1 %.not235, label %bb.x, label %bb.v
 
@@ -266,7 +264,7 @@ bb.z:                                             ; preds = %bb.y
   br i1 %i.add, label %.preheader298.lr.ph, label %.loopexit
 
 .preheader298.lr.ph:                              ; preds = %bb.z
-  %i.ade = zext nneg i32 %spec.select245 to i64
+  %i.ade = zext i32 %spec.select245 to i64
   %umin462 = tail call i64 @llvm.umin.i64(i64 %i.aas, i64 47)
   %i.adf = and i64 %umin462, 62
   %i.adg = zext nneg i32 %.4368 to i64
@@ -286,11 +284,15 @@ bb.aa:                                            ; preds = %.preheader298, %bb.
   %i.adl = getelementptr [4 x i8], ptr %i.e, i64 %indvars.iv459
   %i.adm = load i32, ptr %i.adl, align 4          ; 2 uses
   %.not233 = icmp eq i32 %i.adm, 255
-  br i1 %.not233, label %bb.ac, label %bb.ab
+  br i1 %.not233, label %._crit_edge499, label %bb.ab
+
+._crit_edge499:                                   ; preds = %bb.aa
+  %.pre500 = trunc nuw i64 %indvars.iv459 to i32
+  br label %bb.ac
 
 bb.ab:                                            ; preds = %bb.aa
   %i.adn = load i32, ptr %i.adk, align 4
-  %i.ado = trunc nuw nsw i64 %indvars.iv459 to i32
+  %i.ado = trunc nuw i64 %indvars.iv459 to i32    ; 2 uses
   %i.adp = mul i32 %i.adn, %i.ado
   %i.adq = add i32 %i.adp, %i.adm                 ; 3 uses
   %i.adr = icmp sgt i32 %i.adq, 254
@@ -313,10 +315,11 @@ modnn.exit285:                                    ; preds = %.lr.ph.i283, %bb.ab
   %i.aea = xor i32 %i.adz, %.0189365
   br label %bb.ac
 
-bb.ac:                                            ; preds = %bb.aa, %modnn.exit285
-  %.1190 = phi i32 [ %i.aea, %modnn.exit285 ], [ %.0189365, %bb.aa ] ; 3 uses
+bb.ac:                                            ; preds = %._crit_edge499, %modnn.exit285
+  %.pre-phi = phi i32 [ %.pre500, %._crit_edge499 ], [ %i.ado, %modnn.exit285 ]
+  %.1190 = phi i32 [ %.0189365, %._crit_edge499 ], [ %i.aea, %modnn.exit285 ] ; 3 uses
   %indvars.iv.next460 = add nsw i64 %indvars.iv459, -1
-  %i.aeb = icmp sgt i64 %indvars.iv459, 0
+  %i.aeb = icmp sgt i32 %.pre-phi, 0
   br i1 %i.aeb, label %bb.aa, label %modnn.exit289, !llvm.loop !25
 
 modnn.exit289:                                    ; preds = %bb.ac, %bb.ae

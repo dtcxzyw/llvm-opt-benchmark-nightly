@@ -205,6 +205,8 @@ iter.check:                                       ; preds = %.preheader36
 
 vector.main.loop.iter.check:                      ; preds = %iter.check
   %min.iters.check61 = icmp samesign ult i64 %i.ad, 65
+  %8 = extractelement <2 x i8> %i.ae, i64 0       ; 2 uses
+  %9 = extractelement <2 x i8> %i.ae, i64 1       ; 2 uses
   br i1 %min.iters.check61, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
@@ -319,7 +321,7 @@ vec.epilog.iter.check:                            ; preds = %vector.body
   %i.bz = insertelement <2 x i8> poison, i8 %i.bx, i64 0
   %i.ca = insertelement <2 x i8> %i.bz, i8 %i.by, i64 1
   %i.cb = icmp eq <2 x i8> %i.ca, zeroinitializer
-  %i.cc = select <2 x i1> %i.cb, <2 x i8> %i.ae, <2 x i8> splat (i8 1) ; 2 uses
+  %i.cc = select <2 x i1> %i.cb, <2 x i8> %i.ae, <2 x i8> splat (i8 1) ; 3 uses
   %bin.rdx = or <8 x i1> %i.bt, %i.bs
   %bin.rdx105 = or <8 x i1> %i.bu, %bin.rdx
   %bin.rdx106 = or <8 x i1> %i.bv, %bin.rdx105
@@ -328,29 +330,35 @@ vec.epilog.iter.check:                            ; preds = %vector.body
   %.not = icmp eq i8 %i.cd, 0
   %rdx.select = select i1 %.not, i8 %.promoted55, i8 1 ; 2 uses
   %min.epilog.iters.check = icmp samesign ult i64 %i.ak, 5
+  %10 = extractelement <2 x i8> %i.cc, i64 0
+  %11 = extractelement <2 x i8> %i.cc, i64 1
   br i1 %min.epilog.iters.check, label %vec.epilog.scalar.ph.preheader, label %vec.epilog.ph, !prof !423
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %bc.merge.rdx = phi i8 [ %rdx.select, %vec.epilog.iter.check ], [ %.promoted55, %vector.main.loop.iter.check ]
-  %8 = phi <2 x i8> [ %i.cc, %vec.epilog.iter.check ], [ %i.ae, %vector.main.loop.iter.check ]
+  %bc.merge.rdx115 = phi i8 [ %11, %vec.epilog.iter.check ], [ %9, %vector.main.loop.iter.check ]
+  %bc.merge.rdx116 = phi i8 [ %10, %vec.epilog.iter.check ], [ %8, %vector.main.loop.iter.check ]
   %i.ce = and i64 %i.ah, 3                        ; 2 uses
   %i.cf = icmp eq i64 %i.ce, 0
   %i.cg = select i1 %i.cf, i64 4, i64 %i.ce
   %n.vec117 = sub nsw i64 %i.ah, %i.cg            ; 2 uses
-  %i.ch = icmp ne i8 %bc.merge.rdx, %.promoted55
+  %12 = icmp ne i8 %bc.merge.rdx, %.promoted55
+  %broadcast.splatinsert = insertelement <4 x i1> poison, i1 %12, i64 0
+  %broadcast.splat = shufflevector <4 x i1> %broadcast.splatinsert, <4 x i1> poison, <4 x i32> zeroinitializer
+  %i.ch = icmp ne i8 %bc.merge.rdx115, %9
   %broadcast.splatinsert.a = insertelement <4 x i1> poison, i1 %i.ch, i64 0
   %broadcast.splat.a = shufflevector <4 x i1> %broadcast.splatinsert.a, <4 x i1> poison, <4 x i32> zeroinitializer
-  %9 = icmp ne <2 x i8> %8, %i.ae                 ; 2 uses
-  %broadcast.splat119 = shufflevector <2 x i1> %9, <2 x i1> poison, <4 x i32> <i32 1, i32 1, i32 1, i32 1>
-  %broadcast.splat121 = shufflevector <2 x i1> %9, <2 x i1> poison, <4 x i32> zeroinitializer
+  %13 = icmp ne i8 %bc.merge.rdx116, %8
+  %broadcast.splatinsert120 = insertelement <4 x i1> poison, i1 %13, i64 0
+  %broadcast.splat121 = shufflevector <4 x i1> %broadcast.splatinsert120, <4 x i1> poison, <4 x i32> zeroinitializer
   %i.ci = shl i64 %n.vec117, 1
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index122 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next135, %vec.epilog.vector.body ] ; 2 uses
-  %vec.phi123 = phi <4 x i1> [ %broadcast.splat.a, %vec.epilog.ph ], [ %.fr144, %vec.epilog.vector.body ]
-  %vec.phi124 = phi <4 x i1> [ %broadcast.splat119, %vec.epilog.ph ], [ %.fr146, %vec.epilog.vector.body ]
+  %vec.phi123 = phi <4 x i1> [ %broadcast.splat, %vec.epilog.ph ], [ %.fr144, %vec.epilog.vector.body ]
+  %vec.phi124 = phi <4 x i1> [ %broadcast.splat.a, %vec.epilog.ph ], [ %.fr146, %vec.epilog.vector.body ]
   %vec.phi125 = phi <4 x i1> [ %broadcast.splat121, %vec.epilog.ph ], [ %.fr148, %vec.epilog.vector.body ]
   %.idx = shl nuw i64 %index122, 3
   %i.cj = getelementptr inbounds nuw i8, ptr %i.v, i64 %.idx

@@ -205,7 +205,7 @@ iter.check:                                       ; preds = %.preheader.lr.ph, %
 
 vector.memcheck:                                  ; preds = %iter.check
   %.in.in.v74 = ptrtoaddr ptr %.in.in.v to i64
-  %i.az = mul i64 %indvar, %i.av
+  %i.az = mul nsw i64 %indvar, %i.av
   %i.ba = add i64 %i.aw, %i.az
   %i.bb = sub i64 %.in.in.v74, %i.ba
   %diff.check = icmp ugt i64 %i.bb, -32
@@ -600,7 +600,7 @@ iter.check:                                       ; preds = %.preheader.lr.ph, %
 
 vector.memcheck:                                  ; preds = %iter.check
   %.in.in.v74 = ptrtoaddr ptr %.in.in.v to i64
-  %i.ba = mul i64 %indvar, %i.aw
+  %i.ba = mul nsw i64 %indvar, %i.aw
   %i.bb = add i64 %i.ax, %i.ba
   %i.bc = sub i64 %.in.in.v74, %i.bb
   %diff.check = icmp ugt i64 %i.bc, -32
@@ -1003,7 +1003,7 @@ iter.check:                                       ; preds = %.lr.ph55, %._crit_e
 
 vector.memcheck:                                  ; preds = %iter.check
   %.in.in.v75 = ptrtoaddr ptr %.in.in.v to i64
-  %i.az = mul i64 %indvar, %i.al
+  %i.az = mul nsw i64 %indvar, %i.al
   %i.ba = add i64 %i.am, %i.az
   %i.bb = sub i64 %.in.in.v75, %i.ba
   %diff.check = icmp ugt i64 %i.bb, -32
@@ -1390,7 +1390,7 @@ iter.check:                                       ; preds = %.lr.ph55, %._crit_e
 
 vector.memcheck:                                  ; preds = %iter.check
   %.in.in.v75 = ptrtoaddr ptr %.in.in.v to i64
-  %i.ay = mul i64 %indvar, %i.ak
+  %i.ay = mul nsw i64 %indvar, %i.ak
   %i.az = add i64 %i.al, %i.ay
   %i.ba = sub i64 %.in.in.v75, %i.az
   %diff.check = icmp ugt i64 %i.ba, -32
@@ -1793,51 +1793,55 @@ bb.b:                                             ; preds = %._crit_edge.us.us.u
 
 .lr.ph.us.us.us:                                  ; preds = %.lr.ph.us.us.us.preheader, %.lr.ph.us.us.us
   %indvars.iv = phi i64 [ %indvars.iv.next.1, %.lr.ph.us.us.us ], [ 0, %.lr.ph.us.us.us.preheader ] ; 4 uses
-  %8 = phi <2 x float> [ %20, %.lr.ph.us.us.us ], [ zeroinitializer, %.lr.ph.us.us.us.preheader ]
+  %.07387.us.us.us = phi float [ %19, %.lr.ph.us.us.us ], [ 0.000000e+00, %.lr.ph.us.us.us.preheader ]
+  %.07586.us.us.us = phi float [ %15, %.lr.ph.us.us.us ], [ 0.000000e+00, %.lr.ph.us.us.us.preheader ]
   %niter = phi i64 [ %niter.next.1, %.lr.ph.us.us.us ], [ 0, %.lr.ph.us.us.us.preheader ]
   %i.at = getelementptr inbounds nuw i8, ptr %i.ae, i64 %indvars.iv
   %i.au = load i8, ptr %i.at, align 1, !tbaa !65
-  %9 = getelementptr inbounds nuw i8, ptr %i.al, i64 %indvars.iv
-  %10 = load i8, ptr %9, align 1, !tbaa !65
-  %11 = insertelement <2 x i8> poison, i8 %10, i64 0
-  %12 = insertelement <2 x i8> %11, i8 %i.au, i64 1
-  %13 = uitofp <2 x i8> %12 to <2 x float>
-  %14 = fadd nsz <2 x float> %8, %13
+  %8 = uitofp i8 %i.au to float
+  %9 = fadd nsz float %.07586.us.us.us, %8
+  %10 = getelementptr inbounds nuw i8, ptr %i.al, i64 %indvars.iv
+  %11 = load i8, ptr %10, align 1, !tbaa !65
+  %12 = uitofp i8 %11 to float
+  %13 = fadd nsz float %.07387.us.us.us, %12
   %indvars.iv.next = or disjoint i64 %indvars.iv, 1 ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %i.ae, i64 %indvars.iv.next
   %i.aw = load i8, ptr %i.av, align 1, !tbaa !65
-  %15 = getelementptr inbounds nuw i8, ptr %i.al, i64 %indvars.iv.next
-  %16 = load i8, ptr %15, align 1, !tbaa !65
-  %17 = insertelement <2 x i8> poison, i8 %16, i64 0
-  %18 = insertelement <2 x i8> %17, i8 %i.aw, i64 1
-  %19 = uitofp <2 x i8> %18 to <2 x float>
-  %20 = fadd nsz <2 x float> %14, %19             ; 3 uses
+  %14 = uitofp i8 %i.aw to float
+  %15 = fadd nsz float %9, %14                    ; 3 uses
+  %16 = getelementptr inbounds nuw i8, ptr %i.al, i64 %indvars.iv.next
+  %17 = load i8, ptr %16, align 1, !tbaa !65
+  %18 = uitofp i8 %17 to float
+  %19 = fadd nsz float %13, %18                   ; 3 uses
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv, 2 ; 2 uses
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
   br i1 %niter.ncmp.1, label %.preheader.us.us.us.preheader.loopexit.unr-lcssa, label %.lr.ph.us.us.us, !llvm.loop !386
 
 .preheader.us.us.us.preheader.loopexit.unr-lcssa: ; preds = %.lr.ph.us.us.us
-  %21 = shufflevector <2 x float> %20, <2 x float> poison, <2 x i32> <i32 1, i32 0>
+  %20 = insertelement <2 x float> poison, float %15, i64 0
+  %21 = insertelement <2 x float> %20, float %19, i64 1
   br i1 %lcmp.mod.not, label %.preheader.us.us.us.preheader, label %.lr.ph.us.us.us.epil.preheader
 
 .lr.ph.us.us.us.epil.preheader:                   ; preds = %.preheader.us.us.us.preheader.loopexit.unr-lcssa, %.lr.ph.us.us.us.preheader
   %indvars.iv.epil.init = phi i64 [ 0, %.lr.ph.us.us.us.preheader ], [ %indvars.iv.next.1, %.preheader.us.us.us.preheader.loopexit.unr-lcssa ] ; 2 uses
-  %.epil.init = phi <2 x float> [ zeroinitializer, %.lr.ph.us.us.us.preheader ], [ %20, %.preheader.us.us.us.preheader.loopexit.unr-lcssa ]
+  %.07387.us.us.us.epil.init = phi float [ 0.000000e+00, %.lr.ph.us.us.us.preheader ], [ %19, %.preheader.us.us.us.preheader.loopexit.unr-lcssa ]
+  %.07586.us.us.us.epil.init = phi float [ 0.000000e+00, %.lr.ph.us.us.us.preheader ], [ %15, %.preheader.us.us.us.preheader.loopexit.unr-lcssa ]
   tail call void @llvm.assume(i1 %lcmp.mod133)
   %i.ax = getelementptr inbounds nuw i8, ptr %i.ae, i64 %indvars.iv.epil.init
   %i.ay = load i8, ptr %i.ax, align 1, !tbaa !65
-  %22 = getelementptr inbounds nuw i8, ptr %i.al, i64 %indvars.iv.epil.init
-  %23 = load i8, ptr %22, align 1, !tbaa !65
-  %24 = insertelement <2 x i8> poison, i8 %23, i64 0
-  %25 = insertelement <2 x i8> %24, i8 %i.ay, i64 1
-  %26 = uitofp <2 x i8> %25 to <2 x float>
-  %27 = fadd nsz <2 x float> %.epil.init, %26
-  %28 = shufflevector <2 x float> %27, <2 x float> poison, <2 x i32> <i32 1, i32 0>
+  %22 = uitofp i8 %i.ay to float
+  %23 = fadd nsz float %.07586.us.us.us.epil.init, %22
+  %24 = getelementptr inbounds nuw i8, ptr %i.al, i64 %indvars.iv.epil.init
+  %25 = load i8, ptr %24, align 1, !tbaa !65
+  %26 = uitofp i8 %25 to float
+  %27 = fadd nsz float %.07387.us.us.us.epil.init, %26
+  %28 = insertelement <2 x float> poison, float %23, i64 0
+  %29 = insertelement <2 x float> %28, float %27, i64 1
   br label %.preheader.us.us.us.preheader
 
 .preheader.us.us.us.preheader:                    ; preds = %.lr.ph.us.us.us.epil.preheader, %.preheader.us.us.us.preheader.loopexit.unr-lcssa, %bb.b
-  %.ph = phi <2 x float> [ zeroinitializer, %bb.b ], [ %21, %.preheader.us.us.us.preheader.loopexit.unr-lcssa ], [ %28, %.lr.ph.us.us.us.epil.preheader ]
+  %.ph = phi <2 x float> [ zeroinitializer, %bb.b ], [ %21, %.preheader.us.us.us.preheader.loopexit.unr-lcssa ], [ %29, %.lr.ph.us.us.us.epil.preheader ]
   br label %.preheader.us.us.us
 
 .preheader.us.us.us:                              ; preds = %.preheader.us.us.us.preheader, %bb.e
@@ -2102,15 +2106,14 @@ bb.d:                                             ; preds = %.preheader.us.us.us
   %i.dj = load i16, ptr %i.di, align 2, !tbaa !59
   %i.dk = getelementptr inbounds nuw [2 x i8], ptr %i.al, i64 %indvars.iv113
   %i.dl = load i16, ptr %i.dk, align 2, !tbaa !59
-  %8 = zext i16 %i.df to i32
-  %9 = zext i16 %i.dh to i32
-  %10 = sub nsw i32 %8, %9
-  %11 = zext i16 %i.dj to i32
-  %12 = zext i16 %i.dl to i32
-  %13 = sub nsw i32 %11, %12
-  %14 = insertelement <2 x i32> poison, i32 %13, i64 0
-  %15 = insertelement <2 x i32> %14, i32 %10, i64 1
-  %i.dm = sitofp nsz <2 x i32> %15 to <2 x float>
+  %8 = insertelement <2 x i16> poison, i16 %i.dj, i64 0
+  %9 = insertelement <2 x i16> %8, i16 %i.df, i64 1
+  %10 = zext <2 x i16> %9 to <2 x i32>
+  %11 = insertelement <2 x i16> poison, i16 %i.dl, i64 0
+  %12 = insertelement <2 x i16> %11, i16 %i.dh, i64 1
+  %13 = zext <2 x i16> %12 to <2 x i32>
+  %14 = sub nsw <2 x i32> %10, %13
+  %i.dm = sitofp nsz <2 x i32> %14 to <2 x float>
   %i.dn = fadd nsz <2 x float> %i.cj, %i.dm
   br label %bb.e
 
@@ -2513,7 +2516,7 @@ iter.check165:                                    ; preds = %bb.b
 
 vector.memcheck153:                               ; preds = %iter.check165
   %i.cf = ptrtoaddr ptr %i.ca to i64
-  %i.cg = mul i64 %indvar, %i.ay
+  %i.cg = mul nsw i64 %indvar, %i.ay
   %i.ch = add i64 %i.az, %i.cg
   %i.ci = add i64 %i.cf, %i.cd
   %i.cj = sub i64 %i.ci, %i.ch

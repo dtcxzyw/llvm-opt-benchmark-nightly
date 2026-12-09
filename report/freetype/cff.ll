@@ -205,7 +205,7 @@ bb.br:                                            ; preds = %bb.bq, %bb.bp
   br i1 %or.cond16.i, label %bb.bs, label %bb.bu
 
 bb.bs:                                            ; preds = %bb.br
-  %i.px = load <2 x i64>, ptr %i.fy, align 8, !tbaa !116 ; 5 uses
+  %i.px = load <2 x i64>, ptr %i.fy, align 8, !tbaa !116 ; 4 uses
   %i.py = getelementptr inbounds nuw i8, ptr %6, i64 136
   %i.pz = load ptr, ptr %i.py, align 8
   %i.qa = icmp ne ptr %i.pz, null
@@ -227,8 +227,6 @@ bb.bt:                                            ; preds = %bb.bs
 
 .lr.ph.i.preheader:                               ; preds = %.lr.ph.preheader.i
   %i.qg = zext i16 %i.qc to i32
-  %12 = extractelement <2 x i64> %i.px, i64 0
-  %13 = extractelement <2 x i64> %i.px, i64 1
   br label %.lr.ph.i
 
 vector.body:                                      ; preds = %.lr.ph.preheader.i, %vector.body
@@ -247,23 +245,15 @@ vector.body:                                      ; preds = %.lr.ph.preheader.i,
   br i1 %i.qn, label %.loopexit.i, label %vector.body, !llvm.loop !368
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader, %.lr.ph.i
-  %.0403.i = phi ptr [ %i.qp, %.lr.ph.i ], [ %i.qe, %.lr.ph.i.preheader ] ; 4 uses
+  %.0403.i = phi ptr [ %i.qp, %.lr.ph.i ], [ %i.qe, %.lr.ph.i.preheader ] ; 3 uses
   %.0288402.i = phi i32 [ %i.qo, %.lr.ph.i ], [ %i.qg, %.lr.ph.i.preheader ] ; 2 uses
-  %14 = load i64, ptr %.0403.i, align 8, !tbaa !119
-  %15 = mul i64 %14, %12                          ; 2 uses
-  %16 = ashr i64 %15, 63
-  %17 = add i64 %15, 32768
-  %18 = add i64 %17, %16
-  %19 = ashr i64 %18, 16
-  store i64 %19, ptr %.0403.i, align 8, !tbaa !119
-  %20 = getelementptr inbounds nuw i8, ptr %.0403.i, i64 8 ; 2 uses
-  %21 = load i64, ptr %20, align 8, !tbaa !115
-  %22 = mul i64 %21, %13                          ; 2 uses
-  %23 = ashr i64 %22, 63
-  %24 = add i64 %22, 32768
-  %25 = add i64 %24, %23
-  %26 = ashr i64 %25, 16
-  store i64 %26, ptr %20, align 8, !tbaa !115
+  %12 = load <2 x i64>, ptr %.0403.i, align 8, !tbaa !116
+  %13 = mul <2 x i64> %12, %i.px                  ; 2 uses
+  %14 = ashr <2 x i64> %13, splat (i64 63)
+  %15 = add <2 x i64> %13, splat (i64 32768)
+  %16 = add <2 x i64> %15, %14
+  %17 = ashr <2 x i64> %16, splat (i64 16)
+  store <2 x i64> %17, ptr %.0403.i, align 8, !tbaa !116
   %i.qo = add nsw i32 %.0288402.i, -1
   %i.qp = getelementptr inbounds nuw i8, ptr %.0403.i, i64 16
   %i.qq = icmp samesign ugt i32 %.0288402.i, 1

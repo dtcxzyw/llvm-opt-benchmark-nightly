@@ -205,18 +205,19 @@ _ZN5ImGui15IsWindowHoveredEi.exit:                ; preds = %bb.u, %_ZN5ImGui28G
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
 define <2 x float> @_ZN5ImGui27FindBestWindowPosForPopupExERK6ImVec2S2_P8ImGuiDirRK6ImRectS7_24ImGuiPopupPositionPolicy(ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(8) %0, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(8) %1, ptr nofree noundef captures(none) %2, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(16) %3, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(16) %4, i32 noundef %5) local_unnamed_addr #42 {
 _Z7ImClampRK6ImVec2S1_S1_.exit:
-  %i.a = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 4 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 12 ; 4 uses
   %i.c = load <2 x float>, ptr %0, align 4, !tbaa !79 ; 4 uses
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 4 ; 4 uses
-  %i.e = load <2 x float>, ptr %i.a, align 4, !tbaa !79 ; 8 uses
-  %6 = load <2 x float>, ptr %1, align 4, !tbaa !79 ; 13 uses
-  %7 = load <2 x float>, ptr %3, align 4, !tbaa !79 ; 11 uses
-  %i.f = fsub <2 x float> %i.e, %6                ; 2 uses
-  %i.g = fcmp olt <2 x float> %i.c, %7
+  %i.e = load <2 x float>, ptr %1, align 4, !tbaa !79 ; 13 uses
+  %6 = load <4 x float>, ptr %3, align 4, !tbaa !79 ; 12 uses
+  %7 = shufflevector <4 x float> %6, <4 x float> poison, <2 x i32> <i32 2, i32 3> ; 3 uses
+  %i.f = fsub <2 x float> %7, %i.e                ; 2 uses
+  %8 = shufflevector <4 x float> %6, <4 x float> poison, <2 x i32> <i32 0, i32 1> ; 6 uses
+  %i.g = fcmp olt <2 x float> %i.c, %8
   %i.h = fcmp ogt <2 x float> %i.c, %i.f
   %i.i = select <2 x i1> %i.h, <2 x float> %i.f, <2 x float> %i.c
-  %i.j = select <2 x i1> %i.g, <2 x float> %7, <2 x float> %i.i ; 5 uses
+  %i.j = select <2 x i1> %i.g, <2 x float> %8, <2 x float> %i.i ; 5 uses
   %i.k = icmp eq i32 %5, 1
   br i1 %i.k, label %bb.a, label %.critedge118
 
@@ -226,11 +227,11 @@ bb.a:                                             ; preds = %_Z7ImClampRK6ImVec2
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 4
   %i.n = load <2 x float>, ptr %i.m, align 4      ; 2 uses
   %i.o = shufflevector <2 x float> %i.n, <2 x float> poison, <2 x i32> <i32 1, i32 0>
-  %i.p = fsub <2 x float> %i.o, %6                ; 7 uses
+  %i.p = fsub <2 x float> %i.o, %i.e              ; 7 uses
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 12 ; 4 uses
   %i.r = extractelement <2 x float> %i.n, i64 1   ; 4 uses
-  %i.s = extractelement <2 x float> %6, i64 0     ; 4 uses
-  %i.t = extractelement <2 x float> %6, i64 1     ; 4 uses
+  %i.s = extractelement <2 x float> %i.e, i64 0   ; 4 uses
+  %i.t = extractelement <2 x float> %i.e, i64 1   ; 4 uses
   %.in = select i1 %.not.not, ptr @__const._ZN5ImGui27FindBestWindowPosForPopupExERK6ImVec2S2_P8ImGuiDirRK6ImRectS7_24ImGuiPopupPositionPolicy.dir_preferred_order, ptr %2
   %i.u = load i32, ptr %.in, align 4, !tbaa !1619 ; 2 uses
   switch i32 %i.u, label %bb.f [
@@ -268,11 +269,12 @@ bb.e:                                             ; preds = %bb.a
 bb.f:                                             ; preds = %bb.d, %bb.c, %bb.b, %bb.a, %bb.e
   %i.ad = phi float [ %i.r, %bb.a ], [ %i.w, %bb.b ], [ %i.aa, %bb.c ], [ %i.r, %bb.d ], [ %i.r, %bb.e ] ; 5 uses
   %.sroa.0151.1 = phi <2 x float> [ zeroinitializer, %bb.a ], [ %.sroa.0151.4.vec.insert199, %bb.b ], [ %.sroa.0151.4.vec.insert197, %bb.c ], [ %.sroa.0151.4.vec.insert195, %bb.d ], [ %i.p, %bb.e ] ; 3 uses
-  %i.ae = fadd <2 x float> %6, %.sroa.0151.1
-  %8 = shufflevector <2 x float> %7, <2 x float> %i.ae, <4 x i32> <i32 2, i32 3, i32 0, i32 1>
-  %9 = shufflevector <2 x float> %i.e, <2 x float> %.sroa.0151.1, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
-  %10 = fcmp ugt <4 x float> %8, %9
-  %i.af = freeze <4 x i1> %10
+  %i.ae = fadd <2 x float> %i.e, %.sroa.0151.1
+  %9 = shufflevector <2 x float> %.sroa.0151.1, <2 x float> %i.ae, <4 x i32> <i32 0, i32 1, i32 2, i32 3> ; 2 uses
+  %10 = fcmp ugt <4 x float> %9, %6
+  %11 = fcmp ult <4 x float> %9, %6
+  %12 = shufflevector <4 x i1> %11, <4 x i1> %10, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %i.af = freeze <4 x i1> %12
   %i.ag = bitcast <4 x i1> %i.af to i4
   %.not262 = icmp eq i4 %i.ag, 0
   br i1 %.not262, label %.critedge, label %_ZNK6ImRect8ContainsERKS_.exit.thread
@@ -326,11 +328,12 @@ bb.k:                                             ; preds = %bb.g
 bb.l:                                             ; preds = %bb.k, %bb.j, %bb.i, %bb.h, %bb.g
   %i.as = phi float [ %i.ad, %bb.g ], [ %i.ar, %bb.k ], [ %i.ap, %bb.j ], [ %i.ad, %bb.i ], [ %i.ad, %bb.h ]
   %.sroa.0151.1.1 = phi <2 x float> [ zeroinitializer, %bb.g ], [ %.sroa.0151.4.vec.insert199.1, %bb.k ], [ %.sroa.0151.4.vec.insert197.1, %bb.j ], [ %.sroa.0151.4.vec.insert195.1, %bb.i ], [ %i.p, %bb.h ] ; 3 uses
-  %i.at = fadd <2 x float> %6, %.sroa.0151.1.1
-  %11 = shufflevector <2 x float> %7, <2 x float> %i.at, <4 x i32> <i32 2, i32 3, i32 0, i32 1>
-  %12 = shufflevector <2 x float> %i.e, <2 x float> %.sroa.0151.1.1, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
-  %13 = fcmp ugt <4 x float> %11, %12
-  %i.au = freeze <4 x i1> %13
+  %i.at = fadd <2 x float> %i.e, %.sroa.0151.1.1
+  %13 = shufflevector <2 x float> %.sroa.0151.1.1, <2 x float> %i.at, <4 x i32> <i32 0, i32 1, i32 2, i32 3> ; 2 uses
+  %14 = fcmp ugt <4 x float> %13, %6
+  %15 = fcmp ult <4 x float> %13, %6
+  %16 = shufflevector <4 x i1> %15, <4 x i1> %14, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %i.au = freeze <4 x i1> %16
   %i.av = bitcast <4 x i1> %i.au to i4
   %.not262.1 = icmp eq i4 %i.av, 0
   br i1 %.not262.1, label %.critedge, label %_ZNK6ImRect8ContainsERKS_.exit.thread.1
@@ -379,11 +382,12 @@ bb.q:                                             ; preds = %bb.m
 bb.r:                                             ; preds = %bb.q, %bb.p, %bb.o, %bb.n, %bb.m
   %i.bi = phi float [ %i.aw, %bb.m ], [ %i.bh, %bb.q ], [ %i.bf, %bb.p ], [ %i.aw, %bb.o ], [ %i.aw, %bb.n ]
   %.sroa.0151.1.2 = phi <2 x float> [ zeroinitializer, %bb.m ], [ %.sroa.0151.4.vec.insert199.2, %bb.q ], [ %.sroa.0151.4.vec.insert197.2, %bb.p ], [ %.sroa.0151.4.vec.insert195.2, %bb.o ], [ %i.p, %bb.n ] ; 3 uses
-  %i.bj = fadd <2 x float> %6, %.sroa.0151.1.2
-  %14 = shufflevector <2 x float> %7, <2 x float> %i.bj, <4 x i32> <i32 2, i32 3, i32 0, i32 1>
-  %15 = shufflevector <2 x float> %i.e, <2 x float> %.sroa.0151.1.2, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
-  %16 = fcmp ugt <4 x float> %14, %15
-  %i.bk = freeze <4 x i1> %16
+  %i.bj = fadd <2 x float> %i.e, %.sroa.0151.1.2
+  %17 = shufflevector <2 x float> %.sroa.0151.1.2, <2 x float> %i.bj, <4 x i32> <i32 0, i32 1, i32 2, i32 3> ; 2 uses
+  %18 = fcmp ugt <4 x float> %17, %6
+  %19 = fcmp ult <4 x float> %17, %6
+  %20 = shufflevector <4 x i1> %19, <4 x i1> %18, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %i.bk = freeze <4 x i1> %20
   %i.bl = bitcast <4 x i1> %i.bk to i4
   %.not262.2 = icmp eq i4 %i.bl, 0
   br i1 %.not262.2, label %.critedge, label %_ZNK6ImRect8ContainsERKS_.exit.thread.2
@@ -429,11 +433,12 @@ bb.w:                                             ; preds = %bb.s
 
 bb.x:                                             ; preds = %bb.w, %bb.v, %bb.u, %bb.t, %bb.s
   %.sroa.0151.1.3 = phi <2 x float> [ zeroinitializer, %bb.s ], [ %.sroa.0151.4.vec.insert199.3, %bb.w ], [ %.sroa.0151.4.vec.insert197.3, %bb.v ], [ %.sroa.0151.4.vec.insert195.3, %bb.u ], [ %i.p, %bb.t ] ; 3 uses
-  %i.bw = fadd <2 x float> %6, %.sroa.0151.1.3
-  %17 = shufflevector <2 x float> %7, <2 x float> %i.bw, <4 x i32> <i32 2, i32 3, i32 0, i32 1>
-  %18 = shufflevector <2 x float> %i.e, <2 x float> %.sroa.0151.1.3, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
-  %19 = fcmp ugt <4 x float> %17, %18
-  %i.bx = freeze <4 x i1> %19
+  %i.bw = fadd <2 x float> %i.e, %.sroa.0151.1.3
+  %21 = shufflevector <2 x float> %.sroa.0151.1.3, <2 x float> %i.bw, <4 x i32> <i32 0, i32 1, i32 2, i32 3> ; 2 uses
+  %22 = fcmp ugt <4 x float> %21, %6
+  %23 = fcmp ult <4 x float> %21, %6
+  %24 = shufflevector <4 x i1> %23, <4 x i1> %22, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %i.bx = freeze <4 x i1> %24
   %i.by = bitcast <4 x i1> %i.bx to i4
   %.not262.3 = icmp eq i4 %i.by, 0
   br i1 %.not262.3, label %.critedge, label %_ZNK6ImRect8ContainsERKS_.exit.thread.3
@@ -445,11 +450,12 @@ _ZNK6ImRect8ContainsERKS_.exit.thread.3:          ; preds = %bb.x, %_ZNK6ImRect8
   ]
 
 bb.y:                                             ; preds = %_ZNK6ImRect8ContainsERKS_.exit.thread.3
-  %i.bz = fadd <2 x float> %6, %i.p
-  %20 = shufflevector <2 x float> %7, <2 x float> %i.bz, <4 x i32> <i32 2, i32 3, i32 0, i32 1>
-  %21 = shufflevector <2 x float> %i.e, <2 x float> %i.p, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
-  %22 = fcmp ugt <4 x float> %20, %21
-  %i.ca = freeze <4 x i1> %22
+  %i.bz = fadd <2 x float> %i.e, %i.p
+  %25 = shufflevector <2 x float> %i.p, <2 x float> %i.bz, <4 x i32> <i32 0, i32 1, i32 2, i32 3> ; 2 uses
+  %26 = fcmp ugt <4 x float> %25, %6
+  %27 = fcmp ult <4 x float> %25, %6
+  %28 = shufflevector <4 x i1> %27, <4 x i1> %26, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %i.ca = freeze <4 x i1> %28
   %i.cb = bitcast <4 x i1> %i.ca to i4
   %.not262.4 = icmp eq i4 %i.cb, 0
   br i1 %.not262.4, label %.critedge, label %.critedge118
@@ -467,8 +473,8 @@ bb.z:                                             ; preds = %.critedge118, %.cri
   %i.ce = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
   %i.cf = getelementptr inbounds nuw i8, ptr %4, i64 4 ; 4 uses
   %i.cg = getelementptr inbounds nuw i8, ptr %4, i64 12 ; 4 uses
-  %i.ch = extractelement <2 x float> %6, i64 0    ; 5 uses
-  %i.ci = extractelement <2 x float> %6, i64 1    ; 5 uses
+  %i.ch = extractelement <2 x float> %i.e, i64 0  ; 5 uses
+  %i.ci = extractelement <2 x float> %i.e, i64 1  ; 5 uses
   %.in111 = select i1 %.not110, ptr %2, ptr @__const._ZN5ImGui27FindBestWindowPosForPopupExERK6ImVec2S2_P8ImGuiDirRK6ImRectS7_24ImGuiPopupPositionPolicy.dir_preferred_order.174
   %i.cj = load i32, ptr %.in111, align 4, !tbaa !1619 ; 7 uses
   %i.ck = icmp eq i32 %i.cj, 0                    ; 2 uses
@@ -542,8 +548,8 @@ bb.ai:                                            ; preds = %bb.ah
 
 .thread203:                                       ; preds = %bb.ae, %bb.ac, %bb.ah, %bb.ai, %bb.ag
   %i.dh = phi <2 x float> [ %i.de, %bb.ag ], [ %i.dg, %bb.ai ], [ %i.j, %bb.ah ], [ %i.db, %bb.ae ], [ %i.cz, %bb.ac ] ; 2 uses
-  %i.di = fcmp oge <2 x float> %i.dh, %7
-  %i.dj = select <2 x i1> %i.di, <2 x float> %i.dh, <2 x float> %7
+  %i.di = fcmp oge <2 x float> %i.dh, %8
+  %i.dj = select <2 x i1> %i.di, <2 x float> %i.dh, <2 x float> %8
   store i32 %.lcssa266, ptr %2, align 4, !tbaa !1619
   br label %bb.ar
 
@@ -644,12 +650,12 @@ bb.ap:                                            ; preds = %.critedge123
 
 bb.aq:                                            ; preds = %.critedge123
   %i.em = load <2 x float>, ptr %0, align 4, !tbaa !79
-  %i.en = fadd <2 x float> %6, %i.em              ; 2 uses
-  %i.eo = fcmp olt <2 x float> %i.en, %i.e
-  %i.ep = select <2 x i1> %i.eo, <2 x float> %i.en, <2 x float> %i.e
-  %i.eq = fsub <2 x float> %i.ep, %6              ; 2 uses
-  %i.er = fcmp oge <2 x float> %i.eq, %7
-  %i.es = select <2 x i1> %i.er, <2 x float> %i.eq, <2 x float> %7
+  %i.en = fadd <2 x float> %i.e, %i.em            ; 2 uses
+  %i.eo = fcmp olt <2 x float> %i.en, %7
+  %i.ep = select <2 x i1> %i.eo, <2 x float> %i.en, <2 x float> %7
+  %i.eq = fsub <2 x float> %i.ep, %i.e            ; 2 uses
+  %i.er = fcmp oge <2 x float> %i.eq, %8
+  %i.es = select <2 x i1> %i.er, <2 x float> %i.eq, <2 x float> %8
   br label %bb.ar
 
 bb.ar:                                            ; preds = %.thread203, %.critedge, %bb.aq, %bb.ap

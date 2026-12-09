@@ -205,7 +205,7 @@ _ZN13duckdb_brotliL8FastLog2Em.exit.i.i:          ; preds = %bb.aj, %bb.ai
   %.2133.i.i = phi i64 [ %i.iq, %.loopexit129.i.i ], [ 256, %_ZN13duckdb_brotliL8FastLog2Em.exit.i.i ]
   %i.iq = add nsw i64 %.2133.i.i, -1              ; 4 uses
   %invariant.gep.i.i = getelementptr [4 x i8], ptr %i.cs, i64 %i.iq
-  %i.ir = mul i64 %i.iq, %.1179.i
+  %i.ir = mul nuw nsw i64 %i.iq, %.1179.i
   %i.is = getelementptr [8 x i8], ptr %i.hm, i64 %i.ir
   br label %bb.ak
 
@@ -608,10 +608,8 @@ vector.body747:                                   ; preds = %vector.body747, %ve
 
 .lr.ph.preheader886:                              ; preds = %vector.body747, %vector.memcheck741, %.lr.ph.preheader
   %.055498.ph = phi i64 [ 0, %vector.memcheck741 ], [ 0, %.lr.ph.preheader ], [ %n.vec746, %vector.body747 ] ; 4 uses
-  %10 = sub i64 %2, %.055498.ph
-  %11 = add i64 %2, -1                            ; 7 uses
-  %i.aen = sub i64 %11, %.055498.ph
-  %xtraiter960 = and i64 %10, 3                   ; 2 uses
+  %i.aen = sub i64 %2, %.055498.ph
+  %xtraiter960 = and i64 %i.aen, 3                ; 2 uses
   %lcmp.mod961.not = icmp eq i64 %xtraiter960, 0
   br i1 %lcmp.mod961.not, label %.lr.ph.prol.loopexit, label %.lr.ph.prol
 
@@ -630,8 +628,9 @@ vector.body747:                                   ; preds = %vector.body747, %ve
 
 .lr.ph.prol.loopexit:                             ; preds = %.lr.ph.prol, %.lr.ph.preheader886
   %.055498.unr = phi i64 [ %.055498.ph, %.lr.ph.preheader886 ], [ %i.aes, %.lr.ph.prol ]
-  %12 = icmp ult i64 %i.aen, 3
-  br i1 %12, label %.unr-lcssa962, label %.lr.ph
+  %10 = sub i64 %.055498.ph, %2
+  %11 = icmp ugt i64 %10, -4
+  br i1 %11, label %.unr-lcssa962, label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.prol.loopexit, %.lr.ph
   %.055498 = phi i64 [ %i.afm, %.lr.ph ], [ %.055498.unr, %.lr.ph.prol.loopexit ] ; 6 uses
@@ -1034,20 +1033,20 @@ bb.dn:                                            ; preds = %bb.dm, %_ZL25Refine
   %i.bdt = load i32, ptr %i.bds, align 4, !tbaa !195
   %.inv.i85 = icmp sgt i32 %i.bdt, 10
   %i.bdu = select i1 %.inv.i85, i64 10, i64 3
-  %i.bdv = add i64 %2, -1                         ; 3 uses
+  %i.bdv = add i64 %2, -1                         ; 9 uses
   %i.bdw = getelementptr inbounds nuw i8, ptr %i.bdg, i64 %i.bdv
   %xtraiter982 = and i64 %2, 1
-  %i.bdx = icmp eq i64 %11, 0
+  %i.bdx = icmp eq i64 %i.bdv, 0
   %unroll_iter987 = and i64 %2, -2
   %lcmp.mod984.not = icmp eq i64 %xtraiter982, 0
   %lcmp.mod986 = trunc i64 %2 to i1
   %xtraiter989 = and i64 %2, 3                    ; 3 uses
-  %i.bdy = icmp ult i64 %11, 3
+  %i.bdy = icmp ult i64 %i.bdv, 3
   %unroll_iter993 = and i64 %2, -4
   %lcmp.mod991.not = icmp eq i64 %xtraiter989, 0
   %lcmp.mod992 = icmp ne i64 %xtraiter989, 0
   %xtraiter1001 = and i64 %2, 1
-  %i.bdz = icmp eq i64 %11, 0
+  %i.bdz = icmp eq i64 %i.bdv, 0
   %unroll_iter1005 = and i64 %2, -2
   %lcmp.mod1003.not = icmp eq i64 %xtraiter1001, 0
   %lcmp.mod1004 = trunc i64 %2 to i1
@@ -1105,7 +1104,7 @@ _ZN13duckdb_brotliL8FastLog2Em.exit.i.i87:        ; preds = %bb.ds, %bb.dr
   %.2133.i.i91 = phi i64 [ %i.bep, %.loopexit129.i.i97 ], [ 704, %_ZN13duckdb_brotliL8FastLog2Em.exit.i.i87 ]
   %i.bep = add nsw i64 %.2133.i.i91, -1           ; 4 uses
   %invariant.gep.i.i92 = getelementptr [4 x i8], ptr %i.ahi, i64 %i.bep
-  %i.beq = mul i64 %i.bep, %.1180.i
+  %i.beq = mul nuw nsw i64 %i.bep, %.1180.i
   %i.ber = getelementptr [8 x i8], ptr %i.bdk, i64 %i.beq
   br label %bb.dt
 
@@ -1508,8 +1507,8 @@ bb.es:                                            ; preds = %.thread403.i.i146
   %i.bnu = tail call noundef ptr @_ZN13duckdb_brotli14BrotliAllocateEPNS_13MemoryManagerEm(ptr noundef %0, i64 noundef 5664) ; 10 uses
   %i.bnv = shl i64 %i.bnj, 2
   tail call void @llvm.memset.p0.i64(ptr align 4 %i.bnl, i8 0, i64 %i.bnv, i1 false)
-  %xtraiter1009 = and i64 %11, 1
-  %unroll_iter1014 = and i64 %11, -2
+  %xtraiter1009 = and i64 %i.bdv, 1
+  %unroll_iter1014 = and i64 %i.bdv, -2
   br label %bb.et
 
 .preheader408.peel.begin.i.i152.unr-lcssa:        ; preds = %bb.et
@@ -1517,7 +1516,7 @@ bb.es:                                            ; preds = %.thread403.i.i146
   br i1 %lcmp.mod1011.not, label %.preheader408.peel.begin.i.i152, label %.epil.preheader1008
 
 .epil.preheader1008:                              ; preds = %.preheader408.peel.begin.i.i152.unr-lcssa
-  %lcmp.mod1013 = trunc i64 %11 to i1
+  %lcmp.mod1013 = trunc i64 %i.bdv to i1
   tail call void @llvm.assume(i1 %lcmp.mod1013)
   %i.bnw = getelementptr inbounds nuw [4 x i8], ptr %i.bnt, i64 %spec.select.i169.i150.1 ; 2 uses
   %i.bnx = load i32, ptr %i.bnw, align 4, !tbaa !6
@@ -1920,7 +1919,7 @@ _ZN13duckdb_brotliL8FastLog2Em.exit.i.i262:       ; preds = %bb.hj, %bb.hi
   %.2133.i.i266 = phi i64 [ %i.cyg, %.loopexit129.i.i272 ], [ 544, %_ZN13duckdb_brotliL8FastLog2Em.exit.i.i262 ]
   %i.cyg = add nsw i64 %.2133.i.i266, -1          ; 4 uses
   %invariant.gep.i.i267 = getelementptr [4 x i8], ptr %i.cba, i64 %i.cyg
-  %i.cyh = mul i64 %i.cyg, %.1180.i260
+  %i.cyh = mul nuw nsw i64 %i.cyg, %.1180.i260
   %i.cyi = getelementptr [8 x i8], ptr %i.cxc, i64 %i.cyh
   br label %bb.hk
 

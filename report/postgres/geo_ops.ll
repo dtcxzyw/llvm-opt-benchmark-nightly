@@ -202,7 +202,8 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #12
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #12
   %i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 16 ; 4 uses
-  %i.j = load <2 x double>, ptr %i.i, align 8     ; 4 uses
+  %i.j = load <2 x double>, ptr %i.i, align 8
+  %5 = shufflevector <2 x double> %i.j, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1> ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.d, i64 4 ; 2 uses
   %i.l = load i32, ptr %i.k, align 4              ; 4 uses
   %i.m = icmp sgt i32 %i.l, 1
@@ -214,28 +215,36 @@ bb.a:
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
   %indvars.iv = phi i64 [ 1, %.lr.ph.preheader ], [ %indvars.iv.next, %.lr.ph ] ; 2 uses
-  %5 = phi <2 x double> [ %i.j, %.lr.ph.preheader ], [ %19, %.lr.ph ] ; 3 uses
-  %6 = phi <2 x double> [ %i.j, %.lr.ph.preheader ], [ %15, %.lr.ph ] ; 3 uses
+  %6 = phi <4 x double> [ %5, %.lr.ph.preheader ], [ %29, %.lr.ph ] ; 4 uses
   %7 = getelementptr inbounds nuw [16 x i8], ptr %i.i, i64 %indvars.iv
-  %8 = fcmp ord <2 x double> %6, zeroinitializer
-  %9 = fcmp ord <2 x double> %5, zeroinitializer
-  %10 = load <2 x double>, ptr %7, align 8        ; 5 uses
-  %11 = fcmp uno <2 x double> %10, zeroinitializer ; 2 uses
-  %12 = fcmp ogt <2 x double> %10, %6
-  %13 = or <2 x i1> %11, %12
-  %14 = and <2 x i1> %8, %13
-  %15 = select <2 x i1> %14, <2 x double> %10, <2 x double> %6 ; 2 uses
-  %16 = fcmp uge <2 x double> %10, %5
-  %17 = and <2 x i1> %9, %16
-  %18 = or <2 x i1> %17, %11
-  %19 = select <2 x i1> %18, <2 x double> %5, <2 x double> %10 ; 2 uses
+  %8 = load <2 x double>, ptr %7, align 8
+  %9 = shufflevector <2 x double> %8, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison> ; 4 uses
+  %10 = shufflevector <4 x double> %9, <4 x double> %6, <4 x i32> <i32 0, i32 1, i32 6, i32 7> ; 3 uses
+  %11 = fcmp uno <4 x double> %10, zeroinitializer
+  %12 = fcmp ord <4 x double> %10, zeroinitializer
+  %13 = shufflevector <4 x i1> %11, <4 x i1> %12, <4 x i32> <i32 0, i32 1, i32 6, i32 7> ; 2 uses
+  %14 = shufflevector <4 x double> %9, <4 x double> <double 0.000000e+00, double 0.000000e+00, double poison, double poison>, <4 x i32> <i32 4, i32 5, i32 0, i32 1> ; 2 uses
+  %15 = fcmp ord <4 x double> %14, %6
+  %16 = fcmp ogt <4 x double> %14, %6
+  %17 = shufflevector <4 x i1> %15, <4 x i1> %16, <4 x i32> <i32 0, i32 1, i32 6, i32 7> ; 2 uses
+  %18 = shufflevector <4 x double> %9, <4 x double> <double poison, double poison, double 0.000000e+00, double 0.000000e+00>, <4 x i32> <i32 0, i32 1, i32 6, i32 7> ; 2 uses
+  %19 = shufflevector <4 x double> %6, <4 x double> %9, <4 x i32> <i32 0, i32 1, i32 4, i32 5> ; 3 uses
+  %20 = fcmp uge <4 x double> %18, %19
+  %21 = fcmp uno <4 x double> %18, %19
+  %22 = shufflevector <4 x i1> %20, <4 x i1> %21, <4 x i32> <i32 0, i32 1, i32 6, i32 7> ; 2 uses
+  %23 = and <4 x i1> %22, %17
+  %24 = or <4 x i1> %22, %17
+  %25 = shufflevector <4 x i1> %23, <4 x i1> %24, <4 x i32> <i32 0, i32 1, i32 6, i32 7> ; 2 uses
+  %26 = or <4 x i1> %25, %13
+  %27 = and <4 x i1> %25, %13
+  %28 = shufflevector <4 x i1> %26, <4 x i1> %27, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %29 = select <4 x i1> %28, <4 x double> %19, <4 x double> %10 ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !31
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.a
-  %20 = phi <2 x double> [ %i.j, %bb.a ], [ %19, %.lr.ph ]
-  %21 = phi <2 x double> [ %i.j, %bb.a ], [ %15, %.lr.ph ]
+  %30 = phi <4 x double> [ %5, %bb.a ], [ %29, %.lr.ph ] ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.h, i64 16 ; 4 uses
   %i.o = load <2 x double>, ptr %i.n, align 8
   %i.p = shufflevector <2 x double> %i.o, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1> ; 2 uses
@@ -279,14 +288,11 @@ bb.a:
   br i1 %exitcond140.not, label %._crit_edge117, label %.lr.ph116, !llvm.loop !32
 
 ._crit_edge117:                                   ; preds = %.lr.ph116, %._crit_edge
-  %i.ar = phi <4 x double> [ %i.p, %._crit_edge ], [ %i.aq, %.lr.ph116 ]
-  %22 = shufflevector <4 x double> %i.ar, <4 x double> poison, <4 x i32> <i32 2, i32 0, i32 3, i32 1> ; 2 uses
-  %23 = shufflevector <2 x double> %21, <2 x double> poison, <4 x i32> <i32 0, i32 poison, i32 1, i32 poison>
-  %24 = shufflevector <4 x double> %22, <4 x double> %23, <4 x i32> <i32 0, i32 4, i32 2, i32 6>
-  %i.as = fadd <4 x double> %24, splat (double f0x3EB0C6F7A0B5ED8D)
-  %25 = shufflevector <2 x double> %20, <2 x double> poison, <4 x i32> <i32 0, i32 poison, i32 1, i32 poison>
-  %26 = shufflevector <4 x double> %25, <4 x double> %22, <4 x i32> <i32 0, i32 5, i32 2, i32 7>
-  %i.at = fcmp ole <4 x double> %26, %i.as
+  %i.ar = phi <4 x double> [ %i.p, %._crit_edge ], [ %i.aq, %.lr.ph116 ] ; 2 uses
+  %31 = shufflevector <4 x double> %i.ar, <4 x double> %30, <4 x i32> <i32 2, i32 6, i32 3, i32 7>
+  %i.as = fadd <4 x double> %31, splat (double f0x3EB0C6F7A0B5ED8D)
+  %32 = shufflevector <4 x double> %30, <4 x double> %i.ar, <4 x i32> <i32 0, i32 4, i32 1, i32 5>
+  %i.at = fcmp ole <4 x double> %32, %i.as
   %i.au = icmp sgt i32 %i.l, 0
   %i.av = freeze <4 x i1> %i.at
   %i.aw = bitcast <4 x i1> %i.av to i4

@@ -205,12 +205,12 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 ._crit_edge:                                      ; preds = %.lr.ph.split.split, %.lr.ph.split.split.us, %._crit_edge.loopexit, %bb.a
   %.sroa.10.2 = phi float [ f0xFF7FFFFF, %bb.a ], [ %i.av, %._crit_edge.loopexit ], [ %i.as, %.lr.ph.split.split.us ], [ %i.cl, %.lr.ph.split.split ]
   %.sroa.0.2 = phi float [ f0xFF7FFFFF, %bb.a ], [ %i.aw, %._crit_edge.loopexit ], [ %i.aq, %.lr.ph.split.split.us ], [ %i.cj, %.lr.ph.split.split ]
-  %i.ax = phi <4 x float> [ <float f0xFF7FFFFF, float f0x7F7FFFFF, float f0x7F7FFFFF, float f0x7F7FFFFF>, %bb.a ], [ %i.s, %._crit_edge.loopexit ], [ %i.at, %.lr.ph.split.split.us ], [ %i.cm, %.lr.ph.split.split ] ; 8 uses
-  %i.ay = extractelement <4 x float> %i.ax, i64 1 ; 2 uses
+  %i.ax = phi <4 x float> [ <float f0xFF7FFFFF, float f0x7F7FFFFF, float f0x7F7FFFFF, float f0x7F7FFFFF>, %bb.a ], [ %i.s, %._crit_edge.loopexit ], [ %i.at, %.lr.ph.split.split.us ], [ %i.cm, %.lr.ph.split.split ] ; 9 uses
+  %i.ay = extractelement <4 x float> %i.ax, i64 1
   %i.az = fsub float %.sroa.0.2, %i.ay            ; 2 uses
   %i.ba = fcmp olt float %i.az, 0.000000e+00
   %i.bb = select i1 %i.ba, float 0.000000e+00, float %i.az ; 2 uses
-  %i.bc = extractelement <4 x float> %i.ax, i64 2 ; 2 uses
+  %i.bc = extractelement <4 x float> %i.ax, i64 2
   %i.bd = fsub float %.sroa.10.2, %i.bc           ; 2 uses
   %i.be = fcmp olt float %i.bd, %i.bb
   %i.bf = select i1 %i.be, float %i.bb, float %i.bd ; 2 uses
@@ -367,9 +367,8 @@ middle.block:                                     ; preds = %vector.body
   br i1 %.not76, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %.loopexit
-  store float %i.ay, ptr %5, align 4, !tbaa !44
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 4
-  store float %i.bc, ptr %6, align 4, !tbaa !44
+  %6 = shufflevector <4 x float> %i.ax, <4 x float> poison, <2 x i32> <i32 1, i32 2>
+  store <2 x float> %6, ptr %5, align 4, !tbaa !44
   %i.ez = getelementptr inbounds nuw i8, ptr %5, i64 8
   store float %i.bh, ptr %i.ez, align 4, !tbaa !44
   br label %bb.g
@@ -772,13 +771,13 @@ declare float @llvm.sqrt.f32(float) #10
 declare i64 @llvm.vector.reduce.add.v2i64(<2 x i64>) #10
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <4 x float> @llvm.fmuladd.v4f32(<4 x float>, <4 x float>, <4 x float>) #10
+declare <2 x float> @llvm.fmuladd.v2f32(<2 x float>, <2 x float>, <2 x float>) #10
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <8 x float> @llvm.fmuladd.v8f32(<8 x float>, <8 x float>, <8 x float>) #10
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x float> @llvm.fmuladd.v2f32(<2 x float>, <2 x float>, <2 x float>) #10
+declare <4 x float> @llvm.fmuladd.v4f32(<4 x float>, <4 x float>, <4 x float>) #10
 
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

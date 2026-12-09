@@ -205,19 +205,15 @@ bb.g:                                             ; preds = %bb.f, %bb.e, %_ZN5f
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 16
   store <2 x i64> %i.aw, ptr %0, align 8
   store <2 x i64> %i.ay, ptr %i.an, align 8
-  %27 = extractelement <2 x i64> %i.aw, i64 0
-  %28 = add i64 %27, 1
-  %29 = extractelement <2 x i64> %i.aw, i64 1
-  %30 = add i64 %29, 1
+  %27 = add <2 x i64> %i.aw, splat (i64 1)
   %i.ao = extractelement <2 x i64> %i.ay, i64 0
   %i.ap = extractelement <2 x i64> %i.ay, i64 1
   br label %._crit_edge.i
 
 ._crit_edge.i:                                    ; preds = %._crit_edge.i.loopexit, %bb.g
-  %.pre165.i = phi i64 [ 1, %bb.g ], [ %30, %._crit_edge.i.loopexit ] ; 2 uses
   %i.aq = phi i64 [ 0, %bb.g ], [ %i.ao, %._crit_edge.i.loopexit ] ; 4 uses
-  %i.ar = phi i64 [ 1, %bb.g ], [ %28, %._crit_edge.i.loopexit ] ; 4 uses
-  %.promoted = phi i64 [ 0, %bb.g ], [ %i.ap, %._crit_edge.i.loopexit ] ; 2 uses
+  %i.ar = phi i64 [ 0, %bb.g ], [ %i.ap, %._crit_edge.i.loopexit ] ; 2 uses
+  %28 = phi <2 x i64> [ splat (i64 1), %bb.g ], [ %27, %._crit_edge.i.loopexit ] ; 4 uses
   %.sroa.speculated.i = tail call i32 @llvm.smax.i32(i32 %.028.i, i32 %spec.select.i.i) ; 8 uses
   %i.as = trunc nuw i8 %.145.i to i1
   br i1 %i.as, label %bb.i, label %bb.x
@@ -229,7 +225,7 @@ bb.h:                                             ; preds = %bb.h, %.lr.ph.i
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #20, !noalias !861
   call fastcc void @_ZN5faiss12_GLOBAL__N_126greedy_update_nearest_implINS_4CMinIflEEEENS_9HNSWStatsERKNS_4HNSWERNS_16DistanceComputerEiRiRf(ptr dead_on_unwind noalias nonnull writable align 8 %21, ptr noundef nonnull readonly align 8 dereferenceable(5206) %1, ptr noundef nonnull align 8 dereferenceable(8) %2, i32 noundef %.043106.i, ptr noundef nonnull align 4 dereferenceable(4) %i.j, ptr noundef nonnull align 4 dereferenceable(4) %i.k), !noalias !861
   %i.av = load <2 x i64>, ptr %21, align 16, !tbaa !69, !noalias !861
-  %i.aw = add <2 x i64> %i.av, %i.at              ; 4 uses
+  %i.aw = add <2 x i64> %i.av, %i.at              ; 3 uses
   %i.ax = load <2 x i64>, ptr %i.am, align 16, !tbaa !69, !noalias !861
   %i.ay = add <2 x i64> %i.ax, %i.au              ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %21) #20, !noalias !861
@@ -500,7 +496,7 @@ _ZN5faiss18VisitedTableVector3setEm.exit.i.i.i:   ; preds = %bb.ad, %bb.ac
   br label %bb.ae
 
 bb.ae:                                            ; preds = %._crit_edge133.i.i.i, %.lr.ph136.i.i.i
-  %i.ec = phi i64 [ %.promoted, %.lr.ph136.i.i.i ], [ %i.gt, %._crit_edge133.i.i.i ]
+  %i.ec = phi i64 [ %i.ar, %.lr.ph136.i.i.i ], [ %i.gt, %._crit_edge133.i.i.i ]
   %.pr.i.i.i = phi ptr [ %i.dn, %.lr.ph136.i.i.i ], [ %i.gu, %._crit_edge133.i.i.i ] ; 3 uses
   %.064135.i.i.i = phi i32 [ 0, %.lr.ph136.i.i.i ], [ %.367.lcssa.i.i.i, %._crit_edge133.i.i.i ] ; 4 uses
   %i.ed = load float, ptr %.pr.i.i.i, align 4, !tbaa !213, !noalias !861
@@ -718,7 +714,8 @@ bb.aq:                                            ; preds = %bb.ap, %.loopexit.s
   br label %.loopexit.split-lp92.i.i.i
 
 .thread.i.i.i:                                    ; preds = %bb.ae
-  store i64 %i.ar, ptr %0, align 8, !tbaa !207, !alias.scope !861, !noalias !867
+  %29 = extractelement <2 x i64> %28, i64 0
+  store i64 %29, ptr %0, align 8, !tbaa !207, !alias.scope !861, !noalias !867
   %i.gx = sext i32 %.064135.i.i.i to i64
   %i.gy = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.gz = add i64 %i.aq, %i.gx
@@ -732,9 +729,7 @@ bb.aq:                                            ; preds = %bb.ap, %.loopexit.s
 .loopexit.i.i.i:                                  ; preds = %.loopexit.i.loopexit.i.i, %_ZN5faiss18VisitedTableVector3setEm.exit.i.i.i
   %.064117.ph.i.i.i = phi i64 [ 0, %_ZN5faiss18VisitedTableVector3setEm.exit.i.i.i ], [ %i.ha, %.loopexit.i.loopexit.i.i ]
   %.ph.i.i.i = phi ptr [ %i.dn, %_ZN5faiss18VisitedTableVector3setEm.exit.i.i.i ], [ %i.gu, %.loopexit.i.loopexit.i.i ] ; 2 uses
-  store i64 %i.ar, ptr %0, align 8, !tbaa !207, !alias.scope !861, !noalias !867
-  %31 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.pre165.i, ptr %31, align 8, !tbaa !208, !alias.scope !861, !noalias !867
+  store <2 x i64> %28, ptr %0, align 8, !tbaa !69, !alias.scope !861, !noalias !867
   %i.hb = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.hc = add i64 %.064117.ph.i.i.i, %i.aq
   store i64 %i.hc, ptr %i.hb, align 8, !tbaa !185, !alias.scope !861, !noalias !867
@@ -887,7 +882,7 @@ _ZN5faiss15VisitedTableSet3setEm.exit.i.i.i:      ; preds = %bb.bc
   br label %bb.bd
 
 bb.bd:                                            ; preds = %._crit_edge156.i.i.i, %.lr.ph159.i.i.i
-  %i.jd = phi i64 [ %.promoted, %.lr.ph159.i.i.i ], [ %i.mh, %._crit_edge156.i.i.i ] ; 7 uses
+  %i.jd = phi i64 [ %i.ar, %.lr.ph159.i.i.i ], [ %i.mh, %._crit_edge156.i.i.i ] ; 7 uses
   %.pr.i.i67.i = phi ptr [ %i.il, %.lr.ph159.i.i.i ], [ %i.mi, %._crit_edge156.i.i.i ] ; 3 uses
   %.064158.i.i.i = phi i32 [ 0, %.lr.ph159.i.i.i ], [ %.367.lcssa.i.i69.i, %._crit_edge156.i.i.i ] ; 4 uses
   %i.je = load float, ptr %.pr.i.i67.i, align 4, !tbaa !213, !noalias !861
@@ -1171,7 +1166,8 @@ bb.br:                                            ; preds = %bb.bq
 
 .thread.i.i89.i:                                  ; preds = %bb.bd
   store i64 %i.jd, ptr %i.jc, align 8
-  store i64 %i.ar, ptr %0, align 8, !tbaa !207, !alias.scope !861, !noalias !873
+  %30 = extractelement <2 x i64> %28, i64 0
+  store i64 %30, ptr %0, align 8, !tbaa !207, !alias.scope !861, !noalias !873
   %i.ml = sext i32 %.064158.i.i.i to i64
   %i.mm = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.mn = add i64 %i.aq, %i.ml
@@ -1186,9 +1182,7 @@ bb.br:                                            ; preds = %bb.bq
 .loopexit.i.i71.i:                                ; preds = %.loopexit.i.loopexit.i70.i, %_ZN5faiss15VisitedTableSet3setEm.exit.i.i.i
   %.064140.ph.i.i.i = phi i64 [ 0, %_ZN5faiss15VisitedTableSet3setEm.exit.i.i.i ], [ %i.mo, %.loopexit.i.loopexit.i70.i ]
   %.ph.i.i72.i = phi ptr [ %i.il, %_ZN5faiss15VisitedTableSet3setEm.exit.i.i.i ], [ %i.mi, %.loopexit.i.loopexit.i70.i ] ; 2 uses
-  store i64 %i.ar, ptr %0, align 8, !tbaa !207, !alias.scope !861, !noalias !873
-  %32 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.pre165.i, ptr %32, align 8, !tbaa !208, !alias.scope !861, !noalias !873
+  store <2 x i64> %28, ptr %0, align 8, !tbaa !69, !alias.scope !861, !noalias !873
   %i.mp = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.mq = add i64 %.064140.ph.i.i.i, %i.aq
   store i64 %i.mq, ptr %i.mp, align 8, !tbaa !185, !alias.scope !861, !noalias !873

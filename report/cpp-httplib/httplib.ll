@@ -205,7 +205,7 @@ bb.k:                                             ; preds = %bb.l, %_ZNSt13rando
   %i.at = lshr i64 %store_forwarded, 30
   %i.au = xor i64 %i.at, %store_forwarded
   %i.av = mul nuw nsw i64 %i.au, 1812433253
-  %i.aw = add nuw i64 %i.av, %.011.i.i            ; 2 uses
+  %i.aw = add nuw nsw i64 %i.av, %.011.i.i        ; 2 uses
   %i.ax = and i64 %i.aw, 4294967295               ; 2 uses
   store i64 %i.ax, ptr %i.as, align 8, !tbaa !214
   %i.ay = add nuw nsw i64 %.011.i.i, 1            ; 3 uses
@@ -608,7 +608,7 @@ bb.c:                                             ; preds = %bb.d, %_ZNSt13rando
   %i.f = lshr i64 %store_forwarded, 30
   %i.g = xor i64 %i.f, %store_forwarded
   %i.h = mul nuw nsw i64 %i.g, 1812433253
-  %i.i = add nuw i64 %i.h, %.011.i.i              ; 2 uses
+  %i.i = add nuw nsw i64 %i.h, %.011.i.i          ; 2 uses
   %i.j = and i64 %i.i, 4294967295                 ; 2 uses
   store i64 %i.j, ptr %i.e, align 8, !tbaa !214
   %i.k = add nuw nsw i64 %.011.i.i, 1             ; 3 uses

@@ -1,8 +1,8 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/qemu/original/qht-bench?download=true
 inline.NumInlined: 57
 inline.NumDeleted: 18
-loop-unroll.NumRuntimeUnrolled: 1
-loop-unroll.NumUnrolled: 1
+loop-unroll.NumRuntimeUnrolled: 2
+loop-unroll.NumUnrolled: 2
 begin_hunk_0_@main:bb.a
   %i.fg = load i32, ptr @n_rz_threads, align 4
   %i.fh = tail call i32 (i32, ptr, ...) @__printf_chk(i32 noundef 1, ptr noundef nonnull @.str.20, i32 noundef %i.fg) #15 ; 0 uses
@@ -204,7 +204,7 @@ run_test.exit.loopexit:                           ; preds = %.lr.ph15.i
   br label %run_test.exit
 
 run_test.exit:                                    ; preds = %run_test.exit.loopexit, %.preheader.i5
-  %i.jg = phi i32 [ %i.je, %run_test.exit.loopexit ], [ 0, %.preheader.i5 ] ; 2 uses
+  %i.jg = phi i32 [ %i.je, %run_test.exit.loopexit ], [ 0, %.preheader.i5 ] ; 4 uses
   %i.jh = phi i32 [ %.pre, %run_test.exit.loopexit ], [ %i.iq, %.preheader.i5 ] ; 4 uses
   %i.ji = load ptr, ptr @rw_info, align 8         ; 3 uses
   %i.jj = icmp sgt i32 %i.jh, 0
@@ -253,96 +253,108 @@ add_stats.exit.i.loopexit.unr-lcssa:              ; preds = %bb.af
   br label %add_stats.exit.i
 
 add_stats.exit.i:                                 ; preds = %.epil.preheader, %add_stats.exit.i.loopexit.unr-lcssa, %run_test.exit
-  %i.jy = phi <8 x i64> [ zeroinitializer, %run_test.exit ], [ %i.jt, %add_stats.exit.i.loopexit.unr-lcssa ], [ %i.jx, %.epil.preheader ] ; 8 uses
-  %i.jz = load ptr, ptr @rz_info, align 8
+  %i.jy = phi <8 x i64> [ zeroinitializer, %run_test.exit ], [ %i.jt, %add_stats.exit.i.loopexit.unr-lcssa ], [ %i.jx, %.epil.preheader ] ; 2 uses
+  %i.jz = load ptr, ptr @rz_info, align 8         ; 3 uses
   %i.ka = icmp sgt i32 %i.jg, 0
-  %2 = extractelement <8 x i64> %i.jy, i64 0      ; 2 uses
-  %3 = extractelement <8 x i64> %i.jy, i64 1      ; 2 uses
-  %4 = extractelement <8 x i64> %i.jy, i64 2      ; 2 uses
-  %5 = extractelement <8 x i64> %i.jy, i64 3      ; 2 uses
-  %6 = extractelement <8 x i64> %i.jy, i64 4      ; 2 uses
-  %7 = extractelement <8 x i64> %i.jy, i64 5      ; 2 uses
-  %8 = extractelement <8 x i64> %i.jy, i64 6      ; 2 uses
-  %9 = extractelement <8 x i64> %i.jy, i64 7      ; 2 uses
-  br i1 %i.ka, label %.lr.ph.i2.i.a, label %add_stats.exit15.i.a
+  %2 = shufflevector <8 x i64> %i.jy, <8 x i64> poison, <4 x i32> <i32 2, i32 3, i32 4, i32 5> ; 3 uses
+  %3 = shufflevector <8 x i64> %i.jy, <8 x i64> poison, <4 x i32> <i32 0, i32 1, i32 6, i32 7> ; 3 uses
+  br i1 %i.ka, label %.lr.ph.i2.i, label %add_stats.exit15.i
 
-.lr.ph.i2.i.a:                                    ; preds = %add_stats.exit.i
-  %wide.trip.count.i11.i = zext nneg i32 %i.jg to i64
+.lr.ph.i2.i:                                      ; preds = %add_stats.exit.i
+  %wide.trip.count.i11.i = zext nneg i32 %i.jg to i64 ; 2 uses
+  %xtraiter105 = and i64 %wide.trip.count.i11.i, 1
+  %4 = icmp eq i32 %i.jg, 1
+  br i1 %4, label %add_stats.exit15.i.a, label %.lr.ph.i2.i.a
+
+.lr.ph.i2.i.a:                                    ; preds = %.lr.ph.i2.i
+  %unroll_iter114 = and i64 %wide.trip.count.i11.i, 2147483646
   br label %bb.ag
 
 bb.ag:                                            ; preds = %bb.ag, %.lr.ph.i2.i.a
-  %indvars.iv.i12.i = phi i64 [ 0, %.lr.ph.i2.i.a ], [ %indvars.iv.next.i13.i, %bb.ag ] ; 2 uses
-  %10 = phi i64 [ %9, %.lr.ph.i2.i.a ], [ %i.kk, %bb.ag ]
-  %11 = phi i64 [ %8, %.lr.ph.i2.i.a ], [ %30, %bb.ag ]
-  %12 = phi i64 [ %7, %.lr.ph.i2.i.a ], [ %28, %bb.ag ]
-  %13 = phi i64 [ %6, %.lr.ph.i2.i.a ], [ %26, %bb.ag ]
-  %i.kb = phi i64 [ %5, %.lr.ph.i2.i.a ], [ %24, %bb.ag ]
-  %14 = phi i64 [ %4, %.lr.ph.i2.i.a ], [ %21, %bb.ag ]
-  %15 = phi i64 [ %3, %.lr.ph.i2.i.a ], [ %19, %bb.ag ]
-  %i.kc = phi i64 [ %2, %.lr.ph.i2.i.a ], [ %17, %bb.ag ]
-  %i.kd = getelementptr inbounds nuw [128 x i8], ptr %i.jz, i64 %indvars.iv.i12.i ; 8 uses
+  %i.kb = phi i64 [ 0, %.lr.ph.i2.i.a ], [ %i.kk, %bb.ag ] ; 3 uses
+  %5 = phi <4 x i64> [ %2, %.lr.ph.i2.i.a ], [ %15, %bb.ag ]
+  %6 = phi <4 x i64> [ %3, %.lr.ph.i2.i.a ], [ %19, %bb.ag ]
+  %i.kc = phi i64 [ 0, %.lr.ph.i2.i.a ], [ %indvars.iv.next.i13.i, %bb.ag ]
+  %i.kd = getelementptr inbounds nuw [128 x i8], ptr %i.jz, i64 %i.kb ; 3 uses
   %i.ke = getelementptr inbounds nuw i8, ptr %i.kd, i64 8
-  %16 = load i64, ptr %i.ke, align 8
-  %17 = add i64 %16, %i.kc                        ; 2 uses
-  %i.kf = getelementptr inbounds nuw i8, ptr %i.kd, i64 16
-  %18 = load i64, ptr %i.kf, align 8
-  %19 = add i64 %18, %15                          ; 2 uses
-  %i.kg = getelementptr inbounds nuw i8, ptr %i.kd, i64 24
-  %20 = load i64, ptr %i.kg, align 8
-  %21 = add i64 %20, %14                          ; 2 uses
-  %22 = getelementptr inbounds nuw i8, ptr %i.kd, i64 32
-  %23 = load i64, ptr %22, align 8
-  %24 = add i64 %23, %i.kb                        ; 2 uses
-  %i.kh = getelementptr inbounds nuw i8, ptr %i.kd, i64 40
-  %25 = load i64, ptr %i.kh, align 8
-  %26 = add i64 %25, %13                          ; 2 uses
-  %i.ki = getelementptr inbounds nuw i8, ptr %i.kd, i64 48
-  %27 = load i64, ptr %i.ki, align 8
-  %28 = add i64 %27, %12                          ; 2 uses
-  %i.kj = getelementptr inbounds nuw i8, ptr %i.kd, i64 56
-  %29 = load i64, ptr %i.kj, align 8
-  %30 = add i64 %29, %11                          ; 2 uses
-  %31 = getelementptr inbounds nuw i8, ptr %i.kd, i64 64
-  %32 = load i64, ptr %31, align 8
-  %i.kk = add i64 %32, %10                        ; 2 uses
-  %indvars.iv.next.i13.i = add nuw nsw i64 %indvars.iv.i12.i, 1 ; 2 uses
-  %exitcond.not.i14.i = icmp eq i64 %indvars.iv.next.i13.i, %wide.trip.count.i11.i
-  br i1 %exitcond.not.i14.i, label %add_stats.exit15.i.a, label %bb.ag, !llvm.loop !24
+  %i.kf = getelementptr inbounds nuw i8, ptr %i.kd, i64 24
+  %7 = load <4 x i64>, ptr %i.kf, align 8
+  %8 = add <4 x i64> %7, %5
+  %i.kg = getelementptr inbounds nuw i8, ptr %i.kd, i64 56
+  %9 = load <2 x i64>, ptr %i.ke, align 8
+  %10 = load <2 x i64>, ptr %i.kg, align 8
+  %11 = shufflevector <2 x i64> %9, <2 x i64> %10, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
+  %12 = add <4 x i64> %11, %6
+  %13 = getelementptr inbounds nuw [128 x i8], ptr %i.jz, i64 %i.kb ; 3 uses
+  %i.kh = getelementptr inbounds nuw i8, ptr %13, i64 136
+  %i.ki = getelementptr inbounds nuw i8, ptr %13, i64 152
+  %14 = load <4 x i64>, ptr %i.ki, align 8
+  %15 = add <4 x i64> %14, %8                     ; 3 uses
+  %i.kj = getelementptr inbounds nuw i8, ptr %13, i64 184
+  %16 = load <2 x i64>, ptr %i.kh, align 8
+  %17 = load <2 x i64>, ptr %i.kj, align 8
+  %18 = shufflevector <2 x i64> %16, <2 x i64> %17, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
+  %19 = add <4 x i64> %18, %12                    ; 3 uses
+  %i.kk = add nuw nsw i64 %i.kb, 2                ; 2 uses
+  %indvars.iv.next.i13.i = add i64 %i.kc, 2       ; 2 uses
+  %exitcond.not.i14.i = icmp eq i64 %indvars.iv.next.i13.i, %unroll_iter114
+  br i1 %exitcond.not.i14.i, label %add_stats.exit15.i.loopexit.unr-lcssa, label %bb.ag, !llvm.loop !24
 
-add_stats.exit15.i.a:                             ; preds = %bb.ag, %add_stats.exit.i
-  %.sroa.0.1.i = phi i64 [ %2, %add_stats.exit.i ], [ %17, %bb.ag ] ; 2 uses
-  %.sroa.9.1.i = phi i64 [ %3, %add_stats.exit.i ], [ %19, %bb.ag ]
-  %.sroa.15.1.i = phi i64 [ %4, %add_stats.exit.i ], [ %21, %bb.ag ] ; 3 uses
-  %.sroa.21.1.i = phi i64 [ %5, %add_stats.exit.i ], [ %24, %bb.ag ] ; 2 uses
-  %.sroa.27.1.i = phi i64 [ %6, %add_stats.exit.i ], [ %26, %bb.ag ] ; 3 uses
-  %.sroa.33.1.i = phi i64 [ %7, %add_stats.exit.i ], [ %28, %bb.ag ] ; 2 uses
-  %.sroa.39.1.i = phi i64 [ %8, %add_stats.exit.i ], [ %30, %bb.ag ] ; 3 uses
-  %.sroa.44.1.i = phi i64 [ %9, %add_stats.exit.i ], [ %i.kk, %bb.ag ]
-  %33 = tail call i32 (i32, ptr, ...) @__printf_chk(i32 noundef 1, ptr noundef nonnull @.str.30) #15 ; 0 uses
-  %34 = load double, ptr @resize_rate, align 8
-  %35 = fcmp une double %34, 0.000000e+00
-  br i1 %35, label %bb.ah, label %pr_stats.exit
+add_stats.exit15.i.loopexit.unr-lcssa:            ; preds = %bb.ag
+  %lcmp.mod110.not = icmp eq i64 %xtraiter105, 0
+  br i1 %lcmp.mod110.not, label %add_stats.exit15.i, label %add_stats.exit15.i.a
 
-bb.ah:                                            ; preds = %add_stats.exit15.i.a
-  %i.kl = uitofp i64 %.sroa.39.1.i to double
-  %i.km = add i64 %.sroa.44.1.i, %.sroa.39.1.i    ; 2 uses
+add_stats.exit15.i.a:                             ; preds = %add_stats.exit15.i.loopexit.unr-lcssa, %.lr.ph.i2.i
+  %.sroa.0.1.i = phi i64 [ 0, %.lr.ph.i2.i ], [ %i.kk, %add_stats.exit15.i.loopexit.unr-lcssa ]
+  %.epil.init107 = phi <4 x i64> [ %2, %.lr.ph.i2.i ], [ %15, %add_stats.exit15.i.loopexit.unr-lcssa ]
+  %.epil.init109 = phi <4 x i64> [ %3, %.lr.ph.i2.i ], [ %19, %add_stats.exit15.i.loopexit.unr-lcssa ]
+  %lcmp.mod113 = trunc i32 %i.jg to i1
+  tail call void @llvm.assume(i1 %lcmp.mod113)
+  %20 = getelementptr inbounds nuw [128 x i8], ptr %i.jz, i64 %.sroa.0.1.i ; 3 uses
+  %21 = getelementptr inbounds nuw i8, ptr %20, i64 8
+  %22 = getelementptr inbounds nuw i8, ptr %20, i64 24
+  %23 = load <4 x i64>, ptr %22, align 8
+  %24 = add <4 x i64> %23, %.epil.init107
+  %25 = getelementptr inbounds nuw i8, ptr %20, i64 56
+  %26 = load <2 x i64>, ptr %21, align 8
+  %27 = load <2 x i64>, ptr %25, align 8
+  %28 = shufflevector <2 x i64> %26, <2 x i64> %27, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
+  %29 = add <4 x i64> %28, %.epil.init109
+  br label %add_stats.exit15.i
+
+add_stats.exit15.i:                               ; preds = %add_stats.exit15.i.a, %add_stats.exit15.i.loopexit.unr-lcssa, %add_stats.exit.i
+  %30 = phi <4 x i64> [ %2, %add_stats.exit.i ], [ %15, %add_stats.exit15.i.loopexit.unr-lcssa ], [ %24, %add_stats.exit15.i.a ] ; 5 uses
+  %31 = phi <4 x i64> [ %3, %add_stats.exit.i ], [ %19, %add_stats.exit15.i.loopexit.unr-lcssa ], [ %29, %add_stats.exit15.i.a ] ; 4 uses
+  %32 = tail call i32 (i32, ptr, ...) @__printf_chk(i32 noundef 1, ptr noundef nonnull @.str.30) #15 ; 0 uses
+  %33 = load double, ptr @resize_rate, align 8
+  %34 = fcmp une double %33, 0.000000e+00
+  br i1 %34, label %bb.ah, label %pr_stats.exit
+
+bb.ah:                                            ; preds = %add_stats.exit15.i
+  %35 = extractelement <4 x i64> %31, i64 2       ; 3 uses
+  %i.kl = uitofp i64 %35 to double
+  %36 = extractelement <4 x i64> %31, i64 3
+  %i.km = add i64 %36, %35                        ; 2 uses
   %i.kn = uitofp i64 %i.km to double
   %i.ko = fdiv double %i.kl, %i.kn
   %i.kp = fmul double %i.ko, 1.000000e+02
-  %i.kq = tail call i32 (i32, ptr, ...) @__printf_chk(i32 noundef 1, ptr noundef nonnull @.str.31, i64 noundef %.sroa.39.1.i, double noundef %i.kp, i64 noundef %i.km) #15 ; 0 uses
+  %i.kq = tail call i32 (i32, ptr, ...) @__printf_chk(i32 noundef 1, ptr noundef nonnull @.str.31, i64 noundef %35, double noundef %i.kp, i64 noundef %i.km) #15 ; 0 uses
   br label %pr_stats.exit
 
-pr_stats.exit:                                    ; preds = %add_stats.exit15.i.a, %bb.ah
-  %i.kr = uitofp i64 %.sroa.0.1.i to double       ; 2 uses
+pr_stats.exit:                                    ; preds = %add_stats.exit15.i, %bb.ah
+  %37 = extractelement <4 x i64> %31, i64 0       ; 2 uses
+  %i.kr = uitofp i64 %37 to double                ; 2 uses
   %i.ks = fdiv double %i.kr, 1.000000e+06
-  %i.kt = add i64 %.sroa.9.1.i, %.sroa.0.1.i      ; 2 uses
-  %36 = insertelement <2 x i64> poison, i64 %i.kt, i64 0
-  %i.ku = insertelement <2 x i64> %36, i64 %.sroa.15.1.i, i64 1
+  %38 = extractelement <4 x i64> %31, i64 1
+  %i.kt = add i64 %38, %37                        ; 2 uses
+  %39 = shufflevector <4 x i64> %30, <4 x i64> poison, <2 x i32> <i32 3, i32 0> ; 2 uses
+  %i.ku = insertelement <2 x i64> %39, i64 %i.kt, i64 0
   %i.kv = uitofp <2 x i64> %i.ku to <2 x double>  ; 3 uses
   %i.kw = fdiv <2 x double> %i.kv, splat (double 1.000000e+06) ; 2 uses
   %i.kx = extractelement <2 x double> %i.kw, i64 0
-  %37 = add i64 %.sroa.21.1.i, %.sroa.15.1.i
-  %i.ky = uitofp i64 %37 to double                ; 2 uses
+  %40 = shufflevector <4 x i64> %30, <4 x i64> poison, <2 x i32> <i32 0, i32 1>
+  %41 = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %40)
+  %i.ky = uitofp i64 %41 to double                ; 2 uses
   %i.kz = insertelement <2 x double> %i.kv, double %i.kr, i64 0
   %i.la = insertelement <2 x double> %i.kv, double %i.ky, i64 1
   %i.lb = fdiv <2 x double> %i.kz, %i.la
@@ -353,22 +365,21 @@ pr_stats.exit:                                    ; preds = %add_stats.exit15.i.
   %i.lg = extractelement <2 x double> %i.kw, i64 1
   %i.lh = extractelement <2 x double> %i.lc, i64 1
   %i.li = tail call i32 (i32, ptr, ...) @__printf_chk(i32 noundef 1, ptr noundef nonnull @.str.33, double noundef %i.lg, double noundef %i.lh, double noundef %i.lf) #15 ; 0 uses
-  %38 = uitofp i64 %.sroa.27.1.i to double        ; 2 uses
-  %39 = fdiv double %38, 1.000000e+06
-  %40 = add i64 %i.kt, %.sroa.15.1.i
-  %41 = add i64 %40, %.sroa.21.1.i
-  %42 = add i64 %41, %.sroa.27.1.i
-  %43 = add i64 %.sroa.33.1.i, %.sroa.27.1.i
-  %44 = add i64 %42, %.sroa.33.1.i
-  %i.lj = insertelement <2 x i64> poison, i64 %43, i64 0
-  %45 = insertelement <2 x i64> %i.lj, i64 %44, i64 1
-  %i.lk = uitofp <2 x i64> %45 to <2 x double>    ; 2 uses
+  %42 = extractelement <4 x i64> %30, i64 2
+  %43 = uitofp i64 %42 to double                  ; 2 uses
+  %44 = fdiv double %43, 1.000000e+06
+  %45 = tail call i64 @llvm.vector.reduce.add.v4i64(<4 x i64> %30)
+  %46 = insertelement <2 x i64> %39, i64 %45, i64 1
+  %47 = shufflevector <4 x i64> %30, <4 x i64> poison, <2 x i32> <i32 2, i32 poison>
+  %i.lj = insertelement <2 x i64> %47, i64 %i.kt, i64 1
+  %48 = add <2 x i64> %46, %i.lj
+  %i.lk = uitofp <2 x i64> %48 to <2 x double>    ; 2 uses
   %i.ll = extractelement <2 x double> %i.lk, i64 0
-  %i.lm = fdiv double %38, %i.ll
+  %i.lm = fdiv double %43, %i.ll
   %i.ln = fmul double %i.lm, 1.000000e+02
   %i.lo = fdiv <2 x double> %i.lk, splat (double 1.000000e+06) ; 2 uses
   %i.lp = extractelement <2 x double> %i.lo, i64 0
-  %i.lq = tail call i32 (i32, ptr, ...) @__printf_chk(i32 noundef 1, ptr noundef nonnull @.str.34, double noundef %39, double noundef %i.ln, double noundef %i.lp) #15 ; 0 uses
+  %i.lq = tail call i32 (i32, ptr, ...) @__printf_chk(i32 noundef 1, ptr noundef nonnull @.str.34, double noundef %44, double noundef %i.ln, double noundef %i.lp) #15 ; 0 uses
   %i.lr = load i32, ptr @duration, align 4
   %i.ls = uitofp i32 %i.lr to double
   %i.lt = extractelement <2 x double> %i.lo, i64 1
@@ -722,6 +733,12 @@ declare i32 @llvm.fshl.i32(i32, i32, i32) #12
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #13
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.vector.reduce.add.v4i64(<4 x i64>) #12
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.vector.reduce.add.v2i64(<2 x i64>) #12
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
 declare void @llvm.assume(i1 noundef) #14

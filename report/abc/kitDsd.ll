@@ -205,7 +205,7 @@ bb.a:
   br label %._crit_edge73
 
 .lr.ph.preheader:                                 ; preds = %bb.a
-  %wide.trip.count = zext nneg i32 %3 to i64      ; 6 uses
+  %wide.trip.count = zext nneg i32 %3 to i64
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 4
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 12
@@ -432,13 +432,14 @@ bb.ag:                                            ; preds = %bb.af, %bb.ae
 
 ._crit_edge:                                      ; preds = %bb.ag
   call void @Extra_BubbleSort(ptr noundef nonnull %i.c, ptr noundef nonnull %i.b, i32 noundef %3, i32 noundef 0) #29
-  %i.by = add nsw i64 %wide.trip.count, -1        ; 2 uses
-  %xtraiter = and i64 %wide.trip.count, 1
+  %wide.trip.count79 = zext nneg i32 %3 to i64    ; 5 uses
+  %i.by = add nsw i64 %wide.trip.count79, -1      ; 2 uses
+  %xtraiter = and i64 %wide.trip.count79, 1
   %i.bz = icmp eq i64 %i.by, 0
   br i1 %i.bz, label %.lr.ph67.epil.preheader, label %._crit_edge.new
 
 ._crit_edge.new:                                  ; preds = %._crit_edge
-  %unroll_iter = and i64 %wide.trip.count, 2147483646
+  %unroll_iter = and i64 %wide.trip.count79, 2147483646
   br label %.lr.ph67
 
 .lr.ph67:                                         ; preds = %bb.an, %._crit_edge.new
@@ -548,12 +549,12 @@ bb.ap:                                            ; preds = %bb.ao
   %i.dc = load i16, ptr %i.db, align 2, !tbaa !56
   %i.dd = zext i16 %i.dc to i32
   store i32 %i.dd, ptr %4, align 4, !tbaa !33
-  %xtraiter94 = and i64 %wide.trip.count, 1
+  %xtraiter94 = and i64 %wide.trip.count79, 1
   %i.de = icmp eq i64 %i.by, 0
   br i1 %i.de, label %.lr.ph72.epil.preheader, label %._crit_edge68.new
 
 ._crit_edge68.new:                                ; preds = %._crit_edge68
-  %unroll_iter97 = and i64 %wide.trip.count, 2147483646
+  %unroll_iter97 = and i64 %wide.trip.count79, 2147483646
   br label %.lr.ph72
 
 .lr.ph72:                                         ; preds = %bb.as, %._crit_edge68.new

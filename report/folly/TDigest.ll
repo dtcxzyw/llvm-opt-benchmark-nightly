@@ -204,7 +204,7 @@ _ZNSt6vectorIZN5folly7TDigest9mergeImplIPKS1_EES1_NS0_5RangeIT_EEE6CursorSaIS8_E
   %.sroa.15139.1 = phi ptr [ %.sroa.15139.0205, %.lr.ph211 ], [ %i.ej, %.noexc76 ], [ %i.dk, %bb.r ] ; 4 uses
   %.sroa.29.1 = phi ptr [ %.sroa.29.0206, %.lr.ph211 ], [ %i.ek, %.noexc76 ], [ %.sroa.29.0206, %bb.r ] ; 5 uses
   %.152 = phi double [ %.051209, %.lr.ph211 ], [ %i.cz, %.noexc76 ], [ %i.cz, %bb.r ] ; 5 uses
-  %i.el = phi <2 x double> [ %i.cp, %.lr.ph211 ], [ %i.cy, %.noexc76 ], [ %i.cy, %bb.r ] ; 5 uses
+  %i.el = phi <2 x double> [ %i.cp, %.lr.ph211 ], [ %i.cy, %.noexc76 ], [ %i.cy, %bb.r ] ; 3 uses
   %i.em = getelementptr inbounds nuw i8, ptr %.050210, i64 64 ; 2 uses
   %.not63 = icmp eq ptr %i.em, %2
   br i1 %.not63, label %._crit_edge212, label %.lr.ph211
@@ -523,7 +523,6 @@ _ZN5folly9down_heapIN9__gnu_cxx17__normal_iteratorIPZNS_7TDigest9mergeImplIPKS3_
   %i.je = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.jf = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.je, i8 0, i64 16, i1 false), !tbaa !34
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
   store <2 x double> splat (double +qnan), ptr %i.jf, align 8, !tbaa !34
   %i.jg = getelementptr inbounds nuw i8, ptr %3, i64 64 ; 3 uses
   br i1 %i.jc, label %bb.aq, label %_ZNSt4pairISt6vectorIN5folly7TDigest8CentroidESaIS3_EEdED2Ev.exit.thread
@@ -532,10 +531,7 @@ _ZNSt4pairISt6vectorIN5folly7TDigest8CentroidESaIS3_EEdED2Ev.exit.thread: ; pred
   %i.jh = getelementptr inbounds nuw i8, ptr %0, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false), !tbaa !19
   store double %.152, ptr %i.jh, align 8, !tbaa !28
-  %5 = extractelement <2 x double> %i.el, i64 1
-  store double %5, ptr %4, align 8, !tbaa !30
-  %6 = extractelement <2 x double> %i.el, i64 0
-  store double %6, ptr %i.jf, align 8, !tbaa !29
+  store <2 x double> %i.el, ptr %i.jf, align 8, !tbaa !34
   br label %_ZNSt6vectorIN5folly7TDigest8CentroidESaIS2_EE13shrink_to_fitEv.exit
 
 bb.aq:                                            ; preds = %._crit_edge221
@@ -604,10 +600,7 @@ _ZNSt4pairISt6vectorIN5folly7TDigest8CentroidESaIS3_EEdED2Ev.exit: ; preds = %bb
   store double %i.kf, ptr %i.je, align 8, !tbaa !34
   %i.km = getelementptr inbounds nuw i8, ptr %0, i64 40
   store double %.152, ptr %i.km, align 8, !tbaa !28
-  %7 = extractelement <2 x double> %i.el, i64 1
-  store double %7, ptr %4, align 8, !tbaa !30
-  %8 = extractelement <2 x double> %i.el, i64 0
-  store double %8, ptr %i.jf, align 8, !tbaa !29
+  store <2 x double> %i.el, ptr %i.jf, align 8, !tbaa !34
   %i.kn = icmp eq ptr %i.kl, %i.kk
   br i1 %i.kn, label %_ZNSt6vectorIN5folly7TDigest8CentroidESaIS2_EE13shrink_to_fitEv.exit, label %bb.au
 
@@ -1010,7 +1003,7 @@ _ZNSt6vectorIZN5folly7TDigest9mergeImplIPPKS1_EES1_NS0_5RangeIT_EEE6CursorSaIS9_
   %.sroa.15139.1 = phi ptr [ %.sroa.15139.0205, %.lr.ph211 ], [ %i.en, %.noexc76 ], [ %i.do, %bb.r ] ; 4 uses
   %.sroa.29.1 = phi ptr [ %.sroa.29.0206, %.lr.ph211 ], [ %i.eo, %.noexc76 ], [ %.sroa.29.0206, %bb.r ] ; 5 uses
   %.152 = phi double [ %.051209, %.lr.ph211 ], [ %i.dd, %.noexc76 ], [ %i.dd, %bb.r ] ; 5 uses
-  %i.ep = phi <2 x double> [ %i.cs, %.lr.ph211 ], [ %i.dc, %.noexc76 ], [ %i.dc, %bb.r ] ; 5 uses
+  %i.ep = phi <2 x double> [ %i.cs, %.lr.ph211 ], [ %i.dc, %.noexc76 ], [ %i.dc, %bb.r ] ; 3 uses
   %i.eq = getelementptr inbounds nuw i8, ptr %.050210, i64 8 ; 2 uses
   %.not63 = icmp eq ptr %i.eq, %2
   br i1 %.not63, label %._crit_edge212, label %.lr.ph211
@@ -1329,7 +1322,6 @@ _ZN5folly9down_heapIN9__gnu_cxx17__normal_iteratorIPZNS_7TDigest9mergeImplIPPKS3
   %i.ji = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.jj = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ji, i8 0, i64 16, i1 false), !tbaa !34
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
   store <2 x double> splat (double +qnan), ptr %i.jj, align 8, !tbaa !34
   %i.jk = getelementptr inbounds nuw i8, ptr %3, i64 64 ; 3 uses
   br i1 %i.jg, label %bb.aq, label %_ZNSt4pairISt6vectorIN5folly7TDigest8CentroidESaIS3_EEdED2Ev.exit.thread
@@ -1338,10 +1330,7 @@ _ZNSt4pairISt6vectorIN5folly7TDigest8CentroidESaIS3_EEdED2Ev.exit.thread: ; pred
   %i.jl = getelementptr inbounds nuw i8, ptr %0, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false), !tbaa !19
   store double %.152, ptr %i.jl, align 8, !tbaa !28
-  %5 = extractelement <2 x double> %i.ep, i64 1
-  store double %5, ptr %4, align 8, !tbaa !30
-  %6 = extractelement <2 x double> %i.ep, i64 0
-  store double %6, ptr %i.jj, align 8, !tbaa !29
+  store <2 x double> %i.ep, ptr %i.jj, align 8, !tbaa !34
   br label %_ZNSt6vectorIN5folly7TDigest8CentroidESaIS2_EE13shrink_to_fitEv.exit
 
 bb.aq:                                            ; preds = %._crit_edge221
@@ -1410,10 +1399,7 @@ _ZNSt4pairISt6vectorIN5folly7TDigest8CentroidESaIS3_EEdED2Ev.exit: ; preds = %bb
   store double %i.kj, ptr %i.ji, align 8, !tbaa !34
   %i.kq = getelementptr inbounds nuw i8, ptr %0, i64 40
   store double %.152, ptr %i.kq, align 8, !tbaa !28
-  %7 = extractelement <2 x double> %i.ep, i64 1
-  store double %7, ptr %4, align 8, !tbaa !30
-  %8 = extractelement <2 x double> %i.ep, i64 0
-  store double %8, ptr %i.jj, align 8, !tbaa !29
+  store <2 x double> %i.ep, ptr %i.jj, align 8, !tbaa !34
   %i.kr = icmp eq ptr %i.kp, %i.ko
   br i1 %i.kr, label %_ZNSt6vectorIN5folly7TDigest8CentroidESaIS2_EE13shrink_to_fitEv.exit, label %bb.au
 

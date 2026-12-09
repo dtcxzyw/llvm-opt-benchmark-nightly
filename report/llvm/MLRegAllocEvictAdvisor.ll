@@ -204,7 +204,14 @@ bb.a:
   %i.ah = uitofp nneg i64 %i.ml to float          ; 2 uses
   %i.ai = uitofp nneg i32 %i.na to float          ; 2 uses
   %i.aj = sitofp i64 %i.mo to float               ; 2 uses
-  %8 = fptrunc <4 x double> %i.mt to <4 x float>  ; 2 uses
+  %8 = extractelement <4 x double> %i.mt, i64 0
+  %9 = fptrunc double %8 to float                 ; 2 uses
+  %10 = extractelement <4 x double> %i.mt, i64 1
+  %11 = fptrunc double %10 to float               ; 2 uses
+  %12 = extractelement <4 x double> %i.mt, i64 2
+  %13 = fptrunc double %12 to float               ; 2 uses
+  %14 = extractelement <4 x double> %i.mt, i64 3
+  %15 = fptrunc double %14 to float               ; 2 uses
   %i.ak = fptrunc double %i.mw to float           ; 2 uses
   br i1 %i.ag, label %._crit_edge.thread, label %bb.z
 
@@ -607,7 +614,7 @@ _ZNK12_GLOBAL__N_114MLEvictAdvisor22getLIFeatureComponentsERKN4llvm12LiveInterva
   %i.mr = fcmp olt float %.0112157, %i.mq
   %.sroa.speculated111 = select i1 %i.mr, float %i.mq, float %.0112157 ; 3 uses
   %i.ms = load <4 x double>, ptr %i.mh, align 8, !tbaa !298
-  %i.mt = fadd <4 x double> %i.al, %i.ms          ; 2 uses
+  %i.mt = fadd <4 x double> %i.al, %i.ms          ; 5 uses
   %i.mu = getelementptr inbounds nuw i8, ptr %i.mh, i64 32
   %i.mv = load double, ptr %i.mu, align 8, !tbaa !753
   %i.mw = fadd double %.0140160, %i.mv            ; 2 uses
@@ -808,6 +815,10 @@ _ZNK4llvm13LiveIntervals15getMBBFromIndexENS_9SlotIndexE.exit194: ; preds = %bb.
 ._crit_edge.thread:                               ; preds = %bb.a, %._crit_edge, %_ZNK4llvm13LiveIntervals15getMBBFromIndexENS_9SlotIndexE.exit194
   %.0.lcssa244 = phi float [ %i.aj, %._crit_edge ], [ %i.aj, %_ZNK4llvm13LiveIntervals15getMBBFromIndexENS_9SlotIndexE.exit194 ], [ 0.000000e+00, %bb.a ] ; 3 uses
   %.0134.lcssa243 = phi float [ %i.ah, %._crit_edge ], [ %i.ah, %_ZNK4llvm13LiveIntervals15getMBBFromIndexENS_9SlotIndexE.exit194 ], [ 0.000000e+00, %bb.a ] ; 3 uses
+  %.0135.lcssa242 = phi float [ %9, %._crit_edge ], [ %9, %_ZNK4llvm13LiveIntervals15getMBBFromIndexENS_9SlotIndexE.exit194 ], [ 0.000000e+00, %bb.a ] ; 3 uses
+  %.0136.lcssa241 = phi float [ %11, %._crit_edge ], [ %11, %_ZNK4llvm13LiveIntervals15getMBBFromIndexENS_9SlotIndexE.exit194 ], [ 0.000000e+00, %bb.a ] ; 3 uses
+  %.0137.lcssa240 = phi float [ %13, %._crit_edge ], [ %13, %_ZNK4llvm13LiveIntervals15getMBBFromIndexENS_9SlotIndexE.exit194 ], [ 0.000000e+00, %bb.a ] ; 3 uses
+  %.0139.lcssa239 = phi float [ %15, %._crit_edge ], [ %15, %_ZNK4llvm13LiveIntervals15getMBBFromIndexENS_9SlotIndexE.exit194 ], [ 0.000000e+00, %bb.a ] ; 3 uses
   %.0140.lcssa238 = phi float [ %i.ak, %._crit_edge ], [ %i.ak, %_ZNK4llvm13LiveIntervals15getMBBFromIndexENS_9SlotIndexE.exit194 ], [ 0.000000e+00, %bb.a ] ; 3 uses
   %.0143.lcssa237 = phi float [ %i.ai, %._crit_edge ], [ %i.ai, %_ZNK4llvm13LiveIntervals15getMBBFromIndexENS_9SlotIndexE.exit194 ], [ 0.000000e+00, %bb.a ] ; 3 uses
   %.0112.lcssa236 = phi float [ %.sroa.speculated111, %._crit_edge ], [ %.sroa.speculated111, %_ZNK4llvm13LiveIntervals15getMBBFromIndexENS_9SlotIndexE.exit194 ], [ 0.000000e+00, %bb.a ] ; 3 uses
@@ -817,7 +828,6 @@ _ZNK4llvm13LiveIntervals15getMBBFromIndexENS_9SlotIndexE.exit194: ; preds = %bb.
   %.0142 = phi float [ 0.000000e+00, %._crit_edge ], [ %i.qy, %_ZNK4llvm13LiveIntervals15getMBBFromIndexENS_9SlotIndexE.exit194 ], [ 0.000000e+00, %bb.a ] ; 3 uses
   %.0141 = phi float [ 0.000000e+00, %._crit_edge ], [ %i.os, %_ZNK4llvm13LiveIntervals15getMBBFromIndexENS_9SlotIndexE.exit194 ], [ 0.000000e+00, %bb.a ] ; 3 uses
   %.0138 = phi float [ 0.000000e+00, %._crit_edge ], [ %i.rn, %_ZNK4llvm13LiveIntervals15getMBBFromIndexENS_9SlotIndexE.exit194 ], [ 0.000000e+00, %bb.a ] ; 3 uses
-  %9 = phi <4 x float> [ %8, %._crit_edge ], [ %8, %_ZNK4llvm13LiveIntervals15getMBBFromIndexENS_9SlotIndexE.exit194 ], [ zeroinitializer, %bb.a ] ; 4 uses
   %i.ro = getelementptr inbounds nuw i8, ptr %0, i64 192
   %i.rp = load ptr, ptr %i.ro, align 8, !tbaa !212
   %i.rq = getelementptr i8, ptr %i.rp, i64 24
@@ -978,8 +988,7 @@ bb.av:                                            ; preds = %bb.at, %bb.au
   %i.ul = getelementptr inbounds nuw i8, ptr %.val149, i64 64
   %i.um = load ptr, ptr %i.ul, align 8, !tbaa !47
   %i.un = getelementptr inbounds nuw [4 x i8], ptr %i.um, i64 %3
-  %10 = extractelement <4 x float> %9, i64 0      ; 3 uses
-  store float %10, ptr %i.un, align 4, !tbaa !260
+  store float %.0135.lcssa242, ptr %i.un, align 4, !tbaa !260
   %i.uo = and i64 %i.to, 256
   %.not128 = icmp eq i64 %i.uo, 0
   br i1 %.not128, label %bb.aw, label %bb.ax
@@ -988,8 +997,8 @@ bb.aw:                                            ; preds = %bb.av
   %i.up = load ptr, ptr %2, align 8, !tbaa !38
   %i.uq = getelementptr inbounds nuw i8, ptr %i.up, i64 32 ; 2 uses
   %i.ur = load float, ptr %i.uq, align 4, !tbaa !260 ; 2 uses
-  %i.us = fcmp olt float %i.ur, %10
-  %.sroa.speculated42 = select i1 %i.us, float %10, float %i.ur
+  %i.us = fcmp olt float %i.ur, %.0135.lcssa242
+  %.sroa.speculated42 = select i1 %i.us, float %.0135.lcssa242, float %i.ur
   store float %.sroa.speculated42, ptr %i.uq, align 4, !tbaa !260
   br label %bb.ax
 
@@ -997,8 +1006,7 @@ bb.ax:                                            ; preds = %bb.av, %bb.aw
   %i.ut = getelementptr inbounds nuw i8, ptr %.val149, i64 72
   %i.uu = load ptr, ptr %i.ut, align 8, !tbaa !47
   %i.uv = getelementptr inbounds nuw [4 x i8], ptr %i.uu, i64 %3
-  %11 = extractelement <4 x float> %9, i64 1      ; 3 uses
-  store float %11, ptr %i.uv, align 4, !tbaa !260
+  store float %.0136.lcssa241, ptr %i.uv, align 4, !tbaa !260
   %i.uw = and i64 %i.to, 512
   %.not129 = icmp eq i64 %i.uw, 0
   br i1 %.not129, label %bb.ay, label %bb.az
@@ -1007,8 +1015,8 @@ bb.ay:                                            ; preds = %bb.ax
   %i.ux = load ptr, ptr %2, align 8, !tbaa !38
   %i.uy = getelementptr inbounds nuw i8, ptr %i.ux, i64 36 ; 2 uses
   %i.uz = load float, ptr %i.uy, align 4, !tbaa !260 ; 2 uses
-  %i.va = fcmp olt float %i.uz, %11
-  %.sroa.speculated38 = select i1 %i.va, float %11, float %i.uz
+  %i.va = fcmp olt float %i.uz, %.0136.lcssa241
+  %.sroa.speculated38 = select i1 %i.va, float %.0136.lcssa241, float %i.uz
   store float %.sroa.speculated38, ptr %i.uy, align 4, !tbaa !260
   br label %bb.az
 
@@ -1016,8 +1024,7 @@ bb.az:                                            ; preds = %bb.ax, %bb.ay
   %i.vb = getelementptr inbounds nuw i8, ptr %.val149, i64 80
   %i.vc = load ptr, ptr %i.vb, align 8, !tbaa !47
   %i.vd = getelementptr inbounds nuw [4 x i8], ptr %i.vc, i64 %3
-  %12 = extractelement <4 x float> %9, i64 2      ; 3 uses
-  store float %12, ptr %i.vd, align 4, !tbaa !260
+  store float %.0137.lcssa240, ptr %i.vd, align 4, !tbaa !260
   %i.ve = and i64 %i.to, 1024
   %.not130 = icmp eq i64 %i.ve, 0
   br i1 %.not130, label %bb.ba, label %bb.bb
@@ -1026,8 +1033,8 @@ bb.ba:                                            ; preds = %bb.az
   %i.vf = load ptr, ptr %2, align 8, !tbaa !38
   %i.vg = getelementptr inbounds nuw i8, ptr %i.vf, i64 40 ; 2 uses
   %i.vh = load float, ptr %i.vg, align 4, !tbaa !260 ; 2 uses
-  %i.vi = fcmp olt float %i.vh, %12
-  %.sroa.speculated34 = select i1 %i.vi, float %12, float %i.vh
+  %i.vi = fcmp olt float %i.vh, %.0137.lcssa240
+  %.sroa.speculated34 = select i1 %i.vi, float %.0137.lcssa240, float %i.vh
   store float %.sroa.speculated34, ptr %i.vg, align 4, !tbaa !260
   br label %bb.bb
 
@@ -1035,8 +1042,7 @@ bb.bb:                                            ; preds = %bb.az, %bb.ba
   %i.vj = getelementptr inbounds nuw i8, ptr %.val149, i64 88
   %i.vk = load ptr, ptr %i.vj, align 8, !tbaa !47
   %i.vl = getelementptr inbounds nuw [4 x i8], ptr %i.vk, i64 %3
-  %13 = extractelement <4 x float> %9, i64 3      ; 3 uses
-  store float %13, ptr %i.vl, align 4, !tbaa !260
+  store float %.0139.lcssa239, ptr %i.vl, align 4, !tbaa !260
   %i.vm = and i64 %i.to, 2048
   %.not131 = icmp eq i64 %i.vm, 0
   br i1 %.not131, label %bb.bc, label %bb.bd
@@ -1045,8 +1051,8 @@ bb.bc:                                            ; preds = %bb.bb
   %i.vn = load ptr, ptr %2, align 8, !tbaa !38
   %i.vo = getelementptr inbounds nuw i8, ptr %i.vn, i64 44 ; 2 uses
   %i.vp = load float, ptr %i.vo, align 4, !tbaa !260 ; 2 uses
-  %i.vq = fcmp olt float %i.vp, %13
-  %.sroa.speculated30 = select i1 %i.vq, float %13, float %i.vp
+  %i.vq = fcmp olt float %i.vp, %.0139.lcssa239
+  %.sroa.speculated30 = select i1 %i.vq, float %.0139.lcssa239, float %i.vp
   store float %.sroa.speculated30, ptr %i.vo, align 4, !tbaa !260
   br label %bb.bd
 

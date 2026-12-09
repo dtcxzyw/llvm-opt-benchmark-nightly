@@ -204,9 +204,10 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph120, %._crit_edge110
   %indvars.iv148 = phi i64 [ 0, %.lr.ph120 ], [ %indvars.iv.next149, %._crit_edge110 ] ; 2 uses
-  %.070118.a = phi double [ 0.000000e+00, %.lr.ph120 ], [ %.171.lcssa, %._crit_edge110 ] ; 2 uses
-  %.072117 = phi double [ 0.000000e+00, %.lr.ph120 ], [ %.173.lcssa, %._crit_edge110 ] ; 2 uses
-  %1 = phi <2 x double> [ zeroinitializer, %.lr.ph120 ], [ %4, %._crit_edge110 ]
+  %.070118 = phi double [ 0.000000e+00, %.lr.ph120 ], [ %.171.lcssa, %._crit_edge110 ] ; 2 uses
+  %.070118.a = phi double [ 0.000000e+00, %.lr.ph120 ], [ %.173.lcssa, %._crit_edge110 ] ; 2 uses
+  %.072117 = phi double [ 0.000000e+00, %.lr.ph120 ], [ %2, %._crit_edge110 ]
+  %.084115 = phi double [ 0.000000e+00, %.lr.ph120 ], [ %1, %._crit_edge110 ]
   %i.g = getelementptr inbounds nuw [56 x i8], ptr %i.f, i64 %indvars.iv148 ; 2 uses
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !44
   %i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 12
@@ -216,12 +217,12 @@ bb.b:                                             ; preds = %.lr.ph120, %._crit_
 
 .lr.ph109.preheader:                              ; preds = %bb.b
   %wide.trip.count = zext nneg i32 %i.j to i64
-  %i.l = insertelement <2 x double> <double 0.000000e+00, double poison>, double %.070118.a, i64 1
+  %i.l = insertelement <2 x double> <double 0.000000e+00, double poison>, double %.070118, i64 1
   br label %.lr.ph109
 
 .lr.ph109:                                        ; preds = %.lr.ph109.preheader, %._crit_edge
   %indvars.iv = phi i64 [ 0, %.lr.ph109.preheader ], [ %indvars.iv.next, %._crit_edge ] ; 2 uses
-  %.173105 = phi double [ %.072117, %.lr.ph109.preheader ], [ %.274.lcssa, %._crit_edge ] ; 2 uses
+  %.173105 = phi double [ %.070118.a, %.lr.ph109.preheader ], [ %.274.lcssa, %._crit_edge ] ; 2 uses
   %.081103 = phi double [ 0.000000e+00, %.lr.ph109.preheader ], [ %.182.lcssa, %._crit_edge ] ; 2 uses
   %i.m = phi <2 x double> [ %i.l, %.lr.ph109.preheader ], [ %i.am, %._crit_edge ] ; 2 uses
   %i.n = getelementptr inbounds nuw [8 x i8], ptr %i.h, i64 %indvars.iv
@@ -279,25 +280,25 @@ bb.c:                                             ; preds = %.lr.ph
 ._crit_edge110:                                   ; preds = %._crit_edge110.loopexit, %bb.b
   %.081.lcssa = phi double [ 0.000000e+00, %bb.b ], [ %.182.lcssa, %._crit_edge110.loopexit ]
   %.075.lcssa = phi double [ 0.000000e+00, %bb.b ], [ %i.ao, %._crit_edge110.loopexit ]
-  %.173.lcssa = phi double [ %.072117, %bb.b ], [ %.274.lcssa, %._crit_edge110.loopexit ] ; 2 uses
-  %.171.lcssa = phi double [ %.070118.a, %bb.b ], [ %i.an, %._crit_edge110.loopexit ] ; 2 uses
-  %2 = insertelement <2 x double> poison, double %.081.lcssa, i64 0
-  %3 = insertelement <2 x double> %2, double %.075.lcssa, i64 1
-  %4 = fadd <2 x double> %1, %3                   ; 2 uses
+  %.173.lcssa = phi double [ %.070118.a, %bb.b ], [ %.274.lcssa, %._crit_edge110.loopexit ] ; 2 uses
+  %.171.lcssa = phi double [ %.070118, %bb.b ], [ %i.an, %._crit_edge110.loopexit ] ; 2 uses
+  %1 = fadd double %.084115, %.081.lcssa          ; 2 uses
+  %2 = fadd double %.072117, %.075.lcssa          ; 2 uses
   %indvars.iv.next149 = add nuw nsw i64 %indvars.iv148, 1 ; 2 uses
   %exitcond152.not = icmp eq i64 %indvars.iv.next149, %wide.trip.count151
   br i1 %exitcond152.not, label %._crit_edge121, label %bb.b, !llvm.loop !155
 
 ._crit_edge121:                                   ; preds = %._crit_edge110, %.preheader
-  %.072.lcssa.a = phi double [ 0.000000e+00, %.preheader ], [ %.173.lcssa, %._crit_edge110 ]
-  %.070.lcssa.a = phi double [ 0.000000e+00, %.preheader ], [ %.171.lcssa, %._crit_edge110 ]
-  %5 = phi <2 x double> [ zeroinitializer, %.preheader ], [ %4, %._crit_edge110 ] ; 2 uses
+  %.084.lcssa = phi double [ 0.000000e+00, %.preheader ], [ %1, %._crit_edge110 ]
+  %.072.lcssa.a = phi double [ 0.000000e+00, %.preheader ], [ %2, %._crit_edge110 ]
+  %.070.lcssa.a = phi double [ 0.000000e+00, %.preheader ], [ %.173.lcssa, %._crit_edge110 ]
+  %.070.lcssa = phi double [ 0.000000e+00, %.preheader ], [ %.171.lcssa, %._crit_edge110 ]
   %i.ap = getelementptr inbounds nuw i8, ptr %0, i64 168
   %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !159
   %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 180
   %i.as = load i32, ptr %i.ar, align 4, !tbaa !160 ; 2 uses
   %i.at = icmp sgt i32 %i.as, 0
-  %i.au = insertelement <2 x double> <double 0.000000e+00, double poison>, double %.070.lcssa.a, i64 1 ; 2 uses
+  %i.au = insertelement <2 x double> <double 0.000000e+00, double poison>, double %.070.lcssa, i64 1 ; 2 uses
   br i1 %i.at, label %.lr.ph140.preheader, label %._crit_edge141
 
 .lr.ph140.preheader:                              ; preds = %._crit_edge121
@@ -342,13 +343,13 @@ bb.c:                                             ; preds = %.lr.ph
 
 ._crit_edge141:                                   ; preds = %._crit_edge133, %._crit_edge121
   %i.bl = phi <2 x double> [ %i.au, %._crit_edge121 ], [ %i.bk, %._crit_edge133 ]
-  %6 = shufflevector <2 x double> %5, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %i.bm = insertelement <2 x double> %6, double %.072.lcssa.a, i64 1
+  %3 = insertelement <2 x double> poison, double %.072.lcssa.a, i64 0
+  %i.bm = insertelement <2 x double> %3, double %.070.lcssa.a, i64 1
   %i.bn = fadd <2 x double> %i.bm, %i.bl          ; 2 uses
-  %foldExtExtBinop = fadd <2 x double> %5, %i.bn
-  %7 = extractelement <2 x double> %foldExtExtBinop, i64 0
+  %4 = extractelement <2 x double> %i.bn, i64 0
+  %5 = fadd double %.084.lcssa, %4
   %i.bo = extractelement <2 x double> %i.bn, i64 1
-  %i.bp = fdiv double %7, %i.bo
+  %i.bp = fdiv double %5, %i.bo
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.a, %._crit_edge141

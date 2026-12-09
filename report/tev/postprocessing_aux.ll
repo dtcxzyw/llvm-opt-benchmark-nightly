@@ -205,7 +205,7 @@ vector.body763:                                   ; preds = %bb.g, %vector.body7
   br i1 %min.iters.check689, label %.lr.ph56.i.preheader784, label %vector.memcheck690
 
 vector.memcheck690:                               ; preds = %.lr.ph56.i.preheader
-  %i.ht = mul i64 %indvars.iv360, %i.bz           ; 3 uses
+  %i.ht = mul nsw i64 %indvars.iv360, %i.bz       ; 3 uses
   %.reass = add i64 %i.ht, %invariant.op807
   %diff.check691 = icmp ult i64 %.reass, 31
   %.reass809 = add i64 %i.ht, %invariant.op808
@@ -608,7 +608,7 @@ scalar.ph.preheader:                              ; preds = %.lr.ph, %middle.blo
 .preheader100:                                    ; preds = %scalar.ph, %middle.block, %bb.e
   %i.aa = phi i1 [ false, %bb.e ], [ true, %middle.block ], [ true, %scalar.ph ] ; 3 uses
   %invariant.smin217 = phi i32 [ %invariant.smin, %bb.e ], [ %invariant.smin216, %middle.block ], [ %invariant.smin216, %scalar.ph ] ; 9 uses
-  %i.ab = phi i32 [ %.pre, %bb.e ], [ %i.o, %middle.block ], [ %i.o, %scalar.ph ] ; 10 uses
+  %i.ab = phi i32 [ %.pre, %bb.e ], [ %i.o, %middle.block ], [ %i.o, %scalar.ph ] ; 11 uses
   %.081.lcssa = phi i32 [ 2147483647, %bb.e ], [ %i.z, %middle.block ], [ %spec.select, %scalar.ph ] ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 2 uses
   %i.ad = load i16, ptr %i.ac, align 4, !tbaa !79 ; 2 uses
@@ -628,15 +628,16 @@ scalar.ph.preheader:                              ; preds = %.lr.ph, %middle.blo
   %i.an = sitofp i32 %i.ab to float               ; 3 uses
   %.pre206 = load i16, ptr %i.ae, align 2, !tbaa !80 ; 2 uses
   %i.ao = icmp eq i32 %i.ab, 0
-  %wide.trip.count160 = zext i32 %invariant.smin217 to i64 ; 5 uses
+  %wide.trip.count160 = zext i32 %invariant.smin217 to i64 ; 3 uses
   %wide.trip.count165 = zext nneg i32 %invariant.smin217 to i64
   %wide.trip.count175 = zext nneg i32 %invariant.smin217 to i64
-  %wide.trip.count170.a = zext i32 %i.ab to i64   ; 9 uses
+  %wide.trip.count170 = zext i32 %i.ab to i64
+  %wide.trip.count170.a = zext i32 %i.ab to i64   ; 8 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %wide.trip.count175.1 = zext nneg i32 %invariant.smin217 to i64
   %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 5 uses
   %wide.trip.count188 = zext nneg i32 %i.ab to i64
-  %wide.trip.count198 = zext nneg i32 %invariant.smin217 to i64
+  %wide.trip.count198 = zext i32 %invariant.smin217 to i64 ; 3 uses
   %i.ar = add nsw i64 %wide.trip.count170.a, -1   ; 7 uses
   %i.as = add nsw i64 %wide.trip.count170.a, -2   ; 2 uses
   %min.iters.check248 = icmp ult i32 %invariant.smin217, 4
@@ -664,7 +665,7 @@ scalar.ph.preheader:                              ; preds = %.lr.ph, %middle.blo
   %unroll_iter301 = and i64 %i.ar, -4
   %lcmp.mod298.not = icmp eq i64 %xtraiter294, 0
   %lcmp.mod300 = icmp ne i64 %xtraiter294, 0
-  %i.ax = add nsw i64 %wide.trip.count170.a, -1   ; 2 uses
+  %i.ax = add nsw i64 %wide.trip.count170, -1     ; 2 uses
   %min.iters.check236 = icmp ult i32 %i.ab, 9
   %n.vec238 = and i64 %i.ax, -8                   ; 3 uses
   %i.ay = or disjoint i64 %n.vec238, 1
@@ -674,9 +675,9 @@ scalar.ph.preheader:                              ; preds = %.lr.ph, %middle.blo
   %unroll_iter311 = and i64 %wide.trip.count170.a, 4294967292
   %lcmp.mod308.not = icmp eq i64 %xtraiter304, 0
   %lcmp.mod310 = icmp ne i64 %xtraiter304, 0
-  %xtraiter314 = and i64 %wide.trip.count160, 1
+  %xtraiter314 = and i64 %wide.trip.count198, 1
   %i.ba = icmp eq i32 %invariant.smin217, 1
-  %unroll_iter318 = and i64 %wide.trip.count160, 4294967294
+  %unroll_iter318 = and i64 %wide.trip.count198, 4294967294
   %lcmp.mod316.not = icmp eq i64 %xtraiter314, 0
   %lcmp.mod317 = trunc i32 %invariant.smin217 to i1
   br label %.preheader99
@@ -1079,8 +1080,8 @@ bb.af:                                            ; preds = %.preheader202, %._c
   %indvars361 = trunc i64 %indvars.iv359 to i32   ; 2 uses
   %i.jo = zext nneg i16 %i.jn to i32
   %i.jp = lshr i32 4, %i.jo                       ; 3 uses
-  %i.jq = mul i32 %i.jp, %indvars366              ; 2 uses
-  %i.jr = mul i32 %i.jp, %i.jk
+  %i.jq = mul nuw nsw i32 %i.jp, %indvars366      ; 2 uses
+  %i.jr = mul nuw nsw i32 %i.jp, %i.jk
   %i.js = icmp ult i32 %i.jq, %i.jr
   br i1 %i.js, label %.lr.ph269, label %._crit_edge270
 
@@ -1095,10 +1096,10 @@ bb.ag:                                            ; preds = %.lr.ph269, %._crit_
   %i.jv = phi i16 [ %i.jn, %.lr.ph269 ], [ %i.li, %._crit_edge266 ] ; 2 uses
   %i.jw = phi i32 [ %i.jp, %.lr.ph269 ], [ %i.ll, %._crit_edge266 ]
   %.1161267 = phi i32 [ %i.jq, %.lr.ph269 ], [ %i.lj, %._crit_edge266 ] ; 2 uses
-  %i.jx = mul i32 %i.jw, %indvars361              ; 2 uses
+  %i.jx = mul nuw nsw i32 %i.jw, %indvars361      ; 2 uses
   %i.jy = zext nneg i16 %i.jv to i32
   %i.jz = lshr i32 4, %i.jy
-  %i.ka = mul i32 %i.jz, %i.jt
+  %i.ka = mul nuw nsw i32 %i.jz, %i.jt
   %i.kb = icmp ult i32 %i.jx, %i.ka
   br i1 %i.kb, label %.lr.ph265, label %._crit_edge266
 
@@ -1152,7 +1153,7 @@ bb.ak:                                            ; preds = %bb.ah, %bb.aj, %bb.
   %i.ld = add nuw nsw i32 %.1159263, 1            ; 2 uses
   %i.le = zext nneg i16 %i.lb to i32
   %i.lf = lshr i32 4, %i.le
-  %i.lg = mul i32 %i.lf, %i.jt
+  %i.lg = mul nuw nsw i32 %i.lf, %i.jt
   %i.lh = icmp samesign ult i32 %i.ld, %i.lg
   br i1 %i.lh, label %bb.ah, label %._crit_edge266, !llvm.loop !228
 
@@ -1162,7 +1163,7 @@ bb.ak:                                            ; preds = %bb.ah, %bb.aj, %bb.
   %i.lj = add nuw nsw i32 %.1161267, 1            ; 2 uses
   %i.lk = zext nneg i16 %i.li to i32
   %i.ll = lshr i32 4, %i.lk                       ; 2 uses
-  %i.lm = mul i32 %i.ll, %i.jk
+  %i.lm = mul nuw nsw i32 %i.ll, %i.jk
   %i.ln = icmp samesign ult i32 %i.lj, %i.lm
   br i1 %i.ln, label %bb.ag, label %._crit_edge270, !llvm.loop !229
 

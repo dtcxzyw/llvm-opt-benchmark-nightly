@@ -141,9 +141,9 @@ bb.a:
   %i.w = trunc nuw <2 x i64> %i.v to <2 x i32>
   %i.x = bitcast <2 x i64> %i.t to <4 x i32>
   %.sroa.2.0.extract.trunc.i = extractelement <4 x i32> %i.x, i64 1 ; 3 uses
-  %i.y = udiv <2 x i32> %i.w, splat (i32 10)      ; 3 uses
-  %i.z = extractelement <2 x i32> %i.y, i64 0     ; 2 uses
-  %i.aa = extractelement <2 x i32> %i.y, i64 1    ; 2 uses
+  %i.y = udiv <2 x i32> %i.w, splat (i32 10)      ; 4 uses
+  %i.z = extractelement <2 x i32> %i.y, i64 0
+  %i.aa = extractelement <2 x i32> %i.y, i64 1
   %i.ab = icmp samesign ugt i32 %i.aa, %i.z       ; 2 uses
   br i1 %or.cond.i.not, label %.preheader68.i, label %.preheader67.i
 
@@ -156,14 +156,13 @@ bb.a:
   br i1 %i.ab, label %.lr.ph80.i, label %._crit_edge81.i
 
 .lr.ph80.i:                                       ; preds = %.preheader67.i, %.lr.ph80.i
-  %2 = phi i32 [ %5, %.lr.ph80.i ], [ %i.z, %.preheader67.i ] ; 3 uses
-  %3 = phi i32 [ %4, %.lr.ph80.i ], [ %i.aa, %.preheader67.i ]
   %.05079.i = phi i32 [ %i.am, %.lr.ph80.i ], [ 0, %.preheader67.i ]
   %.sroa.14.078.i = phi i32 [ %i.al, %.lr.ph80.i ], [ %.sroa.14.8.extract.trunc.i, %.preheader67.i ] ; 2 uses
   %.05177.i = phi i8 [ %i.ak, %.lr.ph80.i ], [ %i.p, %.preheader67.i ]
   %.056.in76.i = phi i1 [ %i.ai, %.lr.ph80.i ], [ %i.ac, %.preheader67.i ]
   %.059.in75.i = phi i1 [ %i.ag, %.lr.ph80.i ], [ %i.ad, %.preheader67.i ]
-  %.sroa.2.074.i = phi i32 [ %2, %.lr.ph80.i ], [ %.sroa.2.0.extract.trunc.i, %.preheader67.i ]
+  %.sroa.2.074.i = phi i32 [ %6, %.lr.ph80.i ], [ %.sroa.2.0.extract.trunc.i, %.preheader67.i ]
+  %2 = phi <2 x i32> [ %3, %.lr.ph80.i ], [ %i.y, %.preheader67.i ] ; 2 uses
   %i.ae = urem i32 %.sroa.2.074.i, 10
   %i.af = icmp eq i32 %i.ae, 0
   %i.ag = and i1 %.059.in75.i, %i.af              ; 2 uses
@@ -173,13 +172,15 @@ bb.a:
   %i.ak = trunc nuw nsw i32 %i.aj to i8           ; 2 uses
   %i.al = udiv i32 %.sroa.14.078.i, 10            ; 2 uses
   %i.am = add nuw nsw i32 %.05079.i, 1            ; 2 uses
-  %4 = udiv i32 %3, 10                            ; 2 uses
-  %5 = udiv i32 %2, 10                            ; 2 uses
-  %i.an = icmp samesign ugt i32 %4, %5
+  %3 = udiv <2 x i32> %2, splat (i32 10)          ; 3 uses
+  %4 = extractelement <2 x i32> %3, i64 0
+  %5 = extractelement <2 x i32> %3, i64 1
+  %i.an = icmp samesign ugt i32 %5, %4
+  %6 = extractelement <2 x i32> %2, i64 0         ; 2 uses
   br i1 %i.an, label %.lr.ph80.i, label %._crit_edge81.i, !llvm.loop !15
 
 ._crit_edge81.i:                                  ; preds = %.lr.ph80.i, %.preheader67.i
-  %.sroa.2.0.lcssa.i = phi i32 [ %.sroa.2.0.extract.trunc.i, %.preheader67.i ], [ %2, %.lr.ph80.i ] ; 3 uses
+  %.sroa.2.0.lcssa.i = phi i32 [ %.sroa.2.0.extract.trunc.i, %.preheader67.i ], [ %6, %.lr.ph80.i ] ; 3 uses
   %.059.in.lcssa.i = phi i1 [ %i.ad, %.preheader67.i ], [ %i.ag, %.lr.ph80.i ] ; 2 uses
   %.056.in.lcssa.i = phi i1 [ %i.ac, %.preheader67.i ], [ %i.ai, %.lr.ph80.i ] ; 2 uses
   %.051.lcssa.i = phi i8 [ %i.p, %.preheader67.i ], [ %i.ak, %.lr.ph80.i ] ; 2 uses

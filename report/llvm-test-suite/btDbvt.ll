@@ -205,37 +205,41 @@ bb.e:                                             ; preds = %bb.d
   %.sroa.10.0..sroa_idx6.i = getelementptr inbounds nuw i8, ptr %i.k, i64 12
   %.sroa.10.0.copyload7.i = load i32, ptr %.sroa.10.0..sroa_idx6.i, align 4, !tbaa !33, !noalias !102
   %.sroa.108.0..sroa_idx9.i = getelementptr inbounds nuw i8, ptr %i.k, i64 16
-  %4 = load <2 x float>, ptr %.sroa.108.0..sroa_idx9.i, align 8, !tbaa !33, !noalias !102
-  %.sroa.14.0..sroa_idx13.i = getelementptr inbounds nuw i8, ptr %i.k, i64 24
-  %.sroa.14.0.copyload14.i = load float, ptr %.sroa.14.0..sroa_idx13.i, align 8, !tbaa !33, !noalias !102
+  %.sroa.108.0.copyload10.i = load float, ptr %.sroa.108.0..sroa_idx9.i, align 8, !tbaa !33, !noalias !102
+  %.sroa.14.0..sroa_idx13.i = getelementptr inbounds nuw i8, ptr %i.k, i64 20
+  %4 = load <2 x float>, ptr %.sroa.14.0..sroa_idx13.i, align 4, !tbaa !33, !noalias !102
   %.sroa.16.0..sroa_idx15.i = getelementptr inbounds nuw i8, ptr %i.k, i64 28
   %.sroa.16.0.copyload16.i = load i32, ptr %.sroa.16.0..sroa_idx15.i, align 4, !tbaa !33, !noalias !102
   %wide.trip.count.i = zext nneg i32 %i.g to i64  ; 2 uses
+  %5 = insertelement <4 x float> poison, float %.sroa.8.0.copyload5.i, i64 2
+  %6 = insertelement <4 x float> %5, float %.sroa.108.0.copyload10.i, i64 3
+  %7 = shufflevector <2 x float> %i.l, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %8 = shufflevector <4 x float> %7, <4 x float> %6, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i, %.lr.ph.preheader.i
   %indvars.iv.i = phi i64 [ 1, %.lr.ph.preheader.i ], [ %indvars.iv.next.i, %.lr.ph.i ] ; 2 uses
-  %.sroa.8.020.i = phi float [ %.sroa.8.0.copyload5.i, %.lr.ph.preheader.i ], [ %.sink28.i.i, %.lr.ph.i ] ; 2 uses
-  %.sroa.14.017.i = phi float [ %.sroa.14.0.copyload14.i, %.lr.ph.preheader.i ], [ %.sink42.i.i, %.lr.ph.i ] ; 2 uses
-  %5 = phi <2 x float> [ %i.l, %.lr.ph.preheader.i ], [ %11, %.lr.ph.i ] ; 2 uses
-  %6 = phi <2 x float> [ %4, %.lr.ph.preheader.i ], [ %14, %.lr.ph.i ] ; 2 uses
-  %7 = getelementptr inbounds nuw [8 x i8], ptr %.val87, i64 %indvars.iv.i
-  %8 = load ptr, ptr %7, align 8, !tbaa !25, !noalias !102 ; 4 uses
-  %i.m = getelementptr inbounds nuw i8, ptr %8, i64 16
-  %9 = load <2 x float>, ptr %8, align 4, !tbaa !47, !noalias !102 ; 2 uses
-  %10 = fcmp olt <2 x float> %5, %9
-  %11 = select <2 x i1> %10, <2 x float> %5, <2 x float> %9 ; 3 uses
-  %12 = load <2 x float>, ptr %i.m, align 4, !tbaa !47, !noalias !102 ; 2 uses
-  %13 = fcmp ogt <2 x float> %6, %12
-  %14 = select <2 x i1> %13, <2 x float> %6, <2 x float> %12 ; 3 uses
-  %15 = getelementptr inbounds nuw i8, ptr %8, i64 8
-  %16 = load float, ptr %15, align 4, !tbaa !47, !noalias !102 ; 2 uses
-  %17 = fcmp olt float %.sroa.8.020.i, %16
-  %.sink28.i.i = select i1 %17, float %.sroa.8.020.i, float %16 ; 3 uses
-  %18 = getelementptr inbounds nuw i8, ptr %8, i64 24
-  %19 = load float, ptr %18, align 4, !tbaa !47, !noalias !102 ; 2 uses
-  %20 = fcmp ogt float %.sroa.14.017.i, %19
-  %.sink42.i.i = select i1 %20, float %.sroa.14.017.i, float %19 ; 3 uses
+  %9 = phi <4 x float> [ %8, %.lr.ph.preheader.i ], [ %25, %.lr.ph.i ] ; 3 uses
+  %10 = phi <2 x float> [ %4, %.lr.ph.preheader.i ], [ %28, %.lr.ph.i ] ; 2 uses
+  %11 = getelementptr inbounds nuw [8 x i8], ptr %.val87, i64 %indvars.iv.i
+  %12 = load ptr, ptr %11, align 8, !tbaa !25, !noalias !102 ; 4 uses
+  %13 = getelementptr inbounds nuw i8, ptr %12, i64 16
+  %14 = load float, ptr %13, align 4, !tbaa !47, !noalias !102
+  %i.m = getelementptr inbounds nuw i8, ptr %12, i64 20
+  %15 = getelementptr inbounds nuw i8, ptr %12, i64 8
+  %16 = load float, ptr %15, align 4, !tbaa !47, !noalias !102
+  %17 = load <2 x float>, ptr %12, align 4, !tbaa !47, !noalias !102
+  %18 = insertelement <4 x float> poison, float %16, i64 2
+  %19 = insertelement <4 x float> %18, float %14, i64 3
+  %20 = shufflevector <2 x float> %17, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %21 = shufflevector <4 x float> %20, <4 x float> %19, <4 x i32> <i32 0, i32 1, i32 6, i32 7> ; 3 uses
+  %22 = fcmp olt <4 x float> %9, %21
+  %23 = fcmp ogt <4 x float> %9, %21
+  %24 = shufflevector <4 x i1> %22, <4 x i1> %23, <4 x i32> <i32 0, i32 1, i32 2, i32 7>
+  %25 = select <4 x i1> %24, <4 x float> %9, <4 x float> %21 ; 6 uses
+  %26 = load <2 x float>, ptr %i.m, align 4, !tbaa !47, !noalias !102 ; 2 uses
+  %27 = fcmp ogt <2 x float> %10, %26
+  %28 = select <2 x i1> %27, <2 x float> %10, <2 x float> %26 ; 3 uses
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i
   br i1 %exitcond.not.i, label %.lr.ph.preheader, label %.lr.ph.i
@@ -262,11 +266,10 @@ bb.e:                                             ; preds = %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #17
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.a, i8 0, i64 24, i1 false)
   %.pre247 = load float, ptr getelementptr inbounds nuw (i8, ptr @_ZZL7topdownP6btDbvtR20btAlignedObjectArrayIP10btDbvtNodeEiE4axis, i64 8), align 8, !tbaa !47
-  %21 = shufflevector <2 x float> %11, <2 x float> poison, <3 x i32> <i32 poison, i32 0, i32 1>
-  %22 = insertelement <3 x float> %21, float %.sink28.i.i, i64 0
-  %23 = shufflevector <2 x float> %14, <2 x float> poison, <3 x i32> <i32 poison, i32 0, i32 1>
-  %24 = insertelement <3 x float> %23, float %.sink42.i.i, i64 0
-  %i.v = fadd <3 x float> %22, %24
+  %29 = shufflevector <4 x float> %25, <4 x float> poison, <3 x i32> <i32 0, i32 1, i32 2>
+  %30 = shufflevector <2 x float> %28, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %31 = shufflevector <4 x float> %25, <4 x float> %30, <3 x i32> <i32 3, i32 4, i32 5>
+  %i.v = fadd <3 x float> %29, %31
   %i.w = fmul <3 x float> %i.v, splat (float 5.000000e-01) ; 3 uses
   %i.x = load <2 x float>, ptr @_ZZL7topdownP6btDbvtR20btAlignedObjectArrayIP10btDbvtNodeEiE4axis, align 16, !tbaa !47 ; 2 uses
   %i.y = load <2 x float>, ptr getelementptr inbounds nuw (i8, ptr @_ZZL7topdownP6btDbvtR20btAlignedObjectArrayIP10btDbvtNodeEiE4axis, i64 16), align 16, !tbaa !47 ; 2 uses
@@ -293,14 +296,13 @@ bb.e:                                             ; preds = %bb.d
   %i.ai = load <3 x float>, ptr %i.ag, align 4, !tbaa !47
   %i.aj = fadd <3 x float> %i.ah, %i.ai
   %i.ak = fmul <3 x float> %i.aj, splat (float 5.000000e-01)
-  %25 = shufflevector <3 x float> %i.ak, <3 x float> poison, <3 x i32> <i32 2, i32 0, i32 1>
-  %i.al = fsub <3 x float> %25, %i.w              ; 6 uses
-  %26 = shufflevector <3 x float> %i.al, <3 x float> poison, <2 x i32> <i32 2, i32 2>
-  %i.am = fmul <2 x float> %26, %i.ac
-  %27 = shufflevector <3 x float> %i.al, <3 x float> poison, <2 x i32> <i32 1, i32 1>
-  %i.an = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %27, <2 x float> %i.ab, <2 x float> %i.am)
-  %28 = shufflevector <3 x float> %i.al, <3 x float> poison, <2 x i32> zeroinitializer
-  %i.ao = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %28, <2 x float> %i.aa, <2 x float> %i.an)
+  %i.al = fsub <3 x float> %i.ak, %i.w            ; 6 uses
+  %32 = shufflevector <3 x float> %i.al, <3 x float> poison, <2 x i32> <i32 1, i32 1>
+  %i.am = fmul <2 x float> %32, %i.ac
+  %33 = shufflevector <3 x float> %i.al, <3 x float> poison, <2 x i32> zeroinitializer
+  %i.an = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %33, <2 x float> %i.ab, <2 x float> %i.am)
+  %34 = shufflevector <3 x float> %i.al, <3 x float> poison, <2 x i32> <i32 2, i32 2>
+  %i.ao = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %34, <2 x float> %i.aa, <2 x float> %i.an)
   %i.ap = fcmp ogt <2 x float> %i.ao, zeroinitializer ; 2 uses
   %i.aq = extractelement <2 x i1> %i.ap, i64 1
   %.sroa.sel.idx.sroa.sel.idx.sroa.sel.idx = select i1 %i.aq, i64 4, i64 0
@@ -314,11 +316,11 @@ bb.e:                                             ; preds = %bb.d
   %i.au = load i32, ptr %.sroa.sel.idx.1.sroa.sel.v.sroa.sel, align 4, !tbaa !7
   %i.av = add nsw i32 %i.au, 1
   store i32 %i.av, ptr %.sroa.sel.idx.1.sroa.sel.v.sroa.sel, align 4, !tbaa !7
-  %i.aw = extractelement <3 x float> %i.al, i64 2
+  %i.aw = extractelement <3 x float> %i.al, i64 1
   %i.ax = fmul float %i.aw, %.pre252
-  %i.ay = extractelement <3 x float> %i.al, i64 1
+  %i.ay = extractelement <3 x float> %i.al, i64 0
   %i.az = tail call float @llvm.fmuladd.f32(float %i.ay, float %.pre251, float %i.ax)
-  %i.ba = extractelement <3 x float> %i.al, i64 0
+  %i.ba = extractelement <3 x float> %i.al, i64 2
   %i.bb = tail call noundef float @llvm.fmuladd.f32(float %i.ba, float %.pre253, float %i.az)
   %i.bc = fcmp ogt float %i.bb, 0.000000e+00
   %.sroa.sel.idx.2.sroa.sel.v.sroa.sel.v = select i1 %i.bc, i64 20, i64 16
@@ -721,8 +723,8 @@ _ZN20btAlignedObjectArrayIP10btDbvtNodeE6resizeEiRKS1_.exit29.i: ; preds = %.lr.
   %.promoted325 = load i32, ptr %i.q, align 8
   %.promoted328 = load ptr, ptr %i.o, align 16
   %.promoted331 = load i8, ptr %i.n, align 8
-  %i.gn = extractelement <3 x float> %i.w, i64 1
-  %29 = shufflevector <3 x float> %i.w, <3 x float> poison, <2 x i32> <i32 2, i32 0>
+  %i.gn = extractelement <3 x float> %i.w, i64 0
+  %35 = shufflevector <3 x float> %i.w, <3 x float> poison, <2 x i32> <i32 1, i32 2>
   br label %bb.x
 
 bb.x:                                             ; preds = %bb.ai, %.lr.ph.i110
@@ -752,7 +754,7 @@ bb.x:                                             ; preds = %bb.ai, %.lr.ph.i110
   %i.hi = fmul float %i.hc, 5.000000e-01
   %i.hj = fsub float %i.hi, %i.gn
   %i.hk = fmul <2 x float> %i.hh, splat (float 5.000000e-01)
-  %i.hl = fsub <2 x float> %i.hk, %29             ; 2 uses
+  %i.hl = fsub <2 x float> %i.hk, %35             ; 2 uses
   %i.hm = load float, ptr %i.fh, align 16, !tbaa !47
   %i.hn = load float, ptr %i.gj, align 4, !tbaa !47
   %i.ho = extractelement <2 x float> %i.hl, i64 0
@@ -1155,15 +1157,18 @@ bb.av:                                            ; preds = %.noexc159, %bb.at
   %i.qd = getelementptr inbounds nuw i8, ptr %.0.i.i158, i64 40 ; 2 uses
   %i.qe = getelementptr inbounds nuw i8, ptr %.0.i.i158, i64 48 ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.qc, i8 0, i64 24, i1 false), !tbaa !33
-  store <2 x float> %11, ptr %.0.i.i158, align 8, !tbaa !33
+  %36 = shufflevector <4 x float> %25, <4 x float> poison, <2 x i32> <i32 0, i32 1>
+  store <2 x float> %36, ptr %.0.i.i158, align 8, !tbaa !33
   %.sroa.8184.0..0.i.i158.sroa_idx = getelementptr inbounds nuw i8, ptr %.0.i.i158, i64 8
-  store float %.sink28.i.i, ptr %.sroa.8184.0..0.i.i158.sroa_idx, align 8, !tbaa !33
+  %37 = extractelement <4 x float> %25, i64 2
+  store float %37, ptr %.sroa.8184.0..0.i.i158.sroa_idx, align 8, !tbaa !33
   %.sroa.10.0..0.i.i158.sroa_idx = getelementptr inbounds nuw i8, ptr %.0.i.i158, i64 12
   store i32 %.sroa.10.0.copyload7.i, ptr %.sroa.10.0..0.i.i158.sroa_idx, align 4, !tbaa !33
   %.sroa.11.0..0.i.i158.sroa_idx = getelementptr inbounds nuw i8, ptr %.0.i.i158, i64 16
-  store <2 x float> %14, ptr %.sroa.11.0..0.i.i158.sroa_idx, align 8, !tbaa !33
-  %.sroa.15.0..0.i.i158.sroa_idx = getelementptr inbounds nuw i8, ptr %.0.i.i158, i64 24
-  store float %.sink42.i.i, ptr %.sroa.15.0..0.i.i158.sroa_idx, align 8, !tbaa !33
+  %38 = extractelement <4 x float> %25, i64 3
+  store float %38, ptr %.sroa.11.0..0.i.i158.sroa_idx, align 8, !tbaa !33
+  %.sroa.15.0..0.i.i158.sroa_idx = getelementptr inbounds nuw i8, ptr %.0.i.i158, i64 20
+  store <2 x float> %28, ptr %.sroa.15.0..0.i.i158.sroa_idx, align 4, !tbaa !33
   %.sroa.17.0..0.i.i158.sroa_idx = getelementptr inbounds nuw i8, ptr %.0.i.i158, i64 28
   store i32 %.sroa.16.0.copyload16.i, ptr %.sroa.17.0..0.i.i158.sroa_idx, align 4, !tbaa !33
   %i.qf = invoke fastcc noundef ptr @_ZL7topdownP6btDbvtR20btAlignedObjectArrayIP10btDbvtNodeEi(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(25) %3, i32 noundef %2)

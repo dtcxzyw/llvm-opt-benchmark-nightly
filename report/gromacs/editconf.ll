@@ -205,11 +205,11 @@ bb.km:                                            ; preds = %bb.kl
   %i.bpz = fpext float %.180.i.lcssa to double    ; 2 uses
   %i.bqa = fcmp olt double %i.bpz, f0xC058FF5C28F5C28F
   %i.bqb = select i1 %i.bpy, i1 true, i1 %i.bqa
+  %32 = insertelement <2 x float> poison, float %spec.select87.i.lcssa, i64 0
+  %33 = insertelement <2 x float> %32, float %.180.i.lcssa, i64 1 ; 2 uses
   br i1 %i.bqb, label %iter.check.preheader, label %.preheader90.i
 
 iter.check.preheader:                             ; preds = %.preheader91.i
-  %32 = insertelement <2 x float> poison, float %spec.select87.i.lcssa, i64 0
-  %33 = insertelement <2 x float> %32, float %.180.i.lcssa, i64 1
   %min.iters.check997 = icmp ult i32 %i.bpi, 4
   %min.iters.check998 = icmp ult i32 %i.bpi, 16
   %i.bqc = and i64 %wide.trip.count.i485, 12
@@ -291,7 +291,7 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   br i1 %exitcond132.not.i, label %._crit_edge.us.i, label %vec.epilog.scalar.ph, !llvm.loop !85
 
 ._crit_edge.us.i:                                 ; preds = %vec.epilog.scalar.ph, %vec.epilog.middle.block, %middle.block1007
-  %i.bqx = fdiv <2 x float> %i.bqf, splat (float 1.000000e+01) ; 3 uses
+  %i.bqx = fdiv <2 x float> %i.bqf, splat (float 1.000000e+01) ; 4 uses
   %i.bqy = extractelement <2 x float> %i.bqx, i64 0 ; 2 uses
   %i.bqz = fpext float %i.bqy to double           ; 2 uses
   %i.bra = fcmp ogt double %i.bqz, f0x4058FF5C28F5C28F
@@ -351,8 +351,9 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   br i1 %niter1314.ncmp.3, label %.preheader91.i.unr-lcssa, label %.lr.ph.i486, !llvm.loop !87
 
 .preheader90.i:                                   ; preds = %._crit_edge.us.i, %.preheader91.i, %bb.km
-  %.281.lcssa.i = phi float [ %.180.i.lcssa, %.preheader91.i ], [ 1.000000e+10, %bb.km ], [ %i.brb, %._crit_edge.us.i ] ; 2 uses
-  %.277.lcssa.i = phi float [ %spec.select87.i.lcssa, %.preheader91.i ], [ -1.000000e+10, %bb.km ], [ %i.bqy, %._crit_edge.us.i ] ; 2 uses
+  %.281.lcssa.i = phi float [ %.180.i.lcssa, %.preheader91.i ], [ 1.000000e+10, %bb.km ], [ %i.brb, %._crit_edge.us.i ]
+  %.277.lcssa.i = phi float [ %spec.select87.i.lcssa, %.preheader91.i ], [ -1.000000e+10, %bb.km ], [ %i.bqy, %._crit_edge.us.i ]
+  %34 = phi <2 x float> [ %33, %.preheader91.i ], [ <float -1.000000e+10, float 1.000000e+10>, %bb.km ], [ %i.bqx, %._crit_edge.us.i ]
   %i.bsk = call noundef float @llvm.fabs.f32(float %.277.lcssa.i)
   %i.bsl = fcmp olt float %i.bsk, 5.000000e-01
   %i.bsm = call float @llvm.fabs.f32(float %.281.lcssa.i)
@@ -450,12 +451,12 @@ vec.epilog.middle.block1078:                      ; preds = %vec.epilog.vector.b
   br label %.critedge.i
 
 bb.kn:                                            ; preds = %._crit_edge.i, %.lr.ph109.i
-  %.378108.i = phi float [ %.277.lcssa.i, %.lr.ph109.i ], [ %37, %._crit_edge.i ] ; 2 uses
-  %.382107.i = phi float [ %.281.lcssa.i, %.lr.ph109.i ], [ %38, %._crit_edge.i ] ; 2 uses
-  %34 = load ptr, ptr @stderr, align 8, !tbaa !23
-  %35 = fpext float %.382107.i to double
-  %36 = fpext float %.378108.i to double
-  %i.bsu = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %34, ptr noundef nonnull @.str.212, double noundef %35, double noundef %36) #25 ; 0 uses
+  %35 = phi <2 x float> [ %34, %.lr.ph109.i ], [ %40, %._crit_edge.i ] ; 2 uses
+  %36 = load ptr, ptr @stderr, align 8, !tbaa !23
+  %37 = fpext <2 x float> %35 to <2 x double>     ; 2 uses
+  %38 = extractelement <2 x double> %37, i64 0
+  %39 = extractelement <2 x double> %37, i64 1
+  %i.bsu = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %36, ptr noundef nonnull @.str.212, double noundef %39, double noundef %38) #25 ; 0 uses
   br i1 %i.bpo, label %iter.check1030, label %._crit_edge.i
 
 iter.check1030:                                   ; preds = %bb.kn
@@ -524,13 +525,12 @@ vec.epilog.middle.block1041:                      ; preds = %vec.epilog.vector.b
   br i1 %exitcond137.not.i, label %._crit_edge.i, label %.lr.ph105.i, !llvm.loop !92
 
 ._crit_edge.i:                                    ; preds = %.lr.ph105.i, %middle.block1028, %vec.epilog.middle.block1041, %bb.kn
-  %37 = fmul nnan float %.378108.i, 1.000000e+01  ; 2 uses
-  %38 = fmul nnan float %.382107.i, 1.000000e+01  ; 2 uses
-  %39 = call noundef float @llvm.fabs.f32(float %37)
-  %40 = fcmp olt float %39, 5.000000e-01
-  %41 = call float @llvm.fabs.f32(float %38)
-  %42 = fcmp olt float %41, 5.000000e-01
-  %or.cond.i = select i1 %40, i1 %42, i1 false
+  %40 = fmul nnan <2 x float> %35, splat (float 1.000000e+01) ; 2 uses
+  %41 = call <2 x float> @llvm.fabs.v2f32(<2 x float> %40)
+  %42 = fcmp olt <2 x float> %41, splat (float 5.000000e-01) ; 2 uses
+  %43 = extractelement <2 x i1> %42, i64 0
+  %44 = extractelement <2 x i1> %42, i64 1
+  %or.cond.i = select i1 %43, i1 %44, i1 false
   br i1 %or.cond.i, label %bb.kn, label %.critedge.preheader.i, !llvm.loop !93
 
 .critedge.i:                                      ; preds = %.critedge.i.preheader, %.critedge.i
@@ -932,6 +932,9 @@ declare void @llvm.masked.scatter.v4f32.v4p0(<4 x float>, <4 x ptr>, <4 x i1>) #
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x float> @llvm.fmuladd.v2f32(<2 x float>, <2 x float>, <2 x float>) #9
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <2 x float> @llvm.fabs.v2f32(<2 x float>) #9
 
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="skylake-avx512" "target-features"="+adx,+aes,+avx,+avx2,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512vl,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdrnd,+rdseed,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

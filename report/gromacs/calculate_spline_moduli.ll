@@ -205,12 +205,14 @@ _ZSt6fill_nIPfmfET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i: ; preds = %_ZNSt6vectorI
   store ptr %.0.i.i.i.i.i, ptr %i.q, align 8, !tbaa !20
   %i.r = uitofp nneg i32 %1 to double
   %i.s = fdiv double f0x400921FB54442D18, %i.r    ; 2 uses
-  %i.t = add nuw nsw i32 %1, 1
-  %i.u = lshr i32 %i.t, 1                         ; 2 uses
+  %i.t = add nuw nsw i32 %1, 1                    ; 2 uses
+  %i.u = lshr i32 %i.t, 1                         ; 3 uses
   %i.v = sub nsw i32 0, %i.u
   %i.w = sitofp i32 %2 to double
   %i.x = fmul nnan double %i.w, -2.000000e+00
   %i.y = sext i32 %i.v to i64
+  %6 = lshr i32 %i.t, 1
+  %7 = sub nsw i32 %i.u, %6
   %invariant.gep = getelementptr [4 x i8], ptr %i.j, i64 %i.g
   br label %bb.i
 
@@ -229,7 +231,8 @@ bb.i:                                             ; preds = %.lr.ph, %bb.i
   %gep = getelementptr [4 x i8], ptr %invariant.gep, i64 %indvars.iv
   store float %i.ai, ptr %gep, align 4, !tbaa !19
   %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, 0
+  %lftr.wideiv = trunc i64 %indvars.iv.next to i32
+  %exitcond.not = icmp eq i32 %7, %lftr.wideiv
   br i1 %exitcond.not, label %._crit_edge, label %bb.i, !llvm.loop !46
 
 ._crit_edge:                                      ; preds = %bb.i

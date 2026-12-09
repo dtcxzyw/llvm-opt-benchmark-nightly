@@ -205,35 +205,36 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e
   %i.g = load ptr, ptr %1, align 8, !tbaa !20, !noalias !86 ; 6 uses
-  %4 = load <2 x float>, ptr %i.g, align 8, !tbaa !28
   %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   %.sroa.10.0.copyload = load float, ptr %.sroa.10.0..sroa_idx, align 8, !tbaa !28
   %.sroa.13.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 12
   %.sroa.13.0.copyload = load float, ptr %.sroa.13.0..sroa_idx, align 4, !tbaa !28
   %.sroa.1390.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 16
+  %4 = load <2 x float>, ptr %i.g, align 8, !tbaa !28
   %i.h = load <2 x float>, ptr %.sroa.1390.0..sroa_idx, align 8, !tbaa !28
   %.sroa.19.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 24
   %.sroa.19.0.copyload = load float, ptr %.sroa.19.0..sroa_idx, align 8, !tbaa !28
   %.sroa.22.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 28
   %.sroa.22.0.copyload = load float, ptr %.sroa.22.0..sroa_idx, align 4, !tbaa !28
   %wide.trip.count.i = zext nneg i32 %2 to i64    ; 2 uses
+  %5 = shufflevector <2 x float> %4, <2 x float> %i.h, <4 x i32> <i32 0, i32 2, i32 1, i32 3>
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.g, %bb.f
   %indvars.iv.i = phi i64 [ 1, %bb.f ], [ %indvars.iv.next.i, %bb.g ] ; 2 uses
   %.sink28.i1418.i = phi float [ %.sroa.10.0.copyload, %bb.f ], [ %.sink28.i.i, %bb.g ] ; 2 uses
   %.sink42.i1617.i = phi float [ %.sroa.19.0.copyload, %bb.f ], [ %.sink42.i.i, %bb.g ] ; 2 uses
-  %5 = phi <2 x float> [ %4, %bb.f ], [ %8, %bb.g ] ; 2 uses
-  %6 = phi <2 x float> [ %i.h, %bb.f ], [ %11, %bb.g ] ; 2 uses
+  %6 = phi <4 x float> [ %5, %bb.f ], [ %12, %bb.g ] ; 3 uses
   %i.i = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %indvars.iv.i
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !20, !noalias !86 ; 4 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 16
-  %i.l = load <2 x float>, ptr %i.j, align 4, !tbaa !43, !noalias !86 ; 2 uses
-  %7 = fcmp olt <2 x float> %5, %i.l
-  %8 = select <2 x i1> %7, <2 x float> %5, <2 x float> %i.l ; 3 uses
-  %9 = load <2 x float>, ptr %i.k, align 4, !tbaa !43, !noalias !86 ; 2 uses
-  %10 = fcmp ogt <2 x float> %6, %9
-  %11 = select <2 x i1> %10, <2 x float> %6, <2 x float> %9 ; 3 uses
+  %7 = load <2 x float>, ptr %i.j, align 4, !tbaa !43, !noalias !86
+  %i.l = load <2 x float>, ptr %i.k, align 4, !tbaa !43, !noalias !86
+  %8 = shufflevector <2 x float> %7, <2 x float> %i.l, <4 x i32> <i32 0, i32 2, i32 1, i32 3> ; 3 uses
+  %9 = fcmp olt <4 x float> %6, %8
+  %10 = fcmp ogt <4 x float> %6, %8
+  %11 = shufflevector <4 x i1> %9, <4 x i1> %10, <4 x i32> <i32 0, i32 5, i32 2, i32 7>
+  %12 = select <4 x i1> %11, <4 x float> %6, <4 x float> %8 ; 5 uses
   %i.m = getelementptr inbounds nuw i8, ptr %i.j, i64 8
   %i.n = load float, ptr %i.m, align 4, !tbaa !43, !noalias !86 ; 2 uses
   %i.o = fcmp olt float %.sink28.i1418.i, %i.n
@@ -248,10 +249,10 @@ bb.g:                                             ; preds = %bb.g, %bb.f
 
 .lr.ph.preheader:                                 ; preds = %bb.g
   %.pre156 = load float, ptr getelementptr inbounds nuw (i8, ptr @_ZZL7topdownP6btDbvtPP10btDbvtNodeiiE4axis, i64 8), align 8, !tbaa !43
-  %12 = shufflevector <2 x float> %8, <2 x float> poison, <3 x i32> <i32 poison, i32 0, i32 1>
-  %i.s = insertelement <3 x float> %12, float %.sink28.i.i, i64 0
-  %13 = shufflevector <2 x float> %11, <2 x float> poison, <3 x i32> <i32 poison, i32 0, i32 1>
-  %i.t = insertelement <3 x float> %13, float %.sink42.i.i, i64 0
+  %13 = shufflevector <4 x float> %12, <4 x float> poison, <3 x i32> <i32 poison, i32 0, i32 2>
+  %i.s = insertelement <3 x float> %13, float %.sink28.i.i, i64 0
+  %14 = shufflevector <4 x float> %12, <4 x float> poison, <3 x i32> <i32 poison, i32 1, i32 3>
+  %i.t = insertelement <3 x float> %14, float %.sink42.i.i, i64 0
   %i.u = fadd <3 x float> %i.s, %i.t
   %i.v = fmul <3 x float> %i.u, splat (float 5.000000e-01) ; 3 uses
   %i.w = load <2 x float>, ptr @_ZZL7topdownP6btDbvtPP10btDbvtNodeiiE4axis, align 16, !tbaa !43 ; 2 uses
@@ -502,13 +503,15 @@ _ZL10createnodeP6btDbvtP10btDbvtNodeRK12btDbvtAabbMmPv.exit: ; preds = %bb.q, %b
   %i.et = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 40 ; 2 uses
   %i.eu = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 48 ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.es, i8 0, i64 24, i1 false), !tbaa !28
-  store <2 x float> %8, ptr %.0.i.i, align 8, !tbaa !28
+  %15 = shufflevector <4 x float> %12, <4 x float> poison, <2 x i32> <i32 0, i32 2>
+  store <2 x float> %15, ptr %.0.i.i, align 8, !tbaa !28
   %.sroa.10.0..0.i.i.sroa_idx = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 8
   store float %.sink28.i.i, ptr %.sroa.10.0..0.i.i.sroa_idx, align 8, !tbaa !28
   %.sroa.13.0..0.i.i.sroa_idx = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 12
   store float %.sroa.13.0.copyload, ptr %.sroa.13.0..0.i.i.sroa_idx, align 4, !tbaa !28
   %.sroa.1390.0..0.i.i.sroa_idx = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 16
-  store <2 x float> %11, ptr %.sroa.1390.0..0.i.i.sroa_idx, align 8, !tbaa !28
+  %16 = shufflevector <4 x float> %12, <4 x float> poison, <2 x i32> <i32 1, i32 3>
+  store <2 x float> %16, ptr %.sroa.1390.0..0.i.i.sroa_idx, align 8, !tbaa !28
   %.sroa.19.0..0.i.i.sroa_idx = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 24
   store float %.sink42.i.i, ptr %.sroa.19.0..0.i.i.sroa_idx, align 8, !tbaa !28
   %.sroa.22.0..0.i.i.sroa_idx = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 28

@@ -205,7 +205,7 @@ ma_dr_mp3_hdr_padding.exit78.i:                   ; preds = %ma_dr_mp3_hdr_compa
   %i.gm = add nsw i32 %i.gh, %i.gl                ; 2 uses
   %i.gn = add nuw nsw i64 %i.ex, %indvars.iv.i642
   %i.go = trunc nuw i64 %i.gn to i32
-  %i.gp = add i32 %i.gm, %i.go
+  %i.gp = add nuw i32 %i.gm, %i.go
   %i.gq = icmp sgt i32 %i.gp, %2
   br i1 %i.gq, label %ma_dr_mp3_hdr_compare.exit.thread.i, label %bb.u
 
@@ -608,10 +608,10 @@ declare { i64, i1 } @llvm.umul.with.overflow.i64(i64, i64) #33
 declare <2 x float> @llvm.fmuladd.v2f32(<2 x float>, <2 x float>, <2 x float>) #33
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare float @llvm.vector.reduce.fadd.v2f32(float, <2 x float>) #33
+declare <4 x float> @llvm.fmuladd.v4f32(<4 x float>, <4 x float>, <4 x float>) #33
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <4 x float> @llvm.fmuladd.v4f32(<4 x float>, <4 x float>, <4 x float>) #33
+declare float @llvm.vector.reduce.fadd.v2f32(float, <2 x float>) #33
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x double> @llvm.fmuladd.v2f64(<2 x double>, <2 x double>, <2 x double>) #33

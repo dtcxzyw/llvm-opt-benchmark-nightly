@@ -204,38 +204,42 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit107: ; preds = %bb
 
 .preheader172.preheader:                          ; preds = %bb.s
   %i.au = load ptr, ptr %i.ag, align 8, !tbaa !58
-  %i.av = load <2 x float>, ptr %i.au, align 4, !tbaa !60 ; 2 uses
+  %i.av = load <2 x float>, ptr %i.au, align 4, !tbaa !60
+  %28 = shufflevector <2 x float> %i.av, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
   br label %.preheader172
 
 .preheader172:                                    ; preds = %.preheader172.preheader, %.preheader172
   %indvars.iv = phi i64 [ 0, %.preheader172.preheader ], [ %indvars.iv.next, %.preheader172 ] ; 2 uses
-  %28 = phi <2 x float> [ %i.av, %.preheader172.preheader ], [ %38, %.preheader172 ] ; 2 uses
-  %29 = phi <2 x float> [ %i.av, %.preheader172.preheader ], [ %46, %.preheader172 ] ; 2 uses
+  %29 = phi <4 x float> [ %28, %.preheader172.preheader ], [ %50, %.preheader172 ] ; 3 uses
   %i.aw = getelementptr inbounds nuw [24 x i8], ptr %i.ag, i64 %indvars.iv
   %i.ax = load ptr, ptr %i.aw, align 8, !tbaa !58 ; 4 uses
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ax, i64 12
   %i.az = getelementptr inbounds nuw i8, ptr %i.ax, i64 24
   %i.ba = getelementptr inbounds nuw i8, ptr %i.ax, i64 36
-  %i.bb = load <2 x float>, ptr %i.ax, align 4, !tbaa !60 ; 4 uses
-  %30 = fcmp olt <2 x float> %i.bb, %28
-  %31 = select <2 x i1> %30, <2 x float> %i.bb, <2 x float> %28 ; 2 uses
-  %i.bc = load <2 x float>, ptr %i.ay, align 4, !tbaa !60 ; 4 uses
-  %32 = fcmp olt <2 x float> %i.bc, %31
-  %33 = select <2 x i1> %32, <2 x float> %i.bc, <2 x float> %31 ; 2 uses
-  %34 = load <2 x float>, ptr %i.az, align 4, !tbaa !60 ; 4 uses
-  %35 = fcmp olt <2 x float> %34, %33
-  %36 = select <2 x i1> %35, <2 x float> %34, <2 x float> %33 ; 2 uses
-  %i.bd = load <2 x float>, ptr %i.ba, align 4, !tbaa !60 ; 4 uses
-  %37 = fcmp olt <2 x float> %i.bd, %36
-  %38 = select <2 x i1> %37, <2 x float> %i.bd, <2 x float> %36 ; 4 uses
-  %39 = fcmp olt <2 x float> %29, %i.bb
-  %40 = select <2 x i1> %39, <2 x float> %i.bb, <2 x float> %29 ; 2 uses
-  %41 = fcmp olt <2 x float> %40, %i.bc
-  %42 = select <2 x i1> %41, <2 x float> %i.bc, <2 x float> %40 ; 2 uses
-  %43 = fcmp olt <2 x float> %42, %34
-  %44 = select <2 x i1> %43, <2 x float> %34, <2 x float> %42 ; 2 uses
-  %45 = fcmp olt <2 x float> %44, %i.bd
-  %46 = select <2 x i1> %45, <2 x float> %i.bd, <2 x float> %44 ; 2 uses
+  %i.bb = load <2 x float>, ptr %i.ax, align 4, !tbaa !60
+  %30 = shufflevector <2 x float> %i.bb, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1> ; 3 uses
+  %31 = shufflevector <4 x float> %30, <4 x float> %29, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %32 = shufflevector <4 x float> %29, <4 x float> %30, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  %33 = fcmp olt <4 x float> %31, %32
+  %34 = select <4 x i1> %33, <4 x float> %30, <4 x float> %29 ; 3 uses
+  %i.bc = load <2 x float>, ptr %i.ay, align 4, !tbaa !60
+  %35 = shufflevector <2 x float> %i.bc, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1> ; 3 uses
+  %36 = shufflevector <4 x float> %35, <4 x float> %34, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %37 = shufflevector <4 x float> %34, <4 x float> %35, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  %38 = fcmp olt <4 x float> %36, %37
+  %39 = select <4 x i1> %38, <4 x float> %35, <4 x float> %34 ; 3 uses
+  %i.bd = load <2 x float>, ptr %i.az, align 4, !tbaa !60
+  %40 = shufflevector <2 x float> %i.bd, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1> ; 3 uses
+  %41 = shufflevector <4 x float> %40, <4 x float> %39, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %42 = shufflevector <4 x float> %39, <4 x float> %40, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  %43 = fcmp olt <4 x float> %41, %42
+  %44 = select <4 x i1> %43, <4 x float> %40, <4 x float> %39 ; 3 uses
+  %45 = load <2 x float>, ptr %i.ba, align 4, !tbaa !60
+  %46 = shufflevector <2 x float> %45, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1> ; 3 uses
+  %47 = shufflevector <4 x float> %46, <4 x float> %44, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %48 = shufflevector <4 x float> %44, <4 x float> %46, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  %49 = fcmp olt <4 x float> %47, %48
+  %50 = select <4 x i1> %49, <4 x float> %46, <4 x float> %44 ; 4 uses
   %indvars.iv.next = add i64 %indvars.iv, 1       ; 2 uses
   %i.be = and i64 %indvars.iv.next, 4294967295
   %i.bf = icmp ugt i64 %i.ak, %i.be
@@ -248,7 +252,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit107: ; preds = %bb
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %17, i8 0, i64 24, i1 false), !tbaa !60
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %18, i8 0, i64 24, i1 false), !tbaa !60
-  %i.bg = fsub <2 x float> %46, %38               ; 2 uses
+  %51 = shufflevector <4 x float> %50, <4 x float> poison, <2 x i32> <i32 2, i32 3>
+  %52 = shufflevector <4 x float> %50, <4 x float> poison, <2 x i32> <i32 0, i32 1> ; 2 uses
+  %i.bg = fsub <2 x float> %51, %52               ; 2 uses
   %i.bh = shufflevector <2 x float> %i.bg, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
   %i.bi = load ptr, ptr %i.ae, align 8, !tbaa !73
   %i.bj = load ptr, ptr %i.ad, align 8, !tbaa !55 ; 2 uses
@@ -286,7 +292,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit107: ; preds = %bb
   %i.cj = getelementptr inbounds nuw i8, ptr %20, i64 8
   %i.ck = getelementptr inbounds nuw i8, ptr %20, i64 16
   %.sroa.gep = getelementptr inbounds nuw i8, ptr %11, i64 88
-  %i.cl = shufflevector <2 x float> %38, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
+  %i.cl = shufflevector <4 x float> %50, <4 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader.lr.ph, %bb.at
@@ -308,7 +314,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit107: ; preds = %bb
   store <4 x float> %i.cz, ptr %17, align 16, !tbaa !60
   %i.da = getelementptr inbounds nuw i8, ptr %i.cp, i64 24
   %i.db = load <2 x float>, ptr %i.da, align 4, !tbaa !60
-  %i.dc = fsub <2 x float> %i.db, %38
+  %i.dc = fsub <2 x float> %i.db, %52
   %i.dd = fdiv <2 x float> %i.dc, %i.bg
   %i.de = shufflevector <4 x float> %i.ct, <4 x float> poison, <2 x i32> <i32 0, i32 1>
   %i.df = fmul <2 x float> %i.dd, %i.de           ; 2 uses

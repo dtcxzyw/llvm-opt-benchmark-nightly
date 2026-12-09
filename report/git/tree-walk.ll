@@ -205,15 +205,15 @@ bb.i:                                             ; preds = %bb.h, %strbuf_addch
   %i.bd = getelementptr inbounds nuw i8, ptr %3, i64 64
   %i.be = getelementptr inbounds nuw i8, ptr %3, i64 80
   %wide.trip.count256 = zext nneg i32 %1 to i64
-  %wide.trip.count261 = zext nneg i32 %1 to i64
+  %wide.trip.count261 = zext nneg i32 %1 to i64   ; 3 uses
   %wide.trip.count266 = zext nneg i32 %1 to i64
-  %wide.trip.count276 = zext nneg i32 %1 to i64   ; 3 uses
+  %wide.trip.count276 = zext nneg i32 %1 to i64
   br i1 %.not238, label %._crit_edge236, label %.lr.ph209.preheader.preheader
 
 .lr.ph209.preheader.preheader:                    ; preds = %bb.i
-  %xtraiter353 = and i64 %wide.trip.count276, 1
+  %xtraiter353 = and i64 %wide.trip.count261, 1
   %i.bf = icmp eq i32 %1, 1
-  %unroll_iter359 = and i64 %wide.trip.count276, 2147483646
+  %unroll_iter359 = and i64 %wide.trip.count261, 2147483646
   %lcmp.mod354.not = icmp eq i64 %xtraiter353, 0
   %lcmp.mod358 = trunc i32 %1 to i1
   br label %.lr.ph209.preheader

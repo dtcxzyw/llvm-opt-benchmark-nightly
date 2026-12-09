@@ -204,40 +204,36 @@ _ZN12_GLOBAL__N_120ISEAPlanarProjection15faceOrientationEi.exit.i.i: ; preds = %
   %i.de = phi double [ 0.000000e+00, %bb.ad ], [ %i.dd, %bb.ae ] ; 2 uses
   %i.df = fadd double %i.cx, %i.de                ; 3 uses
   %i.dg = fcmp olt double %i.df, 0.000000e+00
-  %i.dh = insertelement <2 x double> poison, double %i.de, i64 0
-  %i.di = insertelement <2 x double> %i.dh, double %i.df, i64 1 ; 2 uses
+  %i.dh = insertelement <2 x double> poison, double %i.df, i64 0
+  %i.di = insertelement <2 x double> %i.dh, double %i.de, i64 1 ; 2 uses
   br i1 %i.dg, label %.lr.ph.i.i, label %.preheader.i.i
 
 .preheader.i.i:                                   ; preds = %.lr.ph.i.i, %_ZN12_GLOBAL__N_120ISEAPlanarProjection15faceOrientationEi.exit.i.i
-  %.081.lcssa.i.i = phi double [ %i.df, %_ZN12_GLOBAL__N_120ISEAPlanarProjection15faceOrientationEi.exit.i.i ], [ %i.dm, %.lr.ph.i.i ] ; 2 uses
-  %i.dj = phi <2 x double> [ %i.di, %_ZN12_GLOBAL__N_120ISEAPlanarProjection15faceOrientationEi.exit.i.i ], [ %i.dl, %.lr.ph.i.i ] ; 2 uses
-  %3 = fcmp ogt double %.081.lcssa.i.i, f0x4000C152382D7365
-  %4 = extractelement <2 x double> %i.dj, i64 0
-  br i1 %3, label %.lr.ph93.i.i, label %._crit_edge.i.i
+  %.081.lcssa.i.i = phi double [ %i.df, %_ZN12_GLOBAL__N_120ISEAPlanarProjection15faceOrientationEi.exit.i.i ], [ %i.dm, %.lr.ph.i.i ]
+  %i.dj = phi <2 x double> [ %i.di, %_ZN12_GLOBAL__N_120ISEAPlanarProjection15faceOrientationEi.exit.i.i ], [ %i.dl, %.lr.ph.i.i ]
+  %3 = shufflevector <2 x double> %i.dj, <2 x double> poison, <2 x i32> <i32 1, i32 0> ; 2 uses
+  %4 = fcmp ogt double %.081.lcssa.i.i, f0x4000C152382D7365
+  br i1 %4, label %.lr.ph93.i.i, label %._crit_edge.i.i
 
 .lr.ph.i.i:                                       ; preds = %_ZN12_GLOBAL__N_120ISEAPlanarProjection15faceOrientationEi.exit.i.i, %.lr.ph.i.i
   %i.dk = phi <2 x double> [ %i.dl, %.lr.ph.i.i ], [ %i.di, %_ZN12_GLOBAL__N_120ISEAPlanarProjection15faceOrientationEi.exit.i.i ]
   %i.dl = fadd <2 x double> %i.dk, splat (double f0x4000C152382D7365) ; 3 uses
-  %i.dm = extractelement <2 x double> %i.dl, i64 1 ; 2 uses
+  %i.dm = extractelement <2 x double> %i.dl, i64 0 ; 2 uses
   %i.dn = fcmp olt double %i.dm, 0.000000e+00
   br i1 %i.dn, label %.lr.ph.i.i, label %.preheader.i.i, !llvm.loop !91
 
 .lr.ph93.i.i:                                     ; preds = %.preheader.i.i, %.lr.ph93.i.i
-  %i.do = phi <2 x double> [ %i.dp, %.lr.ph93.i.i ], [ %i.dj, %.preheader.i.i ]
+  %i.do = phi <2 x double> [ %i.dp, %.lr.ph93.i.i ], [ %3, %.preheader.i.i ]
   %i.dp = fadd <2 x double> %i.do, splat (double f0xC000C152382D7365) ; 3 uses
-  %i.dq = extractelement <2 x double> %i.dp, i64 1 ; 2 uses
+  %i.dq = extractelement <2 x double> %i.dp, i64 1
   %i.dr = fcmp ogt double %i.dq, f0x4000C152382D7365
-  br i1 %i.dr, label %.lr.ph93.i.i, label %._crit_edge.i.i.loopexit, !llvm.loop !92
+  br i1 %i.dr, label %.lr.ph93.i.i, label %._crit_edge.i.i, !llvm.loop !92
 
-._crit_edge.i.i.loopexit:                         ; preds = %.lr.ph93.i.i
-  %5 = extractelement <2 x double> %i.dp, i64 0
-  br label %._crit_edge.i.i
-
-._crit_edge.i.i:                                  ; preds = %._crit_edge.i.i.loopexit, %.preheader.i.i
-  %.183.lcssa.i.i = phi double [ %4, %.preheader.i.i ], [ %5, %._crit_edge.i.i.loopexit ]
-  %.1.lcssa.i.i = phi double [ %.081.lcssa.i.i, %.preheader.i.i ], [ %i.dq, %._crit_edge.i.i.loopexit ] ; 3 uses
-  %i.ds = tail call double @sin(double noundef %.1.lcssa.i.i) #17 ; 2 uses
-  %i.dt = tail call double @cos(double noundef %.1.lcssa.i.i) #17 ; 2 uses
+._crit_edge.i.i:                                  ; preds = %.lr.ph93.i.i, %.preheader.i.i
+  %5 = phi <2 x double> [ %3, %.preheader.i.i ], [ %i.dp, %.lr.ph93.i.i ] ; 2 uses
+  %6 = extractelement <2 x double> %5, i64 1      ; 3 uses
+  %i.ds = tail call double @sin(double noundef %6) #17 ; 2 uses
+  %i.dt = tail call double @cos(double noundef %6) #17 ; 2 uses
   %i.du = fdiv double %i.dt, %i.ds
   %i.dv = getelementptr inbounds nuw i8, ptr %i.b, i64 400
   %i.dw = load double, ptr %i.dv, align 8, !tbaa !53
@@ -251,7 +247,7 @@ _ZN12_GLOBAL__N_120ISEAPlanarProjection15faceOrientationEi.exit.i.i: ; preds = %
   br label %bb.af
 
 bb.af:                                            ; preds = %bb.af, %._crit_edge.i.i
-  %.08596.i.i = phi double [ %.1.lcssa.i.i, %._crit_edge.i.i ], [ %i.ev, %bb.af ] ; 4 uses
+  %.08596.i.i = phi double [ %6, %._crit_edge.i.i ], [ %i.ev, %bb.af ] ; 4 uses
   %i.ee = tail call double @sin(double noundef %.08596.i.i) #17
   %i.ef = tail call double @cos(double noundef %.08596.i.i) #17
   %i.eg = insertelement <2 x double> poison, double %i.ee, i64 0
@@ -298,7 +294,8 @@ bb.ag:                                            ; preds = %bb.af
   %i.fs = fdiv double %sqrt.i.i, %i.fr
   %i.ft = tail call double @asin(double noundef %i.fs) #17
   %i.fu = fmul double %i.ft, 2.000000e+00         ; 2 uses
-  %i.fv = fsub double %i.ev, %.183.lcssa.i.i      ; 2 uses
+  %7 = extractelement <2 x double> %5, i64 0
+  %i.fv = fsub double %i.ev, %7                   ; 2 uses
   %i.fw = getelementptr inbounds nuw i8, ptr %i.b, i64 48
   %i.fx = zext nneg i32 %.098.ph.sink.i to i64    ; 2 uses
   %i.fy = getelementptr inbounds nuw [16 x i8], ptr %i.fw, i64 %i.fx ; 2 uses

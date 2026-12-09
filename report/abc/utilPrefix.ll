@@ -205,25 +205,26 @@ _ZN5GraphD2Ev.exit:                               ; preds = %._crit_edge.i, %bb.
 ; Function Attrs: mustprogress nounwind uwtable
 define linkonce_odr void @_ZN5Graph5printEv(ptr noundef nonnull align 8 dereferenceable(16) %0) local_unnamed_addr #3 comdat align 2 {
 bb.a:
-  %i.a = load i32, ptr %0, align 8, !tbaa !71     ; 4 uses
+  %i.a = load i32, ptr %0, align 8, !tbaa !71     ; 5 uses
   %i.b = icmp sgt i32 %i.a, 0
   br i1 %i.b, label %.lr.ph71, label %_ZN5Graph9max_levelEv.exit
 
 .lr.ph71:                                         ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !44
-  %wide.trip.count = zext nneg i32 %i.a to i64    ; 5 uses
+  %wide.trip.count = zext nneg i32 %i.a to i64
   br label %bb.i
 
 .lr.ph.i:                                         ; preds = %._crit_edge
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !44   ; 10 uses
-  %xtraiter = and i64 %wide.trip.count, 3         ; 3 uses
+  %wide.trip.count.i = zext nneg i32 %i.a to i64  ; 4 uses
+  %xtraiter = and i64 %wide.trip.count.i, 3       ; 3 uses
   %i.g = icmp ult i32 %i.a, 4
   br i1 %i.g, label %.epil.preheader, label %.lr.ph.i.new
 
 .lr.ph.i.new:                                     ; preds = %.lr.ph.i
-  %unroll_iter = and i64 %wide.trip.count, 2147483644
+  %unroll_iter = and i64 %wide.trip.count.i, 2147483644
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %.lr.ph.i.new
@@ -290,12 +291,12 @@ bb.c:                                             ; preds = %bb.c, %.epil.prehea
 
 .lr.ph.i30.preheader:                             ; preds = %bb.c, %.lr.ph.i30.preheader.unr-lcssa
   %.sroa.speculated.i.lcssa = phi i32 [ %.sroa.speculated.i.3, %.lr.ph.i30.preheader.unr-lcssa ], [ %.sroa.speculated.i.epil, %bb.c ] ; 2 uses
-  %xtraiter96 = and i64 %wide.trip.count, 3       ; 3 uses
+  %xtraiter96 = and i64 %wide.trip.count.i, 3     ; 3 uses
   %i.aj = icmp ult i32 %i.a, 4
   br i1 %i.aj, label %.lr.ph.i30.epil.preheader, label %.lr.ph.i30.preheader.new
 
 .lr.ph.i30.preheader.new:                         ; preds = %.lr.ph.i30.preheader
-  %unroll_iter101 = and i64 %wide.trip.count, 2147483644
+  %unroll_iter101 = and i64 %wide.trip.count.i, 2147483644
   br label %.lr.ph.i30
 
 .lr.ph.i30:                                       ; preds = %.lr.ph.i30, %.lr.ph.i30.preheader.new
@@ -698,7 +699,7 @@ bb.h:                                             ; preds = %bb.i, %bb.g
   %i.ao = lshr i64 %store_forwarded, 30
   %i.ap = xor i64 %i.ao, %store_forwarded
   %i.aq = mul nuw nsw i64 %i.ap, 1812433253
-  %i.ar = add nuw i64 %i.aq, %.011.i.i            ; 2 uses
+  %i.ar = add nuw nsw i64 %i.aq, %.011.i.i        ; 2 uses
   %i.as = and i64 %i.ar, 4294967295               ; 2 uses
   store i64 %i.as, ptr %i.an, align 8, !tbaa !131
   %i.at = add nuw nsw i64 %.011.i.i, 1            ; 3 uses

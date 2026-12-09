@@ -205,7 +205,7 @@ bb.a:
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !125
   %i.h = tail call ptr @dt_ioppr_get_iop_work_profile_info(ptr noundef %i.c, ptr noundef %i.g) #26
   %i.i = getelementptr inbounds nuw i8, ptr %4, i64 8
-  %i.j = load <2 x i32>, ptr %i.i, align 4, !tbaa !16 ; 16 uses
+  %i.j = load <2 x i32>, ptr %i.i, align 4, !tbaa !16 ; 9 uses
   %i.k = tail call noalias dereferenceable_or_null(64) ptr @calloc(i64 noundef 8, i64 noundef 8) #27 ; 15 uses
   %i.l = tail call noalias dereferenceable_or_null(64) ptr @calloc(i64 noundef 8, i64 noundef 8) #27 ; 16 uses
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 16
@@ -216,7 +216,7 @@ bb.a:
   %i.r = fdiv reassoc nsz arcp contract afn float %i.o, %i.q
   %i.s = tail call reassoc nsz arcp contract afn float @llvm.ceil.f32(float %i.r)
   %i.t = fptosi float %i.s to i32
-  %i.u = extractelement <2 x i32> %i.j, i64 0     ; 2 uses
+  %i.u = extractelement <2 x i32> %i.j, i64 0     ; 9 uses
   %. = tail call i32 @llvm.smin.i32(i32 %i.u, i32 %i.t) ; 7 uses
   %i.v = sext <2 x i32> %i.j to <2 x i64>         ; 3 uses
   %i.w = extractelement <2 x i64> %i.v, i64 0     ; 6 uses
@@ -245,10 +245,10 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   tail call void @dt_iop_image_fill(ptr noundef nonnull %i.ab, float noundef 0.000000e+00, i64 noundef %i.w, i64 noundef %i.y, i64 noundef 4) #26
   %i.af = icmp sgt i32 %., 1
-  %6 = icmp sgt <2 x i32> %i.j, splat (i32 6)     ; 2 uses
-  %7 = extractelement <2 x i1> %6, i64 0
-  %or.cond.not464 = and i1 %i.af, %7
-  %8 = extractelement <2 x i1> %6, i64 1
+  %6 = icmp sgt i32 %i.u, 6
+  %or.cond.not464 = and i1 %i.af, %6
+  %7 = extractelement <2 x i32> %i.j, i64 1       ; 8 uses
+  %8 = icmp sgt i32 %7, 6
   %or.cond3.not = and i1 %or.cond.not464, %8      ; 2 uses
   br i1 %or.cond3.not, label %bb.c, label %.loopexit320
 
@@ -278,11 +278,10 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   tail call void @dt_iop_image_fill(ptr noundef nonnull %i.ar, float noundef 0.000000e+00, i64 noundef %i.ak, i64 noundef %i.am, i64 noundef 4) #26
   %i.at = icmp samesign ult i32 %., 4
-  %9 = icmp slt <2 x i32> %i.j, splat (i32 13)    ; 2 uses
-  %10 = extractelement <2 x i1> %9, i64 0
-  %or.cond.1 = or i1 %i.at, %10
-  %11 = extractelement <2 x i1> %9, i64 1
-  %or.cond3.1 = or i1 %or.cond.1, %11
+  %9 = icmp slt i32 %i.u, 13
+  %or.cond.1 = or i1 %i.at, %9
+  %10 = icmp slt i32 %7, 13
+  %or.cond3.1 = or i1 %or.cond.1, %10
   br i1 %or.cond3.1, label %.loopexit320, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
@@ -310,11 +309,10 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.e
   tail call void @dt_iop_image_fill(ptr noundef nonnull %i.be, float noundef 0.000000e+00, i64 noundef %i.ax, i64 noundef %i.az, i64 noundef 4) #26
   %i.bg = icmp samesign ult i32 %., 8
-  %12 = icmp slt <2 x i32> %i.j, splat (i32 25)   ; 2 uses
-  %13 = extractelement <2 x i1> %12, i64 0
-  %or.cond.2 = or i1 %i.bg, %13
-  %14 = extractelement <2 x i1> %12, i64 1
-  %or.cond3.2 = or i1 %or.cond.2, %14
+  %11 = icmp slt i32 %i.u, 25
+  %or.cond.2 = or i1 %i.bg, %11
+  %12 = icmp slt i32 %7, 25
+  %or.cond3.2 = or i1 %or.cond.2, %12
   br i1 %or.cond3.2, label %.loopexit320, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
@@ -342,11 +340,10 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.g
   tail call void @dt_iop_image_fill(ptr noundef nonnull %i.br, float noundef 0.000000e+00, i64 noundef %i.bk, i64 noundef %i.bm, i64 noundef 4) #26
   %i.bt = icmp samesign ult i32 %., 16
-  %15 = icmp slt <2 x i32> %i.j, splat (i32 49)   ; 2 uses
-  %16 = extractelement <2 x i1> %15, i64 0
-  %or.cond.3 = or i1 %i.bt, %16
-  %17 = extractelement <2 x i1> %15, i64 1
-  %or.cond3.3 = or i1 %or.cond.3, %17
+  %13 = icmp slt i32 %i.u, 49
+  %or.cond.3 = or i1 %i.bt, %13
+  %14 = icmp slt i32 %7, 49
+  %or.cond3.3 = or i1 %or.cond.3, %14
   br i1 %or.cond3.3, label %.loopexit320, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
@@ -374,11 +371,10 @@ bb.i:                                             ; preds = %bb.h
 bb.j:                                             ; preds = %bb.i
   tail call void @dt_iop_image_fill(ptr noundef nonnull %i.ce, float noundef 0.000000e+00, i64 noundef %i.bx, i64 noundef %i.bz, i64 noundef 4) #26
   %i.cg = icmp samesign ult i32 %., 32
-  %18 = icmp slt <2 x i32> %i.j, splat (i32 97)   ; 2 uses
-  %19 = extractelement <2 x i1> %18, i64 0
-  %or.cond.4 = or i1 %i.cg, %19
-  %20 = extractelement <2 x i1> %18, i64 1
-  %or.cond3.4 = or i1 %or.cond.4, %20
+  %15 = icmp slt i32 %i.u, 97
+  %or.cond.4 = or i1 %i.cg, %15
+  %16 = icmp slt i32 %7, 97
+  %or.cond3.4 = or i1 %or.cond.4, %16
   br i1 %or.cond3.4, label %.loopexit320, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
@@ -406,11 +402,10 @@ bb.k:                                             ; preds = %bb.j
 bb.l:                                             ; preds = %bb.k
   tail call void @dt_iop_image_fill(ptr noundef nonnull %i.cr, float noundef 0.000000e+00, i64 noundef %i.ck, i64 noundef %i.cm, i64 noundef 4) #26
   %i.ct = icmp samesign ult i32 %., 64
-  %21 = icmp slt <2 x i32> %i.j, splat (i32 193)  ; 2 uses
-  %22 = extractelement <2 x i1> %21, i64 0
-  %or.cond.5 = or i1 %i.ct, %22
-  %23 = extractelement <2 x i1> %21, i64 1
-  %or.cond3.5 = or i1 %or.cond.5, %23
+  %17 = icmp slt i32 %i.u, 193
+  %or.cond.5 = or i1 %i.ct, %17
+  %18 = icmp slt i32 %7, 193
+  %or.cond3.5 = or i1 %or.cond.5, %18
   br i1 %or.cond3.5, label %.loopexit320, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
@@ -438,11 +433,10 @@ bb.m:                                             ; preds = %bb.l
 bb.n:                                             ; preds = %bb.m
   tail call void @dt_iop_image_fill(ptr noundef nonnull %i.de, float noundef 0.000000e+00, i64 noundef %i.cx, i64 noundef %i.cz, i64 noundef 4) #26
   %i.dg = icmp samesign ult i32 %., 128
-  %24 = icmp slt <2 x i32> %i.j, splat (i32 385)  ; 2 uses
-  %25 = extractelement <2 x i1> %24, i64 0
-  %or.cond.6 = or i1 %i.dg, %25
-  %26 = extractelement <2 x i1> %24, i64 1
-  %or.cond3.6 = or i1 %or.cond.6, %26
+  %19 = icmp slt i32 %i.u, 385
+  %or.cond.6 = or i1 %i.dg, %19
+  %20 = icmp slt i32 %7, 385
+  %or.cond3.6 = or i1 %or.cond.6, %20
   br i1 %or.cond3.6, label %.loopexit320, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
@@ -510,7 +504,6 @@ bb.p:                                             ; preds = %bb.o
   %i.en = getelementptr i8, ptr %i.aa, i64 %i.el
   %scevgep665 = getelementptr i8, ptr %i.en, i64 16
   %scevgep666 = getelementptr i8, ptr %i.aa, i64 12
-  %27 = extractelement <2 x i32> %i.j, i64 1
   %i.eo = tail call i64 @llvm.usub.sat.i64(i64 %i.ec, i64 4) ; 2 uses
   %min.iters.check691 = icmp ult i64 %i.eo, 32
   %i.ep = lshr exact i64 %i.eo, 2
@@ -666,7 +659,7 @@ bb.aa:                                            ; preds = %bb.z, %bb.y
   br i1 %i.hz, label %.preheader.i, label %.lr.ph.i.preheader
 
 apply_legacy_curve.exit:                          ; preds = %bb.q
-  tail call fastcc void @apply_curve(ptr noundef %2, ptr noundef %i.aa, i32 noundef %i.u, i32 noundef %27, i32 noundef %i.fe, float noundef %exp2.i, ptr noundef nonnull %i.dz, ptr noundef nonnull %i.ea, ptr noundef %i.h)
+  tail call fastcc void @apply_curve(ptr noundef %2, ptr noundef %i.aa, i32 noundef %i.u, i32 noundef %7, i32 noundef %i.fe, float noundef %exp2.i, ptr noundef nonnull %i.dz, ptr noundef nonnull %i.ea, ptr noundef %i.h)
   br i1 %.not.i, label %compute_features.exit.thread, label %.lr.ph.i.preheader
 
 .lr.ph.i.preheader:                               ; preds = %bb.aa, %apply_legacy_curve.exit
@@ -1069,7 +1062,7 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %.048 = phi ptr [ %i.h, %bb.b ], [ %0, %bb.c ]  ; 5 uses
-  %i.i = shl i64 %3, 5                            ; 3 uses
+  %i.i = shl nsw i64 %3, 5
   %i.j = shl i64 %i.b, 4                          ; 2 uses
   %i.k = add i64 %i.j, 16                         ; 2 uses
   %i.l = mul i64 %3, %i.e
@@ -1087,8 +1080,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %bound0 = icmp ult ptr %1, %scevgep
   %bound1 = icmp ult ptr %.048, %scevgep73
   %found.conflict = and i1 %bound0, %bound1
-  %5 = or i64 %i.i, %i.k
-  %i.s = icmp slt i64 %5, 0
+  %i.s = icmp slt i64 %i.k, 0
   %i.t = or i1 %found.conflict, %i.s
   %i.u = and i64 %i.c, 7                          ; 2 uses
   %i.v = icmp eq i64 %i.u, 0
@@ -1256,7 +1248,7 @@ bb.h:                                             ; preds = %bb.g
   %bound094 = icmp ult ptr %2, %scevgep89
   %bound195 = icmp ult ptr %1, %scevgep90
   %found.conflict96 = and i1 %bound094, %bound195
-  %stride.check97 = icmp slt i64 %i.i, 0
+  %stride.check97 = icmp slt i64 %3, 0
   %i.co = or i1 %found.conflict96, %stride.check97
   %stride.check98 = icmp slt i64 %i.ce, -16
   %i.cp = or i1 %i.co, %stride.check98
@@ -1284,7 +1276,7 @@ vector.body101:                                   ; preds = %vector.body101, %ve
   %i.cu = add i64 %index102, %i.cs
   %i.cv = shl i64 %i.cu, 4
   %i.cw = getelementptr inbounds nuw i8, ptr %1, i64 %i.cv
-  %i.cx = add nsw <4 x i64> %vec.ind103, %broadcast.splat
+  %i.cx = add nuw nsw <4 x i64> %vec.ind103, %broadcast.splat
   %i.cy = shl <4 x i64> %i.cx, splat (i64 4)
   %wide.gep104 = getelementptr inbounds nuw i8, ptr %2, <4 x i64> %i.cy ; 4 uses
   %wide.vec = load <16 x float>, ptr %i.cw, align 4, !tbaa !13, !alias.scope !296 ; 4 uses

@@ -205,7 +205,7 @@ bb.a:
   %i.l = add nsw i32 %.neg.i.i, %i.g              ; 8 uses
   %i.m = icmp slt i32 %i.l, 18
   %i.n = tail call i32 @llvm.smin.i32(i32 %i.l, i32 18)
-  %.sroa.speculated = sub i32 18, %i.n            ; 2 uses
+  %.sroa.speculated = sub nsw i32 18, %i.n        ; 2 uses
   %i.o = icmp slt i32 %2, 0
   br i1 %i.o, label %bb.b, label %bb.f
 
@@ -608,7 +608,7 @@ bb.a:
   %i.l = add nsw i32 %.neg.i.i, %i.g              ; 8 uses
   %i.m = icmp slt i32 %i.l, 15
   %i.n = tail call i32 @llvm.smin.i32(i32 %i.l, i32 15)
-  %.sroa.speculated = sub i32 15, %i.n            ; 2 uses
+  %.sroa.speculated = sub nsw i32 15, %i.n        ; 2 uses
   %i.o = icmp slt i32 %2, 0
   br i1 %i.o, label %bb.b, label %bb.f
 
@@ -1011,7 +1011,7 @@ bb.a:
   %i.l = add nsw i32 %.neg.i.i, %i.g              ; 8 uses
   %i.m = icmp slt i32 %i.l, 12
   %i.n = tail call i32 @llvm.smin.i32(i32 %i.l, i32 12)
-  %.sroa.speculated = sub i32 12, %i.n            ; 2 uses
+  %.sroa.speculated = sub nsw i32 12, %i.n        ; 2 uses
   %i.o = icmp slt i32 %2, 0
   br i1 %i.o, label %bb.b, label %bb.f
 
@@ -1414,7 +1414,7 @@ bb.a:
   %i.l = add nsw i32 %.neg.i.i, %i.g              ; 8 uses
   %i.m = icmp slt i32 %i.l, 9
   %i.n = tail call i32 @llvm.smin.i32(i32 %i.l, i32 9)
-  %.sroa.speculated = sub i32 9, %i.n             ; 2 uses
+  %.sroa.speculated = sub nsw i32 9, %i.n         ; 2 uses
   %i.o = icmp slt i32 %2, 0
   br i1 %i.o, label %bb.b, label %bb.f
 
@@ -1817,7 +1817,7 @@ bb.a:
   %i.l = add nsw i32 %.neg.i.i, %i.g              ; 8 uses
   %i.m = icmp slt i32 %i.l, 6
   %i.n = tail call i32 @llvm.smin.i32(i32 %i.l, i32 6)
-  %.sroa.speculated = sub i32 6, %i.n             ; 2 uses
+  %.sroa.speculated = sub nsw i32 6, %i.n         ; 2 uses
   %i.o = icmp slt i32 %2, 0
   br i1 %i.o, label %bb.b, label %bb.f
 
@@ -2220,7 +2220,7 @@ bb.a:
   %i.l = add nsw i32 %.neg.i.i, %i.g              ; 8 uses
   %i.m = icmp slt i32 %i.l, 3
   %i.n = tail call i32 @llvm.smin.i32(i32 %i.l, i32 3)
-  %.sroa.speculated = sub i32 3, %i.n             ; 2 uses
+  %.sroa.speculated = sub nsw i32 3, %i.n         ; 2 uses
   %i.o = icmp slt i32 %2, 0
   br i1 %i.o, label %bb.b, label %bb.f
 
@@ -2623,7 +2623,7 @@ bb.a:
   %i.o = add nsw i32 %.neg.i.i, %i.j              ; 8 uses
   %i.p = icmp slt i32 %i.o, 2
   %i.q = tail call i32 @llvm.smin.i32(i32 %i.o, i32 2)
-  %.sroa.speculated = sub i32 2, %i.q             ; 2 uses
+  %.sroa.speculated = sub nsw i32 2, %i.q         ; 2 uses
   %i.r = icmp slt i32 %2, 0
   br i1 %i.r, label %bb.b, label %bb.f
 
@@ -3026,7 +3026,7 @@ bb.a:
   %i.o = add nsw i32 %.neg.i.i, %i.j              ; 8 uses
   %i.p = icmp slt i32 %i.o, 1
   %i.q = tail call i32 @llvm.smin.i32(i32 %i.o, i32 1)
-  %.sroa.speculated = sub i32 1, %i.q             ; 2 uses
+  %.sroa.speculated = sub nsw i32 1, %i.q         ; 2 uses
   %i.r = icmp slt i32 %2, 0
   br i1 %i.r, label %bb.b, label %bb.f
 
@@ -3429,7 +3429,7 @@ _ZN3fmt3v126detail13duration_castINSt6chrono8durationIlSt5ratioILl1ELl100EEEElS5
   %i.n = add nsw i32 %.neg.i.i, %i.i              ; 8 uses
   %i.o = icmp slt i32 %i.n, 2
   %i.p = tail call i32 @llvm.smin.i32(i32 %i.n, i32 2)
-  %.sroa.speculated = sub i32 2, %i.p             ; 2 uses
+  %.sroa.speculated = sub nsw i32 2, %i.p         ; 2 uses
   %i.q = icmp slt i32 %2, 0
   br i1 %i.q, label %bb.a, label %bb.e
 
@@ -3832,7 +3832,7 @@ bb.a:
   %i.o = add nsw i32 %.neg.i.i, %i.j              ; 8 uses
   %i.p = icmp slt i32 %i.o, 3
   %i.q = tail call i32 @llvm.smin.i32(i32 %i.o, i32 3)
-  %.sroa.speculated = sub i32 3, %i.q             ; 2 uses
+  %.sroa.speculated = sub nsw i32 3, %i.q         ; 2 uses
   %i.r = icmp slt i32 %2, 0
   br i1 %i.r, label %bb.b, label %bb.f
 
@@ -4235,7 +4235,7 @@ bb.a:
   %i.l = add nsw i32 %.neg.i.i, %i.g              ; 8 uses
   %i.m = icmp slt i32 %i.l, 18
   %i.n = tail call i32 @llvm.smin.i32(i32 %i.l, i32 18)
-  %.sroa.speculated = sub i32 18, %i.n            ; 2 uses
+  %.sroa.speculated = sub nsw i32 18, %i.n        ; 2 uses
   %i.o = icmp slt i32 %2, 0
   br i1 %i.o, label %bb.b, label %bb.f
 
@@ -4638,7 +4638,7 @@ _ZN3fmt3v126detail13duration_castINSt6chrono8durationIySt5ratioILl1ELl1000000EEE
   %i.n = add nsw i32 %.neg.i.i, %i.i              ; 8 uses
   %i.o = icmp slt i32 %i.n, 6
   %i.p = tail call i32 @llvm.smin.i32(i32 %i.n, i32 6)
-  %.sroa.speculated = sub i32 6, %i.p             ; 2 uses
+  %.sroa.speculated = sub nsw i32 6, %i.p         ; 2 uses
   %i.q = icmp slt i32 %2, 0
   br i1 %i.q, label %bb.a, label %bb.e
 
@@ -5041,7 +5041,7 @@ _ZN3fmt3v126detail13duration_castINSt6chrono8durationIySt5ratioILl1ELl1000000EEE
   %i.n = add nsw i32 %.neg.i.i, %i.i              ; 8 uses
   %i.o = icmp slt i32 %i.n, 6
   %i.p = tail call i32 @llvm.smin.i32(i32 %i.n, i32 6)
-  %.sroa.speculated = sub i32 6, %i.p             ; 2 uses
+  %.sroa.speculated = sub nsw i32 6, %i.p         ; 2 uses
   %i.q = icmp slt i32 %2, 0
   br i1 %i.q, label %bb.a, label %bb.e
 
@@ -5444,7 +5444,7 @@ _ZN3fmt3v126detail13duration_castINSt6chrono8durationIxSt5ratioILl1ELl1000000EEE
   %i.n = add nsw i32 %.neg.i.i, %i.i              ; 8 uses
   %i.o = icmp slt i32 %i.n, 6
   %i.p = tail call i32 @llvm.smin.i32(i32 %i.n, i32 6)
-  %.sroa.speculated = sub i32 6, %i.p             ; 2 uses
+  %.sroa.speculated = sub nsw i32 6, %i.p         ; 2 uses
   %i.q = icmp slt i32 %2, 0
   br i1 %i.q, label %bb.a, label %bb.e
 

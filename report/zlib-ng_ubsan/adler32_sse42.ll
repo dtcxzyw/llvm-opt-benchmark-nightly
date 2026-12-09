@@ -138,12 +138,12 @@ adler32_copy_len_16.exit:                         ; preds = %bb.n, %bb.c
   %.013.lcssa.i = phi i32 [ %.093, %bb.c ], [ %i.s, %bb.n ]
   %.0.lcssa.i = phi i32 [ %.095, %bb.c ], [ %i.x, %bb.n ]
   call void @__ubsan_handle_sub_overflow(ptr nonnull @9, i64 0, i64 1) #5, !nosanitize !17
-  %i.ad = insertelement <2 x i32> poison, i32 %.0.lcssa.i, i64 0
-  %i.ae = insertelement <2 x i32> %i.ad, i32 %.013.lcssa.i, i64 1
+  %i.ad = insertelement <2 x i32> poison, i32 %.013.lcssa.i, i64 0
+  %i.ae = insertelement <2 x i32> %i.ad, i32 %.0.lcssa.i, i64 1
   %i.af = urem <2 x i32> %i.ae, splat (i32 65521) ; 2 uses
-  %i.ag = extractelement <2 x i32> %i.af, i64 0
+  %i.ag = extractelement <2 x i32> %i.af, i64 1
   %i.ah = shl nuw i32 %i.ag, 16
-  %i.ai = extractelement <2 x i32> %i.af, i64 1
+  %i.ai = extractelement <2 x i32> %i.af, i64 0
   %i.aj = or disjoint i32 %i.ah, %i.ai
   br label %bb.ag
 

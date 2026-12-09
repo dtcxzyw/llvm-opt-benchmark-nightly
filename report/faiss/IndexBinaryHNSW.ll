@@ -205,14 +205,26 @@ bb.a:
   %i.e = load i32, ptr %i.d, align 8, !tbaa !127
   %i.f = sext i32 %i.e to i64
   %i.g = mul nsw i64 %1, %i.f
-  %i.h = getelementptr inbounds i8, ptr %i.c, i64 %i.g
-  %2 = load <4 x i64>, ptr %i.h, align 8, !tbaa !68
-  %3 = load <4 x i64>, ptr %i.a, align 8, !tbaa !68
-  %4 = xor <4 x i64> %3, %2
-  %5 = tail call range(i64 0, 65) <4 x i64> @llvm.ctpop.v4i64(<4 x i64> %4)
-  %i.i = tail call i64 @llvm.vector.reduce.add.v4i64(<4 x i64> %5)
+  %i.h = getelementptr inbounds i8, ptr %i.c, i64 %i.g ; 2 uses
+  %2 = load <2 x i64>, ptr %i.h, align 8, !tbaa !68
+  %3 = load <2 x i64>, ptr %i.a, align 8, !tbaa !68
+  %4 = xor <2 x i64> %3, %2
+  %5 = tail call range(i64 0, 65) <2 x i64> @llvm.ctpop.v2i64(<2 x i64> %4)
+  %i.i = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %5)
   %i.j = trunc nuw nsw i64 %i.i to i32
-  %i.k = uitofp nneg i32 %i.j to float
+  %6 = getelementptr inbounds nuw i8, ptr %i.h, i64 16
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %8 = load <2 x i64>, ptr %6, align 8, !tbaa !68
+  %9 = load <2 x i64>, ptr %7, align 8, !tbaa !68
+  %10 = xor <2 x i64> %9, %8
+  %11 = tail call range(i64 0, 65) <2 x i64> @llvm.ctpop.v2i64(<2 x i64> %10) ; 2 uses
+  %12 = bitcast <2 x i64> %11 to <4 x i32>
+  %13 = extractelement <4 x i32> %12, i64 0
+  %14 = add nuw nsw i32 %13, %i.j
+  %15 = bitcast <2 x i64> %11 to <4 x i32>
+  %16 = extractelement <4 x i32> %15, i64 2
+  %17 = add nuw nsw i32 %14, %16
+  %i.k = uitofp nneg i32 %17 to float
   ret float %i.k
 }
 
@@ -289,14 +301,33 @@ bb.a:
   %i.e = load i32, ptr %i.d, align 8, !tbaa !131
   %i.f = sext i32 %i.e to i64
   %i.g = mul nsw i64 %1, %i.f
-  %i.h = getelementptr inbounds i8, ptr %i.c, i64 %i.g
-  %2 = load <8 x i64>, ptr %i.h, align 8, !tbaa !68
-  %3 = load <8 x i64>, ptr %i.a, align 8, !tbaa !68
-  %4 = xor <8 x i64> %3, %2
-  %5 = tail call range(i64 0, 65) <8 x i64> @llvm.ctpop.v8i64(<8 x i64> %4)
-  %i.i = tail call i64 @llvm.vector.reduce.add.v8i64(<8 x i64> %5)
+  %2 = getelementptr inbounds i8, ptr %i.c, i64 %i.g ; 3 uses
+  %3 = load <2 x i64>, ptr %2, align 8, !tbaa !68
+  %4 = load <2 x i64>, ptr %i.a, align 8, !tbaa !68
+  %5 = xor <2 x i64> %4, %3
+  %6 = tail call range(i64 0, 65) <2 x i64> @llvm.ctpop.v2i64(<2 x i64> %5)
+  %7 = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %6)
+  %8 = trunc nuw nsw i64 %7 to i32
+  %9 = getelementptr inbounds nuw i8, ptr %2, i64 16
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %10 = load <4 x i64>, ptr %9, align 8, !tbaa !68
+  %11 = load <4 x i64>, ptr %i.h, align 8, !tbaa !68
+  %12 = xor <4 x i64> %11, %10
+  %13 = tail call range(i64 0, 65) <4 x i64> @llvm.ctpop.v4i64(<4 x i64> %12)
+  %14 = getelementptr inbounds nuw i8, ptr %2, i64 48
+  %15 = getelementptr inbounds nuw i8, ptr %0, i64 72
+  %i.i = tail call i64 @llvm.vector.reduce.add.v4i64(<4 x i64> %13)
   %i.j = trunc nuw nsw i64 %i.i to i32
-  %i.k = uitofp nneg i32 %i.j to float
+  %16 = load <2 x i64>, ptr %14, align 8, !tbaa !68
+  %17 = load <2 x i64>, ptr %15, align 8, !tbaa !68
+  %18 = xor <2 x i64> %17, %16
+  %19 = tail call range(i64 0, 65) <2 x i64> @llvm.ctpop.v2i64(<2 x i64> %18)
+  %20 = trunc nuw nsw <2 x i64> %19 to <2 x i32>
+  %21 = insertelement <2 x i32> poison, i32 %i.j, i64 0
+  %22 = insertelement <2 x i32> %21, i32 %8, i64 1
+  %23 = add nuw nsw <2 x i32> %22, %20
+  %op.rdx2 = tail call i32 @llvm.vector.reduce.add.v2i32(<2 x i32> %23)
+  %i.k = uitofp nneg i32 %op.rdx2 to float
   ret float %i.k
 }
 
@@ -699,7 +730,7 @@ bb.h:                                             ; preds = %bb.i, %_ZNSt13rando
   %i.ar = lshr i64 %store_forwarded, 30
   %i.as = xor i64 %i.ar, %store_forwarded
   %i.at = mul nuw nsw i64 %i.as, 1812433253
-  %i.au = add nuw i64 %i.at, %.011.i.i            ; 2 uses
+  %i.au = add nuw nsw i64 %i.at, %.011.i.i        ; 2 uses
   %i.av = and i64 %i.au, 4294967295               ; 2 uses
   store i64 %i.av, ptr %i.aq, align 8, !tbaa !68
   %i.aw = add nuw nsw i64 %.011.i.i, 1            ; 3 uses
@@ -1102,10 +1133,7 @@ declare <4 x i64> @llvm.ctpop.v4i64(<4 x i64>) #9
 declare i64 @llvm.vector.reduce.add.v4i64(<4 x i64>) #9
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <8 x i64> @llvm.ctpop.v8i64(<8 x i64>) #9
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.vector.reduce.add.v8i64(<8 x i64>) #9
+declare i32 @llvm.vector.reduce.add.v2i32(<2 x i32>) #9
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x float> @llvm.round.v4f32(<4 x float>) #9

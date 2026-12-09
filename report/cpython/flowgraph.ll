@@ -205,7 +205,7 @@ bb.q:                                             ; preds = %.lr.ph.i4
 
 maybe_propagate_location.exit.i:                  ; preds = %bb.q, %.maybe_propagate_location.exit_crit_edge.i
   %i.ew = phi i32 [ %i.ep, %.maybe_propagate_location.exit_crit_edge.i ], [ %.pre.i, %bb.q ] ; 4 uses
-  %i.ex = phi <2 x i64> [ %i.ev, %.maybe_propagate_location.exit_crit_edge.i ], [ %i.eq, %bb.q ] ; 5 uses
+  %i.ex = phi <2 x i64> [ %i.ev, %.maybe_propagate_location.exit_crit_edge.i ], [ %i.eq, %bb.q ] ; 4 uses
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %i.ey = sext i32 %i.ew to i64
   %i.ez = icmp slt i64 %indvars.iv.next.i, %i.ey
@@ -283,18 +283,14 @@ bb.v:                                             ; preds = %.lr.ph52.i
 
 bb.w:                                             ; preds = %.critedge.i
   %i.gh = getelementptr i8, ptr %.0.lcssa.i, i64 24
-  %.0.val.i = load ptr, ptr %i.gh, align 8, !tbaa !41 ; 2 uses
+  %.0.val.i = load ptr, ptr %i.gh, align 8, !tbaa !41
   %i.gi = getelementptr i8, ptr %.0.val.i, i64 8  ; 2 uses
   %i.gj = load i32, ptr %i.gi, align 8, !tbaa !62
   %i.gk = icmp eq i32 %i.gj, -1
   br i1 %i.gk, label %bb.x, label %maybe_propagate_location.exit37.i
 
 bb.x:                                             ; preds = %bb.w
-  %2 = extractelement <2 x i64> %i.ex, i64 0
-  store i64 %2, ptr %i.gi, align 8, !tbaa !20
-  %.sroa.2.0..sroa_idx.i36.i = getelementptr i8, ptr %.0.val.i, i64 16
-  %3 = extractelement <2 x i64> %i.ex, i64 1
-  store i64 %3, ptr %.sroa.2.0..sroa_idx.i36.i, align 8, !tbaa !20
+  store <2 x i64> %i.ex, ptr %i.gi, align 8, !tbaa !20
   br label %maybe_propagate_location.exit37.i
 
 maybe_propagate_location.exit37.i:                ; preds = %bb.x, %bb.w, %.critedge.i, %maybe_propagate_location.exit35.i, %basicblock_last_instr.exit.i3, %.lr.ph61.i

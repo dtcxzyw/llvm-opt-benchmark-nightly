@@ -204,8 +204,8 @@ bb.b:                                             ; preds = %bb.b, %bb.a
 .lr.ph193:                                        ; preds = %.preheader168
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 60 ; 2 uses
   %i.r = icmp ne i32 %1, 0
-  %9 = insertelement <4 x i32> <i32 poison, i32 poison, i32 0, i32 0>, i32 %2, i64 0
-  %10 = shufflevector <4 x i32> %9, <4 x i32> poison, <4 x i32> <i32 0, i32 0, i32 2, i32 3>
+  %9 = insertelement <2 x i32> poison, i32 %2, i64 0
+  %10 = shufflevector <2 x i32> %9, <2 x i32> poison, <2 x i32> zeroinitializer
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph193, %._crit_edge.thread
@@ -288,9 +288,9 @@ bb.k:                                             ; preds = %bb.j
   %i.av = load float, ptr %i.e, align 4, !tbaa !178
   %i.aw = load float, ptr %i.f, align 4, !tbaa !178
   %i.ax = load float, ptr %i.g, align 4, !tbaa !178
-  %i.ay = insertelement <4 x float> poison, float %i.ax, i64 0
+  %i.ay = insertelement <4 x float> poison, float %i.au, i64 0
   %i.az = insertelement <4 x float> %i.ay, float %i.av, i64 1
-  %i.ba = insertelement <4 x float> %i.az, float %i.au, i64 2
+  %i.ba = insertelement <4 x float> %i.az, float %i.ax, i64 2
   %i.bb = insertelement <4 x float> %i.ba, float %i.aw, i64 3
   %i.bc = fptosi <4 x float> %i.bb to <4 x i32>
   br label %bb.x
@@ -428,7 +428,7 @@ bb.x:                                             ; preds = %bb.j, %bb.i, %bb.l,
   %.2131 = phi i32 [ %.1130173, %bb.g ], [ %i.as, %bb.i ], [ %.1130173, %bb.k ], [ %.1130173, %.critedge4 ], [ %.1130173, %bb.l ], [ %.1130173, %bb.j ] ; 6 uses
   %.1117 = phi i32 [ %.0116178, %bb.g ], [ 1, %bb.i ], [ %.0116178, %bb.k ], [ %.0116178, %.critedge4 ], [ %.0116178, %bb.l ], [ %.0116178, %bb.j ] ; 2 uses
   %.1 = phi i32 [ %.0115179, %bb.g ], [ %.0115179, %bb.i ], [ 1, %bb.k ], [ %.0115179, %.critedge4 ], [ %.0115179, %bb.l ], [ %.0115179, %bb.j ] ; 2 uses
-  %i.cz = phi <4 x i32> [ %i.z, %bb.g ], [ %i.z, %bb.i ], [ %i.bc, %bb.k ], [ %i.z, %.critedge4 ], [ %i.z, %bb.l ], [ %i.z, %bb.j ] ; 5 uses
+  %i.cz = phi <4 x i32> [ %i.z, %bb.g ], [ %i.z, %bb.i ], [ %i.bc, %bb.k ], [ %i.z, %.critedge4 ], [ %i.z, %bb.l ], [ %i.z, %bb.j ] ; 6 uses
   %i.da = shl i64 %.6.in, 32
   %i.db = ashr exact i64 %i.da, 32
   br label %bb.y
@@ -514,11 +514,18 @@ bb.ah:                                            ; preds = %bb.ae, %bb.ag, %bb.
   br i1 %.not148, label %bb.aj, label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ah
-  %i.eb = getelementptr inbounds nuw [10 x i8], ptr %6, i64 %i.dr
-  %11 = insertelement <4 x i32> %i.cz, i32 %.2131, i64 3
-  %12 = sub nsw <4 x i32> %11, %10
-  %13 = trunc <4 x i32> %12 to <4 x i16>
-  store <4 x i16> %13, ptr %i.eb, align 2, !tbaa !172
+  %11 = bitcast <4 x i32> %i.cz to <8 x i16>
+  %12 = extractelement <8 x i16> %11, i64 0
+  %i.eb = getelementptr inbounds nuw [10 x i8], ptr %6, i64 %i.dr ; 3 uses
+  %13 = getelementptr inbounds nuw i8, ptr %i.eb, i64 4
+  store i16 %12, ptr %13, align 2, !tbaa !187
+  %14 = trunc i32 %.2131 to i16
+  %15 = getelementptr inbounds nuw i8, ptr %i.eb, i64 6
+  store i16 %14, ptr %15, align 2, !tbaa !180
+  %16 = shufflevector <4 x i32> %i.cz, <4 x i32> poison, <2 x i32> <i32 2, i32 1>
+  %17 = sub nsw <2 x i32> %16, %10
+  %18 = trunc <2 x i32> %17 to <2 x i16>
+  store <2 x i16> %18, ptr %i.eb, align 2, !tbaa !172
   %i.ec = extractelement <4 x i32> %i.cz, i64 3   ; 2 uses
   %i.ed = icmp eq i32 %i.ec, 0
   %i.ee = icmp eq i32 %.2131, 0

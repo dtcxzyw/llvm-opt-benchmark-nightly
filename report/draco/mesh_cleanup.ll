@@ -205,8 +205,8 @@ _ZNSt6vectorIbSaIbEE6resizeEmb.exit.preheader:    ; preds = %bb.a
   %i.l = ptrtoint ptr %i.j to i64
   %i.m = ptrtoint ptr %i.k to i64
   %i.n = sub i64 %i.l, %i.m
-  %i.o = sdiv exact i64 %i.n, 12                  ; 6 uses
-  %i.p = and i64 %i.o, 4294967295
+  %i.o = sdiv exact i64 %i.n, 12                  ; 5 uses
+  %i.p = and i64 %i.o, 4294967295                 ; 2 uses
   %.not300 = icmp eq i64 %i.p, 0                  ; 2 uses
   br i1 %.not300, label %_ZNSt6vectorIbSaIbEE6resizeEmb.exit._crit_edge, label %.lr.ph
 
@@ -372,9 +372,8 @@ middle.block:                                     ; preds = %vector.body
   br i1 %.not300, label %._crit_edge, label %.lr.ph270
 
 .lr.ph270:                                        ; preds = %.preheader247
-  %wide.trip.count337 = and i64 %i.o, 4294967295
   %xtraiter490 = and i64 %i.o, 1
-  %i.bs = icmp eq i64 %wide.trip.count337, 1
+  %i.bs = icmp eq i64 %i.p, 1
   br i1 %i.bs, label %.epil.preheader489, label %.lr.ph270.new
 
 .lr.ph270.new:                                    ; preds = %.lr.ph270
