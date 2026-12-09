@@ -204,6 +204,10 @@ bb.hj:                                            ; preds = %bb.hi
   %i.yn = icmp sgt i32 %i.ym, 0
   %i.yo = getelementptr inbounds nuw i8, ptr %0, i64 216 ; 2 uses
   %i.yp = add nsw i32 %i.ww, -1                   ; 2 uses
+  %74 = getelementptr inbounds nuw i8, ptr %69, i64 4
+  %75 = load i32, ptr %74, align 4
+  %.fr850 = freeze i32 %75
+  %76 = icmp slt i32 %.fr850, 2
   %i.yq = getelementptr inbounds nuw i8, ptr %69, i64 24
   %i.yr = load ptr, ptr %i.yq, align 8            ; 2 uses
   %i.ys = getelementptr inbounds nuw i8, ptr %69, i64 128 ; 2 uses
@@ -215,18 +219,90 @@ bb.hj:                                            ; preds = %bb.hi
 .lr.ph682.preheader:                              ; preds = %.lr.ph688
   %i.yw = icmp sgt i32 %i.xg, 0
   %wide.trip.count739 = zext nneg i32 %i.ye to i64 ; 2 uses
-  %wide.trip.count = zext nneg i32 %i.ym to i64   ; 2 uses
-  br i1 %i.yw, label %.lr.ph682.preheader.split, label %.loopexit
+  br i1 %i.yw, label %.lr.ph682.preheader.split.us, label %.loopexit
 
-.lr.ph682.preheader.split:                        ; preds = %.lr.ph682.preheader
-  %74 = getelementptr inbounds nuw i8, ptr %69, i64 4
-  %75 = load i32, ptr %74, align 4
-  %.fr852 = freeze i32 %75
-  %76 = icmp slt i32 %.fr852, 2
-  br i1 %76, label %.lr.ph682.us, label %.lr.ph682
+.lr.ph682.preheader.split.us:                     ; preds = %.lr.ph682.preheader
+  %wide.trip.count.us = zext nneg i32 %i.ym to i64 ; 2 uses
+  br i1 %76, label %.lr.ph682.us.us, label %.lr.ph682.us
 
-.lr.ph682.us:                                     ; preds = %.lr.ph682.preheader.split, %._crit_edge683.loopexit.split.us.us
-  %indvars.iv736.us = phi i64 [ %indvars.iv.next737.us, %._crit_edge683.loopexit.split.us.us ], [ 0, %.lr.ph682.preheader.split ] ; 2 uses
+.lr.ph682.us.us:                                  ; preds = %.lr.ph682.preheader.split.us, %._crit_edge683.loopexit.us.split.us.us
+  %indvars.iv736.us.us = phi i64 [ %indvars.iv.next737.us.us, %._crit_edge683.loopexit.us.split.us.us ], [ 0, %.lr.ph682.preheader.split.us ] ; 2 uses
+  %77 = trunc nuw nsw i64 %indvars.iv736.us.us to i32
+  %78 = uitofp nneg i32 %77 to float
+  %79 = load float, ptr %i.yg, align 4, !tbaa !132
+  %80 = fmul float %79, %78                       ; 2 uses
+  %81 = fptosi float %80 to i32                   ; 3 uses
+  %82 = sext i32 %81 to i64
+  %83 = mul i64 %i.yk, %82
+  %84 = getelementptr inbounds nuw i8, ptr %i.yi, i64 %83
+  %85 = add nsw i32 %81, 1
+  %.sroa.speculated555.us.us = call i32 @llvm.smin.i32(i32 %i.yl, i32 %85)
+  %86 = sext i32 %.sroa.speculated555.us.us to i64
+  %87 = mul i64 %i.yk, %86
+  %88 = getelementptr inbounds nuw i8, ptr %i.yi, i64 %87
+  %89 = load i64, ptr %i.ys, align 8
+  %90 = sitofp i32 %81 to float
+  %91 = fsub float %80, %90                       ; 2 uses
+  br label %.lr.ph682.split.us.us.us.us
+
+.lr.ph682.split.us.us.us.us:                      ; preds = %._crit_edge.us684.us.us.us, %.lr.ph682.us.us
+  %indvars.iv732.us.us.us = phi i64 [ 0, %.lr.ph682.us.us ], [ %indvars.iv.next733.us.us.us, %._crit_edge.us684.us.us.us ] ; 3 uses
+  %92 = trunc nuw nsw i64 %indvars.iv732.us.us.us to i32
+  %93 = uitofp nneg i32 %92 to float
+  %94 = load float, ptr %i.yo, align 8, !tbaa !134
+  %95 = fmul float %94, %93                       ; 2 uses
+  %96 = fptosi float %95 to i32                   ; 3 uses
+  %97 = add nsw i32 %96, 1
+  %.sroa.speculated.us.us.us.us = call i32 @llvm.smin.i32(i32 %i.yp, i32 %97)
+  %98 = mul i64 %indvars.iv732.us.us.us, %89
+  %99 = getelementptr inbounds nuw i8, ptr %i.yr, i64 %98
+  %100 = sext i32 %96 to i64                      ; 2 uses
+  %101 = sitofp i32 %96 to float
+  %102 = fsub float %95, %101
+  %103 = sext i32 %.sroa.speculated.us.us.us.us to i64 ; 2 uses
+  br label %.lr.ph682.preheader.split
+
+.lr.ph682.preheader.split:                        ; preds = %.lr.ph682.preheader.split, %.lr.ph682.split.us.us.us.us
+  %.0678.us.us.us.us = phi i32 [ 0, %.lr.ph682.split.us.us.us.us ], [ %123, %.lr.ph682.preheader.split ]
+  %.0213677.us.us.us.us = phi ptr [ %88, %.lr.ph682.split.us.us.us.us ], [ %121, %.lr.ph682.preheader.split ] ; 3 uses
+  %.0214676.us.us.us.us = phi ptr [ %84, %.lr.ph682.split.us.us.us.us ], [ %120, %.lr.ph682.preheader.split ] ; 3 uses
+  %.0215675.us.us.us.us = phi ptr [ %99, %.lr.ph682.split.us.us.us.us ], [ %122, %.lr.ph682.preheader.split ] ; 2 uses
+  %104 = getelementptr inbounds [4 x i8], ptr %.0214676.us.us.us.us, i64 %100
+  %105 = load float, ptr %104, align 4, !tbaa !59 ; 4 uses
+  %106 = getelementptr inbounds [4 x i8], ptr %.0213677.us.us.us.us, i64 %100
+  %107 = load float, ptr %106, align 4, !tbaa !59 ; 2 uses
+  %108 = fsub float %107, %105
+  %109 = call float @llvm.fmuladd.f32(float %91, float %108, float %105)
+  %110 = getelementptr inbounds [4 x i8], ptr %.0214676.us.us.us.us, i64 %103
+  %111 = load float, ptr %110, align 4, !tbaa !59 ; 2 uses
+  %112 = fsub float %111, %105
+  %113 = getelementptr inbounds [4 x i8], ptr %.0213677.us.us.us.us, i64 %103
+  %114 = load float, ptr %113, align 4, !tbaa !59
+  %115 = fsub float %114, %111
+  %116 = fsub float %115, %107
+  %117 = fadd float %105, %116
+  %118 = call float @llvm.fmuladd.f32(float %91, float %117, float %112)
+  %119 = call float @llvm.fmuladd.f32(float %102, float %118, float %109)
+  store float %119, ptr %.0215675.us.us.us.us, align 4, !tbaa !59
+  %120 = getelementptr inbounds [4 x i8], ptr %.0214676.us.us.us.us, i64 %i.yu
+  %121 = getelementptr inbounds [4 x i8], ptr %.0213677.us.us.us.us, i64 %i.yu
+  %122 = getelementptr inbounds [4 x i8], ptr %.0215675.us.us.us.us, i64 %i.yv
+  %123 = add nuw nsw i32 %.0678.us.us.us.us, 1    ; 2 uses
+  %exitcond731.us.not.us.us = icmp eq i32 %123, %i.xg
+  br i1 %exitcond731.us.not.us.us, label %._crit_edge.us684.us.us.us, label %.lr.ph682.preheader.split, !llvm.loop !194
+
+._crit_edge.us684.us.us.us:                       ; preds = %.lr.ph682.preheader.split
+  %indvars.iv.next733.us.us.us = add nuw nsw i64 %indvars.iv732.us.us.us, 1 ; 2 uses
+  %exitcond735.us.not.us.us = icmp eq i64 %indvars.iv.next733.us.us.us, %wide.trip.count.us
+  br i1 %exitcond735.us.not.us.us, label %._crit_edge683.loopexit.us.split.us.us, label %.lr.ph682.split.us.us.us.us, !llvm.loop !195
+
+._crit_edge683.loopexit.us.split.us.us:           ; preds = %._crit_edge.us684.us.us.us
+  %indvars.iv.next737.us.us = add nuw nsw i64 %indvars.iv736.us.us, 1 ; 2 uses
+  %exitcond740.us.not.us = icmp eq i64 %indvars.iv.next737.us.us, %wide.trip.count739
+  br i1 %exitcond740.us.not.us, label %.loopexit, label %.lr.ph682.us.us, !llvm.loop !196
+
+.lr.ph682.us:                                     ; preds = %.lr.ph682.preheader.split.us, %._crit_edge683.loopexit.split.us.us
+  %indvars.iv736.us = phi i64 [ %indvars.iv.next737.us, %._crit_edge683.loopexit.split.us.us ], [ 0, %.lr.ph682.preheader.split.us ] ; 3 uses
   %i.yx = trunc nuw nsw i64 %indvars.iv736.us to i32
   %i.yy = uitofp nneg i32 %i.yx to float
   %i.yz = load float, ptr %i.yg, align 4, !tbaa !132
@@ -241,12 +317,15 @@ bb.hj:                                            ; preds = %bb.hi
   %i.zh = mul i64 %i.yk, %i.zg
   %i.zi = getelementptr inbounds nuw i8, ptr %i.yi, i64 %i.zh
   %i.zj = load i64, ptr %i.ys, align 8
+  %124 = mul i64 %i.zj, %indvars.iv736.us
+  %125 = getelementptr inbounds nuw i8, ptr %i.yr, i64 %124
+  %126 = load i64, ptr %i.yt, align 8
   %i.zk = sitofp i32 %i.zb to float
   %i.zl = fsub float %i.za, %i.zk                 ; 2 uses
   br label %.lr.ph682.split.us.us.us
 
-.lr.ph682.split.us.us.us:                         ; preds = %._crit_edge.us684.us.us, %.lr.ph682.us
-  %indvars.iv732.us.us = phi i64 [ %indvars.iv.next733.us.us, %._crit_edge.us684.us.us ], [ 0, %.lr.ph682.us ] ; 3 uses
+.lr.ph682.split.us.us.us:                         ; preds = %.lr.ph682.us, %._crit_edge.us684.us.us
+  %indvars.iv732.us.us = phi i64 [ 0, %.lr.ph682.us ], [ %indvars.iv.next733.us.us, %._crit_edge.us684.us.us ] ; 3 uses
   %i.zm = trunc nuw nsw i64 %indvars.iv732.us.us to i32
   %i.zn = uitofp nneg i32 %i.zm to float
   %i.zo = load float, ptr %i.yo, align 8, !tbaa !134
@@ -254,8 +333,8 @@ bb.hj:                                            ; preds = %bb.hi
   %i.zq = fptosi float %i.zp to i32               ; 3 uses
   %i.zr = add nsw i32 %i.zq, 1
   %.sroa.speculated.us.us.us = call i32 @llvm.smin.i32(i32 %i.yp, i32 %i.zr)
-  %i.zs = mul i64 %indvars.iv732.us.us, %i.zj
-  %i.zt = getelementptr inbounds nuw i8, ptr %i.yr, i64 %i.zs
+  %i.zs = mul i64 %indvars.iv732.us.us, %126
+  %i.zt = getelementptr inbounds nuw i8, ptr %125, i64 %i.zs
   %i.zu = sext i32 %i.zq to i64                   ; 2 uses
   %i.zv = sitofp i32 %i.zq to float
   %i.zw = fsub float %i.zp, %i.zv
@@ -293,7 +372,7 @@ bb.hk:                                            ; preds = %bb.hk, %.lr.ph682.s
 
 ._crit_edge.us684.us.us:                          ; preds = %bb.hk
   %indvars.iv.next733.us.us = add nuw nsw i64 %indvars.iv732.us.us, 1 ; 2 uses
-  %exitcond735.not.us.us = icmp eq i64 %indvars.iv.next733.us.us, %wide.trip.count
+  %exitcond735.not.us.us = icmp eq i64 %indvars.iv.next733.us.us, %wide.trip.count.us
   br i1 %exitcond735.not.us.us, label %._crit_edge683.loopexit.split.us.us, label %.lr.ph682.split.us.us.us, !llvm.loop !195
 
 ._crit_edge683.loopexit.split.us.us:              ; preds = %._crit_edge.us684.us.us
@@ -476,86 +555,7 @@ bb.ht:                                            ; preds = %_ZN2cv3Mat3ptrIaEEP
   %i.aep = icmp slt i64 %indvars.iv.next746, %i.aeo
   br i1 %i.aep, label %bb.hn, label %.loopexit, !llvm.loop !199
 
-.lr.ph682:                                        ; preds = %.lr.ph682.preheader.split, %._crit_edge683.loopexit.split
-  %indvars.iv736 = phi i64 [ %indvars.iv.next737, %._crit_edge683.loopexit.split ], [ 0, %.lr.ph682.preheader.split ] ; 3 uses
-  %77 = trunc nuw nsw i64 %indvars.iv736 to i32
-  %78 = uitofp nneg i32 %77 to float
-  %79 = load float, ptr %i.yg, align 4, !tbaa !132
-  %80 = fmul float %79, %78                       ; 2 uses
-  %81 = fptosi float %80 to i32                   ; 3 uses
-  %82 = sext i32 %81 to i64
-  %83 = mul i64 %i.yk, %82
-  %84 = getelementptr inbounds nuw i8, ptr %i.yi, i64 %83
-  %85 = add nsw i32 %81, 1
-  %.sroa.speculated555 = call i32 @llvm.smin.i32(i32 %i.yl, i32 %85)
-  %86 = sext i32 %.sroa.speculated555 to i64
-  %87 = mul i64 %i.yk, %86
-  %88 = getelementptr inbounds nuw i8, ptr %i.yi, i64 %87
-  %89 = load i64, ptr %i.ys, align 8
-  %90 = mul i64 %89, %indvars.iv736
-  %91 = getelementptr inbounds nuw i8, ptr %i.yr, i64 %90
-  %92 = load i64, ptr %i.yt, align 8
-  %93 = sitofp i32 %81 to float
-  %94 = fsub float %80, %93                       ; 2 uses
-  br label %.lr.ph682.split.us
-
-.lr.ph682.split.us:                               ; preds = %.lr.ph682, %._crit_edge.us684
-  %indvars.iv732 = phi i64 [ %indvars.iv.next733, %._crit_edge.us684 ], [ 0, %.lr.ph682 ] ; 3 uses
-  %95 = trunc nuw nsw i64 %indvars.iv732 to i32
-  %96 = uitofp nneg i32 %95 to float
-  %97 = load float, ptr %i.yo, align 8, !tbaa !134
-  %98 = fmul float %97, %96                       ; 2 uses
-  %99 = fptosi float %98 to i32                   ; 3 uses
-  %100 = add nsw i32 %99, 1
-  %.sroa.speculated.us = call i32 @llvm.smin.i32(i32 %i.yp, i32 %100)
-  %101 = mul i64 %indvars.iv732, %92
-  %102 = getelementptr inbounds nuw i8, ptr %91, i64 %101
-  %103 = sext i32 %99 to i64                      ; 2 uses
-  %104 = sitofp i32 %99 to float
-  %105 = fsub float %98, %104
-  %106 = sext i32 %.sroa.speculated.us to i64     ; 2 uses
-  br label %107
-
-107:                                              ; preds = %.lr.ph682.split.us, %107
-  %.0678.us = phi i32 [ 0, %.lr.ph682.split.us ], [ %127, %107 ]
-  %.0213677.us = phi ptr [ %88, %.lr.ph682.split.us ], [ %125, %107 ] ; 3 uses
-  %.0214676.us = phi ptr [ %84, %.lr.ph682.split.us ], [ %124, %107 ] ; 3 uses
-  %.0215675.us = phi ptr [ %102, %.lr.ph682.split.us ], [ %126, %107 ] ; 2 uses
-  %108 = getelementptr inbounds [4 x i8], ptr %.0214676.us, i64 %103
-  %109 = load float, ptr %108, align 4, !tbaa !59 ; 4 uses
-  %110 = getelementptr inbounds [4 x i8], ptr %.0213677.us, i64 %103
-  %111 = load float, ptr %110, align 4, !tbaa !59 ; 2 uses
-  %112 = fsub float %111, %109
-  %113 = call float @llvm.fmuladd.f32(float %94, float %112, float %109)
-  %114 = getelementptr inbounds [4 x i8], ptr %.0214676.us, i64 %106
-  %115 = load float, ptr %114, align 4, !tbaa !59 ; 2 uses
-  %116 = fsub float %115, %109
-  %117 = getelementptr inbounds [4 x i8], ptr %.0213677.us, i64 %106
-  %118 = load float, ptr %117, align 4, !tbaa !59
-  %119 = fsub float %118, %115
-  %120 = fsub float %119, %111
-  %121 = fadd float %109, %120
-  %122 = call float @llvm.fmuladd.f32(float %94, float %121, float %116)
-  %123 = call float @llvm.fmuladd.f32(float %105, float %122, float %113)
-  store float %123, ptr %.0215675.us, align 4, !tbaa !59
-  %124 = getelementptr inbounds [4 x i8], ptr %.0214676.us, i64 %i.yu
-  %125 = getelementptr inbounds [4 x i8], ptr %.0213677.us, i64 %i.yu
-  %126 = getelementptr inbounds [4 x i8], ptr %.0215675.us, i64 %i.yv
-  %127 = add nuw nsw i32 %.0678.us, 1             ; 2 uses
-  %exitcond731.not = icmp eq i32 %127, %i.xg
-  br i1 %exitcond731.not, label %._crit_edge.us684, label %107, !llvm.loop !194
-
-._crit_edge.us684:                                ; preds = %107
-  %indvars.iv.next733 = add nuw nsw i64 %indvars.iv732, 1 ; 2 uses
-  %exitcond735.not = icmp eq i64 %indvars.iv.next733, %wide.trip.count
-  br i1 %exitcond735.not, label %._crit_edge683.loopexit.split, label %.lr.ph682.split.us, !llvm.loop !195
-
-._crit_edge683.loopexit.split:                    ; preds = %._crit_edge.us684
-  %indvars.iv.next737 = add nuw nsw i64 %indvars.iv736, 1 ; 2 uses
-  %exitcond740.not = icmp eq i64 %indvars.iv.next737, %wide.trip.count739
-  br i1 %exitcond740.not, label %.loopexit, label %.lr.ph682, !llvm.loop !196
-
-.loopexit:                                        ; preds = %._crit_edge683.loopexit.split, %._crit_edge683.loopexit.split.us.us, %._crit_edge697, %.lr.ph682.preheader, %.preheader645, %.lr.ph688, %.preheader
+.loopexit:                                        ; preds = %._crit_edge683.loopexit.split.us.us, %._crit_edge683.loopexit.us.split.us.us, %._crit_edge697, %.lr.ph682.preheader, %.preheader645, %.lr.ph688, %.preheader
   call void @_ZN2cv3MatD1Ev(ptr noundef nonnull align 8 dead_on_return(208) dereferenceable(208) %69) #21
   call void @llvm.lifetime.end.p0(ptr nonnull %69) #21
   call void @_ZN2cv3MatD1Ev(ptr noundef nonnull align 8 dead_on_return(208) dereferenceable(208) %68) #21
