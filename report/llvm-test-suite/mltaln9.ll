@@ -205,7 +205,7 @@ bb.a:
   br i1 %i.a, label %.lr.ph.preheader, label %._crit_edge67
 
 .lr.ph.preheader:                                 ; preds = %bb.a
-  %i.b = zext nneg i32 %0 to i64                  ; 10 uses
+  %i.b = zext nneg i32 %0 to i64                  ; 8 uses
   %i.c = shl nuw nsw i64 %i.b, 3
   tail call void @llvm.memset.p0.i64(ptr nonnull align 16 @counteff_simple_float.rootnode, i8 0, i64 %i.c, i1 false), !tbaa !140
   %min.iters.check = icmp ult i32 %0, 4
@@ -354,12 +354,13 @@ bb.c:                                             ; preds = %.lr.ph58, %bb.c
   br i1 %exitcond79.not, label %.lr.ph61.preheader, label %.preheader50, !llvm.loop !471
 
 .lr.ph64.preheader:                               ; preds = %.lr.ph61, %middle.block108
-  %xtraiter = and i64 %i.b, 7                     ; 3 uses
+  %wide.trip.count88 = zext nneg i32 %0 to i64    ; 2 uses
+  %xtraiter = and i64 %wide.trip.count88, 7       ; 3 uses
   %i.bb = icmp ult i32 %0, 8
   br i1 %i.bb, label %.lr.ph64.epil.preheader, label %.lr.ph64.preheader.new
 
 .lr.ph64.preheader.new:                           ; preds = %.lr.ph64.preheader
-  %unroll_iter = and i64 %i.b, 2147483640
+  %unroll_iter = and i64 %wide.trip.count88, 2147483640
   br label %.lr.ph64
 
 .lr.ph61:                                         ; preds = %.lr.ph61.preheader123, %.lr.ph61
@@ -488,7 +489,7 @@ bb.a:
   br i1 %i.a, label %.lr.ph.preheader, label %._crit_edge67
 
 .lr.ph.preheader:                                 ; preds = %bb.a
-  %i.b = zext nneg i32 %0 to i64                  ; 10 uses
+  %i.b = zext nneg i32 %0 to i64                  ; 8 uses
   %i.c = shl nuw nsw i64 %i.b, 3
   tail call void @llvm.memset.p0.i64(ptr nonnull align 16 @counteff_simple.rootnode, i8 0, i64 %i.c, i1 false), !tbaa !140
   %min.iters.check = icmp ult i32 %0, 4
@@ -635,12 +636,13 @@ bb.c:                                             ; preds = %.lr.ph58, %bb.c
   br i1 %exitcond79.not, label %.lr.ph61.preheader, label %.preheader50, !llvm.loop !483
 
 .lr.ph64.preheader:                               ; preds = %.lr.ph61, %middle.block108
-  %xtraiter = and i64 %i.b, 7                     ; 3 uses
+  %wide.trip.count88 = zext nneg i32 %0 to i64    ; 2 uses
+  %xtraiter = and i64 %wide.trip.count88, 7       ; 3 uses
   %i.az = icmp ult i32 %0, 8
   br i1 %i.az, label %.lr.ph64.epil.preheader, label %.lr.ph64.preheader.new
 
 .lr.ph64.preheader.new:                           ; preds = %.lr.ph64.preheader
-  %unroll_iter = and i64 %i.b, 2147483640
+  %unroll_iter = and i64 %wide.trip.count88, 2147483640
   br label %.lr.ph64
 
 .lr.ph61:                                         ; preds = %.lr.ph61.preheader123, %.lr.ph61

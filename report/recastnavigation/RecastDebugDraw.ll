@@ -205,7 +205,7 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define void @_Z28duDebugDrawRegionConnectionsP11duDebugDrawRK12rcContourSetf(ptr noundef %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(60) %1, float noundef %2) local_unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [3 x float], align 8              ; 8 uses
+  %i.a = alloca [3 x float], align 8              ; 9 uses
   %.not = icmp eq ptr %0, null
   br i1 %.not, label %bb.m, label %bb.b
 
@@ -226,13 +226,15 @@ bb.b:                                             ; preds = %bb.a
 .lr.ph96:                                         ; preds = %bb.b
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 20 ; 2 uses
-  %i.m = extractelement <2 x float> %i.d, i64 1   ; 2 uses
-  %3 = shufflevector <2 x float> %i.d, <2 x float> poison, <2 x i32> <i32 1, i32 0>
+  %i.m = extractelement <2 x float> %i.d, i64 0
+  %3 = extractelement <2 x float> %i.d, i64 1     ; 3 uses
   br label %bb.d
 
 ._crit_edge97:                                    ; preds = %._crit_edge
   %i.n = getelementptr inbounds nuw i8, ptr %i.a, i64 4
-  store <2 x float> %33, ptr %i.n, align 4
+  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  store float %31, ptr %i.n, align 4
+  store float %32, ptr %4, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %._crit_edge97, %bb.b
@@ -261,7 +263,7 @@ bb.c:                                             ; preds = %._crit_edge97, %bb.
   br label %bb.k
 
 bb.d:                                             ; preds = %.lr.ph96, %._crit_edge
-  %i.ad = phi i32 [ %i.i, %.lr.ph96 ], [ %32, %._crit_edge ] ; 2 uses
+  %i.ad = phi i32 [ %i.i, %.lr.ph96 ], [ %33, %._crit_edge ] ; 2 uses
   %indvars.iv121 = phi i64 [ 0, %.lr.ph96 ], [ %indvars.iv.next122, %._crit_edge ] ; 2 uses
   %i.ae = load ptr, ptr %1, align 8, !tbaa !79
   %i.af = getelementptr inbounds nuw [32 x i8], ptr %i.ae, i64 %indvars.iv121 ; 4 uses
@@ -287,28 +289,28 @@ bb.d:                                             ; preds = %.lr.ph96, %._crit_e
 
 bb.e:                                             ; preds = %bb.e, %.lr.ph.i.new
   %indvars.iv.i = phi i64 [ 0, %.lr.ph.i.new ], [ %indvars.iv.next.i.1, %bb.e ] ; 3 uses
-  %i.al = phi float [ 0.000000e+00, %.lr.ph.i.new ], [ %12, %bb.e ]
-  %i.am = phi <2 x float> [ zeroinitializer, %.lr.ph.i.new ], [ %15, %bb.e ]
+  %i.al = phi float [ 0.000000e+00, %.lr.ph.i.new ], [ %16, %bb.e ]
+  %i.am = phi <2 x float> [ zeroinitializer, %.lr.ph.i.new ], [ %13, %bb.e ]
   %niter = phi i64 [ 0, %.lr.ph.i.new ], [ %niter.next.1, %bb.e ]
   %.idx.i = shl nuw nsw i64 %indvars.iv.i, 4
   %i.an = getelementptr inbounds nuw i8, ptr %i.aj, i64 %.idx.i ; 2 uses
-  %4 = load i32, ptr %i.an, align 4, !tbaa !37
-  %5 = sitofp i32 %4 to float
-  %6 = fadd float %i.al, %5
-  %i.ao = getelementptr inbounds nuw i8, ptr %i.an, i64 4
-  %7 = load <2 x i32>, ptr %i.ao, align 4, !tbaa !37
-  %8 = sitofp <2 x i32> %7 to <2 x float>
-  %9 = fadd <2 x float> %i.am, %8
+  %5 = load <2 x i32>, ptr %i.an, align 4, !tbaa !37
+  %6 = sitofp <2 x i32> %5 to <2 x float>
+  %7 = fadd <2 x float> %i.am, %6
+  %i.ao = getelementptr inbounds nuw i8, ptr %i.an, i64 8
+  %8 = load i32, ptr %i.ao, align 4, !tbaa !37
+  %9 = sitofp i32 %8 to float
+  %10 = fadd float %i.al, %9
   %indvars.iv.next.i = shl i64 %indvars.iv.i, 4
   %i.ap = getelementptr inbounds nuw i8, ptr %i.aj, i64 %indvars.iv.next.i ; 2 uses
   %i.aq = getelementptr inbounds nuw i8, ptr %i.ap, i64 16
-  %10 = load i32, ptr %i.aq, align 4, !tbaa !37
-  %11 = sitofp i32 %10 to float
-  %12 = fadd float %6, %11                        ; 3 uses
-  %i.ar = getelementptr inbounds nuw i8, ptr %i.ap, i64 20
-  %13 = load <2 x i32>, ptr %i.ar, align 4, !tbaa !37
-  %14 = sitofp <2 x i32> %13 to <2 x float>
-  %15 = fadd <2 x float> %9, %14                  ; 3 uses
+  %11 = load <2 x i32>, ptr %i.aq, align 4, !tbaa !37
+  %12 = sitofp <2 x i32> %11 to <2 x float>
+  %13 = fadd <2 x float> %7, %12                  ; 3 uses
+  %i.ar = getelementptr inbounds nuw i8, ptr %i.ap, i64 24
+  %14 = load i32, ptr %i.ar, align 4, !tbaa !37
+  %15 = sitofp i32 %14 to float
+  %16 = fadd float %10, %15                       ; 3 uses
   %indvars.iv.next.i.1 = add nuw nsw i64 %indvars.iv.i, 2 ; 2 uses
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
@@ -320,47 +322,45 @@ _ZL16getContourCenterPK9rcContourPKfffPf.exit.loopexit.unr-lcssa: ; preds = %bb.
 
 .epil.preheader:                                  ; preds = %_ZL16getContourCenterPK9rcContourPKfffPf.exit.loopexit.unr-lcssa, %.lr.ph.i
   %indvars.iv.i.epil.init = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i.1, %_ZL16getContourCenterPK9rcContourPKfffPf.exit.loopexit.unr-lcssa ]
-  %.epil.init = phi float [ 0.000000e+00, %.lr.ph.i ], [ %12, %_ZL16getContourCenterPK9rcContourPKfffPf.exit.loopexit.unr-lcssa ]
-  %.epil.init169 = phi <2 x float> [ zeroinitializer, %.lr.ph.i ], [ %15, %_ZL16getContourCenterPK9rcContourPKfffPf.exit.loopexit.unr-lcssa ]
+  %.epil.init = phi float [ 0.000000e+00, %.lr.ph.i ], [ %16, %_ZL16getContourCenterPK9rcContourPKfffPf.exit.loopexit.unr-lcssa ]
+  %.epil.init169 = phi <2 x float> [ zeroinitializer, %.lr.ph.i ], [ %13, %_ZL16getContourCenterPK9rcContourPKfffPf.exit.loopexit.unr-lcssa ]
   %lcmp.mod172 = trunc i32 %i.ah to i1
   tail call void @llvm.assume(i1 %lcmp.mod172)
   %.idx.i.epil = shl nuw nsw i64 %indvars.iv.i.epil.init, 4
   %i.as = getelementptr inbounds nuw i8, ptr %i.aj, i64 %.idx.i.epil ; 2 uses
-  %16 = load i32, ptr %i.as, align 4, !tbaa !37
-  %17 = sitofp i32 %16 to float
-  %18 = fadd float %.epil.init, %17
-  %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 4
-  %19 = load <2 x i32>, ptr %i.at, align 4, !tbaa !37
-  %20 = sitofp <2 x i32> %19 to <2 x float>
-  %21 = fadd <2 x float> %.epil.init169, %20
+  %17 = load <2 x i32>, ptr %i.as, align 4, !tbaa !37
+  %18 = sitofp <2 x i32> %17 to <2 x float>
+  %19 = fadd <2 x float> %.epil.init169, %18
+  %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 8
+  %20 = load i32, ptr %i.at, align 4, !tbaa !37
+  %21 = sitofp i32 %20 to float
+  %22 = fadd float %.epil.init, %21
   br label %_ZL16getContourCenterPK9rcContourPKfffPf.exit
 
 _ZL16getContourCenterPK9rcContourPKfffPf.exit:    ; preds = %.epil.preheader, %_ZL16getContourCenterPK9rcContourPKfffPf.exit.loopexit.unr-lcssa, %.preheader.i
-  %i.au = phi float [ 0.000000e+00, %.preheader.i ], [ %12, %_ZL16getContourCenterPK9rcContourPKfffPf.exit.loopexit.unr-lcssa ], [ %18, %.epil.preheader ]
-  %i.av = phi <2 x float> [ zeroinitializer, %.preheader.i ], [ %15, %_ZL16getContourCenterPK9rcContourPKfffPf.exit.loopexit.unr-lcssa ], [ %21, %.epil.preheader ]
+  %i.au = phi float [ 0.000000e+00, %.preheader.i ], [ %16, %_ZL16getContourCenterPK9rcContourPKfffPf.exit.loopexit.unr-lcssa ], [ %22, %.epil.preheader ]
+  %i.av = phi <2 x float> [ zeroinitializer, %.preheader.i ], [ %13, %_ZL16getContourCenterPK9rcContourPKfffPf.exit.loopexit.unr-lcssa ], [ %19, %.epil.preheader ] ; 2 uses
   %i.aw = sitofp i32 %i.ah to float
-  %i.ax = fdiv nnan float 1.000000e+00, %i.aw
-  %22 = insertelement <2 x float> poison, float %i.ax, i64 0
-  %23 = shufflevector <2 x float> %22, <2 x float> poison, <2 x i32> zeroinitializer
-  %24 = fmul <2 x float> %3, %23                  ; 2 uses
-  %i.ay = extractelement <2 x float> %24, i64 1
-  %i.az = fmul float %i.ay, %i.au
-  %25 = fmul <2 x float> %24, %i.av
+  %i.ax = fdiv float 1.000000e+00, %i.aw          ; 2 uses
+  %23 = fmul float %i.m, %i.ax                    ; 2 uses
+  %24 = extractelement <2 x float> %i.av, i64 0
+  %25 = fmul float %23, %24
+  %26 = fmul float %3, %i.ax
+  %i.ay = extractelement <2 x float> %i.av, i64 1
+  %i.az = fmul float %26, %i.ay
+  %27 = fmul float %23, %i.au
   %i.ba = load float, ptr %i.b, align 4, !tbaa !35
-  %i.bb = fadd float %i.az, %i.ba                 ; 3 uses
+  %i.bb = fadd float %25, %i.ba                   ; 3 uses
   %i.bc = load float, ptr %i.k, align 8, !tbaa !35
-  %i.bd = tail call float @llvm.fmuladd.f32(float %i.m, float 4.000000e+00, float %i.bc)
-  %26 = load float, ptr %i.l, align 4, !tbaa !35
-  %27 = insertelement <2 x float> poison, float %i.bd, i64 0
-  %28 = insertelement <2 x float> %27, float %26, i64 1
-  %29 = fadd <2 x float> %25, %28                 ; 4 uses
+  %i.bd = tail call float @llvm.fmuladd.f32(float %3, float 4.000000e+00, float %i.bc)
+  %28 = fadd float %i.az, %i.bd                   ; 3 uses
+  %29 = load float, ptr %i.l, align 4, !tbaa !35
+  %30 = fadd float %27, %29                       ; 3 uses
   %i.be = icmp sgt i32 %i.ah, 0
   br i1 %i.be, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %_ZL16getContourCenterPK9rcContourPKfffPf.exit
   %i.bf = getelementptr inbounds nuw i8, ptr %i.af, i64 28
-  %30 = extractelement <2 x float> %29, i64 0
-  %31 = extractelement <2 x float> %29, i64 1
   br label %bb.f
 
 ._crit_edge.loopexit:                             ; preds = %_ZL18findContourFromSetRK12rcContourSett.exit.thread
@@ -369,10 +369,11 @@ _ZL16getContourCenterPK9rcContourPKfffPf.exit:    ; preds = %.epil.preheader, %_
 
 ._crit_edge:                                      ; preds = %bb.d, %._crit_edge.loopexit, %_ZL16getContourCenterPK9rcContourPKfffPf.exit
   %i.bg = phi float [ %i.bb, %._crit_edge.loopexit ], [ %i.bb, %_ZL16getContourCenterPK9rcContourPKfffPf.exit ], [ 0.000000e+00, %bb.d ]
-  %32 = phi i32 [ %.pre127, %._crit_edge.loopexit ], [ %i.ad, %_ZL16getContourCenterPK9rcContourPKfffPf.exit ], [ %i.ad, %bb.d ] ; 2 uses
-  %33 = phi <2 x float> [ %29, %._crit_edge.loopexit ], [ %29, %_ZL16getContourCenterPK9rcContourPKfffPf.exit ], [ zeroinitializer, %bb.d ]
+  %31 = phi float [ %28, %._crit_edge.loopexit ], [ %28, %_ZL16getContourCenterPK9rcContourPKfffPf.exit ], [ 0.000000e+00, %bb.d ]
+  %32 = phi float [ %30, %._crit_edge.loopexit ], [ %30, %_ZL16getContourCenterPK9rcContourPKfffPf.exit ], [ 0.000000e+00, %bb.d ]
+  %33 = phi i32 [ %.pre127, %._crit_edge.loopexit ], [ %i.ad, %_ZL16getContourCenterPK9rcContourPKfffPf.exit ], [ %i.ad, %bb.d ] ; 2 uses
   %indvars.iv.next122 = add nuw nsw i64 %indvars.iv121, 1 ; 2 uses
-  %i.bh = sext i32 %32 to i64
+  %i.bh = sext i32 %33 to i64
   %i.bi = icmp slt i64 %indvars.iv.next122, %i.bh
   br i1 %i.bi, label %bb.d, label %._crit_edge97
 
@@ -473,7 +474,7 @@ _ZL18findContourFromSetRK12rcContourSett.exit:    ; preds = %.lr.ph.i56
   %i.cv = fmul float %i.cu, %i.cm
   %i.cw = load <2 x float>, ptr %i.b, align 4
   %i.cx = load float, ptr %i.k, align 8, !tbaa !35
-  %i.cy = tail call float @llvm.fmuladd.f32(float %i.m, float 4.000000e+00, float %i.cx)
+  %i.cy = tail call float @llvm.fmuladd.f32(float %3, float 4.000000e+00, float %i.cx)
   %i.cz = insertelement <2 x float> %i.cw, float %i.cy, i64 1
   %i.da = fadd <2 x float> %i.ct, %i.cz
   %i.db = load float, ptr %i.l, align 4, !tbaa !35
@@ -514,7 +515,7 @@ _ZL16getContourCenterPK9rcContourPKfffPf.exit69:  ; preds = %_ZL18findContourFro
   %i.dw = phi <2 x float> [ zeroinitializer, %_ZL18findContourFromSetRK12rcContourSett.exit ], [ %i.da, %._crit_edge.i62 ] ; 2 uses
   %i.dx = extractelement <2 x float> %i.dw, i64 0
   %i.dy = extractelement <2 x float> %i.dw, i64 1
-  tail call void @_Z11duAppendArcP11duDebugDrawfffffffffj(ptr noundef nonnull %0, float noundef %i.bb, float noundef %30, float noundef %31, float noundef %i.dx, float noundef %i.dy, float noundef %.sroa.10.0, float noundef 2.500000e-01, float noundef 6.000000e-01, float noundef 6.000000e-01, i32 noundef -1006632960) #6
+  tail call void @_Z11duAppendArcP11duDebugDrawfffffffffj(ptr noundef nonnull %0, float noundef %i.bb, float noundef %28, float noundef %30, float noundef %i.dx, float noundef %i.dy, float noundef %.sroa.10.0, float noundef 2.500000e-01, float noundef 6.000000e-01, float noundef 6.000000e-01, i32 noundef -1006632960) #6
   %.pre = load i32, ptr %i.ag, align 8, !tbaa !82
   br label %_ZL18findContourFromSetRK12rcContourSett.exit.thread
 

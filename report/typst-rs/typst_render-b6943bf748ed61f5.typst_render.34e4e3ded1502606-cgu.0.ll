@@ -204,7 +204,7 @@ bb.a:
   %i.n = alloca [16 x i8], align 8                ; 6 uses
   %i.o = alloca [56 x i8], align 8                ; 12 uses
   %i.p = alloca [32 x i8], align 8                ; 9 uses
-  %i.q = alloca [24 x i8], align 8                ; 6 uses
+  %i.q = alloca [24 x i8], align 8                ; 7 uses
   %i.r = alloca [24 x i8], align 4                ; 7 uses
   %i.s = alloca [32 x i8], align 8                ; 8 uses
   %i.t = alloca [48 x i8], align 8                ; 4 uses
@@ -607,7 +607,7 @@ bb.cf:                                            ; preds = %.noexc50.i
   %.sroa.5107.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.s, i64 16
   %.sroa.5107.0.copyload.i.i.i = load i64, ptr %.sroa.5107.0..sroa_idx.i.i.i, align 8, !noalias !1791 ; 2 uses
   %.sroa.6108.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.s, i64 24
-  %i.tz = load <2 x i32>, ptr %.sroa.6108.0..sroa_idx.i.i.i, align 8, !noalias !1791 ; 2 uses
+  %i.tz = load <2 x i32>, ptr %.sroa.6108.0..sroa_idx.i.i.i, align 8, !noalias !1791 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.s), !noalias !1791
   %i.ua = load ptr, ptr %i.bp, align 8, !noalias !1790, !nonnull !5, !noundef !5 ; 2 uses
   %i.ub = getelementptr inbounds nuw i8, ptr %i.ua, i64 16
@@ -633,7 +633,11 @@ bb.cf:                                            ; preds = %.noexc50.i
   %i.un = getelementptr inbounds nuw i8, ptr %i.q, i64 8
   store i64 %.sroa.5107.0.copyload.i.i.i, ptr %i.un, align 8, !noalias !1791
   %i.uo = getelementptr inbounds nuw i8, ptr %i.q, i64 16
-  store <2 x i32> %i.tz, ptr %i.uo, align 8, !noalias !1791
+  %4 = extractelement <2 x i32> %i.tz, i64 0
+  store i32 %4, ptr %i.uo, align 8, !noalias !1791
+  %5 = getelementptr inbounds nuw i8, ptr %i.q, i64 20
+  %6 = extractelement <2 x i32> %i.tz, i64 1
+  store i32 %6, ptr %5, align 4, !noalias !1791
   invoke void @_RNvCs2S0oWaQfpAk_5resvg6render(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(400) %i.ub, ptr noalias nofree noundef nonnull align 4 captures(address) dereferenceable(24) %i.r, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.q)
           to label %bb.cj unwind label %bb.ch, !noalias !1790
 
@@ -1036,8 +1040,8 @@ bb.i:                                             ; preds = %bb.a, %bb.h
   %.sroa.8.1 = phi i64 [ %.sroa.8.0, %bb.h ], [ undef, %bb.a ] ; 4 uses
   %.sroa.0.0 = phi i64 [ %storemerge, %bb.h ], [ 0, %bb.a ] ; 2 uses
   %.not = phi i1 [ %i.cn, %bb.h ], [ true, %bb.a ]
-  %7 = phi <2 x double> [ %i.cl, %bb.h ], [ zeroinitializer, %bb.a ]
-  %8 = phi <2 x i64> [ %i.cc, %bb.h ], [ undef, %bb.a ] ; 5 uses
+  %7 = phi <2 x i64> [ %i.cc, %bb.h ], [ undef, %bb.a ] ; 5 uses
+  %8 = phi <2 x double> [ %i.cl, %bb.h ], [ zeroinitializer, %bb.a ]
   %i.co = phi <2 x float> [ %i.ak, %bb.h ], [ undef, %bb.a ] ; 2 uses
   %i.cp = phi <2 x double> [ %i.cd, %bb.h ], [ undef, %bb.a ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ag)
@@ -1084,7 +1088,7 @@ switch.lookup:                                    ; preds = %bb.i
   %i.dc = load <2 x double>, ptr %2, align 8
   %i.dd = insertelement <2 x i1> poison, i1 %.sroa.042.0, i64 0
   %i.de = shufflevector <2 x i1> %i.dd, <2 x i1> poison, <2 x i32> zeroinitializer
-  %i.df = select <2 x i1> %i.de, <2 x double> %i.dc, <2 x double> %7 ; 3 uses
+  %i.df = select <2 x i1> %i.de, <2 x double> %i.dc, <2 x double> %8 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ad)
   br i1 %.sroa.042.0, label %bb.v, label %bb.w
 
@@ -1487,7 +1491,7 @@ _RNvYNtNtCs83m0le5ggt2_9siphasher6sip12811SipHasher13NtNtCs3oUPovFnLWP_4core4has
 bb.cb:                                            ; preds = %_RNvYNtNtCs83m0le5ggt2_9siphasher6sip12811SipHasher13NtNtCs3oUPovFnLWP_4core4hash6Hasher11write_isizeCs4xylOWI7Ys4_12typst_render.exit.i.i.i.i.i
   %i.are = shl i64 %i.arc, 3                      ; 3 uses
   %i.arf = and i64 %i.are, 56                     ; 3 uses
-  %i.arg = extractelement <2 x i64> %8, i64 0     ; 2 uses
+  %i.arg = extractelement <2 x i64> %7, i64 0     ; 2 uses
   %i.arh = shl i64 %i.arg, %i.arf
   %i.ari = or i64 %i.arh, %i.arb                  ; 3 uses
   %i.arj = icmp ugt i64 %i.arc, 8
@@ -1519,7 +1523,7 @@ _RNvXs9_NtCs83m0le5ggt2_9siphasher6sip128NtB5_11SipHasher13NtNtCs3oUPovFnLWP_4co
   %i.asf = lshr i64 %i.arg, %i.ase
   %.sroa.0.0.i.i.i.i.i.i6.i.i.i = select i1 %.not.i.i.i.i.i.i5.i.i.i, i64 0, i64 %i.asf
   %i.asg = add i64 %i.anl, 32
-  %i.ash = extractelement <2 x i64> %8, i64 1
+  %i.ash = extractelement <2 x i64> %7, i64 1
   %i.asi = shl i64 %i.ash, %i.arf
   %i.asj = or i64 %.sroa.0.0.i.i.i.i.i.i6.i.i.i, %i.asi
   br label %_RINvXse_NtNtCsdaEETE4DqmE_13typst_library6layout5pointNtB6_5PointNtNtCs3oUPovFnLWP_4core4hash4Hash4hashNtNtCs83m0le5ggt2_9siphasher6sip12811SipHasher13ECs4xylOWI7Ys4_12typst_render.exit.i.i.i.i.i.thread.i
@@ -1530,7 +1534,7 @@ _RNvXs9_NtCs83m0le5ggt2_9siphasher6sip128NtB5_11SipHasher13NtNtCs3oUPovFnLWP_4co
   %.pre.i.i.i.i13.i.i.i = shl i64 %i.ask, 3       ; 3 uses
   %.pre1.i.i.i.i.i.i.i = and i64 %.pre.i.i.i.i13.i.i.i, 56 ; 2 uses
   %i.asl = add i64 %i.anl, 32                     ; 2 uses
-  %i.asm = extractelement <2 x i64> %8, i64 1
+  %i.asm = extractelement <2 x i64> %7, i64 1
   %i.asn = shl i64 %i.asm, %.pre1.i.i.i.i.i.i.i
   %i.aso = or i64 %i.asn, %i.ari                  ; 2 uses
   %i.asp = icmp ugt i64 %i.ask, 8
@@ -1572,7 +1576,7 @@ _RINvXse_NtNtCsdaEETE4DqmE_13typst_library6layout5pointNtB6_5PointNtNtCs3oUPovFn
   %i.atk = call noundef i64 @llvm.fshl.i64(i64 %i.ath, i64 %i.ath, i64 32)
   %i.atl = xor i64 %i.ate, %i.asv
   %.not.i.i1.i.i.i.i.i.i.i = icmp eq i64 %.pr.i.i.i.i.i.i, 0
-  %i.atm = extractelement <2 x i64> %8, i64 1
+  %i.atm = extractelement <2 x i64> %7, i64 1
   %i.atn = lshr i64 %i.atm, %.pre-phi21.i.i.i.i.i.i
   %.sroa.0.0.i.i2.i.i.i.i.i.i.i = select i1 %.not.i.i1.i.i.i.i.i.i.i, i64 0, i64 %i.atn
   %i.ato = shl i64 %.sroa.8.1, %.pre-phi150.i
@@ -1952,7 +1956,7 @@ _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCsbQmEUdn7Qi6_8lock_api6rwlock15RwL
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p), !noalias !2380
   %i.bac = bitcast i64 %.sroa.10.1 to double
   %i.bad = bitcast i64 %.sroa.8.1 to double
-  %i.bae = bitcast <2 x i64> %8 to <2 x double>
+  %i.bae = bitcast <2 x i64> %7 to <2 x double>
   %i.baf = fptrunc double %i.bac to float
   %i.bag = fptrunc double %i.bad to float
   %.sroa.020.0.i.i.i = select i1 %i.ard, float %i.bag, float 1.000000e+00

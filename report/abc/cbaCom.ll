@@ -202,29 +202,32 @@ bb.r:                                             ; preds = %bb.q, %bb.p
   %i.bl = tail call i32 @Abc_NamMemUsed(ptr noundef %i.bk) #19
   %i.bm = getelementptr inbounds nuw i8, ptr %.val, i64 48
   %i.bn = load i32, ptr %i.bm, align 8, !tbaa !44
+  %3 = sext i32 %i.bn to i64
+  %4 = uitofp i64 %3 to double
+  %5 = tail call double @llvm.fmuladd.f64(double %4, double 4.000000e+00, double 1.600000e+01)
+  %6 = fptosi double %5 to i32
   %i.bo = getelementptr inbounds nuw i8, ptr %.val, i64 80
   %i.bp = load i32, ptr %i.bo, align 8, !tbaa !44
   %i.bq = getelementptr inbounds nuw i8, ptr %.val, i64 1584
   %i.br = load i32, ptr %i.bq, align 8, !tbaa !46
   %i.bs = getelementptr inbounds nuw i8, ptr %.val, i64 1600
   %i.bt = load i32, ptr %i.bs, align 8, !tbaa !46
-  %3 = sext i32 %i.bt to i64
-  %4 = uitofp i64 %3 to double
-  %5 = fadd double %4, 1.600000e+01
-  %6 = fptosi double %5 to i32
   %7 = getelementptr inbounds nuw i8, ptr %.val, i64 1560
   %.val34.i.i = load i32, ptr %7, align 8, !tbaa !32
-  %8 = sext i32 %i.bn to i64
-  %9 = sext i32 %i.bp to i64
+  %8 = sext i32 %i.bp to i64
+  %9 = sext i32 %.val34.i.i to i64
+  %10 = insertelement <2 x i64> poison, i64 %8, i64 0
+  %11 = insertelement <2 x i64> %10, i64 %9, i64 1
+  %12 = uitofp <2 x i64> %11 to <2 x double>
+  %13 = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %12, <2 x double> <double 4.000000e+00, double 8.000000e+00>, <2 x double> splat (double 1.600000e+01))
   %i.bu = sext i32 %i.br to i64
-  %i.bv = sext i32 %.val34.i.i to i64
-  %10 = insertelement <4 x i64> poison, i64 %8, i64 0
-  %11 = insertelement <4 x i64> %10, i64 %9, i64 1
-  %12 = insertelement <4 x i64> %11, i64 %i.bv, i64 2
-  %13 = insertelement <4 x i64> %12, i64 %i.bu, i64 3
-  %14 = uitofp <4 x i64> %13 to <4 x double>
-  %15 = tail call <4 x double> @llvm.fmuladd.v4f64(<4 x double> %14, <4 x double> <double 4.000000e+00, double 4.000000e+00, double 8.000000e+00, double 1.000000e+00>, <4 x double> splat (double 1.600000e+01))
-  %i.bw = fptosi <4 x double> %15 to <4 x i32>
+  %i.bv = sext i32 %i.bt to i64
+  %14 = insertelement <2 x i64> poison, i64 %i.bu, i64 0
+  %15 = insertelement <2 x i64> %14, i64 %i.bv, i64 1
+  %16 = uitofp <2 x i64> %15 to <2 x double>
+  %17 = shufflevector <2 x double> %13, <2 x double> %16, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
+  %18 = fadd <4 x double> %17, <double -0.000000e+00, double -0.000000e+00, double 1.600000e+01, double 1.600000e+01>
+  %i.bw = fptosi <4 x double> %18 to <4 x i32>
   %i.bx = tail call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %i.bw)
   %op.rdx = add i32 %i.bx, %6
   %op.rdx161 = add i32 %i.bl, %i.bi
@@ -627,6 +630,9 @@ bb.o:                                             ; preds = %bb.a, %bb.b, %Cba_O
 
 declare i32 @Abc_NamMemUsed(ptr noundef) local_unnamed_addr #1
 
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare double @llvm.fmuladd.f64(double, double, double) #16
+
 declare ptr @Cba_ManBlast(ptr noundef, i32 noundef, i32 noundef, i32 noundef) local_unnamed_addr #1
 
 declare void @Abc_FrameUpdateGia(ptr noundef, ptr noundef) local_unnamed_addr #1
@@ -646,25 +652,28 @@ declare ptr @Gia_ManMiter(ptr noundef, ptr noundef, i32 noundef, i32 noundef, i3
 declare i32 @Cec_ManVerify(ptr noundef, ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nofree nounwind
-declare noundef i32 @puts(ptr noundef readonly captures(none)) local_unnamed_addr #16
+declare noundef i32 @puts(ptr noundef readonly captures(none)) local_unnamed_addr #17
 
 ; Function Attrs: nofree nounwind
-declare noundef i32 @putchar(i32 noundef) local_unnamed_addr #16
+declare noundef i32 @putchar(i32 noundef) local_unnamed_addr #17
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #17
+declare void @llvm.assume(i1 noundef) #18
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.vector.reduce.add.v4i32(<4 x i32>) #18
+declare i32 @llvm.vector.reduce.add.v4i32(<4 x i32>) #16
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <4 x double> @llvm.fmuladd.v4f64(<4 x double>, <4 x double>, <4 x double>) #18
+declare <2 x double> @llvm.fmuladd.v2f64(<2 x double>, <2 x double>, <2 x double>) #16
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <16 x double> @llvm.fmuladd.v16f64(<16 x double>, <16 x double>, <16 x double>) #18
+declare <16 x double> @llvm.fmuladd.v16f64(<16 x double>, <16 x double>, <16 x double>) #16
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.vector.reduce.add.v16i32(<16 x i32>) #18
+declare <4 x double> @llvm.fmuladd.v4f64(<4 x double>, <4 x double>, <4 x double>) #16
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.vector.reduce.add.v16i32(<16 x i32>) #16
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -682,9 +691,9 @@ attributes #12 = { mustprogress nounwind willreturn allockind("realloc") allocsi
 attributes #13 = { mustprogress nocallback nofree nounwind willreturn "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #14 = { inlinehint nounwind memory(readwrite, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #15 = { inlinehint mustprogress nounwind willreturn memory(readwrite, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #16 = { nofree nounwind }
-attributes #17 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #18 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #16 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #17 = { nofree nounwind }
+attributes #18 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
 attributes #19 = { nounwind }
 attributes #20 = { nounwind willreturn memory(read) }
 attributes #21 = { nounwind allocsize(0,1) }

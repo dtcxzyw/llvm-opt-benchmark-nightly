@@ -205,7 +205,7 @@ declare noundef nonnull ptr @_Znam(i64 noundef) local_unnamed_addr #9
 define hidden noundef double @_ZN2cv4text26OCRBeamSearchClassifierCNN12eval_featureERNS_3MatEPd(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(1296) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(208) %1, ptr nofree noundef captures(none) %2) local_unnamed_addr #10 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !123  ; 13 uses
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !123  ; 14 uses
   %i.c = icmp sgt i32 %i.b, 0
   br i1 %i.c, label %.preheader54, label %._crit_edge
 
@@ -440,7 +440,7 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
 
 .lr.ph66.preheader:                               ; preds = %.preheader52, %.preheader51.thread
   %.044.lcssa115 = phi double [ %i.cj, %.preheader51.thread ], [ 0.000000e+00, %.preheader52 ] ; 2 uses
-  %wide.trip.count100 = zext nneg i32 %i.b to i64 ; 5 uses
+  %wide.trip.count100 = zext nneg i32 %i.b to i64 ; 3 uses
   br label %.lr.ph66
 
 .lr.ph63:                                         ; preds = %.lr.ph63, %.lr.ph63.preheader.new
@@ -467,12 +467,13 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   br i1 %niter155.ncmp.1, label %.preheader51.thread.unr-lcssa, label %.lr.ph63, !llvm.loop !318
 
 .lr.ph69.preheader:                               ; preds = %.lr.ph66
-  %xtraiter156 = and i64 %wide.trip.count100, 7   ; 3 uses
+  %wide.trip.count105 = zext nneg i32 %i.b to i64 ; 2 uses
+  %xtraiter156 = and i64 %wide.trip.count105, 7   ; 3 uses
   %i.cv = icmp ult i32 %i.b, 8
   br i1 %i.cv, label %.lr.ph69.epil.preheader, label %.lr.ph69.preheader.new
 
 .lr.ph69.preheader.new:                           ; preds = %.lr.ph69.preheader
-  %unroll_iter160 = and i64 %wide.trip.count100, 2147483640
+  %unroll_iter160 = and i64 %wide.trip.count105, 2147483640
   br label %.lr.ph69
 
 .lr.ph66:                                         ; preds = %.lr.ph66.preheader, %.lr.ph66

@@ -205,7 +205,7 @@ pg_time_now.exit192:                              ; preds = %pg_get_ticks.exit.i
   %.sroa.16.0496 = phi i64 [ 0, %.lr.ph513 ], [ %.sroa.16.1, %.loopexit398 ] ; 5 uses
   %.sroa.28.0490 = phi double [ 0.000000e+00, %.lr.ph513 ], [ %.sroa.28.1, %.loopexit398 ] ; 5 uses
   %.0311488 = phi i64 [ %i.ba, %.lr.ph513 ], [ %.1312, %.loopexit398 ] ; 5 uses
-  %i.eu = phi <2 x double> [ zeroinitializer, %.lr.ph513 ], [ %i.blf, %.loopexit398 ] ; 6 uses
+  %i.eu = phi <2 x double> [ zeroinitializer, %.lr.ph513 ], [ %i.blf, %.loopexit398 ] ; 5 uses
   %i.ev = phi <6 x i64> [ zeroinitializer, %.lr.ph513 ], [ %i.blg, %.loopexit398 ] ; 10 uses
   store i32 0, ptr %i.q, align 4
   br label %.lr.ph475
@@ -608,11 +608,16 @@ bb.pv:                                            ; preds = %pg_time_now.exit213
   %wide.trip.count.i = zext nneg i32 %i.bho to i64
   br label %.lr.ph.i
 
-._crit_edge.i:                                    ; preds = %mergeSimpleStats.exit59.i, %bb.pv
-  %.sroa.23.0.lcssa.i = phi i64 [ 0, %bb.pv ], [ %i.bjb, %mergeSimpleStats.exit59.i ] ; 2 uses
-  %.sroa.46.0.lcssa.i = phi double [ 0.000000e+00, %bb.pv ], [ %i.biv, %mergeSimpleStats.exit59.i ] ; 2 uses
-  %i.bhq = phi <2 x double> [ zeroinitializer, %bb.pv ], [ %i.bin, %mergeSimpleStats.exit59.i ] ; 3 uses
-  %i.bhr = phi <6 x i64> [ zeroinitializer, %bb.pv ], [ %i.biy, %mergeSimpleStats.exit59.i ] ; 7 uses
+._crit_edge.i.loopexit:                           ; preds = %mergeSimpleStats.exit59.i
+  %25 = extractelement <2 x double> %i.bin, i64 1
+  %26 = insertelement <2 x double> %i.bin, double %i.biv, i64 1
+  br label %._crit_edge.i
+
+._crit_edge.i:                                    ; preds = %._crit_edge.i.loopexit, %bb.pv
+  %.sroa.23.0.lcssa.i = phi i64 [ 0, %bb.pv ], [ %i.bjb, %._crit_edge.i.loopexit ] ; 2 uses
+  %.sroa.46.0.lcssa.i = phi double [ 0.000000e+00, %bb.pv ], [ %25, %._crit_edge.i.loopexit ] ; 2 uses
+  %i.bhq = phi <2 x double> [ zeroinitializer, %bb.pv ], [ %26, %._crit_edge.i.loopexit ] ; 2 uses
+  %i.bhr = phi <6 x i64> [ zeroinitializer, %bb.pv ], [ %i.biy, %._crit_edge.i.loopexit ] ; 7 uses
   %i.bhs = extractelement <6 x i64> %i.bhr, i64 0
   %i.bht = extractelement <6 x i64> %i.ev, i64 0
   %i.bhu = sub i64 %i.bhs, %i.bht                 ; 2 uses
@@ -636,8 +641,8 @@ bb.pv:                                            ; preds = %pg_time_now.exit213
   %.sroa.31.099.i = phi double [ 0.000000e+00, %.lr.ph.preheader.i ], [ %.sroa.31.1.i, %mergeSimpleStats.exit59.i ] ; 2 uses
   %.sroa.26.097.i = phi i64 [ 0, %.lr.ph.preheader.i ], [ %i.bik, %mergeSimpleStats.exit59.i ] ; 2 uses
   %.sroa.23.096.i = phi i64 [ 0, %.lr.ph.preheader.i ], [ %i.bjb, %mergeSimpleStats.exit59.i ]
-  %25 = phi <2 x double> [ zeroinitializer, %.lr.ph.preheader.i ], [ %i.bin, %mergeSimpleStats.exit59.i ]
-  %26 = phi <6 x i64> [ zeroinitializer, %.lr.ph.preheader.i ], [ %i.biy, %mergeSimpleStats.exit59.i ]
+  %27 = phi <6 x i64> [ zeroinitializer, %.lr.ph.preheader.i ], [ %i.biy, %mergeSimpleStats.exit59.i ]
+  %28 = phi <2 x double> [ zeroinitializer, %.lr.ph.preheader.i ], [ %i.bin, %mergeSimpleStats.exit59.i ]
   %i.bif = getelementptr inbounds nuw [280 x i8], ptr %0, i64 %indvars.iv.i ; 8 uses
   %i.big = getelementptr inbounds nuw i8, ptr %i.bif, i64 192
   %i.bih = icmp eq i64 %.sroa.26.097.i, 0
@@ -658,7 +663,7 @@ mergeSimpleStats.exit.i:                          ; preds = %.lr.ph.i, %bb.pw, %
   %i.bik = add i64 %i.bij, %.sroa.26.097.i
   %i.bil = getelementptr inbounds nuw i8, ptr %i.bif, i64 216
   %i.bim = load <2 x double>, ptr %i.bil, align 8
-  %i.bin = fadd <2 x double> %25, %i.bim          ; 2 uses
+  %i.bin = fadd <2 x double> %28, %i.bim          ; 3 uses
   %i.bio = getelementptr inbounds nuw i8, ptr %i.bif, i64 232
   %i.bip = icmp eq i64 %.sroa.39.0102.i, 0
   %.phi.trans.insert.i57.i = getelementptr inbounds nuw i8, ptr %i.bif, i64 248
@@ -681,22 +686,19 @@ mergeSimpleStats.exit59.i:                        ; preds = %mergeSimpleStats.ex
   %i.biv = fadd double %.sroa.46.0105.i, %i.biu   ; 2 uses
   %i.biw = getelementptr inbounds nuw i8, ptr %i.bif, i64 136
   %i.bix = load <6 x i64>, ptr %i.biw, align 8
-  %i.biy = add <6 x i64> %i.bix, %26              ; 2 uses
+  %i.biy = add <6 x i64> %i.bix, %27              ; 2 uses
   %i.biz = getelementptr inbounds nuw i8, ptr %i.bif, i64 184
   %i.bja = load i64, ptr %i.biz, align 8
   %i.bjb = add i64 %i.bja, %.sroa.23.096.i        ; 2 uses
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i
-  br i1 %exitcond.not.i, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !56
+  br i1 %exitcond.not.i, label %._crit_edge.i.loopexit, label %.lr.ph.i, !llvm.loop !56
 
 bb.py:                                            ; preds = %._crit_edge.i
   %foldExtExtBinop = fsub <2 x double> %i.bhq, %i.eu
-  %27 = extractelement <2 x double> %foldExtExtBinop, i64 1
-  %i.bjc = fdiv double %27, %i.bhx
-  %28 = insertelement <2 x double> %i.bhq, double %.sroa.46.0.lcssa.i, i64 1
-  %29 = insertelement <2 x double> %i.eu, double %.sroa.28.0490, i64 1
-  %30 = fsub <2 x double> %28, %29
-  %i.bjd = fmul <2 x double> %30, splat (double 1.000000e-03)
+  %29 = fsub double %.sroa.46.0.lcssa.i, %.sroa.28.0490
+  %i.bjc = fdiv double %29, %i.bhx
+  %i.bjd = fmul <2 x double> %foldExtExtBinop, splat (double 1.000000e-03)
   %i.bje = insertelement <2 x double> poison, double %i.bhx, i64 0
   %i.bjf = shufflevector <2 x double> %i.bje, <2 x double> poison, <2 x i32> zeroinitializer
   %i.bjg = fdiv <2 x double> %i.bjd, %i.bjf       ; 2 uses

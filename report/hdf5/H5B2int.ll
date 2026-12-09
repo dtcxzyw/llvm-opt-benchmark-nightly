@@ -204,7 +204,7 @@ bb.m:                                             ; preds = %bb.l, %bb.g
   br i1 %i.bt, label %bb.n, label %bb.u
 
 bb.n:                                             ; preds = %bb.m
-  %i.bz = sub i16 %i.br, %i.bw                    ; 5 uses
+  %i.bz = sub i16 %i.br, %i.bw                    ; 6 uses
   %i.ca = zext i16 %i.bp to i64
   %i.cb = getelementptr inbounds nuw [8 x i8], ptr %i.by, i64 %i.ca
   %i.cc = load i64, ptr %i.cb, align 8, !tbaa !19
@@ -249,7 +249,7 @@ bb.p:                                             ; preds = %bb.o, %bb.n
   %i.dh = getelementptr inbounds nuw [8 x i8], ptr %i.dg, i64 %i.cg
   %i.di = load i64, ptr %i.dh, align 8, !tbaa !19
   %i.dj = getelementptr inbounds nuw i8, ptr %i.df, i64 %i.di
-  %i.dk = zext i16 %i.bz to i64                   ; 8 uses
+  %i.dk = zext i16 %i.bz to i64                   ; 6 uses
   %i.dl = getelementptr [8 x i8], ptr %i.dg, i64 %i.dk
   %i.dm = getelementptr i8, ptr %i.dl, i64 -8
   %i.dn = load i64, ptr %i.dm, align 8, !tbaa !19
@@ -277,12 +277,13 @@ bb.p:                                             ; preds = %bb.o, %bb.n
   br i1 %.not410, label %.lr.ph407.preheader, label %._crit_edge408
 
 .lr.ph407.preheader:                              ; preds = %.preheader
-  %xtraiter431 = and i64 %i.dk, 3                 ; 3 uses
+  %wide.trip.count416 = zext i16 %i.bz to i64     ; 2 uses
+  %xtraiter431 = and i64 %wide.trip.count416, 3   ; 3 uses
   %i.ed = icmp ult i16 %i.bz, 4
   br i1 %i.ed, label %.lr.ph407.epil.preheader, label %.lr.ph407.preheader.new
 
 .lr.ph407.preheader.new:                          ; preds = %.lr.ph407.preheader
-  %unroll_iter436 = and i64 %i.dk, 65532
+  %unroll_iter436 = and i64 %wide.trip.count416, 65532
   br label %.lr.ph407
 
 .lr.ph407:                                        ; preds = %.lr.ph407, %.lr.ph407.preheader.new
@@ -404,8 +405,8 @@ bb.t:                                             ; preds = %bb.s
   br label %bb.af
 
 bb.u:                                             ; preds = %bb.m
-  %i.gj = sub i16 %i.bp, %i.bw                    ; 6 uses
-  %i.gk = zext i16 %i.gj to i64                   ; 7 uses
+  %i.gj = sub i16 %i.bp, %i.bw                    ; 7 uses
+  %i.gk = zext i16 %i.gj to i64                   ; 5 uses
   %i.gl = getelementptr inbounds nuw [8 x i8], ptr %i.by, i64 %i.gk
   %i.gm = load i64, ptr %i.gl, align 8, !tbaa !19
   %i.gn = getelementptr inbounds nuw i8, ptr %.2268, i64 %i.gm
@@ -492,12 +493,13 @@ bb.x:                                             ; preds = %bb.w
   br i1 %.not, label %.lr.ph.preheader, label %._crit_edge
 
 .lr.ph.preheader:                                 ; preds = %bb.x
-  %xtraiter = and i64 %i.gk, 3                    ; 3 uses
+  %wide.trip.count = zext i16 %i.gj to i64        ; 2 uses
+  %xtraiter = and i64 %wide.trip.count, 3         ; 3 uses
   %i.ja = icmp ult i16 %i.gj, 4
   br i1 %i.ja, label %.lr.ph.epil.preheader, label %.lr.ph.preheader.new
 
 .lr.ph.preheader.new:                             ; preds = %.lr.ph.preheader
-  %unroll_iter = and i64 %i.gk, 65532
+  %unroll_iter = and i64 %wide.trip.count, 65532
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph, %.lr.ph.preheader.new

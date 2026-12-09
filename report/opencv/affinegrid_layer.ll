@@ -205,12 +205,12 @@ _ZNK2cv3Mat3ptrIdEEPKT_PKi.exit101.i.i.i:         ; preds = %_ZNK2cv3Mat3ptrIdEE
   %.0.lcssa.i110114.i.i.i = phi ptr [ %i.av, %bb.e ], [ %.lcssa, %.lr.ph.i95.i.i.i.epil ], [ %.lcssa, %_ZNK2cv3Mat3ptrIdEEPKT_PKi.exit101.i.i.i.loopexit.unr-lcssa ] ; 2 uses
   %.0.lcssa.i94.i.i.i = phi ptr [ %i.av, %bb.e ], [ %i.fq, %_ZNK2cv3Mat3ptrIdEEPKT_PKi.exit101.i.i.i.loopexit.unr-lcssa ], [ %i.fx, %.lr.ph.i95.i.i.i.epil ] ; 2 uses
   %i.fy = load double, ptr %.0.lcssa.i110114.i.i.i, align 8, !tbaa !90
-  %4 = fptrunc double %i.fy to float
-  %5 = load double, ptr %.0.lcssa.i86116.i.i.i, align 8, !tbaa !90
-  %6 = load double, ptr %.0.lcssa.i94.i.i.i, align 8, !tbaa !90
-  %7 = insertelement <2 x double> poison, double %5, i64 0
-  %8 = insertelement <2 x double> %7, double %6, i64 1
-  %9 = fptrunc <2 x double> %8 to <2 x float>
+  %4 = load double, ptr %.0.lcssa.i86116.i.i.i, align 8, !tbaa !90
+  %5 = insertelement <2 x double> poison, double %i.fy, i64 0
+  %6 = insertelement <2 x double> %5, double %4, i64 1
+  %7 = fptrunc <2 x double> %6 to <2 x float>
+  %8 = load double, ptr %.0.lcssa.i94.i.i.i, align 8, !tbaa !90
+  %9 = fptrunc double %8 to float
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #20
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #20
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #20
@@ -221,8 +221,8 @@ bb.f:                                             ; preds = %_ZNK2cv3Mat3ptrIdEE
   %.182.i.i.i = phi ptr [ %.0.lcssa.i110114.i.i.i, %_ZNK2cv3Mat3ptrIdEEPKT_PKi.exit101.i.i.i ], [ %.081123.i.i.i, %bb.d ] ; 3 uses
   %.180.i.i.i = phi ptr [ %.0.lcssa.i86116.i.i.i, %_ZNK2cv3Mat3ptrIdEEPKT_PKi.exit101.i.i.i ], [ %.079124.i.i.i, %bb.d ] ; 3 uses
   %.178.i.i.i = phi ptr [ %.0.lcssa.i94.i.i.i, %_ZNK2cv3Mat3ptrIdEEPKT_PKi.exit101.i.i.i ], [ %.077125.i.i.i, %bb.d ] ; 3 uses
-  %.176.i.i.i = phi float [ %4, %_ZNK2cv3Mat3ptrIdEEPKT_PKi.exit101.i.i.i ], [ %.075126.i.i.i, %bb.d ] ; 3 uses
-  %i.fz = phi <2 x float> [ %9, %_ZNK2cv3Mat3ptrIdEEPKT_PKi.exit101.i.i.i ], [ %i.bs, %bb.d ] ; 4 uses
+  %.176.i.i.i = phi float [ %9, %_ZNK2cv3Mat3ptrIdEEPKT_PKi.exit101.i.i.i ], [ %.075126.i.i.i, %bb.d ] ; 3 uses
+  %i.fz = phi <2 x float> [ %7, %_ZNK2cv3Mat3ptrIdEEPKT_PKi.exit101.i.i.i ], [ %i.bs, %bb.d ] ; 4 uses
   %i.ga = insertelement <2 x i32> poison, i32 %.recomposed67, i64 0
   %i.gb = insertelement <2 x i32> %i.ga, i32 %i.bv, i64 1
   %i.gc = sitofp <2 x i32> %i.gb to <2 x float>
@@ -343,16 +343,14 @@ _ZN2cv3Mat3ptrIfEEPT_PKi.exit.i.i.i:              ; preds = %_ZN2cv3Mat3ptrIfEEP
   br i1 %min.iters.check, label %.lr.ph.i.i.i.preheader32, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.i.preheader
-  %broadcast.splatinsert19 = insertelement <4 x float> poison, float %.176.i.i.i, i64 0
-  %broadcast.splat20 = shufflevector <4 x float> %broadcast.splatinsert19, <4 x float> poison, <4 x i32> zeroinitializer
   %broadcast.splatinsert21 = insertelement <4 x float> poison, float %i.gu, i64 0
   %broadcast.splat22 = shufflevector <4 x float> %broadcast.splatinsert21, <4 x float> poison, <4 x i32> zeroinitializer
-  %broadcast.splat24 = shufflevector <2 x float> %i.fz, <2 x float> poison, <4 x i32> zeroinitializer
-  %broadcast.splat26 = shufflevector <2 x float> %i.hi, <2 x float> poison, <4 x i32> zeroinitializer
-  %broadcast.splat28 = shufflevector <2 x float> %i.fz, <2 x float> poison, <4 x i32> <i32 1, i32 1, i32 1, i32 1>
+  %broadcast.splat24 = shufflevector <2 x float> %i.hi, <2 x float> poison, <4 x i32> zeroinitializer
+  %broadcast.splatinsert27 = insertelement <4 x float> poison, float %.176.i.i.i, i64 0
+  %broadcast.splat28 = shufflevector <4 x float> %broadcast.splatinsert27, <4 x float> poison, <4 x i32> zeroinitializer
   %broadcast.splat30 = shufflevector <2 x float> %i.hi, <2 x float> poison, <4 x i32> <i32 1, i32 1, i32 1, i32 1>
-  %10 = shufflevector <4 x float> %broadcast.splat20, <4 x float> %broadcast.splat24, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
-  %i.is = shufflevector <4 x float> %broadcast.splat22, <4 x float> %broadcast.splat26, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
+  %10 = shufflevector <2 x float> %i.fz, <2 x float> poison, <8 x i32> <i32 0, i32 0, i32 0, i32 0, i32 1, i32 1, i32 1, i32 1>
+  %i.is = shufflevector <4 x float> %broadcast.splat22, <4 x float> %broadcast.splat24, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -378,6 +376,9 @@ middle.block:                                     ; preds = %vector.body
 
 .lr.ph.i.i.i.preheader32:                         ; preds = %.lr.ph.i.i.i.preheader, %middle.block
   %indvars.iv.i.i.i.ph = phi i64 [ 0, %.lr.ph.i.i.i.preheader ], [ %n.vec, %middle.block ]
+  %11 = extractelement <2 x float> %i.fz, i64 0
+  %12 = shufflevector <2 x float> %i.fz, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
+  %13 = insertelement <2 x float> %12, float %.176.i.i.i, i64 1
   br label %.lr.ph.i.i.i
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %middle.block, %_ZN2cv3Mat3ptrIfEEPT_PKi.exit.i.i.i
@@ -391,14 +392,14 @@ middle.block:                                     ; preds = %vector.body
   %i.jd = trunc nuw nsw i64 %indvars.iv.i.i.i to i32
   %i.je = uitofp nneg i32 %i.jd to float
   %i.jf = call float @llvm.fmuladd.f32(float %i.o, float %i.je, float %i.r) ; 2 uses
-  %i.jg = call float @llvm.fmuladd.f32(float %.176.i.i.i, float %i.jf, float %i.gu)
+  %i.jg = call float @llvm.fmuladd.f32(float %11, float %i.jf, float %i.gu)
   %.idx.i.i.i = mul nuw nsw i64 %indvars.iv.i.i.i, 12
   %i.jh = getelementptr inbounds nuw i8, ptr %.0.lcssa.i102.i.i.i, i64 %.idx.i.i.i ; 2 uses
   store float %i.jg, ptr %i.jh, align 4, !tbaa !66
   %i.ji = getelementptr inbounds nuw i8, ptr %i.jh, i64 4
   %i.jj = insertelement <2 x float> poison, float %i.jf, i64 0
   %i.jk = shufflevector <2 x float> %i.jj, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.jl = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.fz, <2 x float> %i.jk, <2 x float> %i.hi)
+  %i.jl = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %13, <2 x float> %i.jk, <2 x float> %i.hi)
   store <2 x float> %i.jl, ptr %i.ji, align 4, !tbaa !66
   %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 1 ; 2 uses
   %exitcond.not.i.i.i = icmp eq i64 %indvars.iv.next.i.i.i, %wide.trip.count.i.i.i

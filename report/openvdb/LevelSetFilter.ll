@@ -205,18 +205,32 @@ _ZN7openvdb5v13_04util8NodeMaskILj3EE4loadERSi.exit: ; preds = %.thread181, %.th
   br i1 %or.cond16, label %bb.aj, label %_ZNSt10unique_ptrIA_fSt14default_deleteIS0_EE5resetIPfvEEvT_.exit
 
 bb.aj:                                            ; preds = %_ZN7openvdb5v13_04util8NodeMaskILj3EE4loadERSi.exit
-  %10 = load <8 x i64>, ptr %3, align 8, !tbaa !217
-  %11 = call range(i64 0, 65) <8 x i64> @llvm.ctpop.v8i64(<8 x i64> %10)
-  %i.cj = call i64 @llvm.vector.reduce.add.v8i64(<8 x i64> %11) ; 2 uses
-  %i.ck = trunc nuw nsw i64 %i.cj to i32          ; 3 uses
+  %10 = load <2 x i64>, ptr %3, align 8, !tbaa !217
+  %11 = call range(i64 0, 65) <2 x i64> @llvm.ctpop.v2i64(<2 x i64> %10)
+  %12 = call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %11)
+  %13 = trunc nuw nsw i64 %12 to i32
+  %14 = getelementptr inbounds nuw i8, ptr %3, i64 16
+  %15 = load <4 x i64>, ptr %14, align 8, !tbaa !217
+  %16 = call range(i64 0, 65) <4 x i64> @llvm.ctpop.v4i64(<4 x i64> %15)
+  %17 = getelementptr inbounds nuw i8, ptr %3, i64 48
+  %i.cj = call i64 @llvm.vector.reduce.add.v4i64(<4 x i64> %16)
+  %i.ck = trunc nuw nsw i64 %i.cj to i32
+  %18 = load <2 x i64>, ptr %17, align 8, !tbaa !217
+  %19 = call range(i64 0, 65) <2 x i64> @llvm.ctpop.v2i64(<2 x i64> %18)
+  %20 = trunc nuw nsw <2 x i64> %19 to <2 x i32>
+  %21 = insertelement <2 x i32> poison, i32 %i.ck, i64 0
+  %22 = insertelement <2 x i32> %21, i32 %13, i64 1
+  %23 = add nuw nsw <2 x i32> %22, %20
+  %op.rdx187 = call i32 @llvm.vector.reduce.add.v2i32(<2 x i32> %23) ; 4 uses
   br i1 %i.t, label %bb.ak, label %_ZNSt10unique_ptrIA_fSt14default_deleteIS0_EE5resetIPfvEEvT_.exit
 
 bb.ak:                                            ; preds = %bb.aj
-  %.not105 = icmp eq i32 %2, %i.ck
+  %.not105 = icmp eq i32 %op.rdx187, %2
   br i1 %.not105, label %_ZNSt10unique_ptrIA_fSt14default_deleteIS0_EE5resetIPfvEEvT_.exit, label %bb.al
 
 bb.al:                                            ; preds = %bb.ak
-  %i.cl = shl nuw nsw i64 %i.cj, 2
+  %24 = zext nneg i32 %op.rdx187 to i64
+  %i.cl = shl nuw nsw i64 %24, 2
   %i.cm = invoke noalias noundef nonnull ptr @_Znam(i64 noundef %i.cl) #26
           to label %_ZNSt10unique_ptrIA_fSt14default_deleteIS0_EE5resetIPfvEEvT_.exit unwind label %.thread152 ; 2 uses
 
@@ -238,7 +252,7 @@ _ZNKSt14default_deleteIA_fEclIfEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5v
 _ZNSt10unique_ptrIA_fSt14default_deleteIS0_EE5resetIPfvEEvT_.exit: ; preds = %bb.al, %bb.aj, %bb.ak, %_ZN7openvdb5v13_04util8NodeMaskILj3EE4loadERSi.exit
   %.sroa.0.1 = phi ptr [ null, %bb.ak ], [ null, %_ZN7openvdb5v13_04util8NodeMaskILj3EE4loadERSi.exit ], [ null, %bb.aj ], [ %i.cm, %bb.al ] ; 4 uses
   %.085 = phi ptr [ %1, %bb.ak ], [ %1, %_ZN7openvdb5v13_04util8NodeMaskILj3EE4loadERSi.exit ], [ null, %bb.aj ], [ %i.cm, %bb.al ] ; 3 uses
-  %.084 = phi i32 [ %2, %bb.ak ], [ %2, %_ZN7openvdb5v13_04util8NodeMaskILj3EE4loadERSi.exit ], [ %i.ck, %bb.aj ], [ %i.ck, %bb.al ] ; 4 uses
+  %.084 = phi i32 [ %2, %bb.ak ], [ %2, %_ZN7openvdb5v13_04util8NodeMaskILj3EE4loadERSi.exit ], [ %op.rdx187, %bb.aj ], [ %op.rdx187, %bb.al ] ; 4 uses
   %i.cp = select i1 %i.t, ptr %.085, ptr null     ; 4 uses
   br i1 %4, label %bb.an, label %bb.ao
 
@@ -641,18 +655,32 @@ _ZN7openvdb5v13_04util8NodeMaskILj3EE4loadERSi.exit: ; preds = %.thread181, %.th
   br i1 %or.cond16, label %bb.aj, label %_ZNSt10unique_ptrIA_dSt14default_deleteIS0_EE5resetIPdvEEvT_.exit
 
 bb.aj:                                            ; preds = %_ZN7openvdb5v13_04util8NodeMaskILj3EE4loadERSi.exit
-  %10 = load <8 x i64>, ptr %3, align 8, !tbaa !217
-  %11 = call range(i64 0, 65) <8 x i64> @llvm.ctpop.v8i64(<8 x i64> %10)
-  %i.cj = call i64 @llvm.vector.reduce.add.v8i64(<8 x i64> %11) ; 2 uses
-  %i.ck = trunc nuw nsw i64 %i.cj to i32          ; 3 uses
+  %10 = load <2 x i64>, ptr %3, align 8, !tbaa !217
+  %11 = call range(i64 0, 65) <2 x i64> @llvm.ctpop.v2i64(<2 x i64> %10)
+  %12 = call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %11)
+  %13 = trunc nuw nsw i64 %12 to i32
+  %14 = getelementptr inbounds nuw i8, ptr %3, i64 16
+  %15 = load <4 x i64>, ptr %14, align 8, !tbaa !217
+  %16 = call range(i64 0, 65) <4 x i64> @llvm.ctpop.v4i64(<4 x i64> %15)
+  %17 = getelementptr inbounds nuw i8, ptr %3, i64 48
+  %i.cj = call i64 @llvm.vector.reduce.add.v4i64(<4 x i64> %16)
+  %i.ck = trunc nuw nsw i64 %i.cj to i32
+  %18 = load <2 x i64>, ptr %17, align 8, !tbaa !217
+  %19 = call range(i64 0, 65) <2 x i64> @llvm.ctpop.v2i64(<2 x i64> %18)
+  %20 = trunc nuw nsw <2 x i64> %19 to <2 x i32>
+  %21 = insertelement <2 x i32> poison, i32 %i.ck, i64 0
+  %22 = insertelement <2 x i32> %21, i32 %13, i64 1
+  %23 = add nuw nsw <2 x i32> %22, %20
+  %op.rdx187 = call i32 @llvm.vector.reduce.add.v2i32(<2 x i32> %23) ; 4 uses
   br i1 %i.t, label %bb.ak, label %_ZNSt10unique_ptrIA_dSt14default_deleteIS0_EE5resetIPdvEEvT_.exit
 
 bb.ak:                                            ; preds = %bb.aj
-  %.not105 = icmp eq i32 %2, %i.ck
+  %.not105 = icmp eq i32 %op.rdx187, %2
   br i1 %.not105, label %_ZNSt10unique_ptrIA_dSt14default_deleteIS0_EE5resetIPdvEEvT_.exit, label %bb.al
 
 bb.al:                                            ; preds = %bb.ak
-  %i.cl = shl nuw nsw i64 %i.cj, 3
+  %24 = zext nneg i32 %op.rdx187 to i64
+  %i.cl = shl nuw nsw i64 %24, 3
   %i.cm = invoke noalias noundef nonnull ptr @_Znam(i64 noundef %i.cl) #26
           to label %_ZNSt10unique_ptrIA_dSt14default_deleteIS0_EE5resetIPdvEEvT_.exit unwind label %.thread152 ; 2 uses
 
@@ -674,7 +702,7 @@ _ZNKSt14default_deleteIA_dEclIdEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5v
 _ZNSt10unique_ptrIA_dSt14default_deleteIS0_EE5resetIPdvEEvT_.exit: ; preds = %bb.al, %bb.aj, %bb.ak, %_ZN7openvdb5v13_04util8NodeMaskILj3EE4loadERSi.exit
   %.sroa.0.1 = phi ptr [ null, %bb.ak ], [ null, %_ZN7openvdb5v13_04util8NodeMaskILj3EE4loadERSi.exit ], [ null, %bb.aj ], [ %i.cm, %bb.al ] ; 4 uses
   %.085 = phi ptr [ %1, %bb.ak ], [ %1, %_ZN7openvdb5v13_04util8NodeMaskILj3EE4loadERSi.exit ], [ null, %bb.aj ], [ %i.cm, %bb.al ] ; 3 uses
-  %.084 = phi i32 [ %2, %bb.ak ], [ %2, %_ZN7openvdb5v13_04util8NodeMaskILj3EE4loadERSi.exit ], [ %i.ck, %bb.aj ], [ %i.ck, %bb.al ] ; 4 uses
+  %.084 = phi i32 [ %2, %bb.ak ], [ %2, %_ZN7openvdb5v13_04util8NodeMaskILj3EE4loadERSi.exit ], [ %op.rdx187, %bb.aj ], [ %op.rdx187, %bb.al ] ; 4 uses
   %i.cp = select i1 %i.t, ptr %.085, ptr null     ; 4 uses
   br i1 %4, label %bb.an, label %bb.ao
 
@@ -1077,10 +1105,19 @@ declare double @llvm.vector.reduce.fadd.v2f64(double, <2 x double>) #9
 declare <2 x double> @llvm.fmuladd.v2f64(<2 x double>, <2 x double>, <2 x double>) #9
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <8 x i64> @llvm.ctpop.v8i64(<8 x i64>) #9
+declare <4 x i64> @llvm.ctpop.v4i64(<4 x i64>) #9
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.vector.reduce.add.v8i64(<8 x i64>) #9
+declare <2 x i64> @llvm.ctpop.v2i64(<2 x i64>) #9
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.vector.reduce.add.v4i64(<4 x i64>) #9
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.vector.reduce.add.v2i32(<2 x i32>) #9
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.vector.reduce.add.v2i64(<2 x i64>) #9
 
 attributes #0 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #1 = { nobuiltin allocsize(0) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }

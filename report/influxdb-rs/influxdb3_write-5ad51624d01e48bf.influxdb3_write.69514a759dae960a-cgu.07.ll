@@ -204,7 +204,7 @@ bb.a:
 
 _RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit.lr.ph: ; preds = %bb.a
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 8 ; 3 uses
-  %i.p = getelementptr inbounds nuw i8, ptr %i.e, i64 40 ; 2 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %i.e, i64 40
   %i.q = getelementptr inbounds nuw i8, ptr %i.e, i64 32 ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %i.e, i64 24 ; 2 uses
   %i.s = mul i64 %2, 1000000000
@@ -293,8 +293,9 @@ bb.e:                                             ; preds = %bb.d
 
 _RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit: ; preds = %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit.lr.ph, %bb.n
   %i.al = phi ptr [ %i.bl, %bb.n ], [ %i.l, %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit.lr.ph ] ; 3 uses
-  %.sroa.0.037 = phi i64 [ %7, %bb.n ], [ 0, %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit.lr.ph ] ; 2 uses
-  %.sroa.02.036 = phi i64 [ %6, %bb.n ], [ 0, %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit.lr.ph ] ; 2 uses
+  %.sroa.0.037 = phi i64 [ %7, %bb.n ], [ 0, %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit.lr.ph ]
+  %.sroa.02.036 = phi i64 [ %8, %bb.n ], [ 0, %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit.lr.ph ]
+  %4 = phi <2 x i64> [ %6, %bb.n ], [ zeroinitializer, %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit.lr.ph ]
   call void @llvm.experimental.noalias.scope.decl(metadata !4190)
   %i.am = getelementptr inbounds nuw i8, ptr %i.al, i64 56
   store ptr %i.am, ptr %.sroa.2.0..sroa_idx, align 8, !alias.scope !4190
@@ -307,8 +308,7 @@ bb.f:                                             ; preds = %_RNvXs4_NtNtCscdodA
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   store i64 %.sroa.0.0.copyload16, ptr %i.e, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.7.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.7.0..sroa_idx17, i64 48, i1 false)
-  %4 = load i64, ptr %i.p, align 8, !noundef !11
-  %5 = load i64, ptr %i.q, align 8, !noundef !11
+  %5 = load <2 x i64>, ptr %i.q, align 8
   call void @llvm.experimental.noalias.scope.decl(metadata !4191)
   %i.an = load i64, ptr %i.r, align 8, !alias.scope !4191, !noundef !11 ; 2 uses
   %i.ao = icmp eq i64 %i.an, -9223372036854775808
@@ -351,7 +351,7 @@ bb.l:                                             ; preds = %.loopexit.split.loo
   unreachable
 
 _RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit.thread: ; preds = %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit, %bb.n, %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit.us42, %bb.e, %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit.us, %bb.a
-  %.sroa.02.0.lcssa = phi i64 [ 0, %bb.a ], [ 0, %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit.us ], [ %.sroa.02.036.us44, %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit.us42 ], [ %i.ag, %bb.e ], [ %6, %bb.n ], [ %.sroa.02.036, %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit ]
+  %.sroa.02.0.lcssa = phi i64 [ 0, %bb.a ], [ 0, %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit.us ], [ %.sroa.02.036.us44, %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit.us42 ], [ %i.ag, %bb.e ], [ %8, %bb.n ], [ %.sroa.02.036, %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit ]
   %.sroa.0.0.lcssa = phi i64 [ 0, %bb.a ], [ 0, %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit.us ], [ %.sroa.0.037.us43, %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit.us42 ], [ %i.ah, %bb.e ], [ %7, %bb.n ], [ %.sroa.0.037, %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextB11_.exit ]
   invoke void @_RNvXse_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropB11_(ptr noalias noundef nonnull align 8 dereferenceable(32) %i.f)
           to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtCscdodAO9FK5_5alloc3vec9into_iter8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineEEB1u_.exit15 unwind label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtCscdodAO9FK5_5alloc3vec9into_iter8IntoIterNtNtNtCs92BnbMq7p8c_15influxdb3_write12write_buffer9validator13QualifiedLineEEB1u_.exit.thread26
@@ -404,8 +404,9 @@ bb.m:                                             ; preds = %_RINvNtCs4NRVxsYgnA
 
 bb.n:                                             ; preds = %bb.k
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !4192
-  %6 = add i64 %5, %.sroa.02.036                  ; 2 uses
-  %7 = add i64 %4, %.sroa.0.037                   ; 2 uses
+  %6 = add <2 x i64> %5, %4                       ; 3 uses
+  %7 = extractelement <2 x i64> %6, i64 1         ; 2 uses
+  %8 = extractelement <2 x i64> %6, i64 0         ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
   %i.bk = load ptr, ptr %.sroa.4.0..sroa_idx, align 8, !alias.scope !4194, !nonnull !11, !noundef !11
   %i.bl = load ptr, ptr %.sroa.2.0..sroa_idx, align 8, !alias.scope !4194, !nonnull !11, !noundef !11 ; 2 uses

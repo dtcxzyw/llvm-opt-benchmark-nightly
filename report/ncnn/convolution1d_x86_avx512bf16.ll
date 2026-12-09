@@ -205,7 +205,7 @@ bb.ar:                                            ; preds = %.lr.ph3528.us, %bb.
   br i1 %i.ecu, label %.lr.ph3557.us, label %._crit_edge3567, !llvm.loop !93
 
 ._crit_edge3567:                                  ; preds = %._crit_edge3558.us, %.lr.ph3566, %.preheader2863
-  %i.ecv = phi <2 x float> [ %i.eat, %.preheader2863 ], [ %i.eat, %.lr.ph3566 ], [ %.lcssa4665, %._crit_edge3558.us ] ; 12 uses
+  %i.ecv = phi <2 x float> [ %i.eat, %.preheader2863 ], [ %i.eat, %.lr.ph3566 ], [ %.lcssa4665, %._crit_edge3558.us ] ; 13 uses
   switch i32 %i.awi, label %_ZL13activation_ssfiRKN4ncnn3MatE.exit1513 [
     i32 1, label %_ZL13activation_ssfiRKN4ncnn3MatE.exit1514.thread2808
     i32 2, label %_ZL13activation_ssfiRKN4ncnn3MatE.exit1514.thread2811
@@ -255,11 +255,19 @@ _ZL13activation_ssfiRKN4ncnn3MatE.exit1514.thread2814: ; preds = %._crit_edge356
   br label %_ZL13activation_ssfiRKN4ncnn3MatE.exit1513
 
 _ZL13activation_ssfiRKN4ncnn3MatE.exit1514.thread2817: ; preds = %._crit_edge3567
-  %10 = call fast <2 x float> @llvm.exp.v2f32(<2 x float> %i.ecv)
-  %11 = fadd fast <2 x float> %10, splat (float 1.000000e+00)
-  %12 = call fast <2 x float> @llvm.log.v2f32(<2 x float> %11)
-  %13 = call fast <2 x float> @llvm.tanh.v2f32(<2 x float> %12)
-  %i.edt = fmul fast <2 x float> %13, %i.ecv
+  %10 = extractelement <2 x float> %i.ecv, i64 0
+  %11 = call fast float @llvm.exp.f32(float nofpclass(nan inf) %10)
+  %12 = extractelement <2 x float> %i.ecv, i64 1
+  %13 = call fast float @llvm.exp.f32(float nofpclass(nan inf) %12)
+  %14 = fadd fast float %11, 1.000000e+00
+  %15 = call fast float @llvm.log.f32(float %14)
+  %16 = call fast float @llvm.tanh.f32(float %15)
+  %17 = fadd fast float %13, 1.000000e+00
+  %18 = call fast float @llvm.log.f32(float %17)
+  %19 = call fast float @llvm.tanh.f32(float %18)
+  %20 = insertelement <2 x float> poison, float %16, i64 0
+  %21 = insertelement <2 x float> %20, float %19, i64 1
+  %i.edt = fmul fast <2 x float> %21, %i.ecv
   br label %_ZL13activation_ssfiRKN4ncnn3MatE.exit1513
 
 bb.as:                                            ; preds = %._crit_edge3567
@@ -660,12 +668,6 @@ declare <2 x float> @llvm.minnum.v2f32(<2 x float>, <2 x float>) #5
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x float> @llvm.exp.v2f32(<2 x float>) #5
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x float> @llvm.log.v2f32(<2 x float>) #5
-
-; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x float> @llvm.tanh.v2f32(<2 x float>) #7
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare float @llvm.vector.reduce.fadd.v8f32(float, <8 x float>) #5

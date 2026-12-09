@@ -205,7 +205,7 @@ bb.a:
   %11 = alloca %"class.std::unique_ptr.57", align 8 ; 6 uses
   %12 = alloca %"class.rocksdb::PerfStepTimer", align 8 ; 16 uses
   %13 = alloca %"class.rocksdb::Status", align 8  ; 8 uses
-  %14 = alloca %"class.rocksdb::Status", align 8  ; 10 uses
+  %14 = alloca %"class.rocksdb::Status", align 8  ; 11 uses
   %15 = alloca %"class.rocksdb::Status", align 8  ; 9 uses
   %16 = alloca %"class.rocksdb::Status", align 8  ; 9 uses
   %17 = alloca %"class.rocksdb::Status", align 8  ; 9 uses
@@ -608,9 +608,10 @@ bb.bi:                                            ; preds = %bb.bh, %bb.bg
 .preheader.i195:                                  ; preds = %bb.bi
   %i.ou = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
   %i.ov = getelementptr inbounds nuw i8, ptr %0, i64 2048 ; 2 uses
-  %i.ow = getelementptr inbounds nuw i8, ptr %14, i64 1
+  %27 = getelementptr inbounds nuw i8, ptr %14, i64 1
+  %i.ow = getelementptr inbounds nuw i8, ptr %14, i64 2
   %i.ox = getelementptr inbounds nuw i8, ptr %14, i64 4
-  %i.oy = getelementptr inbounds nuw i8, ptr %14, i64 5 ; 2 uses
+  %i.oy = getelementptr inbounds nuw i8, ptr %14, i64 5
   %i.oz = getelementptr inbounds nuw i8, ptr %14, i64 8 ; 3 uses
   br label %bb.br
 
@@ -641,9 +642,9 @@ bb.bm:                                            ; preds = %bb.bl
 bb.bn:                                            ; preds = %bb.bm
   %i.ph = load i8, ptr %13, align 8, !tbaa !1223, !noalias !2893 ; 2 uses
   %i.pi = getelementptr inbounds nuw i8, ptr %13, i64 1
-  %27 = load <4 x i8>, ptr %i.pi, align 1, !tbaa !167, !noalias !2893 ; 2 uses
-  %i.pj = getelementptr inbounds nuw i8, ptr %13, i64 5
-  %28 = load i8, ptr %i.pj, align 1, !tbaa !167, !noalias !2893 ; 2 uses
+  %28 = load i8, ptr %i.pi, align 1, !tbaa !1213, !noalias !2893 ; 2 uses
+  %i.pj = getelementptr inbounds nuw i8, ptr %13, i64 2
+  %29 = load <4 x i8>, ptr %i.pj, align 2, !tbaa !167, !noalias !2893 ; 2 uses
   %i.pk = getelementptr inbounds nuw i8, ptr %13, i64 8
   %i.pl = load ptr, ptr %i.pk, align 8, !tbaa !748, !noalias !2893 ; 3 uses
   %i.pm = icmp eq i8 %i.ph, 0
@@ -657,9 +658,9 @@ bb.bn:                                            ; preds = %bb.bm
   br label %_ZN7rocksdb6StatusD2Ev.exit145.i
 
 .thread.i:                                        ; preds = %bb.bn, %bb.bl
+  %.sroa.10.0 = phi i8 [ %28, %bb.bn ], [ 0, %bb.bl ] ; 2 uses
   %.sroa.55582.0 = phi ptr [ %i.pl, %bb.bn ], [ null, %bb.bl ] ; 5 uses
-  %.sroa.46.0 = phi i8 [ %28, %bb.bn ], [ 0, %bb.bl ] ; 2 uses
-  %i.po = phi <4 x i8> [ %27, %bb.bn ], [ zeroinitializer, %bb.bl ] ; 2 uses
+  %i.po = phi <4 x i8> [ %29, %bb.bn ], [ zeroinitializer, %bb.bl ] ; 2 uses
   %i.pp = load ptr, ptr %1, align 8, !tbaa !1610, !noalias !2893 ; 2 uses
   %.not93.i = icmp eq ptr %i.pp, null
   br i1 %.not93.i, label %bb.bp, label %bb.bo
@@ -682,8 +683,8 @@ bb.bq:                                            ; preds = %bb.cg
   br i1 %exitcond.not.i, label %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i, label %bb.br, !llvm.loop !2850
 
 bb.br:                                            ; preds = %bb.bq, %.preheader.i195
+  %.sroa.10.1 = phi i8 [ 0, %.preheader.i195 ], [ %.sroa.10.3, %bb.bq ] ; 2 uses
   %.sroa.55582.1 = phi ptr [ null, %.preheader.i195 ], [ %.sroa.55582.3, %bb.bq ] ; 2 uses
-  %.sroa.46.1 = phi i8 [ 0, %.preheader.i195 ], [ %.sroa.46.3, %bb.bq ] ; 2 uses
   %i.px = phi ptr [ null, %.preheader.i195 ], [ %i.sr, %bb.bq ] ; 3 uses
   %.06071.i = phi i32 [ 0, %.preheader.i195 ], [ %i.pw, %bb.bq ] ; 3 uses
   %i.py = phi <4 x i8> [ zeroinitializer, %.preheader.i195 ], [ %i.ss, %bb.bq ] ; 2 uses
@@ -799,8 +800,8 @@ bb.by:                                            ; preds = %bb.bx, %bb.bw
   br i1 %.not40.not64.i, label %.thread38.i, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.by, %.thread31.i
+  %.sroa.10.2 = phi i8 [ %.sroa.10.3, %.thread31.i ], [ %.sroa.10.1, %bb.by ]
   %.sroa.55582.2 = phi ptr [ %.sroa.55582.3, %.thread31.i ], [ %.sroa.55582.1, %bb.by ]
-  %.sroa.46.2 = phi i8 [ %.sroa.46.3, %.thread31.i ], [ %.sroa.46.1, %bb.by ]
   %i.rx = phi ptr [ %i.sr, %.thread31.i ], [ %i.px, %bb.by ] ; 6 uses
   %i.ry = phi ptr [ %i.th, %.thread31.i ], [ %i.rr, %bb.by ]
   %.sroa.5.065.i = phi i64 [ %i.te, %.thread31.i ], [ 0, %bb.by ] ; 4 uses
@@ -840,11 +841,11 @@ bb.cb:                                            ; preds = %_ZN7rocksdb6DBImpl2
 
 bb.cc:                                            ; preds = %bb.cb
   %.pre87.i = load ptr, ptr %i.oz, align 8, !tbaa !748, !noalias !2893 ; 4 uses
-  %i.sn = load i8, ptr %14, align 8, !tbaa !1223, !noalias !2893 ; 2 uses
-  %i.so = load <4 x i8>, ptr %i.ow, align 1, !tbaa !167, !noalias !2893 ; 2 uses
+  %30 = load i8, ptr %14, align 8, !tbaa !1223, !noalias !2893 ; 2 uses
+  %i.sn = load i8, ptr %27, align 1, !tbaa !1213, !noalias !2893 ; 2 uses
+  %i.so = load <4 x i8>, ptr %i.ow, align 2, !tbaa !167, !noalias !2893 ; 2 uses
   store <4 x i8> zeroinitializer, ptr %14, align 8, !tbaa !167, !noalias !2893
   store i8 0, ptr %i.ox, align 4, !tbaa !849, !noalias !2893
-  %29 = load i8, ptr %i.oy, align 1, !tbaa !167, !noalias !2893 ; 2 uses
   store i8 0, ptr %i.oy, align 1, !tbaa !850, !noalias !2893
   store ptr null, ptr %i.oz, align 8, !tbaa !748, !noalias !2893
   %.not.i.i.i.i.i116.i = icmp eq ptr %i.rx, null
@@ -862,7 +863,7 @@ _ZNKSt14default_deleteIA_KcEclIS0_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS1_E
 
 _ZN7rocksdb6StatusaSEOS0_.exit118.thread.i:       ; preds = %_ZNKSt14default_deleteIA_KcEclIS0_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS1_EE5valueEvE4typeEPS5_.exit.i.i120.i, %_ZNKSt14default_deleteIA_KcEclIS0_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS1_EE5valueEvE4typeEPS5_.exit.i.i.i.i.i117.i, %bb.cc
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #43, !noalias !2893
-  %i.sp = icmp eq i8 %i.sn, 0
+  %i.sp = icmp eq i8 %30, 0
   br i1 %i.sp, label %bb.ce, label %.thread38.i
 
 bb.cd:                                            ; preds = %bb.cb
@@ -872,8 +873,8 @@ bb.cd:                                            ; preds = %bb.cb
   br label %.loopexit.split-lp.i
 
 bb.ce:                                            ; preds = %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i, %_ZN7rocksdb6DBImpl21GetAndRefSuperVersionEPNS_16ColumnFamilyDataE.exit114.i
+  %.sroa.10.3 = phi i8 [ %i.sn, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ %.sroa.10.2, %_ZN7rocksdb6DBImpl21GetAndRefSuperVersionEPNS_16ColumnFamilyDataE.exit114.i ] ; 4 uses
   %.sroa.55582.3 = phi ptr [ %.pre87.i, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ %.sroa.55582.2, %_ZN7rocksdb6DBImpl21GetAndRefSuperVersionEPNS_16ColumnFamilyDataE.exit114.i ] ; 4 uses
-  %.sroa.46.3 = phi i8 [ %29, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ %.sroa.46.2, %_ZN7rocksdb6DBImpl21GetAndRefSuperVersionEPNS_16ColumnFamilyDataE.exit114.i ] ; 4 uses
   %i.sr = phi ptr [ %.pre87.i, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ %i.rx, %_ZN7rocksdb6DBImpl21GetAndRefSuperVersionEPNS_16ColumnFamilyDataE.exit114.i ] ; 5 uses
   %i.ss = phi <4 x i8> [ %i.so, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ %i.rz, %_ZN7rocksdb6DBImpl21GetAndRefSuperVersionEPNS_16ColumnFamilyDataE.exit114.i ] ; 4 uses
   %i.st = load ptr, ptr %1, align 8, !tbaa !1610, !noalias !2893
@@ -931,9 +932,9 @@ bb.cg:                                            ; preds = %bb.cf
   br i1 %.not40.not.i, label %.thread38.i, label %.lr.ph.i, !llvm.loop !2856
 
 .thread38.i:                                      ; preds = %bb.by, %.thread31.i, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i
+  %.sroa.10.4 = phi i8 [ %i.sn, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ %.sroa.10.3, %.thread31.i ], [ %.sroa.10.1, %bb.by ] ; 2 uses
   %.sroa.55582.4 = phi ptr [ %.pre87.i, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ %.sroa.55582.3, %.thread31.i ], [ %.sroa.55582.1, %bb.by ] ; 2 uses
-  %.sroa.0.4 = phi i8 [ %i.sn, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ 0, %.thread31.i ], [ 0, %bb.by ] ; 2 uses
-  %.sroa.46.4 = phi i8 [ %29, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ %.sroa.46.3, %.thread31.i ], [ %.sroa.46.1, %bb.by ] ; 2 uses
+  %.sroa.46.4 = phi i8 [ %30, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ 0, %.thread31.i ], [ 0, %bb.by ] ; 2 uses
   %i.tn = phi ptr [ %.pre87.i, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ %i.sr, %.thread31.i ], [ %i.px, %bb.by ] ; 3 uses
   %i.to = phi <4 x i8> [ %i.so, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ %i.ss, %.thread31.i ], [ %i.py, %bb.by ] ; 2 uses
   br i1 %i.rg, label %bb.ch, label %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i
@@ -943,26 +944,26 @@ bb.ch:                                            ; preds = %.thread38.i
           to label %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i, !noalias !2893
 
 _ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i:   ; preds = %bb.bq, %bb.ch, %.thread38.i
+  %.sroa.10.5 = phi i8 [ %.sroa.10.4, %bb.ch ], [ %.sroa.10.4, %.thread38.i ], [ %.sroa.10.3, %bb.bq ]
   %.sroa.55582.5 = phi ptr [ %.sroa.55582.4, %bb.ch ], [ %.sroa.55582.4, %.thread38.i ], [ %.sroa.55582.3, %bb.bq ]
-  %.sroa.0.5 = phi i8 [ %.sroa.0.4, %bb.ch ], [ %.sroa.0.4, %.thread38.i ], [ 0, %bb.bq ] ; 2 uses
-  %.sroa.46.5 = phi i8 [ %.sroa.46.4, %bb.ch ], [ %.sroa.46.4, %.thread38.i ], [ %.sroa.46.3, %bb.bq ]
+  %.sroa.46.5 = phi i8 [ %.sroa.46.4, %bb.ch ], [ %.sroa.46.4, %.thread38.i ], [ 0, %bb.bq ] ; 2 uses
   %i.tp = phi ptr [ %i.tn, %bb.ch ], [ %i.tn, %.thread38.i ], [ %i.sr, %bb.bq ]
   %i.tq = phi i1 [ false, %bb.ch ], [ true, %.thread38.i ], [ true, %bb.bq ]
   %i.tr = phi <4 x i8> [ %i.to, %bb.ch ], [ %i.to, %.thread38.i ], [ %i.ss, %bb.bq ]
   %.pre89.i = load i64, ptr %i.od, align 8, !tbaa !1608, !noalias !2893
-  %i.ts = icmp eq i8 %.sroa.0.5, 0
+  %i.ts = icmp eq i8 %.sroa.46.5, 0
   br label %bb.ci
 
 bb.ci:                                            ; preds = %bb.bp, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i, %bb.bo, %bb.bn
+  %.sroa.10.6 = phi i8 [ %.sroa.10.0, %bb.bp ], [ %.sroa.10.0, %bb.bo ], [ %28, %bb.bn ], [ %.sroa.10.5, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ]
   %.sroa.55582.6 = phi ptr [ %.sroa.55582.0, %bb.bp ], [ %.sroa.55582.0, %bb.bo ], [ %i.pl, %bb.bn ], [ %.sroa.55582.5, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ] ; 6 uses
-  %.sroa.0.6 = phi i8 [ 0, %bb.bp ], [ 0, %bb.bo ], [ %i.ph, %bb.bn ], [ %.sroa.0.5, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ] ; 2 uses
-  %.sroa.46.6 = phi i8 [ %.sroa.46.0, %bb.bp ], [ %.sroa.46.0, %bb.bo ], [ %28, %bb.bn ], [ %.sroa.46.5, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ]
+  %.sroa.46.6 = phi i8 [ 0, %bb.bp ], [ 0, %bb.bo ], [ %i.ph, %bb.bn ], [ %.sroa.46.5, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ] ; 2 uses
   %.0362 = phi i64 [ %i.pv, %bb.bp ], [ %i.pr, %bb.bo ], [ 72057594037927935, %bb.bn ], [ %storemerge.i, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ] ; 2 uses
   %i.tt = phi ptr [ %.sroa.55582.0, %bb.bp ], [ %.sroa.55582.0, %bb.bo ], [ %i.pl, %bb.bn ], [ %i.tp, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ] ; 3 uses
   %i.tu = phi i1 [ true, %bb.bp ], [ true, %bb.bo ], [ false, %bb.bn ], [ %i.ts, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ]
   %i.tv = phi i64 [ %i.of, %bb.bp ], [ %i.of, %bb.bo ], [ %i.of, %bb.bn ], [ %.pre89.i, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ] ; 2 uses
   %.263.i = phi i1 [ true, %bb.bp ], [ true, %bb.bo ], [ true, %bb.bn ], [ %i.tq, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ] ; 2 uses
-  %i.tw = phi <4 x i8> [ %i.po, %bb.bp ], [ %i.po, %bb.bo ], [ %27, %bb.bn ], [ %i.tr, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ]
+  %i.tw = phi <4 x i8> [ %i.po, %bb.bp ], [ %i.po, %bb.bo ], [ %29, %bb.bn ], [ %i.tr, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ]
   %.not.i123.i = icmp eq i64 %i.tv, 0
   br i1 %.not.i123.i, label %bb.cm, label %bb.cj
 
@@ -1084,7 +1085,7 @@ _ZN7rocksdb6StatusD2Ev.exit145.i:                 ; preds = %_ZNKSt14default_del
 
 .loopexit387:                                     ; preds = %_ZN7rocksdb6DBImpl28ReturnAndCleanupSuperVersionEPNS_16ColumnFamilyDataEPNS_12SuperVersionE.exit.i135.i, %bb.cm, %bb.cn
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #43, !noalias !2893
-  %i.vq = icmp eq i8 %.sroa.0.6, 0
+  %i.vq = icmp eq i8 %.sroa.46.6, 0
   br i1 %i.vq, label %bb.cu, label %.preheader385
 
 .preheader385:                                    ; preds = %.loopexit387
@@ -1110,11 +1111,11 @@ bb.cq:                                            ; preds = %.preheader385, %_ZN
   br i1 %.not377, label %bb.cr, label %_ZN7rocksdb6StatusaSERKS0_.exit
 
 bb.cr:                                            ; preds = %bb.cq
-  store i8 %.sroa.0.6, ptr %i.vs, align 8, !tbaa !833
+  store i8 %.sroa.46.6, ptr %i.vs, align 8, !tbaa !833
   %i.vu = getelementptr inbounds nuw i8, ptr %i.vs, i64 1
-  store <4 x i8> %i.tw, ptr %i.vu, align 1, !tbaa !167
-  %i.vv = getelementptr inbounds nuw i8, ptr %i.vs, i64 5
-  store i8 %.sroa.46.6, ptr %i.vv, align 1, !tbaa !850
+  store i8 %.sroa.10.6, ptr %i.vu, align 1, !tbaa !851
+  %i.vv = getelementptr inbounds nuw i8, ptr %i.vs, i64 2
+  store <4 x i8> %i.tw, ptr %i.vv, align 2, !tbaa !167
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #43
   br i1 %.not.i.i201, label %bb.ct, label %bb.cs
 
@@ -1517,7 +1518,7 @@ bb.a:
   %6 = alloca %"class.rocksdb::Slice", align 8    ; 5 uses
   %7 = alloca %"class.rocksdb::PerfStepTimer", align 8 ; 16 uses
   %8 = alloca %"class.rocksdb::Status", align 8   ; 8 uses
-  %9 = alloca %"class.rocksdb::Status", align 8   ; 10 uses
+  %9 = alloca %"class.rocksdb::Status", align 8   ; 11 uses
   %10 = alloca %"class.rocksdb::Slice", align 8   ; 5 uses
   %11 = alloca %"class.rocksdb::Slice", align 8   ; 5 uses
   %12 = alloca %"struct.rocksdb::ReadOptions", align 8 ; 20 uses
@@ -1920,9 +1921,10 @@ bb.am:                                            ; preds = %bb.al, %bb.ak
 
 .preheader.i:                                     ; preds = %bb.am
   %i.fg = getelementptr inbounds nuw i8, ptr %1, i64 2048 ; 2 uses
-  %i.fh = getelementptr inbounds nuw i8, ptr %9, i64 1
+  %19 = getelementptr inbounds nuw i8, ptr %9, i64 1
+  %i.fh = getelementptr inbounds nuw i8, ptr %9, i64 2
   %i.fi = getelementptr inbounds nuw i8, ptr %9, i64 4
-  %i.fj = getelementptr inbounds nuw i8, ptr %9, i64 5 ; 2 uses
+  %i.fj = getelementptr inbounds nuw i8, ptr %9, i64 5
   %i.fk = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 3 uses
   br label %bb.av
 
@@ -1994,8 +1996,8 @@ bb.au:                                            ; preds = %bb.bl
   br i1 %exitcond.not.i, label %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i, label %bb.av, !llvm.loop !3162
 
 bb.av:                                            ; preds = %bb.au, %.preheader.i
+  %.sroa.9.0 = phi i8 [ 0, %.preheader.i ], [ %.sroa.9.2, %bb.au ] ; 2 uses
   %.sroa.29204.0 = phi ptr [ null, %.preheader.i ], [ %.sroa.29204.2, %bb.au ] ; 2 uses
-  %.sroa.25.0 = phi i8 [ 0, %.preheader.i ], [ %.sroa.25.2, %bb.au ] ; 2 uses
   %i.gk = phi ptr [ null, %.preheader.i ], [ %i.je, %bb.au ] ; 3 uses
   %.06071.i = phi i32 [ 0, %.preheader.i ], [ %i.gj, %bb.au ] ; 3 uses
   %i.gl = phi <4 x i8> [ zeroinitializer, %.preheader.i ], [ %i.jf, %bb.au ] ; 2 uses
@@ -2110,8 +2112,8 @@ bb.bc:                                            ; preds = %bb.bb, %bb.ba
   br i1 %.not40.not64.i, label %.thread38.i, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.bc, %.thread31.i
+  %.sroa.9.1 = phi i8 [ %.sroa.9.2, %.thread31.i ], [ %.sroa.9.0, %bb.bc ]
   %.sroa.29204.1 = phi ptr [ %.sroa.29204.2, %.thread31.i ], [ %.sroa.29204.0, %bb.bc ]
-  %.sroa.25.1 = phi i8 [ %.sroa.25.2, %.thread31.i ], [ %.sroa.25.0, %bb.bc ]
   %i.ik = phi ptr [ %i.je, %.thread31.i ], [ %i.gk, %bb.bc ] ; 6 uses
   %i.il = phi ptr [ %i.ju, %.thread31.i ], [ %i.ie, %bb.bc ]
   %.sroa.5.065.i = phi i64 [ %i.jr, %.thread31.i ], [ 0, %bb.bc ] ; 4 uses
@@ -2151,11 +2153,11 @@ bb.bg:                                            ; preds = %bb.bf
 
 bb.bh:                                            ; preds = %bb.bg
   %.pre90.i = load ptr, ptr %i.fk, align 8, !tbaa !748, !noalias !3186 ; 4 uses
-  %i.ja = load i8, ptr %9, align 8, !tbaa !1223, !noalias !3186 ; 2 uses
-  %i.jb = load <4 x i8>, ptr %i.fh, align 1, !tbaa !167, !noalias !3186 ; 2 uses
+  %20 = load i8, ptr %9, align 8, !tbaa !1223, !noalias !3186 ; 2 uses
+  %i.ja = load i8, ptr %19, align 1, !tbaa !1213, !noalias !3186 ; 2 uses
+  %i.jb = load <4 x i8>, ptr %i.fh, align 2, !tbaa !167, !noalias !3186 ; 2 uses
   store <4 x i8> zeroinitializer, ptr %9, align 8, !tbaa !167, !noalias !3186
   store i8 0, ptr %i.fi, align 4, !tbaa !849, !noalias !3186
-  %19 = load i8, ptr %i.fj, align 1, !tbaa !167, !noalias !3186 ; 2 uses
   store i8 0, ptr %i.fj, align 1, !tbaa !850, !noalias !3186
   store ptr null, ptr %i.fk, align 8, !tbaa !748, !noalias !3186
   %.not.i.i.i.i.i116.i = icmp eq ptr %i.ik, null
@@ -2173,7 +2175,7 @@ _ZNKSt14default_deleteIA_KcEclIS0_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS1_E
 
 _ZN7rocksdb6StatusaSEOS0_.exit118.thread.i:       ; preds = %_ZNKSt14default_deleteIA_KcEclIS0_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS1_EE5valueEvE4typeEPS5_.exit.i.i120.i, %_ZNKSt14default_deleteIA_KcEclIS0_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS1_EE5valueEvE4typeEPS5_.exit.i.i.i.i.i117.i, %bb.bh
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #43, !noalias !3186
-  %i.jc = icmp eq i8 %i.ja, 0
+  %i.jc = icmp eq i8 %20, 0
   br i1 %i.jc, label %bb.bj, label %.thread38.i
 
 bb.bi:                                            ; preds = %bb.bg
@@ -2183,8 +2185,8 @@ bb.bi:                                            ; preds = %bb.bg
   br label %.loopexit.split-lp.i
 
 bb.bj:                                            ; preds = %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i, %bb.bf
+  %.sroa.9.2 = phi i8 [ %i.ja, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ %.sroa.9.1, %bb.bf ] ; 4 uses
   %.sroa.29204.2 = phi ptr [ %.pre90.i, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ %.sroa.29204.1, %bb.bf ] ; 4 uses
-  %.sroa.25.2 = phi i8 [ %19, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ %.sroa.25.1, %bb.bf ] ; 4 uses
   %i.je = phi ptr [ %.pre90.i, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ %i.ik, %bb.bf ] ; 5 uses
   %i.jf = phi <4 x i8> [ %i.jb, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ %i.im, %bb.bf ] ; 4 uses
   %i.jg = load ptr, ptr %12, align 8, !tbaa !1610, !noalias !3186
@@ -2242,9 +2244,9 @@ bb.bl:                                            ; preds = %bb.bk
   br i1 %.not40.not.i, label %.thread38.i, label %.lr.ph.i, !llvm.loop !3168
 
 .thread38.i:                                      ; preds = %bb.bc, %.thread31.i, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i
-  %.sroa.0202.3 = phi i8 [ 0, %.thread31.i ], [ %i.ja, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ 0, %bb.bc ] ; 2 uses
+  %.sroa.0202.3 = phi i8 [ 0, %.thread31.i ], [ %20, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ 0, %bb.bc ] ; 2 uses
+  %.sroa.9.3 = phi i8 [ %.sroa.9.2, %.thread31.i ], [ %i.ja, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ %.sroa.9.0, %bb.bc ] ; 2 uses
   %.sroa.29204.3 = phi ptr [ %.sroa.29204.2, %.thread31.i ], [ %.pre90.i, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ %.sroa.29204.0, %bb.bc ] ; 2 uses
-  %.sroa.25.3 = phi i8 [ %.sroa.25.2, %.thread31.i ], [ %19, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ %.sroa.25.0, %bb.bc ] ; 2 uses
   %i.ka = phi ptr [ %i.je, %.thread31.i ], [ %.pre90.i, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ %i.gk, %bb.bc ] ; 3 uses
   %i.kb = phi <4 x i8> [ %i.jf, %.thread31.i ], [ %i.jb, %_ZN7rocksdb6StatusaSEOS0_.exit118.thread.i ], [ %i.gl, %bb.bc ] ; 2 uses
   br i1 %i.ht, label %bb.bm, label %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i
@@ -2255,23 +2257,26 @@ bb.bm:                                            ; preds = %.thread38.i
 
 _ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i:   ; preds = %bb.au, %bb.bm, %.thread38.i
   %.sroa.0202.4 = phi i8 [ %.sroa.0202.3, %bb.bm ], [ %.sroa.0202.3, %.thread38.i ], [ 0, %bb.au ] ; 2 uses
+  %.sroa.9.4 = phi i8 [ %.sroa.9.3, %bb.bm ], [ %.sroa.9.3, %.thread38.i ], [ %.sroa.9.2, %bb.au ]
   %.sroa.29204.4 = phi ptr [ %.sroa.29204.3, %bb.bm ], [ %.sroa.29204.3, %.thread38.i ], [ %.sroa.29204.2, %bb.au ]
-  %.sroa.25.4 = phi i8 [ %.sroa.25.3, %bb.bm ], [ %.sroa.25.3, %.thread38.i ], [ %.sroa.25.2, %bb.au ]
   %i.kc = phi ptr [ %i.ka, %bb.bm ], [ %i.ka, %.thread38.i ], [ %i.je, %bb.au ]
-  %i.kd = phi <4 x i8> [ %i.kb, %bb.bm ], [ %i.kb, %.thread38.i ], [ %i.jf, %bb.au ]
+  %i.kd = phi <4 x i8> [ %i.kb, %bb.bm ], [ %i.kb, %.thread38.i ], [ %i.jf, %bb.au ] ; 2 uses
   %.pre92.i = load i64, ptr %i.en, align 8, !tbaa !1608, !noalias !3186
   %i.ke = icmp eq i8 %.sroa.0202.4, 0
+  %21 = extractelement <4 x i8> %i.kd, i64 3
+  %22 = shufflevector <4 x i8> %i.kd, <4 x i8> poison, <4 x i32> <i32 poison, i32 0, i32 1, i32 2>
+  %23 = insertelement <4 x i8> %22, i8 %.sroa.9.4, i64 0
   br label %bb.bn
 
 bb.bn:                                            ; preds = %bb.at, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i, %bb.as, %bb.ar
   %.0 = phi i64 [ %storemerge.i, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ], [ %i.ge, %bb.as ], [ 72057594037927935, %bb.ar ], [ %i.gi, %bb.at ] ; 2 uses
   %.sroa.0202.5 = phi i8 [ %.sroa.0202.4, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ], [ 0, %bb.as ], [ %i.fs, %bb.ar ], [ 0, %bb.at ] ; 2 uses
   %.sroa.29204.5 = phi ptr [ %.sroa.29204.4, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ], [ %.sroa.29204.6, %bb.as ], [ %i.fy, %bb.ar ], [ %.sroa.29204.6, %bb.at ] ; 3 uses
-  %.sroa.25.5 = phi i8 [ %.sroa.25.4, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ], [ %.sroa.25.6, %bb.as ], [ %i.fw, %bb.ar ], [ %.sroa.25.6, %bb.at ]
+  %.sroa.25.5 = phi i8 [ %21, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ], [ %.sroa.25.6, %bb.as ], [ %i.fw, %bb.ar ], [ %.sroa.25.6, %bb.at ]
   %i.kf = phi ptr [ %i.kc, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ], [ %.sroa.29204.6, %bb.as ], [ %i.fy, %bb.ar ], [ %.sroa.29204.6, %bb.at ] ; 3 uses
   %i.kg = phi i1 [ %i.ke, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ], [ true, %bb.as ], [ false, %bb.ar ], [ true, %bb.at ]
   %i.kh = phi i64 [ %.pre92.i, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ], [ %i.ep, %bb.as ], [ %i.ep, %bb.ar ], [ %i.ep, %bb.at ] ; 2 uses
-  %i.ki = phi <4 x i8> [ %i.kd, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ], [ %i.gb, %bb.as ], [ %i.fu, %bb.ar ], [ %i.gb, %bb.at ]
+  %i.ki = phi <4 x i8> [ %23, %_ZN7rocksdb17InstrumentedMutex6UnlockEv.exit.i ], [ %i.gb, %bb.as ], [ %i.fu, %bb.ar ], [ %i.gb, %bb.at ]
   %.not.i123.i = icmp eq i64 %i.kh, 0
   br i1 %.not.i123.i, label %bb.br, label %bb.bo
 

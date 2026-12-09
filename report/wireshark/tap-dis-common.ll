@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.c
   store i16 %i.af, ptr %i.ag, align 8
   %i.ah = getelementptr i8, ptr %3, i64 2
   %i.ai = getelementptr inbounds nuw i8, ptr %5, i64 58
-  %i.aj = load <4 x i16>, ptr %i.ah, align 2      ; 3 uses
+  %i.aj = load <4 x i16>, ptr %i.ah, align 2      ; 6 uses
   store <4 x i16> %i.aj, ptr %i.ai, align 2
   %i.ak = getelementptr i8, ptr %0, i64 8         ; 3 uses
   %i.al = load ptr, ptr %i.ak, align 8            ; 2 uses
@@ -215,10 +215,20 @@ bb.e:                                             ; preds = %bb.d
   %i.am = and i32 %i.q, 65535
   %i.an = shl i32 %i.ae, 16
   %i.ao = or disjoint i32 %i.an, %i.am
-  %6 = zext <4 x i16> %i.aj to <4 x i32>
-  %7 = shl nuw <4 x i32> %6, <i32 0, i32 16, i32 0, i32 16>
-  %8 = tail call i32 @llvm.vector.reduce.xor.v4i32(<4 x i32> %7)
-  %op.rdx = xor i32 %8, %i.ao                     ; 3 uses
+  %6 = extractelement <4 x i16> %i.aj, i64 0
+  %7 = zext i16 %6 to i32
+  %8 = xor i32 %i.ao, %7
+  %9 = extractelement <4 x i16> %i.aj, i64 1
+  %10 = zext i16 %9 to i32
+  %11 = shl nuw i32 %10, 16
+  %12 = xor i32 %8, %11
+  %13 = extractelement <4 x i16> %i.aj, i64 2
+  %14 = zext i16 %13 to i32
+  %15 = xor i32 %12, %14
+  %16 = extractelement <4 x i16> %i.aj, i64 3
+  %17 = zext i16 %16 to i32
+  %18 = shl nuw i32 %17, 16
+  %op.rdx = xor i32 %15, %18                      ; 3 uses
   %i.ap = icmp sgt i32 %i.j, 0
   br i1 %i.ap, label %.lr.ph.preheader.i.i.i, label %add_address_to_hash.exit.i.i
 
@@ -620,9 +630,6 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
 declare void @llvm.assume(i1 noundef) #13
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.vector.reduce.xor.v4i32(<4 x i32>) #10
 
 attributes #0 = { null_pointer_is_valid sspstrong uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "probe-stack"="inline-asm" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { null_pointer_is_valid "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }

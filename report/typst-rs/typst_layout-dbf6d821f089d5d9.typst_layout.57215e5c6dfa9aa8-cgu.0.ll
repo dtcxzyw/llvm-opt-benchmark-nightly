@@ -205,7 +205,7 @@ bb.a:
   %i.bs = alloca [64 x i8], align 8               ; 13 uses
   %i.bt = alloca [24 x i8], align 8               ; 24 uses
   %i.bu = alloca [24 x i8], align 8               ; 7 uses
-  %i.bv = alloca [64 x i8], align 8               ; 14 uses
+  %i.bv = alloca [64 x i8], align 8               ; 15 uses
   %i.bw = alloca [32 x i8], align 8               ; 11 uses
   %.sroa.0356 = alloca [56 x i8], align 8         ; 5 uses
   %.sroa.6361 = alloca [6 x i8], align 2          ; 5 uses
@@ -608,12 +608,12 @@ bb.az:                                            ; preds = %bb.ay, %_RNCNvXs8_N
   %i.nt = insertelement <2 x i1> %i.ns, i1 %i.nk, i64 1
   %i.nu = insertelement <2 x double> poison, double %.sroa.5.0.i260, i64 0
   %i.nv = insertelement <2 x double> %i.nu, double %.sroa.537.0.i, i64 1
-  %i.nw = select <2 x i1> %i.nt, <2 x double> %i.nv, <2 x double> zeroinitializer ; 5 uses
+  %i.nw = select <2 x i1> %i.nt, <2 x double> %i.nv, <2 x double> zeroinitializer ; 4 uses
   %i.nx = insertelement <2 x i1> poison, i1 %i.nn, i64 0
   %i.ny = insertelement <2 x i1> %i.nx, i1 %i.nq, i64 1
   %i.nz = insertelement <2 x double> poison, double %.sroa.548.0.i, i64 0
   %i.oa = insertelement <2 x double> %i.nz, double %.sroa.559.0.i, i64 1
-  %i.ob = select <2 x i1> %i.ny, <2 x double> %i.oa, <2 x double> zeroinitializer ; 5 uses
+  %i.ob = select <2 x i1> %i.ny, <2 x double> %i.oa, <2 x double> zeroinitializer ; 4 uses
   store double %.sroa.0.0.i.i.i258, ptr %i.bv, align 8, !alias.scope !1430, !noalias !1393
   %i.oc = getelementptr inbounds nuw i8, ptr %i.bv, i64 8
   %i.od = extractelement <2 x double> %i.nw, i64 0
@@ -621,7 +621,7 @@ bb.az:                                            ; preds = %bb.ay, %_RNCNvXs8_N
   %i.oe = getelementptr inbounds nuw i8, ptr %i.bv, i64 16
   store double %.sroa.0.0.i.i9.i, ptr %i.oe, align 8, !alias.scope !1430, !noalias !1393
   %i.of = getelementptr inbounds nuw i8, ptr %i.bv, i64 24
-  %i.og = extractelement <2 x double> %i.nw, i64 1
+  %i.og = extractelement <2 x double> %i.nw, i64 1 ; 2 uses
   store double %i.og, ptr %i.of, align 8, !alias.scope !1430, !noalias !1393
   %i.oh = getelementptr inbounds nuw i8, ptr %i.bv, i64 32
   store double %.sroa.0.0.i.i16.i, ptr %i.oh, align 8, !alias.scope !1430, !noalias !1393
@@ -629,8 +629,10 @@ bb.az:                                            ; preds = %bb.ay, %_RNCNvXs8_N
   %i.oj = extractelement <2 x double> %i.ob, i64 0
   store double %i.oj, ptr %i.oi, align 8, !alias.scope !1430, !noalias !1393
   %i.ok = getelementptr inbounds nuw i8, ptr %i.bv, i64 48
-  %4 = insertelement <2 x double> %i.ob, double %.sroa.0.0.i.i23.i, i64 0
-  store <2 x double> %4, ptr %i.ok, align 8, !alias.scope !1430, !noalias !1393
+  store double %.sroa.0.0.i.i23.i, ptr %i.ok, align 8, !alias.scope !1430, !noalias !1393
+  %4 = getelementptr inbounds nuw i8, ptr %i.bv, i64 56
+  %5 = extractelement <2 x double> %i.ob, i64 1   ; 2 uses
+  store double %5, ptr %4, align 8, !alias.scope !1430, !noalias !1393
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bt), !noalias !1393
   %i.ol = getelementptr inbounds nuw i8, ptr %i.bt, i64 16 ; 13 uses
   store i64 0, ptr %i.ol, align 8, !noalias !1393
@@ -1014,10 +1016,9 @@ bb.bu:                                            ; preds = %.noexc255
   %i.sv = fadd double %.sroa.0.0.i.i9.i, %.sroa.0.0.i.i23.i ; 2 uses
   %.inv.i2.i.i.i = fcmp ord double %i.sv, 0.000000e+00
   %spec.store.select.i3.i.i.i = select i1 %.inv.i2.i.i.i, double %i.sv, double 0.000000e+00 ; 5 uses
-  %foldExtExtBinop = fadd <2 x double> %i.nw, %i.ob
-  %5 = extractelement <2 x double> %foldExtExtBinop, i64 1 ; 2 uses
-  %.inv.i.i4.i.i.i = fcmp ord double %5, 0.000000e+00
-  %spec.store.select.i.i5.i.i.i = select i1 %.inv.i.i4.i.i.i, double %5, double 0.000000e+00 ; 5 uses
+  %6 = fadd double %i.og, %5                      ; 2 uses
+  %.inv.i.i4.i.i.i = fcmp ord double %6, 0.000000e+00
+  %spec.store.select.i.i5.i.i.i = select i1 %.inv.i.i4.i.i.i, double %6, double 0.000000e+00 ; 5 uses
   %i.sw = shufflevector <2 x double> %i.nw, <2 x double> poison, <2 x i32> <i32 poison, i32 0>
   %i.sx = insertelement <2 x double> %i.sw, double %.sroa.0.0.i.i.i258, i64 0
   %i.sy = shufflevector <2 x double> %i.ob, <2 x double> poison, <2 x i32> <i32 poison, i32 0>
@@ -1420,7 +1421,7 @@ bb.o:                                             ; preds = %bb.r, %bb.q, %bb.n
 
 bb.p:                                             ; preds = %bb.r, %bb.o, %bb.n
   %.sroa.024.0.i = phi i64 [ 1, %bb.n ], [ 0, %bb.o ], [ 1, %bb.r ]
-  %i.dj = add i64 %.sroa.024.0.i, %i.bi
+  %i.dj = add nuw i64 %.sroa.024.0.i, %i.bi
   br label %bb.j
 
 bb.q:                                             ; preds = %bb.l
@@ -1823,14 +1824,15 @@ _RNvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB5_13RawTableInner23prepare_rehash_in_pl
   br label %._crit_edge
 
 .lr.ph.i:                                         ; preds = %bb.a
-  %i.e = lshr i64 %i.c, 4
+  %i.e = lshr i64 %i.c, 4                         ; 2 uses
   %i.f = and i64 %i.c, 15
   %.not10.i.i.i = icmp ne i64 %i.f, 0
-  %i.g = zext i1 %.not10.i.i.i to i64
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.e, %i.g  ; 4 uses
+  %i.g = zext i1 %.not10.i.i.i to i64             ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.e, %i.g  ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val15) ]
+  %4 = add nuw nsw i64 %i.e, %i.g
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1
-  %i.h = icmp eq i64 %.sroa.05.0.i.i.i, 1
+  %i.h = icmp eq i64 %4, 1
   br i1 %i.h, label %.epil.preheader, label %.lr.ph.i.new
 
 .lr.ph.i.new:                                     ; preds = %.lr.ph.i

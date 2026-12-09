@@ -205,15 +205,21 @@ bb.hj:                                            ; preds = %.lr.ph500.i.i
 
 bb.hk:                                            ; preds = %bb.hj
   %i.bhu = getelementptr inbounds nuw i8, ptr %i.bhp, i64 40
-  %i.bhv = load <4 x ptr>, ptr %i.bhu, align 8, !tbaa !1347
-  %.fr405 = freeze <4 x ptr> %i.bhv               ; 2 uses
+  %i.bhv = load <4 x ptr>, ptr %i.bhu, align 8, !tbaa !1347 ; 5 uses
   %.sroa.12.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.bhp, i64 72
   %.sroa.12.0.copyload.i.i = load ptr, ptr %.sroa.12.0..sroa_idx.i.i, align 8, !tbaa !1347
-  %15 = icmp ne <4 x ptr> %.fr405, splat (ptr null) ; 2 uses
-  %16 = bitcast <4 x i1> %15 to i4
-  %i.bhw = icmp ne i4 %16, 0
-  %17 = extractelement <4 x i1> %15, i64 2
-  %or.cond459.i.i = and i1 %i.bhw, %17
+  %15 = extractelement <4 x ptr> %i.bhv, i64 0
+  %.not.i318.i.i = icmp ne ptr %15, null
+  %16 = extractelement <4 x ptr> %i.bhv, i64 1
+  %.not1.i.i.i = icmp ne ptr %16, null
+  %or.cond.i.not469.i.i = select i1 %.not.i318.i.i, i1 true, i1 %.not1.i.i.i
+  %17 = extractelement <4 x ptr> %i.bhv, i64 2
+  %.not2.i.i.i = icmp ne ptr %17, null            ; 2 uses
+  %or.cond6.i.not468.i.i = select i1 %or.cond.i.not469.i.i, i1 true, i1 %.not2.i.i.i
+  %18 = extractelement <4 x ptr> %i.bhv, i64 3
+  %i.bhw = icmp ne ptr %18, null
+  %or.cond8.i.not467.i.i = select i1 %or.cond6.i.not468.i.i, i1 true, i1 %i.bhw
+  %or.cond459.i.i = select i1 %or.cond8.i.not467.i.i, i1 %.not2.i.i.i, i1 false
   br i1 %or.cond459.i.i, label %bb.hl, label %.thread446.i.i
 
 bb.hl:                                            ; preds = %bb.hk
@@ -286,10 +292,10 @@ _ZNK4llvm12MachineInstr11memoperandsEv.exit323.i.i: ; preds = %bb.hm
 bb.hn:                                            ; preds = %.lr.ph505.i.i
   %i.biv = getelementptr inbounds nuw i8, ptr %i.bir, i64 40
   %i.biw = load <4 x ptr>, ptr %i.biv, align 8, !tbaa !1347
-  %.fr406 = freeze <4 x ptr> %i.biw
-  %18 = icmp ne <4 x ptr> %.fr405, %.fr406
-  %i.bix = bitcast <4 x i1> %18 to i4
-  %i.biy = icmp eq i4 %i.bix, 0
+  %19 = icmp eq <4 x ptr> %i.bhv, %i.biw
+  %20 = freeze <4 x i1> %19
+  %i.bix = bitcast <4 x i1> %20 to i4
+  %i.biy = icmp eq i4 %i.bix, -1
   br i1 %i.biy, label %_ZNK4llvm9AAMDNodeseqERKS0_.exit.i.i, label %.critedge11.thread445.i.i
 
 _ZNK4llvm9AAMDNodeseqERKS0_.exit.i.i:             ; preds = %bb.hn

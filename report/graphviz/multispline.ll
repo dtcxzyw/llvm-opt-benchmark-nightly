@@ -205,8 +205,6 @@ bb.cp:                                            ; preds = %gv_calloc.exit152.i
   %i.yi = getelementptr inbounds nuw i8, ptr %i.yd, i64 8
   %i.yj = load double, ptr %i.yi, align 8         ; 2 uses
   %i.yk = load <2 x double>, ptr %i.yf, align 8   ; 11 uses
-  %15 = extractelement <2 x double> %i.yk, i64 1  ; 7 uses
-  %16 = extractelement <2 x double> %i.yk, i64 0  ; 7 uses
   %i.yl = load double, ptr %i.yg, align 8
   %i.ym = getelementptr inbounds nuw i8, ptr %i.yg, i64 8
   %i.yn = load double, ptr %i.ym, align 8
@@ -216,19 +214,21 @@ bb.cp:                                            ; preds = %gv_calloc.exit152.i
 
 .lr.ph.i.i.i101:                                  ; preds = %bb.cp
   %i.yp = load ptr, ptr %i.sk, align 8, !tbaa !31
+  %15 = extractelement <2 x double> %i.yk, i64 0  ; 7 uses
+  %16 = extractelement <2 x double> %i.yk, i64 1  ; 7 uses
   br label %bb.cq
 
 bb.cq:                                            ; preds = %bb.cs, %.lr.ph.i.i.i101
   %.0812.i.i.i = phi i64 [ 1, %.lr.ph.i.i.i101 ], [ %i.yt, %bb.cs ] ; 4 uses
   %i.yq = getelementptr inbounds nuw [16 x i8], ptr %i.yp, i64 %.0812.i.i.i ; 2 uses
   %.sroa.0.0.copyload.i.i.i = load double, ptr %i.yq, align 8, !tbaa !32
-  %i.yr = fcmp oeq double %.sroa.0.0.copyload.i.i.i, %16
+  %i.yr = fcmp oeq double %.sroa.0.0.copyload.i.i.i, %15
   br i1 %i.yr, label %bb.cr, label %bb.cs
 
 bb.cr:                                            ; preds = %bb.cq
   %.sroa.4.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.yq, i64 8
   %.sroa.4.0.copyload.i.i.i = load double, ptr %.sroa.4.0..sroa_idx.i.i.i, align 8, !tbaa !32
-  %i.ys = fcmp oeq double %.sroa.4.0.copyload.i.i.i, %15
+  %i.ys = fcmp oeq double %.sroa.4.0.copyload.i.i.i, %16
   br i1 %i.ys, label %ctrlPtIdx.exit.i.i, label %bb.cs
 
 bb.cs:                                            ; preds = %bb.cr, %bb.cq
@@ -276,23 +276,23 @@ bb.cx:                                            ; preds = %bb.cw
 
 gv_calloc.exit.i.i:                               ; preds = %bb.cw, %.thread.i.i.i
   %i.ze = phi ptr [ %i.yw, %.thread.i.i.i ], [ %i.yz, %bb.cw ] ; 6 uses
-  %i.zf = fsub double %i.yn, %15
-  %i.zg = fsub double %i.yl, %16
+  %i.zf = fsub double %i.yn, %16
+  %i.zg = fsub double %i.yl, %15
   %i.zh = call double @atan2(double noundef %i.zf, double noundef %i.zg) #18
-  %i.zi = fsub double %i.yj, %15
-  %i.zj = fsub double %i.yh, %16
+  %i.zi = fsub double %i.yj, %16
+  %i.zj = fsub double %i.yh, %15
   %i.zk = call double @atan2(double noundef %i.zi, double noundef %i.zj) #18
   %i.zl = fadd double %i.zh, %i.zk
   %i.zm = fmul double %i.zl, 5.000000e-01         ; 2 uses
-  %i.zn = call double @sin(double noundef %i.zm) #18
-  %i.zo = call double @cos(double noundef %i.zm) #18
+  %i.zn = call double @sin(double noundef %i.zm) #18 ; 5 uses
+  %i.zo = call double @cos(double noundef %i.zm) #18 ; 3 uses
   %i.zp = insertelement <2 x double> poison, double %i.zo, i64 0
-  %i.zq = insertelement <2 x double> %i.zp, double %i.zn, i64 1 ; 5 uses
+  %i.zq = insertelement <2 x double> %i.zp, double %i.zn, i64 1 ; 3 uses
   %i.zr = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.zq, <2 x double> splat (double 1.000000e+02), <2 x double> %i.yk) ; 4 uses
   %i.zs = icmp slt i32 %i.qi, %i.yu
   %i.zt = extractelement <2 x double> %i.zr, i64 0
   %i.zu = extractelement <2 x double> %i.zr, i64 1
-  %i.zv = call i32 @wind(double %i.yh, double %i.yj, double %16, double %15, double %i.zt, double %i.zu) #18 ; 2 uses
+  %i.zv = call i32 @wind(double %i.yh, double %i.yj, double %15, double %16, double %i.zt, double %i.zu) #18 ; 2 uses
   br i1 %i.zs, label %bb.cy, label %bb.da
 
 bb.cy:                                            ; preds = %gv_calloc.exit.i.i
@@ -301,7 +301,9 @@ bb.cy:                                            ; preds = %gv_calloc.exit.i.i
 
 bb.cz:                                            ; preds = %bb.cy
   %i.zw = fneg <2 x double> %i.zq                 ; 2 uses
+  %17 = fneg double %i.zn
   %i.zx = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.zw, <2 x double> splat (double 1.000000e+02), <2 x double> %i.yk)
+  %18 = extractelement <2 x double> %i.zw, i64 0
   br label %bb.dc
 
 bb.da:                                            ; preds = %gv_calloc.exit.i.i
@@ -310,11 +312,14 @@ bb.da:                                            ; preds = %gv_calloc.exit.i.i
 
 bb.db:                                            ; preds = %bb.da
   %i.zy = fneg <2 x double> %i.zq                 ; 2 uses
+  %19 = fneg double %i.zn
   %i.zz = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.zy, <2 x double> splat (double 1.000000e+02), <2 x double> %i.yk)
+  %20 = extractelement <2 x double> %i.zy, i64 0
   br label %bb.dc
 
 bb.dc:                                            ; preds = %bb.db, %bb.da, %bb.cz, %bb.cy
-  %17 = phi <2 x double> [ %i.zw, %bb.cz ], [ %i.zq, %bb.cy ], [ %i.zy, %bb.db ], [ %i.zq, %bb.da ] ; 6 uses
+  %.088.i.i = phi double [ %17, %bb.cz ], [ %i.zn, %bb.cy ], [ %19, %bb.db ], [ %i.zn, %bb.da ] ; 4 uses
+  %.0.i.i = phi double [ %18, %bb.cz ], [ %i.zo, %bb.cy ], [ %20, %bb.db ], [ %i.zo, %bb.da ] ; 4 uses
   %i.aaa = phi <2 x double> [ %i.zx, %bb.cz ], [ %i.zr, %bb.cy ], [ %i.zz, %bb.db ], [ %i.zr, %bb.da ] ; 2 uses
   %i.aab = load ptr, ptr %i.tf, align 8, !tbaa !165
   %i.aac = and i64 %.0812.i.i.i, 2147483647
@@ -344,12 +349,12 @@ bb.dc:                                            ; preds = %bb.db, %bb.da, %bb.
   %i.aar = load double, ptr %i.aan, align 8       ; 2 uses
   %i.aas = getelementptr inbounds nuw i8, ptr %i.aan, i64 8
   %i.aat = load double, ptr %i.aas, align 8       ; 2 uses
-  %i.aau = call fastcc i32 @raySeg(double %16, double %15, double %i.aae, double %i.aaf, double %i.aao, double %i.aaq, double %i.aar, double %i.aat)
+  %i.aau = call fastcc i32 @raySeg(double %15, double %16, double %i.aae, double %i.aaf, double %i.aao, double %i.aaq, double %i.aar, double %i.aat)
   %.not.i.i.i.i = icmp eq i32 %i.aau, 0
   br i1 %.not.i.i.i.i, label %raySegIntersect.exit.thread.i.i.i, label %raySegIntersect.exit.i.i.i
 
 raySegIntersect.exit.i.i.i:                       ; preds = %.lr.ph.i98.i.i
-  %i.aav = call i32 @line_intersect(double %16, double %15, double %i.aae, double %i.aaf, double %i.aao, double %i.aaq, double %i.aar, double %i.aat, ptr noundef nonnull %3) #18
+  %i.aav = call i32 @line_intersect(double %15, double %16, double %i.aae, double %i.aaf, double %i.aao, double %i.aaq, double %i.aar, double %i.aat, ptr noundef nonnull %3) #18
   %.not12.i.i.i = icmp eq i32 %i.aav, 0
   br i1 %.not12.i.i.i, label %raySegIntersect.exit.thread.i.i.i, label %triPoint.exit.i.i
 
@@ -365,9 +370,9 @@ raySegIntersect.exit.thread.i.i.i:                ; preds = %raySegIntersect.exi
 
 triPoint.exit.i.i:                                ; preds = %raySegIntersect.exit.i.i.i
   %i.aax = load double, ptr %3, align 8, !tbaa !35
-  %i.aay = fsub double %i.aax, %16                ; 2 uses
+  %i.aay = fsub double %i.aax, %15                ; 2 uses
   %i.aaz = load double, ptr %i.xr, align 8, !tbaa !36
-  %i.aba = fsub double %i.aaz, %15                ; 2 uses
+  %i.aba = fsub double %i.aaz, %16                ; 2 uses
   %i.abb = fmul double %i.aba, %i.aba
   %i.abc = call double @llvm.fmuladd.f64(double %i.aay, double %i.aay, double %i.abb)
   %sqrt.i.i = call double @llvm.sqrt.f64(double %i.abc) ; 2 uses
@@ -387,9 +392,11 @@ triPoint.exit.i.i:                                ; preds = %raySegIntersect.exi
 vector.ph345:                                     ; preds = %.lr.ph.preheader.i.i
   %broadcast.splatinsert = insertelement <2 x double> poison, double %.089.i.i, i64 0
   %broadcast.splat = shufflevector <2 x double> %broadcast.splatinsert, <2 x double> poison, <2 x i32> zeroinitializer
-  %broadcast.splat348 = shufflevector <2 x double> %17, <2 x double> poison, <2 x i32> zeroinitializer
+  %broadcast.splatinsert347 = insertelement <2 x double> poison, double %.0.i.i, i64 0
+  %broadcast.splat348 = shufflevector <2 x double> %broadcast.splatinsert347, <2 x double> poison, <2 x i32> zeroinitializer
   %broadcast.splat350 = shufflevector <2 x double> %i.yk, <2 x double> poison, <2 x i32> zeroinitializer
-  %broadcast.splat352 = shufflevector <2 x double> %17, <2 x double> poison, <2 x i32> <i32 1, i32 1>
+  %broadcast.splatinsert351 = insertelement <2 x double> poison, double %.088.i.i, i64 0
+  %broadcast.splat352 = shufflevector <2 x double> %broadcast.splatinsert351, <2 x double> poison, <2 x i32> zeroinitializer
   %broadcast.splat354 = shufflevector <2 x double> %i.yk, <2 x double> poison, <2 x i32> <i32 1, i32 1>
   br label %vector.body355
 
@@ -415,6 +422,8 @@ middle.block359:                                  ; preds = %vector.body355
 
 .lr.ph.i.i103.preheader:                          ; preds = %.lr.ph.preheader.i.i, %middle.block359
   %indvars.iv.i.i.ph = phi i64 [ 0, %.lr.ph.preheader.i.i ], [ %n.vec346, %middle.block359 ]
+  %21 = insertelement <2 x double> poison, double %.0.i.i, i64 0
+  %22 = insertelement <2 x double> %21, double %.088.i.i, i64 1
   br label %.lr.ph.i.i103
 
 .preheader.i.i:                                   ; preds = %triPoint.exit.i.i
@@ -426,9 +435,11 @@ middle.block359:                                  ; preds = %vector.body355
 vector.ph364:                                     ; preds = %.lr.ph109.i.i.preheader
   %broadcast.splatinsert366 = insertelement <2 x double> poison, double %.089.i.i, i64 0
   %broadcast.splat367 = shufflevector <2 x double> %broadcast.splatinsert366, <2 x double> poison, <2 x i32> zeroinitializer
-  %broadcast.splat369 = shufflevector <2 x double> %17, <2 x double> poison, <2 x i32> zeroinitializer
+  %broadcast.splatinsert368 = insertelement <2 x double> poison, double %.0.i.i, i64 0
+  %broadcast.splat369 = shufflevector <2 x double> %broadcast.splatinsert368, <2 x double> poison, <2 x i32> zeroinitializer
   %broadcast.splat371 = shufflevector <2 x double> %i.yk, <2 x double> poison, <2 x i32> zeroinitializer
-  %broadcast.splat373 = shufflevector <2 x double> %17, <2 x double> poison, <2 x i32> <i32 1, i32 1>
+  %broadcast.splatinsert372 = insertelement <2 x double> poison, double %.088.i.i, i64 0
+  %broadcast.splat373 = shufflevector <2 x double> %broadcast.splatinsert372, <2 x double> poison, <2 x i32> zeroinitializer
   %broadcast.splat375 = shufflevector <2 x double> %i.yk, <2 x double> poison, <2 x i32> <i32 1, i32 1>
   br label %vector.body376
 
@@ -452,6 +463,8 @@ middle.block382:                                  ; preds = %vector.body376
 
 .lr.ph109.i.i.preheader394:                       ; preds = %.lr.ph109.i.i.preheader, %middle.block382
   %indvars.iv113.i.i.ph = phi i64 [ 0, %.lr.ph109.i.i.preheader ], [ %n.vec365, %middle.block382 ]
+  %23 = insertelement <2 x double> poison, double %.0.i.i, i64 0
+  %24 = insertelement <2 x double> %23, double %.088.i.i, i64 1
   br label %.lr.ph109.i.i
 
 .lr.ph109.i.i:                                    ; preds = %.lr.ph109.i.i.preheader394, %.lr.ph109.i.i
@@ -462,7 +475,7 @@ middle.block382:                                  ; preds = %vector.body376
   %i.abx = getelementptr inbounds nuw [16 x i8], ptr %i.ze, i64 %indvars.iv113.i.i
   %i.aby = insertelement <2 x double> poison, double %i.abw, i64 0
   %i.abz = shufflevector <2 x double> %i.aby, <2 x double> poison, <2 x i32> zeroinitializer
-  %i.aca = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.abz, <2 x double> %17, <2 x double> %i.yk)
+  %i.aca = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.abz, <2 x double> %24, <2 x double> %i.yk)
   store <2 x double> %i.aca, ptr %i.abx, align 8, !tbaa !32
   %indvars.iv.next114.i.i = add nuw nsw i64 %indvars.iv113.i.i, 1 ; 2 uses
   %exitcond117.not.i.i = icmp eq i64 %indvars.iv.next114.i.i, %wide.trip.count.i.i
@@ -477,7 +490,7 @@ middle.block382:                                  ; preds = %vector.body376
   %i.acf = getelementptr [16 x i8], ptr %i.abf, i64 %i.ace
   %i.acg = insertelement <2 x double> poison, double %i.acd, i64 0
   %i.ach = shufflevector <2 x double> %i.acg, <2 x double> poison, <2 x i32> zeroinitializer
-  %i.aci = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ach, <2 x double> %17, <2 x double> %i.yk)
+  %i.aci = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ach, <2 x double> %22, <2 x double> %i.yk)
   store <2 x double> %i.aci, ptr %i.acf, align 8, !tbaa !32
   %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1 ; 2 uses
   %exitcond.not.i.i104 = icmp eq i64 %indvars.iv.next.i.i, %wide.trip.count.i.i

@@ -205,7 +205,7 @@ bb.da:                                            ; preds = %_ZN4ncnn3MatD2Ev.ex
   %i.bgo = phi i32 [ %i.bdr, %.preheader2495.i ], [ %i.bdr, %.preheader2491.lr.ph.i ], [ %i.bgg, %._crit_edge2925.split.us.us.us.i ] ; 3 uses
   %i.bgp = phi i32 [ %i.bds, %.preheader2495.i ], [ %i.bds, %.preheader2491.lr.ph.i ], [ %i.bgh, %._crit_edge2925.split.us.us.us.i ] ; 3 uses
   %i.bgq = phi i32 [ %i.bdt, %.preheader2495.i ], [ %i.bdt, %.preheader2491.lr.ph.i ], [ %i.bgi, %._crit_edge2925.split.us.us.us.i ] ; 3 uses
-  %i.bgr = phi <2 x float> [ %i.bdu, %.preheader2495.i ], [ %i.bdu, %.preheader2491.lr.ph.i ], [ %i.bgj, %._crit_edge2925.split.us.us.us.i ] ; 12 uses
+  %i.bgr = phi <2 x float> [ %i.bdu, %.preheader2495.i ], [ %i.bdu, %.preheader2491.lr.ph.i ], [ %i.bgj, %._crit_edge2925.split.us.us.us.i ] ; 13 uses
   switch i32 %i.aox, label %_ZL13activation_ssfiRKN4ncnn3MatE.exit1266.i [
     i32 1, label %_ZL13activation_ssfiRKN4ncnn3MatE.exit1267.thread2398.i
     i32 2, label %_ZL13activation_ssfiRKN4ncnn3MatE.exit1267.thread2401.i
@@ -255,11 +255,19 @@ _ZL13activation_ssfiRKN4ncnn3MatE.exit1267.thread2404.i: ; preds = %._crit_edge2
   br label %_ZL13activation_ssfiRKN4ncnn3MatE.exit1266.i
 
 _ZL13activation_ssfiRKN4ncnn3MatE.exit1267.thread2407.i: ; preds = %._crit_edge2939.i
-  %8 = call fast <2 x float> @llvm.exp.v2f32(<2 x float> %i.bgr)
-  %9 = fadd fast <2 x float> %8, splat (float 1.000000e+00)
-  %10 = call fast <2 x float> @llvm.log.v2f32(<2 x float> %9)
-  %11 = call fast <2 x float> @llvm.tanh.v2f32(<2 x float> %10)
-  %i.bhp = fmul fast <2 x float> %11, %i.bgr
+  %8 = extractelement <2 x float> %i.bgr, i64 0
+  %9 = call fast float @llvm.exp.f32(float nofpclass(nan inf) %8)
+  %10 = extractelement <2 x float> %i.bgr, i64 1
+  %11 = call fast float @llvm.exp.f32(float nofpclass(nan inf) %10)
+  %12 = fadd fast float %9, 1.000000e+00
+  %13 = call fast float @llvm.log.f32(float %12)
+  %14 = call fast float @llvm.tanh.f32(float %13)
+  %15 = fadd fast float %11, 1.000000e+00
+  %16 = call fast float @llvm.log.f32(float %15)
+  %17 = call fast float @llvm.tanh.f32(float %16)
+  %18 = insertelement <2 x float> poison, float %14, i64 0
+  %19 = insertelement <2 x float> %18, float %17, i64 1
+  %i.bhp = fmul fast <2 x float> %19, %i.bgr
   br label %_ZL13activation_ssfiRKN4ncnn3MatE.exit1266.i
 
 bb.db:                                            ; preds = %._crit_edge2939.i
@@ -662,7 +670,7 @@ bb.bz:                                            ; preds = %_ZN4ncnn3MatD2Ev.ex
   %i.blg = phi i32 [ %i.bid, %.preheader2565.i ], [ %i.bid, %.preheader2561.lr.ph.i ], [ %i.bky, %._crit_edge2995.split.us.us.us.i ] ; 3 uses
   %i.blh = phi i32 [ %i.bie, %.preheader2565.i ], [ %i.bie, %.preheader2561.lr.ph.i ], [ %i.bkz, %._crit_edge2995.split.us.us.us.i ] ; 3 uses
   %i.bli = phi i32 [ %i.bif, %.preheader2565.i ], [ %i.bif, %.preheader2561.lr.ph.i ], [ %i.bla, %._crit_edge2995.split.us.us.us.i ] ; 3 uses
-  %i.blj = phi <2 x float> [ %i.big, %.preheader2565.i ], [ %i.big, %.preheader2561.lr.ph.i ], [ %i.blb, %._crit_edge2995.split.us.us.us.i ] ; 12 uses
+  %i.blj = phi <2 x float> [ %i.big, %.preheader2565.i ], [ %i.big, %.preheader2561.lr.ph.i ], [ %i.blb, %._crit_edge2995.split.us.us.us.i ] ; 13 uses
   switch i32 %i.aqp, label %_ZL13activation_ssfiRKN4ncnn3MatE.exit1266.i [
     i32 1, label %_ZL13activation_ssfiRKN4ncnn3MatE.exit1267.thread2468.i
     i32 2, label %_ZL13activation_ssfiRKN4ncnn3MatE.exit1267.thread2471.i
@@ -712,11 +720,19 @@ _ZL13activation_ssfiRKN4ncnn3MatE.exit1267.thread2474.i: ; preds = %._crit_edge3
   br label %_ZL13activation_ssfiRKN4ncnn3MatE.exit1266.i
 
 _ZL13activation_ssfiRKN4ncnn3MatE.exit1267.thread2477.i: ; preds = %._crit_edge3009.i
-  %5 = call fast <2 x float> @llvm.exp.v2f32(<2 x float> %i.blj)
-  %6 = fadd fast <2 x float> %5, splat (float 1.000000e+00)
-  %7 = call fast <2 x float> @llvm.log.v2f32(<2 x float> %6)
-  %8 = call fast <2 x float> @llvm.tanh.v2f32(<2 x float> %7)
-  %i.bmh = fmul fast <2 x float> %8, %i.blj
+  %5 = extractelement <2 x float> %i.blj, i64 0
+  %6 = call fast float @llvm.exp.f32(float nofpclass(nan inf) %5)
+  %7 = extractelement <2 x float> %i.blj, i64 1
+  %8 = call fast float @llvm.exp.f32(float nofpclass(nan inf) %7)
+  %9 = fadd fast float %6, 1.000000e+00
+  %10 = call fast float @llvm.log.f32(float %9)
+  %11 = call fast float @llvm.tanh.f32(float %10)
+  %12 = fadd fast float %8, 1.000000e+00
+  %13 = call fast float @llvm.log.f32(float %12)
+  %14 = call fast float @llvm.tanh.f32(float %13)
+  %15 = insertelement <2 x float> poison, float %11, i64 0
+  %16 = insertelement <2 x float> %15, float %14, i64 1
+  %i.bmh = fmul fast <2 x float> %16, %i.blj
   br label %_ZL13activation_ssfiRKN4ncnn3MatE.exit1266.i
 
 bb.ca:                                            ; preds = %._crit_edge3009.i
@@ -1118,12 +1134,6 @@ declare <2 x float> @llvm.minnum.v2f32(<2 x float>, <2 x float>) #13
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x float> @llvm.exp.v2f32(<2 x float>) #13
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x float> @llvm.log.v2f32(<2 x float>) #13
-
-; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x float> @llvm.tanh.v2f32(<2 x float>) #15
 
 attributes #0 = { inlinehint mustprogress nounwind uwtable "min-legal-vector-width"="0" "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "reciprocal-estimates"="none" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+avx,+cmov,+crc32,+cx8,+f16c,+fma,+fxsr,+mmx,+popcnt,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave" "tune-cpu"="generic" }
 attributes #1 = { "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "reciprocal-estimates"="none" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+avx,+cmov,+crc32,+cx8,+f16c,+fma,+fxsr,+mmx,+popcnt,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave" "tune-cpu"="generic" }

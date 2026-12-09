@@ -204,20 +204,20 @@ bb.l:                                             ; preds = %.lr.ph, %bb.l
   store <2 x double> %i.jb, ptr %i.f, align 16, !tbaa !146
   %i.jc = getelementptr inbounds nuw i8, ptr %i.d, i64 4
   %i.jd = load float, ptr %i.jc, align 4, !tbaa !92
-  %3 = insertelement <2 x float> poison, float %i.ft, i64 0
-  %4 = insertelement <2 x float> %3, float %i.jd, i64 1
-  %5 = insertelement <2 x float> poison, float %i.ix, i64 0
-  %6 = shufflevector <2 x float> %5, <2 x float> poison, <2 x i32> zeroinitializer ; 2 uses
-  %7 = fdiv nsz <2 x float> %4, %6                ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %i.f, i64 16 ; 2 uses
-  %9 = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %10 = load <2 x double>, ptr %8, align 16, !tbaa !146
-  %11 = fdiv nsz <2 x double> %10, %i.iz
-  %12 = call nsz <2 x double> @llvm.sqrt.v2f64(<2 x double> %11)
-  store <2 x double> %12, ptr %8, align 16, !tbaa !146
-  %13 = load <2 x float>, ptr %9, align 8, !tbaa !92
-  %14 = fdiv nsz <2 x float> %13, %6              ; 2 uses
-  %15 = shufflevector <2 x float> %7, <2 x float> %14, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
+  %3 = getelementptr inbounds nuw i8, ptr %i.f, i64 16 ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %i.d, i64 8
+  %5 = load <2 x double>, ptr %3, align 16, !tbaa !146
+  %6 = fdiv nsz <2 x double> %5, %i.iz
+  %7 = call nsz <2 x double> @llvm.sqrt.v2f64(<2 x double> %6)
+  store <2 x double> %7, ptr %3, align 16, !tbaa !146
+  %8 = load <2 x float>, ptr %4, align 8, !tbaa !92
+  %9 = insertelement <4 x float> poison, float %i.ft, i64 0
+  %10 = insertelement <4 x float> %9, float %i.jd, i64 1
+  %11 = shufflevector <2 x float> %8, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %12 = shufflevector <4 x float> %10, <4 x float> %11, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  %13 = insertelement <4 x float> poison, float %i.ix, i64 0
+  %14 = shufflevector <4 x float> %13, <4 x float> poison, <4 x i32> zeroinitializer
+  %15 = fdiv nsz <4 x float> %12, %14             ; 3 uses
   store <4 x float> %15, ptr %i.d, align 16, !tbaa !92
   %i.je = icmp sgt i32 %i.iu, 0
   br i1 %i.je, label %.preheader334.lr.ph, label %._crit_edge344..preheader_crit_edge
@@ -238,6 +238,8 @@ bb.l:                                             ; preds = %.lr.ph, %bb.l
   %.phi.trans.insert393.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.e, i64 16 ; 2 uses
   %i.ji = load <2 x double>, ptr %.phi.trans.insert393.phi.trans.insert, align 16, !tbaa !146
   %wide.trip.count = zext nneg i32 %i.it to i64
+  %16 = shufflevector <4 x float> %15, <4 x float> poison, <2 x i32> <i32 0, i32 1>
+  %17 = shufflevector <4 x float> %15, <4 x float> poison, <2 x i32> <i32 2, i32 3>
   br label %.preheader334
 
 .preheader334:                                    ; preds = %.preheader334.preheader, %._crit_edge351
@@ -286,7 +288,7 @@ bb.l:                                             ; preds = %.lr.ph, %bb.l
   %i.kg = insertelement <2 x i16> poison, i16 %i.ke, i64 0
   %i.kh = insertelement <2 x i16> %i.kg, i16 %i.kf, i64 1
   %i.ki = uitofp <2 x i16> %i.kh to <2 x float>
-  %i.kj = fsub nsz <2 x float> %i.ki, %7          ; 2 uses
+  %i.kj = fsub nsz <2 x float> %i.ki, %16         ; 2 uses
   %i.kk = fmul nsz <2 x float> %i.kj, %i.kj
   %i.kl = fpext nsz <2 x float> %i.kk to <2 x double>
   %i.km = fadd nsz <2 x double> %i.kc, %i.kl      ; 4 uses
@@ -297,7 +299,7 @@ bb.l:                                             ; preds = %.lr.ph, %bb.l
   %i.kp = insertelement <2 x i16> poison, i16 %i.kn, i64 0
   %i.kq = insertelement <2 x i16> %i.kp, i16 %i.ko, i64 1
   %i.kr = uitofp <2 x i16> %i.kq to <2 x float>
-  %i.ks = fsub nsz <2 x float> %i.kr, %14         ; 2 uses
+  %i.ks = fsub nsz <2 x float> %i.kr, %17         ; 2 uses
   %i.kt = fmul nsz <2 x float> %i.ks, %i.ks
   %i.ku = fpext nsz <2 x float> %i.kt to <2 x double>
   %i.kv = fadd nsz <2 x double> %i.kd, %i.ku      ; 3 uses
@@ -700,10 +702,10 @@ declare float @llvm.fabs.f32(float) #12
 declare i32 @llvm.vector.reduce.add.v4i32(<4 x i32>) #12
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x double> @llvm.sqrt.v2f64(<2 x double>) #12
+declare <2 x double> @llvm.fmuladd.v2f64(<2 x double>, <2 x double>, <2 x double>) #12
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x double> @llvm.fmuladd.v2f64(<2 x double>, <2 x double>, <2 x double>) #12
+declare <2 x double> @llvm.sqrt.v2f64(<2 x double>) #12
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x i32> @llvm.smin.v4i32(<4 x i32>, <4 x i32>) #12

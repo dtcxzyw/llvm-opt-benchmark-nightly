@@ -202,7 +202,7 @@ bb.a:
   %7 = alloca %struct.Rect, align 16              ; 5 uses
   %8 = alloca %struct.Rect, align 16              ; 5 uses
   %9 = alloca %struct.Rect, align 16              ; 6 uses
-  %10 = alloca %struct.Rect, align 16             ; 11 uses
+  %10 = alloca %struct.Rect, align 16             ; 19 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 3 uses
@@ -226,14 +226,22 @@ bb.a:
   %i.k = phi i32 [ 0, %bb.a ], [ %i.at, %lblenclosing.exit.thread ]
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #17
   tail call void @llvm.experimental.noalias.scope.decl(metadata !105)
+  %11 = getelementptr inbounds nuw i8, ptr %10, i64 8
   %i.l = getelementptr inbounds nuw i8, ptr %10, i64 16
   %i.m = load <2 x double>, ptr %i.e, align 8, !tbaa !25, !noalias !105 ; 2 uses
-  %i.n = tail call <2 x double> @llvm.round.v2f64(<2 x double> %i.m) ; 7 uses
-  store <2 x double> %i.n, ptr %10, align 16, !tbaa !25, !alias.scope !105
+  %i.n = tail call <2 x double> @llvm.round.v2f64(<2 x double> %i.m) ; 4 uses
+  %12 = extractelement <2 x double> %i.n, i64 0
+  store double %12, ptr %10, align 16, !tbaa !25, !alias.scope !105
+  %13 = extractelement <2 x double> %i.n, i64 1
+  store double %13, ptr %11, align 8, !tbaa !25, !alias.scope !105
   %i.o = load <2 x double>, ptr %.fr, align 8, !tbaa !25, !noalias !105
   %i.p = fadd <2 x double> %i.m, %i.o
-  %i.q = tail call <2 x double> @llvm.round.v2f64(<2 x double> %i.p) ; 7 uses
-  store <2 x double> %i.q, ptr %i.l, align 16, !tbaa !25, !alias.scope !105
+  %i.q = tail call <2 x double> @llvm.round.v2f64(<2 x double> %i.p) ; 4 uses
+  %14 = extractelement <2 x double> %i.q, i64 0
+  store double %14, ptr %i.l, align 16, !tbaa !25, !alias.scope !105
+  %15 = getelementptr inbounds nuw i8, ptr %10, i64 24
+  %16 = extractelement <2 x double> %i.q, i64 1
+  store double %16, ptr %15, align 8, !tbaa !25, !alias.scope !105
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 48
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !15   ; 2 uses
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !109
@@ -244,11 +252,20 @@ bb.a:
 .preheader:                                       ; preds = %._crit_edge
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 4 uses
-  %.sroa.8.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %8, i64 16
-  %.sroa.8.0..sroa_idx41.i.a = getelementptr inbounds nuw i8, ptr %7, i64 16
-  %.sroa.8.0..sroa_idx76.a = getelementptr inbounds nuw i8, ptr %6, i64 16
-  %.sroa.8.0..sroa_idx.i63 = getelementptr inbounds nuw i8, ptr %5, i64 16
-  %.sroa.8.0..sroa_idx43.i = getelementptr inbounds nuw i8, ptr %4, i64 16
+  %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %8, i64 16
+  %.sroa.8.0..sroa_idx41.i = getelementptr inbounds nuw i8, ptr %7, i64 16
+  %.sroa.8.0..sroa_idx76 = getelementptr inbounds nuw i8, ptr %6, i64 16
+  %.sroa.8.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %5, i64 16
+  %.sroa.8.0..sroa_idx41.i.a = getelementptr inbounds nuw i8, ptr %4, i64 16
+  %.sroa.0.0.copyload = load <2 x double>, ptr %10, align 16
+  %.sroa.8.0..sroa_idx76.a = getelementptr inbounds nuw i8, ptr %10, i64 16
+  %.sroa.5.0.copyload = load <2 x double>, ptr %.sroa.8.0..sroa_idx76.a, align 16
+  %.sroa.0170.0.copyload = load <2 x double>, ptr %10, align 16 ; 2 uses
+  %.sroa.8.0..sroa_idx.i63 = getelementptr inbounds nuw i8, ptr %10, i64 16
+  %.sroa.4.0.copyload = load <2 x double>, ptr %.sroa.8.0..sroa_idx.i63, align 16 ; 2 uses
+  %.sroa.0171.0.copyload = load <2 x double>, ptr %10, align 16
+  %.sroa.8.0..sroa_idx43.i = getelementptr inbounds nuw i8, ptr %10, i64 16
+  %.sroa.5172.0.copyload = load <2 x double>, ptr %.sroa.8.0..sroa_idx43.i, align 16
   br label %bb.i
 
 .lr.ph.split.split:                               ; preds = %.lr.ph.split.split.preheader, %lblenclosing.exit.thread
@@ -340,8 +357,8 @@ aabbaabb.exit.thread:                             ; preds = %bb.j
   br label %bb.ab
 
 aabbaabb.exit:                                    ; preds = %bb.j
-  %i.bk = tail call nsz <2 x double> @llvm.maxnum.v2f64(<2 x double> %i.n, <2 x double> %i.bi)
-  %i.bl = tail call nsz <2 x double> @llvm.minnum.v2f64(<2 x double> %i.q, <2 x double> %i.bh)
+  %i.bk = tail call nsz <2 x double> @llvm.maxnum.v2f64(<2 x double> %.sroa.0.0.copyload, <2 x double> %i.bi)
+  %i.bl = tail call nsz <2 x double> @llvm.minnum.v2f64(<2 x double> %.sroa.5.0.copyload, <2 x double> %i.bh)
   %i.bm = fsub <2 x double> %i.bl, %i.bk          ; 2 uses
   %shift = shufflevector <2 x double> %i.bm, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
   %foldExtExtBinop = fmul <2 x double> %i.bm, %shift
@@ -430,13 +447,13 @@ bb.v:                                             ; preds = %getintrsxi.exit.i
   call void @llvm.lifetime.start.p0(ptr nonnull %8)
   %i.cv = tail call <2 x double> @llvm.round.v2f64(<2 x double> %i.cr) ; 2 uses
   store <2 x double> %i.cv, ptr %8, align 16
-  store <2 x double> %i.cu, ptr %.sroa.8.0..sroa_idx.i.a, align 16
+  store <2 x double> %i.cu, ptr %.sroa.8.0..sroa_idx.i, align 16
   %i.cw = tail call zeroext i1 @Overlap(ptr noundef nonnull byval(%struct.Rect) align 8 %10, ptr noundef nonnull byval(%struct.Rect) align 8 %8) #17
   br i1 %i.cw, label %bb.w, label %aabbaabb.exit.i
 
 bb.w:                                             ; preds = %bb.v
-  %i.cx = tail call nsz <2 x double> @llvm.maxnum.v2f64(<2 x double> %i.n, <2 x double> %i.cv)
-  %i.cy = tail call nsz <2 x double> @llvm.minnum.v2f64(<2 x double> %i.q, <2 x double> %i.cu)
+  %i.cx = tail call nsz <2 x double> @llvm.maxnum.v2f64(<2 x double> %.sroa.0170.0.copyload, <2 x double> %i.cv)
+  %i.cy = tail call nsz <2 x double> @llvm.minnum.v2f64(<2 x double> %.sroa.4.0.copyload, <2 x double> %i.cu)
   %i.cz = fsub <2 x double> %i.cy, %i.cx          ; 2 uses
   %shift155 = shufflevector <2 x double> %i.cz, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
   %foldExtExtBinop156 = fmul <2 x double> %i.cz, %shift155
@@ -463,13 +480,13 @@ bb.x:                                             ; preds = %aabbaabb.exit.i
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
   %i.dk = tail call <2 x double> @llvm.round.v2f64(<2 x double> %i.dg) ; 2 uses
   store <2 x double> %i.dk, ptr %7, align 16
-  store <2 x double> %i.dj, ptr %.sroa.8.0..sroa_idx41.i.a, align 16
+  store <2 x double> %i.dj, ptr %.sroa.8.0..sroa_idx41.i, align 16
   %i.dl = tail call zeroext i1 @Overlap(ptr noundef nonnull byval(%struct.Rect) align 8 %10, ptr noundef nonnull byval(%struct.Rect) align 8 %7) #17
   br i1 %i.dl, label %bb.y, label %aabbaabb.exit35.i
 
 bb.y:                                             ; preds = %bb.x
-  %i.dm = tail call nsz <2 x double> @llvm.maxnum.v2f64(<2 x double> %i.n, <2 x double> %i.dk)
-  %i.dn = tail call nsz <2 x double> @llvm.minnum.v2f64(<2 x double> %i.q, <2 x double> %i.dj)
+  %i.dm = tail call nsz <2 x double> @llvm.maxnum.v2f64(<2 x double> %.sroa.0170.0.copyload, <2 x double> %i.dk)
+  %i.dn = tail call nsz <2 x double> @llvm.minnum.v2f64(<2 x double> %.sroa.4.0.copyload, <2 x double> %i.dj)
   %i.do = fsub <2 x double> %i.dn, %i.dm          ; 2 uses
   %shift158 = shufflevector <2 x double> %i.do, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
   %foldExtExtBinop159 = fmul <2 x double> %i.do, %shift158
@@ -526,7 +543,7 @@ bb.ad:                                            ; preds = %bb.ac
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
   %i.eg = tail call <2 x double> @llvm.round.v2f64(<2 x double> %i.ec) ; 2 uses
   store <2 x double> %i.eg, ptr %6, align 16
-  store <2 x double> %i.ef, ptr %.sroa.8.0..sroa_idx76.a, align 16
+  store <2 x double> %i.ef, ptr %.sroa.8.0..sroa_idx76, align 16
   %i.eh = tail call zeroext i1 @Overlap(ptr noundef nonnull byval(%struct.Rect) align 8 %10, ptr noundef nonnull byval(%struct.Rect) align 8 %6) #17
   br i1 %i.eh, label %aabbaabb.exit57, label %aabbaabb.exit57.thread
 
@@ -535,8 +552,8 @@ aabbaabb.exit57.thread:                           ; preds = %bb.ad
   br label %bb.av
 
 aabbaabb.exit57:                                  ; preds = %bb.ad
-  %i.ei = tail call nsz <2 x double> @llvm.maxnum.v2f64(<2 x double> %i.n, <2 x double> %i.eg)
-  %i.ej = tail call nsz <2 x double> @llvm.minnum.v2f64(<2 x double> %i.q, <2 x double> %i.ef)
+  %i.ei = tail call nsz <2 x double> @llvm.maxnum.v2f64(<2 x double> %.sroa.0171.0.copyload, <2 x double> %i.eg)
+  %i.ej = tail call nsz <2 x double> @llvm.minnum.v2f64(<2 x double> %.sroa.5172.0.copyload, <2 x double> %i.ef)
   %i.ek = fsub <2 x double> %i.ej, %i.ei          ; 2 uses
   %shift161 = shufflevector <2 x double> %i.ek, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
   %foldExtExtBinop162 = fmul <2 x double> %i.ek, %shift161
@@ -624,7 +641,7 @@ bb.ap:                                            ; preds = %getintrsxi.exit.i61
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   %i.fs = tail call <2 x double> @llvm.round.v2f64(<2 x double> %i.fo) ; 2 uses
   store <2 x double> %i.fs, ptr %5, align 16
-  store <2 x double> %i.fr, ptr %.sroa.8.0..sroa_idx.i63, align 16
+  store <2 x double> %i.fr, ptr %.sroa.8.0..sroa_idx.i.a, align 16
   %i.ft = tail call zeroext i1 @Overlap(ptr noundef nonnull byval(%struct.Rect) align 8 %10, ptr noundef nonnull byval(%struct.Rect) align 8 %5) #17
   br i1 %i.ft, label %bb.aq, label %aabbaabb.exit.i65
 
@@ -657,7 +674,7 @@ bb.ar:                                            ; preds = %aabbaabb.exit.i65
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   %i.gh = tail call <2 x double> @llvm.round.v2f64(<2 x double> %i.gd) ; 2 uses
   store <2 x double> %i.gh, ptr %4, align 16
-  store <2 x double> %i.gg, ptr %.sroa.8.0..sroa_idx43.i, align 16
+  store <2 x double> %i.gg, ptr %.sroa.8.0..sroa_idx41.i.a, align 16
   %i.gi = tail call zeroext i1 @Overlap(ptr noundef nonnull byval(%struct.Rect) align 8 %10, ptr noundef nonnull byval(%struct.Rect) align 8 %4) #17
   br i1 %i.gi, label %bb.as, label %aabbaabb.exit37.i
 

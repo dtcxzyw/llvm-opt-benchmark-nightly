@@ -205,14 +205,14 @@ bb.a:
   br i1 %i.d, label %_ZNK6Assimp3IFC8TempMesh6CenterEv.exit, label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %bb.a, %.lr.ph.i.i
+  %6 = phi double [ %10, %.lr.ph.i.i ], [ 0.000000e+00, %bb.a ]
   %.sroa.02.06.i.i = phi ptr [ %i.g, %.lr.ph.i.i ], [ %i.a, %bb.a ] ; 3 uses
-  %6 = phi double [ %8, %.lr.ph.i.i ], [ 0.000000e+00, %bb.a ]
-  %i.e = phi <2 x double> [ %10, %.lr.ph.i.i ], [ zeroinitializer, %bb.a ]
-  %7 = load double, ptr %.sroa.02.06.i.i, align 8, !noalias !256
-  %8 = fadd double %6, %7                         ; 2 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %.sroa.02.06.i.i, i64 8
-  %9 = load <2 x double>, ptr %i.f, align 8, !noalias !256
-  %10 = fadd <2 x double> %i.e, %9                ; 2 uses
+  %i.e = phi <2 x double> [ %8, %.lr.ph.i.i ], [ zeroinitializer, %bb.a ]
+  %7 = load <2 x double>, ptr %.sroa.02.06.i.i, align 8, !noalias !256
+  %8 = fadd <2 x double> %i.e, %7                 ; 2 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %.sroa.02.06.i.i, i64 16
+  %9 = load double, ptr %i.f, align 8, !noalias !256
+  %10 = fadd double %6, %9                        ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %.sroa.02.06.i.i, i64 24 ; 2 uses
   %.not.i.i = icmp eq ptr %i.g, %i.c
   br i1 %.not.i.i, label %_ZSt10accumulateIN9__gnu_cxx17__normal_iteratorIPK10aiVector3tIdESt6vectorIS3_SaIS3_EEEES3_ET0_T_SB_SA_.exit.i, label %.lr.ph.i.i, !llvm.loop !0
@@ -224,10 +224,10 @@ _ZSt10accumulateIN9__gnu_cxx17__normal_iteratorIPK10aiVector3tIdESt6vectorIS3_Sa
   %i.k = sdiv exact i64 %i.j, 24
   %i.l = uitofp i64 %i.k to double
   %i.m = fdiv double 1.000000e+00, %i.l           ; 2 uses
-  %11 = fmul double %i.m, %8
   %i.n = insertelement <2 x double> poison, double %i.m, i64 0
   %i.o = shufflevector <2 x double> %i.n, <2 x double> poison, <2 x i32> zeroinitializer
-  %i.p = fmul <2 x double> %i.o, %10
+  %i.p = fmul <2 x double> %i.o, %8
+  %11 = fmul double %i.m, %10
   br label %_ZNK6Assimp3IFC8TempMesh6CenterEv.exit
 
 _ZNK6Assimp3IFC8TempMesh6CenterEv.exit:           ; preds = %bb.a, %_ZSt10accumulateIN9__gnu_cxx17__normal_iteratorIPK10aiVector3tIdESt6vectorIS3_SaIS3_EEEES3_ET0_T_SB_SA_.exit.i
@@ -630,7 +630,9 @@ _ZNSt6vectorIbSaIbEEC2EmRKbRKS0_.exit:            ; preds = %bb.x, %bb.z, %._cri
 _ZNSt13_Bit_iteratorppEv.exit.i.i.preheader.lr.ph: ; preds = %_ZNSt6vectorIbSaIbEEC2EmRKbRKS0_.exit
   %i.qn = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.qo = getelementptr inbounds nuw i8, ptr %5, i64 16
-  %i.qp = extractelement <2 x double> %i.q, i64 0
+  %i.qp = extractelement <2 x double> %i.q, i64 0 ; 2 uses
+  %12 = shufflevector <2 x double> %i.q, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
+  %13 = insertelement <2 x double> %12, double %.sroa.0529.0, i64 1
   %i.qq = extractelement <2 x double> %i.q, i64 1
   br label %_ZNSt13_Bit_iteratorppEv.exit.i.i
 
@@ -743,9 +745,9 @@ bb.bl:                                            ; preds = %.lr.ph643
   %i.sq = fmul double %i.sn, %i.sp
   %i.sr = extractelement <2 x double> %i.sl, i64 1
   %i.ss = fmul double %i.sn, %i.sr
-  %i.st = fsub double %i.so, %.sroa.0529.0        ; 2 uses
-  %i.su = fsub double %i.sq, %i.qp                ; 2 uses
-  %i.sv = fsub double %i.ss, %i.qq                ; 2 uses
+  %i.st = fsub double %i.so, %i.qp                ; 2 uses
+  %i.su = fsub double %i.sq, %i.qq                ; 2 uses
+  %i.sv = fsub double %i.ss, %.sroa.0529.0        ; 2 uses
   %i.sw = fmul double %i.su, %i.su
   %i.sx = call double @llvm.fmuladd.f64(double %i.st, double %i.st, double %i.sw)
   %i.sy = call noundef double @llvm.fmuladd.f64(double %i.sv, double %i.sv, double %i.sx) ; 2 uses
@@ -794,11 +796,11 @@ bb.bo:                                            ; preds = %._crit_edge644
   %i.ts = uitofp i32 %i.tg to double
   %i.tt = fdiv double 1.000000e+00, %i.ts         ; 2 uses
   %i.tu = fmul double %i.tt, %.lcssa.i268
-  %i.tv = fsub double %i.tu, %.sroa.0529.0        ; 4 uses
+  %i.tv = fsub double %i.tu, %i.qp                ; 4 uses
   %i.tw = insertelement <2 x double> poison, double %i.tt, i64 0
   %i.tx = shufflevector <2 x double> %i.tw, <2 x double> poison, <2 x i32> zeroinitializer
   %i.ty = fmul <2 x double> %i.tx, %i.tr
-  %i.tz = fsub <2 x double> %i.ty, %i.q           ; 5 uses
+  %i.tz = fsub <2 x double> %i.ty, %13            ; 5 uses
   %foldExtExtBinop = fmul <2 x double> %i.tz, %i.tz
   %i.ua = extractelement <2 x double> %foldExtExtBinop, i64 0
   %i.ub = call double @llvm.fmuladd.f64(double %i.tv, double %i.tv, double %i.ua)

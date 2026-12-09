@@ -205,11 +205,12 @@ bb.a:
   br i1 %.not, label %._crit_edge.thread, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %bb.a
+  %smax = tail call i32 @llvm.smax.i32(i32 %i.a, i32 1) ; 4 uses
   %min.iters.check = icmp slt i32 %i.a, 8
   br i1 %min.iters.check, label %.lr.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.preheader
-  %n.vec = and i32 %i.a, 2147483640
+  %n.vec = and i32 %smax, 2147483640
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -328,16 +329,16 @@ middle.block:                                     ; preds = %vector.body
   %i.bh = sext i32 %i.bg to i64
   %i.bi = tail call noalias ptr @malloc(i64 noundef %i.bh) #25 ; 4 uses
   %i.bj = icmp sgt i32 %1, 0
-  %smax76 = tail call i32 @llvm.smax.i32(i32 %i.a, i32 1) ; 4 uses
+  %smax76 = tail call i32 @llvm.smax.i32(i32 %i.a, i32 1)
   br i1 %i.bj, label %.lr.ph60.split.us.preheader, label %.lr.ph60.split.preheader
 
 .lr.ph60.split.preheader:                         ; preds = %.lr.ph60
-  %xtraiter = and i32 %smax76, 1
+  %xtraiter = and i32 %smax, 1
   %i.bk = icmp slt i32 %i.a, 2
   br i1 %i.bk, label %.lr.ph60.split.epil.preheader, label %.lr.ph60.split.preheader.new
 
 .lr.ph60.split.preheader.new:                     ; preds = %.lr.ph60.split.preheader
-  %unroll_iter = and i32 %smax76, 2147483646
+  %unroll_iter = and i32 %smax, 2147483646
   br label %.lr.ph60.split
 
 .lr.ph60.split.us.preheader:                      ; preds = %.lr.ph60
@@ -522,7 +523,7 @@ bb.c:                                             ; preds = %.preheader.1, %.lr.
 .lr.ph60.split.epil.preheader:                    ; preds = %._crit_edge61.loopexit121.unr-lcssa, %.lr.ph60.split.preheader
   %.14257.epil.init = phi i32 [ 0, %.lr.ph60.split.preheader ], [ %i.do, %._crit_edge61.loopexit121.unr-lcssa ] ; 2 uses
   %.14556.epil.init = phi ptr [ %i.bi, %.lr.ph60.split.preheader ], [ %.3.1, %._crit_edge61.loopexit121.unr-lcssa ] ; 5 uses
-  %lcmp.mod127 = trunc i32 %smax76 to i1
+  %lcmp.mod127 = trunc i32 %smax to i1
   tail call void @llvm.assume(i1 %lcmp.mod127)
   %i.dp = lshr i32 %.14257.epil.init, 5
   %i.dq = zext nneg i32 %i.dp to i64

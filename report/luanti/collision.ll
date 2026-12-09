@@ -202,8 +202,9 @@ bb.ak:                                            ; preds = %bb.z, %bb.cd
   store float %i.gv, ptr %i.fa, align 4, !tbaa !37
   %i.gw = load <6 x float>, ptr %15, align 4, !tbaa !20
   %i.gx = shufflevector <6 x float> %i.gw, <6 x float> poison, <4 x i32> <i32 0, i32 2, i32 3, i32 5>
-  %16 = insertelement <2 x float> %i.gp, float %i.gt, i64 1
-  %i.gy = shufflevector <2 x float> %16, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
+  %16 = shufflevector <2 x float> %i.gp, <2 x float> poison, <4 x i32> <i32 0, i32 poison, i32 poison, i32 poison>
+  %17 = insertelement <4 x float> %16, float %i.gt, i64 1
+  %i.gy = shufflevector <4 x float> %17, <4 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
   %i.gz = fadd nsz <4 x float> %i.gy, %i.gx       ; 4 uses
   %i.ha = extractelement <4 x float> %i.gz, i64 0
   store float %i.ha, ptr %15, align 4, !tbaa !36
@@ -606,10 +607,10 @@ declare i64 @llvm.umax.i64(i64, i64) #2
 declare <2 x float> @llvm.fmuladd.v2f32(<2 x float>, <2 x float>, <2 x float>) #2
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x float> @llvm.trunc.v2f32(<2 x float>) #2
+declare <4 x float> @llvm.fmuladd.v4f32(<4 x float>, <4 x float>, <4 x float>) #2
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <4 x float> @llvm.fmuladd.v4f32(<4 x float>, <4 x float>, <4 x float>) #2
+declare <2 x float> @llvm.trunc.v2f32(<2 x float>) #2
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable "min-legal-vector-width"="64" "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

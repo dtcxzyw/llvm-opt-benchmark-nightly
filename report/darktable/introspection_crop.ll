@@ -204,61 +204,58 @@ bb.a:                                             ; preds = %.lr.ph
   br i1 %i.r, label %.lr.ph, label %.critedge
 
 .critedge:                                        ; preds = %bb.a, %.lr.ph, %.preheader
-  %i.s = phi <2 x i32> [ %i.g, %.preheader ], [ %i.k, %.lr.ph ], [ %i.o, %bb.a ] ; 2 uses
-  %i.t = extractelement <2 x i32> %i.s, i64 1     ; 3 uses
+  %i.s = phi <2 x i32> [ %i.g, %.preheader ], [ %i.k, %.lr.ph ], [ %i.o, %bb.a ] ; 3 uses
+  %i.t = extractelement <2 x i32> %i.s, i64 1
   %i.u = urem i32 %i.t, 6
   %i.v = icmp eq i32 %i.u, 0
-  %2 = extractelement <2 x i32> %i.s, i64 0       ; 2 uses
   br i1 %i.v, label %.lr.ph.1, label %.critedge.1
 
 .lr.ph.1:                                         ; preds = %.critedge, %bb.b
-  %.128.1 = phi i32 [ %5, %bb.b ], [ %2, %.critedge ] ; 3 uses
-  %.12427.1 = phi i32 [ %i.z, %bb.b ], [ %i.t, %.critedge ] ; 2 uses
-  %i.w = urem i32 %.128.1, 6
+  %2 = phi <2 x i32> [ %i.y, %bb.b ], [ %i.s, %.critedge ] ; 3 uses
+  %3 = extractelement <2 x i32> %2, i64 0
+  %i.w = urem i32 %3, 6
   %i.x = icmp eq i32 %i.w, 0
   br i1 %i.x, label %bb.b, label %.critedge.1
 
 bb.b:                                             ; preds = %.lr.ph.1
-  %3 = insertelement <2 x i32> poison, i32 %.128.1, i64 0
-  %4 = insertelement <2 x i32> %3, i32 %.12427.1, i64 1
-  %i.y = udiv exact <2 x i32> %4, splat (i32 6)   ; 2 uses
-  %i.z = extractelement <2 x i32> %i.y, i64 1     ; 3 uses
+  %i.y = udiv exact <2 x i32> %2, splat (i32 6)   ; 3 uses
+  %i.z = extractelement <2 x i32> %i.y, i64 1
   %i.aa = urem i32 %i.z, 6
   %i.ab = icmp eq i32 %i.aa, 0
-  %5 = extractelement <2 x i32> %i.y, i64 0       ; 2 uses
   br i1 %i.ab, label %.lr.ph.1, label %.critedge.1
 
 .critedge.1:                                      ; preds = %.lr.ph.1, %bb.b, %.critedge
-  %.124.lcssa.1 = phi i32 [ %i.t, %.critedge ], [ %.12427.1, %.lr.ph.1 ], [ %i.z, %bb.b ] ; 3 uses
-  %.1.lcssa.1 = phi i32 [ %2, %.critedge ], [ %.128.1, %.lr.ph.1 ], [ %5, %bb.b ] ; 2 uses
-  %i.ac = urem i32 %.124.lcssa.1, 5
+  %4 = phi <2 x i32> [ %i.s, %.critedge ], [ %2, %.lr.ph.1 ], [ %i.y, %bb.b ] ; 3 uses
+  %5 = extractelement <2 x i32> %4, i64 1
+  %i.ac = urem i32 %5, 5
   %i.ad = icmp eq i32 %i.ac, 0
   br i1 %i.ad, label %.lr.ph.2, label %.critedge.2
 
 .lr.ph.2:                                         ; preds = %.critedge.1, %bb.c
-  %.128.2 = phi i32 [ %6, %bb.c ], [ %.1.lcssa.1, %.critedge.1 ] ; 3 uses
-  %.12427.2 = phi i32 [ %7, %bb.c ], [ %.124.lcssa.1, %.critedge.1 ] ; 2 uses
-  %i.ae = urem i32 %.128.2, 5
-  %6 = udiv exact i32 %.128.2, 5                  ; 2 uses
+  %6 = phi <2 x i32> [ %8, %bb.c ], [ %4, %.critedge.1 ] ; 3 uses
+  %7 = extractelement <2 x i32> %6, i64 0
+  %i.ae = urem i32 %7, 5
   %i.af = icmp eq i32 %i.ae, 0
   br i1 %i.af, label %bb.c, label %.critedge.2
 
 bb.c:                                             ; preds = %.lr.ph.2
-  %7 = udiv exact i32 %.12427.2, 5                ; 3 uses
-  %i.ag = urem i32 %7, 5
+  %8 = udiv exact <2 x i32> %6, splat (i32 5)     ; 3 uses
+  %9 = extractelement <2 x i32> %8, i64 1
+  %i.ag = urem i32 %9, 5
   %i.ah = icmp eq i32 %i.ag, 0
   br i1 %i.ah, label %.lr.ph.2, label %.critedge.2
 
 .critedge.2:                                      ; preds = %.lr.ph.2, %bb.c, %.critedge.1
-  %.124.lcssa.2 = phi i32 [ %.124.lcssa.1, %.critedge.1 ], [ %.12427.2, %.lr.ph.2 ], [ %7, %bb.c ] ; 3 uses
-  %.1.lcssa.2 = phi i32 [ %.1.lcssa.1, %.critedge.1 ], [ %.128.2, %.lr.ph.2 ], [ %6, %bb.c ] ; 2 uses
-  %i.ai = and i32 %.124.lcssa.2, 3
+  %10 = phi <2 x i32> [ %4, %.critedge.1 ], [ %6, %.lr.ph.2 ], [ %8, %bb.c ] ; 2 uses
+  %11 = extractelement <2 x i32> %10, i64 1       ; 3 uses
+  %i.ai = and i32 %11, 3
   %i.aj = icmp eq i32 %i.ai, 0
+  %12 = extractelement <2 x i32> %10, i64 0       ; 2 uses
   br i1 %i.aj, label %.lr.ph.3, label %.critedge.3
 
 .lr.ph.3:                                         ; preds = %.critedge.2, %bb.d
-  %.128.3 = phi i32 [ %i.an, %bb.d ], [ %.1.lcssa.2, %.critedge.2 ] ; 3 uses
-  %.12427.3 = phi i32 [ %i.am, %bb.d ], [ %.124.lcssa.2, %.critedge.2 ] ; 3 uses
+  %.128.3 = phi i32 [ %i.an, %bb.d ], [ %12, %.critedge.2 ] ; 3 uses
+  %.12427.3 = phi i32 [ %i.am, %bb.d ], [ %11, %.critedge.2 ] ; 3 uses
   %i.ak = and i32 %.128.3, 3
   %i.al = icmp eq i32 %i.ak, 0
   br i1 %i.al, label %bb.d, label %.critedge.3
@@ -271,29 +268,42 @@ bb.d:                                             ; preds = %.lr.ph.3
   br i1 %i.ap, label %.lr.ph.3, label %.critedge.3
 
 .critedge.3:                                      ; preds = %.lr.ph.3, %bb.d, %.critedge.2
-  %.124.lcssa.3 = phi i32 [ %.124.lcssa.2, %.critedge.2 ], [ %.12427.3, %.lr.ph.3 ], [ %i.am, %bb.d ] ; 3 uses
-  %.1.lcssa.3 = phi i32 [ %.1.lcssa.2, %.critedge.2 ], [ %.128.3, %.lr.ph.3 ], [ %i.an, %bb.d ] ; 2 uses
+  %.124.lcssa.3 = phi i32 [ %11, %.critedge.2 ], [ %.12427.3, %.lr.ph.3 ], [ %i.am, %bb.d ] ; 3 uses
+  %.1.lcssa.3 = phi i32 [ %12, %.critedge.2 ], [ %.128.3, %.lr.ph.3 ], [ %i.an, %bb.d ] ; 2 uses
   %i.aq = urem i32 %.124.lcssa.3, 3
   %i.ar = icmp eq i32 %i.aq, 0
-  br i1 %i.ar, label %.lr.ph.4, label %.critedge.4
+  br i1 %i.ar, label %.lr.ph.4.preheader, label %.critedge.4
 
-.lr.ph.4:                                         ; preds = %.critedge.3, %bb.e
-  %.128.4 = phi i32 [ %8, %bb.e ], [ %.1.lcssa.3, %.critedge.3 ] ; 3 uses
-  %.12427.4 = phi i32 [ %9, %bb.e ], [ %.124.lcssa.3, %.critedge.3 ] ; 2 uses
-  %i.as = urem i32 %.128.4, 3
-  %8 = udiv exact i32 %.128.4, 3                  ; 2 uses
+.lr.ph.4.preheader:                               ; preds = %.critedge.3
+  %13 = insertelement <2 x i32> poison, i32 %.1.lcssa.3, i64 0
+  %14 = insertelement <2 x i32> %13, i32 %.124.lcssa.3, i64 1
+  br label %.lr.ph.4
+
+.lr.ph.4:                                         ; preds = %.lr.ph.4.preheader, %bb.e
+  %15 = phi <2 x i32> [ %17, %bb.e ], [ %14, %.lr.ph.4.preheader ] ; 3 uses
+  %16 = extractelement <2 x i32> %15, i64 0       ; 2 uses
+  %i.as = urem i32 %16, 3
   %i.at = icmp eq i32 %i.as, 0
-  br i1 %i.at, label %bb.e, label %.critedge.4
+  br i1 %i.at, label %bb.e, label %.critedge.4.loopexit.split.loop.exit38
 
 bb.e:                                             ; preds = %.lr.ph.4
-  %9 = udiv exact i32 %.12427.4, 3                ; 3 uses
-  %i.au = urem i32 %9, 3
+  %17 = udiv exact <2 x i32> %15, splat (i32 3)   ; 3 uses
+  %18 = extractelement <2 x i32> %17, i64 1       ; 2 uses
+  %i.au = urem i32 %18, 3
   %i.av = icmp eq i32 %i.au, 0
-  br i1 %i.av, label %.lr.ph.4, label %.critedge.4
+  br i1 %i.av, label %.lr.ph.4, label %.critedge.4.loopexit.split.loop.exit
 
-.critedge.4:                                      ; preds = %.lr.ph.4, %bb.e, %.critedge.3
-  %.124.lcssa.4 = phi i32 [ %.124.lcssa.3, %.critedge.3 ], [ %.12427.4, %.lr.ph.4 ], [ %9, %bb.e ] ; 3 uses
-  %.1.lcssa.4 = phi i32 [ %.1.lcssa.3, %.critedge.3 ], [ %.128.4, %.lr.ph.4 ], [ %8, %bb.e ] ; 2 uses
+.critedge.4.loopexit.split.loop.exit:             ; preds = %bb.e
+  %19 = extractelement <2 x i32> %17, i64 0
+  br label %.critedge.4
+
+.critedge.4.loopexit.split.loop.exit38:           ; preds = %.lr.ph.4
+  %20 = extractelement <2 x i32> %15, i64 1
+  br label %.critedge.4
+
+.critedge.4:                                      ; preds = %.critedge.4.loopexit.split.loop.exit, %.critedge.4.loopexit.split.loop.exit38, %.critedge.3
+  %.124.lcssa.4 = phi i32 [ %.124.lcssa.3, %.critedge.3 ], [ %18, %.critedge.4.loopexit.split.loop.exit ], [ %20, %.critedge.4.loopexit.split.loop.exit38 ] ; 3 uses
+  %.1.lcssa.4 = phi i32 [ %.1.lcssa.3, %.critedge.3 ], [ %19, %.critedge.4.loopexit.split.loop.exit ], [ %16, %.critedge.4.loopexit.split.loop.exit38 ] ; 2 uses
   %i.aw = and i32 %.124.lcssa.4, 1
   %i.ax = icmp eq i32 %i.aw, 0
   br i1 %i.ax, label %.lr.ph.5, label %.critedge.5

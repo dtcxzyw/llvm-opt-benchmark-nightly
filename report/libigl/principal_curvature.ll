@@ -205,7 +205,7 @@ _ZNK5Eigen9DenseBaseINS_5BlockINS_6MatrixIdLi1ELin1ELi1ELi1ELin1EEELi1ELin1ELb0E
 _ZNK5Eigen9DenseBaseINS_5BlockINS_6MatrixIdLi1ELin1ELi1ELi1ELin1EEELi1ELin1ELb0EEEE8maxCoeffIlEEdPT_.exit: ; preds = %.preheader.i.i.i.i.epil.preheader, %_ZNK5Eigen9DenseBaseINS_5BlockINS_6MatrixIdLi1ELin1ELi1ELi1ELin1EEELi1ELin1ELb0EEEE8maxCoeffIlEEdPT_.exit.loopexit.unr-lcssa, %bb.ad
   %.sroa.7.2.i.i = phi double [ %i.je, %bb.ad ], [ %.sroa.7.1.i.i.1, %_ZNK5Eigen9DenseBaseINS_5BlockINS_6MatrixIdLi1ELin1ELi1ELi1ELin1EEELi1ELin1ELb0EEEE8maxCoeffIlEEdPT_.exit.loopexit.unr-lcssa ], [ %.sroa.7.1.i.i.epil, %.preheader.i.i.i.i.epil.preheader ] ; 2 uses
   %.sroa.5.2.i.i = phi i64 [ 0, %bb.ad ], [ %.sroa.5.1.i.i.1, %_ZNK5Eigen9DenseBaseINS_5BlockINS_6MatrixIdLi1ELin1ELi1ELi1ELin1EEELi1ELin1ELb0EEEE8maxCoeffIlEEdPT_.exit.loopexit.unr-lcssa ], [ %.sroa.5.1.i.i.epil, %.preheader.i.i.i.i.epil.preheader ] ; 3 uses
-  %i.js = add i64 %.sroa.5.2.i.i, %.073199        ; 6 uses
+  %i.js = add nuw i64 %.sroa.5.2.i.i, %.073199    ; 6 uses
   %i.jt = load i64, ptr %i.fo, align 8, !tbaa !939
   %i.ju = icmp eq i64 %i.jt, %.sroa.speculated.i
   br i1 %i.ju, label %bb.ae, label %bb.ag
@@ -608,13 +608,18 @@ _ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit: ; preds = %.lr.ph
   %i.bk = load double, ptr %i.bg, align 8, !tbaa !75
   %i.bl = load double, ptr %i.ac, align 8, !tbaa !75
   %i.bm = fmul double %i.bk, %i.bl
-  %i.bn = fadd double %i.bm, 0.000000e+00
+  %i.bn = fadd double %i.bm, 0.000000e+00         ; 2 uses
   %i.bo = icmp sgt i64 %.0.i.i, 0
-  %i.bp = insertelement <2 x double> <double poison, double 0.000000e+00>, double %i.bn, i64 0 ; 2 uses
+  %i.bp = insertelement <2 x double> <double poison, double 0.000000e+00>, double %i.bn, i64 0
   br i1 %i.bo, label %.lr.ph, label %._crit_edge
 
-._crit_edge:                                      ; preds = %.lr.ph, %_ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit
-  %i.bq = phi <2 x double> [ %i.bp, %_ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit ], [ %13, %.lr.ph ] ; 2 uses
+._crit_edge.loopexit:                             ; preds = %.lr.ph
+  %6 = insertelement <2 x double> poison, double %9, i64 0
+  %7 = insertelement <2 x double> %6, double %12, i64 1
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %_ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit
+  %i.bq = phi <2 x double> [ %i.bp, %_ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit ], [ %7, %._crit_edge.loopexit ] ; 2 uses
   %i.br = icmp sgt i64 %i.aq, 1
   br i1 %i.br, label %.lr.ph213.preheader, label %.preheader200
 
@@ -627,7 +632,8 @@ _ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit: ; preds = %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit, %.lr.ph
   %.0144203 = phi i64 [ %i.cj, %.lr.ph ], [ %i.ah, %_ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit ] ; 5 uses
-  %6 = phi <2 x double> [ %13, %.lr.ph ], [ %i.bp, %_ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit ]
+  %.0195202 = phi double [ %9, %.lr.ph ], [ %i.bn, %_ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit ]
+  %.0197201 = phi double [ %12, %.lr.ph ], [ 0.000000e+00, %_ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit ]
   %i.bw = getelementptr inbounds nuw [8 x i8], ptr %i.t, i64 %.0144203 ; 2 uses
   %i.bx = load double, ptr %i.bw, align 8, !tbaa !75
   %i.by = fmul double %i.z, %i.bx
@@ -640,18 +646,16 @@ _ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit: ; preds = %.lr.ph
   %i.cf = fadd double %i.ce, %i.cc
   store double %i.cf, ptr %i.cd, align 8, !tbaa !75
   %i.cg = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %.0144203
-  %7 = load double, ptr %i.bw, align 8, !tbaa !75
-  %i.ch = load double, ptr %i.cg, align 8, !tbaa !75
-  %i.ci = load double, ptr %i.bz, align 8, !tbaa !75
-  %8 = insertelement <2 x double> poison, double %i.ch, i64 0
-  %9 = shufflevector <2 x double> %8, <2 x double> poison, <2 x i32> zeroinitializer
-  %10 = insertelement <2 x double> poison, double %7, i64 0
-  %11 = insertelement <2 x double> %10, double %i.ci, i64 1
-  %12 = fmul <2 x double> %9, %11
-  %13 = fadd <2 x double> %6, %12                 ; 2 uses
+  %i.ch = load double, ptr %i.bw, align 8, !tbaa !75
+  %i.ci = load double, ptr %i.cg, align 8, !tbaa !75 ; 2 uses
+  %8 = fmul double %i.ch, %i.ci
+  %9 = fadd double %.0195202, %8                  ; 2 uses
+  %10 = load double, ptr %i.bz, align 8, !tbaa !75
+  %11 = fmul double %i.ci, %10
+  %12 = fadd double %.0197201, %11                ; 2 uses
   %i.cj = add nuw nsw i64 %.0144203, 1            ; 2 uses
   %i.ck = icmp slt i64 %i.cj, %i.ap
-  br i1 %i.ck, label %.lr.ph, label %._crit_edge, !llvm.loop !1714
+  br i1 %i.ck, label %.lr.ph, label %._crit_edge.loopexit, !llvm.loop !1714
 
 .preheader200:                                    ; preds = %.lr.ph213, %._crit_edge
   %.0199.lcssa = phi <2 x double> [ zeroinitializer, %._crit_edge ], [ %i.da, %.lr.ph213 ] ; 2 uses
@@ -983,10 +987,9 @@ _ZN5Eigen8internal13first_alignedILi16EdlEET1_PKT0_S2_.exit.i.i.i.i.i.i.i.i.i.i.
   %i.cf = lshr exact i64 %i.ce, 3
   %i.cg = and i64 %i.cf, 1
   %i.ch = call i64 @llvm.smin.i64(i64 %i.cg, i64 %i.cb) ; 7 uses
-  %i.ci = sub i64 %i.cb, %i.ch                    ; 3 uses
-  %11 = sdiv i64 %i.ci, 2                         ; 2 uses
-  %12 = shl nsw i64 %11, 1                        ; 2 uses
-  %i.cj = add i64 %12, %i.ch                      ; 2 uses
+  %i.ci = sub nsw i64 %i.cb, %i.ch                ; 4 uses
+  %11 = and i64 %i.ci, -2
+  %i.cj = add i64 %11, %i.ch                      ; 2 uses
   %i.ck = icmp sgt i64 %i.ch, 0
   br i1 %i.ck, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.preheader.i67, label %_ZN5Eigen8internal31unaligned_dense_assignment_loopILb0EE3runINS0_31generic_dense_assignment_kernelINS0_9evaluatorINS_5BlockINS6_INS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEELi2ELi1ELb1EEELin1ELi1ELb0EEEEENS5_INS_14CwiseNullaryOpINS0_18scalar_constant_opIdEENS7_IdLin1ELi1ELi0ELi2ELi1EEEEEEENS0_9assign_opIddEELi0EEEEEvRT_ll.exit.i.i.i.i.i.i.i.i.i.i.i.i60
 
@@ -1016,12 +1019,13 @@ _ZN5Eigen8internal31unaligned_dense_assignment_loopILb0EE3runINS0_31generic_dens
   br i1 %i.ct, label %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i.i.preheader.i62, label %_ZN5Eigen9DenseBaseINS_5BlockINS1_INS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEELi2ELi1ELb1EEELin1ELi1ELb0EEEE7setZeroEv.exit68
 
 .lr.ph.i17.i.i.i.i.i.i.i.i.i.i.i.preheader.i62:   ; preds = %._crit_edge.i.i.i.i.i.i.i.i.i.i.i.i61
-  %i.cu = shl i64 %11, 4
+  %i.cu = shl i64 %i.ci, 3
+  %12 = and i64 %i.cu, -16
   %i.cv = shl nuw i64 %i.ch, 3
-  %i.cw = getelementptr i8, ptr %i.cd, i64 %i.cu
+  %i.cw = getelementptr i8, ptr %i.cd, i64 %12
   %scevgep1.i63 = getelementptr i8, ptr %i.cw, i64 %i.cv
-  %13 = sub i64 %i.ci, %12
-  %14 = shl nuw i64 %13, 3
+  %13 = shl i64 %i.ci, 3
+  %14 = and i64 %13, 8
   call void @llvm.memset.p0.i64(ptr align 8 %scevgep1.i63, i8 0, i64 %14, i1 false), !tbaa !75
   br label %_ZN5Eigen9DenseBaseINS_5BlockINS1_INS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEELi2ELi1ELb1EEELin1ELi1ELb0EEEE7setZeroEv.exit68
 

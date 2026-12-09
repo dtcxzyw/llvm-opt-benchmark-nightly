@@ -205,15 +205,28 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %1 = load <8 x i64>, ptr %i.b, align 8, !tbaa !37
-  %2 = tail call range(i64 0, 65) <8 x i64> @llvm.ctpop.v8i64(<8 x i64> %1)
-  %i.c = tail call i64 @llvm.vector.reduce.add.v8i64(<8 x i64> %2)
-  %i.d = trunc nuw nsw i64 %i.c to i32            ; 2 uses
-  store i32 %i.d, ptr %0, align 8, !tbaa !42
+  %1 = load <2 x i64>, ptr %i.b, align 8, !tbaa !37
+  %2 = tail call range(i64 0, 65) <2 x i64> @llvm.ctpop.v2i64(<2 x i64> %1)
+  %3 = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %2)
+  %4 = trunc nuw nsw i64 %3 to i32
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %6 = load <4 x i64>, ptr %5, align 8, !tbaa !37
+  %7 = tail call range(i64 0, 65) <4 x i64> @llvm.ctpop.v4i64(<4 x i64> %6)
+  %8 = getelementptr inbounds nuw i8, ptr %0, i64 56
+  %i.c = tail call i64 @llvm.vector.reduce.add.v4i64(<4 x i64> %7)
+  %i.d = trunc nuw nsw i64 %i.c to i32
+  %9 = load <2 x i64>, ptr %8, align 8, !tbaa !37
+  %10 = tail call range(i64 0, 65) <2 x i64> @llvm.ctpop.v2i64(<2 x i64> %9)
+  %11 = trunc nuw nsw <2 x i64> %10 to <2 x i32>
+  %12 = insertelement <2 x i32> poison, i32 %i.d, i64 0
+  %13 = insertelement <2 x i32> %12, i32 %4, i64 1
+  %14 = add nuw nsw <2 x i32> %13, %11
+  %op.rdx3 = tail call i32 @llvm.vector.reduce.add.v2i32(<2 x i32> %14) ; 2 uses
+  store i32 %op.rdx3, ptr %0, align 8, !tbaa !42
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %.0 = phi i32 [ %i.d, %bb.b ], [ %i.a, %bb.a ]
+  %.0 = phi i32 [ %op.rdx3, %bb.b ], [ %i.a, %bb.a ]
   ret i32 %.0
 }
 
@@ -616,10 +629,19 @@ declare i32 @llvm.smax.i32(i32, i32) #2
 declare void @llvm.assume(i1 noundef) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <8 x i64> @llvm.ctpop.v8i64(<8 x i64>) #2
+declare <4 x i64> @llvm.ctpop.v4i64(<4 x i64>) #2
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.vector.reduce.add.v8i64(<8 x i64>) #2
+declare <2 x i64> @llvm.ctpop.v2i64(<2 x i64>) #2
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.vector.reduce.add.v4i64(<4 x i64>) #2
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.vector.reduce.add.v2i32(<2 x i32>) #2
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.vector.reduce.add.v2i64(<2 x i64>) #2
 
 attributes #0 = { mustprogress nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

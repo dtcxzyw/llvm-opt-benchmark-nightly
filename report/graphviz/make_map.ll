@@ -205,7 +205,8 @@ define internal fastcc range(i32 -1, 1) i32 @make_map_internal(i1 noundef zeroex
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p) #19
-  %i.r = load <2 x double>, ptr %3, align 8, !tbaa !24 ; 6 uses
+  %i.r = load <2 x double>, ptr %3, align 8, !tbaa !24 ; 5 uses
+  %18 = shufflevector <2 x double> %i.r, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
   %i.s = icmp sgt i32 %1, 0                       ; 2 uses
   br i1 %i.s, label %.preheader572.preheader, label %._crit_edge
 
@@ -274,19 +275,23 @@ middle.block:                                     ; preds = %vector.body
   %i.ay = select i1 %i.ao, <2 x double> %vec.phi1114, <2 x double> %i.ab
   %i.az = select i1 %i.ao, i64 %index, i64 %n.vec
   %rdx.minmax = tail call nsz <2 x double> @llvm.maxnum.v2f64(<2 x double> %i.ar, <2 x double> %i.as)
-  %i.ba = tail call nsz double @llvm.vector.reduce.fmax.v2f64(<2 x double> %rdx.minmax)
+  %i.ba = tail call nsz double @llvm.vector.reduce.fmax.v2f64(<2 x double> %rdx.minmax) ; 2 uses
   %rdx.minmax1118 = tail call nsz <2 x double> @llvm.maxnum.v2f64(<2 x double> %i.at, <2 x double> %i.au)
-  %i.bb = tail call nsz double @llvm.vector.reduce.fmax.v2f64(<2 x double> %rdx.minmax1118)
+  %i.bb = tail call nsz double @llvm.vector.reduce.fmax.v2f64(<2 x double> %rdx.minmax1118) ; 2 uses
   %rdx.minmax1119 = tail call nsz <2 x double> @llvm.minnum.v2f64(<2 x double> %i.av, <2 x double> %i.aw)
-  %i.bc = tail call nsz double @llvm.vector.reduce.fmin.v2f64(<2 x double> %rdx.minmax1119)
+  %i.bc = tail call nsz double @llvm.vector.reduce.fmin.v2f64(<2 x double> %rdx.minmax1119) ; 2 uses
   %rdx.minmax1120 = tail call nsz <2 x double> @llvm.minnum.v2f64(<2 x double> %i.ax, <2 x double> %i.ay)
-  %i.bd = tail call nsz double @llvm.vector.reduce.fmin.v2f64(<2 x double> %rdx.minmax1120)
+  %i.bd = tail call nsz double @llvm.vector.reduce.fmin.v2f64(<2 x double> %rdx.minmax1120) ; 2 uses
   %cmp.n = icmp ne i64 %n.vec, %wide.trip.count
   %.not1320 = or i1 %cmp.n, %i.ao
+  %19 = insertelement <4 x double> poison, double %i.bb, i64 0
+  %20 = insertelement <4 x double> %19, double %i.ba, i64 1
+  %21 = insertelement <4 x double> %20, double %i.bd, i64 2
+  %22 = insertelement <4 x double> %21, double %i.bc, i64 3
   %i.be = insertelement <2 x double> poison, double %i.bb, i64 0
-  %i.bf = insertelement <2 x double> %i.be, double %i.ba, i64 1 ; 2 uses
+  %i.bf = insertelement <2 x double> %i.be, double %i.ba, i64 1
   %i.bg = insertelement <2 x double> poison, double %i.bd, i64 0
-  %i.bh = insertelement <2 x double> %i.bg, double %i.bc, i64 1 ; 2 uses
+  %i.bh = insertelement <2 x double> %i.bg, double %i.bc, i64 1
   br i1 %.not1320, label %.preheader572.preheader1379, label %._crit_edge
 
 .preheader572.preheader1379:                      ; preds = %.preheader572.preheader, %middle.block
@@ -306,12 +311,17 @@ middle.block:                                     ; preds = %vector.body
   %i.bo = tail call nsz <2 x double> @llvm.minnum.v2f64(<2 x double> %i.bj, <2 x double> %i.bm) ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %._crit_edge, label %.preheader572, !llvm.loop !86
+  br i1 %exitcond.not, label %._crit_edge.loopexit, label %.preheader572, !llvm.loop !86
 
-._crit_edge:                                      ; preds = %.preheader572, %middle.block, %.preheader573
-  %18 = phi <2 x double> [ %i.r, %.preheader573 ], [ %i.bf, %middle.block ], [ %i.bn, %.preheader572 ] ; 5 uses
-  %19 = phi <2 x double> [ %i.r, %.preheader573 ], [ %i.bh, %middle.block ], [ %i.bo, %.preheader572 ] ; 5 uses
-  %i.bp = fsub <2 x double> %18, %19              ; 6 uses
+._crit_edge.loopexit:                             ; preds = %.preheader572
+  %23 = shufflevector <2 x double> %i.bn, <2 x double> %i.bo, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %middle.block, %.preheader573
+  %24 = phi <4 x double> [ %18, %.preheader573 ], [ %22, %middle.block ], [ %23, %._crit_edge.loopexit ] ; 3 uses
+  %25 = shufflevector <4 x double> %24, <4 x double> poison, <2 x i32> <i32 0, i32 1> ; 5 uses
+  %26 = shufflevector <4 x double> %24, <4 x double> poison, <2 x i32> <i32 2, i32 3> ; 5 uses
+  %i.bp = fsub <2 x double> %25, %26              ; 6 uses
   %i.bq = extractelement <2 x double> %i.bp, i64 0 ; 2 uses
   %shift = shufflevector <2 x double> %i.bp, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
   %foldExtExtBinop = fmul <2 x double> %i.bp, %shift ; 2 uses
@@ -714,17 +724,17 @@ bb.aa:                                            ; preds = %bb.z
   %i.id = insertelement <2 x double> poison, double %i.ia, i64 0
   %i.ie = shufflevector <2 x double> %i.id, <2 x double> poison, <2 x i32> zeroinitializer
   %i.if = call nsz <2 x double> @llvm.maxnum.v2f64(<2 x double> %i.ic, <2 x double> %i.ie) ; 2 uses
-  %i.ig = fsub <2 x double> %19, %i.if
-  %i.ih = fadd <2 x double> %i.if, %18
+  %i.ig = fsub <2 x double> %26, %i.if
+  %i.ih = fadd <2 x double> %i.if, %25
   br label %bb.ac
 
 bb.ab:                                            ; preds = %bb.z
   %i.ii = insertelement <2 x double> poison, double %6, i64 0
   %i.ij = shufflevector <2 x double> %i.ii, <2 x double> poison, <2 x i32> zeroinitializer
-  %i.ik = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.bp, <2 x double> %i.ij, <2 x double> %19)
+  %i.ik = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.bp, <2 x double> %i.ij, <2 x double> %26)
   %i.il = insertelement <2 x double> poison, double %i.ib, i64 0
   %i.im = shufflevector <2 x double> %i.il, <2 x double> poison, <2 x i32> zeroinitializer
-  %i.in = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.bp, <2 x double> %i.im, <2 x double> %18)
+  %i.in = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.bp, <2 x double> %i.im, <2 x double> %25)
   br label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab, %bb.aa
@@ -737,8 +747,8 @@ bb.ac:                                            ; preds = %bb.ab, %bb.aa
 .thread1017:                                      ; preds = %.preheader567
   %i.ir = insertelement <2 x double> poison, double %6, i64 0
   %i.is = shufflevector <2 x double> %i.ir, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
-  %i.it = fsub <2 x double> %19, %i.is            ; 2 uses
-  %i.iu = fadd <2 x double> %i.is, %18            ; 2 uses
+  %i.it = fsub <2 x double> %26, %i.is            ; 2 uses
+  %i.iu = fadd <2 x double> %i.is, %25            ; 2 uses
   %i.iv = load i8, ptr @Verbose, align 1, !tbaa !35
   %.not4831022 = icmp eq i8 %i.iv, 0
   br i1 %.not4831022, label %bb.ag, label %.thread1031
@@ -763,8 +773,8 @@ bb.af:                                            ; preds = %bb.ad
   br label %bb.ag
 
 bb.ag:                                            ; preds = %.thread1017, %.thread1031, %bb.af, %bb.ae, %bb.ac
-  %i.jd = phi <2 x double> [ %i.iu, %.thread1017 ], [ %i.iu, %.thread1031 ], [ %i.io, %bb.af ], [ %i.io, %bb.ae ], [ %i.io, %bb.ac ] ; 4 uses
-  %i.je = phi <2 x double> [ %i.it, %.thread1017 ], [ %i.it, %.thread1031 ], [ %i.ip, %bb.af ], [ %i.ip, %bb.ae ], [ %i.ip, %bb.ac ] ; 6 uses
+  %i.jd = phi <2 x double> [ %i.iu, %.thread1017 ], [ %i.iu, %.thread1031 ], [ %i.io, %bb.af ], [ %i.io, %bb.ae ], [ %i.io, %bb.ac ] ; 5 uses
+  %i.je = phi <2 x double> [ %i.it, %.thread1017 ], [ %i.it, %.thread1031 ], [ %i.ip, %bb.af ], [ %i.ip, %bb.ae ], [ %i.ip, %bb.ac ] ; 7 uses
   %i.jf = icmp slt i32 %.0420, 0
   br i1 %i.jf, label %bb.ah, label %bb.ai
 
@@ -987,6 +997,7 @@ bb.bc:                                            ; preds = %.preheader564, %.pr
   %.0418.lcssa = phi i32 [ 0, %gv_recalloc.exit ], [ %.1419, %bb.bc ] ; 3 uses
   %i.mo = load i8, ptr @Verbose, align 1, !tbaa !35
   %.not484 = icmp eq i8 %i.mo, 0
+  %27 = shufflevector <2 x double> %i.jd, <2 x double> %i.je, <2 x i32> <i32 0, i32 3> ; 2 uses
   br i1 %.not484, label %gv_calloc.exit513, label %bb.bd
 
 bb.bd:                                            ; preds = %._crit_edge642
@@ -997,6 +1008,7 @@ bb.bd:                                            ; preds = %._crit_edge642
 bb.be:                                            ; preds = %bb.y
   %i.mr = call noalias dereferenceable_or_null(64) ptr @calloc(i64 noundef 8, i64 noundef 8) #22 ; 2 uses
   %i.ms = icmp eq ptr %i.mr, null
+  %28 = shufflevector <4 x double> %24, <4 x double> poison, <2 x i32> <i32 0, i32 3>
   br i1 %i.ms, label %bb.bf, label %gv_calloc.exit513
 
 bb.bf:                                            ; preds = %bb.be
@@ -1011,9 +1023,10 @@ gv_calloc.exit513:                                ; preds = %bb.be, %._crit_edge
   %.0435 = phi ptr [ %i.mr, %bb.be ], [ %i.kg, %._crit_edge642 ], [ %i.kg, %bb.bd ] ; 25 uses
   %.2434 = phi ptr [ %.0432, %bb.be ], [ %.1433, %._crit_edge642 ], [ %.1433, %bb.bd ] ; 12 uses
   %.2422 = phi i32 [ 0, %bb.be ], [ %.0418.lcssa, %._crit_edge642 ], [ %.0418.lcssa, %bb.bd ] ; 3 uses
-  %i.mv = phi <2 x double> [ %18, %bb.be ], [ %i.jd, %._crit_edge642 ], [ %i.jd, %bb.bd ] ; 4 uses
-  %i.mw = phi <2 x double> [ %19, %bb.be ], [ %i.je, %._crit_edge642 ], [ %i.je, %bb.bd ] ; 3 uses
-  %foldExtExtBinop1332 = fsub <2 x double> %i.mv, %i.mw
+  %29 = phi <2 x double> [ %25, %bb.be ], [ %i.jd, %._crit_edge642 ], [ %i.jd, %bb.bd ] ; 3 uses
+  %i.mv = phi <2 x double> [ %26, %bb.be ], [ %i.je, %._crit_edge642 ], [ %i.je, %bb.bd ] ; 2 uses
+  %i.mw = phi <2 x double> [ %28, %bb.be ], [ %27, %._crit_edge642 ], [ %27, %bb.bd ]
+  %foldExtExtBinop1332 = fsub <2 x double> %29, %i.mv
   %i.mx = shl i32 %.2422, 1                       ; 4 uses
   %i.my = sext i32 %i.mx to i64                   ; 2 uses
   %i.mz = getelementptr inbounds [8 x i8], ptr %.0435, i64 %i.my
@@ -1032,12 +1045,11 @@ gv_calloc.exit513:                                ; preds = %bb.be, %._crit_edge
   %i.nm = sext i32 %i.nl to i64
   %i.nn = getelementptr inbounds [8 x i8], ptr %.0435, i64 %i.nm
   %i.no = insertelement <2 x double> %foldExtExtBinop1332, double -0.000000e+00, i64 1
-  %i.np = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.no, <2 x double> <double -2.000000e-01, double 0.000000e+00>, <2 x double> %i.mw) ; 2 uses
-  %i.nq = fsub <2 x double> %i.mv, %i.np
-  %20 = shufflevector <2 x double> %i.mv, <2 x double> %i.mw, <2 x i32> <i32 0, i32 3>
-  %i.nr = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.nq, <2 x double> <double 2.000000e-01, double -2.000000e-01>, <2 x double> %20) ; 3 uses
+  %i.np = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.no, <2 x double> <double -2.000000e-01, double 0.000000e+00>, <2 x double> %i.mv) ; 2 uses
+  %i.nq = fsub <2 x double> %29, %i.np
+  %i.nr = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.nq, <2 x double> <double 2.000000e-01, double -2.000000e-01>, <2 x double> %i.mw) ; 3 uses
   %i.ns = extractelement <2 x double> %i.nr, i64 1 ; 2 uses
-  %i.nt = extractelement <2 x double> %i.mv, i64 1 ; 2 uses
+  %i.nt = extractelement <2 x double> %29, i64 1  ; 2 uses
   %i.nu = fsub double %i.nt, %i.ns
   %i.nv = call double @llvm.fmuladd.f64(double %i.nu, double 2.000000e-01, double %i.nt) ; 2 uses
   %i.nw = extractelement <2 x double> %i.np, i64 0 ; 2 uses

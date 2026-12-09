@@ -204,7 +204,7 @@ _RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueINtNtCs6i54tJFfzR_5alloc4sync3ArcINtNtBG
 define void @_RNvMs_NtNtNtCs5XgW7KoffLW_12opendal_core5types8operator8operatorNtB4_8Operator12apply_layers(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([48 x i8]) align 8 captures(none) dereferenceable(48) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(16) %1, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(32) %2, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) %3, i64 noundef range(i64 0, 576460752303423488) %4) unnamed_addr #0 personality ptr @rust_eh_personality !guid !1811 {
 bb.a:
   %i.a = alloca [40 x i8], align 8                ; 5 uses
-  %i.b = alloca [32 x i8], align 16               ; 8 uses
+  %i.b = alloca [32 x i8], align 16               ; 9 uses
   %i.c = alloca [16 x i8], align 8                ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   %i.d = load ptr, ptr %1, align 8, !nonnull !6, !noundef !6 ; 3 uses
@@ -252,13 +252,15 @@ _RINvXs2J_NtNtCsgxBkk5gSRhY_4core5slice4iterINtB7_4IterINtNtCs6i54tJFfzR_5alloc4
   %i.aa = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   store ptr %i.y, ptr %i.aa, align 8
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1814)
-  %i.ab = load ptr, ptr %2, align 8, !alias.scope !1814, !nonnull !6, !noundef !6
+  %i.ab = load ptr, ptr %2, align 8, !alias.scope !1814, !nonnull !6, !noundef !6 ; 2 uses
   %i.ac = atomicrmw add ptr %i.ab, i64 1 monotonic, align 8, !noalias !1815
   %i.ad = icmp slt i64 %i.ac, 0
   br i1 %i.ad, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %_RINvXs2J_NtNtCsgxBkk5gSRhY_4core5slice4iterINtB7_4IterINtNtCs6i54tJFfzR_5alloc4sync3ArcDNtNtNtCs5XgW7KoffLW_12opendal_core3raw5layer5LayerEL_EENtNtNtNtBb_4iter6traits8iterator8Iterator4foldIBR_DNtNtB1s_8accessor10ServiceDynEL_ENCNvMs_NtNtNtB1u_5types8operator8operatorNtB3K_8Operator12apply_layers0EB1u_.exit
-  %i.ae = load <2 x ptr>, ptr %2, align 8, !alias.scope !1814 ; 2 uses
+  %5 = getelementptr inbounds nuw i8, ptr %2, i64 8
+  %6 = load ptr, ptr %5, align 8, !alias.scope !1814, !nonnull !6, !align !14, !noundef !6
+  %i.ae = load <2 x ptr>, ptr %2, align 8, !alias.scope !1814
   %i.af = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
   %i.ag = load ptr, ptr %i.af, align 8, !alias.scope !1814, !nonnull !6, !noundef !6 ; 2 uses
   %i.ah = atomicrmw add ptr %i.ag, i64 1 monotonic, align 8, !noalias !1815
@@ -297,7 +299,9 @@ bb.k:                                             ; preds = %bb.j
   %i.an = getelementptr inbounds nuw i8, ptr %2, i64 24
   %i.ao = load ptr, ptr %i.an, align 8, !alias.scope !1814, !nonnull !6, !align !14, !noundef !6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !1817
-  store <2 x ptr> %i.ae, ptr %i.b, align 16, !noalias !1818
+  store ptr %i.ab, ptr %i.b, align 16, !noalias !1818
+  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
+  store ptr %6, ptr %.sroa.5.0..sroa_idx, align 8, !noalias !1818
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
   store ptr %i.ag, ptr %.sroa.6.0..sroa_idx, align 16, !noalias !1818
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 24

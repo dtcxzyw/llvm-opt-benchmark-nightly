@@ -202,11 +202,11 @@ _ZNSt15_Deque_iteratorIN7rocksdb18SeqnoToTimeMapping13SeqnoTimePairERS2_PS2_EppE
 .lr.ph223:                                        ; preds = %.preheader, %bb.am
   %.026222 = phi i64 [ %.127, %bb.am ], [ %i.as, %.preheader ] ; 2 uses
   %.sroa.0160.1221 = phi ptr [ %.sroa.0160.2, %bb.am ], [ %.sroa.0160.0.lcssa, %.preheader ] ; 19 uses
-  %.sroa.14161.1220 = phi ptr [ %.sroa.14161.2, %bb.am ], [ %.sroa.14161.0.lcssa, %.preheader ] ; 6 uses
+  %.sroa.14161.1220 = phi ptr [ %.sroa.14161.2, %bb.am ], [ %.sroa.14161.0.lcssa, %.preheader ] ; 9 uses
   %.sroa.23.1219 = phi ptr [ %.sroa.23.2, %bb.am ], [ %.sroa.23.0.lcssa, %.preheader ] ; 7 uses
   %i.ds = load i64, ptr %.sroa.0160.1221, align 8, !tbaa !212
   %i.dt = getelementptr inbounds nuw i8, ptr %.sroa.0160.1221, i64 8
-  %i.du = load <4 x ptr>, ptr %i.dt, align 8, !tbaa !44 ; 10 uses
+  %i.du = load <4 x ptr>, ptr %i.dt, align 8, !tbaa !44 ; 12 uses
   %i.dv = ptrtoint ptr %.sroa.14161.1220 to i64
   %i.dw = ptrtoint ptr %.sroa.0160.1221 to i64    ; 3 uses
   %i.dx = sub i64 %i.dv, %i.dw                    ; 2 uses
@@ -325,9 +325,9 @@ _ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPZN7rocksdb18SeqnoToTimeMapping1
 
 bb.t:                                             ; preds = %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPZN7rocksdb18SeqnoToTimeMapping15EnforceCapacityEbE16RemovalCandidateSt6vectorIS4_SaIS4_EEEENS0_5__ops15_Iter_comp_iterISt7greaterIS4_EEEEvT_SF_SF_RT0_.exit.i.i, %.lr.ph223
   %i.ft = getelementptr inbounds i8, ptr %.sroa.14161.1220, i64 -40 ; 3 uses
-  %i.fu = extractelement <4 x ptr> %i.du, i64 0   ; 4 uses
+  %i.fu = extractelement <4 x ptr> %i.du, i64 0   ; 6 uses
   %i.fv = ptrtoint ptr %i.fu to i64
-  %i.fw = extractelement <4 x ptr> %i.du, i64 1   ; 2 uses
+  %i.fw = extractelement <4 x ptr> %i.du, i64 1   ; 4 uses
   %i.fx = ptrtoint ptr %i.fw to i64
   %i.fy = sub i64 %i.fv, %i.fx
   %i.fz = ashr exact i64 %i.fy, 4                 ; 6 uses
@@ -480,7 +480,15 @@ bb.ah:                                            ; preds = %._crit_edge216
 bb.ai:                                            ; preds = %bb.ah
   store i64 %i.ht, ptr %i.ft, align 8, !tbaa !212
   %i.hx = getelementptr inbounds i8, ptr %.sroa.14161.1220, i64 -32
-  store <4 x ptr> %i.du, ptr %i.hx, align 8, !tbaa !44
+  store ptr %i.fu, ptr %i.hx, align 8, !tbaa !19
+  %5 = getelementptr inbounds i8, ptr %.sroa.14161.1220, i64 -24
+  store ptr %i.fw, ptr %5, align 8, !tbaa !20
+  %6 = getelementptr inbounds i8, ptr %.sroa.14161.1220, i64 -16
+  %7 = extractelement <4 x ptr> %i.du, i64 2
+  store ptr %7, ptr %6, align 8, !tbaa !21
+  %8 = getelementptr inbounds i8, ptr %.sroa.14161.1220, i64 -8
+  %9 = extractelement <4 x ptr> %i.du, i64 3
+  store ptr %9, ptr %8, align 8, !tbaa !22
   br label %_ZNSt6vectorIZN7rocksdb18SeqnoToTimeMapping15EnforceCapacityEbE16RemovalCandidateSaIS2_EE12emplace_backIJmRSt15_Deque_iteratorINS1_13SeqnoTimePairERS7_PS7_EEEERS2_DpOT_.exit.i
 
 bb.aj:                                            ; preds = %bb.ah
@@ -511,10 +519,18 @@ _ZNKSt6vectorIZN7rocksdb18SeqnoToTimeMapping15EnforceCapacityEbE16RemovalCandida
           to label %.noexc79 unwind label %.loopexit.split-lp.loopexit.split-lp ; 6 uses
 
 .noexc79:                                         ; preds = %_ZNKSt6vectorIZN7rocksdb18SeqnoToTimeMapping15EnforceCapacityEbE16RemovalCandidateSaIS2_EE12_M_check_lenEmPKc.exit.i.i.i68
-  %i.ij = getelementptr inbounds nuw i8, ptr %i.ii, i64 %i.hz ; 2 uses
+  %i.ij = getelementptr inbounds nuw i8, ptr %i.ii, i64 %i.hz ; 5 uses
   store i64 %i.ht, ptr %i.ij, align 8, !tbaa !212
-  %i.ik = getelementptr inbounds nuw i8, ptr %i.ij, i64 8
-  store <4 x ptr> %i.du, ptr %i.ik, align 8, !tbaa !44
+  %10 = getelementptr inbounds nuw i8, ptr %i.ij, i64 8
+  store ptr %i.fu, ptr %10, align 8, !tbaa !19
+  %11 = getelementptr inbounds nuw i8, ptr %i.ij, i64 16
+  store ptr %i.fw, ptr %11, align 8, !tbaa !20
+  %12 = getelementptr inbounds nuw i8, ptr %i.ij, i64 24
+  %13 = extractelement <4 x ptr> %i.du, i64 2
+  store ptr %13, ptr %12, align 8, !tbaa !21
+  %i.ik = getelementptr inbounds nuw i8, ptr %i.ij, i64 32
+  %14 = extractelement <4 x ptr> %i.du, i64 3
+  store ptr %14, ptr %i.ik, align 8, !tbaa !22
   br i1 %i.ic, label %_ZNSt6vectorIZN7rocksdb18SeqnoToTimeMapping15EnforceCapacityEbE16RemovalCandidateSaIS2_EE17_M_realloc_insertIJmRSt15_Deque_iteratorINS1_13SeqnoTimePairERS7_PS7_EEEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i.i, label %.lr.ph.i.i.i.i.i.i71
 
 .lr.ph.i.i.i.i.i.i71:                             ; preds = %.noexc79, %.lr.ph.i.i.i.i.i.i71

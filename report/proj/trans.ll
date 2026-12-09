@@ -204,9 +204,9 @@ bb.i:                                             ; preds = %bb.g, %bb.f, %bb.e,
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %15, i64 8 ; 6 uses
   %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %15, i64 16 ; 6 uses
   %.sroa.14.0..sroa_idx = getelementptr inbounds nuw i8, ptr %15, i64 24 ; 6 uses
-  %.sroa.8.0..sroa_idx11 = getelementptr inbounds nuw i8, ptr %14, i64 8 ; 6 uses
-  %.sroa.11.0..sroa_idx14 = getelementptr inbounds nuw i8, ptr %14, i64 16 ; 6 uses
-  %.sroa.14.0..sroa_idx17 = getelementptr inbounds nuw i8, ptr %14, i64 24 ; 6 uses
+  %.sroa.8.0..sroa_idx11 = getelementptr inbounds nuw i8, ptr %14, i64 8 ; 2 uses
+  %.sroa.11.0..sroa_idx14 = getelementptr inbounds nuw i8, ptr %14, i64 16 ; 2 uses
+  %.sroa.14.0..sroa_idx17 = getelementptr inbounds nuw i8, ptr %14, i64 24 ; 2 uses
   br i1 %i.s, label %.lr.ph.split.us, label %.lr.ph.split
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph, %bb.o
@@ -225,17 +225,16 @@ bb.i:                                             ; preds = %bb.g, %bb.f, %bb.e,
   store double %i.ag, ptr %.sroa.11.0..sroa_idx, align 8, !tbaa !21
   store double %i.ah, ptr %.sroa.14.0..sroa_idx, align 8, !tbaa !21
   call void @proj_trans(ptr dead_on_unwind nonnull writable sret(%union.PJ_COORD) align 8 %14, ptr noundef nonnull %0, i32 noundef %.093, ptr noundef nonnull byval(%union.PJ_COORD) align 8 %15)
-  %.sroa.0.0.copyload10.us = load double, ptr %14, align 8, !tbaa !21 ; 2 uses
-  %.sroa.8.0.copyload12.us = load double, ptr %.sroa.8.0..sroa_idx11, align 8, !tbaa !21 ; 2 uses
-  %.sroa.11.0.copyload15.us = load double, ptr %.sroa.11.0..sroa_idx14, align 8, !tbaa !21 ; 2 uses
-  %.sroa.14.0.copyload18.us = load double, ptr %.sroa.14.0..sroa_idx17, align 8, !tbaa !21 ; 2 uses
+  %16 = load <4 x double>, ptr %14, align 8, !tbaa !21 ; 7 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #16
-  store double %.sroa.0.0.copyload10.us, ptr %.199111.us, align 8, !tbaa !124
+  %17 = extractelement <4 x double> %16, i64 0    ; 2 uses
+  store double %17, ptr %.199111.us, align 8, !tbaa !124
   %i.ai = getelementptr inbounds nuw i8, ptr %.199111.us, i64 %3 ; 2 uses
   br i1 %i.y, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %.lr.ph.split.us
-  store double %.sroa.8.0.copyload12.us, ptr %.1102110.us, align 8, !tbaa !124
+  %18 = extractelement <4 x double> %16, i64 1
+  store double %18, ptr %.1102110.us, align 8, !tbaa !124
   %i.aj = getelementptr inbounds nuw i8, ptr %.1102110.us, i64 %6
   br label %bb.k
 
@@ -244,7 +243,8 @@ bb.k:                                             ; preds = %bb.j, %.lr.ph.split
   br i1 %i.aa, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.k
-  store double %.sroa.11.0.copyload15.us, ptr %.195112.us, align 8, !tbaa !124
+  %19 = extractelement <4 x double> %16, i64 2
+  store double %19, ptr %.195112.us, align 8, !tbaa !124
   %i.ak = getelementptr inbounds nuw i8, ptr %.195112.us, i64 %9
   br label %bb.m
 
@@ -253,7 +253,8 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   br i1 %i.ac, label %bb.n, label %bb.o
 
 bb.n:                                             ; preds = %bb.m
-  store double %.sroa.14.0.copyload18.us, ptr %.190113.us, align 8, !tbaa !124
+  %20 = extractelement <4 x double> %16, i64 3
+  store double %20, ptr %.190113.us, align 8, !tbaa !124
   %i.al = getelementptr inbounds nuw i8, ptr %.190113.us, i64 %12
   br label %bb.o
 
@@ -261,7 +262,7 @@ bb.o:                                             ; preds = %bb.n, %bb.m
   %.291.us = phi ptr [ %i.al, %bb.n ], [ %.190113.us, %bb.m ] ; 2 uses
   %i.am = add nuw i64 %.086114.us, 1              ; 2 uses
   %exitcond242.not = icmp eq i64 %i.am, %.3
-  br i1 %exitcond242.not, label %._crit_edge, label %.lr.ph.split.us, !llvm.loop !123
+  br i1 %exitcond242.not, label %._crit_edge.loopexit, label %.lr.ph.split.us, !llvm.loop !123
 
 .lr.ph.split:                                     ; preds = %.lr.ph
   br i1 %i.y, label %.lr.ph.split.split.us, label %.lr.ph.split.split
@@ -281,17 +282,16 @@ bb.o:                                             ; preds = %bb.n, %bb.m
   store double %i.ap, ptr %.sroa.11.0..sroa_idx, align 8, !tbaa !21
   store double %i.aq, ptr %.sroa.14.0..sroa_idx, align 8, !tbaa !21
   call void @proj_trans(ptr dead_on_unwind nonnull writable sret(%union.PJ_COORD) align 8 %14, ptr noundef nonnull %0, i32 noundef %.093, ptr noundef nonnull byval(%union.PJ_COORD) align 8 %15)
-  %.sroa.0.0.copyload10.us135 = load double, ptr %14, align 8, !tbaa !21
-  %.sroa.8.0.copyload12.us136 = load double, ptr %.sroa.8.0..sroa_idx11, align 8, !tbaa !21 ; 2 uses
-  %.sroa.11.0.copyload15.us137 = load double, ptr %.sroa.11.0..sroa_idx14, align 8, !tbaa !21 ; 2 uses
-  %.sroa.14.0.copyload18.us138 = load double, ptr %.sroa.14.0..sroa_idx17, align 8, !tbaa !21 ; 2 uses
+  %21 = load <4 x double>, ptr %14, align 8, !tbaa !21 ; 6 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #16
-  store double %.sroa.8.0.copyload12.us136, ptr %.1102110.us134, align 8, !tbaa !124
+  %22 = extractelement <4 x double> %21, i64 1    ; 2 uses
+  store double %22, ptr %.1102110.us134, align 8, !tbaa !124
   %i.ar = getelementptr inbounds nuw i8, ptr %.1102110.us134, i64 %6 ; 2 uses
   br i1 %i.aa, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %.lr.ph.split.split.us
-  store double %.sroa.11.0.copyload15.us137, ptr %.195112.us133, align 8, !tbaa !124
+  %23 = extractelement <4 x double> %21, i64 2
+  store double %23, ptr %.195112.us133, align 8, !tbaa !124
   %i.as = getelementptr inbounds nuw i8, ptr %.195112.us133, i64 %9
   br label %bb.q
 
@@ -300,7 +300,8 @@ bb.q:                                             ; preds = %bb.p, %.lr.ph.split
   br i1 %i.ac, label %bb.r, label %bb.s
 
 bb.r:                                             ; preds = %bb.q
-  store double %.sroa.14.0.copyload18.us138, ptr %.190113.us132, align 8, !tbaa !124
+  %24 = extractelement <4 x double> %21, i64 3
+  store double %24, ptr %.190113.us132, align 8, !tbaa !124
   %i.at = getelementptr inbounds nuw i8, ptr %.190113.us132, i64 %12
   br label %bb.s
 
@@ -308,7 +309,7 @@ bb.s:                                             ; preds = %bb.r, %bb.q
   %.291.us141 = phi ptr [ %i.at, %bb.r ], [ %.190113.us132, %bb.q ] ; 2 uses
   %i.au = add nuw i64 %.086114.us131, 1           ; 2 uses
   %exitcond241.not = icmp eq i64 %i.au, %.3
-  br i1 %exitcond241.not, label %._crit_edge, label %.lr.ph.split.split.us, !llvm.loop !123
+  br i1 %exitcond241.not, label %._crit_edge.loopexit270, label %.lr.ph.split.split.us, !llvm.loop !123
 
 .lr.ph.split.split:                               ; preds = %.lr.ph.split
   br i1 %i.aa, label %.lr.ph.split.split.split.us, label %.lr.ph.split.split.split
@@ -356,16 +357,14 @@ bb.s:                                             ; preds = %bb.r, %bb.q
   store double %i.be, ptr %.sroa.11.0..sroa_idx, align 8, !tbaa !21
   store double %i.bf, ptr %.sroa.14.0..sroa_idx, align 8, !tbaa !21
   call void @proj_trans(ptr dead_on_unwind nonnull writable sret(%union.PJ_COORD) align 8 %14, ptr noundef nonnull %0, i32 noundef %.093, ptr noundef nonnull byval(%union.PJ_COORD) align 8 %15)
-  %.sroa.0.0.copyload10.us163 = load double, ptr %14, align 8, !tbaa !21
-  %.sroa.8.0.copyload12.us164 = load double, ptr %.sroa.8.0..sroa_idx11, align 8, !tbaa !21
-  %.sroa.11.0.copyload15.us165 = load double, ptr %.sroa.11.0..sroa_idx14, align 8, !tbaa !21 ; 2 uses
-  %.sroa.14.0.copyload18.us166 = load double, ptr %.sroa.14.0..sroa_idx17, align 8, !tbaa !21
+  %25 = load <4 x double>, ptr %14, align 8, !tbaa !21 ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #16
-  store double %.sroa.11.0.copyload15.us165, ptr %.195112.us162, align 8, !tbaa !124
+  %26 = extractelement <4 x double> %25, i64 2    ; 2 uses
+  store double %26, ptr %.195112.us162, align 8, !tbaa !124
   %i.bg = getelementptr inbounds nuw i8, ptr %.195112.us162, i64 %9 ; 2 uses
   %i.bh = add nuw i64 %.086114.us160, 1           ; 2 uses
   %exitcond239.not = icmp eq i64 %i.bh, %.2
-  br i1 %exitcond239.not, label %._crit_edge, label %.lr.ph.split.split.split.us.split, !llvm.loop !123
+  br i1 %exitcond239.not, label %._crit_edge.loopexit279, label %.lr.ph.split.split.split.us.split, !llvm.loop !123
 
 .lr.ph.split.split.split:                         ; preds = %.lr.ph.split.split
   br i1 %i.ac, label %.lr.ph.split.split.split.split.us, label %.lr.ph.split.split.split.split
@@ -406,25 +405,47 @@ bb.s:                                             ; preds = %bb.r, %bb.q
   store double %i.bq, ptr %.sroa.11.0..sroa_idx, align 8, !tbaa !21
   store double %i.br, ptr %.sroa.14.0..sroa_idx, align 8, !tbaa !21
   call void @proj_trans(ptr dead_on_unwind nonnull writable sret(%union.PJ_COORD) align 8 %14, ptr noundef nonnull %0, i32 noundef %.093, ptr noundef nonnull byval(%union.PJ_COORD) align 8 %15)
-  %.sroa.0.0.copyload10 = load double, ptr %14, align 8, !tbaa !21
-  %.sroa.8.0.copyload12 = load double, ptr %.sroa.8.0..sroa_idx11, align 8, !tbaa !21
-  %.sroa.11.0.copyload15 = load double, ptr %.sroa.11.0..sroa_idx14, align 8, !tbaa !21
-  %.sroa.14.0.copyload18 = load double, ptr %.sroa.14.0..sroa_idx17, align 8, !tbaa !21
+  %27 = load <4 x double>, ptr %14, align 8, !tbaa !21 ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #16
   %i.bs = add nuw i64 %.086114, 1                 ; 2 uses
   %exitcond.not = icmp eq i64 %i.bs, %.2
-  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph.split.split.split.split, !llvm.loop !123
+  br i1 %exitcond.not, label %._crit_edge.loopexit287, label %.lr.ph.split.split.split.split, !llvm.loop !123
 
-._crit_edge:                                      ; preds = %.lr.ph.split.split.split.split, %.lr.ph.split.split.split.split.us, %.lr.ph.split.split.split.us.split, %.lr.ph.split.split.split.us.split.us, %bb.s, %bb.o, %.preheader
-  %.1102.lcssa = phi ptr [ %.0101, %.preheader ], [ %.0101, %.lr.ph.split.split.split.us.split.us ], [ %.0101, %.lr.ph.split.split.split.us.split ], [ %.2103.us, %bb.o ], [ %.0101, %.lr.ph.split.split.split.split.us ], [ %i.ar, %bb.s ], [ %.0101, %.lr.ph.split.split.split.split ]
-  %.199.lcssa = phi ptr [ %.098, %.preheader ], [ %.098, %.lr.ph.split.split.split.us.split.us ], [ %.098, %.lr.ph.split.split.split.us.split ], [ %i.ai, %bb.o ], [ %.098, %.lr.ph.split.split.split.split.us ], [ %.098, %bb.s ], [ %.098, %.lr.ph.split.split.split.split ]
-  %.195.lcssa = phi ptr [ %.094, %.preheader ], [ %i.az, %.lr.ph.split.split.split.us.split.us ], [ %i.bg, %.lr.ph.split.split.split.us.split ], [ %.296.us, %bb.o ], [ %.094, %.lr.ph.split.split.split.split.us ], [ %.296.us140, %bb.s ], [ %.094, %.lr.ph.split.split.split.split ]
-  %.190.lcssa = phi ptr [ %.089, %.preheader ], [ %i.ba, %.lr.ph.split.split.split.us.split.us ], [ %.089, %.lr.ph.split.split.split.us.split ], [ %.291.us, %bb.o ], [ %i.bm, %.lr.ph.split.split.split.split.us ], [ %.291.us141, %bb.s ], [ %.089, %.lr.ph.split.split.split.split ]
-  %.sroa.0.0.lcssa = phi double [ 0.000000e+00, %.preheader ], [ %.sroa.0.0.copyload10.us163.us, %.lr.ph.split.split.split.us.split.us ], [ %.sroa.0.0.copyload10.us163, %.lr.ph.split.split.split.us.split ], [ %.sroa.0.0.copyload10.us, %bb.o ], [ %.sroa.0.0.copyload10.us189, %.lr.ph.split.split.split.split.us ], [ %.sroa.0.0.copyload10.us135, %bb.s ], [ %.sroa.0.0.copyload10, %.lr.ph.split.split.split.split ]
-  %.sroa.8.0.lcssa = phi double [ 0.000000e+00, %.preheader ], [ %.sroa.8.0.copyload12.us164.us, %.lr.ph.split.split.split.us.split.us ], [ %.sroa.8.0.copyload12.us164, %.lr.ph.split.split.split.us.split ], [ %.sroa.8.0.copyload12.us, %bb.o ], [ %.sroa.8.0.copyload12.us190, %.lr.ph.split.split.split.split.us ], [ %.sroa.8.0.copyload12.us136, %bb.s ], [ %.sroa.8.0.copyload12, %.lr.ph.split.split.split.split ]
-  %.sroa.11.0.lcssa = phi double [ 0.000000e+00, %.preheader ], [ %.sroa.11.0.copyload15.us165.us, %.lr.ph.split.split.split.us.split.us ], [ %.sroa.11.0.copyload15.us165, %.lr.ph.split.split.split.us.split ], [ %.sroa.11.0.copyload15.us, %bb.o ], [ %.sroa.11.0.copyload15.us191, %.lr.ph.split.split.split.split.us ], [ %.sroa.11.0.copyload15.us137, %bb.s ], [ %.sroa.11.0.copyload15, %.lr.ph.split.split.split.split ]
-  %.sroa.14.0.lcssa = phi double [ 0.000000e+00, %.preheader ], [ %.sroa.14.0.copyload18.us166.us, %.lr.ph.split.split.split.us.split.us ], [ %.sroa.14.0.copyload18.us166, %.lr.ph.split.split.split.us.split ], [ %.sroa.14.0.copyload18.us, %bb.o ], [ %.sroa.14.0.copyload18.us192, %.lr.ph.split.split.split.split.us ], [ %.sroa.14.0.copyload18.us138, %bb.s ], [ %.sroa.14.0.copyload18, %.lr.ph.split.split.split.split ]
-  %.086.lcssa = phi i64 [ 0, %.preheader ], [ %i.ad, %.lr.ph.split.split.split.us.split.us ], [ %i.ab, %.lr.ph.split.split.split.us.split ], [ %.3, %bb.o ], [ %i.ad, %.lr.ph.split.split.split.split.us ], [ %.3, %bb.s ], [ %.1, %.lr.ph.split.split.split.split ] ; 2 uses
+._crit_edge.loopexit:                             ; preds = %bb.o
+  %28 = extractelement <4 x double> %16, i64 3
+  %29 = extractelement <4 x double> %16, i64 2
+  %30 = extractelement <4 x double> %16, i64 1
+  br label %._crit_edge
+
+._crit_edge.loopexit270:                          ; preds = %bb.s
+  %31 = extractelement <4 x double> %21, i64 3
+  %32 = extractelement <4 x double> %21, i64 2
+  %33 = extractelement <4 x double> %21, i64 0
+  br label %._crit_edge
+
+._crit_edge.loopexit279:                          ; preds = %.lr.ph.split.split.split.us.split
+  %34 = extractelement <4 x double> %25, i64 3
+  %35 = extractelement <4 x double> %25, i64 1
+  %36 = extractelement <4 x double> %25, i64 0
+  br label %._crit_edge
+
+._crit_edge.loopexit287:                          ; preds = %.lr.ph.split.split.split.split
+  %37 = extractelement <4 x double> %27, i64 3
+  %38 = extractelement <4 x double> %27, i64 2
+  %39 = extractelement <4 x double> %27, i64 1
+  %40 = extractelement <4 x double> %27, i64 0
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %.lr.ph.split.split.split.split.us, %.lr.ph.split.split.split.us.split.us, %._crit_edge.loopexit287, %._crit_edge.loopexit279, %._crit_edge.loopexit270, %._crit_edge.loopexit, %.preheader
+  %.1102.lcssa = phi ptr [ %.0101, %.preheader ], [ %.0101, %._crit_edge.loopexit279 ], [ %.0101, %.lr.ph.split.split.split.us.split.us ], [ %i.ar, %._crit_edge.loopexit270 ], [ %.2103.us, %._crit_edge.loopexit ], [ %.0101, %._crit_edge.loopexit287 ], [ %.0101, %.lr.ph.split.split.split.split.us ]
+  %.199.lcssa = phi ptr [ %.098, %.preheader ], [ %.098, %._crit_edge.loopexit279 ], [ %.098, %.lr.ph.split.split.split.us.split.us ], [ %.098, %._crit_edge.loopexit270 ], [ %i.ai, %._crit_edge.loopexit ], [ %.098, %._crit_edge.loopexit287 ], [ %.098, %.lr.ph.split.split.split.split.us ]
+  %.195.lcssa = phi ptr [ %.094, %.preheader ], [ %i.bg, %._crit_edge.loopexit279 ], [ %i.az, %.lr.ph.split.split.split.us.split.us ], [ %.296.us140, %._crit_edge.loopexit270 ], [ %.296.us, %._crit_edge.loopexit ], [ %.094, %._crit_edge.loopexit287 ], [ %.094, %.lr.ph.split.split.split.split.us ]
+  %.190.lcssa = phi ptr [ %.089, %.preheader ], [ %.089, %._crit_edge.loopexit279 ], [ %i.ba, %.lr.ph.split.split.split.us.split.us ], [ %.291.us141, %._crit_edge.loopexit270 ], [ %.291.us, %._crit_edge.loopexit ], [ %.089, %._crit_edge.loopexit287 ], [ %i.bm, %.lr.ph.split.split.split.split.us ]
+  %.sroa.0.0.lcssa = phi double [ 0.000000e+00, %.preheader ], [ %36, %._crit_edge.loopexit279 ], [ %.sroa.0.0.copyload10.us163.us, %.lr.ph.split.split.split.us.split.us ], [ %33, %._crit_edge.loopexit270 ], [ %17, %._crit_edge.loopexit ], [ %40, %._crit_edge.loopexit287 ], [ %.sroa.0.0.copyload10.us189, %.lr.ph.split.split.split.split.us ]
+  %.sroa.8.0.lcssa = phi double [ 0.000000e+00, %.preheader ], [ %35, %._crit_edge.loopexit279 ], [ %.sroa.8.0.copyload12.us164.us, %.lr.ph.split.split.split.us.split.us ], [ %22, %._crit_edge.loopexit270 ], [ %30, %._crit_edge.loopexit ], [ %39, %._crit_edge.loopexit287 ], [ %.sroa.8.0.copyload12.us190, %.lr.ph.split.split.split.split.us ]
+  %.sroa.11.0.lcssa = phi double [ 0.000000e+00, %.preheader ], [ %26, %._crit_edge.loopexit279 ], [ %.sroa.11.0.copyload15.us165.us, %.lr.ph.split.split.split.us.split.us ], [ %32, %._crit_edge.loopexit270 ], [ %29, %._crit_edge.loopexit ], [ %38, %._crit_edge.loopexit287 ], [ %.sroa.11.0.copyload15.us191, %.lr.ph.split.split.split.split.us ]
+  %.sroa.14.0.lcssa = phi double [ 0.000000e+00, %.preheader ], [ %34, %._crit_edge.loopexit279 ], [ %.sroa.14.0.copyload18.us166.us, %.lr.ph.split.split.split.us.split.us ], [ %31, %._crit_edge.loopexit270 ], [ %28, %._crit_edge.loopexit ], [ %37, %._crit_edge.loopexit287 ], [ %.sroa.14.0.copyload18.us192, %.lr.ph.split.split.split.split.us ]
+  %.086.lcssa = phi i64 [ 0, %.preheader ], [ %i.ab, %._crit_edge.loopexit279 ], [ %i.ad, %.lr.ph.split.split.split.us.split.us ], [ %.3, %._crit_edge.loopexit270 ], [ %.3, %._crit_edge.loopexit ], [ %.1, %._crit_edge.loopexit287 ], [ %i.ad, %.lr.ph.split.split.split.split.us ] ; 2 uses
   %i.bt = icmp eq i64 %spec.select, 1
   br i1 %i.bt, label %bb.t, label %bb.u
 

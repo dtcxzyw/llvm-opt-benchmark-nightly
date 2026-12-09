@@ -205,13 +205,18 @@ _ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit: ; preds = %.lr.ph
   %i.bk = load double, ptr %i.bg, align 8, !tbaa !41
   %i.bl = load double, ptr %i.ac, align 8, !tbaa !41
   %i.bm = fmul double %i.bk, %i.bl
-  %i.bn = fadd double %i.bm, 0.000000e+00
+  %i.bn = fadd double %i.bm, 0.000000e+00         ; 2 uses
   %i.bo = icmp sgt i64 %.0.i.i, 0
-  %i.bp = insertelement <2 x double> <double poison, double 0.000000e+00>, double %i.bn, i64 0 ; 2 uses
+  %i.bp = insertelement <2 x double> <double poison, double 0.000000e+00>, double %i.bn, i64 0
   br i1 %i.bo, label %.lr.ph, label %._crit_edge
 
-._crit_edge:                                      ; preds = %.lr.ph, %_ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit
-  %i.bq = phi <2 x double> [ %i.bp, %_ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit ], [ %13, %.lr.ph ] ; 2 uses
+._crit_edge.loopexit:                             ; preds = %.lr.ph
+  %6 = insertelement <2 x double> poison, double %9, i64 0
+  %7 = insertelement <2 x double> %6, double %12, i64 1
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %_ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit
+  %i.bq = phi <2 x double> [ %i.bp, %_ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit ], [ %7, %._crit_edge.loopexit ] ; 2 uses
   %i.br = icmp sgt i64 %i.aq, 1
   br i1 %i.br, label %.lr.ph213.preheader, label %.preheader200
 
@@ -224,7 +229,8 @@ _ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit: ; preds = %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit, %.lr.ph
   %.0144203 = phi i64 [ %i.cj, %.lr.ph ], [ %i.ah, %_ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit ] ; 5 uses
-  %6 = phi <2 x double> [ %13, %.lr.ph ], [ %i.bp, %_ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit ]
+  %.0195202 = phi double [ %9, %.lr.ph ], [ %i.bn, %_ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit ]
+  %.0197201 = phi double [ %12, %.lr.ph ], [ 0.000000e+00, %_ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit ]
   %i.bw = getelementptr inbounds nuw [8 x i8], ptr %i.t, i64 %.0144203 ; 2 uses
   %i.bx = load double, ptr %i.bw, align 8, !tbaa !41
   %i.by = fmul double %i.z, %i.bx
@@ -237,18 +243,16 @@ _ZN5Eigen8internal21first_default_alignedIdlEET0_PKT_S2_.exit: ; preds = %.lr.ph
   %i.cf = fadd double %i.ce, %i.cc
   store double %i.cf, ptr %i.cd, align 8, !tbaa !41
   %i.cg = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %.0144203
-  %7 = load double, ptr %i.bw, align 8, !tbaa !41
-  %i.ch = load double, ptr %i.cg, align 8, !tbaa !41
-  %i.ci = load double, ptr %i.bz, align 8, !tbaa !41
-  %8 = insertelement <2 x double> poison, double %i.ch, i64 0
-  %9 = shufflevector <2 x double> %8, <2 x double> poison, <2 x i32> zeroinitializer
-  %10 = insertelement <2 x double> poison, double %7, i64 0
-  %11 = insertelement <2 x double> %10, double %i.ci, i64 1
-  %12 = fmul <2 x double> %9, %11
-  %13 = fadd <2 x double> %6, %12                 ; 2 uses
+  %i.ch = load double, ptr %i.bw, align 8, !tbaa !41
+  %i.ci = load double, ptr %i.cg, align 8, !tbaa !41 ; 2 uses
+  %8 = fmul double %i.ch, %i.ci
+  %9 = fadd double %.0195202, %8                  ; 2 uses
+  %10 = load double, ptr %i.bz, align 8, !tbaa !41
+  %11 = fmul double %i.ci, %10
+  %12 = fadd double %.0197201, %11                ; 2 uses
   %i.cj = add nuw nsw i64 %.0144203, 1            ; 2 uses
   %i.ck = icmp slt i64 %i.cj, %i.ap
-  br i1 %i.ck, label %.lr.ph, label %._crit_edge, !llvm.loop !462
+  br i1 %i.ck, label %.lr.ph, label %._crit_edge.loopexit, !llvm.loop !462
 
 .preheader200:                                    ; preds = %.lr.ph213, %._crit_edge
   %.0199.lcssa = phi <2 x double> [ zeroinitializer, %._crit_edge ], [ %i.da, %.lr.ph213 ] ; 2 uses

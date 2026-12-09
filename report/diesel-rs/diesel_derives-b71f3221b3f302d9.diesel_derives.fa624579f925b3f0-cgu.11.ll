@@ -205,7 +205,7 @@ bb.a:
   %i.q = alloca [256 x i8], align 8               ; 7 uses
   %i.r = alloca [24 x i8], align 16               ; 5 uses
   %i.s = alloca [32 x i8], align 16               ; 5 uses
-  %i.t = alloca [240 x i8], align 8               ; 10 uses
+  %i.t = alloca [240 x i8], align 8               ; 11 uses
   %i.u = alloca [32 x i8], align 8                ; 7 uses
   %.sroa.14.i = alloca [208 x i8], align 8        ; 5 uses
   %i.v = alloca [32 x i8], align 8                ; 4 uses
@@ -572,7 +572,7 @@ bb.ap:                                            ; preds = %.lr.ph64
 bb.aq:                                            ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn5parse11ParseBufferECsluMP4ekZjHw_14diesel_derives.exit.i.i, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn6buffer11TokenBufferECsluMP4ekZjHw_14diesel_derives.exit.sink.split.i.i
   %.sroa.13.sroa.9.3.i = phi i64 [ %.sroa.13.sroa.9.2.i, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn5parse11ParseBufferECsluMP4ekZjHw_14diesel_derives.exit.i.i ], [ %.sroa.13.sroa.9.1.i, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn6buffer11TokenBufferECsluMP4ekZjHw_14diesel_derives.exit.sink.split.i.i ] ; 2 uses
   %.sroa.12.256.copyload21.i = phi i64 [ %.sroa.023.2.i, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn5parse11ParseBufferECsluMP4ekZjHw_14diesel_derives.exit.i.i ], [ %.sroa.023.1.i, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn6buffer11TokenBufferECsluMP4ekZjHw_14diesel_derives.exit.sink.split.i.i ] ; 3 uses
-  %i.cu = phi <2 x i64> [ %i.ar, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn5parse11ParseBufferECsluMP4ekZjHw_14diesel_derives.exit.i.i ], [ %i.br, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn6buffer11TokenBufferECsluMP4ekZjHw_14diesel_derives.exit.sink.split.i.i ] ; 2 uses
+  %i.cu = phi <2 x i64> [ %i.ar, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn5parse11ParseBufferECsluMP4ekZjHw_14diesel_derives.exit.i.i ], [ %i.br, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn6buffer11TokenBufferECsluMP4ekZjHw_14diesel_derives.exit.sink.split.i.i ] ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !3812
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !3812
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !3812
@@ -598,7 +598,11 @@ bb.ar:                                            ; preds = %bb.aq
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, ptr noundef nonnull align 8 dereferenceable(32) %i.w, i64 32, i1 false), !noalias !3838
   store i64 %.sroa.12.256.copyload21.i, ptr %i.t, align 8, !noalias !3812
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.t, i64 8 ; 2 uses
-  store <2 x i64> %i.cu, ptr %.sroa.4.0..sroa_idx.i, align 8, !noalias !3812
+  %2 = extractelement <2 x i64> %i.cu, i64 0
+  store i64 %2, ptr %.sroa.4.0..sroa_idx.i, align 8, !noalias !3812
+  %.sroa.534.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.t, i64 16
+  %3 = extractelement <2 x i64> %i.cu, i64 1
+  store i64 %3, ptr %.sroa.534.0..sroa_idx.i, align 8, !noalias !3812
   %.sroa.534.sroa.4.0..sroa.534.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.t, i64 24
   store i64 %.sroa.13.sroa.9.3.i, ptr %.sroa.534.sroa.4.0..sroa.534.0..sroa_idx.sroa_idx.i, align 8, !noalias !3812
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.13.i.i)
@@ -1001,14 +1005,15 @@ _RNvMsa_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_13RawTableInner23prepare_rehash_in_pl
   br label %._crit_edge
 
 .lr.ph.i:                                         ; preds = %bb.a
-  %i.e = lshr i64 %i.c, 4
+  %i.e = lshr i64 %i.c, 4                         ; 2 uses
   %i.f = and i64 %i.c, 15
   %.not10.i.i.i = icmp ne i64 %i.f, 0
-  %i.g = zext i1 %.not10.i.i.i to i64
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.e, %i.g  ; 4 uses
+  %i.g = zext i1 %.not10.i.i.i to i64             ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.e, %i.g  ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val16) ]
+  %4 = add nuw nsw i64 %i.e, %i.g
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1
-  %i.h = icmp eq i64 %.sroa.05.0.i.i.i, 1
+  %i.h = icmp eq i64 %4, 1
   br i1 %i.h, label %.epil.preheader, label %.lr.ph.i.new
 
 .lr.ph.i.new:                                     ; preds = %.lr.ph.i

@@ -205,38 +205,43 @@ define internal fastcc void @_ZL22copy_correct_pbc_imagePKfPfS0_PA3_S_i(ptr nofr
 
 .preheader33.1:                                   ; preds = %.preheader, %.preheader32
   %.sroa.14.0 = phi i32 [ %.sroa.14.1, %.preheader32 ], [ %i.ag, %.preheader ] ; 2 uses
-  %i.aj = phi <2 x float> [ %i.r, %.preheader32 ], [ %i.ae, %.preheader ] ; 2 uses
+  %i.aj = phi <2 x float> [ %i.r, %.preheader32 ], [ %i.ae, %.preheader ] ; 3 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %3, i64 12 ; 3 uses
   %i.al = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.am = load float, ptr %i.al, align 4, !tbaa !62 ; 3 uses
   %i.an = fpext float %i.am to double             ; 2 uses
   %i.ao = fmul double %i.an, -5.000000e-01        ; 2 uses
-  %i.ap = extractelement <2 x float> %i.aj, i64 1 ; 3 uses
+  %i.ap = extractelement <2 x float> %i.aj, i64 1 ; 2 uses
   %i.aq = fpext float %i.ap to double             ; 2 uses
   %i.ar = fcmp ogt double %i.ao, %i.aq
-  %i.as = extractelement <2 x float> %i.aj, i64 0 ; 2 uses
+  %i.as = extractelement <2 x float> %i.aj, i64 0
   br i1 %i.ar, label %.preheader31.lr.ph.1, label %.preheader32.1
 
 .preheader31.lr.ph.1:                             ; preds = %.preheader33.1
   %.pre89 = load float, ptr %i.ak, align 4, !tbaa !62
+  %4 = insertelement <2 x float> poison, float %.pre89, i64 0
+  %5 = insertelement <2 x float> %4, float %i.am, i64 1
   br label %.preheader31.1
 
 .preheader31.1:                                   ; preds = %.preheader31.1, %.preheader31.lr.ph.1
-  %.sroa.19.4 = phi float [ %i.ap, %.preheader31.lr.ph.1 ], [ %6, %.preheader31.1 ]
-  %.sroa.057.4 = phi float [ %i.as, %.preheader31.lr.ph.1 ], [ %5, %.preheader31.1 ]
-  %4 = phi i32 [ 0, %.preheader31.lr.ph.1 ], [ %7, %.preheader31.1 ]
-  %5 = fadd float %.pre89, %.sroa.057.4           ; 2 uses
-  %6 = fadd float %i.am, %.sroa.19.4              ; 3 uses
-  %7 = add nuw nsw i32 %4, 1                      ; 2 uses
-  %i.at = fpext float %6 to double                ; 2 uses
+  %6 = phi i32 [ 0, %.preheader31.lr.ph.1 ], [ %9, %.preheader31.1 ]
+  %7 = phi <2 x float> [ %i.aj, %.preheader31.lr.ph.1 ], [ %8, %.preheader31.1 ]
+  %8 = fadd <2 x float> %5, %7                    ; 3 uses
+  %9 = add nuw nsw i32 %6, 1                      ; 2 uses
+  %10 = extractelement <2 x float> %8, i64 1      ; 2 uses
+  %i.at = fpext float %10 to double               ; 2 uses
   %i.au = fcmp ogt double %i.ao, %i.at
-  br i1 %i.au, label %.preheader31.1, label %.preheader32.1, !llvm.loop !433
+  br i1 %i.au, label %.preheader31.1, label %.preheader32.1.loopexit, !llvm.loop !433
 
-.preheader32.1:                                   ; preds = %.preheader31.1, %.preheader33.1
-  %.pre-phi103 = phi double [ %i.aq, %.preheader33.1 ], [ %i.at, %.preheader31.1 ]
-  %.sroa.19.5 = phi float [ %i.ap, %.preheader33.1 ], [ %6, %.preheader31.1 ]
-  %.sroa.057.5 = phi float [ %i.as, %.preheader33.1 ], [ %5, %.preheader31.1 ] ; 2 uses
-  %.sroa.8.0 = phi i32 [ 0, %.preheader33.1 ], [ %7, %.preheader31.1 ] ; 2 uses
+.preheader32.1.loopexit:                          ; preds = %.preheader31.1
+  %11 = extractelement <2 x float> %8, i64 0
+  br label %.preheader32.1
+
+.preheader32.1:                                   ; preds = %.preheader32.1.loopexit, %.preheader33.1
+  %.pre-phi103 = phi double [ %i.aq, %.preheader33.1 ], [ %i.at, %.preheader32.1.loopexit ]
+  %.sroa.19.5 = phi float [ %i.ap, %.preheader33.1 ], [ %10, %.preheader32.1.loopexit ]
+  %.sroa.057.5 = phi float [ %i.as, %.preheader33.1 ], [ %11, %.preheader32.1.loopexit ] ; 2 uses
+  %.sroa.8.0 = phi i32 [ 0, %.preheader33.1 ], [ %9, %.preheader32.1.loopexit ] ; 2 uses
   %i.av = fmul double %i.an, 5.000000e-01         ; 2 uses
   %i.aw = fcmp ugt double %i.av, %.pre-phi103
   br i1 %i.aw, label %.preheader33.2, label %.preheader.lr.ph.1
