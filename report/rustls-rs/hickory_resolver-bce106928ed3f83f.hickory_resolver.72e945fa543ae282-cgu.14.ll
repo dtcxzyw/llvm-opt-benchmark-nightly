@@ -202,9 +202,9 @@ bb.a:
   br i1 %i.k, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %.sroa.0.0.copyload.i.i = load i128, ptr %i.m, align 1, !alias.scope !214, !noalias !215
+  %.sroa.0.0.copyload2.i.i = load <2 x i64>, ptr %i.m, align 1, !alias.scope !214, !noalias !215
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !217
-  store i128 %.sroa.0.0.copyload.i.i, ptr %i.b, align 16, !noalias !217
+  store <2 x i64> %.sroa.0.0.copyload2.i.i, ptr %i.b, align 16, !noalias !217
   call fastcc void @_RNvXs3_NtNtCsj6eKBz9Db1c_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCs9RFwvXNxPyg_16hickory_resolver(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %i.d, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.b, i64 noundef 16) #21, !noalias !214
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !217
   br label %_RINvXs3_NtNtCsj6eKBz9Db1c_4core4hash5implsRNtNtNtBa_3net7ip_addr6IpAddrNtB8_4Hash4hashNtNtNtCsaKJjC64KgbL_3std4hash6random13DefaultHasherECs9RFwvXNxPyg_16hickory_resolver.exit
@@ -607,11 +607,14 @@ _RNvXs1p_NtNtCsBG8zqHva78_10num_traits3ops7checkedoNtB6_10CheckedShr11checked_sh
 bb.b:                                             ; preds = %_RNvXs1p_NtNtCsBG8zqHva78_10num_traits3ops7checkedoNtB6_10CheckedShr11checked_shr.exit
   %i.e = zext nneg i8 %narrow to i128
   %i.f = lshr i128 -1, %i.e
-  %2 = xor i128 %i.f, %i.c
+  %2 = bitcast i128 %i.f to <2 x i64>
   br label %_RNvXs1p_NtNtCsBG8zqHva78_10num_traits3ops7checkedoNtB6_10CheckedShr11checked_shr.exit.thread18
 
 _RNvXs1p_NtNtCsBG8zqHva78_10num_traits3ops7checkedoNtB6_10CheckedShr11checked_shr.exit.thread18: ; preds = %bb.a, %_RNvXs1p_NtNtCsBG8zqHva78_10num_traits3ops7checkedoNtB6_10CheckedShr11checked_shr.exit, %bb.b
-  %.sroa.01.0.a = phi i128 [ %2, %bb.b ], [ %i.c, %_RNvXs1p_NtNtCsBG8zqHva78_10num_traits3ops7checkedoNtB6_10CheckedShr11checked_shr.exit ], [ 0, %bb.a ]
+  %.sroa.01.0.a = phi i128 [ %i.c, %bb.b ], [ %i.c, %_RNvXs1p_NtNtCsBG8zqHva78_10num_traits3ops7checkedoNtB6_10CheckedShr11checked_shr.exit ], [ 0, %bb.a ]
+  %.sroa.01.0 = phi <2 x i64> [ %2, %bb.b ], [ zeroinitializer, %_RNvXs1p_NtNtCsBG8zqHva78_10num_traits3ops7checkedoNtB6_10CheckedShr11checked_shr.exit ], [ zeroinitializer, %bb.a ]
+  %3 = bitcast i128 %.sroa.01.0.a to <2 x i64>
+  %4 = xor <2 x i64> %.sroa.01.0, %3
   %.val3 = load i128, ptr %0, align 1
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16
   %.val4 = load i8, ptr %i.g, align 1, !noundef !4
@@ -621,9 +624,11 @@ _RNvXs1p_NtNtCsBG8zqHva78_10num_traits3ops7checkedoNtB6_10CheckedShr11checked_sh
   %i.k = shl nsw i128 -1, %i.j
   %.sroa.0.0.i = select i1 %i.i, i128 %i.k, i128 0
   %i.l = tail call i128 @llvm.bswap.i128(i128 %.val3)
-  %i.m = and i128 %i.l, %.sroa.01.0.a
-  %3 = and i128 %i.m, %.sroa.0.0.i
-  %i.n = icmp ne i128 %3, 0
+  %i.m = and i128 %.sroa.0.0.i, %i.l
+  %5 = bitcast i128 %i.m to <2 x i64>
+  %6 = and <2 x i64> %4, %5
+  %7 = bitcast <2 x i64> %6 to i128
+  %i.n = icmp ne i128 %7, 0
   ret i1 %i.n
 }
 

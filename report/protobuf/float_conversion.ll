@@ -73,13 +73,13 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not95.i, label %bb.e, label %select.unfold.i
 
 bb.e:                                             ; preds = %bb.d
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #19
   br label %bb.f
 
 select.unfold.i:                                  ; preds = %bb.d, %bb.c, %bb.b
   %.055.ph.i = phi i8 [ 45, %bb.b ], [ 43, %bb.c ], [ 32, %bb.d ] ; 2 uses
   %.054.ph.i = phi x86_fp80 [ %i.h, %bb.b ], [ %0, %bb.c ], [ %0, %bb.d ]
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #19
   %i.m = getelementptr inbounds nuw i8, ptr %i.d, i64 1
   store i8 %.055.ph.i, ptr %i.d, align 1, !tbaa !33
   br label %bb.f
@@ -106,7 +106,7 @@ bb.h:                                             ; preds = %bb.f
   br i1 %i.t, label %bb.i, label %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_123ConvertNonNumericFloatsIeEEbcT_RKNS1_24FormatConversionSpecImplEPNS1_14FormatSinkImplE.exit.thread.i
 
 _ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_123ConvertNonNumericFloatsIeEEbcT_RKNS1_24FormatConversionSpecImplEPNS1_14FormatSinkImplE.exit.thread.i: ; preds = %bb.h
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #19
   br label %bb.j
 
 bb.i:                                             ; preds = %bb.h
@@ -131,7 +131,7 @@ _ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_123ConvertNonNumericFloa
   %i.ae = load i8, ptr %i.ad, align 1, !tbaa !32
   %i.af = trunc i8 %i.ae to i1
   %i.ag = call noundef zeroext i1 @_ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl15PutPaddedStringESt17basic_string_viewIcSt11char_traitsIcEEiib(ptr noundef nonnull align 8 dereferenceable(1056) %2, i64 %i.aa, ptr nonnull %i.d, i32 noundef %i.ac, i32 noundef -1, i1 noundef zeroext %i.af)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #19
   br i1 %i.ag, label %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_111FloatToSinkIeEEbT_RKNS1_24FormatConversionSpecImplEPNS1_14FormatSinkImplE.exit, label %bb.j
 
 bb.j:                                             ; preds = %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_123ConvertNonNumericFloatsIeEEbcT_RKNS1_24FormatConversionSpecImplEPNS1_14FormatSinkImplE.exit.i, %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_123ConvertNonNumericFloatsIeEEbcT_RKNS1_24FormatConversionSpecImplEPNS1_14FormatSinkImplE.exit.thread.i
@@ -140,19 +140,19 @@ bb.j:                                             ; preds = %_ZN4absl12lts_20250
   %i.aj = icmp slt i32 %i.ai, 0
   %narrow.i = select i1 %i.aj, i32 6, i32 %i.ai   ; 4 uses
   %spec.select.i = zext i32 %narrow.i to i64      ; 9 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #19
   store i32 0, ptr %i.e, align 4, !tbaa !18
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
   call void @llvm.experimental.noalias.scope.decl(metadata !97)
   %i.ak = call { x86_fp80, i32 } @llvm.frexp.f80.i32(x86_fp80 %.05488.i) ; 2 uses
   %i.al = extractvalue { x86_fp80, i32 } %i.ak, 1 ; 7 uses
   %i.am = extractvalue { x86_fp80, i32 } %i.ak, 0
-  %i.an = call noundef x86_fp80 @ldexpl(x86_fp80 noundef %i.am, i32 noundef 64) #18, !tbaa !18, !noalias !97
+  %i.an = call noundef x86_fp80 @ldexpl(x86_fp80 noundef %i.am, i32 noundef 64) #19, !tbaa !18, !noalias !97
   %i.ao = add nsw i32 %i.al, -64                  ; 6 uses
   call void @_ZN4absl12lts_202505127uint128C1Ee(ptr noundef nonnull align 16 dereferenceable(16) %3, x86_fp80 noundef %i.an)
   %i.ap = getelementptr inbounds nuw i8, ptr %3, i64 16
   store i32 %i.ao, ptr %i.ap, align 16, !tbaa !40, !alias.scope !97
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %4) #19
   %i.aq = load i8, ptr %1, align 4, !tbaa !34     ; 2 uses
   %i.ar = and i8 %i.aq, -2
   switch i8 %i.ar, label %bb.bf [
@@ -166,7 +166,7 @@ bb.k:                                             ; preds = %bb.j
   %.sroa.011.0.copyload.i = load i64, ptr %3, align 16, !tbaa !41 ; 7 uses
   %.sroa.212.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %3, i64 8
   %.sroa.212.0.copyload.i = load i64, ptr %.sroa.212.0..sroa_idx.i, align 8, !tbaa !41 ; 7 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #19
   store i8 %.05586.i, ptr %5, align 8, !tbaa !46
   %i.as = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
   store i64 %spec.select.i, ptr %i.as, align 8, !tbaa !47
@@ -215,7 +215,7 @@ bb.p:                                             ; preds = %_ZN4absl12lts_20250
 
 _ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_112LeadingZerosENS0_7uint128E.exit.i.i.i: ; preds = %bb.p, %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_112LeadingZerosENS0_7uint128E.exit.i.i
   %.pre-phi.i.i = phi i32 [ %i.bf, %bb.p ], [ %i.ay, %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_112LeadingZerosENS0_7uint128E.exit.i.i ]
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #19
   %i.bg = getelementptr inbounds nuw i8, ptr %i.c, i64 42 ; 4 uses
   store i8 46, ptr %i.bg, align 2, !tbaa !33
   %i.bh = getelementptr inbounds nuw i8, ptr %i.c, i64 43 ; 4 uses
@@ -296,7 +296,7 @@ bb.s:                                             ; preds = %_ZN4absl12lts_20250
   br i1 %.not.i.i.i.i.i, label %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_132PrintIntegralDigitsFromRightFastEmPc.exit.i.i.i, label %.preheader.i.i.i.i, !llvm.loop !0
 
 bb.t:                                             ; preds = %bb.n
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #19
   %i.cp = getelementptr inbounds nuw i8, ptr %i.c, i64 42 ; 4 uses
   store i8 46, ptr %i.cp, align 2, !tbaa !33
   %i.cq = getelementptr inbounds nuw i8, ptr %i.c, i64 43 ; 2 uses
@@ -400,11 +400,11 @@ _ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_111FormatFFastINS0_7uint
   %.neg.i.i.i = sub i64 %i.ee, %i.dw
   %i.ef = add i64 %.neg.i.i.i, %.val.i.i.i
   call fastcc void @_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_110FinalPrintERKNS2_11FormatStateESt17basic_string_viewIcSt11char_traitsIcEEmmS9_(ptr noundef nonnull readonly align 8 dereferenceable(32) %5, i64 %i.ed, ptr nonnull %.041.i.i.i, i64 noundef 0, i64 noundef %i.ef, i64 0, ptr nonnull @.str.4)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #19
   br label %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_17FormatFINS0_7uint128EEEvT_iRKNS2_11FormatStateE.exit.i
 
 _ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_17FormatFINS0_7uint128EEEvT_iRKNS2_11FormatStateE.exit.i: ; preds = %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_111FormatFFastINS0_7uint128EEEvT_iRKNS2_11FormatStateE.exit.i.i, %bb.o, %bb.m
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #19
   br label %bb.bf
 
 bb.v:                                             ; preds = %bb.j
@@ -668,7 +668,7 @@ bb.aq:                                            ; preds = %bb.j
   %.sroa.0.0.copyload.i = load i64, ptr %3, align 16, !tbaa !41 ; 2 uses
   %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %3, i64 8
   %.sroa.2.0.copyload.i = load i64, ptr %.sroa.2.0..sroa_idx.i, align 8, !tbaa !41 ; 2 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %6) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %6) #19
   store i8 %.05586.i, ptr %6, align 8, !tbaa !46
   %i.ij = getelementptr inbounds nuw i8, ptr %6, i64 8
   store i64 %spec.select.i, ptr %i.ij, align 8, !tbaa !47
@@ -865,7 +865,7 @@ _ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_112FormatARoundINS0_7uin
   %.5.i.i = phi i32 [ %.4.i.i, %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_123MaskUpToNibbleExclusiveINS0_7uint128EEET_m.exit.i.i.i ], [ %.2.i.i, %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_116FormatANormalizeINS0_7uint128EEEvNS2_18HexFloatTypeParamsEPhPT_Pi.exit.i.i ] ; 2 uses
   %.sroa.051.4.i.i = phi i64 [ %i.lx, %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_123MaskUpToNibbleExclusiveINS0_7uint128EEET_m.exit.i.i.i ], [ %.sink74.off0, %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_116FormatANormalizeINS0_7uint128EEEvNS2_18HexFloatTypeParamsEPhPT_Pi.exit.i.i ] ; 2 uses
   %.sroa.15.4.i.i = phi i64 [ %i.lz, %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_123MaskUpToNibbleExclusiveINS0_7uint128EEET_m.exit.i.i.i ], [ %.sink74.off64, %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_116FormatANormalizeINS0_7uint128EEEvNS2_18HexFloatTypeParamsEPhPT_Pi.exit.i.i ] ; 3 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
   %i.ma = select i1 %i.ii, i64 0, i64 16
   %i.mb = getelementptr inbounds nuw i8, ptr @.str.27, i64 %i.ma ; 2 uses
   %i.mc = getelementptr inbounds nuw i8, ptr %i.a, i64 1
@@ -935,7 +935,7 @@ bb.bd:                                            ; preds = %bb.bc, %bb.bb
   %i.nd = ptrtoint ptr %.1.lcssa.i.i to i64
   %i.ne = ptrtoint ptr %i.a to i64
   %i.nf = sub i64 %i.nd, %i.ne
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #19
   %i.ng = select i1 %i.ii, i8 80, i8 112
   store i8 %i.ng, ptr %i.b, align 16, !tbaa !33
   %i.nh = icmp sgt i32 %.5.i.i, -1
@@ -945,11 +945,11 @@ bb.bd:                                            ; preds = %bb.bc, %bb.bb
   %i.nk = call i32 @llvm.abs.i32(i32 %.5.i.i, i1 true)
   %i.nl = getelementptr inbounds nuw i8, ptr %i.b, i64 2
   %i.nm = call noundef ptr @_ZN4absl12lts_2025051216numbers_internal15FastIntToBufferEiPc(i32 noundef %i.nk, ptr noundef nonnull %i.nl) ; 0 uses
-  %i.nn = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.b) #18
+  %i.nn = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.b) #19
   call fastcc void @_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_110FinalPrintERKNS2_11FormatStateESt17basic_string_viewIcSt11char_traitsIcEEmmS9_(ptr noundef nonnull readonly align 8 dereferenceable(32) %6, i64 %i.nf, ptr nonnull %i.a, i64 noundef 2, i64 noundef %.0.i69.i, i64 %i.nn, ptr nonnull %i.b)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #18
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #18
-  call void @llvm.lifetime.end.p0(ptr nonnull %6) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #19
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
+  call void @llvm.lifetime.end.p0(ptr nonnull %6) #19
   br label %bb.bf
 
 bb.be:                                            ; preds = %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_113PrintExponentEicPNS2_6BufferE.exit, %.loopexit.i, %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_113PrintExponentEicPNS2_6BufferE.exit.i
@@ -969,9 +969,9 @@ bb.be:                                            ; preds = %_ZN4absl12lts_20250
 
 bb.bf:                                            ; preds = %bb.be, %._crit_edge.i.i, %bb.ac, %bb.w, %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_17FormatFINS0_7uint128EEEvT_iRKNS2_11FormatStateE.exit.i, %bb.j
   %.0.i = phi i1 [ true, %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_17FormatFINS0_7uint128EEEvT_iRKNS2_11FormatStateE.exit.i ], [ true, %bb.be ], [ %i.eh, %bb.w ], [ %i.fx, %bb.ac ], [ true, %._crit_edge.i.i ], [ false, %bb.j ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #18
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #18
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #19
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #19
   br label %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_111FloatToSinkIeEEbT_RKNS1_24FormatConversionSpecImplEPNS1_14FormatSinkImplE.exit
 
 _ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_111FloatToSinkIeEEbT_RKNS1_24FormatConversionSpecImplEPNS1_14FormatSinkImplE.exit: ; preds = %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_123ConvertNonNumericFloatsIeEEbcT_RKNS1_24FormatConversionSpecImplEPNS1_14FormatSinkImplE.exit.i, %bb.bf
@@ -1020,13 +1020,13 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not104, label %bb.e, label %select.unfold
 
 bb.e:                                             ; preds = %bb.d
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #19
   br label %bb.f
 
 select.unfold:                                    ; preds = %bb.d, %bb.b, %bb.c
   %.064.ph = phi i8 [ 45, %bb.b ], [ 43, %bb.c ], [ 32, %bb.d ] ; 2 uses
   %.063.ph = phi double [ %i.i, %bb.b ], [ %0, %bb.c ], [ %0, %bb.d ]
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #19
   %i.n = getelementptr inbounds nuw i8, ptr %i.e, i64 1
   store i8 %.064.ph, ptr %i.e, align 1, !tbaa !33
   br label %bb.f
@@ -1053,7 +1053,7 @@ bb.h:                                             ; preds = %bb.f
   br i1 %i.u, label %bb.i, label %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_123ConvertNonNumericFloatsIdEEbcT_RKNS1_24FormatConversionSpecImplEPNS1_14FormatSinkImplE.exit.thread
 
 _ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_123ConvertNonNumericFloatsIdEEbcT_RKNS1_24FormatConversionSpecImplEPNS1_14FormatSinkImplE.exit.thread: ; preds = %bb.h
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #19
   br label %bb.j
 
 bb.i:                                             ; preds = %bb.h
@@ -1078,7 +1078,7 @@ _ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_123ConvertNonNumericFloa
   %i.af = load i8, ptr %i.ae, align 1, !tbaa !32
   %i.ag = trunc i8 %i.af to i1
   %i.ah = call noundef zeroext i1 @_ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl15PutPaddedStringESt17basic_string_viewIcSt11char_traitsIcEEiib(ptr noundef nonnull align 8 dereferenceable(1056) %2, i64 %i.ab, ptr nonnull %i.e, i32 noundef %i.ad, i32 noundef -1, i1 noundef zeroext %i.ag)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #19
   br i1 %i.ah, label %bb.be, label %bb.j
 
 bb.j:                                             ; preds = %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_123ConvertNonNumericFloatsIdEEbcT_RKNS1_24FormatConversionSpecImplEPNS1_14FormatSinkImplE.exit.thread, %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_123ConvertNonNumericFloatsIdEEbcT_RKNS1_24FormatConversionSpecImplEPNS1_14FormatSinkImplE.exit
@@ -1087,16 +1087,16 @@ bb.j:                                             ; preds = %_ZN4absl12lts_20250
   %i.ak = icmp slt i32 %i.aj, 0
   %narrow = select i1 %i.ak, i32 6, i32 %i.aj     ; 5 uses
   %spec.select = zext i32 %narrow to i64          ; 10 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #19
   store i32 0, ptr %i.f, align 4, !tbaa !18
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #18
-  %i.al = call double @frexp(double noundef %.06395, ptr noundef nonnull %i.d) #18
-  %i.am = call double @ldexp(double noundef %i.al, i32 noundef 53) #18, !tbaa !18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #19
+  %i.al = call double @frexp(double noundef %.06395, ptr noundef nonnull %i.d) #19
+  %i.am = call double @ldexp(double noundef %i.al, i32 noundef 53) #19, !tbaa !18
   %i.an = load i32, ptr %i.d, align 4, !tbaa !18  ; 10 uses
   %i.ao = add nsw i32 %i.an, -53                  ; 5 uses
   %i.ap = fptoui double %i.am to i64              ; 14 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #18
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #19
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
   %i.aq = load i8, ptr %1, align 4, !tbaa !34     ; 2 uses
   %i.ar = and i8 %i.aq, -2
   switch i8 %i.ar, label %bb.bd [
@@ -1107,7 +1107,7 @@ bb.j:                                             ; preds = %_ZN4absl12lts_20250
   ]
 
 bb.k:                                             ; preds = %bb.j
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %4) #19
   store i8 %.06493, ptr %4, align 8, !tbaa !46
   %i.as = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
   store i64 %spec.select, ptr %i.as, align 8, !tbaa !47
@@ -1140,7 +1140,7 @@ bb.o:                                             ; preds = %bb.n
   br label %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_17FormatFImEEvT_iRKNS2_11FormatStateE.exit
 
 bb.p:                                             ; preds = %bb.l
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #19
   %i.bc = getelementptr inbounds nuw i8, ptr %i.c, i64 42 ; 4 uses
   store i8 46, ptr %i.bc, align 2, !tbaa !33
   %i.bd = getelementptr inbounds nuw i8, ptr %i.c, i64 43 ; 4 uses
@@ -1218,7 +1218,7 @@ bb.s:                                             ; preds = %bb.p
   br i1 %.not.i.i.i.i, label %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_132PrintIntegralDigitsFromRightFastEmPc.exit.i.i, label %.preheader.i.i.i, !llvm.loop !0
 
 select.unfold.preheader.i.i:                      ; preds = %bb.n
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #19
   %i.ci = getelementptr inbounds nuw i8, ptr %i.c, i64 42 ; 2 uses
   store i8 46, ptr %i.ci, align 2, !tbaa !33
   %i.cj = sub nsw i32 53, %i.an                   ; 2 uses
@@ -1377,11 +1377,11 @@ _ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_111FormatFFastImEEvT_iRK
   %.neg.i.i = sub i64 %i.eb, %i.dt
   %i.ec = add i64 %.neg.i.i, %.val.i.i
   call fastcc void @_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_110FinalPrintERKNS2_11FormatStateESt17basic_string_viewIcSt11char_traitsIcEEmmS9_(ptr noundef nonnull readonly align 8 dereferenceable(32) %4, i64 %i.ea, ptr %.038.i.i, i64 noundef 0, i64 noundef %i.ec, i64 0, ptr nonnull @.str.4)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #19
   br label %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_17FormatFImEEvT_iRKNS2_11FormatStateE.exit
 
 _ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_17FormatFImEEvT_iRKNS2_11FormatStateE.exit: ; preds = %bb.m, %bb.o, %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_111FormatFFastImEEvT_iRKNS2_11FormatStateE.exit.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #19
   br label %bb.bd
 
 bb.ab:                                            ; preds = %bb.j
@@ -1594,7 +1594,7 @@ bb.at:                                            ; preds = %.loopexit
 
 bb.au:                                            ; preds = %bb.j
   %i.hg = icmp eq i8 %i.aq, 15                    ; 3 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #19
   store i8 %.06493, ptr %5, align 8, !tbaa !46
   %i.hh = getelementptr inbounds nuw i8, ptr %5, i64 8
   store i64 %spec.select, ptr %i.hh, align 8, !tbaa !47
@@ -1700,7 +1700,7 @@ bb.ax:                                            ; preds = %_ZN4absl12lts_20250
 _ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_112FormatARoundImEEvbRKNS2_11FormatStateEPhPT_Pi.exit.i: ; preds = %._crit_edge.i.i, %bb.av, %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_116FormatANormalizeImEEvNS2_18HexFloatTypeParamsEPhPT_Pi.exit.i
   %.361.i = phi i8 [ %.058.i, %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_116FormatANormalizeImEEvNS2_18HexFloatTypeParamsEPhPT_Pi.exit.i ], [ %.058.i, %bb.av ], [ %.159.i, %._crit_edge.i.i ]
   %.3.i = phi i64 [ %.2.i, %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_116FormatANormalizeImEEvNS2_18HexFloatTypeParamsEPhPT_Pi.exit.i ], [ %.2.i, %bb.av ], [ %i.ix, %._crit_edge.i.i ] ; 3 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
   %i.iy = select i1 %i.hg, i64 0, i64 16
   %i.iz = getelementptr inbounds nuw i8, ptr @.str.27, i64 %i.iy ; 2 uses
   %i.ja = getelementptr inbounds nuw i8, ptr %i.a, i64 1
@@ -1762,7 +1762,7 @@ bb.bb:                                            ; preds = %bb.ba, %.thread.i
   %i.jt = ptrtoint ptr %.1.lcssa.i to i64
   %i.ju = ptrtoint ptr %i.a to i64
   %i.jv = sub i64 %i.jt, %i.ju
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #19
   %i.jw = select i1 %i.hg, i8 80, i8 112
   store i8 %i.jw, ptr %i.b, align 16, !tbaa !33
   %i.jx = icmp sgt i32 %.155.i, -1
@@ -1772,11 +1772,11 @@ bb.bb:                                            ; preds = %bb.ba, %.thread.i
   %i.ka = call i32 @llvm.abs.i32(i32 %.155.i, i1 true)
   %i.kb = getelementptr inbounds nuw i8, ptr %i.b, i64 2
   %i.kc = call noundef ptr @_ZN4absl12lts_2025051216numbers_internal15FastIntToBufferEiPc(i32 noundef %i.ka, ptr noundef nonnull %i.kb) ; 0 uses
-  %i.kd = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.b) #18
+  %i.kd = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.b) #19
   call fastcc void @_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_110FinalPrintERKNS2_11FormatStateESt17basic_string_viewIcSt11char_traitsIcEEmmS9_(ptr noundef nonnull readonly align 8 dereferenceable(32) %5, i64 %i.jv, ptr nonnull %i.a, i64 noundef 2, i64 noundef %.0.i78, i64 %i.kd, ptr nonnull %i.b)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #18
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #18
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #19
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #19
   br label %bb.bd
 
 bb.bc:                                            ; preds = %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_113PrintExponentEicPNS2_6BufferE.exit, %.loopexit, %bb.at
@@ -1796,8 +1796,8 @@ bb.bc:                                            ; preds = %_ZN4absl12lts_20250
 
 bb.bd:                                            ; preds = %bb.j, %bb.bc, %._crit_edge.i, %bb.ai, %bb.ac, %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_17FormatFImEEvT_iRKNS2_11FormatStateE.exit
   %.0 = phi i1 [ true, %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_17FormatFImEEvT_iRKNS2_11FormatStateE.exit ], [ true, %bb.bc ], [ %i.ee, %bb.ac ], [ %i.fv, %bb.ai ], [ true, %._crit_edge.i ], [ false, %bb.j ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #18
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #19
   br label %bb.be
 
 bb.be:                                            ; preds = %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_123ConvertNonNumericFloatsIdEEbcT_RKNS1_24FormatConversionSpecImplEPNS1_14FormatSinkImplE.exit, %bb.bd
@@ -2200,10 +2200,10 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.e = load i32, ptr %i.d, align 4, !tbaa !36
   %i.f = tail call i32 @llvm.smax.i32(i32 %i.e, i32 -1)
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 1 ; 2 uses
   store i8 37, ptr %i.a, align 16, !tbaa !33
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 1
   %i.i = load i8, ptr %i.h, align 1, !tbaa !32, !noalias !121
   call void @_ZN4absl12lts_2025051219str_format_internal13FlagsToStringB5cxx11ENS1_5FlagsE(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %3, i8 noundef zeroext %i.i)
@@ -2224,11 +2224,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: ; preds = %bb.a
   %i.q = load i64, ptr %i.n, align 8, !tbaa !33
   %i.r = add i64 %i.q, 1
-  call void @_ZdlPvm(ptr noundef %i.j, i64 noundef %i.r) #19
+  call void @_ZdlPvm(ptr noundef %i.j, i64 noundef %i.r) #20
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.m, ptr noundef nonnull align 1 dereferenceable(3) @.str.7, i64 3, i1 false)
   %i.s = getelementptr inbounds nuw i8, ptr %i.m, i64 3
   %i.t = getelementptr inbounds nuw i8, ptr %i.m, i64 4
@@ -2248,7 +2248,7 @@ _ZN4absl12lts_2025051219str_format_internal26FormatConversionCharToCharENS0_20Fo
   %i.x = getelementptr inbounds nuw i8, ptr %i.m, i64 5
   store i8 %.0.i, ptr %i.t, align 1, !tbaa !33
   store i8 0, ptr %i.x, align 1, !tbaa !33
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %4) #19
   %i.y = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 5 uses
   store ptr %i.y, ptr %4, align 8, !tbaa !64
   call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructEmc(ptr noundef nonnull align 8 dereferenceable(32) %4, i64 noundef 512, i8 noundef signext 0)
@@ -2258,7 +2258,7 @@ _ZN4absl12lts_2025051219str_format_internal26FormatConversionCharToCharENS0_20Fo
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEmcRKS3_.exit: ; preds = %_ZN4absl12lts_2025051219str_format_internal26FormatConversionCharToCharENS0_20FormatConversionCharE.exit, %bb.c
   %i.aa = load ptr, ptr %4, align 8, !tbaa !60
   %i.ab = load i64, ptr %i.z, align 8, !tbaa !61
-  %i.ac = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull %i.aa, i64 noundef %i.ab, ptr noundef nonnull %i.a, i32 noundef %spec.select, i32 noundef %i.f, x86_fp80 noundef %0) #18 ; 3 uses
+  %i.ac = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull %i.aa, i64 noundef %i.ab, ptr noundef nonnull %i.a, i32 noundef %spec.select, i32 noundef %i.f, x86_fp80 noundef %0) #19 ; 3 uses
   %i.ad = icmp sgt i32 %i.ac, -1                  ; 2 uses
   br i1 %i.ad, label %bb.b, label %_ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl6AppendESt17basic_string_viewIcSt11char_traitsIcEE.exit
 
@@ -2326,7 +2326,7 @@ bb.g:                                             ; preds = %bb.e
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i36: ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
   %i.bf = load i64, ptr %i.y, align 8, !tbaa !33
   %i.bg = add i64 %i.bf, 1
-  call void @_ZdlPvm(ptr noundef %i.bd, i64 noundef %i.bg) #19
+  call void @_ZdlPvm(ptr noundef %i.bd, i64 noundef %i.bg) #20
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit38
 
 _ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl6AppendESt17basic_string_viewIcSt11char_traitsIcEE.exit: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEmcRKS3_.exit, %bb.g, %bb.d, %.noexc
@@ -2337,17 +2337,17 @@ _ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl6AppendESt17basic_str
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i39: ; preds = %_ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl6AppendESt17basic_string_viewIcSt11char_traitsIcEE.exit
   %i.bj = load i64, ptr %i.y, align 8, !tbaa !33
   %i.bk = add i64 %i.bj, 1
-  call void @_ZdlPvm(ptr noundef %i.bh, i64 noundef %i.bk) #19
+  call void @_ZdlPvm(ptr noundef %i.bh, i64 noundef %i.bk) #20
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit41
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit41: ; preds = %_ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl6AppendESt17basic_string_viewIcSt11char_traitsIcEE.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i39
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #18
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #19
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
   ret i1 %i.ad
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit38: ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i36
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #18
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #19
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
   resume { ptr, i32 } %lpad.loopexit.split-lp
 }
 
@@ -2731,13 +2731,13 @@ define internal fastcc void @_ZN4absl12lts_2025051219str_format_internal12_GLOBA
 bb.a:
   %4 = alloca %class.anon.1, align 16             ; 12 uses
   %5 = alloca %class.anon, align 8                ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #19
   store ptr %3, ptr %5, align 8, !tbaa !73
   %i.a = add nuw nsw i32 %2, 159
   %i.b = lshr i32 %i.a, 5
   %i.c = mul nuw nsw i32 %i.b, 11
   %i.d = udiv i32 %i.c, 10
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %4) #19
   store ptr %5, ptr %4, align 16, !tbaa !33
   %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %4, i64 8
   store ptr @"_ZN4absl12lts_2025051219functional_internal12InvokeObjectIZNS0_19str_format_internal12_GLOBAL__N_122FormatFPositiveExpSlowENS0_7uint128EiRKNS4_11FormatStateEE3$_0vJNS4_15BinaryToDecimalEEEET0_NS1_7VoidPtrEDpNS1_8ForwardTIT1_E4typeE", ptr %.sroa.2.0..sroa_idx.i, align 8, !tbaa !74
@@ -2778,8 +2778,8 @@ bb.f:                                             ; preds = %bb.a
   br label %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_115BinaryToDecimal13RunConversionENS0_7uint128EiNS0_11FunctionRefIFvS3_EEE.exit
 
 _ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_115BinaryToDecimal13RunConversionENS0_7uint128EiNS0_11FunctionRefIFvS3_EEE.exit: ; preds = %bb.a, %bb.b, %bb.c, %bb.d, %bb.e, %bb.f
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #18
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #19
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #19
   ret void
 }
 
@@ -3047,15 +3047,15 @@ _ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl6AppendEmc.exit55: ; 
 
 bb.l:                                             ; preds = %_ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl6AppendEmc.exit55, %_ZNK4absl12lts_2025051219str_format_internal12_GLOBAL__N_111FormatState14ShouldPrintDotEv.exit45
   %i.dh = phi i64 [ %.pre91, %_ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl6AppendEmc.exit55 ], [ 0, %_ZNK4absl12lts_2025051219str_format_internal12_GLOBAL__N_111FormatState14ShouldPrintDotEv.exit45 ]
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
   store i64 %i.dh, ptr %i.a, align 8, !tbaa !41
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #19
   store ptr %3, ptr %5, align 8, !tbaa !73
   %i.di = getelementptr inbounds nuw i8, ptr %5, i64 8
   store ptr %i.a, ptr %i.di, align 8, !tbaa !129
   %i.dj = add nuw nsw i32 %2, 95
   %i.dk = lshr i32 %i.dj, 5
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %4) #19
   store ptr %5, ptr %4, align 16, !tbaa !33
   %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %4, i64 8
   store ptr @"_ZN4absl12lts_2025051219functional_internal12InvokeObjectIZNS0_19str_format_internal12_GLOBAL__N_122FormatFNegativeExpSlowENS0_7uint128EiRKNS4_11FormatStateEE3$_0vJNS4_24FractionalDigitGeneratorEEEET0_NS1_7VoidPtrEDpNS1_8ForwardTIT1_E4typeE", ptr %.sroa.2.0..sroa_idx.i, align 8, !tbaa !74
@@ -3096,8 +3096,8 @@ bb.q:                                             ; preds = %bb.l
   br label %_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_124FractionalDigitGenerator13RunConversionENS0_7uint128EiNS0_11FunctionRefIFvS3_EEE.exit
 
 _ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_124FractionalDigitGenerator13RunConversionENS0_7uint128EiNS0_11FunctionRefIFvS3_EEE.exit: ; preds = %bb.l, %bb.m, %bb.n, %bb.o, %bb.p, %bb.q
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #18
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #19
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #19
   %i.do = load ptr, ptr %i.az, align 8, !tbaa !49 ; 8 uses
   %i.dp = load i64, ptr %i.a, align 8, !tbaa !41  ; 5 uses
   %i.dq = icmp eq i64 %i.dp, 0
@@ -3232,7 +3232,7 @@ bb.w:                                             ; preds = %bb.v, %.lr.ph.i69
   br label %_ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl6AppendEmc.exit75
 
 _ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl6AppendEmc.exit75: ; preds = %_ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl6AppendEmc.exit65, %._crit_edge.i66
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
   ret void
 }
 
@@ -3245,10 +3245,10 @@ declare i64 @llvm.ctlz.i64(i64, i1 immarg) #7
 define internal fastcc void @_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_110StackArray19RunWithCapacityImplILm1EEEvNS0_11FunctionRefIFvNS0_4SpanIjEEEEE(ptr %0, ptr nofree readonly captures(none) %1) unnamed_addr #8 align 2 !guid !130 {
 bb.a:
   %i.a = alloca [128 x i32], align 16             ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(512) %i.a, i8 0, i64 512, i1 false)
   call void %1(ptr %0, ptr nonnull %i.a, i64 128), !inline_history !10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
   ret void
 }
 
@@ -3256,10 +3256,10 @@ bb.a:
 define internal fastcc void @_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_110StackArray19RunWithCapacityImplILm2EEEvNS0_11FunctionRefIFvNS0_4SpanIjEEEEE(ptr %0, ptr nofree readonly captures(none) %1) unnamed_addr #8 align 2 !guid !131 {
 bb.a:
   %i.a = alloca [256 x i32], align 16             ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(1024) %i.a, i8 0, i64 1024, i1 false)
   call void %1(ptr %0, ptr nonnull %i.a, i64 256), !inline_history !10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
   ret void
 }
 
@@ -3267,10 +3267,10 @@ bb.a:
 define internal fastcc void @_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_110StackArray19RunWithCapacityImplILm3EEEvNS0_11FunctionRefIFvNS0_4SpanIjEEEEE(ptr %0, ptr nofree readonly captures(none) %1) unnamed_addr #8 align 2 !guid !132 {
 bb.a:
   %i.a = alloca [384 x i32], align 16             ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(1536) %i.a, i8 0, i64 1536, i1 false)
   call void %1(ptr %0, ptr nonnull %i.a, i64 384), !inline_history !10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
   ret void
 }
 
@@ -3278,10 +3278,10 @@ bb.a:
 define internal fastcc void @_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_110StackArray19RunWithCapacityImplILm4EEEvNS0_11FunctionRefIFvNS0_4SpanIjEEEEE(ptr %0, ptr nofree readonly captures(none) %1) unnamed_addr #8 align 2 !guid !133 {
 bb.a:
   %i.a = alloca [512 x i32], align 16             ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(2048) %i.a, i8 0, i64 2048, i1 false)
   call void %1(ptr %0, ptr nonnull %i.a, i64 512), !inline_history !10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
   ret void
 }
 
@@ -3289,10 +3289,10 @@ bb.a:
 define internal fastcc void @_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_110StackArray19RunWithCapacityImplILm5EEEvNS0_11FunctionRefIFvNS0_4SpanIjEEEEE(ptr %0, ptr nofree readonly captures(none) %1) unnamed_addr #8 align 2 !guid !134 {
 bb.a:
   %i.a = alloca [640 x i32], align 16             ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(2560) %i.a, i8 0, i64 2560, i1 false)
   call void %1(ptr %0, ptr nonnull %i.a, i64 640), !inline_history !10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
   ret void
 }
 
@@ -3695,7 +3695,7 @@ _ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl6AppendEmc.exit74: ; 
   br i1 %i.gp, label %bb.aa, label %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE6substrEmm.exit
 
 bb.aa:                                            ; preds = %_ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl6AppendEmc.exit74
-  tail call void (ptr, ...) @_ZSt24__throw_out_of_range_fmtPKcz(ptr noundef nonnull @.str.6, ptr noundef nonnull @.str.5, i64 noundef %3, i64 noundef %1) #20
+  tail call void (ptr, ...) @_ZSt24__throw_out_of_range_fmtPKcz(ptr noundef nonnull @.str.6, ptr noundef nonnull @.str.5, i64 noundef %3, i64 noundef %1) #21
   unreachable
 
 _ZNKSt17basic_string_viewIcSt11char_traitsIcEE6substrEmm.exit: ; preds = %_ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl6AppendEmc.exit74
@@ -3923,7 +3923,7 @@ declare void @_ZSt24__throw_out_of_range_fmtPKcz(ptr noundef, ...) local_unnamed
 declare i64 @strlen(ptr noundef captures(none)) local_unnamed_addr #12
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define internal fastcc void @_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_120RemoveExtraPrecisionEmbPNS2_6BufferEPi(i64 noundef %0, i1 noundef zeroext %1, ptr nofree noundef nonnull captures(none) %2, ptr nofree noundef nonnull captures(none) %3) unnamed_addr #2 !guid !174 {
+define internal fastcc void @_ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_120RemoveExtraPrecisionEmbPNS2_6BufferEPi(i64 noundef %0, i1 noundef zeroext %1, ptr nofree noundef nonnull captures(none) %2, ptr nofree noundef nonnull captures(none) %3) unnamed_addr #13 !guid !174 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 96 ; 4 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !54   ; 3 uses
@@ -4109,12 +4109,12 @@ _ZN4absl12lts_2025051219str_format_internal12_GLOBAL__N_17RoundUpILNS2_11FormatS
 }
 
 ; Function Attrs: nofree nounwind
-declare noundef i32 @snprintf(ptr noalias noundef writeonly captures(none), i64 noundef, ptr noundef readonly captures(none), ...) local_unnamed_addr #13
+declare noundef i32 @snprintf(ptr noalias noundef writeonly captures(none), i64 noundef, ptr noundef readonly captures(none), ...) local_unnamed_addr #14
 
 declare void @_ZN4absl12lts_2025051219str_format_internal13FlagsToStringB5cxx11ENS1_5FlagsE(ptr dead_on_unwind writable sret(%"class.std::__cxx11::basic_string") align 8, i8 noundef zeroext) local_unnamed_addr #4
 
 ; Function Attrs: nobuiltin nounwind
-declare void @_ZdlPvm(ptr noundef, i64 noundef) local_unnamed_addr #14
+declare void @_ZdlPvm(ptr noundef, i64 noundef) local_unnamed_addr #15
 
 declare void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructEmc(ptr noundef nonnull align 8 dereferenceable(32), i64 noundef, i8 noundef signext) local_unnamed_addr #4
 
@@ -4517,10 +4517,10 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.e = load i32, ptr %i.d, align 4, !tbaa !36
   %i.f = tail call i32 @llvm.smax.i32(i32 %i.e, i32 -1)
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 1 ; 2 uses
   store i8 37, ptr %i.a, align 16, !tbaa !33
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 1
   %i.i = load i8, ptr %i.h, align 1, !tbaa !32, !noalias !220
   call void @_ZN4absl12lts_2025051219str_format_internal13FlagsToStringB5cxx11ENS1_5FlagsE(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %3, i8 noundef zeroext %i.i)
@@ -4541,11 +4541,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: ; preds = %bb.a
   %i.q = load i64, ptr %i.n, align 8, !tbaa !33
   %i.r = add i64 %i.q, 1
-  call void @_ZdlPvm(ptr noundef %i.j, i64 noundef %i.r) #19
+  call void @_ZdlPvm(ptr noundef %i.j, i64 noundef %i.r) #20
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.m, ptr noundef nonnull align 1 dereferenceable(3) @.str.7, i64 3, i1 false)
   %i.s = getelementptr inbounds nuw i8, ptr %i.m, i64 3
   %i.t = load i8, ptr %1, align 4, !tbaa !34      ; 2 uses
@@ -4563,7 +4563,7 @@ _ZN4absl12lts_2025051219str_format_internal26FormatConversionCharToCharENS0_20Fo
   %i.w = getelementptr inbounds nuw i8, ptr %i.m, i64 4
   store i8 %.0.i, ptr %i.s, align 1, !tbaa !33
   store i8 0, ptr %i.w, align 1, !tbaa !33
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %4) #19
   %i.x = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 5 uses
   store ptr %i.x, ptr %4, align 8, !tbaa !64
   call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructEmc(ptr noundef nonnull align 8 dereferenceable(32) %4, i64 noundef 512, i8 noundef signext 0)
@@ -4573,7 +4573,7 @@ _ZN4absl12lts_2025051219str_format_internal26FormatConversionCharToCharENS0_20Fo
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEmcRKS3_.exit: ; preds = %_ZN4absl12lts_2025051219str_format_internal26FormatConversionCharToCharENS0_20FormatConversionCharE.exit, %bb.c
   %i.z = load ptr, ptr %4, align 8, !tbaa !60
   %i.aa = load i64, ptr %i.y, align 8, !tbaa !61
-  %i.ab = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull %i.z, i64 noundef %i.aa, ptr noundef nonnull %i.a, i32 noundef %spec.select, i32 noundef %i.f, double noundef %0) #18 ; 3 uses
+  %i.ab = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull %i.z, i64 noundef %i.aa, ptr noundef nonnull %i.a, i32 noundef %spec.select, i32 noundef %i.f, double noundef %0) #19 ; 3 uses
   %i.ac = icmp sgt i32 %i.ab, -1                  ; 2 uses
   br i1 %i.ac, label %bb.b, label %_ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl6AppendESt17basic_string_viewIcSt11char_traitsIcEE.exit
 
@@ -4641,7 +4641,7 @@ bb.g:                                             ; preds = %bb.e
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i35: ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
   %i.be = load i64, ptr %i.x, align 8, !tbaa !33
   %i.bf = add i64 %i.be, 1
-  call void @_ZdlPvm(ptr noundef %i.bc, i64 noundef %i.bf) #19
+  call void @_ZdlPvm(ptr noundef %i.bc, i64 noundef %i.bf) #20
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit37
 
 _ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl6AppendESt17basic_string_viewIcSt11char_traitsIcEE.exit: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEmcRKS3_.exit, %bb.g, %bb.d, %.noexc
@@ -4652,28 +4652,28 @@ _ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl6AppendESt17basic_str
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i38: ; preds = %_ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl6AppendESt17basic_string_viewIcSt11char_traitsIcEE.exit
   %i.bi = load i64, ptr %i.x, align 8, !tbaa !33
   %i.bj = add i64 %i.bi, 1
-  call void @_ZdlPvm(ptr noundef %i.bg, i64 noundef %i.bj) #19
+  call void @_ZdlPvm(ptr noundef %i.bg, i64 noundef %i.bj) #20
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit40
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit40: ; preds = %_ZN4absl12lts_2025051219str_format_internal14FormatSinkImpl6AppendESt17basic_string_viewIcSt11char_traitsIcEE.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i38
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #18
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #19
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
   ret i1 %i.ac
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit37: ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i35
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #18
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #18
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #19
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
   resume { ptr, i32 } %lpad.loopexit.split-lp
 }
 
 ; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare double @frexp(double noundef, ptr noundef captures(none)) local_unnamed_addr #15
+declare double @frexp(double noundef, ptr noundef captures(none)) local_unnamed_addr #16
 
 ; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(errnomem: write)
 declare double @ldexp(double noundef, i32 noundef) local_unnamed_addr #6
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #16
+declare void @llvm.assume(i1 noundef) #17
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.abs.i32(i32, i1 immarg) #7
@@ -4685,7 +4685,7 @@ declare x86_fp80 @llvm.fabs.f80(x86_fp80) #5
 declare double @llvm.fabs.f64(double) #5
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
-declare void @llvm.experimental.noalias.scope.decl(metadata) #17
+declare void @llvm.experimental.noalias.scope.decl(metadata) #18
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #5
@@ -4701,7 +4701,7 @@ declare i32 @llvm.smin.i32(i32, i32) #5
 
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #2 = { mustprogress nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #2 = { mustprogress nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="128" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #3 = { mustprogress nofree norecurse nosync nounwind willreturn memory(write, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #4 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
@@ -4712,14 +4712,15 @@ attributes #9 = { nocallback nofree nosync nounwind willreturn memory(argmem: wr
 attributes #10 = { mustprogress nofree norecurse nosync nounwind memory(write, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #11 = { noreturn "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #12 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #13 = { nofree nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #14 = { nobuiltin nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #15 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: write) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #16 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #17 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
-attributes #18 = { nounwind }
-attributes #19 = { builtin nounwind }
-attributes #20 = { noreturn }
+attributes #13 = { mustprogress nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #14 = { nofree nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #15 = { nobuiltin nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #16 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: write) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #17 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #18 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
+attributes #19 = { nounwind }
+attributes #20 = { builtin nounwind }
+attributes #21 = { noreturn }
 
 !llvm.module.flags = !{!12, !13}
 !llvm.ident = !{!14}

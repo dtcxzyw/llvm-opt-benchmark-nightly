@@ -54,7 +54,7 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @opal_class_initialize(ptr noundef nonnull @opal_free_list_t_class) #7
+  tail call void @opal_class_initialize(ptr noundef nonnull @opal_free_list_t_class) #8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -68,21 +68,21 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 .lr.ph.i:                                         ; preds = %bb.c, %.lr.ph.i
   %i.e = phi ptr [ %i.g, %.lr.ph.i ], [ %i.d, %bb.c ]
   %.07.i = phi ptr [ %i.f, %.lr.ph.i ], [ %i.c, %bb.c ]
-  tail call void %i.e(ptr noundef nonnull @ompi_comm_requests) #7, !inline_history !0
+  tail call void %i.e(ptr noundef nonnull @ompi_comm_requests) #8, !inline_history !0
   %i.f = getelementptr inbounds nuw i8, ptr %.07.i, i64 8 ; 2 uses
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !24   ; 2 uses
   %.not.i = icmp eq ptr %i.g, null
   br i1 %.not.i, label %opal_obj_run_constructors.exit, label %.lr.ph.i, !llvm.loop !1
 
 opal_obj_run_constructors.exit:                   ; preds = %.lr.ph.i, %bb.c
-  %i.h = tail call i32 @opal_free_list_init(ptr noundef nonnull @ompi_comm_requests, i64 noundef 232, i64 noundef 8, ptr noundef nonnull @ompi_comm_request_t_class, i64 noundef 0, i64 noundef 0, i32 noundef 0, i32 noundef -1, i32 noundef 8, ptr noundef null, i32 noundef 0, ptr noundef null, ptr noundef null, ptr noundef null) #7 ; 0 uses
+  %i.h = tail call i32 @opal_free_list_init(ptr noundef nonnull @ompi_comm_requests, i64 noundef 232, i64 noundef 8, ptr noundef nonnull @ompi_comm_request_t_class, i64 noundef 0, i64 noundef 0, i32 noundef 0, i32 noundef -1, i32 noundef 8, ptr noundef null, i32 noundef 0, ptr noundef null, ptr noundef null, ptr noundef null) #8 ; 0 uses
   %i.i = load i32, ptr @opal_class_init_epoch, align 4, !tbaa !12
   %i.j = load i32, ptr getelementptr inbounds nuw (i8, ptr @opal_list_t_class, i64 32), align 8, !tbaa !19
   %.not1 = icmp eq i32 %i.i, %i.j
   br i1 %.not1, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %opal_obj_run_constructors.exit
-  tail call void @opal_class_initialize(ptr noundef nonnull @opal_list_t_class) #7
+  tail call void @opal_class_initialize(ptr noundef nonnull @opal_list_t_class) #8
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %opal_obj_run_constructors.exit
@@ -96,7 +96,7 @@ bb.e:                                             ; preds = %bb.d, %opal_obj_run
 .lr.ph.i4:                                        ; preds = %bb.e, %.lr.ph.i4
   %i.m = phi ptr [ %i.o, %.lr.ph.i4 ], [ %i.l, %bb.e ]
   %.07.i5 = phi ptr [ %i.n, %.lr.ph.i4 ], [ %i.k, %bb.e ]
-  tail call void %i.m(ptr noundef nonnull @ompi_comm_requests_active) #7, !inline_history !0
+  tail call void %i.m(ptr noundef nonnull @ompi_comm_requests_active) #8, !inline_history !0
   %i.n = getelementptr inbounds nuw i8, ptr %.07.i5, i64 8 ; 2 uses
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !24   ; 2 uses
   %.not.i6 = icmp eq ptr %i.o, null
@@ -110,7 +110,7 @@ opal_obj_run_constructors.exit7:                  ; preds = %.lr.ph.i4, %bb.e
   br i1 %.not2, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %opal_obj_run_constructors.exit7
-  tail call void @opal_class_initialize(ptr noundef nonnull @opal_mutex_t_class) #7
+  tail call void @opal_class_initialize(ptr noundef nonnull @opal_mutex_t_class) #8
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %opal_obj_run_constructors.exit7
@@ -124,7 +124,7 @@ bb.g:                                             ; preds = %bb.f, %opal_obj_run
 .lr.ph.i9:                                        ; preds = %bb.g, %.lr.ph.i9
   %i.t = phi ptr [ %i.v, %.lr.ph.i9 ], [ %i.s, %bb.g ]
   %.07.i10 = phi ptr [ %i.u, %.lr.ph.i9 ], [ %i.r, %bb.g ]
-  tail call void %i.t(ptr noundef nonnull @ompi_comm_request_mutex) #7, !inline_history !0
+  tail call void %i.t(ptr noundef nonnull @ompi_comm_request_mutex) #8, !inline_history !0
   %i.u = getelementptr inbounds nuw i8, ptr %.07.i10, i64 8 ; 2 uses
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !24   ; 2 uses
   %.not.i11 = icmp eq ptr %i.v, null
@@ -148,17 +148,17 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   store i8 0, ptr @ompi_comm_request_initialized, align 1, !tbaa !27
-  %i.c = tail call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_request_mutex, i64 16)) #7 ; 0 uses
+  %i.c = tail call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_request_mutex, i64 16)) #8 ; 0 uses
   %i.d = load i8, ptr @ompi_comm_request_progress_active, align 1, !tbaa !27, !range !28, !noundef !29
   %i.e = trunc nuw i8 %i.d to i1
   br i1 %i.e, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %i.f = tail call i32 @opal_progress_unregister(ptr noundef nonnull @ompi_comm_request_progress) #7 ; 0 uses
+  %i.f = tail call i32 @opal_progress_unregister(ptr noundef nonnull @ompi_comm_request_progress) #8 ; 0 uses
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %i.g = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_request_mutex, i64 16)) #7 ; 0 uses
+  %i.g = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_request_mutex, i64 16)) #8 ; 0 uses
   %i.h = load ptr, ptr @ompi_comm_request_mutex, align 8, !tbaa !21
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 48
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !30   ; 2 uses
@@ -169,7 +169,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 .lr.ph.i:                                         ; preds = %bb.d, %.lr.ph.i
   %i.l = phi ptr [ %i.n, %.lr.ph.i ], [ %i.k, %bb.d ]
   %.07.i = phi ptr [ %i.m, %.lr.ph.i ], [ %i.j, %bb.d ]
-  tail call void %i.l(ptr noundef nonnull @ompi_comm_request_mutex) #7, !inline_history !2
+  tail call void %i.l(ptr noundef nonnull @ompi_comm_request_mutex) #8, !inline_history !2
   %i.m = getelementptr inbounds nuw i8, ptr %.07.i, i64 8 ; 2 uses
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !24   ; 2 uses
   %.not.i = icmp eq ptr %i.n, null
@@ -186,7 +186,7 @@ opal_obj_run_destructors.exit:                    ; preds = %.lr.ph.i, %bb.d
 .lr.ph.i2:                                        ; preds = %opal_obj_run_destructors.exit, %.lr.ph.i2
   %i.s = phi ptr [ %i.u, %.lr.ph.i2 ], [ %i.r, %opal_obj_run_destructors.exit ]
   %.07.i3 = phi ptr [ %i.t, %.lr.ph.i2 ], [ %i.q, %opal_obj_run_destructors.exit ]
-  tail call void %i.s(ptr noundef nonnull @ompi_comm_requests_active) #7, !inline_history !2
+  tail call void %i.s(ptr noundef nonnull @ompi_comm_requests_active) #8, !inline_history !2
   %i.t = getelementptr inbounds nuw i8, ptr %.07.i3, i64 8 ; 2 uses
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !24   ; 2 uses
   %.not.i4 = icmp eq ptr %i.u, null
@@ -203,7 +203,7 @@ opal_obj_run_destructors.exit5:                   ; preds = %.lr.ph.i2, %opal_ob
 .lr.ph.i7:                                        ; preds = %opal_obj_run_destructors.exit5, %.lr.ph.i7
   %i.z = phi ptr [ %i.ab, %.lr.ph.i7 ], [ %i.y, %opal_obj_run_destructors.exit5 ]
   %.07.i8 = phi ptr [ %i.aa, %.lr.ph.i7 ], [ %i.x, %opal_obj_run_destructors.exit5 ]
-  tail call void %i.z(ptr noundef nonnull @ompi_comm_requests) #7, !inline_history !2
+  tail call void %i.z(ptr noundef nonnull @ompi_comm_requests) #8, !inline_history !2
   %i.aa = getelementptr inbounds nuw i8, ptr %.07.i8, i64 8 ; 2 uses
   %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !24 ; 2 uses
   %.not.i9 = icmp eq ptr %i.ab, null
@@ -224,7 +224,7 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.ab
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = tail call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_request_mutex, i64 16)) #7 ; 0 uses
+  %i.c = tail call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_request_mutex, i64 16)) #8 ; 0 uses
   %i.d = load volatile ptr, ptr getelementptr inbounds nuw (i8, ptr @ompi_comm_requests_active, i64 32), align 8, !tbaa !34 ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   %i.f = load volatile ptr, ptr %i.e, align 8, !tbaa !35
@@ -268,7 +268,7 @@ opal_list_remove_first.exit:                      ; preds = %.lr.ph65
 bb.c:                                             ; preds = %.lr.ph, %bb.h
   %i.x = phi i32 [ %i.u, %.lr.ph ], [ %i.an, %bb.h ] ; 2 uses
   %.13558 = phi i32 [ %.03463, %.lr.ph ], [ %i.ao, %bb.h ] ; 2 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   %i.y = sext i32 %i.x to i64
   %i.z = getelementptr [8 x i8], ptr %i.m, i64 %i.y
   %i.aa = getelementptr i8, ptr %i.z, i64 40
@@ -298,7 +298,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
 bb.g:                                             ; preds = %bb.f
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ab, i64 120
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !64
-  %i.al = call i32 %i.ak(ptr noundef nonnull %i.a) #7, !inline_history !60 ; 0 uses
+  %i.al = call i32 %i.ak(ptr noundef nonnull %i.a) #8, !inline_history !60 ; 0 uses
   %.pre = load i32, ptr %i.t, align 4, !tbaa !39
   br label %bb.h
 
@@ -307,7 +307,7 @@ bb.h:                                             ; preds = %bb.f, %bb.g
   %i.an = add nsw i32 %i.am, -1                   ; 3 uses
   store i32 %i.an, ptr %i.t, align 4, !tbaa !39
   %i.ao = add nsw i32 %.13558, 1                  ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   %.not43 = icmp eq i32 %i.an, 0
   br i1 %.not43, label %._crit_edge, label %bb.c
 
@@ -319,10 +319,10 @@ bb.h:                                             ; preds = %bb.f, %bb.g
   br i1 %.not47, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %._crit_edge
-  %i.ar = call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_request_mutex, i64 16)) #7 ; 0 uses
+  %i.ar = call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_request_mutex, i64 16)) #8 ; 0 uses
   %i.as = load ptr, ptr %i.ap, align 8, !tbaa !51
-  %i.at = call i32 %i.as(ptr noundef %.03860) #7
-  %i.au = call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_request_mutex, i64 16)) #7 ; 0 uses
+  %i.at = call i32 %i.as(ptr noundef %.03860) #8
+  %i.au = call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_request_mutex, i64 16)) #8 ; 0 uses
   br label %bb.j
 
 bb.j:                                             ; preds = %._crit_edge, %bb.i
@@ -360,18 +360,18 @@ bb.m:                                             ; preds = %opal_thread_add_fet
 .lr.ph.i:                                         ; preds = %bb.m, %.lr.ph.i
   %i.bi = phi ptr [ %i.bk, %.lr.ph.i ], [ %i.bh, %bb.m ]
   %.07.i = phi ptr [ %i.bj, %.lr.ph.i ], [ %i.bg, %bb.m ]
-  call void %i.bi(ptr noundef nonnull %i.m) #7, !inline_history !2
+  call void %i.bi(ptr noundef nonnull %i.m) #8, !inline_history !2
   %i.bj = getelementptr inbounds nuw i8, ptr %.07.i, i64 8 ; 2 uses
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !24 ; 2 uses
   %.not.i = icmp eq ptr %i.bk, null
   br i1 %.not.i, label %opal_obj_run_destructors.exit, label %.lr.ph.i, !llvm.loop !3
 
 opal_obj_run_destructors.exit:                    ; preds = %.lr.ph.i, %bb.m
-  call void @free(ptr noundef nonnull %i.m) #7
+  call void @free(ptr noundef nonnull %i.m) #8
   br label %bb.o
 
 bb.n:                                             ; preds = %bb.c
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   %i.bl = getelementptr inbounds nuw i8, ptr %.03860, i64 184
   %i.bm = load volatile ptr, ptr %i.l, align 8, !tbaa !35
   store volatile ptr %i.bm, ptr %i.p, align 8, !tbaa !35
@@ -416,7 +416,7 @@ bb.p:                                             ; preds = %bb.o
 
 bb.q:                                             ; preds = %bb.p
   store ptr null, ptr %i.cf, align 8, !tbaa !65
-  %i.ch = call i32 %i.cg(ptr noundef nonnull %.03860) #7, !inline_history !61
+  %i.ch = call i32 %i.cg(ptr noundef nonnull %.03860) #8, !inline_history !61
   %i.ci = icmp eq i32 %i.ch, 0
   br i1 %i.ci, label %.critedge.i, label %ompi_request_complete.exit
 
@@ -480,10 +480,10 @@ bb.x:                                             ; preds = %bb.t
 
 bb.y:                                             ; preds = %bb.x, %opal_thread_add_fetch_32.exit.i.i
   %i.db = getelementptr inbounds nuw i8, ptr %i.co, i64 56 ; 2 uses
-  %i.dc = call i32 @pthread_mutex_lock(ptr noundef nonnull %i.db) #7 ; 0 uses
+  %i.dc = call i32 @pthread_mutex_lock(ptr noundef nonnull %i.db) #8 ; 0 uses
   %i.dd = getelementptr inbounds nuw i8, ptr %i.co, i64 8
-  %i.de = call i32 @pthread_cond_signal(ptr noundef nonnull %i.dd) #7 ; 0 uses
-  %i.df = call i32 @pthread_mutex_unlock(ptr noundef nonnull %i.db) #7 ; 0 uses
+  %i.de = call i32 @pthread_cond_signal(ptr noundef nonnull %i.dd) #8 ; 0 uses
+  %i.df = call i32 @pthread_mutex_unlock(ptr noundef nonnull %i.db) #8 ; 0 uses
   %i.dg = getelementptr inbounds nuw i8, ptr %i.co, i64 112
   store volatile i8 0, ptr %i.dg, align 8, !tbaa !71
   br label %ompi_request_complete.exit
@@ -502,11 +502,11 @@ ompi_request_complete.exit:                       ; preds = %bb.y, %bb.x, %opal_
 
 bb.z:                                             ; preds = %._crit_edge66
   store i8 0, ptr @ompi_comm_request_progress_active, align 1, !tbaa !27
-  %i.dl = call i32 @opal_progress_unregister(ptr noundef nonnull @ompi_comm_request_progress) #7 ; 0 uses
+  %i.dl = call i32 @opal_progress_unregister(ptr noundef nonnull @ompi_comm_request_progress) #8 ; 0 uses
   br label %bb.aa
 
 bb.aa:                                            ; preds = %bb.z, %._crit_edge66
-  %i.dm = call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_request_mutex, i64 16)) #7 ; 0 uses
+  %i.dm = call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_request_mutex, i64 16)) #8 ; 0 uses
   store volatile i32 0, ptr @ompi_comm_request_progress.progressing, align 4, !tbaa !12
   br label %bb.ab
 
@@ -523,14 +523,14 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = load i64, ptr getelementptr inbounds nuw (i8, ptr @ompi_comm_request_item_t_class, i64 56), align 8, !tbaa !53
-  %i.c = tail call noalias ptr @malloc(i64 noundef %i.b) #8 ; 12 uses
+  %i.c = tail call noalias ptr @malloc(i64 noundef %i.b) #9 ; 12 uses
   %i.d = load i32, ptr @opal_class_init_epoch, align 4, !tbaa !12
   %i.e = load i32, ptr getelementptr inbounds nuw (i8, ptr @ompi_comm_request_item_t_class, i64 32), align 8, !tbaa !19
   %.not.i.i = icmp eq i32 %i.d, %i.e
   br i1 %.not.i.i, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @opal_class_initialize(ptr noundef nonnull @ompi_comm_request_item_t_class) #7
+  tail call void @opal_class_initialize(ptr noundef nonnull @ompi_comm_request_item_t_class) #8
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
@@ -549,7 +549,7 @@ bb.e:                                             ; preds = %bb.d
 .lr.ph.i.i.i:                                     ; preds = %bb.e, %.lr.ph.i.i.i
   %i.i = phi ptr [ %i.k, %.lr.ph.i.i.i ], [ %i.h, %bb.e ]
   %.07.i.i.i = phi ptr [ %i.j, %.lr.ph.i.i.i ], [ %i.g, %bb.e ]
-  tail call void %i.i(ptr noundef nonnull %i.c) #7, !inline_history !72
+  tail call void %i.i(ptr noundef nonnull %i.c) #8, !inline_history !72
   %i.j = getelementptr inbounds nuw i8, ptr %.07.i.i.i, i64 8 ; 2 uses
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !24   ; 2 uses
   %.not.i.i.i = icmp eq ptr %i.k, null
@@ -603,14 +603,14 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = load i64, ptr getelementptr inbounds nuw (i8, ptr @ompi_comm_request_item_t_class, i64 56), align 8, !tbaa !53
-  %i.c = tail call noalias ptr @malloc(i64 noundef %i.b) #8 ; 12 uses
+  %i.c = tail call noalias ptr @malloc(i64 noundef %i.b) #9 ; 12 uses
   %i.d = load i32, ptr @opal_class_init_epoch, align 4, !tbaa !12
   %i.e = load i32, ptr getelementptr inbounds nuw (i8, ptr @ompi_comm_request_item_t_class, i64 32), align 8, !tbaa !19
   %.not.i = icmp eq i32 %i.d, %i.e
   br i1 %.not.i, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @opal_class_initialize(ptr noundef nonnull @ompi_comm_request_item_t_class) #7
+  tail call void @opal_class_initialize(ptr noundef nonnull @ompi_comm_request_item_t_class) #8
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
@@ -629,7 +629,7 @@ bb.e:                                             ; preds = %bb.d
 .lr.ph.i.i:                                       ; preds = %bb.e, %.lr.ph.i.i
   %i.i = phi ptr [ %i.k, %.lr.ph.i.i ], [ %i.h, %bb.e ]
   %.07.i.i = phi ptr [ %i.j, %.lr.ph.i.i ], [ %i.g, %bb.e ]
-  tail call void %i.i(ptr noundef nonnull %i.c) #7, !inline_history !73
+  tail call void %i.i(ptr noundef nonnull %i.c) #8, !inline_history !73
   %i.j = getelementptr inbounds nuw i8, ptr %.07.i.i, i64 8 ; 2 uses
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !24   ; 2 uses
   %.not.i.i = icmp eq ptr %i.k, null
@@ -684,7 +684,7 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #2
 ; Function Attrs: nounwind uwtable
 define void @ompi_comm_request_start(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_request_mutex, i64 16)) #7 ; 0 uses
+  %i.a = tail call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_request_mutex, i64 16)) #8 ; 0 uses
   %i.b = load volatile ptr, ptr getelementptr inbounds nuw (i8, ptr @ompi_comm_requests_active, i64 40), align 8, !tbaa !37
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24
   store volatile ptr %i.b, ptr %i.c, align 8, !tbaa !37
@@ -702,7 +702,7 @@ bb.a:
   br i1 %i.j, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.k = tail call i32 @opal_progress_register(ptr noundef nonnull @ompi_comm_request_progress) #7 ; 0 uses
+  %i.k = tail call i32 @opal_progress_register(ptr noundef nonnull @ompi_comm_request_progress) #8 ; 0 uses
   store i8 1, ptr @ompi_comm_request_progress_active, align 1, !tbaa !27
   br label %bb.c
 
@@ -711,7 +711,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   store volatile i32 2, ptr %i.l, align 8, !tbaa !54
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 72
   store i32 0, ptr %i.m, align 8, !tbaa !49
-  %i.n = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_request_mutex, i64 16)) #7 ; 0 uses
+  %i.n = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_request_mutex, i64 16)) #8 ; 0 uses
   ret void
 }
 
@@ -736,7 +736,7 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @opal_class_initialize(ptr noundef nonnull @opal_list_t_class) #7
+  tail call void @opal_class_initialize(ptr noundef nonnull @opal_list_t_class) #8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -752,7 +752,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 .lr.ph.i:                                         ; preds = %bb.c, %.lr.ph.i
   %i.l = phi ptr [ %i.n, %.lr.ph.i ], [ %i.k, %bb.c ]
   %.07.i = phi ptr [ %i.m, %.lr.ph.i ], [ %i.j, %bb.c ]
-  tail call void %i.l(ptr noundef nonnull %i.h) #7, !inline_history !0
+  tail call void %i.l(ptr noundef nonnull %i.h) #8, !inline_history !0
   %i.m = getelementptr inbounds nuw i8, ptr %.07.i, i64 8 ; 2 uses
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !24   ; 2 uses
   %.not.i = icmp eq ptr %i.n, null
@@ -776,7 +776,7 @@ bb.a:
 .lr.ph.i:                                         ; preds = %bb.a, %.lr.ph.i
   %i.f = phi ptr [ %i.h, %.lr.ph.i ], [ %i.e, %bb.a ]
   %.07.i = phi ptr [ %i.g, %.lr.ph.i ], [ %i.d, %bb.a ]
-  tail call void %i.f(ptr noundef nonnull %i.a) #7, !inline_history !2
+  tail call void %i.f(ptr noundef nonnull %i.a) #8, !inline_history !2
   %i.g = getelementptr inbounds nuw i8, ptr %.07.i, i64 8 ; 2 uses
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !24   ; 2 uses
   %.not.i = icmp eq ptr %i.h, null
@@ -787,7 +787,7 @@ opal_obj_run_destructors.exit:                    ; preds = %.lr.ph.i, %bb.a
 }
 
 ; Function Attrs: nounwind uwtable
-define ptr @ompi_comm_request_get() local_unnamed_addr #0 {
+define ptr @ompi_comm_request_get() local_unnamed_addr #3 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %i.b = alloca ptr, align 8                      ; 5 uses
@@ -800,7 +800,7 @@ bb.a:
   br i1 %i.f, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #8
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6.i.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   store volatile ptr getelementptr inbounds nuw (i8, ptr @ompi_comm_requests, i64 16), ptr %i.c, align 8, !tbaa !79
@@ -865,20 +865,20 @@ opal_lifo_pop_atomic.exit.i.i:                    ; preds = %.lr.ph.i.i.i
 .loopexit.i.i:                                    ; preds = %opal_update_counted_pointer.exit.i.i.i, %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.i.i.i)
   store ptr null, ptr %i.d, align 8, !tbaa !81
-  %i.u = tail call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_requests, i64 184)) #7 ; 0 uses
+  %i.u = tail call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_requests, i64 184)) #8 ; 0 uses
   %i.v = load i64, ptr getelementptr inbounds nuw (i8, ptr @ompi_comm_requests, i64 96), align 16, !tbaa !87
-  %i.w = call i32 @opal_free_list_grow_st(ptr noundef nonnull @ompi_comm_requests, i64 noundef %i.v, ptr noundef nonnull %i.d) #7 ; 0 uses
-  %i.x = call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_requests, i64 184)) #7 ; 0 uses
+  %i.w = call i32 @opal_free_list_grow_st(ptr noundef nonnull @ompi_comm_requests, i64 noundef %i.v, ptr noundef nonnull %i.d) #8 ; 0 uses
+  %i.x = call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_requests, i64 184)) #8 ; 0 uses
   %.pre.i.i = load ptr, ptr %i.d, align 8, !tbaa !81
   br label %opal_free_list_get_mt.exit.i
 
 opal_free_list_get_mt.exit.i:                     ; preds = %.loopexit.i.i, %opal_lifo_pop_atomic.exit.i.i
   %i.y = phi ptr [ %i.k, %opal_lifo_pop_atomic.exit.i.i ], [ %.pre.i.i, %.loopexit.i.i ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #8
   br label %opal_free_list_get.exit
 
 bb.c:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   %i.z = load volatile i64, ptr getelementptr inbounds nuw (i8, ptr @ompi_comm_requests, i64 24), align 8, !tbaa !56 ; 2 uses
   %i.aa = inttoptr i64 %i.z to ptr                ; 3 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 16 ; 2 uses
@@ -897,13 +897,13 @@ opal_lifo_pop_st.exit.i.i:                        ; preds = %bb.c
 bb.d:                                             ; preds = %bb.c
   store ptr null, ptr %i.a, align 8, !tbaa !81
   %i.ag = load i64, ptr getelementptr inbounds nuw (i8, ptr @ompi_comm_requests, i64 96), align 16, !tbaa !87
-  %i.ah = call i32 @opal_free_list_grow_st(ptr noundef nonnull @ompi_comm_requests, i64 noundef %i.ag, ptr noundef nonnull %i.a) #7 ; 0 uses
+  %i.ah = call i32 @opal_free_list_grow_st(ptr noundef nonnull @ompi_comm_requests, i64 noundef %i.ag, ptr noundef nonnull %i.a) #8 ; 0 uses
   %.pre.i3.i = load ptr, ptr %i.a, align 8, !tbaa !81
   br label %opal_free_list_get_st.exit.i
 
 opal_free_list_get_st.exit.i:                     ; preds = %bb.d, %opal_lifo_pop_st.exit.i.i
   %i.ai = phi ptr [ %i.aa, %opal_lifo_pop_st.exit.i.i ], [ %.pre.i3.i, %bb.d ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   br label %opal_free_list_get.exit
 
 opal_free_list_get.exit:                          ; preds = %opal_free_list_get_mt.exit.i, %opal_free_list_get_st.exit.i
@@ -973,7 +973,7 @@ bb.f:                                             ; preds = %opal_thread_add_fet
 .lr.ph.i:                                         ; preds = %bb.f, %.lr.ph.i
   %i.r = phi ptr [ %i.t, %.lr.ph.i ], [ %i.q, %bb.f ]
   %.07.i = phi ptr [ %i.s, %.lr.ph.i ], [ %i.p, %bb.f ]
-  tail call void %i.r(ptr noundef nonnull %i.m) #7, !inline_history !2
+  tail call void %i.r(ptr noundef nonnull %i.m) #8, !inline_history !2
   %i.s = getelementptr inbounds nuw i8, ptr %.07.i, i64 8 ; 2 uses
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !24   ; 2 uses
   %.not.i = icmp eq ptr %i.t, null
@@ -985,7 +985,7 @@ opal_obj_run_destructors.exit.loopexit:           ; preds = %.lr.ph.i
 
 opal_obj_run_destructors.exit:                    ; preds = %opal_obj_run_destructors.exit.loopexit, %bb.f
   %i.u = phi ptr [ %.pre, %opal_obj_run_destructors.exit.loopexit ], [ %i.m, %bb.f ]
-  tail call void @free(ptr noundef %i.u) #7
+  tail call void @free(ptr noundef %i.u) #8
   br label %bb.g
 
 bb.g:                                             ; preds = %opal_thread_add_fetch_32.exit, %opal_obj_run_destructors.exit
@@ -1001,7 +1001,7 @@ bb.h:                                             ; preds = %bb.b, %bb.g
   br i1 %.not14, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %i.y = tail call i32 @opal_pointer_array_set_item(ptr noundef nonnull @ompi_request_f_to_c_table, i32 noundef %i.x, ptr noundef null) #7 ; 0 uses
+  %i.y = tail call i32 @opal_pointer_array_set_item(ptr noundef nonnull @ompi_request_f_to_c_table, i32 noundef %i.x, ptr noundef null) #8 ; 0 uses
   store i32 -32766, ptr %i.w, align 8, !tbaa !89
   br label %bb.j
 
@@ -1075,21 +1075,21 @@ opal_free_list_return.exit:                       ; preds = %opal_free_list_retu
 }
 
 ; Function Attrs: mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite)
-declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #3
+declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #4
 
 declare i32 @opal_pointer_array_set_item(ptr noundef, i32 noundef, ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind
-declare i32 @pthread_mutex_lock(ptr noundef) local_unnamed_addr #4
+declare i32 @pthread_mutex_lock(ptr noundef) local_unnamed_addr #5
 
 ; Function Attrs: nounwind
-declare i32 @pthread_mutex_unlock(ptr noundef) local_unnamed_addr #4
+declare i32 @pthread_mutex_unlock(ptr noundef) local_unnamed_addr #5
 
 ; Function Attrs: mustprogress nofree nounwind willreturn allockind("alloc,uninitialized") allocsize(0) memory(inaccessiblemem: readwrite, errnomem: write)
-declare noalias noundef ptr @malloc(i64 noundef) local_unnamed_addr #5
+declare noalias noundef ptr @malloc(i64 noundef) local_unnamed_addr #6
 
 ; Function Attrs: nounwind
-declare i32 @pthread_cond_signal(ptr noundef) local_unnamed_addr #4
+declare i32 @pthread_cond_signal(ptr noundef) local_unnamed_addr #5
 
 ; Function Attrs: nounwind uwtable
 define internal range(i32 0, 8) i32 @ompi_comm_request_free(ptr nofree noundef captures(none) %0) #0 {
@@ -1109,7 +1109,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.h = tail call i32 @opal_pointer_array_set_item(ptr noundef nonnull @ompi_request_f_to_c_table, i32 noundef %i.g, ptr noundef null) #7 ; 0 uses
+  %i.h = tail call i32 @opal_pointer_array_set_item(ptr noundef nonnull @ompi_request_f_to_c_table, i32 noundef %i.g, ptr noundef null) #8 ; 0 uses
   %i.i = load ptr, ptr %0, align 8, !tbaa !41
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 104
   store i32 -32766, ptr %i.j, align 8, !tbaa !92
@@ -1128,7 +1128,7 @@ bb.e:                                             ; preds = %bb.a, %bb.d
 ; Function Attrs: nounwind uwtable
 define internal noundef i32 @ompi_comm_request_cancel(ptr nofree noundef captures(address) %0, i32 %1) #0 {
 bb.a:
-  %i.a = tail call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_request_mutex, i64 16)) #7 ; 0 uses
+  %i.a = tail call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_request_mutex, i64 16)) #8 ; 0 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 184 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 200
   %i.d = load volatile ptr, ptr %i.c, align 8, !tbaa !97 ; 3 uses
@@ -1201,7 +1201,7 @@ bb.d:                                             ; preds = %.lr.ph, %ompi_reque
   br i1 %.not.i, label %ompi_request_cancel.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.ak = tail call i32 %i.aj(ptr noundef nonnull %i.ah, i32 noundef 1) #7, !inline_history !93 ; 0 uses
+  %i.ak = tail call i32 %i.aj(ptr noundef nonnull %i.ah, i32 noundef 1) #8, !inline_history !93 ; 0 uses
   %.pre = load i32, ptr %i.h, align 4, !tbaa !39
   br label %ompi_request_cancel.exit
 
@@ -1223,14 +1223,14 @@ bb.f:                                             ; preds = %opal_thread_add_fet
 .lr.ph.i:                                         ; preds = %bb.f, %.lr.ph.i
   %i.as = phi ptr [ %i.au, %.lr.ph.i ], [ %i.ar, %bb.f ]
   %.07.i = phi ptr [ %i.at, %.lr.ph.i ], [ %i.aq, %bb.f ]
-  tail call void %i.as(ptr noundef nonnull %.02230) #7, !inline_history !2
+  tail call void %i.as(ptr noundef nonnull %.02230) #8, !inline_history !2
   %i.at = getelementptr inbounds nuw i8, ptr %.07.i, i64 8 ; 2 uses
   %i.au = load ptr, ptr %i.at, align 8, !tbaa !24 ; 2 uses
   %.not.i27 = icmp eq ptr %i.au, null
   br i1 %.not.i27, label %opal_obj_run_destructors.exit, label %.lr.ph.i, !llvm.loop !3
 
 opal_obj_run_destructors.exit:                    ; preds = %.lr.ph.i, %bb.f
-  tail call void @free(ptr noundef nonnull %.02230) #7
+  tail call void @free(ptr noundef nonnull %.02230) #8
   br label %bb.g
 
 bb.g:                                             ; preds = %opal_thread_add_fetch_32.exit, %opal_obj_run_destructors.exit
@@ -1273,7 +1273,7 @@ bb.i:                                             ; preds = %.lr.ph36
   br i1 %.not25, label %.loopexit, label %.lr.ph36, !llvm.loop !96
 
 .loopexit:                                        ; preds = %bb.i, %._crit_edge32, %bb.h
-  %i.bm = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_request_mutex, i64 16)) #7 ; 0 uses
+  %i.bm = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @ompi_comm_request_mutex, i64 16)) #8 ; 0 uses
   ret i32 7
 }
 
@@ -1283,17 +1283,18 @@ declare i32 @opal_free_list_grow_st(ptr noundef, i64 noundef, ptr noundef) local
 declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #2
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #6
+declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #7
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #2 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #3 = { mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #4 = { nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #5 = { mustprogress nofree nounwind willreturn allockind("alloc,uninitialized") allocsize(0) memory(inaccessiblemem: readwrite, errnomem: write) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #7 = { nounwind }
-attributes #8 = { nounwind allocsize(0) }
+attributes #3 = { nounwind uwtable "min-legal-vector-width"="128" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #4 = { mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #5 = { nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #6 = { mustprogress nofree nounwind willreturn allockind("alloc,uninitialized") allocsize(0) memory(inaccessiblemem: readwrite, errnomem: write) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #7 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
+attributes #8 = { nounwind }
+attributes #9 = { nounwind allocsize(0) }
 
 !llvm.module.flags = !{!4, !5}
 !llvm.ident = !{!6}

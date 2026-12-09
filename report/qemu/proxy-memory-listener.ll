@@ -32,7 +32,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind sspstrong uwtable
 define dso_local void @proxy_memory_listener_deconfigure(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
-  tail call void @memory_listener_unregister(ptr noundef %0) #7
+  tail call void @memory_listener_unregister(ptr noundef %0) #8
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 192 ; 3 uses
   %i.b = load i32, ptr %i.a, align 8
   %i.c = icmp sgt i32 %i.b, 0
@@ -48,7 +48,7 @@ bb.b:                                             ; preds = %bb.b, %.lr.ph.i
   %i.f = getelementptr inbounds nuw [64 x i8], ptr %i.e, i64 %indvars.iv.i
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 16
   %i.h = load ptr, ptr %i.g, align 16
-  tail call void @memory_region_unref(ptr noundef %i.h) #7
+  tail call void @memory_region_unref(ptr noundef %i.h) #8
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %i.i = load i32, ptr %i.a, align 8
   %i.j = sext i32 %i.i to i64
@@ -58,7 +58,7 @@ bb.b:                                             ; preds = %bb.b, %.lr.ph.i
 proxy_memory_listener_reset.exit:                 ; preds = %bb.b, %bb.a
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 2 uses
   %i.m = load ptr, ptr %i.l, align 8
-  tail call void @g_free(ptr noundef %i.m) #7
+  tail call void @g_free(ptr noundef %i.m) #8
   store ptr null, ptr %i.l, align 8
   store i32 0, ptr %i.a, align 8
   ret void
@@ -84,7 +84,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.f = getelementptr inbounds nuw [64 x i8], ptr %i.e, i64 %indvars.iv
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 16
   %i.h = load ptr, ptr %i.g, align 16
-  tail call void @memory_region_unref(ptr noundef %i.h) #7
+  tail call void @memory_region_unref(ptr noundef %i.h) #8
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.i = load i32, ptr %i.a, align 8
   %i.j = sext i32 %i.i to i64
@@ -94,7 +94,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
 ._crit_edge:                                      ; preds = %bb.b, %bb.a
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 2 uses
   %i.m = load ptr, ptr %i.l, align 8
-  tail call void @g_free(ptr noundef %i.m) #7
+  tail call void @g_free(ptr noundef %i.m) #8
   store ptr null, ptr %i.l, align 8
   store i32 0, ptr %i.a, align 8
   ret void
@@ -120,7 +120,7 @@ bb.a:
   store i32 10, ptr %i.g, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 144
   store ptr @.str, ptr %i.h, align 8
-  tail call void @memory_listener_register(ptr noundef nonnull %0, ptr noundef nonnull @address_space_memory) #7
+  tail call void @memory_listener_register(ptr noundef nonnull %0, ptr noundef nonnull @address_space_memory) #8
   ret void
 }
 
@@ -130,8 +130,8 @@ bb.a:
   %i.a = alloca i64, align 8                      ; 5 uses
   %1 = alloca %struct.MPQemuMsg, align 8          ; 10 uses
   %i.b = alloca ptr, align 8                      ; 5 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %1) #7
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %1) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #8
   store ptr null, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 192 ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(248) %1, i8 0, i64 248, i1 false)
@@ -156,7 +156,7 @@ bb.a:
   br label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  tail call void (ptr, ...) @error_report(ptr noundef nonnull @.str.1, i32 noundef 8) #7
+  tail call void (ptr, ...) @error_report(ptr noundef nonnull @.str.1, i32 noundef 8) #8
   br label %bb.f
 
 bb.c:                                             ; preds = %.lr.ph, %int128_get64.exit
@@ -172,7 +172,7 @@ bb.c:                                             ; preds = %.lr.ph, %int128_get
   br i1 %i.t, label %int128_get64.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  call void @__assert_fail(ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.3, i32 noundef 31, ptr noundef nonnull @__PRETTY_FUNCTION__.int128_get64) #8
+  call void @__assert_fail(ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.3, i32 noundef 31, ptr noundef nonnull @__PRETTY_FUNCTION__.int128_get64) #9
   unreachable
 
 int128_get64.exit:                                ; preds = %bb.c
@@ -181,18 +181,18 @@ int128_get64.exit:                                ; preds = %bb.c
   store i64 %i.u, ptr %i.v, align 8
   %i.w = getelementptr inbounds nuw i8, ptr %i.o, i64 16
   %i.x = load ptr, ptr %i.w, align 16
-  %i.y = call ptr @memory_region_get_ram_ptr(ptr noundef %i.x) #7
+  %i.y = call ptr @memory_region_get_ram_ptr(ptr noundef %i.x) #8
   %i.z = ptrtoint ptr %i.y to i64
   %i.aa = getelementptr inbounds nuw i8, ptr %i.o, i64 32
   %i.ab = load i64, ptr %i.aa, align 16
   %i.ac = add i64 %i.ab, %i.z
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   store i64 0, ptr %i.a, align 8, !annotation !9
   %i.ad = inttoptr i64 %i.ac to ptr
-  %i.ae = call ptr @memory_region_from_host(ptr noundef %i.ad, ptr noundef nonnull %i.a) #7
+  %i.ae = call ptr @memory_region_from_host(ptr noundef %i.ad, ptr noundef nonnull %i.a) #8
   %i.af = load i64, ptr %i.a, align 8
-  %i.ag = call i32 @memory_region_get_fd(ptr noundef %i.ae) #7
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
+  %i.ag = call i32 @memory_region_get_fd(ptr noundef %i.ae) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   %i.ah = getelementptr inbounds nuw [4 x i8], ptr %i.l, i64 %indvars.iv
   store i32 %i.ag, ptr %i.ah, align 4
   %i.ai = getelementptr inbounds nuw [8 x i8], ptr %i.m, i64 %indvars.iv
@@ -206,22 +206,22 @@ int128_get64.exit:                                ; preds = %bb.c
 ._crit_edge:                                      ; preds = %int128_get64.exit, %.preheader
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 208
   %i.an = load ptr, ptr %i.am, align 8
-  %i.ao = call zeroext i1 @mpqemu_msg_send(ptr noundef nonnull %1, ptr noundef %i.an, ptr noundef nonnull %i.b) #7
+  %i.ao = call zeroext i1 @mpqemu_msg_send(ptr noundef nonnull %1, ptr noundef %i.an, ptr noundef nonnull %i.b) #8
   br i1 %i.ao, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %._crit_edge
   %i.ap = load ptr, ptr %i.b, align 8
-  call void @error_report_err(ptr noundef %i.ap) #7
+  call void @error_report_err(ptr noundef %i.ap) #8
   br label %bb.f
 
 bb.f:                                             ; preds = %._crit_edge, %bb.e, %bb.b
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #7
-  call void @llvm.lifetime.end.p0(ptr nonnull %1) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %1) #8
   ret void
 }
 
 ; Function Attrs: nounwind sspstrong uwtable
-define internal void @proxy_memory_listener_region_addnop(ptr nofree noundef captures(none) %0, ptr nofree noundef readonly captures(none) %1) #0 {
+define internal void @proxy_memory_listener_region_addnop(ptr nofree noundef captures(none) %0, ptr nofree noundef readonly captures(none) %1) #2 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 4 uses
   %i.b = alloca i64, align 8                      ; 4 uses
@@ -248,30 +248,30 @@ bb.b:                                             ; preds = %memory_region_is_ro
 bb.c:                                             ; preds = %bb.b
   %i.m = getelementptr inbounds nuw i8, ptr %i.e, i64 56
   %i.n = load ptr, ptr %i.m, align 8
-  %i.o = tail call i64 @qemu_ram_pagesize(ptr noundef %i.n) #7 ; 2 uses
+  %i.o = tail call i64 @qemu_ram_pagesize(ptr noundef %i.n) #8 ; 2 uses
   %i.p = load i128, ptr %1, align 16              ; 2 uses
   %i.q = icmp ult i128 %i.p, 18446744073709551616
   br i1 %i.q, label %int128_get64.exit.i, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  tail call void @__assert_fail(ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.3, i32 noundef 31, ptr noundef nonnull @__PRETTY_FUNCTION__.int128_get64) #8
+  tail call void @__assert_fail(ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.3, i32 noundef 31, ptr noundef nonnull @__PRETTY_FUNCTION__.int128_get64) #9
   unreachable
 
 int128_get64.exit.i:                              ; preds = %bb.c
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.s = load i64, ptr %i.r, align 8
   %i.t = load ptr, ptr %i.d, align 16
-  %i.u = tail call ptr @memory_region_get_ram_ptr(ptr noundef %i.t) #7
+  %i.u = tail call ptr @memory_region_get_ram_ptr(ptr noundef %i.t) #8
   %i.v = ptrtoint ptr %i.u to i64
   %i.w = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.x = load i64, ptr %i.w, align 16
   %i.y = add i64 %i.x, %i.v                       ; 2 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #8
   store i64 0, ptr %i.c, align 8, !annotation !9
   %i.z = inttoptr i64 %i.y to ptr
-  %i.aa = call ptr @memory_region_from_host(ptr noundef %i.z, ptr noundef nonnull %i.c) #7
-  %i.ab = call i32 @memory_region_get_fd(ptr noundef %i.aa) #7
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #7
+  %i.aa = call ptr @memory_region_from_host(ptr noundef %i.z, ptr noundef nonnull %i.c) #8
+  %i.ab = call i32 @memory_region_get_fd(ptr noundef %i.aa) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #8
   %i.ac = icmp slt i32 %i.ab, 0
   br i1 %i.ac, label %try_merge.exit, label %bb.e
 
@@ -296,14 +296,14 @@ bb.e:                                             ; preds = %int128_get64.exit.i
   br i1 %i.at, label %int128_get64.exit78.i, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  call void @__assert_fail(ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.3, i32 noundef 31, ptr noundef nonnull @__PRETTY_FUNCTION__.int128_get64) #8
+  call void @__assert_fail(ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.3, i32 noundef 31, ptr noundef nonnull @__PRETTY_FUNCTION__.int128_get64) #9
   unreachable
 
 int128_get64.exit78.i:                            ; preds = %bb.e
   %i.au = trunc nuw i128 %i.as to i64             ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %i.ap, i64 16 ; 3 uses
   %i.aw = load ptr, ptr %i.av, align 16
-  %i.ax = call ptr @memory_region_get_ram_ptr(ptr noundef %i.aw) #7
+  %i.ax = call ptr @memory_region_get_ram_ptr(ptr noundef %i.aw) #8
   %i.ay = ptrtoint ptr %i.ax to i64
   %i.az = getelementptr inbounds nuw i8, ptr %i.ap, i64 32 ; 2 uses
   %i.ba = load i64, ptr %i.az, align 16
@@ -319,7 +319,7 @@ bb.g:                                             ; preds = %int128_get64.exit78
   br i1 %.not77.i, label %bb.i, label %bb.h, !prof !13
 
 bb.h:                                             ; preds = %bb.g
-  call void @g_assertion_message_expr(ptr noundef null, ptr noundef nonnull @.str.4, i32 noundef 119, ptr noundef nonnull @__func__.try_merge, ptr noundef nonnull @.str.5) #8
+  call void @g_assertion_message_expr(ptr noundef null, ptr noundef nonnull @.str.4, i32 noundef 119, ptr noundef nonnull @__func__.try_merge, ptr noundef nonnull @.str.5) #9
   unreachable
 
 bb.i:                                             ; preds = %bb.g
@@ -335,18 +335,18 @@ bb.j:                                             ; preds = %bb.i
   br i1 %.not.i.i, label %proxy_mrs_can_merge.exit.i, label %bb.l
 
 proxy_mrs_can_merge.exit.i:                       ; preds = %bb.j
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #8
   store i64 0, ptr %i.b, align 8, !annotation !9
   %i.bk = inttoptr i64 %i.af to ptr
-  %i.bl = call ptr @memory_region_from_host(ptr noundef %i.bk, ptr noundef nonnull %i.b) #7
-  %i.bm = call i32 @memory_region_get_fd(ptr noundef %i.bl) #7
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #7
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
+  %i.bl = call ptr @memory_region_from_host(ptr noundef %i.bk, ptr noundef nonnull %i.b) #8
+  %i.bm = call i32 @memory_region_get_fd(ptr noundef %i.bl) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   store i64 0, ptr %i.a, align 8, !annotation !9
   %i.bn = inttoptr i64 %i.bb to ptr
-  %i.bo = call ptr @memory_region_from_host(ptr noundef %i.bn, ptr noundef nonnull %i.a) #7
-  %i.bp = call i32 @memory_region_get_fd(ptr noundef %i.bo) #7
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
+  %i.bo = call ptr @memory_region_from_host(ptr noundef %i.bn, ptr noundef nonnull %i.a) #8
+  %i.bp = call i32 @memory_region_get_fd(ptr noundef %i.bo) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   %.not6.i.i = icmp eq i32 %i.bm, %i.bp
   br i1 %.not6.i.i, label %bb.k, label %bb.l
 
@@ -356,13 +356,13 @@ bb.k:                                             ; preds = %proxy_mrs_can_merge
   store i64 %i.ar, ptr %i.aq, align 8
   %i.bs = call i64 @llvm.umin.i64(i64 %i.bb, i64 %i.af) ; 2 uses
   %i.bt = load ptr, ptr %i.av, align 16
-  %i.bu = call ptr @memory_region_get_ram_ptr(ptr noundef %i.bt) #7
+  %i.bu = call ptr @memory_region_get_ram_ptr(ptr noundef %i.bt) #8
   %i.bv = ptrtoint ptr %i.bu to i64
   %i.bw = sub i64 %i.bs, %i.bv
   store i64 %i.bw, ptr %i.az, align 16
   %i.bx = sub i64 %i.br, %i.bs
-  %2 = zext i64 %i.bx to i128
-  store i128 %2, ptr %i.ap, align 16
+  %2 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.bx, i64 0
+  store <2 x i64> %2, ptr %i.ap, align 16
   br label %try_merge.exit
 
 bb.l:                                             ; preds = %bb.b, %proxy_mrs_can_merge.exit.i, %bb.i, %int128_get64.exit78.i, %bb.j
@@ -372,7 +372,7 @@ bb.l:                                             ; preds = %bb.b, %proxy_mrs_ca
   %i.ca = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 3 uses
   %i.cb = load ptr, ptr %i.ca, align 8
   %i.cc = sext i32 %i.bz to i64
-  %i.cd = call ptr @g_realloc_n(ptr noundef %i.cb, i64 noundef %i.cc, i64 noundef 64) #7 ; 2 uses
+  %i.cd = call ptr @g_realloc_n(ptr noundef %i.cb, i64 noundef %i.cc, i64 noundef 64) #8 ; 2 uses
   store ptr %i.cd, ptr %i.ca, align 8
   %i.ce = load i32, ptr %i.k, align 8
   %i.cf = add i32 %i.ce, -1
@@ -387,7 +387,7 @@ bb.l:                                             ; preds = %bb.b, %proxy_mrs_ca
   %i.cn = getelementptr inbounds nuw i8, ptr %i.cm, i64 24
   store ptr null, ptr %i.cn, align 8
   %i.co = load ptr, ptr %i.d, align 16
-  call void @memory_region_ref(ptr noundef %i.co) #7
+  call void @memory_region_ref(ptr noundef %i.co) #8
   br label %try_merge.exit
 
 try_merge.exit:                                   ; preds = %bb.k, %int128_get64.exit.i, %bb.a, %memory_region_is_rom.exit, %bb.l
@@ -397,17 +397,17 @@ try_merge.exit:                                   ; preds = %bb.k, %int128_get64
 declare void @memory_listener_register(ptr noundef, ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
-declare void @llvm.lifetime.start.p0(ptr captures(none)) #2
+declare void @llvm.lifetime.start.p0(ptr captures(none)) #3
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
-declare void @llvm.lifetime.end.p0(ptr captures(none)) #2
+declare void @llvm.lifetime.end.p0(ptr captures(none)) #3
 
 declare void @memory_region_unref(ptr noundef) local_unnamed_addr #1
 
 declare void @g_free(ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #3
+declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #4
 
 declare void @error_report(ptr noundef, ...) local_unnamed_addr #1
 
@@ -418,7 +418,7 @@ declare zeroext i1 @mpqemu_msg_send(ptr noundef, ptr noundef, ptr noundef) local
 declare void @error_report_err(ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: noreturn nounwind
-declare void @__assert_fail(ptr noundef, ptr noundef, i32 noundef, ptr noundef) local_unnamed_addr #4
+declare void @__assert_fail(ptr noundef, ptr noundef, i32 noundef, ptr noundef) local_unnamed_addr #5
 
 declare ptr @memory_region_from_host(ptr noundef, ptr noundef) local_unnamed_addr #1
 
@@ -427,30 +427,31 @@ declare i32 @memory_region_get_fd(ptr noundef) local_unnamed_addr #1
 declare ptr @g_realloc_n(ptr noundef, i64 noundef, i64 noundef) local_unnamed_addr #1
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
-declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #2
+declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #3
 
 declare void @memory_region_ref(ptr noundef) local_unnamed_addr #1
 
 declare i64 @qemu_ram_pagesize(ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: noreturn
-declare void @g_assertion_message_expr(ptr noundef, ptr noundef, i32 noundef, ptr noundef, ptr noundef) local_unnamed_addr #5
+declare void @g_assertion_message_expr(ptr noundef, ptr noundef, i32 noundef, ptr noundef, ptr noundef) local_unnamed_addr #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umax.i64(i64, i64) #6
+declare i64 @llvm.umax.i64(i64, i64) #7
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umin.i64(i64, i64) #6
+declare i64 @llvm.umin.i64(i64, i64) #7
 
 attributes #0 = { nounwind sspstrong uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
 attributes #1 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
-attributes #2 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #3 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #4 = { noreturn nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
-attributes #5 = { noreturn "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
-attributes #6 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #7 = { nounwind }
-attributes #8 = { noreturn nounwind }
+attributes #2 = { nounwind sspstrong uwtable "min-legal-vector-width"="128" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
+attributes #3 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
+attributes #4 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
+attributes #5 = { noreturn nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
+attributes #6 = { noreturn "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
+attributes #7 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #8 = { nounwind }
+attributes #9 = { noreturn nounwind }
 
 !llvm.module.flags = !{!1, !2, !3, !4, !5, !6}
 !llvm.ident = !{!7}

@@ -205,8 +205,9 @@ bb.l:                                             ; preds = %_RNvXs_NtCs7tKScEop
 }
 
 ; Function Attrs: nounwind nonlazybind uwtable
-define internal fastcc void @_RNvMs5_NtCss03989lGqH_5uu_df5tableNtB5_12RowFormatter13scaled_inodes(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 8 captures(none) dereferenceable(32) %0, ptr nofree readonly captures(none) %.8.val, i128 noundef %1) unnamed_addr #0 personality ptr @rust_eh_personality {
+define internal fastcc void @_RNvMs5_NtCss03989lGqH_5uu_df5tableNtB5_12RowFormatter13scaled_inodes(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 8 captures(none) dereferenceable(32) %0, ptr nofree readonly captures(none) %.8.val, <2 x i64> noundef %.retyped) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
+  %1 = bitcast <2 x i64> %.retyped to i128        ; 2 uses
   %i.a = alloca [39 x i8], align 1                ; 3 uses
   %i.b = alloca [24 x i8], align 8                ; 7 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.8.val) ]
@@ -425,18 +426,18 @@ bb.h:                                             ; preds = %bb.b
   br i1 %i.ac, label %bb.ae, label %_RNvXsf_NtNtCs6JMX4GRUq9U_4core5slice3cmpNtNtCss03989lGqH_5uu_df7columns6ColumnNtB5_13SliceContains14slice_containsBG_.exit.thread
 
 bb.i:                                             ; preds = %bb.b
-  %2 = load i128, ptr %i.z, align 16, !noundef !6
-  call fastcc void @_RNvMs5_NtCss03989lGqH_5uu_df5tableNtB5_12RowFormatter13scaled_inodes(ptr noalias nofree noundef align 8 captures(address) dereferenceable(32) %i.c, ptr nonnull %i.h, i128 noundef %2) #28
+  %2 = load <2 x i64>, ptr %i.z, align 16, !noundef !6
+  call fastcc void @_RNvMs5_NtCss03989lGqH_5uu_df5tableNtB5_12RowFormatter13scaled_inodes(ptr noalias nofree noundef align 8 captures(address) dereferenceable(32) %i.c, ptr nonnull %i.h, <2 x i64> noundef %2) #28
   br label %_RINvMNtCs6JMX4GRUq9U_4core6optionINtB3_6OptionRNtNtNtCs2vKOLqTMYjT_3std3ffi6os_str8OsStringE6map_orNtNtCss03989lGqH_5uu_df5table4CellNvMs4_B1B_B1z_14from_os_stringEB1D_.exit
 
 bb.j:                                             ; preds = %bb.b
-  %3 = load i128, ptr %i.y, align 16, !noundef !6
-  call fastcc void @_RNvMs5_NtCss03989lGqH_5uu_df5tableNtB5_12RowFormatter13scaled_inodes(ptr noalias nofree noundef align 8 captures(address) dereferenceable(32) %i.c, ptr nonnull %i.h, i128 noundef %3) #28
+  %3 = load <2 x i64>, ptr %i.y, align 16, !noundef !6
+  call fastcc void @_RNvMs5_NtCss03989lGqH_5uu_df5tableNtB5_12RowFormatter13scaled_inodes(ptr noalias nofree noundef align 8 captures(address) dereferenceable(32) %i.c, ptr nonnull %i.h, <2 x i64> noundef %3) #28
   br label %_RINvMNtCs6JMX4GRUq9U_4core6optionINtB3_6OptionRNtNtNtCs2vKOLqTMYjT_3std3ffi6os_str8OsStringE6map_orNtNtCss03989lGqH_5uu_df5table4CellNvMs4_B1B_B1z_14from_os_stringEB1D_.exit
 
 bb.k:                                             ; preds = %bb.b
-  %4 = load i128, ptr %i.x, align 16, !noundef !6
-  call fastcc void @_RNvMs5_NtCss03989lGqH_5uu_df5tableNtB5_12RowFormatter13scaled_inodes(ptr noalias nofree noundef align 8 captures(address) dereferenceable(32) %i.c, ptr nonnull %i.h, i128 noundef %4) #28
+  %4 = load <2 x i64>, ptr %i.x, align 16, !noundef !6
+  call fastcc void @_RNvMs5_NtCss03989lGqH_5uu_df5tableNtB5_12RowFormatter13scaled_inodes(ptr noalias nofree noundef align 8 captures(address) dereferenceable(32) %i.c, ptr nonnull %i.h, <2 x i64> noundef %4) #28
   br label %_RINvMNtCs6JMX4GRUq9U_4core6optionINtB3_6OptionRNtNtNtCs2vKOLqTMYjT_3std3ffi6os_str8OsStringE6map_orNtNtCss03989lGqH_5uu_df5table4CellNvMs4_B1B_B1z_14from_os_stringEB1D_.exit
 
 bb.l:                                             ; preds = %bb.b

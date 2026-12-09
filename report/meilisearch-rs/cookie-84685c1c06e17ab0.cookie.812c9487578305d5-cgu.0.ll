@@ -109,9 +109,9 @@ target triple = "x86_64-unknown-linux-gnu"
 @"switch.table._ZN4time10formatting11formattable142_$LT$impl$u20$time..formatting..formattable..sealed..Sealed$u20$for$u20$time..format_description..borrowed_format_item..BorrowedFormatItem$GT$11format_into17h72ca6fa2cee571f2E" = private unnamed_addr constant [13 x i8] c"\01\02\03\04\05\06\00\01\02\03\04\05\06", align 1
 @switch.table._ZN4time4date4Date13iso_year_week17hc476b8733af73f1cE = private unnamed_addr constant [13 x i16] [i16 -2, i16 -3, i16 -4, i16 -5, i16 -6, i16 -7, i16 -1, i16 -2, i16 -3, i16 -4, i16 -5, i16 -6, i16 -7], align 2
 @"switch.table._ZN64_$LT$cookie..parse..ParseError$u20$as$u20$core..fmt..Display$GT$3fmt17h909256488c4dd306E" = private unnamed_addr constant [3 x ptr] [ptr @43, ptr @44, ptr @45], align 8
-@"switch.table._ZN64_$LT$cookie..parse..ParseError$u20$as$u20$core..fmt..Display$GT$3fmt17h909256488c4dd306E.136" = private unnamed_addr constant [3 x i8] c"'\1A=", align 8
+@"switch.table._ZN64_$LT$cookie..parse..ParseError$u20$as$u20$core..fmt..Display$GT$3fmt17h909256488c4dd306E.137" = private unnamed_addr constant [3 x i8] c"'\1A=", align 8
 @switch.table._ZN6cookie5parse10parse_date17h42554519547fd46fE = private unnamed_addr constant [7 x i8] c"\01\02\03\04\05\06\00", align 2
-@switch.table._ZN6cookie5parse10parse_date17h42554519547fd46fE.138 = private unnamed_addr constant [13 x i16] [i16 -1, i16 -2, i16 -3, i16 -4, i16 -5, i16 -6, i16 -7, i16 -1, i16 -2, i16 -3, i16 -4, i16 -5, i16 -6], align 2
+@switch.table._ZN6cookie5parse10parse_date17h42554519547fd46fE.139 = private unnamed_addr constant [13 x i16] [i16 -1, i16 -2, i16 -3, i16 -4, i16 -5, i16 -6, i16 -7, i16 -1, i16 -2, i16 -3, i16 -4, i16 -5, i16 -6], align 2
 
 ; Function Attrs: inlinehint mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
 define internal fastcc noundef range(i8 0, 74) i8 @"_ZN114_$LT$time..offset_date_time..OffsetDateTime$u20$as$u20$time..formatting..component_provider..ComponentProvider$GT$17monday_based_week17h094b5de7c2f2099cE"(i32 %.8.val) unnamed_addr #0 !guid !31 {
@@ -514,7 +514,7 @@ switch.lookup:
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @"switch.table._ZN64_$LT$cookie..parse..ParseError$u20$as$u20$core..fmt..Display$GT$3fmt17h909256488c4dd306E", i64 %i.g
   %switch.load = load ptr, ptr %switch.gep, align 8
   %i.h = zext nneg i8 %narrow to i64
-  %switch.gep5 = getelementptr inbounds nuw i8, ptr @"switch.table._ZN64_$LT$cookie..parse..ParseError$u20$as$u20$core..fmt..Display$GT$3fmt17h909256488c4dd306E.136", i64 %i.h
+  %switch.gep5 = getelementptr inbounds nuw i8, ptr @"switch.table._ZN64_$LT$cookie..parse..ParseError$u20$as$u20$core..fmt..Display$GT$3fmt17h909256488c4dd306E.137", i64 %i.h
   %switch.load6 = load i8, ptr %switch.gep5, align 1, !range !1672, !noundef !9
   %switch.ext = zext nneg i8 %switch.load6 to i64
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 8
@@ -917,7 +917,7 @@ switch.lookup:                                    ; preds = %bb.af
   %i.dh = add nsw i32 %i.dc, %i.dg
   %i.di = srem i32 %i.dh, 7
   %i.dj = sext i32 %i.di to i64
-  %i.dk = getelementptr [2 x i8], ptr @switch.table._ZN6cookie5parse10parse_date17h42554519547fd46fE.138, i64 %i.dj
+  %i.dk = getelementptr [2 x i8], ptr @switch.table._ZN6cookie5parse10parse_date17h42554519547fd46fE.139, i64 %i.dj
   %switch.gep452 = getelementptr i8, ptr %i.dk, i64 12
   %switch.load453 = load i16, ptr %switch.gep452, align 2, !range !26, !noundef !9
   %i.dl = add nsw i16 %i.cw, %switch.load453      ; 2 uses
@@ -992,7 +992,7 @@ switch.lookup447:                                 ; preds = %bb.am
   %i.eo = add nsw i32 %i.ej, %i.en
   %i.ep = srem i32 %i.eo, 7
   %i.eq = sext i32 %i.ep to i64
-  %i.er = getelementptr [2 x i8], ptr @switch.table._ZN6cookie5parse10parse_date17h42554519547fd46fE.138, i64 %i.eq
+  %i.er = getelementptr [2 x i8], ptr @switch.table._ZN6cookie5parse10parse_date17h42554519547fd46fE.139, i64 %i.eq
   %switch.gep448 = getelementptr i8, ptr %i.er, i64 12
   %switch.load449 = load i16, ptr %switch.gep448, align 2, !range !26, !noundef !9
   %i.es = add nsw i16 %i.ed, %switch.load449      ; 2 uses

@@ -202,11 +202,10 @@ bb.q:                                             ; preds = %_RNvXsq_NtCsakL8LGk
   %i.br = call fastcc { i64, i64 } @_RNvMs7_NtCs83m0le5ggt2_9siphasher6sip128INtB5_6HasherNtB5_11Sip13RoundsE9finish128Cs2AodJlUx5rK_5typst(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(72) %i.d) #30, !noalias !392 ; 2 uses
   %i.bs = extractvalue { i64, i64 } %i.br, 0      ; 2 uses
   %i.bt = extractvalue { i64, i64 } %i.br, 1      ; 2 uses
-  %2 = zext i64 %i.bs to i128
-  %3 = zext i64 %i.bt to i128
-  %4 = shl nuw i128 %3, 64
-  %5 = or disjoint i128 %4, %2                    ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !392
+  %2 = insertelement <2 x i64> poison, i64 %i.bs, i64 0
+  %3 = insertelement <2 x i64> %2, i64 %i.bt, i64 1 ; 2 uses
+  %4 = bitcast <2 x i64> %3 to i128
   %i.bu = mul i64 %i.bs, -1065810590584100411
   %i.bv = add i64 %i.bu, %i.bt
   %i.bw = mul i64 %i.bv, -1065810590584100411     ; 2 uses
@@ -251,7 +250,7 @@ bb.s:                                             ; preds = %bb.v, %_RINvMs6_NtC
   %i.co = getelementptr inbounds [16 x i8], ptr %.val.i.i.i.i, i64 %i.cn
   %i.cp = getelementptr inbounds i8, ptr %i.co, i64 -16
   %.val2.i.i.i.i.i.i = load i128, ptr %i.cp, align 16, !noalias !406, !noundef !6
-  %i.cq = icmp eq i128 %5, %.val2.i.i.i.i.i.i
+  %i.cq = icmp eq i128 %.val2.i.i.i.i.i.i, %4
   br i1 %i.cq, label %_RNCNvCs2AodJlUx5rK_5typst11deduplicate0B3_.exit.i, label %bb.t, !prof !8
 
 ._crit_edge.i.i.i.i.i:                            ; preds = %bb.t, %bb.s
@@ -333,7 +332,7 @@ bb.y:                                             ; preds = %bb.x, %bb.w
   %i.dx = sub nsw i64 0, %.sroa.3.0.i.ph.i.i.i.i
   %i.dy = getelementptr inbounds [16 x i8], ptr %.val.i.i.i.i, i64 %i.dx
   %i.dz = getelementptr inbounds i8, ptr %i.dy, i64 -16
-  store i128 %5, ptr %i.dz, align 16, !noalias !407
+  store <2 x i64> %3, ptr %i.dz, align 16, !noalias !407
   %.not10.i = icmp eq i64 %.sroa.0.044.i40, 0
   br i1 %.not10.i, label %.thread, label %bb.aa
 
@@ -736,17 +735,16 @@ bb.by:                                            ; preds = %.noexc.i
   %i.xq = call fastcc { i64, i64 } @_RNvMs7_NtCs83m0le5ggt2_9siphasher6sip128INtB5_6HasherNtB5_11Sip13RoundsE9finish128Cs2AodJlUx5rK_5typst(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(72) %i.g) #30, !noalias !693 ; 2 uses
   %i.xr = extractvalue { i64, i64 } %i.xq, 0
   %i.xs = extractvalue { i64, i64 } %i.xq, 1
-  %3 = zext i64 %i.xr to i128
-  %4 = zext i64 %i.xs to i128
-  %5 = shl nuw i128 %4, 64
-  %6 = or disjoint i128 %5, %3                    ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !693
+  %3 = insertelement <2 x i64> poison, i64 %i.xr, i64 0
+  %4 = insertelement <2 x i64> %3, i64 %i.xs, i64 1
+  %5 = bitcast <2 x i64> %4 to i128               ; 2 uses
   %i.xt = load atomic ptr, ptr @_RNvNvNtNtNtCsiL9kQKV5x1F_15portable_atomic3imp9atomic1286x86_6412atomic_store4FUNC monotonic, align 8, !noalias !690, !nonnull !6, !noundef !6
-  invoke void %i.xt(ptr noundef nonnull align 16 %i.xb, i128 noundef %6)
+  invoke void %i.xt(ptr noundef nonnull align 16 %i.xb, i128 noundef %5)
           to label %_RINvXs2_NtCs5PEMdK7bMAG_12typst_syntax6sourceNtB6_6SourceNtNtCs3oUPovFnLWP_4core4hash4Hash4hashNtNtCs83m0le5ggt2_9siphasher6sip12811SipHasher13ECs2AodJlUx5rK_5typst.exit.i.i.i unwind label %bb.ca, !noalias !691, !inline_history !602
 
 _RINvXs2_NtCs5PEMdK7bMAG_12typst_syntax6sourceNtB6_6SourceNtNtCs3oUPovFnLWP_4core4hash4Hash4hashNtNtCs83m0le5ggt2_9siphasher6sip12811SipHasher13ECs2AodJlUx5rK_5typst.exit.i.i.i: ; preds = %.noexc11.i, %.noexc.i
-  %.sroa.0.0.i.i.i3.i.i.i = phi i128 [ %i.xd, %.noexc.i ], [ %6, %.noexc11.i ]
+  %.sroa.0.0.i.i.i3.i.i.i = phi i128 [ %i.xd, %.noexc.i ], [ %5, %.noexc11.i ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !701
   store i128 %.sroa.0.0.i.i.i3.i.i.i, ptr %i.c, align 16, !noalias !701
   call fastcc void @_RNvXs9_NtCs83m0le5ggt2_9siphasher6sip128NtB5_11SipHasher13NtNtCs3oUPovFnLWP_4core4hash6Hasher5write(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %i.h, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.c, i64 noundef 16) #30, !noalias !702

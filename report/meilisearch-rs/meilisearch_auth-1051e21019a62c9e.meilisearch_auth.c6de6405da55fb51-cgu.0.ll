@@ -205,7 +205,7 @@ begin_hunk_0
 @"switch.table._ZN4time10formatting11formattable142_$LT$impl$u20$time..formatting..formattable..sealed..Sealed$u20$for$u20$time..format_description..borrowed_format_item..BorrowedFormatItem$GT$11format_into17hb2c96aa287e818a2E" = private unnamed_addr constant [13 x i8] c"\01\02\03\04\05\06\00\01\02\03\04\05\06", align 1
 @switch.table._ZN4time4date4Date13iso_year_week17hc476b8733af73f1cE = private unnamed_addr constant [13 x i16] [i16 -2, i16 -3, i16 -4, i16 -5, i16 -6, i16 -7, i16 -1, i16 -2, i16 -3, i16 -4, i16 -5, i16 -6, i16 -7], align 2
 @"switch.table._ZN87_$LT$heed_types..serde_json..SerdeJson$LT$T$GT$$u20$as$u20$heed_traits..BytesDecode$GT$12bytes_decode17hefc7e53531005b46E" = private unnamed_addr constant [7 x i8] c"\01\02\03\04\05\06\00", align 2
-@"switch.table._ZN87_$LT$heed_types..serde_json..SerdeJson$LT$T$GT$$u20$as$u20$heed_traits..BytesDecode$GT$12bytes_decode17hefc7e53531005b46E.615" = private unnamed_addr constant [13 x i16] [i16 -1, i16 -2, i16 -3, i16 -4, i16 -5, i16 -6, i16 -7, i16 -1, i16 -2, i16 -3, i16 -4, i16 -5, i16 -6], align 2
+@"switch.table._ZN87_$LT$heed_types..serde_json..SerdeJson$LT$T$GT$$u20$as$u20$heed_traits..BytesDecode$GT$12bytes_decode17hefc7e53531005b46E.616" = private unnamed_addr constant [13 x i16] [i16 -1, i16 -2, i16 -3, i16 -4, i16 -5, i16 -6, i16 -7, i16 -1, i16 -2, i16 -3, i16 -4, i16 -5, i16 -6], align 2
 
 ; Function Attrs: inlinehint nonlazybind uwtable
 define internal fastcc void @"_ZN100_$LT$$RF$mut$u20$serde_json..ser..Serializer$LT$W$C$F$GT$$u20$as$u20$serde_core..ser..Serializer$GT$13serialize_str17h76dcdc51a9c62ca4E"(ptr nofree captures(none) %.0.val, ptr noalias noundef nonnull readonly align 1 captures(none) %0, i64 noundef %1) unnamed_addr #0 !guid !150 {
@@ -608,7 +608,7 @@ switch.lookup:                                    ; preds = %bb.cb
   %i.ky = add nsw i32 %i.kt, %i.kx
   %i.kz = srem i32 %i.ky, 7
   %i.la = sext i32 %i.kz to i64
-  %i.lb = getelementptr [2 x i8], ptr @"switch.table._ZN87_$LT$heed_types..serde_json..SerdeJson$LT$T$GT$$u20$as$u20$heed_traits..BytesDecode$GT$12bytes_decode17hefc7e53531005b46E.615", i64 %i.la
+  %i.lb = getelementptr [2 x i8], ptr @"switch.table._ZN87_$LT$heed_types..serde_json..SerdeJson$LT$T$GT$$u20$as$u20$heed_traits..BytesDecode$GT$12bytes_decode17hefc7e53531005b46E.616", i64 %i.la
   %switch.gep209 = getelementptr i8, ptr %i.lb, i64 12
   %switch.load210 = load i16, ptr %switch.gep209, align 2, !range !53, !noundef !12
   %i.lc = add nsw i16 %i.kn, %switch.load210      ; 2 uses
@@ -683,7 +683,7 @@ switch.lookup204:                                 ; preds = %bb.ci
   %i.mf = add nsw i32 %i.ma, %i.me
   %i.mg = srem i32 %i.mf, 7
   %i.mh = sext i32 %i.mg to i64
-  %i.mi = getelementptr [2 x i8], ptr @"switch.table._ZN87_$LT$heed_types..serde_json..SerdeJson$LT$T$GT$$u20$as$u20$heed_traits..BytesDecode$GT$12bytes_decode17hefc7e53531005b46E.615", i64 %i.mh
+  %i.mi = getelementptr [2 x i8], ptr @"switch.table._ZN87_$LT$heed_types..serde_json..SerdeJson$LT$T$GT$$u20$as$u20$heed_traits..BytesDecode$GT$12bytes_decode17hefc7e53531005b46E.616", i64 %i.mh
   %switch.gep205 = getelementptr i8, ptr %i.mi, i64 12
   %switch.load206 = load i16, ptr %switch.gep205, align 2, !range !53, !noundef !12
   %i.mj = add nsw i16 %i.lu, %switch.load206      ; 2 uses

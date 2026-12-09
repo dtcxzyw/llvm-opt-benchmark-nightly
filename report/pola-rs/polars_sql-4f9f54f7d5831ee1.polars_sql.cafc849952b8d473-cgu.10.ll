@@ -202,14 +202,14 @@ bb.ds:                                            ; preds = %bb.dr
 
 bb.dt:                                            ; preds = %bb.bs
   %i.nx = getelementptr inbounds nuw i8, ptr %0, i64 32, !dbg !16083
-  %2 = load i128, ptr %i.nx, align 16, !dbg !16083, !noundef !532
+  %2 = load <2 x i64>, ptr %i.nx, align 16, !dbg !16083, !noundef !532
   %i.ny = getelementptr inbounds nuw i8, ptr %0, i64 16, !dbg !16084
   %i.nz = load i64, ptr %i.ny, align 16, !dbg !16084, !noundef !532
   %i.oa = getelementptr inbounds nuw i8, ptr %1, i64 32, !dbg !16085
-  %3 = load i128, ptr %i.oa, align 16, !dbg !16085, !noundef !532
+  %3 = load <2 x i64>, ptr %i.oa, align 16, !dbg !16085, !noundef !532
   %i.ob = getelementptr inbounds nuw i8, ptr %1, i64 16, !dbg !16086
   %i.oc = load i64, ptr %i.ob, align 16, !dbg !16086, !noundef !532
-  %i.od = tail call fastcc noundef zeroext i1 @_RNvNtCslFlrwjHoTci_14polars_compute7decimal9dec128_eq(i128 noundef %2, i64 noundef %i.nz, i128 noundef %3, i64 noundef %i.oc) #45, !dbg !16087
+  %i.od = tail call fastcc noundef zeroext i1 @_RNvNtCslFlrwjHoTci_14polars_compute7decimal9dec128_eq(<2 x i64> noundef %2, i64 noundef %i.nz, <2 x i64> noundef %3, i64 noundef %i.oc) #45, !dbg !16087
   br label %_RNvXs7_NtNtCscgRAwXFJnXP_4core3cmp5implsReNtB7_9PartialEq2eqCshquuC4dCYVj_10polars_sql.exit, !dbg !16088
 
 bb.du:                                            ; preds = %bb.aq
@@ -300,22 +300,24 @@ bb.ei:                                            ; preds = %bb.ef
 }
 
 ; Function Attrs: inlinehint nonlazybind optsize uwtable
-define internal fastcc noundef zeroext i1 @_RNvNtCslFlrwjHoTci_14polars_compute7decimal9dec128_eq(i128 noundef %0, i64 noundef %1, i128 noundef %2, i64 noundef %3) unnamed_addr #4 !dbg !16116 !guid !16125 {
+define internal fastcc noundef zeroext i1 @_RNvNtCslFlrwjHoTci_14polars_compute7decimal9dec128_eq(<2 x i64> noundef %.retyped, i64 noundef %0, <2 x i64> noundef %.retyped1, i64 noundef %1) unnamed_addr #4 !dbg !16116 !guid !16125 {
 bb.a:
-  %i.a = icmp ult i64 %1, %3, !dbg !16141
+  %2 = bitcast <2 x i64> %.retyped1 to i128, !dbg !16141 ; 3 uses
+  %3 = bitcast <2 x i64> %.retyped to i128, !dbg !16141 ; 3 uses
+  %i.a = icmp ult i64 %0, %1, !dbg !16141
   br i1 %i.a, label %bb.c, label %bb.b, !dbg !16141
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = icmp ugt i64 %1, %3, !dbg !16142
+  %i.b = icmp ugt i64 %0, %1, !dbg !16142
   br i1 %i.b, label %bb.d, label %bb.h, !dbg !16142
 
 bb.c:                                             ; preds = %bb.a
-  %i.c = sub nuw i64 %3, %1, !dbg !16143          ; 3 uses
+  %i.c = sub nuw i64 %1, %0, !dbg !16143          ; 3 uses
   %i.d = icmp ult i64 %i.c, 39, !dbg !16144
   br i1 %i.d, label %bb.i, label %bb.j, !dbg !16144
 
 bb.d:                                             ; preds = %bb.b
-  %i.e = sub nuw i64 %1, %3, !dbg !16145          ; 3 uses
+  %i.e = sub nuw i64 %0, %1, !dbg !16145          ; 3 uses
   %i.f = icmp ult i64 %i.e, 39, !dbg !16146
   br i1 %i.f, label %bb.e, label %bb.f, !dbg !16146
 
@@ -336,14 +338,14 @@ bb.g:                                             ; preds = %bb.e
 
 bb.h:                                             ; preds = %bb.b, %bb.g, %bb.k
   %.sroa.02.0 = phi i128 [ %2, %bb.k ], [ %i.k, %bb.g ], [ %2, %bb.b ]
-  %.sroa.0.0 = phi i128 [ %i.q, %bb.k ], [ %0, %bb.g ], [ %0, %bb.b ]
+  %.sroa.0.0 = phi i128 [ %i.q, %bb.k ], [ %3, %bb.g ], [ %3, %bb.b ]
   %i.l = icmp eq i128 %.sroa.0.0, %.sroa.02.0, !dbg !16150
   br label %bb.l, !dbg !16151
 
 bb.i:                                             ; preds = %bb.c
   %i.m = getelementptr inbounds nuw [16 x i8], ptr @41, i64 %i.c, !dbg !16144
   %i.n = load i128, ptr %i.m, align 16, !dbg !16144, !noundef !532
-  %i.o = tail call { i128, i1 } @llvm.smul.with.overflow.i128(i128 %0, i128 %i.n), !dbg !16152 ; 2 uses
+  %i.o = tail call { i128, i1 } @llvm.smul.with.overflow.i128(i128 %3, i128 %i.n), !dbg !16152 ; 2 uses
   %i.p = extractvalue { i128, i1 } %i.o, 1, !dbg !16152
   br i1 %i.p, label %bb.l, label %bb.k, !dbg !16153, !prof !546
 
@@ -746,7 +748,7 @@ begin_hunk_1_@memcmp
 !16113 = !DILocation(line: 1879, column: 54, scope: !15607, inlinedAt: !15828)
 !16114 = !DILocation(line: 322, column: 17, scope: !15606, inlinedAt: !15824)
 !16115 = !DILocation(line: 604, column: 9, scope: !15604, inlinedAt: !15829)
-!16116 = distinct !DISubprogram(name: "dec128_eq", linkageName: "_RNvNtCslFlrwjHoTci_14polars_compute7decimal9dec128_eq", scope: !16124, file: !16123, line: 604, type: !533, scopeLine: 604, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !532)
+!16116 = distinct !DISubprogram(name: "dec128_eq", linkageName: "_RNvNtCslFlrwjHoTci_14polars_compute7decimal9dec128_eq", scope: !16124, file: !16123, line: 604, type: !578, scopeLine: 604, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !532)
 !16117 = distinct !DISubprogram(name: "mul_128_pow10", linkageName: "_RNvNtCslFlrwjHoTci_14polars_compute7decimal13mul_128_pow10", scope: !16124, file: !16123, line: 245, type: !533, scopeLine: 245, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !532)
 !16118 = distinct !DISubprogram(name: "overflowing_mul", linkageName: "_RNvMs2_NtCscgRAwXFJnXP_4core3numn15overflowing_mul", scope: !16129, file: !16128, line: 2710, type: !533, scopeLine: 2710, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !532)
 !16119 = distinct !DISubprogram(name: "checked_mul", linkageName: "_RNvMs2_NtCscgRAwXFJnXP_4core3numn11checked_mul", scope: !16129, file: !16128, line: 803, type: !533, scopeLine: 803, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !532)

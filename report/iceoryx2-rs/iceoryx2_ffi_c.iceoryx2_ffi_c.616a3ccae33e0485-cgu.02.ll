@@ -204,15 +204,15 @@ begin_hunk_0
 @534 = private unnamed_addr constant [34 x i8] c"\11unknown variant `\C0\0C`, expected \C0\00", align 1
 @535 = private unnamed_addr constant [45 x i8] c"\11unknown variant `\C0\18`, there are no variants\00", align 1
 @switch.table._RNvXs0_NtCslxWRlZ2j4ks_17iceoryx2_bb_posix11access_modeNtB5_10AccessModeNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt = private unnamed_addr constant [4 x i8] c"\04\04\05\09", align 8
-@switch.table._RNvXs0_NtCslxWRlZ2j4ks_17iceoryx2_bb_posix11access_modeNtB5_10AccessModeNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.98 = private unnamed_addr constant [4 x ptr] [ptr @145, ptr @146, ptr @147, ptr @148], align 8
+@switch.table._RNvXs0_NtCslxWRlZ2j4ks_17iceoryx2_bb_posix11access_modeNtB5_10AccessModeNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.104 = private unnamed_addr constant [4 x ptr] [ptr @145, ptr @146, ptr @147, ptr @148], align 8
 @switch.table._RNvXs4_NtCs6KsCSdq2EJ7_29iceoryx2_bb_elementary_traits9allocatorNtB5_15AllocationErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt = private unnamed_addr constant [5 x i8] c"\0A\0C\10\0B\0D", align 8
-@switch.table._RNvXs4_NtCs6KsCSdq2EJ7_29iceoryx2_bb_elementary_traits9allocatorNtB5_15AllocationErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.99 = private unnamed_addr constant [5 x ptr] [ptr @177, ptr @178, ptr @179, ptr @180, ptr @181], align 8
+@switch.table._RNvXs4_NtCs6KsCSdq2EJ7_29iceoryx2_bb_elementary_traits9allocatorNtB5_15AllocationErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.105 = private unnamed_addr constant [5 x ptr] [ptr @177, ptr @178, ptr @179, ptr @180, ptr @181], align 8
 @switch.table._RNvXs6_NtCs7gufeB8TUC6_12iceoryx2_cal14static_storageNtB5_24StaticStorageCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt = private unnamed_addr constant [5 x i8] c"\0D\08\05\17\0D", align 8
-@switch.table._RNvXs6_NtCs7gufeB8TUC6_12iceoryx2_cal14static_storageNtB5_24StaticStorageCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.100 = private unnamed_addr constant [5 x ptr] [ptr @204, ptr @205, ptr @147, ptr @206, ptr @181], align 8
+@switch.table._RNvXs6_NtCs7gufeB8TUC6_12iceoryx2_cal14static_storageNtB5_24StaticStorageCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.106 = private unnamed_addr constant [5 x ptr] [ptr @204, ptr @205, ptr @147, ptr @206, ptr @181], align 8
 @switch.table._RNvXsh_NtCs7gufeB8TUC6_12iceoryx2_cal13shm_allocatorNtB5_18AllocationStrategyNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt = private unnamed_addr constant [3 x i8] c"\07\0A\06", align 8
-@switch.table._RNvXsh_NtCs7gufeB8TUC6_12iceoryx2_cal13shm_allocatorNtB5_18AllocationStrategyNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.101 = private unnamed_addr constant [3 x ptr] [ptr @424, ptr @425, ptr @426], align 8
+@switch.table._RNvXsh_NtCs7gufeB8TUC6_12iceoryx2_cal13shm_allocatorNtB5_18AllocationStrategyNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.107 = private unnamed_addr constant [3 x ptr] [ptr @424, ptr @425, ptr @426], align 8
 @switch.table._RNvXst_NtCsg6ZEkMtNi4J_8iceoryx27waitsetNtB5_15WaitSetRunErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt = private unnamed_addr constant [3 x i8] c"\17\0D\0D", align 8
-@switch.table._RNvXst_NtCsg6ZEkMtNi4J_8iceoryx27waitsetNtB5_15WaitSetRunErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.102 = private unnamed_addr constant [3 x ptr] [ptr @206, ptr @181, ptr @516], align 8
+@switch.table._RNvXst_NtCsg6ZEkMtNi4J_8iceoryx27waitsetNtB5_15WaitSetRunErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.108 = private unnamed_addr constant [3 x ptr] [ptr @206, ptr @181, ptr @516], align 8
 
 ; Function Attrs: nounwind nonlazybind uwtable
 define hidden void @_RINvMNtNtCs7PFeJTloU4p_4toml2de5errorNtB3_5Error6customNtNtCsbqH9stoieM8_5alloc6string6StringECs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([88 x i8]) align 8 captures(none) dereferenceable(88) %0, ptr noalias nofree noundef align 8 captures(address) dead_on_return dereferenceable(24) %1, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %2) unnamed_addr #0 {
@@ -287,6 +287,7 @@ bb.a:
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 2656 ; 2 uses
   %i.l = load i64, ptr %i.k, align 16, !noundef !4 ; 2 uses
   %i.m = icmp ult i64 %1, %i.l
+  %4 = bitcast i128 %2 to <2 x i64>
   br i1 %i.m, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -317,7 +318,7 @@ bb.f:                                             ; preds = %bb.d
   br label %bb.p
 
 bb.g:                                             ; preds = %bb.b, %bb.e
-  %i.v = tail call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service14ipc_threadsafe7ServiceE6createCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noundef nonnull align 16 %0, i64 noundef %1, i128 noundef %2, i64 noundef %3) #18 ; 2 uses
+  %i.v = tail call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service14ipc_threadsafe7ServiceE6createCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noundef nonnull align 16 %0, i64 noundef %1, <2 x i64> noundef %4, i64 noundef %3) #18 ; 2 uses
   %.not30 = icmp eq i8 %i.v, -1
   br i1 %.not30, label %bb.i, label %bb.h
 
@@ -432,6 +433,7 @@ bb.a:
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 2656 ; 2 uses
   %i.l = load i64, ptr %i.k, align 16, !noundef !4 ; 2 uses
   %i.m = icmp ult i64 %1, %i.l
+  %5 = bitcast i128 %2 to <2 x i64>
   br i1 %i.m, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -462,7 +464,7 @@ bb.f:                                             ; preds = %bb.d
   br label %bb.q
 
 bb.g:                                             ; preds = %bb.b, %bb.e
-  %i.v = tail call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service14ipc_threadsafe7ServiceE6createCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noundef nonnull align 16 %0, i64 noundef %1, i128 noundef %2, i64 noundef %3) #18 ; 2 uses
+  %i.v = tail call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service14ipc_threadsafe7ServiceE6createCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noundef nonnull align 16 %0, i64 noundef %1, <2 x i64> noundef %5, i64 noundef %3) #18 ; 2 uses
   %.not30 = icmp eq i8 %i.v, -1
   br i1 %.not30, label %bb.i, label %bb.h
 
@@ -581,6 +583,7 @@ bb.a:
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 2656 ; 2 uses
   %i.l = load i64, ptr %i.k, align 16, !noundef !4 ; 2 uses
   %i.m = icmp ult i64 %1, %i.l
+  %4 = bitcast i128 %2 to <2 x i64>
   br i1 %i.m, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -611,7 +614,7 @@ bb.f:                                             ; preds = %bb.d
   br label %bb.p
 
 bb.g:                                             ; preds = %bb.b, %bb.e
-  %i.v = tail call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service14ipc_threadsafe7ServiceE6createCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noundef nonnull align 16 %0, i64 noundef %1, i128 noundef %2, i64 noundef %3) #18 ; 2 uses
+  %i.v = tail call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service14ipc_threadsafe7ServiceE6createCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noundef nonnull align 16 %0, i64 noundef %1, <2 x i64> noundef %4, i64 noundef %3) #18 ; 2 uses
   %.not30 = icmp eq i8 %i.v, -1
   br i1 %.not30, label %bb.i, label %bb.h
 
@@ -726,6 +729,7 @@ bb.a:
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 2 uses
   %i.l = load i64, ptr %i.k, align 8, !noundef !4 ; 2 uses
   %i.m = icmp ult i64 %1, %i.l
+  %4 = bitcast i128 %2 to <2 x i64>
   br i1 %i.m, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -756,7 +760,7 @@ bb.f:                                             ; preds = %bb.d
   br label %bb.p
 
 bb.g:                                             ; preds = %bb.b, %bb.e
-  %i.v = tail call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service16local_threadsafe7ServiceE6createCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noundef nonnull align 16 %0, i64 noundef %1, i128 noundef %2, i64 noundef %3) #18 ; 2 uses
+  %i.v = tail call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service16local_threadsafe7ServiceE6createCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noundef nonnull align 16 %0, i64 noundef %1, <2 x i64> noundef %4, i64 noundef %3) #18 ; 2 uses
   %.not30 = icmp eq i8 %i.v, -1
   br i1 %.not30, label %bb.i, label %bb.h
 
@@ -871,6 +875,7 @@ bb.a:
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 2 uses
   %i.l = load i64, ptr %i.k, align 8, !noundef !4 ; 2 uses
   %i.m = icmp ult i64 %1, %i.l
+  %5 = bitcast i128 %2 to <2 x i64>
   br i1 %i.m, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -901,7 +906,7 @@ bb.f:                                             ; preds = %bb.d
   br label %bb.q
 
 bb.g:                                             ; preds = %bb.b, %bb.e
-  %i.v = tail call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service16local_threadsafe7ServiceE6createCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noundef nonnull align 16 %0, i64 noundef %1, i128 noundef %2, i64 noundef %3) #18 ; 2 uses
+  %i.v = tail call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service16local_threadsafe7ServiceE6createCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noundef nonnull align 16 %0, i64 noundef %1, <2 x i64> noundef %5, i64 noundef %3) #18 ; 2 uses
   %.not30 = icmp eq i8 %i.v, -1
   br i1 %.not30, label %bb.i, label %bb.h
 
@@ -1020,6 +1025,7 @@ bb.a:
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 2 uses
   %i.l = load i64, ptr %i.k, align 8, !noundef !4 ; 2 uses
   %i.m = icmp ult i64 %1, %i.l
+  %4 = bitcast i128 %2 to <2 x i64>
   br i1 %i.m, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -1050,7 +1056,7 @@ bb.f:                                             ; preds = %bb.d
   br label %bb.p
 
 bb.g:                                             ; preds = %bb.b, %bb.e
-  %i.v = tail call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service16local_threadsafe7ServiceE6createCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noundef nonnull align 16 %0, i64 noundef %1, i128 noundef %2, i64 noundef %3) #18 ; 2 uses
+  %i.v = tail call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service16local_threadsafe7ServiceE6createCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noundef nonnull align 16 %0, i64 noundef %1, <2 x i64> noundef %4, i64 noundef %3) #18 ; 2 uses
   %.not30 = icmp eq i8 %i.v, -1
   br i1 %.not30, label %bb.i, label %bb.h
 
@@ -1453,7 +1459,7 @@ bb.x:                                             ; preds = %bb.w, %bb.e
 }
 
 ; Function Attrs: nounwind nonlazybind uwtable
-define internal fastcc noundef range(i8 -1, 14) i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service14ipc_threadsafe7ServiceE6createCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noundef nonnull align 16 %0, i64 noundef %1, i128 noundef %2, i64 noundef %3) unnamed_addr #0 personality ptr @rust_eh_personality {
+define internal fastcc noundef range(i8 -1, 14) i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service14ipc_threadsafe7ServiceE6createCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noundef nonnull align 16 %0, i64 noundef %1, <2 x i64> noundef %.retyped, i64 noundef %2) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [1136 x i8], align 8              ; 6 uses
   %i.b = alloca [16 x i8], align 8                ; 5 uses
@@ -1490,8 +1496,8 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.t)
   store ptr %0, ptr %i.t, align 8, !noalias !876
-  store i128 %2, ptr %i.s, align 16, !noalias !876
-  store i64 %3, ptr %i.r, align 8, !noalias !876
+  store <2 x i64> %.retyped, ptr %i.s, align 16, !noalias !876
+  store i64 %2, ptr %i.r, align 8, !noalias !876
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !noalias !876
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p), !noalias !876
@@ -1506,7 +1512,7 @@ bb.a:
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !876
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 3568 ; 2 uses
   %i.ac = load i64, ptr %i.ab, align 16, !noalias !876, !noundef !4
-  %i.ad = icmp ult i64 %i.ac, %3
+  %i.ad = icmp ult i64 %i.ac, %2
   br i1 %i.ad, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -1528,7 +1534,7 @@ bb.b:                                             ; preds = %bb.a
   call void @_RINvNtNtCsg6ZEkMtNi4J_8iceoryx27service13config_scheme17connection_configNtNtB4_14ipc_threadsafe7ServiceECs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noalias nofree noundef nonnull sret([816 x i8]) align 8 captures(address) dereferenceable(816) %i.d, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(4528) %i.aj) #18, !noalias !876
   call void @_RNvXs6_NtNtNtCs7gufeB8TUC6_12iceoryx2_cal20zero_copy_connection6common7detailsINtB5_7BuilderINtNtNtBb_15dynamic_storage19posix_shared_memory7StorageNtB5_20SharedManagementDataEEINtNtBb_13named_concept19NamedConceptBuilderINtB5_10ConnectionB1s_EE6configCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noalias nofree noundef nonnull sret([1144 x i8]) align 8 captures(none) dereferenceable(1144) %i.g, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(1144) %i.f, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(816) %i.d) #18, !noalias !876
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !876
-  call void @_RNvXs7_NtNtNtCs7gufeB8TUC6_12iceoryx2_cal20zero_copy_connection6common7detailsINtB5_7BuilderINtNtNtBb_15dynamic_storage19posix_shared_memory7StorageNtB5_20SharedManagementDataEEINtB9_25ZeroCopyConnectionBuilderINtB5_10ConnectionB1s_EE11buffer_sizeCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noalias nofree noundef nonnull sret([1144 x i8]) align 8 captures(none) dereferenceable(1144) %i.h, ptr noalias nofree noundef nonnull align 8 captures(none) dereferenceable(1144) %i.g, i64 noundef %3) #18, !noalias !876
+  call void @_RNvXs7_NtNtNtCs7gufeB8TUC6_12iceoryx2_cal20zero_copy_connection6common7detailsINtB5_7BuilderINtNtNtBb_15dynamic_storage19posix_shared_memory7StorageNtB5_20SharedManagementDataEEINtB9_25ZeroCopyConnectionBuilderINtB5_10ConnectionB1s_EE11buffer_sizeCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noalias nofree noundef nonnull sret([1144 x i8]) align 8 captures(none) dereferenceable(1144) %i.h, ptr noalias nofree noundef nonnull align 8 captures(none) dereferenceable(1144) %i.g, i64 noundef %2) #18, !noalias !876
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !876
   %i.ak = load ptr, ptr %i.t, align 8, !noalias !876, !nonnull !4, !align !19, !noundef !4
   %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 3576
@@ -1931,7 +1937,7 @@ bb.x:                                             ; preds = %bb.w, %bb.e
 }
 
 ; Function Attrs: nounwind nonlazybind uwtable
-define internal fastcc noundef range(i8 -1, 14) i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service16local_threadsafe7ServiceE6createCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noundef nonnull align 16 %0, i64 noundef %1, i128 noundef %2, i64 noundef %3) unnamed_addr #0 personality ptr @rust_eh_personality {
+define internal fastcc noundef range(i8 -1, 14) i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service16local_threadsafe7ServiceE6createCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noundef nonnull align 16 %0, i64 noundef %1, <2 x i64> noundef %.retyped, i64 noundef %2) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [1360 x i8], align 8              ; 6 uses
   %i.b = alloca [16 x i8], align 8                ; 5 uses
@@ -1968,8 +1974,8 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.t)
   store ptr %0, ptr %i.t, align 8, !noalias !911
-  store i128 %2, ptr %i.s, align 16, !noalias !911
-  store i64 %3, ptr %i.r, align 8, !noalias !911
+  store <2 x i64> %.retyped, ptr %i.s, align 16, !noalias !911
+  store i64 %2, ptr %i.r, align 8, !noalias !911
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !noalias !911
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p), !noalias !911
@@ -1984,7 +1990,7 @@ bb.a:
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !911
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 3792 ; 2 uses
   %i.ac = load i64, ptr %i.ab, align 16, !noalias !911, !noundef !4
-  %i.ad = icmp ult i64 %i.ac, %3
+  %i.ad = icmp ult i64 %i.ac, %2
   br i1 %i.ad, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -2006,7 +2012,7 @@ bb.b:                                             ; preds = %bb.a
   call void @_RINvNtNtCsg6ZEkMtNi4J_8iceoryx27service13config_scheme17connection_configNtNtB4_16local_threadsafe7ServiceECs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noalias nofree noundef nonnull sret([816 x i8]) align 8 captures(address) dereferenceable(816) %i.d, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(4528) %i.aj) #18, !noalias !911
   call void @_RNvXs6_NtNtNtCs7gufeB8TUC6_12iceoryx2_cal20zero_copy_connection6common7detailsINtB5_7BuilderINtNtNtBb_15dynamic_storage13process_local7StorageNtB5_20SharedManagementDataEEINtNtBb_13named_concept19NamedConceptBuilderINtB5_10ConnectionB1s_EE6configCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noalias nofree noundef nonnull sret([1144 x i8]) align 8 captures(none) dereferenceable(1144) %i.g, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(1144) %i.f, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(816) %i.d) #18, !noalias !911
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !911
-  call void @_RNvXs7_NtNtNtCs7gufeB8TUC6_12iceoryx2_cal20zero_copy_connection6common7detailsINtB5_7BuilderINtNtNtBb_15dynamic_storage13process_local7StorageNtB5_20SharedManagementDataEEINtB9_25ZeroCopyConnectionBuilderINtB5_10ConnectionB1s_EE11buffer_sizeCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noalias nofree noundef nonnull sret([1144 x i8]) align 8 captures(none) dereferenceable(1144) %i.h, ptr noalias nofree noundef nonnull align 8 captures(none) dereferenceable(1144) %i.g, i64 noundef %3) #18, !noalias !911
+  call void @_RNvXs7_NtNtNtCs7gufeB8TUC6_12iceoryx2_cal20zero_copy_connection6common7detailsINtB5_7BuilderINtNtNtBb_15dynamic_storage13process_local7StorageNtB5_20SharedManagementDataEEINtB9_25ZeroCopyConnectionBuilderINtB5_10ConnectionB1s_EE11buffer_sizeCs8mxkWwUnjF1_14iceoryx2_ffi_c(ptr noalias nofree noundef nonnull sret([1144 x i8]) align 8 captures(none) dereferenceable(1144) %i.h, ptr noalias nofree noundef nonnull align 8 captures(none) dereferenceable(1144) %i.g, i64 noundef %2) #18, !noalias !911
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !911
   %i.ak = load ptr, ptr %i.t, align 8, !noalias !911, !nonnull !4, !align !19, !noundef !4
   %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 3800
@@ -2409,7 +2415,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !1308, !noundef !4
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs0_NtCslxWRlZ2j4ks_17iceoryx2_bb_posix11access_modeNtB5_10AccessModeNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.98, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs0_NtCslxWRlZ2j4ks_17iceoryx2_bb_posix11access_modeNtB5_10AccessModeNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.104, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs8Chj7Szqq0n_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #18
   ret i1 %i.d
@@ -2812,7 +2818,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !1376, !noundef !4
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs4_NtCs6KsCSdq2EJ7_29iceoryx2_bb_elementary_traits9allocatorNtB5_15AllocationErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.99, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs4_NtCs6KsCSdq2EJ7_29iceoryx2_bb_elementary_traits9allocatorNtB5_15AllocationErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.105, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs8Chj7Szqq0n_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #18
   ret i1 %i.d
@@ -3215,7 +3221,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !1427, !noundef !4
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs6_NtCs7gufeB8TUC6_12iceoryx2_cal14static_storageNtB5_24StaticStorageCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.100, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs6_NtCs7gufeB8TUC6_12iceoryx2_cal14static_storageNtB5_24StaticStorageCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.106, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs8Chj7Szqq0n_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #18
   ret i1 %i.d
@@ -3618,7 +3624,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !1650, !noundef !4
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsh_NtCs7gufeB8TUC6_12iceoryx2_cal13shm_allocatorNtB5_18AllocationStrategyNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.101, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsh_NtCs7gufeB8TUC6_12iceoryx2_cal13shm_allocatorNtB5_18AllocationStrategyNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.107, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs8Chj7Szqq0n_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #18
   ret i1 %i.d
@@ -4021,7 +4027,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !1747, !noundef !4
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXst_NtCsg6ZEkMtNi4J_8iceoryx27waitsetNtB5_15WaitSetRunErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.102, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXst_NtCsg6ZEkMtNi4J_8iceoryx27waitsetNtB5_15WaitSetRunErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.108, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs8Chj7Szqq0n_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #18
   ret i1 %i.d

@@ -29,7 +29,7 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @opal_class_initialize(ptr noundef nonnull @opal_mutex_t_class) #8
+  tail call void @opal_class_initialize(ptr noundef nonnull @opal_mutex_t_class) #9
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -45,7 +45,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 .lr.ph.i:                                         ; preds = %bb.c, %.lr.ph.i
   %i.g = phi ptr [ %i.i, %.lr.ph.i ], [ %i.f, %bb.c ]
   %.07.i = phi ptr [ %i.h, %.lr.ph.i ], [ %i.e, %bb.c ]
-  tail call void %i.g(ptr noundef nonnull %i.c) #8, !inline_history !0
+  tail call void %i.g(ptr noundef nonnull %i.c) #9, !inline_history !0
   %i.h = getelementptr inbounds nuw i8, ptr %.07.i, i64 8 ; 2 uses
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !26   ; 2 uses
   %.not.i = icmp eq ptr %i.i, null
@@ -58,7 +58,7 @@ opal_obj_run_constructors.exit:                   ; preds = %.lr.ph.i, %bb.c
   br i1 %.not22, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %opal_obj_run_constructors.exit
-  tail call void @opal_class_initialize(ptr noundef nonnull @opal_condition_t_class) #8
+  tail call void @opal_class_initialize(ptr noundef nonnull @opal_condition_t_class) #9
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %opal_obj_run_constructors.exit
@@ -74,7 +74,7 @@ bb.e:                                             ; preds = %bb.d, %opal_obj_run
 .lr.ph.i25:                                       ; preds = %bb.e, %.lr.ph.i25
   %i.p = phi ptr [ %i.r, %.lr.ph.i25 ], [ %i.o, %bb.e ]
   %.07.i26 = phi ptr [ %i.q, %.lr.ph.i25 ], [ %i.n, %bb.e ]
-  tail call void %i.p(ptr noundef nonnull %i.l) #8, !inline_history !0
+  tail call void %i.p(ptr noundef nonnull %i.l) #9, !inline_history !0
   %i.q = getelementptr inbounds nuw i8, ptr %.07.i26, i64 8 ; 2 uses
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !26   ; 2 uses
   %.not.i27 = icmp eq ptr %i.r, null
@@ -101,7 +101,7 @@ opal_obj_run_constructors.exit28:                 ; preds = %.lr.ph.i25, %bb.e
   br i1 %.not23, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %opal_obj_run_constructors.exit28
-  tail call void @opal_class_initialize(ptr noundef nonnull @opal_list_t_class) #8
+  tail call void @opal_class_initialize(ptr noundef nonnull @opal_list_t_class) #9
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %opal_obj_run_constructors.exit28
@@ -117,7 +117,7 @@ bb.g:                                             ; preds = %bb.f, %opal_obj_run
 .lr.ph.i30:                                       ; preds = %bb.g, %.lr.ph.i30
   %i.af = phi ptr [ %i.ah, %.lr.ph.i30 ], [ %i.ae, %bb.g ]
   %.07.i31 = phi ptr [ %i.ag, %.lr.ph.i30 ], [ %i.ad, %bb.g ]
-  tail call void %i.af(ptr noundef nonnull %i.ab) #8, !inline_history !0
+  tail call void %i.af(ptr noundef nonnull %i.ab) #9, !inline_history !0
   %i.ag = getelementptr inbounds nuw i8, ptr %.07.i31, i64 8 ; 2 uses
   %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !26 ; 2 uses
   %.not.i32 = icmp eq ptr %i.ah, null
@@ -128,7 +128,7 @@ opal_obj_run_constructors.exit33:                 ; preds = %.lr.ph.i30, %bb.g
 }
 
 ; Function Attrs: nounwind uwtable
-define internal void @opal_free_list_destruct(ptr noundef %0) #0 {
+define internal void @opal_free_list_destruct(ptr noundef %0) #1 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %.sroa.4.i.i.i = alloca i64, align 8            ; 4 uses
@@ -252,7 +252,7 @@ bb.e:                                             ; preds = %opal_lifo_pop.exit,
 .lr.ph.i:                                         ; preds = %bb.e, %.lr.ph.i
   %i.ao = phi ptr [ %i.aq, %.lr.ph.i ], [ %i.an, %bb.e ]
   %.07.i = phi ptr [ %i.ap, %.lr.ph.i ], [ %i.am, %bb.e ]
-  tail call void %i.ao(ptr noundef nonnull %.0.i31) #8, !inline_history !2
+  tail call void %i.ao(ptr noundef nonnull %.0.i31) #9, !inline_history !2
   %i.ap = getelementptr inbounds nuw i8, ptr %.07.i, i64 8 ; 2 uses
   %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !26 ; 2 uses
   %.not.i = icmp eq ptr %i.aq, null
@@ -283,7 +283,7 @@ bb.g:                                             ; preds = %bb.f
   %i.bc = load ptr, ptr %i.bb, align 8, !tbaa !49
   %i.bd = getelementptr inbounds nuw i8, ptr %i.at, i64 40
   %i.be = load ptr, ptr %i.bd, align 8, !tbaa !52
-  %i.bf = tail call i32 %i.bc(ptr noundef nonnull %i.ba, ptr noundef %i.be) #8, !inline_history !4 ; 0 uses
+  %i.bf = tail call i32 %i.bc(ptr noundef nonnull %i.ba, ptr noundef %i.be) #9, !inline_history !4 ; 0 uses
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
@@ -296,7 +296,7 @@ bb.i:                                             ; preds = %bb.h
   %i.bi = load ptr, ptr %i.bh, align 8, !tbaa !56
   %i.bj = getelementptr inbounds nuw i8, ptr %i.at, i64 48
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !57
-  tail call void %i.bi(ptr noundef nonnull %i.bg, ptr noundef %i.bk) #8, !inline_history !4
+  tail call void %i.bi(ptr noundef nonnull %i.bg, ptr noundef %i.bk) #9, !inline_history !4
   br label %bb.l
 
 bb.j:                                             ; preds = %bb.h
@@ -306,7 +306,7 @@ bb.j:                                             ; preds = %bb.h
   br i1 %.not15.i, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  tail call void @free(ptr noundef nonnull %i.bm) #8
+  tail call void @free(ptr noundef nonnull %i.bm) #9
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %bb.j, %bb.i
@@ -320,14 +320,14 @@ bb.l:                                             ; preds = %bb.k, %bb.j, %bb.i
 .lr.ph.i.i13:                                     ; preds = %bb.l, %.lr.ph.i.i13
   %i.br = phi ptr [ %i.bt, %.lr.ph.i.i13 ], [ %i.bq, %bb.l ]
   %.07.i.i = phi ptr [ %i.bs, %.lr.ph.i.i13 ], [ %i.bp, %bb.l ]
-  tail call void %i.br(ptr noundef nonnull %i.at) #8, !inline_history !5
+  tail call void %i.br(ptr noundef nonnull %i.at) #9, !inline_history !5
   %i.bs = getelementptr inbounds nuw i8, ptr %.07.i.i, i64 8 ; 2 uses
   %i.bt = load ptr, ptr %i.bs, align 8, !tbaa !26 ; 2 uses
   %.not.i.i = icmp eq ptr %i.bt, null
   br i1 %.not.i.i, label %opal_free_list_allocation_release.exit, label %.lr.ph.i.i13, !llvm.loop !3
 
 opal_free_list_allocation_release.exit:           ; preds = %.lr.ph.i.i13, %bb.l
-  tail call void @free(ptr noundef nonnull %i.at) #8
+  tail call void @free(ptr noundef nonnull %i.at) #9
   %i.bu = load volatile i64, ptr %i.ae, align 8, !tbaa !43
   %i.bv = icmp eq i64 %i.bu, 0
   br i1 %i.bv, label %._crit_edge, label %bb.f, !llvm.loop !67
@@ -344,7 +344,7 @@ opal_free_list_allocation_release.exit:           ; preds = %.lr.ph.i.i13, %bb.l
 .lr.ph.i15:                                       ; preds = %._crit_edge, %.lr.ph.i15
   %i.cb = phi ptr [ %i.cd, %.lr.ph.i15 ], [ %i.ca, %._crit_edge ]
   %.07.i16 = phi ptr [ %i.cc, %.lr.ph.i15 ], [ %i.bz, %._crit_edge ]
-  tail call void %i.cb(ptr noundef nonnull %i.bw) #8, !inline_history !2
+  tail call void %i.cb(ptr noundef nonnull %i.bw) #9, !inline_history !2
   %i.cc = getelementptr inbounds nuw i8, ptr %.07.i16, i64 8 ; 2 uses
   %i.cd = load ptr, ptr %i.cc, align 8, !tbaa !26 ; 2 uses
   %.not.i17 = icmp eq ptr %i.cd, null
@@ -362,7 +362,7 @@ opal_obj_run_destructors.exit18:                  ; preds = %.lr.ph.i15, %._crit
 .lr.ph.i20:                                       ; preds = %opal_obj_run_destructors.exit18, %.lr.ph.i20
   %i.cj = phi ptr [ %i.cl, %.lr.ph.i20 ], [ %i.ci, %opal_obj_run_destructors.exit18 ]
   %.07.i21 = phi ptr [ %i.ck, %.lr.ph.i20 ], [ %i.ch, %opal_obj_run_destructors.exit18 ]
-  tail call void %i.cj(ptr noundef nonnull %i.ce) #8, !inline_history !2
+  tail call void %i.cj(ptr noundef nonnull %i.ce) #9, !inline_history !2
   %i.ck = getelementptr inbounds nuw i8, ptr %.07.i21, i64 8 ; 2 uses
   %i.cl = load ptr, ptr %i.ck, align 8, !tbaa !26 ; 2 uses
   %.not.i22 = icmp eq ptr %i.cl, null
@@ -380,7 +380,7 @@ opal_obj_run_destructors.exit23:                  ; preds = %.lr.ph.i20, %opal_o
 .lr.ph.i25:                                       ; preds = %opal_obj_run_destructors.exit23, %.lr.ph.i25
   %i.cr = phi ptr [ %i.ct, %.lr.ph.i25 ], [ %i.cq, %opal_obj_run_destructors.exit23 ]
   %.07.i26 = phi ptr [ %i.cs, %.lr.ph.i25 ], [ %i.cp, %opal_obj_run_destructors.exit23 ]
-  tail call void %i.cr(ptr noundef nonnull %i.cm) #8, !inline_history !2
+  tail call void %i.cr(ptr noundef nonnull %i.cm) #9, !inline_history !2
   %i.cs = getelementptr inbounds nuw i8, ptr %.07.i26, i64 8 ; 2 uses
   %i.ct = load ptr, ptr %i.cs, align 8, !tbaa !26 ; 2 uses
   %.not.i27 = icmp eq ptr %i.ct, null
@@ -486,7 +486,7 @@ bb.l:                                             ; preds = %bb.j, %bb.c, %bb.a,
 define i32 @opal_free_list_grow_st(ptr noundef %0, i64 noundef %1, ptr nofree noundef writeonly captures(address_is_null) %2) local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 6 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
   store ptr null, ptr %i.a, align 8, !tbaa !78
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.c = load i64, ptr %i.b, align 16, !tbaa !59  ; 3 uses
@@ -536,7 +536,7 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not135, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.ad = tail call i32 @opal_getpagesize() #8
+  %i.ad = tail call i32 @opal_getpagesize() #9
   %i.ae = sext i32 %i.ad to i64                   ; 2 uses
   %i.af = add nsw i64 %i.ae, -1                   ; 2 uses
   %i.ag = add i64 %i.af, %i.u
@@ -557,7 +557,7 @@ bb.g:                                             ; preds = %bb.e, %bb.f, %bb.d
   %i.an = mul i64 %.1119, %i.q
   %i.ao = add i64 %i.an, 56
   %i.ap = add i64 %i.ao, %i.am
-  %i.aq = tail call noalias ptr @malloc(i64 noundef %i.ap) #9 ; 16 uses
+  %i.aq = tail call noalias ptr @malloc(i64 noundef %i.ap) #10 ; 16 uses
   %i.ar = icmp eq ptr %i.aq, null
   br i1 %i.ar, label %bb.af, label %bb.h, !prof !79
 
@@ -571,12 +571,12 @@ bb.i:                                             ; preds = %bb.h
   %i.au = load ptr, ptr %i.at, align 8, !tbaa !53 ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 16
   %i.aw = load ptr, ptr %i.av, align 8, !tbaa !80
-  %i.ax = tail call ptr %i.aw(ptr noundef %i.au, i64 noundef %.0110, i64 noundef %.0109, i32 noundef 0) #8 ; 5 uses
+  %i.ax = tail call ptr %i.aw(ptr noundef %i.au, i64 noundef %.0110, i64 noundef %.0109, i32 noundef 0) #9 ; 5 uses
   %i.ay = icmp eq ptr %i.ax, null
   br i1 %i.ay, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %bb.i
-  tail call void @free(ptr noundef nonnull %i.aq) #8
+  tail call void @free(ptr noundef nonnull %i.aq) #9
   br label %bb.af
 
 bb.k:                                             ; preds = %bb.i
@@ -591,16 +591,16 @@ bb.l:                                             ; preds = %bb.k
   %i.bd = mul i64 %.0111, %.1119
   %i.be = getelementptr inbounds nuw i8, ptr %0, i64 320
   %i.bf = load i32, ptr %i.be, align 16, !tbaa !39
-  %i.bg = call i32 %i.bc(ptr noundef nonnull %i.ba, ptr noundef nonnull %i.ax, i64 noundef %i.bd, i32 noundef %i.bf, i32 noundef 15, ptr noundef nonnull %i.a) #8 ; 2 uses
+  %i.bg = call i32 %i.bc(ptr noundef nonnull %i.ba, ptr noundef nonnull %i.ax, i64 noundef %i.bd, i32 noundef %i.bf, i32 noundef 15, ptr noundef nonnull %i.a) #9 ; 2 uses
   %.not138 = icmp eq i32 %i.bg, 0
   br i1 %.not138, label %bb.n, label %bb.m, !prof !82
 
 bb.m:                                             ; preds = %bb.l
-  call void @free(ptr noundef nonnull %i.aq) #8
+  call void @free(ptr noundef nonnull %i.aq) #9
   %i.bh = load ptr, ptr %i.at, align 8, !tbaa !53 ; 2 uses
   %i.bi = getelementptr inbounds nuw i8, ptr %i.bh, i64 32
   %i.bj = load ptr, ptr %i.bi, align 8, !tbaa !56
-  call void %i.bj(ptr noundef %i.bh, ptr noundef nonnull %i.ax) #8
+  call void %i.bj(ptr noundef %i.bh, ptr noundef nonnull %i.ax) #9
   br label %bb.af
 
 bb.n:                                             ; preds = %bb.k, %bb.l, %bb.h
@@ -611,7 +611,7 @@ bb.n:                                             ; preds = %bb.k, %bb.l, %bb.h
   br i1 %.not139, label %bb.p, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  call void @opal_class_initialize(ptr noundef nonnull @opal_free_list_item_t_class) #8
+  call void @opal_class_initialize(ptr noundef nonnull @opal_free_list_item_t_class) #9
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.o, %bb.n
@@ -626,7 +626,7 @@ bb.p:                                             ; preds = %bb.o, %bb.n
 .lr.ph.i:                                         ; preds = %bb.p, %.lr.ph.i
   %i.bp = phi ptr [ %i.br, %.lr.ph.i ], [ %i.bo, %bb.p ]
   %.07.i = phi ptr [ %i.bq, %.lr.ph.i ], [ %i.bn, %bb.p ]
-  call void %i.bp(ptr noundef nonnull %i.aq) #8, !inline_history !0
+  call void %i.bp(ptr noundef nonnull %i.aq) #9, !inline_history !0
   %i.bq = getelementptr inbounds nuw i8, ptr %.07.i, i64 8 ; 2 uses
   %i.br = load ptr, ptr %i.bq, align 8, !tbaa !26 ; 2 uses
   %.not.i = icmp eq ptr %i.br, null
@@ -689,7 +689,7 @@ bb.q:                                             ; preds = %.lr.ph, %.loopexit
   br i1 %.not140, label %bb.s, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
-  call void @opal_class_initialize(ptr noundef nonnull %i.cw) #8
+  call void @opal_class_initialize(ptr noundef nonnull %i.cw) #9
   %.pre171 = load ptr, ptr %i.cn, align 16, !tbaa !38
   br label %bb.s
 
@@ -707,7 +707,7 @@ bb.s:                                             ; preds = %bb.r, %bb.q
 .lr.ph.i146:                                      ; preds = %bb.s, %.lr.ph.i146
   %i.de = phi ptr [ %i.dg, %.lr.ph.i146 ], [ %i.dd, %bb.s ]
   %.07.i147 = phi ptr [ %i.df, %.lr.ph.i146 ], [ %i.dc, %bb.s ]
-  call void %i.de(ptr noundef nonnull %.0116164) #8, !inline_history !0
+  call void %i.de(ptr noundef nonnull %.0116164) #9, !inline_history !0
   %i.df = getelementptr inbounds nuw i8, ptr %.07.i147, i64 8 ; 2 uses
   %i.dg = load ptr, ptr %i.df, align 8, !tbaa !26 ; 2 uses
   %.not.i148 = icmp eq ptr %i.dg, null
@@ -722,7 +722,7 @@ opal_obj_run_constructors.exit149:                ; preds = %.lr.ph.i146, %bb.s
 
 bb.t:                                             ; preds = %opal_obj_run_constructors.exit149
   %i.dj = load ptr, ptr %i.cp, align 16, !tbaa !40
-  %i.dk = call i32 %i.di(ptr noundef nonnull %.0116164, ptr noundef %i.dj) #8
+  %i.dk = call i32 %i.di(ptr noundef nonnull %.0116164, ptr noundef %i.dj) #9
   %.not142 = icmp eq i32 %i.dk, 0
   br i1 %.not142, label %bb.v, label %bb.u
 
@@ -737,7 +737,7 @@ bb.u:                                             ; preds = %bb.t
 .lr.ph.i151:                                      ; preds = %bb.u, %.lr.ph.i151
   %i.dp = phi ptr [ %i.dr, %.lr.ph.i151 ], [ %i.do, %bb.u ]
   %.07.i152 = phi ptr [ %i.dq, %.lr.ph.i151 ], [ %i.dn, %bb.u ]
-  call void %i.dp(ptr noundef nonnull %.0116164) #8, !inline_history !2
+  call void %i.dp(ptr noundef nonnull %.0116164) #9, !inline_history !2
   %i.dq = getelementptr inbounds nuw i8, ptr %.07.i152, i64 8 ; 2 uses
   %i.dr = load ptr, ptr %i.dq, align 8, !tbaa !26 ; 2 uses
   %.not.i153 = icmp eq ptr %i.dr, null
@@ -808,7 +808,7 @@ bb.z:                                             ; preds = %bb.y
   %i.er = getelementptr inbounds nuw i8, ptr %i.eq, i64 16
   %i.es = load ptr, ptr %i.er, align 8, !tbaa !49
   %i.et = load ptr, ptr %i.cd, align 8, !tbaa !52
-  %i.eu = call i32 %i.es(ptr noundef nonnull %i.eq, ptr noundef %i.et) #8, !inline_history !4 ; 0 uses
+  %i.eu = call i32 %i.es(ptr noundef nonnull %i.eq, ptr noundef %i.et) #9, !inline_history !4 ; 0 uses
   br label %bb.aa
 
 bb.aa:                                            ; preds = %bb.z, %bb.y
@@ -821,7 +821,7 @@ bb.ab:                                            ; preds = %bb.aa
   %i.ex = getelementptr inbounds nuw i8, ptr %i.ew, i64 32
   %i.ey = load ptr, ptr %i.ex, align 8, !tbaa !56
   %i.ez = load ptr, ptr %i.ce, align 8, !tbaa !57
-  call void %i.ey(ptr noundef nonnull %i.ew, ptr noundef %i.ez) #8, !inline_history !4
+  call void %i.ey(ptr noundef nonnull %i.ew, ptr noundef %i.ez) #9, !inline_history !4
   br label %bb.ae
 
 bb.ac:                                            ; preds = %bb.aa
@@ -830,7 +830,7 @@ bb.ac:                                            ; preds = %bb.aa
   br i1 %.not15.i, label %bb.ae, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
-  call void @free(ptr noundef nonnull %i.fa) #8
+  call void @free(ptr noundef nonnull %i.fa) #9
   br label %bb.ae
 
 bb.ae:                                            ; preds = %bb.ad, %bb.ac, %bb.ab
@@ -844,14 +844,14 @@ bb.ae:                                            ; preds = %bb.ad, %bb.ac, %bb.
 .lr.ph.i.i:                                       ; preds = %bb.ae, %.lr.ph.i.i
   %i.ff = phi ptr [ %i.fh, %.lr.ph.i.i ], [ %i.fe, %bb.ae ]
   %.07.i.i = phi ptr [ %i.fg, %.lr.ph.i.i ], [ %i.fd, %bb.ae ]
-  call void %i.ff(ptr noundef nonnull %i.aq) #8, !inline_history !5
+  call void %i.ff(ptr noundef nonnull %i.aq) #9, !inline_history !5
   %i.fg = getelementptr inbounds nuw i8, ptr %.07.i.i, i64 8 ; 2 uses
   %i.fh = load ptr, ptr %i.fg, align 8, !tbaa !26 ; 2 uses
   %.not.i.i = icmp eq ptr %i.fh, null
   br i1 %.not.i.i, label %opal_free_list_allocation_release.exit, label %.lr.ph.i.i, !llvm.loop !3
 
 opal_free_list_allocation_release.exit:           ; preds = %.lr.ph.i.i, %bb.ae
-  call void @free(ptr noundef nonnull %i.aq) #8
+  call void @free(ptr noundef nonnull %i.aq) #9
   br label %bb.af
 
 opal_obj_run_destructors.exit.thread.thread:      ; preds = %.loopexit, %opal_obj_run_constructors.exit, %opal_obj_run_destructors.exit.thread
@@ -864,25 +864,25 @@ opal_obj_run_destructors.exit.thread.thread:      ; preds = %.loopexit, %opal_ob
 
 bb.af:                                            ; preds = %bb.g, %bb.c, %opal_obj_run_destructors.exit.thread.thread, %opal_free_list_allocation_release.exit, %bb.m, %bb.j
   %.0106 = phi i32 [ 0, %opal_obj_run_destructors.exit.thread.thread ], [ -3, %bb.c ], [ -3, %bb.j ], [ %i.bg, %bb.m ], [ -2, %opal_free_list_allocation_release.exit ], [ -3, %bb.g ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
   ret i32 %.0106
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
-declare void @llvm.lifetime.start.p0(ptr captures(none)) #1
+declare void @llvm.lifetime.start.p0(ptr captures(none)) #2
 
-declare i32 @opal_getpagesize() local_unnamed_addr #2
+declare i32 @opal_getpagesize() local_unnamed_addr #3
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
-declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
+declare void @llvm.lifetime.end.p0(ptr captures(none)) #2
 
 ; Function Attrs: mustprogress nofree nounwind willreturn allockind("alloc,uninitialized") allocsize(0) memory(inaccessiblemem: readwrite, errnomem: write)
-declare noalias noundef ptr @malloc(i64 noundef) local_unnamed_addr #3
+declare noalias noundef ptr @malloc(i64 noundef) local_unnamed_addr #4
 
 ; Function Attrs: mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite)
-declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #4
+declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #5
 
-declare void @opal_class_initialize(ptr noundef) local_unnamed_addr #2
+declare void @opal_class_initialize(ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
 define i32 @opal_free_list_resize_mt(ptr noundef %0, i64 noundef %1) local_unnamed_addr #0 {
@@ -894,7 +894,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 184 ; 2 uses
-  %i.e = tail call i32 @pthread_mutex_lock(ptr noundef nonnull %i.d) #8 ; 0 uses
+  %i.e = tail call i32 @pthread_mutex_lock(ptr noundef nonnull %i.d) #9 ; 0 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 96
   br label %bb.c
 
@@ -910,7 +910,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.j, label %bb.c, label %bb.e, !llvm.loop !86
 
 bb.e:                                             ; preds = %bb.c, %bb.d
-  %i.k = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull %i.d) #8 ; 0 uses
+  %i.k = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull %i.d) #9 ; 0 uses
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.a, %bb.e
@@ -919,30 +919,31 @@ bb.f:                                             ; preds = %bb.a, %bb.e
 }
 
 ; Function Attrs: nounwind
-declare i32 @pthread_mutex_lock(ptr noundef) local_unnamed_addr #5
+declare i32 @pthread_mutex_lock(ptr noundef) local_unnamed_addr #6
 
 ; Function Attrs: nounwind
-declare i32 @pthread_mutex_unlock(ptr noundef) local_unnamed_addr #5
+declare i32 @pthread_mutex_unlock(ptr noundef) local_unnamed_addr #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.ctpop.i64(i64) #6
+declare i64 @llvm.ctpop.i64(i64) #7
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umax.i64(i64, i64) #6
+declare i64 @llvm.umax.i64(i64, i64) #7
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #7
+declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #8
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #2 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #3 = { mustprogress nofree nounwind willreturn allockind("alloc,uninitialized") allocsize(0) memory(inaccessiblemem: readwrite, errnomem: write) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #4 = { mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #5 = { nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #7 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #8 = { nounwind }
-attributes #9 = { nounwind allocsize(0) }
+attributes #1 = { nounwind uwtable "min-legal-vector-width"="128" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #2 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
+attributes #3 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #4 = { mustprogress nofree nounwind willreturn allockind("alloc,uninitialized") allocsize(0) memory(inaccessiblemem: readwrite, errnomem: write) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #5 = { mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #6 = { nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #7 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #8 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
+attributes #9 = { nounwind }
+attributes #10 = { nounwind allocsize(0) }
 
 !llvm.module.flags = !{!6, !7}
 !llvm.ident = !{!8}

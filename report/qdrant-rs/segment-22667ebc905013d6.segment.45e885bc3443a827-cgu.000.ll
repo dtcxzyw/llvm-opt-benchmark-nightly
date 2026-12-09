@@ -205,18 +205,24 @@ bb.a:
 bb.b:                                             ; preds = %bb.d, %.preheader32.i
   %.sroa.0.0.i = phi i64 [ %i.ak, %bb.d ], [ 0, %.preheader32.i ] ; 4 uses
   %i.q = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %.sroa.0.0.i
-  %.val11.i = load ptr, ptr %i.q, align 8, !alias.scope !1202, !noalias !1203, !nonnull !15, !align !1204, !noundef !15
+  %.val11.i = load ptr, ptr %i.q, align 8, !alias.scope !1202, !noalias !1203, !nonnull !15, !align !1204, !noundef !15 ; 4 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1205)
-  %.val.i.i.i.i.i.i = load i128, ptr %.val11.i, align 16, !noalias !1206, !noundef !15 ; 3 uses
-  %.sroa.0.0.extract.trunc.i.i.i.i.i.i.i.i = trunc i128 %.val.i.i.i.i.i.i to i64 ; 2 uses
-  %.sroa.6.0.extract.shift.i.i.i.i.i.i.i.i = lshr i128 %.val.i.i.i.i.i.i, 96
-  %.sroa.6.0.extract.trunc.i.i.i.i.i.i.i.i = trunc nuw nsw i128 %.sroa.6.0.extract.shift.i.i.i.i.i.i.i.i to i64
-  %2 = tail call i64 @llvm.fshl.i64(i64 %.sroa.0.0.extract.trunc.i.i.i.i.i.i.i.i, i64 %.sroa.0.0.extract.trunc.i.i.i.i.i.i.i.i, i64 32)
-  %.reass.i.reass.reass = xor i64 %2, %invariant.op
-  %sh.diff.i.i.i.i.i.i.i.i = lshr i128 %.val.i.i.i.i.i.i, 32
-  %tr.sh.diff.i.i.i.i.i.i.i.i = trunc i128 %sh.diff.i.i.i.i.i.i.i.i to i64
-  %3 = and i64 %tr.sh.diff.i.i.i.i.i.i.i.i, -4294967296
-  %i.r = or disjoint i64 %3, %.sroa.6.0.extract.trunc.i.i.i.i.i.i.i.i
+  %.sroa.0.0.extract.trunc.i.i.i.i.i.i.i.i = load i32, ptr %.val11.i, align 16, !noalias !1206
+  %2 = getelementptr inbounds nuw i8, ptr %.val11.i, i64 4
+  %.sroa.4.0.extract.trunc.i.i.i.i.i.i.i.i = load i32, ptr %2, align 4, !noalias !1206
+  %3 = getelementptr inbounds nuw i8, ptr %.val11.i, i64 8
+  %.sroa.5.0.extract.trunc.i.i.i.i.i.i.i.i = load i32, ptr %3, align 8, !noalias !1206
+  %4 = getelementptr inbounds nuw i8, ptr %.val11.i, i64 12
+  %.sroa.6.0.extract.trunc.i.i.i.i.i.i.i.i = load i32, ptr %4, align 4, !noalias !1206
+  %5 = zext i32 %.sroa.0.0.extract.trunc.i.i.i.i.i.i.i.i to i64
+  %6 = shl nuw i64 %5, 32
+  %7 = zext i32 %.sroa.4.0.extract.trunc.i.i.i.i.i.i.i.i to i64
+  %8 = or disjoint i64 %6, %7
+  %.reass.i.reass.reass = xor i64 %8, %invariant.op
+  %9 = zext i32 %.sroa.5.0.extract.trunc.i.i.i.i.i.i.i.i to i64
+  %10 = shl nuw i64 %9, 32
+  %11 = zext i32 %.sroa.6.0.extract.trunc.i.i.i.i.i.i.i.i to i64
+  %i.r = or disjoint i64 %10, %11
   %i.s = xor i64 %i.r, -8161530843051276573
   %i.t = zext i64 %.reass.i.reass.reass to i128
   %i.u = zext i64 %i.s to i128
@@ -264,21 +270,27 @@ bb.d:                                             ; preds = %_RNCINvMs_NtCsexYYU
   %.sroa.7.057.i = phi i64 [ %.sroa.7.0.i, %bb.h ], [ %i.ak, %.preheader.i ] ; 4 uses
   %.sroa.13.056.i = phi i64 [ %.sroa.13.1.i, %bb.h ], [ %.sroa.0.0.i, %.preheader.i ] ; 5 uses
   %i.an = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %.sroa.7.057.i
-  %.val9.i = load ptr, ptr %i.an, align 8, !alias.scope !1202, !noalias !1203, !nonnull !15, !align !1204, !noundef !15 ; 2 uses
+  %.val9.i = load ptr, ptr %i.an, align 8, !alias.scope !1202, !noalias !1203, !nonnull !15, !align !1204, !noundef !15 ; 5 uses
   %i.ao = load i32, ptr %i.j, align 4, !noalias !1207, !noundef !15
   %i.ap = load i64, ptr %i.m, align 8, !noalias !1207, !noundef !15
   %i.aq = zext i32 %i.ao to i64
-  %.val.i.i.i.i.i12.i = load i128, ptr %.val9.i, align 16, !noalias !1208, !noundef !15 ; 3 uses
-  %.sroa.0.0.extract.trunc.i.i.i.i.i.i.i13.i = trunc i128 %.val.i.i.i.i.i12.i to i64 ; 2 uses
-  %.sroa.6.0.extract.shift.i.i.i.i.i.i.i14.i = lshr i128 %.val.i.i.i.i.i12.i, 96
-  %.sroa.6.0.extract.trunc.i.i.i.i.i.i.i15.i = trunc nuw nsw i128 %.sroa.6.0.extract.shift.i.i.i.i.i.i.i14.i to i64
-  %4 = tail call i64 @llvm.fshl.i64(i64 %.sroa.0.0.extract.trunc.i.i.i.i.i.i.i13.i, i64 %.sroa.0.0.extract.trunc.i.i.i.i.i.i.i13.i, i64 32)
-  %i.ar = xor i64 %4, %i.aq
+  %.sroa.0.0.extract.trunc.i.i.i.i.i.i.i12.i = load i32, ptr %.val9.i, align 16, !noalias !1208
+  %12 = getelementptr inbounds nuw i8, ptr %.val9.i, i64 4
+  %.sroa.4.0.extract.trunc.i.i.i.i.i.i.i13.i = load i32, ptr %12, align 4, !noalias !1208
+  %13 = getelementptr inbounds nuw i8, ptr %.val9.i, i64 8
+  %.sroa.5.0.extract.trunc.i.i.i.i.i.i.i14.i = load i32, ptr %13, align 8, !noalias !1208
+  %14 = getelementptr inbounds nuw i8, ptr %.val9.i, i64 12
+  %.sroa.6.0.extract.trunc.i.i.i.i.i.i.i15.i = load i32, ptr %14, align 4, !noalias !1208
+  %15 = zext i32 %.sroa.0.0.extract.trunc.i.i.i.i.i.i.i12.i to i64
+  %16 = shl nuw i64 %15, 32
+  %17 = zext i32 %.sroa.4.0.extract.trunc.i.i.i.i.i.i.i13.i to i64
+  %18 = or disjoint i64 %16, %17
+  %i.ar = xor i64 %18, %i.aq
   %i.as = xor i64 %i.ar, -6884282663029611473
-  %sh.diff.i.i.i.i.i.i.i16.i = lshr i128 %.val.i.i.i.i.i12.i, 32
-  %tr.sh.diff.i.i.i.i.i.i.i17.i = trunc i128 %sh.diff.i.i.i.i.i.i.i16.i to i64
-  %5 = and i64 %tr.sh.diff.i.i.i.i.i.i.i17.i, -4294967296
-  %i.at = or disjoint i64 %5, %.sroa.6.0.extract.trunc.i.i.i.i.i.i.i15.i
+  %19 = zext i32 %.sroa.5.0.extract.trunc.i.i.i.i.i.i.i14.i to i64
+  %20 = shl nuw i64 %19, 32
+  %21 = zext i32 %.sroa.6.0.extract.trunc.i.i.i.i.i.i.i15.i to i64
+  %i.at = or disjoint i64 %20, %21
   %i.au = xor i64 %i.at, -8161530843051276573
   %i.av = zext i64 %i.as to i128
   %i.aw = zext i64 %i.au to i128
@@ -681,12 +693,12 @@ bb.a:
 bb.b:                                             ; preds = %.noexc.i
   %i.p = getelementptr inbounds nuw i8, ptr %i.h, i64 16
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %2 = load i128, ptr %i.p, align 16, !noalias !8692, !noundef !15
+  %2 = load <2 x i64>, ptr %i.p, align 16, !noalias !8692, !noundef !15
   %.val.i.i = load ptr, ptr %i.q, align 8, !alias.scope !8694, !nonnull !15, !align !23, !noundef !15
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 40
   %.val1.i.i = load ptr, ptr %i.r, align 8, !alias.scope !8694, !nonnull !15, !align !23, !noundef !15
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !noalias !8692
-  store i128 %2, ptr %i.g, align 16, !noalias !8695
+  store <2 x i64> %2, ptr %i.g, align 16, !noalias !8695
   invoke void @_RNvYINtNtNtNtCs607s0NAIaWN_7segment5index11field_index9map_index8MapIndexoEINtNtB5_8read_ops12MapIndexReadoE17match_cardinalityBb_(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(none) dereferenceable(48) %i.l, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(680) %.val.i.i, ptr noalias nofree noundef nonnull readonly align 16 captures(address, read_provenance) dereferenceable(16) %i.g, ptr noundef nonnull align 8 %.val1.i.i)
           to label %bb.d unwind label %bb.c, !noalias !8688
 
@@ -792,11 +804,11 @@ bb.k:                                             ; preds = %_RNvMs_NtCsexYYUdYS
   br i1 %i.ak, label %bb.l, label %.thread.i.i.i
 
 bb.l:                                             ; preds = %.noexc.i.i.i
-  %3 = load i128, ptr %i.ag, align 16, !noalias !8702, !noundef !15
+  %3 = load <2 x i64>, ptr %i.ag, align 16, !noalias !8702, !noundef !15
   %.val.i.i.i.i = load ptr, ptr %i.ah, align 8, !alias.scope !8704, !noalias !8690, !nonnull !15, !align !23, !noundef !15
   %.val1.i.i.i.i = load ptr, ptr %i.ai, align 8, !alias.scope !8704, !noalias !8690, !nonnull !15, !align !23, !noundef !15
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !8702
-  store i128 %3, ptr %i.a, align 16, !noalias !8705
+  store <2 x i64> %3, ptr %i.a, align 16, !noalias !8705
   invoke void @_RNvYINtNtNtNtCs607s0NAIaWN_7segment5index11field_index9map_index8MapIndexoEINtNtB5_8read_ops12MapIndexReadoE17match_cardinalityBb_(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(none) dereferenceable(48) %i.e, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(680) %.val.i.i.i.i, ptr noalias nofree noundef nonnull readonly align 16 captures(address, read_provenance) dereferenceable(16) %i.a, ptr noundef nonnull align 8 %.val1.i.i.i.i)
           to label %bb.o unwind label %bb.n, !noalias !8688
 
@@ -1199,12 +1211,12 @@ _RNvXNtNtCsexYYUdYSQU6_5alloc3vec21spec_from_iter_nestedINtB4_3VecoEINtB2_18Spec
 define hidden void @_RNvXNtNtCsexYYUdYSQU6_5alloc3vec14spec_from_iterINtB4_3VecoEINtB2_12SpecFromIteroINtNtNtNtCskKLDkoKarTP_4core4iter8adapters10filter_map9FilterMapINtNtNtNtCsG258MDvU3F_3std11collections4hash3set8IntoIterNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueENvYoNtNtNtNtNtB3k_5index11field_index9map_index3key11MapIndexKey16from_facet_valueEE9from_iterB3k_(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) %0, ptr noalias nofree noundef align 8 captures(address) dead_on_return dereferenceable(64) %1) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [32 x i8], align 16               ; 5 uses
-  %i.b = alloca [32 x i8], align 16               ; 6 uses
+  %i.b = alloca [32 x i8], align 16               ; 5 uses
   %i.c = alloca [32 x i8], align 16               ; 9 uses
   %i.d = alloca [8 x i8], align 8                 ; 5 uses
   %i.e = alloca [24 x i8], align 8                ; 6 uses
   %i.f = alloca [32 x i8], align 16               ; 5 uses
-  %i.g = alloca [32 x i8], align 16               ; 6 uses
+  %i.g = alloca [32 x i8], align 16               ; 5 uses
   %i.h = alloca [32 x i8], align 16               ; 9 uses
   %i.i = alloca [8 x i8], align 8                 ; 5 uses
   %i.j = alloca [64 x i8], align 8                ; 8 uses
@@ -1226,6 +1238,7 @@ bb.a:
 .lr.ph.i.i.i.i:                                   ; preds = %.noexc.i
   %.sroa.8.0..sroa_idx3.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 8
   %.sroa.4.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 8
+  %2 = getelementptr inbounds nuw i8, ptr %i.g, i64 16
   br label %bb.b
 
 bb.b:                                             ; preds = %.noexc5.i, %.lr.ph.i.i.i.i
@@ -1241,11 +1254,12 @@ bb.b:                                             ; preds = %.noexc5.i, %.lr.ph.
 .noexc4.i:                                        ; preds = %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !17802
   %i.o = load i128, ptr %i.g, align 16, !range !62, !noalias !17802, !noundef !15
+  %3 = load i128, ptr %2, align 16, !noalias !17799
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !17802
   %i.p = trunc nuw i128 %i.o to i1
   br i1 %i.p, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %.noexc4.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !17802
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !17800
   invoke void @_RNvXsE_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_11RawIntoIterTNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueuEENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextBZ_(ptr noalias nofree noundef nonnull sret([32 x i8]) align 16 captures(none) dereferenceable(32) %i.h, ptr noalias nofree noundef nonnull align 8 dereferenceable(64) %1)
           to label %.noexc5.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !17801
@@ -1268,9 +1282,6 @@ bb.c:                                             ; preds = %.noexc4.i
   br label %_RNvXNtNtCsexYYUdYSQU6_5alloc3vec21spec_from_iter_nestedINtB4_3VecoEINtB2_18SpecFromIterNestedoINtNtNtNtCskKLDkoKarTP_4core4iter8adapters10filter_map9FilterMapINtNtNtNtCsG258MDvU3F_3std11collections4hash3set8IntoIterNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueENvYoNtNtNtNtNtB3x_5index11field_index9map_index3key11MapIndexKey16from_facet_valueEE9from_iterB3x_.exit
 
 bb.d:                                             ; preds = %.noexc4.i
-  %2 = getelementptr inbounds nuw i8, ptr %i.g, i64 16
-  %3 = load i128, ptr %2, align 16, !noalias !17802, !noundef !15
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !17802
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !17798
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !17797
   invoke void @_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCs607s0NAIaWN_7segment(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.e, i64 noundef 4, i1 noundef zeroext false, i64 noundef 16, i64 noundef 16)
@@ -1338,11 +1349,12 @@ bb.g:                                             ; preds = %_RNvMs_NtCsexYYUdYS
 .noexc3.i.i.i:                                    ; preds = %.lr.ph.i.i.i.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !17811
   %i.af = load i128, ptr %i.b, align 16, !range !62, !noalias !17811, !noundef !15
+  %4 = load i128, ptr %i.ac, align 16, !noalias !17808
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !17811
   %i.ag = trunc nuw i128 %i.af to i1
   br i1 %i.ag, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %.noexc3.i.i.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !17811
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !17809
   invoke void @_RNvXsE_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_11RawIntoIterTNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueuEENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextBZ_(ptr noalias nofree noundef nonnull sret([32 x i8]) align 16 captures(none) dereferenceable(32) %i.c, ptr noalias nofree noundef nonnull align 8 dereferenceable(64) %i.j)
           to label %.noexc4.i.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !17810
@@ -1353,8 +1365,6 @@ bb.h:                                             ; preds = %.noexc3.i.i.i
   br i1 %.not.i.i.i.i.i.i.i, label %_RINvMsk_NtCsexYYUdYSQU6_5alloc3vecINtB6_3VecoE16extend_desugaredINtNtNtNtCskKLDkoKarTP_4core4iter8adapters10filter_map9FilterMapINtNtNtNtCsG258MDvU3F_3std11collections4hash3set8IntoIterNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueENvYoNtNtNtNtNtB33_5index11field_index9map_index3key11MapIndexKey16from_facet_valueEEB33_.exit.i.i, label %.lr.ph.i.i.i.i.i.i
 
 bb.i:                                             ; preds = %.noexc3.i.i.i
-  %4 = load i128, ptr %i.ac, align 16, !noalias !17811, !noundef !15
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !17811
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !17807
   %i.ai = load i64, ptr %.sroa.6.0..sroa_idx.i, align 8, !alias.scope !17814, !noalias !17797, !noundef !15 ; 5 uses
   %i.aj = icmp ult i64 %i.ai, 576460752303423488

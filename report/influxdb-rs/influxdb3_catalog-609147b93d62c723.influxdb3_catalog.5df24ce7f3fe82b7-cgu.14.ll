@@ -205,16 +205,18 @@ bb.b:                                             ; preds = %bb.a
   %i.d = load i64, ptr %i.c, align 8, !noundef !21 ; 4 uses
   %i.e = getelementptr inbounds nuw i8, ptr %4, i64 16
   %i.f = load i64, ptr %i.e, align 8, !noundef !21
-  %i.g = sub i64 %i.f, %i.d                       ; 3 uses
-  %i.h = icmp ult i64 %i.g, 256
+  %i.g = sub i64 %i.f, %i.d
+  %5 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.g, i64 0
+  %6 = bitcast <2 x i64> %5 to i128               ; 3 uses
+  %i.h = icmp samesign ult i128 %6, 256
   br i1 %i.h, label %_RINvMNtCs87O7Q65ve1k_7bitcode9pack_intsNtB3_7Packing3newyECs844E4pPEVZX_17influxdb3_catalog.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.i = icmp ult i64 %i.g, 65536
+  %i.i = icmp samesign ult i128 %6, 65536
   br i1 %i.i, label %_RINvMNtCs87O7Q65ve1k_7bitcode9pack_intsNtB3_7Packing3newyECs844E4pPEVZX_17influxdb3_catalog.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.j = icmp ult i64 %i.g, 4294967296
+  %i.j = icmp samesign ult i128 %6, 4294967296
   %spec.select.i = select i1 %i.j, i8 2, i8 1
   br label %_RINvMNtCs87O7Q65ve1k_7bitcode9pack_intsNtB3_7Packing3newyECs844E4pPEVZX_17influxdb3_catalog.exit
 
@@ -617,7 +619,9 @@ _RINvNtCs87O7Q65ve1k_7bitcode9pack_ints6minmaxyECs844E4pPEVZX_17influxdb3_catalo
   %.sroa.0.0.i.i.i.i.lcssa = phi i64 [ %.sroa.0.0.i.i.i.i.3, %_RINvNtCs87O7Q65ve1k_7bitcode9pack_ints6minmaxyECs844E4pPEVZX_17influxdb3_catalog.exit.i.i.unr-lcssa ], [ %.sroa.0.0.i.i.i.i.epil, %.lr.ph.i.i.i.epil ] ; 3 uses
   %.sroa.0.0.i8.i.i.i.lcssa = phi i64 [ %.sroa.0.0.i8.i.i.i.3, %_RINvNtCs87O7Q65ve1k_7bitcode9pack_ints6minmaxyECs844E4pPEVZX_17influxdb3_catalog.exit.i.i.unr-lcssa ], [ %.sroa.0.0.i8.i.i.i.epil, %.lr.ph.i.i.i.epil ] ; 3 uses
   %i.q = sub nuw i64 %.sroa.0.0.i8.i.i.i.lcssa, %.sroa.0.0.i.i.i.i.lcssa
-  %i.r = icmp ult i64 %i.q, 4294967296
+  %3 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.q, i64 0
+  %4 = bitcast <2 x i64> %3 to i128
+  %i.r = icmp samesign ult i128 %4, 4294967296
   br i1 %i.r, label %select.unfold.i.i, label %_RINvMNtCs87O7Q65ve1k_7bitcode9pack_intsNtB3_7Packing3newyECs844E4pPEVZX_17influxdb3_catalog.exit.i.i
 
 select.unfold.i.i:                                ; preds = %_RINvNtCs87O7Q65ve1k_7bitcode9pack_ints6minmaxyECs844E4pPEVZX_17influxdb3_catalog.exit.i.i
@@ -666,16 +670,18 @@ _RINvMNtCs87O7Q65ve1k_7bitcode9pack_intsNtB3_7Packing5writeyECs844E4pPEVZX_17inf
 
 .loopexit.i.i:                                    ; preds = %.loopexit.loopexit.i.i, %select.unfold.i.i
   %.sroa.03.0.lcssa.i18.i.i = phi i64 [ %.sroa.0.0.i.i.i.i.lcssa, %select.unfold.i.i ], [ %i.ah, %.loopexit.loopexit.i.i ]
-  %.sroa.0.0.lcssa.i19.i.i = phi i64 [ %.sroa.0.0.i8.i.i.i.lcssa, %select.unfold.i.i ], [ %i.ai, %.loopexit.loopexit.i.i ] ; 4 uses
-  %i.aj = icmp ult i64 %.sroa.0.0.lcssa.i19.i.i, 256
+  %.sroa.0.0.lcssa.i19.i.i = phi i64 [ %.sroa.0.0.i8.i.i.i.lcssa, %select.unfold.i.i ], [ %i.ai, %.loopexit.loopexit.i.i ] ; 2 uses
+  %5 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.0.lcssa.i19.i.i, i64 0
+  %6 = bitcast <2 x i64> %5 to i128               ; 3 uses
+  %i.aj = icmp samesign ult i128 %6, 256
   br i1 %i.aj, label %bb.f, label %bb.d
 
 bb.d:                                             ; preds = %.loopexit.i.i
-  %i.ak = icmp ult i64 %.sroa.0.0.lcssa.i19.i.i, 65536
+  %i.ak = icmp samesign ult i128 %6, 65536
   br i1 %i.ak, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.al = icmp ult i64 %.sroa.0.0.lcssa.i19.i.i, 4294967296
+  %i.al = icmp samesign ult i128 %6, 4294967296
   %spec.select.i23.i.i = select i1 %i.al, i8 2, i8 1
   br label %bb.f
 
@@ -783,7 +789,9 @@ _RINvNtCs87O7Q65ve1k_7bitcode9pack_ints6minmaxxECs844E4pPEVZX_17influxdb3_catalo
   %.sroa.0.0.i.i.i.i.lcssa = phi i64 [ %.sroa.0.0.i.i.i.i.3, %_RINvNtCs87O7Q65ve1k_7bitcode9pack_ints6minmaxxECs844E4pPEVZX_17influxdb3_catalog.exit.i.i.unr-lcssa ], [ %.sroa.0.0.i.i.i.i.epil, %.lr.ph.i.i.i.epil ] ; 3 uses
   %.sroa.0.0.i8.i.i.i.lcssa = phi i64 [ %.sroa.0.0.i8.i.i.i.3, %_RINvNtCs87O7Q65ve1k_7bitcode9pack_ints6minmaxxECs844E4pPEVZX_17influxdb3_catalog.exit.i.i.unr-lcssa ], [ %.sroa.0.0.i8.i.i.i.epil, %.lr.ph.i.i.i.epil ] ; 3 uses
   %i.q = sub i64 %.sroa.0.0.i8.i.i.i.lcssa, %.sroa.0.0.i.i.i.i.lcssa
-  %i.r = icmp ult i64 %i.q, 4294967296
+  %3 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.q, i64 0
+  %4 = bitcast <2 x i64> %3 to i128
+  %i.r = icmp samesign ult i128 %4, 4294967296
   br i1 %i.r, label %select.unfold.i.i, label %_RINvMNtCs87O7Q65ve1k_7bitcode9pack_intsNtB3_7Packing3newyECs844E4pPEVZX_17influxdb3_catalog.exit.i.i
 
 select.unfold.i.i:                                ; preds = %_RINvNtCs87O7Q65ve1k_7bitcode9pack_ints6minmaxxECs844E4pPEVZX_17influxdb3_catalog.exit.i.i
@@ -812,7 +820,7 @@ _RINvNtCs87O7Q65ve1k_7bitcode9pack_ints6minmaxxECs844E4pPEVZX_17influxdb3_catalo
 
 _RINvNtCs87O7Q65ve1k_7bitcode9pack_ints6minmaxxECs844E4pPEVZX_17influxdb3_catalog.exit20.i.i: ; preds = %_RINvNtCs87O7Q65ve1k_7bitcode9pack_ints6minmaxxECs844E4pPEVZX_17influxdb3_catalog.exit20.loopexit.i.i, %select.unfold.i.i
   %.sroa.03.0.lcssa.i18.i.i = phi i64 [ %.sroa.0.0.i.i.i.i.lcssa, %select.unfold.i.i ], [ %i.z, %_RINvNtCs87O7Q65ve1k_7bitcode9pack_ints6minmaxxECs844E4pPEVZX_17influxdb3_catalog.exit20.loopexit.i.i ] ; 2 uses
-  %.sroa.0.0.lcssa.i19.i.i = phi i64 [ %.sroa.0.0.i8.i.i.i.lcssa, %select.unfold.i.i ], [ %i.aa, %_RINvNtCs87O7Q65ve1k_7bitcode9pack_ints6minmaxxECs844E4pPEVZX_17influxdb3_catalog.exit20.loopexit.i.i ] ; 4 uses
+  %.sroa.0.0.lcssa.i19.i.i = phi i64 [ %.sroa.0.0.i8.i.i.i.lcssa, %select.unfold.i.i ], [ %i.aa, %_RINvNtCs87O7Q65ve1k_7bitcode9pack_ints6minmaxxECs844E4pPEVZX_17influxdb3_catalog.exit20.loopexit.i.i ] ; 2 uses
   %i.ab = icmp sgt i64 %.sroa.03.0.lcssa.i18.i.i, -1
   br i1 %i.ab, label %bb.d, label %bb.g
 
@@ -837,15 +845,17 @@ _RINvMNtCs87O7Q65ve1k_7bitcode9pack_intsNtB3_7Packing5writeyECs844E4pPEVZX_17inf
   br label %_RNCINvNtCs87O7Q65ve1k_7bitcode9pack_ints9pack_intsxE0Cs844E4pPEVZX_17influxdb3_catalog.exit
 
 bb.d:                                             ; preds = %_RINvNtCs87O7Q65ve1k_7bitcode9pack_ints6minmaxxECs844E4pPEVZX_17influxdb3_catalog.exit20.i.i
-  %i.ak = icmp ult i64 %.sroa.0.0.lcssa.i19.i.i, 256
+  %5 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.0.lcssa.i19.i.i, i64 0
+  %6 = bitcast <2 x i64> %5 to i128               ; 3 uses
+  %i.ak = icmp samesign ult i128 %6, 256
   br i1 %i.ak, label %bb.g, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.al = icmp ult i64 %.sroa.0.0.lcssa.i19.i.i, 65536
+  %i.al = icmp samesign ult i128 %6, 65536
   br i1 %i.al, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.am = icmp ult i64 %.sroa.0.0.lcssa.i19.i.i, 4294967296
+  %i.am = icmp samesign ult i128 %6, 4294967296
   %spec.select.i23.i.i = select i1 %i.am, i8 2, i8 1
   br label %bb.g
 

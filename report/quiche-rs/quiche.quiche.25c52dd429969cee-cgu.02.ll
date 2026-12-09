@@ -88,7 +88,7 @@ target triple = "x86_64-unknown-linux-gnu"
 @77 = private unnamed_addr constant [48 x i8] c"Tried to convert variant ProbeRTT to Placheolder", align 1
 @78 = private unnamed_addr constant [11 x i8] c"Placeholder", align 1
 @switch.table._RNvXs3_NtNtNtNtCs3f36owOmepS_6quiche8recovery11gcongestion4bbr24modeNtB5_10CyclePhaseNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt = private unnamed_addr constant [5 x i8] c"\0A\02\04\06\06", align 8
-@switch.table._RNvXs3_NtNtNtNtCs3f36owOmepS_6quiche8recovery11gcongestion4bbr24modeNtB5_10CyclePhaseNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.44 = private unnamed_addr constant [5 x ptr] [ptr @26, ptr @27, ptr @28, ptr @29, ptr @30], align 8
+@switch.table._RNvXs3_NtNtNtNtCs3f36owOmepS_6quiche8recovery11gcongestion4bbr24modeNtB5_10CyclePhaseNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.45 = private unnamed_addr constant [5 x ptr] [ptr @26, ptr @27, ptr @28, ptr @29, ptr @30], align 8
 
 ; Function Attrs: inlinehint nonlazybind uwtable
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueANtNtCs3f36owOmepS_6quiche6packet11PktNumSpacej3_EBG_(ptr noalias nofree noundef nonnull align 16 dereferenceable(528) %0) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !137 {
@@ -491,19 +491,21 @@ bb.e:                                             ; preds = %bb.c
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc i64 @_RNvMs1_Cs3f36owOmepS_6quicheNtB5_10Connection16set_initial_dcidB5_(ptr noalias nofree noundef nonnull align 16 dereferenceable(15552) %0, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dead_on_return dereferenceable(24) %1, i128 noundef range(i128 0, 2) %2, i128 %3, i64 noundef %4) unnamed_addr #1 !dbg !10537 {
+define internal fastcc i64 @_RNvMs1_Cs3f36owOmepS_6quicheNtB5_10Connection16set_initial_dcidB5_(ptr noalias nofree noundef nonnull align 16 dereferenceable(15552) %0, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dead_on_return dereferenceable(24) %1, <2 x i64> noundef %.retyped, <2 x i64> %.retyped1, i64 noundef %2) unnamed_addr #1 !dbg !10537 {
 bb.a:
     #dbg_value(ptr %0, !10553, !DIExpression(), !10560)
     #dbg_declare(ptr %1, !10554, !DIExpression(), !10561)
-    #dbg_value(i128 %2, !10555, !DIExpression(DW_OP_LLVM_fragment, 0, 128), !10560)
+    #dbg_value(i128 %4, !10555, !DIExpression(DW_OP_LLVM_fragment, 0, 128), !10560)
     #dbg_value(i128 %3, !10555, !DIExpression(DW_OP_LLVM_fragment, 128, 128), !10560)
-    #dbg_value(i64 %4, !10556, !DIExpression(), !10560)
-    #dbg_value(i64 %4, !10562, !DIExpression(), !10566)
-    #dbg_value(i64 %4, !10567, !DIExpression(), !10572)
-    #dbg_value(i64 %4, !10573, !DIExpression(), !10577)
-    #dbg_value(i64 %4, !10578, !DIExpression(), !10582)
+    #dbg_value(i64 %2, !10556, !DIExpression(), !10560)
+    #dbg_value(i64 %2, !10562, !DIExpression(), !10566)
+    #dbg_value(i64 %2, !10567, !DIExpression(), !10572)
+    #dbg_value(i64 %2, !10573, !DIExpression(), !10577)
+    #dbg_value(i64 %2, !10578, !DIExpression(), !10582)
+  %3 = bitcast <2 x i64> %.retyped1 to i128, !dbg !10601
+  %4 = bitcast <2 x i64> %.retyped to i128, !dbg !10601
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 14424, !dbg !10601
-  tail call void @_RNvMs0_NtCs3f36owOmepS_6quiche3cidNtB5_21ConnectionIdentifiers16set_initial_dcid(ptr noalias nofree noundef nonnull align 8 dereferenceable(248) %i.a, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %1, i128 noundef %2, i128 %3, i64 noundef 1, i64 %4), !dbg !10602
+  tail call void @_RNvMs0_NtCs3f36owOmepS_6quiche3cidNtB5_21ConnectionIdentifiers16set_initial_dcid(ptr noalias nofree noundef nonnull align 8 dereferenceable(248) %i.a, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %1, i128 noundef %4, i128 %3, i64 noundef 1, i64 %2), !dbg !10602
     #dbg_value(ptr %0, !10563, !DIExpression(DW_OP_plus_uconst, 13408, DW_OP_stack_value), !10584)
     #dbg_value(ptr %0, !10568, !DIExpression(DW_OP_plus_uconst, 13408, DW_OP_stack_value), !10585)
     #dbg_value(ptr %0, !10586, !DIExpression(DW_OP_plus_uconst, 13408, DW_OP_stack_value), !10589)
@@ -515,7 +517,7 @@ bb.a:
     #dbg_value(ptr poison, !10579, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !10582)
     #dbg_value(i64 %i.c, !10574, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !10577)
     #dbg_value(i64 %i.c, !10579, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !10582)
-  %i.d = icmp ult i64 %4, %i.c, !dbg !10604
+  %i.d = icmp ult i64 %2, %i.c, !dbg !10604
   br i1 %i.d, label %bb.b, label %bb.d, !dbg !10604
 
 bb.b:                                             ; preds = %bb.a
@@ -523,7 +525,7 @@ bb.b:                                             ; preds = %bb.a
   %i.f = load ptr, ptr %i.e, align 8, !dbg !10605, !nonnull !1224, !noundef !1224
     #dbg_value(ptr %i.f, !10574, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !10577)
     #dbg_value(ptr %i.f, !10579, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !10582)
-  %i.g = getelementptr inbounds nuw [2792 x i8], ptr %i.f, i64 %4, !dbg !10606 ; 3 uses
+  %i.g = getelementptr inbounds nuw [2792 x i8], ptr %i.f, i64 %2, !dbg !10606 ; 3 uses
   %i.h = load i64, ptr %i.g, align 8, !dbg !10588, !range !4321, !noundef !1224
   %.not = icmp eq i64 %i.h, 2, !dbg !10588
   br i1 %.not, label %bb.d, label %bb.c, !dbg !10607
@@ -926,11 +928,11 @@ bb.dr:                                            ; preds = %bb.dp
   %.sroa.3188.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.t, i64 16, !dbg !12293
   store i64 %i.og, ptr %.sroa.3188.0..sroa_idx.i, align 8, !dbg !12293, !noalias !11521
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.1098.i), !dbg !12290
-  %9 = load i128, ptr %i.an, align 16, !dbg !12295, !range !11731, !noalias !11521, !noundef !1224
+  %9 = load <2 x i64>, ptr %i.an, align 16, !dbg !12295, !noalias !11521, !noundef !1224
   %i.oj = getelementptr inbounds nuw i8, ptr %i.an, i64 16, !dbg !12295
-  %10 = load i128, ptr %i.oj, align 16, !dbg !12295, !noalias !11521
-    #dbg_value(i128 %9, !11453, !DIExpression(DW_OP_LLVM_fragment, 0, 128), !11277)
-    #dbg_value(i128 %10, !11453, !DIExpression(DW_OP_LLVM_fragment, 128, 128), !11277)
+  %10 = load <2 x i64>, ptr %i.oj, align 16, !dbg !12295, !noalias !11521
+    #dbg_value(i128 poison, !11453, !DIExpression(DW_OP_LLVM_fragment, 0, 128), !11277)
+    #dbg_value(i128 poison, !11453, !DIExpression(DW_OP_LLVM_fragment, 128, 128), !11277)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !dbg !12296, !noalias !11521
     #dbg_value(ptr %i.v, !11963, !DIExpression(), !11279)
     #dbg_value(ptr %i.v, !11967, !DIExpression(), !11281)
@@ -1019,7 +1021,7 @@ bb.dw:                                            ; preds = %bb.dx, %bb.dv
   store ptr %i.ou, ptr %.sroa.4185.0..sroa_idx.i, align 8, !dbg !12311, !noalias !11521
   %.sroa.5186.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.q, i64 16, !dbg !12311
   store i64 %i.ol, ptr %.sroa.5186.0..sroa_idx.i, align 8, !dbg !12311, !noalias !11521
-  %i.ow = invoke fastcc i64 @_RNvMs1_Cs3f36owOmepS_6quicheNtB5_10Connection16set_initial_dcidB5_(ptr noalias nofree noundef align 16 dereferenceable(15552) %i.an, ptr noalias nofree noundef align 8 captures(address) dereferenceable(24) %i.q, i128 noundef %9, i128 %10, i64 noundef %i.dz)
+  %i.ow = invoke fastcc i64 @_RNvMs1_Cs3f36owOmepS_6quicheNtB5_10Connection16set_initial_dcidB5_(ptr noalias nofree noundef align 16 dereferenceable(15552) %i.an, ptr noalias nofree noundef align 8 captures(address) dereferenceable(24) %i.q, <2 x i64> noundef %9, <2 x i64> %10, i64 noundef %i.dz)
           to label %._crit_edge unwind label %bb.ds, !dbg !12312 ; 2 uses
 
 bb.dx:                                            ; preds = %bb.dv
@@ -1422,7 +1424,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !dbg !16735, !range !16734, !noundef !1224
   %switch.ext = zext nneg i8 %switch.load to i64, !dbg !16735
   %i.c = zext nneg i8 %i.a to i64, !dbg !16735
-  %switch.gep4 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs3_NtNtNtNtCs3f36owOmepS_6quiche8recovery11gcongestion4bbr24modeNtB5_10CyclePhaseNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.44, i64 %i.c, !dbg !16735
+  %switch.gep4 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs3_NtNtNtNtCs3f36owOmepS_6quiche8recovery11gcongestion4bbr24modeNtB5_10CyclePhaseNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.45, i64 %i.c, !dbg !16735
   %switch.load5 = load ptr, ptr %switch.gep4, align 8, !dbg !16735
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCskKLDkoKarTP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load5, i64 noundef %switch.ext), !dbg !16735
   ret i1 %i.d, !dbg !16736

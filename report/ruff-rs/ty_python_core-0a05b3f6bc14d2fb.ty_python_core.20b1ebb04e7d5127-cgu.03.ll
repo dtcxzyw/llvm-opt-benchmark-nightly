@@ -204,7 +204,7 @@ bb.a:
   br label %tailrecurse
 
 tailrecurse:                                      ; preds = %bb.i, %bb.a
-  %.tr = phi ptr [ %0, %bb.a ], [ %i.af, %bb.i ]  ; 12 uses
+  %.tr = phi ptr [ %0, %bb.a ], [ %i.af, %bb.i ]  ; 14 uses
   %i.a = load i64, ptr %.tr, align 16, !range !35, !noundef !10 ; 2 uses
   %i.b = load i64, ptr %1, align 8, !alias.scope !1881, !noundef !10
   %i.c = add i64 %i.b, %i.a
@@ -243,13 +243,12 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.c
   %i.n = getelementptr inbounds nuw i8, ptr %.tr, i64 32
-  %2 = load i128, ptr %i.n, align 16, !alias.scope !1882, !noundef !10 ; 2 uses
-  %3 = trunc i128 %2 to i64
-  %i.o = add i64 %i.i, %3
+  %2 = load i64, ptr %i.n, align 16, !alias.scope !1882
+  %i.o = add i64 %2, %i.i
   %i.p = mul i64 %i.o, -1065810590584100411
-  %4 = lshr i128 %2, 64
-  %5 = trunc nuw i128 %4 to i64
-  %i.q = add i64 %i.p, %5
+  %3 = getelementptr inbounds nuw i8, ptr %.tr, i64 40
+  %4 = load i64, ptr %3, align 8, !alias.scope !1882
+  %i.q = add i64 %i.p, %4
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d
@@ -270,13 +269,12 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.f
   %i.z = getelementptr inbounds nuw i8, ptr %.tr, i64 64
-  %6 = load i128, ptr %i.z, align 16, !alias.scope !1882, !noundef !10 ; 2 uses
-  %7 = trunc i128 %6 to i64
-  %i.aa = add i64 %i.u, %7
+  %5 = load i64, ptr %i.z, align 16, !alias.scope !1882
+  %i.aa = add i64 %5, %i.u
   %i.ab = mul i64 %i.aa, -1065810590584100411
-  %8 = lshr i128 %6, 64
-  %9 = trunc nuw i128 %8 to i64
-  %i.ac = add i64 %i.ab, %9
+  %6 = getelementptr inbounds nuw i8, ptr %.tr, i64 72
+  %7 = load i64, ptr %6, align 8, !alias.scope !1882
+  %i.ac = add i64 %i.ab, %7
   br label %_RINvXs9v_NtCskLngH8kgpZI_15ruff_python_ast10comparableNtB7_14HashableNumberNtNtCs4NRVxsYgnAr_4core4hash4Hash4hashNtCsjp5HOZs6k8V_10rustc_hash8FxHasherECs2O29vuvTAEJ_14ty_python_core.exit
 
 _RINvXs9v_NtCskLngH8kgpZI_15ruff_python_ast10comparableNtB7_14HashableNumberNtNtCs4NRVxsYgnAr_4core4hash4Hash4hashNtCsjp5HOZs6k8V_10rustc_hash8FxHasherECs2O29vuvTAEJ_14ty_python_core.exit: ; preds = %bb.g, %bb.h

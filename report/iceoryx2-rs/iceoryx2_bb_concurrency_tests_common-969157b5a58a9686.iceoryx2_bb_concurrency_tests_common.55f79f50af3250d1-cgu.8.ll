@@ -195,14 +195,16 @@ define hidden noundef i128 @_RINvMs1_NtCsdPvzwAcGc8J_29iceoryx2_pal_concurrency_
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.b = tail call noundef zeroext i1 @_RINvMs1_NtNtCsdPvzwAcGc8J_29iceoryx2_pal_concurrency_sync8strategy6rwlockNtB6_22RwLockWriterPreference10write_lockNCNvMs1_NtBa_6atomicINtB1W_6AtomicnE10write_lock0NCB1Q_s_0NCB1Q_s0_0ECs7nBjgsJFv3h_36iceoryx2_bb_concurrency_tests_common(ptr noundef nonnull align 8 %i.a) #14 ; 0 uses
-  %.val = load i128, ptr %2, align 16, !noundef !4
-  %4 = load i128, ptr %1, align 16, !noundef !4   ; 2 uses
-  %5 = and i128 %4, %.val
-  %i.c = xor i128 %5, -1
+  %.val1 = load <2 x i64>, ptr %2, align 16, !noundef !4
+  %4 = load <2 x i64>, ptr %1, align 16, !noundef !4 ; 2 uses
+  %5 = and <2 x i64> %4, %.val1
+  %6 = bitcast <2 x i64> %5 to i128
+  %i.c = xor i128 %6, -1
   store i128 %i.c, ptr %1, align 16
+  %7 = bitcast <2 x i64> %4 to i128
   fence seq_cst
   tail call void @_RINvMs1_NtNtCsdPvzwAcGc8J_29iceoryx2_pal_concurrency_sync8strategy6rwlockNtB6_22RwLockWriterPreference6unlockNCNvMs1_NtBa_6atomicINtB1R_6AtomicnE6unlock0NCB1L_s_0ECs7nBjgsJFv3h_36iceoryx2_bb_concurrency_tests_common(ptr noundef nonnull align 8 %i.a) #14
-  ret i128 %4
+  ret i128 %7
 }
 
 ; Function Attrs: nounwind nonlazybind uwtable
@@ -352,14 +354,16 @@ define hidden noundef i128 @_RINvMs1_NtCsdPvzwAcGc8J_29iceoryx2_pal_concurrency_
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.b = tail call noundef zeroext i1 @_RINvMs1_NtNtCsdPvzwAcGc8J_29iceoryx2_pal_concurrency_sync8strategy6rwlockNtB6_22RwLockWriterPreference10write_lockNCNvMs1_NtBa_6atomicINtB1W_6AtomicoE10write_lock0NCB1Q_s_0NCB1Q_s0_0ECs7nBjgsJFv3h_36iceoryx2_bb_concurrency_tests_common(ptr noundef nonnull align 8 %i.a) #14 ; 0 uses
-  %.val = load i128, ptr %2, align 16, !noundef !4
-  %4 = load i128, ptr %1, align 16, !noundef !4   ; 2 uses
-  %5 = and i128 %4, %.val
-  %i.c = xor i128 %5, -1
+  %.val1 = load <2 x i64>, ptr %2, align 16, !noundef !4
+  %4 = load <2 x i64>, ptr %1, align 16, !noundef !4 ; 2 uses
+  %5 = and <2 x i64> %4, %.val1
+  %6 = bitcast <2 x i64> %5 to i128
+  %i.c = xor i128 %6, -1
   store i128 %i.c, ptr %1, align 16
+  %7 = bitcast <2 x i64> %4 to i128
   fence seq_cst
   tail call void @_RINvMs1_NtNtCsdPvzwAcGc8J_29iceoryx2_pal_concurrency_sync8strategy6rwlockNtB6_22RwLockWriterPreference6unlockNCNvMs1_NtBa_6atomicINtB1R_6AtomicoE6unlock0NCB1L_s_0ECs7nBjgsJFv3h_36iceoryx2_bb_concurrency_tests_common(ptr noundef nonnull align 8 %i.a) #14
-  ret i128 %4
+  ret i128 %7
 }
 
 ; Function Attrs: nounwind nonlazybind uwtable

@@ -205,13 +205,13 @@ begin_hunk_0
 @2218 = private unnamed_addr constant <{ ptr, [9 x i8], [7 x i8], ptr, [9 x i8], [7 x i8], ptr, [9 x i8], [7 x i8] }> <{ ptr @2215, [9 x i8] c"\0C\00\00\00\00\00\00\00\01", [7 x i8] undef, ptr @2216, [9 x i8] c"\0D\00\00\00\00\00\00\00\02", [7 x i8] undef, ptr @2217, [9 x i8] c"\0D\00\00\00\00\00\00\00\04", [7 x i8] undef }>, align 8, !guid !2854
 @llvm.used = appending global [122 x ptr] [ptr @_RNvNvNtCseeLknQCOKOd_13polars_python11lazygroupbys0_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python4expr7rolling1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python4expr8datatypes_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python4expr8selectors_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetic1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics0_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics10_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics11_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics12_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics13_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics14_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics15_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics16_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics17_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics18_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics19_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1A_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1B_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1C_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1D_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1E_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1F_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1G_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1H_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1I_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1J_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1K_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1L_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1M_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1N_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1O_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1a_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1b_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1c_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1d_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1e_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1f_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1g_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1h_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1i_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1j_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1k_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1l_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1m_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1n_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1o_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1p_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1q_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1r_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1s_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1t_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1u_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1v_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1w_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1x_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1y_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1z_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics2_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics3_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics4_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics5_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics6_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics7_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics8_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics9_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsA_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsB_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsC_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsD_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsE_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsF_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsG_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsH_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsI_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsJ_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsK_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsL_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsM_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsN_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsO_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsP_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsQ_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsR_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsS_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsT_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsU_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsV_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsW_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsX_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsY_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsZ_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsa_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsb_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsc_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsd_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticse_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsf_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsg_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsh_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsi_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsj_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsk_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsl_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsm_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsn_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticso_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsp_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsq_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsr_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticss_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticst_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsu_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsv_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsw_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsx_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsy_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsz_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python9lazyframe5serde1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python9lazyframe5visits1_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python9lazyframe5visits2_1__6___CTOR], section "llvm.metadata"
 @switch.table._RNvMs1_NtNtCseeLknQCOKOd_13polars_python9lazyframe7generalNtB7_11PyLazyFrame23___pymethod__node_name__ = private unnamed_addr constant [24 x i8] c"\0A\06\05\04\0D\06\07\04\06\06\0D\0E\05\08\04\05\0B\05\07\0A\04\0C\0B\02", align 8
-@switch.table._RNvMs1_NtNtCseeLknQCOKOd_13polars_python9lazyframe7generalNtB7_11PyLazyFrame23___pymethod__node_name__.781 = private unnamed_addr constant [24 x ptr] [ptr @250, ptr @182, ptr @251, ptr @253, ptr @257, ptr @260, ptr @261, ptr @266, ptr @167, ptr @272, ptr @274, ptr @278, ptr @280, ptr @288, ptr @166, ptr @192, ptr @292, ptr @293, ptr @295, ptr @296, ptr @298, ptr @300, ptr @301, ptr @303], align 8
+@switch.table._RNvMs1_NtNtCseeLknQCOKOd_13polars_python9lazyframe7generalNtB7_11PyLazyFrame23___pymethod__node_name__.787 = private unnamed_addr constant [24 x ptr] [ptr @250, ptr @182, ptr @251, ptr @253, ptr @257, ptr @260, ptr @261, ptr @266, ptr @167, ptr @272, ptr @274, ptr @278, ptr @280, ptr @288, ptr @166, ptr @192, ptr @292, ptr @293, ptr @295, ptr @296, ptr @298, ptr @300, ptr @301, ptr @303], align 8
 @switch.table._RNvXs1g_NtCscgRAwXFJnXP_4core3fmtRNtNtNtNtCsePnBjWcsLF5_10polars_ops6series3ops12linear_space14ClosedIntervalNtB6_5Debug3fmtCseeLknQCOKOd_13polars_python = private unnamed_addr constant [4 x i8] c"\04\04\05\04", align 8
-@switch.table._RNvXs1g_NtCscgRAwXFJnXP_4core3fmtRNtNtNtNtCsePnBjWcsLF5_10polars_ops6series3ops12linear_space14ClosedIntervalNtB6_5Debug3fmtCseeLknQCOKOd_13polars_python.783 = private unnamed_addr constant [4 x ptr] [ptr @336, ptr @337, ptr @338, ptr @339], align 8
+@switch.table._RNvXs1g_NtCscgRAwXFJnXP_4core3fmtRNtNtNtNtCsePnBjWcsLF5_10polars_ops6series3ops12linear_space14ClosedIntervalNtB6_5Debug3fmtCseeLknQCOKOd_13polars_python.789 = private unnamed_addr constant [4 x ptr] [ptr @336, ptr @337, ptr @338, ptr @339], align 8
 @switch.table._RNvXs1g_NtCscgRAwXFJnXP_4core3fmtRNtNtNtNtCsfcROwRM8ZtH_11polars_plan3dsl13function_expr5range13DateRangeArgsNtB6_5Debug3fmtCseeLknQCOKOd_13polars_python = private unnamed_addr constant [4 x i8] c"\10\0F\14\12", align 8
-@switch.table._RNvXs1g_NtCscgRAwXFJnXP_4core3fmtRNtNtNtNtCsfcROwRM8ZtH_11polars_plan3dsl13function_expr5range13DateRangeArgsNtB6_5Debug3fmtCseeLknQCOKOd_13polars_python.784 = private unnamed_addr constant [4 x ptr] [ptr @342, ptr @343, ptr @344, ptr @345], align 8
+@switch.table._RNvXs1g_NtCscgRAwXFJnXP_4core3fmtRNtNtNtNtCsfcROwRM8ZtH_11polars_plan3dsl13function_expr5range13DateRangeArgsNtB6_5Debug3fmtCseeLknQCOKOd_13polars_python.790 = private unnamed_addr constant [4 x ptr] [ptr @342, ptr @343, ptr @344, ptr @345], align 8
 @switch.table._RNvXs2_NtNtNtCsePnBjWcsLF5_10polars_ops5frame4join6iejoinNtB5_18InequalityOperatorNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt = private unnamed_addr constant [4 x i8] c"\02\04\02\04", align 8
-@switch.table._RNvXs2_NtNtNtCsePnBjWcsLF5_10polars_ops5frame4join6iejoinNtB5_18InequalityOperatorNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.785 = private unnamed_addr constant [4 x ptr] [ptr @220, ptr @221, ptr @222, ptr @223], align 8
+@switch.table._RNvXs2_NtNtNtCsePnBjWcsLF5_10polars_ops5frame4join6iejoinNtB5_18InequalityOperatorNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.791 = private unnamed_addr constant [4 x ptr] [ptr @220, ptr @221, ptr @222, ptr @223], align 8
 
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvMNtCsfcROwRM8ZtH_11polars_plan3dslNtNtB3_4expr4Expr10eq_missingBA_ECseeLknQCOKOd_13polars_python(ptr dead_on_unwind noalias noundef writable sret([144 x i8]) align 16 captures(none) dereferenceable(144) %0, ptr noalias noundef readonly align 16 captures(none) dead_on_return dereferenceable(144) %1, ptr noalias nofree noundef readonly align 16 captures(none) dead_on_return dereferenceable(144) %2) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !4485 !guid !4494 {
@@ -614,7 +614,7 @@ bb.p:                                             ; preds = %bb.o
   %.sroa.857.1..sroa.513.0..sroa_idx.i.i.i.i.i.sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 8, !dbg !94453
   %.sroa.857.1.copyload = load ptr, ptr %.sroa.857.1..sroa.513.0..sroa_idx.i.i.i.i.i.sroa_idx, align 8, !dbg !94453, !noalias !94392
   %.sroa.614.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 16, !dbg !94453
-  %.sroa.614.0.copyload.i.i.i.i.i = load i128, ptr %.sroa.614.0..sroa_idx.i.i.i.i.i, align 16, !dbg !94453, !noalias !94391
+  %.sroa.614.0.copyload.i.i.i.i.i201 = load <2 x i64>, ptr %.sroa.614.0..sroa_idx.i.i.i.i.i, align 16, !dbg !94453, !noalias !94391
   br label %bb.au, !dbg !94450
 
 bb.q:                                             ; preds = %bb.c
@@ -759,7 +759,7 @@ bb.at:                                            ; preds = %bb.ak
   br label %bb.ba, !dbg !94516
 
 bb.au:                                            ; preds = %bb.p, %bb.n
-  %.sroa.9.0.ph = phi i128 [ undef, %bb.n ], [ %.sroa.614.0.copyload.i.i.i.i.i, %bb.p ]
+  %.sroa.9.0.ph = phi <2 x i64> [ undef, %bb.n ], [ %.sroa.614.0.copyload.i.i.i.i.i201, %bb.p ]
   %.sroa.857.0.ph = phi ptr [ %i.p, %bb.n ], [ %.sroa.857.1.copyload, %bb.p ]
   %.sroa.055.0.ph = phi i8 [ 0, %bb.n ], [ %i.y, %bb.p ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !dbg !94517, !noalias !94391
@@ -770,7 +770,7 @@ bb.au:                                            ; preds = %bb.p, %bb.n
   %.sroa.577.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16, !dbg !94518
   store ptr %.sroa.857.0.ph, ptr %.sroa.577.0..sroa_idx, align 16, !dbg !94518
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24, !dbg !94518
-  store i128 %.sroa.9.0.ph, ptr %.sroa.6.0..sroa_idx, align 8, !dbg !94518
+  store <2 x i64> %.sroa.9.0.ph, ptr %.sroa.6.0..sroa_idx, align 8, !dbg !94518
   br label %bb.bc, !dbg !94519
 
 bb.av:                                            ; preds = %bb.o
@@ -977,7 +977,7 @@ bb.p:                                             ; preds = %bb.o
   %.sroa.857.1..sroa.513.0..sroa_idx.i.i.i.i.i.sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 8, !dbg !94764
   %.sroa.857.1.copyload = load ptr, ptr %.sroa.857.1..sroa.513.0..sroa_idx.i.i.i.i.i.sroa_idx, align 8, !dbg !94764, !noalias !94703
   %.sroa.614.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 16, !dbg !94764
-  %.sroa.614.0.copyload.i.i.i.i.i = load i128, ptr %.sroa.614.0..sroa_idx.i.i.i.i.i, align 16, !dbg !94764, !noalias !94702
+  %.sroa.614.0.copyload.i.i.i.i.i201 = load <2 x i64>, ptr %.sroa.614.0..sroa_idx.i.i.i.i.i, align 16, !dbg !94764, !noalias !94702
   br label %bb.au, !dbg !94761
 
 bb.q:                                             ; preds = %bb.c
@@ -1122,7 +1122,7 @@ bb.at:                                            ; preds = %bb.ak
   br label %bb.ba, !dbg !94827
 
 bb.au:                                            ; preds = %bb.p, %bb.n
-  %.sroa.9.0.ph = phi i128 [ undef, %bb.n ], [ %.sroa.614.0.copyload.i.i.i.i.i, %bb.p ]
+  %.sroa.9.0.ph = phi <2 x i64> [ undef, %bb.n ], [ %.sroa.614.0.copyload.i.i.i.i.i201, %bb.p ]
   %.sroa.857.0.ph = phi ptr [ %i.p, %bb.n ], [ %.sroa.857.1.copyload, %bb.p ]
   %.sroa.055.0.ph = phi i8 [ 0, %bb.n ], [ %i.y, %bb.p ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !dbg !94828, !noalias !94702
@@ -1133,7 +1133,7 @@ bb.au:                                            ; preds = %bb.p, %bb.n
   %.sroa.577.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16, !dbg !94829
   store ptr %.sroa.857.0.ph, ptr %.sroa.577.0..sroa_idx, align 16, !dbg !94829
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24, !dbg !94829
-  store i128 %.sroa.9.0.ph, ptr %.sroa.6.0..sroa_idx, align 8, !dbg !94829
+  store <2 x i64> %.sroa.9.0.ph, ptr %.sroa.6.0..sroa_idx, align 8, !dbg !94829
   br label %bb.bc, !dbg !94830
 
 bb.av:                                            ; preds = %bb.o
@@ -1536,7 +1536,7 @@ _RNvMs8_NtCs3mtJKb2XD8V_11parking_lot10raw_rwlockNtB5_9RawRwLock20try_lock_share
   %switch.gep = getelementptr inbounds i8, ptr @switch.table._RNvMs1_NtNtCseeLknQCOKOd_13polars_python9lazyframe7generalNtB7_11PyLazyFrame23___pymethod__node_name__, i64 %i.y, !dbg !187055
   %switch.load = load i8, ptr %switch.gep, align 1, !dbg !187055, !range !187022, !noundef !3015
   %switch.ext = zext nneg i8 %switch.load to i64, !dbg !187055
-  %switch.gep29 = getelementptr inbounds [8 x i8], ptr @switch.table._RNvMs1_NtNtCseeLknQCOKOd_13polars_python9lazyframe7generalNtB7_11PyLazyFrame23___pymethod__node_name__.781, i64 %i.y, !dbg !187055
+  %switch.gep29 = getelementptr inbounds [8 x i8], ptr @switch.table._RNvMs1_NtNtCseeLknQCOKOd_13polars_python9lazyframe7generalNtB7_11PyLazyFrame23___pymethod__node_name__.787, i64 %i.y, !dbg !187055
   %switch.load30 = load ptr, ptr %switch.gep29, align 8, !dbg !187055
   %i.z = atomicrmw add ptr %i.l, i64 -16 release, align 8, !dbg !187056
   %i.aa = and i64 %i.z, -14, !dbg !187057
@@ -1939,14 +1939,14 @@ bb.ds:                                            ; preds = %bb.dr
 
 bb.dt:                                            ; preds = %bb.bs
   %i.nx = getelementptr inbounds nuw i8, ptr %0, i64 32, !dbg !203838
-  %2 = load i128, ptr %i.nx, align 16, !dbg !203838, !noundef !3015
+  %2 = load <2 x i64>, ptr %i.nx, align 16, !dbg !203838, !noundef !3015
   %i.ny = getelementptr inbounds nuw i8, ptr %0, i64 16, !dbg !203839
   %i.nz = load i64, ptr %i.ny, align 16, !dbg !203839, !noundef !3015
   %i.oa = getelementptr inbounds nuw i8, ptr %1, i64 32, !dbg !203840
-  %3 = load i128, ptr %i.oa, align 16, !dbg !203840, !noundef !3015
+  %3 = load <2 x i64>, ptr %i.oa, align 16, !dbg !203840, !noundef !3015
   %i.ob = getelementptr inbounds nuw i8, ptr %1, i64 16, !dbg !203841
   %i.oc = load i64, ptr %i.ob, align 16, !dbg !203841, !noundef !3015
-  %i.od = tail call fastcc noundef zeroext i1 @_RNvNtCslFlrwjHoTci_14polars_compute7decimal9dec128_eq(i128 noundef %2, i64 noundef %i.nz, i128 noundef %3, i64 noundef %i.oc) #58, !dbg !203842
+  %i.od = tail call fastcc noundef zeroext i1 @_RNvNtCslFlrwjHoTci_14polars_compute7decimal9dec128_eq(<2 x i64> noundef %2, i64 noundef %i.nz, <2 x i64> noundef %3, i64 noundef %i.oc) #58, !dbg !203842
   br label %_RNvXs7_NtNtCscgRAwXFJnXP_4core3cmp5implsReNtB7_9PartialEq2eqCseeLknQCOKOd_13polars_python.exit, !dbg !203843
 
 bb.du:                                            ; preds = %bb.aq
@@ -2349,22 +2349,24 @@ bb.k:                                             ; preds = %bb.i, %bb.j, %bb.b,
 }
 
 ; Function Attrs: inlinehint nonlazybind uwtable
-define internal fastcc noundef zeroext i1 @_RNvNtCslFlrwjHoTci_14polars_compute7decimal9dec128_eq(i128 noundef %0, i64 noundef %1, i128 noundef %2, i64 noundef %3) unnamed_addr #9 !dbg !214543 !guid !214552 {
+define internal fastcc noundef zeroext i1 @_RNvNtCslFlrwjHoTci_14polars_compute7decimal9dec128_eq(<2 x i64> noundef %.retyped, i64 noundef %0, <2 x i64> noundef %.retyped1, i64 noundef %1) unnamed_addr #9 !dbg !214543 !guid !214552 {
 bb.a:
-  %i.a = icmp ult i64 %1, %3, !dbg !214566
+  %2 = bitcast <2 x i64> %.retyped1 to i128, !dbg !214566 ; 3 uses
+  %3 = bitcast <2 x i64> %.retyped to i128, !dbg !214566 ; 3 uses
+  %i.a = icmp ult i64 %0, %1, !dbg !214566
   br i1 %i.a, label %bb.c, label %bb.b, !dbg !214566
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = icmp ugt i64 %1, %3, !dbg !214567
+  %i.b = icmp ugt i64 %0, %1, !dbg !214567
   br i1 %i.b, label %bb.d, label %bb.h, !dbg !214567
 
 bb.c:                                             ; preds = %bb.a
-  %i.c = sub nuw i64 %3, %1, !dbg !214568         ; 3 uses
+  %i.c = sub nuw i64 %1, %0, !dbg !214568         ; 3 uses
   %i.d = icmp ult i64 %i.c, 39, !dbg !214569
   br i1 %i.d, label %bb.i, label %bb.j, !dbg !214569
 
 bb.d:                                             ; preds = %bb.b
-  %i.e = sub nuw i64 %1, %3, !dbg !214570         ; 3 uses
+  %i.e = sub nuw i64 %0, %1, !dbg !214570         ; 3 uses
   %i.f = icmp ult i64 %i.e, 39, !dbg !214571
   br i1 %i.f, label %bb.e, label %bb.f, !dbg !214571
 
@@ -2385,14 +2387,14 @@ bb.g:                                             ; preds = %bb.e
 
 bb.h:                                             ; preds = %bb.b, %bb.g, %bb.k
   %.sroa.02.0 = phi i128 [ %2, %bb.k ], [ %i.k, %bb.g ], [ %2, %bb.b ]
-  %.sroa.0.0 = phi i128 [ %i.q, %bb.k ], [ %0, %bb.g ], [ %0, %bb.b ]
+  %.sroa.0.0 = phi i128 [ %i.q, %bb.k ], [ %3, %bb.g ], [ %3, %bb.b ]
   %i.l = icmp eq i128 %.sroa.0.0, %.sroa.02.0, !dbg !214575
   br label %bb.l, !dbg !214576
 
 bb.i:                                             ; preds = %bb.c
   %i.m = getelementptr inbounds nuw [16 x i8], ptr @1338, i64 %i.c, !dbg !214569
   %i.n = load i128, ptr %i.m, align 16, !dbg !214569, !noundef !3015
-  %i.o = tail call { i128, i1 } @llvm.smul.with.overflow.i128(i128 %0, i128 %i.n), !dbg !214577 ; 2 uses
+  %i.o = tail call { i128, i1 } @llvm.smul.with.overflow.i128(i128 %3, i128 %i.n), !dbg !214577 ; 2 uses
   %i.p = extractvalue { i128, i1 } %i.o, 1, !dbg !214577
   br i1 %i.p, label %bb.l, label %bb.k, !dbg !214578, !prof !3073
 
@@ -2795,7 +2797,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !dbg !218952, !range !4394, !noundef !3015
   %switch.ext = zext nneg i8 %switch.load to i64, !dbg !218952
   %i.d = zext nneg i8 %i.b to i64, !dbg !218952
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs2_NtNtNtCsePnBjWcsLF5_10polars_ops5frame4join6iejoinNtB5_18InequalityOperatorNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.785, i64 %i.d, !dbg !218952
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs2_NtNtNtCsePnBjWcsLF5_10polars_ops5frame4join6iejoinNtB5_18InequalityOperatorNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.791, i64 %i.d, !dbg !218952
   %switch.load2 = load ptr, ptr %switch.gep1, align 8, !dbg !218952
   %i.e = tail call noundef zeroext i1 @_RNvMsa_NtCscgRAwXFJnXP_4core3fmtNtB5_9Formatter9write_str(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext), !dbg !218952, !noalias !218949
   ret i1 %i.e, !dbg !218953
@@ -2811,7 +2813,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !dbg !218962, !range !218959, !noundef !3015
   %switch.ext = zext nneg i8 %switch.load to i64, !dbg !218962
   %i.c = zext nneg i8 %.val to i64, !dbg !218962
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCscgRAwXFJnXP_4core3fmtRNtNtNtNtCsePnBjWcsLF5_10polars_ops6series3ops12linear_space14ClosedIntervalNtB6_5Debug3fmtCseeLknQCOKOd_13polars_python.783, i64 %i.c, !dbg !218962
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCscgRAwXFJnXP_4core3fmtRNtNtNtNtCsePnBjWcsLF5_10polars_ops6series3ops12linear_space14ClosedIntervalNtB6_5Debug3fmtCseeLknQCOKOd_13polars_python.789, i64 %i.c, !dbg !218962
   %switch.load2 = load ptr, ptr %switch.gep1, align 8, !dbg !218962
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCscgRAwXFJnXP_4core3fmtNtB5_9Formatter9write_str(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext), !dbg !218962
   ret i1 %i.d, !dbg !218963
@@ -2883,7 +2885,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !dbg !219008, !range !219005, !noundef !3015
   %switch.ext = zext nneg i8 %switch.load to i64, !dbg !219008
   %i.c = zext nneg i8 %.val to i64, !dbg !219008
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCscgRAwXFJnXP_4core3fmtRNtNtNtNtCsfcROwRM8ZtH_11polars_plan3dsl13function_expr5range13DateRangeArgsNtB6_5Debug3fmtCseeLknQCOKOd_13polars_python.784, i64 %i.c, !dbg !219008
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCscgRAwXFJnXP_4core3fmtRNtNtNtNtCsfcROwRM8ZtH_11polars_plan3dsl13function_expr5range13DateRangeArgsNtB6_5Debug3fmtCseeLknQCOKOd_13polars_python.790, i64 %i.c, !dbg !219008
   %switch.load2 = load ptr, ptr %switch.gep1, align 8, !dbg !219008
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCscgRAwXFJnXP_4core3fmtNtB5_9Formatter9write_str(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext), !dbg !219008
   ret i1 %i.d, !dbg !219009
@@ -3286,7 +3288,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !dbg !220933, !range !4394, !noundef !3015
   %switch.ext = zext nneg i8 %switch.load to i64, !dbg !220933
   %i.c = zext nneg i8 %i.a to i64, !dbg !220933
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs2_NtNtNtCsePnBjWcsLF5_10polars_ops5frame4join6iejoinNtB5_18InequalityOperatorNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.785, i64 %i.c, !dbg !220933
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs2_NtNtNtCsePnBjWcsLF5_10polars_ops5frame4join6iejoinNtB5_18InequalityOperatorNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.791, i64 %i.c, !dbg !220933
   %switch.load3 = load ptr, ptr %switch.gep2, align 8, !dbg !220933
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCscgRAwXFJnXP_4core3fmtNtB5_9Formatter9write_str(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext), !dbg !220933
   ret i1 %i.d, !dbg !220934
@@ -3689,7 +3691,7 @@ begin_hunk_7_@memcmp
 !214540 = !DILocation(line: 839, column: 5, scope: !214480, inlinedAt: !214502)
 !214541 = !DILocation(line: 0, scope: !214445)
 !214542 = !DILocation(line: 105, column: 64, scope: !214443)
-!214543 = distinct !DISubprogram(name: "dec128_eq", linkageName: "_RNvNtCslFlrwjHoTci_14polars_compute7decimal9dec128_eq", scope: !214551, file: !214550, line: 604, type: !3016, scopeLine: 604, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !3015)
+!214543 = distinct !DISubprogram(name: "dec128_eq", linkageName: "_RNvNtCslFlrwjHoTci_14polars_compute7decimal9dec128_eq", scope: !214551, file: !214550, line: 604, type: !3022, scopeLine: 604, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !3015)
 !214544 = distinct !DISubprogram(name: "mul_128_pow10", linkageName: "_RNvNtCslFlrwjHoTci_14polars_compute7decimal13mul_128_pow10", scope: !214551, file: !214550, line: 245, type: !3016, scopeLine: 245, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !3015)
 !214545 = distinct !DISubprogram(name: "overflowing_mul", linkageName: "_RNvMs2_NtCscgRAwXFJnXP_4core3numn15overflowing_mul", scope: !214556, file: !214555, line: 2710, type: !3016, scopeLine: 2710, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !3015)
 !214546 = distinct !DISubprogram(name: "checked_mul", linkageName: "_RNvMs2_NtCscgRAwXFJnXP_4core3numn11checked_mul", scope: !214556, file: !214555, line: 803, type: !3016, scopeLine: 803, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !3015)

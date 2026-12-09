@@ -204,20 +204,20 @@ bb.h:                                             ; preds = %bb.g, %_ZN5folly8ex
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define noundef i128 @_ZN5folly8external8farmhash10farmhashcc19CityHash128WithSeedEPKcmo(ptr nofree noundef readonly captures(none) %0, i64 noundef %1, i128 noundef %2) local_unnamed_addr #0 !guid !51 {
+define noundef i128 @_ZN5folly8external8farmhash10farmhashcc19CityHash128WithSeedEPKcmo(ptr nofree noundef readonly captures(none) %0, i64 noundef %1, i128 noundef %2) local_unnamed_addr #6 !guid !51 {
 bb.a:
   %i.a = icmp ult i64 %1, 128
-  %3 = trunc i128 %2 to i64                       ; 7 uses
-  %4 = lshr i128 %2, 64
-  %5 = trunc nuw i128 %4 to i64                   ; 7 uses
   br i1 %i.a, label %bb.b, label %bb.l
 
 bb.b:                                             ; preds = %bb.a
+  %3 = bitcast i128 %2 to <2 x i64>               ; 2 uses
+  %4 = extractelement <2 x i64> %3, i64 0         ; 4 uses
+  %5 = extractelement <2 x i64> %3, i64 1         ; 4 uses
   %i.b = icmp samesign ult i64 %1, 17
   br i1 %i.b, label %bb.c, label %bb.j
 
 bb.c:                                             ; preds = %bb.b
-  %i.c = mul i64 %3, -5435081209227447693         ; 2 uses
+  %i.c = mul i64 %4, -5435081209227447693         ; 2 uses
   %i.d = lshr i64 %i.c, 47
   %i.e = xor i64 %i.d, %i.c
   %i.f = mul i64 %i.e, -5435081209227447693       ; 2 uses
@@ -322,16 +322,16 @@ bb.j:                                             ; preds = %bb.b
   %i.bw = getelementptr inbounds i8, ptr %i.bv, i64 -8
   %.val52.i = load i64, ptr %i.bw, align 1
   %i.bx = add i64 %.val52.i, -5435081209227447693
-  %i.by = xor i64 %i.bx, %3
+  %i.by = xor i64 %i.bx, %4
   %i.bz = mul i64 %i.by, -7070675565921424023     ; 2 uses
   %i.ca = lshr i64 %i.bz, 47
-  %i.cb = xor i64 %i.ca, %3
+  %i.cb = xor i64 %4, %i.ca
   %i.cc = xor i64 %i.cb, %i.bz
   %i.cd = mul i64 %i.cc, -7070675565921424023     ; 2 uses
   %i.ce = lshr i64 %i.cd, 47
   %i.cf = xor i64 %i.ce, %i.cd
   %i.cg = mul i64 %i.cf, -7070675565921424023     ; 2 uses
-  %i.ch = add i64 %1, %5
+  %i.ch = add i64 %5, %1
   %i.ci = getelementptr inbounds i8, ptr %i.bv, i64 -16
   %.val51.i = load i64, ptr %i.ci, align 1
   %i.cj = add i64 %i.cg, %.val51.i                ; 2 uses
@@ -344,7 +344,7 @@ bb.j:                                             ; preds = %bb.b
   %i.cq = lshr i64 %i.cp, 47
   %i.cr = xor i64 %i.cq, %i.cp
   %i.cs = mul i64 %i.cr, -7070675565921424023     ; 2 uses
-  %i.ct = add i64 %i.cs, %3
+  %i.ct = add i64 %i.cs, %4
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.k, %bb.j
@@ -388,23 +388,37 @@ _ZN5folly8external8farmhash10farmhashccL10CityMurmurEPKcmo.exit: ; preds = %bb.k
   %i.dp = xor i64 %i.do, %i.dm
   %i.dq = mul i64 %i.dp, -7070675565921424023     ; 2 uses
   %i.dr = lshr i64 %i.dq, 47
-  %i.ds = xor i64 %i.dr, %i.dq
+  %6 = xor i64 %i.dr, %i.dq
+  %7 = mul i64 %6, -7070675565921424023           ; 2 uses
+  %i.ds = xor i64 %.1.i, %.146.i
   %i.dt = mul i64 %i.ds, -7070675565921424023     ; 2 uses
-  %i.du = xor i64 %.1.i, %.146.i
+  %8 = lshr i64 %i.dt, 47
+  %9 = xor i64 %.146.i, %8
+  %i.du = xor i64 %9, %i.dt
   %i.dv = mul i64 %i.du, -7070675565921424023     ; 2 uses
   %i.dw = lshr i64 %i.dv, 47
-  %i.dx = xor i64 %.146.i, %i.dw
-  %i.dy = xor i64 %i.dx, %i.dv
+  %i.dx = xor i64 %i.dw, %i.dv
+  %10 = mul i64 %i.dx, -7070675565921424023
+  %i.dy = xor i64 %10, %7                         ; 2 uses
   %i.dz = mul i64 %i.dy, -7070675565921424023     ; 2 uses
   %i.ea = lshr i64 %i.dz, 47
-  %i.eb = xor i64 %i.ea, %i.dz
-  %i.ec = mul i64 %i.eb, -7070675565921424023
-  %i.ed = xor i64 %i.ec, %i.dt                    ; 2 uses
+  %11 = xor i64 %7, %i.ea
+  %i.eb = xor i64 %11, %i.dz
+  %i.ec = mul i64 %i.eb, -7070675565921424023     ; 2 uses
+  %12 = lshr i64 %i.ec, 47
+  %i.ed = xor i64 %12, %i.ec
+  %13 = mul i64 %i.ed, -7070675565921424023
+  %14 = insertelement <2 x i64> poison, i64 %i.dy, i64 0
+  %15 = insertelement <2 x i64> %14, i64 %13, i64 1
+  %16 = bitcast <2 x i64> %15 to i128
   br label %bb.p
 
 bb.l:                                             ; preds = %bb.a
+  %17 = trunc i128 %2 to i64                      ; 3 uses
+  %18 = lshr i128 %2, 64
+  %19 = trunc nuw i128 %18 to i64                 ; 3 uses
   %i.ee = mul i64 %1, -5435081209227447693        ; 2 uses
-  %i.ef = xor i64 %5, -5435081209227447693        ; 2 uses
+  %i.ef = xor i64 %19, -5435081209227447693       ; 2 uses
   %i.eg = tail call i64 @llvm.fshl.i64(i64 %i.ef, i64 %i.ef, i64 15)
   %i.eh = mul i64 %i.eg, -5435081209227447693
   %.val71 = load i64, ptr %0, align 1
@@ -414,27 +428,27 @@ bb.l:                                             ; preds = %bb.a
   %i.el = getelementptr inbounds nuw i8, ptr %0, i64 8
   %.val70 = load i64, ptr %i.el, align 1
   %i.em = add i64 %i.ek, %.val70
-  %i.en = add i64 %i.ee, %5                       ; 2 uses
+  %i.en = add i64 %i.ee, %19                      ; 2 uses
   %i.eo = tail call i64 @llvm.fshl.i64(i64 %i.en, i64 %i.en, i64 29)
   %i.ep = mul i64 %i.eo, -5435081209227447693
-  %i.eq = add i64 %i.ep, %3
+  %i.eq = add i64 %i.ep, %17
   %i.er = getelementptr inbounds nuw i8, ptr %0, i64 88
   %.val69 = load i64, ptr %i.er, align 1
-  %i.es = add i64 %.val69, %3                     ; 2 uses
+  %i.es = add i64 %.val69, %17                    ; 2 uses
   %i.et = tail call i64 @llvm.fshl.i64(i64 %i.es, i64 %i.es, i64 11)
   %i.eu = mul i64 %i.et, -5435081209227447693
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.m, %bb.l
   %.0177 = phi i64 [ %i.ee, %bb.l ], [ %i.hb, %bb.m ]
-  %.0175 = phi i64 [ %3, %bb.l ], [ %i.hh, %bb.m ]
+  %.0175 = phi i64 [ %17, %bb.l ], [ %i.hh, %bb.m ]
   %.sroa.16.0 = phi i64 [ %i.eu, %bb.l ], [ %i.ij, %bb.m ] ; 2 uses
   %.sroa.0130.0 = phi i64 [ %i.eq, %bb.l ], [ %i.ih, %bb.m ] ; 2 uses
   %.sroa.16160.0 = phi i64 [ %i.em, %bb.l ], [ %i.hv, %bb.m ] ; 2 uses
   %.sroa.0153.0 = phi i64 [ %i.ei, %bb.l ], [ %i.ht, %bb.m ] ; 2 uses
   %.056 = phi ptr [ %0, %bb.l ], [ %i.ik, %bb.m ] ; 17 uses
   %.055 = phi i64 [ %1, %bb.l ], [ %i.il, %bb.m ] ; 2 uses
-  %.053 = phi i64 [ %5, %bb.l ], [ %i.he, %bb.m ] ; 2 uses
+  %.053 = phi i64 [ %19, %bb.l ], [ %i.he, %bb.m ] ; 2 uses
   %i.ev = getelementptr inbounds nuw i8, ptr %.056, i64 8
   %.val68 = load i64, ptr %i.ev, align 1          ; 2 uses
   %i.ew = add i64 %.sroa.0153.0, %.0175
@@ -612,7 +626,19 @@ bb.n:                                             ; preds = %bb.m
   %i.ke = mul i64 %i.kd, -7070675565921424023
   %i.kf = add i64 %i.jj, %.sroa.16.1.lcssa
   %i.kg = add i64 %i.jt, %.sroa.16160.1.lcssa     ; 2 uses
-  %i.kh = xor i64 %i.kg, %i.kf
+  %20 = xor i64 %i.kg, %i.kf
+  %21 = mul i64 %20, -7070675565921424023         ; 2 uses
+  %22 = lshr i64 %21, 47
+  %23 = xor i64 %i.kg, %22
+  %24 = xor i64 %23, %21
+  %25 = mul i64 %24, -7070675565921424023         ; 2 uses
+  %26 = lshr i64 %25, 47
+  %i.kh = xor i64 %26, %25
+  %27 = mul i64 %i.kh, -7070675565921424023
+  %28 = zext i64 %i.ke to i128
+  %29 = zext i64 %27 to i128
+  %30 = shl nuw i128 %29, 64
+  %31 = or disjoint i128 %30, %28
   br label %bb.p
 
 bb.o:                                             ; preds = %.lr.ph, %bb.o
@@ -660,26 +686,12 @@ bb.o:                                             ; preds = %.lr.ph, %bb.o
   br i1 %i.lj, label %bb.o, label %._crit_edge, !llvm.loop !50
 
 bb.p:                                             ; preds = %._crit_edge, %_ZN5folly8external8farmhash10farmhashccL10CityMurmurEPKcmo.exit
-  %.sink252 = phi i64 [ %i.kh, %._crit_edge ], [ %i.ed, %_ZN5folly8external8farmhash10farmhashccL10CityMurmurEPKcmo.exit ]
-  %.sink = phi i64 [ %i.kg, %._crit_edge ], [ %i.dt, %_ZN5folly8external8farmhash10farmhashccL10CityMurmurEPKcmo.exit ]
-  %.sink244 = phi i64 [ %i.ke, %._crit_edge ], [ %i.ed, %_ZN5folly8external8farmhash10farmhashccL10CityMurmurEPKcmo.exit ]
-  %6 = mul i64 %.sink252, -7070675565921424023    ; 2 uses
-  %7 = lshr i64 %6, 47
-  %8 = xor i64 %.sink, %7
-  %9 = xor i64 %8, %6
-  %10 = mul i64 %9, -7070675565921424023          ; 2 uses
-  %11 = lshr i64 %10, 47
-  %12 = xor i64 %11, %10
-  %13 = mul i64 %12, -7070675565921424023
-  %14 = zext i64 %.sink244 to i128
-  %15 = zext i64 %13 to i128
-  %16 = shl nuw i128 %15, 64
-  %17 = or disjoint i128 %16, %14
-  ret i128 %17
+  %.054 = phi i128 [ %16, %_ZN5folly8external8farmhash10farmhashccL10CityMurmurEPKcmo.exit ], [ %31, %._crit_edge ]
+  ret i128 %.054
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define noundef i128 @_ZN5folly8external8farmhash10farmhashcc14Fingerprint128EPKcm(ptr nofree noundef readonly captures(none) %0, i64 noundef %1) local_unnamed_addr #0 !guid !53 {
+define noundef i128 @_ZN5folly8external8farmhash10farmhashcc14Fingerprint128EPKcm(ptr nofree noundef readonly captures(none) %0, i64 noundef %1) local_unnamed_addr #6 !guid !53 {
 bb.a:
   %i.a = icmp ugt i64 %1, 15
   br i1 %i.a, label %bb.b, label %bb.c
@@ -839,7 +851,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define noundef i128 @_ZN5folly8external8farmhash7Hash128EPKcm(ptr nofree noundef readonly captures(none) %0, i64 noundef %1) local_unnamed_addr #0 !guid !60 {
+define noundef i128 @_ZN5folly8external8farmhash7Hash128EPKcm(ptr nofree noundef readonly captures(none) %0, i64 noundef %1) local_unnamed_addr #6 !guid !60 {
 bb.a:
   %i.a = icmp ugt i64 %1, 15
   br i1 %i.a, label %bb.b, label %bb.c
@@ -868,7 +880,7 @@ _ZN5folly8external8farmhash10farmhashcc14Fingerprint128EPKcm.exit: ; preds = %bb
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define noundef i128 @_ZN5folly8external8farmhash15Hash128WithSeedEPKcmo(ptr nofree noundef readonly captures(none) %0, i64 noundef %1, i128 noundef %2) local_unnamed_addr #0 !guid !61 {
+define noundef i128 @_ZN5folly8external8farmhash15Hash128WithSeedEPKcmo(ptr nofree noundef readonly captures(none) %0, i64 noundef %1, i128 noundef %2) local_unnamed_addr #6 !guid !61 {
 bb.a:
   %i.a = tail call noundef i128 @_ZN5folly8external8farmhash10farmhashcc19CityHash128WithSeedEPKcmo(ptr noundef %0, i64 noundef %1, i128 noundef %2)
   ret i128 %i.a
@@ -889,7 +901,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define noundef i128 @_ZN5folly8external8farmhash14Fingerprint128EPKcm(ptr nofree noundef readonly captures(none) %0, i64 noundef %1) local_unnamed_addr #0 !guid !64 {
+define noundef i128 @_ZN5folly8external8farmhash14Fingerprint128EPKcm(ptr nofree noundef readonly captures(none) %0, i64 noundef %1) local_unnamed_addr #6 !guid !64 {
 bb.a:
   %i.a = icmp ugt i64 %1, 15
   br i1 %i.a, label %bb.b, label %bb.c

@@ -204,7 +204,7 @@ begin_hunk_0_@llvm.umax.i64
 !3161 = !DILocation(line: 227, column: 5, scope: !3124)
 !3162 = !DILocation(line: 227, column: 6, scope: !3124)
 !3163 = distinct !DISubprogram(name: "serialize_integer<u128>", linkageName: "_RINvMs_NtNtCskfQLOxWbF12_10prometools5serde5valueNtB5_15ValueSerializer17serialize_integeroECsbaWXNhtWAp9_11foundations", scope: !800, file: !796, line: 219, type: !632, scopeLine: 219, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !631)
-!3164 = distinct !DISubprogram(name: "write", linkageName: "_RNvXsk_Cs2hX8a5MxWVJ_4itoaoNtNtB5_7private6Sealed5write", scope: !823, file: !801, line: 152, type: !632, scopeLine: 152, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !631)
+!3164 = distinct !DISubprogram(name: "write", linkageName: "_RNvXsk_Cs2hX8a5MxWVJ_4itoaoNtNtB5_7private6Sealed5write", scope: !823, file: !801, line: 152, type: !677, scopeLine: 152, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !631)
 !3165 = distinct !DISubprogram(name: "format<u128>", linkageName: "_RINvMs1_Cs2hX8a5MxWVJ_4itoaNtB6_6Buffer6formatoECsbaWXNhtWAp9_11foundations", scope: !803, file: !801, line: 106, type: !632, scopeLine: 106, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !631)
 !3166 = distinct !DILexicalBlock(scope: !3165, file: !801, line: 107, column: 9)
 !3167 = distinct !DILexicalBlock(scope: !3163, file: !796, line: 223, column: 9)

@@ -204,9 +204,9 @@ begin_hunk_0
 @610 = private unnamed_addr constant <{ ptr, ptr }> <{ ptr inttoptr (i64 3264876230281771869 to ptr), ptr inttoptr (i64 1331140511824731892 to ptr) }>, align 8, !guid !22
 @611 = private unnamed_addr constant <{ ptr, ptr }> <{ ptr inttoptr (i64 -1294208861291987719 to ptr), ptr inttoptr (i64 7526452654611091669 to ptr) }>, align 8, !guid !22
 @switch.table._RNvXs_NtCscEIReFzlGbb_26datafusion_catalog_listing6configNtB4_12SchemaSourceNtNtCsbvkFyIu7lgC_4core3fmt5Debug3fmt = private unnamed_addr constant [3 x i8] c"\05\08\09", align 8
-@switch.table._RNvXs_NtCscEIReFzlGbb_26datafusion_catalog_listing6configNtB4_12SchemaSourceNtNtCsbvkFyIu7lgC_4core3fmt5Debug3fmt.497 = private unnamed_addr constant [3 x ptr] [ptr @416, ptr @417, ptr @418], align 8
+@switch.table._RNvXs_NtCscEIReFzlGbb_26datafusion_catalog_listing6configNtB4_12SchemaSourceNtNtCsbvkFyIu7lgC_4core3fmt5Debug3fmt.499 = private unnamed_addr constant [3 x ptr] [ptr @416, ptr @417, ptr @418], align 8
 @switch.table._RNvXsg_NtCseo6ZV82fEK1_3url6parserNtB5_10ParseErrorNtNtCsbvkFyIu7lgC_4core3fmt5Debug3fmt = private unnamed_addr constant [10 x i8] c"\09\09\0B\12\12\16\16 \19\08", align 8
-@switch.table._RNvXsg_NtCseo6ZV82fEK1_3url6parserNtB5_10ParseErrorNtNtCsbvkFyIu7lgC_4core3fmt5Debug3fmt.498 = private unnamed_addr constant [10 x ptr] [ptr @555, ptr @556, ptr @557, ptr @558, ptr @559, ptr @560, ptr @561, ptr @562, ptr @563, ptr @564], align 8
+@switch.table._RNvXsg_NtCseo6ZV82fEK1_3url6parserNtB5_10ParseErrorNtNtCsbvkFyIu7lgC_4core3fmt5Debug3fmt.500 = private unnamed_addr constant [10 x ptr] [ptr @555, ptr @556, ptr @557, ptr @558, ptr @559, ptr @560, ptr @561, ptr @562, ptr @563, ptr @564], align 8
 
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvMNtNtNtCskQDtHcQtBkN_5tokio7runtime7context6scopedINtB3_6ScopedNtNtB7_9scheduler7ContextE3setNCINvMs7_NtB15_14current_threadNtB1G_9CoreGuard5enterNCINvB1C_8block_onINtNtCsbvkFyIu7lgC_4core3pin3PinQIB2H_INtNtCs6Po7BT7Nknu_5alloc5boxed3BoxNCNvCs2VbMhdeEr66_16delta_benchmarks4main0EEEE0INtNtB2L_6option6OptionINtNtB2L_6result6ResultuNtCsb2ODgYNwnRL_6anyhow5ErrorEEE0TIB3j_NtB1G_4CoreEB4C_EEB3V_(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) %0, ptr nofree noundef nonnull align 8 captures(none) %1, ptr noundef nonnull align 8 %2, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %3) unnamed_addr #0 personality ptr @rust_eh_personality !guid !128 {
@@ -609,9 +609,9 @@ bb.bc:                                            ; preds = %bb.bb, %bb.i
 
 bb.bd:                                            ; preds = %bb.j
   %i.ir = getelementptr inbounds nuw i8, ptr %.tr, i64 32
-  %2 = load i128, ptr %i.ir, align 16, !noundef !23
+  %2 = load <2 x i64>, ptr %i.ir, align 16, !noundef !23
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ap), !noalias !6486
-  store i128 %2, ptr %i.ap, align 16, !noalias !6486
+  store <2 x i64> %2, ptr %i.ap, align 16, !noalias !6486
   call fastcc void @_RNvXs3_NtNtCsbvkFyIu7lgC_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCs2VbMhdeEr66_16delta_benchmarks(ptr noalias noundef nonnull align 8 dereferenceable(72) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.ap, i64 noundef 16) #38
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ap), !noalias !6486
   br label %bb.be
@@ -633,15 +633,15 @@ bb.be:                                            ; preds = %bb.bd, %bb.j
 
 bb.bf:                                            ; preds = %bb.k
   %i.iw = getelementptr inbounds nuw i8, ptr %.tr, i64 16
-  %3 = load i128, ptr %i.iw, align 16, !noundef !23
+  %3 = load <2 x i64>, ptr %i.iw, align 16, !noundef !23
   call void @llvm.lifetime.start.p0(ptr nonnull %i.am), !noalias !6489
-  store i128 %3, ptr %i.am, align 16, !noalias !6489
+  store <2 x i64> %3, ptr %i.am, align 16, !noalias !6489
   call fastcc void @_RNvXs3_NtNtCsbvkFyIu7lgC_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCs2VbMhdeEr66_16delta_benchmarks(ptr noalias noundef nonnull align 8 dereferenceable(72) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.am, i64 noundef 16) #38
   call void @llvm.lifetime.end.p0(ptr nonnull %i.am), !noalias !6489
   %i.ix = getelementptr inbounds nuw i8, ptr %.tr, i64 32
-  %4 = load i128, ptr %i.ix, align 16, !noundef !23
+  %4 = load <2 x i64>, ptr %i.ix, align 16, !noundef !23
   call void @llvm.lifetime.start.p0(ptr nonnull %i.al), !noalias !6490
-  store i128 %4, ptr %i.al, align 16, !noalias !6490
+  store <2 x i64> %4, ptr %i.al, align 16, !noalias !6490
   call fastcc void @_RNvXs3_NtNtCsbvkFyIu7lgC_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCs2VbMhdeEr66_16delta_benchmarks(ptr noalias noundef nonnull align 8 dereferenceable(72) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.al, i64 noundef 16) #38
   call void @llvm.lifetime.end.p0(ptr nonnull %i.al), !noalias !6490
   br label %bb.bg
@@ -1044,7 +1044,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !10267, !noundef !23
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs_NtCscEIReFzlGbb_26datafusion_catalog_listing6configNtB4_12SchemaSourceNtNtCsbvkFyIu7lgC_4core3fmt5Debug3fmt.497, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs_NtCscEIReFzlGbb_26datafusion_catalog_listing6configNtB4_12SchemaSourceNtNtCsbvkFyIu7lgC_4core3fmt5Debug3fmt.499, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsbvkFyIu7lgC_4core3fmtNtB5_9Formatter9write_str(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -1447,7 +1447,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !10509, !noundef !23
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsg_NtCseo6ZV82fEK1_3url6parserNtB5_10ParseErrorNtNtCsbvkFyIu7lgC_4core3fmt5Debug3fmt.498, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsg_NtCseo6ZV82fEK1_3url6parserNtB5_10ParseErrorNtNtCsbvkFyIu7lgC_4core3fmt5Debug3fmt.500, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsbvkFyIu7lgC_4core3fmtNtB5_9Formatter9write_str(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext)
   ret i1 %i.d

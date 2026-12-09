@@ -204,11 +204,11 @@ begin_hunk_0
 @315 = private unnamed_addr constant [6 x i8] c"buffer", align 1
 @316 = private unnamed_addr constant [4 x i8] c"temp", align 1
 @switch.table._RNvMs1_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator17select_copy_ss_op = private unnamed_addr constant [6 x i16] [i16 1025, i16 1012, i16 1026, i16 1027, i16 1028, i16 1029], align 2
-@switch.table._RNvMs1_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator17select_copy_ss_op.828 = private unnamed_addr constant [6 x i16] [i16 1030, i16 1031, i16 1012, i16 1032, i16 1033, i16 1034], align 2
-@switch.table._RNvMs1_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator17select_copy_ss_op.829 = private unnamed_addr constant [6 x i16] [i16 1035, i16 1036, i16 1037, i16 1012, i16 1038, i16 1039], align 2
-@switch.table._RNvMs1_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator17select_copy_ss_op.830 = private unnamed_addr constant [6 x i16] [i16 1040, i16 1041, i16 1042, i16 1043, i16 1012, i16 1044], align 2
+@switch.table._RNvMs1_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator17select_copy_ss_op.830 = private unnamed_addr constant [6 x i16] [i16 1030, i16 1031, i16 1012, i16 1032, i16 1033, i16 1034], align 2
+@switch.table._RNvMs1_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator17select_copy_ss_op.831 = private unnamed_addr constant [6 x i16] [i16 1035, i16 1036, i16 1037, i16 1012, i16 1038, i16 1039], align 2
+@switch.table._RNvMs1_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator17select_copy_ss_op.832 = private unnamed_addr constant [6 x i16] [i16 1040, i16 1041, i16 1042, i16 1043, i16 1012, i16 1044], align 2
 @switch.table._RNvXs7_NtCs5zeGauAcNNa_10wasmi_core5valueNtB5_7ValTypeNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt = private unnamed_addr constant [7 x i8] c"\03\03\03\03\04\07\09", align 8
-@switch.table._RNvXs7_NtCs5zeGauAcNNa_10wasmi_core5valueNtB5_7ValTypeNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.831 = private unnamed_addr constant [7 x ptr] [ptr @103, ptr @104, ptr @105, ptr @106, ptr @107, ptr @108, ptr @109], align 8
+@switch.table._RNvXs7_NtCs5zeGauAcNNa_10wasmi_core5valueNtB5_7ValTypeNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.833 = private unnamed_addr constant [7 x ptr] [ptr @103, ptr @104, ptr @105, ptr @106, ptr @107, ptr @108, ptr @109], align 8
 
 ; Function Attrs: noinline nonlazybind uwtable
 define internal fastcc noundef align 8 ptr @_RINvMNtNtNtNtCsefoF4u9kbII_5wasmi6engine10translator4func4simdNtB5_14FuncTranslator20translate_simd_shiftAhj10_EBb_(ptr noalias nofree noundef nonnull align 8 dereferenceable(496) %0, ptr nofree noundef nonnull readonly captures(none) %1, ptr nofree noundef nonnull readonly captures(none) %2, ptr nofree noundef nonnull readonly captures(none) %3, ptr nofree noundef nonnull readonly captures(none) %4) unnamed_addr #0 personality ptr @rust_eh_personality {
@@ -611,21 +611,21 @@ switch.lookup9:                                   ; preds = %bb.h
 switch.lookup10:                                  ; preds = %bb.i
   %.mask20 = and i32 %i.e, 7
   %i.n = zext nneg i32 %.mask20 to i64
-  %switch.gep11 = getelementptr inbounds nuw [2 x i8], ptr @switch.table._RNvMs1_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator17select_copy_ss_op.828, i64 %i.n
+  %switch.gep11 = getelementptr inbounds nuw [2 x i8], ptr @switch.table._RNvMs1_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator17select_copy_ss_op.830, i64 %i.n
   %switch.load12 = load i16, ptr %switch.gep11, align 2, !range !2103, !noundef !10
   br label %switch.lookup
 
 switch.lookup13:                                  ; preds = %bb.j
   %.mask19 = and i32 %i.e, 7
   %i.o = zext nneg i32 %.mask19 to i64
-  %switch.gep14 = getelementptr inbounds nuw [2 x i8], ptr @switch.table._RNvMs1_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator17select_copy_ss_op.829, i64 %i.o
+  %switch.gep14 = getelementptr inbounds nuw [2 x i8], ptr @switch.table._RNvMs1_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator17select_copy_ss_op.831, i64 %i.o
   %switch.load15 = load i16, ptr %switch.gep14, align 2, !range !2104, !noundef !10
   br label %switch.lookup
 
 switch.lookup16:                                  ; preds = %bb.k
   %.mask = and i32 %i.e, 7
   %i.p = zext nneg i32 %.mask to i64
-  %switch.gep17 = getelementptr inbounds nuw [2 x i8], ptr @switch.table._RNvMs1_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator17select_copy_ss_op.830, i64 %i.p
+  %switch.gep17 = getelementptr inbounds nuw [2 x i8], ptr @switch.table._RNvMs1_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator17select_copy_ss_op.832, i64 %i.p
   %switch.load18 = load i16, ptr %switch.gep17, align 2, !range !2105, !noundef !10
   br label %switch.lookup
 
@@ -1028,7 +1028,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !6131, !noundef !10
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs7_NtCs5zeGauAcNNa_10wasmi_core5valueNtB5_7ValTypeNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.831, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs7_NtCs5zeGauAcNNa_10wasmi_core5valueNtB5_7ValTypeNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.833, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCskKLDkoKarTP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext)
   ret i1 %i.d

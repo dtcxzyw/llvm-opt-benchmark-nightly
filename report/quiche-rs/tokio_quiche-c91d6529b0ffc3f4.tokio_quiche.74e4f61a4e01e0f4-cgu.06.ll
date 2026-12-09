@@ -204,7 +204,7 @@ begin_hunk_0
 @303 = private unnamed_addr constant [154 x i8] c" [`enable_track_unknown_transport_parameters()`]: https://docs.rs/quiche/latest/quiche/struct.Config.html#method.enable_track_unknown_transport_parameters", align 1
 @304 = private unnamed_addr constant <{ ptr, [8 x i8], ptr, [8 x i8], ptr, [8 x i8], ptr, [8 x i8], ptr, [8 x i8], ptr, [8 x i8], ptr, [8 x i8], ptr, [8 x i8] }> <{ ptr @298, [8 x i8] c">\00\00\00\00\00\00\00", ptr @299, [8 x i8] c"\0C\00\00\00\00\00\00\00", ptr inttoptr (i64 1 to ptr), [8 x i8] zeroinitializer, ptr @300, [8 x i8] c"C\00\00\00\00\00\00\00", ptr @301, [8 x i8] c"A\00\00\00\00\00\00\00", ptr @302, [8 x i8] c"\06\00\00\00\00\00\00\00", ptr inttoptr (i64 1 to ptr), [8 x i8] zeroinitializer, ptr @303, [8 x i8] c"\9A\00\00\00\00\00\00\00" }>, align 8
 @switch.table._RINvXs8_NtNtCsa2e0UnRrdBM_12tokio_quiche7metrics6labelsNtB6_9QuicErrorNtNtCs9xKKqPmwf7Y_10serde_core3ser9Serialize9serializeNtNtNtCs168gOGDjq8U_10prometools5serde5value15ValueSerializerEBa_ = private unnamed_addr constant [18 x i8] c"\08\0E\12\12\12\12\10\14\19\19\12\0D\11\16\10\12\0E\19", align 8
-@switch.table._RINvXs8_NtNtCsa2e0UnRrdBM_12tokio_quiche7metrics6labelsNtB6_9QuicErrorNtNtCs9xKKqPmwf7Y_10serde_core3ser9Serialize9serializeNtNtNtCs168gOGDjq8U_10prometools5serde5value15ValueSerializerEBa_.67 = private unnamed_addr constant [18 x ptr] [ptr @39, ptr @40, ptr @41, ptr @42, ptr @43, ptr @44, ptr @45, ptr @46, ptr @47, ptr @48, ptr @49, ptr @50, ptr @51, ptr @52, ptr @53, ptr @54, ptr @55, ptr @56], align 8
+@switch.table._RINvXs8_NtNtCsa2e0UnRrdBM_12tokio_quiche7metrics6labelsNtB6_9QuicErrorNtNtCs9xKKqPmwf7Y_10serde_core3ser9Serialize9serializeNtNtNtCs168gOGDjq8U_10prometools5serde5value15ValueSerializerEBa_.68 = private unnamed_addr constant [18 x ptr] [ptr @39, ptr @40, ptr @41, ptr @42, ptr @43, ptr @44, ptr @45, ptr @46, ptr @47, ptr @48, ptr @49, ptr @50, ptr @51, ptr @52, ptr @53, ptr @54, ptr @55, ptr @56], align 8
 
 ; Function Attrs: nonlazybind uwtable
 define hidden { i64, i64 } @_RINvMs2_NtNtCsG258MDvU3F_3std6thread5localINtB6_8LocalKeyINtNtCskKLDkoKarTP_4core4cell4CellTyyEEE4withNCNvMNtNtBa_4hash6randomNtB1H_11RandomState3new0B20_ECsa2e0UnRrdBM_12tokio_quiche(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(8) %0) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !2015 {
@@ -607,7 +607,7 @@ switch.lookup:                                    ; preds = %bb.a
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RINvXs8_NtNtCsa2e0UnRrdBM_12tokio_quiche7metrics6labelsNtB6_9QuicErrorNtNtCs9xKKqPmwf7Y_10serde_core3ser9Serialize9serializeNtNtNtCs168gOGDjq8U_10prometools5serde5value15ValueSerializerEBa_, i64 %i.a, !dbg !3285
   %switch.load = load i8, ptr %switch.gep, align 1, !dbg !3285, !range !3284, !noundef !560
   %switch.ext = zext nneg i8 %switch.load to i64, !dbg !3285
-  %switch.gep4 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RINvXs8_NtNtCsa2e0UnRrdBM_12tokio_quiche7metrics6labelsNtB6_9QuicErrorNtNtCs9xKKqPmwf7Y_10serde_core3ser9Serialize9serializeNtNtNtCs168gOGDjq8U_10prometools5serde5value15ValueSerializerEBa_.67, i64 %i.a, !dbg !3285
+  %switch.gep4 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RINvXs8_NtNtCsa2e0UnRrdBM_12tokio_quiche7metrics6labelsNtB6_9QuicErrorNtNtCs9xKKqPmwf7Y_10serde_core3ser9Serialize9serializeNtNtNtCs168gOGDjq8U_10prometools5serde5value15ValueSerializerEBa_.68, i64 %i.a, !dbg !3285
   %switch.load5 = load ptr, ptr %switch.gep4, align 8, !dbg !3285
   br label %bb.c, !dbg !3285
 
@@ -1010,13 +1010,13 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
     #dbg_value(ptr %1, !6697, !DIExpression(DW_OP_plus_uconst, 1, DW_OP_stack_value), !6479)
     #dbg_value(ptr %1, !6703, !DIExpression(DW_OP_plus_uconst, 1, DW_OP_stack_value), !6480)
-  %.sroa.0.0.copyload.i.i.i.i = load i128, ptr %i.m, align 1, !dbg !6735, !alias.scope !6714, !noalias !6715
+  %.sroa.0.0.copyload5.i.i.i.i = load <2 x i64>, ptr %i.m, align 1, !dbg !6735, !alias.scope !6714, !noalias !6715
     #dbg_value(ptr poison, !6706, !DIExpression(), !6481)
     #dbg_value(ptr %i.d, !1631, !DIExpression(), !6483)
-    #dbg_value(i128 %.sroa.0.0.copyload.i.i.i.i, !1634, !DIExpression(), !6483)
-    #dbg_value(i128 %.sroa.0.0.copyload.i.i.i.i, !1636, !DIExpression(), !6485)
+    #dbg_value(<2 x i64> %.sroa.0.0.copyload5.i.i.i.i, !1634, !DIExpression(), !6483)
+    #dbg_value(<2 x i64> %.sroa.0.0.copyload5.i.i.i.i, !1636, !DIExpression(), !6485)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !dbg !6736, !noalias !6717
-  store i128 %.sroa.0.0.copyload.i.i.i.i, ptr %i.b, align 16, !dbg !6737, !noalias !6717
+  store <2 x i64> %.sroa.0.0.copyload5.i.i.i.i, ptr %i.b, align 16, !dbg !6737, !noalias !6717
     #dbg_value(ptr %i.d, !1460, !DIExpression(), !6489)
     #dbg_value(ptr %i.b, !1464, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6489)
     #dbg_value(ptr %i.b, !1466, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6491)
@@ -1419,13 +1419,13 @@ _RINvXs3_NtNtCsa2e0UnRrdBM_12tokio_quiche7metrics6labelsNtB6_29QuicInvalidInitia
 bb.c:                                             ; preds = %_RINvXs3_NtNtCsa2e0UnRrdBM_12tokio_quiche7metrics6labelsNtB6_29QuicInvalidInitialPacketErrorNtNtCskKLDkoKarTP_4core4hash4Hash4hashNtNtNtCsG258MDvU3F_3std4hash6random13DefaultHasherEBa_.exit.i.i.i
     #dbg_value(ptr %1, !7138, !DIExpression(DW_OP_plus_uconst, 1, DW_OP_stack_value), !6920)
     #dbg_value(ptr %1, !7144, !DIExpression(DW_OP_plus_uconst, 1, DW_OP_stack_value), !6921)
-  %.sroa.0.0.copyload.i.i.i = load i128, ptr %i.v, align 1, !dbg !7191, !alias.scope !7157, !noalias !7158
+  %.sroa.0.0.copyload5.i.i.i = load <2 x i64>, ptr %i.v, align 1, !dbg !7191, !alias.scope !7157, !noalias !7158
     #dbg_value(ptr poison, !7148, !DIExpression(), !6922)
     #dbg_value(ptr %i.f, !1631, !DIExpression(), !6924)
-    #dbg_value(i128 %.sroa.0.0.copyload.i.i.i, !1634, !DIExpression(), !6924)
-    #dbg_value(i128 %.sroa.0.0.copyload.i.i.i, !1636, !DIExpression(), !6926)
+    #dbg_value(<2 x i64> %.sroa.0.0.copyload5.i.i.i, !1634, !DIExpression(), !6924)
+    #dbg_value(<2 x i64> %.sroa.0.0.copyload5.i.i.i, !1636, !DIExpression(), !6926)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !dbg !7192, !noalias !7162
-  store i128 %.sroa.0.0.copyload.i.i.i, ptr %i.b, align 16, !dbg !7193, !noalias !7162
+  store <2 x i64> %.sroa.0.0.copyload5.i.i.i, ptr %i.b, align 16, !dbg !7193, !noalias !7162
     #dbg_value(ptr %i.f, !1460, !DIExpression(), !6930)
     #dbg_value(ptr %i.b, !1464, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6930)
     #dbg_value(ptr %i.b, !1466, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6932)
@@ -1828,7 +1828,7 @@ begin_hunk_4_@llvm.umin.i64
 !1630 = !DISubroutineType(types: !1629)
 !1631 = !DILocalVariable(name: "self", arg: 1, scope: !254, file: !1360, line: 386, type: !1426)
 !1632 = !{null, !1426, !1620}
-!1633 = !DISubroutineType(types: !1632)
+!1633 = !DISubroutineType(cc: DW_CC_nocall, types: !1632)
 !1634 = !DILocalVariable(name: "i", arg: 2, scope: !254, file: !1360, line: 386, type: !1620)
 !1635 = !{!1631, !1634}
 !1636 = !DILocalVariable(name: "self", arg: 1, scope: !255, file: !638, line: 4085, type: !1620)

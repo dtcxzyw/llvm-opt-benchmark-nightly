@@ -205,8 +205,8 @@ begin_hunk_0
 @368 = private unnamed_addr constant <{ ptr, ptr }> <{ ptr inttoptr (i64 8022765338115755166 to ptr), ptr inttoptr (i64 -4205221647133633730 to ptr) }>, align 8
 @llvm.used = appending global [1 x ptr] [ptr @_RNvCsdit6BuOJVAc_5uu_od21CAPTURE_STARTUP_STATE], section "llvm.metadata"
 @switch.table._RNvMCsdit6BuOJVAc_5uu_odNtB2_9OdOptions3new = private unnamed_addr constant [21 x i8] [i8 0, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 3, i8 2, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 1], align 1
-@switch.table._RNvNtCsdit6BuOJVAc_5uu_od13parse_formats17parse_type_string.279 = private unnamed_addr constant [17 x i8] [i8 1, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 4, i8 poison, i8 poison, i8 8, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 2], align 1
-@switch.table._RNvNtCsdit6BuOJVAc_5uu_od13parse_formats17parse_type_string.280 = private unnamed_addr constant [11 x i8] [i8 2, i8 poison, i8 8, i8 poison, i8 4, i8 poison, i8 2, i8 poison, i8 poison, i8 poison, i8 16], align 1
+@switch.table._RNvNtCsdit6BuOJVAc_5uu_od13parse_formats17parse_type_string.280 = private unnamed_addr constant [17 x i8] [i8 1, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 4, i8 poison, i8 poison, i8 8, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 2], align 1
+@switch.table._RNvNtCsdit6BuOJVAc_5uu_od13parse_formats17parse_type_string.281 = private unnamed_addr constant [11 x i8] [i8 2, i8 poison, i8 8, i8 poison, i8 4, i8 poison, i8 2, i8 poison, i8 poison, i8 poison, i8 16], align 1
 @switch.table._RNvNtNtNtNtCs2vKOLqTMYjT_3std3sys2io5error4unix17decode_error_kind = private unnamed_addr constant [122 x i8] c"\01\00+#)+\22+++\0D&\01++\1C\0C\1F+\0E\0F\14((+\1D\1B\18\19\11 \0B++\1E!+$\10\12++++++++++++++++++++++++++++++++++++++++++++++++++++++$++\08\09\0A\05+\06\03++\07++\16\02+\04+'\13+++++\1A", align 1
 
 ; Function Attrs: nounwind nonlazybind uwtable
@@ -609,7 +609,7 @@ bb.be:                                            ; preds = %bb.az, %bb.ay, %bb.
 
 _RNvNtCsdit6BuOJVAc_5uu_od13parse_formats19is_format_size_char.exit: ; preds = %bb.az, %bb.ay
   %switch.tableidx1308.sink = phi i32 [ %switch.tableidx, %bb.ay ], [ %switch.tableidx1308, %bb.az ]
-  %switch.table._RNvNtCsdit6BuOJVAc_5uu_od13parse_formats17parse_type_string.278.sink = phi ptr [ @switch.table._RNvNtCsdit6BuOJVAc_5uu_od13parse_formats17parse_type_string.279, %bb.ay ], [ @switch.table._RNvNtCsdit6BuOJVAc_5uu_od13parse_formats17parse_type_string.280, %bb.az ]
+  %switch.table._RNvNtCsdit6BuOJVAc_5uu_od13parse_formats17parse_type_string.278.sink = phi ptr [ @switch.table._RNvNtCsdit6BuOJVAc_5uu_od13parse_formats17parse_type_string.280, %bb.ay ], [ @switch.table._RNvNtCsdit6BuOJVAc_5uu_od13parse_formats17parse_type_string.281, %bb.az ]
   %i.ix = zext nneg i32 %switch.tableidx1308.sink to i64
   %switch.gep1314 = getelementptr inbounds nuw i8, ptr %switch.table._RNvNtCsdit6BuOJVAc_5uu_od13parse_formats17parse_type_string.278.sink, i64 %i.ix
   %switch.load1315 = load i8, ptr %switch.gep1314, align 1, !range !2006 ; 5 uses
@@ -1012,7 +1012,7 @@ _RNvNtCsdit6BuOJVAc_5uu_od13parse_formats22is_format_size_decimal.exit288.thread
 
 _RNvNtCsdit6BuOJVAc_5uu_od13parse_formats19is_format_size_char.exit218: ; preds = %bb.bc, %bb.bb
   %switch.tableidx1324.sink = phi i32 [ %switch.tableidx1316, %bb.bb ], [ %switch.tableidx1324, %bb.bc ]
-  %switch.table._RNvNtCsdit6BuOJVAc_5uu_od13parse_formats17parse_type_string.280.sink = phi ptr [ @switch.table._RNvNtCsdit6BuOJVAc_5uu_od13parse_formats17parse_type_string.279, %bb.bb ], [ @switch.table._RNvNtCsdit6BuOJVAc_5uu_od13parse_formats17parse_type_string.280, %bb.bc ]
+  %switch.table._RNvNtCsdit6BuOJVAc_5uu_od13parse_formats17parse_type_string.280.sink = phi ptr [ @switch.table._RNvNtCsdit6BuOJVAc_5uu_od13parse_formats17parse_type_string.280, %bb.bb ], [ @switch.table._RNvNtCsdit6BuOJVAc_5uu_od13parse_formats17parse_type_string.281, %bb.bc ]
   %i.wd = zext nneg i32 %switch.tableidx1324.sink to i64
   %switch.gep1331 = getelementptr inbounds nuw i8, ptr %switch.table._RNvNtCsdit6BuOJVAc_5uu_od13parse_formats17parse_type_string.280.sink, i64 %i.wd
   %switch.load1332 = load i8, ptr %switch.gep1331, align 1, !range !2006 ; 5 uses

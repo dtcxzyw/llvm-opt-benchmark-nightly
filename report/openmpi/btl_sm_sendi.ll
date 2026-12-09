@@ -37,7 +37,7 @@ bb.a:
   %i.b = alloca i64, align 8                      ; 5 uses
   %i.c = alloca i32, align 4                      ; 4 uses
   %10 = alloca %struct.iovec, align 8             ; 5 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #7
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 344
   %i.e = load volatile i64, ptr %i.d, align 8, !tbaa !52
   %.not = icmp eq i64 %i.e, 0
@@ -103,7 +103,7 @@ opal_convertor_need_buffers.exit.thread56:        ; preds = %bb.e, %.split, %bb.
   %i.ab = add i64 %5, %4                          ; 3 uses
   store i64 %i.ab, ptr %i.b, align 8, !tbaa !72
   %i.ac = or i32 %7, 2
-  %i.ad = tail call ptr @mca_btl_sm_alloc(ptr noundef %0, ptr noundef nonnull %1, i8 noundef zeroext %6, i64 noundef %i.ab, i32 noundef %i.ac) #6 ; 5 uses
+  %i.ad = tail call ptr @mca_btl_sm_alloc(ptr noundef %0, ptr noundef nonnull %1, i8 noundef zeroext %6, i64 noundef %i.ab, i32 noundef %i.ac) #7 ; 5 uses
   %i.ae = icmp eq ptr %i.ad, null
   br i1 %i.ae, label %bb.h, label %bb.j, !prof !17
 
@@ -129,9 +129,9 @@ bb.j:                                             ; preds = %opal_convertor_need
   br i1 %.not45, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #7
   store i32 1, ptr %i.c, align 4, !tbaa !20
-  call void @llvm.lifetime.start.p0(ptr nonnull %10) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %10) #7
   %i.am = load ptr, ptr %i.ak, align 8, !tbaa !19
   %i.an = ptrtoint ptr %i.am to i64
   %i.ao = add i64 %4, %i.an
@@ -140,14 +140,14 @@ bb.k:                                             ; preds = %bb.j
   store i64 %5, ptr %i.b, align 8, !tbaa !72
   %i.aq = getelementptr inbounds nuw i8, ptr %10, i64 8
   store i64 %5, ptr %i.aq, align 8, !tbaa !88
-  %i.ar = call i32 @opal_convertor_pack(ptr noundef %2, ptr noundef nonnull %10, ptr noundef nonnull %i.c, ptr noundef nonnull %i.b) #6 ; 0 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %10) #6
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #6
+  %i.ar = call i32 @opal_convertor_pack(ptr noundef %2, ptr noundef nonnull %10, ptr noundef nonnull %i.c, ptr noundef nonnull %i.b) #7 ; 0 uses
+  call void @llvm.lifetime.end.p0(ptr nonnull %10) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #7
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %bb.j
   %i.as = load ptr, ptr %i.ag, align 8, !tbaa !81 ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
   %i.at = load ptr, ptr getelementptr inbounds nuw (i8, ptr @mca_btl_sm_component, i64 4496), align 16, !tbaa !89
   %i.au = ptrtoint ptr %i.as to i64
   %i.av = ptrtoint ptr %i.at to i64
@@ -185,7 +185,7 @@ opal_thread_add_fetch_size_t.exit.thread.i.i:     ; preds = %bb.m
   br i1 %i.bo, label %.thread.i.i, label %mca_btl_sm_try_fbox_setup.exit.i, !prof !17
 
 bb.n:                                             ; preds = %opal_thread_add_fetch_size_t.exit.i.i
-  %i.bp = call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @mca_btl_sm_component, i64 4448)) #6 ; 0 uses
+  %i.bp = call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @mca_btl_sm_component, i64 4448)) #7 ; 0 uses
   br label %.thread.i.i
 
 .thread.i.i:                                      ; preds = %bb.n, %opal_thread_add_fetch_size_t.exit.thread.i.i
@@ -256,7 +256,7 @@ bb.s:                                             ; preds = %bb.r, %.thread.i.i
   br i1 %i.cy, label %bb.t, label %mca_btl_sm_try_fbox_setup.exit.i, !prof !17
 
 bb.t:                                             ; preds = %bb.s
-  %i.cz = call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @mca_btl_sm_component, i64 4448)) #6 ; 0 uses
+  %i.cz = call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @mca_btl_sm_component, i64 4448)) #7 ; 0 uses
   br label %mca_btl_sm_try_fbox_setup.exit.i
 
 mca_btl_sm_try_fbox_setup.exit.i:                 ; preds = %bb.t, %bb.s, %opal_thread_add_fetch_size_t.exit.thread.i.i, %opal_thread_add_fetch_size_t.exit.i.i
@@ -287,13 +287,13 @@ bb.v:                                             ; preds = %mca_btl_sm_try_fbox
 
 sm_fifo_write_ep.exit.thread:                     ; preds = %bb.u, %bb.v
   fence release
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
   br label %bb.z
 
 sm_fifo_write_ep.exit:                            ; preds = %bb.l
   fence release
   %i.dl = call fastcc zeroext i1 @mca_btl_sm_fbox_sendi(ptr noundef nonnull %1, i8 noundef zeroext -2, ptr noundef nonnull %i.a, i64 noundef 8, ptr noundef null, i64 noundef 0)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
   br i1 %i.dl, label %bb.z, label %bb.w
 
 bb.w:                                             ; preds = %sm_fifo_write_ep.exit
@@ -305,12 +305,12 @@ bb.x:                                             ; preds = %bb.w
   br label %bb.z
 
 bb.y:                                             ; preds = %bb.w
-  %i.dm = call i32 @mca_btl_sm_free(ptr noundef %0, ptr noundef nonnull %i.ad) #6 ; 0 uses
+  %i.dm = call i32 @mca_btl_sm_free(ptr noundef %0, ptr noundef nonnull %i.ad) #7 ; 0 uses
   br label %bb.z
 
 bb.z:                                             ; preds = %sm_fifo_write_ep.exit.thread, %.split, %sm_fifo_write_ep.exit, %bb.x, %bb.y, %bb.h, %bb.i, %bb.g, %bb.b, %bb.c
   %.0 = phi i32 [ -2, %bb.b ], [ 0, %bb.g ], [ -2, %bb.x ], [ -2, %bb.h ], [ -2, %bb.c ], [ -2, %bb.i ], [ -2, %bb.y ], [ 0, %sm_fifo_write_ep.exit ], [ 0, %.split ], [ 0, %sm_fifo_write_ep.exit.thread ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #7
   ret i32 %.0
 }
 
@@ -338,7 +338,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 152
-  %i.m = tail call i32 @pthread_mutex_lock(ptr noundef nonnull %i.l) #6 ; 0 uses
+  %i.m = tail call i32 @pthread_mutex_lock(ptr noundef nonnull %i.l) #7 ; 0 uses
   %.pre = load ptr, ptr %i.c, align 8, !tbaa !43
   br label %bb.d
 
@@ -503,7 +503,7 @@ bb.n:                                             ; preds = %bb.l, %bb.m, %bb.k
 .sink.split:                                      ; preds = %bb.n, %bb.g
   %.093.ph = phi i1 [ false, %bb.g ], [ true, %bb.n ]
   %i.ch = getelementptr inbounds nuw i8, ptr %0, i64 152
-  %i.ci = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull %i.ch) #6 ; 0 uses
+  %i.ci = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull %i.ch) #7 ; 0 uses
   br label %bb.o
 
 bb.o:                                             ; preds = %.sink.split, %bb.n, %bb.g, %bb.a
@@ -530,7 +530,7 @@ declare i32 @pthread_mutex_lock(ptr noundef) local_unnamed_addr #4
 declare i32 @pthread_mutex_unlock(ptr noundef) local_unnamed_addr #4
 
 ; Function Attrs: inlinehint nounwind uwtable
-define internal fastcc ptr @opal_free_list_get() unnamed_addr #2 {
+define internal fastcc ptr @opal_free_list_get() unnamed_addr #5 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %i.b = alloca ptr, align 8                      ; 5 uses
@@ -543,7 +543,7 @@ bb.a:
   br i1 %i.f, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #7
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   store volatile ptr getelementptr inbounds nuw (i8, ptr @mca_btl_sm_component, i64 5600), ptr %i.c, align 8, !tbaa !107
@@ -608,20 +608,20 @@ opal_lifo_pop_atomic.exit.i:                      ; preds = %.lr.ph.i.i
 .loopexit.i:                                      ; preds = %opal_update_counted_pointer.exit.i.i, %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.i.i)
   store ptr null, ptr %i.d, align 8, !tbaa !109
-  %i.u = tail call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @mca_btl_sm_component, i64 5768)) #6 ; 0 uses
+  %i.u = tail call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @mca_btl_sm_component, i64 5768)) #7 ; 0 uses
   %i.v = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_btl_sm_component, i64 5680), align 16, !tbaa !110
-  %i.w = call i32 @opal_free_list_grow_st(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @mca_btl_sm_component, i64 5584), i64 noundef %i.v, ptr noundef nonnull %i.d) #6 ; 0 uses
-  %i.x = call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @mca_btl_sm_component, i64 5768)) #6 ; 0 uses
+  %i.w = call i32 @opal_free_list_grow_st(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @mca_btl_sm_component, i64 5584), i64 noundef %i.v, ptr noundef nonnull %i.d) #7 ; 0 uses
+  %i.x = call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @mca_btl_sm_component, i64 5768)) #7 ; 0 uses
   %.pre.i = load ptr, ptr %i.d, align 8, !tbaa !109
   br label %opal_free_list_get_mt.exit
 
 opal_free_list_get_mt.exit:                       ; preds = %opal_lifo_pop_atomic.exit.i, %.loopexit.i
   %i.y = phi ptr [ %i.k, %opal_lifo_pop_atomic.exit.i ], [ %.pre.i, %.loopexit.i ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #7
   br label %bb.e
 
 bb.c:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
   %i.z = load volatile i64, ptr getelementptr inbounds nuw (i8, ptr @mca_btl_sm_component, i64 5608), align 8, !tbaa !19 ; 2 uses
   %i.aa = inttoptr i64 %i.z to ptr                ; 3 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 16 ; 2 uses
@@ -640,13 +640,13 @@ opal_lifo_pop_st.exit.i:                          ; preds = %bb.c
 bb.d:                                             ; preds = %bb.c
   store ptr null, ptr %i.a, align 8, !tbaa !109
   %i.ag = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_btl_sm_component, i64 5680), align 16, !tbaa !110
-  %i.ah = call i32 @opal_free_list_grow_st(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @mca_btl_sm_component, i64 5584), i64 noundef %i.ag, ptr noundef nonnull %i.a) #6 ; 0 uses
+  %i.ah = call i32 @opal_free_list_grow_st(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @mca_btl_sm_component, i64 5584), i64 noundef %i.ag, ptr noundef nonnull %i.a) #7 ; 0 uses
   %.pre.i3 = load ptr, ptr %i.a, align 8, !tbaa !109
   br label %opal_free_list_get_st.exit
 
 opal_free_list_get_st.exit:                       ; preds = %opal_lifo_pop_st.exit.i, %bb.d
   %i.ai = phi ptr [ %i.aa, %opal_lifo_pop_st.exit.i ], [ %.pre.i3, %bb.d ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
   br label %bb.e
 
 bb.e:                                             ; preds = %opal_free_list_get_st.exit, %opal_free_list_get_mt.exit
@@ -655,7 +655,7 @@ bb.e:                                             ; preds = %opal_free_list_get_
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #5
+declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #6
 
 declare i32 @opal_free_list_grow_st(ptr noundef, i64 noundef, ptr noundef) local_unnamed_addr #3
 
@@ -664,8 +664,9 @@ attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: re
 attributes #2 = { inlinehint nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #3 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #4 = { nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #5 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #6 = { nounwind }
+attributes #5 = { inlinehint nounwind uwtable "min-legal-vector-width"="128" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #6 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
+attributes #7 = { nounwind }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}

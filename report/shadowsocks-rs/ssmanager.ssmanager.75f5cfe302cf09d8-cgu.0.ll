@@ -205,46 +205,46 @@ begin_hunk_0
 @2740 = private unnamed_addr constant <{ ptr, [16 x i8], ptr }> <{ ptr @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNCNvYNtNtNtCslxdWNweD0x2_11shadowsocks3net3udp9UdpSocketNtNtCsi1FNhPBS7PW_11hickory_net7runtime12DnsUdpSocket9recv_from0ECsa7TLgTh0CeG_9ssmanager, [16 x i8] c"8\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @_RNCNvYNtNtNtCslxdWNweD0x2_11shadowsocks3net3udp9UdpSocketNtNtCsi1FNhPBS7PW_11hickory_net7runtime12DnsUdpSocket9recv_from0Csa7TLgTh0CeG_9ssmanager }>, align 8
 @2741 = private unnamed_addr constant <{ ptr, ptr }> <{ ptr inttoptr (i64 -3244342004816052451 to ptr), ptr inttoptr (i64 3728005130655627157 to ptr) }>, align 8
 @2742 = private unnamed_addr constant <{ ptr, ptr }> <{ ptr inttoptr (i64 1046614332880250679 to ptr), ptr inttoptr (i64 7204516949289995073 to ptr) }>, align 8
-@switch.table._RNCNvMs3_NtNtCs8UFHSMUhzWe_19shadowsocks_service6server8tcprelayNtB7_15TcpServerClient5serve0Csa7TLgTh0CeG_9ssmanager.3222 = private unnamed_addr constant [6 x i16] [i16 16383, i16 16383, i16 16383, i16 -1, i16 -1, i16 -1], align 8
+@switch.table._RNCNvMs3_NtNtCs8UFHSMUhzWe_19shadowsocks_service6server8tcprelayNtB7_15TcpServerClient5serve0Csa7TLgTh0CeG_9ssmanager.3223 = private unnamed_addr constant [6 x i16] [i16 16383, i16 16383, i16 16383, i16 -1, i16 -1, i16 -1], align 8
 @switch.table._RNvMs8_NtCsb28OZjLZAOu_6rustls4connINtB5_14ConnectionCoreNtNtNtB7_6client11client_conn20ClientConnectionDataE19process_new_packetsCsa7TLgTh0CeG_9ssmanager = private unnamed_addr constant [3 x i32] [i32 851969, i32 851969, i32 1703937], align 4
 @switch.table._RNvNtNtNtNtCs5Xr050g3D4S_3std3sys2io5error4unix17decode_error_kind = private unnamed_addr constant [122 x i8] c"\01\00+#)+\22+++\0D&\01++\1C\0C\1F+\0E\0F\14((+\1D\1B\18\19\11 \0B++\1E!+$\10\12++++++++++++++++++++++++++++++++++++++++++++++++++++++$++\08\09\0A\05+\06\03++\07++\16\02+\04+'\13+++++\1A", align 1
 @switch.table._RNvXs16_NtCs8UFHSMUhzWe_19shadowsocks_service6configNtB6_9RedirTypeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt = private unnamed_addr constant [3 x i8] c"\0C\08\06", align 8
-@switch.table._RNvXs16_NtCs8UFHSMUhzWe_19shadowsocks_service6configNtB6_9RedirTypeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3223 = private unnamed_addr constant [3 x ptr] [ptr @1442, ptr @1443, ptr @1444], align 8
+@switch.table._RNvXs16_NtCs8UFHSMUhzWe_19shadowsocks_service6configNtB6_9RedirTypeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3224 = private unnamed_addr constant [3 x ptr] [ptr @1442, ptr @1443, ptr @1444], align 8
 @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCsaJ4vgaLXWG5_3url6parser10ParseErrorNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager = private unnamed_addr constant [10 x i8] c"\09\09\0B\12\12\16\16 \19\08", align 8
-@switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCsaJ4vgaLXWG5_3url6parser10ParseErrorNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3224 = private unnamed_addr constant [10 x ptr] [ptr @2351, ptr @2352, ptr @2353, ptr @2354, ptr @2355, ptr @2356, ptr @2357, ptr @2358, ptr @2359, ptr @2360], align 8
+@switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCsaJ4vgaLXWG5_3url6parser10ParseErrorNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3225 = private unnamed_addr constant [10 x ptr] [ptr @2351, ptr @2352, ptr @2353, ptr @2354, ptr @2355, ptr @2356, ptr @2357, ptr @2358, ptr @2359, ptr @2360], align 8
 @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCsb28OZjLZAOu_6rustls5error14PeerMisbehavedNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager = private unnamed_addr constant [75 x i8] c"-\16\1C\1E\1C$#\1E\18%#%\1D'%(0/.*& \18\0F\16\17\0F\1B!&\1B\0F\18\1E'\19&\1F\1C\16' 0 &\1E,&\12'$ \1C\1C\18\14%\22(\19 \1A(\15\18\1C\1C\18\1C\18\1D\12\1F\15\17", align 8
-@switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCsb28OZjLZAOu_6rustls5error14PeerMisbehavedNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3225 = private unnamed_addr constant [75 x ptr] [ptr @2632, ptr @2633, ptr @2634, ptr @2635, ptr @2636, ptr @2637, ptr @2638, ptr @2639, ptr @2640, ptr @2641, ptr @2642, ptr @2643, ptr @2644, ptr @2645, ptr @2646, ptr @2647, ptr @2648, ptr @2649, ptr @2650, ptr @2651, ptr @2652, ptr @2653, ptr @2654, ptr @2655, ptr @2656, ptr @2657, ptr @2658, ptr @2659, ptr @2660, ptr @2661, ptr @2662, ptr @2663, ptr @2664, ptr @2665, ptr @2666, ptr @2667, ptr @2668, ptr @2669, ptr @2670, ptr @2671, ptr @2672, ptr @2673, ptr @2674, ptr @2675, ptr @2676, ptr @2677, ptr @2678, ptr @2679, ptr @2680, ptr @2681, ptr @2682, ptr @2683, ptr @2684, ptr @2685, ptr @2686, ptr @2687, ptr @2688, ptr @2689, ptr @2690, ptr @2691, ptr @2692, ptr @2693, ptr @2694, ptr @2695, ptr @2696, ptr @2697, ptr @2698, ptr @2699, ptr @2700, ptr @2701, ptr @2702, ptr @2703, ptr @2704, ptr @2705, ptr @2706], align 8
+@switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCsb28OZjLZAOu_6rustls5error14PeerMisbehavedNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3226 = private unnamed_addr constant [75 x ptr] [ptr @2632, ptr @2633, ptr @2634, ptr @2635, ptr @2636, ptr @2637, ptr @2638, ptr @2639, ptr @2640, ptr @2641, ptr @2642, ptr @2643, ptr @2644, ptr @2645, ptr @2646, ptr @2647, ptr @2648, ptr @2649, ptr @2650, ptr @2651, ptr @2652, ptr @2653, ptr @2654, ptr @2655, ptr @2656, ptr @2657, ptr @2658, ptr @2659, ptr @2660, ptr @2661, ptr @2662, ptr @2663, ptr @2664, ptr @2665, ptr @2666, ptr @2667, ptr @2668, ptr @2669, ptr @2670, ptr @2671, ptr @2672, ptr @2673, ptr @2674, ptr @2675, ptr @2676, ptr @2677, ptr @2678, ptr @2679, ptr @2680, ptr @2681, ptr @2682, ptr @2683, ptr @2684, ptr @2685, ptr @2686, ptr @2687, ptr @2688, ptr @2689, ptr @2690, ptr @2691, ptr @2692, ptr @2693, ptr @2694, ptr @2695, ptr @2696, ptr @2697, ptr @2698, ptr @2699, ptr @2700, ptr @2701, ptr @2702, ptr @2703, ptr @2704, ptr @2705, ptr @2706], align 8
 @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCsb28OZjLZAOu_6rustls5error25EncryptedClientHelloErrorNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager = private unnamed_addr constant [3 x i8] c"\11\12\0B", align 8
-@switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCsb28OZjLZAOu_6rustls5error25EncryptedClientHelloErrorNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3226 = private unnamed_addr constant [3 x ptr] [ptr @2109, ptr @2110, ptr @2111], align 8
+@switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCsb28OZjLZAOu_6rustls5error25EncryptedClientHelloErrorNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3227 = private unnamed_addr constant [3 x ptr] [ptr @2109, ptr @2110, ptr @2111], align 8
 @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCsi1FNhPBS7PW_11hickory_net4xfer8ProtocolNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager = private unnamed_addr constant [4 x i8] c"\03\03\03\05", align 8
-@switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCsi1FNhPBS7PW_11hickory_net4xfer8ProtocolNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3228 = private unnamed_addr constant [4 x ptr] [ptr @2343, ptr @2344, ptr @2346, ptr @2349], align 8
+@switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCsi1FNhPBS7PW_11hickory_net4xfer8ProtocolNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3229 = private unnamed_addr constant [4 x ptr] [ptr @2343, ptr @2344, ptr @2346, ptr @2349], align 8
 @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCslxdWNweD0x2_11shadowsocks6config12ServerSourceNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager = private unnamed_addr constant [4 x i8] c"\07\0D\0B\0C", align 8
-@switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCslxdWNweD0x2_11shadowsocks6config12ServerSourceNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3229 = private unnamed_addr constant [4 x ptr] [ptr @1647, ptr @2154, ptr @2155, ptr @1515], align 8
+@switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCslxdWNweD0x2_11shadowsocks6config12ServerSourceNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3230 = private unnamed_addr constant [4 x ptr] [ptr @1647, ptr @2154, ptr @2155, ptr @1515], align 8
 @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCslxdWNweD0x2_11shadowsocks6config18ReplayAttackPolicyNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager = private unnamed_addr constant [4 x i8] c"\07\06\06\06", align 8
-@switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCslxdWNweD0x2_11shadowsocks6config18ReplayAttackPolicyNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3230 = private unnamed_addr constant [4 x ptr] [ptr @1647, ptr @1648, ptr @1649, ptr @1650], align 8
+@switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCslxdWNweD0x2_11shadowsocks6config18ReplayAttackPolicyNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3231 = private unnamed_addr constant [4 x ptr] [ptr @1647, ptr @1648, ptr @1649, ptr @1650], align 8
 @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager = private unnamed_addr constant [6 x i8] c"\05\0C\0B\0B\04\0E", align 8
-@switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3233 = private unnamed_addr constant [6 x ptr] [ptr @2398, ptr @2399, ptr @2400, ptr @2401, ptr @2402, ptr @2403], align 8
+@switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3234 = private unnamed_addr constant [6 x ptr] [ptr @2398, ptr @2399, ptr @2400, ptr @2401, ptr @2402, ptr @2403], align 8
 @switch.table._RNvXs1r_NtCs8UFHSMUhzWe_19shadowsocks_service6configNtB6_12ProtocolTypeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt = private unnamed_addr constant [6 x i8] c"\05\04\06\05\03\03", align 8
-@switch.table._RNvXs1r_NtCs8UFHSMUhzWe_19shadowsocks_service6configNtB6_12ProtocolTypeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3236 = private unnamed_addr constant [6 x ptr] [ptr @1641, ptr @1642, ptr @1643, ptr @1644, ptr @1645, ptr @1646], align 8
+@switch.table._RNvXs1r_NtCs8UFHSMUhzWe_19shadowsocks_service6configNtB6_12ProtocolTypeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3237 = private unnamed_addr constant [6 x ptr] [ptr @1641, ptr @1642, ptr @1643, ptr @1644, ptr @1645, ptr @1646], align 8
 @switch.table._RNvXs5_NtNtCs2dlyTE5y14r_2h25codec5errorNtB5_9UserErrorNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt = private unnamed_addr constant [13 x i8] c"\10\13\0D\08\15\12\10\1C\1A\14\18\16\1E", align 8
-@switch.table._RNvXs5_NtNtCs2dlyTE5y14r_2h25codec5errorNtB5_9UserErrorNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3237 = private unnamed_addr constant [13 x ptr] [ptr @1834, ptr @1835, ptr @1836, ptr @1837, ptr @1838, ptr @1839, ptr @1840, ptr @1841, ptr @1842, ptr @1843, ptr @1844, ptr @1845, ptr @1846], align 8
+@switch.table._RNvXs5_NtNtCs2dlyTE5y14r_2h25codec5errorNtB5_9UserErrorNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3238 = private unnamed_addr constant [13 x ptr] [ptr @1834, ptr @1835, ptr @1836, ptr @1837, ptr @1838, ptr @1839, ptr @1840, ptr @1841, ptr @1842, ptr @1843, ptr @1844, ptr @1845, ptr @1846], align 8
 @switch.table._RNvXs9_NtNtCs2dlyTE5y14r_2h25proto5errorNtB5_9InitiatorNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt = private unnamed_addr constant [3 x i8] c"\04\07\06", align 8
-@switch.table._RNvXs9_NtNtCs2dlyTE5y14r_2h25proto5errorNtB5_9InitiatorNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3238 = private unnamed_addr constant [3 x ptr] [ptr @1875, ptr @1970, ptr @1971], align 8
+@switch.table._RNvXs9_NtNtCs2dlyTE5y14r_2h25proto5errorNtB5_9InitiatorNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3239 = private unnamed_addr constant [3 x ptr] [ptr @1875, ptr @1970, ptr @1971], align 8
 @switch.table._RNvXsC_NtCs8AjStw0eGtC_16hickory_resolver6configNtB5_12ResolveHostsNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt = private unnamed_addr constant [3 x ptr] [ptr @2022, ptr @2023, ptr @2024], align 8
 @switch.table._RNvXsN_NtCslxdWNweD0x2_11shadowsocks6configNtB5_4ModeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt = private unnamed_addr constant [3 x i8] c"\07\07\09", align 8
-@switch.table._RNvXsN_NtCslxdWNweD0x2_11shadowsocks6configNtB5_4ModeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3239 = private unnamed_addr constant [3 x ptr] [ptr @2106, ptr @2108, ptr @2107], align 8
+@switch.table._RNvXsN_NtCslxdWNweD0x2_11shadowsocks6configNtB5_4ModeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3240 = private unnamed_addr constant [3 x ptr] [ptr @2106, ptr @2108, ptr @2107], align 8
 @switch.table._RNvXsV_NtCs8UFHSMUhzWe_19shadowsocks_service6configNtB5_10ConfigTypeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt = private unnamed_addr constant [4 x i8] c"\05\06\07\0C", align 8
-@switch.table._RNvXsV_NtCs8UFHSMUhzWe_19shadowsocks_service6configNtB5_10ConfigTypeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3240 = private unnamed_addr constant [4 x ptr] [ptr @2143, ptr @2144, ptr @2145, ptr @1515], align 8
+@switch.table._RNvXsV_NtCs8UFHSMUhzWe_19shadowsocks_service6configNtB5_10ConfigTypeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3241 = private unnamed_addr constant [4 x ptr] [ptr @2143, ptr @2144, ptr @2145, ptr @1515], align 8
 @switch.table._RNvXsc_NtCsbYq7bIcWEdL_18shadowsocks_crypto4kindNtB5_10CipherKindNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt = private unnamed_addr constant [41 x i8] c"\04\08\0A\0B\0B\0B\0C\0C\0E\0C\0C\0E\0C\0C\0E\0B\0B\0B\10\10\10\11\11\13\11\11\13\11\11\13\10\10\10\03\08\0B\0B\11\1B\1B!", align 8
-@switch.table._RNvXsc_NtCsbYq7bIcWEdL_18shadowsocks_crypto4kindNtB5_10CipherKindNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3241 = private unnamed_addr constant [41 x ptr] [ptr @1962, ptr @2224, ptr @2225, ptr @2226, ptr @2227, ptr @2228, ptr @2229, ptr @2230, ptr @2231, ptr @2232, ptr @2233, ptr @2234, ptr @2235, ptr @2236, ptr @2237, ptr @2238, ptr @2239, ptr @2240, ptr @2241, ptr @2242, ptr @2243, ptr @2244, ptr @2245, ptr @2246, ptr @2247, ptr @2248, ptr @2249, ptr @2250, ptr @2251, ptr @2252, ptr @2253, ptr @2254, ptr @2255, ptr @2256, ptr @2257, ptr @2258, ptr @2259, ptr @2260, ptr @2261, ptr @2262, ptr @2263], align 8
+@switch.table._RNvXsc_NtCsbYq7bIcWEdL_18shadowsocks_crypto4kindNtB5_10CipherKindNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3242 = private unnamed_addr constant [41 x ptr] [ptr @1962, ptr @2224, ptr @2225, ptr @2226, ptr @2227, ptr @2228, ptr @2229, ptr @2230, ptr @2231, ptr @2232, ptr @2233, ptr @2234, ptr @2235, ptr @2236, ptr @2237, ptr @2238, ptr @2239, ptr @2240, ptr @2241, ptr @2242, ptr @2243, ptr @2244, ptr @2245, ptr @2246, ptr @2247, ptr @2248, ptr @2249, ptr @2250, ptr @2251, ptr @2252, ptr @2253, ptr @2254, ptr @2255, ptr @2256, ptr @2257, ptr @2258, ptr @2259, ptr @2260, ptr @2261, ptr @2262, ptr @2263], align 8
 @switch.table._RNvXsm_NtCs8AjStw0eGtC_16hickory_resolver6configNtB5_16LookupIpStrategyNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt = private unnamed_addr constant [6 x i8] c"\08\08\0B\0B\0C\0C", align 8
-@switch.table._RNvXsm_NtCs8AjStw0eGtC_16hickory_resolver6configNtB5_16LookupIpStrategyNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3242 = private unnamed_addr constant [6 x ptr] [ptr @2486, ptr @2487, ptr @2488, ptr @2489, ptr @2490, ptr @2491], align 8
+@switch.table._RNvXsm_NtCs8AjStw0eGtC_16hickory_resolver6configNtB5_16LookupIpStrategyNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3243 = private unnamed_addr constant [6 x ptr] [ptr @2486, ptr @2487, ptr @2488, ptr @2489, ptr @2490, ptr @2491], align 8
 @switch.table._RNvXsm_NtNtCslxdWNweD0x2_11shadowsocks5relay6socks5NtB5_7CommandNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt = private unnamed_addr constant [3 x i8] c"\0A\07\0C", align 8
-@switch.table._RNvXsm_NtNtCslxdWNweD0x2_11shadowsocks5relay6socks5NtB5_7CommandNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3243 = private unnamed_addr constant [3 x ptr] [ptr @2494, ptr @2495, ptr @2496], align 8
+@switch.table._RNvXsm_NtNtCslxdWNweD0x2_11shadowsocks5relay6socks5NtB5_7CommandNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3244 = private unnamed_addr constant [3 x ptr] [ptr @2494, ptr @2495, ptr @2496], align 8
 @switch.table._RNvXsn_NtNtCsf3Ta7LF998c_4core2io5errorNtB5_9ErrorKindNtNtB9_3fmt5Debug3fmt = private unnamed_addr constant [44 x i8] c"\08\10\11\0F\0F\12\11\0C\09\10\0B\0A\0D\0A\0D\0C\11\12\0E\16\0C\0B\08\09\0B\0B\0D\0C\0C\12\08\0E\0C\0F\13\0B\0B\0D\0B\0A\10\10\05\0D", align 8
-@switch.table._RNvXsn_NtNtCsf3Ta7LF998c_4core2io5errorNtB5_9ErrorKindNtNtB9_3fmt5Debug3fmt.3244 = private unnamed_addr constant [44 x ptr] [ptr @2501, ptr @2502, ptr @2503, ptr @2504, ptr @2505, ptr @2506, ptr @2507, ptr @2508, ptr @2509, ptr @2510, ptr @2511, ptr @2512, ptr @2513, ptr @2514, ptr @2515, ptr @2516, ptr @2517, ptr @2518, ptr @2519, ptr @2520, ptr @2521, ptr @2522, ptr @2523, ptr @2524, ptr @2525, ptr @2526, ptr @2527, ptr @2528, ptr @2529, ptr @2530, ptr @2531, ptr @2532, ptr @2533, ptr @2534, ptr @2535, ptr @2536, ptr @2537, ptr @2538, ptr @2539, ptr @2540, ptr @2541, ptr @2542, ptr @2070, ptr @2543], align 8
+@switch.table._RNvXsn_NtNtCsf3Ta7LF998c_4core2io5errorNtB5_9ErrorKindNtNtB9_3fmt5Debug3fmt.3245 = private unnamed_addr constant [44 x ptr] [ptr @2501, ptr @2502, ptr @2503, ptr @2504, ptr @2505, ptr @2506, ptr @2507, ptr @2508, ptr @2509, ptr @2510, ptr @2511, ptr @2512, ptr @2513, ptr @2514, ptr @2515, ptr @2516, ptr @2517, ptr @2518, ptr @2519, ptr @2520, ptr @2521, ptr @2522, ptr @2523, ptr @2524, ptr @2525, ptr @2526, ptr @2527, ptr @2528, ptr @2529, ptr @2530, ptr @2531, ptr @2532, ptr @2533, ptr @2534, ptr @2535, ptr @2536, ptr @2537, ptr @2538, ptr @2539, ptr @2540, ptr @2541, ptr @2542, ptr @2070, ptr @2543], align 8
 @switch.table._RNvXsu_NtCs8AjStw0eGtC_16hickory_resolver6configNtB5_22ServerOrderingStrategyNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt = private unnamed_addr constant [3 x i8] c"\0F\11\0A", align 8
-@switch.table._RNvXsu_NtCs8AjStw0eGtC_16hickory_resolver6configNtB5_22ServerOrderingStrategyNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3245 = private unnamed_addr constant [3 x ptr] [ptr @2602, ptr @2603, ptr @2604], align 8
+@switch.table._RNvXsu_NtCs8AjStw0eGtC_16hickory_resolver6configNtB5_22ServerOrderingStrategyNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3246 = private unnamed_addr constant [3 x ptr] [ptr @2602, ptr @2603, ptr @2604], align 8
 
 ; Function Attrs: nounwind nonlazybind uwtable
 define internal fastcc void @_RINvMCshXcoQFZsaxY_14lru_time_cacheINtB3_8LruCacheNtNtNtCsf3Ta7LF998c_4core3net11socket_addr10SocketAddrNtNtNtCs8UFHSMUhzWe_19shadowsocks_service6server8udprelay14UdpAssociationE10update_keyBM_ECsa7TLgTh0CeG_9ssmanager(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %0, ptr noalias nofree noundef nonnull readonly align 4 captures(none) dereferenceable(32) %1) unnamed_addr #0 personality ptr @rust_eh_personality {
@@ -647,9 +647,9 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 4
   tail call void @llvm.experimental.noalias.scope.decl(metadata !16842)
-  %.sroa.0.0.copyload.i = load i128, ptr %i.k, align 4, !alias.scope !16842
+  %.sroa.0.0.copyload1.i = load <2 x i64>, ptr %i.k, align 4, !alias.scope !16842
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !16843
-  store i128 %.sroa.0.0.copyload.i, ptr %i.f, align 16, !noalias !16843
+  store <2 x i64> %.sroa.0.0.copyload1.i, ptr %i.f, align 16, !noalias !16843
   call fastcc void @_RNvXs3_NtNtCsf3Ta7LF998c_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCsa7TLgTh0CeG_9ssmanager(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.f, i64 noundef 16) #53, !noalias !16842
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !16843
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 28
@@ -1052,9 +1052,9 @@ bb.n:                                             ; preds = %_RINvYNtNtNtCs2Z77V
   br i1 %i.ec, label %bb.o, label %bb.p
 
 bb.o:                                             ; preds = %bb.n
-  %.sroa.0.0.copyload.i.i.i.i = load i128, ptr %i.ee, align 2, !alias.scope !16964, !noalias !16933
+  %.sroa.0.0.copyload2.i.i.i.i = load <2 x i64>, ptr %i.ee, align 2, !alias.scope !16964, !noalias !16933
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !16965
-  store i128 %.sroa.0.0.copyload.i.i.i.i, ptr %i.d, align 16, !noalias !16965
+  store <2 x i64> %.sroa.0.0.copyload2.i.i.i.i, ptr %i.d, align 16, !noalias !16965
   call fastcc void @_RNvXs3_NtNtCsf3Ta7LF998c_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCsa7TLgTh0CeG_9ssmanager(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %i.t, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.d, i64 noundef 16) #53, !noalias !16964
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !16965
   br label %_RINvXsY_NtNtNtCs2Z77Vc7pSLS_13hickory_proto2rr5rdata3optNtB6_12ClientSubnetNtNtCsf3Ta7LF998c_4core4hash4Hash4hashNtNtNtCs5Xr050g3D4S_3std4hash6random13DefaultHasherECsa7TLgTh0CeG_9ssmanager.exit.i.i.i
@@ -1457,7 +1457,7 @@ bb.gj:                                            ; preds = %.thread1143, %bb.gh
 
 switch.lookup:                                    ; preds = %bb.gj
   %i.xz = zext nneg i8 %switch.tableidx to i64
-  %switch.gep = getelementptr inbounds nuw [2 x i8], ptr @switch.table._RNCNvMs3_NtNtCs8UFHSMUhzWe_19shadowsocks_service6server8tcprelayNtB7_15TcpServerClient5serve0Csa7TLgTh0CeG_9ssmanager.3222, i64 %i.xz
+  %switch.gep = getelementptr inbounds nuw [2 x i8], ptr @switch.table._RNCNvMs3_NtNtCs8UFHSMUhzWe_19shadowsocks_service6server8tcprelayNtB7_15TcpServerClient5serve0Csa7TLgTh0CeG_9ssmanager.3223, i64 %i.xz
   %switch.load = load i16, ptr %switch.gep, align 2, !range !27231, !noundef !80
   %switch.ext = zext i16 %switch.load to i64
   br label %_RNvNtNtNtCslxdWNweD0x2_11shadowsocks5relay8tcprelay5utils22plain_read_buffer_size.exit.i
@@ -1471,7 +1471,7 @@ _RNvNtNtNtCslxdWNweD0x2_11shadowsocks5relay8tcprelay5utils22plain_read_buffer_si
 
 switch.lookup1674:                                ; preds = %_RNvNtNtNtCslxdWNweD0x2_11shadowsocks5relay8tcprelay5utils22plain_read_buffer_size.exit.i
   %i.yb = zext nneg i8 %switch.tableidx1673 to i64
-  %switch.gep1675 = getelementptr inbounds nuw [2 x i8], ptr @switch.table._RNCNvMs3_NtNtCs8UFHSMUhzWe_19shadowsocks_service6server8tcprelayNtB7_15TcpServerClient5serve0Csa7TLgTh0CeG_9ssmanager.3222, i64 %i.yb
+  %switch.gep1675 = getelementptr inbounds nuw [2 x i8], ptr @switch.table._RNCNvMs3_NtNtCs8UFHSMUhzWe_19shadowsocks_service6server8tcprelayNtB7_15TcpServerClient5serve0Csa7TLgTh0CeG_9ssmanager.3223, i64 %i.yb
   %switch.load1676 = load i16, ptr %switch.gep1675, align 2, !range !27231, !noundef !80
   %switch.ext1677 = zext i16 %switch.load1676 to i64
   br label %_RNvNtNtNtCslxdWNweD0x2_11shadowsocks5relay8tcprelay5utils22plain_read_buffer_size.exit2.i
@@ -1874,7 +1874,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !39758, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs16_NtCs8UFHSMUhzWe_19shadowsocks_service6configNtB6_9RedirTypeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3223, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs16_NtCs8UFHSMUhzWe_19shadowsocks_service6configNtB6_9RedirTypeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3224, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #45
   ret i1 %i.d
@@ -2277,7 +2277,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !40495, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCsaJ4vgaLXWG5_3url6parser10ParseErrorNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3224, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCsaJ4vgaLXWG5_3url6parser10ParseErrorNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3225, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext) #45
   ret i1 %i.d
@@ -2504,7 +2504,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !40502, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCsb28OZjLZAOu_6rustls5error14PeerMisbehavedNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3225, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCsb28OZjLZAOu_6rustls5error14PeerMisbehavedNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3226, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext) #45
   ret i1 %i.d
@@ -2907,7 +2907,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !40523, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCsb28OZjLZAOu_6rustls5error25EncryptedClientHelloErrorNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3226, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCsb28OZjLZAOu_6rustls5error25EncryptedClientHelloErrorNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3227, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext) #45
   ret i1 %i.d
@@ -3113,7 +3113,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !212, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.d = zext nneg i8 %i.b to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsc_NtCsbYq7bIcWEdL_18shadowsocks_crypto4kindNtB5_10CipherKindNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3241, i64 %i.d
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsc_NtCsbYq7bIcWEdL_18shadowsocks_crypto4kindNtB5_10CipherKindNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3242, i64 %i.d
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.e = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext) #45, !noalias !40531
   ret i1 %i.e
@@ -3163,7 +3163,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !40539, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCsi1FNhPBS7PW_11hickory_net4xfer8ProtocolNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3228, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCsi1FNhPBS7PW_11hickory_net4xfer8ProtocolNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3229, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext) #45
   ret i1 %i.d
@@ -3458,7 +3458,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !40563, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCslxdWNweD0x2_11shadowsocks6config12ServerSourceNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3229, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCslxdWNweD0x2_11shadowsocks6config12ServerSourceNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3230, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext) #45
   ret i1 %i.d
@@ -3474,7 +3474,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !40564, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCslxdWNweD0x2_11shadowsocks6config18ReplayAttackPolicyNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3230, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtCslxdWNweD0x2_11shadowsocks6config18ReplayAttackPolicyNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3231, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext) #45
   ret i1 %i.d
@@ -3492,7 +3492,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !213, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.d = zext nneg i8 %switch.tableidx to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsN_NtCslxdWNweD0x2_11shadowsocks6configNtB5_4ModeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3239, i64 %i.d
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsN_NtCslxdWNweD0x2_11shadowsocks6configNtB5_4ModeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3240, i64 %i.d
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.e = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext) #45, !noalias !40567
   ret i1 %i.e
@@ -3532,7 +3532,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !214, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.d = zext nneg i8 %i.b to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsn_NtNtCsf3Ta7LF998c_4core2io5errorNtB5_9ErrorKindNtNtB9_3fmt5Debug3fmt.3244, i64 %i.d
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsn_NtNtCsf3Ta7LF998c_4core2io5errorNtB5_9ErrorKindNtNtB9_3fmt5Debug3fmt.3245, i64 %i.d
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.e = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext) #45, !noalias !40574
   ret i1 %i.e
@@ -3588,7 +3588,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !40575, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3233, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsf3Ta7LF998c_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCsa7TLgTh0CeG_9ssmanager.3234, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext) #45
   ret i1 %i.d
@@ -3991,7 +3991,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !215, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.d = zext nneg i8 %i.b to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs5_NtNtCs2dlyTE5y14r_2h25codec5errorNtB5_9UserErrorNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3237, i64 %i.d
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs5_NtNtCs2dlyTE5y14r_2h25codec5errorNtB5_9UserErrorNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3238, i64 %i.d
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.e = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext) #45, !noalias !40607
   ret i1 %i.e
@@ -4256,7 +4256,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !216, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.d = zext nneg i8 %i.b to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs9_NtNtCs2dlyTE5y14r_2h25proto5errorNtB5_9InitiatorNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3238, i64 %i.d
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs9_NtNtCs2dlyTE5y14r_2h25proto5errorNtB5_9InitiatorNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3239, i64 %i.d
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.e = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext) #45, !noalias !40645
   ret i1 %i.e
@@ -4659,7 +4659,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !40931, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1r_NtCs8UFHSMUhzWe_19shadowsocks_service6configNtB6_12ProtocolTypeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3236, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1r_NtCs8UFHSMUhzWe_19shadowsocks_service6configNtB6_12ProtocolTypeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3237, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #45
   ret i1 %i.d
@@ -5062,7 +5062,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !215, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs5_NtNtCs2dlyTE5y14r_2h25codec5errorNtB5_9UserErrorNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3237, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs5_NtNtCs2dlyTE5y14r_2h25codec5errorNtB5_9UserErrorNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3238, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #45
   ret i1 %i.d
@@ -5465,7 +5465,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !216, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs9_NtNtCs2dlyTE5y14r_2h25proto5errorNtB5_9InitiatorNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3238, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs9_NtNtCs2dlyTE5y14r_2h25proto5errorNtB5_9InitiatorNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3239, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #45
   ret i1 %i.d
@@ -5643,7 +5643,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !213, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %switch.tableidx to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsN_NtCslxdWNweD0x2_11shadowsocks6configNtB5_4ModeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3239, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsN_NtCslxdWNweD0x2_11shadowsocks6configNtB5_4ModeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3240, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #45
   ret i1 %i.d
@@ -6046,7 +6046,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !42829, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsV_NtCs8UFHSMUhzWe_19shadowsocks_service6configNtB5_10ConfigTypeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3240, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsV_NtCs8UFHSMUhzWe_19shadowsocks_service6configNtB5_10ConfigTypeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3241, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #45
   ret i1 %i.d
@@ -6449,7 +6449,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !212, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsc_NtCsbYq7bIcWEdL_18shadowsocks_crypto4kindNtB5_10CipherKindNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3241, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsc_NtCsbYq7bIcWEdL_18shadowsocks_crypto4kindNtB5_10CipherKindNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3242, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #45
   ret i1 %i.d
@@ -6852,7 +6852,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !44775, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsm_NtCs8AjStw0eGtC_16hickory_resolver6configNtB5_16LookupIpStrategyNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3242, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsm_NtCs8AjStw0eGtC_16hickory_resolver6configNtB5_16LookupIpStrategyNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3243, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #45
   ret i1 %i.d
@@ -6867,7 +6867,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !44776, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsm_NtNtCslxdWNweD0x2_11shadowsocks5relay6socks5NtB5_7CommandNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3243, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsm_NtNtCslxdWNweD0x2_11shadowsocks5relay6socks5NtB5_7CommandNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3244, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #45
   ret i1 %i.d
@@ -6926,7 +6926,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !214, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsn_NtNtCsf3Ta7LF998c_4core2io5errorNtB5_9ErrorKindNtNtB9_3fmt5Debug3fmt.3244, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsn_NtNtCsf3Ta7LF998c_4core2io5errorNtB5_9ErrorKindNtNtB9_3fmt5Debug3fmt.3245, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #45
   ret i1 %i.d
@@ -7329,7 +7329,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !44909, !noundef !80
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsu_NtCs8AjStw0eGtC_16hickory_resolver6configNtB5_22ServerOrderingStrategyNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3245, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsu_NtCs8AjStw0eGtC_16hickory_resolver6configNtB5_22ServerOrderingStrategyNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt.3246, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsf3Ta7LF998c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #45
   ret i1 %i.d

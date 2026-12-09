@@ -204,7 +204,7 @@ bb.n:                                             ; preds = %bb.m
   %i.di = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.dj = load ptr, ptr %i.di, align 8, !nonnull !7, !noundef !7 ; 2 uses
   %i.dk = getelementptr inbounds nuw [16 x i8], ptr %i.dj, i64 %i.dg
-  %4 = load i128, ptr %i.dk, align 16, !noundef !7
+  %4 = load <2 x i64>, ptr %i.dk, align 16, !noundef !7
   %i.dl = load i64, ptr %1, align 8, !range !11, !alias.scope !160, !noundef !7
   %i.dm = icmp eq i64 %i.dc, %i.dl
   br i1 %i.dm, label %bb.o, label %bb.r
@@ -227,7 +227,7 @@ bb.q:                                             ; preds = %bb.p
 bb.r:                                             ; preds = %._crit_edge, %bb.n
   %i.dn = phi ptr [ %.pre, %._crit_edge ], [ %i.dj, %bb.n ]
   %i.do = getelementptr inbounds nuw [16 x i8], ptr %i.dn, i64 %i.dc
-  store i128 %4, ptr %i.do, align 16
+  store <2 x i64> %4, ptr %i.do, align 16
   %i.dp = add i64 %i.dc, 1
   store i64 %i.dp, ptr %i.db, align 8, !alias.scope !160
   %i.dq = getelementptr inbounds nuw i8, ptr %1, i64 72 ; 2 uses
@@ -583,7 +583,7 @@ bb.ax:                                            ; preds = %bb.g
           to label %bb.ay unwind label %bb.c
 
 bb.ay:                                            ; preds = %bb.ax
-  %.sroa.016.0.copyload = load i128, ptr %i.n, align 16
+  %.sroa.016.0.copyload131 = load <2 x i64>, ptr %i.n, align 16
   %i.is = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.it = load i64, ptr %i.is, align 8, !alias.scope !175, !noundef !7 ; 3 uses
   %i.iu = load i64, ptr %1, align 8, !range !11, !alias.scope !175, !noundef !7
@@ -598,7 +598,7 @@ bb.ba:                                            ; preds = %bb.ay, %bb.az
   %i.iw = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.ix = load ptr, ptr %i.iw, align 8, !alias.scope !175, !nonnull !7, !noundef !7
   %i.iy = getelementptr inbounds nuw [16 x i8], ptr %i.ix, i64 %i.it
-  store i128 %.sroa.016.0.copyload, ptr %i.iy, align 16
+  store <2 x i64> %.sroa.016.0.copyload131, ptr %i.iy, align 16
   %i.iz = add i64 %i.it, 1
   store i64 %i.iz, ptr %i.is, align 8, !alias.scope !175
   %i.ja = getelementptr inbounds nuw i8, ptr %1, i64 72 ; 2 uses
@@ -1001,7 +1001,7 @@ _RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecoE8push_mutCsidB8gjke19X_15influxdb3_
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.ad = load ptr, ptr %i.ac, align 8, !alias.scope !1859, !nonnull !7, !noundef !7
   %i.ae = getelementptr inbounds nuw [16 x i8], ptr %i.ad, i64 %i.z
-  store i128 0, ptr %i.ae, align 16
+  store <2 x i64> zeroinitializer, ptr %i.ae, align 16
   %i.af = add i64 %i.z, 1
   store i64 %i.af, ptr %i.y, align 8, !alias.scope !1859
   ret void

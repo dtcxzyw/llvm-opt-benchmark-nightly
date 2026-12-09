@@ -202,9 +202,9 @@ begin_hunk_0
 @529 = private unnamed_addr constant [77 x i8] c"\16Stripping the prefix \22\C0\16\22 from the file name \22\C0\1B\22 leads to invalid content.\00", align 1
 @530 = private unnamed_addr constant [90 x i8] c"\06From: \C0\1B ::: Stripping the prefix \22\C0\16\22 from the file name \22\C0\1B\22 leads to invalid content.\00", align 1
 @switch.table._RNvXsN_NtCsg6ZEkMtNi4J_8iceoryx24nodeNtB5_18NodeCleanupFailureNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt = private unnamed_addr constant [6 x i8] c"\09\0D\17\0F\19\22", align 8
-@switch.table._RNvXsN_NtCsg6ZEkMtNi4J_8iceoryx24nodeNtB5_18NodeCleanupFailureNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.89 = private unnamed_addr constant [6 x ptr] [ptr @336, ptr @322, ptr @337, ptr @338, ptr @339, ptr @340], align 8
+@switch.table._RNvXsN_NtCsg6ZEkMtNi4J_8iceoryx24nodeNtB5_18NodeCleanupFailureNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.99 = private unnamed_addr constant [6 x ptr] [ptr @336, ptr @322, ptr @337, ptr @338, ptr @339, ptr @340], align 8
 @switch.table._RNvXsa_NtNtCsg6ZEkMtNi4J_8iceoryx24port8notifierNtB5_19NotifierCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt = private unnamed_addr constant [3 x i8] c"\1C \15", align 8
-@switch.table._RNvXsa_NtNtCsg6ZEkMtNi4J_8iceoryx24port8notifierNtB5_19NotifierCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.90 = private unnamed_addr constant [3 x ptr] [ptr @363, ptr @364, ptr @365], align 8
+@switch.table._RNvXsa_NtNtCsg6ZEkMtNi4J_8iceoryx24port8notifierNtB5_19NotifierCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.100 = private unnamed_addr constant [3 x ptr] [ptr @363, ptr @364, ptr @365], align 8
 
 ; Function Attrs: nounwind nonlazybind uwtable
 define hidden void @_RINvMs0_NtNtCsej06kWhEKj7_21iceoryx2_bb_lock_free4mpmc9containerINtB6_14ContainerStateNtNtCsg6ZEkMtNi4J_8iceoryx211identifiers12UniqueNodeIdE8for_eachNCINvMs0_NtNtB1q_7service14dynamic_configNtB2x_13DynamicConfig13list_node_idsNCINvB2z_18___internal_detailsNtNtB2z_14ipc_threadsafe7ServiceE0E0ECsacUAxWRcRNR_9__iceoryx2(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(64) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(32) %1) unnamed_addr #0 personality ptr @rust_eh_personality {
@@ -607,6 +607,7 @@ bb.e:                                             ; preds = %bb.c
   store i8 %.sroa.4.0.i, ptr %i.x, align 1, !noalias !419
   %i.av = getelementptr inbounds nuw i8, ptr %i.al, i64 40
   %i.aw = load i64, ptr %i.av, align 8, !alias.scope !419, !noundef !5 ; 2 uses
+  %3 = bitcast i128 %.sroa.010.0.copyload.i to <2 x i64>
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !419
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !419
   store ptr %1, ptr %i.i, align 8, !noalias !419
@@ -642,7 +643,7 @@ bb.j:                                             ; preds = %bb.h
   br label %_RINvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB6_6SenderNtNtNtBc_7service14ipc_threadsafe7ServiceE17update_connectionNCNCNvMs0_NtBa_6serverINtB2f_17SharedServerStateB16_E24force_update_connections00ECsacUAxWRcRNR_9__iceoryx2.exit.thread.i
 
 bb.k:                                             ; preds = %bb.i, %bb.f
-  %i.bf = call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service14ipc_threadsafe7ServiceE6createCsacUAxWRcRNR_9__iceoryx2(ptr noundef nonnull align 16 %1, i64 noundef range(i64 0, 144115188075855871) %.sroa.01.023, i128 noundef %.sroa.010.0.copyload.i, i64 noundef %i.aw) #18, !noalias !419 ; 2 uses
+  %i.bf = call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service14ipc_threadsafe7ServiceE6createCsacUAxWRcRNR_9__iceoryx2(ptr noundef nonnull align 16 %1, i64 noundef range(i64 0, 144115188075855871) %.sroa.01.023, <2 x i64> noundef %3, i64 noundef %i.aw) #18, !noalias !419 ; 2 uses
   %.not30.i.i = icmp eq i8 %i.bf, -1
   br i1 %.not30.i.i, label %bb.m, label %bb.l
 
@@ -840,6 +841,7 @@ bb.e:                                             ; preds = %bb.c
   store i8 %.sroa.4.0.i, ptr %i.x, align 1, !noalias !422
   %i.av = getelementptr inbounds nuw i8, ptr %i.al, i64 40
   %i.aw = load i64, ptr %i.av, align 8, !alias.scope !422, !noundef !5 ; 2 uses
+  %3 = bitcast i128 %.sroa.010.0.copyload.i to <2 x i64>
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !422
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !422
   store ptr %1, ptr %i.i, align 8, !noalias !422
@@ -875,7 +877,7 @@ bb.j:                                             ; preds = %bb.h
   br label %_RINvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB6_6SenderNtNtNtBc_7service16local_threadsafe7ServiceE17update_connectionNCNCNvMs0_NtBa_6serverINtB2h_17SharedServerStateB16_E24force_update_connections00ECsacUAxWRcRNR_9__iceoryx2.exit.thread.i
 
 bb.k:                                             ; preds = %bb.i, %bb.f
-  %i.bf = call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service16local_threadsafe7ServiceE6createCsacUAxWRcRNR_9__iceoryx2(ptr noundef nonnull align 16 %1, i64 noundef range(i64 0, 144115188075855871) %.sroa.01.023, i128 noundef %.sroa.010.0.copyload.i, i64 noundef %i.aw) #18, !noalias !422 ; 2 uses
+  %i.bf = call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service16local_threadsafe7ServiceE6createCsacUAxWRcRNR_9__iceoryx2(ptr noundef nonnull align 16 %1, i64 noundef range(i64 0, 144115188075855871) %.sroa.01.023, <2 x i64> noundef %3, i64 noundef %i.aw) #18, !noalias !422 ; 2 uses
   %.not30.i.i = icmp eq i8 %i.bf, -1
   br i1 %.not30.i.i, label %bb.m, label %bb.l
 
@@ -1073,6 +1075,7 @@ bb.e:                                             ; preds = %bb.c
   store i8 %.sroa.4.0.i, ptr %i.x, align 1, !noalias !425
   %i.av = getelementptr inbounds nuw i8, ptr %i.al, i64 32
   %i.aw = load i64, ptr %i.av, align 8, !alias.scope !425, !noundef !5 ; 2 uses
+  %3 = bitcast i128 %.sroa.010.0.copyload.i to <2 x i64>
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !425
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !425
   store ptr %1, ptr %i.i, align 8, !noalias !425
@@ -1108,7 +1111,7 @@ bb.j:                                             ; preds = %bb.h
   br label %_RINvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB6_6SenderNtNtNtBc_7service14ipc_threadsafe7ServiceE17update_connectionNCNCNvMs5_NtBa_6clientINtB2f_17ClientSharedStateB16_E24force_update_connections00ECsacUAxWRcRNR_9__iceoryx2.exit.thread.i
 
 bb.k:                                             ; preds = %bb.i, %bb.f
-  %i.bf = call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service14ipc_threadsafe7ServiceE6createCsacUAxWRcRNR_9__iceoryx2(ptr noundef nonnull align 16 %1, i64 noundef range(i64 0, 144115188075855871) %.sroa.01.023, i128 noundef %.sroa.010.0.copyload.i, i64 noundef %i.aw) #18, !noalias !425 ; 2 uses
+  %i.bf = call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service14ipc_threadsafe7ServiceE6createCsacUAxWRcRNR_9__iceoryx2(ptr noundef nonnull align 16 %1, i64 noundef range(i64 0, 144115188075855871) %.sroa.01.023, <2 x i64> noundef %3, i64 noundef %i.aw) #18, !noalias !425 ; 2 uses
   %.not30.i.i = icmp eq i8 %i.bf, -1
   br i1 %.not30.i.i, label %bb.m, label %bb.l
 
@@ -1306,6 +1309,7 @@ bb.e:                                             ; preds = %bb.c
   store i8 %.sroa.4.0.i, ptr %i.x, align 1, !noalias !428
   %i.av = getelementptr inbounds nuw i8, ptr %i.al, i64 32
   %i.aw = load i64, ptr %i.av, align 8, !alias.scope !428, !noundef !5 ; 2 uses
+  %3 = bitcast i128 %.sroa.010.0.copyload.i to <2 x i64>
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !428
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !428
   store ptr %1, ptr %i.i, align 8, !noalias !428
@@ -1341,7 +1345,7 @@ bb.j:                                             ; preds = %bb.h
   br label %_RINvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB6_6SenderNtNtNtBc_7service16local_threadsafe7ServiceE17update_connectionNCNCNvMs5_NtBa_6clientINtB2h_17ClientSharedStateB16_E24force_update_connections00ECsacUAxWRcRNR_9__iceoryx2.exit.thread.i
 
 bb.k:                                             ; preds = %bb.i, %bb.f
-  %i.bf = call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service16local_threadsafe7ServiceE6createCsacUAxWRcRNR_9__iceoryx2(ptr noundef nonnull align 16 %1, i64 noundef range(i64 0, 144115188075855871) %.sroa.01.023, i128 noundef %.sroa.010.0.copyload.i, i64 noundef %i.aw) #18, !noalias !428 ; 2 uses
+  %i.bf = call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service16local_threadsafe7ServiceE6createCsacUAxWRcRNR_9__iceoryx2(ptr noundef nonnull align 16 %1, i64 noundef range(i64 0, 144115188075855871) %.sroa.01.023, <2 x i64> noundef %3, i64 noundef %i.aw) #18, !noalias !428 ; 2 uses
   %.not30.i.i = icmp eq i8 %i.bf, -1
   br i1 %.not30.i.i, label %bb.m, label %bb.l
 
@@ -1669,6 +1673,7 @@ bb.e:                                             ; preds = %bb.c
   %.val5 = load i128, ptr %i.af, align 8          ; 4 uses
   %i.ag = getelementptr i8, ptr %i.af, i64 32
   %.val6 = load i64, ptr %i.ag, align 8, !noundef !5 ; 2 uses
+  %3 = bitcast i128 %.val5 to <2 x i64>
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i)
   store ptr %1, ptr %i.i, align 8
@@ -1704,7 +1709,7 @@ bb.j:                                             ; preds = %bb.h
   br label %_RINvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB6_6SenderNtNtNtBc_7service14ipc_threadsafe7ServiceE17update_connectionNCNCNvMs1_NtBa_9publisherINtB2f_20PublisherSharedStateB16_E24force_update_connections00ECsacUAxWRcRNR_9__iceoryx2.exit.i
 
 bb.k:                                             ; preds = %bb.i, %bb.f
-  %i.ap = call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service14ipc_threadsafe7ServiceE6createCsacUAxWRcRNR_9__iceoryx2(ptr noundef nonnull align 16 %1, i64 noundef range(i64 0, 230584300921369395) %.sroa.01.025, i128 noundef %.val5, i64 noundef %.val6) #18 ; 2 uses
+  %i.ap = call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service14ipc_threadsafe7ServiceE6createCsacUAxWRcRNR_9__iceoryx2(ptr noundef nonnull align 16 %1, i64 noundef range(i64 0, 230584300921369395) %.sroa.01.025, <2 x i64> noundef %3, i64 noundef %.val6) #18 ; 2 uses
   %.not30.i.i = icmp eq i8 %i.ap, -1
   br i1 %.not30.i.i, label %bb.m, label %bb.l
 
@@ -1875,6 +1880,7 @@ bb.e:                                             ; preds = %bb.c
   %.val5 = load i128, ptr %i.af, align 8          ; 4 uses
   %i.ag = getelementptr i8, ptr %i.af, i64 32
   %.val6 = load i64, ptr %i.ag, align 8, !noundef !5 ; 2 uses
+  %3 = bitcast i128 %.val5 to <2 x i64>
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i)
   store ptr %1, ptr %i.i, align 8
@@ -1910,7 +1916,7 @@ bb.j:                                             ; preds = %bb.h
   br label %_RINvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB6_6SenderNtNtNtBc_7service16local_threadsafe7ServiceE17update_connectionNCNCNvMs1_NtBa_9publisherINtB2h_20PublisherSharedStateB16_E24force_update_connections00ECsacUAxWRcRNR_9__iceoryx2.exit.i
 
 bb.k:                                             ; preds = %bb.i, %bb.f
-  %i.ap = call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service16local_threadsafe7ServiceE6createCsacUAxWRcRNR_9__iceoryx2(ptr noundef nonnull align 16 %1, i64 noundef range(i64 0, 230584300921369395) %.sroa.01.025, i128 noundef %.val5, i64 noundef %.val6) #18 ; 2 uses
+  %i.ap = call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service16local_threadsafe7ServiceE6createCsacUAxWRcRNR_9__iceoryx2(ptr noundef nonnull align 16 %1, i64 noundef range(i64 0, 230584300921369395) %.sroa.01.025, <2 x i64> noundef %3, i64 noundef %.val6) #18 ; 2 uses
   %.not30.i.i = icmp eq i8 %i.ap, -1
   br i1 %.not30.i.i, label %bb.m, label %bb.l
 
@@ -2313,7 +2319,7 @@ bb.bd:                                            ; preds = %bb.bc, %bb.e
 }
 
 ; Function Attrs: nounwind nonlazybind uwtable
-define internal fastcc noundef range(i8 -1, 14) i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service14ipc_threadsafe7ServiceE6createCsacUAxWRcRNR_9__iceoryx2(ptr noundef nonnull align 16 %0, i64 noundef range(i64 0, 230584300921369395) %1, i128 noundef %2, i64 noundef %3) unnamed_addr #0 personality ptr @rust_eh_personality {
+define internal fastcc noundef range(i8 -1, 14) i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service14ipc_threadsafe7ServiceE6createCsacUAxWRcRNR_9__iceoryx2(ptr noundef nonnull align 16 %0, i64 noundef range(i64 0, 230584300921369395) %1, <2 x i64> noundef %.retyped, i64 noundef %2) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %.sroa.5119.i = alloca [1127 x i8], align 1     ; 5 uses
   %i.a = alloca [872 x i8], align 8               ; 6 uses
@@ -2350,8 +2356,8 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s)
   store ptr %0, ptr %i.s, align 8, !noalias !702
-  store i128 %2, ptr %i.r, align 16, !noalias !702
-  store i64 %3, ptr %i.q, align 8, !noalias !702
+  store <2 x i64> %.retyped, ptr %i.r, align 16, !noalias !702
+  store i64 %2, ptr %i.q, align 8, !noalias !702
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p), !noalias !702
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o), !noalias !702
@@ -2366,7 +2372,7 @@ bb.a:
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o), !noalias !702
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 3568 ; 2 uses
   %i.ab = load i64, ptr %i.aa, align 16, !noalias !702, !noundef !5
-  %i.ac = icmp ult i64 %i.ab, %3
+  %i.ac = icmp ult i64 %i.ab, %2
   br i1 %i.ac, label %bb.g, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -2425,7 +2431,7 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(268) %.sroa.6.0..sroa_idx65.i, ptr noundef nonnull align 4 dereferenceable(268) %.sroa.6.0..sroa_idx.i, i64 268, i1 false), !noalias !702
   %.sroa.12.0.copyload.i = load i64, ptr %i.ak, align 8, !alias.scope !712, !noalias !702
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !702
-  %.sroa.0.0.i.i.i = call noundef range(i64 1, 0) i64 @llvm.umax.i64(i64 %3, i64 1)
+  %.sroa.0.0.i.i.i = call noundef range(i64 1, 0) i64 @llvm.umax.i64(i64 %2, i64 1)
   %i.aw = load ptr, ptr %i.s, align 8, !noalias !702, !nonnull !5, !align !21, !noundef !5 ; 5 uses
   %i.ax = getelementptr inbounds nuw i8, ptr %i.aw, i64 3576
   %i.ay = load i64, ptr %i.ax, align 8, !noalias !702, !noundef !5
@@ -2828,7 +2834,7 @@ bb.bd:                                            ; preds = %bb.bc, %bb.e
 }
 
 ; Function Attrs: nounwind nonlazybind uwtable
-define internal fastcc noundef range(i8 -1, 14) i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service16local_threadsafe7ServiceE6createCsacUAxWRcRNR_9__iceoryx2(ptr noundef nonnull align 16 %0, i64 noundef range(i64 0, 230584300921369395) %1, i128 noundef %2, i64 noundef %3) unnamed_addr #0 personality ptr @rust_eh_personality {
+define internal fastcc noundef range(i8 -1, 14) i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service16local_threadsafe7ServiceE6createCsacUAxWRcRNR_9__iceoryx2(ptr noundef nonnull align 16 %0, i64 noundef range(i64 0, 230584300921369395) %1, <2 x i64> noundef %.retyped, i64 noundef %2) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %.sroa.5119.i = alloca [1351 x i8], align 1     ; 5 uses
   %i.a = alloca [1096 x i8], align 8              ; 6 uses
@@ -2866,8 +2872,8 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s)
   store ptr %0, ptr %i.s, align 8, !noalias !788
-  store i128 %2, ptr %i.r, align 16, !noalias !788
-  store i64 %3, ptr %i.q, align 8, !noalias !788
+  store <2 x i64> %.retyped, ptr %i.r, align 16, !noalias !788
+  store i64 %2, ptr %i.q, align 8, !noalias !788
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p), !noalias !788
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o), !noalias !788
@@ -2882,7 +2888,7 @@ bb.a:
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o), !noalias !788
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 3792 ; 2 uses
   %i.ab = load i64, ptr %i.aa, align 16, !noalias !788, !noundef !5
-  %i.ac = icmp ult i64 %i.ab, %3
+  %i.ac = icmp ult i64 %i.ab, %2
   br i1 %i.ac, label %bb.g, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -2938,7 +2944,7 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(268) %.sroa.6.0..sroa_idx65.i, ptr noundef nonnull align 4 dereferenceable(268) %.sroa.6.0..sroa_idx.i, i64 268, i1 false), !noalias !788
   %.sroa.12.0.copyload.i = load i64, ptr %i.ah, align 8, !alias.scope !795, !noalias !788
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !788
-  %.sroa.0.0.i.i.i = call noundef range(i64 1, 0) i64 @llvm.umax.i64(i64 %3, i64 1)
+  %.sroa.0.0.i.i.i = call noundef range(i64 1, 0) i64 @llvm.umax.i64(i64 %2, i64 1)
   %i.az = load ptr, ptr %i.s, align 8, !noalias !788, !nonnull !5, !align !21, !noundef !5 ; 5 uses
   %i.ba = getelementptr inbounds nuw i8, ptr %i.az, i64 3800
   %i.bb = load i64, ptr %i.ba, align 8, !noalias !788, !noundef !5
@@ -3341,7 +3347,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !2129, !noundef !5
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsN_NtCsg6ZEkMtNi4J_8iceoryx24nodeNtB5_18NodeCleanupFailureNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.89, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsN_NtCsg6ZEkMtNi4J_8iceoryx24nodeNtB5_18NodeCleanupFailureNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.99, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs8Chj7Szqq0n_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #18
   ret i1 %i.d
@@ -3744,7 +3750,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !2197, !noundef !5
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsa_NtNtCsg6ZEkMtNi4J_8iceoryx24port8notifierNtB5_19NotifierCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.90, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsa_NtNtCsg6ZEkMtNi4J_8iceoryx24port8notifierNtB5_19NotifierCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.100, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs8Chj7Szqq0n_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #18
   ret i1 %i.d

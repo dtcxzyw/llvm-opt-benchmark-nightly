@@ -205,7 +205,7 @@ begin_hunk_0
 @533 = private unnamed_addr constant [40 x i8] c"description() is deprecated; use Display", align 1, !guid !22
 @534 = private unnamed_addr constant <{ ptr, ptr }> <{ ptr inttoptr (i64 4414288146774337550 to ptr), ptr inttoptr (i64 -8558894266253906705 to ptr) }>, align 8, !guid !22
 @switch.table._RNvXsa_NtCsfYVtenZkBsn_12arrow_schema8datatypeNtB5_8TimeUnitNtNtCsbvkFyIu7lgC_4core3fmt5Debug3fmt = private unnamed_addr constant [4 x i8] c"\06\0B\0B\0A", align 8
-@switch.table._RNvXsa_NtCsfYVtenZkBsn_12arrow_schema8datatypeNtB5_8TimeUnitNtNtCsbvkFyIu7lgC_4core3fmt5Debug3fmt.2507 = private unnamed_addr constant [4 x ptr] [ptr @522, ptr @523, ptr @524, ptr @525], align 8
+@switch.table._RNvXsa_NtCsfYVtenZkBsn_12arrow_schema8datatypeNtB5_8TimeUnitNtNtCsbvkFyIu7lgC_4core3fmt5Debug3fmt.2518 = private unnamed_addr constant [4 x ptr] [ptr @522, ptr @523, ptr @524, ptr @525], align 8
 @switch.table._RNvYNtNtNtCs4lawaffTVVK_9sqlparser7dialect7generic14GenericDialectNtB6_7Dialect10prec_valueCs14kWLkQVSKO_14deltalake_core = private unnamed_addr constant [17 x i8] c"d2)(\1E\18\17\16\15\14\14\13\11\10\0F\0A\05", align 1
 
 ; Function Attrs: nonlazybind uwtable
@@ -608,14 +608,12 @@ bb.c:                                             ; preds = %bb.o, %bb.b
   %.sroa.01.0.i.i = phi i64 [ 0, %bb.b ], [ %i.bm, %bb.o ] ; 2 uses
   %i.o = getelementptr inbounds nuw [96 x i8], ptr %i.a, i64 %.sroa.01.0.i.i ; 2 uses
   %.val16.i.i = load i64, ptr %i.o, align 16, !range !90, !noalias !5477, !noundef !24 ; 2 uses
-  %2 = getelementptr i8, ptr %i.o, i64 16
-  %.val17.i.i = load i128, ptr %2, align 16, !noalias !5477
   %i.p = xor i64 %.val16.i.i, -9223372036854775808
   %i.q = icmp slt i64 %.val16.i.i, 0
   %i.r = select i1 %i.q, i64 %i.p, i64 16
   switch i64 %i.r, label %bb.d [
-    i64 12, label %bb.e
-    i64 13, label %bb.j
+    i64 12, label %2
+    i64 13, label %_RNCNCNvNtNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel8snapshot9iterators8scan_row16parse_partitionss1_0sa_0Bd_.exit.i.i.i
   ], !prof !99
 
 bb.d:                                             ; preds = %bb.c
@@ -625,7 +623,18 @@ bb.d:                                             ; preds = %bb.c
 .noexc.i.i:                                       ; preds = %bb.d
   unreachable
 
-bb.e:                                             ; preds = %bb.c
+2:                                                ; preds = %bb.c
+  %3 = getelementptr i8, ptr %i.o, i64 16
+  %.val1722.i.i = load <2 x i64>, ptr %3, align 16, !noalias !5477
+  br label %_RNCNCNvNtNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel8snapshot9iterators8scan_row16parse_partitionss1_0sa_0Bd_.exit.i.i.i
+
+_RNCNCNvNtNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel8snapshot9iterators8scan_row16parse_partitionss1_0sa_0Bd_.exit.i.i.i: ; preds = %2, %bb.c
+  %.sroa.4.0.i.i.i = phi <2 x i64> [ %.val1722.i.i, %2 ], [ undef, %bb.c ]
+  %bc.i.i.i.i.i = phi <128 x i1> [ <i1 true, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false, i1 false>, %2 ], [ zeroinitializer, %bb.c ]
+  %4 = extractelement <128 x i1> %bc.i.i.i.i.i, i64 0
+  br i1 %4, label %bb.e, label %bb.j
+
+bb.e:                                             ; preds = %_RNCNCNvNtNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel8snapshot9iterators8scan_row16parse_partitionss1_0sa_0Bd_.exit.i.i.i
   tail call void @llvm.experimental.noalias.scope.decl(metadata !5479)
   %i.s = load i64, ptr %i.k, align 8, !alias.scope !5479, !noalias !5480, !noundef !24 ; 3 uses
   %i.t = add i64 %i.s, 1                          ; 3 uses
@@ -695,7 +704,7 @@ _RNvMNtNtCs7xHNgVo2C7m_12arrow_buffer7builder7booleanNtB2_20BooleanBufferBuilder
   store i8 %i.ar, ptr %i.ap, align 1, !noalias !5480
   br label %bb.o
 
-bb.j:                                             ; preds = %bb.c
+bb.j:                                             ; preds = %_RNCNCNvNtNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel8snapshot9iterators8scan_row16parse_partitionss1_0sa_0Bd_.exit.i.i.i
   %i.as = load i64, ptr %i.k, align 8, !alias.scope !5484, !noalias !5480, !noundef !24
   %i.at = add i64 %i.as, 1                        ; 3 uses
   %i.au = lshr i64 %i.at, 3
@@ -748,9 +757,9 @@ _RNvMNtNtCs7xHNgVo2C7m_12arrow_buffer7builder7booleanNtB2_20BooleanBufferBuilder
   br label %bb.o
 
 bb.o:                                             ; preds = %_RNvMNtNtCs7xHNgVo2C7m_12arrow_buffer7builder7booleanNtB2_20BooleanBufferBuilder7advance.exit8.i.i.i.i.i, %_RNvMNtNtCs7xHNgVo2C7m_12arrow_buffer7builder7booleanNtB2_20BooleanBufferBuilder7advance.exit.i.i.i.i.i
-  %.sroa.0.0.i.i.i.i.i = phi i128 [ %.val17.i.i, %_RNvMNtNtCs7xHNgVo2C7m_12arrow_buffer7builder7booleanNtB2_20BooleanBufferBuilder7advance.exit.i.i.i.i.i ], [ 0, %_RNvMNtNtCs7xHNgVo2C7m_12arrow_buffer7builder7booleanNtB2_20BooleanBufferBuilder7advance.exit8.i.i.i.i.i ]
+  %5 = phi <2 x i64> [ %.sroa.4.0.i.i.i, %_RNvMNtNtCs7xHNgVo2C7m_12arrow_buffer7builder7booleanNtB2_20BooleanBufferBuilder7advance.exit.i.i.i.i.i ], [ zeroinitializer, %_RNvMNtNtCs7xHNgVo2C7m_12arrow_buffer7builder7booleanNtB2_20BooleanBufferBuilder7advance.exit8.i.i.i.i.i ]
   %i.bk = getelementptr inbounds nuw [16 x i8], ptr %.sroa.5.0.copyload, i64 %.val15.i.i
-  store i128 %.sroa.0.0.i.i.i.i.i, ptr %i.bk, align 16, !noalias !5486
+  store <2 x i64> %5, ptr %i.bk, align 16, !noalias !5486
   %i.bl = add i64 %.val15.i.i, 1                  ; 2 uses
   %i.bm = add nuw i64 %.sroa.01.0.i.i, 1          ; 2 uses
   %i.bn = icmp eq i64 %i.bm, %i.j
@@ -1153,7 +1162,7 @@ _RNvXNtNtCsbvkFyIu7lgC_4core3ops12control_flowINtB2_11ControlFlowIBI_INtNtB6_6op
   call fastcc void @_RNCINvNtNtNtCsbvkFyIu7lgC_4core4iter8adapters3map12map_try_foldNtNtCsjhHCjzi9uUI_17datafusion_common6scalar11ScalarValueINtNtBa_6result6ResultINtNtBa_6option6OptionnENtNtB13_5error15DataFusionErrorEuINtNtNtBa_3ops12control_flow11ControlFlowIB3c_B2g_EENCINvMs3_B11_BZ_24iter_to_decimal128_arrayINtNtB6_8peekable8PeekableINtB4_3MapINtNtNtBa_5slice4iter4IterNtNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel6models7actions3AddENCNvMNtNtB5N_11transaction5stateNtB6P_12AddContainer15get_prune_stats0EEE0NCINvXB6_INtB6_12GenericShuntIB58_B4H_B41_EIB1V_NtNtBa_7convert10InfallibleB2E_EENtNtNtB8_6traits8iterator8Iterator8try_folduNCINvNvB9f_12try_for_each4callB2g_B3Q_NcNtB3Q_5Break0E0B3Q_E0E0B5P_(ptr noalias noundef nonnull align 16 captures(address) dereferenceable(32) %i.b, ptr nonnull %3, ptr noalias noundef align 16 captures(address) dereferenceable(64) %i.a), !noalias !7841
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !7842
   %i.m = load i128, ptr %i.b, align 16, !range !108, !noalias !7841, !noundef !24 ; 2 uses
-  %4 = load i128, ptr %i.i, align 16, !noalias !7841
+  %4 = load <2 x i64>, ptr %i.i, align 16, !noalias !7841
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !7841
   %.not.i.i.i.i = icmp eq i128 %i.m, 3
   br i1 %.not.i.i.i.i, label %bb.b, label %bb.d
@@ -1165,7 +1174,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %_RNvXNtNtCsbvkFyIu7lgC_4core3ops12control_flowINtB2_11ControlFlowIBI_INtNtB6_6option6OptionnEEENtNtB4_9try_trait3Try6branchCs14kWLkQVSKO_14deltalake_core.exit.i.i.i
   store i128 %i.m, ptr %0, align 16, !alias.scope !7845
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i128 %4, ptr %i.n, align 16, !alias.scope !7845
+  store <2 x i64> %4, ptr %i.n, align 16, !alias.scope !7845
   br label %_RINvXs_NtNtNtCsbvkFyIu7lgC_4core4iter8adapters8peekableINtB5_8PeekableINtNtB7_3map3MapINtNtNtBb_5slice4iter4IterNtNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel6models7actions3AddENCNvMNtNtB1S_11transaction5stateNtB2U_12AddContainer15get_prune_stats0EENtNtNtB9_6traits8iterator8Iterator8try_folduNCINvB19_12map_try_foldNtNtCsjhHCjzi9uUI_17datafusion_common6scalar11ScalarValueINtNtBb_6result6ResultINtNtBb_6option6OptionnENtNtB58_5error15DataFusionErrorEuINtNtNtBb_3ops12control_flow11ControlFlowIB7h_B6l_EENCINvMs3_B56_B54_24iter_to_decimal128_arrayBR_E0NCINvXB7_INtB7_12GenericShuntIB17_BR_B86_EIB60_NtNtBb_7convert10InfallibleB6J_EEB3Z_8try_folduNCINvNvB3Z_12try_for_each4callB6l_B7V_NcNtB7V_5Break0E0B7V_E0E0B7g_EB1U_.exit
 
 _RNvXNtNtCsbvkFyIu7lgC_4core3ops12control_flowINtB2_11ControlFlowIBI_INtNtB6_6option6OptionnEEENtNtB4_9try_trait3Try6branchCs14kWLkQVSKO_14deltalake_core.exit.i: ; preds = %bb.a
@@ -1178,7 +1187,7 @@ _RNvXNtNtCsbvkFyIu7lgC_4core3ops12control_flowINtB2_11ControlFlowIBI_INtNtB6_6op
   call fastcc void @_RNCINvNtNtNtCsbvkFyIu7lgC_4core4iter8adapters3map12map_try_foldNtNtCsjhHCjzi9uUI_17datafusion_common6scalar11ScalarValueINtNtBa_6result6ResultINtNtBa_6option6OptionnENtNtB13_5error15DataFusionErrorEuINtNtNtBa_3ops12control_flow11ControlFlowIB3c_B2g_EENCINvMs3_B11_BZ_24iter_to_decimal128_arrayINtNtB6_8peekable8PeekableINtB4_3MapINtNtNtBa_5slice4iter4IterNtNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel6models7actions3AddENCNvMNtNtB5N_11transaction5stateNtB6P_12AddContainer15get_prune_stats0EEE0NCINvXB6_INtB6_12GenericShuntIB58_B4H_B41_EIB1V_NtNtBa_7convert10InfallibleB2E_EENtNtNtB8_6traits8iterator8Iterator8try_folduNCINvNvB9f_12try_for_each4callB2g_B3Q_NcNtB3Q_5Break0E0B3Q_E0E0B5P_(ptr noalias noundef align 16 captures(address) dereferenceable(32) %i.c, ptr nonnull %3, ptr noalias noundef align 16 captures(address) dereferenceable(64) %i.d), !noalias !7846
   %i.o = load i128, ptr %i.c, align 16, !range !108, !noalias !7846, !noundef !24 ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.c, i64 16
-  %5 = load i128, ptr %i.p, align 16, !noalias !7846
+  %5 = load <2 x i64>, ptr %i.p, align 16, !noalias !7846
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !7846
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !7846
   %.not.i.i = icmp eq i128 %i.o, 3
@@ -1191,7 +1200,7 @@ bb.e:                                             ; preds = %bb.a
 bb.f:                                             ; preds = %_RNvXNtNtCsbvkFyIu7lgC_4core3ops12control_flowINtB2_11ControlFlowIBI_INtNtB6_6option6OptionnEEENtNtB4_9try_trait3Try6branchCs14kWLkQVSKO_14deltalake_core.exit.i
   store i128 %i.o, ptr %0, align 16, !alias.scope !7849
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i128 %5, ptr %i.q, align 16, !alias.scope !7849
+  store <2 x i64> %5, ptr %i.q, align 16, !alias.scope !7849
   br label %_RINvXs_NtNtNtCsbvkFyIu7lgC_4core4iter8adapters8peekableINtB5_8PeekableINtNtB7_3map3MapINtNtNtBb_5slice4iter4IterNtNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel6models7actions3AddENCNvMNtNtB1S_11transaction5stateNtB2U_12AddContainer15get_prune_stats0EENtNtNtB9_6traits8iterator8Iterator8try_folduNCINvB19_12map_try_foldNtNtCsjhHCjzi9uUI_17datafusion_common6scalar11ScalarValueINtNtBb_6result6ResultINtNtBb_6option6OptionnENtNtB58_5error15DataFusionErrorEuINtNtNtBb_3ops12control_flow11ControlFlowIB7h_B6l_EENCINvMs3_B56_B54_24iter_to_decimal128_arrayBR_E0NCINvXB7_INtB7_12GenericShuntIB17_BR_B86_EIB60_NtNtBb_7convert10InfallibleB6J_EEB3Z_8try_folduNCINvNvB3Z_12try_for_each4callB6l_B7V_NcNtB7V_5Break0E0B7V_E0E0B7g_EB1U_.exit
 
 _RINvXs_NtNtNtCsbvkFyIu7lgC_4core4iter8adapters8peekableINtB5_8PeekableINtNtB7_3map3MapINtNtNtBb_5slice4iter4IterNtNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel6models7actions3AddENCNvMNtNtB1S_11transaction5stateNtB2U_12AddContainer15get_prune_stats0EENtNtNtB9_6traits8iterator8Iterator8try_folduNCINvB19_12map_try_foldNtNtCsjhHCjzi9uUI_17datafusion_common6scalar11ScalarValueINtNtBb_6result6ResultINtNtBb_6option6OptionnENtNtB58_5error15DataFusionErrorEuINtNtNtBb_3ops12control_flow11ControlFlowIB7h_B6l_EENCINvMs3_B56_B54_24iter_to_decimal128_arrayBR_E0NCINvXB7_INtB7_12GenericShuntIB17_BR_B86_EIB60_NtNtBb_7convert10InfallibleB6J_EEB3Z_8try_folduNCINvNvB3Z_12try_for_each4callB6l_B7V_NcNtB7V_5Break0E0B7V_E0E0B7g_EB1U_.exit: ; preds = %bb.e, %bb.f, %bb.c, %bb.d
@@ -1594,7 +1603,7 @@ _RNvXNtNtCsbvkFyIu7lgC_4core3ops12control_flowINtB2_11ControlFlowIBI_INtNtB6_6op
   call fastcc void @_RNCINvNtNtNtCsbvkFyIu7lgC_4core4iter8adapters3map12map_try_foldNtNtCsjhHCjzi9uUI_17datafusion_common6scalar11ScalarValueINtNtBa_6result6ResultINtNtBa_6option6OptionnENtNtB13_5error15DataFusionErrorEuINtNtNtBa_3ops12control_flow11ControlFlowIB3c_B2g_EENCINvMs3_B11_BZ_24iter_to_decimal128_arrayINtNtB6_8peekable8PeekableINtB4_3MapINtNtNtBa_5slice4iter4IterNtNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel6models7actions3AddENCNvXs_NtNtB5N_11transaction5stateNtB6R_12AddContainerNtNtB13_7pruning17PruningStatistics10row_counts0EEE0NCINvXB6_INtB6_12GenericShuntIB58_B4H_B41_EIB1V_NtNtBa_7convert10InfallibleB2E_EENtNtNtB8_6traits8iterator8Iterator8try_folduNCINvNvB9L_12try_for_each4callB2g_B3Q_NcNtB3Q_5Break0E0B3Q_E0E0B5P_(ptr noalias noundef nonnull align 16 captures(address) dereferenceable(32) %i.b, ptr nonnull %3, ptr noalias noundef align 16 captures(address) dereferenceable(64) %i.a), !noalias !9038
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !9039
   %i.l = load i128, ptr %i.b, align 16, !range !108, !noalias !9038, !noundef !24 ; 2 uses
-  %4 = load i128, ptr %i.h, align 16, !noalias !9038
+  %4 = load <2 x i64>, ptr %i.h, align 16, !noalias !9038
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !9038
   %.not.i.i.i.i = icmp eq i128 %i.l, 3
   br i1 %.not.i.i.i.i, label %bb.b, label %bb.d
@@ -1606,7 +1615,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %_RNvXNtNtCsbvkFyIu7lgC_4core3ops12control_flowINtB2_11ControlFlowIBI_INtNtB6_6option6OptionnEEENtNtB4_9try_trait3Try6branchCs14kWLkQVSKO_14deltalake_core.exit.i.i.i
   store i128 %i.l, ptr %0, align 16, !alias.scope !9042
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i128 %4, ptr %i.m, align 16, !alias.scope !9042
+  store <2 x i64> %4, ptr %i.m, align 16, !alias.scope !9042
   br label %_RINvXs_NtNtNtCsbvkFyIu7lgC_4core4iter8adapters8peekableINtB5_8PeekableINtNtB7_3map3MapINtNtNtBb_5slice4iter4IterNtNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel6models7actions3AddENCNvXs_NtNtB1S_11transaction5stateNtB2W_12AddContainerNtNtCsjhHCjzi9uUI_17datafusion_common7pruning17PruningStatistics10row_counts0EENtNtNtB9_6traits8iterator8Iterator8try_folduNCINvB19_12map_try_foldNtNtB3L_6scalar11ScalarValueINtNtBb_6result6ResultINtNtBb_6option6OptionnENtNtB3L_5error15DataFusionErrorEuINtNtNtBb_3ops12control_flow11ControlFlowIB7N_B6R_EENCINvMs3_B65_B63_24iter_to_decimal128_arrayBR_E0NCINvXB7_INtB7_12GenericShuntIB17_BR_B8C_EIB6w_NtNtBb_7convert10InfallibleB7f_EEB4Y_8try_folduNCINvNvB4Y_12try_for_each4callB6R_B8r_NcNtB8r_5Break0E0B8r_E0E0B7M_EB1U_.exit
 
 _RNvXNtNtCsbvkFyIu7lgC_4core3ops12control_flowINtB2_11ControlFlowIBI_INtNtB6_6option6OptionnEEENtNtB4_9try_trait3Try6branchCs14kWLkQVSKO_14deltalake_core.exit.i: ; preds = %bb.a
@@ -1619,7 +1628,7 @@ _RNvXNtNtCsbvkFyIu7lgC_4core3ops12control_flowINtB2_11ControlFlowIBI_INtNtB6_6op
   call fastcc void @_RNCINvNtNtNtCsbvkFyIu7lgC_4core4iter8adapters3map12map_try_foldNtNtCsjhHCjzi9uUI_17datafusion_common6scalar11ScalarValueINtNtBa_6result6ResultINtNtBa_6option6OptionnENtNtB13_5error15DataFusionErrorEuINtNtNtBa_3ops12control_flow11ControlFlowIB3c_B2g_EENCINvMs3_B11_BZ_24iter_to_decimal128_arrayINtNtB6_8peekable8PeekableINtB4_3MapINtNtNtBa_5slice4iter4IterNtNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel6models7actions3AddENCNvXs_NtNtB5N_11transaction5stateNtB6R_12AddContainerNtNtB13_7pruning17PruningStatistics10row_counts0EEE0NCINvXB6_INtB6_12GenericShuntIB58_B4H_B41_EIB1V_NtNtBa_7convert10InfallibleB2E_EENtNtNtB8_6traits8iterator8Iterator8try_folduNCINvNvB9L_12try_for_each4callB2g_B3Q_NcNtB3Q_5Break0E0B3Q_E0E0B5P_(ptr noalias noundef align 16 captures(address) dereferenceable(32) %i.c, ptr nonnull %3, ptr noalias noundef align 16 captures(address) dereferenceable(64) %i.d), !noalias !9043
   %i.n = load i128, ptr %i.c, align 16, !range !108, !noalias !9043, !noundef !24 ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %i.c, i64 16
-  %5 = load i128, ptr %i.o, align 16, !noalias !9043
+  %5 = load <2 x i64>, ptr %i.o, align 16, !noalias !9043
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !9043
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !9043
   %.not.i.i = icmp eq i128 %i.n, 3
@@ -1632,7 +1641,7 @@ bb.e:                                             ; preds = %bb.a
 bb.f:                                             ; preds = %_RNvXNtNtCsbvkFyIu7lgC_4core3ops12control_flowINtB2_11ControlFlowIBI_INtNtB6_6option6OptionnEEENtNtB4_9try_trait3Try6branchCs14kWLkQVSKO_14deltalake_core.exit.i
   store i128 %i.n, ptr %0, align 16, !alias.scope !9046
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i128 %5, ptr %i.p, align 16, !alias.scope !9046
+  store <2 x i64> %5, ptr %i.p, align 16, !alias.scope !9046
   br label %_RINvXs_NtNtNtCsbvkFyIu7lgC_4core4iter8adapters8peekableINtB5_8PeekableINtNtB7_3map3MapINtNtNtBb_5slice4iter4IterNtNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel6models7actions3AddENCNvXs_NtNtB1S_11transaction5stateNtB2W_12AddContainerNtNtCsjhHCjzi9uUI_17datafusion_common7pruning17PruningStatistics10row_counts0EENtNtNtB9_6traits8iterator8Iterator8try_folduNCINvB19_12map_try_foldNtNtB3L_6scalar11ScalarValueINtNtBb_6result6ResultINtNtBb_6option6OptionnENtNtB3L_5error15DataFusionErrorEuINtNtNtBb_3ops12control_flow11ControlFlowIB7N_B6R_EENCINvMs3_B65_B63_24iter_to_decimal128_arrayBR_E0NCINvXB7_INtB7_12GenericShuntIB17_BR_B8C_EIB6w_NtNtBb_7convert10InfallibleB7f_EEB4Y_8try_folduNCINvNvB4Y_12try_for_each4callB6R_B8r_NcNtB8r_5Break0E0B8r_E0E0B7M_EB1U_.exit
 
 _RINvXs_NtNtNtCsbvkFyIu7lgC_4core4iter8adapters8peekableINtB5_8PeekableINtNtB7_3map3MapINtNtNtBb_5slice4iter4IterNtNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel6models7actions3AddENCNvXs_NtNtB1S_11transaction5stateNtB2W_12AddContainerNtNtCsjhHCjzi9uUI_17datafusion_common7pruning17PruningStatistics10row_counts0EENtNtNtB9_6traits8iterator8Iterator8try_folduNCINvB19_12map_try_foldNtNtB3L_6scalar11ScalarValueINtNtBb_6result6ResultINtNtBb_6option6OptionnENtNtB3L_5error15DataFusionErrorEuINtNtNtBb_3ops12control_flow11ControlFlowIB7N_B6R_EENCINvMs3_B65_B63_24iter_to_decimal128_arrayBR_E0NCINvXB7_INtB7_12GenericShuntIB17_BR_B8C_EIB6w_NtNtBb_7convert10InfallibleB7f_EEB4Y_8try_folduNCINvNvB4Y_12try_for_each4callB6R_B8r_NcNtB8r_5Break0E0B8r_E0E0B7M_EB1U_.exit: ; preds = %bb.e, %bb.f, %bb.c, %bb.d
@@ -2035,7 +2044,7 @@ _RNvXNtNtCsbvkFyIu7lgC_4core3ops12control_flowINtB2_11ControlFlowIBI_INtNtB6_6op
   call fastcc void @_RNCINvNtNtNtCsbvkFyIu7lgC_4core4iter8adapters3map12map_try_foldNtNtCsjhHCjzi9uUI_17datafusion_common6scalar11ScalarValueINtNtBa_6result6ResultINtNtBa_6option6OptionnENtNtB13_5error15DataFusionErrorEuINtNtNtBa_3ops12control_flow11ControlFlowIB3c_B2g_EENCINvMs3_B11_BZ_24iter_to_decimal128_arrayINtNtB6_8peekable8PeekableINtB4_3MapINtNtNtBa_5slice4iter4IterNtNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel6models7actions3AddENCNvXs_NtNtB5N_11transaction5stateNtB6R_12AddContainerNtNtB13_7pruning17PruningStatistics11null_counts0EEE0NCINvXB6_INtB6_12GenericShuntIB58_B4H_B41_EIB1V_NtNtBa_7convert10InfallibleB2E_EENtNtNtB8_6traits8iterator8Iterator8try_folduNCINvNvB9M_12try_for_each4callB2g_B3Q_NcNtB3Q_5Break0E0B3Q_E0E0B5P_(ptr noalias noundef nonnull align 16 captures(address) dereferenceable(32) %i.b, ptr nonnull %3, ptr noalias noundef align 16 captures(address) dereferenceable(64) %i.a), !noalias !10402
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10403
   %i.n = load i128, ptr %i.b, align 16, !range !108, !noalias !10402, !noundef !24 ; 2 uses
-  %4 = load i128, ptr %i.j, align 16, !noalias !10402
+  %4 = load <2 x i64>, ptr %i.j, align 16, !noalias !10402
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !10402
   %.not.i.i.i.i = icmp eq i128 %i.n, 3
   br i1 %.not.i.i.i.i, label %bb.b, label %bb.d
@@ -2047,7 +2056,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %_RNvXNtNtCsbvkFyIu7lgC_4core3ops12control_flowINtB2_11ControlFlowIBI_INtNtB6_6option6OptionnEEENtNtB4_9try_trait3Try6branchCs14kWLkQVSKO_14deltalake_core.exit.i.i.i
   store i128 %i.n, ptr %0, align 16, !alias.scope !10406
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i128 %4, ptr %i.o, align 16, !alias.scope !10406
+  store <2 x i64> %4, ptr %i.o, align 16, !alias.scope !10406
   br label %_RINvXs_NtNtNtCsbvkFyIu7lgC_4core4iter8adapters8peekableINtB5_8PeekableINtNtB7_3map3MapINtNtNtBb_5slice4iter4IterNtNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel6models7actions3AddENCNvXs_NtNtB1S_11transaction5stateNtB2W_12AddContainerNtNtCsjhHCjzi9uUI_17datafusion_common7pruning17PruningStatistics11null_counts0EENtNtNtB9_6traits8iterator8Iterator8try_folduNCINvB19_12map_try_foldNtNtB3L_6scalar11ScalarValueINtNtBb_6result6ResultINtNtBb_6option6OptionnENtNtB3L_5error15DataFusionErrorEuINtNtNtBb_3ops12control_flow11ControlFlowIB7O_B6S_EENCINvMs3_B66_B64_24iter_to_decimal128_arrayBR_E0NCINvXB7_INtB7_12GenericShuntIB17_BR_B8D_EIB6x_NtNtBb_7convert10InfallibleB7g_EEB4Z_8try_folduNCINvNvB4Z_12try_for_each4callB6S_B8s_NcNtB8s_5Break0E0B8s_E0E0B7N_EB1U_.exit
 
 _RNvXNtNtCsbvkFyIu7lgC_4core3ops12control_flowINtB2_11ControlFlowIBI_INtNtB6_6option6OptionnEEENtNtB4_9try_trait3Try6branchCs14kWLkQVSKO_14deltalake_core.exit.i: ; preds = %bb.a
@@ -2060,7 +2069,7 @@ _RNvXNtNtCsbvkFyIu7lgC_4core3ops12control_flowINtB2_11ControlFlowIBI_INtNtB6_6op
   call fastcc void @_RNCINvNtNtNtCsbvkFyIu7lgC_4core4iter8adapters3map12map_try_foldNtNtCsjhHCjzi9uUI_17datafusion_common6scalar11ScalarValueINtNtBa_6result6ResultINtNtBa_6option6OptionnENtNtB13_5error15DataFusionErrorEuINtNtNtBa_3ops12control_flow11ControlFlowIB3c_B2g_EENCINvMs3_B11_BZ_24iter_to_decimal128_arrayINtNtB6_8peekable8PeekableINtB4_3MapINtNtNtBa_5slice4iter4IterNtNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel6models7actions3AddENCNvXs_NtNtB5N_11transaction5stateNtB6R_12AddContainerNtNtB13_7pruning17PruningStatistics11null_counts0EEE0NCINvXB6_INtB6_12GenericShuntIB58_B4H_B41_EIB1V_NtNtBa_7convert10InfallibleB2E_EENtNtNtB8_6traits8iterator8Iterator8try_folduNCINvNvB9M_12try_for_each4callB2g_B3Q_NcNtB3Q_5Break0E0B3Q_E0E0B5P_(ptr noalias noundef align 16 captures(address) dereferenceable(32) %i.c, ptr nonnull %3, ptr noalias noundef align 16 captures(address) dereferenceable(64) %i.d), !noalias !10407
   %i.p = load i128, ptr %i.c, align 16, !range !108, !noalias !10407, !noundef !24 ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %i.c, i64 16
-  %5 = load i128, ptr %i.q, align 16, !noalias !10407
+  %5 = load <2 x i64>, ptr %i.q, align 16, !noalias !10407
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !10407
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !10407
   %.not.i.i = icmp eq i128 %i.p, 3
@@ -2073,7 +2082,7 @@ bb.e:                                             ; preds = %bb.a
 bb.f:                                             ; preds = %_RNvXNtNtCsbvkFyIu7lgC_4core3ops12control_flowINtB2_11ControlFlowIBI_INtNtB6_6option6OptionnEEENtNtB4_9try_trait3Try6branchCs14kWLkQVSKO_14deltalake_core.exit.i
   store i128 %i.p, ptr %0, align 16, !alias.scope !10410
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i128 %5, ptr %i.r, align 16, !alias.scope !10410
+  store <2 x i64> %5, ptr %i.r, align 16, !alias.scope !10410
   br label %_RINvXs_NtNtNtCsbvkFyIu7lgC_4core4iter8adapters8peekableINtB5_8PeekableINtNtB7_3map3MapINtNtNtBb_5slice4iter4IterNtNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel6models7actions3AddENCNvXs_NtNtB1S_11transaction5stateNtB2W_12AddContainerNtNtCsjhHCjzi9uUI_17datafusion_common7pruning17PruningStatistics11null_counts0EENtNtNtB9_6traits8iterator8Iterator8try_folduNCINvB19_12map_try_foldNtNtB3L_6scalar11ScalarValueINtNtBb_6result6ResultINtNtBb_6option6OptionnENtNtB3L_5error15DataFusionErrorEuINtNtNtBb_3ops12control_flow11ControlFlowIB7O_B6S_EENCINvMs3_B66_B64_24iter_to_decimal128_arrayBR_E0NCINvXB7_INtB7_12GenericShuntIB17_BR_B8D_EIB6x_NtNtBb_7convert10InfallibleB7g_EEB4Z_8try_folduNCINvNvB4Z_12try_for_each4callB6S_B8s_NcNtB8s_5Break0E0B8s_E0E0B7N_EB1U_.exit
 
 _RINvXs_NtNtNtCsbvkFyIu7lgC_4core4iter8adapters8peekableINtB5_8PeekableINtNtB7_3map3MapINtNtNtBb_5slice4iter4IterNtNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel6models7actions3AddENCNvXs_NtNtB1S_11transaction5stateNtB2W_12AddContainerNtNtCsjhHCjzi9uUI_17datafusion_common7pruning17PruningStatistics11null_counts0EENtNtNtB9_6traits8iterator8Iterator8try_folduNCINvB19_12map_try_foldNtNtB3L_6scalar11ScalarValueINtNtBb_6result6ResultINtNtBb_6option6OptionnENtNtB3L_5error15DataFusionErrorEuINtNtNtBb_3ops12control_flow11ControlFlowIB7O_B6S_EENCINvMs3_B66_B64_24iter_to_decimal128_arrayBR_E0NCINvXB7_INtB7_12GenericShuntIB17_BR_B8D_EIB6x_NtNtBb_7convert10InfallibleB7g_EEB4Z_8try_folduNCINvNvB4Z_12try_for_each4callB6S_B8s_NcNtB8s_5Break0E0B8s_E0E0B7N_EB1U_.exit: ; preds = %bb.e, %bb.f, %bb.c, %bb.d
@@ -2476,7 +2485,7 @@ bb.r:                                             ; preds = %bb.q
 bb.s:                                             ; preds = %bb.c
   %i.ag = load i128, ptr %.sroa.514.0..sroa_idx.i, align 16, !range !110, !alias.scope !11558, !noalias !11555, !noundef !24
   %i.ah = getelementptr inbounds nuw i8, ptr %i.i, i64 32
-  %4 = load i128, ptr %i.ah, align 16, !alias.scope !11558, !noalias !11555
+  %4 = load <2 x i64>, ptr %i.ah, align 16, !alias.scope !11558, !noalias !11555
   call fastcc void @_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCsjhHCjzi9uUI_17datafusion_common6scalar11ScalarValueECs14kWLkQVSKO_14deltalake_core(ptr noalias noundef nonnull align 16 dereferenceable(64) %i.i), !noalias !11563
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !11555
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !11555
@@ -2505,11 +2514,11 @@ bb.u:                                             ; preds = %bb.a
   br label %_RINvXs_NtNtNtCsbvkFyIu7lgC_4core4iter8adapters8peekableINtB5_8PeekableINtNtNtCs6Po7BT7Nknu_5alloc3vec9into_iter8IntoIterNtNtCsjhHCjzi9uUI_17datafusion_common6scalar11ScalarValueEENtNtNtB9_6traits8iterator8Iterator8try_folduNCINvNtB7_3map12map_try_foldB1U_INtNtBb_6result6ResultINtNtBb_6option6OptionnENtNtB1Y_5error15DataFusionErrorEuINtNtNtBb_3ops12control_flow11ControlFlowIB5n_B4r_EENCINvMs3_B1W_B1U_24iter_to_decimal128_arrayBR_E0NCINvXB7_INtB7_12GenericShuntINtB3E_3MapBR_B6c_EIB46_NtNtBb_7convert10InfallibleB4P_EEB2R_8try_folduNCINvNvB2R_12try_for_each4callB4r_B61_NcNtB61_5Break0E0B61_E0E0B5m_ECs14kWLkQVSKO_14deltalake_core.exit
 
 bb.v:                                             ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtB4_6result6ResultNtNtB4_7convert10InfallibleNtNtCsjhHCjzi9uUI_17datafusion_common5error15DataFusionErrorEEECs14kWLkQVSKO_14deltalake_core.exit.i.i.i, %bb.s
-  %.sroa.517.0.i = phi i128 [ %4, %bb.s ], [ undef, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtB4_6result6ResultNtNtB4_7convert10InfallibleNtNtCsjhHCjzi9uUI_17datafusion_common5error15DataFusionErrorEEECs14kWLkQVSKO_14deltalake_core.exit.i.i.i ]
+  %.sroa.517.0.i = phi <2 x i64> [ %4, %bb.s ], [ undef, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtB4_6result6ResultNtNtB4_7convert10InfallibleNtNtCsjhHCjzi9uUI_17datafusion_common5error15DataFusionErrorEEECs14kWLkQVSKO_14deltalake_core.exit.i.i.i ]
   %.sroa.016.0.i = phi i128 [ %i.ag, %bb.s ], [ 2, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtB4_6result6ResultNtNtB4_7convert10InfallibleNtNtCsjhHCjzi9uUI_17datafusion_common5error15DataFusionErrorEEECs14kWLkQVSKO_14deltalake_core.exit.i.i.i ]
   store i128 %.sroa.016.0.i, ptr %0, align 16, !alias.scope !11565
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i128 %.sroa.517.0.i, ptr %i.aj, align 16, !alias.scope !11565
+  store <2 x i64> %.sroa.517.0.i, ptr %i.aj, align 16, !alias.scope !11565
   br label %_RINvXs_NtNtNtCsbvkFyIu7lgC_4core4iter8adapters8peekableINtB5_8PeekableINtNtNtCs6Po7BT7Nknu_5alloc3vec9into_iter8IntoIterNtNtCsjhHCjzi9uUI_17datafusion_common6scalar11ScalarValueEENtNtNtB9_6traits8iterator8Iterator8try_folduNCINvNtB7_3map12map_try_foldB1U_INtNtBb_6result6ResultINtNtBb_6option6OptionnENtNtB1Y_5error15DataFusionErrorEuINtNtNtBb_3ops12control_flow11ControlFlowIB5n_B4r_EENCINvMs3_B1W_B1U_24iter_to_decimal128_arrayBR_E0NCINvXB7_INtB7_12GenericShuntINtB3E_3MapBR_B6c_EIB46_NtNtBb_7convert10InfallibleB4P_EEB2R_8try_folduNCINvNvB2R_12try_for_each4callB4r_B61_NcNtB61_5Break0E0B61_E0E0B5m_ECs14kWLkQVSKO_14deltalake_core.exit
 
 _RINvXs_NtNtNtCsbvkFyIu7lgC_4core4iter8adapters8peekableINtB5_8PeekableINtNtNtCs6Po7BT7Nknu_5alloc3vec9into_iter8IntoIterNtNtCsjhHCjzi9uUI_17datafusion_common6scalar11ScalarValueEENtNtNtB9_6traits8iterator8Iterator8try_folduNCINvNtB7_3map12map_try_foldB1U_INtNtBb_6result6ResultINtNtBb_6option6OptionnENtNtB1Y_5error15DataFusionErrorEuINtNtNtBb_3ops12control_flow11ControlFlowIB5n_B4r_EENCINvMs3_B1W_B1U_24iter_to_decimal128_arrayBR_E0NCINvXB7_INtB7_12GenericShuntINtB3E_3MapBR_B6c_EIB46_NtNtBb_7convert10InfallibleB4P_EEB2R_8try_folduNCINvNvB2R_12try_for_each4callB4r_B61_NcNtB61_5Break0E0B61_E0E0B5m_ECs14kWLkQVSKO_14deltalake_core.exit: ; preds = %bb.u, %bb.v, %bb.b
@@ -2912,7 +2921,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !24636, !noundef !24
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsa_NtCsfYVtenZkBsn_12arrow_schema8datatypeNtB5_8TimeUnitNtNtCsbvkFyIu7lgC_4core3fmt5Debug3fmt.2507, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsa_NtCsfYVtenZkBsn_12arrow_schema8datatypeNtB5_8TimeUnitNtNtCsbvkFyIu7lgC_4core3fmt5Debug3fmt.2518, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsbvkFyIu7lgC_4core3fmtNtB5_9Formatter9write_str(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext)
   ret i1 %i.d

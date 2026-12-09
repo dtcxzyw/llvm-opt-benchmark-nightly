@@ -204,21 +204,21 @@ bb.h:                                             ; preds = %bb.b
 
 bb.i:                                             ; preds = %bb.b
   %i.al = getelementptr inbounds nuw i8, ptr %1, i64 1
-  %2 = load i128, ptr %i.al, align 1, !noundef !5
+  %2 = load <2 x i64>, ptr %i.al, align 1, !noundef !5
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 7, ptr %i.am, align 8, !alias.scope !135
   %.sroa.42.0..sroa_idx.i44 = getelementptr inbounds nuw i8, ptr %0, i64 9
-  store i128 %2, ptr %.sroa.42.0..sroa_idx.i44, align 1, !alias.scope !135
+  store <2 x i64> %2, ptr %.sroa.42.0..sroa_idx.i44, align 1, !alias.scope !135
   store i64 0, ptr %0, align 8, !alias.scope !135
   br label %bb.o
 
 bb.j:                                             ; preds = %bb.b
   %i.an = getelementptr inbounds nuw i8, ptr %1, i64 1
-  %3 = load i128, ptr %i.an, align 1, !noundef !5
+  %3 = load <2 x i64>, ptr %i.an, align 1, !noundef !5
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 8, ptr %i.ao, align 8, !alias.scope !136
   %.sroa.42.0..sroa_idx.i45 = getelementptr inbounds nuw i8, ptr %0, i64 9
-  store i128 %3, ptr %.sroa.42.0..sroa_idx.i45, align 1, !alias.scope !136
+  store <2 x i64> %3, ptr %.sroa.42.0..sroa_idx.i45, align 1, !alias.scope !136
   store i64 0, ptr %0, align 8, !alias.scope !136
   br label %bb.o
 
