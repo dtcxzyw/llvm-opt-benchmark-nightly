@@ -205,11 +205,11 @@ bb.pk:                                            ; preds = %bb.a
   %i.dbf = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.dbg = load ptr, ptr %i.dbf, align 8, !tbaa !1008, !nonnull !72, !align !112
   %i.dbh = getelementptr inbounds nuw i8, ptr %i.dbg, i64 8
-  %i.dbi = load ptr, ptr %i.dbh, align 8, !tbaa !125
-  %i.dbj = getelementptr inbounds i8, ptr %i.dbi, i64 -16 ; 2 uses
+  %i.dbi = load ptr, ptr %i.dbh, align 8, !tbaa !125 ; 2 uses
+  %i.dbj = getelementptr inbounds i8, ptr %i.dbi, i64 -16
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1218)
-  %32 = load <16 x i8>, ptr %i.dbj, align 16, !tbaa !87, !noalias !1218
-  %33 = shufflevector <16 x i8> %32, <16 x i8> poison, <8 x i32> <i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>
+  %32 = getelementptr i8, ptr %i.dbi, i64 -8
+  %33 = load <8 x i8>, ptr %32, align 8, !tbaa !87, !noalias !1218
   %i.dbk = sext <8 x i8> %33 to <8 x i16>
   store <8 x i16> %i.dbk, ptr %i.dbj, align 16, !tbaa !87, !noalias !1218
   store i64 1, ptr %0, align 4, !alias.scope !1218
@@ -233,11 +233,11 @@ bb.pm:                                            ; preds = %bb.a
   %i.dbt = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.dbu = load ptr, ptr %i.dbt, align 8, !tbaa !1008, !nonnull !72, !align !112
   %i.dbv = getelementptr inbounds nuw i8, ptr %i.dbu, i64 8
-  %i.dbw = load ptr, ptr %i.dbv, align 8, !tbaa !125
-  %i.dbx = getelementptr inbounds i8, ptr %i.dbw, i64 -16 ; 2 uses
+  %i.dbw = load ptr, ptr %i.dbv, align 8, !tbaa !125 ; 2 uses
+  %i.dbx = getelementptr inbounds i8, ptr %i.dbw, i64 -16
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1220)
-  %34 = load <16 x i8>, ptr %i.dbx, align 16, !tbaa !87, !noalias !1220
-  %35 = shufflevector <16 x i8> %34, <16 x i8> poison, <8 x i32> <i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>
+  %34 = getelementptr i8, ptr %i.dbw, i64 -8
+  %35 = load <8 x i8>, ptr %34, align 8, !tbaa !87, !noalias !1220
   %i.dby = zext <8 x i8> %35 to <8 x i16>
   store <8 x i16> %i.dby, ptr %i.dbx, align 16, !tbaa !87, !noalias !1220
   store i64 1, ptr %0, align 4, !alias.scope !1220
@@ -539,14 +539,14 @@ bb.qd:                                            ; preds = %bb.a
   %i.dig = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.dih = load ptr, ptr %i.dig, align 8, !tbaa !1008, !nonnull !72, !align !112
   %i.dii = getelementptr inbounds nuw i8, ptr %i.dih, i64 8 ; 2 uses
-  %i.dij = load ptr, ptr %i.dii, align 8, !tbaa !125 ; 2 uses
+  %i.dij = load ptr, ptr %i.dii, align 8, !tbaa !125 ; 3 uses
   %i.dik = getelementptr inbounds i8, ptr %i.dij, i64 -16 ; 2 uses
   %.sroa.0.0.copyload.i6941328 = load <16 x i8>, ptr %i.dik, align 16, !tbaa !87
   store ptr %i.dik, ptr %i.dii, align 8, !tbaa !99
-  %i.dil = getelementptr inbounds i8, ptr %i.dij, i64 -32 ; 2 uses
+  %i.dil = getelementptr inbounds i8, ptr %i.dij, i64 -32
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1237)
-  %36 = load <16 x i8>, ptr %i.dil, align 16, !tbaa !87, !noalias !1237
-  %37 = shufflevector <16 x i8> %36, <16 x i8> poison, <8 x i32> <i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>
+  %36 = getelementptr i8, ptr %i.dij, i64 -24
+  %37 = load <8 x i8>, ptr %36, align 8, !tbaa !87, !noalias !1237
   %i.dim = sext <8 x i8> %37 to <8 x i16>
   %i.din = shufflevector <16 x i8> %.sroa.0.0.copyload.i6941328, <16 x i8> poison, <8 x i32> <i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>
   %i.dio = sext <8 x i8> %i.din to <8 x i16>
@@ -579,14 +579,14 @@ bb.qf:                                            ; preds = %bb.a
   %i.djc = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.djd = load ptr, ptr %i.djc, align 8, !tbaa !1008, !nonnull !72, !align !112
   %i.dje = getelementptr inbounds nuw i8, ptr %i.djd, i64 8 ; 2 uses
-  %i.djf = load ptr, ptr %i.dje, align 8, !tbaa !125 ; 2 uses
+  %i.djf = load ptr, ptr %i.dje, align 8, !tbaa !125 ; 3 uses
   %i.djg = getelementptr inbounds i8, ptr %i.djf, i64 -16 ; 2 uses
   %.sroa.0.0.copyload.i6961326 = load <16 x i8>, ptr %i.djg, align 16, !tbaa !87
   store ptr %i.djg, ptr %i.dje, align 8, !tbaa !99
-  %i.djh = getelementptr inbounds i8, ptr %i.djf, i64 -32 ; 2 uses
+  %i.djh = getelementptr inbounds i8, ptr %i.djf, i64 -32
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1239)
-  %38 = load <16 x i8>, ptr %i.djh, align 16, !tbaa !87, !noalias !1239
-  %39 = shufflevector <16 x i8> %38, <16 x i8> poison, <8 x i32> <i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>
+  %38 = getelementptr i8, ptr %i.djf, i64 -24
+  %39 = load <8 x i8>, ptr %38, align 8, !tbaa !87, !noalias !1239
   %i.dji = zext <8 x i8> %39 to <8 x i16>
   %i.djj = shufflevector <16 x i8> %.sroa.0.0.copyload.i6961326, <16 x i8> poison, <8 x i32> <i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>
   %i.djk = zext <8 x i8> %i.djj to <8 x i16>
@@ -725,11 +725,11 @@ bb.qo:                                            ; preds = %bb.a
   %i.dmi = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.dmj = load ptr, ptr %i.dmi, align 8, !tbaa !1008, !nonnull !72, !align !112
   %i.dmk = getelementptr inbounds nuw i8, ptr %i.dmj, i64 8
-  %i.dml = load ptr, ptr %i.dmk, align 8, !tbaa !125
-  %i.dmm = getelementptr inbounds i8, ptr %i.dml, i64 -16 ; 2 uses
+  %i.dml = load ptr, ptr %i.dmk, align 8, !tbaa !125 ; 2 uses
+  %i.dmm = getelementptr inbounds i8, ptr %i.dml, i64 -16
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1248)
-  %40 = load <8 x i16>, ptr %i.dmm, align 16, !tbaa !87, !noalias !1248
-  %41 = shufflevector <8 x i16> %40, <8 x i16> poison, <4 x i32> <i32 4, i32 5, i32 6, i32 7>
+  %40 = getelementptr i8, ptr %i.dml, i64 -8
+  %41 = load <4 x i16>, ptr %40, align 8, !tbaa !87, !noalias !1248
   %i.dmn = sext <4 x i16> %41 to <4 x i32>
   store <4 x i32> %i.dmn, ptr %i.dmm, align 16, !tbaa !87, !noalias !1248
   store i64 1, ptr %0, align 4, !alias.scope !1248
@@ -753,11 +753,11 @@ bb.qq:                                            ; preds = %bb.a
   %i.dmw = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.dmx = load ptr, ptr %i.dmw, align 8, !tbaa !1008, !nonnull !72, !align !112
   %i.dmy = getelementptr inbounds nuw i8, ptr %i.dmx, i64 8
-  %i.dmz = load ptr, ptr %i.dmy, align 8, !tbaa !125
-  %i.dna = getelementptr inbounds i8, ptr %i.dmz, i64 -16 ; 2 uses
+  %i.dmz = load ptr, ptr %i.dmy, align 8, !tbaa !125 ; 2 uses
+  %i.dna = getelementptr inbounds i8, ptr %i.dmz, i64 -16
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1250)
-  %42 = load <8 x i16>, ptr %i.dna, align 16, !tbaa !87, !noalias !1250
-  %43 = shufflevector <8 x i16> %42, <8 x i16> poison, <4 x i32> <i32 4, i32 5, i32 6, i32 7>
+  %42 = getelementptr i8, ptr %i.dmz, i64 -8
+  %43 = load <4 x i16>, ptr %42, align 8, !tbaa !87, !noalias !1250
   %i.dnb = zext <4 x i16> %43 to <4 x i32>
   store <4 x i32> %i.dnb, ptr %i.dna, align 16, !tbaa !87, !noalias !1250
   store i64 1, ptr %0, align 4, !alias.scope !1250
@@ -959,14 +959,14 @@ bb.rc:                                            ; preds = %bb.a
   %i.dqz = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.dra = load ptr, ptr %i.dqz, align 8, !tbaa !1008, !nonnull !72, !align !112
   %i.drb = getelementptr inbounds nuw i8, ptr %i.dra, i64 8 ; 2 uses
-  %i.drc = load ptr, ptr %i.drb, align 8, !tbaa !125 ; 2 uses
+  %i.drc = load ptr, ptr %i.drb, align 8, !tbaa !125 ; 3 uses
   %i.drd = getelementptr inbounds i8, ptr %i.drc, i64 -16 ; 2 uses
   %.sroa.0.0.copyload.i7091316 = load <8 x i16>, ptr %i.drd, align 16, !tbaa !87
   store ptr %i.drd, ptr %i.drb, align 8, !tbaa !99
-  %i.dre = getelementptr inbounds i8, ptr %i.drc, i64 -32 ; 2 uses
+  %i.dre = getelementptr inbounds i8, ptr %i.drc, i64 -32
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1262)
-  %44 = load <8 x i16>, ptr %i.dre, align 16, !tbaa !87, !noalias !1262
-  %45 = shufflevector <8 x i16> %44, <8 x i16> poison, <4 x i32> <i32 4, i32 5, i32 6, i32 7>
+  %44 = getelementptr i8, ptr %i.drc, i64 -24
+  %45 = load <4 x i16>, ptr %44, align 8, !tbaa !87, !noalias !1262
   %i.drf = sext <4 x i16> %45 to <4 x i32>
   %i.drg = shufflevector <8 x i16> %.sroa.0.0.copyload.i7091316, <8 x i16> poison, <4 x i32> <i32 4, i32 5, i32 6, i32 7>
   %i.drh = sext <4 x i16> %i.drg to <4 x i32>
@@ -999,14 +999,14 @@ bb.re:                                            ; preds = %bb.a
   %i.drv = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.drw = load ptr, ptr %i.drv, align 8, !tbaa !1008, !nonnull !72, !align !112
   %i.drx = getelementptr inbounds nuw i8, ptr %i.drw, i64 8 ; 2 uses
-  %i.dry = load ptr, ptr %i.drx, align 8, !tbaa !125 ; 2 uses
+  %i.dry = load ptr, ptr %i.drx, align 8, !tbaa !125 ; 3 uses
   %i.drz = getelementptr inbounds i8, ptr %i.dry, i64 -16 ; 2 uses
   %.sroa.0.0.copyload.i7111314 = load <8 x i16>, ptr %i.drz, align 16, !tbaa !87
   store ptr %i.drz, ptr %i.drx, align 8, !tbaa !99
-  %i.dsa = getelementptr inbounds i8, ptr %i.dry, i64 -32 ; 2 uses
+  %i.dsa = getelementptr inbounds i8, ptr %i.dry, i64 -32
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1264)
-  %46 = load <8 x i16>, ptr %i.dsa, align 16, !tbaa !87, !noalias !1264
-  %47 = shufflevector <8 x i16> %46, <8 x i16> poison, <4 x i32> <i32 4, i32 5, i32 6, i32 7>
+  %46 = getelementptr i8, ptr %i.dry, i64 -24
+  %47 = load <4 x i16>, ptr %46, align 8, !tbaa !87, !noalias !1264
   %i.dsb = zext <4 x i16> %47 to <4 x i32>
   %i.dsc = shufflevector <8 x i16> %.sroa.0.0.copyload.i7111314, <8 x i16> poison, <4 x i32> <i32 4, i32 5, i32 6, i32 7>
   %i.dsd = zext <4 x i16> %i.dsc to <4 x i32>
@@ -1128,11 +1128,11 @@ bb.rm:                                            ; preds = %bb.a
   %i.dur = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.dus = load ptr, ptr %i.dur, align 8, !tbaa !1008, !nonnull !72, !align !112
   %i.dut = getelementptr inbounds nuw i8, ptr %i.dus, i64 8
-  %i.duu = load ptr, ptr %i.dut, align 8, !tbaa !125
-  %i.duv = getelementptr inbounds i8, ptr %i.duu, i64 -16 ; 2 uses
+  %i.duu = load ptr, ptr %i.dut, align 8, !tbaa !125 ; 2 uses
+  %i.duv = getelementptr inbounds i8, ptr %i.duu, i64 -16
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1272)
-  %48 = load <4 x i32>, ptr %i.duv, align 16, !tbaa !87, !noalias !1272
-  %49 = shufflevector <4 x i32> %48, <4 x i32> poison, <2 x i32> <i32 2, i32 3>
+  %48 = getelementptr i8, ptr %i.duu, i64 -8
+  %49 = load <2 x i32>, ptr %48, align 8, !tbaa !87, !noalias !1272
   %i.duw = sext <2 x i32> %49 to <2 x i64>
   store <2 x i64> %i.duw, ptr %i.duv, align 16, !tbaa !87, !noalias !1272
   store i64 1, ptr %0, align 4, !alias.scope !1272
@@ -1156,11 +1156,11 @@ bb.ro:                                            ; preds = %bb.a
   %i.dvf = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.dvg = load ptr, ptr %i.dvf, align 8, !tbaa !1008, !nonnull !72, !align !112
   %i.dvh = getelementptr inbounds nuw i8, ptr %i.dvg, i64 8
-  %i.dvi = load ptr, ptr %i.dvh, align 8, !tbaa !125
-  %i.dvj = getelementptr inbounds i8, ptr %i.dvi, i64 -16 ; 2 uses
+  %i.dvi = load ptr, ptr %i.dvh, align 8, !tbaa !125 ; 2 uses
+  %i.dvj = getelementptr inbounds i8, ptr %i.dvi, i64 -16
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1274)
-  %50 = load <4 x i32>, ptr %i.dvj, align 16, !tbaa !87, !noalias !1274
-  %51 = shufflevector <4 x i32> %50, <4 x i32> poison, <2 x i32> <i32 2, i32 3>
+  %50 = getelementptr i8, ptr %i.dvi, i64 -8
+  %51 = load <2 x i32>, ptr %50, align 8, !tbaa !87, !noalias !1274
   %i.dvk = zext <2 x i32> %51 to <2 x i64>
   store <2 x i64> %i.dvk, ptr %i.dvj, align 16, !tbaa !87, !noalias !1274
   store i64 1, ptr %0, align 4, !alias.scope !1274
@@ -1301,14 +1301,14 @@ bb.rw:                                            ; preds = %bb.a
   %i.dyf = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.dyg = load ptr, ptr %i.dyf, align 8, !tbaa !1008, !nonnull !72, !align !112
   %i.dyh = getelementptr inbounds nuw i8, ptr %i.dyg, i64 8 ; 2 uses
-  %i.dyi = load ptr, ptr %i.dyh, align 8, !tbaa !125 ; 2 uses
+  %i.dyi = load ptr, ptr %i.dyh, align 8, !tbaa !125 ; 3 uses
   %i.dyj = getelementptr inbounds i8, ptr %i.dyi, i64 -16 ; 2 uses
   %.sroa.0.0.copyload.i7201309 = load <4 x i32>, ptr %i.dyj, align 16, !tbaa !87
   store ptr %i.dyj, ptr %i.dyh, align 8, !tbaa !99
-  %i.dyk = getelementptr inbounds i8, ptr %i.dyi, i64 -32 ; 2 uses
+  %i.dyk = getelementptr inbounds i8, ptr %i.dyi, i64 -32
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1282)
-  %52 = load <4 x i32>, ptr %i.dyk, align 16, !tbaa !87, !noalias !1282
-  %53 = shufflevector <4 x i32> %52, <4 x i32> poison, <2 x i32> <i32 2, i32 3>
+  %52 = getelementptr i8, ptr %i.dyi, i64 -24
+  %53 = load <2 x i32>, ptr %52, align 8, !tbaa !87, !noalias !1282
   %i.dyl = sext <2 x i32> %53 to <2 x i64>
   %i.dym = shufflevector <4 x i32> %.sroa.0.0.copyload.i7201309, <4 x i32> poison, <2 x i32> <i32 2, i32 3>
   %i.dyn = sext <2 x i32> %i.dym to <2 x i64>
@@ -1341,14 +1341,14 @@ bb.ry:                                            ; preds = %bb.a
   %i.dzb = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.dzc = load ptr, ptr %i.dzb, align 8, !tbaa !1008, !nonnull !72, !align !112
   %i.dzd = getelementptr inbounds nuw i8, ptr %i.dzc, i64 8 ; 2 uses
-  %i.dze = load ptr, ptr %i.dzd, align 8, !tbaa !125 ; 2 uses
+  %i.dze = load ptr, ptr %i.dzd, align 8, !tbaa !125 ; 3 uses
   %i.dzf = getelementptr inbounds i8, ptr %i.dze, i64 -16 ; 2 uses
   %.sroa.0.0.copyload.i7221307 = load <4 x i32>, ptr %i.dzf, align 16, !tbaa !87
   store ptr %i.dzf, ptr %i.dzd, align 8, !tbaa !99
-  %i.dzg = getelementptr inbounds i8, ptr %i.dze, i64 -32 ; 2 uses
+  %i.dzg = getelementptr inbounds i8, ptr %i.dze, i64 -32
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1284)
-  %54 = load <4 x i32>, ptr %i.dzg, align 16, !tbaa !87, !noalias !1284
-  %55 = shufflevector <4 x i32> %54, <4 x i32> poison, <2 x i32> <i32 2, i32 3>
+  %54 = getelementptr i8, ptr %i.dze, i64 -24
+  %55 = load <2 x i32>, ptr %54, align 8, !tbaa !87, !noalias !1284
   %i.dzh = zext <2 x i32> %55 to <2 x i64>
   %i.dzi = shufflevector <4 x i32> %.sroa.0.0.copyload.i7221307, <4 x i32> poison, <2 x i32> <i32 2, i32 3>
   %i.dzj = zext <2 x i32> %i.dzi to <2 x i64>

@@ -95,8 +95,8 @@ bb.a:
 ; Function Attrs: inlinehint mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: readwrite) uwtable
 define void @_RINvNtNtNtCs4NRVxsYgnAr_4core9core_arch3x864avx224__mm256_extracti128_si256Kl1_ECsbvBq90rv2US_11rand_chacha(ptr nofree writeonly sret([16 x i8]) align 16 captures(none) initializes((0, 16)) %0, ptr nofree readonly align 32 captures(none) %1) unnamed_addr #1 !guid !15 {
 bb.a:
-  %2 = load <4 x i64>, ptr %1, align 32
-  %3 = shufflevector <4 x i64> %2, <4 x i64> poison, <2 x i32> <i32 2, i32 3>
+  %2 = getelementptr i8, ptr %1, i64 16
+  %3 = load <2 x i64>, ptr %2, align 16
   store <2 x i64> %3, ptr %0, align 16
   ret void
 }

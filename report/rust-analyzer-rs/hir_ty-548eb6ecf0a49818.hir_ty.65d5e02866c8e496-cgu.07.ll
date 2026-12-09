@@ -205,15 +205,15 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
   %i.r = shl i64 %index, 3
   %next.gep = getelementptr i8, ptr %i.h, i64 %i.r
-  %wide.vec = load <8 x i32>, ptr %next.gep, align 4, !alias.scope !9603, !noalias !9601
-  %2 = shufflevector <8 x i32> %wide.vec, <8 x i32> poison, <2 x i32> <i32 6, i32 7>
+  %2 = getelementptr i8, ptr %next.gep, i64 24
+  %3 = load <2 x i32>, ptr %2, align 4, !alias.scope !9603, !noalias !9601
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.s = icmp eq i64 %index.next, %n.vec
   br i1 %i.s, label %middle.block, label %vector.body, !llvm.loop !9594
 
 middle.block:                                     ; preds = %vector.body
   store i32 0, ptr %.val.i.i, align 4, !alias.scope !9604, !noalias !9605
-  store <2 x i32> %2, ptr %.sroa.4.0..val.sroa_idx.i.i, align 4, !alias.scope !9604, !noalias !9605
+  store <2 x i32> %3, ptr %.sroa.4.0..val.sroa_idx.i.i, align 4, !alias.scope !9604, !noalias !9605
   %cmp.n = icmp eq i64 %i.n, %n.vec
   br i1 %cmp.n, label %_RNvYNCINvXsg_NtNtCs8K4cjrcxBsw_6hir_ty11next_solver8internerNtBb_10DbInternerNtNtCs1nWGUjlayfI_19ra_ap_rustc_type_ir8interner8Interner21for_each_blanket_implNCNCNvMs_NtNtCshbspv01vNlV_29ra_ap_rustc_next_trait_solver5solve11trait_goalsINtNtB2G_9eval_ctxt8EvalCtxtNtNtBd_6solver13SolverContextBW_E52disqualify_auto_trait_candidate_due_to_possible_impl00E0INtNtNtCshzWfHUSfYae_4core3ops8function6FnOnceTRNtNtBf_17method_resolution10TraitImplsEE9call_onceBf_.exit, label %.lr.ph.i.i.preheader
 
