@@ -205,15 +205,9 @@ middle.block:                                     ; preds = %vector.body
   %.ph561 = phi <2 x float> [ splat (float f0xFF7FFFFF), %.lr.ph.preheader ], [ %i.cf, %middle.block ]
   br label %.lr.ph
 
-.preheader293.loopexit:                           ; preds = %.lr.ph
-  %7 = extractelement <2 x float> %i.cs, i64 1
-  %8 = extractelement <2 x float> %i.cs, i64 0
-  br label %.preheader293
-
-.preheader293:                                    ; preds = %.preheader293.loopexit, %bb.a
-  %.0271.lcssa = phi float [ f0xFF7FFFFF, %bb.a ], [ %7, %.preheader293.loopexit ]
-  %.0268.lcssa = phi float [ f0xFF7FFFFF, %bb.a ], [ %8, %.preheader293.loopexit ]
-  %i.cg = phi <2 x float> [ splat (float f0x7F7FFFFF), %bb.a ], [ %i.cr, %.preheader293.loopexit ] ; 3 uses
+.preheader293:                                    ; preds = %.lr.ph, %bb.a
+  %7 = phi <2 x float> [ splat (float f0x7F7FFFFF), %bb.a ], [ %i.cr, %.lr.ph ] ; 2 uses
+  %i.cg = phi <2 x float> [ splat (float f0xFF7FFFFF), %bb.a ], [ %i.cs, %.lr.ph ]
   %i.ch = icmp sgt i32 %3, 0                      ; 4 uses
   br i1 %i.ch, label %.lr.ph303, label %.preheader293..preheader292_crit_edge
 
@@ -222,21 +216,16 @@ middle.block:                                     ; preds = %vector.body
   br label %.preheader292
 
 .lr.ph303:                                        ; preds = %.preheader293
-  %9 = extractelement <2 x float> %i.cg, i64 0
-  %10 = fsub reassoc nsz arcp contract afn float %.0268.lcssa, %9
   %i.ci = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 176), align 8, !tbaa !218
   %.val.i = load ptr, ptr %i.ci, align 8, !tbaa !221 ; 3 uses
   %i.cj = getelementptr inbounds nuw i8, ptr %.val.i, i64 8 ; 2 uses
-  %11 = extractelement <2 x float> %i.cg, i64 1
-  %12 = fsub reassoc nsz arcp contract afn float %.0271.lcssa, %11
+  %8 = fsub reassoc nsz arcp contract afn <2 x float> %i.cg, %7
   %.val.i.promoted = load i64, ptr %.val.i, align 8, !tbaa !223
   %.promoted = load i64, ptr %i.cj, align 8, !tbaa !224
   %i.ck = zext nneg i32 %3 to i64                 ; 3 uses
   %i.cl = shl nuw nsw i64 %i.ck, 3                ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr align 4 %i.d, i8 0, i64 %i.cl, i1 false), !tbaa !82
   tail call void @llvm.memset.p0.i64(ptr align 4 %i.c, i8 0, i64 %i.cl, i1 false), !tbaa !82
-  %13 = insertelement <2 x float> poison, float %10, i64 0
-  %14 = insertelement <2 x float> %13, float %12, i64 1
   br label %bb.b
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader560, %.lr.ph
@@ -248,10 +237,10 @@ middle.block:                                     ; preds = %vector.body
   %i.cp = getelementptr inbounds nuw i8, ptr %i.co, i64 4
   %i.cq = load <2 x float>, ptr %i.cp, align 4, !tbaa !82 ; 2 uses
   %i.cr = tail call reassoc nsz arcp contract afn <2 x float> @llvm.minnum.v2f32(<2 x float> %i.cq, <2 x float> %i.cm) ; 2 uses
-  %i.cs = tail call reassoc nsz arcp contract afn <2 x float> @llvm.maxnum.v2f32(<2 x float> %i.cq, <2 x float> %i.cn) ; 3 uses
+  %i.cs = tail call reassoc nsz arcp contract afn <2 x float> @llvm.maxnum.v2f32(<2 x float> %i.cq, <2 x float> %i.cn) ; 2 uses
   %i.ct = add nuw i64 %.0275294, 1                ; 2 uses
   %exitcond.not = icmp eq i64 %i.ct, %i.i
-  br i1 %exitcond.not, label %.preheader293.loopexit, label %.lr.ph, !llvm.loop !199
+  br i1 %exitcond.not, label %.preheader293, label %.lr.ph, !llvm.loop !199
 
 ..preheader292_crit_edge:                         ; preds = %bb.b
   store i64 %i.dl, ptr %.val.i, align 8, !tbaa !223
@@ -303,7 +292,7 @@ bb.b:                                             ; preds = %.lr.ph303, %bb.b
   %i.di = lshr i64 %i.dd, 26
   %i.dj = xor i64 %i.di, %i.dh
   %i.dk = xor i64 %i.dj, %i.dd
-  %i.dl = xor i64 %i.dk, %i.dg                    ; 6 uses
+  %i.dl = xor i64 %i.dk, %i.dg                    ; 5 uses
   %i.dm = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %indvars.iv
   %i.dn = shl i64 %i.dd, 23
   %i.do = xor i64 %i.dn, %i.dd                    ; 2 uses
@@ -312,17 +301,18 @@ bb.b:                                             ; preds = %.lr.ph303, %bb.b
   %i.dr = xor i64 %i.dp, %i.dq
   %i.ds = xor i64 %i.dr, %i.do
   %i.dt = xor i64 %i.ds, %i.dl                    ; 3 uses
-  %15 = add i64 %i.dl, %i.dd
-  %16 = add i64 %i.dt, %i.dl
-  %i.du = insertelement <2 x i64> poison, i64 %15, i64 0
-  %i.dv = insertelement <2 x i64> %i.du, i64 %16, i64 1
-  %i.dw = lshr <2 x i64> %i.dv, splat (i64 41)
+  %9 = insertelement <2 x i64> poison, i64 %i.dl, i64 0
+  %10 = shufflevector <2 x i64> %9, <2 x i64> poison, <2 x i32> zeroinitializer
+  %i.du = insertelement <2 x i64> poison, i64 %i.dd, i64 0
+  %i.dv = insertelement <2 x i64> %i.du, i64 %i.dt, i64 1
+  %11 = add <2 x i64> %10, %i.dv
+  %i.dw = lshr <2 x i64> %11, splat (i64 41)
   %i.dx = trunc nuw nsw <2 x i64> %i.dw to <2 x i32>
   %i.dy = or disjoint <2 x i32> %i.dx, splat (i32 1065353216)
   %i.dz = bitcast <2 x i32> %i.dy to <2 x float>
   %i.ea = fadd reassoc nsz arcp contract afn <2 x float> %i.dz, splat (float -1.000000e+00)
-  %i.eb = fmul reassoc nsz arcp contract afn <2 x float> %i.ea, %14
-  %i.ec = fadd reassoc nsz arcp contract afn <2 x float> %i.eb, %i.cg
+  %i.eb = fmul reassoc nsz arcp contract afn <2 x float> %i.ea, %8
+  %i.ec = fadd reassoc nsz arcp contract afn <2 x float> %i.eb, %7
   %i.ed = fmul reassoc nsz arcp contract afn <2 x float> %i.ec, splat (float f0x3F666666)
   store <2 x float> %i.ed, ptr %i.dm, align 4, !tbaa !82
   %i.ee = getelementptr inbounds nuw [4 x i8], ptr %6, i64 %indvars.iv
@@ -725,13 +715,13 @@ declare void @llvm.masked.store.v8f32.p0(<8 x float>, ptr captures(none), <8 x i
 declare void @llvm.masked.scatter.v8f32.v8p0(<8 x float>, <8 x ptr>, <8 x i1>) #20
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x float> @llvm.sqrt.v2f32(<2 x float>) #8
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x float> @llvm.minnum.v2f32(<2 x float>, <2 x float>) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x float> @llvm.maxnum.v2f32(<2 x float>, <2 x float>) #8
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <2 x float> @llvm.sqrt.v2f32(<2 x float>) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <16 x float> @llvm.sqrt.v16f32(<16 x float>) #8

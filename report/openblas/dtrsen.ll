@@ -202,7 +202,7 @@ bb.bg:                                            ; preds = %bb.bc
   br label %bb.bh
 
 bb.bh:                                            ; preds = %.sink.split346, %bb.ba, %bb.av, %bb.ak
-  %i.gd = load i32, ptr %3, align 4, !tbaa !19    ; 9 uses
+  %i.gd = load i32, ptr %3, align 4, !tbaa !19    ; 8 uses
   %.not256305 = icmp slt i32 %i.gd, 1
   br i1 %.not256305, label %._crit_edge314, label %iter.check
 
@@ -210,7 +210,7 @@ iter.check:                                       ; preds = %bb.bh
   %i.ge = add i32 %i.m, 1                         ; 15 uses
   %i.gf = add nuw i32 %i.gd, 1
   %wide.trip.count324 = zext i32 %i.gf to i64     ; 4 uses
-  %i.gg = zext nneg i32 %i.gd to i64              ; 5 uses
+  %i.gg = zext nneg i32 %i.gd to i64              ; 6 uses
   %min.iters.check = icmp ult i32 %i.gd, 4
   br i1 %min.iters.check, label %vec.epilog.scalar.ph.preheader, label %vector.scevcheck
 
@@ -443,8 +443,7 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
 
 .lr.ph313.preheader:                              ; preds = %._crit_edge309
   %i.ka = sext i32 %i.m to i64                    ; 3 uses
-  %wide.trip.count329 = zext nneg i32 %i.gd to i64
-  %i.kb = add nsw i64 %wide.trip.count329, -1     ; 3 uses
+  %i.kb = add nsw i64 %i.gg, -1                   ; 3 uses
   %xtraiter390 = and i64 %i.kb, 1
   %i.kc = icmp eq i32 %i.gd, 2
   br i1 %i.kc, label %.lr.ph313.epil.preheader, label %.lr.ph313.preheader.new

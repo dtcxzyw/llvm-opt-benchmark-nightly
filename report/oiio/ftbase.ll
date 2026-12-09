@@ -205,9 +205,8 @@ bb.a:
   br i1 %.not, label %.loopexit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %3 = insertelement <2 x i64> poison, i64 %1, i64 0
-  %4 = insertelement <2 x i64> %3, i64 %2, i64 1
-  %5 = sdiv <2 x i64> %4, splat (i64 2)           ; 3 uses
+  %3 = sdiv i64 %1, 2                             ; 3 uses
+  %4 = sdiv i64 %2, 2                             ; 3 uses
   %.off = add i64 %1, 1
   %i.a = icmp ult i64 %.off, 3
   %.off117 = add i64 %2, 1
@@ -238,16 +237,16 @@ bb.e:                                             ; preds = %bb.c
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !181
   %i.l = icmp eq i32 %i.c, 0                      ; 3 uses
-  %6 = extractelement <2 x i64> %5, i64 0         ; 2 uses
-  %i.m = shl i64 %6, 32
+  %i.m = shl i64 %3, 32
   %i.n = ashr exact i64 %i.m, 32
-  %.021.i = tail call i64 @llvm.abs.i64(i64 %6, i1 true)
+  %.021.i = tail call i64 @llvm.abs.i64(i64 %3, i1 true)
   %i.o = icmp slt i64 %1, -1
-  %7 = extractelement <2 x i64> %5, i64 1         ; 2 uses
-  %i.p = shl i64 %7, 32
+  %i.p = shl i64 %4, 32
   %i.q = ashr exact i64 %i.p, 32
-  %.021.i137 = tail call i64 @llvm.abs.i64(i64 %7, i1 true)
+  %.021.i137 = tail call i64 @llvm.abs.i64(i64 %4, i1 true)
   %i.r = icmp slt i64 %2, -1
+  %5 = insertelement <2 x i64> poison, i64 %3, i64 0
+  %6 = insertelement <2 x i64> %5, i64 %4, i64 1
   br label %bb.f
 
 bb.f:                                             ; preds = %.lr.ph189, %._crit_edge
@@ -578,7 +577,7 @@ bb.ab:                                            ; preds = %bb.u, %FT_MulDiv.ex
 .lr.ph:                                           ; preds = %bb.ab
   %i.gv = insertelement <2 x i64> poison, i64 %.sroa.0.2, i64 0
   %i.gw = insertelement <2 x i64> %i.gv, i64 %.sroa.11.1, i64 1
-  %i.gx = add nsw <2 x i64> %i.gw, %5
+  %i.gx = add nsw <2 x i64> %i.gw, %6
   br label %bb.ac
 
 bb.ac:                                            ; preds = %.lr.ph, %bb.ac

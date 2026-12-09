@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.e
   %i.ab = getelementptr inbounds nuw [16 x i8], ptr %i.y, i64 %i.z
   %i.ac = getelementptr inbounds i8, ptr %i.ab, i64 -16 ; 2 uses
-  %i.ad = load <2 x double>, ptr %i.ac, align 8   ; 4 uses
+  %i.ad = load <2 x double>, ptr %i.ac, align 8   ; 3 uses
   %i.ae = load <2 x i64>, ptr %i.y, align 8, !tbaa !632
   store <2 x i64> %i.ae, ptr %i.ac, align 8, !tbaa !632
   %.idx = shl nuw nsw i64 %i.z, 4
@@ -262,10 +262,7 @@ bb.h:                                             ; preds = %bb.g, %._crit_edge.
   %i.bg = getelementptr inbounds nuw i8, ptr %5, i64 8
   store <2 x double> %i.ad, ptr %5, align 16
   %.not.i.i = icmp eq i64 %.0.lcssa.i.i.i, 0
-  %bc = bitcast <2 x double> %i.ad to <2 x i64>
-  %7 = extractelement <2 x i64> %bc, i64 0
   %bc28 = bitcast <2 x double> %i.ad to <2 x i64>
-  %8 = extractelement <2 x i64> %bc28, i64 1
   br i1 %.not.i.i, label %_ZSt10__pop_heapIPSt4pairIN6duckdb9HeapEntryIdEES3_EN9__gnu_cxx5__ops15_Iter_comp_iterIPFbRKS4_SA_EEEEvT_SE_SE_RT0_.exit.i, label %.lr.ph.i.i.preheader.i.i
 
 .lr.ph.i.i.preheader.i.i:                         ; preds = %bb.h, %.thread.i.i
@@ -290,18 +287,16 @@ bb.i:                                             ; preds = %.lr.ph.i.i.i.i
 
 .critedge.loopexit.i.i.i.i:                       ; preds = %bb.i, %.lr.ph.i.i.i.i
   %.013.lcssa.ph.i.i.i.i = phi i64 [ %.01316.i.i.i.i, %.lr.ph.i.i.i.i ], [ 0, %bb.i ]
-  %.pre.i.i.i.i = load i64, ptr %5, align 16, !tbaa !632
+  %7 = load <2 x i64>, ptr %5, align 16
   %.pre20.i.i.i.i = load i64, ptr %i.bh, align 8, !tbaa !632
+  %8 = insertelement <2 x i64> %7, i64 %.pre20.i.i.i.i, i64 1
   br label %_ZSt10__pop_heapIPSt4pairIN6duckdb9HeapEntryIdEES3_EN9__gnu_cxx5__ops15_Iter_comp_iterIPFbRKS4_SA_EEEEvT_SE_SE_RT0_.exit.i
 
 _ZSt10__pop_heapIPSt4pairIN6duckdb9HeapEntryIdEES3_EN9__gnu_cxx5__ops15_Iter_comp_iterIPFbRKS4_SA_EEEEvT_SE_SE_RT0_.exit.i: ; preds = %.critedge.loopexit.i.i.i.i, %bb.h
-  %9 = phi i64 [ %8, %bb.h ], [ %.pre20.i.i.i.i, %.critedge.loopexit.i.i.i.i ]
-  %10 = phi i64 [ %7, %bb.h ], [ %.pre.i.i.i.i, %.critedge.loopexit.i.i.i.i ]
   %.013.lcssa.i.i.i.i = phi i64 [ 0, %bb.h ], [ %.013.lcssa.ph.i.i.i.i, %.critedge.loopexit.i.i.i.i ]
-  %11 = getelementptr inbounds [16 x i8], ptr %i.y, i64 %.013.lcssa.i.i.i.i ; 2 uses
-  store i64 %10, ptr %11, align 8, !tbaa !632
-  %12 = getelementptr inbounds nuw i8, ptr %11, i64 8
-  store i64 %9, ptr %12, align 8, !tbaa !632
+  %9 = phi <2 x i64> [ %bc28, %bb.h ], [ %8, %.critedge.loopexit.i.i.i.i ]
+  %10 = getelementptr inbounds [16 x i8], ptr %i.y, i64 %.013.lcssa.i.i.i.i
+  store <2 x i64> %9, ptr %10, align 8, !tbaa !632
   call void @llvm.lifetime.end.p0(ptr nonnull %5)
   %.pre = load ptr, ptr %i.e, align 8, !tbaa !1066
   %.pre26 = load i64, ptr %i.a, align 8, !tbaa !1067
@@ -704,7 +699,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.e
   %i.ab = getelementptr inbounds nuw [16 x i8], ptr %i.y, i64 %i.z
   %i.ac = getelementptr inbounds i8, ptr %i.ab, i64 -16 ; 2 uses
-  %i.ad = load <2 x double>, ptr %i.ac, align 8   ; 4 uses
+  %i.ad = load <2 x double>, ptr %i.ac, align 8   ; 3 uses
   %i.ae = load <2 x i64>, ptr %i.y, align 8, !tbaa !632
   store <2 x i64> %i.ae, ptr %i.ac, align 8, !tbaa !632
   %.idx = shl nuw nsw i64 %i.z, 4
@@ -761,10 +756,7 @@ bb.h:                                             ; preds = %bb.g, %._crit_edge.
   %i.bg = getelementptr inbounds nuw i8, ptr %5, i64 8
   store <2 x double> %i.ad, ptr %5, align 16
   %.not.i.i = icmp eq i64 %.0.lcssa.i.i.i, 0
-  %bc = bitcast <2 x double> %i.ad to <2 x i64>
-  %7 = extractelement <2 x i64> %bc, i64 0
   %bc28 = bitcast <2 x double> %i.ad to <2 x i64>
-  %8 = extractelement <2 x i64> %bc28, i64 1
   br i1 %.not.i.i, label %_ZSt10__pop_heapIPSt4pairIN6duckdb9HeapEntryIdEES3_EN9__gnu_cxx5__ops15_Iter_comp_iterIPFbRKS4_SA_EEEEvT_SE_SE_RT0_.exit.i, label %.lr.ph.i.i.preheader.i.i
 
 .lr.ph.i.i.preheader.i.i:                         ; preds = %bb.h, %.thread.i.i
@@ -789,18 +781,16 @@ bb.i:                                             ; preds = %.lr.ph.i.i.i.i
 
 .critedge.loopexit.i.i.i.i:                       ; preds = %bb.i, %.lr.ph.i.i.i.i
   %.013.lcssa.ph.i.i.i.i = phi i64 [ %.01316.i.i.i.i, %.lr.ph.i.i.i.i ], [ 0, %bb.i ]
-  %.pre.i.i.i.i = load i64, ptr %5, align 16, !tbaa !632
+  %7 = load <2 x i64>, ptr %5, align 16
   %.pre20.i.i.i.i = load i64, ptr %i.bh, align 8, !tbaa !632
+  %8 = insertelement <2 x i64> %7, i64 %.pre20.i.i.i.i, i64 1
   br label %_ZSt10__pop_heapIPSt4pairIN6duckdb9HeapEntryIdEES3_EN9__gnu_cxx5__ops15_Iter_comp_iterIPFbRKS4_SA_EEEEvT_SE_SE_RT0_.exit.i
 
 _ZSt10__pop_heapIPSt4pairIN6duckdb9HeapEntryIdEES3_EN9__gnu_cxx5__ops15_Iter_comp_iterIPFbRKS4_SA_EEEEvT_SE_SE_RT0_.exit.i: ; preds = %.critedge.loopexit.i.i.i.i, %bb.h
-  %9 = phi i64 [ %8, %bb.h ], [ %.pre20.i.i.i.i, %.critedge.loopexit.i.i.i.i ]
-  %10 = phi i64 [ %7, %bb.h ], [ %.pre.i.i.i.i, %.critedge.loopexit.i.i.i.i ]
   %.013.lcssa.i.i.i.i = phi i64 [ 0, %bb.h ], [ %.013.lcssa.ph.i.i.i.i, %.critedge.loopexit.i.i.i.i ]
-  %11 = getelementptr inbounds [16 x i8], ptr %i.y, i64 %.013.lcssa.i.i.i.i ; 2 uses
-  store i64 %10, ptr %11, align 8, !tbaa !632
-  %12 = getelementptr inbounds nuw i8, ptr %11, i64 8
-  store i64 %9, ptr %12, align 8, !tbaa !632
+  %9 = phi <2 x i64> [ %bc28, %bb.h ], [ %8, %.critedge.loopexit.i.i.i.i ]
+  %10 = getelementptr inbounds [16 x i8], ptr %i.y, i64 %.013.lcssa.i.i.i.i
+  store <2 x i64> %9, ptr %10, align 8, !tbaa !632
   call void @llvm.lifetime.end.p0(ptr nonnull %5)
   %.pre = load ptr, ptr %i.e, align 8, !tbaa !1312
   %.pre26 = load i64, ptr %i.a, align 8, !tbaa !1313

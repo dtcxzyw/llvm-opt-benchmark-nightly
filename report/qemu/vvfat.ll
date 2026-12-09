@@ -205,7 +205,6 @@ bb.ar:                                            ; preds = %bb.aq
 
 .critedge3.i:                                     ; preds = %bb.ar, %bb.aq, %.preheader.i
   %.16496.lcssa.i = phi i32 [ 2, %.preheader.i ], [ 1, %bb.aq ], [ 0, %bb.ar ] ; 2 uses
-  %4 = add nuw nsw i32 %.062.lcssa.i, 1
   %i.hd = zext nneg i32 %.062.lcssa.i to i64
   %i.he = getelementptr inbounds nuw i8, ptr %3, i64 %i.hd
   store i8 46, ptr %i.he, align 1
@@ -214,11 +213,14 @@ bb.ar:                                            ; preds = %bb.aq
   %i.hh = zext nneg i32 %i.hg to i64
   %i.hi = getelementptr inbounds nuw i8, ptr %3, i64 %i.hh
   store i8 0, ptr %i.hi, align 1
-  %i.hj = zext nneg i32 %.16496.lcssa.i to i64
+  %4 = zext nneg i32 %.16496.lcssa.i to i64
+  %i.hj = zext nneg i32 %.062.lcssa.i to i64
+  %5 = getelementptr i8, ptr %3, i64 %i.hj
+  %invariant.gep109.sink.i = getelementptr i8, ptr %5, i64 1
   br label %bb.as
 
 bb.as:                                            ; preds = %bb.ax, %.critedge3.i
-  %indvars.iv101.i = phi i64 [ %i.hj, %.critedge3.i ], [ %indvars.iv.next102.i, %bb.ax ] ; 4 uses
+  %indvars.iv101.i = phi i64 [ %4, %.critedge3.i ], [ %indvars.iv.next102.i, %bb.ax ] ; 4 uses
   %i.hk = getelementptr i8, ptr %i.cf, i64 %indvars.iv101.i
   %i.hl = getelementptr i8, ptr %i.hk, i64 8
   %i.hm = load i8, ptr %i.hl, align 1             ; 4 uses
@@ -261,10 +263,7 @@ bb.aw:                                            ; preds = %bb.av
 
 bb.ax:                                            ; preds = %bb.aw, %bb.av
   %.sink109.i = phi i8 [ %i.hy, %bb.aw ], [ %i.hm, %bb.av ]
-  %5 = trunc nuw nsw i64 %indvars.iv101.i to i32
-  %6 = add i32 %4, %5
-  %7 = sext i32 %6 to i64
-  %i.hz = getelementptr inbounds i8, ptr %3, i64 %7
+  %i.hz = getelementptr i8, ptr %invariant.gep109.sink.i, i64 %indvars.iv101.i
   store i8 %.sink109.i, ptr %i.hz, align 1
   %indvars.iv.next102.i = add nsw i64 %indvars.iv101.i, -1
   %i.ia = icmp sgt i64 %indvars.iv101.i, 0
