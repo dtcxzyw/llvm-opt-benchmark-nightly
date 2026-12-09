@@ -1,0 +1,80 @@
+diff --git a/llvm/lib/Transforms/InstCombine/InstCombineSelect.cpp b/llvm/lib/Transforms/InstCombine/InstCombineSelect.cpp
+index 851aba86a54d4c..e3c565cb739890 100644
+--- a/llvm/lib/Transforms/InstCombine/InstCombineSelect.cpp
++++ b/llvm/lib/Transforms/InstCombine/InstCombineSelect.cpp
+@@ -2376,7 +2376,12 @@ Value *InstCombinerImpl::foldSelectWithConstOpToBinOp(ICmpInst *Cmp,
+     Predicate = ICmpInst::getInversePredicate(Predicate);
+   }
+ 
+-  if (!match(FalseVal, m_Constant(C3)) || !TrueVal->hasOneUse())
++  if (!match(FalseVal, m_Constant(C3)))
++    return nullptr;
++
++  bool HasMultipleUses = !TrueVal->hasOneUse();
++  if (HasMultipleUses &&
++      !match(TrueVal, m_Xor(m_Specific(X), m_AllOnesForbidPoison())))
+     return nullptr;
+ 
+   bool IsIntrinsic;
+@@ -2425,6 +2430,12 @@ Value *InstCombinerImpl::foldSelectWithConstOpToBinOp(ICmpInst *Cmp,
+   }
+ 
+   Intrinsic::ID MinMaxID = getMinMaxIntrinsic(SPF);
++  // ~min/max(X, C) == max/min(~X, ~C). Reuse the complemented select arms
++  // even when ~X has other uses.
++  if (HasMultipleUses)
++    return Builder.CreateBinaryIntrinsic(getInverseMinMaxIntrinsic(MinMaxID),
++                                         TrueVal, FalseVal);
++
+   Value *MinMax = Builder.CreateBinaryIntrinsic(MinMaxID, X, RHS);
+   if (IsIntrinsic)
+     return Builder.CreateBinaryIntrinsic(Opcode, MinMax, C2);
+diff --git a/llvm/test/Transforms/InstCombine/sub-minmax.ll b/llvm/test/Transforms/InstCombine/sub-minmax.ll
+index c5af57449bf719..c193546446da90 100644
+--- a/llvm/test/Transforms/InstCombine/sub-minmax.ll
++++ b/llvm/test/Transforms/InstCombine/sub-minmax.ll
+@@ -268,6 +268,44 @@ define i32 @max_na_bi_minux_na_use2(i32 %A, i32 %Bi) {
+   ret i32 %x
+ }
+ 
++define i32 @max_na_bi_minux_na_use_inverted(i32 %A) {
++; CHECK-LABEL: define {{[^@]+}}@max_na_bi_minux_na_use_inverted
++; CHECK-SAME: (i32 [[A:%.*]]) {
++; CHECK-NEXT:    [[TMP1:%.*]] = call i32 @llvm.umax.i32(i32 [[A]], i32 -32)
++; CHECK-NEXT:    [[L1:%.*]] = xor i32 [[TMP1]], -1
++; CHECK-NEXT:    [[X:%.*]] = sub i32 [[A]], [[TMP1]]
++; CHECK-NEXT:    call void @use32(i32 [[L1]])
++; CHECK-NEXT:    ret i32 [[X]]
++;
++  %not = xor i32 %A, -1
++  %l0 = icmp ult i32 %not, 31
++  %inv = xor i1 %l0, true
++  %l1 = select i1 %inv, i32 31, i32 %not
++  %x = sub i32 %l1, %not
++  call void @use32(i32 %l1)
++  ret i32 %x
++}
++
++define i32 @max_na_bi_minux_na_use2_inverted(i32 %A) {
++; CHECK-LABEL: define {{[^@]+}}@max_na_bi_minux_na_use2_inverted
++; CHECK-SAME: (i32 [[A:%.*]]) {
++; CHECK-NEXT:    [[NOT:%.*]] = xor i32 [[A]], -1
++; CHECK-NEXT:    [[L1:%.*]] = call i32 @llvm.umin.i32(i32 [[NOT]], i32 31)
++; CHECK-NEXT:    [[X:%.*]] = sub i32 [[L1]], [[NOT]]
++; CHECK-NEXT:    call void @use32(i32 [[L1]])
++; CHECK-NEXT:    call void @use32(i32 [[NOT]])
++; CHECK-NEXT:    ret i32 [[X]]
++;
++  %not = xor i32 %A, -1
++  %l0 = icmp ult i32 %not, 31
++  %inv = xor i1 %l0, true
++  %l1 = select i1 %inv, i32 31, i32 %not
++  %x = sub i32 %l1, %not
++  call void @use32(i32 %l1)
++  call void @use32(i32 %not)
++  ret i32 %x
++}
++
+ define i32 @na_minus_max_na_bi_use2(i32 %A, i32 %Bi) {
+ ; CHECK-LABEL: define {{[^@]+}}@na_minus_max_na_bi_use2
+ ; CHECK-SAME: (i32 [[A:%.*]], i32 [[BI:%.*]]) {
