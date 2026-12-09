@@ -204,11 +204,10 @@ scalar.ph:                                        ; preds = %vector.body
   %i.as = lshr i64 %1, 1
   %i.at = and i64 %i.as, %.neg
   %i.au = xor i64 %i.at, %i.ao
-  %2 = zext nneg i64 %i.au to i128
-  %3 = shl nuw nsw i128 %2, 64
-  %4 = zext i64 %i.ar to i128
-  %5 = or disjoint i128 %3, %4
-  ret i128 %5
+  %2 = insertelement <2 x i64> poison, i64 %i.ar, i64 0
+  %3 = insertelement <2 x i64> %2, i64 %i.au, i64 1
+  %4 = bitcast <2 x i64> %3 to i128
+  ret i128 %4
 }
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
@@ -218,7 +217,7 @@ declare i64 @llvm.vector.reduce.xor.v16i64(<16 x i64>) #2
 declare i64 @llvm.vector.reduce.xor.v2i64(<2 x i64>) #2
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind sspstrong willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
-attributes #1 = { nofree norecurse nosync nounwind sspstrong memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
+attributes #1 = { nofree norecurse nosync nounwind sspstrong memory(none) uwtable "min-legal-vector-width"="128" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
 attributes #2 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
 
 !llvm.module.flags = !{!0, !1, !2, !3, !4, !5}

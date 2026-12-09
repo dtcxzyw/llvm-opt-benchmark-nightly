@@ -202,11 +202,11 @@ begin_hunk_0
 @796 = private unnamed_addr constant [6 x i8] c"freg32", align 1
 @797 = private unnamed_addr constant [6 x i8] c"freg64", align 1
 @switch.table._RNvXNtNtNtNtCsefoF4u9kbII_5wasmi6engine8executor7handler4cellNtB2_9CellErrorNtNtCskKLDkoKarTP_4core3fmt7Display3fmt = private unnamed_addr constant [3 x i8] c"\10\11%", align 8
-@switch.table._RNvXNtNtNtNtCsefoF4u9kbII_5wasmi6engine8executor7handler4cellNtB2_9CellErrorNtNtCskKLDkoKarTP_4core3fmt7Display3fmt.109 = private unnamed_addr constant [3 x ptr] [ptr @27, ptr @28, ptr @29], align 8
+@switch.table._RNvXNtNtNtNtCsefoF4u9kbII_5wasmi6engine8executor7handler4cellNtB2_9CellErrorNtNtCskKLDkoKarTP_4core3fmt7Display3fmt.111 = private unnamed_addr constant [3 x ptr] [ptr @27, ptr @28, ptr @29], align 8
 @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtCs6kx5fqqPdgs_8wasmi_ir5error5ErrorNtB6_5Debug3fmtCsefoF4u9kbII_5wasmi = private unnamed_addr constant [3 x i8] c"\14\14\16", align 8
-@switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtCs6kx5fqqPdgs_8wasmi_ir5error5ErrorNtB6_5Debug3fmtCsefoF4u9kbII_5wasmi.110 = private unnamed_addr constant [3 x ptr] [ptr @30, ptr @31, ptr @32], align 8
+@switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtCs6kx5fqqPdgs_8wasmi_ir5error5ErrorNtB6_5Debug3fmtCsefoF4u9kbII_5wasmi.112 = private unnamed_addr constant [3 x ptr] [ptr @30, ptr @31, ptr @32], align 8
 @switch.table._RNvXs7_NtCs5zeGauAcNNa_10wasmi_core5valueNtB5_7ValTypeNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt = private unnamed_addr constant [7 x i8] c"\03\03\03\03\04\07\09", align 8
-@switch.table._RNvXs7_NtCs5zeGauAcNNa_10wasmi_core5valueNtB5_7ValTypeNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.111 = private unnamed_addr constant [7 x ptr] [ptr @730, ptr @731, ptr @732, ptr @733, ptr @734, ptr @735, ptr @736], align 8
+@switch.table._RNvXs7_NtCs5zeGauAcNNa_10wasmi_core5valueNtB5_7ValTypeNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.113 = private unnamed_addr constant [7 x ptr] [ptr @730, ptr @731, ptr @732, ptr @733, ptr @734, ptr @735, ptr @736], align 8
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: readwrite) uwtable
 define hidden void @_RINvMNtCsefoF4u9kbII_5wasmi5valueNtB3_3Val14from_raw_partsRNtNtNtB5_5store5inner10StoreInnerEB5_(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) %0, i64 noundef %1, i64 noundef %2, i8 noundef range(i8 0, 7) %3, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(1584) %4) unnamed_addr #0 {
@@ -609,7 +609,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !1170, !noundef !5
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXNtNtNtNtCsefoF4u9kbII_5wasmi6engine8executor7handler4cellNtB2_9CellErrorNtNtCskKLDkoKarTP_4core3fmt7Display3fmt.109, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXNtNtNtNtCsefoF4u9kbII_5wasmi6engine8executor7handler4cellNtB2_9CellErrorNtNtCskKLDkoKarTP_4core3fmt7Display3fmt.111, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCskKLDkoKarTP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -1012,7 +1012,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !1223, !noundef !5
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtCs6kx5fqqPdgs_8wasmi_ir5error5ErrorNtB6_5Debug3fmtCsefoF4u9kbII_5wasmi.110, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtCs6kx5fqqPdgs_8wasmi_ir5error5ErrorNtB6_5Debug3fmtCsefoF4u9kbII_5wasmi.112, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCskKLDkoKarTP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -1377,15 +1377,10 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: readwrite) uwtable
 define hidden void @_RNvXs4_NtCs5zeGauAcNNa_10wasmi_core5typedNtB5_11TypedRawValINtNtCskKLDkoKarTP_4core7convert4FromNtNtB7_5value4V128E4fromCsefoF4u9kbII_5wasmi(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) initializes((0, 17)) %0, ptr noalias nofree noundef readonly align 1 captures(none) dead_on_return dereferenceable(16) %1) unnamed_addr #0 {
 bb.a:
-  %.val = load i128, ptr %1, align 1              ; 2 uses
-  %2 = trunc i128 %.val to i64
-  %3 = lshr i128 %.val, 64
-  %4 = trunc nuw i128 %3 to i64
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 4, ptr %i.a, align 8
-  store i64 %2, ptr %0, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %4, ptr %5, align 8
+  %2 = load <2 x i64>, ptr %1, align 1
+  store <2 x i64> %2, ptr %0, align 8
   ret void
 }
 
@@ -1588,7 +1583,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !1266, !noundef !5
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs7_NtCs5zeGauAcNNa_10wasmi_core5valueNtB5_7ValTypeNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.111, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs7_NtCs5zeGauAcNNa_10wasmi_core5valueNtB5_7ValTypeNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.113, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCskKLDkoKarTP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext)
   ret i1 %i.d

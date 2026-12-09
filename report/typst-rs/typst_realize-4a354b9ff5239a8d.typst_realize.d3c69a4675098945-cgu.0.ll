@@ -205,9 +205,9 @@ bb.bv:                                            ; preds = %.noexc137, %.noexc1
 
 bb.bw:                                            ; preds = %.noexc138
   %i.hf = getelementptr inbounds nuw i8, ptr %i.gs, i64 16
-  %4 = load i128, ptr %i.hf, align 16, !alias.scope !2816, !noalias !2815, !noundef !9
+  %4 = load <2 x i64>, ptr %i.hf, align 16, !alias.scope !2816, !noalias !2815, !noundef !9
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l), !noalias !2819
-  store i128 %4, ptr %i.l, align 16, !noalias !2819
+  store <2 x i64> %4, ptr %i.l, align 16, !noalias !2819
   invoke void @_RNvXNvNtCs6xpQEr8gLsQ_11typst_utils4hash7hash128NtB2_12StableHasherNtNtCs3oUPovFnLWP_4core4hash6Hasher5write(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %i.n, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.l, i64 noundef 16)
           to label %.noexc139 unwind label %bb.bt, !noalias !2817
 
@@ -279,11 +279,10 @@ _RINvNtCs6xpQEr8gLsQ_11typst_utils4hash7hash128QNtNtNtCsdaEETE4DqmE_13typst_libr
   %i.hv = call fastcc { i64, i64 } @_RNvMs7_NtCs83m0le5ggt2_9siphasher6sip128INtB5_6HasherNtB5_11Sip13RoundsE9finish128CsibhcYuwTAtB_13typst_realize(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(72) %i.n) #32, !noalias !2810 ; 2 uses
   %i.hw = extractvalue { i64, i64 } %i.hv, 0
   %i.hx = extractvalue { i64, i64 } %i.hv, 1
-  %5 = zext i64 %i.hw to i128
-  %6 = zext i64 %i.hx to i128
-  %7 = shl nuw i128 %6, 64
-  %8 = or disjoint i128 %7, %5                    ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n), !noalias !2810
+  %5 = insertelement <2 x i64> poison, i64 %i.hw, i64 0
+  %6 = insertelement <2 x i64> %5, i64 %i.hx, i64 1 ; 2 uses
+  %7 = bitcast <2 x i64> %6 to i128
   %i.hy = load ptr, ptr %i.gn, align 8, !alias.scope !2808, !nonnull !9, !align !11, !noundef !9
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r), !noalias !2810
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.r, ptr noundef nonnull align 8 dereferenceable(16) @43, i64 16, i1 false), !noalias !2810
@@ -357,7 +356,7 @@ bb.cb:                                            ; preds = %.noexc150, %.noexc1
   %.sroa.8.2.i134 = phi i8 [ %i.im, %.noexc150 ], [ %i.if, %.noexc149 ]
   %.sroa.0.2.i = phi i8 [ %i.il, %.noexc150 ], [ 1, %.noexc149 ]
   %i.iu = load i64, ptr %i.ht, align 8, !range !12, !alias.scope !2808, !noundef !9
-  %i.iv = invoke noundef i128 @_RNvMs1_NtNtCsdaEETE4DqmE_13typst_library13introspection7locatorNtB5_12SplitLocator13next_location(ptr noalias nofree noundef nonnull align 16 dereferenceable(64) %i.gr, ptr noalias nofree noundef nonnull align 8 dereferenceable(200) %i.gp, i128 noundef %8, i64 noundef %i.iu)
+  %i.iv = invoke noundef i128 @_RNvMs1_NtNtCsdaEETE4DqmE_13typst_library13introspection7locatorNtB5_12SplitLocator13next_location(ptr noalias nofree noundef nonnull align 16 dereferenceable(64) %i.gr, ptr noalias nofree noundef nonnull align 8 dereferenceable(200) %i.gp, i128 noundef %7, i64 noundef %i.iu)
           to label %.noexc152 unwind label %bb.bt, !noalias !2831
 
 .noexc152:                                        ; preds = %bb.cb
@@ -482,7 +481,7 @@ bb.cl:                                            ; preds = %.noexc158
   %.sroa.848.sroa.7.0..sroa.848.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.t, i64 64
   store i128 %i.jx, ptr %.sroa.848.sroa.7.0..sroa.848.0..sroa_idx.sroa_idx.i, align 16, !noalias !2810
   %.sroa.848.sroa.8.0..sroa.848.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.t, i64 80
-  store i128 %8, ptr %.sroa.848.sroa.8.0..sroa.848.0..sroa_idx.sroa_idx.i, align 16, !noalias !2810
+  store <2 x i64> %6, ptr %.sroa.848.sroa.8.0..sroa.848.0..sroa_idx.sroa_idx.i, align 16, !noalias !2810
   br label %bb.cm
 
 bb.cm:                                            ; preds = %.noexc159, %.noexc158

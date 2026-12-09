@@ -107,7 +107,7 @@ target triple = "x86_64-unknown-linux-gnu"
 @79 = private unnamed_addr constant [16 x i8] c"\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF", align 16, !guid !5
 @80 = private unnamed_addr constant <{ ptr, [24 x i8] }> <{ ptr @79, [24 x i8] zeroinitializer }>, align 8, !guid !5
 @switch.table._RNvXs1g_NtCshzWfHUSfYae_4core3fmtRNtNtCsileJQcQObtj_7hir_def10import_map15AssocSearchModeNtB6_5Debug3fmtCs6oosyzwIepl_6ide_db = private unnamed_addr constant [3 x i8] c"\07\07\0E", align 8
-@switch.table._RNvXs1g_NtCshzWfHUSfYae_4core3fmtRNtNtCsileJQcQObtj_7hir_def10import_map15AssocSearchModeNtB6_5Debug3fmtCs6oosyzwIepl_6ide_db.355 = private unnamed_addr constant [3 x ptr] [ptr @72, ptr @73, ptr @74], align 8
+@switch.table._RNvXs1g_NtCshzWfHUSfYae_4core3fmtRNtNtCsileJQcQObtj_7hir_def10import_map15AssocSearchModeNtB6_5Debug3fmtCs6oosyzwIepl_6ide_db.357 = private unnamed_addr constant [3 x ptr] [ptr @72, ptr @73, ptr @74], align 8
 
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvCs8K4cjrcxBsw_6hir_ty29replace_errors_with_variablesNtNtNtB2_11next_solver2ty2TyECs6oosyzwIepl_6ide_db(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(32) %1, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(8) %2) unnamed_addr #0 personality ptr @rust_eh_personality !guid !30 {
@@ -510,12 +510,11 @@ bb.c:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 1
   %.val1 = load i8, ptr %i.i, align 1, !range !786, !noundef !6
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 2
-  %.val2 = load i128, ptr %i.j, align 2, !noundef !6 ; 2 uses
-  %2 = trunc i128 %.val2 to i64
-  %i.k = add i64 %i.d, %2
+  %2 = load i64, ptr %i.j, align 2
+  %i.k = add i64 %2, %i.d
   %i.l = mul i64 %i.k, -1065810590584100411
-  %3 = lshr i128 %.val2, 64
-  %4 = trunc nuw i128 %3 to i64
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 10
+  %4 = load i64, ptr %3, align 2
   %i.m = add i64 %i.l, %4
   %i.n = mul i64 %i.m, -1065810590584100411
   %i.o = zext i8 %.val1 to i64
@@ -918,7 +917,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !2223, !noundef !6
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCshzWfHUSfYae_4core3fmtRNtNtCsileJQcQObtj_7hir_def10import_map15AssocSearchModeNtB6_5Debug3fmtCs6oosyzwIepl_6ide_db.355, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCshzWfHUSfYae_4core3fmtRNtNtCsileJQcQObtj_7hir_def10import_map15AssocSearchModeNtB6_5Debug3fmtCs6oosyzwIepl_6ide_db.357, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCshzWfHUSfYae_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext)
   ret i1 %i.d

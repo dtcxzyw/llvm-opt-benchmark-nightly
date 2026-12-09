@@ -49,22 +49,21 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define internal i64 @range(ptr noundef %0, i64 noundef %1, i64 noundef %2) #2 {
 bb.a:
-  %i.a = tail call i64 @php_random_range(ptr nonnull @php_random_algo_pcgoneseq128xslrr64, ptr %0, i64 noundef %1, i64 noundef %2) #7
+  %i.a = tail call i64 @php_random_range(ptr nonnull @php_random_algo_pcgoneseq128xslrr64, ptr %0, i64 noundef %1, i64 noundef %2) #8
   ret i64 %i.a
 }
 
 ; Function Attrs: nounwind uwtable
-define internal noundef zeroext i1 @serialize(ptr nofree noundef readonly captures(none) %0, ptr noundef %1) #2 {
+define internal noundef zeroext i1 @serialize(ptr nofree noundef readonly captures(none) %0, ptr noundef %1) #3 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
   %2 = alloca %struct._zval_struct, align 8       ; 7 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #7
-  %3 = load i128, ptr %0, align 16, !tbaa !15
-  %4 = lshr i128 %3, 64
-  %5 = trunc nuw i128 %4 to i64
-  store i64 %5, ptr %i.a, align 8, !tbaa !17
-  %i.b = call ptr @php_random_bin2hex_le(ptr noundef nonnull %i.a, i64 noundef 8) #7 ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #8
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %4 = load i64, ptr %3, align 8
+  store i64 %4, ptr %i.a, align 8, !tbaa !17
+  %i.b = call ptr @php_random_bin2hex_le(ptr noundef nonnull %i.a, i64 noundef 8) #8 ; 2 uses
   store ptr %i.b, ptr %2, align 8, !tbaa !18
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 4
   %i.d = load i32, ptr %i.c, align 4, !tbaa !18
@@ -73,11 +72,10 @@ bb.a:
   %i.f = select i1 %.not, i32 262, i32 6
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   store i32 %i.f, ptr %i.g, align 8, !tbaa !18
-  %i.h = call ptr @zend_hash_next_index_insert(ptr noundef %1, ptr noundef nonnull %2) #7 ; 0 uses
-  %6 = load i128, ptr %0, align 16, !tbaa !15
-  %7 = trunc i128 %6 to i64
-  store i64 %7, ptr %i.a, align 8, !tbaa !17
-  %i.i = call ptr @php_random_bin2hex_le(ptr noundef nonnull %i.a, i64 noundef 8) #7 ; 2 uses
+  %i.h = call ptr @zend_hash_next_index_insert(ptr noundef %1, ptr noundef nonnull %2) #8 ; 0 uses
+  %5 = load i64, ptr %0, align 16, !tbaa !15
+  store i64 %5, ptr %i.a, align 8, !tbaa !17
+  %i.i = call ptr @php_random_bin2hex_le(ptr noundef nonnull %i.a, i64 noundef 8) #8 ; 2 uses
   store ptr %i.i, ptr %2, align 8, !tbaa !18
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 4
   %i.k = load i32, ptr %i.j, align 4, !tbaa !18
@@ -85,29 +83,29 @@ bb.a:
   %.not13 = icmp eq i32 %i.l, 0
   %i.m = select i1 %.not13, i32 262, i32 6
   store i32 %i.m, ptr %i.g, align 8, !tbaa !18
-  %i.n = call ptr @zend_hash_next_index_insert(ptr noundef %1, ptr noundef nonnull %2) #7 ; 0 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #7
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
+  %i.n = call ptr @zend_hash_next_index_insert(ptr noundef %1, ptr noundef nonnull %2) #8 ; 0 uses
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   ret i1 true
 }
 
 ; Function Attrs: nounwind uwtable
-define internal noundef zeroext i1 @unserialize(ptr nofree noundef writeonly captures(none) %0, ptr noundef %1) #2 {
+define internal noundef zeroext i1 @unserialize(ptr nofree noundef writeonly captures(none) %0, ptr noundef %1) #3 {
 bb.a:
-  %i.a = alloca [2 x i64], align 16               ; 5 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
+  %i.a = alloca [2 x i64], align 16               ; 6 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 28
   %i.c = load i32, ptr %i.b, align 4, !tbaa !27
   %.not = icmp eq i32 %i.c, 2
   br i1 %.not, label %.preheader.preheader, label %.loopexit
 
 .preheader.preheader:                             ; preds = %bb.a
-  %i.d = tail call ptr @zend_hash_index_find(ptr noundef nonnull %1, i64 noundef 0) #7 ; 3 uses
+  %i.d = tail call ptr @zend_hash_index_find(ptr noundef nonnull %1, i64 noundef 0) #8 ; 3 uses
   %.not16 = icmp eq ptr %i.d, null
   br i1 %.not16, label %.loopexit, label %bb.e
 
 .preheader.1:                                     ; preds = %bb.g
-  %i.e = call ptr @zend_hash_index_find(ptr noundef nonnull %1, i64 noundef 1) #7 ; 3 uses
+  %i.e = call ptr @zend_hash_index_find(ptr noundef nonnull %1, i64 noundef 1) #8 ; 3 uses
   %.not16.1 = icmp eq ptr %i.e, null
   br i1 %.not16.1, label %.loopexit, label %bb.b
 
@@ -125,18 +123,16 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not18.1, label %bb.d, label %.loopexit
 
 bb.d:                                             ; preds = %bb.c
-  %i.k = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
-  %i.l = call zeroext i1 @php_random_hex2bin_le(ptr noundef nonnull %i.h, ptr noundef nonnull %i.k) #7
+  %i.k = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  %i.l = call zeroext i1 @php_random_hex2bin_le(ptr noundef nonnull %i.h, ptr noundef nonnull %i.k) #8
   br i1 %i.l, label %.critedge, label %.loopexit
 
 .critedge:                                        ; preds = %bb.d
   %i.m = load i64, ptr %i.a, align 16, !tbaa !17
-  %2 = load i64, ptr %i.k, align 8, !tbaa !17
-  %3 = zext i64 %i.m to i128
-  %4 = shl nuw i128 %3, 64
-  %5 = zext i64 %2 to i128
-  %6 = or disjoint i128 %4, %5
-  store i128 %6, ptr %0, align 16, !tbaa !15
+  %2 = load <2 x i64>, ptr %i.a, align 16
+  %3 = shufflevector <2 x i64> %2, <2 x i64> poison, <2 x i32> <i32 1, i32 poison>
+  %4 = insertelement <2 x i64> %3, i64 %i.m, i64 1
+  store <2 x i64> %4, ptr %0, align 16, !tbaa !15
   br label %.loopexit
 
 bb.e:                                             ; preds = %.preheader.preheader
@@ -153,17 +149,17 @@ bb.f:                                             ; preds = %bb.e
   br i1 %.not18, label %bb.g, label %.loopexit
 
 bb.g:                                             ; preds = %bb.f
-  %i.s = call zeroext i1 @php_random_hex2bin_le(ptr noundef nonnull %i.p, ptr noundef nonnull %i.a) #7
+  %i.s = call zeroext i1 @php_random_hex2bin_le(ptr noundef nonnull %i.p, ptr noundef nonnull %i.a) #8
   br i1 %i.s, label %.preheader.1, label %.loopexit
 
 .loopexit:                                        ; preds = %bb.f, %bb.e, %.preheader.preheader, %bb.g, %.preheader.1, %bb.b, %bb.c, %bb.d, %bb.a, %.critedge
   %.1 = phi i1 [ false, %bb.a ], [ true, %.critedge ], [ false, %bb.d ], [ false, %bb.c ], [ false, %bb.b ], [ false, %.preheader.1 ], [ false, %bb.g ], [ false, %.preheader.preheader ], [ false, %bb.e ], [ false, %bb.f ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   ret i1 %.1
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable
-define dso_local void @php_random_pcgoneseq128xslrr64_advance(ptr nofree noundef captures(none) %0, i64 noundef %1) local_unnamed_addr #3 {
+define dso_local void @php_random_pcgoneseq128xslrr64_advance(ptr nofree noundef captures(none) %0, i64 noundef %1) local_unnamed_addr #4 {
 bb.a:
   %.not21 = icmp eq i64 %1, 0
   br i1 %.not21, label %._crit_edge, label %.lr.ph
@@ -205,13 +201,13 @@ bb.c:                                             ; preds = %bb.b, %.lr.ph
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
-declare void @llvm.lifetime.start.p0(ptr captures(none)) #4
+declare void @llvm.lifetime.start.p0(ptr captures(none)) #5
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
-declare void @llvm.lifetime.end.p0(ptr captures(none)) #4
+declare void @llvm.lifetime.end.p0(ptr captures(none)) #5
 
 ; Function Attrs: nounwind uwtable
-define hidden void @zim_Random_Engine_PcgOneseq128XslRr64___construct(ptr noundef %0, ptr nofree noundef readnone captures(none) %1) local_unnamed_addr #2 {
+define hidden void @zim_Random_Engine_PcgOneseq128XslRr64___construct(ptr noundef %0, ptr nofree noundef readnone captures(none) %1) local_unnamed_addr #3 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 6 uses
   %i.b = alloca i64, align 8                      ; 5 uses
@@ -220,9 +216,9 @@ bb.a:
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !18
   %.sroa.3.0..sroa_idx = getelementptr inbounds i8, ptr %i.e, i64 -8
   %.sroa.3.0.copyload = load ptr, ptr %.sroa.3.0..sroa_idx, align 8, !tbaa !24 ; 3 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   store ptr null, ptr %i.a, align 8, !tbaa !29
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #8
   store i64 0, ptr %i.b, align 8, !tbaa !17
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 44
   %i.g = load i32, ptr %i.f, align 4, !tbaa !18   ; 2 uses
@@ -230,7 +226,7 @@ bb.a:
   br i1 %i.h, label %.thread76, label %bb.b, !prof !25
 
 .thread76:                                        ; preds = %bb.a
-  tail call void @zend_wrong_parameters_count_error(i32 noundef 0, i32 noundef 1) #7
+  tail call void @zend_wrong_parameters_count_error(i32 noundef 0, i32 noundef 1) #8
   br label %bb.e
 
 bb.b:                                             ; preds = %bb.a
@@ -253,7 +249,7 @@ bb.d:                                             ; preds = %bb.c
   br label %.critedge.thread89
 
 zend_parse_arg_str_or_long.exit:                  ; preds = %bb.c
-  %i.n = call zeroext i1 @zend_parse_arg_str_or_long_slow(ptr noundef nonnull %i.j, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, i32 noundef 1) #7
+  %i.n = call zeroext i1 @zend_parse_arg_str_or_long_slow(ptr noundef nonnull %i.j, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, i32 noundef 1) #8
   %cond.fr = freeze i1 %i.n
   br i1 %cond.fr, label %.critedge.thread89thread-pre-split, label %bb.e, !prof !31
 
@@ -262,18 +258,18 @@ bb.e:                                             ; preds = %zend_parse_arg_str_
   %.04985 = phi i32 [ 0, %.thread76 ], [ 29, %zend_parse_arg_str_or_long.exit ]
   %.05084 = phi ptr [ null, %.thread76 ], [ %i.j, %zend_parse_arg_str_or_long.exit ]
   %.05183 = phi i32 [ 0, %.thread76 ], [ 1, %zend_parse_arg_str_or_long.exit ]
-  call void @zend_wrong_parameter_error(i32 noundef %.04886, i32 noundef %.05183, ptr noundef null, i32 noundef %.04985, ptr noundef %.05084) #7
+  call void @zend_wrong_parameter_error(i32 noundef %.04886, i32 noundef %.05183, ptr noundef null, i32 noundef %.04985, ptr noundef %.05084) #8
   br label %bb.l
 
 .critedge.thread:                                 ; preds = %bb.c, %bb.b
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #7
-  %i.o = call i32 @php_random_bytes(ptr noundef nonnull %i.c, i64 noundef 16, i1 noundef zeroext true) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #8
+  %i.o = call i32 @php_random_bytes(ptr noundef nonnull %i.c, i64 noundef 16, i1 noundef zeroext true) #8
   %.not55 = icmp eq i32 %i.o, -1
   br i1 %.not55, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %.critedge.thread
   %i.p = load ptr, ptr @random_ce_Random_RandomException, align 8, !tbaa !33
-  %i.q = call ptr @zend_throw_exception(ptr noundef %i.p, ptr noundef nonnull @.str, i64 noundef 0) #7 ; 0 uses
+  %i.q = call ptr @zend_throw_exception(ptr noundef %i.p, ptr noundef nonnull @.str, i64 noundef 0) #8 ; 0 uses
   br label %bb.h
 
 bb.g:                                             ; preds = %.critedge.thread
@@ -284,7 +280,7 @@ bb.g:                                             ; preds = %.critedge.thread
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #8
   br label %bb.l
 
 .critedge.thread89thread-pre-split:               ; preds = %zend_parse_arg_str_or_long.exit
@@ -349,51 +345,51 @@ bb.j:                                             ; preds = %bb.i
   %i.bl = zext i8 %i.bk to i64
   %i.bm = shl nuw i64 %i.bl, 56
   %i.bn = or disjoint i64 %i.bm, %i.bi
-  %2 = zext i64 %i.as to i128
-  %3 = shl nuw i128 %2, 64
-  %4 = zext i64 %i.bn to i128
-  %5 = or disjoint i128 %3, %4
-  %i.bo = mul i128 %5, 47026247687942121848144207491837523525
+  %2 = insertelement <2 x i64> poison, i64 %i.bn, i64 0
+  %3 = insertelement <2 x i64> %2, i64 %i.as, i64 1
+  %4 = bitcast <2 x i64> %3 to i128
+  %i.bo = mul i128 %4, 47026247687942121848144207491837523525
   %i.bp = add i128 %i.bo, 96295014871645280821711665787669005722
   store i128 %i.bp, ptr %.sroa.3.0.copyload, align 16, !tbaa !15
   br label %bb.l
 
 bb.k:                                             ; preds = %bb.i
-  call void (i32, ptr, ...) @zend_argument_value_error(i32 noundef 1, ptr noundef nonnull @.str.1) #7
+  call void (i32, ptr, ...) @zend_argument_value_error(i32 noundef 1, ptr noundef nonnull @.str.1) #8
   br label %bb.l
 
 .critedge.thread89.thread:                        ; preds = %.critedge.thread89, %bb.c
   %.in = phi ptr [ %i.j, %bb.c ], [ %i.b, %.critedge.thread89 ]
   %i.bq = load i64, ptr %.in, align 8, !tbaa !18
-  %6 = zext i64 %i.bq to i128
+  %5 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.bq, i64 0
+  %6 = bitcast <2 x i64> %5 to i128
   %i.br = mul i128 %6, 47026247687942121848144207491837523525
   %i.bs = add i128 %i.br, 96295014871645280821711665787669005722
   store i128 %i.bs, ptr %.sroa.3.0.copyload, align 16, !tbaa !15
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.h, %bb.e, %.critedge.thread89.thread, %bb.j, %bb.k
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #7
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   ret void
 }
 
-declare void @zend_wrong_parameters_count_error(i32 noundef, i32 noundef) local_unnamed_addr #5
+declare void @zend_wrong_parameters_count_error(i32 noundef, i32 noundef) local_unnamed_addr #6
 
-declare void @zend_wrong_parameter_error(i32 noundef, i32 noundef, ptr noundef, i32 noundef, ptr noundef) local_unnamed_addr #5
+declare void @zend_wrong_parameter_error(i32 noundef, i32 noundef, ptr noundef, i32 noundef, ptr noundef) local_unnamed_addr #6
 
-declare ptr @zend_throw_exception(ptr noundef, ptr noundef, i64 noundef) local_unnamed_addr #5
+declare ptr @zend_throw_exception(ptr noundef, ptr noundef, i64 noundef) local_unnamed_addr #6
 
-declare void @zend_argument_value_error(i32 noundef, ptr noundef, ...) local_unnamed_addr #5
+declare void @zend_argument_value_error(i32 noundef, ptr noundef, ...) local_unnamed_addr #6
 
 ; Function Attrs: nounwind uwtable
-define hidden void @zim_Random_Engine_PcgOneseq128XslRr64_jump(ptr noundef %0, ptr nofree noundef readnone captures(none) %1) local_unnamed_addr #2 {
+define hidden void @zim_Random_Engine_PcgOneseq128XslRr64_jump(ptr noundef %0, ptr nofree noundef readnone captures(none) %1) local_unnamed_addr #3 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !18
   %.sroa.3.0..sroa_idx = getelementptr inbounds i8, ptr %i.c, i64 -8
   %.sroa.3.0.copyload = load ptr, ptr %.sroa.3.0..sroa_idx, align 8, !tbaa !24 ; 2 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   store i64 0, ptr %i.a, align 8, !tbaa !17
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 44
   %i.e = load i32, ptr %i.d, align 4, !tbaa !18
@@ -401,7 +397,7 @@ bb.a:
   br i1 %cond, label %bb.b, label %.thread49, !prof !35
 
 .thread49:                                        ; preds = %bb.a
-  tail call void @zend_wrong_parameters_count_error(i32 noundef 1, i32 noundef 1) #7
+  tail call void @zend_wrong_parameters_count_error(i32 noundef 1, i32 noundef 1) #8
   br label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -417,14 +413,14 @@ bb.b:                                             ; preds = %bb.a
   br label %.critedge
 
 zend_parse_arg_long_ex.exit:                      ; preds = %bb.b
-  %i.k = call zeroext i1 @zend_parse_arg_long_slow(ptr noundef nonnull %i.f, ptr noundef nonnull %i.a, i32 noundef 1) #7
+  %i.k = call zeroext i1 @zend_parse_arg_long_slow(ptr noundef nonnull %i.f, ptr noundef nonnull %i.a, i32 noundef 1) #8
   br i1 %i.k, label %.critedgethread-pre-split, label %bb.c, !prof !37
 
 bb.c:                                             ; preds = %zend_parse_arg_long_ex.exit, %.thread49
   %.03356 = phi i32 [ 1, %.thread49 ], [ 9, %zend_parse_arg_long_ex.exit ]
   %.03555 = phi ptr [ null, %.thread49 ], [ %i.f, %zend_parse_arg_long_ex.exit ]
   %.03654 = phi i32 [ 0, %.thread49 ], [ 1, %zend_parse_arg_long_ex.exit ]
-  call void @zend_wrong_parameter_error(i32 noundef %.03356, i32 noundef %.03654, ptr noundef null, i32 noundef 0, ptr noundef %.03555) #7
+  call void @zend_wrong_parameter_error(i32 noundef %.03356, i32 noundef %.03654, ptr noundef null, i32 noundef 0, ptr noundef %.03555) #8
   br label %bb.h
 
 .critedgethread-pre-split:                        ; preds = %zend_parse_arg_long_ex.exit
@@ -437,7 +433,7 @@ bb.c:                                             ; preds = %zend_parse_arg_long
   br i1 %i.m, label %bb.d, label %bb.e, !prof !25
 
 bb.d:                                             ; preds = %.critedge
-  call void (i32, ptr, ...) @zend_argument_value_error(i32 noundef 1, ptr noundef nonnull @.str.2) #7
+  call void (i32, ptr, ...) @zend_argument_value_error(i32 noundef 1, ptr noundef nonnull @.str.2) #8
   br label %bb.h
 
 bb.e:                                             ; preds = %.critedge
@@ -480,37 +476,38 @@ php_random_pcgoneseq128xslrr64_advance.exit:      ; preds = %bb.g, %bb.e
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.c, %php_random_pcgoneseq128xslrr64_advance.exit, %bb.d
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   ret void
 }
 
-declare i64 @php_random_range(ptr, ptr, i64 noundef, i64 noundef) local_unnamed_addr #5
+declare i64 @php_random_range(ptr, ptr, i64 noundef, i64 noundef) local_unnamed_addr #6
 
-declare ptr @php_random_bin2hex_le(ptr noundef, i64 noundef) local_unnamed_addr #5
+declare ptr @php_random_bin2hex_le(ptr noundef, i64 noundef) local_unnamed_addr #6
 
-declare ptr @zend_hash_next_index_insert(ptr noundef, ptr noundef) local_unnamed_addr #5
+declare ptr @zend_hash_next_index_insert(ptr noundef, ptr noundef) local_unnamed_addr #6
 
-declare ptr @zend_hash_index_find(ptr noundef, i64 noundef) local_unnamed_addr #5
+declare ptr @zend_hash_index_find(ptr noundef, i64 noundef) local_unnamed_addr #6
 
-declare zeroext i1 @php_random_hex2bin_le(ptr noundef, ptr noundef) local_unnamed_addr #5
+declare zeroext i1 @php_random_hex2bin_le(ptr noundef, ptr noundef) local_unnamed_addr #6
 
-declare zeroext i1 @zend_parse_arg_str_or_long_slow(ptr noundef, ptr noundef, ptr noundef, i32 noundef) local_unnamed_addr #5
+declare zeroext i1 @zend_parse_arg_str_or_long_slow(ptr noundef, ptr noundef, ptr noundef, i32 noundef) local_unnamed_addr #6
 
-declare i32 @php_random_bytes(ptr noundef, i64 noundef, i1 noundef zeroext) local_unnamed_addr #5
+declare i32 @php_random_bytes(ptr noundef, i64 noundef, i1 noundef zeroext) local_unnamed_addr #6
 
-declare zeroext i1 @zend_parse_arg_long_slow(ptr noundef, ptr noundef, i32 noundef) local_unnamed_addr #5
+declare zeroext i1 @zend_parse_arg_long_slow(ptr noundef, ptr noundef, i32 noundef) local_unnamed_addr #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.fshr.i64(i64, i64, i64) #6
+declare i64 @llvm.fshr.i64(i64, i64, i64) #7
 
-attributes #0 = { inlinehint mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #1 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #0 = { inlinehint mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable "min-legal-vector-width"="128" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #1 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable "min-legal-vector-width"="128" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #2 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #3 = { nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #4 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #5 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #7 = { nounwind }
+attributes #3 = { nounwind uwtable "min-legal-vector-width"="128" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #4 = { nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable "min-legal-vector-width"="128" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #5 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
+attributes #6 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #7 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #8 = { nounwind }
 
 !llvm.module.flags = !{!1, !2, !3, !4, !5, !6}
 !llvm.ident = !{!7}

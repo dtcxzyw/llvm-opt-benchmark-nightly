@@ -205,20 +205,20 @@ begin_hunk_0
 @2607 = private unnamed_addr constant [97 x i8] c"/home/opt-bench/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/once_cell-1.21.3/src/lib.rs\00", align 1, !guid !52
 @2608 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @2607, [16 x i8] c"`\00\00\00\00\00\00\00\1F\05\00\00\19\00\00\00" }>, align 8, !guid !52
 @"switch.table._ZN16nickel_lang_core4eval9operation69_$LT$impl$u20$nickel_lang_core..eval..VirtualMachine$LT$R$C$C$GT$$GT$8eval_op217h3972c15837ca5a7fE" = private unnamed_addr constant [3 x i8] c"\06\05\07", align 8
-@"switch.table._ZN16nickel_lang_core4eval9operation69_$LT$impl$u20$nickel_lang_core..eval..VirtualMachine$LT$R$C$C$GT$$GT$8eval_op217h3972c15837ca5a7fE.6713" = private unnamed_addr constant [3 x ptr] [ptr @491, ptr @341, ptr @492], align 8
+@"switch.table._ZN16nickel_lang_core4eval9operation69_$LT$impl$u20$nickel_lang_core..eval..VirtualMachine$LT$R$C$C$GT$$GT$8eval_op217h3972c15837ca5a7fE.6730" = private unnamed_addr constant [3 x ptr] [ptr @491, ptr @341, ptr @492], align 8
 @"switch.table._ZN3nls5error105_$LT$impl$u20$core..convert..From$LT$nls..error..Error$GT$$u20$for$u20$lsp_server..msg..ResponseError$GT$4from17h3aea2d51c021a5e1E" = private unnamed_addr constant [8 x i32] [i32 -32602, i32 -32602, i32 -32602, i32 -32602, i32 -32601, i32 -32602, i32 -32603, i32 -32603], align 4
 @"switch.table._ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h8147682e1f0f273dE" = private unnamed_addr constant [5 x i8] c"\05\0C\0B\0B\04", align 8
-@"switch.table._ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h8147682e1f0f273dE.6716" = private unnamed_addr constant [5 x ptr] [ptr @1660, ptr @1661, ptr @1662, ptr @1663, ptr @1664], align 8
+@"switch.table._ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h8147682e1f0f273dE.6733" = private unnamed_addr constant [5 x ptr] [ptr @1660, ptr @1661, ptr @1662, ptr @1663, ptr @1664], align 8
 @"switch.table._ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17hc4ce99b25390e063E" = private unnamed_addr constant [4 x i8] c"\0F\16\16\15", align 8
-@"switch.table._ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17hc4ce99b25390e063E.6717" = private unnamed_addr constant [4 x ptr] [ptr @1891, ptr @1892, ptr @1893, ptr @1894], align 8
+@"switch.table._ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17hc4ce99b25390e063E.6734" = private unnamed_addr constant [4 x ptr] [ptr @1891, ptr @1892, ptr @1893, ptr @1894], align 8
 @"switch.table._ZN64_$LT$bincode..error..IntegerType$u20$as$u20$core..fmt..Debug$GT$3fmt17h048ef5393a855978E" = private unnamed_addr constant [13 x i8] c"\02\03\03\03\04\05\02\03\03\03\04\05\08", align 8
-@"switch.table._ZN64_$LT$bincode..error..IntegerType$u20$as$u20$core..fmt..Debug$GT$3fmt17h048ef5393a855978E.6718" = private unnamed_addr constant [13 x ptr] [ptr @1572, ptr @1573, ptr @1574, ptr @1575, ptr @1576, ptr @1577, ptr @1578, ptr @1579, ptr @1495, ptr @1580, ptr @1581, ptr @1582, ptr @1583], align 8
+@"switch.table._ZN64_$LT$bincode..error..IntegerType$u20$as$u20$core..fmt..Debug$GT$3fmt17h048ef5393a855978E.6735" = private unnamed_addr constant [13 x ptr] [ptr @1572, ptr @1573, ptr @1574, ptr @1575, ptr @1576, ptr @1577, ptr @1578, ptr @1579, ptr @1495, ptr @1580, ptr @1581, ptr @1582, ptr @1583], align 8
 @"switch.table._ZN73_$LT$nickel_lang_parser..ast..InputFormat$u20$as$u20$core..fmt..Debug$GT$3fmt17h0ed3204b5c894dc2E" = private unnamed_addr constant [5 x i8] c"\06\04\04\04\04", align 8
-@"switch.table._ZN73_$LT$nickel_lang_parser..ast..InputFormat$u20$as$u20$core..fmt..Debug$GT$3fmt17h0ed3204b5c894dc2E.6719" = private unnamed_addr constant [5 x ptr] [ptr @1382, ptr @470, ptr @471, ptr @473, ptr @1885], align 8
+@"switch.table._ZN73_$LT$nickel_lang_parser..ast..InputFormat$u20$as$u20$core..fmt..Debug$GT$3fmt17h0ed3204b5c894dc2E.6736" = private unnamed_addr constant [5 x ptr] [ptr @1382, ptr @470, ptr @471, ptr @473, ptr @1885], align 8
 @"switch.table._ZN78_$LT$nickel_lang_core..serialize..ExportFormat$u20$as$u20$core..fmt..Debug$GT$3fmt17hc90b698d52c95838E" = private unnamed_addr constant [5 x i8] c"\04\04\04\0D\04", align 8
-@"switch.table._ZN78_$LT$nickel_lang_core..serialize..ExportFormat$u20$as$u20$core..fmt..Debug$GT$3fmt17hc90b698d52c95838E.6720" = private unnamed_addr constant [5 x ptr] [ptr @1885, ptr @470, ptr @471, ptr @472, ptr @473], align 8
+@"switch.table._ZN78_$LT$nickel_lang_core..serialize..ExportFormat$u20$as$u20$core..fmt..Debug$GT$3fmt17hc90b698d52c95838E.6737" = private unnamed_addr constant [5 x ptr] [ptr @1885, ptr @470, ptr @471, ptr @472, ptr @473], align 8
 @"switch.table._ZN81_$LT$nickel_lang_core..repl..command..CommandType$u20$as$u20$core..fmt..Debug$GT$3fmt17h91c119e431a143dfE" = private unnamed_addr constant [6 x i8] c"\04\09\05\05\04\04", align 8
-@"switch.table._ZN81_$LT$nickel_lang_core..repl..command..CommandType$u20$as$u20$core..fmt..Debug$GT$3fmt17h91c119e431a143dfE.6721" = private unnamed_addr constant [6 x ptr] [ptr @2309, ptr @2310, ptr @2311, ptr @2312, ptr @2313, ptr @2314], align 8
+@"switch.table._ZN81_$LT$nickel_lang_core..repl..command..CommandType$u20$as$u20$core..fmt..Debug$GT$3fmt17h91c119e431a143dfE.6738" = private unnamed_addr constant [6 x ptr] [ptr @2309, ptr @2310, ptr @2311, ptr @2312, ptr @2313, ptr @2314], align 8
 @"switch.table._ZN93_$LT$nls..diagnostic..SerializableDiagnostic$u20$as$u20$nls..diagnostic..DiagnosticCompat$GT$13from_codespan17h3cd31644973f5db5E" = private unnamed_addr constant [5 x i8] c"\04\03\02\01\02", align 4
 
 ; Function Attrs: nonlazybind uwtable
@@ -621,11 +621,11 @@ bb.k:                                             ; preds = %bb.i
 bb.l:                                             ; preds = %bb.k
   %i.o = zext i64 %i.n to i128                    ; 2 uses
   %i.p = mul nuw i128 %i.o, %i.o                  ; 2 uses
-  %3 = lshr i128 %i.p, 64                         ; 2 uses
-  %4 = trunc nuw i128 %3 to i64
-  %5 = trunc i128 %i.p to i64                     ; 2 uses
-  %6 = icmp eq i128 %3, 0
-  br i1 %6, label %bb.o, label %bb.n
+  %3 = bitcast i128 %i.p to <2 x i64>             ; 2 uses
+  %4 = extractelement <2 x i64> %3, i64 1
+  %5 = icmp eq i64 %4, 0
+  %6 = extractelement <2 x i64> %3, i64 0
+  br i1 %5, label %bb.o, label %bb.n
 
 bb.m:                                             ; preds = %bb.k
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull readonly align 8 dereferenceable(24) %1, i64 24, i1 false), !alias.scope !21285
@@ -633,12 +633,12 @@ bb.m:                                             ; preds = %bb.k
 
 bb.n:                                             ; preds = %bb.l
   tail call void @_RNvCskdKJRKLKjqM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #66, !noalias !21285
-  %i.q = tail call noundef align 8 dereferenceable_or_null(16) ptr @_RNvCskdKJRKLKjqM_7___rustc12___rust_alloc(i64 noundef 16, i64 noundef 8) #66, !noalias !21285 ; 4 uses
+  %i.q = tail call noundef align 8 dereferenceable_or_null(16) ptr @_RNvCskdKJRKLKjqM_7___rustc12___rust_alloc(i64 noundef 16, i64 noundef 8) #66, !noalias !21285 ; 3 uses
   %i.r = icmp eq ptr %i.q, null
   br i1 %i.r, label %bb.p, label %bb.q, !prof !59
 
 bb.o:                                             ; preds = %bb.q, %bb.l
-  %.sroa.5.0.i = phi i64 [ %i.s, %bb.q ], [ %5, %bb.l ]
+  %.sroa.5.0.i = phi i64 [ %i.s, %bb.q ], [ %6, %bb.l ]
   %.sroa.0.0.i = phi i64 [ 2, %bb.q ], [ -9223372036854775808, %bb.l ]
   store i64 %.sroa.0.0.i, ptr %0, align 8, !alias.scope !21283
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -652,9 +652,7 @@ bb.p:                                             ; preds = %bb.n
   unreachable
 
 bb.q:                                             ; preds = %bb.n
-  store i64 %5, ptr %i.q, align 8, !noalias !21285
-  %7 = getelementptr inbounds nuw i8, ptr %i.q, i64 8
-  store i64 %4, ptr %7, align 8, !noalias !21285
+  store i128 %i.p, ptr %i.q, align 8, !noalias !21285
   %i.s = ptrtoint ptr %i.q to i64
   br label %bb.o
 
@@ -1057,7 +1055,7 @@ _ZN16nickel_lang_core4eval5value11NickelValue13as_value_data17hc542811867851c62E
   %switch.load = load i8, ptr %switch.gep, align 1, !range !32653, !noundef !54
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.gqk = zext nneg i8 %switch.tableidx to i64
-  %switch.gep5558 = getelementptr inbounds nuw [8 x i8], ptr @"switch.table._ZN16nickel_lang_core4eval9operation69_$LT$impl$u20$nickel_lang_core..eval..VirtualMachine$LT$R$C$C$GT$$GT$8eval_op217h3972c15837ca5a7fE.6713", i64 %i.gqk
+  %switch.gep5558 = getelementptr inbounds nuw [8 x i8], ptr @"switch.table._ZN16nickel_lang_core4eval9operation69_$LT$impl$u20$nickel_lang_core..eval..VirtualMachine$LT$R$C$C$GT$$GT$8eval_op217h3972c15837ca5a7fE.6730", i64 %i.gqk
   %switch.load5559 = load ptr, ptr %switch.gep5558, align 8
   %i.gql = load atomic i32, ptr getelementptr inbounds nuw (i8, ptr @_ZN18nickel_lang_parser10identifier8INTERNER17hc0447100e2e2068fE, i64 128) acquire, align 8, !noalias !32654
   %i.gqm = icmp eq i32 %i.gql, 0
@@ -1460,7 +1458,7 @@ _ZN16nickel_lang_core4eval5value12ValueBlockRc6encode17he32ae9b41080fb8aE.exit: 
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc void @"_ZN205_$LT$nickel_lang_core..serialize..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$nickel_lang_core..eval..value..NickelValue$GT$..deserialize..NickelValueVisitor$u20$as$u20$serde_core..de..Visitor$GT$10visit_u12817h502be6e612b9259fE"(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 8 captures(none) dereferenceable(88) %0, i128 noundef %1) unnamed_addr #0 personality ptr @rust_eh_personality !guid !40643 {
+define internal fastcc void @"_ZN205_$LT$nickel_lang_core..serialize..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$nickel_lang_core..eval..value..NickelValue$GT$..deserialize..NickelValueVisitor$u20$as$u20$serde_core..de..Visitor$GT$10visit_u12817h502be6e612b9259fE"(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 8 captures(none) dereferenceable(88) %0, <2 x i64> noundef %.retyped) unnamed_addr #0 personality ptr @rust_eh_personality !guid !40643 {
 bb.a:
   %i.a = alloca [48 x i8], align 8                ; 7 uses
   %i.b = alloca [24 x i8], align 8                ; 6 uses
@@ -1469,7 +1467,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !40644)
   tail call void @_RNvCskdKJRKLKjqM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #66, !noalias !40645
-  %i.d = tail call noundef align 8 dereferenceable_or_null(16) ptr @_RNvCskdKJRKLKjqM_7___rustc19___rust_alloc_zeroed(i64 noundef range(i64 1, 0) 16, i64 noundef range(i64 1, -9223372036854775807) 8) #66, !noalias !40645 ; 4 uses
+  %i.d = tail call noundef align 8 dereferenceable_or_null(16) ptr @_RNvCskdKJRKLKjqM_7___rustc19___rust_alloc_zeroed(i64 noundef range(i64 1, 0) 16, i64 noundef range(i64 1, -9223372036854775807) 8) #66, !noalias !40645 ; 3 uses
   %i.e = icmp eq ptr %i.d, null
   br i1 %i.e, label %bb.b, label %_ZN14malachite_base3num10conversion5slice34vec_from_other_type_large_to_small17h2bdf2bff30acdf6aE.exit
 
@@ -1478,12 +1476,7 @@ bb.b:                                             ; preds = %bb.a
   unreachable
 
 _ZN14malachite_base3num10conversion5slice34vec_from_other_type_large_to_small17h2bdf2bff30acdf6aE.exit: ; preds = %bb.a
-  %2 = trunc i128 %1 to i64
-  store i64 %2, ptr %i.d, align 8, !noalias !40644
-  %3 = lshr i128 %1, 64
-  %.sroa.02.0.ptr.1.i = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %4 = trunc nuw i128 %3 to i64
-  store i64 %4, ptr %.sroa.02.0.ptr.1.i, align 8, !noalias !40644
+  store <2 x i64> %.retyped, ptr %i.d, align 8, !noalias !40644
   store i64 2, ptr %i.b, align 8, !alias.scope !40644
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   store ptr %i.d, ptr %.sroa.5.0..sroa_idx.i, align 8, !alias.scope !40644
@@ -1886,7 +1879,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !180, !noundef !54
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.d = zext nneg i8 %i.b to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @"switch.table._ZN64_$LT$bincode..error..IntegerType$u20$as$u20$core..fmt..Debug$GT$3fmt17h048ef5393a855978E.6718", i64 %i.d
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @"switch.table._ZN64_$LT$bincode..error..IntegerType$u20$as$u20$core..fmt..Debug$GT$3fmt17h048ef5393a855978E.6735", i64 %i.d
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.e = tail call noundef zeroext i1 @_ZN4core3fmt9Formatter9write_str17haacafd99ed76659fE(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext), !noalias !71287
   ret i1 %i.e
@@ -2164,7 +2157,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !182, !noundef !54
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.d = zext nneg i8 %i.b to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @"switch.table._ZN73_$LT$nickel_lang_parser..ast..InputFormat$u20$as$u20$core..fmt..Debug$GT$3fmt17h0ed3204b5c894dc2E.6719", i64 %i.d
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @"switch.table._ZN73_$LT$nickel_lang_parser..ast..InputFormat$u20$as$u20$core..fmt..Debug$GT$3fmt17h0ed3204b5c894dc2E.6736", i64 %i.d
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.e = tail call noundef zeroext i1 @_ZN4core3fmt9Formatter9write_str17haacafd99ed76659fE(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext), !noalias !71334
   ret i1 %i.e
@@ -2567,7 +2560,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !71744, !noundef !54
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @"switch.table._ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h8147682e1f0f273dE.6716", i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @"switch.table._ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h8147682e1f0f273dE.6733", i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_ZN4core3fmt9Formatter9write_str17haacafd99ed76659fE(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -2970,7 +2963,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !72004, !noundef !54
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @"switch.table._ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17hc4ce99b25390e063E.6717", i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @"switch.table._ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17hc4ce99b25390e063E.6734", i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_ZN4core3fmt9Formatter9write_str17haacafd99ed76659fE(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -3373,7 +3366,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !180, !noundef !54
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @"switch.table._ZN64_$LT$bincode..error..IntegerType$u20$as$u20$core..fmt..Debug$GT$3fmt17h048ef5393a855978E.6718", i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @"switch.table._ZN64_$LT$bincode..error..IntegerType$u20$as$u20$core..fmt..Debug$GT$3fmt17h048ef5393a855978E.6735", i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_ZN4core3fmt9Formatter9write_str17haacafd99ed76659fE(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -3776,7 +3769,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !182, !noundef !54
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @"switch.table._ZN73_$LT$nickel_lang_parser..ast..InputFormat$u20$as$u20$core..fmt..Debug$GT$3fmt17h0ed3204b5c894dc2E.6719", i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @"switch.table._ZN73_$LT$nickel_lang_parser..ast..InputFormat$u20$as$u20$core..fmt..Debug$GT$3fmt17h0ed3204b5c894dc2E.6736", i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_ZN4core3fmt9Formatter9write_str17haacafd99ed76659fE(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -4179,7 +4172,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !103713, !noundef !54
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @"switch.table._ZN78_$LT$nickel_lang_core..serialize..ExportFormat$u20$as$u20$core..fmt..Debug$GT$3fmt17hc90b698d52c95838E.6720", i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @"switch.table._ZN78_$LT$nickel_lang_core..serialize..ExportFormat$u20$as$u20$core..fmt..Debug$GT$3fmt17hc90b698d52c95838E.6737", i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_ZN4core3fmt9Formatter9write_str17haacafd99ed76659fE(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -4582,7 +4575,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !104837, !noundef !54
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @"switch.table._ZN81_$LT$nickel_lang_core..repl..command..CommandType$u20$as$u20$core..fmt..Debug$GT$3fmt17h91c119e431a143dfE.6721", i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @"switch.table._ZN81_$LT$nickel_lang_core..repl..command..CommandType$u20$as$u20$core..fmt..Debug$GT$3fmt17h91c119e431a143dfE.6738", i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_ZN4core3fmt9Formatter9write_str17haacafd99ed76659fE(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -4985,7 +4978,7 @@ bb.am:                                            ; preds = %bb.y
   store i64 2, ptr %0, align 8
   br label %bb.al
 
-bb.an:                                            ; preds = %bb.bj, %bb.bi, %bb.bf, %bb.be, %bb.bc, %bb.au, %bb.d
+bb.an:                                            ; preds = %bb.bi, %bb.bj, %bb.bf, %bb.be, %bb.bc, %bb.au, %bb.d
   %i.ev = landingpad { ptr, i32 }
           cleanup
   br label %.body108
@@ -5164,8 +5157,8 @@ bb.bh:                                            ; preds = %bb.bf
 
 bb.bi:                                            ; preds = %bb.bh
   %i.gl = getelementptr inbounds nuw i8, ptr %i.bj, i64 16
-  %2 = load i128, ptr %i.gl, align 16, !noundef !54
-  invoke fastcc void @"_ZN205_$LT$nickel_lang_core..serialize..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$nickel_lang_core..eval..value..NickelValue$GT$..deserialize..NickelValueVisitor$u20$as$u20$serde_core..de..Visitor$GT$10visit_u12817h502be6e612b9259fE"(ptr noalias noundef align 8 captures(address) dereferenceable(88) %i.bm, i128 noundef %2)
+  %2 = load <2 x i64>, ptr %i.gl, align 16, !noundef !54
+  invoke fastcc void @"_ZN205_$LT$nickel_lang_core..serialize..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$nickel_lang_core..eval..value..NickelValue$GT$..deserialize..NickelValueVisitor$u20$as$u20$serde_core..de..Visitor$GT$10visit_u12817h502be6e612b9259fE"(ptr noalias noundef align 8 captures(address) dereferenceable(88) %i.bm, <2 x i64> noundef %2)
           to label %bb.bk unwind label %bb.an
 
 bb.bj:                                            ; preds = %bb.bh
