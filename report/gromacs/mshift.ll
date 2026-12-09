@@ -205,9 +205,9 @@ middle.block:                                     ; preds = %vector.body
   br i1 %i.bm, label %.lr.ph149, label %.loopexit
 
 .lr.ph149:                                        ; preds = %.preheader
-  %i.bn = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 4 uses
-  %i.bo = getelementptr inbounds nuw i8, ptr %1, i64 28 ; 4 uses
-  %i.bp = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 4 uses
+  %i.bn = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
+  %i.bo = getelementptr inbounds nuw i8, ptr %1, i64 28 ; 3 uses
+  %i.bp = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 3 uses
   %i.bq = sext i32 %i.c to i64                    ; 7 uses
   %wide.trip.count170 = sext i32 %i.e to i64      ; 3 uses
   %i.br = sub nsw i64 %wide.trip.count170, %i.bq  ; 3 uses
@@ -240,15 +240,18 @@ vector.memcheck302:                               ; preds = %.lr.ph149
 vector.ph314:                                     ; preds = %vector.memcheck302
   %n.vec315 = and i64 %i.br, -8                   ; 3 uses
   %i.cb = add nsw i64 %n.vec315, %i.bq
-  %i.cc = load float, ptr %i.bn, align 4, !tbaa !81, !alias.scope !182
+  %i.cc = load float, ptr %i.bn, align 4, !tbaa !81, !alias.scope !182 ; 2 uses
   %broadcast.splatinsert346 = insertelement <8 x float> poison, float %i.cc, i64 0
   %broadcast.splat347 = shufflevector <8 x float> %broadcast.splatinsert346, <8 x float> poison, <8 x i32> zeroinitializer
-  %i.cd = load float, ptr %i.bo, align 4, !tbaa !81, !alias.scope !182
-  %broadcast.splatinsert348 = insertelement <8 x float> poison, float %i.cd, i64 0
+  %i.cd = load float, ptr %i.bo, align 4, !tbaa !81, !alias.scope !182 ; 2 uses
+  %broadcast.splatinsert343 = insertelement <8 x float> poison, float %i.cd, i64 0
+  %broadcast.splat344 = shufflevector <8 x float> %broadcast.splatinsert343, <8 x float> poison, <8 x i32> zeroinitializer
+  %4 = fadd float %i.cc, %i.cd
+  %broadcast.splatinsert348 = insertelement <8 x float> poison, float %4, i64 0
   %broadcast.splat349 = shufflevector <8 x float> %broadcast.splatinsert348, <8 x float> poison, <8 x i32> zeroinitializer
   %i.ce = load float, ptr %i.bp, align 4, !tbaa !81, !alias.scope !182
   %broadcast.splatinsert350 = insertelement <8 x float> poison, float %i.ce, i64 0
-  %broadcast.splat351 = shufflevector <8 x float> %broadcast.splatinsert350, <8 x float> poison, <8 x i32> zeroinitializer
+  %broadcast.splat351 = shufflevector <8 x float> %broadcast.splatinsert350, <8 x float> poison, <8 x i32> zeroinitializer ; 2 uses
   %broadcast.splatinsert322 = insertelement <8 x ptr> poison, ptr %1, i64 0
   %broadcast.splat323 = shufflevector <8 x ptr> %broadcast.splatinsert322, <8 x ptr> poison, <8 x i32> zeroinitializer
   %broadcast.splatinsert324 = insertelement <8 x i64> poison, i64 %i.bq, i64 0
@@ -284,29 +287,21 @@ vector.body326:                                   ; preds = %vector.body326, %ve
   %i.cp = tail call <8 x float> @llvm.fmuladd.v8f32(<8 x float> %i.co, <8 x float> %wide.masked.gather, <8 x float> %strided.vec333)
   %wide.gep336.a = getelementptr inbounds [12 x i8], ptr %3, <8 x i64> %vec.ind ; 4 uses
   tail call void @llvm.masked.scatter.v8f32.v8p0(<8 x float> %i.cp, <8 x ptr> align 4 %wide.gep336.a, <8 x i1> %i.cn), !tbaa !81, !alias.scope !185, !noalias !186
-  %load.scalar = load float, ptr %i.bn, align 4
-  %load.scalar384 = load float, ptr %i.bo, align 4
-  %.scalar = fadd float %load.scalar, %load.scalar384
-  %4 = insertelement <8 x float> poison, float %.scalar, i64 0
-  %5 = shufflevector <8 x float> %4, <8 x float> poison, <8 x i32> zeroinitializer
   %wide.gep339 = getelementptr inbounds nuw i8, <8 x ptr> %wide.gep, i64 4
   %wide.masked.gather340 = tail call <8 x float> @llvm.masked.gather.v8f32.v8p0(<8 x ptr> align 4 %wide.gep339, <8 x i1> %i.cn, <8 x float> poison), !tbaa !81, !alias.scope !184
-  %i.cq = fsub <8 x float> %5, %wide.masked.gather340
+  %i.cq = fsub <8 x float> %broadcast.splat349, %wide.masked.gather340
   %wide.gep341 = getelementptr inbounds nuw i8, <8 x ptr> %wide.gep336.a, i64 4 ; 2 uses
   tail call void @llvm.masked.scatter.v8f32.v8p0(<8 x float> %i.cq, <8 x ptr> align 4 %wide.gep341, <8 x i1> %i.cn), !tbaa !81, !alias.scope !185, !noalias !186
-  %load.scalar387 = load float, ptr %i.bp, align 4
-  %broadcast.splatinsert388 = insertelement <8 x float> poison, float %load.scalar387, i64 0
-  %broadcast.splat389 = shufflevector <8 x float> %broadcast.splatinsert388, <8 x float> poison, <8 x i32> zeroinitializer
   %wide.gep343 = getelementptr inbounds nuw i8, <8 x ptr> %wide.gep, i64 8
   %wide.masked.gather344 = tail call <8 x float> @llvm.masked.gather.v8f32.v8p0(<8 x ptr> align 4 %wide.gep343, <8 x i1> %i.cn, <8 x float> poison), !tbaa !81, !alias.scope !184
-  %i.cr = fsub <8 x float> %broadcast.splat389, %wide.masked.gather344
+  %i.cr = fsub <8 x float> %broadcast.splat351, %wide.masked.gather344
   %wide.gep345 = getelementptr inbounds nuw i8, <8 x ptr> %wide.gep336.a, i64 8 ; 2 uses
   tail call void @llvm.masked.scatter.v8f32.v8p0(<8 x float> %i.cr, <8 x ptr> align 4 %wide.gep345, <8 x i1> %i.cn), !tbaa !81, !alias.scope !185, !noalias !186
   tail call void @llvm.masked.scatter.v8f32.v8p0(<8 x float> %strided.vec333, <8 x ptr> align 4 %wide.gep336.a, <8 x i1> %i.cl), !tbaa !81, !alias.scope !185, !noalias !186
   %i.cs = sitofp <8 x i32> %strided.vec330 to <8 x float>
   %i.ct = tail call <8 x float> @llvm.fmuladd.v8f32(<8 x float> %i.cs, <8 x float> %broadcast.splat347, <8 x float> %strided.vec334)
   %i.cu = sitofp <8 x i32> %strided.vec331 to <8 x float> ; 2 uses
-  %i.cv = tail call <8 x float> @llvm.fmuladd.v8f32(<8 x float> %i.cu, <8 x float> %broadcast.splat349, <8 x float> %i.ct)
+  %i.cv = tail call <8 x float> @llvm.fmuladd.v8f32(<8 x float> %i.cu, <8 x float> %broadcast.splat344, <8 x float> %i.ct)
   tail call void @llvm.masked.scatter.v8f32.v8p0(<8 x float> %i.cv, <8 x ptr> align 4 %wide.gep341, <8 x i1> splat (i1 true)), !tbaa !81, !alias.scope !185, !noalias !186
   %i.cw = tail call <8 x float> @llvm.fmuladd.v8f32(<8 x float> %i.cu, <8 x float> %broadcast.splat351, <8 x float> %strided.vec335)
   tail call void @llvm.masked.scatter.v8f32.v8p0(<8 x float> %i.cw, <8 x ptr> align 4 %wide.gep345, <8 x i1> splat (i1 true)), !tbaa !81, !alias.scope !185, !noalias !186

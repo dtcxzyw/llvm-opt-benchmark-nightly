@@ -205,19 +205,14 @@ bb.bf:                                            ; preds = %bb.be
   br label %bb.bg
 
 bb.bg:                                            ; preds = %"_ZN4core3ptr55drop_in_place$LT$alloc..vec..drain..Drain$LT$u8$GT$$GT$17h787d38eaf9fe7115E.exit.i.i.i.i", %.lr.ph.i.i.i.i
-  %i.ig = phi i64 [ %i.ic, %.lr.ph.i.i.i.i ], [ %i.iq, %"_ZN4core3ptr55drop_in_place$LT$alloc..vec..drain..Drain$LT$u8$GT$$GT$17h787d38eaf9fe7115E.exit.i.i.i.i" ]
-  %i.ih = load ptr, ptr %i.hz, align 8, !alias.scope !30443, !noundef !79
-  %.not.i.i.i.i = icmp eq ptr %i.ih, null
-  br i1 %.not.i.i.i.i, label %.invoke.i, label %1, !prof !81
-
-1:                                                ; preds = %bb.bg
-  %2 = load ptr, ptr %i.if, align 8, !alias.scope !30443, !nonnull !79, !noundef !79
-  %3 = invoke { i64, ptr } @"_ZN63_$LT$actix_http..encoding..Writer$u20$as$u20$std..io..Write$GT$5write17heb416d261a28282fE"(ptr noalias noundef nonnull align 8 dereferenceable(32) %i.hz, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %2, i64 noundef %i.ig)
+  %i.ig = phi i64 [ %i.iq, %"_ZN4core3ptr55drop_in_place$LT$alloc..vec..drain..Drain$LT$u8$GT$$GT$17h787d38eaf9fe7115E.exit.i.i.i.i" ], [ %i.ic, %.lr.ph.i.i.i.i ]
+  %i.ih = load ptr, ptr %i.if, align 8, !alias.scope !30443, !nonnull !79, !noundef !79
+  %1 = invoke { i64, ptr } @"_ZN63_$LT$actix_http..encoding..Writer$u20$as$u20$std..io..Write$GT$5write17heb416d261a28282fE"(ptr noalias noundef nonnull align 8 dereferenceable(32) %i.hz, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.ih, i64 noundef %i.ig)
           to label %.noexc.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
-.noexc.i:                                         ; preds = %1
-  %i.ii = extractvalue { i64, ptr } %3, 0
-  %i.ij = extractvalue { i64, ptr } %3, 1         ; 4 uses
+.noexc.i:                                         ; preds = %bb.bg
+  %i.ii = extractvalue { i64, ptr } %1, 0
+  %i.ij = extractvalue { i64, ptr } %1, 1         ; 4 uses
   %i.ik = trunc nuw i64 %i.ii to i1
   br i1 %i.ik, label %"_ZN6flate22gz5write18GzEncoder$LT$W$GT$12write_header17h94782b4e70abe5bcE.exit.i.i.i", label %bb.bh
 
@@ -240,7 +235,7 @@ bb.bi:                                            ; preds = %bb.bh
 "_ZN5alloc3vec16Vec$LT$T$C$A$GT$5drain17h1ffded75d9224fe8E.exit.i.i.i.i": ; preds = %bb.bh
   store i64 0, ptr %i.ib, align 8, !alias.scope !30445
   %i.ip = load ptr, ptr %i.if, align 8, !alias.scope !30445, !nonnull !79, !noundef !79 ; 2 uses
-  %i.iq = sub nuw nsw i64 %i.im, %i.il            ; 4 uses
+  %i.iq = sub nuw nsw i64 %i.im, %i.il            ; 3 uses
   %i.ir = getelementptr inbounds nuw i8, ptr %i.ip, i64 %i.il
   %i.is = icmp eq ptr %i.ij, null
   %.not.i.i.i.i.i.i.i.i2 = icmp eq i64 %i.im, %i.il ; 2 uses
@@ -258,14 +253,15 @@ bb.bl:                                            ; preds = %bb.bk
 
 "_ZN4core3ptr55drop_in_place$LT$alloc..vec..drain..Drain$LT$u8$GT$$GT$17h787d38eaf9fe7115E.exit.i.i.i.i": ; preds = %bb.bl, %bb.bj
   store i64 %i.iq, ptr %i.ib, align 8, !alias.scope !30443, !noalias !30447
-  %i.it = icmp eq i64 %i.iq, 0
-  br i1 %i.it, label %"_ZN6flate22gz5write18GzEncoder$LT$W$GT$12write_header17h94782b4e70abe5bcE.exit.thread.i.i.i", label %bb.bg
+  %2 = load ptr, ptr %i.hz, align 8, !alias.scope !30443, !noundef !79
+  %i.it = icmp eq ptr %2, null
+  br i1 %i.it, label %.invoke.i, label %bb.bg, !prof !148
 
 "_ZN6flate22gz5write18GzEncoder$LT$W$GT$12write_header17h94782b4e70abe5bcE.exit.i.i.i": ; preds = %.noexc.i
   %.not.i.i.i = icmp eq ptr %i.ij, null
   br i1 %.not.i.i.i, label %"_ZN6flate22gz5write18GzEncoder$LT$W$GT$12write_header17h94782b4e70abe5bcE.exit.thread.i.i.i", label %"_ZN6flate22gz5write18GzEncoder$LT$W$GT$10try_finish17hb0be0c1a46f0f473E.exit.thread3.i.i"
 
-"_ZN6flate22gz5write18GzEncoder$LT$W$GT$12write_header17h94782b4e70abe5bcE.exit.thread.i.i.i": ; preds = %"_ZN4core3ptr55drop_in_place$LT$alloc..vec..drain..Drain$LT$u8$GT$$GT$17h787d38eaf9fe7115E.exit.i.i.i.i", %bb.bk, %bb.bj, %"_ZN6flate22gz5write18GzEncoder$LT$W$GT$12write_header17h94782b4e70abe5bcE.exit.i.i.i", %bb.bf
+"_ZN6flate22gz5write18GzEncoder$LT$W$GT$12write_header17h94782b4e70abe5bcE.exit.thread.i.i.i": ; preds = %bb.bk, %bb.bj, %"_ZN6flate22gz5write18GzEncoder$LT$W$GT$12write_header17h94782b4e70abe5bcE.exit.i.i.i", %bb.bf
   %i.iu = invoke fastcc noundef ptr @"_ZN6flate23zio19Writer$LT$W$C$D$GT$6finish17hcddb2cb5aada48f8E"(ptr noalias noundef nonnull align 8 dereferenceable(136) %0)
           to label %.noexc7.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
@@ -296,7 +292,7 @@ bb.bm:                                            ; preds = %bb.bo, %.lr.ph.i.i.
   %.not16.i.i.i = icmp eq ptr %i.je, null
   br i1 %.not16.i.i.i, label %.invoke.i, label %bb.bn, !prof !81
 
-.invoke.i:                                        ; preds = %bb.bg, %bb.bm
+.invoke.i:                                        ; preds = %"_ZN4core3ptr55drop_in_place$LT$alloc..vec..drain..Drain$LT$u8$GT$$GT$17h787d38eaf9fe7115E.exit.i.i.i.i", %bb.bm
   invoke void @_ZN4core6option13unwrap_failed17h13b3e6f702cb1c04E(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @162) #43
           to label %.cont.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -391,7 +387,7 @@ bb.bu:                                            ; preds = %"_ZN63_$LT$alloc..a
   call void @mi_free(ptr noundef nonnull %i.jt) #38, !noalias !30449
   br label %"_ZN79_$LT$flate2..gz..write..GzEncoder$LT$W$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h1d78204cc656cddcE.exit.i"
 
-.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.bn, %1, %.invoke.i, %"_ZN6flate22gz5write18GzEncoder$LT$W$GT$12write_header17h94782b4e70abe5bcE.exit.thread.i.i.i", %bb.bi
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.bn, %bb.bg, %.invoke.i, %"_ZN6flate22gz5write18GzEncoder$LT$W$GT$12write_header17h94782b4e70abe5bcE.exit.thread.i.i.i", %bb.bi
   %lpad.loopexit.split-lp274 = landingpad { ptr, i32 }
           cleanup
   br label %.body.i
