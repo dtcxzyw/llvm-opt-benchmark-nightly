@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.h, %bb.e
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable
-define internal fastcc void @p224_point_double(ptr nofree noundef nonnull captures(none) initializes((0, 32)) %0, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 32)) %1, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 32)) %2, ptr nofree noundef nonnull readonly captures(none) %3, ptr nofree noundef nonnull readonly captures(none) %4, ptr nofree noundef nonnull readonly captures(none) %5) unnamed_addr #21 {
+define internal fastcc void @p224_point_double(ptr nofree noundef nonnull captures(none) initializes((0, 32)) %0, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 32)) %1, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 32)) %2, ptr nofree noundef nonnull readonly captures(none) %3, ptr nofree noundef nonnull readonly captures(none) %4, ptr nofree noundef nonnull readonly captures(none) %5) unnamed_addr #37 {
 bb.a:
   %i.a = load i64, ptr %3, align 8, !tbaa !82     ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 8

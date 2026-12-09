@@ -205,8 +205,8 @@ begin_hunk_0
 @2720 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @2719, [16 x i8] c"\\\00\00\00\00\00\00\00t\01\00\00!\00\00\00" }>, align 8
 @2721 = private unnamed_addr constant [94 x i8] c"/home/opt-bench/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/der-0.7.10/src/reader.rs\00", align 1
 @2722 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @2721, [16 x i8] c"]\00\00\00\00\00\00\00z\00\00\00\0D\00\00\00" }>, align 8
-@switch.table._RNvMs2_NtNtNtCs7gfv9tzbXmh_6yara_x7modules5utils4asn1NtB5_10SignerInfo11parse_inner.916 = private unnamed_addr constant [26 x i8] [i8 8, i8 8, i8 8, i8 poison, i8 poison, i8 poison, i8 poison, i8 8, i8 8, i8 8, i8 8, i8 8, i8 8, i8 8, i8 8, i8 8, i8 poison, i8 poison, i8 poison, i8 poison, i8 8, i8 8, i8 8, i8 poison, i8 poison, i8 48], align 8
-@switch.table._RNvMs2_NtNtNtCs7gfv9tzbXmh_6yara_x7modules5utils4asn1NtB5_10SignerInfo11parse_inner.917 = private unnamed_addr constant [26 x i8] [i8 16, i8 16, i8 16, i8 poison, i8 poison, i8 poison, i8 poison, i8 16, i8 16, i8 16, i8 16, i8 16, i8 16, i8 16, i8 16, i8 16, i8 poison, i8 poison, i8 poison, i8 poison, i8 16, i8 16, i8 16, i8 poison, i8 poison, i8 56], align 8
+@switch.table._RNvMs2_NtNtNtCs7gfv9tzbXmh_6yara_x7modules5utils4asn1NtB5_10SignerInfo11parse_inner.918 = private unnamed_addr constant [26 x i8] [i8 8, i8 8, i8 8, i8 poison, i8 poison, i8 poison, i8 poison, i8 8, i8 8, i8 8, i8 8, i8 8, i8 8, i8 8, i8 8, i8 8, i8 poison, i8 poison, i8 poison, i8 poison, i8 8, i8 8, i8 8, i8 poison, i8 poison, i8 48], align 8
+@switch.table._RNvMs2_NtNtNtCs7gfv9tzbXmh_6yara_x7modules5utils4asn1NtB5_10SignerInfo11parse_inner.919 = private unnamed_addr constant [26 x i8] [i8 16, i8 16, i8 16, i8 poison, i8 poison, i8 poison, i8 poison, i8 16, i8 16, i8 16, i8 16, i8 16, i8 16, i8 16, i8 16, i8 16, i8 poison, i8 poison, i8 poison, i8 poison, i8 16, i8 16, i8 16, i8 poison, i8 poison, i8 56], align 8
 
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvCszXe8DT0m9L_3hex6encodeRShECs7gfv9tzbXmh_6yara_x(ptr dead_on_unwind noalias nofree noundef writable sret([24 x i8]) align 8 captures(none) dereferenceable(24) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef range(i64 0, -9223372036854775808) %2) unnamed_addr #0 personality ptr @rust_eh_personality {
@@ -609,10 +609,10 @@ bb.y:                                             ; preds = %.body.i.i.i.i.i
   unreachable
 
 switch.lookup:                                    ; preds = %bb.s
-  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvMs2_NtNtNtCs7gfv9tzbXmh_6yara_x7modules5utils4asn1NtB5_10SignerInfo11parse_inner.916, i64 %switch.tableidx
+  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvMs2_NtNtNtCs7gfv9tzbXmh_6yara_x7modules5utils4asn1NtB5_10SignerInfo11parse_inner.918, i64 %switch.tableidx
   %switch.load = load i8, ptr %switch.gep, align 1, !range !8786
   %switch.ext = zext nneg i8 %switch.load to i64
-  %switch.gep541 = getelementptr inbounds nuw i8, ptr @switch.table._RNvMs2_NtNtNtCs7gfv9tzbXmh_6yara_x7modules5utils4asn1NtB5_10SignerInfo11parse_inner.917, i64 %switch.tableidx
+  %switch.gep541 = getelementptr inbounds nuw i8, ptr @switch.table._RNvMs2_NtNtNtCs7gfv9tzbXmh_6yara_x7modules5utils4asn1NtB5_10SignerInfo11parse_inner.919, i64 %switch.tableidx
   %switch.load542 = load i8, ptr %switch.gep541, align 1, !range !8787
   %switch.ext543 = zext nneg i8 %switch.load542 to i64
   %.sroa.0.0.in.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %.sroa.378.0..sroa_idx.i.i.i.i, i64 %switch.ext
@@ -1015,10 +1015,10 @@ _RNvMs1_NtNtCslJIpglpJv42_10der_parser3ber3berNtB5_16BerObjectContent8as_slice.e
           to label %bb.ej unwind label %bb.ei
 
 switch.lookup546:                                 ; preds = %bb.ef
-  %switch.gep550 = getelementptr inbounds nuw i8, ptr @switch.table._RNvMs2_NtNtNtCs7gfv9tzbXmh_6yara_x7modules5utils4asn1NtB5_10SignerInfo11parse_inner.916, i64 %switch.tableidx544
+  %switch.gep550 = getelementptr inbounds nuw i8, ptr @switch.table._RNvMs2_NtNtNtCs7gfv9tzbXmh_6yara_x7modules5utils4asn1NtB5_10SignerInfo11parse_inner.918, i64 %switch.tableidx544
   %switch.load551 = load i8, ptr %switch.gep550, align 1, !range !8786
   %switch.ext552 = zext nneg i8 %switch.load551 to i64
-  %switch.gep553 = getelementptr inbounds nuw i8, ptr @switch.table._RNvMs2_NtNtNtCs7gfv9tzbXmh_6yara_x7modules5utils4asn1NtB5_10SignerInfo11parse_inner.917, i64 %switch.tableidx544
+  %switch.gep553 = getelementptr inbounds nuw i8, ptr @switch.table._RNvMs2_NtNtNtCs7gfv9tzbXmh_6yara_x7modules5utils4asn1NtB5_10SignerInfo11parse_inner.919, i64 %switch.tableidx544
   %switch.load554 = load i8, ptr %switch.gep553, align 1, !range !8787
   %switch.ext555 = zext nneg i8 %switch.load554 to i64
   %.sroa.0.0.in.i = getelementptr inbounds nuw i8, ptr %.sroa.3245.0..sroa_idx, i64 %switch.ext552

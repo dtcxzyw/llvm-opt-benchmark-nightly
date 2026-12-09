@@ -121,7 +121,7 @@ target triple = "x86_64-unknown-linux-gnu"
 @96 = private unnamed_addr constant [72 x i8] c"/rustc/bff8e12ff5e6bcd53dfb1dbccdcec80a60a856ed/library/core/src/cmp.rs\00", align 1
 @97 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @96, [16 x i8] c"G\00\00\00\00\00\00\00\8B\04\00\00\09\00\00\00" }>, align 8
 @switch.table._RNvXsO_NtCshovLROGBtMy_11quinn_proto6packetNtB5_7SpaceIdNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt = private unnamed_addr constant [3 x i8] c"\07\09\04", align 8
-@switch.table._RNvXsO_NtCshovLROGBtMy_11quinn_proto6packetNtB5_7SpaceIdNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.104 = private unnamed_addr constant [3 x ptr] [ptr @89, ptr @90, ptr @91], align 8
+@switch.table._RNvXsO_NtCshovLROGBtMy_11quinn_proto6packetNtB5_7SpaceIdNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.107 = private unnamed_addr constant [3 x ptr] [ptr @89, ptr @90, ptr @91], align 8
 
 ; Function Attrs: nonlazybind uwtable
 define hidden { i64, i64 } @_RINvMs2_NtNtCsG258MDvU3F_3std6thread5localINtB6_8LocalKeyINtNtCskKLDkoKarTP_4core4cell4CellTyyEEE4withNCNvMNtNtBa_4hash6randomNtB1H_11RandomState3new0B20_ECshovLROGBtMy_11quinn_proto(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(8) %0) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !6874 {
@@ -524,7 +524,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !dbg !28194, !range !28193, !noundef !1497
   %switch.ext = zext nneg i8 %switch.load to i64, !dbg !28194
   %i.c = zext nneg i8 %i.a to i64, !dbg !28194
-  %switch.gep4 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsO_NtCshovLROGBtMy_11quinn_proto6packetNtB5_7SpaceIdNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.104, i64 %i.c, !dbg !28194
+  %switch.gep4 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsO_NtCshovLROGBtMy_11quinn_proto6packetNtB5_7SpaceIdNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.107, i64 %i.c, !dbg !28194
   %switch.load5 = load ptr, ptr %switch.gep4, align 8, !dbg !28194
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCskKLDkoKarTP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load5, i64 noundef %switch.ext), !dbg !28194
   ret i1 %i.d, !dbg !28195

@@ -153,12 +153,12 @@ target triple = "x86_64-unknown-linux-gnu"
 @141 = private unnamed_addr constant <{ ptr, ptr }> <{ ptr inttoptr (i64 -5550609212355200513 to ptr), ptr inttoptr (i64 -7125537482138541611 to ptr) }>, align 8
 @142 = private unnamed_addr constant <{ ptr, ptr }> <{ ptr inttoptr (i64 -1757779475519478851 to ptr), ptr inttoptr (i64 4337076244874487612 to ptr) }>, align 8
 @switch.table._RNvXs1g_NtCsj6eKBz9Db1c_4core3fmtRNtNtCs5XDXJCpOCOR_3png13text_metadata17TextDecodingErrorNtB6_5Debug3fmtCsa5QsYiPB8Gl_5image = private unnamed_addr constant [8 x i8] c"\0F\12\14\0E\17\18\16\16", align 8
-@switch.table._RNvXs1g_NtCsj6eKBz9Db1c_4core3fmtRNtNtCs5XDXJCpOCOR_3png13text_metadata17TextDecodingErrorNtB6_5Debug3fmtCsa5QsYiPB8Gl_5image.163 = private unnamed_addr constant [8 x ptr] [ptr @117, ptr @118, ptr @119, ptr @120, ptr @121, ptr @122, ptr @123, ptr @124], align 8
-@switch.table._RNvXs1g_NtCsj6eKBz9Db1c_4core3fmtRNtNtNtNtCsa5QsYiPB8Gl_5image6codecs3hdr7decoder8LineTypeNtB6_5Debug3fmtBE_.164 = private unnamed_addr constant [5 x ptr] [ptr @128, ptr @129, ptr @130, ptr @131, ptr @132], align 8
+@switch.table._RNvXs1g_NtCsj6eKBz9Db1c_4core3fmtRNtNtCs5XDXJCpOCOR_3png13text_metadata17TextDecodingErrorNtB6_5Debug3fmtCsa5QsYiPB8Gl_5image.164 = private unnamed_addr constant [8 x ptr] [ptr @117, ptr @118, ptr @119, ptr @120, ptr @121, ptr @122, ptr @123, ptr @124], align 8
+@switch.table._RNvXs1g_NtCsj6eKBz9Db1c_4core3fmtRNtNtNtNtCsa5QsYiPB8Gl_5image6codecs3hdr7decoder8LineTypeNtB6_5Debug3fmtBE_.165 = private unnamed_addr constant [5 x ptr] [ptr @128, ptr @129, ptr @130, ptr @131, ptr @132], align 8
 @switch.table._RNvXs1i_NtCsj6eKBz9Db1c_4core3fmtRNtNtNtNtCsa5QsYiPB8Gl_5image6codecs3hdr7decoder8LineTypeNtB6_7Display3fmtBE_ = private unnamed_addr constant [5 x i8] c"\08\09\09\10\0F", align 8
-@switch.table._RNvXs1i_NtCsj6eKBz9Db1c_4core3fmtRNtNtNtNtCsa5QsYiPB8Gl_5image6codecs3hdr7decoder8LineTypeNtB6_7Display3fmtBE_.165 = private unnamed_addr constant [5 x ptr] [ptr @39, ptr @40, ptr @41, ptr @103, ptr @104], align 8
+@switch.table._RNvXs1i_NtCsj6eKBz9Db1c_4core3fmtRNtNtNtNtCsa5QsYiPB8Gl_5image6codecs3hdr7decoder8LineTypeNtB6_7Display3fmtBE_.166 = private unnamed_addr constant [5 x ptr] [ptr @39, ptr @40, ptr @41, ptr @103, ptr @104], align 8
 @switch.table._RNvXs2_NtCsaXAyoiiLu3Y_9zune_jpeg10componentsNtB5_11ComponentIDNtNtCsj6eKBz9Db1c_4core3fmt5Debug3fmt = private unnamed_addr constant [4 x i8] c"\01\02\02\01", align 8
-@switch.table._RNvXs2_NtCsaXAyoiiLu3Y_9zune_jpeg10componentsNtB5_11ComponentIDNtNtCsj6eKBz9Db1c_4core3fmt5Debug3fmt.166 = private unnamed_addr constant [4 x ptr] [ptr @106, ptr @107, ptr @108, ptr @109], align 8
+@switch.table._RNvXs2_NtCsaXAyoiiLu3Y_9zune_jpeg10componentsNtB5_11ComponentIDNtNtCsj6eKBz9Db1c_4core3fmt5Debug3fmt.167 = private unnamed_addr constant [4 x ptr] [ptr @106, ptr @107, ptr @108, ptr @109], align 8
 
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvMNtCsPkZ9TkQnmq_10rayon_core11thread_poolNtB3_10ThreadPool5buildNtNtB5_8registry12DefaultSpawnECsa5QsYiPB8Gl_5image(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 16)) %0, ptr noalias nofree noundef align 8 captures(address) dead_on_return dereferenceable(96) %1) unnamed_addr #0 {
@@ -561,7 +561,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !36, !noundef !5
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1i_NtCsj6eKBz9Db1c_4core3fmtRNtNtNtNtCsa5QsYiPB8Gl_5image6codecs3hdr7decoder8LineTypeNtB6_7Display3fmtBE_.165, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1i_NtCsj6eKBz9Db1c_4core3fmtRNtNtNtNtCsa5QsYiPB8Gl_5image6codecs3hdr7decoder8LineTypeNtB6_7Display3fmtBE_.166, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsj6eKBz9Db1c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -855,7 +855,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !1285, !noundef !5
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsj6eKBz9Db1c_4core3fmtRNtNtCs5XDXJCpOCOR_3png13text_metadata17TextDecodingErrorNtB6_5Debug3fmtCsa5QsYiPB8Gl_5image.163, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsj6eKBz9Db1c_4core3fmtRNtNtCs5XDXJCpOCOR_3png13text_metadata17TextDecodingErrorNtB6_5Debug3fmtCsa5QsYiPB8Gl_5image.164, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsj6eKBz9Db1c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -911,7 +911,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !36, !noundef !5
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsj6eKBz9Db1c_4core3fmtRNtNtNtNtCsa5QsYiPB8Gl_5image6codecs3hdr7decoder8LineTypeNtB6_5Debug3fmtBE_.164, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCsj6eKBz9Db1c_4core3fmtRNtNtNtNtCsa5QsYiPB8Gl_5image6codecs3hdr7decoder8LineTypeNtB6_5Debug3fmtBE_.165, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsj6eKBz9Db1c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -949,7 +949,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !36, !noundef !5
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.d = zext nneg i8 %i.b to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1i_NtCsj6eKBz9Db1c_4core3fmtRNtNtNtNtCsa5QsYiPB8Gl_5image6codecs3hdr7decoder8LineTypeNtB6_7Display3fmtBE_.165, i64 %i.d
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1i_NtCsj6eKBz9Db1c_4core3fmtRNtNtNtNtCsa5QsYiPB8Gl_5image6codecs3hdr7decoder8LineTypeNtB6_7Display3fmtBE_.166, i64 %i.d
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.e = tail call noundef zeroext i1 @_RNvMsa_NtCsj6eKBz9Db1c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext), !noalias !1295
   ret i1 %i.e
@@ -964,7 +964,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !1296, !noundef !5
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs2_NtCsaXAyoiiLu3Y_9zune_jpeg10componentsNtB5_11ComponentIDNtNtCsj6eKBz9Db1c_4core3fmt5Debug3fmt.166, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs2_NtCsaXAyoiiLu3Y_9zune_jpeg10componentsNtB5_11ComponentIDNtNtCsj6eKBz9Db1c_4core3fmt5Debug3fmt.167, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCsj6eKBz9Db1c_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext)
   ret i1 %i.d

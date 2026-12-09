@@ -205,20 +205,20 @@ begin_hunk_0
 @2138 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @149, [16 x i8] c"I\00\00\00\00\00\00\00H\07\00\00$\00\00\00" }>, align 8, !guid !84
 @2139 = private unnamed_addr constant <{ ptr, ptr }> <{ ptr inttoptr (i64 -5395094624057330451 to ptr), ptr inttoptr (i64 -8304404071318327760 to ptr) }>, align 8, !guid !84
 @switch.table._RNCNvMsd_NtNtCskTBvlRM5ILY_4moka6future10base_cacheINtB7_5InnerNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyNtB11_16CachedReaderDataNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateE17remove_expired_ao0Cs9KQ7US1M400_11lance_table = private unnamed_addr constant [4 x i8] c"\06\0E\0E\05", align 8
-@switch.table._RNCNvMsd_NtNtCskTBvlRM5ILY_4moka6future10base_cacheINtB7_5InnerNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyNtB11_16CachedReaderDataNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateE17remove_expired_ao0Cs9KQ7US1M400_11lance_table.5630 = private unnamed_addr constant [4 x ptr] [ptr @1035, ptr @1123, ptr @1124, ptr @1125], align 8
+@switch.table._RNCNvMsd_NtNtCskTBvlRM5ILY_4moka6future10base_cacheINtB7_5InnerNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyNtB11_16CachedReaderDataNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateE17remove_expired_ao0Cs9KQ7US1M400_11lance_table.5631 = private unnamed_addr constant [4 x ptr] [ptr @1035, ptr @1123, ptr @1124, ptr @1125], align 8
 @switch.table._RNvMNtNtCs9KQ7US1M400_11lance_table11transaction14manifest_buildNtNtB4_7builder11Transaction32build_manifest_with_read_version = private unnamed_addr constant [16 x ptr] [ptr @565, ptr @566, ptr @567, ptr @568, ptr @569, ptr @570, ptr @571, ptr @572, ptr @573, ptr @574, ptr @575, ptr @576, ptr @577, ptr @578, ptr @579, ptr @580], align 8
-@switch.table._RNvMNtNtCs9KQ7US1M400_11lance_table11transaction14manifest_buildNtNtB4_7builder11Transaction32build_manifest_with_read_version.5631 = private unnamed_addr constant [16 x i8] c"\06\06\09\0B\07\0F\0B\05\07\10\06\07\0C\11\05\0B", align 8
+@switch.table._RNvMNtNtCs9KQ7US1M400_11lance_table11transaction14manifest_buildNtNtB4_7builder11Transaction32build_manifest_with_read_version.5632 = private unnamed_addr constant [16 x i8] c"\06\06\09\0B\07\0F\0B\05\07\10\06\07\0C\11\05\0B", align 8
 @switch.table._RNvMs1_NtCs9KQ7US1M400_11lance_table6rowidsNtB5_13RowIdSequence21mask_to_offset_ranges = private unnamed_addr constant [3 x i8] c"(( ", align 8
-@switch.table._RNvMs1_NtCs9KQ7US1M400_11lance_table6rowidsNtB5_13RowIdSequence21mask_to_offset_ranges.5632 = private unnamed_addr constant [3 x i64] [i64 4611686018427387904, i64 2305843009213693952, i64 1152921504606846976], align 8
+@switch.table._RNvMs1_NtCs9KQ7US1M400_11lance_table6rowidsNtB5_13RowIdSequence21mask_to_offset_ranges.5633 = private unnamed_addr constant [3 x i64] [i64 4611686018427387904, i64 2305843009213693952, i64 1152921504606846976], align 8
 @switch.table._RNvMs3_NtNtCsgczF5crJ4sT_3std2io5errorNtB5_5Error4kind = private unnamed_addr constant [122 x i8] c"\01\00)#))\22)))\0D&\01))\1C\0C\1F)\0E\0F\14)))\1D\1B\18\19\11 \0B))\1E!)$\10\12))))))))))))))))))))))))))))))))))))))))))))))))))))))$))\08\09\0A\05)\06\03))\07))\16\02)\04)'\13)))))\1A", align 1
 @switch.table._RNvNtNtCs9KQ7US1M400_11lance_table11transaction8validate18validate_operation = private unnamed_addr constant [16 x ptr] [ptr @565, ptr @566, ptr poison, ptr @568, ptr @569, ptr @570, ptr @571, ptr @572, ptr @573, ptr @574, ptr @575, ptr @576, ptr @577, ptr @578, ptr poison, ptr @580], align 8
-@switch.table._RNvNtNtCs9KQ7US1M400_11lance_table11transaction8validate18validate_operation.5633 = private unnamed_addr constant [16 x i8] [i8 6, i8 6, i8 poison, i8 11, i8 7, i8 15, i8 11, i8 5, i8 7, i8 16, i8 6, i8 7, i8 12, i8 17, i8 poison, i8 11], align 8
+@switch.table._RNvNtNtCs9KQ7US1M400_11lance_table11transaction8validate18validate_operation.5634 = private unnamed_addr constant [16 x i8] [i8 6, i8 6, i8 poison, i8 11, i8 7, i8 15, i8 11, i8 5, i8 7, i8 16, i8 6, i8 7, i8 12, i8 17, i8 poison, i8 11], align 8
 @switch.table._RNvXs1g_NtCscI6d9CVNmLh_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs9KQ7US1M400_11lance_table = private unnamed_addr constant [6 x i8] c"\05\0C\0B\0B\04\0E", align 8
-@switch.table._RNvXs1g_NtCscI6d9CVNmLh_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs9KQ7US1M400_11lance_table.5636 = private unnamed_addr constant [6 x ptr] [ptr @2036, ptr @2037, ptr @2038, ptr @2039, ptr @2040, ptr @2041], align 8
+@switch.table._RNvXs1g_NtCscI6d9CVNmLh_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs9KQ7US1M400_11lance_table.5637 = private unnamed_addr constant [6 x ptr] [ptr @2036, ptr @2037, ptr @2038, ptr @2039, ptr @2040, ptr @2041], align 8
 @switch.table._RNvXs1g_NtCscI6d9CVNmLh_4core3fmtRNtNtNtCs63DIHKhvmTb_10lance_core9datatypes5field8EncodingNtB6_5Debug3fmtCs9KQ7US1M400_11lance_table = private unnamed_addr constant [4 x i8] c"\05\09\0A\03", align 8
-@switch.table._RNvXs1g_NtCscI6d9CVNmLh_4core3fmtRNtNtNtCs63DIHKhvmTb_10lance_core9datatypes5field8EncodingNtB6_5Debug3fmtCs9KQ7US1M400_11lance_table.5637 = private unnamed_addr constant [4 x ptr] [ptr @2012, ptr @2013, ptr @454, ptr @2014], align 8
+@switch.table._RNvXs1g_NtCscI6d9CVNmLh_4core3fmtRNtNtNtCs63DIHKhvmTb_10lance_core9datatypes5field8EncodingNtB6_5Debug3fmtCs9KQ7US1M400_11lance_table.5638 = private unnamed_addr constant [4 x ptr] [ptr @2012, ptr @2013, ptr @454, ptr @2014], align 8
 @switch.table._RNvXsb_NtNtCs9KQ7US1M400_11lance_table6format8manifestNtNtB7_2pb8ManifestINtNtCscI6d9CVNmLh_4core7convert4FromRNtB5_8ManifestE4from = private unnamed_addr constant [5 x ptr] [ptr @1986, ptr @1987, ptr @1988, ptr @1989, ptr @1990], align 8
-@switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5648 = private unnamed_addr constant [3 x i8] c"\10\10\08", align 8
+@switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5649 = private unnamed_addr constant [3 x i8] c"\10\10\08", align 8
 
 ; Function Attrs: nonlazybind uwtable
 define internal fastcc void @_RINvMNtCs3PfUT229lOd_12object_store4pathNtB3_4Path4joinNtNtCs40k4W9msRzi_5alloc6string6StringECs9KQ7US1M400_11lance_table(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 8 captures(none) dereferenceable(24) %0, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dead_on_return dereferenceable(24) %1, ptr noalias noundef nonnull align 8 captures(address) dead_on_return dereferenceable(24) %2) unnamed_addr #0 personality ptr @rust_eh_personality !guid !277 {
@@ -621,7 +621,7 @@ _RNvMsa_NtNtCskTBvlRM5ILY_4moka6future10base_cacheINtB5_5InnerNtNtNtCsjjbR6Jfsbq
   %switch.load = load i8, ptr %switch.gep, align 1, !range !41975, !noundef !119
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.aq = zext nneg i8 %i.ao to i64
-  %switch.gep241 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNCNvMsd_NtNtCskTBvlRM5ILY_4moka6future10base_cacheINtB7_5InnerNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyNtB11_16CachedReaderDataNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateE17remove_expired_ao0Cs9KQ7US1M400_11lance_table.5630, i64 %i.aq
+  %switch.gep241 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNCNvMsd_NtNtCskTBvlRM5ILY_4moka6future10base_cacheINtB7_5InnerNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyNtB11_16CachedReaderDataNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateE17remove_expired_ao0Cs9KQ7US1M400_11lance_table.5631, i64 %i.aq
   %switch.load242 = load ptr, ptr %switch.gep241, align 8
   %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 64
   store ptr %switch.load242, ptr %i.ar, align 8
@@ -1024,7 +1024,7 @@ bb.cr:                                            ; preds = %bb.aeb, %bb.acu, %b
   %i.sv = select i1 %i.su, i64 %i.st, i64 10      ; 2 uses
   %switch.gep = getelementptr inbounds [8 x i8], ptr @switch.table._RNvMNtNtCs9KQ7US1M400_11lance_table11transaction14manifest_buildNtNtB4_7builder11Transaction32build_manifest_with_read_version, i64 %i.sv
   %switch.load = load ptr, ptr %switch.gep, align 8
-  %switch.gep3861 = getelementptr inbounds i8, ptr @switch.table._RNvMNtNtCs9KQ7US1M400_11lance_table11transaction14manifest_buildNtNtB4_7builder11Transaction32build_manifest_with_read_version.5631, i64 %i.sv
+  %switch.gep3861 = getelementptr inbounds i8, ptr @switch.table._RNvMNtNtCs9KQ7US1M400_11lance_table11transaction14manifest_buildNtNtB4_7builder11Transaction32build_manifest_with_read_version.5632, i64 %i.sv
   %switch.load3862 = load i8, ptr %switch.gep3861, align 1, !range !240, !noundef !119
   %switch.ext = zext nneg i8 %switch.load3862 to i64
   %i.sw = getelementptr inbounds nuw i8, ptr %i.j, i64 8
@@ -1427,9 +1427,9 @@ bb.xc:                                            ; preds = %.lr.ph3830
 
 .loopexit2636:                                    ; preds = %bb.wv, %bb.wu, %bb.xc
   %i.ccx = getelementptr inbounds nuw i8, ptr %6, i64 48
-  %8 = load i128, ptr %i.ccx, align 16, !noundef !119
+  %8 = load <2 x i64>, ptr %i.ccx, align 16, !noundef !119
   %i.ccy = getelementptr inbounds nuw i8, ptr %i.cp, i64 304
-  store i128 %8, ptr %i.ccy, align 16, !alias.scope !48734
+  store <2 x i64> %8, ptr %i.ccy, align 16, !alias.scope !48734
   invoke void @_RNvMs_NtNtCs9KQ7US1M400_11lance_table6format8manifestNtB4_8Manifest22update_max_fragment_id(ptr noalias noundef nonnull align 16 dereferenceable(544) %i.cp)
           to label %bb.xd unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -1832,7 +1832,7 @@ _RINvMsj_NtCs40k4W9msRzi_5alloc3vecINtB6_3VecINtNtNtCscI6d9CVNmLh_4core3ops5rang
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvMs1_NtCs9KQ7US1M400_11lance_table6rowidsNtB5_13RowIdSequence21mask_to_offset_ranges, i64 %i.vi
   %switch.load = load i8, ptr %switch.gep, align 1, !range !52308, !noundef !119
   %switch.ext = zext nneg i8 %switch.load to i64
-  %switch.gep1181 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvMs1_NtCs9KQ7US1M400_11lance_table6rowidsNtB5_13RowIdSequence21mask_to_offset_ranges.5632, i64 %i.vi
+  %switch.gep1181 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvMs1_NtCs9KQ7US1M400_11lance_table6rowidsNtB5_13RowIdSequence21mask_to_offset_ranges.5633, i64 %i.vi
   %switch.load1182 = load i64, ptr %switch.gep1181, align 8, !range !52309, !noundef !119
   %i.vj = getelementptr inbounds nuw i8, ptr %.sroa.012.0731, i64 %switch.ext
   %i.vk = load i64, ptr %i.vj, align 8, !noundef !119 ; 2 uses
@@ -2235,7 +2235,7 @@ switch.lookup:                                    ; preds = %bb.c
   %i.cb = getelementptr inbounds nuw i8, ptr %i.bs, i64 8
   %switch.gep = getelementptr inbounds [8 x i8], ptr @switch.table._RNvNtNtCs9KQ7US1M400_11lance_table11transaction8validate18validate_operation, i64 %i.ca
   %switch.load = load ptr, ptr %switch.gep, align 8
-  %switch.gep887 = getelementptr inbounds i8, ptr @switch.table._RNvNtNtCs9KQ7US1M400_11lance_table11transaction8validate18validate_operation.5633, i64 %i.ca
+  %switch.gep887 = getelementptr inbounds i8, ptr @switch.table._RNvNtNtCs9KQ7US1M400_11lance_table11transaction8validate18validate_operation.5634, i64 %i.ca
   %switch.load888 = load i8, ptr %switch.gep887, align 1, !range !240
   %switch.ext = zext nneg i8 %switch.load888 to i64
   store ptr %switch.load, ptr %i.bs, align 8
@@ -2638,7 +2638,7 @@ bb.b:                                             ; preds = %bb.a
   unreachable
 
 switch.lookup:                                    ; preds = %bb.a
-  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5648, i64 %i.a
+  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5649, i64 %i.a
   %switch.load = load i8, ptr %switch.gep, align 1, !range !255, !noundef !119
   %switch.ext = zext nneg i8 %switch.load to i64
   %switch.offset = add nuw nsw i64 %i.a, 1
@@ -2655,7 +2655,7 @@ bb.c:                                             ; preds = %bb.a
 switch.lookup9:                                   ; preds = %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.l = load i64, ptr %i.k, align 8, !range !125, !alias.scope !68015, !noundef !119 ; 2 uses
-  %switch.gep10 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5648, i64 %i.l
+  %switch.gep10 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5649, i64 %i.l
   %switch.load11 = load i8, ptr %switch.gep10, align 1, !range !255, !noundef !119
   %switch.ext12 = zext nneg i8 %switch.load11 to i64
   %switch.offset13 = add nuw nsw i64 %i.l, 1
@@ -2667,7 +2667,7 @@ switch.lookup9:                                   ; preds = %bb.a
 switch.lookup14:                                  ; preds = %bb.a
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.q = load i64, ptr %i.p, align 8, !range !125, !alias.scope !68016, !noundef !119 ; 2 uses
-  %switch.gep15 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5648, i64 %i.q
+  %switch.gep15 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5649, i64 %i.q
   %switch.load16 = load i8, ptr %switch.gep15, align 1, !range !255, !noundef !119
   %switch.ext17 = zext nneg i8 %switch.load16 to i64
   %switch.offset18 = add nuw nsw i64 %i.q, 1
@@ -3070,7 +3070,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !71655, !noundef !119
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCscI6d9CVNmLh_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs9KQ7US1M400_11lance_table.5636, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCscI6d9CVNmLh_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs9KQ7US1M400_11lance_table.5637, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCscI6d9CVNmLh_4core3fmtNtB5_9Formatter9write_str(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -3208,7 +3208,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !71680, !noundef !119
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCscI6d9CVNmLh_4core3fmtRNtNtNtCs63DIHKhvmTb_10lance_core9datatypes5field8EncodingNtB6_5Debug3fmtCs9KQ7US1M400_11lance_table.5637, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCscI6d9CVNmLh_4core3fmtRNtNtNtCs63DIHKhvmTb_10lance_core9datatypes5field8EncodingNtB6_5Debug3fmtCs9KQ7US1M400_11lance_table.5638, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCscI6d9CVNmLh_4core3fmtNtB5_9Formatter9write_str(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -3611,7 +3611,7 @@ bb.b:                                             ; preds = %.preheader.i
   unreachable
 
 switch.lookup:                                    ; preds = %.preheader.i
-  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5648, i64 %i.h
+  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5649, i64 %i.h
   %switch.load = load i8, ptr %switch.gep, align 1, !range !255, !noundef !119
   %switch.ext = zext nneg i8 %switch.load to i64
   %switch.offset = add nuw nsw i64 %i.h, 1
@@ -3628,7 +3628,7 @@ bb.c:                                             ; preds = %.preheader.i
 switch.lookup2:                                   ; preds = %.preheader.i
   %i.r = getelementptr inbounds nuw i8, ptr %i.g, i64 8 ; 2 uses
   %i.s = load i64, ptr %i.r, align 8, !range !125, !alias.scope !76236, !noalias !76232, !noundef !119 ; 2 uses
-  %switch.gep3 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5648, i64 %i.s
+  %switch.gep3 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5649, i64 %i.s
   %switch.load4 = load i8, ptr %switch.gep3, align 1, !range !255, !noundef !119
   %switch.ext5 = zext nneg i8 %switch.load4 to i64
   %switch.offset6 = add nuw nsw i64 %i.s, 1
@@ -3640,7 +3640,7 @@ switch.lookup2:                                   ; preds = %.preheader.i
 switch.lookup7:                                   ; preds = %.preheader.i
   %i.w = getelementptr inbounds nuw i8, ptr %i.g, i64 8 ; 2 uses
   %i.x = load i64, ptr %i.w, align 8, !range !125, !alias.scope !76237, !noalias !76232, !noundef !119 ; 2 uses
-  %switch.gep8 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5648, i64 %i.x
+  %switch.gep8 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5649, i64 %i.x
   %switch.load9 = load i8, ptr %switch.gep8, align 1, !range !255, !noundef !119
   %switch.ext10 = zext nneg i8 %switch.load9 to i64
   %switch.offset11 = add nuw nsw i64 %i.x, 1
@@ -4043,7 +4043,7 @@ _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtNtCs9KQ7US1M400_11lance_table6format
 define noundef range(i64 0, -1) i64 @_RNvXs8_NtNtCs9KQ7US1M400_11lance_table6rowids13encoded_arrayNtB5_15EncodedU64ArrayNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children(ptr noalias noundef readonly align 8 captures(none) dereferenceable(40) %0, ptr noalias nofree noundef readnone align 8 captures(none) dereferenceable(48) %1) unnamed_addr #29 personality ptr @rust_eh_personality !guid !76364 {
 switch.lookup:
   %i.a = load i64, ptr %0, align 8, !range !125, !noundef !119 ; 2 uses
-  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5648, i64 %i.a
+  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5649, i64 %i.a
   %switch.load = load i8, ptr %switch.gep, align 1, !range !255, !noundef !119
   %switch.ext = zext nneg i8 %switch.load to i64
   %switch.offset = add nuw nsw i64 %i.a, 1
@@ -4446,7 +4446,7 @@ bb.f:                                             ; preds = %bb.d
 switch.lookup:                                    ; preds = %.loopexit.us.i
   %i.bj = getelementptr inbounds nuw i8, ptr %i.bc, i64 8 ; 2 uses
   %i.bk = load i64, ptr %i.bj, align 8, !range !125, !alias.scope !78390, !noalias !78389, !noundef !119 ; 2 uses
-  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5648, i64 %i.bk
+  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5649, i64 %i.bk
   %switch.load = load i8, ptr %switch.gep, align 1, !range !255, !noundef !119
   %switch.ext = zext nneg i8 %switch.load to i64
   %switch.offset = add nuw nsw i64 %i.bk, 1
@@ -4458,7 +4458,7 @@ switch.lookup:                                    ; preds = %.loopexit.us.i
 switch.lookup49:                                  ; preds = %.loopexit.us.i
   %i.bo = getelementptr inbounds nuw i8, ptr %i.bc, i64 8 ; 2 uses
   %i.bp = load i64, ptr %i.bo, align 8, !range !125, !alias.scope !78391, !noalias !78389, !noundef !119 ; 2 uses
-  %switch.gep50 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5648, i64 %i.bp
+  %switch.gep50 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5649, i64 %i.bp
   %switch.load51 = load i8, ptr %switch.gep50, align 1, !range !255, !noundef !119
   %switch.ext52 = zext nneg i8 %switch.load51 to i64
   %switch.offset53 = add nuw nsw i64 %i.bp, 1
@@ -4473,7 +4473,7 @@ bb.g:                                             ; preds = %.loopexit.us.i
   br label %_RNvXNtNtCs9KQ7US1M400_11lance_table6rowids7segmentNtB2_10U64SegmentNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.exit.i.i.us.i
 
 switch.lookup54:                                  ; preds = %.loopexit.us.i
-  %switch.gep55 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5648, i64 %i.be
+  %switch.gep55 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5649, i64 %i.be
   %switch.load56 = load i8, ptr %switch.gep55, align 1, !range !255, !noundef !119
   %switch.ext57 = zext nneg i8 %switch.load56 to i64
   %switch.offset58 = add nuw nsw i64 %i.be, 1
@@ -4501,7 +4501,7 @@ _RNvXNtNtCs9KQ7US1M400_11lance_table6rowids7segmentNtB2_10U64SegmentNtNtCs63DIHK
 switch.lookup59:                                  ; preds = %_RNvXNtNtCs9KQ7US1M400_11lance_table6rowids7segmentNtB2_10U64SegmentNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.exit.i.i.us.i
   %i.cd = getelementptr inbounds nuw i8, ptr %i.bc, i64 64 ; 2 uses
   %i.ce = load i64, ptr %i.cd, align 8, !range !125, !alias.scope !78395, !noalias !78389, !noundef !119 ; 2 uses
-  %switch.gep60 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5648, i64 %i.ce
+  %switch.gep60 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5649, i64 %i.ce
   %switch.load61 = load i8, ptr %switch.gep60, align 1, !range !255, !noundef !119
   %switch.ext62 = zext nneg i8 %switch.load61 to i64
   %switch.offset63 = add nuw nsw i64 %i.ce, 1
@@ -4513,7 +4513,7 @@ switch.lookup59:                                  ; preds = %_RNvXNtNtCs9KQ7US1M
 switch.lookup64:                                  ; preds = %_RNvXNtNtCs9KQ7US1M400_11lance_table6rowids7segmentNtB2_10U64SegmentNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.exit.i.i.us.i
   %i.ci = getelementptr inbounds nuw i8, ptr %i.bc, i64 64 ; 2 uses
   %i.cj = load i64, ptr %i.ci, align 8, !range !125, !alias.scope !78396, !noalias !78389, !noundef !119 ; 2 uses
-  %switch.gep65 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5648, i64 %i.cj
+  %switch.gep65 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5649, i64 %i.cj
   %switch.load66 = load i8, ptr %switch.gep65, align 1, !range !255, !noundef !119
   %switch.ext67 = zext nneg i8 %switch.load66 to i64
   %switch.offset68 = add nuw nsw i64 %i.cj, 1
@@ -4528,7 +4528,7 @@ bb.h:                                             ; preds = %_RNvXNtNtCs9KQ7US1M
   br label %_RNCINvNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map8map_foldTRINtNtNtBa_3ops5range14RangeInclusiveyERTNtNtNtCs9KQ7US1M400_11lance_table6rowids7segment10U64SegmentB1A_EEjjNCNvXs_NtB1E_5indexNtB2N_10RowIdIndexNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children0NCINvXsK_NtNtB8_6traits5accumjNtB4D_3Sum3sumINtB4_3MapINtNtCseeNzlfJOvtk_8rangemap13inclusive_map4IteryB1z_EB2G_EE0E0B1G_.exit.us.i
 
 switch.lookup69:                                  ; preds = %_RNvXNtNtCs9KQ7US1M400_11lance_table6rowids7segmentNtB2_10U64SegmentNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.exit.i.i.us.i
-  %switch.gep70 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5648, i64 %i.by
+  %switch.gep70 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5649, i64 %i.by
   %switch.load71 = load i8, ptr %switch.gep70, align 1, !range !255, !noundef !119
   %switch.ext72 = zext nneg i8 %switch.load71 to i64
   %switch.offset73 = add nuw nsw i64 %i.by, 1
@@ -4931,7 +4931,7 @@ bb.b:                                             ; preds = %bb.a
   unreachable
 
 switch.lookup:                                    ; preds = %bb.a
-  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5648, i64 %i.a
+  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5649, i64 %i.a
   %switch.load = load i8, ptr %switch.gep, align 1, !range !255, !noundef !119
   %switch.ext = zext nneg i8 %switch.load to i64
   %switch.offset = add nuw nsw i64 %i.a, 1
@@ -4948,7 +4948,7 @@ bb.c:                                             ; preds = %bb.a
 switch.lookup1:                                   ; preds = %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.l = load i64, ptr %i.k, align 8, !range !125, !alias.scope !79820, !noundef !119 ; 2 uses
-  %switch.gep2 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5648, i64 %i.l
+  %switch.gep2 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5649, i64 %i.l
   %switch.load3 = load i8, ptr %switch.gep2, align 1, !range !255, !noundef !119
   %switch.ext4 = zext nneg i8 %switch.load3 to i64
   %switch.offset5 = add nuw nsw i64 %i.l, 1
@@ -4960,7 +4960,7 @@ switch.lookup1:                                   ; preds = %bb.a
 switch.lookup6:                                   ; preds = %bb.a
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.q = load i64, ptr %i.p, align 8, !range !125, !alias.scope !79821, !noundef !119 ; 2 uses
-  %switch.gep7 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5648, i64 %i.q
+  %switch.gep7 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5649, i64 %i.q
   %switch.load8 = load i8, ptr %switch.gep7, align 1, !range !255, !noundef !119
   %switch.ext9 = zext nneg i8 %switch.load8 to i64
   %switch.offset10 = add nuw nsw i64 %i.q, 1
@@ -5363,7 +5363,7 @@ bb.b:                                             ; preds = %.preheader.i
   unreachable
 
 switch.lookup:                                    ; preds = %.preheader.i
-  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5648, i64 %i.h
+  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5649, i64 %i.h
   %switch.load = load i8, ptr %switch.gep, align 1, !range !255, !noundef !119
   %switch.ext = zext nneg i8 %switch.load to i64
   %switch.offset = add nuw nsw i64 %i.h, 1
@@ -5380,7 +5380,7 @@ bb.c:                                             ; preds = %.preheader.i
 switch.lookup2:                                   ; preds = %.preheader.i
   %i.r = getelementptr inbounds nuw i8, ptr %i.g, i64 8 ; 2 uses
   %i.s = load i64, ptr %i.r, align 8, !range !125, !alias.scope !80891, !noalias !80887, !noundef !119 ; 2 uses
-  %switch.gep3 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5648, i64 %i.s
+  %switch.gep3 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5649, i64 %i.s
   %switch.load4 = load i8, ptr %switch.gep3, align 1, !range !255, !noundef !119
   %switch.ext5 = zext nneg i8 %switch.load4 to i64
   %switch.offset6 = add nuw nsw i64 %i.s, 1
@@ -5392,7 +5392,7 @@ switch.lookup2:                                   ; preds = %.preheader.i
 switch.lookup7:                                   ; preds = %.preheader.i
   %i.w = getelementptr inbounds nuw i8, ptr %i.g, i64 8 ; 2 uses
   %i.x = load i64, ptr %i.w, align 8, !range !125, !alias.scope !80892, !noalias !80887, !noundef !119 ; 2 uses
-  %switch.gep8 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5648, i64 %i.x
+  %switch.gep8 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXsi_NtNtCs9KQ7US1M400_11lance_table6rowids7versionNtB5_25RowDatasetVersionSequenceNtNtCs63DIHKhvmTb_10lance_core8deepsize10DeepSizeOf21deep_size_of_children.5649, i64 %i.x
   %switch.load9 = load i8, ptr %switch.gep8, align 1, !range !255, !noundef !119
   %switch.ext10 = zext nneg i8 %switch.load9 to i64
   %switch.offset11 = add nuw nsw i64 %i.x, 1

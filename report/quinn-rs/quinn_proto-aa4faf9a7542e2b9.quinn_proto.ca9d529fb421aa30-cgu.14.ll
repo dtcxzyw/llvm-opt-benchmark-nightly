@@ -205,7 +205,7 @@ begin_hunk_0
 @183 = private unnamed_addr constant [12 x i8] c"AaCompromise", align 1
 @184 = private unnamed_addr constant <{ ptr, ptr }> <{ ptr inttoptr (i64 4629962200377762482 to ptr), ptr inttoptr (i64 -5018508533935240049 to ptr) }>, align 8
 @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtNtCsbxHpS8e17M7_6webpki3crl5types16RevocationReasonNtB6_5Debug3fmtCshovLROGBtMy_11quinn_proto = private unnamed_addr constant [11 x i8] [i8 11, i8 13, i8 12, i8 18, i8 10, i8 20, i8 15, i8 poison, i8 13, i8 18, i8 12], align 8
-@switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtNtCsbxHpS8e17M7_6webpki3crl5types16RevocationReasonNtB6_5Debug3fmtCshovLROGBtMy_11quinn_proto.95 = private unnamed_addr constant [11 x ptr] [ptr @125, ptr @175, ptr @176, ptr @177, ptr @178, ptr @179, ptr @180, ptr poison, ptr @181, ptr @182, ptr @183], align 8
+@switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtNtCsbxHpS8e17M7_6webpki3crl5types16RevocationReasonNtB6_5Debug3fmtCshovLROGBtMy_11quinn_proto.96 = private unnamed_addr constant [11 x ptr] [ptr @125, ptr @175, ptr @176, ptr @177, ptr @178, ptr @179, ptr @180, ptr poison, ptr @181, ptr @182, ptr @183], align 8
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: write) uwtable
 define hidden void @_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionyE3zipyECshovLROGBtMy_11quinn_proto(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) initializes((0, 8)) %0, i64 noundef range(i64 0, 2) %1, i64 %2, i64 noundef range(i64 0, 2) %3, i64 %4) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !7562 {
@@ -608,7 +608,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !dbg !22764, !range !22761
   %switch.ext = zext nneg i8 %switch.load to i64, !dbg !22764
   %i.c = zext nneg i8 %.val to i64, !dbg !22764
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtNtCsbxHpS8e17M7_6webpki3crl5types16RevocationReasonNtB6_5Debug3fmtCshovLROGBtMy_11quinn_proto.95, i64 %i.c, !dbg !22764
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtNtCsbxHpS8e17M7_6webpki3crl5types16RevocationReasonNtB6_5Debug3fmtCshovLROGBtMy_11quinn_proto.96, i64 %i.c, !dbg !22764
   %switch.load3 = load ptr, ptr %switch.gep2, align 8, !dbg !22764
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCskKLDkoKarTP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext), !dbg !22764
   ret i1 %i.d, !dbg !22765
@@ -1011,7 +1011,7 @@ begin_hunk_2_@llvm.umax.i32
 !6209 = !{!6205}
 !6210 = !DILocalVariable(name: "self", arg: 1, scope: !1226, file: !4290, line: 1094, type: !4948)
 !6211 = !{!4948, !4948, !4948}
-!6212 = !DISubroutineType(types: !6211)
+!6212 = !DISubroutineType(cc: DW_CC_nocall, types: !6211)
 !6213 = !DILocalVariable(name: "other", arg: 2, scope: !1226, file: !4290, line: 1094, type: !4948)
 !6214 = !{!6210, !6213}
 !6215 = !DITemplateTypeParameter(name: "Self", type: !4948)

@@ -128,7 +128,7 @@ target triple = "x86_64-unknown-linux-gnu"
 @116 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @13, [16 x i8] c"e\00\00\00\00\00\00\00B\01\00\00\13\00\00\00" }>, align 8
 @117 = private unnamed_addr constant [16 x i8] c"\01\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00", align 8
 @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtCshovLROGBtMy_11quinn_proto6packet7SpaceIdNtB6_5Debug3fmtBA_ = private unnamed_addr constant [3 x i8] c"\07\09\04", align 8
-@switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtCshovLROGBtMy_11quinn_proto6packet7SpaceIdNtB6_5Debug3fmtBA_.75 = private unnamed_addr constant [3 x ptr] [ptr @71, ptr @72, ptr @73], align 8
+@switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtCshovLROGBtMy_11quinn_proto6packet7SpaceIdNtB6_5Debug3fmtBA_.76 = private unnamed_addr constant [3 x ptr] [ptr @71, ptr @72, ptr @73], align 8
 
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvMNtCshovLROGBtMy_11quinn_proto6packetNtB3_13PartialDecode3newNtB3_29FixedLengthConnectionIdParserEB5_(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([152 x i8]) align 8 captures(none) dereferenceable(152) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(32) %1, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(8) %2, ptr noalias nofree noundef nonnull readonly align 4 captures(address) %3, i64 noundef range(i64 0, 2305843009213693952) %4, i1 noundef zeroext %5) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !4641 {
@@ -531,13 +531,13 @@ bb.b:                                             ; preds = %bb.a
     #dbg_value(ptr %1, !6883, !DIExpression(), !6740)
     #dbg_value(ptr %1, !6883, !DIExpression(), !6742)
     #dbg_value(ptr %i.k, !6875, !DIExpression(), !6743)
-  %.sroa.0.0.copyload.i = load i128, ptr %i.k, align 4, !dbg !6912, !alias.scope !6867
+  %.sroa.0.0.copyload3.i = load <2 x i64>, ptr %i.k, align 4, !dbg !6912, !alias.scope !6867
     #dbg_value(ptr poison, !6878, !DIExpression(), !6744)
     #dbg_value(ptr %1, !2438, !DIExpression(), !6746)
-    #dbg_value(i128 %.sroa.0.0.copyload.i, !2441, !DIExpression(), !6746)
-    #dbg_value(i128 %.sroa.0.0.copyload.i, !2443, !DIExpression(), !6748)
+    #dbg_value(<2 x i64> %.sroa.0.0.copyload3.i, !2441, !DIExpression(), !6746)
+    #dbg_value(<2 x i64> %.sroa.0.0.copyload3.i, !2443, !DIExpression(), !6748)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !dbg !6913, !noalias !6886
-  store i128 %.sroa.0.0.copyload.i, ptr %i.f, align 16, !dbg !6914, !noalias !6886
+  store <2 x i64> %.sroa.0.0.copyload3.i, ptr %i.f, align 16, !dbg !6914, !noalias !6886
     #dbg_value(ptr %1, !2415, !DIExpression(), !6753)
     #dbg_value(ptr %i.f, !2419, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6753)
     #dbg_value(ptr %i.f, !2422, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6755)
@@ -940,13 +940,13 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
     #dbg_value(ptr %1, !8196, !DIExpression(DW_OP_plus_uconst, 33, DW_OP_stack_value), !7953)
     #dbg_value(ptr %1, !8200, !DIExpression(DW_OP_plus_uconst, 33, DW_OP_stack_value), !7954)
-  %.sroa.0.0.copyload.i.i = load i128, ptr %i.q, align 1, !dbg !8239, !alias.scope !8167, !noalias !8213
+  %.sroa.0.0.copyload6.i.i = load <2 x i64>, ptr %i.q, align 1, !dbg !8239, !alias.scope !8167, !noalias !8213
     #dbg_value(ptr poison, !8204, !DIExpression(), !7955)
     #dbg_value(ptr %i.e, !2438, !DIExpression(), !7957)
-    #dbg_value(i128 %.sroa.0.0.copyload.i.i, !2441, !DIExpression(), !7957)
-    #dbg_value(i128 %.sroa.0.0.copyload.i.i, !2443, !DIExpression(), !7959)
+    #dbg_value(<2 x i64> %.sroa.0.0.copyload6.i.i, !2441, !DIExpression(), !7957)
+    #dbg_value(<2 x i64> %.sroa.0.0.copyload6.i.i, !2443, !DIExpression(), !7959)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !dbg !8240, !noalias !8217
-  store i128 %.sroa.0.0.copyload.i.i, ptr %i.b, align 16, !dbg !8241, !noalias !8217
+  store <2 x i64> %.sroa.0.0.copyload6.i.i, ptr %i.b, align 16, !dbg !8241, !noalias !8217
     #dbg_value(ptr %i.e, !2415, !DIExpression(), !7963)
     #dbg_value(ptr %i.b, !2419, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !7963)
     #dbg_value(ptr %i.b, !2422, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !7965)
@@ -1349,7 +1349,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !dbg !16939, !range !16936, !noundef !1054
   %switch.ext = zext nneg i8 %switch.load to i64, !dbg !16939
   %i.c = zext nneg i8 %.val to i64, !dbg !16939
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtCshovLROGBtMy_11quinn_proto6packet7SpaceIdNtB6_5Debug3fmtBA_.75, i64 %i.c, !dbg !16939
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtCshovLROGBtMy_11quinn_proto6packet7SpaceIdNtB6_5Debug3fmtBA_.76, i64 %i.c, !dbg !16939
   %switch.load3 = load ptr, ptr %switch.gep2, align 8, !dbg !16939
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCskKLDkoKarTP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext), !dbg !16939
   ret i1 %i.d, !dbg !16940
@@ -1752,7 +1752,7 @@ begin_hunk_4_@llvm.umax.i64
 !2437 = !DISubroutineType(types: !2436)
 !2438 = !DILocalVariable(name: "self", arg: 1, scope: !300, file: !2377, line: 386, type: !2319)
 !2439 = !{null, !2319, !2434}
-!2440 = !DISubroutineType(types: !2439)
+!2440 = !DISubroutineType(cc: DW_CC_nocall, types: !2439)
 !2441 = !DILocalVariable(name: "i", arg: 2, scope: !300, file: !2377, line: 386, type: !2434)
 !2442 = !{!2438, !2441}
 !2443 = !DILocalVariable(name: "self", arg: 1, scope: !301, file: !1612, line: 4085, type: !2434)

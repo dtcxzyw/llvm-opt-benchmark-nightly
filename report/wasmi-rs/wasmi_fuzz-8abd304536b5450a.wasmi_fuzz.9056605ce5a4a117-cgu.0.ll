@@ -204,14 +204,14 @@ bb.al:                                            ; preds = %bb.ak
   unreachable
 
 bb.am:                                            ; preds = %bb.ak, %.thread
+  %2 = phi i128 [ %.0.val, %.thread ], [ %i.db, %bb.ak ]
   %.sroa.0.0.lcssa16.sink.i5 = phi i64 [ 0, %.thread ], [ %.sroa.0.0.lcssa16.i, %bb.ak ] ; 2 uses
-  %.sink.i4 = phi i128 [ %.0.val, %.thread ], [ %i.db, %bb.ak ]
   %i.dd = sub nuw i64 %i.d, %.sroa.0.0.lcssa16.sink.i5
   %i.de = getelementptr inbounds nuw i8, ptr %i.b, i64 %.sroa.0.0.lcssa16.sink.i5
   store ptr %i.de, ptr %1, align 8, !captures !6
   store i64 %i.dd, ptr %i.c, align 8
   %i.df = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i128 %.sink.i4, ptr %i.df, align 16
+  store i128 %2, ptr %i.df, align 16
   store i8 0, ptr %0, align 16
   ret void
 }

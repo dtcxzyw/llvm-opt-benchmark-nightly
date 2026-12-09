@@ -202,7 +202,7 @@ begin_hunk_0_@llvm.umax.i64
 !11269 = distinct !DILocation(line: 333, column: 28, scope: !11266)
 !11270 = distinct !DILocation(line: 285, column: 24, scope: !262, inlinedAt: !11269)
 !11271 = distinct !DILocation(line: 281, column: 13, scope: !261, inlinedAt: !11270)
-!11272 = distinct !DISubprogram(name: "serialize_i128", linkageName: "_RNvXNtNtCskfQLOxWbF12_10prometools5serde5valueNtB2_15ValueSerializerNtNtCs5FjQZcNRzHx_10serde_core3ser10Serializer14serialize_i128", scope: !647, file: !645, line: 18, type: !350, scopeLine: 18, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !349)
+!11272 = distinct !DISubprogram(name: "serialize_i128", linkageName: "_RNvXNtNtCskfQLOxWbF12_10prometools5serde5valueNtB2_15ValueSerializerNtNtCs5FjQZcNRzHx_10serde_core3ser10Serializer14serialize_i128", scope: !647, file: !645, line: 18, type: !405, scopeLine: 18, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !349)
 !11273 = distinct !DILocation(line: 333, column: 46, scope: !11266)
 !11274 = !{!11268}
 !11275 = !DILocation(line: 333, column: 28, scope: !11266)
@@ -258,7 +258,7 @@ begin_hunk_0_@llvm.umax.i64
 !11325 = distinct !DILocation(line: 368, column: 28, scope: !11322)
 !11326 = distinct !DILocation(line: 285, column: 24, scope: !262, inlinedAt: !11325)
 !11327 = distinct !DILocation(line: 281, column: 13, scope: !261, inlinedAt: !11326)
-!11328 = distinct !DISubprogram(name: "serialize_u128", linkageName: "_RNvXNtNtCskfQLOxWbF12_10prometools5serde5valueNtB2_15ValueSerializerNtNtCs5FjQZcNRzHx_10serde_core3ser10Serializer14serialize_u128", scope: !647, file: !645, line: 18, type: !350, scopeLine: 18, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !349)
+!11328 = distinct !DISubprogram(name: "serialize_u128", linkageName: "_RNvXNtNtCskfQLOxWbF12_10prometools5serde5valueNtB2_15ValueSerializerNtNtCs5FjQZcNRzHx_10serde_core3ser10Serializer14serialize_u128", scope: !647, file: !645, line: 18, type: !405, scopeLine: 18, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !349)
 !11329 = distinct !DILocation(line: 368, column: 46, scope: !11322)
 !11330 = !{!11324}
 !11331 = !DILocation(line: 368, column: 28, scope: !11322)

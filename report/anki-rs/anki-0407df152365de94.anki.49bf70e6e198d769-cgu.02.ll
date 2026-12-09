@@ -205,9 +205,9 @@ begin_hunk_0
 @314 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @312, [16 x i8] c"`\00\00\00\00\00\00\00\85\09\00\004\00\00\00" }>, align 8, !guid !13
 @switch.table._ZN4anki13browser_table10RowContext11browser_row17h693c7b1bd75d8271E = private unnamed_addr constant [3 x i8] c"\0A\0A\02", align 4
 @"switch.table._ZN4anki6search7service13browser_table45_$LT$impl$u20$anki..browser_table..Column$GT$12to_pb_column17hf8cd0aebc13d38f6E" = private unnamed_addr constant [20 x i8] c"\00\00\02\02\01\02\02\02\02\02\02\01\02\00\02\01\01\02\02\02", align 4
-@"switch.table._ZN4anki6search7service13browser_table45_$LT$impl$u20$anki..browser_table..Column$GT$12to_pb_column17hf8cd0aebc13d38f6E.1508" = private unnamed_addr constant [15 x i8] c"\01\00\00\00\00\00\00\00\00\00\00\00\01\00\01", align 1
-@"switch.table._ZN4anki6search7service13browser_table45_$LT$impl$u20$anki..browser_table..Column$GT$12to_pb_column17hf8cd0aebc13d38f6E.1509" = private unnamed_addr constant [16 x i8] c"\00\01\00\00\01\01\01\01\01\01\00\01\00\01\00\00", align 4
-@"switch.table._ZN4anki6search7service13browser_table45_$LT$impl$u20$anki..browser_table..Column$GT$12to_pb_column17hf8cd0aebc13d38f6E.1510" = private unnamed_addr constant [20 x i8] c"\00\00\02\02\01\02\02\02\02\02\02\01\02\00\02\01\01\00\00\00", align 4
+@"switch.table._ZN4anki6search7service13browser_table45_$LT$impl$u20$anki..browser_table..Column$GT$12to_pb_column17hf8cd0aebc13d38f6E.1511" = private unnamed_addr constant [15 x i8] c"\01\00\00\00\00\00\00\00\00\00\00\00\01\00\01", align 1
+@"switch.table._ZN4anki6search7service13browser_table45_$LT$impl$u20$anki..browser_table..Column$GT$12to_pb_column17hf8cd0aebc13d38f6E.1512" = private unnamed_addr constant [16 x i8] c"\00\01\00\00\01\01\01\01\01\01\00\01\00\01\00\00", align 4
+@"switch.table._ZN4anki6search7service13browser_table45_$LT$impl$u20$anki..browser_table..Column$GT$12to_pb_column17hf8cd0aebc13d38f6E.1513" = private unnamed_addr constant [20 x i8] c"\00\00\02\02\01\02\02\02\02\02\02\01\02\00\02\01\01\00\00\00", align 4
 
 ; Function Attrs: nonlazybind uwtable
 define hidden void @"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4fold17h04518c0312a92296E"(ptr noalias nofree noundef align 8 captures(none) dead_on_return dereferenceable(32) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %1) unnamed_addr #0 personality ptr @rust_eh_personality !guid !72 {
@@ -610,7 +610,7 @@ switch.lookup:                                    ; preds = %bb.h
   %switch.gep = getelementptr inbounds nuw i8, ptr @"switch.table._ZN4anki6search7service13browser_table45_$LT$impl$u20$anki..browser_table..Column$GT$12to_pb_column17hf8cd0aebc13d38f6E", i64 %i.s
   %switch.load = load i8, ptr %switch.gep, align 1, !range !43, !noundef !18
   %i.t = zext nneg i8 %1 to i64
-  %switch.gep20 = getelementptr inbounds nuw i8, ptr @"switch.table._ZN4anki6search7service13browser_table45_$LT$impl$u20$anki..browser_table..Column$GT$12to_pb_column17hf8cd0aebc13d38f6E.1510", i64 %i.t
+  %switch.gep20 = getelementptr inbounds nuw i8, ptr @"switch.table._ZN4anki6search7service13browser_table45_$LT$impl$u20$anki..browser_table..Column$GT$12to_pb_column17hf8cd0aebc13d38f6E.1513", i64 %i.t
   %switch.load21 = load i8, ptr %switch.gep20, align 1, !range !43, !noundef !18
   %switch.tableidx = add nsw i8 %1, -1            ; 2 uses
   %i.u = icmp ult i8 %switch.tableidx, 15
@@ -618,7 +618,7 @@ switch.lookup:                                    ; preds = %bb.h
 
 switch.lookup11:                                  ; preds = %switch.lookup
   %i.v = zext nneg i8 %switch.tableidx to i64
-  %switch.gep12 = getelementptr inbounds nuw i8, ptr @"switch.table._ZN4anki6search7service13browser_table45_$LT$impl$u20$anki..browser_table..Column$GT$12to_pb_column17hf8cd0aebc13d38f6E.1508", i64 %i.v
+  %switch.gep12 = getelementptr inbounds nuw i8, ptr @"switch.table._ZN4anki6search7service13browser_table45_$LT$impl$u20$anki..browser_table..Column$GT$12to_pb_column17hf8cd0aebc13d38f6E.1511", i64 %i.v
   %switch.load13 = load i8, ptr %switch.gep12, align 1, !range !42, !noundef !18
   br label %bb.k
 
@@ -630,7 +630,7 @@ bb.k:                                             ; preds = %switch.lookup11, %s
 
 switch.lookup15:                                  ; preds = %bb.k
   %i.x = zext nneg i8 %switch.tableidx14 to i64
-  %switch.gep16 = getelementptr inbounds nuw i8, ptr @"switch.table._ZN4anki6search7service13browser_table45_$LT$impl$u20$anki..browser_table..Column$GT$12to_pb_column17hf8cd0aebc13d38f6E.1509", i64 %i.x
+  %switch.gep16 = getelementptr inbounds nuw i8, ptr @"switch.table._ZN4anki6search7service13browser_table45_$LT$impl$u20$anki..browser_table..Column$GT$12to_pb_column17hf8cd0aebc13d38f6E.1512", i64 %i.x
   %switch.load17 = load i8, ptr %switch.gep16, align 1, !range !42, !noundef !18
   %switch.ext18 = zext nneg i8 %switch.load17 to i32
   br label %bb.l

@@ -205,7 +205,7 @@ bb.p:                                             ; preds = %bb.o, %.critedge
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define hidden void @_ZNK8WasmEdge8Executor8Executor9arrayCopyERNS_7Runtime12StackManagerERKNS_10RefVariantEjjS7_jjj(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.cxx20::expected") align 4 captures(none) %0, ptr noundef nonnull align 8 dereferenceable(328) %1, ptr noundef nonnull align 8 dereferenceable(48) %2, ptr nofree noundef nonnull readonly align 16 captures(none) dereferenceable(16) %3, i32 noundef %4, i32 noundef %5, ptr nofree noundef nonnull readonly align 16 captures(none) dereferenceable(16) %6, i32 noundef %7, i32 noundef %8, i32 noundef %9) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
+define hidden void @_ZNK8WasmEdge8Executor8Executor9arrayCopyERNS_7Runtime12StackManagerERKNS_10RefVariantEjjS7_jjj(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.cxx20::expected") align 4 captures(none) %0, ptr noundef nonnull align 8 dereferenceable(328) %1, ptr noundef nonnull align 8 dereferenceable(48) %2, ptr nofree noundef nonnull readonly align 16 captures(none) dereferenceable(16) %3, i32 noundef %4, i32 noundef %5, ptr nofree noundef nonnull readonly align 16 captures(none) dereferenceable(16) %6, i32 noundef %7, i32 noundef %8, i32 noundef %9) local_unnamed_addr #8 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %10 = alloca %"class.WasmEdge::Variant", align 16 ; 4 uses
   %11 = alloca %"class.WasmEdge::Variant", align 16 ; 4 uses
@@ -608,7 +608,7 @@ bb.i:                                             ; preds = %switch.lookup
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define hidden void @_ZNK8WasmEdge8Executor8Executor18runArrayInitElemOpERNS_7Runtime12StackManagerEjjjRKNS_3AST11InstructionE(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.cxx20::expected") align 4 captures(none) %0, ptr noundef nonnull align 8 dereferenceable(328) %1, ptr noundef nonnull align 8 dereferenceable(48) %2, i32 noundef %3, i32 noundef %4, i32 noundef %5, ptr nofree noundef nonnull readonly align 16 captures(none) dereferenceable(26) %6) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
+define hidden void @_ZNK8WasmEdge8Executor8Executor18runArrayInitElemOpERNS_7Runtime12StackManagerEjjjRKNS_3AST11InstructionE(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.cxx20::expected") align 4 captures(none) %0, ptr noundef nonnull align 8 dereferenceable(328) %1, ptr noundef nonnull align 8 dereferenceable(48) %2, i32 noundef %3, i32 noundef %4, i32 noundef %5, ptr nofree noundef nonnull readonly align 16 captures(none) dereferenceable(26) %6) local_unnamed_addr #8 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %7 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
   %8 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
@@ -901,7 +901,7 @@ bb.u:                                             ; preds = %bb.g
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define hidden void @_ZNK8WasmEdge8Executor8Executor13arrayInitElemERNS_7Runtime12StackManagerERKNS_10RefVariantEjjjjj(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.cxx20::expected") align 4 captures(none) %0, ptr noundef nonnull align 8 dereferenceable(328) %1, ptr noundef nonnull align 8 dereferenceable(48) %2, ptr nofree noundef nonnull readonly align 16 captures(none) dereferenceable(16) %3, i32 noundef %4, i32 noundef %5, i32 noundef %6, i32 noundef %7, i32 noundef %8) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
+define hidden void @_ZNK8WasmEdge8Executor8Executor13arrayInitElemERNS_7Runtime12StackManagerERKNS_10RefVariantEjjjjj(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.cxx20::expected") align 4 captures(none) %0, ptr noundef nonnull align 8 dereferenceable(328) %1, ptr noundef nonnull align 8 dereferenceable(48) %2, ptr nofree noundef nonnull readonly align 16 captures(none) dereferenceable(16) %3, i32 noundef %4, i32 noundef %5, i32 noundef %6, i32 noundef %7, i32 noundef %8) local_unnamed_addr #8 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %9 = alloca %"class.WasmEdge::Variant", align 16 ; 4 uses
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 8

@@ -204,8 +204,8 @@ _RINvYNtNvXNvNtCsgGgPqgSfnMH_7storage5audit1__NtBa_11AuditConfigNtNtCs4NSHK7GLW4
 
 bb.e:                                             ; preds = %bb.a
   %i.ao = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %2 = load i128, ptr %i.ao, align 16, !alias.scope !1422, !noundef !6
-  invoke fastcc void @_RINvYNtNvXNvNtCsgGgPqgSfnMH_7storage5audit1__NtBa_11AuditConfigNtNtCs4NSHK7GLW4I_10serde_core2de11Deserialize11deserialize9___VisitorNtB11_7Visitor10visit_i128NtNtCshE3sgg5Qsfb_6config5error11ConfigErrorECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 16 captures(none) dereferenceable(96) %0, i128 noundef %2)
+  %2 = load <2 x i64>, ptr %i.ao, align 16, !alias.scope !1422, !noundef !6
+  invoke fastcc void @_RINvYNtNvXNvNtCsgGgPqgSfnMH_7storage5audit1__NtBa_11AuditConfigNtNtCs4NSHK7GLW4I_10serde_core2de11Deserialize11deserialize9___VisitorNtB11_7Visitor10visit_i128NtNtCshE3sgg5Qsfb_6config5error11ConfigErrorECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 16 captures(none) dereferenceable(96) %0, <2 x i64> noundef %2)
           to label %bb.ag unwind label %bb.al, !noalias !1422
 
 bb.f:                                             ; preds = %bb.a
@@ -224,8 +224,8 @@ _RINvYNtNvXNvNtCsgGgPqgSfnMH_7storage5audit1__NtBa_11AuditConfigNtNtCs4NSHK7GLW4
 
 bb.g:                                             ; preds = %bb.a
   %i.as = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %3 = load i128, ptr %i.as, align 16, !alias.scope !1422, !noundef !6
-  invoke fastcc void @_RINvYNtNvXNvNtCsgGgPqgSfnMH_7storage5audit1__NtBa_11AuditConfigNtNtCs4NSHK7GLW4I_10serde_core2de11Deserialize11deserialize9___VisitorNtB11_7Visitor10visit_u128NtNtCshE3sgg5Qsfb_6config5error11ConfigErrorECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 16 captures(none) dereferenceable(96) %0, i128 noundef %3)
+  %3 = load <2 x i64>, ptr %i.as, align 16, !alias.scope !1422, !noundef !6
+  invoke fastcc void @_RINvYNtNvXNvNtCsgGgPqgSfnMH_7storage5audit1__NtBa_11AuditConfigNtNtCs4NSHK7GLW4I_10serde_core2de11Deserialize11deserialize9___VisitorNtB11_7Visitor10visit_u128NtNtCshE3sgg5Qsfb_6config5error11ConfigErrorECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 16 captures(none) dereferenceable(96) %0, <2 x i64> noundef %3)
           to label %bb.ag unwind label %bb.al, !noalias !1422
 
 bb.h:                                             ; preds = %bb.a
@@ -628,7 +628,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCshE3sgg5Qsfb_6config2de9SeqAccessEC
 }
 
 ; Function Attrs: cold nonlazybind uwtable
-define internal fastcc void @_RINvYNtNvXNvNtCsgGgPqgSfnMH_7storage5audit1__NtBa_11AuditConfigNtNtCs4NSHK7GLW4I_10serde_core2de11Deserialize11deserialize9___VisitorNtB11_7Visitor10visit_i128NtNtCshE3sgg5Qsfb_6config5error11ConfigErrorECsl8OoimOLbh_6qdrant(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 16 captures(none) dereferenceable(96) %0, i128 noundef %1) unnamed_addr #2 personality ptr @rust_eh_personality {
+define internal fastcc void @_RINvYNtNvXNvNtCsgGgPqgSfnMH_7storage5audit1__NtBa_11AuditConfigNtNtCs4NSHK7GLW4I_10serde_core2de11Deserialize11deserialize9___VisitorNtB11_7Visitor10visit_i128NtNtCshE3sgg5Qsfb_6config5error11ConfigErrorECsl8OoimOLbh_6qdrant(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 16 captures(none) dereferenceable(96) %0, <2 x i64> noundef %.retyped) unnamed_addr #2 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [0 x i8], align 1                 ; 2 uses
   %i.b = alloca [24 x i8], align 8                ; 6 uses
@@ -636,7 +636,7 @@ bb.a:
   %i.d = alloca [24 x i8], align 8                ; 7 uses
   %i.e = alloca [58 x i8], align 1                ; 4 uses
   %i.f = alloca [16 x i8], align 16               ; 2 uses
-  store i128 %1, ptr %i.f, align 16
+  store <2 x i64> %.retyped, ptr %i.f, align 16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(58) %i.e, i8 0, i64 58, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
@@ -675,7 +675,7 @@ _RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultuNtNtB4_3fmt5ErrorE6unwrapCsl8Ooim
 }
 
 ; Function Attrs: cold nonlazybind uwtable
-define internal fastcc void @_RINvYNtNvXNvNtCsgGgPqgSfnMH_7storage5audit1__NtBa_11AuditConfigNtNtCs4NSHK7GLW4I_10serde_core2de11Deserialize11deserialize9___VisitorNtB11_7Visitor10visit_u128NtNtCshE3sgg5Qsfb_6config5error11ConfigErrorECsl8OoimOLbh_6qdrant(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 16 captures(none) dereferenceable(96) %0, i128 noundef %1) unnamed_addr #2 personality ptr @rust_eh_personality {
+define internal fastcc void @_RINvYNtNvXNvNtCsgGgPqgSfnMH_7storage5audit1__NtBa_11AuditConfigNtNtCs4NSHK7GLW4I_10serde_core2de11Deserialize11deserialize9___VisitorNtB11_7Visitor10visit_u128NtNtCshE3sgg5Qsfb_6config5error11ConfigErrorECsl8OoimOLbh_6qdrant(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 16 captures(none) dereferenceable(96) %0, <2 x i64> noundef %.retyped) unnamed_addr #2 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [0 x i8], align 1                 ; 2 uses
   %i.b = alloca [24 x i8], align 8                ; 6 uses
@@ -683,7 +683,7 @@ bb.a:
   %i.d = alloca [24 x i8], align 8                ; 7 uses
   %i.e = alloca [57 x i8], align 1                ; 4 uses
   %i.f = alloca [16 x i8], align 16               ; 2 uses
-  store i128 %1, ptr %i.f, align 16
+  store <2 x i64> %.retyped, ptr %i.f, align 16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(57) %i.e, i8 0, i64 57, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)

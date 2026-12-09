@@ -205,9 +205,9 @@ bb.l:                                             ; preds = %_RINvYNtNtNtCsbTgMb
   br i1 %i.cf, label %bb.m, label %bb.n
 
 bb.m:                                             ; preds = %bb.l
-  %.sroa.0.0.copyload.i.i = load i128, ptr %i.ch, align 2, !alias.scope !2001
+  %.sroa.0.0.copyload2.i.i = load <2 x i64>, ptr %i.ch, align 2, !alias.scope !2001
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !2002
-  store i128 %.sroa.0.0.copyload.i.i, ptr %i.d, align 16, !noalias !2002
+  store <2 x i64> %.sroa.0.0.copyload2.i.i, ptr %i.d, align 16, !noalias !2002
   call fastcc void @_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.d, i64 noundef 16) #30, !noalias !2001
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !2002
   br label %_RINvXsY_NtNtNtCsbTgMbcnmcyu_13hickory_proto2rr5rdata3optNtB6_12ClientSubnetNtNtCskKLDkoKarTP_4core4hash4Hash4hashNtNtNtCsG258MDvU3F_3std4hash6random13DefaultHasherECshke30g4Hb4g_20ipfs_private_example.exit.i

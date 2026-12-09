@@ -204,12 +204,12 @@ _ZN4uuid9timestamp9Timestamp3now17ha4d980ed2e28162aE.exit: ; preds = %bb.a
   %i.s = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %i.t = load i32, ptr %i.s, align 8, !noalias !49, !noundef !8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !49
-  %1 = zext i64 %i.p to i128
+  %1 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.p, i64 0
   %i.u = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   store i64 %i.r, ptr %i.u, align 16, !alias.scope !49
   %i.v = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   store i32 %i.t, ptr %i.v, align 8, !alias.scope !49
-  store i128 %1, ptr %i.d, align 16, !alias.scope !49
+  store <2 x i64> %1, ptr %i.d, align 16, !alias.scope !49
   %i.w = getelementptr inbounds nuw i8, ptr %i.d, i64 28
   store i8 42, ptr %i.w, align 4, !alias.scope !49
   call void @"_ZN4uuid2v728_$LT$impl$u20$uuid..Uuid$GT$6new_v717hdd476052c9767b28E"(ptr noalias noundef nonnull sret([16 x i8]) align 1 captures(address) dereferenceable(16) %0, ptr noalias noundef nonnull readonly align 16 captures(address) dereferenceable(32) %i.d)
