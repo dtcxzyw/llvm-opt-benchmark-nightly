@@ -205,13 +205,13 @@ bb.s:                                             ; preds = %_Z3modRK8rationalS1
   store ptr %i.dt, ptr %i.ds, align 8, !tbaa !409
   %i.dv = load i8, ptr %i.l, align 4              ; 2 uses
   %i.dw = getelementptr inbounds nuw i8, ptr %6, i64 20
-  %i.dx = and i8 %.sink, 2
-  %i.dy = and i8 %i.dv, -4
-  %30 = or disjoint i8 %i.dx, %i.dy
-  %31 = and i8 %.sink, -4
-  store i8 %30, ptr %i.l, align 4
+  %i.dx = and i8 %i.dv, -4
+  %i.dy = and i8 %.sink, -4
+  %30 = and i8 %.sink, 2
+  %31 = or disjoint i8 %30, %i.dx
+  store i8 %31, ptr %i.l, align 4
   %i.dz = and i8 %i.dv, 3
-  %i.ea = or disjoint i8 %31, %i.dz
+  %i.ea = or disjoint i8 %i.dy, %i.dz
   store i8 %i.ea, ptr %i.dw, align 4
   %i.eb = load ptr, ptr @_ZN8rational13g_mpq_managerE, align 8, !tbaa !84 ; 2 uses
   invoke void @_ZN11mpz_managerILb1EE3delEPS0_R3mpz(ptr noundef %i.eb, ptr noundef nonnull align 8 dereferenceable(32) %6)
@@ -614,13 +614,13 @@ bb.bw:                                            ; preds = %_Z3divRK8rationalS1
   store ptr %i.nl, ptr %i.nk, align 8, !tbaa !409
   %i.nn = load i8, ptr %i.l, align 4              ; 2 uses
   %i.no = getelementptr inbounds nuw i8, ptr %13, i64 20
-  %i.np = and i8 %.sink312, 2
-  %i.nq = and i8 %i.nn, -4
-  %32 = or disjoint i8 %i.np, %i.nq
-  %33 = and i8 %.sink312, -4
-  store i8 %32, ptr %i.l, align 4
+  %i.np = and i8 %i.nn, -4
+  %i.nq = and i8 %.sink312, -4
+  %32 = and i8 %.sink312, 2
+  %33 = or disjoint i8 %32, %i.np
+  store i8 %33, ptr %i.l, align 4
   %i.nr = and i8 %i.nn, 3
-  %i.ns = or disjoint i8 %33, %i.nr
+  %i.ns = or disjoint i8 %i.nq, %i.nr
   store i8 %i.ns, ptr %i.no, align 4
   %i.nt = load ptr, ptr @_ZN8rational13g_mpq_managerE, align 8, !tbaa !84 ; 2 uses
   invoke void @_ZN11mpz_managerILb1EE3delEPS0_R3mpz(ptr noundef %i.nt, ptr noundef nonnull align 8 dereferenceable(32) %13)

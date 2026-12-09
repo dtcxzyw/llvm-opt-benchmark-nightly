@@ -202,11 +202,11 @@ _ZdvRK12inf_rationalRK8rational.exit:             ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.bk, align 8, !tbaa !16
   %i.bm = getelementptr inbounds nuw i8, ptr %3, i64 4 ; 2 uses
   %i.bn = load i8, ptr %i.bm, align 4             ; 2 uses
-  %i.bo = and i8 %i.bn, 3
-  %14 = or disjoint i8 %i.bo, %i.c
-  store i8 %14, ptr %i.a, align 4
-  %15 = and i8 %i.bn, -4
-  store i8 %15, ptr %i.bm, align 4
+  %i.bo = and i8 %i.bn, -4
+  %14 = and i8 %i.bn, 3
+  %15 = or disjoint i8 %14, %i.c
+  store i8 %15, ptr %i.a, align 4
+  store i8 %i.bo, ptr %i.bm, align 4
   %i.bp = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
   %i.bq = load i32, ptr %i.bp, align 8, !tbaa !15
   store i32 %i.bq, ptr %i.e, align 8, !tbaa !15
@@ -217,11 +217,11 @@ _ZdvRK12inf_rationalRK8rational.exit:             ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.br, align 8, !tbaa !16
   %i.bt = getelementptr inbounds nuw i8, ptr %3, i64 20 ; 2 uses
   %i.bu = load i8, ptr %i.bt, align 4             ; 2 uses
-  %i.bv = and i8 %i.bu, 3
-  %16 = or disjoint i8 %i.bv, %i.h
-  store i8 %16, ptr %i.f, align 4
-  %17 = and i8 %i.bu, -4
-  store i8 %17, ptr %i.bt, align 4
+  %i.bv = and i8 %i.bu, -4
+  %16 = and i8 %i.bu, 3
+  %17 = or disjoint i8 %16, %i.h
+  store i8 %17, ptr %i.f, align 4
+  store i8 %i.bv, ptr %i.bt, align 4
   %i.bw = load i32, ptr %i.bg, align 8, !tbaa !15
   store i32 %i.bw, ptr %i.j, align 8, !tbaa !15
   store i32 0, ptr %i.bg, align 8, !tbaa !15
@@ -231,11 +231,11 @@ _ZdvRK12inf_rationalRK8rational.exit:             ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.bx, align 8, !tbaa !16
   %i.bz = getelementptr inbounds nuw i8, ptr %3, i64 36 ; 2 uses
   %i.ca = load i8, ptr %i.bz, align 4             ; 2 uses
-  %i.cb = and i8 %i.ca, 3
-  %18 = or disjoint i8 %i.cb, %i.m
-  store i8 %18, ptr %i.k, align 4
-  %19 = and i8 %i.ca, -4
-  store i8 %19, ptr %i.bz, align 4
+  %i.cb = and i8 %i.ca, -4
+  %18 = and i8 %i.ca, 3
+  %19 = or disjoint i8 %18, %i.m
+  store i8 %19, ptr %i.k, align 4
+  store i8 %i.cb, ptr %i.bz, align 4
   %i.cc = getelementptr inbounds nuw i8, ptr %3, i64 48 ; 3 uses
   %i.cd = load i32, ptr %i.cc, align 8, !tbaa !15
   store i32 %i.cd, ptr %i.o, align 8, !tbaa !15
@@ -246,11 +246,11 @@ _ZdvRK12inf_rationalRK8rational.exit:             ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.ce, align 8, !tbaa !16
   %i.cg = getelementptr inbounds nuw i8, ptr %3, i64 52 ; 2 uses
   %i.ch = load i8, ptr %i.cg, align 4             ; 2 uses
-  %i.ci = and i8 %i.ch, 3
-  %20 = or disjoint i8 %i.ci, %i.r
-  store i8 %20, ptr %i.p, align 4
-  %21 = and i8 %i.ch, -4
-  store i8 %21, ptr %i.cg, align 4
+  %i.ci = and i8 %i.ch, -4
+  %20 = and i8 %i.ch, 3
+  %21 = or disjoint i8 %20, %i.r
+  store i8 %21, ptr %i.p, align 4
+  store i8 %i.ci, ptr %i.cg, align 4
   %i.cj = load ptr, ptr @_ZN8rational13g_mpq_managerE, align 8, !tbaa !10 ; 2 uses
   invoke void @_ZN11mpz_managerILb1EE3delEPS0_R3mpz(ptr noundef %i.cj, ptr noundef nonnull align 8 dereferenceable(32) %i.bg)
           to label %.noexc.i.i unwind label %bb.m
@@ -554,11 +554,11 @@ _ZdvRK12inf_rationalRK8rational.exit57:           ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.ew, align 8, !tbaa !16
   %i.ey = getelementptr inbounds nuw i8, ptr %8, i64 4 ; 2 uses
   %i.ez = load i8, ptr %i.ey, align 4             ; 2 uses
-  %i.fa = and i8 %i.ez, 3
-  %22 = or disjoint i8 %i.fa, %i.c
-  store i8 %22, ptr %i.a, align 4
-  %23 = and i8 %i.ez, -4
-  store i8 %23, ptr %i.ey, align 4
+  %i.fa = and i8 %i.ez, -4
+  %22 = and i8 %i.ez, 3
+  %23 = or disjoint i8 %22, %i.c
+  store i8 %23, ptr %i.a, align 4
+  store i8 %i.fa, ptr %i.ey, align 4
   %i.fb = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 3 uses
   %i.fc = load i32, ptr %i.fb, align 8, !tbaa !15
   store i32 %i.fc, ptr %i.e, align 8, !tbaa !15
@@ -569,11 +569,11 @@ _ZdvRK12inf_rationalRK8rational.exit57:           ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.fd, align 8, !tbaa !16
   %i.ff = getelementptr inbounds nuw i8, ptr %8, i64 20 ; 2 uses
   %i.fg = load i8, ptr %i.ff, align 4             ; 2 uses
-  %i.fh = and i8 %i.fg, 3
-  %24 = or disjoint i8 %i.fh, %i.h
-  store i8 %24, ptr %i.f, align 4
-  %25 = and i8 %i.fg, -4
-  store i8 %25, ptr %i.ff, align 4
+  %i.fh = and i8 %i.fg, -4
+  %24 = and i8 %i.fg, 3
+  %25 = or disjoint i8 %24, %i.h
+  store i8 %25, ptr %i.f, align 4
+  store i8 %i.fh, ptr %i.ff, align 4
   %i.fi = load i32, ptr %i.es, align 8, !tbaa !15
   store i32 %i.fi, ptr %i.j, align 8, !tbaa !15
   store i32 0, ptr %i.es, align 8, !tbaa !15
@@ -583,11 +583,11 @@ _ZdvRK12inf_rationalRK8rational.exit57:           ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.fj, align 8, !tbaa !16
   %i.fl = getelementptr inbounds nuw i8, ptr %8, i64 36 ; 2 uses
   %i.fm = load i8, ptr %i.fl, align 4             ; 2 uses
-  %i.fn = and i8 %i.fm, 3
-  %26 = or disjoint i8 %i.fn, %i.m
-  store i8 %26, ptr %i.k, align 4
-  %27 = and i8 %i.fm, -4
-  store i8 %27, ptr %i.fl, align 4
+  %i.fn = and i8 %i.fm, -4
+  %26 = and i8 %i.fm, 3
+  %27 = or disjoint i8 %26, %i.m
+  store i8 %27, ptr %i.k, align 4
+  store i8 %i.fn, ptr %i.fl, align 4
   %i.fo = getelementptr inbounds nuw i8, ptr %8, i64 48 ; 3 uses
   %i.fp = load i32, ptr %i.fo, align 8, !tbaa !15
   store i32 %i.fp, ptr %i.o, align 8, !tbaa !15
@@ -598,11 +598,11 @@ _ZdvRK12inf_rationalRK8rational.exit57:           ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.fq, align 8, !tbaa !16
   %i.fs = getelementptr inbounds nuw i8, ptr %8, i64 52 ; 2 uses
   %i.ft = load i8, ptr %i.fs, align 4             ; 2 uses
-  %i.fu = and i8 %i.ft, 3
-  %28 = or disjoint i8 %i.fu, %i.r
-  store i8 %28, ptr %i.p, align 4
-  %29 = and i8 %i.ft, -4
-  store i8 %29, ptr %i.fs, align 4
+  %i.fu = and i8 %i.ft, -4
+  %28 = and i8 %i.ft, 3
+  %29 = or disjoint i8 %28, %i.r
+  store i8 %29, ptr %i.p, align 4
+  store i8 %i.fu, ptr %i.fs, align 4
   %i.fv = load ptr, ptr @_ZN8rational13g_mpq_managerE, align 8, !tbaa !10 ; 2 uses
   invoke void @_ZN11mpz_managerILb1EE3delEPS0_R3mpz(ptr noundef %i.fv, ptr noundef nonnull align 8 dereferenceable(32) %i.es)
           to label %.noexc.i.i58 unwind label %bb.am
@@ -794,11 +794,11 @@ _ZdvRK12inf_rationalRK8rational.exit74:           ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.gz, align 8, !tbaa !16
   %i.hb = getelementptr inbounds nuw i8, ptr %13, i64 4 ; 2 uses
   %i.hc = load i8, ptr %i.hb, align 4             ; 2 uses
-  %i.hd = and i8 %i.hc, 3
-  %30 = or disjoint i8 %i.hd, %i.c
-  store i8 %30, ptr %i.a, align 4
-  %31 = and i8 %i.hc, -4
-  store i8 %31, ptr %i.hb, align 4
+  %i.hd = and i8 %i.hc, -4
+  %30 = and i8 %i.hc, 3
+  %31 = or disjoint i8 %30, %i.c
+  store i8 %31, ptr %i.a, align 4
+  store i8 %i.hd, ptr %i.hb, align 4
   %i.he = getelementptr inbounds nuw i8, ptr %13, i64 16 ; 3 uses
   %i.hf = load i32, ptr %i.he, align 8, !tbaa !15
   store i32 %i.hf, ptr %i.e, align 8, !tbaa !15
@@ -809,11 +809,11 @@ _ZdvRK12inf_rationalRK8rational.exit74:           ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.hg, align 8, !tbaa !16
   %i.hi = getelementptr inbounds nuw i8, ptr %13, i64 20 ; 2 uses
   %i.hj = load i8, ptr %i.hi, align 4             ; 2 uses
-  %i.hk = and i8 %i.hj, 3
-  %32 = or disjoint i8 %i.hk, %i.h
-  store i8 %32, ptr %i.f, align 4
-  %33 = and i8 %i.hj, -4
-  store i8 %33, ptr %i.hi, align 4
+  %i.hk = and i8 %i.hj, -4
+  %32 = and i8 %i.hj, 3
+  %33 = or disjoint i8 %32, %i.h
+  store i8 %33, ptr %i.f, align 4
+  store i8 %i.hk, ptr %i.hi, align 4
   %i.hl = load i32, ptr %i.gv, align 8, !tbaa !15
   store i32 %i.hl, ptr %i.j, align 8, !tbaa !15
   store i32 0, ptr %i.gv, align 8, !tbaa !15
@@ -823,11 +823,11 @@ _ZdvRK12inf_rationalRK8rational.exit74:           ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.hm, align 8, !tbaa !16
   %i.ho = getelementptr inbounds nuw i8, ptr %13, i64 36 ; 2 uses
   %i.hp = load i8, ptr %i.ho, align 4             ; 2 uses
-  %i.hq = and i8 %i.hp, 3
-  %34 = or disjoint i8 %i.hq, %i.m
-  store i8 %34, ptr %i.k, align 4
-  %35 = and i8 %i.hp, -4
-  store i8 %35, ptr %i.ho, align 4
+  %i.hq = and i8 %i.hp, -4
+  %34 = and i8 %i.hp, 3
+  %35 = or disjoint i8 %34, %i.m
+  store i8 %35, ptr %i.k, align 4
+  store i8 %i.hq, ptr %i.ho, align 4
   %i.hr = getelementptr inbounds nuw i8, ptr %13, i64 48 ; 3 uses
   %i.hs = load i32, ptr %i.hr, align 8, !tbaa !15
   store i32 %i.hs, ptr %i.o, align 8, !tbaa !15
@@ -838,11 +838,11 @@ _ZdvRK12inf_rationalRK8rational.exit74:           ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.ht, align 8, !tbaa !16
   %i.hv = getelementptr inbounds nuw i8, ptr %13, i64 52 ; 2 uses
   %i.hw = load i8, ptr %i.hv, align 4             ; 2 uses
-  %i.hx = and i8 %i.hw, 3
-  %36 = or disjoint i8 %i.hx, %i.r
-  store i8 %36, ptr %i.p, align 4
-  %37 = and i8 %i.hw, -4
-  store i8 %37, ptr %i.hv, align 4
+  %i.hx = and i8 %i.hw, -4
+  %36 = and i8 %i.hw, 3
+  %37 = or disjoint i8 %36, %i.r
+  store i8 %37, ptr %i.p, align 4
+  store i8 %i.hx, ptr %i.hv, align 4
   %i.hy = load ptr, ptr @_ZN8rational13g_mpq_managerE, align 8, !tbaa !10 ; 2 uses
   invoke void @_ZN11mpz_managerILb1EE3delEPS0_R3mpz(ptr noundef %i.hy, ptr noundef nonnull align 8 dereferenceable(32) %i.gv)
           to label %.noexc.i.i75 unwind label %bb.bb
@@ -1245,11 +1245,11 @@ _ZdvRK12inf_rationalRK8rational.exit:             ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.bk, align 8, !tbaa !16
   %i.bm = getelementptr inbounds nuw i8, ptr %3, i64 4 ; 2 uses
   %i.bn = load i8, ptr %i.bm, align 4             ; 2 uses
-  %i.bo = and i8 %i.bn, 3
-  %14 = or disjoint i8 %i.bo, %i.c
-  store i8 %14, ptr %i.a, align 4
-  %15 = and i8 %i.bn, -4
-  store i8 %15, ptr %i.bm, align 4
+  %i.bo = and i8 %i.bn, -4
+  %14 = and i8 %i.bn, 3
+  %15 = or disjoint i8 %14, %i.c
+  store i8 %15, ptr %i.a, align 4
+  store i8 %i.bo, ptr %i.bm, align 4
   %i.bp = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
   %i.bq = load i32, ptr %i.bp, align 8, !tbaa !15
   store i32 %i.bq, ptr %i.e, align 8, !tbaa !15
@@ -1260,11 +1260,11 @@ _ZdvRK12inf_rationalRK8rational.exit:             ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.br, align 8, !tbaa !16
   %i.bt = getelementptr inbounds nuw i8, ptr %3, i64 20 ; 2 uses
   %i.bu = load i8, ptr %i.bt, align 4             ; 2 uses
-  %i.bv = and i8 %i.bu, 3
-  %16 = or disjoint i8 %i.bv, %i.h
-  store i8 %16, ptr %i.f, align 4
-  %17 = and i8 %i.bu, -4
-  store i8 %17, ptr %i.bt, align 4
+  %i.bv = and i8 %i.bu, -4
+  %16 = and i8 %i.bu, 3
+  %17 = or disjoint i8 %16, %i.h
+  store i8 %17, ptr %i.f, align 4
+  store i8 %i.bv, ptr %i.bt, align 4
   %i.bw = load i32, ptr %i.bg, align 8, !tbaa !15
   store i32 %i.bw, ptr %i.j, align 8, !tbaa !15
   store i32 0, ptr %i.bg, align 8, !tbaa !15
@@ -1274,11 +1274,11 @@ _ZdvRK12inf_rationalRK8rational.exit:             ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.bx, align 8, !tbaa !16
   %i.bz = getelementptr inbounds nuw i8, ptr %3, i64 36 ; 2 uses
   %i.ca = load i8, ptr %i.bz, align 4             ; 2 uses
-  %i.cb = and i8 %i.ca, 3
-  %18 = or disjoint i8 %i.cb, %i.m
-  store i8 %18, ptr %i.k, align 4
-  %19 = and i8 %i.ca, -4
-  store i8 %19, ptr %i.bz, align 4
+  %i.cb = and i8 %i.ca, -4
+  %18 = and i8 %i.ca, 3
+  %19 = or disjoint i8 %18, %i.m
+  store i8 %19, ptr %i.k, align 4
+  store i8 %i.cb, ptr %i.bz, align 4
   %i.cc = getelementptr inbounds nuw i8, ptr %3, i64 48 ; 3 uses
   %i.cd = load i32, ptr %i.cc, align 8, !tbaa !15
   store i32 %i.cd, ptr %i.o, align 8, !tbaa !15
@@ -1289,11 +1289,11 @@ _ZdvRK12inf_rationalRK8rational.exit:             ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.ce, align 8, !tbaa !16
   %i.cg = getelementptr inbounds nuw i8, ptr %3, i64 52 ; 2 uses
   %i.ch = load i8, ptr %i.cg, align 4             ; 2 uses
-  %i.ci = and i8 %i.ch, 3
-  %20 = or disjoint i8 %i.ci, %i.r
-  store i8 %20, ptr %i.p, align 4
-  %21 = and i8 %i.ch, -4
-  store i8 %21, ptr %i.cg, align 4
+  %i.ci = and i8 %i.ch, -4
+  %20 = and i8 %i.ch, 3
+  %21 = or disjoint i8 %20, %i.r
+  store i8 %21, ptr %i.p, align 4
+  store i8 %i.ci, ptr %i.cg, align 4
   %i.cj = load ptr, ptr @_ZN8rational13g_mpq_managerE, align 8, !tbaa !10 ; 2 uses
   invoke void @_ZN11mpz_managerILb1EE3delEPS0_R3mpz(ptr noundef %i.cj, ptr noundef nonnull align 8 dereferenceable(32) %i.bg)
           to label %.noexc.i.i unwind label %bb.m
@@ -1597,11 +1597,11 @@ _ZdvRK12inf_rationalRK8rational.exit57:           ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.ex, align 8, !tbaa !16
   %i.ez = getelementptr inbounds nuw i8, ptr %8, i64 4 ; 2 uses
   %i.fa = load i8, ptr %i.ez, align 4             ; 2 uses
-  %i.fb = and i8 %i.fa, 3
-  %22 = or disjoint i8 %i.fb, %i.c
-  store i8 %22, ptr %i.a, align 4
-  %23 = and i8 %i.fa, -4
-  store i8 %23, ptr %i.ez, align 4
+  %i.fb = and i8 %i.fa, -4
+  %22 = and i8 %i.fa, 3
+  %23 = or disjoint i8 %22, %i.c
+  store i8 %23, ptr %i.a, align 4
+  store i8 %i.fb, ptr %i.ez, align 4
   %i.fc = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 3 uses
   %i.fd = load i32, ptr %i.fc, align 8, !tbaa !15
   store i32 %i.fd, ptr %i.e, align 8, !tbaa !15
@@ -1612,11 +1612,11 @@ _ZdvRK12inf_rationalRK8rational.exit57:           ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.fe, align 8, !tbaa !16
   %i.fg = getelementptr inbounds nuw i8, ptr %8, i64 20 ; 2 uses
   %i.fh = load i8, ptr %i.fg, align 4             ; 2 uses
-  %i.fi = and i8 %i.fh, 3
-  %24 = or disjoint i8 %i.fi, %i.h
-  store i8 %24, ptr %i.f, align 4
-  %25 = and i8 %i.fh, -4
-  store i8 %25, ptr %i.fg, align 4
+  %i.fi = and i8 %i.fh, -4
+  %24 = and i8 %i.fh, 3
+  %25 = or disjoint i8 %24, %i.h
+  store i8 %25, ptr %i.f, align 4
+  store i8 %i.fi, ptr %i.fg, align 4
   %i.fj = load i32, ptr %i.et, align 8, !tbaa !15
   store i32 %i.fj, ptr %i.j, align 8, !tbaa !15
   store i32 0, ptr %i.et, align 8, !tbaa !15
@@ -1626,11 +1626,11 @@ _ZdvRK12inf_rationalRK8rational.exit57:           ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.fk, align 8, !tbaa !16
   %i.fm = getelementptr inbounds nuw i8, ptr %8, i64 36 ; 2 uses
   %i.fn = load i8, ptr %i.fm, align 4             ; 2 uses
-  %i.fo = and i8 %i.fn, 3
-  %26 = or disjoint i8 %i.fo, %i.m
-  store i8 %26, ptr %i.k, align 4
-  %27 = and i8 %i.fn, -4
-  store i8 %27, ptr %i.fm, align 4
+  %i.fo = and i8 %i.fn, -4
+  %26 = and i8 %i.fn, 3
+  %27 = or disjoint i8 %26, %i.m
+  store i8 %27, ptr %i.k, align 4
+  store i8 %i.fo, ptr %i.fm, align 4
   %i.fp = getelementptr inbounds nuw i8, ptr %8, i64 48 ; 3 uses
   %i.fq = load i32, ptr %i.fp, align 8, !tbaa !15
   store i32 %i.fq, ptr %i.o, align 8, !tbaa !15
@@ -1641,11 +1641,11 @@ _ZdvRK12inf_rationalRK8rational.exit57:           ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.fr, align 8, !tbaa !16
   %i.ft = getelementptr inbounds nuw i8, ptr %8, i64 52 ; 2 uses
   %i.fu = load i8, ptr %i.ft, align 4             ; 2 uses
-  %i.fv = and i8 %i.fu, 3
-  %28 = or disjoint i8 %i.fv, %i.r
-  store i8 %28, ptr %i.p, align 4
-  %29 = and i8 %i.fu, -4
-  store i8 %29, ptr %i.ft, align 4
+  %i.fv = and i8 %i.fu, -4
+  %28 = and i8 %i.fu, 3
+  %29 = or disjoint i8 %28, %i.r
+  store i8 %29, ptr %i.p, align 4
+  store i8 %i.fv, ptr %i.ft, align 4
   %i.fw = load ptr, ptr @_ZN8rational13g_mpq_managerE, align 8, !tbaa !10 ; 2 uses
   invoke void @_ZN11mpz_managerILb1EE3delEPS0_R3mpz(ptr noundef %i.fw, ptr noundef nonnull align 8 dereferenceable(32) %i.et)
           to label %.noexc.i.i58 unwind label %bb.am
@@ -1837,11 +1837,11 @@ _ZdvRK12inf_rationalRK8rational.exit74:           ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.ha, align 8, !tbaa !16
   %i.hc = getelementptr inbounds nuw i8, ptr %13, i64 4 ; 2 uses
   %i.hd = load i8, ptr %i.hc, align 4             ; 2 uses
-  %i.he = and i8 %i.hd, 3
-  %30 = or disjoint i8 %i.he, %i.c
-  store i8 %30, ptr %i.a, align 4
-  %31 = and i8 %i.hd, -4
-  store i8 %31, ptr %i.hc, align 4
+  %i.he = and i8 %i.hd, -4
+  %30 = and i8 %i.hd, 3
+  %31 = or disjoint i8 %30, %i.c
+  store i8 %31, ptr %i.a, align 4
+  store i8 %i.he, ptr %i.hc, align 4
   %i.hf = getelementptr inbounds nuw i8, ptr %13, i64 16 ; 3 uses
   %i.hg = load i32, ptr %i.hf, align 8, !tbaa !15
   store i32 %i.hg, ptr %i.e, align 8, !tbaa !15
@@ -1852,11 +1852,11 @@ _ZdvRK12inf_rationalRK8rational.exit74:           ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.hh, align 8, !tbaa !16
   %i.hj = getelementptr inbounds nuw i8, ptr %13, i64 20 ; 2 uses
   %i.hk = load i8, ptr %i.hj, align 4             ; 2 uses
-  %i.hl = and i8 %i.hk, 3
-  %32 = or disjoint i8 %i.hl, %i.h
-  store i8 %32, ptr %i.f, align 4
-  %33 = and i8 %i.hk, -4
-  store i8 %33, ptr %i.hj, align 4
+  %i.hl = and i8 %i.hk, -4
+  %32 = and i8 %i.hk, 3
+  %33 = or disjoint i8 %32, %i.h
+  store i8 %33, ptr %i.f, align 4
+  store i8 %i.hl, ptr %i.hj, align 4
   %i.hm = load i32, ptr %i.gw, align 8, !tbaa !15
   store i32 %i.hm, ptr %i.j, align 8, !tbaa !15
   store i32 0, ptr %i.gw, align 8, !tbaa !15
@@ -1866,11 +1866,11 @@ _ZdvRK12inf_rationalRK8rational.exit74:           ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.hn, align 8, !tbaa !16
   %i.hp = getelementptr inbounds nuw i8, ptr %13, i64 36 ; 2 uses
   %i.hq = load i8, ptr %i.hp, align 4             ; 2 uses
-  %i.hr = and i8 %i.hq, 3
-  %34 = or disjoint i8 %i.hr, %i.m
-  store i8 %34, ptr %i.k, align 4
-  %35 = and i8 %i.hq, -4
-  store i8 %35, ptr %i.hp, align 4
+  %i.hr = and i8 %i.hq, -4
+  %34 = and i8 %i.hq, 3
+  %35 = or disjoint i8 %34, %i.m
+  store i8 %35, ptr %i.k, align 4
+  store i8 %i.hr, ptr %i.hp, align 4
   %i.hs = getelementptr inbounds nuw i8, ptr %13, i64 48 ; 3 uses
   %i.ht = load i32, ptr %i.hs, align 8, !tbaa !15
   store i32 %i.ht, ptr %i.o, align 8, !tbaa !15
@@ -1881,11 +1881,11 @@ _ZdvRK12inf_rationalRK8rational.exit74:           ; preds = %_ZN8rationaldVERKS_
   store ptr null, ptr %i.hu, align 8, !tbaa !16
   %i.hw = getelementptr inbounds nuw i8, ptr %13, i64 52 ; 2 uses
   %i.hx = load i8, ptr %i.hw, align 4             ; 2 uses
-  %i.hy = and i8 %i.hx, 3
-  %36 = or disjoint i8 %i.hy, %i.r
-  store i8 %36, ptr %i.p, align 4
-  %37 = and i8 %i.hx, -4
-  store i8 %37, ptr %i.hw, align 4
+  %i.hy = and i8 %i.hx, -4
+  %36 = and i8 %i.hx, 3
+  %37 = or disjoint i8 %36, %i.r
+  store i8 %37, ptr %i.p, align 4
+  store i8 %i.hy, ptr %i.hw, align 4
   %i.hz = load ptr, ptr @_ZN8rational13g_mpq_managerE, align 8, !tbaa !10 ; 2 uses
   invoke void @_ZN11mpz_managerILb1EE3delEPS0_R3mpz(ptr noundef %i.hz, ptr noundef nonnull align 8 dereferenceable(32) %i.gw)
           to label %.noexc.i.i75 unwind label %bb.bb
