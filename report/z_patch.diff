@@ -1,0 +1,248 @@
+diff --git a/llvm/lib/Analysis/ScalarEvolution.cpp b/llvm/lib/Analysis/ScalarEvolution.cpp
+index 56d9e2209b67b..5ce258a82e31e 100644
+--- a/llvm/lib/Analysis/ScalarEvolution.cpp
++++ b/llvm/lib/Analysis/ScalarEvolution.cpp
+@@ -15827,6 +15827,23 @@ static const SCEV *applyDivisibilityOnMinMaxExpr(const SCEV *MinMaxExpr,
+   return SE.getMinMaxExpr(MinMaxExpr->getSCEVType(), Ops);
+ }
+ 
++/// Returns the signed and unsigned extreme values of the condition of \p SI
++/// that lead to a successor other than \p Dest.
++static SmallVector<APInt, 4> getExcludedExtremeValues(const SwitchInst *SI,
++                                                      const BasicBlock *Dest) {
++  auto *Ty = cast<IntegerType>(SI->getCondition()->getType());
++  unsigned BitWidth = Ty->getBitWidth();
++  SmallVector<APInt, 4> Values;
++  for (const APInt &C :
++       {APInt::getZero(BitWidth), APInt::getMaxValue(BitWidth),
++        APInt::getSignedMinValue(BitWidth), APInt::getSignedMaxValue(BitWidth)})
++    if (!is_contained(Values, C) &&
++        SI->findCaseValue(ConstantInt::get(Ty->getContext(), C))
++                ->getCaseSuccessor() != Dest)
++      Values.push_back(C);
++  return Values;
++}
++
+ void ScalarEvolution::LoopGuards::collectFromBlock(
+     ScalarEvolution &SE, ScalarEvolution::LoopGuards &Guards,
+     const BasicBlock *Block, const BasicBlock *Pred,
+@@ -16093,6 +16110,7 @@ void ScalarEvolution::LoopGuards::collectFromBlock(
+   // TODO: share this logic with isLoopEntryGuardedByCond.
+   unsigned NumCollectedConditions = 0;
+   unsigned NumDomTreeSteps = 0;
++  SmallDenseMap<const SwitchInst *, const BasicBlock *, 2> SwitchDests;
+   VisitedBlocks.insert(Block);
+   std::pair<const BasicBlock *, const BasicBlock *> Pair(Pred, Block);
+   for (;; Pair = SE.getPredecessorWithUniqueSuccessorForBB(Pair.first)) {
+@@ -16114,13 +16132,13 @@ void ScalarEvolution::LoopGuards::collectFromBlock(
+     }
+     VisitedBlocks.insert(Pair.second);
+ 
+-    // Taking a switch edge implies cond != 0 if the value 0 leads to a
+-    // different successor. The switch itself is queued as the term.
++    // Taking a switch edge implies cond != C for each signed or unsigned
++    // extreme value C that leads to a different successor. The switch itself
++    // is queued as the term.
+     if (const auto *SI = dyn_cast<SwitchInst>(Pair.first->getTerminator())) {
+-      auto *Zero =
+-          ConstantInt::get(cast<IntegerType>(SI->getCondition()->getType()), 0);
+-      if (SI->findCaseValue(Zero)->getCaseSuccessor() == Pair.second)
++      if (getExcludedExtremeValues(SI, Pair.second).empty())
+         continue;
++      SwitchDests[SI] = Pair.second;
+       Terms.emplace_back(const_cast<SwitchInst *>(SI), false);
+     } else if (const auto *LoopEntryPredicate =
+                    dyn_cast<CondBrInst>(Pair.first->getTerminator())) {
+@@ -16147,8 +16165,9 @@ void ScalarEvolution::LoopGuards::collectFromBlock(
+   for (auto [Term, EnterIfTrue] : reverse(Terms)) {
+     if (auto *SI = dyn_cast<SwitchInst>(Term)) {
+       const SCEV *Cond = SE.getSCEV(SI->getCondition());
+-      GuardsToProcess.emplace_back(CmpInst::ICMP_NE, Cond,
+-                                   SE.getZero(Cond->getType()));
++      for (const APInt &C :
++           getExcludedExtremeValues(SI, SwitchDests.lookup(SI)))
++        GuardsToProcess.emplace_back(CmpInst::ICMP_NE, Cond, SE.getConstant(C));
+       continue;
+     }
+     SmallVector<Value *, 8> Worklist;
+diff --git a/llvm/test/Analysis/ScalarEvolution/trip-count-switch-default-guard.ll b/llvm/test/Analysis/ScalarEvolution/trip-count-switch-default-guard.ll
+index 531b7c373cb61..a646393750b3a 100644
+--- a/llvm/test/Analysis/ScalarEvolution/trip-count-switch-default-guard.ll
++++ b/llvm/test/Analysis/ScalarEvolution/trip-count-switch-default-guard.ll
+@@ -148,3 +148,95 @@ loop:
+ exit:
+   ret void
+ }
++
++define void @switch_default_ne_smax_and_zero_two_exits(ptr %p, i8 %n) {
++; CHECK-LABEL: 'switch_default_ne_smax_and_zero_two_exits'
++; CHECK-NEXT:  Determining loop execution counts for: @switch_default_ne_smax_and_zero_two_exits
++; CHECK-NEXT:  Loop %loop: <multiple exits> Unpredictable backedge-taken count.
++; CHECK-NEXT:    exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:    exit count for latch: ((-1 + (2 smax %n))<nsw> /u 2)
++; CHECK-NEXT:  Loop %loop: constant max backedge-taken count is i8 62
++; CHECK-NEXT:  Loop %loop: symbolic max backedge-taken count is ((-1 + (2 smax %n))<nsw> /u 2)
++; CHECK-NEXT:    symbolic max exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:    symbolic max exit count for latch: ((-1 + (2 smax %n))<nsw> /u 2)
++;
++entry:
++  switch i8 %n, label %loop [
++    i8 127, label %exit
++    i8 0, label %exit
++  ]
++
++loop:
++  %iv = phi i8 [ 0, %entry ], [ %iv.next, %latch ]
++  %c = load volatile i1, ptr %p
++  br i1 %c, label %exit, label %latch
++
++latch:
++  %iv.next = add i8 %iv, 2
++  %cmp = icmp slt i8 %iv.next, %n
++  br i1 %cmp, label %loop, label %exit
++
++exit:
++  ret void
++}
++
++define void @switch_default_ne_umax_two_exits(ptr %p, i8 %n) {
++; CHECK-LABEL: 'switch_default_ne_umax_two_exits'
++; CHECK-NEXT:  Determining loop execution counts for: @switch_default_ne_umax_two_exits
++; CHECK-NEXT:  Loop %loop: <multiple exits> Unpredictable backedge-taken count.
++; CHECK-NEXT:    exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:    exit count for latch: ((-1 + (2 umax %n)) /u 2)
++; CHECK-NEXT:  Loop %loop: constant max backedge-taken count is i8 126
++; CHECK-NEXT:  Loop %loop: symbolic max backedge-taken count is ((-1 + (2 umax %n)) /u 2)
++; CHECK-NEXT:    symbolic max exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:    symbolic max exit count for latch: ((-1 + (2 umax %n)) /u 2)
++;
++entry:
++  switch i8 %n, label %loop [
++    i8 -1, label %exit
++  ]
++
++loop:
++  %iv = phi i8 [ 0, %entry ], [ %iv.next, %latch ]
++  %c = load volatile i1, ptr %p
++  br i1 %c, label %exit, label %latch
++
++latch:
++  %iv.next = add i8 %iv, 2
++  %cmp = icmp ult i8 %iv.next, %n
++  br i1 %cmp, label %loop, label %exit
++
++exit:
++  ret void
++}
++
++define void @switch_smax_case_to_loop_two_exits(ptr %p, i8 %n) {
++; CHECK-LABEL: 'switch_smax_case_to_loop_two_exits'
++; CHECK-NEXT:  Determining loop execution counts for: @switch_smax_case_to_loop_two_exits
++; CHECK-NEXT:  Loop %loop: <multiple exits> Unpredictable backedge-taken count.
++; CHECK-NEXT:    exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:    exit count for latch: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:  Loop %loop: Unpredictable constant max backedge-taken count.
++; CHECK-NEXT:  Loop %loop: Unpredictable symbolic max backedge-taken count.
++; CHECK-NEXT:    symbolic max exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:    symbolic max exit count for latch: ***COULDNOTCOMPUTE***
++;
++entry:
++  switch i8 %n, label %exit [
++    i8 127, label %loop
++    i8 5, label %loop
++  ]
++
++loop:
++  %iv = phi i8 [ 0, %entry ], [ %iv.next, %latch ], [ 0, %entry ]
++  %c = load volatile i1, ptr %p
++  br i1 %c, label %exit, label %latch
++
++latch:
++  %iv.next = add i8 %iv, 2
++  %cmp = icmp slt i8 %iv.next, %n
++  br i1 %cmp, label %loop, label %exit
++
++exit:
++  ret void
++}
+diff --git a/llvm/test/Transforms/IndVarSimplify/switch-default-extreme-value-guard.ll b/llvm/test/Transforms/IndVarSimplify/switch-default-extreme-value-guard.ll
+new file mode 100644
+index 0000000000000..50474610ee233
+--- /dev/null
++++ b/llvm/test/Transforms/IndVarSimplify/switch-default-extreme-value-guard.ll
+@@ -0,0 +1,75 @@
++; NOTE: Assertions have been autogenerated by utils/update_test_checks.py UTC_ARGS: --version 6
++; RUN: opt -passes=indvars -S %s | FileCheck %s
++
++define i1 @stride2_switch_default_ne_smax_nonneg_check(ptr %p, i64 %n) {
++; CHECK-LABEL: define i1 @stride2_switch_default_ne_smax_nonneg_check(
++; CHECK-SAME: ptr [[P:%.*]], i64 [[N:%.*]]) {
++; CHECK-NEXT:  [[ENTRY:.*:]]
++; CHECK-NEXT:    [[NONNEG:%.*]] = icmp sgt i64 [[N]], -1
++; CHECK-NEXT:    call void @llvm.assume(i1 [[NONNEG]])
++; CHECK-NEXT:    switch i64 [[N]], label %[[LOOP_PREHEADER:.*]] [
++; CHECK-NEXT:      i64 9223372036854775807, label %[[EXIT:.*]]
++; CHECK-NEXT:      i64 0, label %[[EXIT]]
++; CHECK-NEXT:    ]
++; CHECK:       [[LOOP_PREHEADER]]:
++; CHECK-NEXT:    br label %[[LOOP:.*]]
++; CHECK:       [[LOOP]]:
++; CHECK-NEXT:    [[IV:%.*]] = phi i64 [ [[IV_NEXT:%.*]], %[[LATCH:.*]] ], [ 0, %[[LOOP_PREHEADER]] ]
++; CHECK-NEXT:    [[GEP:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 [[IV]]
++; CHECK-NEXT:    [[V:%.*]] = load i8, ptr [[GEP]], align 1
++; CHECK-NEXT:    [[IS_D8:%.*]] = icmp eq i8 [[V]], -40
++; CHECK-NEXT:    br i1 [[IS_D8]], label %[[CHECK:.*]], label %[[LATCH]]
++; CHECK:       [[CHECK]]:
++; CHECK-NEXT:    [[IV_1:%.*]] = or disjoint i64 [[IV]], 1
++; CHECK-NEXT:    [[IN_BOUNDS:%.*]] = icmp slt i64 [[IV_1]], [[N]]
++; CHECK-NEXT:    br i1 [[IN_BOUNDS]], label %[[CHECK_NEG:.*]], label %[[LATCH]]
++; CHECK:       [[CHECK_NEG]]:
++; CHECK-NEXT:    br i1 false, label %[[TRAP:.*]], label %[[LATCH]]
++; CHECK:       [[LATCH]]:
++; CHECK-NEXT:    [[IV_NEXT]] = add nuw nsw i64 [[IV]], 2
++; CHECK-NEXT:    [[CMP:%.*]] = icmp slt i64 [[IV_NEXT]], [[N]]
++; CHECK-NEXT:    br i1 [[CMP]], label %[[LOOP]], label %[[EXIT_LOOPEXIT:.*]]
++; CHECK:       [[EXIT_LOOPEXIT]]:
++; CHECK-NEXT:    br label %[[EXIT]]
++; CHECK:       [[EXIT]]:
++; CHECK-NEXT:    ret i1 false
++; CHECK:       [[TRAP]]:
++; CHECK-NEXT:    call void @llvm.trap()
++; CHECK-NEXT:    unreachable
++;
++entry:
++  %nonneg = icmp sgt i64 %n, -1
++  call void @llvm.assume(i1 %nonneg)
++  switch i64 %n, label %loop [
++  i64 9223372036854775807, label %exit
++  i64 0, label %exit
++  ]
++
++loop:
++  %iv = phi i64 [ %iv.next, %latch ], [ 0, %entry ]
++  %gep = getelementptr inbounds i8, ptr %p, i64 %iv
++  %v = load i8, ptr %gep, align 1
++  %is.d8 = icmp eq i8 %v, -40
++  br i1 %is.d8, label %check, label %latch
++
++check:
++  %iv.1 = or disjoint i64 %iv, 1
++  %in.bounds = icmp slt i64 %iv.1, %n
++  br i1 %in.bounds, label %check.neg, label %latch
++
++check.neg:
++  %neg = icmp slt i64 %iv, 0
++  br i1 %neg, label %trap, label %latch
++
++latch:
++  %iv.next = add i64 %iv, 2
++  %cmp = icmp slt i64 %iv.next, %n
++  br i1 %cmp, label %loop, label %exit
++
++exit:
++  ret i1 false
++
++trap:
++  call void @llvm.trap()
++  unreachable
++}
