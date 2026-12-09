@@ -65,7 +65,7 @@ bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
   %i.b = alloca ptr, align 8                      ; 6 uses
   %i.c = alloca ptr, align 8                      ; 7 uses
-  %i.d = alloca ptr, align 8                      ; 7 uses
+  %i.d = alloca ptr, align 8                      ; 5 uses
   %i.e = alloca ptr, align 8                      ; 5 uses
   %i.f = alloca ptr, align 8                      ; 6 uses
   %i.g = alloca ptr, align 8                      ; 5 uses
@@ -186,8 +186,6 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %.lr.ph, %.critedge4.backedge.i
   %i.az = phi ptr [ %i.db, %.lr.ph ], [ %i.bk, %.critedge4.backedge.i ] ; 2 uses
-  %.072.i446 = phi i32 [ %.072.ph.i449, %.lr.ph ], [ %3, %.critedge4.backedge.i ]
-  %3 = add nsw i32 %.072.i446, 1                  ; 4 uses
   %i.ba = load i8, ptr %i.az, align 1             ; 2 uses
   %cond116.i = icmp eq i8 %i.ba, 0
   br i1 %cond116.i, label %.critedge4.backedge.i, label %.lr.ph119.i
@@ -218,10 +216,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %cond176.i, label %.critedge4.backedge.i, label %.lr.ph122.i
 
 .critedge4.backedge.i:                            ; preds = %bb.g, %bb.i, %.critedge.i, %bb.e
-  %.not83.i = icmp eq i32 %3, 0
-  %4 = load ptr, ptr %i.d, align 8
-  %.sink.i = select i1 %.not83.i, ptr %4, ptr null
-  %i.bk = call ptr @strtok_r(ptr noundef %.sink.i, ptr noundef nonnull @.str.12, ptr noundef nonnull %i.f) #11 ; 2 uses
+  %i.bk = call ptr @strtok_r(ptr noundef null, ptr noundef nonnull @.str.12, ptr noundef nonnull %i.f) #11 ; 2 uses
   %.not84.i = icmp eq ptr %i.bk, null
   br i1 %.not84.i, label %.preheader.i, label %bb.e
 
@@ -350,17 +345,13 @@ bb.q:                                             ; preds = %bb.o
   %i.cy = icmp sgt i32 %.3.i, 0
   %i.cz = zext i1 %i.cy to i32
   %spec.select.i = add nuw nsw i32 %.070.ph.i450, %i.cz ; 2 uses
-  %.not83.i443 = icmp eq i32 %3, 0
-  %5 = load ptr, ptr %i.d, align 8
-  %.sink.i444 = select i1 %.not83.i443, ptr %5, ptr null
-  %i.da = call ptr @strtok_r(ptr noundef %.sink.i444, ptr noundef nonnull @.str.12, ptr noundef nonnull %i.f) #11 ; 2 uses
+  %i.da = call ptr @strtok_r(ptr noundef null, ptr noundef nonnull @.str.12, ptr noundef nonnull %i.f) #11 ; 2 uses
   %.not84.i445 = icmp eq ptr %i.da, null
   br i1 %.not84.i445, label %.preheader.i, label %.lr.ph, !llvm.loop !14
 
 .lr.ph:                                           ; preds = %.critedge4.preheader.i, %.loopexit.i
   %i.db = phi ptr [ %i.da, %.loopexit.i ], [ %i.au, %.critedge4.preheader.i ]
   %.070.ph.i450 = phi i32 [ %spec.select.i, %.loopexit.i ], [ 0, %.critedge4.preheader.i ] ; 4 uses
-  %.072.ph.i449 = phi i32 [ %3, %.loopexit.i ], [ 0, %.critedge4.preheader.i ]
   br label %bb.e
 
 bb.r:                                             ; preds = %bb.t, %.lr.ph132.i

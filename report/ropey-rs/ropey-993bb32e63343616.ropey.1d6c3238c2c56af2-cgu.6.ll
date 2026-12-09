@@ -204,13 +204,13 @@ _RNvNtCs2wCc12Mnjqg_5ropey4crlf13seam_is_break.exit.thread: ; preds = %bb.a, %_R
   %i.ag = load ptr, ptr %i.af, align 8, !nonnull !5
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 1
   %.sink13.i.i32 = select i1 %i.c, ptr %i.ag, ptr %i.ah
-  %.sink12.i.i33 = select i1 %i.c, i64 %i.ae, i64 %i.b ; 4 uses
+  %.sink12.i.i33 = select i1 %i.c, i64 %i.ae, i64 %i.b ; 2 uses
   %or.cond = icmp ult i64 %.sink12.i.i33, 2
   br i1 %or.cond, label %_RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit.thread, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %_RNvNtCs2wCc12Mnjqg_5ropey4crlf13seam_is_break.exit.thread
   %.sroa.0.1102 = add i64 %.sink12.i.i33, -1
-  br label %.lr.ph
+  br label %bb.e
 
 _RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit.thread: ; preds = %.split, %_RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit.backedge, %_RNvNtCs2wCc12Mnjqg_5ropey4crlf13seam_is_break.exit.thread
   %.sroa.0.0 = phi i64 [ 0, %_RNvNtCs2wCc12Mnjqg_5ropey4crlf13seam_is_break.exit.thread ], [ 0, %_RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit.backedge ], [ %.sroa.0.1103, %.split ] ; 3 uses
@@ -227,21 +227,12 @@ _RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit.thread: ; preds = %.split, %_RNvNt
   %switch = icmp ult i64 %.sink12.i.i39, 2
   br i1 %switch, label %_RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit44.thread, label %.lr.ph106.preheader
 
-.lr.ph:                                           ; preds = %.lr.ph.preheader, %_RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit.backedge
-  %.sroa.0.1103 = phi i64 [ %.sroa.0.1, %_RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit.backedge ], [ %.sroa.0.1102, %.lr.ph.preheader ] ; 5 uses
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !424)
-  %2 = icmp ult i64 %.sroa.0.1103, %.sink12.i.i33
-  br i1 %2, label %bb.e, label %3
-
-bb.e:                                             ; preds = %.lr.ph
+bb.e:                                             ; preds = %.lr.ph.preheader, %_RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit.backedge
+  %.sroa.0.1103 = phi i64 [ %.sroa.0.1, %_RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit.backedge ], [ %.sroa.0.1102, %.lr.ph.preheader ] ; 3 uses
   %i.ap = getelementptr i8, ptr %.sink13.i.i32, i64 %.sroa.0.1103 ; 2 uses
   %i.aq = load i8, ptr %i.ap, align 1, !alias.scope !424, !noundef !5 ; 2 uses
   %i.ar = icmp slt i8 %i.aq, -64
   br i1 %i.ar, label %_RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit.backedge, label %.split
-
-3:                                                ; preds = %.lr.ph
-  tail call void @_RNvNtCskKLDkoKarTP_4core9panicking18panic_bounds_check(i64 noundef %.sroa.0.1103, i64 noundef range(i64 0, -9223372036854775808) %.sink12.i.i33, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @31) #22, !noalias !424
-  unreachable
 
 .split:                                           ; preds = %bb.e
   %i.as = getelementptr i8, ptr %i.ap, i64 -1
@@ -254,7 +245,7 @@ bb.e:                                             ; preds = %.lr.ph
 _RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit.backedge: ; preds = %.split, %bb.e
   %.sroa.0.1 = add i64 %.sroa.0.1103, -1          ; 2 uses
   %i.ax = icmp eq i64 %.sroa.0.1, 0
-  br i1 %i.ax, label %_RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit.thread, label %.lr.ph
+  br i1 %i.ax, label %_RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit.thread, label %bb.e
 
 _RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit44.thread: ; preds = %_RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit44, %_RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit44.thread90, %_RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit.thread
   %.sroa.07.0 = phi i64 [ %.sink12.i.i39, %_RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit.thread ], [ %.sink12.i.i39, %_RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit44.thread90 ], [ %.sroa.07.1105, %_RNvNtCs2wCc12Mnjqg_5ropey4crlf8is_break.exit44 ]
