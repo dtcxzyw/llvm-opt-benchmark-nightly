@@ -205,10 +205,10 @@ _ZN8rationalD2Ev.exit:                            ; preds = %.noexc.i
   store ptr %i.ah, ptr %i.v, align 8, !tbaa !218
   store ptr null, ptr %i.aa, align 8, !tbaa !218
   %i.ai = load i8, ptr %i.z, align 4              ; 2 uses
-  %i.aj = and i8 %i.ai, 3
-  store i8 %i.aj, ptr %i.u, align 4
-  %4 = and i8 %i.ai, -4
-  store i8 %4, ptr %i.z, align 4
+  %i.aj = and i8 %i.ai, -4
+  %4 = and i8 %i.ai, 3
+  store i8 %4, ptr %i.u, align 4
+  store i8 %i.aj, ptr %i.z, align 4
   store i32 1, ptr %i.w, align 8, !tbaa !89
   store i32 1, ptr %i.ab, align 8, !tbaa !89
   %i.ak = load ptr, ptr %i.ad, align 8, !tbaa !218
