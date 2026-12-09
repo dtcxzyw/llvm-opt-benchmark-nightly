@@ -202,11 +202,11 @@ bb.a:
 .lr.ph:                                           ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 12
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
-  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 20
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 36 ; 2 uses
   %min.iters.check = icmp ult i64 %3, 4
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
@@ -230,20 +230,20 @@ vector.ph:                                        ; preds = %vector.memcheck
   %i.n = shl i64 %n.vec, 4                        ; 2 uses
   %i.o = getelementptr i8, ptr %2, i64 %i.n
   %i.p = getelementptr i8, ptr %1, i64 %i.n
-  %4 = load <1 x float>, ptr %i.c, align 8
-  %broadcast.splat33 = shufflevector <1 x float> %4, <1 x float> poison, <4 x i32> zeroinitializer
-  %5 = load <2 x float>, ptr %i.b, align 8
+  %4 = load <4 x float>, ptr %i.b, align 8
+  %5 = load <4 x float>, ptr %i.c, align 8
+  %6 = load <4 x float>, ptr %i.d, align 4
   %i.q = load float, ptr %i.e, align 4, !tbaa !13, !alias.scope !99
   %broadcast.splatinsert36 = insertelement <4 x float> poison, float %i.q, i64 0
-  %broadcast.splat37 = shufflevector <4 x float> %broadcast.splatinsert36, <4 x float> poison, <4 x i32> zeroinitializer
+  %7 = load <4 x float>, ptr %i.f, align 8
   %i.r = load float, ptr %i.g, align 8, !tbaa !13, !alias.scope !99
   %broadcast.splatinsert40 = insertelement <4 x float> poison, float %i.r, i64 0
-  %6 = load <2 x float>, ptr %i.f, align 8
+  %8 = load <4 x float>, ptr %i.h, align 4
   %i.s = load float, ptr %i.i, align 4, !tbaa !13, !alias.scope !99
   %broadcast.splatinsert44 = insertelement <4 x float> poison, float %i.s, i64 0
-  %7 = shufflevector <2 x float> %5, <2 x float> poison, <8 x i32> <i32 0, i32 0, i32 0, i32 0, i32 1, i32 1, i32 1, i32 1>
-  %8 = shufflevector <4 x float> %broadcast.splat33, <4 x float> %broadcast.splat37, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
-  %9 = shufflevector <2 x float> %6, <2 x float> poison, <8 x i32> <i32 0, i32 0, i32 0, i32 0, i32 1, i32 1, i32 1, i32 1>
+  %9 = shufflevector <4 x float> %4, <4 x float> %6, <8 x i32> <i32 0, i32 0, i32 0, i32 0, i32 4, i32 4, i32 4, i32 4>
+  %10 = shufflevector <4 x float> %5, <4 x float> %broadcast.splatinsert36, <8 x i32> <i32 0, i32 0, i32 0, i32 0, i32 4, i32 4, i32 4, i32 4>
+  %11 = shufflevector <4 x float> %7, <4 x float> %8, <8 x i32> <i32 0, i32 0, i32 0, i32 0, i32 4, i32 4, i32 4, i32 4>
   %i.t = shufflevector <4 x float> %broadcast.splatinsert40, <4 x float> %broadcast.splatinsert44, <8 x i32> <i32 0, i32 0, i32 0, i32 0, i32 4, i32 4, i32 4, i32 4>
   br label %vector.body
 
@@ -303,9 +303,9 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.bo = insertelement <4 x float> %i.bn, float %i.bk, i64 2
   %i.bp = insertelement <4 x float> %i.bo, float %i.bl, i64 3
   %i.bq = shufflevector <4 x float> %i.af, <4 x float> %i.ar, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
-  %i.br = tail call <8 x float> @llvm.fmuladd.v8f32(<8 x float> %i.bq, <8 x float> %7, <8 x float> %8)
+  %i.br = tail call <8 x float> @llvm.fmuladd.v8f32(<8 x float> %i.bq, <8 x float> %9, <8 x float> %10)
   %i.bs = shufflevector <4 x float> %i.bd, <4 x float> %i.bp, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
-  %i.bt = tail call <8 x float> @llvm.fmuladd.v8f32(<8 x float> %i.bs, <8 x float> %9, <8 x float> %i.t)
+  %i.bt = tail call <8 x float> @llvm.fmuladd.v8f32(<8 x float> %i.bs, <8 x float> %11, <8 x float> %i.t)
   %interleaved.vec = shufflevector <8 x float> %i.br, <8 x float> %i.bt, <16 x i32> <i32 0, i32 4, i32 8, i32 12, i32 1, i32 5, i32 9, i32 13, i32 2, i32 6, i32 10, i32 14, i32 3, i32 7, i32 11, i32 15>
   store <16 x float> %interleaved.vec, ptr %next.gep, align 4, !tbaa !13, !alias.scope !101, !noalias !102
   %index.next = add nuw i64 %index, 4             ; 2 uses

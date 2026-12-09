@@ -1,0 +1,604 @@
+diff --git a/llvm/lib/Transforms/Vectorize/VectorCombine.cpp b/llvm/lib/Transforms/Vectorize/VectorCombine.cpp
+index bc36d703a81819..cb9742c5b1c018 100644
+--- a/llvm/lib/Transforms/Vectorize/VectorCombine.cpp
++++ b/llvm/lib/Transforms/Vectorize/VectorCombine.cpp
+@@ -245,15 +245,46 @@ static bool canWidenLoad(LoadInst *Load, const TargetTransformInfo &TTI) {
+   return true;
+ }
+ 
++/// Fold a scalar load inserted into lane zero into a widened vector load.
++///
++///   Input example (i32 at byte offset 4):
++///     BasePtr + 4 --> load i32 --> insert into lane 0 of <4 x i32>
++///
++///   Scalar-aligned transformation of the input example:
++///     memory:  [ 0..3 ] [ 4..7 ] [ 8..11 ] [ 12..15 ]
++///     v4i32:   [lane 0] [lane 1] [lane 2 ] [ lane 3 ]
++///                           |
++///                           v
++///                       scalar bytes
++///     BasePtr --> load <4 x i32> --> shuffle [1, poison, poison, poison]
++///
++///   Unaligned example (i32 at byte offset 2, little-endian only):
++///   * ChunkSize = gcd(4, 2) = 2 bytes
++///     memory:  [ 0..1 ] [ 2..3 ] [ 4..5 ] [ 6..7 ] ... [ 14..15 ]
++///     v8i16:   [lane 0] [lane 1] [lane 2] [lane 3] ... [ lane 7 ]
++///                          |          |
++///                          +----------+
++///                               |
++///                               v
++///                        scalar bytes [ 2..5 ]
++///     BasePtr --> load <8 x i16> --> shuffle [1, 2, poison, ...]
++///                                            |
++///                                            v
++///                                      bitcast <4 x i32>
++///
++/// If a widened load is safe at the original load pointer, that pointer is the
++/// BasePtr above and Offset is zero. Otherwise, constant inbounds GEP offsets
++/// are stripped to find a safe BasePtr and the shuffle selects the original
++/// bytes from the widened load.
+ bool VectorCombine::vectorizeLoadInsert(Instruction &I) {
+-  // Match insert into fixed vector of scalar value.
++  // Match a scalar inserted into lane zero, optionally through an extract from
++  // lane zero of a vector load.
+   // TODO: Handle non-zero insert index.
+   Value *Scalar;
+   if (!match(&I,
+              m_InsertElt(m_Poison(), m_OneUse(m_Value(Scalar)), m_ZeroInt())))
+     return false;
+ 
+-  // Optionally match an extract from another vector.
+   Value *X;
+   bool HasExtract = match(Scalar, m_ExtractElt(m_Value(X), m_ZeroInt()));
+   if (!HasExtract)
+@@ -263,20 +294,27 @@ bool VectorCombine::vectorizeLoadInsert(Instruction &I) {
+   if (!canWidenLoad(Load, TTI))
+     return false;
+ 
+-  Type *ScalarTy = Scalar->getType();
+-  uint64_t ScalarSize = ScalarTy->getPrimitiveSizeInBits();
++  Type *OriginalScalarTy = Scalar->getType();
++  uint64_t OriginalScalarSizeInBits =
++      OriginalScalarTy->getPrimitiveSizeInBits();
+   unsigned MinVectorSize = TTI.getMinVectorRegisterBitWidth();
+ 
+-  // Check safety of replacing the scalar load with a larger vector load.
+-  // We use minimal alignment (maximum flexibility) because we only care about
+-  // the dereferenceable region. When calculating cost and creating a new op,
+-  // we may use a larger value based on alignment attributes.
+   Value *SrcPtr = Load->getPointerOperand()->stripPointerCasts();
+   assert(isa<PointerType>(SrcPtr->getType()) && "Expected a pointer type");
+ 
+-  unsigned MinVecNumElts = MinVectorSize / ScalarSize;
+-  auto *MinVecTy = VectorType::get(ScalarTy, MinVecNumElts, false);
++  unsigned MinVecNumElts = MinVectorSize / OriginalScalarSizeInBits;
++  auto *MinVecTy = FixedVectorType::get(OriginalScalarTy, MinVecNumElts);
++
+   unsigned OffsetEltIndex = 0;
++  // An aligned scalar occupies one vector element. Unaligned accesses below
++  // split it into smaller chunks and update this count.
++  unsigned NumScalarChunks = 1;
++  // For an unaligned scalar, load and shuffle GCD-sized integer chunks, then
++  // bitcast the chunk vector to the requested result type.
++  bool UseChunkedLoad = false;
++
++  // Check the widened access with minimal alignment. The actual load alignment
++  // is derived after choosing a safe pointer.
+   Align Alignment = Load->getAlign();
+   // Ignore frees because the existing load proves that the object has not been
+   // freed. Allocations cannot shrink, so this is sufficient.
+@@ -291,23 +329,45 @@ bool VectorCombine::vectorizeLoadInsert(Instruction &I) {
+     APInt Offset(OffsetBitWidth, 0);
+     SrcPtr = SrcPtr->stripAndAccumulateInBoundsConstantOffsets(*DL, Offset);
+ 
+-    // We want to shuffle the result down from a high element of a vector, so
+-    // the offset must be positive.
++    // A forward vector load cannot select bytes before its pointer.
+     if (Offset.isNegative())
+       return false;
+ 
+-    // The offset must be a multiple of the scalar element to shuffle cleanly
+-    // in the element's size.
+-    uint64_t ScalarSizeInBytes = ScalarSize / 8;
+-    if (Offset.urem(ScalarSizeInBytes) != 0)
+-      return false;
++    const uint64_t OriginalScalarSizeInBytes = OriginalScalarSizeInBits / 8;
++    uint64_t ChunkSizeInBytes = OriginalScalarSizeInBytes;
++    if (uint64_t UnalignedBytes = Offset.urem(OriginalScalarSizeInBytes)) {
++      // Reconstruct an unaligned scalar from smaller integer chunks.
++      // Consecutive low-address chunks appear in increasing vector lanes on a
++      // little-endian target. Big-endian reconstruction would require a
++      // different lane order and is deliberately left unsupported.
++      // Loading ByteType as integer chunks can spread poison between bytes.
++      if (DL->isBigEndian() || OriginalScalarTy->isByteTy())
++        return false;
++
++      // The GCD gives the largest chunk that exactly divides both the scalar
++      // width and byte offset. This minimizes the number of shuffle lanes.
++      ChunkSizeInBytes = std::gcd(OriginalScalarSizeInBytes, UnalignedBytes);
++      const uint64_t ChunkSizeInBits = ChunkSizeInBytes * 8;
++      NumScalarChunks = OriginalScalarSizeInBytes / ChunkSizeInBytes;
++      MinVecNumElts = MinVectorSize / ChunkSizeInBits;
++      Type *ChunkTy = Type::getIntNTy(I.getContext(), ChunkSizeInBits);
++      auto *ChunkVecTy = FixedVectorType::get(ChunkTy, MinVecNumElts);
++
++      // The chunk vector is later bitcast, so its total width must not change.
++      if (DL->getTypeSizeInBits(ChunkVecTy) !=
++          DL->getTypeSizeInBits(I.getType()))
++        return false;
+ 
+-    // If we load MinVecNumElts, will our target element still be loaded?
+-    APInt OffsetEltIndexAP = Offset.udiv(ScalarSizeInBytes);
+-    if (OffsetEltIndexAP.uge(MinVecNumElts))
++      MinVecTy = ChunkVecTy;
++      UseChunkedLoad = true;
++    }
++
++    APInt OffsetEltIndexAP = Offset.udiv(ChunkSizeInBytes);
++    if ((OffsetEltIndexAP + NumScalarChunks).ugt(MinVecNumElts))
+       return false;
+     OffsetEltIndex = OffsetEltIndexAP.getZExtValue();
+ 
++    // The complete widened access at the recovered pointer must not trap.
+     if (!isSafeToLoadUnconditionally(SrcPtr, MinVecTy, Align(1),
+                                      SQ.getWithInstruction(Load),
+                                      /*IgnoreFree=*/true))
+@@ -324,32 +384,67 @@ bool VectorCombine::vectorizeLoadInsert(Instruction &I) {
+   Alignment = std::max(SrcPtr->getPointerAlignment(*DL), Alignment);
+   Type *LoadTy = Load->getType();
+   unsigned AS = Load->getPointerAddressSpace();
++  auto VecTy = cast<InsertElementInst>(&I)->getType();
++
+   InstructionCost OldCost =
+       TTI.getMemoryOpCost(Instruction::Load, LoadTy, Alignment, AS, CostKind);
+-  APInt DemandedElts = APInt::getOneBitSet(MinVecNumElts, 0);
++  APInt DemandedElts =
++      APInt::getOneBitSet(VecTy->getElementCount().getFixedValue(), 0);
+   OldCost +=
+-      TTI.getScalarizationOverhead(MinVecTy, DemandedElts,
++      TTI.getScalarizationOverhead(VecTy, DemandedElts,
+                                    /* Insert */ true, HasExtract, CostKind);
+ 
+   // New pattern: load VecPtr
+   InstructionCost NewCost =
+       TTI.getMemoryOpCost(Instruction::Load, MinVecTy, Alignment, AS, CostKind);
+-  // Optionally, we are shuffling the loaded vector element(s) into place.
+-  // For the mask set everything but element 0 to undef to prevent poison from
+-  // propagating from the extra loaded memory. This will also optionally
+-  // shrink/grow the vector from the loaded size to the output size.
+-  // We assume this operation has no cost in codegen if there was no offset.
+-  // Note that we could use freeze to avoid poison problems, but then we might
+-  // still need a shuffle to change the vector size.
+   auto *Ty = cast<FixedVectorType>(I.getType());
+-  unsigned OutputNumElts = Ty->getNumElements();
+-  SmallVector<int, 16> Mask(OutputNumElts, PoisonMaskElem);
+-  assert(OffsetEltIndex < MinVecNumElts && "Address offset too big");
+-  Mask[0] = OffsetEltIndex;
+-  if (OffsetEltIndex)
+-    NewCost += TTI.getShuffleCost(TTI::SK_PermuteSingleSrc, Ty, MinVecTy,
++  SmallVector<int> Mask;
++  assert(OffsetEltIndex + NumScalarChunks <= MinVecNumElts &&
++         "Address offset too big");
++  if (UseChunkedLoad) {
++    // Poison unused lanes, then gather the scalar chunks into the low lanes.
++    Mask.assign(MinVecNumElts, PoisonMaskElem);
++    std::iota(Mask.begin(), Mask.begin() + NumScalarChunks, OffsetEltIndex);
++
++    // The chunked path always shuffles from a non-zero source lane:
++    //   %chunks = shufflevector <8 x i16> %wide.i16, <8 x i16> poison,
++    //       <8 x i32> <i32 1, i32 2, i32 poison, i32 poison,
++    //                   i32 poison, i32 poison, i32 poison, i32 poison>
++    NewCost += TTI.getShuffleCost(TTI::SK_PermuteSingleSrc, MinVecTy, MinVecTy,
+                                   CostKind, Mask);
+ 
++    // Account for the bitcast after the unaligned chunk shuffle:
++    //   %result = bitcast <8 x i16> %chunks to <4 x i32>
++    NewCost += TTI.getCastInstrCost(Instruction::BitCast, Ty, MinVecTy,
++                                    TargetTransformInfo::CastContextHint::None,
++                                    CostKind);
++  } else {
++    // Poison unused lanes, select the scalar into lane zero, and resize the
++    // vector if needed.
++    unsigned OutputNumElts = Ty->getNumElements();
++    Mask.assign(OutputNumElts, PoisonMaskElem);
++    Mask[0] = OffsetEltIndex;
++
++    // Assume an offset-zero shuffle is free because codegen can use the loaded
++    // vector directly.
++    if (OffsetEltIndex) {
++      if (UseChunkedLoad) {
++        // Account for the chunk shuffle in the unaligned example:
++        //   %chunks = shufflevector <8 x i16> %wide.i16, <8 x i16> poison,
++        //       <8 x i32> <i32 1, i32 2, i32 poison, i32 poison,
++        //                   i32 poison, i32 poison, i32 poison, i32 poison>
++        NewCost += TTI.getShuffleCost(TTI::SK_PermuteSingleSrc, MinVecTy,
++                                      MinVecTy, CostKind, Mask);
++      } else {
++        // Account for the shuffle in the scalar-aligned example:
++        //   %aligned = shufflevector <4 x i32> %wide.i32, <4 x i32> poison,
++        //       <4 x i32> <i32 1, i32 poison, i32 poison, i32 poison>
++        NewCost += TTI.getShuffleCost(TTI::SK_PermuteSingleSrc, Ty, MinVecTy,
++                                      CostKind, Mask);
++      }
++    }
++  }
++
+   // We can aggressively convert to the vector form because the backend can
+   // invert this transform if it does not result in a performance win.
+   if (OldCost < NewCost || !NewCost.isValid())
+@@ -358,19 +453,26 @@ bool VectorCombine::vectorizeLoadInsert(Instruction &I) {
+   // It is safe and potentially profitable to load a vector directly:
+   // inselt undef, load Scalar, 0 --> load VecPtr
+   Builder.SetInsertPoint(Load);
++  Value *Result;
+   Value *CastedPtr =
+       Builder.CreatePointerBitCastOrAddrSpaceCast(SrcPtr, Builder.getPtrTy(AS));
+-  Value *VecLd = Builder.CreateAlignedLoad(MinVecTy, CastedPtr, Alignment);
+-  VecLd = Builder.CreateShuffleVector(VecLd, Mask);
++  Result = Builder.CreateAlignedLoad(MinVecTy, CastedPtr, Alignment);
++  Worklist.pushValue(Result);
++  Result = Builder.CreateShuffleVector(Result, Mask);
++  if (UseChunkedLoad) {
++    Worklist.pushValue(Result);
++    Result = Builder.CreateBitOrPointerCast(Result, I.getType());
++  }
+ 
+-  replaceValue(I, *VecLd);
++  replaceValue(I, *Result);
+   ++NumVecLoad;
+   return true;
+ }
+ 
+ /// If we are loading a vector and then inserting it into a larger vector with
+-/// undefined elements, try to load the larger vector and eliminate the insert.
+-/// This removes a shuffle in IR and may allow combining of other loaded values.
++/// undefined elements, try to load the larger vector and eliminate the
++/// insert. This removes a shuffle in IR and may allow combining of other
++/// loaded values.
+ bool VectorCombine::widenSubvectorLoad(Instruction &I) {
+   // Match subvector insert of fixed vector.
+   auto *Shuf = cast<ShuffleVectorInst>(&I);
+diff --git a/llvm/test/Transforms/VectorCombine/AArch64/load-inseltpoison-endian.ll b/llvm/test/Transforms/VectorCombine/AArch64/load-inseltpoison-endian.ll
+new file mode 100644
+index 00000000000000..e7e2fab452fb5d
+--- /dev/null
++++ b/llvm/test/Transforms/VectorCombine/AArch64/load-inseltpoison-endian.ll
+@@ -0,0 +1,25 @@
++; NOTE: Assertions have been autogenerated by utils/update_test_checks.py
++; RUN: opt -passes=vector-combine -S -mtriple=aarch64-linux-gnu -mattr=+neon %s | FileCheck %s --check-prefix=LE
++; RUN: opt -passes=vector-combine -S -mtriple=aarch64_be-linux-gnu -mattr=+neon %s | FileCheck %s --check-prefix=BE
++
++; The unaligned load-insert folds through i16 chunks on little-endian targets,
++; but the bitcast-based fold is disabled on big-endian targets.
++
++define <2 x i32> @load_insert_unaligned_offset_i32_gcd_i16(ptr align 8 dereferenceable(8) %p) {
++; LE-LABEL: @load_insert_unaligned_offset_i32_gcd_i16(
++; LE-NEXT:    [[TMP1:%.*]] = load <4 x i16>, ptr [[P:%.*]], align 8
++; LE-NEXT:    [[TMP2:%.*]] = shufflevector <4 x i16> [[TMP1]], <4 x i16> poison, <4 x i32> <i32 1, i32 2, i32 poison, i32 poison>
++; LE-NEXT:    [[R:%.*]] = bitcast <4 x i16> [[TMP2]] to <2 x i32>
++; LE-NEXT:    ret <2 x i32> [[R]]
++;
++; BE-LABEL: @load_insert_unaligned_offset_i32_gcd_i16(
++; BE-NEXT:    [[GEP:%.*]] = getelementptr inbounds i8, ptr [[P:%.*]], i64 2
++; BE-NEXT:    [[X:%.*]] = load i32, ptr [[GEP]], align 1
++; BE-NEXT:    [[R:%.*]] = insertelement <2 x i32> poison, i32 [[X]], i64 0
++; BE-NEXT:    ret <2 x i32> [[R]]
++;
++  %gep = getelementptr inbounds i8, ptr %p, i64 2
++  %x = load i32, ptr %gep, align 1
++  %r = insertelement <2 x i32> poison, i32 %x, i64 0
++  ret <2 x i32> %r
++}
+diff --git a/llvm/test/Transforms/VectorCombine/AArch64/load-inseltpoison.ll b/llvm/test/Transforms/VectorCombine/AArch64/load-inseltpoison.ll
+new file mode 100644
+index 00000000000000..5a8dcb180329ce
+--- /dev/null
++++ b/llvm/test/Transforms/VectorCombine/AArch64/load-inseltpoison.ll
+@@ -0,0 +1,47 @@
++; NOTE: Assertions have been autogenerated by utils/update_test_checks.py
++; RUN: opt -passes=vector-combine -S -mtriple=aarch64-linux-gnu -mattr=+neon %s | FileCheck %s
++
++; An i8 chunk is legal, but the AArch64 cost model rejects this transform.
++
++define <2 x i32> @load_insert_unaligned_offset_i32_gcd_i8(ptr align 8 dereferenceable(8) %p) {
++; CHECK-LABEL: @load_insert_unaligned_offset_i32_gcd_i8(
++; CHECK-NEXT:    [[GEP:%.*]] = getelementptr inbounds i8, ptr [[P:%.*]], i64 1
++; CHECK-NEXT:    [[X:%.*]] = load i32, ptr [[GEP]], align 1
++; CHECK-NEXT:    [[R:%.*]] = insertelement <2 x i32> poison, i32 [[X]], i64 0
++; CHECK-NEXT:    ret <2 x i32> [[R]]
++;
++  %gep = getelementptr inbounds i8, ptr %p, i64 1
++  %x = load i32, ptr %gep, align 1
++  %r = insertelement <2 x i32> poison, i32 %x, i64 0
++  ret <2 x i32> %r
++}
++
++; The i64 variant with an i8 chunk is also unprofitable on AArch64.
++
++define <1 x i64> @load_insert_unaligned_offset_i64_gcd_i8(ptr align 8 dereferenceable(8) %p) {
++; CHECK-LABEL: @load_insert_unaligned_offset_i64_gcd_i8(
++; CHECK-NEXT:    [[GEP:%.*]] = getelementptr inbounds i8, ptr [[P:%.*]], i64 1
++; CHECK-NEXT:    [[X:%.*]] = load i64, ptr [[GEP]], align 1
++; CHECK-NEXT:    [[R:%.*]] = insertelement <1 x i64> poison, i64 [[X]], i64 0
++; CHECK-NEXT:    ret <1 x i64> [[R]]
++;
++  %gep = getelementptr inbounds i8, ptr %p, i64 1
++  %x = load i64, ptr %gep, align 1
++  %r = insertelement <1 x i64> poison, i64 %x, i64 0
++  ret <1 x i64> %r
++}
++
++; The scalar access extends beyond the widened vector load range.
++
++define <2 x i32> @load_insert_access_exceeds_vector_range(ptr align 8 dereferenceable(9) %p) {
++; CHECK-LABEL: @load_insert_access_exceeds_vector_range(
++; CHECK-NEXT:    [[GEP:%.*]] = getelementptr inbounds i8, ptr [[P:%.*]], i64 5
++; CHECK-NEXT:    [[X:%.*]] = load i32, ptr [[GEP]], align 1
++; CHECK-NEXT:    [[R:%.*]] = insertelement <2 x i32> poison, i32 [[X]], i64 0
++; CHECK-NEXT:    ret <2 x i32> [[R]]
++;
++  %gep = getelementptr inbounds i8, ptr %p, i64 5
++  %x = load i32, ptr %gep, align 1
++  %r = insertelement <2 x i32> poison, i32 %x, i64 0
++  ret <2 x i32> %r
++}
+diff --git a/llvm/test/Transforms/VectorCombine/X86/load-inseltpoison.ll b/llvm/test/Transforms/VectorCombine/X86/load-inseltpoison.ll
+index 7a42ea227cc81b..ad14e17fa04ef5 100644
+--- a/llvm/test/Transforms/VectorCombine/X86/load-inseltpoison.ll
++++ b/llvm/test/Transforms/VectorCombine/X86/load-inseltpoison.ll
+@@ -1,8 +1,6 @@
+ ; NOTE: Assertions have been autogenerated by utils/update_test_checks.py
+-; RUN: opt < %s -passes=vector-combine -S -mtriple=x86_64-- -mcpu=x86-64    | FileCheck %s
+-; RUN: opt < %s -passes=vector-combine -S -mtriple=x86_64-- -mcpu=x86-64-v2 | FileCheck %s
+-; RUN: opt < %s -passes=vector-combine -S -mtriple=x86_64-- -mcpu=x86-64-v3 | FileCheck %s
+-; RUN: opt < %s -passes=vector-combine -S -mtriple=x86_64-- -mcpu=x86-64-v4 | FileCheck %s
++; RUN: opt < %s -passes=vector-combine -S -mtriple=x86_64-- -mattr=sse2 | FileCheck %s --check-prefixes=CHECK,SSE2
++; RUN: opt < %s -passes=vector-combine -S -mtriple=x86_64-- -mattr=avx2 | FileCheck %s --check-prefixes=CHECK,AVX2
+ 
+ target datalayout = "e-m:e-i64:64-f80:128-n8:16:32:64-S128"
+ 
+@@ -327,25 +325,139 @@ define <8 x i16> @gep01_load_i16_insert_v8i16_deref_minalign(ptr align 2 derefer
+   ret <8 x i16> %r
+ }
+ 
+-; Negative test - if we are shuffling a load from the base pointer, the address offset
+-; must be a multiple of element size.
+-; TODO: Could bitcast around this limitation.
++define <4 x i32> @load_insert_unaligned_offset1_i32_gcd_i8(ptr align 1 dereferenceable(16) %p) {
++; SSE2-LABEL: @load_insert_unaligned_offset1_i32_gcd_i8(
++; SSE2-NEXT:    [[GEP:%.*]] = getelementptr inbounds <16 x i8>, ptr [[P:%.*]], i64 0, i64 1
++; SSE2-NEXT:    [[S:%.*]] = load i32, ptr [[GEP]], align 1
++; SSE2-NEXT:    [[R:%.*]] = insertelement <4 x i32> poison, i32 [[S]], i64 0
++; SSE2-NEXT:    ret <4 x i32> [[R]]
++;
++; AVX2-LABEL: @load_insert_unaligned_offset1_i32_gcd_i8(
++; AVX2-NEXT:    [[TMP1:%.*]] = load <16 x i8>, ptr [[P:%.*]], align 1
++; AVX2-NEXT:    [[TMP2:%.*]] = shufflevector <16 x i8> [[TMP1]], <16 x i8> poison, <16 x i32> <i32 1, i32 2, i32 3, i32 4, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
++; AVX2-NEXT:    [[R:%.*]] = bitcast <16 x i8> [[TMP2]] to <4 x i32>
++; AVX2-NEXT:    ret <4 x i32> [[R]]
++;
++  %gep = getelementptr inbounds <16 x i8>, ptr %p, i64 0, i64 1
++  %s = load i32, ptr %gep, align 1
++  %r = insertelement <4 x i32> poison, i32 %s, i64 0
++  ret <4 x i32> %r
++}
+ 
+-define <4 x i32> @gep01_bitcast_load_i32_insert_v4i32(ptr align 1 dereferenceable(16) %p) {
+-; CHECK-LABEL: @gep01_bitcast_load_i32_insert_v4i32(
+-; CHECK-NEXT:    [[GEP:%.*]] = getelementptr inbounds <16 x i8>, ptr [[P:%.*]], i64 0, i64 1
+-; CHECK-NEXT:    [[S:%.*]] = load i32, ptr [[GEP]], align 1
+-; CHECK-NEXT:    [[R:%.*]] = insertelement <4 x i32> poison, i32 [[S]], i64 0
+-; CHECK-NEXT:    ret <4 x i32> [[R]]
++define <2 x i64> @load_insert_unaligned_offset1_i64_gcd_i8(ptr align 1 dereferenceable(16) %p) {
++; SSE2-LABEL: @load_insert_unaligned_offset1_i64_gcd_i8(
++; SSE2-NEXT:    [[GEP:%.*]] = getelementptr inbounds <16 x i8>, ptr [[P:%.*]], i64 0, i64 1
++; SSE2-NEXT:    [[S:%.*]] = load i64, ptr [[GEP]], align 1
++; SSE2-NEXT:    [[R:%.*]] = insertelement <2 x i64> poison, i64 [[S]], i64 0
++; SSE2-NEXT:    ret <2 x i64> [[R]]
++;
++; AVX2-LABEL: @load_insert_unaligned_offset1_i64_gcd_i8(
++; AVX2-NEXT:    [[TMP1:%.*]] = load <16 x i8>, ptr [[P:%.*]], align 1
++; AVX2-NEXT:    [[TMP2:%.*]] = shufflevector <16 x i8> [[TMP1]], <16 x i8> poison, <16 x i32> <i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
++; AVX2-NEXT:    [[R:%.*]] = bitcast <16 x i8> [[TMP2]] to <2 x i64>
++; AVX2-NEXT:    ret <2 x i64> [[R]]
+ ;
+   %gep = getelementptr inbounds <16 x i8>, ptr %p, i64 0, i64 1
++  %s = load i64, ptr %gep, align 1
++  %r = insertelement <2 x i64> poison, i64 %s, i64 0
++  ret <2 x i64> %r
++}
++
++define <4 x i32> @load_insert_unaligned_offset11_i32_gcd_i8(ptr align 1 dereferenceable(16) %p) {
++; SSE2-LABEL: @load_insert_unaligned_offset11_i32_gcd_i8(
++; SSE2-NEXT:    [[GEP:%.*]] = getelementptr inbounds <16 x i8>, ptr [[P:%.*]], i64 0, i64 11
++; SSE2-NEXT:    [[S:%.*]] = load i32, ptr [[GEP]], align 1
++; SSE2-NEXT:    [[R:%.*]] = insertelement <4 x i32> poison, i32 [[S]], i64 0
++; SSE2-NEXT:    ret <4 x i32> [[R]]
++;
++; AVX2-LABEL: @load_insert_unaligned_offset11_i32_gcd_i8(
++; AVX2-NEXT:    [[TMP1:%.*]] = load <16 x i8>, ptr [[P:%.*]], align 1
++; AVX2-NEXT:    [[TMP2:%.*]] = shufflevector <16 x i8> [[TMP1]], <16 x i8> poison, <16 x i32> <i32 11, i32 12, i32 13, i32 14, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
++; AVX2-NEXT:    [[R:%.*]] = bitcast <16 x i8> [[TMP2]] to <4 x i32>
++; AVX2-NEXT:    ret <4 x i32> [[R]]
++;
++  %gep = getelementptr inbounds <16 x i8>, ptr %p, i64 0, i64 11
+   %s = load i32, ptr %gep, align 1
+   %r = insertelement <4 x i32> poison, i32 %s, i64 0
+   ret <4 x i32> %r
+ }
+ 
+-define <4 x i32> @gep012_bitcast_load_i32_insert_v4i32(ptr align 1 dereferenceable(20) %p) {
+-; CHECK-LABEL: @gep012_bitcast_load_i32_insert_v4i32(
++define <4 x i32> @load_insert_unaligned_offset2_i32_gcd_i16(ptr align 1 dereferenceable(16) %p) {
++; CHECK-LABEL: @load_insert_unaligned_offset2_i32_gcd_i16(
++; CHECK-NEXT:    [[TMP1:%.*]] = load <8 x i16>, ptr [[P:%.*]], align 1
++; CHECK-NEXT:    [[TMP2:%.*]] = shufflevector <8 x i16> [[TMP1]], <8 x i16> poison, <8 x i32> <i32 1, i32 2, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
++; CHECK-NEXT:    [[R:%.*]] = bitcast <8 x i16> [[TMP2]] to <4 x i32>
++; CHECK-NEXT:    ret <4 x i32> [[R]]
++;
++  %gep = getelementptr inbounds <8 x i16>, ptr %p, i64 0, i64 1
++  %s = load i32, ptr %gep, align 1
++  %r = insertelement <4 x i32> poison, i32 %s, i64 0
++  ret <4 x i32> %r
++}
++
++define <2 x i64> @load_insert_unaligned_offset2_i64_gcd_i16(ptr align 1 dereferenceable(16) %p) {
++; SSE2-LABEL: @load_insert_unaligned_offset2_i64_gcd_i16(
++; SSE2-NEXT:    [[GEP:%.*]] = getelementptr inbounds <8 x i16>, ptr [[P:%.*]], i64 0, i64 1
++; SSE2-NEXT:    [[S:%.*]] = load i64, ptr [[GEP]], align 1
++; SSE2-NEXT:    [[R:%.*]] = insertelement <2 x i64> poison, i64 [[S]], i64 0
++; SSE2-NEXT:    ret <2 x i64> [[R]]
++;
++; AVX2-LABEL: @load_insert_unaligned_offset2_i64_gcd_i16(
++; AVX2-NEXT:    [[TMP1:%.*]] = load <8 x i16>, ptr [[P:%.*]], align 1
++; AVX2-NEXT:    [[TMP2:%.*]] = shufflevector <8 x i16> [[TMP1]], <8 x i16> poison, <8 x i32> <i32 1, i32 2, i32 3, i32 4, i32 poison, i32 poison, i32 poison, i32 poison>
++; AVX2-NEXT:    [[R:%.*]] = bitcast <8 x i16> [[TMP2]] to <2 x i64>
++; AVX2-NEXT:    ret <2 x i64> [[R]]
++;
++  %gep = getelementptr inbounds <8 x i16>, ptr %p, i64 0, i64 1
++  %s = load i64, ptr %gep, align 1
++  %r = insertelement <2 x i64> poison, i64 %s, i64 0
++  ret <2 x i64> %r
++}
++
++define <4 x i32> @load_insert_unaligned_offset10_i32_gcd_i16(ptr align 1 dereferenceable(16) %p) {
++; CHECK-LABEL: @load_insert_unaligned_offset10_i32_gcd_i16(
++; CHECK-NEXT:    [[TMP1:%.*]] = load <8 x i16>, ptr [[P:%.*]], align 1
++; CHECK-NEXT:    [[TMP2:%.*]] = shufflevector <8 x i16> [[TMP1]], <8 x i16> poison, <8 x i32> <i32 5, i32 6, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
++; CHECK-NEXT:    [[R:%.*]] = bitcast <8 x i16> [[TMP2]] to <4 x i32>
++; CHECK-NEXT:    ret <4 x i32> [[R]]
++;
++  %gep = getelementptr inbounds <8 x i16>, ptr %p, i64 0, i64 5
++  %s = load i32, ptr %gep, align 1
++  %r = insertelement <4 x i32> poison, i32 %s, i64 0
++  ret <4 x i32> %r
++}
++
++define <2 x i64> @load_insert_unaligned_offset4_i64_gcd_i32(ptr align 1 dereferenceable(16) %p) {
++; CHECK-LABEL: @load_insert_unaligned_offset4_i64_gcd_i32(
++; CHECK-NEXT:    [[TMP1:%.*]] = load <4 x i32>, ptr [[P:%.*]], align 1
++; CHECK-NEXT:    [[TMP2:%.*]] = shufflevector <4 x i32> [[TMP1]], <4 x i32> poison, <4 x i32> <i32 1, i32 2, i32 poison, i32 poison>
++; CHECK-NEXT:    [[R:%.*]] = bitcast <4 x i32> [[TMP2]] to <2 x i64>
++; CHECK-NEXT:    ret <2 x i64> [[R]]
++;
++  %gep = getelementptr inbounds <4 x i32>, ptr %p, i64 0, i64 1
++  %s = load i64, ptr %gep, align 1
++  %r = insertelement <2 x i64> poison, i64 %s, i64 0
++  ret <2 x i64> %r
++}
++
++; The widened vector and the result vector have different total bit widths,
++; so the result cannot be reconstructed with a bitcast.
++
++define <3 x i32> @load_insert_unequal_total_bitwidth(ptr align 16 dereferenceable(16) %p) {
++; CHECK-LABEL: @load_insert_unequal_total_bitwidth(
++; CHECK-NEXT:    [[GEP:%.*]] = getelementptr inbounds i8, ptr [[P:%.*]], i64 1
++; CHECK-NEXT:    [[X:%.*]] = load i32, ptr [[GEP]], align 1
++; CHECK-NEXT:    [[R:%.*]] = insertelement <3 x i32> poison, i32 [[X]], i64 0
++; CHECK-NEXT:    ret <3 x i32> [[R]]
++;
++  %gep = getelementptr inbounds i8, ptr %p, i64 1
++  %x = load i32, ptr %gep, align 1
++  %r = insertelement <3 x i32> poison, i32 %x, i64 0
++  ret <3 x i32> %r
++}
++
++define <4 x i32> @load_insert_aligned_offset12_i32(ptr align 1 dereferenceable(20) %p) nofree nosync {
++; CHECK-LABEL: @load_insert_aligned_offset12_i32(
+ ; CHECK-NEXT:    [[TMP1:%.*]] = load <4 x i32>, ptr [[P:%.*]], align 1
+ ; CHECK-NEXT:    [[R:%.*]] = shufflevector <4 x i32> [[TMP1]], <4 x i32> poison, <4 x i32> <i32 3, i32 poison, i32 poison, i32 poison>
+ ; CHECK-NEXT:    ret <4 x i32> [[R]]
+@@ -356,12 +468,10 @@ define <4 x i32> @gep012_bitcast_load_i32_insert_v4i32(ptr align 1 dereferenceab
+   ret <4 x i32> %r
+ }
+ 
+-; Negative test - if we are shuffling a load from the base pointer, the address offset
+-; must be a multiple of element size and the offset must be low enough to fit in the vector
+-; (bitcasting would not help this case).
++; The scalar access extends beyond the widened vector load range.
+ 
+-define <4 x i32> @gep013_bitcast_load_i32_insert_v4i32(ptr align 1 dereferenceable(20) %p) {
+-; CHECK-LABEL: @gep013_bitcast_load_i32_insert_v4i32(
++define <4 x i32> @load_insert_access_exceeds_vector_range(ptr align 1 dereferenceable(20) %p) nofree nosync {
++; CHECK-LABEL: @load_insert_access_exceeds_vector_range(
+ ; CHECK-NEXT:    [[GEP:%.*]] = getelementptr inbounds <16 x i8>, ptr [[P:%.*]], i64 0, i64 13
+ ; CHECK-NEXT:    [[S:%.*]] = load i32, ptr [[GEP]], align 1
+ ; CHECK-NEXT:    [[R:%.*]] = insertelement <4 x i32> poison, i32 [[S]], i64 0
+diff --git a/llvm/test/Transforms/VectorCombine/X86/load-insert-byte-type.ll b/llvm/test/Transforms/VectorCombine/X86/load-insert-byte-type.ll
+new file mode 100644
+index 00000000000000..0cdbc398438ac5
+--- /dev/null
++++ b/llvm/test/Transforms/VectorCombine/X86/load-insert-byte-type.ll
+@@ -0,0 +1,45 @@
++; RUN: opt -passes=vector-combine -S -mtriple=x86_64-unknown-linux-gnu -mattr=+sse2 < %s | FileCheck %s
++
++; Combining two bytes into an i16 lane would poison the defined byte.
++define noundef i8 @preserve_defined_byte() {
++; CHECK-LABEL: define noundef i8 @preserve_defined_byte(
++; CHECK:         [[RAW:%.*]] = load b32, ptr %p, align 1
++; CHECK-NEXT:    [[VEC:%.*]] = insertelement <4 x b32> poison, b32 [[RAW]], i64 0
++; CHECK-NEXT:    [[LANE:%.*]] = extractelement <4 x b32> [[VEC]], i64 0
++; CHECK-NEXT:    [[B:%.*]] = bitextract i8, b32 [[LANE]], i32 0
++; CHECK-NEXT:    ret i8 [[B]]
++  %buf = alloca [16 x i8], align 16
++  %p = getelementptr inbounds i8, ptr %buf, i64 2
++  %bytes = bitinsert b32 poison, i8 42, i32 0
++  store b32 %bytes, ptr %p, align 1
++  %raw = load b32, ptr %p, align 1
++  %ins = insertelement <4 x b32> poison, b32 %raw, i64 0
++  %lane = extractelement <4 x b32> %ins, i64 0
++  %defined = bitextract i8, b32 %lane, i32 0
++  ret i8 %defined
++}
++
++define <4 x b32> @unaligned_byte_vector_extract(ptr align 16 dereferenceable(16) %base) {
++; CHECK-LABEL: define <4 x b32> @unaligned_byte_vector_extract(
++; CHECK:         [[PTR:%.*]] = getelementptr inbounds i8, ptr %base, i64 2
++; CHECK-NEXT:    [[RAW:%.*]] = load b32, ptr [[PTR]], align 1
++; CHECK-NEXT:    [[R:%.*]] = insertelement <4 x b32> poison, b32 [[RAW]], i64 0
++; CHECK-NEXT:    ret <4 x b32> [[R]]
++  %ptr = getelementptr inbounds i8, ptr %base, i64 2
++  %loaded = load <2 x b32>, ptr %ptr, align 1
++  %first = extractelement <2 x b32> %loaded, i64 0
++  %result = insertelement <4 x b32> poison, b32 %first, i64 0
++  ret <4 x b32> %result
++}
++
++; Widening with the original element type still preserves the byte lanes.
++define <4 x b32> @element_aligned_byte_scalar(ptr align 16 dereferenceable(16) %base) {
++; CHECK-LABEL: define <4 x b32> @element_aligned_byte_scalar(
++; CHECK:         [[WIDE:%.*]] = load <2 x b32>, ptr %base, align 16
++; CHECK-NEXT:    [[R:%.*]] = shufflevector <2 x b32> [[WIDE]], <2 x b32> poison, <4 x i32> <i32 1, i32 poison, i32 poison, i32 poison>
++; CHECK-NEXT:    ret <4 x b32> [[R]]
++  %ptr = getelementptr inbounds i8, ptr %base, i64 4
++  %loaded = load b32, ptr %ptr, align 1
++  %result = insertelement <4 x b32> poison, b32 %loaded, i64 0
++  ret <4 x b32> %result
++}
+diff --git a/llvm/test/Transforms/VectorCombine/X86/load.ll b/llvm/test/Transforms/VectorCombine/X86/load.ll
+index ab57e5309395f1..0fef2de4eec4d1 100644
+--- a/llvm/test/Transforms/VectorCombine/X86/load.ll
++++ b/llvm/test/Transforms/VectorCombine/X86/load.ll
+@@ -277,9 +277,7 @@ define <8 x i16> @gep01_load_i16_insert_v8i16_deref_minalign(ptr align 2 derefer
+   ret <8 x i16> %r
+ }
+ 
+-; Negative test - if we are shuffling a load from the base pointer, the address offset
+-; must be a multiple of element size.
+-; TODO: Could bitcast around this limitation.
++; The widened load transform requires a poison vector.
+ 
+ define <4 x i32> @gep01_bitcast_load_i32_insert_v4i32(ptr align 1 dereferenceable(16) %p) {
+ ; CHECK-LABEL: @gep01_bitcast_load_i32_insert_v4i32(
+@@ -307,9 +305,8 @@ define <4 x i32> @gep012_bitcast_load_i32_insert_v4i32(ptr align 1 dereferenceab
+   ret <4 x i32> %r
+ }
+ 
+-; Negative test - if we are shuffling a load from the base pointer, the address offset
+-; must be a multiple of element size and the offset must be low enough to fit in the vector
+-; (bitcasting would not help this case).
++; The widened load transform requires a poison vector. The scalar access also
++; extends beyond the widened vector load range.
+ 
+ define <4 x i32> @gep013_bitcast_load_i32_insert_v4i32(ptr align 1 dereferenceable(20) %p) {
+ ; CHECK-LABEL: @gep013_bitcast_load_i32_insert_v4i32(
