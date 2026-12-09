@@ -204,7 +204,7 @@ bb.dc:                                            ; preds = %.body264, %bb.da
   call void @llvm.lifetime.end.p0(ptr nonnull %23) #22
   br label %.loopexit.split-lp
 
-.preheader:                                       ; preds = %_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEED1Ev.exit272, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit252, %bb.cq, %bb.cp, %.preheader382
+.preheader:                                       ; preds = %.preheader382, %bb.cp, %bb.cq, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit252, %_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEED1Ev.exit272
   %.0378 = phi i32 [ %i.qr, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit252 ], [ 0, %_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEED1Ev.exit272 ], [ 0, %bb.cq ], [ 0, %bb.cp ], [ 0, %.preheader382 ] ; 2 uses
   %i.sv = load ptr, ptr %i.qg, align 8, !tbaa !126 ; 2 uses
   %i.sw = load ptr, ptr %i.lp, align 8, !tbaa !103 ; 3 uses

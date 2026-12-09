@@ -204,7 +204,7 @@ bb.a:
   %i.p = phi i32 [ %i.i, %.lr.ph.lr.ph ], [ %.lcssa, %.outer ]
   %.0.ph23 = phi i32 [ 0, %.lr.ph.lr.ph ], [ %i.au, %.outer ] ; 2 uses
   %.013.ph22 = phi i64 [ 0, %.lr.ph.lr.ph ], [ %indvars.iv.next.lcssa, %.outer ] ; 2 uses
-  %indvars.iv.next51 = add nsw i64 %.013.ph22, 1  ; 2 uses
+  %indvars.iv.next51 = add nuw nsw i64 %.013.ph22, 1 ; 2 uses
   %i.q = getelementptr inbounds [4 x i8], ptr %i.l, i64 %.013.ph22
   %i.r = load i32, ptr %i.q, align 4, !tbaa !32   ; 2 uses
   %i.s = icmp sgt i32 %i.r, -1
@@ -217,7 +217,7 @@ bb.a:
   br label %.lr.ph53
 
 bb.b:                                             ; preds = %Cec5_ObjSimSetInputBit.exit
-  %indvars.iv.next = add nsw i64 %indvars.iv.next52, 1 ; 2 uses
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv.next52, 1 ; 2 uses
   %i.u = getelementptr inbounds [4 x i8], ptr %i.l, i64 %indvars.iv.next52
   %i.v = load i32, ptr %i.u, align 4, !tbaa !32   ; 2 uses
   %i.w = icmp sgt i32 %i.v, -1
@@ -463,7 +463,7 @@ Abc_Clock.exit:                                   ; preds = %bb.c, %bb.d
   %i.al = phi i32 [ %i.ae, %.lr.ph.lr.ph.i ], [ %.lcssa, %.outer.i ]
   %.0.ph23.i = phi i32 [ 0, %.lr.ph.lr.ph.i ], [ %i.bq, %.outer.i ] ; 2 uses
   %.013.ph22.i = phi i64 [ 0, %.lr.ph.lr.ph.i ], [ %indvars.iv.next.i.lcssa, %.outer.i ] ; 2 uses
-  %indvars.iv.next.i45 = add nsw i64 %.013.ph22.i, 1 ; 2 uses
+  %indvars.iv.next.i45 = add nuw nsw i64 %.013.ph22.i, 1 ; 2 uses
   %i.am = getelementptr inbounds [4 x i8], ptr %i.ah, i64 %.013.ph22.i
   %i.an = load i32, ptr %i.am, align 4, !tbaa !32 ; 2 uses
   %i.ao = icmp sgt i32 %i.an, -1
@@ -477,7 +477,7 @@ Abc_Clock.exit:                                   ; preds = %bb.c, %bb.d
   br label %bb.f
 
 bb.e:                                             ; preds = %Cec5_ObjSimSetInputBit.exit.i
-  %indvars.iv.next.i = add nsw i64 %indvars.iv.next.i46, 1 ; 2 uses
+  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.next.i46, 1 ; 2 uses
   %i.aq = getelementptr inbounds [4 x i8], ptr %i.ah, i64 %indvars.iv.next.i46
   %i.ar = load i32, ptr %i.aq, align 4, !tbaa !32 ; 2 uses
   %i.as = icmp sgt i32 %i.ar, -1
@@ -880,7 +880,7 @@ bb.ca:                                            ; preds = %bb.bz
   %i.mw = phi i32 [ %i.mp, %.lr.ph.lr.ph.i ], [ %.lcssa, %.outer.i ]
   %.0.ph23.i = phi i32 [ 0, %.lr.ph.lr.ph.i ], [ %i.ob, %.outer.i ] ; 2 uses
   %.013.ph22.i = phi i64 [ 0, %.lr.ph.lr.ph.i ], [ %indvars.iv.next.i162.lcssa, %.outer.i ] ; 2 uses
-  %indvars.iv.next.i162184 = add nsw i64 %.013.ph22.i, 1 ; 2 uses
+  %indvars.iv.next.i162184 = add nuw nsw i64 %.013.ph22.i, 1 ; 2 uses
   %i.mx = getelementptr inbounds [4 x i8], ptr %i.ms, i64 %.013.ph22.i
   %i.my = load i32, ptr %i.mx, align 4, !tbaa !32 ; 2 uses
   %i.mz = icmp sgt i32 %i.my, -1
@@ -894,7 +894,7 @@ bb.ca:                                            ; preds = %bb.bz
   br label %bb.cc
 
 bb.cb:                                            ; preds = %Cec5_ObjSimSetInputBit.exit.i
-  %indvars.iv.next.i162 = add nsw i64 %indvars.iv.next.i162185, 1 ; 2 uses
+  %indvars.iv.next.i162 = add nuw nsw i64 %indvars.iv.next.i162185, 1 ; 2 uses
   %i.nb = getelementptr inbounds [4 x i8], ptr %i.ms, i64 %indvars.iv.next.i162185
   %i.nc = load i32, ptr %i.nb, align 4, !tbaa !32 ; 2 uses
   %i.nd = icmp sgt i32 %i.nc, -1
@@ -1297,7 +1297,7 @@ Abc_Clock.exit:                                   ; preds = %bb.bw, %bb.bx
   %i.qn = phi i32 [ %i.qg, %.lr.ph.lr.ph.i ], [ %.lcssa, %.outer.i ]
   %.0.ph23.i = phi i32 [ 0, %.lr.ph.lr.ph.i ], [ %i.rs, %.outer.i ] ; 2 uses
   %.013.ph22.i = phi i64 [ 0, %.lr.ph.lr.ph.i ], [ %indvars.iv.next.i470.lcssa, %.outer.i ] ; 2 uses
-  %indvars.iv.next.i470521 = add nsw i64 %.013.ph22.i, 1 ; 2 uses
+  %indvars.iv.next.i470521 = add nuw nsw i64 %.013.ph22.i, 1 ; 2 uses
   %i.qo = getelementptr inbounds [4 x i8], ptr %i.qj, i64 %.013.ph22.i
   %i.qp = load i32, ptr %i.qo, align 4, !tbaa !32 ; 2 uses
   %i.qq = icmp sgt i32 %i.qp, -1
@@ -1311,7 +1311,7 @@ Abc_Clock.exit:                                   ; preds = %bb.bw, %bb.bx
   br label %bb.bz
 
 bb.by:                                            ; preds = %Cec5_ObjSimSetInputBit.exit.i
-  %indvars.iv.next.i470 = add nsw i64 %indvars.iv.next.i470522, 1 ; 2 uses
+  %indvars.iv.next.i470 = add nuw nsw i64 %indvars.iv.next.i470522, 1 ; 2 uses
   %i.qs = getelementptr inbounds [4 x i8], ptr %i.qj, i64 %indvars.iv.next.i470522
   %i.qt = load i32, ptr %i.qs, align 4, !tbaa !32 ; 2 uses
   %i.qu = icmp sgt i32 %i.qt, -1
@@ -1714,7 +1714,7 @@ bb.ak:                                            ; preds = %bb.aj
   %i.gq = phi i32 [ %i.gj, %.lr.ph.lr.ph.i ], [ %.lcssa, %.outer.i ]
   %.0.ph23.i = phi i32 [ 0, %.lr.ph.lr.ph.i ], [ %i.hv, %.outer.i ] ; 2 uses
   %.013.ph22.i = phi i64 [ 0, %.lr.ph.lr.ph.i ], [ %indvars.iv.next.i.lcssa, %.outer.i ] ; 2 uses
-  %indvars.iv.next.i135 = add nsw i64 %.013.ph22.i, 1 ; 2 uses
+  %indvars.iv.next.i135 = add nuw nsw i64 %.013.ph22.i, 1 ; 2 uses
   %i.gr = getelementptr inbounds [4 x i8], ptr %i.gm, i64 %.013.ph22.i
   %i.gs = load i32, ptr %i.gr, align 4, !tbaa !32 ; 2 uses
   %i.gt = icmp sgt i32 %i.gs, -1
@@ -1728,7 +1728,7 @@ bb.ak:                                            ; preds = %bb.aj
   br label %bb.am
 
 bb.al:                                            ; preds = %Cec5_ObjSimSetInputBit.exit.i
-  %indvars.iv.next.i = add nsw i64 %indvars.iv.next.i136, 1 ; 2 uses
+  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.next.i136, 1 ; 2 uses
   %i.gv = getelementptr inbounds [4 x i8], ptr %i.gm, i64 %indvars.iv.next.i136
   %i.gw = load i32, ptr %i.gv, align 4, !tbaa !32 ; 2 uses
   %i.gx = icmp sgt i32 %i.gw, -1

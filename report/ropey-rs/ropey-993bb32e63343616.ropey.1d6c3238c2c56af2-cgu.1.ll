@@ -205,7 +205,7 @@ bb.ax:                                            ; preds = %.split, %bb.aw
 
 _RINvNtCsk17MtNlfUKQ_11str_indices5lines16to_byte_idx_implNtNtNtCskKLDkoKarTP_4core9core_arch3x867___m128iECs2wCc12Mnjqg_5ropey.exit215: ; preds = %bb.aw, %bb.ax, %.split, %_RNvNtCsk17MtNlfUKQ_11str_indices5lines18count_breaks_up_to.exit
   %.sroa.0.0.i208.lcssa = phi i64 [ 0, %_RNvNtCsk17MtNlfUKQ_11str_indices5lines18count_breaks_up_to.exit ], [ %i.aq, %.split ], [ 0, %bb.ax ], [ %.sroa.0.0.i2081846, %bb.aw ] ; 3 uses
-  %i.gj = sub i64 %i.q, %i.v                      ; 10 uses
+  %i.gj = sub i64 %i.q, %i.v                      ; 9 uses
   %.not151 = icmp ult i64 %.sroa.0.0.i208.lcssa, %i.gj
   br i1 %.not151, label %bb.az, label %bb.ba
 
@@ -233,33 +233,33 @@ bb.bb:                                            ; preds = %bb.ba
 
 bb.bc:                                            ; preds = %bb.az
   %i.go = icmp ne i64 %i.aq, 0                    ; 2 uses
-  br i1 %i.go, label %.preheader.i.a, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit.thread
+  br i1 %i.go, label %.preheader.split.i, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit.thread
 
-.preheader.i.a:                                   ; preds = %bb.bc
-  %.sroa.01.024.i.a = add i64 %i.aq, -1           ; 2 uses
+.preheader.split.i:                               ; preds = %bb.bc
+  %.sroa.01.024.i = add i64 %i.aq, -1             ; 2 uses
+  %2 = icmp eq i64 %.sroa.01.024.i, 0
+  br i1 %2, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit, label %.lr.ph.i
+
+.preheader.i.a:                                   ; preds = %.lr.ph.i
+  %.sroa.01.024.i.a = add i64 %.sroa.01.025.i, -1 ; 2 uses
   %i.gp = icmp eq i64 %.sroa.01.024.i.a, 0
-  br i1 %i.gp, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit, label %.lr.ph.i
+  br i1 %i.gp, label %.split10.i, label %.lr.ph.i
 
-.lr.ph.i:                                         ; preds = %.preheader.i.a, %.backedge.i
-  %.sroa.01.025.i = phi i64 [ %.sroa.01.0.i636, %.backedge.i ], [ %.sroa.01.024.i.a, %.preheader.i.a ] ; 4 uses
+.lr.ph.i:                                         ; preds = %.preheader.split.i, %.preheader.i.a
+  %.sroa.01.025.i = phi i64 [ %.sroa.01.024.i.a, %.preheader.i.a ], [ %.sroa.01.024.i, %.preheader.split.i ] ; 4 uses
   %i.gq = getelementptr inbounds nuw i8, ptr %i.ar, i64 %.sroa.01.025.i
   %i.gr = load i8, ptr %i.gq, align 1, !alias.scope !244, !noundef !5
   %i.gs = icmp sgt i8 %i.gr, -65
-  br i1 %i.gs, label %.split.i.i, label %.backedge.i
-
-.backedge.i:                                      ; preds = %.lr.ph.i
-  %.sroa.01.0.i636 = add i64 %.sroa.01.025.i, -1  ; 2 uses
-  %2 = icmp eq i64 %.sroa.01.0.i636, 0
-  br i1 %2, label %.split10.i, label %.lr.ph.i
+  br i1 %i.gs, label %.split.i.i, label %.preheader.i.a
 
 .split.i.i:                                       ; preds = %.lr.ph.i
   %i.gt = getelementptr inbounds nuw i8, ptr %i.ar, i64 %.sroa.01.025.i
   %i.gu = sub nuw i64 %i.aq, %.sroa.01.025.i
   br label %.split10.i
 
-.split10.i:                                       ; preds = %.backedge.i, %.split.i.i
-  %.sroa.0.0.i.pn.i = phi ptr [ %i.gt, %.split.i.i ], [ %i.ar, %.backedge.i ] ; 6 uses
-  %.sroa.3.0.i.pn.i = phi i64 [ %i.gu, %.split.i.i ], [ %i.aq, %.backedge.i ]
+.split10.i:                                       ; preds = %.preheader.i.a, %.split.i.i
+  %.sroa.0.0.i.pn.i = phi ptr [ %i.gt, %.split.i.i ], [ %i.ar, %.preheader.i.a ] ; 6 uses
+  %.sroa.3.0.i.pn.i = phi i64 [ %i.gu, %.split.i.i ], [ %i.aq, %.preheader.i.a ]
   switch i64 %.sroa.3.0.i.pn.i, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit.thread [
     i64 1, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit
     i64 2, label %.split1668
@@ -299,8 +299,8 @@ bb.bd:                                            ; preds = %.split10.i
   %i.hs = icmp eq i32 %i.hr, 0
   br i1 %i.hs, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit.thread1665, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit.thread
 
-_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit: ; preds = %.preheader.i.a, %.split10.i
-  %.sroa.0.0.i.pn31.i = phi ptr [ %.sroa.0.0.i.pn.i, %.split10.i ], [ %i.ar, %.preheader.i.a ]
+_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit: ; preds = %.preheader.split.i, %.split10.i
+  %.sroa.0.0.i.pn31.i = phi ptr [ %.sroa.0.0.i.pn.i, %.split10.i ], [ %i.ar, %.preheader.split.i ]
   %lhsc.i = load i8, ptr %.sroa.0.0.i.pn31.i, align 1, !alias.scope !244
   %i.ht = add i8 %lhsc.i, -10
   %switch.selectcmp.i = icmp ult i8 %i.ht, 4
@@ -703,32 +703,28 @@ bb.ef:                                            ; preds = %.lr.ph1916
 .preheader.i665:                                  ; preds = %bb.bb, %.split.i633
   %.sroa.01.024.i666 = add i64 %i.gj, -1          ; 2 uses
   %i.afq = icmp eq i64 %.sroa.01.024.i666, 0
-  br i1 %i.afq, label %.split10.thread.i679, label %.lr.ph.i667
+  br i1 %i.afq, label %.split10.thread.i679, label %bb.eg
 
-.lr.ph.i667:                                      ; preds = %.preheader.i665, %.backedge.i670
-  %.sroa.01.025.i668 = phi i64 [ %.sroa.01.0.i671, %.backedge.i670 ], [ %.sroa.01.024.i666, %.preheader.i665 ] ; 5 uses
-  %.not.i669 = icmp ult i64 %.sroa.01.025.i668, %i.gj
-  br i1 %.not.i669, label %bb.eg, label %.backedge.i670
+.lr.ph.i667:                                      ; preds = %bb.eg
+  %.sroa.01.0.i667 = add i64 %.sroa.01.025.i666, -1 ; 2 uses
+  %3 = icmp eq i64 %.sroa.01.0.i667, 0
+  br i1 %3, label %.split10.i672, label %bb.eg
 
-bb.eg:                                            ; preds = %.lr.ph.i667
-  %i.afr = getelementptr inbounds nuw i8, ptr %i.ar, i64 %.sroa.01.025.i668
+bb.eg:                                            ; preds = %.preheader.i665, %.lr.ph.i667
+  %.sroa.01.025.i666 = phi i64 [ %.sroa.01.0.i667, %.lr.ph.i667 ], [ %.sroa.01.024.i666, %.preheader.i665 ] ; 4 uses
+  %i.afr = getelementptr inbounds nuw i8, ptr %i.ar, i64 %.sroa.01.025.i666
   %i.afs = load i8, ptr %i.afr, align 1, !alias.scope !259, !noundef !5
   %i.aft = icmp sgt i8 %i.afs, -65
-  br i1 %i.aft, label %.split.i.i683, label %.backedge.i670
-
-.backedge.i670:                                   ; preds = %bb.eg, %.lr.ph.i667
-  %.sroa.01.0.i671 = add i64 %.sroa.01.025.i668, -1 ; 2 uses
-  %3 = icmp eq i64 %.sroa.01.0.i671, 0
-  br i1 %3, label %.split10.i672, label %.lr.ph.i667
+  br i1 %i.aft, label %.split.i.i683, label %.lr.ph.i667
 
 .split.i.i683:                                    ; preds = %bb.eg
-  %i.afu = getelementptr inbounds nuw i8, ptr %i.ar, i64 %.sroa.01.025.i668
-  %i.afv = sub nuw i64 %i.gj, %.sroa.01.025.i668
+  %i.afu = getelementptr inbounds nuw i8, ptr %i.ar, i64 %.sroa.01.025.i666
+  %i.afv = sub nuw i64 %i.gj, %.sroa.01.025.i666
   br label %.split10.i672
 
-.split10.i672:                                    ; preds = %.backedge.i670, %.split.i.i683
-  %.sroa.0.0.i.pn.i673 = phi ptr [ %i.afu, %.split.i.i683 ], [ %i.ar, %.backedge.i670 ] ; 6 uses
-  %.sroa.3.0.i.pn.i674 = phi i64 [ %i.afv, %.split.i.i683 ], [ %i.gj, %.backedge.i670 ]
+.split10.i672:                                    ; preds = %.lr.ph.i667, %.split.i.i683
+  %.sroa.0.0.i.pn.i673 = phi ptr [ %i.afu, %.split.i.i683 ], [ %i.ar, %.lr.ph.i667 ] ; 6 uses
+  %.sroa.3.0.i.pn.i674 = phi i64 [ %i.afv, %.split.i.i683 ], [ %i.gj, %.lr.ph.i667 ]
   switch i64 %.sroa.3.0.i.pn.i674, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit684 [
     i64 1, label %.split10.thread.i679
     i64 2, label %bb.eh
@@ -1131,7 +1127,7 @@ _RINvNtCsk17MtNlfUKQ_11str_indices5lines16to_byte_idx_implNtNtNtCskKLDkoKarTP_4c
   %i.avo = add i64 %i.avn, 1
   store i64 %i.avo, ptr %i.avm, align 8
   %i.avp = icmp eq i64 %i.avl, %i.l               ; 2 uses
-  br i1 %i.avp, label %bb.gp, label %bb.gl
+  br i1 %i.avp, label %4, label %bb.gl
 
 bb.gk:                                            ; preds = %bb.es, %bb.er
   tail call void @_RNvNtCskKLDkoKarTP_4core3str16slice_error_fail(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.j, i64 noundef %i.l, i64 noundef %i.apg, i64 noundef %i.l, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @31) #18
@@ -1160,43 +1156,43 @@ _RNvNtNtCskKLDkoKarTP_4core3str6traits11check_range.exit: ; preds = %bb.gn
   %i.avw = icmp sgt i8 %i.avv, -65
   br i1 %i.avw, label %_RNvNtNtCskKLDkoKarTP_4core3str6traits11check_range.exit.thread1701, label %_RNvNtNtCskKLDkoKarTP_4core3str6traits11check_range.exit.thread, !prof !14
 
-bb.gp:                                            ; preds = %_RINvNtCsk17MtNlfUKQ_11str_indices5lines16to_byte_idx_implNtNtNtCskKLDkoKarTP_4core9core_arch3x867___m128iECs2wCc12Mnjqg_5ropey.exit
-  %i.avx = icmp eq i64 %i.l, 0
-  br i1 %i.avx, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit738, label %.preheader.i719
+4:                                                ; preds = %_RINvNtCsk17MtNlfUKQ_11str_indices5lines16to_byte_idx_implNtNtNtCskKLDkoKarTP_4core9core_arch3x867___m128iECs2wCc12Mnjqg_5ropey.exit
+  %5 = icmp eq i64 %i.l, 0
+  br i1 %5, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit738, label %bb.gp
 
-.preheader.i719:                                  ; preds = %bb.gp
-  %.sroa.01.024.i720 = add i64 %i.l, -1           ; 2 uses
+bb.gp:                                            ; preds = %4
+  %.sroa.01.024.i716 = add i64 %i.l, -1           ; 2 uses
+  %i.avx = icmp eq i64 %.sroa.01.024.i716, 0
+  br i1 %i.avx, label %.split10.thread.i733, label %.lr.ph.i721
+
+.preheader.i719:                                  ; preds = %.lr.ph.i721
+  %.sroa.01.024.i720 = add i64 %.sroa.01.025.i722, -1 ; 2 uses
   %i.avy = icmp eq i64 %.sroa.01.024.i720, 0
-  br i1 %i.avy, label %.split10.thread.i733, label %.lr.ph.i721
+  br i1 %i.avy, label %.split10.i726, label %.lr.ph.i721
 
-.lr.ph.i721:                                      ; preds = %.preheader.i719, %.backedge.i724
-  %.sroa.01.025.i722 = phi i64 [ %.sroa.01.0.i725, %.backedge.i724 ], [ %.sroa.01.024.i720, %.preheader.i719 ] ; 4 uses
+.lr.ph.i721:                                      ; preds = %bb.gp, %.preheader.i719
+  %.sroa.01.025.i722 = phi i64 [ %.sroa.01.024.i720, %.preheader.i719 ], [ %.sroa.01.024.i716, %bb.gp ] ; 4 uses
   %i.avz = getelementptr inbounds nuw i8, ptr %i.j, i64 %.sroa.01.025.i722
   %i.awa = load i8, ptr %i.avz, align 1, !alias.scope !271, !noundef !5
   %i.awb = icmp sgt i8 %i.awa, -65
-  br i1 %i.awb, label %.split.i.i737, label %.backedge.i724
-
-.backedge.i724:                                   ; preds = %.lr.ph.i721
-  %.sroa.01.0.i725 = add i64 %.sroa.01.025.i722, -1 ; 2 uses
-  %4 = icmp eq i64 %.sroa.01.0.i725, 0
-  br i1 %4, label %.split10.i726, label %.lr.ph.i721
+  br i1 %i.awb, label %.split.i.i737, label %.preheader.i719
 
 .split.i.i737:                                    ; preds = %.lr.ph.i721
   %i.awc = getelementptr inbounds nuw i8, ptr %i.j, i64 %.sroa.01.025.i722
   %i.awd = sub nuw i64 %i.l, %.sroa.01.025.i722
   br label %.split10.i726
 
-.split10.i726:                                    ; preds = %.backedge.i724, %.split.i.i737
-  %.sroa.0.0.i.pn.i727 = phi ptr [ %i.awc, %.split.i.i737 ], [ %i.j, %.backedge.i724 ] ; 6 uses
-  %.sroa.3.0.i.pn.i728 = phi i64 [ %i.awd, %.split.i.i737 ], [ %i.l, %.backedge.i724 ]
+.split10.i726:                                    ; preds = %.preheader.i719, %.split.i.i737
+  %.sroa.0.0.i.pn.i727 = phi ptr [ %i.awc, %.split.i.i737 ], [ %i.j, %.preheader.i719 ] ; 6 uses
+  %.sroa.3.0.i.pn.i728 = phi i64 [ %i.awd, %.split.i.i737 ], [ %i.l, %.preheader.i719 ]
   switch i64 %.sroa.3.0.i.pn.i728, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit738 [
     i64 1, label %.split10.thread.i733
     i64 2, label %bb.gq
     i64 3, label %bb.gr
   ]
 
-.split10.thread.i733:                             ; preds = %.split10.i726, %.preheader.i719
-  %.sroa.0.0.i.pn31.i734 = phi ptr [ %.sroa.0.0.i.pn.i727, %.split10.i726 ], [ %i.j, %.preheader.i719 ]
+.split10.thread.i733:                             ; preds = %.split10.i726, %bb.gp
+  %.sroa.0.0.i.pn31.i734 = phi ptr [ %.sroa.0.0.i.pn.i727, %.split10.i726 ], [ %i.j, %bb.gp ]
   %lhsc.i735 = load i8, ptr %.sroa.0.0.i.pn31.i734, align 1, !alias.scope !271
   %i.awe = add i8 %lhsc.i735, -10
   %switch.selectcmp.i736 = icmp ult i8 %i.awe, 4
@@ -1235,8 +1231,8 @@ bb.gs:                                            ; preds = %bb.gr
   %i.axc = icmp eq i32 %i.axb, 0
   br label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit738
 
-_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit738: ; preds = %bb.gp, %.split10.i726, %.split10.thread.i733, %bb.gq, %bb.gr, %bb.gs
-  %.sroa.0.0.i731 = phi i1 [ false, %bb.gp ], [ %switch.selectcmp.i736, %.split10.thread.i733 ], [ true, %bb.gr ], [ %i.awi, %bb.gq ], [ %i.axc, %bb.gs ], [ false, %.split10.i726 ]
+_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit738: ; preds = %4, %.split10.i726, %.split10.thread.i733, %bb.gq, %bb.gr, %bb.gs
+  %.sroa.0.0.i731 = phi i1 [ false, %4 ], [ %switch.selectcmp.i736, %.split10.thread.i733 ], [ true, %bb.gr ], [ %i.awi, %bb.gq ], [ %i.axc, %bb.gs ], [ false, %.split10.i726 ]
   %i.axd = xor i1 %.sroa.0.0.i731, true
   %i.axe = zext i1 %i.axd to i8
   store i8 %i.axe, ptr %i.m, align 1
@@ -1303,7 +1299,7 @@ bb.f:                                             ; preds = %bb.e, %.split.i
   %i.z = load i8, ptr %i.y, align 1, !range !6, !noundef !5
   %i.aa = trunc nuw i8 %i.z to i1
   store i8 0, ptr %i.y, align 1
-  br i1 %i.aa, label %.preheader.i.a, label %bb.h
+  br i1 %i.aa, label %.preheader.split.i, label %bb.h
 
 .thread:                                          ; preds = %bb.c
   %i.ab = getelementptr inbounds nuw i8, ptr %1, i64 81 ; 2 uses
@@ -1322,31 +1318,31 @@ bb.h:                                             ; preds = %.thread, %bb.f
   %i.ag = icmp eq i64 %i.af, 0
   br i1 %i.ag, label %bb.bf, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit.thread
 
-.preheader.i.a:                                   ; preds = %bb.f
-  %.sroa.01.024.i.a = add nsw i64 %i.s, -1        ; 2 uses
-  %i.ah = icmp eq i64 %.sroa.01.024.i.a, 0
-  br i1 %i.ah, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit, label %.lr.ph.i
+.preheader.split.i:                               ; preds = %bb.f
+  %.sroa.01.024.i = add nsw i64 %i.s, -1          ; 2 uses
+  %2 = icmp eq i64 %.sroa.01.024.i, 0
+  br i1 %2, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit, label %.lr.ph.i
 
-.lr.ph.i:                                         ; preds = %.preheader.i.a, %.backedge.i
-  %.sroa.01.025.i = phi i64 [ %.sroa.01.0.i414, %.backedge.i ], [ %.sroa.01.024.i.a, %.preheader.i.a ] ; 4 uses
+.preheader.i.a:                                   ; preds = %.lr.ph.i
+  %.sroa.01.024.i.a = add nsw i64 %.sroa.01.025.i, -1 ; 2 uses
+  %i.ah = icmp eq i64 %.sroa.01.024.i.a, 0
+  br i1 %i.ah, label %.split10.i, label %.lr.ph.i
+
+.lr.ph.i:                                         ; preds = %.preheader.split.i, %.preheader.i.a
+  %.sroa.01.025.i = phi i64 [ %.sroa.01.024.i.a, %.preheader.i.a ], [ %.sroa.01.024.i, %.preheader.split.i ] ; 4 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %i.n, i64 %.sroa.01.025.i
   %i.aj = load i8, ptr %i.ai, align 1, !alias.scope !355, !noundef !5
   %i.ak = icmp sgt i8 %i.aj, -65
-  br i1 %i.ak, label %.split.i.i, label %.backedge.i
-
-.backedge.i:                                      ; preds = %.lr.ph.i
-  %.sroa.01.0.i414 = add nsw i64 %.sroa.01.025.i, -1 ; 2 uses
-  %2 = icmp eq i64 %.sroa.01.0.i414, 0
-  br i1 %2, label %.split10.i, label %.lr.ph.i
+  br i1 %i.ak, label %.split.i.i, label %.preheader.i.a
 
 .split.i.i:                                       ; preds = %.lr.ph.i
   %i.al = getelementptr inbounds nuw i8, ptr %i.n, i64 %.sroa.01.025.i
-  %i.am = sub nuw nsw i64 %i.s, %.sroa.01.025.i
+  %i.am = sub nuw i64 %i.s, %.sroa.01.025.i
   br label %.split10.i
 
-.split10.i:                                       ; preds = %.backedge.i, %.split.i.i
-  %.sroa.0.0.i.pn.i = phi ptr [ %i.al, %.split.i.i ], [ %i.n, %.backedge.i ] ; 6 uses
-  %.sroa.3.0.i.pn.i = phi i64 [ %i.am, %.split.i.i ], [ %i.s, %.backedge.i ]
+.split10.i:                                       ; preds = %.preheader.i.a, %.split.i.i
+  %.sroa.0.0.i.pn.i = phi ptr [ %i.al, %.split.i.i ], [ %i.n, %.preheader.i.a ] ; 6 uses
+  %.sroa.3.0.i.pn.i = phi i64 [ %i.am, %.split.i.i ], [ %i.s, %.preheader.i.a ]
   switch i64 %.sroa.3.0.i.pn.i, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit.thread [
     i64 1, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit
     i64 2, label %.split1014
@@ -1386,8 +1382,8 @@ bb.i:                                             ; preds = %.split10.i
   %i.bk = icmp eq i32 %i.bj, 0
   br i1 %i.bk, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit.thread1012, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit.thread
 
-_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit: ; preds = %.preheader.i.a, %.split10.i
-  %.sroa.0.0.i.pn31.i = phi ptr [ %.sroa.0.0.i.pn.i, %.split10.i ], [ %i.n, %.preheader.i.a ]
+_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit: ; preds = %.preheader.split.i, %.split10.i
+  %.sroa.0.0.i.pn31.i = phi ptr [ %.sroa.0.0.i.pn.i, %.split10.i ], [ %i.n, %.preheader.split.i ]
   %lhsc.i = load i8, ptr %.sroa.0.0.i.pn31.i, align 1, !alias.scope !355
   %i.bl = add i8 %lhsc.i, -10
   %switch.selectcmp.i = icmp ult i8 %i.bl, 4
@@ -1790,26 +1786,26 @@ bb.bj:                                            ; preds = %bb.bi
   %i.ack = icmp eq i64 %.sroa.01.024.i467, 0
   br i1 %i.ack, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit485, label %.lr.ph.i468
 
-.lr.ph.i468:                                      ; preds = %.preheader.i466, %.backedge.i471
-  %.sroa.01.025.i469 = phi i64 [ %.sroa.01.0.i472, %.backedge.i471 ], [ %.sroa.01.024.i467, %.preheader.i466 ] ; 4 uses
+3:                                                ; preds = %.lr.ph.i468
+  %.sroa.01.0.i468 = add i64 %.sroa.01.025.i469, -1 ; 2 uses
+  %4 = icmp eq i64 %.sroa.01.0.i468, 0
+  br i1 %4, label %.split10.i473, label %.lr.ph.i468
+
+.lr.ph.i468:                                      ; preds = %.preheader.i466, %3
+  %.sroa.01.025.i469 = phi i64 [ %.sroa.01.0.i468, %3 ], [ %.sroa.01.024.i467, %.preheader.i466 ] ; 4 uses
   %i.acl = getelementptr inbounds nuw i8, ptr %i.acj, i64 %.sroa.01.025.i469
   %i.acm = load i8, ptr %i.acl, align 1, !alias.scope !372, !noundef !5
   %i.acn = icmp sgt i8 %i.acm, -65
-  br i1 %i.acn, label %.split.i.i484, label %.backedge.i471
-
-.backedge.i471:                                   ; preds = %.lr.ph.i468
-  %.sroa.01.0.i472 = add i64 %.sroa.01.025.i469, -1 ; 2 uses
-  %3 = icmp eq i64 %.sroa.01.0.i472, 0
-  br i1 %3, label %.split10.i473, label %.lr.ph.i468
+  br i1 %i.acn, label %.split.i.i484, label %3
 
 .split.i.i484:                                    ; preds = %.lr.ph.i468
   %i.aco = getelementptr inbounds nuw i8, ptr %i.acj, i64 %.sroa.01.025.i469
   %i.acp = sub nuw i64 %i.abx, %.sroa.01.025.i469
   br label %.split10.i473
 
-.split10.i473:                                    ; preds = %.backedge.i471, %.split.i.i484
-  %.sroa.0.0.i.pn.i474 = phi ptr [ %i.aco, %.split.i.i484 ], [ %i.acj, %.backedge.i471 ] ; 6 uses
-  %.sroa.3.0.i.pn.i475 = phi i64 [ %i.acp, %.split.i.i484 ], [ %i.abx, %.backedge.i471 ]
+.split10.i473:                                    ; preds = %3, %.split.i.i484
+  %.sroa.0.0.i.pn.i474 = phi ptr [ %i.aco, %.split.i.i484 ], [ %i.acj, %3 ] ; 6 uses
+  %.sroa.3.0.i.pn.i475 = phi i64 [ %i.acp, %.split.i.i484 ], [ %i.abx, %3 ]
   switch i64 %.sroa.3.0.i.pn.i475, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit485.thread1037 [
     i64 1, label %_RNvNtCs2wCc12Mnjqg_5ropey9str_utils20ends_with_line_break.exit485
     i64 2, label %.split1039
@@ -2212,9 +2208,15 @@ bb.a:
   br i1 %i.a, label %.critedge, label %.preheader
 
 .preheader:                                       ; preds = %bb.a
-  %.sroa.01.086 = add i64 %1, -1                  ; 2 uses
+  %.sroa.01.086 = add i64 %1, -1                  ; 4 uses
   %i.b = icmp eq i64 %.sroa.01.086, 0
-  br i1 %i.b, label %.split33.thread, label %.lr.ph
+  br i1 %i.b, label %.split33.thread, label %.backedge.preheader
+
+.backedge.preheader:                              ; preds = %.preheader
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 %.sroa.01.086
+  %3 = load i8, ptr %2, align 1, !noundef !5
+  %4 = icmp slt i8 %3, -64
+  br i1 %4, label %.lr.ph, label %.split.i
 
 .critedge:                                        ; preds = %bb.e, %bb.c, %bb.f, %.split.i49, %bb.h, %bb.j, %.split.i52, %bb.l, %.split.i56, %bb.p, %bb.m, %bb.q, %bb.i, %.split33, %bb.a
   %.sroa.7.0 = phi i64 [ %.sroa.01.080104, %bb.j ], [ %1, %.split.i56 ], [ %.mux75, %bb.e ], [ %i.an, %bb.q ], [ 0, %bb.a ], [ %1, %bb.i ], [ %.mux, %bb.c ], [ %1, %.split33 ], [ %.sroa.01.080104, %bb.m ], [ %.sroa.01.080104, %bb.p ], [ %.sroa.01.080104, %bb.l ], [ %1, %.split.i52 ], [ %.sroa.01.080105, %bb.h ], [ %1, %.split.i49 ], [ %.sroa.01.080103, %bb.f ]
@@ -2223,34 +2225,31 @@ bb.a:
   %i.d = insertvalue { ptr, i64 } %i.c, i64 %.sroa.7.0, 1
   ret { ptr, i64 } %i.d
 
-.lr.ph:                                           ; preds = %.preheader, %.backedge
-  %.sroa.01.088 = phi i64 [ %.sroa.01.0, %.backedge ], [ %.sroa.01.086, %.preheader ] ; 7 uses
-  %.sroa.01.0.in87 = phi i64 [ %.sroa.01.088, %.backedge ], [ %1, %.preheader ]
-  %.not = icmp ult i64 %.sroa.01.088, %1
-  br i1 %.not, label %bb.b, label %.backedge
+.lr.ph:                                           ; preds = %.backedge.preheader, %bb.b
+  %.sroa.01.088 = phi i64 [ %.sroa.01.0, %bb.b ], [ %.sroa.01.086, %.backedge.preheader ] ; 2 uses
+  %.sroa.01.0 = add i64 %.sroa.01.088, -1         ; 4 uses
+  %5 = icmp eq i64 %.sroa.01.0, 0
+  br i1 %5, label %.split33, label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 %.sroa.01.088
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 %.sroa.01.0
   %i.f = load i8, ptr %i.e, align 1, !noundef !5
-  %2 = icmp sgt i8 %i.f, -65
-  br i1 %2, label %.split.i, label %.backedge
+  %6 = icmp slt i8 %i.f, -64
+  br i1 %6, label %.lr.ph, label %.split.i
 
-.backedge:                                        ; preds = %.lr.ph, %bb.b
-  %.sroa.01.0 = add i64 %.sroa.01.088, -1         ; 2 uses
-  %3 = icmp eq i64 %.sroa.01.0, 0
-  br i1 %3, label %.split33, label %.lr.ph
-
-.split.i:                                         ; preds = %bb.b
-  %4 = sub nuw i64 %1, %.sroa.01.088
-  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 %.sroa.01.088
+.split.i:                                         ; preds = %bb.b, %.backedge.preheader
+  %.sroa.01.088.lcssa = phi i64 [ %.sroa.01.086, %.backedge.preheader ], [ %.sroa.01.0, %bb.b ] ; 3 uses
+  %.sroa.01.0.in87.lcssa = phi i64 [ %1, %.backedge.preheader ], [ %.sroa.01.088, %bb.b ]
+  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 %.sroa.01.088.lcssa
+  %7 = sub nuw i64 %1, %.sroa.01.088.lcssa
   br label %.split33
 
-.split33:                                         ; preds = %.backedge, %.split.i
-  %.sroa.01.0.in84 = phi i64 [ %.sroa.01.0.in87, %.split.i ], [ 1, %.backedge ]
-  %.sroa.01.080.a = phi i64 [ %.sroa.01.088, %.split.i ], [ 0, %.backedge ] ; 6 uses
-  %5 = phi i1 [ false, %.split.i ], [ true, %.backedge ] ; 4 uses
-  %.sroa.0.0.i.pn = phi ptr [ %i.g, %.split.i ], [ %0, %.backedge ] ; 6 uses
-  %.sroa.3.0.i.pn = phi i64 [ %4, %.split.i ], [ %1, %.backedge ]
+.split33:                                         ; preds = %.lr.ph, %.split.i
+  %8 = phi i1 [ false, %.split.i ], [ true, %.lr.ph ] ; 4 uses
+  %.sroa.01.080.a = phi i64 [ %.sroa.01.0.in87.lcssa, %.split.i ], [ 1, %.lr.ph ]
+  %.sroa.01.080 = phi i64 [ %.sroa.01.088.lcssa, %.split.i ], [ 0, %.lr.ph ] ; 6 uses
+  %.sroa.0.0.i.pn = phi ptr [ %i.g, %.split.i ], [ %0, %.lr.ph ] ; 6 uses
+  %.sroa.3.0.i.pn = phi i64 [ %7, %.split.i ], [ %1, %.lr.ph ]
   switch i64 %.sroa.3.0.i.pn, label %.critedge [
     i64 1, label %.split33.thread
     i64 2, label %bb.c
@@ -2259,9 +2258,9 @@ bb.b:                                             ; preds = %.lr.ph
 
 .split33.thread:                                  ; preds = %.preheader, %.split33
   %.sroa.0.0.i.pn106 = phi ptr [ %.sroa.0.0.i.pn, %.split33 ], [ %0, %.preheader ]
-  %i.h = phi i1 [ %5, %.split33 ], [ true, %.preheader ] ; 3 uses
-  %.sroa.01.080104 = phi i64 [ %.sroa.01.080.a, %.split33 ], [ 0, %.preheader ] ; 13 uses
-  %.sroa.01.0.in84102 = phi i64 [ %.sroa.01.0.in84, %.split33 ], [ 1, %.preheader ]
+  %i.h = phi i1 [ %8, %.split33 ], [ true, %.preheader ] ; 3 uses
+  %.sroa.01.080104 = phi i64 [ %.sroa.01.080, %.split33 ], [ 0, %.preheader ] ; 13 uses
+  %.sroa.01.0.in84102 = phi i64 [ %.sroa.01.080.a, %.split33 ], [ 1, %.preheader ]
   %lhsc = load i8, ptr %.sroa.0.0.i.pn106, align 1 ; 2 uses
   %lhsc.off = add i8 %lhsc, -11
   %switch = icmp ult i8 %lhsc.off, 2
@@ -2271,8 +2270,8 @@ bb.c:                                             ; preds = %.split33
   %i.i = load i16, ptr %.sroa.0.0.i.pn, align 1
   %i.j = icmp ne i16 %i.i, -31294                 ; 3 uses
   %i.k = zext i1 %i.j to i32                      ; 0 uses
-  %brmerge = or i1 %5, %i.j
-  %.mux = select i1 %i.j, i64 %1, i64 %.sroa.01.080.a
+  %brmerge = or i1 %8, %i.j
+  %.mux = select i1 %i.j, i64 %1, i64 %.sroa.01.080
   br i1 %brmerge, label %.critedge, label %bb.g
 
 bb.d:                                             ; preds = %.split33
@@ -2298,17 +2297,17 @@ bb.e:                                             ; preds = %bb.d
   %i.ab = or i16 %i.w, %i.aa
   %i.ac = icmp ne i16 %i.ab, 0                    ; 3 uses
   %i.ad = zext i1 %i.ac to i32                    ; 0 uses
-  %brmerge74 = or i1 %5, %i.ac
-  %.mux75 = select i1 %i.ac, i64 %1, i64 %.sroa.01.080.a
+  %brmerge74 = or i1 %8, %i.ac
+  %.mux75 = select i1 %i.ac, i64 %1, i64 %.sroa.01.080
   br i1 %brmerge74, label %.critedge, label %bb.g
 
 bb.f:                                             ; preds = %.split33.thread, %bb.d
-  %i.ae = phi i1 [ %i.h, %.split33.thread ], [ %5, %bb.d ]
-  %.sroa.01.080103 = phi i64 [ %.sroa.01.080104, %.split33.thread ], [ %.sroa.01.080.a, %bb.d ] ; 2 uses
+  %i.ae = phi i1 [ %i.h, %.split33.thread ], [ %8, %bb.d ]
+  %.sroa.01.080103 = phi i64 [ %.sroa.01.080104, %.split33.thread ], [ %.sroa.01.080, %bb.d ] ; 2 uses
   br i1 %i.ae, label %.critedge, label %bb.g
 
 bb.g:                                             ; preds = %bb.e, %bb.c, %bb.f
-  %.sroa.01.080105 = phi i64 [ %.sroa.01.080.a, %bb.e ], [ %.sroa.01.080.a, %bb.c ], [ %.sroa.01.080103, %bb.f ] ; 5 uses
+  %.sroa.01.080105 = phi i64 [ %.sroa.01.080, %bb.e ], [ %.sroa.01.080, %bb.c ], [ %.sroa.01.080103, %bb.f ] ; 5 uses
   %.not.i48 = icmp ult i64 %.sroa.01.080105, %1
   br i1 %.not.i48, label %bb.h, label %.split.i49
 
@@ -2399,36 +2398,32 @@ bb.a:
 .preheader:                                       ; preds = %bb.a
   %.sroa.01.024 = add i64 %1, -1                  ; 2 uses
   %i.b = icmp eq i64 %.sroa.01.024, 0
-  br i1 %i.b, label %.split10.thread, label %.lr.ph
+  br i1 %i.b, label %.split10.thread, label %bb.c
 
 bb.b:                                             ; preds = %bb.d, %.split10.thread, %bb.f, %.split10, %bb.e, %bb.a
   %.sroa.0.0 = phi i1 [ false, %bb.a ], [ %switch.selectcmp, %.split10.thread ], [ true, %bb.e ], [ %i.j, %bb.d ], [ %i.ad, %bb.f ], [ false, %.split10 ]
   ret i1 %.sroa.0.0
 
-.lr.ph:                                           ; preds = %.preheader, %.backedge
-  %.sroa.01.025 = phi i64 [ %.sroa.01.0, %.backedge ], [ %.sroa.01.024, %.preheader ] ; 5 uses
-  %.not = icmp ult i64 %.sroa.01.025, %1
-  br i1 %.not, label %bb.c, label %.backedge
+.lr.ph:                                           ; preds = %bb.c
+  %.sroa.01.0 = add i64 %.sroa.01.025, -1         ; 2 uses
+  %2 = icmp eq i64 %.sroa.01.0, 0
+  br i1 %2, label %.split10, label %bb.c
 
-bb.c:                                             ; preds = %.lr.ph
+bb.c:                                             ; preds = %.preheader, %.lr.ph
+  %.sroa.01.025 = phi i64 [ %.sroa.01.0, %.lr.ph ], [ %.sroa.01.024, %.preheader ] ; 4 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 %.sroa.01.025
   %i.d = load i8, ptr %i.c, align 1, !noundef !5
   %i.e = icmp sgt i8 %i.d, -65
-  br i1 %i.e, label %.split.i, label %.backedge
-
-.backedge:                                        ; preds = %.lr.ph, %bb.c
-  %.sroa.01.0 = add i64 %.sroa.01.025, -1         ; 2 uses
-  %2 = icmp eq i64 %.sroa.01.0, 0
-  br i1 %2, label %.split10, label %.lr.ph
+  br i1 %i.e, label %.split.i, label %.lr.ph
 
 .split.i:                                         ; preds = %bb.c
-  %3 = sub nuw i64 %1, %.sroa.01.025
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 %.sroa.01.025
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 %.sroa.01.025
+  %4 = sub nuw i64 %1, %.sroa.01.025
   br label %.split10
 
-.split10:                                         ; preds = %.backedge, %.split.i
-  %.sroa.0.0.i.pn = phi ptr [ %4, %.split.i ], [ %0, %.backedge ] ; 6 uses
-  %.sroa.3.0.i.pn = phi i64 [ %3, %.split.i ], [ %1, %.backedge ]
+.split10:                                         ; preds = %.lr.ph, %.split.i
+  %.sroa.0.0.i.pn = phi ptr [ %3, %.split.i ], [ %0, %.lr.ph ] ; 6 uses
+  %.sroa.3.0.i.pn = phi i64 [ %4, %.split.i ], [ %1, %.lr.ph ]
   switch i64 %.sroa.3.0.i.pn, label %bb.b [
     i64 1, label %.split10.thread
     i64 2, label %bb.d

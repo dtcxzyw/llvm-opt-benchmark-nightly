@@ -204,10 +204,11 @@ bb.m:                                             ; preds = %.lr.ph186
   %.0104.ph = phi i32 [ %i.dh, %bb.p ], [ 0, %bb.m ] ; 2 uses
   %.0103.ph = phi ptr [ %i.di, %bb.p ], [ %i.cq, %bb.m ] ; 4 uses
   %i.cr = sext i32 %.0104.ph to i64
+  %2 = zext i32 %.0104.ph to i64
   br label %.critedge
 
 .critedge:                                        ; preds = %.critedge.outer, %bb.o
-  %indvars.iv159 = phi i32 [ %.0104.ph, %.critedge.outer ], [ %indvars.iv.next160, %bb.o ] ; 2 uses
+  %indvars.iv159 = phi i64 [ %2, %.critedge.outer ], [ %indvars.iv.next160, %bb.o ] ; 2 uses
   %indvars.iv156 = phi i64 [ %i.cr, %.critedge.outer ], [ %indvars.iv.next157, %bb.o ] ; 3 uses
   br label %bb.n
 
@@ -232,12 +233,12 @@ bb.n:                                             ; preds = %bb.n, %.critedge
 
 bb.o:                                             ; preds = %bb.n
   %i.de = trunc nuw nsw i64 %i.da to i32
-  %indvars.iv.next157 = add nsw i64 %indvars.iv156, 1 ; 3 uses
+  %indvars.iv.next157 = add nuw nsw i64 %indvars.iv156, 1 ; 3 uses
   %i.df = getelementptr inbounds [4 x i8], ptr %i.b, i64 %indvars.iv156
   store i32 %i.de, ptr %i.df, align 4, !tbaa !9
   %i.dg = load i64, ptr %.0103.ph, align 8, !tbaa !11
   %.not117 = icmp eq i64 %i.dg, 0
-  %indvars.iv.next160 = add i32 %indvars.iv159, 1
+  %indvars.iv.next160 = add nuw i64 %indvars.iv159, 1
   br i1 %.not117, label %bb.p, label %.critedge
 
 bb.p:                                             ; preds = %bb.o
@@ -247,12 +248,12 @@ bb.p:                                             ; preds = %bb.o
   br i1 %.not118, label %bb.q, label %.critedge.outer
 
 bb.q:                                             ; preds = %bb.p
-  %i.dj = mul i64 %indvars.iv.next157, 38654705664
-  %sext = add i64 %i.dj, 55834574848
-  %2 = ashr exact i64 %sext, 32
+  %i.dj = mul i64 %indvars.iv.next157, 9
+  %sext = add i64 %i.dj, 13
+  %3 = and i64 %sext, 4294967295
   %i.dk = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 9 uses
   %i.dl = load i64, ptr %i.dk, align 8, !tbaa !23 ; 2 uses
-  %i.dm = add nsw i64 %i.dl, %2                   ; 2 uses
+  %i.dm = add nsw i64 %i.dl, %3                   ; 2 uses
   %i.dn = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.do = load i64, ptr %i.dn, align 8, !tbaa !24 ; 3 uses
   %.not.i123 = icmp sgt i64 %i.dm, %i.do
@@ -308,15 +309,11 @@ bb.w:                                             ; preds = %bb.v
   %i.ee = add nsw i64 %i.ed, %i.ec                ; 2 uses
   store i64 %i.ee, ptr %i.dk, align 8, !tbaa !23
   %i.ef = icmp sgt i64 %indvars.iv156, 0
-  br i1 %i.ef, label %.lr.ph144.preheader, label %.loopexit
+  br i1 %i.ef, label %.lr.ph144, label %.loopexit
 
-.lr.ph144.preheader:                              ; preds = %bb.w
-  %3 = zext i32 %indvars.iv159 to i64
-  br label %.lr.ph144
-
-.lr.ph144:                                        ; preds = %.lr.ph144.preheader, %.lr.ph144
-  %indvars.iv161 = phi i64 [ %3, %.lr.ph144.preheader ], [ %indvars.iv.next162, %.lr.ph144 ] ; 2 uses
-  %storemerge142 = phi i64 [ %i.ee, %.lr.ph144.preheader ], [ %i.eo, %.lr.ph144 ]
+.lr.ph144:                                        ; preds = %bb.w, %.lr.ph144
+  %indvars.iv161 = phi i64 [ %indvars.iv.next162, %.lr.ph144 ], [ %indvars.iv159, %bb.w ] ; 2 uses
+  %storemerge142 = phi i64 [ %i.eo, %.lr.ph144 ], [ %i.ee, %bb.w ]
   %indvars.iv.next162 = add nsw i64 %indvars.iv161, -1 ; 2 uses
   %i.eg = load ptr, ptr %1, align 8, !tbaa !25
   %i.eh = getelementptr inbounds i8, ptr %i.eg, i64 %storemerge142
@@ -328,7 +325,7 @@ bb.w:                                             ; preds = %bb.v
   %i.en = load i64, ptr %i.dk, align 8, !tbaa !23
   %i.eo = add nsw i64 %i.en, %i.em                ; 2 uses
   store i64 %i.eo, ptr %i.dk, align 8, !tbaa !23
-  %4 = icmp samesign ugt i64 %indvars.iv161, 1
+  %4 = icmp sgt i64 %indvars.iv161, 1
   br i1 %4, label %.lr.ph144, label %.loopexit
 
 .loopexit:                                        ; preds = %.lr.ph144, %bb.w, %ArrowBufferReserve.exit127, %bb.v

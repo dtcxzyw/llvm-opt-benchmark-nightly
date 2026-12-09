@@ -205,7 +205,7 @@ _ZNK4llvh6detail12DenseSetImplIjNS_8DenseMapIjNS0_13DenseSetEmptyENS_12DenseMapI
   br i1 %.not36.i.i, label %.loopexit.i.i, label %bb.i, !llvm.loop !198
 
 .critedge.i.i:                                    ; preds = %bb.k, %bb.i, %bb.l
-  %i.dz = sub nsw i64 %i.cl, %i.ct
+  %i.dz = sub nuw nsw i64 %i.cl, %i.ct
   %.sroa.22.0.copyload.i.fr.i.i.i.i = freeze i64 %i.dz ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #15, !noalias !298
   store ptr %i.cu, ptr %10, align 8, !tbaa !67, !noalias !298
@@ -608,7 +608,7 @@ _ZNK4llvh6detail12DenseSetImplImNS_8DenseMapImNS0_13DenseSetEmptyENS_12DenseMapI
   br i1 %.not36.i.i404, label %.loopexit.i.i83, label %bb.cs, !llvm.loop !249
 
 .critedge.i.i40:                                  ; preds = %bb.cu, %bb.cs, %bb.cv
-  %i.aci = sub nsw i64 %i.aas, %i.aba
+  %i.aci = sub nuw nsw i64 %i.aas, %i.aba
   %.sroa.22.0.copyload.i.fr.i.i.i.i41 = freeze i64 %i.aci ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #15, !noalias !331
   store ptr %i.abb, ptr %5, align 8, !tbaa !79, !noalias !331

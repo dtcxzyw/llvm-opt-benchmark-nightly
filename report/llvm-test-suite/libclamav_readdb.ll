@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.c
 
 .lr.ph:                                           ; preds = %.outer, %.backedge
   %.051116 = phi i32 [ %i.m, %.backedge ], [ %.051.ph, %.outer ]
-  %i.m = add nsw i32 %.051116, 1                  ; 6 uses
+  %i.m = add nuw nsw i32 %.051116, 1              ; 4 uses
   %i.n = load i128, ptr %i.b, align 16
   %i.o = xor i128 %i.n, 145463559079849347067953805100921681989
   %i.p = getelementptr i8, ptr %i.b, i64 16
@@ -247,14 +247,14 @@ bb.g:                                             ; preds = %bb.f
 .backedge:                                        ; preds = %bb.f, %bb.g, %bb.l, %bb.s, %.lr.ph, %bb.o
   %i.am = call ptr @fgets(ptr noundef nonnull %i.b, i32 noundef 8192, ptr noundef nonnull %0)
   %.not66 = icmp eq ptr %i.am, null
-  br i1 %.not66, label %.thread, label %.lr.ph, !llvm.loop !192
+  br i1 %.not66, label %.thread95, label %.lr.ph, !llvm.loop !192
 
 bb.h:                                             ; preds = %bb.g, %bb.e
   %i.an = call i32 @cli_chomp(ptr noundef nonnull %i.b) #14 ; 0 uses
   call void @cli_strtokenize(ptr noundef nonnull %i.b, i8 noundef signext 58, i64 noundef 6, ptr noundef nonnull %i.a) #14
   %i.ao = load ptr, ptr %i.a, align 16, !tbaa !194 ; 4 uses
   %.not73 = icmp eq ptr %i.ao, null
-  br i1 %.not73, label %.loopexit, label %bb.i
+  br i1 %.not73, label %bb.x, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   %i.ap = load ptr, ptr %i.g, align 16, !tbaa !194 ; 4 uses
@@ -270,7 +270,7 @@ bb.j:                                             ; preds = %bb.i
   %i.av = load i16, ptr %i.au, align 2, !tbaa !197
   %i.aw = and i16 %i.av, 2048
   %.not75 = icmp eq i16 %i.aw, 0
-  br i1 %.not75, label %.loopexit, label %bb.k
+  br i1 %.not75, label %bb.x, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
   %i.ax = call i64 @strtol(ptr noundef nonnull captures(none) %i.ap, ptr noundef null, i32 noundef 10) #14, !inline_history !0
@@ -298,7 +298,7 @@ bb.n:                                             ; preds = %bb.m
   %i.bi = load i16, ptr %i.bh, align 2, !tbaa !197
   %i.bj = and i16 %i.bi, 2048
   %.not77 = icmp eq i16 %i.bj, 0
-  br i1 %.not77, label %.loopexit, label %bb.o
+  br i1 %.not77, label %bb.x, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
   %i.bk = call i64 @strtol(ptr noundef nonnull captures(none) %i.bd, ptr noundef null, i32 noundef 10) #14, !inline_history !0
@@ -310,7 +310,7 @@ bb.o:                                             ; preds = %bb.n
 bb.p:                                             ; preds = %bb.m, %bb.o, %bb.i
   %i.bo = load ptr, ptr %i.i, align 8, !tbaa !194 ; 3 uses
   %.not78 = icmp eq ptr %i.bo, null
-  br i1 %.not78, label %.loopexit, label %bb.q
+  br i1 %.not78, label %bb.x, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
   %i.bp = tail call ptr @__ctype_b_loc() #15
@@ -321,7 +321,7 @@ bb.q:                                             ; preds = %bb.p
   %i.bu = load i16, ptr %i.bt, align 2, !tbaa !197
   %i.bv = and i16 %i.bu, 2048
   %.not79 = icmp eq i16 %i.bv, 0
-  br i1 %.not79, label %.loopexit, label %bb.r
+  br i1 %.not79, label %bb.x, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
   %i.bw = call i64 @strtol(ptr noundef nonnull captures(none) %i.bo, ptr noundef null, i32 noundef 10) #14, !inline_history !0 ; 2 uses
@@ -343,12 +343,12 @@ bb.t:                                             ; preds = %bb.r
   %i.cf = load ptr, ptr %i.ce, align 8, !tbaa !123
   %i.cg = load ptr, ptr %i.j, align 16, !tbaa !194 ; 5 uses
   %.not80 = icmp eq ptr %i.cg, null
-  br i1 %.not80, label %.loopexit, label %bb.u
+  br i1 %.not80, label %bb.x, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
   %i.ch = load ptr, ptr %i.k, align 8, !tbaa !194 ; 2 uses
   %.not82 = icmp eq ptr %i.ch, null
-  br i1 %.not82, label %.loopexit, label %sub_0
+  br i1 %.not82, label %bb.x, label %sub_0
 
 sub_0:                                            ; preds = %bb.u
   %i.ci = load i8, ptr %i.cg, align 1
@@ -377,30 +377,25 @@ sub_1:                                            ; preds = %sub_0
 
 bb.v:                                             ; preds = %.tail
   call void (ptr, ...) @cli_errmsg(ptr noundef nonnull @.str.54, i32 noundef %i.m) #14
-  br label %.loopexit
+  br label %bb.x
 
-.loopexit:                                        ; preds = %bb.u, %bb.t, %bb.p, %bb.q, %bb.n, %bb.j, %bb.h, %bb.v
-  %.not84 = icmp eq i32 %i.m, 0
-  br i1 %.not84, label %bb.w, label %bb.x
-
-.thread:                                          ; preds = %.outer, %.backedge
-  %.051.lcssa = phi i32 [ %i.m, %.backedge ], [ %.051.ph, %.outer ]
-  %.not8491 = icmp eq i32 %.051.lcssa, 0
+.thread:                                          ; preds = %.outer
+  %.not8491 = icmp eq i32 %.051.ph, 0
   br i1 %.not8491, label %bb.w, label %.thread95
 
-bb.w:                                             ; preds = %.thread, %.loopexit
+bb.w:                                             ; preds = %.thread
   call void (ptr, ...) @cli_errmsg(ptr noundef nonnull @.str.55) #14
   %i.cp = load ptr, ptr %1, align 8, !tbaa !111
   call void @cl_free(ptr noundef %i.cp)
   br label %bb.ac
 
-bb.x:                                             ; preds = %.loopexit
+bb.x:                                             ; preds = %bb.t, %bb.u, %bb.h, %bb.j, %bb.n, %bb.q, %bb.p, %bb.v
   call void (ptr, ...) @cli_errmsg(ptr noundef nonnull @.str.56, i32 noundef %i.m) #14
   %i.cq = load ptr, ptr %1, align 8, !tbaa !111
   call void @cl_free(ptr noundef %i.cq)
   br label %bb.ac
 
-.thread95:                                        ; preds = %.thread
+.thread95:                                        ; preds = %.backedge, %.thread
   %.not86 = icmp eq ptr %2, null
   br i1 %.not86, label %bb.z, label %bb.y
 
@@ -447,7 +442,7 @@ bb.a:
 .preheader:                                       ; preds = %bb.a
   %i.c = call ptr @fgets(ptr noundef nonnull %i.a, i32 noundef 8192, ptr noundef nonnull %0)
   %.not105202217 = icmp eq ptr %i.c, null
-  br i1 %.not105202217, label %.loopexit.thread, label %.lr.ph.lr.ph
+  br i1 %.not105202217, label %.loopexit.sink.split.sink.split.sink.split, label %.lr.ph.lr.ph
 
 .lr.ph.lr.ph:                                     ; preds = %.preheader
   %i.d = icmp eq i32 %3, 1
@@ -461,7 +456,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %.lr.ph, %bb.n
   %.091203 = phi i32 [ %.091.ph218, %.lr.ph ], [ %i.f, %bb.n ]
-  %i.f = add nsw i32 %.091203, 1                  ; 5 uses
+  %i.f = add nuw nsw i32 %.091203, 1              ; 4 uses
   %i.g = load i8, ptr %i.a, align 16, !tbaa !102
   %i.h = icmp eq i8 %i.g, 35
   br i1 %i.h, label %.outer, label %bb.d
@@ -470,10 +465,10 @@ bb.c:                                             ; preds = %.lr.ph, %bb.n
   %i.i = add nuw nsw i32 %.090.ph219, 1           ; 2 uses
   %i.j = call ptr @fgets(ptr noundef nonnull %i.a, i32 noundef 8192, ptr noundef nonnull %0)
   %.not105202 = icmp eq ptr %i.j, null
-  br i1 %.not105202, label %.loopexit, label %.lr.ph, !llvm.loop !199
+  br i1 %.not105202, label %bb.p, label %.lr.ph, !llvm.loop !199
 
 .lr.ph:                                           ; preds = %.lr.ph.lr.ph, %.outer
-  %.090.ph219 = phi i32 [ 0, %.lr.ph.lr.ph ], [ %i.i, %.outer ] ; 5 uses
+  %.090.ph219 = phi i32 [ 0, %.lr.ph.lr.ph ], [ %i.i, %.outer ] ; 2 uses
   %.091.ph218 = phi i32 [ 0, %.lr.ph.lr.ph ], [ %i.f, %.outer ]
   br label %bb.c
 
@@ -481,19 +476,19 @@ bb.d:                                             ; preds = %bb.c
   %i.k = call i32 @cli_chomp(ptr noundef nonnull %i.a) #14 ; 0 uses
   %i.l = call ptr @cli_calloc(i64 noundef 1, i64 noundef 56) #14 ; 14 uses
   %.not106 = icmp eq ptr %i.l, null
-  br i1 %.not106, label %.loopexit, label %bb.e
+  br i1 %.not106, label %bb.o, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.m = call ptr @cli_strtok(ptr noundef nonnull %i.a, i32 noundef 0, ptr noundef nonnull @.str.64) #14 ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.l, i64 40
   store ptr %i.m, ptr %i.n, align 8, !tbaa !135
   %.not107 = icmp eq ptr %i.m, null
-  br i1 %.not107, label %.loopexit.sink.split, label %bb.f
+  br i1 %.not107, label %.loopexit.thread, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.o = call ptr @cli_strtok(ptr noundef nonnull %i.a, i32 noundef 1, ptr noundef nonnull @.str.64) #14 ; 3 uses
   %.not108 = icmp eq ptr %i.o, null
-  br i1 %.not108, label %.loopexit.sink.split.sink.split, label %bb.g
+  br i1 %.not108, label %.loopexit, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
   %i.p = call i64 @strtol(ptr noundef nonnull captures(none) %i.o, ptr noundef null, i32 noundef 10) #14, !inline_history !0
@@ -505,7 +500,7 @@ bb.g:                                             ; preds = %bb.f
   %i.t = getelementptr inbounds nuw i8, ptr %i.l, i64 32 ; 3 uses
   store ptr %i.s, ptr %i.t, align 8, !tbaa !136
   %.not109 = icmp eq ptr %i.s, null
-  br i1 %.not109, label %.loopexit.sink.split.sink.split, label %sub_0
+  br i1 %.not109, label %.loopexit, label %sub_0
 
 sub_0:                                            ; preds = %bb.g
   %i.u = load i8, ptr %i.s, align 1
@@ -526,7 +521,7 @@ bb.h:                                             ; preds = %.tail
 .tail.thread:                                     ; preds = %sub_0, %.tail, %bb.h
   %i.y = call ptr @cli_strtok(ptr noundef nonnull %i.a, i32 noundef 3, ptr noundef nonnull @.str.64) #14 ; 5 uses
   %.not111 = icmp eq ptr %i.y, null
-  br i1 %.not111, label %.loopexit.sink.split.sink.split.sink.split, label %sub_0127
+  br i1 %.not111, label %.loopexit.sink.split.sink.split, label %sub_0127
 
 sub_0127:                                         ; preds = %.tail.thread
   %i.z = load i8, ptr %i.y, align 1
@@ -551,7 +546,7 @@ bb.i:                                             ; preds = %.tail126, %.tail126
   call void @free(ptr noundef nonnull %i.y) #14
   %i.ag = call ptr @cli_strtok(ptr noundef nonnull %i.a, i32 noundef 4, ptr noundef nonnull @.str.64) #14 ; 5 uses
   %.not113 = icmp eq ptr %i.ag, null
-  br i1 %.not113, label %.loopexit.sink.split.sink.split.sink.split, label %sub_0131
+  br i1 %.not113, label %.loopexit.sink.split.sink.split, label %sub_0131
 
 sub_0131:                                         ; preds = %bb.i
   %i.ah = load i8, ptr %i.ag, align 1
@@ -575,7 +570,7 @@ bb.j:                                             ; preds = %.tail130, %.tail130
   call void @free(ptr noundef nonnull %i.ag) #14
   %i.an = call ptr @cli_strtok(ptr noundef nonnull %i.a, i32 noundef 5, ptr noundef nonnull @.str.64) #14 ; 5 uses
   %.not115 = icmp eq ptr %i.an, null
-  br i1 %.not115, label %.loopexit.sink.split.sink.split.sink.split, label %sub_0135
+  br i1 %.not115, label %.loopexit.sink.split.sink.split, label %sub_0135
 
 sub_0135:                                         ; preds = %bb.j
   %i.ao = load i8, ptr %i.an, align 1
@@ -591,7 +586,7 @@ sub_0135:                                         ; preds = %bb.j
 .tail134.thread:                                  ; preds = %sub_0135, %.tail134
   %i.as = call i32 @cli_hex2num(ptr noundef nonnull %i.an) #14 ; 2 uses
   %i.at = icmp eq i32 %i.as, -1
-  br i1 %i.at, label %.loopexit, label %bb.k
+  br i1 %i.at, label %bb.o, label %bb.k
 
 bb.k:                                             ; preds = %.tail134.thread, %.tail134
   %.sink350 = phi i32 [ 0, %.tail134 ], [ %i.as, %.tail134.thread ]
@@ -600,7 +595,7 @@ bb.k:                                             ; preds = %.tail134.thread, %.
   call void @free(ptr noundef nonnull %i.an) #14
   %i.av = call ptr @cli_strtok(ptr noundef nonnull %i.a, i32 noundef 6, ptr noundef nonnull @.str.64) #14 ; 5 uses
   %.not117 = icmp eq ptr %i.av, null
-  br i1 %.not117, label %.loopexit.sink.split.sink.split.sink.split, label %sub_0139
+  br i1 %.not117, label %.loopexit.sink.split.sink.split, label %sub_0139
 
 sub_0139:                                         ; preds = %bb.k
   %i.aw = load i8, ptr %i.av, align 1
@@ -625,7 +620,7 @@ bb.l:                                             ; preds = %.tail138, %.tail138
   call void @free(ptr noundef nonnull %i.av) #14
   %i.bd = call ptr @cli_strtok(ptr noundef nonnull %i.a, i32 noundef 7, ptr noundef nonnull @.str.64) #14 ; 5 uses
   %.not119 = icmp eq ptr %i.bd, null
-  br i1 %.not119, label %.loopexit.sink.split.sink.split.sink.split, label %sub_0143
+  br i1 %.not119, label %.loopexit.sink.split.sink.split, label %sub_0143
 
 sub_0143:                                         ; preds = %bb.l
   %i.be = load i8, ptr %i.bd, align 1
@@ -650,7 +645,7 @@ bb.m:                                             ; preds = %.tail142, %.tail142
   call void @free(ptr noundef nonnull %i.bd) #14
   %i.bl = call ptr @cli_strtok(ptr noundef nonnull %i.a, i32 noundef 8, ptr noundef nonnull @.str.64) #14 ; 5 uses
   %.not121 = icmp eq ptr %i.bl, null
-  br i1 %.not121, label %.loopexit.sink.split.sink.split.sink.split, label %sub_0147
+  br i1 %.not121, label %.loopexit.sink.split.sink.split, label %sub_0147
 
 sub_0147:                                         ; preds = %bb.m
   %i.bm = load i8, ptr %i.bl, align 1
@@ -681,58 +676,50 @@ bb.n:                                             ; preds = %.tail146, %.tail146
   store ptr %i.bv, ptr %i.bw, align 8, !tbaa !134
   %i.bx = call ptr @fgets(ptr noundef nonnull %i.a, i32 noundef 8192, ptr noundef nonnull %0)
   %.not105 = icmp eq ptr %i.bx, null
-  br i1 %.not105, label %.loopexit, label %bb.c, !llvm.loop !199
+  br i1 %.not105, label %bb.p, label %bb.c, !llvm.loop !199
 
-.loopexit.sink.split.sink.split.sink.split:       ; preds = %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %.tail.thread
-  %i.by = load ptr, ptr %i.t, align 8, !tbaa !136
-  call void @free(ptr noundef %i.by) #14
-  br label %.loopexit.sink.split.sink.split
-
-.loopexit.sink.split.sink.split:                  ; preds = %bb.g, %bb.f, %.loopexit.sink.split.sink.split.sink.split
-  %.sink355.in = getelementptr inbounds nuw i8, ptr %i.l, i64 40
-  %.sink355 = load ptr, ptr %.sink355.in, align 8, !tbaa !135
-  call void @free(ptr noundef %.sink355) #14
-  br label %.loopexit.sink.split
-
-.loopexit.sink.split:                             ; preds = %bb.e, %.loopexit.sink.split.sink.split
-  call void @free(ptr noundef nonnull %i.l) #14
-  br label %.loopexit
-
-.loopexit:                                        ; preds = %.outer, %bb.n, %bb.d, %.tail134.thread, %.loopexit.sink.split
-  %.090.ph193 = phi i32 [ %.090.ph219, %bb.n ], [ %.090.ph219, %.loopexit.sink.split ], [ %.090.ph219, %.tail134.thread ], [ %.090.ph219, %bb.d ], [ %i.i, %.outer ]
-  %.not124 = phi i1 [ true, %bb.n ], [ false, %.loopexit.sink.split ], [ false, %bb.d ], [ false, %.tail134.thread ], [ true, %.outer ]
-  %.0 = phi i32 [ 0, %bb.n ], [ -116, %.loopexit.sink.split ], [ -114, %bb.d ], [ -116, %.tail134.thread ], [ 0, %.outer ]
-  %.not123 = icmp eq i32 %i.f, 0
-  br i1 %.not123, label %.loopexit.thread, label %6
-
-.loopexit.thread:                                 ; preds = %.preheader, %.loopexit
+.loopexit.sink.split.sink.split.sink.split:       ; preds = %.preheader
   call void (ptr, ...) @cli_errmsg(ptr noundef nonnull @.str.55) #14
-  %5 = load ptr, ptr %1, align 8, !tbaa !111
-  call void @cl_free(ptr noundef %5)
+  %i.by = load ptr, ptr %1, align 8, !tbaa !111
+  call void @cl_free(ptr noundef %i.by)
   br label %bb.r
 
-6:                                                ; preds = %.loopexit
-  br i1 %.not124, label %bb.p, label %bb.o
+.loopexit.sink.split.sink.split:                  ; preds = %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %.tail.thread
+  %.sink355 = load ptr, ptr %i.t, align 8, !tbaa !136
+  call void @free(ptr noundef %.sink355) #14
+  br label %.loopexit
 
-bb.o:                                             ; preds = %6
+.loopexit:                                        ; preds = %bb.g, %bb.f, %.loopexit.sink.split.sink.split
+  %.sink370.in = getelementptr inbounds nuw i8, ptr %i.l, i64 40
+  %.sink370 = load ptr, ptr %.sink370.in, align 8, !tbaa !135
+  call void @free(ptr noundef %.sink370) #14
+  br label %.loopexit.thread
+
+.loopexit.thread:                                 ; preds = %bb.e, %.loopexit
+  call void @free(ptr noundef nonnull %i.l) #14
+  br label %bb.o
+
+bb.o:                                             ; preds = %bb.d, %.tail134.thread, %.loopexit.thread
+  %.0.ph.ph = phi i32 [ -116, %.loopexit.thread ], [ -116, %.tail134.thread ], [ -114, %bb.d ]
   call void (ptr, ...) @cli_errmsg(ptr noundef nonnull @.str.56, i32 noundef %i.f) #14
   %i.bz = load ptr, ptr %1, align 8, !tbaa !111
   call void @cl_free(ptr noundef %i.bz)
   br label %bb.r
 
-bb.p:                                             ; preds = %6
+bb.p:                                             ; preds = %.outer, %bb.n
+  %.090.ph193.ph = phi i32 [ %.090.ph219, %bb.n ], [ %i.i, %.outer ]
   %.not125 = icmp eq ptr %2, null
   br i1 %.not125, label %bb.r, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  %i.ca = sub i32 %i.f, %.090.ph193
+  %i.ca = sub i32 %i.f, %.090.ph193.ph
   %i.cb = load i32, ptr %2, align 4, !tbaa !8
   %i.cc = add i32 %i.ca, %i.cb
   store i32 %i.cc, ptr %2, align 4, !tbaa !8
   br label %bb.r
 
-bb.r:                                             ; preds = %bb.p, %bb.q, %bb.o, %.loopexit.thread, %bb.b
-  %.092 = phi i32 [ %i.b, %bb.b ], [ %.0, %bb.o ], [ -116, %.loopexit.thread ], [ 0, %bb.q ], [ 0, %bb.p ]
+bb.r:                                             ; preds = %bb.p, %bb.q, %bb.o, %.loopexit.sink.split.sink.split.sink.split, %bb.b
+  %.092 = phi i32 [ %i.b, %bb.b ], [ %.0.ph.ph, %bb.o ], [ -116, %.loopexit.sink.split.sink.split.sink.split ], [ 0, %bb.q ], [ 0, %bb.p ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
   ret i32 %.092
 }

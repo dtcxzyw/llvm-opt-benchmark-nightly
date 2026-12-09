@@ -204,15 +204,15 @@ bb.ac:                                            ; preds = %._crit_edge.i.i.i
   br label %_ZN4llvm15SmallVectorImplIPKcE7reserveEm.exit.i.i.thread.i.i.i
 
 _ZN4llvm15SmallVectorImplIPKcE7reserveEm.exit.i.i.thread.i.i.i: ; preds = %bb.ac, %._crit_edge.i.i.i, %._crit_edge.thread.i.i.i
-  %i.dy = phi ptr [ %.pre.i.i13, %bb.ac ], [ %i.de, %._crit_edge.thread.i.i.i ], [ %i.dt, %._crit_edge.i.i.i ]
-  %.pre8.i.i100.i.i.i = phi i64 [ %i.dx, %bb.ac ], [ 0, %._crit_edge.thread.i.i.i ], [ 0, %._crit_edge.i.i.i ]
-  %i.dz = phi ptr [ %i.dt, %bb.ac ], [ %i.de, %._crit_edge.thread.i.i.i ], [ %i.dt, %._crit_edge.i.i.i ]
-  %23 = phi ptr [ %i.du, %bb.ac ], [ %i.df, %._crit_edge.thread.i.i.i ], [ %i.du, %._crit_edge.i.i.i ] ; 3 uses
-  %i.ea = getelementptr inbounds nuw [8 x i8], ptr %i.dy, i64 %.pre8.i.i100.i.i.i
+  %i.dy = phi ptr [ %i.du, %._crit_edge.i.i.i ], [ %i.du, %bb.ac ], [ %i.df, %._crit_edge.thread.i.i.i ] ; 3 uses
+  %23 = phi ptr [ %i.dt, %._crit_edge.i.i.i ], [ %i.dt, %bb.ac ], [ %i.de, %._crit_edge.thread.i.i.i ]
+  %i.dz = phi ptr [ %i.dt, %._crit_edge.i.i.i ], [ %.pre.i.i13, %bb.ac ], [ %i.de, %._crit_edge.thread.i.i.i ]
+  %.pre8.i.i.i.i.i = phi i64 [ 0, %._crit_edge.i.i.i ], [ %i.dx, %bb.ac ], [ 0, %._crit_edge.thread.i.i.i ]
+  %i.ea = getelementptr inbounds nuw [8 x i8], ptr %i.dz, i64 %.pre8.i.i.i.i.i
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ea, ptr readonly align 8 %i.da, i64 %.idx63.i.i.i, i1 false)
-  %.pre.i.i.i.i.i = load i32, ptr %23, align 8, !tbaa !30
+  %.pre.i.i.i.i.i = load i32, ptr %i.dy, align 8, !tbaa !30
   %i.eb = add i32 %.pre.i.i.i.i.i, %i.db
-  store i32 %i.eb, ptr %23, align 8, !tbaa !30
+  store i32 %i.eb, ptr %i.dy, align 8, !tbaa !30
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #12
   %i.ec = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 4 uses
   %i.ed = getelementptr inbounds nuw i8, ptr %10, i64 32 ; 2 uses
@@ -347,7 +347,7 @@ _ZN4llvm5ErrorD2Ev.exit22.i.i.i:                  ; preds = %bb.ah, %_ZN4llvm5Er
 _ZN4llvm5ErrorD2Ev.exit23.i.i.i:                  ; preds = %_ZL22getDefaultQuotingStylev.exit.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #12
   %i.fy = load ptr, ptr %9, align 8, !tbaa !29    ; 3 uses
-  %i.fz = load i32, ptr %23, align 8, !tbaa !30   ; 2 uses
+  %i.fz = load i32, ptr %i.dy, align 8, !tbaa !30 ; 2 uses
   %i.ga = zext i32 %i.fz to i64
   %.idx74.i.i.i = shl nuw nsw i64 %i.ga, 3
   %i.gb = getelementptr inbounds nuw i8, ptr %i.fy, i64 %.idx74.i.i.i
@@ -471,7 +471,7 @@ bb.al:                                            ; preds = %_ZN4llvm11SmallVect
 _ZN4llvm20BumpPtrAllocatorImplINS_15MallocAllocatorELm4096ELm4096ELm128ELm8EED2Ev.exit.i.i.i: ; preds = %bb.al, %_ZN4llvm11SmallVectorISt4pairIPvmELj0EED2Ev.exit.i.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #12
   %i.ho = load ptr, ptr %9, align 8, !tbaa !29    ; 2 uses
-  %i.hp = icmp eq ptr %i.ho, %i.dz
+  %i.hp = icmp eq ptr %i.ho, %23
   br i1 %i.hp, label %_ZN4llvm11SmallVectorIPKcLj256EED2Ev.exit.i.i.i, label %bb.am
 
 bb.am:                                            ; preds = %_ZN4llvm20BumpPtrAllocatorImplINS_15MallocAllocatorELm4096ELm4096ELm128ELm8EED2Ev.exit.i.i.i
