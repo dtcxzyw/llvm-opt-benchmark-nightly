@@ -202,15 +202,12 @@ bb.t:                                             ; preds = %bb.bv
   br label %.body282
 
 _RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtCsixqsALXRULh_14cargo_metadata4NodeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextCsdcPuHeDsw6v_13project_model.exit: ; preds = %_RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtCsixqsALXRULh_14cargo_metadata4NodeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextCsdcPuHeDsw6v_13project_model.exit.lr.ph, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecNtCsixqsALXRULh_14cargo_metadata9PackageIdEECsdcPuHeDsw6v_13project_model.exit284
-  %5 = phi i64 [ undef, %_RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtCsixqsALXRULh_14cargo_metadata4NodeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextCsdcPuHeDsw6v_13project_model.exit.lr.ph ], [ %8, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecNtCsixqsALXRULh_14cargo_metadata9PackageIdEECsdcPuHeDsw6v_13project_model.exit284 ]
-  %6 = phi ptr [ %.sroa.5494.0, %_RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtCsixqsALXRULh_14cargo_metadata4NodeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextCsdcPuHeDsw6v_13project_model.exit.lr.ph ], [ %i.mm, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecNtCsixqsALXRULh_14cargo_metadata9PackageIdEECsdcPuHeDsw6v_13project_model.exit284 ] ; 3 uses
-  %.promoted85.i5161076 = phi i64 [ undef, %_RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtCsixqsALXRULh_14cargo_metadata4NodeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextCsdcPuHeDsw6v_13project_model.exit.lr.ph ], [ %.promoted85.i512, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecNtCsixqsALXRULh_14cargo_metadata9PackageIdEECsdcPuHeDsw6v_13project_model.exit284 ]
-  %i.gx = phi ptr [ undef, %_RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtCsixqsALXRULh_14cargo_metadata4NodeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextCsdcPuHeDsw6v_13project_model.exit.lr.ph ], [ %9, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecNtCsixqsALXRULh_14cargo_metadata9PackageIdEECsdcPuHeDsw6v_13project_model.exit284 ]
+  %i.gx = phi ptr [ %.sroa.5494.0, %_RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtCsixqsALXRULh_14cargo_metadata4NodeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextCsdcPuHeDsw6v_13project_model.exit.lr.ph ], [ %i.mm, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecNtCsixqsALXRULh_14cargo_metadata9PackageIdEECsdcPuHeDsw6v_13project_model.exit284 ] ; 3 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !487)
-  %i.gy = getelementptr inbounds nuw i8, ptr %6, i64 96
+  %i.gy = getelementptr inbounds nuw i8, ptr %i.gx, i64 96
   store ptr %i.gy, ptr %.sroa.435.0..sroa_idx, align 8, !alias.scope !487
-  %.sroa.0506.0.copyload507 = load i64, ptr %6, align 8, !noalias !487 ; 2 uses
-  %.sroa.7508.0..sroa_idx509 = getelementptr inbounds nuw i8, ptr %6, i64 8
+  %.sroa.0506.0.copyload507 = load i64, ptr %i.gx, align 8, !noalias !487 ; 2 uses
+  %.sroa.7508.0..sroa_idx509 = getelementptr inbounds nuw i8, ptr %i.gx, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(88) %.sroa.7508, ptr noundef nonnull align 8 dereferenceable(88) %.sroa.7508.0..sroa_idx509, i64 88, i1 false), !noalias !487
   %.not150 = icmp eq i64 %.sroa.0506.0.copyload507, -1
   br i1 %.not150, label %_RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtCsixqsALXRULh_14cargo_metadata4NodeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextCsdcPuHeDsw6v_13project_model.exit.thread, label %bb.u
@@ -565,10 +562,9 @@ bb.az:                                            ; preds = %_RINvMs1_NtCsfjX3T6
   br label %bb.ba
 
 bb.ba:                                            ; preds = %bb.ch, %bb.az
-  %.lcssa10631073 = phi i64 [ %i.jz, %bb.ch ], [ %5, %bb.az ] ; 2 uses
   %i.jv = phi ptr [ %i.jy, %bb.ch ], [ %i.jr, %bb.az ] ; 3 uses
-  %i.jw = phi ptr [ %i.jx, %bb.ch ], [ %i.gx, %bb.az ] ; 3 uses
-  %.promoted85.i515 = phi i64 [ %i.jz, %bb.ch ], [ %.promoted85.i5161076, %bb.az ] ; 3 uses
+  %i.jw = phi ptr [ %i.jx, %bb.ch ], [ undef, %bb.az ]
+  %.promoted85.i515 = phi i64 [ %i.jz, %bb.ch ], [ undef, %bb.az ] ; 2 uses
   %cond = phi i1 [ false, %bb.ch ], [ true, %bb.az ]
   call void @llvm.experimental.noalias.scope.decl(metadata !498)
   br i1 %cond, label %bb.bb, label %.split.i.i.i.i.i.preheader.i
@@ -590,7 +586,7 @@ bb.ba:                                            ; preds = %bb.ch, %bb.az
 
 .lr.ph.preheader:                                 ; preds = %.split.i.i.i.i.i.preheader.i.thread, %.split.i.i.i.i.i.preheader.i
   %.promoted85.i5141286 = phi i64 [ 0, %.split.i.i.i.i.i.preheader.i.thread ], [ %.promoted85.i515, %.split.i.i.i.i.i.preheader.i ]
-  %i.jx = phi ptr [ %i.ke, %.split.i.i.i.i.i.preheader.i.thread ], [ %i.jw, %.split.i.i.i.i.i.preheader.i ] ; 6 uses
+  %i.jx = phi ptr [ %i.ke, %.split.i.i.i.i.i.preheader.i.thread ], [ %i.jw, %.split.i.i.i.i.i.preheader.i ] ; 5 uses
   %i.jy = phi ptr [ %i.kg, %.split.i.i.i.i.i.preheader.i.thread ], [ %i.jv, %.split.i.i.i.i.i.preheader.i ] ; 2 uses
   br label %.lr.ph
 
@@ -600,7 +596,7 @@ bb.ba:                                            ; preds = %bb.ch, %bb.az
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.split.i.i.i.i.i.i
   %.promoted85.i5131065 = phi i64 [ %i.jz, %.split.i.i.i.i.i.i ], [ %.promoted85.i5141286, %.lr.ph.preheader ] ; 3 uses
-  %i.jz = add nuw nsw i64 %.promoted85.i5131065, 1 ; 5 uses
+  %i.jz = add nuw nsw i64 %.promoted85.i5131065, 1 ; 4 uses
   %i.ka = icmp ult i64 %.promoted85.i5131065, 3
   call void @llvm.assume(i1 %i.ka)
   %i.kb = getelementptr inbounds nuw i8, ptr %i.gn, i64 %.promoted85.i5131065
@@ -609,18 +605,13 @@ bb.ba:                                            ; preds = %bb.ch, %bb.az
   br i1 %.not3.i.i.i.i.i.i, label %.split.i.i.i.i.i.i, label %bb.bf
 
 .loopexit.i.i:                                    ; preds = %.split.i.i.i.i.i.i, %.split.i.i.i.i.i.preheader.i
-  %7 = phi ptr [ %i.jw, %.split.i.i.i.i.i.preheader.i ], [ %i.jx, %.split.i.i.i.i.i.i ]
   %i.kd = phi ptr [ %i.jv, %.split.i.i.i.i.i.preheader.i ], [ %i.jy, %.split.i.i.i.i.i.i ]
-  %.lcssa1062 = phi i64 [ %.lcssa10631073, %.split.i.i.i.i.i.preheader.i ], [ 3, %.split.i.i.i.i.i.i ] ; 2 uses
-  store i64 %.lcssa1062, ptr %i.gl, align 8
+  store i64 3, ptr %i.gl, align 8
   store i64 2, ptr %i.v, align 8, !alias.scope !500
   br label %bb.bb
 
 bb.bb:                                            ; preds = %.loopexit.i.i, %bb.ba
-  %8 = phi i64 [ %.lcssa10631073, %bb.ba ], [ %.lcssa1062, %.loopexit.i.i ]
   %i.ke = phi ptr [ %i.jv, %bb.ba ], [ %i.kd, %.loopexit.i.i ] ; 6 uses
-  %9 = phi ptr [ %i.jw, %bb.ba ], [ %7, %.loopexit.i.i ]
-  %.promoted85.i512 = phi i64 [ %.promoted85.i515, %bb.ba ], [ 3, %.loopexit.i.i ]
   call void @llvm.experimental.noalias.scope.decl(metadata !501)
   call void @llvm.experimental.noalias.scope.decl(metadata !502)
   %i.kf = icmp eq ptr %i.ke, %i.jt

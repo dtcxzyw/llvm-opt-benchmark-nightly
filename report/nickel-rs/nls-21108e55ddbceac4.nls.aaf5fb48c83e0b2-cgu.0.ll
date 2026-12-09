@@ -205,7 +205,6 @@ begin_hunk_0_@"_ZN16nickel_lang_core4eval27VirtualMachine$LT$R$C$C$GT$17eval_clo
   br label %bb.b
 
 bb.b:                                             ; preds = %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17hc4da17c3e9a9e378E.exit859", %bb.a
-  %.sroa.6119.0.copyload916 = phi i64 [ %.sroa.6119.0.copyload9179821247, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17hc4da17c3e9a9e378E.exit859" ], [ undef, %bb.a ] ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.gu)
   %i.my = load ptr, ptr %2, align 8, !nonnull !54, !noundef !54 ; 19 uses
   store ptr %i.my, ptr %i.gu, align 8
@@ -372,7 +371,6 @@ bb.r:                                             ; preds = %bb.p
   br label %bb.aem
 
 bb.s:                                             ; preds = %bb.aaa, %bb.xa, %bb.sk
-  %.sroa.6119.0.copyload917 = phi i64 [ %.sroa.6119.0.copyload916, %bb.xa ], [ %.sroa.6119.0.copyload916, %bb.aaa ], [ %.sroa.6119.0.copyload918, %bb.sk ] ; 2 uses
   %.sroa.0170.2 = phi i8 [ %.sroa.0170.13, %bb.xa ], [ %.sroa.0170.141158, %bb.aaa ], [ %.sroa.0170.12, %bb.sk ]
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %2, ptr noundef nonnull align 8 dereferenceable(24) %i.gs, i64 24, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.gs)
@@ -775,7 +773,7 @@ bb.ky:                                            ; preds = %bb.kx
   unreachable
 
 bb.kz:                                            ; preds = %bb.kt, %"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h01f7cdbb09981a57E.exit.i.i.i.i", %bb.ko
-  %.sroa.6119.0.copyload919 = phi i64 [ %.sroa.9.0.i.i.i, %bb.ko ], [ %.sroa.6119.0.copyload916, %"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h01f7cdbb09981a57E.exit.i.i.i.i" ], [ %.sroa.6119.0.copyload916, %bb.kt ] ; 5 uses
+  %.sroa.6119.0.copyload919 = phi i64 [ %.sroa.9.0.i.i.i, %bb.ko ], [ undef, %"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h01f7cdbb09981a57E.exit.i.i.i.i" ], [ undef, %bb.kt ] ; 4 uses
   %.sroa.5116.0.copyload915 = phi ptr [ %.sroa.7.0.i.i.i, %bb.ko ], [ %i.ahs, %"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h01f7cdbb09981a57E.exit.i.i.i.i" ], [ %i.ahs, %bb.kt ] ; 6 uses
   %.sroa.0114.0.copyload914 = phi i64 [ %.sroa.0.0.i.i.i, %bb.ko ], [ -9223372036854775808, %"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h01f7cdbb09981a57E.exit.i.i.i.i" ], [ -9223372036854775808, %bb.kt ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cv), !noalias !25055
@@ -1178,7 +1176,6 @@ bb.qy:                                            ; preds = %bb.rn, %bb.qx
   %.sroa.8904.0 = phi i8 [ %i.ain, %bb.rn ], [ %i.azs, %bb.qx ]
   %.sroa.7901.0 = phi i8 [ %i.ail, %bb.rn ], [ %i.azr, %bb.qx ]
   %.sroa.6898.0 = phi ptr [ %i.aip, %bb.rn ], [ %i.azt, %bb.qx ]
-  %.sroa.6119.0.copyload918 = phi i64 [ %.sroa.6119.0.copyload916, %bb.rn ], [ %.sroa.6119.0.copyload919, %bb.qx ]
   %.sroa.0170.12 = phi i8 [ 1, %bb.rn ], [ 0, %bb.qx ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.fh)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.fh, ptr noundef nonnull align 8 dereferenceable(72) %.sroa.0897, i64 72, i1 false)
@@ -1581,7 +1578,6 @@ bb.aem:                                           ; preds = %bb.adx, %bb.r
   br label %bb.aen
 
 bb.aen:                                           ; preds = %.sink.split, %bb.s
-  %.sroa.6119.0.copyload917988 = phi i64 [ %.sroa.6119.0.copyload917, %bb.s ], [ %.sroa.6119.0.copyload916, %.sink.split ] ; 3 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !25543)
   call void @llvm.experimental.noalias.scope.decl(metadata !25544)
   call void @llvm.experimental.noalias.scope.decl(metadata !25545)
@@ -1639,7 +1635,6 @@ bb.aeu:                                           ; preds = %bb.aer
   unreachable
 
 "_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17hc4da17c3e9a9e378E.exit859": ; preds = %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17hbdd64f55d58ae0beE.exit.i.i855", %.thread1244, %bb.aem
-  %.sroa.6119.0.copyload9179821247 = phi i64 [ %.sroa.6119.0.copyload916, %bb.aem ], [ %.sroa.6119.0.copyload9179821248, %.thread1244 ], [ %.sroa.6119.0.copyload9179821248, %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17hbdd64f55d58ae0beE.exit.i.i855" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.gu)
   br label %bb.b
 
@@ -1650,7 +1645,6 @@ bb.aeu:                                           ; preds = %bb.aer
   br label %.thread1244
 
 .thread1244:                                      ; preds = %.thread1244.sink.split, %bb.aes, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17h132322bc0fc29df3E.exit.i845", %bb.aet, %bb.s
-  %.sroa.6119.0.copyload9179821248 = phi i64 [ %.sroa.6119.0.copyload917988, %bb.aes ], [ %.sroa.6119.0.copyload917, %bb.s ], [ %.sroa.6119.0.copyload917988, %bb.aet ], [ %.sroa.6119.0.copyload917988, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17h132322bc0fc29df3E.exit.i845" ], [ %.sroa.6119.0.copyload916, %.thread1244.sink.split ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.gt)
   %i.cfq = ptrtoint ptr %i.my to i64
   %i.cfr = and i64 %i.cfq, 3

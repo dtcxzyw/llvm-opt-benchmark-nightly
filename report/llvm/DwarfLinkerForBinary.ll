@@ -205,7 +205,7 @@ _ZN4llvm3sys2fs18directory_iteratorD2Ev.exit30:   ; preds = %.critedge12, %.crit
 ; Function Attrs: mustprogress nounwind uwtable
 define dso_local void @_ZN4llvm8dsymutil20DwarfLinkerForBinary27copySwiftReflectionMetadataEPKNS0_14DebugMapObjectEPNS_12dwarf_linker7classic13DwarfStreamerERSt6vectorImSaImEERS9_INS0_10MachOUtils30DwarfRelocationApplicationInfoESaISE_EE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(387) %0, ptr noundef %1, ptr noundef %2, ptr noundef nonnull align 8 dereferenceable(24) %3, ptr nofree noundef nonnull align 8 captures(none) dereferenceable(24) %4) local_unnamed_addr #1 align 2 {
 bb.a:
-  %5 = alloca %"class.llvm::Expected.520", align 8 ; 20 uses
+  %5 = alloca %"class.llvm::Expected.520", align 8 ; 22 uses
   %6 = alloca %"class.llvm::Error", align 8       ; 3 uses
   %7 = alloca %"class.llvm::Error", align 8       ; 5 uses
   %8 = alloca %class.anon.502, align 1            ; 3 uses
@@ -469,7 +469,7 @@ bb.k:                                             ; preds = %._crit_edge
 
 .thread:                                          ; preds = %bb.k
   %i.df = load ptr, ptr %5, align 8, !tbaa !262, !noalias !831 ; 2 uses
-  %i.dg = load i64, ptr %i.az, align 8, !tbaa !263, !noalias !831 ; 3 uses
+  %i.dg = load i64, ptr %i.az, align 8, !tbaa !263, !noalias !831 ; 2 uses
   store i8 0, ptr %i.ba, align 8, !alias.scope !831
   store i64 %i.dg, ptr %.sroa.4.0..sroa_idx.i, align 8, !tbaa !122, !alias.scope !831
   store ptr %i.df, ptr %16, align 8, !tbaa !112, !alias.scope !831
@@ -516,18 +516,14 @@ _ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i67: ; preds = %bb.
   br label %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68
 
 _ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68:     ; preds = %.thread, %bb.l, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i67
-  %17 = phi i8 [ 0, %.thread ], [ -1, %bb.l ], [ -1, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i67 ]
-  %18 = phi i64 [ %i.dg, %.thread ], [ undef, %bb.l ], [ undef, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i67 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #24
   br label %bb.m
 
 bb.m:                                             ; preds = %._crit_edge.thread, %._crit_edge, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68
-  %.sroa.4.0..sroa_idx.i98 = phi ptr [ %.sroa.4.0..sroa_idx.i, %._crit_edge ], [ %.sroa.4.0..sroa_idx.i, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68 ], [ %.sroa.4.0..sroa_idx.i97, %._crit_edge.thread ] ; 2 uses
-  %i.eh = phi ptr [ %i.ba, %._crit_edge ], [ %i.ba, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68 ], [ %i.au, %._crit_edge.thread ] ; 4 uses
-  %i.ei = phi ptr [ %i.az, %._crit_edge ], [ %i.az, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68 ], [ %i.at, %._crit_edge.thread ] ; 2 uses
-  %i.ej = phi ptr [ %i.ay, %._crit_edge ], [ %i.ay, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68 ], [ %i.as, %._crit_edge.thread ] ; 2 uses
-  %19 = phi i8 [ undef, %._crit_edge ], [ %17, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68 ], [ undef, %._crit_edge.thread ] ; 3 uses
-  %20 = phi i64 [ undef, %._crit_edge ], [ %18, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68 ], [ undef, %._crit_edge.thread ] ; 2 uses
+  %.sroa.4.0..sroa_idx.i98 = phi ptr [ %.sroa.4.0..sroa_idx.i97, %._crit_edge.thread ], [ %.sroa.4.0..sroa_idx.i, %._crit_edge ], [ %.sroa.4.0..sroa_idx.i, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68 ] ; 2 uses
+  %i.eh = phi ptr [ %i.au, %._crit_edge.thread ], [ %i.ba, %._crit_edge ], [ %i.ba, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68 ] ; 4 uses
+  %i.ei = phi ptr [ %i.at, %._crit_edge.thread ], [ %i.az, %._crit_edge ], [ %i.az, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68 ] ; 2 uses
+  %i.ej = phi ptr [ %i.as, %._crit_edge.thread ], [ %i.ay, %._crit_edge ], [ %i.ay, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68 ] ; 2 uses
   %i.ek = load i8, ptr %i.s, align 8, !tbaa !828, !range !103, !noundef !94
   %i.el = trunc nuw i8 %i.ek to i1
   br i1 %i.el, label %bb.n, label %bb.p
@@ -545,33 +541,15 @@ bb.n:                                             ; preds = %bb.m
   call void %i.eq(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.520") align 8 %5, ptr noundef nonnull align 8 dereferenceable(48) %i.en, i64 %.sroa.0.0.copyload.i61.1) #24, !noalias !833, !inline_history !15
   %i.er = load i8, ptr %i.ej, align 8, !noalias !833
   %i.es = trunc i8 %i.er to i1
-  br i1 %i.es, label %25, label %21
+  br i1 %i.es, label %bb.o, label %.thread105
 
-21:                                               ; preds = %bb.n
-  %22 = load ptr, ptr %5, align 8, !tbaa !262, !noalias !833
-  %23 = load i64, ptr %i.ei, align 8, !tbaa !263, !noalias !833 ; 2 uses
-  %24 = and i8 %19, -2                            ; 2 uses
-  store i8 %24, ptr %i.eh, align 8, !alias.scope !833
-  store i64 %23, ptr %.sroa.4.0..sroa_idx.i98, align 8, !tbaa !122, !alias.scope !833
-  br label %_ZNK4llvm6object10SectionRef11getContentsEv.exit.1
-
-25:                                               ; preds = %bb.n
-  %26 = load i64, ptr %5, align 8, !tbaa !124, !noalias !834
-  %27 = inttoptr i64 %26 to ptr
-  %28 = or i8 %19, 1                              ; 2 uses
-  store i8 %28, ptr %i.eh, align 8, !alias.scope !833
-  br label %_ZNK4llvm6object10SectionRef11getContentsEv.exit.1
-
-_ZNK4llvm6object10SectionRef11getContentsEv.exit.1: ; preds = %25, %21
-  %29 = phi i8 [ %28, %25 ], [ %24, %21 ]         ; 2 uses
-  %30 = phi i64 [ %20, %25 ], [ %23, %21 ]        ; 2 uses
-  %.sink.i.1 = phi ptr [ %27, %25 ], [ %22, %21 ] ; 5 uses
-  store ptr %.sink.i.1, ptr %16, align 8, !tbaa !112, !alias.scope !833
+.thread105:                                       ; preds = %bb.n
+  %17 = load ptr, ptr %5, align 8, !tbaa !262, !noalias !833 ; 2 uses
+  %18 = load i64, ptr %i.ei, align 8, !tbaa !263, !noalias !833 ; 2 uses
+  store i8 0, ptr %i.eh, align 8, !alias.scope !833
+  store i64 %18, ptr %.sroa.4.0..sroa_idx.i98, align 8, !tbaa !122, !alias.scope !833
+  store ptr %17, ptr %16, align 8, !tbaa !112, !alias.scope !833
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #24, !noalias !833
-  %31 = trunc i8 %29 to i1
-  br i1 %31, label %bb.o, label %.thread105
-
-.thread105:                                       ; preds = %_ZNK4llvm6object10SectionRef11getContentsEv.exit.1
   call void @_ZNK4llvm8dsymutil20DwarfLinkerForBinary50collectRelocationsToApplyToSwiftReflectionSectionsERKNS_6object10SectionRefERNS_9StringRefEPKNS2_15MachOObjectFileERKSt6vectorImSaImEEPKNS0_14DebugMapObjectERSB_INS0_10MachOUtils30DwarfRelocationApplicationInfoESaISK_EE(ptr noundef nonnull align 8 dereferenceable(387) %0, ptr noundef nonnull align 8 dereferenceable(16) %13, ptr noundef nonnull align 8 dereferenceable(16) %16, ptr noundef nonnull %i.en, ptr noundef nonnull align 8 dereferenceable(24) %3, ptr noundef nonnull %1, ptr noundef nonnull align 8 dereferenceable(24) %4)
   %i.et = load ptr, ptr %i.en, align 8, !tbaa !131
   %i.eu = getelementptr inbounds nuw i8, ptr %i.et, i64 168
@@ -595,27 +573,29 @@ _ZNK4llvm6object10SectionRef11getContentsEv.exit.1: ; preds = %25, %21
   %i.fk = load ptr, ptr %i.fj, align 8
   %i.fl = call noundef i64 %i.fk(ptr noundef nonnull align 8 dereferenceable(48) %i.en, i64 %.sroa.0.0.copyload.i61.1) #24, !inline_history !16
   %i.fm = trunc i64 %i.fl to i32
-  call void @_ZN4llvm12dwarf_linker7classic13DwarfStreamer26emitSwiftReflectionSectionENS_12binaryformat27Swift5ReflectionSectionKindENS_9StringRefEjj(ptr noundef nonnull align 8 dereferenceable(544) %2, i32 noundef 0, ptr %.sink.i.1, i64 %30, i32 noundef %i.fh, i32 noundef %i.fm) #24
+  call void @_ZN4llvm12dwarf_linker7classic13DwarfStreamer26emitSwiftReflectionSectionENS_12binaryformat27Swift5ReflectionSectionKindENS_9StringRefEjj(ptr noundef nonnull align 8 dereferenceable(544) %2, i32 noundef 0, ptr %17, i64 %18, i32 noundef %i.fh, i32 noundef %i.fm) #24
   br label %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68.1
 
-bb.o:                                             ; preds = %_ZNK4llvm6object10SectionRef11getContentsEv.exit.1
-  %.not.i.i66.1.not = icmp eq ptr %.sink.i.1, null
+bb.o:                                             ; preds = %bb.n
+  %19 = load i64, ptr %5, align 8, !tbaa !124, !noalias !834 ; 2 uses
+  store i8 -1, ptr %i.eh, align 8, !alias.scope !833
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #24, !noalias !833
+  %.not.i.i66.1.not = icmp eq i64 %19, 0
   br i1 %.not.i.i66.1.not, label %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68.1, label %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i67.1
 
 _ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i67.1: ; preds = %bb.o
-  %i.fn = load ptr, ptr %.sink.i.1, align 8, !tbaa !131
+  %20 = inttoptr i64 %19 to ptr                   ; 2 uses
+  %i.fn = load ptr, ptr %20, align 8, !tbaa !131
   %i.fo = getelementptr inbounds nuw i8, ptr %i.fn, i64 8
   %i.fp = load ptr, ptr %i.fo, align 8
-  call void %i.fp(ptr noundef nonnull align 8 dereferenceable(8) %.sink.i.1) #24, !inline_history !7
+  call void %i.fp(ptr noundef nonnull align 8 dereferenceable(8) %20) #24, !inline_history !7
   br label %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68.1
 
-_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68.1:   ; preds = %.thread105, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i67.1, %bb.o
+_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68.1:   ; preds = %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i67.1, %bb.o, %.thread105
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #24
   br label %bb.p
 
 bb.p:                                             ; preds = %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68.1, %bb.m
-  %32 = phi i8 [ %19, %bb.m ], [ %29, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68.1 ] ; 2 uses
-  %33 = phi i64 [ %20, %bb.m ], [ %30, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68.1 ]
   %i.fq = getelementptr inbounds nuw i8, ptr %13, i64 120 ; 2 uses
   %i.fr = getelementptr inbounds nuw i8, ptr %13, i64 136
   %i.fs = load i8, ptr %i.fr, align 8, !tbaa !828, !range !103, !noundef !94
@@ -635,33 +615,15 @@ bb.q:                                             ; preds = %bb.p
   call void %i.fy(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.520") align 8 %5, ptr noundef nonnull align 8 dereferenceable(48) %i.fv, i64 %.sroa.0.0.copyload.i61.2) #24, !noalias !835, !inline_history !15
   %i.fz = load i8, ptr %i.ej, align 8, !noalias !835
   %i.ga = trunc i8 %i.fz to i1
-  br i1 %i.ga, label %38, label %34
+  br i1 %i.ga, label %bb.r, label %.thread108
 
-34:                                               ; preds = %bb.q
-  %35 = load ptr, ptr %5, align 8, !tbaa !262, !noalias !835
-  %36 = load i64, ptr %i.ei, align 8, !tbaa !263, !noalias !835 ; 2 uses
-  %37 = and i8 %32, -2                            ; 2 uses
-  store i8 %37, ptr %i.eh, align 8, !alias.scope !835
-  store i64 %36, ptr %.sroa.4.0..sroa_idx.i98, align 8, !tbaa !122, !alias.scope !835
-  br label %_ZNK4llvm6object10SectionRef11getContentsEv.exit.2
-
-38:                                               ; preds = %bb.q
-  %39 = load i64, ptr %5, align 8, !tbaa !124, !noalias !836
-  %40 = inttoptr i64 %39 to ptr
-  %41 = or i8 %32, 1                              ; 2 uses
-  store i8 %41, ptr %i.eh, align 8, !alias.scope !835
-  br label %_ZNK4llvm6object10SectionRef11getContentsEv.exit.2
-
-_ZNK4llvm6object10SectionRef11getContentsEv.exit.2: ; preds = %38, %34
-  %42 = phi i8 [ %41, %38 ], [ %37, %34 ]
-  %43 = phi i64 [ %33, %38 ], [ %36, %34 ]
-  %.sink.i.2 = phi ptr [ %40, %38 ], [ %35, %34 ] ; 5 uses
-  store ptr %.sink.i.2, ptr %16, align 8, !tbaa !112, !alias.scope !835
+.thread108:                                       ; preds = %bb.q
+  %21 = load ptr, ptr %5, align 8, !tbaa !262, !noalias !835 ; 2 uses
+  %22 = load i64, ptr %i.ei, align 8, !tbaa !263, !noalias !835 ; 2 uses
+  store i8 0, ptr %i.eh, align 8, !alias.scope !835
+  store i64 %22, ptr %.sroa.4.0..sroa_idx.i98, align 8, !tbaa !122, !alias.scope !835
+  store ptr %21, ptr %16, align 8, !tbaa !112, !alias.scope !835
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #24, !noalias !835
-  %44 = trunc i8 %42 to i1
-  br i1 %44, label %bb.r, label %.thread108
-
-.thread108:                                       ; preds = %_ZNK4llvm6object10SectionRef11getContentsEv.exit.2
   call void @_ZNK4llvm8dsymutil20DwarfLinkerForBinary50collectRelocationsToApplyToSwiftReflectionSectionsERKNS_6object10SectionRefERNS_9StringRefEPKNS2_15MachOObjectFileERKSt6vectorImSaImEEPKNS0_14DebugMapObjectERSB_INS0_10MachOUtils30DwarfRelocationApplicationInfoESaISK_EE(ptr noundef nonnull align 8 dereferenceable(387) %0, ptr noundef nonnull align 8 dereferenceable(16) %i.fq, ptr noundef nonnull align 8 dereferenceable(16) %16, ptr noundef nonnull %i.fv, ptr noundef nonnull align 8 dereferenceable(24) %3, ptr noundef nonnull %1, ptr noundef nonnull align 8 dereferenceable(24) %4)
   %i.gb = load ptr, ptr %i.fv, align 8, !tbaa !131
   %i.gc = getelementptr inbounds nuw i8, ptr %i.gb, i64 168
@@ -686,21 +648,25 @@ _ZNK4llvm6object10SectionRef11getContentsEv.exit.2: ; preds = %38, %34
   %i.gt = load ptr, ptr %i.gs, align 8
   %i.gu = call noundef i64 %i.gt(ptr noundef nonnull align 8 dereferenceable(48) %i.fv, i64 %.sroa.0.0.copyload.i61.2) #24, !inline_history !16
   %i.gv = trunc i64 %i.gu to i32
-  call void @_ZN4llvm12dwarf_linker7classic13DwarfStreamer26emitSwiftReflectionSectionENS_12binaryformat27Swift5ReflectionSectionKindENS_9StringRefEjj(ptr noundef nonnull align 8 dereferenceable(544) %2, i32 noundef 5, ptr %.sink.i.2, i64 %43, i32 noundef %i.gq, i32 noundef %i.gv) #24
+  call void @_ZN4llvm12dwarf_linker7classic13DwarfStreamer26emitSwiftReflectionSectionENS_12binaryformat27Swift5ReflectionSectionKindENS_9StringRefEjj(ptr noundef nonnull align 8 dereferenceable(544) %2, i32 noundef 5, ptr %21, i64 %22, i32 noundef %i.gq, i32 noundef %i.gv) #24
   br label %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68.2
 
-bb.r:                                             ; preds = %_ZNK4llvm6object10SectionRef11getContentsEv.exit.2
-  %.not.i.i66.2.not = icmp eq ptr %.sink.i.2, null
+bb.r:                                             ; preds = %bb.q
+  %23 = load i64, ptr %5, align 8, !tbaa !124, !noalias !836 ; 2 uses
+  store i8 -1, ptr %i.eh, align 8, !alias.scope !835
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #24, !noalias !835
+  %.not.i.i66.2.not = icmp eq i64 %23, 0
   br i1 %.not.i.i66.2.not, label %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68.2, label %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i67.2
 
 _ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i67.2: ; preds = %bb.r
-  %i.gw = load ptr, ptr %.sink.i.2, align 8, !tbaa !131
+  %24 = inttoptr i64 %23 to ptr                   ; 2 uses
+  %i.gw = load ptr, ptr %24, align 8, !tbaa !131
   %i.gx = getelementptr inbounds nuw i8, ptr %i.gw, i64 8
   %i.gy = load ptr, ptr %i.gx, align 8
-  call void %i.gy(ptr noundef nonnull align 8 dereferenceable(8) %.sink.i.2) #24, !inline_history !7
+  call void %i.gy(ptr noundef nonnull align 8 dereferenceable(8) %24) #24, !inline_history !7
   br label %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68.2
 
-_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68.2:   ; preds = %.thread108, %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i67.2, %bb.r
+_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit68.2:   ; preds = %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i67.2, %bb.r, %.thread108
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #24
   br label %bb.s
 

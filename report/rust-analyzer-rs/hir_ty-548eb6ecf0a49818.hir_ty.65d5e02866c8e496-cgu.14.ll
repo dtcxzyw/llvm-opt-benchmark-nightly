@@ -206,13 +206,13 @@ bb.bj:                                            ; preds = %bb.bi
   %i.is = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   %i.it = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   %i.iu = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  br label %.outer
+  br label %bb.bl
 
 bb.bk:                                            ; preds = %bb.bi
   %.not27.i = icmp ugt i64 %4, %i.id
   br i1 %.not27.i, label %bb.cm, label %bb.cn
 
-bb.bl:                                            ; preds = %.outer, %bb.bn
+bb.bl:                                            ; preds = %.outer, %bb.bj
   %i.iv = invoke { i32, i32 } @_RNvXs_NtNtNtCshzWfHUSfYae_4core4iter8adapters6copiedINtB4_6CopiedINtNtNtBa_5slice4iter4ItermEENtNtNtB8_6traits8iterator8Iterator4nextCs8K4cjrcxBsw_6hir_ty(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.m)
           to label %.noexc.i unwind label %.loopexit146.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !3755, !inline_history !3693 ; 2 uses
 
@@ -226,7 +226,7 @@ bb.bl:                                            ; preds = %.outer, %bb.bn
           cleanup
   br label %bb.bm
 
-.loopexit146.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.bl, %bb.bw, %bb.by, %bb.ca, %bb.cd, %bb.cg, %.noexc43.i, %bb.ci, %bb.cj, %bb.ch, %bb.ck
+.loopexit146.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.ch, %bb.cj, %bb.ci, %.noexc43.i, %bb.cg, %bb.cd, %bb.ca, %bb.by, %bb.bw, %bb.bl, %bb.ck
   %lpad.loopexit.split-lp309 = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
   br i1 %i.hx, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc5boxed3BoxSmEECs8K4cjrcxBsw_6hir_ty.exit.i, label %bb.bm
@@ -242,7 +242,7 @@ bb.bn:                                            ; preds = %.noexc.i
   %i.ja = add i64 %i.iz, 1
   store i64 %i.ja, ptr %.sroa.3.0..sroa_idx.i, align 8, !alias.scope !3756, !noalias !3751
   %.not24.i = icmp ult i32 %i.iy, %i.ig
-  br i1 %.not24.i, label %bb.bv, label %bb.bl
+  br i1 %.not24.i, label %bb.bv, label %.outer
 
 _RNvXs_NtNtNtCshzWfHUSfYae_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtB6_6copied6CopiedINtNtNtBa_5slice4iter4ItermEEENtNtNtB8_6traits8iterator8Iterator4nextCs8K4cjrcxBsw_6hir_ty.exit.i: ; preds = %.noexc.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !3751
@@ -358,7 +358,7 @@ bb.cd:                                            ; preds = %bb.cb
           to label %bb.cf unwind label %.loopexit146.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !3753, !inline_history !3693 ; 3 uses
 
 bb.ce:                                            ; preds = %bb.cf, %bb.cc
-  %.val2.i.i132 = phi ptr [ %i.jx, %bb.cf ], [ %.val2.i.i131.ph, %bb.cc ] ; 3 uses
+  %.val2.i.i132 = phi ptr [ %i.jx, %bb.cf ], [ undef, %bb.cc ] ; 2 uses
   %.not145 = phi i1 [ %i.kc, %bb.cf ], [ true, %bb.cc ]
   %i.jy = zext i32 %i.iy to i64                   ; 3 uses
   %i.jz = icmp samesign ugt i64 %4, %i.jy
@@ -434,8 +434,7 @@ _RNvMNtNtCs8K4cjrcxBsw_6hir_ty5infer4exprNtB4_16InferenceContext10infer_expr.exi
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !3751
   br label %.outer
 
-.outer:                                           ; preds = %bb.bj, %_RNvMNtNtCs8K4cjrcxBsw_6hir_ty5infer4exprNtB4_16InferenceContext10infer_expr.exit.i
-  %.val2.i.i131.ph = phi ptr [ undef, %bb.bj ], [ %.val2.i.i132, %_RNvMNtNtCs8K4cjrcxBsw_6hir_ty5infer4exprNtB4_16InferenceContext10infer_expr.exit.i ]
+.outer:                                           ; preds = %_RNvMNtNtCs8K4cjrcxBsw_6hir_ty5infer4exprNtB4_16InferenceContext10infer_expr.exit.i, %bb.bn
   br label %bb.bl
 
 bb.ck:                                            ; preds = %bb.ce

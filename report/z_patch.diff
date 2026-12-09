@@ -1,0 +1,435 @@
+diff --git a/llvm/include/llvm/Transforms/Utils/SSAUpdater.h b/llvm/include/llvm/Transforms/Utils/SSAUpdater.h
+index 63abebc3eed4ac..7a45cf6ca50636 100644
+--- a/llvm/include/llvm/Transforms/Utils/SSAUpdater.h
++++ b/llvm/include/llvm/Transforms/Utils/SSAUpdater.h
+@@ -181,9 +181,11 @@ class LoadAndStorePromoter {
+   virtual bool shouldDelete(Instruction *I) const { return true; }
+ 
+   /// Return the value to use for the point in the code that the alloca is
+-  /// positioned. This will only be used if an Alloca is included in Insts,
+-  /// otherwise the value of a uninitialized load will be assumed to be poison.
+-  virtual Value *getValueToUseForAlloca(Instruction *AI) const {
++  /// positioned. This will only be used if an instruction that defines the
++  /// value of the alloca (such as an Alloca instruction or lifetime intrinsic)
++  /// is included in Insts, otherwise the value of a uninitialized load will be
++  /// assumed to be poison.
++  virtual Value *getValueToUseForAlloca(Instruction *I) const {
+     return nullptr;
+   }
+ };
+diff --git a/llvm/lib/Transforms/Scalar/SROA.cpp b/llvm/lib/Transforms/Scalar/SROA.cpp
+index cfaf8b3e086b58..2b6b1f43afa6dd 100644
+--- a/llvm/lib/Transforms/Scalar/SROA.cpp
++++ b/llvm/lib/Transforms/Scalar/SROA.cpp
+@@ -6327,9 +6327,11 @@ class BasicLoadAndStorePromoter : public LoadAndStorePromoter {
+                             Type *ZeroType)
+       : LoadAndStorePromoter(Insts, S), ZeroType(ZeroType) {}
+   bool shouldDelete(Instruction *I) const override {
+-    return !isa<StoreInst>(I) && !isa<AllocaInst>(I);
++    // Only the loads. The stores, the alloca and the lifetime markers stay.
++    return isa<LoadInst>(I);
+   }
+ 
++  /// The value of the alloca at the alloca itself and at its lifetime markers.
+   Value *getValueToUseForAlloca(Instruction *I) const override {
+     return UndefValue::get(ZeroType);
+   }
+@@ -6349,11 +6351,21 @@ bool SROA::propagateStoredValuesToLoads(AllocaInst &AI, AllocaSlices &AS) {
+   SmallVector<Instruction *> Insts;
+   uint64_t BeginOffset = 0;
+   uint64_t EndOffset = 0;
++  // The lifetime markers that cover the whole alloca. The memory of the alloca
++  // is undefined after llvm.lifetime.end and before llvm.lifetime.start, so
++  // the markers have to kill the propagated values, as they do in mem2reg (see
++  // removeIntrinsicUsers). Otherwise a value stored in one iteration of a loop
++  // is carried around the backedge, in a phi that is live across every call in
++  // the loop, even though no load can legally observe it.
++  SmallVector<IntrinsicInst *> LifetimeMarkers;
+ 
+   auto Flush = [&]() {
+     if (AllSameAndValid && !Insts.empty()) {
+       LLVM_DEBUG(dbgs() << "Propagate values on slice [" << BeginOffset << ", "
+                         << EndOffset << ")\n");
++      // The promoter treats the markers like the alloca itself: as a
++      // definition of undef.
++      append_range(Insts, LifetimeMarkers);
+       SmallVector<PHINode *, 4> NewPHIs;
+       SSAUpdater SSA(&NewPHIs);
+       Insts.push_back(&AI);
+@@ -6365,8 +6377,15 @@ bool SROA::propagateStoredValuesToLoads(AllocaInst &AI, AllocaSlices &AS) {
+     Insts.clear();
+   };
+ 
++  // Collect lifetime markers up front.
++  for (Instruction *U : AI.users())
++    if (auto *II = dyn_cast<IntrinsicInst>(U); II && II->isLifetimeStartOrEnd())
++      LifetimeMarkers.push_back(II);
++
+   for (Slice &S : AS) {
+     auto *User = cast<Instruction>(S.getUse()->getUser());
++    // Lifetime markers are assume-like and are skipped here. They are handled
++    // in Flush() above.
+     if (isAssumeLikeIntrinsic(User)) {
+       LLVM_DEBUG({
+         dbgs() << "Ignoring slice: ";
+diff --git a/llvm/lib/Transforms/Utils/SSAUpdater.cpp b/llvm/lib/Transforms/Utils/SSAUpdater.cpp
+index 44afd43ec38963..10ff7425e21437 100644
+--- a/llvm/lib/Transforms/Utils/SSAUpdater.cpp
++++ b/llvm/lib/Transforms/Utils/SSAUpdater.cpp
+@@ -23,6 +23,7 @@
+ #include "llvm/IR/DebugLoc.h"
+ #include "llvm/IR/Instruction.h"
+ #include "llvm/IR/Instructions.h"
++#include "llvm/IR/IntrinsicInst.h"
+ #include "llvm/IR/Use.h"
+ #include "llvm/IR/Value.h"
+ #include "llvm/Support/Casting.h"
+@@ -372,6 +373,19 @@ LoadAndStorePromoter(ArrayRef<const Instruction *> Insts,
+   SSA.Initialize(SomeVal->getType(), BaseName);
+ }
+ 
++/// Returns true if \p I defines the value of the memory, like a store, with the
++/// value getValueToUseForAlloca(I) instead of reading or writing it. That is
++/// the alloca itself and the lifetime markers: the memory is undefined after
++/// llvm.lifetime.end and before llvm.lifetime.start, as in mem2reg (see
++/// removeIntrinsicUsers in PromoteMemoryToRegister.cpp).
++static bool isAllocaValueDefinition(const Instruction *I) {
++  if (isa<AllocaInst>(I))
++    return true;
++  if (const auto *II = dyn_cast<IntrinsicInst>(I))
++    return II->isLifetimeStartOrEnd();
++  return false;
++}
++
+ void LoadAndStorePromoter::run(const SmallVectorImpl<Instruction *> &Insts) {
+   // First step: bucket up uses of the alloca by the block they occur in.
+   // This is important because we have to handle multiple defs/uses in a block
+@@ -401,9 +415,9 @@ void LoadAndStorePromoter::run(const SmallVectorImpl<Instruction *> &Insts) {
+       if (StoreInst *SI = dyn_cast<StoreInst>(User)) {
+         updateDebugInfo(SI);
+         SSA.AddAvailableValue(BB, SI->getOperand(0));
+-      } else if (auto *AI = dyn_cast<AllocaInst>(User)) {
++      } else if (isAllocaValueDefinition(User)) {
+         // We treat AllocaInst as a store of an getValueToUseForAlloca value.
+-        SSA.AddAvailableValue(BB, getValueToUseForAlloca(AI));
++        SSA.AddAvailableValue(BB, getValueToUseForAlloca(User));
+       } else {
+         // Otherwise it is a load, queue it to rewrite as a live-in load.
+         LiveInLoads.push_back(cast<LoadInst>(User));
+@@ -415,7 +429,7 @@ void LoadAndStorePromoter::run(const SmallVectorImpl<Instruction *> &Insts) {
+     // Otherwise, check to see if this block is all loads.
+     bool HasStore = false;
+     for (Instruction *I : BlockUses) {
+-      if (isa<StoreInst>(I) || isa<AllocaInst>(I)) {
++      if (isa<StoreInst>(I) || isAllocaValueDefinition(I)) {
+         HasStore = true;
+         break;
+       }
+@@ -463,10 +477,10 @@ void LoadAndStorePromoter::run(const SmallVectorImpl<Instruction *> &Insts) {
+ 
+         // Remember that this is the active value in the block.
+         StoredValue = SI->getOperand(0);
+-      } else if (auto *AI = dyn_cast<AllocaInst>(I)) {
+-        // Check if this an alloca, in which case we treat it as a store of
+-        // getValueToUseForAlloca.
+-        StoredValue = getValueToUseForAlloca(AI);
++      } else if (isAllocaValueDefinition(I)) {
++        // Check if this is an instruction that defines the value of the alloca,
++        // in which case we treat it as a store of getValueToUseForAlloca.
++        StoredValue = getValueToUseForAlloca(I);
+       }
+     }
+ 
+diff --git a/llvm/test/Transforms/SROA/readonlynocapture.ll b/llvm/test/Transforms/SROA/readonlynocapture.ll
+index b6f7b1fd1685e3..41883d8e76c4d5 100644
+--- a/llvm/test/Transforms/SROA/readonlynocapture.ll
++++ b/llvm/test/Transforms/SROA/readonlynocapture.ll
+@@ -584,3 +584,288 @@ exit:
+ }
+ 
+ declare void @llvm.memcpy.p0.p0.i64(ptr, ptr, i64, i1)
++
++declare i32 @produce.i32()
++declare i1 @produce.i1()
++
++; The alloca is only initialized on one path through the loop body. Without the
++; lifetime markers, SROA propagates the value of the previous iteration into
++; the load, through a phi in the loop header. The memory is dead after the
++; lifetime.end, so the loop header must not need a phi for it.
++define void @lifetime_end_kills_loop_carried_value(i32 %n) {
++; CHECK-LABEL: @lifetime_end_kills_loop_carried_value(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[P:%.*]] = alloca i32, align 4
++; CHECK-NEXT:    br label [[LOOP:%.*]]
++; CHECK:       loop:
++; CHECK-NEXT:    [[I:%.*]] = phi i32 [ 0, [[ENTRY:%.*]] ], [ [[I_NEXT:%.*]], [[USE:%.*]] ]
++; CHECK-NEXT:    call void @llvm.lifetime.start.p0(ptr [[P]])
++; CHECK-NEXT:    [[C:%.*]] = call i1 @produce.i1()
++; CHECK-NEXT:    br i1 [[C]], label [[INIT:%.*]], label [[USE]]
++; CHECK:       init:
++; CHECK-NEXT:    [[V:%.*]] = call i32 @produce.i32()
++; CHECK-NEXT:    store i32 [[V]], ptr [[P]], align 4
++; CHECK-NEXT:    br label [[USE]]
++; CHECK:       use:
++; CHECK-NEXT:    [[V1:%.*]] = phi i32 [ [[V]], [[INIT]] ], [ undef, [[LOOP]] ]
++; CHECK-NEXT:    call void @callee(ptr [[P]])
++; CHECK-NEXT:    call void @use.i32(i32 [[V1]])
++; CHECK-NEXT:    call void @llvm.lifetime.end.p0(ptr [[P]])
++; CHECK-NEXT:    [[I_NEXT]] = add i32 [[I]], 1
++; CHECK-NEXT:    [[DONE:%.*]] = icmp eq i32 [[I_NEXT]], [[N:%.*]]
++; CHECK-NEXT:    br i1 [[DONE]], label [[EXIT:%.*]], label [[LOOP]]
++; CHECK:       exit:
++; CHECK-NEXT:    ret void
++;
++entry:
++  %p = alloca i32, align 4
++  br label %loop
++
++loop:
++  %i = phi i32 [ 0, %entry ], [ %i.next, %use ]
++  call void @llvm.lifetime.start.p0(ptr %p)
++  %c = call i1 @produce.i1()
++  br i1 %c, label %init, label %use
++
++init:
++  %v = call i32 @produce.i32()
++  store i32 %v, ptr %p, align 4
++  br label %use
++
++use:
++  %x = load i32, ptr %p, align 4
++  call void @callee(ptr %p)
++  call void @use.i32(i32 %x)
++  call void @llvm.lifetime.end.p0(ptr %p)
++  %i.next = add i32 %i, 1
++  %done = icmp eq i32 %i.next, %n
++  br i1 %done, label %exit, label %loop
++
++exit:
++  ret void
++}
++
++; Inside the lifetime, the stored value is still propagated to the load. The
++; undef definitions that model the lifetime markers must not remain.
++define i32 @forwards_value_inside_lifetime() {
++; CHECK-LABEL: @forwards_value_inside_lifetime(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[P:%.*]] = alloca i32, align 4
++; CHECK-NEXT:    call void @llvm.lifetime.start.p0(ptr [[P]])
++; CHECK-NEXT:    [[V:%.*]] = call i32 @produce.i32()
++; CHECK-NEXT:    store i32 [[V]], ptr [[P]], align 4
++; CHECK-NEXT:    call void @callee(ptr [[P]])
++; CHECK-NEXT:    call void @llvm.lifetime.end.p0(ptr [[P]])
++; CHECK-NEXT:    ret i32 [[V]]
++;
++entry:
++  %p = alloca i32, align 4
++  call void @llvm.lifetime.start.p0(ptr %p)
++  %v = call i32 @produce.i32()
++  store i32 %v, ptr %p, align 4
++  call void @callee(ptr %p)
++  %x = load i32, ptr %p, align 4
++  call void @llvm.lifetime.end.p0(ptr %p)
++  ret i32 %x
++}
++
++; After lifetime.end the memory is undefined, so the load gets undef and not
++; the stored value.
++define i32 @load_after_lifetime_end_is_undef() {
++; CHECK-LABEL: @load_after_lifetime_end_is_undef(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[P:%.*]] = alloca i32, align 4
++; CHECK-NEXT:    call void @llvm.lifetime.start.p0(ptr [[P]])
++; CHECK-NEXT:    [[V:%.*]] = call i32 @produce.i32()
++; CHECK-NEXT:    store i32 [[V]], ptr [[P]], align 4
++; CHECK-NEXT:    call void @callee(ptr [[P]])
++; CHECK-NEXT:    call void @llvm.lifetime.end.p0(ptr [[P]])
++; CHECK-NEXT:    ret i32 undef
++;
++entry:
++  %p = alloca i32, align 4
++  call void @llvm.lifetime.start.p0(ptr %p)
++  %v = call i32 @produce.i32()
++  store i32 %v, ptr %p, align 4
++  call void @callee(ptr %p)
++  call void @llvm.lifetime.end.p0(ptr %p)
++  %x = load i32, ptr %p, align 4
++  ret i32 %x
++}
++
++; Without lifetime markers the value of the previous iteration is legitimately
++; carried around the loop, so the propagation must keep doing that.
++define void @no_markers_keeps_loop_carried_value(i32 %n) {
++; CHECK-LABEL: @no_markers_keeps_loop_carried_value(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[P:%.*]] = alloca i32, align 4
++; CHECK-NEXT:    store i32 0, ptr [[P]], align 4
++; CHECK-NEXT:    br label [[LOOP:%.*]]
++; CHECK:       loop:
++; CHECK-NEXT:    [[TMP0:%.*]] = phi i32 [ 0, [[ENTRY:%.*]] ], [ [[TMP1:%.*]], [[USE:%.*]] ]
++; CHECK-NEXT:    [[I:%.*]] = phi i32 [ 0, [[ENTRY]] ], [ [[I_NEXT:%.*]], [[USE]] ]
++; CHECK-NEXT:    [[C:%.*]] = call i1 @produce.i1()
++; CHECK-NEXT:    br i1 [[C]], label [[INIT:%.*]], label [[USE]]
++; CHECK:       init:
++; CHECK-NEXT:    [[V:%.*]] = call i32 @produce.i32()
++; CHECK-NEXT:    store i32 [[V]], ptr [[P]], align 4
++; CHECK-NEXT:    br label [[USE]]
++; CHECK:       use:
++; CHECK-NEXT:    [[TMP1]] = phi i32 [ [[V]], [[INIT]] ], [ [[TMP0]], [[LOOP]] ]
++; CHECK-NEXT:    call void @callee(ptr [[P]])
++; CHECK-NEXT:    call void @use.i32(i32 [[TMP1]])
++; CHECK-NEXT:    [[I_NEXT]] = add i32 [[I]], 1
++; CHECK-NEXT:    [[DONE:%.*]] = icmp eq i32 [[I_NEXT]], [[N:%.*]]
++; CHECK-NEXT:    br i1 [[DONE]], label [[EXIT:%.*]], label [[LOOP]]
++; CHECK:       exit:
++; CHECK-NEXT:    ret void
++;
++entry:
++  %p = alloca i32, align 4
++  store i32 0, ptr %p, align 4
++  br label %loop
++
++loop:
++  %i = phi i32 [ 0, %entry ], [ %i.next, %use ]
++  %c = call i1 @produce.i1()
++  br i1 %c, label %init, label %use
++
++init:
++  %v = call i32 @produce.i32()
++  store i32 %v, ptr %p, align 4
++  br label %use
++
++use:
++  %x = load i32, ptr %p, align 4
++  call void @callee(ptr %p)
++  call void @use.i32(i32 %x)
++  %i.next = add i32 %i, 1
++  %done = icmp eq i32 %i.next, %n
++  br i1 %done, label %exit, label %loop
++
++exit:
++  ret void
++}
++
++; A load from a given live range should not be affected by a value stored in a disjoint live range.
++define i32 @load_in_disjoint_live_range_is_undef() {
++; CHECK-LABEL: @load_in_disjoint_live_range_is_undef(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[P:%.*]] = alloca i32, align 4
++; CHECK-NEXT:    call void @llvm.lifetime.start.p0(ptr [[P]])
++; CHECK-NEXT:    store i32 42, ptr [[P]], align 4
++; CHECK-NEXT:    call void @llvm.lifetime.end.p0(ptr [[P]])
++; CHECK-NEXT:    call void @llvm.lifetime.start.p0(ptr [[P]])
++; CHECK-NEXT:    [[V:%.*]] = call i32 @produce.i32()
++; CHECK-NEXT:    store i32 [[V]], ptr [[P]], align 4
++; CHECK-NEXT:    call void @callee(ptr [[P]])
++; CHECK-NEXT:    call void @llvm.lifetime.end.p0(ptr [[P]])
++; CHECK-NEXT:    ret i32 undef
++;
++entry:
++  %p = alloca i32, align 4
++  call void @llvm.lifetime.start.p0(ptr %p)
++  store i32 42, ptr %p, align 4
++  call void @llvm.lifetime.end.p0(ptr %p)
++  call void @llvm.lifetime.start.p0(ptr %p)
++  %x = load i32, ptr %p, align 4
++  %v = call i32 @produce.i32()
++  store i32 %v, ptr %p, align 4
++  call void @callee(ptr %p)
++  call void @llvm.lifetime.end.p0(ptr %p)
++  ret i32 %x
++}
++
++; Every partition of the alloca is killed by the markers: the load inside the
++; lifetime sees the stored value, the one after lifetime.end sees undef.
++define i32 @markers_apply_to_every_partition() {
++; CHECK-LABEL: @markers_apply_to_every_partition(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[P:%.*]] = alloca { i32, i32 }, align 4
++; CHECK-NEXT:    [[P1:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 4
++; CHECK-NEXT:    call void @llvm.lifetime.start.p0(ptr [[P]])
++; CHECK-NEXT:    [[V:%.*]] = call i32 @produce.i32()
++; CHECK-NEXT:    store i32 [[V]], ptr [[P]], align 4
++; CHECK-NEXT:    store i32 [[V]], ptr [[P1]], align 4
++; CHECK-NEXT:    call void @callee(ptr [[P]])
++; CHECK-NEXT:    call void @llvm.lifetime.end.p0(ptr [[P]])
++; CHECK-NEXT:    [[S:%.*]] = add i32 [[V]], undef
++; CHECK-NEXT:    ret i32 [[S]]
++;
++entry:
++  %p = alloca { i32, i32 }, align 4
++  %p1 = getelementptr inbounds i8, ptr %p, i64 4
++  call void @llvm.lifetime.start.p0(ptr %p)
++  %v = call i32 @produce.i32()
++  store i32 %v, ptr %p, align 4
++  store i32 %v, ptr %p1, align 4
++  call void @callee(ptr %p)
++  %a = load i32, ptr %p, align 4
++  call void @llvm.lifetime.end.p0(ptr %p)
++  %b = load i32, ptr %p1, align 4
++  %s = add i32 %a, %b
++  ret i32 %s
++}
++
++; The lifetime ends on one path only: the stored value survives on the other.
++define i32 @lifetime_end_on_one_path(i1 %c) {
++; CHECK-LABEL: @lifetime_end_on_one_path(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[P:%.*]] = alloca i32, align 4
++; CHECK-NEXT:    call void @llvm.lifetime.start.p0(ptr [[P]])
++; CHECK-NEXT:    [[V:%.*]] = call i32 @produce.i32()
++; CHECK-NEXT:    store i32 [[V]], ptr [[P]], align 4
++; CHECK-NEXT:    call void @callee(ptr [[P]])
++; CHECK-NEXT:    br i1 [[C:%.*]], label [[DEAD:%.*]], label [[LIVE:%.*]]
++; CHECK:       dead:
++; CHECK-NEXT:    call void @llvm.lifetime.end.p0(ptr [[P]])
++; CHECK-NEXT:    br label [[JOIN:%.*]]
++; CHECK:       live:
++; CHECK-NEXT:    br label [[JOIN]]
++; CHECK:       join:
++; CHECK-NEXT:    [[X:%.*]] = phi i32 [ [[V]], [[LIVE]] ], [ undef, [[DEAD]] ]
++; CHECK-NEXT:    ret i32 [[X]]
++;
++entry:
++  %p = alloca i32, align 4
++  call void @llvm.lifetime.start.p0(ptr %p)
++  %v = call i32 @produce.i32()
++  store i32 %v, ptr %p, align 4
++  call void @callee(ptr %p)
++  br i1 %c, label %dead, label %live
++
++dead:
++  call void @llvm.lifetime.end.p0(ptr %p)
++  br label %join
++
++live:
++  br label %join
++
++join:
++  %x = load i32, ptr %p, align 4
++  ret i32 %x
++}
++
++; Accesses of different types are not propagated, with or without markers.
++define float @mismatched_types_are_left_alone() {
++; CHECK-LABEL: @mismatched_types_are_left_alone(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[P:%.*]] = alloca i32, align 4
++; CHECK-NEXT:    call void @llvm.lifetime.start.p0(ptr [[P]])
++; CHECK-NEXT:    [[V:%.*]] = call i32 @produce.i32()
++; CHECK-NEXT:    store i32 [[V]], ptr [[P]], align 4
++; CHECK-NEXT:    call void @callee(ptr [[P]])
++; CHECK-NEXT:    [[X:%.*]] = load float, ptr [[P]], align 4
++; CHECK-NEXT:    call void @llvm.lifetime.end.p0(ptr [[P]])
++; CHECK-NEXT:    ret float [[X]]
++;
++entry:
++  %p = alloca i32, align 4
++  call void @llvm.lifetime.start.p0(ptr %p)
++  %v = call i32 @produce.i32()
++  store i32 %v, ptr %p, align 4
++  call void @callee(ptr %p)
++  %x = load float, ptr %p, align 4
++  call void @llvm.lifetime.end.p0(ptr %p)
++  ret float %x
++}

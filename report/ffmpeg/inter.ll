@@ -204,8 +204,6 @@ bb.u:                                             ; preds = %bb.t
   %i.nj = phi i32 [ %i.anz, %.critedge103.i.i ], [ %i.md, %.preheader.lr.ph.i.i ]
   %i.nk = phi i32 [ %i.aoa, %.critedge103.i.i ], [ %i.nh, %.preheader.lr.ph.i.i ] ; 2 uses
   %.095166.i.i = phi i32 [ %i.aob, %.critedge103.i.i ], [ 0, %.preheader.lr.ph.i.i ] ; 3 uses
-  %3 = phi ptr [ %.lcssa.i.i, %.critedge103.i.i ], [ undef, %.preheader.lr.ph.i.i ] ; 2 uses
-  %4 = phi ptr [ %.lcssa161.i.i, %.critedge103.i.i ], [ undef, %.preheader.lr.ph.i.i ] ; 2 uses
   %.not101163.i.i = icmp sgt i32 %i.nk, 0
   br i1 %.not101163.i.i, label %.lr.ph.i.i, label %.critedge103.i.i
 
@@ -218,8 +216,6 @@ bb.u:                                             ; preds = %bb.t
 
 bb.v:                                             ; preds = %bb.bg, %.lr.ph.i.i
   %.0164.i.i = phi i32 [ 0, %.lr.ph.i.i ], [ %i.anx, %bb.bg ] ; 3 uses
-  %5 = phi ptr [ %3, %.lr.ph.i.i ], [ %i.ow, %bb.bg ]
-  %6 = phi ptr [ %4, %.lr.ph.i.i ], [ %.ph.i.i, %bb.bg ]
   %i.no = mul nsw i32 %.0164.i.i, %i.ma
   %i.np = add nsw i32 %i.no, %i.lq                ; 10 uses
   %i.nq = load ptr, ptr %i.mc, align 8, !tbaa !97 ; 2 uses
@@ -266,7 +262,7 @@ bb.w:                                             ; preds = %bb.v
   br i1 %.not20.not.i.i.i, label %bb.bh, label %bb.x
 
 bb.x:                                             ; preds = %bb.w, %bb.v
-  %i.ow = phi ptr [ %i.ou, %bb.w ], [ %5, %bb.v ] ; 7 uses
+  %i.ow = phi ptr [ %i.ou, %bb.w ], [ undef, %bb.v ] ; 5 uses
   %i.ox = and i32 %i.op, 2
   %.not.1.i.i.i = icmp eq i32 %i.ox, 0
   br i1 %.not.1.i.i.i, label %bb.z, label %bb.y
@@ -283,7 +279,7 @@ bb.y:                                             ; preds = %bb.x
   br i1 %.not20.not.1.i.i.i, label %bb.bh, label %bb.z
 
 bb.z:                                             ; preds = %bb.y, %bb.x
-  %.ph.i.i = phi ptr [ %6, %bb.x ], [ %i.pc, %bb.y ] ; 7 uses
+  %.ph.i.i = phi ptr [ undef, %bb.x ], [ %i.pc, %bb.y ] ; 5 uses
   %i.pe = load i32, ptr %i.mp, align 4, !tbaa !192 ; 2 uses
   %.not.i34.i = icmp eq i32 %i.pe, 3
   br i1 %.not.i34.i, label %bb.al, label %bb.aa
@@ -686,10 +682,8 @@ bb.bh:                                            ; preds = %bb.y, %bb.w
   br label %.critedge103.i.i
 
 .critedge103.i.i:                                 ; preds = %.critedge103.loopexit.i.i, %.preheader.i.i
-  %i.anz = phi i32 [ %i.nj, %.preheader.i.i ], [ %.pre.i.i, %.critedge103.loopexit.i.i ] ; 2 uses
-  %i.aoa = phi i32 [ %i.nk, %.preheader.i.i ], [ %i.any, %.critedge103.loopexit.i.i ]
-  %.lcssa161.i.i = phi ptr [ %4, %.preheader.i.i ], [ %.ph.i.i, %.critedge103.loopexit.i.i ]
-  %.lcssa.i.i = phi ptr [ %3, %.preheader.i.i ], [ %i.ow, %.critedge103.loopexit.i.i ]
+  %i.anz = phi i32 [ %.pre.i.i, %.critedge103.loopexit.i.i ], [ %i.nj, %.preheader.i.i ] ; 2 uses
+  %i.aoa = phi i32 [ %i.any, %.critedge103.loopexit.i.i ], [ %i.nk, %.preheader.i.i ]
   %i.aob = add nuw nsw i32 %.095166.i.i, 1        ; 2 uses
   %i.aoc = icmp slt i32 %i.aob, %i.anz
   br i1 %i.aoc, label %.preheader.i.i, label %pred_gpm_blk.exit.i, !llvm.loop !181
