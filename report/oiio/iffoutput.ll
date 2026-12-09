@@ -205,7 +205,7 @@ _ZNSt6vectorIhSaIhEE6resizeEm.exit840:            ; preds = %_ZNSt12_Vector_base
 .lr.ph2152.preheader:                             ; preds = %_ZNSt6vectorIhSaIhEE6resizeEm.exit840
   %i.atn = getelementptr i8, ptr %.sroa.01281.0, i64 %i.ass
   %umax2409 = zext nneg i32 %i.asv to i64
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.atn, i8 0, i64 range(i64 0, 8) %umax2409, i1 false), !tbaa !150
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.atn, i8 0, i64 range(i64 0, 5) %umax2409, i1 false), !tbaa !150
   %i.ato = add i32 %.0293.lcssa, %i.asv
   br label %.loopexit1742
 

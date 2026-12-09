@@ -202,8 +202,8 @@ bb.w:                                             ; preds = %.lr.ph
   %i.eu = or disjoint i32 %i.es, %i.et
   store i32 %i.eu, ptr %i.ep, align 8
   %i.ev = add nuw nsw i64 %.0161321, 1            ; 2 uses
-  %5 = icmp samesign ult i64 %i.ev, %i.co
-  br i1 %5, label %.lr.ph, label %mddev_is_clustered.exit211.thread, !llvm.loop !98
+  %exitcond.not = icmp eq i64 %i.ev, %i.co
+  br i1 %exitcond.not, label %mddev_is_clustered.exit211.thread, label %.lr.ph, !llvm.loop !98
 
 mddev_is_clustered.exit211.thread:                ; preds = %bb.w, %bb.v, %._crit_edge, %mddev_is_clustered.exit211
   %.1 = phi i64 [ %i.dx, %mddev_is_clustered.exit211 ], [ %i.du, %._crit_edge ], [ %i.dx, %bb.v ], [ %i.dx, %bb.w ] ; 2 uses

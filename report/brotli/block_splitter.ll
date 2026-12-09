@@ -205,7 +205,7 @@ bb.w:                                             ; preds = %bb.w, %.new
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1032) %i.di, i8 0, i64 1032, i1 false)
   store double +inf, ptr %i.dj, align 8, !tbaa !172
   %i.dk = add nuw nsw i64 %.0.i28.i.i, 4          ; 2 uses
-  %niter904.next.3 = add i64 %niter904, 4         ; 2 uses
+  %niter904.next.3 = add nuw nsw i64 %niter904, 4 ; 2 uses
   %niter904.ncmp.3 = icmp eq i64 %niter904.next.3, %unroll_iter903
   br i1 %niter904.ncmp.3, label %ClearHistogramsLiteral.exit.preheader.i.i.unr-lcssa, label %bb.w, !llvm.loop !22
 
@@ -608,7 +608,7 @@ bb.dh:                                            ; preds = %bb.dh, %.new965
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(2824) %i.aia, i8 0, i64 2824, i1 false)
   store double +inf, ptr %i.aib, align 8, !tbaa !204
   %i.aic = add nuw nsw i64 %.0.i28.i.i69, 4       ; 2 uses
-  %niter972.next.3 = add i64 %niter972, 4         ; 2 uses
+  %niter972.next.3 = add nuw nsw i64 %niter972, 4 ; 2 uses
   %niter972.ncmp.3 = icmp eq i64 %niter972.next.3, %unroll_iter971
   br i1 %niter972.ncmp.3, label %ClearHistogramsCommand.exit.preheader.i.i.unr-lcssa, label %bb.dh, !llvm.loop !73
 
@@ -1011,7 +1011,7 @@ bb.gw:                                            ; preds = %bb.gw, %.new1034
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(2184) %i.cbr, i8 0, i64 2184, i1 false)
   store double +inf, ptr %i.cbs, align 8, !tbaa !211
   %i.cbt = add nuw nsw i64 %.0.i28.i.i243, 4      ; 2 uses
-  %niter1041.next.3 = add i64 %niter1041, 4       ; 2 uses
+  %niter1041.next.3 = add nuw nsw i64 %niter1041, 4 ; 2 uses
   %niter1041.ncmp.3 = icmp eq i64 %niter1041.next.3, %unroll_iter1040
   br i1 %niter1041.ncmp.3, label %ClearHistogramsDistance.exit.preheader.i.i.unr-lcssa, label %bb.gw, !llvm.loop !118
 
