@@ -202,11 +202,11 @@ bb.a:
   %foldExtExtBinop = fadd <2 x double> %i.f, %shift
   %i.g = extractelement <2 x double> %foldExtExtBinop, i64 0
   %sqrt = tail call double @llvm.sqrt.f64(double %i.g)
-  %3 = shufflevector <1 x double> %i.b, <1 x double> poison, <2 x i32> zeroinitializer
-  %4 = fmul <2 x double> %3, %i.e
-  %5 = insertelement <2 x double> poison, double %sqrt, i64 0
-  %6 = shufflevector <2 x double> %4, <2 x double> poison, <2 x i32> <i32 1, i32 0>
-  %i.h = shufflevector <2 x double> %5, <2 x double> poison, <2 x i32> zeroinitializer
+  %3 = insertelement <2 x double> poison, double %sqrt, i64 0
+  %4 = shufflevector <1 x double> %i.b, <1 x double> poison, <2 x i32> zeroinitializer
+  %5 = shufflevector <2 x double> %i.e, <2 x double> poison, <2 x i32> <i32 1, i32 0>
+  %6 = fmul <2 x double> %4, %5
+  %i.h = shufflevector <2 x double> %3, <2 x double> poison, <2 x i32> zeroinitializer
   %i.i = fdiv <2 x double> %6, %i.h               ; 2 uses
   %i.j = fadd <2 x double> %i.c, %i.d
   %i.k = fmul <2 x double> %i.j, splat (double 5.000000e-01) ; 2 uses
