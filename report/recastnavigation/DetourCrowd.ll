@@ -205,9 +205,9 @@ bb.a:
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %_ZL13addToOptQueueP12dtCrowdAgentPS0_ii.exit
   %i.b = phi ptr [ undef, %.lr.ph.preheader ], [ %i.t, %_ZL13addToOptQueueP12dtCrowdAgentPS0_ii.exit ] ; 7 uses
-  %4 = phi ptr [ undef, %.lr.ph.preheader ], [ %i.u, %_ZL13addToOptQueueP12dtCrowdAgentPS0_ii.exit ] ; 6 uses
   %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %_ZL13addToOptQueueP12dtCrowdAgentPS0_ii.exit ] ; 2 uses
   %.02327 = phi i32 [ 0, %.lr.ph.preheader ], [ %.2, %_ZL13addToOptQueueP12dtCrowdAgentPS0_ii.exit ] ; 6 uses
+  %4 = phi ptr [ undef, %.lr.ph.preheader ], [ %i.u, %_ZL13addToOptQueueP12dtCrowdAgentPS0_ii.exit ] ; 6 uses
   %i.c = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %indvars.iv
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !56   ; 6 uses
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 1
@@ -610,9 +610,9 @@ _ZN7dtCrowd26updateTopologyOptimizationEPP12dtCrowdAgentif.exit.thread: ; preds 
 
 .lr.ph.i385:                                      ; preds = %_ZL13addToOptQueueP12dtCrowdAgentPS0_ii.exit.i, %.lr.ph.preheader.i
   %i.ao = phi ptr [ undef, %.lr.ph.preheader.i ], [ %i.bg, %_ZL13addToOptQueueP12dtCrowdAgentPS0_ii.exit.i ] ; 7 uses
-  %3 = phi ptr [ undef, %.lr.ph.preheader.i ], [ %i.bh, %_ZL13addToOptQueueP12dtCrowdAgentPS0_ii.exit.i ] ; 6 uses
   %indvars.iv.i386 = phi i64 [ 0, %.lr.ph.preheader.i ], [ %indvars.iv.next.i387, %_ZL13addToOptQueueP12dtCrowdAgentPS0_ii.exit.i ] ; 2 uses
   %.02327.i = phi i32 [ 0, %.lr.ph.preheader.i ], [ %.2.i, %_ZL13addToOptQueueP12dtCrowdAgentPS0_ii.exit.i ] ; 6 uses
+  %3 = phi ptr [ undef, %.lr.ph.preheader.i ], [ %i.bh, %_ZL13addToOptQueueP12dtCrowdAgentPS0_ii.exit.i ] ; 6 uses
   %i.ap = getelementptr inbounds nuw [8 x i8], ptr %i.h, i64 %indvars.iv.i386
   %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !56 ; 6 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %i.aq, i64 1
