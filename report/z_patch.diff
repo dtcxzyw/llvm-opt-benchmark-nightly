@@ -1,0 +1,501 @@
+diff --git a/llvm/include/llvm/Support/KnownFPClass.h b/llvm/include/llvm/Support/KnownFPClass.h
+index 8389b9751ec03..32e864143d521 100644
+--- a/llvm/include/llvm/Support/KnownFPClass.h
++++ b/llvm/include/llvm/Support/KnownFPClass.h
+@@ -452,19 +452,11 @@ class KnownFPClass {
+   LLVM_ABI static KnownFPClass fdiv(const KnownFPClass &LHS,
+                                     const KnownFPClass &RHS, DenormalMode Mode);
+ 
+-  /// Report known values for fdiv x, x
+-  LLVM_ABI static KnownFPClass fdiv_self(const KnownFPClass &Src,
+-                                         DenormalMode Mode);
+-
+   /// Report known values for frem. Valid for all rounding modes, since frem is
+   /// always exact.
+   LLVM_ABI static KnownFPClass frem(const KnownFPClass &LHS,
+                                     const KnownFPClass &RHS, DenormalMode Mode);
+ 
+-  /// Report known values for frem x, x. Valid for all rounding modes.
+-  LLVM_ABI static KnownFPClass frem_self(const KnownFPClass &Src,
+-                                         DenormalMode Mode);
+-
+   /// Report known values for fma
+   LLVM_ABI static KnownFPClass fma(const KnownFPClass &LHS,
+                                    const KnownFPClass &RHS,
+diff --git a/llvm/lib/Analysis/ValueTrackingFP.cpp b/llvm/lib/Analysis/ValueTrackingFP.cpp
+index d92ffefab5d6b..b8be37b4eb45a 100644
+--- a/llvm/lib/Analysis/ValueTrackingFP.cpp
++++ b/llvm/lib/Analysis/ValueTrackingFP.cpp
+@@ -323,17 +323,6 @@ static void computeKnownFPClassForFRem(const Operator *Op,
+       F ? F->getDenormalMode(Op->getType()->getScalarType()->getFltSemantics())
+         : DenormalMode::getDynamic();
+ 
+-  if (LHS == RHS && isGuaranteedNotToBeUndef(LHS, Q.AC, Q.CtxI, Q.DT)) {
+-    // X % X is always exactly [+-]0.0 or a NaN.
+-    FPClassTest InterestedSrcs = InterestedLHS | InterestedRHS;
+-    KnownFPClass KnownSrc;
+-    if (InterestedSrcs != fcNone)
+-      computeKnownFPClass(LHS, DemandedElts, InterestedSrcs, KnownSrc, Q,
+-                          Depth + 1);
+-    Known = KnownFPClass::frem_self(KnownSrc, Mode);
+-    return;
+-  }
+-
+   KnownFPClass KnownLHS;
+   if (InterestedLHS != fcNone)
+     computeKnownFPClass(LHS, DemandedElts, InterestedLHS, KnownLHS, Q,
+@@ -1257,23 +1246,6 @@ void computeKnownFPClass(const Value *V, const APInt &DemandedElts,
+     DenormalMode Mode =
+         F ? F->getDenormalMode(FltSem) : DenormalMode::getDynamic();
+ 
+-    if (Op->getOperand(0) == Op->getOperand(1) &&
+-        isGuaranteedNotToBeUndef(Op->getOperand(0), Q.AC, Q.CtxI, Q.DT)) {
+-      // X / X is always exactly 1.0 or a NaN.
+-      Known.setKnownFPClasses(fcNan | fcPosNormal);
+-
+-      if (!WantNan)
+-        break;
+-
+-      KnownFPClass KnownSrc;
+-      computeKnownFPClass(Op->getOperand(0), DemandedElts,
+-                          fcNan | fcInf | fcZero | fcSubnormal, KnownSrc, Q,
+-                          Depth + 1);
+-
+-      Known = KnownFPClass::fdiv_self(KnownSrc, Mode);
+-      break;
+-    }
+-
+     const bool WantNegative = (InterestedClasses & fcNegative) != fcNone;
+     const bool WantPositive = (InterestedClasses & fcPositive) != fcNone;
+     if (!WantNan && !WantNegative && !WantPositive)
+diff --git a/llvm/lib/CodeGen/GlobalISel/GISelValueTracking.cpp b/llvm/lib/CodeGen/GlobalISel/GISelValueTracking.cpp
+index 5580b25aec5ca..047e29fffdb30 100644
+--- a/llvm/lib/CodeGen/GlobalISel/GISelValueTracking.cpp
++++ b/llvm/lib/CodeGen/GlobalISel/GISelValueTracking.cpp
+@@ -2061,21 +2061,6 @@ void GISelValueTracking::computeKnownFPClass(Register R,
+     DenormalMode Mode =
+         MF->getDenormalMode(getFltSemanticForLLT(DstTy.getScalarType()));
+ 
+-    if (LHS == RHS && isGuaranteedNotToBeUndef(LHS, MRI, Depth + 1)) {
+-      // X / X is always exactly 1.0 or a NaN.
+-      Known.setKnownFPClasses(fcPosNormal | fcNan);
+-
+-      if (!WantNan)
+-        break;
+-
+-      KnownFPClass KnownSrc;
+-      computeKnownFPClass(LHS, DemandedElts,
+-                          fcNan | fcInf | fcZero | fcSubnormal, KnownSrc,
+-                          Depth + 1);
+-      Known = KnownFPClass::fdiv_self(KnownSrc, Mode);
+-      break;
+-    }
+-
+     const bool WantNegative = (InterestedClasses & fcNegative) != fcNone;
+     const bool WantPositive = (InterestedClasses & fcPositive) != fcNone;
+     if (!WantNan && !WantNegative && !WantPositive)
+@@ -2127,17 +2112,6 @@ void GISelValueTracking::computeKnownFPClass(Register R,
+     DenormalMode Mode =
+         MF->getDenormalMode(getFltSemanticForLLT(DstTy.getScalarType()));
+ 
+-    if (LHS == RHS && isGuaranteedNotToBeUndef(LHS, MRI, Depth + 1)) {
+-      // X % X is always exactly [+-]0.0 or a NaN.
+-      FPClassTest InterestedSrcs = InterestedLHS | InterestedRHS;
+-      KnownFPClass KnownSrc;
+-      if (InterestedSrcs != fcNone)
+-        computeKnownFPClass(LHS, DemandedElts, InterestedSrcs, KnownSrc,
+-                            Depth + 1);
+-      Known = KnownFPClass::frem_self(KnownSrc, Mode);
+-      break;
+-    }
+-
+     KnownFPClass KnownLHS;
+     if (InterestedLHS != fcNone)
+       computeKnownFPClass(LHS, DemandedElts, InterestedLHS, KnownLHS,
+diff --git a/llvm/lib/Support/KnownFPClass.cpp b/llvm/lib/Support/KnownFPClass.cpp
+index 2336bd9e0fbf2..28ad7f5db39d0 100644
+--- a/llvm/lib/Support/KnownFPClass.cpp
++++ b/llvm/lib/Support/KnownFPClass.cpp
+@@ -936,22 +936,6 @@ KnownFPClass KnownFPClass::fdiv(const KnownFPClass &KnownLHS_,
+   return applyOutputDenormalMode(Known, Mode);
+ }
+ 
+-KnownFPClass KnownFPClass::fdiv_self(const KnownFPClass &KnownSrc_,
+-                                     DenormalMode Mode) {
+-  KnownFPClass KnownSrc = applyInputDenormalMode(KnownSrc_, Mode);
+-
+-  // X / X is always exactly 1.0 or a NaN.
+-  KnownFPClass Known(fcNan | fcPosNormal);
+-
+-  Known.propagateNonSNaN(KnownSrc);
+-
+-  if (KnownSrc.isKnownNeverInfOrNaN() && KnownSrc.isKnownNever(fcZero))
+-    Known.knownNot(fcNan);
+-
+-  // The result is never subnormal, so the output denormal mode does not matter.
+-  return Known;
+-}
+-
+ KnownFPClass KnownFPClass::frem(const KnownFPClass &KnownLHS_,
+                                 const KnownFPClass &KnownRHS_,
+                                 DenormalMode Mode) {
+@@ -988,28 +972,6 @@ KnownFPClass KnownFPClass::frem(const KnownFPClass &KnownLHS_,
+   return applyOutputDenormalMode(Known, Mode);
+ }
+ 
+-KnownFPClass KnownFPClass::frem_self(const KnownFPClass &KnownSrc_,
+-                                     DenormalMode Mode) {
+-  KnownFPClass KnownSrc = applyInputDenormalMode(KnownSrc_, Mode);
+-
+-  // X % X is always exactly [+-]0.0 or a NaN.
+-  KnownFPClass Known(fcNan | fcZero);
+-
+-  Known.propagateNonSNaN(KnownSrc);
+-
+-  if (KnownSrc.isKnownNeverInfOrNaN() && KnownSrc.isKnownNever(fcZero))
+-    Known.knownNot(fcNan);
+-
+-  // The sign of a zero result is the sign of the finite non-zero input.
+-  if (KnownSrc.isKnownNever(fcPosNormal | fcPosSubnormal))
+-    Known.knownNot(fcPosZero);
+-  if (KnownSrc.isKnownNever(fcNegNormal | fcNegSubnormal))
+-    Known.knownNot(fcNegZero);
+-
+-  // The result is never subnormal, so the output denormal mode does not matter.
+-  return Known;
+-}
+-
+ static KnownFPClass fma_impl(const KnownFPClass &KnownLHS,
+                              const KnownFPClass &KnownRHS) {
+   KnownFPClass Known;
+diff --git a/llvm/test/CodeGen/AArch64/GlobalISel/knownfpclass-ops.mir b/llvm/test/CodeGen/AArch64/GlobalISel/knownfpclass-ops.mir
+index 644fd532808e7..e93f74ac821f8 100644
+--- a/llvm/test/CodeGen/AArch64/GlobalISel/knownfpclass-ops.mir
++++ b/llvm/test/CodeGen/AArch64/GlobalISel/knownfpclass-ops.mir
+@@ -1070,11 +1070,11 @@ body:             |
+   ; CHECK-NEXT: %load:_ FPClasses:(all) SignBitKnown:?
+   ; CHECK-NEXT: %val:_ FPClasses:(all) SignBitKnown:?
+   ; CHECK-NEXT: %x:_ FPClasses:(all) SignBitKnown:?
+-  ; CHECK-NEXT: %zero_or_nan:_ FPClasses:(nan zero) SignBitKnown:?
++  ; CHECK-NEXT: %zero_or_nan:_ FPClasses:(nan zero sub norm) SignBitKnown:?
+   ; CHECK-NEXT: %nonneg_mask:_ FPClasses:(all) SignBitKnown:?
+   ; CHECK-NEXT: %nonneg:_ FPClasses:(all) SignBitKnown:?
+-  ; CHECK-NEXT: %fpowi:_ FPClasses:(nan zero psub pnorm) SignBitKnown:?
+-  ; CHECK-NEXT: %copy:_ FPClasses:(nan zero psub pnorm) SignBitKnown:?
++  ; CHECK-NEXT: %fpowi:_ FPClasses:(all) SignBitKnown:?
++  ; CHECK-NEXT: %copy:_ FPClasses:(all) SignBitKnown:?
+     %ptr:_(p0) = G_IMPLICIT_DEF
+     %load:_(f32) = G_LOAD %ptr(p0) :: (load (f32))
+     %val:_(f32) = G_FREEZE %load
+@@ -1093,8 +1093,8 @@ body:             |
+   ; CHECK-NEXT: %ptr:_ FPClasses:(all) SignBitKnown:?
+   ; CHECK-NEXT: %load:_ FPClasses:(all) SignBitKnown:?
+   ; CHECK-NEXT: %val:_ FPClasses:(all) SignBitKnown:?
+-  ; CHECK-NEXT: %fdiv:_ FPClasses:(nan pnorm) SignBitKnown:?
+-  ; CHECK-NEXT: %copy:_ FPClasses:(nan pnorm) SignBitKnown:?
++  ; CHECK-NEXT: %fdiv:_ FPClasses:(all) SignBitKnown:?
++  ; CHECK-NEXT: %copy:_ FPClasses:(all) SignBitKnown:?
+     %ptr:_(p0) = G_IMPLICIT_DEF
+     %load:_(f32) = G_LOAD %ptr(p0) :: (load (f32))
+     %val:_(f32) = G_FREEZE %load
+@@ -1219,8 +1219,8 @@ body:             |
+   ; CHECK-NEXT: %ptr:_ FPClasses:(all) SignBitKnown:?
+   ; CHECK-NEXT: %load:_ FPClasses:(all) SignBitKnown:?
+   ; CHECK-NEXT: %val:_ FPClasses:(all) SignBitKnown:?
+-  ; CHECK-NEXT: %frem:_ FPClasses:(nan zero) SignBitKnown:?
+-  ; CHECK-NEXT: %copy:_ FPClasses:(nan zero) SignBitKnown:?
++  ; CHECK-NEXT: %frem:_ FPClasses:(nan zero sub norm) SignBitKnown:?
++  ; CHECK-NEXT: %copy:_ FPClasses:(nan zero sub norm) SignBitKnown:?
+     %ptr:_(p0) = G_IMPLICIT_DEF
+     %load:_(f32) = G_LOAD %ptr(p0) :: (load (f32))
+     %val:_(f32) = G_FREEZE %load
+@@ -1233,8 +1233,8 @@ body:             |
+   bb.0:
+   ; CHECK-LABEL: name: @FRemSelfKnownFiniteNonZero
+   ; CHECK-NEXT: %val:_ FPClasses:(pnorm) SignBitKnown:0
+-  ; CHECK-NEXT: %frem:_ FPClasses:(pzero) SignBitKnown:0
+-  ; CHECK-NEXT: %copy:_ FPClasses:(pzero) SignBitKnown:0
++  ; CHECK-NEXT: %frem:_ FPClasses:(pzero psub pnorm) SignBitKnown:0
++  ; CHECK-NEXT: %copy:_ FPClasses:(pzero psub pnorm) SignBitKnown:0
+     %val:_(f32) = G_FCONSTANT float 2.0
+     %frem:_(f32) = G_FREM %val, %val
+     %copy:_(f32) = COPY %frem
+@@ -1265,8 +1265,8 @@ body:             |
+   ; CHECK-NEXT: %ptr:_ FPClasses:(all) SignBitKnown:?
+   ; CHECK-NEXT: %load:_ FPClasses:(all) SignBitKnown:?
+   ; CHECK-NEXT: %val:_ FPClasses:(all) SignBitKnown:?
+-  ; CHECK-NEXT: %frem:_ FPClasses:(nan zero) SignBitKnown:?
+-  ; CHECK-NEXT: %copy:_ FPClasses:(nan zero) SignBitKnown:?
++  ; CHECK-NEXT: %frem:_ FPClasses:(nan zero sub norm) SignBitKnown:?
++  ; CHECK-NEXT: %copy:_ FPClasses:(nan zero sub norm) SignBitKnown:?
+     %ptr:_(p0) = G_IMPLICIT_DEF
+     %load:_(f32) = G_LOAD %ptr(p0) :: (load (f32))
+     %val:_(f32) = G_FREEZE %load
+@@ -1279,8 +1279,8 @@ body:             |
+   bb.0:
+   ; CHECK-LABEL: name: @StrictFRemSelfKnownFiniteNonZero
+   ; CHECK-NEXT: %val:_ FPClasses:(pnorm) SignBitKnown:0
+-  ; CHECK-NEXT: %frem:_ FPClasses:(pzero) SignBitKnown:0
+-  ; CHECK-NEXT: %copy:_ FPClasses:(pzero) SignBitKnown:0
++  ; CHECK-NEXT: %frem:_ FPClasses:(pzero psub pnorm) SignBitKnown:0
++  ; CHECK-NEXT: %copy:_ FPClasses:(pzero psub pnorm) SignBitKnown:0
+     %val:_(f32) = G_FCONSTANT float 2.0
+     %frem:_(f32) = G_STRICT_FREM %val, %val
+     %copy:_(f32) = COPY %frem
+diff --git a/llvm/test/Transforms/Attributor/nofpclass-fdiv.ll b/llvm/test/Transforms/Attributor/nofpclass-fdiv.ll
+index 4e0566f53f34e..9615dab7d74a9 100644
+--- a/llvm/test/Transforms/Attributor/nofpclass-fdiv.ll
++++ b/llvm/test/Transforms/Attributor/nofpclass-fdiv.ll
+@@ -356,7 +356,7 @@ define float @ret_fdiv_daz_noinf__nozero_nosub(float nofpclass(inf) %arg0, float
+ }
+ 
+ define float @ret_fdiv_same_operands(float noundef %arg) #0 {
+-; CHECK-LABEL: define noundef nofpclass(inf zero sub nnorm) float @ret_fdiv_same_operands
++; CHECK-LABEL: define noundef float @ret_fdiv_same_operands
+ ; CHECK-SAME: (float noundef [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[FDIV:%.*]] = fdiv float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FDIV]]
+@@ -376,7 +376,7 @@ define float @ret_fdiv_same_operands_maybe_undef(float %arg) #0 {
+ }
+ 
+ define float @ret_fdiv_same_operands_nosnan(float noundef nofpclass(snan) %arg) #0 {
+-; CHECK-LABEL: define noundef nofpclass(snan inf zero sub nnorm) float @ret_fdiv_same_operands_nosnan
++; CHECK-LABEL: define noundef nofpclass(snan) float @ret_fdiv_same_operands_nosnan
+ ; CHECK-SAME: (float noundef nofpclass(snan) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[FDIV:%.*]] = fdiv float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FDIV]]
+@@ -386,7 +386,7 @@ define float @ret_fdiv_same_operands_nosnan(float noundef nofpclass(snan) %arg)
+ }
+ 
+ define float @ret_fdiv_same_operands_noqnan(float noundef nofpclass(qnan) %arg) #0 {
+-; CHECK-LABEL: define noundef nofpclass(inf zero sub nnorm) float @ret_fdiv_same_operands_noqnan
++; CHECK-LABEL: define noundef float @ret_fdiv_same_operands_noqnan
+ ; CHECK-SAME: (float noundef nofpclass(qnan) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[FDIV:%.*]] = fdiv float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FDIV]]
+@@ -396,7 +396,7 @@ define float @ret_fdiv_same_operands_noqnan(float noundef nofpclass(qnan) %arg)
+ }
+ 
+ define float @ret_fdiv_same_operands_nonan(float noundef nofpclass(nan) %arg) #0 {
+-; CHECK-LABEL: define noundef nofpclass(snan inf zero sub nnorm) float @ret_fdiv_same_operands_nonan
++; CHECK-LABEL: define noundef nofpclass(snan) float @ret_fdiv_same_operands_nonan
+ ; CHECK-SAME: (float noundef nofpclass(nan) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[FDIV:%.*]] = fdiv float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FDIV]]
+@@ -406,7 +406,7 @@ define float @ret_fdiv_same_operands_nonan(float noundef nofpclass(nan) %arg) #0
+ }
+ 
+ define float @ret_fdiv_same_operands_nonan_noinf(float noundef nofpclass(nan inf) %arg) #0 {
+-; CHECK-LABEL: define noundef nofpclass(snan inf zero sub nnorm) float @ret_fdiv_same_operands_nonan_noinf
++; CHECK-LABEL: define noundef nofpclass(snan) float @ret_fdiv_same_operands_nonan_noinf
+ ; CHECK-SAME: (float noundef nofpclass(nan inf) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[FDIV:%.*]] = fdiv float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FDIV]]
+@@ -416,7 +416,7 @@ define float @ret_fdiv_same_operands_nonan_noinf(float noundef nofpclass(nan inf
+ }
+ 
+ define float @ret_fdiv_same_operands_nonan_nozero(float noundef nofpclass(nan zero) %arg) #0 {
+-; CHECK-LABEL: define noundef nofpclass(snan inf zero sub nnorm) float @ret_fdiv_same_operands_nonan_nozero
++; CHECK-LABEL: define noundef nofpclass(snan) float @ret_fdiv_same_operands_nonan_nozero
+ ; CHECK-SAME: (float noundef nofpclass(nan zero) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[FDIV:%.*]] = fdiv float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FDIV]]
+@@ -426,7 +426,7 @@ define float @ret_fdiv_same_operands_nonan_nozero(float noundef nofpclass(nan ze
+ }
+ 
+ define float @ret_fdiv_same_operands_nonan_noinf_nozero(float noundef nofpclass(nan inf zero) %arg) #0 {
+-; CHECK-LABEL: define noundef nofpclass(nan inf zero sub nnorm) float @ret_fdiv_same_operands_nonan_noinf_nozero
++; CHECK-LABEL: define noundef nofpclass(nan) float @ret_fdiv_same_operands_nonan_noinf_nozero
+ ; CHECK-SAME: (float noundef nofpclass(nan inf zero) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[FDIV:%.*]] = fdiv float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FDIV]]
+@@ -436,7 +436,7 @@ define float @ret_fdiv_same_operands_nonan_noinf_nozero(float noundef nofpclass(
+ }
+ 
+ define float @ret_fdiv_same_operands_nonan_noinf_nozero_nosub(float noundef nofpclass(nan inf zero) %arg) #0 {
+-; CHECK-LABEL: define noundef nofpclass(nan inf zero sub nnorm) float @ret_fdiv_same_operands_nonan_noinf_nozero_nosub
++; CHECK-LABEL: define noundef nofpclass(nan) float @ret_fdiv_same_operands_nonan_noinf_nozero_nosub
+ ; CHECK-SAME: (float noundef nofpclass(nan inf zero) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[FDIV:%.*]] = fdiv float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FDIV]]
+@@ -447,7 +447,7 @@ define float @ret_fdiv_same_operands_nonan_noinf_nozero_nosub(float noundef nofp
+ 
+ ; May be nan if denormal is flushed
+ define float @ret_fdiv_same_operands_nonan_noinf_nozero__daz(float noundef nofpclass(nan inf zero) %arg) #1 {
+-; CHECK-LABEL: define noundef nofpclass(snan inf zero sub nnorm) float @ret_fdiv_same_operands_nonan_noinf_nozero__daz
++; CHECK-LABEL: define noundef nofpclass(snan) float @ret_fdiv_same_operands_nonan_noinf_nozero__daz
+ ; CHECK-SAME: (float noundef nofpclass(nan inf zero) [[ARG:%.*]]) #[[ATTR1]] {
+ ; CHECK-NEXT:    [[FDIV:%.*]] = fdiv float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FDIV]]
+@@ -458,7 +458,7 @@ define float @ret_fdiv_same_operands_nonan_noinf_nozero__daz(float noundef nofpc
+ 
+ ; Can't have a flushed input
+ define float @ret_fdiv_same_operands_nonan_noinf_nozero_nosub__daz(float noundef nofpclass(nan inf sub zero) %arg) #1 {
+-; CHECK-LABEL: define noundef nofpclass(nan inf zero sub nnorm) float @ret_fdiv_same_operands_nonan_noinf_nozero_nosub__daz
++; CHECK-LABEL: define noundef nofpclass(nan) float @ret_fdiv_same_operands_nonan_noinf_nozero_nosub__daz
+ ; CHECK-SAME: (float noundef nofpclass(nan inf zero sub) [[ARG:%.*]]) #[[ATTR1]] {
+ ; CHECK-NEXT:    [[FDIV:%.*]] = fdiv float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FDIV]]
+@@ -469,7 +469,7 @@ define float @ret_fdiv_same_operands_nonan_noinf_nozero_nosub__daz(float noundef
+ 
+ ; Can't have a flushed input
+ define float @ret_fdiv_same_operands_nonan_noinf_nozero_nosub__dynamic(float noundef nofpclass(nan inf sub zero) %arg) #3 {
+-; CHECK-LABEL: define noundef nofpclass(nan inf zero sub nnorm) float @ret_fdiv_same_operands_nonan_noinf_nozero_nosub__dynamic
++; CHECK-LABEL: define noundef nofpclass(nan) float @ret_fdiv_same_operands_nonan_noinf_nozero_nosub__dynamic
+ ; CHECK-SAME: (float noundef nofpclass(nan inf zero sub) [[ARG:%.*]]) #[[ATTR3]] {
+ ; CHECK-NEXT:    [[FDIV:%.*]] = fdiv float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FDIV]]
+@@ -1273,7 +1273,7 @@ define float @ret_fdiv_negnormal_negsubnormal_both_lhs_rhs_mode_ftpz_dapz(float
+ }
+ 
+ define float @ret_fdiv_self_negnormal_negsubnormal_mode_dynamic_dynamic(float noundef nofpclass(nan inf zero psub pnorm) %arg) #5 {
+-; CHECK-LABEL: define noundef nofpclass(snan inf zero sub nnorm) float @ret_fdiv_self_negnormal_negsubnormal_mode_dynamic_dynamic
++; CHECK-LABEL: define noundef nofpclass(snan nsub nnorm) float @ret_fdiv_self_negnormal_negsubnormal_mode_dynamic_dynamic
+ ; CHECK-SAME: (float noundef nofpclass(nan inf zero psub pnorm) [[ARG:%.*]]) #[[ATTR6]] {
+ ; CHECK-NEXT:    [[FDIV:%.*]] = fdiv float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FDIV]]
+@@ -1283,7 +1283,7 @@ define float @ret_fdiv_self_negnormal_negsubnormal_mode_dynamic_dynamic(float no
+ }
+ 
+ define float @ret_fdiv_self_negnormal_negsubnormal_mode_ftpz_dapz(float noundef nofpclass(nan inf zero psub pnorm) %arg) #4 {
+-; CHECK-LABEL: define noundef nofpclass(snan inf zero sub nnorm) float @ret_fdiv_self_negnormal_negsubnormal_mode_ftpz_dapz
++; CHECK-LABEL: define noundef nofpclass(snan nsub nnorm) float @ret_fdiv_self_negnormal_negsubnormal_mode_ftpz_dapz
+ ; CHECK-SAME: (float noundef nofpclass(nan inf zero psub pnorm) [[ARG:%.*]]) #[[ATTR5]] {
+ ; CHECK-NEXT:    [[FDIV:%.*]] = fdiv float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FDIV]]
+diff --git a/llvm/test/Transforms/Attributor/nofpclass-frem.ll b/llvm/test/Transforms/Attributor/nofpclass-frem.ll
+index 421905fa7a32e..e74c8934afa09 100644
+--- a/llvm/test/Transforms/Attributor/nofpclass-frem.ll
++++ b/llvm/test/Transforms/Attributor/nofpclass-frem.ll
+@@ -356,7 +356,7 @@ define float @ret_frem_daz_noinf__nozero_nosub(float nofpclass(inf) %arg0, float
+ }
+ 
+ define float @ret_frem_same_operands(float noundef %arg) #0 {
+-; CHECK-LABEL: define noundef nofpclass(inf sub norm) float @ret_frem_same_operands
++; CHECK-LABEL: define noundef nofpclass(inf) float @ret_frem_same_operands
+ ; CHECK-SAME: (float noundef [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[FREM:%.*]] = frem float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FREM]]
+@@ -376,7 +376,7 @@ define float @ret_frem_same_operands_maybe_undef(float %arg) #0 {
+ }
+ 
+ define float @ret_frem_same_operands_nosnan(float noundef nofpclass(snan) %arg) #0 {
+-; CHECK-LABEL: define noundef nofpclass(snan inf sub norm) float @ret_frem_same_operands_nosnan
++; CHECK-LABEL: define noundef nofpclass(snan inf) float @ret_frem_same_operands_nosnan
+ ; CHECK-SAME: (float noundef nofpclass(snan) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[FREM:%.*]] = frem float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FREM]]
+@@ -386,7 +386,7 @@ define float @ret_frem_same_operands_nosnan(float noundef nofpclass(snan) %arg)
+ }
+ 
+ define float @ret_frem_same_operands_noqnan(float noundef nofpclass(qnan) %arg) #0 {
+-; CHECK-LABEL: define noundef nofpclass(inf sub norm) float @ret_frem_same_operands_noqnan
++; CHECK-LABEL: define noundef nofpclass(inf) float @ret_frem_same_operands_noqnan
+ ; CHECK-SAME: (float noundef nofpclass(qnan) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[FREM:%.*]] = frem float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FREM]]
+@@ -396,7 +396,7 @@ define float @ret_frem_same_operands_noqnan(float noundef nofpclass(qnan) %arg)
+ }
+ 
+ define float @ret_frem_same_operands_nonan(float noundef nofpclass(nan) %arg) #0 {
+-; CHECK-LABEL: define noundef nofpclass(snan inf sub norm) float @ret_frem_same_operands_nonan
++; CHECK-LABEL: define noundef nofpclass(snan inf) float @ret_frem_same_operands_nonan
+ ; CHECK-SAME: (float noundef nofpclass(nan) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[FREM:%.*]] = frem float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FREM]]
+@@ -406,7 +406,7 @@ define float @ret_frem_same_operands_nonan(float noundef nofpclass(nan) %arg) #0
+ }
+ 
+ define float @ret_frem_same_operands_nonan_noinf(float noundef nofpclass(nan inf) %arg) #0 {
+-; CHECK-LABEL: define noundef nofpclass(snan inf sub norm) float @ret_frem_same_operands_nonan_noinf
++; CHECK-LABEL: define noundef nofpclass(snan inf) float @ret_frem_same_operands_nonan_noinf
+ ; CHECK-SAME: (float noundef nofpclass(nan inf) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[FREM:%.*]] = frem float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FREM]]
+@@ -416,7 +416,7 @@ define float @ret_frem_same_operands_nonan_noinf(float noundef nofpclass(nan inf
+ }
+ 
+ define float @ret_frem_same_operands_nonan_nozero(float noundef nofpclass(nan zero) %arg) #0 {
+-; CHECK-LABEL: define noundef nofpclass(snan inf sub norm) float @ret_frem_same_operands_nonan_nozero
++; CHECK-LABEL: define noundef nofpclass(snan inf) float @ret_frem_same_operands_nonan_nozero
+ ; CHECK-SAME: (float noundef nofpclass(nan zero) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[FREM:%.*]] = frem float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FREM]]
+@@ -426,7 +426,7 @@ define float @ret_frem_same_operands_nonan_nozero(float noundef nofpclass(nan ze
+ }
+ 
+ define float @ret_frem_same_operands_nonan_noinf_nozero(float noundef nofpclass(nan inf zero) %arg) #0 {
+-; CHECK-LABEL: define noundef nofpclass(nan inf sub norm) float @ret_frem_same_operands_nonan_noinf_nozero
++; CHECK-LABEL: define noundef nofpclass(nan inf) float @ret_frem_same_operands_nonan_noinf_nozero
+ ; CHECK-SAME: (float noundef nofpclass(nan inf zero) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[FREM:%.*]] = frem float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FREM]]
+@@ -436,7 +436,7 @@ define float @ret_frem_same_operands_nonan_noinf_nozero(float noundef nofpclass(
+ }
+ 
+ define float @ret_frem_same_operands_nonan_noinf_nozero_nosub(float noundef nofpclass(nan inf zero) %arg) #0 {
+-; CHECK-LABEL: define noundef nofpclass(nan inf sub norm) float @ret_frem_same_operands_nonan_noinf_nozero_nosub
++; CHECK-LABEL: define noundef nofpclass(nan inf) float @ret_frem_same_operands_nonan_noinf_nozero_nosub
+ ; CHECK-SAME: (float noundef nofpclass(nan inf zero) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[FREM:%.*]] = frem float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FREM]]
+@@ -447,7 +447,7 @@ define float @ret_frem_same_operands_nonan_noinf_nozero_nosub(float noundef nofp
+ 
+ ; May be nan if denormal is flushed
+ define float @ret_frem_same_operands_nonan_noinf_nozero__daz(float noundef nofpclass(nan inf zero) %arg) #1 {
+-; CHECK-LABEL: define noundef nofpclass(snan inf sub norm) float @ret_frem_same_operands_nonan_noinf_nozero__daz
++; CHECK-LABEL: define noundef nofpclass(snan inf) float @ret_frem_same_operands_nonan_noinf_nozero__daz
+ ; CHECK-SAME: (float noundef nofpclass(nan inf zero) [[ARG:%.*]]) #[[ATTR1]] {
+ ; CHECK-NEXT:    [[FREM:%.*]] = frem float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FREM]]
+@@ -458,7 +458,7 @@ define float @ret_frem_same_operands_nonan_noinf_nozero__daz(float noundef nofpc
+ 
+ ; Can't have a flushed input
+ define float @ret_frem_same_operands_nonan_noinf_nozero_nosub__daz(float noundef nofpclass(nan inf sub zero) %arg) #1 {
+-; CHECK-LABEL: define noundef nofpclass(nan inf sub norm) float @ret_frem_same_operands_nonan_noinf_nozero_nosub__daz
++; CHECK-LABEL: define noundef nofpclass(nan inf) float @ret_frem_same_operands_nonan_noinf_nozero_nosub__daz
+ ; CHECK-SAME: (float noundef nofpclass(nan inf zero sub) [[ARG:%.*]]) #[[ATTR1]] {
+ ; CHECK-NEXT:    [[FREM:%.*]] = frem float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FREM]]
+@@ -469,7 +469,7 @@ define float @ret_frem_same_operands_nonan_noinf_nozero_nosub__daz(float noundef
+ 
+ ; Can't have a flushed input
+ define float @ret_frem_same_operands_nonan_noinf_nozero_nosub__dynamic(float noundef nofpclass(nan inf sub zero) %arg) #3 {
+-; CHECK-LABEL: define noundef nofpclass(nan inf sub norm) float @ret_frem_same_operands_nonan_noinf_nozero_nosub__dynamic
++; CHECK-LABEL: define noundef nofpclass(nan inf) float @ret_frem_same_operands_nonan_noinf_nozero_nosub__dynamic
+ ; CHECK-SAME: (float noundef nofpclass(nan inf zero sub) [[ARG:%.*]]) #[[ATTR3]] {
+ ; CHECK-NEXT:    [[FREM:%.*]] = frem float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FREM]]
+@@ -1380,7 +1380,7 @@ define float @ret_frem_negnormal_negsubnormal_both_lhs_rhs_mode_ftpz_dapz(float
+ }
+ 
+ define float @ret_frem_self_negnormal_negsubnormal_mode_dynamic_dynamic(float noundef nofpclass(nan inf zero psub pnorm) %arg) #4 {
+-; CHECK-LABEL: define noundef nofpclass(snan inf pzero sub norm) float @ret_frem_self_negnormal_negsubnormal_mode_dynamic_dynamic
++; CHECK-LABEL: define noundef nofpclass(snan inf psub pnorm) float @ret_frem_self_negnormal_negsubnormal_mode_dynamic_dynamic
+ ; CHECK-SAME: (float noundef nofpclass(nan inf zero psub pnorm) [[ARG:%.*]]) #[[ATTR6]] {
+ ; CHECK-NEXT:    [[FREM:%.*]] = frem float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FREM]]
+@@ -1390,7 +1390,7 @@ define float @ret_frem_self_negnormal_negsubnormal_mode_dynamic_dynamic(float no
+ }
+ 
+ define float @ret_frem_self_negnormal_negsubnormal_mode_ftpz_dapz(float noundef nofpclass(nan inf zero psub pnorm) %arg) #5 {
+-; CHECK-LABEL: define noundef nofpclass(snan inf pzero sub norm) float @ret_frem_self_negnormal_negsubnormal_mode_ftpz_dapz
++; CHECK-LABEL: define noundef nofpclass(snan inf psub pnorm) float @ret_frem_self_negnormal_negsubnormal_mode_ftpz_dapz
+ ; CHECK-SAME: (float noundef nofpclass(nan inf zero psub pnorm) [[ARG:%.*]]) #[[ATTR5]] {
+ ; CHECK-NEXT:    [[FREM:%.*]] = frem float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[FREM]]
+diff --git a/llvm/test/Transforms/InstSimplify/floating-point-compare.ll b/llvm/test/Transforms/InstSimplify/floating-point-compare.ll
+index 14197232fc7fc..b1786c4d632c2 100644
+--- a/llvm/test/Transforms/InstSimplify/floating-point-compare.ll
++++ b/llvm/test/Transforms/InstSimplify/floating-point-compare.ll
+@@ -222,7 +222,9 @@ define i1 @orderedLessZeroTree(float noundef, float noundef, float noundef, floa
+ 
+ define i1 @orderedLessZero_fdiv(float noundef %x) {
+ ; CHECK-LABEL: @orderedLessZero_fdiv(
+-; CHECK-NEXT:    ret i1 true
++; CHECK-NEXT:    [[D:%.*]] = fdiv float [[X:%.*]], [[X]]
++; CHECK-NEXT:    [[UGE:%.*]] = fcmp uge float [[D]], 0.000000e+00
++; CHECK-NEXT:    ret i1 [[UGE]]
+ ;
+   %d = fdiv float %x, %x
+   %uge = fcmp uge float %d, 0.0
