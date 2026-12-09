@@ -205,15 +205,16 @@ bb.e:                                             ; preds = %bb.d, %bb.c, %._cri
   store ptr %i.am, ptr %i.aj, align 8, !tbaa !114
   store ptr null, ptr %i.al, align 8, !tbaa !114
   %i.an = getelementptr inbounds nuw i8, ptr %3, i64 12 ; 2 uses
-  %i.ao = load i8, ptr %i.an, align 4             ; 3 uses
-  %i.ap = and i8 %i.ao, 3
+  %i.ao = load i8, ptr %i.an, align 4             ; 2 uses
+  %i.ap = and i8 %i.ao, 3                         ; 2 uses
   store i8 %i.ap, ptr %i.ai, align 4
   %i.aq = and i8 %i.ao, -4
   store i8 %i.aq, ptr %i.an, align 4
   %i.ar = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 3 uses
   %i.as = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
   store i32 0, ptr %i.ar, align 8, !tbaa !42
-  %i.at = getelementptr inbounds nuw i8, ptr %4, i64 28
+  %i.at = getelementptr inbounds nuw i8, ptr %4, i64 28 ; 2 uses
+  store i8 0, ptr %i.at, align 4
   %i.au = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 2 uses
   store ptr null, ptr %i.au, align 8, !tbaa !43
   %i.av = load i32, ptr %i.as, align 8, !tbaa !70
@@ -223,6 +224,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c, %._cri
   store ptr null, ptr %i.aw, align 8, !tbaa !114
   %i.ay = getelementptr inbounds nuw i8, ptr %3, i64 28 ; 2 uses
   %i.az = load i8, ptr %i.ay, align 4             ; 2 uses
+  %5 = and i8 %i.az, 3
   %i.ba = and i8 %i.az, -4
   store i8 %i.ba, ptr %i.ay, align 4
   %i.bb = icmp samesign ugt i64 %.1, %1
@@ -298,9 +300,8 @@ bb.k:                                             ; preds = %_ZN6vectorIP4exprLb
   store ptr %i.bw, ptr %i.aj, align 8, !tbaa !114
   %i.bx = getelementptr inbounds nuw i8, ptr %i.bn, i64 12 ; 2 uses
   %i.by = load i8, ptr %i.bx, align 4             ; 2 uses
-  %5 = and i8 %i.by, -4
-  %i.bz = and i8 %i.ao, 3
-  %i.ca = or disjoint i8 %i.bz, %5
+  %i.bz = and i8 %i.by, -4
+  %i.ca = or disjoint i8 %i.ap, %i.bz
   store i8 %i.ca, ptr %i.bx, align 4
   %i.cb = and i8 %i.by, 3
   store i8 %i.cb, ptr %i.ai, align 4
@@ -314,9 +315,8 @@ bb.k:                                             ; preds = %_ZN6vectorIP4exprLb
   store ptr %i.cf, ptr %i.au, align 8, !tbaa !114
   %i.cg = getelementptr inbounds nuw i8, ptr %i.bn, i64 28 ; 2 uses
   %i.ch = load i8, ptr %i.cg, align 4             ; 2 uses
-  %6 = and i8 %i.ch, -4
-  %i.ci = and i8 %i.az, 3
-  %i.cj = or disjoint i8 %i.ci, %6
+  %i.ci = and i8 %i.ch, -4
+  %i.cj = or disjoint i8 %5, %i.ci
   store i8 %i.cj, ptr %i.cg, align 4
   %i.ck = and i8 %i.ch, 3
   store i8 %i.ck, ptr %i.at, align 4
@@ -472,7 +472,6 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 2 uses
-  store i8 0, ptr %i.d, align 4
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
   %i.f = load i32, ptr %i.c, align 8, !tbaa !70   ; 2 uses
   store i32 %i.f, ptr %i.b, align 8, !tbaa !70
@@ -482,7 +481,10 @@ bb.a:
   store ptr %i.h, ptr %i.e, align 8, !tbaa !114
   store ptr null, ptr %i.g, align 8, !tbaa !114
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
-  %i.j = load i8, ptr %i.i, align 4               ; 2 uses
+  %i.j = load i8, ptr %i.i, align 4               ; 3 uses
+  %3 = and i8 %i.j, 2
+  store i8 %3, ptr %i.d, align 4
+  %4 = and i8 %i.j, 3
   %i.k = and i8 %i.j, -4
   store i8 %i.k, ptr %i.i, align 4
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 3 uses
@@ -498,6 +500,7 @@ bb.a:
   store ptr null, ptr %i.q, align 8, !tbaa !114
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 2 uses
   %i.t = load i8, ptr %i.s, align 4               ; 2 uses
+  %5 = and i8 %i.t, 3
   %i.u = and i8 %i.t, -4
   store i8 %i.u, ptr %i.s, align 4
   %i.v = tail call noundef nonnull align 8 dereferenceable(40) ptr @_ZN3opt13weighted_coreaSEOS0_(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr noundef nonnull align 8 dereferenceable(40) %1) #19 ; 0 uses
@@ -530,9 +533,8 @@ _ZN3opt13weighted_coreaSEOS0_.exit:               ; preds = %bb.a, %bb.b
   store ptr %i.ad, ptr %i.e, align 8, !tbaa !114
   %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 12 ; 2 uses
   %i.af = load i8, ptr %i.ae, align 4             ; 2 uses
-  %3 = and i8 %i.af, -4
-  %i.ag = and i8 %i.j, 3
-  %i.ah = or disjoint i8 %i.ag, %3
+  %i.ag = and i8 %i.af, -4
+  %i.ah = or disjoint i8 %4, %i.ag
   store i8 %i.ah, ptr %i.ae, align 4
   %i.ai = and i8 %i.af, 3
   store i8 %i.ai, ptr %i.d, align 4
@@ -546,9 +548,8 @@ _ZN3opt13weighted_coreaSEOS0_.exit:               ; preds = %bb.a, %bb.b
   store ptr %i.am, ptr %i.o, align 8, !tbaa !114
   %i.an = getelementptr inbounds nuw i8, ptr %1, i64 28 ; 2 uses
   %i.ao = load i8, ptr %i.an, align 4             ; 2 uses
-  %4 = and i8 %i.ao, -4
-  %i.ap = and i8 %i.t, 3
-  %i.aq = or disjoint i8 %i.ap, %4
+  %i.ap = and i8 %i.ao, -4
+  %i.aq = or disjoint i8 %5, %i.ap
   store i8 %i.aq, ptr %i.an, align 4
   %i.ar = and i8 %i.ao, 3
   store i8 %i.ar, ptr %i.n, align 4
