@@ -121,24 +121,28 @@ declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #3
 define dso_local double @Random_nextDouble(ptr nofree noundef captures(none) %0) local_unnamed_addr #4 !guid !24 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
-  %1 = load <2 x i32>, ptr %i.a, align 8, !tbaa !8 ; 4 uses
-  %2 = extractelement <2 x i32> %1, i64 0
-  %i.b = sext i32 %2 to i64
+  %1 = load i32, ptr %i.a, align 8, !tbaa !15     ; 3 uses
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 76 ; 2 uses
+  %3 = load i32, ptr %2, align 4, !tbaa !16       ; 3 uses
+  %i.b = sext i32 %1 to i64
   %i.c = getelementptr inbounds [4 x i8], ptr %0, i64 %i.b
   %i.d = load i32, ptr %i.c, align 4, !tbaa !8
-  %3 = extractelement <2 x i32> %1, i64 1
   %i.e = sext i32 %3 to i64
   %i.f = getelementptr inbounds [4 x i8], ptr %0, i64 %i.e ; 2 uses
   %i.g = load i32, ptr %i.f, align 4, !tbaa !8
   %i.h = sub nsw i32 %i.d, %i.g                   ; 3 uses
   %i.i = icmp slt i32 %i.h, 0
-  %i.j = add nsw i32 %i.h, 2147483647
-  %spec.select.a = select i1 %i.i, i32 %i.j, i32 %i.h ; 3 uses
-  store i32 %spec.select.a, ptr %i.f, align 4, !tbaa !8
-  %4 = icmp eq <2 x i32> %1, zeroinitializer
-  %5 = add nsw <2 x i32> %1, splat (i32 -1)
-  %6 = select <2 x i1> %4, <2 x i32> splat (i32 16), <2 x i32> %5
-  store <2 x i32> %6, ptr %i.a, align 8, !tbaa !8
+  %4 = add nsw i32 %i.h, 2147483647
+  %spec.select = select i1 %i.i, i32 %4, i32 %i.h ; 3 uses
+  store i32 %spec.select, ptr %i.f, align 4, !tbaa !8
+  %5 = icmp eq i32 %1, 0
+  %i.j = add nsw i32 %1, -1
+  %spec.select.a = select i1 %5, i32 16, i32 %i.j
+  store i32 %spec.select.a, ptr %i.a, align 8, !tbaa !15
+  %6 = icmp eq i32 %3, 0
+  %7 = add nsw i32 %3, -1
+  %.0 = select i1 %6, i32 16, i32 %7
+  store i32 %.0, ptr %2, align 4, !tbaa !16
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.l = load i32, ptr %i.k, align 8, !tbaa !18
   %.not = icmp eq i32 %i.l, 0
@@ -148,7 +152,7 @@ bb.b:                                             ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 88
   %i.n = load double, ptr %i.m, align 8, !tbaa !19
   %i.o = load double, ptr @dm1, align 8, !tbaa !11
-  %i.p = sitofp i32 %spec.select.a to double
+  %i.p = sitofp i32 %spec.select to double
   %i.q = fmul double %i.o, %i.p
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.s = load double, ptr %i.r, align 8, !tbaa !17
@@ -157,7 +161,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.u = load double, ptr @dm1, align 8, !tbaa !11
-  %i.v = sitofp i32 %spec.select.a to double
+  %i.v = sitofp i32 %spec.select to double
   %i.w = fmul double %i.u, %i.v
   br label %bb.d
 
@@ -180,48 +184,53 @@ bb.a:
 
 .lr.ph:                                           ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 72 ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 76 ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 80
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 88
   %i.h = load double, ptr @dm1, align 8           ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 104
   %wide.trip.count = zext nneg i32 %0 to i64
-  %2 = load <2 x i32>, ptr %i.e, align 8, !tbaa !8
+  %.pre = load i32, ptr %i.e, align 8, !tbaa !15
+  %.pre9 = load i32, ptr %2, align 4, !tbaa !16
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %Random_nextDouble.exit
+  %3 = phi i32 [ %.pre9, %.lr.ph ], [ %.0.i, %Random_nextDouble.exit ] ; 3 uses
+  %4 = phi i32 [ %.pre, %.lr.ph ], [ %spec.select.i.a, %Random_nextDouble.exit ] ; 3 uses
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %Random_nextDouble.exit ] ; 2 uses
-  %3 = phi <2 x i32> [ %2, %.lr.ph ], [ %8, %Random_nextDouble.exit ] ; 4 uses
-  %4 = extractelement <2 x i32> %3, i64 0
   %i.j = sext i32 %4 to i64
   %i.k = getelementptr inbounds [4 x i8], ptr %1, i64 %i.j
   %i.l = load i32, ptr %i.k, align 4, !tbaa !8
-  %5 = extractelement <2 x i32> %3, i64 1
-  %i.m = sext i32 %5 to i64
+  %i.m = sext i32 %3 to i64
   %i.n = getelementptr inbounds [4 x i8], ptr %1, i64 %i.m ; 2 uses
   %i.o = load i32, ptr %i.n, align 4, !tbaa !8
   %i.p = sub nsw i32 %i.l, %i.o                   ; 3 uses
   %i.q = icmp slt i32 %i.p, 0
-  %i.r = add nsw i32 %i.p, 2147483647
-  %spec.select.i.a = select i1 %i.q, i32 %i.r, i32 %i.p ; 3 uses
-  store i32 %spec.select.i.a, ptr %i.n, align 4, !tbaa !8
-  %6 = icmp eq <2 x i32> %3, zeroinitializer
-  %7 = add nsw <2 x i32> %3, splat (i32 -1)
-  %8 = select <2 x i1> %6, <2 x i32> splat (i32 16), <2 x i32> %7 ; 2 uses
-  store <2 x i32> %8, ptr %i.e, align 8, !tbaa !8
+  %5 = add nsw i32 %i.p, 2147483647
+  %spec.select.i = select i1 %i.q, i32 %5, i32 %i.p ; 3 uses
+  store i32 %spec.select.i, ptr %i.n, align 4, !tbaa !8
+  %6 = icmp eq i32 %4, 0
+  %i.r = add nsw i32 %4, -1
+  %spec.select.i.a = select i1 %6, i32 16, i32 %i.r ; 2 uses
+  store i32 %spec.select.i.a, ptr %i.e, align 8, !tbaa !15
+  %7 = icmp eq i32 %3, 0
+  %8 = add nsw i32 %3, -1
+  %.0.i = select i1 %7, i32 16, i32 %8            ; 2 uses
+  store i32 %.0.i, ptr %2, align 4, !tbaa !16
   %i.s = load i32, ptr %i.f, align 8, !tbaa !18
   %.not.i = icmp eq i32 %i.s, 0
   br i1 %.not.i, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.t = load double, ptr %i.g, align 8, !tbaa !19
-  %i.u = sitofp i32 %spec.select.i.a to double
+  %i.u = sitofp i32 %spec.select.i to double
   %i.v = fmul double %i.h, %i.u
   %i.w = load double, ptr %i.i, align 8, !tbaa !17
   %i.x = tail call double @llvm.fmuladd.f64(double %i.v, double %i.w, double %i.t)
   br label %Random_nextDouble.exit
 
 bb.d:                                             ; preds = %bb.b
-  %i.y = sitofp i32 %spec.select.i.a to double
+  %i.y = sitofp i32 %spec.select.i to double
   %i.z = fmul double %i.h, %i.y
   br label %Random_nextDouble.exit
 
@@ -255,6 +264,7 @@ bb.a:
   %i.g = shl nsw i64 %i.f, 3                      ; 2 uses
   %i.h = icmp sgt i32 %1, 0
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 72 ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 76 ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 80
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 88
   %i.l = load double, ptr @dm1, align 8           ; 2 uses
@@ -275,43 +285,47 @@ bb.a:
   br i1 %i.p, label %.split.us, label %.preheader.us.preheader
 
 .preheader.us.preheader:                          ; preds = %.lr.ph25.split.us
-  %3 = load <2 x i32>, ptr %i.i, align 8, !tbaa !8
+  %.pre = load i32, ptr %i.i, align 8, !tbaa !15
+  %.pre39 = load i32, ptr %3, align 4, !tbaa !16
   br label %.preheader.us
 
 .preheader.us:                                    ; preds = %.preheader.us.preheader, %Random_nextDouble.exit.us
+  %4 = phi i32 [ %.pre39, %.preheader.us.preheader ], [ %.0.i.us, %Random_nextDouble.exit.us ] ; 3 uses
+  %5 = phi i32 [ %.pre, %.preheader.us.preheader ], [ %spec.select.i.us.a, %Random_nextDouble.exit.us ] ; 3 uses
   %indvars.iv29 = phi i64 [ 0, %.preheader.us.preheader ], [ %indvars.iv.next30, %Random_nextDouble.exit.us ] ; 2 uses
-  %4 = phi <2 x i32> [ %3, %.preheader.us.preheader ], [ %9, %Random_nextDouble.exit.us ] ; 4 uses
-  %5 = extractelement <2 x i32> %4, i64 0
   %i.q = sext i32 %5 to i64
   %i.r = getelementptr inbounds [4 x i8], ptr %2, i64 %i.q
   %i.s = load i32, ptr %i.r, align 4, !tbaa !8
-  %6 = extractelement <2 x i32> %4, i64 1
-  %i.t = sext i32 %6 to i64
+  %i.t = sext i32 %4 to i64
   %i.u = getelementptr inbounds [4 x i8], ptr %2, i64 %i.t ; 2 uses
   %i.v = load i32, ptr %i.u, align 4, !tbaa !8
   %i.w = sub nsw i32 %i.s, %i.v                   ; 3 uses
   %i.x = icmp slt i32 %i.w, 0
-  %i.y = add nsw i32 %i.w, 2147483647
-  %spec.select.i.us.a = select i1 %i.x, i32 %i.y, i32 %i.w ; 3 uses
-  store i32 %spec.select.i.us.a, ptr %i.u, align 4, !tbaa !8
-  %7 = icmp eq <2 x i32> %4, zeroinitializer
-  %8 = add nsw <2 x i32> %4, splat (i32 -1)
-  %9 = select <2 x i1> %7, <2 x i32> splat (i32 16), <2 x i32> %8 ; 2 uses
-  store <2 x i32> %9, ptr %i.i, align 8, !tbaa !8
+  %6 = add nsw i32 %i.w, 2147483647
+  %spec.select.i.us = select i1 %i.x, i32 %6, i32 %i.w ; 3 uses
+  store i32 %spec.select.i.us, ptr %i.u, align 4, !tbaa !8
+  %7 = icmp eq i32 %5, 0
+  %i.y = add nsw i32 %5, -1
+  %spec.select.i.us.a = select i1 %7, i32 16, i32 %i.y ; 2 uses
+  store i32 %spec.select.i.us.a, ptr %i.i, align 8, !tbaa !15
+  %8 = icmp eq i32 %4, 0
+  %9 = add nsw i32 %4, -1
+  %.0.i.us = select i1 %8, i32 16, i32 %9         ; 2 uses
+  store i32 %.0.i.us, ptr %3, align 4, !tbaa !16
   %i.z = load i32, ptr %i.j, align 8, !tbaa !18
   %.not.i.us = icmp eq i32 %i.z, 0
   br i1 %.not.i.us, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %.preheader.us
   %i.aa = load double, ptr %i.k, align 8, !tbaa !19
-  %i.ab = sitofp i32 %spec.select.i.us.a to double
+  %i.ab = sitofp i32 %spec.select.i.us to double
   %i.ac = fmul double %i.l, %i.ab
   %i.ad = load double, ptr %i.m, align 8, !tbaa !17
   %i.ae = tail call double @llvm.fmuladd.f64(double %i.ac, double %i.ad, double %i.aa)
   br label %Random_nextDouble.exit.us
 
 bb.c:                                             ; preds = %.preheader.us
-  %i.af = sitofp i32 %spec.select.i.us.a to double
+  %i.af = sitofp i32 %spec.select.i.us to double
   %i.ag = fmul double %i.l, %i.af
   br label %Random_nextDouble.exit.us
 
