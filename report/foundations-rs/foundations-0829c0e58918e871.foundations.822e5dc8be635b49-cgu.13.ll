@@ -205,11 +205,11 @@ _RNvMsf_NtNtCs3oUPovFnLWP_4core3str4iterINtB5_13SplitInternalcE4nextCsbaWXNhtWAp
   %.sroa.03.0 = phi i8 [ 0, %bb.a ], [ %.sroa.443.0.ph431, %_RNvMNtNtCs3oUPovFnLWP_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit ], [ %.sroa.443.1, %_RNvMNtNtCs3oUPovFnLWP_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit.thread ], !dbg !15303
   ret i8 %.sroa.03.0, !dbg !15304
 
-_RNvMsf_NtNtCs3oUPovFnLWP_4core3str4iterINtB5_13SplitInternalcE4nextCsbaWXNhtWAp9_11foundations.exit139.thread272: ; preds = %bb.h, %.preheader.i.i.i134, %bb.i, %bb.j, %bb.g
-  %.sroa.19.0 = phi i8 [ 1, %bb.i ], [ 1, %bb.g ], [ 0, %bb.j ], [ 1, %.preheader.i.i.i134 ], [ 1, %bb.h ], !dbg !15305 ; 2 uses
-  %.sroa.9.0.a = phi i64 [ %i.as, %bb.i ], [ %.sroa.4.1.i, %bb.g ], [ %i.as, %bb.j ], [ %.sroa.4.1.i, %.preheader.i.i.i134 ], [ %.sroa.4.1.i, %bb.h ], !dbg !15306
-  %.sroa.0697.0 = phi i64 [ 0, %bb.i ], [ 0, %bb.g ], [ %i.as, %bb.j ], [ 0, %.preheader.i.i.i134 ], [ 0, %bb.h ], !dbg !15305
-  %.sroa.4.1.i125266 = phi i64 [ %.sroa.4.1.i, %bb.i ], [ %.sroa.4.1.i, %bb.g ], [ %i.au, %bb.j ], [ %.sroa.4.1.i, %.preheader.i.i.i134 ], [ %.sroa.4.1.i, %bb.h ]
+_RNvMsf_NtNtCs3oUPovFnLWP_4core3str4iterINtB5_13SplitInternalcE4nextCsbaWXNhtWAp9_11foundations.exit139.thread272: ; preds = %bb.h, %bb.g, %.preheader.i.i.i134, %bb.i, %bb.j
+  %.sroa.9.0 = phi i64 [ %i.as, %bb.j ], [ %.sroa.4.1.i, %bb.h ], [ %.sroa.4.1.i, %.preheader.i.i.i134 ], [ %.sroa.4.1.i, %bb.g ], [ %i.as, %bb.i ], !dbg !15305
+  %.sroa.9.0.a = phi i64 [ %i.as, %bb.j ], [ 0, %bb.i ], [ 0, %.preheader.i.i.i134 ], [ 0, %bb.g ], [ 0, %bb.h ], !dbg !15306
+  %.sroa.16696.0 = phi i8 [ 0, %bb.j ], [ 1, %bb.i ], [ 1, %.preheader.i.i.i134 ], [ 1, %bb.g ], [ 1, %bb.h ], !dbg !15306 ; 2 uses
+  %.sroa.4.1.i125266 = phi i64 [ %i.au, %bb.j ], [ %.sroa.4.1.i, %bb.i ], [ %.sroa.4.1.i, %.preheader.i.i.i134 ], [ %.sroa.4.1.i, %bb.g ], [ %.sroa.4.1.i, %bb.h ]
   %i.ax = tail call { ptr, i64 } @_RINvMNtCs3oUPovFnLWP_4core3stre12trim_matchesNvMNtNtB5_4char7methodsc13is_whitespaceECsbaWXNhtWAp9_11foundations(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.0.1.i, i64 noundef %.sroa.4.1.i125266), !dbg !15307 ; 2 uses
   %i.ay = extractvalue { ptr, i64 } %i.ax, 0, !dbg !15307 ; 15 uses
   %i.az = extractvalue { ptr, i64 } %i.ax, 1, !dbg !15307 ; 2 uses
@@ -221,18 +221,18 @@ _RNvMsf_NtNtCs3oUPovFnLWP_4core3str4iterINtB5_13SplitInternalcE4nextCsbaWXNhtWAp
 
 bb.k:                                             ; preds = %_RNvMsf_NtNtCs3oUPovFnLWP_4core3str4iterINtB5_13SplitInternalcE4nextCsbaWXNhtWAp9_11foundations.exit139.thread272
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !dbg !15311
-  store i64 %.sroa.0697.0, ptr %i.a, align 8, !dbg !15311
+  store i64 %.sroa.9.0.a, ptr %i.a, align 8, !dbg !15311
   store i64 %.sroa.4.1.i, ptr %.sroa.6698.0..sroa_idx, align 8, !dbg !15311
   store ptr %.sroa.0.1.i, ptr %.sroa.7699.0..sroa_idx, align 8, !dbg !15311
   store i64 %.sroa.4.1.i, ptr %.sroa.8.0..sroa_idx, align 8, !dbg !15311
-  store i64 %.sroa.9.0.a, ptr %.sroa.9.0..sroa_idx, align 8, !dbg !15311
+  store i64 %.sroa.9.0, ptr %.sroa.9.0..sroa_idx, align 8, !dbg !15311
   store i64 %.sroa.4.1.i, ptr %.sroa.13700.0..sroa_idx, align 8, !dbg !15311
   store i32 59, ptr %.sroa.14701.0..sroa_idx, align 8, !dbg !15311
   store i32 59, ptr %.sroa.16702.0..sroa_idx, align 4, !dbg !15311
   store i8 1, ptr %.sroa.17.0..sroa_idx, align 8, !dbg !15311
   store i8 1, ptr %.sroa.18704.0..sroa_idx, align 8, !dbg !15311
-  store i8 %.sroa.19.0, ptr %.sroa.19.0..sroa_idx, align 1, !dbg !15311
-  %i.bb = trunc nuw i8 %.sroa.19.0 to i1, !dbg !15312
+  store i8 %.sroa.16696.0, ptr %.sroa.19.0..sroa_idx, align 1, !dbg !15311
+  %i.bb = trunc nuw i8 %.sroa.16696.0 to i1, !dbg !15312
   br i1 %i.bb, label %.outer._crit_edge, label %.lr.ph.lr.ph, !dbg !15312
 
 .lr.ph.lr.ph:                                     ; preds = %bb.k
@@ -635,8 +635,8 @@ begin_hunk_1_@llvm.umin.i128
 !15302 = !DILocation(line: 463, column: 28, scope: !63, inlinedAt: !14968)
 !15303 = !DILocation(line: 0, scope: !14937)
 !15304 = !DILocation(line: 136, column: 2, scope: !14937)
-!15305 = !DILocation(line: 0, scope: !14964)
-!15306 = !DILocation(line: 0, scope: !52, inlinedAt: !14968)
+!15305 = !DILocation(line: 0, scope: !52, inlinedAt: !14968)
+!15306 = !DILocation(line: 0, scope: !14964)
 !15307 = !DILocation(line: 2188, column: 14, scope: !14989, inlinedAt: !15164)
 !15308 = !DILocation(line: 1579, column: 26, scope: !14995, inlinedAt: !14996)
 !15309 = !DILocation(line: 1579, column: 16, scope: !14995, inlinedAt: !14996)

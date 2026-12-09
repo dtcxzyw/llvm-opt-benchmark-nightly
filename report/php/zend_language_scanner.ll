@@ -204,7 +204,7 @@ bb.cdn:                                           ; preds = %switch.early.test63
   %i.gfe = trunc i64 %i.gfd to i32
   store i32 %i.gfe, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 16), align 8, !tbaa !49
   %i.gff = and i64 %i.gfd, 4294967295
-  %i.gfg = tail call fastcc i32 @zend_scan_escape_string(ptr noundef %0, ptr noundef nonnull %i.y, i64 noundef %i.gff, i8 noundef signext 96)
+  %i.gfg = tail call fastcc i32 @zend_scan_escape_string(ptr noundef %0, ptr noundef %i.y, i64 noundef %i.gff, i8 noundef signext 96)
   %i.gfh = icmp eq i32 %i.gfg, 0
   br i1 %i.gfh, label %.thread6564, label %bb.cdo, !prof !130
 

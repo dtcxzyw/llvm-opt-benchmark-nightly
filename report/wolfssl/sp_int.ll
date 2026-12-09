@@ -205,19 +205,19 @@ _sp_copy.exit223.thread:                          ; preds = %sp_rshb.exit, %sp_r
   br label %.sink.split
 
 _sp_copy.exit223:                                 ; preds = %bb.ax, %sp_rshb.exit
-  %i.sf = phi i16 [ %i.sc, %sp_rshb.exit ], [ %.pr.pre, %bb.ax ]
+  %i.sf = phi i16 [ %.pr.pre, %bb.ax ], [ %i.sc, %sp_rshb.exit ]
+  %.pre.i222.pr = load i16, ptr %i.dc, align 8, !tbaa !40 ; 3 uses
   %i.sg = zext i16 %i.sf to i64
   %i.sh = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.si = getelementptr inbounds nuw i8, ptr %i.dc, i64 8
   %i.sj = shl nuw nsw i64 %i.sg, 3
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %i.sh, ptr noundef nonnull readonly align 8 dereferenceable(1) %i.si, i64 %i.sj, i1 false)
-  %.pre.i222 = load i16, ptr %i.dc, align 8, !tbaa !40 ; 3 uses
-  store i16 %.pre.i222, ptr %3, align 8, !tbaa !40
-  %.not144 = icmp eq i16 %.pre.i222, 0
+  store i16 %.pre.i222.pr, ptr %3, align 8, !tbaa !40
+  %.not144 = icmp eq i16 %.pre.i222.pr, 0
   br i1 %.not144, label %bb.bb, label %bb.ay
 
 bb.ay:                                            ; preds = %_sp_copy.exit223
-  %i.sk = zext i16 %.pre.i222 to i64
+  %i.sk = zext i16 %.pre.i222.pr to i64
   br label %bb.ba
 
 bb.az:                                            ; preds = %bb.ba

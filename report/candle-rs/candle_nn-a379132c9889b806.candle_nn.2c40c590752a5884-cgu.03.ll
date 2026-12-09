@@ -205,9 +205,9 @@ bb.f:                                             ; preds = %bb.e
   br i1 %.not.i.i, label %.lr.ph.i, label %.loopexit, !llvm.loop !1144
 
 .split28.i.i:                                     ; preds = %.lr.ph.i, %.lr.ph.i.preheader, %bb.f, %.split.us.i.i, %bb.d
-  %.sroa.9.0.copyload27 = phi i64 [ %.promoted24.i.i, %bb.d ], [ %.promoted24.i.i, %bb.f ], [ %.promoted24.i.i, %.split.us.i.i ], [ 0, %.lr.ph.i.preheader ], [ 0, %.lr.ph.i ]
-  %.val.i.i25 = phi i64 [ %.promoted26.i.i, %bb.d ], [ %.promoted26.i.i, %bb.f ], [ %.promoted26.i.i, %.split.us.i.i ], [ %umax.i.i, %.lr.ph.i.preheader ], [ %umax.i.i, %.lr.ph.i ]
-  %.val3.i.i.i21 = phi i64 [ %.promoted25.i.i, %bb.d ], [ %.promoted25.i.i, %bb.f ], [ %.promoted25.i.i, %.split.us.i.i ], [ 0, %.lr.ph.i.preheader ], [ 0, %.lr.ph.i ]
+  %.sroa.9.0.copyload27 = phi i64 [ %.promoted26.i.i, %bb.d ], [ %.promoted26.i.i, %bb.f ], [ %.promoted26.i.i, %.split.us.i.i ], [ %umax.i.i, %.lr.ph.i.preheader ], [ %umax.i.i, %.lr.ph.i ]
+  %.val.i.i25 = phi i64 [ %.promoted25.i.i, %bb.d ], [ %.promoted25.i.i, %bb.f ], [ %.promoted25.i.i, %.split.us.i.i ], [ 0, %.lr.ph.i.preheader ], [ 0, %.lr.ph.i ]
+  %.val3.i.i.i21 = phi i64 [ %.promoted24.i.i, %bb.d ], [ %.promoted24.i.i, %bb.f ], [ %.promoted24.i.i, %.split.us.i.i ], [ 0, %.lr.ph.i.preheader ], [ 0, %.lr.ph.i ]
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.t = load i64, ptr %i.s, align 8, !range !8, !alias.scope !1209, !noundef !9
   %i.u = trunc nuw i64 %i.t to i1
@@ -260,9 +260,9 @@ bb.h:                                             ; preds = %bb.g
 _RINvMNtCsf3Ta7LF998c_4core6optionINtB3_6OptionRINtNtNtNtB5_4iter8adapters3map3MapINtNtNtB5_3ops5range5RangejENCNCNvNtNtCs3NyA1pFSltE_9candle_nn9attention6varlen24create_causal_mask_batch00EE6map_orTjIBw_jEENvYBJ_NtNtNtBQ_6traits8iterator8Iterator9size_hintEB1T_.exit.i.i: ; preds = %bb.h, %.loopexit
   %.sroa.3.0.i2.pn.i.i.ph40 = phi float [ %..i.i.i.i.i.i, %.loopexit ], [ %..i.i.i.i7.i.i, %bb.h ]
   %i.ai = phi i64 [ 1, %.loopexit ], [ 0, %bb.h ] ; 2 uses
-  %.sroa.13.0.copyload39 = phi i64 [ %.val3.i.i.i20, %.loopexit ], [ %.val3.i.i.i21, %bb.h ] ; 2 uses
-  %.sroa.31.0.copyload36 = phi i64 [ %.val.i.i24, %.loopexit ], [ %.val.i.i25, %bb.h ] ; 3 uses
-  %.sroa.9.0.copyload34 = phi i64 [ %i.af, %.loopexit ], [ %.sroa.9.0.copyload27, %bb.h ] ; 2 uses
+  %.sroa.13.0.copyload39 = phi i64 [ %i.af, %.loopexit ], [ %.val3.i.i.i21, %bb.h ] ; 2 uses
+  %.sroa.31.0.copyload36 = phi i64 [ %.val3.i.i.i20, %.loopexit ], [ %.val.i.i25, %bb.h ] ; 2 uses
+  %.sroa.9.0.copyload34 = phi i64 [ %.val.i.i24, %.loopexit ], [ %.sroa.9.0.copyload27, %bb.h ] ; 3 uses
   %.sroa.7.0.i.i = phi i64 [ %spec.select.i.i.i.i.i.i, %.loopexit ], [ 0, %bb.h ] ; 2 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.ak = load i64, ptr %i.aj, align 8, !range !8, !alias.scope !1222, !noundef !9
@@ -282,7 +282,7 @@ _RINvMNtCsf3Ta7LF998c_4core6optionINtB3_6OptionRINtNtNtNtB5_4iter8adapters3map3M
   %i.ao = tail call i64 @llvm.uadd.sat.i64(i64 %.sroa.7.0.i.i, i64 %.sroa.8.0.i.i)
   %i.ap = getelementptr inbounds nuw i8, ptr %1, i64 104
   %.val58.i.i = load i64, ptr %i.ap, align 8
-  %.not77.i.i = icmp ugt i64 %.val58.i.i, %.sroa.31.0.copyload36
+  %.not77.i.i = icmp ugt i64 %.val58.i.i, %.sroa.9.0.copyload34
   %or.cond42 = select i1 %.not.i.i.i, i1 %.not77.i.i, i1 false ; 2 uses
   %i.aq = add i64 %.sroa.8.0.i.i, %.sroa.7.0.i.i
   %.sink79.i.i.sroa.phi = select i1 %or.cond42, ptr %.sroa.5, ptr %.sroa.7
@@ -337,13 +337,13 @@ bb.k:                                             ; preds = %_RNvMs_NtCsgCecv3eZ
   %.sroa.23.0 = phi i64 [ %.sroa.23.0.copyload, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs3NyA1pFSltE_9candle_nn.exit ], [ %.sroa.23.1, %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecfE7reserveCs3NyA1pFSltE_9candle_nn.exit.i.i ] ; 4 uses
   %.sroa.19.0 = phi i64 [ %.sroa.19.0.copyload, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs3NyA1pFSltE_9candle_nn.exit ], [ %.sroa.19.2, %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecfE7reserveCs3NyA1pFSltE_9candle_nn.exit.i.i ] ; 5 uses
   %.sroa.16.0 = phi i64 [ %.sroa.16.0.copyload, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs3NyA1pFSltE_9candle_nn.exit ], [ %.sroa.16.2, %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecfE7reserveCs3NyA1pFSltE_9candle_nn.exit.i.i ] ; 5 uses
-  %.val.i.i41.i.i = phi i64 [ %.sroa.31.0.copyload36, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs3NyA1pFSltE_9candle_nn.exit ], [ %.val.i.i.i.i, %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecfE7reserveCs3NyA1pFSltE_9candle_nn.exit.i.i ] ; 5 uses
-  %.val3.i.i.i36.i.i = phi i64 [ %.sroa.13.0.copyload39, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs3NyA1pFSltE_9candle_nn.exit ], [ %.val3.i.i.i.i.i9, %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecfE7reserveCs3NyA1pFSltE_9candle_nn.exit.i.i ] ; 5 uses
-  %.val.i.i.i33.i.i = phi i64 [ %.sroa.9.0.copyload34, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs3NyA1pFSltE_9candle_nn.exit ], [ %.val.i.i.i.i.i10, %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecfE7reserveCs3NyA1pFSltE_9candle_nn.exit.i.i ] ; 3 uses
+  %.val.i.i41.i.i = phi i64 [ %.sroa.9.0.copyload34, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs3NyA1pFSltE_9candle_nn.exit ], [ %.val.i.i.i.i, %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecfE7reserveCs3NyA1pFSltE_9candle_nn.exit.i.i ] ; 5 uses
+  %.val3.i.i.i36.i.i = phi i64 [ %.sroa.31.0.copyload36, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs3NyA1pFSltE_9candle_nn.exit ], [ %.val3.i.i.i.i.i9, %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecfE7reserveCs3NyA1pFSltE_9candle_nn.exit.i.i ] ; 5 uses
+  %.val.i.i.i33.i.i = phi i64 [ %.sroa.13.0.copyload39, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs3NyA1pFSltE_9candle_nn.exit ], [ %.val.i.i.i.i.i10, %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecfE7reserveCs3NyA1pFSltE_9candle_nn.exit.i.i ] ; 3 uses
   %i.bd = phi i64 [ %i.ai, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs3NyA1pFSltE_9candle_nn.exit ], [ %i.bu, %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecfE7reserveCs3NyA1pFSltE_9candle_nn.exit.i.i ] ; 4 uses
-  %.promoted26.i.i.i.i = phi i64 [ %.sroa.31.0.copyload36, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs3NyA1pFSltE_9candle_nn.exit ], [ %.promoted26.i.i27.i.i, %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecfE7reserveCs3NyA1pFSltE_9candle_nn.exit.i.i ] ; 9 uses
-  %.promoted25.i.i.i.i = phi i64 [ %.sroa.13.0.copyload39, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs3NyA1pFSltE_9candle_nn.exit ], [ %.promoted25.i.i20.i.i, %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecfE7reserveCs3NyA1pFSltE_9candle_nn.exit.i.i ] ; 7 uses
-  %.promoted24.i.i.i.i = phi i64 [ %.sroa.9.0.copyload34, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs3NyA1pFSltE_9candle_nn.exit ], [ %.promoted24.i.i15.i.i, %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecfE7reserveCs3NyA1pFSltE_9candle_nn.exit.i.i ] ; 7 uses
+  %.promoted26.i.i.i.i = phi i64 [ %.sroa.9.0.copyload34, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs3NyA1pFSltE_9candle_nn.exit ], [ %.promoted26.i.i27.i.i, %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecfE7reserveCs3NyA1pFSltE_9candle_nn.exit.i.i ] ; 9 uses
+  %.promoted25.i.i.i.i = phi i64 [ %.sroa.31.0.copyload36, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs3NyA1pFSltE_9candle_nn.exit ], [ %.promoted25.i.i20.i.i, %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecfE7reserveCs3NyA1pFSltE_9candle_nn.exit.i.i ] ; 7 uses
+  %.promoted24.i.i.i.i = phi i64 [ %.sroa.13.0.copyload39, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs3NyA1pFSltE_9candle_nn.exit ], [ %.promoted24.i.i15.i.i, %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecfE7reserveCs3NyA1pFSltE_9candle_nn.exit.i.i ] ; 7 uses
   %.promoted.i.i.i.i = phi i64 [ %i.ai, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs3NyA1pFSltE_9candle_nn.exit ], [ %.promoted.i.i9.i.i, %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecfE7reserveCs3NyA1pFSltE_9candle_nn.exit.i.i ] ; 2 uses
   br i1 %.not.i.i.i, label %.split.preheader.i.i.i.i, label %.split.us.i.i.i.i
 

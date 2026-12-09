@@ -202,13 +202,13 @@ sign_and_set_auth_headers.exit:                   ; preds = %bb.ds, %bb.ef
   %.060117 = phi ptr [ null, %bb.dp ], [ %i.kw, %sign_and_set_auth_headers.exit ], [ null, %select.unfold102 ], [ null, %.thread89 ], [ null, %bb.aw ], [ null, %bb.ar ], [ null, %parse_sigv4_params.exit ]
   %.062115 = phi ptr [ null, %bb.dp ], [ %i.kq, %sign_and_set_auth_headers.exit ], [ null, %select.unfold102 ], [ null, %.thread89 ], [ null, %bb.aw ], [ null, %bb.ar ], [ null, %parse_sigv4_params.exit ]
   %.064113 = phi ptr [ null, %bb.dp ], [ %i.kh, %sign_and_set_auth_headers.exit ], [ null, %select.unfold102 ], [ null, %.thread89 ], [ null, %bb.aw ], [ null, %bb.ar ], [ null, %parse_sigv4_params.exit ]
-  %.066101112 = phi ptr [ %.167, %bb.dp ], [ %.167, %sign_and_set_auth_headers.exit ], [ %.167, %select.unfold102 ], [ null, %.thread89 ], [ null, %bb.aw ], [ null, %bb.ar ], [ null, %parse_sigv4_params.exit ]
-  %.07299 = phi ptr [ %.476, %bb.dp ], [ %.476, %sign_and_set_auth_headers.exit ], [ %.476, %select.unfold102 ], [ null, %.thread89 ], [ null, %bb.aw ], [ null, %bb.ar ], [ null, %parse_sigv4_params.exit ]
+  %.066101112 = phi ptr [ %.476, %bb.dp ], [ %.476, %sign_and_set_auth_headers.exit ], [ %.476, %select.unfold102 ], [ null, %.thread89 ], [ null, %bb.aw ], [ null, %bb.ar ], [ null, %parse_sigv4_params.exit ]
+  %.07299 = phi ptr [ %.167, %bb.dp ], [ %.167, %sign_and_set_auth_headers.exit ], [ %.167, %select.unfold102 ], [ null, %.thread89 ], [ null, %bb.aw ], [ null, %bb.ar ], [ null, %parse_sigv4_params.exit ]
   %.4 = phi i32 [ 27, %bb.dp ], [ %.054.i, %sign_and_set_auth_headers.exit ], [ %.0.i36, %select.unfold102 ], [ %.0.i.ph, %.thread89 ], [ %i.dh, %bb.aw ], [ %i.cx, %bb.ar ], [ %.1.i, %parse_sigv4_params.exit ]
   call void @curlx_dyn_free(ptr noundef nonnull %9) #7
   call void @curlx_dyn_free(ptr noundef nonnull %10) #7
   %i.nj = load ptr, ptr @Curl_cfree, align 8, !tbaa !112
-  call void %i.nj(ptr noundef %.066101112) #7
+  call void %i.nj(ptr noundef %.07299) #7
   %i.nk = load ptr, ptr @Curl_cfree, align 8, !tbaa !112
   call void %i.nk(ptr noundef %.064113) #7
   %i.nl = load ptr, ptr @Curl_cfree, align 8, !tbaa !112
@@ -216,7 +216,7 @@ sign_and_set_auth_headers.exit:                   ; preds = %bb.ds, %bb.ef
   %i.nm = load ptr, ptr @Curl_cfree, align 8, !tbaa !112
   call void %i.nm(ptr noundef %.060117) #7
   %i.nn = load ptr, ptr @Curl_cfree, align 8, !tbaa !112
-  call void %i.nn(ptr noundef %.07299) #7
+  call void %i.nn(ptr noundef %.066101112) #7
   br label %bb.eg
 
 bb.eg:                                            ; preds = %bb.c, %.thread104, %bb.b

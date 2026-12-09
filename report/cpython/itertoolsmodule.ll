@@ -204,8 +204,8 @@ bb.k:                                             ; preds = %bb.j
   br label %.thread68.i
 
 .thread68.i:                                      ; preds = %bb.f, %.thread143, %.split, %.thread42, %bb.k, %bb.j, %.critedge, %bb.i, %.thread163
-  %.not53.i7076 = phi i1 [ %.not53.i161, %bb.k ], [ %.not53.i161, %bb.j ], [ %.not53.i161, %.critedge ], [ true, %.thread163 ], [ false, %bb.i ], [ true, %.thread42 ], [ false, %.split ], [ false, %.thread143 ], [ true, %bb.f ]
-  %.050 = phi ptr [ %.04968138148151, %bb.k ], [ %.04968138148151, %bb.j ], [ %.04968138148151, %.critedge ], [ null, %.thread163 ], [ %i.p, %bb.i ], [ null, %.thread42 ], [ %i.t, %.split ], [ %i.p, %.thread143 ], [ null, %bb.f ]
+  %.0496779 = phi ptr [ %.04968138148151, %bb.k ], [ %.04968138148151, %bb.j ], [ %.04968138148151, %.critedge ], [ null, %.thread163 ], [ %i.p, %bb.i ], [ null, %.thread42 ], [ %i.t, %.split ], [ %i.p, %.thread143 ], [ null, %bb.f ]
+  %.not53.i6975 = phi i1 [ %.not53.i161, %bb.k ], [ %.not53.i161, %bb.j ], [ %.not53.i161, %.critedge ], [ true, %.thread163 ], [ false, %bb.i ], [ true, %.thread42 ], [ false, %.split ], [ false, %.thread143 ], [ true, %bb.f ]
   %.040.i = phi ptr [ %i.n, %bb.k ], [ %i.n, %bb.j ], [ %i.n, %.critedge ], [ %i.n, %.thread163 ], [ %i.n, %bb.i ], [ getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 14296), %.thread42 ], [ getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 14296), %.split ], [ %i.n, %.thread143 ], [ getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 14296), %bb.f ] ; 9 uses
   %.027.shrunk.i = phi i1 [ false, %bb.k ], [ true, %bb.j ], [ true, %.critedge ], [ false, %.thread163 ], [ false, %bb.i ], [ true, %.thread42 ], [ %i.ag, %.split ], [ false, %.thread143 ], [ true, %bb.f ]
   %.0.i = phi i64 [ -1, %bb.k ], [ -1, %bb.j ], [ %i.ak, %.critedge ], [ 0, %.thread163 ], [ 0, %bb.i ], [ 0, %.thread42 ], [ 0, %.split ], [ 0, %.thread143 ], [ 0, %bb.f ] ; 3 uses
@@ -219,7 +219,7 @@ bb.l:                                             ; preds = %.thread68.i
   br label %Py_INCREF.exit63.i
 
 Py_INCREF.exit63.i:                               ; preds = %bb.l, %.thread68.i
-  %spec.select.i = select i1 %.not53.i7076, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 14328), ptr %.050 ; 7 uses
+  %spec.select.i = select i1 %.not53.i6975, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 14328), ptr %.0496779 ; 7 uses
   %i.aq = load i32, ptr %spec.select.i, align 8, !tbaa !240 ; 2 uses
   %i.ar = icmp ugt i32 %i.aq, -1073741825
   br i1 %i.ar, label %Py_INCREF.exit.i, label %bb.m

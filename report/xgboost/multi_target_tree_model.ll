@@ -204,17 +204,17 @@ bb.fq:                                            ; preds = %.body104
   br label %.body98
 
 .body98:                                          ; preds = %bb.fq, %.body104, %bb.s
-  %.sroa.22762.7 = phi ptr [ %.sroa.22762.6, %bb.fq ], [ %.sroa.22762.118849941149, %bb.s ], [ %.sroa.22762.6, %.body104 ] ; 2 uses
-  %.sroa.8753.7 = phi ptr [ %.sroa.8753.6, %bb.fq ], [ %.sroa.8753.119159921151, %bb.s ], [ %.sroa.8753.6, %.body104 ] ; 2 uses
-  %.sroa.8734.7 = phi ptr [ %.sroa.8734.6, %bb.fq ], [ %.sroa.8734.1010041139, %bb.s ], [ %.sroa.8734.6, %.body104 ] ; 2 uses
-  %.sroa.22743.7 = phi ptr [ %.sroa.22743.6, %bb.fq ], [ %.sroa.18741.010351137, %bb.s ], [ %.sroa.22743.6, %.body104 ] ; 2 uses
-  %.sroa.8715.7 = phi ptr [ %.sroa.8715.6, %bb.fq ], [ %.sroa.8715.91153, %bb.s ], [ %.sroa.8715.6, %.body104 ] ; 2 uses
-  %.sroa.22724.7 = phi ptr [ %.sroa.22724.6, %bb.fq ], [ %.sroa.22724.91185, %bb.s ], [ %.sroa.22724.6, %.body104 ]
-  %.sroa.8696.7 = phi ptr [ %.sroa.8696.6, %bb.fq ], [ %.sroa.8696.8, %bb.s ], [ %.sroa.8696.6, %.body104 ] ; 3 uses
-  %.sroa.22705.7 = phi ptr [ %.sroa.22705.6, %bb.fq ], [ %.sroa.18703.0, %bb.s ], [ %.sroa.22705.6, %.body104 ]
-  %.sroa.22781.7 = phi ptr [ %.sroa.22781.6, %bb.fq ], [ %.sroa.22781.128038809981145, %bb.s ], [ %.sroa.22781.6, %.body104 ] ; 2 uses
-  %.sroa.8772.7 = phi ptr [ %.sroa.8772.6, %bb.fq ], [ %.sroa.8772.1283587610021141, %bb.s ], [ %.sroa.8772.6, %.body104 ] ; 2 uses
-  %.pn52.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn52.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.fq ], [ %i.ci, %bb.s ], [ %.pn52.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %.body104 ] ; 2 uses
+  %.sroa.22762.7 = phi ptr [ %.sroa.22762.118849941149, %bb.s ], [ %.sroa.22762.6, %bb.fq ], [ %.sroa.22762.6, %.body104 ] ; 2 uses
+  %.sroa.8753.7 = phi ptr [ %.sroa.8753.119159921151, %bb.s ], [ %.sroa.8753.6, %bb.fq ], [ %.sroa.8753.6, %.body104 ] ; 2 uses
+  %.sroa.8734.7 = phi ptr [ %.sroa.8734.1010041139, %bb.s ], [ %.sroa.8734.6, %bb.fq ], [ %.sroa.8734.6, %.body104 ] ; 2 uses
+  %.sroa.22743.7 = phi ptr [ %.sroa.18741.010351137, %bb.s ], [ %.sroa.22743.6, %bb.fq ], [ %.sroa.22743.6, %.body104 ] ; 2 uses
+  %.sroa.8715.7 = phi ptr [ %.sroa.8715.91153, %bb.s ], [ %.sroa.8715.6, %bb.fq ], [ %.sroa.8715.6, %.body104 ] ; 2 uses
+  %.sroa.22724.7 = phi ptr [ %.sroa.22724.91185, %bb.s ], [ %.sroa.22724.6, %bb.fq ], [ %.sroa.22724.6, %.body104 ]
+  %.sroa.8696.7 = phi ptr [ %.sroa.8696.8, %bb.s ], [ %.sroa.8696.6, %bb.fq ], [ %.sroa.8696.6, %.body104 ] ; 3 uses
+  %.sroa.22705.7 = phi ptr [ %.sroa.18703.0, %bb.s ], [ %.sroa.22705.6, %bb.fq ], [ %.sroa.22705.6, %.body104 ]
+  %.sroa.22781.7 = phi ptr [ %.sroa.22781.128038809981145, %bb.s ], [ %.sroa.22781.6, %bb.fq ], [ %.sroa.22781.6, %.body104 ] ; 2 uses
+  %.sroa.8772.7 = phi ptr [ %.sroa.8772.1283587610021141, %bb.s ], [ %.sroa.8772.6, %bb.fq ], [ %.sroa.8772.6, %.body104 ] ; 2 uses
+  %.pn52.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %i.ci, %bb.s ], [ %.pn52.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.fq ], [ %.pn52.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %.body104 ] ; 2 uses
   %.not.i.i.i.i404 = icmp eq ptr %.sroa.8696.7, null
   br i1 %.not.i.i.i.i404, label %.body93, label %bb.fr
 

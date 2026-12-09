@@ -205,13 +205,13 @@ bb.c:                                             ; preds = %bb.a
   %i.ak = mul i32 %i.aj, %0
   %i.al = zext i32 %i.ak to i64
   %i.am = getelementptr inbounds nuw [4 x i8], ptr %i.l, i64 %i.al
-  %i.an = and i64 %i.aa, 4294967295
-  %i.ao = and i64 %i.y, 4294967295
+  %i.an = and i64 %i.y, 4294967295
+  %i.ao = and i64 %i.aa, 4294967295
   %i.ap = trunc i64 %indvars.iv1545 to i32
   %i.aq = add i32 %i.o, %i.ap
   %i.ar = mul i32 %i.aq, %0
-  %invariant.gep1903 = getelementptr inbounds nuw [4 x i8], ptr %i.l, i64 %i.ao
-  %invariant.gep1905 = getelementptr inbounds nuw [4 x i8], ptr %i.l, i64 %i.an
+  %invariant.gep1903 = getelementptr inbounds nuw [4 x i8], ptr %i.l, i64 %i.an
+  %invariant.gep1905 = getelementptr inbounds nuw [4 x i8], ptr %i.l, i64 %i.ao
   br label %bb.d
 
 .preheader1181:                                   ; preds = %bb.t
@@ -614,10 +614,10 @@ scalar.ph48:                                      ; preds = %scalar.ph48.prehead
   %i.amb = add nuw nsw i32 %.98941375.us.us, %i.h ; 10 uses
   br label %.lr.ph1333.split.us.us.us.split.us
 
-.lr.ph1333.split.us.us.us.split.us:               ; preds = %.lr.ph1333.split.us.us.us.split.us.preheader, %bb.co
-  %indvars.iv1702 = phi i64 [ 0, %.lr.ph1333.split.us.us.us.split.us.preheader ], [ %indvars.iv.next1703, %bb.co ] ; 12 uses
-  %i.amc = phi i32 [ %.us-phi1339.us1395.us, %.lr.ph1333.split.us.us.us.split.us.preheader ], [ %i.aqb, %bb.co ] ; 3 uses
-  %i.amd = phi i32 [ %.us-phi1340.us1393.us, %.lr.ph1333.split.us.us.us.split.us.preheader ], [ %i.aod, %bb.co ] ; 7 uses
+.lr.ph1333.split.us.us.us.split.us:               ; preds = %bb.co, %.lr.ph1333.split.us.us.us.split.us.preheader
+  %indvars.iv1702 = phi i64 [ %indvars.iv.next1703, %bb.co ], [ 0, %.lr.ph1333.split.us.us.us.split.us.preheader ] ; 12 uses
+  %i.amc = phi i32 [ %i.aqb, %bb.co ], [ %.us-phi1339.us1395.us, %.lr.ph1333.split.us.us.us.split.us.preheader ] ; 3 uses
+  %i.amd = phi i32 [ %i.aod, %bb.co ], [ %.us-phi1340.us1393.us, %.lr.ph1333.split.us.us.us.split.us.preheader ] ; 7 uses
   %indvars1704 = trunc i64 %indvars.iv1702 to i32 ; 5 uses
   %i.ame = add i32 %i.ama, %indvars1704
   %i.amf = zext i32 %i.ame to i64
@@ -917,7 +917,7 @@ bb.cr:                                            ; preds = %.preheader1152.us13
   store i32 %.us-phi1396, ptr %i.alv, align 4
   br label %._crit_edge1380
 
-._crit_edge1380:                                  ; preds = %.preheader1154.lr.ph, %._crit_edge1380.split.us
+._crit_edge1380:                                  ; preds = %._crit_edge1380.split.us, %.preheader1154.lr.ph
   %indvars.iv.next1764 = add nuw nsw i64 %indvars.iv1763, 1 ; 2 uses
   %exitcond1767.not = icmp eq i64 %indvars.iv.next1764, %.0905
   br i1 %exitcond1767.not, label %bb.cs, label %.preheader1154.lr.ph

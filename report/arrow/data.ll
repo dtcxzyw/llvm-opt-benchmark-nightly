@@ -205,7 +205,7 @@ bb.bl:                                            ; preds = %bb.be
   br label %.loopexit.split-lp
 
 .lr.ph:                                           ; preds = %.preheader451, %_ZN5arrow12_GLOBAL__N_112ViewDataImpl18AdjustInputPointerEv.exit264
-  %i.ke = phi i8 [ %28, %_ZN5arrow12_GLOBAL__N_112ViewDataImpl18AdjustInputPointerEv.exit264 ], [ %.pre543, %.preheader451 ]
+  %i.ke = phi i8 [ %27, %_ZN5arrow12_GLOBAL__N_112ViewDataImpl18AdjustInputPointerEv.exit264 ], [ %.pre543, %.preheader451 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #22
   %i.kf = trunc nuw i8 %i.ke to i1
   br i1 %i.kf, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i.i211, label %_ZN5arrow6StatusD2Ev.exit223.thread
@@ -397,7 +397,7 @@ bb.bw:                                            ; preds = %_ZNK5arrow9ArrayDat
   br label %.peel.begin.i250
 
 .peel.begin.i250:                                 ; preds = %bb.bz, %.preheader.i247
-  %.promoted912.i251 = phi i64 [ %.promoted.i249, %.preheader.i247 ], [ %.promoted911.lcssa.i259, %bb.bz ] ; 3 uses
+  %.promoted912.i251 = phi i64 [ %.promoted.i249, %.preheader.i247 ], [ %i.nc, %bb.bz ] ; 3 uses
   %i.mn = phi i64 [ %i.me, %.preheader.i247 ], [ %i.nf, %bb.bz ] ; 2 uses
   %i.mo = getelementptr inbounds nuw [56 x i8], ptr %i.mh, i64 %.promoted912.i251 ; 2 uses
   %i.mp = getelementptr inbounds nuw i8, ptr %i.mo, i64 8
@@ -438,28 +438,28 @@ bb.by:                                            ; preds = %.peel.next.i255
   br label %_ZN5arrow12_GLOBAL__N_112ViewDataImpl18AdjustInputPointerEv.exit264
 
 .loopexit.i258:                                   ; preds = %.peel.next.i255, %.peel.begin.i250
-  %i.nc = phi i64 [ %i.mn, %.peel.begin.i250 ], [ 0, %.peel.next.i255 ] ; 3 uses
-  %.promoted911.lcssa.i259 = phi i64 [ %.promoted912.i251, %.peel.begin.i250 ], [ %.promoted911.i256, %.peel.next.i255 ]
+  %i.nc = phi i64 [ %.promoted912.i251, %.peel.begin.i250 ], [ %.promoted911.i256, %.peel.next.i255 ]
+  %.promoted911.lcssa.i259 = phi i64 [ %i.mn, %.peel.begin.i250 ], [ 0, %.peel.next.i255 ] ; 3 uses
   %.lcssa.i261 = phi ptr [ %i.mr, %.peel.begin.i250 ], [ %i.na, %.peel.next.i255 ]
-  %i.nd = getelementptr inbounds nuw [16 x i8], ptr %.lcssa.i261, i64 %i.nc
+  %i.nd = getelementptr inbounds nuw [16 x i8], ptr %.lcssa.i261, i64 %.promoted911.lcssa.i259
   %i.ne = load i32, ptr %i.nd, align 8, !tbaa !517
   %.not2.not.i262 = icmp eq i32 %i.ne, 3
   br i1 %.not2.not.i262, label %bb.bz, label %_ZN5arrow12_GLOBAL__N_112ViewDataImpl18AdjustInputPointerEv.exit264
 
 bb.bz:                                            ; preds = %.loopexit.i258
-  %i.nf = add nuw i64 %i.nc, 1                    ; 2 uses
+  %i.nf = add nuw i64 %.promoted911.lcssa.i259, 1 ; 2 uses
   store i64 %i.nf, ptr %i.cx, align 8, !tbaa !511
   br label %.peel.begin.i250
 
 _ZN5arrow12_GLOBAL__N_112ViewDataImpl18AdjustInputPointerEv.exit264: ; preds = %.loopexit.i258, %bb.bw, %.loopexit19.i254
-  %27 = phi i64 [ 0, %.loopexit19.i254 ], [ %i.me, %bb.bw ], [ %i.nc, %.loopexit.i258 ] ; 2 uses
-  %28 = phi i8 [ 1, %.loopexit19.i254 ], [ 1, %bb.bw ], [ 0, %.loopexit.i258 ] ; 2 uses
-  %i.ng = icmp eq i64 %27, 0
+  %27 = phi i8 [ 1, %.loopexit19.i254 ], [ 1, %bb.bw ], [ 0, %.loopexit.i258 ] ; 2 uses
+  %28 = phi i64 [ 0, %.loopexit19.i254 ], [ %i.me, %bb.bw ], [ %.promoted911.lcssa.i259, %.loopexit.i258 ] ; 2 uses
+  %i.ng = icmp eq i64 %28, 0
   br i1 %i.ng, label %.lr.ph, label %._crit_edge, !llvm.loop !496
 
 ._crit_edge:                                      ; preds = %_ZN5arrow12_GLOBAL__N_112ViewDataImpl18AdjustInputPointerEv.exit264, %.preheader451
-  %i.nh = phi i64 [ %i.jg, %.preheader451 ], [ %27, %_ZN5arrow12_GLOBAL__N_112ViewDataImpl18AdjustInputPointerEv.exit264 ]
-  %i.ni = phi i8 [ %.pre543, %.preheader451 ], [ %28, %_ZN5arrow12_GLOBAL__N_112ViewDataImpl18AdjustInputPointerEv.exit264 ]
+  %i.nh = phi i64 [ %i.jg, %.preheader451 ], [ %28, %_ZN5arrow12_GLOBAL__N_112ViewDataImpl18AdjustInputPointerEv.exit264 ]
+  %i.ni = phi i8 [ %.pre543, %.preheader451 ], [ %27, %_ZN5arrow12_GLOBAL__N_112ViewDataImpl18AdjustInputPointerEv.exit264 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #22
   %i.nj = trunc nuw i8 %i.ni to i1
   br i1 %i.nj, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i.i265, label %_ZN5arrow6StatusD2Ev.exit277.thread

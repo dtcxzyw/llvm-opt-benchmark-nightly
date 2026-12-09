@@ -202,7 +202,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9push_backEc.exit.i108: ; p
   store i8 47, ptr %i.el, align 1, !tbaa !29
   br label %_ZNK5boost10filesystem4path19filename_is_dot_dotEv.exit.thread140.sink.split
 
-.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.ai, %bb.ac, %bb.l, %bb.ad, %bb.ao, %bb.at, %bb.au
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.ai, %bb.ac, %bb.au, %bb.at, %bb.ao, %bb.ad, %bb.l
   %lpad.loopexit.split-lp = landingpad { ptr, i32 }
           cleanup
   %i.em = load ptr, ptr %0, align 8, !tbaa !27    ; 2 uses

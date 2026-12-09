@@ -204,18 +204,18 @@ select.unfold534:                                 ; preds = %._crit_edge.i.i431,
           to label %bb.ax unwind label %bb.aw     ; 3 uses
 
 _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs40k4W9msRzi_5alloc3ffi5c_str7CStringEECsjRvGck33osM_6diesel.exit441: ; preds = %bb.be, %bb.bd, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs40k4W9msRzi_5alloc3ffi5c_str7CStringEECsjRvGck33osM_6diesel.exit443, %bb.aq
-  %.sroa.0470.0519 = phi ptr [ %.sroa.0470.0.ph, %bb.aq ], [ %.sroa.0470.0516539, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs40k4W9msRzi_5alloc3ffi5c_str7CStringEECsjRvGck33osM_6diesel.exit443 ], [ %.sroa.0470.0516539, %bb.bd ], [ %.sroa.0470.0516539, %bb.be ] ; 3 uses
-  %.sroa.9.0503 = phi i64 [ %.sroa.9.0.ph, %bb.aq ], [ %.sroa.9.0502541, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs40k4W9msRzi_5alloc3ffi5c_str7CStringEECsjRvGck33osM_6diesel.exit443 ], [ %.sroa.9.0502541, %bb.bd ], [ %.sroa.9.0502541, %bb.be ] ; 2 uses
-  %i.hc = icmp eq ptr %.sroa.0470.0519, null
+  %.sroa.9.0502518 = phi i64 [ %.sroa.9.0.ph, %bb.aq ], [ %.sroa.9.0502541, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs40k4W9msRzi_5alloc3ffi5c_str7CStringEECsjRvGck33osM_6diesel.exit443 ], [ %.sroa.9.0502541, %bb.bd ], [ %.sroa.9.0502541, %bb.be ] ; 2 uses
+  %.sroa.0470.0505515 = phi ptr [ %.sroa.0470.0.ph, %bb.aq ], [ %.sroa.0470.0516539, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs40k4W9msRzi_5alloc3ffi5c_str7CStringEECsjRvGck33osM_6diesel.exit443 ], [ %.sroa.0470.0516539, %bb.bd ], [ %.sroa.0470.0516539, %bb.be ] ; 3 uses
+  %i.hc = icmp eq ptr %.sroa.0470.0505515, null
   br i1 %i.hc, label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs40k4W9msRzi_5alloc3ffi5c_str7CStringEECsjRvGck33osM_6diesel.exit439, label %bb.as
 
 bb.as:                                            ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs40k4W9msRzi_5alloc3ffi5c_str7CStringEECsjRvGck33osM_6diesel.exit441
-  store i8 0, ptr %.sroa.0470.0519, align 1
-  %i.hd = icmp eq i64 %.sroa.9.0503, 0
+  store i8 0, ptr %.sroa.0470.0505515, align 1
+  %i.hd = icmp eq i64 %.sroa.9.0502518, 0
   br i1 %i.hd, label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs40k4W9msRzi_5alloc3ffi5c_str7CStringEECsjRvGck33osM_6diesel.exit439, label %bb.at
 
 bb.at:                                            ; preds = %bb.as
-  call void @_RNvCs9hJ03s5DiqP_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.0470.0519, i64 noundef range(i64 1, 0) %.sroa.9.0503, i64 noundef 1) #18
+  call void @_RNvCs9hJ03s5DiqP_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.0470.0505515, i64 noundef range(i64 1, 0) %.sroa.9.0502518, i64 noundef 1) #18
   br label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs40k4W9msRzi_5alloc3ffi5c_str7CStringEECsjRvGck33osM_6diesel.exit439
 
 _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs40k4W9msRzi_5alloc3ffi5c_str7CStringEECsjRvGck33osM_6diesel.exit442: ; preds = %bb.bg, %bb.bf, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs40k4W9msRzi_5alloc3ffi5c_str7CStringEECsjRvGck33osM_6diesel.exit444, %bb.aw

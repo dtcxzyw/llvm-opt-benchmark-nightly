@@ -204,7 +204,7 @@ bb.by:                                            ; preds = %_ZL10readGraphsP5GV
   call fastcc void @_ZL13graphviz_exiti(i32 noundef 0) #31
   unreachable
 
-.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.cn, %bb.cm, %.lr.ph.i, %bb.ca, %bb.cc, %_ZL6compBBRSt6vectorIP8Agraph_sSaIS1_EE.exit, %bb.ef, %bb.eg, %bb.cf, %.noexc, %_ZL9initAttrsP8Agraph_sRSt6vectorIS0_SaIS0_EE.exit.i, %._crit_edge.i
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.cn, %bb.cm, %.lr.ph.i, %._crit_edge.i, %_ZL9initAttrsP8Agraph_sRSt6vectorIS0_SaIS0_EE.exit.i, %.noexc, %bb.cf, %bb.eg, %bb.ef, %_ZL6compBBRSt6vectorIP8Agraph_sSaIS1_EE.exit, %bb.cc, %bb.ca
   %lpad.loopexit.split-lp302 = landingpad { ptr, i32 }
           cleanup
   br label %.body

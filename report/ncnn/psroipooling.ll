@@ -202,16 +202,16 @@ bb.b:                                             ; preds = %bb.a
   %wide.trip.count = zext nneg i32 %i.x to i64
   br label %.noexc.us
 
-.noexc.us:                                        ; preds = %._crit_edge122.us, %.noexc.lr.ph.split.us.split
-  %indvars.iv148 = phi i64 [ %indvars.iv.next149, %._crit_edge122.us ], [ %i.ai, %.noexc.lr.ph.split.us.split ] ; 3 uses
+.noexc.us:                                        ; preds = %.noexc.lr.ph.split.us.split, %._crit_edge122
+  %indvars.iv148 = phi i64 [ %i.ai, %.noexc.lr.ph.split.us.split ], [ %indvars.iv.next143, %._crit_edge122 ] ; 3 uses
   %.reass.us = mul i64 %factor.op.mul, %indvars.iv148
   %i.al = getelementptr inbounds nuw i8, ptr %i.m, i64 %.reass.us
   %i.am = mul nsw i64 %indvars.iv148, %i.aj
   br label %.preheader112.us
 
-.preheader112.us:                                 ; preds = %.noexc.us, %._crit_edge.us131
-  %indvars.iv143 = phi i64 [ 0, %.noexc.us ], [ %indvars.iv.next144, %._crit_edge.us131 ] ; 3 uses
-  %.052120.us = phi ptr [ %i.al, %.noexc.us ], [ %11, %._crit_edge.us131 ] ; 2 uses
+.preheader112.us:                                 ; preds = %.noexc.us, %._crit_edge
+  %indvars.iv143 = phi i64 [ 0, %.noexc.us ], [ %indvars.iv.next144, %._crit_edge ] ; 3 uses
+  %.052120.us = phi ptr [ %i.al, %.noexc.us ], [ %11, %._crit_edge ] ; 2 uses
   %i.an = add nsw i64 %i.am, %indvars.iv143
   %i.ao = mul nsw i64 %i.an, %i.z
   %i.ap = trunc nuw nsw i64 %indvars.iv143 to i32
@@ -221,8 +221,19 @@ bb.b:                                             ; preds = %bb.a
   %i.as = uitofp ninf nsz nneg i32 %i.ar to float
   br label %.noexc55.us
 
-.noexc55.us:                                      ; preds = %._crit_edge117.us, %.preheader112.us
-  %indvars.iv139 = phi i64 [ %indvars.iv.next140, %._crit_edge117.us ], [ 0, %.preheader112.us ] ; 4 uses
+._crit_edge122:                                   ; preds = %._crit_edge
+  %indvars.iv.next143 = add nsw i64 %indvars.iv148, 1 ; 2 uses
+  %lftr.wideiv145 = trunc i64 %indvars.iv.next143 to i32
+  %exitcond146.not = icmp eq i32 %i.ak, %lftr.wideiv145
+  br i1 %exitcond146.not, label %._crit_edge126, label %.noexc.us
+
+._crit_edge:                                      ; preds = %._crit_edge117.us
+  %11 = getelementptr inbounds nuw [4 x i8], ptr %.052120.us, i64 %i.z
+  %exitcond141.not = icmp eq i64 %indvars.iv.next144, %wide.trip.count146
+  br i1 %exitcond141.not, label %._crit_edge122, label %.preheader112.us, !llvm.loop !56
+
+.noexc55.us:                                      ; preds = %.preheader112.us, %._crit_edge117.us
+  %indvars.iv139 = phi i64 [ 0, %.preheader112.us ], [ %indvars.iv.next140, %._crit_edge117.us ] ; 4 uses
   %i.at = add nsw i64 %i.ao, %indvars.iv139
   %i.au = mul i64 %i.ad, %i.at
   %i.av = getelementptr inbounds nuw i8, ptr %i.aa, i64 %i.au
@@ -317,7 +328,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.dd = fadd fast <4 x float> %wide.load162, %vec.phi161 ; 2 uses
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.de = icmp eq i64 %index.next, %n.vec
-  br i1 %i.de, label %middle.block, label %vector.body, !llvm.loop !56
+  br i1 %i.de, label %middle.block, label %vector.body, !llvm.loop !57
 
 middle.block:                                     ; preds = %vector.body
   %bin.rdx = fadd fast <4 x float> %i.dd, %i.dc
@@ -338,14 +349,14 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
   %lftr.wideiv = trunc i64 %indvars.iv.next to i32
   %exitcond.not = icmp eq i32 %i.cn, %lftr.wideiv
-  br i1 %exitcond.not, label %._crit_edge.us.us, label %scalar.ph, !llvm.loop !57
+  br i1 %exitcond.not, label %._crit_edge.us.us, label %scalar.ph, !llvm.loop !58
 
 ._crit_edge.us.us:                                ; preds = %scalar.ph, %middle.block
   %.lcssa = phi float [ %i.df, %middle.block ], [ %i.dh, %scalar.ph ] ; 2 uses
   %indvars.iv.next136 = add nsw i64 %indvars.iv135, 1 ; 2 uses
   %lftr.wideiv137 = trunc i64 %indvars.iv.next136 to i32
   %exitcond138.not = icmp eq i32 %i.cr, %lftr.wideiv137
-  br i1 %exitcond138.not, label %._crit_edge117.us, label %.preheader.us.us, !llvm.loop !58
+  br i1 %exitcond138.not, label %._crit_edge117.us, label %.preheader.us.us, !llvm.loop !59
 
 ._crit_edge117.us:                                ; preds = %._crit_edge.us.us, %.noexc55.us
   %.049.lcssa.us = phi float [ 0.000000e+00, %.noexc55.us ], [ %.lcssa, %._crit_edge.us.us ]
@@ -355,20 +366,9 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.dl = getelementptr inbounds nuw [4 x i8], ptr %.052120.us, i64 %indvars.iv139
   store float %i.dk, ptr %i.dl, align 4, !tbaa !38
   %exitcond142.not = icmp eq i64 %indvars.iv.next140, %wide.trip.count
-  br i1 %exitcond142.not, label %._crit_edge.us131, label %.noexc55.us, !llvm.loop !59
+  br i1 %exitcond142.not, label %._crit_edge, label %.noexc55.us, !llvm.loop !60
 
-._crit_edge.us131:                                ; preds = %._crit_edge117.us
-  %11 = getelementptr inbounds nuw [4 x i8], ptr %.052120.us, i64 %i.z
-  %exitcond147.not = icmp eq i64 %indvars.iv.next144, %wide.trip.count146
-  br i1 %exitcond147.not, label %._crit_edge122.us, label %.preheader112.us, !llvm.loop !60
-
-._crit_edge122.us:                                ; preds = %._crit_edge.us131
-  %indvars.iv.next149 = add nsw i64 %indvars.iv148, 1 ; 2 uses
-  %lftr.wideiv151 = trunc i64 %indvars.iv.next149 to i32
-  %exitcond152.not = icmp eq i32 %i.ak, %lftr.wideiv151
-  br i1 %exitcond152.not, label %._crit_edge126, label %.noexc.us
-
-._crit_edge126:                                   ; preds = %._crit_edge122.us, %.noexc.lr.ph, %.noexc.lr.ph.split.us, %bb.b
+._crit_edge126:                                   ; preds = %._crit_edge122, %.noexc.lr.ph, %.noexc.lr.ph.split.us, %bb.b
   call void @__kmpc_for_static_fini(ptr nonnull @1, i32 %i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #7
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #7
@@ -495,9 +495,9 @@ attributes #9 = { builtin nounwind }
 !53 = distinct !{!53, !52, !"_ZN4ncnn3Mat7channelEi: argument 0"}
 !54 = distinct !{!54, i1 true, !"_ZNK4ncnn3Mat7channelEi"}
 !55 = distinct !{!55, !54, !"_ZNK4ncnn3Mat7channelEi: argument 0"}
-!56 = distinct !{!56, !63, !64, !65}
-!57 = distinct !{!57, !63, !65, !64}
-!58 = distinct !{!58, !63}
+!56 = distinct !{!56, !63}
+!57 = distinct !{!57, !63, !64, !65}
+!58 = distinct !{!58, !63, !65, !64}
 !59 = distinct !{!59, !63}
 !60 = distinct !{!60, !63}
 !61 = !{!53}

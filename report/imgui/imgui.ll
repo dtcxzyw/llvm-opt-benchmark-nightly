@@ -205,7 +205,7 @@ bb.wn:                                            ; preds = %bb.wg, %bb.vz, %bb.
   store i8 0, ptr %i.dng, align 1, !tbaa !688
   br label %_ZN5ImGuiL9NavUpdateEv.exit
 
-.thread751:                                       ; preds = %bb.wl, %bb.wm, %bb.wn
+.thread751:                                       ; preds = %bb.wn, %bb.wm, %bb.wl
   br i1 %.0203.i, label %bb.wo, label %_ZN5ImGuiL9NavUpdateEv.exit
 
 bb.wo:                                            ; preds = %.thread751

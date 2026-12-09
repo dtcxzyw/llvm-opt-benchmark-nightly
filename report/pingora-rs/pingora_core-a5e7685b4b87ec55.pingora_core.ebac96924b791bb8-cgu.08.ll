@@ -205,8 +205,8 @@ bb.eb:                                            ; preds = %scalar.ph1548
 .thread.i.i:                                      ; preds = %.invoke298.i.i, %bb.dl, %._crit_edge167.i.i
   %.sroa.5.0256.i.i = phi i64 [ %.sroa.5.0257.i.i, %._crit_edge167.i.i ], [ %.sroa.5.0257.i.i, %bb.dl ], [ %.sroa.5.0254.i.i, %.invoke298.i.i ] ; 2 uses
   %.sroa.026.0251.i.i = phi ptr [ %.sroa.026.0252.i.i, %._crit_edge167.i.i ], [ %.sroa.026.0252.i.i, %bb.dl ], [ %.sroa.026.0253.i.i, %.invoke298.i.i ]
-  %.sroa.11.0224230237247.i.i = phi i64 [ %.sroa.11.0224230237246.i.i, %._crit_edge167.i.i ], [ %.sroa.11.0224230237246.i.i, %bb.dl ], [ %.sroa.11.0224230237245.i.i, %.invoke298.i.i ] ; 2 uses
-  %.sroa.0.086222.i.i = phi ptr [ %.sroa.0.086219231235249.i.i, %._crit_edge167.i.i ], [ %.sroa.0.086219231235249.i.i, %bb.dl ], [ %.sroa.0.086219231235248.i.i, %.invoke298.i.i ] ; 2 uses
+  %.sroa.0.086219228232248.i.i = phi ptr [ %.sroa.0.086219231235249.i.i, %._crit_edge167.i.i ], [ %.sroa.0.086219231235249.i.i, %bb.dl ], [ %.sroa.0.086219231235248.i.i, %.invoke298.i.i ] ; 2 uses
+  %.sroa.11.0222227234245.i.i = phi i64 [ %.sroa.11.0224230237246.i.i, %._crit_edge167.i.i ], [ %.sroa.11.0224230237246.i.i, %bb.dl ], [ %.sroa.11.0224230237245.i.i, %.invoke298.i.i ] ; 2 uses
   %i.tl = phi i1 [ false, %._crit_edge167.i.i ], [ false, %bb.dl ], [ true, %.invoke298.i.i ] ; 2 uses
   %lpad.thr_comm.split-lp.i.i = landingpad { ptr, i32 }
           cleanup                                 ; 4 uses
@@ -233,8 +233,8 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsc389t4z7aPt_12alloc_stdlib10heap_
   br i1 %i.tl, label %bb.ec, label %.thread374.thread
 
 bb.ec:                                            ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsc389t4z7aPt_12alloc_stdlib10heap_alloc7WrapBoxNtNtNtCsiRgJJXJ4lb7_6brotli3enc9histogram16HistogramLiteralEECskeugdADtBsi_12pingora_core.exit.i.i, %.split.i.i, %.thread112.i.i
-  %.sroa.11.0225.i.i = phi i64 [ %.sroa.11.0224230237247.i.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsc389t4z7aPt_12alloc_stdlib10heap_alloc7WrapBoxNtNtNtCsiRgJJXJ4lb7_6brotli3enc9histogram16HistogramLiteralEECskeugdADtBsi_12pingora_core.exit.i.i ], [ %.sroa.11.0227.i.i, %.thread112.i.i ], [ %.sroa.11.0224230237247.i.i, %.split.i.i ] ; 2 uses
-  %.sroa.0.086220.i.i = phi ptr [ %.sroa.0.086222.i.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsc389t4z7aPt_12alloc_stdlib10heap_alloc7WrapBoxNtNtNtCsiRgJJXJ4lb7_6brotli3enc9histogram16HistogramLiteralEECskeugdADtBsi_12pingora_core.exit.i.i ], [ %.sroa.0.086223.i.i, %.thread112.i.i ], [ %.sroa.0.086222.i.i, %.split.i.i ]
+  %.sroa.11.0225.i.i = phi i64 [ %.sroa.11.0222227234245.i.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsc389t4z7aPt_12alloc_stdlib10heap_alloc7WrapBoxNtNtNtCsiRgJJXJ4lb7_6brotli3enc9histogram16HistogramLiteralEECskeugdADtBsi_12pingora_core.exit.i.i ], [ %.sroa.11.0227.i.i, %.thread112.i.i ], [ %.sroa.11.0222227234245.i.i, %.split.i.i ] ; 2 uses
+  %.sroa.0.086220.i.i = phi ptr [ %.sroa.0.086219228232248.i.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsc389t4z7aPt_12alloc_stdlib10heap_alloc7WrapBoxNtNtNtCsiRgJJXJ4lb7_6brotli3enc9histogram16HistogramLiteralEECskeugdADtBsi_12pingora_core.exit.i.i ], [ %.sroa.0.086223.i.i, %.thread112.i.i ], [ %.sroa.0.086219228232248.i.i, %.split.i.i ]
   %.pn5796107.i.i = phi { ptr, i32 } [ %lpad.thr_comm.split-lp.i.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsc389t4z7aPt_12alloc_stdlib10heap_alloc7WrapBoxNtNtNtCsiRgJJXJ4lb7_6brotli3enc9histogram16HistogramLiteralEECskeugdADtBsi_12pingora_core.exit.i.i ], [ %lpad.thr_comm110.i.i, %.thread112.i.i ], [ %lpad.thr_comm.split-lp.i.i, %.split.i.i ] ; 2 uses
   %i.tr = icmp eq i64 %.sroa.11.0225.i.i, 0
   br i1 %i.tr, label %.thread374.thread, label %.thread285.i.i
@@ -637,8 +637,8 @@ bb.hd:                                            ; preds = %scalar.ph1621
 .thread.i.i247:                                   ; preds = %.invoke298.i.i246, %bb.gn, %._crit_edge167.i.i257
   %.sroa.5.0256.i.i248 = phi i64 [ %.sroa.5.0257.i.i258, %._crit_edge167.i.i257 ], [ %.sroa.5.0257.i.i258, %bb.gn ], [ %.sroa.5.0254.i.i239, %.invoke298.i.i246 ] ; 2 uses
   %.sroa.026.0251.i.i249 = phi ptr [ %.sroa.026.0252.i.i259, %._crit_edge167.i.i257 ], [ %.sroa.026.0252.i.i259, %bb.gn ], [ %.sroa.026.0253.i.i240, %.invoke298.i.i246 ]
-  %.sroa.11.0224230237247.i.i250 = phi i64 [ %.sroa.11.0224230237246.i.i261, %._crit_edge167.i.i257 ], [ %.sroa.11.0224230237246.i.i261, %bb.gn ], [ %.sroa.11.0224230237245.i.i242, %.invoke298.i.i246 ] ; 2 uses
-  %.sroa.0.086222.i.i251 = phi ptr [ %.sroa.0.086219231235249.i.i260, %._crit_edge167.i.i257 ], [ %.sroa.0.086219231235249.i.i260, %bb.gn ], [ %.sroa.0.086219231235248.i.i241, %.invoke298.i.i246 ] ; 2 uses
+  %.sroa.0.086219228232248.i.i250 = phi ptr [ %.sroa.0.086219231235249.i.i260, %._crit_edge167.i.i257 ], [ %.sroa.0.086219231235249.i.i260, %bb.gn ], [ %.sroa.0.086219231235248.i.i241, %.invoke298.i.i246 ] ; 2 uses
+  %.sroa.11.0222227234245.i.i251 = phi i64 [ %.sroa.11.0224230237246.i.i261, %._crit_edge167.i.i257 ], [ %.sroa.11.0224230237246.i.i261, %bb.gn ], [ %.sroa.11.0224230237245.i.i242, %.invoke298.i.i246 ] ; 2 uses
   %i.aff = phi i1 [ false, %._crit_edge167.i.i257 ], [ false, %bb.gn ], [ true, %.invoke298.i.i246 ] ; 2 uses
   %lpad.thr_comm.split-lp.i.i252 = landingpad { ptr, i32 }
           cleanup                                 ; 4 uses
@@ -665,8 +665,8 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsc389t4z7aPt_12alloc_stdlib10heap_
   br i1 %i.aff, label %bb.he, label %.thread374.thread498
 
 bb.he:                                            ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsc389t4z7aPt_12alloc_stdlib10heap_alloc7WrapBoxNtNtNtCsiRgJJXJ4lb7_6brotli3enc9histogram17HistogramDistanceEECskeugdADtBsi_12pingora_core.exit.i.i, %.split.i.i253, %.thread112.i.i220
-  %.sroa.11.0225.i.i224 = phi i64 [ %.sroa.11.0224230237247.i.i250, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsc389t4z7aPt_12alloc_stdlib10heap_alloc7WrapBoxNtNtNtCsiRgJJXJ4lb7_6brotli3enc9histogram17HistogramDistanceEECskeugdADtBsi_12pingora_core.exit.i.i ], [ %.sroa.11.0227.i.i221, %.thread112.i.i220 ], [ %.sroa.11.0224230237247.i.i250, %.split.i.i253 ] ; 2 uses
-  %.sroa.0.086220.i.i225 = phi ptr [ %.sroa.0.086222.i.i251, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsc389t4z7aPt_12alloc_stdlib10heap_alloc7WrapBoxNtNtNtCsiRgJJXJ4lb7_6brotli3enc9histogram17HistogramDistanceEECskeugdADtBsi_12pingora_core.exit.i.i ], [ %.sroa.0.086223.i.i222, %.thread112.i.i220 ], [ %.sroa.0.086222.i.i251, %.split.i.i253 ]
+  %.sroa.11.0225.i.i224 = phi i64 [ %.sroa.11.0222227234245.i.i251, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsc389t4z7aPt_12alloc_stdlib10heap_alloc7WrapBoxNtNtNtCsiRgJJXJ4lb7_6brotli3enc9histogram17HistogramDistanceEECskeugdADtBsi_12pingora_core.exit.i.i ], [ %.sroa.11.0227.i.i221, %.thread112.i.i220 ], [ %.sroa.11.0222227234245.i.i251, %.split.i.i253 ] ; 2 uses
+  %.sroa.0.086220.i.i225 = phi ptr [ %.sroa.0.086219228232248.i.i250, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsc389t4z7aPt_12alloc_stdlib10heap_alloc7WrapBoxNtNtNtCsiRgJJXJ4lb7_6brotli3enc9histogram17HistogramDistanceEECskeugdADtBsi_12pingora_core.exit.i.i ], [ %.sroa.0.086223.i.i222, %.thread112.i.i220 ], [ %.sroa.0.086219228232248.i.i250, %.split.i.i253 ]
   %.pn5796107.i.i226 = phi { ptr, i32 } [ %lpad.thr_comm.split-lp.i.i252, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsc389t4z7aPt_12alloc_stdlib10heap_alloc7WrapBoxNtNtNtCsiRgJJXJ4lb7_6brotli3enc9histogram17HistogramDistanceEECskeugdADtBsi_12pingora_core.exit.i.i ], [ %lpad.thr_comm110.i.i223, %.thread112.i.i220 ], [ %lpad.thr_comm.split-lp.i.i252, %.split.i.i253 ] ; 2 uses
   %i.afl = icmp eq i64 %.sroa.11.0225.i.i224, 0
   br i1 %i.afl, label %.thread374.thread498, label %.thread285.i.i227
