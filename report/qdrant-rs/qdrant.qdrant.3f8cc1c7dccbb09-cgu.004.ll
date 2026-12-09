@@ -204,32 +204,20 @@ bb.cs:                                            ; preds = %_RNvMs1_NtNtNtCsG25
   %i.ie = getelementptr inbounds nuw i8, ptr %.sroa.0109.0161.i, i64 336
   %.val55.i = load i64, ptr %i.ie, align 8, !range !104, !noalias !38581, !noundef !45
   %i.if = icmp eq i64 %.val55.i, -9223372036854775808
-  br i1 %i.if, label %bb.ct, label %.thread168.i
-
-.thread168.i:                                     ; preds = %bb.cs
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !noalias !38580
-  %.val56170.i = load ptr, ptr %i.gw, align 8, !noalias !38580, !nonnull !45, !noundef !45 ; 2 uses
-  %.val57171.i = load i64, ptr %i.gx, align 8, !noalias !38580, !noundef !45
-  %3 = getelementptr inbounds nuw [24 x i8], ptr %.val56170.i, i64 %.val57171.i
-  store ptr %.val56170.i, ptr %i.g, align 8, !alias.scope !38596, !noalias !38580
-  store ptr %3, ptr %i.gy, align 8, !alias.scope !38596, !noalias !38580
-  store ptr %i.i, ptr %i.gz, align 8, !alias.scope !38596, !noalias !38580
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0123.sroa.6.i)
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6128.i)
-  br label %bb.da
+  br i1 %i.if, label %bb.ct, label %.critedge.i
 
 bb.ct:                                            ; preds = %bb.cs
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !38580
   %i.ig = getelementptr inbounds nuw i8, ptr %.sroa.0109.0161.i, i64 344
-  %i.ih = load i64, ptr %i.ig, align 8, !range !60, !alias.scope !38597, !noalias !38581, !noundef !45
+  %i.ih = load i64, ptr %i.ig, align 8, !range !60, !alias.scope !38596, !noalias !38581, !noundef !45
   %.not5.i.i = icmp eq i64 %i.ih, -1
   br i1 %.not5.i.i, label %bb.cv, label %bb.cu
 
 bb.cu:                                            ; preds = %bb.ct
   %i.ii = getelementptr inbounds nuw i8, ptr %.sroa.0109.0161.i, i64 352
-  %i.ij = load ptr, ptr %i.ii, align 8, !alias.scope !38597, !noalias !38581, !nonnull !45, !noundef !45
+  %i.ij = load ptr, ptr %i.ii, align 8, !alias.scope !38596, !noalias !38581, !nonnull !45, !noundef !45
   %i.ik = getelementptr inbounds nuw i8, ptr %.sroa.0109.0161.i, i64 360
-  %i.il = load i64, ptr %i.ik, align 8, !alias.scope !38597, !noalias !38581, !noundef !45
+  %i.il = load i64, ptr %i.ik, align 8, !alias.scope !38596, !noalias !38581, !noundef !45
   br label %bb.cv
 
 bb.cv:                                            ; preds = %bb.cu, %bb.ct
@@ -239,10 +227,10 @@ bb.cv:                                            ; preds = %bb.cu, %bb.ct
           to label %bb.cw unwind label %bb.cx, !noalias !38581
 
 bb.cw:                                            ; preds = %bb.cv
-  call void @llvm.experimental.noalias.scope.decl(metadata !38598)
-  %i.im = load i64, ptr %i.h, align 8, !range !75, !alias.scope !38599, !noalias !38580, !noundef !45 ; 2 uses
+  call void @llvm.experimental.noalias.scope.decl(metadata !38597)
+  %i.im = load i64, ptr %i.h, align 8, !range !75, !alias.scope !38598, !noalias !38580, !noundef !45 ; 2 uses
   %.not.i75.i = icmp eq i64 %i.im, -1
-  %i.in = load i8, ptr %i.gv, align 8, !alias.scope !38600, !noalias !38580 ; 2 uses
+  %i.in = load i8, ptr %i.gv, align 8, !alias.scope !38599, !noalias !38580 ; 2 uses
   br i1 %.not.i75.i, label %bb.cy, label %bb.ds
 
 bb.cx:                                            ; preds = %bb.cv
@@ -258,9 +246,9 @@ bb.cy:                                            ; preds = %bb.cw
   %.val56.i = load ptr, ptr %i.gw, align 8, !noalias !38580, !nonnull !45, !noundef !45 ; 2 uses
   %.val57.i = load i64, ptr %i.gx, align 8, !noalias !38580, !noundef !45
   %i.ip = getelementptr inbounds nuw [24 x i8], ptr %.val56.i, i64 %.val57.i
-  store ptr %.val56.i, ptr %i.g, align 8, !alias.scope !38596, !noalias !38580
-  store ptr %i.ip, ptr %i.gy, align 8, !alias.scope !38596, !noalias !38580
-  store ptr %i.i, ptr %i.gz, align 8, !alias.scope !38596, !noalias !38580
+  store ptr %.val56.i, ptr %i.g, align 8, !alias.scope !38600, !noalias !38580
+  store ptr %i.ip, ptr %i.gy, align 8, !alias.scope !38600, !noalias !38580
+  store ptr %i.i, ptr %i.gz, align 8, !alias.scope !38600, !noalias !38580
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0123.sroa.6.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6128.i)
   br i1 %switch.idx.cast.i.i, label %bb.cz, label %bb.da
@@ -270,7 +258,19 @@ bb.cz:                                            ; preds = %bb.cy
   invoke void @_RINvYINtNtNtNtCskKLDkoKarTP_4core4iter8adapters3map3MapINtNtNtBc_5slice4iter7IterMutINtNtCsexYYUdYSQU6_5alloc3vec3VecIB1l_NtNtCs607s0NAIaWN_7segment5types11ScoredPointEEENCNCNvMNtNtCsPYQCUnoTxQ_10collection10collection6searchNtB2R_10Collection17merge_from_shards00ENtCs9XvERIT2X68_9itertools9Itertools9kmerge_byNCB2K_s0_0ECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.e, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(24) %i.g)
           to label %bb.df unwind label %bb.de, !noalias !38581
 
-bb.da:                                            ; preds = %bb.cy, %.thread168.i
+.critedge.i:                                      ; preds = %bb.cs
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !noalias !38580
+  %.val56.c.i = load ptr, ptr %i.gw, align 8, !noalias !38580, !nonnull !45, !noundef !45 ; 2 uses
+  %.val57.c.i = load i64, ptr %i.gx, align 8, !noalias !38580, !noundef !45
+  %3 = getelementptr inbounds nuw [24 x i8], ptr %.val56.c.i, i64 %.val57.c.i
+  store ptr %.val56.c.i, ptr %i.g, align 8, !alias.scope !38600, !noalias !38580
+  store ptr %3, ptr %i.gy, align 8, !alias.scope !38600, !noalias !38580
+  store ptr %i.i, ptr %i.gz, align 8, !alias.scope !38600, !noalias !38580
+  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0123.sroa.6.i)
+  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6128.i)
+  br label %bb.da
+
+bb.da:                                            ; preds = %.critedge.i, %bb.cy
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !38580
   invoke void @_RINvYINtNtNtNtCskKLDkoKarTP_4core4iter8adapters3map3MapINtNtNtBc_5slice4iter7IterMutINtNtCsexYYUdYSQU6_5alloc3vec3VecIB1l_NtNtCs607s0NAIaWN_7segment5types11ScoredPointEEENCNCNvMNtNtCsPYQCUnoTxQ_10collection10collection6searchNtB2R_10Collection17merge_from_shards00ENtCs9XvERIT2X68_9itertools9Itertools9kmerge_byNCB2K_s_0ECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.f, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(24) %i.g)
           to label %bb.dc unwind label %bb.db, !noalias !38581
@@ -673,13 +673,13 @@ begin_hunk_1_@llvm.vector.reduce.add.v2i64
 !38507 = distinct !{!38507, !38506, !"_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcNtNtCs5QaNqjAn6vc_5shard6search22CoreSearchRequestBatchEECsl8OoimOLbh_6qdrant: argument 0"}
 !38508 = distinct !{!38508, i1 true, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArcNtNtCs5QaNqjAn6vc_5shard6search22CoreSearchRequestBatchENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCsl8OoimOLbh_6qdrant"}
 !38509 = distinct !{!38509, !38508, !"_RNvXsE_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArcNtNtCs5QaNqjAn6vc_5shard6search22CoreSearchRequestBatchENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCsl8OoimOLbh_6qdrant: argument 0"}
-!38510 = distinct !{!38510, i1 true, !"_RINvYINtNtNtCskKLDkoKarTP_4core5slice4iter7IterMutINtNtCsexYYUdYSQU6_5alloc3vec3VecIBN_NtNtCs607s0NAIaWN_7segment5types11ScoredPointEEENtNtNtNtBa_4iter6traits8iterator8Iterator3mapB1j_NCNCNvMNtNtCsPYQCUnoTxQ_10collection10collection6searchNtB35_10Collection17merge_from_shards00ECsl8OoimOLbh_6qdrant"}
-!38511 = distinct !{!38511, !38510, !"_RINvYINtNtNtCskKLDkoKarTP_4core5slice4iter7IterMutINtNtCsexYYUdYSQU6_5alloc3vec3VecIBN_NtNtCs607s0NAIaWN_7segment5types11ScoredPointEEENtNtNtNtBa_4iter6traits8iterator8Iterator3mapB1j_NCNCNvMNtNtCsPYQCUnoTxQ_10collection10collection6searchNtB35_10Collection17merge_from_shards00ECsl8OoimOLbh_6qdrant: argument 0"}
-!38512 = distinct !{!38512, i1 true, !"_RNvMNtNtCs5QaNqjAn6vc_5shard5query10query_enumNtB2_9QueryEnum15get_vector_name"}
-!38513 = distinct !{!38513, !38512, !"_RNvMNtNtCs5QaNqjAn6vc_5shard5query10query_enumNtB2_9QueryEnum15get_vector_name: argument 0"}
-!38514 = distinct !{!38514, i1 true, !"_RNvXsp_NtCskKLDkoKarTP_4core6resultINtB5_6ResultNtNtCs607s0NAIaWN_7segment5types8DistanceNtNtNtCsPYQCUnoTxQ_10collection10operations5types15CollectionErrorENtNtNtB7_3ops9try_trait3Try6branchCsl8OoimOLbh_6qdrant"}
-!38515 = distinct !{!38515, !38514, !"_RNvXsp_NtCskKLDkoKarTP_4core6resultINtB5_6ResultNtNtCs607s0NAIaWN_7segment5types8DistanceNtNtNtCsPYQCUnoTxQ_10collection10operations5types15CollectionErrorENtNtNtB7_3ops9try_trait3Try6branchCsl8OoimOLbh_6qdrant: argument 0"}
-!38516 = distinct !{!38516, !38514, !"_RNvXsp_NtCskKLDkoKarTP_4core6resultINtB5_6ResultNtNtCs607s0NAIaWN_7segment5types8DistanceNtNtNtCsPYQCUnoTxQ_10collection10operations5types15CollectionErrorENtNtNtB7_3ops9try_trait3Try6branchCsl8OoimOLbh_6qdrant: argument 1"}
+!38510 = distinct !{!38510, i1 true, !"_RNvMNtNtCs5QaNqjAn6vc_5shard5query10query_enumNtB2_9QueryEnum15get_vector_name"}
+!38511 = distinct !{!38511, !38510, !"_RNvMNtNtCs5QaNqjAn6vc_5shard5query10query_enumNtB2_9QueryEnum15get_vector_name: argument 0"}
+!38512 = distinct !{!38512, i1 true, !"_RNvXsp_NtCskKLDkoKarTP_4core6resultINtB5_6ResultNtNtCs607s0NAIaWN_7segment5types8DistanceNtNtNtCsPYQCUnoTxQ_10collection10operations5types15CollectionErrorENtNtNtB7_3ops9try_trait3Try6branchCsl8OoimOLbh_6qdrant"}
+!38513 = distinct !{!38513, !38512, !"_RNvXsp_NtCskKLDkoKarTP_4core6resultINtB5_6ResultNtNtCs607s0NAIaWN_7segment5types8DistanceNtNtNtCsPYQCUnoTxQ_10collection10operations5types15CollectionErrorENtNtNtB7_3ops9try_trait3Try6branchCsl8OoimOLbh_6qdrant: argument 0"}
+!38514 = distinct !{!38514, !38512, !"_RNvXsp_NtCskKLDkoKarTP_4core6resultINtB5_6ResultNtNtCs607s0NAIaWN_7segment5types8DistanceNtNtNtCsPYQCUnoTxQ_10collection10operations5types15CollectionErrorENtNtNtB7_3ops9try_trait3Try6branchCsl8OoimOLbh_6qdrant: argument 1"}
+!38515 = distinct !{!38515, i1 true, !"_RINvYINtNtNtCskKLDkoKarTP_4core5slice4iter7IterMutINtNtCsexYYUdYSQU6_5alloc3vec3VecIBN_NtNtCs607s0NAIaWN_7segment5types11ScoredPointEEENtNtNtNtBa_4iter6traits8iterator8Iterator3mapB1j_NCNCNvMNtNtCsPYQCUnoTxQ_10collection10collection6searchNtB35_10Collection17merge_from_shards00ECsl8OoimOLbh_6qdrant"}
+!38516 = distinct !{!38516, !38515, !"_RINvYINtNtNtCskKLDkoKarTP_4core5slice4iter7IterMutINtNtCsexYYUdYSQU6_5alloc3vec3VecIBN_NtNtCs607s0NAIaWN_7segment5types11ScoredPointEEENtNtNtNtBa_4iter6traits8iterator8Iterator3mapB1j_NCNCNvMNtNtCsPYQCUnoTxQ_10collection10collection6searchNtB35_10Collection17merge_from_shards00ECsl8OoimOLbh_6qdrant: argument 0"}
 !38517 = distinct !{!38517, i1 true, !"_RINvYINtCsgNzSnKyKfuE_6either6EitherINtNtCs9XvERIT2X68_9itertools11kmerge_impl8KMergeByINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterNtNtCs607s0NAIaWN_7segment5types11ScoredPointENCNCNvMNtNtCsPYQCUnoTxQ_10collection10collection6searchNtB34_10Collection17merge_from_shards0s_0EIBz_B1n_NCB2X_s0_0EENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator6filterNCB2X_s1_0ECsl8OoimOLbh_6qdrant"}
 !38518 = distinct !{!38518, !38517, !"_RINvYINtCsgNzSnKyKfuE_6either6EitherINtNtCs9XvERIT2X68_9itertools11kmerge_impl8KMergeByINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterNtNtCs607s0NAIaWN_7segment5types11ScoredPointENCNCNvMNtNtCsPYQCUnoTxQ_10collection10collection6searchNtB34_10Collection17merge_from_shards0s_0EIBz_B1n_NCB2X_s0_0EENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator6filterNCB2X_s1_0ECsl8OoimOLbh_6qdrant: argument 1"}
 !38519 = distinct !{!38519, !38517, !"_RINvYINtCsgNzSnKyKfuE_6either6EitherINtNtCs9XvERIT2X68_9itertools11kmerge_impl8KMergeByINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterNtNtCs607s0NAIaWN_7segment5types11ScoredPointENCNCNvMNtNtCsPYQCUnoTxQ_10collection10collection6searchNtB34_10Collection17merge_from_shards0s_0EIBz_B1n_NCB2X_s0_0EENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator6filterNCB2X_s1_0ECsl8OoimOLbh_6qdrant: argument 0"}
@@ -761,9 +761,9 @@ begin_hunk_1_@llvm.vector.reduce.add.v2i64
 !38595 = !{!38509, !38507, !38490}
 !38596 = !{!38511}
 !38597 = !{!38513}
-!38598 = !{!38515}
-!38599 = !{!38516}
-!38600 = !{!38516, !38515}
+!38598 = !{!38514}
+!38599 = !{!38514, !38513}
+!38600 = !{!38516}
 !38601 = !{!38519, !38518}
 !38602 = !{!38525, !38524, !38522, !38521, !38490, !38489}
 !38603 = !{!38528, !38527}

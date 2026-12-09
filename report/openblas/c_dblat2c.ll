@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %.lr.ph290, %bb.s
   br i1 %.not203261, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.d, %bb.o
-  %dmake_.i__.0 = phi i32 [ %i.bl, %bb.o ], [ 1, %bb.d ] ; 14 uses
+  %dmake_.i__.0 = phi i32 [ %i.bl, %bb.o ], [ 1, %bb.d ] ; 13 uses
   %i.w = phi i32 [ %i.bi, %bb.o ], [ %i.u, %bb.d ] ; 4 uses
   %i.x = phi i32 [ %i.bj, %bb.o ], [ %i.u, %bb.d ] ; 4 uses
   %i.y = phi i32 [ %i.bk, %bb.o ], [ %i.u, %bb.d ] ; 10 uses
@@ -289,7 +289,7 @@ bb.k:                                             ; preds = %bb.h, %bb.i, %dbeg_
   %.sink598.a = phi i32 [ %i.an, %dbeg_.exit ], [ %i.y, %bb.i ], [ %i.y, %bb.h ]
   %.sink = phi double [ %i.as, %dbeg_.exit ], [ 0.000000e+00, %bb.i ], [ 0.000000e+00, %bb.h ]
   %i.at = phi i32 [ %i.al, %dbeg_.exit ], [ %i.w, %bb.i ], [ %i.w, %bb.h ] ; 3 uses
-  %i.au = phi i32 [ %i.am, %dbeg_.exit ], [ %i.x, %bb.i ], [ %i.x, %bb.h ] ; 7 uses
+  %i.au = phi i32 [ %i.am, %dbeg_.exit ], [ %i.x, %bb.i ], [ %i.x, %bb.h ] ; 10 uses
   %dbeg_.i__.promoted281 = phi i32 [ %.lcssa.i, %dbeg_.exit ], [ %dbeg_.i__.promoted282, %bb.i ], [ %dbeg_.i__.promoted282, %bb.h ] ; 3 uses
   %dbeg_.ic.promoted275 = phi i32 [ %storemerge.lcssa.i, %dbeg_.exit ], [ %dbeg_.ic.promoted276, %bb.i ], [ %dbeg_.ic.promoted276, %bb.h ] ; 3 uses
   %dbeg_.mi.promoted268 = phi i1 [ %dbeg_.mi.promoted269, %dbeg_.exit ], [ %dbeg_.mi.promoted270, %bb.i ], [ %dbeg_.mi.promoted270, %bb.h ] ; 3 uses
@@ -329,16 +329,17 @@ bb.n:                                             ; preds = %bb.l
 
 bb.o:                                             ; preds = %.sink.split, %bb.e, %bb.n, %bb.k
   %i.bi = phi i32 [ %i.w, %bb.e ], [ %i.at, %bb.n ], [ %i.at, %bb.k ], [ %i.at, %.sink.split ] ; 2 uses
-  %i.bj = phi i32 [ %i.x, %bb.e ], [ %i.au, %bb.n ], [ %dmake_.i__.0, %bb.k ], [ %i.au, %.sink.split ]
-  %i.bk = phi i32 [ %i.y, %bb.e ], [ %i.au, %bb.n ], [ %dmake_.i__.0, %bb.k ], [ %i.au, %.sink.split ]
+  %16 = phi i32 [ %dmake_.i__.0, %bb.e ], [ %dmake_.i__.0, %bb.n ], [ %i.au, %bb.k ], [ %dmake_.i__.0, %.sink.split ] ; 2 uses
+  %i.bj = phi i32 [ %i.x, %bb.e ], [ %i.au, %bb.n ], [ %i.au, %bb.k ], [ %i.au, %.sink.split ]
+  %i.bk = phi i32 [ %i.y, %bb.e ], [ %i.au, %bb.n ], [ %i.au, %bb.k ], [ %i.au, %.sink.split ]
   %dbeg_.i__.promoted280 = phi i32 [ %dbeg_.i__.promoted282, %bb.e ], [ %dbeg_.i__.promoted281, %bb.n ], [ %dbeg_.i__.promoted281, %bb.k ], [ %dbeg_.i__.promoted281, %.sink.split ] ; 2 uses
   %dbeg_.ic.promoted274 = phi i32 [ %dbeg_.ic.promoted276, %bb.e ], [ %dbeg_.ic.promoted275, %bb.n ], [ %dbeg_.ic.promoted275, %bb.k ], [ %dbeg_.ic.promoted275, %.sink.split ] ; 2 uses
   %dbeg_.mi.promoted267 = phi i1 [ %dbeg_.mi.promoted270, %bb.e ], [ %dbeg_.mi.promoted268, %bb.n ], [ %dbeg_.mi.promoted268, %bb.k ], [ %dbeg_.mi.promoted268, %.sink.split ] ; 2 uses
   %dbeg_.i__.promoted.pre.i258 = phi i32 [ %dbeg_.i__.promoted.pre.fr.i, %bb.e ], [ %dbeg_.i__.promoted.pre.i259, %bb.n ], [ %dbeg_.i__.promoted.pre.i259, %bb.k ], [ %dbeg_.i__.promoted.pre.i259, %.sink.split ]
   %.pre.i255 = phi i32 [ %.pre.i257263, %bb.e ], [ %.pre.i256, %bb.n ], [ %.pre.i256, %bb.k ], [ %.pre.i256, %.sink.split ]
   %.b.pre.i251 = phi i1 [ %.b.pre.i254264, %bb.e ], [ %.b.pre.i252, %bb.n ], [ %.b.pre.i252, %bb.k ], [ %.b.pre.i252, %.sink.split ]
-  %i.bl = add nuw nsw i32 %dmake_.i__.0, 1
-  %.not203.not = icmp slt i32 %dmake_.i__.0, %i.v
+  %i.bl = add nsw i32 %16, 1
+  %.not203.not = icmp slt i32 %16, %i.v
   br i1 %.not203.not, label %.lr.ph, label %._crit_edge, !llvm.loop !221
 
 ._crit_edge:                                      ; preds = %bb.o, %bb.d

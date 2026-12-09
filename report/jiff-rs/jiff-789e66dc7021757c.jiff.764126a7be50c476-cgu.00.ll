@@ -202,7 +202,7 @@ _RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtCsa9sSWSfjDbm_4jiff4span4SpanN
   %.sroa.622.0.extract.trunc.i177.i = trunc nuw i64 %.sroa.622.0.extract.shift.i176.i to i32 ; 2 uses
   %i.fm = icmp slt i64 %.sroa.3.0.insert.insert.i.i175.i, 0
   %i.fn = sub i32 0, %.sroa.622.0.extract.trunc.i177.i
-  %.sroa.016.0.i187.i = select i1 %i.fm, i32 %i.fn, i32 %.sroa.622.0.extract.trunc.i177.i ; 2 uses
+  %.sroa.016.0.i187.i = select i1 %i.fm, i32 %i.fn, i32 %.sroa.622.0.extract.trunc.i177.i ; 3 uses
   %.not522.i = icmp eq i64 %.sroa.622.0.extract.shift.i176.i, 0
   %masksel.i188.i = select i1 %.not522.i, i16 0, i16 128
   %i.fo = ashr i64 %.sroa.3.0.insert.insert.i.i175.i, 32 ; 2 uses
@@ -336,7 +336,7 @@ _RNvMsv_NtNtCsa9sSWSfjDbm_4jiff5civil4dateNtB5_14DateDifference23since_with_larg
 
 _RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtCsa9sSWSfjDbm_4jiff4span4SpanNtNtBL_5error5ErrorE6expectBL_.exit173.i: ; preds = %bb.ba, %bb.bb, %.thread.i.i260.i, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b8SpanDaysNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i.i, %bb.an, %.thread.i.i164.i, %bb.b
   %.sroa.12.0.ph = phi i32 [ 0, %bb.b ], [ %.sroa.015.0.i.i, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b8SpanDaysNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i.i ], [ %.sroa.015.0.i.i, %.thread.i.i164.i ], [ %.sroa.015.0.i.i, %bb.an ], [ 0, %.thread.i.i260.i ], [ 0, %bb.bb ], [ 0, %bb.ba ]
-  %.sroa.1327.0.ph = phi i32 [ 0, %bb.b ], [ 0, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b8SpanDaysNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i.i ], [ 0, %.thread.i.i164.i ], [ 0, %bb.an ], [ %.sroa.016.0.i187.i, %.thread.i.i260.i ], [ 0, %bb.bb ], [ %.sroa.016.0.i187.i, %bb.ba ]
+  %.sroa.1327.0.ph = phi i32 [ 0, %bb.b ], [ 0, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b8SpanDaysNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i.i ], [ 0, %.thread.i.i164.i ], [ 0, %bb.an ], [ %.sroa.016.0.i187.i, %.thread.i.i260.i ], [ %.sroa.016.0.i187.i, %bb.bb ], [ %.sroa.016.0.i187.i, %bb.ba ]
   %.sroa.15.0.ph = phi i32 [ 0, %bb.b ], [ %.sroa.016.0.i.i, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b8SpanDaysNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i.i ], [ %.sroa.016.0.i.i, %.thread.i.i164.i ], [ %.sroa.016.0.i.i, %bb.an ], [ %.sroa.016.0.i235.i, %.thread.i.i260.i ], [ %.sroa.016.0.i235.i, %bb.bb ], [ %.sroa.016.0.i235.i, %bb.ba ]
   %.sroa.19.0.ph = phi i16 [ 0, %bb.b ], [ %.sroa.018.0.i.i, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b8SpanDaysNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i.i ], [ %.sroa.018.0.i.i, %.thread.i.i164.i ], [ %.sroa.018.0.i.i, %bb.an ], [ %.sroa.018.0.i237.i, %.thread.i.i260.i ], [ %.sroa.018.0.i237.i, %bb.bb ], [ %.sroa.018.0.i237.i, %bb.ba ]
   %.sroa.21.0.ph = phi i16 [ 0, %bb.b ], [ %.sroa.012.0.i.i, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b8SpanDaysNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i.i ], [ %.sroa.012.0.i.i, %.thread.i.i164.i ], [ %.sroa.012.0.i.i, %bb.an ], [ 0, %.thread.i.i260.i ], [ 0, %bb.bb ], [ 0, %bb.ba ]
@@ -739,7 +739,7 @@ bb.e:                                             ; preds = %bb.c
   %i.v = getelementptr inbounds nuw i8, ptr %i.e, i64 60
   %i.w = load i8, ptr %i.v, align 4, !range !7, !noundef !5 ; 3 uses
   %i.x = icmp eq i8 %i.w, -2
-  %i.y = load ptr, ptr %i.e, align 8              ; 7 uses
+  %i.y = load ptr, ptr %i.e, align 8              ; 8 uses
   br i1 %i.x, label %bb.f, label %bb.k
 
 bb.f:                                             ; preds = %bb.e
@@ -801,7 +801,7 @@ bb.k:                                             ; preds = %bb.e
   %.sroa.414.sroa.11.0.copyload = load i16, ptr %.sroa.414.sroa.11.0..sroa.414.0..sroa_idx.sroa_idx, align 8
   %.sroa.616.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 61
   %.sroa.616.sroa.0.0.copyload = load i24, ptr %.sroa.616.0..sroa_idx, align 1
-  %i.ai = ptrtoint ptr %i.y to i64                ; 2 uses
+  %i.ai = ptrtoint ptr %i.y to i64
   %i.aj = getelementptr inbounds nuw i8, ptr %1, i64 58
   %i.ak = load i16, ptr %i.aj, align 2, !noundef !5
   %i.al = sext i8 %i.k to i16
@@ -1014,11 +1014,6 @@ bb.ag:                                            ; preds = %bb.ae
   unreachable
 
 _RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtCsa9sSWSfjDbm_4jiff4span4SpanNtNtBL_5error5ErrorE6expectBL_.exit38: ; preds = %.thread.i.i30, %bb.aa, %bb.y
-  %.sroa.096.0159 = phi i64 [ %i.ai, %.thread.i.i30 ], [ %i.ai, %bb.y ], [ 0, %bb.aa ] ; 2 uses
-  %.sroa.697.0157 = phi i64 [ %.sroa.414.sroa.0.0.copyload, %.thread.i.i30 ], [ %.sroa.414.sroa.0.0.copyload, %bb.y ], [ 0, %bb.aa ] ; 2 uses
-  %.sroa.8.0156 = phi i64 [ %.sroa.414.sroa.4.0.copyload, %.thread.i.i30 ], [ %.sroa.414.sroa.4.0.copyload, %bb.y ], [ 0, %bb.aa ] ; 2 uses
-  %.sroa.1098.0155 = phi i64 [ %.sroa.414.sroa.5.0.copyload, %.thread.i.i30 ], [ %.sroa.414.sroa.5.0.copyload, %bb.y ], [ 0, %bb.aa ] ; 2 uses
-  %.sroa.1299.0154 = phi i64 [ %.sroa.414.sroa.6.0.copyload, %.thread.i.i30 ], [ %.sroa.414.sroa.6.0.copyload, %bb.y ], [ 0, %bb.aa ] ; 2 uses
   %.sroa.0.0.i.i35 = phi i8 [ %spec.select.i33, %.thread.i.i30 ], [ -1, %bb.y ], [ 0, %bb.aa ] ; 2 uses
   %i.da = getelementptr inbounds nuw i8, ptr %1, i64 44
   %i.db = load i32, ptr %i.da, align 4, !noundef !5
@@ -1066,15 +1061,15 @@ bb.al:                                            ; preds = %bb.ak
   %or.cond5.i.i44 = and i1 %i.cg, %.not211
   %i.dr = icmp eq i64 %.sroa.414.sroa.9.0.copyload, 0
   %or.cond11.i.i45 = select i1 %or.cond5.i.i44, i1 %i.dr, i1 false
-  %i.ds = icmp eq i64 %.sroa.096.0159, 0
+  %i.ds = icmp eq ptr %i.y, null
   %or.cond13.i.i46 = select i1 %or.cond11.i.i45, i1 %i.ds, i1 false
-  %i.dt = icmp eq i64 %.sroa.697.0157, 0
+  %i.dt = icmp eq i64 %.sroa.414.sroa.0.0.copyload, 0
   %or.cond16.i.i47 = select i1 %or.cond13.i.i46, i1 %i.dt, i1 false
-  %i.du = icmp eq i64 %.sroa.8.0156, 0
+  %i.du = icmp eq i64 %.sroa.414.sroa.4.0.copyload, 0
   %or.cond19.i.i48 = select i1 %or.cond16.i.i47, i1 %i.du, i1 false
-  %i.dv = icmp eq i64 %.sroa.1098.0155, 0
+  %i.dv = icmp eq i64 %.sroa.414.sroa.5.0.copyload, 0
   %or.cond22.i.i49 = select i1 %or.cond19.i.i48, i1 %i.dv, i1 false
-  %i.dw = icmp eq i64 %.sroa.1299.0154, 0
+  %i.dw = icmp eq i64 %.sroa.414.sroa.6.0.copyload, 0
   %or.cond4.i.i50 = select i1 %or.cond22.i.i49, i1 %i.dw, i1 false
   br i1 %or.cond4.i.i50, label %_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtCsa9sSWSfjDbm_4jiff4span4SpanNtNtBL_5error5ErrorE6expectBL_.exit59, label %.thread.i.i51
 
@@ -1276,15 +1271,15 @@ bb.bs:                                            ; preds = %bb.br, %bb.bq, %bb.
   %.sroa.6139.0.ph = phi i32 [ %.sroa.02.1.i63, %bb.bo ], [ %i.gb, %bb.bq ], [ %i.gd, %bb.br ], [ %.sroa.02.1.i63, %bb.bm ], [ 0, %bb.bg ]
   %i.ge = icmp eq i8 %.sroa.08.0, %i.k
   %i.gf = zext i1 %i.ge to i8
-  store i64 %.sroa.096.0159, ptr %0, align 8
+  store i64 %i.ai, ptr %0, align 8
   %.sroa.09.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sroa.697.0157, ptr %.sroa.09.sroa.4.0..sroa_idx, align 8
+  store i64 %.sroa.414.sroa.0.0.copyload, ptr %.sroa.09.sroa.4.0..sroa_idx, align 8
   %.sroa.09.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 %.sroa.8.0156, ptr %.sroa.09.sroa.5.0..sroa_idx, align 8
+  store i64 %.sroa.414.sroa.4.0.copyload, ptr %.sroa.09.sroa.5.0..sroa_idx, align 8
   %.sroa.09.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 %.sroa.1098.0155, ptr %.sroa.09.sroa.6.0..sroa_idx, align 8
+  store i64 %.sroa.414.sroa.5.0.copyload, ptr %.sroa.09.sroa.6.0..sroa_idx, align 8
   %.sroa.09.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 %.sroa.1299.0154, ptr %.sroa.09.sroa.7.0..sroa_idx, align 8
+  store i64 %.sroa.414.sroa.6.0.copyload, ptr %.sroa.09.sroa.7.0..sroa_idx, align 8
   %.sroa.09.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 40
   store i32 %.sroa.015.0.i, ptr %.sroa.09.sroa.8.0..sroa_idx, align 8
   %.sroa.09.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 44
@@ -1687,7 +1682,7 @@ bb.g:                                             ; preds = %bb.b
 
 bb.h:                                             ; preds = %.thread, %bb.b
   %.sroa.0.0576 = phi i64 [ %i.d, %.thread ], [ %2, %bb.b ] ; 2 uses
-  %.sroa.66.0572 = phi i32 [ %.sroa.016.0.i, %.thread ], [ 0, %bb.b ] ; 3 uses
+  %.sroa.66.0572 = phi i32 [ %.sroa.016.0.i, %.thread ], [ 0, %bb.b ] ; 2 uses
   %.sroa.89.0571 = phi i16 [ %masksel.i, %.thread ], [ 0, %bb.b ]
   %.sroa.107.0570 = phi i8 [ %.sroa.0.0.i.i, %.thread ], [ 0, %bb.b ] ; 2 uses
   %i.q = sdiv i64 %.sroa.0.0576, 86400            ; 2 uses
@@ -1745,7 +1740,6 @@ bb.m:                                             ; preds = %_RINvYNtNtNtCsa9sSW
   br label %bb.ax
 
 .thread583:                                       ; preds = %bb.l, %bb.k, %.thread.i.i186
-  %.sroa.66.0573 = phi i32 [ %.sroa.66.0572, %.thread.i.i186 ], [ %.sroa.66.0572, %bb.k ], [ 0, %bb.l ]
   %.sroa.0.0.i.i191 = phi i8 [ %spec.select.i189, %.thread.i.i186 ], [ -1, %bb.k ], [ 0, %bb.l ]
   %.sroa.4122.sroa.14.40.insert.ext = select i1 %i.z, i64 %i.aa, i64 %.sroa.622.0.extract.shift.i153
   %.sroa.74.sroa.0.0.extract.trunc531 = trunc i64 %.sroa.4122.sroa.14.40.insert.ext to i32
@@ -1757,10 +1751,10 @@ bb.n:                                             ; preds = %bb.g
 
 bb.o:                                             ; preds = %.thread583, %bb.g
   %.sroa.0.1599 = phi i64 [ %i.r, %.thread583 ], [ %2, %bb.g ] ; 2 uses
-  %.sroa.66.1595 = phi i32 [ %.sroa.66.0573, %.thread583 ], [ 0, %bb.g ] ; 3 uses
+  %.sroa.66.1595 = phi i32 [ %.sroa.66.0572, %.thread583 ], [ 0, %bb.g ] ; 2 uses
   %.sroa.89.1594 = phi i16 [ %.sroa.018.0.i166, %.thread583 ], [ 0, %bb.g ]
   %.sroa.107.1593 = phi i8 [ %.sroa.0.0.i.i191, %.thread583 ], [ 0, %bb.g ] ; 2 uses
-  %.sroa.74.sroa.0.1591 = phi i32 [ %.sroa.74.sroa.0.0.extract.trunc531, %.thread583 ], [ 0, %bb.g ] ; 3 uses
+  %.sroa.74.sroa.0.1591 = phi i32 [ %.sroa.74.sroa.0.0.extract.trunc531, %.thread583 ], [ 0, %bb.g ] ; 2 uses
   %i.ai = sdiv i64 %.sroa.0.1599, 3600            ; 2 uses
   %i.aj = srem i64 %.sroa.0.1599, 3600
   %i.ak = add nsw i64 %i.ai, -175307617
@@ -1818,8 +1812,6 @@ bb.u:                                             ; preds = %_RINvYNtNtNtCsa9sSW
   br label %bb.ax
 
 .thread607:                                       ; preds = %bb.r, %bb.t, %.thread.i.i210
-  %.sroa.66.1596 = phi i32 [ %.sroa.66.1595, %.thread.i.i210 ], [ %.sroa.66.1595, %bb.r ], [ 0, %bb.t ]
-  %.sroa.74.sroa.0.1592 = phi i32 [ %.sroa.74.sroa.0.1591, %.thread.i.i210 ], [ %.sroa.74.sroa.0.1591, %bb.r ], [ 0, %bb.t ]
   %.sroa.0.0.i.i215 = phi i8 [ %spec.select.i213, %.thread.i.i210 ], [ -1, %bb.r ], [ 0, %bb.t ]
   %.sroa.4126.sroa.14.44.insert.ext = select i1 %i.ar, i64 %i.as, i64 %.sroa.619.0.extract.shift.i
   %.sroa.74.sroa.17.0.extract.trunc544 = trunc i64 %.sroa.4126.sroa.14.44.insert.ext to i32
@@ -1832,11 +1824,11 @@ bb.v:                                             ; preds = %bb.n
 
 bb.w:                                             ; preds = %.thread607, %bb.n
   %.sroa.0.2623 = phi i64 [ %i.aj, %.thread607 ], [ %2, %bb.n ] ; 4 uses
-  %.sroa.66.2621 = phi i32 [ %.sroa.66.1596, %.thread607 ], [ 0, %bb.n ] ; 3 uses
+  %.sroa.66.2621 = phi i32 [ %.sroa.66.1595, %.thread607 ], [ 0, %bb.n ] ; 2 uses
   %.sroa.89.2620 = phi i16 [ %i.ba, %.thread607 ], [ 0, %bb.n ]
   %.sroa.107.2619 = phi i8 [ %.sroa.0.0.i.i215, %.thread607 ], [ 0, %bb.n ] ; 2 uses
-  %.sroa.74.sroa.0.2617 = phi i32 [ %.sroa.74.sroa.0.1592, %.thread607 ], [ 0, %bb.n ] ; 3 uses
-  %.sroa.74.sroa.17.2615 = phi i32 [ %.sroa.74.sroa.17.0.extract.trunc544, %.thread607 ], [ 0, %bb.n ] ; 3 uses
+  %.sroa.74.sroa.0.2617 = phi i32 [ %.sroa.74.sroa.0.1591, %.thread607 ], [ 0, %bb.n ] ; 2 uses
+  %.sroa.74.sroa.17.2615 = phi i32 [ %.sroa.74.sroa.17.0.extract.trunc544, %.thread607 ], [ 0, %bb.n ] ; 2 uses
   %i.bc = sdiv i64 %.sroa.0.2623, 60              ; 2 uses
   %i.bd = srem i64 %.sroa.0.2623, 60
   %i.be = add nsw i64 %i.bc, -10518456961
@@ -1875,9 +1867,6 @@ bb.z:                                             ; preds = %bb.w
   br label %bb.ax
 
 .thread631:                                       ; preds = %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b11SpanMinutesNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i, %bb.y, %.thread.i.i230
-  %.sroa.66.2622 = phi i32 [ %.sroa.66.2621, %.thread.i.i230 ], [ %.sroa.66.2621, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b11SpanMinutesNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.y ]
-  %.sroa.74.sroa.0.2618 = phi i32 [ %.sroa.74.sroa.0.2617, %.thread.i.i230 ], [ %.sroa.74.sroa.0.2617, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b11SpanMinutesNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.y ]
-  %.sroa.74.sroa.17.2616 = phi i32 [ %.sroa.74.sroa.17.2615, %.thread.i.i230 ], [ %.sroa.74.sroa.17.2615, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b11SpanMinutesNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.y ]
   %.sroa.0.0.i.i235 = phi i8 [ %spec.select.i233, %.thread.i.i230 ], [ -1, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b11SpanMinutesNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.y ]
   %i.bn = or i16 %masksel.i220, %.sroa.89.2620
   br label %bb.ab
@@ -1888,12 +1877,12 @@ bb.aa:                                            ; preds = %bb.v
 
 bb.ab:                                            ; preds = %.thread631, %bb.v
   %.sroa.0.3649 = phi i64 [ %i.bd, %.thread631 ], [ %2, %bb.v ] ; 4 uses
-  %.sroa.0460.3647 = phi i64 [ %.sroa.011.0.i, %.thread631 ], [ 0, %bb.v ] ; 3 uses
-  %.sroa.66.3645 = phi i32 [ %.sroa.66.2622, %.thread631 ], [ 0, %bb.v ] ; 3 uses
+  %.sroa.0460.3647 = phi i64 [ %.sroa.011.0.i, %.thread631 ], [ 0, %bb.v ] ; 2 uses
+  %.sroa.66.3645 = phi i32 [ %.sroa.66.2621, %.thread631 ], [ 0, %bb.v ] ; 2 uses
   %.sroa.89.3644 = phi i16 [ %i.bn, %.thread631 ], [ 0, %bb.v ]
   %.sroa.107.3643 = phi i8 [ %.sroa.0.0.i.i235, %.thread631 ], [ 0, %bb.v ] ; 2 uses
-  %.sroa.74.sroa.0.3641 = phi i32 [ %.sroa.74.sroa.0.2618, %.thread631 ], [ 0, %bb.v ] ; 3 uses
-  %.sroa.74.sroa.17.3639 = phi i32 [ %.sroa.74.sroa.17.2616, %.thread631 ], [ 0, %bb.v ] ; 3 uses
+  %.sroa.74.sroa.0.3641 = phi i32 [ %.sroa.74.sroa.0.2617, %.thread631 ], [ 0, %bb.v ] ; 2 uses
+  %.sroa.74.sroa.17.3639 = phi i32 [ %.sroa.74.sroa.17.2615, %.thread631 ], [ 0, %bb.v ] ; 2 uses
   %i.bp = add i64 %.sroa.0.3649, -631107417601
   %or.cond.i237 = icmp ult i64 %i.bp, -1262214835201
   br i1 %or.cond.i237, label %bb.ae, label %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b11SpanSecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i
@@ -1931,10 +1920,6 @@ bb.ae:                                            ; preds = %bb.ab
   br label %bb.ax
 
 .thread657:                                       ; preds = %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b11SpanSecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i, %bb.ad, %.thread.i.i257
-  %.sroa.0460.3648 = phi i64 [ %.sroa.0460.3647, %.thread.i.i257 ], [ %.sroa.0460.3647, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b11SpanSecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.ad ]
-  %.sroa.66.3646 = phi i32 [ %.sroa.66.3645, %.thread.i.i257 ], [ %.sroa.66.3645, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b11SpanSecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.ad ]
-  %.sroa.74.sroa.0.3642 = phi i32 [ %.sroa.74.sroa.0.3641, %.thread.i.i257 ], [ %.sroa.74.sroa.0.3641, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b11SpanSecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.ad ]
-  %.sroa.74.sroa.17.3640 = phi i32 [ %.sroa.74.sroa.17.3639, %.thread.i.i257 ], [ %.sroa.74.sroa.17.3639, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b11SpanSecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.ad ]
   %.sroa.0.0.i.i262 = phi i8 [ %spec.select.i260, %.thread.i.i257 ], [ -1, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b11SpanSecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.ad ]
   %i.by = or i16 %.sroa.89.3644, %masksel.i247
   br label %bb.ag
@@ -1945,13 +1930,13 @@ bb.af:                                            ; preds = %bb.aa
 
 bb.ag:                                            ; preds = %.thread657, %bb.aa
   %.sroa.0.4678 = phi i64 [ 0, %.thread657 ], [ %2, %bb.aa ]
-  %.sroa.0460.4676 = phi i64 [ %.sroa.0460.3648, %.thread657 ], [ 0, %bb.aa ] ; 3 uses
-  %.sroa.17461.4674 = phi i64 [ %.sroa.013.0.i246, %.thread657 ], [ 0, %bb.aa ] ; 3 uses
-  %.sroa.66.4672 = phi i32 [ %.sroa.66.3646, %.thread657 ], [ 0, %bb.aa ] ; 3 uses
+  %.sroa.0460.4676 = phi i64 [ %.sroa.0460.3647, %.thread657 ], [ 0, %bb.aa ] ; 2 uses
+  %.sroa.17461.4674 = phi i64 [ %.sroa.013.0.i246, %.thread657 ], [ 0, %bb.aa ] ; 2 uses
+  %.sroa.66.4672 = phi i32 [ %.sroa.66.3645, %.thread657 ], [ 0, %bb.aa ] ; 2 uses
   %.sroa.89.4671 = phi i16 [ %i.by, %.thread657 ], [ 0, %bb.aa ]
   %.sroa.107.4670 = phi i8 [ %.sroa.0.0.i.i262, %.thread657 ], [ 0, %bb.aa ] ; 2 uses
-  %.sroa.74.sroa.0.4668 = phi i32 [ %.sroa.74.sroa.0.3642, %.thread657 ], [ 0, %bb.aa ] ; 3 uses
-  %.sroa.74.sroa.17.4666 = phi i32 [ %.sroa.74.sroa.17.3640, %.thread657 ], [ 0, %bb.aa ] ; 3 uses
+  %.sroa.74.sroa.0.4668 = phi i32 [ %.sroa.74.sroa.0.3641, %.thread657 ], [ 0, %bb.aa ] ; 2 uses
+  %.sroa.74.sroa.17.4666 = phi i32 [ %.sroa.74.sroa.17.3639, %.thread657 ], [ 0, %bb.aa ] ; 2 uses
   %i.bz = sext i64 %.sroa.0.4678 to i128
   %i.ca = mul nsw i128 %i.bz, 1000
   %i.cb = sdiv i32 %3, 1000000
@@ -2003,11 +1988,6 @@ bb.ak:                                            ; preds = %bb.ah
   br label %bb.ax
 
 .thread687:                                       ; preds = %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b16SpanMillisecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i, %bb.aj, %.thread.i.i275
-  %.sroa.0460.4677 = phi i64 [ %.sroa.0460.4676, %.thread.i.i275 ], [ %.sroa.0460.4676, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b16SpanMillisecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.aj ]
-  %.sroa.17461.4675 = phi i64 [ %.sroa.17461.4674, %.thread.i.i275 ], [ %.sroa.17461.4674, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b16SpanMillisecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.aj ]
-  %.sroa.66.4673 = phi i32 [ %.sroa.66.4672, %.thread.i.i275 ], [ %.sroa.66.4672, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b16SpanMillisecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.aj ]
-  %.sroa.74.sroa.0.4669 = phi i32 [ %.sroa.74.sroa.0.4668, %.thread.i.i275 ], [ %.sroa.74.sroa.0.4668, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b16SpanMillisecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.aj ]
-  %.sroa.74.sroa.17.4667 = phi i32 [ %.sroa.74.sroa.17.4666, %.thread.i.i275 ], [ %.sroa.74.sroa.17.4666, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b16SpanMillisecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.aj ]
   %.sroa.0.0.i.i280 = phi i8 [ %spec.select.i278, %.thread.i.i275 ], [ -1, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b16SpanMillisecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.aj ]
   %i.cr = or i16 %masksel.i266, %.sroa.89.4671
   br label %bb.al
@@ -2015,14 +1995,14 @@ bb.ak:                                            ; preds = %bb.ah
 bb.al:                                            ; preds = %.thread687, %bb.af
   %.sroa.0.5714 = phi i64 [ 0, %.thread687 ], [ %2, %bb.af ]
   %.sroa.16.5713 = phi i32 [ %i.ce, %.thread687 ], [ %3, %bb.af ] ; 2 uses
-  %.sroa.0460.5711 = phi i64 [ %.sroa.0460.4677, %.thread687 ], [ 0, %bb.af ] ; 3 uses
-  %.sroa.17461.5709 = phi i64 [ %.sroa.17461.4675, %.thread687 ], [ 0, %bb.af ] ; 3 uses
-  %.sroa.33.5707 = phi i64 [ %.sroa.012.0.i, %.thread687 ], [ 0, %bb.af ] ; 3 uses
-  %.sroa.66.5705 = phi i32 [ %.sroa.66.4673, %.thread687 ], [ 0, %bb.af ] ; 3 uses
+  %.sroa.0460.5711 = phi i64 [ %.sroa.0460.4676, %.thread687 ], [ 0, %bb.af ] ; 2 uses
+  %.sroa.17461.5709 = phi i64 [ %.sroa.17461.4674, %.thread687 ], [ 0, %bb.af ] ; 2 uses
+  %.sroa.33.5707 = phi i64 [ %.sroa.012.0.i, %.thread687 ], [ 0, %bb.af ] ; 2 uses
+  %.sroa.66.5705 = phi i32 [ %.sroa.66.4672, %.thread687 ], [ 0, %bb.af ] ; 2 uses
   %.sroa.89.5704 = phi i16 [ %i.cr, %.thread687 ], [ 0, %bb.af ]
   %.sroa.107.5703 = phi i8 [ %.sroa.0.0.i.i280, %.thread687 ], [ 0, %bb.af ] ; 2 uses
-  %.sroa.74.sroa.0.5701 = phi i32 [ %.sroa.74.sroa.0.4669, %.thread687 ], [ 0, %bb.af ] ; 3 uses
-  %.sroa.74.sroa.17.5699 = phi i32 [ %.sroa.74.sroa.17.4667, %.thread687 ], [ 0, %bb.af ] ; 3 uses
+  %.sroa.74.sroa.0.5701 = phi i32 [ %.sroa.74.sroa.0.4668, %.thread687 ], [ 0, %bb.af ] ; 2 uses
+  %.sroa.74.sroa.17.5699 = phi i32 [ %.sroa.74.sroa.17.4666, %.thread687 ], [ 0, %bb.af ] ; 2 uses
   %i.cs = sext i64 %.sroa.0.5714 to i128
   %i.ct = mul nsw i128 %i.cs, 1000000
   %i.cu = sdiv i32 %.sroa.16.5713, 1000
@@ -2076,26 +2056,20 @@ bb.ap:                                            ; preds = %bb.am
   br label %bb.ax
 
 bb.aq:                                            ; preds = %.thread.i.i314, %bb.ao, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b16SpanMicrosecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i
-  %.sroa.0460.5712 = phi i64 [ %.sroa.0460.5711, %.thread.i.i314 ], [ %.sroa.0460.5711, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b16SpanMicrosecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.ao ]
-  %.sroa.17461.5710 = phi i64 [ %.sroa.17461.5709, %.thread.i.i314 ], [ %.sroa.17461.5709, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b16SpanMicrosecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.ao ]
-  %.sroa.33.5708 = phi i64 [ %.sroa.33.5707, %.thread.i.i314 ], [ %.sroa.33.5707, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b16SpanMicrosecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.ao ]
-  %.sroa.66.5706 = phi i32 [ %.sroa.66.5705, %.thread.i.i314 ], [ %.sroa.66.5705, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b16SpanMicrosecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.ao ]
-  %.sroa.74.sroa.0.5702 = phi i32 [ %.sroa.74.sroa.0.5701, %.thread.i.i314 ], [ %.sroa.74.sroa.0.5701, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b16SpanMicrosecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.ao ]
-  %.sroa.74.sroa.17.5700 = phi i32 [ %.sroa.74.sroa.17.5699, %.thread.i.i314 ], [ %.sroa.74.sroa.17.5699, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b16SpanMicrosecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.ao ]
   %.sroa.0.0.i.i319 = phi i8 [ %spec.select.i317, %.thread.i.i314 ], [ -1, %_RINvYNtNtNtCsa9sSWSfjDbm_4jiff4util1b16SpanMicrosecondsNtNtCsb09rMIQFAXO_9jiff_core6bounds6Bounds5checkxEB9_.exit.i ], [ 0, %bb.ao ]
   %i.dl = or i16 %masksel.i301, %.sroa.89.5704
   br label %bb.ar
 
 bb.ar:                                            ; preds = %bb.af, %bb.aq
-  %.sroa.74.sroa.17.6 = phi i32 [ 0, %bb.af ], [ %.sroa.74.sroa.17.5700, %bb.aq ] ; 2 uses
-  %.sroa.74.sroa.0.6 = phi i32 [ 0, %bb.af ], [ %.sroa.74.sroa.0.5702, %bb.aq ] ; 2 uses
+  %.sroa.74.sroa.17.6 = phi i32 [ 0, %bb.af ], [ %.sroa.74.sroa.17.5699, %bb.aq ] ; 2 uses
+  %.sroa.74.sroa.0.6 = phi i32 [ 0, %bb.af ], [ %.sroa.74.sroa.0.5701, %bb.aq ] ; 2 uses
   %.sroa.107.6 = phi i8 [ 0, %bb.af ], [ %.sroa.0.0.i.i319, %bb.aq ] ; 2 uses
   %.sroa.89.6 = phi i16 [ 0, %bb.af ], [ %i.dl, %bb.aq ]
-  %.sroa.66.6 = phi i32 [ 0, %bb.af ], [ %.sroa.66.5706, %bb.aq ] ; 2 uses
+  %.sroa.66.6 = phi i32 [ 0, %bb.af ], [ %.sroa.66.5705, %bb.aq ] ; 2 uses
   %.sroa.41.6 = phi i64 [ 0, %bb.af ], [ %.sroa.012.0.i300, %bb.aq ] ; 2 uses
-  %.sroa.33.6 = phi i64 [ 0, %bb.af ], [ %.sroa.33.5708, %bb.aq ] ; 2 uses
-  %.sroa.17461.6 = phi i64 [ 0, %bb.af ], [ %.sroa.17461.5710, %bb.aq ] ; 2 uses
-  %.sroa.0460.6 = phi i64 [ 0, %bb.af ], [ %.sroa.0460.5712, %bb.aq ] ; 2 uses
+  %.sroa.33.6 = phi i64 [ 0, %bb.af ], [ %.sroa.33.5707, %bb.aq ] ; 2 uses
+  %.sroa.17461.6 = phi i64 [ 0, %bb.af ], [ %.sroa.17461.5709, %bb.aq ] ; 2 uses
+  %.sroa.0460.6 = phi i64 [ 0, %bb.af ], [ %.sroa.0460.5711, %bb.aq ] ; 2 uses
   %.sroa.16.6 = phi i32 [ %3, %bb.af ], [ %i.cx, %bb.aq ]
   %.sroa.0.6 = phi i64 [ %2, %bb.af ], [ 0, %bb.aq ]
   %i.dm = sext i64 %.sroa.0.6 to i128

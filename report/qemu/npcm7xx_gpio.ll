@@ -202,26 +202,27 @@ bb.d:                                             ; preds = %bb.b, %bb.c, %bb.a
   br label %bb.e
 
 bb.e:                                             ; preds = %.preheader, %bb.l
-  %indvars.iv = phi i64 [ 0, %.preheader ], [ %indvars.iv.next, %bb.l ] ; 3 uses
-  %2 = trunc nuw nsw i64 %indvars.iv to i32       ; 3 uses
-  %3 = shl nuw i32 1, %2                          ; 2 uses
-  %i.av = and i32 %3, %i.at
+  %indvars.iv = phi i64 [ 0, %.preheader ], [ %indvars.iv.next, %bb.l ] ; 4 uses
+  %2 = shl nuw nsw i64 1, %indvars.iv
+  %3 = trunc nuw i64 %2 to i32                    ; 3 uses
+  %i.av = and i32 %i.at, %3
   %.not59 = icmp eq i32 %i.av, 0
   br i1 %.not59, label %bb.l, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.aw = and i32 %3, %i.aq
+  %i.aw = and i32 %i.aq, %3
   %.not60 = icmp eq i32 %i.aw, 0
   br i1 %.not60, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
   %i.ax = load i32, ptr %i.ac, align 8
-  %4 = lshr i32 %i.ax, %2
-  %5 = and i32 %4, 1
+  %4 = and i32 %i.ax, %3
+  %5 = icmp ne i32 %4, 0
+  %6 = zext i1 %5 to i32
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.f, %bb.g
-  %i.ay = phi i32 [ %5, %bb.g ], [ -1, %bb.f ]    ; 2 uses
+  %i.ay = phi i32 [ %6, %bb.g ], [ -1, %bb.f ]    ; 2 uses
   %i.az = tail call ptr @object_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str.5, ptr noundef nonnull @.str.6, i32 noundef 78, ptr noundef nonnull @__func__.DEVICE) #4
   %i.ba = getelementptr inbounds nuw i8, ptr %i.az, i64 48
   %i.bb = load ptr, ptr %i.ba, align 8
@@ -241,7 +242,8 @@ bb.j:                                             ; preds = %bb.i
   br i1 %.not3.i, label %trace_npcm7xx_gpio_set_output.exit, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  tail call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.18, ptr noundef %i.bb, i32 noundef range(i32 -2147483648, 32) %2, i32 noundef range(i32 -1, 2) %i.ay) #4
+  %7 = trunc nuw nsw i64 %indvars.iv to i32
+  tail call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.18, ptr noundef %i.bb, i32 noundef range(i32 -2147483648, 32) %7, i32 noundef range(i32 -1, 2) %i.ay) #4
   br label %trace_npcm7xx_gpio_set_output.exit
 
 trace_npcm7xx_gpio_set_output.exit:               ; preds = %bb.h, %bb.i, %bb.j, %bb.k

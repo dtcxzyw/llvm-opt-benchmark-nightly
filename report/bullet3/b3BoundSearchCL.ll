@@ -204,7 +204,7 @@ declare void @_ZN8b3FillCL7executeER13b3OpenCLArrayIjEjii(ptr noundef nonnull al
 define dso_local void @_ZN15b3BoundSearchCL11executeHostER20b3AlignedObjectArrayI10b3SortDataEiRS0_IjEiNS_6OptionE(ptr nofree noundef nonnull readnone align 8 captures(none) dereferenceable(88) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(25) %1, i32 noundef %2, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(25) %3, i32 noundef %4, i32 noundef %5) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %6 = alloca %class.b3AlignedObjectArray.9, align 8 ; 8 uses
-  %7 = alloca %class.b3AlignedObjectArray.9, align 8 ; 13 uses
+  %7 = alloca %class.b3AlignedObjectArray.9, align 8 ; 9 uses
   switch i32 %5, label %.loopexit [
     i32 0, label %.preheader
     i32 1, label %.preheader135
@@ -336,7 +336,7 @@ bb.l:                                             ; preds = %bb.a
   store i8 1, ptr %i.ai, align 8, !tbaa !94
   %i.aj = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 2 uses
   store ptr null, ptr %i.aj, align 8, !tbaa !40
-  %i.ak = getelementptr inbounds nuw i8, ptr %6, i64 4 ; 3 uses
+  %i.ak = getelementptr inbounds nuw i8, ptr %6, i64 4 ; 2 uses
   store i32 0, ptr %i.ak, align 4, !tbaa !95
   %i.al = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
   store i32 0, ptr %i.al, align 8, !tbaa !96
@@ -369,16 +369,16 @@ _ZN20b3AlignedObjectArrayIjE8allocateEi.exit.i.i: ; preds = %bb.l
   tail call void @llvm.memset.p0.i64(ptr align 4 %i.ap, i8 0, i64 %i.ao, i1 false), !tbaa !33
   store i32 %4, ptr %i.ak, align 4, !tbaa !95
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #13
-  %i.ar = getelementptr inbounds nuw i8, ptr %7, i64 24 ; 2 uses
+  %i.ar = getelementptr inbounds nuw i8, ptr %7, i64 24
   store i8 1, ptr %i.ar, align 8, !tbaa !94
-  %i.as = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 2 uses
+  %i.as = getelementptr inbounds nuw i8, ptr %7, i64 16
   store ptr null, ptr %i.as, align 8, !tbaa !40
-  %i.at = getelementptr inbounds nuw i8, ptr %7, i64 4 ; 2 uses
+  %i.at = getelementptr inbounds nuw i8, ptr %7, i64 4
   store i32 0, ptr %i.at, align 4, !tbaa !95
-  %i.au = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
+  %i.au = getelementptr inbounds nuw i8, ptr %7, i64 8
   store i32 0, ptr %i.au, align 8, !tbaa !96
   %i.av = invoke noundef ptr @_Z22b3AlignedAllocInternalmi(i64 noundef %i.ao, i32 noundef 16)
-          to label %.noexc102 unwind label %bb.t  ; 5 uses
+          to label %.noexc102 unwind label %bb.t  ; 4 uses
 
 .noexc102:                                        ; preds = %.lr.ph.i
   %i.aw = icmp eq ptr %i.av, null
@@ -393,25 +393,11 @@ _ZN20b3AlignedObjectArrayIjE8allocateEi.exit.i.i: ; preds = %bb.l
           to label %.lr.ph unwind label %bb.t
 
 .loopexit139:                                     ; preds = %bb.l
-  store i32 %4, ptr %i.ak, align 4, !tbaa !95
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #13
-  %8 = getelementptr inbounds nuw i8, ptr %7, i64 24
-  store i8 1, ptr %8, align 8, !tbaa !94
-  %9 = getelementptr inbounds nuw i8, ptr %7, i64 16
-  store ptr null, ptr %9, align 8, !tbaa !40
-  %10 = getelementptr inbounds nuw i8, ptr %7, i64 4
-  %11 = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store i32 0, ptr %11, align 8, !tbaa !96
-  store i32 %4, ptr %10, align 4, !tbaa !95
   br label %.preheader138
 
 .lr.ph:                                           ; preds = %.noexc103, %.noexc102
-  %.0.i.i93 = phi i32 [ %4, %.noexc102 ], [ 0, %.noexc103 ]
-  store i8 1, ptr %i.ar, align 8, !tbaa !94
-  store ptr %i.av, ptr %i.as, align 8, !tbaa !40
-  store i32 %.0.i.i93, ptr %i.au, align 8, !tbaa !96
   tail call void @llvm.memset.p0.i64(ptr align 4 %i.av, i8 0, i64 %i.ao, i1 false), !tbaa !33
-  store i32 %4, ptr %i.at, align 4, !tbaa !95
   %i.ax = zext nneg i32 %4 to i64
   %i.ay = shl nuw nsw i64 %i.ax, 2                ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr align 4 %i.av, i8 0, i64 %i.ay, i1 false), !tbaa !33

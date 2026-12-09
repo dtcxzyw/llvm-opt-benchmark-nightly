@@ -205,7 +205,7 @@ rb_integer_type_p.exit.thread56:                  ; preds = %bb.b, %rb_integer_t
   br label %bignorm.exit
 
 bb.c:                                             ; preds = %bb.a
-  %i.s = call fastcc i32 @abs2twocomp(ptr noundef %i.c, ptr noundef %i.e) ; 6 uses
+  %i.s = call fastcc i32 @abs2twocomp(ptr noundef %i.c, ptr noundef %i.e) ; 4 uses
   %i.t = load i64, ptr %i.c, align 8, !tbaa !94   ; 2 uses
   %i.u = load i64, ptr %i.e, align 8, !tbaa !94   ; 12 uses
   %i.v = ashr i64 %1, 1                           ; 5 uses
@@ -438,8 +438,7 @@ bb.m:                                             ; preds = %._crit_edge103.i, %
   br label %.loopexit.i
 
 .loopexit.i:                                      ; preds = %bb.l, %.lr.ph107.preheader.i, %bb.m, %.lr.ph109.preheader.i, %.preheader.i, %.preheader81.i
-  %2 = phi i32 [ 0, %.preheader81.i ], [ %i.s, %.lr.ph107.preheader.i ], [ %i.s, %bb.m ], [ 0, %.lr.ph109.preheader.i ], [ 0, %.preheader.i ], [ %i.s, %bb.l ]
-  %i.cu = icmp eq i32 %2, 0
+  %i.cu = icmp eq i32 %i.s, 0
   %i.cv = icmp sgt i64 %i.v, -1
   %.not78.i = and i1 %i.cu, %i.cv                 ; 2 uses
   %i.cw = and i64 %i.al, -8193

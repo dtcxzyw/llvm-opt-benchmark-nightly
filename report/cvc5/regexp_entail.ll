@@ -204,7 +204,8 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPN4cvc58internal12NodeTemplateILb1EEESt6vectorIS5_SaIS5_EEEEEvT_SB_.exit869
-  %.not1293 = phi i1 [ true, %bb.a ], [ false, %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPN4cvc58internal12NodeTemplateILb1EEESt6vectorIS5_SaIS5_EEEEEvT_SB_.exit869 ] ; 8 uses
+  %50 = phi i1 [ false, %bb.a ], [ true, %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPN4cvc58internal12NodeTemplateILb1EEESt6vectorIS5_SaIS5_EEEEEvT_SB_.exit869 ] ; 4 uses
+  %.not1293 = phi i1 [ true, %bb.a ], [ false, %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPN4cvc58internal12NodeTemplateILb1EEESt6vectorIS5_SaIS5_EEEEEvT_SB_.exit869 ] ; 4 uses
   %storemerge1291 = phi i32 [ 0, %bb.a ], [ 1, %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPN4cvc58internal12NodeTemplateILb1EEESt6vectorIS5_SaIS5_EEEEEvT_SB_.exit869 ] ; 5 uses
   %.not171 = icmp sgt i32 %4, %storemerge1291
   %.not1721468 = icmp ult i32 %4, %storemerge1291
@@ -389,7 +390,7 @@ _ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit:   ; preds = %bb.o, %bb.p, %bb.q
   %i.dk = sub i64 %i.di, %i.dj
   %i.dl = ashr exact i64 %i.dk, 3
   %i.dm = add nsw i64 %i.dl, -1
-  %i.dn = select i1 %.not1293, i64 %i.dm, i64 0   ; 2 uses
+  %i.dn = select i1 %50, i64 0, i64 %i.dm         ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #21
   %i.do = getelementptr inbounds nuw [8 x i8], ptr %.pre1311, i64 %i.dn
   %i.dp = load ptr, ptr %i.do, align 8, !tbaa !25 ; 5 uses
@@ -792,7 +793,7 @@ bb.lt:                                            ; preds = %bb.fm
           to label %bb.lu unwind label %.loopexit.split-lp1197.loopexit.split-lp.loopexit.split-lp
 
 bb.lu:                                            ; preds = %bb.lt
-  br i1 %.not1293, label %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPN4cvc58internal12NodeTemplateILb1EEESt6vectorIS5_SaIS5_EEEEEvT_SB_.exit, label %bb.lv
+  br i1 %50, label %bb.lv, label %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPN4cvc58internal12NodeTemplateILb1EEESt6vectorIS5_SaIS5_EEEEEvT_SB_.exit
 
 bb.lv:                                            ; preds = %bb.lu
   %i.aji = load ptr, ptr %38, align 8, !tbaa !34  ; 3 uses
@@ -1023,7 +1024,7 @@ bb.ms:                                            ; preds = %bb.mr
           to label %bb.mt unwind label %.loopexit.split-lp1189.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.mt:                                            ; preds = %bb.ms
-  br i1 %.not1293, label %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPN4cvc58internal12NodeTemplateILb1EEESt6vectorIS5_SaIS5_EEEEEvT_SB_.exit676, label %bb.mu
+  br i1 %50, label %bb.mu, label %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPN4cvc58internal12NodeTemplateILb1EEESt6vectorIS5_SaIS5_EEEEEvT_SB_.exit676
 
 bb.mu:                                            ; preds = %bb.mt
   %i.amn = load ptr, ptr %42, align 8, !tbaa !34  ; 3 uses
@@ -1351,7 +1352,7 @@ bb.nx:                                            ; preds = %bb.nw
   unreachable
 
 _ZN4cvc58internal8TypeNodeD2Ev.exit717:           ; preds = %bb.nu, %bb.nv, %bb.nw
-  br i1 %.not1293, label %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPN4cvc58internal12NodeTemplateILb1EEESt6vectorIS5_SaIS5_EEEEEvT_SB_.exit728, label %bb.ny
+  br i1 %50, label %bb.ny, label %_ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPN4cvc58internal12NodeTemplateILb1EEESt6vectorIS5_SaIS5_EEEEEvT_SB_.exit728
 
 bb.ny:                                            ; preds = %_ZN4cvc58internal8TypeNodeD2Ev.exit717
   %i.aqe = load ptr, ptr %38, align 8, !tbaa !34  ; 3 uses

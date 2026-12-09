@@ -204,7 +204,7 @@ bb.a:
   %5 = alloca %class.QList.2, align 16            ; 7 uses
   %6 = alloca %class.QString, align 8             ; 9 uses
   %7 = alloca %class.QString, align 8             ; 9 uses
-  %8 = alloca %class.QString, align 8             ; 11 uses
+  %8 = alloca %class.QString, align 8             ; 9 uses
   %9 = alloca %class.QString, align 8             ; 9 uses
   %10 = alloca %class.QString, align 8            ; 9 uses
   %11 = alloca %class.QString, align 8            ; 9 uses
@@ -405,7 +405,7 @@ bb.n:                                             ; preds = %.thread, %bb.m
   br label %_ZN9QtPrivate21qMakeForeachContainerIR5QListIP14RtpAudioStreamEEENS_17QForeachContainerINSt5decayIT_E4typeEEEOS8_.exit
 
 _ZN9QtPrivate21qMakeForeachContainerIR5QListIP14RtpAudioStreamEEENS_17QForeachContainerINSt5decayIT_E4typeEEEOS8_.exit: ; preds = %bb.m, %bb.n
-  %.not.i.i.i.i.i134555 = phi i1 [ true, %bb.m ], [ false, %bb.n ] ; 5 uses
+  %.not.i.i.i.i.i134555 = phi i1 [ true, %bb.m ], [ false, %bb.n ] ; 3 uses
   %i.at = phi i64 [ %i.an, %bb.m ], [ %i.ao, %bb.n ]
   %i.au = phi i32 [ %i.am, %bb.m ], [ %i.ap, %bb.n ] ; 5 uses
   %i.av = phi ptr [ %i.aj, %bb.m ], [ %i.aq, %bb.n ] ; 2 uses
@@ -475,9 +475,8 @@ bb.s:                                             ; preds = %_ZN17QArrayDataPoin
 
 .split:                                           ; preds = %bb.p
   %i.bj = landingpad { ptr, i32 }
-          cleanup                                 ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %8) #25
-  br i1 %.not.i.i.i.i.i134555, label %_ZN9QtPrivate17QForeachContainerI5QListIP14RtpAudioStreamEED2Ev.exit, label %_ZN17QArrayDataPointerIP14RtpAudioStreamE5derefEv.exit.i.i.i156
+          cleanup
+  br label %_ZN7QStringD2Ev.exit154
 
 bb.t:                                             ; preds = %_ZN15RtpPlayerDialog2trEPKcS1_i.exit136
   %i.bk = landingpad { ptr, i32 }
@@ -502,7 +501,7 @@ bb.v:                                             ; preds = %_ZN17QArrayDataPoin
   br label %_ZN7QStringD2Ev.exit150
 
 _ZN7QStringD2Ev.exit150:                          ; preds = %bb.v, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i148, %bb.u, %bb.t
-  %.pn = phi { ptr, i32 } [ %i.bk, %bb.t ], [ %i.bl, %bb.u ], [ %i.bl, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i148 ], [ %i.bl, %bb.v ] ; 4 uses
+  %.pn = phi { ptr, i32 } [ %i.bk, %bb.t ], [ %i.bl, %bb.u ], [ %i.bl, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i148 ], [ %i.bl, %bb.v ] ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #25
   %i.bp = load ptr, ptr %8, align 8               ; 2 uses
   %.not.i.i.i151 = icmp eq ptr %i.bp, null
@@ -516,15 +515,14 @@ _ZN17QArrayDataPointerIDsE5derefEv.exit.i.i152:   ; preds = %_ZN7QStringD2Ev.exi
 .split558:                                        ; preds = %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i152
   %i.br = load ptr, ptr %8, align 8
   call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef %i.br, i64 noundef 2, i64 noundef 8) #25
+  br label %_ZN7QStringD2Ev.exit154
+
+_ZN7QStringD2Ev.exit154:                          ; preds = %.split558, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i152, %_ZN7QStringD2Ev.exit150, %.split
+  %.pn.pn = phi { ptr, i32 } [ %i.bj, %.split ], [ %.pn, %_ZN7QStringD2Ev.exit150 ], [ %.pn, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i152 ], [ %.pn, %.split558 ] ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #25
   br i1 %.not.i.i.i.i.i134555, label %_ZN9QtPrivate17QForeachContainerI5QListIP14RtpAudioStreamEED2Ev.exit, label %_ZN17QArrayDataPointerIP14RtpAudioStreamE5derefEv.exit.i.i.i156
 
-_ZN7QStringD2Ev.exit154:                          ; preds = %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i152, %_ZN7QStringD2Ev.exit150
-  call void @llvm.lifetime.end.p0(ptr nonnull %8) #25
-  br i1 %.not.i.i.i.i.i134555, label %_ZN9QtPrivate17QForeachContainerI5QListIP14RtpAudioStreamEED2Ev.exit, label %_ZN17QArrayDataPointerIP14RtpAudioStreamE5derefEv.exit.i.i.i156
-
-_ZN17QArrayDataPointerIP14RtpAudioStreamE5derefEv.exit.i.i.i156: ; preds = %.split558, %.split, %_ZN7QStringD2Ev.exit154
-  %.pn.pn557 = phi { ptr, i32 } [ %i.bj, %.split ], [ %.pn, %_ZN7QStringD2Ev.exit154 ], [ %.pn, %.split558 ] ; 2 uses
+_ZN17QArrayDataPointerIP14RtpAudioStreamE5derefEv.exit.i.i.i156: ; preds = %_ZN7QStringD2Ev.exit154
   %i.bs = atomicrmw add ptr %i.aw, i32 -1 acq_rel, align 4
   %.not.i.i.i157 = icmp eq i32 %i.bs, 1
   br i1 %.not.i.i.i157, label %bb.w, label %_ZN9QtPrivate17QForeachContainerI5QListIP14RtpAudioStreamEED2Ev.exit
@@ -927,8 +925,8 @@ bb.fc:                                            ; preds = %_ZN17QArrayDataPoin
   call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef nonnull %i.el, i64 noundef 8, i64 noundef 8) #25
   br label %_ZN9QtPrivate17QForeachContainerI5QListIP14RtpAudioStreamEED2Ev.exit
 
-_ZN9QtPrivate17QForeachContainerI5QListIP14RtpAudioStreamEED2Ev.exit: ; preds = %.split558, %.split, %bb.at, %bb.fc, %_ZN17QArrayDataPointerIP14RtpAudioStreamE5derefEv.exit.i.i408, %_ZN9QtPrivate17QForeachContainerI5QListIP14RtpAudioStreamEED2Ev.exit214, %bb.ah, %_ZN17QArrayDataPointerIP14RtpAudioStreamE5derefEv.exit.i.i.i194, %bb.ai, %_ZN7QStringD2Ev.exit154, %_ZN17QArrayDataPointerIP14RtpAudioStreamE5derefEv.exit.i.i.i156, %bb.w, %bb.ab, %_ZN7QStringD2Ev.exit131, %bb.f
-  %.pn110.pn.pn = phi { ptr, i32 } [ %.pn110.pn, %_ZN7QStringD2Ev.exit131 ], [ %i.p, %bb.f ], [ %i.bx, %bb.ab ], [ %i.do, %bb.ai ], [ %.pn.pn557, %bb.w ], [ %i.fa, %bb.at ], [ %.pn, %_ZN7QStringD2Ev.exit154 ], [ %.pn.pn557, %_ZN17QArrayDataPointerIP14RtpAudioStreamE5derefEv.exit.i.i.i156 ], [ %.pn103.pn465, %bb.fc ], [ %i.do, %bb.ah ], [ %i.do, %_ZN17QArrayDataPointerIP14RtpAudioStreamE5derefEv.exit.i.i.i194 ], [ %.pn103.pn, %_ZN9QtPrivate17QForeachContainerI5QListIP14RtpAudioStreamEED2Ev.exit214 ], [ %.pn103.pn465, %_ZN17QArrayDataPointerIP14RtpAudioStreamE5derefEv.exit.i.i408 ], [ %i.bj, %.split ], [ %.pn, %.split558 ]
+_ZN9QtPrivate17QForeachContainerI5QListIP14RtpAudioStreamEED2Ev.exit: ; preds = %bb.at, %bb.fc, %_ZN17QArrayDataPointerIP14RtpAudioStreamE5derefEv.exit.i.i408, %_ZN9QtPrivate17QForeachContainerI5QListIP14RtpAudioStreamEED2Ev.exit214, %bb.ah, %_ZN17QArrayDataPointerIP14RtpAudioStreamE5derefEv.exit.i.i.i194, %bb.ai, %_ZN7QStringD2Ev.exit154, %_ZN17QArrayDataPointerIP14RtpAudioStreamE5derefEv.exit.i.i.i156, %bb.w, %bb.ab, %_ZN7QStringD2Ev.exit131, %bb.f
+  %.pn110.pn.pn = phi { ptr, i32 } [ %.pn110.pn, %_ZN7QStringD2Ev.exit131 ], [ %i.p, %bb.f ], [ %i.bx, %bb.ab ], [ %i.do, %bb.ai ], [ %.pn.pn, %bb.w ], [ %i.fa, %bb.at ], [ %.pn.pn, %_ZN7QStringD2Ev.exit154 ], [ %.pn.pn, %_ZN17QArrayDataPointerIP14RtpAudioStreamE5derefEv.exit.i.i.i156 ], [ %.pn103.pn465, %bb.fc ], [ %i.do, %bb.ah ], [ %i.do, %_ZN17QArrayDataPointerIP14RtpAudioStreamE5derefEv.exit.i.i.i194 ], [ %.pn103.pn, %_ZN9QtPrivate17QForeachContainerI5QListIP14RtpAudioStreamEED2Ev.exit214 ], [ %.pn103.pn465, %_ZN17QArrayDataPointerIP14RtpAudioStreamE5derefEv.exit.i.i408 ]
   %i.lw = load ptr, ptr %4, align 16              ; 2 uses
   %.not.i.i.i411 = icmp eq ptr %i.lw, null
   br i1 %.not.i.i.i411, label %_ZN5QListIP14RtpAudioStreamED2Ev.exit414, label %_ZN17QArrayDataPointerIP14RtpAudioStreamE5derefEv.exit.i.i412

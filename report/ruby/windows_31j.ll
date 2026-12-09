@@ -202,7 +202,7 @@ bb.g:                                             ; preds = %bb.e
   br label %mbc_enc_len.exit
 
 mbc_enc_len.exit:                                 ; preds = %.thread, %bb.f, %bb.g
-  %.018.i4750 = phi i32 [ %i.ad, %.thread ], [ %.018.i, %bb.f ], [ %.018.i, %bb.g ] ; 15 uses
+  %.018.i4750 = phi i32 [ %i.ad, %.thread ], [ %.018.i, %bb.f ], [ %.018.i, %bb.g ] ; 21 uses
   %.0.i = phi i32 [ %i.af, %.thread ], [ %i.aj, %bb.f ], [ %i.aq, %bb.g ] ; 2 uses
   %i.ar = add i32 %.018.i4750, -33376
   %i.as = icmp ult i32 %i.ar, 26
@@ -210,7 +210,7 @@ mbc_enc_len.exit:                                 ; preds = %.thread, %bb.f, %bb
 
 bb.h:                                             ; preds = %mbc_enc_len.exit
   %i.at = add nuw nsw i32 %.018.i4750, 33
-  br label %get_lower_case.exit.thread.thread
+  br label %get_lower_case.exit.thread
 
 bb.i:                                             ; preds = %mbc_enc_len.exit
   %i.au = add i32 %.018.i4750, -33695
@@ -219,32 +219,56 @@ bb.i:                                             ; preds = %mbc_enc_len.exit
 
 bb.j:                                             ; preds = %bb.i
   %i.aw = add nuw nsw i32 %.018.i4750, 32
-  br label %get_lower_case.exit.thread.thread
+  br label %get_lower_case.exit.thread
 
 bb.k:                                             ; preds = %bb.i
   %i.ax = add i32 %.018.i4750, -33856
   %i.ay = icmp ult i32 %i.ax, 33
-  br i1 %i.ay, label %bb.l, label %get_lower_case.exit.a
+  br i1 %i.ay, label %bb.l, label %get_lower_case.exit
 
 bb.l:                                             ; preds = %bb.k
   %i.az = icmp samesign ugt i32 %.018.i4750, 33870
   %i.ba = select i1 %i.az, i32 49, i32 48
   %i.bb = add nuw nsw i32 %i.ba, %.018.i4750
+  br label %get_lower_case.exit.thread
+
+get_lower_case.exit:                              ; preds = %bb.k
+  %5 = add i32 %.018.i4750, -33409
+  %6 = icmp ult i32 %5, 26
+  br i1 %6, label %7, label %get_lower_case.exit.a
+
+7:                                                ; preds = %get_lower_case.exit
+  %8 = add nsw i32 %.018.i4750, -33
   br label %get_lower_case.exit.thread.thread
 
-get_lower_case.exit.a:                            ; preds = %bb.k
-  %i.bc = add i32 %.018.i4750, -33409
-  %i.bd = icmp ult i32 %i.bc, 26
-  br i1 %i.bd, label %get_upper_case.exit.thread.thread, label %get_lower_case.exit.thread
+get_lower_case.exit.a:                            ; preds = %get_lower_case.exit
+  %i.bc = add i32 %.018.i4750, -33727
+  %i.bd = icmp ult i32 %i.bc, 24
+  br i1 %i.bd, label %9, label %get_lower_case.exit.thread
 
-get_lower_case.exit.thread:                       ; preds = %get_lower_case.exit.a
-  %i.be = add i32 %.018.i4750, -33727
-  %i.bf = icmp ult i32 %i.be, 24
-  br i1 %i.bf, label %get_upper_case.exit.thread.thread, label %get_lower_case.exit.thread.thread
+9:                                                ; preds = %get_lower_case.exit.a
+  %10 = add nsw i32 %.018.i4750, -32
+  br label %get_lower_case.exit.thread.thread
 
-get_lower_case.exit.thread.thread:                ; preds = %bb.h, %bb.j, %bb.l, %get_lower_case.exit.thread
-  %.0.i324042.a = phi i32 [ %.018.i4750, %get_lower_case.exit.thread ], [ %i.at, %bb.h ], [ %i.aw, %bb.j ], [ %i.bb, %bb.l ] ; 2 uses
-  %.not = icmp eq i32 %.018.i4750, %.0.i324042.a
+get_lower_case.exit.thread:                       ; preds = %bb.h, %bb.j, %bb.l, %get_lower_case.exit.a
+  %.0.i324042 = phi i32 [ %.018.i4750, %get_lower_case.exit.a ], [ %i.at, %bb.h ], [ %i.aw, %bb.j ], [ %i.bb, %bb.l ] ; 2 uses
+  %11 = add i32 %.018.i4750, -33904
+  %12 = icmp ult i32 %11, 15
+  %i.be = add i32 %.018.i4750, -33920
+  %i.bf = icmp ult i32 %i.be, 18
+  %or.cond.i33 = or i1 %12, %i.bf
+  br i1 %or.cond.i33, label %13, label %get_lower_case.exit.thread.thread
+
+13:                                               ; preds = %get_lower_case.exit.thread
+  %14 = icmp samesign ugt i32 %.018.i4750, 33919
+  %.neg.i = select i1 %14, i32 -47, i32 -48
+  %15 = add nsw i32 %.neg.i, %.018.i4750
+  br label %get_lower_case.exit.thread.thread
+
+get_lower_case.exit.thread.thread:                ; preds = %7, %9, %get_lower_case.exit.thread, %13
+  %.0.i3239 = phi i32 [ %.018.i4750, %7 ], [ %.018.i4750, %9 ], [ %.0.i324042, %13 ], [ %.0.i324042, %get_lower_case.exit.thread ] ; 2 uses
+  %.0.i324042.a = phi i32 [ %8, %7 ], [ %10, %9 ], [ %15, %13 ], [ %.018.i4750, %get_lower_case.exit.thread ] ; 2 uses
+  %.not = icmp eq i32 %.018.i4750, %.0.i3239
   br i1 %.not, label %get_upper_case.exit.thread, label %bb.m
 
 bb.m:                                             ; preds = %get_lower_case.exit.thread.thread
@@ -252,28 +276,19 @@ bb.m:                                             ; preds = %get_lower_case.exit
   %i.bg = getelementptr inbounds nuw i8, ptr %3, i64 4
   store i32 1, ptr %i.bg, align 4, !tbaa !44
   %i.bh = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i32 %.0.i324042.a, ptr %i.bh, align 4, !tbaa !10
+  store i32 %.0.i3239, ptr %i.bh, align 4, !tbaa !10
   br label %bb.n
 
 get_upper_case.exit.thread:                       ; preds = %get_lower_case.exit.thread.thread
-  %5 = add i32 %.018.i4750, -33919
-  %6 = icmp ult i32 %5, -15
-  %7 = add i32 %.018.i4750, -33938
-  %8 = icmp ult i32 %7, -18
-  %or.cond.i33.not = and i1 %6, %8                ; 2 uses
-  %9 = icmp samesign ugt i32 %.018.i4750, 33919
-  %.neg.i = select i1 %9, i32 -47, i32 -48
-  %10 = select i1 %or.cond.i33.not, i32 0, i32 %.neg.i
-  br i1 %or.cond.i33.not, label %bb.n, label %get_upper_case.exit.thread.thread
+  %.not31 = icmp eq i32 %.018.i4750, %.0.i324042.a
+  br i1 %.not31, label %bb.n, label %get_upper_case.exit.thread.thread
 
-get_upper_case.exit.thread.thread:                ; preds = %get_lower_case.exit.thread, %get_lower_case.exit.a, %get_upper_case.exit.thread
-  %.pn = phi i32 [ %10, %get_upper_case.exit.thread ], [ -33, %get_lower_case.exit.a ], [ -32, %get_lower_case.exit.thread ]
-  %.0.i345761 = add nsw i32 %.018.i4750, %.pn
+get_upper_case.exit.thread.thread:                ; preds = %get_upper_case.exit.thread
   store i32 %.0.i, ptr %3, align 4, !tbaa !43
   %i.bi = getelementptr inbounds nuw i8, ptr %3, i64 4
   store i32 1, ptr %i.bi, align 4, !tbaa !44
   %i.bj = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i32 %.0.i345761, ptr %i.bj, align 4, !tbaa !10
+  store i32 %.0.i324042.a, ptr %i.bj, align 4, !tbaa !10
   br label %bb.n
 
 bb.n:                                             ; preds = %get_upper_case.exit.thread, %get_upper_case.exit.thread.thread, %bb.m, %bb.d

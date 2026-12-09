@@ -205,7 +205,7 @@ bb.ar:                                            ; preds = %bb.ar, %bb.aq
   %.val9514 = load ptr, ptr %i.d, align 8, !tbaa !558
   %i.mu = getelementptr inbounds nuw i8, ptr %.val9514, i64 %i.mt
   %i.mv = getelementptr inbounds nuw i8, ptr %i.mu, i64 8
-  %.0.copyload.i10006 = load i32, ptr %i.mv, align 1 ; 12 uses
+  %.0.copyload.i10006 = load i32, ptr %i.mv, align 1 ; 8 uses
   tail call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(i32 %.0.copyload.i10006) #16, !srcloc !559
   %i.mw = add i32 %.0.copyload.i10006, -24577
   %or.cond = icmp ult i32 %i.mw, -24576
@@ -224,7 +224,7 @@ bb.at:                                            ; preds = %bb.cm, %bb.as
   %.38563 = phi i32 [ %.28562, %bb.as ], [ %.98569, %bb.cm ] ; 13 uses
   %.18531 = phi i32 [ %.08530, %bb.as ], [ %.88538, %bb.cm ] ; 7 uses
   %.38522 = phi i32 [ 0, %bb.as ], [ %i.nn, %bb.cm ]
-  %.48507 = phi i32 [ %.0.copyload.i10006, %bb.as ], [ %6, %bb.cm ]
+  %.48507 = phi i32 [ %.0.copyload.i10006, %bb.as ], [ %i.nf, %bb.cm ]
   %.28404 = phi i32 [ %.18403, %bb.as ], [ %.58407, %bb.cm ] ; 12 uses
   %.18359 = phi i32 [ %.08358, %bb.as ], [ %.68364, %bb.cm ] ; 6 uses
   %.val9512 = load ptr, ptr %i.d, align 8, !tbaa !558
@@ -244,7 +244,7 @@ bb.at:                                            ; preds = %bb.cm, %bb.as
 bb.au:                                            ; preds = %.loopexit10455, %bb.at
   %.68704 = phi i32 [ %.48507, %bb.at ], [ %i.nf, %.loopexit10455 ] ; 3 uses
   %.48523 = phi i32 [ %.38522, %bb.at ], [ %i.nn, %.loopexit10455 ]
-  %i.nf = add i32 %.68704, -1                     ; 10 uses
+  %i.nf = add i32 %.68704, -1                     ; 8 uses
   %i.ng = add i32 %i.nf, %.0.copyload.i10007      ; 3 uses
   %i.nh = zext i32 %i.ng to i64                   ; 3 uses
   %.val9897 = load ptr, ptr %i.d, align 8, !tbaa !558
@@ -647,7 +647,6 @@ bb.cf:                                            ; preds = %.loopexit10448
 
 .loopexit10459:                                   ; preds = %.loopexit10447, %bb.ce, %bb.cd, %bb.cf, %.loopexit10448._crit_edge
   %.pre-phi10804 = phi i64 [ %i.abg, %bb.ce ], [ %i.abo, %.loopexit10448._crit_edge ], [ %i.aaw, %bb.cd ], [ %i.abo, %bb.cf ], [ %i.aad, %.loopexit10447 ] ; 5 uses
-  %5 = phi i32 [ %.0.copyload.i10006, %bb.ce ], [ %i.nf, %.loopexit10448._crit_edge ], [ %.0.copyload.i10006, %bb.cd ], [ %i.nf, %bb.cf ], [ %i.nf, %.loopexit10447 ]
   %.88568 = phi i32 [ %i.rk, %bb.ce ], [ %.78567, %.loopexit10448._crit_edge ], [ %i.rk, %bb.cd ], [ %.78567, %bb.cf ], [ %i.rk, %.loopexit10447 ]
   %.78537 = phi i32 [ %.58535, %bb.ce ], [ %.68536, %.loopexit10448._crit_edge ], [ %.58535, %bb.cd ], [ %.68536, %bb.cf ], [ %.58535, %.loopexit10447 ]
   %.48406 = phi i32 [ %i.rm, %bb.ce ], [ %.38405, %.loopexit10448._crit_edge ], [ %i.rm, %bb.cd ], [ %.38405, %bb.cf ], [ %i.rm, %.loopexit10447 ]
@@ -675,7 +674,6 @@ bb.cf:                                            ; preds = %.loopexit10448
 
 .loopexit10453:                                   ; preds = %.preheader10470, %bb.bb, %bb.bd, %.loopexit10459
   %.pre-phi10805 = phi i64 [ %i.ov, %bb.bb ], [ %.pre-phi10804, %.loopexit10459 ], [ %i.pp, %bb.bd ], [ %i.qb, %.preheader10470 ] ; 3 uses
-  %6 = phi i32 [ %i.nf, %bb.bb ], [ %5, %.loopexit10459 ], [ %.0.copyload.i10006, %bb.bd ], [ %.0.copyload.i10006, %.preheader10470 ] ; 2 uses
   %.98569 = phi i32 [ %.38563, %bb.bb ], [ %.88568, %.loopexit10459 ], [ %.38563, %bb.bd ], [ %.38563, %.preheader10470 ] ; 2 uses
   %.88538 = phi i32 [ %.18531, %bb.bb ], [ %i.acc, %.loopexit10459 ], [ %.18531, %bb.bd ], [ %.18531, %.preheader10470 ] ; 2 uses
   %.58407 = phi i32 [ %.28404, %bb.bb ], [ %.48406, %.loopexit10459 ], [ %.28404, %bb.bd ], [ %.28404, %.preheader10470 ] ; 2 uses
@@ -762,7 +760,7 @@ bb.cl:                                            ; preds = %._crit_edge
   br label %bb.cm
 
 bb.cm:                                            ; preds = %._crit_edge, %bb.cl, %bb.cg
-  %.not9015 = icmp eq i32 %6, 0
+  %.not9015 = icmp eq i32 %i.nf, 0
   br i1 %.not9015, label %.loopexit10475, label %bb.at
 
 .loopexit10475:                                   ; preds = %bb.cm, %.loopexit10455, %.preheader10478
@@ -1165,7 +1163,7 @@ bb.ie:                                            ; preds = %bb.ie, %bb.id
   %.val9397 = load ptr, ptr %i.d, align 8, !tbaa !558
   %i.bll = getelementptr inbounds nuw i8, ptr %.val9397, i64 %i.blk
   %i.blm = getelementptr inbounds nuw i8, ptr %i.bll, i64 8
-  %.0.copyload.i10163 = load i32, ptr %i.blm, align 1 ; 11 uses
+  %.0.copyload.i10163 = load i32, ptr %i.blm, align 1 ; 7 uses
   tail call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(i32 %.0.copyload.i10163) #16, !srcloc !559
   %i.bln = add i32 %.0.copyload.i10163, -24577
   %or.cond9284 = icmp ult i32 %i.bln, -24576
@@ -1183,7 +1181,7 @@ bb.ig:                                            ; preds = %bb.kd, %bb.if
   %.298589 = phi i32 [ %.288588, %bb.if ], [ %.35, %bb.kd ] ; 13 uses
   %.168546 = phi i32 [ %.158545, %bb.if ], [ %.238553, %bb.kd ] ; 7 uses
   %.88527 = phi i32 [ 0, %bb.if ], [ %i.bmd, %bb.kd ]
-  %.138516 = phi i32 [ %.0.copyload.i10163, %bb.if ], [ %8, %bb.kd ]
+  %.138516 = phi i32 [ %.0.copyload.i10163, %bb.if ], [ %i.blu, %bb.kd ]
   %.18 = phi i32 [ %.178419, %bb.if ], [ %.21, %bb.kd ] ; 12 uses
   %.10 = phi i32 [ %.98367, %bb.if ], [ %.15, %bb.kd ] ; 6 uses
   %.val9395 = load ptr, ptr %i.d, align 8, !tbaa !558
@@ -1202,7 +1200,7 @@ bb.ig:                                            ; preds = %bb.kd, %bb.if
 bb.ih:                                            ; preds = %.loopexit10360, %bb.ig
   %.308728 = phi i32 [ %.138516, %bb.ig ], [ %i.blu, %.loopexit10360 ] ; 3 uses
   %.98528 = phi i32 [ %.88527, %bb.ig ], [ %i.bmd, %.loopexit10360 ]
-  %i.blu = add i32 %.308728, -1                   ; 10 uses
+  %i.blu = add i32 %.308728, -1                   ; 8 uses
   %i.blv = shl i32 %i.blu, 1
   %i.blw = add i32 %i.blv, %.0.copyload.i10164    ; 5 uses
   %i.blx = zext i32 %i.blw to i64                 ; 3 uses
@@ -1605,7 +1603,6 @@ bb.jw:                                            ; preds = %.loopexit10353
 
 .loopexit10364:                                   ; preds = %.loopexit10352, %bb.jv, %bb.ju, %bb.jw, %.loopexit10353._crit_edge
   %.pre-phi10793 = phi i64 [ %i.cae, %bb.jv ], [ %i.cam, %.loopexit10353._crit_edge ], [ %i.bzu, %bb.ju ], [ %i.cam, %bb.jw ], [ %i.bzb, %.loopexit10352 ] ; 5 uses
-  %7 = phi i32 [ %.0.copyload.i10163, %bb.jv ], [ %i.blu, %.loopexit10353._crit_edge ], [ %.0.copyload.i10163, %bb.ju ], [ %i.blu, %bb.jw ], [ %i.blu, %.loopexit10352 ]
   %.34 = phi i32 [ %i.bqf, %bb.jv ], [ %.33, %.loopexit10353._crit_edge ], [ %i.bqf, %bb.ju ], [ %.33, %bb.jw ], [ %i.bqf, %.loopexit10352 ]
   %.228552 = phi i32 [ %.208550, %bb.jv ], [ %.218551, %.loopexit10353._crit_edge ], [ %.208550, %bb.ju ], [ %.218551, %bb.jw ], [ %.208550, %.loopexit10352 ]
   %.20 = phi i32 [ %i.bqh, %bb.jv ], [ %.19, %.loopexit10353._crit_edge ], [ %i.bqh, %bb.ju ], [ %.19, %bb.jw ], [ %i.bqh, %.loopexit10352 ]
@@ -1633,7 +1630,6 @@ bb.jw:                                            ; preds = %.loopexit10353
 
 .loopexit10358:                                   ; preds = %.preheader10375, %bb.iq, %bb.is, %.loopexit10364
   %.pre-phi10794 = phi i64 [ %i.bnq, %bb.iq ], [ %.pre-phi10793, %.loopexit10364 ], [ %i.bok, %bb.is ], [ %i.bow, %.preheader10375 ] ; 3 uses
-  %8 = phi i32 [ %i.blu, %bb.iq ], [ %7, %.loopexit10364 ], [ %.0.copyload.i10163, %bb.is ], [ %.0.copyload.i10163, %.preheader10375 ] ; 2 uses
   %.35 = phi i32 [ %.298589, %bb.iq ], [ %.34, %.loopexit10364 ], [ %.298589, %bb.is ], [ %.298589, %.preheader10375 ] ; 2 uses
   %.238553 = phi i32 [ %.168546, %bb.iq ], [ %i.cba, %.loopexit10364 ], [ %.168546, %bb.is ], [ %.168546, %.preheader10375 ] ; 2 uses
   %.21 = phi i32 [ %.18, %bb.iq ], [ %.20, %.loopexit10364 ], [ %.18, %bb.is ], [ %.18, %.preheader10375 ] ; 2 uses
@@ -1720,7 +1716,7 @@ bb.kc:                                            ; preds = %._crit_edge10811
   br label %bb.kd
 
 bb.kd:                                            ; preds = %._crit_edge10811, %bb.kc, %bb.jx
-  %.not9177 = icmp eq i32 %8, 0
+  %.not9177 = icmp eq i32 %i.blu, 0
   br i1 %.not9177, label %.loopexit10380, label %bb.ig
 
 .loopexit10380:                                   ; preds = %bb.kd, %.loopexit10360, %.preheader10383

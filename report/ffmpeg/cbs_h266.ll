@@ -205,7 +205,8 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %._crit_edge
-  %i.ad = phi i1 [ true, %bb.a ], [ false, %._crit_edge ] ; 4 uses
+  %i.ad = phi i1 [ true, %bb.a ], [ false, %._crit_edge ] ; 3 uses
+  %5 = phi i1 [ false, %bb.a ], [ true, %._crit_edge ]
   %indvars.iv192 = phi i64 [ 0, %bb.a ], [ 1, %._crit_edge ] ; 19 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %i.k, i64 %indvars.iv192 ; 3 uses
   %i.af = load i8, ptr %i.ae, align 1, !tbaa !20
@@ -314,7 +315,7 @@ bb.p:                                             ; preds = %bb.o
   br label %bb.s
 
 bb.q:                                             ; preds = %bb.o
-  br i1 %i.ad, label %bb.r, label %.thread158
+  br i1 %5, label %.thread158, label %bb.r
 
 .thread158:                                       ; preds = %bb.q
   %.pre = load i8, ptr %i.l, align 8, !tbaa !271
@@ -717,7 +718,8 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %._crit_edge
-  %i.y = phi i1 [ true, %bb.a ], [ false, %._crit_edge ] ; 4 uses
+  %i.y = phi i1 [ true, %bb.a ], [ false, %._crit_edge ] ; 3 uses
+  %5 = phi i1 [ false, %bb.a ], [ true, %._crit_edge ]
   %indvars.iv205 = phi i64 [ 0, %bb.a ], [ 1, %._crit_edge ] ; 19 uses
   %i.z = getelementptr inbounds nuw i8, ptr %i.f, i64 %indvars.iv205 ; 3 uses
   %i.aa = load i8, ptr %i.z, align 1, !tbaa !20
@@ -828,7 +830,7 @@ bb.q:                                             ; preds = %bb.p
   br label %.loopexit
 
 bb.r:                                             ; preds = %bb.o
-  br i1 %i.y, label %bb.t, label %.thread175
+  br i1 %5, label %.thread175, label %bb.t
 
 .thread175:                                       ; preds = %bb.r
   %.pre = load i8, ptr %i.g, align 8, !tbaa !271

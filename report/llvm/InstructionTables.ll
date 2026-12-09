@@ -120,7 +120,7 @@ bb.c:                                             ; preds = %bb.b
   %i.aj = load i32, ptr %i.m, align 8, !tbaa !10  ; 3 uses
   %i.ak = zext i32 %i.aj to i64                   ; 2 uses
   %.idx3.i = shl nuw nsw i64 %i.ak, 3             ; 2 uses
-  %i.al = getelementptr inbounds nuw i8, ptr %i.ai, i64 %.idx3.i ; 2 uses
+  %i.al = getelementptr inbounds nuw i8, ptr %i.ai, i64 %.idx3.i
   %i.am = lshr i64 %i.ak, 2                       ; 2 uses
   %.not.i42 = icmp eq i64 %i.am, 0
   br i1 %.not.i42, label %._crit_edge.i.i.i.i, label %.lr.ph.i.i.i.i
@@ -169,7 +169,7 @@ bb.h:                                             ; preds = %bb.g
 ._crit_edge.i.i.i.i:                              ; preds = %._crit_edge.loopexit.i.i.i.i, %bb.c
   %.pre-phi56.i.i.i.i = phi i32 [ %i.bd, %._crit_edge.loopexit.i.i.i.i ], [ %i.aj, %bb.c ]
   %.029.lcssa.i.i.i.i = phi ptr [ %scevgep.i.i.i.i, %._crit_edge.loopexit.i.i.i.i ], [ %i.ai, %bb.c ] ; 5 uses
-  switch i32 %.pre-phi56.i.i.i.i, label %_ZN4llvm4findIRNS_11SmallVectorImLj8EEEmEEDaOT_RKT0_.exit [
+  switch i32 %.pre-phi56.i.i.i.i, label %6 [
     i32 3, label %bb.i
     i32 2, label %._crit_edge._crit_edge.i.i.i.i
     i32 1, label %._crit_edge._crit_edge52.i.i.i.i
@@ -209,7 +209,9 @@ bb.m:                                             ; preds = %bb.l, %._crit_edge.
   %.2.i.i.i.i = phi ptr [ %i.bl, %bb.l ], [ %.029.lcssa.i.i.i.i, %._crit_edge._crit_edge52.i.i.i.i ] ; 2 uses
   %i.bn = load i64, ptr %.2.i.i.i.i, align 8, !tbaa !52
   %i.bo = icmp eq i64 %i.bn, %i.bm
-  %spec.select = select i1 %i.bo, ptr %.2.i.i.i.i, ptr %i.al
+  br i1 %i.bo, label %_ZN4llvm4findIRNS_11SmallVectorImLj8EEEmEEDaOT_RKT0_.exit, label %6
+
+6:                                                ; preds = %bb.m, %._crit_edge.i.i.i.i
   br label %_ZN4llvm4findIRNS_11SmallVectorImLj8EEEmEEDaOT_RKT0_.exit
 
 _ZN4llvm4findIRNS_11SmallVectorImLj8EEEmEEDaOT_RKT0_.exit.loopexit.split.loop.exit: ; preds = %bb.e
@@ -224,8 +226,8 @@ _ZN4llvm4findIRNS_11SmallVectorImLj8EEEmEEDaOT_RKT0_.exit.loopexit.split.loop.ex
   %i.br = getelementptr inbounds nuw i8, ptr %.02946.i.i.i.i, i64 24
   br label %_ZN4llvm4findIRNS_11SmallVectorImLj8EEEmEEDaOT_RKT0_.exit
 
-_ZN4llvm4findIRNS_11SmallVectorImLj8EEEmEEDaOT_RKT0_.exit: ; preds = %bb.d, %_ZN4llvm4findIRNS_11SmallVectorImLj8EEEmEEDaOT_RKT0_.exit.loopexit.split.loop.exit, %_ZN4llvm4findIRNS_11SmallVectorImLj8EEEmEEDaOT_RKT0_.exit.loopexit.split.loop.exit141, %_ZN4llvm4findIRNS_11SmallVectorImLj8EEEmEEDaOT_RKT0_.exit.loopexit.split.loop.exit143, %bb.m, %._crit_edge.i.i.i.i, %bb.i, %bb.k
-  %.028.i.i.i.i = phi ptr [ %.1.i.i.i.i, %bb.k ], [ %i.al, %._crit_edge.i.i.i.i ], [ %spec.select, %bb.m ], [ %.029.lcssa.i.i.i.i, %bb.i ], [ %i.br, %_ZN4llvm4findIRNS_11SmallVectorImLj8EEEmEEDaOT_RKT0_.exit.loopexit.split.loop.exit143 ], [ %i.bq, %_ZN4llvm4findIRNS_11SmallVectorImLj8EEEmEEDaOT_RKT0_.exit.loopexit.split.loop.exit141 ], [ %i.bp, %_ZN4llvm4findIRNS_11SmallVectorImLj8EEEmEEDaOT_RKT0_.exit.loopexit.split.loop.exit ], [ %.02946.i.i.i.i, %bb.d ]
+_ZN4llvm4findIRNS_11SmallVectorImLj8EEEmEEDaOT_RKT0_.exit: ; preds = %bb.d, %_ZN4llvm4findIRNS_11SmallVectorImLj8EEEmEEDaOT_RKT0_.exit.loopexit.split.loop.exit, %_ZN4llvm4findIRNS_11SmallVectorImLj8EEEmEEDaOT_RKT0_.exit.loopexit.split.loop.exit141, %_ZN4llvm4findIRNS_11SmallVectorImLj8EEEmEEDaOT_RKT0_.exit.loopexit.split.loop.exit143, %bb.i, %bb.k, %bb.m, %6
+  %.028.i.i.i.i = phi ptr [ %.1.i.i.i.i, %bb.k ], [ %i.al, %6 ], [ %.2.i.i.i.i, %bb.m ], [ %.029.lcssa.i.i.i.i, %bb.i ], [ %i.br, %_ZN4llvm4findIRNS_11SmallVectorImLj8EEEmEEDaOT_RKT0_.exit.loopexit.split.loop.exit143 ], [ %i.bp, %_ZN4llvm4findIRNS_11SmallVectorImLj8EEEmEEDaOT_RKT0_.exit.loopexit.split.loop.exit ], [ %i.bq, %_ZN4llvm4findIRNS_11SmallVectorImLj8EEEmEEDaOT_RKT0_.exit.loopexit.split.loop.exit141 ], [ %.02946.i.i.i.i, %bb.d ]
   %i.bs = ptrtoint ptr %.028.i.i.i.i to i64
   %i.bt = ptrtoint ptr %i.ai to i64
   %i.bu = sub i64 %i.bs, %i.bt

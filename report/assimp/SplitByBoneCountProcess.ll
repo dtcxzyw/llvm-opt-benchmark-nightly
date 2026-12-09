@@ -205,8 +205,8 @@ bb.er:                                            ; preds = %_ZNSt6vectorIjSaIjE
   br label %_ZNSt6vectorIjSaIjEED2Ev.exit403
 
 _ZNSt6vectorIjSaIjEED2Ev.exit403:                 ; preds = %.loopexit.split-lp624.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.ar, %bb.er, %_ZNSt6vectorIjSaIjEED2Ev.exit401, %_ZNSt3setIjSt4lessIjESaIjEED2Ev.exit348
-  %.sroa.0524.01228 = phi ptr [ %.sroa.0524.012261238, %bb.er ], [ %.sroa.0524.012261238, %_ZNSt6vectorIjSaIjEED2Ev.exit401 ], [ %.sroa.0524.01225, %_ZNSt3setIjSt4lessIjESaIjEED2Ev.exit348 ], [ %.sroa.0524.012261238, %bb.ar ], [ %.sroa.0524.012261238, %.loopexit.split-lp624.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
-  %.sroa.18534.01220 = phi ptr [ %.sroa.18534.012181239, %bb.er ], [ %.sroa.18534.012181239, %_ZNSt6vectorIjSaIjEED2Ev.exit401 ], [ %.sroa.18534.01217, %_ZNSt3setIjSt4lessIjESaIjEED2Ev.exit348 ], [ %.sroa.18534.012181239, %bb.ar ], [ %.sroa.18534.012181239, %.loopexit.split-lp624.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
+  %.sroa.0524.01228 = phi ptr [ %.sroa.18534.012181239, %bb.er ], [ %.sroa.18534.012181239, %_ZNSt6vectorIjSaIjEED2Ev.exit401 ], [ %.sroa.18534.01217, %_ZNSt3setIjSt4lessIjESaIjEED2Ev.exit348 ], [ %.sroa.18534.012181239, %bb.ar ], [ %.sroa.18534.012181239, %.loopexit.split-lp624.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
+  %.sroa.18534.01220 = phi ptr [ %.sroa.0524.012261238, %bb.er ], [ %.sroa.0524.012261238, %_ZNSt6vectorIjSaIjEED2Ev.exit401 ], [ %.sroa.0524.01225, %_ZNSt3setIjSt4lessIjESaIjEED2Ev.exit348 ], [ %.sroa.0524.012261238, %bb.ar ], [ %.sroa.0524.012261238, %.loopexit.split-lp624.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
   %.sroa.0501.0695 = phi ptr [ %.sroa.0501.0.lcssa, %bb.er ], [ %.sroa.0501.0.lcssa, %_ZNSt6vectorIjSaIjEED2Ev.exit401 ], [ %.sroa.0501.0839, %_ZNSt3setIjSt4lessIjESaIjEED2Ev.exit348 ], [ %.sroa.0501.0.lcssa, %bb.ar ], [ %.sroa.0501.0.lcssa, %.loopexit.split-lp624.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 3 uses
   %.sroa.25.0662 = phi ptr [ %.sroa.25.0.lcssa, %bb.er ], [ %.sroa.25.0.lcssa, %_ZNSt6vectorIjSaIjEED2Ev.exit401 ], [ %.sroa.25.0841, %_ZNSt3setIjSt4lessIjESaIjEED2Ev.exit348 ], [ %.sroa.25.0.lcssa, %bb.ar ], [ %.sroa.25.0.lcssa, %.loopexit.split-lp624.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   %.pn297.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn290, %bb.er ], [ %.pn290, %_ZNSt6vectorIjSaIjEED2Ev.exit401 ], [ %lpad.loopexit.split-lp1569, %_ZNSt3setIjSt4lessIjESaIjEED2Ev.exit348 ], [ %.pn.pn, %bb.ar ], [ %lpad.loopexit.split-lp1572, %.loopexit.split-lp624.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
@@ -221,8 +221,8 @@ bb.es:                                            ; preds = %_ZNSt6vectorIjSaIjE
   br label %_ZNSt6vectorIjSaIjEED2Ev.exit405
 
 _ZNSt6vectorIjSaIjEED2Ev.exit405:                 ; preds = %_ZNSt6vectorIjSaIjEED2Ev.exit403.thread, %_ZNSt6vectorIjSaIjEED2Ev.exit403, %bb.es
-  %.sroa.0524.01227 = phi ptr [ %.sroa.0524.01225, %_ZNSt6vectorIjSaIjEED2Ev.exit403.thread ], [ %.sroa.0524.01228, %_ZNSt6vectorIjSaIjEED2Ev.exit403 ], [ %.sroa.0524.01228, %bb.es ] ; 2 uses
-  %.sroa.18534.01219 = phi ptr [ %.sroa.18534.01217, %_ZNSt6vectorIjSaIjEED2Ev.exit403.thread ], [ %.sroa.18534.01220, %_ZNSt6vectorIjSaIjEED2Ev.exit403 ], [ %.sroa.18534.01220, %bb.es ] ; 2 uses
+  %.sroa.0524.01227 = phi ptr [ %.sroa.0524.01225, %_ZNSt6vectorIjSaIjEED2Ev.exit403.thread ], [ %.sroa.18534.01220, %_ZNSt6vectorIjSaIjEED2Ev.exit403 ], [ %.sroa.18534.01220, %bb.es ] ; 2 uses
+  %.sroa.18534.01219 = phi ptr [ %.sroa.18534.01217, %_ZNSt6vectorIjSaIjEED2Ev.exit403.thread ], [ %.sroa.0524.01228, %_ZNSt6vectorIjSaIjEED2Ev.exit403 ], [ %.sroa.0524.01228, %bb.es ] ; 2 uses
   %.pn297.pn.pn.pn.pn570 = phi { ptr, i32 } [ %i.gg, %_ZNSt6vectorIjSaIjEED2Ev.exit403.thread ], [ %.pn297.pn.pn.pn.pn, %_ZNSt6vectorIjSaIjEED2Ev.exit403 ], [ %.pn297.pn.pn.pn.pn, %bb.es ] ; 2 uses
   %.not.i.i406 = icmp eq ptr %.sroa.0524.01227, null
   br i1 %.not.i.i406, label %.body319, label %bb.et
@@ -237,7 +237,7 @@ bb.et:                                            ; preds = %_ZNSt6vectorIjSaIjE
   call void @_ZdlPvm(ptr noundef %i.aoz, i64 noundef %i.aow) #20
   br label %.body319
 
-.body319:                                         ; preds = %_ZNSt6vectorIjSaIjEED2Ev.exit405, %bb.et, %.body319.thread
+.body319:                                         ; preds = %.body319.thread, %_ZNSt6vectorIjSaIjEED2Ev.exit405, %bb.et
   %.pn297.pn.pn.pn.pn.pn1296 = phi { ptr, i32 } [ %i.fw, %.body319.thread ], [ %.pn297.pn.pn.pn.pn570, %bb.et ], [ %.pn297.pn.pn.pn.pn570, %_ZNSt6vectorIjSaIjEED2Ev.exit405 ]
   %.idx = shl nuw nsw i64 %i.cv, 3
   call void @_ZdlPvm(ptr noundef nonnull %i.u, i64 noundef %.idx) #20

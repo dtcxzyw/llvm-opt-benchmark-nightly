@@ -205,7 +205,7 @@ bb.q:                                             ; preds = %bb.a, %bb.p
 ; Function Attrs: mustprogress nounwind uwtable
 define dso_local { ptr, i32 } @_ZNK4llvm16SITargetLowering20performSelectCombineEPNS_6SDNodeERNS_14TargetLowering15DAGCombinerInfoE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(518456) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %2) local_unnamed_addr #1 align 2 {
 bb.a:
-  %3 = alloca %"class.llvm::SDValue", align 8     ; 9 uses
+  %3 = alloca %"class.llvm::SDValue", align 8     ; 8 uses
   %4 = alloca %"class.llvm::SDValue", align 8     ; 8 uses
   %5 = alloca %"struct.llvm::EVT", align 8        ; 5 uses
   %6 = alloca %"struct.llvm::EVT", align 8        ; 5 uses
@@ -529,7 +529,7 @@ bb.ag:                                            ; preds = %bb.af
   br i1 %i.dm, label %bb.ah, label %.critedge
 
 bb.ah:                                            ; preds = %bb.ag
-  br i1 %i.ah, label %bb.ai, label %.thread111
+  br i1 %i.ah, label %bb.ai, label %11
 
 bb.ai:                                            ; preds = %bb.ah
   %.pre = load ptr, ptr %3, align 8, !tbaa !807
@@ -538,11 +538,13 @@ bb.ai:                                            ; preds = %bb.ah
   %i.dn = icmp eq ptr %.pre, %.sroa.050.0103
   %i.do = icmp eq i32 %.pre91, %.sroa.11.097
   %i.dp = select i1 %i.dn, i1 %i.do, i1 false
-  %spec.select = select i1 %i.dp, ptr %7, ptr %3
+  br i1 %i.dp, label %.thread111, label %11
+
+11:                                               ; preds = %bb.ai, %bb.ah
   br label %.thread111
 
-.thread111:                                       ; preds = %bb.ai, %bb.ah
-  %.ph = phi ptr [ %spec.select, %bb.ai ], [ %3, %bb.ah ]
+.thread111:                                       ; preds = %bb.ai, %11
+  %.ph = phi ptr [ %7, %bb.ai ], [ %3, %11 ]
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %8, ptr noundef nonnull align 8 dereferenceable(16) %.ph, i64 16, i1 false)
   br label %bb.ak
 

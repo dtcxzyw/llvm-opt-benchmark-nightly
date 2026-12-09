@@ -204,7 +204,7 @@ bb.a:
   %i.r = alloca [32 x i8], align 8                ; 5 uses
   %i.s = alloca [24 x i8], align 8                ; 4 uses
   %i.t = alloca [32 x i8], align 8                ; 5 uses
-  %i.u = alloca [48 x i8], align 8                ; 32 uses
+  %i.u = alloca [48 x i8], align 8                ; 28 uses
   %i.v = alloca [24 x i8], align 8                ; 3 uses
   %i.w = alloca [24 x i8], align 8                ; 3 uses
   %i.x = alloca [24 x i8], align 8                ; 3 uses
@@ -216,10 +216,10 @@ bb.a:
   %i.ad = alloca [160 x i8], align 8              ; 4 uses
   %i.ae = alloca [160 x i8], align 8              ; 5 uses
   %i.af = alloca [360 x i8], align 8              ; 9 uses
-  %i.ag = alloca [22 x i8], align 2               ; 15 uses
+  %i.ag = alloca [22 x i8], align 8               ; 13 uses
   %i.ah = alloca [160 x i8], align 8              ; 6 uses
   %i.ai = alloca [160 x i8], align 8              ; 16 uses
-  %i.aj = alloca [22 x i8], align 2               ; 15 uses
+  %i.aj = alloca [22 x i8], align 8               ; 13 uses
   %i.ak = alloca [160 x i8], align 8              ; 6 uses
   %i.al = alloca [160 x i8], align 8              ; 16 uses
   %i.am = alloca [2 x i8], align 2                ; 5 uses
@@ -387,9 +387,7 @@ bb.a:
   %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.an, i64 24 ; 2 uses
   %.sroa.7.0..sroa_idx410.i = getelementptr inbounds nuw i8, ptr %i.an, i64 32 ; 2 uses
   %.sroa.10.8..sroa_idx420.i = getelementptr inbounds nuw i8, ptr %i.u, i64 2
-  %.sroa.10.sroa.6.0..sroa.10.8..sroa_idx420.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 4
-  %.sroa.10.sroa.7.0..sroa.10.8..sroa_idx420.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 6
-  %.sroa.10.sroa.8.0..sroa.10.8..sroa_idx420.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 8
+  %.sroa.10.sroa.8.0..sroa.10.8..sroa_idx420.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 10
   %.sroa.10.sroa.10.0..sroa.10.8..sroa_idx420.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 12
   %.sroa.10.sroa.11.0..sroa.10.8..sroa_idx420.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 13
   %.sroa.10.sroa.12.0..sroa.10.8..sroa_idx420.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 15
@@ -399,9 +397,7 @@ bb.a:
   %.sroa.10.sroa.16.0..sroa.10.8..sroa_idx420.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 21
   %.sroa.10.sroa.17.0..sroa.10.8..sroa_idx420.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 22
   %.sroa.10.sroa.18.0..sroa.10.8..sroa_idx420.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 24
-  %.sroa.10.sroa.19.0..sroa.10.8..sroa_idx420.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 26
-  %.sroa.10.sroa.20.0..sroa.10.8..sroa_idx420.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 28
-  %.sroa.10.sroa.21.0..sroa.10.8..sroa_idx420.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 30 ; 2 uses
+  %.sroa.10.sroa.21.0..sroa.10.8..sroa_idx420.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 32
   %.sroa.10.sroa.23.0..sroa.10.8..sroa_idx420.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 34
   %.sroa.10.sroa.24.0..sroa.10.8..sroa_idx420.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 35
   %.sroa.10.sroa.25.0..sroa.10.8..sroa_idx420.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.u, i64 37
@@ -420,9 +416,7 @@ bb.a:
   %.sroa.54.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.aj, i64 17
   %i.cn = getelementptr inbounds nuw i8, ptr %i.aj, i64 19
   %.sroa.56.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.aj, i64 20
-  %4 = getelementptr inbounds nuw i8, ptr %i.aj, i64 2
-  %5 = getelementptr inbounds nuw i8, ptr %i.aj, i64 4
-  %i.co = getelementptr inbounds nuw i8, ptr %i.aj, i64 6
+  %i.co = getelementptr inbounds nuw i8, ptr %i.aj, i64 8
   %i.cp = getelementptr inbounds nuw i8, ptr %i.ag, i64 10
   %.sroa.5.0..sroa_idx.i138.i = getelementptr inbounds nuw i8, ptr %i.ag, i64 11
   %i.cq = getelementptr inbounds nuw i8, ptr %i.ag, i64 13
@@ -431,9 +425,7 @@ bb.a:
   %.sroa.54.0..sroa_idx.i140.i = getelementptr inbounds nuw i8, ptr %i.ag, i64 17
   %i.cs = getelementptr inbounds nuw i8, ptr %i.ag, i64 19
   %.sroa.56.0..sroa_idx.i141.i = getelementptr inbounds nuw i8, ptr %i.ag, i64 20
-  %6 = getelementptr inbounds nuw i8, ptr %i.ag, i64 2
-  %7 = getelementptr inbounds nuw i8, ptr %i.ag, i64 4
-  %i.ct = getelementptr inbounds nuw i8, ptr %i.ag, i64 6
+  %i.ct = getelementptr inbounds nuw i8, ptr %i.ag, i64 8
   %i.cu = getelementptr inbounds nuw i8, ptr %i.af, i64 352
   %i.cv = getelementptr inbounds nuw i8, ptr %i.af, i64 320
   %i.cw = getelementptr inbounds nuw i8, ptr %i.af, i64 160
@@ -836,10 +828,8 @@ _RNvXNtNtNtCsf3Ta7LF998c_4core4iter7sources7from_fnINtB2_6FromFnNCNvMs2_NtCs8n5U
   br i1 %.not.i80.i, label %._crit_edge.i, label %bb.bq
 
 bb.bq:                                            ; preds = %.noexc81.i
-  %.sroa.10.sroa.0.0.copyload.i = load i16, ptr %.sroa.10.8..sroa_idx420.i, align 2, !noalias !738 ; 4 uses
-  %.sroa.10.sroa.6.0.copyload.i = load i16, ptr %.sroa.10.sroa.6.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 4, !noalias !738 ; 6 uses
-  %.sroa.10.sroa.7.0.copyload.i = load i16, ptr %.sroa.10.sroa.7.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 2, !noalias !738 ; 8 uses
-  %8 = load <2 x i16>, ptr %.sroa.10.sroa.8.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 8, !noalias !738 ; 4 uses
+  %4 = load <4 x i16>, ptr %.sroa.10.8..sroa_idx420.i, align 2, !noalias !738 ; 9 uses
+  %.sroa.10.sroa.7.0.copyload.i = load i16, ptr %.sroa.10.sroa.8.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 2, !noalias !738 ; 2 uses
   %.sroa.10.sroa.10.0.copyload.i = load i8, ptr %.sroa.10.sroa.10.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 4, !noalias !738 ; 3 uses
   %.sroa.10.sroa.11.0.copyload.i = load i16, ptr %.sroa.10.sroa.11.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 1, !noalias !738 ; 3 uses
   %.sroa.10.sroa.12.0.copyload.i = load i8, ptr %.sroa.10.sroa.12.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 1, !noalias !738 ; 4 uses
@@ -848,18 +838,15 @@ bb.bq:                                            ; preds = %.noexc81.i
   %.sroa.10.sroa.15.0.copyload.i = load i16, ptr %.sroa.10.sroa.15.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 1, !noalias !738 ; 3 uses
   %.sroa.10.sroa.16.0.copyload.i = load i8, ptr %.sroa.10.sroa.16.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 1, !noalias !738 ; 4 uses
   %.sroa.10.sroa.17.0.copyload.i = load i16, ptr %.sroa.10.sroa.17.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 2, !noalias !738 ; 3 uses
-  %.sroa.10.sroa.18.0.copyload.i = load i16, ptr %.sroa.10.sroa.18.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 8, !noalias !738 ; 12 uses
-  %.sroa.10.sroa.19.0.copyload.i = load i16, ptr %.sroa.10.sroa.19.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 2, !noalias !738 ; 14 uses
-  %.sroa.10.sroa.20.0.copyload.i = load i16, ptr %.sroa.10.sroa.20.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 4, !noalias !738 ; 16 uses
-  %9 = load <2 x i16>, ptr %.sroa.10.sroa.21.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 2, !noalias !738
-  %.sroa.10.sroa.21.0.copyload.i = load i16, ptr %.sroa.10.sroa.21.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 2, !noalias !738 ; 2 uses
+  %5 = load <4 x i16>, ptr %.sroa.10.sroa.18.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 8, !noalias !738 ; 12 uses
+  %.sroa.10.sroa.21.0.copyload.i = load i16, ptr %.sroa.10.sroa.21.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 8, !noalias !738
   %.sroa.10.sroa.23.0.copyload.i = load i8, ptr %.sroa.10.sroa.23.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 2, !noalias !738 ; 3 uses
   %.sroa.10.sroa.24.0.copyload.i = load i16, ptr %.sroa.10.sroa.24.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 1, !noalias !738 ; 2 uses
-  %.sroa.10.sroa.25.0.copyload.i = load i8, ptr %.sroa.10.sroa.25.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 1, !noalias !738 ; 14 uses
+  %.sroa.10.sroa.25.0.copyload.i = load i8, ptr %.sroa.10.sroa.25.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 1, !noalias !738 ; 3 uses
   %.sroa.10.sroa.26.0.copyload.i = load i16, ptr %.sroa.10.sroa.26.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 2, !noalias !738 ; 2 uses
-  %.sroa.10.sroa.27.0.copyload.i = load i8, ptr %.sroa.10.sroa.27.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 8, !noalias !738 ; 14 uses
+  %.sroa.10.sroa.27.0.copyload.i = load i8, ptr %.sroa.10.sroa.27.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 8, !noalias !738 ; 3 uses
   %.sroa.10.sroa.28.0.copyload.i = load i16, ptr %.sroa.10.sroa.28.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 1, !noalias !738 ; 2 uses
-  %.sroa.10.sroa.29.0.copyload.i = load i8, ptr %.sroa.10.sroa.29.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 1, !noalias !738 ; 15 uses
+  %.sroa.10.sroa.29.0.copyload.i = load i8, ptr %.sroa.10.sroa.29.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 1, !noalias !738 ; 3 uses
   %.sroa.10.sroa.30.0.copyload.i = load i16, ptr %.sroa.10.sroa.30.0..sroa.10.8..sroa_idx420.sroa_idx.i, align 4, !noalias !738 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !noalias !721
   %i.og = trunc nuw i16 %.pr.i.i to i1
@@ -867,11 +854,10 @@ bb.bq:                                            ; preds = %.noexc81.i
 
 bb.br:                                            ; preds = %bb.bq
   call void @llvm.lifetime.start.p0(ptr nonnull %i.y), !noalias !739
-  %i.oh = extractelement <2 x i16> %8, i64 0
+  %i.oh = extractelement <4 x i16> %4, i64 3
   store i16 %i.oh, ptr %i.y, align 8, !noalias !740
   %.sroa.5422.sroa.9.6..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.y, i64 2
-  %10 = extractelement <2 x i16> %8, i64 1
-  store i16 %10, ptr %.sroa.5422.sroa.9.6..sroa_idx.i, align 2, !noalias !740
+  store i16 %.sroa.10.sroa.7.0.copyload.i, ptr %.sroa.5422.sroa.9.6..sroa_idx.i, align 2, !noalias !740
   %.sroa.5422.sroa.10.6..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.y, i64 4
   store i8 %.sroa.10.sroa.10.0.copyload.i, ptr %.sroa.5422.sroa.10.6..sroa_idx.i, align 4, !noalias !740
   %.sroa.5422.sroa.11.6..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.y, i64 5
@@ -889,13 +875,17 @@ bb.br:                                            ; preds = %bb.bq
   %.sroa.5422.sroa.17.6..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.y, i64 14
   store i16 %.sroa.10.sroa.17.0.copyload.i, ptr %.sroa.5422.sroa.17.6..sroa_idx.i, align 2, !noalias !740
   %.sroa.5422.sroa.18.6..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.y, i64 16
-  store i16 %.sroa.10.sroa.18.0.copyload.i, ptr %.sroa.5422.sroa.18.6..sroa_idx.i, align 8, !noalias !740
+  %6 = extractelement <4 x i16> %5, i64 0
+  store i16 %6, ptr %.sroa.5422.sroa.18.6..sroa_idx.i, align 8, !noalias !740
   %.sroa.5422.sroa.19.6..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.y, i64 18
-  store i16 %.sroa.10.sroa.19.0.copyload.i, ptr %.sroa.5422.sroa.19.6..sroa_idx.i, align 2, !noalias !740
+  %7 = extractelement <4 x i16> %5, i64 1
+  store i16 %7, ptr %.sroa.5422.sroa.19.6..sroa_idx.i, align 2, !noalias !740
   %.sroa.5422.sroa.20.6..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.y, i64 20
-  store i16 %.sroa.10.sroa.20.0.copyload.i, ptr %.sroa.5422.sroa.20.6..sroa_idx.i, align 4, !noalias !740
+  %8 = extractelement <4 x i16> %5, i64 2
+  store i16 %8, ptr %.sroa.5422.sroa.20.6..sroa_idx.i, align 4, !noalias !740
   %.sroa.5422.sroa.21.6..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.y, i64 22
-  store i16 %.sroa.10.sroa.21.0.copyload.i, ptr %.sroa.5422.sroa.21.6..sroa_idx.i, align 2, !noalias !740
+  %9 = extractelement <4 x i16> %5, i64 3
+  store i16 %9, ptr %.sroa.5422.sroa.21.6..sroa_idx.i, align 2, !noalias !740
   br label %.invoke.i
 
 .invoke.i:                                        ; preds = %bb.cs, %bb.br, %.loopexit561.i
@@ -933,12 +923,14 @@ _RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultNtNtNtCs8n5UXKvQVD9_10read_fonts6t
 
 bb.bs:                                            ; preds = %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultNtNtNtCs8n5UXKvQVD9_10read_fonts6tables4gpos12Class2RecordNtNtBN_4read9ReadErrorE6unwrapCs5JazJsyow1H_14otl_normalizer.exit.i
   %i.ol = icmp eq i16 %.sroa.10.sroa.11.0.copyload.i, 0
-  %i.om = icmp eq i16 %.sroa.10.sroa.0.0.copyload.i, 0
+  %10 = extractelement <4 x i16> %4, i64 0
+  %i.om = icmp eq i16 %10, 0
   %or.cond.i84.i = select i1 %i.ol, i1 %i.om, i1 false
   br i1 %or.cond.i84.i, label %bb.bu, label %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit.thread.i
 
 bb.bt:                                            ; preds = %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultNtNtNtCs8n5UXKvQVD9_10read_fonts6tables4gpos12Class2RecordNtNtBN_4read9ReadErrorE6unwrapCs5JazJsyow1H_14otl_normalizer.exit.i
-  %.old.i.i = icmp eq i16 %.sroa.10.sroa.0.0.copyload.i, 0
+  %11 = extractelement <4 x i16> %4, i64 0
+  %.old.i.i = icmp eq i16 %11, 0
   br i1 %.old.i.i, label %bb.bu, label %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit.thread.i
 
 bb.bu:                                            ; preds = %bb.bt, %bb.bs
@@ -947,12 +939,14 @@ bb.bu:                                            ; preds = %bb.bt, %bb.bs
 
 bb.bv:                                            ; preds = %bb.bu
   %i.oo = icmp eq i16 %.sroa.10.sroa.13.0.copyload.i, 0
-  %i.op = icmp eq i16 %.sroa.10.sroa.6.0.copyload.i, 0
+  %12 = extractelement <4 x i16> %4, i64 1
+  %i.op = icmp eq i16 %12, 0
   %or.cond25.i.i = select i1 %i.oo, i1 %i.op, i1 false
   br i1 %or.cond25.i.i, label %bb.bx, label %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit.thread.i
 
 bb.bw:                                            ; preds = %bb.bu
-  %.old24.i.i = icmp eq i16 %.sroa.10.sroa.6.0.copyload.i, 0
+  %13 = extractelement <4 x i16> %4, i64 1
+  %.old24.i.i = icmp eq i16 %13, 0
   br i1 %.old24.i.i, label %bb.bx, label %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit.thread.i
 
 bb.bx:                                            ; preds = %bb.bw, %bb.bv
@@ -961,12 +955,14 @@ bb.bx:                                            ; preds = %bb.bw, %bb.bv
 
 bb.by:                                            ; preds = %bb.bx
   %i.or = icmp eq i16 %.sroa.10.sroa.15.0.copyload.i, 0
-  %i.os = icmp eq i16 %.sroa.10.sroa.7.0.copyload.i, 0
+  %14 = extractelement <4 x i16> %4, i64 2
+  %i.os = icmp eq i16 %14, 0
   %or.cond28.i.i = select i1 %i.or, i1 %i.os, i1 false
   br i1 %or.cond28.i.i, label %bb.ca, label %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit.thread.i
 
 bb.bz:                                            ; preds = %bb.bx
-  %.old27.i.i = icmp eq i16 %.sroa.10.sroa.7.0.copyload.i, 0
+  %15 = extractelement <4 x i16> %4, i64 2
+  %.old27.i.i = icmp eq i16 %15, 0
   br i1 %.old27.i.i, label %bb.ca, label %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit.thread.i
 
 bb.ca:                                            ; preds = %bb.bz, %bb.by
@@ -974,21 +970,12 @@ bb.ca:                                            ; preds = %bb.bz, %bb.by
   %i.ou = icmp eq i16 %.sroa.10.sroa.17.0.copyload.i, 0
   %not..i = xor i1 %i.ot, true
   %or.cond30.not.i.i = select i1 %not..i, i1 true, i1 %i.ou
-  %i.ov = extractelement <2 x i16> %8, i64 0
+  %i.ov = extractelement <4 x i16> %4, i64 3
   %i.ow = icmp eq i16 %i.ov, 0
   %or.cond532.i = select i1 %or.cond30.not.i.i, i1 %i.ow, i1 false
   br i1 %or.cond532.i, label %bb.cf, label %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit.thread.i
 
-_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit.thread.i: ; preds = %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit121.i, %bb.co, %bb.cn, %bb.cm, %bb.ck, %bb.cj, %bb.ch, %bb.cg, %bb.ca, %bb.bz, %bb.by, %bb.bw, %bb.bv, %bb.bt, %bb.bs
-  %.sroa.10.sroa.7.0491503.i = phi i16 [ 0, %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit121.i ], [ 0, %bb.ch ], [ %.sroa.10.sroa.7.0.copyload.i, %bb.bt ], [ 0, %bb.ca ], [ %.sroa.10.sroa.7.0.copyload.i, %bb.by ], [ %.sroa.10.sroa.7.0.copyload.i, %bb.bv ], [ %.sroa.10.sroa.7.0.copyload.i, %bb.bs ], [ %.sroa.10.sroa.7.0.copyload.i, %bb.bz ], [ %.sroa.10.sroa.7.0.copyload.i, %bb.bw ], [ 0, %bb.co ], [ 0, %bb.cm ], [ 0, %bb.cj ], [ 0, %bb.cg ], [ 0, %bb.cn ], [ 0, %bb.ck ]
-  %.sroa.10.sroa.6.0492502.i = phi i16 [ 0, %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit121.i ], [ 0, %bb.ch ], [ %.sroa.10.sroa.6.0.copyload.i, %bb.bt ], [ 0, %bb.ca ], [ 0, %bb.by ], [ %.sroa.10.sroa.6.0.copyload.i, %bb.bv ], [ %.sroa.10.sroa.6.0.copyload.i, %bb.bs ], [ 0, %bb.bz ], [ %.sroa.10.sroa.6.0.copyload.i, %bb.bw ], [ 0, %bb.co ], [ 0, %bb.cm ], [ 0, %bb.cj ], [ 0, %bb.cg ], [ 0, %bb.cn ], [ 0, %bb.ck ]
-  %.sroa.10.sroa.0.0493501.i = phi i16 [ 0, %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit121.i ], [ 0, %bb.ch ], [ %.sroa.10.sroa.0.0.copyload.i, %bb.bt ], [ 0, %bb.ca ], [ 0, %bb.by ], [ 0, %bb.bv ], [ %.sroa.10.sroa.0.0.copyload.i, %bb.bs ], [ 0, %bb.bz ], [ 0, %bb.bw ], [ 0, %bb.co ], [ 0, %bb.cm ], [ 0, %bb.cj ], [ 0, %bb.cg ], [ 0, %bb.cn ], [ 0, %bb.ck ]
-  %.sroa.10.sroa.18.0486.i = phi i16 [ 0, %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit121.i ], [ %.sroa.10.sroa.18.0.copyload.i, %bb.ch ], [ %.sroa.10.sroa.18.0.copyload.i, %bb.bt ], [ %.sroa.10.sroa.18.0.copyload.i, %bb.ca ], [ %.sroa.10.sroa.18.0.copyload.i, %bb.by ], [ %.sroa.10.sroa.18.0.copyload.i, %bb.bv ], [ %.sroa.10.sroa.18.0.copyload.i, %bb.bs ], [ %.sroa.10.sroa.18.0.copyload.i, %bb.bz ], [ %.sroa.10.sroa.18.0.copyload.i, %bb.bw ], [ 0, %bb.co ], [ 0, %bb.cm ], [ 0, %bb.cj ], [ %.sroa.10.sroa.18.0.copyload.i, %bb.cg ], [ 0, %bb.cn ], [ 0, %bb.ck ]
-  %.sroa.10.sroa.19.0484.i = phi i16 [ 0, %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit121.i ], [ %.sroa.10.sroa.19.0.copyload.i, %bb.ch ], [ %.sroa.10.sroa.19.0.copyload.i, %bb.bt ], [ %.sroa.10.sroa.19.0.copyload.i, %bb.ca ], [ %.sroa.10.sroa.19.0.copyload.i, %bb.by ], [ %.sroa.10.sroa.19.0.copyload.i, %bb.bv ], [ %.sroa.10.sroa.19.0.copyload.i, %bb.bs ], [ %.sroa.10.sroa.19.0.copyload.i, %bb.bz ], [ %.sroa.10.sroa.19.0.copyload.i, %bb.bw ], [ 0, %bb.co ], [ 0, %bb.cm ], [ %.sroa.10.sroa.19.0.copyload.i, %bb.cj ], [ %.sroa.10.sroa.19.0.copyload.i, %bb.cg ], [ 0, %bb.cn ], [ %.sroa.10.sroa.19.0.copyload.i, %bb.ck ]
-  %.sroa.10.sroa.20.0482.i = phi i16 [ 0, %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit121.i ], [ %.sroa.10.sroa.20.0.copyload.i, %bb.ch ], [ %.sroa.10.sroa.20.0.copyload.i, %bb.bt ], [ %.sroa.10.sroa.20.0.copyload.i, %bb.ca ], [ %.sroa.10.sroa.20.0.copyload.i, %bb.by ], [ %.sroa.10.sroa.20.0.copyload.i, %bb.bv ], [ %.sroa.10.sroa.20.0.copyload.i, %bb.bs ], [ %.sroa.10.sroa.20.0.copyload.i, %bb.bz ], [ %.sroa.10.sroa.20.0.copyload.i, %bb.bw ], [ 0, %bb.co ], [ %.sroa.10.sroa.20.0.copyload.i, %bb.cm ], [ %.sroa.10.sroa.20.0.copyload.i, %bb.cj ], [ %.sroa.10.sroa.20.0.copyload.i, %bb.cg ], [ %.sroa.10.sroa.20.0.copyload.i, %bb.cn ], [ %.sroa.10.sroa.20.0.copyload.i, %bb.ck ]
-  %.sroa.10.sroa.25.0479.i = phi i8 [ %.sroa.10.sroa.25.0.copyload.i, %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit121.i ], [ %.sroa.10.sroa.25.0.copyload.i, %bb.ch ], [ %.sroa.10.sroa.25.0.copyload.i, %bb.bt ], [ %.sroa.10.sroa.25.0.copyload.i, %bb.ca ], [ %.sroa.10.sroa.25.0.copyload.i, %bb.by ], [ %.sroa.10.sroa.25.0.copyload.i, %bb.bv ], [ %.sroa.10.sroa.25.0.copyload.i, %bb.bs ], [ %.sroa.10.sroa.25.0.copyload.i, %bb.bz ], [ %.sroa.10.sroa.25.0.copyload.i, %bb.bw ], [ %.sroa.10.sroa.25.0.copyload.i, %bb.co ], [ %.sroa.10.sroa.25.0.copyload.i, %bb.cm ], [ 1, %bb.cj ], [ %.sroa.10.sroa.25.0.copyload.i, %bb.cg ], [ %.sroa.10.sroa.25.0.copyload.i, %bb.cn ], [ 0, %bb.ck ] ; 2 uses
-  %.sroa.10.sroa.27.0476.i = phi i8 [ %.sroa.10.sroa.27.0.copyload.i, %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit121.i ], [ %.sroa.10.sroa.27.0.copyload.i, %bb.ch ], [ %.sroa.10.sroa.27.0.copyload.i, %bb.bt ], [ %.sroa.10.sroa.27.0.copyload.i, %bb.ca ], [ %.sroa.10.sroa.27.0.copyload.i, %bb.by ], [ %.sroa.10.sroa.27.0.copyload.i, %bb.bv ], [ %.sroa.10.sroa.27.0.copyload.i, %bb.bs ], [ %.sroa.10.sroa.27.0.copyload.i, %bb.bz ], [ %.sroa.10.sroa.27.0.copyload.i, %bb.bw ], [ %.sroa.10.sroa.27.0.copyload.i, %bb.co ], [ 1, %bb.cm ], [ %.sroa.10.sroa.27.0.copyload.i, %bb.cj ], [ %.sroa.10.sroa.27.0.copyload.i, %bb.cg ], [ 0, %bb.cn ], [ %.sroa.10.sroa.27.0.copyload.i, %bb.ck ] ; 2 uses
-  %.sroa.10.sroa.29.0473.i = phi i8 [ %.sroa.10.sroa.29.0.copyload.i, %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit121.i ], [ %.sroa.10.sroa.29.0.copyload.i, %bb.ch ], [ %.sroa.10.sroa.29.0.copyload.i, %bb.bt ], [ %.sroa.10.sroa.29.0.copyload.i, %bb.ca ], [ %.sroa.10.sroa.29.0.copyload.i, %bb.by ], [ %.sroa.10.sroa.29.0.copyload.i, %bb.bv ], [ %.sroa.10.sroa.29.0.copyload.i, %bb.bs ], [ %.sroa.10.sroa.29.0.copyload.i, %bb.bz ], [ %.sroa.10.sroa.29.0.copyload.i, %bb.bw ], [ 1, %bb.co ], [ %.sroa.10.sroa.29.0.copyload.i, %bb.cm ], [ %.sroa.10.sroa.29.0.copyload.i, %bb.cj ], [ %.sroa.10.sroa.29.0.copyload.i, %bb.cg ], [ %.sroa.10.sroa.29.0.copyload.i, %bb.cn ], [ %.sroa.10.sroa.29.0.copyload.i, %bb.ck ] ; 2 uses
+_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit.thread.i: ; preds = %bb.co, %bb.cn, %bb.cm, %bb.ck, %bb.cj, %bb.ch, %bb.cg, %bb.ca, %bb.bz, %bb.by, %bb.bw, %bb.bv, %bb.bt, %bb.bs
   call void @llvm.lifetime.start.p0(ptr nonnull %i.am), !noalias !691
   store i16 %indvars1568.i, ptr %i.am, align 2, !noalias !691
   %i.ox = load i64, ptr %i.ci, align 8, !alias.scope !742, !noalias !691, !noundef !4
@@ -1066,12 +1053,14 @@ bb.cf:                                            ; preds = %bb.ca
 
 bb.cg:                                            ; preds = %bb.cf
   %i.qb = icmp eq i16 %.sroa.10.sroa.24.0.copyload.i, 0
-  %i.qc = icmp eq i16 %.sroa.10.sroa.18.0.copyload.i, 0
+  %16 = extractelement <4 x i16> %5, i64 0
+  %i.qc = icmp eq i16 %16, 0
   %or.cond.i120.i = select i1 %i.qb, i1 %i.qc, i1 false
   br i1 %or.cond.i120.i, label %bb.ci, label %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit.thread.i
 
 bb.ch:                                            ; preds = %bb.cf
-  %.old.i94.i = icmp eq i16 %.sroa.10.sroa.18.0.copyload.i, 0
+  %17 = extractelement <4 x i16> %5, i64 0
+  %.old.i94.i = icmp eq i16 %17, 0
   br i1 %.old.i94.i, label %bb.ci, label %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit.thread.i
 
 bb.ci:                                            ; preds = %bb.ch, %bb.cg
@@ -1080,12 +1069,14 @@ bb.ci:                                            ; preds = %bb.ch, %bb.cg
 
 bb.cj:                                            ; preds = %bb.ci
   %i.qe = icmp eq i16 %.sroa.10.sroa.26.0.copyload.i, 0
-  %i.qf = icmp eq i16 %.sroa.10.sroa.19.0.copyload.i, 0
+  %18 = extractelement <4 x i16> %5, i64 1
+  %i.qf = icmp eq i16 %18, 0
   %or.cond25.i116.i = select i1 %i.qe, i1 %i.qf, i1 false
   br i1 %or.cond25.i116.i, label %bb.cl, label %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit.thread.i
 
 bb.ck:                                            ; preds = %bb.ci
-  %.old24.i99.i = icmp eq i16 %.sroa.10.sroa.19.0.copyload.i, 0
+  %19 = extractelement <4 x i16> %5, i64 1
+  %.old24.i99.i = icmp eq i16 %19, 0
   br i1 %.old24.i99.i, label %bb.cl, label %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit.thread.i
 
 bb.cl:                                            ; preds = %bb.ck, %bb.cj
@@ -1094,23 +1085,25 @@ bb.cl:                                            ; preds = %bb.ck, %bb.cj
 
 bb.cm:                                            ; preds = %bb.cl
   %i.qh = icmp eq i16 %.sroa.10.sroa.28.0.copyload.i, 0
-  %i.qi = icmp eq i16 %.sroa.10.sroa.20.0.copyload.i, 0
+  %20 = extractelement <4 x i16> %5, i64 2
+  %i.qi = icmp eq i16 %20, 0
   %or.cond28.i112.i = select i1 %i.qh, i1 %i.qi, i1 false
   br i1 %or.cond28.i112.i, label %bb.co, label %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit.thread.i
 
 bb.cn:                                            ; preds = %bb.cl
-  %.old27.i103.i = icmp eq i16 %.sroa.10.sroa.20.0.copyload.i, 0
+  %21 = extractelement <4 x i16> %5, i64 2
+  %.old27.i103.i = icmp eq i16 %21, 0
   br i1 %.old27.i103.i, label %bb.co, label %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit.thread.i
 
 bb.co:                                            ; preds = %bb.cn, %bb.cm
   %i.qj = trunc nuw i8 %.sroa.10.sroa.29.0.copyload.i to i1
-  %11 = icmp ne i16 %.sroa.10.sroa.30.0.copyload.i, 0
-  %or.cond30.not.i107.i.a = select i1 %i.qj, i1 %11, i1 false
-  br i1 %or.cond30.not.i107.i.a, label %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit.thread.i, label %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit121.i
-
-_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit121.i: ; preds = %bb.co
-  %12 = icmp eq i16 %.sroa.10.sroa.21.0.copyload.i, 0
-  br i1 %12, label %.backedge.i, label %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit.thread.i
+  %22 = icmp eq i16 %.sroa.10.sroa.30.0.copyload.i, 0
+  %not.502.i = xor i1 %i.qj, true
+  %or.cond30.not.i107.i = select i1 %not.502.i, i1 true, i1 %22
+  %23 = extractelement <4 x i16> %5, i64 3
+  %24 = icmp eq i16 %23, 0
+  %or.cond30.not.i107.i.a = select i1 %or.cond30.not.i107.i, i1 %24, i1 false
+  br i1 %or.cond30.not.i107.i.a, label %.backedge.i, label %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit.thread.i
 
 _RINvMs1_NtCsbDKHzkXHCUM_9hashbrown3mapINtB6_7HashMaptINtNtCsgCecv3eZDcN_5alloc3vec3VecNtNtCsbZq13ASDQ8l_10font_types8glyph_id9GlyphId16ENtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateE3gettECs5JazJsyow1H_14otl_normalizer.exit.i: ; preds = %_RINvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_8RawTableTtINtNtCsgCecv3eZDcN_5alloc3vec3VecNtNtCsbZq13ASDQ8l_10font_types8glyph_id9GlyphId16EEE4findNCINvNtB8_3map14equivalent_keyttBR_E0ECs5JazJsyow1H_14otl_normalizer.exit.i.i, %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit.thread.i
   %.sroa.0.1.i89.i = phi ptr [ %.sroa.0.0.i88.i, %_RINvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_8RawTableTtINtNtCsgCecv3eZDcN_5alloc3vec3VecNtNtCsbZq13ASDQ8l_10font_types8glyph_id9GlyphId16EEE4findNCINvNtB8_3map14equivalent_keyttBR_E0ECs5JazJsyow1H_14otl_normalizer.exit.i.i ], [ null, %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit.thread.i ]
@@ -1123,11 +1116,11 @@ _RINvMs1_NtCsbDKHzkXHCUM_9hashbrown3mapINtB6_7HashMaptINtNtCsgCecv3eZDcN_5alloc3
   %.sroa.56.0.i.i = select i1 %i.qm, i16 %.sroa.10.sroa.17.0.copyload.i, i16 undef
   %i.qn = trunc nuw i8 %.sroa.10.sroa.23.0.copyload.i to i1
   %.sroa.5.0.i127.i = select i1 %i.qn, i16 %.sroa.10.sroa.24.0.copyload.i, i16 undef
-  %i.qo = trunc nuw i8 %.sroa.10.sroa.25.0479.i to i1
+  %i.qo = trunc nuw i8 %.sroa.10.sroa.25.0.copyload.i to i1
   %.sroa.52.0.i129.i = select i1 %i.qo, i16 %.sroa.10.sroa.26.0.copyload.i, i16 undef
-  %i.qp = trunc nuw i8 %.sroa.10.sroa.27.0476.i to i1
+  %i.qp = trunc nuw i8 %.sroa.10.sroa.27.0.copyload.i to i1
   %.sroa.54.0.i131.i = select i1 %i.qp, i16 %.sroa.10.sroa.28.0.copyload.i, i16 undef
-  %i.qq = trunc nuw i8 %.sroa.10.sroa.29.0473.i to i1
+  %i.qq = trunc nuw i8 %.sroa.10.sroa.29.0.copyload.i to i1
   %.sroa.56.0.i133.i = select i1 %i.qq, i16 %.sroa.10.sroa.30.0.copyload.i, i16 undef
   br label %.split.us.preheader.i.i
 
@@ -1158,7 +1151,7 @@ select.unfold.us.peel.i.i:                        ; preds = %.split.us.preheader
   call void @llvm.lifetime.end.p0(ptr nonnull %i.am), !noalias !691
   br label %.backedge.i
 
-.backedge.i:                                      ; preds = %.split22.us.i.i, %_RNvNtNtCs5JazJsyow1H_14otl_normalizer4gpos7pairpos7is_noop.exit121.i
+.backedge.i:                                      ; preds = %.split22.us.i.i, %bb.co
   call void @llvm.lifetime.start.p0(ptr nonnull %i.u), !noalias !721
   %i.qw = icmp eq i64 %i.oc, %.sroa.6.0.copyload.i2022
   br i1 %i.qw, label %._crit_edge.i, label %.lr.ph1106.i
@@ -1183,14 +1176,12 @@ bb.cq:                                            ; preds = %bb.cp
   store i16 %.sroa.5.0.i.i, ptr %.sroa.5.0..sroa_idx.i125.i, align 1, !alias.scope !749, !noalias !691
   store i8 %.sroa.10.sroa.12.0.copyload.i, ptr %i.cl, align 1, !alias.scope !749, !noalias !691
   store i16 %.sroa.52.0.i.i, ptr %.sroa.52.0..sroa_idx.i.i, align 2, !alias.scope !749, !noalias !691
-  store i8 %.sroa.10.sroa.14.0.copyload.i, ptr %i.cm, align 2, !alias.scope !749, !noalias !691
+  store i8 %.sroa.10.sroa.14.0.copyload.i, ptr %i.cm, align 8, !alias.scope !749, !noalias !691
   store i16 %.sroa.54.0.i.i, ptr %.sroa.54.0..sroa_idx.i.i, align 1, !alias.scope !749, !noalias !691
   store i8 %.sroa.10.sroa.16.0.copyload.i, ptr %i.cn, align 1, !alias.scope !749, !noalias !691
-  store i16 %.sroa.56.0.i.i, ptr %.sroa.56.0..sroa_idx.i.i, align 2, !alias.scope !749, !noalias !691
-  store i16 %.sroa.10.sroa.0.0493501.i, ptr %i.aj, align 2, !alias.scope !749, !noalias !691
-  store i16 %.sroa.10.sroa.6.0492502.i, ptr %4, align 2, !alias.scope !749, !noalias !691
-  store i16 %.sroa.10.sroa.7.0491503.i, ptr %5, align 2, !alias.scope !749, !noalias !691
-  store <2 x i16> %8, ptr %i.co, align 2, !alias.scope !749, !noalias !691
+  store i16 %.sroa.56.0.i.i, ptr %.sroa.56.0..sroa_idx.i.i, align 4, !alias.scope !749, !noalias !691
+  store <4 x i16> %4, ptr %i.aj, align 8, !alias.scope !749, !noalias !691
+  store i16 %.sroa.10.sroa.7.0.copyload.i, ptr %i.co, align 8, !alias.scope !749, !noalias !691
   invoke void @_RNvMNtCs5JazJsyow1H_14otl_normalizer4gposNtB2_19ResolvedValueRecord3new(ptr noalias nofree noundef nonnull sret([160 x i8]) align 8 captures(none) dereferenceable(160) %i.ak, ptr noalias nofree noundef nonnull readonly align 2 captures(address) dereferenceable(22) %i.aj, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.hz, i64 noundef %i.ib, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable_or_null(40) %3)
           to label %bb.cr unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -1226,16 +1217,14 @@ bb.ct:                                            ; preds = %bb.cr
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ag), !noalias !691
   store i8 %.sroa.10.sroa.23.0.copyload.i, ptr %i.cp, align 2, !alias.scope !755, !noalias !691
   store i16 %.sroa.5.0.i127.i, ptr %.sroa.5.0..sroa_idx.i138.i, align 1, !alias.scope !755, !noalias !691
-  store i8 %.sroa.10.sroa.25.0479.i, ptr %i.cq, align 1, !alias.scope !755, !noalias !691
+  store i8 %.sroa.10.sroa.25.0.copyload.i, ptr %i.cq, align 1, !alias.scope !755, !noalias !691
   store i16 %.sroa.52.0.i129.i, ptr %.sroa.52.0..sroa_idx.i139.i, align 2, !alias.scope !755, !noalias !691
-  store i8 %.sroa.10.sroa.27.0476.i, ptr %i.cr, align 2, !alias.scope !755, !noalias !691
+  store i8 %.sroa.10.sroa.27.0.copyload.i, ptr %i.cr, align 8, !alias.scope !755, !noalias !691
   store i16 %.sroa.54.0.i131.i, ptr %.sroa.54.0..sroa_idx.i140.i, align 1, !alias.scope !755, !noalias !691
-  store i8 %.sroa.10.sroa.29.0473.i, ptr %i.cs, align 1, !alias.scope !755, !noalias !691
-  store i16 %.sroa.56.0.i133.i, ptr %.sroa.56.0..sroa_idx.i141.i, align 2, !alias.scope !755, !noalias !691
-  store i16 %.sroa.10.sroa.18.0486.i, ptr %i.ag, align 2, !alias.scope !755, !noalias !691
-  store i16 %.sroa.10.sroa.19.0484.i, ptr %6, align 2, !alias.scope !755, !noalias !691
-  store i16 %.sroa.10.sroa.20.0482.i, ptr %7, align 2, !alias.scope !755, !noalias !691
-  store <2 x i16> %9, ptr %i.ct, align 2, !alias.scope !755, !noalias !691
+  store i8 %.sroa.10.sroa.29.0.copyload.i, ptr %i.cs, align 1, !alias.scope !755, !noalias !691
+  store i16 %.sroa.56.0.i133.i, ptr %.sroa.56.0..sroa_idx.i141.i, align 4, !alias.scope !755, !noalias !691
+  store <4 x i16> %5, ptr %i.ag, align 8, !alias.scope !755, !noalias !691
+  store i16 %.sroa.10.sroa.21.0.copyload.i, ptr %i.ct, align 8, !alias.scope !755, !noalias !691
   invoke void @_RNvMNtCs5JazJsyow1H_14otl_normalizer4gposNtB2_19ResolvedValueRecord3new(ptr noalias nofree noundef nonnull sret([160 x i8]) align 8 captures(none) dereferenceable(160) %i.ah, ptr noalias nofree noundef nonnull readonly align 2 captures(address) dereferenceable(22) %i.ag, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.hz, i64 noundef %i.ib, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable_or_null(40) %3)
           to label %bb.cu unwind label %.loopexit.split-lp551.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 

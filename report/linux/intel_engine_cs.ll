@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.n, %bb.d
-  %indvars.iv.i.i = phi i64 [ 0, %bb.d ], [ %indvars.iv.next.i.i, %bb.n ] ; 8 uses
+  %indvars.iv.i.i = phi i64 [ 0, %bb.d ], [ %indvars.iv.next.i.i, %bb.n ] ; 7 uses
   %.096.i.i = phi i32 [ 0, %bb.d ], [ %.1.i.i, %bb.n ] ; 4 uses
   %.07492.i.i = phi i16 [ %i.v, %bb.d ], [ %.175.i.i, %bb.n ] ; 4 uses
   %i.ak = load i32, ptr %i.ai, align 4            ; 2 uses
@@ -212,19 +212,18 @@ bb.e:                                             ; preds = %bb.n, %bb.d
   %i.am = shl nuw nsw i64 1024, %indvars.iv.i.i   ; 2 uses
   %i.an = and i64 %i.am, %i.al
   %.not79.i.i = icmp eq i64 %i.an, 0
+  %1 = shl nuw nsw i64 1, %indvars.iv.i.i         ; 3 uses
   br i1 %.not79.i.i, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  %i.ao = trunc i64 %indvars.iv.i.i to i16
-  %1 = shl nuw nsw i16 1, %i.ao
-  %i.ap = xor i16 %1, -1
+  %i.ao = trunc nuw nsw i64 %1 to i16
+  %i.ap = xor i16 %i.ao, -1
   %i.aq = and i16 %.07492.i.i, %i.ap
   br label %bb.n
 
 bb.g:                                             ; preds = %bb.e
-  %2 = shl nuw nsw i64 1, %indvars.iv.i.i         ; 2 uses
   %i.ar = zext nneg i16 %.07492.i.i to i64        ; 2 uses
-  %i.as = and i64 %2, %i.ar
+  %i.as = and i64 %1, %i.ar
   %.not80.i.i = icmp eq i64 %i.as, 0
   br i1 %.not80.i.i, label %bb.h, label %bb.j
 
@@ -287,7 +286,7 @@ bb.m:                                             ; preds = %bb.k
 
 gen11_vdbox_has_sfc.exit.thread89.i.i:            ; preds = %bb.m, %.split.i.i, %bb.l
   %i.bv = load i8, ptr %i.aj, align 2
-  %i.bw = trunc nuw i64 %2 to i8
+  %i.bw = trunc nuw i64 %1 to i8
   %i.bx = or i8 %i.bv, %i.bw
   store i8 %i.bx, ptr %i.aj, align 2
   br label %gen11_vdbox_has_sfc.exit.thread.i.i

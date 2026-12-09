@@ -205,7 +205,7 @@ bb.l:                                             ; preds = %bb.k
   %.sroa.9.0.copyload36.i = load i64, ptr %.sroa.9.0..sroa_idx33.i, align 8, !noalias !22123 ; 6 uses
   %i.am = trunc i64 %.sroa.9.0.copyload36.i to i32 ; 3 uses
   %.sroa.12.0.copyload48.i = load i16, ptr %.sroa.12.0..sroa_idx45.i, align 16, !noalias !22123
-  %i.an = load <16 x i8>, ptr %.sroa.13.0..sroa_idx49.i, align 2, !noalias !22123 ; 9 uses
+  %i.an = load <16 x i8>, ptr %.sroa.13.0..sroa_idx49.i, align 2, !noalias !22123 ; 8 uses
   %.sroa.19.0.copyload76.i = load i8, ptr %.sroa.19.0..sroa_idx73.i, align 8, !noalias !22123 ; 5 uses
   %.sroa.32.0.copyload128.i = load i8, ptr %.sroa.32.0..sroa_idx125.i, align 1, !noalias !22123
   %i.ao = load <4 x i8>, ptr %.sroa.29.0..sroa_idx113.i, align 2, !noalias !22123
@@ -340,7 +340,7 @@ bb.v:                                             ; preds = %bb.u
   %i.bf = add nuw nsw i8 %i.ba, 12
   %spec.select.i.i = select i1 %i.be, i8 12, i8 %i.bf
   %..sroa.011.0.i.i = select i1 %i.be, i8 0, i8 %i.ba
-  %.sroa.0.0.ph.i.i = select i1 %i.bd, i8 %spec.select.i.i, i8 %..sroa.011.0.i.i ; 4 uses
+  %.sroa.0.0.ph.i.i = select i1 %i.bd, i8 %spec.select.i.i, i8 %..sroa.011.0.i.i ; 3 uses
   %i.bg = icmp samesign ult i8 %i.ba, 13
   call void @llvm.assume(i1 %i.bg)
   %i.bh = extractelement <16 x i8> %i.an, i64 8   ; 2 uses
@@ -352,7 +352,6 @@ bb.v:                                             ; preds = %bb.u
   call void @llvm.assume(i1 %i.bi)
   %i.bj = extractelement <16 x i8> %i.an, i64 8
   %.not238.i.i = icmp eq i8 %i.bj, -1
-  %4 = extractelement <16 x i8> %i.an, i64 9
   br i1 %.not238.i.i, label %.thread313.thread.i.i, label %bb.x
 
 .thread313.thread360.i.i:                         ; preds = %.critedge.i.i
@@ -361,15 +360,13 @@ bb.v:                                             ; preds = %bb.u
   br label %bb.x
 
 .critedge252.i.i:                                 ; preds = %.critedge.i.i
-  %i.bl = extractelement <16 x i8> %i.an, i64 9   ; 2 uses
-  %.not236.i.i.a = icmp eq i8 %i.bl, -1
-  br i1 %.not236.i.i.a, label %.critedge254.i.i, label %.thread313.thread.i.i
+  %i.bl = extractelement <16 x i8> %i.an, i64 9
+  %.not236.i.i = icmp eq i8 %i.bl, -1
+  %.not236.i.i.a = icmp eq i32 %i.am, -1
+  %or.cond = select i1 %.not236.i.i, i1 %.not236.i.i.a, i1 false
+  br i1 %or.cond, label %bb.w, label %.thread313.thread.i.i
 
-.critedge254.i.i:                                 ; preds = %.critedge252.i.i
-  %.not237.i.i = icmp eq i32 %i.am, -1
-  br i1 %.not237.i.i, label %bb.w, label %.thread313.thread.i.i
-
-bb.w:                                             ; preds = %.critedge254.i.i
+bb.w:                                             ; preds = %.critedge252.i.i
   %.sroa.0.6.insert.ext.i.i = zext nneg i8 %.sroa.0.0.ph.i.i to i64
   %.sroa.0.6.insert.shift.i.i = shl nuw nsw i64 %.sroa.0.6.insert.ext.i.i, 48
   br label %bb.ao
@@ -379,19 +376,18 @@ bb.x:                                             ; preds = %.thread313.thread36
   %i.bm = extractelement <16 x i8> %i.an, i64 8
   %i.bn = zext nneg i8 %i.bm to i64
   %i.bo = shl nuw nsw i64 %i.bn, 40
-  %5 = extractelement <16 x i8> %i.an, i64 9
   br label %.thread313.thread.i.i
 
-.thread313.thread.i.i:                            ; preds = %bb.x, %.critedge252.i.i, %.critedge254.i.i, %.thread313.i.i
-  %.sroa.28.0132 = phi i8 [ %4, %.thread313.i.i ], [ %5, %bb.x ], [ %i.bl, %.critedge252.i.i ], [ -1, %.critedge254.i.i ] ; 5 uses
-  %.not238359.i.i = phi i1 [ true, %.thread313.i.i ], [ false, %bb.x ], [ true, %.critedge252.i.i ], [ true, %.critedge254.i.i ]
-  %.sroa.0.0312358.i.i = phi i8 [ %.sroa.19.0.copyload76.i, %.thread313.i.i ], [ %.sroa.0.0312363.i.i, %bb.x ], [ %.sroa.0.0.ph.i.i, %.critedge252.i.i ], [ %.sroa.0.0.ph.i.i, %.critedge254.i.i ] ; 4 uses
-  %.sroa.0306.5.insert.ext.i.i = phi i64 [ 280375465082880, %.thread313.i.i ], [ %i.bo, %bb.x ], [ 280375465082880, %.critedge252.i.i ], [ 280375465082880, %.critedge254.i.i ] ; 3 uses
-  %.not239.i.i = icmp ne i8 %.sroa.28.0132, -1    ; 3 uses
+.thread313.thread.i.i:                            ; preds = %bb.x, %.critedge252.i.i, %.thread313.i.i
+  %.not238359.i.i = phi i1 [ true, %.thread313.i.i ], [ false, %bb.x ], [ true, %.critedge252.i.i ]
+  %.sroa.0.0312358.i.i = phi i8 [ %.sroa.19.0.copyload76.i, %.thread313.i.i ], [ %.sroa.0.0312363.i.i, %bb.x ], [ %.sroa.0.0.ph.i.i, %.critedge252.i.i ] ; 4 uses
+  %.sroa.0306.5.insert.ext.i.i = phi i64 [ 280375465082880, %.thread313.i.i ], [ %i.bo, %bb.x ], [ 280375465082880, %.critedge252.i.i ] ; 3 uses
+  %4 = extractelement <16 x i8> %i.an, i64 9      ; 5 uses
+  %.not239.i.i = icmp ne i8 %4, -1                ; 3 uses
   br i1 %.not239.i.i, label %bb.y, label %bb.z
 
 bb.y:                                             ; preds = %.thread313.thread.i.i
-  %i.bp = icmp ult i8 %.sroa.28.0132, 61
+  %i.bp = icmp ult i8 %4, 61
   call void @llvm.assume(i1 %i.bp)
   br label %bb.z
 
@@ -420,7 +416,7 @@ bb.ae:                                            ; preds = %bb.ad
   br label %bb.ao
 
 bb.af:                                            ; preds = %bb.ac
-  %i.br = icmp samesign ugt i8 %.sroa.28.0132, 59 ; 2 uses
+  %i.br = icmp samesign ugt i8 %4, 59             ; 2 uses
   br i1 %.not244.i.i, label %bb.ai, label %bb.aj
 
 bb.ag:                                            ; preds = %bb.ac
@@ -439,7 +435,7 @@ bb.aj:                                            ; preds = %bb.af
   br i1 %i.br, label %bb.am, label %bb.ak, !prof !43
 
 bb.ak:                                            ; preds = %bb.aj
-  %.sroa.0302.4.insert.ext.i.i = zext nneg i8 %.sroa.28.0132 to i64
+  %.sroa.0302.4.insert.ext.i.i = zext nneg i8 %4 to i64
   %.sroa.0302.4.insert.shift.i.i = shl nuw nsw i64 %.sroa.0302.4.insert.ext.i.i, 32
   %.sroa.0302.6.insert.ext.i.i = zext nneg i8 %.sroa.0.0312358.i.i to i64
   %.sroa.0302.6.insert.shift.i.i = shl nuw nsw i64 %.sroa.0302.6.insert.ext.i.i, 48
@@ -449,7 +445,7 @@ bb.ak:                                            ; preds = %bb.aj
 
 bb.al:                                            ; preds = %bb.ai
   %.sroa.0306.0.insert.ext.i.i = and i64 %.sroa.9.0.copyload36.i, 4294967295
-  %.sroa.0306.4.insert.ext.i.i = zext nneg i8 %.sroa.28.0132 to i64
+  %.sroa.0306.4.insert.ext.i.i = zext nneg i8 %4 to i64
   %.sroa.0306.4.insert.shift.i.i = shl nuw nsw i64 %.sroa.0306.4.insert.ext.i.i, 32
   %i.bt = or disjoint i64 %.sroa.0306.4.insert.shift.i.i, %.sroa.0306.0.insert.ext.i.i
   %.sroa.0306.6.insert.ext.i.i = zext nneg i8 %.sroa.0.0312358.i.i to i64

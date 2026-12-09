@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 
 bb.d:                                             ; preds = %bb.b
   %i.d = getelementptr i8, ptr %0, i64 40
-  %i.e = load i32, ptr %i.d, align 8              ; 3 uses
+  %i.e = load i32, ptr %i.d, align 8              ; 4 uses
   %.not.i.i = icmp ugt i32 %1, %i.e
   br i1 %.not.i.i, label %bb.e, label %validate_offset.exit.i.i.i, !prof !14
 
@@ -241,7 +241,7 @@ validate_offset.exit.i.i.i:                       ; preds = %bb.d
   br i1 %i.o, label %ensure_contiguous_unsigned_no_exception.exit.i.thread, label %validate_offset_length_no_exception.exit.i.i
 
 validate_offset_length_no_exception.exit.i.i:     ; preds = %validate_offset.exit.i.i.i
-  br i1 %.not49, label %.critedge, label %bb.i
+  br i1 %.not49, label %ensure_contiguous_unsigned.exit, label %bb.i
 
 bb.i:                                             ; preds = %validate_offset_length_no_exception.exit.i.i
   %i.p = getelementptr i8, ptr %0, i64 32
@@ -273,10 +273,10 @@ bb.m:                                             ; preds = %bb.k
 ensure_contiguous_unsigned_no_exception.exit.i:   ; preds = %bb.l, %bb.j
   %.0.i.i = phi ptr [ %i.s, %bb.j ], [ %i.x, %bb.l ] ; 2 uses
   %i.y = icmp eq ptr %.0.i.i, null
-  br i1 %i.y, label %bb.n, label %.lr.ph
+  br i1 %i.y, label %bb.n, label %ensure_contiguous_unsigned.exit
 
 ensure_contiguous_unsigned_no_exception.exit.i.thread: ; preds = %validate_offset.exit.i.i.i
-  br i1 %.not49, label %.critedge, label %.thread
+  br i1 %.not49, label %ensure_contiguous_unsigned.exit, label %.thread
 
 bb.n:                                             ; preds = %ensure_contiguous_unsigned_no_exception.exit.i
   tail call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str, ptr noundef @.str.1, i32 noundef 938, ptr noundef @.str.41) #18
@@ -286,13 +286,18 @@ bb.n:                                             ; preds = %ensure_contiguous_u
   tail call void @except_throw(i64 noundef 1, i64 noundef 1, ptr noundef null) #18
   unreachable
 
-.lr.ph:                                           ; preds = %ensure_contiguous_unsigned_no_exception.exit.i
+ensure_contiguous_unsigned.exit:                  ; preds = %ensure_contiguous_unsigned_no_exception.exit.i.thread, %validate_offset_length_no_exception.exit.i.i, %ensure_contiguous_unsigned_no_exception.exit.i
+  %.0.i9.i = phi ptr [ %.0.i.i, %ensure_contiguous_unsigned_no_exception.exit.i ], [ null, %validate_offset_length_no_exception.exit.i.i ], [ null, %ensure_contiguous_unsigned_no_exception.exit.i.thread ]
+  %.not2026 = icmp eq i32 %i.e, %1
+  br i1 %.not2026, label %.critedge, label %.lr.ph
+
+.lr.ph:                                           ; preds = %ensure_contiguous_unsigned.exit
   %i.z = load ptr, ptr @g_ascii_table, align 8
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.o, %.lr.ph
   %.01330 = phi i32 [ 0, %.lr.ph ], [ %i.af, %bb.o ]
-  %.01429 = phi ptr [ %.0.i.i, %.lr.ph ], [ %i.ag, %bb.o ] ; 2 uses
+  %.01429 = phi ptr [ %.0.i9.i, %.lr.ph ], [ %i.ag, %bb.o ] ; 2 uses
   %i.aa = load i8, ptr %.01429, align 1
   %i.ab = zext i8 %i.aa to i64
   %i.ac = getelementptr [2 x i8], ptr %i.z, i64 %i.ab
@@ -305,8 +310,8 @@ bb.o:                                             ; preds = %bb.o, %.lr.ph
   %or.cond.not = select i1 %.not19.not, i1 %exitcond.not, i1 false
   br i1 %or.cond.not, label %bb.o, label %.critedge, !llvm.loop !71
 
-.critedge:                                        ; preds = %bb.o, %ensure_contiguous_unsigned_no_exception.exit.i.thread, %validate_offset_length_no_exception.exit.i.i
-  %.not20.lcssa = phi i1 [ true, %validate_offset_length_no_exception.exit.i.i ], [ true, %ensure_contiguous_unsigned_no_exception.exit.i.thread ], [ %.not19.not, %bb.o ]
+.critedge:                                        ; preds = %bb.o, %ensure_contiguous_unsigned.exit
+  %.not20.lcssa = phi i1 [ true, %ensure_contiguous_unsigned.exit ], [ %.not19.not, %bb.o ]
   ret i1 %.not20.lcssa
 }
 
@@ -455,7 +460,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 
 bb.d:                                             ; preds = %bb.b
   %i.d = getelementptr i8, ptr %0, i64 40
-  %i.e = load i32, ptr %i.d, align 8              ; 2 uses
+  %i.e = load i32, ptr %i.d, align 8              ; 3 uses
   %.not.i.i = icmp ugt i32 %1, %i.e
   br i1 %.not.i.i, label %bb.e, label %validate_offset.exit.i.i.i, !prof !14
 
@@ -485,10 +490,10 @@ bb.h:                                             ; preds = %bb.g, %bb.e, %bb.f
   unreachable
 
 validate_offset.exit.i.i.i:                       ; preds = %bb.d
-  %i.m = sub nuw i32 %i.e, %1                     ; 4 uses
+  %i.m = sub nuw i32 %i.e, %1                     ; 3 uses
   %i.n = tail call { i32, i1 } @llvm.uadd.with.overflow.i32(i32 %1, i32 %i.m)
   %i.o = extractvalue { i32, i1 } %i.n, 1
-  %.not28 = icmp eq i32 %i.m, 0                   ; 2 uses
+  %.not28 = icmp eq i32 %i.e, %1                  ; 2 uses
   br i1 %i.o, label %ensure_contiguous_unsigned_no_exception.exit.i.thread, label %validate_offset_length_no_exception.exit.i.i
 
 validate_offset_length_no_exception.exit.i.i:     ; preds = %validate_offset.exit.i.i.i
@@ -538,9 +543,8 @@ bb.n:                                             ; preds = %ensure_contiguous_u
   unreachable
 
 ensure_contiguous_unsigned.exit:                  ; preds = %ensure_contiguous_unsigned_no_exception.exit.i.thread, %validate_offset_length_no_exception.exit.i.i, %ensure_contiguous_unsigned_no_exception.exit.i
-  %.015 = phi i32 [ %i.m, %ensure_contiguous_unsigned_no_exception.exit.i ], [ 0, %validate_offset_length_no_exception.exit.i.i ], [ 0, %ensure_contiguous_unsigned_no_exception.exit.i.thread ]
   %.0.i9.i = phi ptr [ %.0.i.i, %ensure_contiguous_unsigned_no_exception.exit.i ], [ null, %validate_offset_length_no_exception.exit.i.i ], [ null, %ensure_contiguous_unsigned_no_exception.exit.i.thread ]
-  %i.z = tail call zeroext i1 @isprint_utf8_string(ptr noundef %.0.i9.i, i32 noundef %.015)
+  %i.z = tail call zeroext i1 @isprint_utf8_string(ptr noundef %.0.i9.i, i32 noundef %i.m)
   ret i1 %i.z
 }
 
@@ -943,7 +947,6 @@ ensure_contiguous_unsigned.exit:                  ; preds = %ensure_contiguous_u
   %.0.i.i88 = phi ptr [ null, %ensure_contiguous_unsigned_no_exception.exit.i.thread ], [ %.0.i.i, %ensure_contiguous_unsigned_no_exception.exit.i ]
   %.pre = load i32, ptr %i.a, align 8
   %i.ag = icmp ugt i32 %i.b, %.pre
-  %4 = zext i32 %i.t to i64
   br i1 %i.ag, label %bb.s, label %validate_offset_length_no_exception.exit.i.i36, !prof !76
 
 bb.s:                                             ; preds = %ensure_contiguous_unsigned.exit
@@ -968,7 +971,6 @@ validate_offset.exit15.sink.split.i.i.i47:        ; preds = %bb.t
 
 validate_offset_length_no_exception.exit.i.i36:   ; preds = %validate_offset_length_no_exception.exit.i.i, %ensure_contiguous_unsigned.exit
   %.0.i9.i95 = phi ptr [ %.0.i.i88, %ensure_contiguous_unsigned.exit ], [ null, %validate_offset_length_no_exception.exit.i.i ] ; 2 uses
-  %.0556094 = phi i64 [ %4, %ensure_contiguous_unsigned.exit ], [ 0, %validate_offset_length_no_exception.exit.i.i ]
   %i.ao = getelementptr i8, ptr %1, i64 32
   %i.ap = load ptr, ptr %i.ao, align 8            ; 2 uses
   %.not21.i.i37 = icmp eq ptr %i.ap, null
@@ -1002,8 +1004,9 @@ bb.x:                                             ; preds = %bb.t, %validate_off
 
 ensure_contiguous_unsigned.exit53:                ; preds = %validate_offset_length_no_exception.exit.i.i36, %ensure_contiguous_unsigned_no_exception.exit.i38
   %.0.i.i4068 = phi ptr [ %i.au, %ensure_contiguous_unsigned_no_exception.exit.i38 ], [ %i.ap, %validate_offset_length_no_exception.exit.i.i36 ]
+  %4 = zext i32 %i.t to i64
   %i.aw = zext i32 %i.b to i64
-  %i.ax = tail call ptr @ws_memmem(ptr noundef %.0.i9.i95, i64 noundef %.0556094, ptr noundef nonnull %.0.i.i4068, i64 noundef %i.aw) ; 2 uses
+  %i.ax = tail call ptr @ws_memmem(ptr noundef %.0.i9.i95, i64 noundef %4, ptr noundef nonnull %.0.i.i4068, i64 noundef %i.aw) ; 2 uses
   %.not31 = icmp eq ptr %i.ax, null
   br i1 %.not31, label %bb.aa, label %bb.y
 
@@ -1406,7 +1409,7 @@ attributes #22 = { nounwind willreturn memory(read) }
 !73 = distinct !{!73, !13}
 !74 = distinct !{!74, !13}
 !75 = distinct !{null, null}
-!76 = !{!"branch_weights", !"expected", i32 1320868, i32 2146162780}
+!76 = !{!"branch_weights", !"expected", i32 1430940, i32 2146052708}
 !77 = !{ptr @tvb_offset_from_real_beginning, ptr @tvb_offset_from_real_beginning_counter}
 !78 = distinct !{!78, !13}
 !79 = distinct !{!79, !13}

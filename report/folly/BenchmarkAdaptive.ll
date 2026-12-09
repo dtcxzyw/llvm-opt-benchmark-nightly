@@ -204,10 +204,10 @@ _ZNSt6vectorImSaImEED2Ev.exit:                    ; preds = %.split48.us, %bb.ac
 
 bb.ad:                                            ; preds = %.body.thread, %.body
   %.pn114 = phi { ptr, i32 } [ %.pn.ph, %.body.thread ], [ %lpad.loopexit, %.body ]
-  %.sroa.16.074113 = phi ptr [ %i.m, %.body.thread ], [ %.sroa.16.073.ph, %.body ]
-  %.sroa.031.079112 = phi ptr [ %i.l, %.body.thread ], [ %.sroa.031.078.ph, %.body ]
   %3 = phi i64 [ %i.t, %.body.thread ], [ %.ph, %.body ]
-  %i.ff = ptrtoint ptr %.sroa.16.074113 to i64
+  %.sroa.031.079112 = phi ptr [ %i.l, %.body.thread ], [ %.sroa.031.078.ph, %.body ]
+  %.sroa.16.07397108 = phi ptr [ %i.m, %.body.thread ], [ %.sroa.16.073.ph, %.body ]
+  %i.ff = ptrtoint ptr %.sroa.16.07397108 to i64
   %i.fg = sub i64 %i.ff, %3
   call void @_ZdlPvm(ptr noundef nonnull %.sroa.031.079112, i64 noundef %i.fg) #27
   br label %_ZNSt6vectorImSaImEED2Ev.exit26

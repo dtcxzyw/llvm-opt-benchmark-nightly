@@ -204,8 +204,7 @@ lean_alloc_ctor.exit2255:                         ; preds = %bb.qs
   br label %lean_dec.exit1644.backedge
 
 lean_dec_ref.exit1984.thread:                     ; preds = %bb.yo, %lean_dec.exit.i2335.1, %bb.yq, %bb.yp, %lean_del_object.exit2310, %bb.wz, %bb.xa, %bb.xb, %bb.tj, %bb.tk, %bb.tl, %bb.sz, %bb.ta, %bb.tb, %lean_del_object.exit2294, %lean_del_object.exit2296
-  %.412422676 = phi i8 [ %i.apl, %lean_del_object.exit2310 ], [ %i.apl, %bb.tj ], [ %i.apl, %lean_del_object.exit2296 ], [ %i.apl, %lean_del_object.exit2294 ], [ %i.apl, %bb.tb ], [ %i.apl, %bb.ta ], [ %i.apl, %bb.sz ], [ %i.apl, %bb.tl ], [ %i.apl, %bb.tk ], [ %i.apl, %bb.xb ], [ %i.apl, %bb.xa ], [ %i.apl, %bb.wz ], [ 0, %bb.yp ], [ 0, %lean_dec.exit.i2335.1 ], [ 0, %bb.yq ], [ 0, %bb.yo ]
-  %.01414 = phi ptr [ %.01297.ph, %lean_del_object.exit2310 ], [ %.01297.ph, %bb.tj ], [ %.01297.ph, %lean_del_object.exit2296 ], [ %.01297.ph, %lean_del_object.exit2294 ], [ %.01297.ph, %bb.tb ], [ %.01297.ph, %bb.ta ], [ %.01297.ph, %bb.sz ], [ %.01297.ph, %bb.tl ], [ %.01297.ph, %bb.tk ], [ %.01297.ph, %bb.xb ], [ %.01297.ph, %bb.xa ], [ %.01297.ph, %bb.wz ], [ %i.amd, %bb.yp ], [ %i.amd, %lean_dec.exit.i2335.1 ], [ %i.amd, %bb.yq ], [ %i.amd, %bb.yo ]
+  %.01414 = phi ptr [ %.01297.ph, %lean_del_object.exit2310 ], [ %.01297.ph, %bb.tj ], [ %.01297.ph, %lean_del_object.exit2296 ], [ %.01297.ph, %lean_del_object.exit2294 ], [ %.01297.ph, %bb.tb ], [ %.01297.ph, %bb.ta ], [ %.01297.ph, %bb.sz ], [ %.01297.ph, %bb.tl ], [ %.01297.ph, %bb.tk ], [ %.01297.ph, %bb.xb ], [ %.01297.ph, %bb.xa ], [ %.01297.ph, %bb.wz ], [ %i.amd, %bb.yo ], [ %i.amd, %lean_dec.exit.i2335.1 ], [ %i.amd, %bb.yp ], [ %i.amd, %bb.yq ]
   tail call void @lean_inc_heartbeat() #7
   %i.act = tail call noalias ptr @mi_malloc_small(i64 noundef 32) #7 ; 8 uses
   %i.acu = icmp eq ptr %i.act, null
@@ -227,7 +226,7 @@ lean_alloc_ctor.exit2257:                         ; preds = %lean_dec_ref.exit19
   store ptr %i.apc, ptr %i.acy, align 8, !tbaa !13
   store i8 %i.apj, ptr %i.acw, align 8, !tbaa !14
   %i.acz = getelementptr inbounds nuw i8, ptr %i.act, i64 25
-  store i8 %.412422676, ptr %i.acz, align 1, !tbaa !14
+  store i8 %i.apl, ptr %i.acz, align 1, !tbaa !14
   tail call void @lean_inc_heartbeat() #7
   %i.ada = tail call noalias ptr @mi_malloc_small(i64 noundef 24) #7 ; 6 uses
   %i.adb = icmp eq ptr %i.ada, null
@@ -630,7 +629,7 @@ lean_inc.exit1709:                                ; preds = %bb.aah, %bb.aag, %b
   %i.api = getelementptr inbounds nuw i8, ptr %i.anw, i64 16
   %i.apj = load i8, ptr %i.api, align 8, !tbaa !14 ; 3 uses
   %i.apk = getelementptr inbounds nuw i8, ptr %i.anw, i64 17
-  %i.apl = load i8, ptr %i.apk, align 1, !tbaa !14 ; 14 uses
+  %i.apl = load i8, ptr %i.apk, align 1, !tbaa !14 ; 3 uses
   %.val.i2393 = load i32, ptr %i.anw, align 8, !tbaa !10 ; 4 uses
   %i.apm = icmp eq i32 %.val.i2393, 1
   br i1 %i.apm, label %.preheader.i2395, label %bb.aam

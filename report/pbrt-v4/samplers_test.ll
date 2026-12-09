@@ -205,11 +205,11 @@ _ZNSt6vectorIN4pbrt6Point2IfEESaIS2_EEC2ERKS4_.exit.thread: ; preds = %._crit_ed
   br i1 %.not162253.i, label %.noexc.i.us.preheader, label %.noexc.i
 
 .noexc.i.us.preheader:                            ; preds = %_ZNSt6vectorIN4pbrt6Point2IfEESaIS2_EEC2ERKS4_.exit.thread, %.noexc.lr.ph.i
-  %.sroa.074.1.lcssa116811931207 = phi ptr [ %.sroa.074.2, %.noexc.lr.ph.i ], [ %.sroa.074.1.lcssa1169, %_ZNSt6vectorIN4pbrt6Point2IfEESaIS2_EEC2ERKS4_.exit.thread ] ; 3 uses
+  %.sroa.074.1.lcssa116811931207 = phi ptr [ %.sroa.074.2, %.noexc.lr.ph.i ], [ %.sroa.074.1.lcssa1169, %_ZNSt6vectorIN4pbrt6Point2IfEESaIS2_EEC2ERKS4_.exit.thread ] ; 4 uses
   %.sroa.11.1.lcssa116611951206 = phi ptr [ %.sroa.11.3, %.noexc.lr.ph.i ], [ %.sroa.11.1.lcssa1167, %_ZNSt6vectorIN4pbrt6Point2IfEESaIS2_EEC2ERKS4_.exit.thread ] ; 2 uses
-  %.sroa.19.1.lcssa114511971205 = phi ptr [ %.sroa.19.2, %.noexc.lr.ph.i ], [ %.sroa.19.1.lcssa1146, %_ZNSt6vectorIN4pbrt6Point2IfEESaIS2_EEC2ERKS4_.exit.thread ] ; 3 uses
+  %.sroa.19.1.lcssa114511971205 = phi ptr [ %.sroa.19.2, %.noexc.lr.ph.i ], [ %.sroa.19.1.lcssa1146, %_ZNSt6vectorIN4pbrt6Point2IfEESaIS2_EEC2ERKS4_.exit.thread ] ; 4 uses
   %i.fm = phi ptr [ %i.fj, %.noexc.lr.ph.i ], [ %i.fl, %_ZNSt6vectorIN4pbrt6Point2IfEESaIS2_EEC2ERKS4_.exit.thread ] ; 2 uses
-  %i.fn = phi ptr [ %i.bf, %.noexc.lr.ph.i ], [ null, %_ZNSt6vectorIN4pbrt6Point2IfEESaIS2_EEC2ERKS4_.exit.thread ] ; 3 uses
+  %i.fn = phi ptr [ %i.bf, %.noexc.lr.ph.i ], [ null, %_ZNSt6vectorIN4pbrt6Point2IfEESaIS2_EEC2ERKS4_.exit.thread ] ; 4 uses
   br label %.noexc.i.us
 
 .noexc.i.us:                                      ; preds = %.noexc.i.us.preheader, %.noexc37.us
@@ -222,7 +222,7 @@ _ZNSt6vectorIN4pbrt6Point2IfEESaIS2_EEC2ERKS4_.exit.thread: ; preds = %._crit_ed
   %i.fq = shl nuw nsw i32 1, %i.fp
   store i32 %i.fq, ptr %i.b, align 4, !tbaa !52
   %i.fr = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ak) #23
-          to label %.noexc37.us unwind label %.split.us ; 2 uses
+          to label %.noexc37.us unwind label %.body ; 2 uses
 
 .noexc37.us:                                      ; preds = %.noexc.i.us
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.fr, i8 0, i64 %i.ak, i1 false), !tbaa !52
@@ -232,11 +232,6 @@ _ZNSt6vectorIN4pbrt6Point2IfEESaIS2_EEC2ERKS4_.exit.thread: ; preds = %._crit_ed
   %i.fs = add nuw nsw i32 %.037256.i.us, 1
   %exitcond.not.i.us = icmp eq i32 %.037256.i.us, %2
   br i1 %exitcond.not.i.us, label %_ZL15checkElementaryPKcSt6vectorIN4pbrt6Point2IfEESaIS4_EEi.exit, label %.noexc.i.us, !llvm.loop !209
-
-.split.us:                                        ; preds = %.noexc.i.us
-  %30 = landingpad { ptr, i32 }
-          cleanup
-  br label %.body
 
 .noexc.i:                                         ; preds = %.noexc.lr.ph.i, %_ZNSt6vectorIiSaIiEED2Ev.exit.i.loopexit
   %.037256.i = phi i32 [ %i.fx, %_ZNSt6vectorIiSaIiEED2Ev.exit.i.loopexit ], [ 0, %.noexc.lr.ph.i ] ; 4 uses
@@ -640,7 +635,7 @@ _ZNSt6vectorIiSaIiEED2Ev.exit149.i:               ; preds = %bb.gc, %bb.dc, %bb.
   call void @_ZdlPvm(ptr noundef nonnull %i.fw, i64 noundef %i.ak) #25
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #24
-  br label %.body
+  br label %bb.gd
 
 _ZL15checkElementaryPKcSt6vectorIN4pbrt6Point2IfEESaIS4_EEi.exit: ; preds = %.noexc37.us
   %.not.i.i.i38 = icmp eq ptr %i.fn, null
@@ -682,31 +677,28 @@ _ZNSt6vectorIN4pbrt6Point2IfEESaIS2_EED2Ev.exit39: ; preds = %_ZNSt6vectorIN4pbr
           cleanup
   br label %bb.gd
 
-.body:                                            ; preds = %.split.us, %_ZNSt6vectorIiSaIiEED2Ev.exit149.i
-  %31 = phi ptr [ %i.bf, %_ZNSt6vectorIiSaIiEED2Ev.exit149.i ], [ %i.fn, %.split.us ] ; 2 uses
-  %32 = phi ptr [ %i.fj, %_ZNSt6vectorIiSaIiEED2Ev.exit149.i ], [ %i.fm, %.split.us ]
-  %.sroa.074.1.lcssa1170 = phi ptr [ %.sroa.074.2, %_ZNSt6vectorIiSaIiEED2Ev.exit149.i ], [ %.sroa.074.1.lcssa116811931207, %.split.us ] ; 2 uses
-  %.sroa.19.1.lcssa1147 = phi ptr [ %.sroa.19.2, %_ZNSt6vectorIiSaIiEED2Ev.exit149.i ], [ %.sroa.19.1.lcssa114511971205, %.split.us ] ; 2 uses
-  %eh.lpad-body = phi { ptr, i32 } [ %.pn62.pn.pn.pn.pn.pn.i, %_ZNSt6vectorIiSaIiEED2Ev.exit149.i ], [ %30, %.split.us ] ; 2 uses
-  %.not.i.i.i43 = icmp eq ptr %31, null
+.body:                                            ; preds = %.noexc.i.us
+  %30 = landingpad { ptr, i32 }
+          cleanup                                 ; 2 uses
+  %.not.i.i.i43 = icmp eq ptr %i.fn, null
   br i1 %.not.i.i.i43, label %_ZNSt6vectorIN4pbrt6Point2IfEESaIS2_EED2Ev.exit44, label %bb.gd
 
-bb.gd:                                            ; preds = %.body.thread.a, %.body
-  %eh.lpad-body1230 = phi { ptr, i32 } [ %i.rp, %.body.thread.a ], [ %eh.lpad-body, %.body ]
-  %.sroa.19.1.lcssa11471229 = phi ptr [ %.sroa.19.2, %.body.thread.a ], [ %.sroa.19.1.lcssa1147, %.body ]
-  %.sroa.074.1.lcssa11701228 = phi ptr [ %.sroa.074.2, %.body.thread.a ], [ %.sroa.074.1.lcssa1170, %.body ]
-  %33 = phi ptr [ %i.fj, %.body.thread.a ], [ %32, %.body ]
-  %34 = phi ptr [ %i.bf, %.body.thread.a ], [ %31, %.body ] ; 2 uses
-  %i.rq = ptrtoint ptr %33 to i64
-  %i.rr = ptrtoint ptr %34 to i64
+bb.gd:                                            ; preds = %.body.thread.a, %_ZNSt6vectorIiSaIiEED2Ev.exit149.i, %.body
+  %eh.lpad-body1194 = phi { ptr, i32 } [ %30, %.body ], [ %i.rp, %.body.thread.a ], [ %.pn62.pn.pn.pn.pn.pn.i, %_ZNSt6vectorIiSaIiEED2Ev.exit149.i ]
+  %31 = phi ptr [ %i.fn, %.body ], [ %i.bf, %.body.thread.a ], [ %i.bf, %_ZNSt6vectorIiSaIiEED2Ev.exit149.i ] ; 2 uses
+  %32 = phi ptr [ %i.fm, %.body ], [ %i.fj, %.body.thread.a ], [ %i.fj, %_ZNSt6vectorIiSaIiEED2Ev.exit149.i ]
+  %.sroa.19.1.lcssa1145115911681193 = phi ptr [ %.sroa.19.1.lcssa114511971205, %.body ], [ %.sroa.19.2, %.body.thread.a ], [ %.sroa.19.2, %_ZNSt6vectorIiSaIiEED2Ev.exit149.i ]
+  %.sroa.074.1.lcssa1149115511711192 = phi ptr [ %.sroa.074.1.lcssa116811931207, %.body ], [ %.sroa.074.2, %.body.thread.a ], [ %.sroa.074.2, %_ZNSt6vectorIiSaIiEED2Ev.exit149.i ]
+  %i.rq = ptrtoint ptr %32 to i64
+  %i.rr = ptrtoint ptr %31 to i64
   %i.rs = sub i64 %i.rq, %i.rr
-  call void @_ZdlPvm(ptr noundef nonnull %34, i64 noundef %i.rs) #25
+  call void @_ZdlPvm(ptr noundef nonnull %31, i64 noundef %i.rs) #25
   br label %_ZNSt6vectorIN4pbrt6Point2IfEESaIS2_EED2Ev.exit44
 
 _ZNSt6vectorIN4pbrt6Point2IfEESaIS2_EED2Ev.exit44: ; preds = %.loopexit, %.loopexit.split-lp.loopexit.split-lp, %.loopexit.split-lp.loopexit, %.body, %bb.gd
-  %.sroa.19.1174 = phi ptr [ %.sroa.19.1.lcssa11471229, %bb.gd ], [ %.sroa.19.1.lcssa1147, %.body ], [ %.sroa.19.1767.lcssa, %.loopexit ], [ %.sroa.19.2, %.loopexit.split-lp.loopexit ], [ %.sroa.19.1177, %.loopexit.split-lp.loopexit.split-lp ]
-  %.sroa.074.192 = phi ptr [ %.sroa.074.1.lcssa11701228, %bb.gd ], [ %.sroa.074.1.lcssa1170, %.body ], [ %.sroa.074.1769, %.loopexit ], [ %.sroa.074.2, %.loopexit.split-lp.loopexit ], [ %.sroa.074.195, %.loopexit.split-lp.loopexit.split-lp ] ; 3 uses
-  %.pn.pn.pn.pn = phi { ptr, i32 } [ %eh.lpad-body1230, %bb.gd ], [ %eh.lpad-body, %.body ], [ %lpad.loopexit, %.loopexit ], [ %lpad.loopexit87, %.loopexit.split-lp.loopexit ], [ %lpad.loopexit.split-lp88, %.loopexit.split-lp.loopexit.split-lp ]
+  %.sroa.19.1174 = phi ptr [ %.sroa.19.1.lcssa1145115911681193, %bb.gd ], [ %.sroa.19.1.lcssa114511971205, %.body ], [ %.sroa.19.1767.lcssa, %.loopexit ], [ %.sroa.19.2, %.loopexit.split-lp.loopexit ], [ %.sroa.19.1177, %.loopexit.split-lp.loopexit.split-lp ]
+  %.sroa.074.192 = phi ptr [ %.sroa.074.1.lcssa1149115511711192, %bb.gd ], [ %.sroa.074.1.lcssa116811931207, %.body ], [ %.sroa.074.1769, %.loopexit ], [ %.sroa.074.2, %.loopexit.split-lp.loopexit ], [ %.sroa.074.195, %.loopexit.split-lp.loopexit.split-lp ] ; 3 uses
+  %.pn.pn.pn.pn = phi { ptr, i32 } [ %eh.lpad-body1194, %bb.gd ], [ %30, %.body ], [ %lpad.loopexit, %.loopexit ], [ %lpad.loopexit87, %.loopexit.split-lp.loopexit ], [ %lpad.loopexit.split-lp88, %.loopexit.split-lp.loopexit.split-lp ]
   %.not.i.i.i45 = icmp eq ptr %.sroa.074.192, null
   br i1 %.not.i.i.i45, label %_ZNSt6vectorIN4pbrt6Point2IfEESaIS2_EED2Ev.exit46, label %bb.ge
 

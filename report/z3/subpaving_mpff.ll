@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %_ZNK16interval_mana
 _ZNK16interval_managerIN9subpaving9context_tINS0_11config_mpffEE15interval_configEE10upper_kindERKNS3_8intervalE.exit246: ; preds = %bb.h, %bb.i
   %.0.i.i243449 = phi ptr [ %spec.select.i.i244, %bb.h ], [ %.0.i.i243450, %bb.i ] ; 14 uses
   %.0.i.i238438443447 = phi ptr [ %spec.select.i.i239, %bb.h ], [ %.0.i.i238438443448, %bb.i ] ; 16 uses
-  %i.dw = phi i1 [ %i.cr, %bb.h ], [ %i.dr, %bb.i ] ; 17 uses
+  %i.dw = phi i1 [ %i.cr, %bb.h ], [ %i.dr, %bb.i ] ; 18 uses
   %i.dx = phi i32 [ %i.ct, %bb.h ], [ %i.ds, %bb.i ] ; 4 uses
   %i.dy = phi i1 [ %i.dq, %bb.h ], [ %i.dv, %bb.i ] ; 13 uses
   %i.dz = select i1 %i.dy, i32 2, i32 1           ; 6 uses
@@ -547,13 +547,12 @@ bb.as:                                            ; preds = %bb.aq
   br label %_Z3mulI12mpff_managerEvRT_RKNS1_7numeralE16ext_numeral_kindS5_S6_RS3_RS6_.exit266
 
 _Z3mulI12mpff_managerEvRT_RKNS1_7numeralE16ext_numeral_kindS5_S6_RS3_RS6_.exit266: ; preds = %bb.ao, %bb.ar, %bb.as
-  %4 = phi i1 [ %i.bn, %bb.ao ], [ %i.bn, %bb.ar ], [ false, %bb.as ] ; 2 uses
   %i.je = load ptr, ptr %i.ir, align 8, !tbaa !111, !nonnull !68, !align !69 ; 4 uses
   %i.jf = getelementptr inbounds nuw i8, ptr %i.je, i64 20
   store i8 1, ptr %i.jf, align 4, !tbaa !118
   %i.jg = load i32, ptr %.0.i.i424429433, align 4 ; 2 uses
   %i.jh = icmp ugt i32 %i.jg, 1                   ; 2 uses
-  %.not399 = select i1 %4, i1 true, i1 %i.jh
+  %.not399 = select i1 %i.bn, i1 true, i1 %i.jh
   br i1 %.not399, label %bb.at, label %bb.au
 
 bb.at:                                            ; preds = %_Z3mulI12mpff_managerEvRT_RKNS1_7numeralE16ext_numeral_kindS5_S6_RS3_RS6_.exit266
@@ -568,7 +567,7 @@ bb.au:                                            ; preds = %bb.at, %_Z3mulI12mp
   br label %_Z3mulI12mpff_managerEvRT_RKNS1_7numeralE16ext_numeral_kindS5_S6_RS3_RS6_.exit259
 
 bb.av:                                            ; preds = %bb.at
-  br i1 %4, label %_Z6is_posI12mpff_managerEbRT_RKNS1_7numeralE16ext_numeral_kind.exit.i267, label %bb.aw
+  br i1 %i.bn, label %_Z6is_posI12mpff_managerEbRT_RKNS1_7numeralE16ext_numeral_kind.exit.i267, label %bb.aw
 
 bb.aw:                                            ; preds = %bb.av
   br i1 %i.dw, label %_Z6is_posI12mpff_managerEbRT_RKNS1_7numeralE16ext_numeral_kind.exit.i267.thread, label %bb.ay
@@ -813,7 +812,6 @@ bb.bw:                                            ; preds = %bb.bu
   br label %_Z3mulI12mpff_managerEvRT_RKNS1_7numeralE16ext_numeral_kindS5_S6_RS3_RS6_.exit294
 
 _Z3mulI12mpff_managerEvRT_RKNS1_7numeralE16ext_numeral_kindS5_S6_RS3_RS6_.exit294: ; preds = %bb.bs, %bb.bv, %bb.bw
-  %5 = phi i1 [ %i.dw, %bb.bs ], [ %i.dw, %bb.bv ], [ false, %bb.bw ] ; 3 uses
   %i.lu = load ptr, ptr %i.lh, align 8, !tbaa !111, !nonnull !68, !align !69 ; 4 uses
   %i.lv = getelementptr inbounds nuw i8, ptr %i.lu, i64 20
   store i8 1, ptr %i.lv, align 4, !tbaa !118
@@ -825,7 +823,7 @@ _Z3mulI12mpff_managerEvRT_RKNS1_7numeralE16ext_numeral_kindS5_S6_RS3_RS6_.exit29
 bb.bx:                                            ; preds = %_Z3mulI12mpff_managerEvRT_RKNS1_7numeralE16ext_numeral_kindS5_S6_RS3_RS6_.exit294
   %i.ly = load i32, ptr %.0.i.i238438443447, align 4 ; 2 uses
   %i.lz = icmp ugt i32 %i.ly, 1                   ; 2 uses
-  %.not372 = select i1 %5, i1 true, i1 %i.lz
+  %.not372 = select i1 %i.dw, i1 true, i1 %i.lz
   br i1 %.not372, label %bb.bz, label %bb.by
 
 bb.by:                                            ; preds = %bb.bx, %_Z3mulI12mpff_managerEvRT_RKNS1_7numeralE16ext_numeral_kindS5_S6_RS3_RS6_.exit294
@@ -837,7 +835,7 @@ bb.bz:                                            ; preds = %bb.bx
   br i1 %i.bn, label %_Z6is_posI12mpff_managerEbRT_RKNS1_7numeralE16ext_numeral_kind.exit.i295, label %bb.ca
 
 bb.ca:                                            ; preds = %bb.bz
-  br i1 %5, label %_Z6is_posI12mpff_managerEbRT_RKNS1_7numeralE16ext_numeral_kind.exit.i295.thread, label %bb.cc
+  br i1 %i.dw, label %_Z6is_posI12mpff_managerEbRT_RKNS1_7numeralE16ext_numeral_kind.exit.i295.thread, label %bb.cc
 
 _Z6is_posI12mpff_managerEbRT_RKNS1_7numeralE16ext_numeral_kind.exit.i295.thread: ; preds = %bb.ca
   %i.ma = and i32 %i.lw, 1
@@ -847,7 +845,7 @@ _Z6is_posI12mpff_managerEbRT_RKNS1_7numeralE16ext_numeral_kind.exit.i295.thread:
   br i1 %cond.fr468470, label %bb.cb, label %_Z6is_posI12mpff_managerEbRT_RKNS1_7numeralE16ext_numeral_kind.exit26.i296.thread
 
 _Z6is_posI12mpff_managerEbRT_RKNS1_7numeralE16ext_numeral_kind.exit.i295: ; preds = %bb.bz
-  br i1 %5, label %_Z6is_posI12mpff_managerEbRT_RKNS1_7numeralE16ext_numeral_kind.exit26.i296.thread, label %_Z6is_posI12mpff_managerEbRT_RKNS1_7numeralE16ext_numeral_kind.exit26.i296
+  br i1 %i.dw, label %_Z6is_posI12mpff_managerEbRT_RKNS1_7numeralE16ext_numeral_kind.exit26.i296.thread, label %_Z6is_posI12mpff_managerEbRT_RKNS1_7numeralE16ext_numeral_kind.exit26.i296
 
 _Z6is_posI12mpff_managerEbRT_RKNS1_7numeralE16ext_numeral_kind.exit26.i296: ; preds = %_Z6is_posI12mpff_managerEbRT_RKNS1_7numeralE16ext_numeral_kind.exit.i295
   %i.md = and i32 %i.ly, 1

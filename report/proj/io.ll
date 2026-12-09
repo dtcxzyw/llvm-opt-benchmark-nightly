@@ -206,8 +206,8 @@ bb.v:                                             ; preds = %bb.n
   br label %bb.fo
 
 _ZNK13proj_nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE8containsIRA5_KcTnNSt9enable_ifIXntsr3std7is_sameINSt5decayIT_E4typeENS_12json_pointerISC_EEEE5valueEiE4typeELi0EEEbOSJ_.exit.thread: ; preds = %.thread, %bb.l, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit79, %_ZNK13proj_nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE8containsIRA5_KcTnNSt9enable_ifIXntsr3std7is_sameINSt5decayIT_E4typeENS_12json_pointerISC_EEEE5valueEiE4typeELi0EEEbOSJ_.exit
-  %i.bt = phi ptr [ %i.an, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit79 ], [ %i.an, %_ZNK13proj_nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE8containsIRA5_KcTnNSt9enable_ifIXntsr3std7is_sameINSt5decayIT_E4typeENS_12json_pointerISC_EEEE5valueEiE4typeELi0EEEbOSJ_.exit ], [ %i.g, %.thread ], [ %i.an, %bb.l ]
-  %i.bu = phi ptr [ %i.am, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit79 ], [ %i.am, %_ZNK13proj_nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE8containsIRA5_KcTnNSt9enable_ifIXntsr3std7is_sameINSt5decayIT_E4typeENS_12json_pointerISC_EEEE5valueEiE4typeELi0EEEbOSJ_.exit ], [ %i.f, %.thread ], [ %i.am, %bb.l ] ; 3 uses
+  %i.bt = phi ptr [ %i.am, %_ZNK13proj_nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE8containsIRA5_KcTnNSt9enable_ifIXntsr3std7is_sameINSt5decayIT_E4typeENS_12json_pointerISC_EEEE5valueEiE4typeELi0EEEbOSJ_.exit ], [ %i.am, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit79 ], [ %i.f, %.thread ], [ %i.am, %bb.l ] ; 3 uses
+  %i.bu = phi ptr [ %i.an, %_ZNK13proj_nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE8containsIRA5_KcTnNSt9enable_ifIXntsr3std7is_sameINSt5decayIT_E4typeENS_12json_pointerISC_EEEE5valueEiE4typeELi0EEEbOSJ_.exit ], [ %i.an, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit79 ], [ %i.g, %.thread ], [ %i.an, %bb.l ]
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #41
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %6, i8 0, i64 24, i1 false), !tbaa !308
   %i.bv = load i8, ptr %1, align 8, !tbaa !637
@@ -610,7 +610,7 @@ bb.dg:                                            ; preds = %_ZNSt7__cxx1112basi
 _ZNK13proj_nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE8containsIRA16_KcTnNSt9enable_ifIXntsr3std7is_sameINSt5decayIT_E4typeENS_12json_pointerISC_EEEE5valueEiE4typeELi0EEEbOSJ_.exit105.thread: ; preds = %_ZNK13proj_nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE8containsIRA16_KcTnNSt9enable_ifIXntsr3std7is_sameINSt5decayIT_E4typeENS_12json_pointerISC_EEEE5valueEiE4typeELi0EEEbOSJ_.exit.thread, %_ZNK13proj_nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE8containsIRA16_KcTnNSt9enable_ifIXntsr3std7is_sameINSt5decayIT_E4typeENS_12json_pointerISC_EEEE5valueEiE4typeELi0EEEbOSJ_.exit.thread.thread, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit118, %_ZNK13proj_nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE8containsIRA16_KcTnNSt9enable_ifIXntsr3std7is_sameINSt5decayIT_E4typeENS_12json_pointerISC_EEEE5valueEiE4typeELi0EEEbOSJ_.exit105
   %i.jg = load i8, ptr %2, align 8, !tbaa !306, !range !225, !noundef !226
   %i.jh = trunc nuw i8 %i.jg to i1
-  %.pre = load i64, ptr %i.bt, align 8, !tbaa !168 ; 2 uses
+  %.pre = load i64, ptr %i.bu, align 8, !tbaa !168 ; 2 uses
   br i1 %i.jh, label %bb.dl, label %bb.dh
 
 bb.dh:                                            ; preds = %_ZNK13proj_nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE8containsIRA16_KcTnNSt9enable_ifIXntsr3std7is_sameINSt5decayIT_E4typeENS_12json_pointerISC_EEEE5valueEiE4typeELi0EEEbOSJ_.exit105.thread
@@ -1013,11 +1013,11 @@ bb.fk:                                            ; preds = %_ZSt8_DestroyIPN7dr
 _ZNSt6vectorIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj8metadata16GeographicExtentEEEESaIS9_EED2Ev.exit: ; preds = %_ZSt8_DestroyIPN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj8metadata16GeographicExtentEEEES9_EvT_SB_RSaIT0_E.exit.i, %bb.fk
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #41
   %i.qq = load ptr, ptr %4, align 8, !tbaa !167   ; 2 uses
-  %i.qr = icmp eq ptr %i.qq, %i.bu
+  %i.qr = icmp eq ptr %i.qq, %i.bt
   br i1 %i.qr, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit163, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i161
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i161: ; preds = %_ZNSt6vectorIN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj8metadata16GeographicExtentEEEESaIS9_EED2Ev.exit
-  %i.qs = load i64, ptr %i.bu, align 8, !tbaa !170
+  %i.qs = load i64, ptr %i.bt, align 8, !tbaa !170
   %i.qt = add i64 %i.qs, 1
   call void @_ZdlPvm(ptr noundef %i.qq, i64 noundef %i.qt) #44
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit163
@@ -1057,7 +1057,7 @@ bb.fn:                                            ; preds = %bb.fm, %bb.ba, %bb.
   br label %bb.fo
 
 bb.fo:                                            ; preds = %bb.fn, %bb.v, %bb.u
-  %i.qy = phi ptr [ %i.bu, %bb.fn ], [ %i.am, %bb.v ], [ %i.am, %bb.u ] ; 2 uses
+  %i.qy = phi ptr [ %i.bt, %bb.fn ], [ %i.am, %bb.v ], [ %i.am, %bb.u ] ; 2 uses
   %.merged67 = phi { ptr, i32 } [ %.merged68, %bb.fn ], [ %i.bs, %bb.v ], [ %i.br, %bb.u ]
   %i.qz = load ptr, ptr %4, align 8, !tbaa !167   ; 2 uses
   %i.ra = icmp eq ptr %i.qz, %i.qy
@@ -1460,7 +1460,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i48
   call void @_ZdlPvm(ptr noundef %i.py, i64 noundef %i.qc) #44
   br label %.critedge340
 
-.critedge340:                                     ; preds = %.critedge338, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i480, %.split734
+.critedge340:                                     ; preds = %.critedge338, %.split734, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i480
   %.pn264.pn735 = phi { ptr, i32 } [ %i.pq, %.split734 ], [ %.pn264732, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i480 ], [ %.pn264732, %.critedge338 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %26) #41
   br label %bb.kx
@@ -1507,7 +1507,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i48
   call void @_ZdlPvm(ptr noundef %i.ql, i64 noundef %i.qp) #44
   br label %.critedge344
 
-.critedge344:                                     ; preds = %.critedge342, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i486, %.split740
+.critedge344:                                     ; preds = %.critedge342, %.split740, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i486
   %.pn267.pn741 = phi { ptr, i32 } [ %i.qd, %.split740 ], [ %.pn267738, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i486 ], [ %.pn267738, %.critedge342 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %29) #41
   br label %bb.kw

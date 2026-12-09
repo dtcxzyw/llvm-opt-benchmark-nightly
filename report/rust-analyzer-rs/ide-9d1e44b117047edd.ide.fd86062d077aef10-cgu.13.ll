@@ -205,7 +205,7 @@ bb.ga:                                            ; preds = %bb.fz
   %i.re = add nuw i32 %i.rc, 1
   store i32 %i.re, ptr %i.rb, align 4, !noalias !563
   %i.rf = getelementptr i8, ptr %.val43.i, i64 16
-  %.val.i.i.i.i.i = load ptr, ptr %i.rf, align 8, !noalias !564, !noundef !10 ; 25 uses
+  %.val.i.i.i.i.i = load ptr, ptr %i.rf, align 8, !noalias !564, !noundef !10 ; 23 uses
   %.not.i.i.i.i.i.i = icmp eq ptr %.val.i.i.i.i.i, null ; 2 uses
   br i1 %.not.i.i.i.i.i.i, label %bb.gh, label %bb.gb
 
@@ -402,7 +402,6 @@ bb.he:                                            ; preds = %_RNvXNtNtNtCshzWfHU
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4ExprECslLuZgPVt6hg_3ide.exit.i: ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9YieldExprECslLuZgPVt6hg_3ide.exit.sink.split.i.i, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCs9GitHPCrz2Q_5rowan11syntax_text10SyntaxTextECslLuZgPVt6hg_3ide.exit.i59, %bb.hg
   %.pn27.i = phi { ptr, i32 } [ %i.th, %bb.hg ], [ %.pn.pn.i, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9YieldExprECslLuZgPVt6hg_3ide.exit.sink.split.i.i ], [ %.pn.pn.i, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCs9GitHPCrz2Q_5rowan11syntax_text10SyntaxTextECslLuZgPVt6hg_3ide.exit.i59 ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val.i.i.i.i.i) ], !noalias !554
   %i.td = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i, i64 48 ; 2 uses
   %i.te = load i32, ptr %i.td, align 4, !noalias !554, !noundef !10
   %i.tf = add i32 %i.te, -1                       ; 2 uses
@@ -431,7 +430,6 @@ bb.hi:                                            ; preds = %bb.hh
           to label %bb.hk unwind label %bb.hg, !noalias !563 ; 2 uses
 
 bb.hj:                                            ; preds = %bb.hk, %bb.hh
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val.i.i.i.i.i) ], !noalias !554
   %i.tk = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i, i64 48 ; 2 uses
   %i.tl = load i32, ptr %i.tk, align 8, !noalias !563, !noundef !10
   %i.tm = add i32 %i.tl, -1                       ; 2 uses

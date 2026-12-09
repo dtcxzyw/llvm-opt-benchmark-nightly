@@ -204,7 +204,7 @@ bb.a:
   %i.v = load ptr, ptr %i.c, align 8, !tbaa !61   ; 3 uses
   %i.w = load ptr, ptr %i.e, align 8, !tbaa !61   ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %i.c, i64 388
-  %i.y = load i32, ptr %i.x, align 4, !tbaa !81   ; 4 uses
+  %i.y = load i32, ptr %i.x, align 4, !tbaa !81   ; 3 uses
   %i.z = getelementptr inbounds nuw i8, ptr %i.b, i64 88
   %i.aa = load i32, ptr %i.z, align 8, !tbaa !47
   %i.ab = add i32 %i.aa, -1                       ; 6 uses
@@ -362,8 +362,7 @@ bb.a:
   %i.cr = getelementptr inbounds nuw i8, ptr %i.b, i64 1064
   %i.cs = icmp sgt i32 %i.ay, 0
   %i.ct = getelementptr i8, ptr %i.b, i64 56      ; 5 uses
-  %4 = zext nneg i32 %i.y to i64                  ; 8 uses
-  %wide.trip.count205 = zext nneg i32 %i.y to i64
+  %wide.trip.count205 = zext nneg i32 %i.y to i64 ; 9 uses
   %wide.trip.count195 = zext i32 %i.ay to i64     ; 4 uses
   %scevgep = getelementptr i8, ptr %i.b, i64 60
   %i.cu = shl nsw i64 %i.h, 2
@@ -477,7 +476,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %lcmp.mod332.not, label %.lr.ph167.prol.loopexit, label %.lr.ph167.prol
 
 .lr.ph167.prol:                                   ; preds = %.lr.ph167.preheader318
-  %i.ei = mul nuw nsw i64 %indvars.iv197.ph, %4
+  %i.ei = mul nuw nsw i64 %indvars.iv197.ph, %wide.trip.count205
   %gep228.prol = getelementptr inbounds nuw [4 x i8], ptr %invariant.gep227, i64 %i.ei
   %i.ej = load float, ptr %gep228.prol, align 4, !tbaa !49
   %i.ek = load float, ptr %i.ct, align 8, !tbaa !78
@@ -497,7 +496,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
 
 .lr.ph167:                                        ; preds = %.lr.ph167.prol.loopexit, %.lr.ph167
   %indvars.iv197 = phi i64 [ %indvars.iv.next198.1, %.lr.ph167 ], [ %indvars.iv197.unr, %.lr.ph167.prol.loopexit ] ; 4 uses
-  %i.eq = mul nuw nsw i64 %indvars.iv197, %4
+  %i.eq = mul nuw nsw i64 %indvars.iv197, %wide.trip.count205
   %gep228 = getelementptr inbounds nuw [4 x i8], ptr %invariant.gep227, i64 %i.eq
   %i.er = load float, ptr %gep228, align 4, !tbaa !49
   %i.es = load float, ptr %i.ct, align 8, !tbaa !78
@@ -507,7 +506,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.ev = tail call nsz float @llvm.fmuladd.f32(float %i.er, float %i.es, float %i.eu)
   store float %i.ev, ptr %i.et, align 4, !tbaa !49
   %indvars.iv.next198 = add nuw nsw i64 %indvars.iv197, 1 ; 2 uses
-  %i.ew = mul nuw nsw i64 %indvars.iv.next198, %4
+  %i.ew = mul nuw nsw i64 %indvars.iv.next198, %wide.trip.count205
   %gep228.1 = getelementptr inbounds nuw [4 x i8], ptr %invariant.gep227, i64 %i.ew
   %i.ex = load float, ptr %gep228.1, align 4, !tbaa !49
   %i.ey = load float, ptr %i.ct, align 8, !tbaa !78
@@ -546,25 +545,25 @@ bb.c:                                             ; preds = %bb.b
 .lr.ph161:                                        ; preds = %.lr.ph161, %.lr.ph161.preheader.new
   %indvars.iv187 = phi i64 [ 0, %.lr.ph161.preheader.new ], [ %indvars.iv.next188.3, %.lr.ph161 ] ; 6 uses
   %niter330 = phi i64 [ 0, %.lr.ph161.preheader.new ], [ %niter330.next.3, %.lr.ph161 ]
-  %i.fl = mul nuw nsw i64 %indvars.iv187, %4
+  %i.fl = mul nuw nsw i64 %indvars.iv187, %wide.trip.count205
   %gep = getelementptr inbounds nuw [4 x i8], ptr %invariant.gep, i64 %i.fl
   %i.fm = load float, ptr %gep, align 4, !tbaa !49
   %i.fn = getelementptr inbounds nuw [8 x i8], ptr %i.ah, i64 %indvars.iv187
   store float %i.fm, ptr %i.fn, align 4, !tbaa !65
   %indvars.iv.next188 = or disjoint i64 %indvars.iv187, 1 ; 2 uses
-  %i.fo = mul nuw nsw i64 %indvars.iv.next188, %4
+  %i.fo = mul nuw nsw i64 %indvars.iv.next188, %wide.trip.count205
   %gep.1 = getelementptr inbounds nuw [4 x i8], ptr %invariant.gep, i64 %i.fo
   %i.fp = load float, ptr %gep.1, align 4, !tbaa !49
   %i.fq = getelementptr inbounds nuw [8 x i8], ptr %i.ah, i64 %indvars.iv.next188
   store float %i.fp, ptr %i.fq, align 4, !tbaa !65
   %indvars.iv.next188.1 = or disjoint i64 %indvars.iv187, 2 ; 2 uses
-  %i.fr = mul nuw nsw i64 %indvars.iv.next188.1, %4
+  %i.fr = mul nuw nsw i64 %indvars.iv.next188.1, %wide.trip.count205
   %gep.2 = getelementptr inbounds nuw [4 x i8], ptr %invariant.gep, i64 %i.fr
   %i.fs = load float, ptr %gep.2, align 4, !tbaa !49
   %i.ft = getelementptr inbounds nuw [8 x i8], ptr %i.ah, i64 %indvars.iv.next188.1
   store float %i.fs, ptr %i.ft, align 4, !tbaa !65
   %indvars.iv.next188.2 = or disjoint i64 %indvars.iv187, 3 ; 2 uses
-  %i.fu = mul nuw nsw i64 %indvars.iv.next188.2, %4
+  %i.fu = mul nuw nsw i64 %indvars.iv.next188.2, %wide.trip.count205
   %gep.3 = getelementptr inbounds nuw [4 x i8], ptr %invariant.gep, i64 %i.fu
   %i.fv = load float, ptr %gep.3, align 4, !tbaa !49
   %i.fw = getelementptr inbounds nuw [8 x i8], ptr %i.ah, i64 %indvars.iv.next188.2
@@ -587,7 +586,7 @@ bb.c:                                             ; preds = %bb.b
 .lr.ph161.epil:                                   ; preds = %.lr.ph161.epil, %.lr.ph161.epil.preheader
   %indvars.iv187.epil = phi i64 [ %indvars.iv187.epil.init, %.lr.ph161.epil.preheader ], [ %indvars.iv.next188.epil, %.lr.ph161.epil ] ; 3 uses
   %epil.iter = phi i64 [ 0, %.lr.ph161.epil.preheader ], [ %epil.iter.next, %.lr.ph161.epil ]
-  %i.fx = mul nuw nsw i64 %indvars.iv187.epil, %4
+  %i.fx = mul nuw nsw i64 %indvars.iv187.epil, %wide.trip.count205
   %gep.epil = getelementptr inbounds nuw [4 x i8], ptr %invariant.gep, i64 %i.fx
   %i.fy = load float, ptr %gep.epil, align 4, !tbaa !49
   %i.fz = getelementptr inbounds nuw [8 x i8], ptr %i.ah, i64 %indvars.iv187.epil

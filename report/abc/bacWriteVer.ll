@@ -205,7 +205,7 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph776, %Vec_StrPrintStr.exit713
   %.val53.i796 = phi i32 [ %.val190770, %.lr.ph776 ], [ %.val190, %Vec_StrPrintStr.exit713 ]
   %indvars.iv785 = phi i64 [ 1, %.lr.ph776 ], [ %indvars.iv.next786, %Vec_StrPrintStr.exit713 ] ; 2 uses
-  %indvars.iv780 = phi i64 [ 0, %.lr.ph776 ], [ %indvars.iv.next781, %Vec_StrPrintStr.exit713 ] ; 36 uses
+  %indvars.iv780 = phi i64 [ 0, %.lr.ph776 ], [ %indvars.iv.next781, %Vec_StrPrintStr.exit713 ] ; 35 uses
   %.val193 = load ptr, ptr %i.f, align 8, !tbaa !32 ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %.val193, i64 %indvars.iv780
   %i.m = load i8, ptr %i.l, align 1, !tbaa !33    ; 4 uses
@@ -608,7 +608,7 @@ bb.xv:                                            ; preds = %bb.rx
   store ptr @Bac_BoxCollectRanges.pArray, ptr getelementptr inbounds nuw (i8, ptr @Bac_BoxCollectRanges.Bits, i64 8), align 8, !tbaa !13
   store i32 0, ptr getelementptr inbounds nuw (i8, ptr @Bac_BoxCollectRanges.Bits, i64 4), align 4, !tbaa !19
   store i32 10, ptr @Bac_BoxCollectRanges.Bits, align 8, !tbaa !68
-  %.not742 = icmp eq i64 %indvars.iv780, 0
+  %.not742 = icmp eq i64 %indvars.iv780, 0        ; 2 uses
   br i1 %.not742, label %.critedge.i403, label %.lr.ph.i405
 
 .lr.ph.i405:                                      ; preds = %bb.xv, %bb.yf
@@ -1011,8 +1011,7 @@ Vec_StrPush.exit.i505.1:                          ; preds = %Vec_StrGrow.exit11.
   %i.bpb = sext i32 %i.boy to i64
   %i.bpc = getelementptr inbounds i8, ptr %i.boz, i64 %i.bpb
   store i8 40, ptr %i.bpc, align 1, !tbaa !33
-  %.not1124 = icmp eq i64 %indvars.iv780, 0
-  br i1 %.not1124, label %.critedge3, label %.lr.ph759
+  br i1 %.not742, label %.critedge3, label %.lr.ph759
 
 .lr.ph759:                                        ; preds = %Vec_StrPush.exit.i505.1, %Vec_StrPrintStr.exit516
   %indvars.iv782 = phi i64 [ %indvars.iv.next783.a, %Vec_StrPrintStr.exit516 ], [ %indvars.iv780, %Vec_StrPush.exit.i505.1 ] ; 2 uses

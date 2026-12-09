@@ -204,7 +204,7 @@ bb.l:                                             ; preds = %_ZN17QArrayDataPoin
   br label %_ZN5QListIP7QActionED2Ev.exit
 
 _ZN5QListIP7QActionED2Ev.exit:                    ; preds = %bb.k, %_ZN5QListIP7QActionEC2ERKS2_.exit, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i, %bb.l
-  %.not.i.i.i518 = phi i1 [ true, %bb.k ], [ false, %_ZN5QListIP7QActionEC2ERKS2_.exit ], [ false, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i ], [ false, %bb.l ] ; 18 uses
+  %.not.i.i.i518 = phi i1 [ true, %bb.k ], [ false, %_ZN5QListIP7QActionEC2ERKS2_.exit ], [ false, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i ], [ false, %bb.l ] ; 8 uses
   %i.dj = phi i64 [ %i.dc, %bb.k ], [ %i.dd, %_ZN5QListIP7QActionEC2ERKS2_.exit ], [ %i.dd, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i ], [ %i.dd, %bb.l ] ; 2 uses
   %i.dk = phi ptr [ %i.db, %bb.k ], [ %i.de, %_ZN5QListIP7QActionEC2ERKS2_.exit ], [ %i.de, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i ], [ %i.de, %bb.l ] ; 4 uses
   %i.dl = phi ptr [ null, %bb.k ], [ %i.df, %_ZN5QListIP7QActionEC2ERKS2_.exit ], [ %i.df, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i ], [ %i.df, %bb.l ] ; 13 uses
@@ -299,7 +299,7 @@ bb.s:                                             ; preds = %.lr.ph456, %bb.be
   %.0121455 = phi ptr [ %.0121453, %.lr.ph456 ], [ %.0121, %bb.be ] ; 2 uses
   %i.ee = load ptr, ptr %.0121455, align 8        ; 3 uses
   %i.ef = invoke noalias noundef dereferenceable_or_null(56) ptr @_Znwm(i64 noundef 56) #33
-          to label %bb.t unwind label %.loopexit.split-lp.loopexit ; 7 uses
+          to label %bb.t unwind label %.loopexit.split-lp.loopexit.split-lp ; 7 uses
 
 bb.t:                                             ; preds = %bb.s
   %i.eg = load ptr, ptr %i.ae, align 8
@@ -313,7 +313,7 @@ bb.u:                                             ; preds = %bb.t
   %i.ek = getelementptr i8, ptr %i.ej, i64 2440
   %i.el = load ptr, ptr %i.ek, align 8
   invoke void @_ZN7QWidget9addActionEP7QAction(ptr noundef align 8 dereferenceable_or_null(40) %i.el, ptr noundef %i.ef)
-          to label %bb.v unwind label %.loopexit.split-lp.loopexit
+          to label %bb.v unwind label %.loopexit.split-lp.loopexit.split-lp
 
 bb.v:                                             ; preds = %bb.u
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s)
@@ -323,7 +323,7 @@ bb.v:                                             ; preds = %bb.u
   store i64 ptrtoint (ptr @_ZN18ConversationAction13setPacketInfoEP12_packet_info to i64), ptr %i.t, align 8, !noalias !450
   store i64 0, ptr %.fca.1.gep.i, align 8, !noalias !450
   %i.em = invoke noalias noundef dereferenceable_or_null(32) ptr @_Znwm(i64 noundef 32) #33
-          to label %.noexc206 unwind label %.loopexit.split-lp.loopexit, !noalias !450 ; 5 uses
+          to label %.noexc206 unwind label %.loopexit.split-lp.loopexit.split-lp, !noalias !450 ; 5 uses
 
 .noexc206:                                        ; preds = %bb.v
   store i32 1, ptr %i.em, align 4, !noalias !450
@@ -334,7 +334,7 @@ bb.v:                                             ; preds = %bb.u
   %.repack7.i.i = getelementptr inbounds nuw i8, ptr %i.em, i64 24
   store i64 0, ptr %.repack7.i.i, align 8, !noalias !450
   invoke void @_ZN7QObject11connectImplEPKS_PPvS1_S3_PN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeEPKiPK11QMetaObject(ptr dead_on_unwind nonnull writable sret(%"class.QMetaObject::Connection") align 8 %2, ptr noundef %0, ptr noundef nonnull %i.s, ptr noundef %i.ef, ptr noundef nonnull %i.t, ptr noundef %i.em, i32 noundef 0, ptr noundef null, ptr noundef @_ZN19WiresharkMainWindow16staticMetaObjectE)
-          to label %bb.w unwind label %.loopexit.split-lp.loopexit
+          to label %bb.w unwind label %.loopexit.split-lp.loopexit.split-lp
 
 bb.w:                                             ; preds = %.noexc206
   call void @llvm.lifetime.end.p0(ptr nonnull %i.s)
@@ -347,7 +347,7 @@ bb.w:                                             ; preds = %.noexc206
   store i64 ptrtoint (ptr @_ZN19WiresharkMainWindow23applyConversationFilterEv to i64), ptr %i.r, align 8, !noalias !451
   store i64 0, ptr %.fca.1.gep.i212, align 8, !noalias !451
   %i.ep = invoke noalias noundef dereferenceable_or_null(32) ptr @_Znwm(i64 noundef 32) #33
-          to label %.noexc214 unwind label %.loopexit.split-lp.loopexit, !noalias !451 ; 5 uses
+          to label %.noexc214 unwind label %.loopexit.split-lp.loopexit.split-lp, !noalias !451 ; 5 uses
 
 .noexc214:                                        ; preds = %bb.w
   store i32 1, ptr %i.ep, align 4, !noalias !451
@@ -358,7 +358,7 @@ bb.w:                                             ; preds = %.noexc206
   %.repack7.i.i213 = getelementptr inbounds nuw i8, ptr %i.ep, i64 24
   store i64 0, ptr %.repack7.i.i213, align 8, !noalias !451
   invoke void @_ZN7QObject11connectImplEPKS_PPvS1_S3_PN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeEPKiPK11QMetaObject(ptr dead_on_unwind nonnull writable sret(%"class.QMetaObject::Connection") align 8 %3, ptr noundef %i.ef, ptr noundef nonnull %i.q, ptr noundef %0, ptr noundef nonnull %i.r, ptr noundef %i.ep, i32 noundef 2, ptr noundef @_ZZN9QtPrivate15ConnectionTypesINS_4ListIJbEEELb1EE5typesEvE1t, ptr noundef @_ZN7QAction16staticMetaObjectE)
-          to label %bb.x unwind label %.loopexit.split-lp.loopexit
+          to label %bb.x unwind label %.loopexit.split-lp.loopexit.split-lp
 
 bb.x:                                             ; preds = %.noexc214
   call void @llvm.lifetime.end.p0(ptr nonnull %i.q)
@@ -367,7 +367,7 @@ bb.x:                                             ; preds = %.noexc214
   %i.es = load ptr, ptr %i.dm, align 8
   %i.et = getelementptr i8, ptr %i.es, i64 72
   invoke void @_ZN7QWidget9addActionEP7QAction(ptr noundef align 8 dereferenceable_or_null(40) %i.et, ptr noundef %i.ef)
-          to label %bb.y unwind label %.loopexit.split-lp.loopexit
+          to label %bb.y unwind label %.loopexit.split-lp.loopexit.split-lp
 
 bb.y:                                             ; preds = %bb.x
   %i.eu = load ptr, ptr %i.dm, align 8
@@ -420,34 +420,39 @@ bb.ad:                                            ; preds = %_ZN17QArrayDataPoin
 
 _ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit: ; preds = %._crit_edge, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i, %bb.ad
   %i.fc = invoke noalias noundef dereferenceable_or_null(56) ptr @_Znwm(i64 noundef 56) #33
-          to label %bb.ax unwind label %.loopexit.split-lp.loopexit ; 6 uses
+          to label %bb.ax unwind label %.loopexit.split-lp.loopexit.split-lp ; 6 uses
 
 .split526:                                        ; preds = %bb.t
   %i.fd = landingpad { ptr, i32 }
-          cleanup                                 ; 2 uses
+          cleanup
   call void @_ZdlPvm(ptr noundef %i.ef, i64 noundef 56) #35
-  br i1 %.not.i.i.i518, label %_ZN5QListIP7QActionED2Ev.exit350, label %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348
+  br label %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit254
 
 bb.ae:                                            ; preds = %bb.y
   %i.fe = landingpad { ptr, i32 }
           cleanup
-  br label %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit254
+  br label %_ZN7QStringD2Ev.exit224
 
 bb.af:                                            ; preds = %bb.z
   %i.ff = landingpad { ptr, i32 }
           cleanup                                 ; 3 uses
   %i.fg = load ptr, ptr %4, align 8               ; 2 uses
   %.not.i.i.i221 = icmp eq ptr %i.fg, null
-  br i1 %.not.i.i.i221, label %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit254, label %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i222
+  br i1 %.not.i.i.i221, label %_ZN7QStringD2Ev.exit224, label %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i222
 
 _ZN17QArrayDataPointerIDsE5derefEv.exit.i.i222:   ; preds = %bb.af
   %i.fh = atomicrmw add ptr %i.fg, i32 -1 acq_rel, align 4
   %.not.i.i223 = icmp eq i32 %i.fh, 1
-  br i1 %.not.i.i223, label %bb.ag, label %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit254
+  br i1 %.not.i.i223, label %bb.ag, label %_ZN7QStringD2Ev.exit224
 
 bb.ag:                                            ; preds = %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i222
   %i.fi = load ptr, ptr %4, align 8
   call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef %i.fi, i64 noundef 2, i64 noundef 8) #31
+  br label %_ZN7QStringD2Ev.exit224
+
+_ZN7QStringD2Ev.exit224:                          ; preds = %bb.ag, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i222, %bb.af, %bb.ae
+  %.pn131 = phi { ptr, i32 } [ %i.fe, %bb.ae ], [ %i.ff, %bb.af ], [ %i.ff, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i222 ], [ %i.ff, %bb.ag ]
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #31
   br label %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit254
 
 .lr.ph:                                           ; preds = %_ZN9QtPrivate21qMakeForeachContainerIR5QListIP7QActionEEENS_17QForeachContainerINSt5decayIT_E4typeEEEOS8_.exit219, %bb.aq
@@ -551,14 +556,14 @@ bb.aq:                                            ; preds = %.noexc244
 
 .split:                                           ; preds = %.noexc244, %bb.ap, %.noexc235, %bb.ao, %bb.an, %.lr.ph
   %i.fx = landingpad { ptr, i32 }
-          cleanup                                 ; 2 uses
-  br i1 %.not.i.i.i518, label %_ZN5QListIP7QActionED2Ev.exit350, label %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i252
+          cleanup
+  br label %19
 
 .split523:                                        ; preds = %bb.ah
   %i.fy = landingpad { ptr, i32 }
-          cleanup                                 ; 2 uses
+          cleanup
   call void @_ZdlPvm(ptr noundef %i.fk, i64 noundef 56) #35
-  br i1 %.not.i.i.i518, label %_ZN5QListIP7QActionED2Ev.exit350, label %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i252
+  br label %19
 
 bb.ar:                                            ; preds = %bb.ai
   %i.fz = landingpad { ptr, i32 }
@@ -583,9 +588,9 @@ bb.at:                                            ; preds = %_ZN17QArrayDataPoin
   br label %_ZN7QStringD2Ev.exit250
 
 _ZN7QStringD2Ev.exit250:                          ; preds = %bb.at, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i248, %bb.as, %bb.ar
-  %.pn135 = phi { ptr, i32 } [ %i.fz, %bb.ar ], [ %i.ga, %bb.as ], [ %i.ga, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i248 ], [ %i.ga, %bb.at ] ; 2 uses
+  %.pn135 = phi { ptr, i32 } [ %i.fz, %bb.ar ], [ %i.ga, %bb.as ], [ %i.ga, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i248 ], [ %i.ga, %bb.at ]
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #31
-  br i1 %.not.i.i.i518, label %_ZN5QListIP7QActionED2Ev.exit350, label %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i252
+  br label %19
 
 bb.au:                                            ; preds = %_ZN7QStringD2Ev.exit228
   %i.ge = landingpad { ptr, i32 }
@@ -598,13 +603,16 @@ bb.av:                                            ; preds = %bb.am
   call void @_ZN5QIconD1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable_or_null(8) %6) #31
   br label %bb.aw
 
-bb.aw:                                            ; preds = %bb.au, %bb.av
-  %.pn137 = phi { ptr, i32 } [ %i.gf, %bb.av ], [ %i.ge, %bb.au ] ; 2 uses
+bb.aw:                                            ; preds = %bb.av, %bb.au
+  %.pn137 = phi { ptr, i32 } [ %i.gf, %bb.av ], [ %i.ge, %bb.au ]
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #31
+  br label %19
+
+19:                                               ; preds = %bb.aw, %_ZN7QStringD2Ev.exit250, %.split523, %.split
+  %.pn139 = phi { ptr, i32 } [ %i.fx, %.split ], [ %.pn137, %bb.aw ], [ %.pn135, %_ZN7QStringD2Ev.exit250 ], [ %i.fy, %.split523 ] ; 3 uses
   br i1 %.not.i.i.i518, label %_ZN5QListIP7QActionED2Ev.exit350, label %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i252
 
-_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i252: ; preds = %_ZN7QStringD2Ev.exit250, %.split523, %.split, %bb.aw
-  %.pn139522 = phi { ptr, i32 } [ %i.fx, %.split ], [ %.pn137, %bb.aw ], [ %i.fy, %.split523 ], [ %.pn135, %_ZN7QStringD2Ev.exit250 ] ; 2 uses
+_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i252: ; preds = %19
   %i.gg = atomicrmw add ptr %i.dl, i32 -1 acq_rel, align 4
   %.not.i.i.i253 = icmp eq i32 %i.gg, 1
   br i1 %.not.i.i.i253, label %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348.sink.split, label %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348
@@ -643,7 +651,7 @@ bb.bb:                                            ; preds = %_ZN17QArrayDataPoin
 _ZN7QStringD2Ev.exit258:                          ; preds = %bb.ba, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i256, %bb.bb
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #31
   invoke void @_ZN7QWidget9addActionEP7QAction(ptr noundef align 8 dereferenceable_or_null(40) %i.ew, ptr noundef %i.fc)
-          to label %bb.bc unwind label %.loopexit.split-lp.loopexit
+          to label %bb.bc unwind label %.loopexit.split-lp.loopexit.split-lp
 
 bb.bc:                                            ; preds = %_ZN7QStringD2Ev.exit258
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
@@ -653,7 +661,7 @@ bb.bc:                                            ; preds = %_ZN7QStringD2Ev.exi
   store i64 ptrtoint (ptr @_ZN18ConversationAction13setPacketInfoEP12_packet_info to i64), ptr %i.l, align 8, !noalias !455
   store i64 0, ptr %.fca.1.gep.i263, align 8, !noalias !455
   %i.gn = invoke noalias noundef dereferenceable_or_null(32) ptr @_Znwm(i64 noundef 32) #33
-          to label %.noexc265 unwind label %.loopexit.split-lp.loopexit, !noalias !455 ; 5 uses
+          to label %.noexc265 unwind label %.loopexit.split-lp.loopexit.split-lp, !noalias !455 ; 5 uses
 
 .noexc265:                                        ; preds = %bb.bc
   store i32 1, ptr %i.gn, align 4, !noalias !455
@@ -664,7 +672,7 @@ bb.bc:                                            ; preds = %_ZN7QStringD2Ev.exi
   %.repack7.i.i264 = getelementptr inbounds nuw i8, ptr %i.gn, i64 24
   store i64 0, ptr %.repack7.i.i264, align 8, !noalias !455
   invoke void @_ZN7QObject11connectImplEPKS_PPvS1_S3_PN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeEPKiPK11QMetaObject(ptr dead_on_unwind nonnull writable sret(%"class.QMetaObject::Connection") align 8 %10, ptr noundef %0, ptr noundef nonnull %i.k, ptr noundef %i.fc, ptr noundef nonnull %i.l, ptr noundef %i.gn, i32 noundef 0, ptr noundef null, ptr noundef @_ZN19WiresharkMainWindow16staticMetaObjectE)
-          to label %bb.bd unwind label %.loopexit.split-lp.loopexit
+          to label %bb.bd unwind label %.loopexit.split-lp.loopexit.split-lp
 
 bb.bd:                                            ; preds = %.noexc265
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k)
@@ -677,7 +685,7 @@ bb.bd:                                            ; preds = %.noexc265
   store i64 ptrtoint (ptr @_ZN19WiresharkMainWindow23colorizeActionTriggeredEv to i64), ptr %i.j, align 8, !noalias !456
   store i64 0, ptr %.fca.1.gep.i272, align 8, !noalias !456
   %i.gq = invoke noalias noundef dereferenceable_or_null(32) ptr @_Znwm(i64 noundef 32) #33
-          to label %.noexc274 unwind label %.loopexit.split-lp.loopexit, !noalias !456 ; 5 uses
+          to label %.noexc274 unwind label %.loopexit.split-lp.loopexit.split-lp, !noalias !456 ; 5 uses
 
 .noexc274:                                        ; preds = %bb.bd
   store i32 1, ptr %i.gq, align 4, !noalias !456
@@ -688,7 +696,7 @@ bb.bd:                                            ; preds = %.noexc265
   %.repack7.i.i273 = getelementptr inbounds nuw i8, ptr %i.gq, i64 24
   store i64 0, ptr %.repack7.i.i273, align 8, !noalias !456
   invoke void @_ZN7QObject11connectImplEPKS_PPvS1_S3_PN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeEPKiPK11QMetaObject(ptr dead_on_unwind nonnull writable sret(%"class.QMetaObject::Connection") align 8 %11, ptr noundef %i.fc, ptr noundef nonnull %i.i, ptr noundef %0, ptr noundef nonnull %i.j, ptr noundef %i.gq, i32 noundef 0, ptr noundef null, ptr noundef @_ZN7QAction16staticMetaObjectE)
-          to label %bb.be unwind label %.loopexit.split-lp.loopexit
+          to label %bb.be unwind label %.loopexit.split-lp.loopexit.split-lp
 
 bb.be:                                            ; preds = %.noexc274
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i)
@@ -701,9 +709,9 @@ bb.be:                                            ; preds = %.noexc274
 
 .split525:                                        ; preds = %bb.ax
   %i.gu = landingpad { ptr, i32 }
-          cleanup                                 ; 2 uses
+          cleanup
   call void @_ZdlPvm(ptr noundef %i.fc, i64 noundef 56) #35
-  br i1 %.not.i.i.i518, label %_ZN5QListIP7QActionED2Ev.exit350, label %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348
+  br label %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit254
 
 bb.bf:                                            ; preds = %bb.ay
   %i.gv = landingpad { ptr, i32 }
@@ -728,9 +736,9 @@ bb.bh:                                            ; preds = %_ZN17QArrayDataPoin
   br label %_ZN7QStringD2Ev.exit280
 
 _ZN7QStringD2Ev.exit280:                          ; preds = %bb.bh, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i278, %bb.bg, %bb.bf
-  %.pn133 = phi { ptr, i32 } [ %i.gv, %bb.bf ], [ %i.gw, %bb.bg ], [ %i.gw, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i278 ], [ %i.gw, %bb.bh ] ; 2 uses
+  %.pn133 = phi { ptr, i32 } [ %i.gv, %bb.bf ], [ %i.gw, %bb.bg ], [ %i.gw, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i278 ], [ %i.gw, %bb.bh ]
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #31
-  br i1 %.not.i.i.i518, label %_ZN5QListIP7QActionED2Ev.exit350, label %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348
+  br label %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit254
 
 ._crit_edge462:                                   ; preds = %bb.bt, %_ZN9QtPrivate21qMakeForeachContainerIR5QListIP7QActionEEENS_17QForeachContainerINSt5decayIT_E4typeEEEOS8_.exit
   br i1 %.not.i.i.i518, label %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit284, label %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i282
@@ -1038,21 +1046,16 @@ bb.cl:                                            ; preds = %_ZN17QArrayDataPoin
 _ZN5QListIP7QActionED2Ev.exit342:                 ; preds = %bb.ck, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i340, %bb.cl
   ret void
 
-.loopexit.split-lp.loopexit:                      ; preds = %bb.x, %bb.u, %bb.s, %_ZN7QStringD2Ev.exit258, %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit, %bb.v, %.noexc206, %bb.w, %.noexc214, %bb.bc, %.noexc265, %bb.bd, %.noexc274
-  %lpad.loopexit = landingpad { ptr, i32 }
-          cleanup                                 ; 2 uses
-  br i1 %.not.i.i.i518, label %_ZN5QListIP7QActionED2Ev.exit350, label %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348
-
-.loopexit.split-lp.loopexit.split-lp:             ; preds = %.noexc336, %bb.cj, %.noexc327, %bb.ci, %_ZN5QListIP7QActionED2Ev.exit, %bb.m, %bb.n, %bb.o, %_ZN7QStringD2Ev.exit320, %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit284
+.loopexit.split-lp.loopexit.split-lp:             ; preds = %.noexc274, %bb.bd, %.noexc265, %bb.bc, %.noexc214, %bb.w, %.noexc206, %bb.v, %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit, %_ZN7QStringD2Ev.exit258, %bb.s, %bb.u, %bb.x, %.noexc336, %bb.cj, %.noexc327, %bb.ci, %_ZN5QListIP7QActionED2Ev.exit, %bb.m, %bb.n, %bb.o, %_ZN7QStringD2Ev.exit320, %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit284
   %lpad.loopexit.split-lp464 = landingpad { ptr, i32 }
-          cleanup                                 ; 2 uses
-  br i1 %.not.i.i.i518, label %_ZN5QListIP7QActionED2Ev.exit350, label %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348
+          cleanup
+  br label %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit254
 
 .split524:                                        ; preds = %bb.cd
   %i.iy = landingpad { ptr, i32 }
-          cleanup                                 ; 2 uses
+          cleanup
   call void @_ZdlPvm(ptr noundef %i.hb, i64 noundef 48) #35
-  br i1 %.not.i.i.i518, label %_ZN5QListIP7QActionED2Ev.exit350, label %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348
+  br label %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit254
 
 bb.cm:                                            ; preds = %bb.ce
   %i.iz = landingpad { ptr, i32 }
@@ -1077,22 +1080,21 @@ bb.co:                                            ; preds = %_ZN17QArrayDataPoin
   br label %_ZN7QStringD2Ev.exit346
 
 _ZN7QStringD2Ev.exit346:                          ; preds = %bb.co, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i344, %bb.cn, %bb.cm
-  %.pn = phi { ptr, i32 } [ %i.iz, %bb.cm ], [ %i.ja, %bb.cn ], [ %i.ja, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i344 ], [ %i.ja, %bb.co ] ; 2 uses
+  %.pn = phi { ptr, i32 } [ %i.iz, %bb.cm ], [ %i.ja, %bb.cn ], [ %i.ja, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i344 ], [ %i.ja, %bb.co ]
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #31
-  br i1 %.not.i.i.i518, label %_ZN5QListIP7QActionED2Ev.exit350, label %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348
+  br label %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit254
 
-_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit254: ; preds = %bb.ae, %bb.af, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i222, %bb.ag
-  %.pn131 = phi { ptr, i32 } [ %i.fe, %bb.ae ], [ %i.ff, %bb.af ], [ %i.ff, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i222 ], [ %i.ff, %bb.ag ] ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #31
+_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit254: ; preds = %.loopexit.split-lp.loopexit.split-lp, %.split524, %_ZN7QStringD2Ev.exit346, %.split526, %_ZN7QStringD2Ev.exit280, %.split525, %_ZN7QStringD2Ev.exit224
+  %.pn139.pn.pn.pn.pn = phi { ptr, i32 } [ %i.iy, %.split524 ], [ %.pn131, %_ZN7QStringD2Ev.exit224 ], [ %i.fd, %.split526 ], [ %.pn, %_ZN7QStringD2Ev.exit346 ], [ %i.gu, %.split525 ], [ %.pn133, %_ZN7QStringD2Ev.exit280 ], [ %lpad.loopexit.split-lp464, %.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
   br i1 %.not.i.i.i518, label %_ZN5QListIP7QActionED2Ev.exit350, label %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348
 
 _ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348.sink.split: ; preds = %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i312, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i252
-  %.pn139.pn.pn.pn.pn418.ph = phi { ptr, i32 } [ %.pn139522, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i252 ], [ %.pn127, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i312 ]
+  %.pn139.pn.pn.pn.pn418.ph = phi { ptr, i32 } [ %.pn139, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i252 ], [ %.pn127, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i312 ]
   call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef nonnull %i.dl, i64 noundef 8, i64 noundef 8) #31
   br label %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348
 
-_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348: ; preds = %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348.sink.split, %.split526, %_ZN7QStringD2Ev.exit346, %.split525, %_ZN7QStringD2Ev.exit280, %.loopexit.split-lp.loopexit, %.loopexit.split-lp.loopexit.split-lp, %.split524, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i252, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i312, %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit254
-  %.pn139.pn.pn.pn.pn418 = phi { ptr, i32 } [ %.pn131, %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit254 ], [ %.pn, %_ZN7QStringD2Ev.exit346 ], [ %.pn127, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i312 ], [ %.pn139522, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i252 ], [ %i.fd, %.split526 ], [ %i.iy, %.split524 ], [ %lpad.loopexit.split-lp464, %.loopexit.split-lp.loopexit.split-lp ], [ %lpad.loopexit, %.loopexit.split-lp.loopexit ], [ %.pn133, %_ZN7QStringD2Ev.exit280 ], [ %i.gu, %.split525 ], [ %.pn139.pn.pn.pn.pn418.ph, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348.sink.split ] ; 2 uses
+_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348: ; preds = %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348.sink.split, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i252, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i312, %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit254
+  %.pn139.pn.pn.pn.pn418 = phi { ptr, i32 } [ %.pn139.pn.pn.pn.pn, %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit254 ], [ %.pn139, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i252 ], [ %.pn127, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i.i312 ], [ %.pn139.pn.pn.pn.pn418.ph, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348.sink.split ] ; 2 uses
   %i.je = atomicrmw add ptr %i.dl, i32 -1 acq_rel, align 4
   %.not.i.i349 = icmp eq i32 %i.je, 1
   br i1 %.not.i.i349, label %bb.cp, label %_ZN5QListIP7QActionED2Ev.exit350
@@ -1101,8 +1103,8 @@ bb.cp:                                            ; preds = %_ZN17QArrayDataPoin
   call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef nonnull %i.dl, i64 noundef 8, i64 noundef 8) #31
   br label %_ZN5QListIP7QActionED2Ev.exit350
 
-_ZN5QListIP7QActionED2Ev.exit350:                 ; preds = %.split526, %_ZN7QStringD2Ev.exit346, %.split525, %_ZN7QStringD2Ev.exit280, %.loopexit.split-lp.loopexit, %.loopexit.split-lp.loopexit.split-lp, %.split524, %_ZN7QStringD2Ev.exit250, %.split523, %.split, %bb.aw, %bb.cc, %bb.cp, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348, %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit254, %_ZN5QListIP7QActionED2Ev.exit205
-  %.pn139.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %i.ea, %_ZN5QListIP7QActionED2Ev.exit205 ], [ %.pn131, %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit254 ], [ %.pn139.pn.pn.pn.pn418, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348 ], [ %.pn139.pn.pn.pn.pn418, %bb.cp ], [ %.pn127, %bb.cc ], [ %.pn137, %bb.aw ], [ %i.fx, %.split ], [ %i.fy, %.split523 ], [ %.pn135, %_ZN7QStringD2Ev.exit250 ], [ %i.iy, %.split524 ], [ %lpad.loopexit.split-lp464, %.loopexit.split-lp.loopexit.split-lp ], [ %lpad.loopexit, %.loopexit.split-lp.loopexit ], [ %.pn133, %_ZN7QStringD2Ev.exit280 ], [ %i.gu, %.split525 ], [ %.pn, %_ZN7QStringD2Ev.exit346 ], [ %i.fd, %.split526 ]
+_ZN5QListIP7QActionED2Ev.exit350:                 ; preds = %19, %bb.cc, %bb.cp, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348, %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit254, %_ZN5QListIP7QActionED2Ev.exit205
+  %.pn139.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %i.ea, %_ZN5QListIP7QActionED2Ev.exit205 ], [ %.pn139.pn.pn.pn.pn, %_ZN9QtPrivate17QForeachContainerI5QListIP7QActionEED2Ev.exit254 ], [ %.pn139.pn.pn.pn.pn418, %_ZN17QArrayDataPointerIP7QActionE5derefEv.exit.i.i348 ], [ %.pn139.pn.pn.pn.pn418, %bb.cp ], [ %.pn127, %bb.cc ], [ %.pn139, %19 ]
   resume { ptr, i32 } %.pn139.pn.pn.pn.pn.pn
 }
 

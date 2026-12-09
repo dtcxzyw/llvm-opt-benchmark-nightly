@@ -204,7 +204,7 @@ bb.a:
 .outer:                                           ; preds = %_RNvMs5_NtCsehVNULHUZqJ_7zlib_rs7deflateNtB5_9BitWriter9send_bits.exit20, %bb.a
   %.sroa.08.1.ph = phi i64 [ %.sroa.08.0, %bb.a ], [ %.sroa.08.1.ph.be, %_RNvMs5_NtCsehVNULHUZqJ_7zlib_rs7deflateNtB5_9BitWriter9send_bits.exit20 ]
   %.sroa.07.1.ph = phi i64 [ %.sroa.07.0, %bb.a ], [ %.sroa.07.1.ph.be, %_RNvMs5_NtCsehVNULHUZqJ_7zlib_rs7deflateNtB5_9BitWriter9send_bits.exit20 ]
-  %.sroa.02.0.ph = phi i16 [ %i.f, %bb.a ], [ %i.x, %_RNvMs5_NtCsehVNULHUZqJ_7zlib_rs7deflateNtB5_9BitWriter9send_bits.exit20 ] ; 9 uses
+  %.sroa.02.0.ph = phi i16 [ %i.f, %bb.a ], [ %i.x, %_RNvMs5_NtCsehVNULHUZqJ_7zlib_rs7deflateNtB5_9BitWriter9send_bits.exit20 ] ; 7 uses
   %.sroa.0.0.ph = phi i64 [ -1, %bb.a ], [ %i.cq, %_RNvMs5_NtCsehVNULHUZqJ_7zlib_rs7deflateNtB5_9BitWriter9send_bits.exit20 ]
   br label %bb.b
 
@@ -396,9 +396,8 @@ bb.w:                                             ; preds = %_RNvMs5_NtCsehVNULH
   br label %_RNvMs5_NtCsehVNULHUZqJ_7zlib_rs7deflateNtB5_9BitWriter9send_bits.exit20
 
 _RNvMs5_NtCsehVNULHUZqJ_7zlib_rs7deflateNtB5_9BitWriter9send_bits.exit20: ; preds = %_RNvMs5_NtCsehVNULHUZqJ_7zlib_rs7deflateNtB5_9BitWriter9send_code.exit, %bb.ai, %bb.ah, %bb.w, %bb.v, %bb.r, %bb.q
-  %.sroa.02.038 = phi i16 [ 0, %bb.q ], [ %.sroa.02.0.ph, %bb.ai ], [ %.sroa.02.0.ph, %bb.ah ], [ 0, %bb.w ], [ 0, %bb.v ], [ 0, %bb.r ], [ %.sroa.02.0.ph, %_RNvMs5_NtCsehVNULHUZqJ_7zlib_rs7deflateNtB5_9BitWriter9send_code.exit ]
   store i64 0, ptr %i.d, align 8
-  %i.cq = zext i16 %.sroa.02.038 to i64
+  %i.cq = zext i16 %.sroa.02.0.ph to i64
   %i.cr = icmp eq i16 %i.x, 0                     ; 2 uses
   %.18 = select i1 %i.ab, i64 6, i64 7
   %i.cs = select i1 %i.cr, i1 true, i1 %i.ab

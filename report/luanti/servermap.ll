@@ -204,7 +204,6 @@ bb.bl:                                            ; preds = %_ZTW10infostream.ex
           to label %bb.bm unwind label %bb.bq     ; 0 uses
 
 bb.bm:                                            ; preds = %._crit_edge175.thread, %bb.bl
-  %.0130.lcssa216 = phi i32 [ 0, %._crit_edge175.thread ], [ %.0130.lcssa215, %bb.bl ]
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #30
   %i.hu = call i32 @clock_gettime(i32 noundef 4, ptr noundef nonnull %2) #30 ; 0 uses
   %i.hv = load i64, ptr %2, align 8, !tbaa !421
@@ -219,7 +218,7 @@ bb.bm:                                            ; preds = %._crit_edge175.thre
   %i.ib = load ptr, ptr %0, align 8, !tbaa !41
   %i.ic = getelementptr inbounds nuw i8, ptr %i.ib, i64 96
   %i.id = load ptr, ptr %i.ic, align 8
-  invoke void %i.id(ptr noundef nonnull align 8 dereferenceable(608) %0, i64 noundef %i.ia, i32 noundef %.0130.lcssa216, i32 noundef %.0.lcssa217)
+  invoke void %i.id(ptr noundef nonnull align 8 dereferenceable(608) %0, i64 noundef %i.ia, i32 noundef %.0130.lcssa215, i32 noundef %.0.lcssa217)
           to label %bb.bn unwind label %bb.bq
 
 bb.bn:                                            ; preds = %bb.bm

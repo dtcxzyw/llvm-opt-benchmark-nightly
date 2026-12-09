@@ -204,7 +204,7 @@ reconfigure_at_keyframe.exit:                     ; preds = %bb.h
   br i1 %.not42.i.not, label %.thread65, label %reconfigure_at_keyframe.exit.thread69
 
 .thread65:                                        ; preds = %bb.d, %bb.c, %bb.i, %generate_default_palette.exit.i, %bb.g, %reconfigure_at_keyframe.exit
-  %.not415863 = phi i1 [ false, %reconfigure_at_keyframe.exit ], [ false, %bb.i ], [ false, %generate_default_palette.exit.i ], [ false, %bb.g ], [ true, %bb.c ], [ true, %bb.d ] ; 5 uses
+  %.not415863 = phi i1 [ false, %reconfigure_at_keyframe.exit ], [ false, %bb.i ], [ false, %generate_default_palette.exit.i ], [ false, %bb.g ], [ true, %bb.c ], [ true, %bb.d ] ; 3 uses
   %i.br = getelementptr inbounds nuw i8, ptr %i.b, i64 88 ; 2 uses
   %i.bs = load i32, ptr %i.br, align 8, !tbaa !91
   %.not45 = icmp eq i32 %i.bs, 0
@@ -607,7 +607,7 @@ write_block.exit.thread.i.i:                      ; preds = %.lr.ph.i41.i
   store i8 0, ptr %i.ye, align 1, !tbaa !100
   %i.yf = getelementptr inbounds nuw i8, ptr %i.xm, i64 48
   store i8 0, ptr %i.yf, align 8, !tbaa !101
-  br i1 %.not415863, label %write_bitstream.exit.thread, label %bb.ba
+  br label %write_bitstream.exit
 
 bb.au:                                            ; preds = %.lr.ph.i41.i
   %i.yg = lshr i32 %.2.i.i.i, 8
@@ -713,15 +713,14 @@ bb.az:                                            ; preds = %write_block.exit.i.
 write_all_blocks.exit.i:                          ; preds = %._crit_edge.i40.i
   %i.aac = icmp slt i32 %.1.lcssa.i.i, 0
   %i.aad = add nuw nsw i32 %.1.lcssa.i.i, 5
-  %spec.select.i48 = select i1 %i.aac, i32 %.1.lcssa.i.i, i32 %i.aad ; 2 uses
+  %spec.select.i48 = select i1 %i.aac, i32 %.1.lcssa.i.i, i32 %i.aad
+  br label %write_bitstream.exit
+
+write_bitstream.exit:                             ; preds = %bb.am, %bb.an, %encode_zlibprime.exit.i.i.i, %.lr.ph.i51.i.i.i, %write_block.exit.i.i, %encode_all_blocks.exit.i, %put_bits.exit26.i.i, %write_header.exit.i, %.preheader.lr.ph.i38.i, %write_block.exit.thread.i.i, %write_all_blocks.exit.i
+  %.0.i47 = phi i32 [ 5, %write_header.exit.i ], [ -1, %.lr.ph.i51.i.i.i ], [ -1, %write_block.exit.thread.i.i ], [ %spec.select.i48, %write_all_blocks.exit.i ], [ -1, %put_bits.exit26.i.i ], [ -1, %encode_all_blocks.exit.i ], [ 5, %.preheader.lr.ph.i38.i ], [ %i.zo, %write_block.exit.i.i ], [ -542398533, %bb.am ], [ -1, %encode_zlibprime.exit.i.i.i ], [ -542398533, %bb.an ] ; 2 uses
   br i1 %.not415863, label %write_bitstream.exit.thread, label %bb.ba
 
-write_bitstream.exit:                             ; preds = %bb.am, %bb.an, %encode_zlibprime.exit.i.i.i, %.lr.ph.i51.i.i.i, %write_block.exit.i.i, %encode_all_blocks.exit.i, %put_bits.exit26.i.i, %write_header.exit.i, %.preheader.lr.ph.i38.i
-  %.0.i47 = phi i32 [ 5, %write_header.exit.i ], [ -1, %.lr.ph.i51.i.i.i ], [ 5, %.preheader.lr.ph.i38.i ], [ %i.zo, %write_block.exit.i.i ], [ -1, %put_bits.exit26.i.i ], [ -1, %encode_all_blocks.exit.i ], [ -1, %encode_zlibprime.exit.i.i.i ], [ -542398533, %bb.am ], [ -542398533, %bb.an ] ; 2 uses
-  br i1 %.not415863, label %write_bitstream.exit.thread, label %bb.ba
-
-bb.ba:                                            ; preds = %write_all_blocks.exit.i, %write_block.exit.thread.i.i, %write_bitstream.exit
-  %.0.i4775 = phi i32 [ -1, %write_block.exit.thread.i.i ], [ %.0.i47, %write_bitstream.exit ], [ %spec.select.i48, %write_all_blocks.exit.i ]
+bb.ba:                                            ; preds = %write_bitstream.exit
   %i.aae = getelementptr inbounds nuw i8, ptr %i.b, i64 72 ; 2 uses
   %i.aaf = load ptr, ptr %i.aae, align 8, !tbaa !57
   %i.aag = getelementptr inbounds nuw i8, ptr %i.b, i64 64
@@ -819,9 +818,9 @@ new_key_frame.exit:                               ; preds = %.epil.preheader, %n
   tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 48, ptr noundef nonnull @.str.8, i64 noundef %i.abx) #10
   br label %write_bitstream.exit.thread
 
-write_bitstream.exit.thread:                      ; preds = %bb.ap, %write_all_blocks.exit.i, %write_block.exit.thread.i.i, %new_key_frame.exit, %write_bitstream.exit
-  %.0.i4774 = phi i32 [ %spec.select.i48, %write_all_blocks.exit.i ], [ %.0.i4775, %new_key_frame.exit ], [ %.0.i47, %write_bitstream.exit ], [ -1, %write_block.exit.thread.i.i ], [ -542398533, %bb.ap ]
-  store i32 %.0.i4774, ptr %i.bz, align 8, !tbaa !97
+write_bitstream.exit.thread:                      ; preds = %bb.ap, %new_key_frame.exit, %write_bitstream.exit
+  %.0.i4772 = phi i32 [ %.0.i47, %write_bitstream.exit ], [ %.0.i47, %new_key_frame.exit ], [ -542398533, %bb.ap ]
+  store i32 %.0.i4772, ptr %i.bz, align 8, !tbaa !97
   store i32 1, ptr %3, align 4, !tbaa !50
   br label %reconfigure_at_keyframe.exit.thread69
 

@@ -40,7 +40,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #8
   %i.h = getelementptr inbounds i8, ptr %7, i64 -8 ; 30 uses
   %i.i = getelementptr inbounds i8, ptr %4, i64 -4 ; 5 uses
-  %i.j = load i32, ptr %3, align 4, !tbaa !51     ; 12 uses
+  %i.j = load i32, ptr %3, align 4, !tbaa !51     ; 16 uses
   %narrow = xor i32 %i.j, -1                      ; 4 uses
   %i.k = sext i32 %narrow to i64                  ; 2 uses
   %i.l = getelementptr [8 x i8], ptr %2, i64 %i.k ; 74 uses
@@ -356,7 +356,7 @@ bb.aa:                                            ; preds = %bb.z
   %i.cv = zext nneg i32 %i.w to i64               ; 2 uses
   %i.cw = shl nuw nsw i64 %i.cv, 3
   %i.cx = zext nneg i32 %i.w to i64               ; 4 uses
-  %i.cy = sext i32 %i.j to i64                    ; 6 uses
+  %i.cy = sext i32 %i.j to i64                    ; 5 uses
   %i.cz = zext nneg i32 %i.ct to i64
   %i.da = shl nuw i32 %i.w, 1                     ; 2 uses
   %i.db = shl nuw nsw i64 %i.cx, 4
@@ -472,6 +472,7 @@ bb.ab:                                            ; preds = %.lr.ph483, %bb.ak
   %i.ft = sub i32 %i.ek, %indvar667
   %i.fu = shl nuw i32 %indvar667, 1
   %i.fv = add i32 %i.en, %i.fu                    ; 2 uses
+  %indvars539 = trunc i64 %indvars.iv530.a to i32 ; 11 uses
   %i.fw = load i32, ptr %1, align 4, !tbaa !51    ; 16 uses
   store i32 %i.fw, ptr %i.c, align 4, !tbaa !51
   %i.fx = sext i32 %i.fw to i64                   ; 5 uses
@@ -874,11 +875,10 @@ vector.body720:                                   ; preds = %vector.body720, %ve
 
 ._crit_edge469:                                   ; preds = %.lr.ph468.split.prol.loopexit, %.lr.ph468.split, %middle.block789, %vec.epilog.middle.block812, %._crit_edge469.split.us, %.lr.ph475
   %i.oq = icmp sgt i64 %indvars.iv530.a, 1
-  %9 = trunc nsw i64 %indvars.iv530.a to i32      ; 8 uses
   br i1 %i.oq, label %bb.ac, label %._crit_edge469._crit_edge
 
 bb.ac:                                            ; preds = %._crit_edge469
-  %i.or = add nsw i32 %i.fw, %9                   ; 7 uses
+  %i.or = add nsw i32 %i.fw, %indvars539          ; 7 uses
   store i32 %i.or, ptr %i.c, align 4, !tbaa !51
   %i.os = shl i32 %i.fw, 1                        ; 3 uses
   store i32 %i.os, ptr %i.d, align 4, !tbaa !51
@@ -987,7 +987,7 @@ bb.ac:                                            ; preds = %._crit_edge469
 dmaxloc_.exit:                                    ; preds = %.lr.ph.i.prol.loopexit, %.lr.ph.i, %bb.ac
   %.0.lcssa.i = phi i32 [ %i.or, %bb.ac ], [ %spec.select18.i.lcssa.unr, %.lr.ph.i.prol.loopexit ], [ %spec.select18.i.7, %.lr.ph.i ]
   %reass.sub.i = sub i32 %.0.lcssa.i, %i.or
-  %i.qk = add i32 %reass.sub.i, %9                ; 2 uses
+  %i.qk = add i32 %reass.sub.i, %indvars539       ; 2 uses
   %i.ql = add nsw i32 %i.qk, %i.fw
   %i.qm = sext i32 %i.ql to i64
   %i.qn = getelementptr inbounds [8 x i8], ptr %i.h, i64 %i.qm
@@ -1007,14 +1007,16 @@ bb.ad:                                            ; preds = %dmaxloc_.exit
 
 split:                                            ; preds = %dmaxloc_.exit, %._crit_edge565
   %i.qr = phi double [ %.pre566.a, %._crit_edge565 ], [ %i.qo, %dmaxloc_.exit ]
-  %i.qs = mul i32 %i.cu, %9
+  %i.qs = mul i32 %i.cu, %indvars539
   br label %bb.ax
 
-._crit_edge469._crit_edge:                        ; preds = %._crit_edge469, %bb.ad
+._crit_edge469._crit_edge:                        ; preds = %bb.ad, %._crit_edge469
   %.4 = phi i32 [ %i.qk, %bb.ad ], [ %.3473, %._crit_edge469 ] ; 11 uses
-  %.not431 = icmp eq i32 %.4, %9
-  %.pre586.a = mul nsw i64 %indvars.iv530.a, %i.cy ; 3 uses
-  %.pre588.a = add nsw i64 %.pre586.a, %indvars.iv530.a ; 2 uses
+  %.not431 = icmp eq i32 %.4, %indvars539
+  %.pre586.a = mul nsw i64 %indvars.iv530.a, %i.cy ; 2 uses
+  %.pre586 = mul nsw i32 %i.j, %indvars539
+  %.pre588 = sext i32 %.pre586 to i64
+  %.pre588.a = add nsw i64 %indvars.iv530.a, %.pre588 ; 2 uses
   br i1 %.not431, label %._crit_edge575.a, label %bb.ae
 
 bb.ae:                                            ; preds = %._crit_edge469._crit_edge
@@ -1053,15 +1055,17 @@ bb.af:                                            ; preds = %bb.ae
   br label %bb.ag
 
 bb.ag:                                            ; preds = %bb.af, %bb.ae
-  %i.rr = xor i32 %9, -1
+  %i.rr = xor i32 %indvars539, -1
   %i.rs = add i32 %.4, %i.rr
   store i32 %i.rs, ptr %i.c, align 4, !tbaa !51
-  %10 = add nuw nsw i64 %indvars.iv530.a, 1       ; 2 uses
-  %11 = mul nsw i64 %10, %i.cy
-  %i.rt = getelementptr [8 x i8], ptr %i.l, i64 %11
-  %i.ru = getelementptr [8 x i8], ptr %i.rt, i64 %indvars.iv530.a
-  %i.rv = getelementptr [8 x i8], ptr %i.l, i64 %10
-  %i.rw = getelementptr [8 x i8], ptr %i.rv, i64 %i.rd
+  %9 = add nuw nsw i32 %indvars539, 1
+  %10 = mul nsw i32 %9, %i.j
+  %11 = sext i32 %10 to i64
+  %i.rt = getelementptr [8 x i8], ptr %i.l, i64 %indvars.iv530.a
+  %i.ru = getelementptr [8 x i8], ptr %i.rt, i64 %11
+  %i.rv = getelementptr [8 x i8], ptr %i.l, i64 %indvars.iv530.a
+  %12 = getelementptr i8, ptr %i.rv, i64 8
+  %i.rw = getelementptr [8 x i8], ptr %12, i64 %i.rd
   call void @dswap_(ptr noundef nonnull %i.c, ptr noundef nonnull %i.ru, ptr noundef nonnull %3, ptr noundef nonnull %i.rw, ptr noundef nonnull @c__1) #8
   %i.rx = getelementptr inbounds nuw [8 x i8], ptr %i.h, i64 %indvars.iv530.a ; 2 uses
   %i.ry = load double, ptr %i.rx, align 8, !tbaa !57
@@ -1097,17 +1101,20 @@ bb.ah:                                            ; preds = %._crit_edge575.a
   %i.sm = sub nuw nsw i64 %indvars.iv530.a, %indvars.iv528.a
   %i.sn = trunc nsw i64 %i.sm to i32
   store i32 %i.sn, ptr %i.c, align 4, !tbaa !51
-  %i.so = sub nsw i32 %i.sj, %9
+  %i.so = sub nsw i32 %i.sj, %indvars539
   store i32 %i.so, ptr %i.d, align 4, !tbaa !51
   %i.sp = add nuw nsw i64 %indvars.iv530.a, 1     ; 2 uses
-  %i.sq = mul nsw i64 %i.sp, %i.cy                ; 2 uses
+  %13 = add nuw nsw i32 %indvars539, 1
+  %i.sq = mul nsw i64 %i.sp, %i.cy
+  %14 = mul nsw i32 %13, %i.j
   %gep627 = getelementptr [8 x i8], ptr %invariant.gep626, i64 %i.sq
   %gep629 = getelementptr [8 x i8], ptr %invariant.gep628.a, i64 %.pre586.a
-  %i.sr = getelementptr [8 x i8], ptr %i.l, i64 %i.sq
-  %i.ss = getelementptr [8 x i8], ptr %i.sr, i64 %indvars.iv530.a ; 2 uses
+  %15 = sext i32 %14 to i64
+  %i.sr = getelementptr [8 x i8], ptr %i.l, i64 %indvars.iv530.a
+  %i.ss = getelementptr [8 x i8], ptr %i.sr, i64 %15 ; 2 uses
   call void @dgemv_(ptr noundef nonnull @.str.5, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d, ptr noundef nonnull @c_b23, ptr noundef nonnull %gep627, ptr noundef nonnull %3, ptr noundef nonnull %gep629, ptr noundef nonnull @c__1, ptr noundef nonnull @c_b25, ptr noundef nonnull %i.ss, ptr noundef nonnull %3) #8
   %i.st = load i32, ptr %1, align 4, !tbaa !51
-  %i.su = sub nsw i32 %i.st, %9
+  %i.su = sub nsw i32 %i.st, %indvars539
   store i32 %i.su, ptr %i.c, align 4, !tbaa !51
   %i.sv = load double, ptr %i.g, align 8, !tbaa !57
   %i.sw = fdiv double 1.000000e+00, %i.sv
@@ -1292,6 +1299,7 @@ bb.an:                                            ; preds = %.lr.ph500, %bb.au
   %i.wt = sub i32 %i.vm, %indvar816
   %i.wu = mul i32 %i.tm, %indvar816
   %i.wv = add i32 %i.vp, %i.wu                    ; 4 uses
+  %indvars561 = trunc i64 %indvars.iv551.a to i32 ; 9 uses
   %i.ww = load i32, ptr %1, align 4, !tbaa !51    ; 16 uses
   store i32 %i.ww, ptr %i.c, align 4, !tbaa !51
   %i.wx = sext i32 %i.ww to i64                   ; 5 uses
@@ -1694,11 +1702,10 @@ middle.block901:                                  ; preds = %vector.body887
 
 ._crit_edge493:                                   ; preds = %.lr.ph492.split.prol.loopexit, %.lr.ph492.split, %middle.block965, %vec.epilog.middle.block988, %._crit_edge493.split.us, %bb.an
   %i.agh = icmp sgt i64 %indvars.iv551.a, 1
-  %12 = trunc nsw i64 %indvars.iv551.a to i32     ; 8 uses
   br i1 %i.agh, label %bb.ao, label %._crit_edge493._crit_edge
 
 bb.ao:                                            ; preds = %._crit_edge493
-  %i.agi = add nsw i32 %i.ww, %12                 ; 7 uses
+  %i.agi = add nsw i32 %i.ww, %indvars561         ; 7 uses
   store i32 %i.agi, ptr %i.c, align 4, !tbaa !51
   %i.agj = shl i32 %i.ww, 1                       ; 3 uses
   store i32 %i.agj, ptr %i.d, align 4, !tbaa !51
@@ -1807,7 +1814,7 @@ bb.ao:                                            ; preds = %._crit_edge493
 dmaxloc_.exit445:                                 ; preds = %.lr.ph.i437.prol.loopexit, %.lr.ph.i437, %bb.ao
   %.0.lcssa.i433 = phi i32 [ %i.agi, %bb.ao ], [ %spec.select18.i443.lcssa.unr, %.lr.ph.i437.prol.loopexit ], [ %spec.select18.i443.7, %.lr.ph.i437 ]
   %reass.sub.i434 = sub i32 %.0.lcssa.i433, %i.agi
-  %i.aib = add i32 %reass.sub.i434, %12           ; 2 uses
+  %i.aib = add i32 %reass.sub.i434, %indvars561   ; 2 uses
   %i.aic = add nsw i32 %i.aib, %i.ww
   %i.aid = sext i32 %i.aic to i64
   %i.aie = getelementptr inbounds [8 x i8], ptr %i.h, i64 %i.aid
@@ -1827,14 +1834,16 @@ bb.ap:                                            ; preds = %dmaxloc_.exit445
 
 split570:                                         ; preds = %dmaxloc_.exit445, %._crit_edge569
   %i.aii = phi double [ %.pre571.a, %._crit_edge569 ], [ %i.aif, %dmaxloc_.exit445 ]
-  %i.aij = mul i32 %i.tm, %12
+  %i.aij = mul i32 %i.tm, %indvars561
   br label %bb.ax
 
-._crit_edge493._crit_edge:                        ; preds = %._crit_edge493, %bb.ap
+._crit_edge493._crit_edge:                        ; preds = %bb.ap, %._crit_edge493
   %.7 = phi i32 [ %i.aib, %bb.ap ], [ %.6498, %._crit_edge493 ] ; 11 uses
-  %.not423 = icmp eq i32 %.7, %12
-  %.pre579.a = mul nsw i64 %indvars.iv551.a, %i.tp ; 4 uses
-  %.pre581 = add nsw i64 %.pre579.a, %indvars.iv551.a ; 2 uses
+  %.not423 = icmp eq i32 %.7, %indvars561
+  %.pre579.a = mul nsw i64 %indvars.iv551.a, %i.tp ; 3 uses
+  %.pre577 = mul nsw i32 %i.j, %indvars561
+  %.pre579 = sext i32 %.pre577 to i64
+  %.pre581 = add nsw i64 %indvars.iv551.a, %.pre579 ; 2 uses
   br i1 %.not423, label %._crit_edge577, label %bb.aq
 
 bb.aq:                                            ; preds = %._crit_edge493._crit_edge
@@ -1871,7 +1880,7 @@ bb.ar:                                            ; preds = %bb.aq
   br label %bb.as
 
 bb.as:                                            ; preds = %bb.ar, %bb.aq
-  %i.ajf = xor i32 %12, -1
+  %i.ajf = xor i32 %indvars561, -1
   %i.ajg = add i32 %.7, %i.ajf
   store i32 %i.ajg, ptr %i.c, align 4, !tbaa !51
   %i.ajh = add nsw i64 %indvars.iv551.a, 1        ; 2 uses
@@ -1912,7 +1921,7 @@ bb.as:                                            ; preds = %bb.ar, %bb.aq
   br label %bb.au
 
 bb.at:                                            ; preds = %._crit_edge577
-  %i.akc = sub nsw i32 %i.ajz, %12
+  %i.akc = sub nsw i32 %i.ajz, %indvars561
   store i32 %i.akc, ptr %i.c, align 4, !tbaa !51
   %i.akd = sub nsw i64 %indvars.iv551.a, %indvars.iv546
   %i.ake = trunc nsw i64 %i.akd to i32
@@ -1924,7 +1933,7 @@ bb.at:                                            ; preds = %._crit_edge577
   %i.akh = getelementptr [8 x i8], ptr %i.akg, i64 %.pre579.a ; 2 uses
   call void @dgemv_(ptr noundef nonnull @.str.7, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d, ptr noundef nonnull @c_b23, ptr noundef nonnull %gep639, ptr noundef nonnull %3, ptr noundef nonnull %gep641, ptr noundef nonnull %3, ptr noundef nonnull @c_b25, ptr noundef nonnull %i.akh, ptr noundef nonnull @c__1) #8
   %i.aki = load i32, ptr %1, align 4, !tbaa !51
-  %i.akj = sub nsw i32 %i.aki, %12
+  %i.akj = sub nsw i32 %i.aki, %indvars561
   store i32 %i.akj, ptr %i.c, align 4, !tbaa !51
   %i.akk = load double, ptr %i.g, align 8, !tbaa !57
   %i.akl = fdiv double 1.000000e+00, %i.akk
@@ -1984,7 +1993,7 @@ bb.aw:                                            ; preds = %._crit_edge501, %bb
 bb.ax:                                            ; preds = %split570, %split
   %.sink645 = phi i32 [ %i.aij, %split570 ], [ %i.qs, %split ]
   %.sink642 = phi double [ %i.aii, %split570 ], [ %i.qr, %split ]
-  %.2393 = phi i32 [ %12, %split570 ], [ %9, %split ]
+  %.2393 = phi i32 [ %indvars561, %split570 ], [ %indvars539, %split ]
   %i.alb = sext i32 %.sink645 to i64
   %i.alc = getelementptr inbounds [8 x i8], ptr %i.l, i64 %i.alb
   store double %.sink642, ptr %i.alc, align 8, !tbaa !57

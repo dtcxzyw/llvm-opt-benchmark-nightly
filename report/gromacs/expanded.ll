@@ -205,7 +205,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   br i1 %exitcond255.not.3, label %._crit_edge, label %.lr.ph216, !llvm.loop !197
 
 ._crit_edge:                                      ; preds = %.lr.ph216.prol.loopexit, %.lr.ph216, %middle.block365, %vec.epilog.middle.block, %.preheader199, %.loopexit
-  %i.hs = phi i1 [ false, %.preheader199 ], [ false, %.loopexit ], [ true, %middle.block365 ], [ true, %vec.epilog.middle.block ], [ true, %.lr.ph216 ], [ true, %.lr.ph216.prol.loopexit ] ; 9 uses
+  %i.hs = phi i1 [ false, %.preheader199 ], [ false, %.loopexit ], [ true, %middle.block365 ], [ true, %vec.epilog.middle.block ], [ true, %.lr.ph216 ], [ true, %.lr.ph216.prol.loopexit ] ; 13 uses
   %i.ht = getelementptr inbounds nuw i8, ptr %4, i64 4 ; 3 uses
   %i.hu = load i8, ptr %i.ht, align 4, !tbaa !60, !range !61, !noundef !62
   %i.hv = trunc nuw i8 %i.hu to i1
@@ -608,7 +608,6 @@ _ZL13UpdateWeightsiP10t_expandedP12df_history_tiPKfS4_l.exit.thread: ; preds = %
   br label %bb.bl
 
 _ZL13UpdateWeightsiP10t_expandedP12df_history_tiPKfS4_l.exit: ; preds = %_ZL24CheckIfDoneEquilibratingiPK10t_expandedPK12df_history_tl.exit.thread.thread.i, %_ZL24CheckIfDoneEquilibratingiPK10t_expandedPK12df_history_tl.exit.thread.i, %.lr.ph.i
-  %7 = phi i1 [ false, %_ZL24CheckIfDoneEquilibratingiPK10t_expandedPK12df_history_tl.exit.thread.thread.i ], [ false, %_ZL24CheckIfDoneEquilibratingiPK10t_expandedPK12df_history_tl.exit.thread.i ], [ true, %.lr.ph.i ] ; 2 uses
   %.not193 = icmp eq ptr %0, null
   br i1 %.not193, label %bb.bl, label %bb.bk
 
@@ -620,7 +619,6 @@ bb.bk:                                            ; preds = %_ZL13UpdateWeightsi
   br label %bb.bl
 
 bb.bl:                                            ; preds = %_ZL13UpdateWeightsiP10t_expandedP12df_history_tiPKfS4_l.exit.thread, %bb.bk, %_ZL13UpdateWeightsiP10t_expandedP12df_history_tiPKfS4_l.exit
-  %8 = phi i1 [ %i.hs, %_ZL13UpdateWeightsiP10t_expandedP12df_history_tiPKfS4_l.exit.thread ], [ %7, %bb.bk ], [ %7, %_ZL13UpdateWeightsiP10t_expandedP12df_history_tiPKfS4_l.exit ] ; 5 uses
   %i.avd = phi i1 [ %i.auy, %_ZL13UpdateWeightsiP10t_expandedP12df_history_tiPKfS4_l.exit.thread ], [ true, %bb.bk ], [ false, %_ZL13UpdateWeightsiP10t_expandedP12df_history_tiPKfS4_l.exit ]
   %i.ave = load ptr, ptr %i.a, align 8, !tbaa !11
   %i.avf = getelementptr inbounds nuw i8, ptr %i.ave, i64 36
@@ -777,7 +775,7 @@ bb.br:                                            ; preds = %._crit_edge395.i, %
   %i.azo = xor i64 %i.azn, %i.azm
   %i.azp = add i64 %i.azm, %i.awj                 ; 3 uses
   %i.azq = add i64 %i.avj, %i.azo                 ; 2 uses
-  br i1 %8, label %.lr.ph.preheader.i, label %._crit_edge.i140
+  br i1 %i.hs, label %.lr.ph.preheader.i, label %._crit_edge.i140
 
 .lr.ph.preheader.i:                               ; preds = %bb.br
   tail call void @llvm.memset.p0.i64(ptr align 8 %i.avz, i8 0, i64 %i.aws, i1 false), !tbaa !66
@@ -1180,7 +1178,7 @@ _ZN3gmx23UniformRealDistributionIfEclINS_12ThreeFry2x64ILj0EEEEEfRT_.exit290.i: 
 bb.da:                                            ; preds = %_ZN3gmx23UniformRealDistributionIfEclINS_12ThreeFry2x64ILj0EEEEEfRT_.exit290.i, %.loopexit.thread.i, %.loopexit.i162, %._crit_edge.i140
   %.5214.i = phi i32 [ %.0200405.i, %._crit_edge.i140 ], [ %.4213.i, %.loopexit.i162 ], [ %.1208..0200.i, %_ZN3gmx23UniformRealDistributionIfEclINS_12ThreeFry2x64ILj0EEEEEfRT_.exit290.i ], [ %.0200405.i, %.loopexit.thread.i ] ; 3 uses
   %.9.i = phi float [ %.0202404.i, %._crit_edge.i140 ], [ %.5.i, %.loopexit.i162 ], [ %.8.i, %_ZN3gmx23UniformRealDistributionIfEclINS_12ThreeFry2x64ILj0EEEEEfRT_.exit290.i ], [ %.5513.i, %.loopexit.thread.i ]
-  br i1 %8, label %.lr.ph394.i, label %._crit_edge395.i
+  br i1 %i.hs, label %.lr.ph394.i, label %._crit_edge395.i
 
 .lr.ph394.i:                                      ; preds = %bb.da
   %i.bpa = load ptr, ptr %i.awp, align 8, !tbaa !67 ; 4 uses
@@ -1315,7 +1313,7 @@ bb.db:                                            ; preds = %_ZL15ChooseNewLambd
   br i1 %i.brx, label %.preheader194, label %.critedge
 
 .preheader194:                                    ; preds = %bb.db
-  br i1 %8, label %iter.check870, label %._crit_edge220
+  br i1 %i.hs, label %iter.check870, label %._crit_edge220
 
 iter.check870:                                    ; preds = %.preheader194
   %i.bry = load ptr, ptr %i.u, align 8, !tbaa !52 ; 3 uses
@@ -1453,7 +1451,7 @@ bb.dd:                                            ; preds = %bb.dc
   br i1 %i.btw, label %.preheader, label %bb.dg
 
 .preheader:                                       ; preds = %.critedge
-  br i1 %8, label %.lr.ph223.preheader, label %._crit_edge224
+  br i1 %i.hs, label %.lr.ph223.preheader, label %._crit_edge224
 
 .lr.ph223.preheader:                              ; preds = %.preheader
   %i.btx = zext nneg i32 %i.h to i64
@@ -1473,7 +1471,7 @@ bb.dd:                                            ; preds = %bb.dc
 bb.de:                                            ; preds = %._crit_edge224
   %i.bue = trunc i64 %5 to i32
   %i.buf = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef nonnull %0, ptr noundef nonnull @.str.30, i32 noundef %i.bue) #19 ; 0 uses
-  br i1 %8, label %.lr.ph227, label %._crit_edge228
+  br i1 %i.hs, label %.lr.ph227, label %._crit_edge228
 
 .lr.ph227:                                        ; preds = %bb.de
   %i.bug = getelementptr inbounds nuw i8, ptr %4, i64 88

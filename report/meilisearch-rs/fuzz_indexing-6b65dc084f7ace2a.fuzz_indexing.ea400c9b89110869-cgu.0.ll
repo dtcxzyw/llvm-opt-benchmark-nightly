@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.a
   %.sroa.4152.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ar, i64 16
   %.sroa.4152.sroa.0.0.copyload = load ptr, ptr %.sroa.4152.0..sroa_idx, align 8 ; 9 uses
   %.sroa.4152.sroa.4.0..sroa.4152.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.ar, i64 24
-  %.sroa.4152.sroa.4.0.copyload = load i64, ptr %.sroa.4152.sroa.4.0..sroa.4152.0..sroa_idx.sroa_idx, align 8 ; 9 uses
+  %.sroa.4152.sroa.4.0.copyload = load i64, ptr %.sroa.4152.sroa.4.0..sroa.4152.0..sroa_idx.sroa_idx, align 8 ; 8 uses
   br i1 %.not, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
@@ -280,7 +280,7 @@ bb.j:                                             ; preds = %.noexc, %._ZN4core3
   %.pre-phi = phi i64 [ %i.bb, %.noexc ], [ %.pre.i.i, %._ZN4core3ops8function6FnOnce9call_once17h7ed063eb477a8840E.exit_crit_edge.i.i ] ; 2 uses
   %i.bh = add i64 %.pre-phi, 1
   store i64 %i.bh, ptr %i.aw, align 8, !noalias !52982
-  %i.bi = icmp eq i64 %.sroa.4152.sroa.4.0.copyload, 0
+  %i.bi = icmp eq i64 %.sroa.4152.sroa.4.0.copyload, 0 ; 2 uses
   br i1 %i.bi, label %"_ZN9hashbrown3map24HashMap$LT$K$C$V$C$S$GT$24with_capacity_and_hasher17hebe5a72b1b1efa4eE.exit", label %bb.k
 
 bb.k:                                             ; preds = %bb.j
@@ -400,8 +400,7 @@ bb.p:                                             ; preds = %.noexc443, %._ZN4co
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.4152.sroa.0.0.copyload) ]
   %.idx = shl nuw nsw i64 %.sroa.4152.sroa.4.0.copyload, 3
   %i.cp = getelementptr inbounds nuw i8, ptr %.sroa.4152.sroa.0.0.copyload, i64 %.idx
-  %8 = icmp eq i64 %.sroa.4152.sroa.4.0.copyload, 0
-  br i1 %8, label %._crit_edge.thread, label %.lr.ph
+  br i1 %i.bi, label %._crit_edge.thread, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.p
   %.sroa.0349.1988 = getelementptr inbounds nuw i8, ptr %.sroa.4152.sroa.0.0.copyload, i64 8

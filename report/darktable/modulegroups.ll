@@ -204,7 +204,7 @@ bb.aa:                                            ; preds = %bb.z
   %i.cx = call i32 @dt_conf_get_bool(ptr noundef %i.cw) #15 ; 0 uses
   call void @g_free(ptr noundef %i.cw) #15
   %i.cy = icmp ne i32 %i.cv, 0                    ; 3 uses
-  switch i32 %.04150.i, label %.unreachabledefault.i [
+  switch i32 %.04150.i, label %bb.af [
     i32 1, label %bb.ad
     i32 2, label %bb.ac
     i32 3, label %bb.ab
@@ -232,10 +232,7 @@ bb.ae:                                            ; preds = %bb.ad, %bb.ac, %bb.
   call void (ptr, ptr, ...) @dt_util_str_cat(ptr noundef nonnull %i.d, ptr noundef nonnull @.str.7, ptr noundef nonnull %i.ct) #15
   br label %bb.af
 
-.unreachabledefault.i:                            ; preds = %bb.aa
-  unreachable
-
-bb.af:                                            ; preds = %bb.ae, %bb.ad, %bb.ac, %bb.ab, %bb.z, %.lr.ph.split.us.i
+bb.af:                                            ; preds = %bb.ae, %bb.ad, %bb.ac, %bb.ab, %bb.aa, %bb.z, %.lr.ph.split.us.i
   %i.df = getelementptr inbounds nuw i8, ptr %.049.us.i, i64 8
   %.0.us.i = load ptr, ptr %i.df, align 8, !tbaa !21 ; 2 uses
   %.not.us.i = icmp eq ptr %.0.us.i, null

@@ -204,7 +204,7 @@ _ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit:       ; preds = %.lr.ph.i.prol.loope
 
 _ZN6casadi12casadi_clearIdEEvPT_x.exit280:        ; preds = %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit.thread, %.lr.ph.preheader.i279
   %or.cond.i516519521 = phi i1 [ true, %.lr.ph.preheader.i279 ], [ false, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit.thread ], [ false, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit ]
-  %i.bd = phi i1 [ true, %.lr.ph.preheader.i279 ], [ %i.h, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit.thread ], [ false, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit ] ; 5 uses
+  %i.bd = phi i1 [ true, %.lr.ph.preheader.i279 ], [ %i.h, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit.thread ], [ false, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit ] ; 10 uses
   %i.be = phi ptr [ %i.ay, %.lr.ph.preheader.i279 ], [ %i.g, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit.thread ], [ %i.ay, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit ] ; 3 uses
   %i.bf = ptrtoaddr ptr %i.be to i64
   %i.bg = getelementptr [8 x i8], ptr %i.f, i64 %i.e ; 2 uses
@@ -607,7 +607,6 @@ middle.block585:                                  ; preds = %vector.body578
 
 _ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit304:    ; preds = %.lr.ph.i297.prol.loopexit, %.lr.ph.i297, %middle.block585, %_ZN6casadi9casadi_mvIdEEvPKT_PKxS3_PS1_x.exit, %.preheader49.i, %.preheader.i285, %_ZN6casadi12casadi_clearIdEEvPT_x.exit280, %_ZN6casadi9casadi_mvIdEEvPKT_PKxS3_PS1_x.exit.thread.thread, %._crit_edge428, %_ZN6casadi13casadi_norm_2IdEET_xPKS1_.exit
   %i.hz = phi double [ %i.cb, %_ZN6casadi13casadi_norm_2IdEET_xPKS1_.exit ], [ 0.000000e+00, %_ZN6casadi12casadi_clearIdEEvPT_x.exit280 ], [ %i.cb, %._crit_edge428 ], [ %i.cb, %_ZN6casadi9casadi_mvIdEEvPKT_PKxS3_PS1_x.exit.thread.thread ], [ %i.cb, %_ZN6casadi9casadi_mvIdEEvPKT_PKxS3_PS1_x.exit ], [ %i.cb, %.preheader.i285 ], [ %i.cb, %.preheader49.i ], [ %i.cb, %middle.block585 ], [ %i.cb, %.lr.ph.i297 ], [ %i.cb, %.lr.ph.i297.prol.loopexit ] ; 5 uses
-  %5 = phi i1 [ %i.bd, %_ZN6casadi13casadi_norm_2IdEET_xPKS1_.exit ], [ %i.bd, %_ZN6casadi12casadi_clearIdEEvPT_x.exit280 ], [ true, %._crit_edge428 ], [ true, %_ZN6casadi9casadi_mvIdEEvPKT_PKxS3_PS1_x.exit.thread.thread ], [ false, %_ZN6casadi9casadi_mvIdEEvPKT_PKxS3_PS1_x.exit ], [ false, %.preheader.i285 ], [ false, %.preheader49.i ], [ true, %middle.block585 ], [ true, %.lr.ph.i297 ], [ true, %.lr.ph.i297.prol.loopexit ] ; 7 uses
   %.0241401 = phi double [ 0.000000e+00, %_ZN6casadi13casadi_norm_2IdEET_xPKS1_.exit ], [ 0.000000e+00, %_ZN6casadi12casadi_clearIdEEvPT_x.exit280 ], [ %i.fy, %._crit_edge428 ], [ %i.fy, %_ZN6casadi9casadi_mvIdEEvPKT_PKxS3_PS1_x.exit.thread.thread ], [ 0.000000e+00, %_ZN6casadi9casadi_mvIdEEvPKT_PKxS3_PS1_x.exit ], [ 0.000000e+00, %.preheader.i285 ], [ 0.000000e+00, %.preheader49.i ], [ %i.fy, %middle.block585 ], [ %i.fy, %.lr.ph.i297 ], [ %i.fy, %.lr.ph.i297.prol.loopexit ] ; 3 uses
   %i.ia = fmul double %i.hz, %.0241401
   %i.ib = fcmp oeq double %i.ia, 0.000000e+00
@@ -744,14 +743,14 @@ bb.f:                                             ; preds = %._crit_edge432
   br i1 %.not.i312, label %.preheader.i324, label %.preheader49.i313
 
 .preheader49.i313:                                ; preds = %bb.f
-  br i1 %5, label %.lr.ph54.preheader.i314, label %_ZN6casadi9casadi_mvIdEEvPKT_PKxS3_PS1_x.exit334
+  br i1 %i.bd, label %.lr.ph54.preheader.i314, label %_ZN6casadi9casadi_mvIdEEvPKT_PKxS3_PS1_x.exit334
 
 .lr.ph54.preheader.i314:                          ; preds = %.preheader49.i313
   %.pre.i315 = load i64, ptr %i.ie, align 8, !tbaa !47
   br label %.lr.ph54.i316
 
 .preheader.i324:                                  ; preds = %bb.f
-  br i1 %5, label %.lr.ph58.preheader.i325, label %_ZN6casadi9casadi_mvIdEEvPKT_PKxS3_PS1_x.exit334
+  br i1 %i.bd, label %.lr.ph58.preheader.i325, label %_ZN6casadi9casadi_mvIdEEvPKT_PKxS3_PS1_x.exit334
 
 .lr.ph58.preheader.i325:                          ; preds = %.preheader.i324
   %.pre63.i326 = load i64, ptr %i.ie, align 8, !tbaa !47
@@ -983,7 +982,7 @@ scalar.ph673:                                     ; preds = %scalar.ph673.prehea
   %i.mx = tail call double @llvm.fmuladd.f64(double %i.mj, double %i.mj, double %i.mw)
   %i.my = fadd double %i.mx, 0.000000e+00
   %sqrt = tail call double @llvm.sqrt.f64(double %i.my) ; 3 uses
-  br i1 %5, label %.lr.ph438, label %._crit_edge439
+  br i1 %i.bd, label %.lr.ph438, label %._crit_edge439
 
 .lr.ph438:                                        ; preds = %._crit_edge435
   %i.mz = fneg double %i.mj                       ; 2 uses
@@ -1032,14 +1031,14 @@ bb.g:                                             ; preds = %._crit_edge439
   br i1 %.not.i312, label %.preheader49.i345, label %.preheader.i356
 
 .preheader49.i345:                                ; preds = %bb.g
-  br i1 %5, label %.lr.ph54.preheader.i346, label %_ZN6casadi13casadi_norm_2IdEET_xPKS1_.exit373
+  br i1 %i.bd, label %.lr.ph54.preheader.i346, label %_ZN6casadi13casadi_norm_2IdEET_xPKS1_.exit373
 
 .lr.ph54.preheader.i346:                          ; preds = %.preheader49.i345
   %.pre.i347 = load i64, ptr %i.ie, align 8, !tbaa !47
   br label %.lr.ph54.i348
 
 .preheader.i356:                                  ; preds = %bb.g
-  br i1 %5, label %.lr.ph58.preheader.i357, label %_ZN6casadi13casadi_norm_2IdEET_xPKS1_.exit373
+  br i1 %i.bd, label %.lr.ph58.preheader.i357, label %_ZN6casadi13casadi_norm_2IdEET_xPKS1_.exit373
 
 .lr.ph58.preheader.i357:                          ; preds = %.preheader.i356
   %.pre63.i358 = load i64, ptr %i.ie, align 8, !tbaa !47
@@ -1174,7 +1173,7 @@ bb.g:                                             ; preds = %._crit_edge439
   br i1 %exitcond61.not.i365.1, label %.loopexit.i361, label %.lr.ph56.i363.new, !llvm.loop !149
 
 _ZN6casadi9casadi_mvIdEEvPKT_PKxS3_PS1_x.exit366: ; preds = %.loopexit.i361, %.loopexit48.i350, %._crit_edge439
-  br i1 %5, label %.lr.ph.i.i368.preheader, label %_ZN6casadi13casadi_norm_2IdEET_xPKS1_.exit373
+  br i1 %i.bd, label %.lr.ph.i.i368.preheader, label %_ZN6casadi13casadi_norm_2IdEET_xPKS1_.exit373
 
 .lr.ph.i.i368.preheader:                          ; preds = %_ZN6casadi9casadi_mvIdEEvPKT_PKxS3_PS1_x.exit366
   br i1 %i.im, label %.lr.ph.i.i368.epil.preheader, label %.lr.ph.i.i368
@@ -1337,7 +1336,7 @@ _ZN6casadi21casadi_lsqr_sym_orthoIdEEvT_S1_PS1_S2_S2_.exit: ; preds = %bb.h, %bb
   %i.sm = fdiv double %i.sj, %.sink.i             ; 4 uses
   %i.sn = fneg double %i.sg
   %i.so = fdiv double %i.sn, %.sink.i             ; 4 uses
-  br i1 %5, label %.lr.ph443.preheader, label %_ZN6casadi13casadi_norm_2IdEET_xPKS1_.exit380
+  br i1 %i.bd, label %.lr.ph443.preheader, label %_ZN6casadi13casadi_norm_2IdEET_xPKS1_.exit380
 
 .lr.ph443.preheader:                              ; preds = %_ZN6casadi21casadi_lsqr_sym_orthoIdEEvT_S1_PS1_S2_S2_.exit
   br i1 %min.iters.check633, label %.lr.ph443.preheader725, label %vector.ph634

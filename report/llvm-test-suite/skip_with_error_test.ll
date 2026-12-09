@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %_ZSteqIcSt11char_tr
   br label %_ZN9benchmark8internal18GetNullLogInstanceEv.exit.i
 
 _ZN9benchmark8internal18GetNullLogInstanceEv.exit.i: ; preds = %bb.i, %bb.h, %bb.g, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread.i
-  %i.af = phi i1 [ false, %bb.i ], [ true, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread.i ], [ true, %bb.g ], [ true, %bb.h ] ; 3 uses
+  %i.af = phi i1 [ false, %bb.i ], [ true, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread.i ], [ true, %bb.g ], [ true, %bb.h ] ; 2 uses
   %i.ag = phi ptr [ %i.ae, %bb.i ], [ @_ZZN9benchmark8internal18GetNullLogInstanceEvE8null_log, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread.i ], [ @_ZZN9benchmark8internal18GetNullLogInstanceEvE8null_log, %bb.g ], [ @_ZZN9benchmark8internal18GetNullLogInstanceEvE8null_log, %bb.h ] ; 4 uses
   %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !156 ; 2 uses
   %.not.i37.i = icmp eq ptr %i.ah, null
@@ -213,7 +213,7 @@ _ZN9benchmark8internal18GetNullLogInstanceEv.exit.i: ; preds = %bb.i, %bb.h, %bb
 
 bb.j:                                             ; preds = %_ZN9benchmark8internal18GetNullLogInstanceEv.exit.i
   %i.ai = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %i.ah, ptr noundef nonnull @.str.58, i64 noundef 9)
-          to label %_ZN9benchmark8internallsIA10_cEERNS0_7LogTypeES4_RKT_.exit.i unwind label %bb.x ; 0 uses
+          to label %_ZN9benchmark8internallsIA10_cEERNS0_7LogTypeES4_RKT_.exit.i unwind label %9 ; 0 uses
 
 _ZN9benchmark8internallsIA10_cEERNS0_7LogTypeES4_RKT_.exit.i: ; preds = %bb.j
   %.pr.i = load ptr, ptr %i.ag, align 8, !tbaa !156 ; 2 uses
@@ -224,7 +224,7 @@ bb.k:                                             ; preds = %_ZN9benchmark8inter
   %i.aj = load ptr, ptr %.sroa.024.057, align 8, !tbaa !99
   %i.ak = load i64, ptr %i.t, align 8, !tbaa !104
   %i.al = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %.pr.i, ptr noundef %i.aj, i64 noundef %i.ak)
-          to label %_ZN9benchmark8internallsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEERNS0_7LogTypeES9_RKT_.exit.i unwind label %bb.x ; 0 uses
+          to label %_ZN9benchmark8internallsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEERNS0_7LogTypeES9_RKT_.exit.i unwind label %9 ; 0 uses
 
 _ZN9benchmark8internallsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEERNS0_7LogTypeES9_RKT_.exit.i: ; preds = %bb.k
   %.pr64.i = load ptr, ptr %i.ag, align 8, !tbaa !156 ; 2 uses
@@ -233,7 +233,7 @@ _ZN9benchmark8internallsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEER
 
 bb.l:                                             ; preds = %_ZN9benchmark8internallsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEERNS0_7LogTypeES9_RKT_.exit.i
   %i.am = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %.pr64.i, ptr noundef nonnull @.str.59, i64 noundef 5)
-          to label %_ZN9benchmark8internallsIA6_cEERNS0_7LogTypeES4_RKT_.exit.i unwind label %bb.x ; 0 uses
+          to label %_ZN9benchmark8internallsIA6_cEERNS0_7LogTypeES4_RKT_.exit.i unwind label %9 ; 0 uses
 
 _ZN9benchmark8internallsIA6_cEERNS0_7LogTypeES4_RKT_.exit.i: ; preds = %bb.l, %_ZN9benchmark8internallsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEERNS0_7LogTypeES9_RKT_.exit.i, %_ZN9benchmark8internallsIA10_cEERNS0_7LogTypeES4_RKT_.exit.i, %_ZN9benchmark8internal18GetNullLogInstanceEv.exit.i
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #26
@@ -273,6 +273,11 @@ bb.o:                                             ; preds = %_ZNSt7__cxx1112basi
 bb.p:                                             ; preds = %bb.o
   unreachable
 
+9:                                                ; preds = %bb.l, %bb.k, %bb.j
+  %10 = landingpad { ptr, i32 }
+          cleanup
+  br label %bb.x
+
 bb.q:                                             ; preds = %_ZN9benchmark8internallsIA6_cEERNS0_7LogTypeES4_RKT_.exit.i
   %i.av = landingpad { ptr, i32 }
           cleanup
@@ -294,7 +299,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i45
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit47.i: ; preds = %bb.r, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i45.i, %bb.q
   %.pn.i = phi { ptr, i32 } [ %i.av, %bb.q ], [ %i.aw, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i45.i ], [ %i.aw, %bb.r ]
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #26
-  br i1 %i.af, label %.thread.i, label %bb.y
+  br label %bb.x
 
 bb.s:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i
   %i.bb = load ptr, ptr %2, align 8, !tbaa !99    ; 2 uses
@@ -338,12 +343,11 @@ bb.w:                                             ; preds = %_ZNSt7__cxx1112basi
   invoke void @_ZN9benchmark8internal12CheckHandlerC2EPKcS3_S3_i(ptr noundef nonnull align 8 dereferenceable(8) %5, ptr noundef nonnull @.str.60, ptr noundef nonnull @.str.7, ptr noundef nonnull @__func__._ZNK12_GLOBAL__N_18TestCase8CheckRunERKN9benchmark17BenchmarkReporter3RunE, i32 noundef 39)
           to label %.noexc17.invoke unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
-bb.x:                                             ; preds = %bb.l, %bb.k, %bb.j
-  %9 = landingpad { ptr, i32 }
-          cleanup
+bb.x:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit47.i, %9
+  %.pn.pn.i = phi { ptr, i32 } [ %.pn.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit47.i ], [ %10, %9 ]
   br i1 %i.af, label %.thread.i, label %bb.y
 
-bb.y:                                             ; preds = %bb.x, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit47.i
+bb.y:                                             ; preds = %bb.x
   invoke void @_ZN9benchmark8internal12CheckHandlerD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %3) #27
           to label %bb.z unwind label %bb.ak
 
@@ -356,8 +360,8 @@ bb.z:                                             ; preds = %bb.y
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #26
   br label %.thread.i
 
-.thread.i:                                        ; preds = %.loopexit.split-lp27.loopexit.split-lp.loopexit.split-lp, %bb.x, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit47.i
-  %.pn34.pn.i = phi { ptr, i32 } [ %lpad.loopexit.split-lp, %.loopexit.split-lp27.loopexit.split-lp.loopexit.split-lp ], [ %9, %bb.x ], [ %.pn.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit47.i ]
+.thread.i:                                        ; preds = %.loopexit.split-lp27.loopexit.split-lp.loopexit.split-lp, %bb.x
+  %.pn34.pn.i = phi { ptr, i32 } [ %lpad.loopexit.split-lp, %.loopexit.split-lp27.loopexit.split-lp.loopexit.split-lp ], [ %.pn.pn.i, %bb.x ]
   %i.bo = load ptr, ptr %2, align 8, !tbaa !99    ; 2 uses
   %i.bp = icmp eq ptr %i.bo, %i.r
   br i1 %i.bp, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit55.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i53.i

@@ -205,7 +205,7 @@ bb.a:
   %4 = alloca %struct.strbuf, align 8             ; 6 uses
   %5 = alloca %struct.strbuf, align 8             ; 8 uses
   %6 = alloca %struct.strbuf, align 8             ; 6 uses
-  %7 = alloca %struct.tree_desc, align 8          ; 10 uses
+  %7 = alloca %struct.tree_desc, align 8          ; 11 uses
   %8 = alloca %struct.strbuf, align 8             ; 13 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #15
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %8, ptr noundef nonnull align 8 dereferenceable(24) @__const.get_tree_entry_follow_symlinks.namebuf, i64 24, i1 false)
@@ -525,7 +525,7 @@ bb.t:                                             ; preds = %bb.q, %bb.r, %bb.s,
 
 bb.u:                                             ; preds = %.lr.ph219, %bb.as
   %indvars.iv263 = phi i64 [ 0, %.lr.ph219 ], [ %indvars.iv.next264, %bb.as ] ; 3 uses
-  %i.db = getelementptr inbounds nuw [56 x i8], ptr %i.n, i64 %indvars.iv263 ; 11 uses
+  %i.db = getelementptr inbounds nuw [56 x i8], ptr %i.n, i64 %indvars.iv263 ; 10 uses
   %i.dc = getelementptr inbounds nuw [88 x i8], ptr %i.p, i64 %indvars.iv263 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #15
   %i.dd = getelementptr inbounds nuw i8, ptr %i.dc, i64 72 ; 4 uses
@@ -544,7 +544,6 @@ bb.u:                                             ; preds = %.lr.ph219, %bb.as
 
 .critedge.i.thread:                               ; preds = %update_tree_entry.exit188, %bb.u
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.db, i8 0, i64 56, i1 false)
-  %9 = getelementptr inbounds nuw i8, ptr %i.db, i64 40
   br label %extended_entry_extract.exit174
 
 bb.v:                                             ; preds = %update_tree_entry.exit188, %.lr.ph.i167
@@ -617,9 +616,13 @@ update_tree_entry.exit188:                        ; preds = %bb.aa, %update_tree
   br i1 %.not.i171, label %.critedge.i.thread, label %bb.v
 
 .critedge.i:                                      ; preds = %bb.w
-  %i.el = getelementptr inbounds nuw i8, ptr %i.db, i64 40 ; 5 uses
+  %i.el = getelementptr inbounds nuw i8, ptr %i.db, i64 40 ; 2 uses
   %.not33.i = icmp eq ptr %.pre, null
-  br i1 %.not33.i, label %extended_entry_extract.exit174, label %bb.ac
+  br i1 %.not33.i, label %extended_entry_extract.exit174.thread, label %bb.ac
+
+extended_entry_extract.exit174.thread:            ; preds = %.critedge.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %7) #15
+  br label %bb.as
 
 bb.ac:                                            ; preds = %.critedge.i
   %i.em = getelementptr i8, ptr %i.db, i64 48     ; 2 uses
@@ -627,7 +630,7 @@ bb.ac:                                            ; preds = %.critedge.i
   %i.en = sext i32 %.val35.i to i64
   %i.eo = call i32 @name_compare(ptr noundef nonnull %.1118, i64 noundef %i.da, ptr noundef nonnull %.pre, i64 noundef %i.en) #15 ; 2 uses
   %.not.i.i173 = icmp eq i32 %i.eo, 0
-  br i1 %.not.i.i173, label %extended_entry_extract.exit174, label %bb.ad
+  br i1 %.not.i.i173, label %extended_entry_extract.exit174thread-pre-split, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
   %i.ep = icmp sgt i32 %i.eo, 0
@@ -661,7 +664,7 @@ bb.ah:                                            ; preds = %bb.ag, %bb.ad
   %i.ew = sext i32 %.val.i to i64
   %i.ex = call i32 @name_compare(ptr noundef nonnull %.1118, i64 noundef %i.da, ptr noundef %i.ev, i64 noundef %i.ew) #15 ; 2 uses
   %.not.i36.i = icmp eq i32 %i.ex, 0
-  br i1 %.not.i36.i, label %extended_entry_extract.exit174, label %bb.ai
+  br i1 %.not.i36.i, label %extended_entry_extract.exit174thread-pre-split, label %bb.ai
 
 bb.ai:                                            ; preds = %.lr.ph50.i
   %i.ey = icmp sgt i32 %i.ex, 0
@@ -743,18 +746,21 @@ check_entry_match.exit.sink.split.i:              ; preds = %update_tree_entry.e
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.db, i8 0, i64 56, i1 false)
   br label %extended_entry_extract.exit174
 
-extended_entry_extract.exit174:                   ; preds = %.lr.ph50.i, %.critedge.i.thread, %.critedge.i, %bb.ac, %check_entry_match.exit.sink.split.i
-  %10 = phi ptr [ %9, %.critedge.i.thread ], [ %i.el, %check_entry_match.exit.sink.split.i ], [ %i.el, %.critedge.i ], [ %i.el, %bb.ac ], [ %i.el, %.lr.ph50.i ]
+extended_entry_extract.exit174thread-pre-split:   ; preds = %.lr.ph50.i, %bb.ac
+  %.pr307 = load ptr, ptr %i.el, align 8, !tbaa !72
+  br label %extended_entry_extract.exit174
+
+extended_entry_extract.exit174:                   ; preds = %extended_entry_extract.exit174thread-pre-split, %.critedge.i.thread, %check_entry_match.exit.sink.split.i
+  %9 = phi ptr [ %.pr307, %extended_entry_extract.exit174thread-pre-split ], [ null, %.critedge.i.thread ], [ null, %check_entry_match.exit.sink.split.i ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #15
-  %11 = load ptr, ptr %10, align 8, !tbaa !72     ; 2 uses
-  %.not155 = icmp eq ptr %11, null
+  %.not155 = icmp eq ptr %9, null
   br i1 %.not155, label %bb.as, label %bb.aq
 
 bb.aq:                                            ; preds = %extended_entry_extract.exit174
   %i.fz = getelementptr i8, ptr %i.db, i64 48
   %.val = load i32, ptr %i.fz, align 8, !tbaa !73
   %i.ga = sext i32 %.val to i64
-  %i.gb = call i32 @name_compare(ptr noundef nonnull %11, i64 noundef %i.ga, ptr noundef nonnull %.1118, i64 noundef %i.da) #15
+  %i.gb = call i32 @name_compare(ptr noundef nonnull %9, i64 noundef %i.ga, ptr noundef nonnull %.1118, i64 noundef %i.da) #15
   %.not156 = icmp eq i32 %i.gb, 0
   br i1 %.not156, label %bb.as, label %bb.ar
 
@@ -762,7 +768,7 @@ bb.ar:                                            ; preds = %bb.aq
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.db, i8 0, i64 56, i1 false)
   br label %bb.as
 
-bb.as:                                            ; preds = %bb.aq, %bb.ar, %extended_entry_extract.exit174
+bb.as:                                            ; preds = %extended_entry_extract.exit174.thread, %bb.aq, %bb.ar, %extended_entry_extract.exit174
   %indvars.iv.next264 = add nuw nsw i64 %indvars.iv263, 1 ; 2 uses
   %exitcond267.not = icmp eq i64 %indvars.iv.next264, %wide.trip.count266
   br i1 %exitcond267.not, label %.lr.ph226.preheader, label %bb.u, !llvm.loop !87

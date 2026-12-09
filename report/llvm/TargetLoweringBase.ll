@@ -204,8 +204,9 @@ bb.u:                                             ; preds = %_ZNK4llvm18TargetLo
   ]
 
 .preheader321:                                    ; preds = %bb.u
-  %4 = select i1 %spec.select.i.i, i64 194, i64 104 ; 2 uses
-  %.not122340.not = icmp samesign ult i64 %indvars.iv377, %4
+  %4 = select i1 %spec.select.i.i, i32 194, i32 104 ; 2 uses
+  %5 = zext nneg i32 %4 to i64
+  %.not122340.not = icmp samesign ult i64 %indvars.iv377, %5
   br i1 %.not122340.not, label %.lr.ph342, label %.loopexit
 
 .lr.ph342:                                        ; preds = %.preheader321
@@ -214,10 +215,12 @@ bb.u:                                             ; preds = %_ZNK4llvm18TargetLo
   %i.hz = getelementptr i8, ptr %i.hy, i64 -16
   %.sroa.0.0.copyload.i.i125 = load i64, ptr %i.hz, align 16
   %.sroa.0206.4.extract.shift308 = lshr exact i64 %.sroa.2.0.insert.shift.i.i, 32
+  %6 = or disjoint i32 %4, 1
+  %wide.trip.count = zext nneg i32 %6 to i64
   br label %bb.v
 
 bb.v:                                             ; preds = %.lr.ph342, %.critedge
-  %indvars.iv371 = phi i64 [ %indvars.iv369, %.lr.ph342 ], [ %indvars.iv.next372, %.critedge ] ; 6 uses
+  %indvars.iv371 = phi i64 [ %indvars.iv369, %.lr.ph342 ], [ %indvars.iv.next372, %.critedge ] ; 5 uses
   %i.ia = trunc i64 %indvars.iv371 to i16         ; 6 uses
   %i.ib = add i16 %i.ia, -19
   %spec.select.i.i.i = icmp ult i16 %i.ib, 197
@@ -270,9 +273,9 @@ _ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit131: ; preds = %bb.x
   br label %bb.bd
 
 .critedge:                                        ; preds = %bb.x, %_ZNK4llvm3MVT19getScalarSizeInBitsEv.exit, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit131
-  %indvars.iv.next372 = add nuw nsw i64 %indvars.iv371, 1
-  %.not122.not = icmp samesign ult i64 %indvars.iv371, %4
-  br i1 %.not122.not, label %bb.v, label %.loopexit, !llvm.loop !647
+  %indvars.iv.next372 = add nuw nsw i64 %indvars.iv371, 1 ; 2 uses
+  %exitcond376 = icmp eq i64 %indvars.iv.next372, %wide.trip.count
+  br i1 %exitcond376, label %.loopexit, label %bb.v, !llvm.loop !647
 
 .loopexit:                                        ; preds = %.critedge, %.preheader321, %bb.u
   %i.iw = call range(i16 0, 17) i16 @llvm.ctpop.i16(i16 %i.hq)

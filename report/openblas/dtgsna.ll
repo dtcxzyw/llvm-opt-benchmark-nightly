@@ -63,11 +63,11 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s) #6
   %i.t = getelementptr inbounds i8, ptr %2, i64 -4 ; 7 uses
-  %i.u = load i32, ptr %5, align 4, !tbaa !10     ; 4 uses
+  %i.u = load i32, ptr %5, align 4, !tbaa !10     ; 5 uses
   %narrow462 = xor i32 %i.u, -1
   %i.v = sext i32 %narrow462 to i64
   %i.w = getelementptr inbounds [8 x i8], ptr %4, i64 %i.v ; 8 uses
-  %i.x = load i32, ptr %7, align 4, !tbaa !10     ; 3 uses
+  %i.x = load i32, ptr %7, align 4, !tbaa !10     ; 4 uses
   %narrow463 = xor i32 %i.x, -1
   %i.y = sext i32 %narrow463 to i64
   %i.z = getelementptr inbounds [8 x i8], ptr %6, i64 %i.y ; 4 uses
@@ -407,8 +407,8 @@ bb.al:                                            ; preds = %bb.ak
   %i.ep = getelementptr inbounds nuw i8, ptr %16, i64 48
   %i.eq = getelementptr inbounds nuw i8, ptr %16, i64 56
   %i.er = fmul double %i.eg, %i.ej
-  %i.es = sext i32 %i.u to i64                    ; 3 uses
-  %i.et = sext i32 %i.x to i64                    ; 2 uses
+  %i.es = sext i32 %i.u to i64                    ; 2 uses
+  %i.et = sext i32 %i.x to i64
   %i.eu = zext nneg i32 %i.ei to i64
   br label %bb.am
 
@@ -417,7 +417,7 @@ bb.am:                                            ; preds = %.lr.ph502, %bb.bf
   %.0422499 = phi i32 [ 0, %.lr.ph502 ], [ %.1423, %bb.bf ] ; 9 uses
   %.2430494 = phi i32 [ 0, %.lr.ph502 ], [ %.4, %bb.bf ]
   %.0432493 = phi double [ undef, %.lr.ph502 ], [ %.4436, %bb.bf ] ; 6 uses
-  %indvars506 = trunc nuw i64 %indvars.iv504 to i32 ; 2 uses
+  %indvars506 = trunc nuw i64 %indvars.iv504 to i32 ; 4 uses
   %.not453 = icmp eq i32 %.2430494, 0
   br i1 %.not453, label %bb.an, label %bb.bf
 
@@ -599,46 +599,48 @@ bb.az:                                            ; preds = %bb.ax
   br i1 %.not460, label %bb.bb, label %bb.ba
 
 bb.ba:                                            ; preds = %bb.az
-  %i.id = mul nsw i64 %indvars.iv504, %i.es       ; 2 uses
-  %i.ie = getelementptr [8 x i8], ptr %i.w, i64 %i.id
-  %i.if = getelementptr [8 x i8], ptr %i.ie, i64 %indvars.iv504
+  %i.id = mul nsw i64 %indvars.iv504, %i.es
+  %20 = mul nsw i32 %i.u, %indvars506
+  %21 = sext i32 %20 to i64
+  %i.ie = getelementptr [8 x i8], ptr %i.w, i64 %indvars.iv504
+  %i.if = getelementptr [8 x i8], ptr %i.ie, i64 %21
   %i.ig = load double, ptr %i.if, align 8, !tbaa !12
   store double %i.ig, ptr %16, align 8, !tbaa !12
-  %i.ih = add nuw nsw i64 %indvars.iv504, 1       ; 6 uses
+  %i.ih = add nuw nsw i64 %indvars.iv504, 1       ; 4 uses
   %i.ii = add nuw nsw i32 %indvars506, 1          ; 2 uses
   %i.ij = getelementptr [8 x i8], ptr %i.w, i64 %i.ih
   %i.ik = getelementptr [8 x i8], ptr %i.ij, i64 %i.id
   %i.il = load double, ptr %i.ik, align 8, !tbaa !12
   store double %i.il, ptr %i.ek, align 8, !tbaa !12
-  %20 = mul nsw i64 %i.ih, %i.es
-  %21 = mul nsw i32 %i.ii, %i.u
-  %i.im = getelementptr [8 x i8], ptr %i.w, i64 %20
-  %i.in = getelementptr [8 x i8], ptr %i.im, i64 %indvars.iv504
+  %22 = mul nsw i32 %i.ii, %i.u
+  %23 = sext i32 %22 to i64                       ; 2 uses
+  %i.im = getelementptr [8 x i8], ptr %i.w, i64 %indvars.iv504
+  %i.in = getelementptr [8 x i8], ptr %i.im, i64 %23
   %i.io = load double, ptr %i.in, align 8, !tbaa !12
   store double %i.io, ptr %i.el, align 8, !tbaa !12
-  %22 = sext i32 %21 to i64
   %i.ip = getelementptr [8 x i8], ptr %i.w, i64 %i.ih
-  %i.iq = getelementptr [8 x i8], ptr %i.ip, i64 %22
+  %i.iq = getelementptr [8 x i8], ptr %i.ip, i64 %23
   %i.ir = load double, ptr %i.iq, align 8, !tbaa !12
   store double %i.ir, ptr %i.em, align 8, !tbaa !12
-  %i.is = mul nsw i64 %indvars.iv504, %i.et       ; 2 uses
-  %i.it = getelementptr [8 x i8], ptr %i.z, i64 %i.is
-  %i.iu = getelementptr [8 x i8], ptr %i.it, i64 %indvars.iv504
+  %i.is = mul nsw i64 %indvars.iv504, %i.et
+  %24 = mul nsw i32 %i.x, %indvars506
+  %25 = sext i32 %24 to i64
+  %i.it = getelementptr [8 x i8], ptr %i.z, i64 %indvars.iv504
+  %i.iu = getelementptr [8 x i8], ptr %i.it, i64 %25
   %i.iv = load double, ptr %i.iu, align 8, !tbaa !12
   store double %i.iv, ptr %i.en, align 8, !tbaa !12
   %i.iw = getelementptr [8 x i8], ptr %i.z, i64 %i.ih
   %i.ix = getelementptr [8 x i8], ptr %i.iw, i64 %i.is
   %i.iy = load double, ptr %i.ix, align 8, !tbaa !12
   store double %i.iy, ptr %i.eo, align 8, !tbaa !12
-  %23 = mul nsw i64 %i.ih, %i.et
-  %24 = mul nsw i32 %i.ii, %i.x
-  %i.iz = getelementptr [8 x i8], ptr %i.z, i64 %23
-  %i.ja = getelementptr [8 x i8], ptr %i.iz, i64 %indvars.iv504
+  %26 = mul nsw i32 %i.ii, %i.x
+  %27 = sext i32 %26 to i64                       ; 2 uses
+  %i.iz = getelementptr [8 x i8], ptr %i.z, i64 %indvars.iv504
+  %i.ja = getelementptr [8 x i8], ptr %i.iz, i64 %27
   %i.jb = load double, ptr %i.ja, align 8, !tbaa !12
   store double %i.jb, ptr %i.ep, align 8, !tbaa !12
-  %25 = sext i32 %24 to i64
   %i.jc = getelementptr [8 x i8], ptr %i.z, i64 %i.ih
-  %i.jd = getelementptr [8 x i8], ptr %i.jc, i64 %25
+  %i.jd = getelementptr [8 x i8], ptr %i.jc, i64 %27
   %i.je = load double, ptr %i.jd, align 8, !tbaa !12
   store double %i.je, ptr %i.eq, align 8, !tbaa !12
   store double %i.er, ptr %i.c, align 8, !tbaa !12

@@ -204,10 +204,10 @@ _ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65:       ; preds = %_ZN5Ipopt8SmartPtrI
   %.not.i.i66 = icmp eq ptr %i.ei, null
   br i1 %.not.i.i66, label %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit67, label %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65.thread119
 
-_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65.thread119: ; preds = %bb.ah, %bb.ag, %bb.af, %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65
-  %.pn29124 = phi { ptr, i32 } [ %.pn29, %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65 ], [ %i.ea, %bb.ah ], [ %i.ea, %bb.ag ], [ %i.dz, %bb.af ] ; 2 uses
-  %.sroa.075.1123 = phi ptr [ %.sroa.075.1, %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65 ], [ %i.j, %bb.ah ], [ %i.j, %bb.ag ], [ %i.j, %bb.af ] ; 2 uses
-  %i.ej = phi ptr [ %i.ei, %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65 ], [ %i.bw, %bb.ah ], [ %i.bw, %bb.ag ], [ %i.bw, %bb.af ] ; 3 uses
+_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65.thread119: ; preds = %bb.af, %bb.ag, %bb.ah, %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65
+  %.pn29124 = phi { ptr, i32 } [ %.pn29, %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65 ], [ %i.dz, %bb.af ], [ %i.ea, %bb.ag ], [ %i.ea, %bb.ah ] ; 2 uses
+  %.sroa.075.1123 = phi ptr [ %.sroa.075.1, %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65 ], [ %i.j, %bb.af ], [ %i.j, %bb.ag ], [ %i.j, %bb.ah ] ; 2 uses
+  %i.ej = phi ptr [ %i.ei, %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65 ], [ %i.bw, %bb.af ], [ %i.bw, %bb.ag ], [ %i.bw, %bb.ah ] ; 3 uses
   %i.ek = getelementptr inbounds nuw i8, ptr %i.ej, i64 8 ; 2 uses
   %i.el = load i32, ptr %i.ek, align 8, !tbaa !79
   %i.em = add nsw i32 %i.el, -1                   ; 2 uses
@@ -610,10 +610,10 @@ _ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65:       ; preds = %_ZN5Ipopt8SmartPtrI
   %.not.i.i66 = icmp eq ptr %i.ei, null
   br i1 %.not.i.i66, label %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit67, label %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65.thread119
 
-_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65.thread119: ; preds = %bb.ah, %bb.ag, %bb.af, %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65
-  %.pn29124 = phi { ptr, i32 } [ %.pn29, %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65 ], [ %i.ea, %bb.ah ], [ %i.ea, %bb.ag ], [ %i.dz, %bb.af ] ; 2 uses
-  %.sroa.075.1123 = phi ptr [ %.sroa.075.1, %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65 ], [ %i.j, %bb.ah ], [ %i.j, %bb.ag ], [ %i.j, %bb.af ] ; 2 uses
-  %i.ej = phi ptr [ %i.ei, %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65 ], [ %i.bw, %bb.ah ], [ %i.bw, %bb.ag ], [ %i.bw, %bb.af ] ; 3 uses
+_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65.thread119: ; preds = %bb.af, %bb.ag, %bb.ah, %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65
+  %.pn29124 = phi { ptr, i32 } [ %.pn29, %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65 ], [ %i.dz, %bb.af ], [ %i.ea, %bb.ag ], [ %i.ea, %bb.ah ] ; 2 uses
+  %.sroa.075.1123 = phi ptr [ %.sroa.075.1, %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65 ], [ %i.j, %bb.af ], [ %i.j, %bb.ag ], [ %i.j, %bb.ah ] ; 2 uses
+  %i.ej = phi ptr [ %i.ei, %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit65 ], [ %i.bw, %bb.af ], [ %i.bw, %bb.ag ], [ %i.bw, %bb.ah ] ; 3 uses
   %i.ek = getelementptr inbounds nuw i8, ptr %i.ej, i64 8 ; 2 uses
   %i.el = load i32, ptr %i.ek, align 8, !tbaa !79
   %i.em = add nsw i32 %i.el, -1                   ; 2 uses

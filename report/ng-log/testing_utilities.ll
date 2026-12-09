@@ -204,7 +204,6 @@ thread-pre-split.thread.thread:                   ; preds = %bb.a
   br label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i: ; preds = %bb.e, %.lr.ph
-  %27 = phi i64 [ 9, %.lr.ph ], [ %28, %bb.e ]
   %.048258 = phi i64 [ 0, %.lr.ph ], [ %i.be, %bb.e ] ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #31
   call void @llvm.experimental.noalias.scope.decl(metadata !168)
@@ -304,11 +303,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %.preh
 
 bb.e:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.thread, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
   %i.be = add nuw i64 %.048258, 1
-  %28 = add nuw i64 %.048258, 10
   %exitcond.not = icmp eq i64 %.048258, %i.ah
   br i1 %exitcond.not, label %thread-pre-split.thread, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i, !llvm.loop !146
 
 thread-pre-split:                                 ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
+  %27 = add nuw i64 %.048258, 9
   %.not = icmp ult i64 %27, %i.s
   br i1 %.not, label %bb.i, label %thread-pre-split.thread
 

@@ -205,7 +205,7 @@ _ZNK6vectorI3mpzLb0EjE4sizeEv.exit.i.i74.lr.ph:   ; preds = %bb.ad
 
 _ZNK6vectorI3mpzLb0EjE4sizeEv.exit.i.i74:         ; preds = %_ZNK6vectorI3mpzLb0EjE4sizeEv.exit.i.i74.lr.ph, %bb.bb
   %.0282 = phi i32 [ 1, %_ZNK6vectorI3mpzLb0EjE4sizeEv.exit.i.i74.lr.ph ], [ %i.ga, %bb.bb ] ; 6 uses
-  %.033280 = phi i1 [ true, %_ZNK6vectorI3mpzLb0EjE4sizeEv.exit.i.i74.lr.ph ], [ %.1, %bb.bb ] ; 7 uses
+  %.033280 = phi i1 [ true, %_ZNK6vectorI3mpzLb0EjE4sizeEv.exit.i.i74.lr.ph ], [ %.1, %bb.bb ] ; 5 uses
   %i.de = phi ptr [ %.pr214, %_ZNK6vectorI3mpzLb0EjE4sizeEv.exit.i.i74.lr.ph ], [ %i.fz, %bb.bb ] ; 13 uses
   %i.df = getelementptr inbounds i8, ptr %i.de, i64 -4 ; 5 uses
   %i.dg = load i32, ptr %i.df, align 4, !tbaa !54 ; 2 uses
@@ -451,7 +451,7 @@ _ZNK6vectorI3mpzLb0EjE4sizeEv.exit.i132:          ; preds = %_ZN11upolynomial7ma
 
 _ZNK6vectorI3mpzLb0EjE4sizeEv.exit.thread.i134:   ; preds = %_ZNK6vectorI3mpzLb0EjE4sizeEv.exit.i132, %_ZN11upolynomial7manager26flip_factor_sign_if_lm_negER7svectorI3mpzjERNS_12core_manager7factorsEj.exit131
   invoke void @_ZN11upolynomial12core_manager7factors9push_backERK7svectorI3mpzjEj(ptr noundef nonnull align 8 dereferenceable(48) %3, ptr noundef nonnull align 8 dereferenceable(8) %6, i32 noundef %.0282)
-          to label %_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138.thread unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit
+          to label %_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138.a unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit
 
 bb.at:                                            ; preds = %_ZNK6vectorI3mpzLb0EjE4sizeEv.exit.i132
   %i.fh = icmp eq i32 %i.ff, 3
@@ -459,14 +459,16 @@ bb.at:                                            ; preds = %_ZNK6vectorI3mpzLb0
 
 bb.au:                                            ; preds = %bb.at
   invoke void @_ZN11upolynomial7manager15factor_2_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEj(ptr noundef nonnull align 8 dereferenceable(312) %0, ptr noundef nonnull align 8 dereferenceable(8) %6, ptr noundef nonnull align 8 dereferenceable(48) %3, i32 noundef %.0282)
-          to label %_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138.thread unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit
+          to label %_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138.a unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit
 
 bb.av:                                            ; preds = %bb.at
   %i.fi = invoke noundef zeroext i1 @_ZN11upolynomial18factor_square_freeERNS_12core_managerERK7svectorI3mpzjERNS0_7factorsEjRKN10polynomial13factor_paramsE(ptr noundef nonnull align 8 dereferenceable(312) %0, ptr noundef nonnull align 8 dereferenceable(8) %6, ptr noundef nonnull align 8 dereferenceable(48) %3, i32 noundef %.0282, ptr noundef nonnull align 4 dereferenceable(12) %4)
-          to label %_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138.a unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit
+          to label %_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit
 
-_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138.a: ; preds = %bb.av
-  %spec.select = select i1 %i.fi, i1 %.033280, i1 false
+_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138: ; preds = %bb.av
+  br i1 %i.fi, label %_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138.a, label %_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138.thread
+
+_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138.a: ; preds = %_ZNK6vectorI3mpzLb0EjE4sizeEv.exit.thread.i134, %bb.au, %_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138
   br label %_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138.thread
 
 _ZN11upolynomial12core_manager8is_constER7svectorI3mpzjE.exit119.thread: ; preds = %_ZN11upolynomial12core_manager8is_constER7svectorI3mpzjE.exit119, %_ZN11upolynomial12core_manager8is_constER7svectorI3mpzjE.exit119.thread222
@@ -486,8 +488,8 @@ bb.aw:                                            ; preds = %_ZN11upolynomial12c
   invoke void @_ZN11upolynomial7manager9flip_signERNS_12core_manager7factorsE(ptr noundef nonnull align 8 dereferenceable(312) %0, ptr noundef nonnull align 8 dereferenceable(48) %3)
           to label %_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138.thread unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit
 
-_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138.thread: ; preds = %_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138.a, %bb.au, %_ZNK6vectorI3mpzLb0EjE4sizeEv.exit.thread.i134, %_ZN11upolynomial12core_manager8is_constER7svectorI3mpzjE.exit119.thread, %bb.aw
-  %.1 = phi i1 [ %.033280, %bb.aw ], [ %.033280, %_ZN11upolynomial12core_manager8is_constER7svectorI3mpzjE.exit119.thread ], [ %spec.select, %_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138.a ], [ %.033280, %_ZNK6vectorI3mpzLb0EjE4sizeEv.exit.thread.i134 ], [ %.033280, %bb.au ] ; 2 uses
+_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138.thread: ; preds = %_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138.a, %_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138, %_ZN11upolynomial12core_manager8is_constER7svectorI3mpzjE.exit119.thread, %bb.aw
+  %.1 = phi i1 [ %.033280, %bb.aw ], [ %.033280, %_ZN11upolynomial12core_manager8is_constER7svectorI3mpzjE.exit119.thread ], [ %.033280, %_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138.a ], [ false, %_ZN11upolynomial7manager13factor_sqf_ppER7svectorI3mpzjERNS_12core_manager7factorsEjRKN10polynomial13factor_paramsE.exit138 ] ; 2 uses
   %i.fq = load ptr, ptr %9, align 8, !tbaa !57    ; 3 uses
   %i.fr = icmp eq ptr %i.fq, null
   br i1 %i.fr, label %_ZNK6vectorI3mpzLb0EjE4sizeEv.exit.i139, label %bb.ax

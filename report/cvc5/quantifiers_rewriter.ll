@@ -205,9 +205,9 @@ bb.ca:                                            ; preds = %bb.bz
           to label %_ZN4cvc58internal12NodeTemplateILb1EEC2ERKS2_.exit211 unwind label %bb.cb
 
 _ZN4cvc58internal12NodeTemplateILb1EEC2ERKS2_.exit211: ; preds = %bb.bz, %bb.by, %bb.ca
-  %i.ja = load ptr, ptr %0, align 8, !tbaa !53    ; 2 uses
+  %i.ja = load ptr, ptr %0, align 8, !tbaa !53    ; 3 uses
   %i.jb = getelementptr inbounds nuw i8, ptr %i.ja, i64 8
-  %i.jc = load i64, ptr %i.jb, align 8            ; 2 uses
+  %i.jc = load i64, ptr %i.jb, align 8            ; 3 uses
   %i.jd = trunc i64 %i.jc to i32
   %i.je = and i32 %i.jd, 1023                     ; 2 uses
   %i.jf = icmp eq i32 %i.je, 5
@@ -227,12 +227,11 @@ bb.cb:                                            ; preds = %bb.ca
   br label %bb.oa
 
 .backedge.a:                                      ; preds = %.backedge.backedge, %.preheader
-  %.old = phi i1 [ true, %.preheader ], [ false, %.backedge.backedge ] ; 3 uses
-  %.070626.a = phi i64 [ 0, %.preheader ], [ 1, %.backedge.backedge ] ; 5 uses
-  %61 = load ptr, ptr %0, align 8, !tbaa !53, !noalias !1072 ; 2 uses
-  %62 = getelementptr inbounds nuw i8, ptr %61, i64 8
-  %63 = load i64, ptr %62, align 8, !noalias !1072
-  %i.jl = trunc i64 %63 to i32
+  %.070626.a = phi i64 [ %i.jc, %.preheader ], [ %.pre666, %.backedge.backedge ]
+  %61 = phi ptr [ %i.ja, %.preheader ], [ %.pre664, %.backedge.backedge ]
+  %.old627 = phi i1 [ true, %.preheader ], [ false, %.backedge.backedge ] ; 3 uses
+  %.070626 = phi i64 [ 0, %.preheader ], [ 1, %.backedge.backedge ] ; 5 uses
+  %i.jl = trunc i64 %.070626.a to i32
   %i.jm = and i32 %i.jl, 1023                     ; 2 uses
   %i.jn = icmp eq i32 %i.jm, 1023
   %i.jo = select i1 %i.jn, i32 -1, i32 %i.jm
@@ -243,7 +242,7 @@ bb.cb:                                            ; preds = %bb.ca
   %i.jq = icmp eq i32 %i.jp, 2
   %i.jr = zext i1 %i.jq to i64
   %i.js = getelementptr inbounds nuw i8, ptr %61, i64 24
-  %i.jt = getelementptr inbounds nuw [8 x i8], ptr %i.js, i64 %.070626.a
+  %i.jt = getelementptr inbounds nuw [8 x i8], ptr %i.js, i64 %.070626
   %i.ju = getelementptr inbounds nuw [8 x i8], ptr %i.jt, i64 %i.jr
   %i.jv = load ptr, ptr %i.ju, align 8, !tbaa !58, !noalias !1072 ; 8 uses
   %i.jw = load i64, ptr %i.jv, align 8, !noalias !1072 ; 4 uses
@@ -311,7 +310,7 @@ _ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit244: ; preds = %_ZNK4cvc58internal
 
 bb.ci:                                            ; preds = %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit244
   call void @llvm.lifetime.start.p0(ptr nonnull %34) #22
-  br i1 %.old, label %bb.cj, label %bb.cl
+  br i1 %.old627, label %bb.cj, label %bb.cl
 
 bb.cj:                                            ; preds = %bb.ci
   call void @llvm.experimental.noalias.scope.decl(metadata !1073)
@@ -421,7 +420,7 @@ bb.cn:                                            ; preds = %_ZNK4cvc58internal1
   %i.my = icmp eq i32 %i.mx, 2
   %i.mz = zext i1 %i.my to i64
   %i.na = getelementptr inbounds nuw i8, ptr %i.mq, i64 24
-  %i.nb = getelementptr inbounds nuw [8 x i8], ptr %i.na, i64 %.070626.a
+  %i.nb = getelementptr inbounds nuw [8 x i8], ptr %i.na, i64 %.070626
   %i.nc = getelementptr inbounds nuw [8 x i8], ptr %i.nb, i64 %i.mz
   %i.nd = load ptr, ptr %i.nc, align 8, !tbaa !58, !noalias !1075 ; 10 uses
   store ptr %i.nd, ptr %37, align 8, !tbaa !53, !alias.scope !1075
@@ -656,7 +655,7 @@ bb.dm:                                            ; preds = %_ZN4cvc58internal12
   %i.ql = icmp eq i32 %i.qk, 2
   %i.qm = zext i1 %i.ql to i64
   %i.qn = getelementptr inbounds nuw i8, ptr %i.qd, i64 24
-  %i.qo = getelementptr inbounds nuw [8 x i8], ptr %i.qn, i64 %.070626.a
+  %i.qo = getelementptr inbounds nuw [8 x i8], ptr %i.qn, i64 %.070626
   %i.qp = getelementptr inbounds nuw [8 x i8], ptr %i.qo, i64 %i.qm
   %i.qq = load ptr, ptr %i.qp, align 8, !tbaa !58, !noalias !1077 ; 10 uses
   store ptr %i.qq, ptr %40, align 8, !tbaa !53, !alias.scope !1077
@@ -882,7 +881,7 @@ _ZNSt6vectorIN4cvc58internal12NodeTemplateILb1EEESaIS3_EE9push_backERKS3_.exit29
   %i.ty = icmp eq i32 %i.tx, 2
   %i.tz = zext i1 %i.ty to i64
   %i.ua = getelementptr inbounds nuw i8, ptr %i.tq, i64 24
-  %i.ub = getelementptr inbounds nuw [8 x i8], ptr %i.ua, i64 %.070626.a
+  %i.ub = getelementptr inbounds nuw [8 x i8], ptr %i.ua, i64 %.070626
   %i.uc = getelementptr inbounds nuw [8 x i8], ptr %i.ub, i64 %i.tz
   %i.ud = load ptr, ptr %i.uc, align 8, !tbaa !58, !noalias !1080 ; 10 uses
   store ptr %i.ud, ptr %42, align 8, !tbaa !53, !alias.scope !1080
@@ -987,7 +986,7 @@ bb.eq:                                            ; preds = %bb.ep
   %i.wa = icmp eq i32 %i.vz, 2
   %i.wb = zext i1 %i.wa to i64
   %i.wc = getelementptr inbounds nuw i8, ptr %i.vs, i64 24
-  %i.wd = getelementptr inbounds nuw [8 x i8], ptr %i.wc, i64 %.070626.a
+  %i.wd = getelementptr inbounds nuw [8 x i8], ptr %i.wc, i64 %.070626
   %i.we = getelementptr inbounds nuw [8 x i8], ptr %i.wd, i64 %i.wb
   %i.wf = load ptr, ptr %i.we, align 8, !tbaa !58, !noalias !1082 ; 10 uses
   store ptr %i.wf, ptr %44, align 8, !tbaa !53, !alias.scope !1082
@@ -1390,7 +1389,7 @@ bb.hc:                                            ; preds = %bb.hb
 _ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit349: ; preds = %bb.gz, %bb.ha, %bb.hb
   call void @llvm.lifetime.end.p0(ptr nonnull %34) #22
   %cond = icmp eq i32 %.1112, 0
-  %or.cond817 = and i1 %cond, %.old
+  %or.cond817 = and i1 %cond, %.old627
   br i1 %or.cond817, label %.backedge.backedge, label %.critedge172.thread
 
 bb.hd:                                            ; preds = %bb.gx, %bb.dg
@@ -1399,9 +1398,12 @@ bb.hd:                                            ; preds = %bb.gx, %bb.dg
   br label %.loopexit.split-lp
 
 bb.he:                                            ; preds = %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit244
-  br i1 %.old, label %.backedge.backedge, label %.critedge172.thread
+  br i1 %.old627, label %.backedge.backedge, label %.critedge172.thread
 
 .backedge.backedge:                               ; preds = %bb.he, %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit349
+  %.pre664 = load ptr, ptr %0, align 8, !tbaa !53, !noalias !1072 ; 2 uses
+  %.phi.trans.insert665 = getelementptr inbounds nuw i8, ptr %.pre664, i64 8
+  %.pre666 = load i64, ptr %.phi.trans.insert665, align 8, !noalias !1072
   br label %.backedge.a, !llvm.loop !1047
 
 bb.hf:                                            ; preds = %_ZN4cvc58internal12NodeTemplateILb1EEC2ERKS2_.exit211

@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %_ZN6vectorI10macro_
   unreachable
 
 _ZN6vectorI10macro_declLb1EjED2Ev.exit.i:         ; preds = %bb.a, %_ZN6vectorI10macro_declLb1EjE16destroy_elementsEv.exit.i.i.i, %._crit_edge.thread
-  %i.w = phi ptr [ %.ph, %_ZN6vectorI10macro_declLb1EjE16destroy_elementsEv.exit.i.i.i ], [ %.ph, %._crit_edge.thread ], [ %i.a, %bb.a ]
+  %i.w = phi ptr [ %.ph, %._crit_edge.thread ], [ %.ph, %_ZN6vectorI10macro_declLb1EjE16destroy_elementsEv.exit.i.i.i ], [ %i.a, %bb.a ]
   tail call void @_ZN6memory10deallocateEPv(ptr noundef nonnull %i.w)
   br label %_Z7deallocI6vectorI10macro_declLb1EjEEvPT_.exit
 
@@ -608,18 +608,15 @@ _ZN6vectorIiLb0EjE3endEv.exit:                    ; preds = %_ZSt4findIPiiET_S1_
   %i.abw = shl nuw nsw i64 %i.abv, 2
   %i.abx = getelementptr inbounds nuw i8, ptr %.pr570834, i64 %i.abw
   %.not20666 = icmp eq i32 %i.abu, 0
-  br i1 %.not20666, label %._crit_edge, label %.lr.ph
+  br i1 %.not20666, label %bb.ep, label %.lr.ph
 
-._crit_edge.loopexit:                             ; preds = %bb.fe
-  %.pre738 = load ptr, ptr %14, align 8, !tbaa !616
-  br label %._crit_edge
-
-._crit_edge:                                      ; preds = %._crit_edge.loopexit, %_ZN6vectorIiLb0EjE3endEv.exit
-  %25 = phi ptr [ %.pre738, %._crit_edge.loopexit ], [ %.pr570834, %_ZN6vectorIiLb0EjE3endEv.exit ] ; 2 uses
-  %.not.i.i = icmp eq ptr %25, null
+._crit_edge:                                      ; preds = %bb.fe
+  %.pre738 = load ptr, ptr %14, align 8, !tbaa !616 ; 2 uses
+  %.not.i.i = icmp eq ptr %.pre738, null
   br i1 %.not.i.i, label %_ZN6vectorIiLb0EjED2Ev.exit, label %bb.ep
 
-bb.ep:                                            ; preds = %._crit_edge
+bb.ep:                                            ; preds = %_ZN6vectorIiLb0EjE3endEv.exit, %._crit_edge
+  %25 = phi ptr [ %.pre738, %._crit_edge ], [ %.pr570834, %_ZN6vectorIiLb0EjE3endEv.exit ]
   %i.aby = getelementptr inbounds i8, ptr %25, i64 -8
   invoke void @_ZN6memory10deallocateEPv(ptr noundef nonnull %i.aby)
           to label %_ZN6vectorIiLb0EjED2Ev.exit unwind label %bb.eq
@@ -722,7 +719,7 @@ bb.fd:                                            ; preds = %bb.fc
 bb.fe:                                            ; preds = %bb.fd, %bb.fb
   %i.aco = getelementptr inbounds nuw i8, ptr %.0667, i64 4 ; 2 uses
   %.not20 = icmp eq ptr %i.aco, %i.abx
-  br i1 %.not20, label %._crit_edge.loopexit, label %.lr.ph
+  br i1 %.not20, label %._crit_edge, label %.lr.ph
 
 .loopexit.split-lp:                               ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.fa, %bb.ez, %bb.ey, %bb.ex, %bb.ew, %bb.ev, %bb.eu, %bb.et, %bb.es, %bb.er
   %.pn = phi { ptr, i32 } [ %i.acb, %bb.er ], [ %i.ack, %bb.fa ], [ %i.acj, %bb.ez ], [ %i.aci, %bb.ey ], [ %i.ach, %bb.ex ], [ %i.acg, %bb.ew ], [ %i.acf, %bb.ev ], [ %i.ace, %bb.eu ], [ %i.acd, %bb.et ], [ %i.acc, %bb.es ], [ %lpad.loopexit.split-lp963, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]

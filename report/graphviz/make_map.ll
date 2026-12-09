@@ -205,15 +205,14 @@ bb.bs:                                            ; preds = %bb.br, %bb.bq
 
 .lr.ph666:                                        ; preds = %bb.bs
   %i.va = icmp sgt i32 %2, 0
-  %i.vb = zext nneg i32 %2 to i64
+  %i.vb = zext i32 %2 to i64                      ; 12 uses
   %wide.trip.count814 = zext nneg i32 %.1416 to i64
-  %wide.trip.count809 = zext i32 %2 to i64        ; 11 uses
-  %i.vc = mul nsw i64 %wide.trip.count809, -8
+  %i.vc = mul nsw i64 %i.vb, -8
   %i.vd = sub i64 %.04141215, %.04311216
   %min.iters.check1218 = icmp ult i32 %2, 4
-  %n.vec1221 = and i64 %wide.trip.count809, 2147483644 ; 4 uses
-  %cmp.n1228 = icmp eq i64 %n.vec1221, %wide.trip.count809
-  %xtraiter1400 = and i64 %wide.trip.count809, 3  ; 2 uses
+  %n.vec1221 = and i64 %i.vb, 2147483644          ; 4 uses
+  %cmp.n1228 = icmp eq i64 %n.vec1221, %i.vb
+  %xtraiter1400 = and i64 %i.vb, 3                ; 2 uses
   %lcmp.mod1401.not = icmp eq i64 %xtraiter1400, 0
   br label %bb.bt
 
@@ -221,12 +220,12 @@ bb.bs:                                            ; preds = %bb.br, %bb.bq
   %i.ve = icmp slt i32 %2, 1
   %i.vf = zext i32 %2 to i64                      ; 2 uses
   %wide.trip.count830 = zext nneg i32 %.1416 to i64
-  %i.vg = mul nsw i64 %wide.trip.count809, -8
+  %i.vg = mul nsw i64 %i.vb, -8
   %i.vh = sub i64 %.04141215, %.04311216
   %min.iters.check1234 = icmp ult i32 %2, 4
-  %n.vec1238 = and i64 %wide.trip.count809, 2147483644 ; 4 uses
-  %cmp.n1245 = icmp eq i64 %n.vec1238, %wide.trip.count809
-  %xtraiter1402 = and i64 %wide.trip.count809, 3  ; 2 uses
+  %n.vec1238 = and i64 %i.vb, 2147483644          ; 4 uses
+  %cmp.n1245 = icmp eq i64 %n.vec1238, %i.vb
+  %xtraiter1402 = and i64 %i.vb, 3                ; 2 uses
   %lcmp.mod1403.not = icmp eq i64 %xtraiter1402, 0
   br label %bb.bv
 
@@ -303,7 +302,7 @@ scalar.ph1217.prol.loopexit:                      ; preds = %scalar.ph1217.prol,
   %indvars.iv.next803.lcssa1375.unr = phi i64 [ poison, %scalar.ph1217.preheader ], [ %indvars.iv.next803.prol, %scalar.ph1217.prol ]
   %indvars.iv804.unr = phi i64 [ %indvars.iv804.ph, %scalar.ph1217.preheader ], [ %indvars.iv.next805.prol, %scalar.ph1217.prol ]
   %indvars.iv802.unr = phi i64 [ %indvars.iv802.ph, %scalar.ph1217.preheader ], [ %indvars.iv.next803.prol, %scalar.ph1217.prol ]
-  %i.wa = sub nsw i64 %indvars.iv804.ph, %wide.trip.count809
+  %i.wa = sub nsw i64 %indvars.iv804.ph, %i.vb
   %i.wb = icmp ugt i64 %i.wa, -4
   br i1 %i.wb, label %.loopexit554.loopexit, label %scalar.ph1217
 
@@ -334,7 +333,7 @@ scalar.ph1217:                                    ; preds = %scalar.ph1217.prol.
   %i.wp = getelementptr i8, ptr %i.wo, i64 24
   store double %i.wn, ptr %i.wp, align 8, !tbaa !24
   %indvars.iv.next805.3 = add nuw nsw i64 %indvars.iv804, 4 ; 2 uses
-  %exitcond810.not.3 = icmp eq i64 %indvars.iv.next805.3, %wide.trip.count809
+  %exitcond810.not.3 = icmp eq i64 %indvars.iv.next805.3, %i.vb
   br i1 %exitcond810.not.3, label %.loopexit554.loopexit, label %scalar.ph1217, !llvm.loop !110
 
 .loopexit554.loopexit:                            ; preds = %scalar.ph1217.prol.loopexit, %scalar.ph1217, %middle.block1227
@@ -449,7 +448,7 @@ scalar.ph1233.prol.loopexit:                      ; preds = %scalar.ph1233.prol,
   %indvars.iv.next819.lcssa1374.unr = phi i64 [ poison, %scalar.ph1233.preheader ], [ %indvars.iv.next819.prol, %scalar.ph1233.prol ]
   %indvars.iv820.unr = phi i64 [ %indvars.iv820.ph, %scalar.ph1233.preheader ], [ %indvars.iv.next821.prol, %scalar.ph1233.prol ]
   %indvars.iv818.unr = phi i64 [ %indvars.iv818.ph, %scalar.ph1233.preheader ], [ %indvars.iv.next819.prol, %scalar.ph1233.prol ]
-  %i.xl = sub nsw i64 %indvars.iv820.ph, %wide.trip.count809
+  %i.xl = sub nsw i64 %indvars.iv820.ph, %i.vb
   %i.xm = icmp ugt i64 %i.xl, -4
   br i1 %i.xm, label %.loopexit552.loopexit, label %scalar.ph1233
 

@@ -205,10 +205,10 @@ bb.r:                                             ; preds = %bb.p
   invoke void @_ZN4core3str8converts9from_utf817h9c5b52cb88650bd2E(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.ae, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.cd, i64 noundef %i.ce)
           to label %bb.t unwind label %bb.s, !noalias !2912
 
-.body.i:                                          ; preds = %bb.fa, %bb.ez, %bb.et, %.body292.i, %bb.eq, %bb.dh, %.body.thread.i.i, %.body.i.i, %bb.s
-  %.sroa.095.6.i = phi i8 [ 0, %bb.dh ], [ 0, %.body292.i ], [ 0, %bb.eq ], [ 0, %bb.et ], [ 0, %bb.ez ], [ %.sroa.095.7.i, %bb.s ], [ 0, %.body.thread.i.i ], [ 0, %.body.i.i ], [ 0, %bb.fa ]
-  %.sroa.091.2.i = phi i8 [ 0, %bb.dh ], [ %.sroa.091.9.i, %.body292.i ], [ %.sroa.091.9.i, %bb.eq ], [ %.sroa.091.9.i, %bb.et ], [ %.sroa.091.4.i, %bb.ez ], [ %.sroa.091.3.i, %bb.s ], [ 1, %.body.thread.i.i ], [ 1, %.body.i.i ], [ %.sroa.091.4.i, %bb.fa ]
-  %.pn249.i = phi { ptr, i32 } [ %.pn235.i, %bb.dh ], [ %eh.lpad-body293.i, %.body292.i ], [ %.pn245.i, %bb.eq ], [ %.pn24795.i, %bb.et ], [ %.pn237.i, %bb.ez ], [ %i.cf, %bb.s ], [ %.pn89115.i.i, %.body.thread.i.i ], [ %.pn89.i.i, %.body.i.i ], [ %.pn237.i, %bb.fa ]
+.body.i:                                          ; preds = %bb.fa, %bb.ez, %bb.et, %bb.eq, %bb.dh, %.body.thread.i.i, %.body.i.i, %bb.s
+  %.sroa.095.6.i = phi i8 [ 0, %bb.dh ], [ 0, %.body.i.i ], [ 0, %bb.eq ], [ 0, %bb.et ], [ 0, %bb.ez ], [ %.sroa.095.7.i, %bb.s ], [ 0, %.body.thread.i.i ], [ 0, %bb.fa ]
+  %.sroa.091.2.i = phi i8 [ 0, %bb.dh ], [ 1, %.body.i.i ], [ %.sroa.091.9.i, %bb.eq ], [ %.sroa.091.9.i, %bb.et ], [ %.sroa.091.4.i, %bb.ez ], [ %.sroa.091.3.i, %bb.s ], [ 1, %.body.thread.i.i ], [ %.sroa.091.4.i, %bb.fa ]
+  %.pn249.i = phi { ptr, i32 } [ %.pn235.i, %bb.dh ], [ %.pn89.i.i, %.body.i.i ], [ %.pn247.i, %bb.eq ], [ %.pn247.i, %bb.et ], [ %.pn237.i, %bb.ez ], [ %i.cf, %bb.s ], [ %.pn89115.i.i, %.body.thread.i.i ], [ %.pn237.i, %bb.fa ]
   invoke fastcc void @"_ZN4core3ptr50drop_in_place$LT$tempfile..file..NamedTempFile$GT$17hac837e4b7f5181dbE"(ptr noalias noundef align 8 dereferenceable(32) %i.aq) #27
           to label %.body302.i unwind label %bb.dn, !noalias !2912
 
@@ -611,7 +611,7 @@ bb.ci:                                            ; preds = %bb.dp, %bb.ch
 
 bb.cj:                                            ; preds = %bb.ch
   %i.hg = load i64, ptr %i.al, align 8, !range !14, !noalias !2909, !noundef !4 ; 2 uses
-  %.not222.i = icmp eq i64 %i.hg, -9223372036854775773 ; 4 uses
+  %.not222.i = icmp eq i64 %i.hg, -9223372036854775773 ; 3 uses
   br i1 %.not222.i, label %bb.cl, label %bb.ck
 
 bb.ck:                                            ; preds = %bb.cj
@@ -852,7 +852,7 @@ bb.dq:                                            ; preds = %bb.dp, %bb.do, %bb.
   %.sroa.34.4 = phi ptr [ %i.ht, %bb.dp ], [ %.sroa.34.16.copyload41, %bb.do ], [ %.sroa.34.8.copyload40, %bb.cs ], [ %.sroa.34.8.copyload, %bb.ck ] ; 2 uses
   %.sroa.13.4 = phi i64 [ 0, %bb.dp ], [ %i.ia, %bb.do ], [ %.sroa.13.8.copyload26, %bb.cs ], [ %.sroa.13.8.copyload, %bb.ck ] ; 2 uses
   %.sroa.0.4 = phi i64 [ -9223372036854775805, %bb.dp ], [ -9223372036854775805, %bb.do ], [ %i.hx, %bb.cs ], [ %i.hg, %bb.ck ] ; 2 uses
-  %.sroa.091.9.i = phi i8 [ 1, %bb.dp ], [ 0, %bb.do ], [ 1, %bb.cs ], [ 1, %bb.ck ] ; 6 uses
+  %.sroa.091.9.i = phi i8 [ 1, %bb.dp ], [ 0, %bb.do ], [ 1, %bb.cs ], [ 1, %bb.ck ] ; 5 uses
   %i.ir = phi <2 x i64> [ <i64 1, i64 0>, %bb.dp ], [ %i.ip, %bb.do ], [ %i.hy, %bb.cs ], [ %i.hh, %bb.ck ] ; 2 uses
   %i.is = phi <2 x i64> [ <i64 -9223372036854775795, i64 undef>, %bb.dp ], [ %i.iq, %bb.do ], [ %i.hz, %bb.cs ], [ %i.hi, %bb.ck ] ; 2 uses
   invoke void @"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h12c088f0ad43116eE"(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.an)
@@ -1010,7 +1010,7 @@ bb.el:                                            ; preds = %bb.ej
   unreachable
 
 .body289.i:                                       ; preds = %bb.em, %bb.ej, %.body286.i
-  %.pn245.i = phi { ptr, i32 } [ %.pn243.i, %.body286.i ], [ %i.jl, %bb.em ], [ %i.jj, %bb.ej ] ; 2 uses
+  %.pn245.i = phi { ptr, i32 } [ %.pn243.i, %.body286.i ], [ %i.jl, %bb.em ], [ %i.jj, %bb.ej ]
   invoke fastcc void @"_ZN4core3ptr72drop_in_place$LT$alloc..vec..Vec$LT$anki..deckconfig..DeckConfig$GT$$GT$17hbdcae7ede4179255E"(ptr noalias noundef align 8 dereferenceable(24) %.sroa.550.0..sroa_idx.i) #27
           to label %bb.eq unwind label %bb.dn, !noalias !2912
 
@@ -1027,7 +1027,7 @@ bb.en:                                            ; preds = %"_ZN4core3ptr69drop
   %i.jm = landingpad { ptr, i32 }
           cleanup
   invoke void @"_ZN77_$LT$alloc..raw_vec..RawVec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17heccefaf371288fefE"(ptr noalias noundef nonnull align 8 dereferenceable(24) %.sroa.550.0..sroa_idx.i)
-          to label %.body292.i unwind label %bb.ep, !noalias !2912
+          to label %bb.eq unwind label %bb.ep, !noalias !2912
 
 bb.eo:                                            ; preds = %"_ZN4core3ptr69drop_in_place$LT$alloc..vec..Vec$LT$anki..revlog..RevlogEntry$GT$$GT$17hc5ecab00a88ddd35E.exit.i"
   invoke void @"_ZN77_$LT$alloc..raw_vec..RawVec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17heccefaf371288fefE"(ptr noalias noundef nonnull align 8 dereferenceable(24) %.sroa.550.0..sroa_idx.i)
@@ -1039,17 +1039,14 @@ bb.ep:                                            ; preds = %bb.en
   call void @_ZN4core9panicking16panic_in_cleanup17h6ca8ea5ab49097b2E() #28, !noalias !2912
   unreachable
 
-bb.eq:                                            ; preds = %.body289.i
+bb.eq:                                            ; preds = %bb.er, %bb.en, %.body289.i
+  %.pn247.i = phi { ptr, i32 } [ %.pn245.i, %.body289.i ], [ %i.jo, %bb.er ], [ %i.jm, %bb.en ] ; 2 uses
   br i1 %.not222.i, label %.body.i, label %bb.et
 
 bb.er:                                            ; preds = %bb.eo
   %i.jo = landingpad { ptr, i32 }
           cleanup
-  br label %.body292.i
-
-.body292.i:                                       ; preds = %bb.er, %bb.en
-  %eh.lpad-body293.i = phi { ptr, i32 } [ %i.jo, %bb.er ], [ %i.jm, %bb.en ] ; 2 uses
-  br i1 %.not222.i, label %.body.i, label %bb.et
+  br label %bb.eq
 
 "_ZN4core3ptr72drop_in_place$LT$alloc..vec..Vec$LT$anki..deckconfig..DeckConfig$GT$$GT$17hbdcae7ede4179255E.exit.i": ; preds = %bb.eo
   br i1 %.not222.i, label %"_ZN4core3ptr86drop_in_place$LT$std..collections..hash..set..HashSet$LT$alloc..string..String$GT$$GT$17h89b2b79da3cdd533E.exit295.i", label %bb.es
@@ -1071,8 +1068,7 @@ bb.es:                                            ; preds = %"_ZN4core3ptr72drop
   invoke void @"_ZN79_$LT$hashbrown..raw..RawTable$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17hb1c1734e663838fbE"(ptr noalias noundef nonnull align 8 dereferenceable(48) %i.jr)
           to label %"_ZN4core3ptr86drop_in_place$LT$std..collections..hash..set..HashSet$LT$alloc..string..String$GT$$GT$17h89b2b79da3cdd533E.exit295.i" unwind label %bb.s, !noalias !2912
 
-bb.et:                                            ; preds = %.body292.i, %bb.eq
-  %.pn24795.i = phi { ptr, i32 } [ %eh.lpad-body293.i, %.body292.i ], [ %.pn245.i, %bb.eq ]
+bb.et:                                            ; preds = %bb.eq
   %i.js = getelementptr inbounds nuw i8, ptr %i.an, i64 152
   invoke void @"_ZN79_$LT$hashbrown..raw..RawTable$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17hb1c1734e663838fbE"(ptr noalias noundef nonnull align 8 dereferenceable(48) %i.js)
           to label %.body.i unwind label %bb.dn, !noalias !2912

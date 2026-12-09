@@ -202,7 +202,7 @@ bb.aw:                                            ; preds = %bb.ax, %.lr.ph.i
   %i.fa = load ptr, ptr @cpufreq, align 8
   %i.fb = getelementptr inbounds nuw [332 x i8], ptr %i.fa, i64 %indvars.iv68
   %i.fc = getelementptr inbounds nuw i8, ptr %i.fb, i64 4
-  %i.fd = getelementptr inbounds [4 x i8], ptr %i.fc, i64 %indvars.iv51.i ; 2 uses
+  %i.fd = getelementptr inbounds nuw [4 x i8], ptr %i.fc, i64 %indvars.iv51.i ; 2 uses
   %i.fe = load i32, ptr %i.fd, align 4
   %i.ff = getelementptr i8, ptr %i.fd, i64 4
   store i32 %i.fe, ptr %i.ff, align 4

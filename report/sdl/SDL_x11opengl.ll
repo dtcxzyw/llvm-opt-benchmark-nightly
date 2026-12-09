@@ -202,7 +202,7 @@ bb.z:                                             ; preds = %bb.x, %bb.x
   store i8 1, ptr %i.cx, align 2
   br label %HasExtension.exit.thread.thread354
 
-HasExtension.exit.thread.thread354:               ; preds = %bb.s, %bb.y, %bb.z, %bb.v, %X11_GL_GetProcAddress.exit118, %bb.p, %bb.o
+HasExtension.exit.thread.thread354:               ; preds = %bb.s, %bb.y, %bb.z, %bb.p, %bb.o, %bb.v, %X11_GL_GetProcAddress.exit118
   %i.cy = call ptr @SDL_strchr_REAL(ptr noundef nonnull @.str.34, i32 noundef 32) #6
   %.not21.i128 = icmp eq ptr %i.cy, null
   br i1 %.not21.i128, label %bb.aa, label %HasExtension.exit134.thread.thread361
@@ -283,7 +283,7 @@ bb.ai:                                            ; preds = %bb.ah, %bb.ag
   store ptr %.0.i139, ptr %i.ea, align 8
   br label %HasExtension.exit134.thread.thread361
 
-HasExtension.exit134.thread.thread361:            ; preds = %bb.ad, %bb.ai, %bb.aa, %HasExtension.exit.thread.thread354
+HasExtension.exit134.thread.thread361:            ; preds = %bb.ad, %bb.ai, %HasExtension.exit.thread.thread354, %bb.aa
   %i.eb = call ptr @SDL_strchr_REAL(ptr noundef nonnull @.str.37, i32 noundef 32) #6
   %.not21.i142 = icmp eq ptr %i.eb, null
   br i1 %.not21.i142, label %bb.aj, label %HasExtension.exit148.thread.thread367

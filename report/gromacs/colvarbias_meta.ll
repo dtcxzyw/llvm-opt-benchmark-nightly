@@ -204,7 +204,7 @@ bb.j:                                             ; preds = %bb.i
           to label %.preheader unwind label %bb.m
 
 .preheader:                                       ; preds = %bb.j
-  %i.cj = load ptr, ptr %0, align 8, !tbaa !28    ; 2 uses
+  %i.cj = load ptr, ptr %0, align 8, !tbaa !28    ; 3 uses
   %i.ck = getelementptr i8, ptr %i.cj, i64 -24    ; 2 uses
   %i.cl = load i64, ptr %i.ck, align 8
   %i.cm = getelementptr inbounds i8, ptr %0, i64 %i.cl ; 2 uses
@@ -286,11 +286,12 @@ bb.m:                                             ; preds = %bb.j
   br label %bb.dw
 
 bb.n:                                             ; preds = %.lr.ph, %bb.cm
-  %i.ep = phi ptr [ %i.cj, %.lr.ph ], [ %28, %bb.cm ] ; 3 uses
+  %.pre13731376 = phi ptr [ %i.cj, %.lr.ph ], [ %.pre13731377, %bb.cm ] ; 3 uses
+  %i.ep = phi ptr [ %i.cj, %.lr.ph ], [ %29, %bb.cm ] ; 3 uses
   %i.eq = phi ptr [ %i.cq, %.lr.ph ], [ %i.adz, %bb.cm ]
   %i.er = phi ptr [ %i.ck, %.lr.ph ], [ %i.adt, %bb.cm ]
   %.0941319 = phi i64 [ 0, %.lr.ph ], [ %i.ads, %bb.cm ] ; 9 uses
-  %.0951318 = phi i1 [ false, %.lr.ph ], [ %.297, %bb.cm ] ; 3 uses
+  %.0951318 = phi i1 [ false, %.lr.ph ], [ %.297, %bb.cm ] ; 2 uses
   %i.es = shl i64 %.0941319, 32
   %i.et = ashr exact i64 %i.es, 32                ; 4 uses
   %i.eu = getelementptr inbounds nuw [8 x i8], ptr %i.eq, i64 %i.et
@@ -693,7 +694,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit488: ; preds = %_Z
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #24
-  %.pre1373 = load ptr, ptr %0, align 8, !tbaa !28
+  %.pre1373 = load ptr, ptr %0, align 8, !tbaa !28 ; 2 uses
   br label %bb.ba
 
 .loopexit.split-lp781.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i360, %bb.s
@@ -901,8 +902,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit518: ; preds = %.b
   br label %bb.dv
 
 bb.ba:                                            ; preds = %bb.p, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit488, %bb.o
-  %i.rk = phi ptr [ %i.ep, %bb.o ], [ %.pre1373, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit488 ], [ %i.ep, %bb.p ] ; 3 uses
-  %.093 = phi i1 [ %.0951318, %bb.o ], [ true, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit488 ], [ %.0951318, %bb.p ] ; 2 uses
+  %.pre13731375 = phi ptr [ %.pre13731376, %bb.o ], [ %.pre1373, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit488 ], [ %.pre13731376, %bb.p ] ; 2 uses
+  %i.rk = phi ptr [ %i.ep, %bb.o ], [ %.pre1373, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit488 ], [ %i.ep, %bb.p ] ; 2 uses
+  %.093 = phi i1 [ false, %bb.o ], [ true, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit488 ], [ false, %bb.p ] ; 2 uses
   %i.rl = getelementptr i8, ptr %i.rk, i64 -24    ; 2 uses
   %i.rm = load i64, ptr %i.rl, align 8
   %i.rn = getelementptr inbounds i8, ptr %0, i64 %i.rm
@@ -915,7 +917,7 @@ bb.ba:                                            ; preds = %bb.p, %_ZNSt7__cxx1
   %i.ru = getelementptr inbounds nuw i8, ptr %i.rt, i64 769
   %i.rv = load i8, ptr %i.ru, align 1, !tbaa !270, !range !182, !noundef !183
   %i.rw = trunc nuw i8 %i.rv to i1
-  br i1 %i.rw, label %bb.cm, label %bb.bb
+  br i1 %i.rw, label %28, label %bb.bb
 
 bb.bb:                                            ; preds = %bb.ba
   %i.rx = load ptr, ptr %1, align 8, !tbaa !227
@@ -924,7 +926,7 @@ bb.bb:                                            ; preds = %bb.ba
   %i.sa = load i32, ptr %i.fg, align 4, !tbaa !195 ; 2 uses
   %.reass.reass = add i32 %i.sa, %invariant.op
   %i.sb = icmp sgt i32 %i.rz, %.reass.reass
-  br i1 %i.sb, label %bb.bc, label %bb.cm
+  br i1 %i.sb, label %bb.bc, label %28
 
 bb.bc:                                            ; preds = %bb.bb
   %i.sc = add i32 %.neg779, %i.rz                 ; 2 uses
@@ -1327,7 +1329,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i66
   call void @llvm.lifetime.end.p0(ptr nonnull %18) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %17) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #24
-  %.pre1375 = load ptr, ptr %0, align 8, !tbaa !28
+  %.pre1375 = load ptr, ptr %0, align 8, !tbaa !28 ; 2 uses
   br label %bb.cm
 
 .loopexit.split-lp829.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i533, %bb.be
@@ -1534,11 +1536,17 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit692: ; preds = %.b
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #24
   br label %bb.dv
 
-bb.cm:                                            ; preds = %bb.ba, %bb.bb, %.thread, %bb.n
-  %28 = phi ptr [ %i.ep, %bb.n ], [ %.pre1375, %.thread ], [ %i.rk, %bb.bb ], [ %i.rk, %bb.ba ] ; 2 uses
-  %.297 = phi i1 [ %.0951318, %bb.n ], [ true, %.thread ], [ %.093, %bb.bb ], [ %.093, %bb.ba ] ; 2 uses
+28:                                               ; preds = %bb.bb, %bb.ba
+  %spec.select = select i1 %.093, ptr %.pre13731375, ptr %i.rk
+  %spec.select1626 = select i1 %.093, i1 true, i1 %.0951318
+  br label %bb.cm
+
+bb.cm:                                            ; preds = %28, %.thread, %bb.n
+  %.pre13731377 = phi ptr [ %.pre13731376, %bb.n ], [ %.pre13731375, %28 ], [ %.pre1375, %.thread ]
+  %29 = phi ptr [ %i.ep, %bb.n ], [ %spec.select, %28 ], [ %.pre1375, %.thread ] ; 2 uses
+  %.297 = phi i1 [ %.0951318, %bb.n ], [ %spec.select1626, %28 ], [ true, %.thread ] ; 2 uses
   %i.ads = add nuw i64 %.0941319, 1               ; 2 uses
-  %i.adt = getelementptr i8, ptr %28, i64 -24     ; 2 uses
+  %i.adt = getelementptr i8, ptr %29, i64 -24     ; 2 uses
   %i.adu = load i64, ptr %i.adt, align 8
   %i.adv = getelementptr inbounds i8, ptr %0, i64 %i.adu ; 2 uses
   %i.adw = getelementptr inbounds nuw i8, ptr %i.adv, i64 152

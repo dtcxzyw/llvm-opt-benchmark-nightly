@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %.lr.ph129, %.loopexit
   %.062127 = phi i32 [ %4, %.lr.ph129 ], [ %.1, %.loopexit ] ; 3 uses
   %.067124 = phi i32 [ 0, %.lr.ph129 ], [ %i.n, %.loopexit ] ; 5 uses
-  %.096123 = phi i32 [ %i.j, %.lr.ph129 ], [ %.197, %.loopexit ] ; 6 uses
+  %.096123 = phi i32 [ %i.j, %.lr.ph129 ], [ %.197, %.loopexit ] ; 7 uses
   %i.p = sub nsw i32 %i.d, %.067124               ; 3 uses
   %.sroa.speculated = call i32 @llvm.smin.i32(i32 %.096123, i32 %i.p)
   %or.cond3.not = icmp ugt i32 %.096123, %i.p
@@ -242,22 +242,21 @@ bb.e:                                             ; preds = %bb.d
   %.166 = phi i32 [ %.sroa.speculated, %bb.c ], [ %i.u, %.critedge.loopexit ]
   %.166.fr = freeze i32 %.166                     ; 2 uses
   %i.v = icmp slt i32 %.166.fr, 1
-  %spec.select = select i1 %i.v, i32 %.096123, i32 %.166.fr
-  br label %.critedge.thread
+  br i1 %i.v, label %.critedge.thread, label %.lr.ph119
 
 .critedge.thread:                                 ; preds = %bb.e, %.critedge
-  %7 = phi i32 [ %spec.select, %.critedge ], [ %.096123, %bb.e ] ; 3 uses
-  %i.w = icmp sgt i32 %7, 0
+  %i.w = icmp sgt i32 %.096123, 0
   br i1 %i.w, label %.lr.ph119, label %.preheader
 
-.lr.ph119:                                        ; preds = %.critedge.thread
+.lr.ph119:                                        ; preds = %.critedge, %.critedge.thread
+  %7 = phi i32 [ %.096123, %.critedge.thread ], [ %.166.fr, %.critedge ]
   %i.x = load ptr, ptr %2, align 8, !tbaa !45
   %i.y = sext i32 %.067124 to i64
   %invariant.gep171 = getelementptr i8, ptr %i.x, i64 %i.y
   br label %bb.f
 
 .preheader:                                       ; preds = %bb.f, %.critedge.thread
-  %.3.lcssa = phi i32 [ %7, %.critedge.thread ], [ %spec.select76, %bb.f ]
+  %.3.lcssa = phi i32 [ %.096123, %.critedge.thread ], [ %spec.select76, %bb.f ]
   %i.z = icmp sgt i32 %.062127, 0
   br i1 %i.z, label %.lr.ph121, label %._crit_edge122
 

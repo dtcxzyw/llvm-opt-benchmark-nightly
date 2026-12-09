@@ -204,27 +204,21 @@ bb.m:                                             ; preds = %.lr.ph
   %.not.i.i132 = icmp eq i64 %indvars.iv288, 0    ; 2 uses
   %indvars.iv288.tr = trunc nuw i64 %indvars.iv288 to i32
   %i.md = shl nuw i32 %indvars.iv288.tr, 1
-  %i.me = select i1 %.not.i.i132, i32 1, i32 %i.md ; 4 uses
-  %i.mf = zext i32 %i.me to i64
+  %i.me = select i1 %.not.i.i132, i32 1, i32 %i.md ; 2 uses
+  %i.mf = zext i32 %i.me to i64                   ; 2 uses
   %i.mg = icmp samesign ult i64 %indvars.iv288, %i.mf
-  br i1 %i.mg, label %8, label %_ZN20btAlignedObjectArrayIiE10deallocateEv.exit.i.i
+  br i1 %i.mg, label %bb.n, label %_ZN20btAlignedObjectArrayIiE10deallocateEv.exit.i.i
 
-8:                                                ; preds = %bb.m
-  %.not.i.i.i = icmp eq i32 %i.me, 0
-  br i1 %.not.i.i.i, label %_ZN20btAlignedObjectArrayIiE8allocateEi.exit.i.i, label %bb.n
-
-bb.n:                                             ; preds = %8
-  %9 = sext i32 %i.me to i64
-  %i.mh = shl nsw i64 %9, 2
+bb.n:                                             ; preds = %bb.m
+  %i.mh = shl nuw nsw i64 %i.mf, 2
   %i.mi = invoke noundef ptr @_Z22btAlignedAllocInternalmi(i64 noundef %i.mh, i32 noundef 16)
-          to label %_ZN20btAlignedObjectArrayIiE8allocateEi.exit.i.i unwind label %bb.o
+          to label %_ZN20btAlignedObjectArrayIiE8allocateEi.exit.i.i unwind label %bb.o ; 9 uses
 
-_ZN20btAlignedObjectArrayIiE8allocateEi.exit.i.i: ; preds = %bb.n, %8
-  %.0.i.i.i = phi ptr [ null, %8 ], [ %i.mi, %bb.n ] ; 9 uses
+_ZN20btAlignedObjectArrayIiE8allocateEi.exit.i.i: ; preds = %bb.n
   br i1 %.not.i.i132, label %_ZNK20btAlignedObjectArrayIiE4copyEiiPi.exit.i.i, label %.lr.ph.i.i.i.preheader
 
 .lr.ph.i.i.i.preheader:                           ; preds = %_ZN20btAlignedObjectArrayIiE8allocateEi.exit.i.i
-  %.0.i.i.i418 = ptrtoaddr ptr %.0.i.i.i to i64
+  %.0.i.i.i418 = ptrtoaddr ptr %i.mi to i64
   %min.iters.check420 = icmp samesign ult i64 %indvars.iv288, 8
   %i.mj = sub i64 %i.ma, %.0.i.i.i418
   %diff.check422 = icmp ugt i64 %i.mj, -32
@@ -237,7 +231,7 @@ vector.ph423:                                     ; preds = %.lr.ph.i.i.i.prehea
 
 vector.body425:                                   ; preds = %vector.body425, %vector.ph423
   %index426 = phi i64 [ 0, %vector.ph423 ], [ %index.next429, %vector.body425 ] ; 3 uses
-  %i.mk = getelementptr inbounds nuw [4 x i8], ptr %.0.i.i.i, i64 %index426 ; 2 uses
+  %i.mk = getelementptr inbounds nuw [4 x i8], ptr %i.mi, i64 %index426 ; 2 uses
   %i.ml = getelementptr inbounds nuw [4 x i8], ptr %i.lz, i64 %index426 ; 2 uses
   %i.mm = getelementptr inbounds nuw i8, ptr %i.ml, i64 16
   %wide.load427 = load <4 x i32>, ptr %i.ml, align 4, !tbaa !52
@@ -262,7 +256,7 @@ middle.block430:                                  ; preds = %vector.body425
 .lr.ph.i.i.i.prol:                                ; preds = %.lr.ph.i.i.i.preheader468, %.lr.ph.i.i.i.prol
   %indvars.iv.i.i.i.prol = phi i64 [ %indvars.iv.next.i.i.i.prol, %.lr.ph.i.i.i.prol ], [ %indvars.iv.i.i.i.ph, %.lr.ph.i.i.i.preheader468 ] ; 3 uses
   %prol.iter492 = phi i64 [ %prol.iter492.next, %.lr.ph.i.i.i.prol ], [ 0, %.lr.ph.i.i.i.preheader468 ]
-  %i.mp = getelementptr inbounds nuw [4 x i8], ptr %.0.i.i.i, i64 %indvars.iv.i.i.i.prol
+  %i.mp = getelementptr inbounds nuw [4 x i8], ptr %i.mi, i64 %indvars.iv.i.i.i.prol
   %i.mq = getelementptr inbounds nuw [4 x i8], ptr %i.lz, i64 %indvars.iv.i.i.i.prol
   %i.mr = load i32, ptr %i.mq, align 4, !tbaa !52
   store i32 %i.mr, ptr %i.mp, align 4, !tbaa !52
@@ -279,22 +273,22 @@ middle.block430:                                  ; preds = %vector.body425
 
 .lr.ph.i.i.i:                                     ; preds = %.lr.ph.i.i.i.prol.loopexit, %.lr.ph.i.i.i
   %indvars.iv.i.i.i = phi i64 [ %indvars.iv.next.i.i.i.3, %.lr.ph.i.i.i ], [ %indvars.iv.i.i.i.unr, %.lr.ph.i.i.i.prol.loopexit ] ; 6 uses
-  %i.mu = getelementptr inbounds nuw [4 x i8], ptr %.0.i.i.i, i64 %indvars.iv.i.i.i
+  %i.mu = getelementptr inbounds nuw [4 x i8], ptr %i.mi, i64 %indvars.iv.i.i.i
   %i.mv = getelementptr inbounds nuw [4 x i8], ptr %i.lz, i64 %indvars.iv.i.i.i
   %i.mw = load i32, ptr %i.mv, align 4, !tbaa !52
   store i32 %i.mw, ptr %i.mu, align 4, !tbaa !52
   %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 1 ; 2 uses
-  %i.mx = getelementptr inbounds nuw [4 x i8], ptr %.0.i.i.i, i64 %indvars.iv.next.i.i.i
+  %i.mx = getelementptr inbounds nuw [4 x i8], ptr %i.mi, i64 %indvars.iv.next.i.i.i
   %i.my = getelementptr inbounds nuw [4 x i8], ptr %i.lz, i64 %indvars.iv.next.i.i.i
   %i.mz = load i32, ptr %i.my, align 4, !tbaa !52
   store i32 %i.mz, ptr %i.mx, align 4, !tbaa !52
   %indvars.iv.next.i.i.i.1 = add nuw nsw i64 %indvars.iv.i.i.i, 2 ; 2 uses
-  %i.na = getelementptr inbounds nuw [4 x i8], ptr %.0.i.i.i, i64 %indvars.iv.next.i.i.i.1
+  %i.na = getelementptr inbounds nuw [4 x i8], ptr %i.mi, i64 %indvars.iv.next.i.i.i.1
   %i.nb = getelementptr inbounds nuw [4 x i8], ptr %i.lz, i64 %indvars.iv.next.i.i.i.1
   %i.nc = load i32, ptr %i.nb, align 4, !tbaa !52
   store i32 %i.nc, ptr %i.na, align 4, !tbaa !52
   %indvars.iv.next.i.i.i.2 = add nuw nsw i64 %indvars.iv.i.i.i, 3 ; 2 uses
-  %i.nd = getelementptr inbounds nuw [4 x i8], ptr %.0.i.i.i, i64 %indvars.iv.next.i.i.i.2
+  %i.nd = getelementptr inbounds nuw [4 x i8], ptr %i.mi, i64 %indvars.iv.next.i.i.i.2
   %i.ne = getelementptr inbounds nuw [4 x i8], ptr %i.lz, i64 %indvars.iv.next.i.i.i.2
   %i.nf = load i32, ptr %i.ne, align 4, !tbaa !52
   store i32 %i.nf, ptr %i.nd, align 4, !tbaa !52
@@ -311,7 +305,7 @@ _ZNK20btAlignedObjectArrayIiE4copyEiiPi.exit.thread.i.i: ; preds = %.lr.ph.i.i.i
           to label %_ZN20btAlignedObjectArrayIiE10deallocateEv.exit.i.i unwind label %bb.o
 
 _ZN20btAlignedObjectArrayIiE10deallocateEv.exit.i.i: ; preds = %_ZNK20btAlignedObjectArrayIiE4copyEiiPi.exit.i.i, %_ZNK20btAlignedObjectArrayIiE4copyEiiPi.exit.thread.i.i, %bb.m, %.lr.ph
-  %i.ng = phi ptr [ %i.lz, %.lr.ph ], [ %i.lz, %bb.m ], [ %.0.i.i.i, %_ZNK20btAlignedObjectArrayIiE4copyEiiPi.exit.i.i ], [ %.0.i.i.i, %_ZNK20btAlignedObjectArrayIiE4copyEiiPi.exit.thread.i.i ] ; 10 uses
+  %i.ng = phi ptr [ %i.lz, %.lr.ph ], [ %i.lz, %bb.m ], [ %i.mi, %_ZNK20btAlignedObjectArrayIiE4copyEiiPi.exit.i.i ], [ %i.mi, %_ZNK20btAlignedObjectArrayIiE4copyEiiPi.exit.thread.i.i ] ; 10 uses
   %i.nh = phi i32 [ %i.ly, %.lr.ph ], [ %i.ly, %bb.m ], [ 1, %_ZNK20btAlignedObjectArrayIiE4copyEiiPi.exit.i.i ], [ %i.me, %_ZNK20btAlignedObjectArrayIiE4copyEiiPi.exit.thread.i.i ] ; 2 uses
   %i.ni = getelementptr inbounds nuw [4 x i8], ptr %i.ng, i64 %indvars.iv288
   store i32 %storemerge255, ptr %i.ni, align 4, !tbaa !52

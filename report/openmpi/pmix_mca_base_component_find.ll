@@ -202,7 +202,7 @@ bb.n:                                             ; preds = %._crit_edge.i44
 component_find_check.exit:                        ; preds = %._crit_edge
   br i1 %i.az, label %component_find_check.exit.thread64, label %component_find_check.exit.thread
 
-component_find_check.exit.thread:                 ; preds = %.critedge.i, %bb.n, %.preheader.i42, %component_find_check.exit
+component_find_check.exit.thread:                 ; preds = %bb.n, %.critedge.i, %.preheader.i42, %component_find_check.exit
   %.063 = phi i32 [ 0, %component_find_check.exit ], [ 0, %.preheader.i42 ], [ -46, %bb.n ], [ 0, %.critedge.i ]
   call void @PMIx_Argv_free(ptr noundef nonnull %.050.ph86) #12
   br label %component_find_check.exit.thread64

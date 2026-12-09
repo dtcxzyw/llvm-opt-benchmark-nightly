@@ -202,7 +202,6 @@ bb.x:                                             ; preds = %.thread83, %.split.
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.x, %bb.z
-  %5 = phi i32 [ %6, %bb.z ], [ %2, %bb.x ]
   %i.ai = phi i32 [ %i.ao, %bb.z ], [ %2, %bb.x ]
   %i.aj = phi ptr [ %i.ap, %bb.z ], [ %i.g, %bb.x ] ; 2 uses
   %.07.i = phi i32 [ %i.aq, %bb.z ], [ 0, %bb.x ] ; 2 uses
@@ -216,19 +215,18 @@ bb.y:                                             ; preds = %.lr.ph.i
   %i.an = getelementptr i8, ptr %i.am, i64 8
   store i64 0, ptr %i.an, align 8
   %.pre.i = load ptr, ptr %.sroa.566.0..sroa_idx89, align 8
-  %.pre10.i = load i32, ptr %i.b, align 16        ; 2 uses
+  %.pre10.i = load i32, ptr %i.b, align 16
   br label %bb.z
 
 bb.z:                                             ; preds = %bb.y, %.lr.ph.i
-  %6 = phi i32 [ %.pre10.i, %bb.y ], [ %5, %.lr.ph.i ] ; 2 uses
-  %i.ao = phi i32 [ %.pre10.i, %bb.y ], [ %i.ai, %.lr.ph.i ] ; 2 uses
+  %i.ao = phi i32 [ %.pre10.i, %bb.y ], [ %i.ai, %.lr.ph.i ] ; 3 uses
   %i.ap = phi ptr [ %.pre.i, %bb.y ], [ %i.aj, %.lr.ph.i ]
   %i.aq = add nuw i32 %.07.i, 1                   ; 2 uses
   %i.ar = icmp ult i32 %i.aq, %i.ao
   br i1 %i.ar, label %.lr.ph.i, label %io_clear_table_tags.exit, !llvm.loop !0
 
 io_clear_table_tags.exit:                         ; preds = %bb.z
-  %.not.i64 = icmp eq i32 %6, 0
+  %.not.i64 = icmp eq i32 %i.ao, 0
   br i1 %.not.i64, label %io_rsrc_data_alloc.exit, label %bb.aa
 
 bb.aa:                                            ; preds = %io_clear_table_tags.exit

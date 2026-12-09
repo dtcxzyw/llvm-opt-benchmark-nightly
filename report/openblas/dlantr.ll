@@ -202,7 +202,7 @@ bb.v:                                             ; preds = %.lr.ph631, %._crit_
   %indvars.iv805 = phi i64 [ 1, %.lr.ph631 ], [ %indvars.iv.next806, %._crit_edge835.a ] ; 6 uses
   %.12629 = phi double [ 0.000000e+00, %.lr.ph631 ], [ %.13, %._crit_edge835.a ] ; 2 uses
   %i.bv = add i64 %indvar1167, -1
-  %.pre834.a = load i32, ptr %3, align 4, !tbaa !69 ; 2 uses
+  %.pre834.a = load i32, ptr %3, align 4, !tbaa !69 ; 3 uses
   %i.bw = sext i32 %.pre834.a to i64
   %.not418 = icmp sgt i64 %indvars.iv805, %i.bw
   %or.cond = select i1 %.not417, i1 true, i1 %.not418
@@ -290,21 +290,23 @@ bb.x:                                             ; preds = %bb.x, %.lr.ph615.ne
 
 bb.y:                                             ; preds = %bb.v
   store double 0.000000e+00, ptr %i.c, align 8, !tbaa !71
-  %8 = trunc nuw nsw i64 %indvars.iv805 to i32
-  %.4332. = call i32 @llvm.smin.i32(i32 %.pre834.a, i32 %8) ; 3 uses
-  %.not420618 = icmp slt i32 %.4332., 1
+  %.not420618 = icmp slt i32 %.pre834.a, 1
   br i1 %.not420618, label %.loopexit445, label %.lr.ph621
 
 .lr.ph621:                                        ; preds = %bb.y
+  %8 = trunc nuw nsw i64 %indvars.iv805 to i32
+  %.4332. = call i32 @llvm.smin.i32(i32 %.pre834.a, i32 %8) ; 2 uses
   %i.dv = mul nsw i64 %indvars.iv805, %i.bt
+  %9 = add i32 %.4332., 1
+  %wide.trip.count801 = zext i32 %9 to i64
   %invariant.gep886.a = getelementptr [8 x i8], ptr %i.g, i64 %i.dv ; 9 uses
-  %9 = zext nneg i32 %.4332. to i64               ; 2 uses
-  %xtraiter1174 = and i64 %9, 7                   ; 3 uses
+  %10 = add nsw i64 %wide.trip.count801, -1       ; 2 uses
+  %xtraiter1174 = and i64 %10, 7                  ; 3 uses
   %i.dw = icmp ult i32 %.4332., 8
   br i1 %i.dw, label %.epil.preheader1173, label %.lr.ph621.new
 
 .lr.ph621.new:                                    ; preds = %.lr.ph621
-  %unroll_iter1181 = and i64 %9, 2147483640
+  %unroll_iter1181 = and i64 %10, -8
   br label %bb.z
 
 bb.z:                                             ; preds = %bb.z, %.lr.ph621.new

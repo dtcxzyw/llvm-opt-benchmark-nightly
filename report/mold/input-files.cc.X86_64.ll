@@ -205,7 +205,7 @@ _ZNKSt17basic_string_viewIcSt11char_traitsIcEE11starts_withEPKc.exit.thread: ; p
   br label %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ENSt15__type_identityIS5_E4typeE.exit
 
 _ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ENSt15__type_identityIS5_E4typeE.exit: ; preds = %_ZNSt11char_traitsIcE4findEPKcmRS1_.exit.i, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE11starts_withEPKc.exit.thread, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4findEcm.exit
-  %.sroa.056.0 = phi i64 [ %.0.i.i, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4findEcm.exit ], [ %i.cp, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i ], [ %i.cp, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE11starts_withEPKc.exit.thread ], [ %.0.i.i, %_ZNSt11char_traitsIcE4findEPKcmRS1_.exit.i ] ; 2 uses
+  %.sroa.056.0 = phi i64 [ %.0.i.i, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4findEcm.exit ], [ %i.cp, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE11starts_withEPKc.exit.thread ], [ %i.cp, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i ], [ %.0.i.i, %_ZNSt11char_traitsIcE4findEPKcmRS1_.exit.i ] ; 2 uses
   %.0.copyload.i.i30 = load i16, ptr %i.bw, align 1
   %i.dk = icmp ne i16 %.0.copyload.i.i30, 0
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #14

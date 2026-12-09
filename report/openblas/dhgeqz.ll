@@ -104,7 +104,7 @@ bb.a:
   %narrow = xor i32 %i.an, -1
   %i.ao = sext i32 %narrow to i64                 ; 9 uses
   %i.ap = getelementptr [8 x i8], ptr %6, i64 %i.ao ; 74 uses
-  %i.aq = load i32, ptr %9, align 4, !tbaa !136   ; 23 uses
+  %i.aq = load i32, ptr %9, align 4, !tbaa !136   ; 22 uses
   %narrow1981 = xor i32 %i.aq, -1
   %i.ar = sext i32 %narrow1981 to i64             ; 9 uses
   %i.as = getelementptr [8 x i8], ptr %8, i64 %i.ar ; 66 uses
@@ -507,7 +507,7 @@ bb.db:                                            ; preds = %bb.ca
 .lr.ph2170:                                       ; preds = %.lr.ph2170.preheader, %.loopexit2090
   %indvar3335 = phi i64 [ 0, %.lr.ph2170.preheader ], [ %indvar.next3336, %.loopexit2090 ] ; 10 uses
   %indvars.iv2374 = phi i32 [ %i.bob, %.lr.ph2170.preheader ], [ %indvars.iv.next2375, %.loopexit2090 ] ; 3 uses
-  %indvars.iv2352 = phi i64 [ %i.bny, %.lr.ph2170.preheader ], [ %indvars.iv.next2353, %.loopexit2090 ] ; 24 uses
+  %indvars.iv2352 = phi i64 [ %i.bny, %.lr.ph2170.preheader ], [ %indvars.iv.next2353, %.loopexit2090 ] ; 23 uses
   %i.bqt = trunc i64 %indvar3335 to i32
   %i.bqu = add i32 %i.bpi, %i.bqt
   %i.bqv = shl nuw nsw i64 %indvar3335, 4
@@ -873,11 +873,9 @@ scalar.ph3496:                                    ; preds = %scalar.ph3496.prol.
   br i1 %i.bxu, label %.thread2072, label %bb.dg
 
 bb.dg:                                            ; preds = %.loopexit2092
-  %indvars2384 = trunc i64 %indvars.iv.next2353 to i32
-  %i.bxv = mul nsw i32 %i.aq, %indvars2385
-  %i.bxw = trunc i64 %indvars.iv2352 to i32
-  %20 = mul i32 %i.aq, %i.bxw
-  %i.bxx = add nsw i32 %20, %indvars2384          ; 2 uses
+  %i.bxv = mul nsw i32 %i.aq, %indvars2385        ; 2 uses
+  %i.bxw = trunc nsw i64 %indvars.iv.next2353 to i32
+  %i.bxx = add nsw i32 %i.bxv, %i.bxw             ; 2 uses
   %i.bxy = trunc nsw i64 %i.bwu to i32
   %i.bxz = add nsw i32 %i.bxv, %i.bxy             ; 2 uses
   %i.bya = extractelement <2 x double> %i.bxf, i64 0 ; 2 uses
