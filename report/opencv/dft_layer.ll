@@ -205,7 +205,7 @@ bb.a:
   %49 = alloca %"class.std::vector.40", align 8   ; 12 uses
   %50 = alloca %"class.std::vector.19", align 8   ; 18 uses
   %51 = alloca %"class.std::vector.19", align 8   ; 17 uses
-  %52 = alloca %"class.std::vector.40", align 8   ; 17 uses
+  %52 = alloca %"class.std::vector.40", align 8   ; 19 uses
   %53 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
   %54 = alloca %"class.std::allocator.7", align 1 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %26) #19
@@ -608,7 +608,7 @@ _ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i309.thread: ; preds = %_ZNS
 
 bb.df:                                            ; preds = %_ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i
   %i.np = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.nm) #17
-          to label %.loopexit460 unwind label %bb.dq ; 9 uses
+          to label %.loopexit460 unwind label %bb.dq ; 10 uses
 
 bb.dg:                                            ; preds = %.lr.ph479, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
   %i.nq = phi ptr [ null, %.lr.ph479 ], [ %i.om, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ] ; 6 uses
@@ -710,14 +710,14 @@ _ZNSt6vectorIiSaIiEE9push_backERKi.exit:          ; preds = %_ZNSt6vectorIiSaIiE
   %.pre = load ptr, ptr %i.nj, align 8, !tbaa !66 ; 3 uses
   %.pre519 = load ptr, ptr %50, align 8, !tbaa !17 ; 8 uses
   %.pre524 = ptrtoint ptr %.pre to i64
-  %.pre525 = ptrtoint ptr %.pre519 to i64         ; 2 uses
+  %.pre525 = ptrtoint ptr %.pre519 to i64         ; 3 uses
   %i.ow = icmp eq ptr %.pre, %.pre519
-  %i.ox = getelementptr inbounds nuw i8, ptr %51, i64 8 ; 3 uses
+  %i.ox = getelementptr inbounds nuw i8, ptr %51, i64 8 ; 4 uses
   store ptr %i.oq, ptr %i.ox, align 8, !tbaa !66
   %i.oy = sub i64 %.pre524, %.pre525              ; 2 uses
   %i.oz = ashr exact i64 %i.oy, 2                 ; 5 uses
   %.not500 = icmp eq ptr %.pre, %.pre519
-  br i1 %.not500, label %._crit_edge484, label %.lr.ph483
+  br i1 %.not500, label %._crit_edge484.thread, label %.lr.ph483
 
 .lr.ph483:                                        ; preds = %.loopexit460
   %i.pa = load ptr, ptr %47, align 8, !tbaa !17   ; 5 uses
@@ -728,6 +728,11 @@ _ZNSt6vectorIiSaIiEE9push_backERKi.exit:          ; preds = %_ZNSt6vectorIiSaIiE
 .lr.ph483.new:                                    ; preds = %.lr.ph483
   %unroll_iter = and i64 %i.oz, -4
   br label %bb.dr
+
+._crit_edge484.thread:                            ; preds = %.loopexit460
+  call void @llvm.lifetime.start.p0(ptr nonnull %52) #19
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %52, i8 0, i64 24, i1 false), !tbaa !71
+  br label %_ZNSt12_Vector_baseImSaImEEC2EmRKS0_.exit.thread.i315
 
 ._crit_edge484.loopexit.unr-lcssa:                ; preds = %bb.dr
   %lcmp.mod650.not = icmp eq i64 %xtraiter649, 0
@@ -754,7 +759,7 @@ bb.dn:                                            ; preds = %bb.dn, %.epil.prehe
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter649
   br i1 %epil.iter.cmp.not, label %._crit_edge484, label %bb.dn, !llvm.loop !158
 
-._crit_edge484:                                   ; preds = %._crit_edge484.loopexit.unr-lcssa, %bb.dn, %.loopexit460
+._crit_edge484:                                   ; preds = %bb.dn, %._crit_edge484.loopexit.unr-lcssa
   call void @llvm.lifetime.start.p0(ptr nonnull %52) #19
   %i.pj = icmp ugt i64 %i.oz, 1152921504606846975
   br i1 %i.pj, label %bb.do, label %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i309
@@ -770,10 +775,10 @@ _ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i309: ; preds = %._crit_edge
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %52, i8 0, i64 24, i1 false), !tbaa !71
   br i1 %i.ow, label %_ZNSt12_Vector_baseImSaImEEC2EmRKS0_.exit.thread.i315, label %bb.dp
 
-_ZNSt12_Vector_baseImSaImEEC2EmRKS0_.exit.thread.i315: ; preds = %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i309.thread, %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i309
-  %55 = phi ptr [ %i.no, %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i309.thread ], [ %i.ox, %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i309 ]
-  %56 = phi ptr [ null, %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i309.thread ], [ %i.np, %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i309 ]
-  %.pre-phi526618623626 = phi i64 [ %i.nl, %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i309.thread ], [ %.pre525, %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i309 ] ; 2 uses
+_ZNSt12_Vector_baseImSaImEEC2EmRKS0_.exit.thread.i315: ; preds = %._crit_edge484.thread, %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i309.thread, %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i309
+  %55 = phi ptr [ %i.ox, %._crit_edge484.thread ], [ %i.ox, %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i309 ], [ %i.no, %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i309.thread ]
+  %56 = phi ptr [ %i.np, %._crit_edge484.thread ], [ %i.np, %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i309 ], [ null, %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i309.thread ]
+  %.pre-phi526618626630 = phi i64 [ %.pre525, %._crit_edge484.thread ], [ %.pre525, %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i309 ], [ %i.nl, %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i309.thread ] ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %52, i8 0, i64 24, i1 false), !tbaa !71
   br label %.loopexit
 
@@ -851,8 +856,8 @@ bb.dr:                                            ; preds = %bb.dr, %.lr.ph483.n
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %_ZNSt12_Vector_baseImSaImEEC2EmRKS0_.exit.thread.i315
   %i.qt = phi ptr [ %i.ox, %.loopexit.loopexit ], [ %55, %_ZNSt12_Vector_baseImSaImEEC2EmRKS0_.exit.thread.i315 ]
-  %.pre-phi530 = phi i64 [ %.pre529, %.loopexit.loopexit ], [ %.pre-phi526618623626, %_ZNSt12_Vector_baseImSaImEEC2EmRKS0_.exit.thread.i315 ]
-  %.pre-phi528 = phi i64 [ %.pre527, %.loopexit.loopexit ], [ %.pre-phi526618623626, %_ZNSt12_Vector_baseImSaImEEC2EmRKS0_.exit.thread.i315 ]
+  %.pre-phi530 = phi i64 [ %.pre529, %.loopexit.loopexit ], [ %.pre-phi526618626630, %_ZNSt12_Vector_baseImSaImEEC2EmRKS0_.exit.thread.i315 ]
+  %.pre-phi528 = phi i64 [ %.pre527, %.loopexit.loopexit ], [ %.pre-phi526618626630, %_ZNSt12_Vector_baseImSaImEEC2EmRKS0_.exit.thread.i315 ]
   %.pre522 = phi ptr [ %.pre522.pre, %.loopexit.loopexit ], [ %56, %_ZNSt12_Vector_baseImSaImEEC2EmRKS0_.exit.thread.i315 ] ; 7 uses
   %i.qu = phi ptr [ %i.pl, %.loopexit.loopexit ], [ null, %_ZNSt12_Vector_baseImSaImEEC2EmRKS0_.exit.thread.i315 ] ; 6 uses
   %.0.i.i.i.i.i.i.i314 = phi ptr [ %i.po, %.loopexit.loopexit ], [ null, %_ZNSt12_Vector_baseImSaImEEC2EmRKS0_.exit.thread.i315 ]
