@@ -205,33 +205,37 @@ bb.bk:                                            ; preds = %.lr.ph379
   %indvars.iv.next436 = add nuw nsw i64 %indvars.iv435, 1 ; 2 uses
   %i.ra = sext i32 %.val to i64
   %i.rb = icmp slt i64 %indvars.iv.next436, %i.ra
-  br i1 %i.rb, label %bb.as, label %._crit_edge390.a, !llvm.loop !181
+  br i1 %i.rb, label %bb.as, label %._crit_edge390, !llvm.loop !181
 
-._crit_edge390.a:                                 ; preds = %.critedge4
-  %1 = sdiv i32 %.promoted458, 3
-  %i.rc = tail call noundef i32 @llvm.smin.i32(i32 %1, i32 30)
-  %i.rd = mul nsw i32 %i.rc, 3
-  %2 = icmp sgt i32 %.promoted458, 2
-  br i1 %2, label %.lr.ph393, label %._crit_edge394
+._crit_edge390:                                   ; preds = %.critedge4
+  %1 = icmp sgt i32 %.promoted458, 2
+  br i1 %1, label %._crit_edge390.a, label %._crit_edge394
+
+._crit_edge390.a:                                 ; preds = %._crit_edge390
+  %2 = udiv i32 %.promoted458, 3
+  %i.rc = tail call i32 @llvm.umin.i32(i32 %2, i32 30)
+  %i.rd = mul nuw nsw i32 %i.rc, 3
+  %3 = zext nneg i32 %i.rd to i64
+  br label %.lr.ph393
 
 .lr.ph393:                                        ; preds = %._crit_edge390.a, %.lr.ph393
-  %indvars.iv439 = phi i64 [ %indvars.iv.next440, %.lr.ph393 ], [ 0, %._crit_edge390.a ] ; 3 uses
-  %3 = udiv i64 %indvars.iv439, 3
+  %indvars.iv439 = phi i64 [ 0, %._crit_edge390.a ], [ %indvars.iv.next440, %.lr.ph393 ] ; 3 uses
+  %.lhs.trunc = trunc i64 %indvars.iv439 to i8
+  %4 = udiv i8 %.lhs.trunc, 3
   %i.re = getelementptr inbounds nuw [4 x i8], ptr %i.qz, i64 %indvars.iv439 ; 3 uses
   %i.rf = load i32, ptr %i.re, align 4, !tbaa !75
   %i.rg = getelementptr inbounds nuw i8, ptr %i.re, i64 4
   %i.rh = load i32, ptr %i.rg, align 4, !tbaa !75
   %i.ri = getelementptr inbounds nuw i8, ptr %i.re, i64 8
   %i.rj = load i32, ptr %i.ri, align 4, !tbaa !75
-  %4 = trunc nuw i64 %3 to i32
-  %i.rk = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.78, i32 noundef %4, i32 noundef %i.rf, i32 noundef %i.rh, i32 noundef %i.rj) ; 0 uses
+  %5 = zext nneg i8 %4 to i32
+  %i.rk = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.78, i32 noundef %5, i32 noundef %i.rf, i32 noundef %i.rh, i32 noundef %i.rj) ; 0 uses
   %indvars.iv.next440 = add nuw nsw i64 %indvars.iv439, 3 ; 2 uses
-  %5 = trunc nuw i64 %indvars.iv.next440 to i32
-  %6 = icmp sgt i32 %i.rd, %5
+  %6 = icmp samesign ult i64 %indvars.iv.next440, %3
   br i1 %6, label %.lr.ph393, label %._crit_edge394, !llvm.loop !182
 
-._crit_edge394:                                   ; preds = %.lr.ph393, %bb.ar, %._crit_edge390.a
-  %.val285510 = phi ptr [ %i.lp, %bb.ar ], [ %i.qz, %._crit_edge390.a ], [ %i.qz, %.lr.ph393 ] ; 2 uses
+._crit_edge394:                                   ; preds = %.lr.ph393, %bb.ar, %._crit_edge390
+  %.val285510 = phi ptr [ %i.lp, %bb.ar ], [ %i.qz, %._crit_edge390 ], [ %i.qz, %.lr.ph393 ] ; 2 uses
   %.not.i324 = icmp eq ptr %.val285510, null
   br i1 %.not.i324, label %Vec_IntFree.exit325, label %bb.bl
 
@@ -633,6 +637,9 @@ declare noundef i32 @fputc(i32 noundef, ptr noundef captures(none)) local_unname
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #1
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umin.i32(i32, i32) #19
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
 declare void @llvm.assume(i1 noundef) #26
