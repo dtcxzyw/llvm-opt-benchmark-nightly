@@ -202,10 +202,6 @@ bb.a:
   %i.g = load <8 x i32>, ptr %.sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.4.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.0..sroa.311.sroa.3.0..sroa.311.0..sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx., align 8 ; 3 uses
   %.sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.4.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.0..sroa.311.sroa.3.0..sroa.311.0..sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 232
   %i.h = load <8 x i32>, ptr %.sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.4.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.0..sroa.311.sroa.3.0..sroa.311.0..sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx, align 8 ; 3 uses
-  %.sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.4.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.0..sroa.311.sroa.3.0..sroa.311.0..sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 264
-  %.sroa.311.sroa.3.sroa.3.sroa.3.sroa.4.0..sroa.311.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.0..sroa.311.sroa.3.0..sroa.311.0..sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 280
-  %3 = load <4 x i32>, ptr %.sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.4.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.0..sroa.311.sroa.3.0..sroa.311.0..sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx, align 8
-  %4 = load <2 x i32>, ptr %.sroa.311.sroa.3.sroa.3.sroa.3.sroa.4.0..sroa.311.sroa.3.sroa.3.sroa.3.0..sroa.311.sroa.3.sroa.3.0..sroa.311.sroa.3.0..sroa.311.0..sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx, align 8
   %.sroa.311.sroa.3.sroa.3.sroa.4.0..sroa.311.sroa.3.sroa.3.0..sroa.311.sroa.3.0..sroa.311.0..sroa_idx.sroa_idx.sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 288
   %i.i = load <2 x i32>, ptr %.sroa.311.sroa.3.sroa.3.sroa.4.0..sroa.311.sroa.3.sroa.3.0..sroa.311.sroa.3.0..sroa.311.0..sroa_idx.sroa_idx.sroa_idx.sroa_idx, align 8 ; 2 uses
   %.sroa.311.sroa.3.sroa.4.0..sroa.311.sroa.3.0..sroa.311.0..sroa_idx.sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 296
@@ -214,11 +210,11 @@ bb.a:
   %i.k = load <4 x i32>, ptr %.sroa.311.sroa.4.0..sroa.311.0..sroa_idx.sroa_idx, align 8
   %i.l = icmp eq i64 %.sroa.09.0.copyload, -1
   %i.m = shufflevector <4 x i32> %i.j, <4 x i32> poison, <2 x i32> <i32 0, i32 1>
-  %5 = shufflevector <4 x i32> %3, <4 x i32> poison, <6 x i32> <i32 0, i32 1, i32 2, i32 3, i32 poison, i32 poison>
-  %6 = shufflevector <2 x i32> %4, <2 x i32> poison, <6 x i32> <i32 0, i32 1, i32 poison, i32 poison, i32 poison, i32 poison>
-  %7 = shufflevector <6 x i32> %5, <6 x i32> %6, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 6, i32 7, i32 poison, i32 poison> ; 2 uses
+  %3 = getelementptr i8, ptr %2, i64 264
+  %4 = load <6 x i32>, ptr %3, align 8
+  %5 = shufflevector <6 x i32> %4, <6 x i32> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 poison, i32 poison> ; 2 uses
   %i.n = shufflevector <2 x i32> %i.i, <2 x i32> poison, <8 x i32> <i32 0, i32 1, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
-  %i.o = shufflevector <8 x i32> %7, <8 x i32> %i.n, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 8, i32 9>
+  %i.o = shufflevector <8 x i32> %5, <8 x i32> %i.n, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 8, i32 9>
   br i1 %i.l, label %_RNvMsJ_NtCslNEiUQgeYIG_3syn10punctuatedINtB5_4PairNtNtB7_4data5FieldNtNtB7_5token5CommaE10into_tupleCsjC6L45rRwEx_13libcst_derive.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -238,7 +234,7 @@ bb.b:                                             ; preds = %bb.a
   %i.u = shufflevector <8 x i32> %i.f, <8 x i32> %i.g, <8 x i32> <i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13>
   %i.v = shufflevector <8 x i32> %i.g, <8 x i32> %i.h, <8 x i32> <i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13>
   %i.w = shufflevector <8 x i32> %i.h, <8 x i32> poison, <8 x i32> <i32 6, i32 7, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
-  %i.x = shufflevector <8 x i32> %i.w, <8 x i32> %7, <8 x i32> <i32 0, i32 1, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13>
+  %i.x = shufflevector <8 x i32> %i.w, <8 x i32> %5, <8 x i32> <i32 0, i32 1, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13>
   br label %_RNvMsJ_NtCslNEiUQgeYIG_3syn10punctuatedINtB5_4PairNtNtB7_4data5FieldNtNtB7_5token5CommaE10into_tupleCsjC6L45rRwEx_13libcst_derive.exit
 
 _RNvMsJ_NtCslNEiUQgeYIG_3syn10punctuatedINtB5_4PairNtNtB7_4data5FieldNtNtB7_5token5CommaE10into_tupleCsjC6L45rRwEx_13libcst_derive.exit: ; preds = %bb.a, %bb.b
