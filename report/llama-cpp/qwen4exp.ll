@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.h
   %i.al = icmp eq i64 %i.t, 0                     ; 3 uses
   %.idx.i.i.i.i.i.i.i85 = shl nuw nsw i64 %i.t, 3 ; 3 uses
   %i.am = getelementptr i8, ptr %1, i64 24        ; 3 uses
-  %i.an = icmp ugt i32 %.fr157, 1                 ; 2 uses
+  %i.an = icmp ugt i32 %.fr157, 1
   %.not79119 = icmp ult i32 %.fr157, 2
   %i.ao = getelementptr inbounds nuw i8, ptr %i.b, i64 29352 ; 3 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %i.b, i64 29672 ; 3 uses
@@ -250,7 +250,7 @@ _ZNSt6vectorIlSaIlEEC2EmRKS0_.exit.us:            ; preds = %_ZSt6fill_nIPlmlET_
 
 .lr.ph123.split:                                  ; preds = %.lr.ph123
   %.not159 = icmp eq i32 %.fr158, 0
-  br i1 %.not159, label %.lr.ph123.split.split, label %.lr.ph123.split.split.us.preheader
+  br i1 %.not159, label %.lr.ph123.split.split.us178, label %.lr.ph123.split.split.us.preheader
 
 .lr.ph123.split.split.us.preheader:               ; preds = %.lr.ph123.split
   %xtraiter = and i64 %i.r, 1
@@ -259,6 +259,79 @@ _ZNSt6vectorIlSaIlEEC2EmRKS0_.exit.us:            ; preds = %_ZSt6fill_nIPlmlET_
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   %lcmp.mod219 = trunc i32 %.fr158 to i1
   br label %.lr.ph123.split.split.us
+
+.lr.ph123.split.split.us178:                      ; preds = %.lr.ph123.split, %.preheader.loopexit.us
+  %.070122.us179 = phi i64 [ %29, %.preheader.loopexit.us ], [ 0, %.lr.ph123.split ] ; 3 uses
+  br i1 %.not.i.i.i.i84, label %2, label %_ZNSt6vectorIlSaIlEEC2EmRKS0_.exit.us182
+
+2:                                                ; preds = %.lr.ph123.split.split.us178
+  %3 = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ak) #21
+          to label %.noexc87.us180 unwind label %.loopexit.split.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 5 uses
+
+.noexc87.us180:                                   ; preds = %2
+  %4 = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %i.l ; 2 uses
+  store i64 0, ptr %3, align 8, !tbaa !112
+  br i1 %i.al, label %_ZNSt6vectorIlSaIlEEC2EmRKS0_.exit.us182, label %_ZSt6fill_nIPlmlET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i.us181
+
+_ZSt6fill_nIPlmlET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i.us181: ; preds = %.noexc87.us180
+  %5 = getelementptr i8, ptr %3, i64 8
+  tail call void @llvm.memset.p0.i64(ptr align 8 %5, i8 0, i64 %.idx.i.i.i.i.i.i.i85, i1 false), !tbaa !112
+  br label %_ZNSt6vectorIlSaIlEEC2EmRKS0_.exit.us182
+
+_ZNSt6vectorIlSaIlEEC2EmRKS0_.exit.us182:         ; preds = %_ZSt6fill_nIPlmlET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i.us181, %.noexc87.us180, %.lr.ph123.split.split.us178
+  %.sroa.091.0.us = phi ptr [ %3, %_ZSt6fill_nIPlmlET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i.us181 ], [ %3, %.noexc87.us180 ], [ null, %.lr.ph123.split.split.us178 ] ; 4 uses
+  %.sroa.12.0.us = phi ptr [ %4, %_ZSt6fill_nIPlmlET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i.us181 ], [ %4, %.noexc87.us180 ], [ null, %.lr.ph123.split.split.us178 ]
+  %.val.val.val.us183 = load ptr, ptr %i.am, align 8, !tbaa !606 ; 2 uses
+  %.not.i.us184 = icmp eq ptr %.val.val.val.us183, null
+  br i1 %.not.i.us184, label %.cont.us187, label %.else.us185
+
+.else.us185:                                      ; preds = %_ZNSt6vectorIlSaIlEEC2EmRKS0_.exit.us182
+  %6 = getelementptr inbounds nuw [4 x i8], ptr %.val.val.val.us183, i64 %.070122.us179
+  %.else.val.us186 = load i32, ptr %6, align 4, !tbaa !110
+  br label %.cont.us187
+
+.cont.us187:                                      ; preds = %.else.us185, %_ZNSt6vectorIlSaIlEEC2EmRKS0_.exit.us182
+  %7 = phi i32 [ %., %_ZNSt6vectorIlSaIlEEC2EmRKS0_.exit.us182 ], [ %.else.val.us186, %.else.us185 ]
+  %8 = sext i32 %7 to i64
+  store i64 %8, ptr %.sroa.091.0.us, align 8, !tbaa !112
+  %9 = mul nuw nsw i64 %.070122.us179, %i.t
+  br label %10
+
+10:                                               ; preds = %17, %.cont.us187
+  %.068111.us = phi i64 [ 1, %.cont.us187 ], [ %25, %17 ] ; 3 uses
+  %.069110.us = phi i1 [ false, %.cont.us187 ], [ %22, %17 ] ; 2 uses
+  br i1 %.069110.us, label %17, label %11
+
+11:                                               ; preds = %10
+  %12 = sub nuw nsw i64 %i.t, %.068111.us
+  %13 = load ptr, ptr %i.aj, align 8, !tbaa !296
+  %14 = getelementptr [4 x i8], ptr %13, i64 %9
+  %15 = getelementptr [4 x i8], ptr %14, i64 %12
+  %16 = load i32, ptr %15, align 4, !tbaa !110
+  br label %17
+
+17:                                               ; preds = %11, %10
+  %18 = phi i32 [ %16, %11 ], [ -1, %10 ]         ; 2 uses
+  %19 = icmp slt i32 %18, 0
+  %or.cond.us = select i1 %.069110.us, i1 true, i1 %19 ; 2 uses
+  %20 = sext i32 %18 to i64                       ; 2 uses
+  %21 = icmp eq i64 %20, %i.s
+  %22 = select i1 %or.cond.us, i1 true, i1 %21
+  %23 = select i1 %or.cond.us, i64 %i.s, i64 %20
+  %24 = getelementptr inbounds nuw [8 x i8], ptr %.sroa.091.0.us, i64 %.068111.us
+  store i64 %23, ptr %24, align 8, !tbaa !112
+  %25 = add nuw nsw i64 %.068111.us, 1            ; 2 uses
+  %exitcond176.us.not = icmp eq i64 %25, %i.l
+  br i1 %exitcond176.us.not, label %.preheader.loopexit.us, label %10, !llvm.loop !597
+
+.preheader.loopexit.us:                           ; preds = %17
+  %26 = ptrtoint ptr %.sroa.12.0.us to i64
+  %27 = ptrtoint ptr %.sroa.091.0.us to i64
+  %28 = sub i64 %26, %27
+  tail call void @_ZdlPvm(ptr noundef nonnull %.sroa.091.0.us, i64 noundef %28) #20
+  %29 = add nuw nsw i64 %.070122.us179, 1         ; 2 uses
+  %exitcond177.us.not = icmp eq i64 %29, %i.i
+  br i1 %exitcond177.us.not, label %._crit_edge124, label %.lr.ph123.split.split.us178, !llvm.loop !596
 
 .lr.ph123.split.split.us:                         ; preds = %.lr.ph123.split.split.us.preheader, %._ZNSt6vectorIlSaIlEED2Ev.exit_crit_edge.split.us.us
   %.070122.us125 = phi i64 [ %i.ed, %._ZNSt6vectorIlSaIlEED2Ev.exit_crit_edge.split.us.us ], [ 0, %.lr.ph123.split.split.us.preheader ] ; 4 uses
@@ -479,94 +552,18 @@ bb.h:                                             ; preds = %.lr.ph, %bb.b
 .cont196:                                         ; preds = %.invoke
   unreachable
 
-._crit_edge124:                                   ; preds = %._ZNSt6vectorIlSaIlEED2Ev.exit_crit_edge.split.us.us, %.preheader, %.cont.us, %.preheader107
+._crit_edge124:                                   ; preds = %._ZNSt6vectorIlSaIlEED2Ev.exit_crit_edge.split.us.us, %.preheader.loopexit.us, %.cont.us, %.preheader107
   %i.ej = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.ek = load ptr, ptr %i.ej, align 8, !tbaa !251 ; 2 uses
   %i.el = ptrtoint ptr %.sroa.097.0 to i64        ; 2 uses
   %i.em = invoke i64 @ggml_element_size(ptr noundef %i.ek)
           to label %bb.i unwind label %.loopexit.split.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
-.lr.ph123.split.split:                            ; preds = %.lr.ph123.split, %.preheader
-  %.070122 = phi i64 [ %13, %.preheader ], [ 0, %.lr.ph123.split ] ; 3 uses
-  br i1 %.not.i.i.i.i84, label %2, label %_ZNSt6vectorIlSaIlEEC2EmRKS0_.exit
-
-2:                                                ; preds = %.lr.ph123.split.split
-  %3 = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ak) #21
-          to label %.noexc87 unwind label %.loopexit.split.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 5 uses
-
-.noexc87:                                         ; preds = %2
-  %4 = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %i.l ; 2 uses
-  store i64 0, ptr %3, align 8, !tbaa !112
-  br i1 %i.al, label %_ZNSt6vectorIlSaIlEEC2EmRKS0_.exit, label %_ZSt6fill_nIPlmlET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i
-
-_ZSt6fill_nIPlmlET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i: ; preds = %.noexc87
-  %5 = getelementptr i8, ptr %3, i64 8
-  tail call void @llvm.memset.p0.i64(ptr align 8 %5, i8 0, i64 %.idx.i.i.i.i.i.i.i85, i1 false), !tbaa !112
-  br label %_ZNSt6vectorIlSaIlEEC2EmRKS0_.exit
-
-_ZNSt6vectorIlSaIlEEC2EmRKS0_.exit:               ; preds = %_ZSt6fill_nIPlmlET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i, %.noexc87, %.lr.ph123.split.split
-  %.sroa.091.0 = phi ptr [ %3, %_ZSt6fill_nIPlmlET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i ], [ %3, %.noexc87 ], [ null, %.lr.ph123.split.split ] ; 4 uses
-  %.sroa.12.0 = phi ptr [ %4, %_ZSt6fill_nIPlmlET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i ], [ %4, %.noexc87 ], [ null, %.lr.ph123.split.split ]
-  %.val.val.val = load ptr, ptr %i.am, align 8, !tbaa !606 ; 2 uses
-  %.not.i = icmp eq ptr %.val.val.val, null
-  br i1 %.not.i, label %.cont, label %.else
-
-.else:                                            ; preds = %_ZNSt6vectorIlSaIlEEC2EmRKS0_.exit
-  %6 = getelementptr inbounds nuw [4 x i8], ptr %.val.val.val, i64 %.070122
-  %.else.val = load i32, ptr %6, align 4, !tbaa !110
-  br label %.cont
-
-.cont:                                            ; preds = %_ZNSt6vectorIlSaIlEEC2EmRKS0_.exit, %.else
-  %7 = phi i32 [ %., %_ZNSt6vectorIlSaIlEEC2EmRKS0_.exit ], [ %.else.val, %.else ]
-  %8 = sext i32 %7 to i64
-  store i64 %8, ptr %.sroa.091.0, align 8, !tbaa !112
-  br i1 %i.an, label %.lr.ph112, label %.preheader
-
-.lr.ph112:                                        ; preds = %.cont
-  %9 = mul nuw nsw i64 %.070122, %i.t
-  br label %14
-
-.preheader:                                       ; preds = %21, %.cont
-  %10 = ptrtoint ptr %.sroa.12.0 to i64
-  %11 = ptrtoint ptr %.sroa.091.0 to i64
-  %12 = sub i64 %10, %11
-  tail call void @_ZdlPvm(ptr noundef nonnull %.sroa.091.0, i64 noundef %12) #20
-  %13 = add nuw nsw i64 %.070122, 1               ; 2 uses
-  %exitcond177.not = icmp eq i64 %13, %i.i
-  br i1 %exitcond177.not, label %._crit_edge124, label %.lr.ph123.split.split, !llvm.loop !596
-
 .loopexit.split.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %2, %.lr.ph123.split.us.split.split, %bb.c, %.invoke, %bb.i, %._crit_edge124, %._crit_edge
   %lpad.loopexit.split-lp213 = landingpad { ptr, i32 }
           cleanup
   %.not.i.i.i89 = icmp eq ptr %.sroa.097.0, null
   br i1 %.not.i.i.i89, label %_ZNSt6vectorIiSaIiEED2Ev.exit90, label %bb.l
-
-14:                                               ; preds = %.lr.ph112, %21
-  %.068111 = phi i64 [ 1, %.lr.ph112 ], [ %29, %21 ] ; 3 uses
-  %.069110 = phi i1 [ false, %.lr.ph112 ], [ %26, %21 ] ; 2 uses
-  br i1 %.069110, label %21, label %15
-
-15:                                               ; preds = %14
-  %16 = sub nuw nsw i64 %i.t, %.068111
-  %17 = load ptr, ptr %i.aj, align 8, !tbaa !296
-  %18 = getelementptr [4 x i8], ptr %17, i64 %9
-  %19 = getelementptr [4 x i8], ptr %18, i64 %16
-  %20 = load i32, ptr %19, align 4, !tbaa !110
-  br label %21
-
-21:                                               ; preds = %14, %15
-  %22 = phi i32 [ %20, %15 ], [ -1, %14 ]         ; 2 uses
-  %23 = icmp slt i32 %22, 0
-  %or.cond = select i1 %.069110, i1 true, i1 %23  ; 2 uses
-  %24 = sext i32 %22 to i64                       ; 2 uses
-  %25 = icmp eq i64 %24, %i.s
-  %26 = select i1 %or.cond, i1 true, i1 %25
-  %27 = select i1 %or.cond, i64 %i.s, i64 %24
-  %28 = getelementptr inbounds nuw [8 x i8], ptr %.sroa.091.0, i64 %.068111
-  store i64 %27, ptr %28, align 8, !tbaa !112
-  %29 = add nuw nsw i64 %.068111, 1               ; 2 uses
-  %exitcond176.not = icmp eq i64 %29, %i.l
-  br i1 %exitcond176.not, label %.preheader, label %14, !llvm.loop !597
 
 bb.i:                                             ; preds = %._crit_edge124
   %i.en = ptrtoint ptr %.0.i.i.i.i.i to i64
