@@ -205,7 +205,7 @@ bb.l:                                             ; preds = %bb.j
   %i.fw = shl nuw i32 1, %i.fv                    ; 4 uses
   %i.fx = trunc i64 %indvars.iv.i to i32
   %i.fy = add i32 %i.fx, -6                       ; 2 uses
-  %i.fz = shl nuw nsw i32 1, %i.fy                ; 2 uses
+  %i.fz = shl nuw nsw i32 1, %i.fy
   br i1 %.not.i.i, label %Abc_TtSwapVars.exit.i, label %.preheader120.lr.ph.i.i
 
 .preheader120.lr.ph.i.i:                          ; preds = %bb.l
@@ -216,23 +216,19 @@ bb.l:                                             ; preds = %bb.j
 
 .preheader120.us.us.preheader.i.i:                ; preds = %.preheader120.lr.ph.i.i
   %i.gc = shl i32 2, %i.fv
-  %.fr156 = freeze i32 %i.gc                      ; 3 uses
   %smax.i27.i = tail call i32 @llvm.smax.i32(i32 %i.fw, i32 1) ; 2 uses
-  %i.gd = sext i32 %.fr156 to i64                 ; 5 uses
+  %.fr = freeze i32 %i.gc                         ; 2 uses
+  %i.gd = sext i32 %.fr to i64                    ; 3 uses
   %i.ge = sext i32 %i.fw to i64                   ; 2 uses
   %i.gf = zext nneg i32 %i.fz to i64              ; 4 uses
   %wide.trip.count.i28.i = zext nneg i32 %smax.i27.i to i64 ; 5 uses
   %i.gg = shl nsw i64 %i.gb, 3
-  %umax = tail call i64 @llvm.umax.i64(i64 %i.gd, i64 1)
-  %smax = tail call i64 @llvm.smax.i64(i64 %i.gd, i64 %i.gf)
-  %i.gh = icmp slt i32 %.fr156, %i.fz
-  %umin = zext i1 %i.gh to i64                    ; 2 uses
-  %2 = or disjoint i64 %umin, %i.gd
-  %3 = sub i64 %smax, %2
-  %min.iters.check131 = icmp slt i32 %i.fw, 4
+  %2 = add nsw i64 %i.gf, -1
+  %i.gh = icmp slt i32 %i.fw, 48
+  %3 = tail call i64 @llvm.umax.i64(i64 %i.gd, i64 1)
   %invariant.op168 = add i64 %i.ge, %wide.trip.count.i28.i
   %invariant.op170 = add i64 %i.gf, %wide.trip.count.i28.i
-  %stride.check = icmp slt i32 %.fr156, 0
+  %stride.check = icmp slt i32 %.fr, 0
   %n.vec133 = and i64 %wide.trip.count.i28.i, 2147483644
   %xtraiter = and i64 %wide.trip.count.i28.i, 1
   %i.gi = icmp slt i32 %i.fw, 2
@@ -253,15 +249,14 @@ bb.l:                                             ; preds = %bb.j
   %indvars.iv146.i.i = phi i64 [ %indvars.iv.next147.i.i, %._crit_edge.us.us.i.i ], [ 0, %.preheader120.us.us.i.i ] ; 3 uses
   %gep.i30.i = getelementptr [8 x i8], ptr %invariant.gep.i29.i, i64 %indvars.iv146.i.i ; 4 uses
   %gep168.i.i = getelementptr [8 x i8], ptr %invariant.gep167.i.i, i64 %indvars.iv146.i.i ; 4 uses
-  br i1 %min.iters.check131, label %scalar.ph130.preheader, label %vector.memcheck
+  br i1 %i.gh, label %scalar.ph130.preheader, label %vector.memcheck
 
 scalar.ph130.preheader:                           ; preds = %vector.memcheck, %.preheader119.us.us.i.i
   br i1 %i.gi, label %scalar.ph130.epil.preheader, label %scalar.ph130
 
 vector.memcheck:                                  ; preds = %.preheader119.us.us.i.i
-  %i.gk = udiv i64 %3, %umax
-  %4 = add i64 %i.gk, %umin
-  %i.gl = mul i64 %4, %i.gd
+  %i.gk = udiv i64 %2, %3
+  %i.gl = mul i64 %i.gk, %i.gd
   %.reass = add i64 %i.gl, %invariant.op          ; 2 uses
   %.reass169 = add i64 %.reass, %invariant.op168
   %i.gm = shl i64 %.reass169, 3

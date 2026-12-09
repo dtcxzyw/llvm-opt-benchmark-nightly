@@ -14,7 +14,7 @@ target triple = "x86_64-pc-linux-gnu"
 %union.anon.4 = type { i64, [24 x i8] }
 
 ; Function Attrs: nounwind uwtable
-define dso_local range(i64 17, 1) i64 @CRYPTO_cts128_encrypt_block(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, ptr noundef %4, ptr noundef %5) local_unnamed_addr #0 !guid !21 {
+define dso_local range(i64 17, 1) i64 @CRYPTO_cts128_encrypt_block(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, ptr noundef %4, ptr noundef %5) local_unnamed_addr #0 !guid !19 {
 bb.a:
   %i.a = icmp ult i64 %2, 17
   br i1 %i.a, label %bb.b, label %iter.check
@@ -22,10 +22,10 @@ bb.a:
 iter.check:                                       ; preds = %bb.a
   %i.b = and i64 %2, 15                           ; 2 uses
   %.not = icmp eq i64 %i.b, 0                     ; 2 uses
-  %spec.store.select = select i1 %.not, i64 16, i64 %i.b ; 10 uses
+  %spec.store.select = select i1 %.not, i64 16, i64 %i.b ; 9 uses
   %i.c = sub nuw i64 %2, %spec.store.select       ; 3 uses
   tail call void @CRYPTO_cbc128_encrypt(ptr noundef %0, ptr noundef %1, i64 noundef %i.c, ptr noundef %3, ptr noundef %4, ptr noundef %5) #5
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 %i.c ; 14 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 %i.c ; 11 uses
   %min.iters.check = icmp samesign ult i64 %spec.store.select, 4
   br i1 %min.iters.check, label %vec.epilog.scalar.ph.preheader, label %vector.memcheck
 
@@ -40,87 +40,52 @@ vector.memcheck:                                  ; preds = %iter.check
 vector.main.loop.iter.check:                      ; preds = %vector.memcheck
   br i1 %.not, label %vector.body, label %vec.epilog.ph
 
-vector.body:                                      ; preds = %vector.main.loop.iter.check, %vector.body
-  %index = phi i64 [ %index.next, %vector.body ], [ 0, %vector.main.loop.iter.check ] ; 3 uses
-  %6 = getelementptr inbounds nuw i8, ptr %i.d, i64 %index
-  %wide.load = load <16 x i8>, ptr %6, align 1, !tbaa !10, !alias.scope !22
-  %7 = getelementptr inbounds nuw i8, ptr %4, i64 %index ; 2 uses
-  %wide.load37 = load <16 x i8>, ptr %7, align 1, !tbaa !10, !alias.scope !23, !noalias !22
+vector.body:                                      ; preds = %vector.main.loop.iter.check
+  %wide.load = load <16 x i8>, ptr %i.d, align 1, !tbaa !10, !alias.scope !20
+  %wide.load37 = load <16 x i8>, ptr %4, align 1, !tbaa !10, !alias.scope !21, !noalias !20
   %i.g = xor <16 x i8> %wide.load37, %wide.load
-  store <16 x i8> %i.g, ptr %7, align 1, !tbaa !10, !alias.scope !23, !noalias !22
-  %index.next = add nuw i64 %index, 16            ; 2 uses
-  %8 = icmp eq i64 %index.next, %spec.store.select
-  br i1 %8, label %middle.block, label %vector.body, !llvm.loop !18
+  store <16 x i8> %i.g, ptr %4, align 1, !tbaa !10, !alias.scope !21, !noalias !20
+  br label %middle.block
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check
-  %n.vec38 = and i64 %spec.store.select, 28       ; 8 uses
-  %wide.load40.a = load <4 x i8>, ptr %i.d, align 1, !tbaa !10, !alias.scope !22
-  %wide.load41 = load <4 x i8>, ptr %4, align 1, !tbaa !10, !alias.scope !23, !noalias !22
+  %n.vec38 = and i64 %spec.store.select, 28       ; 5 uses
+  %wide.load40.a = load <4 x i8>, ptr %i.d, align 1, !tbaa !10, !alias.scope !20
+  %wide.load41 = load <4 x i8>, ptr %4, align 1, !tbaa !10, !alias.scope !21, !noalias !20
   %i.h = xor <4 x i8> %wide.load41, %wide.load40.a
-  store <4 x i8> %i.h, ptr %4, align 1, !tbaa !10, !alias.scope !23, !noalias !22
+  store <4 x i8> %i.h, ptr %4, align 1, !tbaa !10, !alias.scope !21, !noalias !20
   %i.i = icmp eq i64 %n.vec38, 4
   br i1 %i.i, label %vec.epilog.middle.block, label %vec.epilog.vector.body.1
 
 vec.epilog.vector.body.1:                         ; preds = %vec.epilog.ph
   %i.j = getelementptr inbounds nuw i8, ptr %i.d, i64 4
-  %wide.load40.1.a = load <4 x i8>, ptr %i.j, align 1, !tbaa !10, !alias.scope !22
+  %wide.load40.1.a = load <4 x i8>, ptr %i.j, align 1, !tbaa !10, !alias.scope !20
   %i.k = getelementptr inbounds nuw i8, ptr %4, i64 4 ; 2 uses
-  %wide.load41.1 = load <4 x i8>, ptr %i.k, align 1, !tbaa !10, !alias.scope !23, !noalias !22
+  %wide.load41.1 = load <4 x i8>, ptr %i.k, align 1, !tbaa !10, !alias.scope !21, !noalias !20
   %i.l = xor <4 x i8> %wide.load41.1, %wide.load40.1.a
-  store <4 x i8> %i.l, ptr %i.k, align 1, !tbaa !10, !alias.scope !23, !noalias !22
+  store <4 x i8> %i.l, ptr %i.k, align 1, !tbaa !10, !alias.scope !21, !noalias !20
   %i.m = icmp eq i64 %n.vec38, 8
   br i1 %i.m, label %vec.epilog.middle.block, label %vec.epilog.vector.body.2
 
 vec.epilog.vector.body.2:                         ; preds = %vec.epilog.vector.body.1
   %i.n = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %wide.load40.2.a = load <4 x i8>, ptr %i.n, align 1, !tbaa !10, !alias.scope !22
+  %wide.load40.2.a = load <4 x i8>, ptr %i.n, align 1, !tbaa !10, !alias.scope !20
   %i.o = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
-  %wide.load41.2 = load <4 x i8>, ptr %i.o, align 1, !tbaa !10, !alias.scope !23, !noalias !22
+  %wide.load41.2 = load <4 x i8>, ptr %i.o, align 1, !tbaa !10, !alias.scope !21, !noalias !20
   %i.p = xor <4 x i8> %wide.load41.2, %wide.load40.2.a
-  store <4 x i8> %i.p, ptr %i.o, align 1, !tbaa !10, !alias.scope !23, !noalias !22
+  store <4 x i8> %i.p, ptr %i.o, align 1, !tbaa !10, !alias.scope !21, !noalias !20
   %i.q = icmp eq i64 %n.vec38, 12
-  br i1 %i.q, label %vec.epilog.middle.block, label %vec.epilog.vector.body.3
+  br i1 %i.q, label %vec.epilog.middle.block, label %vec.epilog.vector.body.6
 
-vec.epilog.vector.body.3:                         ; preds = %vec.epilog.vector.body.2
-  %9 = getelementptr inbounds nuw i8, ptr %i.d, i64 12
-  %wide.load40.3 = load <4 x i8>, ptr %9, align 1, !tbaa !10, !alias.scope !22
-  %10 = getelementptr inbounds nuw i8, ptr %4, i64 12 ; 2 uses
-  %wide.load41.3 = load <4 x i8>, ptr %10, align 1, !tbaa !10, !alias.scope !23, !noalias !22
-  %11 = xor <4 x i8> %wide.load41.3, %wide.load40.3
-  store <4 x i8> %11, ptr %10, align 1, !tbaa !10, !alias.scope !23, !noalias !22
-  %12 = icmp eq i64 %n.vec38, 16
-  br i1 %12, label %vec.epilog.middle.block, label %vec.epilog.vector.body.4
-
-vec.epilog.vector.body.4:                         ; preds = %vec.epilog.vector.body.3
-  %13 = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  %wide.load40.4 = load <4 x i8>, ptr %13, align 1, !tbaa !10, !alias.scope !22
-  %14 = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
-  %wide.load41.4 = load <4 x i8>, ptr %14, align 1, !tbaa !10, !alias.scope !23, !noalias !22
-  %15 = xor <4 x i8> %wide.load41.4, %wide.load40.4
-  store <4 x i8> %15, ptr %14, align 1, !tbaa !10, !alias.scope !23, !noalias !22
-  %16 = icmp eq i64 %n.vec38, 20
-  br i1 %16, label %vec.epilog.middle.block, label %vec.epilog.vector.body.5
-
-vec.epilog.vector.body.5:                         ; preds = %vec.epilog.vector.body.4
-  %17 = getelementptr inbounds nuw i8, ptr %i.d, i64 20
-  %wide.load40.5 = load <4 x i8>, ptr %17, align 1, !tbaa !10, !alias.scope !22
-  %18 = getelementptr inbounds nuw i8, ptr %4, i64 20 ; 2 uses
-  %wide.load41.5 = load <4 x i8>, ptr %18, align 1, !tbaa !10, !alias.scope !23, !noalias !22
-  %19 = xor <4 x i8> %wide.load41.5, %wide.load40.5
-  store <4 x i8> %19, ptr %18, align 1, !tbaa !10, !alias.scope !23, !noalias !22
-  %20 = icmp eq i64 %n.vec38, 24
-  br i1 %20, label %vec.epilog.middle.block, label %vec.epilog.vector.body.6
-
-vec.epilog.vector.body.6:                         ; preds = %vec.epilog.vector.body.5
-  %i.r = getelementptr inbounds nuw i8, ptr %i.d, i64 24
-  %wide.load40.6 = load <4 x i8>, ptr %i.r, align 1, !tbaa !10, !alias.scope !22
-  %i.s = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 2 uses
-  %wide.load41.6 = load <4 x i8>, ptr %i.s, align 1, !tbaa !10, !alias.scope !23, !noalias !22
+vec.epilog.vector.body.6:                         ; preds = %vec.epilog.vector.body.2
+  %i.r = getelementptr inbounds nuw i8, ptr %i.d, i64 12
+  %wide.load40.6 = load <4 x i8>, ptr %i.r, align 1, !tbaa !10, !alias.scope !20
+  %i.s = getelementptr inbounds nuw i8, ptr %4, i64 12 ; 2 uses
+  %wide.load41.6 = load <4 x i8>, ptr %i.s, align 1, !tbaa !10, !alias.scope !21, !noalias !20
   %i.t = xor <4 x i8> %wide.load41.6, %wide.load40.6
-  store <4 x i8> %i.t, ptr %i.s, align 1, !tbaa !10, !alias.scope !23, !noalias !22
+  store <4 x i8> %i.t, ptr %i.s, align 1, !tbaa !10, !alias.scope !21, !noalias !20
   br label %vec.epilog.middle.block
 
-vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body.6, %vec.epilog.vector.body.5, %vec.epilog.vector.body.4, %vec.epilog.vector.body.3, %vec.epilog.vector.body.2, %vec.epilog.vector.body.1, %vec.epilog.ph
+vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body.6, %vec.epilog.vector.body.2, %vec.epilog.vector.body.1, %vec.epilog.ph
   %cmp.n43 = icmp eq i64 %spec.store.select, %n.vec38
   br i1 %cmp.n43, label %middle.block, label %vec.epilog.scalar.ph.preheader
 
@@ -142,7 +107,7 @@ vec.epilog.scalar.ph.prol:                        ; preds = %vec.epilog.scalar.p
   %i.z = add nuw nsw i64 %.034.prol, 1            ; 2 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %vec.epilog.scalar.ph.prol.loopexit, label %vec.epilog.scalar.ph.prol, !llvm.loop !19
+  br i1 %prol.iter.cmp.not, label %vec.epilog.scalar.ph.prol.loopexit, label %vec.epilog.scalar.ph.prol, !llvm.loop !17
 
 vec.epilog.scalar.ph.prol.loopexit:               ; preds = %vec.epilog.scalar.ph.prol, %vec.epilog.scalar.ph.preheader
   %.034.unr = phi i64 [ %.034.ph, %vec.epilog.scalar.ph.preheader ], [ %i.z, %vec.epilog.scalar.ph.prol ]
@@ -181,9 +146,9 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   store i8 %i.ay, ptr %i.aw, align 1, !tbaa !10
   %i.az = add nuw nsw i64 %.034, 4                ; 2 uses
   %exitcond.not.3 = icmp eq i64 %i.az, %spec.store.select
-  br i1 %exitcond.not.3, label %middle.block, label %vec.epilog.scalar.ph, !llvm.loop !20
+  br i1 %exitcond.not.3, label %middle.block, label %vec.epilog.scalar.ph, !llvm.loop !18
 
-middle.block:                                     ; preds = %vector.body, %vec.epilog.scalar.ph.prol.loopexit, %vec.epilog.scalar.ph, %vec.epilog.middle.block
+middle.block:                                     ; preds = %vec.epilog.scalar.ph.prol.loopexit, %vec.epilog.scalar.ph, %vector.body, %vec.epilog.middle.block
   %i.ba = getelementptr inbounds nuw i8, ptr %1, i64 %i.c ; 2 uses
   tail call void %5(ptr noundef nonnull %4, ptr noundef nonnull %4, ptr noundef %3) #5
   %i.bb = getelementptr inbounds i8, ptr %i.ba, i64 -16 ; 2 uses
@@ -208,7 +173,7 @@ declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr no
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 
 ; Function Attrs: nounwind uwtable
-define dso_local range(i64 16, 1) i64 @CRYPTO_nistcts128_encrypt_block(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, ptr noundef %4, ptr noundef %5) local_unnamed_addr #0 !guid !26 {
+define dso_local range(i64 16, 1) i64 @CRYPTO_nistcts128_encrypt_block(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, ptr noundef %4, ptr noundef %5) local_unnamed_addr #0 !guid !24 {
 bb.a:
   %i.a = icmp ult i64 %2, 16
   br i1 %i.a, label %bb.f, label %bb.b
@@ -263,7 +228,7 @@ bb.d:                                             ; preds = %bb.d, %.new
   %i.ad = add nuw nsw i64 %.035, 4                ; 2 uses
   %niter.next.3 = add i64 %niter, 4               ; 2 uses
   %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter
-  br i1 %niter.ncmp.3, label %.unr-lcssa, label %bb.d, !llvm.loop !24
+  br i1 %niter.ncmp.3, label %.unr-lcssa, label %bb.d, !llvm.loop !22
 
 .unr-lcssa:                                       ; preds = %bb.d
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
@@ -287,7 +252,7 @@ bb.e:                                             ; preds = %bb.e, %.epil.prehea
   %i.aj = add nuw nsw i64 %.035.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %.epilog-lcssa, label %bb.e, !llvm.loop !25
+  br i1 %epil.iter.cmp.not, label %.epilog-lcssa, label %bb.e, !llvm.loop !23
 
 .epilog-lcssa:                                    ; preds = %bb.e, %.unr-lcssa
   %i.ak = getelementptr inbounds nuw i8, ptr %1, i64 %i.c
@@ -303,7 +268,7 @@ bb.f:                                             ; preds = %bb.b, %bb.a, %.epil
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local range(i64 17, 1) i64 @CRYPTO_cts128_encrypt(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, ptr noundef %4, ptr nofree noundef readonly captures(none) %5) local_unnamed_addr #0 !guid !27 {
+define dso_local range(i64 17, 1) i64 @CRYPTO_cts128_encrypt(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, ptr noundef %4, ptr nofree noundef readonly captures(none) %5) local_unnamed_addr #0 !guid !25 {
 bb.a:
   %6 = alloca %union.anon, align 8                ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #5
@@ -337,7 +302,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #3
 
 ; Function Attrs: nounwind uwtable
-define dso_local range(i64 16, 1) i64 @CRYPTO_nistcts128_encrypt(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, ptr noundef %4, ptr nofree noundef readonly captures(none) %5) local_unnamed_addr #0 !guid !28 {
+define dso_local range(i64 16, 1) i64 @CRYPTO_nistcts128_encrypt(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, ptr noundef %4, ptr nofree noundef readonly captures(none) %5) local_unnamed_addr #0 !guid !26 {
 bb.a:
   %6 = alloca %union.anon.0, align 8              ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #5
@@ -370,7 +335,7 @@ bb.d:                                             ; preds = %bb.b, %bb.a, %bb.c
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local range(i64 33, 16) i64 @CRYPTO_cts128_decrypt_block(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, ptr noundef %4, ptr noundef %5) local_unnamed_addr #0 !guid !33 {
+define dso_local range(i64 33, 16) i64 @CRYPTO_cts128_decrypt_block(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, ptr noundef %4, ptr noundef %5) local_unnamed_addr #0 !guid !30 {
 bb.a:
   %i.a = ptrtoaddr ptr %4 to i64                  ; 3 uses
   %6 = alloca %union.anon.1, align 16             ; 36 uses
@@ -381,7 +346,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = and i64 %2, 15                           ; 2 uses
   %.not67 = icmp eq i64 %i.c, 0                   ; 2 uses
-  %spec.store.select = select i1 %.not67, i64 16, i64 %i.c ; 10 uses
+  %spec.store.select = select i1 %.not67, i64 16, i64 %i.c ; 9 uses
   %i.d = add nuw nsw i64 %spec.store.select, 16   ; 3 uses
   %.not = icmp eq i64 %2, %i.d
   br i1 %.not, label %iter.check, label %bb.c
@@ -413,24 +378,20 @@ iter.check:                                       ; preds = %bb.b, %bb.c
   %rt.conflict75 = and i1 %rt.bound073, %rt.bound174
   %rt.conflict.all76 = or i1 %rt.conflict.all, %rt.conflict75
   %rt.guard = freeze i1 %rt.conflict.all76
-  br i1 %rt.guard, label %iter.check.rtscalar, label %iter.check.rtvec, !prof !34
+  br i1 %rt.guard, label %iter.check.rtscalar, label %iter.check.rtvec, !prof !31
 
 vector.main.loop.iter.check:                      ; preds = %iter.check.rtcont
   br i1 %.not67, label %vector.body, label %vec.epilog.ph
 
-vector.body:                                      ; preds = %vector.main.loop.iter.check, %vector.body
-  %index = phi i64 [ %index.next, %vector.body ], [ 0, %vector.main.loop.iter.check ] ; 2 uses
-  %7 = add nuw i64 %index, 16                     ; 3 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %6, i64 %7
+vector.body:                                      ; preds = %vector.main.loop.iter.check
+  %i.k = getelementptr inbounds nuw i8, ptr %6, i64 16
   %wide.load = load <16 x i8>, ptr %i.k, align 16, !tbaa !10
-  %i.l = getelementptr inbounds nuw i8, ptr %.046, i64 %7
+  %i.l = getelementptr inbounds nuw i8, ptr %.046, i64 16
   %wide.load60 = load <16 x i8>, ptr %i.l, align 1, !tbaa !10
   %i.m = xor <16 x i8> %wide.load60, %wide.load
-  %i.n = getelementptr inbounds nuw i8, ptr %.047, i64 %7
+  %i.n = getelementptr inbounds nuw i8, ptr %.047, i64 16
   store <16 x i8> %i.m, ptr %i.n, align 1, !tbaa !10
-  %index.next = add nuw i64 %index, 16            ; 2 uses
-  %8 = icmp eq i64 %index.next, %spec.store.select
-  br i1 %8, label %._crit_edge, label %vector.body, !llvm.loop !29
+  br label %._crit_edge
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check
   %n.vec61 = and i64 %spec.store.select, 28       ; 3 uses
@@ -449,7 +410,7 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   store <4 x i8> %i.s, ptr %i.t, align 1, !tbaa !10
   %index.next65 = add nuw i64 %index62, 4         ; 2 uses
   %i.u = icmp eq i64 %index.next65, %n.vec61
-  br i1 %i.u, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !30
+  br i1 %i.u, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !27
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
   %cmp.n66 = icmp eq i64 %spec.store.select, %n.vec61
@@ -477,7 +438,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %i.ae = add nuw nsw i64 %.152.prol, 1           ; 2 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.lr.ph.prol.loopexit, label %.lr.ph.prol, !llvm.loop !31
+  br i1 %prol.iter.cmp.not, label %.lr.ph.prol.loopexit, label %.lr.ph.prol, !llvm.loop !28
 
 .lr.ph.prol.loopexit:                             ; preds = %.lr.ph.prol, %.lr.ph.preheader
   %.152.unr = phi i64 [ %.152.ph, %.lr.ph.preheader ], [ %i.ae, %.lr.ph.prol ]
@@ -519,9 +480,9 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   store i8 %i.bf, ptr %i.bg, align 1, !tbaa !10
   %i.bh = add nuw nsw i64 %.152, 4                ; 2 uses
   %exitcond.not.3 = icmp eq i64 %i.bh, %i.d
-  br i1 %exitcond.not.3, label %._crit_edge, label %.lr.ph, !llvm.loop !32
+  br i1 %exitcond.not.3, label %._crit_edge, label %.lr.ph, !llvm.loop !29
 
-._crit_edge:                                      ; preds = %vector.body, %.lr.ph.prol.loopexit, %.lr.ph, %vec.epilog.middle.block
+._crit_edge:                                      ; preds = %.lr.ph.prol.loopexit, %.lr.ph, %vector.body, %vec.epilog.middle.block
   %i.bi = add i64 %2, 16
   br label %bb.d
 
@@ -730,7 +691,7 @@ iter.check.rtcont:                                ; preds = %iter.check.rtscalar
 declare void @CRYPTO_cbc128_decrypt(ptr noundef, ptr noundef, i64 noundef, ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define dso_local noundef i64 @CRYPTO_nistcts128_decrypt_block(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, ptr noundef %4, ptr noundef %5) local_unnamed_addr #0 !guid !37 {
+define dso_local noundef i64 @CRYPTO_nistcts128_decrypt_block(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, ptr noundef %4, ptr noundef %5) local_unnamed_addr #0 !guid !35 {
 bb.a:
   %6 = alloca %union.anon.2, align 8              ; 29 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #5
@@ -1016,7 +977,7 @@ bb.e:                                             ; preds = %bb.d
   %i.gl = add nuw nsw i64 %.165, 4                ; 2 uses
   %niter.next.3 = add i64 %niter, 4               ; 2 uses
   %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter
-  br i1 %niter.ncmp.3, label %._crit_edge.unr-lcssa, label %.lr.ph, !llvm.loop !35
+  br i1 %niter.ncmp.3, label %._crit_edge.unr-lcssa, label %.lr.ph, !llvm.loop !33
 
 ._crit_edge.unr-lcssa:                            ; preds = %.lr.ph
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
@@ -1041,7 +1002,7 @@ bb.e:                                             ; preds = %bb.d
   %i.gs = add nuw nsw i64 %.165.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %._crit_edge, label %.lr.ph.epil, !llvm.loop !36
+  br i1 %epil.iter.cmp.not, label %._crit_edge, label %.lr.ph.epil, !llvm.loop !34
 
 ._crit_edge:                                      ; preds = %.lr.ph.epil, %._crit_edge.unr-lcssa
   %i.gt = add i64 %2, 16
@@ -1054,7 +1015,7 @@ bb.f:                                             ; preds = %bb.a, %._crit_edge,
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local range(i64 17, 1) i64 @CRYPTO_cts128_decrypt(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, ptr noundef %4, ptr nofree noundef readonly captures(none) %5) local_unnamed_addr #0 !guid !38 {
+define dso_local range(i64 17, 1) i64 @CRYPTO_cts128_decrypt(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, ptr noundef %4, ptr nofree noundef readonly captures(none) %5) local_unnamed_addr #0 !guid !36 {
 bb.a:
   %6 = alloca %union.anon.3, align 8              ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #5
@@ -1095,7 +1056,7 @@ bb.e:                                             ; preds = %bb.a, %bb.d
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local range(i64 16, 1) i64 @CRYPTO_nistcts128_decrypt(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, ptr noundef %4, ptr nofree noundef readonly captures(none) %5) local_unnamed_addr #0 !guid !39 {
+define dso_local range(i64 16, 1) i64 @CRYPTO_nistcts128_decrypt(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, ptr noundef %4, ptr nofree noundef readonly captures(none) %5) local_unnamed_addr #0 !guid !37 {
 bb.a:
   %6 = alloca %union.anon.4, align 8              ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #5
@@ -1166,33 +1127,31 @@ attributes #5 = { nounwind }
 !8 = !{!"__libc_errno", !7, i64 0}
 !9 = !{!8, !7, i64 0}
 !10 = !{!6, !6, i64 0}
-!11 = !{!"llvm.loop.mustprogress"}
-!12 = !{!"llvm.loop.isvectorized", i32 1}
-!13 = !{!"llvm.loop.unroll.runtime.disable"}
-!14 = !{!"llvm.loop.unroll.disable"}
-!15 = distinct !{!15, i1 false, !"LVerDomain"}
-!16 = distinct !{!16, !15}
-!17 = distinct !{!17, !15}
-!18 = distinct !{!18, !11, !12, !13}
-!19 = distinct !{!19, !14}
-!20 = distinct !{!20, !11, !12}
-!21 = !{i64 -4705603323434792178}
-!22 = !{!16}
-!23 = !{!17}
-!24 = distinct !{!24, !11}
-!25 = distinct !{!25, !14}
-!26 = !{i64 -6537106847274388862}
-!27 = !{i64 2822430014626199680}
-!28 = !{i64 3907590067032050063}
-!29 = distinct !{!29, !11, !12, !13}
-!30 = distinct !{!30, !11, !12, !13}
-!31 = distinct !{!31, !14}
-!32 = distinct !{!32, !11, !12}
-!33 = !{i64 -4945019628986680595}
-!34 = !{!"branch_weights", i32 1, i32 1048575}
-!35 = distinct !{!35, !11}
-!36 = distinct !{!36, !14}
-!37 = !{i64 -8573067407926350855}
-!38 = !{i64 -6351352949024253435}
-!39 = !{i64 1176982405166135492}
+!11 = !{!"llvm.loop.unroll.disable"}
+!12 = !{!"llvm.loop.mustprogress"}
+!13 = !{!"llvm.loop.isvectorized", i32 1}
+!14 = distinct !{!14, i1 false, !"LVerDomain"}
+!15 = distinct !{!15, !14}
+!16 = distinct !{!16, !14}
+!17 = distinct !{!17, !11}
+!18 = distinct !{!18, !12, !13}
+!19 = !{i64 -4705603323434792178}
+!20 = !{!15}
+!21 = !{!16}
+!22 = distinct !{!22, !12}
+!23 = distinct !{!23, !11}
+!24 = !{i64 -6537106847274388862}
+!25 = !{i64 2822430014626199680}
+!26 = !{i64 3907590067032050063}
+!27 = distinct !{!27, !12, !13, !32}
+!28 = distinct !{!28, !11}
+!29 = distinct !{!29, !12, !13}
+!30 = !{i64 -4945019628986680595}
+!31 = !{!"branch_weights", i32 1, i32 1048575}
+!32 = !{!"llvm.loop.unroll.runtime.disable"}
+!33 = distinct !{!33, !12}
+!34 = distinct !{!34, !11}
+!35 = !{i64 -8573067407926350855}
+!36 = !{i64 -6351352949024253435}
+!37 = !{i64 1176982405166135492}
 end_hunk_0

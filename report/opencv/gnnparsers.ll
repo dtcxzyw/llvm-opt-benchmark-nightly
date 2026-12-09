@@ -204,22 +204,30 @@ _ZNSt6vectorIiSaIiEE5clearEv.exit:                ; preds = %_ZNSt6vectorIN2cv5R
   %i.dg = tail call i32 @llvm.smax.i32(i32 %i.cd, i32 6)
   %smax = add nsw i32 %i.dg, -5
   %i.dh = zext nneg i32 %i.cd to i64
+  %23 = zext nneg i32 %reass.mul4.i.i113 to i64
   %wide.trip.count385 = zext nneg i32 %smax to i64
   br label %.preheader292.split.us.preheader
 
 .preheader292.split.us.preheader:                 ; preds = %.split345.us, %_ZNSt6vectorIiSaIiEE5clearEv.exit
-  %.089352 = phi i32 [ 0, %_ZNSt6vectorIiSaIiEE5clearEv.exit ], [ %41, %.split345.us ] ; 9 uses
+  %indvars.iv393 = phi i64 [ 0, %_ZNSt6vectorIiSaIiEE5clearEv.exit ], [ %indvars.iv.next394, %.split345.us ] ; 8 uses
   %.sroa.18.0351 = phi ptr [ null, %_ZNSt6vectorIiSaIiEE5clearEv.exit ], [ %.sroa.18.4.us, %.split345.us ]
   %.sroa.11.0350 = phi ptr [ null, %_ZNSt6vectorIiSaIiEE5clearEv.exit ], [ %.sroa.11.4.us, %.split345.us ]
   %.sroa.0241.0349 = phi ptr [ null, %_ZNSt6vectorIiSaIiEE5clearEv.exit ], [ %.sroa.0241.4.us, %.split345.us ]
-  %reass.mul.i.i = add nuw nsw i32 %.089352, 676
-  %i.di = urem i32 %.089352, 13
+  %24 = trunc nuw nsw i64 %indvars.iv393 to i32   ; 2 uses
+  %i.di = urem i32 %24, 13
   %i.dj = uitofp nneg i32 %i.di to float
-  %i.dk = udiv i32 %.089352, 13
+  %i.dk = udiv i32 %24, 13
   %i.dl = uitofp nneg i32 %i.dk to float
-  %23 = add nuw nsw i32 %.089352, 169
-  %reass.mul.i = add nuw nsw i32 %.089352, 507
-  %reass.mul.i121 = add nuw nsw i32 %.089352, 338
+  %25 = getelementptr [4 x i8], ptr %i.df, i64 %indvars.iv393
+  %26 = getelementptr i8, ptr %25, i64 2704
+  %invariant.gep492 = getelementptr inbounds nuw [4 x i8], ptr %i.df, i64 %indvars.iv393
+  %27 = getelementptr inbounds nuw [4 x i8], ptr %i.df, i64 %indvars.iv393
+  %28 = getelementptr inbounds nuw i8, ptr %27, i64 676
+  %29 = getelementptr [4 x i8], ptr %i.df, i64 %indvars.iv393
+  %30 = getelementptr i8, ptr %29, i64 2028
+  %31 = getelementptr [4 x i8], ptr %i.df, i64 %indvars.iv393
+  %32 = getelementptr i8, ptr %31, i64 1352
+  %invariant.gep = getelementptr [4 x i8], ptr %i.df, i64 %indvars.iv393
   br label %.preheader292.split.us
 
 .preheader292.split.us:                           ; preds = %.preheader292.split.us.preheader, %..loopexit287_crit_edge.us
@@ -228,37 +236,26 @@ _ZNSt6vectorIiSaIiEE5clearEv.exit:                ; preds = %_ZNSt6vectorIN2cv5R
   %.sroa.11.1337.us = phi ptr [ %.sroa.11.0350, %.preheader292.split.us.preheader ], [ %.sroa.11.4.us, %..loopexit287_crit_edge.us ] ; 2 uses
   %.sroa.0241.1336.us = phi ptr [ %.sroa.0241.0349, %.preheader292.split.us.preheader ], [ %.sroa.0241.4.us, %..loopexit287_crit_edge.us ] ; 2 uses
   %i.dm = mul i64 %indvars.iv387, %i.dh           ; 2 uses
-  %24 = trunc i64 %i.dm to i32
-  %25 = mul i32 %24, 169                          ; 3 uses
-  %26 = add i32 %reass.mul.i.i, %25
-  %27 = sext i32 %26 to i64
-  %i.dn = getelementptr inbounds [4 x i8], ptr %i.df, i64 %27
+  %sext = mul i64 %i.dm, 725849473024
+  %33 = ashr exact i64 %sext, 32                  ; 3 uses
+  %i.dn = getelementptr [4 x i8], ptr %26, i64 %33
   %i.do = load float, ptr %i.dn, align 4, !tbaa !42 ; 2 uses
   %i.dp = fcmp olt float %i.do, %2
   br i1 %i.dp, label %..loopexit287_crit_edge.us, label %.lr.ph.us
 
 .lr.ph.us:                                        ; preds = %.preheader292.split.us
-  %28 = trunc nuw nsw i64 %indvars.iv387 to i32
-  %reass.mul.i.i114.us = mul i32 %reass.mul4.i.i113, %28 ; 2 uses
-  %29 = add i32 %reass.mul.i.i114.us, %.089352
-  %30 = sext i32 %29 to i64
-  %i.dq = getelementptr inbounds [4 x i8], ptr %i.df, i64 %30
+  %34 = mul nuw nsw i64 %indvars.iv387, %23       ; 2 uses
+  %i.dq = getelementptr inbounds nuw [4 x i8], ptr %invariant.gep492, i64 %34
   %i.dr = load float, ptr %i.dq, align 4, !tbaa !42
-  %31 = add i32 %23, %reass.mul.i.i114.us
-  %32 = sext i32 %31 to i64
-  %i.ds = getelementptr inbounds [4 x i8], ptr %i.df, i64 %32
+  %i.ds = getelementptr inbounds nuw [4 x i8], ptr %28, i64 %34
   %i.dt = load float, ptr %i.ds, align 4, !tbaa !42
   %i.du = load ptr, ptr %4, align 8, !tbaa !93
   %.idx = shl nuw nsw i64 %indvars.iv387, 3
   %i.dv = getelementptr inbounds nuw i8, ptr %i.du, i64 %.idx
-  %33 = add i32 %reass.mul.i, %25
-  %34 = sext i32 %33 to i64
-  %i.dw = getelementptr inbounds [4 x i8], ptr %i.df, i64 %34
+  %i.dw = getelementptr [4 x i8], ptr %30, i64 %33
   %i.dx = load float, ptr %i.dw, align 4, !tbaa !42
   %i.dy = tail call noundef float @expf(float noundef %i.dx) #14
-  %35 = add i32 %reass.mul.i121, %25
-  %36 = sext i32 %35 to i64
-  %i.dz = getelementptr inbounds [4 x i8], ptr %i.df, i64 %36
+  %i.dz = getelementptr [4 x i8], ptr %32, i64 %33
   %i.ea = load float, ptr %i.dz, align 4, !tbaa !42
   %i.eb = tail call noundef float @expf(float noundef %i.ea) #14
   %i.ec = fadd float %i.dr, %i.dj
@@ -290,12 +287,10 @@ bb.au:                                            ; preds = %.lr.ph.us, %_ZNSt6v
   %.sroa.11.2329.us = phi ptr [ %.sroa.11.1337.us, %.lr.ph.us ], [ %.sroa.11.3.us, %_ZNSt6vectorIN2cv4gapi2nn9DetectionESaIS3_EE12emplace_backIJS3_EEERS3_DpOT_.exit.us ] ; 6 uses
   %.sroa.0241.2328.us = phi ptr [ %.sroa.0241.1336.us, %.lr.ph.us ], [ %.sroa.0241.3.us, %_ZNSt6vectorIN2cv4gapi2nn9DetectionESaIS3_EE12emplace_backIJS3_EEERS3_DpOT_.exit.us ] ; 8 uses
   %i.ex = add i64 %i.ep, %indvars.iv381
-  %37 = trunc i64 %i.ex to i32
-  %reass.mul.i.i124.us = mul i32 %37, 169
-  %38 = add i32 %reass.mul.i.i124.us, %.089352
-  %39 = sext i32 %38 to i64
-  %40 = getelementptr inbounds [4 x i8], ptr %i.df, i64 %39
-  %i.ey = load float, ptr %40, align 4, !tbaa !42
+  %sext476 = mul i64 %i.ex, 725849473024
+  %35 = ashr exact i64 %sext476, 30
+  %gep = getelementptr i8, ptr %invariant.gep, i64 %35
+  %i.ey = load float, ptr %gep, align 4, !tbaa !42
   %i.ez = fmul float %i.do, %i.ey                 ; 3 uses
   %i.fa = fcmp olt float %i.ez, %2
   br i1 %i.fa, label %_ZNSt6vectorIN2cv4gapi2nn9DetectionESaIS3_EE12emplace_backIJS3_EEERS3_DpOT_.exit.us, label %bb.av
@@ -483,8 +478,8 @@ bb.bg:                                            ; preds = %bb.be
           to label %"_ZSt11stable_sortIN9__gnu_cxx17__normal_iteratorIPN2cv4gapi2nn9DetectionESt6vectorIS5_SaIS5_EEEEZNS2_9parseYoloERKNS2_3MatERKNS2_5Size_IiEEffRKS7_IfSaIfEERS7_INS2_5Rect_IiEESaISN_EERS7_IiSaIiEEE3$_0EvT_SV_T0_.exit" unwind label %bb.bd
 
 .split345.us:                                     ; preds = %..loopexit287_crit_edge.us
-  %41 = add nuw nsw i32 %.089352, 1               ; 2 uses
-  %exitcond391.not = icmp eq i32 %41, 169
+  %indvars.iv.next394 = add nuw nsw i64 %indvars.iv393, 1 ; 2 uses
+  %exitcond391.not = icmp eq i64 %indvars.iv.next394, 169
   br i1 %exitcond391.not, label %bb.az, label %.preheader292.split.us.preheader, !llvm.loop !82
 
 .split.us:                                        ; preds = %bb.ax

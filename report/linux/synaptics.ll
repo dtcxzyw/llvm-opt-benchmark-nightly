@@ -204,8 +204,8 @@ declare dso_local ptr @psmouse_from_serio(ptr noundef) local_unnamed_addr #3
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define internal fastcc void @synaptics_report_mt_data(ptr nofree noundef readonly captures(none) %0, ptr noundef %1, i32 noundef %2) unnamed_addr #0 align 16 prefalign(16) {
 bb.a:
-  %i.a = alloca [2 x ptr], align 16               ; 6 uses
-  %3 = alloca [2 x %struct.input_mt_pos], align 8 ; 12 uses
+  %i.a = alloca [2 x ptr], align 16               ; 5 uses
+  %3 = alloca [2 x %struct.input_mt_pos], align 8 ; 10 uses
   %i.b = alloca [2 x i32], align 8                ; 6 uses
   %i.c = getelementptr i8, ptr %0, i64 8
   %i.d = load ptr, ptr %i.c, align 8              ; 11 uses
@@ -221,8 +221,8 @@ bb.a:
   store i64 0, ptr %i.b, align 8, !annotation !12
   %.not = icmp eq i32 %2, 1                       ; 2 uses
   %i.h = zext i1 %.not to i32
-  %.inv = icmp sgt i32 %2, 1                      ; 2 uses
-  %i.i = select i1 %.inv, i32 2, i32 %i.h         ; 4 uses
+  %.inv = icmp slt i32 %2, 2
+  %i.i = select i1 %.inv, i32 %i.h, i32 2         ; 4 uses
   %.not58 = icmp eq i32 %i.i, 0
   br i1 %.not58, label %._crit_edge.thread, label %.lr.ph
 
@@ -243,37 +243,22 @@ bb.a:
   %i.s = sub i16 5856, %i.r
   %i.t = getelementptr inbounds nuw i8, ptr %3, i64 2
   store i16 %i.s, ptr %i.t, align 2
-  br i1 %.not, label %.lr.ph56.preheader, label %.lr.ph.1
+  br i1 %.not, label %.lr.ph56.preheader, label %.lr.ph.2
 
-.lr.ph.1:                                         ; preds = %.lr.ph
-  %4 = load i32, ptr %i.g, align 4
-  %5 = trunc i32 %4 to i16
-  %6 = getelementptr inbounds nuw i8, ptr %3, i64 4
-  store i16 %5, ptr %6, align 4
-  %7 = getelementptr i8, ptr %i.e, i64 88
-  %8 = load i32, ptr %7, align 4
-  %9 = trunc i32 %8 to i16
-  %10 = sub i16 5856, %9
-  %11 = getelementptr inbounds nuw i8, ptr %3, i64 6
-  store i16 %10, ptr %11, align 2
-  br i1 %.inv, label %.lr.ph56.preheader, label %.lr.ph.2
-
-.lr.ph.2:                                         ; preds = %.lr.ph.1
-  %12 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  %13 = load ptr, ptr %12, align 16               ; 2 uses
-  %i.u = load i32, ptr %13, align 4
+.lr.ph.2:                                         ; preds = %.lr.ph
+  %i.u = load i32, ptr %i.g, align 4
   %i.v = trunc i32 %i.u to i16
-  %i.w = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i16 %i.v, ptr %i.w, align 8
-  %i.x = getelementptr i8, ptr %13, i64 4
+  %i.w = getelementptr inbounds nuw i8, ptr %3, i64 4
+  store i16 %i.v, ptr %i.w, align 4
+  %i.x = getelementptr i8, ptr %i.e, i64 88
   %i.y = load i32, ptr %i.x, align 4
   %i.z = trunc i32 %i.y to i16
   %i.aa = sub i16 5856, %i.z
-  %i.ab = getelementptr i8, ptr %3, i64 10
+  %i.ab = getelementptr inbounds nuw i8, ptr %3, i64 6
   store i16 %i.aa, ptr %i.ab, align 2
   br label %.lr.ph56.preheader
 
-.lr.ph56.preheader:                               ; preds = %.lr.ph.2, %.lr.ph.1, %.lr.ph
+.lr.ph56.preheader:                               ; preds = %.lr.ph.2, %.lr.ph
   %i.ac = getelementptr i8, ptr %i.e, i64 32
   %i.ad = load i32, ptr %i.ac, align 8
   %i.ae = mul i32 %i.ad, 10

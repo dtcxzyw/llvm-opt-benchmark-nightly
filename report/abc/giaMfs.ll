@@ -205,7 +205,7 @@ bb.r:                                             ; preds = %bb.p
   %i.ex = shl nuw i32 1, %i.ew                    ; 4 uses
   %i.ey = add nsw i64 %indvars.iv, -6             ; 2 uses
   %i.ez = trunc nuw nsw i64 %i.ey to i32          ; 2 uses
-  %i.fa = shl nuw nsw i32 1, %i.ez                ; 2 uses
+  %i.fa = shl nuw nsw i32 1, %i.ez
   br i1 %.not.i, label %Abc_TtSwapVars.exit, label %.preheader120.lr.ph.i
 
 .preheader120.lr.ph.i:                            ; preds = %bb.r
@@ -218,23 +218,19 @@ bb.r:                                             ; preds = %bb.p
 
 .preheader120.us.us.preheader.i:                  ; preds = %.preheader120.lr.ph.i
   %i.fd = shl i32 2, %i.ew
-  %.fr112 = freeze i32 %i.fd                      ; 3 uses
   %smax.i28 = tail call i32 @llvm.smax.i32(i32 %i.ex, i32 1) ; 2 uses
-  %i.fe = sext i32 %.fr112 to i64                 ; 5 uses
+  %.fr = freeze i32 %i.fd                         ; 2 uses
+  %i.fe = sext i32 %.fr to i64                    ; 3 uses
   %i.ff = sext i32 %i.ex to i64                   ; 2 uses
   %i.fg = zext nneg i32 %i.fa to i64              ; 4 uses
   %wide.trip.count.i29 = zext nneg i32 %smax.i28 to i64 ; 5 uses
   %i.fh = shl nsw i64 %i.fc, 3
-  %umax = tail call i64 @llvm.umax.i64(i64 %i.fe, i64 1)
-  %smax = tail call i64 @llvm.smax.i64(i64 %i.fe, i64 %i.fg)
-  %i.fi = icmp slt i32 %.fr112, %i.fa
-  %umin = zext i1 %i.fi to i64                    ; 2 uses
-  %4 = or disjoint i64 %umin, %i.fe
-  %5 = sub i64 %smax, %4
-  %min.iters.check99 = icmp slt i32 %i.ex, 4
+  %4 = add nsw i64 %i.fg, -1
+  %i.fi = icmp slt i32 %i.ex, 46
+  %5 = tail call i64 @llvm.umax.i64(i64 %i.fe, i64 1)
   %invariant.op = add i64 %i.ff, %wide.trip.count.i29
   %invariant.op121 = add i64 %i.fg, %wide.trip.count.i29
-  %stride.check = icmp slt i32 %.fr112, 0
+  %stride.check = icmp slt i32 %.fr, 0
   %n.vec101 = and i64 %wide.trip.count.i29, 2147483644
   %xtraiter = and i64 %wide.trip.count.i29, 1
   %i.fj = icmp slt i32 %i.ex, 2
@@ -257,15 +253,14 @@ bb.r:                                             ; preds = %bb.p
   %indvars.iv146.i = phi i64 [ %indvars.iv.next147.i, %._crit_edge.us.us.i ], [ 0, %.preheader120.us.us.i ] ; 3 uses
   %gep.i31 = getelementptr [8 x i8], ptr %invariant.gep.i30, i64 %indvars.iv146.i ; 4 uses
   %gep168.i = getelementptr [8 x i8], ptr %invariant.gep167.i, i64 %indvars.iv146.i ; 4 uses
-  br i1 %min.iters.check99, label %scalar.ph98.preheader, label %vector.memcheck
+  br i1 %i.fi, label %scalar.ph98.preheader, label %vector.memcheck
 
 scalar.ph98.preheader:                            ; preds = %vector.memcheck, %.preheader119.us.us.i
   br i1 %i.fj, label %scalar.ph98.epil.preheader, label %scalar.ph98
 
 vector.memcheck:                                  ; preds = %.preheader119.us.us.i
-  %i.fl = udiv i64 %5, %umax
-  %6 = add i64 %i.fl, %umin
-  %i.fm = mul i64 %6, %i.fe                       ; 2 uses
+  %i.fl = udiv i64 %4, %5
+  %i.fm = mul i64 %i.fl, %i.fe                    ; 2 uses
   %.reass = add i64 %i.fm, %invariant.op
   %i.fn = shl i64 %.reass, 3
   %gep = getelementptr i8, ptr %invariant.gep, i64 %i.fn
@@ -666,9 +661,6 @@ declare i32 @llvm.umax.i32(i32, i32) #16
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare range(i32 -1, 2) i32 @llvm.scmp.i32.i32(i32, i32) #16
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.smax.i64(i64, i64) #16
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umax.i64(i64, i64) #16

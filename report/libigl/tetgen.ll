@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
-  %i.p = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 22 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 21 uses
   store i32 0, ptr %i.p, align 8, !tbaa !233
   br label %bb.f
 
@@ -278,25 +278,17 @@ bb.i:                                             ; preds = %.preheader
 
 bb.j:                                             ; preds = %.preheader
   %i.bc = tail call i32 @rand() #41
-  %i.bd = srem i32 %i.bc, 3                       ; 3 uses
+  %i.bd = srem i32 %i.bc, 3                       ; 2 uses
   %i.be = icmp sgt i32 %i.bd, 0
   %.pre82 = load i32, ptr %i.p, align 8, !tbaa !233 ; 2 uses
-  br i1 %i.be, label %.lr.ph, label %._crit_edge
+  br i1 %i.be, label %.lr.ph.1.a, label %._crit_edge
 
-.lr.ph:                                           ; preds = %bb.j
-  %3 = sext i32 %.pre82 to i64
-  %4 = getelementptr inbounds [4 x i8], ptr @_ZN10tetgenmesh8enexttblE, i64 %3
-  %5 = load i32, ptr %4, align 4, !tbaa !55       ; 3 uses
-  store i32 %5, ptr %i.p, align 8, !tbaa !233
-  %exitcond.not = icmp eq i32 %i.bd, 1
-  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph.1.a
-
-.lr.ph.1.a:                                       ; preds = %.lr.ph
-  %i.bf = sext i32 %5 to i64
+.lr.ph.1.a:                                       ; preds = %bb.j
+  %i.bf = sext i32 %.pre82 to i64
   %i.bg = getelementptr inbounds [4 x i8], ptr @_ZN10tetgenmesh8enexttblE, i64 %i.bf
   %i.bh = load i32, ptr %i.bg, align 4, !tbaa !55 ; 3 uses
   store i32 %i.bh, ptr %i.p, align 8, !tbaa !233
-  %exitcond.not.1 = icmp eq i32 %i.bd, 2
+  %exitcond.not.1 = icmp eq i32 %i.bd, 1
   br i1 %exitcond.not.1, label %._crit_edge, label %.lr.ph.2
 
 .lr.ph.2:                                         ; preds = %.lr.ph.1.a
@@ -306,10 +298,10 @@ bb.j:                                             ; preds = %.preheader
   store i32 %i.bk, ptr %i.p, align 8, !tbaa !233
   br label %._crit_edge
 
-._crit_edge:                                      ; preds = %.lr.ph, %.lr.ph.1.a, %.lr.ph.2, %bb.j
-  %6 = phi i32 [ %.pre82, %bb.j ], [ %5, %.lr.ph ], [ %i.bh, %.lr.ph.1.a ], [ %i.bk, %.lr.ph.2 ]
+._crit_edge:                                      ; preds = %.lr.ph.1.a, %.lr.ph.2, %bb.j
+  %3 = phi i32 [ %.pre82, %bb.j ], [ %i.bh, %.lr.ph.1.a ], [ %i.bk, %.lr.ph.2 ]
   %i.bl = load ptr, ptr %2, align 8, !tbaa !228   ; 2 uses
-  %i.bm = sext i32 %6 to i64                      ; 2 uses
+  %i.bm = sext i32 %3 to i64                      ; 2 uses
   %i.bn = getelementptr inbounds [4 x i8], ptr @_ZN10tetgenmesh9destpivotE, i64 %i.bm
   %i.bo = load i32, ptr %i.bn, align 4, !tbaa !55
   %i.bp = sext i32 %i.bo to i64
