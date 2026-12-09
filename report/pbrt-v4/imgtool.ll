@@ -205,9 +205,9 @@ bb.gz:                                            ; preds = %bb.gy, %bb.gx
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1058
 
 bb.ha:                                            ; preds = %bb.gw, %bb.gl, %bb.gk
-  %.sroa.18.1.in.in = phi i64 [ %.sroa.0.0.copyload.i1153, %bb.gw ], [ %.sroa.0.0.copyload.i, %bb.gl ], [ %.sroa.0.0.copyload.i, %bb.gk ] ; 12 uses
+  %.sroa.18.1.in.in = phi i64 [ %.sroa.0.0.copyload.i1153, %bb.gw ], [ %.sroa.0.0.copyload.i, %bb.gl ], [ %.sroa.0.0.copyload.i, %bb.gk ] ; 11 uses
   %.sroa.0196.1 = trunc i64 %.sroa.18.1.in.in to i32 ; 12 uses
-  %.sroa.18.1.in = lshr i64 %.sroa.18.1.in.in, 32 ; 10 uses
+  %.sroa.18.1.in = lshr i64 %.sroa.18.1.in.in, 32 ; 11 uses
   %.sroa.18.1 = trunc nuw i64 %.sroa.18.1.in to i32 ; 5 uses
   %i.agw = load i64, ptr %i.ar, align 8, !tbaa !51
   %i.agx = icmp ne i64 %i.agw, 0
@@ -610,28 +610,27 @@ bb.sj:                                            ; preds = %_ZNK4pbrt5Image10Ge
   %i.eyd = getelementptr inbounds nuw i8, ptr %91, i64 8 ; 2 uses
   %i.eye = getelementptr inbounds nuw i8, ptr %91, i64 16
   %i.eyf = getelementptr inbounds nuw i8, ptr %91, i64 32 ; 2 uses
-  %98 = icmp sgt i32 %i.ade, 0
   br i1 %i.eyb, label %.preheader3204.preheader, label %.loopexit3206
 
 .preheader3204.preheader:                         ; preds = %.preheader3204.lr.ph
-  %wide.trip.count4702 = and i64 %.sroa.18.1.in.in, 2147483647
-  %wide.trip.count4712 = and i64 %.sroa.18.1.in.in, 2147483647
-  %wide.trip.count4707 = and i64 %.fr, 2147483647
-  br label %.preheader3204.a
+  %98 = icmp sgt i32 %i.ade, 0
+  %wide.trip.count4712 = and i64 %.sroa.18.1.in.in, 2147483647 ; 2 uses
+  br i1 %98, label %.preheader3204.a, label %.preheader3204
 
-.preheader3204.a:                                 ; preds = %.preheader3204.preheader, %._crit_edge4476
-  %indvars.iv4714 = phi i64 [ 0, %.preheader3204.preheader ], [ %indvars.iv.next4715, %._crit_edge4476 ] ; 4 uses
-  %.sroa.22443.0.insert.shift = shl nuw nsw i64 %indvars.iv4714, 32 ; 2 uses
-  br i1 %98, label %.lr.ph4475.split.us.preheader, label %.lr.ph4475.split
+.preheader3204.a:                                 ; preds = %.preheader3204.preheader
+  %wide.trip.count4707.us = and i64 %.fr, 2147483647
+  br label %.lr.ph4475.split.us.preheader
 
-.lr.ph4475.split.us.preheader:                    ; preds = %.preheader3204.a
-  %i.eyg = trunc nuw nsw i64 %indvars.iv4714 to i32 ; 2 uses
+.lr.ph4475.split.us.preheader:                    ; preds = %._crit_edge4473.us, %.preheader3204.a
+  %indvars.iv4714.us = phi i64 [ 0, %.preheader3204.a ], [ %indvars.iv.next4710, %._crit_edge4473.us ] ; 4 uses
+  %.sroa.22443.0.insert.shift.us = shl nuw nsw i64 %indvars.iv4714.us, 32
+  %i.eyg = trunc nuw nsw i64 %indvars.iv4714.us to i32 ; 2 uses
   br label %.lr.ph4475.split.us
 
-.lr.ph4475.split.us:                              ; preds = %.lr.ph4475.split.us.preheader, %._crit_edge4473.us
-  %indvars.iv4709 = phi i64 [ 0, %.lr.ph4475.split.us.preheader ], [ %indvars.iv.next4710, %._crit_edge4473.us ] ; 4 uses
+.lr.ph4475.split.us:                              ; preds = %.lr.ph4475.split.us.preheader, %bb.sw
+  %indvars.iv4709 = phi i64 [ 0, %.lr.ph4475.split.us.preheader ], [ %indvars.iv.next4705, %bb.sw ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %91) #37
-  %.sroa.02442.0.insert.insert.us = or disjoint i64 %.sroa.22443.0.insert.shift, %indvars.iv4709 ; 2 uses
+  %.sroa.02442.0.insert.insert.us = or disjoint i64 %.sroa.22443.0.insert.shift.us, %indvars.iv4709 ; 2 uses
   invoke void @_ZNK4pbrt5Image11GetChannelsENS_6Point2IiEENS_10WrapMode2DE(ptr dead_on_unwind nonnull writable sret(%"struct.pbrt::ImageChannelValues") align 8 %91, ptr noundef nonnull align 8 dereferenceable(152) %67, i64 %.sroa.02442.0.insert.insert.us, i64 4294967297)
           to label %bb.sk unwind label %.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -744,8 +743,8 @@ _ZN4pbrt13InlinedVectorIfLi4EN4pstd3pmr21polymorphic_allocatorIfEEED2Ev.exit1400
   %i.fag = trunc nuw nsw i64 %indvars.iv4709 to i32 ; 2 uses
   br label %.preheader.preheader.i2273.us
 
-.preheader.preheader.i2273.us:                    ; preds = %_ZN4pbrt13InlinedVectorIfLi4EN4pstd3pmr21polymorphic_allocatorIfEEED2Ev.exit1400.us, %bb.sw
-  %indvars.iv4704 = phi i64 [ 0, %_ZN4pbrt13InlinedVectorIfLi4EN4pstd3pmr21polymorphic_allocatorIfEEED2Ev.exit1400.us ], [ %indvars.iv.next4705, %bb.sw ] ; 5 uses
+.preheader.preheader.i2273.us:                    ; preds = %99, %_ZN4pbrt13InlinedVectorIfLi4EN4pstd3pmr21polymorphic_allocatorIfEEED2Ev.exit1400.us
+  %indvars.iv4704 = phi i64 [ 0, %_ZN4pbrt13InlinedVectorIfLi4EN4pstd3pmr21polymorphic_allocatorIfEEED2Ev.exit1400.us ], [ %indvars.iv.next4705.us, %99 ] ; 5 uses
   %.sroa.04.0.copyload.i1402.us = load i64, ptr %i.adc, align 4 ; 4 uses
   %.sroa.0.0.extract.trunc.i2267.us = trunc i64 %.sroa.04.0.copyload.i1402.us to i32 ; 4 uses
   %.sroa.9.0.extract.shift.i2268.us = lshr i64 %.sroa.04.0.copyload.i1402.us, 32
@@ -757,7 +756,7 @@ _ZN4pbrt13InlinedVectorIfLi4EN4pstd3pmr21polymorphic_allocatorIfEEED2Ev.exit1400
   %..i.i2276.us = call i32 @llvm.smin.i32(i32 %i.fag, i32 %i.faj)
   %.sroa.02643.0.us = select i1 %i.fai, i32 %i.fag, i32 %..i.i2276.us ; 3 uses
   %i.fak = ashr i64 %.sroa.04.0.copyload.i1402.us, 32
-  %i.fal = icmp slt i64 %indvars.iv4714, %i.fak
+  %i.fal = icmp slt i64 %indvars.iv4714.us, %i.fak
   %i.fam = add nsw i32 %.sroa.9.0.extract.trunc.i2269.us, -1
   %..i.1.i2282.us = call i32 @llvm.smin.i32(i32 %i.eyg, i32 %i.fam)
   %.sroa.142651.2.us = select i1 %i.fal, i32 %i.eyg, i32 %..i.1.i2282.us ; 3 uses
@@ -869,25 +868,35 @@ _ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit1425.us: ; preds
   %i.fcp = fmul float %i.faf, %.0.i1403.us
   %i.fcq = trunc nuw nsw i64 %indvars.iv4704 to i32
   invoke void @_ZN4pbrt5Image10SetChannelENS_6Point2IiEEif(ptr noundef nonnull align 8 dereferenceable(152) %67, i64 %.sroa.02442.0.insert.insert.us, i32 noundef %i.fcq, float noundef %i.fcp)
-          to label %bb.sw unwind label %.loopexit.split-lp3178.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %99 unwind label %.loopexit.split-lp3178.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
-bb.sw:                                            ; preds = %_ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit1425.us
-  %indvars.iv.next4705 = add nuw nsw i64 %indvars.iv4704, 1 ; 2 uses
-  %exitcond4708.not = icmp eq i64 %indvars.iv.next4705, %wide.trip.count4707
-  br i1 %exitcond4708.not, label %._crit_edge4473.us, label %.preheader.preheader.i2273.us, !llvm.loop !1093
+99:                                               ; preds = %_ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit1425.us
+  %indvars.iv.next4705.us = add nuw nsw i64 %indvars.iv4704, 1 ; 2 uses
+  %exitcond4708.us.not = icmp eq i64 %indvars.iv.next4705.us, %wide.trip.count4707.us
+  br i1 %exitcond4708.us.not, label %bb.sw, label %.preheader.preheader.i2273.us, !llvm.loop !1093
+
+bb.sw:                                            ; preds = %99
+  %indvars.iv.next4705 = add nuw nsw i64 %indvars.iv4709, 1 ; 2 uses
+  %exitcond4708.not = icmp eq i64 %indvars.iv.next4705, %wide.trip.count4712
+  br i1 %exitcond4708.not, label %._crit_edge4473.us, label %.lr.ph4475.split.us, !llvm.loop !1094
 
 ._crit_edge4473.us:                               ; preds = %bb.sw
-  %indvars.iv.next4710 = add nuw nsw i64 %indvars.iv4709, 1 ; 2 uses
-  %exitcond4713.not = icmp eq i64 %indvars.iv.next4710, %wide.trip.count4712
-  br i1 %exitcond4713.not, label %._crit_edge4476, label %.lr.ph4475.split.us, !llvm.loop !1094
+  %indvars.iv.next4710 = add nuw nsw i64 %indvars.iv4714.us, 1 ; 2 uses
+  %exitcond4713.not = icmp eq i64 %indvars.iv.next4710, %.sroa.18.1.in
+  br i1 %exitcond4713.not, label %.loopexit3206, label %.lr.ph4475.split.us.preheader, !llvm.loop !1095
 
-._crit_edge4476:                                  ; preds = %_ZN4pbrt13InlinedVectorIfLi4EN4pstd3pmr21polymorphic_allocatorIfEEED2Ev.exit1400, %._crit_edge4473.us
+.preheader3204:                                   ; preds = %.preheader3204.preheader, %._crit_edge4476
+  %indvars.iv4714 = phi i64 [ %indvars.iv.next4715, %._crit_edge4476 ], [ 0, %.preheader3204.preheader ] ; 2 uses
+  %.sroa.22443.0.insert.shift = shl nuw nsw i64 %indvars.iv4714, 32
+  br label %.lr.ph4475.split
+
+._crit_edge4476:                                  ; preds = %_ZN4pbrt13InlinedVectorIfLi4EN4pstd3pmr21polymorphic_allocatorIfEEED2Ev.exit1400
   %indvars.iv.next4715 = add nuw nsw i64 %indvars.iv4714, 1 ; 2 uses
   %exitcond4718.not = icmp eq i64 %indvars.iv.next4715, %.sroa.18.1.in
-  br i1 %exitcond4718.not, label %.loopexit3206, label %.preheader3204.a, !llvm.loop !1095
+  br i1 %exitcond4718.not, label %.loopexit3206, label %.preheader3204, !llvm.loop !1095
 
-.lr.ph4475.split:                                 ; preds = %.preheader3204.a, %_ZN4pbrt13InlinedVectorIfLi4EN4pstd3pmr21polymorphic_allocatorIfEEED2Ev.exit1400
-  %indvars.iv4699 = phi i64 [ %indvars.iv.next4700, %_ZN4pbrt13InlinedVectorIfLi4EN4pstd3pmr21polymorphic_allocatorIfEEED2Ev.exit1400 ], [ 0, %.preheader3204.a ] ; 2 uses
+.lr.ph4475.split:                                 ; preds = %.preheader3204, %_ZN4pbrt13InlinedVectorIfLi4EN4pstd3pmr21polymorphic_allocatorIfEEED2Ev.exit1400
+  %indvars.iv4699 = phi i64 [ 0, %.preheader3204 ], [ %indvars.iv.next4700, %_ZN4pbrt13InlinedVectorIfLi4EN4pstd3pmr21polymorphic_allocatorIfEEED2Ev.exit1400 ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %91) #37
   %.sroa.02442.0.insert.insert = or disjoint i64 %.sroa.22443.0.insert.shift, %indvars.iv4699
   invoke void @_ZNK4pbrt5Image11GetChannelsENS_6Point2IiEENS_10WrapMode2DE(ptr dead_on_unwind nonnull writable sret(%"struct.pbrt::ImageChannelValues") align 8 %91, ptr noundef nonnull align 8 dereferenceable(152) %67, i64 %.sroa.02442.0.insert.insert, i64 4294967297)
@@ -919,7 +928,7 @@ bb.sx:                                            ; preds = %.loopexit3203
 _ZN4pbrt13InlinedVectorIfLi4EN4pstd3pmr21polymorphic_allocatorIfEEED2Ev.exit1400: ; preds = %.loopexit3203, %bb.sx
   call void @llvm.lifetime.end.p0(ptr nonnull %91) #37
   %indvars.iv.next4700 = add nuw nsw i64 %indvars.iv4699, 1 ; 2 uses
-  %exitcond4703.not = icmp eq i64 %indvars.iv.next4700, %wide.trip.count4702
+  %exitcond4703.not = icmp eq i64 %indvars.iv.next4700, %wide.trip.count4712
   br i1 %exitcond4703.not, label %._crit_edge4476, label %.lr.ph4475.split, !llvm.loop !1094
 
 .split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.lr.ph4475.split.us, %.lr.ph4475.split
@@ -928,7 +937,7 @@ _ZN4pbrt13InlinedVectorIfLi4EN4pstd3pmr21polymorphic_allocatorIfEEED2Ev.exit1400
   call void @llvm.lifetime.end.p0(ptr nonnull %91) #37
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1058
 
-.loopexit3206:                                    ; preds = %._crit_edge4476, %.preheader3204.lr.ph, %.loopexit3213
+.loopexit3206:                                    ; preds = %._crit_edge4476, %._crit_edge4473.us, %.preheader3204.lr.ph, %.loopexit3213
   %i.fcz = load i8, ptr %i.af, align 1, !tbaa !290, !range !167, !noundef !168
   %i.fda = trunc nuw i8 %i.fcz to i1
   %or.cond4521 = select i1 %i.fda, i1 %i.aih, i1 false
@@ -1331,7 +1340,7 @@ bb.tz:                                            ; preds = %"_ZZ7convertSt6vect
   %exitcond4743.not = icmp eq i64 %indvars.iv.next4740, %wide.trip.count4742
   br i1 %exitcond4743.not, label %._crit_edge4497, label %.preheader.preheader.i2354, !llvm.loop !1102
 
-.loopexit.split-lp3178.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.hr, %bb.hq, %_ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit1189, %bb.jn, %bb.jo, %_ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit1386, %bb.sc, %bb.sd, %bb.su, %bb.sv, %_ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit1425.us, %bb.tj, %bb.ti, %_ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit1477, %"_ZZ7convertSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EEENK3$_2clEf.exit", %bb.tr, %bb.ts, %bb.ta, %bb.tb, %bb.sy, %_ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit1361, %bb.rt, %bb.ru, %bb.jp, %bb.hi, %bb.hj, %.invoke5307, %bb.uz, %bb.ey, %.noexc.i1039, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i, %.noexc.i1570, %.noexc.i1191
+.loopexit.split-lp3178.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.hr, %bb.hq, %_ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit1189, %bb.jn, %bb.jo, %_ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit1386, %bb.sc, %bb.sd, %_ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit1425.us, %bb.sv, %bb.su, %_ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit1477, %bb.ti, %bb.tj, %bb.ts, %bb.tr, %"_ZZ7convertSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EEENK3$_2clEf.exit", %bb.tb, %bb.ta, %bb.sy, %_ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit1361, %bb.rt, %bb.ru, %bb.jp, %bb.hi, %bb.hj, %.invoke5307, %bb.uz, %bb.ey, %.noexc.i1039, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i, %.noexc.i1570, %.noexc.i1191
   %lpad.loopexit.split-lp7535 = landingpad { ptr, i32 }
           cleanup
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1058

@@ -60,7 +60,7 @@ bb.b:                                             ; preds = %bb.a
 _ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit: ; preds = %bb.a
   %i.l = mul nsw i64 %i.i, 3
   tail call void @_ZN5Eigen12DenseStorageIdLin1ELin1ELin1ELi0EE6resizeElll(ptr noundef nonnull align 8 dereferenceable(24) %4, i64 noundef %i.l, i64 noundef %i.i, i64 noundef 3)
-  %i.m = load i64, ptr %i.b, align 8, !tbaa !15   ; 18 uses
+  %i.m = load i64, ptr %i.b, align 8, !tbaa !15   ; 17 uses
   %i.n = icmp sgt i64 %i.m, 0
   br i1 %i.n, label %.preheader42.lr.ph, label %._crit_edge52
 
@@ -79,12 +79,14 @@ _ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exi
   %i.w = load i64, ptr %i.q, align 8, !tbaa !19, !noalias !42 ; 19 uses
   %i.x = load i64, ptr %i.r, align 8, !tbaa !15   ; 18 uses
   %i.y = icmp sgt i64 %i.w, 0                     ; 2 uses
-  br i1 %i.p, label %.preheader42.lr.ph.split.us.split, label %.preheader42.us.us.preheader.a
+  br i1 %i.p, label %.preheader42.lr.ph.split.us.split, label %.preheader42.us.us.preheader
 
-.preheader42.us.us.preheader.a:                   ; preds = %.preheader42.lr.ph.split.us
+.preheader42.us.us.preheader:                     ; preds = %.preheader42.lr.ph.split.us
+  br i1 %i.y, label %.preheader42.us.us.preheader.a, label %._crit_edge52
+
+.preheader42.us.us.preheader.a:                   ; preds = %.preheader42.us.us.preheader
   %i.z = add i64 %i.v, 8
   %i.aa = sub i64 %i.z, %i.a
-  %invariant.op280 = add i32 %2, %3
   %min.iters.check245 = icmp ult i64 %i.w, 10
   %ident.check236 = icmp ne i64 %i.x, 1
   %ident.check237 = icmp ne i64 %i.m, 1
@@ -101,21 +103,20 @@ _ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exi
   %cmp.n233 = icmp eq i64 %i.w, %n.vec226
   %xtraiter268 = and i64 %i.w, 3                  ; 2 uses
   %lcmp.mod269.not = icmp eq i64 %xtraiter268, 0
-  br label %.preheader42.us.us
+  br label %.lr.ph.i.i.i.i.i.i.i.i.i.i.preheader.us.us.us.preheader
 
-.preheader42.us.us:                               ; preds = %.preheader42.us.us.preheader.a, %.preheader42.us.us.backedge
-  %indvar242 = phi i64 [ 0, %.preheader42.us.us.preheader.a ], [ %indvar.next243, %.preheader42.us.us.backedge ] ; 2 uses
-  %indvars.iv146 = phi i64 [ 0, %.preheader42.us.us.preheader.a ], [ %indvars.iv146.be, %.preheader42.us.us.backedge ] ; 3 uses
-  %.02450.us.us = phi i32 [ 0, %.preheader42.us.us.preheader.a ], [ %.02450.us.us.be, %.preheader42.us.us.backedge ] ; 2 uses
-  %5 = getelementptr inbounds nuw [8 x i8], ptr %i.s, i64 %indvars.iv146 ; 6 uses
-  br i1 %i.y, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.preheader.us.us.us.preheader, label %._crit_edge.us.us.thread
-
-.lr.ph.i.i.i.i.i.i.i.i.i.i.preheader.us.us.us.preheader: ; preds = %.preheader42.us.us
-  %i.ac = shl i64 %indvar242, 3
+.lr.ph.i.i.i.i.i.i.i.i.i.i.preheader.us.us.us.preheader: ; preds = %.preheader42.us.us.preheader.a, %..loopexit_crit_edge.us.us.us
+  %indvars.iv146.us = phi i64 [ %indvars.iv.next147.us, %..loopexit_crit_edge.us.us.us ], [ 0, %.preheader42.us.us.preheader.a ] ; 3 uses
+  %.02450.us.us.us = phi i64 [ %indvars.iv.next143, %..loopexit_crit_edge.us.us.us ], [ 0, %.preheader42.us.us.preheader.a ]
+  %i.ac = shl i64 %indvars.iv146.us, 3
   %i.ad = add i64 %i.ac, %i.t
   %i.ae = sub i64 %i.v, %i.ad
-  %6 = sext i32 %.02450.us.us to i64              ; 3 uses
-  %invariant.op276 = add i64 %i.ae, -1
+  %5 = getelementptr inbounds nuw [8 x i8], ptr %i.s, i64 %indvars.iv146.us ; 6 uses
+  %sext = shl i64 %.02450.us.us.us, 32            ; 3 uses
+  %6 = ashr exact i64 %sext, 32
+  %7 = ashr exact i64 %sext, 29
+  %8 = add i64 %i.ae, %7
+  %invariant.op276 = add i64 %8, -1
   br label %.lr.ph.i.i.i.i.i.i.i.i.i.i.preheader.us.us.us
 
 .lr.ph.i.i.i.i.i.i.i.i.i.i.preheader.us.us.us:    ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.preheader.us.us.us.preheader, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS0_IKS2_Li1ELin1ELb0EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.us.us.us
@@ -127,8 +128,7 @@ _ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exi
   br i1 %brmerge, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.us.us.us.preheader, label %vector.memcheck246
 
 vector.memcheck246:                               ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.preheader.us.us.us
-  %7 = add i64 %indvar219, %6
-  %i.ag = shl i64 %7, 3
+  %i.ag = shl nuw nsw i64 %indvar219, 3
   %.reass277 = add i64 %i.ag, %invariant.op276
   %diff.check247 = icmp ult i64 %.reass277, 31
   br i1 %diff.check247, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.us.us.us.preheader, label %vector.body250
@@ -212,37 +212,19 @@ _ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS0_IKS2_
   %i.bs = add nuw nsw i32 %.02244.us.us.us, 1     ; 2 uses
   %exitcond141.not = icmp eq i32 %i.bs, %2
   %indvar.next220 = add i64 %indvar219, 1
-  br i1 %exitcond141.not, label %._crit_edge.us.us, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.preheader.us.us.us, !llvm.loop !27
+  br i1 %exitcond141.not, label %..loopexit_crit_edge.us.us, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.preheader.us.us.us, !llvm.loop !27
 
-._crit_edge.us.us:                                ; preds = %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS0_IKS2_Li1ELin1ELb0EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.us.us.us
-  %indvars.iv.next147 = add nuw nsw i64 %indvars.iv146, 1 ; 2 uses
-  %.not.us.us.not = icmp eq i64 %i.m, %indvars.iv.next147
-  br i1 %.not.us.us.not, label %._crit_edge52, label %.lr.ph.i.i.i.i.i.i.i.i.i.i26.preheader.us.us.us.preheader
-
-._crit_edge.us.us.thread:                         ; preds = %.preheader42.us.us
-  %indvars.iv.next147161 = add nuw nsw i64 %indvars.iv146, 1 ; 2 uses
-  %.not.us.us.not162 = icmp eq i64 %i.m, %indvars.iv.next147161
-  br i1 %.not.us.us.not162, label %._crit_edge52, label %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS1_IdLi1ELi3ELi1ELi1ELi3EEEEERS3_RKNS_9DenseBaseIT_EE.exit.us.us.preheader
-
-_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS1_IdLi1ELi3ELi1ELi1ELi3EEEEERS3_RKNS_9DenseBaseIT_EE.exit.us.us.preheader: ; preds = %._crit_edge.us.us.thread
-  %.reass281 = add i32 %.02450.us.us, %invariant.op280
-  br label %.preheader42.us.us.backedge
-
-.lr.ph.i.i.i.i.i.i.i.i.i.i26.preheader.us.us.us.preheader: ; preds = %._crit_edge.us.us
-  %8 = add i64 %indvar219, %6
-  br label %.lr.ph.i.i.i.i.i.i.i.i.i.i26.preheader.us.us.us
-
-.lr.ph.i.i.i.i.i.i.i.i.i.i26.preheader.us.us.us:  ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i26.preheader.us.us.us.preheader, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS1_IdLi1ELi3ELi1ELi1ELi3EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.us.us.us
-  %indvar217 = phi i64 [ 0, %.lr.ph.i.i.i.i.i.i.i.i.i.i26.preheader.us.us.us.preheader ], [ %indvar.next218, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS1_IdLi1ELi3ELi1ELi1ELi3EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.us.us.us ] ; 2 uses
-  %indvars.iv142 = phi i64 [ %indvars.iv.next139, %.lr.ph.i.i.i.i.i.i.i.i.i.i26.preheader.us.us.us.preheader ], [ %indvars.iv.next143, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS1_IdLi1ELi3ELi1ELi1ELi3EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.us.us.us ] ; 2 uses
-  %.046.us.us.us = phi i32 [ 0, %.lr.ph.i.i.i.i.i.i.i.i.i.i26.preheader.us.us.us.preheader ], [ %i.dc, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS1_IdLi1ELi3ELi1ELi1ELi3EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.us.us.us ]
+.lr.ph.i.i.i.i.i.i.i.i.i.i26.preheader.us.us.us:  ; preds = %.preheader42.us.us.backedge, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS1_IdLi1ELi3ELi1ELi1ELi3EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.us.us.us
+  %indvar217 = phi i64 [ 0, %.preheader42.us.us.backedge ], [ %indvar.next218, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS1_IdLi1ELi3ELi1ELi1ELi3EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.us.us.us ] ; 2 uses
+  %indvars.iv142 = phi i64 [ %indvars.iv.next139, %.preheader42.us.us.backedge ], [ %indvars.iv.next143, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS1_IdLi1ELi3ELi1ELi1ELi3EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.us.us.us ] ; 2 uses
+  %.046.us.us.us = phi i32 [ 0, %.preheader42.us.us.backedge ], [ %i.dc, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS1_IdLi1ELi3ELi1ELi1ELi3EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.us.us.us ]
   %i.bt = getelementptr inbounds [8 x i8], ptr %i.u, i64 %indvars.iv142 ; 6 uses
   br i1 %or.cond, label %vector.memcheck223, label %.lr.ph.i.i.i.i.i.i.i.i.i.i26.us.us.us.preheader
 
 vector.memcheck223:                               ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i26.preheader.us.us.us
-  %i.bu = add i64 %8, %indvar217
+  %i.bu = add i64 %indvar219, %indvar217
   %i.bv = shl i64 %i.bu, 3
-  %.reass279 = add i64 %i.bv, %invariant.op278
+  %.reass279 = add i64 %i.bv, %indvar.next243
   %diff.check224 = icmp ult i64 %.reass279, 31
   br i1 %diff.check224, label %.lr.ph.i.i.i.i.i.i.i.i.i.i26.us.us.us.preheader, label %vector.body227
 
@@ -320,17 +302,20 @@ _ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS1_IdLi1
   %i.dc = add nuw nsw i32 %.046.us.us.us, 1       ; 2 uses
   %exitcond145.not = icmp eq i32 %i.dc, %3
   %indvar.next218 = add i64 %indvar217, 1
-  br i1 %exitcond145.not, label %..loopexit_crit_edge.us.us, label %.lr.ph.i.i.i.i.i.i.i.i.i.i26.preheader.us.us.us, !llvm.loop !31
+  br i1 %exitcond145.not, label %..loopexit_crit_edge.us.us.us, label %.lr.ph.i.i.i.i.i.i.i.i.i.i26.preheader.us.us.us, !llvm.loop !31
 
-..loopexit_crit_edge.us.us:                       ; preds = %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS1_IdLi1ELi3ELi1ELi1ELi3EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.us.us.us
-  %9 = trunc nsw i64 %indvars.iv.next143 to i32
-  br label %.preheader42.us.us.backedge
+..loopexit_crit_edge.us.us.us:                    ; preds = %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS1_IdLi1ELi3ELi1ELi1ELi3EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.us.us.us
+  br label %.lr.ph.i.i.i.i.i.i.i.i.i.i.preheader.us.us.us.preheader, !llvm.loop !32
 
-.preheader42.us.us.backedge:                      ; preds = %..loopexit_crit_edge.us.us, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS1_IdLi1ELi3ELi1ELi1ELi3EEEEERS3_RKNS_9DenseBaseIT_EE.exit.us.us.preheader
-  %indvars.iv146.be = phi i64 [ %indvars.iv.next147, %..loopexit_crit_edge.us.us ], [ %indvars.iv.next147161, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS1_IdLi1ELi3ELi1ELi1ELi3EEEEERS3_RKNS_9DenseBaseIT_EE.exit.us.us.preheader ]
-  %.02450.us.us.be = phi i32 [ %9, %..loopexit_crit_edge.us.us ], [ %.reass281, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS1_IdLi1ELi3ELi1ELi1ELi3EEEEERS3_RKNS_9DenseBaseIT_EE.exit.us.us.preheader ]
-  %indvar.next243 = add i64 %indvar242, 1
-  br label %.preheader42.us.us
+..loopexit_crit_edge.us.us:                       ; preds = %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS0_IKS2_Li1ELin1ELb0EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.us.us.us
+  %indvars.iv.next147.us = add nuw nsw i64 %indvars.iv146.us, 1 ; 2 uses
+  %.not.us.us.us.not = icmp eq i64 %i.m, %indvars.iv.next147.us
+  br i1 %.not.us.us.us.not, label %._crit_edge52, label %.preheader42.us.us.backedge
+
+.preheader42.us.us.backedge:                      ; preds = %..loopexit_crit_edge.us.us
+  %9 = ashr exact i64 %sext, 29
+  %indvar.next243 = add i64 %9, %invariant.op278
+  br label %.lr.ph.i.i.i.i.i.i.i.i.i.i26.preheader.us.us.us
 
 .preheader42.lr.ph.split.us.split:                ; preds = %.preheader42.lr.ph.split.us
   br i1 %i.y, label %.preheader42.us.us90.preheader, label %._crit_edge52
@@ -385,7 +370,7 @@ vector.body201:                                   ; preds = %vector.memcheck197,
   store <2 x double> %wide.load204, ptr %i.dr, align 8, !tbaa !10
   %index.next205 = add nuw i64 %index202, 4       ; 2 uses
   %i.ds = icmp eq i64 %index.next205, %n.vec200
-  br i1 %i.ds, label %middle.block206, label %vector.body201, !llvm.loop !32
+  br i1 %i.ds, label %middle.block206, label %vector.body201, !llvm.loop !33
 
 middle.block206:                                  ; preds = %vector.body201
   br i1 %cmp.n207, label %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS0_IKS2_Li1ELin1ELb0EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.us.us.us100, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.us.us.us97.preheader
@@ -406,7 +391,7 @@ middle.block206:                                  ; preds = %vector.body201
   %i.dy = add nuw nsw i64 %.05.i.i.i.i.i.i.i.i.i.i.us.us.us98.prol, 1 ; 2 uses
   %prol.iter264.next = add i64 %prol.iter264, 1   ; 2 uses
   %prol.iter264.cmp.not = icmp eq i64 %prol.iter264.next, %xtraiter262
-  br i1 %prol.iter264.cmp.not, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.us.us.us97.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.us.us.us97.prol, !llvm.loop !33
+  br i1 %prol.iter264.cmp.not, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.us.us.us97.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.us.us.us97.prol, !llvm.loop !34
 
 .lr.ph.i.i.i.i.i.i.i.i.i.i.us.us.us97.prol.loopexit: ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.us.us.us97.prol, %.lr.ph.i.i.i.i.i.i.i.i.i.i.us.us.us97.preheader
   %.05.i.i.i.i.i.i.i.i.i.i.us.us.us98.unr = phi i64 [ %.05.i.i.i.i.i.i.i.i.i.i.us.us.us98.ph, %.lr.ph.i.i.i.i.i.i.i.i.i.i.us.us.us97.preheader ], [ %i.dy, %.lr.ph.i.i.i.i.i.i.i.i.i.i.us.us.us97.prol ]
@@ -445,7 +430,7 @@ middle.block206:                                  ; preds = %vector.body201
   store double %i.ex, ptr %i.eu, align 8, !tbaa !10
   %i.ey = add nuw nsw i64 %.05.i.i.i.i.i.i.i.i.i.i.us.us.us98, 4 ; 2 uses
   %exitcond.not.i.i.i.i.i.i.i.i.i.i.us.us.us99.3 = icmp eq i64 %i.ey, %i.w
-  br i1 %exitcond.not.i.i.i.i.i.i.i.i.i.i.us.us.us99.3, label %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS0_IKS2_Li1ELin1ELb0EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.us.us.us100, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.us.us.us97, !llvm.loop !34
+  br i1 %exitcond.not.i.i.i.i.i.i.i.i.i.i.us.us.us99.3, label %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS0_IKS2_Li1ELin1ELb0EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.us.us.us100, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.us.us.us97, !llvm.loop !35
 
 _ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS0_IKS2_Li1ELin1ELb0EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.us.us.us100: ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.us.us.us97.prol.loopexit, %.lr.ph.i.i.i.i.i.i.i.i.i.i.us.us.us97, %middle.block206
   %indvars.iv.next131 = add nsw i64 %indvars.iv130, 1 ; 2 uses
@@ -457,7 +442,7 @@ _ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS0_IKS2_
 ._crit_edge.split.us.us.us101:                    ; preds = %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS0_IKS2_Li1ELin1ELb0EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.us.us.us100
   %indvars.iv.next135 = add nuw nsw i64 %indvars.iv134, 1 ; 2 uses
   %exitcond137.not = icmp eq i64 %indvars.iv.next135, %i.m
-  br i1 %exitcond137.not, label %._crit_edge52, label %.preheader42.us.us90, !llvm.loop !35
+  br i1 %exitcond137.not, label %._crit_edge52, label %.preheader42.us.us90, !llvm.loop !32
 
 .preheader42.lr.ph.split:                         ; preds = %.preheader42.lr.ph
   %.not.us66.not182 = icmp eq i64 %i.m, 1
@@ -592,9 +577,9 @@ _ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS1_IdLi1
   %.3.us89 = phi i32 [ %i.ff, %_ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEaSINS1_IdLi1ELi3ELi1ELi1ELi3EEEEERS3_RKNS_9DenseBaseIT_EE.exit.us70.preheader ], [ %i.gr, %..loopexit_crit_edge.us85.loopexit ]
   %indvars.iv.next124 = add nuw nsw i64 %indvars.iv.next124184, 1 ; 2 uses
   %.not.us66.not = icmp eq i64 %i.m, %indvars.iv.next124
-  br i1 %.not.us66.not, label %._crit_edge52, label %.preheader.us67, !llvm.loop !35
+  br i1 %.not.us66.not, label %._crit_edge52, label %.preheader.us67, !llvm.loop !32
 
-._crit_edge52:                                    ; preds = %..loopexit_crit_edge.us85, %._crit_edge.split.us.us.us101, %._crit_edge.us.us.thread, %._crit_edge.us.us, %.preheader42.lr.ph.split, %.preheader42.lr.ph.split.us.split, %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit
+._crit_edge52:                                    ; preds = %..loopexit_crit_edge.us85, %._crit_edge.split.us.us.us101, %..loopexit_crit_edge.us.us, %.preheader42.us.us.preheader, %.preheader42.lr.ph.split, %.preheader42.lr.ph.split.us.split, %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exit
   ret void
 }
 
@@ -720,10 +705,10 @@ attributes #9 = { nounwind allocsize(0) }
 !29 = distinct !{!29, !46}
 !30 = distinct !{!30, !43, !44}
 !31 = distinct !{!31, !43}
-!32 = distinct !{!32, !43, !44, !45}
-!33 = distinct !{!33, !46}
-!34 = distinct !{!34, !43, !44}
-!35 = distinct !{!35, !43}
+!32 = distinct !{!32, !43}
+!33 = distinct !{!33, !43, !44, !45}
+!34 = distinct !{!34, !46}
+!35 = distinct !{!35, !43, !44}
 !36 = distinct !{!36, i1 true, !"_ZN5Eigen9DenseBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE3rowEl"}
 !37 = distinct !{!37, !36, !"_ZN5Eigen9DenseBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE3rowEl: argument 0"}
 !38 = distinct !{!38, !43, !44, !45}

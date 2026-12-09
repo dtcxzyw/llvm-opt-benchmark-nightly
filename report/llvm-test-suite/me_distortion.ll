@@ -1,9 +1,9 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/llvm-test-suite/original/me_distortion?download=true
 inline.NumInlined: 51
 inline.NumDeleted: 4
-loop-unroll.NumCompletelyUnrolled: 35
+loop-unroll.NumCompletelyUnrolled: 39
 loop-unroll.NumRuntimeUnrolled: 4
-loop-unroll.NumUnrolled: 39
+loop-unroll.NumUnrolled: 43
 begin_hunk_0_@computeSADWP:bb.a
 
 .split.us.split:                                  ; preds = %.split.us
@@ -205,16 +205,16 @@ bb.c:                                             ; preds = %._crit_edge.us
 
 bb.d:                                             ; preds = %._crit_edge90
   %i.bs = load i32, ptr @shift_cr_x, align 4, !tbaa !7
-  %i.bt = ashr i32 %2, %i.bs                      ; 6 uses
+  %i.bt = ashr i32 %2, %i.bs
+  %.fr201 = freeze i32 %i.bt                      ; 6 uses
   %i.bu = load i32, ptr @shift_cr_y, align 4, !tbaa !7
   %i.bv = ashr i32 %1, %i.bu
   %.fr143 = freeze i32 %i.bv                      ; 4 uses
   %i.bw = load i32, ptr @img_cr_padded_size_x, align 4, !tbaa !7 ; 2 uses
-  %i.bx = sub nsw i32 %i.bw, %i.bt
-  %8 = icmp sgt i32 %.fr143, 0
-  %i.by = icmp sgt i32 %i.bt, 0                   ; 2 uses
+  %i.bx = sub nsw i32 %i.bw, %.fr201
+  %i.by = icmp sgt i32 %.fr143, 0
   %i.bz = sext i32 %i.bx to i64                   ; 4 uses
-  br i1 %8, label %.preheader.lr.ph.us.preheader, label %.split.preheader
+  br i1 %i.by, label %.preheader.lr.ph.us.preheader, label %.split.preheader
 
 .split.preheader:                                 ; preds = %bb.d
   %i.ca = getelementptr inbounds nuw i8, ptr %0, i64 512
@@ -252,9 +252,10 @@ bb.d:                                             ; preds = %._crit_edge90
   br label %.loopexit
 
 .preheader.lr.ph.us.preheader:                    ; preds = %bb.d
+  %8 = icmp sgt i32 %.fr201, 0
   %i.da = sext i32 %i.bw to i64
   %i.db = shl nsw i64 %i.da, 1                    ; 2 uses
-  %i.dc = sext i32 %i.bt to i64
+  %i.dc = sext i32 %.fr201 to i64
   %i.dd = shl nsw i64 %i.dc, 1                    ; 2 uses
   %i.de = sub nsw i64 %i.db, %i.dd
   %i.df = add nsw i32 %.fr143, -1
@@ -262,7 +263,7 @@ bb.d:                                             ; preds = %._crit_edge90
   %i.dh = mul i64 %i.de, %i.dg
   %i.di = add i64 %i.dh, %i.db
   %i.dj = sub i64 %i.di, %i.dd                    ; 4 uses
-  %i.dk = add i32 %i.bt, -1
+  %i.dk = add i32 %.fr201, -1
   %i.dl = zext i32 %i.dk to i64
   %i.dm = shl nuw nsw i64 %i.dl, 2
   %i.dn = add nuw nsw i64 %i.dm, 4                ; 6 uses
@@ -281,32 +282,20 @@ bb.d:                                             ; preds = %._crit_edge90
   %i.dy = load ptr, ptr %i.dx, align 8, !tbaa !139
   %i.dz = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ref_pic1_sub, i64 8), align 8, !tbaa !170
   %i.ea = tail call ptr %i.dy(ptr noundef %i.dz, i32 noundef %5, i32 noundef %4) #8 ; 3 uses
-  store ptr %i.ea, ptr @ref1_line, align 8, !tbaa !164
-  %ref2_line.promoted108.us = load ptr, ptr @ref2_line, align 8 ; 2 uses
-  %9 = load ptr, ptr @byte_abs, align 8           ; 2 uses
-  br i1 %i.by, label %.preheader.us.us.preheader, label %.preheader.lr.ph.split.us129
+  br i1 %8, label %.preheader.us131.preheader, label %.preheader.lr.ph.us.preheader.split
 
-.preheader.us.us.preheader:                       ; preds = %.preheader.lr.ph.us.preheader
-  %src_line.promoted102.us = load ptr, ptr @src_line, align 8
+.preheader.us131.preheader:                       ; preds = %.preheader.lr.ph.us.preheader
+  %src_line.promoted102.us.us = load ptr, ptr @src_line, align 8
+  %ref2_line.promoted108.us.us = load ptr, ptr @ref2_line, align 8
+  %9 = load ptr, ptr @byte_abs, align 8           ; 2 uses
   br label %.preheader.us.us
 
-.preheader.lr.ph.split.us129:                     ; preds = %.preheader.lr.ph.us.preheader
-  %.not64.us130 = icmp slt i32 %.059.lcssa, %3
-  br i1 %.not64.us130, label %.preheader.us131.preheader, label %.loopexit
-
-.preheader.us131.preheader:                       ; preds = %.preheader.lr.ph.split.us129
-  %scevgep172 = getelementptr i8, ptr %ref2_line.promoted108.us, i64 %i.dj
-  %scevgep173 = getelementptr i8, ptr %i.ea, i64 %i.dj
-  store ptr %scevgep172, ptr @ref2_line, align 8, !tbaa !164
-  store ptr %scevgep173, ptr @ref1_line, align 8, !tbaa !164
-  br label %._crit_edge116.us
-
-.preheader.us.us:                                 ; preds = %.preheader.us.us.preheader, %bb.f
-  %.158115.us.us = phi i32 [ %i.fp, %bb.f ], [ 0, %.preheader.us.us.preheader ]
-  %.3114.us.us = phi i32 [ %i.fl, %bb.f ], [ %.059.lcssa, %.preheader.us.us.preheader ]
-  %.lcssa99104113.us.us = phi ptr [ %scevgep174, %bb.f ], [ %src_line.promoted102.us, %.preheader.us.us.preheader ] ; 2 uses
-  %.lcssa100106112.us.us = phi ptr [ %i.fo, %bb.f ], [ %i.ea, %.preheader.us.us.preheader ] ; 2 uses
-  %.lcssa101109111.us.us = phi ptr [ %i.fn, %bb.f ], [ %ref2_line.promoted108.us, %.preheader.us.us.preheader ] ; 2 uses
+.preheader.us.us:                                 ; preds = %.preheader.us131.preheader, %bb.f
+  %.158115.us.us = phi i32 [ %i.fp, %bb.f ], [ 0, %.preheader.us131.preheader ]
+  %.3114.us.us = phi i32 [ %i.fl, %bb.f ], [ %.059.lcssa, %.preheader.us131.preheader ]
+  %.lcssa99104113.us.us = phi ptr [ %scevgep174, %bb.f ], [ %src_line.promoted102.us.us, %.preheader.us131.preheader ] ; 2 uses
+  %.lcssa100106112.us.us = phi ptr [ %i.fo, %bb.f ], [ %i.ea, %.preheader.us131.preheader ] ; 2 uses
+  %.lcssa101109111.us.us = phi ptr [ %i.fn, %bb.f ], [ %ref2_line.promoted108.us.us, %.preheader.us131.preheader ] ; 2 uses
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.e, %.preheader.us.us
@@ -350,7 +339,7 @@ bb.e:                                             ; preds = %bb.e, %.preheader.u
   %i.fk = load i32, ptr %i.fj, align 4, !tbaa !7
   %i.fl = add i32 %i.eu, %i.fk                    ; 5 uses
   %i.fm = add nuw nsw i32 %.198.us.us, 1          ; 2 uses
-  %exitcond177.not = icmp eq i32 %i.fm, %i.bt
+  %exitcond177.not = icmp eq i32 %i.fm, %.fr201
   br i1 %exitcond177.not, label %._crit_edge.us118.us, label %bb.e, !llvm.loop !191
 
 ._crit_edge.us118.us:                             ; preds = %bb.e
@@ -365,15 +354,11 @@ bb.f:                                             ; preds = %._crit_edge.us118.u
   %i.fo = getelementptr inbounds [2 x i8], ptr %scevgep175, i64 %i.bz ; 2 uses
   %i.fp = add nuw nsw i32 %.158115.us.us, 1       ; 2 uses
   %exitcond178.not = icmp eq i32 %i.fp, %.fr143
-  br i1 %exitcond178.not, label %._crit_edge116.split.us.us, label %.preheader.us.us, !llvm.loop !192
+  br i1 %exitcond178.not, label %._crit_edge116.us, label %.preheader.us.us, !llvm.loop !192
 
-._crit_edge116.split.us.us:                       ; preds = %bb.f
+._crit_edge116.us:                                ; preds = %bb.f
   store ptr %i.fo, ptr @ref1_line, align 8, !tbaa !164
   store ptr %i.fn, ptr @ref2_line, align 8, !tbaa !164
-  br label %._crit_edge116.us
-
-._crit_edge116.us:                                ; preds = %._crit_edge116.split.us.us, %.preheader.us131.preheader
-  %.us-phi121.us = phi i32 [ %.059.lcssa, %.preheader.us131.preheader ], [ %i.fl, %._crit_edge116.split.us.us ] ; 4 uses
   %i.fq = getelementptr inbounds nuw i8, ptr %0, i64 1024
   store ptr %i.fq, ptr @src_line, align 8, !tbaa !164
   %i.fr = load i32, ptr @bipred2_access_method, align 4, !tbaa !7
@@ -388,33 +373,18 @@ bb.f:                                             ; preds = %._crit_edge.us118.u
   %i.fz = getelementptr inbounds [8 x i8], ptr @get_crline, i64 %i.fy
   %i.ga = load ptr, ptr %i.fz, align 8, !tbaa !139
   %i.gb = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ref_pic1_sub, i64 16), align 8, !tbaa !170
-  %i.gc = tail call ptr %i.ga(ptr noundef %i.gb, i32 noundef %5, i32 noundef %4) #8 ; 3 uses
-  store ptr %i.gc, ptr @ref1_line, align 8, !tbaa !164
-  %ref2_line.promoted108.us.1.a = load ptr, ptr @ref2_line, align 8 ; 2 uses
+  %i.gc = tail call ptr %i.ga(ptr noundef %i.gb, i32 noundef %5, i32 noundef %4) #8
+  %src_line.promoted102.us.us.1 = load ptr, ptr @src_line, align 8
+  %ref2_line.promoted108.us.1.a = load ptr, ptr @ref2_line, align 8
   %i.gd = load ptr, ptr @byte_abs, align 8        ; 2 uses
-  br i1 %i.by, label %.preheader.us.us.preheader.1, label %.preheader.lr.ph.split.us129.1
-
-.preheader.lr.ph.split.us129.1:                   ; preds = %._crit_edge116.us
-  %.not64.us130.1 = icmp slt i32 %.us-phi121.us, %3
-  br i1 %.not64.us130.1, label %.preheader.us131.preheader.1, label %.loopexit
-
-.preheader.us131.preheader.1:                     ; preds = %.preheader.lr.ph.split.us129.1
-  %scevgep172.1 = getelementptr i8, ptr %ref2_line.promoted108.us.1.a, i64 %i.dj
-  %scevgep173.1 = getelementptr i8, ptr %i.gc, i64 %i.dj
-  store ptr %scevgep172.1, ptr @ref2_line, align 8, !tbaa !164
-  store ptr %scevgep173.1, ptr @ref1_line, align 8, !tbaa !164
-  br label %.loopexit
-
-.preheader.us.us.preheader.1:                     ; preds = %._crit_edge116.us
-  %src_line.promoted102.us.1 = load ptr, ptr @src_line, align 8
   br label %.preheader.us.us.1
 
-.preheader.us.us.1:                               ; preds = %bb.h, %.preheader.us.us.preheader.1
-  %.158115.us.us.1 = phi i32 [ %i.hs, %bb.h ], [ 0, %.preheader.us.us.preheader.1 ]
-  %.3114.us.us.1 = phi i32 [ %i.ho, %bb.h ], [ %.us-phi121.us, %.preheader.us.us.preheader.1 ]
-  %.lcssa99104113.us.us.1 = phi ptr [ %scevgep174.1, %bb.h ], [ %src_line.promoted102.us.1, %.preheader.us.us.preheader.1 ] ; 2 uses
-  %.lcssa100106112.us.us.1 = phi ptr [ %i.hr, %bb.h ], [ %i.gc, %.preheader.us.us.preheader.1 ] ; 2 uses
-  %.lcssa101109111.us.us.1 = phi ptr [ %i.hq, %bb.h ], [ %ref2_line.promoted108.us.1.a, %.preheader.us.us.preheader.1 ] ; 2 uses
+.preheader.us.us.1:                               ; preds = %bb.h, %._crit_edge116.us
+  %.158115.us.us.1 = phi i32 [ %i.hs, %bb.h ], [ 0, %._crit_edge116.us ]
+  %.3114.us.us.1 = phi i32 [ %i.ho, %bb.h ], [ %i.fl, %._crit_edge116.us ]
+  %.lcssa99104113.us.us.1 = phi ptr [ %scevgep174.1, %bb.h ], [ %src_line.promoted102.us.us.1, %._crit_edge116.us ] ; 2 uses
+  %.lcssa100106112.us.us.1 = phi ptr [ %i.hr, %bb.h ], [ %i.gc, %._crit_edge116.us ] ; 2 uses
+  %.lcssa101109111.us.us.1 = phi ptr [ %i.hq, %bb.h ], [ %ref2_line.promoted108.us.1.a, %._crit_edge116.us ] ; 2 uses
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.g, %.preheader.us.us.1
@@ -458,7 +428,7 @@ bb.g:                                             ; preds = %bb.g, %.preheader.u
   %i.hn = load i32, ptr %i.hm, align 4, !tbaa !7
   %i.ho = add i32 %i.gx, %i.hn                    ; 5 uses
   %i.hp = add nuw nsw i32 %.198.us.us.1, 1        ; 2 uses
-  %exitcond177.1.not = icmp eq i32 %i.hp, %i.bt
+  %exitcond177.1.not = icmp eq i32 %i.hp, %.fr201
   br i1 %exitcond177.1.not, label %._crit_edge.us118.us.1, label %bb.g, !llvm.loop !191
 
 ._crit_edge.us118.us.1:                           ; preds = %bb.g
@@ -491,8 +461,41 @@ bb.h:                                             ; preds = %._crit_edge.us118.u
   store ptr %.lcssa150.lcssa, ptr @ref2_line, align 8, !tbaa !164
   br label %.loopexit
 
-.loopexit:                                        ; preds = %.preheader.lr.ph.split.us129, %.preheader.lr.ph.split.us129.1, %._crit_edge116.split.us.us.1, %.preheader.us131.preheader.1, %.split.preheader, %.loopexit68.split.us, %.preheader67.lr.ph.split, %.loopexit.split.us, %._crit_edge90
-  %.162 = phi i32 [ %.059.lcssa, %._crit_edge90 ], [ %i.bb, %.loopexit68.split.us ], [ %.059.lcssa, %.split.preheader ], [ %.lcssa148.lcssa, %.loopexit.split.us ], [ 0, %.preheader67.lr.ph.split ], [ %.us-phi121.us, %.preheader.lr.ph.split.us129.1 ], [ %.059.lcssa, %.preheader.lr.ph.split.us129 ], [ %.us-phi121.us, %.preheader.us131.preheader.1 ], [ %i.ho, %._crit_edge116.split.us.us.1 ]
+.preheader.lr.ph.us.preheader.split:              ; preds = %.preheader.lr.ph.us.preheader
+  store ptr %i.ea, ptr @ref1_line, align 8, !tbaa !164
+  %.not64.us130 = icmp slt i32 %.059.lcssa, %3
+  br i1 %.not64.us130, label %.preheader.us131.preheader.1, label %.loopexit
+
+.preheader.us131.preheader.1:                     ; preds = %.preheader.lr.ph.us.preheader.split
+  %ref2_line.promoted108.us = load ptr, ptr @ref2_line, align 8
+  %scevgep172 = getelementptr i8, ptr %ref2_line.promoted108.us, i64 %i.dj
+  %scevgep173 = getelementptr i8, ptr %i.ea, i64 %i.dj
+  store ptr %scevgep172, ptr @ref2_line, align 8, !tbaa !164
+  store ptr %scevgep173, ptr @ref1_line, align 8, !tbaa !164
+  %10 = getelementptr inbounds nuw i8, ptr %0, i64 1024
+  store ptr %10, ptr @src_line, align 8, !tbaa !164
+  %11 = load i32, ptr @bipred2_access_method, align 4, !tbaa !7
+  %12 = sext i32 %11 to i64
+  %13 = getelementptr inbounds [8 x i8], ptr @get_crline, i64 %12
+  %14 = load ptr, ptr %13, align 8, !tbaa !139
+  %15 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ref_pic2_sub, i64 16), align 8, !tbaa !170
+  %16 = tail call ptr %14(ptr noundef %15, i32 noundef %7, i32 noundef %6) #8
+  store ptr %16, ptr @ref2_line, align 8, !tbaa !164
+  %17 = load i32, ptr @bipred1_access_method, align 4, !tbaa !7
+  %18 = sext i32 %17 to i64
+  %19 = getelementptr inbounds [8 x i8], ptr @get_crline, i64 %18
+  %20 = load ptr, ptr %19, align 8, !tbaa !139
+  %21 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ref_pic1_sub, i64 16), align 8, !tbaa !170
+  %22 = tail call ptr %20(ptr noundef %21, i32 noundef %5, i32 noundef %4) #8
+  %ref2_line.promoted108.us.1 = load ptr, ptr @ref2_line, align 8
+  %scevgep172.1 = getelementptr i8, ptr %ref2_line.promoted108.us.1, i64 %i.dj
+  %scevgep173.1 = getelementptr i8, ptr %22, i64 %i.dj
+  store ptr %scevgep172.1, ptr @ref2_line, align 8, !tbaa !164
+  store ptr %scevgep173.1, ptr @ref1_line, align 8, !tbaa !164
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %._crit_edge116.split.us.us.1, %.preheader.us131.preheader.1, %.preheader.lr.ph.us.preheader.split, %.split.preheader, %.loopexit68.split.us, %.preheader67.lr.ph.split, %.loopexit.split.us, %._crit_edge90
+  %.162 = phi i32 [ %.059.lcssa, %._crit_edge90 ], [ %i.bb, %.loopexit68.split.us ], [ %.059.lcssa, %.split.preheader ], [ %.lcssa148.lcssa, %.loopexit.split.us ], [ 0, %.preheader67.lr.ph.split ], [ %i.ho, %._crit_edge116.split.us.us.1 ], [ %.059.lcssa, %.preheader.us131.preheader.1 ], [ %.059.lcssa, %.preheader.lr.ph.us.preheader.split ]
   ret i32 %.162
 }
 
@@ -701,16 +704,16 @@ bb.c:                                             ; preds = %._crit_edge.us
 
 bb.d:                                             ; preds = %._crit_edge126
   %i.ei = load i32, ptr @shift_cr_x, align 4, !tbaa !7
-  %i.ej = ashr i32 %2, %i.ei                      ; 6 uses
+  %i.ej = ashr i32 %2, %i.ei
+  %.fr237 = freeze i32 %i.ej                      ; 6 uses
   %i.ek = load i32, ptr @shift_cr_y, align 4, !tbaa !7
   %i.el = ashr i32 %1, %i.ek
   %.fr179 = freeze i32 %i.el                      ; 4 uses
   %i.em = load i32, ptr @img_cr_padded_size_x, align 4, !tbaa !7 ; 2 uses
-  %i.en = sub nsw i32 %i.em, %i.ej
-  %8 = icmp sgt i32 %.fr179, 0
-  %i.eo = icmp sgt i32 %i.ej, 0                   ; 2 uses
+  %i.en = sub nsw i32 %i.em, %.fr237
+  %i.eo = icmp sgt i32 %.fr179, 0
   %i.ep = sext i32 %i.en to i64                   ; 4 uses
-  br i1 %8, label %.preheader.lr.ph.us.preheader, label %.split.preheader
+  br i1 %i.eo, label %.preheader.lr.ph.us.preheader, label %.split.preheader
 
 .split.preheader:                                 ; preds = %bb.d
   %i.eq = getelementptr inbounds nuw i8, ptr %0, i64 512
@@ -748,9 +751,10 @@ bb.d:                                             ; preds = %._crit_edge126
   br label %.loopexit
 
 .preheader.lr.ph.us.preheader:                    ; preds = %bb.d
+  %8 = icmp sgt i32 %.fr237, 0
   %i.fq = sext i32 %i.em to i64
   %i.fr = shl nsw i64 %i.fq, 1                    ; 2 uses
-  %i.fs = sext i32 %i.ej to i64
+  %i.fs = sext i32 %.fr237 to i64
   %i.ft = shl nsw i64 %i.fs, 1                    ; 2 uses
   %i.fu = sub nsw i64 %i.fr, %i.ft
   %i.fv = add nsw i32 %.fr179, -1
@@ -758,7 +762,7 @@ bb.d:                                             ; preds = %._crit_edge126
   %i.fx = mul i64 %i.fu, %i.fw
   %i.fy = add i64 %i.fx, %i.fr
   %i.fz = sub i64 %i.fy, %i.ft                    ; 4 uses
-  %i.ga = add i32 %i.ej, -1
+  %i.ga = add i32 %.fr237, -1
   %i.gb = zext i32 %i.ga to i64
   %i.gc = shl nuw nsw i64 %i.gb, 2
   %i.gd = add nuw nsw i64 %i.gc, 4                ; 6 uses
@@ -777,23 +781,11 @@ bb.d:                                             ; preds = %._crit_edge126
   %i.go = load ptr, ptr %i.gn, align 8, !tbaa !139
   %i.gp = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ref_pic1_sub, i64 8), align 8, !tbaa !170
   %i.gq = tail call ptr %i.go(ptr noundef %i.gp, i32 noundef %5, i32 noundef %4) #8 ; 3 uses
-  store ptr %i.gq, ptr @ref1_line, align 8, !tbaa !164
-  %ref2_line.promoted141.us = load ptr, ptr @ref2_line, align 8 ; 2 uses
-  %9 = load ptr, ptr @byte_abs, align 8           ; 2 uses
-  br i1 %i.eo, label %.preheader.lr.ph.split.us.us, label %.preheader.lr.ph.split.us165
-
-.preheader.lr.ph.split.us165:                     ; preds = %.preheader.lr.ph.us.preheader
-  %.not100.us166 = icmp slt i32 %.095.lcssa, %3
-  br i1 %.not100.us166, label %.preheader.us167.preheader, label %.loopexit
-
-.preheader.us167.preheader:                       ; preds = %.preheader.lr.ph.split.us165
-  %scevgep208 = getelementptr i8, ptr %ref2_line.promoted141.us, i64 %i.fz
-  %scevgep209 = getelementptr i8, ptr %i.gq, i64 %i.fz
-  store ptr %scevgep208, ptr @ref2_line, align 8, !tbaa !164
-  store ptr %scevgep209, ptr @ref1_line, align 8, !tbaa !164
-  br label %._crit_edge152.us
+  br i1 %8, label %.preheader.lr.ph.split.us.us, label %.preheader.lr.ph.us.preheader.split
 
 .preheader.lr.ph.split.us.us:                     ; preds = %.preheader.lr.ph.us.preheader
+  %ref2_line.promoted141.us.us = load ptr, ptr @ref2_line, align 8
+  %9 = load ptr, ptr @byte_abs, align 8           ; 2 uses
   %i.gr = load ptr, ptr @img, align 8
   %i.gs = getelementptr inbounds nuw i8, ptr %i.gr, i64 15524
   %src_line.promoted144.us = load ptr, ptr @src_line, align 8
@@ -810,7 +802,7 @@ bb.d:                                             ; preds = %._crit_edge126
   %.194151.us.us = phi i32 [ 0, %.preheader.lr.ph.split.us.us ], [ %i.iy, %bb.f ]
   %.3150.us.us = phi i32 [ %.095.lcssa, %.preheader.lr.ph.split.us.us ], [ %i.iu, %bb.f ]
   %.lcssa135139149.us.us = phi ptr [ %i.gq, %.preheader.lr.ph.split.us.us ], [ %i.ix, %bb.f ] ; 2 uses
-  %.lcssa136142148.us.us = phi ptr [ %ref2_line.promoted141.us, %.preheader.lr.ph.split.us.us ], [ %i.iw, %bb.f ] ; 2 uses
+  %.lcssa136142148.us.us = phi ptr [ %ref2_line.promoted141.us.us, %.preheader.lr.ph.split.us.us ], [ %i.iw, %bb.f ] ; 2 uses
   %.lcssa137146147.us.us = phi ptr [ %src_line.promoted144.us, %.preheader.lr.ph.split.us.us ], [ %scevgep212, %bb.f ] ; 2 uses
   br label %bb.e
 
@@ -865,7 +857,7 @@ bb.e:                                             ; preds = %bb.e, %.preheader.u
   %i.it = load i32, ptr %i.is, align 4, !tbaa !7
   %i.iu = add i32 %i.hy, %i.it                    ; 5 uses
   %i.iv = add nuw nsw i32 %.1134.us.us, 1         ; 2 uses
-  %exitcond213.not = icmp eq i32 %i.iv, %i.ej
+  %exitcond213.not = icmp eq i32 %i.iv, %.fr237
   br i1 %exitcond213.not, label %._crit_edge.us154.us, label %bb.e, !llvm.loop !196
 
 ._crit_edge.us154.us:                             ; preds = %bb.e
@@ -880,15 +872,11 @@ bb.f:                                             ; preds = %._crit_edge.us154.u
   %i.ix = getelementptr inbounds [2 x i8], ptr %scevgep210, i64 %i.ep ; 2 uses
   %i.iy = add nuw nsw i32 %.194151.us.us, 1       ; 2 uses
   %exitcond214.not = icmp eq i32 %i.iy, %.fr179
-  br i1 %exitcond214.not, label %._crit_edge152.split.us.us, label %.preheader.us.us, !llvm.loop !197
+  br i1 %exitcond214.not, label %._crit_edge152.us, label %.preheader.us.us, !llvm.loop !197
 
-._crit_edge152.split.us.us:                       ; preds = %bb.f
+._crit_edge152.us:                                ; preds = %bb.f
   store ptr %i.ix, ptr @ref1_line, align 8, !tbaa !164
   store ptr %i.iw, ptr @ref2_line, align 8, !tbaa !164
-  br label %._crit_edge152.us
-
-._crit_edge152.us:                                ; preds = %._crit_edge152.split.us.us, %.preheader.us167.preheader
-  %.us-phi157.us = phi i32 [ %.095.lcssa, %.preheader.us167.preheader ], [ %i.iu, %._crit_edge152.split.us.us ] ; 4 uses
   %i.iz = getelementptr inbounds nuw i8, ptr %0, i64 1024
   store ptr %i.iz, ptr @src_line, align 8, !tbaa !164
   %i.ja = load i32, ptr @bipred2_access_method, align 4, !tbaa !7
@@ -903,27 +891,12 @@ bb.f:                                             ; preds = %._crit_edge.us154.u
   %i.ji = getelementptr inbounds [8 x i8], ptr @get_crline, i64 %i.jh
   %i.jj = load ptr, ptr %i.ji, align 8, !tbaa !139
   %i.jk = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ref_pic1_sub, i64 16), align 8, !tbaa !170
-  %i.jl = tail call ptr %i.jj(ptr noundef %i.jk, i32 noundef %5, i32 noundef %4) #8 ; 3 uses
-  store ptr %i.jl, ptr @ref1_line, align 8, !tbaa !164
-  %ref2_line.promoted141.us.1.a = load ptr, ptr @ref2_line, align 8 ; 2 uses
-  %i.jm = load ptr, ptr @byte_abs, align 8        ; 2 uses
-  br i1 %i.eo, label %.preheader.lr.ph.split.us.us.1, label %.preheader.lr.ph.split.us165.1
-
-.preheader.lr.ph.split.us165.1:                   ; preds = %._crit_edge152.us
-  %.not100.us166.1 = icmp slt i32 %.us-phi157.us, %3
-  br i1 %.not100.us166.1, label %.preheader.us167.preheader.1, label %.loopexit
-
-.preheader.us167.preheader.1:                     ; preds = %.preheader.lr.ph.split.us165.1
-  %scevgep208.1 = getelementptr i8, ptr %ref2_line.promoted141.us.1.a, i64 %i.fz
-  %scevgep209.1 = getelementptr i8, ptr %i.jl, i64 %i.fz
-  store ptr %scevgep208.1, ptr @ref2_line, align 8, !tbaa !164
-  store ptr %scevgep209.1, ptr @ref1_line, align 8, !tbaa !164
-  br label %.loopexit
-
-.preheader.lr.ph.split.us.us.1:                   ; preds = %._crit_edge152.us
-  %10 = load ptr, ptr @img, align 8
-  %11 = getelementptr inbounds nuw i8, ptr %10, i64 15524
-  %src_line.promoted144.us.1 = load ptr, ptr @src_line, align 8
+  %i.jl = tail call ptr %i.jj(ptr noundef %i.jk, i32 noundef %5, i32 noundef %4) #8
+  %ref2_line.promoted141.us.us.1 = load ptr, ptr @ref2_line, align 8
+  %10 = load ptr, ptr @byte_abs, align 8          ; 2 uses
+  %ref2_line.promoted141.us.1.a = load ptr, ptr @img, align 8
+  %11 = getelementptr inbounds nuw i8, ptr %ref2_line.promoted141.us.1.a, i64 15524
+  %i.jm = load ptr, ptr @src_line, align 8
   %12 = load i16, ptr getelementptr inbounds nuw (i8, ptr @weight1_cr, i64 2), align 2, !tbaa !168
   %13 = sext i16 %12 to i32                       ; 2 uses
   %14 = load i16, ptr getelementptr inbounds nuw (i8, ptr @weight2_cr, i64 2), align 2, !tbaa !168
@@ -933,12 +906,12 @@ bb.f:                                             ; preds = %._crit_edge.us154.u
   %18 = sext i16 %17 to i32                       ; 2 uses
   br label %.preheader.us.us.1
 
-.preheader.us.us.1:                               ; preds = %bb.h, %.preheader.lr.ph.split.us.us.1
-  %.194151.us.us.1 = phi i32 [ 0, %.preheader.lr.ph.split.us.us.1 ], [ %i.ll, %bb.h ]
-  %.3150.us.us.1 = phi i32 [ %.us-phi157.us, %.preheader.lr.ph.split.us.us.1 ], [ %i.lh, %bb.h ]
-  %.lcssa135139149.us.us.1 = phi ptr [ %i.jl, %.preheader.lr.ph.split.us.us.1 ], [ %i.lk, %bb.h ] ; 2 uses
-  %.lcssa136142148.us.us.1 = phi ptr [ %ref2_line.promoted141.us.1.a, %.preheader.lr.ph.split.us.us.1 ], [ %i.lj, %bb.h ] ; 2 uses
-  %.lcssa137146147.us.us.1 = phi ptr [ %src_line.promoted144.us.1, %.preheader.lr.ph.split.us.us.1 ], [ %scevgep212.1, %bb.h ] ; 2 uses
+.preheader.us.us.1:                               ; preds = %bb.h, %._crit_edge152.us
+  %.194151.us.us.1 = phi i32 [ 0, %._crit_edge152.us ], [ %i.ll, %bb.h ]
+  %.3150.us.us.1 = phi i32 [ %i.iu, %._crit_edge152.us ], [ %i.lh, %bb.h ]
+  %.lcssa135139149.us.us.1 = phi ptr [ %i.jl, %._crit_edge152.us ], [ %i.lk, %bb.h ] ; 2 uses
+  %.lcssa136142148.us.us.1 = phi ptr [ %ref2_line.promoted141.us.us.1, %._crit_edge152.us ], [ %i.lj, %bb.h ] ; 2 uses
+  %.lcssa137146147.us.us.1 = phi ptr [ %i.jm, %._crit_edge152.us ], [ %scevgep212.1, %bb.h ] ; 2 uses
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.g, %.preheader.us.us.1
@@ -966,7 +939,7 @@ bb.g:                                             ; preds = %bb.g, %.preheader.u
   %i.kg = zext i16 %i.kf to i32
   %i.kh = sub nsw i32 %i.kg, %i.kd
   %i.ki = sext i32 %i.kh to i64
-  %i.kj = getelementptr inbounds [4 x i8], ptr %i.jm, i64 %i.ki
+  %i.kj = getelementptr inbounds [4 x i8], ptr %10, i64 %i.ki
   %i.kk = load i32, ptr %i.kj, align 4, !tbaa !7
   %i.kl = add i32 %i.kk, %.4133.us.us.1
   %i.km = getelementptr inbounds nuw i8, ptr %i.jn, i64 4
@@ -988,11 +961,11 @@ bb.g:                                             ; preds = %bb.g, %.preheader.u
   %i.lc = zext i16 %i.lb to i32
   %i.ld = sub nsw i32 %i.lc, %i.kz
   %i.le = sext i32 %i.ld to i64
-  %i.lf = getelementptr inbounds [4 x i8], ptr %i.jm, i64 %i.le
+  %i.lf = getelementptr inbounds [4 x i8], ptr %10, i64 %i.le
   %i.lg = load i32, ptr %i.lf, align 4, !tbaa !7
   %i.lh = add i32 %i.kl, %i.lg                    ; 5 uses
   %i.li = add nuw nsw i32 %.1134.us.us.1, 1       ; 2 uses
-  %exitcond213.1.not = icmp eq i32 %i.li, %i.ej
+  %exitcond213.1.not = icmp eq i32 %i.li, %.fr237
   br i1 %exitcond213.1.not, label %._crit_edge.us154.us.1, label %bb.g, !llvm.loop !196
 
 ._crit_edge.us154.us.1:                           ; preds = %bb.g
@@ -1025,8 +998,41 @@ bb.h:                                             ; preds = %._crit_edge.us154.u
   store ptr %.lcssa186.lcssa, ptr @src_line, align 8, !tbaa !164
   br label %.loopexit
 
-.loopexit:                                        ; preds = %.preheader.lr.ph.split.us165, %.preheader.lr.ph.split.us165.1, %._crit_edge152.split.us.us.1, %.preheader.us167.preheader.1, %.split.preheader, %.loopexit104.split.us, %.preheader103.lr.ph.split, %.loopexit.split.us, %._crit_edge126
-  %.198 = phi i32 [ %.095.lcssa, %._crit_edge126 ], [ %i.dr, %.loopexit104.split.us ], [ %.095.lcssa, %.split.preheader ], [ %.lcssa184.lcssa, %.loopexit.split.us ], [ 0, %.preheader103.lr.ph.split ], [ %.us-phi157.us, %.preheader.lr.ph.split.us165.1 ], [ %.095.lcssa, %.preheader.lr.ph.split.us165 ], [ %.us-phi157.us, %.preheader.us167.preheader.1 ], [ %i.lh, %._crit_edge152.split.us.us.1 ]
+.preheader.lr.ph.us.preheader.split:              ; preds = %.preheader.lr.ph.us.preheader
+  store ptr %i.gq, ptr @ref1_line, align 8, !tbaa !164
+  %.not100.us166 = icmp slt i32 %.095.lcssa, %3
+  br i1 %.not100.us166, label %.preheader.us167.preheader.1, label %.loopexit
+
+.preheader.us167.preheader.1:                     ; preds = %.preheader.lr.ph.us.preheader.split
+  %ref2_line.promoted141.us = load ptr, ptr @ref2_line, align 8
+  %scevgep208 = getelementptr i8, ptr %ref2_line.promoted141.us, i64 %i.fz
+  %scevgep209 = getelementptr i8, ptr %i.gq, i64 %i.fz
+  store ptr %scevgep208, ptr @ref2_line, align 8, !tbaa !164
+  store ptr %scevgep209, ptr @ref1_line, align 8, !tbaa !164
+  %19 = getelementptr inbounds nuw i8, ptr %0, i64 1024
+  store ptr %19, ptr @src_line, align 8, !tbaa !164
+  %20 = load i32, ptr @bipred2_access_method, align 4, !tbaa !7
+  %21 = sext i32 %20 to i64
+  %22 = getelementptr inbounds [8 x i8], ptr @get_crline, i64 %21
+  %23 = load ptr, ptr %22, align 8, !tbaa !139
+  %24 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ref_pic2_sub, i64 16), align 8, !tbaa !170
+  %25 = tail call ptr %23(ptr noundef %24, i32 noundef %7, i32 noundef %6) #8
+  store ptr %25, ptr @ref2_line, align 8, !tbaa !164
+  %26 = load i32, ptr @bipred1_access_method, align 4, !tbaa !7
+  %27 = sext i32 %26 to i64
+  %28 = getelementptr inbounds [8 x i8], ptr @get_crline, i64 %27
+  %29 = load ptr, ptr %28, align 8, !tbaa !139
+  %30 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ref_pic1_sub, i64 16), align 8, !tbaa !170
+  %31 = tail call ptr %29(ptr noundef %30, i32 noundef %5, i32 noundef %4) #8
+  %ref2_line.promoted141.us.1 = load ptr, ptr @ref2_line, align 8
+  %scevgep208.1 = getelementptr i8, ptr %ref2_line.promoted141.us.1, i64 %i.fz
+  %scevgep209.1 = getelementptr i8, ptr %31, i64 %i.fz
+  store ptr %scevgep208.1, ptr @ref2_line, align 8, !tbaa !164
+  store ptr %scevgep209.1, ptr @ref1_line, align 8, !tbaa !164
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %._crit_edge152.split.us.us.1, %.preheader.us167.preheader.1, %.preheader.lr.ph.us.preheader.split, %.split.preheader, %.loopexit104.split.us, %.preheader103.lr.ph.split, %.loopexit.split.us, %._crit_edge126
+  %.198 = phi i32 [ %.095.lcssa, %._crit_edge126 ], [ %i.dr, %.loopexit104.split.us ], [ %.095.lcssa, %.split.preheader ], [ %.lcssa184.lcssa, %.loopexit.split.us ], [ 0, %.preheader103.lr.ph.split ], [ %i.lh, %._crit_edge152.split.us.us.1 ], [ %.095.lcssa, %.preheader.us167.preheader.1 ], [ %.095.lcssa, %.preheader.lr.ph.us.preheader.split ]
   ret i32 %.198
 }
 
@@ -1429,16 +1435,16 @@ bb.c:                                             ; preds = %._crit_edge.us
 
 bb.d:                                             ; preds = %._crit_edge96
   %i.bu = load i32, ptr @shift_cr_x, align 4, !tbaa !7
-  %i.bv = ashr i32 %2, %i.bu                      ; 6 uses
+  %i.bv = ashr i32 %2, %i.bu
+  %.fr207 = freeze i32 %i.bv                      ; 6 uses
   %i.bw = load i32, ptr @shift_cr_y, align 4, !tbaa !7
   %i.bx = ashr i32 %1, %i.bw
   %.fr149 = freeze i32 %i.bx                      ; 4 uses
   %i.by = load i32, ptr @img_cr_padded_size_x, align 4, !tbaa !7 ; 2 uses
-  %i.bz = sub nsw i32 %i.by, %i.bv
-  %8 = icmp sgt i32 %.fr149, 0
-  %i.ca = icmp sgt i32 %i.bv, 0                   ; 2 uses
+  %i.bz = sub nsw i32 %i.by, %.fr207
+  %i.ca = icmp sgt i32 %.fr149, 0
   %i.cb = sext i32 %i.bz to i64                   ; 4 uses
-  br i1 %8, label %.preheader.lr.ph.us.preheader, label %.split.preheader
+  br i1 %i.ca, label %.preheader.lr.ph.us.preheader, label %.split.preheader
 
 .split.preheader:                                 ; preds = %bb.d
   %i.cc = getelementptr inbounds nuw i8, ptr %0, i64 512
@@ -1476,9 +1482,10 @@ bb.d:                                             ; preds = %._crit_edge96
   br label %.loopexit
 
 .preheader.lr.ph.us.preheader:                    ; preds = %bb.d
+  %8 = icmp sgt i32 %.fr207, 0
   %i.dc = sext i32 %i.by to i64
   %i.dd = shl nsw i64 %i.dc, 1                    ; 2 uses
-  %i.de = sext i32 %i.bv to i64
+  %i.de = sext i32 %.fr207 to i64
   %i.df = shl nsw i64 %i.de, 1                    ; 2 uses
   %i.dg = sub nsw i64 %i.dd, %i.df
   %i.dh = add nsw i32 %.fr149, -1
@@ -1486,7 +1493,7 @@ bb.d:                                             ; preds = %._crit_edge96
   %i.dj = mul i64 %i.dg, %i.di
   %i.dk = add i64 %i.dj, %i.dd
   %i.dl = sub i64 %i.dk, %i.df                    ; 4 uses
-  %i.dm = add i32 %i.bv, -1
+  %i.dm = add i32 %.fr207, -1
   %i.dn = zext i32 %i.dm to i64
   %i.do = shl nuw nsw i64 %i.dn, 2
   %i.dp = add nuw nsw i64 %i.do, 4                ; 6 uses
@@ -1505,31 +1512,19 @@ bb.d:                                             ; preds = %._crit_edge96
   %i.ea = load ptr, ptr %i.dz, align 8, !tbaa !139
   %i.eb = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ref_pic1_sub, i64 8), align 8, !tbaa !170
   %i.ec = tail call ptr %i.ea(ptr noundef %i.eb, i32 noundef %5, i32 noundef %4) #8 ; 3 uses
-  store ptr %i.ec, ptr @ref1_line, align 8, !tbaa !164
-  %ref2_line.promoted114.us = load ptr, ptr @ref2_line, align 8 ; 2 uses
-  br i1 %i.ca, label %.preheader.us.us.preheader, label %.preheader.lr.ph.split.us135
+  br i1 %8, label %.preheader.us137.preheader, label %.preheader.lr.ph.us.preheader.split
 
-.preheader.us.us.preheader:                       ; preds = %.preheader.lr.ph.us.preheader
-  %src_line.promoted108.us = load ptr, ptr @src_line, align 8
+.preheader.us137.preheader:                       ; preds = %.preheader.lr.ph.us.preheader
+  %src_line.promoted108.us.us = load ptr, ptr @src_line, align 8
+  %ref2_line.promoted114.us.us = load ptr, ptr @ref2_line, align 8
   br label %.preheader.us.us
 
-.preheader.lr.ph.split.us135:                     ; preds = %.preheader.lr.ph.us.preheader
-  %.not70.us136 = icmp slt i32 %.065.lcssa, %3
-  br i1 %.not70.us136, label %.preheader.us137.preheader, label %.loopexit
-
-.preheader.us137.preheader:                       ; preds = %.preheader.lr.ph.split.us135
-  %scevgep178 = getelementptr i8, ptr %ref2_line.promoted114.us, i64 %i.dl
-  %scevgep179 = getelementptr i8, ptr %i.ec, i64 %i.dl
-  store ptr %scevgep178, ptr @ref2_line, align 8, !tbaa !164
-  store ptr %scevgep179, ptr @ref1_line, align 8, !tbaa !164
-  br label %._crit_edge122.us
-
-.preheader.us.us:                                 ; preds = %.preheader.us.us.preheader, %bb.f
-  %.164121.us.us = phi i32 [ %i.fr, %bb.f ], [ 0, %.preheader.us.us.preheader ]
-  %.3120.us.us = phi i32 [ %i.fn, %bb.f ], [ %.065.lcssa, %.preheader.us.us.preheader ]
-  %.lcssa105110119.us.us = phi ptr [ %scevgep180, %bb.f ], [ %src_line.promoted108.us, %.preheader.us.us.preheader ] ; 2 uses
-  %.lcssa106112118.us.us = phi ptr [ %i.fq, %bb.f ], [ %i.ec, %.preheader.us.us.preheader ] ; 2 uses
-  %.lcssa107115117.us.us = phi ptr [ %i.fp, %bb.f ], [ %ref2_line.promoted114.us, %.preheader.us.us.preheader ] ; 2 uses
+.preheader.us.us:                                 ; preds = %.preheader.us137.preheader, %bb.f
+  %.164121.us.us = phi i32 [ %i.fr, %bb.f ], [ 0, %.preheader.us137.preheader ]
+  %.3120.us.us = phi i32 [ %i.fn, %bb.f ], [ %.065.lcssa, %.preheader.us137.preheader ]
+  %.lcssa105110119.us.us = phi ptr [ %scevgep180, %bb.f ], [ %src_line.promoted108.us.us, %.preheader.us137.preheader ] ; 2 uses
+  %.lcssa106112118.us.us = phi ptr [ %i.fq, %bb.f ], [ %i.ec, %.preheader.us137.preheader ] ; 2 uses
+  %.lcssa107115117.us.us = phi ptr [ %i.fp, %bb.f ], [ %ref2_line.promoted114.us.us, %.preheader.us137.preheader ] ; 2 uses
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.e, %.preheader.us.us
@@ -1573,7 +1568,7 @@ bb.e:                                             ; preds = %bb.e, %.preheader.u
   %i.fm = load i32, ptr %i.fl, align 4, !tbaa !7
   %i.fn = add nsw i32 %i.ew, %i.fm                ; 5 uses
   %i.fo = add nuw nsw i32 %.1104.us.us, 1         ; 2 uses
-  %exitcond183.not = icmp eq i32 %i.fo, %i.bv
+  %exitcond183.not = icmp eq i32 %i.fo, %.fr207
   br i1 %exitcond183.not, label %._crit_edge.us124.us, label %bb.e, !llvm.loop !233
 
 ._crit_edge.us124.us:                             ; preds = %bb.e
@@ -1588,15 +1583,11 @@ bb.f:                                             ; preds = %._crit_edge.us124.u
   %i.fq = getelementptr inbounds [2 x i8], ptr %scevgep181, i64 %i.cb ; 2 uses
   %i.fr = add nuw nsw i32 %.164121.us.us, 1       ; 2 uses
   %exitcond184.not = icmp eq i32 %i.fr, %.fr149
-  br i1 %exitcond184.not, label %._crit_edge122.split.us.us, label %.preheader.us.us, !llvm.loop !234
+  br i1 %exitcond184.not, label %._crit_edge122.us, label %.preheader.us.us, !llvm.loop !234
 
-._crit_edge122.split.us.us:                       ; preds = %bb.f
+._crit_edge122.us:                                ; preds = %bb.f
   store ptr %i.fq, ptr @ref1_line, align 8, !tbaa !164
   store ptr %i.fp, ptr @ref2_line, align 8, !tbaa !164
-  br label %._crit_edge122.us
-
-._crit_edge122.us:                                ; preds = %._crit_edge122.split.us.us, %.preheader.us137.preheader
-  %.us-phi127.us = phi i32 [ %.065.lcssa, %.preheader.us137.preheader ], [ %i.fn, %._crit_edge122.split.us.us ] ; 4 uses
   %i.fs = getelementptr inbounds nuw i8, ptr %0, i64 1024
   store ptr %i.fs, ptr @src_line, align 8, !tbaa !164
   %i.ft = load i32, ptr @bipred2_access_method, align 4, !tbaa !7
@@ -1611,32 +1602,17 @@ bb.f:                                             ; preds = %._crit_edge.us124.u
   %i.gb = getelementptr inbounds [8 x i8], ptr @get_crline, i64 %i.ga
   %i.gc = load ptr, ptr %i.gb, align 8, !tbaa !139
   %i.gd = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ref_pic1_sub, i64 16), align 8, !tbaa !170
-  %i.ge = tail call ptr %i.gc(ptr noundef %i.gd, i32 noundef %5, i32 noundef %4) #8 ; 3 uses
-  store ptr %i.ge, ptr @ref1_line, align 8, !tbaa !164
-  %ref2_line.promoted114.us.1.a = load ptr, ptr @ref2_line, align 8 ; 2 uses
-  br i1 %i.ca, label %.preheader.us.us.preheader.1, label %.preheader.lr.ph.split.us135.1
-
-.preheader.lr.ph.split.us135.1:                   ; preds = %._crit_edge122.us
-  %.not70.us136.1 = icmp slt i32 %.us-phi127.us, %3
-  br i1 %.not70.us136.1, label %.preheader.us137.preheader.1, label %.loopexit
-
-.preheader.us137.preheader.1:                     ; preds = %.preheader.lr.ph.split.us135.1
-  %scevgep178.1 = getelementptr i8, ptr %ref2_line.promoted114.us.1.a, i64 %i.dl
-  %scevgep179.1 = getelementptr i8, ptr %i.ge, i64 %i.dl
-  store ptr %scevgep178.1, ptr @ref2_line, align 8, !tbaa !164
-  store ptr %scevgep179.1, ptr @ref1_line, align 8, !tbaa !164
-  br label %.loopexit
-
-.preheader.us.us.preheader.1:                     ; preds = %._crit_edge122.us
-  %src_line.promoted108.us.1 = load ptr, ptr @src_line, align 8
+  %i.ge = tail call ptr %i.gc(ptr noundef %i.gd, i32 noundef %5, i32 noundef %4) #8
+  %src_line.promoted108.us.us.1 = load ptr, ptr @src_line, align 8
+  %ref2_line.promoted114.us.1.a = load ptr, ptr @ref2_line, align 8
   br label %.preheader.us.us.1
 
-.preheader.us.us.1:                               ; preds = %bb.h, %.preheader.us.us.preheader.1
-  %.164121.us.us.1 = phi i32 [ %i.ht, %bb.h ], [ 0, %.preheader.us.us.preheader.1 ]
-  %.3120.us.us.1 = phi i32 [ %i.hp, %bb.h ], [ %.us-phi127.us, %.preheader.us.us.preheader.1 ]
-  %.lcssa105110119.us.us.1 = phi ptr [ %scevgep180.1, %bb.h ], [ %src_line.promoted108.us.1, %.preheader.us.us.preheader.1 ] ; 2 uses
-  %.lcssa106112118.us.us.1 = phi ptr [ %i.hs, %bb.h ], [ %i.ge, %.preheader.us.us.preheader.1 ] ; 2 uses
-  %.lcssa107115117.us.us.1 = phi ptr [ %i.hr, %bb.h ], [ %ref2_line.promoted114.us.1.a, %.preheader.us.us.preheader.1 ] ; 2 uses
+.preheader.us.us.1:                               ; preds = %bb.h, %._crit_edge122.us
+  %.164121.us.us.1 = phi i32 [ %i.ht, %bb.h ], [ 0, %._crit_edge122.us ]
+  %.3120.us.us.1 = phi i32 [ %i.hp, %bb.h ], [ %i.fn, %._crit_edge122.us ]
+  %.lcssa105110119.us.us.1 = phi ptr [ %scevgep180.1, %bb.h ], [ %src_line.promoted108.us.us.1, %._crit_edge122.us ] ; 2 uses
+  %.lcssa106112118.us.us.1 = phi ptr [ %i.hs, %bb.h ], [ %i.ge, %._crit_edge122.us ] ; 2 uses
+  %.lcssa107115117.us.us.1 = phi ptr [ %i.hr, %bb.h ], [ %ref2_line.promoted114.us.1.a, %._crit_edge122.us ] ; 2 uses
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.g, %.preheader.us.us.1
@@ -1680,7 +1656,7 @@ bb.g:                                             ; preds = %bb.g, %.preheader.u
   %i.ho = load i32, ptr %i.hn, align 4, !tbaa !7
   %i.hp = add nsw i32 %i.gy, %i.ho                ; 5 uses
   %i.hq = add nuw nsw i32 %.1104.us.us.1, 1       ; 2 uses
-  %exitcond183.1.not = icmp eq i32 %i.hq, %i.bv
+  %exitcond183.1.not = icmp eq i32 %i.hq, %.fr207
   br i1 %exitcond183.1.not, label %._crit_edge.us124.us.1, label %bb.g, !llvm.loop !233
 
 ._crit_edge.us124.us.1:                           ; preds = %bb.g
@@ -1713,8 +1689,41 @@ bb.h:                                             ; preds = %._crit_edge.us124.u
   store ptr %.lcssa156.lcssa, ptr @ref2_line, align 8, !tbaa !164
   br label %.loopexit
 
-.loopexit:                                        ; preds = %.preheader.lr.ph.split.us135, %.preheader.lr.ph.split.us135.1, %._crit_edge122.split.us.us.1, %.preheader.us137.preheader.1, %.split.preheader, %.loopexit74.split.us, %.preheader73.lr.ph.split, %.loopexit.split.us, %._crit_edge96
-  %.168 = phi i32 [ %.065.lcssa, %._crit_edge96 ], [ %i.bd, %.loopexit74.split.us ], [ %.065.lcssa, %.split.preheader ], [ %.lcssa154.lcssa, %.loopexit.split.us ], [ 0, %.preheader73.lr.ph.split ], [ %.us-phi127.us, %.preheader.lr.ph.split.us135.1 ], [ %.065.lcssa, %.preheader.lr.ph.split.us135 ], [ %.us-phi127.us, %.preheader.us137.preheader.1 ], [ %i.hp, %._crit_edge122.split.us.us.1 ]
+.preheader.lr.ph.us.preheader.split:              ; preds = %.preheader.lr.ph.us.preheader
+  store ptr %i.ec, ptr @ref1_line, align 8, !tbaa !164
+  %.not70.us136 = icmp slt i32 %.065.lcssa, %3
+  br i1 %.not70.us136, label %.preheader.us137.preheader.1, label %.loopexit
+
+.preheader.us137.preheader.1:                     ; preds = %.preheader.lr.ph.us.preheader.split
+  %ref2_line.promoted114.us = load ptr, ptr @ref2_line, align 8
+  %scevgep178 = getelementptr i8, ptr %ref2_line.promoted114.us, i64 %i.dl
+  %scevgep179 = getelementptr i8, ptr %i.ec, i64 %i.dl
+  store ptr %scevgep178, ptr @ref2_line, align 8, !tbaa !164
+  store ptr %scevgep179, ptr @ref1_line, align 8, !tbaa !164
+  %9 = getelementptr inbounds nuw i8, ptr %0, i64 1024
+  store ptr %9, ptr @src_line, align 8, !tbaa !164
+  %10 = load i32, ptr @bipred2_access_method, align 4, !tbaa !7
+  %11 = sext i32 %10 to i64
+  %12 = getelementptr inbounds [8 x i8], ptr @get_crline, i64 %11
+  %13 = load ptr, ptr %12, align 8, !tbaa !139
+  %14 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ref_pic2_sub, i64 16), align 8, !tbaa !170
+  %15 = tail call ptr %13(ptr noundef %14, i32 noundef %7, i32 noundef %6) #8
+  store ptr %15, ptr @ref2_line, align 8, !tbaa !164
+  %16 = load i32, ptr @bipred1_access_method, align 4, !tbaa !7
+  %17 = sext i32 %16 to i64
+  %18 = getelementptr inbounds [8 x i8], ptr @get_crline, i64 %17
+  %19 = load ptr, ptr %18, align 8, !tbaa !139
+  %20 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ref_pic1_sub, i64 16), align 8, !tbaa !170
+  %21 = tail call ptr %19(ptr noundef %20, i32 noundef %5, i32 noundef %4) #8
+  %ref2_line.promoted114.us.1 = load ptr, ptr @ref2_line, align 8
+  %scevgep178.1 = getelementptr i8, ptr %ref2_line.promoted114.us.1, i64 %i.dl
+  %scevgep179.1 = getelementptr i8, ptr %21, i64 %i.dl
+  store ptr %scevgep178.1, ptr @ref2_line, align 8, !tbaa !164
+  store ptr %scevgep179.1, ptr @ref1_line, align 8, !tbaa !164
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %._crit_edge122.split.us.us.1, %.preheader.us137.preheader.1, %.preheader.lr.ph.us.preheader.split, %.split.preheader, %.loopexit74.split.us, %.preheader73.lr.ph.split, %.loopexit.split.us, %._crit_edge96
+  %.168 = phi i32 [ %.065.lcssa, %._crit_edge96 ], [ %i.bd, %.loopexit74.split.us ], [ %.065.lcssa, %.split.preheader ], [ %.lcssa154.lcssa, %.loopexit.split.us ], [ 0, %.preheader73.lr.ph.split ], [ %i.hp, %._crit_edge122.split.us.us.1 ], [ %.065.lcssa, %.preheader.us137.preheader.1 ], [ %.065.lcssa, %.preheader.lr.ph.us.preheader.split ]
   ret i32 %.168
 }
 
@@ -2117,16 +2126,16 @@ bb.b:                                             ; preds = %._crit_edge.us
 
 bb.c:                                             ; preds = %._crit_edge132
   %i.jz = load i32, ptr @shift_cr_x, align 4, !tbaa !7
-  %i.ka = ashr i32 %2, %i.jz                      ; 10 uses
+  %i.ka = ashr i32 %2, %i.jz
+  %.fr243 = freeze i32 %i.ka                      ; 10 uses
   %i.kb = load i32, ptr @shift_cr_y, align 4, !tbaa !7
   %i.kc = ashr i32 %1, %i.kb
   %.fr185 = freeze i32 %i.kc                      ; 4 uses
   %i.kd = load i32, ptr @img_cr_padded_size_x, align 4, !tbaa !7 ; 2 uses
-  %i.ke = sub nsw i32 %i.kd, %i.ka
-  %8 = icmp sgt i32 %.fr185, 0
-  %i.kf = icmp sgt i32 %i.ka, 0                   ; 2 uses
+  %i.ke = sub nsw i32 %i.kd, %.fr243
+  %i.kf = icmp sgt i32 %.fr185, 0
   %i.kg = sext i32 %i.ke to i64                   ; 4 uses
-  br i1 %8, label %.preheader.lr.ph.us.preheader, label %.split.preheader
+  br i1 %i.kf, label %.preheader.lr.ph.us.preheader, label %.split.preheader
 
 .split.preheader:                                 ; preds = %bb.c
   %i.kh = getelementptr inbounds nuw i8, ptr %0, i64 512
@@ -2164,9 +2173,10 @@ bb.c:                                             ; preds = %._crit_edge132
   br label %.loopexit
 
 .preheader.lr.ph.us.preheader:                    ; preds = %bb.c
+  %8 = icmp sgt i32 %.fr243, 0
   %i.lh = sext i32 %i.kd to i64
   %i.li = shl nsw i64 %i.lh, 1                    ; 2 uses
-  %i.lj = sext i32 %i.ka to i64
+  %i.lj = sext i32 %.fr243 to i64
   %i.lk = shl nsw i64 %i.lj, 1                    ; 2 uses
   %i.ll = sub nsw i64 %i.li, %i.lk
   %i.lm = add nsw i32 %.fr185, -1
@@ -2174,7 +2184,7 @@ bb.c:                                             ; preds = %._crit_edge132
   %i.lo = mul i64 %i.ll, %i.ln
   %i.lp = add i64 %i.lo, %i.li
   %i.lq = sub i64 %i.lp, %i.lk                    ; 4 uses
-  %i.lr = add i32 %i.ka, -1
+  %i.lr = add i32 %.fr243, -1
   %i.ls = zext i32 %i.lr to i64
   %i.lt = shl nuw nsw i64 %i.ls, 2
   %i.lu = add nuw nsw i64 %i.lt, 4                ; 6 uses
@@ -2193,22 +2203,10 @@ bb.c:                                             ; preds = %._crit_edge132
   %i.mf = load ptr, ptr %i.me, align 8, !tbaa !139
   %i.mg = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ref_pic1_sub, i64 8), align 8, !tbaa !170
   %i.mh = tail call ptr %i.mf(ptr noundef %i.mg, i32 noundef %5, i32 noundef %4) #8 ; 3 uses
-  store ptr %i.mh, ptr @ref1_line, align 8, !tbaa !164
-  %ref2_line.promoted147.us = load ptr, ptr @ref2_line, align 8 ; 2 uses
-  br i1 %i.kf, label %.preheader.lr.ph.split.us.us, label %.preheader.lr.ph.split.us171
-
-.preheader.lr.ph.split.us171:                     ; preds = %.preheader.lr.ph.us.preheader
-  %.not106.us172 = icmp slt i32 %.0101.lcssa, %3
-  br i1 %.not106.us172, label %.preheader.us173.preheader, label %.loopexit
-
-.preheader.us173.preheader:                       ; preds = %.preheader.lr.ph.split.us171
-  %scevgep214 = getelementptr i8, ptr %ref2_line.promoted147.us, i64 %i.lq
-  %scevgep215 = getelementptr i8, ptr %i.mh, i64 %i.lq
-  store ptr %scevgep214, ptr @ref2_line, align 8, !tbaa !164
-  store ptr %scevgep215, ptr @ref1_line, align 8, !tbaa !164
-  br label %._crit_edge158.us
+  br i1 %8, label %.preheader.lr.ph.split.us.us, label %.preheader.lr.ph.us.preheader.split
 
 .preheader.lr.ph.split.us.us:                     ; preds = %.preheader.lr.ph.us.preheader
+  %ref2_line.promoted147.us.us = load ptr, ptr @ref2_line, align 8
   %i.mi = load ptr, ptr @img, align 8
   %i.mj = getelementptr inbounds nuw i8, ptr %i.mi, i64 15524
   %src_line.promoted150.us = load ptr, ptr @src_line, align 8
@@ -2219,8 +2217,8 @@ bb.c:                                             ; preds = %._crit_edge132
   %i.mo = load i32, ptr %i.mj, align 4, !tbaa !172 ; 3 uses
   %i.mp = load i16, ptr @offsetBi_cr, align 2, !tbaa !168
   %i.mq = sext i16 %i.mp to i32                   ; 3 uses
-  %i.mr = zext nneg i32 %i.ka to i64              ; 2 uses
-  %min.iters.check313 = icmp ult i32 %i.ka, 4
+  %i.mr = zext nneg i32 %.fr243 to i64            ; 2 uses
+  %min.iters.check313 = icmp ult i32 %.fr243, 4
   %n.vec315 = and i64 %i.mr, 2147483644           ; 4 uses
   %i.ms = trunc nuw nsw i64 %n.vec315 to i32
   %i.mt = shl nuw nsw i64 %n.vec315, 2            ; 3 uses
@@ -2243,7 +2241,7 @@ bb.c:                                             ; preds = %._crit_edge132
   %.1100157.us.us = phi i32 [ 0, %.preheader.lr.ph.split.us.us ], [ %i.qg, %bb.d ]
   %.3156.us.us = phi i32 [ %.0101.lcssa, %.preheader.lr.ph.split.us.us ], [ %.lcssa271, %bb.d ] ; 2 uses
   %.lcssa141145155.us.us = phi ptr [ %i.mh, %.preheader.lr.ph.split.us.us ], [ %i.qf, %bb.d ] ; 4 uses
-  %.lcssa142148154.us.us = phi ptr [ %ref2_line.promoted147.us, %.preheader.lr.ph.split.us.us ], [ %i.qe, %bb.d ] ; 4 uses
+  %.lcssa142148154.us.us = phi ptr [ %ref2_line.promoted147.us.us, %.preheader.lr.ph.split.us.us ], [ %i.qe, %bb.d ] ; 4 uses
   %.lcssa143152153.us.us = phi ptr [ %src_line.promoted150.us, %.preheader.lr.ph.split.us.us ], [ %scevgep218, %bb.d ] ; 4 uses
   br i1 %min.iters.check313, label %scalar.ph312.preheader, label %vector.ph314
 
@@ -2364,7 +2362,7 @@ scalar.ph312:                                     ; preds = %scalar.ph312.prehea
   %i.qb = mul nsw i32 %i.qa, %i.qa
   %i.qc = add nsw i32 %i.pi, %i.qb                ; 2 uses
   %i.qd = add nuw nsw i32 %.1140.us.us, 1         ; 2 uses
-  %exitcond219.not = icmp eq i32 %i.qd, %i.ka
+  %exitcond219.not = icmp eq i32 %i.qd, %.fr243
   br i1 %exitcond219.not, label %._crit_edge.us160.us, label %scalar.ph312, !llvm.loop !240
 
 ._crit_edge.us160.us:                             ; preds = %scalar.ph312, %middle.block342
@@ -2380,15 +2378,11 @@ bb.d:                                             ; preds = %._crit_edge.us160.u
   %i.qf = getelementptr inbounds [2 x i8], ptr %scevgep216, i64 %i.kg ; 2 uses
   %i.qg = add nuw nsw i32 %.1100157.us.us, 1      ; 2 uses
   %exitcond220.not = icmp eq i32 %i.qg, %.fr185
-  br i1 %exitcond220.not, label %._crit_edge158.split.us.us, label %.preheader.us.us, !llvm.loop !241
+  br i1 %exitcond220.not, label %.preheader.lr.ph.split.us.us.1, label %.preheader.us.us, !llvm.loop !241
 
-._crit_edge158.split.us.us:                       ; preds = %bb.d
+.preheader.lr.ph.split.us.us.1:                   ; preds = %bb.d
   store ptr %i.qf, ptr @ref1_line, align 8, !tbaa !164
   store ptr %i.qe, ptr @ref2_line, align 8, !tbaa !164
-  br label %._crit_edge158.us
-
-._crit_edge158.us:                                ; preds = %._crit_edge158.split.us.us, %.preheader.us173.preheader
-  %.us-phi163.us = phi i32 [ %.0101.lcssa, %.preheader.us173.preheader ], [ %.lcssa271, %._crit_edge158.split.us.us ] ; 4 uses
   %9 = getelementptr inbounds nuw i8, ptr %0, i64 1024
   store ptr %9, ptr @src_line, align 8, !tbaa !164
   %10 = load i32, ptr @bipred2_access_method, align 4, !tbaa !7
@@ -2403,23 +2397,8 @@ bb.d:                                             ; preds = %._crit_edge.us160.u
   %18 = getelementptr inbounds [8 x i8], ptr @get_crline, i64 %17
   %19 = load ptr, ptr %18, align 8, !tbaa !139
   %20 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ref_pic1_sub, i64 16), align 8, !tbaa !170
-  %21 = tail call ptr %19(ptr noundef %20, i32 noundef %5, i32 noundef %4) #8 ; 3 uses
-  store ptr %21, ptr @ref1_line, align 8, !tbaa !164
-  %ref2_line.promoted147.us.1 = load ptr, ptr @ref2_line, align 8 ; 2 uses
-  br i1 %i.kf, label %.preheader.lr.ph.split.us.us.1, label %.preheader.lr.ph.split.us171.1
-
-.preheader.lr.ph.split.us171.1:                   ; preds = %._crit_edge158.us
-  %.not106.us172.1 = icmp slt i32 %.us-phi163.us, %3
-  br i1 %.not106.us172.1, label %.preheader.us173.preheader.1, label %.loopexit
-
-.preheader.us173.preheader.1:                     ; preds = %.preheader.lr.ph.split.us171.1
-  %scevgep214.1 = getelementptr i8, ptr %ref2_line.promoted147.us.1, i64 %i.lq
-  %scevgep215.1 = getelementptr i8, ptr %21, i64 %i.lq
-  store ptr %scevgep214.1, ptr @ref2_line, align 8, !tbaa !164
-  store ptr %scevgep215.1, ptr @ref1_line, align 8, !tbaa !164
-  br label %.loopexit
-
-.preheader.lr.ph.split.us.us.1:                   ; preds = %._crit_edge158.us
+  %21 = tail call ptr %19(ptr noundef %20, i32 noundef %5, i32 noundef %4) #8
+  %ref2_line.promoted147.us.us.1 = load ptr, ptr @ref2_line, align 8
   %i.qh = load ptr, ptr @img, align 8
   %i.qi = getelementptr inbounds nuw i8, ptr %i.qh, i64 15524
   %src_line.promoted150.us.1 = load ptr, ptr @src_line, align 8
@@ -2430,8 +2409,8 @@ bb.d:                                             ; preds = %._crit_edge.us160.u
   %i.qn = load i32, ptr %i.qi, align 4, !tbaa !172 ; 3 uses
   %i.qo = load i16, ptr getelementptr inbounds nuw (i8, ptr @offsetBi_cr, i64 2), align 2, !tbaa !168
   %i.qp = sext i16 %i.qo to i32                   ; 3 uses
-  %i.qq = zext nneg i32 %i.ka to i64              ; 2 uses
-  %min.iters.check350 = icmp ult i32 %i.ka, 4
+  %i.qq = zext nneg i32 %.fr243 to i64            ; 2 uses
+  %min.iters.check350 = icmp ult i32 %.fr243, 4
   %n.vec352 = and i64 %i.qq, 2147483644           ; 4 uses
   %i.qr = trunc nuw nsw i64 %n.vec352 to i32
   %i.qs = shl nuw nsw i64 %n.vec352, 2            ; 3 uses
@@ -2452,9 +2431,9 @@ bb.d:                                             ; preds = %._crit_edge.us160.u
 
 .preheader.us.us.1:                               ; preds = %bb.e, %.preheader.lr.ph.split.us.us.1
   %.1100157.us.us.1 = phi i32 [ 0, %.preheader.lr.ph.split.us.us.1 ], [ %i.uf, %bb.e ]
-  %.3156.us.us.1 = phi i32 [ %.us-phi163.us, %.preheader.lr.ph.split.us.us.1 ], [ %.lcssa, %bb.e ] ; 2 uses
+  %.3156.us.us.1 = phi i32 [ %.lcssa271, %.preheader.lr.ph.split.us.us.1 ], [ %.lcssa, %bb.e ] ; 2 uses
   %.lcssa141145155.us.us.1 = phi ptr [ %21, %.preheader.lr.ph.split.us.us.1 ], [ %i.ue, %bb.e ] ; 4 uses
-  %.lcssa142148154.us.us.1 = phi ptr [ %ref2_line.promoted147.us.1, %.preheader.lr.ph.split.us.us.1 ], [ %i.ud, %bb.e ] ; 4 uses
+  %.lcssa142148154.us.us.1 = phi ptr [ %ref2_line.promoted147.us.us.1, %.preheader.lr.ph.split.us.us.1 ], [ %i.ud, %bb.e ] ; 4 uses
   %.lcssa143152153.us.us.1 = phi ptr [ %src_line.promoted150.us.1, %.preheader.lr.ph.split.us.us.1 ], [ %scevgep218.1, %bb.e ] ; 4 uses
   br i1 %min.iters.check350, label %scalar.ph349.preheader, label %vector.ph351
 
@@ -2575,7 +2554,7 @@ scalar.ph349:                                     ; preds = %scalar.ph349.prehea
   %i.ua = mul nsw i32 %i.tz, %i.tz
   %i.ub = add nsw i32 %i.th, %i.ua                ; 2 uses
   %i.uc = add nuw nsw i32 %.1140.us.us.1, 1       ; 2 uses
-  %exitcond219.1.not = icmp eq i32 %i.uc, %i.ka
+  %exitcond219.1.not = icmp eq i32 %i.uc, %.fr243
   br i1 %exitcond219.1.not, label %._crit_edge.us160.us.1, label %scalar.ph349, !llvm.loop !243
 
 ._crit_edge.us160.us.1:                           ; preds = %scalar.ph349, %middle.block381
@@ -2609,8 +2588,41 @@ bb.e:                                             ; preds = %._crit_edge.us160.u
   store ptr %.lcssa192.lcssa, ptr @src_line, align 8, !tbaa !164
   br label %.loopexit
 
-.loopexit:                                        ; preds = %.preheader.lr.ph.split.us171, %.preheader.lr.ph.split.us171.1, %._crit_edge158.split.us.us.1, %.preheader.us173.preheader.1, %.split.preheader, %.loopexit110.split.us, %.preheader109.lr.ph.split, %.loopexit.split.us, %._crit_edge132
-  %.1104 = phi i32 [ %.0101.lcssa, %._crit_edge132 ], [ %.lcssa278, %.loopexit110.split.us ], [ %.0101.lcssa, %.split.preheader ], [ %.lcssa190.lcssa, %.loopexit.split.us ], [ 0, %.preheader109.lr.ph.split ], [ %.us-phi163.us, %.preheader.lr.ph.split.us171.1 ], [ %.0101.lcssa, %.preheader.lr.ph.split.us171 ], [ %.us-phi163.us, %.preheader.us173.preheader.1 ], [ %.lcssa, %._crit_edge158.split.us.us.1 ]
+.preheader.lr.ph.us.preheader.split:              ; preds = %.preheader.lr.ph.us.preheader
+  store ptr %i.mh, ptr @ref1_line, align 8, !tbaa !164
+  %.not106.us172 = icmp slt i32 %.0101.lcssa, %3
+  br i1 %.not106.us172, label %.preheader.us173.preheader.1, label %.loopexit
+
+.preheader.us173.preheader.1:                     ; preds = %.preheader.lr.ph.us.preheader.split
+  %ref2_line.promoted147.us = load ptr, ptr @ref2_line, align 8
+  %scevgep214 = getelementptr i8, ptr %ref2_line.promoted147.us, i64 %i.lq
+  %scevgep215 = getelementptr i8, ptr %i.mh, i64 %i.lq
+  store ptr %scevgep214, ptr @ref2_line, align 8, !tbaa !164
+  store ptr %scevgep215, ptr @ref1_line, align 8, !tbaa !164
+  %22 = getelementptr inbounds nuw i8, ptr %0, i64 1024
+  store ptr %22, ptr @src_line, align 8, !tbaa !164
+  %23 = load i32, ptr @bipred2_access_method, align 4, !tbaa !7
+  %24 = sext i32 %23 to i64
+  %25 = getelementptr inbounds [8 x i8], ptr @get_crline, i64 %24
+  %26 = load ptr, ptr %25, align 8, !tbaa !139
+  %27 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ref_pic2_sub, i64 16), align 8, !tbaa !170
+  %28 = tail call ptr %26(ptr noundef %27, i32 noundef %7, i32 noundef %6) #8
+  store ptr %28, ptr @ref2_line, align 8, !tbaa !164
+  %29 = load i32, ptr @bipred1_access_method, align 4, !tbaa !7
+  %30 = sext i32 %29 to i64
+  %31 = getelementptr inbounds [8 x i8], ptr @get_crline, i64 %30
+  %32 = load ptr, ptr %31, align 8, !tbaa !139
+  %33 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ref_pic1_sub, i64 16), align 8, !tbaa !170
+  %34 = tail call ptr %32(ptr noundef %33, i32 noundef %5, i32 noundef %4) #8
+  %ref2_line.promoted147.us.1 = load ptr, ptr @ref2_line, align 8
+  %scevgep214.1 = getelementptr i8, ptr %ref2_line.promoted147.us.1, i64 %i.lq
+  %scevgep215.1 = getelementptr i8, ptr %34, i64 %i.lq
+  store ptr %scevgep214.1, ptr @ref2_line, align 8, !tbaa !164
+  store ptr %scevgep215.1, ptr @ref1_line, align 8, !tbaa !164
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %._crit_edge158.split.us.us.1, %.preheader.us173.preheader.1, %.preheader.lr.ph.us.preheader.split, %.split.preheader, %.loopexit110.split.us, %.preheader109.lr.ph.split, %.loopexit.split.us, %._crit_edge132
+  %.1104 = phi i32 [ %.0101.lcssa, %._crit_edge132 ], [ %.lcssa278, %.loopexit110.split.us ], [ %.0101.lcssa, %.split.preheader ], [ %.lcssa190.lcssa, %.loopexit.split.us ], [ 0, %.preheader109.lr.ph.split ], [ %.lcssa, %._crit_edge158.split.us.us.1 ], [ %.0101.lcssa, %.preheader.us173.preheader.1 ], [ %.0101.lcssa, %.preheader.lr.ph.us.preheader.split ]
   ret i32 %.1104
 }
 
