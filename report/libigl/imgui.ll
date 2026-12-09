@@ -205,7 +205,7 @@ bb.a:
   %i.d = alloca i8, align 1                       ; 5 uses
   %21 = alloca %struct.ImRect, align 8            ; 5 uses
   %i.e = alloca ptr, align 8                      ; 5 uses
-  %.sroa.4856 = alloca %struct.ImGuiLastItemData, align 8 ; 4 uses
+  %.sroa.4855 = alloca %struct.ImGuiLastItemData, align 8 ; 4 uses
   %22 = alloca %struct.ImRect, align 8            ; 5 uses
   %23 = alloca %struct.ImRect, align 16           ; 8 uses
   %24 = alloca %struct.ImRect, align 8            ; 6 uses
@@ -608,9 +608,9 @@ bb.ba:                                            ; preds = %_ZN8ImVectorIjE9pus
   %i.kq = phi i32 [ %.pre, %_ZN8ImVectorIjE9push_backERKj.exit ], [ %i.iv, %bb.at ] ; 6 uses
   %i.kr = getelementptr inbounds nuw i8, ptr %i.g, i64 7184 ; 2 uses
   store ptr %.01058, ptr %i.kr, align 8, !tbaa !216
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.4856)
+  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.4855)
   %i.ks = getelementptr inbounds nuw i8, ptr %i.g, i64 7368 ; 2 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(60) %.sroa.4856, ptr noundef nonnull align 8 dereferenceable(60) %i.ks, i64 60, i1 false), !tbaa.struct !626
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(60) %.sroa.4855, ptr noundef nonnull align 8 dereferenceable(60) %i.ks, i64 60, i1 false), !tbaa.struct !626
   %i.kt = load ptr, ptr @GImGui, align 8, !tbaa !102 ; 10 uses
   %i.ku = getelementptr inbounds nuw i8, ptr %i.kt, i64 7184
   %i.kv = load ptr, ptr %i.ku, align 8, !tbaa !216
@@ -717,7 +717,7 @@ _ZN8ImVectorI20ImGuiWindowStackDataE9push_backERKS0_.exit: ; preds = %._ZN8ImVec
   %i.nb = getelementptr inbounds [88 x i8], ptr %i.mz, i64 %i.na ; 11 uses
   store ptr %.01058, ptr %i.nb, align 8
   %.sroa.4856.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.nb, i64 8
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(60) %.sroa.4856.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(60) %.sroa.4856, i64 60, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(60) %.sroa.4856.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(60) %.sroa.4855, i64 60, i1 false)
   %.sroa.6857.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.nb, i64 68
   store i16 %i.ky, ptr %.sroa.6857.0..sroa_idx, align 4
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.nb, i64 70
@@ -1120,12 +1120,15 @@ bb.hb:                                            ; preds = %bb.ha
   %i.amx = getelementptr inbounds nuw i8, ptr %.01058, i64 208 ; 2 uses
   %i.amy = getelementptr inbounds nuw i8, ptr %i.als, i64 8056 ; 3 uses
   %i.amz = getelementptr inbounds nuw i8, ptr %i.als, i64 1061
+  %28 = getelementptr inbounds nuw i8, ptr %24, i64 12
   %i.ana = getelementptr inbounds nuw i8, ptr %i.als, i64 296 ; 2 uses
   %i.anb = getelementptr inbounds nuw i8, ptr %i.als, i64 7296 ; 2 uses
   %i.anc = fneg float %i.amq
   %wide.trip.count.i = zext nneg i32 %i.ale to i64
-  %i.and = load float, ptr %i.akg, align 8        ; 2 uses
+  %29 = load <2 x float>, ptr %i.akg, align 8     ; 3 uses
+  %i.and = load float, ptr %28, align 4
   %i.ane = extractelement <2 x float> %i.ake, i64 0 ; 2 uses
+  %30 = extractelement <2 x float> %29, i64 0
   %i.anf = insertelement <2 x float> poison, float %i.anc, i64 0
   %i.ang = shufflevector <2 x float> %i.anf, <2 x float> poison, <2 x i32> zeroinitializer
   %i.anh = insertelement <2 x float> poison, float %i.ams, i64 0
@@ -1139,19 +1142,17 @@ bb.hb:                                            ; preds = %bb.ha
   br i1 %.not97.i.a, label %._crit_edge.i574, label %.lr.ph.i573
 
 .lr.ph.i573:                                      ; preds = %.preheader.i
-  %28 = getelementptr inbounds nuw i8, ptr %24, i64 12
   %i.anl = getelementptr inbounds nuw i8, ptr %21, i64 8
   %i.anm = getelementptr inbounds nuw i8, ptr %i.als, i64 7252
-  %29 = load float, ptr %28, align 4
   %i.ann = extractelement <2 x float> %i.ake, i64 1
-  %i.ano = insertelement <2 x float> <float f0x7F7FFFFF, float poison>, float %29, i64 1
-  %i.anp = insertelement <2 x float> <float poison, float f0x7F7FFFFF>, float %i.and, i64 0
+  %i.ano = insertelement <2 x float> %29, float f0x7F7FFFFF, i64 0
+  %i.anp = insertelement <2 x float> %29, float f0x7F7FFFFF, i64 1
   %i.anq = insertelement <2 x float> <float -4.000000e+00, float poison>, float %i.amq, i64 1 ; 4 uses
   %i.anr = insertelement <2 x float> <float poison, float -4.000000e+00>, float %i.amq, i64 0 ; 4 uses
   br label %bb.hu
 
 bb.hc:                                            ; preds = %bb.ht, %bb.hb
-  %indvars.iv.i = phi i64 [ 0, %bb.hb ], [ %indvars.iv.next.i, %bb.ht ] ; 8 uses
+  %indvars.iv.i = phi i64 [ 0, %bb.hb ], [ %indvars.iv.next.i, %bb.ht ] ; 7 uses
   %.013592.i = phi i1 [ false, %bb.hb ], [ %.177.i, %bb.ht ] ; 2 uses
   %.sroa.054.089.i = phi <2 x float> [ splat (float f0x7F7FFFFF), %bb.hb ], [ %.sroa.054.375.i, %bb.ht ] ; 3 uses
   %.sroa.051.088.i = phi <2 x float> [ splat (float f0x7F7FFFFF), %bb.hb ], [ %.sroa.051.173.i, %bb.ht ] ; 2 uses
@@ -1195,6 +1196,10 @@ bb.hf:                                            ; preds = %bb.he
   br label %bb.hg
 
 bb.hg:                                            ; preds = %bb.hf, %bb.he
+  %31 = trunc nuw nsw i64 %indvars.iv.i to i32    ; 7 uses
+  %.sroa.2.0.extract.shift.i.i = lshr i32 %31, 8
+  %.sroa.3.0.extract.shift.i.i = lshr i32 %31, 16
+  %.sroa.4.0.extract.shift.i.i = lshr i32 %31, 24
   %i.aol = load ptr, ptr %i.amx, align 8, !tbaa !320
   %i.aom = load i32, ptr %i.jj, align 8, !tbaa !318
   %i.aon = sext i32 %i.aom to i64
@@ -1203,28 +1208,30 @@ bb.hg:                                            ; preds = %bb.hf, %bb.he
   %i.aoq = load i32, ptr %i.aop, align 4, !tbaa !96
   %i.aor = xor i32 %i.aoq, -1                     ; 2 uses
   %i.aos = lshr i32 %i.aor, 8
-  %.masked.i572 = and i32 %i.aor, 255
-  %30 = trunc i64 %indvars.iv.i to i32            ; 2 uses
-  %i.aot = zext nneg i32 %.masked.i572 to i64
-  %31 = xor i64 %indvars.iv.i, %i.aot
-  %i.aou = getelementptr inbounds nuw [4 x i8], ptr @_ZL17GCrc32LookupTable, i64 %31
+  %32 = xor i32 %i.aor, %31
+  %33 = and i32 %32, 255
+  %i.aot = zext nneg i32 %33 to i64
+  %i.aou = getelementptr inbounds nuw [4 x i8], ptr @_ZL17GCrc32LookupTable, i64 %i.aot
   %i.aov = load i32, ptr %i.aou, align 4, !tbaa !96
   %i.aow = xor i32 %i.aov, %i.aos                 ; 2 uses
   %i.aox = lshr i32 %i.aow, 8
-  %i.aoy = and i32 %i.aow, 255
+  %34 = xor i32 %i.aow, %.sroa.2.0.extract.shift.i.i
+  %i.aoy = and i32 %34, 255
   %i.aoz = zext nneg i32 %i.aoy to i64
   %i.apa = getelementptr inbounds nuw [4 x i8], ptr @_ZL17GCrc32LookupTable, i64 %i.aoz
   %i.apb = load i32, ptr %i.apa, align 4, !tbaa !96
   %i.apc = xor i32 %i.aox, %i.apb                 ; 2 uses
   %i.apd = lshr i32 %i.apc, 8
-  %i.ape = and i32 %i.apc, 255
+  %35 = xor i32 %i.apc, %.sroa.3.0.extract.shift.i.i
+  %i.ape = and i32 %35, 255
   %i.apf = zext nneg i32 %i.ape to i64
   %i.apg = getelementptr inbounds nuw [4 x i8], ptr @_ZL17GCrc32LookupTable, i64 %i.apf
   %i.aph = load i32, ptr %i.apg, align 4, !tbaa !96
   %i.api = xor i32 %i.apd, %i.aph                 ; 2 uses
   %i.apj = lshr i32 %i.api, 8
   %i.apk = and i32 %i.api, 255
-  %i.apl = zext nneg i32 %i.apk to i64
+  %36 = xor i32 %i.apk, %.sroa.4.0.extract.shift.i.i
+  %i.apl = zext nneg i32 %36 to i64
   %i.apm = getelementptr inbounds nuw [4 x i8], ptr @_ZL17GCrc32LookupTable, i64 %i.apl
   %i.apn = load i32, ptr %i.apm, align 4, !tbaa !96
   %i.apo = xor i32 %i.apn, %i.apj
@@ -1326,7 +1333,7 @@ _ZL30CalcResizePosSizeFromAnyCornerP11ImGuiWindowRK6ImVec2S3_PS1_S4_.exit.thread
   br label %bb.hs
 
 bb.hp:                                            ; preds = %bb.hm
-  switch i32 %30, label %_ZL7ImClampRK6ImVec2S1_S_.exit.i [
+  switch i32 %31, label %_ZL7ImClampRK6ImVec2S1_S_.exit.i [
     i32 3, label %bb.hq
     i32 0, label %bb.hq
   ]
@@ -1336,19 +1343,23 @@ bb.hq:                                            ; preds = %bb.hp, %bb.hp
 
 _ZL7ImClampRK6ImVec2S1_S_.exit.i:                 ; preds = %bb.hq, %bb.hp
   %i.arg = phi float [ %i.ane, %bb.hq ], [ f0xFF7FFFFF, %bb.hp ]
-  %i.arh = add i32 %30, -1
+  %i.arh = add nsw i32 %31, -1
+  %37 = and i32 %31, 2147483646
+  %38 = fmul <2 x float> %i.aoa, %i.ang
   %i.ari = icmp ult i32 %i.arh, 2                 ; 2 uses
-  %i.arj = select i1 %i.ari, float %i.and, float f0x7F7FFFFF
-  %32 = fmul <2 x float> %i.aoa, %i.ang
+  %i.arj = select i1 %i.ari, float %30, float f0x7F7FFFFF
+  %39 = icmp eq i32 %37, 2
+  %40 = select i1 %39, float %i.and, float f0x7F7FFFFF
   %i.ark = load <2 x float>, ptr %i.ana, align 8, !tbaa !77
   %i.arl = load <2 x float>, ptr %i.anb, align 8, !tbaa !77
   %i.arm = fsub <2 x float> %i.ark, %i.arl
-  %i.arn = fsub <2 x float> %32, %i.aob
+  %i.arn = fsub <2 x float> %38, %i.aob
   %i.aro = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.arn, <2 x float> %i.any, <2 x float> %i.aob)
   %i.arp = fadd <2 x float> %i.aro, %i.arm        ; 3 uses
   %i.arq = insertelement <2 x float> %i.ake, float %i.arg, i64 0 ; 2 uses
   %i.arr = fcmp olt <2 x float> %i.arp, %i.arq
-  %i.ars = insertelement <2 x float> <float poison, float f0x7F7FFFFF>, float %i.arj, i64 0 ; 2 uses
+  %41 = insertelement <2 x float> poison, float %i.arj, i64 0
+  %i.ars = insertelement <2 x float> %41, float %40, i64 1 ; 2 uses
   %i.art = fcmp ogt <2 x float> %i.arp, %i.ars
   %i.aru = select <2 x i1> %i.art, <2 x float> %i.ars, <2 x float> %i.arp
   %i.arv = select <2 x i1> %i.arr, <2 x float> %i.arq, <2 x float> %i.aru ; 3 uses
@@ -1751,7 +1762,7 @@ bb.qy:                                            ; preds = %_ZN11ImGuiWindow5Ge
   %i.dlb = phi i8 [ %.pre1147, %_ZN11ImGuiWindow5GetIDEPKcS1_.exit._crit_edge ], [ %.0, %bb.qx ]
   %i.dlc = trunc nuw i8 %i.dlb to i1
   %i.dld = xor i1 %i.dlc, true
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.4856)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.4855)
   ret i1 %i.dld
 }
 

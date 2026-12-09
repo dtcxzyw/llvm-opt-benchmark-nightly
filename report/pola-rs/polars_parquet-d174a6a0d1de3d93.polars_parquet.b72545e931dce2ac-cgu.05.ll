@@ -205,7 +205,7 @@ bb.z:                                             ; preds = %bb.r
 
 _RNvMsa_NtNtCsfISxE4fmY1Y_14polars_parquet7parquet10statisticsNtB5_10Statistics9serialize.exit.i.i.i.i: ; preds = %bb.z, %bb.y, %bb.x, %bb.w, %bb.v, %bb.u, %bb.t, %bb.s
   %i.bz = load i64, ptr %i.h, align 8, !dbg !39371, !range !1099, !noalias !39269, !noundef !1033
-  %i.ca = trunc nuw i64 %i.bz to i1, !dbg !39372  ; 3 uses
+  %i.ca = trunc nuw i64 %i.bz to i1, !dbg !39372  ; 4 uses
   br i1 %i.ca, label %bb.ab, label %bb.ad, !dbg !39372
 
 bb.aa:                                            ; preds = %bb.q
@@ -495,7 +495,8 @@ _RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VechE
   %.pn78.i.i.i.i = phi { ptr, i32 } [ %.pn.i.i.i.i, %bb.bm ], [ %i.el, %bb.bh ], [ %i.eh, %bb.bf ] ; 2 uses
   %i.ej = load i64, ptr %i.bk, align 8, !dbg !39385, !range !1035, !noalias !39269, !noundef !1033
   %i.ek = icmp eq i64 %i.ej, -9223372036854775808, !dbg !39385
-  br i1 %i.ek, label %.body, label %bb.bn, !dbg !39385
+  %or.cond3.not.i.i.i.i = or i1 %i.ek, %i.ca, !dbg !39385
+  br i1 %or.cond3.not.i.i.i.i, label %.body, label %bb.bn, !dbg !39385
 
 bb.bh:                                            ; preds = %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VechEECsfISxE4fmY1Y_14polars_parquet.exit.i107.i.i.i.i
   %i.el = landingpad { ptr, i32 }

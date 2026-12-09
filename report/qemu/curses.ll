@@ -204,6 +204,7 @@ bb.f:                                             ; preds = %.backedge
 console_getch.exit:                               ; preds = %.backedge, %bb.e
   %i.x = phi i1 [ true, %.backedge ], [ false, %bb.e ]
   %i.y = phi i1 [ false, %.backedge ], [ true, %bb.e ]
+  %.3123.ph = phi i32 [ 0, %.backedge ], [ 1, %bb.e ] ; 4 uses
   %.pr = load i32, ptr %i.b, align 4              ; 12 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #12
   %i.z = icmp eq i32 %.pr, -1
@@ -237,7 +238,6 @@ bb.k:                                             ; preds = %bb.i
 
 curses2foo.exit:                                  ; preds = %bb.j, %bb.k
   %_curseskey2keycode.sink = phi ptr [ @_curseskey2keycode, %bb.k ], [ @_curses2keycode, %bb.j ]
-  %.3123126 = phi i32 [ 0, %bb.k ], [ 1, %bb.j ]  ; 4 uses
   %i.ai = sext i32 %.pr to i64
   %i.aj = getelementptr inbounds [4 x i8], ptr %_curseskey2keycode.sink, i64 %i.ai
   %.1.i = load i32, ptr %i.aj, align 4            ; 2 uses
@@ -316,7 +316,7 @@ bb.r:                                             ; preds = %bb.q
   br label %.backedge.backedge
 
 curses2foo.exit.thread:                           ; preds = %bb.n, %console_getch.exit97.thread132, %console_getch.exit97.thread, %console_getch.exit97, %bb.p, %curses2foo.exit103, %bb.j, %curses2foo.exit
-  %.2122 = phi i32 [ 1, %bb.n ], [ %.3123126, %curses2foo.exit ], [ 1, %bb.j ], [ %.3123126, %console_getch.exit97 ], [ %.3123126, %console_getch.exit97.thread132 ], [ %.3123126, %console_getch.exit97.thread ], [ %.0119.ph136142, %bb.p ], [ %.0119.ph136142, %curses2foo.exit103 ] ; 2 uses
+  %.2122 = phi i32 [ 1, %bb.n ], [ %.3123.ph, %curses2foo.exit ], [ 1, %bb.j ], [ %.3123.ph, %console_getch.exit97 ], [ %.3123.ph, %console_getch.exit97.thread132 ], [ %.3123.ph, %console_getch.exit97.thread ], [ %.0119.ph136142, %bb.p ], [ %.0119.ph136142, %curses2foo.exit103 ] ; 2 uses
   %.276 = phi i32 [ %.pr129, %bb.n ], [ %.pr, %curses2foo.exit ], [ %.pr, %bb.j ], [ %.pr, %console_getch.exit97 ], [ %.pr, %console_getch.exit97.thread132 ], [ %.pr, %console_getch.exit97.thread ], [ %.pr129134.sink, %bb.p ], [ %.pr129134.sink, %curses2foo.exit103 ] ; 15 uses
   %.270 = phi i32 [ -1, %bb.n ], [ %.1.i, %curses2foo.exit ], [ -1, %bb.j ], [ 1, %console_getch.exit97 ], [ 1, %console_getch.exit97.thread132 ], [ 1, %console_getch.exit97.thread ], [ %i.ar, %bb.p ], [ -1, %curses2foo.exit103 ]
   %.2 = phi i32 [ 1024, %bb.n ], [ 0, %curses2foo.exit ], [ 0, %bb.j ], [ 0, %console_getch.exit97 ], [ 0, %console_getch.exit97.thread132 ], [ 0, %console_getch.exit97.thread ], [ 1024, %bb.p ], [ 1024, %curses2foo.exit103 ] ; 5 uses
@@ -372,9 +372,9 @@ bb.w:                                             ; preds = %bb.v
 
 .thread155:                                       ; preds = %curses2foo.exit.thread.thread194, %curses2foo.exit.thread.thread, %bb.t, %bb.u, %bb.v, %bb.w, %curses2foo.exit109
   %.2122163181 = phi i32 [ %.2122163183, %bb.w ], [ %.2122163183, %curses2foo.exit109 ], [ %.2122163183, %bb.v ], [ 0, %bb.u ], [ 1, %bb.t ], [ 0, %curses2foo.exit.thread.thread ], [ 0, %curses2foo.exit.thread.thread194 ]
+  %.276165178 = phi i32 [ %.276, %bb.w ], [ %.276, %curses2foo.exit109 ], [ %.276, %bb.v ], [ %.276, %bb.u ], [ %.276, %bb.t ], [ %.pr129134, %curses2foo.exit.thread.thread ], [ %.pr, %curses2foo.exit.thread.thread194 ]
   %.2169174 = phi i32 [ %.2, %bb.w ], [ %.2, %curses2foo.exit109 ], [ %.2, %bb.v ], [ %.2, %bb.u ], [ %.2, %bb.t ], [ 1024, %curses2foo.exit.thread.thread ], [ 0, %curses2foo.exit.thread.thread194 ]
   %i.bl = phi ptr [ %i.az, %bb.w ], [ %i.az, %curses2foo.exit109 ], [ %i.az, %bb.v ], [ %i.az, %bb.u ], [ %i.az, %bb.t ], [ %i.bb, %curses2foo.exit.thread.thread ], [ %i.ba, %curses2foo.exit.thread.thread194 ]
-  %.276167 = phi i32 [ %.276, %bb.w ], [ %.276, %curses2foo.exit109 ], [ %.276, %bb.v ], [ %.276, %bb.u ], [ %.276, %bb.t ], [ %.pr129134, %curses2foo.exit.thread.thread ], [ %.pr, %curses2foo.exit.thread.thread194 ]
   %.172 = phi i32 [ %i.bk, %bb.w ], [ %.1.i104, %curses2foo.exit109 ], [ %.276, %bb.v ], [ %.276, %bb.u ], [ %.276, %bb.t ], [ %.pr129134, %curses2foo.exit.thread.thread ], [ %.pr, %curses2foo.exit.thread.thread194 ] ; 2 uses
   %i.bm = and i32 %.172, 16777215
   %i.bn = call i32 @keysym2scancode(ptr noundef nonnull %i.bl, i32 noundef %i.bm, ptr noundef null, i1 noundef zeroext false) #12 ; 2 uses
@@ -389,7 +389,7 @@ bb.x:                                             ; preds = %.thread155
   br label %bb.y
 
 bb.y:                                             ; preds = %bb.x, %curses2foo.exit.thread
-  %.276166 = phi i32 [ %.276167, %bb.x ], [ %.276, %curses2foo.exit.thread ] ; 6 uses
+  %.276166 = phi i32 [ %.276165178, %bb.x ], [ %.276, %curses2foo.exit.thread ] ; 4 uses
   %.2122164 = phi i32 [ %.2122163181, %bb.x ], [ %.2122, %curses2foo.exit.thread ]
   %.3 = phi i32 [ %i.bs, %bb.x ], [ %.270, %curses2foo.exit.thread ] ; 7 uses
   %i.bt = icmp eq i32 %.3, -1
@@ -493,11 +493,11 @@ bb.ao:                                            ; preds = %bb.z
 
 bb.ap:                                            ; preds = %bb.ao
   %i.cn = icmp slt i32 %.276166, 256
-  br i1 %i.cn, label %curses2foo.exit115, label %curses2foo.exit115.thread.a
+  br i1 %i.cn, label %curses2foo.exit115, label %curses2foo.exit115.thread
 
 bb.aq:                                            ; preds = %bb.ao
   %i.co = icmp slt i32 %.276166, 511
-  br i1 %i.co, label %curses2foo.exit115, label %curses2foo.exit115.thread.a
+  br i1 %i.co, label %curses2foo.exit115, label %curses2foo.exit115.thread
 
 curses2foo.exit115:                               ; preds = %bb.ap, %bb.aq
   %_curseskey2qemu.sink = phi ptr [ @_curseskey2qemu, %bb.aq ], [ @_curses2qemu, %bb.ap ]
@@ -506,11 +506,13 @@ curses2foo.exit115:                               ; preds = %bb.ap, %bb.aq
   %.1.i110 = load i32, ptr %i.cq, align 4
   %.1.i110.fr = freeze i32 %.1.i110               ; 2 uses
   %i.cr = icmp eq i32 %.1.i110.fr, -1
-  %spec.select189 = select i1 %i.cr, i32 %.276166, i32 %.1.i110.fr
+  br i1 %i.cr, label %curses2foo.exit115.thread, label %curses2foo.exit115.thread.a
+
+curses2foo.exit115.thread:                        ; preds = %bb.aq, %bb.ap, %curses2foo.exit115
   br label %curses2foo.exit115.thread.a
 
-curses2foo.exit115.thread.a:                      ; preds = %curses2foo.exit115, %bb.ap, %bb.aq
-  %2 = phi i32 [ %spec.select189, %curses2foo.exit115 ], [ %.276166, %bb.ap ], [ %.276166, %bb.aq ]
+curses2foo.exit115.thread.a:                      ; preds = %curses2foo.exit115, %curses2foo.exit115.thread
+  %2 = phi i32 [ %.276166, %curses2foo.exit115.thread ], [ %.1.i110.fr, %curses2foo.exit115 ]
   %i.cs = load ptr, ptr %i.r, align 8
   %i.ct = call ptr @object_dynamic_cast_assert(ptr noundef %i.cs, ptr noundef nonnull @.str.252, ptr noundef nonnull @.str.253, i32 noundef 19, ptr noundef nonnull @__func__.QEMU_TEXT_CONSOLE) #12
   call void @qemu_text_console_put_keysym(ptr noundef %i.ct, i32 noundef %2) #12

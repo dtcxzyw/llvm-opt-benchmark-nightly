@@ -202,7 +202,7 @@ _ZN4llvm23SmallVectorTemplateBaseIPKNS_4SCEVELb1EE9push_backES3_.exit43: ; preds
   %.val = load ptr, ptr %i.as, align 8, !tbaa !31 ; 3 uses
   %.val36 = load i32, ptr %i.az, align 8, !tbaa !51
   %i.dr = zext i32 %.val36 to i64                 ; 3 uses
-  %i.ds = getelementptr inbounds nuw [8 x i8], ptr %.val, i64 %i.dr ; 3 uses
+  %i.ds = getelementptr inbounds nuw [8 x i8], ptr %.val, i64 %i.dr ; 4 uses
   %i.dt = ptrtoint ptr %i.ds to i64
   %i.du = lshr i64 %i.dr, 2                       ; 2 uses
   %.not.i44 = icmp eq i64 %i.du, 0
@@ -210,18 +210,18 @@ _ZN4llvm23SmallVectorTemplateBaseIPKNS_4SCEVELb1EE9push_backES3_.exit43: ; preds
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %_ZN4llvm23SmallVectorTemplateBaseIPKNS_4SCEVELb1EE9push_backES3_.exit43, %bb.ak
   %.0116.i.i.i.i.i = phi i64 [ %i.gt, %bb.ak ], [ %i.du, %_ZN4llvm23SmallVectorTemplateBaseIPKNS_4SCEVELb1EE9push_backES3_.exit43 ] ; 2 uses
-  %.029115.i.i.i.i.i = phi ptr [ %i.gs, %bb.ak ], [ %.val, %_ZN4llvm23SmallVectorTemplateBaseIPKNS_4SCEVELb1EE9push_backES3_.exit43 ] ; 21 uses
+  %.029115.i.i.i.i.i = phi ptr [ %i.gs, %bb.ak ], [ %.val, %_ZN4llvm23SmallVectorTemplateBaseIPKNS_4SCEVELb1EE9push_backES3_.exit43 ] ; 20 uses
   %.029.val46.i.i.i.i.i = load ptr, ptr %.029115.i.i.i.i.i, align 8, !tbaa !52 ; 4 uses
   %i.dv = getelementptr inbounds nuw i8, ptr %.029.val46.i.i.i.i.i, i64 24
   %i.dw = load i16, ptr %i.dv, align 8, !tbaa !77
   %i.dx = icmp eq i16 %i.dw, 8
-  br i1 %i.dx, label %bb.z, label %.loopexit
+  br i1 %i.dx, label %bb.z, label %2
 
 bb.z:                                             ; preds = %.lr.ph.i.i.i.i.i
   %i.dy = getelementptr inbounds nuw i8, ptr %.029.val46.i.i.i.i.i, i64 48
   %i.dz = load i64, ptr %i.dy, align 8, !tbaa !80
   %i.ea = icmp eq i64 %i.dz, 2
-  br i1 %i.ea, label %bb.aa, label %.loopexit
+  br i1 %i.ea, label %bb.aa, label %2
 
 bb.aa:                                            ; preds = %bb.z
   %i.eb = getelementptr inbounds nuw i8, ptr %.029.val46.i.i.i.i.i, i64 40
@@ -519,14 +519,18 @@ bb.aw:                                            ; preds = %"_ZN9__gnu_cxx5__op
   %i.jl = getelementptr inbounds nuw i8, ptr %.029115.i.i.i.i.i, i64 8
   br label %.loopexit
 
-.loopexit:                                        ; preds = %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm16IndexedReference11delinearizeERKNS2_8LoopInfoEE3$_0EclIPPKNS2_4SCEVEEEbT_.exit.i.i.i.i.i", %bb.aa, %bb.z, %.lr.ph.i.i.i.i.i, %.loopexit.loopexit.split.loop.exit, %.loopexit.loopexit.split.loop.exit127, %.loopexit.loopexit.split.loop.exit129, %.loopexit.loopexit.split.loop.exit131, %.loopexit.loopexit.split.loop.exit133, %.loopexit.loopexit.split.loop.exit135, %.loopexit.loopexit.split.loop.exit137, %.loopexit.loopexit.split.loop.exit139, %.loopexit.loopexit.split.loop.exit141, %.loopexit.loopexit.split.loop.exit143, %.loopexit.loopexit.split.loop.exit145, %.loopexit.loopexit.split.loop.exit147, %bb.aw, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm16IndexedReference11delinearizeERKNS2_8LoopInfoEE3$_0EclIPPKNS2_4SCEVEEEbT_.exit64.i.i.i.i.i", %bb.av, %bb.au, %bb.at, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm16IndexedReference11delinearizeERKNS2_8LoopInfoEE3$_0EclIPPKNS2_4SCEVEEEbT_.exit61.i.i.i.i.i", %bb.ar, %bb.aq, %bb.ap, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm16IndexedReference11delinearizeERKNS2_8LoopInfoEE3$_0EclIPPKNS2_4SCEVEEEbT_.exit58.i.i.i.i.i", %bb.an, %bb.am, %bb.al
-  %.028.i.i.i.i.i = phi ptr [ %.1.i.i.i.i.i, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm16IndexedReference11delinearizeERKNS2_8LoopInfoEE3$_0EclIPPKNS2_4SCEVEEEbT_.exit61.i.i.i.i.i" ], [ %.029.lcssa.i.i.i.i.i, %bb.an ], [ %.2.i.i.i.i.i, %bb.av ], [ %.029.lcssa.i.i.i.i.i, %bb.al ], [ %i.ds, %bb.aw ], [ %.029.lcssa.i.i.i.i.i, %bb.am ], [ %.029.lcssa.i.i.i.i.i, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm16IndexedReference11delinearizeERKNS2_8LoopInfoEE3$_0EclIPPKNS2_4SCEVEEEbT_.exit58.i.i.i.i.i" ], [ %.2.i.i.i.i.i, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm16IndexedReference11delinearizeERKNS2_8LoopInfoEE3$_0EclIPPKNS2_4SCEVEEEbT_.exit64.i.i.i.i.i" ], [ %.1.i.i.i.i.i, %bb.ar ], [ %.1.i.i.i.i.i, %bb.ap ], [ %.1.i.i.i.i.i, %bb.aq ], [ %.2.i.i.i.i.i, %bb.at ], [ %.2.i.i.i.i.i, %bb.au ], [ %i.jc, %.loopexit.loopexit.split.loop.exit129 ], [ %i.jb, %.loopexit.loopexit.split.loop.exit127 ], [ %i.jh, %.loopexit.loopexit.split.loop.exit139 ], [ %i.jl, %.loopexit.loopexit.split.loop.exit147 ], [ %i.je, %.loopexit.loopexit.split.loop.exit133 ], [ %i.jk, %.loopexit.loopexit.split.loop.exit145 ], [ %i.ji, %.loopexit.loopexit.split.loop.exit141 ], [ %i.jg, %.loopexit.loopexit.split.loop.exit137 ], [ %i.ja, %.loopexit.loopexit.split.loop.exit ], [ %i.jd, %.loopexit.loopexit.split.loop.exit131 ], [ %i.jj, %.loopexit.loopexit.split.loop.exit143 ], [ %i.jf, %.loopexit.loopexit.split.loop.exit135 ], [ %.029115.i.i.i.i.i, %.lr.ph.i.i.i.i.i ], [ %.029115.i.i.i.i.i, %bb.z ], [ %.029115.i.i.i.i.i, %bb.aa ], [ %.029115.i.i.i.i.i, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm16IndexedReference11delinearizeERKNS2_8LoopInfoEE3$_0EclIPPKNS2_4SCEVEEEbT_.exit.i.i.i.i.i" ]
-  %i.jm = icmp eq ptr %i.ds, %.028.i.i.i.i.i
+.loopexit:                                        ; preds = %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm16IndexedReference11delinearizeERKNS2_8LoopInfoEE3$_0EclIPPKNS2_4SCEVEEEbT_.exit.i.i.i.i.i", %bb.aa, %.loopexit.loopexit.split.loop.exit, %.loopexit.loopexit.split.loop.exit127, %.loopexit.loopexit.split.loop.exit129, %.loopexit.loopexit.split.loop.exit131, %.loopexit.loopexit.split.loop.exit133, %.loopexit.loopexit.split.loop.exit135, %.loopexit.loopexit.split.loop.exit137, %.loopexit.loopexit.split.loop.exit139, %.loopexit.loopexit.split.loop.exit141, %.loopexit.loopexit.split.loop.exit143, %.loopexit.loopexit.split.loop.exit145, %.loopexit.loopexit.split.loop.exit147, %bb.aw, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm16IndexedReference11delinearizeERKNS2_8LoopInfoEE3$_0EclIPPKNS2_4SCEVEEEbT_.exit64.i.i.i.i.i", %bb.av, %bb.au, %bb.at, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm16IndexedReference11delinearizeERKNS2_8LoopInfoEE3$_0EclIPPKNS2_4SCEVEEEbT_.exit61.i.i.i.i.i", %bb.ar, %bb.aq, %bb.ap, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm16IndexedReference11delinearizeERKNS2_8LoopInfoEE3$_0EclIPPKNS2_4SCEVEEEbT_.exit58.i.i.i.i.i", %bb.an, %bb.am, %bb.al
+  %.028.i.i.i.i.i.ph = phi ptr [ %.1.i.i.i.i.i, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm16IndexedReference11delinearizeERKNS2_8LoopInfoEE3$_0EclIPPKNS2_4SCEVEEEbT_.exit61.i.i.i.i.i" ], [ %.2.i.i.i.i.i, %bb.au ], [ %.2.i.i.i.i.i, %bb.at ], [ %.1.i.i.i.i.i, %bb.aq ], [ %.1.i.i.i.i.i, %bb.ap ], [ %.1.i.i.i.i.i, %bb.ar ], [ %.2.i.i.i.i.i, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm16IndexedReference11delinearizeERKNS2_8LoopInfoEE3$_0EclIPPKNS2_4SCEVEEEbT_.exit64.i.i.i.i.i" ], [ %.029.lcssa.i.i.i.i.i, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm16IndexedReference11delinearizeERKNS2_8LoopInfoEE3$_0EclIPPKNS2_4SCEVEEEbT_.exit58.i.i.i.i.i" ], [ %.029.lcssa.i.i.i.i.i, %bb.am ], [ %i.ds, %bb.aw ], [ %.029.lcssa.i.i.i.i.i, %bb.al ], [ %.2.i.i.i.i.i, %bb.av ], [ %.029.lcssa.i.i.i.i.i, %bb.an ], [ %i.jk, %.loopexit.loopexit.split.loop.exit145 ], [ %i.jl, %.loopexit.loopexit.split.loop.exit147 ], [ %i.jb, %.loopexit.loopexit.split.loop.exit127 ], [ %i.jc, %.loopexit.loopexit.split.loop.exit129 ], [ %i.jf, %.loopexit.loopexit.split.loop.exit135 ], [ %i.jh, %.loopexit.loopexit.split.loop.exit139 ], [ %i.jd, %.loopexit.loopexit.split.loop.exit131 ], [ %i.ja, %.loopexit.loopexit.split.loop.exit ], [ %i.jg, %.loopexit.loopexit.split.loop.exit137 ], [ %i.ji, %.loopexit.loopexit.split.loop.exit141 ], [ %i.jj, %.loopexit.loopexit.split.loop.exit143 ], [ %i.je, %.loopexit.loopexit.split.loop.exit133 ], [ %.029115.i.i.i.i.i, %bb.aa ], [ %.029115.i.i.i.i.i, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm16IndexedReference11delinearizeERKNS2_8LoopInfoEE3$_0EclIPPKNS2_4SCEVEEEbT_.exit.i.i.i.i.i" ]
+  %i.jm = icmp eq ptr %i.ds, %.028.i.i.i.i.i.ph
   br label %.thread60
 
-.thread60:                                        ; preds = %_ZNK4llvm12LoopInfoBaseINS_10BasicBlockENS_4LoopEE10getLoopForEPKS1_.exit, %bb.a, %.loopexit, %_ZN4llvm17getPointerOperandEPNS_5ValueE.exit, %_ZL21isOneDimensionalArrayRKN4llvm4SCEVES2_RKNS_4LoopERNS_15ScalarEvolutionE.exit.thread
-  %2 = phi i1 [ false, %_ZN4llvm17getPointerOperandEPNS_5ValueE.exit ], [ %i.jm, %.loopexit ], [ false, %_ZL21isOneDimensionalArrayRKN4llvm4SCEVES2_RKNS_4LoopERNS_15ScalarEvolutionE.exit.thread ], [ false, %bb.a ], [ false, %_ZNK4llvm12LoopInfoBaseINS_10BasicBlockENS_4LoopEE10getLoopForEPKS1_.exit ]
-  ret i1 %2
+2:                                                ; preds = %bb.z, %.lr.ph.i.i.i.i.i
+  %3 = icmp eq ptr %i.ds, %.029115.i.i.i.i.i
+  br label %.thread60
+
+.thread60:                                        ; preds = %_ZNK4llvm12LoopInfoBaseINS_10BasicBlockENS_4LoopEE10getLoopForEPKS1_.exit, %bb.a, %2, %_ZN4llvm17getPointerOperandEPNS_5ValueE.exit, %_ZL21isOneDimensionalArrayRKN4llvm4SCEVES2_RKNS_4LoopERNS_15ScalarEvolutionE.exit.thread, %.loopexit
+  %4 = phi i1 [ false, %_ZN4llvm17getPointerOperandEPNS_5ValueE.exit ], [ %3, %2 ], [ %i.jm, %.loopexit ], [ false, %_ZL21isOneDimensionalArrayRKN4llvm4SCEVES2_RKNS_4LoopERNS_15ScalarEvolutionE.exit.thread ], [ false, %bb.a ], [ false, %_ZNK4llvm12LoopInfoBaseINS_10BasicBlockENS_4LoopEE10getLoopForEPKS1_.exit ]
+  ret i1 %4
 }
 
 ; Function Attrs: mustprogress nounwind uwtable

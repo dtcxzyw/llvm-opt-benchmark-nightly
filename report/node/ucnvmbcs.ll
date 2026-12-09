@@ -205,20 +205,24 @@ _ZL16reconstituteDataP19UConverterMBCSTablejjjP10UErrorCode.exit: ; preds = %_ZL
 bb.ci:                                            ; preds = %_ZL16reconstituteDataP19UConverterMBCSTablejjjP10UErrorCode.exit
   %i.ti = load i8, ptr %i.b, align 8
   %i.tj = icmp eq i8 %i.ti, 1
-  br i1 %i.tj, label %thread-pre-split.sink.split, label %bb.cj
+  br i1 %i.tj, label %6, label %bb.cj
+
+6:                                                ; preds = %bb.ci
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 32
+  store ptr @_ZL13_SBCSUTF8Impl, ptr %7, align 8
+  br label %thread-pre-split
 
 bb.cj:                                            ; preds = %bb.ci
   %i.tk = load i8, ptr %i.z, align 4              ; 2 uses
   %i.tl = icmp eq i8 %i.tk, 1
   br i1 %i.tl, label %thread-pre-split.sink.split, label %bb.ck
 
-thread-pre-split.sink.split:                      ; preds = %bb.cj, %bb.ci
-  %_ZL13_DBCSUTF8Impl.sink = phi ptr [ @_ZL13_SBCSUTF8Impl, %bb.ci ], [ @_ZL13_DBCSUTF8Impl, %bb.cj ]
+thread-pre-split.sink.split:                      ; preds = %bb.cj
   %i.tm = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store ptr %_ZL13_DBCSUTF8Impl.sink, ptr %i.tm, align 8
-  br label %thread-pre-split
+  store ptr @_ZL13_DBCSUTF8Impl, ptr %i.tm, align 8
+  br label %bb.cm
 
-thread-pre-split:                                 ; preds = %thread-pre-split.sink.split, %_ZL16reconstituteDataP19UConverterMBCSTablejjjP10UErrorCode.exit
+thread-pre-split:                                 ; preds = %_ZL16reconstituteDataP19UConverterMBCSTablejjjP10UErrorCode.exit, %6
   %.pr = load i8, ptr %i.z, align 4
   br label %bb.ck
 
@@ -238,7 +242,7 @@ bb.cl:                                            ; preds = %bb.ck, %bb.ck
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #16
   br label %bb.cm
 
-bb.cm:                                            ; preds = %bb.cl, %bb.ck, %bb.ai, %.critedge, %bb.ah, %bb.f, %bb.d
+bb.cm:                                            ; preds = %thread-pre-split.sink.split, %bb.cl, %bb.ck, %bb.ai, %.critedge, %bb.ah, %bb.f, %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #16
   ret void
 }

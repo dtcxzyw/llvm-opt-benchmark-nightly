@@ -205,7 +205,7 @@ _ZN9ItemStackC2ERKS_.exit1075:                    ; preds = %_ZNSt7__cxx1112basi
           to label %bb.jn unwind label %bb.js
 
 bb.jn:                                            ; preds = %_ZN9ItemStackC2ERKS_.exit1075
-  br i1 %i.anv, label %bb.jo, label %bb.kj
+  br i1 %i.anv, label %bb.jo, label %42
 
 bb.jo:                                            ; preds = %bb.jn
   %i.anw = load i16, ptr %i.aml, align 8, !tbaa !266 ; 2 uses
@@ -353,15 +353,18 @@ bb.kg:                                            ; preds = %bb.kf, %bb.ke
 bb.kh:                                            ; preds = %bb.kc, %bb.kd, %bb.jq
   call void @_ZN9ItemStackD2Ev(ptr noundef nonnull align 8 dead_on_return(296) dereferenceable(296) %21) #32
   call void @llvm.lifetime.end.p0(ptr nonnull %21) #32
-  br label %bb.kj
+  br i1 %i.aod, label %42, label %bb.kj
 
 bb.ki:                                            ; preds = %bb.kg, %bb.ju, %bb.jt
   %.pn736.pn = phi { ptr, i32 } [ %.pn736, %bb.kg ], [ %i.aoi, %bb.ju ], [ %i.aoh, %bb.jt ]
   call void @llvm.lifetime.end.p0(ptr nonnull %21) #32
   br label %bb.kl
 
-bb.kj:                                            ; preds = %bb.kh, %bb.jn
-  %cond4 = phi i1 [ %i.aod, %bb.kh ], [ true, %bb.jn ]
+42:                                               ; preds = %bb.kh, %bb.jn
+  br label %bb.kj
+
+bb.kj:                                            ; preds = %bb.kh, %42
+  %cond4 = phi i1 [ true, %42 ], [ false, %bb.kh ]
   call void @_ZN17ItemStackMetadataD2Ev(ptr noundef nonnull align 8 dereferenceable(256) %i.amm, ptr noundef nonnull @_ZTT17ItemStackMetadata) #32
   %i.apn = load ptr, ptr %20, align 8, !tbaa !252 ; 2 uses
   %i.apo = icmp eq ptr %i.apn, %i.amj

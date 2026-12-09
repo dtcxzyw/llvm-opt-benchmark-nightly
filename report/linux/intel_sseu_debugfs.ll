@@ -204,8 +204,8 @@ bb.v:                                             ; preds = %bb.u, %bb.t, %bb.s
 
 .lr.ph119.i:                                      ; preds = %bb.v
   %i.gc = getelementptr i8, ptr %i.ff, i64 %indvars.iv132.i ; 2 uses
-  %.idx135.i = shl nuw nsw i64 %indvars.iv132.i, 3
-  %invariant.gep.i = getelementptr i8, ptr %i.e, i64 %.idx135.i
+  %indvars.iv131.tr.i = trunc nuw nsw i64 %indvars.iv132.i to i32
+  %2 = shl nuw nsw i32 %indvars.iv131.tr.i, 1
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.aa, %.lr.ph119.i
@@ -238,8 +238,11 @@ bb.z:                                             ; preds = %bb.w, %bb.y
   %i.gq = and i64 %indvars.iv129.i, 1
   %i.gr = getelementptr [4 x i8], ptr %i.f, i64 %i.gq
   %i.gs = load i32, ptr %i.gr, align 4
-  %2 = lshr i64 %indvars.iv129.i, 1
-  %gep.i = getelementptr [4 x i8], ptr %invariant.gep.i, i64 %2
+  %3 = trunc nuw nsw i64 %indvars.iv129.i to i32
+  %4 = lshr i32 %3, 1
+  %5 = add nuw i32 %4, %2
+  %6 = sext i32 %5 to i64
+  %gep.i = getelementptr [4 x i8], ptr %i.e, i64 %6
   %i.gt = load i32, ptr %gep.i, align 4
   %i.gu = and i32 %i.gs, %i.gt
   %i.gv = tail call i64 @llvm.read_register.i64(metadata !0)
@@ -391,8 +394,8 @@ bb.ae:                                            ; preds = %bb.ad
   br i1 %.not189.i, label %.loopexit.i52, label %.lr.ph181.i
 
 .lr.ph181.i:                                      ; preds = %bb.ae
-  %.idx198.i = shl nuw nsw i64 %indvars.iv195.i, 3
-  %invariant.gep.i48 = getelementptr i8, ptr %i.b, i64 %.idx198.i
+  %indvars.iv194.tr.i = trunc nuw nsw i64 %indvars.iv195.i to i32
+  %7 = shl nuw nsw i32 %indvars.iv194.tr.i, 1
   br label %bb.af
 
 bb.af:                                            ; preds = %bb.ai, %.lr.ph181.i
@@ -415,8 +418,11 @@ bb.ah:                                            ; preds = %bb.af, %bb.ag
   %i.kb = and i64 %indvars.iv192.i, 1
   %i.kc = getelementptr [4 x i8], ptr %i.c, i64 %i.kb
   %i.kd = load i32, ptr %i.kc, align 4
-  %3 = lshr i64 %indvars.iv192.i, 1
-  %gep.i50 = getelementptr [4 x i8], ptr %invariant.gep.i48, i64 %3
+  %8 = trunc nuw nsw i64 %indvars.iv192.i to i32
+  %9 = lshr i32 %8, 1
+  %10 = add nuw i32 %9, %7
+  %11 = sext i32 %10 to i64
+  %gep.i50 = getelementptr [4 x i8], ptr %i.b, i64 %11
   %i.ke = load i32, ptr %gep.i50, align 4
   %i.kf = and i32 %i.kd, %i.ke
   %i.kg = tail call i64 @llvm.read_register.i64(metadata !0)

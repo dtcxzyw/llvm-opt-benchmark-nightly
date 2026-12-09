@@ -204,7 +204,7 @@ _warc_find_eol.exit.i151:                         ; preds = %.lr.ph.preheader.i.
 
 _warc_find_eol.exit.thread18.i:                   ; preds = %bb.x, %_warc_find_eol.exit.i151
   %.050.i.i20.i = phi ptr [ %i.hl, %_warc_find_eol.exit.i151 ], [ %i.hw, %bb.x ]
-  %i.ig = call fastcc i64 @xstrpisotime(ptr noundef %i.hi, ptr noundef %i.b) ; 4 uses
+  %i.ig = call fastcc i64 @xstrpisotime(ptr noundef %i.hi, ptr noundef %i.b) ; 3 uses
   %i.ih = load ptr, ptr %i.b, align 8, !tbaa !33
   %.not.i150 = icmp eq ptr %i.ih, %.050.i.i20.i
   br i1 %.not.i150, label %_warc_rdrtm.exit, label %_warc_rdrtm.exit.thread
@@ -607,17 +607,19 @@ _warc_find_eol.exit.thread18.i279:                ; preds = %bb.bl, %_warc_find_
 
 _warc_rdmtm.exit.thread:                          ; preds = %bb.bj, %bb.bm, %_warc_find_eol.exit.i283, %xmemmem.exit.i284, %_warc_find_eol.exit.thread18.i279, %bb.bh, %bb.bg, %.preheader.i.i257, %bb.bk, %xmemmem.exit.thread14.i266
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #12
-  br label %_warc_rduri.exit.thread
+  br label %2
 
 _warc_rdmtm.exit:                                 ; preds = %_warc_find_eol.exit.thread18.i279
   %.fr = freeze i64 %i.ut                         ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #12
   %i.uv = icmp eq i64 %.fr, -1
-  %spec.select = select i1 %i.uv, i64 %i.ig, i64 %.fr
+  br i1 %i.uv, label %2, label %_warc_rduri.exit.thread
+
+2:                                                ; preds = %_warc_rdmtm.exit.thread, %_warc_rdmtm.exit
   br label %_warc_rduri.exit.thread
 
-_warc_rduri.exit.thread:                          ; preds = %_warc_rdmtm.exit, %_warc_rdmtm.exit.thread
-  %.084 = phi i64 [ %spec.select, %_warc_rdmtm.exit ], [ %i.ig, %_warc_rdmtm.exit.thread ]
+_warc_rduri.exit.thread:                          ; preds = %2, %_warc_rdmtm.exit
+  %.084 = phi i64 [ %.fr, %_warc_rdmtm.exit ], [ %i.ig, %2 ]
   %i.uw = call i64 @__archive_read_consume(ptr noundef nonnull %0, i64 noundef %i.br) #12 ; 0 uses
   call void @archive_entry_set_filetype(ptr noundef %1, i32 noundef 32768) #12
   call void @archive_entry_copy_pathname(ptr noundef %1, ptr noundef %i.sj) #12

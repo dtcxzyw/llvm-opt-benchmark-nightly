@@ -204,13 +204,13 @@ bb.x:                                             ; preds = %bb.w, %bb.v
   br i1 %.not95, label %bb.am, label %.thread139
 
 .thread139:                                       ; preds = %bb.q, %bb.t, %bb.r, %bb.s, %bb.x
-  %.5142 = phi ptr [ %.5, %bb.x ], [ %i.co, %bb.s ], [ %i.cq, %bb.r ], [ %i.cq, %bb.t ], [ %i.cl, %bb.q ] ; 4 uses
+  %.5142 = phi ptr [ %.5, %bb.x ], [ %i.co, %bb.s ], [ %i.cq, %bb.r ], [ %i.cq, %bb.t ], [ %i.cl, %bb.q ] ; 2 uses
   %i.da = call noundef zeroext i1 @_ZNK4llvm8Function14hasFnAttributeENS_9Attribute8AttrKindE(ptr noundef nonnull align 8 dereferenceable(140) %i.s, i32 noundef 81) #21
   br i1 %i.da, label %bb.y, label %bb.z
 
 bb.y:                                             ; preds = %.thread139
   %i.db = call noundef zeroext i1 @_ZNK4llvm8Function14hasFnAttributeENS_9Attribute8AttrKindE(ptr noundef nonnull align 8 dereferenceable(140) %i.s, i32 noundef 45) #21
-  br i1 %i.db, label %bb.am, label %bb.z
+  br i1 %i.db, label %5, label %bb.z
 
 bb.z:                                             ; preds = %bb.y, %.thread139
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #21
@@ -415,7 +415,7 @@ bb.ak:                                            ; preds = %._crit_edge.i113, %
   br label %.critedge.thread, !llvm.loop !303
 
 .critedge.thread:                                 ; preds = %.critedge, %bb.ad, %"_ZL25getOrCreateCachedOptionalIPKN4llvm10BasicBlockEbRZNS0_29MustBeExecutedContextExplorer20findForwardJoinPointES3_E3$_0JRS3_EET0_T_RNS0_8DenseMapIS9_St8optionalIS8_ENS0_12DenseMapInfoIS9_vEENS0_6detail12DenseMapPairIS9_SC_EEEEOT1_DpOT2_.exit", %_ZL25getOrCreateCachedOptionalIPKN4llvm8FunctionEbRFbRS2_PKNS0_8LoopInfoEEJS4_RS7_EET0_T_RNS0_8DenseMapISC_St8optionalISB_ENS0_12DenseMapInfoISC_vEENS0_6detail12DenseMapPairISC_SF_EEEEOT1_DpOT2_.exit, %._crit_edge.i113, %._crit_edge.i, %..critedge.thread_crit_edge, %bb.z
-  %.not.i106.lcssa = phi ptr [ %.5142, %bb.z ], [ null, %..critedge.thread_crit_edge ], [ null, %._crit_edge.i ], [ null, %._crit_edge.i113 ], [ null, %_ZL25getOrCreateCachedOptionalIPKN4llvm8FunctionEbRFbRS2_PKNS0_8LoopInfoEEJS4_RS7_EET0_T_RNS0_8DenseMapISC_St8optionalISB_ENS0_12DenseMapInfoISC_vEENS0_6detail12DenseMapPairISC_SF_EEEEOT1_DpOT2_.exit ], [ null, %"_ZL25getOrCreateCachedOptionalIPKN4llvm10BasicBlockEbRZNS0_29MustBeExecutedContextExplorer20findForwardJoinPointES3_E3$_0JRS3_EET0_T_RNS0_8DenseMapIS9_St8optionalIS8_ENS0_12DenseMapInfoIS9_vEENS0_6detail12DenseMapPairIS9_SC_EEEEOT1_DpOT2_.exit" ], [ null, %bb.ad ], [ %.5142, %.critedge ]
+  %.not.i106.lcssa = phi i1 [ true, %bb.z ], [ false, %..critedge.thread_crit_edge ], [ false, %._crit_edge.i ], [ false, %._crit_edge.i113 ], [ false, %_ZL25getOrCreateCachedOptionalIPKN4llvm8FunctionEbRFbRS2_PKNS0_8LoopInfoEEJS4_RS7_EET0_T_RNS0_8DenseMapISC_St8optionalISB_ENS0_12DenseMapInfoISC_vEENS0_6detail12DenseMapPairISC_SF_EEEEOT1_DpOT2_.exit ], [ false, %"_ZL25getOrCreateCachedOptionalIPKN4llvm10BasicBlockEbRZNS0_29MustBeExecutedContextExplorer20findForwardJoinPointES3_E3$_0JRS3_EET0_T_RNS0_8DenseMapIS9_St8optionalIS8_ENS0_12DenseMapInfoIS9_vEENS0_6detail12DenseMapPairIS9_SC_EEEEOT1_DpOT2_.exit" ], [ false, %bb.ad ], [ true, %.critedge ]
   %i.fz = load i8, ptr %i.df, align 8, !tbaa !87, !range !36, !noundef !37
   %i.ga = trunc nuw i8 %i.fz to i1
   br i1 %i.ga, label %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit, label %bb.al
@@ -427,10 +427,13 @@ bb.al:                                            ; preds = %.critedge.thread
 
 _ZN4llvm19SmallPtrSetImplBaseD2Ev.exit:           ; preds = %.critedge.thread, %bb.al
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #21
+  br i1 %.not.i106.lcssa, label %5, label %bb.am
+
+5:                                                ; preds = %bb.y, %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit
   br label %bb.am
 
-bb.am:                                            ; preds = %._crit_edge, %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit, %bb.y, %bb.x, %bb.m
-  %.8 = phi ptr [ null, %._crit_edge ], [ %i.bx, %bb.m ], [ null, %bb.x ], [ %.not.i106.lcssa, %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit ], [ %.5142, %bb.y ]
+bb.am:                                            ; preds = %._crit_edge, %5, %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit, %bb.x, %bb.m
+  %.8 = phi ptr [ null, %._crit_edge ], [ %i.bx, %bb.m ], [ %.5142, %5 ], [ null, %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit ], [ null, %bb.x ]
   %i.gc = load ptr, ptr %3, align 8, !tbaa !24    ; 2 uses
   %i.gd = icmp eq ptr %i.gc, %i.at
   br i1 %i.gd, label %_ZN4llvm11SmallVectorIPKNS_10BasicBlockELj8EED2Ev.exit, label %bb.an

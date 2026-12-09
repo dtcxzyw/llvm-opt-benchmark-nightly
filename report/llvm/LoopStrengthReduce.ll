@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %.lr.ph, %_ZN4llvm23
   %i.s = load i32, ptr %i.j, align 8, !tbaa !84   ; 3 uses
   %i.t = zext i32 %i.s to i64                     ; 5 uses
   %.idx3.i = shl nuw nsw i64 %i.t, 3              ; 2 uses
-  %i.u = getelementptr inbounds nuw i8, ptr %i.r, i64 %.idx3.i ; 2 uses
+  %i.u = getelementptr inbounds nuw i8, ptr %i.r, i64 %.idx3.i
   %i.v = lshr i64 %i.t, 2                         ; 2 uses
   %.not.i = icmp eq i64 %i.v, 0
   br i1 %.not.i, label %._crit_edge.i.i.i.i, label %.lr.ph.i.i.i.i
@@ -254,7 +254,7 @@ bb.g:                                             ; preds = %bb.f
 ._crit_edge.i.i.i.i:                              ; preds = %._crit_edge.loopexit.i.i.i.i, %bb.b
   %.pre-phi56.i.i.i.i = phi i32 [ %i.am, %._crit_edge.loopexit.i.i.i.i ], [ %i.s, %bb.b ]
   %.029.lcssa.i.i.i.i = phi ptr [ %scevgep.i.i.i.i, %._crit_edge.loopexit.i.i.i.i ], [ %i.r, %bb.b ] ; 5 uses
-  switch i32 %.pre-phi56.i.i.i.i, label %_ZN4llvm4findIRNS_15SmallVectorImplIPNS_5ValueEEES3_EEDaOT_RKT0_.exit [
+  switch i32 %.pre-phi56.i.i.i.i, label %5 [
     i32 3, label %bb.h
     i32 2, label %._crit_edge._crit_edge.i.i.i.i
     i32 1, label %._crit_edge._crit_edge52.i.i.i.i
@@ -294,7 +294,9 @@ bb.l:                                             ; preds = %bb.k, %._crit_edge.
   %.2.i.i.i.i = phi ptr [ %i.au, %bb.k ], [ %.029.lcssa.i.i.i.i, %._crit_edge._crit_edge52.i.i.i.i ] ; 2 uses
   %i.aw = load ptr, ptr %.2.i.i.i.i, align 8, !tbaa !394
   %i.ax = icmp eq ptr %i.aw, %i.av
-  %spec.select = select i1 %i.ax, ptr %.2.i.i.i.i, ptr %i.u
+  br i1 %i.ax, label %_ZN4llvm4findIRNS_15SmallVectorImplIPNS_5ValueEEES3_EEDaOT_RKT0_.exit, label %5
+
+5:                                                ; preds = %bb.l, %._crit_edge.i.i.i.i
   br label %_ZN4llvm4findIRNS_15SmallVectorImplIPNS_5ValueEEES3_EEDaOT_RKT0_.exit
 
 _ZN4llvm4findIRNS_15SmallVectorImplIPNS_5ValueEEES3_EEDaOT_RKT0_.exit.loopexit.split.loop.exit: ; preds = %bb.d
@@ -309,8 +311,8 @@ _ZN4llvm4findIRNS_15SmallVectorImplIPNS_5ValueEEES3_EEDaOT_RKT0_.exit.loopexit.s
   %i.ba = getelementptr inbounds nuw i8, ptr %.02946.i.i.i.i, i64 24
   br label %_ZN4llvm4findIRNS_15SmallVectorImplIPNS_5ValueEEES3_EEDaOT_RKT0_.exit
 
-_ZN4llvm4findIRNS_15SmallVectorImplIPNS_5ValueEEES3_EEDaOT_RKT0_.exit: ; preds = %bb.c, %_ZN4llvm4findIRNS_15SmallVectorImplIPNS_5ValueEEES3_EEDaOT_RKT0_.exit.loopexit.split.loop.exit, %_ZN4llvm4findIRNS_15SmallVectorImplIPNS_5ValueEEES3_EEDaOT_RKT0_.exit.loopexit.split.loop.exit76, %_ZN4llvm4findIRNS_15SmallVectorImplIPNS_5ValueEEES3_EEDaOT_RKT0_.exit.loopexit.split.loop.exit78, %bb.l, %._crit_edge.i.i.i.i, %bb.h, %bb.j
-  %.028.i.i.i.i = phi ptr [ %.1.i.i.i.i, %bb.j ], [ %i.u, %._crit_edge.i.i.i.i ], [ %spec.select, %bb.l ], [ %.029.lcssa.i.i.i.i, %bb.h ], [ %i.ba, %_ZN4llvm4findIRNS_15SmallVectorImplIPNS_5ValueEEES3_EEDaOT_RKT0_.exit.loopexit.split.loop.exit78 ], [ %i.az, %_ZN4llvm4findIRNS_15SmallVectorImplIPNS_5ValueEEES3_EEDaOT_RKT0_.exit.loopexit.split.loop.exit76 ], [ %i.ay, %_ZN4llvm4findIRNS_15SmallVectorImplIPNS_5ValueEEES3_EEDaOT_RKT0_.exit.loopexit.split.loop.exit ], [ %.02946.i.i.i.i, %bb.c ] ; 2 uses
+_ZN4llvm4findIRNS_15SmallVectorImplIPNS_5ValueEEES3_EEDaOT_RKT0_.exit: ; preds = %bb.c, %_ZN4llvm4findIRNS_15SmallVectorImplIPNS_5ValueEEES3_EEDaOT_RKT0_.exit.loopexit.split.loop.exit, %_ZN4llvm4findIRNS_15SmallVectorImplIPNS_5ValueEEES3_EEDaOT_RKT0_.exit.loopexit.split.loop.exit76, %_ZN4llvm4findIRNS_15SmallVectorImplIPNS_5ValueEEES3_EEDaOT_RKT0_.exit.loopexit.split.loop.exit78, %bb.h, %bb.j, %bb.l, %5
+  %.028.i.i.i.i = phi ptr [ %.1.i.i.i.i, %bb.j ], [ %i.u, %5 ], [ %.2.i.i.i.i, %bb.l ], [ %.029.lcssa.i.i.i.i, %bb.h ], [ %i.ba, %_ZN4llvm4findIRNS_15SmallVectorImplIPNS_5ValueEEES3_EEDaOT_RKT0_.exit.loopexit.split.loop.exit78 ], [ %i.ay, %_ZN4llvm4findIRNS_15SmallVectorImplIPNS_5ValueEEES3_EEDaOT_RKT0_.exit.loopexit.split.loop.exit ], [ %i.az, %_ZN4llvm4findIRNS_15SmallVectorImplIPNS_5ValueEEES3_EEDaOT_RKT0_.exit.loopexit.split.loop.exit76 ], [ %.02946.i.i.i.i, %bb.c ] ; 2 uses
   %i.bb = getelementptr inbounds nuw [8 x i8], ptr %i.r, i64 %i.t
   %.not28 = icmp eq ptr %.028.i.i.i.i, %i.bb
   br i1 %.not28, label %bb.p, label %bb.m

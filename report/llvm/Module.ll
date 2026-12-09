@@ -205,18 +205,18 @@ bb.n:                                             ; preds = %bb.m, %bb.l
   %i.aw = getelementptr inbounds nuw i8, ptr %i.ap, i64 129
   %i.ax = load i8, ptr %i.aw, align 1, !tbaa !570, !range !222, !noundef !223
   %i.ay = trunc nuw i8 %i.ax to i1
-  br i1 %i.ay, label %_ZNK4llvm9StringRef7compareES0_.exit.a, label %bb.o
+  br i1 %i.ay, label %_ZNK4llvm9StringRef7compareES0_.exit, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
   %i.az = getelementptr inbounds nuw i8, ptr %i.ap, i64 8
   %i.ba = load ptr, ptr %i.az, align 8, !tbaa !58 ; 2 uses
   %i.bb = icmp eq ptr %i.ba, null
-  br i1 %i.bb, label %_ZNK4llvm9StringRef7compareES0_.exit.a, label %_ZN12lldb_private8Language10MethodName7IsValidEv.exit
+  br i1 %i.bb, label %_ZNK4llvm9StringRef7compareES0_.exit, label %_ZN12lldb_private8Language10MethodName7IsValidEv.exit
 
 _ZN12lldb_private8Language10MethodName7IsValidEv.exit: ; preds = %bb.o
   %i.bc = load i8, ptr %i.ba, align 1, !tbaa !64
   %.not89 = icmp eq i8 %i.bc, 0
-  br i1 %.not89, label %_ZNK4llvm9StringRef7compareES0_.exit.a, label %bb.p
+  br i1 %.not89, label %_ZNK4llvm9StringRef7compareES0_.exit, label %bb.p
 
 bb.p:                                             ; preds = %_ZN12lldb_private8Language10MethodName7IsValidEv.exit
   %i.bd = load ptr, ptr %5, align 8, !tbaa !567   ; 4 uses
@@ -269,11 +269,11 @@ _ZN4llvm9StringRef13compareMemoryEPKcS2_m.exit.i: ; preds = %_ZN12lldb_private8L
   %.not.not.i = icmp eq i32 %.fr.i, 0
   %i.bx = icmp eq i64 %.sroa.2.0.copyload.i40, %i.bu
   %or.cond87 = select i1 %.not.not.i, i1 %i.bx, i1 false
-  br i1 %or.cond87, label %_ZNK4llvm9StringRef7compareES0_.exit.a, label %bb.t
+  br i1 %or.cond87, label %_ZNK4llvm9StringRef7compareES0_.exit, label %bb.t
 
 .thread.i:                                        ; preds = %_ZN12lldb_private8Language10MethodName11GetBasenameEv.exit
   %.old = icmp eq i64 %.sroa.2.0.copyload.i40, %i.bu
-  br i1 %.old, label %_ZNK4llvm9StringRef7compareES0_.exit.a, label %bb.t
+  br i1 %.old, label %_ZNK4llvm9StringRef7compareES0_.exit, label %bb.t
 
 bb.t:                                             ; preds = %.thread.i, %_ZN4llvm9StringRef13compareMemoryEPKcS2_m.exit.i
   %i.by = call noundef zeroext i1 @_ZN12lldb_private17SymbolContextList20RemoveContextAtIndexEm(ptr noundef nonnull align 8 dereferenceable(192) %1, i64 noundef %.03293) #27 ; 0 uses
@@ -633,7 +633,8 @@ _ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
 
 _ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread86: ; preds = %bb.at, %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit, %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread
   %i.fn = phi ptr [ %.pre104, %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread ], [ %.pre105, %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit ], [ %.pre105, %bb.at ] ; 2 uses
-  %i.fo = phi i1 [ false, %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread ], [ true, %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit ], [ true, %bb.at ]
+  %i.fo = phi i1 [ true, %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread ], [ false, %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit ], [ false, %bb.at ]
+  %.034 = phi i32 [ 4, %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread ], [ 0, %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit ], [ 0, %bb.at ]
   %i.fp = icmp eq ptr %i.fn, %i.ab
   br i1 %i.fp, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit73, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i71
 
@@ -645,10 +646,13 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i71
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit73: ; preds = %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread86, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i71
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #27
+  br i1 %i.fo, label %_ZNK4llvm9StringRef7compareES0_.exit.a, label %_ZNK4llvm9StringRef7compareES0_.exit
+
+_ZNK4llvm9StringRef7compareES0_.exit:             ; preds = %_ZN4llvm9StringRef13compareMemoryEPKcS2_m.exit.i, %bb.o, %bb.n, %.thread.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit73, %_ZN12lldb_private8Language10MethodName7IsValidEv.exit
   br label %_ZNK4llvm9StringRef7compareES0_.exit.a
 
-_ZNK4llvm9StringRef7compareES0_.exit.a:           ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit73, %_ZN12lldb_private8Language10MethodName7IsValidEv.exit, %.thread.i, %bb.n, %bb.o, %_ZN4llvm9StringRef13compareMemoryEPKcS2_m.exit.i, %bb.t
-  %.135 = phi i1 [ false, %bb.t ], [ %i.fo, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit73 ], [ true, %_ZN4llvm9StringRef13compareMemoryEPKcS2_m.exit.i ], [ true, %bb.o ], [ true, %bb.n ], [ true, %.thread.i ], [ true, %_ZN12lldb_private8Language10MethodName7IsValidEv.exit ]
+_ZNK4llvm9StringRef7compareES0_.exit.a:           ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit73, %_ZNK4llvm9StringRef7compareES0_.exit, %bb.t
+  %.135 = phi i32 [ 4, %bb.t ], [ 0, %_ZNK4llvm9StringRef7compareES0_.exit ], [ %.034, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit73 ]
   %i.fs = load ptr, ptr %5, align 8, !tbaa !567   ; 3 uses
   %.not.i74 = icmp eq ptr %i.fs, null
   br i1 %.not.i74, label %_ZNSt10unique_ptrIN12lldb_private8Language10MethodNameESt14default_deleteIS2_EED2Ev.exit, label %_ZNKSt14default_deleteIN12lldb_private8Language10MethodNameEEclEPS2_.exit.i
@@ -662,7 +666,8 @@ _ZNKSt14default_deleteIN12lldb_private8Language10MethodNameEEclEPS2_.exit.i: ; p
 
 _ZNSt10unique_ptrIN12lldb_private8Language10MethodNameESt14default_deleteIS2_EED2Ev.exit: ; preds = %_ZNK4llvm9StringRef7compareES0_.exit.a, %_ZNKSt14default_deleteIN12lldb_private8Language10MethodNameEEclEPS2_.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #27
-  br i1 %.135, label %bb.au, label %bb.av
+  %cond = icmp eq i32 %.135, 0
+  br i1 %cond, label %bb.au, label %bb.av
 
 bb.au:                                            ; preds = %_ZNSt10unique_ptrIN12lldb_private8Language10MethodNameESt14default_deleteIS2_EED2Ev.exit, %bb.k
   %i.fw = add nuw nsw i64 %.03293, 1

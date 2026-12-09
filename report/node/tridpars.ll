@@ -204,21 +204,24 @@ _ZNK6icu_7813UnicodeString6charAtEi.exit.thread.split.us.us: ; preds = %bb.d, %b
   br i1 %i.bx, label %.thread54, label %bb.e
 
 bb.e:                                             ; preds = %.thread52.us
-  switch i16 %.038.ph69.us.us, label %.unreachabledefault [
-    i16 0, label %bb.g
-    i16 45, label %bb.f
-    i16 47, label %.outer.outer.us
+  switch i16 %.038.ph69.us.us, label %.outer.outer.us [
+    i16 0, label %bb.f
+    i16 45, label %11
+    i16 47, label %bb.g
   ]
 
+11:                                               ; preds = %bb.e
+  br label %bb.g
+
 bb.f:                                             ; preds = %bb.e
+  br label %bb.g
+
+bb.g:                                             ; preds = %bb.e, %11, %bb.f
+  %.sink = phi ptr [ %3, %bb.f ], [ %5, %11 ], [ %6, %bb.e ]
+  %12 = call noundef nonnull align 8 dereferenceable(64) ptr @_ZN6icu_7813UnicodeStringaSERKS0_(ptr noundef nonnull align 8 dereferenceable(64) %.sink, ptr noundef nonnull align 8 dereferenceable(64) %10) #5 ; 0 uses
   br label %.outer.outer.us
 
-bb.g:                                             ; preds = %bb.e
-  br label %.outer.outer.us
-
-.outer.outer.us:                                  ; preds = %bb.e, %bb.g, %bb.f
-  %.sink = phi ptr [ %3, %bb.g ], [ %5, %bb.f ], [ %6, %bb.e ]
-  %11 = call noundef nonnull align 8 dereferenceable(64) ptr @_ZN6icu_7813UnicodeStringaSERKS0_(ptr noundef nonnull align 8 dereferenceable(64) %.sink, ptr noundef nonnull align 8 dereferenceable(64) %10) #5 ; 0 uses
+.outer.outer.us:                                  ; preds = %bb.g, %bb.e
   %i.by = add nuw nsw i32 %.036.ph.ph71.us, 1
   call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %10) #5
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #5
@@ -382,24 +385,24 @@ _ZNK6icu_7813UnicodeString6charAtEi.exit.thread.split: ; preds = %bb.l, %_ZNK6ic
   br label %.loopexit
 
 bb.o:                                             ; preds = %.thread52
-  switch i16 %.038.ph69, label %.unreachabledefault [
-    i16 0, label %.outer.outer
+  switch i16 %.038.ph69, label %.outer.outer [
+    i16 0, label %.unreachabledefault
     i16 45, label %bb.p
     i16 47, label %bb.q
   ]
 
 bb.p:                                             ; preds = %bb.o
-  br label %.outer.outer
+  br label %.unreachabledefault
 
 bb.q:                                             ; preds = %bb.o
+  br label %.unreachabledefault
+
+.unreachabledefault:                              ; preds = %bb.o, %bb.q, %bb.p
+  %.sink109 = phi ptr [ %6, %bb.q ], [ %5, %bb.p ], [ %3, %bb.o ]
+  %13 = call noundef nonnull align 8 dereferenceable(64) ptr @_ZN6icu_7813UnicodeStringaSERKS0_(ptr noundef nonnull align 8 dereferenceable(64) %.sink109, ptr noundef nonnull align 8 dereferenceable(64) %10) #5 ; 0 uses
   br label %.outer.outer
 
-.unreachabledefault:                              ; preds = %bb.o, %bb.e
-  unreachable
-
-.outer.outer:                                     ; preds = %bb.o, %bb.p, %bb.q
-  %.sink112 = phi ptr [ %6, %bb.q ], [ %5, %bb.p ], [ %3, %bb.o ]
-  %12 = call noundef nonnull align 8 dereferenceable(64) ptr @_ZN6icu_7813UnicodeStringaSERKS0_(ptr noundef nonnull align 8 dereferenceable(64) %.sink112, ptr noundef nonnull align 8 dereferenceable(64) %10) #5 ; 0 uses
+.outer.outer:                                     ; preds = %.unreachabledefault, %bb.o
   %i.ff = add nuw nsw i32 %.036.ph.ph71, 1
   call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %10) #5
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #5

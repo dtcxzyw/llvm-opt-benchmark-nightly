@@ -205,7 +205,8 @@ bb.fs:                                            ; preds = %_ZNK4cvc58internal1
 
 .preheader1404:                                   ; preds = %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit705.1, %.thread1300
   %.lcssa20392042 = phi ptr [ %.promoted2040, %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit705.1 ], [ %.lcssa20392041, %.thread1300 ] ; 15 uses
-  %i.ws = phi i1 [ true, %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit705.1 ], [ false, %.thread1300 ] ; 3 uses
+  %i.ws = phi i1 [ true, %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit705.1 ], [ false, %.thread1300 ] ; 2 uses
+  %.not394 = phi i1 [ false, %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit705.1 ], [ true, %.thread1300 ]
   br i1 %.not1460.a, label %.thread1300, label %.lr.ph
 
 bb.ft:                                            ; preds = %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit728
@@ -332,7 +333,7 @@ bb.gf:                                            ; preds = %bb.ge
 bb.gg:                                            ; preds = %bb.gf
   %i.yu = call i64 @llvm.umin.i64(i64 %i.yr, i64 %i.yt) ; 2 uses
   %i.yv = load ptr, ptr %51, align 8, !tbaa !43   ; 2 uses
-  br i1 %i.ws, label %bb.gi, label %bb.gh
+  br i1 %.not394, label %bb.gh, label %bb.gi
 
 bb.gh:                                            ; preds = %bb.gg
   store ptr %i.yv, ptr %55, align 8, !tbaa !45
