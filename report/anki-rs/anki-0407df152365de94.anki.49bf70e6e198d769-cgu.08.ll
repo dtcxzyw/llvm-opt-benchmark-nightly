@@ -205,8 +205,6 @@ bb.i:                                             ; preds = %.sink.split.i.i.i.i
           to label %.body unwind label %bb.bb, !noalias !5835
 
 bb.j:                                             ; preds = %bb.ba, %.lr.ph.i.i
-  %2 = phi ptr [ undef, %.lr.ph.i.i ], [ %5, %bb.ba ] ; 2 uses
-  %3 = phi ptr [ undef, %.lr.ph.i.i ], [ %4, %bb.ba ] ; 2 uses
   %.sroa.013.054.i.i = phi i64 [ 0, %.lr.ph.i.i ], [ %i.hk, %bb.ba ]
   %.sroa.014.053.i.i = phi ptr [ %i.ag, %.lr.ph.i.i ], [ %.sroa.014.1.i.i, %bb.ba ] ; 2 uses
   %.sroa.6.052.i.i = phi ptr [ %i.am, %.lr.ph.i.i ], [ %.sroa.6.1.i.i, %bb.ba ] ; 2 uses
@@ -301,8 +299,8 @@ bb.m:                                             ; preds = %bb.l
   br label %"_ZN97_$LT$axum..routing..method_routing..MethodEndpoint$LT$S$C$E$GT$$u20$as$u20$core..clone..Clone$GT$5clone17hec7892b5dd72846eE.exit.i.i.i.i.i"
 
 "_ZN97_$LT$axum..routing..method_routing..MethodEndpoint$LT$S$C$E$GT$$u20$as$u20$core..clone..Clone$GT$5clone17hec7892b5dd72846eE.exit.i.i.i.i.i": ; preds = %.noexc12.i.i, %bb.l
-  %i.cr = phi ptr [ %i.cq, %.noexc12.i.i ], [ %3, %bb.l ] ; 2 uses
-  %i.cs = phi ptr [ %i.cp, %.noexc12.i.i ], [ %2, %bb.l ] ; 2 uses
+  %i.cr = phi ptr [ %i.cq, %.noexc12.i.i ], [ undef, %bb.l ]
+  %i.cs = phi ptr [ %i.cp, %.noexc12.i.i ], [ undef, %bb.l ]
   store i64 %i.bx, ptr %i.k, align 8, !alias.scope !5845, !noalias !5844
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !noalias !5844
   %i.ct = getelementptr inbounds i8, ptr %i.bt, i64 -256
@@ -705,8 +703,6 @@ bb.ba:                                            ; preds = %"_ZN95_$LT$axum..ro
   %.sroa.821.0.i.i = phi i64 [ undef, %.noexc.i.i ], [ %i.gz, %"_ZN95_$LT$axum..routing..method_routing..MethodRouter$LT$S$C$E$GT$$u20$as$u20$core..clone..Clone$GT$5clone17ha5cb70404ee6de47E.exit.i.i.i.i" ]
   %.sroa.7.0.i.i = phi ptr [ %i.ch, %.noexc.i.i ], [ %i.cr, %"_ZN95_$LT$axum..routing..method_routing..MethodRouter$LT$S$C$E$GT$$u20$as$u20$core..clone..Clone$GT$5clone17ha5cb70404ee6de47E.exit.i.i.i.i" ]
   %.sroa.619.0.i.i = phi ptr [ %i.cg, %.noexc.i.i ], [ %i.cs, %"_ZN95_$LT$axum..routing..method_routing..MethodRouter$LT$S$C$E$GT$$u20$as$u20$core..clone..Clone$GT$5clone17ha5cb70404ee6de47E.exit.i.i.i.i" ]
-  %4 = phi ptr [ %3, %.noexc.i.i ], [ %i.cr, %"_ZN95_$LT$axum..routing..method_routing..MethodRouter$LT$S$C$E$GT$$u20$as$u20$core..clone..Clone$GT$5clone17ha5cb70404ee6de47E.exit.i.i.i.i" ]
-  %5 = phi ptr [ %2, %.noexc.i.i ], [ %i.cs, %"_ZN95_$LT$axum..routing..method_routing..MethodRouter$LT$S$C$E$GT$$u20$as$u20$core..clone..Clone$GT$5clone17ha5cb70404ee6de47E.exit.i.i.i.i" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.i.i.i.i.i)
   %i.he = ptrtoint ptr %i.bt to i64
   %i.hf = sub i64 %i.bh, %i.he

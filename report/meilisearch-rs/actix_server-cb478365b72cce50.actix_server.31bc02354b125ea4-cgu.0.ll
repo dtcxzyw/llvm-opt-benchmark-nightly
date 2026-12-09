@@ -205,7 +205,6 @@ bb.a:
   br i1 %i.ak, label %"_ZN91_$LT$core..slice..iter..Iter$LT$T$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$3any17h6e830e5321037f88E.exit", label %bb.z
 
 .split.us:                                        ; preds = %bb.a, %.backedge.us
-  %4 = phi i32 [ %i.bf, %.backedge.us ], [ undef, %bb.a ] ; 2 uses
   %i.al = load <4 x i128>, ptr %0, align 16
   %.fr234 = freeze <4 x i128> %i.al
   %i.am = icmp ne <4 x i128> %.fr234, zeroinitializer
@@ -243,7 +242,6 @@ bb.e:                                             ; preds = %bb.c
 
 bb.f:                                             ; preds = %bb.e, %bb.d
   %i.ax = phi i32 [ %i.at, %bb.d ], [ %i.aw, %bb.e ]
-  %5 = phi i32 [ 0, %bb.d ], [ %4, %bb.e ]
   %storemerge.i.us = phi i32 [ 0, %bb.d ], [ 1, %bb.e ] ; 2 uses
   store i32 %storemerge.i.us, ptr %i.t, align 8, !alias.scope !432
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !434
@@ -270,7 +268,6 @@ bb.i:                                             ; preds = %bb.g
 
 bb.j:                                             ; preds = %bb.i, %bb.h
   %i.bd = phi i32 [ %i.ay, %bb.h ], [ %i.bc, %bb.i ]
-  %6 = phi i32 [ 1, %bb.h ], [ %4, %bb.i ]
   %storemerge1.i.us = phi i32 [ 0, %bb.h ], [ 1, %bb.i ] ; 2 uses
   store i32 %storemerge1.i.us, ptr %i.t, align 8, !alias.scope !432
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !434
@@ -278,7 +275,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h
 
 _ZN12actix_server6socket11MioListener6accept17h622fb58472e146f0E.exit.us: ; preds = %bb.j, %bb.f
   %i.be = phi i32 [ %i.ax, %bb.f ], [ %i.bd, %bb.j ]
-  %i.bf = phi i32 [ %5, %bb.f ], [ %6, %bb.j ]    ; 2 uses
+  %i.bf = phi i32 [ 0, %bb.f ], [ 1, %bb.j ]
   %i.bg = phi i32 [ %storemerge.i.us, %bb.f ], [ %storemerge1.i.us, %bb.j ]
   %i.bh = trunc nuw i32 %i.bg to i1
   br i1 %i.bh, label %bb.w, label %bb.k

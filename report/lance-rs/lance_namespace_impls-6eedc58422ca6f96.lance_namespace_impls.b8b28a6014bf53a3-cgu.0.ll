@@ -206,7 +206,6 @@ _RNvMs4_NtCs40k4W9msRzi_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsfR8G
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph, %bb.af
-  %.sroa.6.0.i.i71120 = phi ptr [ undef, %.lr.ph ], [ %.sroa.6.0.i.i72, %bb.af ]
   %.sroa.032.0119 = phi ptr [ %i.n, %.lr.ph ], [ %i.ad, %bb.af ] ; 10 uses
   %.sroa.7.0118 = phi i64 [ 0, %.lr.ph ], [ %i.ae, %bb.af ] ; 3 uses
   %.sroa.10.0117 = phi i64 [ %i.o, %.lr.ph ], [ %i.ab, %bb.af ]
@@ -419,7 +418,7 @@ bb.w:                                             ; preds = %bb.i
   br label %bb.x
 
 bb.x:                                             ; preds = %_RNvXscd_NtCs40MM8ukkVQd_9sqlparser3astNtB6_17DeclareAssignmentNtNtCscI6d9CVNmLh_4core5clone5Clone5clone.exit.i, %bb.w
-  %.sroa.6.0.i.i72 = phi ptr [ %.sroa.6.0.i.i, %_RNvXscd_NtCs40MM8ukkVQd_9sqlparser3astNtB6_17DeclareAssignmentNtNtCscI6d9CVNmLh_4core5clone5Clone5clone.exit.i ], [ %.sroa.6.0.i.i71120, %bb.w ] ; 2 uses
+  %.sroa.6.0.i.i72 = phi ptr [ %.sroa.6.0.i.i, %_RNvXscd_NtCs40MM8ukkVQd_9sqlparser3astNtB6_17DeclareAssignmentNtNtCscI6d9CVNmLh_4core5clone5Clone5clone.exit.i ], [ undef, %bb.w ]
   %i.bg = getelementptr inbounds nuw i8, ptr %.sroa.032.0119, i64 108
   %i.bh = load i8, ptr %i.bg, align 4, !range !534, !alias.scope !248520, !noalias !248522, !noundef !519
   %i.bi = getelementptr inbounds nuw i8, ptr %.sroa.032.0119, i64 104

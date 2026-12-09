@@ -202,8 +202,6 @@ _RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsarohY
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph, %.noexc
-  %3 = phi ptr [ undef, %.lr.ph ], [ %6, %.noexc ] ; 2 uses
-  %4 = phi ptr [ undef, %.lr.ph ], [ %5, %.noexc ] ; 2 uses
   %.sroa.023.076 = phi ptr [ %1, %.lr.ph ], [ %i.u, %.noexc ] ; 5 uses
   %.sroa.7.074 = phi i64 [ 0, %.lr.ph ], [ %i.v, %.noexc ] ; 3 uses
   %.sroa.10.073 = phi i64 [ %i.h, %.lr.ph ], [ %i.s, %.noexc ]
@@ -261,7 +259,7 @@ bb.g:                                             ; preds = %.noexc14
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %.noexc20
-  %i.af = phi ptr [ %3, %bb.g ], [ %i.ae, %.noexc20 ] ; 2 uses
+  %i.af = phi ptr [ undef, %bb.g ], [ %i.ae, %.noexc20 ]
   %i.ag = phi i64 [ -1, %bb.g ], [ %i.ad, %.noexc20 ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !4492
   %i.ah = getelementptr inbounds nuw i8, ptr %i.aa, i64 16 ; 2 uses
@@ -278,7 +276,7 @@ bb.j:                                             ; preds = %bb.h
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.n, %bb.j
-  %i.ak = phi ptr [ %i.ar, %bb.n ], [ %4, %bb.j ] ; 2 uses
+  %i.ak = phi ptr [ %i.ar, %bb.n ], [ undef, %bb.j ]
   %i.al = phi i64 [ %i.aq, %bb.n ], [ -1, %bb.j ] ; 2 uses
   %i.am = getelementptr inbounds nuw i8, ptr %i.aa, i64 32 ; 2 uses
   %i.an = load i64, ptr %i.am, align 8, !range !35, !alias.scope !4493, !noalias !4488, !noundef !28
@@ -401,8 +399,6 @@ _RNvXsd_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxNtNtNtCsarohYtwVpE2_13libcst_native
   br label %.noexc
 
 .noexc:                                           ; preds = %_RNvXsd_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxNtNtNtCsarohYtwVpE2_13libcst_native5nodes10expression13DeflatedIndexENtNtCs4NRVxsYgnAr_4core5clone5Clone5cloneBM_.exit.i, %_RNvXsd_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxNtNtNtCsarohYtwVpE2_13libcst_native5nodes10expression13DeflatedSliceENtNtCs4NRVxsYgnAr_4core5clone5Clone5cloneBM_.exit.i
-  %5 = phi ptr [ %i.ak, %_RNvXsd_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxNtNtNtCsarohYtwVpE2_13libcst_native5nodes10expression13DeflatedSliceENtNtCs4NRVxsYgnAr_4core5clone5Clone5cloneBM_.exit.i ], [ %4, %_RNvXsd_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxNtNtNtCsarohYtwVpE2_13libcst_native5nodes10expression13DeflatedIndexENtNtCs4NRVxsYgnAr_4core5clone5Clone5cloneBM_.exit.i ]
-  %6 = phi ptr [ %i.af, %_RNvXsd_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxNtNtNtCsarohYtwVpE2_13libcst_native5nodes10expression13DeflatedSliceENtNtCs4NRVxsYgnAr_4core5clone5Clone5cloneBM_.exit.i ], [ %3, %_RNvXsd_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxNtNtNtCsarohYtwVpE2_13libcst_native5nodes10expression13DeflatedIndexENtNtCs4NRVxsYgnAr_4core5clone5Clone5cloneBM_.exit.i ]
   %.sroa.3.0.i = phi ptr [ %i.z, %_RNvXsd_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxNtNtNtCsarohYtwVpE2_13libcst_native5nodes10expression13DeflatedSliceENtNtCs4NRVxsYgnAr_4core5clone5Clone5cloneBM_.exit.i ], [ %i.bb, %_RNvXsd_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxNtNtNtCsarohYtwVpE2_13libcst_native5nodes10expression13DeflatedIndexENtNtCs4NRVxsYgnAr_4core5clone5Clone5cloneBM_.exit.i ]
   %.sroa.0.0.i13 = phi i64 [ 1, %_RNvXsd_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxNtNtNtCsarohYtwVpE2_13libcst_native5nodes10expression13DeflatedSliceENtNtCs4NRVxsYgnAr_4core5clone5Clone5cloneBM_.exit.i ], [ 0, %_RNvXsd_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxNtNtNtCsarohYtwVpE2_13libcst_native5nodes10expression13DeflatedIndexENtNtCs4NRVxsYgnAr_4core5clone5Clone5cloneBM_.exit.i ]
   %i.bn = getelementptr inbounds nuw i8, ptr %.sroa.023.076, i64 16
@@ -805,8 +801,7 @@ bb.c:                                             ; preds = %.lr.ph668, %_RNvXs2
   %.sroa.6.sroa.0.sroa.9.sroa.0.0 = phi i56 [ undef, %.lr.ph668 ], [ %.sroa.6.sroa.0.sroa.9.sroa.0.1, %_RNvXs2C_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_17DeflatedStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit ]
   %.sroa.6.sroa.0.sroa.10.sroa.0.sroa.3.0 = phi ptr [ undef, %.lr.ph668 ], [ %.sroa.6.sroa.0.sroa.10.sroa.0.sroa.3.1, %_RNvXs2C_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_17DeflatedStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit ]
   %.sroa.6.sroa.0.sroa.10.sroa.0.sroa.2.0 = phi i64 [ undef, %.lr.ph668 ], [ %.sroa.6.sroa.0.sroa.10.sroa.0.sroa.2.1, %_RNvXs2C_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_17DeflatedStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit ]
-  %.sroa.6.sroa.0.sroa.10.sroa.0.sroa.0.0 = phi ptr [ undef, %.lr.ph668 ], [ %.sroa.6.sroa.0.sroa.10.sroa.0.sroa.0.1, %_RNvXs2C_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_17DeflatedStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit ]
-  %i.ed = phi ptr [ undef, %.lr.ph668 ], [ %5, %_RNvXs2C_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_17DeflatedStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit ] ; 11 uses
+  %i.ed = phi ptr [ undef, %.lr.ph668 ], [ %.sroa.6.sroa.0.sroa.10.sroa.0.sroa.0.1, %_RNvXs2C_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_17DeflatedStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit ]
   %.sroa.079.0667 = phi ptr [ %i.bz, %.lr.ph668 ], [ %i.eg, %_RNvXs2C_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_17DeflatedStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit ] ; 168 uses
   %.sroa.7.0662 = phi i64 [ 0, %.lr.ph668 ], [ %i.eh, %_RNvXs2C_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_17DeflatedStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit ] ; 3 uses
   %.sroa.10.0661 = phi i64 [ %i.ce, %.lr.ph668 ], [ %i.ee, %_RNvXs2C_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_17DeflatedStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit ]
@@ -1209,7 +1204,6 @@ _RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsarohY
   br i1 %i.nx, label %_RNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtCsarohYtwVpE2_13libcst_native5nodes9statement21DeflatedExceptHandlerEENtNtNtB8_6traits8iterator8Iterator4nextB1D_.exit.i.thread.i, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsarohYtwVpE2_13libcst_native.exit.i.i809, %_RNvXs8E_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_21DeflatedExceptHandlerNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i
-  %2 = phi ptr [ %i.or, %_RNvXs8E_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_21DeflatedExceptHandlerNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ], [ undef, %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsarohYtwVpE2_13libcst_native.exit.i.i809 ]
   %.sroa.036.0111.i = phi ptr [ %i.oa, %_RNvXs8E_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_21DeflatedExceptHandlerNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ], [ %i.no, %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsarohYtwVpE2_13libcst_native.exit.i.i809 ] ; 13 uses
   %.sroa.738.0110.i = phi i64 [ %i.ob, %_RNvXs8E_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_21DeflatedExceptHandlerNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ], [ 0, %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsarohYtwVpE2_13libcst_native.exit.i.i809 ] ; 3 uses
   %.sroa.10.0109.i = phi i64 [ %i.ny, %_RNvXs8E_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_21DeflatedExceptHandlerNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ], [ %i.ns, %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsarohYtwVpE2_13libcst_native.exit.i.i809 ]
@@ -1293,7 +1287,7 @@ bb.bw:                                            ; preds = %.noexc.i.i812
   br label %bb.bx
 
 bb.bx:                                            ; preds = %bb.bz, %bb.bw
-  %i.or = phi ptr [ %i.ow, %bb.bz ], [ %2, %bb.bw ] ; 2 uses
+  %i.or = phi ptr [ %i.ow, %bb.bz ], [ undef, %bb.bw ]
   %i.os = phi i64 [ %i.ov, %bb.bz ], [ -1, %bb.bw ] ; 2 uses
   %i.ot = load i64, ptr %.sroa.036.0111.i, align 8, !range !36, !alias.scope !7788, !noalias !7787, !noundef !28 ; 2 uses
   %.not4.i.i.i = icmp eq i64 %i.ot, -1
@@ -1696,7 +1690,6 @@ _RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsarohY
   br i1 %i.aaq, label %.noexc9, label %.lr.ph
 
 .lr.ph:                                           ; preds = %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsarohYtwVpE2_13libcst_native.exit.i.i, %_RNvXsak_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_17DeflatedMatchCaseNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i
-  %3 = phi ptr [ %i.aay, %_RNvXsak_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_17DeflatedMatchCaseNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ], [ %i.ed, %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsarohYtwVpE2_13libcst_native.exit.i.i ] ; 2 uses
   %.sroa.0360.0658 = phi ptr [ %i.aat, %_RNvXsak_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_17DeflatedMatchCaseNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ], [ %i.aah, %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsarohYtwVpE2_13libcst_native.exit.i.i ] ; 14 uses
   %.sroa.7362.0657 = phi i64 [ %i.aau, %_RNvXsak_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_17DeflatedMatchCaseNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ], [ 0, %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsarohYtwVpE2_13libcst_native.exit.i.i ] ; 3 uses
   %.sroa.10363.0656 = phi i64 [ %i.aar, %_RNvXsak_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_17DeflatedMatchCaseNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ], [ %i.aal, %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsarohYtwVpE2_13libcst_native.exit.i.i ]
@@ -1739,7 +1732,7 @@ bb.ep:                                            ; preds = %.noexc.i.i
   br label %bb.eq
 
 bb.eq:                                            ; preds = %bb.eu, %bb.ep
-  %i.aay = phi ptr [ %i.abt, %bb.eu ], [ %3, %bb.ep ] ; 3 uses
+  %i.aay = phi ptr [ %i.abt, %bb.eu ], [ undef, %bb.ep ]
   %i.aaz = phi i64 [ %i.abs, %bb.eu ], [ -1, %bb.ep ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5394.sroa.0)
   %i.aba = getelementptr inbounds nuw i8, ptr %.sroa.0360.0658, i64 16 ; 2 uses
@@ -1882,7 +1875,6 @@ bb.ez:                                            ; preds = %.body.i
   unreachable
 
 .noexc9:                                          ; preds = %_RNvXsak_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_17DeflatedMatchCaseNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i, %.lr.ph, %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsarohYtwVpE2_13libcst_native.exit.i.i
-  %.lcssa = phi ptr [ %i.ed, %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsarohYtwVpE2_13libcst_native.exit.i.i ], [ %i.aay, %_RNvXsak_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_17DeflatedMatchCaseNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ], [ %3, %.lr.ph ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.br), !noalias !7928
   %i.ach = getelementptr inbounds nuw i8, ptr %.sroa.079.0667, i64 80
   %i.aci = load ptr, ptr %i.ach, align 8, !alias.scope !7923, !noalias !7659, !noundef !28
@@ -1919,7 +1911,6 @@ _RNvXs2O_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_25DeflatedCompoun
   %.sroa.12.sroa.18.0 = phi i8 [ %i.fs, %.noexc ], [ undef, %.noexc2 ], [ undef, %.noexc3 ], [ undef, %.noexc4 ], [ undef, %.noexc5 ], [ undef, %.noexc6 ], [ undef, %.noexc7 ], [ undef, %_RNvXs30_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_13DeflatedSuiteNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ], [ undef, %.noexc9 ]
   %.sroa.12.sroa.17.0 = phi ptr [ %i.fu, %.noexc ], [ undef, %.noexc2 ], [ undef, %.noexc3 ], [ undef, %.noexc4 ], [ undef, %.noexc5 ], [ undef, %.noexc6 ], [ undef, %.noexc7 ], [ undef, %_RNvXs30_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_13DeflatedSuiteNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ], [ undef, %.noexc9 ]
   %.sroa.094.0 = phi i64 [ %.sroa.095.0.copyload, %.noexc ], [ 3, %.noexc2 ], [ 4, %.noexc3 ], [ 5, %.noexc4 ], [ 6, %.noexc5 ], [ 7, %.noexc6 ], [ 8, %.noexc7 ], [ 9, %_RNvXs30_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_13DeflatedSuiteNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ], [ 10, %.noexc9 ]
-  %4 = phi ptr [ %i.ed, %.noexc ], [ %i.ed, %.noexc2 ], [ %i.ed, %.noexc3 ], [ %i.ed, %.noexc4 ], [ %i.ed, %.noexc5 ], [ %i.ed, %.noexc6 ], [ %i.ed, %.noexc7 ], [ %i.ed, %_RNvXs30_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_13DeflatedSuiteNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ], [ %.lcssa, %.noexc9 ]
   %i.acp = phi <2 x ptr> [ %i.ga, %.noexc ], [ %i.gl, %.noexc2 ], [ %i.iu, %.noexc3 ], [ %i.la, %.noexc4 ], [ %i.mp, %.noexc5 ], [ %i.sa, %.noexc6 ], [ %i.xh, %.noexc7 ], [ %i.zl, %_RNvXs30_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_13DeflatedSuiteNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ], [ %i.acm, %.noexc9 ]
   %i.acq = phi <2 x ptr> [ %i.gb, %.noexc ], [ %i.gm, %.noexc2 ], [ %i.iv, %.noexc3 ], [ %i.lc, %.noexc4 ], [ %i.mw, %.noexc5 ], [ %i.sb, %.noexc6 ], [ %i.xi, %.noexc7 ], [ %i.zm, %_RNvXs30_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_13DeflatedSuiteNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ], [ %i.aco, %.noexc9 ]
   %i.acr = phi <2 x ptr> [ %i.gc, %.noexc ], [ %i.gn, %.noexc2 ], [ %i.iy, %.noexc3 ], [ %i.kw, %.noexc4 ], [ %i.mu, %.noexc5 ], [ %i.sc, %.noexc6 ], [ %i.xj, %.noexc7 ], [ %i.zw, %_RNvXs30_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_13DeflatedSuiteNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ], [ undef, %.noexc9 ]
@@ -1957,7 +1948,7 @@ _RNvXs2C_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_17DeflatedStateme
   %.sroa.6.sroa.0.sroa.9.sroa.0.1 = phi i56 [ %.sroa.6.sroa.0.sroa.9.sroa.0.0, %.noexc10 ], [ %.sroa.12.sroa.0.sroa.23.sroa.0.0, %_RNvXs2O_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_25DeflatedCompoundStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ] ; 2 uses
   %.sroa.6.sroa.0.sroa.10.sroa.0.sroa.3.1 = phi ptr [ %.sroa.6.sroa.0.sroa.10.sroa.0.sroa.3.0, %.noexc10 ], [ %.sroa.12.sroa.0.sroa.24.sroa.0.sroa.8.0, %_RNvXs2O_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_25DeflatedCompoundStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ] ; 2 uses
   %.sroa.6.sroa.0.sroa.10.sroa.0.sroa.2.1 = phi i64 [ %.sroa.6.sroa.0.sroa.10.sroa.0.sroa.2.0, %.noexc10 ], [ %.sroa.12.sroa.0.sroa.24.sroa.0.sroa.7.0, %_RNvXs2O_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_25DeflatedCompoundStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ] ; 2 uses
-  %.sroa.6.sroa.0.sroa.10.sroa.0.sroa.0.1 = phi ptr [ %.sroa.6.sroa.0.sroa.10.sroa.0.sroa.0.0, %.noexc10 ], [ %.sroa.12.sroa.0.sroa.24.sroa.0.sroa.0.0, %_RNvXs2O_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_25DeflatedCompoundStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ] ; 2 uses
+  %.sroa.6.sroa.0.sroa.10.sroa.0.sroa.0.1 = phi ptr [ %i.ed, %.noexc10 ], [ %.sroa.12.sroa.0.sroa.24.sroa.0.sroa.0.0, %_RNvXs2O_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_25DeflatedCompoundStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ] ; 2 uses
   %.sroa.6.sroa.0.sroa.0.sroa.6.sroa.9.sroa.0.0 = phi i64 [ undef, %.noexc10 ], [ %.sroa.12.sroa.0.sroa.15.sroa.12.sroa.13.sroa.11.sroa.16.sroa.0.0, %_RNvXs2O_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_25DeflatedCompoundStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ]
   %.sroa.6.sroa.0.sroa.0.sroa.0.sroa.7.0 = phi ptr [ undef, %.noexc10 ], [ %.sroa.12.sroa.0.sroa.15.sroa.12.sroa.0.sroa.15.0, %_RNvXs2O_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_25DeflatedCompoundStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ]
   %.sroa.6.sroa.0.sroa.0.sroa.6.sroa.7.0 = phi i8 [ undef, %.noexc10 ], [ %.sroa.12.sroa.0.sroa.15.sroa.12.sroa.13.sroa.11.sroa.14.0, %_RNvXs2O_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_25DeflatedCompoundStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ]
@@ -1977,7 +1968,6 @@ _RNvXs2C_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_17DeflatedStateme
   %.sroa.6.sroa.9.0 = phi i8 [ undef, %.noexc10 ], [ %.sroa.12.sroa.18.0, %_RNvXs2O_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_25DeflatedCompoundStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ]
   %.sroa.6.sroa.8.0 = phi ptr [ undef, %.noexc10 ], [ %.sroa.12.sroa.17.0, %_RNvXs2O_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_25DeflatedCompoundStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ]
   %.sroa.080.0 = phi i64 [ -1, %.noexc10 ], [ %.sroa.094.0, %_RNvXs2O_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_25DeflatedCompoundStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ]
-  %5 = phi ptr [ %i.ed, %.noexc10 ], [ %4, %_RNvXs2O_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_25DeflatedCompoundStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ]
   %i.adf = phi <2 x ptr> [ undef, %.noexc10 ], [ %i.acp, %_RNvXs2O_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_25DeflatedCompoundStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ]
   %i.adg = phi <2 x ptr> [ undef, %.noexc10 ], [ %i.acq, %_RNvXs2O_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_25DeflatedCompoundStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ]
   %i.adh = phi <2 x ptr> [ undef, %.noexc10 ], [ %i.acr, %_RNvXs2O_NtNtCsarohYtwVpE2_13libcst_native5nodes9statementNtB6_25DeflatedCompoundStatementNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i ]

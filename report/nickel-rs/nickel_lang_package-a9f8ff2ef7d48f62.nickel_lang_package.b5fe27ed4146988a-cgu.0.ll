@@ -206,7 +206,6 @@ begin_hunk_0_@"_ZN12gix_features8parallel11in_parallel22in_parallel_with_slice28
   br label %bb.x
 
 bb.x:                                             ; preds = %bb.kx, %bb.w
-  %.sroa.79.i.sroa.4.1.i.i.i168.i = phi i64 [ %.sroa.79.i.sroa.4.1.i.i.i169231.i, %bb.kx ], [ undef, %bb.w ] ; 8 uses
   %i.gb = load ptr, ptr %i.ea, align 8, !alias.scope !9963, !nonnull !52, !align !53, !noundef !52 ; 2 uses
   %i.gc = load ptr, ptr %i.eb, align 8, !alias.scope !9963, !nonnull !52, !align !53, !noundef !52
   call void @llvm.experimental.noalias.scope.decl(metadata !9964)
@@ -609,7 +608,7 @@ bb.hu:                                            ; preds = %.body.i.i.i.i
   br label %bb.hv
 
 bb.hv:                                            ; preds = %bb.hu, %"_ZN4core3ptr167drop_in_place$LT$alloc..vec..Vec$LT$std..thread..scoped..ScopedJoinHandle$LT$core..result..Result$LT$$LP$$RP$$C$gix_pack..cache..delta..traverse..Error$GT$$GT$$GT$$GT$17h59b898bad2a8d739E.exit.i"
-  %.sroa.79.i.sroa.4.1.i.i.i172.i = phi i64 [ %.sroa.79.i.sroa.4.1.i.i.i168.i, %bb.hu ], [ %.sroa.79.i.sroa.4.1.i.i.i.i, %"_ZN4core3ptr167drop_in_place$LT$alloc..vec..Vec$LT$std..thread..scoped..ScopedJoinHandle$LT$core..result..Result$LT$$LP$$RP$$C$gix_pack..cache..delta..traverse..Error$GT$$GT$$GT$$GT$17h59b898bad2a8d739E.exit.i" ] ; 2 uses
+  %.sroa.79.i.sroa.4.1.i.i.i172.i = phi i64 [ undef, %bb.hu ], [ %.sroa.79.i.sroa.4.1.i.i.i.i, %"_ZN4core3ptr167drop_in_place$LT$alloc..vec..Vec$LT$std..thread..scoped..ScopedJoinHandle$LT$core..result..Result$LT$$LP$$RP$$C$gix_pack..cache..delta..traverse..Error$GT$$GT$$GT$$GT$17h59b898bad2a8d739E.exit.i" ]
   %i.ws = phi ptr [ %i.wr, %bb.hu ], [ %.sroa.79.i.sroa.0.1.i.i.i.i, %"_ZN4core3ptr167drop_in_place$LT$alloc..vec..Vec$LT$std..thread..scoped..ScopedJoinHandle$LT$core..result..Result$LT$$LP$$RP$$C$gix_pack..cache..delta..traverse..Error$GT$$GT$$GT$$GT$17h59b898bad2a8d739E.exit.i" ] ; 3 uses
   %i.wt = phi ptr [ %i.wq, %bb.hu ], [ %.sroa.66.1.i.i.i.i.i, %"_ZN4core3ptr167drop_in_place$LT$alloc..vec..Vec$LT$std..thread..scoped..ScopedJoinHandle$LT$core..result..Result$LT$$LP$$RP$$C$gix_pack..cache..delta..traverse..Error$GT$$GT$$GT$$GT$17h59b898bad2a8d739E.exit.i" ] ; 3 uses
   br label %bb.hx
@@ -905,7 +904,6 @@ bb.ix:                                            ; preds = %bb.js, %bb.iz, %_ZN
   %.sroa.15107.4.i = phi ptr [ %i.jk, %bb.bn ], [ %i.wt, %_ZN8gix_pack5cache5delta8traverse7resolve9deltas_mt17hdf539e2735ddb55cE.exit.i.i ], [ %.sroa.16154.4.ph.i, %bb.iz ], [ %.sroa.15107.3.i, %bb.js ] ; 3 uses
   %.sroa.14.4.i = phi i8 [ undef, %bb.bn ], [ %.sroa.14.0.copyload99.i, %_ZN8gix_pack5cache5delta8traverse7resolve9deltas_mt17hdf539e2735ddb55cE.exit.i.i ], [ %.sroa.13152.4.ph.i, %bb.iz ], [ %i.abd, %bb.js ] ; 3 uses
   %.sroa.0.4.i = phi i8 [ 5, %bb.bn ], [ %i.wz, %_ZN8gix_pack5cache5delta8traverse7resolve9deltas_mt17hdf539e2735ddb55cE.exit.i.i ], [ %.sroa.9151.1.ph.i, %bb.iz ], [ %.sroa.0.3.i, %bb.js ] ; 3 uses
-  %.sroa.79.i.sroa.4.1.i.i.i171.i = phi i64 [ %.sroa.79.i.sroa.4.1.i.i.i168.i, %bb.bn ], [ %.sroa.79.i.sroa.4.1.i.i.i172.i, %_ZN8gix_pack5cache5delta8traverse7resolve9deltas_mt17hdf539e2735ddb55cE.exit.i.i ], [ %.sroa.79.i.sroa.4.1.i.i.i168.i, %bb.iz ], [ %.sroa.79.i.sroa.4.1.i.i.i168.i, %bb.js ] ; 3 uses
   %.sroa.086.4.i.i.i = phi i1 [ true, %bb.bn ], [ false, %_ZN8gix_pack5cache5delta8traverse7resolve9deltas_mt17hdf539e2735ddb55cE.exit.i.i ], [ true, %bb.iz ], [ true, %bb.js ]
   %i.yr = icmp eq i64 %.sroa.0289.0.i.i.i, 0
   br i1 %i.yr, label %bb.bg, label %bb.iy
@@ -1237,7 +1235,6 @@ bb.jw:                                            ; preds = %._crit_edge.i.i.i, 
   %.sroa.15107.1.i = phi ptr [ %.sroa.15107.0.i, %.thread313.thread.i.i.i ], [ %.sroa.15107.4.i, %.thread313.i.i.i ], [ %.sroa.15107.4.i, %bb.bg ] ; 4 uses
   %.sroa.14.1.i = phi i8 [ %.sroa.14.0.i, %.thread313.thread.i.i.i ], [ %.sroa.14.4.i, %.thread313.i.i.i ], [ %.sroa.14.4.i, %bb.bg ] ; 4 uses
   %.sroa.0.1.i = phi i8 [ %.sroa.0.0.i, %.thread313.thread.i.i.i ], [ %.sroa.0.4.i, %.thread313.i.i.i ], [ %.sroa.0.4.i, %bb.bg ] ; 4 uses
-  %.sroa.79.i.sroa.4.1.i.i.i170.i = phi i64 [ %.sroa.79.i.sroa.4.1.i.i.i165.i, %.thread313.thread.i.i.i ], [ %.sroa.79.i.sroa.4.1.i.i.i171.i, %.thread313.i.i.i ], [ %.sroa.79.i.sroa.4.1.i.i.i171.i, %bb.bg ] ; 4 uses
   %i.acc = phi i1 [ true, %.thread313.thread.i.i.i ], [ true, %.thread313.i.i.i ], [ false, %bb.bg ] ; 2 uses
   %cond.i.i.i = phi i1 [ false, %.thread313.thread.i.i.i ], [ false, %.thread313.i.i.i ], [ true, %bb.bg ]
   %.sroa.086.2315.i.i.i = phi i8 [ 1, %.thread313.thread.i.i.i ], [ 1, %.thread313.i.i.i ], [ 0, %bb.bg ] ; 3 uses
@@ -1259,7 +1256,6 @@ bb.jw:                                            ; preds = %._crit_edge.i.i.i, 
   %.sroa.15107.0.i = phi ptr [ %.sroa.16.3.ph1729.i, %"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17h6821d8d6aa614832E.exit188.i.i.i" ], [ %.sroa.15107.4.i, %.thread313.i..thread313.thread.i_crit_edge.i.i ], [ undef, %bb.ar ]
   %.sroa.14.0.i = phi i8 [ %.sroa.13.3.ph1730.i, %"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17h6821d8d6aa614832E.exit188.i.i.i" ], [ %.sroa.14.4.i, %.thread313.i..thread313.thread.i_crit_edge.i.i ], [ undef, %bb.ar ]
   %.sroa.0.0.i = phi i8 [ %.sroa.9146.1.ph1731.i, %"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17h6821d8d6aa614832E.exit188.i.i.i" ], [ %.sroa.0.4.i, %.thread313.i..thread313.thread.i_crit_edge.i.i ], [ 6, %bb.ar ]
-  %.sroa.79.i.sroa.4.1.i.i.i165.i = phi i64 [ %.sroa.79.i.sroa.4.1.i.i.i168.i, %"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17h6821d8d6aa614832E.exit188.i.i.i" ], [ %.sroa.79.i.sroa.4.1.i.i.i171.i, %.thread313.i..thread313.thread.i_crit_edge.i.i ], [ %.sroa.79.i.sroa.4.1.i.i.i168.i, %bb.ar ]
   %.val177.i.i.i = phi ptr [ %i.ib, %"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17h6821d8d6aa614832E.exit188.i.i.i" ], [ %.val177.i.pre.i.i, %.thread313.i..thread313.thread.i_crit_edge.i.i ], [ %i.ib, %bb.ar ]
   %.val176572.i.i.i = phi i64 [ %i.hz, %"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17h6821d8d6aa614832E.exit188.i.i.i" ], [ %.val176.pre.i.i.i, %.thread313.i..thread313.thread.i_crit_edge.i.i ], [ %i.hz, %bb.ar ]
   %i.ace = mul nuw i64 %.val176572.i.i.i, 24
@@ -1662,7 +1658,6 @@ bb.kk:                                            ; preds = %bb.kj
   %.sroa.15107.2.i = phi ptr [ undef, %"_ZN4core3ptr76drop_in_place$LT$alloc..sync..Arc$LT$core..sync..atomic..AtomicUsize$GT$$GT$17h82e0eaf58739c02dE.exit261.i.i.i" ], [ %.sroa.15107.1.i, %bb.kl ]
   %.sroa.14.2.i = phi i8 [ undef, %"_ZN4core3ptr76drop_in_place$LT$alloc..sync..Arc$LT$core..sync..atomic..AtomicUsize$GT$$GT$17h82e0eaf58739c02dE.exit261.i.i.i" ], [ %.sroa.14.1.i, %bb.kl ]
   %.sroa.0.2.i = phi i8 [ 10, %"_ZN4core3ptr76drop_in_place$LT$alloc..sync..Arc$LT$core..sync..atomic..AtomicUsize$GT$$GT$17h82e0eaf58739c02dE.exit261.i.i.i" ], [ %.sroa.0.1.i, %bb.kl ]
-  %.sroa.79.i.sroa.4.1.i.i.i164.i = phi i64 [ %.sroa.79.i.sroa.4.1.i.i.i168.i, %"_ZN4core3ptr76drop_in_place$LT$alloc..sync..Arc$LT$core..sync..atomic..AtomicUsize$GT$$GT$17h82e0eaf58739c02dE.exit261.i.i.i" ], [ %.sroa.79.i.sroa.4.1.i.i.i170.i, %bb.kl ]
   fence acquire
   invoke void @"_ZN5alloc4sync16Arc$LT$T$C$A$GT$9drop_slow17h3c1038b7ecf8e9ceE"(ptr noalias noundef nonnull align 8 dereferenceable(8) %i.bo)
           to label %bb.kw unwind label %.thread188.i, !noalias !9977
@@ -1914,7 +1909,6 @@ bb.kw:                                            ; preds = %bb.kl, %"_ZN4core3p
   %.sroa.15107.5.i = phi ptr [ %.sroa.15107.1.i, %.noexc228.i.i.i ], [ %.sroa.15107.2.i, %"_ZN4core3ptr76drop_in_place$LT$alloc..sync..Arc$LT$core..sync..atomic..AtomicUsize$GT$$GT$17h82e0eaf58739c02dE.exit230.sink.split.i.i.i" ], [ %.sroa.15107.1.i, %bb.jx ], [ %.sroa.15107.1.i, %bb.kl ]
   %.sroa.14.5.i = phi i8 [ %.sroa.14.1.i, %.noexc228.i.i.i ], [ %.sroa.14.2.i, %"_ZN4core3ptr76drop_in_place$LT$alloc..sync..Arc$LT$core..sync..atomic..AtomicUsize$GT$$GT$17h82e0eaf58739c02dE.exit230.sink.split.i.i.i" ], [ %.sroa.14.1.i, %bb.jx ], [ %.sroa.14.1.i, %bb.kl ]
   %.sroa.0.7.i = phi i8 [ %.sroa.0.1.i, %.noexc228.i.i.i ], [ %.sroa.0.2.i, %"_ZN4core3ptr76drop_in_place$LT$alloc..sync..Arc$LT$core..sync..atomic..AtomicUsize$GT$$GT$17h82e0eaf58739c02dE.exit230.sink.split.i.i.i" ], [ %.sroa.0.1.i, %bb.jx ], [ %.sroa.0.1.i, %bb.kl ] ; 2 uses
-  %.sroa.79.i.sroa.4.1.i.i.i169.i = phi i64 [ %.sroa.79.i.sroa.4.1.i.i.i170.i, %.noexc228.i.i.i ], [ %.sroa.79.i.sroa.4.1.i.i.i164.i, %"_ZN4core3ptr76drop_in_place$LT$alloc..sync..Arc$LT$core..sync..atomic..AtomicUsize$GT$$GT$17h82e0eaf58739c02dE.exit230.sink.split.i.i.i" ], [ %.sroa.79.i.sroa.4.1.i.i.i170.i, %bb.jx ], [ %.sroa.79.i.sroa.4.1.i.i.i170.i, %bb.kl ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ax), !noalias !9974
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.15153.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ay), !noalias !9974
@@ -1929,7 +1923,6 @@ bb.kw:                                            ; preds = %bb.kl, %"_ZN4core3p
   br i1 %.not.i, label %bb.kx, label %bb.ky
 
 bb.kx:                                            ; preds = %bb.kw, %.thread223.i
-  %.sroa.79.i.sroa.4.1.i.i.i169231.i = phi i64 [ %.sroa.79.i.sroa.4.1.i.i.i168.i, %.thread223.i ], [ %.sroa.79.i.sroa.4.1.i.i.i169.i, %bb.kw ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.15.i)
   br label %bb.x
 
@@ -2332,7 +2325,6 @@ begin_hunk_3_@"_ZN12gix_features8parallel11in_parallel22in_parallel_with_slice28
   br label %bb.x
 
 bb.x:                                             ; preds = %bb.kx, %bb.w
-  %.sroa.79.i.sroa.4.1.i.i.i167.i = phi i64 [ %.sroa.79.i.sroa.4.1.i.i.i168230.i, %bb.kx ], [ undef, %bb.w ] ; 8 uses
   %i.gb = load ptr, ptr %i.ea, align 8, !alias.scope !10756, !nonnull !52, !align !53, !noundef !52 ; 2 uses
   %i.gc = load ptr, ptr %i.eb, align 8, !alias.scope !10756, !nonnull !52, !align !53, !noundef !52
   call void @llvm.experimental.noalias.scope.decl(metadata !10757)
@@ -2735,7 +2727,7 @@ bb.hu:                                            ; preds = %.body.i.i.i.i
   br label %bb.hv
 
 bb.hv:                                            ; preds = %bb.hu, %"_ZN4core3ptr167drop_in_place$LT$alloc..vec..Vec$LT$std..thread..scoped..ScopedJoinHandle$LT$core..result..Result$LT$$LP$$RP$$C$gix_pack..cache..delta..traverse..Error$GT$$GT$$GT$$GT$17h59b898bad2a8d739E.exit.i"
-  %.sroa.79.i.sroa.4.1.i.i.i171.i = phi i64 [ %.sroa.79.i.sroa.4.1.i.i.i167.i, %bb.hu ], [ %.sroa.79.i.sroa.4.1.i.i.i.i, %"_ZN4core3ptr167drop_in_place$LT$alloc..vec..Vec$LT$std..thread..scoped..ScopedJoinHandle$LT$core..result..Result$LT$$LP$$RP$$C$gix_pack..cache..delta..traverse..Error$GT$$GT$$GT$$GT$17h59b898bad2a8d739E.exit.i" ] ; 2 uses
+  %.sroa.79.i.sroa.4.1.i.i.i171.i = phi i64 [ undef, %bb.hu ], [ %.sroa.79.i.sroa.4.1.i.i.i.i, %"_ZN4core3ptr167drop_in_place$LT$alloc..vec..Vec$LT$std..thread..scoped..ScopedJoinHandle$LT$core..result..Result$LT$$LP$$RP$$C$gix_pack..cache..delta..traverse..Error$GT$$GT$$GT$$GT$17h59b898bad2a8d739E.exit.i" ]
   %i.ws = phi ptr [ %i.wr, %bb.hu ], [ %.sroa.79.i.sroa.0.1.i.i.i.i, %"_ZN4core3ptr167drop_in_place$LT$alloc..vec..Vec$LT$std..thread..scoped..ScopedJoinHandle$LT$core..result..Result$LT$$LP$$RP$$C$gix_pack..cache..delta..traverse..Error$GT$$GT$$GT$$GT$17h59b898bad2a8d739E.exit.i" ] ; 3 uses
   %i.wt = phi ptr [ %i.wq, %bb.hu ], [ %.sroa.66.1.i.i.i.i.i, %"_ZN4core3ptr167drop_in_place$LT$alloc..vec..Vec$LT$std..thread..scoped..ScopedJoinHandle$LT$core..result..Result$LT$$LP$$RP$$C$gix_pack..cache..delta..traverse..Error$GT$$GT$$GT$$GT$17h59b898bad2a8d739E.exit.i" ] ; 3 uses
   br label %bb.hx
@@ -3031,7 +3023,6 @@ bb.ix:                                            ; preds = %bb.js, %bb.iz, %_ZN
   %.sroa.15106.4.i = phi ptr [ %i.jk, %bb.bn ], [ %i.wt, %_ZN8gix_pack5cache5delta8traverse7resolve9deltas_mt17hfdec0f40ce38e4d1E.exit.i.i ], [ %.sroa.16153.4.ph.i, %bb.iz ], [ %.sroa.15106.3.i, %bb.js ] ; 3 uses
   %.sroa.14.4.i = phi i8 [ undef, %bb.bn ], [ %.sroa.14.0.copyload98.i, %_ZN8gix_pack5cache5delta8traverse7resolve9deltas_mt17hfdec0f40ce38e4d1E.exit.i.i ], [ %.sroa.13151.4.ph.i, %bb.iz ], [ %i.abd, %bb.js ] ; 3 uses
   %.sroa.0.4.i = phi i8 [ 5, %bb.bn ], [ %i.wz, %_ZN8gix_pack5cache5delta8traverse7resolve9deltas_mt17hfdec0f40ce38e4d1E.exit.i.i ], [ %.sroa.9150.1.ph.i, %bb.iz ], [ %.sroa.0.3.i, %bb.js ] ; 3 uses
-  %.sroa.79.i.sroa.4.1.i.i.i170.i = phi i64 [ %.sroa.79.i.sroa.4.1.i.i.i167.i, %bb.bn ], [ %.sroa.79.i.sroa.4.1.i.i.i171.i, %_ZN8gix_pack5cache5delta8traverse7resolve9deltas_mt17hfdec0f40ce38e4d1E.exit.i.i ], [ %.sroa.79.i.sroa.4.1.i.i.i167.i, %bb.iz ], [ %.sroa.79.i.sroa.4.1.i.i.i167.i, %bb.js ] ; 3 uses
   %.sroa.086.4.i.i.i = phi i1 [ true, %bb.bn ], [ false, %_ZN8gix_pack5cache5delta8traverse7resolve9deltas_mt17hfdec0f40ce38e4d1E.exit.i.i ], [ true, %bb.iz ], [ true, %bb.js ]
   %i.yr = icmp eq i64 %.sroa.0289.0.i.i.i, 0
   br i1 %i.yr, label %bb.bg, label %bb.iy
@@ -3363,7 +3354,6 @@ bb.jw:                                            ; preds = %._crit_edge.i.i.i, 
   %.sroa.15106.1.i = phi ptr [ %.sroa.15106.0.i, %.thread313.thread.i.i.i ], [ %.sroa.15106.4.i, %.thread313.i.i.i ], [ %.sroa.15106.4.i, %bb.bg ] ; 4 uses
   %.sroa.14.1.i = phi i8 [ %.sroa.14.0.i, %.thread313.thread.i.i.i ], [ %.sroa.14.4.i, %.thread313.i.i.i ], [ %.sroa.14.4.i, %bb.bg ] ; 4 uses
   %.sroa.0.1.i = phi i8 [ %.sroa.0.0.i, %.thread313.thread.i.i.i ], [ %.sroa.0.4.i, %.thread313.i.i.i ], [ %.sroa.0.4.i, %bb.bg ] ; 4 uses
-  %.sroa.79.i.sroa.4.1.i.i.i169.i = phi i64 [ %.sroa.79.i.sroa.4.1.i.i.i164.i, %.thread313.thread.i.i.i ], [ %.sroa.79.i.sroa.4.1.i.i.i170.i, %.thread313.i.i.i ], [ %.sroa.79.i.sroa.4.1.i.i.i170.i, %bb.bg ] ; 4 uses
   %i.acc = phi i1 [ true, %.thread313.thread.i.i.i ], [ true, %.thread313.i.i.i ], [ false, %bb.bg ] ; 2 uses
   %cond.i.i.i = phi i1 [ false, %.thread313.thread.i.i.i ], [ false, %.thread313.i.i.i ], [ true, %bb.bg ]
   %.sroa.086.2315.i.i.i = phi i8 [ 1, %.thread313.thread.i.i.i ], [ 1, %.thread313.i.i.i ], [ 0, %bb.bg ] ; 3 uses
@@ -3385,7 +3375,6 @@ bb.jw:                                            ; preds = %._crit_edge.i.i.i, 
   %.sroa.15106.0.i = phi ptr [ %.sroa.16.3.ph1728.i, %"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17h6821d8d6aa614832E.exit188.i.i.i" ], [ %.sroa.15106.4.i, %.thread313.i..thread313.thread.i_crit_edge.i.i ], [ undef, %bb.ar ]
   %.sroa.14.0.i = phi i8 [ %.sroa.13.3.ph1729.i, %"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17h6821d8d6aa614832E.exit188.i.i.i" ], [ %.sroa.14.4.i, %.thread313.i..thread313.thread.i_crit_edge.i.i ], [ undef, %bb.ar ]
   %.sroa.0.0.i = phi i8 [ %.sroa.9145.1.ph1730.i, %"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17h6821d8d6aa614832E.exit188.i.i.i" ], [ %.sroa.0.4.i, %.thread313.i..thread313.thread.i_crit_edge.i.i ], [ 6, %bb.ar ]
-  %.sroa.79.i.sroa.4.1.i.i.i164.i = phi i64 [ %.sroa.79.i.sroa.4.1.i.i.i167.i, %"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17h6821d8d6aa614832E.exit188.i.i.i" ], [ %.sroa.79.i.sroa.4.1.i.i.i170.i, %.thread313.i..thread313.thread.i_crit_edge.i.i ], [ %.sroa.79.i.sroa.4.1.i.i.i167.i, %bb.ar ]
   %.val178.i.i.i = phi ptr [ %i.ib, %"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17h6821d8d6aa614832E.exit188.i.i.i" ], [ %.val178.i.pre.i.i, %.thread313.i..thread313.thread.i_crit_edge.i.i ], [ %i.ib, %bb.ar ]
   %.val177572.i.i.i = phi i64 [ %i.hz, %"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17h6821d8d6aa614832E.exit188.i.i.i" ], [ %.val177.pre.i.i.i, %.thread313.i..thread313.thread.i_crit_edge.i.i ], [ %i.hz, %bb.ar ]
   %i.ace = mul nuw i64 %.val177572.i.i.i, 24
@@ -3788,7 +3777,6 @@ bb.kk:                                            ; preds = %bb.kj
   %.sroa.15106.2.i = phi ptr [ undef, %"_ZN4core3ptr76drop_in_place$LT$alloc..sync..Arc$LT$core..sync..atomic..AtomicUsize$GT$$GT$17h82e0eaf58739c02dE.exit261.i.i.i" ], [ %.sroa.15106.1.i, %bb.kl ]
   %.sroa.14.2.i = phi i8 [ undef, %"_ZN4core3ptr76drop_in_place$LT$alloc..sync..Arc$LT$core..sync..atomic..AtomicUsize$GT$$GT$17h82e0eaf58739c02dE.exit261.i.i.i" ], [ %.sroa.14.1.i, %bb.kl ]
   %.sroa.0.2.i = phi i8 [ 10, %"_ZN4core3ptr76drop_in_place$LT$alloc..sync..Arc$LT$core..sync..atomic..AtomicUsize$GT$$GT$17h82e0eaf58739c02dE.exit261.i.i.i" ], [ %.sroa.0.1.i, %bb.kl ]
-  %.sroa.79.i.sroa.4.1.i.i.i163.i = phi i64 [ %.sroa.79.i.sroa.4.1.i.i.i167.i, %"_ZN4core3ptr76drop_in_place$LT$alloc..sync..Arc$LT$core..sync..atomic..AtomicUsize$GT$$GT$17h82e0eaf58739c02dE.exit261.i.i.i" ], [ %.sroa.79.i.sroa.4.1.i.i.i169.i, %bb.kl ]
   fence acquire
   invoke void @"_ZN5alloc4sync16Arc$LT$T$C$A$GT$9drop_slow17h3c1038b7ecf8e9ceE"(ptr noalias noundef nonnull align 8 dereferenceable(8) %i.bo)
           to label %bb.kw unwind label %.thread187.i, !noalias !10770
@@ -4040,7 +4028,6 @@ bb.kw:                                            ; preds = %bb.kl, %"_ZN4core3p
   %.sroa.15106.5.i = phi ptr [ %.sroa.15106.1.i, %.noexc228.i.i.i ], [ %.sroa.15106.2.i, %"_ZN4core3ptr76drop_in_place$LT$alloc..sync..Arc$LT$core..sync..atomic..AtomicUsize$GT$$GT$17h82e0eaf58739c02dE.exit230.sink.split.i.i.i" ], [ %.sroa.15106.1.i, %bb.jx ], [ %.sroa.15106.1.i, %bb.kl ]
   %.sroa.14.5.i = phi i8 [ %.sroa.14.1.i, %.noexc228.i.i.i ], [ %.sroa.14.2.i, %"_ZN4core3ptr76drop_in_place$LT$alloc..sync..Arc$LT$core..sync..atomic..AtomicUsize$GT$$GT$17h82e0eaf58739c02dE.exit230.sink.split.i.i.i" ], [ %.sroa.14.1.i, %bb.jx ], [ %.sroa.14.1.i, %bb.kl ]
   %.sroa.0.7.i = phi i8 [ %.sroa.0.1.i, %.noexc228.i.i.i ], [ %.sroa.0.2.i, %"_ZN4core3ptr76drop_in_place$LT$alloc..sync..Arc$LT$core..sync..atomic..AtomicUsize$GT$$GT$17h82e0eaf58739c02dE.exit230.sink.split.i.i.i" ], [ %.sroa.0.1.i, %bb.jx ], [ %.sroa.0.1.i, %bb.kl ] ; 2 uses
-  %.sroa.79.i.sroa.4.1.i.i.i168.i = phi i64 [ %.sroa.79.i.sroa.4.1.i.i.i169.i, %.noexc228.i.i.i ], [ %.sroa.79.i.sroa.4.1.i.i.i163.i, %"_ZN4core3ptr76drop_in_place$LT$alloc..sync..Arc$LT$core..sync..atomic..AtomicUsize$GT$$GT$17h82e0eaf58739c02dE.exit230.sink.split.i.i.i" ], [ %.sroa.79.i.sroa.4.1.i.i.i169.i, %bb.jx ], [ %.sroa.79.i.sroa.4.1.i.i.i169.i, %bb.kl ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ax), !noalias !10767
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.15152.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ay), !noalias !10767
@@ -4055,7 +4042,6 @@ bb.kw:                                            ; preds = %bb.kl, %"_ZN4core3p
   br i1 %.not.i, label %bb.kx, label %bb.ky
 
 bb.kx:                                            ; preds = %bb.kw, %.thread222.i
-  %.sroa.79.i.sroa.4.1.i.i.i168230.i = phi i64 [ %.sroa.79.i.sroa.4.1.i.i.i167.i, %.thread222.i ], [ %.sroa.79.i.sroa.4.1.i.i.i168.i, %bb.kw ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.15.i)
   br label %bb.x
 
@@ -4458,7 +4444,6 @@ begin_hunk_6_@"_ZN16nickel_lang_core4eval27VirtualMachine$LT$R$C$C$GT$17eval_clo
   br label %bb.b
 
 bb.b:                                             ; preds = %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h69664dc3fa7d5d80E.exit861", %bb.a
-  %.sroa.6119.0.copyload918 = phi i64 [ %.sroa.6119.0.copyload9199841249, %"_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h69664dc3fa7d5d80E.exit861" ], [ undef, %bb.a ] ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.gv)
   %i.mv = load ptr, ptr %2, align 8, !nonnull !52, !noundef !52 ; 19 uses
   store ptr %i.mv, ptr %i.gv, align 8
@@ -4625,7 +4610,6 @@ bb.r:                                             ; preds = %bb.p
   br label %bb.aeq
 
 bb.s:                                             ; preds = %bb.aae, %bb.xe, %bb.sm
-  %.sroa.6119.0.copyload919 = phi i64 [ %.sroa.6119.0.copyload918, %bb.xe ], [ %.sroa.6119.0.copyload918, %bb.aae ], [ %.sroa.6119.0.copyload920, %bb.sm ] ; 2 uses
   %.sroa.0170.2 = phi i8 [ %.sroa.0170.13, %bb.xe ], [ %.sroa.0170.141160, %bb.aae ], [ %.sroa.0170.12, %bb.sm ]
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %2, ptr noundef nonnull align 8 dereferenceable(24) %i.gt, i64 24, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.gt)
@@ -5028,7 +5012,7 @@ bb.ky:                                            ; preds = %bb.kx
   unreachable
 
 bb.kz:                                            ; preds = %bb.kt, %"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h5acba2ab79d76e29E.exit.i.i.i.i", %bb.ko
-  %.sroa.6119.0.copyload921 = phi i64 [ %.sroa.9.0.i.i.i, %bb.ko ], [ %.sroa.6119.0.copyload918, %"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h5acba2ab79d76e29E.exit.i.i.i.i" ], [ %.sroa.6119.0.copyload918, %bb.kt ] ; 5 uses
+  %.sroa.6119.0.copyload921 = phi i64 [ %.sroa.9.0.i.i.i, %bb.ko ], [ undef, %"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h5acba2ab79d76e29E.exit.i.i.i.i" ], [ undef, %bb.kt ] ; 4 uses
   %.sroa.5116.0.copyload917 = phi ptr [ %.sroa.7.0.i.i.i, %bb.ko ], [ %i.ahp, %"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h5acba2ab79d76e29E.exit.i.i.i.i" ], [ %i.ahp, %bb.kt ] ; 6 uses
   %.sroa.0114.0.copyload916 = phi i64 [ %.sroa.0.0.i.i.i, %bb.ko ], [ -9223372036854775808, %"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h5acba2ab79d76e29E.exit.i.i.i.i" ], [ -9223372036854775808, %bb.kt ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cx), !noalias !17006
@@ -5431,7 +5415,6 @@ bb.ra:                                            ; preds = %bb.rp, %bb.qz
   %.sroa.8906.0 = phi i8 [ %i.aik, %bb.rp ], [ %i.bac, %bb.qz ]
   %.sroa.7903.0 = phi i8 [ %i.aii, %bb.rp ], [ %i.bab, %bb.qz ]
   %.sroa.6900.0 = phi ptr [ %i.aim, %bb.rp ], [ %i.bad, %bb.qz ]
-  %.sroa.6119.0.copyload920 = phi i64 [ %.sroa.6119.0.copyload918, %bb.rp ], [ %.sroa.6119.0.copyload921, %bb.qz ]
   %.sroa.0170.12 = phi i8 [ 1, %bb.rp ], [ 0, %bb.qz ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.fj)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.fj, ptr noundef nonnull align 8 dereferenceable(72) %.sroa.0899, i64 72, i1 false)
@@ -5834,7 +5817,6 @@ bb.aeq:                                           ; preds = %bb.aeb, %bb.r
   br label %bb.aer
 
 bb.aer:                                           ; preds = %.sink.split, %bb.s
-  %.sroa.6119.0.copyload919990 = phi i64 [ %.sroa.6119.0.copyload919, %bb.s ], [ %.sroa.6119.0.copyload918, %.sink.split ] ; 3 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !17506)
   call void @llvm.experimental.noalias.scope.decl(metadata !17507)
   call void @llvm.experimental.noalias.scope.decl(metadata !17508)
@@ -5892,7 +5874,6 @@ bb.aey:                                           ; preds = %bb.aev
   unreachable
 
 "_ZN4core3ptr63drop_in_place$LT$nickel_lang_core..eval..value..NickelValue$GT$17h69664dc3fa7d5d80E.exit861": ; preds = %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17hd23f685308e28bd9E.exit.i.i857", %.thread1246, %bb.aeq
-  %.sroa.6119.0.copyload9199841249 = phi i64 [ %.sroa.6119.0.copyload918, %bb.aeq ], [ %.sroa.6119.0.copyload9199841250, %.thread1246 ], [ %.sroa.6119.0.copyload9199841250, %"_ZN4core3ptr64drop_in_place$LT$nickel_lang_core..eval..value..ValueBlockRc$GT$17hd23f685308e28bd9E.exit.i.i857" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.gv)
   br label %bb.b
 
@@ -5903,7 +5884,6 @@ bb.aey:                                           ; preds = %bb.aev
   br label %.thread1246
 
 .thread1246:                                      ; preds = %.thread1246.sink.split, %bb.aew, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17h9cfdfecc007db7dfE.exit.i847", %bb.aex, %bb.s
-  %.sroa.6119.0.copyload9199841250 = phi i64 [ %.sroa.6119.0.copyload919990, %bb.aew ], [ %.sroa.6119.0.copyload919, %bb.s ], [ %.sroa.6119.0.copyload919990, %bb.aex ], [ %.sroa.6119.0.copyload919990, %"_ZN4core3ptr168drop_in_place$LT$alloc..rc..Rc$LT$std..collections..hash..map..HashMap$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$$GT$17h9cfdfecc007db7dfE.exit.i847" ], [ %.sroa.6119.0.copyload918, %.thread1246.sink.split ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.gu)
   %i.cgn = ptrtoint ptr %i.mv to i64
   %i.cgo = and i64 %i.cgn, 3

@@ -205,8 +205,6 @@ _ZN8rawspeed19roundUpDivisionSafeEmm.exit142:     ; preds = %.split397.us
   br label %.preheader393
 
 .preheader393:                                    ; preds = %_ZN8rawspeed19roundUpDivisionSafeEmm.exit142, %.critedge
-  %4 = phi float [ undef, %_ZN8rawspeed19roundUpDivisionSafeEmm.exit142 ], [ %13, %.critedge ] ; 3 uses
-  %5 = phi float [ undef, %_ZN8rawspeed19roundUpDivisionSafeEmm.exit142 ], [ %14, %.critedge ] ; 3 uses
   %.090493 = phi i32 [ 0, %_ZN8rawspeed19roundUpDivisionSafeEmm.exit142 ], [ %i.kv, %.critedge ] ; 4 uses
   %.us-phi456487492 = phi i64 [ %.promoted486.in, %_ZN8rawspeed19roundUpDivisionSafeEmm.exit142 ], [ %.us-phi456.in, %.critedge ]
   %i.da = icmp eq i32 %.090493, 0                 ; 2 uses
@@ -445,8 +443,6 @@ bb.q:                                             ; preds = %.split455.us
   br i1 %i.ge, label %.preheader391, label %.critedge, !llvm.loop !281
 
 .preheader391:                                    ; preds = %bb.q, %.lr.ph484
-  %6 = phi float [ %8, %.lr.ph484 ], [ %4, %bb.q ] ; 2 uses
-  %7 = phi float [ %9, %.lr.ph484 ], [ %5, %bb.q ] ; 2 uses
   %.087483666 = phi i32 [ %i.jq, %.lr.ph484 ], [ %i.fy, %bb.q ] ; 4 uses
   %i.gf = phi ptr [ %i.gk, %.lr.ph484 ], [ %i.fz, %bb.q ] ; 3 uses
   br i1 %.not387477, label %.preheader390, label %.lr.ph479
@@ -459,14 +455,10 @@ bb.q:                                             ; preds = %.split455.us
   br label %bb.r
 
 .preheader390:                                    ; preds = %.critedge2, %.preheader391
-  %8 = phi float [ %6, %.preheader391 ], [ %i.gy, %.critedge2 ] ; 3 uses
-  %9 = phi float [ %7, %.preheader391 ], [ %12, %.critedge2 ] ; 3 uses
   %i.gk = phi ptr [ %i.gf, %.preheader391 ], [ %i.hq, %.critedge2 ] ; 2 uses
   br i1 %i.cy, label %.preheader.epil.preheader, label %.preheader
 
 bb.r:                                             ; preds = %.lr.ph479, %.critedge2
-  %10 = phi float [ %6, %.lr.ph479 ], [ %i.gy, %.critedge2 ]
-  %11 = phi float [ %7, %.lr.ph479 ], [ %12, %.critedge2 ]
   %i.gl = phi ptr [ %i.gf, %.lr.ph479 ], [ %i.hq, %.critedge2 ] ; 2 uses
   %i.gm = phi ptr [ %i.gf, %.lr.ph479 ], [ %i.hr, %.critedge2 ] ; 4 uses
   %indvars.iv576 = phi i64 [ 1, %.lr.ph479 ], [ %indvars.iv.next577, %.critedge2 ] ; 5 uses
@@ -488,8 +480,8 @@ bb.r:                                             ; preds = %.lr.ph479, %.crited
   br i1 %i.q, label %bb.t, label %bb.s
 
 bb.s:                                             ; preds = %bb.t, %bb.r
-  %i.gy = phi float [ %i.ho, %bb.t ], [ %10, %bb.r ] ; 3 uses
-  %i.gz = phi float [ %i.hk, %bb.t ], [ %11, %bb.r ] ; 3 uses
+  %i.gy = phi float [ %i.ho, %bb.t ], [ undef, %bb.r ]
+  %i.gz = phi float [ %i.hk, %bb.t ], [ undef, %bb.r ]
   %i.ha = mul nuw nsw i64 %indvars.iv576, %i.cr
   %i.hb = add nuw nsw i64 %i.ha, %i.cs            ; 2 uses
   %i.hc = sub nuw nsw i64 %i.hb, %i.cr
@@ -523,7 +515,6 @@ bb.t:                                             ; preds = %bb.r
   br label %.critedge2, !llvm.loop !282
 
 .critedge2:                                       ; preds = %.lr.ph, %.lr.ph.preheader, %..critedge2.loopexit_crit_edge, %bb.s
-  %12 = phi float [ %i.gz, %bb.s ], [ %i.im, %..critedge2.loopexit_crit_edge ], [ %i.gz, %.lr.ph.preheader ], [ %i.im, %.lr.ph ] ; 2 uses
   %i.hq = phi ptr [ %i.gl, %bb.s ], [ %i.io, %..critedge2.loopexit_crit_edge ], [ %i.gl, %.lr.ph.preheader ], [ %i.io, %.lr.ph ] ; 2 uses
   %i.hr = phi ptr [ %i.gm, %bb.s ], [ %i.io, %..critedge2.loopexit_crit_edge ], [ %i.gm, %.lr.ph.preheader ], [ %i.io, %.lr.ph ]
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #24
@@ -575,7 +566,7 @@ bb.v:                                             ; preds = %bb.u
   br label %.thread373
 
 bb.w:                                             ; preds = %bb.x, %.preheader671
-  %i.im = phi float [ %i.iu, %bb.x ], [ %i.hs, %.preheader671 ] ; 3 uses
+  %i.im = phi float [ %i.iu, %bb.x ], [ %i.hs, %.preheader671 ]
   %i.in = add nsw i32 %.084475661, 1              ; 4 uses
   %i.io = load ptr, ptr %i.a, align 8, !tbaa !68  ; 6 uses
   %i.ip = getelementptr inbounds nuw i8, ptr %i.io, i64 40
@@ -699,8 +690,6 @@ bb.z:                                             ; preds = %.critedge696, %.pre
   br label %.critedge, !llvm.loop !281
 
 .critedge:                                        ; preds = %.lr.ph484, %..critedge.loopexit_crit_edge, %bb.q, %.split455.us
-  %13 = phi float [ %4, %.split455.us ], [ %8, %..critedge.loopexit_crit_edge ], [ %4, %bb.q ], [ %8, %.lr.ph484 ]
-  %14 = phi float [ %5, %.split455.us ], [ %9, %..critedge.loopexit_crit_edge ], [ %5, %bb.q ], [ %9, %.lr.ph484 ]
   %i.kv = add nuw nsw i32 %.090493, 1
   %.not385.not = icmp samesign ult i32 %.090493, %.zext384
   br i1 %.not385.not, label %.preheader393, label %bb.m, !llvm.loop !285

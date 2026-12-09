@@ -205,7 +205,6 @@ _ZN4llvm3opt7ArgList5beginEv.exit:                ; preds = %.lr.ph.i.i.i1721, %
   br label %bb.hs
 
 bb.hs:                                            ; preds = %.lr.ph3311, %_ZN4llvm3opt12arg_iteratorIPPNS0_3ArgELj0EEppEv.exit
-  %222 = phi i8 [ undef, %.lr.ph3311 ], [ %224, %_ZN4llvm3opt12arg_iteratorIPPNS0_3ArgELj0EEppEv.exit ] ; 3 uses
   %.sroa.01814.03310 = phi ptr [ %.sroa.01814.1, %.lr.ph3311 ], [ %.sroa.01814.3, %_ZN4llvm3opt12arg_iteratorIPPNS0_3ArgELj0EEppEv.exit ] ; 2 uses
   %i.bgc = load ptr, ptr %.sroa.01814.03310, align 8, !tbaa !100 ; 6 uses
   %i.bgd = call noundef zeroext i1 @_ZNK4llvm3opt6Option7matchesENS0_12OptSpecifierE(ptr noundef nonnull align 8 dereferenceable(16) %i.bgc, i32 114) #26
@@ -253,8 +252,7 @@ _ZN4llvm9StringRefC2EPKc.exit1727:                ; preds = %bb.ht, %bb.hu
 
 bb.hv:                                            ; preds = %_ZN4llvm9StringRefC2EPKc.exit1727
   call void @llvm.lifetime.start.p0(ptr nonnull %209) #26
-  %223 = and i8 %222, -2                          ; 2 uses
-  store i8 %223, ptr %i.bgb, align 8
+  store i8 0, ptr %i.bgb, align 8
   %i.bgq = load i64, ptr %207, align 8, !tbaa !104
   store i64 %i.bgq, ptr %209, align 8, !tbaa !104
   %i.bgr = call fastcc noundef nonnull align 8 dereferenceable(32) ptr @"_ZNSt8functionIFmmEEaSIZN4llvm7objcopy19parseObjcopyOptionsENS3_8ArrayRefIPKcEENS3_12function_refIFNS3_5ErrorESA_EEEE3$_0EENSt9enable_ifIXsr9_CallableIT_EE5valueERS1_E4typeEOSF_"(ptr noundef nonnull align 8 dereferenceable(32) %i.bfr, ptr noundef nonnull align 8 dereferenceable(24) %209) ; 0 uses
@@ -362,7 +360,6 @@ bb.id:                                            ; preds = %bb.ic, %"_ZZN4llvm7
   br label %.critedge911
 
 .critedge911:                                     ; preds = %bb.id, %bb.hv, %bb.hw
-  %224 = phi i8 [ %222, %bb.hw ], [ %222, %bb.id ], [ %223, %bb.hv ]
   %i.bhr = getelementptr inbounds nuw i8, ptr %.sroa.01814.03310, i64 8 ; 2 uses
   %.not2.i.i = icmp eq ptr %i.bhr, %i.bfj
   br i1 %.not2.i.i, label %_ZN4llvm3opt12arg_iteratorIPPNS0_3ArgELj0EEppEv.exit, label %.lr.ph.i.i1757

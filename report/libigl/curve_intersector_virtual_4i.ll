@@ -202,8 +202,6 @@ begin_hunk_0_@_ZN6embree4sse219CurveNiIntersector1ILi4EE11intersect_tINS0_23Swee
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph2959, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_16CubicBezierCurveINS_6Vec3fxEEENS_7RayHitKILi1EEENS0_17Intersect1Epilog1ILb1EEEEEbRKT0_fRKT_RKT1_.exit
-  %17 = phi <4 x float> [ undef, %.lr.ph2959 ], [ %22, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_16CubicBezierCurveINS_6Vec3fxEEENS_7RayHitKILi1EEENS0_17Intersect1Epilog1ILb1EEEEEbRKT0_fRKT_RKT1_.exit ]
-  %18 = phi <4 x float> [ undef, %.lr.ph2959 ], [ %21, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_16CubicBezierCurveINS_6Vec3fxEEENS_7RayHitKILi1EEENS0_17Intersect1Epilog1ILb1EEEEEbRKT0_fRKT_RKT1_.exit ]
   %.028812957 = phi i64 [ %i.ft, %.lr.ph2959 ], [ %i.bhr, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_16CubicBezierCurveINS_6Vec3fxEEENS_7RayHitKILi1EEENS0_17Intersect1Epilog1ILb1EEEEEbRKT0_fRKT_RKT1_.exit ] ; 3 uses
   %i.hf = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %.028812957) #11, !srcloc !12
   %i.hg = add nsw i64 %.028812957, -1
@@ -424,8 +422,6 @@ bb.e:                                             ; preds = %.lr.ph3092
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %.preheader
-  %19 = phi <4 x float> [ %18, %.preheader ], [ %21, %.loopexit.loopexit ]
-  %20 = phi <4 x float> [ %17, %.preheader ], [ %22, %.loopexit.loopexit ]
   %.292.i = phi i32 [ 1, %.preheader ], [ %i.mr, %.loopexit.loopexit ] ; 2 uses
   %.3.i = phi i32 [ 0, %.preheader ], [ %spec.select.i, %.loopexit.loopexit ] ; 6 uses
   %i.nv = phi <2 x float> [ <float 0.000000e+00, float 1.000000e+00>, %.preheader ], [ %i.nu, %.loopexit.loopexit ] ; 4 uses
@@ -702,8 +698,8 @@ _ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat
   %.sroa.0604.1.in.in = phi <4 x i1> [ %i.wa, %.loopexit ], [ %i.xr, %bb.g ], [ %i.wa, %bb.f ]
   %.sroa.0617.1 = phi <4 x float> [ splat (float +inf), %.loopexit ], [ %i.xl, %bb.g ], [ %i.wx, %bb.f ]
   %.sroa.7619.1 = phi <4 x float> [ splat (float -inf), %.loopexit ], [ %i.xo, %bb.g ], [ %i.xa, %bb.f ]
-  %i.xs = phi <4 x float> [ %19, %.loopexit ], [ %i.wr, %bb.g ], [ %i.wr, %bb.f ] ; 3 uses
-  %i.xt = phi <4 x float> [ %20, %.loopexit ], [ %i.wu, %bb.g ], [ %i.wu, %bb.f ] ; 3 uses
+  %i.xs = phi <4 x float> [ undef, %.loopexit ], [ %i.wr, %bb.g ], [ %i.wr, %bb.f ]
+  %i.xt = phi <4 x float> [ undef, %.loopexit ], [ %i.wu, %bb.g ], [ %i.wu, %bb.f ]
   %i.xu = select <4 x i1> %.sroa.0604.1.in.in, <4 x i32> %i.fw, <4 x i32> zeroinitializer ; 2 uses
   %i.xv = icmp slt <4 x i32> %i.xu, zeroinitializer
   %i.xw = bitcast <4 x i1> %i.xv to i4
@@ -802,12 +798,12 @@ bb.i:                                             ; preds = %bb.h
   %i.abf = fadd <4 x float> %i.abc, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.abg = fmul <4 x float> %i.abf, splat (float 2.500000e-01)
   %i.abh = fmul <4 x float> %i.nz, %i.abg
-  %i.abi = fadd <4 x float> %i.ny, %i.abh         ; 2 uses
+  %i.abi = fadd <4 x float> %i.ny, %i.abh
   store <4 x float> %i.abi, ptr %11, align 16
   %i.abj = fadd <4 x float> %i.abe, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.abk = fmul <4 x float> %i.abj, splat (float 2.500000e-01)
   %i.abl = fmul <4 x float> %i.nz, %i.abk
-  %i.abm = fadd <4 x float> %i.ny, %i.abl         ; 2 uses
+  %i.abm = fadd <4 x float> %i.ny, %i.abl
   store <4 x float> %i.abm, ptr %12, align 16
   %i.abn = fsub <4 x float> %i.vu, %i.ug          ; 2 uses
   %i.abo = fmul <4 x float> %i.vx, %i.abn
@@ -1210,8 +1206,6 @@ bb.av:                                            ; preds = %._crit_edge2954, %b
   br label %bb.aw
 
 bb.aw:                                            ; preds = %bb.h, %bb.av, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit36
-  %21 = phi <4 x float> [ %i.xs, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit36 ], [ %i.abi, %bb.av ], [ %i.xs, %bb.h ] ; 2 uses
-  %22 = phi <4 x float> [ %i.xt, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit36 ], [ %i.abm, %bb.av ], [ %i.xt, %bb.h ] ; 2 uses
   %.7.i = phi i32 [ %.3.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit36 ], [ %.5.i, %bb.av ], [ %.3.i, %bb.h ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #10
@@ -1468,8 +1462,6 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph2917, %bb.av
-  %17 = phi <4 x float> [ undef, %.lr.ph2917 ], [ %22, %bb.av ]
-  %18 = phi <4 x float> [ undef, %.lr.ph2917 ], [ %21, %bb.av ]
   %.028382914 = phi i64 [ %i.ft, %.lr.ph2917 ], [ %i.beu, %bb.av ] ; 3 uses
   %i.gy = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %.028382914) #11, !srcloc !12
   %i.gz = add nsw i64 %.028382914, -1
@@ -1690,8 +1682,6 @@ bb.e:                                             ; preds = %.lr.ph3051
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %.preheader
-  %19 = phi <4 x float> [ %18, %.preheader ], [ %21, %.loopexit.loopexit ]
-  %20 = phi <4 x float> [ %17, %.preheader ], [ %22, %.loopexit.loopexit ]
   %.292.i = phi i32 [ 1, %.preheader ], [ %i.mk, %.loopexit.loopexit ] ; 2 uses
   %.084.i = phi i1 [ false, %.preheader ], [ %.589.i, %.loopexit.loopexit ] ; 5 uses
   %.3.i = phi i32 [ 0, %.preheader ], [ %spec.select.i, %.loopexit.loopexit ] ; 6 uses
@@ -1969,8 +1959,8 @@ _ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat
   %.sroa.0586.1.in.in = phi <4 x i1> [ %i.vt, %.loopexit ], [ %i.xk, %bb.g ], [ %i.vt, %bb.f ]
   %.sroa.0599.1 = phi <4 x float> [ splat (float +inf), %.loopexit ], [ %i.xe, %bb.g ], [ %i.wq, %bb.f ]
   %.sroa.7601.1 = phi <4 x float> [ splat (float -inf), %.loopexit ], [ %i.xh, %bb.g ], [ %i.wt, %bb.f ]
-  %i.xl = phi <4 x float> [ %19, %.loopexit ], [ %i.wk, %bb.g ], [ %i.wk, %bb.f ] ; 3 uses
-  %i.xm = phi <4 x float> [ %20, %.loopexit ], [ %i.wn, %bb.g ], [ %i.wn, %bb.f ] ; 3 uses
+  %i.xl = phi <4 x float> [ undef, %.loopexit ], [ %i.wk, %bb.g ], [ %i.wk, %bb.f ]
+  %i.xm = phi <4 x float> [ undef, %.loopexit ], [ %i.wn, %bb.g ], [ %i.wn, %bb.f ]
   %i.xn = select <4 x i1> %.sroa.0586.1.in.in, <4 x i32> %i.fw, <4 x i32> zeroinitializer ; 2 uses
   %i.xo = icmp slt <4 x i32> %i.xn, zeroinitializer
   %i.xp = bitcast <4 x i1> %i.xo to i4
@@ -2069,12 +2059,12 @@ bb.i:                                             ; preds = %bb.h
   %i.aay = fadd <4 x float> %i.aav, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.aaz = fmul <4 x float> %i.aay, splat (float 2.500000e-01)
   %i.aba = fmul <4 x float> %i.ns, %i.aaz
-  %i.abb = fadd <4 x float> %i.nr, %i.aba         ; 2 uses
+  %i.abb = fadd <4 x float> %i.nr, %i.aba
   store <4 x float> %i.abb, ptr %11, align 16
   %i.abc = fadd <4 x float> %i.aax, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.abd = fmul <4 x float> %i.abc, splat (float 2.500000e-01)
   %i.abe = fmul <4 x float> %i.ns, %i.abd
-  %i.abf = fadd <4 x float> %i.nr, %i.abe         ; 2 uses
+  %i.abf = fadd <4 x float> %i.nr, %i.abe
   store <4 x float> %i.abf, ptr %12, align 16
   %i.abg = fsub <4 x float> %i.vn, %i.tz          ; 2 uses
   %i.abh = fmul <4 x float> %i.vq, %i.abg
@@ -2477,8 +2467,6 @@ bb.at:                                            ; preds = %._crit_edge2911, %b
   br label %bb.au
 
 bb.au:                                            ; preds = %bb.h, %bb.at, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i
-  %21 = phi <4 x float> [ %i.xl, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.abb, %bb.at ], [ %i.xl, %bb.h ] ; 2 uses
-  %22 = phi <4 x float> [ %i.xm, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.abf, %bb.at ], [ %i.xm, %bb.h ] ; 2 uses
   %.589.i = phi i1 [ %.084.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.387.i, %bb.at ], [ %.084.i, %bb.h ] ; 4 uses
   %.7.i = phi i32 [ %.3.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.5.i, %bb.at ], [ %.3.i, %bb.h ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #10
@@ -2791,8 +2779,6 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph3131, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_16CubicBezierCurveINS_6Vec3fxEEENS0_23SweepCurve1IntersectorKINS_12BezierCurveTELi4EE4Ray1ENS0_18Intersect1KEpilog1ILi4ELb1EEEEEbRKT0_fRKT_RKT1_.exit
-  %20 = phi <4 x float> [ undef, %.lr.ph3131 ], [ %25, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_16CubicBezierCurveINS_6Vec3fxEEENS0_23SweepCurve1IntersectorKINS_12BezierCurveTELi4EE4Ray1ENS0_18Intersect1KEpilog1ILi4ELb1EEEEEbRKT0_fRKT_RKT1_.exit ]
-  %21 = phi <4 x float> [ undef, %.lr.ph3131 ], [ %24, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_16CubicBezierCurveINS_6Vec3fxEEENS0_23SweepCurve1IntersectorKINS_12BezierCurveTELi4EE4Ray1ENS0_18Intersect1KEpilog1ILi4ELb1EEEEEbRKT0_fRKT_RKT1_.exit ]
   %.03129 = phi i64 [ %i.gp, %.lr.ph3131 ], [ %i.bli, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_16CubicBezierCurveINS_6Vec3fxEEENS0_23SweepCurve1IntersectorKINS_12BezierCurveTELi4EE4Ray1ENS0_18Intersect1KEpilog1ILi4ELb1EEEEEbRKT0_fRKT_RKT1_.exit ] ; 3 uses
   %i.ir = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %.03129) #11, !srcloc !12
   %i.is = add nsw i64 %.03129, -1
@@ -3032,8 +3018,6 @@ bb.e:                                             ; preds = %.lr.ph3263
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %.preheader
-  %22 = phi <4 x float> [ %21, %.preheader ], [ %24, %.loopexit.loopexit ]
-  %23 = phi <4 x float> [ %20, %.preheader ], [ %25, %.loopexit.loopexit ]
   %.292.i = phi i32 [ 1, %.preheader ], [ %i.ov, %.loopexit.loopexit ] ; 2 uses
   %.3.i = phi i32 [ 0, %.preheader ], [ %spec.select.i, %.loopexit.loopexit ] ; 6 uses
   %i.pz = phi <2 x float> [ <float 0.000000e+00, float 1.000000e+00>, %.preheader ], [ %i.py, %.loopexit.loopexit ] ; 4 uses
@@ -3310,8 +3294,8 @@ _ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat
   %.sroa.0671.1.in.in = phi <4 x i1> [ %i.ye, %.loopexit ], [ %i.zv, %bb.g ], [ %i.ye, %bb.f ]
   %.sroa.0684.1 = phi <4 x float> [ splat (float +inf), %.loopexit ], [ %i.zp, %bb.g ], [ %i.zb, %bb.f ]
   %.sroa.7686.1 = phi <4 x float> [ splat (float -inf), %.loopexit ], [ %i.zs, %bb.g ], [ %i.ze, %bb.f ]
-  %i.zw = phi <4 x float> [ %22, %.loopexit ], [ %i.yv, %bb.g ], [ %i.yv, %bb.f ] ; 3 uses
-  %i.zx = phi <4 x float> [ %23, %.loopexit ], [ %i.yy, %bb.g ], [ %i.yy, %bb.f ] ; 3 uses
+  %i.zw = phi <4 x float> [ undef, %.loopexit ], [ %i.yv, %bb.g ], [ %i.yv, %bb.f ]
+  %i.zx = phi <4 x float> [ undef, %.loopexit ], [ %i.yy, %bb.g ], [ %i.yy, %bb.f ]
   %i.zy = select <4 x i1> %.sroa.0671.1.in.in, <4 x i32> %i.gs, <4 x i32> zeroinitializer ; 2 uses
   %i.zz = icmp slt <4 x i32> %i.zy, zeroinitializer
   %i.aaa = bitcast <4 x i1> %i.zz to i4
@@ -3406,12 +3390,12 @@ bb.i:                                             ; preds = %bb.h
   %i.adf = fadd <4 x float> %i.adc, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.adg = fmul <4 x float> %i.adf, splat (float 2.500000e-01)
   %i.adh = fmul <4 x float> %i.qd, %i.adg
-  %i.adi = fadd <4 x float> %i.qc, %i.adh         ; 2 uses
+  %i.adi = fadd <4 x float> %i.qc, %i.adh
   store <4 x float> %i.adi, ptr %14, align 16
   %i.adj = fadd <4 x float> %i.ade, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.adk = fmul <4 x float> %i.adj, splat (float 2.500000e-01)
   %i.adl = fmul <4 x float> %i.qd, %i.adk
-  %i.adm = fadd <4 x float> %i.qc, %i.adl         ; 2 uses
+  %i.adm = fadd <4 x float> %i.qc, %i.adl
   store <4 x float> %i.adm, ptr %15, align 16
   %i.adn = fsub <4 x float> %i.xy, %i.wk          ; 2 uses
   %i.ado = fmul <4 x float> %i.yb, %i.adn
@@ -3814,8 +3798,6 @@ bb.bb:                                            ; preds = %._crit_edge3126, %b
   br label %bb.bc
 
 bb.bc:                                            ; preds = %bb.h, %bb.bb, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i
-  %24 = phi <4 x float> [ %i.zw, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.adi, %bb.bb ], [ %i.zw, %bb.h ] ; 2 uses
-  %25 = phi <4 x float> [ %i.zx, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.adm, %bb.bb ], [ %i.zx, %bb.h ] ; 2 uses
   %.7.i = phi i32 [ %.3.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.5.i, %bb.bb ], [ %.3.i, %bb.h ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #10
@@ -4107,8 +4089,6 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph3014, %bb.az
-  %20 = phi <4 x float> [ undef, %.lr.ph3014 ], [ %25, %bb.az ]
-  %21 = phi <4 x float> [ undef, %.lr.ph3014 ], [ %24, %bb.az ]
   %.03011 = phi i64 [ %i.gp, %.lr.ph3014 ], [ %i.bha, %bb.az ] ; 3 uses
   %i.hz = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %.03011) #11, !srcloc !12
   %i.ia = add nsw i64 %.03011, -1
@@ -4348,8 +4328,6 @@ bb.e:                                             ; preds = %.lr.ph3145
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %.preheader
-  %22 = phi <4 x float> [ %21, %.preheader ], [ %24, %.loopexit.loopexit ]
-  %23 = phi <4 x float> [ %20, %.preheader ], [ %25, %.loopexit.loopexit ]
   %.292.i = phi i32 [ 1, %.preheader ], [ %i.od, %.loopexit.loopexit ] ; 2 uses
   %.084.i = phi i1 [ false, %.preheader ], [ %.589.i, %.loopexit.loopexit ] ; 5 uses
   %.3.i = phi i32 [ 0, %.preheader ], [ %spec.select.i, %.loopexit.loopexit ] ; 6 uses
@@ -4627,8 +4605,8 @@ _ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat
   %.sroa.0627.1.in.in = phi <4 x i1> [ %i.xm, %.loopexit ], [ %i.zd, %bb.g ], [ %i.xm, %bb.f ]
   %.sroa.0640.1 = phi <4 x float> [ splat (float +inf), %.loopexit ], [ %i.yx, %bb.g ], [ %i.yj, %bb.f ]
   %.sroa.7642.1 = phi <4 x float> [ splat (float -inf), %.loopexit ], [ %i.za, %bb.g ], [ %i.ym, %bb.f ]
-  %i.ze = phi <4 x float> [ %22, %.loopexit ], [ %i.yd, %bb.g ], [ %i.yd, %bb.f ] ; 3 uses
-  %i.zf = phi <4 x float> [ %23, %.loopexit ], [ %i.yg, %bb.g ], [ %i.yg, %bb.f ] ; 3 uses
+  %i.ze = phi <4 x float> [ undef, %.loopexit ], [ %i.yd, %bb.g ], [ %i.yd, %bb.f ]
+  %i.zf = phi <4 x float> [ undef, %.loopexit ], [ %i.yg, %bb.g ], [ %i.yg, %bb.f ]
   %i.zg = select <4 x i1> %.sroa.0627.1.in.in, <4 x i32> %i.gs, <4 x i32> zeroinitializer ; 2 uses
   %i.zh = icmp slt <4 x i32> %i.zg, zeroinitializer
   %i.zi = bitcast <4 x i1> %i.zh to i4
@@ -4723,12 +4701,12 @@ bb.i:                                             ; preds = %bb.h
   %i.acn = fadd <4 x float> %i.ack, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.aco = fmul <4 x float> %i.acn, splat (float 2.500000e-01)
   %i.acp = fmul <4 x float> %i.pl, %i.aco
-  %i.acq = fadd <4 x float> %i.pk, %i.acp         ; 2 uses
+  %i.acq = fadd <4 x float> %i.pk, %i.acp
   store <4 x float> %i.acq, ptr %14, align 16
   %i.acr = fadd <4 x float> %i.acm, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.acs = fmul <4 x float> %i.acr, splat (float 2.500000e-01)
   %i.act = fmul <4 x float> %i.pl, %i.acs
-  %i.acu = fadd <4 x float> %i.pk, %i.act         ; 2 uses
+  %i.acu = fadd <4 x float> %i.pk, %i.act
   store <4 x float> %i.acu, ptr %15, align 16
   %i.acv = fsub <4 x float> %i.xg, %i.vs          ; 2 uses
   %i.acw = fmul <4 x float> %i.xj, %i.acv
@@ -5131,8 +5109,6 @@ bb.ax:                                            ; preds = %._crit_edge3008, %b
   br label %bb.ay
 
 bb.ay:                                            ; preds = %bb.h, %bb.ax, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i
-  %24 = phi <4 x float> [ %i.ze, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.acq, %bb.ax ], [ %i.ze, %bb.h ] ; 2 uses
-  %25 = phi <4 x float> [ %i.zf, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.acu, %bb.ax ], [ %i.zf, %bb.h ] ; 2 uses
   %.589.i = phi i1 [ %.084.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.387.i, %bb.ax ], [ %.084.i, %bb.h ] ; 4 uses
   %.7.i = phi i32 [ %.3.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.5.i, %bb.ax ], [ %.3.i, %bb.h ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #10
@@ -5535,8 +5511,6 @@ begin_hunk_5_@_ZN6embree4sse219CurveNiIntersector1ILi4EE11intersect_tINS0_23Swee
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph3033, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_13BSplineCurveTINS_6Vec3fxEEENS_7RayHitKILi1EEENS0_17Intersect1Epilog1ILb1EEEEEbRKT0_fRKT_RKT1_.exit
-  %17 = phi <4 x float> [ undef, %.lr.ph3033 ], [ %22, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_13BSplineCurveTINS_6Vec3fxEEENS_7RayHitKILi1EEENS0_17Intersect1Epilog1ILb1EEEEEbRKT0_fRKT_RKT1_.exit ]
-  %18 = phi <4 x float> [ undef, %.lr.ph3033 ], [ %21, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_13BSplineCurveTINS_6Vec3fxEEENS_7RayHitKILi1EEENS0_17Intersect1Epilog1ILb1EEEEEbRKT0_fRKT_RKT1_.exit ]
   %.029553031 = phi i64 [ %i.ft, %.lr.ph3033 ], [ %i.bkv, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_13BSplineCurveTINS_6Vec3fxEEENS_7RayHitKILi1EEENS0_17Intersect1Epilog1ILb1EEEEEbRKT0_fRKT_RKT1_.exit ] ; 3 uses
   %i.hf = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %.029553031) #11, !srcloc !12
   %i.hg = add nsw i64 %.029553031, -1
@@ -5757,8 +5731,6 @@ bb.e:                                             ; preds = %.lr.ph3166
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %.preheader
-  %19 = phi <4 x float> [ %18, %.preheader ], [ %21, %.loopexit.loopexit ]
-  %20 = phi <4 x float> [ %17, %.preheader ], [ %22, %.loopexit.loopexit ]
   %.292.i = phi i32 [ 1, %.preheader ], [ %i.mr, %.loopexit.loopexit ] ; 2 uses
   %.3.i = phi i32 [ 0, %.preheader ], [ %spec.select.i, %.loopexit.loopexit ] ; 6 uses
   %i.nv = phi <2 x float> [ <float 0.000000e+00, float 1.000000e+00>, %.preheader ], [ %i.nu, %.loopexit.loopexit ] ; 4 uses
@@ -6045,8 +6017,8 @@ _ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat
   %.sroa.0614.1.in.in = phi <4 x i1> [ %i.wk, %.loopexit ], [ %i.yb, %bb.g ], [ %i.wk, %bb.f ]
   %.sroa.0627.1 = phi <4 x float> [ splat (float +inf), %.loopexit ], [ %i.xv, %bb.g ], [ %i.xh, %bb.f ]
   %.sroa.7629.1 = phi <4 x float> [ splat (float -inf), %.loopexit ], [ %i.xy, %bb.g ], [ %i.xk, %bb.f ]
-  %i.yc = phi <4 x float> [ %19, %.loopexit ], [ %i.xb, %bb.g ], [ %i.xb, %bb.f ] ; 3 uses
-  %i.yd = phi <4 x float> [ %20, %.loopexit ], [ %i.xe, %bb.g ], [ %i.xe, %bb.f ] ; 3 uses
+  %i.yc = phi <4 x float> [ undef, %.loopexit ], [ %i.xb, %bb.g ], [ %i.xb, %bb.f ]
+  %i.yd = phi <4 x float> [ undef, %.loopexit ], [ %i.xe, %bb.g ], [ %i.xe, %bb.f ]
   %i.ye = select <4 x i1> %.sroa.0614.1.in.in, <4 x i32> %i.fw, <4 x i32> zeroinitializer ; 2 uses
   %i.yf = icmp slt <4 x i32> %i.ye, zeroinitializer
   %i.yg = bitcast <4 x i1> %i.yf to i4
@@ -6145,12 +6117,12 @@ bb.i:                                             ; preds = %bb.h
   %i.abp = fadd <4 x float> %i.abm, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.abq = fmul <4 x float> %i.abp, splat (float 2.500000e-01)
   %i.abr = fmul <4 x float> %i.nz, %i.abq
-  %i.abs = fadd <4 x float> %i.ny, %i.abr         ; 2 uses
+  %i.abs = fadd <4 x float> %i.ny, %i.abr
   store <4 x float> %i.abs, ptr %11, align 16
   %i.abt = fadd <4 x float> %i.abo, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.abu = fmul <4 x float> %i.abt, splat (float 2.500000e-01)
   %i.abv = fmul <4 x float> %i.nz, %i.abu
-  %i.abw = fadd <4 x float> %i.ny, %i.abv         ; 2 uses
+  %i.abw = fadd <4 x float> %i.ny, %i.abv
   store <4 x float> %i.abw, ptr %12, align 16
   %i.abx = fsub <4 x float> %i.we, %i.uq          ; 2 uses
   %i.aby = fmul <4 x float> %i.wh, %i.abx
@@ -6553,8 +6525,6 @@ bb.av:                                            ; preds = %._crit_edge3028, %b
   br label %bb.aw
 
 bb.aw:                                            ; preds = %bb.h, %bb.av, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i
-  %21 = phi <4 x float> [ %i.yc, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.abs, %bb.av ], [ %i.yc, %bb.h ] ; 2 uses
-  %22 = phi <4 x float> [ %i.yd, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.abw, %bb.av ], [ %i.yd, %bb.h ] ; 2 uses
   %.7.i = phi i32 [ %.3.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.5.i, %bb.av ], [ %.3.i, %bb.h ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #10
@@ -6811,8 +6781,6 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph2992, %bb.av
-  %17 = phi <4 x float> [ undef, %.lr.ph2992 ], [ %22, %bb.av ]
-  %18 = phi <4 x float> [ undef, %.lr.ph2992 ], [ %21, %bb.av ]
   %.029132989 = phi i64 [ %i.ft, %.lr.ph2992 ], [ %i.bhy, %bb.av ] ; 3 uses
   %i.gy = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %.029132989) #11, !srcloc !12
   %i.gz = add nsw i64 %.029132989, -1
@@ -7033,8 +7001,6 @@ bb.e:                                             ; preds = %.lr.ph3126
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %.preheader
-  %19 = phi <4 x float> [ %18, %.preheader ], [ %21, %.loopexit.loopexit ]
-  %20 = phi <4 x float> [ %17, %.preheader ], [ %22, %.loopexit.loopexit ]
   %.292.i = phi i32 [ 1, %.preheader ], [ %i.mk, %.loopexit.loopexit ] ; 2 uses
   %.084.i = phi i1 [ false, %.preheader ], [ %.589.i, %.loopexit.loopexit ] ; 5 uses
   %.3.i = phi i32 [ 0, %.preheader ], [ %spec.select.i, %.loopexit.loopexit ] ; 6 uses
@@ -7322,8 +7288,8 @@ _ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat
   %.sroa.0596.1.in.in = phi <4 x i1> [ %i.wd, %.loopexit ], [ %i.xu, %bb.g ], [ %i.wd, %bb.f ]
   %.sroa.0609.1 = phi <4 x float> [ splat (float +inf), %.loopexit ], [ %i.xo, %bb.g ], [ %i.xa, %bb.f ]
   %.sroa.7611.1 = phi <4 x float> [ splat (float -inf), %.loopexit ], [ %i.xr, %bb.g ], [ %i.xd, %bb.f ]
-  %i.xv = phi <4 x float> [ %19, %.loopexit ], [ %i.wu, %bb.g ], [ %i.wu, %bb.f ] ; 3 uses
-  %i.xw = phi <4 x float> [ %20, %.loopexit ], [ %i.wx, %bb.g ], [ %i.wx, %bb.f ] ; 3 uses
+  %i.xv = phi <4 x float> [ undef, %.loopexit ], [ %i.wu, %bb.g ], [ %i.wu, %bb.f ]
+  %i.xw = phi <4 x float> [ undef, %.loopexit ], [ %i.wx, %bb.g ], [ %i.wx, %bb.f ]
   %i.xx = select <4 x i1> %.sroa.0596.1.in.in, <4 x i32> %i.fw, <4 x i32> zeroinitializer ; 2 uses
   %i.xy = icmp slt <4 x i32> %i.xx, zeroinitializer
   %i.xz = bitcast <4 x i1> %i.xy to i4
@@ -7422,12 +7388,12 @@ bb.i:                                             ; preds = %bb.h
   %i.abi = fadd <4 x float> %i.abf, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.abj = fmul <4 x float> %i.abi, splat (float 2.500000e-01)
   %i.abk = fmul <4 x float> %i.ns, %i.abj
-  %i.abl = fadd <4 x float> %i.nr, %i.abk         ; 2 uses
+  %i.abl = fadd <4 x float> %i.nr, %i.abk
   store <4 x float> %i.abl, ptr %11, align 16
   %i.abm = fadd <4 x float> %i.abh, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.abn = fmul <4 x float> %i.abm, splat (float 2.500000e-01)
   %i.abo = fmul <4 x float> %i.ns, %i.abn
-  %i.abp = fadd <4 x float> %i.nr, %i.abo         ; 2 uses
+  %i.abp = fadd <4 x float> %i.nr, %i.abo
   store <4 x float> %i.abp, ptr %12, align 16
   %i.abq = fsub <4 x float> %i.vx, %i.uj          ; 2 uses
   %i.abr = fmul <4 x float> %i.wa, %i.abq
@@ -7830,8 +7796,6 @@ bb.at:                                            ; preds = %._crit_edge2986, %b
   br label %bb.au
 
 bb.au:                                            ; preds = %bb.h, %bb.at, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i
-  %21 = phi <4 x float> [ %i.xv, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.abl, %bb.at ], [ %i.xv, %bb.h ] ; 2 uses
-  %22 = phi <4 x float> [ %i.xw, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.abp, %bb.at ], [ %i.xw, %bb.h ] ; 2 uses
   %.589.i = phi i1 [ %.084.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.387.i, %bb.at ], [ %.084.i, %bb.h ] ; 4 uses
   %.7.i = phi i32 [ %.3.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.5.i, %bb.at ], [ %.3.i, %bb.h ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #10
@@ -8144,8 +8108,6 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph3207, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_13BSplineCurveTINS_6Vec3fxEEENS0_23SweepCurve1IntersectorKIS2_Li4EE4Ray1ENS0_18Intersect1KEpilog1ILi4ELb1EEEEEbRKT0_fRKT_RKT1_.exit
-  %20 = phi <4 x float> [ undef, %.lr.ph3207 ], [ %25, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_13BSplineCurveTINS_6Vec3fxEEENS0_23SweepCurve1IntersectorKIS2_Li4EE4Ray1ENS0_18Intersect1KEpilog1ILi4ELb1EEEEEbRKT0_fRKT_RKT1_.exit ]
-  %21 = phi <4 x float> [ undef, %.lr.ph3207 ], [ %24, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_13BSplineCurveTINS_6Vec3fxEEENS0_23SweepCurve1IntersectorKIS2_Li4EE4Ray1ENS0_18Intersect1KEpilog1ILi4ELb1EEEEEbRKT0_fRKT_RKT1_.exit ]
   %.03205 = phi i64 [ %i.gp, %.lr.ph3207 ], [ %i.bom, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_13BSplineCurveTINS_6Vec3fxEEENS0_23SweepCurve1IntersectorKIS2_Li4EE4Ray1ENS0_18Intersect1KEpilog1ILi4ELb1EEEEEbRKT0_fRKT_RKT1_.exit ] ; 3 uses
   %i.ir = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %.03205) #11, !srcloc !12
   %i.is = add nsw i64 %.03205, -1
@@ -8385,8 +8347,6 @@ bb.e:                                             ; preds = %.lr.ph3339
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %.preheader
-  %22 = phi <4 x float> [ %21, %.preheader ], [ %24, %.loopexit.loopexit ]
-  %23 = phi <4 x float> [ %20, %.preheader ], [ %25, %.loopexit.loopexit ]
   %.292.i = phi i32 [ 1, %.preheader ], [ %i.ov, %.loopexit.loopexit ] ; 2 uses
   %.3.i = phi i32 [ 0, %.preheader ], [ %spec.select.i, %.loopexit.loopexit ] ; 6 uses
   %i.pz = phi <2 x float> [ <float 0.000000e+00, float 1.000000e+00>, %.preheader ], [ %i.py, %.loopexit.loopexit ] ; 4 uses
@@ -8673,8 +8633,8 @@ _ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat
   %.sroa.0682.1.in.in = phi <4 x i1> [ %i.yo, %.loopexit ], [ %i.aaf, %bb.g ], [ %i.yo, %bb.f ]
   %.sroa.0695.1 = phi <4 x float> [ splat (float +inf), %.loopexit ], [ %i.zz, %bb.g ], [ %i.zl, %bb.f ]
   %.sroa.7697.1 = phi <4 x float> [ splat (float -inf), %.loopexit ], [ %i.aac, %bb.g ], [ %i.zo, %bb.f ]
-  %i.aag = phi <4 x float> [ %22, %.loopexit ], [ %i.zf, %bb.g ], [ %i.zf, %bb.f ] ; 3 uses
-  %i.aah = phi <4 x float> [ %23, %.loopexit ], [ %i.zi, %bb.g ], [ %i.zi, %bb.f ] ; 3 uses
+  %i.aag = phi <4 x float> [ undef, %.loopexit ], [ %i.zf, %bb.g ], [ %i.zf, %bb.f ]
+  %i.aah = phi <4 x float> [ undef, %.loopexit ], [ %i.zi, %bb.g ], [ %i.zi, %bb.f ]
   %i.aai = select <4 x i1> %.sroa.0682.1.in.in, <4 x i32> %i.gs, <4 x i32> zeroinitializer ; 2 uses
   %i.aaj = icmp slt <4 x i32> %i.aai, zeroinitializer
   %i.aak = bitcast <4 x i1> %i.aaj to i4
@@ -8769,12 +8729,12 @@ bb.i:                                             ; preds = %bb.h
   %i.adp = fadd <4 x float> %i.adm, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.adq = fmul <4 x float> %i.adp, splat (float 2.500000e-01)
   %i.adr = fmul <4 x float> %i.qd, %i.adq
-  %i.ads = fadd <4 x float> %i.qc, %i.adr         ; 2 uses
+  %i.ads = fadd <4 x float> %i.qc, %i.adr
   store <4 x float> %i.ads, ptr %14, align 16
   %i.adt = fadd <4 x float> %i.ado, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.adu = fmul <4 x float> %i.adt, splat (float 2.500000e-01)
   %i.adv = fmul <4 x float> %i.qd, %i.adu
-  %i.adw = fadd <4 x float> %i.qc, %i.adv         ; 2 uses
+  %i.adw = fadd <4 x float> %i.qc, %i.adv
   store <4 x float> %i.adw, ptr %15, align 16
   %i.adx = fsub <4 x float> %i.yi, %i.wu          ; 2 uses
   %i.ady = fmul <4 x float> %i.yl, %i.adx
@@ -9177,8 +9137,6 @@ bb.bb:                                            ; preds = %._crit_edge3202, %b
   br label %bb.bc
 
 bb.bc:                                            ; preds = %bb.h, %bb.bb, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i
-  %24 = phi <4 x float> [ %i.aag, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.ads, %bb.bb ], [ %i.aag, %bb.h ] ; 2 uses
-  %25 = phi <4 x float> [ %i.aah, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.adw, %bb.bb ], [ %i.aah, %bb.h ] ; 2 uses
   %.7.i = phi i32 [ %.3.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.5.i, %bb.bb ], [ %.3.i, %bb.h ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #10
@@ -9470,8 +9428,6 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph3090, %bb.az
-  %20 = phi <4 x float> [ undef, %.lr.ph3090 ], [ %25, %bb.az ]
-  %21 = phi <4 x float> [ undef, %.lr.ph3090 ], [ %24, %bb.az ]
   %.03087 = phi i64 [ %i.gp, %.lr.ph3090 ], [ %i.bke, %bb.az ] ; 3 uses
   %i.hz = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %.03087) #11, !srcloc !12
   %i.ia = add nsw i64 %.03087, -1
@@ -9711,8 +9667,6 @@ bb.e:                                             ; preds = %.lr.ph3221
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %.preheader
-  %22 = phi <4 x float> [ %21, %.preheader ], [ %24, %.loopexit.loopexit ]
-  %23 = phi <4 x float> [ %20, %.preheader ], [ %25, %.loopexit.loopexit ]
   %.292.i = phi i32 [ 1, %.preheader ], [ %i.od, %.loopexit.loopexit ] ; 2 uses
   %.084.i = phi i1 [ false, %.preheader ], [ %.589.i, %.loopexit.loopexit ] ; 5 uses
   %.3.i = phi i32 [ 0, %.preheader ], [ %spec.select.i, %.loopexit.loopexit ] ; 6 uses
@@ -10000,8 +9954,8 @@ _ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat
   %.sroa.0638.1.in.in = phi <4 x i1> [ %i.xw, %.loopexit ], [ %i.zn, %bb.g ], [ %i.xw, %bb.f ]
   %.sroa.0651.1 = phi <4 x float> [ splat (float +inf), %.loopexit ], [ %i.zh, %bb.g ], [ %i.yt, %bb.f ]
   %.sroa.7653.1 = phi <4 x float> [ splat (float -inf), %.loopexit ], [ %i.zk, %bb.g ], [ %i.yw, %bb.f ]
-  %i.zo = phi <4 x float> [ %22, %.loopexit ], [ %i.yn, %bb.g ], [ %i.yn, %bb.f ] ; 3 uses
-  %i.zp = phi <4 x float> [ %23, %.loopexit ], [ %i.yq, %bb.g ], [ %i.yq, %bb.f ] ; 3 uses
+  %i.zo = phi <4 x float> [ undef, %.loopexit ], [ %i.yn, %bb.g ], [ %i.yn, %bb.f ]
+  %i.zp = phi <4 x float> [ undef, %.loopexit ], [ %i.yq, %bb.g ], [ %i.yq, %bb.f ]
   %i.zq = select <4 x i1> %.sroa.0638.1.in.in, <4 x i32> %i.gs, <4 x i32> zeroinitializer ; 2 uses
   %i.zr = icmp slt <4 x i32> %i.zq, zeroinitializer
   %i.zs = bitcast <4 x i1> %i.zr to i4
@@ -10096,12 +10050,12 @@ bb.i:                                             ; preds = %bb.h
   %i.acx = fadd <4 x float> %i.acu, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.acy = fmul <4 x float> %i.acx, splat (float 2.500000e-01)
   %i.acz = fmul <4 x float> %i.pl, %i.acy
-  %i.ada = fadd <4 x float> %i.pk, %i.acz         ; 2 uses
+  %i.ada = fadd <4 x float> %i.pk, %i.acz
   store <4 x float> %i.ada, ptr %14, align 16
   %i.adb = fadd <4 x float> %i.acw, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.adc = fmul <4 x float> %i.adb, splat (float 2.500000e-01)
   %i.add = fmul <4 x float> %i.pl, %i.adc
-  %i.ade = fadd <4 x float> %i.pk, %i.add         ; 2 uses
+  %i.ade = fadd <4 x float> %i.pk, %i.add
   store <4 x float> %i.ade, ptr %15, align 16
   %i.adf = fsub <4 x float> %i.xq, %i.wc          ; 2 uses
   %i.adg = fmul <4 x float> %i.xt, %i.adf
@@ -10504,8 +10458,6 @@ bb.ax:                                            ; preds = %._crit_edge3084, %b
   br label %bb.ay
 
 bb.ay:                                            ; preds = %bb.h, %bb.ax, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i
-  %24 = phi <4 x float> [ %i.zo, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.ada, %bb.ax ], [ %i.zo, %bb.h ] ; 2 uses
-  %25 = phi <4 x float> [ %i.zp, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.ade, %bb.ax ], [ %i.zp, %bb.h ] ; 2 uses
   %.589.i = phi i1 [ %.084.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.387.i, %bb.ax ], [ %.084.i, %bb.h ] ; 4 uses
   %.7.i = phi i32 [ %.3.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.5.i, %bb.ax ], [ %.3.i, %bb.h ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #10
@@ -10908,8 +10860,6 @@ begin_hunk_10_@_ZN6embree4sse219CurveNiIntersector1ILi4EE11intersect_hINS0_23Swe
   br label %.preheader
 
 .preheader:                                       ; preds = %.lr.ph2959, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_13HermiteCurveTINS_6Vec3fxEEENS_7RayHitKILi1EEENS0_17Intersect1Epilog1ILb1EEEEEbRKT0_fRKT_RKT1_.exit
-  %17 = phi <4 x float> [ undef, %.lr.ph2959 ], [ %22, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_13HermiteCurveTINS_6Vec3fxEEENS_7RayHitKILi1EEENS0_17Intersect1Epilog1ILb1EEEEEbRKT0_fRKT_RKT1_.exit ]
-  %18 = phi <4 x float> [ undef, %.lr.ph2959 ], [ %21, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_13HermiteCurveTINS_6Vec3fxEEENS_7RayHitKILi1EEENS0_17Intersect1Epilog1ILb1EEEEEbRKT0_fRKT_RKT1_.exit ]
   %.028812957 = phi i64 [ %i.ft, %.lr.ph2959 ], [ %i.bgz, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_13HermiteCurveTINS_6Vec3fxEEENS_7RayHitKILi1EEENS0_17Intersect1Epilog1ILb1EEEEEbRKT0_fRKT_RKT1_.exit ] ; 3 uses
   %i.hf = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %.028812957) #11, !srcloc !12
   %i.hg = load i32, ptr %i.fu, align 4            ; 3 uses
@@ -11095,8 +11045,6 @@ bb.b:                                             ; preds = %.lr.ph3091
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %.preheader
-  %19 = phi <4 x float> [ %18, %.preheader ], [ %21, %.loopexit.loopexit ]
-  %20 = phi <4 x float> [ %17, %.preheader ], [ %22, %.loopexit.loopexit ]
   %.292.i = phi i32 [ 1, %.preheader ], [ %i.lx, %.loopexit.loopexit ] ; 2 uses
   %.3.i = phi i32 [ 0, %.preheader ], [ %spec.select.i, %.loopexit.loopexit ] ; 6 uses
   %i.nb = phi <2 x float> [ <float 0.000000e+00, float 1.000000e+00>, %.preheader ], [ %i.na, %.loopexit.loopexit ] ; 4 uses
@@ -11373,8 +11321,8 @@ _ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat
   %.sroa.0602.1.in.in = phi <4 x i1> [ %i.vg, %.loopexit ], [ %i.wx, %bb.d ], [ %i.vg, %bb.c ]
   %.sroa.0615.1 = phi <4 x float> [ splat (float +inf), %.loopexit ], [ %i.wr, %bb.d ], [ %i.wd, %bb.c ]
   %.sroa.7617.1 = phi <4 x float> [ splat (float -inf), %.loopexit ], [ %i.wu, %bb.d ], [ %i.wg, %bb.c ]
-  %i.wy = phi <4 x float> [ %19, %.loopexit ], [ %i.vx, %bb.d ], [ %i.vx, %bb.c ] ; 3 uses
-  %i.wz = phi <4 x float> [ %20, %.loopexit ], [ %i.wa, %bb.d ], [ %i.wa, %bb.c ] ; 3 uses
+  %i.wy = phi <4 x float> [ undef, %.loopexit ], [ %i.vx, %bb.d ], [ %i.vx, %bb.c ]
+  %i.wz = phi <4 x float> [ undef, %.loopexit ], [ %i.wa, %bb.d ], [ %i.wa, %bb.c ]
   %i.xa = select <4 x i1> %.sroa.0602.1.in.in, <4 x i32> %i.fw, <4 x i32> zeroinitializer ; 2 uses
   %i.xb = icmp slt <4 x i32> %i.xa, zeroinitializer
   %i.xc = bitcast <4 x i1> %i.xb to i4
@@ -11473,12 +11421,12 @@ bb.f:                                             ; preds = %bb.e
   %i.aal = fadd <4 x float> %i.aai, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.aam = fmul <4 x float> %i.aal, splat (float 2.500000e-01)
   %i.aan = fmul <4 x float> %i.nf, %i.aam
-  %i.aao = fadd <4 x float> %i.ne, %i.aan         ; 2 uses
+  %i.aao = fadd <4 x float> %i.ne, %i.aan
   store <4 x float> %i.aao, ptr %11, align 16
   %i.aap = fadd <4 x float> %i.aak, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.aaq = fmul <4 x float> %i.aap, splat (float 2.500000e-01)
   %i.aar = fmul <4 x float> %i.nf, %i.aaq
-  %i.aas = fadd <4 x float> %i.ne, %i.aar         ; 2 uses
+  %i.aas = fadd <4 x float> %i.ne, %i.aar
   store <4 x float> %i.aas, ptr %12, align 16
   %i.aat = fsub <4 x float> %i.va, %i.tm          ; 2 uses
   %i.aau = fmul <4 x float> %i.vd, %i.aat
@@ -11881,8 +11829,6 @@ bb.as:                                            ; preds = %._crit_edge2954, %b
   br label %bb.at
 
 bb.at:                                            ; preds = %bb.e, %bb.as, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i
-  %21 = phi <4 x float> [ %i.wy, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.aao, %bb.as ], [ %i.wy, %bb.e ] ; 2 uses
-  %22 = phi <4 x float> [ %i.wz, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.aas, %bb.as ], [ %i.wz, %bb.e ] ; 2 uses
   %.7.i = phi i32 [ %.3.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.5.i, %bb.as ], [ %.3.i, %bb.e ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #10
@@ -12141,8 +12087,6 @@ bb.a:
   br label %.preheader
 
 .preheader:                                       ; preds = %.lr.ph2917, %bb.as
-  %17 = phi <4 x float> [ undef, %.lr.ph2917 ], [ %22, %bb.as ]
-  %18 = phi <4 x float> [ undef, %.lr.ph2917 ], [ %21, %bb.as ]
   %.028382914 = phi i64 [ %i.ft, %.lr.ph2917 ], [ %i.bec, %bb.as ] ; 3 uses
   %i.gy = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %.028382914) #11, !srcloc !12
   %i.gz = load i32, ptr %i.fu, align 4            ; 3 uses
@@ -12328,8 +12272,6 @@ bb.b:                                             ; preds = %.lr.ph3050
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %.preheader
-  %19 = phi <4 x float> [ %18, %.preheader ], [ %21, %.loopexit.loopexit ]
-  %20 = phi <4 x float> [ %17, %.preheader ], [ %22, %.loopexit.loopexit ]
   %.292.i = phi i32 [ 1, %.preheader ], [ %i.lq, %.loopexit.loopexit ] ; 2 uses
   %.084.i = phi i1 [ false, %.preheader ], [ %.589.i, %.loopexit.loopexit ] ; 5 uses
   %.3.i = phi i32 [ 0, %.preheader ], [ %spec.select.i, %.loopexit.loopexit ] ; 6 uses
@@ -12607,8 +12549,8 @@ _ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat
   %.sroa.0586.1.in.in = phi <4 x i1> [ %i.uz, %.loopexit ], [ %i.wq, %bb.d ], [ %i.uz, %bb.c ]
   %.sroa.0599.1 = phi <4 x float> [ splat (float +inf), %.loopexit ], [ %i.wk, %bb.d ], [ %i.vw, %bb.c ]
   %.sroa.7601.1 = phi <4 x float> [ splat (float -inf), %.loopexit ], [ %i.wn, %bb.d ], [ %i.vz, %bb.c ]
-  %i.wr = phi <4 x float> [ %19, %.loopexit ], [ %i.vq, %bb.d ], [ %i.vq, %bb.c ] ; 3 uses
-  %i.ws = phi <4 x float> [ %20, %.loopexit ], [ %i.vt, %bb.d ], [ %i.vt, %bb.c ] ; 3 uses
+  %i.wr = phi <4 x float> [ undef, %.loopexit ], [ %i.vq, %bb.d ], [ %i.vq, %bb.c ]
+  %i.ws = phi <4 x float> [ undef, %.loopexit ], [ %i.vt, %bb.d ], [ %i.vt, %bb.c ]
   %i.wt = select <4 x i1> %.sroa.0586.1.in.in, <4 x i32> %i.fw, <4 x i32> zeroinitializer ; 2 uses
   %i.wu = icmp slt <4 x i32> %i.wt, zeroinitializer
   %i.wv = bitcast <4 x i1> %i.wu to i4
@@ -12707,12 +12649,12 @@ bb.f:                                             ; preds = %bb.e
   %i.aae = fadd <4 x float> %i.aab, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.aaf = fmul <4 x float> %i.aae, splat (float 2.500000e-01)
   %i.aag = fmul <4 x float> %i.my, %i.aaf
-  %i.aah = fadd <4 x float> %i.mx, %i.aag         ; 2 uses
+  %i.aah = fadd <4 x float> %i.mx, %i.aag
   store <4 x float> %i.aah, ptr %11, align 16
   %i.aai = fadd <4 x float> %i.aad, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.aaj = fmul <4 x float> %i.aai, splat (float 2.500000e-01)
   %i.aak = fmul <4 x float> %i.my, %i.aaj
-  %i.aal = fadd <4 x float> %i.mx, %i.aak         ; 2 uses
+  %i.aal = fadd <4 x float> %i.mx, %i.aak
   store <4 x float> %i.aal, ptr %12, align 16
   %i.aam = fsub <4 x float> %i.ut, %i.tf          ; 2 uses
   %i.aan = fmul <4 x float> %i.uw, %i.aam
@@ -13115,8 +13057,6 @@ bb.aq:                                            ; preds = %._crit_edge2911, %b
   br label %bb.ar
 
 bb.ar:                                            ; preds = %bb.e, %bb.aq, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i
-  %21 = phi <4 x float> [ %i.wr, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.aah, %bb.aq ], [ %i.wr, %bb.e ] ; 2 uses
-  %22 = phi <4 x float> [ %i.ws, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.aal, %bb.aq ], [ %i.ws, %bb.e ] ; 2 uses
   %.589.i = phi i1 [ %.084.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.387.i, %bb.aq ], [ %.084.i, %bb.e ] ; 4 uses
   %.7.i = phi i32 [ %.3.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.5.i, %bb.aq ], [ %.3.i, %bb.e ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #10
@@ -13431,8 +13371,6 @@ bb.a:
   br label %.preheader
 
 .preheader:                                       ; preds = %.lr.ph3132, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_13HermiteCurveTINS_6Vec3fxEEENS0_23SweepCurve1IntersectorKIS2_Li4EE4Ray1ENS0_18Intersect1KEpilog1ILi4ELb1EEEEEbRKT0_fRKT_RKT1_.exit
-  %20 = phi <4 x float> [ undef, %.lr.ph3132 ], [ %25, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_13HermiteCurveTINS_6Vec3fxEEENS0_23SweepCurve1IntersectorKIS2_Li4EE4Ray1ENS0_18Intersect1KEpilog1ILi4ELb1EEEEEbRKT0_fRKT_RKT1_.exit ]
-  %21 = phi <4 x float> [ undef, %.lr.ph3132 ], [ %24, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_13HermiteCurveTINS_6Vec3fxEEENS0_23SweepCurve1IntersectorKIS2_Li4EE4Ray1ENS0_18Intersect1KEpilog1ILi4ELb1EEEEEbRKT0_fRKT_RKT1_.exit ]
   %.03130 = phi i64 [ %i.gp, %.lr.ph3132 ], [ %i.bkq, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_13HermiteCurveTINS_6Vec3fxEEENS0_23SweepCurve1IntersectorKIS2_Li4EE4Ray1ENS0_18Intersect1KEpilog1ILi4ELb1EEEEEbRKT0_fRKT_RKT1_.exit ] ; 3 uses
   %i.ir = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %.03130) #11, !srcloc !12
   %i.is = load i32, ptr %i.gq, align 4            ; 4 uses
@@ -13637,8 +13575,6 @@ bb.b:                                             ; preds = %.lr.ph3263
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %.preheader
-  %22 = phi <4 x float> [ %21, %.preheader ], [ %24, %.loopexit.loopexit ]
-  %23 = phi <4 x float> [ %20, %.preheader ], [ %25, %.loopexit.loopexit ]
   %.292.i = phi i32 [ 1, %.preheader ], [ %i.ob, %.loopexit.loopexit ] ; 2 uses
   %.3.i = phi i32 [ 0, %.preheader ], [ %spec.select.i, %.loopexit.loopexit ] ; 6 uses
   %i.pf = phi <2 x float> [ <float 0.000000e+00, float 1.000000e+00>, %.preheader ], [ %i.pe, %.loopexit.loopexit ] ; 4 uses
@@ -13915,8 +13851,8 @@ _ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat
   %.sroa.0672.1.in.in = phi <4 x i1> [ %i.xk, %.loopexit ], [ %i.zb, %bb.d ], [ %i.xk, %bb.c ]
   %.sroa.0685.1 = phi <4 x float> [ splat (float +inf), %.loopexit ], [ %i.yv, %bb.d ], [ %i.yh, %bb.c ]
   %.sroa.7687.1 = phi <4 x float> [ splat (float -inf), %.loopexit ], [ %i.yy, %bb.d ], [ %i.yk, %bb.c ]
-  %i.zc = phi <4 x float> [ %22, %.loopexit ], [ %i.yb, %bb.d ], [ %i.yb, %bb.c ] ; 3 uses
-  %i.zd = phi <4 x float> [ %23, %.loopexit ], [ %i.ye, %bb.d ], [ %i.ye, %bb.c ] ; 3 uses
+  %i.zc = phi <4 x float> [ undef, %.loopexit ], [ %i.yb, %bb.d ], [ %i.yb, %bb.c ]
+  %i.zd = phi <4 x float> [ undef, %.loopexit ], [ %i.ye, %bb.d ], [ %i.ye, %bb.c ]
   %i.ze = select <4 x i1> %.sroa.0672.1.in.in, <4 x i32> %i.gs, <4 x i32> zeroinitializer ; 2 uses
   %i.zf = icmp slt <4 x i32> %i.ze, zeroinitializer
   %i.zg = bitcast <4 x i1> %i.zf to i4
@@ -14011,12 +13947,12 @@ bb.f:                                             ; preds = %bb.e
   %i.acl = fadd <4 x float> %i.aci, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.acm = fmul <4 x float> %i.acl, splat (float 2.500000e-01)
   %i.acn = fmul <4 x float> %i.pj, %i.acm
-  %i.aco = fadd <4 x float> %i.pi, %i.acn         ; 2 uses
+  %i.aco = fadd <4 x float> %i.pi, %i.acn
   store <4 x float> %i.aco, ptr %14, align 16
   %i.acp = fadd <4 x float> %i.ack, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.acq = fmul <4 x float> %i.acp, splat (float 2.500000e-01)
   %i.acr = fmul <4 x float> %i.pj, %i.acq
-  %i.acs = fadd <4 x float> %i.pi, %i.acr         ; 2 uses
+  %i.acs = fadd <4 x float> %i.pi, %i.acr
   store <4 x float> %i.acs, ptr %15, align 16
   %i.act = fsub <4 x float> %i.xe, %i.vq          ; 2 uses
   %i.acu = fmul <4 x float> %i.xh, %i.act
@@ -14419,8 +14355,6 @@ bb.ay:                                            ; preds = %._crit_edge3127, %b
   br label %bb.az
 
 bb.az:                                            ; preds = %bb.e, %bb.ay, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i
-  %24 = phi <4 x float> [ %i.zc, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.aco, %bb.ay ], [ %i.zc, %bb.e ] ; 2 uses
-  %25 = phi <4 x float> [ %i.zd, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.acs, %bb.ay ], [ %i.zd, %bb.e ] ; 2 uses
   %.7.i = phi i32 [ %.3.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.5.i, %bb.ay ], [ %.3.i, %bb.e ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #10
@@ -14714,8 +14648,6 @@ bb.a:
   br label %.preheader
 
 .preheader:                                       ; preds = %.lr.ph3014, %bb.aw
-  %20 = phi <4 x float> [ undef, %.lr.ph3014 ], [ %25, %bb.aw ]
-  %21 = phi <4 x float> [ undef, %.lr.ph3014 ], [ %24, %bb.aw ]
   %.03011 = phi i64 [ %i.gp, %.lr.ph3014 ], [ %i.bgi, %bb.aw ] ; 3 uses
   %i.hz = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %.03011) #11, !srcloc !12
   %i.ia = load i32, ptr %i.gq, align 4            ; 2 uses
@@ -14920,8 +14852,6 @@ bb.b:                                             ; preds = %.lr.ph3144
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %.preheader
-  %22 = phi <4 x float> [ %21, %.preheader ], [ %24, %.loopexit.loopexit ]
-  %23 = phi <4 x float> [ %20, %.preheader ], [ %25, %.loopexit.loopexit ]
   %.292.i = phi i32 [ 1, %.preheader ], [ %i.nj, %.loopexit.loopexit ] ; 2 uses
   %.084.i = phi i1 [ false, %.preheader ], [ %.589.i, %.loopexit.loopexit ] ; 5 uses
   %.3.i = phi i32 [ 0, %.preheader ], [ %spec.select.i, %.loopexit.loopexit ] ; 6 uses
@@ -15199,8 +15129,8 @@ _ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat
   %.sroa.0627.1.in.in = phi <4 x i1> [ %i.ws, %.loopexit ], [ %i.yj, %bb.d ], [ %i.ws, %bb.c ]
   %.sroa.0640.1 = phi <4 x float> [ splat (float +inf), %.loopexit ], [ %i.yd, %bb.d ], [ %i.xp, %bb.c ]
   %.sroa.7642.1 = phi <4 x float> [ splat (float -inf), %.loopexit ], [ %i.yg, %bb.d ], [ %i.xs, %bb.c ]
-  %i.yk = phi <4 x float> [ %22, %.loopexit ], [ %i.xj, %bb.d ], [ %i.xj, %bb.c ] ; 3 uses
-  %i.yl = phi <4 x float> [ %23, %.loopexit ], [ %i.xm, %bb.d ], [ %i.xm, %bb.c ] ; 3 uses
+  %i.yk = phi <4 x float> [ undef, %.loopexit ], [ %i.xj, %bb.d ], [ %i.xj, %bb.c ]
+  %i.yl = phi <4 x float> [ undef, %.loopexit ], [ %i.xm, %bb.d ], [ %i.xm, %bb.c ]
   %i.ym = select <4 x i1> %.sroa.0627.1.in.in, <4 x i32> %i.gs, <4 x i32> zeroinitializer ; 2 uses
   %i.yn = icmp slt <4 x i32> %i.ym, zeroinitializer
   %i.yo = bitcast <4 x i1> %i.yn to i4
@@ -15295,12 +15225,12 @@ bb.f:                                             ; preds = %bb.e
   %i.abt = fadd <4 x float> %i.abq, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.abu = fmul <4 x float> %i.abt, splat (float 2.500000e-01)
   %i.abv = fmul <4 x float> %i.or, %i.abu
-  %i.abw = fadd <4 x float> %i.oq, %i.abv         ; 2 uses
+  %i.abw = fadd <4 x float> %i.oq, %i.abv
   store <4 x float> %i.abw, ptr %14, align 16
   %i.abx = fadd <4 x float> %i.abs, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.aby = fmul <4 x float> %i.abx, splat (float 2.500000e-01)
   %i.abz = fmul <4 x float> %i.or, %i.aby
-  %i.aca = fadd <4 x float> %i.oq, %i.abz         ; 2 uses
+  %i.aca = fadd <4 x float> %i.oq, %i.abz
   store <4 x float> %i.aca, ptr %15, align 16
   %i.acb = fsub <4 x float> %i.wm, %i.uy          ; 2 uses
   %i.acc = fmul <4 x float> %i.wp, %i.acb
@@ -15703,8 +15633,6 @@ bb.au:                                            ; preds = %._crit_edge3008, %b
   br label %bb.av
 
 bb.av:                                            ; preds = %bb.e, %bb.au, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i
-  %24 = phi <4 x float> [ %i.yk, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.abw, %bb.au ], [ %i.yk, %bb.e ] ; 2 uses
-  %25 = phi <4 x float> [ %i.yl, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.aca, %bb.au ], [ %i.yl, %bb.e ] ; 2 uses
   %.589.i = phi i1 [ %.084.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.387.i, %bb.au ], [ %.084.i, %bb.e ] ; 4 uses
   %.7.i = phi i32 [ %.3.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.5.i, %bb.au ], [ %.3.i, %bb.e ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #10
@@ -16107,8 +16035,6 @@ begin_hunk_15_@_ZN6embree4sse219CurveNiIntersector1ILi4EE11intersect_tINS0_23Swe
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph3018, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_16CatmullRomCurveTINS_6Vec3fxEEENS_7RayHitKILi1EEENS0_17Intersect1Epilog1ILb1EEEEEbRKT0_fRKT_RKT1_.exit
-  %17 = phi <4 x float> [ undef, %.lr.ph3018 ], [ %22, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_16CatmullRomCurveTINS_6Vec3fxEEENS_7RayHitKILi1EEENS0_17Intersect1Epilog1ILb1EEEEEbRKT0_fRKT_RKT1_.exit ]
-  %18 = phi <4 x float> [ undef, %.lr.ph3018 ], [ %21, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_16CatmullRomCurveTINS_6Vec3fxEEENS_7RayHitKILi1EEENS0_17Intersect1Epilog1ILb1EEEEEbRKT0_fRKT_RKT1_.exit ]
   %.029403016 = phi i64 [ %i.ft, %.lr.ph3018 ], [ %i.bkt, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_16CatmullRomCurveTINS_6Vec3fxEEENS_7RayHitKILi1EEENS0_17Intersect1Epilog1ILb1EEEEEbRKT0_fRKT_RKT1_.exit ] ; 3 uses
   %i.hf = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %.029403016) #11, !srcloc !12
   %i.hg = add nsw i64 %.029403016, -1
@@ -16327,8 +16253,6 @@ bb.e:                                             ; preds = %.lr.ph3151
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %.preheader
-  %19 = phi <4 x float> [ %18, %.preheader ], [ %21, %.loopexit.loopexit ]
-  %20 = phi <4 x float> [ %17, %.preheader ], [ %22, %.loopexit.loopexit ]
   %.292.i = phi i32 [ 1, %.preheader ], [ %i.mp, %.loopexit.loopexit ] ; 2 uses
   %.3.i = phi i32 [ 0, %.preheader ], [ %spec.select.i, %.loopexit.loopexit ] ; 6 uses
   %i.nt = phi <2 x float> [ <float 0.000000e+00, float 1.000000e+00>, %.preheader ], [ %i.ns, %.loopexit.loopexit ] ; 4 uses
@@ -16617,8 +16541,8 @@ _ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat
   %.sroa.0609.1.in.in = phi <4 x i1> [ %i.wk, %.loopexit ], [ %i.yb, %bb.g ], [ %i.wk, %bb.f ]
   %.sroa.0622.1 = phi <4 x float> [ splat (float +inf), %.loopexit ], [ %i.xv, %bb.g ], [ %i.xh, %bb.f ]
   %.sroa.7624.1 = phi <4 x float> [ splat (float -inf), %.loopexit ], [ %i.xy, %bb.g ], [ %i.xk, %bb.f ]
-  %i.yc = phi <4 x float> [ %19, %.loopexit ], [ %i.xb, %bb.g ], [ %i.xb, %bb.f ] ; 3 uses
-  %i.yd = phi <4 x float> [ %20, %.loopexit ], [ %i.xe, %bb.g ], [ %i.xe, %bb.f ] ; 3 uses
+  %i.yc = phi <4 x float> [ undef, %.loopexit ], [ %i.xb, %bb.g ], [ %i.xb, %bb.f ]
+  %i.yd = phi <4 x float> [ undef, %.loopexit ], [ %i.xe, %bb.g ], [ %i.xe, %bb.f ]
   %i.ye = select <4 x i1> %.sroa.0609.1.in.in, <4 x i32> %i.fw, <4 x i32> zeroinitializer ; 2 uses
   %i.yf = icmp slt <4 x i32> %i.ye, zeroinitializer
   %i.yg = bitcast <4 x i1> %i.yf to i4
@@ -16717,12 +16641,12 @@ bb.i:                                             ; preds = %bb.h
   %i.abp = fadd <4 x float> %i.abm, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.abq = fmul <4 x float> %i.abp, splat (float 2.500000e-01)
   %i.abr = fmul <4 x float> %i.nx, %i.abq
-  %i.abs = fadd <4 x float> %i.nw, %i.abr         ; 2 uses
+  %i.abs = fadd <4 x float> %i.nw, %i.abr
   store <4 x float> %i.abs, ptr %11, align 16
   %i.abt = fadd <4 x float> %i.abo, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.abu = fmul <4 x float> %i.abt, splat (float 2.500000e-01)
   %i.abv = fmul <4 x float> %i.nx, %i.abu
-  %i.abw = fadd <4 x float> %i.nw, %i.abv         ; 2 uses
+  %i.abw = fadd <4 x float> %i.nw, %i.abv
   store <4 x float> %i.abw, ptr %12, align 16
   %i.abx = fsub <4 x float> %i.we, %i.uq          ; 2 uses
   %i.aby = fmul <4 x float> %i.wh, %i.abx
@@ -17125,8 +17049,6 @@ bb.av:                                            ; preds = %._crit_edge3013, %b
   br label %bb.aw
 
 bb.aw:                                            ; preds = %bb.h, %bb.av, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i
-  %21 = phi <4 x float> [ %i.yc, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.abs, %bb.av ], [ %i.yc, %bb.h ] ; 2 uses
-  %22 = phi <4 x float> [ %i.yd, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.abw, %bb.av ], [ %i.yd, %bb.h ] ; 2 uses
   %.7.i = phi i32 [ %.3.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.5.i, %bb.av ], [ %.3.i, %bb.h ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #10
@@ -17383,8 +17305,6 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph2977, %bb.av
-  %17 = phi <4 x float> [ undef, %.lr.ph2977 ], [ %22, %bb.av ]
-  %18 = phi <4 x float> [ undef, %.lr.ph2977 ], [ %21, %bb.av ]
   %.028982974 = phi i64 [ %i.ft, %.lr.ph2977 ], [ %i.bhw, %bb.av ] ; 3 uses
   %i.gy = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %.028982974) #11, !srcloc !12
   %i.gz = add nsw i64 %.028982974, -1
@@ -17603,8 +17523,6 @@ bb.e:                                             ; preds = %.lr.ph3111
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %.preheader
-  %19 = phi <4 x float> [ %18, %.preheader ], [ %21, %.loopexit.loopexit ]
-  %20 = phi <4 x float> [ %17, %.preheader ], [ %22, %.loopexit.loopexit ]
   %.292.i = phi i32 [ 1, %.preheader ], [ %i.mi, %.loopexit.loopexit ] ; 2 uses
   %.084.i = phi i1 [ false, %.preheader ], [ %.589.i, %.loopexit.loopexit ] ; 5 uses
   %.3.i = phi i32 [ 0, %.preheader ], [ %spec.select.i, %.loopexit.loopexit ] ; 6 uses
@@ -17894,8 +17812,8 @@ _ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat
   %.sroa.0591.1.in.in = phi <4 x i1> [ %i.wd, %.loopexit ], [ %i.xu, %bb.g ], [ %i.wd, %bb.f ]
   %.sroa.0604.1 = phi <4 x float> [ splat (float +inf), %.loopexit ], [ %i.xo, %bb.g ], [ %i.xa, %bb.f ]
   %.sroa.7606.1 = phi <4 x float> [ splat (float -inf), %.loopexit ], [ %i.xr, %bb.g ], [ %i.xd, %bb.f ]
-  %i.xv = phi <4 x float> [ %19, %.loopexit ], [ %i.wu, %bb.g ], [ %i.wu, %bb.f ] ; 3 uses
-  %i.xw = phi <4 x float> [ %20, %.loopexit ], [ %i.wx, %bb.g ], [ %i.wx, %bb.f ] ; 3 uses
+  %i.xv = phi <4 x float> [ undef, %.loopexit ], [ %i.wu, %bb.g ], [ %i.wu, %bb.f ]
+  %i.xw = phi <4 x float> [ undef, %.loopexit ], [ %i.wx, %bb.g ], [ %i.wx, %bb.f ]
   %i.xx = select <4 x i1> %.sroa.0591.1.in.in, <4 x i32> %i.fw, <4 x i32> zeroinitializer ; 2 uses
   %i.xy = icmp slt <4 x i32> %i.xx, zeroinitializer
   %i.xz = bitcast <4 x i1> %i.xy to i4
@@ -17994,12 +17912,12 @@ bb.i:                                             ; preds = %bb.h
   %i.abi = fadd <4 x float> %i.abf, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.abj = fmul <4 x float> %i.abi, splat (float 2.500000e-01)
   %i.abk = fmul <4 x float> %i.nq, %i.abj
-  %i.abl = fadd <4 x float> %i.np, %i.abk         ; 2 uses
+  %i.abl = fadd <4 x float> %i.np, %i.abk
   store <4 x float> %i.abl, ptr %11, align 16
   %i.abm = fadd <4 x float> %i.abh, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.abn = fmul <4 x float> %i.abm, splat (float 2.500000e-01)
   %i.abo = fmul <4 x float> %i.nq, %i.abn
-  %i.abp = fadd <4 x float> %i.np, %i.abo         ; 2 uses
+  %i.abp = fadd <4 x float> %i.np, %i.abo
   store <4 x float> %i.abp, ptr %12, align 16
   %i.abq = fsub <4 x float> %i.vx, %i.uj          ; 2 uses
   %i.abr = fmul <4 x float> %i.wa, %i.abq
@@ -18402,8 +18320,6 @@ bb.at:                                            ; preds = %._crit_edge2971, %b
   br label %bb.au
 
 bb.au:                                            ; preds = %bb.h, %bb.at, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i
-  %21 = phi <4 x float> [ %i.xv, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.abl, %bb.at ], [ %i.xv, %bb.h ] ; 2 uses
-  %22 = phi <4 x float> [ %i.xw, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.abp, %bb.at ], [ %i.xw, %bb.h ] ; 2 uses
   %.589.i = phi i1 [ %.084.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.387.i, %bb.at ], [ %.084.i, %bb.h ] ; 4 uses
   %.7.i = phi i32 [ %.3.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.5.i, %bb.at ], [ %.3.i, %bb.h ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #10
@@ -18716,8 +18632,6 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph3192, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_16CatmullRomCurveTINS_6Vec3fxEEENS0_23SweepCurve1IntersectorKIS2_Li4EE4Ray1ENS0_18Intersect1KEpilog1ILi4ELb1EEEEEbRKT0_fRKT_RKT1_.exit
-  %20 = phi <4 x float> [ undef, %.lr.ph3192 ], [ %25, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_16CatmullRomCurveTINS_6Vec3fxEEENS0_23SweepCurve1IntersectorKIS2_Li4EE4Ray1ENS0_18Intersect1KEpilog1ILi4ELb1EEEEEbRKT0_fRKT_RKT1_.exit ]
-  %21 = phi <4 x float> [ undef, %.lr.ph3192 ], [ %24, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_16CatmullRomCurveTINS_6Vec3fxEEENS0_23SweepCurve1IntersectorKIS2_Li4EE4Ray1ENS0_18Intersect1KEpilog1ILi4ELb1EEEEEbRKT0_fRKT_RKT1_.exit ]
   %.03190 = phi i64 [ %i.gp, %.lr.ph3192 ], [ %i.bok, %_ZN6embree4sse235intersect_bezier_recursive_jacobianINS_16CatmullRomCurveTINS_6Vec3fxEEENS0_23SweepCurve1IntersectorKIS2_Li4EE4Ray1ENS0_18Intersect1KEpilog1ILi4ELb1EEEEEbRKT0_fRKT_RKT1_.exit ] ; 3 uses
   %i.ir = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %.03190) #11, !srcloc !12
   %i.is = add nsw i64 %.03190, -1
@@ -18955,8 +18869,6 @@ bb.e:                                             ; preds = %.lr.ph3324
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %.preheader
-  %22 = phi <4 x float> [ %21, %.preheader ], [ %24, %.loopexit.loopexit ]
-  %23 = phi <4 x float> [ %20, %.preheader ], [ %25, %.loopexit.loopexit ]
   %.292.i = phi i32 [ 1, %.preheader ], [ %i.ot, %.loopexit.loopexit ] ; 2 uses
   %.3.i = phi i32 [ 0, %.preheader ], [ %spec.select.i, %.loopexit.loopexit ] ; 6 uses
   %i.px = phi <2 x float> [ <float 0.000000e+00, float 1.000000e+00>, %.preheader ], [ %i.pw, %.loopexit.loopexit ] ; 4 uses
@@ -19245,8 +19157,8 @@ _ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat
   %.sroa.0677.1.in.in = phi <4 x i1> [ %i.yo, %.loopexit ], [ %i.aaf, %bb.g ], [ %i.yo, %bb.f ]
   %.sroa.0690.1 = phi <4 x float> [ splat (float +inf), %.loopexit ], [ %i.zz, %bb.g ], [ %i.zl, %bb.f ]
   %.sroa.7692.1 = phi <4 x float> [ splat (float -inf), %.loopexit ], [ %i.aac, %bb.g ], [ %i.zo, %bb.f ]
-  %i.aag = phi <4 x float> [ %22, %.loopexit ], [ %i.zf, %bb.g ], [ %i.zf, %bb.f ] ; 3 uses
-  %i.aah = phi <4 x float> [ %23, %.loopexit ], [ %i.zi, %bb.g ], [ %i.zi, %bb.f ] ; 3 uses
+  %i.aag = phi <4 x float> [ undef, %.loopexit ], [ %i.zf, %bb.g ], [ %i.zf, %bb.f ]
+  %i.aah = phi <4 x float> [ undef, %.loopexit ], [ %i.zi, %bb.g ], [ %i.zi, %bb.f ]
   %i.aai = select <4 x i1> %.sroa.0677.1.in.in, <4 x i32> %i.gs, <4 x i32> zeroinitializer ; 2 uses
   %i.aaj = icmp slt <4 x i32> %i.aai, zeroinitializer
   %i.aak = bitcast <4 x i1> %i.aaj to i4
@@ -19341,12 +19253,12 @@ bb.i:                                             ; preds = %bb.h
   %i.adp = fadd <4 x float> %i.adm, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.adq = fmul <4 x float> %i.adp, splat (float 2.500000e-01)
   %i.adr = fmul <4 x float> %i.qb, %i.adq
-  %i.ads = fadd <4 x float> %i.qa, %i.adr         ; 2 uses
+  %i.ads = fadd <4 x float> %i.qa, %i.adr
   store <4 x float> %i.ads, ptr %14, align 16
   %i.adt = fadd <4 x float> %i.ado, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.adu = fmul <4 x float> %i.adt, splat (float 2.500000e-01)
   %i.adv = fmul <4 x float> %i.qb, %i.adu
-  %i.adw = fadd <4 x float> %i.qa, %i.adv         ; 2 uses
+  %i.adw = fadd <4 x float> %i.qa, %i.adv
   store <4 x float> %i.adw, ptr %15, align 16
   %i.adx = fsub <4 x float> %i.yi, %i.wu          ; 2 uses
   %i.ady = fmul <4 x float> %i.yl, %i.adx
@@ -19749,8 +19661,6 @@ bb.bb:                                            ; preds = %._crit_edge3187, %b
   br label %bb.bc
 
 bb.bc:                                            ; preds = %bb.h, %bb.bb, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i
-  %24 = phi <4 x float> [ %i.aag, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.ads, %bb.bb ], [ %i.aag, %bb.h ] ; 2 uses
-  %25 = phi <4 x float> [ %i.aah, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.adw, %bb.bb ], [ %i.aah, %bb.h ] ; 2 uses
   %.7.i = phi i32 [ %.3.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.5.i, %bb.bb ], [ %.3.i, %bb.h ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #10
@@ -20042,8 +19952,6 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph3075, %bb.az
-  %20 = phi <4 x float> [ undef, %.lr.ph3075 ], [ %25, %bb.az ]
-  %21 = phi <4 x float> [ undef, %.lr.ph3075 ], [ %24, %bb.az ]
   %.03072 = phi i64 [ %i.gp, %.lr.ph3075 ], [ %i.bkc, %bb.az ] ; 3 uses
   %i.hz = call noundef i64 asm "bsf $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %.03072) #11, !srcloc !12
   %i.ia = add nsw i64 %.03072, -1
@@ -20281,8 +20189,6 @@ bb.e:                                             ; preds = %.lr.ph3206
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %.preheader
-  %22 = phi <4 x float> [ %21, %.preheader ], [ %24, %.loopexit.loopexit ]
-  %23 = phi <4 x float> [ %20, %.preheader ], [ %25, %.loopexit.loopexit ]
   %.292.i = phi i32 [ 1, %.preheader ], [ %i.ob, %.loopexit.loopexit ] ; 2 uses
   %.084.i = phi i1 [ false, %.preheader ], [ %.589.i, %.loopexit.loopexit ] ; 5 uses
   %.3.i = phi i32 [ 0, %.preheader ], [ %spec.select.i, %.loopexit.loopexit ] ; 6 uses
@@ -20572,8 +20478,8 @@ _ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat
   %.sroa.0633.1.in.in = phi <4 x i1> [ %i.xw, %.loopexit ], [ %i.zn, %bb.g ], [ %i.xw, %bb.f ]
   %.sroa.0646.1 = phi <4 x float> [ splat (float +inf), %.loopexit ], [ %i.zh, %bb.g ], [ %i.yt, %bb.f ]
   %.sroa.7648.1 = phi <4 x float> [ splat (float -inf), %.loopexit ], [ %i.zk, %bb.g ], [ %i.yw, %bb.f ]
-  %i.zo = phi <4 x float> [ %22, %.loopexit ], [ %i.yn, %bb.g ], [ %i.yn, %bb.f ] ; 3 uses
-  %i.zp = phi <4 x float> [ %23, %.loopexit ], [ %i.yq, %bb.g ], [ %i.yq, %bb.f ] ; 3 uses
+  %i.zo = phi <4 x float> [ undef, %.loopexit ], [ %i.yn, %bb.g ], [ %i.yn, %bb.f ]
+  %i.zp = phi <4 x float> [ undef, %.loopexit ], [ %i.yq, %bb.g ], [ %i.yq, %bb.f ]
   %i.zq = select <4 x i1> %.sroa.0633.1.in.in, <4 x i32> %i.gs, <4 x i32> zeroinitializer ; 2 uses
   %i.zr = icmp slt <4 x i32> %i.zq, zeroinitializer
   %i.zs = bitcast <4 x i1> %i.zr to i4
@@ -20668,12 +20574,12 @@ bb.i:                                             ; preds = %bb.h
   %i.acx = fadd <4 x float> %i.acu, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.acy = fmul <4 x float> %i.acx, splat (float 2.500000e-01)
   %i.acz = fmul <4 x float> %i.pj, %i.acy
-  %i.ada = fadd <4 x float> %i.pi, %i.acz         ; 2 uses
+  %i.ada = fadd <4 x float> %i.pi, %i.acz
   store <4 x float> %i.ada, ptr %14, align 16
   %i.adb = fadd <4 x float> %i.acw, <float 0.000000e+00, float 1.000000e+00, float 2.000000e+00, float 3.000000e+00>
   %i.adc = fmul <4 x float> %i.adb, splat (float 2.500000e-01)
   %i.add = fmul <4 x float> %i.pj, %i.adc
-  %i.ade = fadd <4 x float> %i.pi, %i.add         ; 2 uses
+  %i.ade = fadd <4 x float> %i.pi, %i.add
   store <4 x float> %i.ade, ptr %15, align 16
   %i.adf = fsub <4 x float> %i.xq, %i.wc          ; 2 uses
   %i.adg = fmul <4 x float> %i.xt, %i.adf
@@ -21076,8 +20982,6 @@ bb.ax:                                            ; preds = %._crit_edge3069, %b
   br label %bb.ay
 
 bb.ay:                                            ; preds = %bb.h, %bb.ax, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i
-  %24 = phi <4 x float> [ %i.zo, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.ada, %bb.ax ], [ %i.zo, %bb.h ] ; 2 uses
-  %25 = phi <4 x float> [ %i.zp, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %i.ade, %bb.ax ], [ %i.zp, %bb.h ] ; 2 uses
   %.589.i = phi i1 [ %.084.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.387.i, %bb.ax ], [ %.084.i, %bb.h ] ; 4 uses
   %.7.i = phi i32 [ %.3.i, %_ZNK6embree4sse29CylinderNILi4EE9intersectERKNS_6Vec3faES5_RNS_4BBoxINS_11vfloat_implILi4EEEEERS8_RNS_4Vec3IS8_EESB_SE_.exit94.i ], [ %.5.i, %bb.ax ], [ %.3.i, %bb.h ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #10

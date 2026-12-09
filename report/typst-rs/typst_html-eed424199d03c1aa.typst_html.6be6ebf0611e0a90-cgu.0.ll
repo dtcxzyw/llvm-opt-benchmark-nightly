@@ -205,8 +205,6 @@ _RNvXs_NtNtNtCs3oUPovFnLWP_4core4iter8adapters6copiedINtB4_6CopiedINtNtNtBa_5sli
   br label %_RNvXs_NtNtNtCs3oUPovFnLWP_4core4iter8adapters6copiedINtB4_6CopiedINtNtNtBa_5slice4iter4IterTRNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentNtNtB1x_6styles10StyleChainEEENtNtNtB8_6traits8iterator8Iterator4nextCs9gmjTwvRRSu_10typst_html.exit
 
 _RNvXs_NtNtNtCs3oUPovFnLWP_4core4iter8adapters6copiedINtB4_6CopiedINtNtNtBa_5slice4iter4IterTRNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentNtNtB1x_6styles10StyleChainEEENtNtNtB8_6traits8iterator8Iterator4nextCs9gmjTwvRRSu_10typst_html.exit: ; preds = %_RNvXs_NtNtNtCs3oUPovFnLWP_4core4iter8adapters6copiedINtB4_6CopiedINtNtNtBa_5slice4iter4IterTRNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentNtNtB1x_6styles10StyleChainEEENtNtNtB8_6traits8iterator8Iterator4nextCs9gmjTwvRRSu_10typst_html.exit.lr.ph, %bb.il
-  %.sroa.0270.0.copyload273595 = phi ptr [ undef, %_RNvXs_NtNtNtCs3oUPovFnLWP_4core4iter8adapters6copiedINtB4_6CopiedINtNtNtBa_5slice4iter4IterTRNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentNtNtB1x_6styles10StyleChainEEENtNtNtB8_6traits8iterator8Iterator4nextCs9gmjTwvRRSu_10typst_html.exit.lr.ph ], [ %.sroa.0270.0.copyload274378, %bb.il ] ; 8 uses
-  %.sroa.5272.0.copyload276594 = phi i8 [ undef, %_RNvXs_NtNtNtCs3oUPovFnLWP_4core4iter8adapters6copiedINtB4_6CopiedINtNtNtBa_5slice4iter4IterTRNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentNtNtB1x_6styles10StyleChainEEENtNtNtB8_6traits8iterator8Iterator4nextCs9gmjTwvRRSu_10typst_html.exit.lr.ph ], [ %.sroa.5272.0.copyload277377, %bb.il ] ; 8 uses
   %.sroa.0224.0593 = phi ptr [ %3, %_RNvXs_NtNtNtCs3oUPovFnLWP_4core4iter8adapters6copiedINtB4_6CopiedINtNtNtBa_5slice4iter4IterTRNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentNtNtB1x_6styles10StyleChainEEENtNtNtB8_6traits8iterator8Iterator4nextCs9gmjTwvRRSu_10typst_html.exit.lr.ph ], [ %i.gt, %bb.il ] ; 3 uses
   %i.gt = getelementptr inbounds nuw i8, ptr %.sroa.0224.0593, i64 32 ; 2 uses
   %.sroa.0225.0.copyload = load ptr, ptr %.sroa.0224.0593, align 8, !noalias !4462 ; 29 uses
@@ -396,8 +394,8 @@ bb.t:                                             ; preds = %bb.q
 
 _RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionNtNtCsakL8LGkl72C_4ecow6string9EcoStringE6filterNCNvNtCs9gmjTwvRRSu_10typst_html7convert16handle_html_elem0EB1A_.exit.i: ; preds = %bb.r, %bb.s, %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orbNCNvXs7_BL_INtBL_6EcoVechENtNtNtB5_3ops4drop4Drop4drop0ECs9gmjTwvRRSu_10typst_html.exit.i.i.i.i.i.i, %.noexc213, %bb.t, %bb.p
   %.sink = phi i64 [ 1, %bb.t ], [ 0, %bb.p ], [ 0, %.noexc213 ], [ 0, %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orbNCNvXs7_BL_INtBL_6EcoVechENtNtNtB5_3ops4drop4Drop4drop0ECs9gmjTwvRRSu_10typst_html.exit.i.i.i.i.i.i ], [ 0, %bb.s ], [ 0, %bb.r ]
-  %.sroa.5272.0.copyload278 = phi i8 [ %.sroa.8267.23.extract.trunc, %bb.t ], [ %.sroa.5272.0.copyload276594, %bb.p ], [ %.sroa.5272.0.copyload276594, %.noexc213 ], [ %.sroa.5272.0.copyload276594, %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orbNCNvXs7_BL_INtBL_6EcoVechENtNtNtB5_3ops4drop4Drop4drop0ECs9gmjTwvRRSu_10typst_html.exit.i.i.i.i.i.i ], [ %.sroa.5272.0.copyload276594, %bb.s ], [ %.sroa.5272.0.copyload276594, %bb.r ] ; 4 uses
-  %.sroa.0270.0.copyload275 = phi ptr [ %.sroa.5266.0.ph, %bb.t ], [ %.sroa.0270.0.copyload273595, %bb.p ], [ %.sroa.0270.0.copyload273595, %.noexc213 ], [ %.sroa.0270.0.copyload273595, %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orbNCNvXs7_BL_INtBL_6EcoVechENtNtNtB5_3ops4drop4Drop4drop0ECs9gmjTwvRRSu_10typst_html.exit.i.i.i.i.i.i ], [ %.sroa.0270.0.copyload273595, %bb.s ], [ %.sroa.0270.0.copyload273595, %bb.r ] ; 7 uses
+  %.sroa.5272.0.copyload278 = phi i8 [ %.sroa.8267.23.extract.trunc, %bb.t ], [ undef, %bb.p ], [ undef, %.noexc213 ], [ undef, %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orbNCNvXs7_BL_INtBL_6EcoVechENtNtNtB5_3ops4drop4Drop4drop0ECs9gmjTwvRRSu_10typst_html.exit.i.i.i.i.i.i ], [ undef, %bb.s ], [ undef, %bb.r ] ; 3 uses
+  %.sroa.0270.0.copyload275 = phi ptr [ %.sroa.5266.0.ph, %bb.t ], [ undef, %bb.p ], [ undef, %.noexc213 ], [ undef, %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orbNCNvXs7_BL_INtBL_6EcoVechENtNtNtB5_3ops4drop4Drop4drop0ECs9gmjTwvRRSu_10typst_html.exit.i.i.i.i.i.i ], [ undef, %bb.s ], [ undef, %bb.r ] ; 6 uses
   %.not54.i = phi i1 [ false, %bb.t ], [ true, %bb.p ], [ true, %.noexc213 ], [ true, %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orbNCNvXs7_BL_INtBL_6EcoVechENtNtNtB5_3ops4drop4Drop4drop0ECs9gmjTwvRRSu_10typst_html.exit.i.i.i.i.i.i ], [ true, %bb.s ], [ true, %bb.r ] ; 4 uses
   %i.ik = phi i1 [ true, %bb.t ], [ false, %bb.p ], [ false, %.noexc213 ], [ false, %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orbNCNvXs7_BL_INtBL_6EcoVechENtNtNtB5_3ops4drop4Drop4drop0ECs9gmjTwvRRSu_10typst_html.exit.i.i.i.i.i.i ], [ false, %bb.s ], [ false, %bb.r ] ; 10 uses
   store i64 %.sink, ptr %i.u, align 8
@@ -800,8 +798,6 @@ bb.if:                                            ; preds = %.body59, %.body56
   br label %bb.il
 
 bb.ig:                                            ; preds = %.noexc25, %.noexc24, %.noexc
-  %.sroa.5272.0.copyload277 = phi i8 [ %.sroa.5272.0.copyload278, %.noexc ], [ %.sroa.5272.0.copyload276594, %.noexc24 ], [ %.sroa.5272.0.copyload276594, %.noexc25 ]
-  %.sroa.0270.0.copyload274 = phi ptr [ %.sroa.0270.0.copyload275, %.noexc ], [ %.sroa.0270.0.copyload273595, %.noexc24 ], [ %.sroa.0270.0.copyload273595, %.noexc25 ]
   %.sroa.6.0.i = phi i64 [ %.sroa.5.1.i188, %.noexc ], [ %.sroa.4.1.i, %.noexc24 ], [ %spec.select128.i, %.noexc25 ]
   %.sroa.0.0.i = phi ptr [ %.sroa.0.1.i189, %.noexc ], [ %.sroa.0.1.i136, %.noexc24 ], [ %.sroa.0.1.i105, %.noexc25 ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ck)
@@ -875,8 +871,6 @@ common.resume:                                    ; preds = %.body59, %.body56, 
   resume { ptr, i32 } %common.resume.op
 
 bb.il:                                            ; preds = %.thread371, %bb.ig
-  %.sroa.0270.0.copyload274378 = phi ptr [ %.sroa.0270.0.copyload273595, %.thread371 ], [ %.sroa.0270.0.copyload274, %bb.ig ]
-  %.sroa.5272.0.copyload277377 = phi i8 [ %.sroa.5272.0.copyload276594, %.thread371 ], [ %.sroa.5272.0.copyload277, %bb.ig ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.da)
   %i.aen = icmp eq ptr %i.gt, %4
   br i1 %i.aen, label %_RNvXs_NtNtNtCs3oUPovFnLWP_4core4iter8adapters6copiedINtB4_6CopiedINtNtNtBa_5slice4iter4IterTRNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentNtNtB1x_6styles10StyleChainEEENtNtNtB8_6traits8iterator8Iterator4nextCs9gmjTwvRRSu_10typst_html.exit.thread, label %_RNvXs_NtNtNtCs3oUPovFnLWP_4core4iter8adapters6copiedINtB4_6CopiedINtNtNtBa_5slice4iter4IterTRNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentNtNtB1x_6styles10StyleChainEEENtNtNtB8_6traits8iterator8Iterator4nextCs9gmjTwvRRSu_10typst_html.exit

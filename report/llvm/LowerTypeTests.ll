@@ -205,18 +205,15 @@ _ZN4llvm11SmallVectorISt4pairIPNS_8MetadataENS_14lowertypetests10BitSetInfoEELj1
   ret void
 
 bb.y:                                             ; preds = %.lr.ph109, %._crit_edge104
-  %.0106 = phi ptr [ %i.gx, %.lr.ph109 ], [ %i.wc, %._crit_edge104 ] ; 14 uses
-  %32 = phi ptr [ undef, %.lr.ph109 ], [ %i.qa, %._crit_edge104 ] ; 3 uses
-  %33 = phi ptr [ undef, %.lr.ph109 ], [ %i.pz, %._crit_edge104 ] ; 3 uses
-  %i.ks = phi ptr [ undef, %.lr.ph109 ], [ %i.py, %._crit_edge104 ] ; 3 uses
-  %i.kt = getelementptr inbounds nuw i8, ptr %.0106, i64 8
+  %i.ks = phi ptr [ %i.gx, %.lr.ph109 ], [ %i.wc, %._crit_edge104 ] ; 14 uses
+  %i.kt = getelementptr inbounds nuw i8, ptr %i.ks, i64 8
   call void @llvm.lifetime.start.p0(ptr nonnull %30) #26
-  %i.ku = getelementptr inbounds nuw i8, ptr %.0106, i64 56
+  %i.ku = getelementptr inbounds nuw i8, ptr %i.ks, i64 56
   %i.kv = load i64, ptr %i.ku, align 8, !tbaa !97
-  %i.kw = getelementptr inbounds nuw i8, ptr %.0106, i64 64 ; 4 uses
+  %i.kw = getelementptr inbounds nuw i8, ptr %i.ks, i64 64 ; 4 uses
   %i.kx = load i64, ptr %i.kw, align 8, !tbaa !99
   %i.ky = add i64 %i.kx, -1
-  %i.kz = getelementptr inbounds nuw i8, ptr %.0106, i64 72 ; 2 uses
+  %i.kz = getelementptr inbounds nuw i8, ptr %i.ks, i64 72 ; 2 uses
   %i.la = load i32, ptr %i.kz, align 8, !tbaa !98
   %i.lb = zext nneg i32 %i.la to i64
   %i.lc = shl i64 %i.ky, %i.lb
@@ -270,7 +267,7 @@ _ZNSt14_Optional_baseIN4llvm13ConstantRangeELb0ELb0EED2Ev.exit: ; preds = %bb.y,
   %i.lx = add i64 %i.lw, -1
   %i.ly = call noundef ptr @_ZN4llvm11ConstantInt3getEPNS_11IntegerTypeEmbb(ptr noundef %i.lv, i64 noundef %i.lx, i1 noundef zeroext false, i1 noundef zeroext false) #26 ; 6 uses
   store ptr %i.ly, ptr %i.hi, align 8, !tbaa !371
-  %i.lz = getelementptr inbounds nuw i8, ptr %.0106, i64 48 ; 2 uses
+  %i.lz = getelementptr inbounds nuw i8, ptr %i.ks, i64 48 ; 2 uses
   %i.ma = load i64, ptr %i.lz, align 8, !tbaa !109 ; 2 uses
   %i.mb = load i64, ptr %i.kw, align 8, !tbaa !99 ; 3 uses
   %i.mc = icmp eq i64 %i.ma, %i.mb
@@ -293,9 +290,9 @@ bb.af:                                            ; preds = %_ZNSt14_Optional_ba
 
 bb.ag:                                            ; preds = %bb.af
   store i32 2, ptr %30, align 8, !tbaa !362
-  %i.mk = getelementptr inbounds nuw i8, ptr %.0106, i64 32
+  %i.mk = getelementptr inbounds nuw i8, ptr %i.ks, i64 32
   %i.ml = load ptr, ptr %i.mk, align 8, !tbaa !110 ; 2 uses
-  %i.mm = getelementptr inbounds nuw i8, ptr %.0106, i64 16 ; 2 uses
+  %i.mm = getelementptr inbounds nuw i8, ptr %i.ks, i64 16 ; 2 uses
   %.not8297 = icmp eq ptr %i.ml, %i.mm
   br i1 %.not8297, label %bb.ah, label %.lr.ph
 
@@ -502,7 +499,7 @@ _ZNSt8_Rb_treeImmSt9_IdentityImESt4lessImESaImEE20_Reuse_or_alloc_nodeC2ERS5_.ex
   store ptr %i.ph, ptr %i.pc, align 8, !tbaa !123
   %i.pj = getelementptr inbounds i8, ptr %.val.i, i64 -40 ; 2 uses
   store i64 0, ptr %i.pj, align 8, !tbaa !109
-  %i.pk = getelementptr inbounds nuw i8, ptr %.0106, i64 24
+  %i.pk = getelementptr inbounds nuw i8, ptr %i.ks, i64 24
   %i.pl = load ptr, ptr %i.pk, align 8, !tbaa !100 ; 2 uses
   %.not5.i.i.i = icmp eq ptr %i.pl, null
   br i1 %.not5.i.i.i, label %bb.at, label %bb.aq
@@ -558,12 +555,12 @@ _ZN12_GLOBAL__N_120LowerTypeTestsModule15createByteArrayERKN4llvm14lowertypetest
   br label %bb.au
 
 bb.au:                                            ; preds = %bb.ah, %._crit_edge, %_ZN12_GLOBAL__N_120LowerTypeTestsModule15createByteArrayERKN4llvm14lowertypetests10BitSetInfoE.exit, %bb.ae
-  %i.py = phi ptr [ %i.ks, %bb.ae ], [ %i.ks, %_ZN12_GLOBAL__N_120LowerTypeTestsModule15createByteArrayERKN4llvm14lowertypetests10BitSetInfoE.exit ], [ %i.mu, %._crit_edge ], [ %i.ks, %bb.ah ] ; 4 uses
-  %i.pz = phi ptr [ %33, %bb.ae ], [ %i.my, %_ZN12_GLOBAL__N_120LowerTypeTestsModule15createByteArrayERKN4llvm14lowertypetests10BitSetInfoE.exit ], [ %33, %._crit_edge ], [ %33, %bb.ah ] ; 2 uses
-  %i.qa = phi ptr [ %32, %bb.ae ], [ %i.mv, %_ZN12_GLOBAL__N_120LowerTypeTestsModule15createByteArrayERKN4llvm14lowertypetests10BitSetInfoE.exit ], [ %32, %._crit_edge ], [ %32, %bb.ah ] ; 2 uses
+  %i.py = phi ptr [ undef, %bb.ae ], [ undef, %_ZN12_GLOBAL__N_120LowerTypeTestsModule15createByteArrayERKN4llvm14lowertypetests10BitSetInfoE.exit ], [ %i.mu, %._crit_edge ], [ undef, %bb.ah ] ; 3 uses
+  %i.pz = phi ptr [ undef, %bb.ae ], [ %i.my, %_ZN12_GLOBAL__N_120LowerTypeTestsModule15createByteArrayERKN4llvm14lowertypetests10BitSetInfoE.exit ], [ undef, %._crit_edge ], [ undef, %bb.ah ]
+  %i.qa = phi ptr [ undef, %bb.ae ], [ %i.mv, %_ZN12_GLOBAL__N_120LowerTypeTestsModule15createByteArrayERKN4llvm14lowertypetests10BitSetInfoE.exit ], [ undef, %._crit_edge ], [ undef, %bb.ah ]
   %i.qb = phi i32 [ %i.me, %bb.ae ], [ 1, %_ZN12_GLOBAL__N_120LowerTypeTestsModule15createByteArrayERKN4llvm14lowertypetests10BitSetInfoE.exit ], [ 2, %._crit_edge ], [ 0, %bb.ah ] ; 5 uses
   %.052 = phi ptr [ null, %bb.ae ], [ %i.oz, %_ZN12_GLOBAL__N_120LowerTypeTestsModule15createByteArrayERKN4llvm14lowertypetests10BitSetInfoE.exit ], [ null, %._crit_edge ], [ null, %bb.ah ] ; 2 uses
-  %.val.i.i63 = load ptr, ptr %.0106, align 8     ; 3 uses
+  %.val.i.i63 = load ptr, ptr %i.ks, align 8      ; 3 uses
   %i.qc = load ptr, ptr %i.hu, align 8, !tbaa !547, !noalias !2412 ; 3 uses
   %i.qd = load ptr, ptr %i.hv, align 8, !tbaa !548, !noalias !2412 ; 3 uses
   %i.qe = load i32, ptr %i.hw, align 4, !tbaa !546, !noalias !2412 ; 4 uses
@@ -622,12 +619,12 @@ bb.aw:                                            ; preds = %.lr.ph.i.i.i66
 bb.ax:                                            ; preds = %.loopexit.i.i
   %i.rl = shl i32 %i.qe, 1
   call fastcc void @_ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_8MetadataEN12_GLOBAL__N_120LowerTypeTestsModule14TypeIdUserInfoENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S6_EEEES3_S6_S8_SB_E4growEj(ptr noundef nonnull align 1 dereferenceable(1) %i.hu, i32 noundef %i.rl)
-  %.val5.i.i.i = load ptr, ptr %.0106, align 8
+  %.val5.i.i.i = load ptr, ptr %i.ks, align 8
   call fastcc void @_ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_8MetadataEN12_GLOBAL__N_120LowerTypeTestsModule14TypeIdUserInfoENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S6_EEEES3_S6_S8_SB_E15LookupBucketForIS3_EEbRKT_RPSB_(ptr noundef nonnull align 1 dereferenceable(1) %i.hu, ptr %.val5.i.i.i, ptr noundef nonnull align 8 dereferenceable(8) %i.a)
   %.pre.i.i.i65 = load ptr, ptr %i.a, align 8, !tbaa !733
   %.val4.i.pre.i.i = load ptr, ptr %i.hv, align 8, !tbaa !548
   %.val7.i.pre.i.i = load ptr, ptr %i.hu, align 8, !tbaa !547
-  %.pre.i.i = load ptr, ptr %.0106, align 8, !tbaa !425
+  %.pre.i.i = load ptr, ptr %i.ks, align 8, !tbaa !425
   br label %_ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_8MetadataEN12_GLOBAL__N_120LowerTypeTestsModule14TypeIdUserInfoENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S6_EEEES3_S6_S8_SB_E22findBucketForInsertionIS3_EEPSB_RKT_SF_.exit.i.i
 
 _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_8MetadataEN12_GLOBAL__N_120LowerTypeTestsModule14TypeIdUserInfoENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S6_EEEES3_S6_S8_SB_E22findBucketForInsertionIS3_EEPSB_RKT_SF_.exit.i.i: ; preds = %bb.ax, %.loopexit.i.i
@@ -665,7 +662,7 @@ _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_8MetadataEN12_GLOBAL__N_120LowerTypeTest
   br i1 %i.se, label %bb.ay, label %bb.bm
 
 bb.ay:                                            ; preds = %_ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_8MetadataEN12_GLOBAL__N_120LowerTypeTestsModule14TypeIdUserInfoENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S6_EEEES3_S6_S8_SB_EixERKS3_.exit
-  %i.sf = load ptr, ptr %.0106, align 8, !tbaa !425
+  %i.sf = load ptr, ptr %i.ks, align 8, !tbaa !425
   %i.sg = call { ptr, i64 } @_ZNK4llvm8MDString9getStringEv(ptr noundef nonnull align 8 dereferenceable(16) %i.sf) #26 ; 2 uses
   %i.sh = extractvalue { ptr, i64 } %i.sg, 0      ; 7 uses
   %i.si = extractvalue { ptr, i64 } %i.sg, 1      ; 7 uses
@@ -1006,14 +1003,14 @@ bb.bm:                                            ; preds = %_ZN12_GLOBAL__N_120
 
 ._crit_edge104:                                   ; preds = %bb.bo, %bb.bm
   call void @llvm.lifetime.end.p0(ptr nonnull %30) #26
-  %i.wc = getelementptr inbounds nuw i8, ptr %.0106, i64 80 ; 2 uses
+  %i.wc = getelementptr inbounds nuw i8, ptr %i.ks, i64 80 ; 2 uses
   %.not = icmp eq ptr %i.wc, %i.ha
   br i1 %.not, label %._crit_edge110, label %bb.y
 
 .lr.ph103:                                        ; preds = %bb.bm, %bb.bo
   %.sroa.075.0101 = phi ptr [ %i.wh, %bb.bo ], [ %i.vz, %bb.bm ] ; 2 uses
   %i.wd = load ptr, ptr %.sroa.075.0101, align 8, !tbaa !479 ; 3 uses
-  %i.we = load ptr, ptr %.0106, align 8, !tbaa !425
+  %i.we = load ptr, ptr %i.ks, align 8, !tbaa !425
   %i.wf = call fastcc noundef ptr @_ZN12_GLOBAL__N_120LowerTypeTestsModule17lowerTypeTestCallEPN4llvm8MetadataEPNS1_8CallInstERKNS0_14TypeIdLoweringE(ptr noundef nonnull align 8 dereferenceable(201) %0, ptr noundef %i.we, ptr noundef %i.wd, ptr noundef nonnull align 8 dereferenceable(56) %30) ; 2 uses
   %.not56 = icmp eq ptr %i.wf, null
   br i1 %.not56, label %bb.bo, label %bb.bn
