@@ -187,7 +187,7 @@ target triple = "x86_64-unknown-linux-gnu"
 @164 = private unnamed_addr constant [8 x i8] c"TypeName", align 1
 @165 = private unnamed_addr constant [14 x i8] c"classification", align 1
 @switch.table._RNvXsn_NtCs7SkU8gPisFf_4redb5typesNtB5_18TypeClassificationNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt = private unnamed_addr constant [3 x i8] c"\08\0B\09", align 8
-@switch.table._RNvXsn_NtCs7SkU8gPisFf_4redb5typesNtB5_18TypeClassificationNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.169 = private unnamed_addr constant [3 x ptr] [ptr @160, ptr @161, ptr @162], align 8
+@switch.table._RNvXsn_NtCs7SkU8gPisFf_4redb5typesNtB5_18TypeClassificationNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.170 = private unnamed_addr constant [3 x ptr] [ptr @160, ptr @161, ptr @162], align 8
 
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvMNtCsQbU2fm3lSD_3xet5errorNtB3_8XetError5otherReEB5_(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) %0, ptr noalias nofree noundef nonnull readonly captures(none) %1, i64 noundef %2) unnamed_addr #0 personality ptr @rust_eh_personality {
@@ -590,7 +590,7 @@ bb.y:                                             ; preds = %.split13, %.split, 
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc void @_RNvMNtNtCs7SkU8gPisFf_4redb10tree_store13btree_mutatorINtB2_12MutateHelperReNtNtB4_15table_tree_base23InternalTableDefinitionE13insert_helperCsQbU2fm3lSD_3xet(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 16 captures(none) dereferenceable(256) %0, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(40) %1, ptr noalias nofree noundef nonnull align 8 captures(address) dead_on_return dereferenceable(32) %2, i128 noundef %3, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %4, i64 noundef range(i64 0, -9223372036854775808) %5, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %6, i64 noundef range(i64 0, -9223372036854775808) %7) unnamed_addr #0 personality ptr @rust_eh_personality {
+define internal fastcc void @_RNvMNtNtCs7SkU8gPisFf_4redb10tree_store13btree_mutatorINtB2_12MutateHelperReNtNtB4_15table_tree_base23InternalTableDefinitionE13insert_helperCsQbU2fm3lSD_3xet(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 16 captures(none) dereferenceable(256) %0, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(40) %1, ptr noalias nofree noundef nonnull align 8 captures(address) dead_on_return dereferenceable(32) %2, <2 x i64> noundef %.retyped, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %3, i64 noundef range(i64 0, -9223372036854775808) %4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %5, i64 noundef range(i64 0, -9223372036854775808) %6) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [16 x i8], align 8                ; 5 uses
   %i.b = alloca [16 x i8], align 8                ; 5 uses
@@ -734,7 +734,7 @@ bb.c:                                             ; preds = %bb.a
   %i.da = trunc nuw i8 %.sroa.0225.0 to i1
   br i1 %i.da, label %.thread, label %.thread399
 
-bb.d:                                             ; preds = %.invoke, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs7SkU8gPisFf_4redb10tree_store10btree_base11AccessGuardNtNtBG_15table_tree_base23InternalTableDefinitionEECsQbU2fm3lSD_3xet.exit.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTINtNtCsexYYUdYSQU6_5alloc3vec3VechENtNtNtNtCs7SkU8gPisFf_4redb10tree_store10page_store4base10PageNumberoEECsQbU2fm3lSD_3xet.exit.i362, %bb.fz, %bb.fw, %bb.fu, %bb.ft, %bb.fs, %bb.fh, %bb.fa, %bb.ey, %bb.eu, %bb.ar, %bb.ao, %bb.n, %bb.m, %bb.k, %bb.j, %bb.h, %bb.g, %bb.f, %bb.c
+bb.d:                                             ; preds = %.invoke, %bb.fz, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs7SkU8gPisFf_4redb10tree_store10btree_base11AccessGuardNtNtBG_15table_tree_base23InternalTableDefinitionEECsQbU2fm3lSD_3xet.exit.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTINtNtCsexYYUdYSQU6_5alloc3vec3VechENtNtNtNtCs7SkU8gPisFf_4redb10tree_store10page_store4base10PageNumberoEECsQbU2fm3lSD_3xet.exit.i362, %bb.fw, %bb.fu, %bb.ft, %bb.fs, %bb.fh, %bb.fa, %bb.ey, %bb.eu, %bb.ar, %bb.ao, %bb.n, %bb.m, %bb.k, %bb.j, %bb.h, %bb.g, %bb.f, %bb.c
   %.sroa.0225.1 = phi i8 [ 1, %bb.f ], [ 1, %bb.n ], [ 1, %bb.fu ], [ 1, %bb.ft ], [ 1, %bb.fa ], [ 0, %bb.fh ], [ 1, %bb.ey ], [ %.sroa.0225.18, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs7SkU8gPisFf_4redb10tree_store10btree_base11AccessGuardNtNtBG_15table_tree_base23InternalTableDefinitionEECsQbU2fm3lSD_3xet.exit.i ], [ 1, %bb.eu ], [ 1, %bb.ar ], [ 0, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTINtNtCsexYYUdYSQU6_5alloc3vec3VechENtNtNtNtCs7SkU8gPisFf_4redb10tree_store10page_store4base10PageNumberoEECsQbU2fm3lSD_3xet.exit.i362 ], [ 1, %.invoke ], [ 1, %bb.ao ], [ 1, %bb.fz ], [ 1, %bb.fw ], [ 1, %bb.m ], [ 1, %bb.k ], [ 1, %bb.j ], [ 1, %bb.h ], [ 1, %bb.g ], [ 1, %bb.fs ], [ 1, %bb.c ]
   %i.db = landingpad { ptr, i32 }
           cleanup
@@ -753,7 +753,7 @@ bb.g:                                             ; preds = %bb.b
           to label %bb.h unwind label %bb.d
 
 bb.h:                                             ; preds = %bb.g
-  %i.dc = invoke { i64, i1 } @_RINvMs7_NtNtCs7SkU8gPisFf_4redb10tree_store10btree_baseNtB6_12LeafAccessor8positionReECsQbU2fm3lSD_3xet(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %i.cu, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %4, i64 noundef %5)
+  %i.dc = invoke { i64, i1 } @_RINvMs7_NtNtCs7SkU8gPisFf_4redb10tree_store10btree_baseNtB6_12LeafAccessor8positionReECsQbU2fm3lSD_3xet(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %i.cu, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %3, i64 noundef %4)
           to label %bb.i unwind label %bb.d
 
 bb.i:                                             ; preds = %bb.h
@@ -804,7 +804,7 @@ bb.n:                                             ; preds = %bb.l
           to label %bb.o unwind label %bb.d
 
 bb.o:                                             ; preds = %bb.n
-  invoke void @_RNvMs8_NtNtCs7SkU8gPisFf_4redb10tree_store10btree_baseNtB5_11LeafBuilder4push(ptr noalias nofree noundef nonnull align 8 dereferenceable(88) %i.ct, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %4, i64 noundef %5, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %6, i64 noundef %7)
+  invoke void @_RNvMs8_NtNtCs7SkU8gPisFf_4redb10tree_store10btree_baseNtB5_11LeafBuilder4push(ptr noalias nofree noundef nonnull align 8 dereferenceable(88) %i.ct, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %3, i64 noundef %4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %5, i64 noundef %6)
           to label %bb.q unwind label %bb.am
 
 bb.p:                                             ; preds = %bb.q
@@ -864,13 +864,13 @@ bb.v:                                             ; preds = %bb.u
   %i.ef = getelementptr inbounds nuw i8, ptr %i.co, i64 48
   store i64 %i.ee, ptr %i.ef, align 8
   %i.eg = getelementptr inbounds nuw i8, ptr %i.co, i64 56
-  store i64 %7, ptr %i.eg, align 8
+  store i64 %6, ptr %i.eg, align 8
   %i.eh = icmp eq i64 %i.dd, 0
   br i1 %i.eh, label %bb.w, label %bb.x
 
 bb.w:                                             ; preds = %bb.v
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j)
-  invoke void @_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsQbU2fm3lSD_3xet(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.j, i64 noundef %5, i1 noundef zeroext false, i64 noundef 1, i64 noundef 1)
+  invoke void @_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsQbU2fm3lSD_3xet(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.j, i64 noundef %4, i1 noundef zeroext false, i64 noundef 1, i64 noundef 1)
           to label %bb.z unwind label %bb.y
 
 bb.x:                                             ; preds = %bb.v
@@ -898,43 +898,38 @@ bb.aa:                                            ; preds = %bb.z
 
 bb.ab:                                            ; preds = %bb.z
   %i.ep = load ptr, ptr %i.en, align 8, !nonnull !11, !noundef !11 ; 2 uses
-  %i.eq = icmp samesign ule i64 %5, %i.em
+  %i.eq = icmp samesign ule i64 %4, %i.em
   call void @llvm.assume(i1 %i.eq)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j)
-  %.not324 = icmp eq i64 %5, 0
-  br i1 %.not324, label %8, label %10
+  %.not324 = icmp eq i64 %4, 0
+  br i1 %.not324, label %bb.ac, label %8
 
-8:                                                ; preds = %10, %bb.ab
-  %9 = getelementptr inbounds nuw i8, ptr %2, i64 16
+bb.ac:                                            ; preds = %8, %bb.ab
+  %7 = getelementptr inbounds nuw i8, ptr %2, i64 16
   %.sroa.022.sroa.0.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 120
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %.sroa.022.sroa.0.sroa.7.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(12) %9, i64 12, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %.sroa.022.sroa.0.sroa.7.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(12) %7, i64 12, i1 false)
   %.sroa.022.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 160
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %.sroa.022.sroa.6.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(64) %i.co, i64 64, i1 false)
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 240
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(12) %.sroa.7.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(12) %.sroa.5.0..sroa_idx, i64 12, i1 false)
-  br label %bb.ac
-
-10:                                               ; preds = %bb.ab
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.ep, ptr nonnull align 1 %4, i64 %5, i1 false)
-  br label %8
-
-bb.ac:                                            ; preds = %bb.ah, %8
-  %.sink574 = phi i64 [ %i.ex, %bb.ah ], [ %i.em, %8 ]
-  %.sink573 = phi ptr [ %i.fc, %bb.ah ], [ %i.ep, %8 ]
-  %.sink572 = phi i64 [ %i.et, %bb.ah ], [ %5, %8 ]
-  %.sink571 = phi i128 [ 999, %bb.ah ], [ %3, %8 ]
-  %.sink = phi i128 [ %3, %bb.ah ], [ 999, %8 ]
   store i64 -1, ptr %0, align 16
   %.sroa.036.sroa.4.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 96
-  store i64 %.sink574, ptr %.sroa.036.sroa.4.0..sroa_idx.a, align 16
+  store i64 %i.em, ptr %.sroa.036.sroa.4.0..sroa_idx.a, align 16
   %.sroa.036.sroa.5.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 104
-  store ptr %.sink573, ptr %.sroa.036.sroa.5.0..sroa_idx.a, align 8
+  store ptr %i.ep, ptr %.sroa.036.sroa.5.0..sroa_idx.a, align 8
   %.sroa.036.sroa.6.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 112
-  store i64 %.sink572, ptr %.sroa.036.sroa.6.0..sroa_idx.a, align 16
+  store i64 %4, ptr %.sroa.036.sroa.6.0..sroa_idx.a, align 16
   %.sroa.036.sroa.9.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 144
-  store i128 %.sink571, ptr %.sroa.036.sroa.9.0..sroa_idx.a, align 16
+  store <2 x i64> %.retyped, ptr %.sroa.036.sroa.9.0..sroa_idx.a, align 16
   %.sroa.637.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 224
-  store i128 %.sink, ptr %.sroa.637.0..sroa_idx.a, align 16
+  store i128 999, ptr %.sroa.637.0..sroa_idx.a, align 16
+  br label %9
+
+8:                                                ; preds = %bb.ab
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.ep, ptr nonnull align 1 %3, i64 %4, i1 false)
+  br label %bb.ac
+
+9:                                                ; preds = %bb.ah, %bb.ac
   call void @llvm.lifetime.end.p0(ptr nonnull %i.co)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cp)
   br label %bb.aj
@@ -985,13 +980,24 @@ bb.ah:                                            ; preds = %bb.ai, %bb.ag
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %.sroa.036.sroa.7.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(12) %.sroa.5.0..sroa_idx, i64 12, i1 false)
   %.sroa.036.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 160
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %.sroa.036.sroa.10.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(64) %i.co, i64 64, i1 false)
-  br label %bb.ac
+  store i64 -1, ptr %0, align 16
+  %.sroa.036.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 96
+  store i64 %i.ex, ptr %.sroa.036.sroa.4.0..sroa_idx, align 16
+  %.sroa.036.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 104
+  store ptr %i.fc, ptr %.sroa.036.sroa.5.0..sroa_idx, align 8
+  %.sroa.036.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 112
+  store i64 %i.et, ptr %.sroa.036.sroa.6.0..sroa_idx, align 16
+  %.sroa.036.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 144
+  store i128 999, ptr %.sroa.036.sroa.9.0..sroa_idx, align 16
+  %.sroa.637.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 224
+  store <2 x i64> %.retyped, ptr %.sroa.637.0..sroa_idx, align 16
+  br label %9
 
 bb.ai:                                            ; preds = %bb.ag
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.fc, ptr nonnull align 1 %i.er, i64 %i.et, i1 false)
   br label %bb.ah
 
-bb.aj:                                            ; preds = %bb.ac, %bb.s
+bb.aj:                                            ; preds = %9, %bb.s
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cs)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ct)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cu)
@@ -1024,7 +1030,7 @@ bb.an:                                            ; preds = %bb.m
   br i1 %or.cond, label %bb.ao, label %bb.ar
 
 bb.ao:                                            ; preds = %bb.an
-  %i.fl = invoke noundef zeroext i1 @_RINvMsb_NtNtCs7SkU8gPisFf_4redb10tree_store10btree_baseNtB6_11LeafMutator31sufficient_insert_inplace_spaceNtNtNtB8_10page_store4base8PageImplECsQbU2fm3lSD_3xet(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %2, i64 noundef %i.dd, i1 noundef zeroext %i.de, i64 noundef 0, i64 undef, i64 noundef 0, i64 undef, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %4, i64 noundef %5, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %6, i64 noundef %7)
+  %i.fl = invoke noundef zeroext i1 @_RINvMsb_NtNtCs7SkU8gPisFf_4redb10tree_store10btree_baseNtB6_11LeafMutator31sufficient_insert_inplace_spaceNtNtNtB8_10page_store4base8PageImplECsQbU2fm3lSD_3xet(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %2, i64 noundef %i.dd, i1 noundef zeroext %i.de, i64 noundef 0, i64 undef, i64 noundef 0, i64 undef, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %3, i64 noundef %4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %5, i64 noundef %6)
           to label %bb.ap unwind label %bb.d
 
 bb.ap:                                            ; preds = %bb.ao
@@ -1078,10 +1084,10 @@ bb.at:                                            ; preds = %bb.as
   br label %.invoke559
 
 .invoke559:                                       ; preds = %.lr.ph513.split.us, %bb.at
-  %i.fz = phi ptr [ %i.fv, %bb.at ], [ %4, %.lr.ph513.split.us ]
-  %i.ga = phi i64 [ %i.fw, %bb.at ], [ %5, %.lr.ph513.split.us ]
-  %i.gb = phi ptr [ %i.fx, %bb.at ], [ %6, %.lr.ph513.split.us ]
-  %i.gc = phi i64 [ %i.fy, %bb.at ], [ %7, %.lr.ph513.split.us ]
+  %i.fz = phi ptr [ %i.fv, %bb.at ], [ %3, %.lr.ph513.split.us ]
+  %i.ga = phi i64 [ %i.fw, %bb.at ], [ %4, %.lr.ph513.split.us ]
+  %i.gb = phi ptr [ %i.fx, %bb.at ], [ %5, %.lr.ph513.split.us ]
+  %i.gc = phi i64 [ %i.fy, %bb.at ], [ %6, %.lr.ph513.split.us ]
   invoke void @_RNvMs8_NtNtCs7SkU8gPisFf_4redb10tree_store10btree_baseNtB5_11LeafBuilder4push(ptr noalias nofree noundef nonnull align 8 dereferenceable(88) %i.ce, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.fz, i64 noundef %i.ga, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.gb, i64 noundef %i.gc)
           to label %bb.au unwind label %.loopexit.split.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -1104,7 +1110,7 @@ bb.av:                                            ; preds = %bb.aw, %._crit_edge
           to label %bb.ay unwind label %.loopexit.split.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.aw:                                            ; preds = %._crit_edge514
-  invoke void @_RNvMs8_NtNtCs7SkU8gPisFf_4redb10tree_store10btree_baseNtB5_11LeafBuilder4push(ptr noalias nofree noundef nonnull align 8 dereferenceable(88) %i.ce, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %4, i64 noundef %5, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %6, i64 noundef %7)
+  invoke void @_RNvMs8_NtNtCs7SkU8gPisFf_4redb10tree_store10btree_baseNtB5_11LeafBuilder4push(ptr noalias nofree noundef nonnull align 8 dereferenceable(88) %i.ce, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %3, i64 noundef %4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %5, i64 noundef %6)
           to label %bb.av unwind label %.loopexit.split.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.ax:                                            ; preds = %bb.az, %bb.ba, %bb.el
@@ -1507,7 +1513,7 @@ bb.el:                                            ; preds = %bb.eg
 bb.em:                                            ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionTINtNtCsexYYUdYSQU6_5alloc3vec3VechENtNtNtNtCs7SkU8gPisFf_4redb10tree_store10page_store4base10PageNumberoEEECsQbU2fm3lSD_3xet.exit366, %bb.cn
   %.sroa.0.sroa.0.sroa.13.sroa.10.2 = phi i128 [ 999, %bb.cn ], [ %.sroa.0.sroa.0.sroa.13.sroa.10.0.copyload150, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionTINtNtCsexYYUdYSQU6_5alloc3vec3VechENtNtNtNtCs7SkU8gPisFf_4redb10tree_store10page_store4base10PageNumberoEEECsQbU2fm3lSD_3xet.exit366 ]
   %.sroa.0.sroa.0.sroa.10.2 = phi i64 [ %.sroa.0.sroa.0.sroa.10.0, %bb.cn ], [ %.sroa.0.sroa.0.sroa.10.0.copyload112, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionTINtNtCsexYYUdYSQU6_5alloc3vec3VechENtNtNtNtCs7SkU8gPisFf_4redb10tree_store10page_store4base10PageNumberoEEECsQbU2fm3lSD_3xet.exit366 ]
-  %.sroa.0.sroa.17.2 = phi i64 [ %7, %bb.cn ], [ %.sroa.0.sroa.17.0.copyload107, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionTINtNtCsexYYUdYSQU6_5alloc3vec3VechENtNtNtNtCs7SkU8gPisFf_4redb10tree_store10page_store4base10PageNumberoEEECsQbU2fm3lSD_3xet.exit366 ]
+  %.sroa.0.sroa.17.2 = phi i64 [ %6, %bb.cn ], [ %.sroa.0.sroa.17.0.copyload107, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionTINtNtCsexYYUdYSQU6_5alloc3vec3VechENtNtNtNtCs7SkU8gPisFf_4redb10tree_store10page_store4base10PageNumberoEEECsQbU2fm3lSD_3xet.exit366 ]
   %.sroa.0.sroa.16.2 = phi i64 [ %.sroa.0.sroa.16.0, %bb.cn ], [ %.sroa.0.sroa.16.0.copyload103, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionTINtNtCsexYYUdYSQU6_5alloc3vec3VechENtNtNtNtCs7SkU8gPisFf_4redb10tree_store10page_store4base10PageNumberoEEECsQbU2fm3lSD_3xet.exit366 ]
   %.sroa.22.0 = phi i32 [ undef, %bb.cn ], [ %.sroa.22.0.copyload15, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionTINtNtCsexYYUdYSQU6_5alloc3vec3VechENtNtNtNtCs7SkU8gPisFf_4redb10tree_store10page_store4base10PageNumberoEEECsQbU2fm3lSD_3xet.exit366 ]
   %.sroa.16.2 = phi i128 [ 999, %bb.cn ], [ %.sroa.16.0.copyload12, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionTINtNtCsexYYUdYSQU6_5alloc3vec3VechENtNtNtNtCs7SkU8gPisFf_4redb10tree_store10page_store4base10PageNumberoEEECsQbU2fm3lSD_3xet.exit366 ]
@@ -1561,7 +1567,7 @@ bb.eo:                                            ; preds = %bb.cs, %_RINvNtCskK
           to label %.body363 unwind label %bb.ak
 
 bb.ep:                                            ; preds = %.lr.ph513.split
-  invoke void @_RNvMs8_NtNtCs7SkU8gPisFf_4redb10tree_store10btree_baseNtB5_11LeafBuilder4push(ptr noalias nofree noundef nonnull align 8 dereferenceable(88) %i.ce, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %4, i64 noundef %5, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %6, i64 noundef %7)
+  invoke void @_RNvMs8_NtNtCs7SkU8gPisFf_4redb10tree_store10btree_baseNtB5_11LeafBuilder4push(ptr noalias nofree noundef nonnull align 8 dereferenceable(88) %i.ce, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %3, i64 noundef %4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %5, i64 noundef %6)
           to label %.thread453 unwind label %.loopexit.split.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .thread453:                                       ; preds = %bb.ep, %.lr.ph513.split
@@ -1738,7 +1744,7 @@ bb.fk:                                            ; preds = %bb.fi
           to label %bb.fl unwind label %bb.fj
 
 bb.fl:                                            ; preds = %bb.fk
-  invoke void @_RNvMsb_NtNtCs7SkU8gPisFf_4redb10tree_store10btree_baseNtB5_11LeafMutator6insert(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.cg, i64 noundef %i.dd, i1 noundef zeroext %i.de, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %4, i64 noundef %5, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %6, i64 noundef %7)
+  invoke void @_RNvMsb_NtNtCs7SkU8gPisFf_4redb10tree_store10btree_baseNtB5_11LeafMutator6insert(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.cg, i64 noundef %i.dd, i1 noundef zeroext %i.de, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %3, i64 noundef %4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %5, i64 noundef %6)
           to label %bb.fm unwind label %bb.fj
 
 bb.fm:                                            ; preds = %bb.fl
@@ -1771,7 +1777,7 @@ bb.fp:                                            ; preds = %bb.fo
   %.sroa.676.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 208
   store i64 %i.ns, ptr %.sroa.676.0..sroa_idx, align 16
   %.sroa.777.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 216
-  store i64 %7, ptr %.sroa.777.0..sroa_idx, align 8
+  store i64 %6, ptr %.sroa.777.0..sroa_idx, align 8
   %.sroa.878.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 224
   store i128 999, ptr %.sroa.878.0..sroa_idx, align 16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cf)
@@ -1802,7 +1808,7 @@ bb.fs:                                            ; preds = %bb.b
 
 bb.ft:                                            ; preds = %bb.fs
   call void @llvm.lifetime.start.p0(ptr nonnull %i.as)
-  invoke void @_RINvMsc_NtNtCs7SkU8gPisFf_4redb10tree_store10btree_baseINtB6_14BranchAccessorNtNtNtB8_10page_store4base8PageImplE13child_for_keyReECsQbU2fm3lSD_3xet(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.as, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.au, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %4, i64 noundef %5)
+  invoke void @_RINvMsc_NtNtCs7SkU8gPisFf_4redb10tree_store10btree_baseINtB6_14BranchAccessorNtNtNtB8_10page_store4base8PageImplE13child_for_keyReECsQbU2fm3lSD_3xet(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.as, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.au, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %3, i64 noundef %4)
           to label %bb.fu unwind label %bb.d
 
 bb.fu:                                            ; preds = %bb.ft
@@ -1822,7 +1828,7 @@ bb.fv:                                            ; preds = %bb.fu
 
 bb.fw:                                            ; preds = %bb.fv
   %i.nx = getelementptr inbounds nuw i8, ptr %i.ar, i64 16
-  %11 = load i128, ptr %i.nx, align 16, !noundef !11
+  %10 = load <2 x i64>, ptr %i.nx, align 16, !noundef !11
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ar)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aq)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6158)
@@ -1862,7 +1868,7 @@ bb.fz:                                            ; preds = %bb.fx
   store ptr %i.oc, ptr %i.an, align 8
   %.sroa.6164.0..sroa_idx165 = getelementptr inbounds nuw i8, ptr %i.an, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.6164.0..sroa_idx165, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.6164, i64 24, i1 false)
-  invoke fastcc void @_RNvMNtNtCs7SkU8gPisFf_4redb10tree_store13btree_mutatorINtB2_12MutateHelperReNtNtB4_15table_tree_base23InternalTableDefinitionE13insert_helperCsQbU2fm3lSD_3xet(ptr noalias nofree noundef align 16 captures(none) dereferenceable(256) %i.ap, ptr noalias nofree noundef align 8 dereferenceable(40) %1, ptr noalias nofree noundef align 8 captures(address) dereferenceable(32) %i.an, i128 noundef %11, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %4, i64 noundef %5, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %6, i64 noundef %7)
+  invoke fastcc void @_RNvMNtNtCs7SkU8gPisFf_4redb10tree_store13btree_mutatorINtB2_12MutateHelperReNtNtB4_15table_tree_base23InternalTableDefinitionE13insert_helperCsQbU2fm3lSD_3xet(ptr noalias nofree noundef align 16 captures(none) dereferenceable(256) %i.ap, ptr noalias nofree noundef align 8 dereferenceable(40) %1, ptr noalias nofree noundef align 8 captures(address) dereferenceable(32) %i.an, <2 x i64> noundef %10, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %3, i64 noundef %4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %5, i64 noundef %6)
           to label %bb.ga unwind label %bb.d
 
 bb.ga:                                            ; preds = %bb.fz
@@ -2265,7 +2271,7 @@ bb.i:                                             ; preds = %bb.h
   %i.bg = getelementptr inbounds nuw i8, ptr %1, i64 40
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.s, ptr noundef nonnull align 8 dereferenceable(12) %i.bg, i64 12, i1 false), !noalias !2505
   %i.bh = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %3 = load i128, ptr %i.bh, align 16, !noalias !2505, !noundef !11
+  %3 = load <2 x i64>, ptr %i.bh, align 16, !noalias !2505, !noundef !11
   %i.bi = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.bj = load i64, ptr %i.bi, align 16, !noalias !2505, !noundef !11
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r), !noalias !2504
@@ -2318,7 +2324,7 @@ bb.n:                                             ; preds = %bb.m
   %.val88.i = load ptr, ptr %i.br, align 8, !noalias !2504, !nonnull !11, !noundef !11
   %i.bs = getelementptr inbounds nuw i8, ptr %i.n, i64 16
   %.val89.i = load i64, ptr %i.bs, align 8, !noalias !2504, !noundef !11
-  invoke fastcc void @_RNvMNtNtCs7SkU8gPisFf_4redb10tree_store13btree_mutatorINtB2_12MutateHelperReNtNtB4_15table_tree_base23InternalTableDefinitionE13insert_helperCsQbU2fm3lSD_3xet(ptr noalias nofree noundef align 16 captures(none) dereferenceable(256) %i.q, ptr noalias nofree noundef nonnull readonly align 8 dereferenceable(40) %i.w, ptr noalias nofree noundef align 8 captures(address) dereferenceable(32) %i.p, i128 noundef %3, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.0.val, i64 noundef %.8.val, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.val88.i, i64 noundef %.val89.i)
+  invoke fastcc void @_RNvMNtNtCs7SkU8gPisFf_4redb10tree_store13btree_mutatorINtB2_12MutateHelperReNtNtB4_15table_tree_base23InternalTableDefinitionE13insert_helperCsQbU2fm3lSD_3xet(ptr noalias nofree noundef align 16 captures(none) dereferenceable(256) %i.q, ptr noalias nofree noundef nonnull readonly align 8 dereferenceable(40) %i.w, ptr noalias nofree noundef align 8 captures(address) dereferenceable(32) %i.p, <2 x i64> noundef %3, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.0.val, i64 noundef %.8.val, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.val88.i, i64 noundef %.val89.i)
           to label %bb.o unwind label %bb.az, !noalias !2508
 
 bb.o:                                             ; preds = %bb.n
@@ -2721,7 +2727,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !3181, !noundef !11
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsn_NtCs7SkU8gPisFf_4redb5typesNtB5_18TypeClassificationNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.169, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsn_NtCs7SkU8gPisFf_4redb5typesNtB5_18TypeClassificationNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt.170, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCskKLDkoKarTP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext)
   ret i1 %i.d

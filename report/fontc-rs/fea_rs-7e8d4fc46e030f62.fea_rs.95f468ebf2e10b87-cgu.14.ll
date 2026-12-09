@@ -1,9 +1,9 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/fontc-rs/original/fea_rs-7e8d4fc46e030f62.fea_rs.95f468ebf2e10b87-cgu.14?download=true
 inline.NumInlined: 882
 inline.NumDeleted: 362
-loop-unroll.NumCompletelyUnrolled: 8
+loop-unroll.NumCompletelyUnrolled: 9
 loop-unroll.NumRuntimeUnrolled: 18
-loop-unroll.NumUnrolled: 26
+loop-unroll.NumUnrolled: 27
 begin_hunk_0_@_RNvNtNtCscScJTt9VrQp_6fea_rs10token_tree7rewrite28expect_ignore_rule_statement:bb.a
   br label %bb.y
 
@@ -205,9 +205,10 @@ bb.b:                                             ; preds = %.lr.ph
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc noundef zeroext i1 @_RNvNtNtCscScJTt9VrQp_6fea_rs5parse7grammar25eat_ignore_statement_item(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %1) unnamed_addr #0 {
+define internal fastcc noundef zeroext i1 @_RNvNtNtCscScJTt9VrQp_6fea_rs5parse7grammar25eat_ignore_statement_item(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %.retyped) unnamed_addr #0 {
 bb.a:
-  %i.a = or i128 %1, 16384                        ; 4 uses
+  %1 = bitcast <2 x i64> %.retyped to i128
+  %i.a = or i128 %1, 16384                        ; 2 uses
   %i.b = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph19eat_glyph_name_like(ptr noalias nofree noundef align 8 dereferenceable(304) %0)
   br i1 %i.b, label %.preheader17.preheader, label %bb.b
 
@@ -216,10 +217,12 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.c, label %.preheader17.preheader, label %.split
 
 .split:                                           ; preds = %bb.b
-  %i.d = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %i.a)
+  %2 = bitcast i128 %i.a to <2 x i64>
+  %i.d = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, <2 x i64> noundef %2)
   br i1 %i.d, label %.preheader17.preheader, label %.loopexit
 
 .preheader17.preheader:                           ; preds = %bb.b, %bb.a, %.split
+  %3 = bitcast i128 %i.a to <2 x i64>             ; 3 uses
   br label %.preheader17
 
 .loopexit:                                        ; preds = %.split15, %.split
@@ -238,7 +241,7 @@ bb.c:                                             ; preds = %.preheader17
   br label %.preheader17
 
 .split14:                                         ; preds = %bb.c
-  %i.g = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %i.a)
+  %i.g = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, <2 x i64> noundef %3)
   br i1 %i.g, label %.preheader17.backedge, label %bb.d
 
 bb.d:                                             ; preds = %.split14
@@ -254,7 +257,7 @@ bb.e:                                             ; preds = %.preheader
   br i1 %i.j, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit9, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.k = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %i.a) ; 0 uses
+  %i.k = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, <2 x i64> noundef %3) ; 0 uses
   br label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit9
 
 _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit9: ; preds = %.preheader, %bb.e, %bb.f
@@ -276,13 +279,14 @@ bb.g:                                             ; preds = %.loopexit16
   br label %.loopexit16
 
 .split15:                                         ; preds = %bb.g
-  %i.o = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %i.a)
+  %i.o = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, <2 x i64> noundef %3)
   br i1 %i.o, label %.loopexit16.backedge, label %.loopexit
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc void @_RNvNtNtCscScJTt9VrQp_6fea_rs5parse7grammar25lookup_block_or_reference(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %1) unnamed_addr #0 {
+define internal fastcc void @_RNvNtNtCscScJTt9VrQp_6fea_rs5parse7grammar25lookup_block_or_reference(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %.retyped) unnamed_addr #0 {
 bb.a:
+  %1 = bitcast <2 x i64> %.retyped to i128        ; 2 uses
   %i.a = alloca [16 x i8], align 16               ; 4 uses
   %i.b = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser7matchesNtNtNtB7_5lexer6lexeme4KindEB9_(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(304) %0, i64 noundef 0, i16 noundef 31)
   br i1 %i.b, label %bb.c, label %bb.b, !prof !13
@@ -329,9 +333,9 @@ bb.k:                                             ; preds = %bb.h, %bb.j, %bb.i,
   ret void
 
 bb.l:                                             ; preds = %bb.e, %bb.c
-  %2 = or i128 %1, 5192613771185024793023659483594752
+  %2 = or <2 x i64> %.retyped, <i64 -7466809800697839616, i64 281492156579847>
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  store i128 %2, ptr %i.a, align 16, !noalias !1969
+  store <2 x i64> %2, ptr %i.a, align 16, !noalias !1969
   call void @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser7in_nodeuNCNvNtNtB7_7grammar7feature12lookup_block0EB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 163, ptr noundef nonnull align 16 %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   br label %bb.k
@@ -340,8 +344,9 @@ bb.l:                                             ; preds = %bb.e, %bb.c
 ; Function Attrs: nonlazybind uwtable
 define hidden noundef zeroext i1 @_RNvNtNtCscScJTt9VrQp_6fea_rs5parse7grammar26expect_ignore_pattern_body(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %1) unnamed_addr #0 {
 bb.a:
-  %i.a = tail call noundef i128 @_RNvMNtNtNtCscScJTt9VrQp_6fea_rs5parse5lexer9token_setNtB2_8TokenSet3add(i128 noundef %1, i16 noundef 12) ; 4 uses
-  %i.b = tail call fastcc noundef zeroext i1 @_RNvNtNtCscScJTt9VrQp_6fea_rs5parse7grammar25eat_ignore_statement_item(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %i.a) ; 2 uses
+  %i.a = tail call noundef i128 @_RNvMNtNtNtCscScJTt9VrQp_6fea_rs5parse5lexer9token_setNtB2_8TokenSet3add(i128 noundef %1, i16 noundef 12) ; 3 uses
+  %2 = bitcast i128 %i.a to <2 x i64>             ; 2 uses
+  %i.b = tail call fastcc noundef zeroext i1 @_RNvNtNtCscScJTt9VrQp_6fea_rs5parse7grammar25eat_ignore_statement_item(ptr noalias nofree noundef align 8 dereferenceable(304) %0, <2 x i64> noundef %2) ; 2 uses
   br i1 %i.b, label %.preheader, label %bb.b
 
 .preheader:                                       ; preds = %bb.a
@@ -361,7 +366,7 @@ bb.c:                                             ; preds = %._crit_edge, %bb.b
   br label %bb.c
 
 .lr.ph:                                           ; preds = %.preheader, %.lr.ph
-  %i.e = tail call fastcc noundef zeroext i1 @_RNvNtNtCscScJTt9VrQp_6fea_rs5parse7grammar25eat_ignore_statement_item(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %i.a) ; 0 uses
+  %i.e = tail call fastcc noundef zeroext i1 @_RNvNtNtCscScJTt9VrQp_6fea_rs5parse7grammar25eat_ignore_statement_item(ptr noalias nofree noundef align 8 dereferenceable(304) %0, <2 x i64> noundef %2) ; 0 uses
   %i.f = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser3eatNtNtNtB7_5lexer6lexeme4KindEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 14)
   br i1 %i.f, label %.lr.ph, label %._crit_edge
 }
@@ -414,7 +419,7 @@ bb.h:                                             ; preds = %bb.f
   br i1 %i.l, label %bb.k, label %bb.j
 
 bb.i:                                             ; preds = %bb.f
-  call fastcc void @_RNvNtNtCscScJTt9VrQp_6fea_rs5parse7grammar25lookup_block_or_reference(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef 2251936447332352)
+  call fastcc void @_RNvNtNtCscScJTt9VrQp_6fea_rs5parse7grammar25lookup_block_or_reference(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef <i64 2251936447332352, i64 0>)
   br label %_RNvNtNtCscScJTt9VrQp_6fea_rs5parse7grammar17top_level_element.exit
 
 bb.j:                                             ; preds = %bb.h
@@ -463,7 +468,7 @@ bb.t:                                             ; preds = %bb.r
 
 bb.u:                                             ; preds = %bb.r
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !1976
-  store i128 2251936447332352, ptr %i.b, align 16, !noalias !1977
+  store <2 x i64> <i64 2251936447332352, i64 0>, ptr %i.b, align 16, !noalias !1977
   call void @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser7in_nodeuNCNvNtNtB7_7grammar5glyph22named_glyph_class_decl0EB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 171, ptr noundef nonnull align 16 %i.b)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !1976
   br label %_RNvNtNtCscScJTt9VrQp_6fea_rs5parse7grammar17top_level_element.exit
@@ -503,7 +508,7 @@ bb.y:                                             ; preds = %bb.v
 
 bb.z:                                             ; preds = %bb.x
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !1976
-  store i128 2251936447332352, ptr %i.a, align 16, !noalias !1978
+  store <2 x i64> <i64 2251936447332352, i64 0>, ptr %i.a, align 16, !noalias !1978
   call void @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser7in_nodeuNCNvNtB7_7grammar16value_record_def0EB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 161, ptr noundef nonnull align 16 %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !1976
   br label %_RNvNtNtCscScJTt9VrQp_6fea_rs5parse7grammar17top_level_element.exit
@@ -545,10 +550,10 @@ bb.d:                                             ; preds = %bb.a, %bb.b, %bb.c
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos13gpos_ligature(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %1) unnamed_addr #0 {
+define internal fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos13gpos_ligature(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %.retyped) unnamed_addr #0 {
 bb.a:
   %i.a = alloca [16 x i8], align 16               ; 3 uses
-  store i128 %1, ptr %i.a, align 16
+  store <2 x i64> %.retyped, ptr %i.a, align 16
   %i.b = tail call { ptr, i64 } @_RNvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB4_6Parser7nth_raw(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(304) %0, i64 noundef 0) ; 2 uses
   %i.c = extractvalue { ptr, i64 } %i.b, 1
   %i.d = icmp eq i64 %i.c, 8
@@ -566,7 +571,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 
 bb.d:                                             ; preds = %bb.b
   %i.h = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser9eat_remapNtNtNtB7_5lexer6lexeme4KindEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 1, i16 noundef 121) ; 0 uses
-  %2 = or i128 %1, 549789368320
+  %1 = or <2 x i64> %.retyped, <i64 549789368320, i64 0>
   %i.i = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph19eat_glyph_name_like(ptr noalias nofree noundef align 8 dereferenceable(304) %0)
   br i1 %i.i, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit, label %bb.e
 
@@ -575,7 +580,7 @@ bb.e:                                             ; preds = %bb.d
   br i1 %i.j, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.k = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %2) ; 0 uses
+  %i.k = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, <2 x i64> noundef %1) ; 0 uses
   br label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit
 
 _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit: ; preds = %bb.d, %bb.e, %bb.f
@@ -605,10 +610,11 @@ bb.g:                                             ; preds = %.lr.ph
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos13gpos_mark_to_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %1) unnamed_addr #0 {
+define internal fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos13gpos_mark_to_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %.retyped) unnamed_addr #0 {
 bb.a:
   %i.a = alloca [16 x i8], align 16               ; 7 uses
   %i.b = alloca [16 x i8], align 16               ; 5 uses
+  %1 = bitcast <2 x i64> %.retyped to i128
   %i.c = or i128 %1, 549789368320
   %i.d = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph19eat_glyph_name_like(ptr noalias nofree noundef align 8 dereferenceable(304) %0)
   br i1 %i.d, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit, label %bb.b
@@ -618,12 +624,13 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.e, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.f = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %i.c) ; 0 uses
+  %2 = bitcast i128 %i.c to <2 x i64>
+  %i.f = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, <2 x i64> noundef %2) ; 0 uses
   br label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit
 
 _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit: ; preds = %bb.a, %bb.b, %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
-  store i128 %1, ptr %i.b, align 16, !noalias !1983
+  store <2 x i64> %.retyped, ptr %i.b, align 16, !noalias !1983
   %i.g = tail call { i64, i16 } @_RNvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB4_6Parser3nth(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(304) %0, i64 noundef 0)
   %i.h = extractvalue { i64, i16 } %i.g, 1
   %i.i = icmp eq i16 %i.h, 25
@@ -643,7 +650,7 @@ _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos11anchor_mark.exit: ; preds = 
   call void @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser7in_nodeuNCNvNtNtB7_7grammar4gpos11anchor_mark0EB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 158, ptr noundef nonnull align 16 %i.b)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  store i128 %1, ptr %i.a, align 16, !noalias !1984
+  store <2 x i64> %.retyped, ptr %i.a, align 16, !noalias !1984
   %i.m = call { i64, i16 } @_RNvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB4_6Parser3nth(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(304) %0, i64 noundef 0)
   %i.n = extractvalue { i64, i16 } %i.m, 1
   %i.o = icmp eq i16 %i.n, 25
@@ -667,7 +674,7 @@ _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos11anchor_mark.exit7: ; preds =
   call void @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser7in_nodeuNCNvNtNtB7_7grammar4gpos11anchor_mark0EB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 158, ptr noundef nonnull align 16 %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  store i128 %1, ptr %i.a, align 16, !noalias !1984
+  store <2 x i64> %.retyped, ptr %i.a, align 16, !noalias !1984
   %i.t = call { i64, i16 } @_RNvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB4_6Parser3nth(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(304) %0, i64 noundef 0)
   %i.u = extractvalue { i64, i16 } %i.t, 1
   %i.v = icmp eq i16 %i.u, 25
@@ -675,8 +682,9 @@ _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos11anchor_mark.exit7: ; preds =
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc noundef range(i16 141, 143) i16 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos17finish_chain_rule(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %1) unnamed_addr #0 {
+define internal fastcc noundef range(i16 141, 143) i16 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos17finish_chain_rule(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %.retyped) unnamed_addr #0 {
 bb.a:
+  %1 = bitcast <2 x i64> %.retyped to i128        ; 6 uses
   %i.a = or i128 %1, 2315255824                   ; 3 uses
   %i.b = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph19eat_glyph_name_like(ptr noalias nofree noundef align 8 dereferenceable(304) %0)
   br i1 %i.b, label %.preheader14.preheader, label %bb.b
@@ -686,10 +694,12 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.c, label %.preheader14.preheader, label %.split
 
 .split:                                           ; preds = %bb.b
-  %i.d = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %i.a)
+  %2 = bitcast i128 %i.a to <2 x i64>
+  %i.d = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, <2 x i64> noundef %2)
   br i1 %i.d, label %.preheader14.preheader, label %.loopexit15
 
 .preheader14.preheader:                           ; preds = %bb.b, %bb.a, %.split
+  %3 = bitcast i128 %i.a to <2 x i64>
   br label %.preheader14
 
 .loopexit15:                                      ; preds = %.split10, %.split
@@ -700,7 +710,11 @@ bb.b:                                             ; preds = %bb.a
 
 .preheader13:                                     ; preds = %.loopexit15
   %i.h = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser3eatNtNtNtB7_5lexer6lexeme4KindEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 27)
-  br i1 %i.h, label %.lr.ph17, label %._crit_edge
+  br i1 %i.h, label %.lr.ph8, label %._crit_edge
+
+.lr.ph8:                                          ; preds = %.preheader13
+  %4 = bitcast i128 %i.a to <2 x i64>
+  br label %.lr.ph17
 
 .preheader14:                                     ; preds = %.preheader14.backedge, %.preheader14.preheader
   %i.i = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph19eat_glyph_name_like(ptr noalias nofree noundef align 8 dereferenceable(304) %0)
@@ -714,7 +728,7 @@ bb.c:                                             ; preds = %.preheader14
   br label %.preheader14
 
 .split10:                                         ; preds = %bb.c
-  %i.k = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %i.a)
+  %i.k = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, <2 x i64> noundef %3)
   br i1 %i.k, label %.preheader14.backedge, label %.loopexit15
 
 bb.d:                                             ; preds = %.loopexit15
@@ -735,13 +749,13 @@ bb.f:                                             ; preds = %._crit_edge
   br i1 %i.m, label %.preheader.preheader, label %.split11
 
 .split11:                                         ; preds = %bb.f
-  %i.n = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %1)
+  %i.n = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, <2 x i64> noundef %.retyped)
   br i1 %i.n, label %.preheader.preheader, label %.loopexit
 
 .preheader.preheader:                             ; preds = %bb.f, %._crit_edge, %.split11
   br label %.preheader
 
-.lr.ph17:                                         ; preds = %.preheader13, %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit8
+.lr.ph17:                                         ; preds = %.lr.ph8, %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit8
   %i.o = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser3eatNtNtNtB7_5lexer6lexeme4KindEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 31)
   br i1 %i.o, label %bb.g, label %bb.j
 
@@ -775,7 +789,7 @@ bb.i:                                             ; preds = %.preheader
   br label %.preheader
 
 .split12:                                         ; preds = %bb.i
-  %i.v = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %1)
+  %i.v = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, <2 x i64> noundef %.retyped)
   br i1 %i.v, label %.preheader.backedge, label %.loopexit
 
 bb.j:                                             ; preds = %.lr.ph17
@@ -791,7 +805,7 @@ bb.k:                                             ; preds = %_RNvNtNtNtCscScJTt9
   br i1 %i.y, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit8, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  %i.z = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %i.a) ; 0 uses
+  %i.z = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, <2 x i64> noundef %4) ; 0 uses
   br label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit8
 
 _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit8: ; preds = %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos10eat_lookup.exit9.thread, %bb.k, %bb.l
@@ -812,7 +826,7 @@ _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos10eat_lookup.exit9: ; preds = 
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos17gpos_mark_to_base(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %1) unnamed_addr #0 {
+define internal fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos17gpos_mark_to_base(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %.retyped) unnamed_addr #0 {
 bb.a:
   %i.a = tail call { ptr, i64 } @_RNvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB4_6Parser7nth_raw(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(304) %0, i64 noundef 0) ; 2 uses
   %i.b = extractvalue { ptr, i64 } %i.a, 1
@@ -831,20 +845,22 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 
 bb.d:                                             ; preds = %bb.b
   %i.g = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser9eat_remapNtNtNtB7_5lexer6lexeme4KindEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 1, i16 noundef 122) ; 0 uses
-  tail call fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos13gpos_mark_to_(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %1)
+  tail call fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos13gpos_mark_to_(ptr noalias nofree noundef align 8 dereferenceable(304) %0, <2 x i64> noundef %.retyped)
   ret void
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos9gpos_rule(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %1) unnamed_addr #0 {
+define internal fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos9gpos_rule(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %.retyped) unnamed_addr #0 {
 bb.a:
+  %1 = bitcast <2 x i64> %.retyped to i128
   tail call void @_RNvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB4_6Parser10eat_trivia(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0)
   tail call void @_RNvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB4_6Parser10start_node(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 141)
   %i.a = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser7matchesNtNtNtB7_5lexer6lexeme4KindEB9_(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(304) %0, i64 noundef 0, i16 noundef 47)
   br i1 %i.a, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %2 = or i128 %1, 4096                           ; 17 uses
+  %2 = or <2 x i64> %.retyped, <i64 4096, i64 0>  ; 9 uses
+  %3 = bitcast <2 x i64> %2 to i128               ; 10 uses
   %i.b = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser3eatNtNtNtB7_5lexer6lexeme4KindEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 44)
   %i.c = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser3eatNtNtNtB7_5lexer6lexeme4KindEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 60) ; 2 uses
   br i1 %i.b, label %bb.h, label %bb.g
@@ -893,7 +909,7 @@ bb.l:                                             ; preds = %bb.j
   br i1 %i.i, label %.preheader.preheader.i.i, label %bb.m, !prof !13
 
 .preheader.preheader.i.i:                         ; preds = %bb.l
-  %i.j = or i128 %1, 33558528                     ; 2 uses
+  %i.j = or i128 %3, 33554432                     ; 2 uses
   %i.k = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph19eat_glyph_name_like(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0)
   br i1 %i.k, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos12gpos_cursive.exit.i, label %bb.n
 
@@ -906,12 +922,13 @@ bb.n:                                             ; preds = %.preheader.preheade
   br i1 %i.l, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos12gpos_cursive.exit.i, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  %i.m = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %i.j) ; 0 uses
+  %4 = bitcast i128 %i.j to <2 x i64>
+  %i.m = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %4) ; 0 uses
   br label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos12gpos_cursive.exit.i
 
 _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos12gpos_cursive.exit.i: ; preds = %bb.o, %bb.n, %.preheader.preheader.i.i
   %i.n = tail call noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7metrics6anchor(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %i.j) ; 0 uses
-  %i.o = tail call noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7metrics6anchor(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %2) ; 0 uses
+  %i.o = tail call noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7metrics6anchor(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %3) ; 0 uses
   %i.p = tail call noundef zeroext i1 @_RNvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB4_6Parser11expect_semi(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0) ; 0 uses
   br label %_RNvNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos9gpos_rule9gpos_body.exit
 
@@ -930,7 +947,7 @@ bb.r:                                             ; preds = %bb.q
   unreachable
 
 _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos17gpos_mark_to_mark.exit.i: ; preds = %bb.q
-  tail call fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos13gpos_mark_to_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %2)
+  tail call fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos13gpos_mark_to_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %2)
   br label %_RNvNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos9gpos_rule9gpos_body.exit
 
 bb.s:                                             ; preds = %bb.p
@@ -946,7 +963,7 @@ bb.t:                                             ; preds = %bb.s, %bb.p
   br i1 %i.z, label %bb.v, label %bb.w
 
 bb.u:                                             ; preds = %bb.s
-  tail call fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos17gpos_mark_to_base(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %2)
+  tail call fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos17gpos_mark_to_base(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %2)
   br label %_RNvNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos9gpos_rule9gpos_body.exit
 
 bb.v:                                             ; preds = %bb.t
@@ -964,20 +981,20 @@ bb.x:                                             ; preds = %bb.w
   br i1 %i.ae, label %bb.aa, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit.i.i
 
 _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit.i.i: ; preds = %bb.x
-  %i.af = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %2)
+  %i.af = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %2)
   br i1 %i.af, label %bb.aa, label %bb.z
 
 bb.y:                                             ; preds = %bb.v
-  tail call fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos13gpos_ligature(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %2)
+  tail call fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos13gpos_ligature(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %2)
   br label %_RNvNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos9gpos_rule9gpos_body.exit
 
 bb.z:                                             ; preds = %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit.i.i
-  tail call void @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser11err_recoverReNtNtNtB7_5lexer9token_set8TokenSetEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @54, i64 noundef 29, i128 noundef %2)
-  tail call void @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser9eat_untilNtNtNtB7_5lexer9token_set8TokenSetEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %2)
+  tail call void @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser11err_recoverReNtNtNtB7_5lexer9token_set8TokenSetEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @54, i64 noundef 29, i128 noundef %3)
+  tail call void @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser9eat_untilNtNtNtB7_5lexer9token_set8TokenSetEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %3)
   br label %_RNvNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos9gpos_rule9gpos_body.exit
 
 bb.aa:                                            ; preds = %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit.i.i, %bb.x, %bb.w
-  %i.ag = tail call noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7metrics16eat_value_record(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %2)
+  %i.ag = tail call noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7metrics16eat_value_record(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %3)
   %i.ah = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph19eat_glyph_name_like(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0)
   br i1 %i.ah, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit, label %bb.ab
 
@@ -986,7 +1003,7 @@ bb.ab:                                            ; preds = %bb.aa
   br i1 %i.ai, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit, label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab
-  %i.aj = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %2)
+  %i.aj = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %2)
   br label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit
 
 _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit: ; preds = %bb.aa, %bb.ab, %bb.ac
@@ -1000,11 +1017,11 @@ bb.ae:                                            ; preds = %_RNvNtNtNtCscScJTt9
   br i1 %.sroa.0.0.i1, label %bb.aj, label %bb.ai
 
 bb.af:                                            ; preds = %bb.ag, %bb.ad
-  %i.ak = tail call fastcc noundef i16 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos17finish_chain_rule(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %2)
+  %i.ak = tail call fastcc noundef i16 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos17finish_chain_rule(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %2)
   br label %_RNvNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos9gpos_rule9gpos_body.exit
 
 bb.ag:                                            ; preds = %bb.ad
-  %i.al = tail call noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7metrics16eat_value_record(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %2)
+  %i.al = tail call noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7metrics16eat_value_record(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %3)
   br i1 %i.al, label %bb.ah, label %bb.af
 
 bb.ah:                                            ; preds = %bb.ag
@@ -1016,7 +1033,7 @@ bb.ai:                                            ; preds = %bb.ae
   br label %_RNvNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos9gpos_rule9gpos_body.exit
 
 bb.aj:                                            ; preds = %bb.ae
-  %i.ao = tail call noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7metrics16eat_value_record(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %2) ; 0 uses
+  %i.ao = tail call noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7metrics16eat_value_record(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %3) ; 0 uses
   %i.ap = tail call noundef zeroext i1 @_RNvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB4_6Parser11expect_semi(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0) ; 0 uses
   br label %_RNvNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos9gpos_rule9gpos_body.exit
 
@@ -1033,11 +1050,11 @@ bb.am:                                            ; preds = %bb.al
   br i1 %i.ar, label %bb.an, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit.i1.i
 
 _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit.i1.i: ; preds = %bb.am
-  %i.as = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %2)
+  %i.as = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %2)
   br i1 %i.as, label %bb.an, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph27expect_glyph_or_glyph_class.exit3.i
 
 _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph27expect_glyph_or_glyph_class.exit3.i: ; preds = %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit.i1.i
-  tail call void @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser11err_recoverReNtNtNtB7_5lexer9token_set8TokenSetEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @54, i64 noundef 29, i128 noundef %2)
+  tail call void @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser11err_recoverReNtNtNtB7_5lexer9token_set8TokenSetEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @54, i64 noundef 29, i128 noundef %3)
   br label %_RNvNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos9gpos_rule9gpos_body.exit
 
 bb.an:                                            ; preds = %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit.i1.i, %bb.am, %bb.al
@@ -1049,15 +1066,15 @@ bb.ao:                                            ; preds = %bb.an
   br i1 %i.au, label %bb.ap, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit.i4.i
 
 _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit.i4.i: ; preds = %bb.ao
-  %i.av = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %2)
+  %i.av = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %2)
   br i1 %i.av, label %bb.ap, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph27expect_glyph_or_glyph_class.exit6.i
 
 _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph27expect_glyph_or_glyph_class.exit6.i: ; preds = %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit.i4.i
-  tail call void @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser11err_recoverReNtNtNtB7_5lexer9token_set8TokenSetEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @54, i64 noundef 29, i128 noundef %2)
+  tail call void @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser11err_recoverReNtNtNtB7_5lexer9token_set8TokenSetEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @54, i64 noundef 29, i128 noundef %3)
   br label %_RNvNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos9gpos_rule9gpos_body.exit
 
 bb.ap:                                            ; preds = %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit.i4.i, %bb.ao, %bb.an
-  %i.aw = tail call noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7metrics19expect_value_record(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %2)
+  %i.aw = tail call noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7metrics19expect_value_record(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %3)
   br i1 %i.aw, label %bb.aq, label %_RNvNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos9gpos_rule9gpos_body.exit
 
 bb.aq:                                            ; preds = %bb.ap
@@ -1373,8 +1390,9 @@ bb.z:                                             ; preds = %bb.x, %bb.y, %_RNvN
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %1) unnamed_addr #0 {
+define internal fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %.retyped) unnamed_addr #0 {
 bb.a:
+  %1 = bitcast <2 x i64> %.retyped to i128
   %i.a = alloca [16 x i8], align 16               ; 4 uses
   %i.b = alloca [48 x i8], align 8                ; 4 uses
   %i.c = alloca [16 x i8], align 16               ; 4 uses
@@ -1519,7 +1537,8 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.b, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph32eat_named_or_unnamed_glyph_class.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.c = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %1)
+  %2 = bitcast i128 %1 to <2 x i64>
+  %i.c = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, <2 x i64> noundef %2)
   br label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph32eat_named_or_unnamed_glyph_class.exit
 
 _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph32eat_named_or_unnamed_glyph_class.exit: ; preds = %bb.c, %bb.b, %bb.a
@@ -1922,7 +1941,8 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.b, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit.thread, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit
 
 _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit: ; preds = %bb.b
-  %i.c = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %1)
+  %2 = bitcast i128 %1 to <2 x i64>
+  %i.c = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, <2 x i64> noundef %2)
   br i1 %i.c, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit.thread, label %bb.c
 
 bb.c:                                             ; preds = %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph24eat_glyph_or_glyph_class.exit
@@ -2169,7 +2189,8 @@ bb.a:
   br i1 %i.a, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %1)
+  %2 = bitcast i128 %1 to <2 x i64>
+  %i.b = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, <2 x i64> noundef %2)
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -2184,7 +2205,8 @@ bb.a:
   br i1 %i.a, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph32eat_named_or_unnamed_glyph_class.exit.thread, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph32eat_named_or_unnamed_glyph_class.exit
 
 _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph32eat_named_or_unnamed_glyph_class.exit: ; preds = %bb.a
-  %i.b = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %1)
+  %2 = bitcast i128 %1 to <2 x i64>
+  %i.b = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, <2 x i64> noundef %2)
   br i1 %i.b, label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph32eat_named_or_unnamed_glyph_class.exit.thread, label %bb.b
 
 bb.b:                                             ; preds = %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph32eat_named_or_unnamed_glyph_class.exit
@@ -2261,6 +2283,7 @@ bb.a:
   %i.s = extractvalue { i64, i16 } %i.r, 1
   %i.t = tail call noundef i16 @_RNvMs_NtNtNtCscScJTt9VrQp_6fea_rs5parse5lexer6lexemeNtB4_4Kind13to_token_kind(i16 noundef %i.s)
   %trunc = trunc nuw i16 %i.t to i8
+  %3 = bitcast i128 %1 to <2 x i64>               ; 5 uses
   switch i8 %trunc, label %.split [
     i8 12, label %bb.b
     i8 27, label %bb.c
@@ -2321,9 +2344,9 @@ bb.b:                                             ; preds = %bb.a
   br label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7feature15pos_or_sub_rule.exit
 
 bb.c:                                             ; preds = %bb.a
-  %3 = or i128 %1, 2251936447332352
+  %4 = or <2 x i64> %3, <i64 2251936447332352, i64 0>
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
-  store i128 %3, ptr %i.k, align 16, !noalias !2056
+  store <2 x i64> %4, ptr %i.k, align 16, !noalias !2056
   call void @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser7in_nodeuNCNvNtNtB7_7grammar5glyph22named_glyph_class_decl0EB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 171, ptr noundef nonnull align 16 %i.k)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k)
   br label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7feature15pos_or_sub_rule.exit
@@ -2380,7 +2403,7 @@ bb.j:                                             ; preds = %bb.g
   ]
 
 bb.k:                                             ; preds = %bb.g
-  tail call fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos9gpos_rule(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %1)
+  tail call fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos9gpos_rule(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %3)
   br label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7feature15pos_or_sub_rule.exit
 
 bb.l:                                             ; preds = %bb.g, %bb.g
@@ -2392,7 +2415,7 @@ bb.m:                                             ; preds = %bb.i
   br label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7feature15pos_or_sub_rule.exit
 
 bb.n:                                             ; preds = %bb.i
-  tail call fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos9gpos_rule(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %1)
+  tail call fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos9gpos_rule(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %3)
   br label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7feature15pos_or_sub_rule.exit
 
 bb.o:                                             ; preds = %bb.j
@@ -2400,7 +2423,7 @@ bb.o:                                             ; preds = %bb.j
   br label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7feature15pos_or_sub_rule.exit
 
 bb.p:                                             ; preds = %bb.j
-  tail call fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos9gpos_rule(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %1)
+  tail call fastcc void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gpos9gpos_rule(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %3)
   br label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7feature15pos_or_sub_rule.exit
 
 bb.q:                                             ; preds = %bb.j
@@ -2491,7 +2514,7 @@ _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7feature15pos_or_sub_rule.exit: ; p
   ret i1 %i.aw
 
 bb.ad:                                            ; preds = %bb.d
-  tail call fastcc void @_RNvNtNtCscScJTt9VrQp_6fea_rs5parse7grammar25lookup_block_or_reference(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %1)
+  tail call fastcc void @_RNvNtNtCscScJTt9VrQp_6fea_rs5parse7grammar25lookup_block_or_reference(ptr noalias nofree noundef align 8 dereferenceable(304) %0, <2 x i64> noundef %3)
   br label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7feature15pos_or_sub_rule.exit
 
 bb.ae:                                            ; preds = %bb.d
@@ -2598,7 +2621,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.f, label %_RNvNvNtNtCscScJTt9VrQp_6fea_rs5parse7grammar10mark_class14glyph_or_class.exit.thread, label %bb.e
 
 _RNvNvNtNtCscScJTt9VrQp_6fea_rs5parse7grammar10mark_class14glyph_or_class.exit: ; preds = %bb.d
-  %i.g = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef 33554432)
+  %i.g = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef <i64 33554432, i64 0>)
   br i1 %i.g, label %_RNvNvNtNtCscScJTt9VrQp_6fea_rs5parse7grammar10mark_class14glyph_or_class.exit.thread, label %bb.e
 
 bb.e:                                             ; preds = %.split, %_RNvNvNtNtCscScJTt9VrQp_6fea_rs5parse7grammar10mark_class14glyph_or_class.exit
@@ -2894,7 +2917,8 @@ bb.e:                                             ; preds = %bb.c
   br label %bb.d
 
 bb.f:                                             ; preds = %bb.c
-  %i.i = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, i128 noundef %i.h) ; 0 uses
+  %2 = bitcast i128 %i.h to <2 x i64>
+  %i.i = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef align 8 dereferenceable(304) %0, <2 x i64> noundef %2) ; 0 uses
   br label %bb.d
 }
 
@@ -2910,9 +2934,13 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.b = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser3eatNtNtNtB9_10token_tree5token4KindEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 4)
-  br i1 %i.b, label %_RNvNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7feature10lookupflag22eat_named_lookup_value.exit.thread, label %.preheader.a
+  br i1 %i.b, label %_RNvNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7feature10lookupflag22eat_named_lookup_value.exit.thread, label %.preheader
 
-.preheader.a:                                     ; preds = %bb.c, %.preheader.backedge
+.preheader:                                       ; preds = %bb.c
+  %2 = bitcast i128 %1 to <2 x i64>
+  br label %.preheader.a
+
+.preheader.a:                                     ; preds = %.preheader.backedge, %.preheader
   %i.c = tail call { i64, i16 } @_RNvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB4_6Parser3nth(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(304) %0, i64 noundef 0)
   %i.d = extractvalue { i64, i16 } %i.c, 1
   %i.e = tail call noundef i16 @_RNvMs_NtNtNtCscScJTt9VrQp_6fea_rs5parse5lexer6lexemeNtB4_4Kind13to_token_kind(i16 noundef %i.d)
@@ -2939,7 +2967,7 @@ bb.e:                                             ; preds = %.preheader.a, %.pre
   br i1 %i.f, label %.preheader.backedge, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.g = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %1)
+  %i.g = tail call fastcc noundef zeroext i1 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar5glyph20eat_glyph_class_list(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %2)
   br i1 %i.g, label %.preheader.backedge, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
@@ -2974,8 +3002,10 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.c, %bb.d
   %.sroa.7.0 = phi i64 [ %i.e, %bb.d ], [ undef, %bb.c ]
   %.sroa.5.0 = phi i64 [ %i.d, %bb.d ], [ undef, %bb.c ]
-  %2 = or i128 %1, 147573952589676937216
-  %i.f = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser20expect_remap_recoverNtNtNtB7_5lexer9token_set8TokenSetB1f_EB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef 20769187434138129922501267905576962, i16 noundef 124, i128 noundef %2) ; 0 uses
+  %2 = bitcast i128 %1 to <2 x i64>               ; 3 uses
+  %3 = or <2 x i64> %2, <i64 524288, i64 8>
+  %4 = bitcast <2 x i64> %3 to i128
+  %i.f = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser20expect_remap_recoverNtNtNtB7_5lexer9token_set8TokenSetB1f_EB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef 20769187434138129922501267905576962, i16 noundef 124, i128 noundef %4) ; 0 uses
   %i.g = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser3eatNtNtNtB9_10token_tree5token4KindEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 66) ; 0 uses
   %i.h = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser6expectNtNtNtB9_10token_tree5token4KindEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 18) ; 0 uses
   br label %bb.f
@@ -3000,10 +3030,12 @@ bb.j:                                             ; preds = %bb.i
   br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.g, %bb.f, %bb.i, %bb.j
-  %3 = or i128 %1, 20769187434138129922501267905581058
-  %i.l = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser14expect_recoverNtNtNtB9_10token_tree5token4KindNtNtNtB7_5lexer9token_set8TokenSetEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 19, i128 noundef %3) ; 0 uses
-  %4 = or i128 %1, 4096
-  %i.m = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser20expect_remap_recoverNtNtNtB7_5lexer9token_set8TokenSetB1f_EB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef 20769187434138129922501267905576962, i16 noundef 124, i128 noundef %4) ; 0 uses
+  %5 = or <2 x i64> %2, <i64 4098, i64 1125899906842560>
+  %6 = bitcast <2 x i64> %5 to i128
+  %i.l = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser14expect_recoverNtNtNtB9_10token_tree5token4KindNtNtNtB7_5lexer9token_set8TokenSetEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 19, i128 noundef %6) ; 0 uses
+  %7 = or <2 x i64> %2, <i64 4096, i64 0>
+  %8 = bitcast <2 x i64> %7 to i128
+  %i.m = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser20expect_remap_recoverNtNtNtB7_5lexer9token_set8TokenSetB1f_EB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef 20769187434138129922501267905576962, i16 noundef 124, i128 noundef %8) ; 0 uses
   %i.n = tail call noundef zeroext i1 @_RNvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB4_6Parser11expect_semi(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0) ; 0 uses
   ret void
 }

@@ -205,17 +205,17 @@ begin_hunk_0
 @873 = private unnamed_addr constant <{ ptr, ptr }> <{ ptr inttoptr (i64 -1640759052453476675 to ptr), ptr inttoptr (i64 5039301119494043957 to ptr) }>, align 8, !guid !2593
 @874 = private unnamed_addr constant <{ ptr, ptr }> <{ ptr inttoptr (i64 -604323603932567398 to ptr), ptr inttoptr (i64 5344794030256500925 to ptr) }>, align 8, !guid !2593
 @switch.table._RNvMNtNtCs2g09Ig8GZd6_13polars_stream5nodes16dynamic_group_byNtB2_14DynamicGroupBy3new = private unnamed_addr constant [3 x ptr] [ptr @_RNvMs2_NtNtCs2Aa799EbAFJ_11polars_time7windows8durationNtB5_8Duration6add_ns, ptr @_RNvMs2_NtNtCs2Aa799EbAFJ_11polars_time7windows8durationNtB5_8Duration6add_us, ptr @_RNvMs2_NtNtCs2Aa799EbAFJ_11polars_time7windows8durationNtB5_8Duration6add_ms], align 8
-@switch.table._RNvMNtNtCs2g09Ig8GZd6_13polars_stream5nodes16dynamic_group_byNtB2_14DynamicGroupBy3new.651 = private unnamed_addr constant [3 x ptr] [ptr @_RNvMs2_NtNtCs2Aa799EbAFJ_11polars_time7windows8durationNtB5_8Duration15nte_duration_ns, ptr @_RNvMs2_NtNtCs2Aa799EbAFJ_11polars_time7windows8durationNtB5_8Duration15nte_duration_us, ptr @_RNvMs2_NtNtCs2Aa799EbAFJ_11polars_time7windows8durationNtB5_8Duration15nte_duration_ms], align 8
+@switch.table._RNvMNtNtCs2g09Ig8GZd6_13polars_stream5nodes16dynamic_group_byNtB2_14DynamicGroupBy3new.656 = private unnamed_addr constant [3 x ptr] [ptr @_RNvMs2_NtNtCs2Aa799EbAFJ_11polars_time7windows8durationNtB5_8Duration15nte_duration_ns, ptr @_RNvMs2_NtNtCs2Aa799EbAFJ_11polars_time7windows8durationNtB5_8Duration15nte_duration_us, ptr @_RNvMs2_NtNtCs2Aa799EbAFJ_11polars_time7windows8durationNtB5_8Duration15nte_duration_ms], align 8
 @switch.table._RNvXs1g_NtCscgRAwXFJnXP_4core3fmtRNtNtNtCs1LHh8CLbVkQ_11polars_core13chunked_array4cast11CastOptionsNtB6_5Debug3fmtCs2g09Ig8GZd6_13polars_stream = private unnamed_addr constant [3 x i8] c"\06\09\0B", align 8
-@switch.table._RNvXs1g_NtCscgRAwXFJnXP_4core3fmtRNtNtNtCs1LHh8CLbVkQ_11polars_core13chunked_array4cast11CastOptionsNtB6_5Debug3fmtCs2g09Ig8GZd6_13polars_stream.652 = private unnamed_addr constant [3 x ptr] [ptr @776, ptr @777, ptr @778], align 8
+@switch.table._RNvXs1g_NtCscgRAwXFJnXP_4core3fmtRNtNtNtCs1LHh8CLbVkQ_11polars_core13chunked_array4cast11CastOptionsNtB6_5Debug3fmtCs2g09Ig8GZd6_13polars_stream.657 = private unnamed_addr constant [3 x ptr] [ptr @776, ptr @777, ptr @778], align 8
 @switch.table._RNvXs4_NtNtNtCs1LHh8CLbVkQ_11polars_core9datatypes8temporal9time_unitNtB5_8TimeUnitNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt = private unnamed_addr constant [3 x i8] c"\0B\0C\0C", align 8
-@switch.table._RNvXs4_NtNtNtCs1LHh8CLbVkQ_11polars_core9datatypes8temporal9time_unitNtB5_8TimeUnitNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.654 = private unnamed_addr constant [3 x ptr] [ptr @625, ptr @626, ptr @627], align 8
+@switch.table._RNvXs4_NtNtNtCs1LHh8CLbVkQ_11polars_core9datatypes8temporal9time_unitNtB5_8TimeUnitNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.659 = private unnamed_addr constant [3 x ptr] [ptr @625, ptr @626, ptr @627], align 8
 @switch.table._RNvXs7_NtNtCs8774dFTUdNv_12polars_arrow9datatypes13physical_typeNtB5_11IntegerTypeNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt = private unnamed_addr constant [10 x i8] c"\04\05\05\05\06\05\06\06\06\07", align 8
-@switch.table._RNvXs7_NtNtCs8774dFTUdNv_12polars_arrow9datatypes13physical_typeNtB5_11IntegerTypeNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.655 = private unnamed_addr constant [10 x ptr] [ptr @542, ptr @543, ptr @544, ptr @545, ptr @546, ptr @547, ptr @548, ptr @549, ptr @550, ptr @551], align 8
+@switch.table._RNvXs7_NtNtCs8774dFTUdNv_12polars_arrow9datatypes13physical_typeNtB5_11IntegerTypeNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.660 = private unnamed_addr constant [10 x ptr] [ptr @542, ptr @543, ptr @544, ptr @545, ptr @546, ptr @547, ptr @548, ptr @549, ptr @550, ptr @551], align 8
 @switch.table._RNvXss_NtNtCsfISxE4fmY1Y_14polars_parquet7parquet14parquet_bridgeNtB5_11CompressionNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt = private unnamed_addr constant [8 x i8] c"\0C\06\04\03\06\03\04\06", align 8
-@switch.table._RNvXss_NtNtCsfISxE4fmY1Y_14polars_parquet7parquet14parquet_bridgeNtB5_11CompressionNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.656 = private unnamed_addr constant [8 x ptr] [ptr @860, ptr @861, ptr @862, ptr @863, ptr @864, ptr @865, ptr @866, ptr @867], align 8
+@switch.table._RNvXss_NtNtCsfISxE4fmY1Y_14polars_parquet7parquet14parquet_bridgeNtB5_11CompressionNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.661 = private unnamed_addr constant [8 x ptr] [ptr @860, ptr @861, ptr @862, ptr @863, ptr @864, ptr @865, ptr @866, ptr @867], align 8
 @switch.table._RNvXst_NtCs8774dFTUdNv_12polars_arrow9datatypesNtB5_8TimeUnitNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt = private unnamed_addr constant [4 x i8] c"\06\0B\0B\0A", align 8
-@switch.table._RNvXst_NtCs8774dFTUdNv_12polars_arrow9datatypesNtB5_8TimeUnitNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.657 = private unnamed_addr constant [4 x ptr] [ptr @868, ptr @869, ptr @870, ptr @871], align 8
+@switch.table._RNvXst_NtCs8774dFTUdNv_12polars_arrow9datatypesNtB5_8TimeUnitNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.662 = private unnamed_addr constant [4 x ptr] [ptr @868, ptr @869, ptr @870, ptr @871], align 8
 
 ; Function Attrs: nonlazybind uwtable
 define hidden noalias noundef nonnull align 8 ptr @_RINvMNtCs1lTGjXZLbkb_7reqwest5errorNtB3_5Error3newNtNtCs1d9mkheQt2j_4http5error5ErrorECs2g09Ig8GZd6_13polars_stream(ptr noalias noundef readonly align 8 captures(none) dead_on_return dereferenceable(40) %0, i8 noundef range(i8 0, 8) %1, i8 %2) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !3668 !guid !3713 {
@@ -618,7 +618,7 @@ switch.lookup:                                    ; preds = %bb.ay, %_RNCNvMNtNt
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvMNtNtCs2g09Ig8GZd6_13polars_stream5nodes16dynamic_group_byNtB2_14DynamicGroupBy3new, i64 %i.dd, !dbg !99283
   %switch.load = load ptr, ptr %switch.gep, align 8, !dbg !99283
   %i.de = zext nneg i8 %.sroa.07.0 to i64, !dbg !99283
-  %switch.gep118 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvMNtNtCs2g09Ig8GZd6_13polars_stream5nodes16dynamic_group_byNtB2_14DynamicGroupBy3new.651, i64 %i.de, !dbg !99283
+  %switch.gep118 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvMNtNtCs2g09Ig8GZd6_13polars_stream5nodes16dynamic_group_byNtB2_14DynamicGroupBy3new.656, i64 %i.de, !dbg !99283
   %switch.load119 = load ptr, ptr %switch.gep118, align 8, !dbg !99283
   %.sroa.025.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 80, !dbg !99284
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(40) %.sroa.025.sroa.8.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(40) %i.v, i64 40, i1 false), !dbg !99285
@@ -1021,14 +1021,14 @@ bb.dr:                                            ; preds = %bb.dq
 
 bb.ds:                                            ; preds = %bb.br
   %i.nx = getelementptr inbounds nuw i8, ptr %0, i64 32, !dbg !109309
-  %3 = load i128, ptr %i.nx, align 16, !dbg !109309, !noundef !2598
+  %3 = load <2 x i64>, ptr %i.nx, align 16, !dbg !109309, !noundef !2598
   %i.ny = getelementptr inbounds nuw i8, ptr %0, i64 16, !dbg !109310
   %i.nz = load i64, ptr %i.ny, align 16, !dbg !109310, !noundef !2598
   %i.oa = getelementptr inbounds nuw i8, ptr %1, i64 32, !dbg !109311
-  %4 = load i128, ptr %i.oa, align 16, !dbg !109311, !noundef !2598
+  %4 = load <2 x i64>, ptr %i.oa, align 16, !dbg !109311, !noundef !2598
   %i.ob = getelementptr inbounds nuw i8, ptr %1, i64 16, !dbg !109312
   %i.oc = load i64, ptr %i.ob, align 16, !dbg !109312, !noundef !2598
-  %i.od = tail call fastcc noundef zeroext i1 @_RNvNtCslFlrwjHoTci_14polars_compute7decimal9dec128_eq(i128 noundef %3, i64 noundef %i.nz, i128 noundef %4, i64 noundef %i.oc) #40, !dbg !109313
+  %i.od = tail call fastcc noundef zeroext i1 @_RNvNtCslFlrwjHoTci_14polars_compute7decimal9dec128_eq(<2 x i64> noundef %3, i64 noundef %i.nz, <2 x i64> noundef %4, i64 noundef %i.oc) #40, !dbg !109313
   br label %_RNvXs7_NtNtCscgRAwXFJnXP_4core3cmp5implsReNtB7_9PartialEq2eqCs2g09Ig8GZd6_13polars_stream.exit, !dbg !109314
 
 bb.dt:                                            ; preds = %bb.ap
@@ -1213,22 +1213,24 @@ bb.e:                                             ; preds = %bb.b
 }
 
 ; Function Attrs: inlinehint nonlazybind uwtable
-define internal fastcc noundef zeroext i1 @_RNvNtCslFlrwjHoTci_14polars_compute7decimal9dec128_eq(i128 noundef %0, i64 noundef %1, i128 noundef %2, i64 noundef %3) unnamed_addr #1 !dbg !109447 !guid !109454 {
+define internal fastcc noundef zeroext i1 @_RNvNtCslFlrwjHoTci_14polars_compute7decimal9dec128_eq(<2 x i64> noundef %.retyped, i64 noundef %0, <2 x i64> noundef %.retyped1, i64 noundef %1) unnamed_addr #1 !dbg !109447 !guid !109454 {
 bb.a:
-  %i.a = icmp ult i64 %1, %3, !dbg !109466
+  %2 = bitcast <2 x i64> %.retyped1 to i128, !dbg !109466 ; 3 uses
+  %3 = bitcast <2 x i64> %.retyped to i128, !dbg !109466 ; 3 uses
+  %i.a = icmp ult i64 %0, %1, !dbg !109466
   br i1 %i.a, label %bb.c, label %bb.b, !dbg !109466
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = icmp ugt i64 %1, %3, !dbg !109467
+  %i.b = icmp ugt i64 %0, %1, !dbg !109467
   br i1 %i.b, label %bb.d, label %bb.h, !dbg !109467
 
 bb.c:                                             ; preds = %bb.a
-  %i.c = sub nuw i64 %3, %1, !dbg !109468         ; 3 uses
+  %i.c = sub nuw i64 %1, %0, !dbg !109468         ; 3 uses
   %i.d = icmp ult i64 %i.c, 39, !dbg !109469
   br i1 %i.d, label %bb.i, label %bb.j, !dbg !109469
 
 bb.d:                                             ; preds = %bb.b
-  %i.e = sub nuw i64 %1, %3, !dbg !109470         ; 3 uses
+  %i.e = sub nuw i64 %0, %1, !dbg !109470         ; 3 uses
   %i.f = icmp ult i64 %i.e, 39, !dbg !109471
   br i1 %i.f, label %bb.e, label %bb.f, !dbg !109471
 
@@ -1249,14 +1251,14 @@ bb.g:                                             ; preds = %bb.e
 
 bb.h:                                             ; preds = %bb.b, %bb.g, %bb.k
   %.sroa.02.0 = phi i128 [ %2, %bb.k ], [ %i.k, %bb.g ], [ %2, %bb.b ]
-  %.sroa.0.0 = phi i128 [ %i.q, %bb.k ], [ %0, %bb.g ], [ %0, %bb.b ]
+  %.sroa.0.0 = phi i128 [ %i.q, %bb.k ], [ %3, %bb.g ], [ %3, %bb.b ]
   %i.l = icmp eq i128 %.sroa.0.0, %.sroa.02.0, !dbg !109475
   br label %bb.l, !dbg !109476
 
 bb.i:                                             ; preds = %bb.c
   %i.m = getelementptr inbounds nuw [16 x i8], ptr @419, i64 %i.c, !dbg !109469
   %i.n = load i128, ptr %i.m, align 16, !dbg !109469, !noundef !2598
-  %i.o = tail call { i128, i1 } @llvm.smul.with.overflow.i128(i128 %0, i128 %i.n), !dbg !109477 ; 2 uses
+  %i.o = tail call { i128, i1 } @llvm.smul.with.overflow.i128(i128 %3, i128 %i.n), !dbg !109477 ; 2 uses
   %i.p = extractvalue { i128, i1 } %i.o, 1, !dbg !109477
   br i1 %i.p, label %bb.l, label %bb.k, !dbg !109478, !prof !2622
 
@@ -1659,7 +1661,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !dbg !120296, !range !3583, !noundef !2598
   %switch.ext = zext nneg i8 %switch.load to i64, !dbg !120296
   %i.c = zext nneg i8 %.val to i64, !dbg !120296
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCscgRAwXFJnXP_4core3fmtRNtNtNtCs1LHh8CLbVkQ_11polars_core13chunked_array4cast11CastOptionsNtB6_5Debug3fmtCs2g09Ig8GZd6_13polars_stream.652, i64 %i.c, !dbg !120296
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCscgRAwXFJnXP_4core3fmtRNtNtNtCs1LHh8CLbVkQ_11polars_core13chunked_array4cast11CastOptionsNtB6_5Debug3fmtCs2g09Ig8GZd6_13polars_stream.657, i64 %i.c, !dbg !120296
   %switch.load2 = load ptr, ptr %switch.gep1, align 8, !dbg !120296
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCscgRAwXFJnXP_4core3fmtNtB5_9Formatter9write_str(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext), !dbg !120296
   ret i1 %i.d, !dbg !120297
@@ -1743,7 +1745,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !dbg !120359, !range !3585, !noundef !2598
   %switch.ext = zext nneg i8 %switch.load to i64, !dbg !120359
   %i.d = zext nneg i8 %i.b to i64, !dbg !120359
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs4_NtNtNtCs1LHh8CLbVkQ_11polars_core9datatypes8temporal9time_unitNtB5_8TimeUnitNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.654, i64 %i.d, !dbg !120359
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs4_NtNtNtCs1LHh8CLbVkQ_11polars_core9datatypes8temporal9time_unitNtB5_8TimeUnitNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.659, i64 %i.d, !dbg !120359
   %switch.load2 = load ptr, ptr %switch.gep1, align 8, !dbg !120359
   %i.e = tail call noundef zeroext i1 @_RNvMsa_NtCscgRAwXFJnXP_4core3fmtNtB5_9Formatter9write_str(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext), !dbg !120359, !noalias !120356
   ret i1 %i.e, !dbg !120360
@@ -2146,7 +2148,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !dbg !123643, !range !3585, !noundef !2598
   %switch.ext = zext nneg i8 %switch.load to i64, !dbg !123643
   %i.c = zext nneg i8 %i.a to i64, !dbg !123643
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs4_NtNtNtCs1LHh8CLbVkQ_11polars_core9datatypes8temporal9time_unitNtB5_8TimeUnitNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.654, i64 %i.c, !dbg !123643
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs4_NtNtNtCs1LHh8CLbVkQ_11polars_core9datatypes8temporal9time_unitNtB5_8TimeUnitNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.659, i64 %i.c, !dbg !123643
   %switch.load3 = load ptr, ptr %switch.gep2, align 8, !dbg !123643
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCscgRAwXFJnXP_4core3fmtNtB5_9Formatter9write_str(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext), !dbg !123643
   ret i1 %i.d, !dbg !123644
@@ -2549,7 +2551,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !dbg !134123, !range !134122, !noundef !2598
   %switch.ext = zext nneg i8 %switch.load to i64, !dbg !134123
   %i.c = zext nneg i8 %i.a to i64, !dbg !134123
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs7_NtNtCs8774dFTUdNv_12polars_arrow9datatypes13physical_typeNtB5_11IntegerTypeNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.655, i64 %i.c, !dbg !134123
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs7_NtNtCs8774dFTUdNv_12polars_arrow9datatypes13physical_typeNtB5_11IntegerTypeNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.660, i64 %i.c, !dbg !134123
   %switch.load3 = load ptr, ptr %switch.gep2, align 8, !dbg !134123
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCscgRAwXFJnXP_4core3fmtNtB5_9Formatter9write_str(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext), !dbg !134123
   ret i1 %i.d, !dbg !134124
@@ -2952,7 +2954,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !dbg !139445, !range !139444, !noundef !2598
   %switch.ext = zext nneg i8 %switch.load to i64, !dbg !139445
   %i.c = zext nneg i8 %i.a to i64, !dbg !139445
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXss_NtNtCsfISxE4fmY1Y_14polars_parquet7parquet14parquet_bridgeNtB5_11CompressionNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.656, i64 %i.c, !dbg !139445
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXss_NtNtCsfISxE4fmY1Y_14polars_parquet7parquet14parquet_bridgeNtB5_11CompressionNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.661, i64 %i.c, !dbg !139445
   %switch.load3 = load ptr, ptr %switch.gep2, align 8, !dbg !139445
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCscgRAwXFJnXP_4core3fmtNtB5_9Formatter9write_str(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext), !dbg !139445
   ret i1 %i.d, !dbg !139446
@@ -2967,7 +2969,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !dbg !139450, !range !3583, !noundef !2598
   %switch.ext = zext nneg i8 %switch.load to i64, !dbg !139450
   %i.c = zext nneg i8 %i.a to i64, !dbg !139450
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXst_NtCs8774dFTUdNv_12polars_arrow9datatypesNtB5_8TimeUnitNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.657, i64 %i.c, !dbg !139450
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXst_NtCs8774dFTUdNv_12polars_arrow9datatypesNtB5_8TimeUnitNtNtCscgRAwXFJnXP_4core3fmt5Debug3fmt.662, i64 %i.c, !dbg !139450
   %switch.load3 = load ptr, ptr %switch.gep2, align 8, !dbg !139450
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCscgRAwXFJnXP_4core3fmtNtB5_9Formatter9write_str(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext), !dbg !139450
   ret i1 %i.d, !dbg !139451
@@ -3370,7 +3372,7 @@ begin_hunk_7_@llvm.abs.i128
 !3871 = distinct !DILexicalBlock(scope: !3821, file: !2664, line: 303, column: 13)
 !3872 = distinct !DISubprogram(name: "to_usize", linkageName: "_RNvXsc_NtCslmKYcnV0hjo_10num_traits4castoNtB5_11ToPrimitive8to_usize", scope: !2698, file: !2692, line: 218, type: !2617, scopeLine: 218, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !2598)
 !3873 = distinct !DILexicalBlock(scope: !3872, file: !2692, line: 219, column: 13)
-!3874 = distinct !DISubprogram(name: "from<u128>", linkageName: "_RINvXsy_NtCslmKYcnV0hjo_10num_traits4castjNtB6_7NumCast4fromoECs2g09Ig8GZd6_13polars_stream", scope: !3993, file: !2692, line: 674, type: !2599, scopeLine: 674, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !2598)
+!3874 = distinct !DISubprogram(name: "from<u128>", linkageName: "_RINvXsy_NtCslmKYcnV0hjo_10num_traits4castjNtB6_7NumCast4fromoECs2g09Ig8GZd6_13polars_stream", scope: !3993, file: !2692, line: 674, type: !2617, scopeLine: 674, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !2598)
 !3875 = distinct !DILocation(line: 303, column: 27, scope: !3871)
 !3876 = distinct !DILocation(line: 677, column: 19, scope: !3874, inlinedAt: !3875)
 !3877 = distinct !DILexicalBlock(scope: !3821, file: !2664, line: 294, column: 13)
@@ -3400,7 +3402,7 @@ begin_hunk_7_@llvm.abs.i128
 !3901 = distinct !DILexicalBlock(scope: !3821, file: !2664, line: 298, column: 13)
 !3902 = distinct !DISubprogram(name: "to_usize", linkageName: "_RNvXs6_NtCslmKYcnV0hjo_10num_traits4castnNtB5_11ToPrimitive8to_usize", scope: !2702, file: !2692, line: 148, type: !2617, scopeLine: 148, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !2598)
 !3903 = distinct !DILexicalBlock(scope: !3902, file: !2692, line: 149, column: 13)
-!3904 = distinct !DISubprogram(name: "from<i128>", linkageName: "_RINvXsy_NtCslmKYcnV0hjo_10num_traits4castjNtB6_7NumCast4fromnECs2g09Ig8GZd6_13polars_stream", scope: !3993, file: !2692, line: 674, type: !2599, scopeLine: 674, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !2598)
+!3904 = distinct !DISubprogram(name: "from<i128>", linkageName: "_RINvXsy_NtCslmKYcnV0hjo_10num_traits4castjNtB6_7NumCast4fromnECs2g09Ig8GZd6_13polars_stream", scope: !3993, file: !2692, line: 674, type: !2617, scopeLine: 674, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !2598)
 !3905 = distinct !DILocation(line: 298, column: 26, scope: !3901)
 !3906 = distinct !DILocation(line: 677, column: 19, scope: !3904, inlinedAt: !3905)
 !3907 = distinct !DILexicalBlock(scope: !3821, file: !2664, line: 305, column: 13)
@@ -3741,7 +3743,7 @@ begin_hunk_7_@llvm.abs.i128
 !4242 = distinct !DILexicalBlock(scope: !4187, file: !2664, line: 303, column: 13)
 !4243 = distinct !DISubprogram(name: "to_i64", linkageName: "_RNvXsc_NtCslmKYcnV0hjo_10num_traits4castoNtB5_11ToPrimitive6to_i64", scope: !2698, file: !2692, line: 203, type: !2617, scopeLine: 203, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !2598)
 !4244 = distinct !DILexicalBlock(scope: !4243, file: !2692, line: 204, column: 13)
-!4245 = distinct !DISubprogram(name: "from<u128>", linkageName: "_RINvXsC_NtCslmKYcnV0hjo_10num_traits4castxNtB6_7NumCast4fromoECs2g09Ig8GZd6_13polars_stream", scope: !4351, file: !2692, line: 674, type: !2599, scopeLine: 674, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !2598)
+!4245 = distinct !DISubprogram(name: "from<u128>", linkageName: "_RINvXsC_NtCslmKYcnV0hjo_10num_traits4castxNtB6_7NumCast4fromoECs2g09Ig8GZd6_13polars_stream", scope: !4351, file: !2692, line: 674, type: !2617, scopeLine: 674, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !2598)
 !4246 = distinct !DILocation(line: 303, column: 27, scope: !4242)
 !4247 = distinct !DILocation(line: 677, column: 19, scope: !4245, inlinedAt: !4246)
 !4248 = distinct !DILexicalBlock(scope: !4187, file: !2664, line: 294, column: 13)
@@ -3770,7 +3772,7 @@ begin_hunk_7_@llvm.abs.i128
 !4271 = distinct !DISubprogram(name: "to_i64", linkageName: "_RNvXs6_NtCslmKYcnV0hjo_10num_traits4castnNtB5_11ToPrimitive6to_i64", scope: !2702, file: !2692, line: 132, type: !2617, scopeLine: 132, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !2598)
 !4272 = distinct !DILexicalBlock(scope: !4271, file: !2692, line: 133, column: 13)
 !4273 = distinct !DILexicalBlock(scope: !4272, file: !2692, line: 134, column: 13)
-!4274 = distinct !DISubprogram(name: "from<i128>", linkageName: "_RINvXsC_NtCslmKYcnV0hjo_10num_traits4castxNtB6_7NumCast4fromnECs2g09Ig8GZd6_13polars_stream", scope: !4351, file: !2692, line: 674, type: !2599, scopeLine: 674, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !2598)
+!4274 = distinct !DISubprogram(name: "from<i128>", linkageName: "_RINvXsC_NtCslmKYcnV0hjo_10num_traits4castxNtB6_7NumCast4fromnECs2g09Ig8GZd6_13polars_stream", scope: !4351, file: !2692, line: 674, type: !2617, scopeLine: 674, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !2598)
 !4275 = distinct !DILocation(line: 298, column: 26, scope: !4270)
 !4276 = distinct !DILocation(line: 677, column: 19, scope: !4274, inlinedAt: !4275)
 !4277 = distinct !DILexicalBlock(scope: !4187, file: !2664, line: 305, column: 13)
@@ -4173,7 +4175,7 @@ begin_hunk_8_@llvm.abs.i128
 !109444 = !DILocation(line: 266, column: 2, scope: !109342)
 !109445 = !DILocation(line: 262, column: 41, scope: !109389)
 !109446 = !DILocation(line: 262, column: 34, scope: !109389)
-!109447 = distinct !DISubprogram(name: "dec128_eq", linkageName: "_RNvNtCslFlrwjHoTci_14polars_compute7decimal9dec128_eq", scope: !2757, file: !2755, line: 604, type: !2599, scopeLine: 604, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !2598)
+!109447 = distinct !DISubprogram(name: "dec128_eq", linkageName: "_RNvNtCslFlrwjHoTci_14polars_compute7decimal9dec128_eq", scope: !2757, file: !2755, line: 604, type: !2617, scopeLine: 604, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !2598)
 !109448 = distinct !DISubprogram(name: "mul_128_pow10", linkageName: "_RNvNtCslFlrwjHoTci_14polars_compute7decimal13mul_128_pow10", scope: !2757, file: !2755, line: 245, type: !2599, scopeLine: 245, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !2598)
 !109449 = distinct !DISubprogram(name: "overflowing_mul", linkageName: "_RNvMs2_NtCscgRAwXFJnXP_4core3numn15overflowing_mul", scope: !2679, file: !2678, line: 2710, type: !2599, scopeLine: 2710, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !2598)
 !109450 = distinct !DISubprogram(name: "checked_mul", linkageName: "_RNvMs2_NtCscgRAwXFJnXP_4core3numn11checked_mul", scope: !2679, file: !2678, line: 803, type: !2599, scopeLine: 803, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !2598)

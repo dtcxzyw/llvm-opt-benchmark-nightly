@@ -204,7 +204,7 @@ define hidden noundef zeroext i1 @_RNvNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7gramma
 bb.a:
   %i.a = alloca [16 x i8], align 16               ; 5 uses
   %i.b = alloca [16 x i8], align 16               ; 5 uses
-  %i.c = alloca [16 x i8], align 16               ; 7 uses
+  %i.c = alloca [16 x i8], align 16               ; 8 uses
   %i.d = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser6expectNtNtNtB7_5lexer6lexeme4KindEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 25) ; 0 uses
   %i.e = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser6expectNtNtNtB7_5lexer6lexeme4KindEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 39) ; 0 uses
   %i.f = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser3eatNtNtNtB7_5lexer6lexeme4KindEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 58)
@@ -225,12 +225,12 @@ bb.d:                                             ; preds = %bb.b
   store i128 %i.j, ptr %i.c, align 16
   %i.k = call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser6repeatNCNvNvNtNtB7_7grammar7metrics6anchor11anchor_body0EB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, ptr noundef nonnull align 16 %i.c, i64 noundef 2) ; 0 uses
   %i.l = call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser3eatNtNtNtB7_5lexer6lexeme4KindEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 41)
-  %2 = load i128, ptr %i.c, align 16, !noundef !4 ; 2 uses
   br i1 %i.l, label %bb.g, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
+  %2 = load <2 x i64>, ptr %i.c, align 16, !noundef !4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
-  store i128 %2, ptr %i.b, align 16, !noalias !768
+  store <2 x i64> %2, ptr %i.b, align 16, !noalias !768
   %i.m = call { i64, i16 } @_RNvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB4_6Parser3nth(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(304) %0, i64 noundef 0)
   %i.n = extractvalue { i64, i16 } %i.m, 1
   %i.o = icmp eq i16 %i.n, 25
@@ -247,7 +247,8 @@ _RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7metrics10eat_device.exit.thread: ;
   br label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7metrics13expect_device.exit
 
 bb.g:                                             ; preds = %bb.d
-  %i.s = call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser14expect_recoverNtNtNtB7_5lexer6lexeme4KindNtNtB1d_9token_set8TokenSetEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 4, i128 noundef %2) ; 0 uses
+  %3 = load i128, ptr %i.c, align 16, !noundef !4
+  %i.s = call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser14expect_recoverNtNtNtB7_5lexer6lexeme4KindNtNtB1d_9token_set8TokenSetEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 4, i128 noundef %3) ; 0 uses
   br label %_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar7metrics13expect_device.exit
 
 bb.h:                                             ; preds = %bb.f

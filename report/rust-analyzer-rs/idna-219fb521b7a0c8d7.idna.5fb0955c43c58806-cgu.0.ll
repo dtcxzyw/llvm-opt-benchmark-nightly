@@ -204,7 +204,7 @@ bb.a:
   %i.p = alloca [16 x i8], align 16               ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p)
   store i128 %4, ptr %i.p, align 16
-  %i.q = or i128 %4, 70368744177664               ; 2 uses
+  %i.q = or i128 %4, 70368744177664
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o)
   store i8 0, ptr %i.o, align 1
   %i.r = sub nsw i64 %3, %10
@@ -213,6 +213,7 @@ bb.a:
   %.sroa.4108.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.m, i64 944
   %i.u = getelementptr inbounds nuw i8, ptr %i.k, i64 240 ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %i.k, i64 8
+  %11 = bitcast i128 %i.q to <2 x i64>            ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %i.j, i64 8
   %i.x = getelementptr inbounds nuw i8, ptr %i.j, i64 16
   %i.y = getelementptr inbounds nuw i8, ptr %8, i64 192 ; 10 uses
@@ -615,7 +616,7 @@ bb.cj:                                            ; preds = %bb.ch
   invoke void @_RINvXst_Csjpcu9PwIgok_8smallvecINtB6_8SmallVecAcj3b_EINtNtNtNtCshzWfHUSfYae_4core4iter6traits7collect6ExtendcE6extendINtNtCs8dlYv19QFjS_4idna8punycode6DecodehNtB1U_14InternalCallerEEB1W_(ptr noalias nofree noundef nonnull align 8 dereferenceable(248) %i.k, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(56) %i.l)
           to label %bb.cl unwind label %bb.ck
 
-bb.ck:                                            ; preds = %bb.co, %bb.cn, %bb.cl, %bb.cj
+bb.ck:                                            ; preds = %bb.cl, %bb.co, %bb.cn, %bb.cj
   %i.ok = landingpad { ptr, i32 }
           cleanup
   invoke void @_RNvXsw_Csjpcu9PwIgok_8smallvecINtB5_8SmallVecAcj3b_ENtNtNtCshzWfHUSfYae_4core3ops4drop4Drop4dropCs8dlYv19QFjS_4idna(ptr noalias nofree noundef nonnull align 8 dereferenceable(248) %i.k)
@@ -628,7 +629,7 @@ bb.cl:                                            ; preds = %bb.cj
   %i.oo = load i64, ptr %i.v, align 8, !alias.scope !612
   %.sink11.i224 = select i1 %i.om, ptr %i.on, ptr %i.k
   %.sink10.i225 = select i1 %i.om, i64 %i.oo, i64 %i.ol
-  %i.op = invoke fastcc noundef zeroext i1 @_RNvMs2_NtCs8dlYv19QFjS_4idna5uts46NtB5_5Uts4621after_punycode_decode(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(64) %1, ptr noalias nofree noundef align 8 dereferenceable(1024) %7, i64 noundef %.sink10.i211, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) %.sink11.i224, i64 noundef %.sink10.i225, i128 noundef %i.q, i1 noundef zeroext %6, ptr noalias nofree noundef dereferenceable(1) %i.o)
+  %i.op = invoke fastcc noundef zeroext i1 @_RNvMs2_NtCs8dlYv19QFjS_4idna5uts46NtB5_5Uts4621after_punycode_decode(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(64) %1, ptr noalias nofree noundef align 8 dereferenceable(1024) %7, i64 noundef %.sink10.i211, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) %.sink11.i224, i64 noundef %.sink10.i225, <2 x i64> noundef %11, i1 noundef zeroext %6, ptr noalias nofree noundef dereferenceable(1) %i.o)
           to label %bb.cm unwind label %bb.ck
 
 bb.cm:                                            ; preds = %bb.cl
@@ -1031,7 +1032,7 @@ bb.gc:                                            ; preds = %bb.gb
   %i.zg = load i64, ptr %i.bd, align 8, !alias.scope !633
   %.sink11.i298 = select i1 %i.ze, ptr %i.zf, ptr %i.e
   %.sink10.i299 = select i1 %i.ze, i64 %i.zg, i64 %i.zd
-  %i.zh = invoke fastcc noundef zeroext i1 @_RNvMs2_NtCs8dlYv19QFjS_4idna5uts46NtB5_5Uts4621after_punycode_decode(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(64) %1, ptr noalias nofree noundef align 8 dereferenceable(1024) %7, i64 noundef %.sroa.049.0, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) %.sink11.i298, i64 noundef %.sink10.i299, i128 noundef %i.q, i1 noundef zeroext %6, ptr noalias nofree noundef dereferenceable(1) %i.o)
+  %i.zh = invoke fastcc noundef zeroext i1 @_RNvMs2_NtCs8dlYv19QFjS_4idna5uts46NtB5_5Uts4621after_punycode_decode(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(64) %1, ptr noalias nofree noundef align 8 dereferenceable(1024) %7, i64 noundef %.sroa.049.0, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) %.sink11.i298, i64 noundef %.sink10.i299, <2 x i64> noundef %11, i1 noundef zeroext %6, ptr noalias nofree noundef dereferenceable(1) %i.o)
           to label %bb.gd unwind label %bb.ga
 
 bb.gd:                                            ; preds = %bb.gc
@@ -1434,7 +1435,7 @@ bb.da:                                            ; preds = %.thread76
 }
 
 ; Function Attrs: noinline nonlazybind uwtable
-define internal fastcc noundef zeroext i1 @_RNvMs2_NtCs8dlYv19QFjS_4idna5uts46NtB5_5Uts4621after_punycode_decode(ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(64) %0, ptr noalias nofree noundef nonnull align 8 dereferenceable(1024) %1, i64 noundef %2, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) %3, i64 noundef range(i64 0, 2305843009213693952) %4, i128 noundef range(i128 70368744177664, 0) %5, i1 noundef zeroext %6, ptr noalias nofree noundef nonnull writeonly captures(none) dereferenceable(1) %7) unnamed_addr #1 personality ptr @rust_eh_personality !guid !821 {
+define internal fastcc noundef zeroext i1 @_RNvMs2_NtCs8dlYv19QFjS_4idna5uts46NtB5_5Uts4621after_punycode_decode(ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(64) %0, ptr noalias nofree noundef nonnull align 8 dereferenceable(1024) %1, i64 noundef %2, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) %3, i64 noundef range(i64 0, 2305843009213693952) %4, <2 x i64> noundef %.retyped, i1 noundef zeroext %5, ptr noalias nofree noundef nonnull writeonly captures(none) dereferenceable(1) %6) unnamed_addr #1 personality ptr @rust_eh_personality !guid !821 {
 bb.a:
   %i.a = alloca [48 x i8], align 8                ; 7 uses
   %i.b = alloca [48 x i8], align 8                ; 9 uses
@@ -1443,7 +1444,7 @@ bb.a:
   %i.e = alloca [48 x i8], align 8                ; 8 uses
   %i.f = alloca [224 x i8], align 8               ; 23 uses
   %i.g = alloca [16 x i8], align 16               ; 2 uses
-  store i128 %5, ptr %i.g, align 16
+  store <2 x i64> %.retyped, ptr %i.g, align 16
   %i.h = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %4 ; 2 uses
   %i.i = load ptr, ptr %0, align 8, !nonnull !5, !align !11, !noundef !5
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -1846,14 +1847,14 @@ _RINvYINtNtNtNtCshzWfHUSfYae_4core4iter8adapters3zip3ZipINtNtNtBc_5slice4iter7It
   br i1 %i.gf, label %bb.al, label %.critedge
 
 bb.al:                                            ; preds = %_RINvYINtNtNtNtCshzWfHUSfYae_4core4iter8adapters3zip3ZipINtNtNtBc_5slice4iter7IterMutcEINtBU_4ItercEENtNtNtBa_6traits8iterator8Iterator8try_folduNCINvNvB1A_12try_for_each4callTQcRcEINtNtBc_6result6ResultuuENCNvMs2_NtCs8dlYv19QFjS_4idna5uts46NtB3p_5Uts4621after_punycode_decodes_0E0B2S_EB3r_.exit
-  br i1 %6, label %bb.an, label %bb.am
+  br i1 %5, label %bb.an, label %bb.am
 
 .critedge:                                        ; preds = %_RNCINvNvNtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator12try_for_each4callTQcRcEINtNtBe_6result6ResultuuENCNvMs2_NtCs8dlYv19QFjS_4idna5uts46NtB1X_5Uts4621after_punycode_decodes_0E0B1Z_.exit.i, %_RNvXs4_Cs9CN1NTpuHUY_14icu_normalizerINtB5_11CompositionINtNtNtNtCshzWfHUSfYae_4core4iter8adapters6copied6CopiedINtNtNtB11_5slice4iter4ItercEEENtNtNtBZ_6traits8iterator8Iterator4nextCs8dlYv19QFjS_4idna.exit.thread33, %bb.am, %_RINvYINtNtNtNtCshzWfHUSfYae_4core4iter8adapters3zip3ZipINtNtNtBc_5slice4iter7IterMutcEINtBU_4ItercEENtNtNtBa_6traits8iterator8Iterator8try_folduNCINvNvB1A_12try_for_each4callTQcRcEINtNtBc_6result6ResultuuENCNvMs2_NtCs8dlYv19QFjS_4idna5uts46NtB3p_5Uts4621after_punycode_decodes_0E0B2S_EB3r_.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
   br label %bb.ao
 
 bb.am:                                            ; preds = %bb.al
-  store i8 1, ptr %7, align 1
+  store i8 1, ptr %6, align 1
   br label %.critedge
 
 bb.an:                                            ; preds = %bb.al
@@ -1912,10 +1913,10 @@ _RNvMsd_Csjpcu9PwIgok_8smallvecINtB5_8SmallVecAcjfd_E4pushCs8dlYv19QFjS_4idna.ex
   br label %bb.b
 
 bb.at:                                            ; preds = %bb.ap, %bb.aq
-  br i1 %6, label %bb.av, label %bb.au
+  br i1 %5, label %bb.av, label %bb.au
 
 bb.au:                                            ; preds = %bb.at
-  store i8 1, ptr %7, align 1
+  store i8 1, ptr %6, align 1
   br label %bb.ar
 
 bb.av:                                            ; preds = %bb.at

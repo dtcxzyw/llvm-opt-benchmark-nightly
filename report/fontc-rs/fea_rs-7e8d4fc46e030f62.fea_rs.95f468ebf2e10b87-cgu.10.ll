@@ -204,8 +204,9 @@ _RNvNvNtCsf3Ta7LF998c_4core3ptr25swap_nonoverlapping_bytes25swap_nonoverlapping_
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc noundef range(i16 130, 132) i16 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gsub17finish_chain_rule(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %1) unnamed_addr #0 {
+define internal fastcc noundef range(i16 130, 132) i16 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gsub17finish_chain_rule(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %.retyped) unnamed_addr #0 {
 bb.a:
+  %1 = bitcast <2 x i64> %.retyped to i128
   %i.a = or i128 %1, 4096                         ; 9 uses
   %i.b = tail call noundef zeroext i1 @_RINvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB5_6Parser3eatNtNtNtB7_5lexer6lexeme4KindEB9_(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 27)
   br i1 %i.b, label %.preheader8, label %._crit_edge
@@ -288,6 +289,7 @@ define hidden void @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gsub9gsub_rule
 bb.a:
   tail call void @_RNvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB4_6Parser10eat_trivia(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0)
   tail call void @_RNvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB4_6Parser10start_node(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i16 noundef 130)
+  %2 = bitcast i128 %1 to <2 x i64>
   %i.a = tail call { i64, i16 } @_RNvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB4_6Parser3nth(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(304) %0, i64 noundef 0)
   %i.b = extractvalue { i64, i16 } %i.a, 1
   %i.c = icmp eq i16 %i.b, 47
@@ -483,7 +485,7 @@ bb.ah:                                            ; preds = %bb.ae
   br i1 %i.az, label %bb.ak, label %bb.aj
 
 bb.ai:                                            ; preds = %bb.ae
-  %i.ba = tail call fastcc noundef i16 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gsub17finish_chain_rule(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, i128 noundef %1)
+  %i.ba = tail call fastcc noundef i16 @_RNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gsub17finish_chain_rule(ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %0, <2 x i64> noundef %2)
   br label %_RNvNvNtNtNtCscScJTt9VrQp_6fea_rs5parse7grammar4gsub9gsub_rule9gsub_body.exit
 
 bb.aj:                                            ; preds = %bb.ah

@@ -205,11 +205,11 @@ begin_hunk_0
 @607 = private unnamed_addr constant [9 x i8] c"NextChunk", align 1
 @608 = private unnamed_addr constant [13 x i8] c"InvalidOffset", align 1
 @switch.table._RNvMNtCs5PEMdK7bMAG_12typst_syntax4kindNtB2_10SyntaxKind4name = private unnamed_addr constant [256 x i8] [i8 12, i8 18, i8 19, i8 20, i8 18, i8 21, i8 19, i8 21, i8 35, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 13, i8 12, i8 7, i8 12, i8 13, i8 6, i8 4, i8 5, i8 10, i8 15, i8 15, i8 9, i8 11, i8 14, i8 18, i8 9, i8 16, i8 13, i8 11, i8 4, i8 5, i8 9, i8 16, i8 7, i8 14, i8 9, i8 11, i8 9, i8 11, i8 14, i8 11, i8 8, i8 4, i8 9, i8 15, i8 17, i8 14, i8 20, i8 18, i8 19, i8 14, i8 16, i8 11, i8 13, i8 9, i8 4, i8 13, i8 13, i8 15, i8 15, i8 13, i8 13, i8 5, i8 9, i8 5, i8 4, i8 10, i8 11, i8 4, i8 5, i8 5, i8 3, i8 3, i8 11, i8 17, i8 19, i8 18, i8 27, i8 21, i8 30, i8 19, i8 24, i8 24, i8 22, i8 4, i8 5, i8 4, i8 16, i8 14, i8 14, i8 13, i8 6, i8 6, i8 13, i8 13, i8 14, i8 17, i8 12, i8 14, i8 13, i8 12, i8 15, i8 15, i8 18, i8 16, i8 16, i8 17, i8 12, i8 4, i8 10, i8 7, i8 7, i8 5, i8 13, i8 6, i8 10, i8 13, i8 5, i8 5, i8 10, i8 10, i8 10, i8 16, i8 17, i8 12, i8 13, i8 14, i8 6, i8 7, i8 18, i8 16, i8 16, i8 17, i8 20, i8 15, i8 21, i8 19, i8 19], align 8
-@switch.table._RNvMNtCs5PEMdK7bMAG_12typst_syntax4kindNtB2_10SyntaxKind4name.621 = private unnamed_addr constant [256 x ptr] [ptr @223, ptr @224, ptr @225, ptr @226, ptr @227, ptr @228, ptr @229, ptr @230, ptr @231, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr @95, ptr @96, ptr @97, ptr @98, ptr @99, ptr @100, ptr @101, ptr @102, ptr @103, ptr @104, ptr @105, ptr @106, ptr @107, ptr @108, ptr @109, ptr @110, ptr @111, ptr @112, ptr @113, ptr @114, ptr @115, ptr @116, ptr @117, ptr @118, ptr @119, ptr @120, ptr @121, ptr @122, ptr @123, ptr @124, ptr @125, ptr @126, ptr @127, ptr @128, ptr @129, ptr @130, ptr @131, ptr @132, ptr @133, ptr @134, ptr @135, ptr @136, ptr @137, ptr @138, ptr @139, ptr @140, ptr @141, ptr @142, ptr @143, ptr @144, ptr @145, ptr @146, ptr @147, ptr @148, ptr @149, ptr @150, ptr @151, ptr @152, ptr @153, ptr @154, ptr @155, ptr @156, ptr @157, ptr @158, ptr @159, ptr @160, ptr @161, ptr @162, ptr @163, ptr @164, ptr @165, ptr @166, ptr @167, ptr @168, ptr @169, ptr @170, ptr @171, ptr @172, ptr @173, ptr @174, ptr @175, ptr @176, ptr @177, ptr @178, ptr @179, ptr @180, ptr @181, ptr @182, ptr @183, ptr @184, ptr @185, ptr @186, ptr @187, ptr @188, ptr @189, ptr @190, ptr @191, ptr @192, ptr @193, ptr @194, ptr @195, ptr @196, ptr @197, ptr @198, ptr @199, ptr @200, ptr @201, ptr @202, ptr @203, ptr @204, ptr @205, ptr @206, ptr @207, ptr @208, ptr @209, ptr @210, ptr @211, ptr @212, ptr @213, ptr @214, ptr @215, ptr @216, ptr @217, ptr @218, ptr @219, ptr @220, ptr @221, ptr @222], align 8
+@switch.table._RNvMNtCs5PEMdK7bMAG_12typst_syntax4kindNtB2_10SyntaxKind4name.626 = private unnamed_addr constant [256 x ptr] [ptr @223, ptr @224, ptr @225, ptr @226, ptr @227, ptr @228, ptr @229, ptr @230, ptr @231, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr @95, ptr @96, ptr @97, ptr @98, ptr @99, ptr @100, ptr @101, ptr @102, ptr @103, ptr @104, ptr @105, ptr @106, ptr @107, ptr @108, ptr @109, ptr @110, ptr @111, ptr @112, ptr @113, ptr @114, ptr @115, ptr @116, ptr @117, ptr @118, ptr @119, ptr @120, ptr @121, ptr @122, ptr @123, ptr @124, ptr @125, ptr @126, ptr @127, ptr @128, ptr @129, ptr @130, ptr @131, ptr @132, ptr @133, ptr @134, ptr @135, ptr @136, ptr @137, ptr @138, ptr @139, ptr @140, ptr @141, ptr @142, ptr @143, ptr @144, ptr @145, ptr @146, ptr @147, ptr @148, ptr @149, ptr @150, ptr @151, ptr @152, ptr @153, ptr @154, ptr @155, ptr @156, ptr @157, ptr @158, ptr @159, ptr @160, ptr @161, ptr @162, ptr @163, ptr @164, ptr @165, ptr @166, ptr @167, ptr @168, ptr @169, ptr @170, ptr @171, ptr @172, ptr @173, ptr @174, ptr @175, ptr @176, ptr @177, ptr @178, ptr @179, ptr @180, ptr @181, ptr @182, ptr @183, ptr @184, ptr @185, ptr @186, ptr @187, ptr @188, ptr @189, ptr @190, ptr @191, ptr @192, ptr @193, ptr @194, ptr @195, ptr @196, ptr @197, ptr @198, ptr @199, ptr @200, ptr @201, ptr @202, ptr @203, ptr @204, ptr @205, ptr @206, ptr @207, ptr @208, ptr @209, ptr @210, ptr @211, ptr @212, ptr @213, ptr @214, ptr @215, ptr @216, ptr @217, ptr @218, ptr @219, ptr @220, ptr @221, ptr @222], align 8
 @switch.table._RNvNtCs5PEMdK7bMAG_12typst_syntax9highlight19highlight_html_impl = private unnamed_addr constant [22 x i8] c"\0B\09\0A\0A\08\08\07\09\07\0B\0A\08\0E\0B\0E\07\06\07\07\08\07\09", align 8
-@switch.table._RNvNtCs5PEMdK7bMAG_12typst_syntax9highlight19highlight_html_impl.622 = private unnamed_addr constant [22 x ptr] [ptr @248, ptr @249, ptr @250, ptr @251, ptr @252, ptr @253, ptr @254, ptr @255, ptr @256, ptr @257, ptr @258, ptr @259, ptr @260, ptr @261, ptr @262, ptr @263, ptr @264, ptr @265, ptr @266, ptr @267, ptr @268, ptr @269], align 8
+@switch.table._RNvNtCs5PEMdK7bMAG_12typst_syntax9highlight19highlight_html_impl.627 = private unnamed_addr constant [22 x ptr] [ptr @248, ptr @249, ptr @250, ptr @251, ptr @252, ptr @253, ptr @254, ptr @255, ptr @256, ptr @257, ptr @258, ptr @259, ptr @260, ptr @261, ptr @262, ptr @263, ptr @264, ptr @265, ptr @266, ptr @267, ptr @268, ptr @269], align 8
 @switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs5PEMdK7bMAG_12typst_syntax = private unnamed_addr constant [6 x i8] c"\05\0C\0B\0B\04\0E", align 8
-@switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs5PEMdK7bMAG_12typst_syntax.623 = private unnamed_addr constant [6 x ptr] [ptr @597, ptr @598, ptr @599, ptr @600, ptr @601, ptr @602], align 8
+@switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs5PEMdK7bMAG_12typst_syntax.628 = private unnamed_addr constant [6 x ptr] [ptr @597, ptr @598, ptr @599, ptr @600, ptr @601, ptr @602], align 8
 @switch.table._RNvXs3_NtCs5PEMdK7bMAG_12typst_syntax3astNtB5_4ExprNtB5_7AstNode12from_untyped = private unnamed_addr constant [253 x i64] [i64 57, i64 58, i64 59, i64 60, i64 -1, i64 49, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 0, i64 -1, i64 2, i64 3, i64 4, i64 5, i64 6, i64 7, i64 8, i64 9, i64 -1, i64 -1, i64 -1, i64 10, i64 11, i64 12, i64 -1, i64 13, i64 -1, i64 14, i64 -1, i64 15, i64 -1, i64 16, i64 -1, i64 17, i64 18, i64 19, i64 20, i64 21, i64 22, i64 23, i64 24, i64 -1, i64 25, i64 26, i64 27, i64 28, i64 29, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 31, i64 32, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 -1, i64 30, i64 33, i64 34, i64 35, i64 36, i64 37, i64 38, i64 39, i64 40, i64 41, i64 42, i64 -1, i64 -1, i64 43, i64 44, i64 45, i64 46, i64 -1, i64 -1, i64 47, i64 -1, i64 48, i64 50, i64 51, i64 52, i64 53, i64 54, i64 55, i64 56], align 8
 
 ; Function Attrs: inlinehint nonlazybind uwtable
@@ -612,7 +612,7 @@ _RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6assert.exit.i: ; preds
   br i1 %i.r, label %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i, label %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i.thread
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i.thread: ; preds = %_RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6assert.exit.i
-  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, i128 noundef 1, i128 range(i128 1, 159877786771652610) 562949953421313), !noalias !183, !inline_history !161
+  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, <2 x i64> noundef <i64 1, i64 0>, <2 x i64> <i64 562949953421313, i64 0>), !noalias !183, !inline_history !161
   br label %_RNvNtCs5PEMdK7bMAG_12typst_syntax6parser12markup_exprs.exit
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i: ; preds = %_RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6assert.exit.i
@@ -1015,7 +1015,7 @@ _RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6eat_if.exit.i: ; preds
   br i1 %i.an, label %bb.i, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNvCs6xpQEr8gLsQ_11typst_utils5defer11DeferHandleNtNtCs5PEMdK7bMAG_12typst_syntax6parser6ParserNCNvMs4_B1O_B1M_14increase_depth0EEEB1Q_.exit.i
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNvCs6xpQEr8gLsQ_11typst_utils5defer11DeferHandleNtNtCs5PEMdK7bMAG_12typst_syntax6parser6ParserNCNvMs4_B1O_B1M_14increase_depth0EEEB1Q_.exit.i: ; preds = %_RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6eat_if.exit.i
-  invoke fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, i128 noundef 0, i128 undef)
+  invoke fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, <2 x i64> noundef zeroinitializer, <2 x i64> undef)
           to label %.noexc23 unwind label %.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !385, !inline_history !350
 
 bb.i:                                             ; preds = %_RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6eat_if.exit.i
@@ -1271,7 +1271,7 @@ _RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6assert.exit: ; preds =
   br i1 %i.n, label %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i.i, label %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i.i.thread
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i.i.thread: ; preds = %_RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6assert.exit
-  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, i128 noundef 1, i128 range(i128 1, 72620543991349250) 562949954469889), !inline_history !402
+  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, <2 x i64> noundef <i64 1, i64 0>, <2 x i64> <i64 562949954469889, i64 0>), !inline_history !402
   br label %_RNvNtCs5PEMdK7bMAG_12typst_syntax6parser6markup.exit
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i.i: ; preds = %_RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6assert.exit
@@ -1674,7 +1674,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !1582
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.b = zext i8 %switch.tableidx to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvMNtCs5PEMdK7bMAG_12typst_syntax4kindNtB2_10SyntaxKind4name.621, i64 %i.b
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvMNtCs5PEMdK7bMAG_12typst_syntax4kindNtB2_10SyntaxKind4name.626, i64 %i.b
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.c = insertvalue { ptr, i64 } poison, ptr %switch.load3, 0
   %i.d = insertvalue { ptr, i64 } %i.c, i64 %switch.ext, 1
@@ -2077,8 +2077,9 @@ _RNvMs_NtCs5PEMdK7bMAG_12typst_syntax4nodeNtB4_10SyntaxNode8is_empty.exit: ; pre
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, i128 noundef range(i128 0, 2) %1, i128 %2) unnamed_addr #5 personality ptr @rust_eh_personality {
+define internal fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, <2 x i64> noundef %.retyped, <2 x i64> %.retyped1) unnamed_addr #5 personality ptr @rust_eh_personality {
 bb.a:
+  %1 = bitcast <2 x i64> %.retyped1 to i128
   %i.a = alloca [16 x i8], align 8                ; 7 uses
   %i.b = alloca [40 x i8], align 8                ; 5 uses
   %i.c = alloca [16 x i8], align 8                ; 5 uses
@@ -2094,9 +2095,10 @@ bb.a:
   %i.k = load i64, ptr %i.j, align 8, !alias.scope !5081 ; 2 uses
   store i64 0, ptr %i.h, align 8, !alias.scope !5081
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 4 uses
-  %3 = trunc nuw i128 %1 to i1
+  %bc.i.i = bitcast <2 x i64> %.retyped to <128 x i1>
+  %2 = extractelement <128 x i1> %bc.i.i, i64 0
   %.val10.us.pre.i.i = load i8, ptr %i.l, align 8, !range !22, !alias.scope !5082 ; 2 uses
-  br i1 %3, label %.split.us.i.i, label %.split.i.i
+  br i1 %2, label %.split.us.i.i, label %.split.i.i
 
 .split.us.i.i:                                    ; preds = %bb.a, %.sink.split.i.i
   %.val10.us.i.i = phi i8 [ %.val11.us.i.i, %.sink.split.i.i ], [ %.val10.us.pre.i.i, %bb.a ] ; 2 uses
@@ -2128,7 +2130,7 @@ bb.d:                                             ; preds = %.split.us.i.i
   %.val11.us.i.i = load i8, ptr %i.l, align 8, !range !22, !alias.scope !5082, !noundef !20 ; 4 uses
   %i.w = icmp sgt i8 %.val11.us.i.i, -1
   %i.x = zext nneg i8 %.val11.us.i.i to i128
-  %i.y = lshr i128 %2, %i.x
+  %i.y = lshr i128 %1, %i.x
   %i.z = trunc i128 %i.y to i1
   %.sroa.0.0.i14.us.i.i = select i1 %i.w, i1 %i.z, i1 false
   %i.aa = icmp eq i64 %i.v, 0
@@ -2531,7 +2533,7 @@ _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exi
   br i1 %.sroa.0.0.i.i13, label %_RNvNtCs5PEMdK7bMAG_12typst_syntax6parser4code.exit, label %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i.thread: ; preds = %_RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6assert.exit
-  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, i128 noundef 1, i128 2955487255461889), !noalias !7894, !inline_history !7875
+  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, <2 x i64> noundef <i64 1, i64 0>, <2 x i64> <i64 2955487255461889, i64 0>), !noalias !7894, !inline_history !7875
   br label %_RNvNtCs5PEMdK7bMAG_12typst_syntax6parser4code.exit
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i: ; preds = %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i.preheader, %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i
@@ -2764,7 +2766,8 @@ _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exi
   br label %bb.b
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.thread: ; preds = %bb.a
-  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, i128 noundef 1, i128 range(i128 1, 159877786771652610) %1)
+  %2 = bitcast i128 %1 to <2 x i64>
+  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, <2 x i64> noundef <i64 1, i64 0>, <2 x i64> %2)
   br label %.loopexit
 
 bb.b:                                             ; preds = %.lr.ph, %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit
@@ -2868,7 +2871,7 @@ _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exi
   br i1 %i.k, label %_RNvNtCs5PEMdK7bMAG_12typst_syntax6parser10code_exprs.exit, label %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.thread.i: ; preds = %bb.g
-  invoke fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %i.b, i128 noundef 1, i128 range(i128 1, 159877786771652610) 1)
+  invoke fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %i.b, <2 x i64> noundef <i64 1, i64 0>, <2 x i64> <i64 1, i64 0>)
           to label %_RNvNtCs5PEMdK7bMAG_12typst_syntax6parser10code_exprs.exit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !inline_history !7932
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i: ; preds = %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.preheader.i, %.noexc4
@@ -3271,7 +3274,7 @@ _RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6eat_if.exit: ; preds =
   br i1 %i.k, label %bb.c, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNvCs6xpQEr8gLsQ_11typst_utils5defer11DeferHandleNtNtCs5PEMdK7bMAG_12typst_syntax6parser6ParserNCNvMs4_B1O_B1M_14increase_depth0EEEB1Q_.exit.i
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNvCs6xpQEr8gLsQ_11typst_utils5defer11DeferHandleNtNtCs5PEMdK7bMAG_12typst_syntax6parser6ParserNCNvMs4_B1O_B1M_14increase_depth0EEEB1Q_.exit.i: ; preds = %_RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6eat_if.exit
-  invoke fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, i128 noundef 0, i128 undef)
+  invoke fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, <2 x i64> noundef zeroinitializer, <2 x i64> undef)
           to label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtNtNtCsaL1QbXo9JQH_3std11collections4hash3set7HashSetReNtCsiUdj97bPFdy_10rustc_hash13FxBuildHasherEECs5PEMdK7bMAG_12typst_syntax.exit unwind label %bb.i, !noalias !8039, !inline_history !12
 
 bb.c:                                             ; preds = %_RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6eat_if.exit
@@ -3401,7 +3404,7 @@ bb.a:
   br i1 %i.e, label %bb.b, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNvCs6xpQEr8gLsQ_11typst_utils5defer11DeferHandleNtNtCs5PEMdK7bMAG_12typst_syntax6parser6ParserNCNvMs4_B1O_B1M_14increase_depth0EEEB1Q_.exit
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNvCs6xpQEr8gLsQ_11typst_utils5defer11DeferHandleNtNtCs5PEMdK7bMAG_12typst_syntax6parser6ParserNCNvMs4_B1O_B1M_14increase_depth0EEEB1Q_.exit: ; preds = %bb.a
-  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, i128 noundef 0, i128 undef)
+  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, <2 x i64> noundef zeroinitializer, <2 x i64> undef)
   br label %bb.ax
 
 bb.b:                                             ; preds = %bb.a
@@ -3619,7 +3622,7 @@ bb.p:                                             ; preds = %bb.b
   br i1 %i.aw, label %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i3.i, label %bb.q
 
 bb.q:                                             ; preds = %.noexc42
-  invoke fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, i128 noundef 1, i128 range(i128 1, 72620543991349250) 36591746972385281)
+  invoke fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, <2 x i64> noundef <i64 1, i64 0>, <2 x i64> <i64 36591746972385281, i64 0>)
           to label %_RNvNtCs5PEMdK7bMAG_12typst_syntax6parser12markup_exprs.exit13.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !inline_history !8081
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i3.i: ; preds = %.noexc42
@@ -3793,7 +3796,7 @@ bb.ac:                                            ; preds = %bb.b
   br i1 %i.ci, label %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i3.i105, label %bb.ad
 
 bb.ad:                                            ; preds = %.noexc63
-  invoke fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, i128 noundef 1, i128 range(i128 1, 72620543991349250) 72620543991349249)
+  invoke fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, <2 x i64> noundef <i64 1, i64 0>, <2 x i64> <i64 72620543991349249, i64 0>)
           to label %_RNvNtCs5PEMdK7bMAG_12typst_syntax6parser12markup_exprs.exit13.i115 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !inline_history !8103
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i3.i105: ; preds = %.noexc63
@@ -4196,7 +4199,7 @@ bb.a:
   br i1 %i.f, label %bb.b, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNvCs6xpQEr8gLsQ_11typst_utils5defer11DeferHandleNtNtCs5PEMdK7bMAG_12typst_syntax6parser6ParserNCNvMs4_B1O_B1M_14increase_depth0EEEB1Q_.exit
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNvCs6xpQEr8gLsQ_11typst_utils5defer11DeferHandleNtNtCs5PEMdK7bMAG_12typst_syntax6parser6ParserNCNvMs4_B1O_B1M_14increase_depth0EEEB1Q_.exit: ; preds = %bb.a
-  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, i128 noundef 0, i128 undef)
+  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, <2 x i64> noundef zeroinitializer, <2 x i64> undef)
   br label %bb.bo
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.bd, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueTNtNtCs5PEMdK7bMAG_12typst_syntax4kind10SyntaxKindNtNtBG_4node10SyntaxNodeEEBG_.exit85, %bb.aw, %bb.bq, %bb.bn, %bb.bm, %bb.ba, %.invoke, %bb.aq, %.noexc55.invoke, %.invoke213, %.noexc64.invoke, %.invoke212, %bb.y, %bb.aa, %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser11after_error.exit.thread.i, %.noexc96, %bb.bi, %bb.ak, %_RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser11eat_and_get.exit.i, %.noexc67, %bb.ae, %bb.ac, %.noexc62, %bb.ab, %.noexc58, %.noexc54, %bb.z, %bb.x, %bb.w, %bb.v, %bb.u, %bb.t, %bb.s, %bb.r, %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %bb.g, %bb.f, %bb.e, %bb.aj, %_RNvMsS_NtCs5PEMdK7bMAG_12typst_syntax3astNtB5_4UnOp9from_kind.exit, %bb.ah
@@ -4599,7 +4602,7 @@ bb.a:
   br i1 %i.g, label %bb.b, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNvCs6xpQEr8gLsQ_11typst_utils5defer11DeferHandleNtNtCs5PEMdK7bMAG_12typst_syntax6parser6ParserNCNvMs4_B1O_B1M_14increase_depth0EEEB1Q_.exit
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNvCs6xpQEr8gLsQ_11typst_utils5defer11DeferHandleNtNtCs5PEMdK7bMAG_12typst_syntax6parser6ParserNCNvMs4_B1O_B1M_14increase_depth0EEEB1Q_.exit: ; preds = %bb.a
-  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, i128 noundef 0, i128 undef)
+  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, <2 x i64> noundef zeroinitializer, <2 x i64> undef)
   br label %bb.dd
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.split.i.i, %_RNvMsG_NtCs1xwejQucwHj_5alloc3vecINtB5_3VecNtNtCs5PEMdK7bMAG_12typst_syntax4node10SyntaxNodeE8push_mutBJ_.exit.i, %_RNvMs0_NtCs5PEMdK7bMAG_12typst_syntax4nodeNtB5_10SyntaxNode12children_mut.exit.i, %bb.cl, %bb.cb, %bb.db, %bb.dc, %bb.da, %bb.co, %bb.be, %bb.bi, %.loopexit228, %bb.bj, %bb.bg, %_RNvMs0_NtCs5PEMdK7bMAG_12typst_syntax4nodeNtB5_10SyntaxNode15convert_to_kind.exit.i78.invoke, %bb.w, %bb.o, %.invoke895, %_RNvNtNtCs3oUPovFnLWP_4core3str6traits11check_range.exit.thread3.i56.invoke, %_RNvMs0_NtCs5PEMdK7bMAG_12typst_syntax4nodeNtB5_10SyntaxNode15convert_to_kind.exit.i.invoke, %.invoke893, %.invoke, %bb.aj, %bb.ai, %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser11after_error.exit.thread.i, %bb.g, %bb.f, %bb.at, %bb.av, %bb.as, %bb.ar, %bb.an, %_RNvNtCs5PEMdK7bMAG_12typst_syntax6parser18is_math_alphabetic.exit, %bb.x, %bb.p, %bb.n, %bb.h
@@ -5002,7 +5005,7 @@ _RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6eat_if.exit10: ; preds
   br i1 %i.aq, label %bb.l, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNvCs6xpQEr8gLsQ_11typst_utils5defer11DeferHandleNtNtCs5PEMdK7bMAG_12typst_syntax6parser6ParserNCNvMs4_B1O_B1M_14increase_depth0EEEB1Q_.exit.i
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNvCs6xpQEr8gLsQ_11typst_utils5defer11DeferHandleNtNtCs5PEMdK7bMAG_12typst_syntax6parser6ParserNCNvMs4_B1O_B1M_14increase_depth0EEEB1Q_.exit.i: ; preds = %_RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6eat_if.exit10
-  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, i128 noundef 0, i128 undef), !noalias !8838, !inline_history !8778
+  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, <2 x i64> noundef zeroinitializer, <2 x i64> undef), !noalias !8838, !inline_history !8778
   br label %_RNvNtCs5PEMdK7bMAG_12typst_syntax6parser7pattern.exit
 
 bb.l:                                             ; preds = %_RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6eat_if.exit10
@@ -5071,7 +5074,7 @@ bb.s:                                             ; preds = %bb.aa, %bb.ab, %bb.
   br i1 %i.ba, label %bb.t, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNvCs6xpQEr8gLsQ_11typst_utils5defer11DeferHandleNtNtCs5PEMdK7bMAG_12typst_syntax6parser6ParserNCNvMs4_B1O_B1M_14increase_depth0EEEB1Q_.exit.i127
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNvCs6xpQEr8gLsQ_11typst_utils5defer11DeferHandleNtNtCs5PEMdK7bMAG_12typst_syntax6parser6ParserNCNvMs4_B1O_B1M_14increase_depth0EEEB1Q_.exit.i127: ; preds = %bb.s
-  invoke fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, i128 noundef 0, i128 undef)
+  invoke fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, <2 x i64> noundef zeroinitializer, <2 x i64> undef)
           to label %_RNvNtCs5PEMdK7bMAG_12typst_syntax6parser7pattern.exit130 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !8846, !inline_history !8778
 
 bb.t:                                             ; preds = %bb.s
@@ -5474,7 +5477,7 @@ bb.g:                                             ; preds = %bb.d
   br i1 %i.j, label %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i, label %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.thread.i
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.thread.i: ; preds = %bb.g
-  invoke fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %i.c, i128 noundef 1, i128 range(i128 1, 159877786771652610) 1)
+  invoke fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %i.c, <2 x i64> noundef <i64 1, i64 0>, <2 x i64> <i64 1, i64 0>)
           to label %_RNvNtCs5PEMdK7bMAG_12typst_syntax6parser12markup_exprs.exit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !inline_history !9037
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i: ; preds = %bb.g
@@ -5587,7 +5590,7 @@ _RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6assert.exit: ; preds =
   br i1 %i.i, label %bb.c, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNvCs6xpQEr8gLsQ_11typst_utils5defer11DeferHandleNtNtCs5PEMdK7bMAG_12typst_syntax6parser6ParserNCNvMs4_B1O_B1M_14increase_depth0EEEB1Q_.exit.i
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNvCs6xpQEr8gLsQ_11typst_utils5defer11DeferHandleNtNtCs5PEMdK7bMAG_12typst_syntax6parser6ParserNCNvMs4_B1O_B1M_14increase_depth0EEEB1Q_.exit.i: ; preds = %_RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6assert.exit
-  invoke fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, i128 noundef 0, i128 undef)
+  invoke fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, <2 x i64> noundef zeroinitializer, <2 x i64> undef)
           to label %_RNvNtCs5PEMdK7bMAG_12typst_syntax6parser7pattern.exit unwind label %bb.h, !noalias !9107, !inline_history !12
 
 bb.c:                                             ; preds = %_RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6assert.exit
@@ -5685,7 +5688,7 @@ bb.m:                                             ; preds = %bb.l
   br i1 %i.af, label %bb.n, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNvCs6xpQEr8gLsQ_11typst_utils5defer11DeferHandleNtNtCs5PEMdK7bMAG_12typst_syntax6parser6ParserNCNvMs4_B1O_B1M_14increase_depth0EEEB1Q_.exit.i29
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNvCs6xpQEr8gLsQ_11typst_utils5defer11DeferHandleNtNtCs5PEMdK7bMAG_12typst_syntax6parser6ParserNCNvMs4_B1O_B1M_14increase_depth0EEEB1Q_.exit.i29: ; preds = %bb.m
-  invoke fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, i128 noundef 0, i128 undef)
+  invoke fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, <2 x i64> noundef zeroinitializer, <2 x i64> undef)
           to label %_RNvNtCs5PEMdK7bMAG_12typst_syntax6parser7pattern.exit35 unwind label %bb.h, !noalias !9117, !inline_history !12
 
 bb.n:                                             ; preds = %bb.m
@@ -5949,7 +5952,7 @@ _RNCNvNtCs5PEMdK7bMAG_12typst_syntax6parser9enum_item0B5_.exit: ; preds = %_RNvM
   br i1 %i.r, label %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i, label %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i.thread
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i.thread: ; preds = %_RNCNvNtCs5PEMdK7bMAG_12typst_syntax6parser9enum_item0B5_.exit
-  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, i128 noundef 1, i128 range(i128 1, 159877786771652610) 562949953421313), !inline_history !9158
+  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, <2 x i64> noundef <i64 1, i64 0>, <2 x i64> <i64 562949953421313, i64 0>), !inline_history !9158
   br label %_RNvNtCs5PEMdK7bMAG_12typst_syntax6parser12markup_exprs.exit
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i: ; preds = %_RNCNvNtCs5PEMdK7bMAG_12typst_syntax6parser9enum_item0B5_.exit
@@ -6107,7 +6110,7 @@ _RNCNvNtCs5PEMdK7bMAG_12typst_syntax6parser9list_item0B5_.exit: ; preds = %_RNvM
   br i1 %i.r, label %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i, label %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i.thread
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i.thread: ; preds = %_RNCNvNtCs5PEMdK7bMAG_12typst_syntax6parser9list_item0B5_.exit
-  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, i128 noundef 1, i128 range(i128 1, 159877786771652610) 562949953421313), !inline_history !9186
+  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, <2 x i64> noundef <i64 1, i64 0>, <2 x i64> <i64 562949953421313, i64 0>), !inline_history !9186
   br label %_RNvNtCs5PEMdK7bMAG_12typst_syntax6parser12markup_exprs.exit
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i: ; preds = %_RNCNvNtCs5PEMdK7bMAG_12typst_syntax6parser9list_item0B5_.exit
@@ -6510,7 +6513,7 @@ _RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6assert.exit.i: ; preds
   br i1 %i.s, label %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i.i, label %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i.i.thread
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i.i.thread: ; preds = %_RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6assert.exit.i
-  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, i128 noundef 1, i128 range(i128 1, 159877786771652610) 18577348462903297), !inline_history !9356
+  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, <2 x i64> noundef <i64 1, i64 0>, <2 x i64> <i64 18577348462903297, i64 0>), !inline_history !9356
   br label %_RNCNCNvNtCs5PEMdK7bMAG_12typst_syntax6parser9term_item00B7_.exit
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i.i: ; preds = %_RNvMs2_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser6assert.exit.i
@@ -6576,7 +6579,7 @@ _RNCNvNtCs5PEMdK7bMAG_12typst_syntax6parser9term_item0B5_.exit: ; preds = %_RNCN
   br i1 %i.af, label %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i, label %_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i.thread
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i.thread: ; preds = %_RNCNvNtCs5PEMdK7bMAG_12typst_syntax6parser9term_item0B5_.exit
-  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, i128 noundef 1, i128 range(i128 1, 159877786771652610) 562949953421313), !inline_history !9365
+  tail call fastcc void @_RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17depth_check_error(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0, <2 x i64> noundef <i64 1, i64 0>, <2 x i64> <i64 562949953421313, i64 0>), !inline_history !9365
   br label %_RNvNtCs5PEMdK7bMAG_12typst_syntax6parser12markup_exprs.exit
 
 _RNvMs4_NtCs5PEMdK7bMAG_12typst_syntax6parserNtB5_6Parser17check_depth_until.exit.i: ; preds = %_RNCNvNtCs5PEMdK7bMAG_12typst_syntax6parser9term_item0B5_.exit
@@ -6979,7 +6982,7 @@ _RNvMs_NtCs1xwejQucwHj_5alloc3vecINtB4_3VechE15append_elementsCs5PEMdK7bMAG_12ty
   %switch.load = load i8, ptr %switch.gep, align 1, !range !9868, !noundef !20
   %switch.ext = zext nneg i8 %switch.load to i64  ; 4 uses
   %i.p = zext nneg i8 %i.c to i64
-  %switch.gep161 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvNtCs5PEMdK7bMAG_12typst_syntax9highlight19highlight_html_impl.622, i64 %i.p
+  %switch.gep161 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvNtCs5PEMdK7bMAG_12typst_syntax9highlight19highlight_html_impl.627, i64 %i.p
   %switch.load162 = load ptr, ptr %switch.gep161, align 8
   tail call void @llvm.experimental.noalias.scope.decl(metadata !9869)
   %i.q = load i64, ptr %0, align 8, !range !34, !alias.scope !9870, !noundef !20 ; 2 uses
@@ -7382,7 +7385,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !10039, !noundef !20
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs5PEMdK7bMAG_12typst_syntax.623, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs5PEMdK7bMAG_12typst_syntax.628, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs3oUPovFnLWP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext)
   ret i1 %i.d

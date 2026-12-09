@@ -76,7 +76,7 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @opal_class_initialize(ptr noundef nonnull @opal_rb_tree_t_class) #8
+  tail call void @opal_class_initialize(ptr noundef nonnull @opal_rb_tree_t_class) #9
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -90,7 +90,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 .lr.ph.i:                                         ; preds = %bb.c, %.lr.ph.i
   %i.e = phi ptr [ %i.g, %.lr.ph.i ], [ %i.d, %bb.c ]
   %.07.i = phi ptr [ %i.f, %.lr.ph.i ], [ %i.c, %bb.c ]
-  tail call void %i.e(ptr noundef nonnull @mca_mpool_base_tree) #8, !inline_history !41
+  tail call void %i.e(ptr noundef nonnull @mca_mpool_base_tree) #9, !inline_history !41
   %i.f = getelementptr inbounds nuw i8, ptr %.07.i, i64 8 ; 2 uses
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !24   ; 2 uses
   %.not.i = icmp eq ptr %i.g, null
@@ -103,7 +103,7 @@ opal_obj_run_constructors.exit:                   ; preds = %.lr.ph.i, %bb.c
   br i1 %.not3, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %opal_obj_run_constructors.exit
-  tail call void @opal_class_initialize(ptr noundef nonnull @opal_free_list_t_class) #8
+  tail call void @opal_class_initialize(ptr noundef nonnull @opal_free_list_t_class) #9
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %opal_obj_run_constructors.exit
@@ -117,7 +117,7 @@ bb.e:                                             ; preds = %bb.d, %opal_obj_run
 .lr.ph.i6:                                        ; preds = %bb.e, %.lr.ph.i6
   %i.l = phi ptr [ %i.n, %.lr.ph.i6 ], [ %i.k, %bb.e ]
   %.07.i7 = phi ptr [ %i.m, %.lr.ph.i6 ], [ %i.j, %bb.e ]
-  tail call void %i.l(ptr noundef nonnull @mca_mpool_base_tree_item_free_list) #8, !inline_history !41
+  tail call void %i.l(ptr noundef nonnull @mca_mpool_base_tree_item_free_list) #9, !inline_history !41
   %i.m = getelementptr inbounds nuw i8, ptr %.07.i7, i64 8 ; 2 uses
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !24   ; 2 uses
   %.not.i8 = icmp eq ptr %i.n, null
@@ -130,7 +130,7 @@ opal_obj_run_constructors.exit9:                  ; preds = %.lr.ph.i6, %bb.e
   br i1 %.not4, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %opal_obj_run_constructors.exit9
-  tail call void @opal_class_initialize(ptr noundef nonnull @opal_mutex_t_class) #8
+  tail call void @opal_class_initialize(ptr noundef nonnull @opal_mutex_t_class) #9
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %opal_obj_run_constructors.exit9
@@ -144,7 +144,7 @@ bb.g:                                             ; preds = %bb.f, %opal_obj_run
 .lr.ph.i11:                                       ; preds = %bb.g, %.lr.ph.i11
   %i.s = phi ptr [ %i.u, %.lr.ph.i11 ], [ %i.r, %bb.g ]
   %.07.i12 = phi ptr [ %i.t, %.lr.ph.i11 ], [ %i.q, %bb.g ]
-  tail call void %i.s(ptr noundef nonnull @tree_lock) #8, !inline_history !41
+  tail call void %i.s(ptr noundef nonnull @tree_lock) #9, !inline_history !41
   %i.t = getelementptr inbounds nuw i8, ptr %.07.i12, i64 8 ; 2 uses
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !24   ; 2 uses
   %.not.i13 = icmp eq ptr %i.u, null
@@ -153,12 +153,12 @@ bb.g:                                             ; preds = %bb.f, %opal_obj_run
 opal_obj_run_constructors.exit14:                 ; preds = %.lr.ph.i11, %bb.g
   %i.v = load i32, ptr @opal_cache_line_size, align 4, !tbaa !19
   %i.w = sext i32 %i.v to i64                     ; 2 uses
-  %i.x = tail call i32 @opal_free_list_init(ptr noundef nonnull @mca_mpool_base_tree_item_free_list, i64 noundef 216, i64 noundef %i.w, ptr noundef nonnull @mca_mpool_base_tree_item_t_class, i64 noundef 0, i64 noundef %i.w, i32 noundef 0, i32 noundef -1, i32 noundef 4, ptr noundef null, i32 noundef 0, ptr noundef null, ptr noundef null, ptr noundef null) #8 ; 2 uses
+  %i.x = tail call i32 @opal_free_list_init(ptr noundef nonnull @mca_mpool_base_tree_item_free_list, i64 noundef 216, i64 noundef %i.w, ptr noundef nonnull @mca_mpool_base_tree_item_t_class, i64 noundef 0, i64 noundef %i.w, i32 noundef 0, i32 noundef -1, i32 noundef 4, ptr noundef null, i32 noundef 0, ptr noundef null, ptr noundef null, ptr noundef null) #9 ; 2 uses
   %i.y = icmp eq i32 %i.x, 0
   br i1 %i.y, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %opal_obj_run_constructors.exit14
-  %i.z = tail call i32 @opal_rb_tree_init(ptr noundef nonnull @mca_mpool_base_tree, ptr noundef nonnull @mca_mpool_base_tree_node_compare) #8
+  %i.z = tail call i32 @opal_rb_tree_init(ptr noundef nonnull @mca_mpool_base_tree, ptr noundef nonnull @mca_mpool_base_tree_node_compare) #9
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %opal_obj_run_constructors.exit14
@@ -191,7 +191,7 @@ bb.a:
 .lr.ph.i:                                         ; preds = %bb.a, %.lr.ph.i
   %i.e = phi ptr [ %i.g, %.lr.ph.i ], [ %i.d, %bb.a ]
   %.07.i = phi ptr [ %i.f, %.lr.ph.i ], [ %i.c, %bb.a ]
-  tail call void %i.e(ptr noundef nonnull @mca_mpool_base_tree) #8, !inline_history !46
+  tail call void %i.e(ptr noundef nonnull @mca_mpool_base_tree) #9, !inline_history !46
   %i.f = getelementptr inbounds nuw i8, ptr %.07.i, i64 8 ; 2 uses
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !24   ; 2 uses
   %.not.i = icmp eq ptr %i.g, null
@@ -208,7 +208,7 @@ opal_obj_run_destructors.exit:                    ; preds = %.lr.ph.i, %bb.a
 .lr.ph.i2:                                        ; preds = %opal_obj_run_destructors.exit, %.lr.ph.i2
   %i.l = phi ptr [ %i.n, %.lr.ph.i2 ], [ %i.k, %opal_obj_run_destructors.exit ]
   %.07.i3 = phi ptr [ %i.m, %.lr.ph.i2 ], [ %i.j, %opal_obj_run_destructors.exit ]
-  tail call void %i.l(ptr noundef nonnull @mca_mpool_base_tree_item_free_list) #8, !inline_history !46
+  tail call void %i.l(ptr noundef nonnull @mca_mpool_base_tree_item_free_list) #9, !inline_history !46
   %i.m = getelementptr inbounds nuw i8, ptr %.07.i3, i64 8 ; 2 uses
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !24   ; 2 uses
   %.not.i4 = icmp eq ptr %i.n, null
@@ -225,7 +225,7 @@ opal_obj_run_destructors.exit5:                   ; preds = %.lr.ph.i2, %opal_ob
 .lr.ph.i7:                                        ; preds = %opal_obj_run_destructors.exit5, %.lr.ph.i7
   %i.s = phi ptr [ %i.u, %.lr.ph.i7 ], [ %i.r, %opal_obj_run_destructors.exit5 ]
   %.07.i8 = phi ptr [ %i.t, %.lr.ph.i7 ], [ %i.q, %opal_obj_run_destructors.exit5 ]
-  tail call void %i.s(ptr noundef nonnull @tree_lock) #8, !inline_history !46
+  tail call void %i.s(ptr noundef nonnull @tree_lock) #9, !inline_history !46
   %i.t = getelementptr inbounds nuw i8, ptr %.07.i8, i64 8 ; 2 uses
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !24   ; 2 uses
   %.not.i9 = icmp eq ptr %i.u, null
@@ -243,19 +243,19 @@ bb.a:
   br i1 %i.b, label %bb.b, label %bb.c, !prof !30
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = tail call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @tree_lock, i64 16)) #8 ; 0 uses
+  %i.c = tail call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @tree_lock, i64 16)) #9 ; 0 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !18
-  %i.f = tail call i32 @opal_rb_tree_insert(ptr noundef nonnull @mca_mpool_base_tree, ptr noundef %i.e, ptr noundef %0) #8
+  %i.f = tail call i32 @opal_rb_tree_insert(ptr noundef nonnull @mca_mpool_base_tree, ptr noundef %i.e, ptr noundef %0) #9
   %i.g = load i8, ptr @opal_uses_threads, align 1, !tbaa !27, !range !28, !noundef !29
   %i.h = trunc nuw i8 %i.g to i1
   br i1 %i.h, label %bb.d, label %bb.e, !prof !30
 
 bb.d:                                             ; preds = %bb.c
-  %i.i = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @tree_lock, i64 16)) #8 ; 0 uses
+  %i.i = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @tree_lock, i64 16)) #9 ; 0 uses
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
@@ -272,19 +272,19 @@ bb.a:
   br i1 %i.b, label %bb.b, label %bb.c, !prof !30
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = tail call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @tree_lock, i64 16)) #8 ; 0 uses
+  %i.c = tail call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @tree_lock, i64 16)) #9 ; 0 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !18
-  %i.f = tail call i32 @opal_rb_tree_delete(ptr noundef nonnull @mca_mpool_base_tree, ptr noundef %i.e) #8
+  %i.f = tail call i32 @opal_rb_tree_delete(ptr noundef nonnull @mca_mpool_base_tree, ptr noundef %i.e) #9
   %i.g = load i8, ptr @opal_uses_threads, align 1, !tbaa !27, !range !28, !noundef !29
   %i.h = trunc nuw i8 %i.g to i1
   br i1 %i.h, label %bb.d, label %bb.e, !prof !30
 
 bb.d:                                             ; preds = %bb.c
-  %i.i = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @tree_lock, i64 16)) #8 ; 0 uses
+  %i.i = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @tree_lock, i64 16)) #9 ; 0 uses
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
@@ -301,18 +301,18 @@ bb.a:
   br i1 %i.b, label %bb.b, label %bb.c, !prof !30
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = tail call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @tree_lock, i64 16)) #8 ; 0 uses
+  %i.c = tail call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @tree_lock, i64 16)) #9 ; 0 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
   %i.d = load ptr, ptr getelementptr inbounds nuw (i8, ptr @mca_mpool_base_tree, i64 32), align 16, !tbaa !51
-  %i.e = tail call ptr @opal_rb_tree_find_with(ptr noundef nonnull @mca_mpool_base_tree, ptr noundef %0, ptr noundef %i.d) #8
+  %i.e = tail call ptr @opal_rb_tree_find_with(ptr noundef nonnull @mca_mpool_base_tree, ptr noundef %0, ptr noundef %i.d) #9
   %i.f = load i8, ptr @opal_uses_threads, align 1, !tbaa !27, !range !28, !noundef !29
   %i.g = trunc nuw i8 %i.f to i1
   br i1 %i.g, label %bb.d, label %bb.e, !prof !30
 
 bb.d:                                             ; preds = %bb.c
-  %i.h = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @tree_lock, i64 16)) #8 ; 0 uses
+  %i.h = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @tree_lock, i64 16)) #9 ; 0 uses
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
@@ -320,7 +320,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
 }
 
 ; Function Attrs: nounwind uwtable
-define ptr @mca_mpool_base_tree_item_get() local_unnamed_addr #2 {
+define ptr @mca_mpool_base_tree_item_get() local_unnamed_addr #5 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %i.b = alloca ptr, align 8                      ; 5 uses
@@ -333,7 +333,7 @@ bb.a:
   br i1 %i.f, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #9
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6.i.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   store volatile ptr getelementptr inbounds nuw (i8, ptr @mca_mpool_base_tree_item_free_list, i64 16), ptr %i.c, align 8, !tbaa !53
@@ -398,20 +398,20 @@ opal_lifo_pop_atomic.exit.i.i:                    ; preds = %.lr.ph.i.i.i
 .loopexit.i.i:                                    ; preds = %opal_update_counted_pointer.exit.i.i.i, %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.i.i.i)
   store ptr null, ptr %i.d, align 8, !tbaa !55
-  %i.u = tail call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @mca_mpool_base_tree_item_free_list, i64 184)) #8 ; 0 uses
+  %i.u = tail call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @mca_mpool_base_tree_item_free_list, i64 184)) #9 ; 0 uses
   %i.v = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_mpool_base_tree_item_free_list, i64 96), align 16, !tbaa !56
-  %i.w = call i32 @opal_free_list_grow_st(ptr noundef nonnull @mca_mpool_base_tree_item_free_list, i64 noundef %i.v, ptr noundef nonnull %i.d) #8 ; 0 uses
-  %i.x = call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @mca_mpool_base_tree_item_free_list, i64 184)) #8 ; 0 uses
+  %i.w = call i32 @opal_free_list_grow_st(ptr noundef nonnull @mca_mpool_base_tree_item_free_list, i64 noundef %i.v, ptr noundef nonnull %i.d) #9 ; 0 uses
+  %i.x = call i32 @pthread_mutex_unlock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @mca_mpool_base_tree_item_free_list, i64 184)) #9 ; 0 uses
   %.pre.i.i = load ptr, ptr %i.d, align 8, !tbaa !55
   br label %opal_free_list_get_mt.exit.i
 
 opal_free_list_get_mt.exit.i:                     ; preds = %.loopexit.i.i, %opal_lifo_pop_atomic.exit.i.i
   %i.y = phi ptr [ %i.k, %opal_lifo_pop_atomic.exit.i.i ], [ %.pre.i.i, %.loopexit.i.i ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #9
   br label %opal_free_list_get.exit
 
 bb.c:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
   %i.z = load volatile i64, ptr getelementptr inbounds nuw (i8, ptr @mca_mpool_base_tree_item_free_list, i64 24), align 8, !tbaa !37 ; 2 uses
   %i.aa = inttoptr i64 %i.z to ptr                ; 3 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 16 ; 2 uses
@@ -430,13 +430,13 @@ opal_lifo_pop_st.exit.i.i:                        ; preds = %bb.c
 bb.d:                                             ; preds = %bb.c
   store ptr null, ptr %i.a, align 8, !tbaa !55
   %i.ag = load i64, ptr getelementptr inbounds nuw (i8, ptr @mca_mpool_base_tree_item_free_list, i64 96), align 16, !tbaa !56
-  %i.ah = call i32 @opal_free_list_grow_st(ptr noundef nonnull @mca_mpool_base_tree_item_free_list, i64 noundef %i.ag, ptr noundef nonnull %i.a) #8 ; 0 uses
+  %i.ah = call i32 @opal_free_list_grow_st(ptr noundef nonnull @mca_mpool_base_tree_item_free_list, i64 noundef %i.ag, ptr noundef nonnull %i.a) #9 ; 0 uses
   %.pre.i3.i = load ptr, ptr %i.a, align 8, !tbaa !55
   br label %opal_free_list_get_st.exit.i
 
 opal_free_list_get_st.exit.i:                     ; preds = %bb.d, %opal_lifo_pop_st.exit.i.i
   %i.ai = phi ptr [ %i.aa, %opal_lifo_pop_st.exit.i.i ], [ %.pre.i3.i, %bb.d ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
   br label %opal_free_list_get.exit
 
 opal_free_list_get.exit:                          ; preds = %opal_free_list_get_mt.exit.i, %opal_free_list_get_st.exit.i
@@ -445,7 +445,7 @@ opal_free_list_get.exit:                          ; preds = %opal_free_list_get_
 }
 
 ; Function Attrs: norecurse nounwind uwtable
-define void @mca_mpool_base_tree_item_put(ptr noundef %0) local_unnamed_addr #5 {
+define void @mca_mpool_base_tree_item_put(ptr noundef %0) local_unnamed_addr #6 {
 bb.a:
   %i.a = load i8, ptr @opal_uses_threads, align 1, !tbaa !27, !range !28, !noundef !29
   %i.b = trunc nuw i8 %i.a to i1
@@ -524,7 +524,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   store i32 0, ptr @num_leaks, align 4, !tbaa !19
   store i32 %0, ptr @max_mem_leaks, align 4, !tbaa !19
-  %i.b = tail call i32 @opal_rb_tree_traverse(ptr noundef nonnull @mca_mpool_base_tree, ptr noundef nonnull @condition, ptr noundef nonnull @action) #8 ; 0 uses
+  %i.b = tail call i32 @opal_rb_tree_traverse(ptr noundef nonnull @mca_mpool_base_tree, ptr noundef nonnull @condition, ptr noundef nonnull @action) #9 ; 0 uses
   %i.c = load i32, ptr @num_leaks, align 4, !tbaa !19 ; 3 uses
   %i.d = icmp eq i32 %i.c, 0
   br i1 %i.d, label %bb.g, label %bb.c
@@ -538,36 +538,36 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   %i.g = load ptr, ptr @opal_show_help, align 8, !tbaa !24
   %i.h = load ptr, ptr @opal_process_name_print, align 8, !tbaa !24
-  %i.i = tail call ptr @opal_proc_local_get() #8
+  %i.i = tail call ptr @opal_proc_local_get() #9
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 40
   %i.k = load i64, ptr %i.j, align 8
-  %i.l = tail call ptr %i.h(i64 %i.k) #8
+  %i.l = tail call ptr %i.h(i64 %i.k) #9
   %i.m = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_process_info, i64 272), align 8, !tbaa !63
-  %i.n = tail call i32 @getpid() #8
+  %i.n = tail call i32 @getpid() #9
   %i.o = load ptr, ptr @leak_msg, align 8, !tbaa !40
-  %i.p = tail call i32 (ptr, ptr, i32, ...) %i.g(ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.2, i32 noundef 1, ptr noundef %i.l, ptr noundef %i.m, i32 noundef %i.n, ptr noundef %i.o) #8 ; 0 uses
+  %i.p = tail call i32 (ptr, ptr, i32, ...) %i.g(ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.2, i32 noundef 1, ptr noundef %i.l, ptr noundef %i.m, i32 noundef %i.n, ptr noundef %i.o) #9 ; 0 uses
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.c
   %i.q = sub nuw nsw i32 %i.c, %0                 ; 2 uses
   %i.r = load ptr, ptr @opal_show_help, align 8, !tbaa !24
   %i.s = load ptr, ptr @opal_process_name_print, align 8, !tbaa !24
-  %i.t = tail call ptr @opal_proc_local_get() #8
+  %i.t = tail call ptr @opal_proc_local_get() #9
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 40
   %i.v = load i64, ptr %i.u, align 8
-  %i.w = tail call ptr %i.s(i64 %i.v) #8
+  %i.w = tail call ptr %i.s(i64 %i.v) #9
   %i.x = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_process_info, i64 272), align 8, !tbaa !63
-  %i.y = tail call i32 @getpid() #8
+  %i.y = tail call i32 @getpid() #9
   %i.z = load ptr, ptr @leak_msg, align 8, !tbaa !40
   %i.aa = icmp sgt i32 %i.q, 1                    ; 2 uses
   %i.ab = select i1 %i.aa, ptr @.str.4, ptr @.str.5
   %i.ac = select i1 %i.aa, ptr @.str.6, ptr @.str.7
-  %i.ad = tail call i32 (ptr, ptr, i32, ...) %i.r(ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.3, i32 noundef 1, ptr noundef %i.w, ptr noundef %i.x, i32 noundef %i.y, ptr noundef %i.z, i32 noundef %i.q, ptr noundef nonnull %i.ab, ptr noundef nonnull %i.ac) #8 ; 0 uses
+  %i.ad = tail call i32 (ptr, ptr, i32, ...) %i.r(ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.3, i32 noundef 1, ptr noundef %i.w, ptr noundef %i.x, i32 noundef %i.y, ptr noundef %i.z, i32 noundef %i.q, ptr noundef nonnull %i.ab, ptr noundef nonnull %i.ac) #9 ; 0 uses
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d
   %i.ae = load ptr, ptr @leak_msg, align 8, !tbaa !40
-  tail call void @free(ptr noundef %i.ae) #8
+  tail call void @free(ptr noundef %i.ae) #9
   store ptr null, ptr @leak_msg, align 8, !tbaa !40
   br label %bb.g
 
@@ -587,7 +587,7 @@ bb.a:
 define internal void @action(ptr noundef %0, ptr nofree noundef readonly captures(none) %1) #2 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
   %i.b = load i32, ptr @num_leaks, align 4, !tbaa !19 ; 2 uses
   %i.c = add nsw i32 %i.b, 1
   store i32 %i.c, ptr @num_leaks, align 4, !tbaa !19
@@ -606,35 +606,35 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.h, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %i.l = tail call i32 (ptr, ptr, ...) @opal_asprintf(ptr noundef nonnull @leak_msg, ptr noundef nonnull @.str.8, i64 noundef %i.j, i64 noundef %i.k) #8 ; 0 uses
+  %i.l = tail call i32 (ptr, ptr, ...) @opal_asprintf(ptr noundef nonnull @leak_msg, ptr noundef nonnull @.str.8, i64 noundef %i.j, i64 noundef %i.k) #9 ; 0 uses
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.b
-  %i.m = call i32 (ptr, ptr, ...) @opal_asprintf(ptr noundef nonnull %i.a, ptr noundef nonnull @.str.9, ptr noundef nonnull %i.g, i64 noundef %i.j, i64 noundef %i.k) #8 ; 0 uses
+  %i.m = call i32 (ptr, ptr, ...) @opal_asprintf(ptr noundef nonnull %i.a, ptr noundef nonnull @.str.9, ptr noundef nonnull %i.g, i64 noundef %i.j, i64 noundef %i.k) #9 ; 0 uses
   %i.n = load ptr, ptr @leak_msg, align 8, !tbaa !40
-  call void @free(ptr noundef %i.n) #8
+  call void @free(ptr noundef %i.n) #9
   %i.o = load ptr, ptr %i.a, align 8, !tbaa !40
   store ptr %i.o, ptr @leak_msg, align 8, !tbaa !40
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.c, %bb.d, %bb.a
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
   ret void
 }
 
 declare ptr @opal_proc_local_get() local_unnamed_addr #4
 
 ; Function Attrs: nounwind
-declare i32 @getpid() local_unnamed_addr #6
+declare i32 @getpid() local_unnamed_addr #7
 
 ; Function Attrs: mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite)
-declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #7
+declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #8
 
 ; Function Attrs: nounwind
-declare i32 @pthread_mutex_lock(ptr noundef) local_unnamed_addr #6
+declare i32 @pthread_mutex_lock(ptr noundef) local_unnamed_addr #7
 
 ; Function Attrs: nounwind
-declare i32 @pthread_mutex_unlock(ptr noundef) local_unnamed_addr #6
+declare i32 @pthread_mutex_unlock(ptr noundef) local_unnamed_addr #7
 
 declare ptr @opal_rb_tree_find_with(ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #4
 
@@ -647,10 +647,11 @@ attributes #1 = { mustprogress nofree norecurse nosync nounwind willreturn memor
 attributes #2 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #3 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #4 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #5 = { norecurse nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #8 = { nounwind }
+attributes #5 = { nounwind uwtable "min-legal-vector-width"="128" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #6 = { norecurse nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #7 = { nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #8 = { mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #9 = { nounwind }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}

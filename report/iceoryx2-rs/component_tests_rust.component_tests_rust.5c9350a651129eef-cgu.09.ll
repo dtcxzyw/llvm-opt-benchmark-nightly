@@ -204,23 +204,23 @@ begin_hunk_0
 @513 = private unnamed_addr constant <{ ptr, [8 x i8] }> <{ ptr @512, [8 x i8] c"\1C\00\00\00\00\00\00\00" }>, align 8
 @514 = private unnamed_addr constant [44 x i8] c"Unable to unlock static storage with content", align 1
 @switch.table._RNvXs0_NtCslxWRlZ2j4ks_17iceoryx2_bb_posix11access_modeNtB5_10AccessModeNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt = private unnamed_addr constant [4 x i8] c"\04\04\05\09", align 8
-@switch.table._RNvXs0_NtCslxWRlZ2j4ks_17iceoryx2_bb_posix11access_modeNtB5_10AccessModeNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.35 = private unnamed_addr constant [4 x ptr] [ptr @161, ptr @162, ptr @163, ptr @164], align 8
+@switch.table._RNvXs0_NtCslxWRlZ2j4ks_17iceoryx2_bb_posix11access_modeNtB5_10AccessModeNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.37 = private unnamed_addr constant [4 x ptr] [ptr @161, ptr @162, ptr @163, ptr @164], align 8
 @switch.table._RNvXs1g_NtCs8Chj7Szqq0n_4core3fmtRNtNtNtNtCsg6ZEkMtNi4J_8iceoryx27service7builder17publish_subscribe25PublishSubscribeOpenErrorNtB6_5Debug3fmtCs7WMazFQt77D_20component_tests_rust = private unnamed_addr constant [17 x i8] c"\0C\0F\11\1C\16$%3)*$\1C\17\17\0F\17\16", align 8
-@switch.table._RNvXs1g_NtCs8Chj7Szqq0n_4core3fmtRNtNtNtNtCsg6ZEkMtNi4J_8iceoryx27service7builder17publish_subscribe25PublishSubscribeOpenErrorNtB6_5Debug3fmtCs7WMazFQt77D_20component_tests_rust.37 = private unnamed_addr constant [17 x ptr] [ptr @398, ptr @454, ptr @455, ptr @456, ptr @457, ptr @458, ptr @459, ptr @460, ptr @461, ptr @462, ptr @463, ptr @464, ptr @233, ptr @465, ptr @466, ptr @467, ptr @468], align 8
+@switch.table._RNvXs1g_NtCs8Chj7Szqq0n_4core3fmtRNtNtNtNtCsg6ZEkMtNi4J_8iceoryx27service7builder17publish_subscribe25PublishSubscribeOpenErrorNtB6_5Debug3fmtCs7WMazFQt77D_20component_tests_rust.39 = private unnamed_addr constant [17 x ptr] [ptr @398, ptr @454, ptr @455, ptr @456, ptr @457, ptr @458, ptr @459, ptr @460, ptr @461, ptr @462, ptr @463, ptr @464, ptr @233, ptr @465, ptr @466, ptr @467, ptr @468], align 8
 @switch.table._RNvXs1g_NtCs8Chj7Szqq0n_4core3fmtRNtNtNtNtCsg6ZEkMtNi4J_8iceoryx27service7builder17publish_subscribe27PublishSubscribeCreateErrorNtB6_5Debug3fmtCs7WMazFQt77D_20component_tests_rust = private unnamed_addr constant [7 x i8] c"\17+\0D\17\0F\1F\0F", align 8
-@switch.table._RNvXs1g_NtCs8Chj7Szqq0n_4core3fmtRNtNtNtNtCsg6ZEkMtNi4J_8iceoryx27service7builder17publish_subscribe27PublishSubscribeCreateErrorNtB6_5Debug3fmtCs7WMazFQt77D_20component_tests_rust.38 = private unnamed_addr constant [7 x ptr] [ptr @465, ptr @486, ptr @231, ptr @233, ptr @454, ptr @487, ptr @466], align 8
+@switch.table._RNvXs1g_NtCs8Chj7Szqq0n_4core3fmtRNtNtNtNtCsg6ZEkMtNi4J_8iceoryx27service7builder17publish_subscribe27PublishSubscribeCreateErrorNtB6_5Debug3fmtCs7WMazFQt77D_20component_tests_rust.40 = private unnamed_addr constant [7 x ptr] [ptr @465, ptr @486, ptr @231, ptr @233, ptr @454, ptr @487, ptr @466], align 8
 @switch.table._RNvXs2_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_23SharedMemoryCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt = private unnamed_addr constant [4 x i8] c"\0D\0A\17\0D", align 8
-@switch.table._RNvXs2_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_23SharedMemoryCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.39 = private unnamed_addr constant [4 x ptr] [ptr @231, ptr @232, ptr @233, ptr @234], align 8
+@switch.table._RNvXs2_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_23SharedMemoryCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.41 = private unnamed_addr constant [4 x ptr] [ptr @231, ptr @232, ptr @233, ptr @234], align 8
 @switch.table._RNvXs4_NtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storageNtB5_25DynamicStorageCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt = private unnamed_addr constant [4 x i8] c"\0D\17\14\0D", align 8
-@switch.table._RNvXs4_NtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storageNtB5_25DynamicStorageCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.40 = private unnamed_addr constant [4 x ptr] [ptr @231, ptr @233, ptr @253, ptr @234], align 8
+@switch.table._RNvXs4_NtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storageNtB5_25DynamicStorageCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.42 = private unnamed_addr constant [4 x ptr] [ptr @231, ptr @233, ptr @253, ptr @234], align 8
 @switch.table._RNvXs6_NtCs7gufeB8TUC6_12iceoryx2_cal14static_storageNtB5_24StaticStorageCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt = private unnamed_addr constant [5 x i8] c"\0D\08\05\17\0D", align 8
-@switch.table._RNvXs6_NtCs7gufeB8TUC6_12iceoryx2_cal14static_storageNtB5_24StaticStorageCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.41 = private unnamed_addr constant [5 x ptr] [ptr @231, ptr @262, ptr @163, ptr @233, ptr @234], align 8
+@switch.table._RNvXs6_NtCs7gufeB8TUC6_12iceoryx2_cal14static_storageNtB5_24StaticStorageCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.43 = private unnamed_addr constant [5 x ptr] [ptr @231, ptr @262, ptr @163, ptr @233, ptr @234], align 8
 @switch.table._RNvXsa_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_21SharedMemoryOpenErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt = private unnamed_addr constant [8 x i8] c"\0C\17\0A\0E\16\1D\0F\0D", align 8
-@switch.table._RNvXsa_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_21SharedMemoryOpenErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.42 = private unnamed_addr constant [8 x ptr] [ptr @398, ptr @233, ptr @232, ptr @399, ptr @400, ptr @401, ptr @402, ptr @234], align 8
+@switch.table._RNvXsa_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_21SharedMemoryOpenErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.44 = private unnamed_addr constant [8 x ptr] [ptr @398, ptr @233, ptr @232, ptr @399, ptr @400, ptr @401, ptr @402, ptr @234], align 8
 @switch.table._RNvXse_NtCs7gufeB8TUC6_12iceoryx2_cal14static_storageNtB5_22StaticStorageOpenErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt = private unnamed_addr constant [4 x i8] c"\0C\04\1D\0D", align 8
-@switch.table._RNvXse_NtCs7gufeB8TUC6_12iceoryx2_cal14static_storageNtB5_22StaticStorageOpenErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.43 = private unnamed_addr constant [4 x ptr] [ptr @398, ptr @162, ptr @401, ptr @234], align 8
+@switch.table._RNvXse_NtCs7gufeB8TUC6_12iceoryx2_cal14static_storageNtB5_22StaticStorageOpenErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.45 = private unnamed_addr constant [4 x ptr] [ptr @398, ptr @162, ptr @401, ptr @234], align 8
 @switch.table._RNvXsm_NtCs7gufeB8TUC6_12iceoryx2_cal14static_storageNtB5_22StaticStorageReadErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt = private unnamed_addr constant [4 x i8] c"\0E\09\18\13", align 8
-@switch.table._RNvXsm_NtCs7gufeB8TUC6_12iceoryx2_cal14static_storageNtB5_22StaticStorageReadErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.44 = private unnamed_addr constant [4 x ptr] [ptr @480, ptr @481, ptr @482, ptr @483], align 8
+@switch.table._RNvXsm_NtCs7gufeB8TUC6_12iceoryx2_cal14static_storageNtB5_22StaticStorageReadErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.46 = private unnamed_addr constant [4 x ptr] [ptr @480, ptr @481, ptr @482, ptr @483], align 8
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: readwrite) uwtable
 define hidden void @_RINvMNtCs3stRo7scs5B_22iceoryx2_bb_elementary13cyclic_taggerNtB3_12CyclicTagger3tagINtNtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details8receiver10ConnectionNtNtNtB1s_7service3ipc7ServiceEECs7WMazFQt77D_20component_tests_rust(ptr nofree noundef nonnull captures(none) %0, ptr nofree noundef nonnull align 16 captures(none) %1) unnamed_addr #0 {
@@ -261,6 +261,7 @@ bb.a:
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 2656 ; 2 uses
   %i.l = load i64, ptr %i.k, align 16, !noundef !5 ; 2 uses
   %i.m = icmp ult i64 %1, %i.l
+  %5 = bitcast i128 %2 to <2 x i64>
   br i1 %i.m, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -293,7 +294,7 @@ bb.f:                                             ; preds = %bb.d
   br label %bb.q
 
 bb.g:                                             ; preds = %bb.b, %bb.e
-  %i.x = tail call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service3ipc7ServiceE6createCs7WMazFQt77D_20component_tests_rust(ptr noundef nonnull align 16 %0, i64 noundef %1, i128 noundef %2, i64 noundef %3) #19 ; 2 uses
+  %i.x = tail call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service3ipc7ServiceE6createCs7WMazFQt77D_20component_tests_rust(ptr noundef nonnull align 16 %0, i64 noundef %1, <2 x i64> noundef %5, i64 noundef %3) #19 ; 2 uses
   %.not30 = icmp eq i8 %i.x, -1
   br i1 %.not30, label %bb.i, label %bb.h
 
@@ -412,6 +413,7 @@ bb.a:
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 2656 ; 2 uses
   %i.l = load i64, ptr %i.k, align 16, !noundef !5 ; 2 uses
   %i.m = icmp ult i64 %1, %i.l
+  %4 = bitcast i128 %2 to <2 x i64>
   br i1 %i.m, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -444,7 +446,7 @@ bb.f:                                             ; preds = %bb.d
   br label %bb.p
 
 bb.g:                                             ; preds = %bb.b, %bb.e
-  %i.x = tail call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service3ipc7ServiceE6createCs7WMazFQt77D_20component_tests_rust(ptr noundef nonnull align 16 %0, i64 noundef %1, i128 noundef %2, i64 noundef %3) #19 ; 2 uses
+  %i.x = tail call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service3ipc7ServiceE6createCs7WMazFQt77D_20component_tests_rust(ptr noundef nonnull align 16 %0, i64 noundef %1, <2 x i64> noundef %4, i64 noundef %3) #19 ; 2 uses
   %.not30 = icmp eq i8 %i.x, -1
   br i1 %.not30, label %bb.i, label %bb.h
 
@@ -847,7 +849,7 @@ bb.g:                                             ; preds = %bb.e
 }
 
 ; Function Attrs: nounwind nonlazybind uwtable
-define internal fastcc noundef range(i8 -1, 14) i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service3ipc7ServiceE6createCs7WMazFQt77D_20component_tests_rust(ptr noundef nonnull align 16 %0, i64 noundef %1, i128 noundef %2, i64 noundef %3) unnamed_addr #1 personality ptr @rust_eh_personality {
+define internal fastcc noundef range(i8 -1, 14) i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service3ipc7ServiceE6createCs7WMazFQt77D_20component_tests_rust(ptr noundef nonnull align 16 %0, i64 noundef %1, <2 x i64> noundef %.retyped, i64 noundef %2) unnamed_addr #1 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [1136 x i8], align 8              ; 6 uses
   %i.b = alloca [16 x i8], align 8                ; 5 uses
@@ -886,8 +888,8 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.t)
   store ptr %0, ptr %i.t, align 8, !noalias !348
-  store i128 %2, ptr %i.s, align 16, !noalias !348
-  store i64 %3, ptr %i.r, align 8, !noalias !348
+  store <2 x i64> %.retyped, ptr %i.s, align 16, !noalias !348
+  store i64 %2, ptr %i.r, align 8, !noalias !348
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !noalias !348
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p), !noalias !348
@@ -902,7 +904,7 @@ bb.a:
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !348
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 3568 ; 2 uses
   %i.ac = load i64, ptr %i.ab, align 16, !noalias !348, !noundef !5
-  %i.ad = icmp ult i64 %i.ac, %3
+  %i.ad = icmp ult i64 %i.ac, %2
   br i1 %i.ad, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -924,7 +926,7 @@ bb.b:                                             ; preds = %bb.a
   call void @_RINvNtNtCsg6ZEkMtNi4J_8iceoryx27service13config_scheme17connection_configNtNtB4_3ipc7ServiceECs7WMazFQt77D_20component_tests_rust(ptr noalias nofree noundef nonnull sret([816 x i8]) align 8 captures(address) dereferenceable(816) %i.d, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(4528) %i.aj) #19, !noalias !348
   call void @_RNvXs6_NtNtNtCs7gufeB8TUC6_12iceoryx2_cal20zero_copy_connection6common7detailsINtB5_7BuilderINtNtNtBb_15dynamic_storage19posix_shared_memory7StorageNtB5_20SharedManagementDataEEINtNtBb_13named_concept19NamedConceptBuilderINtB5_10ConnectionB1s_EE6configCs7WMazFQt77D_20component_tests_rust(ptr noalias nofree noundef nonnull sret([1144 x i8]) align 8 captures(none) dereferenceable(1144) %i.g, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(1144) %i.f, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(816) %i.d) #19, !noalias !348
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !348
-  call void @_RNvXs7_NtNtNtCs7gufeB8TUC6_12iceoryx2_cal20zero_copy_connection6common7detailsINtB5_7BuilderINtNtNtBb_15dynamic_storage19posix_shared_memory7StorageNtB5_20SharedManagementDataEEINtB9_25ZeroCopyConnectionBuilderINtB5_10ConnectionB1s_EE11buffer_sizeCs7WMazFQt77D_20component_tests_rust(ptr noalias nofree noundef nonnull sret([1144 x i8]) align 8 captures(none) dereferenceable(1144) %i.h, ptr noalias nofree noundef nonnull align 8 captures(none) dereferenceable(1144) %i.g, i64 noundef %3) #19, !noalias !348
+  call void @_RNvXs7_NtNtNtCs7gufeB8TUC6_12iceoryx2_cal20zero_copy_connection6common7detailsINtB5_7BuilderINtNtNtBb_15dynamic_storage19posix_shared_memory7StorageNtB5_20SharedManagementDataEEINtB9_25ZeroCopyConnectionBuilderINtB5_10ConnectionB1s_EE11buffer_sizeCs7WMazFQt77D_20component_tests_rust(ptr noalias nofree noundef nonnull sret([1144 x i8]) align 8 captures(none) dereferenceable(1144) %i.h, ptr noalias nofree noundef nonnull align 8 captures(none) dereferenceable(1144) %i.g, i64 noundef %2) #19, !noalias !348
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !348
   %i.ak = load ptr, ptr %i.t, align 8, !noalias !348, !nonnull !5, !align !23, !noundef !5
   %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 3576
@@ -1327,7 +1329,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !633, !noundef !5
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs0_NtCslxWRlZ2j4ks_17iceoryx2_bb_posix11access_modeNtB5_10AccessModeNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.35, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs0_NtCslxWRlZ2j4ks_17iceoryx2_bb_posix11access_modeNtB5_10AccessModeNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.37, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs8Chj7Szqq0n_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #19
   ret i1 %i.d
@@ -1730,7 +1732,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !30, !noundef !5
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.d = zext nneg i8 %i.b to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsa_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_21SharedMemoryOpenErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.42, i64 %i.d
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsa_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_21SharedMemoryOpenErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.44, i64 %i.d
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.e = tail call noundef zeroext i1 @_RNvMsa_NtCs8Chj7Szqq0n_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext) #19, !noalias !705
   ret i1 %i.e
@@ -1857,7 +1859,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !734, !noundef !5
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCs8Chj7Szqq0n_4core3fmtRNtNtNtNtCsg6ZEkMtNi4J_8iceoryx27service7builder17publish_subscribe25PublishSubscribeOpenErrorNtB6_5Debug3fmtCs7WMazFQt77D_20component_tests_rust.37, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCs8Chj7Szqq0n_4core3fmtRNtNtNtNtCsg6ZEkMtNi4J_8iceoryx27service7builder17publish_subscribe25PublishSubscribeOpenErrorNtB6_5Debug3fmtCs7WMazFQt77D_20component_tests_rust.39, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs8Chj7Szqq0n_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext) #19
   ret i1 %i.d
@@ -1873,7 +1875,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !735, !noundef !5
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCs8Chj7Szqq0n_4core3fmtRNtNtNtNtCsg6ZEkMtNi4J_8iceoryx27service7builder17publish_subscribe27PublishSubscribeCreateErrorNtB6_5Debug3fmtCs7WMazFQt77D_20component_tests_rust.38, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCs8Chj7Szqq0n_4core3fmtRNtNtNtNtCsg6ZEkMtNi4J_8iceoryx27service7builder17publish_subscribe27PublishSubscribeCreateErrorNtB6_5Debug3fmtCs7WMazFQt77D_20component_tests_rust.40, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs8Chj7Szqq0n_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext) #19
   ret i1 %i.d
@@ -2276,7 +2278,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !780, !noundef !5
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs2_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_23SharedMemoryCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.39, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs2_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_23SharedMemoryCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.41, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs8Chj7Szqq0n_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #19
   ret i1 %i.d
@@ -2352,7 +2354,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !781, !noundef !5
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs4_NtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storageNtB5_25DynamicStorageCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.40, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs4_NtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storageNtB5_25DynamicStorageCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.42, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs8Chj7Szqq0n_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #19
   ret i1 %i.d
@@ -2379,7 +2381,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !782, !noundef !5
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs6_NtCs7gufeB8TUC6_12iceoryx2_cal14static_storageNtB5_24StaticStorageCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.41, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs6_NtCs7gufeB8TUC6_12iceoryx2_cal14static_storageNtB5_24StaticStorageCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.43, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs8Chj7Szqq0n_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #19
   ret i1 %i.d
@@ -2782,7 +2784,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !30, !noundef !5
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsa_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_21SharedMemoryOpenErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.42, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsa_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_21SharedMemoryOpenErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.44, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs8Chj7Szqq0n_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #19
   ret i1 %i.d
@@ -2904,7 +2906,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !783, !noundef !5
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXse_NtCs7gufeB8TUC6_12iceoryx2_cal14static_storageNtB5_22StaticStorageOpenErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.43, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXse_NtCs7gufeB8TUC6_12iceoryx2_cal14static_storageNtB5_22StaticStorageOpenErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.45, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs8Chj7Szqq0n_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #19
   ret i1 %i.d
@@ -3117,7 +3119,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !795, !noundef !5
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsm_NtCs7gufeB8TUC6_12iceoryx2_cal14static_storageNtB5_22StaticStorageReadErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.44, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsm_NtCs7gufeB8TUC6_12iceoryx2_cal14static_storageNtB5_22StaticStorageReadErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.46, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs8Chj7Szqq0n_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #19
   ret i1 %i.d

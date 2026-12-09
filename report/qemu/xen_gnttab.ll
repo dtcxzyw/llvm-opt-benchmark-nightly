@@ -46,8 +46,8 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind sspstrong uwtable
 define dso_local void @xen_gnttab_create() local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call ptr (ptr, i64, ...) @sysbus_create_varargs(ptr noundef nonnull @.str, i64 noundef -1, ptr noundef null, ptr noundef null) #13
-  %i.b = tail call ptr @object_dynamic_cast_assert(ptr noundef %i.a, ptr noundef nonnull @.str, ptr noundef nonnull @.str.1, i32 noundef 37, ptr noundef nonnull @__func__.XEN_GNTTAB) #13
+  %i.a = tail call ptr (ptr, i64, ...) @sysbus_create_varargs(ptr noundef nonnull @.str, i64 noundef -1, ptr noundef null, ptr noundef null) #14
+  %i.b = tail call ptr @object_dynamic_cast_assert(ptr noundef %i.a, ptr noundef nonnull @.str, ptr noundef nonnull @.str.1, i32 noundef 37, ptr noundef nonnull @__func__.XEN_GNTTAB) #14
   store ptr %i.b, ptr @xen_gnttab_singleton, align 8
   ret void
 }
@@ -55,7 +55,7 @@ bb.a:
 ; Function Attrs: nounwind sspstrong uwtable
 define internal void @do_qemu_init_xen_gnttab_register_types() #0 {
 bb.a:
-  tail call void @register_module_init(ptr noundef nonnull @xen_gnttab_register_types, i32 noundef 4) #13
+  tail call void @register_module_init(ptr noundef nonnull @xen_gnttab_register_types, i32 noundef 4) #14
   ret void
 }
 
@@ -64,7 +64,7 @@ declare void @register_module_init(ptr noundef, i32 noundef) local_unnamed_addr 
 ; Function Attrs: nounwind sspstrong uwtable
 define internal void @xen_gnttab_register_types() #0 {
 bb.a:
-  %i.a = tail call ptr @type_register_static(ptr noundef nonnull @xen_gnttab_info) #13 ; 0 uses
+  %i.a = tail call ptr @type_register_static(ptr noundef nonnull @xen_gnttab_info) #14 ; 0 uses
   ret void
 }
 
@@ -84,21 +84,21 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not18, label %bb.c, label %glib_autoptr_cleanup_BQLLockAuto.exit
 
 bb.c:                                             ; preds = %bb.b
-  %i.f = tail call zeroext i1 @bql_locked() #13   ; 2 uses
+  %i.f = tail call zeroext i1 @bql_locked() #14   ; 2 uses
   br i1 %i.f, label %bql_auto_lock.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  tail call void @bql_lock_impl(ptr noundef nonnull @.str.1, i32 noundef 179) #13
+  tail call void @bql_lock_impl(ptr noundef nonnull @.str.1, i32 noundef 179) #14
   br label %bql_auto_lock.exit
 
 bql_auto_lock.exit:                               ; preds = %bb.c, %bb.d
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 808 ; 2 uses
   %i.h = load atomic ptr, ptr @qemu_mutex_lock_func monotonic, align 8
-  tail call void %i.h(ptr noundef nonnull %i.g, ptr noundef nonnull @.str.16, i32 noundef 56) #13, !inline_history !0
+  tail call void %i.h(ptr noundef nonnull %i.g, ptr noundef nonnull @.str.16, i32 noundef 56) #14, !inline_history !0
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 1152
   %i.j = load ptr, ptr %i.i, align 16
   %i.k = getelementptr inbounds nuw [272 x i8], ptr %i.j, i64 %0
-  tail call void @xen_overlay_do_map_page(ptr noundef %i.k, i64 noundef %i.b) #13
+  tail call void @xen_overlay_do_map_page(ptr noundef %i.k, i64 noundef %i.b) #14
   %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 1160
   %i.m = load ptr, ptr %i.l, align 8
   %i.n = getelementptr inbounds nuw [8 x i8], ptr %i.m, i64 %0
@@ -116,11 +116,11 @@ bb.e:                                             ; preds = %bql_auto_lock.exit
   br label %glib_autoptr_cleanup_QemuLockable.exit
 
 glib_autoptr_cleanup_QemuLockable.exit:           ; preds = %bb.e, %bql_auto_lock.exit
-  tail call void @qemu_mutex_unlock_impl(ptr noundef nonnull %i.g, ptr noundef nonnull @.str.16, i32 noundef 56) #13
+  tail call void @qemu_mutex_unlock_impl(ptr noundef nonnull %i.g, ptr noundef nonnull @.str.16, i32 noundef 56) #14
   br i1 %i.f, label %glib_autoptr_cleanup_BQLLockAuto.exit, label %bb.f
 
 bb.f:                                             ; preds = %glib_autoptr_cleanup_QemuLockable.exit
-  tail call void @bql_unlock() #13
+  tail call void @bql_unlock() #14
   br label %glib_autoptr_cleanup_BQLLockAuto.exit
 
 glib_autoptr_cleanup_BQLLockAuto.exit:            ; preds = %bb.f, %glib_autoptr_cleanup_QemuLockable.exit, %bb.b, %bb.a
@@ -217,7 +217,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 808 ; 2 uses
   %i.c = load atomic ptr, ptr @qemu_mutex_lock_func monotonic, align 8
-  tail call void %i.c(ptr noundef nonnull %i.b, ptr noundef nonnull @.str.16, i32 noundef 56) #13, !inline_history !0
+  tail call void %i.c(ptr noundef nonnull %i.b, ptr noundef nonnull @.str.16, i32 noundef 56) #14, !inline_history !0
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 856
   store i32 0, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 864 ; 5 uses
@@ -226,14 +226,14 @@ bb.b:                                             ; preds = %bb.a
   %i.h = load i32, ptr %i.g, align 4
   %i.i = zext i32 %i.h to i64
   %i.j = shl nuw nsw i64 %i.i, 12
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 %i.f, i8 noundef 0, i64 noundef range(i64 0, 17592186040321) %i.j, i1 noundef false) #13
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 %i.f, i8 noundef 0, i64 noundef range(i64 0, 17592186040321) %i.j, i1 noundef false) #14
   %i.k = load ptr, ptr %i.e, align 16
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 8
   store i16 1, ptr %i.l, align 4
   %i.m = load ptr, ptr %i.e, align 16
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 12
   store i32 1044473, ptr %i.n, align 4
-  %i.o = tail call i64 @xen_primary_console_get_pfn() #13
+  %i.o = tail call i64 @xen_primary_console_get_pfn() #14
   %.not11 = icmp eq i64 %i.o, 0
   br i1 %.not11, label %glib_autoptr_cleanup_QemuLockable.exit, label %bb.c
 
@@ -246,7 +246,7 @@ bb.c:                                             ; preds = %bb.b
   br label %glib_autoptr_cleanup_QemuLockable.exit
 
 glib_autoptr_cleanup_QemuLockable.exit:           ; preds = %bb.c, %bb.b
-  tail call void @qemu_mutex_unlock_impl(ptr noundef nonnull %i.b, ptr noundef nonnull @.str.16, i32 noundef 56) #13
+  tail call void @qemu_mutex_unlock_impl(ptr noundef nonnull %i.b, ptr noundef nonnull @.str.16, i32 noundef 56) #14
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.a, %glib_autoptr_cleanup_QemuLockable.exit
@@ -265,7 +265,7 @@ declare ptr @type_register_static(ptr noundef) local_unnamed_addr #1
 ; Function Attrs: nounwind sspstrong uwtable
 define internal void @xen_gnttab_class_init(ptr noundef %0, ptr nofree readnone captures(none) %1) #0 {
 bb.a:
-  %i.a = tail call ptr @object_class_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str.4, ptr noundef nonnull @.str.5, i32 noundef 78, ptr noundef nonnull @__func__.DEVICE_CLASS) #13 ; 2 uses
+  %i.a = tail call ptr @object_class_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str.4, ptr noundef nonnull @.str.5, i32 noundef 78, ptr noundef nonnull @__func__.DEVICE_CLASS) #14 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 144
   store ptr @xen_gnttab_realize, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 168
@@ -276,36 +276,36 @@ bb.a:
 ; Function Attrs: nounwind sspstrong uwtable
 define internal void @xen_gnttab_realize(ptr noundef %0, ptr noundef %1) #0 {
 bb.a:
-  %i.a = tail call ptr @object_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str, ptr noundef nonnull @.str.1, i32 noundef 37, ptr noundef nonnull @__func__.XEN_GNTTAB) #13 ; 9 uses
+  %i.a = tail call ptr @object_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str, ptr noundef nonnull @.str.1, i32 noundef 37, ptr noundef nonnull @__func__.XEN_GNTTAB) #14 ; 9 uses
   %i.b = load i32, ptr @xen_mode, align 4
   %.not = icmp eq i32 %i.b, 2
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call void (ptr, ptr, i32, ptr, ptr, ...) @error_setg_internal(ptr noundef %1, ptr noundef nonnull @.str.1, i32 noundef 73, ptr noundef nonnull @__func__.xen_gnttab_realize, ptr noundef nonnull @.str.6) #13
+  tail call void (ptr, ptr, i32, ptr, ptr, ...) @error_setg_internal(ptr noundef %1, ptr noundef nonnull @.str.1, i32 noundef 73, ptr noundef nonnull @__func__.xen_gnttab_realize, ptr noundef nonnull @.str.6) #14
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  %i.c = tail call zeroext i16 @kvm_xen_get_gnttab_max_frames() #13 ; 2 uses
+  %i.c = tail call zeroext i16 @kvm_xen_get_gnttab_max_frames() #14 ; 2 uses
   %i.d = zext i16 %i.c to i32
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 860 ; 6 uses
   store i32 %i.d, ptr %i.e, align 4
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 880 ; 4 uses
   %i.g = zext i16 %i.c to i64
   %i.h = shl nuw nsw i64 %i.g, 12
-  %i.i = tail call zeroext i1 @memory_region_init_ram(ptr noundef nonnull %i.f, ptr noundef %0, ptr noundef nonnull @.str.7, i64 noundef %i.h, ptr noundef nonnull @error_abort) #13 ; 0 uses
-  tail call void @memory_region_set_enabled(ptr noundef nonnull %i.f, i1 noundef zeroext true) #13
-  %i.j = tail call ptr @memory_region_get_ram_ptr(ptr noundef nonnull %i.f) #13
+  %i.i = tail call zeroext i1 @memory_region_init_ram(ptr noundef nonnull %i.f, ptr noundef %0, ptr noundef nonnull @.str.7, i64 noundef %i.h, ptr noundef nonnull @error_abort) #14 ; 0 uses
+  tail call void @memory_region_set_enabled(ptr noundef nonnull %i.f, i1 noundef zeroext true) #14
+  %i.j = tail call ptr @memory_region_get_ram_ptr(ptr noundef nonnull %i.f) #14
   %i.k = getelementptr inbounds nuw i8, ptr %i.a, i64 864 ; 4 uses
   store ptr %i.j, ptr %i.k, align 16
   %i.l = load i32, ptr %i.e, align 4
   %i.m = zext i32 %i.l to i64
-  %i.n = tail call noalias ptr @g_malloc0_n(i64 noundef %i.m, i64 noundef 272) #14
+  %i.n = tail call noalias ptr @g_malloc0_n(i64 noundef %i.m, i64 noundef 272) #15
   %i.o = getelementptr inbounds nuw i8, ptr %i.a, i64 1152 ; 2 uses
   store ptr %i.n, ptr %i.o, align 16
   %i.p = load i32, ptr %i.e, align 4
   %i.q = zext i32 %i.p to i64
-  %i.r = tail call noalias ptr @g_malloc_n(i64 noundef %i.q, i64 noundef 8) #14
+  %i.r = tail call noalias ptr @g_malloc_n(i64 noundef %i.q, i64 noundef 8) #15
   %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 1160 ; 2 uses
   store ptr %i.r, ptr %i.s, align 8
   %i.t = load i32, ptr %i.e, align 4
@@ -318,7 +318,7 @@ bb.c:                                             ; preds = %bb.a
   %i.v = sext i32 %.06770 to i64                  ; 3 uses
   %i.w = getelementptr inbounds [272 x i8], ptr %i.u, i64 %i.v
   %i.x = shl nsw i64 %i.v, 12
-  tail call void @memory_region_init_alias(ptr noundef %i.w, ptr noundef %0, ptr noundef null, ptr noundef nonnull %i.f, i64 noundef %i.x, i64 noundef 4096) #13
+  tail call void @memory_region_init_alias(ptr noundef %i.w, ptr noundef %0, ptr noundef null, ptr noundef nonnull %i.f, i64 noundef %i.x, i64 noundef 4096) #14
   %i.y = load ptr, ptr %i.s, align 8
   %i.z = getelementptr inbounds [8 x i8], ptr %i.y, i64 %i.v
   store i64 -1, ptr %i.z, align 8
@@ -337,7 +337,7 @@ bb.c:                                             ; preds = %bb.a
   %i.af = getelementptr inbounds nuw i8, ptr %i.a, i64 856
   store i32 0, ptr %i.af, align 8
   %i.ag = load ptr, ptr %i.k, align 16
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 %i.ag, i8 noundef 0, i64 noundef range(i64 0, 17592186040321) %.lcssa, i1 noundef false) #13
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 %i.ag, i8 noundef 0, i64 noundef range(i64 0, 17592186040321) %.lcssa, i1 noundef false) #14
   %i.ah = load ptr, ptr %i.k, align 16
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ah, i64 8
   store i16 1, ptr %i.ai, align 4
@@ -345,12 +345,12 @@ bb.c:                                             ; preds = %bb.a
   %i.ak = getelementptr inbounds nuw i8, ptr %i.aj, i64 12
   store i32 1044473, ptr %i.ak, align 4
   %i.al = getelementptr inbounds nuw i8, ptr %i.a, i64 808
-  tail call void @qemu_mutex_init(ptr noundef nonnull %i.al) #13
+  tail call void @qemu_mutex_init(ptr noundef nonnull %i.al) #14
   store ptr %i.a, ptr @xen_gnttab_singleton, align 8
   %i.am = load i32, ptr %i.e, align 4
   %i.an = zext i32 %i.am to i64
   %i.ao = shl nuw nsw i64 %i.an, 9
-  %i.ap = tail call noalias ptr @g_malloc0(i64 noundef %i.ao) #15
+  %i.ap = tail call noalias ptr @g_malloc0(i64 noundef %i.ao) #16
   %i.aq = getelementptr inbounds nuw i8, ptr %i.a, i64 1168
   store ptr %i.ap, ptr %i.aq, align 16
   store ptr @emu_gnttab_backend_ops, ptr @xen_gnttab_ops, align 8
@@ -388,8 +388,8 @@ declare void @qemu_mutex_init(ptr noundef) local_unnamed_addr #1
 ; Function Attrs: nounwind sspstrong uwtable
 define internal noalias noundef ptr @xen_be_gnttab_open() #0 {
 bb.a:
-  %i.a = tail call noalias dereferenceable_or_null(8) ptr @g_malloc0(i64 noundef 8) #15 ; 2 uses
-  %i.b = tail call ptr @g_hash_table_new(ptr noundef nonnull @g_direct_hash, ptr noundef nonnull @g_direct_equal) #13
+  %i.a = tail call noalias dereferenceable_or_null(8) ptr @g_malloc0(i64 noundef 8) #16 ; 2 uses
+  %i.b = tail call ptr @g_hash_table_new(ptr noundef nonnull @g_direct_hash, ptr noundef nonnull @g_direct_equal) #14
   store ptr %i.b, ptr %i.a, align 8
   ret ptr %i.a
 }
@@ -403,10 +403,10 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = load ptr, ptr %0, align 8
-  %i.c = tail call i32 @g_hash_table_foreach_remove(ptr noundef %i.b, ptr noundef nonnull @do_unmap, ptr noundef nonnull %i.a) #13 ; 0 uses
+  %i.c = tail call i32 @g_hash_table_foreach_remove(ptr noundef %i.b, ptr noundef nonnull @do_unmap, ptr noundef nonnull %i.a) #14 ; 0 uses
   %i.d = load ptr, ptr %0, align 8
-  tail call void @g_hash_table_destroy(ptr noundef %i.d) #13
-  tail call void @g_free(ptr noundef nonnull %0) #13
+  tail call void @g_hash_table_destroy(ptr noundef %i.d) #14
+  tail call void @g_free(ptr noundef nonnull %0) #14
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -429,7 +429,7 @@ bb.a:
 .lr.ph.split.us:                                  ; preds = %.lr.ph, %bb.c
   %indvars.iv47 = phi i64 [ %indvars.iv.next48, %bb.c ], [ 0, %.lr.ph ] ; 2 uses
   %i.c = getelementptr inbounds nuw [40 x i8], ptr %3, i64 %indvars.iv47 ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #13
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #14
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %i.e = load i32, ptr %i.d, align 8
   store i32 %i.e, ptr %i.a, align 4
@@ -444,13 +444,13 @@ bb.b:                                             ; preds = %.lr.ph.split.us
   %i.j = load ptr, ptr %i.c, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %i.c, i64 32
   %i.l = load i64, ptr %i.k, align 8
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.i, ptr noundef nonnull align 1 %i.j, i64 noundef %i.l, i1 noundef false) #13
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.i, ptr noundef nonnull align 1 %i.j, i64 noundef %i.l, i1 noundef false) #14
   %i.m = call i32 @xen_be_gnttab_unmap(ptr noundef %0, ptr noundef nonnull %i.f, ptr noundef nonnull %i.a, i32 noundef 1)
   %.not35.us = icmp eq i32 %i.m, 0
   br i1 %.not35.us, label %bb.c, label %.split41.us
 
 bb.c:                                             ; preds = %bb.b
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
   %indvars.iv.next48 = add nuw nsw i64 %indvars.iv47, 1 ; 2 uses
   %exitcond51.not = icmp eq i64 %indvars.iv.next48, %wide.trip.count50
   br i1 %exitcond51.not, label %.loopexit, label %.lr.ph.split.us, !llvm.loop !10
@@ -458,7 +458,7 @@ bb.c:                                             ; preds = %bb.b
 .lr.ph.split:                                     ; preds = %.lr.ph, %bb.g
   %indvars.iv = phi i64 [ %indvars.iv.next, %bb.g ], [ 0, %.lr.ph ] ; 2 uses
   %i.n = getelementptr inbounds nuw [40 x i8], ptr %3, i64 %indvars.iv ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #13
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #14
   %i.o = load i32, ptr %i.n, align 8
   store i32 %i.o, ptr %i.a, align 4
   %i.p = call ptr @xen_be_gnttab_map_refs(ptr noundef %0, i32 noundef 1, i32 noundef %2, ptr noundef nonnull %i.a, i32 noundef %i.b) ; 3 uses
@@ -467,12 +467,12 @@ bb.c:                                             ; preds = %bb.b
 
 .split.us:                                        ; preds = %.lr.ph.split, %.lr.ph.split.us
   %.not34 = icmp eq ptr %5, null
-  %.pre = tail call ptr @__errno_location() #16   ; 3 uses
+  %.pre = tail call ptr @__errno_location() #17   ; 3 uses
   br i1 %.not34, label %.thread, label %bb.d
 
 bb.d:                                             ; preds = %.split.us
   %i.q = load i32, ptr %.pre, align 4
-  tail call void (ptr, ptr, i32, ptr, i32, ptr, ...) @error_setg_errno_internal(ptr noundef nonnull %5, ptr noundef nonnull @.str.1, i32 noundef 473, ptr noundef nonnull @__func__.xen_be_gnttab_copy, i32 noundef %i.q, ptr noundef nonnull @.str.10) #13
+  tail call void (ptr, ptr, i32, ptr, i32, ptr, ...) @error_setg_errno_internal(ptr noundef nonnull %5, ptr noundef nonnull @.str.1, i32 noundef 473, ptr noundef nonnull @__func__.xen_be_gnttab_copy, i32 noundef %i.q, ptr noundef nonnull @.str.10) #14
   br label %.thread
 
 bb.e:                                             ; preds = %.lr.ph.split
@@ -483,30 +483,30 @@ bb.e:                                             ; preds = %.lr.ph.split
   %i.v = getelementptr inbounds i8, ptr %i.p, i64 %i.u
   %i.w = getelementptr inbounds nuw i8, ptr %i.n, i64 32
   %i.x = load i64, ptr %i.w, align 8
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.s, ptr noundef nonnull align 1 %i.v, i64 noundef %i.x, i1 noundef false) #13
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.s, ptr noundef nonnull align 1 %i.v, i64 noundef %i.x, i1 noundef false) #14
   %i.y = call i32 @xen_be_gnttab_unmap(ptr noundef %0, ptr noundef nonnull %i.p, ptr noundef nonnull %i.a, i32 noundef 1)
   %.not35 = icmp eq i32 %i.y, 0
   br i1 %.not35, label %bb.g, label %.split41.us
 
 .split41.us:                                      ; preds = %bb.e, %bb.b
   %.not36 = icmp eq ptr %5, null
-  %.pre52 = tail call ptr @__errno_location() #16 ; 3 uses
+  %.pre52 = tail call ptr @__errno_location() #17 ; 3 uses
   br i1 %.not36, label %.thread, label %bb.f
 
 bb.f:                                             ; preds = %.split41.us
   %i.z = load i32, ptr %.pre52, align 4
-  tail call void (ptr, ptr, i32, ptr, i32, ptr, ...) @error_setg_errno_internal(ptr noundef nonnull %5, ptr noundef nonnull @.str.1, i32 noundef 488, ptr noundef nonnull @__func__.xen_be_gnttab_copy, i32 noundef %i.z, ptr noundef nonnull @.str.11) #13
+  tail call void (ptr, ptr, i32, ptr, i32, ptr, ...) @error_setg_errno_internal(ptr noundef nonnull %5, ptr noundef nonnull @.str.1, i32 noundef 488, ptr noundef nonnull @__func__.xen_be_gnttab_copy, i32 noundef %i.z, ptr noundef nonnull @.str.11) #14
   br label %.thread
 
 .thread:                                          ; preds = %.split41.us, %.split.us, %bb.f, %bb.d
   %.pn.in = phi ptr [ %.pre, %bb.d ], [ %.pre52, %bb.f ], [ %.pre, %.split.us ], [ %.pre52, %.split41.us ]
   %.pn = load i32, ptr %.pn.in, align 4
   %.1.ph = sub i32 0, %.pn
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
   br label %.loopexit
 
 bb.g:                                             ; preds = %bb.e
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count50
   br i1 %exitcond.not, label %.loopexit, label %.lr.ph.split, !llvm.loop !10
@@ -523,7 +523,7 @@ bb.a:
 }
 
 ; Function Attrs: nounwind sspstrong uwtable
-define internal ptr @xen_be_gnttab_map_refs(ptr nofree noundef readonly captures(none) %0, i32 noundef %1, i32 noundef %2, ptr nofree noundef readonly captures(none) %3, i32 noundef %4) #0 {
+define internal ptr @xen_be_gnttab_map_refs(ptr nofree noundef readonly captures(none) %0, i32 noundef %1, i32 noundef %2, ptr nofree noundef readonly captures(none) %3, i32 noundef %4) #8 {
 bb.a:
   %5 = alloca %struct.MemoryRegionSection, align 16 ; 4 uses
   %i.a = load ptr, ptr @xen_gnttab_singleton, align 8 ; 6 uses
@@ -531,7 +531,7 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = tail call ptr @__errno_location() #16
+  %i.b = tail call ptr @__errno_location() #17
   store i32 95, ptr %i.b, align 4
   br label %bb.y
 
@@ -541,7 +541,7 @@ bb.c:                                             ; preds = %bb.a
   br i1 %.not65, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.d = tail call ptr @__errno_location() #16
+  %i.d = tail call ptr @__errno_location() #17
   store i32 22, ptr %i.d, align 4
   br label %bb.y
 
@@ -551,7 +551,7 @@ bb.e:                                             ; preds = %bb.c
   br i1 %or.cond, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  %i.f = tail call ptr @__errno_location() #16
+  %i.f = tail call ptr @__errno_location() #17
   store i32 22, ptr %i.f, align 4
   br label %bb.y
 
@@ -560,19 +560,19 @@ bb.g:                                             ; preds = %bb.e
   br i1 %.not66, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.g = tail call ptr @__errno_location() #16
+  %i.g = tail call ptr @__errno_location() #17
   store i32 22, ptr %i.g, align 4
   br label %bb.y
 
 bb.i:                                             ; preds = %bb.g
   %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 808 ; 2 uses
   %i.i = load atomic ptr, ptr @qemu_mutex_lock_func monotonic, align 8
-  tail call void %i.i(ptr noundef nonnull %i.h, ptr noundef nonnull @.str.16, i32 noundef 56) #13, !inline_history !0
+  tail call void %i.i(ptr noundef nonnull %i.h, ptr noundef nonnull @.str.16, i32 noundef 56) #14, !inline_history !0
   %i.j = load ptr, ptr %0, align 8
   %i.k = load i32, ptr %3, align 4
   %i.l = zext i32 %i.k to i64
   %i.m = inttoptr i64 %i.l to ptr
-  %i.n = tail call ptr @g_hash_table_lookup(ptr noundef %i.j, ptr noundef %i.m) #13 ; 4 uses
+  %i.n = tail call ptr @g_hash_table_lookup(ptr noundef %i.j, ptr noundef %i.m) #14 ; 4 uses
   %.not67 = icmp eq ptr %i.n, null
   br i1 %.not67, label %bb.o, label %bb.j
 
@@ -614,21 +614,21 @@ bb.o:                                             ; preds = %bb.i
   br i1 %i.ac, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %bb.o
-  %i.ad = tail call ptr @__errno_location() #16
+  %i.ad = tail call ptr @__errno_location() #17
   store i32 22, ptr %i.ad, align 4
   br label %glib_autoptr_cleanup_QemuLockable.exit
 
 bb.q:                                             ; preds = %bb.o
-  %i.ae = tail call noalias dereferenceable_or_null(80) ptr @g_malloc0(i64 noundef 80) #15 ; 12 uses
+  %i.ae = tail call noalias dereferenceable_or_null(80) ptr @g_malloc0(i64 noundef 80) #16 ; 12 uses
   %i.af = getelementptr inbounds nuw i8, ptr %i.ae, i64 76
   store i32 %4, ptr %i.af, align 4
   %i.ag = getelementptr inbounds nuw i8, ptr %i.ae, i64 72
   store i32 1, ptr %i.ag, align 8
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #13
-  %i.ah = tail call ptr @get_system_memory() #13
-  call void @memory_region_find(ptr dead_on_unwind nonnull writable sret(%struct.MemoryRegionSection) align 16 %5, ptr noundef %i.ah, i64 noundef %i.ab, i64 noundef 4096) #13
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #14
+  %i.ah = tail call ptr @get_system_memory() #14
+  call void @memory_region_find(ptr dead_on_unwind nonnull writable sret(%struct.MemoryRegionSection) align 16 %5, ptr noundef %i.ah, i64 noundef %i.ab, i64 noundef 4096) #14
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %i.ae, ptr noundef nonnull align 16 dereferenceable(64) %5, i64 64, i1 false)
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #14
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ae, i64 16
   %i.aj = load ptr, ptr %i.ai, align 16           ; 3 uses
   %.not68 = icmp eq ptr %i.aj, null
@@ -640,7 +640,7 @@ bb.r:                                             ; preds = %bb.q
   br i1 %i.al, label %bb.u, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
-  %i.am = call i64 @memory_region_get_ram_addr(ptr noundef nonnull %i.aj) #13
+  %i.am = call i64 @memory_region_get_ram_addr(ptr noundef nonnull %i.aj) #14
   %.not69 = icmp eq i64 %i.am, -1
   br i1 %.not69, label %bb.u, label %bb.t
 
@@ -649,7 +649,7 @@ bb.t:                                             ; preds = %bb.s
   %i.ao = load ptr, ptr %i.an, align 8
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ae, i64 32
   %i.aq = load i64, ptr %i.ap, align 16
-  %i.ar = call ptr @qemu_map_ram_ptr(ptr noundef %i.ao, i64 noundef %i.aq) #13
+  %i.ar = call ptr @qemu_map_ram_ptr(ptr noundef %i.ao, i64 noundef %i.aq) #14
   %i.as = getelementptr inbounds nuw i8, ptr %i.ae, i64 64
   store ptr %i.ar, ptr %i.as, align 16
   br label %bb.u
@@ -663,8 +663,8 @@ bb.u:                                             ; preds = %bb.t, %bb.s, %bb.r,
 bb.v:                                             ; preds = %bb.u
   %i.av = load i32, ptr %3, align 4
   call fastcc void @gnt_unref(ptr noundef nonnull %i.a, i32 noundef %i.av, ptr noundef nonnull %i.ae, i32 noundef 0)
-  call void @g_free(ptr noundef nonnull %i.ae) #13
-  %i.aw = tail call ptr @__errno_location() #16
+  call void @g_free(ptr noundef nonnull %i.ae) #14
+  %i.aw = tail call ptr @__errno_location() #17
   store i32 22, ptr %i.aw, align 4
   br label %glib_autoptr_cleanup_QemuLockable.exit
 
@@ -681,7 +681,7 @@ bb.w:                                             ; preds = %bb.u
   %i.bf = load i32, ptr %3, align 4
   %i.bg = zext i32 %i.bf to i64
   %i.bh = inttoptr i64 %i.bg to ptr
-  %i.bi = call i32 @g_hash_table_insert(ptr noundef %i.be, ptr noundef %i.bh, ptr noundef nonnull %i.ae) #13 ; 0 uses
+  %i.bi = call i32 @g_hash_table_insert(ptr noundef %i.be, ptr noundef %i.bh, ptr noundef nonnull %i.ae) #14 ; 0 uses
   br label %bb.x
 
 bb.x:                                             ; preds = %bb.w, %bb.n
@@ -692,7 +692,7 @@ bb.x:                                             ; preds = %bb.w, %bb.n
 
 glib_autoptr_cleanup_QemuLockable.exit:           ; preds = %bb.p, %bb.v, %bb.l, %bb.x
   %.1 = phi ptr [ %i.bk, %bb.x ], [ null, %bb.l ], [ null, %bb.v ], [ null, %bb.p ]
-  call void @qemu_mutex_unlock_impl(ptr noundef nonnull %i.h, ptr noundef nonnull @.str.16, i32 noundef 56) #13
+  call void @qemu_mutex_unlock_impl(ptr noundef nonnull %i.h, ptr noundef nonnull @.str.16, i32 noundef 56) #14
   br label %bb.y
 
 bb.y:                                             ; preds = %glib_autoptr_cleanup_QemuLockable.exit, %bb.h, %bb.f, %bb.d, %bb.b
@@ -714,12 +714,12 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 808 ; 2 uses
   %i.c = load atomic ptr, ptr @qemu_mutex_lock_func monotonic, align 8
-  tail call void %i.c(ptr noundef nonnull %i.b, ptr noundef nonnull @.str.16, i32 noundef 56) #13, !inline_history !0
+  tail call void %i.c(ptr noundef nonnull %i.b, ptr noundef nonnull @.str.16, i32 noundef 56) #14, !inline_history !0
   %i.d = load ptr, ptr %0, align 8
   %i.e = load i32, ptr %2, align 4
   %i.f = zext i32 %i.e to i64
   %i.g = inttoptr i64 %i.f to ptr
-  %i.h = tail call ptr @g_hash_table_lookup(ptr noundef %i.d, ptr noundef %i.g) #13 ; 7 uses
+  %i.h = tail call ptr @g_hash_table_lookup(ptr noundef %i.d, ptr noundef %i.g) #14 ; 7 uses
   %.not18 = icmp eq ptr %i.h, null
   br i1 %.not18, label %glib_autoptr_cleanup_QemuLockable.exit, label %bb.d
 
@@ -755,13 +755,13 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.g
   %i.u = getelementptr inbounds nuw i8, ptr %i.h, i64 32
   %i.v = load i64, ptr %i.u, align 16
-  tail call void @memory_region_set_dirty(ptr noundef nonnull %i.q, i64 noundef %i.v, i64 noundef 4096) #13
+  tail call void @memory_region_set_dirty(ptr noundef nonnull %i.q, i64 noundef %i.v, i64 noundef 4096) #14
   %.pre.i.i = load ptr, ptr %i.p, align 16
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
   %i.w = phi ptr [ %.pre.i.i, %bb.h ], [ %i.q, %bb.g ]
-  tail call void @memory_region_unref(ptr noundef %i.w) #13
+  tail call void @memory_region_unref(ptr noundef %i.w) #14
   store ptr null, ptr %i.p, align 16
   br label %bb.j
 
@@ -774,7 +774,7 @@ bb.j:                                             ; preds = %bb.i, %bb.f
   br i1 %.not17.i.i, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %bb.j
-  tail call void @__assert_fail(ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.1, i32 noundef 263, ptr noundef nonnull @__PRETTY_FUNCTION__.gnt_unref) #17
+  tail call void @__assert_fail(ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.1, i32 noundef 263, ptr noundef nonnull @__PRETTY_FUNCTION__.gnt_unref) #18
   unreachable
 
 bb.l:                                             ; preds = %bb.j
@@ -791,17 +791,17 @@ bb.m:                                             ; preds = %bb.l
   br label %do_unmap.exit
 
 do_unmap.exit:                                    ; preds = %bb.l, %bb.m
-  tail call void @g_free(ptr noundef nonnull %i.h) #13
+  tail call void @g_free(ptr noundef nonnull %i.h) #14
   %i.ah = load ptr, ptr %0, align 8
   %i.ai = load i32, ptr %2, align 4
   %i.aj = zext i32 %i.ai to i64
   %i.ak = inttoptr i64 %i.aj to ptr
-  %i.al = tail call i32 @g_hash_table_remove(ptr noundef %i.ah, ptr noundef %i.ak) #13 ; 0 uses
+  %i.al = tail call i32 @g_hash_table_remove(ptr noundef %i.ah, ptr noundef %i.ak) #14 ; 0 uses
   br label %glib_autoptr_cleanup_QemuLockable.exit
 
 glib_autoptr_cleanup_QemuLockable.exit:           ; preds = %bb.e, %do_unmap.exit, %bb.d, %bb.c
   %.0 = phi i32 [ -2, %bb.c ], [ -22, %bb.d ], [ 0, %do_unmap.exit ], [ 0, %bb.e ]
-  tail call void @qemu_mutex_unlock_impl(ptr noundef nonnull %i.b, ptr noundef nonnull @.str.16, i32 noundef 56) #13
+  tail call void @qemu_mutex_unlock_impl(ptr noundef nonnull %i.b, ptr noundef nonnull @.str.16, i32 noundef 56) #14
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.b, %bb.a, %glib_autoptr_cleanup_QemuLockable.exit
@@ -812,10 +812,10 @@ bb.n:                                             ; preds = %bb.b, %bb.a, %glib_
 declare ptr @g_hash_table_new(ptr noundef, ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: mustprogress nofree nosync nounwind willreturn memory(none)
-declare i32 @g_direct_hash(ptr noundef) #8
+declare i32 @g_direct_hash(ptr noundef) #9
 
 ; Function Attrs: mustprogress nofree nosync nounwind willreturn memory(none)
-declare i32 @g_direct_equal(ptr noundef, ptr noundef) #8
+declare i32 @g_direct_equal(ptr noundef, ptr noundef) #9
 
 declare i32 @g_hash_table_foreach_remove(ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #1
 
@@ -838,13 +838,13 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.h = load i64, ptr %i.g, align 16
-  tail call void @memory_region_set_dirty(ptr noundef nonnull %i.c, i64 noundef %i.h, i64 noundef 4096) #13
+  tail call void @memory_region_set_dirty(ptr noundef nonnull %i.c, i64 noundef %i.h, i64 noundef 4096) #14
   %.pre.i = load ptr, ptr %i.b, align 16
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %i.i = phi ptr [ %.pre.i, %bb.c ], [ %i.c, %bb.b ]
-  tail call void @memory_region_unref(ptr noundef %i.i) #13
+  tail call void @memory_region_unref(ptr noundef %i.i) #14
   store ptr null, ptr %i.b, align 16
   br label %bb.e
 
@@ -858,7 +858,7 @@ bb.e:                                             ; preds = %bb.d, %bb.a
   br i1 %.not17.i, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  tail call void @__assert_fail(ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.1, i32 noundef 263, ptr noundef nonnull @__PRETTY_FUNCTION__.gnt_unref) #17
+  tail call void @__assert_fail(ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.1, i32 noundef 263, ptr noundef nonnull @__PRETTY_FUNCTION__.gnt_unref) #18
   unreachable
 
 bb.g:                                             ; preds = %bb.e
@@ -875,7 +875,7 @@ bb.h:                                             ; preds = %bb.g
   br label %gnt_unref.exit
 
 gnt_unref.exit:                                   ; preds = %bb.g, %bb.h
-  tail call void @g_free(ptr noundef nonnull %1) #13
+  tail call void @g_free(ptr noundef nonnull %1) #14
   ret i32 1
 }
 
@@ -903,13 +903,13 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 32
   %i.e = load i64, ptr %i.d, align 16
-  tail call void @memory_region_set_dirty(ptr noundef nonnull %i.b, i64 noundef %i.e, i64 noundef 4096) #13
+  tail call void @memory_region_set_dirty(ptr noundef nonnull %i.b, i64 noundef %i.e, i64 noundef 4096) #14
   %.pre = load ptr, ptr %i.a, align 16
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %i.f = phi ptr [ %.pre, %bb.d ], [ %i.b, %bb.c ]
-  tail call void @memory_region_unref(ptr noundef %i.f) #13
+  tail call void @memory_region_unref(ptr noundef %i.f) #14
   store ptr null, ptr %i.a, align 16
   br label %bb.f
 
@@ -923,7 +923,7 @@ bb.f:                                             ; preds = %bb.e, %bb.b, %bb.a
   br i1 %.not17, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
-  tail call void @__assert_fail(ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.1, i32 noundef 263, ptr noundef nonnull @__PRETTY_FUNCTION__.gnt_unref) #17
+  tail call void @__assert_fail(ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.1, i32 noundef 263, ptr noundef nonnull @__PRETTY_FUNCTION__.gnt_unref) #18
   unreachable
 
 bb.h:                                             ; preds = %bb.f
@@ -948,17 +948,17 @@ declare void @memory_region_set_dirty(ptr noundef, i64 noundef, i64 noundef) loc
 declare void @memory_region_unref(ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: noreturn nounwind
-declare void @__assert_fail(ptr noundef, ptr noundef, i32 noundef, ptr noundef) local_unnamed_addr #9
+declare void @__assert_fail(ptr noundef, ptr noundef, i32 noundef, ptr noundef) local_unnamed_addr #10
 
 declare void @error_setg_errno_internal(ptr noundef, ptr noundef, i32 noundef, ptr noundef, i32 noundef, ptr noundef, ...) local_unnamed_addr #1
 
 ; Function Attrs: mustprogress nofree nosync nounwind willreturn memory(none)
-declare ptr @__errno_location() local_unnamed_addr #8
+declare ptr @__errno_location() local_unnamed_addr #9
 
 declare ptr @g_hash_table_lookup(ptr noundef, ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: norecurse nounwind sspstrong uwtable
-define internal fastcc range(i64 -1, 17592186040321) i64 @gnt_ref(ptr nofree noundef nonnull readonly captures(none) %0, i32 noundef %1, i32 noundef %2) unnamed_addr #10 {
+define internal fastcc range(i64 -1, 17592186040321) i64 @gnt_ref(ptr nofree noundef nonnull readonly captures(none) %0, i32 noundef %1, i32 noundef %2) unnamed_addr #11 {
 bb.a:
   %.sroa.0 = alloca i16, align 4                  ; 7 uses
   %.sroa.8 = alloca i16, align 2                  ; 7 uses
@@ -1123,7 +1123,7 @@ declare i32 @g_hash_table_remove(ptr noundef, ptr noundef) local_unnamed_addr #1
 ; Function Attrs: nounwind sspstrong uwtable
 define internal noundef i32 @xen_gnttab_post_load(ptr noundef %0, i32 %1) #0 {
 bb.a:
-  %i.a = tail call ptr @object_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str, ptr noundef nonnull @.str.1, i32 noundef 37, ptr noundef nonnull @__func__.XEN_GNTTAB) #13 ; 3 uses
+  %i.a = tail call ptr @object_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str, ptr noundef nonnull @.str.1, i32 noundef 37, ptr noundef nonnull @__func__.XEN_GNTTAB) #14 ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 856 ; 2 uses
   %i.c = load i32, ptr %i.b, align 8              ; 2 uses
   %.not11 = icmp eq i32 %i.c, 0
@@ -1146,7 +1146,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.d
 bb.c:                                             ; preds = %bb.b
   %i.j = load ptr, ptr %i.e, align 16
   %i.k = getelementptr inbounds nuw [272 x i8], ptr %i.j, i64 %indvars.iv
-  tail call void @xen_overlay_do_map_page(ptr noundef %i.k, i64 noundef %i.i) #13
+  tail call void @xen_overlay_do_map_page(ptr noundef %i.k, i64 noundef %i.i) #14
   %.pre = load i32, ptr %i.b, align 8
   br label %bb.d
 
@@ -1162,7 +1162,7 @@ bb.d:                                             ; preds = %bb.b, %bb.c
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind sspstrong willreturn memory(read, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
-define internal zeroext i1 @xen_gnttab_is_needed(ptr nofree readnone captures(none) %0) #11 {
+define internal zeroext i1 @xen_gnttab_is_needed(ptr nofree readnone captures(none) %0) #12 {
 bb.a:
   %i.a = load i32, ptr @xen_mode, align 4
   %i.b = icmp eq i32 %i.a, 2
@@ -1178,7 +1178,7 @@ declare void @bql_unlock() local_unnamed_addr #1
 declare void @qemu_mutex_unlock_impl(ptr noundef, ptr noundef, i32 noundef) local_unnamed_addr #1
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #12
+declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #13
 
 attributes #0 = { nounwind sspstrong uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
 attributes #1 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
@@ -1188,16 +1188,17 @@ attributes #4 = { mustprogress nofree norecurse nosync nounwind sspstrong willre
 attributes #5 = { allocsize(0) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
 attributes #6 = { allocsize(0,1) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
 attributes #7 = { mustprogress nofree norecurse nosync nounwind sspstrong willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
-attributes #8 = { mustprogress nofree nosync nounwind willreturn memory(none) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
-attributes #9 = { noreturn nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
-attributes #10 = { norecurse nounwind sspstrong uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
-attributes #11 = { mustprogress nofree norecurse nosync nounwind sspstrong willreturn memory(read, argmem: none, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
-attributes #12 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #13 = { nounwind }
-attributes #14 = { nounwind allocsize(0,1) }
-attributes #15 = { nounwind allocsize(0) }
-attributes #16 = { nounwind willreturn memory(none) }
-attributes #17 = { noreturn nounwind }
+attributes #8 = { nounwind sspstrong uwtable "min-legal-vector-width"="128" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
+attributes #9 = { mustprogress nofree nosync nounwind willreturn memory(none) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
+attributes #10 = { noreturn nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
+attributes #11 = { norecurse nounwind sspstrong uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
+attributes #12 = { mustprogress nofree norecurse nosync nounwind sspstrong willreturn memory(read, argmem: none, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
+attributes #13 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
+attributes #14 = { nounwind }
+attributes #15 = { nounwind allocsize(0,1) }
+attributes #16 = { nounwind allocsize(0) }
+attributes #17 = { nounwind willreturn memory(none) }
+attributes #18 = { noreturn nounwind }
 
 !llvm.module.flags = !{!1, !2, !3, !4, !5, !6}
 !llvm.ident = !{!7}

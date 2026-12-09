@@ -204,13 +204,13 @@ begin_hunk_0
 @303 = private unnamed_addr constant [21 x i8] c"SemanticString::new()", align 1
 @304 = private unnamed_addr constant [33 x i8] c"\C0\1A due to an invalid value \22\C0\02\22.\00", align 1
 @switch.table._RNvXs2_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_23SharedMemoryCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt = private unnamed_addr constant [4 x i8] c"\0D\0A\17\0D", align 8
-@switch.table._RNvXs2_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_23SharedMemoryCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.180 = private unnamed_addr constant [4 x ptr] [ptr @130, ptr @131, ptr @132, ptr @133], align 8
+@switch.table._RNvXs2_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_23SharedMemoryCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.182 = private unnamed_addr constant [4 x ptr] [ptr @130, ptr @131, ptr @132, ptr @133], align 8
 @switch.table._RNvXs_NvNtNtNtNtCs8Chj7Szqq0n_4core4iter6traits8iterator8Iterator10advance_byINtNtNtBc_8adapters10filter_map9FilterMapINtNtNtBe_5slice4iter4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB3s_15EnumValueParserB2i_ENtB3s_16TypedValueParser15possible_values0ENtB4_13SpecAdvanceBy15spec_advance_byCsadSKrpJ73hd_12iox2_service = private unnamed_addr constant [4 x ptr] [ptr @250, ptr @251, ptr @252, ptr @253], align 8
-@switch.table._RNvXs_NvNtNtNtNtCs8Chj7Szqq0n_4core4iter6traits8iterator8Iterator10advance_byINtNtNtBc_8adapters10filter_map9FilterMapINtNtNtBe_5slice4iter4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB3s_15EnumValueParserB2i_ENtB3s_16TypedValueParser15possible_values0ENtB4_13SpecAdvanceBy15spec_advance_byCsadSKrpJ73hd_12iox2_service.181 = private unnamed_addr constant [4 x i8] c"\10\05\0F\03", align 8
+@switch.table._RNvXs_NvNtNtNtNtCs8Chj7Szqq0n_4core4iter6traits8iterator8Iterator10advance_byINtNtNtBc_8adapters10filter_map9FilterMapINtNtNtBe_5slice4iter4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB3s_15EnumValueParserB2i_ENtB3s_16TypedValueParser15possible_values0ENtB4_13SpecAdvanceBy15spec_advance_byCsadSKrpJ73hd_12iox2_service.183 = private unnamed_addr constant [4 x i8] c"\10\05\0F\03", align 8
 @switch.table._RNvXs_NvNtNtNtNtCs8Chj7Szqq0n_4core4iter6traits8iterator8Iterator10advance_byINtNtNtBc_8adapters10filter_map9FilterMapINtNtNtBe_5slice4iter4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB3b_15EnumValueParserB2i_ENtB3b_16TypedValueParser15possible_values0ENtB4_13SpecAdvanceBy15spec_advance_byCsadSKrpJ73hd_12iox2_service = private unnamed_addr constant [3 x ptr] [ptr @143, ptr @144, ptr @145], align 8
-@switch.table._RNvXs_NvNtNtNtNtCs8Chj7Szqq0n_4core4iter6traits8iterator8Iterator10advance_byINtNtNtBc_8adapters10filter_map9FilterMapINtNtNtBe_5slice4iter4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB3b_15EnumValueParserB2i_ENtB3b_16TypedValueParser15possible_values0ENtB4_13SpecAdvanceBy15spec_advance_byCsadSKrpJ73hd_12iox2_service.182 = private unnamed_addr constant [3 x i8] c"\03\04\04", align 8
+@switch.table._RNvXs_NvNtNtNtNtCs8Chj7Szqq0n_4core4iter6traits8iterator8Iterator10advance_byINtNtNtBc_8adapters10filter_map9FilterMapINtNtNtBe_5slice4iter4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB3b_15EnumValueParserB2i_ENtB3b_16TypedValueParser15possible_values0ENtB4_13SpecAdvanceBy15spec_advance_byCsadSKrpJ73hd_12iox2_service.184 = private unnamed_addr constant [3 x i8] c"\03\04\04", align 8
 @switch.table._RNvXsa_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_21SharedMemoryOpenErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt = private unnamed_addr constant [8 x i8] c"\0C\17\0A\0E\16\1D\0F\0D", align 8
-@switch.table._RNvXsa_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_21SharedMemoryOpenErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.183 = private unnamed_addr constant [8 x ptr] [ptr @242, ptr @132, ptr @131, ptr @243, ptr @244, ptr @245, ptr @246, ptr @133], align 8
+@switch.table._RNvXsa_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_21SharedMemoryOpenErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.185 = private unnamed_addr constant [8 x ptr] [ptr @242, ptr @132, ptr @131, ptr @243, ptr @244, ptr @245, ptr @246, ptr @133], align 8
 
 ; Function Attrs: nounwind nonlazybind uwtable
 define hidden void @_RINvMNtNtCs5WK5l2q0aFk_12clap_builder6parser5errorNtB3_12MatchesError6unwrapINtNtCs8Chj7Szqq0n_4core6option6OptionINtNtNtB5_7matches11arg_matches6ValuesNtNtCsbqH9stoieM8_5alloc6string6StringEEECsadSKrpJ73hd_12iox2_service(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([112 x i8]) align 8 captures(none) dereferenceable(112) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef %2, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(120) %3) unnamed_addr #0 {
@@ -613,6 +613,7 @@ bb.a:
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 2656 ; 2 uses
   %i.l = load i64, ptr %i.k, align 16, !noundef !8 ; 2 uses
   %i.m = icmp ult i64 %1, %i.l
+  %4 = bitcast i128 %2 to <2 x i64>
   br i1 %i.m, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -643,7 +644,7 @@ bb.f:                                             ; preds = %bb.d
   br label %bb.p
 
 bb.g:                                             ; preds = %bb.b, %bb.e
-  %i.v = tail call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service3ipc7ServiceE6createCsadSKrpJ73hd_12iox2_service(ptr noundef nonnull align 16 %0, i64 noundef %1, i128 noundef %2, i64 noundef %3) #23 ; 2 uses
+  %i.v = tail call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service3ipc7ServiceE6createCsadSKrpJ73hd_12iox2_service(ptr noundef nonnull align 16 %0, i64 noundef %1, <2 x i64> noundef %4, i64 noundef %3) #23 ; 2 uses
   %.not30 = icmp eq i8 %i.v, -1
   br i1 %.not30, label %bb.i, label %bb.h
 
@@ -758,6 +759,7 @@ bb.a:
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 2656 ; 2 uses
   %i.l = load i64, ptr %i.k, align 16, !noundef !8 ; 2 uses
   %i.m = icmp ult i64 %1, %i.l
+  %5 = bitcast i128 %2 to <2 x i64>
   br i1 %i.m, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -788,7 +790,7 @@ bb.f:                                             ; preds = %bb.d
   br label %bb.q
 
 bb.g:                                             ; preds = %bb.b, %bb.e
-  %i.v = tail call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service3ipc7ServiceE6createCsadSKrpJ73hd_12iox2_service(ptr noundef nonnull align 16 %0, i64 noundef %1, i128 noundef %2, i64 noundef %3) #23 ; 2 uses
+  %i.v = tail call fastcc noundef i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service3ipc7ServiceE6createCsadSKrpJ73hd_12iox2_service(ptr noundef nonnull align 16 %0, i64 noundef %1, <2 x i64> noundef %5, i64 noundef %3) #23 ; 2 uses
   %.not30 = icmp eq i8 %i.v, -1
   br i1 %.not30, label %bb.i, label %bb.h
 
@@ -1191,7 +1193,7 @@ bb.z:                                             ; preds = %bb.y, %bb.e
 }
 
 ; Function Attrs: nounwind nonlazybind uwtable
-define internal fastcc noundef range(i8 -1, 14) i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service3ipc7ServiceE6createCsadSKrpJ73hd_12iox2_service(ptr noundef nonnull align 16 %0, i64 noundef %1, i128 noundef %2, i64 noundef %3) unnamed_addr #0 personality ptr @rust_eh_personality {
+define internal fastcc noundef range(i8 -1, 14) i8 @_RNvMs2_NtNtNtCsg6ZEkMtNi4J_8iceoryx24port7details6senderINtB5_6SenderNtNtNtBb_7service3ipc7ServiceE6createCsadSKrpJ73hd_12iox2_service(ptr noundef nonnull align 16 %0, i64 noundef %1, <2 x i64> noundef %.retyped, i64 noundef %2) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [1136 x i8], align 8              ; 6 uses
   %i.b = alloca [16 x i8], align 8                ; 5 uses
@@ -1228,8 +1230,8 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.t)
   store ptr %0, ptr %i.t, align 8, !noalias !1334
-  store i128 %2, ptr %i.s, align 16, !noalias !1334
-  store i64 %3, ptr %i.r, align 8, !noalias !1334
+  store <2 x i64> %.retyped, ptr %i.s, align 16, !noalias !1334
+  store i64 %2, ptr %i.r, align 8, !noalias !1334
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !noalias !1334
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p), !noalias !1334
@@ -1244,7 +1246,7 @@ bb.a:
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !1334
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 3568 ; 2 uses
   %i.ac = load i64, ptr %i.ab, align 16, !noalias !1334, !noundef !8
-  %i.ad = icmp ult i64 %i.ac, %3
+  %i.ad = icmp ult i64 %i.ac, %2
   br i1 %i.ad, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -1266,7 +1268,7 @@ bb.b:                                             ; preds = %bb.a
   call void @_RINvNtNtCsg6ZEkMtNi4J_8iceoryx27service13config_scheme17connection_configNtNtB4_3ipc7ServiceECsadSKrpJ73hd_12iox2_service(ptr noalias nofree noundef nonnull sret([816 x i8]) align 8 captures(address) dereferenceable(816) %i.d, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(4528) %i.aj) #23, !noalias !1334
   call void @_RNvXs6_NtNtNtCs7gufeB8TUC6_12iceoryx2_cal20zero_copy_connection6common7detailsINtB5_7BuilderINtNtNtBb_15dynamic_storage19posix_shared_memory7StorageNtB5_20SharedManagementDataEEINtNtBb_13named_concept19NamedConceptBuilderINtB5_10ConnectionB1s_EE6configCsadSKrpJ73hd_12iox2_service(ptr noalias nofree noundef nonnull sret([1144 x i8]) align 8 captures(none) dereferenceable(1144) %i.g, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(1144) %i.f, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(816) %i.d) #23, !noalias !1334
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !1334
-  call void @_RNvXs7_NtNtNtCs7gufeB8TUC6_12iceoryx2_cal20zero_copy_connection6common7detailsINtB5_7BuilderINtNtNtBb_15dynamic_storage19posix_shared_memory7StorageNtB5_20SharedManagementDataEEINtB9_25ZeroCopyConnectionBuilderINtB5_10ConnectionB1s_EE11buffer_sizeCsadSKrpJ73hd_12iox2_service(ptr noalias nofree noundef nonnull sret([1144 x i8]) align 8 captures(none) dereferenceable(1144) %i.h, ptr noalias nofree noundef nonnull align 8 captures(none) dereferenceable(1144) %i.g, i64 noundef %3) #23, !noalias !1334
+  call void @_RNvXs7_NtNtNtCs7gufeB8TUC6_12iceoryx2_cal20zero_copy_connection6common7detailsINtB5_7BuilderINtNtNtBb_15dynamic_storage19posix_shared_memory7StorageNtB5_20SharedManagementDataEEINtB9_25ZeroCopyConnectionBuilderINtB5_10ConnectionB1s_EE11buffer_sizeCsadSKrpJ73hd_12iox2_service(ptr noalias nofree noundef nonnull sret([1144 x i8]) align 8 captures(none) dereferenceable(1144) %i.h, ptr noalias nofree noundef nonnull align 8 captures(none) dereferenceable(1144) %i.g, i64 noundef %2) #23, !noalias !1334
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !1334
   %i.ak = load ptr, ptr %i.t, align 8, !noalias !1334, !nonnull !8, !align !29, !noundef !8
   %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 3576
@@ -1669,7 +1671,7 @@ switch.lookup:                                    ; preds = %bb.b, %.lr.ph.i.i.i
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs_NvNtNtNtNtCs8Chj7Szqq0n_4core4iter6traits8iterator8Iterator10advance_byINtNtNtBc_8adapters10filter_map9FilterMapINtNtNtBe_5slice4iter4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB3s_15EnumValueParserB2i_ENtB3s_16TypedValueParser15possible_values0ENtB4_13SpecAdvanceBy15spec_advance_byCsadSKrpJ73hd_12iox2_service, i64 %i.l
   %switch.load = load ptr, ptr %switch.gep, align 8
   %i.m = zext nneg i8 %.val.i.i.i.i to i64
-  %switch.gep9 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs_NvNtNtNtNtCs8Chj7Szqq0n_4core4iter6traits8iterator8Iterator10advance_byINtNtNtBc_8adapters10filter_map9FilterMapINtNtNtBe_5slice4iter4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB3s_15EnumValueParserB2i_ENtB3s_16TypedValueParser15possible_values0ENtB4_13SpecAdvanceBy15spec_advance_byCsadSKrpJ73hd_12iox2_service.181, i64 %i.m
+  %switch.gep9 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs_NvNtNtNtNtCs8Chj7Szqq0n_4core4iter6traits8iterator8Iterator10advance_byINtNtNtBc_8adapters10filter_map9FilterMapINtNtNtBe_5slice4iter4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB3s_15EnumValueParserB2i_ENtB3s_16TypedValueParser15possible_values0ENtB4_13SpecAdvanceBy15spec_advance_byCsadSKrpJ73hd_12iox2_service.183, i64 %i.m
   %switch.load10 = load i8, ptr %switch.gep9, align 1, !range !31, !noundef !8
   %switch.ext = zext nneg i8 %switch.load10 to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !1861
@@ -1810,7 +1812,7 @@ switch.lookup:                                    ; preds = %bb.b, %.lr.ph.i.i.i
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs_NvNtNtNtNtCs8Chj7Szqq0n_4core4iter6traits8iterator8Iterator10advance_byINtNtNtBc_8adapters10filter_map9FilterMapINtNtNtBe_5slice4iter4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB3b_15EnumValueParserB2i_ENtB3b_16TypedValueParser15possible_values0ENtB4_13SpecAdvanceBy15spec_advance_byCsadSKrpJ73hd_12iox2_service, i64 %i.l
   %switch.load = load ptr, ptr %switch.gep, align 8
   %i.m = zext nneg i8 %.val.i.i.i.i to i64
-  %switch.gep9 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs_NvNtNtNtNtCs8Chj7Szqq0n_4core4iter6traits8iterator8Iterator10advance_byINtNtNtBc_8adapters10filter_map9FilterMapINtNtNtBe_5slice4iter4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB3b_15EnumValueParserB2i_ENtB3b_16TypedValueParser15possible_values0ENtB4_13SpecAdvanceBy15spec_advance_byCsadSKrpJ73hd_12iox2_service.182, i64 %i.m
+  %switch.gep9 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs_NvNtNtNtNtCs8Chj7Szqq0n_4core4iter6traits8iterator8Iterator10advance_byINtNtNtBc_8adapters10filter_map9FilterMapINtNtNtBe_5slice4iter4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB3b_15EnumValueParserB2i_ENtB3b_16TypedValueParser15possible_values0ENtB4_13SpecAdvanceBy15spec_advance_byCsadSKrpJ73hd_12iox2_service.184, i64 %i.m
   %switch.load10 = load i8, ptr %switch.gep9, align 1, !range !32, !noundef !8
   %switch.ext = zext nneg i8 %switch.load10 to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !1909
@@ -2164,7 +2166,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !33, !noundef !8
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.d = zext nneg i8 %i.b to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsa_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_21SharedMemoryOpenErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.183, i64 %i.d
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsa_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_21SharedMemoryOpenErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.185, i64 %i.d
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.e = tail call noundef zeroext i1 @_RNvMsa_NtCs8Chj7Szqq0n_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext) #23, !noalias !1938
   ret i1 %i.e
@@ -2252,7 +2254,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !1957, !noundef !8
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs2_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_23SharedMemoryCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.180, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs2_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_23SharedMemoryCreateErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.182, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs8Chj7Szqq0n_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #23
   ret i1 %i.d
@@ -2655,7 +2657,7 @@ switch.lookup:                                    ; preds = %bb.c
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs_NvNtNtNtNtCs8Chj7Szqq0n_4core4iter6traits8iterator8Iterator10advance_byINtNtNtBc_8adapters10filter_map9FilterMapINtNtNtBe_5slice4iter4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB3s_15EnumValueParserB2i_ENtB3s_16TypedValueParser15possible_values0ENtB4_13SpecAdvanceBy15spec_advance_byCsadSKrpJ73hd_12iox2_service, i64 %i.h
   %switch.load = load ptr, ptr %switch.gep, align 8
   %i.i = zext nneg i8 %.val.i.i to i64
-  %switch.gep8 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs_NvNtNtNtNtCs8Chj7Szqq0n_4core4iter6traits8iterator8Iterator10advance_byINtNtNtBc_8adapters10filter_map9FilterMapINtNtNtBe_5slice4iter4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB3s_15EnumValueParserB2i_ENtB3s_16TypedValueParser15possible_values0ENtB4_13SpecAdvanceBy15spec_advance_byCsadSKrpJ73hd_12iox2_service.181, i64 %i.i
+  %switch.gep8 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs_NvNtNtNtNtCs8Chj7Szqq0n_4core4iter6traits8iterator8Iterator10advance_byINtNtNtBc_8adapters10filter_map9FilterMapINtNtNtBe_5slice4iter4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB3s_15EnumValueParserB2i_ENtB3s_16TypedValueParser15possible_values0ENtB4_13SpecAdvanceBy15spec_advance_byCsadSKrpJ73hd_12iox2_service.183, i64 %i.i
   %switch.load9 = load i8, ptr %switch.gep8, align 1, !range !31, !noundef !8
   %switch.ext = zext nneg i8 %switch.load9 to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !2038
@@ -2714,7 +2716,7 @@ switch.lookup:                                    ; preds = %bb.c
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs_NvNtNtNtNtCs8Chj7Szqq0n_4core4iter6traits8iterator8Iterator10advance_byINtNtNtBc_8adapters10filter_map9FilterMapINtNtNtBe_5slice4iter4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB3b_15EnumValueParserB2i_ENtB3b_16TypedValueParser15possible_values0ENtB4_13SpecAdvanceBy15spec_advance_byCsadSKrpJ73hd_12iox2_service, i64 %i.h
   %switch.load = load ptr, ptr %switch.gep, align 8
   %i.i = zext nneg i8 %.val.i.i to i64
-  %switch.gep8 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs_NvNtNtNtNtCs8Chj7Szqq0n_4core4iter6traits8iterator8Iterator10advance_byINtNtNtBc_8adapters10filter_map9FilterMapINtNtNtBe_5slice4iter4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB3b_15EnumValueParserB2i_ENtB3b_16TypedValueParser15possible_values0ENtB4_13SpecAdvanceBy15spec_advance_byCsadSKrpJ73hd_12iox2_service.182, i64 %i.i
+  %switch.gep8 = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs_NvNtNtNtNtCs8Chj7Szqq0n_4core4iter6traits8iterator8Iterator10advance_byINtNtNtBc_8adapters10filter_map9FilterMapINtNtNtBe_5slice4iter4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB3b_15EnumValueParserB2i_ENtB3b_16TypedValueParser15possible_values0ENtB4_13SpecAdvanceBy15spec_advance_byCsadSKrpJ73hd_12iox2_service.184, i64 %i.i
   %switch.load9 = load i8, ptr %switch.gep8, align 1, !range !32, !noundef !8
   %switch.ext = zext nneg i8 %switch.load9 to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !2048
@@ -2746,7 +2748,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !33, !noundef !8
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsa_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_21SharedMemoryOpenErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.183, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsa_NtCs7gufeB8TUC6_12iceoryx2_cal13shared_memoryNtB5_21SharedMemoryOpenErrorNtNtCs8Chj7Szqq0n_4core3fmt5Debug3fmt.185, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs8Chj7Szqq0n_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext) #23
   ret i1 %i.d

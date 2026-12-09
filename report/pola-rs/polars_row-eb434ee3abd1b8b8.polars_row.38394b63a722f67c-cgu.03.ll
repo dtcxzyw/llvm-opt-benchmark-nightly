@@ -205,8 +205,8 @@ _RNvXs1_NtNtNtCscgRAwXFJnXP_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
 
 bb.h:                                             ; preds = %_RNvXs1_NtNtNtCscgRAwXFJnXP_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter7IterMutjEINtNtB7_3map3MapINtNtNtNtCs8774dFTUdNv_12polars_arrow6bitmap5utils12zip_validity11ZipValidityRnINtBZ_4IternENtNtB1M_8iterator10BitmapIterENCNvNtNtCs4PheDXcg4wa_10polars_row5fixed7decimal6encode0EEINtB5_7ZipImplBW_B1r_E4nextB3N_.exit
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.01.0) ]
-  %.sroa.1010.0..sroa.1010.0..sroa.1010.0..sroa.1010.32. = load i128, ptr %.sroa.1010, align 16, !dbg !1425
-  tail call fastcc void @_RINvNtNtCs4PheDXcg4wa_10polars_row5fixed7numeric16encode_opt_valuenEB6_(i128 noundef %.sroa.59.0..sroa.59.0..sroa.59.0..sroa.59.16., i128 %.sroa.1010.0..sroa.1010.0..sroa.1010.0..sroa.1010.32., ptr noalias noundef align 8 dereferenceable(8) %.sroa.01.0, i8 noundef %3, ptr noalias noundef nonnull %0), !dbg !1426
+  %.sroa.1010.0..sroa.1010.0..sroa.1010.0..sroa.1010.32.121718 = load <2 x i64>, ptr %.sroa.1010, align 16, !dbg !1425
+  tail call fastcc void @_RINvNtNtCs4PheDXcg4wa_10polars_row5fixed7numeric16encode_opt_valuenEB6_(i128 noundef %.sroa.59.0..sroa.59.0..sroa.59.0..sroa.59.16., <2 x i64> %.sroa.1010.0..sroa.1010.0..sroa.1010.0..sroa.1010.32.121718, ptr noalias noundef align 8 dereferenceable(8) %.sroa.01.0, i8 noundef %3, ptr noalias noundef nonnull %0), !dbg !1426
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.59), !dbg !1427
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.1010), !dbg !1427
   br label %bb.b, !dbg !1384
@@ -609,21 +609,22 @@ bb.s:                                             ; preds = %.thread15, %bb.b
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc void @_RINvNtNtCs4PheDXcg4wa_10polars_row5fixed7numeric16encode_opt_valuenEB6_(i128 noundef range(i128 0, 2) %0, i128 %1, ptr noalias nofree noundef nonnull align 8 captures(none) dereferenceable(8) %2, i8 noundef %3, ptr noalias noundef nonnull %4) unnamed_addr #0 !dbg !3419 !guid !3460 {
+define internal fastcc void @_RINvNtNtCs4PheDXcg4wa_10polars_row5fixed7numeric16encode_opt_valuenEB6_(i128 noundef range(i128 0, 2) %0, <2 x i64> %.retyped, ptr noalias nofree noundef nonnull align 8 captures(none) dereferenceable(8) %1, i8 noundef %2, ptr noalias noundef nonnull %3) unnamed_addr #0 !dbg !3419 !guid !3460 {
 bb.a:
   %i.a = alloca [16 x i8], align 16               ; 21 uses
   %i.b = trunc nuw i128 %0 to i1, !dbg !3478
   br i1 %i.b, label %bb.b, label %bb.c, !dbg !3478
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = trunc i8 %3 to i1, !dbg !3479
+  %4 = bitcast <2 x i64> %.retyped to i128
+  %i.c = trunc i8 %2 to i1, !dbg !3479
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3465), !dbg !3480
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3466), !dbg !3480
-  %i.d = load i64, ptr %2, align 8, !dbg !3481, !alias.scope !3465, !noundef !144 ; 2 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %4, i64 %i.d, !dbg !3482 ; 2 uses
+  %i.d = load i64, ptr %1, align 8, !dbg !3481, !alias.scope !3465, !noundef !144 ; 2 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 %i.d, !dbg !3482 ; 2 uses
   store i8 1, ptr %i.e, align 1, !dbg !3483, !alias.scope !3466
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !dbg !3484, !noalias !3467
-  %i.f = tail call i128 @llvm.bswap.i128(i128 %1), !dbg !3485 ; 17 uses
+  %i.f = tail call i128 @llvm.bswap.i128(i128 %4), !dbg !3485 ; 17 uses
   store i128 %i.f, ptr %i.a, align 16, !dbg !3486, !alias.scope !3468, !noalias !3467
   %i.g = trunc i128 %i.f to i8, !dbg !3487        ; 2 uses
   %i.h = xor i8 %i.g, -128, !dbg !3487
@@ -714,20 +715,20 @@ _RINvNtNtCs4PheDXcg4wa_10polars_row5fixed7numeric12encode_valuenEB6_.exit: ; pre
   %i.bc = add i64 %i.d, 17, !dbg !3481
   %i.bd = getelementptr inbounds nuw i8, ptr %i.e, i64 1, !dbg !3491
   call void @_RINvNtCscgRAwXFJnXP_4core5slice20copy_from_slice_implINtNtNtB4_3mem12maybe_uninit11MaybeUninithEECs4PheDXcg4wa_10polars_row(ptr noalias noundef nonnull %i.bd, i64 noundef 16, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.a, i64 noundef 16, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @1), !dbg !3492, !noalias !3465
-  store i64 %i.bc, ptr %2, align 8, !dbg !3493, !alias.scope !3465
+  store i64 %i.bc, ptr %1, align 8, !dbg !3493, !alias.scope !3465
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !dbg !3494, !noalias !3467
   br label %bb.d, !dbg !3495
 
 bb.c:                                             ; preds = %bb.a
-  %i.be = shl i8 %3, 6, !dbg !3496
+  %i.be = shl i8 %2, 6, !dbg !3496
   %sext = ashr i8 %i.be, 7, !dbg !3496
-  %i.bf = load i64, ptr %2, align 8, !dbg !3497, !noundef !144 ; 2 uses
-  %i.bg = getelementptr inbounds nuw i8, ptr %4, i64 %i.bf, !dbg !3498 ; 2 uses
+  %i.bf = load i64, ptr %1, align 8, !dbg !3497, !noundef !144 ; 2 uses
+  %i.bg = getelementptr inbounds nuw i8, ptr %3, i64 %i.bf, !dbg !3498 ; 2 uses
   store i8 %sext, ptr %i.bg, align 1, !dbg !3499
   %i.bh = add i64 %i.bf, 17, !dbg !3500
   %i.bi = getelementptr i8, ptr %i.bg, i64 1, !dbg !3501
   tail call void @_RNvXs_NtNtCscgRAwXFJnXP_4core5slice10specializeSINtNtNtB8_3mem12maybe_uninit11MaybeUninithEINtB4_8SpecFillBK_E9spec_fillCs4PheDXcg4wa_10polars_row(ptr noalias noundef nonnull %i.bi, i64 noundef 16, i8 0), !dbg !3502
-  store i64 %i.bh, ptr %2, align 8, !dbg !3503
+  store i64 %i.bh, ptr %1, align 8, !dbg !3503
   br label %bb.d, !dbg !3495
 
 bb.d:                                             ; preds = %bb.c, %_RINvNtNtCs4PheDXcg4wa_10polars_row5fixed7numeric12encode_valuenEB6_.exit
@@ -1130,8 +1131,8 @@ _RNvXs1_NtNtNtCscgRAwXFJnXP_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
 
 bb.l:                                             ; preds = %_RNvXs1_NtNtNtCscgRAwXFJnXP_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter7IterMutjEINtNtB7_3map3MapINtNtNtNtCs8774dFTUdNv_12polars_arrow6bitmap5utils12zip_validity11ZipValidityRnINtBZ_4IternENtNtB1M_8iterator10BitmapIterENCINvNtNtCs4PheDXcg4wa_10polars_row5fixed7numeric6encodenE0EEINtB5_7ZipImplBW_B1r_E4nextB3O_.exit.i
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.01.0.i) ]
-  %.sroa.1010.i.0..sroa.1010.i.0..sroa.1010.i.0..sroa.1010.0..sroa.1010.0..sroa.1010.32..i = load i128, ptr %.sroa.1010.i, align 16, !dbg !6253, !noalias !6187
-  tail call fastcc void @_RINvNtNtCs4PheDXcg4wa_10polars_row5fixed7numeric16encode_opt_valuenEB6_(i128 noundef %.sroa.59.i.0..sroa.59.i.0..sroa.59.i.0..sroa.59.0..sroa.59.0..sroa.59.16..i, i128 %.sroa.1010.i.0..sroa.1010.i.0..sroa.1010.i.0..sroa.1010.0..sroa.1010.0..sroa.1010.32..i, ptr noalias noundef align 8 dereferenceable(8) %.sroa.01.0.i, i8 noundef %3, ptr noalias noundef nonnull %0), !dbg !6254
+  %.sroa.1010.i.0..sroa.1010.i.0..sroa.1010.i.0..sroa.1010.0..sroa.1010.0..sroa.1010.32.1217.i4910 = load <2 x i64>, ptr %.sroa.1010.i, align 16, !dbg !6253, !noalias !6187
+  tail call fastcc void @_RINvNtNtCs4PheDXcg4wa_10polars_row5fixed7numeric16encode_opt_valuenEB6_(i128 noundef %.sroa.59.i.0..sroa.59.i.0..sroa.59.i.0..sroa.59.0..sroa.59.0..sroa.59.16..i, <2 x i64> %.sroa.1010.i.0..sroa.1010.i.0..sroa.1010.i.0..sroa.1010.0..sroa.1010.0..sroa.1010.32.1217.i4910, ptr noalias noundef align 8 dereferenceable(8) %.sroa.01.0.i, i8 noundef %3, ptr noalias noundef nonnull %0), !dbg !6254
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.59.i), !dbg !6255
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.1010.i), !dbg !6255
   br label %bb.f, !dbg !6212
@@ -1534,7 +1535,7 @@ begin_hunk_3_@llvm.umin.i64
 !6456 = distinct !{!6456, !6455, !"_RINvNtNtCs4PheDXcg4wa_10polars_row5fixed7numeric16encode_opt_valueoEB6_: argument 0"}
 !6457 = distinct !DILexicalBlock(scope: !6388, file: !205, line: 232, column: 5)
 !6458 = distinct !{!6458, !6455, !"_RINvNtNtCs4PheDXcg4wa_10polars_row5fixed7numeric16encode_opt_valueoEB6_: argument 1"}
-!6459 = distinct !DISubprogram(name: "encode_opt_value<u128>", linkageName: "_RINvNtNtCs4PheDXcg4wa_10polars_row5fixed7numeric16encode_opt_valueoEB6_", scope: !208, file: !205, line: 193, type: !145, scopeLine: 193, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !144)
+!6459 = distinct !DISubprogram(name: "encode_opt_value<u128>", linkageName: "_RINvNtNtCs4PheDXcg4wa_10polars_row5fixed7numeric16encode_opt_valueoEB6_", scope: !208, file: !205, line: 193, type: !148, scopeLine: 193, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !144)
 !6460 = distinct !DILexicalBlock(scope: !6459, file: !205, line: 199, column: 5)
 !6461 = distinct !DILexicalBlock(scope: !6460, file: !205, line: 200, column: 36)
 !6462 = distinct !DILocation(line: 233, column: 9, scope: !6457, inlinedAt: !6384)
