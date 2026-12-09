@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 define linkonce_odr hidden void @_ZN11OpenImageIO4v3_113Jpeg2000Input13read_scanlineIhEEviiPv(ptr noundef nonnull align 8 dereferenceable(272) %0, i32 noundef %1, i32 noundef %2, ptr noundef %3) local_unnamed_addr #0 align 2 !guid !450 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 68
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !227  ; 3 uses
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !227  ; 2 uses
   %i.c = icmp sgt i32 %i.b, 0
   br i1 %i.c, label %.lr.ph54, label %._crit_edge55
 
@@ -217,8 +217,7 @@ bb.a:
   br i1 %i.g, label %.lr.ph54.split.preheader, label %._crit_edge55
 
 .lr.ph54.split.preheader:                         ; preds = %.lr.ph54
-  %4 = zext nneg i32 %i.b to i64                  ; 2 uses
-  %wide.trip.count = zext nneg i32 %i.b to i64
+  %wide.trip.count = zext nneg i32 %i.b to i64    ; 3 uses
   br label %.lr.ph54.split
 
 ._crit_edge55:                                    ; preds = %._crit_edge, %.lr.ph54, %bb.a
@@ -274,7 +273,7 @@ bb.a:
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph.split.us.preheader, %.lr.ph.split.us
   %indvars.iv59 = phi i64 [ 0, %.lr.ph.split.us.preheader ], [ %indvars.iv.next60, %.lr.ph.split.us ] ; 2 uses
-  %i.al = mul nuw nsw i64 %indvars.iv59, %4
+  %i.al = mul nuw nsw i64 %indvars.iv59, %wide.trip.count
   %gep74 = getelementptr inbounds nuw i8, ptr %invariant.gep73, i64 %i.al
   store i8 0, ptr %gep74, align 1, !tbaa !148
   %indvars.iv.next60 = add nuw nsw i64 %indvars.iv59, 1 ; 2 uses
@@ -338,7 +337,7 @@ bb.b:                                             ; preds = %.lr.ph.split
 
 _ZN11OpenImageIO4v3_117bit_range_convertEjjj.exit: ; preds = %._crit_edge.i, %bb.b, %.lr.ph.split
   %.sink = phi i8 [ 0, %.lr.ph.split ], [ %i.bl, %._crit_edge.i ], [ 0, %bb.b ]
-  %i.bm = mul nuw nsw i64 %indvars.iv, %4
+  %i.bm = mul nuw nsw i64 %indvars.iv, %wide.trip.count
   %gep72 = getelementptr inbounds nuw i8, ptr %invariant.gep71.sink, i64 %i.bm
   store i8 %.sink, ptr %gep72, align 1, !tbaa !148
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses

@@ -205,8 +205,7 @@ Vec_IntStartFull.exit234:                         ; preds = %Vec_IntAlloc.exit.t
 
 bb.t:                                             ; preds = %.lr.ph309, %._crit_edge376
   %i.dl = phi ptr [ %i.cx, %.lr.ph309 ], [ %i.ew, %._crit_edge376 ] ; 5 uses
-  %3 = phi i32 [ 0, %.lr.ph309 ], [ %4, %._crit_edge376 ] ; 8 uses
-  %i.dm = phi i32 [ 0, %.lr.ph309 ], [ %i.ex, %._crit_edge376 ] ; 3 uses
+  %i.dm = phi i32 [ 0, %.lr.ph309 ], [ %i.ex, %._crit_edge376 ] ; 10 uses
   %i.dn = phi ptr [ %i.cx, %.lr.ph309 ], [ %i.ey, %._crit_edge376 ] ; 9 uses
   %indvars.iv335 = phi i64 [ 0, %.lr.ph309 ], [ %i.fa, %._crit_edge376 ] ; 4 uses
   %i.do = getelementptr inbounds nuw i8, ptr %i.e, i64 %indvars.iv335
@@ -220,11 +219,11 @@ bb.t:                                             ; preds = %.lr.ph309, %._crit_
 
 bb.u:                                             ; preds = %bb.t, %bb.t
   %i.dr = load i32, ptr %i.cw, align 8, !tbaa !42
-  %i.ds = icmp eq i32 %3, %i.dr
+  %i.ds = icmp eq i32 %i.dm, %i.dr
   br i1 %i.ds, label %bb.v, label %Vec_IntPush.exit
 
 bb.v:                                             ; preds = %bb.u
-  %i.dt = icmp slt i32 %3, 16
+  %i.dt = icmp slt i32 %i.dm, 16
   br i1 %i.dt, label %bb.w, label %bb.z
 
 bb.w:                                             ; preds = %bb.v
@@ -240,10 +239,10 @@ bb.y:                                             ; preds = %bb.w
   br label %Vec_IntGrow.exit11.sink.split.i
 
 bb.z:                                             ; preds = %bb.v
-  %i.dw = icmp samesign ult i32 %3, 1073741823
-  %i.dx = shl nuw nsw i32 %3, 1
+  %i.dw = icmp samesign ult i32 %i.dm, 1073741823
+  %i.dx = shl nuw nsw i32 %i.dm, 1
   %spec.select.i = select i1 %i.dw, i32 %i.dx, i32 2147483647 ; 4 uses
-  %.not.i9.i = icmp samesign ult i32 %3, %spec.select.i
+  %.not.i9.i = icmp samesign ult i32 %i.dm, %spec.select.i
   br i1 %.not.i9.i, label %bb.aa, label %Vec_IntPush.exit
 
 bb.aa:                                            ; preds = %bb.z
@@ -269,15 +268,15 @@ Vec_IntGrow.exit11.sink.split.i:                  ; preds = %bb.ab, %bb.ac, %bb.
 
 Vec_IntPush.exit:                                 ; preds = %bb.u, %bb.z, %Vec_IntGrow.exit11.sink.split.i
   %i.ec = phi ptr [ %i.dl, %bb.u ], [ %i.dl, %bb.z ], [ %storemerge300, %Vec_IntGrow.exit11.sink.split.i ] ; 3 uses
-  %i.ed = add nsw i32 %3, 1                       ; 3 uses
+  %i.ed = add nsw i32 %i.dm, 1                    ; 2 uses
   store i32 %i.ed, ptr %i.cv, align 4, !tbaa !36
-  %i.ee = sext i32 %3 to i64
+  %i.ee = sext i32 %i.dm to i64
   %i.ef = getelementptr inbounds [4 x i8], ptr %i.ec, i64 %i.ee
   store i32 %i.dq, ptr %i.ef, align 4, !tbaa !37
   br label %bb.af
 
 bb.ad:                                            ; preds = %bb.t
-  %i.eg = add nsw i32 %i.dm, -1                   ; 4 uses
+  %i.eg = add nsw i32 %i.dm, -1                   ; 3 uses
   store i32 %i.eg, ptr %i.cv, align 4, !tbaa !36
   %i.eh = sext i32 %i.eg to i64
   %i.ei = getelementptr inbounds [4 x i8], ptr %i.dn, i64 %i.eh
@@ -289,7 +288,7 @@ bb.ad:                                            ; preds = %bb.t
   br i1 %i.en, label %bb.ae, label %bb.af
 
 bb.ae:                                            ; preds = %bb.ad
-  %i.eo = add nsw i32 %i.dm, -2                   ; 4 uses
+  %i.eo = add nsw i32 %i.dm, -2                   ; 3 uses
   store i32 %i.eo, ptr %i.cv, align 4, !tbaa !36
   %i.ep = sext i32 %i.eo to i64
   %i.eq = getelementptr inbounds [4 x i8], ptr %i.dn, i64 %i.ep
@@ -304,7 +303,6 @@ bb.ae:                                            ; preds = %bb.ad
 
 bb.af:                                            ; preds = %bb.ae, %bb.ad, %bb.t, %Vec_IntPush.exit
   %i.ew = phi ptr [ %i.ec, %Vec_IntPush.exit ], [ %i.dl, %bb.t ], [ %i.dl, %bb.ae ], [ %i.dl, %bb.ad ]
-  %4 = phi i32 [ %i.ed, %Vec_IntPush.exit ], [ %3, %bb.t ], [ %i.eo, %bb.ae ], [ %i.eg, %bb.ad ]
   %i.ex = phi i32 [ %i.ed, %Vec_IntPush.exit ], [ %i.dm, %bb.t ], [ %i.eo, %bb.ae ], [ %i.eg, %bb.ad ]
   %i.ey = phi ptr [ %i.ec, %Vec_IntPush.exit ], [ %i.dn, %bb.t ], [ %i.dn, %bb.ae ], [ %i.dn, %bb.ad ]
   %.1 = phi i32 [ %i.dq, %Vec_IntPush.exit ], [ %i.dq, %bb.t ], [ %i.er, %bb.ae ], [ %i.ej, %bb.ad ] ; 2 uses

@@ -205,7 +205,7 @@ bb.j:                                             ; preds = %"_ZN106_$LT$core..s
   br i1 %.not.i25, label %.loopexit, label %bb.k
 
 bb.k:                                             ; preds = %"_ZN96_$LT$core..str..iter..Chars$u20$as$u20$core..iter..traits..double_ended..DoubleEndedIterator$GT$9next_back17hfd5a4568f156adcaE.exit.i", %"_ZN96_$LT$core..str..iter..Chars$u20$as$u20$core..iter..traits..double_ended..DoubleEndedIterator$GT$9next_back17hfd5a4568f156adcaE.exit.thread20.i"
-  %spec.select.i25.i = phi i32 [ %i.bh, %"_ZN96_$LT$core..str..iter..Chars$u20$as$u20$core..iter..traits..double_ended..DoubleEndedIterator$GT$9next_back17hfd5a4568f156adcaE.exit.thread20.i" ], [ %i.ce, %"_ZN96_$LT$core..str..iter..Chars$u20$as$u20$core..iter..traits..double_ended..DoubleEndedIterator$GT$9next_back17hfd5a4568f156adcaE.exit.i" ] ; 60 uses
+  %spec.select.i25.i = phi i32 [ %i.bh, %"_ZN96_$LT$core..str..iter..Chars$u20$as$u20$core..iter..traits..double_ended..DoubleEndedIterator$GT$9next_back17hfd5a4568f156adcaE.exit.thread20.i" ], [ %i.ce, %"_ZN96_$LT$core..str..iter..Chars$u20$as$u20$core..iter..traits..double_ended..DoubleEndedIterator$GT$9next_back17hfd5a4568f156adcaE.exit.i" ] ; 51 uses
   %.sroa.2.324.i = phi ptr [ %i.ay, %"_ZN96_$LT$core..str..iter..Chars$u20$as$u20$core..iter..traits..double_ended..DoubleEndedIterator$GT$9next_back17hfd5a4568f156adcaE.exit.thread20.i" ], [ %.sroa.2.1.i, %"_ZN96_$LT$core..str..iter..Chars$u20$as$u20$core..iter..traits..double_ended..DoubleEndedIterator$GT$9next_back17hfd5a4568f156adcaE.exit.i" ] ; 2 uses
   %.not.i.i.i = icmp sgt i16 %.sroa.6.036.i, -1
   br i1 %.not.i.i.i, label %bb.v, label %bb.l
@@ -283,8 +283,7 @@ bb.w:                                             ; preds = %bb.u
   br i1 %cond.i.i.i, label %bb.x, label %"_ZN13unicode_width6tables9str_width28_$u7b$$u7b$closure$u7d$$u7d$17ha5189e3bf8201a90E.exit.i"
 
 .thread98.thread.i.i.i:                           ; preds = %.noexc27, %.thread98.i.i.i, %bb.ce, %bb.cd, %bb.bs, %bb.br, %bb.bq, %bb.bb, %bb.bb, %bb.bb, %bb.ay, %bb.ax, %bb.aw, %bb.av, %bb.y, %bb.u
-  %spec.select.i19.i = phi i32 [ %spec.select.i25.i, %.noexc27 ], [ %spec.select.i25.i, %.thread98.i.i.i ], [ 127988, %bb.ce ], [ %spec.select.i25.i, %bb.cd ], [ 8419, %bb.bs ], [ 8205, %bb.br ], [ %spec.select.i25.i, %bb.bq ], [ 11647, %bb.bb ], [ 11647, %bb.bb ], [ %spec.select.i25.i, %bb.ay ], [ %spec.select.i25.i, %bb.ax ], [ %spec.select.i25.i, %bb.aw ], [ %spec.select.i25.i, %bb.av ], [ %spec.select.i25.i, %bb.y ], [ %spec.select.i25.i, %bb.u ], [ 11647, %bb.bb ]
-  %i.cw = invoke fastcc { i8, i16 } @_ZN13unicode_width6tables12lookup_width17h6fff58640f5693dcE(i32 noundef range(i32 0, 1114112) %spec.select.i19.i)
+  %i.cw = invoke fastcc { i8, i16 } @_ZN13unicode_width6tables12lookup_width17h6fff58640f5693dcE(i32 noundef range(i32 0, 1114112) %spec.select.i25.i)
           to label %.noexc unwind label %bb.cq    ; 2 uses
 
 .noexc:                                           ; preds = %.thread98.thread.i.i.i

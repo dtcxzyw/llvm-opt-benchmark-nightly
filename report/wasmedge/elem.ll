@@ -205,7 +205,7 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 4 uses
   %i.i = getelementptr inbounds nuw i8, ptr %15, i64 8 ; 5 uses
   %i.j = getelementptr inbounds nuw i8, ptr %15, i64 16 ; 4 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 14 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 13 uses
   %i.l = getelementptr inbounds nuw i8, ptr %17, i64 4
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %3, i64 56 ; 3 uses
@@ -217,7 +217,7 @@ bb.a:
 bb.b:                                             ; preds = %_ZNSt6vectorIN8WasmEdge10RefVariantESaIS1_EED2Ev.exit
   %i.q = getelementptr inbounds nuw i8, ptr %.0166, i64 64 ; 2 uses
   %.not = icmp eq ptr %i.q, %i.f
-  br i1 %.not, label %._crit_edge170.loopexit, label %bb.c
+  br i1 %.not, label %._crit_edge170, label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph169, %bb.b
   %i.r = phi i32 [ %.promoted219, %.lr.ph169 ], [ %i.do, %bb.b ] ; 12 uses
@@ -620,7 +620,7 @@ bb.ab:                                            ; preds = %_ZN8WasmEdge7Runtim
   br label %bb.ac
 
 bb.ac:                                            ; preds = %.critedge72, %bb.ab
-  %i.do = phi i32 [ %i.dl, %bb.ab ], [ %.val77, %.critedge72 ] ; 3 uses
+  %i.do = phi i32 [ %i.dl, %bb.ab ], [ %.val77, %.critedge72 ] ; 2 uses
   %i.dp = phi i8 [ %i.dm, %bb.ab ], [ 0, %.critedge72 ] ; 2 uses
   %.6 = phi i1 [ %i.dn, %bb.ab ], [ false, %.critedge72 ]
   %i.dq = load ptr, ptr %15, align 8, !tbaa !38   ; 3 uses
@@ -662,11 +662,7 @@ _ZNSt6vectorIN8WasmEdge10RefVariantESaIS1_EED2Ev.exit105: ; preds = %bb.ae, %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #18
   resume { ptr, i32 } %.pn68.pn
 
-._crit_edge170.loopexit:                          ; preds = %bb.b
-  store i32 %i.do, ptr %i.k, align 4
-  br label %._crit_edge170
-
-._crit_edge170:                                   ; preds = %._crit_edge170.loopexit, %bb.a
+._crit_edge170:                                   ; preds = %bb.b, %bb.a
   store i64 1, ptr %0, align 4
   br label %bb.ag
 

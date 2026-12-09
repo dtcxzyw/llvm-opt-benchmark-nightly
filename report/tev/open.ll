@@ -205,7 +205,7 @@ bb.hc:                                            ; preds = %bb.hb, %bb.ha
   br label %.thread624
 
 .thread624:                                       ; preds = %bb.gu, %bb.gv, %bb.gw, %bb.gr, %bb.gs, %bb.gt, %.thread608, %bb.fv, %bb.fy, %bb.fz, %bb.fx, %bb.fu, %bb.fw, %bb.fs, %bb.fr, %bb.ga, %bb.gd, %bb.ge, %bb.gb, %bb.gc, %.thread599, %bb.gx, %bb.gy, %bb.hc, %bb.hb, %bb.gz
-  %i.alp = phi i1 [ false, %.thread599 ], [ false, %bb.gx ], [ false, %bb.gy ], [ true, %bb.gr ], [ false, %bb.hc ], [ false, %bb.hb ], [ false, %bb.gz ], [ true, %bb.gc ], [ true, %bb.gb ], [ true, %bb.ge ], [ true, %bb.gd ], [ true, %bb.ga ], [ false, %bb.fr ], [ false, %bb.fs ], [ false, %bb.fw ], [ false, %bb.fu ], [ false, %bb.fx ], [ false, %bb.fz ], [ false, %bb.fy ], [ false, %bb.fv ], [ true, %.thread608 ], [ true, %bb.gs ], [ true, %bb.gt ], [ false, %bb.gw ], [ false, %bb.gv ], [ false, %bb.gu ] ; 3 uses
+  %i.alp = phi i1 [ false, %.thread599 ], [ false, %bb.gx ], [ false, %bb.gy ], [ true, %bb.gr ], [ false, %bb.hc ], [ false, %bb.hb ], [ false, %bb.gz ], [ true, %bb.gc ], [ true, %bb.gb ], [ true, %bb.ge ], [ true, %bb.gd ], [ true, %bb.ga ], [ false, %bb.fr ], [ false, %bb.fs ], [ false, %bb.fw ], [ false, %bb.fu ], [ false, %bb.fx ], [ false, %bb.fz ], [ false, %bb.fy ], [ false, %bb.fv ], [ true, %.thread608 ], [ true, %bb.gs ], [ true, %bb.gt ], [ false, %bb.gw ], [ false, %bb.gv ], [ false, %bb.gu ] ; 2 uses
   %i.alq = phi i1 [ false, %.thread599 ], [ false, %bb.gx ], [ false, %bb.gy ], [ false, %bb.gr ], [ false, %bb.hc ], [ false, %bb.hb ], [ false, %bb.gz ], [ false, %bb.gc ], [ false, %bb.gb ], [ false, %bb.ge ], [ false, %bb.gd ], [ false, %bb.ga ], [ false, %bb.fr ], [ false, %bb.fs ], [ false, %bb.fw ], [ false, %bb.fu ], [ false, %bb.fx ], [ false, %bb.fz ], [ false, %bb.fy ], [ false, %bb.fv ], [ false, %.thread608 ], [ false, %bb.gs ], [ false, %bb.gt ], [ true, %bb.gw ], [ true, %bb.gv ], [ true, %bb.gu ] ; 2 uses
   %.unpack498 = load i64, ptr %i.jq, align 8, !tbaa !87 ; 3 uses
   %.unpack500 = load i64, ptr %.elt407, align 8, !tbaa !87 ; 2 uses
@@ -376,7 +376,6 @@ bb.ho:                                            ; preds = %bb.hn, %bb.ho
   br i1 %exitcond821.not, label %.preheader681, label %bb.ho, !llvm.loop !100
 
 .thread628:                                       ; preds = %.lr.ph734, %bb.hm, %.preheader682, %.preheader681, %bb.hj, %.loopexit683
-  %2 = phi i1 [ %i.alp, %.preheader681 ], [ false, %bb.hj ], [ true, %bb.hm ], [ %i.alp, %.loopexit683 ], [ true, %.preheader682 ], [ true, %.lr.ph734 ]
   %.unpack513 = phi i64 [ 0, %.preheader681 ], [ 0, %bb.hj ], [ 0, %bb.hm ], [ %.unpack500, %.loopexit683 ], [ 0, %.preheader682 ], [ 0, %.lr.ph734 ]
   %.unpack511 = phi i64 [ ptrtoint (ptr @_ZN6LibRaw15nikon_load_srawEv to i64), %.preheader681 ], [ ptrtoint (ptr @_ZN6LibRaw15packed_load_rawEv to i64), %bb.hj ], [ ptrtoint (ptr @_ZN6LibRaw15packed_load_rawEv to i64), %bb.hm ], [ %.unpack498, %.loopexit683 ], [ ptrtoint (ptr @_ZN6LibRaw15packed_load_rawEv to i64), %.preheader682 ], [ ptrtoint (ptr @_ZN6LibRaw15packed_load_rawEv to i64), %.lr.ph734 ] ; 6 uses
   %i.aox = icmp eq i64 %.unpack511, ptrtoint (ptr @_ZN6LibRaw14nikon_load_rawEv to i64)
@@ -498,8 +497,8 @@ bb.hx:                                            ; preds = %bb.hw
 
 bb.hy:                                            ; preds = %bb.hw, %.thread630
   %i.aqw = icmp eq i64 %.unpack511, ptrtoint (ptr @_ZN6LibRaw19sony_ycbcr_load_rawEv to i64)
-  %i.aqx = and i1 %i.aqw, %2
-  %or.cond661 = and i1 %i.aqx, %i.aoy
+  %i.aqx = and i1 %i.aqw, %i.aoy
+  %or.cond661 = and i1 %i.alp, %i.aqx
   %i.aqy = getelementptr inbounds nuw i8, ptr %0, i64 192600 ; 2 uses
   br i1 %or.cond661, label %bb.hz, label %bb.ia
 

@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.a
   br label %_ZNSt6vectorIN2cv11RotatedRectESaIS1_EED2Ev.exit
 
 bb.f:                                             ; preds = %.lr.ph, %_ZNSt6vectorIN2cv11RotatedRectESaIS1_EE9push_backERKS1_.exit
-  %i.aa = phi ptr [ %i.n, %.lr.ph ], [ %i.bl, %_ZNSt6vectorIN2cv11RotatedRectESaIS1_EE9push_backERKS1_.exit ] ; 8 uses
+  %i.aa = phi ptr [ %i.n, %.lr.ph ], [ %i.bl, %_ZNSt6vectorIN2cv11RotatedRectESaIS1_EE9push_backERKS1_.exit ] ; 6 uses
   %i.ab = phi ptr [ %.pre86, %.lr.ph ], [ %i.bq, %_ZNSt6vectorIN2cv11RotatedRectESaIS1_EE9push_backERKS1_.exit ]
   %.01061 = phi i64 [ 0, %.lr.ph ], [ %i.bo, %_ZNSt6vectorIN2cv11RotatedRectESaIS1_EE9push_backERKS1_.exit ] ; 2 uses
   %i.ac = phi ptr [ %i.p, %.lr.ph ], [ %i.bn, %_ZNSt6vectorIN2cv11RotatedRectESaIS1_EE9push_backERKS1_.exit ] ; 7 uses
@@ -455,14 +455,13 @@ _ZN2cv5utils5trace7details6RegionD2Ev.exit:       ; preds = %_ZNSt6vectorIS_IN2c
   ret void
 
 bb.u:                                             ; preds = %bb.j, %.loopexit.split-lp32, %.loopexit31
-  %8 = phi ptr [ %i.ac, %bb.j ], [ %i.aa, %.loopexit31 ], [ %i.aa, %.loopexit.split-lp32 ]
   %.pn19 = phi { ptr, i32 } [ %lpad.phi, %bb.j ], [ %lpad.loopexit33, %.loopexit31 ], [ %lpad.loopexit.split-lp34, %.loopexit.split-lp32 ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #29
   %.not.i.i.i30 = icmp eq ptr %i.ad, null
   br i1 %.not.i.i.i30, label %_ZNSt6vectorIN2cv11RotatedRectESaIS1_EED2Ev.exit, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
-  %i.cn = ptrtoint ptr %8 to i64
+  %i.cn = ptrtoint ptr %i.ac to i64
   %i.co = ptrtoint ptr %i.ad to i64
   %i.cp = sub i64 %i.cn, %i.co
   call void @_ZdlPvm(ptr noundef nonnull %i.ad, i64 noundef %i.cp) #28

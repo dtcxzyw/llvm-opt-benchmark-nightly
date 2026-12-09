@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %_ZN5boost9intrusive
   %i.l = phi i64 [ %i.c, %_ZN5boost9intrusive18iterator_udistanceISt14_List_iteratorIiEEENS_7movelib9iter_sizeIT_E4typeES6_S6_.exit.thread ], [ %i.j, %_ZN5boost9intrusive18iterator_udistanceISt14_List_iteratorIiEEENS_7movelib9iter_sizeIT_E4typeES6_S6_.exit ]
   %i.m = phi ptr [ %i.b, %_ZN5boost9intrusive18iterator_udistanceISt14_List_iteratorIiEEENS_7movelib9iter_sizeIT_E4typeES6_S6_.exit.thread ], [ %i.i, %_ZN5boost9intrusive18iterator_udistanceISt14_List_iteratorIiEEENS_7movelib9iter_sizeIT_E4typeES6_S6_.exit ] ; 2 uses
   %i.n = phi ptr [ %i.a, %_ZN5boost9intrusive18iterator_udistanceISt14_List_iteratorIiEEENS_7movelib9iter_sizeIT_E4typeES6_S6_.exit.thread ], [ %i.f, %_ZN5boost9intrusive18iterator_udistanceISt14_List_iteratorIiEEENS_7movelib9iter_sizeIT_E4typeES6_S6_.exit ] ; 11 uses
-  %.0.lcssa.i.i9 = phi i64 [ 0, %_ZN5boost9intrusive18iterator_udistanceISt14_List_iteratorIiEEENS_7movelib9iter_sizeIT_E4typeES6_S6_.exit.thread ], [ %i.d, %_ZN5boost9intrusive18iterator_udistanceISt14_List_iteratorIiEEENS_7movelib9iter_sizeIT_E4typeES6_S6_.exit ] ; 21 uses
+  %.0.lcssa.i.i9 = phi i64 [ 0, %_ZN5boost9intrusive18iterator_udistanceISt14_List_iteratorIiEEENS_7movelib9iter_sizeIT_E4typeES6_S6_.exit.thread ], [ %i.d, %_ZN5boost9intrusive18iterator_udistanceISt14_List_iteratorIiEEENS_7movelib9iter_sizeIT_E4typeES6_S6_.exit ] ; 16 uses
   %i.o = load ptr, ptr %1, align 8, !tbaa !65, !noalias !1184 ; 2 uses
   %i.p = getelementptr inbounds nuw [4 x i8], ptr %i.o, i64 %i.l ; 9 uses
   %i.q = icmp eq ptr %i.p, %i.n
@@ -488,9 +488,8 @@ _ZN5boost9container3dtl18insert_range_proxyINS0_22small_vector_allocatorIiNS0_13
   br i1 %.not.i.i49.i.i.i.i.3, label %_ZN5boost9container6vectorIiNS0_22small_vector_allocatorIiNS0_13new_allocatorIvEEvEEvE40priv_insert_forward_range_expand_forwardINS0_3dtl18insert_range_proxyIS5_St14_List_iteratorIiEEEEEvPimT_NS_11move_detail17integral_constantIbLb0EEE.exit.i, label %.lr.ph.i.i48.i.i.i.i, !llvm.loop !9
 
 _ZN5boost9container6vectorIiNS0_22small_vector_allocatorIiNS0_13new_allocatorIvEEvEEvE40priv_insert_forward_range_expand_forwardINS0_3dtl18insert_range_proxyIS5_St14_List_iteratorIiEEEEEvPimT_NS_11move_detail17integral_constantIbLb0EEE.exit.i: ; preds = %.lr.ph.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i.i, %.lr.ph.i.i48.i.i.i.i.prol.loopexit, %.lr.ph.i.i48.i.i.i.i, %.lr.ph.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i, %bb.d, %bb.c
-  %.0.lcssa.i.i10 = phi i64 [ %.0.lcssa.i.i9, %.lr.ph.i.i48.i.i.i.i.prol.loopexit ], [ %.0.lcssa.i.i9, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ 0, %bb.d ], [ 0, %bb.c ], [ %.0.lcssa.i.i9, %.lr.ph.i.i.i.i.i ], [ %.0.lcssa.i.i9, %.lr.ph.i.i48.i.i.i.i ], [ %.0.lcssa.i.i9, %.lr.ph.i.i.i.i.i.i ], [ %.0.lcssa.i.i9, %.lr.ph.i.i.i.i.i.i.prol.loopexit ]
   %i.du = load i64, ptr %i.m, align 8, !tbaa !80, !noalias !1184
-  %i.dv = add i64 %i.du, %.0.lcssa.i.i10
+  %i.dv = add i64 %i.du, %.0.lcssa.i.i9
   store i64 %i.dv, ptr %i.m, align 8, !tbaa !80, !noalias !1184
   %i.dw = load ptr, ptr %2, align 8, !tbaa !79, !noalias !1184
   store ptr %i.dw, ptr %0, align 8, !tbaa !145, !alias.scope !1184

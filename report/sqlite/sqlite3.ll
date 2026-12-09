@@ -206,7 +206,7 @@ bb.ff:                                            ; preds = %bb.fu, %.lr.ph841.i
   %i.avn = getelementptr inbounds nuw i8, ptr %i.avj, i64 12
   %i.avo = load i8, ptr %i.avn, align 4, !tbaa !1497
   %i.avp = zext i8 %i.avo to i32
-  %i.avq = add i32 %.1488825.i, %i.auz
+  %i.avq = add nuw i32 %.1488825.i, %i.auz
   %i.avr = add i32 %i.avq, %i.avm
   %i.avs = add i32 %i.avr, %i.avp                 ; 3 uses
   %i.avt = zext i32 %i.avs to i64
@@ -609,8 +609,8 @@ bb.a:
   %10 = alloca %struct.NameContext, align 8       ; 11 uses
   %i.a = alloca i32, align 4                      ; 6 uses
   %i.b = alloca i32, align 4                      ; 7 uses
-  %i.c = alloca i32, align 4                      ; 5 uses
-  %i.d = alloca i32, align 4                      ; 5 uses
+  %i.c = alloca i32, align 4                      ; 4 uses
+  %i.d = alloca i32, align 4                      ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #57
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #57
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #57
@@ -1013,9 +1013,7 @@ bb.el:                                            ; preds = %bb.ek, %bb.ej
 
 bb.em:                                            ; preds = %bb.el
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #57
-  store i32 0, ptr %i.c, align 4, !tbaa !566
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #57
-  store i32 0, ptr %i.d, align 4, !tbaa !566
   %cond = icmp eq i32 %.2737, 0
   br i1 %cond, label %.thread99, label %bb.en
 
@@ -1418,10 +1416,10 @@ switch.early.test131.3.i.i.i.i:                   ; preds = %sqlite3Fts3ReadInt.
   ]
 
 .thread304.i.i.i.i:                               ; preds = %switch.early.test131.3.i.i.i.i, %bb.az, %bb.ay, %.critedge.i.i.i.i
-  %.0104.lcssa295299310.i.i.i.i = phi i32 [ %.0104190.i.i.i.i, %switch.early.test131.3.i.i.i.i ], [ %.0104190.i.i.i.i, %bb.az ], [ %.0104190.i.i.i.i, %bb.ay ], [ %.095320.i.i.i, %.critedge.i.i.i.i ] ; 4 uses
-  %.0105.lcssa294300309.i.i.i.i = phi ptr [ %.0105189.i.i.i.i, %switch.early.test131.3.i.i.i.i ], [ %.0105189.i.i.i.i, %bb.az ], [ %.0105189.i.i.i.i, %bb.ay ], [ %.093324.i.i.i, %.critedge.i.i.i.i ] ; 4 uses
-  %i.ge = phi i64 [ %i.ek, %switch.early.test131.3.i.i.i.i ], [ %i.ek, %bb.az ], [ %i.ek, %bb.ay ], [ 0, %.critedge.i.i.i.i ]
-  %i.gf = phi i32 [ %i.el, %switch.early.test131.3.i.i.i.i ], [ %i.el, %bb.az ], [ %i.el, %bb.ay ], [ 0, %.critedge.i.i.i.i ]
+  %.0104.lcssa295299310.i.i.i.i = phi i32 [ %.0104190.i.i.i.i, %bb.ay ], [ %.0104190.i.i.i.i, %switch.early.test131.3.i.i.i.i ], [ %.0104190.i.i.i.i, %bb.az ], [ %.095320.i.i.i, %.critedge.i.i.i.i ] ; 4 uses
+  %.0105.lcssa294300309.i.i.i.i = phi ptr [ %.0105189.i.i.i.i, %bb.ay ], [ %.0105189.i.i.i.i, %switch.early.test131.3.i.i.i.i ], [ %.0105189.i.i.i.i, %bb.az ], [ %.093324.i.i.i, %.critedge.i.i.i.i ] ; 4 uses
+  %i.ge = phi i64 [ %i.ek, %bb.ay ], [ %i.ek, %switch.early.test131.3.i.i.i.i ], [ %i.ek, %bb.az ], [ 0, %.critedge.i.i.i.i ]
+  %i.gf = phi i32 [ %i.el, %bb.ay ], [ %i.el, %switch.early.test131.3.i.i.i.i ], [ %i.el, %bb.az ], [ 0, %.critedge.i.i.i.i ]
   %i.gg = load i8, ptr %.0105.lcssa294300309.i.i.i.i, align 1, !tbaa !730
   %i.gh = icmp eq i8 %i.gg, 34
   br i1 %i.gh, label %.preheader.i.i.i.i, label %bb.cv

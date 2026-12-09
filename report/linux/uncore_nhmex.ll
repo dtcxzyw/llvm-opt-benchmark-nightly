@@ -204,8 +204,8 @@ bb.z:                                             ; preds = %.split.thread.1, %n
 
 .thread163:                                       ; preds = %.thread155, %bb.z, %bb.p
   %.sroa.10.5168 = phi i32 [ 255, %bb.p ], [ %.sroa.10.0, %bb.z ], [ 255, %.thread155 ] ; 6 uses
-  %.sroa.0.1150160167 = phi i32 [ %.sroa.0.1150160, %bb.p ], [ %.sroa.0.1150160, %bb.z ], [ %.sroa.0.1150159, %.thread155 ] ; 7 uses
-  %2 = phi i1 [ %i.bq, %bb.p ], [ %i.bq, %bb.z ], [ %i.bn, %.thread155 ] ; 5 uses
+  %2 = phi i1 [ %i.bq, %bb.p ], [ %i.bq, %bb.z ], [ %i.bn, %.thread155 ] ; 4 uses
+  %.sroa.0.1149159166 = phi i32 [ %.sroa.0.1150160, %bb.p ], [ %.sroa.0.1150160, %bb.z ], [ %.sroa.0.1150159, %.thread155 ] ; 7 uses
   %.2.1 = phi i32 [ %.2162, %bb.p ], [ %i.di, %bb.z ], [ %.2161.a, %.thread155 ] ; 7 uses
   %i.dj = load i32, ptr %i.n, align 8             ; 5 uses
   %.not = icmp eq i32 %i.dj, -1
@@ -219,10 +219,7 @@ bb.aa:                                            ; preds = %.thread163
 bb.ab:                                            ; preds = %bb.aa
   %i.dl = load i32, ptr %i.o, align 4
   %.not48 = icmp eq i32 %i.dl, 0
-  br i1 %.not48, label %bb.ac, label %.loopexit.thread
-
-.loopexit.thread:                                 ; preds = %bb.ab
-  br i1 %2, label %bb.ap, label %bb.am
+  br i1 %.not48, label %bb.ac, label %bb.al
 
 bb.ac:                                            ; preds = %bb.ab, %bb.aa
   %i.dm = load i64, ptr %i.b, align 8             ; 4 uses
@@ -333,13 +330,13 @@ nhmex_mbox_get_shared_reg.exit75:                 ; preds = %bb.ak
   %i.fd = icmp slt i32 %.val.pr, 0
   br i1 %i.fd, label %nhmex_mbox_put_shared_reg.exit84, label %bb.al
 
-bb.al:                                            ; preds = %.loopexit
+bb.al:                                            ; preds = %bb.ab, %.loopexit
   br i1 %2, label %bb.ap, label %bb.am
 
-bb.am:                                            ; preds = %.loopexit.thread, %bb.al
+bb.am:                                            ; preds = %bb.al
   %i.fe = load i32, ptr %i.d, align 8
   %i.ff = and i32 %i.fe, 255                      ; 3 uses
-  %.not50 = icmp eq i32 %.sroa.0.1150160167, %i.ff
+  %.not50 = icmp eq i32 %.sroa.0.1149159166, %i.ff
   br i1 %.not50, label %bb.ap, label %bb.an
 
 bb.an:                                            ; preds = %bb.am
@@ -353,8 +350,8 @@ bb.an:                                            ; preds = %bb.am
   %i.fl = add nsw i64 %i.fk, %..i76
   %.pn.i = shl i64 7, %i.fl
   %.0.i77 = and i64 %.pn.i, %i.fi                 ; 2 uses
-  %i.fm = zext nneg i32 %.sroa.0.1150160167 to i64 ; 2 uses
-  %i.fn = icmp ugt i32 %.sroa.0.1150160167, %i.ff
+  %i.fm = zext nneg i32 %.sroa.0.1149159166 to i64 ; 2 uses
+  %i.fn = icmp ugt i32 %.sroa.0.1149159166, %i.ff
   %i.fo = select i1 %.b41.i, i64 8390655, i64 25169919
   %i.fp = and i64 %i.fo, %i.fi
   %i.fq = load i64, ptr %i.fg, align 8            ; 2 uses
@@ -382,11 +379,11 @@ nhmex_mbox_alter_er.exit:                         ; preds = %bb.ao, %.thread.i
   %i.gb = or i64 %.pn, %i.fp
   store i64 %storemerge.i, ptr %i.fg, align 8
   store i64 %i.gb, ptr %i.a, align 8
-  %i.gc = or i32 %.sroa.0.1150160167, -256
+  %i.gc = or i32 %.sroa.0.1149159166, -256
   store i32 %i.gc, ptr %i.d, align 8
   br label %bb.ap
 
-bb.ap:                                            ; preds = %.loopexit.thread, %nhmex_mbox_alter_er.exit, %bb.am, %bb.al
+bb.ap:                                            ; preds = %nhmex_mbox_alter_er.exit, %bb.am, %bb.al
   %i.gd = load i32, ptr %i.i, align 4
   %i.ge = or i32 %i.gd, %.2.1
   store i32 %i.ge, ptr %i.i, align 4
@@ -407,7 +404,7 @@ bb.ar:                                            ; preds = %bb.af
 bb.as:                                            ; preds = %nhmex_mbox_get_shared_reg.exit.thread206, %nhmex_mbox_get_shared_reg.exit75, %.split, %nhmex_mbox_get_shared_reg.exit.thread, %nhmex_mbox_get_shared_reg.exit, %.split89, %bb.ar
   %.199174 = phi i32 [ %.2.1, %.split89 ], [ %.2.1, %bb.ar ], [ %.2162, %nhmex_mbox_get_shared_reg.exit ], [ %.1120.lcssa, %nhmex_mbox_get_shared_reg.exit.thread ], [ %.2162, %.split ], [ %.2.1, %nhmex_mbox_get_shared_reg.exit75 ], [ %.041, %nhmex_mbox_get_shared_reg.exit.thread206 ] ; 4 uses
   %.sroa.10.4172.a = phi i32 [ %.sroa.10.5168, %.split89 ], [ %.sroa.10.5168, %bb.ar ], [ %.sroa.10.0, %nhmex_mbox_get_shared_reg.exit ], [ %.sroa.10.0, %nhmex_mbox_get_shared_reg.exit.thread ], [ %.sroa.10.0, %.split ], [ %.sroa.10.5168, %nhmex_mbox_get_shared_reg.exit75 ], [ %.sroa.10.0, %nhmex_mbox_get_shared_reg.exit.thread206 ] ; 3 uses
-  %.sroa.0.1151170 = phi i32 [ %.sroa.0.1150160167, %.split89 ], [ %.sroa.0.1150160167, %bb.ar ], [ %.sroa.0.1150160, %nhmex_mbox_get_shared_reg.exit ], [ %.sroa.0.1153, %nhmex_mbox_get_shared_reg.exit.thread ], [ %.sroa.0.1150160, %.split ], [ %.sroa.0.1150160167, %nhmex_mbox_get_shared_reg.exit75 ], [ %.sroa.0.0, %nhmex_mbox_get_shared_reg.exit.thread206 ] ; 3 uses
+  %.sroa.0.1151170 = phi i32 [ %.sroa.0.1149159166, %.split89 ], [ %.sroa.0.1149159166, %bb.ar ], [ %.sroa.0.1150160, %nhmex_mbox_get_shared_reg.exit ], [ %.sroa.0.1153, %nhmex_mbox_get_shared_reg.exit.thread ], [ %.sroa.0.1150160, %.split ], [ %.sroa.0.1149159166, %nhmex_mbox_get_shared_reg.exit75 ], [ %.sroa.0.0, %nhmex_mbox_get_shared_reg.exit.thread206 ] ; 3 uses
   %i.gg = and i32 %.199174, 1                     ; 2 uses
   %i.gh = icmp eq i32 %i.gg, 0
   %i.gi = icmp sgt i32 %.sroa.0.1151170, 6

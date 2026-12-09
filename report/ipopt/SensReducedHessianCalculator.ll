@@ -202,7 +202,7 @@ bb.a:
   %2 = alloca %"class.Ipopt::SmartPtr.26", align 8 ; 7 uses
   %3 = alloca %"class.std::exception", align 8    ; 4 uses
   %i.c = alloca double, align 8                   ; 5 uses
-  %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
+  %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
@@ -605,8 +605,7 @@ bb.bf:                                            ; preds = %_ZN5Ipopt8SmartPtrI
 .split209:                                        ; preds = %.noexc.i
   %i.jw = landingpad { ptr, i32 }
           cleanup
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #14
-  br label %_ZN5Ipopt8SmartPtrINS_16NLPScalingObjectEED2Ev.exit82.thread
+  br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit127
 
 bb.bg:                                            ; preds = %bb.aq
   %i.jx = landingpad { ptr, i32 }
@@ -631,10 +630,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i12
   %i.ke = load i64, ptr %i.gh, align 8, !tbaa !10
   %i.kf = add i64 %i.ke, 1
   call void @_ZdlPvm(ptr noundef %i.kc, i64 noundef %i.kf) #15
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #14
-  br label %_ZN5Ipopt8SmartPtrINS_16NLPScalingObjectEED2Ev.exit82.thread
+  br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit127
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit127: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit124
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit127: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit124, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i125, %.split209
+  %.pn51.pn = phi { ptr, i32 } [ %i.jw, %.split209 ], [ %i.jx, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i125 ], [ %i.jx, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit124 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #14
   br label %_ZN5Ipopt8SmartPtrINS_16NLPScalingObjectEED2Ev.exit82.thread
 
@@ -814,8 +813,8 @@ _ZN5Ipopt8SmartPtrINS_6MatrixEED2Ev.exit:         ; preds = %_ZN5Ipopt8SmartPtrI
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #14
   ret i1 %i.s
 
-_ZN5Ipopt8SmartPtrINS_16NLPScalingObjectEED2Ev.exit82.thread: ; preds = %_ZN5Ipopt8SmartPtrINS_14DenseGenMatrixEED2Ev.exit139, %.split208, %.split207.a, %.split, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit127, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i125, %.split209, %bb.ao, %bb.ad, %bb.ab, %bb.z, %bb.ae, %bb.aa, %bb.ac, %bb.ap
-  %.pn54.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn197 = phi { ptr, i32 } [ %i.jx, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i125 ], [ %i.dj, %bb.ac ], [ %i.fu, %bb.ap ], [ %i.kg, %.split ], [ %i.kh, %.split207.a ], [ %i.jx, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit127 ], [ %.pn54.pn.pn.pn.pn.pn, %.split208 ], [ %i.jw, %.split209 ], [ %i.fu, %bb.ao ], [ %i.dr, %bb.ad ], [ %i.dj, %bb.ab ], [ %i.db, %bb.z ], [ %i.dr, %bb.ae ], [ %i.db, %bb.aa ], [ %.pn54.pn.pn.pn.pn.pn, %_ZN5Ipopt8SmartPtrINS_14DenseGenMatrixEED2Ev.exit139 ] ; 2 uses
+_ZN5Ipopt8SmartPtrINS_16NLPScalingObjectEED2Ev.exit82.thread: ; preds = %_ZN5Ipopt8SmartPtrINS_14DenseGenMatrixEED2Ev.exit139, %.split208, %.split207.a, %.split, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit127, %bb.ao, %bb.ad, %bb.ab, %bb.z, %bb.ae, %bb.aa, %bb.ac, %bb.ap
+  %.pn54.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn196 = phi { ptr, i32 } [ %.pn54.pn.pn.pn.pn.pn, %.split208 ], [ %i.dj, %bb.ac ], [ %i.fu, %bb.ap ], [ %i.kg, %.split ], [ %i.kh, %.split207.a ], [ %.pn51.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit127 ], [ %i.fu, %bb.ao ], [ %i.dr, %bb.ad ], [ %i.dj, %bb.ab ], [ %i.db, %bb.z ], [ %i.dr, %bb.ae ], [ %i.db, %bb.aa ], [ %.pn54.pn.pn.pn.pn.pn, %_ZN5Ipopt8SmartPtrINS_14DenseGenMatrixEED2Ev.exit139 ] ; 2 uses
   %i.mk = load i32, ptr %i.ap, align 8, !tbaa !9
   %i.ml = add nsw i32 %i.mk, -1                   ; 2 uses
   store i32 %i.ml, ptr %i.ap, align 8, !tbaa !9
@@ -830,7 +829,7 @@ bb.bw:                                            ; preds = %_ZN5Ipopt8SmartPtrI
   br label %_ZN5Ipopt8SmartPtrINS_14DenseSymMatrixEED2Ev.exit145
 
 _ZN5Ipopt8SmartPtrINS_14DenseSymMatrixEED2Ev.exit145: ; preds = %_ZN5Ipopt8SmartPtrINS_16NLPScalingObjectEED2Ev.exit82.thread199, %_ZN5Ipopt8SmartPtrINS_16NLPScalingObjectEED2Ev.exit82.thread, %bb.bw, %_ZN5Ipopt8SmartPtrIKNS_9SchurDataEED2Ev.exit70
-  %.pn54.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %i.ad, %_ZN5Ipopt8SmartPtrIKNS_9SchurDataEED2Ev.exit70 ], [ %.pn54.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn197, %bb.bw ], [ %i.ao, %_ZN5Ipopt8SmartPtrINS_16NLPScalingObjectEED2Ev.exit82.thread199 ], [ %.pn54.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn197, %_ZN5Ipopt8SmartPtrINS_16NLPScalingObjectEED2Ev.exit82.thread ]
+  %.pn54.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %i.ad, %_ZN5Ipopt8SmartPtrIKNS_9SchurDataEED2Ev.exit70 ], [ %.pn54.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn196, %bb.bw ], [ %i.ao, %_ZN5Ipopt8SmartPtrINS_16NLPScalingObjectEED2Ev.exit82.thread199 ], [ %.pn54.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn196, %_ZN5Ipopt8SmartPtrINS_16NLPScalingObjectEED2Ev.exit82.thread ]
   %i.mq = load ptr, ptr %1, align 8, !tbaa !74    ; 4 uses
   %.not.i.i146 = icmp eq ptr %i.mq, null
   br i1 %.not.i.i146, label %_ZN5Ipopt8SmartPtrINS_6MatrixEED2Ev.exit147, label %bb.bx

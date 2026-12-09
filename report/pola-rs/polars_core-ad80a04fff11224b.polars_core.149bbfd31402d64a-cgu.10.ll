@@ -204,8 +204,7 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e, !dbg !187626
 
 bb.e:                                             ; preds = %_RNvMs1_NtNtCslFlrwjHoTci_14polars_compute7rolling6momentINtB5_12MomentWindowfNtB5_14VarianceMomentE4pushCs1LHh8CLbVkQ_11polars_core.exit.i, %.lr.ph17.i
-  %9 = phi i64 [ 0, %.lr.ph17.i ], [ %10, %_RNvMs1_NtNtCslFlrwjHoTci_14polars_compute7rolling6momentINtB5_12MomentWindowfNtB5_14VarianceMomentE4pushCs1LHh8CLbVkQ_11polars_core.exit.i ] ; 4 uses
-  %i.w = phi i64 [ 0, %.lr.ph17.i ], [ %i.cg, %_RNvMs1_NtNtCslFlrwjHoTci_14polars_compute7rolling6momentINtB5_12MomentWindowfNtB5_14VarianceMomentE4pushCs1LHh8CLbVkQ_11polars_core.exit.i ] ; 4 uses
+  %i.w = phi i64 [ 0, %.lr.ph17.i ], [ %i.cg, %_RNvMs1_NtNtCslFlrwjHoTci_14polars_compute7rolling6momentINtB5_12MomentWindowfNtB5_14VarianceMomentE4pushCs1LHh8CLbVkQ_11polars_core.exit.i ] ; 7 uses
   %.sroa.07.015.i = phi i64 [ %4, %.lr.ph17.i ], [ %i.x, %_RNvMs1_NtNtCslFlrwjHoTci_14polars_compute7rolling6momentINtB5_12MomentWindowfNtB5_14VarianceMomentE4pushCs1LHh8CLbVkQ_11polars_core.exit.i ] ; 4 uses
   %i.x = add nuw nsw i64 %.sroa.07.015.i, 1, !dbg !187627 ; 2 uses
   %i.y = load ptr, ptr %3, align 8, !dbg !187628, !nonnull !5454, !noundef !5454 ; 2 uses
@@ -246,7 +245,7 @@ bb.g:                                             ; preds = %bb.e
 
 bb.h:                                             ; preds = %bb.g
   %i.ax = load i64, ptr %i.s, align 8, !dbg !187649, !range !5688, !alias.scope !187605, !noundef !5454
-  %i.ay = icmp eq i64 %9, %i.ax, !dbg !187650
+  %i.ay = icmp eq i64 %i.w, %i.ax, !dbg !187650
   br i1 %i.ay, label %bb.i, label %_RNvMsF_NtCsgZ49sUHp3tW_5alloc3vecINtB5_3VecdE8push_mutCs1LHh8CLbVkQ_11polars_core.exit.i, !dbg !187650
 
 bb.i:                                             ; preds = %bb.h
@@ -255,9 +254,9 @@ bb.i:                                             ; preds = %bb.h
 
 _RNvMsF_NtCsgZ49sUHp3tW_5alloc3vecINtB5_3VecdE8push_mutCs1LHh8CLbVkQ_11polars_core.exit.i: ; preds = %bb.i, %bb.h
   %i.az = load ptr, ptr %.sroa.42.0..sroa_idx.i, align 8, !dbg !187652, !alias.scope !187605, !nonnull !5454, !noundef !5454
-  %i.ba = getelementptr inbounds nuw [8 x i8], ptr %i.az, i64 %9, !dbg !187653
+  %i.ba = getelementptr inbounds nuw [8 x i8], ptr %i.az, i64 %i.w, !dbg !187653
   store double 0.000000e+00, ptr %i.ba, align 8, !dbg !187654
-  %i.bb = add i64 %9, 1, !dbg !187655             ; 3 uses
+  %i.bb = add i64 %i.w, 1, !dbg !187655           ; 2 uses
   store i64 %i.bb, ptr %.sroa.53.0..sroa_idx.i, align 8, !dbg !187655, !alias.scope !187605
   %i.bc = load double, ptr %i.h, align 8, !dbg !187656, !alias.scope !187606, !noundef !5454
   %i.bd = fadd double %i.bc, 1.000000e+00, !dbg !187656 ; 3 uses
@@ -299,7 +298,7 @@ _RNvMsF_NtCsgZ49sUHp3tW_5alloc3vecINtB5_3VecdE8push_mutCs1LHh8CLbVkQ_11polars_co
   %i.bs = load ptr, ptr %.sroa.42.0..sroa_idx.i, align 8, !dbg !187674, !alias.scope !187608, !nonnull !5454, !noundef !5454
   %i.bt = getelementptr inbounds nuw [8 x i8], ptr %i.bs, i64 %i.w, !dbg !187675
   store double %i.bp, ptr %i.bt, align 8, !dbg !187676
-  %i.bu = add i64 %i.w, 1, !dbg !187677           ; 5 uses
+  %i.bu = add i64 %i.w, 1, !dbg !187677           ; 3 uses
   store i64 %i.bu, ptr %.sroa.53.0..sroa_idx.i, align 8, !dbg !187677, !alias.scope !187608
   %i.bv = load double, ptr %i.h, align 8, !dbg !187678, !alias.scope !187609, !noundef !5454
   %i.bw = fadd double %i.bv, 1.000000e+00, !dbg !187678 ; 3 uses
@@ -322,7 +321,6 @@ bb.m:                                             ; preds = %_RNvMsF_NtCsgZ49sUH
   br label %_RNvMs1_NtNtCslFlrwjHoTci_14polars_compute7rolling6momentINtB5_12MomentWindowfNtB5_14VarianceMomentE4pushCs1LHh8CLbVkQ_11polars_core.exit.i, !dbg !187689
 
 _RNvMs1_NtNtCslFlrwjHoTci_14polars_compute7rolling6momentINtB5_12MomentWindowfNtB5_14VarianceMomentE4pushCs1LHh8CLbVkQ_11polars_core.exit.i: ; preds = %bb.m, %_RNvMsF_NtCsgZ49sUHp3tW_5alloc3vecINtB5_3VecdE8push_mutCs1LHh8CLbVkQ_11polars_core.exit11.i, %_RNvMNtCslFlrwjHoTci_14polars_compute6momentNtB2_8VarState10insert_one.exit.i, %bb.f
-  %10 = phi i64 [ %i.bu, %bb.m ], [ %i.bu, %_RNvMsF_NtCsgZ49sUHp3tW_5alloc3vecINtB5_3VecdE8push_mutCs1LHh8CLbVkQ_11polars_core.exit11.i ], [ %i.bb, %_RNvMNtCslFlrwjHoTci_14polars_compute6momentNtB2_8VarState10insert_one.exit.i ], [ %9, %bb.f ]
   %i.cg = phi i64 [ %i.bu, %bb.m ], [ %i.bu, %_RNvMsF_NtCsgZ49sUHp3tW_5alloc3vecINtB5_3VecdE8push_mutCs1LHh8CLbVkQ_11polars_core.exit11.i ], [ %i.bb, %_RNvMNtCslFlrwjHoTci_14polars_compute6momentNtB2_8VarState10insert_one.exit.i ], [ %i.w, %bb.f ]
   %exitcond19.not.i = icmp eq i64 %i.x, %5, !dbg !187625
   br i1 %exitcond19.not.i, label %.loopexit7, label %bb.e, !dbg !187626

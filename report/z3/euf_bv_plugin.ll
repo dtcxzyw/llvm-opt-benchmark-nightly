@@ -205,16 +205,14 @@ bb.f:                                             ; preds = %bb.e
   %i.bn = load ptr, ptr %i.bm, align 8, !tbaa !122 ; 5 uses
   %i.bo = getelementptr inbounds nuw i8, ptr %i.bl, i64 64
   %i.bp = load ptr, ptr %i.bo, align 8, !tbaa !102
-  %i.bq = icmp eq ptr %i.bp, %i.u
-  br i1 %i.bq, label %2, label %"_ZZN3euf9bv_plugin17propagate_extractEPNS_5enodeEENK3$_2clES2_.exit"
+  %2 = icmp ne ptr %i.bp, %i.u
+  %i.bq = icmp eq ptr %i.bn, null
+  %or.cond = select i1 %2, i1 true, i1 %i.bq
+  br i1 %or.cond, label %"_ZZN3euf9bv_plugin17propagate_extractEPNS_5enodeEENK3$_2clES2_.exit", label %.lr.ph.i
 
-2:                                                ; preds = %bb.f
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.bn) ]
-  br label %.lr.ph.i
-
-.lr.ph.i:                                         ; preds = %2, %_ZN3euf11enode_class8iteratorppEv.exit.i
-  %.sroa.012.019.i = phi ptr [ %i.cu, %_ZN3euf11enode_class8iteratorppEv.exit.i ], [ %i.bn, %2 ] ; 4 uses
-  %.sroa.7.018.i = phi ptr [ %spec.select.i, %_ZN3euf11enode_class8iteratorppEv.exit.i ], [ null, %2 ] ; 2 uses
+.lr.ph.i:                                         ; preds = %bb.f, %_ZN3euf11enode_class8iteratorppEv.exit.i
+  %.sroa.012.019.i = phi ptr [ %i.cu, %_ZN3euf11enode_class8iteratorppEv.exit.i ], [ %i.bn, %bb.f ] ; 4 uses
+  %.sroa.7.018.i = phi ptr [ %spec.select.i, %_ZN3euf11enode_class8iteratorppEv.exit.i ], [ null, %bb.f ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #17
   %i.br = load ptr, ptr %.sroa.012.019.i, align 8, !tbaa !103
   %i.bs = call noundef zeroext i1 @_ZNK14bv_recognizers10is_extractEPK4exprRjS3_RPS0_(ptr noundef nonnull align 4 dereferenceable(4) %i.m, ptr noundef %i.br, ptr noundef nonnull align 4 dereferenceable(4) %i.k, ptr noundef nonnull align 4 dereferenceable(4) %i.l, ptr noundef nonnull align 8 dereferenceable(8) %i.g)

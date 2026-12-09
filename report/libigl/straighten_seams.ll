@@ -205,10 +205,10 @@ _ZNSt6vectorIbSaIbEEC2EmRKbRKS0_.exit:            ; preds = %bb.gn
   br label %bb.gw
 
 ._crit_edge2066:                                  ; preds = %bb.ml, %bb.gm, %_ZNSt6vectorIbSaIbEEC2EmRKbRKS0_.exit
-  %.sroa.01192.02449 = phi ptr [ null, %bb.gm ], [ %i.cmk, %_ZNSt6vectorIbSaIbEEC2EmRKbRKS0_.exit ], [ %i.cmk, %bb.ml ] ; 3 uses
+  %.sroa.01192.02449 = phi ptr [ null, %bb.gm ], [ %i.cmk, %_ZNSt6vectorIbSaIbEEC2EmRKbRKS0_.exit ], [ %i.cmk, %bb.ml ] ; 4 uses
   %.sroa.171203.02419 = phi ptr [ null, %bb.gm ], [ %i.cmn, %_ZNSt6vectorIbSaIbEEC2EmRKbRKS0_.exit ], [ %i.cmn, %bb.ml ] ; 3 uses
   %i.cpk = invoke noundef zeroext i1 @_ZN3igl14list_to_matrixIiN5Eigen6MatrixIiLin1ELin1ELi0ELin1ELin1EEEEEbRKSt6vectorIS4_IT_SaIS5_EESaIS7_EERNS1_15PlainObjectBaseIT0_EE(ptr noundef nonnull align 8 dereferenceable(24) %75, ptr noundef nonnull align 8 dereferenceable(24) %5)
-          to label %bb.mq unwind label %120       ; 0 uses
+          to label %bb.mq unwind label %bb.nh     ; 0 uses
 
 bb.go:                                            ; preds = %bb.fi, %.body804
   %.pn478 = phi { ptr, i32 } [ %i.chp, %bb.fi ], [ %i.chj, %.body804 ]
@@ -611,12 +611,12 @@ bb.mo:                                            ; preds = %bb.mn, %bb.hg
   call void @llvm.lifetime.end.p0(ptr nonnull %78) #23
   br label %bb.mp
 
-bb.mp:                                            ; preds = %.body844, %bb.gz
+bb.mp:                                            ; preds = %bb.gz, %.body844
   %.pn450.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn450.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %.body844 ], [ %i.cqe, %bb.gz ]
   %i.eaa = load ptr, ptr %76, align 8, !tbaa !52
   call void @free(ptr noundef %i.eaa) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %76) #23
-  br label %bb.nh
+  br label %bb.ni
 
 bb.mq:                                            ; preds = %._crit_edge2066
   %.not.i.i996 = icmp eq ptr %.sroa.01192.02449, null
@@ -845,30 +845,27 @@ _ZNSt6vectorIiSaIiEED2Ev.exit1005:                ; preds = %_ZN5Eigen12SparseMa
   call void @llvm.lifetime.end.p0(ptr nonnull %21) #23
   ret void
 
-120:                                              ; preds = %._crit_edge2066
-  %121 = landingpad { ptr, i32 }
-          cleanup
-  br label %bb.nh
-
-bb.nh:                                            ; preds = %bb.mp, %120
-  %.sroa.01192.02450 = phi ptr [ %.sroa.01192.02449, %120 ], [ %i.cmk, %bb.mp ] ; 2 uses
-  %.sroa.171203.02420 = phi ptr [ %.sroa.171203.02419, %120 ], [ %i.cmn, %bb.mp ] ; 2 uses
-  %.pn450.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %121, %120 ], [ %.pn450.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.mp ] ; 2 uses
-  %.not.i.i1006 = icmp eq ptr %.sroa.01192.02450, null
+bb.nh:                                            ; preds = %._crit_edge2066
+  %120 = landingpad { ptr, i32 }
+          cleanup                                 ; 2 uses
+  %.not.i.i1006 = icmp eq ptr %.sroa.01192.02449, null
   br i1 %.not.i.i1006, label %.body836, label %bb.ni
 
-bb.ni:                                            ; preds = %bb.nh
-  %i.ecz = ptrtoint ptr %.sroa.171203.02420 to i64
-  %i.eda = ptrtoint ptr %.sroa.01192.02450 to i64
+bb.ni:                                            ; preds = %bb.mp, %bb.nh
+  %.pn450.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn2433 = phi { ptr, i32 } [ %.pn450.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.mp ], [ %120, %bb.nh ]
+  %.sroa.171203.024182432 = phi ptr [ %i.cmn, %bb.mp ], [ %.sroa.171203.02419, %bb.nh ] ; 2 uses
+  %.sroa.01192.024202431 = phi ptr [ %i.cmk, %bb.mp ], [ %.sroa.01192.02449, %bb.nh ]
+  %i.ecz = ptrtoint ptr %.sroa.171203.024182432 to i64
+  %i.eda = ptrtoint ptr %.sroa.01192.024202431 to i64
   %i.edb = sub i64 %i.ecz, %i.eda                 ; 2 uses
   %i.edc = ashr exact i64 %i.edb, 3
   %i.edd = sub nsw i64 0, %i.edc
-  %i.ede = getelementptr inbounds [8 x i8], ptr %.sroa.171203.02420, i64 %i.edd
+  %i.ede = getelementptr inbounds [8 x i8], ptr %.sroa.171203.024182432, i64 %i.edd
   call void @_ZdlPvm(ptr noundef %i.ede, i64 noundef %i.edb) #26
   br label %.body836
 
 .body836:                                         ; preds = %bb.ni, %bb.nh, %_ZNSt13_Bvector_baseISaIbEED2Ev.exit.i
-  %.pn450.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %i.cml, %_ZNSt13_Bvector_baseISaIbEED2Ev.exit.i ], [ %.pn450.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.ni ], [ %.pn450.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.nh ]
+  %.pn450.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %i.cml, %_ZNSt13_Bvector_baseISaIbEED2Ev.exit.i ], [ %.pn450.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn2433, %bb.ni ], [ %120, %bb.nh ]
   call void @_ZNSt6vectorIS_IiSaIiEESaIS1_EED2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %75) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %75) #23
   br label %bb.nj

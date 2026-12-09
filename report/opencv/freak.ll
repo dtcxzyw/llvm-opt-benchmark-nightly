@@ -204,9 +204,8 @@ _ZNSt6vectorIN2cv11xfeatures2d8PairStatESaIS2_EED2Ev.exit150: ; preds = %_ZNSt6v
   ret void
 
 bb.bm:                                            ; preds = %.preheader, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
-  %27 = phi ptr [ null, %.preheader ], [ %28, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ] ; 3 uses
   %indvars.iv435 = phi i64 [ 0, %.preheader ], [ %indvars.iv.next436, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ] ; 2 uses
-  %i.in = phi ptr [ null, %.preheader ], [ %i.jm, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ] ; 4 uses
+  %i.in = phi ptr [ null, %.preheader ], [ %i.jm, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ] ; 6 uses
   %i.io = phi ptr [ null, %.preheader ], [ %i.jl, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ] ; 2 uses
   %i.ip = phi ptr [ null, %.preheader ], [ %i.jk, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ] ; 5 uses
   %i.iq = getelementptr inbounds nuw [16 x i8], ptr %.sroa.0.2, i64 %indvars.iv435
@@ -271,12 +270,11 @@ bb.br:                                            ; preds = %_ZNSt6vectorIiSaIiE
 _ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i: ; preds = %bb.br, %_ZNSt6vectorIiSaIiEE11_S_relocateEPiS2_S2_RS0_.exit16.i.i
   store ptr %i.je, ptr %0, align 8, !tbaa !95
   store ptr %i.ji, ptr %i.ig, align 8, !tbaa !94
-  %i.jj = getelementptr inbounds nuw [4 x i8], ptr %i.je, i64 %i.jc ; 3 uses
+  %i.jj = getelementptr inbounds nuw [4 x i8], ptr %i.je, i64 %i.jc ; 2 uses
   store ptr %i.jj, ptr %i.ih, align 8, !tbaa !96
   br label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
 
 _ZNSt6vectorIiSaIiEE9push_backERKi.exit:          ; preds = %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i, %bb.bn
-  %28 = phi ptr [ %i.jj, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i ], [ %27, %bb.bn ]
   %i.jk = phi ptr [ %i.je, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i ], [ %i.ip, %bb.bn ]
   %i.jl = phi ptr [ %i.jj, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i ], [ %i.io, %bb.bn ]
   %i.jm = phi ptr [ %i.ji, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i ], [ %i.it, %bb.bn ]
@@ -302,7 +300,7 @@ _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit158: ; preds = %.thr
   br label %bb.bx
 
 .loopexit.split-lp:                               ; preds = %bb.bp, %.thread247, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit158
-  %i.jp = phi ptr [ %27, %bb.bp ], [ null, %.thread247 ], [ null, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit158 ]
+  %i.jp = phi ptr [ %i.in, %bb.bp ], [ null, %.thread247 ], [ null, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit158 ]
   %lpad.loopexit.split-lp = landingpad { ptr, i32 }
           cleanup
   br label %bb.bx
@@ -346,7 +344,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.bw
   br label %bb.bx
 
 bb.bx:                                            ; preds = %.loopexit, %.loopexit.split-lp, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
-  %i.jx = phi ptr [ null, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %27, %.loopexit ], [ %i.jp, %.loopexit.split-lp ]
+  %i.jx = phi ptr [ null, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %i.in, %.loopexit ], [ %i.jp, %.loopexit.split-lp ]
   %.pn98 = phi { ptr, i32 } [ %.pn96, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %lpad.loopexit, %.loopexit ], [ %lpad.loopexit.split-lp, %.loopexit.split-lp ] ; 2 uses
   %i.jy = load ptr, ptr %0, align 8, !tbaa !95    ; 3 uses
   %.not.i.i.i161 = icmp eq ptr %i.jy, null

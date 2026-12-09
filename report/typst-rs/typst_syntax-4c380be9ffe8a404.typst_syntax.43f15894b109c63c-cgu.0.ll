@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.d
   %i.q = icmp ne i64 %i.n, 0
   %or.cond285.i = and i1 %i.p, %i.q
   %i.r = getelementptr inbounds nuw i8, ptr %i.f, i64 16 ; 14 uses
-  %i.s = load i64, ptr %i.r, align 8, !alias.scope !1955 ; 18 uses
+  %i.s = load i64, ptr %i.r, align 8, !alias.scope !1955 ; 17 uses
   %i.t = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.u = load ptr, ptr %i.t, align 8, !alias.scope !1957 ; 25 uses
   %i.v = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 8 uses
@@ -328,7 +328,7 @@ _RNvXsp_NtCs1xwejQucwHj_5alloc3vecINtB5_3VecNtNtCs5PEMdK7bMAG_12typst_syntax4nod
 
 ._crit_edge:                                      ; preds = %bb.k, %bb.l, %._crit_edge.i
   %.sroa.6.0.i.lcssa = phi i64 [ %i.n, %._crit_edge.i ], [ %i.as, %bb.k ], [ %.sroa.6.0.i346, %bb.l ] ; 17 uses
-  %.sroa.4.0.i.lcssa = phi i64 [ %2, %._crit_edge.i ], [ %i.aq, %bb.k ], [ %.sroa.4.0.i347, %bb.l ] ; 31 uses
+  %.sroa.4.0.i.lcssa = phi i64 [ %2, %._crit_edge.i ], [ %i.aq, %bb.k ], [ %.sroa.4.0.i347, %bb.l ] ; 26 uses
   %.lcssa160 = phi i1 [ %i.af, %._crit_edge.i ], [ %i.ao, %bb.k ], [ true, %bb.l ]
   %.sroa.0.0.copyload = load i64, ptr %3, align 8, !noalias !1966 ; 8 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.u) ]
@@ -731,7 +731,6 @@ bb.by:                                            ; preds = %bb.bp
   unreachable
 
 .body.i.thread212.i:                              ; preds = %bb.bn, %bb.bk, %bb.bf
-  %.sroa.4.0.i164 = phi i64 [ %.sroa.4.0.i.lcssa, %bb.bn ], [ %.sroa.4.0.i.lcssa, %bb.bk ], [ %i.s, %bb.bf ]
   %.sroa.34.0.ph.i = phi ptr [ %.sroa.34.2.i, %bb.bn ], [ %.sroa.34.3.i, %bb.bk ], [ %i.be, %bb.bf ]
   %.sroa.20.0.ph.i = phi i64 [ %.sroa.4.0.i.lcssa, %bb.bn ], [ %i.jl, %bb.bk ], [ %i.s, %bb.bf ]
   %lpad.thr_comm.i = landingpad { ptr, i32 }
@@ -745,11 +744,10 @@ bb.by:                                            ; preds = %bb.bp
   br i1 %i.ld, label %.body.i.thread.i, label %bb.cd
 
 .body.i.thread.i:                                 ; preds = %.body.i.i, %.body.i.thread212.i, %bb.br, %bb.bq, %bb.bp
-  %.sroa.4.0.i163 = phi i64 [ %.sroa.4.0.i164, %.body.i.thread212.i ], [ %.sroa.4.0.i.lcssa, %.body.i.i ], [ %.sroa.4.0.i.lcssa, %bb.bp ], [ %.sroa.4.0.i.lcssa, %bb.br ], [ %.sroa.4.0.i.lcssa, %bb.bq ]
   %eh.lpad-body.i210.i = phi { ptr, i32 } [ %lpad.thr_comm.i, %.body.i.thread212.i ], [ %lpad.thr_comm.split-lp.i, %.body.i.i ], [ %i.jv, %bb.bp ], [ %i.kj, %bb.br ], [ %i.kj, %bb.bq ] ; 3 uses
   %.sroa.20.1208.i = phi i64 [ %.sroa.20.0.ph.i, %.body.i.thread212.i ], [ %.sroa.4.0.i.lcssa, %.body.i.i ], [ %.sroa.20.2420.i, %bb.bp ], [ %.sroa.20.3.i, %bb.br ], [ %.sroa.20.3.i, %bb.bq ] ; 3 uses
   %.sroa.34.1207.i = phi ptr [ %.sroa.34.0.ph.i, %.body.i.thread212.i ], [ %i.be, %.body.i.i ], [ %.sroa.34.5.i, %bb.bp ], [ %.sroa.34.5.i, %bb.br ], [ %.sroa.34.5.i, %bb.bq ] ; 3 uses
-  %.not.i.i.i.i148.i = icmp eq i64 %i.s, %.sroa.4.0.i163
+  %.not.i.i.i.i148.i = icmp eq i64 %i.s, %.sroa.4.0.i.lcssa
   br i1 %.not.i.i.i.i148.i, label %.body5.i.i, label %bb.bz
 
 bb.bz:                                            ; preds = %.body.i.thread.i
@@ -1152,8 +1150,6 @@ bb.df:                                            ; preds = %bb.dc
   br i1 %.not582.i, label %._crit_edge.i, label %.lr.ph307.i
 
 .lr.ph307.i:                                      ; preds = %bb.df, %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser12next_nesting.exit.i
-  %9 = phi i64 [ %11, %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser12next_nesting.exit.i ], [ 0, %bb.df ] ; 3 uses
-  %10 = phi i64 [ %12, %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser12next_nesting.exit.i ], [ 0, %bb.df ] ; 3 uses
   %.sroa.024.0306.i = phi i64 [ %i.nf, %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser12next_nesting.exit.i ], [ 0, %bb.df ]
   %.sroa.026.0305.i = phi ptr [ %i.mi, %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser12next_nesting.exit.i ], [ %.sroa.0.0.i.i58, %bb.df ] ; 5 uses
   %.sroa.0141.0304.i = phi i8 [ %storemerge.i.i, %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser12next_nesting.exit.i ], [ 1, %bb.df ]
@@ -1362,7 +1358,7 @@ _RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser13next_at_start.exit.i: ; preds = %bb
 
 .sink.split.i.i:                                  ; preds = %bb.eb, %bb.ea
   %.sink.i = phi i64 [ 1, %bb.ea ], [ -1, %bb.eb ]
-  %i.pj = add i64 %.sink.i, %i.mh                 ; 4 uses
+  %i.pj = add i64 %.sink.i, %i.mh                 ; 2 uses
   store i64 %i.pj, ptr %i.e, align 8, !alias.scope !9582, !noalias !9572
   br label %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser12next_nesting.exit.i
 
@@ -1419,25 +1415,18 @@ bb.eb:                                            ; preds = %bb.ea
   br i1 %or.cond.i.i, label %.sink.split.i.i, label %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser12next_nesting.exit.i
 
 _RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser12next_nesting.exit.i: ; preds = %bb.eb, %.loopexit.i86.i, %.sink.split.i.i, %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser13next_at_start.exit.i
-  %11 = phi i64 [ %9, %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser13next_at_start.exit.i ], [ %i.pj, %.sink.split.i.i ], [ %9, %.loopexit.i86.i ], [ %9, %bb.eb ] ; 2 uses
-  %12 = phi i64 [ %10, %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser13next_at_start.exit.i ], [ %i.pj, %.sink.split.i.i ], [ %10, %.loopexit.i86.i ], [ %10, %bb.eb ] ; 2 uses
-  %i.qc = phi i64 [ %i.mh, %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser13next_at_start.exit.i ], [ %i.pj, %.sink.split.i.i ], [ %i.mh, %.loopexit.i86.i ], [ %i.mh, %bb.eb ]
+  %i.qc = phi i64 [ %i.mh, %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser13next_at_start.exit.i ], [ %i.pj, %.sink.split.i.i ], [ %i.mh, %.loopexit.i86.i ], [ %i.mh, %bb.eb ] ; 2 uses
   %i.qd = icmp eq ptr %i.mi, %i.mg
-  br i1 %i.qd, label %._crit_edge.loopexit.i, label %.lr.ph307.i
+  br i1 %i.qd, label %._crit_edge.i, label %.lr.ph307.i
 
-._crit_edge.loopexit.i:                           ; preds = %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser12next_nesting.exit.i
-  %13 = icmp eq i64 %11, 0
-  br label %._crit_edge.i
-
-._crit_edge.i:                                    ; preds = %._crit_edge.loopexit.i, %bb.df, %.thread457.i
-  %i.qe = phi i1 [ false, %bb.df ], [ true, %._crit_edge.loopexit.i ], [ false, %.thread457.i ]
-  %i.qf = phi ptr [ %i.mg, %bb.df ], [ %i.mg, %._crit_edge.loopexit.i ], [ %.sroa.0.0.i.i58, %.thread457.i ]
-  %.idx461.i = phi i64 [ 0, %bb.df ], [ %.idx.i, %._crit_edge.loopexit.i ], [ 0, %.thread457.i ]
-  %.sroa.07.1166460.i = phi i64 [ 0, %bb.df ], [ %..sroa.07.0.i, %._crit_edge.loopexit.i ], [ 0, %.thread457.i ] ; 3 uses
-  %14 = phi i1 [ true, %bb.df ], [ %13, %._crit_edge.loopexit.i ], [ true, %.thread457.i ]
-  %i.qg = phi i64 [ 0, %bb.df ], [ %12, %._crit_edge.loopexit.i ], [ 0, %.thread457.i ] ; 2 uses
-  %.sroa.0141.0.lcssa.i = phi i8 [ 1, %bb.df ], [ %storemerge.i.i, %._crit_edge.loopexit.i ], [ 1, %.thread457.i ] ; 3 uses
-  %.sroa.024.0.lcssa.i = phi i64 [ 0, %bb.df ], [ %i.nf, %._crit_edge.loopexit.i ], [ 0, %.thread457.i ]
+._crit_edge.i:                                    ; preds = %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser12next_nesting.exit.i, %bb.df, %.thread457.i
+  %i.qe = phi i1 [ false, %bb.df ], [ false, %.thread457.i ], [ true, %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser12next_nesting.exit.i ]
+  %i.qf = phi ptr [ %i.mg, %bb.df ], [ %.sroa.0.0.i.i58, %.thread457.i ], [ %i.mg, %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser12next_nesting.exit.i ]
+  %.idx461.i = phi i64 [ 0, %bb.df ], [ 0, %.thread457.i ], [ %.idx.i, %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser12next_nesting.exit.i ]
+  %.sroa.07.1166460.i = phi i64 [ 0, %bb.df ], [ 0, %.thread457.i ], [ %..sroa.07.0.i, %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser12next_nesting.exit.i ] ; 3 uses
+  %i.qg = phi i64 [ 0, %bb.df ], [ 0, %.thread457.i ], [ %i.qc, %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser12next_nesting.exit.i ] ; 3 uses
+  %.sroa.0141.0.lcssa.i = phi i8 [ 1, %bb.df ], [ 1, %.thread457.i ], [ %storemerge.i.i, %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser12next_nesting.exit.i ] ; 3 uses
+  %.sroa.024.0.lcssa.i = phi i64 [ 0, %bb.df ], [ 0, %.thread457.i ], [ %i.nf, %_RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser12next_nesting.exit.i ]
   %i.qh = icmp samesign ult i64 %.sroa.018.0.lcssa.i, %.sroa.07.1166460.i
   br i1 %i.qh, label %bb.ec, label %bb.ed, !prof !50
 
@@ -1747,8 +1736,9 @@ _RNvNtCs5PEMdK7bMAG_12typst_syntax8reparser12next_nesting.exit133.i: ; preds = %
   br i1 %.not, label %.lr.ph.split.us.i.i, label %.lr.ph.split.i.preheader.i
 
 .lr.ph.split.i.preheader.i:                       ; preds = %.lr.ph.i.i
+  %9 = icmp eq i64 %i.qg, 0
   %i.uq = icmp eq i8 %.val17.i.i, 49
-  %or.cond16.i320.i = and i1 %14, %i.uq
+  %or.cond16.i320.i = and i1 %9, %i.uq
   br i1 %or.cond16.i320.i, label %._crit_edge.i.i, label %.lr.ph322.i
 
 .lr.ph.split.us.i.i:                              ; preds = %.lr.ph.i.i, %bb.fb

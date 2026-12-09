@@ -205,7 +205,7 @@ _ZN5ImGui9IsKeyDownE8ImGuiKey.exit.thread.7.i:    ; preds = %_ZN5ImGui9IsKeyDown
   br label %.thread.i285
 
 .thread.i285:                                     ; preds = %_ZN5ImGui9IsKeyDownE8ImGuiKey.exit.thread.7.i, %_ZN5ImGui9IsKeyDownE8ImGuiKey.exit.7.i, %_ZN5ImGui10GetKeyDataE8ImGuiKey.exit.i.i.7.i, %bb.ds, %_ZN5ImGuiL20UpdateKeyboardInputsEv.exit
-  %i.ahq = phi i1 [ false, %bb.ds ], [ false, %_ZN5ImGuiL20UpdateKeyboardInputsEv.exit ], [ true, %_ZN5ImGui9IsKeyDownE8ImGuiKey.exit.thread.7.i ], [ true, %_ZN5ImGui9IsKeyDownE8ImGuiKey.exit.7.i ], [ true, %_ZN5ImGui10GetKeyDataE8ImGuiKey.exit.i.i.7.i ] ; 14 uses
+  %i.ahq = phi i1 [ false, %bb.ds ], [ false, %_ZN5ImGuiL20UpdateKeyboardInputsEv.exit ], [ true, %_ZN5ImGui9IsKeyDownE8ImGuiKey.exit.thread.7.i ], [ true, %_ZN5ImGui9IsKeyDownE8ImGuiKey.exit.7.i ], [ true, %_ZN5ImGui10GetKeyDataE8ImGuiKey.exit.i.i.7.i ] ; 7 uses
   %i.ahr = trunc i32 %i.afo to i1                 ; 4 uses
   br i1 %i.ahr, label %_ZN5ImGui10GetKeyDataE8ImGuiKey.exit.i.i248.i, label %.loopexit.i286
 
@@ -608,7 +608,7 @@ _ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit.i:            ; preds = %bb.lj, %bb.li, %bb.
   br i1 %i.ahq, label %bb.ll, label %.thread347.i
 
 bb.lk:                                            ; preds = %bb.lf
-  br i1 %i.ahq, label %.thread341.i, label %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread.i
+  br i1 %i.ahq, label %.thread341.i, label %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a
 
 bb.ll:                                            ; preds = %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit.i
   %i.brr = getelementptr inbounds nuw i8, ptr %i.afl, i64 81
@@ -670,7 +670,7 @@ bb.lp:                                            ; preds = %bb.lo, %bb.ln, %.th
   %i.bsp = getelementptr i8, ptr %i.brg, i64 2100
   %i.bsq = load i8, ptr %i.bsp, align 4, !tbaa !257, !range !121, !noundef !254
   %i.bsr = trunc nuw i8 %i.bsq to i1
-  br i1 %i.bsr, label %bb.lq, label %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a
+  br i1 %i.bsr, label %bb.lq, label %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i
 
 bb.lq:                                            ; preds = %bb.lp
   %i.bss = getelementptr inbounds nuw i8, ptr %i.brg, i64 7628
@@ -682,24 +682,30 @@ bb.lr:                                            ; preds = %bb.lq
   %i.bsv = getelementptr inbounds nuw i8, ptr %i.brg, i64 5300
   %i.bsw = load i32, ptr %i.bsv, align 4, !tbaa !666
   %.not399.i = icmp eq i32 %i.bsw, -1
-  br i1 %.not399.i, label %bb.ls, label %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a
+  br i1 %.not399.i, label %bb.ls, label %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i
 
 bb.ls:                                            ; preds = %bb.lr, %bb.lq
   %i.bsx = getelementptr i8, ptr %i.brg, i64 6800
   %i.bsy = load i32, ptr %i.bsx, align 4, !tbaa !536
   %.not.i.i282.i = icmp eq i32 %i.bsy, -1
-  br i1 %.not.i.i282.i, label %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread361.i, label %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a
+  br i1 %.not.i.i282.i, label %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread361.i, label %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i
 
-_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a:       ; preds = %bb.ls, %bb.lr, %bb.lp
+_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i:         ; preds = %bb.ls, %bb.lr, %bb.lp
   br i1 %i.ahq, label %.thread346.thread.i, label %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.i
+
+_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a:       ; preds = %bb.lk
+  %2 = getelementptr inbounds nuw i8, ptr %i.afl, i64 5300
+  %3 = load i32, ptr %2, align 4, !tbaa !666      ; 2 uses
+  %4 = icmp eq i32 %3, 0
+  br i1 %4, label %.thread363.i.a, label %.thread364.i.a
 
 bb.lt:                                            ; preds = %.thread341.i
   %i.bsz = call noundef zeroext i1 @_ZN5ImGui12IsKeyPressedE8ImGuiKeyij(i32 noundef %i.brz, i32 noundef 0, i32 noundef -1)
   br label %.thread346.thread.i
 
-.thread346.thread.i:                              ; preds = %bb.lt, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a, %.thread341.i
-  %i.bta = phi i1 [ %i.bsd, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a ], [ %i.bsz, %bb.lt ], [ false, %.thread341.i ] ; 4 uses
-  %i.btb = phi i1 [ %i.bse, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a ], [ true, %bb.lt ], [ false, %.thread341.i ] ; 4 uses
+.thread346.thread.i:                              ; preds = %bb.lt, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i, %.thread341.i
+  %i.bta = phi i1 [ %i.bsd, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i ], [ %i.bsz, %bb.lt ], [ false, %.thread341.i ] ; 4 uses
+  %i.btb = phi i1 [ %i.bse, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i ], [ true, %bb.lt ], [ false, %.thread341.i ] ; 4 uses
   %i.btc = load ptr, ptr @GImGui, align 8, !tbaa !245 ; 2 uses
   %i.btd = getelementptr i8, ptr %i.btc, i64 2244
   %i.bte = load i8, ptr %i.btd, align 4, !tbaa !257, !range !121, !noundef !254
@@ -733,18 +739,11 @@ bb.lw:                                            ; preds = %bb.lv, %_ZN5ImGui9I
   %i.bto = call noundef zeroext i1 @_ZN5ImGui12IsKeyPressedE8ImGuiKeyij(i32 noundef 636, i32 noundef 0, i32 noundef -1)
   br label %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.i
 
-_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread.i: ; preds = %bb.lk
-  %2 = getelementptr inbounds nuw i8, ptr %i.afl, i64 5300
-  %3 = load i32, ptr %2, align 4, !tbaa !666      ; 2 uses
-  %4 = icmp eq i32 %3, 0
-  br i1 %4, label %.thread363.i.a, label %.thread364.i.a
-
-_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.i: ; preds = %bb.lw, %bb.lv, %bb.lu, %.thread346.thread.i, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a
-  %i.btp = phi i1 [ true, %bb.lw ], [ true, %bb.lv ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a ], [ false, %bb.lu ], [ false, %.thread346.thread.i ] ; 5 uses
-  %i.btq = phi i1 [ %i.btm, %bb.lw ], [ %i.bti, %bb.lv ], [ %i.bse, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a ], [ %i.btb, %bb.lu ], [ %i.btb, %.thread346.thread.i ] ; 5 uses
-  %i.btr = phi i1 [ %i.btn, %bb.lw ], [ %i.btj, %bb.lv ], [ %i.bsd, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a ], [ %i.bta, %bb.lu ], [ %i.bta, %.thread346.thread.i ] ; 3 uses
-  %5 = phi i1 [ true, %bb.lw ], [ %i.ahq, %bb.lv ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a ], [ true, %bb.lu ], [ true, %.thread346.thread.i ] ; 5 uses
-  %i.bts = phi i1 [ %i.bto, %bb.lw ], [ %i.btl, %bb.lv ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a ], [ false, %bb.lu ], [ false, %.thread346.thread.i ] ; 3 uses
+_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.i: ; preds = %bb.lw, %bb.lv, %bb.lu, %.thread346.thread.i, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i
+  %i.btp = phi i1 [ true, %bb.lw ], [ true, %bb.lv ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i ], [ false, %.thread346.thread.i ], [ false, %bb.lu ] ; 5 uses
+  %i.btq = phi i1 [ %i.btm, %bb.lw ], [ %i.bti, %bb.lv ], [ %i.bse, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i ], [ %i.btb, %.thread346.thread.i ], [ %i.btb, %bb.lu ] ; 5 uses
+  %i.btr = phi i1 [ %i.btn, %bb.lw ], [ %i.btj, %bb.lv ], [ %i.bsd, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i ], [ %i.bta, %.thread346.thread.i ], [ %i.bta, %bb.lu ] ; 3 uses
+  %i.bts = phi i1 [ %i.bto, %bb.lw ], [ %i.btl, %bb.lv ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i ], [ false, %.thread346.thread.i ], [ false, %bb.lu ] ; 3 uses
   %i.btt = getelementptr inbounds nuw i8, ptr %i.afl, i64 5300
   %i.btu = load i32, ptr %i.btt, align 4, !tbaa !666 ; 2 uses
   %i.btv = icmp eq i32 %i.btu, 0                  ; 2 uses
@@ -769,7 +768,6 @@ bb.ly:                                            ; preds = %bb.lx, %_ZN5ImGui9I
   %i.btz = phi i1 [ true, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread395.i ], [ %i.btp, %bb.lx ] ; 2 uses
   %i.bua = phi i1 [ %i.bti, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread395.i ], [ %i.btq, %bb.lx ] ; 2 uses
   %i.bub = phi i1 [ %i.btj, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread395.i ], [ %i.btr, %bb.lx ] ; 2 uses
-  %6 = phi i1 [ %i.ahq, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread395.i ], [ %5, %bb.lx ] ; 2 uses
   %i.buc = phi i1 [ true, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread395.i ], [ %i.bts, %bb.lx ] ; 2 uses
   %i.bud = phi i32 [ %i.btx, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread395.i ], [ %i.btu, %bb.lx ] ; 2 uses
   %i.bue = icmp eq i32 %i.bud, %i.bqw
@@ -782,7 +780,6 @@ bb.lz:                                            ; preds = %bb.lx
 .thread365.i.a:                                   ; preds = %bb.lz, %.thread362.i.a, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread395.i
   %i.buf = phi i1 [ %i.btp, %.thread362.i.a ], [ %i.btp, %bb.lz ], [ true, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread395.i ]
   %i.bug = phi i1 [ %i.btq, %.thread362.i.a ], [ %i.btq, %bb.lz ], [ %i.bti, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread395.i ]
-  %7 = phi i1 [ %5, %.thread362.i.a ], [ %5, %bb.lz ], [ %i.ahq, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread395.i ]
   store i32 %i.bqw, ptr %i.bqt, align 8, !tbaa !676
   store i32 1, ptr %i.bqu, align 4, !tbaa !818
   br label %.thread363.i.a
@@ -792,23 +789,21 @@ bb.ma:                                            ; preds = %bb.ly
   store i32 1, ptr %i.bqu, align 4, !tbaa !818
   br label %.thread364.i.a
 
-.thread364.i.a:                                   ; preds = %bb.ma, %bb.ly, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread.i
-  %i.buh = phi i32 [ %i.bqw, %bb.ma ], [ %i.bud, %bb.ly ], [ %3, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread.i ]
-  %i.bui = phi i1 [ true, %bb.ma ], [ %i.buc, %bb.ly ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread.i ]
-  %8 = phi i1 [ %6, %bb.ma ], [ %6, %bb.ly ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread.i ] ; 2 uses
-  %i.buj = phi i1 [ %i.bub, %bb.ma ], [ %i.bub, %bb.ly ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread.i ]
-  %i.buk = phi i1 [ %i.bua, %bb.ma ], [ %i.bua, %bb.ly ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread.i ]
-  %i.bul = phi i1 [ %i.btz, %bb.ma ], [ %i.btz, %bb.ly ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread.i ]
+.thread364.i.a:                                   ; preds = %bb.ma, %bb.ly, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a
+  %i.buh = phi i32 [ %i.bqw, %bb.ma ], [ %i.bud, %bb.ly ], [ %3, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a ]
+  %i.bui = phi i1 [ true, %bb.ma ], [ %i.buc, %bb.ly ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a ]
+  %i.buj = phi i1 [ %i.bub, %bb.ma ], [ %i.bub, %bb.ly ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a ]
+  %i.buk = phi i1 [ %i.bua, %bb.ma ], [ %i.bua, %bb.ly ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a ]
+  %i.bul = phi i1 [ %i.btz, %bb.ma ], [ %i.btz, %bb.ly ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a ]
   %i.bum = icmp eq i32 %i.buh, %i.bqw             ; 2 uses
   %or.cond8.i = or i1 %i.buk, %i.bul
   %or.cond242.i = and i1 %i.bum, %or.cond8.i
   br i1 %or.cond242.i, label %bb.mb, label %.thread367.i
 
-.thread363.i.a:                                   ; preds = %.thread365.i.a, %bb.lz, %.thread362.i.a, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread.i
-  %i.bun = phi i1 [ %i.buf, %.thread365.i.a ], [ %i.btp, %.thread362.i.a ], [ %i.btp, %bb.lz ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread.i ]
-  %i.buo = phi i1 [ %i.bug, %.thread365.i.a ], [ %i.btq, %.thread362.i.a ], [ %i.btq, %bb.lz ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread.i ]
-  %or.cond11.old.i = phi i1 [ true, %.thread365.i.a ], [ true, %.thread362.i.a ], [ %i.btr, %bb.lz ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread.i ]
-  %9 = phi i1 [ %7, %.thread365.i.a ], [ %5, %.thread362.i.a ], [ %5, %bb.lz ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit280.thread359.thread.i ] ; 2 uses
+.thread363.i.a:                                   ; preds = %.thread365.i.a, %bb.lz, %.thread362.i.a, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a
+  %i.bun = phi i1 [ %i.buf, %.thread365.i.a ], [ %i.btp, %.thread362.i.a ], [ %i.btp, %bb.lz ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a ]
+  %i.buo = phi i1 [ %i.bug, %.thread365.i.a ], [ %i.btq, %.thread362.i.a ], [ %i.btq, %bb.lz ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a ]
+  %or.cond11.old.i = phi i1 [ true, %.thread365.i.a ], [ true, %.thread362.i.a ], [ %i.btr, %bb.lz ], [ false, %_ZN5ImGui9IsKeyDownE8ImGuiKeyj.exit284.i.a ]
   %or.cond8.old.i = or i1 %i.bun, %i.buo
   br i1 %or.cond8.old.i, label %.thread368.i, label %.thread366.i.a
 
@@ -829,7 +824,6 @@ bb.mb:                                            ; preds = %.thread364.i.a
   br i1 %or.cond11.old.i, label %bb.mc, label %bb.md
 
 bb.mc:                                            ; preds = %.thread366.i.a, %.thread367.i
-  %10 = phi i1 [ %8, %.thread367.i ], [ %9, %.thread366.i.a ]
   store i32 %i.bqw, ptr %i.bqr, align 8, !tbaa !820
   %i.bup = load ptr, ptr @GImGui, align 8, !tbaa !245 ; 2 uses
   %i.buq = getelementptr inbounds nuw i8, ptr %i.bup, i64 8128
@@ -839,7 +833,6 @@ bb.mc:                                            ; preds = %.thread366.i.a, %.t
   br label %bb.md
 
 bb.md:                                            ; preds = %bb.mc, %.thread366.i.a, %.thread367.i, %bb.le, %bb.lc, %bb.lb, %_ZN5ImGuiL22NavUpdateCancelRequestEv.exit.i
-  %.ph369.i = phi i1 [ %i.ahq, %_ZN5ImGuiL22NavUpdateCancelRequestEv.exit.i ], [ %i.ahq, %bb.lb ], [ %i.ahq, %bb.lc ], [ %i.ahq, %bb.le ], [ %9, %.thread366.i.a ], [ %10, %bb.mc ], [ %8, %.thread367.i ] ; 3 uses
   %.pr.i = load ptr, ptr %i.akp, align 8, !tbaa !388 ; 2 uses
   %.not225.i = icmp eq ptr %.pr.i, null
   br i1 %.not225.i, label %.thread370.i, label %bb.me
@@ -852,7 +845,6 @@ bb.me:                                            ; preds = %bb.md
   br i1 %.not226.i, label %.thread370.i, label %.sink.split.i
 
 .thread370.i:                                     ; preds = %bb.me, %bb.md, %bb.ld
-  %11 = phi i1 [ %.ph369.i, %bb.md ], [ %.ph369.i, %bb.me ], [ %i.ahq, %bb.ld ] ; 3 uses
   %i.buv = getelementptr inbounds nuw i8, ptr %i.afl, i64 87
   %i.buw = load i8, ptr %i.buv, align 1, !tbaa !823, !range !121, !noundef !254
   %i.bux = trunc nuw i8 %i.buw to i1
@@ -865,13 +857,11 @@ bb.mf:                                            ; preds = %.thread370.i
 
 .sink.split.i:                                    ; preds = %bb.mf, %bb.me
   %.sink.i = phi i8 [ 0, %bb.me ], [ 1, %bb.mf ]
-  %.ph.i = phi i1 [ %.ph369.i, %bb.me ], [ %11, %bb.mf ]
   %i.bva = getelementptr inbounds nuw i8, ptr %i.afl, i64 8072
   store i8 %.sink.i, ptr %i.bva, align 8, !tbaa !440
   br label %bb.mg
 
 bb.mg:                                            ; preds = %.sink.split.i, %bb.mf, %.thread370.i
-  %12 = phi i1 [ %11, %.thread370.i ], [ %11, %bb.mf ], [ %.ph.i, %.sink.split.i ]
   %i.bvb = getelementptr inbounds nuw i8, ptr %i.afl, i64 8132 ; 2 uses
   %i.bvc = load float, ptr %i.bvb, align 4, !tbaa !822 ; 3 uses
   %i.bvd = fcmp ogt float %i.bvc, 0.000000e+00
@@ -1274,7 +1264,7 @@ bb.sn:                                            ; preds = %bb.sm
   br label %bb.so
 
 bb.so:                                            ; preds = %bb.sn, %bb.sm, %bb.sj, %bb.si
-  br i1 %12, label %bb.sp, label %bb.sv
+  br i1 %i.ahq, label %bb.sp, label %bb.sv
 
 bb.sp:                                            ; preds = %bb.so
   %i.cwv = getelementptr i8, ptr %i.cuv, i64 2464
@@ -1341,7 +1331,7 @@ bb.ss:                                            ; preds = %bb.sr
 
 bb.st:                                            ; preds = %bb.ss, %bb.sr, %_ZN5ImGui9IsKeyDownE8ImGuiKey.exit328.thread.i
   %i.cyf = fcmp une float %i.cxe, 0.000000e+00
-  br i1 %i.cyf, label %bb.su, label %bb.sv
+  br i1 %i.cyf, label %bb.su, label %bb.sw
 
 bb.su:                                            ; preds = %bb.st
   %i.cyg = getelementptr inbounds nuw i8, ptr %i.cve, i64 156
@@ -1356,9 +1346,9 @@ bb.su:                                            ; preds = %bb.st
   store float 0.000000e+00, ptr %i.cyn, align 4, !tbaa !830
   %i.cyo = getelementptr inbounds nuw i8, ptr %i.cve, i64 188
   store float 0.000000e+00, ptr %i.cyo, align 4, !tbaa !831
-  br label %bb.sv
+  br label %bb.sw
 
-bb.sv:                                            ; preds = %bb.su, %bb.st, %bb.so, %bb.sh, %bb.sg, %_ZN5ImGuiL23NavUpdateAnyRequestFlagEv.exit.i
+bb.sv:                                            ; preds = %bb.so, %bb.sh, %bb.sg, %_ZN5ImGuiL23NavUpdateAnyRequestFlagEv.exit.i
   br i1 %or.cond.i290, label %bb.sw, label %.critedge245.i
 
 .critedge245.i:                                   ; preds = %bb.sv
@@ -1368,7 +1358,7 @@ bb.sv:                                            ; preds = %bb.su, %bb.st, %bb.
   store i8 0, ptr %i.cyq, align 1, !tbaa !686
   br label %_ZN5ImGuiL9NavUpdateEv.exit
 
-bb.sw:                                            ; preds = %bb.sv
+bb.sw:                                            ; preds = %bb.sv, %bb.su, %bb.st
   br i1 %.0.i, label %bb.sx, label %_ZN5ImGuiL9NavUpdateEv.exit
 
 bb.sx:                                            ; preds = %bb.sw

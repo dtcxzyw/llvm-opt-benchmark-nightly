@@ -204,7 +204,7 @@ _RINvXs3_NtCs1gOyXocuPRE_10serde_core2deINtNtCsbvkFyIu7lgC_4core6marker11Phantom
 
 .body176.i.i.i:                                   ; preds = %bb.cf, %bb.by, %.body.i.i.i, %.loopexit.split-lp.i.i.i, %.loopexit.i.i.i
   %i.dw = phi i8 [ %i.ft, %bb.by ], [ %i.ft, %bb.cf ], [ %i.cu, %.body.i.i.i ], [ %.lcssa314.i.i.i, %.loopexit.i.i.i ], [ %i.dy, %.loopexit.split-lp.i.i.i ] ; 2 uses
-  %i.dx = phi i8 [ %2, %bb.by ], [ %.lcssa416.i.i.i, %bb.cf ], [ %i.ct, %.body.i.i.i ], [ %.lcssa333.i.i.i, %.loopexit.i.i.i ], [ %i.dz, %.loopexit.split-lp.i.i.i ]
+  %i.dx = phi i8 [ %.lcssa416.i.i.i, %bb.by ], [ %.lcssa416.i.i.i, %bb.cf ], [ %i.ct, %.body.i.i.i ], [ %.lcssa333.i.i.i, %.loopexit.i.i.i ], [ %i.dz, %.loopexit.split-lp.i.i.i ]
   %.sroa.0110.1.ph.i.i.i = phi i8 [ %.sroa.0110.5.i.i.i, %bb.by ], [ %.sroa.0110.8.i.i.i, %bb.cf ], [ 1, %.body.i.i.i ], [ 1, %.loopexit.i.i.i ], [ %.sroa.0110.2.ph.i.i.i, %.loopexit.split-lp.i.i.i ] ; 2 uses
   %.sroa.0112.1.ph.i.i.i = phi i8 [ %.sroa.0112.4.i.i.i, %bb.by ], [ %.sroa.0112.4.i.i.i, %bb.cf ], [ 1, %.body.i.i.i ], [ 1, %.loopexit.i.i.i ], [ %.sroa.0112.2.ph.i.i.i, %.loopexit.split-lp.i.i.i ] ; 2 uses
   %.pn143.ph.i.i.i = phi { ptr, i32 } [ %.pn.pn.i.i.i, %bb.by ], [ %i.gb, %bb.cf ], [ %eh.lpad-body.i.i.i, %.body.i.i.i ], [ %lpad.loopexit.i.i.i, %.loopexit.i.i.i ], [ %lpad.loopexit.split-lp.i.i.i, %.loopexit.split-lp.i.i.i ] ; 2 uses
@@ -577,7 +577,6 @@ bb.bx:                                            ; preds = %bb.bv
           to label %bb.ca unwind label %bb.bz, !noalias !2562
 
 bb.by:                                            ; preds = %bb.cj, %bb.bz
-  %2 = phi i8 [ 5, %bb.cj ], [ %.lcssa416.i.i.i, %bb.bz ]
   %.sroa.0110.5.i.i.i = phi i8 [ %.sroa.0110.7.i.i.i, %bb.cj ], [ %.sroa.0110.6.i.i.i, %bb.bz ]
   %.pn.pn.i.i.i = phi { ptr, i32 } [ %i.gd, %bb.cj ], [ %i.fv, %bb.bz ]
   invoke void @_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs6Po7BT7Nknu_5alloc6string6StringECs7p2uQeJxui2_9deltalake(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.h) #39

@@ -205,7 +205,7 @@ bb.a:
   %i.o = alloca [24 x i8], align 8                ; 7 uses
   %i.p = alloca [24 x i8], align 8                ; 8 uses
   %i.q = alloca [24 x i8], align 8                ; 8 uses
-  %i.r = alloca [24 x i8], align 8                ; 23 uses
+  %i.r = alloca [24 x i8], align 8                ; 22 uses
   %i.s = alloca [48 x i8], align 8                ; 9 uses
   %i.t = alloca [24 x i8], align 8                ; 6 uses
   %i.u = alloca [112 x i8], align 8               ; 17 uses
@@ -608,23 +608,19 @@ bb.ap:                                            ; preds = %_RNvXs_NtNtCs7tKScE
   br i1 %.not79.i, label %.thread.i, label %._crit_edge284.thread.i
 
 .loopexit229.i:                                   ; preds = %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit188.i, %._crit_edge.i
-  %.sroa.6.0.copyload366.i = phi i64 [ %.sroa.6.0.copyload367.i, %._crit_edge.i ], [ %i.wo, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit188.i ] ; 2 uses
-  %5 = phi i64 [ %17, %._crit_edge.i ], [ %i.wo, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit188.i ]
-  %i.ka = phi ptr [ %18, %._crit_edge.i ], [ %i.wm, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit188.i ]
-  %i.kb = phi i64 [ %19, %._crit_edge.i ], [ %i.wo, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit188.i ]
+  %i.ka = phi ptr [ %10, %._crit_edge.i ], [ %i.wm, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit188.i ]
+  %i.kb = phi i64 [ %11, %._crit_edge.i ], [ %i.wo, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit188.i ] ; 2 uses
   %exitcond346.not.i = icmp eq i64 %i.ke, %.sroa.09.0.i
   br i1 %exitcond346.not.i, label %._crit_edge284.i, label %bb.aq
 
 bb.aq:                                            ; preds = %.loopexit229.i, %.lr.ph283.i
-  %.sroa.6.0.copyload368.i = phi i64 [ 0, %.lr.ph283.i ], [ %.sroa.6.0.copyload366.i, %.loopexit229.i ] ; 2 uses
-  %6 = phi i64 [ 0, %.lr.ph283.i ], [ %5, %.loopexit229.i ] ; 2 uses
-  %i.kc = phi ptr [ inttoptr (i64 8 to ptr), %.lr.ph283.i ], [ %i.ka, %.loopexit229.i ] ; 3 uses
-  %i.kd = phi i64 [ 0, %.lr.ph283.i ], [ %i.kb, %.loopexit229.i ] ; 3 uses
+  %i.kc = phi ptr [ inttoptr (i64 8 to ptr), %.lr.ph283.i ], [ %i.ka, %.loopexit229.i ] ; 2 uses
+  %i.kd = phi i64 [ 0, %.lr.ph283.i ], [ %i.kb, %.loopexit229.i ] ; 2 uses
   %.sroa.025.0281.i = phi i64 [ 0, %.lr.ph283.i ], [ %i.wf, %.loopexit229.i ] ; 5 uses
-  %.sroa.065.0280.i = phi i64 [ 0, %.lr.ph283.i ], [ %i.ke, %.loopexit229.i ] ; 3 uses
+  %.sroa.065.0280.i = phi i64 [ 0, %.lr.ph283.i ], [ %i.ke, %.loopexit229.i ] ; 2 uses
   %i.ke = add nuw i64 %.sroa.065.0280.i, 1        ; 2 uses
   %i.kf = icmp ugt i64 %.sroa.025.0281.i, %2
-  br i1 %i.kf, label %bb.df, label %7, !prof !8
+  br i1 %i.kf, label %bb.df, label %.lr.ph.preheader.i.a, !prof !8
 
 .thread.i:                                        ; preds = %._crit_edge284.i, %bb.w
   %.sroa.020.1207.i = phi i8 [ %.sroa.020.0.i, %._crit_edge284.i ], [ %i.ei, %bb.w ]
@@ -633,7 +629,7 @@ bb.aq:                                            ; preds = %.loopexit229.i, %.l
   br i1 %i.kh, label %bb.aa, label %bb.ar
 
 ._crit_edge284.thread.i:                          ; preds = %._crit_edge284.i, %bb.z
-  %.sroa.6.0.copyload431.i = phi i64 [ %.sroa.6.0.copyload366.i, %._crit_edge284.i ], [ 0, %bb.z ] ; 3 uses
+  %.sroa.6.0.copyload431.i = phi i64 [ %i.kb, %._crit_edge284.i ], [ 0, %bb.z ] ; 3 uses
   %i.ki = trunc nuw i8 %.sroa.020.0.i to i1
   br i1 %i.ki, label %bb.as, label %bb.ak
 
@@ -1036,65 +1032,54 @@ _RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringEC
   %i.vw = icmp eq ptr %i.od, %i.nm
   br i1 %i.vw, label %_RNvXs_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterINtNtBa_6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEEENtNtNtB8_6traits8iterator8Iterator4nextB1W_.exit.thread.i, label %_RNvXs_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterINtNtBa_6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEEENtNtNtB8_6traits8iterator8Iterator4nextB1W_.exit.i
 
-7:                                                ; preds = %bb.aq
-  %8 = icmp samesign eq i64 %.sroa.025.0281.i, %2
-  br i1 %8, label %._crit_edge.i, label %.lr.ph.preheader.i.a
-
-.lr.ph.preheader.i.a:                             ; preds = %7
-  %9 = getelementptr inbounds nuw [48 x i8], ptr %1, i64 %.sroa.025.0281.i ; 2 uses
-  %10 = getelementptr inbounds nuw i8, ptr %9, i64 24
-  %11 = load i64, ptr %10, align 8, !alias.scope !437, !noundef !4
-  %.not87.i165 = icmp eq i64 %11, %.sroa.065.0280.i
-  br i1 %.not87.i165, label %.lr.ph.preheader, label %._crit_edge.i
+.lr.ph.preheader.i.a:                             ; preds = %bb.aq
+  %.not87.i165 = icmp samesign eq i64 %.sroa.025.0281.i, %2
+  br i1 %.not87.i165, label %._crit_edge.i, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %.lr.ph.preheader.i.a
-  %.pre244 = load i64, ptr %i.r, align 8, !range !6, !alias.scope !528, !noalias !440
-  br label %.lr.ph
+  %5 = getelementptr inbounds nuw [48 x i8], ptr %1, i64 %.sroa.025.0281.i
+  br label %.lr.ph.i
 
 bb.df:                                            ; preds = %bb.aq
   call void @_RNvNtNtCs6JMX4GRUq9U_4core5slice5index16slice_index_fail(i64 noundef %.sroa.025.0281.i, i64 noundef range(i64 0, 192153584101141163) %2, i64 noundef range(i64 0, 192153584101141163) %2, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @1) #32
   unreachable
 
-.lr.ph.i:                                         ; preds = %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit.i
-  %i.vx = getelementptr inbounds nuw i8, ptr %.sroa.029.0274.i166, i64 72
+.lr.ph.i:                                         ; preds = %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit.i, %.lr.ph.preheader
+  %6 = phi ptr [ %i.wa, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit.i ], [ %i.kc, %.lr.ph.preheader ] ; 2 uses
+  %7 = phi i64 [ %i.wc, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit.i ], [ %i.kd, %.lr.ph.preheader ] ; 4 uses
+  %.sroa.029.0271.i = phi ptr [ %8, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit.i ], [ %5, %.lr.ph.preheader ] ; 3 uses
+  %.sroa.067.0270.i = phi i64 [ %i.wd, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit.i ], [ 0, %.lr.ph.preheader ] ; 2 uses
+  %i.vx = getelementptr inbounds nuw i8, ptr %.sroa.029.0271.i, i64 24
   %i.vy = load i64, ptr %i.vx, align 8, !alias.scope !437, !noundef !4
   %.not87.i = icmp eq i64 %i.vy, %.sroa.065.0280.i
   br i1 %.not87.i, label %.lr.ph, label %._crit_edge.i
 
-.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph.i
-  %12 = phi i64 [ %16, %.lr.ph.i ], [ %.pre244, %.lr.ph.preheader ] ; 2 uses
-  %.sroa.067.0273.i167 = phi i64 [ %i.wd, %.lr.ph.i ], [ 0, %.lr.ph.preheader ]
-  %.sroa.029.0274.i166 = phi ptr [ %15, %.lr.ph.i ], [ %9, %.lr.ph.preheader ] ; 3 uses
-  %13 = phi i64 [ %i.wc, %.lr.ph.i ], [ %i.kd, %.lr.ph.preheader ] ; 3 uses
-  %14 = phi ptr [ %i.wa, %.lr.ph.i ], [ %i.kc, %.lr.ph.preheader ]
-  %15 = getelementptr inbounds nuw i8, ptr %.sroa.029.0274.i166, i64 48 ; 2 uses
+.lr.ph:                                           ; preds = %.lr.ph.i
+  %8 = getelementptr inbounds nuw i8, ptr %.sroa.029.0271.i, i64 48 ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !528)
-  %i.vz = icmp eq i64 %13, %12
+  %9 = load i64, ptr %i.r, align 8, !range !6, !alias.scope !528, !noalias !440, !noundef !4
+  %i.vz = icmp eq i64 %7, %9
   br i1 %i.vz, label %bb.dg, label %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit.i
 
 bb.dg:                                            ; preds = %.lr.ph
   call void @_RNvMs4_NtCs7tKScEop1B6_5alloc7raw_vecINtB5_6RawVecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8grow_oneB1r_(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.r) #33, !noalias !529
   %.pre361.i = load ptr, ptr %i.er, align 8, !alias.scope !528, !noalias !440
-  %.pre = load i64, ptr %i.r, align 8, !range !6, !alias.scope !528, !noalias !440
   br label %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit.i
 
 _RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit.i: ; preds = %bb.dg, %.lr.ph
-  %16 = phi i64 [ %12, %.lr.ph ], [ %.pre, %bb.dg ]
-  %i.wa = phi ptr [ %14, %.lr.ph ], [ %.pre361.i, %bb.dg ] ; 4 uses
-  %i.wb = getelementptr inbounds nuw [8 x i8], ptr %i.wa, i64 %13
-  store ptr %.sroa.029.0274.i166, ptr %i.wb, align 8, !noalias !530
-  %i.wc = add i64 %13, 1                          ; 8 uses
+  %i.wa = phi ptr [ %6, %.lr.ph ], [ %.pre361.i, %bb.dg ] ; 3 uses
+  %i.wb = getelementptr inbounds nuw [8 x i8], ptr %i.wa, i64 %7
+  store ptr %.sroa.029.0271.i, ptr %i.wb, align 8, !noalias !530
+  %i.wc = add i64 %7, 1                           ; 3 uses
   store i64 %i.wc, ptr %i.eq, align 8, !alias.scope !528, !noalias !440
-  %i.wd = add nuw nsw i64 %.sroa.067.0273.i167, 1 ; 3 uses
-  %i.we = icmp eq ptr %15, %i.ep
+  %i.wd = add nuw nsw i64 %.sroa.067.0270.i, 1    ; 2 uses
+  %i.we = icmp eq ptr %8, %i.ep
   br i1 %i.we, label %._crit_edge.i, label %.lr.ph.i
 
-._crit_edge.i:                                    ; preds = %.lr.ph.i, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit.i, %.lr.ph.preheader.i.a, %7
-  %.sroa.6.0.copyload367.i = phi i64 [ %.sroa.6.0.copyload368.i, %7 ], [ %.sroa.6.0.copyload368.i, %.lr.ph.preheader.i.a ], [ %i.wc, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit.i ], [ %i.wc, %.lr.ph.i ]
-  %17 = phi i64 [ %6, %7 ], [ %6, %.lr.ph.preheader.i.a ], [ %i.wc, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit.i ], [ %i.wc, %.lr.ph.i ] ; 2 uses
-  %18 = phi ptr [ %i.kc, %7 ], [ %i.kc, %.lr.ph.preheader.i.a ], [ %i.wa, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit.i ], [ %i.wa, %.lr.ph.i ]
-  %19 = phi i64 [ %i.kd, %7 ], [ %i.kd, %.lr.ph.preheader.i.a ], [ %i.wc, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit.i ], [ %i.wc, %.lr.ph.i ]
-  %.sroa.067.0.lcssa.i = phi i64 [ 0, %7 ], [ 0, %.lr.ph.preheader.i.a ], [ %i.wd, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit.i ], [ %i.wd, %.lr.ph.i ] ; 3 uses
+._crit_edge.i:                                    ; preds = %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit.i, %.lr.ph.i, %.lr.ph.preheader.i.a
+  %10 = phi ptr [ %i.kc, %.lr.ph.preheader.i.a ], [ %i.wa, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit.i ], [ %6, %.lr.ph.i ]
+  %11 = phi i64 [ %i.kd, %.lr.ph.preheader.i.a ], [ %i.wc, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit.i ], [ %7, %.lr.ph.i ] ; 2 uses
+  %.sroa.067.0.lcssa.i = phi i64 [ 0, %.lr.ph.preheader.i.a ], [ %i.wd, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit.i ], [ %.sroa.067.0270.i, %.lr.ph.i ] ; 3 uses
   %i.wf = add i64 %.sroa.067.0.lcssa.i, %.sroa.025.0281.i
   %i.wg = icmp ult i64 %.sroa.067.0.lcssa.i, %.sroa.02.0.i
   br i1 %i.wg, label %.lr.ph279.preheader.i, label %.loopexit229.i
@@ -1105,7 +1090,7 @@ _RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6Opti
 
 .lr.ph279.i:                                      ; preds = %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit188.i, %.lr.ph279.preheader.i
   %i.wh = phi i64 [ %i.wl, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit188.i ], [ %.pre363.i, %.lr.ph279.preheader.i ] ; 2 uses
-  %i.wi = phi i64 [ %i.wo, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit188.i ], [ %17, %.lr.ph279.preheader.i ] ; 3 uses
+  %i.wi = phi i64 [ %i.wo, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit188.i ], [ %11, %.lr.ph279.preheader.i ] ; 3 uses
   %.sroa.067.1277.i = phi i64 [ %i.wj, %_RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6OptionRNtCshDScVpnq8df_5uu_pr8FileLineEE8push_mutB1k_.exit188.i ], [ %.sroa.067.0.lcssa.i, %.lr.ph279.preheader.i ]
   %i.wj = add nuw i64 %.sroa.067.1277.i, 1        ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !531)
@@ -1122,7 +1107,7 @@ _RNvMsG_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6option6Opti
   %i.wm = load ptr, ptr %i.er, align 8, !alias.scope !531, !noalias !440, !nonnull !4, !noundef !4 ; 2 uses
   %i.wn = getelementptr inbounds nuw [8 x i8], ptr %i.wm, i64 %i.wi
   store ptr null, ptr %i.wn, align 8, !noalias !533
-  %i.wo = add i64 %i.wi, 1                        ; 5 uses
+  %i.wo = add i64 %i.wi, 1                        ; 3 uses
   store i64 %i.wo, ptr %i.eq, align 8, !alias.scope !531, !noalias !440
   %exitcond.not.i = icmp eq i64 %i.wj, %.sroa.02.0.i
   br i1 %exitcond.not.i, label %.loopexit229.i, label %.lr.ph279.i

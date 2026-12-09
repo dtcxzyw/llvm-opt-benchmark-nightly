@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.k = tail call ptr @OSSL_PROVIDER_get0_provider_ctx(ptr noundef %i.c) #5
   %i.l = load ptr, ptr %1, align 8, !tbaa !33
-  %i.m = tail call i32 @OPENSSL_sk_num(ptr noundef %i.l) #5 ; 2 uses
+  %i.m = tail call i32 @OPENSSL_sk_num(ptr noundef %i.l) #5 ; 3 uses
   %i.n = icmp sgt i32 %i.m, 0
   br i1 %i.n, label %.lr.ph, label %.loopexit
 
@@ -212,11 +212,10 @@ bb.c:                                             ; preds = %bb.b
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 96
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 112
-  %wide.trip.count = zext nneg i32 %i.m to i64    ; 2 uses
   br label %.backedge
 
 .backedge:                                        ; preds = %.backedge.backedge, %.lr.ph
-  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.be, %.backedge.backedge ] ; 4 uses
+  %.02938 = phi i32 [ 0, %.lr.ph ], [ %.02938.be, %.backedge.backedge ] ; 4 uses
   %i.t = load i8, ptr %i.f, align 8
   %i.u = and i8 %i.t, 1
   %.not31 = icmp eq i8 %i.u, 0
@@ -224,7 +223,8 @@ bb.c:                                             ; preds = %bb.b
 
 .split:                                           ; preds = %.backedge
   %i.v = load ptr, ptr %i.o, align 8, !tbaa !37
-  %i.w = getelementptr inbounds nuw [4 x i8], ptr %i.v, i64 %indvars.iv
+  %2 = zext nneg i32 %.02938 to i64
+  %i.w = getelementptr inbounds nuw [4 x i8], ptr %i.v, i64 %2
   %i.x = load i32, ptr %i.w, align 4, !tbaa !11
   %i.y = load i32, ptr %i.p, align 8, !tbaa !62
   %.not37 = icmp eq i32 %i.x, %i.y
@@ -232,8 +232,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %.backedge
   %i.z = load ptr, ptr %1, align 8, !tbaa !33
-  %2 = trunc nuw nsw i64 %indvars.iv to i32
-  %i.aa = tail call ptr @OPENSSL_sk_value(ptr noundef %i.z, i32 noundef %2) #5
+  %i.aa = tail call ptr @OPENSSL_sk_value(ptr noundef %i.z, i32 noundef %.02938) #5
   %i.ab = tail call i32 @OSSL_ENCODER_is_a(ptr noundef %0, ptr noundef %i.aa) #5
   %i.ac = icmp eq i32 %i.ab, 0
   br i1 %i.ac, label %bb.j, label %bb.e
@@ -263,19 +262,19 @@ bb.h:                                             ; preds = %bb.g
 bb.i:                                             ; preds = %bb.h, %bb.g
   %i.ak = load ptr, ptr %i.r, align 8, !tbaa !36
   %i.al = tail call i32 @OSSL_ENCODER_CTX_add_encoder(ptr noundef %i.ak, ptr noundef nonnull %0) #5
-  %.not36 = icmp ne i32 %i.al, 0
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  %or.cond = select i1 %.not36, i1 true, i1 %exitcond.not
-  br i1 %or.cond, label %.loopexit, label %.backedge.backedge
+  %.not36 = icmp eq i32 %i.al, 0
+  %3 = add nuw nsw i32 %.02938, 1                 ; 2 uses
+  %4 = icmp slt i32 %3, %i.m
+  %or.cond = select i1 %.not36, i1 %4, i1 false
+  br i1 %or.cond, label %.backedge.backedge, label %.loopexit
 
 bb.j:                                             ; preds = %.split, %bb.d, %bb.f, %bb.h
-  %indvars.iv.next.old = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not.old = icmp eq i64 %indvars.iv.next.old, %wide.trip.count
-  br i1 %exitcond.not.old, label %.loopexit, label %.backedge.backedge
+  %.old = add nuw nsw i32 %.02938, 1              ; 2 uses
+  %.old40 = icmp slt i32 %.old, %i.m
+  br i1 %.old40, label %.backedge.backedge, label %.loopexit
 
 .backedge.backedge:                               ; preds = %bb.j, %bb.i
-  %indvars.iv.be = phi i64 [ %indvars.iv.next.old, %bb.j ], [ %indvars.iv.next, %bb.i ]
+  %.02938.be = phi i32 [ %.old, %bb.j ], [ %3, %bb.i ]
   br label %.backedge, !llvm.loop !61
 
 .loopexit:                                        ; preds = %bb.i, %bb.j, %bb.c, %bb.b

@@ -204,7 +204,7 @@ bb.ae:                                            ; preds = %_ZSteqIcSt11char_tr
   br label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit349
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit349: ; preds = %bb.ae, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit347.thread, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit347
-  %i.hs = phi i1 [ %i.gr, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit347 ], [ %i.hf, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit347.thread ], [ %i.hf, %bb.ae ] ; 5 uses
+  %i.hs = phi i1 [ %i.gr, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit347 ], [ %i.hf, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit347.thread ], [ %i.hf, %bb.ae ] ; 3 uses
   %i.ht = phi i1 [ true, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit347 ], [ false, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit347.thread ], [ %i.hr, %bb.ae ]
   %i.hu = load i64, ptr %i.ac, align 8, !tbaa !84 ; 2 uses
   switch i64 %i.hu, label %.critedge297.thread [
@@ -607,7 +607,6 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i63
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit571
 
 _ZN13cmSystemTools20GetErrorOccurredFlagEv.exit.thread: ; preds = %bb.dg, %bb.cy, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit626, %_ZN13cmSystemTools20GetErrorOccurredFlagEv.exit, %bb.df, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit544
-  %74 = phi i1 [ %i.hs, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit544 ], [ %i.hs, %bb.cy ], [ false, %bb.df ], [ true, %_ZN13cmSystemTools20GetErrorOccurredFlagEv.exit ], [ true, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit626 ], [ true, %bb.dg ]
   %i.aft = load ptr, ptr %36, align 8, !tbaa !146 ; 2 uses
   %i.afu = getelementptr inbounds nuw i8, ptr %36, i64 16 ; 2 uses
   %i.afv = icmp eq ptr %i.aft, %i.afu
@@ -629,7 +628,6 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit571: ; preds = %bb
   br label %bb.is
 
 .noexc.i646:                                      ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit519, %_Z10cmNonempty7cmValue.exit, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit644
-  %75 = phi i1 [ %74, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit644 ], [ %i.hs, %_Z10cmNonempty7cmValue.exit ], [ %i.hs, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit519 ] ; 2 uses
   %i.afy = load ptr, ptr %i.ea, align 8, !tbaa !134
   call void @llvm.lifetime.start.p0(ptr nonnull %46) #29
   %i.afz = getelementptr inbounds nuw i8, ptr %46, i64 16 ; 6 uses
@@ -1032,7 +1030,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit930: ; preds = %bb
   br label %.loopexit.split-lp1094
 
 bb.hp:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit925
-  br i1 %75, label %bb.hq, label %_ZN13cmSystemTools20GetErrorOccurredFlagEv.exit936.thread
+  br i1 %i.hs, label %bb.hq, label %_ZN13cmSystemTools20GetErrorOccurredFlagEv.exit936.thread
 
 bb.hq:                                            ; preds = %bb.hp
   %i.bbe = load i8, ptr @_ZN13cmSystemTools15s_ErrorOccurredE, align 1, !tbaa !329, !range !330, !noundef !331
@@ -1286,7 +1284,7 @@ bb.ih:                                            ; preds = %bb.ik, %bb.id
   br label %bb.ip
 
 bb.ii:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit960
-  br i1 %75, label %bb.ij, label %_ZN13cmSystemTools20GetErrorOccurredFlagEv.exit968.thread
+  br i1 %i.hs, label %bb.ij, label %_ZN13cmSystemTools20GetErrorOccurredFlagEv.exit968.thread
 
 bb.ij:                                            ; preds = %bb.ii
   %i.bdr = load i8, ptr @_ZN13cmSystemTools15s_ErrorOccurredE, align 1, !tbaa !329, !range !330, !noundef !331

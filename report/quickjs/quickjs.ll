@@ -205,7 +205,7 @@ js_to_digit.exit207.peel:                         ; preds = %bb.h, %bb.k, %.thre
   %.1133322529 = phi i32 [ %.1133322, %bb.ae ], [ %.1133322, %bb.af ], [ %.1133322, %.thread324 ], [ %i.d, %bb.j ], [ 256, %.critedge ], [ %i.d, %bb.q ], [ %i.d, %bb.n ], [ %i.d, %.thread297 ], [ %i.d, %bb.k ], [ %i.d, %bb.h ] ; 6 uses
   %i.bm = phi i8 [ %i.bc, %bb.ae ], [ %i.bc, %bb.af ], [ %i.bc, %.thread324 ], [ 48, %bb.j ], [ 48, %.critedge ], [ 48, %bb.q ], [ 48, %bb.n ], [ 48, %.thread297 ], [ 48, %bb.k ], [ 48, %bb.h ] ; 2 uses
   %.0.i206.peel = phi i32 [ %spec.select.i205.peel, %bb.ae ], [ %i.bj, %bb.af ], [ %i.bf, %.thread324 ], [ 0, %bb.j ], [ 0, %.critedge ], [ 0, %bb.q ], [ 0, %bb.n ], [ 0, %.thread297 ], [ 0, %bb.k ], [ 0, %bb.h ]
-  %.not186534 = icmp eq i32 %i.bl, 10             ; 8 uses
+  %.not186534 = icmp eq i32 %i.bl, 10             ; 4 uses
   %i.bn = icmp slt i32 %.0.i206.peel, %i.bl
   br i1 %i.bn, label %js_to_digit.exit207.peel..critedge14.peel_crit_edge, label %bb.ag
 
@@ -390,7 +390,6 @@ js_to_digit.exit213:                              ; preds = %bb.az, %bb.bb, %bb.
   br label %.critedge14.peel460, !llvm.loop !1667
 
 .critedge16:                                      ; preds = %bb.ay, %js_to_digit.exit213, %js_to_digit.exit213.peel458, %bb.aq, %bb.ao, %js_to_digit.exit213.peel, %bb.ag
-  %.not186535 = phi i1 [ %.not186534, %bb.ao ], [ true, %bb.aq ], [ %.not186534, %js_to_digit.exit213.peel458 ], [ %.not186534, %bb.ag ], [ %.not186534, %js_to_digit.exit213.peel ], [ %.not186534, %js_to_digit.exit213 ], [ %.not186534, %bb.ay ] ; 2 uses
   %.not403.not = phi i1 [ true, %bb.ao ], [ true, %bb.aq ], [ true, %js_to_digit.exit213.peel458 ], [ false, %bb.ag ], [ false, %js_to_digit.exit213.peel ], [ true, %js_to_digit.exit213 ], [ true, %bb.ay ]
   %.5.ptr.lcssa = phi ptr [ %.5.ptr.peel444, %bb.ao ], [ %.5.ptr.peel444, %bb.aq ], [ %.5.ptr.peel444, %js_to_digit.exit213.peel458 ], [ %.4316533, %bb.ag ], [ %.4316533, %js_to_digit.exit213.peel ], [ %.5.ptr, %js_to_digit.exit213 ], [ %.5.ptr, %bb.ay ] ; 5 uses
   %.lcssa440 = phi i8 [ %i.by, %bb.ao ], [ %i.by, %bb.aq ], [ %i.by, %js_to_digit.exit213.peel458 ], [ %i.bm, %bb.ag ], [ %i.bm, %js_to_digit.exit213.peel ], [ %i.cp, %js_to_digit.exit213 ], [ %i.cp, %bb.ay ]
@@ -702,7 +701,7 @@ bb.cf:                                            ; preds = %bb.cd
   %i.gx = add nuw nsw i32 %i.gw, 7
   %i.gy = lshr i32 %i.gx, 3
   %i.gz = mul nuw nsw i32 %i.gv, %i.gs
-  %.087.i = select i1 %.not186535, i32 %i.gy, i32 %i.gz ; 2 uses
+  %.087.i = select i1 %.not186534, i32 %i.gy, i32 %i.gz ; 2 uses
   %i.ha = lshr i32 %.087.i, 5
   %i.hb = add nuw nsw i32 %i.ha, 1                ; 4 uses
   %i.hc = icmp samesign ugt i32 %.087.i, 1048575
@@ -790,7 +789,7 @@ bb.cp:                                            ; preds = %bb.ck, %bb.cl, %bb.
   store i32 1, ptr %i.ip, align 4, !tbaa !191
   store i32 %i.hb, ptr %i.hq, align 8, !tbaa !191
   %i.iq = getelementptr inbounds nuw i8, ptr %i.hq, i64 4 ; 11 uses
-  br i1 %.not186535, label %bb.cq, label %bb.cy
+  br i1 %.not186534, label %bb.cq, label %bb.cy
 
 bb.cq:                                            ; preds = %bb.cp
   store i32 0, ptr %i.iq, align 4, !tbaa !191
@@ -1193,7 +1192,7 @@ bb.hz:                                            ; preds = %bb.gx, %bb.gg, %bb.
   br label %bb.ia
 
 .thread:                                          ; preds = %emit_op.exit.i, %bb.hs, %bb.ho, %emit_op.exit.i.peel, %emit_source_loc.exit, %.critedge, %bb.gx, %bb.gv, %bb.gq, %bb.gu, %bb.gn, %bb.gw, %bb.gf, %bb.ge, %bb.gd, %bb.gc, %bb.dm, %bb.dj, %bb.de, %bb.dl, %bb.av, %bb.au, %bb.as, %bb.ar, %bb.aq, %bb.ag, %bb.ai, %bb.aj, %bb.ah, %bb.ad, %bb.ac, %bb.ak, %bb.h, %bb.i, %bb.g, %.thread957, %.thread949, %.critedge.thread, %.thread907, %.thread904, %bb.l, %bb.hy, %bb.hg, %bb.hf, %bb.hb, %bb.gk, %bb.fz, %bb.ap, %bb.ao, %bb.an, %bb.aa, %bb.z, %bb.w, %bb.v, %bb.u, %bb.r, %bb.m, %bb.hh, %bb.hd, %bb.ha, %.thread890.thread.thread, %bb.gb, %bb.am, %bb.y, %bb.q, %bb.o
-  %.2605 = phi i32 [ %.0603, %bb.gx ], [ %.0603, %bb.hy ], [ %.0603, %bb.m ], [ %.0603, %bb.o ], [ %.0603, %bb.q ], [ %.0603, %bb.r ], [ %.0603, %bb.v ], [ %.0603, %bb.u ], [ %.0603, %bb.w ], [ %.0603, %bb.y ], [ %.0603, %bb.z ], [ %.0603, %bb.aa ], [ %i.o, %bb.h ], [ %.0603, %bb.an ], [ %.0603, %bb.ao ], [ %.0603, %bb.ap ], [ %.0603, %bb.am ], [ %.0603, %bb.ag ], [ %.0603, %.thread904 ], [ %.0603, %.thread907 ], [ %.0603, %.critedge ], [ %.0603, %bb.av ], [ %.0603, %.thread949 ], [ %.0603, %.thread957 ], [ %.0603, %bb.fz ], [ %.0603, %bb.gb ], [ %.0603, %bb.dm ], [ %.0603, %bb.hb ], [ %.0603, %bb.ha ], [ %.060310781172, %.thread890.thread.thread ], [ %.0603, %bb.gk ], [ %.0603, %bb.gf ], [ %.0603, %bb.hd ], [ %.0603, %bb.hf ], [ %.0603, %bb.hg ], [ %.0603, %bb.hh ], [ %i.o, %bb.l ], [ %.0603, %.critedge.thread ], [ %i.o, %bb.g ], [ %i.o, %bb.i ], [ %.0603, %bb.ak ], [ %.0603, %bb.ac ], [ %.0603, %bb.ad ], [ %.0603, %bb.ah ], [ %.0603, %bb.aj ], [ %.0603, %bb.ai ], [ %.0603, %bb.aq ], [ %.0603, %bb.ar ], [ %.0603, %bb.as ], [ %.0603, %bb.au ], [ %.0603, %bb.dl ], [ %.0603, %bb.de ], [ %.0603, %bb.dj ], [ %.0603, %bb.gc ], [ %.0603, %bb.gd ], [ %.0603, %bb.ge ], [ %.0603, %bb.gw ], [ %.0603, %bb.gn ], [ %.0603, %bb.gu ], [ %.0603, %bb.gq ], [ %.0603, %bb.gv ], [ %.0603, %emit_source_loc.exit ], [ %.0603, %bb.ho ], [ %.0603, %emit_op.exit.i.peel ], [ %.0603, %bb.hs ], [ %.0603, %emit_op.exit.i ]
+  %.2605 = phi i32 [ %.0603, %bb.gx ], [ %.0603, %bb.hy ], [ %.0603, %bb.m ], [ %.0603, %bb.o ], [ %.0603, %bb.q ], [ %.0603, %bb.r ], [ %.0603, %bb.v ], [ %.0603, %bb.u ], [ %.0603, %bb.w ], [ %.0603, %bb.y ], [ %.0603, %bb.z ], [ %.0603, %bb.aa ], [ %i.o, %bb.h ], [ %.0603, %bb.an ], [ %.0603, %bb.ao ], [ %.0603, %bb.ap ], [ %.0603, %bb.am ], [ %.0603, %bb.ag ], [ %.0603, %.thread904 ], [ %.0603, %.thread907 ], [ %.0603, %.critedge ], [ %.0603, %bb.av ], [ %.0603, %.thread949 ], [ %.0603, %.thread957 ], [ %.0603, %bb.fz ], [ %.0603, %bb.gb ], [ %.0603, %bb.dm ], [ %.0603, %bb.hb ], [ %.0603, %bb.ha ], [ %.060310781172, %.thread890.thread.thread ], [ %.0603, %bb.gk ], [ %.0603, %bb.gf ], [ %.0603, %bb.hd ], [ %.0603, %bb.hf ], [ %.0603, %bb.hg ], [ %.0603, %bb.hh ], [ %i.o, %bb.l ], [ %.0603, %.critedge.thread ], [ %i.o, %bb.g ], [ %i.o, %bb.i ], [ %.0603, %bb.ak ], [ %.0603, %bb.ac ], [ %.0603, %bb.ad ], [ %.0603, %bb.ah ], [ %.0603, %bb.aj ], [ %.0603, %bb.ai ], [ %.0603, %bb.aq ], [ %.0603, %bb.ar ], [ %.0603, %bb.as ], [ %.0603, %bb.au ], [ %.0603, %bb.dl ], [ %.0603, %bb.de ], [ %.0603, %bb.dj ], [ %.0603, %bb.gc ], [ %.0603, %bb.gd ], [ %.0603, %bb.ge ], [ %.0603, %bb.gw ], [ %.0603, %bb.gn ], [ %.0603, %bb.gu ], [ %.0603, %bb.gq ], [ %.0603, %bb.gv ], [ %.0603, %emit_source_loc.exit ], [ %.0603, %emit_op.exit.i.peel ], [ %.0603, %bb.ho ], [ %.0603, %bb.hs ], [ %.0603, %emit_op.exit.i ]
   call void @JS_FreeAtom(ptr noundef %i.d, i32 noundef %.2605)
   br label %bb.ia
 

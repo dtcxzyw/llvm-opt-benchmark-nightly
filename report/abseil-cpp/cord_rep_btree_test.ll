@@ -205,11 +205,10 @@ bb.y:                                             ; preds = %.preheader, %_ZNSt7
           to label %bb.z unwind label %bb.aa
 
 bb.z:                                             ; preds = %bb.y
-  switch i32 %.01124, label %.unreachabledefault [
+  switch i32 %.01124, label %bb.ae [
     i32 0, label %bb.ab
     i32 1, label %bb.ad
     i32 2, label %.invoke
-    i32 3, label %bb.ae
   ]
 
 bb.aa:                                            ; preds = %bb.y
@@ -233,9 +232,6 @@ bb.ad:                                            ; preds = %bb.z
   store ptr @.str.300, ptr %.sroa.4674.0..sroa_idx, align 8, !tbaa !333
   invoke void @_ZN4absl12lts_2026052613cord_internal12CordRepBtree4DumpEPKNS1_7CordRepESt17basic_string_viewIcSt11char_traitsIcEERSo(ptr noundef nonnull %.033.lcssa, i64 17, ptr nonnull @.str.298, ptr noundef nonnull align 8 dereferenceable(8) %i.bp)
           to label %bb.af unwind label %bb.ac
-
-.unreachabledefault:                              ; preds = %bb.z
-  unreachable
 
 bb.ae:                                            ; preds = %bb.z
   br label %.invoke

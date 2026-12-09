@@ -205,7 +205,7 @@ bb.x:                                             ; preds = %_masks_extend_borde
   %i.yy = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %indvars.iv708
   %i.yz = load float, ptr %i.yy, align 4, !tbaa !12 ; 30 uses
   %i.za = getelementptr inbounds nuw i8, ptr %i.yx, i64 72
-  %i.zb = load i32, ptr %i.za, align 8, !tbaa !34 ; 3 uses
+  %i.zb = load i32, ptr %i.za, align 8, !tbaa !34 ; 2 uses
   %i.zc = icmp ugt i32 %i.zb, 2
   br i1 %i.zc, label %.lr.ph.i461, label %_calc_plane_candidates.exit
 
@@ -326,14 +326,10 @@ _get_segment_id.exit.us.i:                        ; preds = %bb.ab
   %i.abw = load ptr, ptr %i.yx, align 16, !tbaa !23
   %i.abx = getelementptr inbounds nuw [4 x i8], ptr %i.abw, i64 %i.abu
   %i.aby = load i32, ptr %i.abx, align 4, !tbaa !15 ; 2 uses
-  %i.abz = and i32 %i.aby, 262143                 ; 3 uses
-  %9 = icmp ult i32 %i.abz, %i.zb
-  %10 = icmp samesign ugt i32 %i.abz, 1
-  %or.cond.i.us.i = select i1 %9, i1 %10, i1 false
+  %i.abz = and i32 %i.aby, 262143
   %i.aca = zext nneg i32 %i.abz to i64
   %i.acb = icmp eq i64 %indvars.iv171.i, %i.aca
-  %11 = and i1 %or.cond.i.us.i, %i.acb
-  br i1 %11, label %bb.ac, label %_get_segment_id.exit.us.thread.i
+  br i1 %i.acb, label %bb.ac, label %_get_segment_id.exit.us.thread.i
 
 bb.ac:                                            ; preds = %_get_segment_id.exit.us.i
   %i.acc = getelementptr inbounds nuw [4 x i8], ptr %i.yu, i64 %i.abu ; 9 uses

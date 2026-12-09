@@ -205,14 +205,13 @@ bb.f:                                             ; preds = %.loopexit
   %i.aa = getelementptr inbounds nuw [72 x i8], ptr %0, i64 %indvars.iv.next43
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.z, ptr noundef nonnull align 8 dereferenceable(72) %i.aa, i64 72, i1 false), !tbaa.struct !1459
   %i.ab = load i32, ptr %1, align 4, !tbaa !23
-  %i.ac = add nsw i32 %i.ab, -1                   ; 3 uses
-  %3 = trunc nsw i64 %indvars.iv.next43 to i32
-  %.not24 = icmp eq i32 %i.ac, %3
+  %i.ac = add nsw i32 %i.ab, -1                   ; 2 uses
+  %3 = zext i32 %i.ac to i64                      ; 2 uses
+  %.not24 = icmp eq i64 %indvars.iv.next43, %3
   br i1 %.not24, label %._crit_edge, label %.lr.ph, !llvm.loop !1456
 
 ._crit_edge:                                      ; preds = %.lr.ph
-  %.pre = zext i32 %i.ac to i64
-  %i.ad = icmp eq i64 %indvars.iv, %.pre
+  %i.ad = icmp eq i64 %indvars.iv, %3
   store i32 %i.ac, ptr %1, align 4, !tbaa !23
   br i1 %i.ad, label %.outer._crit_edge, label %bb.b, !llvm.loop !1455
 

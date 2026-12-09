@@ -205,7 +205,6 @@ bb.fa:                                            ; preds = %bb.ey, %bb.ez
   br label %bb.fb
 
 bb.fb:                                            ; preds = %bb.ey, %bb.ez, %bb.fa
-  %23 = phi i1 [ %i.oh, %bb.ey ], [ false, %bb.ez ], [ %i.oh, %bb.fa ] ; 2 uses
   %or.cond60 = phi i1 [ %.mux, %bb.ey ], [ %i.dl, %bb.ez ], [ %i.wy, %bb.fa ]
   %i.wz = getelementptr inbounds nuw i8, ptr %i.i, i64 3040 ; 4 uses
   %i.xa = load i32, ptr %i.wz, align 8, !tbaa !718
@@ -280,7 +279,6 @@ _ZN8ImVectorItE6resizeEi.exit:                    ; preds = %.loopexit1649, %bb.
   br label %bb.fk
 
 bb.fk:                                            ; preds = %bb.fb, %_ZN8ImVectorItE6resizeEi.exit, %bb.dk
-  %24 = phi i1 [ %23, %bb.fb ], [ %23, %_ZN8ImVectorItE6resizeEi.exit ], [ %i.oh, %bb.dk ] ; 3 uses
   %i.xx = load i32, ptr %i.ei, align 4, !tbaa !218
   %i.xy = icmp eq i32 %i.xx, %i.s
   br i1 %i.xy, label %bb.fl, label %.thread1572
@@ -310,10 +308,10 @@ bb.fm:                                            ; preds = %bb.fl
   %i.yp = shl nuw nsw i32 %i.yo, 22               ; 10 uses
   %i.yq = getelementptr inbounds nuw i8, ptr %i.i, i64 302 ; 3 uses
   %i.yr = getelementptr inbounds nuw i8, ptr %i.i, i64 300 ; 7 uses
-  %.in.in = select i1 %24, ptr %i.yq, ptr %i.yr
+  %.in.in = select i1 %i.oh, ptr %i.yq, ptr %i.yr
   %.in = load i8, ptr %.in.in, align 2, !tbaa !231, !range !184, !noundef !185
   %i.ys = trunc nuw i8 %.in to i1                 ; 4 uses
-  br i1 %24, label %bb.fn, label %bb.fq
+  br i1 %i.oh, label %bb.fn, label %bb.fq
 
 bb.fn:                                            ; preds = %bb.fm
   %i.yt = load i8, ptr %i.yr, align 4, !tbaa !709, !range !184, !noundef !185
@@ -663,7 +661,7 @@ bb.hq:                                            ; preds = %bb.hp
   br i1 %i.ys, label %.sink.split1848, label %bb.hr
 
 bb.hr:                                            ; preds = %bb.hq
-  br i1 %24, label %bb.hs, label %bb.hv
+  br i1 %i.oh, label %bb.hs, label %bb.hv
 
 bb.hs:                                            ; preds = %bb.hr
   %i.adr = load i8, ptr %i.yr, align 4, !tbaa !709, !range !184, !noundef !185
@@ -1066,9 +1064,9 @@ bb.op:                                            ; preds = %bb.om, %bb.oo, %bb.
   br label %bb.oq
 
 bb.oq:                                            ; preds = %bb.op, %bb.od, %bb.oc
+  %.sroa.01483.015891594 = phi <2 x float> [ %.sroa.01483.016051611, %bb.op ], [ %.sroa.01483.016051611, %bb.od ], [ zeroinitializer, %bb.oc ] ; 4 uses
   %i.bfd = phi i32 [ %i.bdu, %bb.op ], [ %i.bdu, %bb.od ], [ %i.bdr, %bb.oc ] ; 3 uses
   %i.bfe = phi i1 [ %i.bdv, %bb.op ], [ %i.bdv, %bb.od ], [ %i.bds, %bb.oc ]
-  %.sroa.01483.01606 = phi <2 x float> [ %.sroa.01483.016051611, %bb.op ], [ %.sroa.01483.016051611, %bb.od ], [ zeroinitializer, %bb.oc ] ; 4 uses
   %.11204 = phi float [ %.01203, %bb.op ], [ %.112501790, %bb.od ], [ %.112501790, %bb.oc ] ; 2 uses
   %i.bff = getelementptr inbounds nuw i8, ptr %.012601537, i64 113 ; 2 uses
   %i.bfg = load i8, ptr %i.bff, align 1, !tbaa !711, !range !184, !noundef !185
@@ -1079,7 +1077,7 @@ bb.or:                                            ; preds = %bb.oq
   br i1 %i.r, label %bb.os, label %bb.ot
 
 bb.os:                                            ; preds = %bb.or
-  %.sroa.01483.4.vec.extract1488 = extractelement <2 x float> %.sroa.01483.01606, i64 1
+  %.sroa.01483.4.vec.extract1488 = extractelement <2 x float> %.sroa.01483.015891594, i64 1
   %i.bfi = load float, ptr %i.bbm, align 8, !tbaa !205
   %i.bfj = fsub float %.sroa.01483.4.vec.extract1488, %i.bfi
   %i.bfk = load float, ptr %i.ab, align 8, !tbaa !203
@@ -1284,7 +1282,7 @@ bb.pg:                                            ; preds = %bb.pe, %bb.pf
 .loopexit:                                        ; preds = %bb.pg, %bb.ox, %bb.ow, %bb.ob
   %i.bjw = phi i1 [ false, %bb.ob ], [ false, %bb.ow ], [ true, %bb.ox ], [ true, %bb.pg ]
   %i.bjx = phi i32 [ %i.bdr, %bb.ob ], [ %i.bfd, %bb.ow ], [ %i.bfd, %bb.ox ], [ %i.bfd, %bb.pg ] ; 3 uses
-  %.sroa.01483.01607 = phi <2 x float> [ zeroinitializer, %bb.ob ], [ %.sroa.01483.01606, %bb.ow ], [ %.sroa.01483.01606, %bb.ox ], [ %.sroa.01483.01606, %bb.pg ] ; 2 uses
+  %.sroa.01483.01607 = phi <2 x float> [ zeroinitializer, %bb.ob ], [ %.sroa.01483.015891594, %bb.ow ], [ %.sroa.01483.015891594, %bb.ox ], [ %.sroa.01483.015891594, %bb.pg ] ; 2 uses
   %.sroa.01478.0 = phi float [ 0.000000e+00, %bb.ob ], [ %i.bgi, %bb.ow ], [ %i.bgi, %bb.ox ], [ %i.bgi, %bb.pg ] ; 2 uses
   %.41246 = phi i8 [ 0, %bb.ob ], [ %.31245, %bb.ow ], [ %.31245, %bb.ox ], [ %.31245, %bb.pg ] ; 2 uses
   %i.bjy = load i32, ptr %i.ei, align 4, !tbaa !218
@@ -1687,17 +1685,17 @@ bb.e:                                             ; preds = %bb.h
 
 bb.f:                                             ; preds = %bb.d, %bb.h
   %indvars.iv = phi i64 [ 0, %bb.d ], [ %indvars.iv.next, %bb.h ] ; 6 uses
-  %i.ba = getelementptr inbounds nuw [16 x i8], ptr %i.d, i64 %indvars.iv ; 9 uses
+  %i.ba = getelementptr inbounds nuw [16 x i8], ptr %i.d, i64 %indvars.iv ; 8 uses
   %i.bb = load i16, ptr %i.al, align 4, !tbaa !438
   %i.bc = sext i16 %i.bb to i64
   %i.bd = icmp slt i64 %indvars.iv, %i.bc
-  br i1 %i.bd, label %3, label %bb.g
+  br i1 %i.bd, label %.critedge, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
   %i.be = load i16, ptr %i.ao, align 2, !tbaa !439
   %i.bf = sext i16 %i.be to i64
   %.not43 = icmp slt i64 %indvars.iv, %i.bf
-  br i1 %.not43, label %.thread46, label %3
+  br i1 %.not43, label %.thread46, label %.critedge
 
 .thread46:                                        ; preds = %bb.g
   call void @_ZN5ImGui13BeginDisabledEb(i1 noundef zeroext true)
@@ -1715,30 +1713,21 @@ bb.g:                                             ; preds = %bb.f
   call void @_ZN5ImGui11EndDisabledEv()
   br label %bb.h
 
-3:                                                ; preds = %bb.f, %bb.g
-  %.ph = phi i32 [ 117, %bb.f ], [ 114, %bb.g ]
-  %4 = getelementptr inbounds nuw i8, ptr %i.ba, i64 12
-  %5 = load i32, ptr %4, align 4, !tbaa !441      ; 2 uses
-  %.not45 = icmp eq i32 %5, -1
-  br i1 %.not45, label %.critedge, label %6
-
-6:                                                ; preds = %3
-  %7 = getelementptr inbounds nuw i8, ptr %i.ba, i64 4
-  %8 = load i32, ptr %7, align 4, !tbaa !442
-  br label %.critedge
-
-.critedge:                                        ; preds = %3, %6
-  %.ph50 = phi i32 [ -1, %3 ], [ %5, %6 ]         ; 2 uses
-  %.ph51 = phi i32 [ 0, %3 ], [ %8, %6 ]
-  %9 = sext i32 %.ph50 to i64
-  %i.bo = getelementptr inbounds i8, ptr %i.az, i64 %9
-  %i.bp = load i32, ptr %i.ba, align 4, !tbaa !444
-  %i.bq = getelementptr inbounds nuw i8, ptr %i.ba, i64 4
-  %i.br = load i32, ptr %i.bq, align 4, !tbaa !442
+.critedge:                                        ; preds = %bb.f, %bb.g
+  %.ph50 = phi i32 [ 117, %bb.f ], [ 114, %bb.g ]
+  %3 = getelementptr inbounds nuw i8, ptr %i.ba, i64 12
+  %4 = load i32, ptr %3, align 4, !tbaa !441      ; 3 uses
+  %.not45 = icmp eq i32 %4, -1
+  %i.bo = getelementptr inbounds nuw i8, ptr %i.ba, i64 4
+  %i.bp = load i32, ptr %i.bo, align 4, !tbaa !442 ; 2 uses
+  %..pre = select i1 %.not45, i32 0, i32 %i.bp
+  %5 = sext i32 %4 to i64
+  %i.bq = getelementptr inbounds i8, ptr %i.az, i64 %5
+  %i.br = load i32, ptr %i.ba, align 4, !tbaa !444
   %i.bs = getelementptr inbounds nuw i8, ptr %i.ba, i64 8
   %i.bt = load i32, ptr %i.bs, align 4, !tbaa !443
   %i.bu = trunc nuw nsw i64 %indvars.iv to i32
-  call void (ptr, ...) @_ZN5ImGui4TextEPKcz(ptr noundef nonnull @.str.37, i32 noundef %.ph, i32 noundef %i.bu, i32 noundef %i.bp, i32 noundef %i.br, i32 noundef %i.bt, i32 noundef %.ph50, i32 noundef %.ph51, ptr noundef nonnull %i.bo)
+  call void (ptr, ...) @_ZN5ImGui4TextEPKcz(ptr noundef nonnull @.str.37, i32 noundef %.ph50, i32 noundef %i.bu, i32 noundef %i.br, i32 noundef %i.bp, i32 noundef %i.bt, i32 noundef %4, i32 noundef %..pre, ptr noundef nonnull %i.bq)
   br label %bb.h
 
 bb.h:                                             ; preds = %.critedge, %.thread46

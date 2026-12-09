@@ -206,7 +206,7 @@ modeSetStr.exit:                                  ; preds = %shell_check_oom.exi
   br i1 %i.os, label %._crit_edge1168.thread, label %.critedge709
 
 ._crit_edge1168.thread:                           ; preds = %bb.a, %._crit_edge1168
-  %.0556.lcssa1386 = phi i1 [ %i.or, %._crit_edge1168 ], [ false, %bb.a ] ; 8 uses
+  %.0556.lcssa1386 = phi i1 [ %i.or, %._crit_edge1168 ], [ false, %bb.a ] ; 9 uses
   %i.ot = getelementptr inbounds nuw i8, ptr %0, i64 4318 ; 4 uses
   %i.ou = load i8, ptr %i.ot, align 2, !tbaa !427 ; 4 uses
   %i.ov = zext i8 %i.ou to i64                    ; 7 uses
@@ -609,7 +609,6 @@ bb.fy:                                            ; preds = %.critedge712
   br label %bb.fz
 
 bb.fz:                                            ; preds = %bb.fy, %.critedge714
-  %.0556.lcssa1387 = phi i1 [ false, %bb.fy ], [ true, %.critedge714 ]
   %i.xp = getelementptr inbounds nuw i8, ptr %0, i64 4334
   %i.xq = load i16, ptr %i.xp, align 2, !tbaa !441 ; 2 uses
   %.not654 = icmp eq i16 %i.xq, 0
@@ -621,7 +620,7 @@ bb.ga:                                            ; preds = %bb.fz
   br label %bb.gb
 
 bb.gb:                                            ; preds = %bb.ga, %bb.fz
-  br i1 %.0556.lcssa1387, label %bb.gd, label %bb.gc
+  br i1 %.0556.lcssa1386, label %bb.gd, label %bb.gc
 
 bb.gc:                                            ; preds = %bb.gb
   call void @sqlite3_str_append(ptr noundef %i.oy, ptr noundef nonnull @.str.1837, i32 noundef 5) #45

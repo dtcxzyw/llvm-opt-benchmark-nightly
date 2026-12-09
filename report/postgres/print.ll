@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 5 uses
   %i.u = load i32, ptr %i.t, align 8
   %i.v = freeze i32 %i.u                          ; 4 uses
-  %i.w = icmp sgt i32 %i.v, 0                     ; 10 uses
+  %i.w = icmp sgt i32 %i.v, 0                     ; 8 uses
   br i1 %i.w, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.b
@@ -607,7 +607,7 @@ bb.ae:                                            ; preds = %.thread
 
 .split841:                                        ; preds = %bb.ae
   call fastcc void @print_aligned_vertical(ptr noundef nonnull %0, ptr noundef %1, i1 noundef zeroext %2)
-  br i1 %i.w, label %.lr.ph686.preheader, label %._crit_edge687
+  br label %bb.dl
 
 bb.af:                                            ; preds = %bb.ae, %.thread
   br i1 %2, label %IsPagerNeeded.exit, label %bb.ag
@@ -635,8 +635,8 @@ bb.aj:                                            ; preds = %bb.ai
   br label %IsPagerNeeded.exit
 
 IsPagerNeeded.exit:                               ; preds = %bb.ah, %bb.af, %bb.aj, %bb.ai
-  %.1591 = phi ptr [ %1, %bb.ai ], [ %i.hk, %bb.aj ], [ %i.hj, %bb.ah ], [ %1, %bb.af ] ; 41 uses
-  %.1447 = phi i1 [ false, %bb.ai ], [ %i.hm, %bb.aj ], [ true, %bb.ah ], [ false, %bb.af ] ; 4 uses
+  %.1591 = phi ptr [ %1, %bb.ai ], [ %i.hk, %bb.aj ], [ %i.hj, %bb.ah ], [ %1, %bb.af ] ; 39 uses
+  %.1447 = phi i1 [ false, %bb.ai ], [ %i.hm, %bb.aj ], [ true, %bb.ah ], [ false, %bb.af ] ; 2 uses
   %i.hn = load ptr, ptr %0, align 8
   %i.ho = getelementptr inbounds nuw i8, ptr %i.hn, i64 25
   %i.hp = load i8, ptr %i.ho, align 1, !range !7, !noundef !8
@@ -1039,14 +1039,14 @@ bb.dk:                                            ; preds = %bb.dj
 
 .loopexit:                                        ; preds = %.lr.ph683, %bb.dk, %bb.dj
   %i.sd = call i32 @fputc(i32 noundef 10, ptr noundef %.1591) ; 0 uses
+  br label %bb.dl
+
+bb.dl:                                            ; preds = %._crit_edge679, %.loopexit, %.split841
+  %.2592 = phi ptr [ %1, %.split841 ], [ %.1591, %.loopexit ], [ %.1591, %._crit_edge679 ] ; 4 uses
+  %.2448 = phi i1 [ false, %.split841 ], [ %.1447, %.loopexit ], [ %.1447, %._crit_edge679 ]
   br i1 %i.w, label %.lr.ph686.preheader, label %._crit_edge687
 
-bb.dl:                                            ; preds = %._crit_edge679
-  br i1 %i.w, label %.lr.ph686.preheader, label %._crit_edge687
-
-.lr.ph686.preheader:                              ; preds = %.loopexit, %.split841, %bb.dl
-  %.2448846 = phi i1 [ false, %.split841 ], [ %.1447, %bb.dl ], [ %.1447, %.loopexit ]
-  %.2592844 = phi ptr [ %1, %.split841 ], [ %.1591, %bb.dl ], [ %.1591, %.loopexit ]
+.lr.ph686.preheader:                              ; preds = %bb.dl
   %wide.trip.count749 = zext nneg i32 %.0477793 to i64
   br label %.lr.ph686
 
@@ -1062,9 +1062,7 @@ bb.dl:                                            ; preds = %._crit_edge679
   %exitcond750.not = icmp eq i64 %indvars.iv.next747, %wide.trip.count749
   br i1 %exitcond750.not, label %._crit_edge687, label %.lr.ph686, !llvm.loop !51
 
-._crit_edge687:                                   ; preds = %.lr.ph686, %.loopexit, %.split841, %bb.dl
-  %.2448845 = phi i1 [ false, %.split841 ], [ %.1447, %.loopexit ], [ %.1447, %bb.dl ], [ %.2448846, %.lr.ph686 ]
-  %.2592843 = phi ptr [ %1, %.split841 ], [ %.1591, %.loopexit ], [ %.1591, %bb.dl ], [ %.2592844, %.lr.ph686 ] ; 4 uses
+._crit_edge687:                                   ; preds = %.lr.ph686, %bb.dl
   call void @free(ptr noundef %.0468796) #20
   call void @free(ptr noundef %.0465802) #20
   call void @free(ptr noundef %.0467798) #20
@@ -1077,12 +1075,12 @@ bb.dl:                                            ; preds = %._crit_edge679
   call void @free(ptr noundef %.0453814) #20
   call void @free(ptr noundef %.0452816) #20
   call void @free(ptr noundef %.0451818) #20
-  br i1 %.2448845, label %bb.dm, label %ClosePager.exit
+  br i1 %.2448, label %bb.dm, label %ClosePager.exit
 
 bb.dm:                                            ; preds = %._crit_edge687
-  %.not.i539 = icmp eq ptr %.2592843, null
+  %.not.i539 = icmp eq ptr %.2592, null
   %i.si = load ptr, ptr @stdout, align 8
-  %.not4.i = icmp eq ptr %.2592843, %i.si
+  %.not4.i = icmp eq ptr %.2592, %i.si
   %or.cond.i540 = select i1 %.not.i539, i1 true, i1 %.not4.i
   br i1 %or.cond.i540, label %ClosePager.exit, label %bb.dn
 
@@ -1092,11 +1090,11 @@ bb.dn:                                            ; preds = %bb.dm
   br i1 %.not5.i, label %bb.dp, label %bb.do
 
 bb.do:                                            ; preds = %bb.dn
-  %i.sk = call i32 (ptr, ptr, ...) @pg_fprintf(ptr noundef nonnull %.2592843, ptr noundef nonnull @.str.16) #20 ; 0 uses
+  %i.sk = call i32 (ptr, ptr, ...) @pg_fprintf(ptr noundef nonnull %.2592, ptr noundef nonnull @.str.16) #20 ; 0 uses
   br label %bb.dp
 
 bb.dp:                                            ; preds = %bb.do, %bb.dn
-  %i.sl = call i32 @pclose(ptr noundef nonnull %.2592843) ; 0 uses
+  %i.sl = call i32 @pclose(ptr noundef nonnull %.2592) ; 0 uses
   %i.sm = load i8, ptr @always_ignore_sigpipe, align 1, !range !7, !noundef !8
   %i.sn = trunc nuw i8 %i.sm to i1
   %i.so = select i1 %i.sn, ptr inttoptr (i64 1 to ptr), ptr null
