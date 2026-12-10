@@ -205,7 +205,7 @@ bb.k:                                             ; preds = %bb.g
   br label %_ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EED2Ev.exit166
 
 bb.l:                                             ; preds = %_ZN7cinatra7trim_svESt17basic_string_viewIcSt11char_traitsIcEE.exit103
-  %i.bc = getelementptr i8, ptr %i.aw, i64 %.1.i.i.in.i95 ; 2 uses
+  %i.bc = getelementptr inbounds nuw i8, ptr %i.aw, i64 %.1.i.i.in.i95 ; 2 uses
   %i.bd = load i8, ptr %i.aw, align 1, !tbaa !485
   %i.be = icmp eq i8 %i.bd, 45                    ; 3 uses
   %.067.i.idx = zext i1 %i.be to i64              ; 2 uses
@@ -327,7 +327,7 @@ _ZN7cinatra7trim_svESt17basic_string_viewIcSt11char_traitsIcEE.exit127: ; preds 
   br i1 %i.co, label %bb.t, label %.critedge73
 
 bb.t:                                             ; preds = %_ZN7cinatra7trim_svESt17basic_string_viewIcSt11char_traitsIcEE.exit127
-  %i.cp = getelementptr i8, ptr %i.ck, i64 %.1.i.i.in.i119 ; 2 uses
+  %i.cp = getelementptr inbounds nuw i8, ptr %i.ck, i64 %.1.i.i.in.i119 ; 2 uses
   %i.cq = load i8, ptr %i.ck, align 1, !tbaa !485
   %i.cr = icmp eq i8 %i.cq, 45                    ; 3 uses
   %.067.i129.idx = zext i1 %i.cr to i64           ; 2 uses

@@ -204,17 +204,17 @@ _RNvXs8_NtNtCsb09rMIQFAXO_9jiff_core5civil8datetimeNtB5_8DateTimeNtNtCs3oUPovFnL
   br i1 %i.oj, label %bb.cs, label %bb.ct
 
 bb.cs:                                            ; preds = %_RNvXs8_NtNtCsb09rMIQFAXO_9jiff_core5civil8datetimeNtB5_8DateTimeNtNtCs3oUPovFnLWP_4core3cmp3Ord3cmp.exit76
-  %i.ok = call fastcc noundef i8 @_RNvXs8_NtNtCsb09rMIQFAXO_9jiff_core5civil8datetimeNtB5_8DateTimeNtNtCs3oUPovFnLWP_4core3cmp3Ord3cmp(ptr noalias nofree noundef readonly align 4 captures(address, read_provenance) dereferenceable(12) %2, ptr noalias nofree noundef readonly align 4 captures(address, read_provenance) dereferenceable(12) %i.a) #19
+  %i.ok = call fastcc noundef i8 @_RNvXs8_NtNtCsb09rMIQFAXO_9jiff_core5civil8datetimeNtB5_8DateTimeNtNtCs3oUPovFnLWP_4core3cmp3Ord3cmp(ptr noalias nofree noundef readonly align 4 captures(address, read_provenance) dereferenceable(12) %2, ptr noalias nofree noundef readonly align 4 captures(address, read_provenance) dereferenceable(12) %i.a) #19 ; 2 uses
   %i.ol = icmp slt i8 %i.ok, 0
-  br i1 %i.ol, label %3, label %bb.ct
-
-3:                                                ; preds = %bb.cs
+  %.lobit = lshr i8 %i.ok, 7
+  %spec.select3 = zext nneg i8 %.lobit to i32
+  %spec.select4 = select i1 %i.ol, i32 %i.n, i32 %i.g
   br label %bb.ct
 
-bb.ct:                                            ; preds = %_RNvXs8_NtNtCsb09rMIQFAXO_9jiff_core5civil8datetimeNtB5_8DateTimeNtNtCs3oUPovFnLWP_4core3cmp3Ord3cmp.exit76, %bb.cs, %_RNvXs8_NtNtCsb09rMIQFAXO_9jiff_core5civil8datetimeNtB5_8DateTimeNtNtCs3oUPovFnLWP_4core3cmp3Ord3cmp.exit73, %3
-  %.sroa.01.2 = phi i32 [ 2, %_RNvXs8_NtNtCsb09rMIQFAXO_9jiff_core5civil8datetimeNtB5_8DateTimeNtNtCs3oUPovFnLWP_4core3cmp3Ord3cmp.exit73 ], [ 1, %3 ], [ 0, %bb.cs ], [ 0, %_RNvXs8_NtNtCsb09rMIQFAXO_9jiff_core5civil8datetimeNtB5_8DateTimeNtNtCs3oUPovFnLWP_4core3cmp3Ord3cmp.exit76 ]
-  %.sroa.10.2 = phi i32 [ %i.g, %_RNvXs8_NtNtCsb09rMIQFAXO_9jiff_core5civil8datetimeNtB5_8DateTimeNtNtCs3oUPovFnLWP_4core3cmp3Ord3cmp.exit73 ], [ %i.n, %3 ], [ %i.g, %bb.cs ], [ %i.g, %_RNvXs8_NtNtCsb09rMIQFAXO_9jiff_core5civil8datetimeNtB5_8DateTimeNtNtCs3oUPovFnLWP_4core3cmp3Ord3cmp.exit76 ]
-  %.sroa.19.2 = phi i32 [ %i.n, %_RNvXs8_NtNtCsb09rMIQFAXO_9jiff_core5civil8datetimeNtB5_8DateTimeNtNtCs3oUPovFnLWP_4core3cmp3Ord3cmp.exit73 ], [ %i.g, %3 ], [ undef, %bb.cs ], [ undef, %_RNvXs8_NtNtCsb09rMIQFAXO_9jiff_core5civil8datetimeNtB5_8DateTimeNtNtCs3oUPovFnLWP_4core3cmp3Ord3cmp.exit76 ]
+bb.ct:                                            ; preds = %bb.cs, %_RNvXs8_NtNtCsb09rMIQFAXO_9jiff_core5civil8datetimeNtB5_8DateTimeNtNtCs3oUPovFnLWP_4core3cmp3Ord3cmp.exit76, %_RNvXs8_NtNtCsb09rMIQFAXO_9jiff_core5civil8datetimeNtB5_8DateTimeNtNtCs3oUPovFnLWP_4core3cmp3Ord3cmp.exit73
+  %.sroa.01.2 = phi i32 [ 2, %_RNvXs8_NtNtCsb09rMIQFAXO_9jiff_core5civil8datetimeNtB5_8DateTimeNtNtCs3oUPovFnLWP_4core3cmp3Ord3cmp.exit73 ], [ 0, %_RNvXs8_NtNtCsb09rMIQFAXO_9jiff_core5civil8datetimeNtB5_8DateTimeNtNtCs3oUPovFnLWP_4core3cmp3Ord3cmp.exit76 ], [ %spec.select3, %bb.cs ]
+  %.sroa.10.2 = phi i32 [ %i.g, %_RNvXs8_NtNtCsb09rMIQFAXO_9jiff_core5civil8datetimeNtB5_8DateTimeNtNtCs3oUPovFnLWP_4core3cmp3Ord3cmp.exit73 ], [ %i.g, %_RNvXs8_NtNtCsb09rMIQFAXO_9jiff_core5civil8datetimeNtB5_8DateTimeNtNtCs3oUPovFnLWP_4core3cmp3Ord3cmp.exit76 ], [ %spec.select4, %bb.cs ]
+  %.sroa.19.2 = phi i32 [ %i.n, %_RNvXs8_NtNtCsb09rMIQFAXO_9jiff_core5civil8datetimeNtB5_8DateTimeNtNtCs3oUPovFnLWP_4core3cmp3Ord3cmp.exit73 ], [ undef, %_RNvXs8_NtNtCsb09rMIQFAXO_9jiff_core5civil8datetimeNtB5_8DateTimeNtNtCs3oUPovFnLWP_4core3cmp3Ord3cmp.exit76 ], [ %i.g, %bb.cs ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   br label %bb.e
 
