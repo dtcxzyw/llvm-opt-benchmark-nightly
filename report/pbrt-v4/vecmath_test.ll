@@ -204,10 +204,10 @@ _ZN7testing15AssertionResultD2Ev.exit355:         ; preds = %bb.ko, %.noexc.i.i3
   store i32 1, ptr %i.i, align 4, !tbaa !36
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j) #25
   %.sroa.013.0.copyload = load <2 x float>, ptr %1, align 8, !tbaa !15 ; 2 uses
-  %shift = shufflevector <2 x float> %.sroa.013.0.copyload, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %96 = fcmp ule <2 x float> %.sroa.013.0.copyload, %shift
-  %97 = extractelement <2 x i1> %96, i64 0
-  %i.sx = zext i1 %97 to i32
+  %.sroa.0.0.vec.extract.i356 = extractelement <2 x float> %.sroa.013.0.copyload, i64 0
+  %.sroa.0.4.vec.extract.i357 = extractelement <2 x float> %.sroa.013.0.copyload, i64 1
+  %96 = fcmp ule float %.sroa.0.0.vec.extract.i356, %.sroa.0.4.vec.extract.i357
+  %i.sx = zext i1 %96 to i32
   store i32 %i.sx, ptr %i.j, align 4, !tbaa !36
   call void @_ZN7testing8internal11CmpHelperEQIiiEENS_15AssertionResultEPKcS4_RKT_RKT0_(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %70, ptr noundef nonnull @.str.32, ptr noundef nonnull @.str.34, ptr noundef nonnull align 4 dereferenceable(4) %i.i, ptr noundef nonnull align 4 dereferenceable(4) %i.j)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #25
@@ -505,10 +505,10 @@ _ZN7testing15AssertionResultD2Ev.exit383:         ; preds = %bb.ma, %.noexc.i.i3
   store i32 0, ptr %i.m, align 4, !tbaa !36
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n) #25
   %.sroa.010.0.copyload = load <2 x float>, ptr %1, align 8, !tbaa !15 ; 2 uses
-  %shift606 = shufflevector <2 x float> %.sroa.010.0.copyload, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %98 = fcmp uge <2 x float> %.sroa.010.0.copyload, %shift606
-  %99 = extractelement <2 x i1> %98, i64 0
-  %i.vk = zext i1 %99 to i32
+  %.sroa.0.0.vec.extract.i384 = extractelement <2 x float> %.sroa.010.0.copyload, i64 0
+  %.sroa.0.4.vec.extract.i385 = extractelement <2 x float> %.sroa.010.0.copyload, i64 1
+  %97 = fcmp uge float %.sroa.0.0.vec.extract.i384, %.sroa.0.4.vec.extract.i385
+  %i.vk = zext i1 %97 to i32
   store i32 %i.vk, ptr %i.n, align 4, !tbaa !36
   call void @_ZN7testing8internal11CmpHelperEQIiiEENS_15AssertionResultEPKcS4_RKT_RKT0_(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %76, ptr noundef nonnull @.str.35, ptr noundef nonnull @.str.37, ptr noundef nonnull align 4 dereferenceable(4) %i.m, ptr noundef nonnull align 4 dereferenceable(4) %i.n)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n) #25
@@ -911,7 +911,7 @@ bb.bg:                                            ; preds = %_ZN7testing15Assert
   %i.fe = fcmp olt <2 x float> %i.fc, %i.fd
   %i.ff = shufflevector <2 x float> %i.fc, <2 x float> poison, <2 x i32> <i32 1, i32 1>
   %i.fg = shufflevector <2 x float> %i.fc, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.fh = select <2 x i1> %i.fe, <2 x float> %i.ff, <2 x float> %i.fg ; 6 uses
+  %i.fh = select <2 x i1> %i.fe, <2 x float> %i.ff, <2 x float> %i.fg ; 5 uses
   %i.fi = shufflevector <2 x float> %i.dx, <2 x float> poison, <2 x i32> <i32 1, i32 0>
   %i.fj = fcmp olt <2 x float> %i.dx, %i.fi
   %i.fk = shufflevector <2 x float> %i.dx, <2 x float> poison, <2 x i32> <i32 1, i32 1>
@@ -961,7 +961,7 @@ bb.bg:                                            ; preds = %_ZN7testing15Assert
   %i.hb = mul i64 %i.gj, 6364136223846793005
   %i.hc = add i64 %i.hb, 1025                     ; 2 uses
   %i.hd = fsub <4 x float> %i.ha, %i.gz           ; 7 uses
-  %i.he = extractelement <2 x float> %i.fh, i64 0
+  %i.he = extractelement <2 x float> %i.fh, i64 0 ; 2 uses
   %i.hf = extractelement <2 x float> %i.fh, i64 1 ; 2 uses
   %i.hg = extractelement <2 x float> %i.fr, i64 0 ; 2 uses
   %i.hh = extractelement <2 x float> %i.fr, i64 1 ; 2 uses
@@ -969,13 +969,12 @@ bb.bg:                                            ; preds = %_ZN7testing15Assert
   %i.hj = shufflevector <2 x float> %i.fh, <2 x float> %i.fm, <2 x i32> <i32 0, i32 2> ; 2 uses
   %i.hk = shufflevector <2 x float> %i.fh, <2 x float> %i.fm, <2 x i32> <i32 1, i32 3>
   %i.hl = fadd <2 x float> %i.hj, %i.hk
-  %i.hm = fmul <2 x float> %i.hl, splat (float 5.000000e-01) ; 6 uses
+  %i.hm = fmul <2 x float> %i.hl, splat (float 5.000000e-01) ; 5 uses
   %i.hn = fmul float %i.hi, 5.000000e-01          ; 4 uses
-  %i.ho = extractelement <2 x float> %i.hm, i64 0 ; 2 uses
+  %i.ho = extractelement <2 x float> %i.hm, i64 0 ; 3 uses
   %i.hp = fcmp ult float %i.ho, %i.hf
-  %22 = fcmp ugt <2 x float> %i.hm, %i.fh
-  %23 = extractelement <2 x i1> %22, i64 0
-  %or.cond.i.i.i185 = select i1 %i.hp, i1 true, i1 %23
+  %22 = fcmp ugt float %i.ho, %i.he
+  %or.cond.i.i.i185 = select i1 %i.hp, i1 true, i1 %22
   br i1 %or.cond.i.i.i185, label %_ZNK4pbrt7Bounds3IfE14BoundingSphereEPNS_6Point3IfEEPf.exit.i190, label %bb.bh
 
 bb.bh:                                            ; preds = %bb.bg
