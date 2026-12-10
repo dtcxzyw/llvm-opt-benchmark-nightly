@@ -205,15 +205,15 @@ bb.g:                                             ; preds = %bb.e
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.f, %bb.g, %bb.c, %bb.d
-  %.sink289 = phi <2 x double> [ %i.er, %bb.f ], [ %i.go, %bb.g ], [ %i.bp, %bb.c ], [ %i.dg, %bb.d ] ; 3 uses
-  %.sink288 = phi <2 x double> [ %i.ez, %bb.f ], [ %i.gs, %bb.g ], [ %i.bx, %bb.c ], [ %i.do, %bb.d ] ; 3 uses
+  %.sink289 = phi <2 x double> [ %i.er, %bb.f ], [ %i.go, %bb.g ], [ %i.bp, %bb.c ], [ %i.dg, %bb.d ] ; 2 uses
+  %.sink288 = phi <2 x double> [ %i.ez, %bb.f ], [ %i.gs, %bb.g ], [ %i.bx, %bb.c ], [ %i.do, %bb.d ] ; 2 uses
   %.sink286 = phi <2 x double> [ %i.fd, %bb.f ], [ %i.gu, %bb.g ], [ %i.cb, %bb.c ], [ %i.ds, %bb.d ] ; 2 uses
   %.sink284 = phi <2 x double> [ %i.ev, %bb.f ], [ %i.gq, %bb.g ], [ %i.bt, %bb.c ], [ %i.dk, %bb.d ] ; 2 uses
   %i.hm = phi double [ %i.fg, %bb.f ], [ %i.gw, %bb.g ], [ %i.ce, %bb.c ], [ %i.dy, %bb.d ] ; 2 uses
   %.0187 = phi double [ %i.ea, %bb.f ], [ %i.ea, %bb.g ], [ 1.000000e+00, %bb.c ], [ 1.000000e+00, %bb.d ] ; 2 uses
   %i.hn = phi <2 x double> [ %i.eo, %bb.f ], [ %i.hl, %bb.g ], [ <double 5.000000e-01, double f0x3FC5555555555555>, %bb.c ], [ %i.cp, %bb.d ] ; 3 uses
-  %i.ho = extractelement <2 x double> %.sink289, i64 0
-  %i.hp = extractelement <2 x double> %.sink288, i64 0
+  %i.ho = extractelement <2 x double> %.sink289, i64 0 ; 2 uses
+  %i.hp = extractelement <2 x double> %.sink288, i64 0 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #26
   %i.hq = fadd double %i.hp, %i.hm
   %i.hr = fadd double %i.ho, %i.hq                ; 2 uses
@@ -242,12 +242,11 @@ bb.i:                                             ; preds = %bb.h
   br label %_ZN5Eigen10QuaternionIdLi0EEC2INS_6MatrixIdLi3ELi3ELi0ELi3ELi3EEEEERKNS_10MatrixBaseIT_EE.exit
 
 bb.j:                                             ; preds = %bb.h
-  %4 = fcmp ogt <2 x double> %.sink288, %.sink289
-  %5 = extractelement <2 x i1> %4, i64 0          ; 3 uses
-  %spec.select.i.i.i = zext i1 %5 to i64
-  %spec.select.i.i.i.sroa.sel.idx.sroa.sel.idx.sroa.sel.idx = select i1 %5, i64 8, i64 0
+  %4 = fcmp ogt double %i.hp, %i.ho               ; 3 uses
+  %spec.select.i.i.i = zext i1 %4 to i64
+  %spec.select.i.i.i.sroa.sel.idx.sroa.sel.idx.sroa.sel.idx = select i1 %4, i64 8, i64 0
   %spec.select.i.i.i.sroa.sel.idx.sroa.sel.idx.sroa.sel = getelementptr inbounds nuw i8, ptr %2, i64 %spec.select.i.i.i.sroa.sel.idx.sroa.sel.idx.sroa.sel.idx
-  %.idx.i.i.i.i = select i1 %5, i64 24, i64 0
+  %.idx.i.i.i.i = select i1 %4, i64 24, i64 0
   %i.ih = getelementptr i8, ptr %spec.select.i.i.i.sroa.sel.idx.sroa.sel.idx.sroa.sel, i64 %.idx.i.i.i.i
   %i.ii = load double, ptr %i.ih, align 8, !tbaa !37
   %i.ij = fcmp ogt double %i.hm, %i.ii

@@ -205,9 +205,10 @@ _ZNK4pstd8optionalIPKN4pbrt13RGBColorSpaceEEdeEv.exit145._ZNK4pstd8optionalIPKN4
 bb.v:                                             ; preds = %_ZNK4pstd8optionalIPKN4pbrt13RGBColorSpaceEEdeEv.exit145.i
   %i.gw = getelementptr inbounds nuw i8, ptr %i.gq, i64 8
   %.sroa.02.0.copyload.i149.i = load <2 x float>, ptr %i.gw, align 8 ; 2 uses
+  %.sroa.0.0.vec.extract.i9.i150.i = extractelement <2 x float> %.sroa.02.0.copyload.i149.i, i64 0
   %i.gx = load <2 x float>, ptr %i.gu, align 4    ; 6 uses
-  %12 = fcmp oeq <2 x float> %i.gx, %.sroa.02.0.copyload.i149.i
-  %13 = extractelement <2 x i1> %12, i64 0
+  %12 = extractelement <2 x float> %i.gx, i64 0
+  %13 = fcmp oeq float %12, %.sroa.0.0.vec.extract.i9.i150.i
   %i.gy = fcmp oeq <2 x float> %i.gx, %.sroa.02.0.copyload.i149.i
   %i.gz = extractelement <2 x i1> %i.gy, i64 1
   %i.ha = select i1 %13, i1 %i.gz, i1 false

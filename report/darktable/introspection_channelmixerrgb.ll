@@ -205,9 +205,10 @@ bb.b:                                             ; preds = %bb.a, %switch.looku
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
 define hidden <2 x float> @pair_min(<2 x float> %0, <2 x float> %1) local_unnamed_addr #1 {
 bb.a:
-  %2 = fcmp olt <2 x float> %1, %0
-  %.splat = shufflevector <2 x i1> %2, <2 x i1> poison, <2 x i32> zeroinitializer
-  %. = select nsz <2 x i1> %.splat, <2 x float> %1, <2 x float> %0
+  %.sroa.0.0.vec.extract = extractelement <2 x float> %1, i64 0
+  %.sroa.01.0.vec.extract = extractelement <2 x float> %0, i64 0
+  %2 = fcmp reassoc nsz arcp contract afn olt float %.sroa.0.0.vec.extract, %.sroa.01.0.vec.extract
+  %. = select nsz i1 %2, <2 x float> %1, <2 x float> %0
   ret <2 x float> %.
 }
 

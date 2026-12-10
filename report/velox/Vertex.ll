@@ -162,10 +162,10 @@ bb.g:                                             ; preds = %bb.f
   %i.al = fmul <2 x double> %i.ak, %i.ak
   %i.am = fadd <2 x double> %i.aj, %i.al
   %i.an = tail call <2 x double> @llvm.sqrt.v2f64(<2 x double> %i.am) ; 2 uses
-  %shift = shufflevector <2 x double> %i.an, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %3 = fcmp olt <2 x double> %i.an, %shift
-  %4 = extractelement <2 x i1> %3, i64 0
-  br i1 %4, label %_ZNSt10unique_ptrIN4geos11triangulate8quadedge6VertexESt14default_deleteIS3_EED2Ev.exit25, label %bb.h
+  %3 = extractelement <2 x double> %i.an, i64 0
+  %4 = extractelement <2 x double> %i.an, i64 1
+  %5 = fcmp olt double %3, %4
+  br i1 %5, label %_ZNSt10unique_ptrIN4geos11triangulate8quadedge6VertexESt14default_deleteIS3_EED2Ev.exit25, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.ao = load double, ptr %1, align 8, !tbaa !14
@@ -216,10 +216,10 @@ bb.a:
   %i.i = fsub <2 x double> %i.h, %i.e
   %i.j = shufflevector <2 x double> %i.i, <2 x double> poison, <2 x i32> <i32 1, i32 0>
   %i.k = fmul <2 x double> %i.g, %i.j             ; 2 uses
-  %shift = shufflevector <2 x double> %i.k, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %2 = fcmp ogt <2 x double> %i.k, %shift
-  %3 = extractelement <2 x i1> %2, i64 0
-  ret i1 %3
+  %2 = extractelement <2 x double> %i.k, i64 0
+  %3 = extractelement <2 x double> %i.k, i64 1
+  %4 = fcmp ogt double %2, %3
+  ret i1 %4
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
@@ -237,10 +237,10 @@ bb.a:
   %i.i = fsub <2 x double> %i.h, %i.e
   %i.j = shufflevector <2 x double> %i.i, <2 x double> poison, <2 x i32> <i32 1, i32 0>
   %i.k = fmul <2 x double> %i.g, %i.j             ; 2 uses
-  %shift = shufflevector <2 x double> %i.k, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %2 = fcmp ogt <2 x double> %i.k, %shift
-  %3 = extractelement <2 x i1> %2, i64 0
-  ret i1 %3
+  %2 = extractelement <2 x double> %i.k, i64 0
+  %3 = extractelement <2 x double> %i.k, i64 1
+  %4 = fcmp ogt double %2, %3
+  ret i1 %4
 }
 
 ; Function Attrs: mustprogress uwtable
