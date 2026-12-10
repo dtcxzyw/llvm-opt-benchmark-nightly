@@ -204,9 +204,8 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not.not67, label %.critedge64, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.b, %bb.c
-  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.c ], [ 1, %bb.b ] ; 2 uses
   %.03369 = phi ptr [ %i.g, %bb.c ], [ %.sroa.0.0.copyload60, %bb.b ] ; 2 uses
-  %.03868 = phi i64 [ %i.f, %bb.c ], [ 0, %bb.b ] ; 2 uses
+  %.03868 = phi i64 [ %i.f, %bb.c ], [ 0, %bb.b ] ; 3 uses
   %i.e = load ptr, ptr %.03369, align 8, !tbaa !143
   %.not44 = icmp eq ptr %i.e, %2
   br i1 %.not44, label %bb.d, label %bb.c
@@ -215,7 +214,6 @@ bb.c:                                             ; preds = %.lr.ph
   %i.f = add nuw nsw i64 %.03868, 1
   %i.g = getelementptr inbounds nuw i8, ptr %.03369, i64 8 ; 2 uses
   %.not.not = icmp eq ptr %i.g, %i.d
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
   br i1 %.not.not, label %.critedge64, label %.lr.ph
 
 bb.d:                                             ; preds = %.lr.ph
@@ -231,7 +229,8 @@ bb.f:                                             ; preds = %bb.d
   br i1 %i.j, label %.critedge64, label %.lr.ph73.preheader
 
 .lr.ph73.preheader:                               ; preds = %bb.f
-  %umin = tail call i64 @llvm.umin.i64(i64 %.sroa.4.0.copyload, i64 %indvars.iv)
+  %3 = add nuw i64 %.03868, 1
+  %umin = tail call i64 @llvm.umin.i64(i64 %3, i64 %.sroa.4.0.copyload)
   br label %.lr.ph73
 
 bb.g:                                             ; preds = %_ZNK4Luau8LocationeqERKS0_.exit
@@ -385,9 +384,8 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not.not67.i, label %.critedge20, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.c, %bb.d
-  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %bb.d ], [ 1, %bb.c ] ; 2 uses
   %.03369.i = phi ptr [ %i.v, %bb.d ], [ %.sroa.0.0.copyload60.i, %bb.c ] ; 2 uses
-  %.03868.i = phi i64 [ %i.u, %bb.d ], [ 0, %bb.c ] ; 2 uses
+  %.03868.i = phi i64 [ %i.u, %bb.d ], [ 0, %bb.c ] ; 3 uses
   %i.t = load ptr, ptr %.03369.i, align 8, !tbaa !143
   %.not44.i = icmp eq ptr %i.t, %i.i
   br i1 %.not44.i, label %bb.e, label %bb.d
@@ -396,7 +394,6 @@ bb.d:                                             ; preds = %.lr.ph.i
   %i.u = add nuw nsw i64 %.03868.i, 1
   %i.v = getelementptr inbounds nuw i8, ptr %.03369.i, i64 8 ; 2 uses
   %.not.not.i = icmp eq ptr %i.v, %i.s
-  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1
   br i1 %.not.not.i, label %.critedge20, label %.lr.ph.i
 
 bb.e:                                             ; preds = %.lr.ph.i
@@ -412,7 +409,8 @@ bb.g:                                             ; preds = %bb.e
   br i1 %i.y, label %.critedge20, label %.lr.ph73.preheader.i
 
 .lr.ph73.preheader.i:                             ; preds = %bb.g
-  %umin.i = call i64 @llvm.umin.i64(i64 %.sroa.4.0.copyload.i, i64 %indvars.iv.i)
+  %6 = add nuw i64 %.03868.i, 1
+  %umin.i = call i64 @llvm.umin.i64(i64 %6, i64 %.sroa.4.0.copyload.i)
   br label %.lr.ph73.i
 
 bb.h:                                             ; preds = %_ZNK4Luau8LocationeqERKS0_.exit.i

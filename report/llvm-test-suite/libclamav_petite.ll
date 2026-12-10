@@ -19,7 +19,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind uwtable
 define dso_local range(i32 0, 2) i32 @petite_inflate2x_1to9(ptr noundef %0, i32 noundef %1, i32 noundef %2, ptr nofree noundef readonly captures(none) %3, i32 noundef %4, i32 noundef %5, i32 noundef %6, i32 noundef %7, i32 noundef %8, i32 noundef %9, i32 noundef %10) local_unnamed_addr #0 !guid !29 {
 bb.a:
-  %i.a = zext i32 %1 to i64                       ; 14 uses
+  %i.a = zext i32 %1 to i64                       ; 16 uses
   %i.b = sub nsw i64 0, %i.a
   %i.c = getelementptr inbounds i8, ptr %0, i64 %i.b ; 11 uses
   %i.d = icmp eq i32 %8, 2                        ; 2 uses
@@ -245,8 +245,10 @@ bb.n:                                             ; preds = %._crit_edge1271
 
 .lr.ph1309.split.us.preheader:                    ; preds = %.lr.ph1309
   %i.br = sub nsw i64 4, %i.a
-  %scevgep = getelementptr i8, ptr %0, i64 %i.br  ; 2 uses
-  %scevgep1468 = getelementptr i8, ptr %scevgep, i64 %i.bm
+  %scevgep = getelementptr i8, ptr %0, i64 %i.br
+  %11 = add nuw nsw i64 %i.bm, 4
+  %12 = sub nsw i64 %11, %i.a
+  %scevgep1468 = getelementptr i8, ptr %0, i64 %12
   %.not776.us = icmp ult ptr %scevgep1468, %0
   %invariant.op2009 = sub i64 4, %i.a
   br label %.lr.ph1309.split.us
@@ -345,10 +347,11 @@ bb.u:                                             ; preds = %bb.t
   %i.ck = icmp ugt i32 %i.bl, -1074785481
   %i.cl = sext i1 %i.ck to i32
   %i.cm = sub nsw i64 4, %i.a
-  %scevgep1469 = getelementptr i8, ptr %0, i64 %i.cm ; 3 uses
-  %scevgep1474 = getelementptr i8, ptr %scevgep1469, i64 %i.bm
-  %scevgep1474.fr = freeze ptr %scevgep1474
-  %.not776 = icmp ult ptr %scevgep1474.fr, %0
+  %scevgep1469 = getelementptr i8, ptr %0, i64 %i.cm ; 2 uses
+  %13 = add nuw nsw i64 %i.bm, 4
+  %14 = sub nsw i64 %13, %i.a
+  %scevgep1474 = getelementptr i8, ptr %0, i64 %14
+  %.not776 = icmp ult ptr %scevgep1474, %0
   %i.cn = sub nsw i64 %i.bm, %i.a
   %i.co = add nsw i64 %i.cn, 4
   %.not777.not.us = icmp sgt i64 %i.co, %i.n      ; 2 uses

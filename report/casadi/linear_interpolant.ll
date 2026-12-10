@@ -204,9 +204,9 @@ _ZN6casadi12casadi_clearIdEEvPT_x.exit:           ; preds = %_ZN6casadi23casadi_
   br i1 %i.b, label %.lr.ph.i.preheader.us.preheader, label %_ZN6casadi12casadi_clearIdEEvPT_x.exit.split
 
 .lr.ph.i.preheader.us.preheader:                  ; preds = %_ZN6casadi12casadi_clearIdEEvPT_x.exit
-  %i.f = shl i64 %7, 3
+  %i.f = shl i64 %7, 3                            ; 2 uses
   %scevgep = getelementptr i8, ptr %0, i64 %i.f
-  %min.iters.check85 = icmp ult i64 %7, 6
+  %min.iters.check85 = icmp ult i64 %7, 4
   %n.vec91 = and i64 %7, 9223372036854775804      ; 3 uses
   %cmp.n100 = icmp eq i64 %7, %n.vec91
   %xtraiter108 = and i64 %7, 1
@@ -215,11 +215,11 @@ _ZN6casadi12casadi_clearIdEEvPT_x.exit:           ; preds = %_ZN6casadi23casadi_
 
 .lr.ph.i.preheader.us:                            ; preds = %.lr.ph.i.preheader.us.backedge, %.lr.ph.i.preheader.us.preheader
   %.055.i.us = phi i64 [ 0, %.lr.ph.i.preheader.us.preheader ], [ %.055.i.us.be, %.lr.ph.i.preheader.us.backedge ] ; 5 uses
-  %.04154.i.us = phi i64 [ 1, %.lr.ph.i.preheader.us.preheader ], [ %.04154.i.us.be, %.lr.ph.i.preheader.us.backedge ] ; 3 uses
+  %.04154.i.us = phi i64 [ 1, %.lr.ph.i.preheader.us.preheader ], [ %.04154.i.us.be, %.lr.ph.i.preheader.us.backedge ] ; 2 uses
   %.04253.i.us = phi double [ 1.000000e+00, %.lr.ph.i.preheader.us.preheader ], [ %.04253.i.us.be, %.lr.ph.i.preheader.us.backedge ]
-  %.04452.i.us = phi ptr [ %4, %.lr.ph.i.preheader.us.preheader ], [ %.04452.i.us.be, %.lr.ph.i.preheader.us.backedge ] ; 2 uses
+  %.04452.i.us = phi ptr [ %4, %.lr.ph.i.preheader.us.preheader ], [ %.04452.i.us.be, %.lr.ph.i.preheader.us.backedge ]
   %i.g = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %.055.i.us
-  %i.h = load i64, ptr %i.g, align 8, !tbaa !37   ; 3 uses
+  %i.h = load i64, ptr %i.g, align 8, !tbaa !37   ; 2 uses
   %.not48.i.us = icmp eq i64 %i.h, 0
   %i.i = getelementptr inbounds nuw [8 x i8], ptr %9, i64 %.055.i.us
   %i.j = load double, ptr %i.i, align 8, !tbaa !136 ; 2 uses
@@ -227,11 +227,11 @@ _ZN6casadi12casadi_clearIdEEvPT_x.exit:           ; preds = %_ZN6casadi23casadi_
   %.pn.i.us = select i1 %.not48.i.us, double %i.k, double %i.j
   %.143.i.us = fmul double %.04253.i.us, %.pn.i.us ; 5 uses
   %i.l = getelementptr inbounds nuw [8 x i8], ptr %8, i64 %.055.i.us
-  %i.m = load i64, ptr %i.l, align 8, !tbaa !37   ; 2 uses
-  %i.n = add i64 %i.m, %i.h
+  %i.m = load i64, ptr %i.l, align 8, !tbaa !37
+  %i.n = add nsw i64 %i.m, %i.h
   %i.o = mul i64 %.04154.i.us, %7
   %i.p = mul i64 %i.o, %i.n
-  %i.q = getelementptr [8 x i8], ptr %.04452.i.us, i64 %i.p ; 6 uses
+  %i.q = getelementptr inbounds [8 x i8], ptr %.04452.i.us, i64 %i.p ; 7 uses
   %i.r = add nuw nsw i64 %.055.i.us, 1            ; 3 uses
   %i.s = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %i.r
   %i.t = load i64, ptr %i.s, align 8, !tbaa !37
@@ -256,12 +256,7 @@ _ZN6casadi12casadi_clearIdEEvPT_x.exit:           ; preds = %_ZN6casadi23casadi_
   br i1 %min.iters.check85, label %.lr.ph61.i.us.preheader104, label %vector.memcheck86
 
 vector.memcheck86:                                ; preds = %.lr.ph61.i.us.preheader
-  %10 = add i64 %i.h, %i.m
-  %11 = mul i64 %.04154.i.us, %10
-  %12 = shl i64 %11, 3
-  %13 = add i64 %12, 8
-  %14 = mul i64 %7, %13
-  %i.y = getelementptr i8, ptr %.04452.i.us, i64 %14
+  %i.y = getelementptr i8, ptr %i.q, i64 %i.f
   %bound087 = icmp ult ptr %0, %i.y
   %bound188 = icmp ult ptr %i.q, %scevgep
   %found.conflict89 = and i1 %bound087, %bound188

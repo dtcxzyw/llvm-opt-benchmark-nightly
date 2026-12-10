@@ -205,7 +205,7 @@ bb.ap:                                            ; preds = %bb.ao
   %i.fx = load ptr, ptr %i.fw, align 8, !tbaa !376 ; 4 uses
   %i.fy = ptrtoaddr ptr %i.fx to i64
   %i.fz = getelementptr inbounds nuw i8, ptr %i.dg, i64 24 ; 2 uses
-  %i.ga = load i32, ptr %i.fz, align 8, !tbaa !377 ; 5 uses
+  %i.ga = load i32, ptr %i.fz, align 8, !tbaa !377 ; 4 uses
   %i.gb = call noundef i32 @llvm.smin.i32(i32 %i.ga, i32 %i.fu) ; 3 uses
   %i.gc = icmp sgt i32 %i.gb, 0
   br i1 %i.gc, label %.lr.ph.preheader.i, label %._crit_edge.i
@@ -233,7 +233,7 @@ bb.aq:                                            ; preds = %.lr.ph.i
   br label %._crit_edge.i
 
 ._crit_edge.i:                                    ; preds = %bb.aq, %._crit_edge.loopexit.split.loop.exit.i, %bb.ap
-  %.046.lcssa.i = phi i32 [ 0, %bb.ap ], [ %i.gh, %._crit_edge.loopexit.split.loop.exit.i ], [ %i.gb, %bb.aq ] ; 9 uses
+  %.046.lcssa.i = phi i32 [ 0, %bb.ap ], [ %i.gh, %._crit_edge.loopexit.split.loop.exit.i ], [ %i.gb, %bb.aq ] ; 8 uses
   %i.gi = icmp eq i32 %.046.lcssa.i, %i.ga
   %i.gj = icmp eq i32 %.046.lcssa.i, %i.fu
   %or.cond51.i = and i1 %i.gi, %i.gj
@@ -244,7 +244,6 @@ bb.aq:                                            ; preds = %.lr.ph.i
   %i.gl = sext i32 %.046.lcssa.i to i64           ; 3 uses
   %sext1633 = shl i64 %i.ft, 32
   %i.gm = ashr exact i64 %sext1633, 32            ; 2 uses
-  %23 = sub i32 %i.ga, %.046.lcssa.i              ; 2 uses
   %indvars.iv.next64.i1855 = add nsw i64 %i.gm, -1 ; 2 uses
   %indvars.iv.next62.i1856 = add nsw i64 %i.gk, -1 ; 2 uses
   %i.gn = icmp sgt i32 %i.ga, %.046.lcssa.i
@@ -253,7 +252,6 @@ bb.aq:                                            ; preds = %.lr.ph.i
   br i1 %i.gp, label %.lr.ph1860, label %.preheader52.i._crit_edge
 
 .preheader52.i:                                   ; preds = %.lr.ph1860
-  %indvars.iv.next72.i = add i32 %indvars.iv71.i1857, -1 ; 2 uses
   %indvars.iv.next64.i = add nsw i64 %indvars.iv.next64.i1858, -1 ; 2 uses
   %indvars.iv.next62.i = add nsw i64 %indvars.iv.next62.i1859, -1 ; 2 uses
   %i.gq = icmp sgt i64 %indvars.iv.next62.i1859, %i.gl
@@ -264,7 +262,6 @@ bb.aq:                                            ; preds = %.lr.ph.i
 .lr.ph1860:                                       ; preds = %.preheader52.preheader.i, %.preheader52.i
   %indvars.iv.next62.i1859 = phi i64 [ %indvars.iv.next62.i, %.preheader52.i ], [ %indvars.iv.next62.i1856, %.preheader52.preheader.i ] ; 4 uses
   %indvars.iv.next64.i1858 = phi i64 [ %indvars.iv.next64.i, %.preheader52.i ], [ %indvars.iv.next64.i1855, %.preheader52.preheader.i ] ; 4 uses
-  %indvars.iv71.i1857 = phi i32 [ %indvars.iv.next72.i, %.preheader52.i ], [ %23, %.preheader52.preheader.i ] ; 2 uses
   %i.gt = getelementptr inbounds i8, ptr %i.fx, i64 %indvars.iv.next62.i1859
   %i.gu = load i8, ptr %i.gt, align 1, !tbaa !351
   %i.gv = getelementptr inbounds i8, ptr %2, i64 %indvars.iv.next64.i1858
@@ -276,20 +273,19 @@ bb.aq:                                            ; preds = %.lr.ph.i
   br label %.preheader52.i._crit_edge, !llvm.loop !8
 
 .preheader52.i._crit_edge:                        ; preds = %.preheader52.i, %._crit_edge1861, %.preheader52.preheader.i
-  %indvars.iv71.i.lcssa = phi i32 [ %indvars.iv71.i1857, %._crit_edge1861 ], [ %23, %.preheader52.preheader.i ], [ %indvars.iv.next72.i, %.preheader52.i ] ; 3 uses
   %indvars.iv.next64.i.lcssa = phi i64 [ %indvars.iv.next64.i1858, %._crit_edge1861 ], [ %indvars.iv.next64.i1855, %.preheader52.preheader.i ], [ %indvars.iv.next64.i, %.preheader52.i ]
   %indvars.iv.next62.i.lcssa = phi i64 [ %indvars.iv.next62.i1859, %._crit_edge1861 ], [ %indvars.iv.next62.i1856, %.preheader52.preheader.i ], [ %indvars.iv.next62.i, %.preheader52.i ]
   %i.gx = trunc nsw i64 %indvars.iv.next62.i.lcssa to i32
   %i.gy = trunc nsw i64 %indvars.iv.next64.i.lcssa to i32
   %i.gz = sub nsw i32 %i.gy, %.046.lcssa.i        ; 2 uses
-  %i.ha = sub nsw i32 %i.gx, %.046.lcssa.i        ; 3 uses
+  %i.ha = sub i32 %i.gx, %.046.lcssa.i            ; 3 uses
   %i.hb = icmp sgt i32 %i.gz, -1
   %i.hc = icmp sgt i32 %i.ha, -1
   %or.cond.i = select i1 %i.hb, i1 true, i1 %i.hc
   br i1 %or.cond.i, label %bb.ar, label %_ZL27InputTextReconcileUndoStateP19ImGuiInputTextStatePKciS2_i.exit
 
 bb.ar:                                            ; preds = %.preheader52.i._crit_edge
-  %i.hd = add nsw i32 %i.ha, 1
+  %i.hd = add i32 %i.ha, 1                        ; 4 uses
   %i.he = add nsw i32 %i.gz, 1
   %i.hf = getelementptr inbounds nuw i8, ptr %i.dg, i64 8
   %i.hg = load ptr, ptr %i.hf, align 8, !tbaa !378
@@ -303,9 +299,9 @@ bb.ar:                                            ; preds = %.preheader52.i._cri
 
 iter.check:                                       ; preds = %bb.ar
   %i.hk = zext i32 %.046.lcssa.i to i64           ; 2 uses
-  %wide.trip.count73.i = zext i32 %indvars.iv71.i.lcssa to i64 ; 8 uses
+  %wide.trip.count73.i = zext i32 %i.hd to i64    ; 8 uses
   %invariant.gep.i = getelementptr inbounds nuw i8, ptr %i.fx, i64 %i.hk ; 7 uses
-  %min.iters.check = icmp ult i32 %indvars.iv71.i.lcssa, 4
+  %min.iters.check = icmp ult i32 %i.hd, 4
   br i1 %min.iters.check, label %.lr.ph58.i.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %iter.check
@@ -315,7 +311,7 @@ vector.memcheck:                                  ; preds = %iter.check
   br i1 %diff.check, label %.lr.ph58.i.preheader, label %vector.main.loop.iter.check
 
 vector.main.loop.iter.check:                      ; preds = %vector.memcheck
-  %min.iters.check1867 = icmp ult i32 %indvars.iv71.i.lcssa, 32
+  %min.iters.check1867 = icmp ult i32 %i.hd, 32
   br i1 %min.iters.check1867, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
@@ -718,7 +714,6 @@ bb.b:                                             ; preds = %.lr.ph
   %i.k = sext i32 %2 to i64
   %i.l = sext i32 %.046.lcssa to i64              ; 2 uses
   %i.m = sext i32 %4 to i64
-  %5 = sub i32 %2, %.046.lcssa                    ; 2 uses
   %indvars.iv.next6480.a = add nsw i64 %i.m, -1   ; 2 uses
   %indvars.iv.next6281.a = add nsw i64 %i.k, -1   ; 2 uses
   %i.n = icmp sgt i32 %2, %.046.lcssa
@@ -727,7 +722,6 @@ bb.b:                                             ; preds = %.lr.ph
   br i1 %i.p, label %.lr.ph85, label %.preheader52._crit_edge
 
 .preheader52:                                     ; preds = %.lr.ph85
-  %indvars.iv.next72 = add i32 %indvars.iv7182, -1 ; 2 uses
   %indvars.iv.next64 = add nsw i64 %indvars.iv.next6483, -1 ; 2 uses
   %indvars.iv.next62 = add nsw i64 %indvars.iv.next6284, -1 ; 2 uses
   %i.q = icmp sgt i64 %indvars.iv.next6284, %i.l
@@ -738,7 +732,6 @@ bb.b:                                             ; preds = %.lr.ph
 .lr.ph85:                                         ; preds = %.preheader52.preheader, %.preheader52
   %indvars.iv.next6284 = phi i64 [ %indvars.iv.next62, %.preheader52 ], [ %indvars.iv.next6281.a, %.preheader52.preheader ] ; 4 uses
   %indvars.iv.next6483 = phi i64 [ %indvars.iv.next64, %.preheader52 ], [ %indvars.iv.next6480.a, %.preheader52.preheader ] ; 4 uses
-  %indvars.iv7182 = phi i32 [ %indvars.iv.next72, %.preheader52 ], [ %5, %.preheader52.preheader ] ; 2 uses
   %i.t = getelementptr inbounds i8, ptr %1, i64 %indvars.iv.next6284
   %i.u = load i8, ptr %i.t, align 1, !tbaa !351
   %i.v = getelementptr inbounds i8, ptr %3, i64 %indvars.iv.next6483
@@ -750,10 +743,9 @@ bb.b:                                             ; preds = %.lr.ph
   br label %.preheader52._crit_edge, !llvm.loop !8
 
 .preheader52._crit_edge:                          ; preds = %.preheader52, %._crit_edge86, %.preheader52.preheader
-  %indvars.iv71.lcssa = phi i32 [ %indvars.iv7182, %._crit_edge86 ], [ %5, %.preheader52.preheader ], [ %indvars.iv.next72, %.preheader52 ] ; 3 uses
   %indvars.iv.next64.lcssa = phi i64 [ %indvars.iv.next6483, %._crit_edge86 ], [ %indvars.iv.next6480.a, %.preheader52.preheader ], [ %indvars.iv.next64, %.preheader52 ]
   %indvars.iv.next62.lcssa = phi i64 [ %indvars.iv.next6284, %._crit_edge86 ], [ %indvars.iv.next6281.a, %.preheader52.preheader ], [ %indvars.iv.next62, %.preheader52 ]
-  %i.x = trunc nsw i64 %indvars.iv.next62.lcssa to i32
+  %i.x = trunc nsw i64 %indvars.iv.next62.lcssa to i32 ; 2 uses
   %i.y = trunc nsw i64 %indvars.iv.next64.lcssa to i32
   %i.z = sub nsw i32 %i.y, %.046.lcssa            ; 2 uses
   %i.aa = sub nsw i32 %i.x, %.046.lcssa           ; 3 uses
@@ -777,9 +769,11 @@ bb.c:                                             ; preds = %.preheader52._crit_
 
 iter.check:                                       ; preds = %bb.c
   %i.ak = zext i32 %.046.lcssa to i64             ; 2 uses
-  %wide.trip.count73 = zext i32 %indvars.iv71.lcssa to i64 ; 8 uses
+  %5 = add i32 %i.x, 1
+  %6 = sub i32 %5, %.046.lcssa                    ; 3 uses
+  %wide.trip.count73 = zext i32 %6 to i64         ; 8 uses
   %invariant.gep = getelementptr inbounds nuw i8, ptr %1, i64 %i.ak ; 7 uses
-  %min.iters.check = icmp ult i32 %indvars.iv71.lcssa, 4
+  %min.iters.check = icmp ult i32 %6, 4
   br i1 %min.iters.check, label %.lr.ph58.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %iter.check
@@ -789,7 +783,7 @@ vector.memcheck:                                  ; preds = %iter.check
   br i1 %diff.check, label %.lr.ph58.preheader, label %vector.main.loop.iter.check
 
 vector.main.loop.iter.check:                      ; preds = %vector.memcheck
-  %min.iters.check92 = icmp ult i32 %indvars.iv71.lcssa, 32
+  %min.iters.check92 = icmp ult i32 %6, 32
   br i1 %min.iters.check92, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check

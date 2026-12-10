@@ -88,7 +88,7 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.m
 
 bb.b:                                             ; preds = %bb.a
-  %i.e = zext i8 %i.c to i32                      ; 3 uses
+  %i.e = zext i8 %i.c to i32                      ; 2 uses
   %i.f = icmp ugt i8 %i.c, 31
   br i1 %i.f, label %bb.m, label %bb.c
 
@@ -103,8 +103,7 @@ bb.d:                                             ; preds = %bb.c
   unreachable
 
 .preheader64:                                     ; preds = %bb.c, %bb.e
-  %indvars.iv77.in = phi i32 [ %indvars.iv77, %bb.e ], [ %i.e, %bb.c ]
-  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.e ], [ %i.d, %bb.c ] ; 5 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.e ], [ %i.d, %bb.c ] ; 6 uses
   %i.i = tail call noalias dereferenceable_or_null(128) ptr @zalloc(i64 noundef 128) #16 ; 2 uses
   %i.j = getelementptr inbounds nuw [8 x i8], ptr %i.h, i64 %indvars.iv
   store ptr %i.i, ptr %i.j, align 8
@@ -134,13 +133,12 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.m
 
 bb.e:                                             ; preds = %.preheader64
-  %indvars.iv77 = add i32 %indvars.iv77.in, 1     ; 2 uses
   %indvars.iv.next = add nuw i64 %indvars.iv, 1   ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %1
   br i1 %exitcond.not, label %bb.f, label %.preheader64, !llvm.loop !13
 
 bb.f:                                             ; preds = %bb.e
-  %i.p = trunc nuw nsw i64 %indvars.iv to i32
+  %i.p = trunc i64 %indvars.iv to i32
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
   call void asm sideeffect "\09pushfq\0A\09popq $0\0A", "=*rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull elementtype(i64) %i.a) #12, !srcloc !9
   %i.q = load i64, ptr %i.a, align 8              ; 2 uses
@@ -165,7 +163,8 @@ up_irq_restore.exit61:                            ; preds = %bb.g, %bb.h
   br i1 %.not5866, label %._crit_edge, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %up_irq_restore.exit61
-  %wide.trip.count = zext i32 %indvars.iv77 to i64
+  %2 = add i64 %indvars.iv, 1
+  %wide.trip.count = and i64 %2, 4294967295
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph

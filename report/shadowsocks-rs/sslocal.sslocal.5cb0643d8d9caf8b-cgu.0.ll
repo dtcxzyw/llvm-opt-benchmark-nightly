@@ -205,13 +205,12 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  %i.h = load i64, ptr %i.g, align 8, !alias.scope !4759, !noundef !145 ; 4 uses
+  %i.h = load i64, ptr %i.g, align 8, !alias.scope !4759, !noundef !145 ; 3 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.f, %bb.b
-  %indvar = phi i64 [ %indvar.next, %bb.f ], [ 0, %bb.b ] ; 2 uses
-  %.sroa.3.0.i.i = phi i64 [ %i.x, %bb.f ], [ %i.h, %bb.b ] ; 4 uses
-  %.sroa.0.0.i.i = phi ptr [ %i.w, %bb.f ], [ %i.f, %bb.b ] ; 5 uses
+  %.sroa.3.0.i.i = phi i64 [ %i.h, %bb.b ], [ %i.x, %bb.f ] ; 5 uses
+  %.sroa.0.0.i.i = phi ptr [ %i.f, %bb.b ], [ %i.w, %bb.f ] ; 5 uses
   %i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i, i64 8 ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i, i64 11626
   %i.k = load i16, ptr %i.j, align 2, !noalias !4760, !noundef !145 ; 2 uses
@@ -253,7 +252,6 @@ bb.f:                                             ; preds = %._crit_edge
   %i.v = getelementptr inbounds nuw [8 x i8], ptr %i.t, i64 %.sroa.4.0.i.ph.i.i
   %i.w = load ptr, ptr %i.v, align 8, !noalias !4760, !nonnull !145, !noundef !145
   %i.x = add i64 %.sroa.3.0.i.i, -1
-  %indvar.next = add i64 %indvar, 1
   br label %bb.c
 
 _RINvMs_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree6searchINtNtB7_4node7NodeRefNtNtBY_6marker3MutyTNtNtNtCs8UFHSMUhzWe_19shadowsocks_service3net13packet_window18PacketWindowFilterNtNtCs5Xr050g3D4S_3std4time7InstantENtB1i_14LeafOrInternalE11search_treeyECs7XnEB7DeNXr_7sslocal.exit.i: ; preds = %.lr.ph
@@ -288,8 +286,7 @@ bb.h:                                             ; preds = %_RINvMs_NtNtNtCsgCe
   br i1 %i.af, label %_RNvMsn_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutyTNtNtNtCs8UFHSMUhzWe_19shadowsocks_service3net13packet_window18PacketWindowFilterNtNtCs5Xr050g3D4S_3std4time7InstantENtB1k_14LeafOrInternalE14last_leaf_edgeCs7XnEB7DeNXr_7sslocal.exit.i.i.i.i, label %.lr.ph.i.i.i.i.i.preheader
 
 .lr.ph.i.i.i.i.i.preheader:                       ; preds = %bb.h
-  %i.ag = add i64 %i.h, -2
-  %2 = sub i64 %i.ag, %indvar
+  %i.ag = add i64 %.sroa.3.0.i.i, -2
   %xtraiter = and i64 %i.ae, 7                    ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.prol
@@ -315,7 +312,7 @@ bb.h:                                             ; preds = %_RINvMs_NtNtNtCsgCe
   %.lcssa61.unr = phi ptr [ poison, %.lr.ph.i.i.i.i.i.preheader ], [ %i.an, %.lr.ph.i.i.i.i.i.prol ]
   %.sroa.03.08.i.i.i.i.i.unr = phi ptr [ %i.ad, %.lr.ph.i.i.i.i.i.preheader ], [ %i.an, %.lr.ph.i.i.i.i.i.prol ]
   %.sroa.05.07.i.i.i.i.i.unr = phi i64 [ %i.ae, %.lr.ph.i.i.i.i.i.preheader ], [ %i.ao, %.lr.ph.i.i.i.i.i.prol ]
-  %i.ap = icmp ult i64 %2, 7
+  %i.ap = icmp ult i64 %i.ag, 7
   br i1 %i.ap, label %_RNvMsn_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutyTNtNtNtCs8UFHSMUhzWe_19shadowsocks_service3net13packet_window18PacketWindowFilterNtNtCs5Xr050g3D4S_3std4time7InstantENtB1k_14LeafOrInternalE14last_leaf_edgeCs7XnEB7DeNXr_7sslocal.exit.i.i.i.i, label %.lr.ph.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %.lr.ph.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i
@@ -533,13 +530,12 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  %i.h = load i64, ptr %i.g, align 8, !alias.scope !4800, !noundef !145 ; 4 uses
+  %i.h = load i64, ptr %i.g, align 8, !alias.scope !4800, !noundef !145 ; 3 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.f, %bb.b
-  %indvar = phi i64 [ %indvar.next, %bb.f ], [ 0, %bb.b ] ; 2 uses
-  %.sroa.3.0.i.i = phi i64 [ %i.x, %bb.f ], [ %i.h, %bb.b ] ; 4 uses
-  %.sroa.0.0.i.i = phi ptr [ %i.w, %bb.f ], [ %i.f, %bb.b ] ; 5 uses
+  %.sroa.3.0.i.i = phi i64 [ %i.h, %bb.b ], [ %i.x, %bb.f ] ; 5 uses
+  %.sroa.0.0.i.i = phi ptr [ %i.f, %bb.b ], [ %i.w, %bb.f ] ; 5 uses
   %i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i, i64 8 ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i, i64 11626
   %i.k = load i16, ptr %i.j, align 2, !noalias !4801, !noundef !145 ; 2 uses
@@ -581,7 +577,6 @@ bb.f:                                             ; preds = %._crit_edge
   %i.v = getelementptr inbounds nuw [8 x i8], ptr %i.t, i64 %.sroa.4.0.i.ph.i.i
   %i.w = load ptr, ptr %i.v, align 8, !noalias !4801, !nonnull !145, !noundef !145
   %i.x = add i64 %.sroa.3.0.i.i, -1
-  %indvar.next = add i64 %indvar, 1
   br label %bb.c
 
 _RINvMs_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree6searchINtNtB7_4node7NodeRefNtNtBY_6marker3MutyTNtNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11association13ServerContextNtNtCs5Xr050g3D4S_3std4time7InstantENtB1i_14LeafOrInternalE11search_treeyECs7XnEB7DeNXr_7sslocal.exit.i: ; preds = %.lr.ph
@@ -616,8 +611,7 @@ bb.h:                                             ; preds = %_RINvMs_NtNtNtCsgCe
   br i1 %i.af, label %_RNvMsn_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutyTNtNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11association13ServerContextNtNtCs5Xr050g3D4S_3std4time7InstantENtB1k_14LeafOrInternalE14last_leaf_edgeCs7XnEB7DeNXr_7sslocal.exit.i.i.i.i, label %.lr.ph.i.i.i.i.i.preheader
 
 .lr.ph.i.i.i.i.i.preheader:                       ; preds = %bb.h
-  %i.ag = add i64 %i.h, -2
-  %2 = sub i64 %i.ag, %indvar
+  %i.ag = add i64 %.sroa.3.0.i.i, -2
   %xtraiter = and i64 %i.ae, 7                    ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.prol
@@ -643,7 +637,7 @@ bb.h:                                             ; preds = %_RINvMs_NtNtNtCsgCe
   %.lcssa61.unr = phi ptr [ poison, %.lr.ph.i.i.i.i.i.preheader ], [ %i.an, %.lr.ph.i.i.i.i.i.prol ]
   %.sroa.03.08.i.i.i.i.i.unr = phi ptr [ %i.ad, %.lr.ph.i.i.i.i.i.preheader ], [ %i.an, %.lr.ph.i.i.i.i.i.prol ]
   %.sroa.05.07.i.i.i.i.i.unr = phi i64 [ %i.ae, %.lr.ph.i.i.i.i.i.preheader ], [ %i.ao, %.lr.ph.i.i.i.i.i.prol ]
-  %i.ap = icmp ult i64 %2, 7
+  %i.ap = icmp ult i64 %i.ag, 7
   br i1 %i.ap, label %_RNvMsn_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutyTNtNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11association13ServerContextNtNtCs5Xr050g3D4S_3std4time7InstantENtB1k_14LeafOrInternalE14last_leaf_edgeCs7XnEB7DeNXr_7sslocal.exit.i.i.i.i, label %.lr.ph.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %.lr.ph.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i

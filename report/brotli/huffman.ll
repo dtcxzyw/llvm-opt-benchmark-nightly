@@ -203,28 +203,28 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %bb.a
-  %indvars.iv198 = phi i32 [ %indvars.iv.next199, %bb.b ], [ 15, %bb.a ] ; 2 uses
   %indvars.iv = phi i64 [ %indvars.iv.next, %bb.b ], [ -1, %bb.a ] ; 3 uses
   %i.a = getelementptr inbounds [2 x i8], ptr %2, i64 %indvars.iv
   %i.b = load i16, ptr %i.a, align 2, !tbaa !9
   %i.c = icmp eq i16 %i.b, -1
   %indvars.iv.next = add nsw i64 %indvars.iv, -1
-  %indvars.iv.next199 = add i32 %indvars.iv198, -1
   br i1 %i.c, label %bb.b, label %bb.c, !llvm.loop !14
 
 bb.c:                                             ; preds = %bb.b
-  %i.d = trunc nsw i64 %indvars.iv to i32
-  %i.e = add nsw i32 %i.d, 16                     ; 4 uses
+  %i.d = trunc i64 %indvars.iv to i32
+  %i.e = add i32 %i.d, 16                         ; 5 uses
   %i.f = shl nuw i32 1, %1                        ; 6 uses
   %i.g = icmp sgt i32 %1, %i.e
   %i.h = shl nuw i32 1, %i.e
   %spec.select = tail call i32 @llvm.smin.i32(i32 %1, i32 %i.e)
   %spec.select117 = select i1 %i.g, i32 %i.h, i32 %i.f ; 3 uses
-  %4 = sext i32 %spec.select to i64
+  %smax = tail call i32 @llvm.smax.i32(i32 %spec.select, i32 1)
+  %4 = add nuw i32 %smax, 1
+  %wide.trip.count = zext i32 %4 to i64
   br label %bb.d
 
 bb.d:                                             ; preds = %._crit_edge, %bb.c
-  %indvars.iv186 = phi i64 [ %indvars.iv.next187, %._crit_edge ], [ 1, %bb.c ] ; 5 uses
+  %indvars.iv186 = phi i64 [ %indvars.iv.next187, %._crit_edge ], [ 1, %bb.c ] ; 4 uses
   %.0102 = phi i64 [ %.1103.lcssa, %._crit_edge ], [ 0, %bb.c ] ; 2 uses
   %.0101 = phi i64 [ %i.ac, %._crit_edge ], [ 128, %bb.c ] ; 2 uses
   %.095 = phi i32 [ %i.ab, %._crit_edge ], [ 2, %bb.c ] ; 2 uses
@@ -235,9 +235,10 @@ bb.d:                                             ; preds = %._crit_edge, %bb.c
 
 .lr.ph:                                           ; preds = %bb.d
   %i.k = zext i16 %i.j to i32
-  %i.l = trunc i64 %indvars.iv186 to i32
-  %5 = add i32 %i.l, -16
-  %i.m = trunc nuw nsw i64 %indvars.iv186 to i32
+  %i.l = trunc nuw nsw i64 %indvars.iv186 to i32
+  %.sroa.0.0.insert.ext.i124 = and i32 %i.l, 255
+  %i.m = trunc i64 %indvars.iv186 to i32
+  %5 = add i32 %i.m, -16
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph, %ReplicateValue.exit127
@@ -249,7 +250,7 @@ bb.e:                                             ; preds = %.lr.ph, %ReplicateV
   %i.p = load i16, ptr %i.o, align 2, !tbaa !9
   %i.q = zext i16 %i.p to i32                     ; 2 uses
   %.sroa.22.0.insert.shift.i123 = shl nuw i32 %i.q, 16
-  %.sroa.0.0.insert.insert.i125 = or disjoint i32 %.sroa.22.0.insert.shift.i123, %i.m
+  %.sroa.0.0.insert.insert.i125 = or disjoint i32 %.sroa.22.0.insert.shift.i123, %.sroa.0.0.insert.ext.i124
   %i.r = getelementptr inbounds nuw i8, ptr @kReverseBits, i64 %.1103131
   %i.s = load i8, ptr %i.r, align 1, !tbaa !10
   %i.t = zext i8 %i.s to i64
@@ -273,11 +274,11 @@ ReplicateValue.exit127:                           ; preds = %bb.f
 
 ._crit_edge:                                      ; preds = %ReplicateValue.exit127, %bb.d
   %.1103.lcssa = phi i64 [ %.0102, %bb.d ], [ %i.z, %ReplicateValue.exit127 ] ; 2 uses
-  %i.ab = shl nuw nsw i32 %.095, 1
+  %i.ab = shl i32 %.095, 1
   %i.ac = lshr i64 %.0101, 1
-  %indvars.iv.next187 = add nuw nsw i64 %indvars.iv186, 1
-  %.not113.not = icmp slt i64 %indvars.iv186, %4
-  br i1 %.not113.not, label %bb.d, label %.preheader, !llvm.loop !17
+  %indvars.iv.next187 = add nuw nsw i64 %indvars.iv186, 1 ; 2 uses
+  %exitcond.not = icmp eq i64 %indvars.iv.next187, %wide.trip.count
+  br i1 %exitcond.not, label %.preheader, label %bb.d, !llvm.loop !17
 
 .preheader:                                       ; preds = %._crit_edge
   %.not114133 = icmp eq i32 %i.f, %spec.select117
@@ -303,7 +304,7 @@ ReplicateValue.exit127:                           ; preds = %bb.f
 .lr.ph178:                                        ; preds = %._crit_edge136
   %i.ak = ptrtoint ptr %0 to i64                  ; 2 uses
   %i.al = sext i32 %1 to i64                      ; 2 uses
-  %wide.trip.count.a = sext i32 %indvars.iv198 to i64
+  %wide.trip.count.a = sext i32 %i.e to i64
   br label %bb.g
 
 bb.g:                                             ; preds = %.lr.ph178, %._crit_edge154
@@ -705,6 +706,9 @@ bb.u:                                             ; preds = %bb.g, %bb.h, %bb.d,
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smin.i32(i32, i32) #2
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.smax.i32(i32, i32) #2
 
 attributes #0 = { nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

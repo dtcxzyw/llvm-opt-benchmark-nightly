@@ -205,7 +205,7 @@ bb.aq:                                            ; preds = %bb.ap, %bb.ao, %bb.
   %i.cy = getelementptr inbounds nuw i8, ptr %0, i64 688
   %i.cz = getelementptr inbounds nuw i8, ptr %0, i64 100
   %i.da = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 2 uses
-  %i.db = zext nneg i32 %i.j to i64
+  %i.db = zext nneg i32 %i.j to i64               ; 2 uses
   %invariant.op = add nsw i64 %i.db, -14
   br label %.lr.ph
 
@@ -288,7 +288,7 @@ bb.at:                                            ; preds = %bb.as
 
 .lr.ph:                                           ; preds = %.lr.ph.lr.ph, %.backedge
   %.097198 = phi i32 [ 0, %.lr.ph.lr.ph ], [ %.097.be, %.backedge ]
-  %i.ea = sext i32 %.097198 to i64
+  %i.ea = sext i32 %.097198 to i64                ; 2 uses
   br label %bb.au
 
 bb.au:                                            ; preds = %.lr.ph, %bb.ay
@@ -317,7 +317,7 @@ bb.ax:                                            ; preds = %bb.aw
   br i1 %i.em, label %bb.az, label %bb.ay
 
 bb.ay:                                            ; preds = %bb.au, %bb.av, %bb.aw, %bb.ax
-  %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
+  %indvars.iv.next = add nsw i64 %indvars.iv, 1
   %i.en = icmp slt i64 %indvars.iv, %invariant.op
   br i1 %i.en, label %bb.au, label %._crit_edge.loopexit, !llvm.loop !158
 
@@ -720,11 +720,14 @@ bb.co:                                            ; preds = %alloc_sequence_buff
   br label %.backedge
 
 ._crit_edge.loopexit:                             ; preds = %bb.ay
-  %i.sv = trunc nsw i64 %indvars.iv.next to i32
+  %4 = add nsw i64 %i.ea, 14
+  %smax.le = call i64 @llvm.smax.i64(i64 %4, i64 %i.db)
+  %i.sv = trunc i64 %smax.le to i32
+  %5 = add i32 %i.sv, -13
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %.backedge, %._crit_edge.loopexit
-  %.198.lcssa.ph = phi i32 [ %i.sv, %._crit_edge.loopexit ], [ %.097.be, %.backedge ] ; 4 uses
+  %.198.lcssa.ph = phi i32 [ %5, %._crit_edge.loopexit ], [ %.097.be, %.backedge ] ; 4 uses
   %.pr = load ptr, ptr %i.cq, align 8, !tbaa !62  ; 7 uses
   %.not115 = icmp eq ptr %.pr, null
   br i1 %.not115, label %get_delayed_pic.exit, label %bb.cp
@@ -1126,6 +1129,9 @@ declare i8 @llvm.umax.i8(i8, i8) #11
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.abs.i64(i64, i1 immarg) #12
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.smax.i64(i64, i64) #11
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
 declare void @llvm.assume(i1 noundef) #13

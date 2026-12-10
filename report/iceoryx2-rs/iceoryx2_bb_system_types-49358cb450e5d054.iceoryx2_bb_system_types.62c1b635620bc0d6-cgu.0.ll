@@ -204,7 +204,7 @@ _RNvYINtNtNtCs8Chj7Szqq0n_4core5slice4iter5SplithNCNvMNtCs8tG85QUCESg_24iceoryx2
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.h, %_RNvYINtNtNtCs8Chj7Szqq0n_4core5slice4iter5SplithNCNvMNtCs8tG85QUCESg_24iceoryx2_bb_system_types4pathNtBP_4Path7entries0ENtNtNtNtB9_4iter6traits8iterator8Iterator3nthBR_.exit.i.i.i.i17
-  %i.u = phi i64 [ %i.ai, %bb.h ], [ %.promoted16.i.i.i.i.i18, %_RNvYINtNtNtCs8Chj7Szqq0n_4core5slice4iter5SplithNCNvMNtCs8tG85QUCESg_24iceoryx2_bb_system_types4pathNtBP_4Path7entries0ENtNtNtNtB9_4iter6traits8iterator8Iterator3nthBR_.exit.i.i.i.i17 ] ; 5 uses
+  %i.u = phi i64 [ %i.ai, %bb.h ], [ %.promoted16.i.i.i.i.i18, %_RNvYINtNtNtCs8Chj7Szqq0n_4core5slice4iter5SplithNCNvMNtCs8tG85QUCESg_24iceoryx2_bb_system_types4pathNtBP_4Path7entries0ENtNtNtNtB9_4iter6traits8iterator8Iterator3nthBR_.exit.i.i.i.i17 ] ; 6 uses
   %i.v = phi ptr [ %i.aj, %bb.h ], [ %.promoted15.i.i.i.i.i19, %_RNvYINtNtNtCs8Chj7Szqq0n_4core5slice4iter5SplithNCNvMNtCs8tG85QUCESg_24iceoryx2_bb_system_types4pathNtBP_4Path7entries0ENtNtNtNtB9_4iter6traits8iterator8Iterator3nthBR_.exit.i.i.i.i17 ] ; 7 uses
   %i.w = phi i8 [ %i.ak, %bb.h ], [ %.promoted.i.i.i.i.i20, %_RNvYINtNtNtCs8Chj7Szqq0n_4core5slice4iter5SplithNCNvMNtCs8tG85QUCESg_24iceoryx2_bb_system_types4pathNtBP_4Path7entries0ENtNtNtNtB9_4iter6traits8iterator8Iterator3nthBR_.exit.i.i.i.i17 ]
   call void @llvm.experimental.noalias.scope.decl(metadata !123), !noalias !114
@@ -221,7 +221,7 @@ bb.e:                                             ; preds = %bb.d
   br i1 %i.z, label %.loopexit.i.i.i.i.i.i24, label %.lr.ph.i.i.i.i.i.i.i21
 
 .lr.ph.i.i.i.i.i.i.i21:                           ; preds = %bb.e, %bb.f
-  %.sroa.02.07.i.i.i.i.i.i.i22 = phi i64 [ %i.ad, %bb.f ], [ 0, %bb.e ] ; 3 uses
+  %.sroa.02.07.i.i.i.i.i.i.i22 = phi i64 [ %i.ad, %bb.f ], [ 0, %bb.e ] ; 4 uses
   %i.aa = phi ptr [ %i.ac, %bb.f ], [ %i.v, %bb.e ] ; 2 uses
   %.val.i.i.i.i.i.i.i23 = load i8, ptr %i.aa, align 1, !noalias !124, !noundef !7
   %i.ab = icmp eq i8 %.val.i.i.i.i.i.i.i23, 47
@@ -234,6 +234,8 @@ bb.f:                                             ; preds = %.lr.ph.i.i.i.i.i.i.
   br i1 %i.ae, label %.loopexit.i.i.i.i.i.i24, label %.lr.ph.i.i.i.i.i.i.i21
 
 bb.g:                                             ; preds = %.lr.ph.i.i.i.i.i.i.i21
+  %2 = icmp ult i64 %.sroa.02.07.i.i.i.i.i.i.i22, %i.u
+  call void @llvm.assume(i1 %2), !noalias !114
   %i.af = add nuw i64 %.sroa.02.07.i.i.i.i.i.i.i22, 1 ; 2 uses
   %i.ag = sub nuw i64 %i.u, %i.af                 ; 2 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %i.v, i64 %i.af ; 2 uses
@@ -282,7 +284,7 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.o, %bb.j
   %i.aq = phi i8 [ %.promoted.i.i.i.i.i.i.i.i4, %bb.j ], [ %i.bf, %bb.o ]
-  %i.ar = phi i64 [ %.promoted15.i.i.i.i.i.i.i.i6, %bb.j ], [ %i.bg, %bb.o ] ; 4 uses
+  %i.ar = phi i64 [ %.promoted15.i.i.i.i.i.i.i.i6, %bb.j ], [ %i.bg, %bb.o ] ; 5 uses
   %i.as = phi ptr [ %.promoted14.i.i.i.i.i.i.i.i5, %bb.j ], [ %i.bh, %bb.o ] ; 4 uses
   %i.at = phi i8 [ %.promoted.i.i.i.i.i.i.i.i4, %bb.j ], [ %i.bi, %bb.o ]
   %.sroa.01.0.i.i.i.i.i.i.i.i7 = phi i64 [ %i.an, %bb.j ], [ %i.bj, %bb.o ]
@@ -296,7 +298,7 @@ bb.l:                                             ; preds = %bb.k
   br i1 %i.aw, label %.loopexit.i.i.i.i.i.i.i.i.i11, label %.lr.ph.i.i.i.i.i.i.i.i.i.i8
 
 .lr.ph.i.i.i.i.i.i.i.i.i.i8:                      ; preds = %bb.l, %bb.m
-  %.sroa.02.07.i.i.i.i.i.i.i.i.i.i9 = phi i64 [ %i.ba, %bb.m ], [ 0, %bb.l ] ; 2 uses
+  %.sroa.02.07.i.i.i.i.i.i.i.i.i.i9 = phi i64 [ %i.ba, %bb.m ], [ 0, %bb.l ] ; 3 uses
   %i.ax = phi ptr [ %i.az, %bb.m ], [ %i.as, %bb.l ] ; 2 uses
   %.val.i.i.i.i.i.i.i.i.i.i10 = load i8, ptr %i.ax, align 1, !noalias !135, !noundef !7
   %i.ay = icmp eq i8 %.val.i.i.i.i.i.i.i.i.i.i10, 47
@@ -309,6 +311,8 @@ bb.m:                                             ; preds = %.lr.ph.i.i.i.i.i.i.
   br i1 %i.bb, label %.loopexit.i.i.i.i.i.i.i.i.i11, label %.lr.ph.i.i.i.i.i.i.i.i.i.i8
 
 bb.n:                                             ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i8
+  %3 = icmp ult i64 %.sroa.02.07.i.i.i.i.i.i.i.i.i.i9, %i.ar
+  tail call void @llvm.assume(i1 %3), !noalias !114
   %i.bc = add nuw i64 %.sroa.02.07.i.i.i.i.i.i.i.i.i.i9, 1 ; 2 uses
   %i.bd = sub nuw i64 %i.ar, %i.bc                ; 2 uses
   %i.be = getelementptr inbounds nuw i8, ptr %i.as, i64 %i.bc ; 2 uses
@@ -444,7 +448,7 @@ _RNvYINtNtNtCs8Chj7Szqq0n_4core5slice4iter5SplithNCNvMNtCs8tG85QUCESg_24iceoryx2
   br label %bb.u
 
 bb.u:                                             ; preds = %bb.y, %_RNvYINtNtNtCs8Chj7Szqq0n_4core5slice4iter5SplithNCNvMNtCs8tG85QUCESg_24iceoryx2_bb_system_types4pathNtBP_4Path7entries0ENtNtNtNtB9_4iter6traits8iterator8Iterator3nthBR_.exit.i.i.i.i
-  %i.cs = phi i64 [ %i.dg, %bb.y ], [ %.promoted16.i.i.i.i.i, %_RNvYINtNtNtCs8Chj7Szqq0n_4core5slice4iter5SplithNCNvMNtCs8tG85QUCESg_24iceoryx2_bb_system_types4pathNtBP_4Path7entries0ENtNtNtNtB9_4iter6traits8iterator8Iterator3nthBR_.exit.i.i.i.i ] ; 5 uses
+  %i.cs = phi i64 [ %i.dg, %bb.y ], [ %.promoted16.i.i.i.i.i, %_RNvYINtNtNtCs8Chj7Szqq0n_4core5slice4iter5SplithNCNvMNtCs8tG85QUCESg_24iceoryx2_bb_system_types4pathNtBP_4Path7entries0ENtNtNtNtB9_4iter6traits8iterator8Iterator3nthBR_.exit.i.i.i.i ] ; 6 uses
   %i.ct = phi ptr [ %i.dh, %bb.y ], [ %.promoted15.i.i.i.i.i, %_RNvYINtNtNtCs8Chj7Szqq0n_4core5slice4iter5SplithNCNvMNtCs8tG85QUCESg_24iceoryx2_bb_system_types4pathNtBP_4Path7entries0ENtNtNtNtB9_4iter6traits8iterator8Iterator3nthBR_.exit.i.i.i.i ] ; 7 uses
   %i.cu = phi i8 [ %i.di, %bb.y ], [ %.promoted.i.i.i.i.i, %_RNvYINtNtNtCs8Chj7Szqq0n_4core5slice4iter5SplithNCNvMNtCs8tG85QUCESg_24iceoryx2_bb_system_types4pathNtBP_4Path7entries0ENtNtNtNtB9_4iter6traits8iterator8Iterator3nthBR_.exit.i.i.i.i ]
   call void @llvm.experimental.noalias.scope.decl(metadata !151), !noalias !114
@@ -461,7 +465,7 @@ bb.v:                                             ; preds = %bb.u
   br i1 %i.cx, label %.loopexit.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i.i:                             ; preds = %bb.v, %bb.w
-  %.sroa.02.07.i.i.i.i.i.i.i = phi i64 [ %i.db, %bb.w ], [ 0, %bb.v ] ; 3 uses
+  %.sroa.02.07.i.i.i.i.i.i.i = phi i64 [ %i.db, %bb.w ], [ 0, %bb.v ] ; 4 uses
   %i.cy = phi ptr [ %i.da, %bb.w ], [ %i.ct, %bb.v ] ; 2 uses
   %.val.i.i.i.i.i.i.i = load i8, ptr %i.cy, align 1, !noalias !152, !noundef !7
   %i.cz = icmp eq i8 %.val.i.i.i.i.i.i.i, 47
@@ -474,6 +478,8 @@ bb.w:                                             ; preds = %.lr.ph.i.i.i.i.i.i.
   br i1 %i.dc, label %.loopexit.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i
 
 bb.x:                                             ; preds = %.lr.ph.i.i.i.i.i.i.i
+  %4 = icmp ult i64 %.sroa.02.07.i.i.i.i.i.i.i, %i.cs
+  call void @llvm.assume(i1 %4), !noalias !114
   %i.dd = add nuw i64 %.sroa.02.07.i.i.i.i.i.i.i, 1 ; 2 uses
   %i.de = sub nuw i64 %i.cs, %i.dd                ; 2 uses
   %i.df = getelementptr inbounds nuw i8, ptr %i.ct, i64 %i.dd ; 2 uses
@@ -518,7 +524,7 @@ bb.aa:                                            ; preds = %bb.z
 
 bb.ab:                                            ; preds = %bb.af, %bb.aa
   %i.dl = phi i8 [ %.promoted.i.i.i.i.i.i.i.i, %bb.aa ], [ %i.ea, %bb.af ]
-  %i.dm = phi i64 [ %.promoted15.i.i.i.i.i.i.i.i, %bb.aa ], [ %i.eb, %bb.af ] ; 4 uses
+  %i.dm = phi i64 [ %.promoted15.i.i.i.i.i.i.i.i, %bb.aa ], [ %i.eb, %bb.af ] ; 5 uses
   %i.dn = phi ptr [ %.promoted14.i.i.i.i.i.i.i.i, %bb.aa ], [ %i.ec, %bb.af ] ; 4 uses
   %i.do = phi i8 [ %.promoted.i.i.i.i.i.i.i.i, %bb.aa ], [ %i.ed, %bb.af ]
   %.sroa.01.0.i.i.i.i.i.i.i.i = phi i64 [ %i.dk, %bb.aa ], [ %i.ee, %bb.af ]
@@ -532,7 +538,7 @@ bb.ac:                                            ; preds = %bb.ab
   br i1 %i.dr, label %.loopexit.i.i.i.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i.i.i.i.i:                       ; preds = %bb.ac, %bb.ad
-  %.sroa.02.07.i.i.i.i.i.i.i.i.i.i = phi i64 [ %i.dv, %bb.ad ], [ 0, %bb.ac ] ; 2 uses
+  %.sroa.02.07.i.i.i.i.i.i.i.i.i.i = phi i64 [ %i.dv, %bb.ad ], [ 0, %bb.ac ] ; 3 uses
   %i.ds = phi ptr [ %i.du, %bb.ad ], [ %i.dn, %bb.ac ] ; 2 uses
   %.val.i.i.i.i.i.i.i.i.i.i = load i8, ptr %i.ds, align 1, !noalias !163, !noundef !7
   %i.dt = icmp eq i8 %.val.i.i.i.i.i.i.i.i.i.i, 47
@@ -545,6 +551,8 @@ bb.ad:                                            ; preds = %.lr.ph.i.i.i.i.i.i.
   br i1 %i.dw, label %.loopexit.i.i.i.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.i
 
 bb.ae:                                            ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i
+  %5 = icmp ult i64 %.sroa.02.07.i.i.i.i.i.i.i.i.i.i, %i.dm
+  call void @llvm.assume(i1 %5), !noalias !114
   %i.dx = add nuw i64 %.sroa.02.07.i.i.i.i.i.i.i.i.i.i, 1 ; 2 uses
   %i.dy = sub nuw i64 %i.dm, %i.dx                ; 2 uses
   %i.dz = getelementptr inbounds nuw i8, ptr %i.dn, i64 %i.dx ; 2 uses
@@ -689,7 +697,7 @@ _RNvYINtNtNtCs8Chj7Szqq0n_4core5slice4iter5SplithNCNvMNtCs8tG85QUCESg_24iceoryx2
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.f, %_RNvYINtNtNtCs8Chj7Szqq0n_4core5slice4iter5SplithNCNvMNtCs8tG85QUCESg_24iceoryx2_bb_system_types4pathNtBP_4Path7entries0ENtNtNtNtB9_4iter6traits8iterator8Iterator3nthBR_.exit.i.i.i
-  %i.j = phi i64 [ %i.x, %bb.f ], [ %.promoted16.i.i.i.i, %_RNvYINtNtNtCs8Chj7Szqq0n_4core5slice4iter5SplithNCNvMNtCs8tG85QUCESg_24iceoryx2_bb_system_types4pathNtBP_4Path7entries0ENtNtNtNtB9_4iter6traits8iterator8Iterator3nthBR_.exit.i.i.i ] ; 5 uses
+  %i.j = phi i64 [ %i.x, %bb.f ], [ %.promoted16.i.i.i.i, %_RNvYINtNtNtCs8Chj7Szqq0n_4core5slice4iter5SplithNCNvMNtCs8tG85QUCESg_24iceoryx2_bb_system_types4pathNtBP_4Path7entries0ENtNtNtNtB9_4iter6traits8iterator8Iterator3nthBR_.exit.i.i.i ] ; 6 uses
   %i.k = phi ptr [ %i.y, %bb.f ], [ %.promoted15.i.i.i.i, %_RNvYINtNtNtCs8Chj7Szqq0n_4core5slice4iter5SplithNCNvMNtCs8tG85QUCESg_24iceoryx2_bb_system_types4pathNtBP_4Path7entries0ENtNtNtNtB9_4iter6traits8iterator8Iterator3nthBR_.exit.i.i.i ] ; 7 uses
   %i.l = phi i8 [ %i.z, %bb.f ], [ %.promoted.i.i.i.i, %_RNvYINtNtNtCs8Chj7Szqq0n_4core5slice4iter5SplithNCNvMNtCs8tG85QUCESg_24iceoryx2_bb_system_types4pathNtBP_4Path7entries0ENtNtNtNtB9_4iter6traits8iterator8Iterator3nthBR_.exit.i.i.i ]
   call void @llvm.experimental.noalias.scope.decl(metadata !212)
@@ -706,7 +714,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.o, label %.loopexit.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i:                               ; preds = %bb.c, %bb.d
-  %.sroa.02.07.i.i.i.i.i.i = phi i64 [ %i.s, %bb.d ], [ 0, %bb.c ] ; 3 uses
+  %.sroa.02.07.i.i.i.i.i.i = phi i64 [ %i.s, %bb.d ], [ 0, %bb.c ] ; 4 uses
   %i.p = phi ptr [ %i.r, %bb.d ], [ %i.k, %bb.c ] ; 2 uses
   %.val.i.i.i.i.i.i = load i8, ptr %i.p, align 1, !noalias !213, !noundef !7
   %i.q = icmp eq i8 %.val.i.i.i.i.i.i, 47
@@ -719,6 +727,8 @@ bb.d:                                             ; preds = %.lr.ph.i.i.i.i.i.i
   br i1 %i.t, label %.loopexit.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i
 
 bb.e:                                             ; preds = %.lr.ph.i.i.i.i.i.i
+  %2 = icmp ult i64 %.sroa.02.07.i.i.i.i.i.i, %i.j
+  call void @llvm.assume(i1 %2)
   %i.u = add nuw i64 %.sroa.02.07.i.i.i.i.i.i, 1  ; 2 uses
   %i.v = sub nuw i64 %i.j, %i.u                   ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %i.k, i64 %i.u ; 2 uses
@@ -767,7 +777,7 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.m, %bb.h
   %i.af = phi i8 [ %.promoted.i.i.i.i.i.i.i, %bb.h ], [ %i.au, %bb.m ]
-  %i.ag = phi i64 [ %.promoted15.i.i.i.i.i.i.i, %bb.h ], [ %i.av, %bb.m ] ; 4 uses
+  %i.ag = phi i64 [ %.promoted15.i.i.i.i.i.i.i, %bb.h ], [ %i.av, %bb.m ] ; 5 uses
   %i.ah = phi ptr [ %.promoted14.i.i.i.i.i.i.i, %bb.h ], [ %i.aw, %bb.m ] ; 4 uses
   %i.ai = phi i8 [ %.promoted.i.i.i.i.i.i.i, %bb.h ], [ %i.ax, %bb.m ]
   %.sroa.01.0.i.i.i.i.i.i.i = phi i64 [ %i.ac, %bb.h ], [ %i.ay, %bb.m ]
@@ -781,7 +791,7 @@ bb.j:                                             ; preds = %bb.i
   br i1 %i.al, label %.loopexit.i.i.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i.i.i.i:                         ; preds = %bb.j, %bb.k
-  %.sroa.02.07.i.i.i.i.i.i.i.i.i = phi i64 [ %i.ap, %bb.k ], [ 0, %bb.j ] ; 2 uses
+  %.sroa.02.07.i.i.i.i.i.i.i.i.i = phi i64 [ %i.ap, %bb.k ], [ 0, %bb.j ] ; 3 uses
   %i.am = phi ptr [ %i.ao, %bb.k ], [ %i.ah, %bb.j ] ; 2 uses
   %.val.i.i.i.i.i.i.i.i.i = load i8, ptr %i.am, align 1, !noalias !224, !noundef !7
   %i.an = icmp eq i8 %.val.i.i.i.i.i.i.i.i.i, 47
@@ -794,6 +804,8 @@ bb.k:                                             ; preds = %.lr.ph.i.i.i.i.i.i.
   br i1 %i.aq, label %.loopexit.i.i.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i
 
 bb.l:                                             ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i
+  %3 = icmp ult i64 %.sroa.02.07.i.i.i.i.i.i.i.i.i, %i.ag
+  tail call void @llvm.assume(i1 %3)
   %i.ar = add nuw i64 %.sroa.02.07.i.i.i.i.i.i.i.i.i, 1 ; 2 uses
   %i.as = sub nuw i64 %i.ag, %i.ar                ; 2 uses
   %i.at = getelementptr inbounds nuw i8, ptr %i.ah, i64 %i.ar ; 2 uses

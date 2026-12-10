@@ -65,12 +65,15 @@ bb.c:                                             ; preds = %.lr.ph95
 
 .lr.ph35.preheader.i:                             ; preds = %.lr.ph.i, %.lr.ph.i.preheader
   %.02232.i.lcssa = phi ptr [ %.03150, %.lr.ph.i.preheader ], [ %i.af, %.lr.ph.i ] ; 2 uses
-  %.02331.i.lcssa = phi i32 [ %i.q, %.lr.ph.i.preheader ], [ %i.ag, %.lr.ph.i ]
-  %3 = tail call i32 @llvm.umax.i32(i32 %.02331.i.lcssa, i32 1)
-  %4 = shl nuw nsw i32 %3, 1
-  %i.t = zext nneg i32 %4 to i64                  ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %.02232.i.lcssa, i8 0, i64 %i.t, i1 false), !tbaa !14
-  %scevgep.i = getelementptr i8, ptr %.02232.i.lcssa, i64 %i.t
+  %.02331.i.lcssa = phi i32 [ %i.q, %.lr.ph.i.preheader ], [ %i.ag, %.lr.ph.i ] ; 2 uses
+  %3 = shl nuw nsw i32 %.02331.i.lcssa, 1
+  %4 = zext nneg i32 %3 to i64
+  tail call void @llvm.memset.p0.i64(ptr align 1 %.02232.i.lcssa, i8 0, i64 range(i64 0, 7) %4, i1 false), !tbaa !14
+  %5 = add nsw i32 %.02331.i.lcssa, -1
+  %i.t = zext nneg i32 %5 to i64
+  %6 = shl nuw nsw i64 %i.t, 1
+  %7 = getelementptr i8, ptr %.02232.i.lcssa, i64 %6
+  %scevgep.i = getelementptr i8, ptr %7, i64 2
   br label %CodeRepeatedZeros.exit
 
 .lr.ph47:                                         ; preds = %.lr.ph.i.preheader, %.lr.ph.i
@@ -104,7 +107,7 @@ bb.f:                                             ; preds = %bb.e
 .lr.ph.i:                                         ; preds = %bb.e
   %i.ae = getelementptr inbounds nuw i8, ptr %.02232.i45, i64 1
   store i8 127, ptr %i.ae, align 1, !tbaa !32
-  %i.af = getelementptr i8, ptr %.02232.i45, i64 2 ; 2 uses
+  %i.af = getelementptr inbounds nuw i8, ptr %.02232.i45, i64 2 ; 2 uses
   %i.ag = add nsw i32 %.02331.i46, -138           ; 2 uses
   %i.ah = icmp slt i32 %.02331.i46, 141
   br i1 %i.ah, label %.lr.ph35.preheader.i, label %.lr.ph47

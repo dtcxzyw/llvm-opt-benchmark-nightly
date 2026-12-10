@@ -205,6 +205,7 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 ; Function Attrs: nounwind uwtable
 define internal fastcc range(i32 -3, 2) i32 @globexp1(ptr noundef nonnull %0, ptr nofree noundef captures(none) %1, ptr nofree noundef nonnull captures(none) %2) unnamed_addr #0 {
 bb.a:
+  %3 = ptrtoaddr ptr %0 to i64
   %i.a = alloca [4096 x i16], align 16            ; 7 uses
   %i.b = load i16, ptr %0, align 2, !tbaa !27
   %i.c = icmp eq i16 %i.b, 123
@@ -230,9 +231,7 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.u
 
 bb.e:                                             ; preds = %.preheader93, %bb.f
-  %indvars.iv = phi ptr [ %scevgep, %bb.f ], [ %i.a, %.preheader93 ] ; 2 uses
-  %indvar = phi i64 [ %indvar.next, %bb.f ], [ 0, %.preheader93 ] ; 2 uses
-  %.04.i = phi ptr [ %i.m, %bb.f ], [ %0, %.preheader93 ] ; 4 uses
+  %.04.i = phi ptr [ %i.m, %bb.f ], [ %0, %.preheader93 ] ; 5 uses
   %i.k = load i16, ptr %.04.i, align 2, !tbaa !27 ; 2 uses
   %i.l = icmp eq i16 %i.k, 123
   br i1 %i.l, label %g_strchr.exit, label %bb.f
@@ -240,8 +239,6 @@ bb.e:                                             ; preds = %.preheader93, %bb.f
 bb.f:                                             ; preds = %bb.e
   %i.m = getelementptr inbounds nuw i8, ptr %.04.i, i64 2
   %.not.i = icmp eq i16 %i.k, 0
-  %indvar.next = add i64 %indvar, 1
-  %scevgep = getelementptr i8, ptr %indvars.iv, i64 2
   br i1 %.not.i, label %bb.t, label %bb.e, !llvm.loop !0
 
 g_strchr.exit:                                    ; preds = %bb.e
@@ -250,12 +247,17 @@ g_strchr.exit:                                    ; preds = %bb.e
   br i1 %.not.i1635, label %._crit_edge, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %g_strchr.exit
-  %3 = shl i64 %indvar, 1
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr nonnull align 2 %0, i64 %3, i1 false), !tbaa !27
+  %.04.i.lcssa56 = ptrtoaddr ptr %.04.i to i64
+  %4 = add i64 %.04.i.lcssa56, -2
+  %5 = sub i64 %4, %3
+  %6 = and i64 %5, -2
+  %7 = add i64 %6, 2                              ; 2 uses
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr nonnull align 2 %0, i64 %7, i1 false), !tbaa !27
+  %scevgep = getelementptr i8, ptr %i.a, i64 %7
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %.lr.ph.preheader, %g_strchr.exit
-  %.069.i.lcssa = phi ptr [ %i.a, %g_strchr.exit ], [ %indvars.iv, %.lr.ph.preheader ] ; 8 uses
+  %.069.i.lcssa = phi ptr [ %i.a, %g_strchr.exit ], [ %scevgep, %.lr.ph.preheader ] ; 8 uses
   %.069.i.lcssa77 = ptrtoaddr ptr %.069.i.lcssa to i64
   store i16 0, ptr %.069.i.lcssa, align 2, !tbaa !27
   %i.n = getelementptr inbounds nuw i8, ptr %.04.i, i64 2 ; 4 uses

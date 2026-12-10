@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.h, %bb.b
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.g, %bb.c
-  %i.o = phi i64 [ %i.ab, %bb.g ], [ %.promoted16.i.i.i.i.i.i.i.i.i.i.i, %bb.c ] ; 5 uses
+  %i.o = phi i64 [ %i.ab, %bb.g ], [ %.promoted16.i.i.i.i.i.i.i.i.i.i.i, %bb.c ] ; 6 uses
   %i.p = phi ptr [ %i.ac, %bb.g ], [ %.promoted15.i.i.i.i.i.i.i.i.i.i.i, %bb.c ] ; 7 uses
   %i.q = phi i8 [ %i.ad, %bb.g ], [ %.promoted.i.i.i.i.i.i.i.i.i.i.i, %bb.c ]
   call void @llvm.experimental.noalias.scope.decl(metadata !3458)
@@ -222,7 +222,7 @@ bb.e:                                             ; preds = %bb.d
   br i1 %i.t, label %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i:                 ; preds = %bb.e, %_RNCNvXsf_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_5SplithNtNtBb_3str17IsAsciiWhitespaceENtNtNtNtBb_4iter6traits8iterator8Iterator4next0Cs1qcNTItuk7F_13glyphs_reader.exit.i.i.i.i.i.i.i.i.i.i.i.i.i
-  %.sroa.02.08.i.i.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %i.w, %_RNCNvXsf_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_5SplithNtNtBb_3str17IsAsciiWhitespaceENtNtNtNtBb_4iter6traits8iterator8Iterator4next0Cs1qcNTItuk7F_13glyphs_reader.exit.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ 0, %bb.e ] ; 3 uses
+  %.sroa.02.08.i.i.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %i.w, %_RNCNvXsf_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_5SplithNtNtBb_3str17IsAsciiWhitespaceENtNtNtNtBb_4iter6traits8iterator8Iterator4next0Cs1qcNTItuk7F_13glyphs_reader.exit.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ 0, %bb.e ] ; 4 uses
   %i.u = phi ptr [ %i.v, %_RNCNvXsf_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_5SplithNtNtBb_3str17IsAsciiWhitespaceENtNtNtNtBb_4iter6traits8iterator8Iterator4next0Cs1qcNTItuk7F_13glyphs_reader.exit.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.p, %bb.e ] ; 2 uses
   %.val.i.i.i.i.i.i.i.i.i.i.i.i.i = load i8, ptr %i.u, align 1, !noalias !3459, !noundef !4
   switch i8 %.val.i.i.i.i.i.i.i.i.i.i.i.i.i, label %_RNCNvXsf_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_5SplithNtNtBb_3str17IsAsciiWhitespaceENtNtNtNtBb_4iter6traits8iterator8Iterator4next0Cs1qcNTItuk7F_13glyphs_reader.exit.i.i.i.i.i.i.i.i.i.i.i.i.i [
@@ -240,6 +240,8 @@ _RNCNvXsf_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_5SplithNtNtBb_3str17IsAsciiWhi
   br i1 %i.x, label %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i
 
 bb.f:                                             ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i
+  %1 = icmp ult i64 %.sroa.02.08.i.i.i.i.i.i.i.i.i.i.i.i.i, %i.o
+  call void @llvm.assume(i1 %1)
   %i.y = add nuw i64 %.sroa.02.08.i.i.i.i.i.i.i.i.i.i.i.i.i, 1 ; 2 uses
   %i.z = sub nuw i64 %i.o, %i.y                   ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %i.p, i64 %i.y ; 2 uses
@@ -330,7 +332,7 @@ bb.m:                                             ; preds = %bb.r, %bb.l
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.q, %bb.m
-  %i.ar = phi i64 [ %i.be, %bb.q ], [ %.promoted16.i.i.i.i.i.i.i29.i.i.i.i, %bb.m ] ; 5 uses
+  %i.ar = phi i64 [ %i.be, %bb.q ], [ %.promoted16.i.i.i.i.i.i.i29.i.i.i.i, %bb.m ] ; 6 uses
   %i.as = phi ptr [ %i.bf, %bb.q ], [ %.promoted15.i.i.i.i.i.i.i28.i.i.i.i, %bb.m ] ; 7 uses
   %i.at = phi i8 [ %i.bg, %bb.q ], [ %.promoted.i.i.i.i.i.i.i27.i.i.i.i, %bb.m ]
   call void @llvm.experimental.noalias.scope.decl(metadata !3476)
@@ -347,7 +349,7 @@ bb.o:                                             ; preds = %bb.n
   br i1 %i.aw, label %.loopexit.i.i.i.i.i.i.i.i40.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i30.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i.i.i.i30.i.i.i.i:               ; preds = %bb.o, %_RNCNvXsf_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_5SplithNtNtBb_3str17IsAsciiWhitespaceENtNtNtNtBb_4iter6traits8iterator8Iterator4next0Cs1qcNTItuk7F_13glyphs_reader.exit.i.i.i.i.i.i.i.i.i39.i.i.i.i
-  %.sroa.02.08.i.i.i.i.i.i.i.i.i31.i.i.i.i = phi i64 [ %i.az, %_RNCNvXsf_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_5SplithNtNtBb_3str17IsAsciiWhitespaceENtNtNtNtBb_4iter6traits8iterator8Iterator4next0Cs1qcNTItuk7F_13glyphs_reader.exit.i.i.i.i.i.i.i.i.i39.i.i.i.i ], [ 0, %bb.o ] ; 3 uses
+  %.sroa.02.08.i.i.i.i.i.i.i.i.i31.i.i.i.i = phi i64 [ %i.az, %_RNCNvXsf_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_5SplithNtNtBb_3str17IsAsciiWhitespaceENtNtNtNtBb_4iter6traits8iterator8Iterator4next0Cs1qcNTItuk7F_13glyphs_reader.exit.i.i.i.i.i.i.i.i.i39.i.i.i.i ], [ 0, %bb.o ] ; 4 uses
   %i.ax = phi ptr [ %i.ay, %_RNCNvXsf_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_5SplithNtNtBb_3str17IsAsciiWhitespaceENtNtNtNtBb_4iter6traits8iterator8Iterator4next0Cs1qcNTItuk7F_13glyphs_reader.exit.i.i.i.i.i.i.i.i.i39.i.i.i.i ], [ %i.as, %bb.o ] ; 2 uses
   %.val.i.i.i.i.i.i.i.i.i32.i.i.i.i = load i8, ptr %i.ax, align 1, !noalias !3477, !noundef !4
   switch i8 %.val.i.i.i.i.i.i.i.i.i32.i.i.i.i, label %_RNCNvXsf_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_5SplithNtNtBb_3str17IsAsciiWhitespaceENtNtNtNtBb_4iter6traits8iterator8Iterator4next0Cs1qcNTItuk7F_13glyphs_reader.exit.i.i.i.i.i.i.i.i.i39.i.i.i.i [
@@ -365,6 +367,8 @@ _RNCNvXsf_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_5SplithNtNtBb_3str17IsAsciiWhi
   br i1 %i.ba, label %.loopexit.i.i.i.i.i.i.i.i40.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i30.i.i.i.i
 
 bb.p:                                             ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i30.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i30.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i30.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i30.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i30.i.i.i.i
+  %2 = icmp ult i64 %.sroa.02.08.i.i.i.i.i.i.i.i.i31.i.i.i.i, %i.ar
+  call void @llvm.assume(i1 %2)
   %i.bb = add nuw i64 %.sroa.02.08.i.i.i.i.i.i.i.i.i31.i.i.i.i, 1 ; 2 uses
   %i.bc = sub nuw i64 %i.ar, %i.bb                ; 2 uses
   %i.bd = getelementptr inbounds nuw i8, ptr %i.as, i64 %i.bb ; 2 uses

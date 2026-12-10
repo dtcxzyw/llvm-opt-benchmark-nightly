@@ -204,7 +204,6 @@ bb.r:                                             ; preds = %bb.n
   store i8 %i.r, ptr %i.cm, align 8, !tbaa !38
   %i.cn = getelementptr inbounds nuw i8, ptr %i.ak, i64 25
   store i8 0, ptr %i.cn, align 1, !tbaa !53
-  %3 = zext nneg i32 %.0205.lcssa to i64
   br i1 %i.ab, label %bb.s, label %bb.t
 
 bb.s:                                             ; preds = %bb.r
@@ -218,10 +217,14 @@ bb.t:                                             ; preds = %bb.r
 
 bb.u:                                             ; preds = %bb.t, %bb.s
   %.not223271 = icmp eq i32 %.0205.lcssa, 0
-  br i1 %.not223271, label %.critedge232, label %.lr.ph273
+  br i1 %.not223271, label %.critedge232, label %.lr.ph273.preheader
 
-.lr.ph273:                                        ; preds = %bb.u, %bb.v
-  %indvars.iv308 = phi i64 [ %indvars.iv.next309, %bb.v ], [ %3, %bb.u ] ; 5 uses
+.lr.ph273.preheader:                              ; preds = %bb.u
+  %3 = sext i32 %.0205.lcssa to i64
+  br label %.lr.ph273
+
+.lr.ph273:                                        ; preds = %.lr.ph273.preheader, %bb.v
+  %indvars.iv308 = phi i64 [ %3, %.lr.ph273.preheader ], [ %indvars.iv.next309, %bb.v ] ; 5 uses
   %i.cp = getelementptr inbounds [8 x i8], ptr %i.a, i64 %indvars.iv308
   %i.cq = load ptr, ptr %i.cp, align 8, !tbaa !36 ; 11 uses
   %i.cr = getelementptr inbounds nuw i8, ptr %i.cq, i64 25 ; 8 uses

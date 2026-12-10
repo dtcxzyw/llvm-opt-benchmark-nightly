@@ -204,6 +204,7 @@ _ZNK6vectorIS_I8rationalLb1EjELb1EjE5emptyEv.exit.i30.lr.ph: ; preds = %_ZNK6vec
   %i.as = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 4 uses
   %i.at = getelementptr inbounds nuw i8, ptr %4, i64 20 ; 3 uses
   %i.au = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 3 uses
+  %5 = and i64 %indvars.iv83, 4294967295
   br label %_ZNK6vectorIS_I8rationalLb1EjELb1EjE5emptyEv.exit.i30
 
 bb.g:                                             ; preds = %_ZNK2lp14general_matrix12column_countEv.exit
@@ -353,7 +354,7 @@ bb.p:                                             ; preds = %_ZN8rationalD2Ev.ex
 
 _ZNK6vectorIS_I8rationalLb1EjELb1EjE5emptyEv.exit.i30: ; preds = %_ZNK6vectorIS_I8rationalLb1EjELb1EjE5emptyEv.exit.i30.lr.ph, %.critedge
   %i.dc = phi ptr [ %i.ae, %_ZNK6vectorIS_I8rationalLb1EjELb1EjE5emptyEv.exit.i30.lr.ph ], [ %i.fb, %.critedge ] ; 4 uses
-  %indvars.iv57 = phi i64 [ %indvars.iv83, %_ZNK6vectorIS_I8rationalLb1EjELb1EjE5emptyEv.exit.i30.lr.ph ], [ %indvars.iv.next58, %.critedge ] ; 3 uses
+  %indvars.iv57 = phi i64 [ %5, %_ZNK6vectorIS_I8rationalLb1EjELb1EjE5emptyEv.exit.i30.lr.ph ], [ %indvars.iv.next58, %.critedge ] ; 3 uses
   %i.dd = getelementptr inbounds i8, ptr %i.dc, i64 -4
   %i.de = load i32, ptr %i.dd, align 4, !tbaa !52
   %i.df = icmp eq i32 %i.de, 0

@@ -204,10 +204,9 @@ bb.z:                                             ; preds = %.lr.ph116
   br i1 %.not121, label %._crit_edge, label %.lr.ph119.preheader
 
 .lr.ph119.preheader:                              ; preds = %.critedge
-  %i.fl = add nsw i64 %i.fi, -1
+  %i.fl = add nuw i64 %i.fi, %i.fj
   %xtraiter = and i64 %i.fk, 1
-  %7 = sub nsw i64 0, %i.fj
-  %i.fm = icmp eq i64 %i.fl, %7
+  %i.fm = icmp eq i64 %i.fl, 1
   br i1 %i.fm, label %.lr.ph119.epil.preheader, label %.lr.ph119.preheader.new
 
 .lr.ph119.preheader.new:                          ; preds = %.lr.ph119.preheader

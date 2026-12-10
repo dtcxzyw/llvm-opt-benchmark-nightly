@@ -204,7 +204,7 @@ lv_obj_get_parent.exit.i:                         ; preds = %bb.c
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.e, %.lr.ph.i
-  %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %bb.e ] ; 5 uses
+  %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %bb.e ] ; 4 uses
   %i.m = getelementptr inbounds nuw [8 x i8], ptr %i.l, i64 %indvars.iv.i
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !41
   %i.o = icmp eq ptr %i.n, %0
@@ -222,9 +222,9 @@ bb.e:                                             ; preds = %bb.d
   br label %.preheader13.i
 
 .lr.ph.split.split:                               ; preds = %bb.d
-  %i.p = trunc nuw nsw i64 %indvars.iv.i to i32
-  %i.q = zext i16 %i.k to i32                     ; 2 uses
-  %i.r = add nsw i32 %i.q, -2
+  %i.p = trunc i64 %indvars.iv.i to i32           ; 2 uses
+  %i.q = zext i16 %i.k to i32
+  %i.r = add nsw i32 %i.q, -2                     ; 2 uses
   %.not4765 = icmp slt i32 %i.r, %i.p
   br i1 %.not4765, label %.split, label %.lr.ph67
 
@@ -233,10 +233,8 @@ bb.e:                                             ; preds = %bb.d
   %scevgep = getelementptr nuw i8, ptr %i.l, i64 %i.s
   %i.t = getelementptr nuw i8, ptr %i.l, i64 %i.s
   %scevgep76 = getelementptr nuw i8, ptr %i.t, i64 8
-  %2 = trunc i64 %indvars.iv.i to i32
-  %reass.sub = sub i32 %i.q, %2
-  %3 = add i32 %reass.sub, -2
-  %i.u = zext i32 %3 to i64
+  %reass.sub = sub i32 %i.r, %i.p
+  %i.u = zext i32 %reass.sub to i64
   %i.v = shl nuw nsw i64 %i.u, 3
   %i.w = add nuw nsw i64 %i.v, 8
   tail call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %scevgep, ptr noundef nonnull align 8 dereferenceable(1) %scevgep76, i64 %i.w, i1 false), !tbaa !41

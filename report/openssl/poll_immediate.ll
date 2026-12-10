@@ -114,10 +114,11 @@ ossl_time_from_timeval.exit35.split.preheader:    ; preds = %ossl_time_from_time
   %i.al = phi ptr [ %i.r, %ossl_time_from_timeval.exit35.thread211 ], [ %i.ai, %ossl_time_from_timeval.exit35 ]
   %i.am = phi ptr [ %i.q, %ossl_time_from_timeval.exit35.thread211 ], [ %i.ah, %ossl_time_from_timeval.exit35 ]
   %.sroa.07.0.fr215 = phi i64 [ -1, %ossl_time_from_timeval.exit35.thread211 ], [ %.sroa.07.0.fr, %ossl_time_from_timeval.exit35 ] ; 2 uses
-  %i.an = add i64 %1, -1                          ; 3 uses
-  %i.ao = add i64 %1, -2                          ; 3 uses
-  %i.ap = add i64 %1, -1                          ; 2 uses
-  %i.aq = add i64 %1, -2                          ; 2 uses
+  %11 = add i64 %1, -2
+  %i.an = add i64 %1, -2
+  %i.ao = add i64 %1, -2
+  %i.ap = add i64 %1, -2
+  %i.aq = add i64 %1, -2
   br label %ossl_time_from_timeval.exit35.split
 
 ossl_time_from_timeval.exit35.split.us:           ; preds = %bb.g, %ossl_time_from_timeval.exit35
@@ -520,9 +521,10 @@ poll_translate_ssl_quic.exit.thread.i.i:          ; preds = %bb.am, %bb.ak, %pol
   br i1 %i.ik, label %.lr.ph210.i.i.preheader, label %.loopexit.i.i
 
 .lr.ph210.i.i.preheader:                          ; preds = %poll_translate_ssl_quic.exit.thread.i.i
-  %11 = sub i64 %i.ap, %.0107200.i.i
-  %i.il = sub i64 %i.aq, %.0107200.i.i
-  %xtraiter477 = and i64 %11, 7                   ; 2 uses
+  %12 = xor i64 %.0107200.i.i, -1
+  %13 = add i64 %1, %12
+  %i.il = sub i64 %i.ap, %.0107200.i.i
+  %xtraiter477 = and i64 %13, 7                   ; 2 uses
   %lcmp.mod478.not = icmp eq i64 %xtraiter477, 0
   br i1 %lcmp.mod478.not, label %.lr.ph210.i.i.prol.loopexit, label %.lr.ph210.i.i.prol
 
@@ -603,9 +605,10 @@ bb.au:                                            ; preds = %bb.at
   br i1 %i.jr, label %.lr.ph207.i.i.preheader, label %.lr.ph.i.preheader.i.i
 
 .lr.ph207.i.i.preheader:                          ; preds = %bb.au
-  %12 = sub i64 %i.an, %.0107200.i.i
+  %14 = xor i64 %.0107200.i.i, -1
+  %15 = add i64 %1, %14
   %i.js = sub i64 %i.ao, %.0107200.i.i
-  %xtraiter474 = and i64 %12, 7                   ; 2 uses
+  %xtraiter474 = and i64 %15, 7                   ; 2 uses
   %lcmp.mod475.not = icmp eq i64 %xtraiter474, 0
   br i1 %lcmp.mod475.not, label %.lr.ph207.i.i.prol.loopexit, label %.lr.ph207.i.i.prol
 
@@ -706,9 +709,10 @@ bb.ay:                                            ; preds = %bb.aa
   br i1 %i.lo, label %.lr.ph205.i.i.preheader, label %.loopexit.i.i
 
 .lr.ph205.i.i.preheader:                          ; preds = %bb.ay
-  %13 = sub i64 %i.an, %.0107200.i.i
-  %i.lp = sub i64 %i.ao, %.0107200.i.i
-  %xtraiter461 = and i64 %13, 7                   ; 2 uses
+  %16 = xor i64 %.0107200.i.i, -1
+  %17 = add i64 %1, %16
+  %i.lp = sub i64 %i.an, %.0107200.i.i
+  %xtraiter461 = and i64 %17, 7                   ; 2 uses
   %lcmp.mod462.not = icmp eq i64 %xtraiter461, 0
   br i1 %lcmp.mod462.not, label %.lr.ph205.i.i.prol.loopexit, label %.lr.ph205.i.i.prol
 
@@ -785,9 +789,10 @@ bb.az:                                            ; preds = %bb.y
   br i1 %i.mt, label %.lr.ph.i.i.preheader, label %.loopexit.i.i
 
 .lr.ph.i.i.preheader:                             ; preds = %bb.az
-  %14 = sub i64 %i.an, %.0107200.i.i
-  %i.mu = sub i64 %i.ao, %.0107200.i.i
-  %xtraiter = and i64 %14, 7                      ; 2 uses
+  %18 = xor i64 %.0107200.i.i, -1
+  %19 = add i64 %1, %18
+  %i.mu = sub i64 %11, %.0107200.i.i
+  %xtraiter = and i64 %19, 7                      ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.prol.loopexit, label %.lr.ph.i.i.prol
 
@@ -865,9 +870,10 @@ bb.ba:                                            ; preds = %bb.y
   br i1 %i.nz, label %.lr.ph213.i.i.preheader, label %.loopexit.i.i
 
 .lr.ph213.i.i.preheader:                          ; preds = %bb.ba
-  %15 = sub i64 %i.ap, %.0107200.i.i
+  %20 = xor i64 %.0107200.i.i, -1
+  %21 = add i64 %1, %20
   %i.oa = sub i64 %i.aq, %.0107200.i.i
-  %xtraiter490 = and i64 %15, 7                   ; 2 uses
+  %xtraiter490 = and i64 %21, 7                   ; 2 uses
   %lcmp.mod491.not = icmp eq i64 %xtraiter490, 0
   br i1 %lcmp.mod491.not, label %.lr.ph213.i.i.prol.loopexit, label %.lr.ph213.i.i.prol
 

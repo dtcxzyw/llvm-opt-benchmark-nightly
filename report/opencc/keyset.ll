@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
   %i.k = or i1 %i.g, %i.j
   %i.l = extractvalue { i64, i1 } %i.i, 0
   %i.m = select i1 %i.k, i64 -1, i64 %i.l
-  %i.n = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %i.m) #16 ; 2 uses
+  %i.n = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %i.m) #15 ; 2 uses
   store i64 %spec.select, ptr %i.n, align 8
   %i.o = getelementptr i8, ptr %i.n, i64 8        ; 5 uses
   %i.p = icmp eq i64 %spec.select, 0
@@ -277,7 +277,7 @@ bb.c:                                             ; preds = %._crit_edge.thread,
   br i1 %.not.i.i.i, label %_ZNSt10unique_ptrIA_N6marisa3KeyESt14default_deleteIS2_EED2Ev.exit.i.i, label %_ZNKSt14default_deleteIA_N6marisa3KeyEEclIS1_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS2_EE5valueEvE4typeEPS6_.exit.i.i.i
 
 _ZNKSt14default_deleteIA_N6marisa3KeyEEclIS1_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS2_EE5valueEvE4typeEPS6_.exit.i.i.i: ; preds = %.preheader.i.i
-  tail call void @_ZdaPv(ptr noundef nonnull %i.ac) #17
+  tail call void @_ZdaPv(ptr noundef nonnull %i.ac) #16
   br label %_ZNSt10unique_ptrIA_N6marisa3KeyESt14default_deleteIS2_EED2Ev.exit.i.i
 
 _ZNSt10unique_ptrIA_N6marisa3KeyESt14default_deleteIS2_EED2Ev.exit.i.i: ; preds = %_ZNKSt14default_deleteIA_N6marisa3KeyEEclIS1_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS2_EE5valueEvE4typeEPS6_.exit.i.i.i, %.preheader.i.i
@@ -286,7 +286,7 @@ _ZNSt10unique_ptrIA_N6marisa3KeyESt14default_deleteIS2_EED2Ev.exit.i.i: ; preds 
 
 _ZNKSt14default_deleteIA_St10unique_ptrIA_N6marisa3KeyES_IS3_EEEclIS5_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS6_EE5valueEvE4typeEPSA_.exit.i: ; preds = %_ZNSt10unique_ptrIA_N6marisa3KeyESt14default_deleteIS2_EED2Ev.exit.i.i, %bb.c
   %i.ae = add i64 %.idx.i.i, 8
-  tail call void @_ZdaPvm(ptr noundef nonnull %i.w, i64 noundef %i.ae) #17
+  tail call void @_ZdaPvm(ptr noundef nonnull %i.w, i64 noundef %i.ae) #16
   br label %_ZNSt10unique_ptrIA_S_IA_N6marisa3KeyESt14default_deleteIS2_EES3_IS6_EED2Ev.exit
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader24, %.lr.ph
@@ -308,7 +308,7 @@ _ZNKSt14default_deleteIA_St10unique_ptrIA_N6marisa3KeyES_IS3_EEEclIS5_EENSt9enab
   br label %bb.c
 
 _ZNSt10unique_ptrIA_S_IA_N6marisa3KeyESt14default_deleteIS2_EES3_IS6_EED2Ev.exit: ; preds = %_ZNKSt14default_deleteIA_St10unique_ptrIA_N6marisa3KeyES_IS3_EEEclIS5_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS6_EE5valueEvE4typeEPSA_.exit.i, %._crit_edge, %bb.a
-  %i.al = tail call noalias noundef nonnull dereferenceable(4096) ptr @_Znam(i64 noundef 4096) #16 ; 2 uses
+  %i.al = tail call noalias noundef nonnull dereferenceable(4096) ptr @_Znam(i64 noundef 4096) #15 ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(4096) %i.al, i8 0, i64 4096, i1 false), !tbaa !8
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.an = load i64, ptr %i.a, align 8, !tbaa !30  ; 2 uses
@@ -322,7 +322,7 @@ _ZNSt10unique_ptrIA_S_IA_N6marisa3KeyESt14default_deleteIS2_EES3_IS6_EED2Ev.exit
   br i1 %.not.i9, label %_ZNSt10unique_ptrIA_N6marisa3KeyESt14default_deleteIS2_EED2Ev.exit, label %_ZNKSt14default_deleteIA_N6marisa3KeyEEclIS1_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS2_EE5valueEvE4typeEPS6_.exit.i
 
 _ZNKSt14default_deleteIA_N6marisa3KeyEEclIS1_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS2_EE5valueEvE4typeEPS6_.exit.i: ; preds = %_ZNSt10unique_ptrIA_S_IA_N6marisa3KeyESt14default_deleteIS2_EES3_IS6_EED2Ev.exit
-  tail call void @_ZdaPv(ptr noundef nonnull %i.ar) #17
+  tail call void @_ZdaPv(ptr noundef nonnull %i.ar) #16
   br label %_ZNSt10unique_ptrIA_N6marisa3KeyESt14default_deleteIS2_EED2Ev.exit
 
 _ZNSt10unique_ptrIA_N6marisa3KeyESt14default_deleteIS2_EED2Ev.exit: ; preds = %_ZNSt10unique_ptrIA_S_IA_N6marisa3KeyESt14default_deleteIS2_EES3_IS6_EED2Ev.exit, %_ZNKSt14default_deleteIA_N6marisa3KeyEEclIS1_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS2_EE5valueEvE4typeEPS6_.exit.i
@@ -333,27 +333,34 @@ _ZNSt10unique_ptrIA_N6marisa3KeyESt14default_deleteIS2_EED2Ev.exit: ; preds = %_
 define void @_ZN6marisa6Keyset9push_backEPKc(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(104) %0, ptr nofree noundef readonly captures(address_is_null) %1) local_unnamed_addr #1 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = icmp eq ptr %1, null
-  br i1 %i.a, label %bb.b, label %.preheader.preheader
-
-.preheader.preheader:                             ; preds = %bb.a
-  %strlen = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %1)
-  tail call void @_ZN6marisa6Keyset9push_backEPKcmf(ptr noundef nonnull align 8 dereferenceable(104) %0, ptr noundef nonnull %1, i64 noundef %strlen, float noundef 1.000000e+00)
-  ret void
+  br i1 %i.a, label %bb.b, label %.preheader
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = tail call ptr @__cxa_allocate_exception(i64 16) #18 ; 3 uses
+  %i.b = tail call ptr @__cxa_allocate_exception(i64 16) #17 ; 3 uses
   invoke void @_ZNSt16invalid_argumentC1EPKc(ptr noundef nonnull align 8 dereferenceable(16) %i.b, ptr noundef nonnull @.str)
           to label %bb.c unwind label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @__cxa_throw(ptr nonnull %i.b, ptr nonnull @_ZTISt16invalid_argument, ptr nonnull @_ZNSt16invalid_argumentD1Ev) #19
+  tail call void @__cxa_throw(ptr nonnull %i.b, ptr nonnull @_ZTISt16invalid_argument, ptr nonnull @_ZNSt16invalid_argumentD1Ev) #18
   unreachable
+
+.preheader:                                       ; preds = %bb.a, %.preheader
+  %.0 = phi i64 [ %4, %.preheader ], [ 0, %bb.a ] ; 3 uses
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 %.0
+  %3 = load i8, ptr %2, align 1, !tbaa !8
+  %.not = icmp eq i8 %3, 0
+  %4 = add i64 %.0, 1
+  br i1 %.not, label %5, label %.preheader, !llvm.loop !52
 
 bb.d:                                             ; preds = %bb.b
   %i.c = landingpad { ptr, i32 }
           cleanup
-  tail call void @__cxa_free_exception(ptr nonnull %i.b) #18
+  tail call void @__cxa_free_exception(ptr nonnull %i.b) #17
   resume { ptr, i32 } %i.c
+
+5:                                                ; preds = %.preheader
+  tail call void @_ZN6marisa6Keyset9push_backEPKcmf(ptr noundef nonnull align 8 dereferenceable(104) %0, ptr noundef nonnull %1, i64 noundef %.0, float noundef 1.000000e+00)
+  ret void
 }
 
 declare ptr @__cxa_allocate_exception(i64) local_unnamed_addr
@@ -379,12 +386,12 @@ bb.a:
   br i1 %or.cond, label %bb.b, label %bb.d
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = tail call ptr @__cxa_allocate_exception(i64 16) #18 ; 3 uses
+  %i.c = tail call ptr @__cxa_allocate_exception(i64 16) #17 ; 3 uses
   invoke void @_ZNSt16invalid_argumentC1EPKc(ptr noundef nonnull align 8 dereferenceable(16) %i.c, ptr noundef nonnull @.str.1)
           to label %bb.c unwind label %bb.n
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @__cxa_throw(ptr nonnull %i.c, ptr nonnull @_ZTISt16invalid_argument, ptr nonnull @_ZNSt16invalid_argumentD1Ev) #19
+  tail call void @__cxa_throw(ptr nonnull %i.c, ptr nonnull @_ZTISt16invalid_argument, ptr nonnull @_ZNSt16invalid_argumentD1Ev) #18
   unreachable
 
 bb.d:                                             ; preds = %bb.a
@@ -392,12 +399,12 @@ bb.d:                                             ; preds = %bb.a
   br i1 %i.d, label %bb.e, label %bb.g
 
 bb.e:                                             ; preds = %bb.d
-  %i.e = tail call ptr @__cxa_allocate_exception(i64 16) #18 ; 3 uses
+  %i.e = tail call ptr @__cxa_allocate_exception(i64 16) #17 ; 3 uses
   invoke void @_ZNSt16invalid_argumentC1EPKc(ptr noundef nonnull align 8 dereferenceable(16) %i.e, ptr noundef nonnull @.str.2)
           to label %bb.f unwind label %bb.o
 
 bb.f:                                             ; preds = %bb.e
-  tail call void @__cxa_throw(ptr nonnull %i.e, ptr nonnull @_ZTISt16invalid_argument, ptr nonnull @_ZNSt16invalid_argumentD1Ev) #19
+  tail call void @__cxa_throw(ptr nonnull %i.e, ptr nonnull @_ZTISt16invalid_argument, ptr nonnull @_ZNSt16invalid_argumentD1Ev) #18
   unreachable
 
 bb.g:                                             ; preds = %bb.d
@@ -485,7 +492,7 @@ bb.o:                                             ; preds = %bb.e
 bb.p:                                             ; preds = %bb.o, %bb.n
   %.sink = phi ptr [ %i.e, %bb.o ], [ %i.c, %bb.n ]
   %.pn = phi { ptr, i32 } [ %i.aq, %bb.o ], [ %i.ap, %bb.n ]
-  tail call void @__cxa_free_exception(ptr nonnull %.sink) #18
+  tail call void @__cxa_free_exception(ptr nonnull %.sink) #17
   resume { ptr, i32 } %.pn
 }
 
@@ -505,7 +512,7 @@ bb.a:
 define void @_ZN6marisa6Keyset5clearEv(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(104) %0) local_unnamed_addr #6 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %1 = alloca %"class.marisa::Keyset", align 8    ; 14 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %1) #18
+  call void @llvm.lifetime.start.p0(ptr nonnull %1) #17
   invoke void @_ZN6marisa6KeysetC1Ev(ptr noundef nonnull align 8 dereferenceable(104) %1)
           to label %bb.b unwind label %bb.c
 
@@ -562,23 +569,23 @@ bb.b:                                             ; preds = %bb.a
   %i.ah = load i64, ptr %i.af, align 8, !tbaa !40
   store i64 %i.ah, ptr %i.ae, align 8, !tbaa !40
   store i64 %i.ag, ptr %i.af, align 8, !tbaa !40
-  call void @_ZN6marisa6KeysetD2Ev(ptr noundef nonnull align 8 dead_on_return(104) dereferenceable(104) %1) #18
-  call void @llvm.lifetime.end.p0(ptr nonnull %1) #18
+  call void @_ZN6marisa6KeysetD2Ev(ptr noundef nonnull align 8 dead_on_return(104) dereferenceable(104) %1) #17
+  call void @llvm.lifetime.end.p0(ptr nonnull %1) #17
   ret void
 
 bb.c:                                             ; preds = %bb.a
   %i.ai = landingpad { ptr, i32 }
           catch ptr null
   %i.aj = extractvalue { ptr, i32 } %i.ai, 0
-  call void @__clang_call_terminate(ptr %i.aj) #20
+  call void @__clang_call_terminate(ptr %i.aj) #19
   unreachable
 }
 
 ; Function Attrs: noinline noreturn nounwind uwtable
 define linkonce_odr hidden void @__clang_call_terminate(ptr noundef %0) local_unnamed_addr #7 comdat {
 bb.a:
-  %i.a = tail call ptr @__cxa_begin_catch(ptr %0) #18 ; 0 uses
-  tail call void @_ZSt9terminatev() #20
+  %i.a = tail call ptr @__cxa_begin_catch(ptr %0) #17 ; 0 uses
+  tail call void @_ZSt9terminatev() #19
   unreachable
 }
 
@@ -696,7 +703,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not.i.i.i, label %_ZNSt10unique_ptrIA_N6marisa3KeyESt14default_deleteIS2_EED2Ev.exit.i.i, label %_ZNKSt14default_deleteIA_N6marisa3KeyEEclIS1_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS2_EE5valueEvE4typeEPS6_.exit.i.i.i
 
 _ZNKSt14default_deleteIA_N6marisa3KeyEEclIS1_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS2_EE5valueEvE4typeEPS6_.exit.i.i.i: ; preds = %.preheader.i.i
-  tail call void @_ZdaPv(ptr noundef nonnull %i.i) #17
+  tail call void @_ZdaPv(ptr noundef nonnull %i.i) #16
   br label %_ZNSt10unique_ptrIA_N6marisa3KeyESt14default_deleteIS2_EED2Ev.exit.i.i
 
 _ZNSt10unique_ptrIA_N6marisa3KeyESt14default_deleteIS2_EED2Ev.exit.i.i: ; preds = %_ZNKSt14default_deleteIA_N6marisa3KeyEEclIS1_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS2_EE5valueEvE4typeEPS6_.exit.i.i.i, %.preheader.i.i
@@ -705,7 +712,7 @@ _ZNSt10unique_ptrIA_N6marisa3KeyESt14default_deleteIS2_EED2Ev.exit.i.i: ; preds 
 
 _ZNKSt14default_deleteIA_St10unique_ptrIA_N6marisa3KeyES_IS3_EEEclIS5_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS6_EE5valueEvE4typeEPSA_.exit.i: ; preds = %_ZNSt10unique_ptrIA_N6marisa3KeyESt14default_deleteIS2_EED2Ev.exit.i.i, %bb.b
   %i.k = add i64 %.idx.i.i, 8
-  tail call void @_ZdaPvm(ptr noundef nonnull %i.c, i64 noundef %i.k) #17
+  tail call void @_ZdaPvm(ptr noundef nonnull %i.c, i64 noundef %i.k) #16
   br label %_ZNSt10unique_ptrIA_S_IA_N6marisa3KeyESt14default_deleteIS2_EES3_IS6_EED2Ev.exit
 
 _ZNSt10unique_ptrIA_S_IA_N6marisa3KeyESt14default_deleteIS2_EES3_IS6_EED2Ev.exit: ; preds = %bb.a, %_ZNKSt14default_deleteIA_St10unique_ptrIA_N6marisa3KeyES_IS3_EEEclIS5_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS6_EE5valueEvE4typeEPSA_.exit.i
@@ -733,7 +740,7 @@ bb.c:                                             ; preds = %_ZNSt10unique_ptrIA
   br i1 %.not.i.i.i5, label %_ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i.i, label %_ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i.i.i
 
 _ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i.i.i: ; preds = %.preheader.i.i4
-  tail call void @_ZdaPv(ptr noundef nonnull %i.t) #17
+  tail call void @_ZdaPv(ptr noundef nonnull %i.t) #16
   br label %_ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i.i
 
 _ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i.i: ; preds = %_ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i.i.i, %.preheader.i.i4
@@ -742,7 +749,7 @@ _ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i.i: ; preds = %_ZNKSt14d
 
 _ZNKSt14default_deleteIA_St10unique_ptrIA_cS_IS1_EEEclIS3_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS4_EE5valueEvE4typeEPS8_.exit.i: ; preds = %_ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i.i, %bb.c
   %i.v = add i64 %.idx.i.i2, 8
-  tail call void @_ZdaPvm(ptr noundef nonnull %i.n, i64 noundef %i.v) #17
+  tail call void @_ZdaPvm(ptr noundef nonnull %i.n, i64 noundef %i.v) #16
   br label %_ZNSt10unique_ptrIA_S_IA_cSt14default_deleteIS0_EES1_IS4_EED2Ev.exit
 
 _ZNSt10unique_ptrIA_S_IA_cSt14default_deleteIS0_EES1_IS4_EED2Ev.exit: ; preds = %_ZNSt10unique_ptrIA_S_IA_N6marisa3KeyESt14default_deleteIS2_EES3_IS6_EED2Ev.exit, %_ZNKSt14default_deleteIA_St10unique_ptrIA_cS_IS1_EEEclIS3_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS4_EE5valueEvE4typeEPS8_.exit.i
@@ -769,7 +776,7 @@ bb.d:                                             ; preds = %_ZNSt10unique_ptrIA
   br i1 %.not.i.i.i10, label %_ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i.i12, label %_ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i.i.i11
 
 _ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i.i.i11: ; preds = %.preheader.i.i9
-  tail call void @_ZdaPv(ptr noundef nonnull %i.ad) #17
+  tail call void @_ZdaPv(ptr noundef nonnull %i.ad) #16
   br label %_ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i.i12
 
 _ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i.i12: ; preds = %_ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i.i.i11, %.preheader.i.i9
@@ -778,7 +785,7 @@ _ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i.i12: ; preds = %_ZNKSt1
 
 _ZNKSt14default_deleteIA_St10unique_ptrIA_cS_IS1_EEEclIS3_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS4_EE5valueEvE4typeEPS8_.exit.i13: ; preds = %_ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i.i12, %bb.d
   %i.af = add i64 %.idx.i.i7, 8
-  tail call void @_ZdaPvm(ptr noundef nonnull %i.x, i64 noundef %i.af) #17
+  tail call void @_ZdaPvm(ptr noundef nonnull %i.x, i64 noundef %i.af) #16
   br label %_ZNSt10unique_ptrIA_S_IA_cSt14default_deleteIS0_EES1_IS4_EED2Ev.exit14
 
 _ZNSt10unique_ptrIA_S_IA_cSt14default_deleteIS0_EES1_IS4_EED2Ev.exit14: ; preds = %_ZNSt10unique_ptrIA_S_IA_cSt14default_deleteIS0_EES1_IS4_EED2Ev.exit, %_ZNKSt14default_deleteIA_St10unique_ptrIA_cS_IS1_EEEclIS3_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS4_EE5valueEvE4typeEPS8_.exit.i13
@@ -791,7 +798,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !31   ; 7 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 3 uses
-  %i.d = load i64, ptr %i.c, align 8, !tbaa !54
+  %i.d = load i64, ptr %i.c, align 8, !tbaa !55
   %i.e = icmp eq i64 %i.b, %i.d
   br i1 %i.e, label %bb.b, label %_ZNSt10unique_ptrIA_S_IA_cSt14default_deleteIS0_EES1_IS4_EED2Ev.exit
 
@@ -806,7 +813,7 @@ bb.b:                                             ; preds = %bb.a
   %i.k = or i1 %i.g, %i.j
   %i.l = extractvalue { i64, i1 } %i.i, 0
   %i.m = select i1 %i.k, i64 -1, i64 %i.l
-  %i.n = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %i.m) #16 ; 2 uses
+  %i.n = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %i.m) #15 ; 2 uses
   store i64 %spec.select, ptr %i.n, align 8
   %i.o = getelementptr i8, ptr %i.n, i64 8        ; 5 uses
   %i.p = icmp eq i64 %spec.select, 0
@@ -845,7 +852,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <2 x ptr> %wide.load21, ptr %i.t, align 8, !tbaa !33
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.u = icmp eq i64 %index.next, %n.vec
-  br i1 %i.u, label %middle.block, label %vector.body, !llvm.loop !52
+  br i1 %i.u, label %middle.block, label %vector.body, !llvm.loop !53
 
 middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %i.b, %n.vec
@@ -858,7 +865,7 @@ middle.block:                                     ; preds = %vector.body
 ._crit_edge:                                      ; preds = %.loopexit
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %i.o, ptr %i.v, align 8, !tbaa !32
-  store i64 1, ptr %i.c, align 8, !tbaa !54
+  store i64 1, ptr %i.c, align 8, !tbaa !55
   %.not.i = icmp eq ptr %.pre, null
   br i1 %.not.i, label %_ZNSt10unique_ptrIA_S_IA_cSt14default_deleteIS0_EES1_IS4_EED2Ev.exit, label %bb.c
 
@@ -881,7 +888,7 @@ bb.c:                                             ; preds = %._crit_edge.thread,
   br i1 %.not.i.i.i, label %_ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i.i, label %_ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i.i.i
 
 _ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i.i.i: ; preds = %.preheader.i.i
-  tail call void @_ZdaPv(ptr noundef nonnull %i.ac) #17
+  tail call void @_ZdaPv(ptr noundef nonnull %i.ac) #16
   br label %_ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i.i
 
 _ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i.i: ; preds = %_ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i.i.i, %.preheader.i.i
@@ -890,7 +897,7 @@ _ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i.i: ; preds = %_ZNKSt14d
 
 _ZNKSt14default_deleteIA_St10unique_ptrIA_cS_IS1_EEEclIS3_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS4_EE5valueEvE4typeEPS8_.exit.i: ; preds = %_ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i.i, %bb.c
   %i.ae = add i64 %.idx.i.i, 8
-  tail call void @_ZdaPvm(ptr noundef nonnull %i.w, i64 noundef %i.ae) #17
+  tail call void @_ZdaPvm(ptr noundef nonnull %i.w, i64 noundef %i.ae) #16
   br label %_ZNSt10unique_ptrIA_S_IA_cSt14default_deleteIS0_EES1_IS4_EED2Ev.exit
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader24, %.lr.ph
@@ -903,16 +910,16 @@ _ZNKSt14default_deleteIA_St10unique_ptrIA_cS_IS1_EEEclIS3_EENSt9enable_ifIXsr14i
   store ptr %i.ah, ptr %i.ag, align 8, !tbaa !33
   %i.aj = add nuw i64 %.014, 1                    ; 2 uses
   %exitcond.not = icmp eq i64 %i.aj, %i.b
-  br i1 %exitcond.not, label %._crit_edge.thread, label %.lr.ph, !llvm.loop !53
+  br i1 %exitcond.not, label %._crit_edge.thread, label %.lr.ph, !llvm.loop !54
 
 ._crit_edge.thread:                               ; preds = %.lr.ph, %middle.block
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %i.o, ptr %i.ak, align 8, !tbaa !32
-  store i64 %i.f, ptr %i.c, align 8, !tbaa !54
+  store i64 %i.f, ptr %i.c, align 8, !tbaa !55
   br label %bb.c
 
 _ZNSt10unique_ptrIA_S_IA_cSt14default_deleteIS0_EES1_IS4_EED2Ev.exit: ; preds = %_ZNKSt14default_deleteIA_St10unique_ptrIA_cS_IS1_EEEclIS3_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS4_EE5valueEvE4typeEPS8_.exit.i, %._crit_edge, %bb.a
-  %i.al = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %1) #16
+  %i.al = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %1) #15
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.an = load i64, ptr %i.a, align 8, !tbaa !31  ; 2 uses
   %i.ao = add i64 %i.an, 1
@@ -925,7 +932,7 @@ _ZNSt10unique_ptrIA_S_IA_cSt14default_deleteIS0_EES1_IS4_EED2Ev.exit: ; preds = 
   br i1 %.not.i9, label %_ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit, label %_ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i
 
 _ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i: ; preds = %_ZNSt10unique_ptrIA_S_IA_cSt14default_deleteIS0_EES1_IS4_EED2Ev.exit
-  tail call void @_ZdaPv(ptr noundef nonnull %i.ar) #17
+  tail call void @_ZdaPv(ptr noundef nonnull %i.ar) #16
   br label %_ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit
 
 _ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit: ; preds = %_ZNSt10unique_ptrIA_S_IA_cSt14default_deleteIS0_EES1_IS4_EED2Ev.exit, %_ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i
@@ -938,7 +945,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !44   ; 8 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
-  %i.d = load i64, ptr %i.c, align 8, !tbaa !57
+  %i.d = load i64, ptr %i.c, align 8, !tbaa !58
   %i.e = icmp eq i64 %i.b, %i.d
   br i1 %i.e, label %bb.b, label %_ZNSt10unique_ptrIA_S_IA_cSt14default_deleteIS0_EES1_IS4_EED2Ev.exit
 
@@ -953,7 +960,7 @@ bb.b:                                             ; preds = %bb.a
   %i.k = or i1 %i.g, %i.j
   %i.l = extractvalue { i64, i1 } %i.i, 0
   %i.m = select i1 %i.k, i64 -1, i64 %i.l
-  %i.n = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %i.m) #16 ; 2 uses
+  %i.n = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %i.m) #15 ; 2 uses
   store i64 %spec.select, ptr %i.n, align 8
   %i.o = getelementptr i8, ptr %i.n, i64 8        ; 5 uses
   %i.p = icmp eq i64 %spec.select, 0
@@ -991,7 +998,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <2 x ptr> %wide.load21, ptr %i.t, align 8, !tbaa !33
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.u = icmp eq i64 %index.next, %n.vec
-  br i1 %i.u, label %middle.block, label %vector.body, !llvm.loop !55
+  br i1 %i.u, label %middle.block, label %vector.body, !llvm.loop !56
 
 middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %i.b, %n.vec
@@ -1003,7 +1010,7 @@ middle.block:                                     ; preds = %vector.body
 
 ._crit_edge:                                      ; preds = %.loopexit
   store ptr %i.o, ptr %0, align 8, !tbaa !32
-  store i64 1, ptr %i.c, align 8, !tbaa !57
+  store i64 1, ptr %i.c, align 8, !tbaa !58
   %.not.i = icmp eq ptr %.pre, null
   br i1 %.not.i, label %_ZNSt10unique_ptrIA_S_IA_cSt14default_deleteIS0_EES1_IS4_EED2Ev.exit, label %bb.c
 
@@ -1026,7 +1033,7 @@ bb.c:                                             ; preds = %._crit_edge.thread,
   br i1 %.not.i.i.i, label %_ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i.i, label %_ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i.i.i
 
 _ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i.i.i: ; preds = %.preheader.i.i
-  tail call void @_ZdaPv(ptr noundef nonnull %i.ab) #17
+  tail call void @_ZdaPv(ptr noundef nonnull %i.ab) #16
   br label %_ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i.i
 
 _ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i.i: ; preds = %_ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i.i.i, %.preheader.i.i
@@ -1035,7 +1042,7 @@ _ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i.i: ; preds = %_ZNKSt14d
 
 _ZNKSt14default_deleteIA_St10unique_ptrIA_cS_IS1_EEEclIS3_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS4_EE5valueEvE4typeEPS8_.exit.i: ; preds = %_ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit.i.i, %bb.c
   %i.ad = add i64 %.idx.i.i, 8
-  tail call void @_ZdaPvm(ptr noundef nonnull %i.v, i64 noundef %i.ad) #17
+  tail call void @_ZdaPvm(ptr noundef nonnull %i.v, i64 noundef %i.ad) #16
   %.pre16 = load i64, ptr %i.a, align 8, !tbaa !44
   br label %_ZNSt10unique_ptrIA_S_IA_cSt14default_deleteIS0_EES1_IS4_EED2Ev.exit
 
@@ -1049,11 +1056,11 @@ _ZNKSt14default_deleteIA_St10unique_ptrIA_cS_IS1_EEEclIS3_EENSt9enable_ifIXsr14i
   store ptr %i.ag, ptr %i.af, align 8, !tbaa !33
   %i.ai = add nuw i64 %.014, 1                    ; 2 uses
   %exitcond.not = icmp eq i64 %i.ai, %i.b
-  br i1 %exitcond.not, label %._crit_edge.thread, label %.lr.ph, !llvm.loop !56
+  br i1 %exitcond.not, label %._crit_edge.thread, label %.lr.ph, !llvm.loop !57
 
 ._crit_edge.thread:                               ; preds = %.lr.ph, %middle.block
   store ptr %i.o, ptr %0, align 8, !tbaa !32
-  store i64 %i.f, ptr %i.c, align 8, !tbaa !57
+  store i64 %i.f, ptr %i.c, align 8, !tbaa !58
   br label %bb.c
 
 _ZNSt10unique_ptrIA_S_IA_cSt14default_deleteIS0_EES1_IS4_EED2Ev.exit: ; preds = %_ZNKSt14default_deleteIA_St10unique_ptrIA_cS_IS1_EEEclIS3_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS4_EE5valueEvE4typeEPS8_.exit.i, %._crit_edge, %bb.a
@@ -1065,7 +1072,7 @@ _ZNSt10unique_ptrIA_S_IA_cSt14default_deleteIS0_EES1_IS4_EED2Ev.exit: ; preds = 
   br i1 %.not.i8, label %_ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit, label %bb.d
 
 _ZNSt10unique_ptrIA_cSt14default_deleteIS0_EED2Ev.exit: ; preds = %_ZNSt10unique_ptrIA_S_IA_cSt14default_deleteIS0_EES1_IS4_EED2Ev.exit
-  %i.an = tail call noalias noundef nonnull dereferenceable(4096) ptr @_Znam(i64 noundef 4096) #16 ; 2 uses
+  %i.an = tail call noalias noundef nonnull dereferenceable(4096) ptr @_Znam(i64 noundef 4096) #15 ; 2 uses
   store ptr %i.an, ptr %i.al, align 8, !tbaa !33
   br label %bb.d
 
@@ -1095,9 +1102,6 @@ declare void @_ZdaPvm(ptr noundef, i64 noundef) local_unnamed_addr #14
 ; Function Attrs: nobuiltin nounwind
 declare void @_ZdaPv(ptr noundef) local_unnamed_addr #14
 
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
-declare i64 @strlen(ptr captures(none)) local_unnamed_addr #15
-
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #2 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
@@ -1113,12 +1117,11 @@ attributes #11 = { nocallback nocreateundeforpoison nofree nosync nounwind specu
 attributes #12 = { nobuiltin allocsize(0) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #13 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
 attributes #14 = { nobuiltin nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #15 = { nocallback nofree nosync nounwind willreturn memory(argmem: read) }
-attributes #16 = { builtin allocsize(0) memory(inaccessiblemem: readwrite, errnomem: write) }
-attributes #17 = { builtin nounwind }
-attributes #18 = { nounwind }
-attributes #19 = { noreturn }
-attributes #20 = { noreturn nounwind }
+attributes #15 = { builtin allocsize(0) memory(inaccessiblemem: readwrite, errnomem: write) }
+attributes #16 = { builtin nounwind }
+attributes #17 = { nounwind }
+attributes #18 = { noreturn }
+attributes #19 = { noreturn nounwind }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}
@@ -1176,10 +1179,11 @@ attributes #20 = { noreturn nounwind }
 !49 = !{!28, !20, i64 64}
 !50 = !{!"_ZTSSt10_Head_baseILm0EPN6marisa3KeyELb0EE", !38, i64 0}
 !51 = !{!50, !38, i64 0}
-!52 = distinct !{!52, !41, !42, !43}
-!53 = distinct !{!53, !41, !43, !42}
-!54 = !{!28, !20, i64 40}
-!55 = distinct !{!55, !41, !42, !43}
-!56 = distinct !{!56, !41, !43, !42}
-!57 = !{!28, !20, i64 16}
+!52 = distinct !{!52, !41}
+!53 = distinct !{!53, !41, !42, !43}
+!54 = distinct !{!54, !41, !43, !42}
+!55 = !{!28, !20, i64 40}
+!56 = distinct !{!56, !41, !42, !43}
+!57 = distinct !{!57, !41, !43, !42}
+!58 = !{!28, !20, i64 16}
 end_hunk_0

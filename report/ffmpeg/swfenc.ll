@@ -202,12 +202,21 @@ put_bits.exit57:                                  ; preds = %bb.u, %bb.v
 
 .lr.ph.i:                                         ; preds = %put_bits.exit57
   %i.bz = shl i32 %.026.i.i55, %i.bx
-  br label %bb.w
+  br label %3
 
-bb.w:                                             ; preds = %.lr.ph.i, %bb.w
-  %.sroa.60.22.idx = phi i64 [ %.sroa.60.21.idx, %.lr.ph.i ], [ %.sroa.60.22.add, %bb.w ] ; 2 uses
+3:                                                ; preds = %bb.w, %.lr.ph.i
+  %.sroa.60.22.idx = phi i64 [ %.sroa.60.21.idx, %.lr.ph.i ], [ %.sroa.60.22.add, %bb.w ] ; 3 uses
   %.sroa.31.0 = phi i32 [ %i.bx, %.lr.ph.i ], [ %i.cd, %bb.w ] ; 2 uses
   %.sroa.0.0 = phi i32 [ %i.bz, %.lr.ph.i ], [ %i.cc, %bb.w ] ; 2 uses
+  %exitcond.not = icmp eq i64 %.sroa.60.22.idx, 256
+  br i1 %exitcond.not, label %4, label %bb.w
+
+4:                                                ; preds = %3
+  call void (ptr, i32, ptr, ...) @av_log(ptr noundef null, i32 noundef 0, ptr noundef nonnull @.str.10, ptr noundef nonnull @.str.14, ptr noundef nonnull @.str.15, i32 noundef 160) #7
+  call void @abort() #9
+  unreachable
+
+bb.w:                                             ; preds = %3
   %.sroa.60.22.ptr = getelementptr inbounds nuw i8, ptr %i.a, i64 %.sroa.60.22.idx
   %i.ca = lshr i32 %.sroa.0.0, 24
   %i.cb = trunc nuw i32 %i.ca to i8
@@ -216,7 +225,7 @@ bb.w:                                             ; preds = %.lr.ph.i, %bb.w
   %i.cc = shl i32 %.sroa.0.0, 8
   %i.cd = add nsw i32 %.sroa.31.0, 8
   %i.ce = icmp slt i32 %.sroa.31.0, 24
-  br i1 %i.ce, label %bb.w, label %flush_put_bits.exit, !llvm.loop !0
+  br i1 %i.ce, label %3, label %flush_put_bits.exit, !llvm.loop !0
 
 flush_put_bits.exit:                              ; preds = %bb.w, %put_bits.exit57
   %.sroa.60.21.idx.pn = phi i64 [ %.sroa.60.21.idx, %put_bits.exit57 ], [ %.sroa.60.22.add, %bb.w ]

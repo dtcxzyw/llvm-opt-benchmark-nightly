@@ -204,11 +204,12 @@ bb.r:                                             ; preds = %bb.q, %.lr.ph409.1
   br i1 %.not481, label %._crit_edge480, label %.lr.ph479.preheader
 
 .lr.ph479.preheader:                              ; preds = %._crit_edge473
-  %min.iters.check577 = icmp ult i64 %i.ks, 4
+  %5 = add i64 %.9.lcssa, 1                       ; 3 uses
+  %min.iters.check577 = icmp ult i64 %5, 4
   br i1 %min.iters.check577, label %.lr.ph479.preheader589, label %vector.ph578
 
 vector.ph578:                                     ; preds = %.lr.ph479.preheader
-  %n.vec579 = and i64 %i.ks, -4                   ; 3 uses
+  %n.vec579 = and i64 %5, -4                      ; 3 uses
   %broadcast.splatinsert580 = insertelement <2 x double> poison, double %i.fe, i64 0
   %broadcast.splat581 = shufflevector <2 x double> %broadcast.splatinsert580, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
   br label %vector.body582
@@ -228,7 +229,7 @@ vector.body582:                                   ; preds = %vector.body582, %ve
   br i1 %i.fj, label %middle.block586, label %vector.body582, !llvm.loop !48
 
 middle.block586:                                  ; preds = %vector.body582
-  %cmp.n587 = icmp eq i64 %i.ks, %n.vec579
+  %cmp.n587 = icmp eq i64 %5, %n.vec579
   br i1 %cmp.n587, label %._crit_edge480, label %.lr.ph479.preheader589
 
 .lr.ph479.preheader589:                           ; preds = %.lr.ph479.preheader, %middle.block586
@@ -476,7 +477,7 @@ bb.ag:                                            ; preds = %bb.aa, %bb.af
   br i1 %i.kc, label %bb.z, label %._crit_edge461, !llvm.loop !51
 
 ._crit_edge461:                                   ; preds = %._crit_edge447, %._crit_edge430
-  %.9.lcssa = phi i64 [ %.7.lcssa, %._crit_edge430 ], [ %.10.lcssa, %._crit_edge447 ] ; 6 uses
+  %.9.lcssa = phi i64 [ %.7.lcssa, %._crit_edge430 ], [ %.10.lcssa, %._crit_edge447 ] ; 7 uses
   %i.kd = phi <2 x double> [ %i.hn, %._crit_edge430 ], [ %i.jz, %._crit_edge447 ] ; 3 uses
   %i.ke = phi <2 x double> [ %i.ho, %._crit_edge430 ], [ %i.ka, %._crit_edge447 ] ; 2 uses
   %i.kf = getelementptr inbounds nuw [4 x i8], ptr %i.cd, i64 %.9.lcssa
@@ -497,7 +498,7 @@ bb.ag:                                            ; preds = %bb.aa, %bb.af
   %i.kq = fneg double %i.kp
   %i.kr = getelementptr inbounds nuw [8 x i8], ptr %i.ch, i64 %.9.lcssa
   store double %i.kq, ptr %i.kr, align 8, !tbaa !19
-  %i.ks = add i64 %.9.lcssa, 1                    ; 8 uses
+  %i.ks = add i64 %.9.lcssa, 1                    ; 5 uses
   %i.kt = trunc i64 %i.ks to i32                  ; 2 uses
   %i.ku = getelementptr inbounds nuw [4 x i8], ptr %i.cb, i64 %indvars.iv.next524
   store i32 %i.kt, ptr %i.ku, align 4, !tbaa !28
@@ -900,11 +901,12 @@ gv_calloc.exit:                                   ; preds = %.thread.i, %bb.f
   br i1 %.not186, label %._crit_edge185, label %.lr.ph184.preheader
 
 .lr.ph184.preheader:                              ; preds = %.preheader
-  %min.iters.check = icmp ult i64 %i.cj, 4
+  %3 = add i64 %.1140.lcssa, 1                    ; 3 uses
+  %min.iters.check = icmp ult i64 %3, 4
   br i1 %min.iters.check, label %.lr.ph184.preheader223, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph184.preheader
-  %n.vec = and i64 %i.cj, -4                      ; 3 uses
+  %n.vec = and i64 %3, -4                         ; 3 uses
   %broadcast.splatinsert = insertelement <2 x double> poison, double %i.bf, i64 0
   %broadcast.splat = shufflevector <2 x double> %broadcast.splatinsert, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
   br label %vector.body
@@ -924,7 +926,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.bl, label %middle.block, label %vector.body, !llvm.loop !65
 
 middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %i.cj, %n.vec
+  %cmp.n = icmp eq i64 %3, %n.vec
   br i1 %cmp.n, label %._crit_edge185, label %.lr.ph184.preheader223
 
 .lr.ph184.preheader223:                           ; preds = %.lr.ph184.preheader, %middle.block
@@ -949,7 +951,7 @@ middle.block:                                     ; preds = %vector.body
   br label %.lr.ph166
 
 ._crit_edge:                                      ; preds = %bb.i, %.lr.ph178
-  %.1140.lcssa = phi i64 [ %.0139176, %.lr.ph178 ], [ %.2, %bb.i ] ; 6 uses
+  %.1140.lcssa = phi i64 [ %.0139176, %.lr.ph178 ], [ %.2, %bb.i ] ; 7 uses
   %i.bu = phi <2 x double> [ %i.bm, %.lr.ph178 ], [ %i.dl, %bb.i ] ; 3 uses
   %i.bv = phi <2 x double> [ zeroinitializer, %.lr.ph178 ], [ %i.dm, %bb.i ] ; 2 uses
   %i.bw = getelementptr inbounds nuw [4 x i8], ptr %i.au, i64 %.1140.lcssa
@@ -970,7 +972,7 @@ middle.block:                                     ; preds = %vector.body
   %i.ch = fneg double %i.cg
   %i.ci = getelementptr inbounds nuw [8 x i8], ptr %i.bc, i64 %.1140.lcssa
   store double %i.ch, ptr %i.ci, align 8, !tbaa !19
-  %i.cj = add i64 %.1140.lcssa, 1                 ; 8 uses
+  %i.cj = add i64 %.1140.lcssa, 1                 ; 5 uses
   %i.ck = trunc i64 %i.cj to i32                  ; 2 uses
   %i.cl = getelementptr inbounds nuw [4 x i8], ptr %i.as, i64 %indvars.iv.next199
   store i32 %i.ck, ptr %i.cl, align 4, !tbaa !28

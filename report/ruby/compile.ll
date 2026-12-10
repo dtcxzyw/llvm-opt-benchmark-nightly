@@ -205,7 +205,6 @@ bb.s:                                             ; preds = %.thread202.i
   br label %nd_line.exit169.i
 
 nd_line.exit169.i:                                ; preds = %iseq_compile_each.exit.i, %bb.s
-  %indvars.iv226.i = phi i32 [ 2, %bb.s ], [ %indvars.iv.next227.i, %iseq_compile_each.exit.i ] ; 3 uses
   %.0127215.i = phi i32 [ 0, %bb.s ], [ %i.eb, %iseq_compile_each.exit.i ] ; 2 uses
   %.0128214.i = phi ptr [ %i.cd, %bb.s ], [ %i.ea, %iseq_compile_each.exit.i ] ; 2 uses
   %.val13.i.i = load ptr, ptr %i.cf, align 8, !tbaa !438
@@ -305,7 +304,6 @@ iseq_compile_each.exit.i:                         ; preds = %bb.v, %new_label_bo
   %i.ea = load ptr, ptr %i.dz, align 8, !tbaa !1102 ; 2 uses
   %i.eb = add i32 %.0127215.i, 1                  ; 3 uses
   %.not146.i = icmp eq ptr %i.ea, null
-  %indvars.iv.next227.i = add i32 %indvars.iv226.i, 1
   br i1 %.not146.i, label %nd_line.exit172.i, label %nd_line.exit169.i, !llvm.loop !1085
 
 nd_line.exit172.i:                                ; preds = %iseq_compile_each.exit.i
@@ -392,7 +390,7 @@ new_label_body.exit185.i:                         ; preds = %._crit_edge.i.i.i.i
   %i.fq = getelementptr i8, ptr %i.fo, i64 8
   store ptr %i.ez, ptr %i.fq, align 8, !tbaa !453
   store ptr %i.ez, ptr %i.a, align 8, !tbaa !433
-  %i.fr = add i32 %.0127215.i, 2                  ; 3 uses
+  %i.fr = add i32 %.0127215.i, 2                  ; 5 uses
   %i.fs = sext i32 %i.fr to i64                   ; 3 uses
   %i.ft = call noalias nonnull ptr @ruby_xmalloc2(i64 noundef %i.fs, i64 noundef 8) #39 ; 4 uses
   %i.fu = inttoptr i64 %i.ce to ptr               ; 3 uses
@@ -426,9 +424,8 @@ rbimpl_size_mul_or_raise.exit.i132:               ; preds = %rb_array_const_ptr.
 .lr.ph.preheader.i:                               ; preds = %rbimpl_size_mul_or_raise.exit.i132
   %i.gb = shl nuw nsw i64 %i.fs, 3
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.ft, ptr noundef nonnull readonly align 1 %.0.i187.i, i64 noundef range(i64 1, 0) %i.gb, i1 noundef false) #37
-  %smax.i = call i32 @llvm.smax.i32(i32 %indvars.iv226.i, i32 1)
-  %wide.trip.count.i = zext nneg i32 %smax.i to i64 ; 3 uses
-  %min.iters.check = icmp slt i32 %indvars.iv226.i, 4
+  %wide.trip.count.i = zext nneg i32 %i.fr to i64 ; 3 uses
+  %min.iters.check = icmp ult i32 %i.fr, 4
   br i1 %min.iters.check, label %.lr.ph.i.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.preheader.i

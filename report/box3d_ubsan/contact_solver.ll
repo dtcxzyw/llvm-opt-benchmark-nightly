@@ -204,7 +204,6 @@ bb.l:                                             ; preds = %bb.k
   unreachable, !nosanitize !10
 
 .preheader1085.split:                             ; preds = %bb.n
-  %indvars.iv.next10116 = add nuw nsw i64 %indvars.iv1011514040, 1
   %i.at = tail call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %i.aw, i32 1), !nosanitize !10 ; 2 uses
   %i.au = extractvalue { i32, i1 } %i.at, 0, !nosanitize !10
   %i.av = extractvalue { i32, i1 } %i.at, 1, !nosanitize !10
@@ -215,8 +214,8 @@ bb.l:                                             ; preds = %bb.k
   unreachable, !nosanitize !10
 
 .preheader1085.split.preheader:                   ; preds = %.preheader1085, %.preheader1085.split
-  %i.aw = phi i32 [ %i.au, %.preheader1085.split ], [ 1, %.preheader1085 ] ; 2 uses
-  %indvars.iv1011514040 = phi i64 [ %indvars.iv.next10116, %.preheader1085.split ], [ 0, %.preheader1085 ] ; 2 uses
+  %i.aw = phi i32 [ %i.au, %.preheader1085.split ], [ 1, %.preheader1085 ] ; 3 uses
+  %.054514031 = phi i32 [ %i.aw, %.preheader1085.split ], [ 0, %.preheader1085 ]
   %i.ax = sext i32 %i.aw to i64                   ; 2 uses
   %i.ay = getelementptr inbounds [16 x i8], ptr %.0.fr, i64 %i.ax ; 2 uses
   %i.az = shl nuw nsw i64 %i.ax, 4
@@ -258,6 +257,7 @@ bb.n:                                             ; preds = %bb.m
   %i.bm = icmp ne ptr %i.k, null                  ; 4 uses
   %i.bn = ptrtoint ptr %.0542 to i64              ; 3 uses
   %i.bo = icmp ne ptr %.0542, null                ; 3 uses
+  %2 = zext nneg i32 %.054514031 to i64
   %i.bp = insertelement <2 x float> poison, float %i.v, i64 0
   %i.bq = shufflevector <2 x float> %i.bp, <2 x float> poison, <2 x i32> zeroinitializer
   %.sroa.0.i.4.i.4.i.4..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.0.i, i64 4
@@ -265,7 +265,7 @@ bb.n:                                             ; preds = %bb.m
   br label %.lr.ph.split.us
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph, %.loopexit.us
-  %indvars.iv10120 = phi i64 [ %indvars.iv1011514040, %.lr.ph ], [ %indvars.iv.next10121, %.loopexit.us ] ; 4 uses
+  %indvars.iv10120 = phi i64 [ %2, %.lr.ph ], [ %indvars.iv.next10121, %.loopexit.us ] ; 4 uses
   %.05446319.us = phi i32 [ %.sroa.01036.0.extract.trunc, %.lr.ph ], [ %.1.lcssa.us, %.loopexit.us ] ; 6 uses
   %i.br = getelementptr inbounds nuw [16 x i8], ptr %.0.fr, i64 %indvars.iv10120 ; 3 uses
   %i.bs = shl nuw nsw i64 %indvars.iv10120, 4
@@ -668,7 +668,6 @@ bb.r:                                             ; preds = %bb.q
   unreachable, !nosanitize !10
 
 .preheader116.split:                              ; preds = %bb.t
-  %indvars.iv.next3199 = add nuw nsw i64 %indvars.iv31984373, 1
   %i.bg = tail call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %i.bj, i32 1), !nosanitize !10 ; 2 uses
   %i.bh = extractvalue { i32, i1 } %i.bg, 0, !nosanitize !10
   %i.bi = extractvalue { i32, i1 } %i.bg, 1, !nosanitize !10
@@ -680,8 +679,7 @@ bb.r:                                             ; preds = %bb.q
 
 .preheader116.split.preheader:                    ; preds = %.preheader116, %.preheader116.split
   %i.bj = phi i32 [ %i.bh, %.preheader116.split ], [ 1, %.preheader116 ] ; 3 uses
-  %.0804374 = phi i32 [ %i.bj, %.preheader116.split ], [ 0, %.preheader116 ]
-  %indvars.iv31984373 = phi i64 [ %indvars.iv.next3199, %.preheader116.split ], [ 0, %.preheader116 ] ; 2 uses
+  %.0804374 = phi i32 [ %i.bj, %.preheader116.split ], [ 0, %.preheader116 ] ; 2 uses
   %i.bk = sext i32 %i.bj to i64                   ; 2 uses
   %i.bl = getelementptr inbounds [16 x i8], ptr %.076.fr, i64 %i.bk ; 2 uses
   %i.bm = shl nuw nsw i64 %i.bk, 4
@@ -716,12 +714,16 @@ bb.t:                                             ; preds = %bb.s
 .lr.ph1574:                                       ; preds = %.preheader.split
   %i.bt = ptrtoint ptr %.077.fr to i64            ; 4 uses
   %.not1752 = icmp eq ptr %.077.fr, null
-  br i1 %.not1752, label %.lr.ph1574.split.split.us, label %.lr.ph1574.split.us, !prof !89
+  br i1 %.not1752, label %.lr.ph1574.split.split.us, label %.lr.ph1574.split.us.preheader, !prof !89
 
-.lr.ph1574.split.us:                              ; preds = %.lr.ph1574, %.loopexit.us
-  %indvars.iv3203 = phi i64 [ %indvars.iv.next3204, %.loopexit.us ], [ %indvars.iv31984373, %.lr.ph1574 ] ; 5 uses
-  %.0821572.us = phi i32 [ %.183.lcssa.us, %.loopexit.us ], [ %.sroa.0.0.extract.trunc, %.lr.ph1574 ] ; 3 uses
-  %.0841571.us = phi i8 [ %.185.lcssa.us, %.loopexit.us ], [ %i.as, %.lr.ph1574 ] ; 2 uses
+.lr.ph1574.split.us.preheader:                    ; preds = %.lr.ph1574
+  %3 = zext nneg i32 %.0804374 to i64
+  br label %.lr.ph1574.split.us
+
+.lr.ph1574.split.us:                              ; preds = %.lr.ph1574.split.us.preheader, %.loopexit.us
+  %indvars.iv3203 = phi i64 [ %3, %.lr.ph1574.split.us.preheader ], [ %indvars.iv.next3204, %.loopexit.us ] ; 4 uses
+  %.0821572.us = phi i32 [ %.sroa.0.0.extract.trunc, %.lr.ph1574.split.us.preheader ], [ %.183.lcssa.us, %.loopexit.us ] ; 3 uses
+  %.0841571.us = phi i8 [ %i.as, %.lr.ph1574.split.us.preheader ], [ %.185.lcssa.us, %.loopexit.us ] ; 2 uses
   %i.bu = getelementptr inbounds nuw [16 x i8], ptr %.076.fr, i64 %indvars.iv3203 ; 2 uses
   %i.bv = shl nuw nsw i64 %indvars.iv3203, 4
   %i.bw = add i64 %i.bv, %i.bd, !nosanitize !10   ; 2 uses
@@ -736,27 +738,28 @@ bb.u:                                             ; preds = %.lr.ph1574.split.us
 
 bb.v:                                             ; preds = %bb.u
   %i.ca = load i32, ptr %i.bu, align 8, !tbaa !96 ; 2 uses
-  %exitcond3205 = icmp eq i64 %indvars.iv3203, 2147483647
-  br i1 %exitcond3205, label %.split1592.us, label %bb.w, !prof !89, !nosanitize !10
+  %4 = trunc nuw nsw i64 %indvars.iv3203 to i32
+  %5 = tail call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %4, i32 1), !nosanitize !10 ; 2 uses
+  %6 = extractvalue { i32, i1 } %5, 1, !nosanitize !10
+  br i1 %6, label %.split1592.us, label %bb.w, !prof !89, !nosanitize !10
 
 bb.w:                                             ; preds = %bb.v
-  %3 = shl i64 %indvars.iv3203, 32
-  %sext3260 = add i64 %3, 4294967296              ; 2 uses
-  %4 = ashr exact i64 %sext3260, 28
-  %5 = getelementptr inbounds i8, ptr %.076.fr, i64 %4 ; 2 uses
-  %6 = ashr exact i64 %sext3260, 28
-  %i.cb = add i64 %6, %i.bd, !nosanitize !10      ; 2 uses
+  %7 = extractvalue { i32, i1 } %5, 0, !nosanitize !10
+  %8 = sext i32 %7 to i64                         ; 2 uses
+  %9 = getelementptr inbounds [16 x i8], ptr %.076.fr, i64 %8 ; 2 uses
+  %10 = shl nuw nsw i64 %8, 4
+  %i.cb = add i64 %10, %i.bd, !nosanitize !10     ; 2 uses
   %.not1759 = icmp ult i64 %i.cb, %i.bd, !nosanitize !10
   br i1 %.not1759, label %.split1595.us, label %bb.x, !prof !89, !nosanitize !10
 
 bb.x:                                             ; preds = %bb.w
-  %i.cc = ptrtoint ptr %5 to i64, !nosanitize !10 ; 2 uses
+  %i.cc = ptrtoint ptr %9 to i64, !nosanitize !10 ; 2 uses
   %i.cd = and i64 %i.cc, 7, !nosanitize !10
   %i.ce = icmp eq i64 %i.cd, 0, !nosanitize !10
   br i1 %i.ce, label %.split1345.us, label %.split1598.us, !prof !11, !nosanitize !10
 
 .split1345.us:                                    ; preds = %bb.x
-  %i.cf = load i32, ptr %5, align 8, !tbaa !96
+  %i.cf = load i32, ptr %9, align 8, !tbaa !96
   %i.cg = tail call noundef i32 @llvm.smin.i32(i32 %i.cf, i32 %i.bb) ; 3 uses
   %i.ch = icmp slt i32 %.0821572.us, %i.cg
   br i1 %i.ch, label %.lr.ph1348.us.preheader, label %.loopexit.us
@@ -1159,7 +1162,6 @@ bb.h:                                             ; preds = %bb.g
   unreachable, !nosanitize !10
 
 .preheader1196.split:                             ; preds = %bb.j
-  %indvars.iv.next24540 = add nuw nsw i64 %indvars.iv2453936925, 1
   %i.ao = tail call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %i.ar, i32 1), !nosanitize !10 ; 2 uses
   %i.ap = extractvalue { i32, i1 } %i.ao, 0, !nosanitize !10
   %i.aq = extractvalue { i32, i1 } %i.ao, 1, !nosanitize !10
@@ -1170,8 +1172,8 @@ bb.h:                                             ; preds = %bb.g
   unreachable, !nosanitize !10
 
 .preheader1196.split.preheader:                   ; preds = %.preheader1196, %.preheader1196.split
-  %i.ar = phi i32 [ %i.ap, %.preheader1196.split ], [ 1, %.preheader1196 ] ; 2 uses
-  %indvars.iv2453936925 = phi i64 [ %indvars.iv.next24540, %.preheader1196.split ], [ 0, %.preheader1196 ] ; 2 uses
+  %i.ar = phi i32 [ %i.ap, %.preheader1196.split ], [ 1, %.preheader1196 ] ; 3 uses
+  %.062437135 = phi i32 [ %i.ar, %.preheader1196.split ], [ 0, %.preheader1196 ]
   %i.as = sext i32 %i.ar to i64                   ; 2 uses
   %i.at = getelementptr inbounds [16 x i8], ptr %.fr12947, i64 %i.as ; 2 uses
   %i.au = shl nuw nsw i64 %i.as, 4
@@ -1211,6 +1213,7 @@ bb.j:                                             ; preds = %bb.i
   %i.bf = icmp ne ptr %i.i, null                  ; 4 uses
   %i.bg = ptrtoint ptr %i.k to i64                ; 6 uses
   %i.bh = icmp ne ptr %i.k, null                  ; 4 uses
+  %2 = zext nneg i32 %.062437135 to i64
   %.sroa.0.i.4.i.4.i.4..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.0.i, i64 4
   %.sroa.014.i.4.i.4.i.4..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.014.i, i64 4
   br label %bb.k
@@ -1221,7 +1224,7 @@ bb.j:                                             ; preds = %bb.i
   br i1 %i.bi, label %bb.k, label %._crit_edge, !llvm.loop !219
 
 bb.k:                                             ; preds = %.lr.ph12946, %.loopexit
-  %indvars.iv24544 = phi i64 [ %indvars.iv2453936925, %.lr.ph12946 ], [ %indvars.iv.next24545, %.loopexit ] ; 4 uses
+  %indvars.iv24544 = phi i64 [ %2, %.lr.ph12946 ], [ %indvars.iv.next24545, %.loopexit ] ; 5 uses
   %.062312945 = phi i32 [ %.sroa.01148.0.extract.trunc, %.lr.ph12946 ], [ %.1.lcssa, %.loopexit ] ; 4 uses
   %i.bj = getelementptr inbounds nuw [16 x i8], ptr %.fr12947, i64 %indvars.iv24544 ; 4 uses
   %i.bk = shl nuw nsw i64 %indvars.iv24544, 4
@@ -1250,7 +1253,7 @@ bb.o:                                             ; preds = %bb.m
   br i1 %exitcond24547, label %bb.p, label %bb.q, !prof !89, !nosanitize !10
 
 bb.p:                                             ; preds = %bb.o
-  tail call void @__ubsan_handle_add_overflow_abort(ptr nonnull @140, i64 2147483647, i64 1) #10, !nosanitize !10
+  tail call void @__ubsan_handle_add_overflow_abort(ptr nonnull @140, i64 %indvars.iv24544, i64 1) #10, !nosanitize !10
   unreachable, !nosanitize !10
 
 bb.q:                                             ; preds = %bb.o
@@ -1653,7 +1656,6 @@ bb.l:                                             ; preds = %bb.k
   unreachable, !nosanitize !10
 
 .preheader180.split:                              ; preds = %bb.n
-  %indvars.iv.next4428 = add nuw nsw i64 %indvars.iv44276757, 1
   %i.ay = tail call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %i.bb, i32 1), !nosanitize !10 ; 2 uses
   %i.az = extractvalue { i32, i1 } %i.ay, 0, !nosanitize !10
   %i.ba = extractvalue { i32, i1 } %i.ay, 1, !nosanitize !10
@@ -1664,8 +1666,8 @@ bb.l:                                             ; preds = %bb.k
   unreachable, !nosanitize !10
 
 .preheader180.split.preheader:                    ; preds = %.preheader180, %.preheader180.split
-  %i.bb = phi i32 [ %i.az, %.preheader180.split ], [ 1, %.preheader180 ] ; 2 uses
-  %indvars.iv44276757 = phi i64 [ %indvars.iv.next4428, %.preheader180.split ], [ 0, %.preheader180 ] ; 2 uses
+  %i.bb = phi i32 [ %i.az, %.preheader180.split ], [ 1, %.preheader180 ] ; 3 uses
+  %.01266833 = phi i32 [ %i.bb, %.preheader180.split ], [ 0, %.preheader180 ]
   %i.bc = sext i32 %i.bb to i64                   ; 2 uses
   %i.bd = getelementptr inbounds [16 x i8], ptr %.fr2438, i64 %i.bc ; 2 uses
   %i.be = shl nuw nsw i64 %i.bc, 4
@@ -1701,6 +1703,7 @@ bb.n:                                             ; preds = %bb.m
   %i.bl = ptrtoint ptr %.fr to i64                ; 3 uses
   %.not2441 = icmp eq ptr %.fr, null
   %i.bm = getelementptr inbounds nuw i8, ptr %i.g, i64 4000
+  %3 = zext nneg i32 %.01266833 to i64
   br label %bb.o
 
 .loopexit178:                                     ; preds = %bb.bq, %.split2240
@@ -1711,7 +1714,7 @@ bb.n:                                             ; preds = %bb.m
   br i1 %i.bn, label %bb.o, label %._crit_edge2436, !llvm.loop !235
 
 bb.o:                                             ; preds = %.lr.ph2435, %.loopexit178
-  %indvars.iv4432 = phi i64 [ %indvars.iv44276757, %.lr.ph2435 ], [ %indvars.iv.next4433, %.loopexit178 ] ; 5 uses
+  %indvars.iv4432 = phi i64 [ %3, %.lr.ph2435 ], [ %indvars.iv.next4433, %.loopexit178 ] ; 5 uses
   %.01282433 = phi i32 [ %.sroa.0165.0.extract.trunc, %.lr.ph2435 ], [ %.1129.lcssa, %.loopexit178 ] ; 5 uses
   %.01302432 = phi i8 [ %i.ak, %.lr.ph2435 ], [ %.1131.lcssa, %.loopexit178 ] ; 2 uses
   %i.bo = getelementptr inbounds nuw [16 x i8], ptr %.fr2438, i64 %indvars.iv4432 ; 4 uses
@@ -1736,20 +1739,21 @@ bb.r:                                             ; preds = %bb.q
 
 bb.s:                                             ; preds = %bb.q
   %i.bu = load i32, ptr %i.bo, align 8, !tbaa !171 ; 2 uses
-  %exitcond4434 = icmp eq i64 %indvars.iv4432, 2147483647
-  br i1 %exitcond4434, label %bb.t, label %bb.u, !prof !89, !nosanitize !10
+  %4 = trunc nuw nsw i64 %indvars.iv4432 to i32
+  %5 = tail call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %4, i32 1), !nosanitize !10 ; 2 uses
+  %6 = extractvalue { i32, i1 } %5, 1, !nosanitize !10
+  br i1 %6, label %bb.t, label %bb.u, !prof !89, !nosanitize !10
 
 bb.t:                                             ; preds = %bb.s
-  tail call void @__ubsan_handle_add_overflow_abort(ptr nonnull @206, i64 2147483647, i64 1) #10, !nosanitize !10
+  tail call void @__ubsan_handle_add_overflow_abort(ptr nonnull @206, i64 %indvars.iv4432, i64 1) #10, !nosanitize !10
   unreachable, !nosanitize !10
 
 bb.u:                                             ; preds = %bb.s
-  %3 = shl i64 %indvars.iv4432, 32
-  %sext = add i64 %3, 4294967296                  ; 2 uses
-  %4 = ashr exact i64 %sext, 28
-  %5 = getelementptr inbounds i8, ptr %.fr2438, i64 %4 ; 2 uses
-  %6 = ashr exact i64 %sext, 28
-  %i.bv = add i64 %6, %i.av, !nosanitize !10      ; 2 uses
+  %7 = extractvalue { i32, i1 } %5, 0, !nosanitize !10
+  %8 = sext i32 %7 to i64                         ; 2 uses
+  %9 = getelementptr inbounds [16 x i8], ptr %.fr2438, i64 %8 ; 2 uses
+  %10 = shl nuw nsw i64 %8, 4
+  %i.bv = add i64 %10, %i.av, !nosanitize !10     ; 2 uses
   %.not2443 = icmp ult i64 %i.bv, %i.av, !nosanitize !10
   br i1 %.not2443, label %bb.v, label %bb.w, !prof !89, !nosanitize !10
 
@@ -1758,7 +1762,7 @@ bb.v:                                             ; preds = %bb.u
   unreachable, !nosanitize !10
 
 bb.w:                                             ; preds = %bb.u
-  %i.bw = ptrtoint ptr %5 to i64, !nosanitize !10 ; 2 uses
+  %i.bw = ptrtoint ptr %9 to i64, !nosanitize !10 ; 2 uses
   %i.bx = and i64 %i.bw, 7, !nosanitize !10
   %i.by = icmp eq i64 %i.bx, 0, !nosanitize !10
   br i1 %i.by, label %.split2240, label %bb.x, !prof !11, !nosanitize !10
@@ -1768,7 +1772,7 @@ bb.x:                                             ; preds = %bb.w
   unreachable, !nosanitize !10
 
 .split2240:                                       ; preds = %bb.w
-  %i.bz = load i32, ptr %5, align 8, !tbaa !171
+  %i.bz = load i32, ptr %9, align 8, !tbaa !171
   %i.ca = tail call noundef i32 @llvm.smin.i32(i32 %i.bz, i32 %i.at) ; 3 uses
   %i.cb = getelementptr inbounds nuw i8, ptr %i.bo, i64 4
   %i.cc = load i32, ptr %i.cb, align 4, !tbaa !172

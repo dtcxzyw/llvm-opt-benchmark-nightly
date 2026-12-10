@@ -205,10 +205,8 @@ _ZNSt6vectorIjSaIjEE7reserveEm.exit:              ; preds = %_ZNSt12_Vector_base
   br label %bb.e
 
 ._crit_edge:                                      ; preds = %_ZN6Assimp12LogFunctionsINS_11FBXImporterEE7LogWarnIJRA33_KcRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvDpOT_.exit
-  %.sroa.17.1266.le = ptrtoaddr ptr %.sroa.17.1 to i64
-  %.sroa.0100.2267.le = ptrtoaddr ptr %.sroa.0100.2 to i64
-  %i.v = ptrtoint ptr %.sroa.17.1 to i64
-  %i.w = ptrtoint ptr %.sroa.0100.2 to i64        ; 4 uses
+  %i.v = ptrtoint ptr %.sroa.17.1 to i64          ; 2 uses
+  %i.w = ptrtoint ptr %.sroa.0100.2 to i64        ; 5 uses
   %i.x = sub i64 %i.v, %i.w                       ; 2 uses
   %i.y = ashr exact i64 %i.x, 2                   ; 2 uses
   %.not = icmp eq ptr %.sroa.17.1, %.sroa.0100.2
@@ -561,8 +559,8 @@ bb.ad:                                            ; preds = %.noexc67
   br label %_ZN6Assimp12LogFunctionsINS_11FBXImporterEE7LogWarnIJRA33_KcRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvDpOT_.exit
 
 _ZN6Assimp12LogFunctionsINS_11FBXImporterEE7LogWarnIJRA33_KcRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvDpOT_.exit: ; preds = %.noexc70, %.noexc67, %.noexc66, %.noexc63, %_ZNSt6vectorIjSaIjEED2Ev.exit60, %_ZNSt6vectorIjSaIjEED2Ev.exit
-  %.sroa.0100.2 = phi ptr [ %.sroa.0100.0162, %.noexc66 ], [ %.sroa.0100.8, %_ZNSt6vectorIjSaIjEED2Ev.exit ], [ %.sroa.0100.11, %_ZNSt6vectorIjSaIjEED2Ev.exit60 ], [ %.sroa.0100.0162, %.noexc63 ], [ %.sroa.0100.0162, %.noexc67 ], [ %.sroa.0100.0162, %.noexc70 ] ; 14 uses
-  %.sroa.17.1 = phi ptr [ %.sroa.17.0163, %.noexc66 ], [ %.sroa.17.5, %_ZNSt6vectorIjSaIjEED2Ev.exit ], [ %.sroa.17.8, %_ZNSt6vectorIjSaIjEED2Ev.exit60 ], [ %.sroa.17.0163, %.noexc63 ], [ %.sroa.17.0163, %.noexc67 ], [ %.sroa.17.0163, %.noexc70 ] ; 5 uses
+  %.sroa.0100.2 = phi ptr [ %.sroa.0100.0162, %.noexc66 ], [ %.sroa.0100.8, %_ZNSt6vectorIjSaIjEED2Ev.exit ], [ %.sroa.0100.11, %_ZNSt6vectorIjSaIjEED2Ev.exit60 ], [ %.sroa.0100.0162, %.noexc63 ], [ %.sroa.0100.0162, %.noexc67 ], [ %.sroa.0100.0162, %.noexc70 ] ; 13 uses
+  %.sroa.17.1 = phi ptr [ %.sroa.17.0163, %.noexc66 ], [ %.sroa.17.5, %_ZNSt6vectorIjSaIjEED2Ev.exit ], [ %.sroa.17.8, %_ZNSt6vectorIjSaIjEED2Ev.exit60 ], [ %.sroa.17.0163, %.noexc63 ], [ %.sroa.17.0163, %.noexc67 ], [ %.sroa.17.0163, %.noexc70 ] ; 4 uses
   %.sroa.32.2 = phi ptr [ %.sroa.32.0164, %.noexc66 ], [ %.sroa.32.8, %_ZNSt6vectorIjSaIjEED2Ev.exit ], [ %.sroa.32.11, %_ZNSt6vectorIjSaIjEED2Ev.exit60 ], [ %.sroa.32.0164, %.noexc63 ], [ %.sroa.32.0164, %.noexc67 ], [ %.sroa.32.0164, %.noexc70 ] ; 5 uses
   %i.dk = getelementptr inbounds nuw i8, ptr %.sroa.097.0165, i64 8 ; 2 uses
   %.not128 = icmp eq ptr %i.dk, %i.o
@@ -581,11 +579,11 @@ bb.af:                                            ; preds = %bb.ae
   %i.dp = trunc i64 %i.y to i32
   %i.dq = getelementptr inbounds nuw i8, ptr %2, i64 1120
   store i32 %i.dp, ptr %i.dq, align 8
-  %i.dr = add i64 %.sroa.17.1266.le, -4
-  %i.ds = sub i64 %i.dr, %.sroa.0100.2267.le      ; 3 uses
+  %i.dr = add i64 %i.v, -4
+  %i.ds = sub i64 %i.dr, %i.w                     ; 3 uses
   %i.dt = lshr i64 %i.ds, 2
   %i.du = add nuw nsw i64 %i.dt, 1                ; 2 uses
-  %min.iters.check = icmp ult i64 %i.ds, 44
+  %min.iters.check = icmp ult i64 %i.ds, 60
   br i1 %min.iters.check, label %.lr.ph.i.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %bb.af

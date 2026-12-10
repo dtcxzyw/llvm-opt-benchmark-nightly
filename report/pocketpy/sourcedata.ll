@@ -204,7 +204,6 @@ bb.j:                                             ; preds = %bb.a, %bb.b, %.crit
 ; Function Attrs: nounwind uwtable
 define void @SourceData__snapshot(ptr nofree noundef readonly captures(none) %0, ptr noundef %1, i32 noundef %2, ptr noundef %3, ptr noundef %4) local_unnamed_addr #0 {
 bb.a:
-  %5 = ptrtoaddr ptr %3 to i64
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !15
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 4
@@ -240,7 +239,7 @@ bb.f:                                             ; preds = %bb.e
   %i.l = getelementptr [8 x i8], ptr %i.j, i64 %i.k
   %i.m = getelementptr i8, ptr %i.l, i64 -8
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !25   ; 5 uses
-  %i.o = ptrtoint ptr %i.n to i64                 ; 2 uses
+  %i.o = ptrtoint ptr %i.n to i64
   %scevgep.i = getelementptr i8, ptr %i.n, i64 300
   br label %bb.g
 
@@ -307,11 +306,9 @@ bb.l:                                             ; preds = %bb.k
 .lr.ph:                                           ; preds = %.split.loop.exit72
   %i.ae = tail call ptr @__ctype_b_loc() #9
   %i.af = load ptr, ptr %i.ae, align 8, !tbaa !19
-  %6 = sub i64 %5, %i.o
   br label %bb.m
 
 bb.m:                                             ; preds = %.lr.ph, %bb.n
-  %indvars.iv52 = phi i64 [ %6, %.lr.ph ], [ %indvars.iv.next53, %bb.n ] ; 2 uses
   %.03946 = phi ptr [ %i.n, %.lr.ph ], [ %i.al, %bb.n ] ; 5 uses
   %i.ag = load i8, ptr %.03946, align 1, !tbaa !17
   %i.ah = sext i8 %i.ag to i64
@@ -324,7 +321,6 @@ bb.m:                                             ; preds = %.lr.ph, %bb.n
 bb.n:                                             ; preds = %bb.m
   %i.al = getelementptr inbounds nuw i8, ptr %.03946, i64 1 ; 2 uses
   %exitcond.not = icmp eq ptr %i.al, %.038.ph
-  %indvars.iv.next53 = add i64 %indvars.iv52, -1
   br i1 %exitcond.not, label %SourceData__get_line.exit, label %bb.m, !llvm.loop !34
 
 bb.o:                                             ; preds = %bb.m
@@ -342,7 +338,7 @@ bb.o:                                             ; preds = %bb.m
 bb.p:                                             ; preds = %bb.o
   tail call void @c11_sbuf__write_cstr(ptr noundef %1, ptr noundef nonnull @.str.3) #8
   %i.aq = ptrtoint ptr %3 to i64
-  %i.ar = sub i64 %i.aq, %i.an
+  %i.ar = sub i64 %i.aq, %i.an                    ; 2 uses
   %i.as = icmp sgt i64 %i.ar, 0
   br i1 %i.as, label %.lr.ph48, label %._crit_edge
 
@@ -354,7 +350,7 @@ bb.p:                                             ; preds = %bb.o
   %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph48 ], [ 0, %bb.p ]
   tail call void @c11_sbuf__write_char(ptr noundef %1, i8 noundef signext 32) #8
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond55.not = icmp eq i64 %indvars.iv.next, %indvars.iv52
+  %exitcond55.not = icmp eq i64 %indvars.iv.next, %i.ar
   br i1 %exitcond55.not, label %._crit_edge, label %.lr.ph48, !llvm.loop !35
 
 SourceData__get_line.exit:                        ; preds = %bb.n, %.split.loop.exit72, %bb.e, %bb.d, %._crit_edge, %bb.o

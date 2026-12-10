@@ -202,7 +202,7 @@ bb.af:                                            ; preds = %bb.z
 bb.ag:                                            ; preds = %.thread306, %bb.af, %bb.ae, %.lr.ph685
   %.1198 = phi ptr [ %.0197681, %bb.ae ], [ %i.db, %bb.af ], [ %.0197681, %.lr.ph685 ], [ %.0197681, %.thread306 ] ; 15 uses
   %.3194 = phi i32 [ 1, %bb.ae ], [ %.0191682, %bb.af ], [ %.0191682, %.lr.ph685 ], [ %.0191682, %.thread306 ] ; 5 uses
-  %.1185 = phi i32 [ %.0184683, %bb.ae ], [ %i.df, %bb.af ], [ %.0184683, %.lr.ph685 ], [ %.0184683, %.thread306 ] ; 4 uses
+  %.1185 = phi i32 [ %.0184683, %bb.ae ], [ %i.df, %bb.af ], [ %.0184683, %.lr.ph685 ], [ %.0184683, %.thread306 ] ; 3 uses
   %.6162 = phi i32 [ %.5161684, %bb.ae ], [ %i.de, %bb.af ], [ %.5161684, %.lr.ph685 ], [ %.5161684, %.thread306 ] ; 3 uses
   %.6 = phi ptr [ %i.ck, %bb.ae ], [ %i.dj, %bb.af ], [ %i.ck, %.lr.ph685 ], [ %i.ct, %.thread306 ] ; 2 uses
   %.not232449 = icmp slt i32 %.6162, %spec.select
@@ -380,11 +380,9 @@ bb.at:                                            ; preds = %._crit_edge.i, %_ZL
   br i1 %i.fo, label %_ZL11check_trustP17x509_store_ctx_st.exit.thread343.thread, label %bb.au
 
 bb.au:                                            ; preds = %.lr.ph672, %.preheader
-  %i.fp = phi i32 [ %.1185, %.lr.ph672 ], [ %i.fu, %.preheader ] ; 2 uses
+  %i.fp = phi i32 [ %.1185, %.lr.ph672 ], [ %i.fu, %.preheader ] ; 3 uses
   %indvars.iv671 = phi i64 [ %i.fn, %.lr.ph672 ], [ %indvars.iv.next, %.preheader ] ; 2 uses
-  %indvars.iv517.in670 = phi i32 [ %.1185, %.lr.ph672 ], [ %indvars.iv517, %.preheader ]
   %indvars.iv.next = add nsw i64 %indvars.iv671, -1 ; 2 uses
-  %indvars.iv517 = add i32 %indvars.iv517.in670, -1 ; 2 uses
   %i.fq = load ptr, ptr %i.g, align 8, !tbaa !27
   %i.fr = add nsw i64 %indvars.iv671, -2
   %i.fs = tail call ptr @OPENSSL_sk_value(ptr noundef %i.fq, i64 noundef %i.fr) #12
@@ -405,10 +403,14 @@ bb.av:                                            ; preds = %bb.au
   tail call void @X509_free(ptr noundef %i.fw) #12
   %i.fx = add nsw i32 %.11462, -1
   %.not240.not = icmp samesign ugt i32 %.11462, %i.fp
-  br i1 %.not240.not, label %.lr.ph463, label %_ZL11check_trustP17x509_store_ctx_st.exit.thread343, !llvm.loop !66
+  br i1 %.not240.not, label %.lr.ph463, label %.thread328.loopexit, !llvm.loop !66
 
-_ZL11check_trustP17x509_store_ctx_st.exit.thread343: ; preds = %.lr.ph463, %bb.av
-  %.11.lcssa = phi i32 [ %.7163.lcssa, %bb.av ], [ %indvars.iv517, %.lr.ph463 ]
+.thread328.loopexit:                              ; preds = %.lr.ph463
+  %1 = add nsw i32 %i.fp, -1
+  br label %_ZL11check_trustP17x509_store_ctx_st.exit.thread343
+
+_ZL11check_trustP17x509_store_ctx_st.exit.thread343: ; preds = %bb.av, %.thread328.loopexit
+  %.11.lcssa = phi i32 [ %.7163.lcssa, %bb.av ], [ %1, %.thread328.loopexit ]
   %i.fy = load ptr, ptr %i.g, align 8, !tbaa !27
   %i.fz = tail call i64 @OPENSSL_sk_num(ptr noundef %i.fy) #12
   %i.ga = trunc i64 %i.fz to i32

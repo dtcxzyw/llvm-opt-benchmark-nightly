@@ -204,7 +204,7 @@ bb.u:                                             ; preds = %bb.t
 
 .thread238:                                       ; preds = %bb.s, %bb.t, %bb.r
   %.sroa.0204.1 = phi i8 [ %i.bn, %bb.r ], [ %i.dj, %bb.s ], [ %i.bn, %bb.t ]
-  %.4162 = phi i32 [ %.0158362, %bb.r ], [ %i.dc, %bb.s ], [ %.0158362, %bb.t ] ; 20 uses
+  %.4162 = phi i32 [ %.0158362, %bb.r ], [ %i.dc, %bb.s ], [ %.0158362, %bb.t ] ; 19 uses
   %.5142 = phi i8 [ %.2139366, %bb.r ], [ 1, %bb.s ], [ 0, %bb.t ]
   %.sroa.0204.1.fr = freeze i8 %.sroa.0204.1      ; 9 uses
   %i.du = tail call noundef signext i8 @_ZNK6icu_7824ConstrainedFieldPosition12matchesFieldEii(ptr noundef nonnull align 8 dereferenceable(25) %1, i32 noundef 2, i32 noundef 0)
@@ -224,9 +224,9 @@ bb.w:                                             ; preds = %bb.v
   %i.dz = trunc nuw i8 %i.dy to i1
   %i.ea = load ptr, ptr %i.aw, align 8
   %i.eb = select i1 %i.dz, ptr %i.ea, ptr %i.aw   ; 2 uses
-  %4 = sext i32 %.4162 to i64
-  %5 = getelementptr i8, ptr %i.eb, i64 %4
-  %i.ec = getelementptr i8, ptr %5, i64 -1
+  %4 = add nsw i32 %.4162, -1                     ; 2 uses
+  %5 = sext i32 %4 to i64                         ; 2 uses
+  %i.ec = getelementptr inbounds i8, ptr %i.eb, i64 %5
   %.sroa.041.0.copyload = load i8, ptr %i.ec, align 1, !tbaa !10
   switch i8 %.sroa.041.0.copyload, label %bb.z [
     i8 38, label %bb.x
@@ -240,15 +240,14 @@ bb.x:                                             ; preds = %bb.w, %bb.w
   ]
 
 .lr.ph370.preheader:                              ; preds = %bb.x
-  %i.ed = sext i32 %.4162 to i64
-  %6 = sext i32 %i.dv to i64
-  %i.ee = add i32 %i.dv, -1
+  %i.ed = sext i32 %i.dv to i64
+  %smin = tail call i32 @llvm.smin.i32(i32 %i.dv, i32 %4)
+  %i.ee = add i32 %smin, -1
   br label %.lr.ph370
 
 .lr.ph370:                                        ; preds = %.lr.ph370.preheader, %bb.y
-  %indvars.iv.in = phi i64 [ %i.ed, %.lr.ph370.preheader ], [ %indvars.iv, %bb.y ]
-  %indvars.iv = add nsw i64 %indvars.iv.in, -1    ; 4 uses
-  %i.ef = getelementptr inbounds i8, ptr %i.eb, i64 %indvars.iv
+  %indvars.iv.in = phi i64 [ %5, %.lr.ph370.preheader ], [ %indvars.iv.next, %bb.y ] ; 4 uses
+  %i.ef = getelementptr inbounds i8, ptr %i.eb, i64 %indvars.iv.in
   %.sroa.0.0.copyload = load i8, ptr %i.ef, align 1, !tbaa !10
   switch i8 %.sroa.0.0.copyload, label %.critedge.split.loop.exit497 [
     i8 38, label %bb.y
@@ -256,11 +255,12 @@ bb.x:                                             ; preds = %bb.w, %bb.w
   ]
 
 bb.y:                                             ; preds = %.lr.ph370, %.lr.ph370
-  %.not182.not = icmp sgt i64 %indvars.iv, %6
+  %indvars.iv.next = add nsw i64 %indvars.iv.in, -1
+  %.not182.not = icmp sgt i64 %indvars.iv.in, %i.ed
   br i1 %.not182.not, label %.lr.ph370, label %.critedge, !llvm.loop !39
 
 .critedge.split.loop.exit497:                     ; preds = %.lr.ph370
-  %i.eg = trunc nsw i64 %indvars.iv to i32
+  %i.eg = trunc nsw i64 %indvars.iv.in to i32
   br label %.critedge
 
 .critedge:                                        ; preds = %bb.y, %.critedge.split.loop.exit497
@@ -291,9 +291,9 @@ bb.ac:                                            ; preds = %bb.ab
   %i.eo = trunc nuw i8 %i.en to i1
   %i.ep = load ptr, ptr %i.aw, align 8
   %i.eq = select i1 %i.eo, ptr %i.ep, ptr %i.aw   ; 2 uses
-  %7 = sext i32 %.4162 to i64
-  %8 = getelementptr i8, ptr %i.eq, i64 %7
-  %i.er = getelementptr i8, ptr %8, i64 -1
+  %6 = add nsw i32 %.4162, -1                     ; 2 uses
+  %7 = sext i32 %6 to i64
+  %i.er = getelementptr inbounds i8, ptr %i.eq, i64 %7
   %i.es = load i8, ptr %i.er, align 1, !tbaa !49  ; 2 uses
   %.mask.i193 = and i8 %i.es, -16
   %i.et = icmp eq i8 %.mask.i193, 32
@@ -311,7 +311,8 @@ bb.ad:                                            ; preds = %bb.ac
 .lr.ph375.preheader:                              ; preds = %bb.ad
   %i.ex = sext i32 %.4162 to i64
   %i.ey = sext i32 %i.ek to i64
-  %i.ez = add i32 %i.ek, -1
+  %smin427 = tail call i32 @llvm.smin.i32(i32 %i.ek, i32 %6)
+  %i.ez = add i32 %smin427, -1
   br label %.lr.ph375
 
 .lr.ph375:                                        ; preds = %.lr.ph375.preheader, %bb.ae
@@ -714,10 +715,10 @@ declare void @uprv_free_78(ptr noundef) local_unnamed_addr #1
 declare noalias ptr @uprv_malloc_78(i64 noundef) local_unnamed_addr #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.smax.i32(i32, i32) #9
+declare i32 @llvm.smin.i32(i32, i32) #9
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.smin.i32(i32, i32) #9
+declare i32 @llvm.smax.i32(i32, i32) #9
 
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }

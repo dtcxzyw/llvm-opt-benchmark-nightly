@@ -205,7 +205,7 @@ bb.r:                                             ; preds = %bb.v, %_ZL10set_ahc
   br label %bb.s
 
 bb.s:                                             ; preds = %bb.s, %bb.r
-  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %bb.s ], [ %.030.i, %bb.r ] ; 6 uses
+  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %bb.s ], [ %.030.i, %bb.r ] ; 5 uses
   %i.fj = getelementptr inbounds [108 x i8], ptr %1, i64 %indvars.iv.i
   %i.fk = getelementptr inbounds nuw i8, ptr %i.fj, i64 32
   %i.fl = load i8, ptr %i.fk, align 4, !tbaa !19, !range !20, !noundef !21
@@ -213,10 +213,15 @@ bb.s:                                             ; preds = %bb.s, %bb.r
   %i.fn = icmp sge i64 %indvars.iv.i, %i.fh
   %.not32.i = select i1 %i.fm, i1 true, i1 %i.fn
   %indvars.iv.next.i = add nsw i64 %indvars.iv.i, 1
-  br i1 %.not32.i, label %.preheader.i.a, label %bb.s, !llvm.loop !100
+  br i1 %.not32.i, label %.preheader.i, label %bb.s, !llvm.loop !100
 
-.preheader.i.a:                                   ; preds = %bb.s, %.preheader.i.a
-  %indvars.iv37.i = phi i64 [ %indvars.iv.next38.i, %.preheader.i.a ], [ %indvars.iv.i, %bb.s ] ; 4 uses
+.preheader.i:                                     ; preds = %bb.s
+  %sext.i = shl i64 %indvars.iv.i, 32
+  %9 = ashr exact i64 %sext.i, 32
+  br label %.preheader.i.a
+
+.preheader.i.a:                                   ; preds = %.preheader.i.a, %.preheader.i
+  %indvars.iv37.i = phi i64 [ %9, %.preheader.i ], [ %indvars.iv.next38.i, %.preheader.i.a ] ; 3 uses
   %indvars.iv.next38.i = add nsw i64 %indvars.iv37.i, 1 ; 3 uses
   %i.fo = getelementptr inbounds [108 x i8], ptr %1, i64 %indvars.iv.next38.i
   %i.fp = getelementptr inbounds nuw i8, ptr %i.fo, i64 32
@@ -227,17 +232,17 @@ bb.s:                                             ; preds = %bb.s, %bb.r
   br i1 %i.ft, label %.preheader.i.a, label %bb.t, !llvm.loop !101
 
 bb.t:                                             ; preds = %.preheader.i.a
-  %i.fu = icmp sgt i64 %indvars.iv37.i, %indvars.iv.i
+  %10 = trunc i64 %indvars.iv.i to i32            ; 3 uses
+  %11 = trunc nsw i64 %indvars.iv37.i to i32      ; 3 uses
+  %i.fu = icmp sgt i32 %11, %10
   br i1 %i.fu, label %bb.u, label %bb.v
 
 bb.u:                                             ; preds = %bb.t
-  %9 = trunc nsw i64 %indvars.iv.i to i32         ; 2 uses
-  %10 = trunc nsw i64 %indvars.iv37.i to i32      ; 2 uses
-  %i.fv = sub nsw i32 %10, %9
+  %i.fv = sub nsw i32 %11, %10
   %i.fw = sub nsw i32 %.0.i, %.027.i
   %i.fx = icmp sgt i32 %i.fv, %i.fw               ; 2 uses
-  %spec.select.i = select i1 %i.fx, i32 %9, i32 %.027.i
-  %spec.select33.i = select i1 %i.fx, i32 %10, i32 %.0.i
+  %spec.select.i = select i1 %i.fx, i32 %10, i32 %.027.i
+  %spec.select33.i = select i1 %i.fx, i32 %11, i32 %.0.i
   br label %bb.v
 
 bb.v:                                             ; preds = %bb.u, %bb.t

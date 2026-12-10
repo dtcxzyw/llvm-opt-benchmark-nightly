@@ -205,9 +205,9 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %bb.a
-  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.b ], [ 2, %bb.a ] ; 2 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.b ], [ 2, %bb.a ] ; 3 uses
   %.04.i = phi i32 [ %i.a, %bb.b ], [ %2, %bb.a ]
-  %.0.i = phi i64 [ %i.b, %bb.b ], [ 0, %bb.a ]   ; 8 uses
+  %.0.i = phi i64 [ %i.b, %bb.b ], [ 0, %bb.a ]   ; 5 uses
   %i.a = lshr i32 %.04.i, 7                       ; 2 uses
   %i.b = add nuw nsw i64 %.0.i, 1                 ; 4 uses
   %.not.i = icmp eq i32 %i.a, 0
@@ -231,12 +231,14 @@ bb.c:                                             ; preds = %oid_subidentifier_n
   br i1 %.not22, label %._crit_edge, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %bb.c
-  %xtraiter = and i64 %.0.i, 1
-  %3 = icmp eq i64 %indvars.iv, 3
+  %umax = tail call i64 @llvm.umax.i64(i64 %indvars.iv, i64 3) ; 3 uses
+  %xtraiter = and i64 %umax, 1
+  %3 = icmp samesign ult i64 %indvars.iv, 4
   br i1 %3, label %.lr.ph.epil.preheader, label %.lr.ph.preheader.new
 
 .lr.ph.preheader.new:                             ; preds = %.lr.ph.preheader
-  %unroll_iter = and i64 %.0.i, 9223372036854775806
+  %unroll_iter = and i64 %umax, 9223372036854775806
+  %4 = add nsw i64 %unroll_iter, -4
   br label %.lr.ph
 
 ._crit_edge.loopexit.unr-lcssa:                   ; preds = %.lr.ph
@@ -246,7 +248,7 @@ bb.c:                                             ; preds = %oid_subidentifier_n
 .lr.ph.epil.preheader:                            ; preds = %._crit_edge.loopexit.unr-lcssa, %.lr.ph.preheader
   %.024.epil.init = phi i64 [ 2, %.lr.ph.preheader ], [ %i.aa, %._crit_edge.loopexit.unr-lcssa ]
   %.018.in23.epil.init = phi i32 [ %2, %.lr.ph.preheader ], [ %.018.1, %._crit_edge.loopexit.unr-lcssa ]
-  %lcmp.mod25 = trunc i64 %.0.i to i1
+  %lcmp.mod25 = trunc i64 %umax to i1
   tail call void @llvm.assume(i1 %lcmp.mod25)
   %.018.epil = lshr i32 %.018.in23.epil.init, 7
   %i.j = trunc i32 %.018.epil to i8
@@ -266,7 +268,7 @@ bb.c:                                             ; preds = %oid_subidentifier_n
 .lr.ph:                                           ; preds = %.lr.ph, %.lr.ph.preheader.new
   %.024 = phi i64 [ 2, %.lr.ph.preheader.new ], [ %i.aa, %.lr.ph ] ; 3 uses
   %.018.in23 = phi i32 [ %2, %.lr.ph.preheader.new ], [ %.018.1, %.lr.ph ] ; 2 uses
-  %niter = phi i64 [ 0, %.lr.ph.preheader.new ], [ %niter.next.1, %.lr.ph ]
+  %niter = phi i64 [ 0, %.lr.ph.preheader.new ], [ %niter.next.1, %.lr.ph ] ; 2 uses
   %.018 = lshr i32 %.018.in23, 7
   %i.q = trunc i32 %.018 to i8
   %i.r = or i8 %i.q, -128
@@ -282,8 +284,8 @@ bb.c:                                             ; preds = %oid_subidentifier_n
   %i.z = getelementptr inbounds nuw i8, ptr %i.x, i64 %i.y
   store i8 %i.w, ptr %i.z, align 1, !tbaa !10
   %i.aa = add nuw nsw i64 %.024, 2                ; 2 uses
-  %niter.next.1 = add i64 %niter, 2               ; 2 uses
-  %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
+  %niter.next.1 = add i64 %niter, 2
+  %niter.ncmp.1 = icmp eq i64 %niter, %4
   br i1 %niter.ncmp.1, label %._crit_edge.loopexit.unr-lcssa, label %.lr.ph, !llvm.loop !35
 
 bb.d:                                             ; preds = %oid_subidentifier_num_bytes.exit, %._crit_edge
@@ -686,11 +688,14 @@ declare i32 @mbedtls_asn1_write_bool(ptr noundef, ptr noundef, i32 noundef) loca
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
 declare ptr @memchr(ptr, i32, i64) local_unnamed_addr #9
 
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.umax.i64(i64, i64) #10
+
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #10
+declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #11
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.vector.reduce.add.v2i64(<2 x i64>) #11
+declare i64 @llvm.vector.reduce.add.v2i64(<2 x i64>) #10
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
 declare void @llvm.assume(i1 noundef) #12
@@ -705,8 +710,8 @@ attributes #6 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-mat
 attributes #7 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #8 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #9 = { nocallback nofree nosync nounwind willreturn memory(argmem: read) }
-attributes #10 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #11 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #10 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #11 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
 attributes #12 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
 attributes #13 = { nounwind }
 attributes #14 = { nounwind allocsize(0,1) }

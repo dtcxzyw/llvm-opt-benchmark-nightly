@@ -202,13 +202,11 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %bb.a
-  %indvars.iv64 = phi i32 [ %indvars.iv.next65, %bb.b ], [ 0, %bb.a ] ; 2 uses
-  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.b ], [ 0, %bb.a ] ; 4 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.b ], [ 0, %bb.a ] ; 5 uses
   %i.b = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %indvars.iv
   %i.c = load ptr, ptr %i.b, align 8
   %.not = icmp eq ptr %i.c, null
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
-  %indvars.iv.next65 = add nuw i32 %indvars.iv64, 1
   br i1 %.not, label %bb.c, label %bb.b, !llvm.loop !21
 
 bb.c:                                             ; preds = %bb.b
@@ -218,11 +216,12 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.e, label %bb.i, label %.preheader50
 
 .preheader50:                                     ; preds = %bb.c
-  %.not58 = icmp eq i64 %indvars.iv, 0
+  %2 = and i64 %indvars.iv, 4294967295
+  %.not58 = icmp eq i64 %2, 0
   br i1 %.not58, label %.sink.split, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %.preheader50
-  %wide.trip.count = zext i32 %indvars.iv64 to i64
+  %wide.trip.count = and i64 %indvars.iv, 4294967295
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.h

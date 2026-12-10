@@ -32,21 +32,25 @@ bb.b:                                             ; preds = %.preheader
 
 .loopexit31:                                      ; preds = %bb.b, %bb.a
   %.116.ph = phi ptr [ %0, %bb.a ], [ %i.e, %bb.b ]
-  %.114.ph = phi ptr [ %1, %bb.a ], [ %i.b, %bb.b ] ; 2 uses
-  br i1 %.not, label %.loopexit.loopexit, label %bb.c
+  %.114.ph = phi ptr [ %1, %bb.a ], [ %i.b, %bb.b ]
+  br i1 %.not, label %.preheader48, label %bb.c
 
 bb.c:                                             ; preds = %.loopexit31
   store i8 0, ptr %.116.ph, align 1, !tbaa !9
+  br label %.preheader48
+
+.preheader48:                                     ; preds = %bb.c, %.loopexit31
   br label %.loopexit.loopexit
 
-.loopexit.loopexit:                               ; preds = %bb.c, %.loopexit31
-  %strlen = tail call i64 @strlen(ptr nonnull dereferenceable(1) %.114.ph)
-  %i.g = getelementptr i8, ptr %.114.ph, i64 %strlen
-  %scevgep = getelementptr i8, ptr %i.g, i64 1
-  br label %.loopexit
+.loopexit.loopexit:                               ; preds = %.preheader48, %.loopexit.loopexit
+  %.2 = phi ptr [ %i.g, %.loopexit.loopexit ], [ %.114.ph, %.preheader48 ] ; 2 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %.2, i64 1 ; 2 uses
+  %3 = load i8, ptr %.2, align 1, !tbaa !9
+  %.not25 = icmp eq i8 %3, 0
+  br i1 %.not25, label %.loopexit, label %.loopexit.loopexit, !llvm.loop !12
 
 .loopexit:                                        ; preds = %.preheader, %.loopexit.loopexit
-  %.3 = phi ptr [ %scevgep, %.loopexit.loopexit ], [ %i.b, %.preheader ]
+  %.3 = phi ptr [ %i.g, %.loopexit.loopexit ], [ %i.b, %.preheader ]
   %i.h = ptrtoint ptr %.3 to i64
   %i.i = ptrtoint ptr %1 to i64
   %i.j = xor i64 %i.i, -1
@@ -75,7 +79,7 @@ bb.b:                                             ; preds = %.lr.ph
   %i.b = add i64 %.in, -1                         ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %.02433, i64 1
   %.not = icmp eq i64 %i.b, 0
-  br i1 %.not, label %.critedge, label %.lr.ph, !llvm.loop !12
+  br i1 %.not, label %.critedge, label %.lr.ph, !llvm.loop !13
 
 .critedge:                                        ; preds = %.lr.ph, %bb.b, %bb.a
   %.024.lcssa = phi ptr [ %0, %bb.a ], [ %scevgep, %bb.b ], [ %.02433, %.lr.ph ] ; 3 uses
@@ -115,7 +119,7 @@ bb.e:                                             ; preds = %bb.d, %.lr.ph40
   %i.n = getelementptr inbounds nuw i8, ptr %.02338, i64 1 ; 3 uses
   %i.o = load i8, ptr %i.n, align 1, !tbaa !9     ; 2 uses
   %.not30 = icmp eq i8 %i.o, 0
-  br i1 %.not30, label %._crit_edge, label %.lr.ph40, !llvm.loop !13
+  br i1 %.not30, label %._crit_edge, label %.lr.ph40, !llvm.loop !14
 
 ._crit_edge:                                      ; preds = %bb.e, %.preheader
   %.125.lcssa = phi ptr [ %.024.lcssa, %.preheader ], [ %.226, %bb.e ]
@@ -157,4 +161,5 @@ attributes #2 = { nounwind willreturn memory(read) }
 !11 = distinct !{!11, !10}
 !12 = distinct !{!12, !10}
 !13 = distinct !{!13, !10}
+!14 = distinct !{!14, !10}
 end_hunk_0

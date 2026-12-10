@@ -4,10 +4,10 @@ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:
 target triple = "x86_64-pc-linux-gnu"
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable
-define dso_local range(i64 -9223372036854775808, 9223372036854775807) i64 @redis_strlcpy(ptr nofree noundef writeonly captures(none) %0, ptr noundef %1, i64 noundef %2) local_unnamed_addr #0 !guid !16 {
+define dso_local range(i64 -9223372036854775808, 9223372036854775807) i64 @redis_strlcpy(ptr nofree noundef writeonly captures(none) %0, ptr noundef %1, i64 noundef %2) local_unnamed_addr #0 !guid !17 {
 bb.a:
   %.not = icmp eq i64 %2, 0
-  br i1 %.not, label %.thread25, label %.preheader.preheader
+  br i1 %.not, label %.thread25.preheader, label %.preheader.preheader
 
 .preheader.preheader:                             ; preds = %bb.a
   %i.a = add i64 %2, -1                           ; 2 uses
@@ -34,17 +34,21 @@ bb.a:
   %.013.lcssa = phi ptr [ %1, %.preheader.preheader ], [ %i.e, %.preheader ]
   %.011.lcssa = phi ptr [ %0, %.preheader.preheader ], [ %i.b, %.preheader ]
   store i8 0, ptr %.011.lcssa, align 1, !tbaa !14
+  br label %.thread25.preheader
+
+.thread25.preheader:                              ; preds = %bb.a, %.preheader._crit_edge
+  %.2.ph = phi ptr [ %.013.lcssa, %.preheader._crit_edge ], [ %1, %bb.a ]
   br label %.thread25
 
-.thread25:                                        ; preds = %bb.a, %.preheader._crit_edge
-  %.114.ph28 = phi ptr [ %1, %bb.a ], [ %.013.lcssa, %.preheader._crit_edge ] ; 2 uses
-  %strlen = tail call i64 @strlen(ptr nonnull dereferenceable(1) %.114.ph28)
-  %3 = getelementptr i8, ptr %.114.ph28, i64 %strlen
-  %scevgep = getelementptr i8, ptr %3, i64 1
-  br label %.loopexit
+.thread25:                                        ; preds = %.thread25.preheader, %.thread25
+  %.114.ph28 = phi ptr [ %3, %.thread25 ], [ %.2.ph, %.thread25.preheader ] ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %.114.ph28, i64 1 ; 2 uses
+  %4 = load i8, ptr %.114.ph28, align 1, !tbaa !14
+  %.not20 = icmp eq i8 %4, 0
+  br i1 %.not20, label %.loopexit, label %.thread25, !llvm.loop !16
 
 .loopexit:                                        ; preds = %.lr.ph, %.thread25
-  %.3 = phi ptr [ %scevgep, %.thread25 ], [ %i.e, %.lr.ph ]
+  %.3 = phi ptr [ %3, %.thread25 ], [ %i.e, %.lr.ph ]
   %i.h = ptrtoint ptr %.3 to i64
   %i.i = ptrtoint ptr %1 to i64
   %i.j = xor i64 %i.i, -1
@@ -53,7 +57,7 @@ bb.a:
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable
-define dso_local i64 @redis_strlcat(ptr noundef %0, ptr noundef %1, i64 noundef %2) local_unnamed_addr #0 !guid !19 {
+define dso_local i64 @redis_strlcat(ptr noundef %0, ptr noundef %1, i64 noundef %2) local_unnamed_addr #0 !guid !20 {
 bb.a:
   %.not31 = icmp eq i64 %2, 0
   br i1 %.not31, label %.critedge, label %.lr.ph.preheader
@@ -73,7 +77,7 @@ bb.b:                                             ; preds = %.lr.ph
   %i.b = add i64 %.in, -1                         ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %.02532, i64 1
   %.not = icmp eq i64 %i.b, 0
-  br i1 %.not, label %.critedge, label %.lr.ph, !llvm.loop !17
+  br i1 %.not, label %.critedge, label %.lr.ph, !llvm.loop !18
 
 .critedge:                                        ; preds = %.lr.ph, %bb.b, %bb.a
   %.025.lcssa = phi ptr [ %0, %bb.a ], [ %scevgep, %bb.b ], [ %.02532, %.lr.ph ] ; 3 uses
@@ -117,7 +121,7 @@ bb.e:                                             ; preds = %bb.d, %.lr.ph39
   %i.o = getelementptr inbounds nuw i8, ptr %.02437, i64 1 ; 3 uses
   %i.p = load i8, ptr %i.o, align 1, !tbaa !14    ; 2 uses
   %.not29 = icmp eq i8 %i.p, 0
-  br i1 %.not29, label %._crit_edge, label %.lr.ph39, !llvm.loop !18
+  br i1 %.not29, label %._crit_edge, label %.lr.ph39, !llvm.loop !19
 
 ._crit_edge:                                      ; preds = %bb.e, %.preheader
   %.126.lcssa = phi ptr [ %.025.lcssa, %.preheader ], [ %.227, %bb.e ]
@@ -161,8 +165,9 @@ attributes #2 = { nounwind willreturn memory(read) }
 !13 = !{!"llvm.loop.mustprogress"}
 !14 = !{!10, !10, i64 0}
 !15 = distinct !{!15, !13}
-!16 = !{i64 5248443259436443689}
-!17 = distinct !{!17, !13}
+!16 = distinct !{!16, !13}
+!17 = !{i64 5248443259436443689}
 !18 = distinct !{!18, !13}
-!19 = !{i64 -9096864360363681266}
+!19 = distinct !{!19, !13}
+!20 = !{i64 -9096864360363681266}
 end_hunk_0

@@ -205,7 +205,6 @@ _ZL17stbi__malloc_mad3iiii.exit:                  ; preds = %_ZL21stbi__mul2size
   br label %bb.ba
 
 bb.ay:                                            ; preds = %bb.by
-  %indvars.iv.next304.i = add nuw nsw i32 %indvars.iv303.i173, 1
   %i.fb = icmp eq i64 %indvars.iv.next.i, 10
   br i1 %i.fb, label %bb.az, label %bb.ba, !llvm.loop !372
 
@@ -216,8 +215,7 @@ bb.az:                                            ; preds = %bb.ay
 bb.ba:                                            ; preds = %_ZL17stbi__malloc_mad3iiii.exit, %bb.ay
   %.0125.i175 = phi i32 [ 0, %_ZL17stbi__malloc_mad3iiii.exit ], [ %i.hm, %bb.ay ]
   %indvars.iv.i174 = phi i64 [ 0, %_ZL17stbi__malloc_mad3iiii.exit ], [ %indvars.iv.next.i, %bb.ay ] ; 2 uses
-  %indvars.iv303.i173 = phi i32 [ 1, %_ZL17stbi__malloc_mad3iiii.exit ], [ %indvars.iv.next304.i, %bb.ay ] ; 2 uses
-  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i174, 1 ; 2 uses
+  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i174, 1 ; 3 uses
   %i.fc = getelementptr inbounds nuw [3 x i8], ptr %5, i64 %indvars.iv.i174 ; 3 uses
   %i.fd = load ptr, ptr %i.c, align 8, !tbaa !35  ; 4 uses
   %i.fe = load ptr, ptr %i.d, align 8, !tbaa !36  ; 3 uses
@@ -470,7 +468,7 @@ bb.bz:                                            ; preds = %bb.by
   %i.ic = getelementptr inbounds nuw i8, ptr %i.a, i64 2
   %i.id = getelementptr inbounds nuw i8, ptr %i.a, i64 3
   %wide.trip.count312.i = zext nneg i32 %i.ck to i64
-  %wide.trip.count.i = zext nneg i32 %indvars.iv303.i173 to i64
+  %wide.trip.count.i = and i64 %indvars.iv.next.i, 4294967295
   br label %.preheader253.i
 
 .preheader253.i:                                  ; preds = %.critedge161.i, %.preheader253.lr.ph.i
@@ -873,7 +871,6 @@ bb.by:                                            ; preds = %bb.bx, %bb.bw
   br label %bb.bz
 
 bb.bz:                                            ; preds = %bb.bz, %.preheader
-  %indvars.iv268 = phi i32 [ %indvars.iv.next269, %bb.bz ], [ 0, %.preheader ] ; 2 uses
   %indvars.iv265 = phi i64 [ %indvars.iv.next266, %bb.bz ], [ %i.tv, %.preheader ] ; 4 uses
   %i.tw = getelementptr inbounds [4 x i8], ptr %i.q, i64 %indvars.iv265
   %i.tx = load i32, ptr %i.tw, align 4, !tbaa !24 ; 4 uses
@@ -881,17 +878,16 @@ bb.bz:                                            ; preds = %bb.bz, %.preheader
   %i.tz = icmp sle i64 %indvars.iv265, %i.td
   %i.ua = and i1 %i.tz, %i.ty
   %indvars.iv.next266 = add nsw i64 %indvars.iv265, 1
-  %indvars.iv.next269 = add nuw i32 %indvars.iv268, 1
   br i1 %i.ua, label %bb.bz, label %bb.ca, !llvm.loop !718
 
 bb.ca:                                            ; preds = %bb.bz
   %i.ub = trunc nsw i64 %indvars.iv265 to i32     ; 3 uses
-  %i.uc = sub nsw i32 %i.ub, %.1238               ; 3 uses
+  %i.uc = sub nsw i32 %i.ub, %.1238               ; 4 uses
   %i.ud = icmp sgt i32 %i.uc, 15
   br i1 %i.ud, label %.lr.ph.preheader, label %bb.cd
 
 .lr.ph.preheader:                                 ; preds = %bb.ca
-  %i.ue = lshr i32 %indvars.iv268, 4
+  %i.ue = lshr i32 %i.uc, 4
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %_ZL20stbiw__jpg_writeBitsP19stbi__write_contextPiS1_PKt.exit168

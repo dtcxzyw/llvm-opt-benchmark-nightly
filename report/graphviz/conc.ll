@@ -204,7 +204,7 @@ downcandidate.exit.thread:                        ; preds = %.lr.ph, %bb.b, %bb.
   br i1 %i.fg, label %.lr.ph126.preheader, label %._crit_edge
 
 .lr.ph126.preheader:                              ; preds = %.preheader91
-  %i.fh = trunc nuw nsw i64 %indvars.iv176 to i32
+  %i.fh = trunc nuw i64 %indvars.iv176 to i32
   br label %.lr.ph126
 
 .preheader:                                       ; preds = %._crit_edge
@@ -433,7 +433,8 @@ upcandidate.exit.thread:                          ; preds = %.lr.ph126, %bb.k, %
 ._crit_edge:                                      ; preds = %upcandidate.exit.thread, %.preheader91
   %i.kr = phi ptr [ %i.fb, %.preheader91 ], [ %i.kk, %upcandidate.exit.thread ] ; 3 uses
   %indvars.iv.next177 = add nsw i64 %indvars.iv176, -1
-  %i.ks = icmp sgt i64 %indvars.iv176, 1
+  %1 = trunc nuw i64 %indvars.iv176 to i32
+  %i.ks = icmp sgt i32 %1, 1
   br i1 %i.ks, label %.preheader91, label %.preheader, !llvm.loop !76
 
 bb.t:                                             ; preds = %.lr.ph130

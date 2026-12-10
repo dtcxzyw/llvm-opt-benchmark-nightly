@@ -205,7 +205,7 @@ bb.z:                                             ; preds = %bb.y, %.thread308
   br label %.lr.ph213
 
 .lr.ph213:                                        ; preds = %.lr.ph213.preheader, %bb.ae
-  %indvars.iv234 = phi i64 [ %i.ez, %.lr.ph213.preheader ], [ %indvars.iv.next235, %bb.ae ] ; 4 uses
+  %indvars.iv234 = phi i64 [ %i.ez, %.lr.ph213.preheader ], [ %indvars.iv.next235, %bb.ae ] ; 3 uses
   %.037211 = phi i32 [ 0, %.lr.ph213.preheader ], [ %i.fr, %bb.ae ] ; 2 uses
   %i.fa = getelementptr inbounds nuw [8 x i8], ptr %.sroa.0179.0, i64 %indvars.iv234 ; 2 uses
   %i.fb = load i32, ptr %i.fa, align 4, !tbaa !26 ; 2 uses
@@ -234,6 +234,8 @@ _ZNK5draco11CornerTable6VertexENS_9IndexTypeIjNS_21CornerIndex_tag_type_EEE.exit
   br i1 %i.fk, label %bb.ae, label %.preheader
 
 .preheader:                                       ; preds = %_ZNK5draco11CornerTable6VertexENS_9IndexTypeIjNS_21CornerIndex_tag_type_EEE.exit120
+  %3 = shl i64 %indvars.iv234, 32
+  %4 = ashr exact i64 %3, 32                      ; 2 uses
   %.036330 = add nuw nsw i32 %.037211, 1          ; 2 uses
   %i.fl = icmp slt i32 %.036330, %i.ev
   br i1 %i.fl, label %.lr.ph333, label %.thread
@@ -245,7 +247,7 @@ bb.ad:                                            ; preds = %.lr.ph333
 
 .lr.ph333:                                        ; preds = %.preheader, %bb.ad
   %.036332 = phi i32 [ %.036, %bb.ad ], [ %.036330, %.preheader ]
-  %indvars.iv239331 = phi i64 [ %indvars.iv.next240, %bb.ad ], [ %indvars.iv234, %.preheader ] ; 3 uses
+  %indvars.iv239331 = phi i64 [ %indvars.iv.next240, %bb.ad ], [ %4, %.preheader ] ; 3 uses
   %indvars.iv.next240 = add nsw i64 %indvars.iv239331, 1 ; 3 uses
   %i.fn = getelementptr inbounds nuw [8 x i8], ptr %.sroa.0179.0, i64 %indvars.iv.next240 ; 2 uses
   %i.fo = getelementptr inbounds nuw [8 x i8], ptr %.sroa.0179.0, i64 %indvars.iv239331
@@ -265,7 +267,7 @@ bb.ae:                                            ; preds = %_ZNK5draco11CornerT
   br label %.thread, !llvm.loop !108
 
 .thread:                                          ; preds = %bb.ad, %..thread_crit_edge334, %.preheader
-  %indvars.iv239.lcssa = phi i64 [ %indvars.iv234, %.preheader ], [ %indvars.iv239331, %..thread_crit_edge334 ], [ %indvars.iv.next240, %bb.ad ]
+  %indvars.iv239.lcssa = phi i64 [ %4, %.preheader ], [ %indvars.iv239331, %..thread_crit_edge334 ], [ %indvars.iv.next240, %bb.ad ]
   %i.fs = getelementptr inbounds nuw [8 x i8], ptr %.sroa.0179.0, i64 %indvars.iv239.lcssa
   store i32 -1, ptr %i.fs, align 4, !tbaa !26
   %i.ft = icmp eq i32 %i.ff, -1

@@ -205,7 +205,8 @@ bb.fi:                                            ; preds = %bb.fh, %bb.fg, %bb.
   %i.aip = sext i32 %i.ain to i64
   %i.aiq = getelementptr inbounds [8 x i8], ptr %i.aio, i64 %i.aip
   store i64 0, ptr %i.aiq, align 8, !tbaa !391
-  %i.air = icmp sgt i64 %indvars.iv219.i, 1
+  %10 = trunc nuw i64 %indvars.iv219.i to i32
+  %i.air = icmp sgt i32 %10, 1
   br i1 %i.air, label %.lr.ph178.i, label %.loopexit.i109, !llvm.loop !312
 
 bb.fj:                                            ; preds = %._crit_edge174.i

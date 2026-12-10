@@ -202,10 +202,12 @@ bb.a:
 
 .preheader.i.i.preheader:                         ; preds = %.critedge.i.i
   %i.i = getelementptr inbounds i8, ptr @.str.113, i64 %indvars.iv.i.i
+  %2 = shl i64 %indvars.iv.i.i, 32
+  %3 = ashr exact i64 %2, 32
   br label %.preheader.i.i
 
-.preheader.i.i:                                   ; preds = %.preheader.i.i.preheader, %.preheader.i.i
-  %indvars.iv29.i.i = phi i64 [ %indvars.iv.next30.i.i, %.preheader.i.i ], [ %indvars.iv.i.i, %.preheader.i.i.preheader ] ; 5 uses
+.preheader.i.i:                                   ; preds = %.preheader.i.i, %.preheader.i.i.preheader
+  %indvars.iv29.i.i = phi i64 [ %indvars.iv.next30.i.i, %.preheader.i.i ], [ %3, %.preheader.i.i.preheader ] ; 5 uses
   %i.j = getelementptr inbounds i8, ptr @.str.113, i64 %indvars.iv29.i.i
   %i.k = load i8, ptr %i.j, align 1, !tbaa !92    ; 2 uses
   %i.l = sext i8 %i.k to i32

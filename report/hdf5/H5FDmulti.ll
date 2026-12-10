@@ -202,8 +202,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %bb.j
-  %indvars.iv46 = phi i32 [ 0, %bb.a ], [ %indvars.iv.next47, %bb.j ] ; 2 uses
-  %indvars.iv = phi i64 [ 0, %bb.a ], [ %indvars.iv.next, %bb.j ] ; 3 uses
+  %indvars.iv = phi i64 [ 0, %bb.a ], [ %indvars.iv.next, %bb.j ] ; 4 uses
   %i.g = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %indvars.iv ; 2 uses
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !14
   %.not = icmp eq ptr %i.h, null
@@ -258,7 +257,6 @@ bb.i:                                             ; preds = %bb.g
 bb.j:                                             ; preds = %.thread, %bb.b
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 7
-  %indvars.iv.next47 = add nuw nsw i32 %indvars.iv46, 1
   br i1 %exitcond.not, label %.critedge, label %bb.b, !llvm.loop !36
 
 bb.k:                                             ; preds = %bb.f
@@ -266,14 +264,10 @@ bb.k:                                             ; preds = %bb.f
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
   %.not40 = icmp eq i64 %indvars.iv, 0
-  br i1 %.not40, label %._crit_edge, label %.lr.ph
+  br i1 %.not40, label %._crit_edge, label %bb.l
 
-.lr.ph:                                           ; preds = %bb.k
-  %wide.trip.count = zext nneg i32 %indvars.iv46 to i64
-  br label %bb.l
-
-bb.l:                                             ; preds = %.lr.ph, %bb.r
-  %indvars.iv43 = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next44, %bb.r ] ; 2 uses
+bb.l:                                             ; preds = %bb.k, %bb.r
+  %indvars.iv43 = phi i64 [ %indvars.iv.next44, %bb.r ], [ 0, %bb.k ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #14
@@ -315,7 +309,7 @@ bb.r:                                             ; preds = %bb.q, %bb.p
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #14
   %indvars.iv.next44 = add nuw nsw i64 %indvars.iv43, 1 ; 2 uses
-  %exitcond49.not = icmp eq i64 %indvars.iv.next44, %wide.trip.count
+  %exitcond49.not = icmp eq i64 %indvars.iv.next44, %indvars.iv
   br i1 %exitcond49.not, label %._crit_edge, label %bb.l, !llvm.loop !37
 
 ._crit_edge:                                      ; preds = %bb.r, %bb.k

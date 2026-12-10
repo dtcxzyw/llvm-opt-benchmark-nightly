@@ -101,7 +101,7 @@ num_cpu_avail.exit:                               ; preds = %._crit_edge, %bb.b
 
 .lr.ph194:                                        ; preds = %num_cpu_avail.exit, %blas_quickdivide.exit
   %i.ad = phi i64 [ %i.at, %blas_quickdivide.exit ], [ 0, %num_cpu_avail.exit ]
-  %indvars.iv220 = phi i64 [ %indvars.iv.next221, %blas_quickdivide.exit ], [ 0, %num_cpu_avail.exit ] ; 10 uses
+  %indvars.iv220 = phi i64 [ %indvars.iv.next221, %blas_quickdivide.exit ], [ 0, %num_cpu_avail.exit ] ; 11 uses
   %.1178192 = phi i32 [ %i.be, %blas_quickdivide.exit ], [ %i.l, %num_cpu_avail.exit ] ; 2 uses
   %i.ae = add nsw i32 %.1178192, %.0.i
   %i.af = trunc nuw nsw i64 %indvars.iv220 to i32
@@ -132,7 +132,7 @@ blas_quickdivide.exit:                            ; preds = %.lr.ph194, %bb.c
   %i.ar = getelementptr inbounds nuw [8 x i8], ptr %i.i, i64 %indvars.iv220
   %i.as = sext i32 %.0.i187 to i64
   %i.at = add nsw i64 %i.aq, %i.as                ; 2 uses
-  %indvars.iv.next221 = add nuw nsw i64 %indvars.iv220, 1 ; 11 uses
+  %indvars.iv.next221 = add nuw nsw i64 %indvars.iv220, 1 ; 6 uses
   %i.au = getelementptr inbounds nuw [8 x i8], ptr %i.i, i64 %indvars.iv.next221
   store i64 %i.at, ptr %i.au, align 8, !tbaa !23
   %i.av = getelementptr inbounds nuw [168 x i8], ptr %14, i64 %indvars.iv220 ; 7 uses
@@ -163,6 +163,7 @@ iter.check:                                       ; preds = %blas_quickdivide.ex
   store ptr null, ptr %i.bi, align 8, !tbaa !56
   %i.bj = call i32 @exec_blas(i64 noundef %indvars.iv.next221, ptr noundef nonnull %14) #10 ; 0 uses
   %.pre256 = load i32, ptr %13, align 4, !tbaa !8 ; 3 uses
+  %16 = add nuw i64 %indvars.iv220, 1             ; 5 uses
   %min.iters.check = icmp samesign ult i64 %indvars.iv220, 3
   br i1 %min.iters.check, label %vec.epilog.scalar.ph.preheader, label %vector.main.loop.iter.check
 
@@ -171,8 +172,8 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
   br i1 %min.iters.check270, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %i.bk = and i64 %indvars.iv.next221, 28
-  %n.vec = and i64 %indvars.iv.next221, 9223372036854775776 ; 4 uses
+  %i.bk = and i64 %16, 28
+  %n.vec = and i64 %16, -32                       ; 4 uses
   %broadcast.splatinsert = insertelement <8 x i32> poison, i32 %.pre256, i64 0
   %broadcast.splat = shufflevector <8 x i32> %broadcast.splatinsert, <8 x i32> poison, <8 x i32> zeroinitializer ; 4 uses
   br label %vector.body
@@ -204,7 +205,7 @@ middle.block:                                     ; preds = %vector.body
   %rdx.minmax277 = call <8 x i32> @llvm.smax.v8i32(<8 x i32> %rdx.minmax, <8 x i32> %i.br)
   %rdx.minmax278 = call <8 x i32> @llvm.smax.v8i32(<8 x i32> %rdx.minmax277, <8 x i32> %i.bs)
   %i.bu = call i32 @llvm.vector.reduce.smax.v8i32(<8 x i32> %rdx.minmax278) ; 3 uses
-  %cmp.n = icmp eq i64 %indvars.iv.next221, %n.vec
+  %cmp.n = icmp eq i64 %16, %n.vec
   br i1 %cmp.n, label %._crit_edge199, label %vec.epilog.iter.check
 
 vec.epilog.iter.check:                            ; preds = %middle.block
@@ -216,7 +217,7 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %bc.merge.rdx = phi i32 [ %i.bu, %vec.epilog.iter.check ], [ %.pre256, %vector.main.loop.iter.check ]
   %broadcast.splatinsert281 = insertelement <4 x i32> poison, i32 %bc.merge.rdx, i64 0
   %broadcast.splat282 = shufflevector <4 x i32> %broadcast.splatinsert281, <4 x i32> poison, <4 x i32> zeroinitializer
-  %n.vec279 = and i64 %indvars.iv.next221, 9223372036854775804 ; 3 uses
+  %n.vec279 = and i64 %16, -4                     ; 3 uses
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
@@ -231,7 +232,7 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
   %i.by = call i32 @llvm.vector.reduce.smax.v4i32(<4 x i32> %i.bw) ; 2 uses
-  %cmp.n286 = icmp eq i64 %indvars.iv.next221, %n.vec279
+  %cmp.n286 = icmp eq i64 %16, %n.vec279
   br i1 %cmp.n286, label %._crit_edge199, label %vec.epilog.scalar.ph.preheader
 
 vec.epilog.scalar.ph.preheader:                   ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block

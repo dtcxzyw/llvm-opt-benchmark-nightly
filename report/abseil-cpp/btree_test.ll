@@ -205,11 +205,11 @@ _ZN4absl12lts_2026052618container_internal5btreeINS1_15set_params_implIlJSt4less
 
 bb.f:                                             ; preds = %.preheader, %bb.h
   %.sroa.0.0.i.in.i = phi ptr [ %i.w, %bb.h ], [ %1, %.preheader ]
-  %.sroa.0.0.i.i = load ptr, ptr %.sroa.0.0.i.in.i, align 8, !tbaa !2739, !noalias !20659 ; 9 uses
+  %.sroa.0.0.i.i = load ptr, ptr %.sroa.0.0.i.in.i, align 8, !tbaa !2739, !noalias !20659 ; 8 uses
   %i.m = getelementptr i8, ptr %.sroa.0.0.i.i, i64 10
   %.val.i.i.i.i = load i8, ptr %i.m, align 1, !tbaa !807, !noalias !20659 ; 5 uses
   %i.n = zext i8 %.val.i.i.i.i to i64             ; 2 uses
-  %i.o = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i, i64 16 ; 5 uses
+  %i.o = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i, i64 16 ; 7 uses
   %.not.i.i.i.i25.i = icmp eq i8 %.val.i.i.i.i, 0
   br i1 %.not.i.i.i.i25.i, label %_ZNK4absl12lts_2026052618container_internal10btree_nodeINS1_15set_params_implIlJSt4lessIlENS1_12_GLOBAL__N_118ArenaLikeAllocatorIlEEEEEE11lower_boundIlEENS1_12SearchResultImLb0EEERKT_RKNS1_19key_compare_adapterIS5_lE15checked_compareE.exit.i.i, label %.lr.ph.i.i.i.i.i
 
@@ -239,7 +239,7 @@ bb.h:                                             ; preds = %_ZNK4absl12lts_2026
   br label %bb.f
 
 _ZNK4absl12lts_2026052618container_internal5btreeINS1_15set_params_implIlJSt4lessIlENS1_12_GLOBAL__N_118ArenaLikeAllocatorIlEEEEEE15internal_locateIlEENS1_12SearchResultINS1_14btree_iteratorINS1_10btree_nodeIS9_EERKlPSG_EELb0EEERKT_.exit.i: ; preds = %_ZNK4absl12lts_2026052618container_internal10btree_nodeINS1_15set_params_implIlJSt4lessIlENS1_12_GLOBAL__N_118ArenaLikeAllocatorIlEEEEEE11lower_boundIlEENS1_12SearchResultImLb0EEERKT_RKNS1_19key_compare_adapterIS5_lE15checked_compareE.exit.i.i
-  %.sroa.0.0.i.i23.le = ptrtoaddr ptr %.sroa.0.0.i.i to i64
+  %.sroa.0.0.i.i23.le = ptrtoaddr ptr %i.o to i64
   %i.x = getelementptr i8, ptr %.sroa.0.0.i.i, i64 10 ; 3 uses
   %i.y = trunc i64 %.0.lcssa.i.i.i.i.i to i32     ; 2 uses
   br label %bb.i
@@ -328,6 +328,7 @@ bb.p:                                             ; preds = %._crit_edge.i.i.i.i
 
 _ZN4absl12lts_2026052618container_internal5btreeINS1_15set_params_implIlJSt4lessIlENS1_12_GLOBAL__N_118ArenaLikeAllocatorIlEEEEEE18new_leaf_root_nodeEh.exit.i.i.i: ; preds = %_ZN4absl12lts_2026052618container_internal12_GLOBAL__N_118ArenaLikeAllocatorINS1_11AlignedTypeILm8EEEED2Ev.exit.sink.split.i.i.i.i.i.i, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal12_GLOBAL__N_118ArenaLikeAllocatorINS2_11AlignedTypeILm8EEEEEE8allocateERS7_m.exit.i.i.i.i.i.i
   %.0.i.i7.i.i.i.i.i.i = phi ptr [ %i.aw, %_ZNSt16allocator_traitsIN4absl12lts_2026052618container_internal12_GLOBAL__N_118ArenaLikeAllocatorINS2_11AlignedTypeILm8EEEEEE8allocateERS7_m.exit.i.i.i.i.i.i ], [ %.0.i.i7.ph.i.i.i.i.i.i, %_ZN4absl12lts_2026052618container_internal12_GLOBAL__N_118ArenaLikeAllocatorINS1_11AlignedTypeILm8EEEED2Ev.exit.sink.split.i.i.i.i.i.i ] ; 11 uses
+  %.0.i.i7.i.i.i.i.i.i22 = ptrtoaddr ptr %.0.i.i7.i.i.i.i.i.i to i64
   store ptr %.0.i.i7.i.i.i.i.i.i, ptr %.0.i.i7.i.i.i.i.i.i, align 8, !tbaa !2739, !noalias !20659
   %i.az = getelementptr inbounds nuw i8, ptr %.0.i.i7.i.i.i.i.i.i, i64 8
   store i8 0, ptr %i.az, align 8, !tbaa !807, !noalias !20659
@@ -346,18 +347,20 @@ _ZN4absl12lts_2026052618container_internal5btreeINS1_15set_params_implIlJSt4less
   br i1 %.not1.i.i.i.i.i, label %_ZZN4absl12lts_2026052618container_internal5btreeINS1_15set_params_implIlJSt4lessIlENS1_12_GLOBAL__N_118ArenaLikeAllocatorIlEEEEEE16internal_emplaceIJlEEENS1_14btree_iteratorINS1_10btree_nodeIS9_EERKlPSF_EESI_DpOT_ENKUlhE_clEh.exit.i.i, label %.lr.ph.preheader.i.i.i.i.i
 
 .lr.ph.preheader.i.i.i.i.i:                       ; preds = %_ZN4absl12lts_2026052618container_internal5btreeINS1_15set_params_implIlJSt4lessIlENS1_12_GLOBAL__N_118ArenaLikeAllocatorIlEEEEEE18new_leaf_root_nodeEh.exit.i.i.i
-  %.0.i.i7.i.i.i.i.i.i22 = ptrtoaddr ptr %.0.i.i7.i.i.i.i.i.i to i64
-  %i.bf = getelementptr inbounds nuw i8, ptr %.0.i.i7.i.i.i.i.i.i, i64 16 ; 3 uses
+  %i.bf = getelementptr inbounds nuw i8, ptr %.0.i.i7.i.i.i.i.i.i, i64 16 ; 4 uses
   %i.bg = add nsw i64 %.idx.i.i.i.i.i, -8         ; 2 uses
   %i.bh = lshr exact i64 %i.bg, 3
   %i.bi = add nuw nsw i64 %i.bh, 1                ; 2 uses
-  %min.iters.check = icmp ult i64 %i.bg, 72
-  %3 = sub i64 %.sroa.0.0.i.i23.le, %.0.i.i7.i.i.i.i.i.i22
-  %diff.check = icmp ugt i64 %3, -32
-  %or.cond = or i1 %min.iters.check, %diff.check
-  br i1 %or.cond, label %.lr.ph.i.i.i6.i.i.preheader, label %vector.ph
+  %min.iters.check = icmp ult i64 %i.bg, 104
+  br i1 %min.iters.check, label %.lr.ph.i.i.i6.i.i.preheader, label %vector.memcheck
 
-vector.ph:                                        ; preds = %.lr.ph.preheader.i.i.i.i.i
+vector.memcheck:                                  ; preds = %.lr.ph.preheader.i.i.i.i.i
+  %3 = sub i64 %.0.i.i7.i.i.i.i.i.i22, %.sroa.0.0.i.i23.le
+  %4 = add i64 %3, 15
+  %diff.check = icmp ult i64 %4, 31
+  br i1 %diff.check, label %.lr.ph.i.i.i6.i.i.preheader, label %vector.ph
+
+vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.bi, 4611686018427387900     ; 3 uses
   %i.bj = shl i64 %n.vec, 3                       ; 2 uses
   %i.bk = getelementptr i8, ptr %i.bf, i64 %i.bj
@@ -383,9 +386,9 @@ middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %i.bi, %n.vec
   br i1 %cmp.n, label %_ZN4absl12lts_2026052618container_internal10btree_nodeINS1_15set_params_implIlJSt4lessIlENS1_12_GLOBAL__N_118ArenaLikeAllocatorIlEEEEEE10transfer_nEmmmPSA_PS8_.exit.loopexit.i.i.i.i, label %.lr.ph.i.i.i6.i.i.preheader
 
-.lr.ph.i.i.i6.i.i.preheader:                      ; preds = %.lr.ph.preheader.i.i.i.i.i, %middle.block
-  %.03.i.i.i.i.i.ph = phi ptr [ %i.bf, %.lr.ph.preheader.i.i.i.i.i ], [ %i.bk, %middle.block ]
-  %.0122.i.i.i.i.i.ph = phi ptr [ %i.o, %.lr.ph.preheader.i.i.i.i.i ], [ %i.bl, %middle.block ]
+.lr.ph.i.i.i6.i.i.preheader:                      ; preds = %vector.memcheck, %.lr.ph.preheader.i.i.i.i.i, %middle.block
+  %.03.i.i.i.i.i.ph = phi ptr [ %i.bf, %vector.memcheck ], [ %i.bf, %.lr.ph.preheader.i.i.i.i.i ], [ %i.bk, %middle.block ]
+  %.0122.i.i.i.i.i.ph = phi ptr [ %i.o, %vector.memcheck ], [ %i.o, %.lr.ph.preheader.i.i.i.i.i ], [ %i.bl, %middle.block ]
   br label %.lr.ph.i.i.i6.i.i
 
 .lr.ph.i.i.i6.i.i:                                ; preds = %.lr.ph.i.i.i6.i.i.preheader, %.lr.ph.i.i.i6.i.i

@@ -205,16 +205,16 @@ bb.e:                                             ; preds = %bb.c, %bb.d
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.h
-  %.0102 = phi i32 [ 0, %bb.e ], [ %spec.select, %bb.h ] ; 2 uses
+  %.0102 = phi i32 [ 0, %bb.e ], [ %spec.select, %bb.h ]
   %.077101 = phi i32 [ 0, %bb.e ], [ %i.af, %bb.h ]
   %.079100 = phi ptr [ %i.r, %bb.e ], [ %i.t, %bb.h ] ; 3 uses
   %i.t = getelementptr inbounds nuw i8, ptr %.079100, i64 2
   %i.u = load i8, ptr %.079100, align 1, !tbaa !29
   %i.v = zext i8 %i.u to i32
-  %i.w = shl nuw nsw i32 %i.v, 8                  ; 2 uses
+  %i.w = shl nuw nsw i32 %i.v, 8
   %i.x = getelementptr inbounds nuw i8, ptr %.079100, i64 1
   %i.y = load i8, ptr %i.x, align 1, !tbaa !29
-  %i.z = zext i8 %i.y to i32                      ; 3 uses
+  %i.z = zext i8 %i.y to i32                      ; 2 uses
   %i.aa = or disjoint i32 %i.w, %i.z
   %i.ab = load volatile i32, ptr %i.s, align 8, !tbaa !34
   %i.ac = icmp ult i32 %i.ab, 2
@@ -229,7 +229,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.g, %bb.f
   %i.ae = lshr i32 %i.aa, 3
-  %spec.select = tail call i32 @llvm.umax.i32(i32 %i.ae, i32 %.0102) ; 2 uses
+  %spec.select = tail call i32 @llvm.umax.i32(i32 %i.ae, i32 %.0102) ; 3 uses
   %i.af = add nuw nsw i32 %.077101, 1             ; 2 uses
   %exitcond.not = icmp eq i32 %i.af, 256
   br i1 %exitcond.not, label %bb.i, label %bb.f, !llvm.loop !362
@@ -250,9 +250,6 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.j, %bb.i
   %i.am = getelementptr inbounds nuw i8, ptr %1, i64 224
-  %2 = or disjoint i32 %i.w, %i.z
-  %3 = lshr i32 %2, 3
-  %umax = tail call i32 @llvm.umax.i32(i32 %.0102, i32 %3)
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %.loopexit
@@ -368,7 +365,7 @@ bb.v:                                             ; preds = %bb.t, %bb.u, %.lr.p
 .loopexit:                                        ; preds = %bb.v, %bb.p, %bb.s, %bb.l
   %.5 = phi ptr [ %i.bk, %bb.l ], [ %i.bk, %bb.p ], [ %i.bk, %bb.s ], [ %i.ch, %bb.v ]
   %i.ct = add nuw nsw i32 %.178105, 1
-  %exitcond109.not = icmp eq i32 %.178105, %umax
+  %exitcond109.not = icmp eq i32 %.178105, %spec.select
   br i1 %exitcond109.not, label %bb.w, label %bb.l, !llvm.loop !364
 
 bb.w:                                             ; preds = %.loopexit
@@ -771,7 +768,7 @@ bb.g:                                             ; preds = %bb.d, %bb.a, %bb.f
 ; Function Attrs: nounwind uwtable
 define internal ptr @sfnt_get_ps_name(ptr noundef %0) #0 {
 bb.a:
-  %i.a = alloca [5 x i8], align 1                 ; 6 uses
+  %i.a = alloca [5 x i8], align 1                 ; 5 uses
   %i.b = ptrtoaddr ptr %i.a to i64                ; 2 uses
   %i.c = alloca i32, align 4                      ; 6 uses
   %i.d = alloca i32, align 4                      ; 6 uses
@@ -1174,24 +1171,29 @@ bb.aw:                                            ; preds = %bb.av, %bb.au
   %i.hm = urem i32 %.04477.i.i, 10
   %i.hn = trunc nuw nsw i32 %i.hm to i8
   %i.ho = or disjoint i8 %i.hn, 48
-  %i.hp = getelementptr i8, ptr %.04576.i.i, i64 1 ; 10 uses
+  %i.hp = getelementptr inbounds nuw i8, ptr %.04576.i.i, i64 1 ; 10 uses
   store i8 %i.ho, ptr %.04576.i.i, align 1, !tbaa !29
   %i.hq = udiv i32 %.04477.i.i, 10
   %.not.i239.i = icmp samesign ult i32 %.04477.i.i, 10
   br i1 %.not.i239.i, label %iter.check, label %.lr.ph.i238.i, !llvm.loop !787
 
 iter.check:                                       ; preds = %.lr.ph.i238.i
-  %i.hr = ptrtoaddr ptr %i.hp to i64
-  %i.hs = sub i64 %i.hr, %i.b                     ; 7 uses
+  %i.hr = ptrtoaddr ptr %i.hp to i64              ; 5 uses
+  %1 = add i64 %i.hr, -1
+  %umin = call i64 @llvm.umin.i64(i64 %i.b, i64 %1)
+  %i.hs = sub i64 %i.hr, %umin                    ; 7 uses
   %min.iters.check = icmp ult i64 %i.hs, 8
   br i1 %min.iters.check, label %.lr.ph80.i.i.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %iter.check
-  %1 = ptrtoaddr ptr %i.hp to i64
-  %i.ht = sub i64 %1, %i.b
-  %i.hu = getelementptr i8, ptr %.047.i.i, i64 %i.ht
+  %2 = add i64 %i.hr, -1
+  %3 = call i64 @llvm.umin.i64(i64 %i.b, i64 %2)  ; 2 uses
+  %4 = sub i64 %i.hr, %3
+  %5 = getelementptr i8, ptr %.047.i.i, i64 %4
+  %i.ht = sub i64 %3, %i.hr
+  %i.hu = getelementptr i8, ptr %i.hp, i64 %i.ht
   %bound0 = icmp ult ptr %.047.i.i, %i.hp
-  %bound1 = icmp ult ptr %i.a, %i.hu
+  %bound1 = icmp ult ptr %i.hu, %5
   %found.conflict = and i1 %bound0, %bound1
   br i1 %found.conflict, label %.lr.ph80.i.i.preheader, label %vector.main.loop.iter.check
 

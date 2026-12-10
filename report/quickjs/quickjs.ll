@@ -205,8 +205,7 @@ bb.y:                                             ; preds = %bb.t, %bb.v, %bb.u
   br label %.lr.ph74
 
 .lr.ph74:                                         ; preds = %.lr.ph74.preheader, %bb.ab
-  %indvars.iv93 = phi i32 [ 0, %.lr.ph74.preheader ], [ %indvars.iv.next94, %bb.ab ] ; 2 uses
-  %indvars.iv85 = phi i64 [ 0, %.lr.ph74.preheader ], [ %indvars.iv.next86, %bb.ab ] ; 4 uses
+  %indvars.iv85 = phi i64 [ 0, %.lr.ph74.preheader ], [ %indvars.iv.next86, %bb.ab ] ; 5 uses
   %i.cn = tail call { i64, i64 } @JS_GetPropertyInt64(ptr noundef %0, i64 %2, i64 %3, i64 noundef %indvars.iv85), !inline_history !486 ; 2 uses
   %i.co = extractvalue { i64, i64 } %i.cn, 1      ; 2 uses
   %i.cp = and i64 %i.co, 4294967295
@@ -215,14 +214,10 @@ bb.y:                                             ; preds = %bb.t, %bb.v, %bb.u
 
 .preheader:                                       ; preds = %.lr.ph74
   %.not79 = icmp eq i64 %indvars.iv85, 0
-  br i1 %.not79, label %free_arg_list.exit, label %.lr.ph76.preheader
+  br i1 %.not79, label %free_arg_list.exit, label %.lr.ph76
 
-.lr.ph76.preheader:                               ; preds = %.preheader
-  %wide.trip.count96 = zext nneg i32 %indvars.iv93 to i64
-  br label %.lr.ph76
-
-.lr.ph76:                                         ; preds = %.lr.ph76.preheader, %JS_FreeValue.exit
-  %indvars.iv90 = phi i64 [ 0, %.lr.ph76.preheader ], [ %indvars.iv.next91, %JS_FreeValue.exit ] ; 2 uses
+.lr.ph76:                                         ; preds = %.preheader, %JS_FreeValue.exit
+  %indvars.iv90 = phi i64 [ %indvars.iv.next91, %JS_FreeValue.exit ], [ 0, %.preheader ] ; 2 uses
   %i.cr = getelementptr inbounds nuw [16 x i8], ptr %.1.i29.i.i, i64 %indvars.iv90 ; 2 uses
   %i.cs = load i64, ptr %i.cr, align 8            ; 2 uses
   %i.ct = getelementptr inbounds nuw i8, ptr %i.cr, i64 8
@@ -247,7 +242,7 @@ bb.aa:                                            ; preds = %bb.z
 
 JS_FreeValue.exit:                                ; preds = %.lr.ph76, %bb.z, %bb.aa
   %indvars.iv.next91 = add nuw nsw i64 %indvars.iv90, 1 ; 2 uses
-  %exitcond97.not = icmp eq i64 %indvars.iv.next91, %wide.trip.count96
+  %exitcond97.not = icmp eq i64 %indvars.iv.next91, %indvars.iv85
   br i1 %exitcond97.not, label %free_arg_list.exit, label %.lr.ph76, !llvm.loop !84
 
 free_arg_list.exit:                               ; preds = %JS_FreeValue.exit, %.preheader
@@ -263,7 +258,6 @@ bb.ab:                                            ; preds = %.lr.ph74
   store i64 %i.co, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !241
   %indvars.iv.next86 = add nuw nsw i64 %indvars.iv85, 1 ; 2 uses
   %exitcond89.not = icmp eq i64 %indvars.iv.next86, %wide.trip.count88
-  %indvars.iv.next94 = add nuw nsw i32 %indvars.iv93, 1
   br i1 %exitcond89.not, label %.loopexit, label %.lr.ph74, !llvm.loop !1700
 
 .loopexit:                                        ; preds = %js_dup.exit, %bb.ab, %.preheader63, %bb.y

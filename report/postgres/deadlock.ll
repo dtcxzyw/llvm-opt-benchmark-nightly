@@ -204,8 +204,8 @@ bb.af:                                            ; preds = %._crit_edge181.i.i
   br label %bb.ag
 
 bb.ag:                                            ; preds = %bb.ag, %.preheader158.i.i
-  %.1125.i.i = phi i32 [ %i.ff, %bb.ag ], [ %.0124203.i.i, %.preheader158.i.i ] ; 5 uses
-  %i.fb = sext i32 %.1125.i.i to i64              ; 2 uses
+  %.1125.i.i = phi i32 [ %i.ff, %bb.ag ], [ %.0124203.i.i, %.preheader158.i.i ] ; 6 uses
+  %i.fb = sext i32 %.1125.i.i to i64
   %i.fc = getelementptr inbounds [8 x i8], ptr %i.p, i64 %i.fb
   %i.fd = load ptr, ptr %i.fc, align 8
   %i.fe = icmp eq ptr %i.fd, null
@@ -243,10 +243,13 @@ bb.ai:                                            ; preds = %bb.ah, %.lr.ph188.i
   %i.fp = load ptr, ptr %i.fo, align 128          ; 2 uses
   %.not153.i.i = icmp eq ptr %i.fp, null
   %spec.select.i.i = select i1 %.not153.i.i, ptr %i.fj, ptr %i.fp ; 2 uses
+  %1 = add nuw i32 %.1125.i.i, 1
+  %smax.i.i = tail call i32 @llvm.smax.i32(i32 %1, i32 1)
+  %wide.trip.count224.i.i = zext nneg i32 %smax.i.i to i64
   br label %.lr.ph195.i.i
 
 .lr.ph195.i.i:                                    ; preds = %bb.am, %.lr.ph195.preheader.i.i
-  %indvars.iv222.i.i = phi i64 [ 0, %.lr.ph195.preheader.i.i ], [ %indvars.iv.next223.i.i, %bb.am ] ; 3 uses
+  %indvars.iv222.i.i = phi i64 [ 0, %.lr.ph195.preheader.i.i ], [ %indvars.iv.next223.i.i, %bb.am ] ; 2 uses
   %.0120193.i.i = phi i32 [ 0, %.lr.ph195.preheader.i.i ], [ %.1.i.i, %bb.am ] ; 4 uses
   %i.fq = getelementptr inbounds nuw [8 x i8], ptr %i.p, i64 %indvars.iv222.i.i ; 2 uses
   %i.fr = load ptr, ptr %i.fq, align 8            ; 4 uses
@@ -274,8 +277,8 @@ bb.al:                                            ; preds = %bb.ak, %.lr.ph195.i
 
 bb.am:                                            ; preds = %bb.al, %bb.ak, %bb.aj
   %.1.i.i = phi i32 [ %i.fz, %bb.al ], [ %.0120193.i.i, %bb.ak ], [ %.0120193.i.i, %bb.aj ] ; 2 uses
-  %indvars.iv.next223.i.i = add nuw nsw i64 %indvars.iv222.i.i, 1
-  %exitcond.not.i = icmp eq i64 %indvars.iv222.i.i, %i.fb
+  %indvars.iv.next223.i.i = add nuw nsw i64 %indvars.iv222.i.i, 1 ; 2 uses
+  %exitcond.not.i = icmp eq i64 %indvars.iv.next223.i.i, %wide.trip.count224.i.i
   br i1 %exitcond.not.i, label %._crit_edge196.i.i, label %.lr.ph195.i.i, !llvm.loop !21
 
 ._crit_edge196.i.i:                               ; preds = %bb.am
@@ -677,6 +680,9 @@ declare void @llvm.assume(i1 noundef) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umax.i64(i64, i64) #9
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.smax.i32(i32, i32) #9
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

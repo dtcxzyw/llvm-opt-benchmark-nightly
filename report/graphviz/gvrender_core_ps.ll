@@ -202,9 +202,9 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !39   ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 176
-  %i.d = load double, ptr %i.c, align 8, !tbaa !107
+  %i.d = load double, ptr %i.c, align 8, !tbaa !109
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 184
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !108  ; 3 uses
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !110  ; 3 uses
   tail call void @gvprintdouble(ptr noundef %0, double noundef %i.d) #5
   %i.g = tail call i32 @gvputs(ptr noundef %0, ptr noundef nonnull @.str.55) #5 ; 0 uses
   %.not31 = icmp eq ptr %i.f, null
@@ -216,32 +216,43 @@ bb.a:
   br i1 %.not2339, label %.critedge, label %.lr.ph40
 
 .lr.ph40:                                         ; preds = %.lr.ph34.preheader, %.backedge
-  %i.i = phi ptr [ %i.q, %.backedge ], [ %i.h, %.lr.ph34.preheader ] ; 5 uses
+  %i.i = phi ptr [ %i.q, %.backedge ], [ %i.h, %.lr.ph34.preheader ] ; 4 uses
   %.pn = phi ptr [ %i.j, %.backedge ], [ %i.f, %.lr.ph34.preheader ]
   %i.j = getelementptr inbounds nuw i8, ptr %.pn, i64 8 ; 2 uses
   %i.k = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.i, ptr noundef nonnull dereferenceable(13) @.str.56) #6
   %i.l = icmp eq i32 %i.k, 0
   br i1 %i.l, label %.backedge, label %.preheader27.preheader
 
-.preheader27.preheader:                           ; preds = %.lr.ph40
-  %strlen = tail call i64 @strlen(ptr nonnull dereferenceable(1) %i.i)
-  %scevgep = getelementptr i8, ptr %i.i, i64 %strlen
-  %.128 = getelementptr inbounds nuw i8, ptr %scevgep, i64 1 ; 2 uses
-  %1 = load i8, ptr %.128, align 1, !tbaa !40
-  %.not2529 = icmp eq i8 %1, 0
-  br i1 %.not2529, label %._crit_edge, label %.lr.ph.a
+.preheader27.preheader:                           ; preds = %.lr.ph40, %.preheader27.preheader
+  %.021 = phi ptr [ %2, %.preheader27.preheader ], [ %i.i, %.lr.ph40 ] ; 2 uses
+  %1 = load i8, ptr %.021, align 1, !tbaa !40
+  %.not24 = icmp eq i8 %1, 0
+  %2 = getelementptr inbounds nuw i8, ptr %.021, i64 1 ; 3 uses
+  br i1 %.not24, label %.preheader, label %.preheader27.preheader, !llvm.loop !106
 
-.lr.ph.a:                                         ; preds = %.preheader27.preheader, %.lr.ph.a
-  %.130.a = phi ptr [ %.1, %.lr.ph.a ], [ %.128, %.preheader27.preheader ] ; 3 uses
-  tail call void (ptr, ptr, ...) @gvprintf(ptr noundef %0, ptr noundef nonnull @.str.57, ptr noundef nonnull %.130.a) #5
-  %strlen36 = tail call i64 @strlen(ptr nonnull dereferenceable(1) %.130.a)
-  %scevgep37 = getelementptr i8, ptr %.130.a, i64 %strlen36
-  %.1 = getelementptr inbounds nuw i8, ptr %scevgep37, i64 1 ; 2 uses
-  %2 = load i8, ptr %.1, align 1, !tbaa !40
-  %.not25 = icmp eq i8 %2, 0
-  br i1 %.not25, label %._crit_edge, label %.lr.ph.a, !llvm.loop !106
+.preheader:                                       ; preds = %.preheader27.preheader
+  %3 = load i8, ptr %2, align 1, !tbaa !40
+  %.not2529 = icmp eq i8 %3, 0
+  br i1 %.not2529, label %._crit_edge, label %.lr.ph
 
-._crit_edge:                                      ; preds = %.lr.ph.a, %.preheader27.preheader
+.loopexit:                                        ; preds = %.lr.ph.a
+  %4 = load i8, ptr %.1, align 1, !tbaa !40
+  %.not25 = icmp eq i8 %4, 0
+  br i1 %.not25, label %._crit_edge, label %.lr.ph, !llvm.loop !107
+
+.lr.ph:                                           ; preds = %.preheader, %.loopexit
+  %.130 = phi ptr [ %.1, %.loopexit ], [ %2, %.preheader ] ; 2 uses
+  tail call void (ptr, ptr, ...) @gvprintf(ptr noundef %0, ptr noundef nonnull @.str.57, ptr noundef nonnull %.130) #5
+  br label %.lr.ph.a
+
+.lr.ph.a:                                         ; preds = %.lr.ph.a, %.lr.ph
+  %.130.a = phi ptr [ %.130, %.lr.ph ], [ %.1, %.lr.ph.a ] ; 2 uses
+  %5 = load i8, ptr %.130.a, align 1, !tbaa !40
+  %.not26 = icmp eq i8 %5, 0
+  %.1 = getelementptr inbounds nuw i8, ptr %.130.a, i64 1 ; 3 uses
+  br i1 %.not26, label %.loopexit, label %.lr.ph.a, !llvm.loop !108
+
+._crit_edge:                                      ; preds = %.loopexit, %.preheader
   %i.m = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.i, ptr noundef nonnull dereferenceable(6) @.str.58) #6
   %i.n = icmp eq i32 %i.m, 0
   br i1 %i.n, label %bb.b, label %bb.c
@@ -249,7 +260,7 @@ bb.a:
 bb.b:                                             ; preds = %._crit_edge
   %i.o = load ptr, ptr %i.a, align 8, !tbaa !39
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 176
-  store double 0.000000e+00, ptr %i.p, align 8, !tbaa !107
+  store double 0.000000e+00, ptr %i.p, align 8, !tbaa !109
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %._crit_edge
@@ -387,6 +398,8 @@ attributes #6 = { nounwind willreturn memory(read) }
 !104 = distinct !{!104, !47}
 !105 = distinct !{!105, !47}
 !106 = distinct !{!106, !47}
-!107 = !{!45, !23, i64 176}
-!108 = !{!45, !34, i64 184}
+!107 = distinct !{!107, !47}
+!108 = distinct !{!108, !47}
+!109 = !{!45, !23, i64 176}
+!110 = !{!45, !34, i64 184}
 end_hunk_0

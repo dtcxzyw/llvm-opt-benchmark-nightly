@@ -204,14 +204,12 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit113: ; preds = %bb
 
 _ZNSt11char_traitsIcE4findEPKcmRS1_.exit.lr.ph.i.i: ; preds = %.critedge, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i225.jt0
   %i.cb = phi i64 [ %i.jv, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i225.jt0 ], [ %i.ca, %.critedge ]
-  %.070698 = phi i64 [ %i.iy, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i225.jt0 ], [ 0, %.critedge ] ; 4 uses
+  %.070698 = phi i64 [ %i.iy, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i225.jt0 ], [ 0, %.critedge ] ; 3 uses
   %i.cc = load ptr, ptr %3, align 8, !tbaa !76    ; 2 uses
   br label %_ZNSt11char_traitsIcE4findEPKcmRS1_.exit.i.i
 
 _ZNSt11char_traitsIcE4findEPKcmRS1_.exit.i.i:     ; preds = %bb.p, %_ZNSt11char_traitsIcE4findEPKcmRS1_.exit.lr.ph.i.i
-  %indvars.iv.in = phi i64 [ %indvars.iv, %bb.p ], [ %.070698, %_ZNSt11char_traitsIcE4findEPKcmRS1_.exit.lr.ph.i.i ]
-  %.01117.i.i = phi i64 [ %i.ch, %bb.p ], [ %.070698, %_ZNSt11char_traitsIcE4findEPKcmRS1_.exit.lr.ph.i.i ] ; 7 uses
-  %indvars.iv = add i64 %indvars.iv.in, 1         ; 2 uses
+  %.01117.i.i = phi i64 [ %.070698, %_ZNSt11char_traitsIcE4findEPKcmRS1_.exit.lr.ph.i.i ], [ %i.ch, %bb.p ] ; 7 uses
   %i.cd = getelementptr inbounds nuw i8, ptr %i.cc, i64 %.01117.i.i
   %i.ce = load i8, ptr %i.cd, align 1, !tbaa !70  ; 2 uses
   %i.cf = sext i8 %i.ce to i32
@@ -364,7 +362,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit130: ; preds = %bb
 .preheader:                                       ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit130
   %i.df = load i64, ptr %i.a, align 8, !tbaa !71  ; 10 uses
   %i.dg = load ptr, ptr %3, align 8               ; 5 uses
-  %umax = call i64 @llvm.umax.i64(i64 %i.df, i64 %indvars.iv)
+  %24 = add nuw i64 %.01117.i.i, 1
+  %umax = call i64 @llvm.umax.i64(i64 %i.df, i64 %24) ; 2 uses
+  %25 = add i64 %umax, -1
   %.052690 = add nuw i64 %.01117.i.i, 1           ; 2 uses
   %i.dh = icmp ult i64 %.052690, %i.df
   br i1 %i.dh, label %.lr.ph693, label %._crit_edge694
@@ -420,7 +420,7 @@ bb.ad:                                            ; preds = %.lr.ph693
   br i1 %i.do, label %.lr.ph693, label %._crit_edge694, !llvm.loop !751
 
 .lr.ph693:                                        ; preds = %.preheader, %bb.ad
-  %.052692 = phi i64 [ %.052, %bb.ad ], [ %.052690, %.preheader ] ; 9 uses
+  %.052692 = phi i64 [ %.052, %bb.ad ], [ %.052690, %.preheader ] ; 8 uses
   %.052.in691 = phi i64 [ %.052692, %bb.ad ], [ %.01117.i.i, %.preheader ] ; 3 uses
   %i.dp = getelementptr inbounds nuw i8, ptr %i.dg, i64 %.052692
   %i.dq = load i8, ptr %i.dp, align 1, !tbaa !70
@@ -686,7 +686,6 @@ bb.av:                                            ; preds = %bb.au
   br label %bb.bw
 
 ._crit_edge694:                                   ; preds = %bb.ad, %.preheader
-  %.052.in.lcssa = phi i64 [ %.01117.i.i, %.preheader ], [ %.052692, %bb.ad ]
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #27
   store ptr %i.bh, ptr %14, align 8, !tbaa !69
   store i64 0, ptr %i.bi, align 8, !tbaa !71
@@ -705,7 +704,7 @@ _ZNSt11char_traitsIcE4findEPKcmRS1_.exit.i:       ; preds = %bb.ae
   br i1 %or.cond, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEcm.exit.thread, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i191
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEcm.exit.thread: ; preds = %_ZNSt11char_traitsIcE4findEPKcmRS1_.exit.i, %._crit_edge694
-  %.052.in665 = phi i64 [ %.052.in691, %_ZNSt11char_traitsIcE4findEPKcmRS1_.exit.i ], [ %.052.in.lcssa, %._crit_edge694 ]
+  %.052.in665 = phi i64 [ %.052.in691, %_ZNSt11char_traitsIcE4findEPKcmRS1_.exit.i ], [ %25, %._crit_edge694 ]
   %.052493 = phi i64 [ %.052692, %_ZNSt11char_traitsIcE4findEPKcmRS1_.exit.i ], [ %umax, %._crit_edge694 ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #27
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #27

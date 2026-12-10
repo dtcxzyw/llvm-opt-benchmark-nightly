@@ -205,14 +205,12 @@ bb.f:                                             ; preds = %bb.e
   br i1 %.not.i, label %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EED2Ev.exit38, label %.preheader.i
 
 .preheader.i:                                     ; preds = %bb.f, %.preheader.i
-  %indvars.iv = phi i32 [ %indvars.iv.next, %.preheader.i ], [ 1, %bb.f ] ; 2 uses
-  %.07.i = phi i32 [ %i.bo, %.preheader.i ], [ 0, %bb.f ] ; 2 uses
+  %.07.i = phi i32 [ %i.bo, %.preheader.i ], [ 0, %bb.f ] ; 3 uses
   %.0.i = phi ptr [ %i.bq, %.preheader.i ], [ %i.bn, %bb.f ]
-  %i.bo = add nuw nsw i32 %.07.i, 1               ; 2 uses
+  %i.bo = add nuw i32 %.07.i, 1                   ; 2 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %.0.i, i64 24
   %i.bq = load ptr, ptr %i.bp, align 8            ; 2 uses
   %.not10.i = icmp eq ptr %i.bq, %i.bn
-  %indvars.iv.next = add nuw i32 %indvars.iv, 1
   br i1 %.not10.i, label %_ZN10ClipperLib10PointCountEPNS_5OutPtE.exit, label %.preheader.i, !llvm.loop !20
 
 _ZN10ClipperLib10PointCountEPNS_5OutPtE.exit:     ; preds = %.preheader.i
@@ -330,7 +328,7 @@ bb.k:                                             ; preds = %bb.h
 bb.l:                                             ; preds = %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE7reserveEm.exit, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit
   %i.cw = phi ptr [ %i.cd, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE7reserveEm.exit ], [ %i.dv, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit ] ; 4 uses
   %i.cx = phi ptr [ %i.bu, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE7reserveEm.exit ], [ %i.dw, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit ] ; 2 uses
-  %.051 = phi i32 [ 0, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE7reserveEm.exit ], [ %i.dz, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit ]
+  %.051 = phi i32 [ 0, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE7reserveEm.exit ], [ %i.dz, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit ] ; 2 uses
   %.01850 = phi ptr [ %i.bn, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE7reserveEm.exit ], [ %i.dy, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit ] ; 2 uses
   %i.cy = getelementptr inbounds nuw i8, ptr %.01850, i64 8 ; 2 uses
   %.not.i32 = icmp eq ptr %i.cx, %i.cw
@@ -412,8 +410,8 @@ _ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit: ; preds = %_Z
   %i.dw = phi ptr [ %i.dq, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE17_M_realloc_insertIJRKS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i ], [ %i.da, %bb.m ] ; 3 uses
   %i.dx = getelementptr inbounds nuw i8, ptr %.01850, i64 32
   %i.dy = load ptr, ptr %i.dx, align 8
-  %i.dz = add nuw i32 %.051, 1                    ; 2 uses
-  %exitcond.not = icmp eq i32 %i.dz, %indvars.iv
+  %i.dz = add nuw i32 %.051, 1
+  %exitcond.not = icmp eq i32 %.051, %.07.i
   br i1 %exitcond.not, label %bb.h, label %bb.l, !llvm.loop !184
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIN10ClipperLib8IntPointESaIS1_EE12_M_check_lenEmPKc.exit.i.i, %_ZNSt12_Vector_baseIN10ClipperLib8IntPointESaIS1_EE11_M_allocateEm.exit.i, %_ZNSt15__new_allocatorIN10ClipperLib8IntPointEE8allocateEmPKv.exit.i.i.i.i.i, %bb.k, %bb.o, %.noexc.i.i.i

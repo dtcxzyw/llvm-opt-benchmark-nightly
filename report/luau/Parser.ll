@@ -205,7 +205,7 @@ bb.a:
           to label %.lr.ph.i.i.preheader unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 8 uses
 
 .lr.ph.i.i.preheader:                             ; preds = %.lr.ph.preheader.i.i
-  %i.r = add nuw i64 %.0825, 1                    ; 3 uses
+  %i.r = add nuw i64 %.0825, 1                    ; 2 uses
   %min.iters.check53 = icmp ult i64 %.0825, 13
   br i1 %min.iters.check53, label %.lr.ph.i.i.preheader66, label %vector.memcheck54
 
@@ -241,8 +241,9 @@ middle.block63:                                   ; preds = %vector.body58
 
 .lr.ph.i.i.preheader66:                           ; preds = %vector.memcheck54, %.lr.ph.i.i.preheader, %middle.block63
   %.010.i.i.ph = phi i64 [ 0, %vector.memcheck54 ], [ 0, %.lr.ph.i.i.preheader ], [ %n.vec57, %middle.block63 ] ; 3 uses
+  %2 = add i64 %.0825, 1
   %i.ab = sub i64 %.0825, %.010.i.i.ph
-  %xtraiter = and i64 %i.r, 3                     ; 2 uses
+  %xtraiter = and i64 %2, 3                       ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.prol.loopexit, label %.lr.ph.i.i.prol
 
@@ -293,7 +294,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.g
   %i.ay = phi ptr [ %i.d, %.lr.ph ], [ %i.cs, %bb.g ] ; 8 uses
   %i.az = phi ptr [ %.pre, %.lr.ph ], [ %i.ct, %bb.g ] ; 5 uses
   %i.ba = phi ptr [ %i.c, %.lr.ph ], [ %i.cu, %bb.g ] ; 3 uses
-  %.0825 = phi i64 [ 0, %.lr.ph ], [ %i.cv, %bb.g ] ; 6 uses
+  %.0825 = phi i64 [ 0, %.lr.ph ], [ %i.cv, %bb.g ] ; 7 uses
   %i.bb = load ptr, ptr %1, align 8, !tbaa !383, !nonnull !67, !align !340
   %i.bc = load i64, ptr %i.j, align 8, !tbaa !370
   %i.bd = load ptr, ptr %i.bb, align 8, !tbaa !184
@@ -696,7 +697,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
           to label %.lr.ph.i.i.preheader unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 8 uses
 
 .lr.ph.i.i.preheader:                             ; preds = %.lr.ph.preheader.i.i
-  %i.u = add nuw i64 %.01032, 1                   ; 3 uses
+  %i.u = add nuw i64 %.01032, 1                   ; 2 uses
   %min.iters.check = icmp ult i64 %.01032, 13
   br i1 %min.iters.check, label %.lr.ph.i.i.preheader52, label %vector.memcheck
 
@@ -732,8 +733,9 @@ middle.block:                                     ; preds = %vector.body
 
 .lr.ph.i.i.preheader52:                           ; preds = %vector.memcheck, %.lr.ph.i.i.preheader, %middle.block
   %.010.i.i.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %.lr.ph.i.i.preheader ], [ %n.vec, %middle.block ] ; 3 uses
+  %6 = add i64 %.01032, 1
   %i.ae = sub i64 %.01032, %.010.i.i.ph
-  %xtraiter = and i64 %i.u, 3                     ; 2 uses
+  %xtraiter = and i64 %6, 3                       ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.prol.loopexit, label %.lr.ph.i.i.prol
 
@@ -780,7 +782,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %exitcond.not.i.i.3, label %.loopexit.loopexit, label %.lr.ph.i.i, !llvm.loop !927
 
 bb.d:                                             ; preds = %.lr.ph, %bb.k
-  %.01032 = phi i64 [ 0, %.lr.ph ], [ %i.cc, %bb.k ] ; 6 uses
+  %.01032 = phi i64 [ 0, %.lr.ph ], [ %i.cc, %bb.k ] ; 7 uses
   %i.ba = load ptr, ptr %4, align 8, !tbaa !383, !nonnull !67, !align !340
   %i.bb = load i64, ptr %i.n, align 8, !tbaa !370
   %i.bc = load ptr, ptr %i.ba, align 8, !tbaa !184

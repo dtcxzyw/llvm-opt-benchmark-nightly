@@ -205,25 +205,22 @@ bb.b:                                             ; preds = %.lr.ph
   br label %.critedge
 
 .critedge:                                        ; preds = %.critedge.loopexit, %_ZN4absl12lts_2026052616strings_internal11BigUnsignedILi4EE9SetToZeroEv.exit
-  %.0.lcssa210.pre-phi = phi i64 [ %.pre, %.critedge.loopexit ], [ %i.a, %_ZN4absl12lts_2026052616strings_internal11BigUnsignedILi4EE9SetToZeroEv.exit ] ; 2 uses
+  %.0.lcssa210.pre-phi = phi i64 [ %.pre, %.critedge.loopexit ], [ %i.a, %_ZN4absl12lts_2026052616strings_internal11BigUnsignedILi4EE9SetToZeroEv.exit ] ; 3 uses
   %.0.lcssa = phi ptr [ %.0.lcssa.ph, %.critedge.loopexit ], [ %1, %_ZN4absl12lts_2026052616strings_internal11BigUnsignedILi4EE9SetToZeroEv.exit ] ; 11 uses
   %i.l = icmp ult ptr %.0.lcssa, %2
   br i1 %i.l, label %.lr.ph155.preheader, label %.critedge4
 
 .lr.ph155.preheader:                              ; preds = %.critedge
   %i.m = sub i64 %.0.lcssa210.pre-phi, %i.b
-  %scevgep211 = getelementptr i8, ptr %2, i64 %i.m ; 2 uses
-  %i.n = trunc i64 %i.b to i32                    ; 2 uses
+  %scevgep211 = getelementptr i8, ptr %2, i64 %i.m
+  %i.n = trunc i64 %i.b to i32
   %i.o = trunc i64 %.0.lcssa210.pre-phi to i32    ; 2 uses
   %i.p = sub i32 %i.n, %i.o
-  %4 = xor i32 %i.o, -1
-  %5 = add i32 %4, %i.n
   br label %.lr.ph155
 
 .lr.ph155:                                        ; preds = %.lr.ph155.preheader, %bb.c
-  %indvars.iv = phi i32 [ %5, %.lr.ph155.preheader ], [ %indvars.iv.next, %bb.c ] ; 2 uses
-  %.073154 = phi i32 [ 0, %.lr.ph155.preheader ], [ %i.t, %bb.c ] ; 2 uses
-  %.081153 = phi ptr [ %2, %.lr.ph155.preheader ], [ %i.q, %bb.c ] ; 3 uses
+  %.073154 = phi i32 [ %i.t, %bb.c ], [ 0, %.lr.ph155.preheader ] ; 2 uses
+  %.081153 = phi ptr [ %i.q, %bb.c ], [ %2, %.lr.ph155.preheader ] ; 5 uses
   %i.q = getelementptr inbounds i8, ptr %.081153, i64 -1 ; 6 uses
   %i.r = load i8, ptr %i.q, align 1, !tbaa !26
   switch i8 %i.r, label %.critedge88 [
@@ -233,18 +230,26 @@ bb.b:                                             ; preds = %.lr.ph
 
 .preheader:                                       ; preds = %.lr.ph155
   %i.s = icmp ult ptr %.0.lcssa, %i.q
-  br i1 %i.s, label %.lr.ph165, label %.critedge4
+  br i1 %i.s, label %.lr.ph165.preheader, label %.critedge4
+
+.lr.ph165.preheader:                              ; preds = %.preheader
+  %.081153.lcssa209212 = ptrtoaddr ptr %.081153 to i64 ; 2 uses
+  %4 = sub i64 %.0.lcssa210.pre-phi, %.081153.lcssa209212
+  %scevgep213 = getelementptr i8, ptr %.081153, i64 %4
+  %5 = trunc i64 %.081153.lcssa209212 to i32
+  %6 = xor i32 %i.o, -1
+  %7 = add i32 %6, %5
+  br label %.lr.ph165
 
 bb.c:                                             ; preds = %.lr.ph155
   %i.t = add nuw nsw i32 %.073154, 1
   %i.u = icmp ult ptr %.0.lcssa, %i.q
-  %indvars.iv.next = add i32 %indvars.iv, -1
   br i1 %i.u, label %.lr.ph155, label %.critedge88, !llvm.loop !47
 
-.lr.ph165:                                        ; preds = %.preheader, %bb.d
-  %.182164 = phi ptr [ %.182, %bb.d ], [ %i.q, %.preheader ] ; 3 uses
-  %.174163 = phi i32 [ %i.y, %bb.d ], [ 0, %.preheader ] ; 2 uses
-  %.081.pn162 = phi ptr [ %.182164, %bb.d ], [ %.081153, %.preheader ]
+.lr.ph165:                                        ; preds = %.lr.ph165.preheader, %bb.d
+  %.182164 = phi ptr [ %.182, %bb.d ], [ %i.q, %.lr.ph165.preheader ] ; 3 uses
+  %.174163 = phi i32 [ %i.y, %bb.d ], [ 0, %.lr.ph165.preheader ] ; 2 uses
+  %.081.pn162 = phi ptr [ %.182164, %bb.d ], [ %.081153, %.lr.ph165.preheader ]
   %i.v = getelementptr inbounds i8, ptr %.081.pn162, i64 -2
   %i.w = load i8, ptr %i.v, align 1, !tbaa !26
   %i.x = icmp eq i8 %i.w, 48
@@ -367,8 +372,8 @@ _ZSt4findIPKccET_S2_S2_RKT0_.exit:                ; preds = %bb.f, %_ZSt4findIPK
   br label %.critedge4
 
 .critedge4:                                       ; preds = %bb.d, %.lr.ph165, %.critedge, %.preheader, %.critedge88, %_ZSt4findIPKccET_S2_S2_RKT0_.exit
-  %.283 = phi ptr [ %.081.lcssa, %_ZSt4findIPKccET_S2_S2_RKT0_.exit ], [ %.081.lcssa, %.critedge88 ], [ %i.q, %.preheader ], [ %2, %.critedge ], [ %.182164, %.lr.ph165 ], [ %scevgep211, %bb.d ] ; 6 uses
-  %.376 = phi i32 [ %spec.select, %_ZSt4findIPKccET_S2_S2_RKT0_.exit ], [ 0, %.critedge88 ], [ 0, %.preheader ], [ 0, %.critedge ], [ %.174163, %.lr.ph165 ], [ %indvars.iv, %bb.d ] ; 2 uses
+  %.283 = phi ptr [ %.081.lcssa, %_ZSt4findIPKccET_S2_S2_RKT0_.exit ], [ %.081.lcssa, %.critedge88 ], [ %i.q, %.preheader ], [ %2, %.critedge ], [ %.182164, %.lr.ph165 ], [ %scevgep213, %bb.d ] ; 6 uses
+  %.376 = phi i32 [ %spec.select, %_ZSt4findIPKccET_S2_S2_RKT0_.exit ], [ 0, %.critedge88 ], [ 0, %.preheader ], [ 0, %.critedge ], [ %.174163, %.lr.ph165 ], [ %7, %bb.d ] ; 2 uses
   %i.bg = icmp ne ptr %.0.lcssa, %.283
   %i.bh = icmp sgt i32 %3, 0
   %i.bi = and i1 %i.bg, %i.bh
@@ -771,25 +776,22 @@ bb.b:                                             ; preds = %.lr.ph
   br label %.critedge
 
 .critedge:                                        ; preds = %.critedge.loopexit, %_ZN4absl12lts_2026052616strings_internal11BigUnsignedILi84EE9SetToZeroEv.exit
-  %.0.lcssa210.pre-phi = phi i64 [ %.pre, %.critedge.loopexit ], [ %i.a, %_ZN4absl12lts_2026052616strings_internal11BigUnsignedILi84EE9SetToZeroEv.exit ] ; 2 uses
+  %.0.lcssa210.pre-phi = phi i64 [ %.pre, %.critedge.loopexit ], [ %i.a, %_ZN4absl12lts_2026052616strings_internal11BigUnsignedILi84EE9SetToZeroEv.exit ] ; 3 uses
   %.0.lcssa = phi ptr [ %.0.lcssa.ph, %.critedge.loopexit ], [ %1, %_ZN4absl12lts_2026052616strings_internal11BigUnsignedILi84EE9SetToZeroEv.exit ] ; 11 uses
   %i.l = icmp ult ptr %.0.lcssa, %2
   br i1 %i.l, label %.lr.ph155.preheader, label %.critedge4
 
 .lr.ph155.preheader:                              ; preds = %.critedge
   %i.m = sub i64 %.0.lcssa210.pre-phi, %i.b
-  %scevgep211 = getelementptr i8, ptr %2, i64 %i.m ; 2 uses
-  %i.n = trunc i64 %i.b to i32                    ; 2 uses
+  %scevgep211 = getelementptr i8, ptr %2, i64 %i.m
+  %i.n = trunc i64 %i.b to i32
   %i.o = trunc i64 %.0.lcssa210.pre-phi to i32    ; 2 uses
   %i.p = sub i32 %i.n, %i.o
-  %4 = xor i32 %i.o, -1
-  %5 = add i32 %4, %i.n
   br label %.lr.ph155
 
 .lr.ph155:                                        ; preds = %.lr.ph155.preheader, %bb.c
-  %indvars.iv = phi i32 [ %5, %.lr.ph155.preheader ], [ %indvars.iv.next, %bb.c ] ; 2 uses
-  %.073154 = phi i32 [ 0, %.lr.ph155.preheader ], [ %i.t, %bb.c ] ; 2 uses
-  %.081153 = phi ptr [ %2, %.lr.ph155.preheader ], [ %i.q, %bb.c ] ; 3 uses
+  %.073154 = phi i32 [ %i.t, %bb.c ], [ 0, %.lr.ph155.preheader ] ; 2 uses
+  %.081153 = phi ptr [ %i.q, %bb.c ], [ %2, %.lr.ph155.preheader ] ; 5 uses
   %i.q = getelementptr inbounds i8, ptr %.081153, i64 -1 ; 6 uses
   %i.r = load i8, ptr %i.q, align 1, !tbaa !26
   switch i8 %i.r, label %.critedge88 [
@@ -799,18 +801,26 @@ bb.b:                                             ; preds = %.lr.ph
 
 .preheader:                                       ; preds = %.lr.ph155
   %i.s = icmp ult ptr %.0.lcssa, %i.q
-  br i1 %i.s, label %.lr.ph165, label %.critedge4
+  br i1 %i.s, label %.lr.ph165.preheader, label %.critedge4
+
+.lr.ph165.preheader:                              ; preds = %.preheader
+  %.081153.lcssa209212 = ptrtoaddr ptr %.081153 to i64 ; 2 uses
+  %4 = sub i64 %.0.lcssa210.pre-phi, %.081153.lcssa209212
+  %scevgep213 = getelementptr i8, ptr %.081153, i64 %4
+  %5 = trunc i64 %.081153.lcssa209212 to i32
+  %6 = xor i32 %i.o, -1
+  %7 = add i32 %6, %5
+  br label %.lr.ph165
 
 bb.c:                                             ; preds = %.lr.ph155
   %i.t = add nuw nsw i32 %.073154, 1
   %i.u = icmp ult ptr %.0.lcssa, %i.q
-  %indvars.iv.next = add i32 %indvars.iv, -1
   br i1 %i.u, label %.lr.ph155, label %.critedge88, !llvm.loop !56
 
-.lr.ph165:                                        ; preds = %.preheader, %bb.d
-  %.182164 = phi ptr [ %.182, %bb.d ], [ %i.q, %.preheader ] ; 3 uses
-  %.174163 = phi i32 [ %i.y, %bb.d ], [ 0, %.preheader ] ; 2 uses
-  %.081.pn162 = phi ptr [ %.182164, %bb.d ], [ %.081153, %.preheader ]
+.lr.ph165:                                        ; preds = %.lr.ph165.preheader, %bb.d
+  %.182164 = phi ptr [ %.182, %bb.d ], [ %i.q, %.lr.ph165.preheader ] ; 3 uses
+  %.174163 = phi i32 [ %i.y, %bb.d ], [ 0, %.lr.ph165.preheader ] ; 2 uses
+  %.081.pn162 = phi ptr [ %.182164, %bb.d ], [ %.081153, %.lr.ph165.preheader ]
   %i.v = getelementptr inbounds i8, ptr %.081.pn162, i64 -2
   %i.w = load i8, ptr %i.v, align 1, !tbaa !26
   %i.x = icmp eq i8 %i.w, 48
@@ -933,8 +943,8 @@ _ZSt4findIPKccET_S2_S2_RKT0_.exit:                ; preds = %bb.f, %_ZSt4findIPK
   br label %.critedge4
 
 .critedge4:                                       ; preds = %bb.d, %.lr.ph165, %.critedge, %.preheader, %.critedge88, %_ZSt4findIPKccET_S2_S2_RKT0_.exit
-  %.283 = phi ptr [ %.081.lcssa, %_ZSt4findIPKccET_S2_S2_RKT0_.exit ], [ %.081.lcssa, %.critedge88 ], [ %i.q, %.preheader ], [ %2, %.critedge ], [ %.182164, %.lr.ph165 ], [ %scevgep211, %bb.d ] ; 6 uses
-  %.376 = phi i32 [ %spec.select, %_ZSt4findIPKccET_S2_S2_RKT0_.exit ], [ 0, %.critedge88 ], [ 0, %.preheader ], [ 0, %.critedge ], [ %.174163, %.lr.ph165 ], [ %indvars.iv, %bb.d ] ; 2 uses
+  %.283 = phi ptr [ %.081.lcssa, %_ZSt4findIPKccET_S2_S2_RKT0_.exit ], [ %.081.lcssa, %.critedge88 ], [ %i.q, %.preheader ], [ %2, %.critedge ], [ %.182164, %.lr.ph165 ], [ %scevgep213, %bb.d ] ; 6 uses
+  %.376 = phi i32 [ %spec.select, %_ZSt4findIPKccET_S2_S2_RKT0_.exit ], [ 0, %.critedge88 ], [ 0, %.preheader ], [ 0, %.critedge ], [ %.174163, %.lr.ph165 ], [ %7, %bb.d ] ; 2 uses
   %i.bg = icmp ne ptr %.0.lcssa, %.283
   %i.bh = icmp sgt i32 %3, 0
   %i.bi = and i1 %i.bg, %i.bh

@@ -205,7 +205,7 @@ bb.ge:                                            ; preds = %bb.gd, %bb.gc
   %i.amd = getelementptr inbounds nuw i8, ptr %i.amb, i64 8
   %i.ame = load ptr, ptr %i.amd, align 8, !tbaa !120 ; 2 uses
   %i.amf = getelementptr inbounds nuw i8, ptr %i.amb, i64 32
-  %i.amg = load i32, ptr %i.amf, align 8, !tbaa !174 ; 4 uses
+  %i.amg = load i32, ptr %i.amf, align 8, !tbaa !174 ; 3 uses
   %i.amh = load ptr, ptr %i.amc, align 8, !tbaa !116
   store ptr %i.amh, ptr %i.aa, align 8, !tbaa !117
   %i.ami = getelementptr inbounds i8, ptr %i.amb, i64 -16
@@ -215,10 +215,9 @@ bb.ge:                                            ; preds = %bb.gd, %bb.gc
   br i1 %.not25.i29, label %luaD_poscall.exit.thread, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.ge, %bb.gf
-  %indvar = phi i32 [ %indvar.next, %bb.gf ], [ 0, %bb.ge ] ; 2 uses
   %.028.i30 = phi ptr [ %i.amm, %bb.gf ], [ %i.bb, %bb.ge ] ; 4 uses
   %.02227.i = phi ptr [ %i.amn, %bb.gf ], [ %i.ame, %bb.ge ] ; 6 uses
-  %.02326.i = phi i32 [ %i.ams, %bb.gf ], [ %i.amg, %bb.ge ] ; 5 uses
+  %.02326.i = phi i32 [ %i.ams, %bb.gf ], [ %i.amg, %bb.ge ] ; 6 uses
   %i.amk = load ptr, ptr %i.ac, align 8, !tbaa !98
   %i.aml = icmp ult ptr %.028.i30, %i.amk
   br i1 %i.aml, label %bb.gf, label %.critedge.i31
@@ -234,7 +233,6 @@ bb.gf:                                            ; preds = %.lr.ph.i
   store i32 %i.amq, ptr %i.amr, align 8, !tbaa !102
   %i.ams = add nsw i32 %.02326.i, -1              ; 2 uses
   %.not.i32 = icmp eq i32 %i.ams, 0
-  %indvar.next = add i32 %indvar, 1
   br i1 %.not.i32, label %luaD_poscall.exit, label %.lr.ph.i, !llvm.loop !17
 
 .critedge.i31:                                    ; preds = %.lr.ph.i
@@ -262,9 +260,8 @@ bb.gf:                                            ; preds = %.lr.ph.i
   %.134.i.unr = phi ptr [ %.02227.i, %.lr.ph35.i.preheader ], [ %i.amv, %.lr.ph35.i.prol ]
   %.12433.i.unr = phi i32 [ %.02326.i, %.lr.ph35.i.preheader ], [ %i.amu, %.lr.ph35.i.prol ]
   %.lcssa848.unr = phi ptr [ poison, %.lr.ph35.i.preheader ], [ %i.amv, %.lr.ph35.i.prol ]
-  %6 = sub i32 %indvar, %i.amg
-  %7 = icmp ugt i32 %6, -8
-  br i1 %7, label %luaD_poscall.exit, label %.lr.ph35.i
+  %6 = icmp ult i32 %.02326.i, 8
+  br i1 %6, label %luaD_poscall.exit, label %.lr.ph35.i
 
 .lr.ph35.i:                                       ; preds = %.lr.ph35.i.prol.loopexit, %.lr.ph35.i
   %.134.i = phi ptr [ %i.anf, %.lr.ph35.i ], [ %.134.i.unr, %.lr.ph35.i.prol.loopexit ] ; 9 uses
@@ -667,7 +664,7 @@ bb.x:                                             ; preds = %bb.w
   %i.ib = getelementptr inbounds nuw i8, ptr %i.hz, i64 8
   %i.ic = load ptr, ptr %i.ib, align 8, !tbaa !120 ; 2 uses
   %i.id = getelementptr inbounds nuw i8, ptr %i.hz, i64 32
-  %i.ie = load i32, ptr %i.id, align 8, !tbaa !174 ; 3 uses
+  %i.ie = load i32, ptr %i.id, align 8, !tbaa !174 ; 2 uses
   %i.if = load ptr, ptr %i.ia, align 8, !tbaa !116
   store ptr %i.if, ptr %i.hm, align 8, !tbaa !117
   %i.ig = getelementptr inbounds i8, ptr %i.hz, i64 -16
@@ -683,10 +680,9 @@ bb.x:                                             ; preds = %bb.w
   br label %.lr.ph.i95
 
 .lr.ph.i95:                                       ; preds = %.lr.ph.i95.preheader, %bb.y
-  %indvar = phi i32 [ 0, %.lr.ph.i95.preheader ], [ %indvar.next, %bb.y ] ; 2 uses
-  %.028.i = phi ptr [ %i.ik, %.lr.ph.i95.preheader ], [ %i.in, %bb.y ] ; 4 uses
-  %.02227.i = phi ptr [ %i.ic, %.lr.ph.i95.preheader ], [ %i.io, %bb.y ] ; 6 uses
-  %.02326.i = phi i32 [ %i.ie, %.lr.ph.i95.preheader ], [ %i.it, %bb.y ] ; 5 uses
+  %.028.i = phi ptr [ %i.in, %bb.y ], [ %i.ik, %.lr.ph.i95.preheader ] ; 4 uses
+  %.02227.i = phi ptr [ %i.io, %bb.y ], [ %i.ic, %.lr.ph.i95.preheader ] ; 6 uses
+  %.02326.i = phi i32 [ %i.it, %bb.y ], [ %i.ie, %.lr.ph.i95.preheader ] ; 6 uses
   %i.il = load ptr, ptr %i.gq, align 8, !tbaa !98
   %i.im = icmp ult ptr %.028.i, %i.il
   br i1 %i.im, label %bb.y, label %.critedge.i
@@ -702,7 +698,6 @@ bb.y:                                             ; preds = %.lr.ph.i95
   store i32 %i.ir, ptr %i.is, align 8, !tbaa !102
   %i.it = add nsw i32 %.02326.i, -1               ; 2 uses
   %.not.i97 = icmp eq i32 %i.it, 0
-  %indvar.next = add i32 %indvar, 1
   br i1 %.not.i97, label %luaD_poscall.exit, label %.lr.ph.i95, !llvm.loop !17
 
 .critedge.i:                                      ; preds = %.lr.ph.i95
@@ -730,9 +725,8 @@ bb.y:                                             ; preds = %.lr.ph.i95
   %.134.i.unr = phi ptr [ %.02227.i, %.lr.ph35.i.preheader ], [ %i.iw, %.lr.ph35.i.prol ]
   %.12433.i.unr = phi i32 [ %.02326.i, %.lr.ph35.i.preheader ], [ %i.iv, %.lr.ph35.i.prol ]
   %.lcssa150.unr = phi ptr [ poison, %.lr.ph35.i.preheader ], [ %i.iw, %.lr.ph35.i.prol ]
-  %3 = sub i32 %indvar, %i.ie
-  %4 = icmp ugt i32 %3, -8
-  br i1 %4, label %luaD_poscall.exit, label %.lr.ph35.i
+  %3 = icmp ult i32 %.02326.i, 8
+  br i1 %3, label %luaD_poscall.exit, label %.lr.ph35.i
 
 .lr.ph35.i:                                       ; preds = %.lr.ph35.i.prol.loopexit, %.lr.ph35.i
   %.134.i = phi ptr [ %i.jg, %.lr.ph35.i ], [ %.134.i.unr, %.lr.ph35.i.prol.loopexit ] ; 9 uses

@@ -205,7 +205,7 @@ bb.q:                                             ; preds = %bb.p, %_ZN9grpc_cor
   %i.da = phi ptr [ %.pre.i.i, %bb.p ], [ null, %_ZN9grpc_core21RefCountedStringValueC2ESt17basic_string_viewIcSt11char_traitsIcEE.exit ]
   store ptr %i.da, ptr %i.ah, align 8, !tbaa !104
   %i.db = invoke noalias noundef nonnull dereferenceable(16) ptr @_Znwm(i64 noundef 16) #37
-          to label %.noexc3.i unwind label %_ZNSt12_Vector_baseIN9grpc_core21RefCountedStringValueESaIS1_EED2Ev.exit.i ; 8 uses
+          to label %.noexc3.i unwind label %_ZNSt12_Vector_baseIN9grpc_core21RefCountedStringValueESaIS1_EED2Ev.exit.i ; 9 uses
 
 .noexc3.i:                                        ; preds = %bb.q
   store ptr null, ptr %i.db, align 8, !tbaa !104
@@ -221,7 +221,7 @@ bb.r:                                             ; preds = %.noexc3.i
 .lr.ph.i.i.i.i.i.i.1:                             ; preds = %bb.r, %.noexc3.i
   %i.de = phi ptr [ %.pre.i.i.i.i.i.i.i.i.i, %bb.r ], [ null, %.noexc3.i ]
   store ptr %i.de, ptr %i.db, align 8, !tbaa !104
-  %i.df = getelementptr inbounds nuw i8, ptr %i.db, i64 8 ; 3 uses
+  %i.df = getelementptr inbounds nuw i8, ptr %i.db, i64 8 ; 2 uses
   store ptr null, ptr %i.df, align 8, !tbaa !104
   %i.dg = load ptr, ptr %i.ah, align 8, !tbaa !104 ; 2 uses
   %.not.i.i.i.i.i.i.i.i.i.1 = icmp eq ptr %i.dg, null
@@ -624,7 +624,8 @@ bb.cc:                                            ; preds = %bb.ce, %bb.cb
   unreachable
 
 _ZSt8_DestroyIN9grpc_core21RefCountedStringValueEEvPT_.exit.i.i.i142: ; preds = %bb.cb, %bb.ca, %_ZN9grpc_core13RefCountedPtrINS_19HierarchicalPathArgEED2Ev.exit137
-  %i.ji = load ptr, ptr %i.df, align 8, !tbaa !104 ; 3 uses
+  %.05.i.i.i140.ptr.1 = getelementptr inbounds nuw i8, ptr %i.db, i64 8
+  %i.ji = load ptr, ptr %.05.i.i.i140.ptr.1, align 8, !tbaa !104 ; 3 uses
   %.not.i.i.i.i.i.i141.1 = icmp eq ptr %i.ji, null
   br i1 %.not.i.i.i.i.i.i141.1, label %_ZSt8_DestroyIN9grpc_core21RefCountedStringValueEEvPT_.exit.i.i.i142.1, label %bb.cd
 

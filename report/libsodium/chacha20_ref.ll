@@ -1,8 +1,8 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/libsodium/original/chacha20_ref?download=true
 inline.NumInlined: 91
 inline.NumDeleted: 6
-loop-unroll.NumRuntimeUnrolled: 1
-loop-unroll.NumUnrolled: 1
+loop-unroll.NumRuntimeUnrolled: 2
+loop-unroll.NumUnrolled: 2
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -195,7 +195,7 @@ bb.b:                                             ; preds = %bb.f, %bb.a
   %indvar = phi i64 [ %indvar.next, %bb.f ], [ 0, %bb.a ] ; 2 uses
   %.0309 = phi ptr [ %i.ho, %bb.f ], [ %1, %bb.a ] ; 9 uses
   %.0307 = phi ptr [ %i.hn, %bb.f ], [ %2, %bb.a ] ; 5 uses
-  %.0306 = phi i64 [ %i.hm, %bb.f ], [ %3, %bb.a ] ; 13 uses
+  %.0306 = phi i64 [ %i.hm, %bb.f ], [ %3, %bb.a ] ; 22 uses
   %.0289 = phi i32 [ %i.gg, %bb.f ], [ %i.o, %bb.a ] ; 3 uses
   %.0287 = phi i32 [ %spec.select, %bb.f ], [ %i.q, %bb.a ] ; 3 uses
   %.0285 = phi ptr [ %.1286, %bb.f ], [ null, %bb.a ]
@@ -241,7 +241,7 @@ middle.block:                                     ; preds = %vector.body
 
 vec.epilog.iter.check:                            ; preds = %middle.block
   %min.epilog.iters.check = icmp eq i64 %i.ag, 0
-  br i1 %min.epilog.iters.check, label %.lr.ph.preheader, label %vec.epilog.ph, !prof !15
+  br i1 %min.epilog.iters.check, label %.lr.ph.preheader, label %vec.epilog.ph, !prof !16
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
@@ -314,8 +314,8 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 .loopexit314:                                     ; preds = %.lr.ph.prol.loopexit, %.lr.ph, %middle.block, %vec.epilog.middle.block, %bb.b
   %.1310 = phi ptr [ %.0309, %bb.b ], [ %i.a, %middle.block ], [ %i.a, %vec.epilog.middle.block ], [ %i.a, %.lr.ph ], [ %i.a, %.lr.ph.prol.loopexit ] ; 8 uses
-  %.1308 = phi ptr [ %.0307, %bb.b ], [ %i.a, %middle.block ], [ %i.a, %vec.epilog.middle.block ], [ %i.a, %.lr.ph ], [ %i.a, %.lr.ph.prol.loopexit ] ; 12 uses
-  %.1286 = phi ptr [ %.0285, %bb.b ], [ %.0307, %middle.block ], [ %.0307, %vec.epilog.middle.block ], [ %.0307, %.lr.ph ], [ %.0307, %.lr.ph.prol.loopexit ] ; 5 uses
+  %.1308 = phi ptr [ %.0307, %bb.b ], [ %i.a, %middle.block ], [ %i.a, %vec.epilog.middle.block ], [ %i.a, %.lr.ph ], [ %i.a, %.lr.ph.prol.loopexit ] ; 16 uses
+  %.1286 = phi ptr [ %.0285, %bb.b ], [ %.0307, %middle.block ], [ %.0307, %vec.epilog.middle.block ], [ %.0307, %.lr.ph ], [ %.0307, %.lr.ph.prol.loopexit ] ; 9 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %.loopexit314, %bb.c
@@ -500,29 +500,24 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.gy, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
-  %.1308408.le = ptrtoaddr ptr %.1308 to i64
-  %.1286409.le = ptrtoaddr ptr %.1286 to i64
   br i1 %i.ae, label %iter.check424, label %.loopexit
 
 iter.check424:                                    ; preds = %bb.e
-  %4 = call i64 @llvm.usub.sat.i64(i64 %3, i64 64)
-  %5 = add nuw i64 %4, 63
-  %6 = and i64 %5, -64
-  %7 = sub i64 %3, %6                             ; 5 uses
-  %umax = call i64 @llvm.umax.i64(i64 %7, i64 1)  ; 3 uses
-  %min.iters.check410 = icmp ult i64 %7, 4
-  %i.gz = sub i64 %.1308408.le, %.1286409.le
+  %.1286.lcssa408 = ptrtoaddr ptr %.1286 to i64
+  %.1308.lcssa407 = ptrtoaddr ptr %.1308 to i64
+  %min.iters.check410 = icmp ult i64 %.0306, 4
+  %i.gz = sub i64 %.1308.lcssa407, %.1286.lcssa408
   %diff.check412 = icmp ugt i64 %i.gz, -32
   %or.cond438 = select i1 %min.iters.check410, i1 true, i1 %diff.check412
   br i1 %or.cond438, label %.lr.ph335.preheader, label %vector.main.loop.iter.check413
 
 vector.main.loop.iter.check413:                   ; preds = %iter.check424
-  %min.iters.check414 = icmp ult i64 %7, 32
+  %min.iters.check414 = icmp ult i64 %.0306, 32
   br i1 %min.iters.check414, label %vec.epilog.ph428, label %vector.ph415
 
 vector.ph415:                                     ; preds = %vector.main.loop.iter.check413
-  %i.ha = and i64 %umax, 28
-  %n.vec416 = and i64 %umax, -32                  ; 4 uses
+  %i.ha = and i64 %.0306, 28
+  %n.vec416 = and i64 %.0306, 32                  ; 4 uses
   br label %vector.body417
 
 vector.body417:                                   ; preds = %vector.ph415, %vector.body417
@@ -540,16 +535,16 @@ vector.body417:                                   ; preds = %vector.ph415, %vect
   br i1 %i.hf, label %middle.block422, label %vector.body417, !llvm.loop !9
 
 middle.block422:                                  ; preds = %vector.body417
-  %cmp.n423 = icmp eq i64 %7, %n.vec416
+  %cmp.n423 = icmp eq i64 %.0306, %n.vec416
   br i1 %cmp.n423, label %.loopexit, label %vec.epilog.iter.check425
 
 vec.epilog.iter.check425:                         ; preds = %middle.block422
   %min.epilog.iters.check427 = icmp eq i64 %i.ha, 0
-  br i1 %min.epilog.iters.check427, label %.lr.ph335.preheader, label %vec.epilog.ph428, !prof !15
+  br i1 %min.epilog.iters.check427, label %.lr.ph335.preheader, label %vec.epilog.ph428, !prof !16
 
 vec.epilog.ph428:                                 ; preds = %vector.main.loop.iter.check413, %vec.epilog.iter.check425
   %vec.epilog.resume.val429 = phi i64 [ %n.vec416, %vec.epilog.iter.check425 ], [ 0, %vector.main.loop.iter.check413 ]
-  %n.vec430 = and i64 %umax, -4                   ; 3 uses
+  %n.vec430 = and i64 %.0306, 60                  ; 3 uses
   br label %vec.epilog.vector.body431
 
 vec.epilog.vector.body431:                        ; preds = %vec.epilog.vector.body431, %vec.epilog.ph428
@@ -563,24 +558,59 @@ vec.epilog.vector.body431:                        ; preds = %vec.epilog.vector.b
   br i1 %i.hi, label %vec.epilog.middle.block435, label %vec.epilog.vector.body431, !llvm.loop !10
 
 vec.epilog.middle.block435:                       ; preds = %vec.epilog.vector.body431
-  %cmp.n436 = icmp eq i64 %7, %n.vec430
+  %cmp.n436 = icmp eq i64 %.0306, %n.vec430
   br i1 %cmp.n436, label %.loopexit, label %.lr.ph335.preheader
 
 .lr.ph335.preheader:                              ; preds = %iter.check424, %vec.epilog.iter.check425, %vec.epilog.middle.block435
-  %indvars.iv358.ph = phi i64 [ 0, %iter.check424 ], [ %n.vec416, %vec.epilog.iter.check425 ], [ %n.vec430, %vec.epilog.middle.block435 ]
-  br label %.lr.ph335
+  %indvars.iv358.ph = phi i64 [ 0, %iter.check424 ], [ %n.vec416, %vec.epilog.iter.check425 ], [ %n.vec430, %vec.epilog.middle.block435 ] ; 3 uses
+  %xtraiter455 = and i64 %.0306, 3                ; 2 uses
+  %lcmp.mod456.not = icmp eq i64 %xtraiter455, 0
+  br i1 %lcmp.mod456.not, label %.lr.ph335.prol.loopexit, label %.lr.ph335.prol
 
-.lr.ph335:                                        ; preds = %.lr.ph335.preheader, %.lr.ph335
-  %indvars.iv358 = phi i64 [ %indvars.iv.next359, %.lr.ph335 ], [ %indvars.iv358.ph, %.lr.ph335.preheader ] ; 3 uses
-  %i.hj = getelementptr i8, ptr %.1308, i64 %indvars.iv358
+.lr.ph335.prol:                                   ; preds = %.lr.ph335.preheader, %.lr.ph335.prol
+  %indvars.iv356.prol = phi i64 [ %indvars.iv.next357.prol, %.lr.ph335.prol ], [ %indvars.iv358.ph, %.lr.ph335.preheader ] ; 3 uses
+  %prol.iter457 = phi i64 [ %prol.iter457.next, %.lr.ph335.prol ], [ 0, %.lr.ph335.preheader ]
+  %4 = getelementptr i8, ptr %.1308, i64 %indvars.iv356.prol
+  %5 = load i8, ptr %4, align 1
+  %6 = getelementptr i8, ptr %.1286, i64 %indvars.iv356.prol
+  store i8 %5, ptr %6, align 1
+  %indvars.iv.next357.prol = add nuw nsw i64 %indvars.iv356.prol, 1 ; 2 uses
+  %prol.iter457.next = add i64 %prol.iter457, 1   ; 2 uses
+  %prol.iter457.cmp.not = icmp eq i64 %prol.iter457.next, %xtraiter455
+  br i1 %prol.iter457.cmp.not, label %.lr.ph335.prol.loopexit, label %.lr.ph335.prol, !llvm.loop !11
+
+.lr.ph335.prol.loopexit:                          ; preds = %.lr.ph335.prol, %.lr.ph335.preheader
+  %indvars.iv356.unr = phi i64 [ %indvars.iv358.ph, %.lr.ph335.preheader ], [ %indvars.iv.next357.prol, %.lr.ph335.prol ]
+  %7 = sub nsw i64 %indvars.iv358.ph, %.0306
+  %8 = icmp ugt i64 %7, -4
+  br i1 %8, label %.loopexit, label %.lr.ph335
+
+.lr.ph335:                                        ; preds = %.lr.ph335.prol.loopexit, %.lr.ph335
+  %indvars.iv358 = phi i64 [ %indvars.iv.next359, %.lr.ph335 ], [ %indvars.iv356.unr, %.lr.ph335.prol.loopexit ] ; 6 uses
+  %9 = getelementptr i8, ptr %.1308, i64 %indvars.iv358
+  %10 = load i8, ptr %9, align 1
+  %11 = getelementptr i8, ptr %.1286, i64 %indvars.iv358
+  store i8 %10, ptr %11, align 1
+  %indvars.iv.next357 = add nuw nsw i64 %indvars.iv358, 1 ; 2 uses
+  %12 = getelementptr i8, ptr %.1308, i64 %indvars.iv.next357
+  %13 = load i8, ptr %12, align 1
+  %14 = getelementptr i8, ptr %.1286, i64 %indvars.iv.next357
+  store i8 %13, ptr %14, align 1
+  %indvars.iv.next357.1 = add nuw nsw i64 %indvars.iv358, 2 ; 2 uses
+  %15 = getelementptr i8, ptr %.1308, i64 %indvars.iv.next357.1
+  %16 = load i8, ptr %15, align 1
+  %17 = getelementptr i8, ptr %.1286, i64 %indvars.iv.next357.1
+  store i8 %16, ptr %17, align 1
+  %indvars.iv.next357.2 = add nuw nsw i64 %indvars.iv358, 3 ; 2 uses
+  %i.hj = getelementptr i8, ptr %.1308, i64 %indvars.iv.next357.2
   %i.hk = load i8, ptr %i.hj, align 1
-  %i.hl = getelementptr i8, ptr %.1286, i64 %indvars.iv358
+  %i.hl = getelementptr i8, ptr %.1286, i64 %indvars.iv.next357.2
   store i8 %i.hk, ptr %i.hl, align 1
-  %indvars.iv.next359 = add nuw nsw i64 %indvars.iv358, 1 ; 2 uses
-  %8 = icmp samesign ult i64 %indvars.iv.next359, %.0306
-  br i1 %8, label %.lr.ph335, label %.loopexit, !llvm.loop !11
+  %indvars.iv.next359 = add nuw nsw i64 %indvars.iv358, 4 ; 2 uses
+  %exitcond359.not.3 = icmp eq i64 %indvars.iv.next359, %.0306
+  br i1 %exitcond359.not.3, label %.loopexit, label %.lr.ph335, !llvm.loop !12
 
-.loopexit:                                        ; preds = %.lr.ph335, %middle.block422, %vec.epilog.middle.block435, %bb.e
+.loopexit:                                        ; preds = %.lr.ph335.prol.loopexit, %.lr.ph335, %middle.block422, %vec.epilog.middle.block435, %bb.e
   store i32 %i.gg, ptr %i.n, align 4
   store i32 %spec.select, ptr %i.p, align 4
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
@@ -605,12 +635,6 @@ declare i32 @llvm.fshl.i32(i32, i32, i32) #4
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #5
 
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umax.i64(i64, i64) #4
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #4
-
 attributes #0 = { nounwind ssp uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #2 = { nofree norecurse nosync nounwind ssp memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -626,17 +650,18 @@ attributes #6 = { nounwind }
 !1 = !{i32 7, !"PIE Level", i32 2}
 !2 = !{i32 7, !"uwtable", i32 2}
 !3 = !{!"Ubuntu clang version 24.0.0 (++20260903081701+7ece48b9e5bb-1~exp1~20260903201841.1826)"}
-!4 = distinct !{!4, !12, !13, !14}
-!5 = distinct !{!5, !12, !13, !14}
-!6 = distinct !{!6, !16}
-!7 = distinct !{!7, !12, !13}
-!8 = distinct !{!8, !12}
-!9 = distinct !{!9, !12, !13, !14}
-!10 = distinct !{!10, !12, !13, !14}
-!11 = distinct !{!11, !12, !13}
-!12 = !{!"llvm.loop.mustprogress"}
-!13 = !{!"llvm.loop.isvectorized", i32 1}
-!14 = !{!"llvm.loop.unroll.runtime.disable"}
-!15 = !{!"branch_weights", i32 4, i32 28}
-!16 = !{!"llvm.loop.unroll.disable"}
+!4 = distinct !{!4, !13, !14, !15}
+!5 = distinct !{!5, !13, !14, !15}
+!6 = distinct !{!6, !17}
+!7 = distinct !{!7, !13, !14}
+!8 = distinct !{!8, !13}
+!9 = distinct !{!9, !13, !14, !15}
+!10 = distinct !{!10, !13, !14, !15}
+!11 = distinct !{!11, !17}
+!12 = distinct !{!12, !13, !14}
+!13 = !{!"llvm.loop.mustprogress"}
+!14 = !{!"llvm.loop.isvectorized", i32 1}
+!15 = !{!"llvm.loop.unroll.runtime.disable"}
+!16 = !{!"branch_weights", i32 4, i32 28}
+!17 = !{!"llvm.loop.unroll.disable"}
 end_hunk_0

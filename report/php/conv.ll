@@ -203,7 +203,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
   %i.b = load ptr, ptr %0, align 8, !tbaa !19     ; 5 uses
   %i.c = ptrtoaddr ptr %i.b to i64                ; 3 uses
-  %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 %1 ; 6 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 %1 ; 5 uses
   %i.e = load i8, ptr %i.b, align 1, !tbaa !16
   switch i8 %i.e, label %bb.d [
     i8 45, label %bb.b
@@ -228,14 +228,14 @@ bb.d:                                             ; preds = %bb.a, %bb.c
   br i1 %i.h, label %.lr.ph.preheader, label %.critedge
 
 .lr.ph.preheader:                                 ; preds = %bb.d
-  %i.i = add i64 %1, %i.c
+  %i.i = add i64 %1, %i.c                         ; 2 uses
   %i.j = sub i64 %i.i, %.pre-phi
   %scevgep = getelementptr i8, ptr %i.g, i64 %i.j ; 2 uses
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.h
   %.068.ptr.ptr97 = phi ptr [ %.068.ptr.ptr, %bb.h ], [ %i.a, %.lr.ph.preheader ] ; 2 uses
-  %.096 = phi ptr [ %i.p, %bb.h ], [ %i.g, %.lr.ph.preheader ] ; 4 uses
+  %.096 = phi ptr [ %i.p, %bb.h ], [ %i.g, %.lr.ph.preheader ] ; 6 uses
   %.068.idx95 = phi i64 [ %.169.idx, %bb.h ], [ 0, %.lr.ph.preheader ] ; 5 uses
   %.07394 = phi i32 [ %.174, %bb.h ], [ 0, %.lr.ph.preheader ] ; 6 uses
   %i.k = load i8, ptr %.096, align 1, !tbaa !16   ; 3 uses
@@ -265,6 +265,7 @@ bb.h:                                             ; preds = %bb.f, %bb.g
   br i1 %exitcond.not, label %.critedge, label %.lr.ph, !llvm.loop !20
 
 bb.i:                                             ; preds = %.lr.ph
+  %.096.lcssa130 = ptrtoaddr ptr %.096 to i64
   %i.q = icmp eq i8 %i.k, 46
   br i1 %i.q, label %.preheader, label %.critedge
 
@@ -272,13 +273,18 @@ bb.i:                                             ; preds = %.lr.ph
   %.1100 = getelementptr inbounds nuw i8, ptr %.096, i64 1 ; 3 uses
   %.270.ptr101 = getelementptr inbounds nuw i8, ptr %i.a, i64 %.068.idx95 ; 2 uses
   %i.r = icmp ult ptr %.1100, %i.d
-  br i1 %i.r, label %.lr.ph106, label %.critedge
+  br i1 %i.r, label %.lr.ph106.preheader, label %.critedge
 
-.lr.ph106:                                        ; preds = %.preheader, %bb.l
-  %.270.ptr105 = phi ptr [ %.270.ptr, %bb.l ], [ %.270.ptr101, %.preheader ] ; 2 uses
-  %.1104 = phi ptr [ %.1, %bb.l ], [ %.1100, %.preheader ] ; 3 uses
-  %.270.idx103 = phi i64 [ %.371.idx, %bb.l ], [ %.068.idx95, %.preheader ] ; 3 uses
-  %.076102 = phi i32 [ %.177, %bb.l ], [ 0, %.preheader ] ; 3 uses
+.lr.ph106.preheader:                              ; preds = %.preheader
+  %2 = sub i64 %i.i, %.096.lcssa130
+  %scevgep131 = getelementptr i8, ptr %.096, i64 %2 ; 2 uses
+  br label %.lr.ph106
+
+.lr.ph106:                                        ; preds = %.lr.ph106.preheader, %bb.l
+  %.270.ptr105 = phi ptr [ %.270.ptr, %bb.l ], [ %.270.ptr101, %.lr.ph106.preheader ] ; 2 uses
+  %.1104 = phi ptr [ %.1, %bb.l ], [ %.1100, %.lr.ph106.preheader ] ; 3 uses
+  %.270.idx103 = phi i64 [ %.371.idx, %bb.l ], [ %.068.idx95, %.lr.ph106.preheader ] ; 3 uses
+  %.076102 = phi i32 [ %.177, %bb.l ], [ 0, %.lr.ph106.preheader ] ; 3 uses
   %i.s = load i8, ptr %.1104, align 1, !tbaa !16  ; 2 uses
   %i.t = add i8 %i.s, -58
   %i.u = icmp ult i8 %i.t, -10
@@ -297,16 +303,16 @@ bb.k:                                             ; preds = %bb.j
 bb.l:                                             ; preds = %bb.k, %bb.j
   %.177 = phi i32 [ %i.w, %bb.k ], [ %.076102, %bb.j ] ; 2 uses
   %.371.idx = phi i64 [ %.270.add, %bb.k ], [ %.270.idx103, %bb.j ] ; 2 uses
-  %.1 = getelementptr inbounds nuw i8, ptr %.1104, i64 1 ; 3 uses
+  %.1 = getelementptr inbounds nuw i8, ptr %.1104, i64 1 ; 2 uses
   %.270.ptr = getelementptr inbounds nuw i8, ptr %i.a, i64 %.371.idx ; 2 uses
-  %2 = icmp ult ptr %.1, %i.d
-  br i1 %2, label %.lr.ph106, label %.critedge, !llvm.loop !21
+  %exitcond132.not = icmp eq ptr %.1, %scevgep131
+  br i1 %exitcond132.not, label %.critedge, label %.lr.ph106, !llvm.loop !21
 
 .critedge:                                        ; preds = %bb.h, %.lr.ph106, %bb.l, %bb.d, %.preheader, %bb.i
   %.07393 = phi i32 [ %.07394, %bb.i ], [ %.07394, %.preheader ], [ 0, %bb.d ], [ %.07394, %.lr.ph106 ], [ %.07394, %bb.l ], [ %.174, %bb.h ]
   %.278 = phi i32 [ 0, %bb.i ], [ 0, %.preheader ], [ 0, %bb.d ], [ %.076102, %.lr.ph106 ], [ %.177, %bb.l ], [ 0, %bb.h ] ; 4 uses
   %.472 = phi ptr [ %.068.ptr.ptr97, %bb.i ], [ %.270.ptr101, %.preheader ], [ %i.a, %bb.d ], [ %.270.ptr105, %.lr.ph106 ], [ %.270.ptr, %bb.l ], [ %.068.ptr.ptr, %bb.h ]
-  %.2 = phi ptr [ %.096, %bb.i ], [ %.1100, %.preheader ], [ %i.g, %bb.d ], [ %.1104, %.lr.ph106 ], [ %.1, %bb.l ], [ %scevgep, %bb.h ] ; 6 uses
+  %.2 = phi ptr [ %.096, %bb.i ], [ %.1100, %.preheader ], [ %i.g, %bb.d ], [ %.1104, %.lr.ph106 ], [ %scevgep131, %bb.l ], [ %scevgep, %bb.h ] ; 6 uses
   %i.x = getelementptr inbounds nuw i8, ptr %.2, i64 1 ; 4 uses
   %i.y = icmp ult ptr %i.x, %i.d
   br i1 %i.y, label %bb.m, label %bb.t

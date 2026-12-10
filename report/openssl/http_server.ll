@@ -202,7 +202,7 @@ bb.ad:                                            ; preds = %bb.z
   br label %bb.ae
 
 bb.ae:                                            ; preds = %bb.af, %bb.ad
-  %.2 = phi ptr [ %i.bg, %bb.ad ], [ %i.bi, %bb.af ] ; 7 uses
+  %.2 = phi ptr [ %i.bg, %bb.ad ], [ %i.bi, %bb.af ] ; 9 uses
   %i.bh = load i8, ptr %.2, align 1, !tbaa !13
   switch i8 %i.bh, label %bb.af [
     i8 0, label %bb.ag
@@ -316,28 +316,33 @@ bb.ax:                                            ; preds = %bb.ax, %bb.aw
   br i1 %i.cn, label %bb.ax, label %.preheader, !llvm.loop !21
 
 .preheader:                                       ; preds = %bb.ax
-  %i.cp = getelementptr inbounds nuw i8, ptr %.2154, i64 2
-  br label %bb.ay
+  %i.cp = getelementptr inbounds nuw i8, ptr %.2154, i64 2 ; 2 uses
+  %.not197253 = icmp ult ptr %.2, %i.cp
+  br i1 %.not197253, label %.critedge, label %bb.az
 
-bb.ay:                                            ; preds = %.preheader, %bb.ba
-  %.3 = phi ptr [ %i.ct, %bb.ba ], [ %.2, %.preheader ] ; 4 uses
-  %.not197 = icmp ult ptr %.3, %i.cp
-  br i1 %.not197, label %.critedge, label %bb.az
+bb.ay:                                            ; preds = %bb.ba
+  %.not197 = icmp ult ptr %i.ct, %i.cp
+  br i1 %.not197, label %.critedge, label %bb.az, !llvm.loop !22
 
-bb.az:                                            ; preds = %bb.ay
-  %i.cq = getelementptr inbounds i8, ptr %.3, i64 -2
+bb.az:                                            ; preds = %.preheader, %bb.ay
+  %.3254 = phi ptr [ %i.ct, %bb.ay ], [ %.2, %.preheader ] ; 4 uses
+  %i.cq = getelementptr inbounds i8, ptr %.3254, i64 -2
   %i.cr = load i8, ptr %i.cq, align 1, !tbaa !13
   %i.cs = icmp eq i8 %i.cr, 47
   br i1 %i.cs, label %bb.ba, label %.critedge
 
 bb.ba:                                            ; preds = %bb.az
-  %i.ct = getelementptr inbounds i8, ptr %.3, i64 -1 ; 2 uses
+  %i.ct = getelementptr inbounds i8, ptr %.3254, i64 -1 ; 4 uses
   %i.cu = load i8, ptr %i.ct, align 1, !tbaa !13
   %i.cv = icmp eq i8 %i.cu, 47
-  br i1 %i.cv, label %bb.ay, label %.critedge, !llvm.loop !22
+  br i1 %i.cv, label %bb.ay, label %..critedge_crit_edge258, !llvm.loop !22
 
-.critedge:                                        ; preds = %bb.az, %bb.ay, %bb.ba
-  store i8 0, ptr %.3, align 1, !tbaa !13
+..critedge_crit_edge258:                          ; preds = %bb.ba
+  br label %.critedge, !llvm.loop !22
+
+.critedge:                                        ; preds = %bb.ay, %bb.az, %..critedge_crit_edge258, %.preheader
+  %.3.lcssa = phi ptr [ %.2, %.preheader ], [ %.3254, %..critedge_crit_edge258 ], [ %i.ct, %bb.ay ], [ %.3254, %bb.az ]
+  store i8 0, ptr %.3.lcssa, align 1, !tbaa !13
   %i.cw = call i32 @BIO_gets(ptr noundef nonnull %.1159220, ptr noundef nonnull %i.h, i32 noundef 2048) #10
   %i.cx = icmp slt i32 %i.cw, 1
   br i1 %i.cx, label %._crit_edge, label %.lr.ph

@@ -205,13 +205,12 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  %i.i = load i64, ptr %i.h, align 8, !alias.scope !6007, !noundef !29 ; 4 uses
+  %i.i = load i64, ptr %i.h, align 8, !alias.scope !6007, !noundef !29 ; 3 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.f, %bb.b
-  %indvar = phi i64 [ %indvar.next, %bb.f ], [ 0, %bb.b ] ; 2 uses
-  %.sroa.3.0.i.i = phi i64 [ %i.y, %bb.f ], [ %i.i, %bb.b ] ; 4 uses
-  %.sroa.0.0.i.i = phi ptr [ %i.x, %bb.f ], [ %i.g, %bb.b ] ; 5 uses
+  %.sroa.3.0.i.i = phi i64 [ %i.i, %bb.b ], [ %i.y, %bb.f ] ; 5 uses
+  %.sroa.0.0.i.i = phi ptr [ %i.g, %bb.b ], [ %i.x, %bb.f ] ; 5 uses
   %i.j = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i, i64 2208 ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i, i64 2254
   %i.l = load i16, ptr %i.k, align 2, !noalias !6008, !noundef !29 ; 2 uses
@@ -253,7 +252,6 @@ bb.f:                                             ; preds = %._crit_edge
   %i.w = getelementptr inbounds nuw [8 x i8], ptr %i.u, i64 %.sroa.4.0.i.ph.i.i
   %i.x = load ptr, ptr %i.w, align 8, !noalias !6008, !nonnull !29, !noundef !29
   %i.y = add i64 %.sroa.3.0.i.i, -1
-  %indvar.next = add i64 %indvar, 1
   br label %bb.c
 
 _RINvMs_NtNtNtCs4wP2HXfJTCR_5alloc11collections5btree6searchINtNtB7_4node7NodeRefNtNtBY_6marker3MutlNtNtCsaKJjC64KgbL_3std7process7CommandNtB1i_14LeafOrInternalE11search_treelECskXtk6F4WjxZ_4just.exit.i: ; preds = %.lr.ph
@@ -290,8 +288,7 @@ bb.h:                                             ; preds = %_RINvMs_NtNtNtCs4wP
   br i1 %i.ag, label %_RNvMsn_NtNtNtCs4wP2HXfJTCR_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutlNtNtCsaKJjC64KgbL_3std7process7CommandNtB1k_14LeafOrInternalE14last_leaf_edgeCskXtk6F4WjxZ_4just.exit.i.i.i.i, label %.lr.ph.i.i.i.i.i.preheader
 
 .lr.ph.i.i.i.i.i.preheader:                       ; preds = %bb.h
-  %i.ah = add i64 %i.i, -2
-  %2 = sub i64 %i.ah, %indvar
+  %i.ah = add i64 %.sroa.3.0.i.i, -2
   %xtraiter = and i64 %i.af, 7                    ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.prol
@@ -317,7 +314,7 @@ bb.h:                                             ; preds = %_RINvMs_NtNtNtCs4wP
   %.lcssa58.unr = phi ptr [ poison, %.lr.ph.i.i.i.i.i.preheader ], [ %i.ao, %.lr.ph.i.i.i.i.i.prol ]
   %.sroa.03.08.i.i.i.i.i.unr = phi ptr [ %i.ae, %.lr.ph.i.i.i.i.i.preheader ], [ %i.ao, %.lr.ph.i.i.i.i.i.prol ]
   %.sroa.05.07.i.i.i.i.i.unr = phi i64 [ %i.af, %.lr.ph.i.i.i.i.i.preheader ], [ %i.ap, %.lr.ph.i.i.i.i.i.prol ]
-  %i.aq = icmp ult i64 %2, 7
+  %i.aq = icmp ult i64 %i.ah, 7
   br i1 %i.aq, label %_RNvMsn_NtNtNtCs4wP2HXfJTCR_5alloc11collections5btree8navigateINtNtB7_4node7NodeRefNtNtB10_6marker3MutlNtNtCsaKJjC64KgbL_3std7process7CommandNtB1k_14LeafOrInternalE14last_leaf_edgeCskXtk6F4WjxZ_4just.exit.i.i.i.i, label %.lr.ph.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %.lr.ph.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i
@@ -720,7 +717,7 @@ bb.j:                                             ; preds = %._RNvYNCNKNvNvMNtNt
   %i.bz = getelementptr inbounds nuw i8, ptr %4, i64 24
   %i.ca = load i64, ptr %i.bz, align 8            ; 5 uses
   %i.cb = getelementptr inbounds nuw i8, ptr %4, i64 16
-  %i.cc = load i64, ptr %i.cb, align 8            ; 11 uses
+  %i.cc = load i64, ptr %i.cb, align 8            ; 10 uses
   %i.cd = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.ce = load ptr, ptr %i.cd, align 8, !nonnull !29 ; 5 uses
   %i.cf = getelementptr inbounds nuw i8, ptr %i.e, i64 24
@@ -759,7 +756,7 @@ bb.k:                                             ; preds = %.lr.ph, %bb.bx
   br label %.invoke
 
 .invoke:                                          ; preds = %bb.k, %bb.w, %.invoke.loopexit1156.split.loop.exit, %.invoke.loopexit1156.split.loop.exit1310, %bb.ah, %.lr.ph578.split, %bb.aj, %.lr.ph1138
-  %i.ct = phi i64 [ %i.ir, %bb.ah ], [ %.mux1041.le, %.invoke.loopexit1156.split.loop.exit1310 ], [ %i.fi, %bb.w ], [ %i.cc, %bb.aj ], [ %i.jd, %.lr.ph1138 ], [ %i.im, %.lr.ph578.split ], [ %.reass639.mux.le, %.invoke.loopexit1156.split.loop.exit ], [ %i.cr, %bb.k ]
+  %i.ct = phi i64 [ %i.ir, %bb.ah ], [ %.mux1041.le, %.invoke.loopexit1156.split.loop.exit1310 ], [ %i.fi, %bb.w ], [ %i.jh, %bb.aj ], [ %i.jd, %.lr.ph1138 ], [ %i.im, %.lr.ph578.split ], [ %.reass639.mux.le, %.invoke.loopexit1156.split.loop.exit ], [ %i.cr, %bb.k ]
   %i.cu = phi i64 [ %i.cc, %bb.ah ], [ %.mux1042.le, %.invoke.loopexit1156.split.loop.exit1310 ], [ %i.cc, %bb.w ], [ %i.cc, %bb.aj ], [ %i.ck, %.lr.ph1138 ], [ %i.ck, %.lr.ph578.split ], [ %.mux.le, %.invoke.loopexit1156.split.loop.exit ], [ %i.br, %bb.k ]
   %i.cv = phi ptr [ @348, %bb.ah ], [ %.mux1043.le, %.invoke.loopexit1156.split.loop.exit1310 ], [ @346, %bb.w ], [ @350, %bb.aj ], [ @349, %.lr.ph1138 ], [ @347, %.lr.ph578.split ], [ %.mux1037.le, %.invoke.loopexit1156.split.loop.exit ], [ @354, %bb.k ]
   invoke void @_RNvNtCsj6eKBz9Db1c_4core9panicking18panic_bounds_check(i64 noundef %i.ct, i64 noundef %i.cu, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.cv) #74
@@ -1162,7 +1159,7 @@ bb.ai:                                            ; preds = %bb.ah
 bb.aj:                                            ; preds = %.lr.ph1138
   %i.jf = getelementptr inbounds nuw [8 x i8], ptr %i.cm, i64 %i.jd
   %i.jg = load i64, ptr %i.jf, align 8, !noundef !29 ; 4 uses
-  %i.jh = sub i64 %i.jb, %i.ca                    ; 2 uses
+  %i.jh = sub i64 %i.jb, %i.ca                    ; 3 uses
   %i.ji = icmp ult i64 %i.jh, %i.cc
   br i1 %i.ji, label %bb.ak, label %.invoke
 

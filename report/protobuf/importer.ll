@@ -202,8 +202,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %bb.d
-  %indvars.iv82 = phi i32 [ 0, %.lr.ph ], [ %indvars.iv.next83, %bb.d ] ; 2 uses
-  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.d ] ; 3 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.d ] ; 4 uses
   %i.f = phi ptr [ %i.d, %.lr.ph ], [ %i.t, %bb.d ]
   %i.g = load ptr, ptr %5, align 8, !tbaa !84
   %i.h = load i64, ptr %i.e, align 8, !tbaa !85
@@ -227,7 +226,6 @@ bb.c:                                             ; preds = %bb.b
 
 .lr.ph70:                                         ; preds = %.preheader
   %i.r = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %wide.trip.count = zext i32 %indvars.iv82 to i64
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.c
@@ -239,7 +237,6 @@ bb.d:                                             ; preds = %bb.c
   %i.w = sub i64 %i.u, %i.v
   %i.x = ashr exact i64 %i.w, 6
   %i.y = icmp ugt i64 %i.x, %indvars.iv.next
-  %indvars.iv.next83 = add nuw i32 %indvars.iv82, 1
   br i1 %i.y, label %bb.b, label %_ZNSt10unique_ptrIN6google8protobuf2io19ZeroCopyInputStreamESt14default_deleteIS3_EED2Ev.exit, !llvm.loop !265
 
 bb.e:                                             ; preds = %.lr.ph70, %bb.h
@@ -269,7 +266,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.f, %bb.g
   %indvars.iv.next80 = add nuw nsw i64 %indvars.iv79, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next80, %wide.trip.count
+  %exitcond.not = icmp eq i64 %indvars.iv.next80, %indvars.iv
   br i1 %exitcond.not, label %.critedge, label %bb.e, !llvm.loop !266
 
 .critedge:                                        ; preds = %bb.h, %.preheader

@@ -204,10 +204,9 @@ bb.sz:                                            ; preds = %.loopexit15809, %bb
   br label %bb.ta
 
 bb.ta:                                            ; preds = %bb.ta, %bb.sz
-  %indvars.iv15907 = phi i32 [ %indvars.iv.next15908, %bb.ta ], [ 5, %bb.sz ] ; 2 uses
-  %indvars.iv15905 = phi i32 [ %indvars.iv.next15906, %bb.ta ], [ 3, %bb.sz ] ; 2 uses
-  %indvars.iv15903 = phi i32 [ %indvars.iv.next15904, %bb.ta ], [ 59, %bb.sz ] ; 2 uses
-  %indvars.iv15898 = phi i64 [ %indvars.iv.next15899, %bb.ta ], [ 4, %bb.sz ] ; 2 uses
+  %indvars.iv15905 = phi i32 [ %indvars.iv.next15908, %bb.ta ], [ 3, %bb.sz ] ; 2 uses
+  %indvars.iv15903 = phi i32 [ %indvars.iv.next15906, %bb.ta ], [ 59, %bb.sz ] ; 2 uses
+  %indvars.iv15898 = phi i64 [ %indvars.iv.next15899, %bb.ta ], [ 4, %bb.sz ] ; 3 uses
   %indvars.iv15895 = phi i64 [ %indvars.iv.next15896, %bb.ta ], [ 0, %bb.sz ] ; 3 uses
   %.812501 = phi i32 [ %i.dnu, %bb.ta ], [ %.712500, %bb.sz ] ; 2 uses
   %i.dnp = trunc nuw nsw i64 %indvars.iv15895 to i32 ; 2 uses
@@ -227,9 +226,8 @@ bb.ta:                                            ; preds = %bb.ta, %bb.sz
   %i.dnw = icmp samesign ult i64 %indvars.iv15895, 57
   %or.cond13321 = select i1 %i.dnv, i1 %i.dnw, i1 false
   %indvars.iv.next15899 = add nuw nsw i64 %indvars.iv15898, 4
-  %indvars.iv.next15904 = add nsw i32 %indvars.iv15903, -4
-  %indvars.iv.next15906 = add nuw nsw i32 %indvars.iv15905, 4
-  %indvars.iv.next15908 = add nuw nsw i32 %indvars.iv15907, 4
+  %indvars.iv.next15906 = add nsw i32 %indvars.iv15903, -4
+  %indvars.iv.next15908 = add nuw nsw i32 %indvars.iv15905, 4
   br i1 %or.cond13321, label %bb.ta, label %bb.tb
 
 bb.tb:                                            ; preds = %bb.ta
@@ -244,8 +242,10 @@ bb.tc:                                            ; preds = %bb.tb
   br i1 %i.doa, label %.preheader15808.preheader, label %.preheader15811
 
 .preheader15808.preheader:                        ; preds = %bb.tc
+  %4 = trunc i64 %indvars.iv15898 to i32
+  %5 = or disjoint i32 %4, 1
   %umin = tail call i32 @llvm.umin.i32(i32 %indvars.iv15903, i32 %indvars.iv15905)
-  %i.dob = add nuw i32 %umin, %indvars.iv15907
+  %i.dob = add i32 %5, %umin
   %wide.trip.count = zext i32 %i.dob to i64
   br label %.preheader15808
 
@@ -648,18 +648,20 @@ bb.e:                                             ; preds = %bb.d
   store i32 %.0.copyload.i415, ptr %i.au, align 1
   %.val387 = load ptr, ptr %i.d, align 8, !tbaa !18
   %i.av = getelementptr inbounds nuw i8, ptr %.val387, i64 %i.w
-  %.0.copyload.i416 = load i32, ptr %i.av, align 1 ; 5 uses
+  %.0.copyload.i416 = load i32, ptr %i.av, align 1 ; 4 uses
   tail call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(i32 %.0.copyload.i416) #7, !srcloc !19
   %i.aw = icmp ult i32 %.0.copyload.i416, 2
   br i1 %i.aw, label %.loopexit444, label %.preheader445
 
 .preheader445:                                    ; preds = %bb.e
   %i.ax = add nuw nsw i64 %i.t, 40                ; 6 uses
+  %3 = add i32 %.0.copyload.i416, -1              ; 2 uses
   br label %bb.f
 
 bb.f:                                             ; preds = %.preheader445, %bb.k
-  %.0346 = phi i32 [ %i.cl, %bb.k ], [ 1, %.preheader445 ] ; 5 uses
-  %.0343 = phi i32 [ %i.ay, %bb.k ], [ -1, %.preheader445 ]
+  %indvars.iv = phi i32 [ %3, %.preheader445 ], [ %indvars.iv.next, %bb.k ] ; 2 uses
+  %.0346 = phi i32 [ 1, %.preheader445 ], [ %i.cl, %bb.k ] ; 6 uses
+  %.0343 = phi i32 [ -1, %.preheader445 ], [ %i.ay, %bb.k ]
   %i.ay = add i32 %.0343, 1                       ; 3 uses
   %.val386 = load ptr, ptr %i.d, align 8, !tbaa !18
   %i.az = getelementptr inbounds nuw i8, ptr %.val386, i64 %i.ax
@@ -718,16 +720,15 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %i.bs = tail call i32 @w2c_hermes_hermes0x3A0x3AModule0x3A0x3AgetLiteralNumber0x28double0x29(ptr noundef nonnull %0, i32 noundef %.0.copyload.i.i, double noundef %i.bq)
   tail call void @w2c_hermes_hermes0x3A0x3AIRBuilder0x3A0x3AcreateStoreOwnPropertyInst0x28hermes0x3A0x3AValue0x2A0x2C0x20hermes0x3A0x3AValue0x2A0x2C0x20hermes0x3A0x3AValue0x2A0x2C0x20hermes0x3A0x3AIRBuilder0x3A0x3APropEnumerable0x29(ptr noundef nonnull %0, i32 noundef %i.l, i32 noundef %.0.copyload.i424, i32 noundef %i.z, i32 noundef %i.bs)
   tail call void @w2c_hermes_hermes0x3A0x3AInstruction0x3A0x3AremoveOperand0x28unsigned0x20int0x29(ptr noundef nonnull %0, i32 noundef %.0348, i32 noundef %.0346)
-  %3 = add i32 %.0.copyload.i416, -1
   %.not363 = icmp ult i32 %.0346, %3
   br i1 %.not363, label %.preheader.preheader, label %.loopexit444
 
 .preheader.preheader:                             ; preds = %bb.h
-  %4 = add i32 %.0.copyload.i416, -3
+  %4 = sub i32 %indvars.iv, %.0346
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader.preheader, %bb.j
-  %.1344 = phi i32 [ %i.ch, %bb.j ], [ %i.ay, %.preheader.preheader ] ; 2 uses
+  %.1344 = phi i32 [ %i.ch, %bb.j ], [ %i.ay, %.preheader.preheader ]
   %.val380 = load ptr, ptr %i.d, align 8, !tbaa !18
   %i.bt = getelementptr inbounds nuw i8, ptr %.val380, i64 %i.ax
   %.0.copyload.i425 = load i32, ptr %i.bt, align 1 ; 2 uses
@@ -770,7 +771,7 @@ bb.j:                                             ; preds = %bb.i, %.preheader
   %i.cg = getelementptr inbounds nuw i8, ptr %.val375, i64 %i.cf
   %.0.copyload.i431 = load i32, ptr %i.cg, align 1 ; 2 uses
   tail call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(i32 %.0.copyload.i431) #7, !srcloc !19
-  %i.ch = add i32 %.1344, 1                       ; 2 uses
+  %i.ch = add i32 %.1344, 1                       ; 3 uses
   %i.ci = uitofp i32 %i.ch to double
   %.val.i432 = load ptr, ptr %i.d, align 8, !tbaa !18
   %i.cj = getelementptr inbounds nuw i8, ptr %.val.i432, i64 %i.m
@@ -779,12 +780,13 @@ bb.j:                                             ; preds = %bb.i, %.preheader
   %i.ck = tail call i32 @w2c_hermes_hermes0x3A0x3AModule0x3A0x3AgetLiteralNumber0x28double0x29(ptr noundef nonnull %0, i32 noundef %.0.copyload.i.i433, double noundef %i.ci)
   tail call void @w2c_hermes_hermes0x3A0x3AIRBuilder0x3A0x3AcreateStoreOwnPropertyInst0x28hermes0x3A0x3AValue0x2A0x2C0x20hermes0x3A0x3AValue0x2A0x2C0x20hermes0x3A0x3AValue0x2A0x2C0x20hermes0x3A0x3AIRBuilder0x3A0x3APropEnumerable0x29(ptr noundef nonnull %0, i32 noundef %i.l, i32 noundef %.0.copyload.i431, i32 noundef %i.z, i32 noundef %i.ck)
   tail call void @w2c_hermes_hermes0x3A0x3AInstruction0x3A0x3AremoveOperand0x28unsigned0x20int0x29(ptr noundef nonnull %0, i32 noundef %.0348, i32 noundef %.0346)
-  %exitcond462.not = icmp eq i32 %.1344, %4
+  %exitcond462.not = icmp eq i32 %i.ch, %4
   br i1 %exitcond462.not, label %.loopexit444, label %.preheader
 
 bb.k:                                             ; preds = %bb.g
   %i.cl = add nuw i32 %.0346, 1                   ; 2 uses
   %exitcond.not = icmp eq i32 %i.cl, %.0.copyload.i416
+  %indvars.iv.next = add i32 %indvars.iv, 1
   br i1 %exitcond.not, label %.loopexit444, label %bb.f
 
 .loopexit444:                                     ; preds = %bb.k, %bb.j, %bb.h, %bb.e

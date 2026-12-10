@@ -205,8 +205,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f, %bb.e
   br label %bb.i
 
 bb.i:                                             ; preds = %._crit_edge.i, %bb.h
-  %indvar = phi i64 [ %indvar.next, %._crit_edge.i ], [ 0, %bb.h ] ; 2 uses
-  %.sroa.01.0.i = phi i64 [ %i.q, %._crit_edge.i ], [ 0, %bb.h ] ; 9 uses
+  %.sroa.01.0.i = phi i64 [ 0, %bb.h ], [ %i.q, %._crit_edge.i ] ; 10 uses
   %i.q = add i64 %.sroa.01.0.i, 32                ; 2 uses
   %.not.i = icmp ugt i64 %i.q, %.sroa.8.0
   br i1 %.not.i, label %.preheader.i, label %.preheader14.i
@@ -220,8 +219,7 @@ bb.i:                                             ; preds = %._crit_edge.i, %bb.
   br i1 %i.r, label %iter.check, label %_ZN4core5slice5ascii8is_ascii17h899e380db11233a2E.exit.thread33
 
 iter.check:                                       ; preds = %.preheader.i
-  %2 = shl i64 %indvar, 5
-  %i.s = sub i64 %.sroa.8.0, %2                   ; 4 uses
+  %i.s = sub nuw i64 %.sroa.8.0, %.sroa.01.0.i    ; 4 uses
   %min.iters.check = icmp ult i64 %i.s, 4
   br i1 %min.iters.check, label %.lr.ph25.i.preheader, label %vector.main.loop.iter.check
 
@@ -316,7 +314,6 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %i.at = icmp slt <32 x i8> %i.as, zeroinitializer
   %i.au = bitcast <32 x i1> %i.at to i32
   %i.av = icmp eq i32 %i.au, 0
-  %indvar.next = add i64 %indvar, 1
   br i1 %i.av, label %bb.i, label %_ZN4core5slice5ascii8is_ascii17h899e380db11233a2E.exit.thread
 
 _ZN4core5slice5ascii8is_ascii17h899e380db11233a2E.exit: ; preds = %.lr.ph25.i, %vec.epilog.middle.block, %middle.block

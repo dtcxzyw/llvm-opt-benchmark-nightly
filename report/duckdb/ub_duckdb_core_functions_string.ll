@@ -205,8 +205,8 @@ bb.a:
   %7 = alloca %"class.std::allocator", align 1    ; 5 uses
   %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
   %9 = alloca %"class.std::allocator", align 1    ; 5 uses
-  %i.a = alloca [64 x i8], align 16               ; 5 uses
-  %i.b = ptrtoaddr ptr %i.a to i64
+  %i.a = alloca [64 x i8], align 16               ; 4 uses
+  %i.b = ptrtoaddr ptr %i.a to i64                ; 2 uses
   %i.c = icmp slt i64 %1, 0
   br i1 %i.c, label %bb.b, label %bb.f
 
@@ -357,27 +357,30 @@ bb.q:                                             ; preds = %bb.q, %bb.p
   %i.y = urem i64 %.042.i, %i.x
   %i.z = getelementptr inbounds nuw i8, ptr @_ZN6duckdbL8alphabetE, i64 %i.y
   %i.aa = load i8, ptr %i.z, align 1, !tbaa !289
-  %i.ab = getelementptr inbounds i8, ptr %.029.i, i64 -1 ; 4 uses
+  %i.ab = getelementptr inbounds i8, ptr %.029.i, i64 -1 ; 5 uses
   store i8 %i.aa, ptr %i.ab, align 1, !tbaa !289
   %i.ac = udiv i64 %.042.i, %i.x
   %.not.i = icmp ult i64 %.042.i, %i.x
   br i1 %.not.i, label %bb.r, label %bb.q, !llvm.loop !2423
 
 bb.r:                                             ; preds = %bb.q
-  %i.ad = ptrtoint ptr %i.w to i64
+  %i.ad = ptrtoint ptr %i.w to i64                ; 2 uses
   %i.ae = ptrtoint ptr %i.ab to i64               ; 2 uses
   %i.af = sub i64 %i.ad, %i.ae                    ; 2 uses
-  %i.ag = zext nneg i32 %3 to i64                 ; 4 uses
+  %i.ag = zext nneg i32 %3 to i64                 ; 2 uses
   %i.ah = icmp slt i64 %i.af, %i.ag
   br i1 %i.ah, label %.lr.ph.preheader.i, label %"_ZZN6duckdbL14ToBaseFunctionERNS_9DataChunkERNS_15ExpressionStateERNS_6VectorEENK3$_0clElii.exit"
 
 .lr.ph.preheader.i:                               ; preds = %bb.r
-  %i.ai = sub nuw nsw i64 64, %i.ag
-  %scevgep.i = getelementptr i8, ptr %i.a, i64 %i.ai ; 2 uses
-  %reass.sub.i = add nsw i64 %i.ag, -64
-  %10 = sub i64 %reass.sub.i, %i.b
-  %11 = add i64 %10, %i.ae
-  call void @llvm.memset.p0.i64(ptr align 1 %scevgep.i, i8 48, i64 %11, i1 false), !tbaa !289
+  %10 = add i64 %i.b, 64
+  %11 = add i64 %i.ae, %i.ag                      ; 2 uses
+  %i.ai = sub i64 %10, %11
+  %scevgep.i = getelementptr i8, ptr %i.ab, i64 %i.ai ; 3 uses
+  %reass.sub = sub i64 %11, %i.b
+  %reass.sub.i = add i64 %reass.sub, -64
+  call void @llvm.memset.p0.i64(ptr align 1 %scevgep.i, i8 48, i64 %reass.sub.i, i1 false), !tbaa !289
+  %.pre.i = ptrtoint ptr %scevgep.i to i64
+  %.pre14.i = sub i64 %i.ad, %.pre.i
   br label %"_ZZN6duckdbL14ToBaseFunctionERNS_9DataChunkERNS_15ExpressionStateERNS_6VectorEENK3$_0clElii.exit"
 
 .sink.split.i:                                    ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit57.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i55.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit57.thread.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit54.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i52.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit54.thread.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.thread.i
@@ -394,7 +397,7 @@ bb.t:                                             ; preds = %bb.n, %bb.i, %bb.d
   unreachable
 
 "_ZZN6duckdbL14ToBaseFunctionERNS_9DataChunkERNS_15ExpressionStateERNS_6VectorEENK3$_0clElii.exit": ; preds = %bb.r, %.lr.ph.preheader.i
-  %.pre-phi15.i = phi i64 [ %i.ag, %.lr.ph.preheader.i ], [ %i.af, %bb.r ]
+  %.pre-phi15.i = phi i64 [ %.pre14.i, %.lr.ph.preheader.i ], [ %i.af, %bb.r ]
   %.1.lcssa.i = phi ptr [ %scevgep.i, %.lr.ph.preheader.i ], [ %i.ab, %bb.r ]
   %i.aj = call { i64, ptr } @_ZN6duckdb12StringVector9AddStringERNS_6VectorEPKcm(ptr noundef nonnull align 8 dereferenceable(104) %0, ptr noundef nonnull %.1.lcssa.i, i64 noundef %.pre-phi15.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #25

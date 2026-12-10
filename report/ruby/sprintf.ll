@@ -202,13 +202,13 @@ bb.g:                                             ; preds = %bb.d, %ruby_nonempt
 ; Function Attrs: noinline nounwind sspstrong uwtable
 define internal fastcc i64 @BSD_vfprintf(ptr noundef nonnull %0, ptr noundef nonnull %1, ptr nofree noundef captures(none) %2) unnamed_addr #14 !guid !180 {
 bb.a:
-  %i.a = alloca [5 x i8], align 1                 ; 3 uses
-  %i.b = alloca [5 x i8], align 1                 ; 3 uses
+  %i.a = alloca [5 x i8], align 1                 ; 4 uses
+  %i.b = alloca [5 x i8], align 1                 ; 4 uses
   %i.c = alloca i32, align 4                      ; 4 uses
   %i.d = alloca ptr, align 8                      ; 10 uses
   %i.e = alloca i8, align 1                       ; 20 uses
   %i.f = alloca i32, align 4                      ; 19 uses
-  %i.g = alloca [7 x i8], align 1                 ; 11 uses
+  %i.g = alloca [7 x i8], align 1                 ; 12 uses
   %i.h = alloca i64, align 8                      ; 11 uses
   %i.i = alloca i64, align 8                      ; 7 uses
   %3 = alloca %struct.__suio, align 8             ; 54 uses
@@ -249,13 +249,18 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.x = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 22 uses
   %i.y = getelementptr inbounds nuw i8, ptr %2, i64 4 ; 2 uses
   %i.z = ptrtoint ptr %i.j to i64
+  %5 = ptrtoaddr ptr %i.a to i64                  ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %i.g, i64 1 ; 2 uses
   %.021.i768 = getelementptr inbounds nuw i8, ptr %i.g, i64 2 ; 7 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %i.a, i64 5 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.g, i64 3 ; 2 uses
-  %scevgep.i773 = getelementptr inbounds nuw i8, ptr %i.g, i64 4 ; 2 uses
+  %6 = add i64 %5, 7
+  %7 = add i64 %5, 9
   %i.ad = ptrtoint ptr %i.g to i64                ; 2 uses
+  %8 = ptrtoaddr ptr %i.b to i64                  ; 2 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %i.b, i64 5 ; 2 uses
+  %9 = add i64 %8, 7
+  %10 = add i64 %8, 9
   %i.af = getelementptr i8, ptr %0, i64 48        ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %i.j, i64 1334 ; 4 uses
   %i.ah = ptrtoint ptr %i.l to i64
@@ -658,10 +663,8 @@ bb.ci:                                            ; preds = %bb.ch
   br i1 %i.iz, label %.preheader.i, label %bb.ck
 
 .preheader.i:                                     ; preds = %bb.ci, %.preheader.i
-  %indvars.iv.i = phi ptr [ %scevgep31.i, %.preheader.i ], [ %scevgep.i773, %bb.ci ] ; 2 uses
-  %indvar.i = phi i64 [ %indvar.next.i, %.preheader.i ], [ 0, %bb.ci ] ; 2 uses
   %.124.i = phi i32 [ %i.je, %.preheader.i ], [ %.023.i, %bb.ci ] ; 3 uses
-  %.0.i765 = phi ptr [ %i.jd, %.preheader.i ], [ %i.ae, %bb.ci ] ; 2 uses
+  %.0.i765 = phi ptr [ %i.jd, %.preheader.i ], [ %i.ae, %bb.ci ] ; 3 uses
   %i.ja = urem i32 %.124.i, 10
   %i.jb = trunc nuw nsw i32 %i.ja to i8
   %i.jc = or disjoint i8 %i.jb, 48
@@ -669,8 +672,6 @@ bb.ci:                                            ; preds = %bb.ch
   store i8 %i.jc, ptr %i.jd, align 1, !tbaa !67
   %i.je = udiv i32 %.124.i, 10                    ; 2 uses
   %i.jf = icmp samesign ugt i32 %.124.i, 99
-  %indvar.next.i = add i64 %indvar.i, 1
-  %scevgep31.i = getelementptr i8, ptr %indvars.iv.i, i64 1
   br i1 %i.jf, label %.preheader.i, label %bb.cj, !llvm.loop !165
 
 bb.cj:                                            ; preds = %.preheader.i
@@ -682,8 +683,11 @@ bb.cj:                                            ; preds = %.preheader.i
   br i1 %i.jj, label %.lr.ph.preheader.i, label %exponent.exit
 
 .lr.ph.preheader.i:                               ; preds = %bb.cj
-  %5 = add i64 %indvar.i, 2
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %.021.i768, ptr nonnull align 1 %i.ji, i64 %5, i1 false), !tbaa !67
+  %.0.lcssa31.i = ptrtoaddr ptr %.0.i765 to i64   ; 2 uses
+  %11 = sub i64 %9, %.0.lcssa31.i
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %.021.i768, ptr nonnull align 1 %i.ji, i64 %11, i1 false), !tbaa !67
+  %12 = sub i64 %10, %.0.lcssa31.i
+  %scevgep.i = getelementptr i8, ptr %i.g, i64 %12
   br label %exponent.exit
 
 bb.ck:                                            ; preds = %bb.ci
@@ -693,7 +697,7 @@ bb.ck:                                            ; preds = %bb.ci
   br label %exponent.exit
 
 exponent.exit:                                    ; preds = %bb.cj, %.lr.ph.preheader.i, %bb.ck
-  %.3.i = phi ptr [ %i.ac, %bb.ck ], [ %.021.i768, %bb.cj ], [ %indvars.iv.i, %.lr.ph.preheader.i ]
+  %.3.i = phi ptr [ %i.ac, %bb.ck ], [ %.021.i768, %bb.cj ], [ %scevgep.i, %.lr.ph.preheader.i ]
   %i.jm = ptrtoint ptr %.3.i to i64
   %i.jn = sub i64 %i.jm, %i.ad
   %i.jo = trunc i64 %i.jn to i32                  ; 2 uses
@@ -724,10 +728,8 @@ bb.cm:                                            ; preds = %bb.cl
   br i1 %i.jy, label %.preheader.i774, label %bb.co
 
 .preheader.i774:                                  ; preds = %bb.cm, %.preheader.i774
-  %indvars.iv.i775 = phi ptr [ %scevgep31.i780, %.preheader.i774 ], [ %scevgep.i773, %bb.cm ] ; 2 uses
-  %indvar.i776 = phi i64 [ %indvar.next.i779, %.preheader.i774 ], [ 0, %bb.cm ] ; 2 uses
   %.124.i777 = phi i32 [ %i.kd, %.preheader.i774 ], [ %.023.i767, %bb.cm ] ; 3 uses
-  %.0.i778 = phi ptr [ %i.kc, %.preheader.i774 ], [ %i.ab, %bb.cm ] ; 2 uses
+  %.0.i778 = phi ptr [ %i.kc, %.preheader.i774 ], [ %i.ab, %bb.cm ] ; 3 uses
   %i.jz = urem i32 %.124.i777, 10
   %i.ka = trunc nuw nsw i32 %i.jz to i8
   %i.kb = or disjoint i8 %i.ka, 48
@@ -735,8 +737,6 @@ bb.cm:                                            ; preds = %bb.cl
   store i8 %i.kb, ptr %i.kc, align 1, !tbaa !67
   %i.kd = udiv i32 %.124.i777, 10                 ; 2 uses
   %i.ke = icmp samesign ugt i32 %.124.i777, 99
-  %indvar.next.i779 = add i64 %indvar.i776, 1
-  %scevgep31.i780 = getelementptr i8, ptr %indvars.iv.i775, i64 1
   br i1 %i.ke, label %.preheader.i774, label %bb.cn, !llvm.loop !165
 
 bb.cn:                                            ; preds = %.preheader.i774
@@ -748,8 +748,11 @@ bb.cn:                                            ; preds = %.preheader.i774
   br i1 %i.ki, label %.lr.ph.preheader.i781, label %exponent.exit782
 
 .lr.ph.preheader.i781:                            ; preds = %bb.cn
-  %6 = add i64 %indvar.i776, 2
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %.021.i768, ptr nonnull align 1 %i.kh, i64 %6, i1 false), !tbaa !67
+  %.0.lcssa31.i776 = ptrtoaddr ptr %.0.i778 to i64 ; 2 uses
+  %13 = sub i64 %6, %.0.lcssa31.i776
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %.021.i768, ptr nonnull align 1 %i.kh, i64 %13, i1 false), !tbaa !67
+  %14 = sub i64 %7, %.0.lcssa31.i776
+  %scevgep.i777 = getelementptr i8, ptr %i.g, i64 %14
   br label %exponent.exit782
 
 bb.co:                                            ; preds = %bb.cm
@@ -770,7 +773,7 @@ bb.cq:                                            ; preds = %bb.cp, %bb.co
   br label %exponent.exit782
 
 exponent.exit782:                                 ; preds = %bb.cn, %.lr.ph.preheader.i781, %bb.cq
-  %.3.i771 = phi ptr [ %i.km, %bb.cq ], [ %.021.i768, %bb.cn ], [ %indvars.iv.i775, %.lr.ph.preheader.i781 ]
+  %.3.i771 = phi ptr [ %i.km, %bb.cq ], [ %.021.i768, %bb.cn ], [ %scevgep.i777, %.lr.ph.preheader.i781 ]
   %i.kn = ptrtoint ptr %.3.i771 to i64
   %i.ko = sub i64 %i.kn, %i.ad
   %i.kp = trunc i64 %i.ko to i32                  ; 3 uses

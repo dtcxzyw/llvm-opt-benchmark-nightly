@@ -124,7 +124,8 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %bb.a
-  %indvars.iv = phi i32 [ %indvars.iv.next.a, %bb.b ], [ 5, %bb.a ] ; 2 uses
+  %indvars.iv55 = phi i32 [ %indvars.iv.next.a, %bb.b ], [ 1, %bb.a ] ; 2 uses
+  %indvars.iv = phi i32 [ %indvars.iv.next, %bb.b ], [ 5, %bb.a ] ; 3 uses
   %.034 = phi i64 [ %i.g, %bb.b ], [ %i.b, %bb.a ]
   %.033 = phi i32 [ %i.f, %bb.b ], [ 6, %bb.a ]
   %i.f = add i32 %.033, -1                        ; 4 uses
@@ -138,7 +139,8 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   %i.n = load i64, ptr %i.m, align 8
   %i.o = and i64 %i.n, %i.j                       ; 4 uses
   %i.p = icmp eq i64 %i.o, 0
-  %indvars.iv.next.a = add i32 %indvars.iv, -1
+  %indvars.iv.next = add i32 %indvars.iv, -1
+  %indvars.iv.next.a = add i32 %indvars.iv55, 1
   br i1 %i.p, label %bb.b, label %bb.c, !llvm.loop !12
 
 bb.c:                                             ; preds = %bb.b
@@ -153,6 +155,7 @@ bb.c:                                             ; preds = %bb.b
 
 .lr.ph.preheader:                                 ; preds = %.preheader
   %i.t = zext i32 %indvars.iv to i64
+  %1 = add i32 %indvars.iv, %indvars.iv55
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.e
@@ -179,8 +182,8 @@ bb.e:                                             ; preds = %.lr.ph
   %i.ab = load ptr, ptr %i.aa, align 8
   %i.ac = getelementptr inbounds nuw [8 x i8], ptr %i.ab, i64 %i.w
   %i.ad = load i64, ptr %i.ac, align 8            ; 2 uses
-  %1 = and i64 %indvars.iv.next54, 4294967295
-  %exitcond.not = icmp eq i64 %1, 6
+  %lftr.wideiv = trunc i64 %indvars.iv.next54 to i32
+  %exitcond.not = icmp eq i32 %1, %lftr.wideiv
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !13
 
 ._crit_edge:                                      ; preds = %bb.e, %.preheader

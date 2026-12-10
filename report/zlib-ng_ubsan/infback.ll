@@ -200,7 +200,7 @@ bb.kk:                                            ; preds = %bb.ki, %bb.kj
   br i1 %i.ph, label %.lr.ph931, label %._crit_edge932.loopexit, !llvm.loop !47
 
 ._crit_edge932.loopexit:                          ; preds = %bb.kk
-  %i.pi = trunc nuw i64 %indvars.iv.next1102.a to i32
+  %i.pi = trunc nuw nsw i64 %indvars.iv.next1102.a to i32
   br label %._crit_edge932
 
 ._crit_edge932:                                   ; preds = %._crit_edge932.loopexit, %.preheader731
@@ -390,7 +390,7 @@ bb.lr:                                            ; preds = %bb.lp, %bb.lq
   br i1 %i.rh, label %.lr.ph923, label %._crit_edge924.loopexit, !llvm.loop !48
 
 ._crit_edge924.loopexit:                          ; preds = %bb.lr
-  %i.ri = trunc nuw i64 %indvars.iv.next1097 to i32
+  %i.ri = trunc nuw nsw i64 %indvars.iv.next1097 to i32
   br label %._crit_edge924
 
 ._crit_edge924:                                   ; preds = %._crit_edge924.loopexit, %.preheader732
@@ -499,7 +499,7 @@ bb.mh:                                            ; preds = %bb.mf, %bb.mg
   br i1 %i.sr, label %.lr.ph939, label %._crit_edge940.loopexit, !llvm.loop !49
 
 ._crit_edge940.loopexit:                          ; preds = %bb.mh
-  %i.ss = trunc nuw i64 %indvars.iv.next1107 to i32
+  %i.ss = trunc nuw nsw i64 %indvars.iv.next1107 to i32
   br label %._crit_edge940
 
 ._crit_edge940:                                   ; preds = %._crit_edge940.loopexit, %.preheader730
@@ -902,7 +902,7 @@ bb.rp:                                            ; preds = %bb.rn, %bb.ro
   br label %.preheader741
 
 bb.rq:                                            ; preds = %bb.ra
-  %i.xx = trunc nuw i64 %indvars.iv1109 to i32
+  %i.xx = trunc i64 %indvars.iv1109 to i32
   %.sroa.0643.0.extract.trunc652 = trunc i32 %i.wu to i8 ; 2 uses
   %i.xy = add i8 %.sroa.0643.0.extract.trunc652, -1
   %or.cond626 = icmp ult i8 %i.xy, 15
@@ -920,10 +920,11 @@ bb.rr:                                            ; preds = %bb.rq
   %i.ye = zext nneg i32 %i.yd to i64
   %i.yf = and i32 %i.wu, 49152
   %i.yg = icmp eq i32 %i.yf, 0                    ; 2 uses
+  %5 = and i64 %indvars.iv1109, 4294967295
   br label %bb.rs
 
 bb.rs:                                            ; preds = %bb.sr, %bb.rr
-  %indvars.iv1113.a = phi i64 [ %indvars.iv.next1114.a, %bb.sr ], [ %indvars.iv1109, %bb.rr ] ; 7 uses
+  %indvars.iv1113.a = phi i64 [ %indvars.iv.next1114.a, %bb.sr ], [ %5, %bb.rr ] ; 7 uses
   %.27 = phi i32 [ %i.zj, %bb.sr ], [ %.25512, %bb.rr ] ; 3 uses
   %.16469 = phi i64 [ %i.aaa, %bb.sr ], [ %.15468, %bb.rr ] ; 5 uses
   br i1 %i.r, label %bb.ru, label %bb.rt, !prof !13, !nosanitize !12

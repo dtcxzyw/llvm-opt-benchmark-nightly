@@ -205,12 +205,13 @@ bb.c:                                             ; preds = %.preheader.i
 
 .critedge.i:                                      ; preds = %bb.c, %.preheader.i
   %i.p = phi i8 [ 0, %bb.c ], [ %i.k, %.preheader.i ]
-  %.1.lcssa.i = phi ptr [ %i.o, %bb.c ], [ %.137.i, %.preheader.i ] ; 14 uses
+  %.1.lcssa.i = phi ptr [ %i.o, %bb.c ], [ %.137.i, %.preheader.i ] ; 13 uses
+  %.1.lcssa43.i = ptrtoaddr ptr %.1.lcssa.i to i64 ; 4 uses
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.e, %.critedge.i
   %i.q = phi i8 [ %i.p, %.critedge.i ], [ %.pre.i, %bb.e ]
-  %.2.i = phi ptr [ %.1.lcssa.i, %.critedge.i ], [ %i.r, %bb.e ] ; 6 uses
+  %.2.i = phi ptr [ %.1.lcssa.i, %.critedge.i ], [ %i.r, %bb.e ] ; 8 uses
   switch i8 %i.q, label %bb.e [
     i8 0, label %.critedge2.i
     i8 59, label %.critedge2.i
@@ -223,10 +224,16 @@ bb.e:                                             ; preds = %bb.d
 
 .critedge2.i:                                     ; preds = %bb.d, %bb.d
   %i.s = icmp ugt ptr %.2.i, %.1.lcssa.i
-  br i1 %i.s, label %.lr.ph.i, label %.critedge4.i
+  br i1 %i.s, label %.lr.ph.preheader.i, label %.critedge4.i
 
-.lr.ph.i:                                         ; preds = %.critedge2.i, %.critedge6.i
-  %.038.i = phi ptr [ %i.y, %.critedge6.i ], [ %.2.i, %.critedge2.i ] ; 3 uses
+.lr.ph.preheader.i:                               ; preds = %.critedge2.i
+  %.2.lcssa44.i = ptrtoaddr ptr %.2.i to i64
+  %2 = sub i64 %.1.lcssa43.i, %.2.lcssa44.i
+  %scevgep.i = getelementptr i8, ptr %.2.i, i64 %2
+  br label %.lr.ph.i
+
+.lr.ph.i:                                         ; preds = %.critedge6.i, %.lr.ph.preheader.i
+  %.038.i = phi ptr [ %i.y, %.critedge6.i ], [ %.2.i, %.lr.ph.preheader.i ] ; 3 uses
   %i.t = load i8, ptr %.038.i, align 1, !tbaa !16 ; 3 uses
   %i.u = icmp eq i8 %i.t, 59
   br i1 %i.u, label %.critedge6.i, label %bb.f
@@ -246,9 +253,8 @@ bb.f:                                             ; preds = %.lr.ph.i
   br i1 %i.z, label %.lr.ph.i, label %.critedge4.i, !llvm.loop !3
 
 .critedge4.i:                                     ; preds = %.critedge6.i, %bb.f, %.critedge2.i
-  %.0.lcssa.i = phi ptr [ %.2.i, %.critedge2.i ], [ %.038.i, %bb.f ], [ %.1.lcssa.i, %.critedge6.i ] ; 2 uses
+  %.0.lcssa.i = phi ptr [ %.2.i, %.critedge2.i ], [ %.038.i, %bb.f ], [ %scevgep.i, %.critedge6.i ] ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %.0.lcssa.i, i64 1 ; 4 uses
-  %2 = ptrtoaddr ptr %.1.lcssa.i to i64           ; 3 uses
   %i.ab = ptrtoaddr ptr %i.aa to i64              ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #30
@@ -256,7 +262,7 @@ bb.f:                                             ; preds = %.lr.ph.i
   br i1 %i.ac, label %.lr.ph.preheader.i.i, label %.critedge2.i.i
 
 .lr.ph.preheader.i.i:                             ; preds = %.critedge4.i
-  %i.ad = sub i64 %i.ab, %2
+  %i.ad = sub i64 %i.ab, %.1.lcssa43.i
   %scevgep.i.i = getelementptr i8, ptr %.1.lcssa.i, i64 %i.ad
   br label %.lr.ph.i.i
 
@@ -278,7 +284,7 @@ bb.g:                                             ; preds = %.lr.ph.i.i
   br i1 %i.ag, label %.lr.ph52.preheader.i.i, label %.critedge2.i.i
 
 .lr.ph52.preheader.i.i:                           ; preds = %.critedge.i.i
-  %i.ah = sub i64 %2, %.pre.i.i
+  %i.ah = sub i64 %.1.lcssa43.i, %.pre.i.i
   %scevgep62.i.i = getelementptr i8, ptr %.040.lcssa.ph.i.i, i64 %i.ah
   br label %.lr.ph52.i.i
 
@@ -304,7 +310,7 @@ bb.h:                                             ; preds = %.lr.ph52.i.i
 
 .critedge2.i.i:                                   ; preds = %.critedge4.i.i, %bb.h, %.critedge.i.i, %.critedge4.i
   %.040.lcssa76.i.i = phi ptr [ %.040.lcssa.ph.i.i, %.critedge.i.i ], [ %.1.lcssa.i, %.critedge4.i ], [ %.040.lcssa.ph.i.i, %bb.h ], [ %.040.lcssa.ph.i.i, %.critedge4.i.i ] ; 4 uses
-  %.040.lcssa61.pre-phi75.i.i = phi i64 [ %.pre.i.i, %.critedge.i.i ], [ %2, %.critedge4.i ], [ %.pre.i.i, %bb.h ], [ %.pre.i.i, %.critedge4.i.i ]
+  %.040.lcssa61.pre-phi75.i.i = phi i64 [ %.pre.i.i, %.critedge.i.i ], [ %.1.lcssa43.i, %.critedge4.i ], [ %.pre.i.i, %bb.h ], [ %.pre.i.i, %.critedge4.i.i ]
   %.1.lcssa.i.i = phi ptr [ %.040.lcssa.ph.i.i, %.critedge.i.i ], [ %.1.lcssa.i, %.critedge4.i ], [ %scevgep62.i.i, %.critedge4.i.i ], [ %.151.i.i, %bb.h ]
   %i.ap = getelementptr inbounds nuw i8, ptr %.1.lcssa.i.i, i64 1
   %i.aq = ptrtoint ptr %i.ap to i64
@@ -707,13 +713,13 @@ bb.b:                                             ; preds = %.preheader
 
 .critedge.i:                                      ; preds = %.preheader, %bb.b
   %i.p = phi i8 [ %i.k, %.preheader ], [ 0, %bb.b ]
-  %.1.i.lcssa = phi ptr [ %.1.i130, %.preheader ], [ %i.o, %bb.b ] ; 14 uses
-  %.1.i.lcssa152 = ptrtoaddr ptr %.1.i.lcssa to i64 ; 3 uses
+  %.1.i.lcssa = phi ptr [ %.1.i130, %.preheader ], [ %i.o, %bb.b ] ; 13 uses
+  %.1.i.lcssa152 = ptrtoaddr ptr %.1.i.lcssa to i64 ; 4 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.d, %.critedge.i
   %i.q = phi i8 [ %i.p, %.critedge.i ], [ %.pre, %bb.d ]
-  %.2.i = phi ptr [ %.1.i.lcssa, %.critedge.i ], [ %i.r, %bb.d ] ; 6 uses
+  %.2.i = phi ptr [ %.1.i.lcssa, %.critedge.i ], [ %i.r, %bb.d ] ; 8 uses
   switch i8 %i.q, label %bb.d [
     i8 0, label %.critedge2.i
     i8 59, label %.critedge2.i
@@ -725,11 +731,17 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.c, !llvm.loop !2
 
 .critedge2.i:                                     ; preds = %bb.c, %bb.c
+  %.2.i.lcssa153 = ptrtoaddr ptr %.2.i to i64     ; 2 uses
   %i.s = icmp ugt ptr %.2.i, %.1.i.lcssa
-  br i1 %i.s, label %.lr.ph, label %.critedge4.i
+  br i1 %i.s, label %.lr.ph.preheader, label %.critedge4.i
 
-.lr.ph:                                           ; preds = %.critedge2.i, %.critedge6.i
-  %.0.i131 = phi ptr [ %i.y, %.critedge6.i ], [ %.2.i, %.critedge2.i ] ; 3 uses
+.lr.ph.preheader:                                 ; preds = %.critedge2.i
+  %3 = sub i64 %.1.i.lcssa152, %.2.i.lcssa153
+  %scevgep = getelementptr i8, ptr %.2.i, i64 %3
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.critedge6.i
+  %.0.i131 = phi ptr [ %i.y, %.critedge6.i ], [ %.2.i, %.lr.ph.preheader ] ; 3 uses
   %i.t = load i8, ptr %.0.i131, align 1, !tbaa !16 ; 3 uses
   %i.u = icmp eq i8 %i.t, 59
   br i1 %i.u, label %.critedge6.i, label %bb.e
@@ -741,16 +753,21 @@ bb.e:                                             ; preds = %.lr.ph
   %i.x = and i64 %i.w, 4294983169
   %memchr.bits.i = icmp eq i64 %i.x, 0
   %memchr1.i.not = select i1 %memchr.bounds.i, i1 true, i1 %memchr.bits.i
-  br i1 %memchr1.i.not, label %.critedge4.i, label %.critedge6.i
+  br i1 %memchr1.i.not, label %.critedge4.i.loopexit, label %.critedge6.i
 
 .critedge6.i:                                     ; preds = %bb.e, %.lr.ph
   %i.y = getelementptr inbounds i8, ptr %.0.i131, i64 -1 ; 2 uses
   %i.z = icmp ugt ptr %i.y, %.1.i.lcssa
-  br i1 %i.z, label %.lr.ph, label %.critedge4.i, !llvm.loop !3
+  br i1 %i.z, label %.lr.ph, label %.critedge4.i.loopexit, !llvm.loop !3
 
-.critedge4.i:                                     ; preds = %.critedge6.i, %bb.e, %.critedge2.i
-  %.0.i.lcssa = phi ptr [ %.2.i, %.critedge2.i ], [ %.1.i.lcssa, %.critedge6.i ], [ %.0.i131, %bb.e ] ; 2 uses
-  %.0.i.lcssa153 = ptrtoaddr ptr %.0.i.lcssa to i64 ; 2 uses
+.critedge4.i.loopexit:                            ; preds = %bb.e, %.critedge6.i
+  %.0.i.lcssa.ph = phi ptr [ %scevgep, %.critedge6.i ], [ %.0.i131, %bb.e ] ; 2 uses
+  %.pre161 = ptrtoaddr ptr %.0.i.lcssa.ph to i64
+  br label %.critedge4.i
+
+.critedge4.i:                                     ; preds = %.critedge4.i.loopexit, %.critedge2.i
+  %.0.i.lcssa154.pre-phi = phi i64 [ %.pre161, %.critedge4.i.loopexit ], [ %.2.i.lcssa153, %.critedge2.i ] ; 2 uses
+  %.0.i.lcssa = phi ptr [ %.0.i.lcssa.ph, %.critedge4.i.loopexit ], [ %.2.i, %.critedge2.i ]
   %i.aa = getelementptr inbounds nuw i8, ptr %.0.i.lcssa, i64 1 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #30
@@ -758,7 +775,7 @@ bb.e:                                             ; preds = %.lr.ph
   br i1 %i.ab, label %.lr.ph135.preheader, label %.critedge2.i120
 
 .lr.ph135.preheader:                              ; preds = %.critedge4.i
-  %i.ac = call i64 @llvm.usub.sat.i64(i64 %.0.i.lcssa153, i64 %.1.i.lcssa152)
+  %i.ac = call i64 @llvm.usub.sat.i64(i64 %.0.i.lcssa154.pre-phi, i64 %.1.i.lcssa152)
   %scevgep.a = getelementptr i8, ptr %.1.i.lcssa, i64 %i.ac
   br label %.lr.ph135
 
@@ -834,7 +851,7 @@ bb.i:                                             ; preds = %.critedge2.i120._cr
   br i1 %i.av, label %.lr.ph145.preheader, label %.critedge6.i123
 
 .lr.ph145.preheader:                              ; preds = %bb.i
-  %i.aw = call i64 @llvm.usub.sat.i64(i64 %.0.i.lcssa153, i64 %.040.i.lcssa154.pre-phi172)
+  %i.aw = call i64 @llvm.usub.sat.i64(i64 %.0.i.lcssa154.pre-phi, i64 %.040.i.lcssa154.pre-phi172)
   %scevgep157 = getelementptr i8, ptr %.040.i.lcssa173, i64 %i.aw
   br label %.lr.ph145
 
@@ -1237,13 +1254,13 @@ bb.e:                                             ; preds = %.preheader
 
 .critedge.i:                                      ; preds = %.preheader, %bb.e
   %i.ai = phi i8 [ %i.ad, %.preheader ], [ 0, %bb.e ]
-  %.1.i.lcssa = phi ptr [ %.1.i58, %.preheader ], [ %i.ah, %bb.e ] ; 14 uses
-  %.1.i.lcssa89 = ptrtoaddr ptr %.1.i.lcssa to i64 ; 3 uses
+  %.1.i.lcssa = phi ptr [ %.1.i58, %.preheader ], [ %i.ah, %bb.e ] ; 13 uses
+  %.1.i.lcssa89 = ptrtoaddr ptr %.1.i.lcssa to i64 ; 4 uses
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.g, %.critedge.i
   %i.aj = phi i8 [ %i.ai, %.critedge.i ], [ %.pre, %bb.g ]
-  %.2.i = phi ptr [ %.1.i.lcssa, %.critedge.i ], [ %i.ak, %bb.g ] ; 6 uses
+  %.2.i = phi ptr [ %.1.i.lcssa, %.critedge.i ], [ %i.ak, %bb.g ] ; 8 uses
   switch i8 %i.aj, label %bb.g [
     i8 0, label %.critedge2.i
     i8 59, label %.critedge2.i
@@ -1255,11 +1272,17 @@ bb.g:                                             ; preds = %bb.f
   br label %bb.f, !llvm.loop !2
 
 .critedge2.i:                                     ; preds = %bb.f, %bb.f
+  %.2.i.lcssa90 = ptrtoaddr ptr %.2.i to i64      ; 2 uses
   %i.al = icmp ugt ptr %.2.i, %.1.i.lcssa
-  br i1 %i.al, label %.lr.ph60, label %.critedge4.i
+  br i1 %i.al, label %.lr.ph60.preheader, label %.critedge4.i
 
-.lr.ph60:                                         ; preds = %.critedge2.i, %.critedge6.i
-  %.0.i59 = phi ptr [ %i.ar, %.critedge6.i ], [ %.2.i, %.critedge2.i ] ; 3 uses
+.lr.ph60.preheader:                               ; preds = %.critedge2.i
+  %2 = sub i64 %.1.i.lcssa89, %.2.i.lcssa90
+  %scevgep = getelementptr i8, ptr %.2.i, i64 %2
+  br label %.lr.ph60
+
+.lr.ph60:                                         ; preds = %.lr.ph60.preheader, %.critedge6.i
+  %.0.i59 = phi ptr [ %i.ar, %.critedge6.i ], [ %.2.i, %.lr.ph60.preheader ] ; 3 uses
   %i.am = load i8, ptr %.0.i59, align 1, !tbaa !16 ; 3 uses
   %i.an = icmp eq i8 %i.am, 59
   br i1 %i.an, label %.critedge6.i, label %bb.h
@@ -1271,16 +1294,21 @@ bb.h:                                             ; preds = %.lr.ph60
   %i.aq = and i64 %i.ap, 4294983169
   %memchr.bits.i43 = icmp eq i64 %i.aq, 0
   %memchr1.i44.not = select i1 %memchr.bounds.i42, i1 true, i1 %memchr.bits.i43
-  br i1 %memchr1.i44.not, label %.critedge4.i, label %.critedge6.i
+  br i1 %memchr1.i44.not, label %.critedge4.i.loopexit, label %.critedge6.i
 
 .critedge6.i:                                     ; preds = %bb.h, %.lr.ph60
   %i.ar = getelementptr inbounds i8, ptr %.0.i59, i64 -1 ; 2 uses
   %i.as = icmp ugt ptr %i.ar, %.1.i.lcssa
-  br i1 %i.as, label %.lr.ph60, label %.critedge4.i, !llvm.loop !3
+  br i1 %i.as, label %.lr.ph60, label %.critedge4.i.loopexit, !llvm.loop !3
 
-.critedge4.i:                                     ; preds = %.critedge6.i, %bb.h, %.critedge2.i
-  %.0.i.lcssa = phi ptr [ %.2.i, %.critedge2.i ], [ %.0.i59, %bb.h ], [ %.1.i.lcssa, %.critedge6.i ] ; 2 uses
-  %.0.i.lcssa90 = ptrtoaddr ptr %.0.i.lcssa to i64 ; 2 uses
+.critedge4.i.loopexit:                            ; preds = %bb.h, %.critedge6.i
+  %.0.i.lcssa.ph = phi ptr [ %scevgep, %.critedge6.i ], [ %.0.i59, %bb.h ] ; 2 uses
+  %.pre99 = ptrtoaddr ptr %.0.i.lcssa.ph to i64
+  br label %.critedge4.i
+
+.critedge4.i:                                     ; preds = %.critedge4.i.loopexit, %.critedge2.i
+  %.0.i.lcssa91.pre-phi = phi i64 [ %.pre99, %.critedge4.i.loopexit ], [ %.2.i.lcssa90, %.critedge2.i ] ; 2 uses
+  %.0.i.lcssa = phi ptr [ %.0.i.lcssa.ph, %.critedge4.i.loopexit ], [ %.2.i, %.critedge2.i ]
   %i.at = getelementptr inbounds nuw i8, ptr %.0.i.lcssa, i64 1 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #30
@@ -1288,7 +1316,7 @@ bb.h:                                             ; preds = %.lr.ph60
   br i1 %i.au, label %.lr.ph65.preheader, label %.critedge2.i37
 
 .lr.ph65.preheader:                               ; preds = %.critedge4.i
-  %i.av = call i64 @llvm.usub.sat.i64(i64 %.0.i.lcssa90, i64 %.1.i.lcssa89)
+  %i.av = call i64 @llvm.usub.sat.i64(i64 %.0.i.lcssa91.pre-phi, i64 %.1.i.lcssa89)
   %scevgep.a = getelementptr i8, ptr %.1.i.lcssa, i64 %i.av
   br label %.lr.ph65
 
@@ -1364,7 +1392,7 @@ bb.l:                                             ; preds = %.critedge2.i37._cri
   br i1 %i.bo, label %.lr.ph75.preheader, label %.critedge6.i39
 
 .lr.ph75.preheader:                               ; preds = %bb.l
-  %i.bp = call i64 @llvm.usub.sat.i64(i64 %.0.i.lcssa90, i64 %.040.i.lcssa91.pre-phi114)
+  %i.bp = call i64 @llvm.usub.sat.i64(i64 %.0.i.lcssa91.pre-phi, i64 %.040.i.lcssa91.pre-phi114)
   %scevgep94 = getelementptr i8, ptr %.040.i.lcssa115, i64 %i.bp
   br label %.lr.ph75
 

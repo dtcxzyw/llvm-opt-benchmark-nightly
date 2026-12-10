@@ -1,9 +1,9 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/tev/original/enc_heuristics?download=true
 inline.NumInlined: 3479
 inline.NumDeleted: 1820
-loop-unroll.NumCompletelyUnrolled: 36
+loop-unroll.NumCompletelyUnrolled: 37
 loop-unroll.NumRuntimeUnrolled: 14
-loop-unroll.NumUnrolled: 51
+loop-unroll.NumUnrolled: 52
 begin_hunk_0_@_ZN3jxl22ComputeBlockL2DistanceERKNS_6Image3IfEES3_RKNS_5PlaneIfEEmm:bb.a
   %i.aa = load ptr, ptr %i.z, align 8, !tbaa !91  ; 2 uses
   call void @llvm.assume(i1 true) [ "align"(ptr %i.aa, i64 64) ]
@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.b
   %i.aq = fcmp ogt float %i.f, 4.500000e+00
   %i.ar = tail call noalias noundef nonnull dereferenceable(1) ptr @_Znwm(i64 noundef 1) #26 ; 5 uses
   store i8 0, ptr %i.ar, align 1, !tbaa !94
-  %i.as = tail call noalias noundef nonnull dereferenceable(2) ptr @_Znwm(i64 noundef 2) #26 ; 8 uses
+  %i.as = tail call noalias noundef nonnull dereferenceable(2) ptr @_Znwm(i64 noundef 2) #26 ; 9 uses
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 1 ; 2 uses
   br i1 %i.aq, label %.lr.ph.i.i.i.i.i.i.i.i.i187.preheader, label %.lr.ph.i.i.i.i.i.i.i.i.i221.preheader
 
@@ -223,20 +223,24 @@ bb.d:                                             ; preds = %bb.b
   %i.ax = load i8, ptr %i.ar, align 1, !tbaa !94, !noalias !651
   store i8 %i.ax, ptr %i.as, align 1, !tbaa !94, !noalias !651
   tail call void @_ZdlPvm(ptr noundef nonnull %i.ar, i64 noundef 1) #25
-  %i.ay = tail call noalias noundef nonnull dereferenceable(4) ptr @_Znwm(i64 noundef 4) #26 ; 5 uses
-  %i.az = getelementptr inbounds nuw i8, ptr %i.ay, i64 2
-  %i.ba = getelementptr inbounds nuw i8, ptr %i.ay, i64 4
-  store i8 7, ptr %i.az, align 1, !tbaa !94
-  %i.bb = getelementptr inbounds nuw i8, ptr %i.ay, i64 3
-  %wide.load = load <2 x i8>, ptr %i.as, align 1, !tbaa !94, !noalias !652
-  store <2 x i8> %wide.load, ptr %i.ay, align 1, !tbaa !94, !noalias !652
+  %i.ay = tail call noalias noundef nonnull dereferenceable(4) ptr @_Znwm(i64 noundef 4) #26 ; 6 uses
+  %11 = getelementptr inbounds nuw i8, ptr %i.ay, i64 2
+  store i8 7, ptr %11, align 1, !tbaa !94
+  %12 = getelementptr inbounds nuw i8, ptr %i.ay, i64 3
+  %i.az = getelementptr inbounds nuw i8, ptr %i.ay, i64 4
+  %i.ba = getelementptr inbounds nuw i8, ptr %i.as, i64 1
+  %13 = load i8, ptr %i.ba, align 1, !tbaa !94, !noalias !652
+  %i.bb = getelementptr inbounds nuw i8, ptr %i.ay, i64 1
+  store i8 %13, ptr %i.bb, align 1, !tbaa !94, !noalias !652
+  %14 = load i8, ptr %i.as, align 1, !tbaa !94, !noalias !652
+  store i8 %14, ptr %i.ay, align 1, !tbaa !94, !noalias !652
   tail call void @_ZdlPvm(ptr noundef nonnull %i.as, i64 noundef 2) #25
   br label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i221.preheader, %.lr.ph.i.i.i.i.i.i.i.i.i187.preheader
   %.sroa.0.0 = phi ptr [ %i.as, %.lr.ph.i.i.i.i.i.i.i.i.i187.preheader ], [ %i.ay, %.lr.ph.i.i.i.i.i.i.i.i.i221.preheader ] ; 18 uses
-  %.sroa.16.0 = phi ptr [ %i.av, %.lr.ph.i.i.i.i.i.i.i.i.i187.preheader ], [ %i.ba, %.lr.ph.i.i.i.i.i.i.i.i.i221.preheader ]
-  %.sink = phi ptr [ %i.au, %.lr.ph.i.i.i.i.i.i.i.i.i187.preheader ], [ %i.bb, %.lr.ph.i.i.i.i.i.i.i.i.i221.preheader ] ; 11 uses
+  %.sroa.16.0 = phi ptr [ %i.av, %.lr.ph.i.i.i.i.i.i.i.i.i187.preheader ], [ %i.az, %.lr.ph.i.i.i.i.i.i.i.i.i221.preheader ]
+  %.sink = phi ptr [ %i.au, %.lr.ph.i.i.i.i.i.i.i.i.i187.preheader ], [ %12, %.lr.ph.i.i.i.i.i.i.i.i.i221.preheader ] ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #23
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %i.a, i8 0, i64 64, i1 false)
   %i.bc = ptrtoint ptr %.sink to i64              ; 2 uses
@@ -639,7 +643,7 @@ bb.a:
   %i.i = load i32, ptr %i.h, align 4, !tbaa !89   ; 2 uses
   %i.j = zext i32 %i.i to i64
   %.not = icmp eq i32 %i.i, 0
-  br i1 %.not, label %._crit_edge84.split, label %.lr.ph83
+  br i1 %.not, label %._crit_edge84, label %.lr.ph83
 
 .lr.ph83:                                         ; preds = %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 40
@@ -651,14 +655,11 @@ bb.a:
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.q = load ptr, ptr %i.o, align 8
   %i.r = load i64, ptr %i.p, align 8
-  br i1 %.not85, label %._crit_edge84.split, label %.lr.ph.preheader
+  br i1 %.not85, label %._crit_edge84, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %.lr.ph83
   %i.s = shl nuw nsw i64 %i.g, 2
   br label %.lr.ph
-
-._crit_edge84.split:                              ; preds = %._crit_edge, %.lr.ph83, %bb.a
-  ret void
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %._crit_edge
   %.05480 = phi i64 [ %i.ce, %._crit_edge ], [ 0, %.lr.ph.preheader ] ; 4 uses
@@ -806,7 +807,10 @@ _ZN3jxl12_GLOBAL__N_114UpsamplerDerivEllll.exit.us.us.us: ; preds = %_ZN3jxl12_G
 ._crit_edge:                                      ; preds = %._crit_edge66.us, %.lr.ph.split.preheader
   %i.ce = add nuw nsw i64 %.05480, 1              ; 2 uses
   %exitcond91.not = icmp eq i64 %i.ce, %i.j
-  br i1 %exitcond91.not, label %._crit_edge84.split, label %.lr.ph, !llvm.loop !730
+  br i1 %exitcond91.not, label %._crit_edge84, label %.lr.ph, !llvm.loop !730
+
+._crit_edge84:                                    ; preds = %._crit_edge, %.lr.ph83, %bb.a
+  ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: write, target_mem: none) uwtable

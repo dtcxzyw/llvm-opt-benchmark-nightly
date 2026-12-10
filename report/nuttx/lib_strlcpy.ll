@@ -15,7 +15,7 @@ declare dso_local ptr @memset(ptr noundef, i32 noundef, i64 noundef) #1
 define dso_local range(i64 -9223372036854775808, 9223372036854775807) i64 @strlcpy(ptr nofree noundef writeonly captures(none) %0, ptr noundef %1, i64 noundef %2) local_unnamed_addr #2 {
 bb.a:
   %.not = icmp eq i64 %2, 0
-  br i1 %.not, label %.thread25, label %.preheader.preheader
+  br i1 %.not, label %.thread25.preheader, label %.preheader.preheader
 
 .preheader.preheader:                             ; preds = %bb.a
   %i.a = add i64 %2, -1                           ; 2 uses
@@ -42,17 +42,21 @@ bb.a:
   %.013.lcssa = phi ptr [ %1, %.preheader.preheader ], [ %i.e, %.preheader ]
   %.011.lcssa = phi ptr [ %0, %.preheader.preheader ], [ %i.b, %.preheader ]
   store i8 0, ptr %.011.lcssa, align 1
+  br label %.thread25.preheader
+
+.thread25.preheader:                              ; preds = %bb.a, %.preheader._crit_edge
+  %.2.ph = phi ptr [ %.013.lcssa, %.preheader._crit_edge ], [ %1, %bb.a ]
   br label %.thread25
 
-.thread25:                                        ; preds = %bb.a, %.preheader._crit_edge
-  %.114.ph28 = phi ptr [ %1, %bb.a ], [ %.013.lcssa, %.preheader._crit_edge ] ; 2 uses
-  %strlen = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.114.ph28)
-  %3 = getelementptr i8, ptr %.114.ph28, i64 %strlen
-  %scevgep = getelementptr i8, ptr %3, i64 1
-  br label %.loopexit
+.thread25:                                        ; preds = %.thread25.preheader, %.thread25
+  %.114.ph28 = phi ptr [ %3, %.thread25 ], [ %.2.ph, %.thread25.preheader ] ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %.114.ph28, i64 1 ; 2 uses
+  %4 = load i8, ptr %.114.ph28, align 1
+  %.not20 = icmp eq i8 %4, 0
+  br i1 %.not20, label %.loopexit, label %.thread25, !llvm.loop !8
 
 .loopexit:                                        ; preds = %.lr.ph, %.thread25
-  %.3 = phi ptr [ %scevgep, %.thread25 ], [ %i.e, %.lr.ph ]
+  %.3 = phi ptr [ %3, %.thread25 ], [ %i.e, %.lr.ph ]
   %i.h = ptrtoint ptr %.3 to i64
   %i.i = ptrtoint ptr %1 to i64
   %i.j = xor i64 %i.i, -1
@@ -60,13 +64,9 @@ bb.a:
   ret i64 %i.k
 }
 
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
-declare i64 @strlen(ptr captures(none)) local_unnamed_addr #3
-
 attributes #0 = { alwaysinline nobuiltin noredzone nounwind optsize uwtable "no-builtin-memcpy" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+rdrnd,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { alwaysinline nobuiltin noredzone nounwind optsize uwtable "no-builtin-memset" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+rdrnd,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #2 = { nofree norecurse noredzone nosync nounwind optsize memory(argmem: readwrite) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+rdrnd,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #3 = { nocallback nofree nosync nounwind willreturn memory(argmem: read) }
 
 !llvm.module.flags = !{!0, !1, !2, !3, !4, !5}
 !llvm.ident = !{!6}
@@ -78,6 +78,7 @@ attributes #3 = { nocallback nofree nosync nounwind willreturn memory(argmem: re
 !4 = !{i32 7, !"uwtable", i32 2}
 !5 = !{i32 7, !"debug-info-assignment-tracking", i1 true}
 !6 = !{!"Ubuntu clang version 24.0.0 (++20260903081701+7ece48b9e5bb-1~exp1~20260903201841.1826)"}
-!7 = distinct !{!7, !8}
-!8 = !{!"llvm.loop.mustprogress"}
+!7 = distinct !{!7, !9}
+!8 = distinct !{!8, !9}
+!9 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

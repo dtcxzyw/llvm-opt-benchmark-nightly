@@ -205,7 +205,7 @@ bb.bi:                                            ; preds = %bb.bh
 .loopexit669:                                     ; preds = %.lr.ph702.preheader, %bb.bg, %bb.bh, %bb.bi
   %.0469 = phi i32 [ %i.hl, %bb.bi ], [ %i.ef, %bb.bh ], [ %i.eg, %bb.bg ], [ %i.eg, %.lr.ph702.preheader ]
   %.0468 = phi i32 [ 0, %bb.bi ], [ 0, %bb.bh ], [ %i.gy, %bb.bg ], [ %i.gy, %.lr.ph702.preheader ] ; 2 uses
-  %.2454 = phi i32 [ %i.hm, %bb.bi ], [ %.1453.lcssa, %bb.bh ], [ %i.gx, %bb.bg ], [ %i.gx, %.lr.ph702.preheader ] ; 2 uses
+  %.2454 = phi i32 [ %i.hm, %bb.bi ], [ %.1453.lcssa, %bb.bh ], [ %i.gx, %bb.bg ], [ %i.gx, %.lr.ph702.preheader ]
   %.0451 = phi i32 [ %i.hj, %bb.bi ], [ %i.hj, %bb.bh ], [ 0, %bb.bg ], [ 0, %.lr.ph702.preheader ] ; 4 uses
   %i.hn = getelementptr inbounds nuw [2 x i8], ptr %.0507, i64 %i.do
   %i.ho = getelementptr inbounds i8, ptr %i.hn, i64 -2
@@ -213,11 +213,9 @@ bb.bi:                                            ; preds = %bb.bh
   %.not571 = icmp eq i32 %i.hp, 0                 ; 2 uses
   %i.hq = zext nneg i32 %.0469 to i64
   %i.hr = zext nneg i32 %i.fo to i64
-  %6 = sub i32 %.0451, %.2454
   br label %bb.bj
 
 bb.bj:                                            ; preds = %bb.by, %.loopexit669
-  %indvars.iv749 = phi i32 [ %indvars.iv.next750, %bb.by ], [ %6, %.loopexit669 ] ; 3 uses
   %indvars.iv = phi i64 [ %indvars.iv.next, %bb.by ], [ %i.hq, %.loopexit669 ] ; 4 uses
   %.0499 = phi ptr [ %.1500, %bb.by ], [ %i.ho, %.loopexit669 ] ; 3 uses
   %.0495 = phi i32 [ %.1496, %bb.by ], [ 0, %.loopexit669 ] ; 2 uses
@@ -380,11 +378,10 @@ bb.bx:                                            ; preds = %bb.bv
 bb.by:                                            ; preds = %bb.bw, %bb.bx
   %indvars.iv.next = add nsw i64 %indvars.iv, -1
   %i.jq = add nsw i32 %.3455, -3
-  %indvars.iv.next750 = add i32 %indvars.iv749, 3
   br label %bb.bj
 
 bb.bz:                                            ; preds = %bb.bx, %bb.bw, %.loopexit
-  %.3455.lcssa = phi i32 [ 0, %bb.bx ], [ %.3455, %bb.bw ], [ %.3455, %.loopexit ] ; 7 uses
+  %.3455.lcssa = phi i32 [ 0, %bb.bx ], [ %.3455, %bb.bw ], [ %.3455, %.loopexit ] ; 8 uses
   %.2501 = phi ptr [ %.1500, %bb.bx ], [ %.1500, %bb.bw ], [ %i.jk, %.loopexit ] ; 3 uses
   %.2497 = phi i32 [ %.1496, %bb.bx ], [ %.1496, %bb.bw ], [ %i.jj, %.loopexit ] ; 2 uses
   %.4490 = phi i32 [ %.3489, %bb.bx ], [ %.3489, %bb.bw ], [ %.2488, %.loopexit ]
@@ -429,7 +426,8 @@ bb.cf:                                            ; preds = %bb.cd
   br i1 %or.cond799, label %.lr.ph715.preheader, label %.thread620
 
 .lr.ph715.preheader:                              ; preds = %bb.cf
-  %wide.trip.count = zext i32 %indvars.iv749 to i64
+  %6 = sub i32 %.0451, %.3455.lcssa               ; 2 uses
+  %wide.trip.count = zext i32 %6 to i64
   br label %.lr.ph715
 
 .lr.ph715:                                        ; preds = %.lr.ph715.preheader, %bb.cg
@@ -459,7 +457,7 @@ bb.cg:                                            ; preds = %.lr.ph715
 
 ._crit_edge716:                                   ; preds = %bb.cg, %._crit_edge716.split.loop.exit793
   %.4456.lcssa = phi i32 [ %.4456713, %._crit_edge716.split.loop.exit793 ], [ %.0451, %bb.cg ] ; 2 uses
-  %.0432.lcssa = phi i32 [ %i.kl, %._crit_edge716.split.loop.exit793 ], [ %indvars.iv749, %bb.cg ] ; 2 uses
+  %.0432.lcssa = phi i32 [ %i.kl, %._crit_edge716.split.loop.exit793 ], [ %6, %bb.cg ] ; 2 uses
   %.not581 = icmp eq i32 %.0432.lcssa, 0
   br i1 %.not581, label %.thread620, label %bb.ch
 

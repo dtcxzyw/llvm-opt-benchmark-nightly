@@ -205,7 +205,7 @@ bb.ax:                                            ; preds = %bb.aw
 
 ._crit_edge170.i.i:                               ; preds = %bb.au, %.thread.i.i
   %i.hq = phi ptr [ null, %.thread.i.i ], [ %i.hl, %bb.au ]
-  %.lcssa158.i.i = phi i64 [ 0, %.thread.i.i ], [ %i.gx, %bb.au ] ; 5 uses
+  %.lcssa158.i.i = phi i64 [ 0, %.thread.i.i ], [ %i.gx, %bb.au ] ; 6 uses
   %i.hr = sub i64 %i.gl, %.lcssa158.i.i           ; 3 uses
   %i.hs = getelementptr inbounds nuw i8, ptr %i.co, i64 32 ; 2 uses
   store i64 %i.hr, ptr %i.hs, align 8, !tbaa !121
@@ -227,29 +227,33 @@ bb.ay:                                            ; preds = %._crit_edge170.i.i
   %.not196.i.i = icmp eq i64 %i.gl, 0
   %.not197.i.i = icmp eq i64 %.lcssa158.i.i, 0
   %or.cond227.i.i = or i1 %.not196.i.i, %.not197.i.i
-  br i1 %or.cond227.i.i, label %._crit_edge181.i.i, label %.preheader.us.i.i
+  br i1 %or.cond227.i.i, label %._crit_edge181.i.i, label %.preheader.us.i.preheader.i
 
-.preheader.us.i.i:                                ; preds = %.preheader152.i.i, %bb.bb
-  %i.hx = phi i64 [ %i.ie, %bb.bb ], [ 0, %.preheader152.i.i ] ; 2 uses
-  %.2180.us.i.i = phi i32 [ %i.id, %bb.bb ], [ 0, %.preheader152.i.i ]
+.preheader.us.i.preheader.i:                      ; preds = %.preheader152.i.i
+  %4 = add nuw nsw i64 %.lcssa158.i.i, 4294967295
+  %5 = and i64 %4, 4294967295
+  %6 = add nuw nsw i64 %5, 1
+  br label %.preheader.us.i.i
+
+.preheader.us.i.i:                                ; preds = %bb.bb, %.preheader.us.i.preheader.i
+  %i.hx = phi i64 [ %i.ie, %bb.bb ], [ 0, %.preheader.us.i.preheader.i ] ; 2 uses
+  %.2180.us.i.i = phi i32 [ %i.id, %bb.bb ], [ 0, %.preheader.us.i.preheader.i ]
   br label %bb.ba
 
 bb.az:                                            ; preds = %bb.ba
-  %4 = add i32 %.0174.us.i.i, 1                   ; 2 uses
-  %5 = zext i32 %4 to i64                         ; 3 uses
-  %6 = icmp samesign ugt i64 %.lcssa158.i.i, %5
-  br i1 %6, label %bb.ba, label %._crit_edge176.us.i.i, !llvm.loop !253
+  %indvars.iv.next = add nuw nsw i64 %i.hy, 1     ; 2 uses
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %.lcssa158.i.i
+  br i1 %exitcond.not, label %._crit_edge176.us.i.i, label %bb.ba, !llvm.loop !253
 
 bb.ba:                                            ; preds = %bb.az, %.preheader.us.i.i
-  %i.hy = phi i64 [ 0, %.preheader.us.i.i ], [ %5, %bb.az ] ; 2 uses
-  %.0174.us.i.i = phi i32 [ 0, %.preheader.us.i.i ], [ %4, %bb.az ]
+  %i.hy = phi i64 [ %indvars.iv.next, %bb.az ], [ 0, %.preheader.us.i.i ] ; 3 uses
   %i.hz = getelementptr inbounds nuw [16 x i8], ptr %i.hq, i64 %i.hy
   %i.ia = load i64, ptr %i.hz, align 8, !tbaa !132
   %i.ib = icmp eq i64 %i.ia, %i.hx
   br i1 %i.ib, label %._crit_edge176.us.i.i, label %bb.az
 
 ._crit_edge176.us.i.i:                            ; preds = %bb.ba, %bb.az
-  %.lcssa.us.i.i = phi i64 [ %i.hy, %bb.ba ], [ %5, %bb.az ]
+  %.lcssa.us.i.i = phi i64 [ %i.hy, %bb.ba ], [ %6, %bb.az ]
   %i.ic = icmp eq i64 %.lcssa158.i.i, %.lcssa.us.i.i
   br i1 %i.ic, label %._crit_edge181.i.i, label %bb.bb
 

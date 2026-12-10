@@ -205,7 +205,6 @@ bb.by:                                            ; preds = %bb.bx, %bb.bw
   br label %bb.bz
 
 bb.bz:                                            ; preds = %bb.bz, %.preheader
-  %indvars.iv305 = phi i32 [ %indvars.iv.next306, %bb.bz ], [ 0, %.preheader ] ; 2 uses
   %indvars.iv302 = phi i64 [ %indvars.iv.next303, %bb.bz ], [ %i.wf, %.preheader ] ; 4 uses
   %i.wg = getelementptr inbounds [4 x i8], ptr %i.q, i64 %indvars.iv302
   %i.wh = load i32, ptr %i.wg, align 4, !tbaa !23 ; 4 uses
@@ -213,17 +212,16 @@ bb.bz:                                            ; preds = %bb.bz, %.preheader
   %i.wj = icmp sle i64 %indvars.iv302, %i.vn
   %i.wk = and i1 %i.wj, %i.wi
   %indvars.iv.next303 = add nsw i64 %indvars.iv302, 1
-  %indvars.iv.next306 = add nuw i32 %indvars.iv305, 1
   br i1 %i.wk, label %bb.bz, label %bb.ca, !llvm.loop !610
 
 bb.ca:                                            ; preds = %bb.bz
   %i.wl = trunc nsw i64 %indvars.iv302 to i32     ; 3 uses
-  %i.wm = sub nsw i32 %i.wl, %.0125262            ; 3 uses
+  %i.wm = sub nsw i32 %i.wl, %.0125262            ; 4 uses
   %i.wn = icmp sgt i32 %i.wm, 15
   br i1 %i.wn, label %.lr.ph.preheader, label %bb.cd
 
 .lr.ph.preheader:                                 ; preds = %bb.ca
-  %i.wo = lshr i32 %indvars.iv305, 4
+  %i.wo = lshr i32 %i.wm, 4
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %_ZL20stbiw__jpg_writeBitsP19stbi__write_contextPiS1_PKt.exit188

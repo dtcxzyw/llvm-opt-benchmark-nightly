@@ -205,7 +205,8 @@ iter.check237:                                    ; preds = %._crit_edge.i.i, %.
   %storemerge = phi ptr [ null, %bb.c ], [ %i.t, %._crit_edge.thread.i.i ], [ %i.t, %._crit_edge.i.i ] ; 13 uses
   store i64 %i.gq, ptr %i.m, align 8, !tbaa !76
   store ptr %storemerge, ptr %i.l, align 8, !tbaa !75
-  %min.iters.check221 = icmp ult i64 %i.gq, 4
+  %12 = add i64 %i.go, 1                          ; 7 uses
+  %min.iters.check221 = icmp ult i64 %12, 4
   %storemerge220 = ptrtoaddr ptr %storemerge to i64
   %i.bt = sub i64 %i.i, %storemerge220
   %diff.check223 = icmp ugt i64 %i.bt, -128
@@ -213,12 +214,12 @@ iter.check237:                                    ; preds = %._crit_edge.i.i, %.
   br i1 %or.cond251, label %vec.epilog.scalar.ph239.preheader, label %vector.main.loop.iter.check224
 
 vector.main.loop.iter.check224:                   ; preds = %iter.check237
-  %min.iters.check225 = icmp ult i64 %i.gq, 32
+  %min.iters.check225 = icmp ult i64 %12, 32
   br i1 %min.iters.check225, label %vec.epilog.ph241, label %vector.ph226
 
 vector.ph226:                                     ; preds = %vector.main.loop.iter.check224
-  %i.bu = and i64 %i.gq, 28
-  %n.vec227 = and i64 %i.gq, -32                  ; 4 uses
+  %i.bu = and i64 %12, 28
+  %n.vec227 = and i64 %12, -32                    ; 4 uses
   br label %vector.body228
 
 vector.body228:                                   ; preds = %vector.ph226, %vector.body228
@@ -244,7 +245,7 @@ vector.body228:                                   ; preds = %vector.ph226, %vect
   br i1 %i.cd, label %middle.block235, label %vector.body228, !llvm.loop !467
 
 middle.block235:                                  ; preds = %vector.body228
-  %cmp.n236 = icmp eq i64 %i.gq, %n.vec227
+  %cmp.n236 = icmp eq i64 %12, %n.vec227
   br i1 %cmp.n236, label %.loopexit, label %vec.epilog.iter.check238
 
 vec.epilog.iter.check238:                         ; preds = %middle.block235
@@ -253,7 +254,7 @@ vec.epilog.iter.check238:                         ; preds = %middle.block235
 
 vec.epilog.ph241:                                 ; preds = %vector.main.loop.iter.check224, %vec.epilog.iter.check238
   %vec.epilog.resume.val242 = phi i64 [ %n.vec227, %vec.epilog.iter.check238 ], [ 0, %vector.main.loop.iter.check224 ]
-  %n.vec243 = and i64 %i.gq, -4                   ; 3 uses
+  %n.vec243 = and i64 %12, -4                     ; 3 uses
   br label %vec.epilog.vector.body244
 
 vec.epilog.vector.body244:                        ; preds = %vec.epilog.vector.body244, %vec.epilog.ph241
@@ -267,15 +268,15 @@ vec.epilog.vector.body244:                        ; preds = %vec.epilog.vector.b
   br i1 %i.cg, label %vec.epilog.middle.block248, label %vec.epilog.vector.body244, !llvm.loop !468
 
 vec.epilog.middle.block248:                       ; preds = %vec.epilog.vector.body244
-  %cmp.n249 = icmp eq i64 %i.gq, %n.vec243
+  %cmp.n249 = icmp eq i64 %12, %n.vec243
   br i1 %cmp.n249, label %.loopexit, label %vec.epilog.scalar.ph239.preheader
 
 vec.epilog.scalar.ph239.preheader:                ; preds = %iter.check237, %vec.epilog.iter.check238, %vec.epilog.middle.block248
   %.09.i.ph = phi i64 [ 0, %iter.check237 ], [ %n.vec227, %vec.epilog.iter.check238 ], [ %n.vec243, %vec.epilog.middle.block248 ] ; 4 uses
-  %reass.sub = sub i64 %i.go, %.09.i.ph
-  %12 = add i64 %reass.sub, 1
+  %13 = add i64 %i.go, 1
+  %14 = sub i64 %13, %.09.i.ph
   %i.ch = sub i64 %i.go, %.09.i.ph
-  %xtraiter265 = and i64 %12, 7                   ; 2 uses
+  %xtraiter265 = and i64 %14, 7                   ; 2 uses
   %lcmp.mod266.not = icmp eq i64 %xtraiter265, 0
   br i1 %lcmp.mod266.not, label %vec.epilog.scalar.ph239.prol.loopexit, label %vec.epilog.scalar.ph239.prol
 
@@ -550,10 +551,10 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 _ZN4pstd3pmr21polymorphic_allocatorIfE17deallocate_objectIfEEvPT_m.exit.i.i: ; preds = %._crit_edge.i.i65, %._crit_edge.thread.i.i64, %bb.g, %bb.f
   %i.gm = phi ptr [ %i.dy, %bb.f ], [ %i.dy, %bb.g ], [ %.0.i.i.i.i.i, %._crit_edge.thread.i.i64 ], [ %.0.i.i.i.i.i, %._crit_edge.i.i65 ] ; 18 uses
   %i.gn = phi i64 [ %spec.select.i112123, %bb.f ], [ %spec.select.i112123, %bb.g ], [ %spec.select.i, %._crit_edge.thread.i.i64 ], [ 4, %._crit_edge.i.i65 ] ; 4 uses
-  %i.go = phi i64 [ %.pre2.pre.i116122, %bb.f ], [ %spec.select.i112123, %bb.g ], [ %spec.select.i112123, %._crit_edge.thread.i.i64 ], [ 0, %._crit_edge.i.i65 ] ; 5 uses
+  %i.go = phi i64 [ %.pre2.pre.i116122, %bb.f ], [ %spec.select.i112123, %bb.g ], [ %spec.select.i112123, %._crit_edge.thread.i.i64 ], [ 0, %._crit_edge.i.i65 ] ; 6 uses
   %i.gp = getelementptr inbounds nuw [4 x i8], ptr %i.gm, i64 %i.go
   store float %i.ee, ptr %i.gp, align 4, !tbaa !86
-  %i.gq = add i64 %i.go, 1                        ; 14 uses
+  %i.gq = add i64 %i.go, 1                        ; 7 uses
   %i.gr = add nuw nsw i32 %.038124, 1             ; 2 uses
   %exitcond.not = icmp eq i32 %i.gr, 500
   br i1 %exitcond.not, label %bb.e, label %bb.f, !llvm.loop !478
@@ -956,7 +957,8 @@ iter.check246:                                    ; preds = %._crit_edge.i.i, %.
   %storemerge = phi ptr [ null, %bb.c ], [ %i.t, %._crit_edge.thread.i.i ], [ %i.t, %._crit_edge.i.i ] ; 13 uses
   store i64 %i.gz, ptr %i.m, align 8, !tbaa !76
   store ptr %storemerge, ptr %i.l, align 8, !tbaa !75
-  %min.iters.check230 = icmp ult i64 %i.gz, 4
+  %12 = add i64 %i.gx, 1                          ; 7 uses
+  %min.iters.check230 = icmp ult i64 %12, 4
   %storemerge229 = ptrtoaddr ptr %storemerge to i64
   %i.bt = sub i64 %i.i, %storemerge229
   %diff.check232 = icmp ugt i64 %i.bt, -128
@@ -964,12 +966,12 @@ iter.check246:                                    ; preds = %._crit_edge.i.i, %.
   br i1 %or.cond260, label %vec.epilog.scalar.ph248.preheader, label %vector.main.loop.iter.check233
 
 vector.main.loop.iter.check233:                   ; preds = %iter.check246
-  %min.iters.check234 = icmp ult i64 %i.gz, 32
+  %min.iters.check234 = icmp ult i64 %12, 32
   br i1 %min.iters.check234, label %vec.epilog.ph250, label %vector.ph235
 
 vector.ph235:                                     ; preds = %vector.main.loop.iter.check233
-  %i.bu = and i64 %i.gz, 28
-  %n.vec236 = and i64 %i.gz, -32                  ; 4 uses
+  %i.bu = and i64 %12, 28
+  %n.vec236 = and i64 %12, -32                    ; 4 uses
   br label %vector.body237
 
 vector.body237:                                   ; preds = %vector.ph235, %vector.body237
@@ -995,7 +997,7 @@ vector.body237:                                   ; preds = %vector.ph235, %vect
   br i1 %i.cd, label %middle.block244, label %vector.body237, !llvm.loop !487
 
 middle.block244:                                  ; preds = %vector.body237
-  %cmp.n245 = icmp eq i64 %i.gz, %n.vec236
+  %cmp.n245 = icmp eq i64 %12, %n.vec236
   br i1 %cmp.n245, label %.loopexit, label %vec.epilog.iter.check247
 
 vec.epilog.iter.check247:                         ; preds = %middle.block244
@@ -1004,7 +1006,7 @@ vec.epilog.iter.check247:                         ; preds = %middle.block244
 
 vec.epilog.ph250:                                 ; preds = %vector.main.loop.iter.check233, %vec.epilog.iter.check247
   %vec.epilog.resume.val251 = phi i64 [ %n.vec236, %vec.epilog.iter.check247 ], [ 0, %vector.main.loop.iter.check233 ]
-  %n.vec252 = and i64 %i.gz, -4                   ; 3 uses
+  %n.vec252 = and i64 %12, -4                     ; 3 uses
   br label %vec.epilog.vector.body253
 
 vec.epilog.vector.body253:                        ; preds = %vec.epilog.vector.body253, %vec.epilog.ph250
@@ -1018,15 +1020,15 @@ vec.epilog.vector.body253:                        ; preds = %vec.epilog.vector.b
   br i1 %i.cg, label %vec.epilog.middle.block257, label %vec.epilog.vector.body253, !llvm.loop !488
 
 vec.epilog.middle.block257:                       ; preds = %vec.epilog.vector.body253
-  %cmp.n258 = icmp eq i64 %i.gz, %n.vec252
+  %cmp.n258 = icmp eq i64 %12, %n.vec252
   br i1 %cmp.n258, label %.loopexit, label %vec.epilog.scalar.ph248.preheader
 
 vec.epilog.scalar.ph248.preheader:                ; preds = %iter.check246, %vec.epilog.iter.check247, %vec.epilog.middle.block257
   %.09.i.ph = phi i64 [ 0, %iter.check246 ], [ %n.vec236, %vec.epilog.iter.check247 ], [ %n.vec252, %vec.epilog.middle.block257 ] ; 4 uses
-  %reass.sub = sub i64 %i.gx, %.09.i.ph
-  %12 = add i64 %reass.sub, 1
+  %13 = add i64 %i.gx, 1
+  %14 = sub i64 %13, %.09.i.ph
   %i.ch = sub i64 %i.gx, %.09.i.ph
-  %xtraiter273 = and i64 %12, 7                   ; 2 uses
+  %xtraiter273 = and i64 %14, 7                   ; 2 uses
   %lcmp.mod274.not = icmp eq i64 %xtraiter273, 0
   br i1 %lcmp.mod274.not, label %vec.epilog.scalar.ph248.prol.loopexit, label %vec.epilog.scalar.ph248.prol
 
@@ -1310,10 +1312,10 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 _ZN4pstd3pmr21polymorphic_allocatorIfE17deallocate_objectIfEEvPT_m.exit.i.i: ; preds = %._crit_edge.i.i69, %._crit_edge.thread.i.i68, %bb.g, %bb.f
   %i.gv = phi ptr [ %i.ea, %bb.f ], [ %i.ea, %bb.g ], [ %.0.i.i.i.i.i, %._crit_edge.thread.i.i68 ], [ %.0.i.i.i.i.i, %._crit_edge.i.i69 ] ; 18 uses
   %i.gw = phi i64 [ %spec.select.i121132, %bb.f ], [ %spec.select.i121132, %bb.g ], [ %spec.select.i, %._crit_edge.thread.i.i68 ], [ 4, %._crit_edge.i.i69 ] ; 4 uses
-  %i.gx = phi i64 [ %.pre2.pre.i125131, %bb.f ], [ %spec.select.i121132, %bb.g ], [ %spec.select.i121132, %._crit_edge.thread.i.i68 ], [ 0, %._crit_edge.i.i69 ] ; 5 uses
+  %i.gx = phi i64 [ %.pre2.pre.i125131, %bb.f ], [ %spec.select.i121132, %bb.g ], [ %spec.select.i121132, %._crit_edge.thread.i.i68 ], [ 0, %._crit_edge.i.i69 ] ; 6 uses
   %i.gy = getelementptr inbounds nuw [4 x i8], ptr %i.gv, i64 %i.gx
   store float %i.en, ptr %i.gy, align 4, !tbaa !86
-  %i.gz = add i64 %i.gx, 1                        ; 14 uses
+  %i.gz = add i64 %i.gx, 1                        ; 7 uses
   %i.ha = add nuw nsw i32 %.041133, 1             ; 2 uses
   %exitcond.not = icmp eq i32 %i.ha, 500
   br i1 %exitcond.not, label %bb.e, label %bb.f, !llvm.loop !496

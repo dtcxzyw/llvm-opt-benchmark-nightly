@@ -205,7 +205,7 @@ bb.a:
   br label %.preheader71
 
 .preheader71:                                     ; preds = %.preheader71.lr.ph, %._crit_edge91
-  %.04493 = phi i32 [ 0, %.preheader71.lr.ph ], [ %i.am, %._crit_edge91 ] ; 13 uses
+  %.04493 = phi i32 [ 0, %.preheader71.lr.ph ], [ %i.am, %._crit_edge91 ] ; 12 uses
   %.04592 = phi i32 [ 0, %.preheader71.lr.ph ], [ %i.au, %._crit_edge91 ] ; 2 uses
   %i.s = icmp ult i32 %.04592, %i.k
   br i1 %i.s, label %.lr.ph, label %.thread
@@ -222,7 +222,7 @@ bb.a:
   br i1 %i.w, label %.lr.ph.i, label %_ZL31findEqualityWithNonZeroAfterRowRN4mlir10presburger15IntegerRelationEjj.exit.thread
 
 .lr.ph.i:                                         ; preds = %.lr.ph.split, %bb.b
-  %.0810.i = phi i32 [ %i.ai, %bb.b ], [ %.04493, %.lr.ph.split ] ; 4 uses
+  %.0810.i = phi i32 [ %i.ai, %bb.b ], [ %.04493, %.lr.ph.split ] ; 5 uses
   %i.x = load i32, ptr %i.o, align 8, !tbaa !71
   %i.y = mul i32 %i.x, %.0810.i
   %i.z = add i32 %i.y, %.14677
@@ -262,6 +262,7 @@ bb.c:                                             ; preds = %_ZL31findEqualityWi
   br label %.thread67
 
 .thread67:                                        ; preds = %bb.c, %_ZL31findEqualityWithNonZeroAfterRowRN4mlir10presburger15IntegerRelationEjj.exit
+  %.sroa.0.3 = phi i32 [ %.04493, %bb.c ], [ %.0810.i, %_ZL31findEqualityWithNonZeroAfterRowRN4mlir10presburger15IntegerRelationEjj.exit ] ; 2 uses
   %i.am = add nuw i32 %.04493, 1                  ; 4 uses
   %i.an = icmp ult i32 %i.am, %i.m
   br i1 %i.an, label %.lr.ph87, label %._crit_edge
@@ -273,7 +274,7 @@ bb.c:                                             ; preds = %_ZL31findEqualityWi
 
 .lr.ph87:                                         ; preds = %.thread67, %_ZN4llvm12DynamicAPIntD2Ev.exit49
   %.04286 = phi i32 [ %i.at, %_ZN4llvm12DynamicAPIntD2Ev.exit49 ], [ %i.am, %.thread67 ] ; 3 uses
-  call fastcc void @_ZL23eliminateFromConstraintPN4mlir10presburger15IntegerRelationEjjjjb(ptr noundef %0, i32 noundef %.04286, i32 noundef %.04493, i32 noundef %.14677, i32 noundef 0, i1 noundef zeroext true)
+  call fastcc void @_ZL23eliminateFromConstraintPN4mlir10presburger15IntegerRelationEjjjjb(ptr noundef %0, i32 noundef %.04286, i32 noundef %.sroa.0.3, i32 noundef %.14677, i32 noundef 0, i1 noundef zeroext true)
   call void @_ZN4mlir10presburger9IntMatrix12normalizeRowEj(ptr dead_on_unwind nonnull writable sret(%"class.llvm::DynamicAPInt") align 8 %1, ptr noundef nonnull align 8 dereferenceable(288) %i.l, i32 noundef %.04286) #17
   %i.ap = load i32, ptr %i.p, align 8, !tbaa !72  ; 2 uses
   %.not69 = icmp eq i32 %i.ap, 0
@@ -305,7 +306,7 @@ _ZN4llvm12DynamicAPIntD2Ev.exit49:                ; preds = %bb.f, %bb.e, %bb.d,
 
 .lr.ph90:                                         ; preds = %._crit_edge, %_ZN4llvm12DynamicAPIntD2Ev.exit
   %.04188 = phi i32 [ %i.az, %_ZN4llvm12DynamicAPIntD2Ev.exit ], [ 0, %._crit_edge ] ; 3 uses
-  call fastcc void @_ZL23eliminateFromConstraintPN4mlir10presburger15IntegerRelationEjjjjb(ptr noundef %0, i32 noundef %.04188, i32 noundef %.04493, i32 noundef %.14677, i32 noundef %.14677, i1 noundef zeroext false)
+  call fastcc void @_ZL23eliminateFromConstraintPN4mlir10presburger15IntegerRelationEjjjjb(ptr noundef %0, i32 noundef %.04188, i32 noundef %.sroa.0.3, i32 noundef %.14677, i32 noundef %.14677, i1 noundef zeroext false)
   call void @_ZN4mlir10presburger9IntMatrix12normalizeRowEj(ptr dead_on_unwind nonnull writable sret(%"class.llvm::DynamicAPInt") align 8 %2, ptr noundef nonnull align 8 dereferenceable(288) %i.q, i32 noundef %.04188) #17
   %i.av = load i32, ptr %i.r, align 8, !tbaa !72  ; 2 uses
   %.not = icmp eq i32 %i.av, 0

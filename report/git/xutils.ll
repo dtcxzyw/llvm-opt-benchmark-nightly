@@ -204,7 +204,8 @@ bb.i:                                             ; preds = %.critedge2.us.us.th
 .lr.ph92.split.us.split:                          ; preds = %.lr.ph92.split.us, %bb.j
   %i.aw = phi i8 [ %i.bd, %bb.j ], [ %i.l, %.lr.ph92.split.us ]
   %.0517491.us = phi i64 [ %.3.us99, %bb.j ], [ 5381, %.lr.ph92.split.us ] ; 7 uses
-  %.0507590.us = phi ptr [ %i.dl, %bb.j ], [ %i.b, %.lr.ph92.split.us ] ; 6 uses
+  %.0507590.us = phi ptr [ %i.dl, %bb.j ], [ %i.b, %.lr.ph92.split.us ] ; 7 uses
+  %.0507590.us211 = ptrtoaddr ptr %.0507590.us to i64 ; 2 uses
   %i.ax = zext i8 %i.aw to i64                    ; 2 uses
   %i.ay = getelementptr inbounds nuw i8, ptr @sane_ctype, i64 %i.ax
   %i.az = load i8, ptr %i.ay, align 1, !tbaa !21
@@ -225,13 +226,11 @@ bb.j:                                             ; preds = %.loopexit.us
 .preheader66.us:                                  ; preds = %.lr.ph185
   %i.be = getelementptr inbounds nuw i8, ptr %i.bg, i64 1 ; 2 uses
   %i.bf = icmp ult ptr %i.be, %1
-  %indvar.next = add i64 %indvar, 1
   br i1 %i.bf, label %.lr.ph185, label %.loopexit.us, !llvm.loop !55
 
 .lr.ph185:                                        ; preds = %.preheader66.us.preheader, %.preheader66.us
-  %indvar = phi i64 [ %indvar.next, %.preheader66.us ], [ 0, %.preheader66.us.preheader ] ; 3 uses
   %i.bg = phi ptr [ %i.be, %.preheader66.us ], [ %i.bb, %.preheader66.us.preheader ] ; 4 uses
-  %.1.us184 = phi ptr [ %i.bg, %.preheader66.us ], [ %.0507590.us, %.preheader66.us.preheader ] ; 5 uses
+  %.1.us184 = phi ptr [ %i.bg, %.preheader66.us ], [ %.0507590.us, %.preheader66.us.preheader ] ; 6 uses
   %i.bh = load i8, ptr %i.bg, align 1, !tbaa !21  ; 2 uses
   %i.bi = zext i8 %i.bh to i64
   %i.bj = getelementptr inbounds nuw i8, ptr @sane_ctype, i64 %i.bi
@@ -243,6 +242,7 @@ bb.j:                                             ; preds = %.loopexit.us
   br i1 %or.cond65.us, label %.critedge2.us, label %.preheader66.us, !llvm.loop !55
 
 .critedge2.us:                                    ; preds = %.lr.ph185
+  %.1.us184.lcssa210 = ptrtoaddr ptr %.1.us184 to i64 ; 2 uses
   %or.cond.us = or i1 %i.i, %.not61.us
   br i1 %or.cond.us, label %bb.l, label %bb.k
 
@@ -255,8 +255,10 @@ bb.l:                                             ; preds = %.critedge2.us
   br i1 %.not61.us, label %.loopexit.us, label %.lr.ph.us.preheader
 
 .lr.ph.us.preheader:                              ; preds = %bb.l
-  %i.bo = add i64 %indvar, 1
-  %xtraiter = and i64 %i.bo, 7                    ; 2 uses
+  %i.bo = add i64 %.1.us184.lcssa210, 1
+  %3 = sub i64 %i.bo, %.0507590.us211
+  %4 = sub i64 %.1.us184.lcssa210, %.0507590.us211
+  %xtraiter = and i64 %3, 7                       ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.us.prol.loopexit, label %.lr.ph.us.prol
 
@@ -277,7 +279,7 @@ bb.l:                                             ; preds = %.critedge2.us
   %.lcssa202.unr = phi i64 [ poison, %.lr.ph.us.preheader ], [ %i.bs, %.lr.ph.us.prol ]
   %.073.us.unr = phi ptr [ %.0507590.us, %.lr.ph.us.preheader ], [ %i.bt, %.lr.ph.us.prol ]
   %.15272.us.unr = phi i64 [ %.0517491.us, %.lr.ph.us.preheader ], [ %i.bs, %.lr.ph.us.prol ]
-  %i.bu = icmp ult i64 %indvar, 7
+  %i.bu = icmp ult i64 %4, 7
   br i1 %i.bu, label %.loopexit.us, label %.lr.ph.us
 
 .lr.ph.us:                                        ; preds = %.lr.ph.us.prol.loopexit, %.lr.ph.us

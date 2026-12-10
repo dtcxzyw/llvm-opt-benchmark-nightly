@@ -204,8 +204,7 @@ _ZN7CaDiCaL8Internal6frozenEi.exit.thread:        ; preds = %bb.a, %_ZN7CaDiCaL8
   %i.v = getelementptr inbounds nuw [24 x i8], ptr %i.u, i64 %i.t ; 3 uses
   %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 8
   %i.x = load ptr, ptr %i.w, align 8, !tbaa !187  ; 2 uses
-  %i.y = load ptr, ptr %i.v, align 8, !tbaa !187  ; 4 uses
-  %3 = ptrtoaddr ptr %i.y to i64
+  %i.y = load ptr, ptr %i.v, align 8, !tbaa !187  ; 2 uses
   %.not146177 = icmp eq ptr %i.y, %i.x
   br i1 %.not146177, label %.loopexit150.thread, label %.lr.ph180
 
@@ -218,9 +217,8 @@ _ZN7CaDiCaL8Internal6frozenEi.exit.thread:        ; preds = %bb.a, %_ZN7CaDiCaL8
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph180, %.loopexit
-  %indvar = phi i64 [ 0, %.lr.ph180 ], [ %indvar.next, %.loopexit ] ; 2 uses
   %.084179 = phi i8 [ 1, %.lr.ph180 ], [ %.2.ph, %.loopexit ] ; 4 uses
-  %.sroa.0128.0178 = phi ptr [ %i.y, %.lr.ph180 ], [ %i.ec, %.loopexit ] ; 4 uses
+  %.sroa.0128.0178 = phi ptr [ %i.y, %.lr.ph180 ], [ %i.ec, %.loopexit ] ; 6 uses
   %i.ae = load ptr, ptr %.sroa.0128.0178, align 8, !tbaa !167 ; 4 uses
   %i.af = getelementptr inbounds nuw i8, ptr %i.ae, i64 8
   %i.ag = load i32, ptr %i.af, align 8
@@ -472,18 +470,16 @@ bb.u:                                             ; preds = %_ZNSt6vectorIiSaIiE
 
 .lr.ph185.preheader:                              ; preds = %bb.u
   %i.dw = ptrtoaddr ptr %i.dv to i64
-  %4 = add i64 %3, -8
-  %5 = shl i64 %indvar, 3                         ; 2 uses
-  %i.dx = add i64 %5, %4
+  %.sroa.0128.0178.lcssa193 = ptrtoaddr ptr %.sroa.0128.0178 to i64
+  %i.dx = add i64 %.sroa.0128.0178.lcssa193, -8
   %i.dy = sub i64 %i.dx, %i.dw                    ; 2 uses
   %i.dz = lshr i64 %i.dy, 3
-  %i.ea = mul i64 %i.dz, -8                       ; 2 uses
+  %i.ea = mul i64 %i.dz, -8
   %scevgep = getelementptr i8, ptr %.sroa.0128.0178, i64 %i.ea
-  %6 = getelementptr i8, ptr %i.y, i64 %5
-  %scevgep195 = getelementptr i8, ptr %6, i64 -8
-  %scevgep196 = getelementptr i8, ptr %scevgep195, i64 %i.ea
-  %7 = and i64 %i.dy, -8
-  %i.eb = add i64 %7, 8
+  %3 = and i64 %i.dy, -8                          ; 2 uses
+  %4 = sub nuw nsw i64 -8, %3
+  %scevgep196 = getelementptr i8, ptr %.sroa.0128.0178, i64 %4
+  %i.eb = add i64 %3, 8
   tail call void @llvm.memmove.p0.p0.i64(ptr align 8 %scevgep, ptr align 8 %scevgep196, i64 %i.eb, i1 false), !tbaa !167
   br label %.loopexit150.thread243
 
@@ -495,7 +491,6 @@ bb.u:                                             ; preds = %_ZNSt6vectorIiSaIiE
   %.2.ph = phi i8 [ 0, %_ZNSt6vectorIiSaIiEE6resizeEm.exit ], [ 0, %bb.l ], [ %.084179, %bb.b ], [ 0, %.critedge.thread ], [ %.084179, %bb.d ] ; 2 uses
   %i.ec = getelementptr inbounds nuw i8, ptr %.sroa.0128.0178, i64 8 ; 2 uses
   %.not146 = icmp eq ptr %i.ec, %i.x
-  %indvar.next = add i64 %indvar, 1
   br i1 %.not146, label %.loopexit150, label %bb.b, !llvm.loop !240
 
 .loopexit150:                                     ; preds = %.loopexit

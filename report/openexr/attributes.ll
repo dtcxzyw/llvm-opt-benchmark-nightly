@@ -205,7 +205,7 @@ bb.al:                                            ; preds = %.lr.ph.i
 
 .lr.ph60.preheader.i:                             ; preds = %bb.al
   %i.ei = shl nuw nsw i64 %indvars.iv.i, 3
-  %scevgep.i = getelementptr nuw i8, ptr %i.dw, i64 %i.ei ; 2 uses
+  %scevgep.i = getelementptr i8, ptr %i.dw, i64 %i.ei ; 2 uses
   %scevgep70.i = getelementptr i8, ptr %scevgep.i, i64 8
   %i.ej = add nsw i32 %i.dv, -2
   %i.ek = sub i32 %i.ej, %i.ef
@@ -608,7 +608,7 @@ bb.f:                                             ; preds = %bb.d
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.g
-  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.g ] ; 6 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.g ] ; 5 uses
   %i.k = getelementptr inbounds nuw [8 x i8], ptr %i.i, i64 %indvars.iv
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !29
   %i.m = icmp eq ptr %i.l, %2
@@ -627,7 +627,7 @@ bb.g:                                             ; preds = %.lr.ph
 
 bb.h:                                             ; preds = %.lr.ph
   %i.q = getelementptr inbounds nuw [8 x i8], ptr %i.i, i64 %indvars.iv
-  %i.r = trunc nuw nsw i64 %indvars.iv to i32
+  %i.r = trunc nuw nsw i64 %indvars.iv to i32     ; 2 uses
   store ptr null, ptr %i.q, align 8, !tbaa !29
   %i.s = add nsw i32 %i.g, -1                     ; 2 uses
   %i.t = icmp sgt i32 %i.s, %i.r
@@ -635,12 +635,11 @@ bb.h:                                             ; preds = %.lr.ph
 
 .lr.ph60.preheader:                               ; preds = %bb.h
   %i.u = shl nuw nsw i64 %indvars.iv, 3           ; 2 uses
-  %scevgep = getelementptr nuw i8, ptr %i.i, i64 %i.u
+  %scevgep = getelementptr i8, ptr %i.i, i64 %i.u
   %i.v = getelementptr i8, ptr %i.i, i64 %i.u
   %scevgep70 = getelementptr i8, ptr %i.v, i64 8
   %i.w = add nsw i32 %i.g, -2
-  %3 = trunc i64 %indvars.iv to i32
-  %i.x = sub i32 %i.w, %3
+  %i.x = sub i32 %i.w, %i.r
   %i.y = zext i32 %i.x to i64
   %i.z = shl nuw nsw i64 %i.y, 3
   %i.aa = add nuw nsw i64 %i.z, 8

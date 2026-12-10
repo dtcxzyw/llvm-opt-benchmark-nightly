@@ -202,7 +202,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %bb.a
-  %.010 = phi ptr [ %0, %bb.a ], [ %i.h, %bb.b ]  ; 5 uses
+  %.010 = phi ptr [ %0, %bb.a ], [ %i.h, %bb.b ]  ; 4 uses
   %i.c = load i8, ptr %.010, align 1, !tbaa !13
   %i.d = zext i8 %i.c to i64
   %i.e = getelementptr inbounds nuw [2 x i8], ptr %i.b, i64 %i.d
@@ -212,13 +212,15 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %.010, i64 1
   br i1 %.not, label %.preheader13, label %bb.b, !llvm.loop !71
 
-.preheader13:                                     ; preds = %bb.b
-  %strlen = tail call i64 @strlen(ptr nonnull dereferenceable(1) %.010)
-  %scevgep = getelementptr i8, ptr %.010, i64 %strlen
-  br label %.preheader
+.preheader13:                                     ; preds = %bb.b, %.preheader13
+  %.0 = phi ptr [ %scevgep, %.preheader13 ], [ %.010, %bb.b ] ; 3 uses
+  %1 = load i8, ptr %.0, align 1, !tbaa !13
+  %.not11 = icmp eq i8 %1, 0
+  %scevgep = getelementptr inbounds nuw i8, ptr %.0, i64 1
+  br i1 %.not11, label %.preheader, label %.preheader13, !llvm.loop !72
 
 .preheader:                                       ; preds = %.preheader13, %.preheader
-  %.0.pn = phi ptr [ %.1, %.preheader ], [ %scevgep, %.preheader13 ] ; 2 uses
+  %.0.pn = phi ptr [ %.1, %.preheader ], [ %.0, %.preheader13 ] ; 2 uses
   %.1 = getelementptr inbounds i8, ptr %.0.pn, i64 -1 ; 2 uses
   %i.i = load i8, ptr %.1, align 1, !tbaa !13
   %i.j = zext i8 %i.i to i64
@@ -226,7 +228,7 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   %i.l = load i16, ptr %i.k, align 2, !tbaa !19
   %i.m = and i16 %i.l, 8192
   %.not12 = icmp eq i16 %i.m, 0
-  br i1 %.not12, label %bb.c, label %.preheader, !llvm.loop !72
+  br i1 %.not12, label %bb.c, label %.preheader, !llvm.loop !73
 
 bb.c:                                             ; preds = %.preheader
   store i8 0, ptr %.0.pn, align 1, !tbaa !13
@@ -348,4 +350,5 @@ attributes #21 = { nounwind allocsize(0) }
 !70 = !{!67, !18, i64 6}
 !71 = distinct !{!71, !14}
 !72 = distinct !{!72, !14}
+!73 = distinct !{!73, !14}
 end_hunk_0

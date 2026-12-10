@@ -202,12 +202,27 @@ bb.c:                                             ; preds = %.preheader42, %1
   %i.g = load i16, ptr %i.f, align 2
   %i.h = and i16 %i.g, 8192
   %.not32 = icmp eq i16 %i.h, 0
-  br i1 %.not32, label %.critedge.preheader, label %1
+  br i1 %.not32, label %.critedge, label %1
 
-.critedge.preheader:                              ; preds = %bb.c
-  %strlen = tail call i64 @strlen(ptr nonnull dereferenceable(1) %.02544) ; 2 uses
-  %scevgep = getelementptr i8, ptr %.02544, i64 %strlen ; 3 uses
-  %i.i = getelementptr inbounds i8, ptr %scevgep, i64 -1 ; 3 uses
+1:                                                ; preds = %bb.c
+  %2 = getelementptr inbounds nuw i8, ptr %.02544, i64 1 ; 2 uses
+  %.pr = load i8, ptr %2, align 1                 ; 2 uses
+  %.not31 = icmp eq i8 %.pr, 0
+  br i1 %.not31, label %3, label %bb.c, !llvm.loop !22
+
+3:                                                ; preds = %1
+  store i8 0, ptr %0, align 1
+  br label %bb.e
+
+.critedge:                                        ; preds = %bb.c, %.critedge
+  %.1 = phi ptr [ %5, %.critedge ], [ %.02544, %bb.c ] ; 6 uses
+  %4 = load i8, ptr %.1, align 1
+  %.not34 = icmp eq i8 %4, 0
+  %5 = getelementptr inbounds nuw i8, ptr %.1, i64 1
+  br i1 %.not34, label %.critedge.preheader, label %.critedge, !llvm.loop !23
+
+.critedge.preheader:                              ; preds = %.critedge
+  %i.i = getelementptr inbounds i8, ptr %.1, i64 -1 ; 3 uses
   %i.j = load i8, ptr %i.i, align 1               ; 2 uses
   %.not3545 = icmp ne i8 %i.j, 0
   %.not3646 = icmp ugt ptr %i.i, %.02544
@@ -222,16 +237,6 @@ bb.c:                                             ; preds = %.preheader42, %1
   %i.o = and i16 %i.n, 8192
   %.not3760 = icmp eq i16 %i.o, 0
   br i1 %.not3760, label %._crit_edge, label %.lr.ph61
-
-1:                                                ; preds = %bb.c
-  %2 = getelementptr inbounds nuw i8, ptr %.02544, i64 1 ; 2 uses
-  %.pr = load i8, ptr %2, align 1                 ; 2 uses
-  %.not31 = icmp eq i8 %.pr, 0
-  br i1 %.not31, label %3, label %bb.c, !llvm.loop !22
-
-3:                                                ; preds = %1
-  store i8 0, ptr %0, align 1
-  br label %bb.e
 
 .lr.ph:                                           ; preds = %.lr.ph61
   %i.p = load ptr, ptr %i.b, align 8
@@ -253,8 +258,8 @@ bb.c:                                             ; preds = %.preheader42, %1
   br i1 %or.cond, label %.lr.ph, label %._crit_edge
 
 ._crit_edge:                                      ; preds = %.lr.ph, %.lr.ph61, %.lr.ph.preheader, %.critedge.preheader
-  %.2.lcssa = phi ptr [ %scevgep, %.critedge.preheader ], [ %scevgep, %.lr.ph.preheader ], [ %i.u, %.lr.ph61 ], [ %i.u, %.lr.ph ]
-  %.not38 = icmp eq i64 %strlen, 0
+  %.2.lcssa = phi ptr [ %.1, %.critedge.preheader ], [ %.1, %.lr.ph.preheader ], [ %i.u, %.lr.ph61 ], [ %i.u, %.lr.ph ]
+  %.not38 = icmp eq ptr %.1, %.02544
   br i1 %.not38, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %._crit_edge
@@ -297,7 +302,7 @@ bb.a:
   call void (ptr, ptr, ptr, ...) @_xstrfmtcatat(ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef nonnull @.str.13, i32 noundef %i.f)
   %indvars.iv.next17 = add nuw nsw i64 %indvars.iv16, 1 ; 2 uses
   %exitcond20.not = icmp eq i64 %indvars.iv.next17, %wide.trip.count19
-  br i1 %exitcond20.not, label %.split.us, label %.preheader.split.us, !llvm.loop !23
+  br i1 %exitcond20.not, label %.split.us, label %.preheader.split.us, !llvm.loop !24
 
 .split.us:                                        ; preds = %bb.c, %.preheader.split.us
   %i.g = load ptr, ptr %i.a, align 8
@@ -320,7 +325,7 @@ bb.c:                                             ; preds = %bb.b, %.preheader.s
   call void (ptr, ptr, ptr, ...) @_xstrfmtcatat(ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef nonnull @.str.13, i32 noundef %i.k)
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count19
-  br i1 %exitcond.not, label %.split.us, label %.preheader.split, !llvm.loop !23
+  br i1 %exitcond.not, label %.split.us, label %.preheader.split, !llvm.loop !24
 
 bb.d:                                             ; preds = %bb.a, %.split.us
   %.09 = phi ptr [ %i.g, %.split.us ], [ null, %bb.a ]
@@ -368,7 +373,7 @@ bb.c:                                             ; preds = %.preheader, %bb.c
   call void (ptr, ptr, ptr, ...) @_xstrfmtcatat(ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef nonnull @.str.14, i32 noundef %.sink)
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %bb.b, label %bb.c, !llvm.loop !24
+  br i1 %exitcond.not, label %bb.b, label %bb.c, !llvm.loop !25
 
 bb.d:                                             ; preds = %bb.a, %bb.b
   %.013 = phi ptr [ %i.f, %bb.b ], [ null, %bb.a ]
@@ -443,4 +448,5 @@ attributes #22 = { nounwind willreturn memory(none) }
 !22 = distinct !{!22, !9, !8}
 !23 = distinct !{!23, !9, !8}
 !24 = distinct !{!24, !9, !8}
+!25 = distinct !{!25, !9, !8}
 end_hunk_0

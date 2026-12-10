@@ -205,6 +205,7 @@ $_ZSt19piecewise_construct = comdat any
 @.str.141 = private unnamed_addr constant [13 x i8] c" = nullptr);\00", align 1
 @.str.142 = private unnamed_addr constant [34 x i8] c"// Tear down sub module instances\00", align 1
 @.str.143 = private unnamed_addr constant [9 x i8] c".dtor();\00", align 1
+@.str.144 = private unnamed_addr constant [12 x i8] c"Empty split\00", align 1
 @.str.145 = private unnamed_addr constant [38 x i8] c"Symbol table implementation internals\00", align 1
 @.str.146 = private unnamed_addr constant [3 x i8] c"::\00", align 1
 @.str.147 = private unnamed_addr constant [6 x i8] c"() {\0A\00", align 1
@@ -607,11 +608,9 @@ _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE6resize
   br i1 %i.bt, label %.preheader235, label %._crit_edge662, !llvm.loop !968
 
 bb.f:                                             ; preds = %.preheader, %_ZN9EmitCSyms8stmtCostERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
-  %indvars.iv.in = phi i64 [ %.047660, %.preheader ], [ %indvars.iv, %_ZN9EmitCSyms8stmtCostERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit ] ; 2 uses
   %.046656 = phi i64 [ 0, %.preheader ], [ %i.cb, %_ZN9EmitCSyms8stmtCostERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit ]
-  %.148655 = phi i64 [ %.047660, %.preheader ], [ %i.bu, %_ZN9EmitCSyms8stmtCostERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit ] ; 2 uses
-  %indvars.iv = add i64 %indvars.iv.in, 1
-  %i.bu = add nuw i64 %.148655, 1                 ; 4 uses
+  %.148655 = phi i64 [ %.047660, %.preheader ], [ %i.bu, %_ZN9EmitCSyms8stmtCostERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit ] ; 4 uses
+  %i.bu = add i64 %.148655, 1                     ; 4 uses
   %i.bv = load ptr, ptr %1, align 8, !tbaa !120
   %i.bw = getelementptr inbounds nuw [32 x i8], ptr %i.bv, i64 %.148655 ; 2 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %i.bw, i64 8
@@ -633,10 +632,21 @@ _ZN9EmitCSyms8stmtCostERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.ex
   %i.ce = icmp ult i64 %i.cd, 2
   %or.cond = select i1 %i.cc, i1 true, i1 %i.ce
   %i.cf = icmp ult i64 %i.bu, %i.aw               ; 2 uses
-  %or.cond74 = select i1 %or.cond, i1 %i.cf, i1 false
-  br i1 %or.cond74, label %bb.f, label %.critedge.a, !llvm.loop !969
+  %or.cond74 = and i1 %or.cond, %i.cf
+  br i1 %or.cond74, label %bb.f, label %.critedge, !llvm.loop !969
 
-.critedge.a:                                      ; preds = %_ZN9EmitCSyms8stmtCostERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
+.critedge:                                        ; preds = %_ZN9EmitCSyms8stmtCostERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
+  %.not.not = icmp ugt i64 %.047660, %.148655
+  br i1 %.not.not, label %19, label %.critedge.a, !prof !29
+
+19:                                               ; preds = %.critedge
+  %20 = call noundef nonnull align 8 dereferenceable(112) ptr @_ZN7V3Error19v3errorPrepFileLineB5cxx11E11V3ErrorCodePKci(i8 4, ptr noundef nonnull @.str.1, i32 noundef 1245) ; 0 uses
+  %21 = call noundef nonnull align 8 dereferenceable(112) ptr @_ZN7V3Error10v3errorStrB5cxx11Ev()
+  %22 = call noundef nonnull align 8 dereferenceable(8) ptr @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc(ptr noundef nonnull align 8 dereferenceable(8) %21, ptr noundef nonnull @.str.144)
+  call void @_Z15v3errorEndFatalRNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(112) %22) #25
+  unreachable
+
+.critedge.a:                                      ; preds = %.critedge
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #23
   %i.cg = add i64 %.152658, 1                     ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !994)
@@ -1039,7 +1049,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i19
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit194: ; preds = %bb.az, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i192
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #23
   %i.mi = add i64 %.0657, 1
-  %exitcond.not = icmp eq i64 %.0657, %indvars.iv.in
+  %exitcond.not = icmp eq i64 %.0657, %.148655
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !988
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit187, %_ZN21EmitCBaseVisitorConst23openNewOutputSourceFileERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbbPKc.exit, %.noexc.i.i, %bb.af, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE12emplace_backIJRKS5_EEERS5_DpOT_.exit, %.noexc109, %.noexc208, %.noexc209, %.noexc207, %bb.bc

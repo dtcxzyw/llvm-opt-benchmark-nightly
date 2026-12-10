@@ -204,8 +204,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %bb.c
-  %indvars.iv63 = phi i64 [ 1, %.lr.ph ], [ %indvars.iv.next64, %bb.c ] ; 2 uses
-  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.c ] ; 5 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.c ] ; 6 uses
   %i.j = getelementptr inbounds nuw [8 x i8], ptr %.0.i, i64 %indvars.iv
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !86
   %i.l = load i8, ptr %i.k, align 8, !tbaa !68
@@ -215,7 +214,6 @@ bb.b:                                             ; preds = %.lr.ph, %bb.c
 bb.c:                                             ; preds = %bb.b
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  %indvars.iv.next64 = add nuw nsw i64 %indvars.iv63, 1
   br i1 %exitcond.not, label %.thread, label %bb.b, !llvm.loop !283
 
 .critedge:                                        ; preds = %bb.b
@@ -234,7 +232,11 @@ bb.d:                                             ; preds = %.critedge
 bb.e:                                             ; preds = %bb.d
   %i.s = add nuw nsw i32 %i.n, 1                  ; 3 uses
   %i.t = icmp samesign ult i32 %i.s, %i.f
-  br i1 %i.t, label %.lr.ph56, label %bb.f
+  br i1 %i.t, label %.lr.ph56.preheader, label %bb.f
+
+.lr.ph56.preheader:                               ; preds = %bb.e
+  %4 = add nuw nsw i64 %indvars.iv, 1
+  br label %.lr.ph56
 
 ._crit_edge:                                      ; preds = %.lr.ph56
   %i.u = zext i16 %i.ah to i32
@@ -250,8 +252,8 @@ bb.e:                                             ; preds = %bb.d
   %i.ac = tail call noundef ptr @_ZN3re26Regexp17ConcatOrAlternateENS_8RegexpOpEPPS0_iNS0_10ParseFlagsEb(i32 noundef 5, ptr noundef nonnull readonly %i.x, i32 noundef %i.y, i32 noundef %i.ab, i1 noundef zeroext false)
   br label %bb.h
 
-.lr.ph56:                                         ; preds = %bb.e, %.lr.ph56
-  %indvars.iv66 = phi i64 [ %indvars.iv.next67, %.lr.ph56 ], [ %indvars.iv63, %bb.e ] ; 2 uses
+.lr.ph56:                                         ; preds = %.lr.ph56.preheader, %.lr.ph56
+  %indvars.iv66 = phi i64 [ %4, %.lr.ph56.preheader ], [ %indvars.iv.next67, %.lr.ph56 ] ; 2 uses
   %i.ad = load ptr, ptr %i.h, align 8
   %i.ae = getelementptr inbounds nuw [8 x i8], ptr %i.ad, i64 %indvars.iv66
   %i.af = load ptr, ptr %i.ae, align 8, !tbaa !86

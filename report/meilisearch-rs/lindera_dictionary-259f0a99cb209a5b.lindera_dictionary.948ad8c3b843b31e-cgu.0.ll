@@ -205,13 +205,13 @@ bb.j:                                             ; preds = %bb.h, %"_ZN5alloc3v
   %i.x = phi ptr [ inttoptr (i64 8 to ptr), %bb.h ], [ %i.ar, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h70747de710c7a90eE.exit" ]
   %i.y = phi i64 [ 0, %bb.h ], [ %i.au, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h70747de710c7a90eE.exit" ] ; 3 uses
   %.sroa.0.081 = phi ptr [ %i.s, %bb.h ], [ %.sroa.0.174, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h70747de710c7a90eE.exit" ] ; 6 uses
-  %.sroa.6.05880 = phi i64 [ %i.p, %bb.h ], [ %.sroa.6.173, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h70747de710c7a90eE.exit" ] ; 5 uses
+  %.sroa.6.05880 = phi i64 [ %i.p, %bb.h ], [ %.sroa.6.173, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h70747de710c7a90eE.exit" ] ; 6 uses
   %i.z = getelementptr inbounds nuw i8, ptr %.sroa.0.081, i64 %.sroa.6.05880
   %i.aa = icmp samesign eq i64 %.sroa.6.05880, 0
   br i1 %i.aa, label %.thread65, label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %bb.j, %bb.k
-  %.sroa.02.011.i.i = phi i64 [ %i.ad, %bb.k ], [ 0, %bb.j ] ; 3 uses
+  %.sroa.02.011.i.i = phi i64 [ %i.ad, %bb.k ], [ 0, %bb.j ] ; 4 uses
   %i.ab = phi ptr [ %i.ac, %bb.k ], [ %.sroa.0.081, %bb.j ] ; 2 uses
   %.val.i.i = load i8, ptr %i.ab, align 1, !noalias !1690, !noundef !10
   %.not95.not = icmp eq i8 %.val.i.i, 0
@@ -224,8 +224,10 @@ bb.k:                                             ; preds = %.lr.ph.i.i
   br i1 %i.ae, label %.thread65, label %.lr.ph.i.i
 
 bb.l:                                             ; preds = %.lr.ph.i.i
-  %i.af = add nuw i64 %.sroa.02.011.i.i, 1        ; 2 uses
-  %i.ag = sub nuw i64 %.sroa.6.05880, %i.af
+  %3 = icmp ult i64 %.sroa.02.011.i.i, %.sroa.6.05880
+  call void @llvm.assume(i1 %3)
+  %i.af = add nuw nsw i64 %.sroa.02.011.i.i, 1    ; 2 uses
+  %i.ag = sub nuw nsw i64 %.sroa.6.05880, %i.af
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.081, i64 %i.af
   br label %.thread65
 
@@ -480,13 +482,13 @@ bb.m:                                             ; preds = %bb.k, %"_ZN5alloc3v
   %i.af = phi ptr [ inttoptr (i64 8 to ptr), %bb.k ], [ %i.az, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h70747de710c7a90eE.exit" ]
   %i.ag = phi i64 [ 0, %bb.k ], [ %i.bc, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h70747de710c7a90eE.exit" ] ; 3 uses
   %.sroa.0.091 = phi ptr [ %i.aa, %bb.k ], [ %.sroa.0.184, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h70747de710c7a90eE.exit" ] ; 6 uses
-  %.sroa.6.06890 = phi i64 [ %i.x, %bb.k ], [ %.sroa.6.183, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h70747de710c7a90eE.exit" ] ; 5 uses
+  %.sroa.6.06890 = phi i64 [ %i.x, %bb.k ], [ %.sroa.6.183, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h70747de710c7a90eE.exit" ] ; 6 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.091, i64 %.sroa.6.06890
   %i.ai = icmp samesign eq i64 %.sroa.6.06890, 0
   br i1 %i.ai, label %.thread75, label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %bb.m, %bb.n
-  %.sroa.02.011.i.i = phi i64 [ %i.al, %bb.n ], [ 0, %bb.m ] ; 3 uses
+  %.sroa.02.011.i.i = phi i64 [ %i.al, %bb.n ], [ 0, %bb.m ] ; 4 uses
   %i.aj = phi ptr [ %i.ak, %bb.n ], [ %.sroa.0.091, %bb.m ] ; 2 uses
   %.val.i.i = load i8, ptr %i.aj, align 1, !noalias !1722, !noundef !10
   %.not108.not = icmp eq i8 %.val.i.i, 0
@@ -499,8 +501,10 @@ bb.n:                                             ; preds = %.lr.ph.i.i
   br i1 %i.am, label %.thread75, label %.lr.ph.i.i
 
 bb.o:                                             ; preds = %.lr.ph.i.i
-  %i.an = add nuw i64 %.sroa.02.011.i.i, 1        ; 2 uses
-  %i.ao = sub nuw i64 %.sroa.6.06890, %i.an
+  %3 = icmp ult i64 %.sroa.02.011.i.i, %.sroa.6.06890
+  call void @llvm.assume(i1 %3)
+  %i.an = add nuw nsw i64 %.sroa.02.011.i.i, 1    ; 2 uses
+  %i.ao = sub nuw nsw i64 %.sroa.6.06890, %i.an
   %i.ap = getelementptr inbounds nuw i8, ptr %.sroa.0.091, i64 %i.an
   br label %.thread75
 
@@ -903,7 +907,7 @@ bb.s:                                             ; preds = %"_ZN4core3str4iter2
 
 bb.t:                                             ; preds = %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i, %"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11starts_with17h18f4b5c82bbedd29E.exit.thread.i"
   %.val921.i.i.i.i.i.i = phi i1 [ %.val9.i.i.i.i.i.i, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i ], [ false, %"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11starts_with17h18f4b5c82bbedd29E.exit.thread.i" ]
-  %i.fv = phi i64 [ %.val.i.i.i.i.i.i, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.fl, %"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11starts_with17h18f4b5c82bbedd29E.exit.thread.i" ] ; 5 uses
+  %i.fv = phi i64 [ %.val.i.i.i.i.i.i, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.fl, %"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11starts_with17h18f4b5c82bbedd29E.exit.thread.i" ] ; 6 uses
   %i.fw = phi ptr [ %.sroa.01.0.copyload.i.i.i.i.i.i, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.fk, %"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11starts_with17h18f4b5c82bbedd29E.exit.thread.i" ] ; 6 uses
   %i.fx = phi i1 [ %i.gh, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i ], [ false, %"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11starts_with17h18f4b5c82bbedd29E.exit.thread.i" ]
   br i1 %i.fx, label %_ZN4core4iter6traits8iterator8Iterator7collect17ha133e3a8dcc1dcbcE.exit.thread.i.i, label %bb.u
@@ -914,7 +918,7 @@ bb.u:                                             ; preds = %bb.t
   br i1 %i.fz, label %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i:                 ; preds = %bb.u, %"_ZN96_$LT$core..slice..iter..Split$LT$T$C$P$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next28_$u7b$$u7b$closure$u7d$$u7d$17hae6ac19d40f0c9aeE.exit.i.i.i.i.i.i.i.i.i.i.i.i.i"
-  %.sroa.02.012.i.i.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %i.gc, %"_ZN96_$LT$core..slice..iter..Split$LT$T$C$P$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next28_$u7b$$u7b$closure$u7d$$u7d$17hae6ac19d40f0c9aeE.exit.i.i.i.i.i.i.i.i.i.i.i.i.i" ], [ 0, %bb.u ] ; 3 uses
+  %.sroa.02.012.i.i.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %i.gc, %"_ZN96_$LT$core..slice..iter..Split$LT$T$C$P$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next28_$u7b$$u7b$closure$u7d$$u7d$17hae6ac19d40f0c9aeE.exit.i.i.i.i.i.i.i.i.i.i.i.i.i" ], [ 0, %bb.u ] ; 4 uses
   %i.ga = phi ptr [ %i.gb, %"_ZN96_$LT$core..slice..iter..Split$LT$T$C$P$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next28_$u7b$$u7b$closure$u7d$$u7d$17hae6ac19d40f0c9aeE.exit.i.i.i.i.i.i.i.i.i.i.i.i.i" ], [ %i.fw, %bb.u ] ; 2 uses
   %.val.i.i.i.i.i.i.i.i.i.i.i.i.i = load i8, ptr %i.ga, align 1, !alias.scope !6064, !noalias !6067, !noundef !10
   switch i8 %.val.i.i.i.i.i.i.i.i.i.i.i.i.i, label %"_ZN96_$LT$core..slice..iter..Split$LT$T$C$P$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next28_$u7b$$u7b$closure$u7d$$u7d$17hae6ac19d40f0c9aeE.exit.i.i.i.i.i.i.i.i.i.i.i.i.i" [
@@ -932,6 +936,8 @@ bb.u:                                             ; preds = %bb.t
   br i1 %i.gd, label %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i
 
 bb.v:                                             ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i
+  %6 = icmp ult i64 %.sroa.02.012.i.i.i.i.i.i.i.i.i.i.i.i.i, %i.fv
+  call void @llvm.assume(i1 %6)
   %i.ge = add nuw i64 %.sroa.02.012.i.i.i.i.i.i.i.i.i.i.i.i.i, 1 ; 2 uses
   %i.gf = sub nuw i64 %i.fv, %i.ge
   %i.gg = getelementptr inbounds nuw i8, ptr %i.fw, i64 %i.ge
@@ -975,7 +981,7 @@ bb.x:                                             ; preds = %.loopexit.i.i.i.i.i
   %i.go = phi i64 [ %i.hc, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.gm, %bb.w ] ; 2 uses
   %.promoted18.i.i.i.i.i9.i.i.i.i.i.i.i.i = phi ptr [ %.promoted18.i.i.i.i.i8.i.i.i.i.i.i.i.i, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.promoted18.i.i.i.i.i10.i.i.i.i.i.i.i.i, %bb.w ] ; 2 uses
   %i.gp = phi i1 [ %i.hd, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.gn, %bb.w ]
-  %i.gq = phi i64 [ %i.he, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.gm, %bb.w ] ; 5 uses
+  %i.gq = phi i64 [ %i.he, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.gm, %bb.w ] ; 6 uses
   %i.gr = phi ptr [ %i.hf, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.promoted18.i.i.i.i.i10.i.i.i.i.i.i.i.i, %bb.w ] ; 6 uses
   %i.gs = phi i1 [ %i.hg, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.gn, %bb.w ]
   br i1 %i.gs, label %_ZN4core4iter6traits8iterator8Iterator7collect17ha133e3a8dcc1dcbcE.exit.i.i, label %bb.y
@@ -986,7 +992,7 @@ bb.y:                                             ; preds = %bb.x
   br i1 %i.gu, label %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i:             ; preds = %bb.y, %"_ZN96_$LT$core..slice..iter..Split$LT$T$C$P$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next28_$u7b$$u7b$closure$u7d$$u7d$17hae6ac19d40f0c9aeE.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i"
-  %.sroa.02.012.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %i.gx, %"_ZN96_$LT$core..slice..iter..Split$LT$T$C$P$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next28_$u7b$$u7b$closure$u7d$$u7d$17hae6ac19d40f0c9aeE.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i" ], [ 0, %bb.y ] ; 3 uses
+  %.sroa.02.012.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %i.gx, %"_ZN96_$LT$core..slice..iter..Split$LT$T$C$P$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next28_$u7b$$u7b$closure$u7d$$u7d$17hae6ac19d40f0c9aeE.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i" ], [ 0, %bb.y ] ; 4 uses
   %i.gv = phi ptr [ %i.gw, %"_ZN96_$LT$core..slice..iter..Split$LT$T$C$P$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next28_$u7b$$u7b$closure$u7d$$u7d$17hae6ac19d40f0c9aeE.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i" ], [ %i.gr, %bb.y ] ; 2 uses
   %.val.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = load i8, ptr %i.gv, align 1, !alias.scope !6064, !noalias !6072, !noundef !10
   switch i8 %.val.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %"_ZN96_$LT$core..slice..iter..Split$LT$T$C$P$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next28_$u7b$$u7b$closure$u7d$$u7d$17hae6ac19d40f0c9aeE.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i" [
@@ -1004,6 +1010,8 @@ bb.y:                                             ; preds = %bb.x
   br i1 %i.gy, label %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
 
 bb.z:                                             ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
+  %7 = icmp ult i64 %.sroa.02.012.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %i.gq
+  call void @llvm.assume(i1 %7)
   %i.gz = add nuw i64 %.sroa.02.012.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, 1 ; 2 uses
   %i.ha = sub nuw i64 %i.gq, %i.gz                ; 2 uses
   %i.hb = getelementptr inbounds nuw i8, ptr %i.gr, i64 %i.gz ; 2 uses
@@ -1406,8 +1414,7 @@ bb.f:                                             ; preds = %.thread, %bb.d
   br label %bb.g
 
 bb.g:                                             ; preds = %._crit_edge.i, %bb.f
-  %indvar = phi i64 [ %indvar.next, %._crit_edge.i ], [ 0, %bb.f ] ; 2 uses
-  %.sroa.01.0.i = phi i64 [ %i.t, %._crit_edge.i ], [ 0, %bb.f ] ; 9 uses
+  %.sroa.01.0.i = phi i64 [ 0, %bb.f ], [ %i.t, %._crit_edge.i ] ; 10 uses
   %i.t = add i64 %.sroa.01.0.i, 32                ; 2 uses
   %.not.i = icmp ugt i64 %i.t, %.sroa.0.015
   br i1 %.not.i, label %.preheader.i, label %.preheader14.i
@@ -1421,8 +1428,7 @@ bb.g:                                             ; preds = %._crit_edge.i, %bb.
   br i1 %i.u, label %iter.check, label %_ZN4core5slice5ascii8is_ascii17h899e380db11233a2E.exit.thread17
 
 iter.check:                                       ; preds = %.preheader.i
-  %2 = shl i64 %indvar, 5
-  %i.v = sub i64 %.sroa.0.015, %2                 ; 4 uses
+  %i.v = sub nuw i64 %.sroa.0.015, %.sroa.01.0.i  ; 4 uses
   %min.iters.check = icmp ult i64 %i.v, 4
   br i1 %min.iters.check, label %.lr.ph25.i.preheader, label %vector.main.loop.iter.check
 
@@ -1517,7 +1523,6 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %i.aw = icmp slt <32 x i8> %i.av, zeroinitializer
   %i.ax = bitcast <32 x i1> %i.aw to i32
   %i.ay = icmp eq i32 %i.ax, 0
-  %indvar.next = add i64 %indvar, 1
   br i1 %i.ay, label %bb.g, label %_ZN4core5slice5ascii8is_ascii17h899e380db11233a2E.exit.thread
 
 _ZN4core5slice5ascii8is_ascii17h899e380db11233a2E.exit: ; preds = %.lr.ph25.i, %vec.epilog.middle.block, %middle.block

@@ -125,7 +125,6 @@ bb.d:                                             ; preds = %bb.c
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.thread103
-  %indvars.iv123 = phi i32 [ %i.j, %.lr.ph.preheader ], [ %indvars.iv.next124, %.thread103 ] ; 3 uses
   %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %.thread103 ] ; 4 uses
   %i.n = getelementptr inbounds nuw [16 x i8], ptr %i.l, i64 %indvars.iv ; 4 uses
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 4
@@ -134,13 +133,14 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not98, label %bb.e, label %.thread103
 
 bb.e:                                             ; preds = %.lr.ph
-  %i.q = trunc nuw nsw i64 %indvars.iv to i32     ; 2 uses
+  %i.q = trunc nuw nsw i64 %indvars.iv to i32     ; 3 uses
   %i.r = icmp sgt i32 %i.j, %i.q
   br i1 %i.r, label %.lr.ph112.preheader, label %.thread
 
 .lr.ph112.preheader:                              ; preds = %bb.e
   %i.s = getelementptr inbounds nuw i8, ptr %i.n, i64 8
   %i.t = load i32, ptr %i.s, align 4
+  %1 = sub i32 %i.j, %i.q                         ; 2 uses
   br label %.lr.ph112
 
 .lr.ph112:                                        ; preds = %.lr.ph112.preheader, %bb.g
@@ -165,11 +165,11 @@ bb.g:                                             ; preds = %bb.f
   %i.aa = add nuw i32 %.083109, 1
   %i.ab = add nsw i32 %.082110, 1
   %indvars.iv.next122 = add nuw nsw i64 %indvars.iv121, 1
-  %exitcond127.not = icmp eq i32 %i.z, %indvars.iv123
+  %exitcond127.not = icmp eq i32 %i.z, %1
   br i1 %exitcond127.not, label %.thread, label %.lr.ph112, !llvm.loop !6
 
 .thread:                                          ; preds = %bb.g, %bb.f, %.lr.ph112, %bb.e
-  %.187.lcssa = phi i32 [ 0, %bb.e ], [ %.187108, %.lr.ph112 ], [ %.187108, %bb.f ], [ %indvars.iv123, %bb.g ] ; 4 uses
+  %.187.lcssa = phi i32 [ 0, %bb.e ], [ %.187108, %.lr.ph112 ], [ %.187108, %bb.f ], [ %1, %bb.g ] ; 4 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.n, i64 12
   store i32 %.187.lcssa, ptr %i.ac, align 4
   %i.ad = add nuw nsw i32 %.187.lcssa, %i.q       ; 2 uses
@@ -191,7 +191,6 @@ bb.g:                                             ; preds = %bb.f
 .thread103:                                       ; preds = %.lr.ph
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  %indvars.iv.next124 = add i32 %indvars.iv123, -1
   br i1 %exitcond.not, label %.loopexit, label %.lr.ph, !llvm.loop !7
 
 .loopexit:                                        ; preds = %.thread103, %bb.d, %.thread

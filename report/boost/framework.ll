@@ -204,7 +204,29 @@ bb.d:                                             ; preds = %._crit_edge.i, %.lr
   %i.ar = getelementptr inbounds nuw i8, ptr %.sroa.096.0117.i, i64 8
   %i.as = load i64, ptr %i.ar, align 8, !tbaa !45, !noalias !373 ; 2 uses
   %i.at = icmp samesign eq i64 %i.as, 0
-  br i1 %i.at, label %22, label %_ZN5boost9unit_test5utils27basic_string_token_iteratorIcNS1_9ut_detail20default_char_compareIcEEEC2INS_3nfp23named_parameter_combineINS8_15named_parameterIKNS1_17ti_delimeter_typeENS1_12_GLOBAL__N_117kept_delimeters_tERSC_EENSA_IPKcNSD_20dropped_delimeters_tESI_EEEEEENS0_13basic_cstringISH_EERKT_.exit.i
+  br i1 %i.at, label %_ZN5boost9unit_test13basic_cstringIKcEC2EPS2_.exit.i, label %_ZN5boost9unit_test5utils27basic_string_token_iteratorIcNS1_9ut_detail20default_char_compareIcEEEC2INS_3nfp23named_parameter_combineINS8_15named_parameterIKNS1_17ti_delimeter_typeENS1_12_GLOBAL__N_117kept_delimeters_tERSC_EENSA_IPKcNSD_20dropped_delimeters_tESI_EEEEEENS0_13basic_cstringISH_EERKT_.exit.i
+
+_ZN5boost9unit_test13basic_cstringIKcEC2EPS2_.exit.i: ; preds = %bb.d
+  call void @llvm.lifetime.start.p0(ptr nonnull %11) #24
+  store ptr @.str.39, ptr %12, align 8, !tbaa !47
+  %22 = getelementptr inbounds nuw i8, ptr %12, i64 8
+  store ptr getelementptr inbounds nuw (i8, ptr @.str.39, i64 28), ptr %22, align 8, !tbaa !48
+  invoke void @_ZN5boost9unit_test9framework11setup_errorC2ENS0_13basic_cstringIKcEE(ptr noundef nonnull align 8 dereferenceable(16) %11, ptr noundef nonnull align 8 dead_on_return %12)
+          to label %.noexc32 unwind label %.loopexit.split-lp76.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+
+.noexc32:                                         ; preds = %_ZN5boost9unit_test13basic_cstringIKcEC2EPS2_.exit.i
+  invoke void @_ZN5boost9unit_test9ut_detail15throw_exceptionINS0_9framework11setup_errorEEEvRKT_(ptr noundef nonnull align 8 dereferenceable(16) %11) #25
+          to label %23 unwind label %24
+
+23:                                               ; preds = %.noexc32
+  unreachable
+
+24:                                               ; preds = %.noexc32
+  %25 = landingpad { ptr, i32 }
+          cleanup
+  call void @_ZNSt13runtime_errorD2Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %11) #24
+  call void @llvm.lifetime.end.p0(ptr nonnull %11) #24
+  br label %.body
 
 _ZN5boost9unit_test5utils27basic_string_token_iteratorIcNS1_9ut_detail20default_char_compareIcEEEC2INS_3nfp23named_parameter_combineINS8_15named_parameterIKNS1_17ti_delimeter_typeENS1_12_GLOBAL__N_117kept_delimeters_tERSC_EENSA_IPKcNSD_20dropped_delimeters_tESI_EEEEEENS0_13basic_cstringISH_EERKT_.exit.i: ; preds = %bb.d
   %i.au = load ptr, ptr %.sroa.096.0117.i, align 8, !tbaa !44, !noalias !373 ; 3 uses
@@ -233,28 +255,6 @@ _ZN5boost9unit_test5utils27basic_string_token_iteratorIcNS1_9ut_detail20default_
   %i.ay = zext i1 %i.aw to i8
   store i8 %i.ay, ptr %13, align 8, !tbaa !61
   br i1 %i.aw, label %.lr.ph.i, label %._crit_edge.i
-
-22:                                               ; preds = %bb.d
-  call void @llvm.lifetime.start.p0(ptr nonnull %11) #24
-  store ptr @.str.39, ptr %12, align 8, !tbaa !47
-  %23 = getelementptr inbounds nuw i8, ptr %12, i64 8
-  store ptr getelementptr inbounds nuw (i8, ptr @.str.39, i64 28), ptr %23, align 8, !tbaa !48
-  invoke void @_ZN5boost9unit_test9framework11setup_errorC2ENS0_13basic_cstringIKcEE(ptr noundef nonnull align 8 dereferenceable(16) %11, ptr noundef nonnull align 8 dead_on_return %12)
-          to label %.noexc33 unwind label %.loopexit.split-lp76.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-.noexc33:                                         ; preds = %22
-  invoke void @_ZN5boost9unit_test9ut_detail15throw_exceptionINS0_9framework11setup_errorEEEvRKT_(ptr noundef nonnull align 8 dereferenceable(16) %11) #25
-          to label %24 unwind label %25
-
-24:                                               ; preds = %.noexc33
-  unreachable
-
-25:                                               ; preds = %.noexc33
-  %26 = landingpad { ptr, i32 }
-          cleanup
-  call void @_ZNSt13runtime_errorD2Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %11) #24
-  call void @llvm.lifetime.end.p0(ptr nonnull %11) #24
-  br label %.body
 
 .lr.ph.i:                                         ; preds = %.noexc32.a, %.noexc39
   %.2115.i = phi i1 [ %i.cv, %.noexc39 ], [ %.031118.i, %.noexc32.a ] ; 2 uses
@@ -569,7 +569,7 @@ bb.aa:                                            ; preds = %bb.z
   %i.ec = icmp eq i32 %i.eb, 1
   br i1 %i.ec, label %bb.ar, label %bb.ab, !llvm.loop !370
 
-.loopexit.split-lp76.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZN5boost9iterators6detail20iterator_facade_baseINS_9unit_test5utils27basic_string_token_iteratorIcNS4_9ut_detail20default_char_compareIcEEEENS3_13basic_cstringIKcEENS0_21forward_traversal_tagESC_lLb0ELb0EEppEv.exit.i, %bb.r, %bb.q, %bb.k, %bb.j, %_ZN5boost9unit_test5utils27basic_string_token_iteratorIcNS1_9ut_detail20default_char_compareIcEEEC2INS_3nfp23named_parameter_combineINS8_15named_parameterIKNS1_17ti_delimeter_typeENS1_12_GLOBAL__N_117kept_delimeters_tERSC_EENSA_IPKcNSD_20dropped_delimeters_tESI_EEEEEENS0_13basic_cstringISH_EERKT_.exit.i, %bb.f, %22, %.noexc30, %bb.c, %.noexc, %bb.a
+.loopexit.split-lp76.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZN5boost9iterators6detail20iterator_facade_baseINS_9unit_test5utils27basic_string_token_iteratorIcNS4_9ut_detail20default_char_compareIcEEEENS3_13basic_cstringIKcEENS0_21forward_traversal_tagESC_lLb0ELb0EEppEv.exit.i, %bb.r, %bb.q, %bb.k, %bb.j, %_ZN5boost9unit_test5utils27basic_string_token_iteratorIcNS1_9ut_detail20default_char_compareIcEEEC2INS_3nfp23named_parameter_combineINS8_15named_parameterIKNS1_17ti_delimeter_typeENS1_12_GLOBAL__N_117kept_delimeters_tERSC_EENSA_IPKcNSD_20dropped_delimeters_tESI_EEEEEENS0_13basic_cstringISH_EERKT_.exit.i, %bb.f, %_ZN5boost9unit_test13basic_cstringIKcEC2EPS2_.exit.i, %.noexc30, %bb.c, %.noexc, %bb.a
   %lpad.loopexit.split-lp157 = landingpad { ptr, i32 }
           cleanup
   br label %.body
@@ -845,8 +845,8 @@ _ZNSt6vectorImSaImEED2Ev.exit49:                  ; preds = %_ZNSt6vectorImSaImE
   call void @llvm.lifetime.end.p0(ptr nonnull %19) #24
   br label %.body
 
-.body:                                            ; preds = %.loopexit.split-lp76.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.v, %bb.o, %bb.h, %25, %.loopexit.split-lp.loopexit.split-lp
-  %.pn24.pn.pn.pn = phi { ptr, i32 } [ %.pn24.pn.pn, %.loopexit.split-lp.loopexit.split-lp ], [ %i.be, %bb.h ], [ %i.bz, %bb.o ], [ %i.ct, %bb.v ], [ %26, %25 ], [ %lpad.loopexit.split-lp157, %.loopexit.split-lp76.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+.body:                                            ; preds = %.loopexit.split-lp76.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.v, %bb.o, %bb.h, %24, %.loopexit.split-lp.loopexit.split-lp
+  %.pn24.pn.pn.pn = phi { ptr, i32 } [ %.pn24.pn.pn, %.loopexit.split-lp.loopexit.split-lp ], [ %i.be, %bb.h ], [ %i.bz, %bb.o ], [ %i.ct, %bb.v ], [ %25, %24 ], [ %lpad.loopexit.split-lp157, %.loopexit.split-lp76.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   %i.gw = load ptr, ptr %18, align 8, !tbaa !148  ; 3 uses
   %.not.i.i.i50 = icmp eq ptr %i.gw, null
   br i1 %.not.i.i.i50, label %_ZNSt6vectorImSaImEED2Ev.exit51, label %bb.bb
@@ -1013,7 +1013,7 @@ bb.a:
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !48   ; 2 uses
-  %i.d = load ptr, ptr %1, align 8, !tbaa !47     ; 13 uses
+  %i.d = load ptr, ptr %1, align 8, !tbaa !47     ; 14 uses
   %i.e = icmp eq ptr %i.c, %i.d
   br i1 %i.e, label %_ZN5boost10shared_ptrINS_9unit_test14runtime_config13stream_holder16callback_cleanerEE5resetEv.exit, label %bb.b
 
@@ -1033,31 +1033,31 @@ bb.b:                                             ; preds = %bb.a
   %i.l = getelementptr inbounds nuw i8, ptr %i.d, i64 1
   %i.m = load i8, ptr %i.l, align 1, !tbaa !62
   %i.n = icmp eq i8 %i.m, 116
-  br i1 %i.n, label %.lr.ph.i.i.i.2, label %.lr.ph.i.i.i19.1
+  br i1 %i.n, label %.lr.ph.i.i.i.2, label %.lr.ph.i.i.i21.preheader
 
 .lr.ph.i.i.i.2:                                   ; preds = %.lr.ph.i.i.i.1
   %i.o = getelementptr inbounds nuw i8, ptr %i.d, i64 2
   %i.p = load i8, ptr %i.o, align 1, !tbaa !62
   %i.q = icmp eq i8 %i.p, 100
-  br i1 %i.q, label %.lr.ph.i.i.i.3, label %.lr.ph.i.i.i19.1
+  br i1 %i.q, label %.lr.ph.i.i.i.3, label %.lr.ph.i.i.i21.preheader
 
 .lr.ph.i.i.i.3:                                   ; preds = %.lr.ph.i.i.i.2
   %i.r = getelementptr inbounds nuw i8, ptr %i.d, i64 3
   %i.s = load i8, ptr %i.r, align 1, !tbaa !62
   %i.t = icmp eq i8 %i.s, 101
-  br i1 %i.t, label %.lr.ph.i.i.i.4, label %.lr.ph.i.i.i19.1
+  br i1 %i.t, label %.lr.ph.i.i.i.4, label %.lr.ph.i.i.i21.preheader
 
 .lr.ph.i.i.i.4:                                   ; preds = %.lr.ph.i.i.i.3
   %i.u = getelementptr inbounds nuw i8, ptr %i.d, i64 4
   %i.v = load i8, ptr %i.u, align 1, !tbaa !62
   %i.w = icmp eq i8 %i.v, 114
-  br i1 %i.w, label %.lr.ph.i.i.i.5, label %.lr.ph.i.i.i19.1
+  br i1 %i.w, label %.lr.ph.i.i.i.5, label %.lr.ph.i.i.i21.preheader
 
 .lr.ph.i.i.i.5:                                   ; preds = %.lr.ph.i.i.i.4
   %i.x = getelementptr inbounds nuw i8, ptr %i.d, i64 5
   %i.y = load i8, ptr %i.x, align 1, !tbaa !62
   %i.z = icmp eq i8 %i.y, 114
-  br i1 %i.z, label %_ZN5boost9unit_testeqIKcS2_EEbRKNS0_13basic_cstringIT_EEPT0_.exit, label %.lr.ph.i.i.i19.1
+  br i1 %i.z, label %_ZN5boost9unit_testeqIKcS2_EEbRKNS0_13basic_cstringIT_EEPT0_.exit, label %.lr.ph.i.i.i21.preheader
 
 _ZN5boost9unit_testeqIKcS2_EEbRKNS0_13basic_cstringIT_EEPT0_.exit: ; preds = %.lr.ph.i.i.i.5
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -1164,7 +1164,12 @@ bb.m:                                             ; preds = %bb.l
   tail call void %i.bs(ptr noundef nonnull align 8 dereferenceable(16) %i.bg) #24, !inline_history !378
   br label %_ZN5boost10shared_ptrINS_9unit_test14runtime_config13stream_holder16callback_cleanerEE5resetEv.exit
 
-.lr.ph.i.i.i19.1:                                 ; preds = %.lr.ph.i.i.i.5, %.lr.ph.i.i.i.4, %.lr.ph.i.i.i.3, %.lr.ph.i.i.i.2, %.lr.ph.i.i.i.1
+.lr.ph.i.i.i21.preheader:                         ; preds = %.lr.ph.i.i.i.5, %.lr.ph.i.i.i.4, %.lr.ph.i.i.i.3, %.lr.ph.i.i.i.2, %.lr.ph.i.i.i.1
+  %.pr = load i8, ptr %i.d, align 1, !tbaa !62
+  %7 = icmp eq i8 %.pr, 115
+  br i1 %7, label %.lr.ph.i.i.i19.1, label %.thread
+
+.lr.ph.i.i.i19.1:                                 ; preds = %.lr.ph.i.i.i21.preheader
   %i.bt = getelementptr inbounds nuw i8, ptr %i.d, i64 1
   %i.bu = load i8, ptr %i.bt, align 1, !tbaa !62
   %i.bv = icmp eq i8 %i.bu, 116
@@ -1299,7 +1304,7 @@ bb.x:                                             ; preds = %bb.w
   tail call void %i.ea(ptr noundef nonnull align 8 dereferenceable(16) %i.do) #24, !inline_history !378
   br label %_ZN5boost10shared_ptrINS_9unit_test14runtime_config13stream_holder16callback_cleanerEE5resetEv.exit
 
-.thread:                                          ; preds = %.lr.ph.i.i.i19.1, %.lr.ph.i.i.i19.2, %.lr.ph.i.i.i19.3, %.lr.ph.i.i.i19.4, %.lr.ph.i.i.i19.5, %.lr.ph.i.i.i.preheader, %bb.b
+.thread:                                          ; preds = %.lr.ph.i.i.i.preheader, %.lr.ph.i.i.i21.preheader, %.lr.ph.i.i.i19.1, %.lr.ph.i.i.i19.2, %.lr.ph.i.i.i19.3, %.lr.ph.i.i.i19.4, %.lr.ph.i.i.i19.5, %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #24
   call void @_ZN5boost11make_sharedINS_9unit_test14runtime_config13stream_holder16callback_cleanerEJRKNS_8functionIFvvEEEEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_(ptr dead_on_unwind nonnull writable sret(%"class.boost::shared_ptr.31") align 8 %5, ptr noundef nonnull align 8 dereferenceable(32) %2)
   %i.eb = getelementptr inbounds nuw i8, ptr %5, i64 8
@@ -1702,7 +1707,7 @@ bb.a:
   %scevgep.i.i = getelementptr i8, ptr %i.b, i64 %i.g
   br label %.lr.ph.i.preheader.i.i
 
-.lr.ph.i.preheader.i.i:                           ; preds = %_ZN5boost9unit_test9ut_detail20bcs_char_traits_implIKcE4findEPS3_mc.exit.i.i, %.lr.ph.i.preheader.preheader.i.i
+.lr.ph.i.preheader.i.i:                           ; preds = %.lr.ph.i.preheader.preheader.i.i, %_ZN5boost9unit_test9ut_detail20bcs_char_traits_implIKcE4findEPS3_mc.exit.i.i
   %.012.i.i = phi ptr [ %i.j, %_ZN5boost9unit_test9ut_detail20bcs_char_traits_implIKcE4findEPS3_mc.exit.i.i ], [ %i.b, %.lr.ph.i.preheader.preheader.i.i ] ; 3 uses
   %i.h = load i8, ptr %.012.i.i, align 1, !tbaa !62
   %i.i = icmp eq i8 %i.h, 34
@@ -1727,7 +1732,7 @@ _ZN5boost9unit_test13basic_cstringIKcE9trim_leftES3_.exit.i: ; preds = %_ZN5boos
   %scevgep.i4.i = getelementptr i8, ptr %i.l, i64 1
   br label %.lr.ph.i.preheader.i5.i
 
-.lr.ph.i.preheader.i5.i:                          ; preds = %_ZN5boost9unit_test9ut_detail20bcs_char_traits_implIKcE4findEPS3_mc.exit.i10.i, %.lr.ph.i.preheader.preheader.i3.i
+.lr.ph.i.preheader.i5.i:                          ; preds = %.lr.ph.i.preheader.preheader.i3.i, %_ZN5boost9unit_test9ut_detail20bcs_char_traits_implIKcE4findEPS3_mc.exit.i10.i
   %.0.i.i = phi ptr [ %i.m, %_ZN5boost9unit_test9ut_detail20bcs_char_traits_implIKcE4findEPS3_mc.exit.i10.i ], [ %i.d, %.lr.ph.i.preheader.preheader.i3.i ] ; 2 uses
   %i.m = getelementptr inbounds i8, ptr %.0.i.i, i64 -1 ; 3 uses
   %i.n = load i8, ptr %i.m, align 1, !tbaa !62
