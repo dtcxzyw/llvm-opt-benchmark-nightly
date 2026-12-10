@@ -202,6 +202,7 @@ bb.e:                                             ; preds = %bb.d
   %i.x = phi ptr [ %.pre, %.thread ], [ %i.d, %bb.c ]
   %i.y = load <2 x double>, ptr %1, align 8, !tbaa !35 ; 3 uses
   %i.z = load double, ptr %i.i, align 8, !tbaa !55
+  %9 = extractelement <2 x double> %i.y, i64 0
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.j, %.lr.ph.i
@@ -228,9 +229,9 @@ bb.g:                                             ; preds = %bb.f
   br i1 %.02751.i, label %.split.i, label %bb.h
 
 .split.i:                                         ; preds = %bb.g
-  %9 = fcmp olt <2 x double> %i.y, %i.aa
-  %10 = extractelement <2 x i1> %9, i64 0
-  br i1 %10, label %bb.j, label %bb.i
+  %10 = extractelement <2 x double> %i.aa, i64 0
+  %11 = fcmp olt double %9, %10
+  br i1 %11, label %bb.j, label %bb.i
 
 bb.h:                                             ; preds = %bb.g
   %i.ai = fcmp olt <2 x double> %i.y, %i.aa
@@ -329,6 +330,7 @@ bb.a:
   %i.d = load <2 x double>, ptr %1, align 8, !tbaa !35 ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 96
   %i.f = load double, ptr %i.e, align 8, !tbaa !55
+  %5 = extractelement <2 x double> %i.d, i64 0
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %bb.f
@@ -355,9 +357,9 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.02751, label %.split, label %bb.d
 
 .split:                                           ; preds = %bb.c
-  %5 = fcmp olt <2 x double> %i.d, %i.g
-  %6 = extractelement <2 x i1> %5, i64 0
-  br i1 %6, label %bb.f, label %bb.e
+  %6 = extractelement <2 x double> %i.g, i64 0
+  %7 = fcmp olt double %5, %6
+  br i1 %7, label %bb.f, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
   %i.o = fcmp olt <2 x double> %i.d, %i.g
