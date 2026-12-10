@@ -205,7 +205,7 @@ bb.eq:                                            ; preds = %bb.gl, %.preheader2
   br label %.lr.ph
 
 ._crit_edge:                                      ; preds = %bb.fk, %.preheader2100
-  %.1668.lcssa = phi i32 [ 0, %.preheader2100 ], [ %.2669, %bb.fk ] ; 34 uses
+  %.1668.lcssa = phi i32 [ 0, %.preheader2100 ], [ %.2669, %bb.fk ] ; 35 uses
   %.1664.lcssa = phi i32 [ 0, %.preheader2100 ], [ %.3666, %bb.fk ] ; 16 uses
   %.1660.lcssa = phi i32 [ 0, %.preheader2100 ], [ %.3662, %bb.fk ] ; 16 uses
   %i.oo = load i32, ptr %i.oa, align 8, !tbaa !123 ; 2 uses
@@ -608,7 +608,7 @@ bb.gz:                                            ; preds = %._crit_edge2178, %b
 
 bb.ha:                                            ; preds = %bb.gz
   %i.vl = getelementptr inbounds nuw i8, ptr %i.vj, i64 16
-  %i.vm = load i32, ptr %i.vl, align 4, !tbaa !101 ; 6 uses
+  %i.vm = load i32, ptr %i.vl, align 4, !tbaa !101 ; 4 uses
   %i.vn = icmp slt i32 %i.vm, %.1655.lcssa
   br i1 %i.vn, label %.lr.ph2183.preheader, label %.loopexit2091
 
@@ -617,12 +617,9 @@ bb.ha:                                            ; preds = %bb.gz
   br label %.lr.ph2183
 
 .lr.ph2183:                                       ; preds = %.lr.ph2183.preheader, %bb.hc
-  %indvar = phi i32 [ 0, %.lr.ph2183.preheader ], [ %indvar.next, %bb.hc ] ; 2 uses
-  %indvars.iv2447.in = phi i32 [ %i.vm, %.lr.ph2183.preheader ], [ %indvars.iv2447, %bb.hc ]
-  %indvars.iv2439 = phi i64 [ %i.vo, %.lr.ph2183.preheader ], [ %indvars.iv.next2440, %bb.hc ] ; 3 uses
+  %indvars.iv2439 = phi i64 [ %i.vo, %.lr.ph2183.preheader ], [ %indvars.iv.next2440, %bb.hc ] ; 6 uses
   %.06272180 = phi i32 [ %i.vm, %.lr.ph2183.preheader ], [ %.16281916, %bb.hc ] ; 5 uses
   %.sroa.01855.02179 = phi ptr [ %i.vj, %.lr.ph2183.preheader ], [ %.sroa.01855.11915, %bb.hc ] ; 3 uses
-  %indvars.iv2447 = add i32 %indvars.iv2447.in, 1 ; 2 uses
   %i.vp = getelementptr inbounds nuw i8, ptr %.sroa.01855.02179, i64 16
   %i.vq = load i32, ptr %i.vp, align 4, !tbaa !101 ; 2 uses
   %i.vr = trunc nsw i64 %indvars.iv2439 to i32
@@ -649,27 +646,27 @@ bb.hb:                                            ; preds = %.lr.ph2183
   br i1 %i.wa, label %.lr.ph2188.preheader, label %.loopexit2091
 
 .lr.ph2188.preheader:                             ; preds = %.preheader2090
-  %76 = sext i32 %indvars.iv2447 to i64           ; 5 uses
+  %76 = add nsw i64 %indvars.iv2439, 1            ; 4 uses
   %i.wb = sext i32 %.06272180 to i64              ; 5 uses
-  %77 = add nsw i32 %.1655.lcssa, -2
-  %i.wc = add i32 %i.vm, %indvar
-  %i.wd = sub i32 %77, %i.wc                      ; 2 uses
+  %77 = trunc i64 %indvars.iv2439 to i32
+  %i.wc = add nsw i32 %.1655.lcssa, -2
+  %i.wd = sub i32 %i.wc, %77                      ; 2 uses
   %i.we = zext i32 %i.wd to i64
   %i.wf = add nuw nsw i64 %i.we, 1                ; 2 uses
   %min.iters.check = icmp ult i32 %i.wd, 11
   br i1 %min.iters.check, label %.lr.ph2188.preheader3464, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph2188.preheader
-  %i.wg = sub nsw i64 %i.wb, %76
-  %i.wh = shl nsw i64 %i.wg, 2
-  %i.wi = add nsw i64 %i.wh, -1
+  %i.wg = sub i64 %i.wb, %indvars.iv2439
+  %i.wh = shl i64 %i.wg, 2
+  %i.wi = add i64 %i.wh, -5
   %diff.check = icmp ult i64 %i.wi, 31
   br i1 %diff.check, label %.lr.ph2188.preheader3464, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.wf, 8589934584              ; 4 uses
   %i.wj = add nsw i64 %n.vec, %i.wb               ; 2 uses
-  %i.wk = add nsw i64 %n.vec, %76
+  %i.wk = add i64 %76, %n.vec
   %invariant.gep.a = getelementptr [4 x i8], ptr %i.nh, i64 %76
   %invariant.gep3651 = getelementptr [4 x i8], ptr %i.nh, i64 %i.wb
   br label %vector.body
@@ -760,7 +757,6 @@ bb.hc:                                            ; preds = %.thread1912, %bb.hb
   %indvars.iv.next2440 = add nsw i64 %indvars.iv2439, 1 ; 2 uses
   %lftr.wideiv = trunc i64 %indvars.iv.next2440 to i32
   %exitcond2443.not = icmp eq i32 %.1655.lcssa, %lftr.wideiv
-  %indvar.next = add i32 %indvar, 1
   br i1 %exitcond2443.not, label %.loopexit2091, label %.lr.ph2183, !llvm.loop !231
 
 .loopexit2091.loopexit:                           ; preds = %.lr.ph2188.prol.loopexit, %.lr.ph2188, %middle.block
@@ -1163,7 +1159,7 @@ bb.jl:                                            ; preds = %bb.jk
   br i1 %.not19702202, label %.loopexit2084, label %.lr.ph2206
 
 .lr.ph2206:                                       ; preds = %bb.jl
-  %i.aga = sext i32 %.1668.lcssa to i64           ; 6 uses
+  %i.aga = sext i32 %.1668.lcssa to i64           ; 5 uses
   %i.agb = icmp slt i32 %.1668.lcssa, 0
   %.not.i.i.i.i = icmp eq i32 %.1668.lcssa, 0
   %i.agc = shl nuw nsw i64 %i.aga, 5
@@ -1188,11 +1184,10 @@ _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_ch
   %wide.trip.count2484 = zext nneg i32 %.1664.lcssa to i64
   %wide.trip.count2490 = zext nneg i32 %.1660.lcssa to i64
   %wide.trip.count2496.a = zext nneg i32 %.1660.lcssa to i64
-  %78 = add nsw i64 %i.aga, -1
   %xtraiter3495 = and i64 %i.aga, 3
   %i.agp = and i32 %.1668.lcssa, 3
   %lcmp.mod3496.not = icmp eq i32 %i.agp, 0
-  %i.agq = icmp ult i64 %78, 3
+  %i.agq = icmp ult i32 %.1668.lcssa, 4
   br label %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_check_init_lenEmRKS6_.exit.i
 
 .lr.ph2206.split.us:                              ; preds = %.lr.ph2206
@@ -1595,7 +1590,8 @@ _ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i.preheader: ; preds = %.lr.
   %wide.trip.count2514 = zext i32 %.1664.lcssa to i64 ; 4 uses
   %wide.trip.count2526.a = zext i32 %.1660.lcssa to i64 ; 4 uses
   %xtraiter3498 = and i64 %wide.trip.count2502, 3 ; 3 uses
-  %i.and = icmp ult i32 %.1668.lcssa, 4
+  %78 = add nsw i32 %.1668.lcssa, -1
+  %i.and = icmp ult i32 %78, 3
   %unroll_iter = and i64 %wide.trip.count2502, 2147483644
   %lcmp.mod3499.not = icmp eq i64 %xtraiter3498, 0
   %lcmp.mod3500 = icmp ne i64 %xtraiter3498, 0
@@ -1998,7 +1994,8 @@ _ZNSt6vectorIdSaIdEE17_S_check_init_lenEmRKS0_.exit.i.preheader: ; preds = %.lr.
   %wide.trip.count2550 = zext i32 %.1664.lcssa to i64 ; 4 uses
   %wide.trip.count2562 = zext i32 %.1660.lcssa to i64 ; 4 uses
   %xtraiter3529 = and i64 %wide.trip.count2538, 3 ; 3 uses
-  %i.ban = icmp ult i32 %.1668.lcssa, 4
+  %79 = add nsw i32 %.1668.lcssa, -1
+  %i.ban = icmp ult i32 %79, 3
   %unroll_iter3533 = and i64 %wide.trip.count2538, 2147483644
   %lcmp.mod3531.not = icmp eq i64 %xtraiter3529, 0
   %lcmp.mod3532 = icmp ne i64 %xtraiter3529, 0

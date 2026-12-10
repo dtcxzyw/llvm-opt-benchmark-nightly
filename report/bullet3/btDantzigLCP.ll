@@ -204,13 +204,12 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %bb.e
-  %indvars.iv55 = phi i32 [ 1, %.lr.ph ], [ %indvars.iv.next56, %bb.e ] ; 2 uses
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.e ] ; 5 uses
   %.03946 = phi i32 [ -1, %.lr.ph ], [ %spec.select, %bb.e ]
   %i.g = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %indvars.iv
   %i.h = load i32, ptr %i.g, align 4, !tbaa !50   ; 2 uses
   %i.i = icmp eq i32 %i.h, %i.f
-  %i.j = trunc nuw nsw i64 %indvars.iv to i32     ; 4 uses
+  %i.j = trunc nuw nsw i64 %indvars.iv to i32     ; 5 uses
   %spec.select = select i1 %i.i, i32 %i.j, i32 %.03946 ; 3 uses
   %i.k = icmp eq i32 %i.h, %1
   br i1 %i.k, label %bb.c, label %bb.e
@@ -231,7 +230,8 @@ bb.c:                                             ; preds = %bb.b
 
 .preheader.preheader:                             ; preds = %bb.c
   %i.v = zext nneg i32 %i.d to i64                ; 2 uses
-  %smax = tail call i32 @llvm.smax.i32(i32 %i.d, i32 %indvars.iv55) ; 2 uses
+  %3 = add nuw nsw i32 %i.j, 1
+  %smax = tail call i32 @llvm.smax.i32(i32 %i.d, i32 %3) ; 2 uses
   %indvars.iv.next5477 = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.w = icmp samesign ult i64 %indvars.iv.next5477, %i.v
   br i1 %i.w, label %.lr.ph79, label %.loopexit
@@ -273,7 +273,6 @@ bb.d:                                             ; preds = %.loopexit
 bb.e:                                             ; preds = %bb.b
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  %indvars.iv.next56 = add nuw i32 %indvars.iv55, 1
   br i1 %exitcond.not, label %.loopexit42, label %bb.b, !llvm.loop !160
 
 .loopexit42:                                      ; preds = %bb.e, %bb.a, %.loopexit, %bb.d

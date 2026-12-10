@@ -204,7 +204,6 @@ declare void @uriResetUriA(ptr noundef) local_unnamed_addr #3
 ; Function Attrs: nounwind uwtable
 define internal fastcc ptr @uriParseIPv6address2A(ptr nofree noundef nonnull %0, ptr noundef %1, ptr noundef %2, ptr noundef %3) unnamed_addr #0 !guid !101 {
 bb.a:
-  %4 = ptrtoaddr ptr %2 to i64
   %i.a = alloca [4 x i8], align 1                 ; 16 uses
   %i.b = alloca [14 x i8], align 1                ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
@@ -223,16 +222,10 @@ bb.b:                                             ; preds = %bb.a
   store i32 1, ptr %i.h, align 8, !tbaa !30
   br label %.thread372
 
-.preheader:                                       ; preds = %.thread339
-  %scevgep = getelementptr i8, ptr %.2297, i64 %4
-  %5 = sub i64 0, %.2297.lcssa706717
-  %scevgep718 = getelementptr i8, ptr %scevgep, i64 %5
-  br label %bb.c
-
-bb.c:                                             ; preds = %.preheader, %bb.aj
-  %.1296 = phi ptr [ %i.el, %bb.aj ], [ %i.kl, %.preheader ] ; 18 uses
-  %.1271 = phi i32 [ %.2272, %bb.aj ], [ 0, %.preheader ] ; 17 uses
-  %.1265 = phi i32 [ %.2266, %bb.aj ], [ 1, %.preheader ] ; 5 uses
+bb.c:                                             ; preds = %.thread339, %bb.aj
+  %.1296 = phi ptr [ %i.el, %bb.aj ], [ %i.kl, %.thread339 ] ; 18 uses
+  %.1271 = phi i32 [ %.2272, %bb.aj ], [ 0, %.thread339 ] ; 17 uses
+  %.1265 = phi i32 [ %.2266, %bb.aj ], [ 1, %.thread339 ] ; 5 uses
   %i.i = load i8, ptr %.1296, align 1, !tbaa !12  ; 2 uses
   switch i8 %i.i, label %bb.ai [
     i8 48, label %bb.d
@@ -520,8 +513,8 @@ bb.aj:                                            ; preds = %bb.t, %bb.f
   %.2272 = phi i32 [ %i.p, %bb.f ], [ 0, %bb.t ]
   %.2266 = phi i32 [ %.1265, %bb.f ], [ %i.bv, %bb.t ]
   %i.el = getelementptr inbounds nuw i8, ptr %.1296, i64 1 ; 2 uses
-  %exitcond.not = icmp eq ptr %i.el, %scevgep718
-  br i1 %exitcond.not, label %bb.ak, label %bb.c
+  %.not318 = icmp ult ptr %i.el, %2
+  br i1 %.not318, label %bb.c, label %bb.ak
 
 bb.ak:                                            ; preds = %bb.aj
   %i.em = load ptr, ptr %0, align 8, !tbaa !11
@@ -533,7 +526,7 @@ bb.ak:                                            ; preds = %bb.aj
   br label %.thread372
 
 .preheader381:                                    ; preds = %bb.a, %bb.bt
-  %.2297 = phi ptr [ %i.kf, %bb.bt ], [ %1, %bb.a ] ; 22 uses
+  %.2297 = phi ptr [ %i.kf, %bb.bt ], [ %1, %bb.a ] ; 20 uses
   %.1283 = phi i32 [ %.4286, %bb.bt ], [ 0, %bb.a ] ; 7 uses
   %.1278 = phi i32 [ %.3280, %bb.bt ], [ 0, %bb.a ] ; 7 uses
   %.3273 = phi i32 [ %.5275, %bb.bt ], [ 0, %bb.a ] ; 20 uses
@@ -725,7 +718,6 @@ bb.ay:                                            ; preds = %bb.ax
   br label %.thread372
 
 bb.az:                                            ; preds = %.preheader381
-  %.2297.lcssa706717 = ptrtoaddr ptr %.2297 to i64
   %i.gz = icmp sgt i32 %.1278, 6
   br i1 %i.gz, label %bb.bb, label %bb.ba
 
@@ -929,7 +921,7 @@ bb.bt:                                            ; preds = %.sink.split, %bb.av
   store i8 %i.kg, ptr %i.kk, align 1, !tbaa !12
   %i.kl = getelementptr inbounds nuw i8, ptr %.2297, i64 1 ; 2 uses
   %.not316349 = icmp ult ptr %i.kl, %2
-  br i1 %.not316349, label %.preheader, label %.loopexit
+  br i1 %.not316349, label %bb.c, label %.loopexit
 
 .loopexit:                                        ; preds = %bb.bt, %.thread339
   %i.km = load ptr, ptr %0, align 8, !tbaa !11

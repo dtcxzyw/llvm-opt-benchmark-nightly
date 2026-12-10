@@ -136,14 +136,12 @@ bb.b:                                             ; preds = %bb.a
 
 .preheader45.3:                                   ; preds = %.preheader45.2
   %indvars.iv.next.3 = add nuw nsw i64 %indvars.iv87, 4
-  %indvars.iv.next64.3 = add nuw nsw i32 %indvars.iv6386, 4
   br label %.preheader45.preheader
 
 .preheader45.preheader:                           ; preds = %bb.b, %.preheader45.3
   %.069.i4889 = phi ptr [ %i.k, %.preheader45.3 ], [ %i.d, %bb.b ]
   %.068.i4988 = phi i32 [ %i.i, %.preheader45.3 ], [ 0, %bb.b ] ; 5 uses
   %indvars.iv87 = phi i64 [ %indvars.iv.next.3, %.preheader45.3 ], [ 1, %bb.b ] ; 5 uses
-  %indvars.iv6386 = phi i32 [ %indvars.iv.next64.3, %.preheader45.3 ], [ 1, %bb.b ] ; 5 uses
   %i.l = getelementptr inbounds nuw i8, ptr %.069.i4889, i64 16
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !15   ; 2 uses
   %.not83.i = icmp eq ptr %i.m, null
@@ -151,17 +149,14 @@ bb.b:                                             ; preds = %bb.a
 
 .split.loop.exit:                                 ; preds = %.preheader45.2
   %indvars.iv.next.2.le = add nuw nsw i64 %indvars.iv87, 3
-  %indvars.iv.next64.2.le = add nuw nsw i32 %indvars.iv6386, 3
   br label %bb.c
 
 .split.loop.exit96:                               ; preds = %.preheader45.1
   %indvars.iv.next.1.le = add nuw nsw i64 %indvars.iv87, 2
-  %indvars.iv.next64.1.le = add nuw nsw i32 %indvars.iv6386, 2
   %i.n = or disjoint i32 %.068.i4988, 3
   br label %bb.c
 
 .split.loop.exit100:                              ; preds = %.preheader45.preheader.1
-  %indvars.iv.next64.le = add nuw nsw i32 %indvars.iv6386, 1
   %indvars.iv.next.le = add nuw nsw i64 %indvars.iv87, 1
   %i.o = or disjoint i32 %.068.i4988, 2
   br label %bb.c
@@ -172,8 +167,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %.split.loop.exit104, %.split.loop.exit100, %.split.loop.exit96, %.split.loop.exit
   %indvars.iv87.lcssa = phi i64 [ %indvars.iv.next.le, %.split.loop.exit100 ], [ %indvars.iv.next.1.le, %.split.loop.exit96 ], [ %indvars.iv.next.2.le, %.split.loop.exit ], [ %indvars.iv87, %.split.loop.exit104 ]
-  %indvars.iv6386.lcssa = phi i32 [ %indvars.iv.next64.le, %.split.loop.exit100 ], [ %indvars.iv.next64.1.le, %.split.loop.exit96 ], [ %indvars.iv.next64.2.le, %.split.loop.exit ], [ %indvars.iv6386, %.split.loop.exit104 ]
-  %.lcssa91 = phi i32 [ %i.o, %.split.loop.exit100 ], [ %i.n, %.split.loop.exit96 ], [ %i.i, %.split.loop.exit ], [ %i.p, %.split.loop.exit104 ]
+  %.lcssa91 = phi i32 [ %i.o, %.split.loop.exit100 ], [ %i.n, %.split.loop.exit96 ], [ %i.i, %.split.loop.exit ], [ %i.p, %.split.loop.exit104 ] ; 2 uses
   %i.q = shl nuw nsw i32 %.lcssa91, 3
   %i.r = zext nneg i32 %i.q to i64
   %i.s = tail call noalias ptr @malloc(i64 noundef %i.r) #13, !inline_history !37 ; 5 uses
@@ -192,7 +186,7 @@ bb.c:                                             ; preds = %.split.loop.exit104
   br i1 %i.w, label %.preheader44, label %.preheader.preheader, !llvm.loop !38
 
 .preheader.preheader:                             ; preds = %.preheader44
-  %wide.trip.count = zext nneg i32 %indvars.iv6386.lcssa to i64
+  %wide.trip.count = zext nneg i32 %.lcssa91 to i64
   br label %.preheader
 
 tool2curlparts.exit.thread36:                     ; preds = %bb.q

@@ -205,8 +205,7 @@ _sp_copy.exit.preheader:                          ; preds = %bb.f, %bb.g
 
 _sp_copy.exit:                                    ; preds = %_sp_copy.exit.preheader, %sp_div_d.exit
   %i.r = phi i16 [ %i.an, %sp_div_d.exit ], [ %i.j, %_sp_copy.exit.preheader ] ; 4 uses
-  %indvars.iv58 = phi i32 [ %indvars.iv.next59, %sp_div_d.exit ], [ 0, %_sp_copy.exit.preheader ] ; 2 uses
-  %indvars.iv = phi i64 [ %indvars.iv.next, %sp_div_d.exit ], [ 0, %_sp_copy.exit.preheader ] ; 6 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next, %sp_div_d.exit ], [ 0, %_sp_copy.exit.preheader ] ; 7 uses
   %.048 = phi i64 [ %.149, %sp_div_d.exit ], [ 0, %_sp_copy.exit.preheader ]
   %i.s = icmp ugt i16 %i.r, %i.l
   br i1 %i.s, label %sp_div_d.exit, label %.thread.i
@@ -266,21 +265,21 @@ sp_div_d.exit:                                    ; preds = %.preheader.i.i, %.t
   %i.aq = getelementptr inbounds nuw i8, ptr %1, i64 %indvars.iv
   store i8 %i.ap, ptr %i.aq, align 1, !tbaa !41
   %.not = icmp eq i16 %i.an, 0
-  %indvars.iv.next59 = add nuw i32 %indvars.iv58, 1
   br i1 %.not, label %bb.i, label %_sp_copy.exit, !llvm.loop !185
 
 bb.i:                                             ; preds = %sp_div_d.exit
+  %2 = trunc nuw nsw i64 %indvars.iv to i32
   %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 %indvars.iv.next
   store i8 0, ptr %i.ar, align 1, !tbaa !41
-  %i.as = lshr i32 %indvars.iv58, 1
-  %i.at = add nuw nsw i32 %i.as, 1                ; 2 uses
-  %wide.trip.count = zext nneg i32 %i.at to i64   ; 2 uses
+  %i.as = lshr i32 %2, 1
+  %i.at = add nuw i32 %i.as, 1                    ; 2 uses
+  %wide.trip.count = zext i32 %i.at to i64        ; 2 uses
   %xtraiter = and i64 %wide.trip.count, 1
   %i.au = icmp samesign ult i64 %indvars.iv, 2
   br i1 %i.au, label %.epil.preheader, label %.new
 
 .new:                                             ; preds = %bb.i
-  %unroll_iter = and i64 %wide.trip.count, 2147483646
+  %unroll_iter = and i64 %wide.trip.count, 4294967294
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.j, %.new

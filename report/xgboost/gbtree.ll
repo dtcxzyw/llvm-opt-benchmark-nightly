@@ -205,12 +205,10 @@ bb.a:
   %2 = alloca %"class.std::unique_ptr.81", align 8 ; 8 uses
   %i.a = alloca i8, align 1                       ; 5 uses
   %3 = alloca %"class.dmlc::LogMessageFatal", align 1 ; 7 uses
-  %scevgep = getelementptr i8, ptr %0, i64 8
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.c, %bb.a
-  %indvars.iv241 = phi ptr [ %scevgep242, %bb.c ], [ %scevgep, %bb.a ] ; 2 uses
-  %.0132 = phi ptr [ %i.c, %bb.c ], [ %0, %bb.a ] ; 3 uses
+  %.0132 = phi ptr [ %0, %bb.a ], [ %i.c, %bb.c ] ; 4 uses
   %i.b = load i8, ptr %.0132, align 1, !tbaa !55  ; 3 uses
   switch i8 %i.b, label %_ZN4dmlc7isspaceEc.exit [
     i8 32, label %bb.c
@@ -222,16 +220,16 @@ bb.b:                                             ; preds = %bb.c, %bb.a
 
 bb.c:                                             ; preds = %bb.b, %bb.b, %bb.b, %bb.b, %bb.b
   %i.c = getelementptr inbounds nuw i8, ptr %.0132, i64 1
-  %scevgep242 = getelementptr i8, ptr %indvars.iv241, i64 1
   br label %bb.b, !llvm.loop !1309
 
 _ZN4dmlc7isspaceEc.exit:                          ; preds = %bb.b
   %.not151 = icmp eq i8 %i.b, 45                  ; 3 uses
   %i.d = icmp eq i8 %i.b, 43
-  %i.e = or i1 %.not151, %i.d
-  %.1133.idx = zext i1 %i.e to i64                ; 2 uses
+  %i.e = or i1 %.not151, %i.d                     ; 2 uses
+  %.1133.idx = zext i1 %i.e to i64
   %.1133 = getelementptr inbounds nuw i8, ptr %.0132, i64 %.1133.idx ; 9 uses
-  %scevgep243 = getelementptr i8, ptr %indvars.iv241, i64 %.1133.idx
+  %4 = select i1 %i.e, i64 9, i64 8
+  %scevgep243 = getelementptr i8, ptr %.0132, i64 %4
   %i.f = load i8, ptr %.1133, align 1, !tbaa !55
   %i.g = and i8 %i.f, -33
   %i.h = icmp eq i8 %i.g, 73

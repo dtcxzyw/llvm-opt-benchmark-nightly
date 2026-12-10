@@ -204,8 +204,7 @@ bb.p:                                             ; preds = %bb.o
   br i1 %.not133148.not, label %.critedge, label %.lr.ph150
 
 .lr.ph150:                                        ; preds = %.preheader144, %bb.q
-  %indvars.iv164 = phi i32 [ %indvars.iv.next165, %bb.q ], [ 0, %.preheader144 ] ; 2 uses
-  %indvars.iv158 = phi i64 [ %indvars.iv.next159, %bb.q ], [ 0, %.preheader144 ] ; 4 uses
+  %indvars.iv158 = phi i64 [ %indvars.iv.next159, %bb.q ], [ 0, %.preheader144 ] ; 5 uses
   %i.cm = tail call ptr @SDL_CreateKeymap(i1 noundef zeroext false) #12
   %i.cn = load ptr, ptr %i.v, align 8
   %i.co = getelementptr inbounds nuw [8 x i8], ptr %i.cn, i64 %indvars.iv158
@@ -218,11 +217,7 @@ bb.p:                                             ; preds = %bb.o
 
 .preheader:                                       ; preds = %.lr.ph150
   %.not155 = icmp eq i64 %indvars.iv158, 0
-  br i1 %.not155, label %._crit_edge153, label %.lr.ph152.preheader
-
-.lr.ph152.preheader:                              ; preds = %.preheader
-  %wide.trip.count = zext i32 %indvars.iv164 to i64
-  br label %.lr.ph152
+  br i1 %.not155, label %._crit_edge153, label %.lr.ph152
 
 ._crit_edge153.loopexit:                          ; preds = %.lr.ph152
   %.pre = load ptr, ptr %i.v, align 8
@@ -234,14 +229,14 @@ bb.p:                                             ; preds = %bb.o
   store ptr null, ptr %i.v, align 8
   br label %bb.ah
 
-.lr.ph152:                                        ; preds = %.lr.ph152.preheader, %.lr.ph152
-  %indvars.iv161 = phi i64 [ 0, %.lr.ph152.preheader ], [ %indvars.iv.next162, %.lr.ph152 ] ; 2 uses
+.lr.ph152:                                        ; preds = %.preheader, %.lr.ph152
+  %indvars.iv161 = phi i64 [ %indvars.iv.next162, %.lr.ph152 ], [ 0, %.preheader ] ; 2 uses
   %i.ct = load ptr, ptr %i.v, align 8
   %i.cu = getelementptr inbounds nuw [8 x i8], ptr %i.ct, i64 %indvars.iv161
   %i.cv = load ptr, ptr %i.cu, align 8
   tail call void @SDL_DestroyKeymap(ptr noundef %i.cv) #12
   %indvars.iv.next162 = add nuw nsw i64 %indvars.iv161, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next162, %wide.trip.count
+  %exitcond.not = icmp eq i64 %indvars.iv.next162, %indvars.iv158
   br i1 %exitcond.not, label %._crit_edge153.loopexit, label %.lr.ph152, !llvm.loop !138
 
 bb.q:                                             ; preds = %.lr.ph150
@@ -249,7 +244,6 @@ bb.q:                                             ; preds = %.lr.ph150
   %i.cw = load i32, ptr %i.r, align 8
   %i.cx = zext i32 %i.cw to i64
   %.not133 = icmp samesign ult i64 %indvars.iv.next159, %i.cx
-  %indvars.iv.next165 = add nuw i32 %indvars.iv164, 1
   br i1 %.not133, label %.lr.ph150, label %.critedge, !llvm.loop !139
 
 .critedge:                                        ; preds = %bb.q, %.preheader144

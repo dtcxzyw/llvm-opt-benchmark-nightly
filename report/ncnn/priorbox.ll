@@ -204,10 +204,9 @@ bb.b:                                             ; preds = %bb.a
   br label %.preheader.us.us.us.us
 
 .preheader.us.us.us.us:                           ; preds = %._crit_edge73.us.us.us.us, %.preheader.lr.ph.us.us
-  %.06379.us.us.us.us = phi ptr [ %i.ay, %.preheader.lr.ph.us.us ], [ %.lcssa155, %._crit_edge73.us.us.us.us ] ; 8 uses
+  %.06379.us.us.us.us = phi ptr [ %i.ay, %.preheader.lr.ph.us.us ], [ %.lcssa155, %._crit_edge73.us.us.us.us ] ; 6 uses
   %.06478.us.us.us.us = phi float [ %i.ba, %.preheader.lr.ph.us.us ], [ %i.dl, %._crit_edge73.us.us.us.us ] ; 5 uses
   %.06677.us.us.us.us = phi i32 [ 0, %.preheader.lr.ph.us.us ], [ %i.dm, %._crit_edge73.us.us.us.us ]
-  %.06379.us.us.us.us210 = ptrtoaddr ptr %.06379.us.us.us.us to i64
   br i1 %min.iters.check247, label %scalar.ph246.preheader, label %vector.memcheck248
 
 vector.memcheck248:                               ; preds = %.preheader.us.us.us.us
@@ -266,7 +265,7 @@ scalar.ph246:                                     ; preds = %scalar.ph246.prehea
   %i.cd = fadd fast <4 x float> %i.ca, %i.cb
   %i.ce = shufflevector <4 x float> %i.cc, <4 x float> %i.cd, <4 x i32> <i32 2, i32 3, i32 4, i32 5>
   store <4 x float> %i.ce, ptr %.168.us.us.us.us, align 4, !tbaa !26
-  %i.cf = getelementptr i8, ptr %.168.us.us.us.us, i64 16 ; 2 uses
+  %i.cf = getelementptr inbounds nuw i8, ptr %.168.us.us.us.us, i64 16 ; 2 uses
   %indvars.iv.next119 = add nuw nsw i64 %indvars.iv118, 1 ; 2 uses
   %exitcond122.not = icmp eq i64 %indvars.iv.next119, %wide.trip.count121
   br i1 %exitcond122.not, label %._crit_edge.us.us.us.us, label %scalar.ph246, !llvm.loop !88
@@ -279,10 +278,7 @@ scalar.ph246:                                     ; preds = %scalar.ph246.prehea
   br i1 %min.iters.check214, label %scalar.ph213.preheader, label %vector.memcheck215
 
 vector.memcheck215:                               ; preds = %._crit_edge.us.us.us.us
-  %11 = ptrtoaddr ptr %.lcssa to i64
-  %reass.sub = sub i64 %11, %.06379.us.us.us.us210
-  %12 = getelementptr i8, ptr %.06379.us.us.us.us, i64 %i.an
-  %i.ci = getelementptr i8, ptr %12, i64 %reass.sub
+  %i.ci = getelementptr i8, ptr %.lcssa, i64 %i.an
   %i.cj = getelementptr i8, ptr %i.ci, i64 -16
   %bound0216 = icmp ult ptr %.lcssa, %scevgep211
   %bound1217 = icmp ult ptr %scevgep212, %i.cj

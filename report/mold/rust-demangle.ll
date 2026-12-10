@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.e, %bb.b
   %.pre.i = phi i8 [ 0, %bb.b ], [ %.pre.i97, %bb.e ] ; 2 uses
   %i.i = phi i64 [ %i.f, %bb.b ], [ %i.o, %bb.e ] ; 5 uses
-  %.017.i.i = phi i64 [ 0, %bb.b ], [ %i.r, %bb.e ] ; 4 uses
+  %.017.i.i = phi i64 [ 0, %bb.b ], [ %i.r, %bb.e ] ; 3 uses
   %i.j = icmp ult i64 %i.i, %i.h
   br i1 %i.j, label %peek.exit.i.i.i, label %peek.exit.thread.i.i.i
 
@@ -257,9 +257,8 @@ parse_hex_nibbles.exit.i:                         ; preds = %peek.exit.i.i.i
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader, %bb.f
-  %indvar = phi i64 [ 0, %.lr.ph.i.preheader ], [ %indvar.next, %bb.f ] ; 2 uses
-  %.sroa.5.011.i = phi i64 [ %.017.i.i, %.lr.ph.i.preheader ], [ %i.y, %bb.f ] ; 6 uses
-  %.sroa.0.010.i = phi ptr [ %i.u, %.lr.ph.i.preheader ], [ %i.x, %bb.f ] ; 6 uses
+  %.sroa.5.011.i = phi i64 [ %i.y, %bb.f ], [ %.017.i.i, %.lr.ph.i.preheader ] ; 7 uses
+  %.sroa.0.010.i = phi ptr [ %i.x, %bb.f ], [ %i.u, %.lr.ph.i.preheader ] ; 6 uses
   %i.v = load i8, ptr %.sroa.0.010.i, align 1, !tbaa !30
   %i.w = icmp eq i8 %i.v, 48
   br i1 %i.w, label %bb.f, label %bb.g
@@ -268,7 +267,6 @@ bb.f:                                             ; preds = %.lr.ph.i
   %i.x = getelementptr inbounds nuw i8, ptr %.sroa.0.010.i, i64 1
   %i.y = add i64 %.sroa.5.011.i, -1               ; 2 uses
   %.not.i = icmp eq i64 %i.y, 0
-  %indvar.next = add i64 %indvar, 1
   br i1 %.not.i, label %._crit_edge, label %.lr.ph.i, !llvm.loop !6
 
 .loopexit:                                        ; preds = %next.exit.i.i, %parse_hex_nibbles.exit.i
@@ -280,9 +278,8 @@ bb.g:                                             ; preds = %.lr.ph.i
   br i1 %i.z, label %bb.h, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %bb.g
-  %.neg = add i64 %indvar, 1
   %xtraiter = and i64 %.sroa.5.011.i, 1
-  %i.aa = icmp eq i64 %.017.i.i, %.neg
+  %i.aa = icmp eq i64 %.sroa.5.011.i, 1
   br i1 %i.aa, label %.lr.ph.epil.preheader, label %.lr.ph.preheader.new
 
 .lr.ph.preheader.new:                             ; preds = %.lr.ph.preheader

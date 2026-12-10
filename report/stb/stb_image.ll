@@ -204,7 +204,6 @@ bb.a:
   br label %bb.d
 
 bb.b:                                             ; preds = %bb.ab
-  %indvars.iv.next303 = add nuw nsw i32 %indvars.iv302387, 1
   %i.n = icmp eq i64 %indvars.iv.next, 10
   br i1 %i.n, label %bb.c, label %bb.d, !llvm.loop !522
 
@@ -215,8 +214,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.a, %bb.b
   %.0125389 = phi i32 [ 0, %bb.a ], [ %i.df, %bb.b ]
-  %indvars.iv388 = phi i64 [ 0, %bb.a ], [ %indvars.iv.next, %bb.b ] ; 2 uses
-  %indvars.iv302387 = phi i32 [ 1, %bb.a ], [ %indvars.iv.next303, %bb.b ] ; 2 uses
+  %indvars.iv388 = phi i64 [ 0, %bb.a ], [ %indvars.iv.next, %bb.b ] ; 3 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv388, 1 ; 2 uses
   %i.p = getelementptr inbounds nuw [3 x i8], ptr %5, i64 %indvars.iv388 ; 3 uses
   %i.q = load ptr, ptr %i.c, align 8, !tbaa !29   ; 4 uses
@@ -503,8 +501,9 @@ bb.ac:                                            ; preds = %bb.ab
   %i.dz = getelementptr inbounds nuw i8, ptr %i.a, i64 2
   %i.ea = getelementptr inbounds nuw i8, ptr %i.a, i64 3
   %.not153276 = icmp sgt i32 %1, 0
+  %6 = add nuw i64 %indvars.iv388, 1
   %wide.trip.count311 = zext nneg i32 %2 to i64
-  %wide.trip.count = zext nneg i32 %indvars.iv302387 to i64
+  %wide.trip.count = and i64 %6, 4294967295
   br label %.preheader253
 
 .preheader253:                                    ; preds = %.preheader253.lr.ph, %.critedge161

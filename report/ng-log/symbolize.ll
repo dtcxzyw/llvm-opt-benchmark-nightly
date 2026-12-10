@@ -204,7 +204,7 @@ bb.n:                                             ; preds = %.thread25.i, %_ZN5n
   %i.aj = ptrtoint ptr %.sroa.30.1 to i64
   %i.ak = ptrtoint ptr %.sroa.21.0 to i64         ; 2 uses
   %i.al = sub i64 %i.aj, %i.ak
-  %i.am = call noundef ptr @memchr(ptr noundef nonnull %.sroa.21.0, i32 noundef 10, i64 noundef %i.al) #22 ; 18 uses
+  %i.am = call noundef ptr @memchr(ptr noundef nonnull %.sroa.21.0, i32 noundef 10, i64 noundef %i.al) #22 ; 19 uses
   %i.an = ptrtoaddr ptr %i.am to i64              ; 4 uses
   %i.ao = icmp eq ptr %i.am, null
   br i1 %i.ao, label %bb.o, label %bb.q
@@ -607,9 +607,8 @@ bb.aw:                                            ; preds = %bb.av
   br i1 %i.eg, label %.lr.ph197.preheader, label %._crit_edge
 
 .lr.ph197.preheader:                              ; preds = %.preheader
-  %i.eh = sub i64 0, %i.ed
-  %scevgep232 = getelementptr i8, ptr %i.ec, i64 %i.eh
-  %scevgep246 = getelementptr i8, ptr %scevgep232, i64 %i.an ; 2 uses
+  %i.eh = sub i64 %i.an, %i.ed
+  %scevgep246 = getelementptr i8, ptr %i.ec, i64 %i.eh
   br label %.lr.ph197
 
 .lr.ph197:                                        ; preds = %.lr.ph197.preheader, %bb.az
@@ -630,7 +629,7 @@ bb.ay:                                            ; preds = %.lr.ph197
 bb.az:                                            ; preds = %bb.ay, %bb.ax
   %.134 = phi i32 [ %i.ek, %bb.ax ], [ %.033195, %bb.ay ]
   %storemerge58 = getelementptr inbounds nuw i8, ptr %storemerge58196, i64 1 ; 2 uses
-  %exitcond247.not = icmp eq ptr %storemerge58, %scevgep246
+  %exitcond247.not = icmp eq ptr %storemerge58, %i.am
   br i1 %exitcond247.not, label %._crit_edge, label %.lr.ph197, !llvm.loop !35
 
 ._crit_edge:                                      ; preds = %bb.az, %bb.ay, %.preheader

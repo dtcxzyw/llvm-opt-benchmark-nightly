@@ -205,8 +205,7 @@ _ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit: ; pr
   %i.i = xor i64 %i.h, 126
   tail call void @_ZSt16__introsort_loopIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEElNS0_5__ops15_Iter_less_iterEEvT_S9_T0_T1_(ptr %i.a, ptr %i.c, i64 noundef %i.i)
   tail call void @_ZSt22__final_insertion_sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEENS0_5__ops15_Iter_less_iterEEvT_S9_T0_(ptr %i.a, ptr %i.c)
-  %.pre = load ptr, ptr %0, align 8, !tbaa !348   ; 4 uses
-  %.pre36 = ptrtoaddr ptr %.pre to i64            ; 2 uses
+  %.pre = load ptr, ptr %0, align 8, !tbaa !348   ; 3 uses
   %.pre13 = load ptr, ptr %i.b, align 8, !tbaa !348 ; 7 uses
   %.pre1335 = ptrtoaddr ptr %.pre13 to i64        ; 2 uses
   %i.j = icmp eq ptr %.pre, %.pre13
@@ -218,13 +217,11 @@ _ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit: ; pr
 .preheader.i.i.i:                                 ; preds = %.lr.ph
   %i.l = getelementptr inbounds nuw i8, ptr %i.m, i64 1 ; 2 uses
   %.not.i.i.i = icmp eq ptr %i.l, %.pre13
-  %indvar.next = add i64 %indvar, 1
   br i1 %.not.i.i.i, label %_ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit, label %.lr.ph, !llvm.loop !129
 
 .lr.ph:                                           ; preds = %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit, %.preheader.i.i.i
-  %indvar = phi i64 [ %indvar.next, %.preheader.i.i.i ], [ 0, %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit ] ; 3 uses
   %i.m = phi ptr [ %i.l, %.preheader.i.i.i ], [ %i.k, %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit ] ; 3 uses
-  %.sroa.09.0.i.i.i32 = phi ptr [ %i.m, %.preheader.i.i.i ], [ %.pre, %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit ] ; 5 uses
+  %.sroa.09.0.i.i.i32 = phi ptr [ %i.m, %.preheader.i.i.i ], [ %.pre, %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit ] ; 6 uses
   %i.n = load i8, ptr %.sroa.09.0.i.i.i32, align 1, !tbaa !204 ; 3 uses
   %i.o = load i8, ptr %i.m, align 1, !tbaa !204
   %i.p = icmp eq i8 %i.n, %i.o
@@ -236,12 +233,11 @@ _ZSt15__adjacent_findIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEENS0_5_
   br i1 %.not18.i.i, label %_ZSt6uniqueIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEET_S7_S7_.exit, label %.lr.ph.i.i.preheader
 
 .lr.ph.i.i.preheader:                             ; preds = %_ZSt15__adjacent_findIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEENS0_5__ops19_Iter_equal_to_iterEET_S9_S9_T0_.exit.i.i
+  %.sroa.09.0.i.i.i32.lcssa36 = ptrtoaddr ptr %.sroa.09.0.i.i.i32 to i64 ; 2 uses
   %2 = xor i64 %.pre1335, 2
-  %3 = add i64 %indvar, %.pre36
-  %i.r = sub i64 %2, %3
+  %i.r = sub i64 %2, %.sroa.09.0.i.i.i32.lcssa36
   %i.s = add i64 %.pre1335, -3
-  %4 = add i64 %indvar, %.pre36
-  %i.t = sub i64 %i.s, %4
+  %i.t = sub i64 %i.s, %.sroa.09.0.i.i.i32.lcssa36
   %xtraiter = and i64 %i.r, 3                     ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.prol.loopexit, label %.lr.ph.i.i.prol
@@ -644,8 +640,7 @@ _ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit: ; pr
   %i.i = xor i64 %i.h, 126
   tail call void @_ZSt16__introsort_loopIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEElNS0_5__ops15_Iter_less_iterEEvT_S9_T0_T1_(ptr %i.a, ptr %i.c, i64 noundef %i.i)
   tail call void @_ZSt22__final_insertion_sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEENS0_5__ops15_Iter_less_iterEEvT_S9_T0_(ptr %i.a, ptr %i.c)
-  %.pre = load ptr, ptr %0, align 8, !tbaa !348   ; 4 uses
-  %.pre36 = ptrtoaddr ptr %.pre to i64            ; 2 uses
+  %.pre = load ptr, ptr %0, align 8, !tbaa !348   ; 3 uses
   %.pre13 = load ptr, ptr %i.b, align 8, !tbaa !348 ; 7 uses
   %.pre1335 = ptrtoaddr ptr %.pre13 to i64        ; 2 uses
   %i.j = icmp eq ptr %.pre, %.pre13
@@ -657,13 +652,11 @@ _ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit: ; pr
 .preheader.i.i.i:                                 ; preds = %.lr.ph
   %i.l = getelementptr inbounds nuw i8, ptr %i.m, i64 1 ; 2 uses
   %.not.i.i.i = icmp eq ptr %i.l, %.pre13
-  %indvar.next = add i64 %indvar, 1
   br i1 %.not.i.i.i, label %_ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit, label %.lr.ph, !llvm.loop !129
 
 .lr.ph:                                           ; preds = %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit, %.preheader.i.i.i
-  %indvar = phi i64 [ %indvar.next, %.preheader.i.i.i ], [ 0, %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit ] ; 3 uses
   %i.m = phi ptr [ %i.l, %.preheader.i.i.i ], [ %i.k, %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit ] ; 3 uses
-  %.sroa.09.0.i.i.i32 = phi ptr [ %i.m, %.preheader.i.i.i ], [ %.pre, %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit ] ; 5 uses
+  %.sroa.09.0.i.i.i32 = phi ptr [ %i.m, %.preheader.i.i.i ], [ %.pre, %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit ] ; 6 uses
   %i.n = load i8, ptr %.sroa.09.0.i.i.i32, align 1, !tbaa !204 ; 3 uses
   %i.o = load i8, ptr %i.m, align 1, !tbaa !204
   %i.p = icmp eq i8 %i.n, %i.o
@@ -675,12 +668,11 @@ _ZSt15__adjacent_findIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEENS0_5_
   br i1 %.not18.i.i, label %_ZSt6uniqueIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEET_S7_S7_.exit, label %.lr.ph.i.i.preheader
 
 .lr.ph.i.i.preheader:                             ; preds = %_ZSt15__adjacent_findIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEENS0_5__ops19_Iter_equal_to_iterEET_S9_S9_T0_.exit.i.i
+  %.sroa.09.0.i.i.i32.lcssa36 = ptrtoaddr ptr %.sroa.09.0.i.i.i32 to i64 ; 2 uses
   %2 = xor i64 %.pre1335, 2
-  %3 = add i64 %indvar, %.pre36
-  %i.r = sub i64 %2, %3
+  %i.r = sub i64 %2, %.sroa.09.0.i.i.i32.lcssa36
   %i.s = add i64 %.pre1335, -3
-  %4 = add i64 %indvar, %.pre36
-  %i.t = sub i64 %i.s, %4
+  %i.t = sub i64 %i.s, %.sroa.09.0.i.i.i32.lcssa36
   %xtraiter = and i64 %i.r, 3                     ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.prol.loopexit, label %.lr.ph.i.i.prol
@@ -1083,8 +1075,7 @@ _ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit: ; pr
   %i.i = xor i64 %i.h, 126
   tail call void @_ZSt16__introsort_loopIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEElNS0_5__ops15_Iter_less_iterEEvT_S9_T0_T1_(ptr %i.a, ptr %i.c, i64 noundef %i.i)
   tail call void @_ZSt22__final_insertion_sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEENS0_5__ops15_Iter_less_iterEEvT_S9_T0_(ptr %i.a, ptr %i.c)
-  %.pre = load ptr, ptr %0, align 8, !tbaa !348   ; 4 uses
-  %.pre36 = ptrtoaddr ptr %.pre to i64            ; 2 uses
+  %.pre = load ptr, ptr %0, align 8, !tbaa !348   ; 3 uses
   %.pre13 = load ptr, ptr %i.b, align 8, !tbaa !348 ; 7 uses
   %.pre1335 = ptrtoaddr ptr %.pre13 to i64        ; 2 uses
   %i.j = icmp eq ptr %.pre, %.pre13
@@ -1096,13 +1087,11 @@ _ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit: ; pr
 .preheader.i.i.i:                                 ; preds = %.lr.ph
   %i.l = getelementptr inbounds nuw i8, ptr %i.m, i64 1 ; 2 uses
   %.not.i.i.i = icmp eq ptr %i.l, %.pre13
-  %indvar.next = add i64 %indvar, 1
   br i1 %.not.i.i.i, label %_ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit, label %.lr.ph, !llvm.loop !129
 
 .lr.ph:                                           ; preds = %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit, %.preheader.i.i.i
-  %indvar = phi i64 [ %indvar.next, %.preheader.i.i.i ], [ 0, %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit ] ; 3 uses
   %i.m = phi ptr [ %i.l, %.preheader.i.i.i ], [ %i.k, %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit ] ; 3 uses
-  %.sroa.09.0.i.i.i32 = phi ptr [ %i.m, %.preheader.i.i.i ], [ %.pre, %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit ] ; 5 uses
+  %.sroa.09.0.i.i.i32 = phi ptr [ %i.m, %.preheader.i.i.i ], [ %.pre, %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit ] ; 6 uses
   %i.n = load i8, ptr %.sroa.09.0.i.i.i32, align 1, !tbaa !204 ; 3 uses
   %i.o = load i8, ptr %i.m, align 1, !tbaa !204
   %i.p = icmp eq i8 %i.n, %i.o
@@ -1114,12 +1103,11 @@ _ZSt15__adjacent_findIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEENS0_5_
   br i1 %.not18.i.i, label %_ZSt6uniqueIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEET_S7_S7_.exit, label %.lr.ph.i.i.preheader
 
 .lr.ph.i.i.preheader:                             ; preds = %_ZSt15__adjacent_findIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEENS0_5__ops19_Iter_equal_to_iterEET_S9_S9_T0_.exit.i.i
+  %.sroa.09.0.i.i.i32.lcssa36 = ptrtoaddr ptr %.sroa.09.0.i.i.i32 to i64 ; 2 uses
   %2 = xor i64 %.pre1335, 2
-  %3 = add i64 %indvar, %.pre36
-  %i.r = sub i64 %2, %3
+  %i.r = sub i64 %2, %.sroa.09.0.i.i.i32.lcssa36
   %i.s = add i64 %.pre1335, -3
-  %4 = add i64 %indvar, %.pre36
-  %i.t = sub i64 %i.s, %4
+  %i.t = sub i64 %i.s, %.sroa.09.0.i.i.i32.lcssa36
   %xtraiter = and i64 %i.r, 3                     ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.prol.loopexit, label %.lr.ph.i.i.prol
@@ -1522,8 +1510,7 @@ _ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit: ; pr
   %i.i = xor i64 %i.h, 126
   tail call void @_ZSt16__introsort_loopIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEElNS0_5__ops15_Iter_less_iterEEvT_S9_T0_T1_(ptr %i.a, ptr %i.c, i64 noundef %i.i)
   tail call void @_ZSt22__final_insertion_sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEENS0_5__ops15_Iter_less_iterEEvT_S9_T0_(ptr %i.a, ptr %i.c)
-  %.pre = load ptr, ptr %0, align 8, !tbaa !348   ; 4 uses
-  %.pre36 = ptrtoaddr ptr %.pre to i64            ; 2 uses
+  %.pre = load ptr, ptr %0, align 8, !tbaa !348   ; 3 uses
   %.pre13 = load ptr, ptr %i.b, align 8, !tbaa !348 ; 7 uses
   %.pre1335 = ptrtoaddr ptr %.pre13 to i64        ; 2 uses
   %i.j = icmp eq ptr %.pre, %.pre13
@@ -1535,13 +1522,11 @@ _ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit: ; pr
 .preheader.i.i.i:                                 ; preds = %.lr.ph
   %i.l = getelementptr inbounds nuw i8, ptr %i.m, i64 1 ; 2 uses
   %.not.i.i.i = icmp eq ptr %i.l, %.pre13
-  %indvar.next = add i64 %indvar, 1
   br i1 %.not.i.i.i, label %_ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit, label %.lr.ph, !llvm.loop !129
 
 .lr.ph:                                           ; preds = %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit, %.preheader.i.i.i
-  %indvar = phi i64 [ %indvar.next, %.preheader.i.i.i ], [ 0, %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit ] ; 3 uses
   %i.m = phi ptr [ %i.l, %.preheader.i.i.i ], [ %i.k, %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit ] ; 3 uses
-  %.sroa.09.0.i.i.i32 = phi ptr [ %i.m, %.preheader.i.i.i ], [ %.pre, %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit ] ; 5 uses
+  %.sroa.09.0.i.i.i32 = phi ptr [ %i.m, %.preheader.i.i.i ], [ %.pre, %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit ] ; 6 uses
   %i.n = load i8, ptr %.sroa.09.0.i.i.i32, align 1, !tbaa !204 ; 3 uses
   %i.o = load i8, ptr %i.m, align 1, !tbaa !204
   %i.p = icmp eq i8 %i.n, %i.o
@@ -1553,12 +1538,11 @@ _ZSt15__adjacent_findIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEENS0_5_
   br i1 %.not18.i.i, label %_ZSt6uniqueIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEET_S7_S7_.exit, label %.lr.ph.i.i.preheader
 
 .lr.ph.i.i.preheader:                             ; preds = %_ZSt15__adjacent_findIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEENS0_5__ops19_Iter_equal_to_iterEET_S9_S9_T0_.exit.i.i
+  %.sroa.09.0.i.i.i32.lcssa36 = ptrtoaddr ptr %.sroa.09.0.i.i.i32 to i64 ; 2 uses
   %2 = xor i64 %.pre1335, 2
-  %3 = add i64 %indvar, %.pre36
-  %i.r = sub i64 %2, %3
+  %i.r = sub i64 %2, %.sroa.09.0.i.i.i32.lcssa36
   %i.s = add i64 %.pre1335, -3
-  %4 = add i64 %indvar, %.pre36
-  %i.t = sub i64 %i.s, %4
+  %i.t = sub i64 %i.s, %.sroa.09.0.i.i.i32.lcssa36
   %xtraiter = and i64 %i.r, 3                     ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.prol.loopexit, label %.lr.ph.i.i.prol

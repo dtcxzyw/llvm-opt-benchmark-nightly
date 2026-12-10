@@ -34,8 +34,7 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.l
 
 bb.e:                                             ; preds = %.lr.ph, %bb.f
-  %indvars.iv164 = phi i32 [ 0, %.lr.ph ], [ %indvars.iv.next165, %bb.f ] ; 2 uses
-  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.f ] ; 3 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.f ] ; 4 uses
   %i.k = getelementptr inbounds nuw [8 x i8], ptr %i.g, i64 %indvars.iv
   %i.l = tail call noalias ptr @malloc(i64 noundef %i.j) #8 ; 2 uses
   store ptr %i.l, ptr %i.k, align 8, !tbaa !10
@@ -44,20 +43,16 @@ bb.e:                                             ; preds = %.lr.ph, %bb.f
 
 .preheader127:                                    ; preds = %bb.e
   %.not = icmp eq i64 %indvars.iv, 0
-  br i1 %.not, label %._crit_edge134, label %.lr.ph133.preheader
+  br i1 %.not, label %._crit_edge134, label %.lr.ph133
 
-.lr.ph133.preheader:                              ; preds = %.preheader127
-  %wide.trip.count167 = zext i32 %indvars.iv164 to i64
-  br label %.lr.ph133
-
-.lr.ph133:                                        ; preds = %.lr.ph133.preheader, %.lr.ph133
-  %indvars.iv161 = phi i64 [ 0, %.lr.ph133.preheader ], [ %indvars.iv.next162, %.lr.ph133 ] ; 2 uses
+.lr.ph133:                                        ; preds = %.preheader127, %.lr.ph133
+  %indvars.iv161 = phi i64 [ %indvars.iv.next162, %.lr.ph133 ], [ 0, %.preheader127 ] ; 2 uses
   %i.n = getelementptr inbounds nuw [8 x i8], ptr %i.g, i64 %indvars.iv161 ; 2 uses
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !10
   tail call void @free(ptr noundef %i.o) #7
   store ptr null, ptr %i.n, align 8, !tbaa !10
   %indvars.iv.next162 = add nuw nsw i64 %indvars.iv161, 1 ; 2 uses
-  %exitcond168.not = icmp eq i64 %indvars.iv.next162, %wide.trip.count167
+  %exitcond168.not = icmp eq i64 %indvars.iv.next162, %indvars.iv
   br i1 %exitcond168.not, label %._crit_edge134, label %.lr.ph133, !llvm.loop !24
 
 ._crit_edge134:                                   ; preds = %.lr.ph133, %.preheader127
@@ -68,7 +63,6 @@ bb.e:                                             ; preds = %.lr.ph, %bb.f
 bb.f:                                             ; preds = %bb.e
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %i.e
-  %indvars.iv.next165 = add nuw i32 %indvars.iv164, 1
   br i1 %exitcond.not, label %._crit_edge, label %bb.e, !llvm.loop !25
 
 ._crit_edge:                                      ; preds = %bb.f

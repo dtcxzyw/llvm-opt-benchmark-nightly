@@ -204,28 +204,24 @@ bb.e:                                             ; preds = %bb.b
 bb.f:                                             ; preds = %bb.e, %bb.a
   %.032 = phi i32 [ %i.m, %bb.e ], [ %2, %bb.a ]  ; 4 uses
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 180 ; 2 uses
-  %i.o = load i32, ptr %i.n, align 4, !tbaa !20   ; 5 uses
+  %i.o = load i32, ptr %i.n, align 4, !tbaa !20   ; 6 uses
   %i.p = icmp sgt i32 %i.o, 0
   br i1 %i.p, label %.preheader, label %.thread70
 
 .preheader:                                       ; preds = %bb.f
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 192
   %i.r = load ptr, ptr %i.q, align 8              ; 5 uses
-  %i.s = zext nneg i32 %i.o to i64                ; 2 uses
+  %i.s = zext nneg i32 %i.o to i64
   %i.t = add nsw i32 %i.o, -1                     ; 2 uses
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.h
   %indvars.iv.next84 = add i32 %indvars.iv83110, -1
   %i.u = icmp sgt i64 %indvars.iv111, 1
-  %indvar.next = add i32 %indvar, 1
-  %indvar.next134 = add i64 %indvar133, 1
   br i1 %i.u, label %bb.h, label %.thread70, !llvm.loop !130
 
 bb.h:                                             ; preds = %.preheader, %bb.g
-  %indvar133 = phi i64 [ 0, %.preheader ], [ %indvar.next134, %bb.g ] ; 2 uses
-  %indvar = phi i32 [ 0, %.preheader ], [ %indvar.next, %bb.g ] ; 2 uses
-  %indvars.iv111 = phi i64 [ %i.s, %.preheader ], [ %indvars.iv.next, %bb.g ] ; 7 uses
+  %indvars.iv111 = phi i64 [ %i.s, %.preheader ], [ %indvars.iv.next, %bb.g ] ; 8 uses
   %indvars.iv83110 = phi i32 [ %i.t, %.preheader ], [ %indvars.iv.next84, %bb.g ] ; 2 uses
   %indvars.iv.next = add nsw i64 %indvars.iv111, -1 ; 2 uses
   %i.v = getelementptr inbounds nuw [8 x i8], ptr %i.r, i64 %indvars.iv.next
@@ -236,7 +232,7 @@ bb.h:                                             ; preds = %.preheader, %bb.g
   br i1 %.not40, label %bb.g, label %bb.i, !llvm.loop !130
 
 bb.i:                                             ; preds = %bb.h
-  %i.z = trunc nuw nsw i64 %indvars.iv111 to i32
+  %i.z = trunc nuw nsw i64 %indvars.iv111 to i32  ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %i.w, i64 96
   store i32 %1, ptr %i.aa, align 8, !tbaa !81
   %i.ab = icmp sgt i32 %i.o, %i.z
@@ -244,16 +240,16 @@ bb.i:                                             ; preds = %bb.h
 
 .lr.ph:                                           ; preds = %bb.i
   %i.ac = sext i32 %indvars.iv83110 to i64        ; 5 uses
-  %i.ad = add i32 %indvar, -1                     ; 2 uses
+  %3 = xor i32 %i.z, -1
+  %i.ad = add i32 %i.o, %3                        ; 2 uses
   %i.ae = zext i32 %i.ad to i64
   %i.af = add nuw nsw i64 %i.ae, 1                ; 2 uses
-  %min.iters.check136 = icmp ult i32 %i.ad, 15
+  %min.iters.check136 = icmp ult i32 %i.ad, 9
   br i1 %min.iters.check136, label %scalar.ph135.preheader, label %vector.memcheck137
 
 vector.memcheck137:                               ; preds = %.lr.ph
-  %i.ag = sub i64 %indvar133, %i.s
-  %3 = add i64 %i.ag, %i.ac
-  %i.ah = shl i64 %3, 3
+  %i.ag = sub i64 %i.ac, %indvars.iv111
+  %i.ah = shl i64 %i.ag, 3
   %i.ai = add i64 %i.ah, -1
   %diff.check138 = icmp ult i64 %i.ai, 31
   br i1 %diff.check138, label %scalar.ph135.preheader, label %vector.ph139

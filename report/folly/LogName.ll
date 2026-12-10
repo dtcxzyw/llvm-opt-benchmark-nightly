@@ -204,15 +204,14 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv.exit: ; pred
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
 define noundef range(i64 0, 4294967296) i64 @_ZN5folly7LogName4hashENS_5RangeIPKcEE(ptr %0, ptr %1) local_unnamed_addr #5 align 2 {
 bb.a:
-  %i.a = ptrtoint ptr %1 to i64                   ; 2 uses
-  %i.b = ptrtoint ptr %0 to i64                   ; 2 uses
+  %i.a = ptrtoint ptr %1 to i64
+  %i.b = ptrtoint ptr %0 to i64
   %i.c = sub i64 %i.a, %i.b                       ; 2 uses
   %.not23 = icmp eq i64 %i.c, 0
   br i1 %.not23, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a, %bb.b
-  %indvar = phi i64 [ %indvar.next, %bb.b ], [ 0, %bb.a ] ; 2 uses
-  %.01524 = phi i64 [ %i.d, %bb.b ], [ %i.c, %bb.a ] ; 4 uses
+  %.01524 = phi i64 [ %i.d, %bb.b ], [ %i.c, %bb.a ] ; 5 uses
   %i.d = add i64 %.01524, -1                      ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 %i.d
   %i.f = load i8, ptr %i.e, align 1, !tbaa !18
@@ -223,10 +222,8 @@ bb.a:
   ]
 
 .lr.ph30.preheader:                               ; preds = %.lr.ph
-  %2 = xor i64 %i.b, -1
-  %3 = add i64 %2, %i.a
   %xtraiter = and i64 %.01524, 1
-  %i.g = icmp eq i64 %3, %indvar
+  %i.g = icmp eq i64 %.01524, 1
   br i1 %i.g, label %.lr.ph30.epil.preheader, label %.lr.ph30.preheader.new
 
 .lr.ph30.preheader.new:                           ; preds = %.lr.ph30.preheader
@@ -235,7 +232,6 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph, %.lr.ph, %.lr.ph
   %.not = icmp eq i64 %i.d, 0
-  %indvar.next = add i64 %indvar, 1
   br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !25
 
 ._crit_edge.loopexit.unr-lcssa:                   ; preds = %bb.l

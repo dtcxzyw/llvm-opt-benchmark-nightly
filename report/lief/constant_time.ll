@@ -205,8 +205,6 @@ bb.a:
 
 .lr.ph.i.preheader.preheader:                     ; preds = %.lr.ph
   %scevgep = getelementptr i8, ptr %0, i64 %5
-  %6 = add i64 %5, -8
-  %7 = getelementptr i8, ptr %1, i64 %3
   %i.a = getelementptr i8, ptr %1, i64 %5
   %i.b = getelementptr i8, ptr %i.a, i64 %3
   br label %.lr.ph.i.preheader
@@ -347,8 +345,8 @@ mbedtls_ct_memcpy_if.exit.loopexit.us.us:         ; preds = %.lr.ph34.i.us.us.6,
   br i1 %.not.us, label %._crit_edge, label %.preheader.i.us, !llvm.loop !24
 
 .lr.ph.i.preheader:                               ; preds = %.lr.ph.i.preheader.preheader, %mbedtls_ct_memcpy_if.exit
-  %indvar26 = phi i64 [ 0, %.lr.ph.i.preheader.preheader ], [ %indvar.next27, %mbedtls_ct_memcpy_if.exit ] ; 3 uses
-  %.010 = phi i64 [ %3, %.lr.ph.i.preheader.preheader ], [ %i.ex, %mbedtls_ct_memcpy_if.exit ] ; 3 uses
+  %indvar26 = phi i64 [ 0, %.lr.ph.i.preheader.preheader ], [ %indvar.next27, %mbedtls_ct_memcpy_if.exit ] ; 2 uses
+  %.010 = phi i64 [ %3, %.lr.ph.i.preheader.preheader ], [ %i.ex, %mbedtls_ct_memcpy_if.exit ] ; 4 uses
   %i.ci = tail call i64 asm sideeffect "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %.010) #4, !srcloc !12
   %i.cj = tail call i64 asm sideeffect "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %2) #4, !srcloc !12
   %i.ck = xor i64 %i.cj, %i.ci
@@ -364,15 +362,14 @@ mbedtls_ct_memcpy_if.exit.loopexit.us.us:         ; preds = %.lr.ph34.i.us.us.6,
   br i1 %i.cq, label %.lr.ph34.i.preheader, label %mbedtls_ct_memcpy_if.exit
 
 .lr.ph34.i.preheader:                             ; preds = %.preheader.i.loopexit
-  %8 = shl i64 %indvar, 3
-  %i.cr = sub i64 %6, %8                          ; 3 uses
-  %min.iters.check = icmp ult i64 %i.cr, 32
+  %i.cr = sub nuw i64 %5, %i.du                   ; 3 uses
+  %min.iters.check = icmp ult i64 %i.cr, 16
   br i1 %min.iters.check, label %.lr.ph34.i.preheader32, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph34.i.preheader
   %i.cs = getelementptr i8, ptr %0, i64 %i.du
-  %i.ct = getelementptr i8, ptr %7, i64 %indvar26
-  %i.cu = getelementptr i8, ptr %i.ct, i64 %i.du
+  %i.ct = getelementptr i8, ptr %1, i64 %i.du
+  %i.cu = getelementptr i8, ptr %i.ct, i64 %.010
   %i.cv = getelementptr i8, ptr %i.b, i64 %indvar26
   %bound0 = icmp ult ptr %i.cs, %i.cv
   %bound1 = icmp ult ptr %i.cu, %scevgep
@@ -439,9 +436,8 @@ middle.block:                                     ; preds = %vector.body
   br i1 %i.dt, label %mbedtls_ct_memcpy_if.exit, label %.lr.ph34.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader, %.lr.ph.i
-  %indvar = phi i64 [ 0, %.lr.ph.i.preheader ], [ %indvar.next, %.lr.ph.i ] ; 2 uses
-  %i.du = phi i64 [ 8, %.lr.ph.i.preheader ], [ %i.ea, %.lr.ph.i ] ; 9 uses
-  %.02732.i = phi i64 [ 0, %.lr.ph.i.preheader ], [ %i.du, %.lr.ph.i ] ; 2 uses
+  %i.du = phi i64 [ %i.ea, %.lr.ph.i ], [ 8, %.lr.ph.i.preheader ] ; 10 uses
+  %.02732.i = phi i64 [ %i.du, %.lr.ph.i ], [ 0, %.lr.ph.i.preheader ] ; 2 uses
   %i.dv = getelementptr inbounds nuw i8, ptr %i.cn, i64 %.02732.i
   %.0.copyload.i30.i = load i64, ptr %i.dv, align 1
   %i.dw = and i64 %.0.copyload.i30.i, %i.cm
@@ -452,7 +448,6 @@ middle.block:                                     ; preds = %vector.body
   store i64 %i.dz, ptr %i.dx, align 1
   %i.ea = add i64 %i.du, 8                        ; 2 uses
   %.not.i = icmp ugt i64 %i.ea, %5
-  %indvar.next = add i64 %indvar, 1
   br i1 %.not.i, label %.preheader.i.loopexit, label %.lr.ph.i, !llvm.loop !0
 
 .lr.ph34.i:                                       ; preds = %.lr.ph34.i.prol.loopexit, %.lr.ph34.i

@@ -205,8 +205,6 @@ _ZNSt6vectorISt4pairIjjESaIS1_EE12emplace_backIJRjjEEERS1_DpOT_.exit.thread: ; p
   br label %bb.d
 
 ._crit_edge:                                      ; preds = %bb.s
-  %5 = ptrtoaddr ptr %i.dp to i64
-  %6 = ptrtoaddr ptr %i.dr to i64                 ; 2 uses
   store ptr %i.dr, ptr %i.i, align 8
   %.not45 = icmp eq i32 %.1, %i.dw
   br i1 %.not45, label %_ZNSt6vectorISt4pairIjjESaIS1_EE12emplace_backIJRjjEEERS1_DpOT_.exit, label %bb.t
@@ -443,9 +441,9 @@ _ZNSt6vectorISt4pairIjjESaIS1_EE12emplace_backIJRjS5_EEERS1_DpOT_.exit: ; preds 
 bb.s:                                             ; preds = %_ZN13llama_hparams13is_masked_swaEj14llama_swa_typeii.exit, %.thread, %_ZNSt6vectorISt4pairIjjESaIS1_EE12emplace_backIJRjS5_EEERS1_DpOT_.exit
   %i.dn = phi ptr [ %i.dd, %_ZNSt6vectorISt4pairIjjESaIS1_EE12emplace_backIJRjS5_EEERS1_DpOT_.exit ], [ %i.an, %_ZN13llama_hparams13is_masked_swaEj14llama_swa_typeii.exit ], [ %i.an, %.thread ] ; 2 uses
   %i.do = phi ptr [ %i.de, %_ZNSt6vectorISt4pairIjjESaIS1_EE12emplace_backIJRjS5_EEERS1_DpOT_.exit ], [ %i.ao, %_ZN13llama_hparams13is_masked_swaEj14llama_swa_typeii.exit ], [ %i.ao, %.thread ] ; 2 uses
-  %i.dp = phi ptr [ %i.df, %_ZNSt6vectorISt4pairIjjESaIS1_EE12emplace_backIJRjS5_EEERS1_DpOT_.exit ], [ %i.ap, %_ZN13llama_hparams13is_masked_swaEj14llama_swa_typeii.exit ], [ %i.ap, %.thread ] ; 10 uses
+  %i.dp = phi ptr [ %i.df, %_ZNSt6vectorISt4pairIjjESaIS1_EE12emplace_backIJRjS5_EEERS1_DpOT_.exit ], [ %i.ap, %_ZN13llama_hparams13is_masked_swaEj14llama_swa_typeii.exit ], [ %i.ap, %.thread ] ; 9 uses
   %i.dq = phi ptr [ %i.dg, %_ZNSt6vectorISt4pairIjjESaIS1_EE12emplace_backIJRjS5_EEERS1_DpOT_.exit ], [ %i.aq, %_ZN13llama_hparams13is_masked_swaEj14llama_swa_typeii.exit ], [ %i.aq, %.thread ] ; 6 uses
-  %i.dr = phi ptr [ %i.dh, %_ZNSt6vectorISt4pairIjjESaIS1_EE12emplace_backIJRjS5_EEERS1_DpOT_.exit ], [ %i.as, %_ZN13llama_hparams13is_masked_swaEj14llama_swa_typeii.exit ], [ %i.as, %.thread ] ; 14 uses
+  %i.dr = phi ptr [ %i.dh, %_ZNSt6vectorISt4pairIjjESaIS1_EE12emplace_backIJRjS5_EEERS1_DpOT_.exit ], [ %i.as, %_ZN13llama_hparams13is_masked_swaEj14llama_swa_typeii.exit ], [ %i.as, %.thread ] ; 13 uses
   %.1 = phi i32 [ %i.dm, %_ZNSt6vectorISt4pairIjjESaIS1_EE12emplace_backIJRjS5_EEERS1_DpOT_.exit ], [ %spec.select, %_ZN13llama_hparams13is_masked_swaEj14llama_swa_typeii.exit ], [ %i.ar, %.thread ] ; 4 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.ds = ptrtoint ptr %i.do to i64
@@ -470,8 +468,8 @@ bb.u:                                             ; preds = %bb.t
   br label %_ZNSt6vectorISt4pairIjjESaIS1_EE12emplace_backIJRjjEEERS1_DpOT_.exit
 
 bb.v:                                             ; preds = %bb.t
-  %i.eb = ptrtoint ptr %i.dp to i64
-  %i.ec = ptrtoint ptr %i.dr to i64
+  %i.eb = ptrtoint ptr %i.dp to i64               ; 2 uses
+  %i.ec = ptrtoint ptr %i.dr to i64               ; 3 uses
   %i.ed = sub i64 %i.eb, %i.ec                    ; 4 uses
   %i.ee = icmp eq i64 %i.ed, 9223372036854775800
   br i1 %i.ee, label %bb.w, label %_ZNKSt6vectorISt4pairIjjESaIS1_EE12_M_check_lenEmPKc.exit.i.i53
@@ -506,12 +504,12 @@ _ZNKSt6vectorISt4pairIjjESaIS1_EE12_M_check_lenEmPKc.exit.i.i53: ; preds = %bb.v
 
 .lr.ph.i.i.i.i.i57.preheader:                     ; preds = %.noexc65
   %i.eo = ptrtoaddr ptr %i.el to i64
-  %i.ep = add i64 %5, -8
-  %i.eq = sub i64 %i.ep, %6                       ; 2 uses
+  %i.ep = add i64 %i.eb, -8
+  %i.eq = sub i64 %i.ep, %i.ec                    ; 2 uses
   %i.er = lshr i64 %i.eq, 3
   %i.es = add nuw nsw i64 %i.er, 1                ; 2 uses
   %min.iters.check211 = icmp ult i64 %i.eq, 24
-  %i.et = sub i64 %6, %i.eo
+  %i.et = sub i64 %i.ec, %i.eo
   %diff.check = icmp ugt i64 %i.et, -32
   %or.cond243 = or i1 %min.iters.check211, %diff.check
   br i1 %or.cond243, label %.lr.ph.i.i.i.i.i57.preheader246, label %vector.ph212

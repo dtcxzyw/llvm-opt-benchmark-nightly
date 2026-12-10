@@ -204,14 +204,12 @@ bb.m:                                             ; preds = %.lr.ph186
   br label %.critedge.outer
 
 .critedge.outer:                                  ; preds = %bb.p, %bb.m
-  %.0104.ph = phi i32 [ %3, %bb.p ], [ 0, %bb.m ] ; 2 uses
+  %.0104.ph = phi i64 [ %indvars.iv.next157, %bb.p ], [ 0, %bb.m ]
   %.0103.ph = phi ptr [ %i.dg, %bb.p ], [ %i.cq, %bb.m ] ; 4 uses
-  %2 = sext i32 %.0104.ph to i64
   br label %.critedge
 
 .critedge:                                        ; preds = %.critedge.outer, %bb.o
-  %indvars.iv159 = phi i32 [ %.0104.ph, %.critedge.outer ], [ %indvars.iv.next160, %bb.o ] ; 2 uses
-  %indvars.iv156 = phi i64 [ %2, %.critedge.outer ], [ %indvars.iv.next157, %bb.o ] ; 3 uses
+  %indvars.iv156 = phi i64 [ %.0104.ph, %.critedge.outer ], [ %indvars.iv.next157, %bb.o ] ; 4 uses
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.n, %.critedge
@@ -240,11 +238,9 @@ bb.o:                                             ; preds = %bb.n
   store i32 %i.dd, ptr %i.de, align 4, !tbaa !9
   %i.df = load i64, ptr %.0103.ph, align 8, !tbaa !11
   %.not117 = icmp eq i64 %i.df, 0
-  %indvars.iv.next160 = add i32 %indvars.iv159, 1
   br i1 %.not117, label %bb.p, label %.critedge
 
 bb.p:                                             ; preds = %bb.o
-  %3 = trunc nsw i64 %indvars.iv.next157 to i32
   %i.dg = getelementptr inbounds i8, ptr %.0103.ph, i64 -8
   %.not118 = icmp eq ptr %.0103.ph, %i.a
   br i1 %.not118, label %bb.q, label %.critedge.outer
@@ -314,11 +310,11 @@ bb.w:                                             ; preds = %bb.v
   br i1 %i.ee, label %.lr.ph144.preheader, label %.loopexit
 
 .lr.ph144.preheader:                              ; preds = %bb.w
-  %4 = zext i32 %indvars.iv159 to i64
+  %2 = and i64 %indvars.iv156, 4294967295
   br label %.lr.ph144
 
 .lr.ph144:                                        ; preds = %.lr.ph144.preheader, %.lr.ph144
-  %indvars.iv161 = phi i64 [ %4, %.lr.ph144.preheader ], [ %indvars.iv.next162, %.lr.ph144 ] ; 2 uses
+  %indvars.iv161 = phi i64 [ %2, %.lr.ph144.preheader ], [ %indvars.iv.next162, %.lr.ph144 ] ; 2 uses
   %storemerge142 = phi i64 [ %i.ed, %.lr.ph144.preheader ], [ %i.en, %.lr.ph144 ]
   %indvars.iv.next162 = add nsw i64 %indvars.iv161, -1 ; 2 uses
   %i.ef = load ptr, ptr %1, align 8, !tbaa !25

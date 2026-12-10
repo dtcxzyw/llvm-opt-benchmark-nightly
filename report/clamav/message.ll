@@ -205,7 +205,6 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define void @messageAddArgument(ptr nofree noundef captures(address_is_null) %0, ptr noundef %1) local_unnamed_addr #3 {
 bb.a:
-  %2 = ptrtoaddr ptr %1 to i64
   %i.a = icmp eq ptr %0, null
   br i1 %i.a, label %bb.b, label %bb.c
 
@@ -223,7 +222,6 @@ bb.c:                                             ; preds = %bb.a
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.d, %.preheader63
-  %indvar = phi i64 [ %indvar.next, %bb.d ], [ 0, %.preheader63 ] ; 2 uses
   %.043 = phi ptr [ %i.j, %bb.d ], [ %1, %.preheader63 ] ; 22 uses
   %i.e = load i8, ptr %.043, align 1, !tbaa !28   ; 2 uses
   %i.f = sext i8 %i.e to i64
@@ -232,10 +230,10 @@ bb.d:                                             ; preds = %bb.d, %.preheader63
   %i.i = and i16 %i.h, 8192
   %.not = icmp eq i16 %i.i, 0
   %i.j = getelementptr inbounds nuw i8, ptr %.043, i64 1
-  %indvar.next = add i64 %indvar, 1
   br i1 %.not, label %bb.e, label %bb.d
 
 bb.e:                                             ; preds = %bb.d
+  %.043.lcssa125 = ptrtoaddr ptr %.043 to i64     ; 2 uses
   %i.k = icmp eq i8 %i.e, 0
   br i1 %i.k, label %.loopexit, label %bb.f
 
@@ -405,11 +403,9 @@ bb.t:                                             ; preds = %bb.s
   br i1 %.not88116.i, label %._crit_edge.i, label %iter.check
 
 iter.check:                                       ; preds = %.preheader109.i
-  %3 = add i64 %indvar, %2
-  %i.bf = sub i64 %.068105.i124, %3               ; 7 uses
+  %i.bf = sub i64 %.068105.i124, %.043.lcssa125   ; 7 uses
   %min.iters.check = icmp ult i64 %i.bf, 8
-  %4 = ptrtoaddr ptr %.043 to i64
-  %i.bg = sub i64 %4, %i.bd
+  %i.bg = sub i64 %.043.lcssa125, %i.bd
   %diff.check = icmp ugt i64 %i.bg, -32
   %or.cond = or i1 %min.iters.check, %diff.check
   br i1 %or.cond, label %.lr.ph.i.preheader, label %vector.main.loop.iter.check

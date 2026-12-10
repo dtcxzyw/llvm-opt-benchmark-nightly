@@ -202,8 +202,7 @@ bb.au:                                            ; preds = %bb.at, %bb.am, %._c
   br label %.lr.ph268
 
 .lr.ph268:                                        ; preds = %.lr.ph268.preheader, %bb.av
-  %indvars.iv309 = phi i32 [ 0, %.lr.ph268.preheader ], [ %indvars.iv.next310, %bb.av ] ; 2 uses
-  %indvars.iv291 = phi i64 [ 0, %.lr.ph268.preheader ], [ %indvars.iv.next292, %bb.av ] ; 3 uses
+  %indvars.iv291 = phi i64 [ 0, %.lr.ph268.preheader ], [ %indvars.iv.next292, %bb.av ] ; 4 uses
   %i.by = load ptr, ptr %2, align 8, !tbaa !11
   %i.bz = tail call ptr @N_VClone(ptr noundef %i.by) #4 ; 2 uses
   %i.ca = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %indvars.iv291
@@ -213,25 +212,20 @@ bb.au:                                            ; preds = %bb.at, %bb.am, %._c
 
 .preheader:                                       ; preds = %.lr.ph268
   %.not279 = icmp eq i64 %indvars.iv291, 0
-  br i1 %.not279, label %._crit_edge278, label %.lr.ph277.preheader
+  br i1 %.not279, label %._crit_edge278, label %.lr.ph277
 
-.lr.ph277.preheader:                              ; preds = %.preheader
-  %wide.trip.count312 = zext nneg i32 %indvars.iv309 to i64
-  br label %.lr.ph277
-
-.lr.ph277:                                        ; preds = %.lr.ph277.preheader, %.lr.ph277
-  %indvars.iv306 = phi i64 [ 0, %.lr.ph277.preheader ], [ %indvars.iv.next307, %.lr.ph277 ] ; 2 uses
+.lr.ph277:                                        ; preds = %.preheader, %.lr.ph277
+  %indvars.iv306 = phi i64 [ %indvars.iv.next307, %.lr.ph277 ], [ 0, %.preheader ] ; 2 uses
   %i.cb = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %indvars.iv306
   %i.cc = load ptr, ptr %i.cb, align 8, !tbaa !11
   tail call void @N_VDestroy(ptr noundef %i.cc) #4
   %indvars.iv.next307 = add nuw nsw i64 %indvars.iv306, 1 ; 2 uses
-  %exitcond313.not = icmp eq i64 %indvars.iv.next307, %wide.trip.count312
+  %exitcond313.not = icmp eq i64 %indvars.iv.next307, %indvars.iv291
   br i1 %exitcond313.not, label %._crit_edge278, label %.lr.ph277
 
 bb.av:                                            ; preds = %.lr.ph268
   %indvars.iv.next292 = add nuw nsw i64 %indvars.iv291, 1 ; 2 uses
   %exitcond295.not = icmp eq i64 %indvars.iv.next292, %wide.trip.count294
-  %indvars.iv.next310 = add nuw nsw i32 %indvars.iv309, 1
   br i1 %exitcond295.not, label %.thread251.loopexit, label %.lr.ph268
 
 ._crit_edge278:                                   ; preds = %.lr.ph277, %.preheader

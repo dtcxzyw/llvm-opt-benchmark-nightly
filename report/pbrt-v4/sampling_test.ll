@@ -205,7 +205,7 @@ bb.a:
 bb.b:                                             ; preds = %_ZNSt6vectorIfSaIfEE9push_backERKf.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #30
   %i.e = ptrtoint ptr %.sroa.12.1 to i64
-  %i.f = ptrtoint ptr %.sroa.080.1 to i64         ; 2 uses
+  %i.f = ptrtoint ptr %.sroa.080.1 to i64         ; 3 uses
   %i.g = sub i64 %i.e, %i.f
   %i.h = ashr exact i64 %i.g, 2                   ; 2 uses
   %i.i = tail call noundef ptr @_ZN4pstd3pmr19new_delete_resourceEv() #30
@@ -213,7 +213,6 @@ bb.b:                                             ; preds = %_ZNSt6vectorIfSaIfE
           to label %_ZN4pbrt19PiecewiseConstant1DC2EN4pstd4spanIKfEENS1_3pmr21polymorphic_allocatorISt4byteEE.exit.preheader unwind label %bb.o
 
 _ZN4pbrt19PiecewiseConstant1DC2EN4pstd4spanIKfEENS1_3pmr21polymorphic_allocatorISt4byteEE.exit.preheader: ; preds = %bb.b
-  %.sroa.080.1.lcssa186187 = ptrtoaddr ptr %.sroa.080.1 to i64
   %.pn95.lcssa184185 = ptrtoaddr ptr %.pn95 to i64
   %i.j = icmp eq ptr %.sroa.12.1, %.sroa.080.1
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
@@ -226,7 +225,7 @@ _ZN4pbrt19PiecewiseConstant1DC2EN4pstd4spanIKfEENS1_3pmr21polymorphic_allocatorI
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
   %i.t = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 3 uses
-  %i.u = sub i64 %.pn95.lcssa184185, %.sroa.080.1.lcssa186187 ; 2 uses
+  %i.u = sub i64 %.pn95.lcssa184185, %i.f         ; 2 uses
   %i.v = lshr i64 %i.u, 2
   %i.w = add nuw nsw i64 %i.v, 1
   %xtraiter = and i64 %i.w, 7                     ; 2 uses
@@ -316,7 +315,7 @@ _ZNSt6vectorIfSaIfEE17_M_realloc_insertIJRKfEEEvN9__gnu_cxx17__normal_iteratorIP
 _ZNSt6vectorIfSaIfEE9push_backERKf.exit:          ; preds = %_ZNSt6vectorIfSaIfEE17_M_realloc_insertIJRKfEEEvN9__gnu_cxx17__normal_iteratorIPfS1_EEDpOT_.exit.i, %bb.d
   %.sroa.19.1 = phi ptr [ %i.az, %_ZNSt6vectorIfSaIfEE17_M_realloc_insertIJRKfEEEvN9__gnu_cxx17__normal_iteratorIPfS1_EEDpOT_.exit.i ], [ %.sroa.19.0126, %bb.d ] ; 3 uses
   %.pn95 = phi ptr [ %i.ax, %_ZNSt6vectorIfSaIfEE17_M_realloc_insertIJRKfEEEvN9__gnu_cxx17__normal_iteratorIPfS1_EEDpOT_.exit.i ], [ %.sroa.12.0127, %bb.d ] ; 3 uses
-  %.sroa.080.1 = phi ptr [ %i.aw, %_ZNSt6vectorIfSaIfEE17_M_realloc_insertIJRKfEEEvN9__gnu_cxx17__normal_iteratorIPfS1_EEDpOT_.exit.i ], [ %.sroa.080.0128, %bb.d ] ; 11 uses
+  %.sroa.080.1 = phi ptr [ %i.aw, %_ZNSt6vectorIfSaIfEE17_M_realloc_insertIJRKfEEEvN9__gnu_cxx17__normal_iteratorIPfS1_EEDpOT_.exit.i ], [ %.sroa.080.0128, %bb.d ] ; 10 uses
   %.sroa.12.1 = getelementptr inbounds nuw i8, ptr %.pn95, i64 4 ; 3 uses
   %i.ba = add nuw nsw i32 %.06129, 1              ; 2 uses
   %exitcond.not = icmp eq i32 %i.ba, 15

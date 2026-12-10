@@ -205,7 +205,7 @@ deflate_near_optimal_merge_stats.exit.outer:      ; preds = %scalar.ph466, %bb.m
   %.1176.ph = phi ptr [ %.5180, %scalar.ph466 ], [ %.0175, %bb.m ]
   %.1170.ph = phi ptr [ %.5174, %scalar.ph466 ], [ %.0169, %bb.m ]
   %.1166.idx.ph = phi i64 [ %.4.idx, %scalar.ph466 ], [ %.0165.idx, %bb.m ]
-  %.0163.ph = phi ptr [ %.3, %scalar.ph466 ], [ null, %bb.m ] ; 4 uses
+  %.0163.ph = phi ptr [ %.3, %scalar.ph466 ], [ null, %bb.m ] ; 3 uses
   %.0159.ph = phi ptr [ %.1160, %scalar.ph466 ], [ %.0, %bb.m ]
   %.1.ph = phi ptr [ %.3, %scalar.ph466 ], [ %.0, %bb.m ]
   br label %deflate_near_optimal_merge_stats.exit
@@ -608,7 +608,7 @@ bt_matchfinder_advance_one_byte.exit:             ; preds = %bb.bm, %lz_extend.e
   %.5180 = phi ptr [ %.2177, %bb.ar ], [ %.4179, %bt_matchfinder_advance_one_byte.exit ] ; 3 uses
   %.5174 = phi ptr [ %.2171, %bb.ar ], [ %.4173, %bt_matchfinder_advance_one_byte.exit ] ; 3 uses
   %.4.idx = phi i64 [ %.2167.add, %bb.ar ], [ %.3168.add, %bt_matchfinder_advance_one_byte.exit ] ; 5 uses
-  %.3 = phi ptr [ %i.rr, %bb.ar ], [ %i.wy, %bt_matchfinder_advance_one_byte.exit ] ; 12 uses
+  %.3 = phi ptr [ %i.rr, %bb.ar ], [ %i.wy, %bt_matchfinder_advance_one_byte.exit ] ; 11 uses
   %.not190 = icmp ult ptr %.3, %.0.i
   %.not191 = icmp slt i64 %.4.idx, 6530368
   %or.cond195 = select i1 %.not190, i1 %.not191, i1 false
@@ -727,14 +727,12 @@ bb.bq:                                            ; preds = %bb.bp
   br i1 %.not420, label %vector.ph, label %bb.br
 
 bb.br:                                            ; preds = %bb.bq
-  %.3.lcssa537.lcssa538 = ptrtoaddr ptr %.3 to i64
-  %.0163.ph.lcssa534535 = ptrtoaddr ptr %.0163.ph to i64
-  %i.yx = ptrtoint ptr %.0163.ph to i64           ; 2 uses
-  %i.yy = ptrtoint ptr %.3 to i64
+  %i.yx = ptrtoint ptr %.0163.ph to i64           ; 3 uses
+  %i.yy = ptrtoint ptr %.3 to i64                 ; 2 uses
   %i.yz = sub i64 %i.yy, %i.yx
   %i.za = trunc i64 %i.yz to i32                  ; 3 uses
-  %i.zb = trunc i64 %.0163.ph.lcssa534535 to i32
-  %i.zc = trunc i64 %.3.lcssa537.lcssa538 to i32
+  %i.zb = trunc i64 %i.yy to i32
+  %i.zc = trunc i64 %i.yx to i32
   %xtraiter539 = and i32 %i.za, 7                 ; 2 uses
   %lcmp.mod540.not = icmp eq i32 %xtraiter539, 0
   br i1 %lcmp.mod540.not, label %.prol.loopexit, label %.prol.preheader
@@ -757,7 +755,7 @@ bb.br:                                            ; preds = %bb.bq
   %.lcssa531.unr = phi ptr [ poison, %bb.br ], [ %i.zh, %.prol.preheader ]
   %.5.unr = phi ptr [ %.4.ptr.le, %bb.br ], [ %i.zh, %.prol.preheader ]
   %.0154.unr = phi i32 [ %i.za, %bb.br ], [ %i.zi, %.prol.preheader ]
-  %i.zj = sub i32 %i.zb, %i.zc
+  %i.zj = sub i32 %i.zc, %i.zb
   %i.zk = icmp ugt i32 %i.zj, -8
   br i1 %i.zk, label %.unr-lcssa, label %.new533
 

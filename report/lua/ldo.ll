@@ -204,18 +204,15 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 4 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 12 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 8 uses
-  %5 = sext i32 %3 to i64
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %2, i64 8
   %.pre = load i8, ptr %.phi.trans.insert, align 8, !tbaa !30
   br label %bb.b
 
 bb.b:                                             ; preds = %tryfuncTM.exit, %bb.a
-  %indvar = phi i32 [ %indvar.next, %tryfuncTM.exit ], [ 0, %bb.a ] ; 3 uses
-  %i.d = phi i8 [ %i.gm, %tryfuncTM.exit ], [ %.pre, %bb.a ]
-  %indvars.iv112 = phi i64 [ %indvars.iv.next113, %tryfuncTM.exit ], [ %5, %bb.a ] ; 3 uses
-  %.065 = phi i32 [ %i.gq, %tryfuncTM.exit ], [ 0, %bb.a ] ; 4 uses
-  %.063 = phi i32 [ %i.gr, %tryfuncTM.exit ], [ %3, %bb.a ] ; 7 uses
-  %.062 = phi ptr [ %.2, %tryfuncTM.exit ], [ %2, %bb.a ] ; 11 uses
+  %i.d = phi i8 [ %.pre, %bb.a ], [ %i.gm, %tryfuncTM.exit ]
+  %.065 = phi i32 [ 0, %bb.a ], [ %i.gq, %tryfuncTM.exit ] ; 4 uses
+  %.063 = phi i32 [ %3, %bb.a ], [ %i.gr, %tryfuncTM.exit ] ; 10 uses
+  %.062 = phi ptr [ %2, %bb.a ], [ %.2, %tryfuncTM.exit ] ; 11 uses
   %i.e = and i8 %i.d, 63
   switch i8 %i.e, label %bb.p [
     i8 38, label %bb.c
@@ -466,18 +463,17 @@ bb.o:                                             ; preds = %bb.m, %bb.n
   br i1 %.not6789, label %._crit_edge93, label %.lr.ph92.preheader
 
 .lr.ph92.preheader:                               ; preds = %._crit_edge
-  %6 = add nuw nsw i32 %i.cj, 1                   ; 3 uses
-  %i.eb = add i32 %3, %indvar
-  %reass.sub = sub i32 %i.cj, %i.eb
-  %i.ec = add i32 %reass.sub, 1
-  %7 = add i32 %indvar, %3
-  %i.ed = sub i32 %i.cj, %7
-  %xtraiter185 = and i32 %i.ec, 7                 ; 2 uses
+  %5 = sext i32 %.063 to i64                      ; 2 uses
+  %i.eb = add nuw nsw i32 %i.cj, 1                ; 3 uses
+  %i.ec = add nuw nsw i32 %i.cj, 1
+  %6 = sub i32 %i.ec, %.063
+  %i.ed = sub i32 %i.cj, %.063
+  %xtraiter185 = and i32 %6, 7                    ; 2 uses
   %lcmp.mod186.not = icmp eq i32 %xtraiter185, 0
   br i1 %lcmp.mod186.not, label %.lr.ph92.prol.loopexit, label %.lr.ph92.prol
 
 .lr.ph92.prol:                                    ; preds = %.lr.ph92.preheader, %.lr.ph92.prol
-  %indvars.iv118.prol = phi i64 [ %indvars.iv.next119.prol, %.lr.ph92.prol ], [ %indvars.iv112, %.lr.ph92.preheader ] ; 2 uses
+  %indvars.iv118.prol = phi i64 [ %indvars.iv.next119.prol, %.lr.ph92.prol ], [ %5, %.lr.ph92.preheader ] ; 2 uses
   %prol.iter = phi i32 [ %prol.iter.next, %.lr.ph92.prol ], [ 0, %.lr.ph92.preheader ]
   %i.ee = getelementptr inbounds [16 x i8], ptr %i.ea, i64 %indvars.iv118.prol
   %i.ef = getelementptr inbounds nuw i8, ptr %i.ee, i64 8
@@ -488,7 +484,7 @@ bb.o:                                             ; preds = %bb.m, %bb.n
   br i1 %prol.iter.cmp.not, label %.lr.ph92.prol.loopexit, label %.lr.ph92.prol, !llvm.loop !97
 
 .lr.ph92.prol.loopexit:                           ; preds = %.lr.ph92.prol, %.lr.ph92.preheader
-  %indvars.iv118.unr = phi i64 [ %indvars.iv112, %.lr.ph92.preheader ], [ %indvars.iv.next119.prol, %.lr.ph92.prol ]
+  %indvars.iv118.unr = phi i64 [ %5, %.lr.ph92.preheader ], [ %indvars.iv.next119.prol, %.lr.ph92.prol ]
   %i.eg = icmp ult i32 %i.ed, 7
   br i1 %i.eg, label %._crit_edge93, label %.lr.ph92
 
@@ -520,11 +516,11 @@ bb.o:                                             ; preds = %bb.m, %bb.n
   store i8 0, ptr %i.ew, align 8, !tbaa !30
   %indvars.iv.next119.7 = add nsw i64 %indvars.iv118, 8 ; 2 uses
   %lftr.wideiv.7 = trunc i64 %indvars.iv.next119.7 to i32
-  %exitcond121.not.7 = icmp eq i32 %6, %lftr.wideiv.7
+  %exitcond121.not.7 = icmp eq i32 %i.eb, %lftr.wideiv.7
   br i1 %exitcond121.not.7, label %._crit_edge93, label %.lr.ph92
 
 ._crit_edge93:                                    ; preds = %.lr.ph92.prol.loopexit, %.lr.ph92, %._crit_edge
-  %.164.lcssa = phi i32 [ %.063, %._crit_edge ], [ %6, %.lr.ph92 ], [ %6, %.lr.ph92.prol.loopexit ]
+  %.164.lcssa = phi i32 [ %.063, %._crit_edge ], [ %i.eb, %.lr.ph92 ], [ %i.eb, %.lr.ph92.prol.loopexit ]
   %i.ex = getelementptr inbounds nuw i8, ptr %i.ea, i64 16
   %i.ey = zext i8 %i.cf to i64
   %i.ez = getelementptr inbounds nuw [16 x i8], ptr %i.ex, i64 %i.ey
@@ -616,8 +612,6 @@ bb.u:                                             ; preds = %._crit_edge.i
 tryfuncTM.exit:                                   ; preds = %._crit_edge.i
   %i.gq = add nuw nsw i32 %.065, 256
   %i.gr = add nsw i32 %.063, 1
-  %indvars.iv.next113 = add nsw i64 %indvars.iv112, 1
-  %indvar.next = add i32 %indvar, 1
   br label %bb.b
 
 bb.v:                                             ; preds = %._crit_edge93, %precallC.exit73, %precallC.exit

@@ -205,8 +205,8 @@ bb.a:
   %i.k = ptrtoaddr ptr %i.j to i64
   %i.l = load i64, ptr %i.e, align 8, !tbaa !180  ; 3 uses
   %i.m = mul i64 %i.l, -8
-  %7 = shl i64 %i.l, 3
-  %8 = mul i64 %7, %.1133.lcssa
+  %7 = mul i64 %.1133.lcssa, %i.l
+  %8 = shl i64 %7, 3
   %i.n = add i64 %8, %i.k
   %i.o = sub i64 %i.a, %i.n
   %min.iters.check311 = icmp ult i64 %3, 4
@@ -609,19 +609,17 @@ bb.a:
   %i.o = fcmp olt double %i.n, f0x0010000000000000
   %.sroa.speculated.i = select i1 %i.o, double f0x0010000000000000, double %i.n
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 64
-  %i.q = load i64, ptr %i.p, align 16, !tbaa !61  ; 4 uses
+  %i.q = load i64, ptr %i.p, align 16, !tbaa !61  ; 3 uses
   %smin.i = tail call i64 @llvm.smin.i64(i64 %i.q, i64 0) ; 3 uses
   %i.r = icmp sgt i64 %i.q, 0
   br i1 %i.r, label %.lr.ph, label %_ZNK5Eigen7SVDBaseINS_9JacobiSVDINS_6MatrixIdLi2ELi1ELi0ELi2ELi1EEELi2EEEE4rankEv.exit
 
 bb.b:                                             ; preds = %.lr.ph
   %i.s = icmp sgt i64 %.0.in.i76, 1
-  %indvar.next = add i64 %indvar, 1
   br i1 %i.s, label %.lr.ph, label %_ZNK5Eigen7SVDBaseINS_9JacobiSVDINS_6MatrixIdLi2ELi1ELi0ELi2ELi1EEELi2EEEE4rankEv.exit, !llvm.loop !946
 
 .lr.ph:                                           ; preds = %bb.a, %bb.b
-  %indvar = phi i64 [ %indvar.next, %bb.b ], [ 0, %bb.a ] ; 2 uses
-  %.0.in.i76 = phi i64 [ %.0.i, %bb.b ], [ %i.q, %bb.a ] ; 9 uses
+  %.0.in.i76 = phi i64 [ %.0.i, %bb.b ], [ %i.q, %bb.a ] ; 10 uses
   %.0.i = add nsw i64 %.0.in.i76, -1              ; 2 uses
   %i.t = getelementptr inbounds nuw [8 x i8], ptr %i.b, i64 %.0.i
   %i.u = load double, ptr %i.t, align 8, !tbaa !50
@@ -638,9 +636,8 @@ _ZNK5Eigen7SVDBaseINS_9JacobiSVDINS_6MatrixIdLi2ELi1ELi0ELi2ELi1EEELi2EEEE4rankE
   %i.y = load ptr, ptr %1, align 8, !tbaa !958, !noalias !959, !nonnull !52, !align !63
   %i.z = load <2 x double>, ptr %i.y, align 16, !tbaa !10
   %i.aa = fneg <2 x double> %i.z                  ; 3 uses
-  %.neg = add i64 %indvar, 1
   %xtraiter = and i64 %.0.in.i76, 1
-  %i.ab = icmp eq i64 %i.q, %.neg
+  %i.ab = icmp eq i64 %.0.in.i76, 1
   br i1 %i.ab, label %.lr.ph.i.i.i.i.i.i.i.i.epil.preheader, label %.lr.ph.i.i.i.i.i.i.i.i.preheader.new
 
 .lr.ph.i.i.i.i.i.i.i.i.preheader.new:             ; preds = %.lr.ph.i.i.i.i.i.i.i.i.preheader

@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.a
 .outer.outer:                                     ; preds = %.outer.outer.outer, %_ZNSt12_Vector_baseIfSaIfEE13_M_deallocateEPfm.exit.i
   %.sroa.24.0.ph.ph = phi ptr [ %i.py, %_ZNSt12_Vector_baseIfSaIfEE13_M_deallocateEPfm.exit.i ], [ %.sroa.24.0.ph.ph.ph, %.outer.outer.outer ] ; 30 uses
   %.sroa.15.0.ph.ph = phi ptr [ %i.px, %_ZNSt12_Vector_baseIfSaIfEE13_M_deallocateEPfm.exit.i ], [ %.sroa.15.0.ph.ph.ph, %.outer.outer.outer ] ; 8 uses
-  %.sroa.0790.0.ph.ph = phi ptr [ %i.pv, %_ZNSt12_Vector_baseIfSaIfEE13_M_deallocateEPfm.exit.i ], [ %.sroa.0790.0.ph.ph.ph, %.outer.outer.outer ] ; 46 uses
+  %.sroa.0790.0.ph.ph = phi ptr [ %i.pv, %_ZNSt12_Vector_baseIfSaIfEE13_M_deallocateEPfm.exit.i ], [ %.sroa.0790.0.ph.ph.ph, %.outer.outer.outer ] ; 45 uses
   %.064.ph.ph = phi i8 [ 1, %_ZNSt12_Vector_baseIfSaIfEE13_M_deallocateEPfm.exit.i ], [ %.064.ph.ph.ph, %.outer.outer.outer ]
   %.062.ph.ph = phi i8 [ %.062.ph.ph1965, %_ZNSt12_Vector_baseIfSaIfEE13_M_deallocateEPfm.exit.i ], [ %.062.ph.ph.ph, %.outer.outer.outer ]
   %.061.ph.ph = phi i32 [ %i.by, %_ZNSt12_Vector_baseIfSaIfEE13_M_deallocateEPfm.exit.i ], [ %.061.ph.ph.ph, %.outer.outer.outer ]
@@ -608,7 +608,6 @@ _ZNSt6vectorIfSaIfEE9push_backERKf.exit.2:        ; preds = %_ZNSt6vectorIfSaIfE
   br label %.outer.outer.outer, !llvm.loop !91
 
 bb.fz:                                            ; preds = %bb.g
-  %.sroa.0790.0.ph1931.le = ptrtoaddr ptr %.sroa.0790.0.ph.ph to i64
   %i.alo = load ptr, ptr %8, align 8, !tbaa !179  ; 3 uses
   %.not.i.i.i609 = icmp eq ptr %i.alo, null
   br i1 %.not.i.i.i609, label %_ZNSt6vectorIfSaIfEED2Ev.exit, label %bb.ga
@@ -736,7 +735,7 @@ bb.gh:                                            ; preds = %bb.gc
 bb.gi:                                            ; preds = %bb.gh
   %i.ane = load i32, ptr %i.w, align 4, !tbaa !36 ; 2 uses
   %i.anf = ptrtoint ptr %.sroa.15.0.ph.ph to i64
-  %i.ang = ptrtoint ptr %.sroa.0790.0.ph.ph to i64
+  %i.ang = ptrtoint ptr %.sroa.0790.0.ph.ph to i64 ; 2 uses
   %i.anh = sub i64 %i.anf, %i.ang
   %i.ani = ashr exact i64 %i.anh, 2               ; 7 uses
   %i.anj = udiv i64 %i.ani, 3                     ; 2 uses
@@ -1100,7 +1099,7 @@ bb.hm:                                            ; preds = %bb.hl, %bb.hk
   %i.arg = load ptr, ptr %i.arf, align 8, !tbaa !179 ; 7 uses
   %min.iters.check1932 = icmp ult i64 %i.ani, 8
   %i.arh = ptrtoaddr ptr %i.arg to i64
-  %i.ari = sub i64 %.sroa.0790.0.ph1931.le, %i.arh
+  %i.ari = sub i64 %i.ang, %i.arh
   %diff.check = icmp ugt i64 %i.ari, -32
   %or.cond1946 = select i1 %min.iters.check1932, i1 true, i1 %diff.check
   br i1 %or.cond1946, label %scalar.ph.preheader, label %vector.ph1933

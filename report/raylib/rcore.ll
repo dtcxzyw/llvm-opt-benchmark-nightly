@@ -205,17 +205,16 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %bb.a
-  %indvar = phi i64 [ %indvar.next, %bb.b ], [ 0, %bb.a ] ; 2 uses
-  %.054 = phi i32 [ %i.c, %bb.b ], [ %1, %bb.a ]  ; 5 uses
+  %.054 = phi i32 [ %1, %bb.a ], [ %i.c, %bb.b ]  ; 5 uses
   %i.a = srem i32 %.054, 3
   %i.b = sdiv exact i32 %.054, 3
   %.not = icmp eq i32 %i.a, 0
   %i.c = add nsw i32 %.054, 1
-  %indvar.next = add i64 %indvar, 1
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.c:                                             ; preds = %bb.b
   %i.d = shl nsw i32 %i.b, 2                      ; 2 uses
+  %3 = sub i32 %.054, %1                          ; 2 uses
   %i.e = or disjoint i32 %i.d, 1                  ; 2 uses
   %i.f = sext i32 %i.e to i64
   %i.g = tail call noalias ptr @calloc(i64 noundef %i.f, i64 noundef 1) #60 ; 5 uses
@@ -236,19 +235,19 @@ bb.c:                                             ; preds = %bb.b
 
 .preheader:                                       ; preds = %.preheader.loopexit, %.preheader61
   %.053.lcssa = phi i32 [ 0, %.preheader61 ], [ %i.k, %.preheader.loopexit ] ; 3 uses
-  %i.l = icmp sgt i32 %.054, %1
+  %i.l = icmp sgt i32 %3, 0
   br i1 %i.l, label %.lr.ph65.preheader, label %._crit_edge
 
 .lr.ph65.preheader:                               ; preds = %.preheader
   %i.m = add i32 %.053.lcssa, -1
   %i.n = sext i32 %i.m to i64
-  %scevgep = getelementptr i8, ptr %i.g, i64 %i.n
   %i.o = xor i32 %1, -1
   %i.p = add i32 %.054, %i.o
   %i.q = zext i32 %i.p to i64
-  %i.r = sub nsw i64 0, %i.q
-  %scevgep71 = getelementptr i8, ptr %scevgep, i64 %i.r
-  tail call void @llvm.memset.p0.i64(ptr align 1 %scevgep71, i8 61, i64 %indvar, i1 false)
+  %i.r = sub nsw i64 %i.n, %i.q
+  %scevgep71 = getelementptr i8, ptr %i.g, i64 %i.r
+  %4 = zext nneg i32 %3 to i64
+  tail call void @llvm.memset.p0.i64(ptr align 1 %scevgep71, i8 61, i64 %4, i1 false)
   br label %._crit_edge
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.g
