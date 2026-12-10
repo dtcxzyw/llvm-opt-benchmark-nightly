@@ -29,22 +29,20 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !17
-  %i.i = tail call i64 @__isoc23_strtoul(ptr noundef %i.h, ptr noundef null, i32 noundef 0) #7 ; 2 uses
-  %.not22 = icmp eq i64 %i.i, 0
-  br i1 %.not22, label %.thread, label %.lr.ph.preheader
+  %i.i = tail call i64 @__isoc23_strtoul(ptr noundef %i.h, ptr noundef null, i32 noundef 0) #7
+  br label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %bb.c, %bb.d
   %.01323.ph = phi i64 [ -1, %bb.c ], [ %i.i, %bb.d ]
-  br label %.lr.ph
+  br label %bb.e
 
-bb.e:                                             ; preds = %bb.g
-  %2 = sub nuw i64 %.01323, %i.j                  ; 2 uses
-  %.not = icmp eq i64 %2, 0
-  br i1 %.not, label %.thread, label %.lr.ph, !llvm.loop !12
+bb.e:                                             ; preds = %.lr.ph.preheader, %bb.g
+  %.013 = phi i64 [ %2, %bb.g ], [ %.01323.ph, %.lr.ph.preheader ] ; 3 uses
+  %.not = icmp eq i64 %.013, 0
+  br i1 %.not, label %.thread, label %.lr.ph
 
-.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.e
-  %.01323 = phi i64 [ %2, %bb.e ], [ %.01323.ph, %.lr.ph.preheader ] ; 2 uses
-  %i.j = call i64 @llvm.umin.i64(i64 %.01323, i64 1024) ; 4 uses
+.lr.ph:                                           ; preds = %bb.e
+  %i.j = call i64 @llvm.umin.i64(i64 %.013, i64 1024) ; 4 uses
   %i.k = call i32 @csprng_bytes(ptr noundef nonnull %i.a, i64 noundef %i.j, i32 noundef 0) #7
   %i.l = icmp slt i32 %i.k, 0
   br i1 %i.l, label %bb.f, label %bb.g
@@ -57,10 +55,11 @@ bb.g:                                             ; preds = %.lr.ph
   %i.m = load ptr, ptr @stdout, align 8, !tbaa !15
   %i.n = call i64 @fwrite(ptr noundef nonnull %i.a, i64 noundef %i.j, i64 noundef 1, ptr noundef %i.m)
   %.not18 = icmp eq i64 %i.n, %i.j
-  br i1 %.not18, label %bb.e, label %.thread
+  %2 = sub nuw i64 %.013, %i.j
+  br i1 %.not18, label %bb.e, label %.thread, !llvm.loop !12
 
-.thread:                                          ; preds = %bb.e, %bb.g, %bb.d, %bb.f, %bb.b
-  %.2 = phi i32 [ 2, %bb.b ], [ 5, %bb.f ], [ 0, %bb.d ], [ 0, %bb.e ], [ 1, %bb.g ]
+.thread:                                          ; preds = %bb.e, %bb.g, %bb.f, %bb.b
+  %.2 = phi i32 [ 2, %bb.b ], [ 5, %bb.f ], [ 0, %bb.e ], [ 1, %bb.g ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
   ret i32 %.2
 }

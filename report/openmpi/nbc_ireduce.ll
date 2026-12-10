@@ -202,18 +202,15 @@ bb.bx:                                            ; preds = %bb.bw
 bb.by:                                            ; preds = %bb.bx
   %i.hy = tail call i32 @NBC_Sched_recv(ptr noundef %i.hs, i8 noundef signext range(i8 0, 2) %.0144, i64 noundef %i.ht, ptr noundef nonnull %3, i32 noundef %i.hu, ptr noundef nonnull %i.bg, i1 noundef zeroext true) #10 ; 2 uses
   %.not379.i = icmp eq i32 %i.hy, 0
-  br i1 %.not379.i, label %10, label %red_sched_binomial.exit.thread, !prof !16
-
-10:                                               ; preds = %bb.by
-  %11 = ashr exact i32 %.val, 1
-  br label %bb.ca
+  %10 = ashr exact i32 %.val, 1
+  br i1 %.not379.i, label %bb.ca, label %red_sched_binomial.exit.thread, !prof !16
 
 bb.bz:                                            ; preds = %bb.bp
   %i.hz = sub nsw i32 %.val, %i.hb
   br label %bb.ca
 
-bb.ca:                                            ; preds = %bb.bz, %10, %bb.bu
-  %.2317.i = phi i32 [ %i.hz, %bb.bz ], [ %11, %10 ], [ -1, %bb.bu ] ; 5 uses
+bb.ca:                                            ; preds = %bb.bz, %bb.by, %bb.bu
+  %.2317.i = phi i32 [ %i.hz, %bb.bz ], [ %10, %bb.by ], [ -1, %bb.bu ] ; 5 uses
   %i.ia = zext nneg i32 %.0.i.i to i64            ; 5 uses
   %i.ib = shl nuw nsw i64 %i.ia, 2                ; 4 uses
   %i.ic = tail call noalias ptr @malloc(i64 noundef %i.ib) #11 ; 9 uses
@@ -431,7 +428,7 @@ bb.cs:                                            ; preds = %bb.cr
   %i.lm = sext i32 %i.ll to i64
   %i.ln = tail call i32 @NBC_Sched_recv(ptr noundef %i.lj, i8 noundef signext range(i8 0, 2) %.0144, i64 noundef %i.lm, ptr noundef %3, i32 noundef %i.la, ptr noundef nonnull %i.bg, i1 noundef zeroext true) #10 ; 2 uses
   %.not393.us.i = icmp eq i32 %i.ln, 0
-  br i1 %.not393.us.i, label %.thread28.split.us.i, label %.thread37.i, !prof !16, !llvm.loop !78
+  br i1 %.not393.us.i, label %.thread28.split.us.i, label %.thread37.i, !llvm.loop !78
 
 .thread28.split.i:                                ; preds = %bb.cu, %.thread28.split.preheader.i
   %indvars.iv112.i = phi i64 [ %i.ia, %.thread28.split.preheader.i ], [ %indvars.iv.next113.i, %bb.cu ]
@@ -480,14 +477,14 @@ bb.cu:                                            ; preds = %bb.ct
   %i.mn = sext i32 %i.mm to i64
   %i.mo = tail call i32 @NBC_Sched_recv(ptr noundef %i.mk, i8 noundef signext range(i8 0, 2) %.0144, i64 noundef %i.mn, ptr noundef %3, i32 noundef %spec.select.i199, ptr noundef nonnull %i.bg, i1 noundef zeroext true) #10 ; 2 uses
   %.not393.i = icmp eq i32 %i.mo, 0
-  br i1 %.not393.i, label %.thread28.split.i, label %.thread37.i, !prof !16, !llvm.loop !78
+  br i1 %.not393.i, label %.thread28.split.i, label %.thread37.i, !llvm.loop !78
 
 .thread37.i:                                      ; preds = %bb.cu, %.thread28.split.i, %bb.cs, %.thread28.split.us.i, %bb.ca
   %.12.i = phi i32 [ -2, %bb.ca ], [ 0, %.thread28.split.us.i ], [ %i.ln, %bb.cs ], [ 0, %.thread28.split.i ], [ %i.mo, %bb.cu ] ; 2 uses
   br i1 %i.ig, label %bb.cv, label %.thread42.i
 
 .thread42.i:                                      ; preds = %bb.cg, %bb.cf, %bb.ce, %.thread37.i, %.thread37.thread.i, %bb.cq, %bb.cn, %._crit_edge.i
-  %.1249.i = phi i32 [ %.12.i, %.thread37.i ], [ %i.mf, %.thread37.thread.i ], [ %i.kr, %bb.cn ], [ 0, %bb.cq ], [ %i.kd, %._crit_edge.i ], [ %i.jp, %bb.cg ], [ %i.ji, %bb.ce ], [ %i.jn, %bb.cf ]
+  %.1249.i = phi i32 [ %.12.i, %.thread37.i ], [ %i.mf, %.thread37.thread.i ], [ %i.kd, %._crit_edge.i ], [ 0, %bb.cq ], [ %i.kr, %bb.cn ], [ %i.jp, %bb.cg ], [ %i.ji, %bb.ce ], [ %i.jn, %bb.cf ]
   tail call void @free(ptr noundef nonnull %i.ic) #10
   br label %bb.cv
 

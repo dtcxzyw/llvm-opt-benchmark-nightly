@@ -202,7 +202,7 @@ bb.q:                                             ; preds = %bb.o, %bb.p, %bb.n
 .preheader:                                       ; preds = %bb.q, %bb.y
   %.039 = phi i16 [ %.24154, %bb.y ], [ -1, %bb.q ] ; 3 uses
   %.036 = phi i16 [ %.355, %bb.y ], [ -1, %bb.q ] ; 4 uses
-  %.035 = phi i16 [ %.049.i57, %bb.y ], [ 0, %bb.q ] ; 2 uses
+  %.035 = phi i16 [ %.049.i57, %bb.y ], [ 0, %bb.q ] ; 3 uses
   %.0 = phi ptr [ %.256, %bb.y ], [ %1, %bb.q ]   ; 8 uses
   %i.be = icmp eq i16 %.039, -1
   br i1 %i.be, label %bb.r, label %bb.u
@@ -320,53 +320,46 @@ bb.v:                                             ; preds = %bb.u
 
 ._crit_edge12.i:                                  ; preds = %.lr.ph11.i, %.preheader.i, %bb.v, %bb.u
   %.137 = phi i16 [ -1, %bb.v ], [ %.036, %bb.u ], [ 0, %.preheader.i ], [ %i.ct, %.lr.ph11.i ] ; 4 uses
-  %.1 = phi ptr [ %.0, %bb.v ], [ %.0, %bb.u ], [ %.27.i, %.preheader.i ], [ %.2.i, %.lr.ph11.i ]
-  %2 = zext i16 %.035 to i32                      ; 2 uses
-  %3 = icmp ult i16 %.035, %.137
-  br i1 %3, label %4, label %bb.w
+  %.1 = phi ptr [ %.0, %bb.v ], [ %.0, %bb.u ], [ %.27.i, %.preheader.i ], [ %.2.i, %.lr.ph11.i ] ; 2 uses
+  %2 = icmp ult i16 %.035, %.137
+  %3 = zext i16 %.035 to i32                      ; 2 uses
+  br i1 %2, label %bb.w, label %_cpu_freq_next_cpu.exit.thread48
 
-4:                                                ; preds = %._crit_edge12.i
-  %5 = zext i16 %.137 to i32                      ; 2 uses
-  %6 = add nuw nsw i32 %2, 1                      ; 2 uses
-  %7 = icmp eq i32 %6, %5
-  br i1 %7, label %8, label %bb.w
-
-8:                                                ; preds = %4
-  br label %bb.w
-
-bb.w:                                             ; preds = %8, %4, %._crit_edge12.i
-  %.140 = phi i16 [ -1, %8 ], [ %.039, %4 ], [ %.039, %._crit_edge12.i ]
-  %.238 = phi i16 [ -1, %8 ], [ %.137, %4 ], [ %.137, %._crit_edge12.i ]
-  %.348.i = phi i32 [ %5, %8 ], [ %6, %4 ], [ %2, %._crit_edge12.i ]
-  %i.dj = trunc nuw i32 %.348.i to i16
+bb.w:                                             ; preds = %._crit_edge12.i
+  %4 = zext i16 %.137 to i32
+  %5 = add nuw nsw i32 %3, 1                      ; 2 uses
+  %6 = icmp eq i32 %5, %4                         ; 2 uses
+  %spec.select = select i1 %6, i16 -1, i16 %.039
+  %spec.select58 = select i1 %6, i16 -1, i16 %.137
+  %i.dj = trunc nuw i32 %5 to i16
   br label %_cpu_freq_next_cpu.exit
 
 _cpu_freq_next_cpu.exit:                          ; preds = %.lr.ph.i, %.lr.ph19.i, %bb.w
-  %.241 = phi i16 [ %.140, %bb.w ], [ %i.bs, %.lr.ph19.i ], [ %i.dd, %.lr.ph.i ]
-  %.3 = phi i16 [ %.238, %bb.w ], [ %.036, %.lr.ph19.i ], [ -1, %.lr.ph.i ]
+  %.241 = phi i16 [ %spec.select, %bb.w ], [ %i.bs, %.lr.ph19.i ], [ %i.dd, %.lr.ph.i ]
+  %.3 = phi i16 [ %spec.select58, %bb.w ], [ %.036, %.lr.ph19.i ], [ -1, %.lr.ph.i ]
   %.2 = phi ptr [ %.1, %bb.w ], [ %i.bt, %.lr.ph19.i ], [ %.3.i, %.lr.ph.i ]
   %.049.i = phi i16 [ %i.dj, %bb.w ], [ %i.bs, %.lr.ph19.i ], [ %i.dd, %.lr.ph.i ] ; 3 uses
   %i.dk = zext i16 %.049.i to i32
   %.not30 = icmp eq i16 %.049.i, -1
   br i1 %.not30, label %_cpu_freq_next_cpu.exit.thread, label %_cpu_freq_next_cpu.exit.thread48
 
-_cpu_freq_next_cpu.exit.thread48:                 ; preds = %bb.t, %.preheader1.i, %_cpu_freq_next_cpu.exit
-  %9 = phi i32 [ %i.dk, %_cpu_freq_next_cpu.exit ], [ 0, %.preheader1.i ], [ 0, %bb.t ] ; 2 uses
-  %.049.i57 = phi i16 [ %.049.i, %_cpu_freq_next_cpu.exit ], [ 0, %.preheader1.i ], [ 0, %bb.t ] ; 2 uses
-  %.256 = phi ptr [ %.2, %_cpu_freq_next_cpu.exit ], [ %.32.i, %.preheader1.i ], [ %.0.i, %bb.t ]
-  %.355 = phi i16 [ %.3, %_cpu_freq_next_cpu.exit ], [ -1, %.preheader1.i ], [ %.036, %bb.t ]
-  %.24154 = phi i16 [ %.241, %_cpu_freq_next_cpu.exit ], [ 0, %.preheader1.i ], [ 0, %bb.t ]
+_cpu_freq_next_cpu.exit.thread48:                 ; preds = %._crit_edge12.i, %bb.t, %.preheader1.i, %_cpu_freq_next_cpu.exit
+  %7 = phi i32 [ %i.dk, %_cpu_freq_next_cpu.exit ], [ 0, %.preheader1.i ], [ 0, %bb.t ], [ %3, %._crit_edge12.i ] ; 2 uses
+  %.049.i57 = phi i16 [ %.049.i, %_cpu_freq_next_cpu.exit ], [ 0, %.preheader1.i ], [ 0, %bb.t ], [ %.035, %._crit_edge12.i ] ; 2 uses
+  %.256 = phi ptr [ %.2, %_cpu_freq_next_cpu.exit ], [ %.32.i, %.preheader1.i ], [ %.0.i, %bb.t ], [ %.1, %._crit_edge12.i ]
+  %.355 = phi i16 [ %.3, %_cpu_freq_next_cpu.exit ], [ -1, %.preheader1.i ], [ %.036, %bb.t ], [ %.137, %._crit_edge12.i ]
+  %.24154 = phi i16 [ %.241, %_cpu_freq_next_cpu.exit ], [ 0, %.preheader1.i ], [ 0, %bb.t ], [ %.039, %._crit_edge12.i ]
   %i.dl = load i16, ptr @cpu_freq_count, align 2  ; 2 uses
   %.not31 = icmp ult i16 %.049.i57, %i.dl
   br i1 %.not31, label %bb.y, label %bb.x
 
 bb.x:                                             ; preds = %_cpu_freq_next_cpu.exit.thread48
   %i.dm = zext i16 %i.dl to i32
-  %i.dn = tail call i32 (ptr, ...) @error(ptr noundef nonnull @.str.41, i32 noundef %9, i32 noundef %i.dm) #10 ; 0 uses
+  %i.dn = tail call i32 (ptr, ...) @error(ptr noundef nonnull @.str.41, i32 noundef %7, i32 noundef %i.dm) #10 ; 0 uses
   br label %bb.z
 
 bb.y:                                             ; preds = %_cpu_freq_next_cpu.exit.thread48
-  tail call fastcc void @_cpu_freq_setup_data(ptr noundef %0, i32 noundef %9)
+  tail call fastcc void @_cpu_freq_setup_data(ptr noundef %0, i32 noundef %7)
   br label %.preheader, !llvm.loop !32
 
 _cpu_freq_next_cpu.exit.thread:                   ; preds = %bb.v, %bb.r, %_cpu_freq_next_cpu.exit

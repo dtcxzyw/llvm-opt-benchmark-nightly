@@ -202,52 +202,48 @@ bb.a:
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !19
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 2220
   store i32 0, ptr %i.c, align 4, !tbaa !61
-  %3 = icmp ult ptr %1, %2
-  br i1 %3, label %.lr.ph, label %.thread
+  %3 = ptrtoint ptr %2 to i64                     ; 2 uses
+  br label %.lr.ph
 
-.lr.ph:                                           ; preds = %bb.a
-  %4 = ptrtoint ptr %2 to i64                     ; 2 uses
-  br label %bb.b
+.lr.ph:                                           ; preds = %bb.d, %bb.a
+  %.022 = phi ptr [ %1, %bb.a ], [ %5, %bb.d ]    ; 5 uses
+  %4 = icmp ult ptr %.022, %2
+  br i1 %4, label %bb.b, label %.thread
 
-bb.b:                                             ; preds = %.lr.ph, %5
-  %.02235 = phi ptr [ %1, %.lr.ph ], [ %6, %5 ]   ; 4 uses
-  %i.d = ptrtoint ptr %.02235 to i64
-  %i.e = sub i64 %4, %i.d
+bb.b:                                             ; preds = %.lr.ph
+  %i.d = ptrtoint ptr %.022 to i64
+  %i.e = sub i64 %3, %i.d
   %i.f = icmp ugt i64 %i.e, 3
   br i1 %i.f, label %bb.c, label %.thread.sink.split
 
 bb.c:                                             ; preds = %bb.b
-  %i.g = getelementptr inbounds nuw i8, ptr %.02235, i64 2
+  %i.g = getelementptr inbounds nuw i8, ptr %.022, i64 2
   %.0.copyload.i = load i16, ptr %i.g, align 1
   %i.h = tail call i16 @llvm.bswap.i16(i16 %.0.copyload.i)
   %i.i = zext i16 %i.h to i64                     ; 2 uses
-  %i.j = getelementptr inbounds nuw i8, ptr %.02235, i64 4 ; 3 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %.022, i64 4 ; 3 uses
   %i.k = icmp ule ptr %i.j, %2
   %i.l = ptrtoint ptr %i.j to i64
-  %i.m = sub i64 %4, %i.l
+  %i.m = sub i64 %3, %i.l
   %i.n = icmp uge i64 %i.m, %i.i
   %narrow.i30.not = and i1 %i.k, %i.n
   br i1 %narrow.i30.not, label %bb.d, label %.thread.sink.split
 
 bb.d:                                             ; preds = %bb.c
-  %.0.copyload.i29 = load i16, ptr %.02235, align 1
+  %.0.copyload.i29 = load i16, ptr %.022, align 1
   %i.o = tail call i16 @llvm.bswap.i16(i16 %.0.copyload.i29)
   %i.p = zext i16 %i.o to i32
   %i.q = tail call i32 @mbedtls_ssl_tls13_check_received_extension(ptr noundef %0, i32 noundef 4, i32 noundef %i.p, i32 noundef 260063233) #11 ; 2 uses
   %.not28 = icmp eq i32 %i.q, 0
-  br i1 %.not28, label %5, label %.thread
-
-5:                                                ; preds = %bb.d
-  %6 = getelementptr inbounds nuw i8, ptr %i.j, i64 %i.i ; 2 uses
-  %7 = icmp ult ptr %6, %2
-  br i1 %7, label %bb.b, label %.thread, !llvm.loop !105
+  %5 = getelementptr inbounds nuw i8, ptr %i.j, i64 %i.i
+  br i1 %.not28, label %.lr.ph, label %.thread, !llvm.loop !105
 
 .thread.sink.split:                               ; preds = %bb.c, %bb.b
   tail call void @mbedtls_ssl_pend_fatal_alert(ptr noundef %0, i8 noundef zeroext 50, i32 noundef -29440) #11
   br label %.thread
 
-.thread:                                          ; preds = %5, %bb.d, %.thread.sink.split, %bb.a
-  %.2 = phi i32 [ 0, %bb.a ], [ -29440, %.thread.sink.split ], [ 0, %5 ], [ %i.q, %bb.d ]
+.thread:                                          ; preds = %.lr.ph, %bb.d, %.thread.sink.split
+  %.2 = phi i32 [ -29440, %.thread.sink.split ], [ 0, %.lr.ph ], [ %i.q, %bb.d ]
   ret i32 %.2
 }
 

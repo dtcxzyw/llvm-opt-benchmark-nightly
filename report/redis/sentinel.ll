@@ -205,24 +205,22 @@ bb.k:                                             ; preds = %.lr.ph75
 
 bb.l:                                             ; preds = %bb.k, %.lr.ph75
   %.140 = phi ptr [ %i.ai, %bb.k ], [ %.03972, %.lr.ph75 ] ; 4 uses
-  %.1 = phi i64 [ %i.ag, %bb.k ], [ %.073, %.lr.ph75 ] ; 3 uses
+  %.1 = phi i64 [ %i.ag, %bb.k ], [ %.073, %.lr.ph75 ] ; 2 uses
   %i.aj = call ptr @dictNext(ptr noundef nonnull %2) #25 ; 2 uses
   %.not50 = icmp eq ptr %i.aj, null
   br i1 %.not50, label %._crit_edge76, label %.lr.ph75, !llvm.loop !867
 
 ._crit_edge76:                                    ; preds = %bb.l
   call void @dictResetIterator(ptr noundef nonnull %2) #25
-  %.not51 = icmp eq ptr %.140, null
-  br i1 %.not51, label %3, label %bb.m
-
-3:                                                ; preds = %._crit_edge76
+  %.not51 = icmp eq ptr %.140, null               ; 2 uses
+  %spec.select = select i1 %.not51, ptr @sentinel, ptr %.140
   br label %bb.m
 
-bb.m:                                             ; preds = %._crit_edge76.thread, %._crit_edge76, %3
-  %sentinel.sink = phi ptr [ %.140, %._crit_edge76 ], [ @sentinel, %._crit_edge76.thread ], [ @sentinel, %3 ]
-  %.not5194 = phi i1 [ false, %._crit_edge76 ], [ true, %._crit_edge76.thread ], [ true, %3 ] ; 2 uses
-  %.0.lcssa92 = phi i64 [ %.1, %._crit_edge76 ], [ 0, %._crit_edge76.thread ], [ %.1, %3 ] ; 3 uses
-  %.039.lcssa90 = phi ptr [ %.140, %._crit_edge76 ], [ null, %._crit_edge76.thread ], [ null, %3 ] ; 2 uses
+bb.m:                                             ; preds = %._crit_edge76, %._crit_edge76.thread
+  %sentinel.sink = phi ptr [ %spec.select, %._crit_edge76 ], [ @sentinel, %._crit_edge76.thread ]
+  %.not5194 = phi i1 [ %.not51, %._crit_edge76 ], [ true, %._crit_edge76.thread ] ; 2 uses
+  %.0.lcssa92 = phi i64 [ %.1, %._crit_edge76 ], [ 0, %._crit_edge76.thread ] ; 3 uses
+  %.039.lcssa90 = phi ptr [ %.140, %._crit_edge76 ], [ null, %._crit_edge76.thread ] ; 2 uses
   %i.ak = call ptr @sentinelVoteLeader(ptr noundef nonnull %0, i64 noundef %1, ptr noundef nonnull %sentinel.sink, ptr noundef nonnull %i.c) ; 4 uses
   %.not52 = icmp ne ptr %i.ak, null
   %i.al = load i64, ptr %i.c, align 8

@@ -202,16 +202,15 @@ bb.i:                                             ; preds = %bb.h
 bb.j:                                             ; preds = %bb.i
   %i.au = getelementptr inbounds nuw i8, ptr %i.s, i64 12
   %i.av = load i32, ptr %i.au, align 4, !tbaa !23
-  %i.aw = icmp eq i32 %spec.select201, %i.av
-  br i1 %i.aw, label %5, label %bb.k
-
-5:                                                ; preds = %bb.j
+  %i.aw = icmp eq i32 %spec.select201, %i.av      ; 3 uses
+  %not. = xor i1 %i.aw, true
+  %spec.select129 = select i1 %i.aw, i32 192, i32 128
   br label %bb.k
 
-bb.k:                                             ; preds = %bb.h, %bb.i, %5, %bb.j, %bb.g
-  %.not126 = phi i1 [ true, %5 ], [ false, %bb.j ], [ false, %bb.g ], [ false, %bb.i ], [ false, %bb.h ]
-  %.not127 = phi i1 [ false, %5 ], [ true, %bb.j ], [ false, %bb.g ], [ false, %bb.i ], [ false, %bb.h ]
-  %.0108 = phi i32 [ 192, %5 ], [ 128, %bb.j ], [ 0, %bb.g ], [ 64, %bb.i ], [ 64, %bb.h ] ; 2 uses
+bb.k:                                             ; preds = %bb.j, %bb.h, %bb.i, %bb.g
+  %.not126 = phi i1 [ false, %bb.g ], [ false, %bb.h ], [ %i.aw, %bb.j ], [ false, %bb.i ]
+  %.not127 = phi i1 [ false, %bb.g ], [ false, %bb.h ], [ %not., %bb.j ], [ false, %bb.i ]
+  %.0108 = phi i32 [ 0, %bb.g ], [ 64, %bb.h ], [ %spec.select129, %bb.j ], [ 64, %bb.i ] ; 2 uses
   %i.ax = icmp slt i32 %i.q, 64
   br i1 %i.ax, label %bb.l, label %bb.m
 

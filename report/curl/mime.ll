@@ -204,7 +204,7 @@ bb.o:                                             ; preds = %bb.n, %bb.m, %bb.l,
 }
 
 ; Function Attrs: nounwind uwtable
-define i32 @Curl_mime_prepare_headers(ptr nofree noundef readonly captures(address_is_null) %0, ptr nofree noundef captures(none) %1, ptr noundef %2, ptr noundef %3, i32 noundef %4) local_unnamed_addr #0 {
+define range(i32 0, 28) i32 @Curl_mime_prepare_headers(ptr nofree noundef readonly captures(address_is_null) %0, ptr nofree noundef captures(none) %1, ptr noundef %2, ptr noundef %3, i32 noundef %4) local_unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 72 ; 6 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !34
@@ -447,7 +447,7 @@ bb.aa:                                            ; preds = %.thread92.i
   br i1 %.not63.i, label %add_content_disposition.exit, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa, %.thread92.i
-  %.036.ph.i = phi ptr [ null, %.thread92.i ], [ %i.bq, %bb.aa ] ; 3 uses
+  %.036.ph.i = phi ptr [ %i.bq, %bb.aa ], [ null, %.thread92.i ] ; 3 uses
   %.not65.i = icmp eq ptr %.037.i, null           ; 3 uses
   %i.br = select i1 %.not65.i, ptr @.str.35, ptr @.str.41
   %i.bs = select i1 %.not65.i, ptr @.str.35, ptr %.037.i
@@ -457,12 +457,11 @@ bb.ab:                                            ; preds = %bb.aa, %.thread92.i
   %i.bv = select i1 %.not66.i, ptr @.str.35, ptr %.036.ph.i
   %i.bw = select i1 %.not66.i, ptr @.str.35, ptr @.str.42
   %i.bx = tail call i32 (ptr, ptr, ...) @Curl_mime_add_header(ptr noundef nonnull %i.a, ptr noundef nonnull @.str.40, ptr noundef nonnull %.041.i, ptr noundef nonnull %i.br, ptr noundef nonnull %i.bs, ptr noundef nonnull %i.bt, ptr noundef nonnull %i.bu, ptr noundef nonnull %i.bv, ptr noundef nonnull %i.bw)
-  %5 = freeze i32 %i.bx
   br label %add_content_disposition.exit
 
 add_content_disposition.exit:                     ; preds = %bb.aa, %bb.ab
-  %.03680.i = phi ptr [ %.036.ph.i, %bb.ab ], [ null, %bb.aa ]
-  %.1.i = phi i32 [ %5, %bb.ab ], [ 27, %bb.aa ]  ; 2 uses
+  %.03680.i = phi ptr [ null, %bb.aa ], [ %.036.ph.i, %bb.ab ]
+  %.1.i = phi i32 [ 27, %bb.aa ], [ %i.bx, %bb.ab ] ; 2 uses
   %i.by = load ptr, ptr @Curl_cfree, align 8, !tbaa !25
   tail call void %i.by(ptr noundef %.037.i) #17, !inline_history !106
   %i.bz = load ptr, ptr @Curl_cfree, align 8, !tbaa !25

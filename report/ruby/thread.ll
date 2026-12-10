@@ -202,16 +202,15 @@ ractor_sched_lock_.exit.i.i.i:                    ; preds = %ubf_wakeup_all_thre
 
 bb.ae:                                            ; preds = %ractor_sched_lock_.exit.i.i.i
   %i.ck = load i32, ptr %i.g, align 8, !tbaa !587
-  %.not17.i.i.i = icmp eq i32 %i.ck, 0
-  br i1 %.not17.i.i.i, label %2, label %bb.af
-
-2:                                                ; preds = %bb.ae
+  %.not17.i.i.i = icmp eq i32 %i.ck, 0            ; 3 uses
+  %spec.select.i.i.i = zext i1 %.not17.i.i.i to i8
+  %spec.select35.i.i.i = select i1 %.not17.i.i.i, i32 -1, i32 10
   br label %bb.af
 
-bb.af:                                            ; preds = %2, %bb.ae, %ractor_sched_lock_.exit.i.i.i
-  %.sink.i.i.i = phi i8 [ 1, %2 ], [ 0, %bb.ae ], [ 0, %ractor_sched_lock_.exit.i.i.i ]
-  %3 = phi i1 [ true, %2 ], [ false, %bb.ae ], [ false, %ractor_sched_lock_.exit.i.i.i ]
-  %.0.i.i.i = phi i32 [ -1, %2 ], [ 10, %bb.ae ], [ 10, %ractor_sched_lock_.exit.i.i.i ] ; 3 uses
+bb.af:                                            ; preds = %bb.ae, %ractor_sched_lock_.exit.i.i.i
+  %.sink.i.i.i = phi i8 [ 0, %ractor_sched_lock_.exit.i.i.i ], [ %spec.select.i.i.i, %bb.ae ]
+  %2 = phi i1 [ false, %ractor_sched_lock_.exit.i.i.i ], [ %.not17.i.i.i, %bb.ae ]
+  %.0.i.i.i = phi i32 [ 10, %ractor_sched_lock_.exit.i.i.i ], [ %spec.select35.i.i.i, %bb.ae ] ; 3 uses
   store i8 %.sink.i.i.i, ptr %i.h, align 8, !tbaa !386
   %i.cl = call i32 @pthread_mutex_unlock(ptr noundef %i.e) #17 ; 2 uses
   %.not.i.i20.i.i.i = icmp eq i32 %i.cl, 0
@@ -259,7 +258,7 @@ bb.aj:                                            ; preds = %bb.ai
   %i.cz = udiv i64 %i.cy, 1000000
   %i.da = trunc i64 %i.cz to i32                  ; 2 uses
   %i.db = call i32 @llvm.smin.i32(i32 %.0.i.i.i, i32 %i.da)
-  %.1.i.i.i = select i1 %3, i32 %i.da, i32 %i.db
+  %.1.i.i.i = select i1 %2, i32 %i.da, i32 %i.db
   br label %bb.ak
 
 bb.ak:                                            ; preds = %bb.aj, %bb.ai, %rb_native_mutex_lock.exit.i.i.i

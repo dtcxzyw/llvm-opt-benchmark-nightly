@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   %brmerge = select i1 %i.m, i1 true, i1 %i.j
   br i1 %brmerge, label %.thread, label %.thread141
 
-.thread141:                                       ; preds = %bb.b, %bb.a
+.thread141:                                       ; preds = %bb.a, %bb.b
   %i.n = tail call zeroext i16 @tvb_get_ntohs(ptr noundef %0, i32 noundef 8)
   %i.o = zext i16 %i.n to i32                     ; 2 uses
   %i.p = add nuw nsw i32 %i.o, 10                 ; 2 uses
@@ -220,12 +220,11 @@ bb.c:                                             ; preds = %.thread141
   %i.v = icmp eq i32 %i.u, %i.a
   br label %.thread
 
-.thread:                                          ; preds = %bb.b, %bb.c, %.thread141
-  %.1140 = phi i32 [ -2147483648, %bb.b ], [ 0, %.thread141 ], [ 0, %bb.c ] ; 10 uses
+.thread:                                          ; preds = %bb.c, %.thread141, %bb.b
+  %4 = phi i64 [ 1, %bb.b ], [ 0, %.thread141 ], [ 0, %bb.c ]
+  %.1140 = phi i32 [ -2147483648, %bb.b ], [ 0, %.thread141 ], [ 0, %bb.c ] ; 9 uses
   %.3 = phi i1 [ %i.m, %bb.b ], [ false, %.thread141 ], [ %i.v, %bb.c ]
   %i.w = load i32, ptr @hf_nfs_fh_endianness, align 4
-  %.1140.lobit = lshr exact i32 %.1140, 31
-  %4 = zext nneg i32 %.1140.lobit to i64
   %i.x = tail call ptr @proto_tree_add_boolean(ptr noundef %2, i32 noundef %i.w, ptr noundef %0, i32 noundef 0, i32 noundef %i.a, i64 noundef %4) ; 0 uses
   %i.y = load i32, ptr @hf_nfs_fh_fsid, align 4
   %i.z = load i32, ptr @ett_nfs_fh_fsid, align 4

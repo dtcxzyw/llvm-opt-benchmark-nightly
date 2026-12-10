@@ -202,13 +202,13 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 80
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !33   ; 11 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !33   ; 7 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 88
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !27   ; 4 uses
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !27   ; 5 uses
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 80
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !33   ; 10 uses
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 88
-  %i.j = load ptr, ptr %i.i, align 8, !tbaa !27   ; 8 uses
+  %i.j = load ptr, ptr %i.i, align 8, !tbaa !27   ; 6 uses
   %.not = icmp eq ptr %i.d, %i.h
   br i1 %.not, label %.thread129, label %bb.d
 
@@ -246,19 +246,21 @@ bb.g:                                             ; preds = %.thread
 bb.h:                                             ; preds = %bb.g
   %i.q = tail call ptr @evp_keymgmt_util_export_to_provider(ptr noundef nonnull %0, ptr noundef nonnull %i.h, i32 noundef %2)
   %.fr = freeze ptr %i.q                          ; 2 uses
-  %.not87 = icmp eq ptr %.fr, null
-  br i1 %.not87, label %.split, label %.thread129.thread
-
-.thread129.thread:                                ; preds = %bb.h
-  %3 = icmp eq ptr %i.j, null
-  br label %bb.l
+  %.not87 = icmp eq ptr %.fr, null                ; 3 uses
+  %spec.select = select i1 %.not87, ptr %i.d, ptr %i.h
+  %spec.select140 = select i1 %.not87, ptr %i.f, ptr %.fr
+  br label %.split
 
 .split:                                           ; preds = %bb.h, %.thread, %bb.f
-  %.not163 = icmp eq ptr %i.d, null
-  br i1 %.not163, label %.split127, label %bb.i
+  %.172 = phi ptr [ %i.d, %bb.f ], [ %i.d, %.thread ], [ %spec.select, %bb.h ] ; 7 uses
+  %.164 = phi ptr [ %i.f, %bb.f ], [ %i.f, %.thread ], [ %spec.select140, %bb.h ] ; 2 uses
+  %.1 = phi i1 [ true, %bb.f ], [ true, %.thread ], [ %.not87, %bb.h ]
+  %3 = icmp ne ptr %.172, null
+  %or.cond7 = and i1 %3, %.1
+  br i1 %or.cond7, label %bb.i, label %.split127
 
 bb.i:                                             ; preds = %.split
-  %i.r = getelementptr inbounds nuw i8, ptr %i.d, i64 200
+  %i.r = getelementptr inbounds nuw i8, ptr %.172, i64 200
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !54
   %.not88 = icmp eq ptr %i.s, null
   br i1 %.not88, label %.split127, label %bb.j
@@ -268,40 +270,34 @@ bb.j:                                             ; preds = %bb.i
   br i1 %.not89, label %.thread129, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  %i.t = tail call ptr @evp_keymgmt_util_export_to_provider(ptr noundef nonnull %1, ptr noundef nonnull %i.d, i32 noundef %2)
+  %i.t = tail call ptr @evp_keymgmt_util_export_to_provider(ptr noundef nonnull %1, ptr noundef nonnull %.172, i32 noundef %2)
   %.fr139 = freeze ptr %i.t                       ; 2 uses
   %.not91 = icmp eq ptr %.fr139, null             ; 2 uses
-  %spec.select.a = select i1 %.not91, ptr %i.h, ptr %i.d
+  %spec.select.a = select i1 %.not91, ptr %i.h, ptr %.172
   %spec.select140.a = select i1 %.not91, ptr %i.j, ptr %.fr139
   br label %.split127
 
 .split127:                                        ; preds = %bb.k, %bb.i, %.split
-  %.374 = phi ptr [ %i.d, %bb.k ], [ null, %.split ], [ %i.d, %bb.i ] ; 2 uses
   %.370 = phi ptr [ %spec.select.a, %bb.k ], [ %i.h, %.split ], [ %i.h, %bb.i ]
   %.3 = phi ptr [ %spec.select140.a, %bb.k ], [ %i.j, %.split ], [ %i.j, %bb.i ]
-  %.not92 = icmp eq ptr %.374, %.370
+  %.not92 = icmp eq ptr %.172, %.370
   br i1 %.not92, label %.thread129, label %bb.n
 
 .thread129:                                       ; preds = %bb.c, %bb.j, %bb.g, %.split127
   %.3137 = phi ptr [ %.3, %.split127 ], [ %i.j, %bb.g ], [ null, %bb.j ], [ %i.j, %bb.c ] ; 2 uses
-  %.366136 = phi ptr [ %i.f, %.split127 ], [ null, %bb.g ], [ %i.f, %bb.j ], [ %i.f, %bb.c ] ; 2 uses
-  %.374135 = phi ptr [ %.374, %.split127 ], [ %i.h, %bb.g ], [ %i.d, %bb.j ], [ %i.d, %bb.c ]
+  %.366136 = phi ptr [ %.164, %.split127 ], [ null, %bb.g ], [ %.164, %bb.j ], [ %i.f, %bb.c ] ; 2 uses
+  %.374135 = phi ptr [ %.172, %.split127 ], [ %i.h, %bb.g ], [ %.172, %bb.j ], [ %i.d, %bb.c ]
   %i.u = icmp eq ptr %.366136, null               ; 2 uses
   %i.v = icmp eq ptr %.3137, null                 ; 2 uses
   %or.cond9 = select i1 %i.u, i1 %i.v, i1 false
   br i1 %or.cond9, label %bb.n, label %bb.l
 
-bb.l:                                             ; preds = %.thread129.thread, %.thread129
-  %4 = phi i1 [ %3, %.thread129.thread ], [ %i.v, %.thread129 ]
-  %5 = phi i1 [ false, %.thread129.thread ], [ %i.u, %.thread129 ]
-  %.374135162 = phi ptr [ %i.h, %.thread129.thread ], [ %.374135, %.thread129 ]
-  %.366136161 = phi ptr [ %.fr, %.thread129.thread ], [ %.366136, %.thread129 ]
-  %.3137160 = phi ptr [ %i.j, %.thread129.thread ], [ %.3137, %.thread129 ]
-  %or.cond11 = select i1 %5, i1 true, i1 %4
+bb.l:                                             ; preds = %.thread129
+  %or.cond11 = select i1 %i.u, i1 true, i1 %i.v
   br i1 %or.cond11, label %bb.n, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  %i.w = tail call i32 @evp_keymgmt_match(ptr noundef %.374135162, ptr noundef nonnull %.366136161, ptr noundef nonnull %.3137160, i32 noundef %2) #5
+  %i.w = tail call i32 @evp_keymgmt_match(ptr noundef %.374135, ptr noundef nonnull %.366136, ptr noundef nonnull %.3137, i32 noundef %2) #5
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.l, %.thread129, %.split127, %.critedge, %bb.b, %bb.m

@@ -205,16 +205,15 @@ bb.n:                                             ; preds = %bb.m
 
 bb.o:                                             ; preds = %bb.n
   %i.bk = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.be, ptr noundef nonnull dereferenceable(5) @.str.35) #17
-  %i.bl = icmp eq i32 %i.bk, 0
-  br i1 %i.bl, label %bb.p, label %.346.si.unfold.false
-
-.346.si.unfold.false:                             ; preds = %bb.o
+  %i.bl = icmp eq i32 %i.bk, 0                    ; 3 uses
+  %spec.select810 = select i1 %i.bl, ptr @.str.73, ptr @.str.36
+  %spec.select812 = select i1 %i.bl, i32 -2, i32 0
   br label %bb.p
 
-bb.p:                                             ; preds = %bb.o, %.346.si.unfold.false, %bb.n
-  %.0297 = phi ptr [ @.str.72, %bb.n ], [ @.str.73, %bb.o ], [ @.str.36, %.346.si.unfold.false ] ; 4 uses
-  %18 = phi i1 [ false, %bb.n ], [ true, %bb.o ], [ false, %.346.si.unfold.false ]
-  %.0274 = phi i32 [ -3, %bb.n ], [ -2, %bb.o ], [ 0, %.346.si.unfold.false ] ; 4 uses
+bb.p:                                             ; preds = %bb.o, %bb.n
+  %.0297 = phi ptr [ @.str.72, %bb.n ], [ %spec.select810, %bb.o ] ; 4 uses
+  %18 = phi i1 [ false, %bb.n ], [ %i.bl, %bb.o ]
+  %.0274 = phi i32 [ -3, %bb.n ], [ %spec.select812, %bb.o ] ; 4 uses
   %i.bm = invoke noundef zeroext i1 @_Z8ftp2bSetiiPK8t_filenm(i32 noundef 26, i32 noundef 5, ptr noundef nonnull %6)
           to label %bb.q unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 

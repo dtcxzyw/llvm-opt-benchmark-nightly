@@ -205,31 +205,27 @@ tcg_out_modrm_offset.exit.i.i:                    ; preds = %bb.e, %bb.f
   %i.ae = getelementptr inbounds nuw i8, ptr %i.ad, i64 1
   store ptr %i.ae, ptr %i.ac, align 8
   store i8 -57, ptr %i.ad, align 1
-  %.not3.i = icmp eq i32 %i.ab, 0
-  %i.af = load ptr, ptr %i.ac, align 8            ; 3 uses
+  %.not3.i = icmp eq i32 %i.ab, 0                 ; 2 uses
+  %5 = select i1 %.not3.i, i8 4, i8 68
+  %6 = load ptr, ptr %i.ac, align 8               ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %6, i64 1
+  store ptr %7, ptr %i.ac, align 8
+  store i8 %5, ptr %6, align 1
+  %i.af = load ptr, ptr %i.ac, align 8            ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %i.af, i64 1
   store ptr %i.ag, ptr %i.ac, align 8
-  br i1 %.not3.i, label %6, label %.critedge.i
+  store i8 36, ptr %i.af, align 1
+  br i1 %.not3.i, label %tcg_out_sib_offset.exit.i, label %.critedge.i
 
 .critedge.i:                                      ; preds = %tcg_out_modrm_offset.exit.i.i
-  store i8 68, ptr %i.af, align 1
+  %8 = trunc nuw nsw i32 %i.ab to i8
   %i.ah = load ptr, ptr %i.ac, align 8            ; 2 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ah, i64 1
   store ptr %i.ai, ptr %i.ac, align 8
-  store i8 36, ptr %i.ah, align 1
-  %5 = trunc nuw nsw i32 %i.ab to i8
+  store i8 %8, ptr %i.ah, align 1
   br label %tcg_out_sib_offset.exit.i
 
-6:                                                ; preds = %tcg_out_modrm_offset.exit.i.i
-  store i8 4, ptr %i.af, align 1
-  br label %tcg_out_sib_offset.exit.i
-
-tcg_out_sib_offset.exit.i:                        ; preds = %6, %.critedge.i
-  %.sink.i = phi i8 [ 36, %6 ], [ %5, %.critedge.i ]
-  %7 = load ptr, ptr %i.ac, align 8               ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %7, i64 1
-  store ptr %8, ptr %i.ac, align 8
-  store i8 %.sink.i, ptr %7, align 1
+tcg_out_sib_offset.exit.i:                        ; preds = %.critedge.i, %tcg_out_modrm_offset.exit.i.i
   %i.aj = load ptr, ptr %i.ac, align 8            ; 2 uses
   store i32 %i.g, ptr %i.aj, align 1
   %i.ak = getelementptr inbounds nuw i8, ptr %i.aj, i64 4

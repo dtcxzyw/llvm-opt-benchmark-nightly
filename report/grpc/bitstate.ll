@@ -204,9 +204,9 @@ bb.e:                                             ; preds = %bb.d
   %i.bs = sext i32 %.089.ph to i64
   br label %bb.f
 
-bb.f:                                             ; preds = %.outer, %.split
-  %indvars.iv229 = phi i64 [ %i.bs, %.outer ], [ %indvars.iv.next230, %.split ] ; 6 uses
-  %.176 = phi i1 [ %.176.ph, %.outer ], [ %.277, %.split ] ; 7 uses
+bb.f:                                             ; preds = %.outer, %bb.aj
+  %indvars.iv229 = phi i64 [ %i.bs, %.outer ], [ %indvars.iv.next229, %bb.aj ] ; 6 uses
+  %.176 = phi i1 [ %.176.ph, %.outer ], [ %.277, %bb.aj ] ; 7 uses
   %i.bt = load ptr, ptr %0, align 8, !tbaa !50
   %i.bu = getelementptr inbounds nuw i8, ptr %i.bt, i64 120
   %i.bv = load ptr, ptr %i.bu, align 8, !tbaa !104 ; 3 uses
@@ -596,20 +596,17 @@ bb.aj:                                            ; preds = %bb.p, %.loopexit, %
   %.277 = phi i1 [ %.176, %_ZN3re24Prog4Inst6greedyEPS0_.exit.thread112 ], [ true, %.loopexit ], [ %.176, %bb.x ], [ %.176, %bb.ad ], [ %.176, %bb.p ] ; 2 uses
   %i.ic = and i32 %i.ib, 8
   %.not104 = icmp eq i32 %i.ic, 0
-  br i1 %.not104, label %.split, label %.thread116
+  %indvars.iv.next229 = add nsw i64 %indvars.iv229, 1
+  br i1 %.not104, label %bb.f, label %.thread116
 
-.split:                                           ; preds = %bb.aj
-  %indvars.iv.next230 = add nsw i64 %indvars.iv229, 1
-  br label %bb.f
-
-.thread116:                                       ; preds = %bb.ac, %bb.aj, %bb.f, %bb.c
-  %.5 = phi i1 [ %.075181, %bb.c ], [ %.176, %bb.f ], [ %.277, %bb.aj ], [ %.176, %bb.ac ] ; 2 uses
+.thread116:                                       ; preds = %bb.ac, %bb.f, %bb.aj, %bb.c
+  %.5 = phi i1 [ %.075181, %bb.c ], [ %.277, %bb.aj ], [ %.176, %bb.f ], [ %.176, %bb.ac ] ; 2 uses
   %i.id = load i32, ptr %i.f, align 8, !tbaa !57  ; 2 uses
   %i.ie = icmp sgt i32 %i.id, 0
   br i1 %i.ie, label %bb.b, label %.thread116.thread
 
 .thread116.thread:                                ; preds = %.thread116, %bb.ae, %.loopexit, %bb.a, %_ZN3re28BitState11ShouldVisitEiPKc.exit, %_ZN10LogMessageD2Ev.exit
-  %.4 = phi i1 [ false, %_ZN3re28BitState11ShouldVisitEiPKc.exit ], [ false, %_ZN10LogMessageD2Ev.exit ], [ true, %bb.ae ], [ false, %bb.a ], [ true, %.loopexit ], [ %.5, %.thread116 ]
+  %.4 = phi i1 [ false, %_ZN10LogMessageD2Ev.exit ], [ false, %_ZN3re28BitState11ShouldVisitEiPKc.exit ], [ true, %bb.ae ], [ false, %bb.a ], [ true, %.loopexit ], [ %.5, %.thread116 ]
   ret i1 %.4
 }
 

@@ -204,17 +204,15 @@ bb.cm:                                            ; preds = %bb.cl
 
 bb.cn:                                            ; preds = %bb.cl
   %.not343 = icmp eq i32 %.183.4319, 0
-  br i1 %.not343, label %bb.co, label %2
-
-2:                                                ; preds = %bb.cn
+  %spec.select341 = select i1 %.not343, i32 0, i32 4
   br label %bb.co
 
-bb.co:                                            ; preds = %bb.ck, %bb.cm, %bb.cn, %2
-  %.sroa.0.0 = phi i32 [ 0, %bb.cn ], [ 3, %bb.cm ], [ 4, %2 ], [ 3, %bb.ck ]
-  %.092 = phi i32 [ %0, %bb.cn ], [ %i.ja, %bb.cm ], [ %0, %2 ], [ %0, %bb.ck ] ; 2 uses
-  %.090 = phi ptr [ null, %bb.cn ], [ %i.c, %bb.cm ], [ %i.d, %2 ], [ %i.b, %bb.ck ]
-  %.081 = phi i32 [ 0, %bb.cn ], [ %.185.4318, %bb.cm ], [ %.183.4319, %2 ], [ %.187.4317, %bb.ck ] ; 4 uses
-  %.078 = phi i32 [ 0, %bb.cn ], [ 1, %bb.cm ], [ 0, %2 ], [ 0, %bb.ck ] ; 3 uses
+bb.co:                                            ; preds = %bb.cn, %bb.ck, %bb.cm
+  %.sroa.0.0 = phi i32 [ %spec.select341, %bb.cn ], [ 3, %bb.cm ], [ 3, %bb.ck ]
+  %.092 = phi i32 [ %0, %bb.cn ], [ %i.ja, %bb.cm ], [ %0, %bb.ck ] ; 2 uses
+  %.090 = phi ptr [ %i.d, %bb.cn ], [ %i.c, %bb.cm ], [ %i.b, %bb.ck ]
+  %.081 = phi i32 [ %.183.4319, %bb.cn ], [ %.185.4318, %bb.cm ], [ %.187.4317, %bb.ck ] ; 4 uses
+  %.078 = phi i32 [ 0, %bb.cn ], [ 1, %bb.cm ], [ 0, %bb.ck ] ; 3 uses
   %i.jb = icmp ne i32 %.189.4316, 0               ; 2 uses
   %i.jc = zext i1 %i.jb to i32
   %i.jd = add nuw nsw i32 %.081, %i.jc

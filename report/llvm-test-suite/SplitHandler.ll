@@ -205,17 +205,16 @@ _ZN8NWindows4NCOM12CPropVariantD2Ev.exit414:      ; preds = %bb.en
 
 bb.ep:                                            ; preds = %bb.em
   %i.afy = load i16, ptr %21, align 8, !tbaa !50
-  %.not167 = icmp eq i16 %i.afy, 21
-  br i1 %.not167, label %22, label %bb.eq
-
-22:                                               ; preds = %bb.ep
-  %23 = load i64, ptr %i.afe, align 8, !tbaa !57
+  %.not167 = icmp eq i16 %i.afy, 21               ; 3 uses
+  %22 = load i64, ptr %i.afe, align 8
+  %spec.select = select i1 %.not167, i32 %.6120, i32 -2147024809
+  %spec.select498 = select i1 %.not167, i64 %22, i64 %.1
   br label %bb.eq
 
-bb.eq:                                            ; preds = %bb.ep, %bb.em, %22
-  %.8122 = phi i32 [ %i.aft, %bb.em ], [ %.6120, %22 ], [ -2147024809, %bb.ep ] ; 2 uses
-  %cond5 = phi i1 [ false, %bb.em ], [ true, %22 ], [ false, %bb.ep ]
-  %.2 = phi i64 [ %.1, %bb.em ], [ %23, %22 ], [ %.1, %bb.ep ] ; 4 uses
+bb.eq:                                            ; preds = %bb.ep, %bb.em
+  %.8122 = phi i32 [ %i.aft, %bb.em ], [ %spec.select, %bb.ep ] ; 2 uses
+  %cond5 = phi i1 [ false, %bb.em ], [ %.not167, %bb.ep ]
+  %.2 = phi i64 [ %.1, %bb.em ], [ %spec.select498, %bb.ep ] ; 4 uses
   %i.afz = invoke noundef i32 @_ZN8NWindows4NCOM12CPropVariant5ClearEv(ptr noundef nonnull align 8 dereferenceable(16) %21)
           to label %_ZN8NWindows4NCOM12CPropVariantD2Ev.exit415 unwind label %bb.er ; 0 uses
 

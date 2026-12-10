@@ -205,12 +205,11 @@ bb.z:                                             ; preds = %bb.y
   br i1 %i.cr, label %bb.ad, label %bb.aa
 
 bb.aa:                                            ; preds = %bb.z
-  %i.cs = getelementptr i8, ptr %.1124, i64 %i.cl ; 3 uses
-  %.not155 = icmp eq ptr %.1129, null
-  br i1 %.not155, label %bb.ac, label %4
-
-4:                                                ; preds = %bb.aa
-  %5 = sub nsw i64 0, %i.cl
+  %i.cs = getelementptr i8, ptr %.1124, i64 %i.cl ; 2 uses
+  %.not155 = icmp eq ptr %.1129, null             ; 2 uses
+  %4 = sub nsw i64 0, %i.cl
+  %spec.select161 = select i1 %.not155, ptr %.1115, ptr %i.cs
+  %spec.select162 = select i1 %.not155, i64 %.0113, i64 %4
   br label %bb.ac
 
 bb.ab:                                            ; preds = %bb.y
@@ -219,11 +218,11 @@ bb.ab:                                            ; preds = %bb.y
   %i.ct = getelementptr i8, ptr %.1124, i64 %i.cl
   br label %bb.ac
 
-bb.ac:                                            ; preds = %bb.aa, %4, %bb.ab
-  %.3131 = phi ptr [ %.1129, %4 ], [ null, %bb.aa ], [ %spec.select, %bb.ab ] ; 2 uses
-  %.2125 = phi ptr [ %i.cs, %4 ], [ %i.cs, %bb.aa ], [ %i.ct, %bb.ab ] ; 3 uses
-  %.2116 = phi ptr [ %i.cs, %4 ], [ %.1115, %bb.aa ], [ %.1115, %bb.ab ]
-  %.1 = phi i64 [ %5, %4 ], [ %.0113, %bb.aa ], [ %.0113, %bb.ab ] ; 2 uses
+bb.ac:                                            ; preds = %bb.aa, %bb.ab
+  %.3131 = phi ptr [ %spec.select, %bb.ab ], [ %.1129, %bb.aa ] ; 2 uses
+  %.2125 = phi ptr [ %i.ct, %bb.ab ], [ %i.cs, %bb.aa ] ; 3 uses
+  %.2116 = phi ptr [ %.1115, %bb.ab ], [ %spec.select161, %bb.aa ]
+  %.1 = phi i64 [ %.0113, %bb.ab ], [ %spec.select162, %bb.aa ] ; 2 uses
   %i.cu = icmp ult ptr %.2125, %i.bk
   br i1 %i.cu, label %.preheader.backedge, label %bb.ad
 

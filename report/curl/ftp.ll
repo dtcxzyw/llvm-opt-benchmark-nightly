@@ -204,16 +204,15 @@ bb.q:                                             ; preds = %ftp_port_parse_stri
   %.sink26.i.sroa.sel.v.sroa.sel.v.sroa.sel.v = select i1 %cond.i, i64 8, i64 4
   %.sink26.i.sroa.sel.v.sroa.sel.v.sroa.sel = getelementptr inbounds nuw i8, ptr %3, i64 %.sink26.i.sroa.sel.v.sroa.sel.v.sroa.sel.v
   %i.bl = call ptr @inet_ntop(i32 noundef %i.bk, ptr noundef nonnull %.sink26.i.sroa.sel.v.sroa.sel.v.sroa.sel, ptr noundef nonnull %i.m, i32 noundef 1025) #10
-  %.not23.i = icmp eq ptr %i.bl, null
-  br i1 %.not23.i, label %ftp_port_default_host.exit, label %4
-
-4:                                                ; preds = %bb.q
+  %.not23.i = icmp eq ptr %i.bl, null             ; 3 uses
+  %spec.select188 = select i1 %.not23.i, ptr null, ptr %i.m
+  %spec.select190 = select i1 %.not23.i, i32 30, i32 0
   br label %ftp_port_default_host.exit
 
-ftp_port_default_host.exit:                       ; preds = %bb.p, %bb.q, %4
-  %.3106 = phi ptr [ null, %bb.q ], [ %i.m, %4 ], [ null, %bb.p ]
-  %.196 = phi i1 [ true, %bb.q ], [ false, %4 ], [ true, %bb.p ]
-  %.0.i = phi i32 [ 30, %bb.q ], [ 0, %4 ], [ 30, %bb.p ]
+ftp_port_default_host.exit:                       ; preds = %bb.q, %bb.p
+  %.3106 = phi ptr [ %spec.select188, %bb.q ], [ null, %bb.p ]
+  %.196 = phi i1 [ %.not23.i, %bb.q ], [ true, %bb.p ]
+  %.0.i = phi i32 [ %spec.select190, %bb.q ], [ 30, %bb.p ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #10
   br label %bb.r
 
@@ -616,7 +615,27 @@ bb.g:                                             ; preds = %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #10
   %i.ag = call i32 @curlx_gmtime(i64 noundef %i.af, ptr noundef nonnull %4) #10 ; 2 uses
   %.not106 = icmp eq i32 %i.ag, 0
-  br i1 %.not106, label %bb.h, label %.thread137
+  br i1 %.not106, label %bb.h, label %.thread139
+
+.thread139:                                       ; preds = %bb.g
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
+  br label %ftp_state_type.exit
+
+.thread:                                          ; preds = %bb.f, %bb.e, %bb.d
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #10
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
+  br label %bb.s
 
 bb.h:                                             ; preds = %bb.g
   %i.ah = getelementptr inbounds nuw i8, ptr %4, i64 24
@@ -646,19 +665,6 @@ bb.h:                                             ; preds = %bb.g
   %i.bd = sext i32 %i.bc to i64
   %i.be = call fastcc i32 @client_write_header(ptr noundef nonnull %0, ptr noundef %i.h, i64 noundef %i.bd) ; 2 uses
   %.not108 = icmp eq i32 %i.be, 0
-  br i1 %.not108, label %5, label %.thread137
-
-.thread:                                          ; preds = %bb.f, %bb.e, %bb.d
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
-  br label %bb.s
-
-.thread137:                                       ; preds = %bb.g, %bb.h
-  %.080.ph = phi i32 [ %i.be, %bb.h ], [ %i.ag, %bb.g ]
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #10
@@ -667,18 +673,7 @@ bb.h:                                             ; preds = %bb.g
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
-  br label %ftp_state_type.exit
-
-5:                                                ; preds = %bb.h
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
-  br label %bb.s
+  br i1 %.not108, label %bb.s, label %ftp_state_type.exit
 
 bb.i:                                             ; preds = %bb.a
   %.not109 = icmp eq ptr %0, null
@@ -734,7 +729,7 @@ bb.r:                                             ; preds = %bb.q, %bb.p
   tail call void (ptr, ptr, ...) @Curl_infof(ptr noundef nonnull %0, ptr noundef nonnull @.str.153) #10
   br label %bb.s
 
-bb.s:                                             ; preds = %5, %.thread, %bb.n, %bb.o, %bb.q, %bb.r, %bb.i, %bb.j, %bb.l, %bb.m
+bb.s:                                             ; preds = %.thread, %bb.n, %bb.o, %bb.q, %bb.r, %bb.i, %bb.j, %bb.l, %bb.m, %bb.h
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 2181
   %i.bw = load i8, ptr %i.bv, align 1, !tbaa !132 ; 2 uses
   %.not112 = icmp eq i8 %i.bw, 0
@@ -1029,8 +1024,8 @@ bb.bj:                                            ; preds = %bb.bb, %bb.ba
   %i.fx = call fastcc i32 @ftp_state_rest(ptr noundef nonnull %0, ptr noundef nonnull %1, ptr noundef nonnull %2) #12, !inline_history !2
   br label %ftp_state_type.exit
 
-ftp_state_type.exit:                              ; preds = %bb.az, %bb.bc, %ftp_state_low.exit.i, %bb.bj, %.thread137, %ftp_state_low.exit130, %ftp_state_low.exit
-  %.383 = phi i32 [ 0, %ftp_state_low.exit130 ], [ %.080.ph, %.thread137 ], [ 0, %ftp_state_low.exit ], [ %i.fb, %bb.az ], [ %i.fh, %bb.bc ], [ 0, %ftp_state_low.exit.i ], [ %i.fx, %bb.bj ]
+ftp_state_type.exit:                              ; preds = %bb.az, %bb.bc, %ftp_state_low.exit.i, %bb.bj, %.thread139, %bb.h, %ftp_state_low.exit130, %ftp_state_low.exit
+  %.383 = phi i32 [ 0, %ftp_state_low.exit130 ], [ %i.be, %bb.h ], [ 0, %ftp_state_low.exit ], [ %i.ag, %.thread139 ], [ %i.fb, %bb.az ], [ %i.fh, %bb.bc ], [ 0, %ftp_state_low.exit.i ], [ %i.fx, %bb.bj ]
   ret i32 %.383
 }
 

@@ -204,15 +204,15 @@ bb.s:                                             ; preds = %bb.r
   %i.cx = sext i32 %i.cw to i64
   %i.cy = getelementptr i8, ptr %i.i, i64 %i.cx
   %i.cz = load i8, ptr %i.cy, align 1, !tbaa !11  ; 2 uses
-  %i.da = zext i8 %i.cz to i32                    ; 5 uses
+  %i.da = zext i8 %i.cz to i32                    ; 3 uses
   %i.db = getelementptr inbounds nuw i8, ptr %i.cp, i64 8
   %i.dc = load i32, ptr %i.db, align 4, !tbaa !12
   %i.dd = sext i32 %i.dc to i64
   %i.de = getelementptr i8, ptr %i.i, i64 %i.dd
   %i.df = load i8, ptr %i.de, align 1, !tbaa !11  ; 2 uses
-  %i.dg = zext i8 %i.df to i32                    ; 6 uses
+  %i.dg = zext i8 %i.df to i32                    ; 5 uses
   %i.dh = icmp eq i32 %.092121.i, %i.cu
-  br i1 %i.dh, label %bb.w, label %6
+  br i1 %i.dh, label %bb.w, label %bb.x
 
 bb.t:                                             ; preds = %bb.r, %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b, %.lr.ph.i
   %.ph.i = phi i32 [ 22, %bb.r ], [ 18, %bb.o ], [ 14, %bb.l ], [ 10, %bb.i ], [ 6, %bb.f ], [ 2, %bb.c ], [ 21, %bb.q ], [ 17, %bb.n ], [ 13, %bb.k ], [ 9, %bb.h ], [ 5, %bb.e ], [ 1, %bb.b ], [ 20, %bb.p ], [ 16, %bb.m ], [ 12, %bb.j ], [ 8, %bb.g ], [ 4, %bb.d ], [ 0, %.lr.ph.i ] ; 2 uses
@@ -278,39 +278,31 @@ bb.v:                                             ; preds = %bb.u, %bb.t
   br label %bb.ae
 
 bb.w:                                             ; preds = %bb.s
-  %i.ew = add nuw nsw i32 %.092121.i, 1
+  %i.ew = add nuw nsw i32 %.092121.i, 1           ; 2 uses
   %i.ex = icmp eq i32 %i.ew, %i.da
   %i.ey = add nuw nsw i32 %.092121.i, 2
   %i.ez = icmp eq i32 %i.ey, %i.dg
-  %or.cond109.i = select i1 %i.ex, i1 %i.ez, i1 false
-  br i1 %or.cond109.i, label %.thread.i, label %6
-
-6:                                                ; preds = %bb.w, %bb.s
-  %7 = icmp eq i32 %.092121.i, %i.da
-  br i1 %7, label %.thread.i, label %bb.x
-
-.thread.i:                                        ; preds = %6, %bb.w
-  %8 = phi i8 [ 13, %6 ], [ 12, %bb.w ]           ; 2 uses
-  %.not131.i = phi i1 [ false, %6 ], [ true, %bb.w ] ; 2 uses
-  %9 = add nuw nsw i32 %i.da, 1
-  %10 = icmp eq i32 %9, %i.dg
-  br i1 %10, label %11, label %bb.x
-
-11:                                               ; preds = %.thread.i
+  %or.cond109.i = select i1 %i.ex, i1 %i.ez, i1 false ; 3 uses
+  %spec.select115.i = select i1 %or.cond109.i, i32 %i.ew, i32 %.092121.i
+  %6 = select i1 %or.cond109.i, i8 12, i8 13
   br label %bb.x
 
-bb.x:                                             ; preds = %11, %.thread.i, %6
-  %12 = phi i8 [ %8, %11 ], [ %8, %.thread.i ], [ 13, %6 ]
-  %.not130.i = phi i1 [ %.not131.i, %11 ], [ %.not131.i, %.thread.i ], [ false, %6 ]
-  %.3.i = phi i32 [ %i.dg, %11 ], [ %i.da, %.thread.i ], [ %.092121.i, %6 ] ; 2 uses
-  %.not103.i = phi i1 [ true, %11 ], [ false, %.thread.i ], [ false, %6 ]
-  %13 = phi i8 [ 0, %11 ], [ 1, %.thread.i ], [ 1, %6 ]
+bb.x:                                             ; preds = %bb.w, %bb.s
+  %.2.i = phi i32 [ %spec.select115.i, %bb.w ], [ %.092121.i, %bb.s ] ; 3 uses
+  %.not.i = phi i1 [ %or.cond109.i, %bb.w ], [ false, %bb.s ]
+  %7 = phi i8 [ %6, %bb.w ], [ 13, %bb.s ]
+  %8 = icmp ne i32 %.2.i, %i.da
+  %9 = add nuw nsw i32 %.2.i, 1                   ; 2 uses
+  %10 = icmp ne i32 %9, %i.dg
+  %.not135.i = select i1 %8, i1 true, i1 %10      ; 3 uses
+  %.3.i = select i1 %.not135.i, i32 %.2.i, i32 %9 ; 2 uses
+  %11 = zext i1 %.not135.i to i8
   %i.fa = icmp eq i32 %.3.i, %i.dg                ; 3 uses
   %i.fb = zext i1 %i.fa to i32
   %spec.select110.i = add nuw nsw i32 %.3.i, %i.fb
   %not..i = xor i1 %i.fa, true
   %spec.select111.i = zext i1 %not..i to i8
-  %i.fc = add nuw nsw i8 %13, %12
+  %i.fc = add nuw nsw i8 %7, %11
   %i.fd = add nuw nsw i8 %i.fc, %spec.select111.i
   %.0.tr.i = trunc i64 %.0122.i to i8
   %i.fe = shl i8 %.0.tr.i, 2
@@ -321,7 +313,7 @@ bb.x:                                             ; preds = %11, %.thread.i, %6
   %i.fj = load i8, ptr %i.fi, align 1, !tbaa !11
   %i.fk = or i8 %i.fg, %i.fj
   store i8 %i.fk, ptr %i.fi, align 1, !tbaa !11
-  br i1 %.not130.i, label %bb.z, label %bb.y
+  br i1 %.not.i, label %bb.z, label %bb.y
 
 bb.y:                                             ; preds = %bb.x
   %i.fl = getelementptr inbounds nuw i8, ptr %.093120.i, i64 1
@@ -330,7 +322,7 @@ bb.y:                                             ; preds = %bb.x
 
 bb.z:                                             ; preds = %bb.y, %bb.x
   %.295.i = phi ptr [ %i.fl, %bb.y ], [ %.093120.i, %bb.x ] ; 3 uses
-  br i1 %.not103.i, label %bb.ab, label %bb.aa
+  br i1 %.not135.i, label %bb.aa, label %bb.ab
 
 bb.aa:                                            ; preds = %bb.z
   %i.fm = getelementptr inbounds nuw i8, ptr %.295.i, i64 1

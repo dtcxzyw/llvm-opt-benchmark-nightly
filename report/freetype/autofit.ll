@@ -205,12 +205,12 @@ bb.az:                                            ; preds = %bb.bg, %.preheader.
 bb.ba:                                            ; preds = %bb.az
   %i.ja = getelementptr inbounds nuw i8, ptr %i.iz, i64 16
   %i.jb = load ptr, ptr %i.ja, align 8, !tbaa !204
-  %i.jc = icmp ne ptr %i.jb, %.1161266.i          ; 2 uses
+  %i.jc = icmp ne ptr %i.jb, %.1161266.i          ; 4 uses
   %i.jd = getelementptr inbounds nuw i8, ptr %.2182.i, i64 32
   %i.je = load ptr, ptr %i.jd, align 8, !tbaa !153 ; 2 uses
   %i.jf = icmp ne ptr %i.je, null
   %or.cond.i16 = select i1 %i.jf, i1 true, i1 %i.jc
-  br i1 %or.cond.i16, label %2, label %bb.bg
+  br i1 %or.cond.i16, label %bb.bb, label %bb.bg
 
 .thread246.i:                                     ; preds = %bb.az
   %i.jg = getelementptr inbounds nuw i8, ptr %.2182.i, i64 32
@@ -218,16 +218,15 @@ bb.ba:                                            ; preds = %bb.az
   %.not251.i = icmp eq ptr %i.jh, null
   br i1 %.not251.i, label %bb.bg, label %.thread248.i
 
-2:                                                ; preds = %bb.ba
-  br i1 %i.jc, label %bb.bb, label %.thread248.i
-
-bb.bb:                                            ; preds = %2
+bb.bb:                                            ; preds = %bb.ba
+  %spec.select252.i = select i1 %i.jc, ptr %i.is, ptr %i.ir
+  %spec.select253.i = select i1 %i.jc, ptr %i.iz, ptr %i.je
   br label %.thread248.i
 
-.thread248.i:                                     ; preds = %bb.bb, %2, %.thread246.i
-  %3 = phi i1 [ true, %bb.bb ], [ false, %2 ], [ false, %.thread246.i ]
-  %.0153.in.i = phi ptr [ %i.is, %bb.bb ], [ %i.ir, %2 ], [ %i.ir, %.thread246.i ]
-  %.0152.i = phi ptr [ %i.iz, %bb.bb ], [ %i.je, %2 ], [ %i.jh, %.thread246.i ] ; 2 uses
+.thread248.i:                                     ; preds = %bb.bb, %.thread246.i
+  %2 = phi i1 [ %i.jc, %bb.bb ], [ false, %.thread246.i ]
+  %.0153.in.i = phi ptr [ %spec.select252.i, %bb.bb ], [ %i.ir, %.thread246.i ]
+  %.0152.i = phi ptr [ %spec.select253.i, %bb.bb ], [ %i.jh, %.thread246.i ] ; 2 uses
   %.0153.i = load ptr, ptr %.0153.in.i, align 8, !tbaa !272 ; 3 uses
   %.not216.i = icmp eq ptr %.0153.i, null
   br i1 %.not216.i, label %.sink.split.i17, label %bb.bc
@@ -259,7 +258,7 @@ bb.bc:                                            ; preds = %.thread248.i
 
 bb.bd:                                            ; preds = %.sink.split.i17, %bb.bc
   %.2.i = phi ptr [ %.0153.i, %bb.bc ], [ %i.jz, %.sink.split.i17 ] ; 3 uses
-  br i1 %3, label %bb.be, label %bb.bf
+  br i1 %2, label %bb.be, label %bb.bf
 
 bb.be:                                            ; preds = %bb.bd
   store ptr %.2.i, ptr %i.is, align 8, !tbaa !283

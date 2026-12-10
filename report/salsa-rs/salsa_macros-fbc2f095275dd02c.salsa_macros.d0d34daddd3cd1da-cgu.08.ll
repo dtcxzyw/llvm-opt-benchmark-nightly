@@ -202,15 +202,13 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d
   %i.u = sub i64 -9223372036854775808, %i.h
   %i.v = icmp ugt i64 %i.s, %i.u
-  br i1 %i.v, label %2, label %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_forCshVzvyy7iigg_12salsa_macros.exit
-
-2:                                                ; preds = %bb.e
+  %spec.select2 = select i1 %i.v, i64 0, i64 %i.h
   br label %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_forCshVzvyy7iigg_12salsa_macros.exit
 
-_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_forCshVzvyy7iigg_12salsa_macros.exit: ; preds = %bb.e, %bb.d, %bb.c, %bb.b, %2
-  %.sroa.8.0 = phi i64 [ undef, %bb.d ], [ undef, %bb.b ], [ undef, %bb.c ], [ undef, %2 ], [ %i.q, %bb.e ]
-  %.sroa.6.0 = phi i64 [ undef, %bb.d ], [ undef, %bb.b ], [ undef, %bb.c ], [ undef, %2 ], [ %i.s, %bb.e ]
-  %.sroa.0.0 = phi i64 [ 0, %bb.d ], [ 0, %bb.b ], [ 0, %bb.c ], [ 0, %2 ], [ %i.h, %bb.e ]
+_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_forCshVzvyy7iigg_12salsa_macros.exit: ; preds = %bb.e, %bb.d, %bb.c, %bb.b
+  %.sroa.8.0 = phi i64 [ undef, %bb.d ], [ undef, %bb.b ], [ undef, %bb.c ], [ %i.q, %bb.e ]
+  %.sroa.6.0 = phi i64 [ undef, %bb.d ], [ undef, %bb.b ], [ undef, %bb.c ], [ %i.s, %bb.e ]
+  %.sroa.0.0 = phi i64 [ 0, %bb.d ], [ 0, %bb.b ], [ 0, %bb.c ], [ %spec.select2, %bb.e ]
   %i.w = load ptr, ptr %1, align 8
   %i.x = sub nsw i64 0, %.sroa.8.0
   %i.y = getelementptr inbounds i8, ptr %i.w, i64 %i.x
@@ -613,15 +611,13 @@ bb.d:                                             ; preds = %_RINvMsa_NtCsgQfI1e
 
 bb.e:                                             ; preds = %bb.d
   %i.aq = icmp ugt i64 %i.ao, 9223372036854775792
-  br i1 %i.aq, label %1, label %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_forCshVzvyy7iigg_12salsa_macros.exit.i
-
-1:                                                ; preds = %bb.e
+  %spec.select2.i = select i1 %i.aq, i64 0, i64 16
   br label %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_forCshVzvyy7iigg_12salsa_macros.exit.i
 
-_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_forCshVzvyy7iigg_12salsa_macros.exit.i: ; preds = %1, %bb.e, %bb.d, %_RINvMsa_NtCsgQfI1edjipl_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtCsRujiHMkeh3_11proc_macro25IdentuEECshVzvyy7iigg_12salsa_macros.exit.i
-  %.sroa.8.0.i = phi i64 [ undef, %bb.d ], [ undef, %_RINvMsa_NtCsgQfI1edjipl_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtCsRujiHMkeh3_11proc_macro25IdentuEECshVzvyy7iigg_12salsa_macros.exit.i ], [ %i.am, %bb.e ], [ undef, %1 ]
-  %.sroa.6.0.i = phi i64 [ undef, %bb.d ], [ undef, %_RINvMsa_NtCsgQfI1edjipl_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtCsRujiHMkeh3_11proc_macro25IdentuEECshVzvyy7iigg_12salsa_macros.exit.i ], [ %i.ao, %bb.e ], [ undef, %1 ]
-  %.sroa.0.0.i = phi i64 [ 0, %bb.d ], [ 0, %_RINvMsa_NtCsgQfI1edjipl_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtCsRujiHMkeh3_11proc_macro25IdentuEECshVzvyy7iigg_12salsa_macros.exit.i ], [ 16, %bb.e ], [ 0, %1 ]
+_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_forCshVzvyy7iigg_12salsa_macros.exit.i: ; preds = %bb.e, %bb.d, %_RINvMsa_NtCsgQfI1edjipl_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtCsRujiHMkeh3_11proc_macro25IdentuEECshVzvyy7iigg_12salsa_macros.exit.i
+  %.sroa.8.0.i = phi i64 [ undef, %bb.d ], [ undef, %_RINvMsa_NtCsgQfI1edjipl_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtCsRujiHMkeh3_11proc_macro25IdentuEECshVzvyy7iigg_12salsa_macros.exit.i ], [ %i.am, %bb.e ]
+  %.sroa.6.0.i = phi i64 [ undef, %bb.d ], [ undef, %_RINvMsa_NtCsgQfI1edjipl_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtCsRujiHMkeh3_11proc_macro25IdentuEECshVzvyy7iigg_12salsa_macros.exit.i ], [ %i.ao, %bb.e ]
+  %.sroa.0.0.i = phi i64 [ 0, %bb.d ], [ 0, %_RINvMsa_NtCsgQfI1edjipl_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtCsRujiHMkeh3_11proc_macro25IdentuEECshVzvyy7iigg_12salsa_macros.exit.i ], [ %spec.select2.i, %bb.e ]
   %i.ar = load ptr, ptr %0, align 8
   %i.as = sub nsw i64 0, %.sroa.8.0.i
   %i.at = getelementptr inbounds i8, ptr %i.ar, i64 %i.as
@@ -731,15 +727,13 @@ bb.d:                                             ; preds = %_RINvMsa_NtCsgQfI1e
 
 bb.e:                                             ; preds = %bb.d
   %i.aq = icmp ugt i64 %i.ao, 9223372036854775792
-  br i1 %i.aq, label %1, label %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_forCshVzvyy7iigg_12salsa_macros.exit.i
-
-1:                                                ; preds = %bb.e
+  %spec.select2.i = select i1 %i.aq, i64 0, i64 16
   br label %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_forCshVzvyy7iigg_12salsa_macros.exit.i
 
-_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_forCshVzvyy7iigg_12salsa_macros.exit.i: ; preds = %1, %bb.e, %bb.d, %_RINvMsa_NtCsgQfI1edjipl_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCscdodAO9FK5_5alloc6string6StringuEECshVzvyy7iigg_12salsa_macros.exit.i
-  %.sroa.8.0.i = phi i64 [ undef, %bb.d ], [ undef, %_RINvMsa_NtCsgQfI1edjipl_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCscdodAO9FK5_5alloc6string6StringuEECshVzvyy7iigg_12salsa_macros.exit.i ], [ %i.am, %bb.e ], [ undef, %1 ]
-  %.sroa.6.0.i = phi i64 [ undef, %bb.d ], [ undef, %_RINvMsa_NtCsgQfI1edjipl_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCscdodAO9FK5_5alloc6string6StringuEECshVzvyy7iigg_12salsa_macros.exit.i ], [ %i.ao, %bb.e ], [ undef, %1 ]
-  %.sroa.0.0.i = phi i64 [ 0, %bb.d ], [ 0, %_RINvMsa_NtCsgQfI1edjipl_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCscdodAO9FK5_5alloc6string6StringuEECshVzvyy7iigg_12salsa_macros.exit.i ], [ 16, %bb.e ], [ 0, %1 ]
+_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_forCshVzvyy7iigg_12salsa_macros.exit.i: ; preds = %bb.e, %bb.d, %_RINvMsa_NtCsgQfI1edjipl_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCscdodAO9FK5_5alloc6string6StringuEECshVzvyy7iigg_12salsa_macros.exit.i
+  %.sroa.8.0.i = phi i64 [ undef, %bb.d ], [ undef, %_RINvMsa_NtCsgQfI1edjipl_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCscdodAO9FK5_5alloc6string6StringuEECshVzvyy7iigg_12salsa_macros.exit.i ], [ %i.am, %bb.e ]
+  %.sroa.6.0.i = phi i64 [ undef, %bb.d ], [ undef, %_RINvMsa_NtCsgQfI1edjipl_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCscdodAO9FK5_5alloc6string6StringuEECshVzvyy7iigg_12salsa_macros.exit.i ], [ %i.ao, %bb.e ]
+  %.sroa.0.0.i = phi i64 [ 0, %bb.d ], [ 0, %_RINvMsa_NtCsgQfI1edjipl_9hashbrown3rawNtB6_13RawTableInner13drop_elementsTNtNtCscdodAO9FK5_5alloc6string6StringuEECshVzvyy7iigg_12salsa_macros.exit.i ], [ %spec.select2.i, %bb.e ]
   %i.ar = load ptr, ptr %0, align 8
   %i.as = sub nsw i64 0, %.sroa.8.0.i
   %i.at = getelementptr inbounds i8, ptr %i.ar, i64 %i.as

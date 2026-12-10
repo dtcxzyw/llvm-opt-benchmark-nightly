@@ -168,16 +168,15 @@ bb.m:                                             ; preds = %bb.l
 
 bb.n:                                             ; preds = %bb.m
   %i.bf = and i32 %1, 2048
-  %.not594 = icmp eq i32 %i.bf, 0
-  br i1 %.not594, label %bb.o, label %4
-
-4:                                                ; preds = %bb.n
+  %.not594 = icmp eq i32 %i.bf, 0                 ; 3 uses
+  %spec.select617 = select i1 %.not594, i8 0, i8 32
+  %4 = select i1 %.not594, i32 5, i32 6
   br label %bb.o
 
-bb.o:                                             ; preds = %bb.m, %bb.l, %4, %bb.n
-  %5 = phi i32 [ 5, %bb.n ], [ 6, %bb.l ], [ 6, %4 ], [ 6, %bb.m ] ; 5 uses
-  %.not601 = phi i1 [ true, %bb.n ], [ false, %bb.l ], [ false, %4 ], [ false, %bb.m ]
-  %.0467 = phi i8 [ 0, %bb.n ], [ 45, %bb.l ], [ 32, %4 ], [ 43, %bb.m ]
+bb.o:                                             ; preds = %bb.n, %bb.m, %bb.l
+  %5 = phi i32 [ %4, %bb.n ], [ 6, %bb.l ], [ 6, %bb.m ] ; 5 uses
+  %.not601 = phi i1 [ %.not594, %bb.n ], [ false, %bb.l ], [ false, %bb.m ]
+  %.0467 = phi i8 [ %spec.select617, %bb.n ], [ 45, %bb.l ], [ 43, %bb.m ]
   %.sroa.0.4.insert.insert = and i64 %i.j, 4503599627370495 ; 4 uses
   %.not595 = icmp eq i32 %i.bd, 0
   br i1 %.not595, label %bb.q, label %bb.p
@@ -469,16 +468,16 @@ bb.af:                                            ; preds = %bb.ae
 
 bb.ag:                                            ; preds = %bb.af
   %i.gf = and i32 %1, 2048
-  %.not555 = icmp eq i32 %i.gf, 0
-  br i1 %.not555, label %bb.ah, label %6
-
-6:                                                ; preds = %bb.ag
+  %.not555 = icmp eq i32 %i.gf, 0                 ; 3 uses
+  %not..not555 = xor i1 %.not555, true
+  %spec.select620 = zext i1 %not..not555 to i32
+  %spec.select622 = select i1 %.not555, i8 0, i8 32
   br label %bb.ah
 
-bb.ah:                                            ; preds = %bb.af, %bb.ae, %6, %bb.ag
-  %7 = phi i32 [ 0, %bb.ag ], [ 1, %bb.ae ], [ 1, %6 ], [ 1, %bb.af ] ; 10 uses
-  %.not573 = phi i1 [ true, %bb.ag ], [ false, %bb.ae ], [ false, %6 ], [ false, %bb.af ] ; 2 uses
-  %.0437 = phi i8 [ 0, %bb.ag ], [ 45, %bb.ae ], [ 32, %6 ], [ 43, %bb.af ] ; 2 uses
+bb.ah:                                            ; preds = %bb.ag, %bb.af, %bb.ae
+  %6 = phi i32 [ %spec.select620, %bb.ag ], [ 1, %bb.ae ], [ 1, %bb.af ] ; 10 uses
+  %.not573 = phi i1 [ %.not555, %bb.ag ], [ false, %bb.ae ], [ false, %bb.af ] ; 2 uses
+  %.0437 = phi i8 [ %spec.select622, %bb.ag ], [ 45, %bb.ae ], [ 43, %bb.af ] ; 2 uses
   %isneg = icmp eq i32 %i.h, 0
   %i.gg = select i1 %isneg, i32 7, i32 0
   %i.gh = add nsw i32 %i.gg, %i.i                 ; 2 uses
@@ -881,7 +880,7 @@ bb.ck:                                            ; preds = %._crit_edge1105, %.
   %i.aag = or i32 %.11, %.pre-phi1107
   %i.aah = icmp ne i32 %i.aag, 0                  ; 2 uses
   %i.aai = zext i1 %i.aah to i32                  ; 5 uses
-  %i.aaj = add nuw nsw i32 %7, 3
+  %i.aaj = add nuw nsw i32 %6, 3
   %i.aak = add nuw nsw i32 %i.aaj, %i.aaf
   %i.aal = add nuw nsw i32 %i.aak, %i.zy
   %i.aam = add i32 %i.aal, %.11
@@ -920,7 +919,7 @@ lj_buf_more.exit624:                              ; preds = %bb.cm, %bb.cl, %bb.
 
 .lr.ph968.preheader:                              ; preds = %.preheader877
   %i.abd = add nsw i32 %i.g, -5
-  %i.abe = add i32 %7, %.11
+  %i.abe = add i32 %.11, %6
   %i.abf = add i32 %i.abe, %i.zx
   %i.abg = add i32 %i.abf, %i.aad
   %i.abh = add i32 %i.abg, %i.aaf
@@ -930,7 +929,7 @@ lj_buf_more.exit624:                              ; preds = %bb.cm, %bb.cl, %bb.
   %i.abl = add nuw nsw i64 %i.abk, 1              ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %.14525, i8 32, i64 %i.abl, i1 false), !tbaa !16
   %scevgep1082 = getelementptr i8, ptr %.14525, i64 %i.abl
-  %i.abm = add i32 %7, %.11
+  %i.abm = add i32 %.11, %6
   %i.abn = add i32 %i.abm, %i.zx
   %i.abo = add i32 %i.abn, %i.aad
   %i.abp = add i32 %i.abo, %i.aaf
@@ -960,7 +959,7 @@ bb.co:                                            ; preds = %bb.cn, %.loopexit87
 
 .lr.ph972.preheader:                              ; preds = %.preheader875
   %i.abw = add i32 %.10499, -5
-  %i.abx = add i32 %7, %.11
+  %i.abx = add i32 %.11, %6
   %i.aby = add i32 %i.abx, %i.zx
   %i.abz = add i32 %i.aby, %i.aad
   %i.aca = add i32 %i.abz, %i.aaf
@@ -970,7 +969,7 @@ bb.co:                                            ; preds = %bb.cn, %.loopexit87
   %i.ace = add nuw nsw i64 %i.acd, 1              ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %.17528, i8 48, i64 %i.ace, i1 false), !tbaa !16
   %scevgep1083.a = getelementptr i8, ptr %.17528, i64 %i.ace
-  %i.acf = add i32 %7, %.11
+  %i.acf = add i32 %.11, %6
   %i.acg = add i32 %i.acf, %i.zx
   %i.ach = add i32 %i.acg, %i.aad
   %i.aci = add i32 %i.ach, %i.aaf
@@ -1373,7 +1372,7 @@ bb.db:                                            ; preds = %bb.da, %bb.cy
   %i.akw = or i32 %.20, %i.akv
   %i.akx = icmp ne i32 %i.akw, 0                  ; 2 uses
   %i.aky = zext i1 %i.akx to i32                  ; 5 uses
-  %i.akz = add i32 %i.akg, %7
+  %i.akz = add i32 %i.akg, %6
   %i.ala = add i32 %i.akz, %.20
   %i.alb = add i32 %i.ala, %i.aky
   %i.alc = add i32 %i.alb, %i.aku
@@ -1411,7 +1410,7 @@ lj_buf_more.exit:                                 ; preds = %bb.dd, %bb.dc, %.th
 
 .lr.ph941.preheader:                              ; preds = %.preheader883
   %i.als = add nsw i32 %i.g, -2
-  %i.alt = add i32 %.20, %7
+  %i.alt = add i32 %.20, %6
   %i.alu = add i32 %i.alt, %i.ako
   %i.alv = add i32 %i.alu, %i.aku
   %i.alw = add i32 %i.alv, %i.aky
@@ -1421,7 +1420,7 @@ lj_buf_more.exit:                                 ; preds = %bb.dd, %bb.dc, %.th
   %i.ama = add nuw nsw i64 %i.alz, 1              ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %.27, i8 32, i64 %i.ama, i1 false), !tbaa !16
   %scevgep = getelementptr i8, ptr %.27, i64 %i.ama
-  %i.amb = add i32 %.20, %7
+  %i.amb = add i32 %.20, %6
   %i.amc = add i32 %i.amb, %i.ako
   %i.amd = add i32 %i.amc, %i.akg
   %i.ame = add i32 %i.amd, %i.aku
@@ -1450,7 +1449,7 @@ bb.df:                                            ; preds = %bb.de, %.loopexit88
 
 .lr.ph945.preheader:                              ; preds = %.preheader881
   %i.amk = add i32 %.16505, -2
-  %i.aml = add i32 %.20, %7
+  %i.aml = add i32 %.20, %6
   %i.amm = add i32 %i.aml, %i.ako
   %i.amn = add i32 %i.amm, %i.aku
   %i.amo = add i32 %i.amn, %i.aky
@@ -1460,7 +1459,7 @@ bb.df:                                            ; preds = %bb.de, %.loopexit88
   %i.ams = add nuw nsw i64 %i.amr, 1              ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %.30, i8 48, i64 %i.ams, i1 false), !tbaa !16
   %scevgep1077 = getelementptr i8, ptr %.30, i64 %i.ams
-  %i.amt = add i32 %.20, %7
+  %i.amt = add i32 %.20, %6
   %i.amu = add i32 %i.amt, %i.ako
   %i.amv = add i32 %i.amu, %i.akg
   %i.amw = add i32 %i.amv, %i.aku

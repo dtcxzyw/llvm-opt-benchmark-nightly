@@ -205,16 +205,14 @@ bb.ao:                                            ; preds = %_RINvNtCs3oUPovFnLW
   call void @llvm.assume(i1 %i.de)
   %..i.i.i = call noundef i64 @llvm.umin.i64(i64 %i.bu, i64 %.sroa.5.sroa.5.0.copyload.i.i) ; 2 uses
   %..i6.i.i = call noundef i64 @llvm.umin.i64(i64 %i.bu, i64 %.sroa.5.sroa.6.0.copyload.i.i) ; 2 uses
-  %2 = icmp eq i64 %..i.i.i, %..i6.i.i
-  br i1 %2, label %_RNvMsb_NtNtCs8frGy5WneL6_4fish6reader6readerNtB5_10ReaderData13get_selection.exit.i, label %3
-
-3:                                                ; preds = %bb.ao
+  %2 = icmp ne i64 %..i.i.i, %..i6.i.i
+  %spec.select48.i = zext i1 %2 to i64
   br label %_RNvMsb_NtNtCs8frGy5WneL6_4fish6reader6readerNtB5_10ReaderData13get_selection.exit.i
 
-_RNvMsb_NtNtCs8frGy5WneL6_4fish6reader6readerNtB5_10ReaderData13get_selection.exit.i: ; preds = %3, %bb.ao, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs1xwejQucwHj_5alloc4sync3ArcNtNtNtCs8frGy5WneL6_4fish7history7history7HistoryEEEB1B_.exit.i8
-  %.sroa.5.0.i9 = phi i64 [ undef, %bb.ao ], [ %..i6.i.i, %3 ], [ undef, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs1xwejQucwHj_5alloc4sync3ArcNtNtNtCs8frGy5WneL6_4fish7history7history7HistoryEEEB1B_.exit.i8 ]
-  %.sroa.4.0.i = phi i64 [ undef, %bb.ao ], [ %..i.i.i, %3 ], [ undef, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs1xwejQucwHj_5alloc4sync3ArcNtNtNtCs8frGy5WneL6_4fish7history7history7HistoryEEEB1B_.exit.i8 ]
-  %.sink.i.i = phi i64 [ 0, %bb.ao ], [ 1, %3 ], [ 0, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs1xwejQucwHj_5alloc4sync3ArcNtNtNtCs8frGy5WneL6_4fish7history7history7HistoryEEEB1B_.exit.i8 ]
+_RNvMsb_NtNtCs8frGy5WneL6_4fish6reader6readerNtB5_10ReaderData13get_selection.exit.i: ; preds = %bb.ao, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs1xwejQucwHj_5alloc4sync3ArcNtNtNtCs8frGy5WneL6_4fish7history7history7HistoryEEEB1B_.exit.i8
+  %.sroa.5.0.i9 = phi i64 [ %..i6.i.i, %bb.ao ], [ undef, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs1xwejQucwHj_5alloc4sync3ArcNtNtNtCs8frGy5WneL6_4fish7history7history7HistoryEEEB1B_.exit.i8 ]
+  %.sroa.4.0.i = phi i64 [ %..i.i.i, %bb.ao ], [ undef, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs1xwejQucwHj_5alloc4sync3ArcNtNtNtCs8frGy5WneL6_4fish7history7history7HistoryEEEB1B_.exit.i8 ]
+  %.sink.i.i = phi i64 [ %spec.select48.i, %bb.ao ], [ 0, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs1xwejQucwHj_5alloc4sync3ArcNtNtNtCs8frGy5WneL6_4fish7history7history7HistoryEEEB1B_.exit.i8 ]
   %i.df = getelementptr inbounds nuw i8, ptr %i.bo, i64 8
   store i64 %.sink.i.i, ptr %i.df, align 8, !noalias !3193
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bo, i64 16

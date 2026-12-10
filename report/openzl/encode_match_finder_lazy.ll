@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.e
   %.val60.i = load i64, ptr %i.ht, align 1        ; 2 uses
   %.val.i276 = load i64, ptr %.0123.ptr.i14967, align 1 ; 3 uses
   %.not.i277 = icmp eq i64 %.val60.i, %.val.i276
-  %i.hv = trunc i64 %.val.i276 to i32             ; 3 uses
+  %i.hv = trunc i64 %.val.i276 to i32             ; 2 uses
   br i1 %.not.i277, label %.preheader.i, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
@@ -298,22 +298,21 @@ ZS_count.exit:                                    ; preds = %bb.g, %.thread63.i,
 bb.q:                                             ; preds = %ZS_count.exit
   %i.iw = shl nsw i32 %i.iu, 3
   %.neg11.i112 = mul i32 %i.hm, -5
-  %i.ix = add i32 %.neg11.i112, -1
-  %i.iy = add i32 %i.ix, %i.iw                    ; 2 uses
-  %.not809 = icmp eq i32 %i.iy, -2147483648
-  br i1 %.not809, label %bb.r, label %7
-
-7:                                                ; preds = %bb.q
-  %8 = add i32 %i.iu, -3
+  %7 = add i32 %.neg11.i112, -1
+  %i.ix = add i32 %7, %i.iw                       ; 2 uses
+  %8 = icmp ne i32 %i.ix, -2147483648             ; 3 uses
+  %i.iy = add i32 %i.iu, -3
+  %spec.select802 = select i1 %8, i32 %i.iu, i32 0
+  %spec.select803 = select i1 %8, i32 %.sroa.0636.0964, i32 0
   br label %bb.r
 
-bb.r:                                             ; preds = %7, %bb.q, %ZS_count.exit, %bb.e, %bb.d
-  %.val22.i = phi i32 [ %.val22.i.pre, %bb.d ], [ %i.hv, %7 ], [ %i.hv, %bb.q ], [ %i.hv, %ZS_count.exit ], [ %.val22.i.pre, %bb.e ]
-  %.sroa.24.2 = phi i32 [ undef, %bb.d ], [ %8, %7 ], [ undef, %bb.q ], [ undef, %ZS_count.exit ], [ undef, %bb.e ] ; 2 uses
-  %.3692 = phi i32 [ 0, %bb.d ], [ %i.iu, %7 ], [ 0, %bb.q ], [ 0, %ZS_count.exit ], [ 0, %bb.e ] ; 2 uses
-  %.0686 = phi i32 [ 0, %bb.d ], [ %.sroa.0636.0964, %7 ], [ 0, %bb.q ], [ 0, %ZS_count.exit ], [ 0, %bb.e ] ; 2 uses
-  %.296.i = phi i1 [ false, %bb.d ], [ true, %7 ], [ false, %bb.q ], [ false, %ZS_count.exit ], [ false, %bb.e ] ; 2 uses
-  %.2.i = phi i32 [ -2147483648, %bb.d ], [ %i.iy, %7 ], [ -2147483648, %bb.q ], [ -2147483648, %ZS_count.exit ], [ -2147483648, %bb.e ] ; 3 uses
+bb.r:                                             ; preds = %bb.q, %ZS_count.exit, %bb.e, %bb.d
+  %.val22.i = phi i32 [ %.val22.i.pre, %bb.d ], [ %.val22.i.pre, %bb.e ], [ %i.hv, %bb.q ], [ %i.hv, %ZS_count.exit ]
+  %.sroa.24.2 = phi i32 [ undef, %bb.d ], [ undef, %bb.e ], [ %i.iy, %bb.q ], [ undef, %ZS_count.exit ] ; 2 uses
+  %.3692 = phi i32 [ 0, %bb.d ], [ 0, %bb.e ], [ %spec.select802, %bb.q ], [ 0, %ZS_count.exit ] ; 2 uses
+  %.0686 = phi i32 [ 0, %bb.d ], [ 0, %bb.e ], [ %spec.select803, %bb.q ], [ 0, %ZS_count.exit ] ; 2 uses
+  %.296.i = phi i1 [ false, %bb.d ], [ false, %bb.e ], [ %8, %bb.q ], [ false, %ZS_count.exit ] ; 2 uses
+  %.2.i = phi i32 [ -2147483648, %bb.d ], [ -2147483648, %bb.e ], [ %i.ix, %bb.q ], [ -2147483648, %ZS_count.exit ] ; 3 uses
   %i.iz = mul i32 %.val22.i, 900185344
   %i.ja = lshr i32 %i.iz, 24
   %i.jb = trunc nuw i32 %i.ja to i8               ; 2 uses

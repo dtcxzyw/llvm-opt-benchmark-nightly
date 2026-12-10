@@ -129,7 +129,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %i.m = icmp eq i32 %1, -1
   %spec.store.select = select i1 %i.m, i32 6, i32 %1 ; 2 uses
   %i.n = icmp slt i32 %3, 0
-  br i1 %i.n, label %bb.h, label %6
+  br i1 %i.n, label %bb.h, label %bb.j
 
 bb.h:                                             ; preds = %bb.g
   %i.o = icmp samesign ult i32 %3, -15
@@ -139,18 +139,17 @@ bb.i:                                             ; preds = %bb.h
   %i.p = sub nsw i32 0, %3
   br label %bb.k
 
-6:                                                ; preds = %bb.g
-  %7 = icmp samesign ugt i32 %3, 15
-  br i1 %7, label %bb.j, label %bb.k
-
-bb.j:                                             ; preds = %6
+bb.j:                                             ; preds = %bb.g
+  %6 = icmp samesign ugt i32 %3, 15               ; 3 uses
   %i.q = add nsw i32 %3, -16
+  %spec.select = select i1 %6, i32 %i.q, i32 %3
+  %spec.select99 = select i1 %6, i32 2, i32 1
   br label %bb.k
 
-bb.k:                                             ; preds = %6, %bb.j, %bb.i
-  %.094 = phi i32 [ %i.p, %bb.i ], [ %i.q, %bb.j ], [ %3, %6 ] ; 3 uses
-  %8 = phi i1 [ true, %bb.i ], [ true, %bb.j ], [ false, %6 ]
-  %.0 = phi i32 [ 0, %bb.i ], [ 2, %bb.j ], [ 1, %6 ]
+bb.k:                                             ; preds = %bb.j, %bb.i
+  %.094 = phi i32 [ %i.p, %bb.i ], [ %spec.select, %bb.j ] ; 3 uses
+  %7 = phi i1 [ true, %bb.i ], [ %6, %bb.j ]
+  %.0 = phi i32 [ 0, %bb.i ], [ %spec.select99, %bb.j ]
   %i.r = add i32 %4, -10
   %or.cond = icmp ult i32 %i.r, -9
   %i.s = icmp ne i32 %2, 8
@@ -166,7 +165,7 @@ bb.k:                                             ; preds = %6, %bb.j, %bb.i
 
 bb.l:                                             ; preds = %bb.k
   %i.x = icmp eq i32 %.094, 8                     ; 2 uses
-  %or.cond17 = and i1 %i.x, %8
+  %or.cond17 = and i1 %i.x, %7
   br i1 %or.cond17, label %alloc_deflate.exit.thread, label %bb.m
 
 bb.m:                                             ; preds = %bb.l

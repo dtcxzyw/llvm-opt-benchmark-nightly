@@ -205,18 +205,17 @@ bb.p:                                             ; preds = %bb.n
 
 bb.q:                                             ; preds = %bb.p
   %i.bq = invoke noundef zeroext i1 @_ZN13cmSystemTools16GetInterruptFlagEv()
-          to label %_ZN13cmSystemTools21GetFatalErrorOccurredEv.exit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %bb.r unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 3 uses
 
-_ZN13cmSystemTools21GetFatalErrorOccurredEv.exit: ; preds = %bb.q
-  br i1 %i.bq, label %bb.r, label %_ZN13cmSystemTools21GetFatalErrorOccurredEv.exit.thread
-
-bb.r:                                             ; preds = %_ZN13cmSystemTools21GetFatalErrorOccurredEv.exit
+bb.r:                                             ; preds = %bb.q
+  %spec.select = select i1 %i.bq, i8 0, i8 %.sroa.0.020
+  %spec.select55 = select i1 %i.bq, i8 1, i8 %.sroa.3.021
   br label %_ZN13cmSystemTools21GetFatalErrorOccurredEv.exit.thread
 
-_ZN13cmSystemTools21GetFatalErrorOccurredEv.exit.thread: ; preds = %bb.p, %_ZN13cmSystemTools21GetFatalErrorOccurredEv.exit, %bb.r, %bb.m, %bb.l, %bb.o, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit
-  %.sroa.0.1 = phi i8 [ %.sroa.0.020, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit ], [ %.sroa.0.020, %bb.m ], [ %.sroa.0.020, %bb.l ], [ %.sroa.0.020, %bb.o ], [ %.sroa.0.020, %_ZN13cmSystemTools21GetFatalErrorOccurredEv.exit ], [ 0, %bb.r ], [ 0, %bb.p ] ; 2 uses
-  %.sroa.3.1 = phi i8 [ 1, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit ], [ %.sroa.3.021, %bb.m ], [ 1, %bb.l ], [ 1, %bb.o ], [ %.sroa.3.021, %_ZN13cmSystemTools21GetFatalErrorOccurredEv.exit ], [ 1, %bb.r ], [ 1, %bb.p ] ; 2 uses
-  %cond.not = phi i1 [ true, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit ], [ true, %bb.m ], [ true, %bb.l ], [ true, %bb.o ], [ false, %_ZN13cmSystemTools21GetFatalErrorOccurredEv.exit ], [ true, %bb.r ], [ true, %bb.p ]
+_ZN13cmSystemTools21GetFatalErrorOccurredEv.exit.thread: ; preds = %bb.r, %bb.p, %bb.m, %bb.l, %bb.o, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit
+  %.sroa.0.1 = phi i8 [ %.sroa.0.020, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit ], [ %.sroa.0.020, %bb.m ], [ %.sroa.0.020, %bb.l ], [ %.sroa.0.020, %bb.o ], [ %spec.select, %bb.r ], [ 0, %bb.p ] ; 2 uses
+  %.sroa.3.1 = phi i8 [ 1, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit ], [ %.sroa.3.021, %bb.m ], [ 1, %bb.l ], [ 1, %bb.o ], [ %spec.select55, %bb.r ], [ 1, %bb.p ] ; 2 uses
+  %cond.not = phi i1 [ true, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit ], [ true, %bb.m ], [ true, %bb.l ], [ true, %bb.o ], [ %i.bq, %bb.r ], [ true, %bb.p ]
   %i.br = load ptr, ptr %i.g, align 8, !tbaa !63  ; 3 uses
   %i.bs = load ptr, ptr %i.n, align 8, !tbaa !60  ; 2 uses
   %.not4.i.i.i.i = icmp eq ptr %i.br, %i.bs

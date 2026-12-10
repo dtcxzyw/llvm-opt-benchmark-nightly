@@ -202,16 +202,15 @@ bb.b:                                             ; preds = %bb.a
 
 WebPIsAlphaMode.exit:                             ; preds = %bb.b
   %i.g = add i32 %i.f, -11
-  %narrow.i.i = icmp ult i32 %i.g, -4
-  br i1 %narrow.i.i, label %2, label %.thread
-
-2:                                                ; preds = %WebPIsAlphaMode.exit
+  %narrow.i.i = icmp ult i32 %i.g, -4             ; 3 uses
+  %spec.select = select i1 %narrow.i.i, i32 54, i32 70
+  %spec.select85 = select i1 %narrow.i.i, i32 3, i32 4
   br label %.thread
 
-.thread:                                          ; preds = %bb.b, %bb.b, %bb.b, %bb.b, %bb.b, %WebPIsAlphaMode.exit, %2
-  %3 = phi i32 [ 54, %2 ], [ 70, %WebPIsAlphaMode.exit ], [ 70, %bb.b ], [ 70, %bb.b ], [ 70, %bb.b ], [ 70, %bb.b ], [ 70, %bb.b ] ; 4 uses
-  %.not7981 = phi i1 [ true, %2 ], [ false, %WebPIsAlphaMode.exit ], [ false, %bb.b ], [ false, %bb.b ], [ false, %bb.b ], [ false, %bb.b ], [ false, %bb.b ] ; 2 uses
-  %4 = phi i32 [ 3, %2 ], [ 4, %WebPIsAlphaMode.exit ], [ 4, %bb.b ], [ 4, %bb.b ], [ 4, %bb.b ], [ 4, %bb.b ], [ 4, %bb.b ] ; 2 uses
+.thread:                                          ; preds = %WebPIsAlphaMode.exit, %bb.b, %bb.b, %bb.b, %bb.b, %bb.b
+  %2 = phi i32 [ 70, %bb.b ], [ %spec.select, %WebPIsAlphaMode.exit ], [ 70, %bb.b ], [ 70, %bb.b ], [ 70, %bb.b ], [ 70, %bb.b ] ; 4 uses
+  %.not7981 = phi i1 [ false, %bb.b ], [ %narrow.i.i, %WebPIsAlphaMode.exit ], [ false, %bb.b ], [ false, %bb.b ], [ false, %bb.b ], [ false, %bb.b ] ; 2 uses
+  %3 = phi i32 [ 4, %bb.b ], [ %spec.select85, %WebPIsAlphaMode.exit ], [ 4, %bb.b ], [ 4, %bb.b ], [ 4, %bb.b ], [ 4, %bb.b ] ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.i = load i32, ptr %i.h, align 4, !tbaa !15   ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 8
@@ -220,7 +219,7 @@ WebPIsAlphaMode.exit:                             ; preds = %bb.b
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !17   ; 3 uses
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.o = load i32, ptr %i.n, align 8, !tbaa !17
-  %i.p = mul i32 %4, %i.i                         ; 4 uses
+  %i.p = mul i32 %3, %i.i                         ; 4 uses
   %i.q = add i32 %i.p, 3
   %i.r = and i32 %i.q, -4                         ; 3 uses
   %i.s = icmp eq ptr %i.m, null
@@ -228,16 +227,16 @@ WebPIsAlphaMode.exit:                             ; preds = %bb.b
 
 bb.c:                                             ; preds = %.thread
   %i.t = mul i32 %i.r, %i.k                       ; 2 uses
-  %i.u = add i32 %i.t, %3
+  %i.u = add i32 %i.t, %2
   store i16 19778, ptr %i.a, align 16
   %i.v = getelementptr inbounds nuw i8, ptr %i.a, i64 2
   store i32 %i.u, ptr %i.v, align 2
   %i.w = getelementptr inbounds nuw i8, ptr %i.a, i64 6
   store i32 0, ptr %i.w, align 2
   %i.x = getelementptr inbounds nuw i8, ptr %i.a, i64 10
-  store i32 %3, ptr %i.x, align 2
+  store i32 %2, ptr %i.x, align 2
   %i.y = getelementptr inbounds nuw i8, ptr %i.a, i64 14
-  %i.z = add nsw i32 %3, -14
+  %i.z = add nsw i32 %2, -14
   store i32 %i.z, ptr %i.y, align 2
   %i.aa = getelementptr inbounds nuw i8, ptr %i.a, i64 18
   store i32 %i.i, ptr %i.aa, align 2
@@ -246,7 +245,7 @@ bb.c:                                             ; preds = %.thread
   %i.ac = getelementptr inbounds nuw i8, ptr %i.a, i64 26
   store i16 1, ptr %i.ac, align 2
   %i.ad = getelementptr inbounds nuw i8, ptr %i.a, i64 28
-  %.tr = trunc nuw nsw i32 %4 to i16
+  %.tr = trunc nuw nsw i32 %3 to i16
   %i.ae = shl nuw nsw i16 %.tr, 3
   store i16 %i.ae, ptr %i.ad, align 4
   %i.af = getelementptr inbounds nuw i8, ptr %i.a, i64 30
@@ -268,7 +267,7 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
-  %i.am = zext nneg i32 %3 to i64
+  %i.am = zext nneg i32 %2 to i64
   %i.an = call i64 @fwrite(ptr noundef nonnull %i.a, i64 noundef %i.am, i64 noundef 1, ptr noundef nonnull %0)
   %.not56 = icmp eq i64 %i.an, 1
   br i1 %.not56, label %.preheader, label %.critedge

@@ -204,7 +204,7 @@ bb.es:                                            ; preds = %.lr.ph.i405
   br label %bb.et
 
 bb.et:                                            ; preds = %._crit_edge.thread.i, %._crit_edge.i406
-  %i.wm = phi i16 [ 0, %._crit_edge.thread.i ], [ %storemerge.lcssa121.fr.i, %._crit_edge.i406 ] ; 5 uses
+  %i.wm = phi i16 [ 0, %._crit_edge.thread.i ], [ %storemerge.lcssa121.fr.i, %._crit_edge.i406 ] ; 4 uses
   store i16 %i.wm, ptr %i.b, align 2
   %i.wn = zext i16 %i.wm to i32
   %i.wo = sub i32 %i.wb, %i.wn                    ; 2 uses
@@ -252,28 +252,27 @@ bb.eu:                                            ; preds = %.lr.ph132.i
 bb.ev:                                            ; preds = %._crit_edge133.thread.i, %._crit_edge133.i
   %i.xg = phi i16 [ 0, %._crit_edge133.thread.i ], [ %storemerge97.lcssa129.fr.i, %._crit_edge133.i ] ; 3 uses
   store i16 %i.xg, ptr %i.c, align 2
-  %i.xh = getelementptr inbounds nuw i8, ptr %10, i64 7 ; 2 uses
+  %i.xh = getelementptr inbounds nuw i8, ptr %10, i64 7
   %.lobit = lshr exact i16 %i.ss, 2
   %spec.select.i401 = trunc nuw nsw i16 %.lobit to i8 ; 2 uses
   %i.xi = or disjoint i8 %spec.select.i401, 2
   %spec.select115.i = select i1 %.0310472, i8 %i.xi, i8 %spec.select.i401 ; 2 uses
-  %.not100.i = icmp ne i16 %i.wm, 0               ; 4 uses
-  %i.xj = or disjoint i8 %spec.select115.i, 32
-  %i.xk = select i1 %.not100.i, i8 %i.xj, i8 %spec.select115.i ; 2 uses
-  %.not101.not.i = icmp eq i16 %i.xg, 0
-  br i1 %.not101.not.i, label %bb.ew, label %15
-
-15:                                               ; preds = %bb.ev
-  %16 = or disjoint i8 %i.xk, 64
+  %.not100.i = icmp ne i16 %i.wm, 0               ; 3 uses
+  %15 = or disjoint i8 %spec.select115.i, 32
+  %spec.select167.i = select i1 %.not100.i, i8 %15, i8 %spec.select115.i ; 2 uses
+  %.not101.i = icmp ne i16 %i.xg, 0               ; 2 uses
+  %i.xj = or disjoint i8 %spec.select167.i, 64
+  %i.xk = select i1 %.not101.i, i8 %i.xj, i8 %spec.select167.i
+  %16 = and i1 %.not100.i, %.not101.i
   br label %bb.ew
 
-bb.ew:                                            ; preds = %15, %bb.ev, %.thread160.i
-  %.not101164.i = phi i1 [ %.not100.i, %15 ], [ false, %bb.ev ], [ false, %.thread160.i ]
-  %17 = phi i16 [ %i.xg, %15 ], [ 0, %bb.ev ], [ 0, %.thread160.i ] ; 2 uses
-  %18 = phi i16 [ %i.wm, %15 ], [ %i.wm, %bb.ev ], [ 0, %.thread160.i ] ; 2 uses
-  %19 = phi ptr [ %i.xh, %15 ], [ %i.xh, %bb.ev ], [ %i.xe, %.thread160.i ] ; 3 uses
-  %.not100159163.i = phi i1 [ %.not100.i, %15 ], [ %.not100.i, %bb.ev ], [ false, %.thread160.i ]
-  %20 = phi i8 [ %16, %15 ], [ %i.xk, %bb.ev ], [ %spec.select115157.i, %.thread160.i ] ; 3 uses
+bb.ew:                                            ; preds = %bb.ev, %.thread160.i
+  %.not101164.i = phi i1 [ false, %.thread160.i ], [ %16, %bb.ev ]
+  %17 = phi i16 [ 0, %.thread160.i ], [ %i.xg, %bb.ev ] ; 2 uses
+  %18 = phi i16 [ 0, %.thread160.i ], [ %i.wm, %bb.ev ] ; 2 uses
+  %19 = phi ptr [ %i.xe, %.thread160.i ], [ %i.xh, %bb.ev ] ; 3 uses
+  %.not100159163.i = phi i1 [ false, %.thread160.i ], [ %.not100.i, %bb.ev ]
+  %20 = phi i8 [ %spec.select115157.i, %.thread160.i ], [ %i.xk, %bb.ev ] ; 3 uses
   store i8 %20, ptr %19, align 1
   br i1 %i.vg, label %bb.ex, label %bb.ey
 

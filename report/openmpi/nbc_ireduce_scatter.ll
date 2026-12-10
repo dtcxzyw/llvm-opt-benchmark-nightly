@@ -63,17 +63,16 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.c, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.d = icmp eq ptr %1, inttoptr (i64 1 to ptr)
-  br i1 %i.d, label %9, label %bb.d
-
-9:                                                ; preds = %bb.c
+  %i.d = icmp eq ptr %1, inttoptr (i64 1 to ptr)  ; 3 uses
+  %spec.select = select i1 %i.d, ptr %0, ptr %1
+  %not. = xor i1 %i.d, true
   br label %bb.d
 
-bb.d:                                             ; preds = %bb.b, %bb.a, %9, %bb.c
-  %.0221 = phi ptr [ %1, %bb.c ], [ %1, %bb.a ], [ %0, %9 ], [ %1, %bb.b ] ; 4 uses
-  %.0220 = phi ptr [ %0, %bb.c ], [ %0, %bb.a ], [ %0, %9 ], [ %1, %bb.b ] ; 4 uses
-  %10 = phi i1 [ false, %bb.c ], [ true, %bb.a ], [ true, %9 ], [ true, %bb.b ]
-  %.not252 = phi i1 [ true, %bb.c ], [ false, %bb.a ], [ false, %9 ], [ false, %bb.b ]
+bb.d:                                             ; preds = %bb.c, %bb.b, %bb.a
+  %.0221 = phi ptr [ %spec.select, %bb.c ], [ %1, %bb.a ], [ %1, %bb.b ] ; 4 uses
+  %.0220 = phi ptr [ %0, %bb.c ], [ %0, %bb.a ], [ %1, %bb.b ] ; 4 uses
+  %9 = phi i1 [ %i.d, %bb.c ], [ true, %bb.a ], [ true, %bb.b ]
+  %.not252 = phi i1 [ %not., %bb.c ], [ false, %bb.a ], [ false, %bb.b ]
   %i.e = getelementptr i8, ptr %5, i64 220
   %.val = load i32, ptr %i.e, align 4, !tbaa !46  ; 5 uses
   %i.f = getelementptr i8, ptr %5, i64 264
@@ -142,7 +141,7 @@ middle.block:                                     ; preds = %vector.body
 
 bb.e:                                             ; preds = %._crit_edge
   %.not = xor i1 %8, true
-  %or.cond6 = or i1 %10, %.not
+  %or.cond6 = or i1 %9, %.not
   %i.y = icmp eq i64 %.lcssa426, 0
   %or.cond8 = select i1 %or.cond6, i1 true, i1 %i.y
   br i1 %or.cond8, label %.thread, label %.preheader442

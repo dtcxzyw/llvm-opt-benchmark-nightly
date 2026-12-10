@@ -206,10 +206,9 @@ bb.j:                                             ; preds = %bb.h
 bb.k:                                             ; preds = %bb.j
   %i.ca = getelementptr inbounds nuw i8, ptr %i.bx, i64 8
   %i.cb = load i64, ptr %i.ca, align 8, !noalias !880, !noundef !5 ; 2 uses
-  %i.cc = icmp eq i64 %i.cb, -1
-  br i1 %i.cc, label %_RNvMs9_NtCs8n0tpEuULLm_5pcre210regex_implINtB5_8CapturesNtNtB7_3ffi15CodeUnitWidth32E4nameCs8frGy5WneL6_4fish.exit.i, label %_RNvMs8_NtCs8n0tpEuULLm_5pcre210regex_implINtB5_16CaptureLocationsNtNtB7_3ffi15CodeUnitWidth32E3getCs8frGy5WneL6_4fish.exit.i.i
-
-_RNvMs8_NtCs8n0tpEuULLm_5pcre210regex_implINtB5_16CaptureLocationsNtNtB7_3ffi15CodeUnitWidth32E3getCs8frGy5WneL6_4fish.exit.i.i: ; preds = %bb.k
+  %i.cc = icmp eq i64 %i.cb, -1                   ; 2 uses
+  %spec.select19 = select i1 %i.cc, i64 undef, i64 %i.am
+  %spec.select20 = select i1 %i.cc, ptr null, ptr %i.an
   br label %_RNvMs9_NtCs8n0tpEuULLm_5pcre210regex_implINtB5_8CapturesNtNtB7_3ffi15CodeUnitWidth32E4nameCs8frGy5WneL6_4fish.exit.i
 
 .loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.lr.ph.i.i.i.i, %bb.d, %bb.i
@@ -218,11 +217,11 @@ _RNvMs8_NtCs8n0tpEuULLm_5pcre210regex_implINtB5_16CaptureLocationsNtNtB7_3ffi15C
   invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs1xwejQucwHj_5alloc6string6StringECs8frGy5WneL6_4fish(ptr noalias nofree noundef align 8 dereferenceable(24) %i.a) #35
           to label %common.resume unwind label %bb.n, !noalias !871
 
-_RNvMs9_NtCs8n0tpEuULLm_5pcre210regex_implINtB5_8CapturesNtNtB7_3ffi15CodeUnitWidth32E4nameCs8frGy5WneL6_4fish.exit.i: ; preds = %._crit_edge.i.i.i.i, %bb.h, %bb.j, %bb.k, %bb.c, %_RNvMs8_NtCs8n0tpEuULLm_5pcre210regex_implINtB5_16CaptureLocationsNtNtB7_3ffi15CodeUnitWidth32E3getCs8frGy5WneL6_4fish.exit.i.i
-  %.sroa.9.0 = phi i64 [ %i.by, %_RNvMs8_NtCs8n0tpEuULLm_5pcre210regex_implINtB5_16CaptureLocationsNtNtB7_3ffi15CodeUnitWidth32E3getCs8frGy5WneL6_4fish.exit.i.i ], [ undef, %bb.c ], [ undef, %bb.h ], [ undef, %bb.k ], [ undef, %bb.j ], [ undef, %._crit_edge.i.i.i.i ] ; 5 uses
-  %.sroa.7.0 = phi i64 [ %i.am, %_RNvMs8_NtCs8n0tpEuULLm_5pcre210regex_implINtB5_16CaptureLocationsNtNtB7_3ffi15CodeUnitWidth32E3getCs8frGy5WneL6_4fish.exit.i.i ], [ undef, %bb.c ], [ undef, %bb.h ], [ undef, %bb.k ], [ undef, %bb.j ], [ undef, %._crit_edge.i.i.i.i ] ; 2 uses
-  %.sroa.01.0 = phi ptr [ %i.an, %_RNvMs8_NtCs8n0tpEuULLm_5pcre210regex_implINtB5_16CaptureLocationsNtNtB7_3ffi15CodeUnitWidth32E3getCs8frGy5WneL6_4fish.exit.i.i ], [ null, %bb.c ], [ null, %bb.h ], [ null, %bb.k ], [ null, %bb.j ], [ null, %._crit_edge.i.i.i.i ] ; 2 uses
-  %.sroa.11.0 = phi i64 [ %i.cb, %_RNvMs8_NtCs8n0tpEuULLm_5pcre210regex_implINtB5_16CaptureLocationsNtNtB7_3ffi15CodeUnitWidth32E3getCs8frGy5WneL6_4fish.exit.i.i ], [ undef, %bb.c ], [ undef, %bb.h ], [ undef, %bb.k ], [ undef, %bb.j ], [ undef, %._crit_edge.i.i.i.i ] ; 5 uses
+_RNvMs9_NtCs8n0tpEuULLm_5pcre210regex_implINtB5_8CapturesNtNtB7_3ffi15CodeUnitWidth32E4nameCs8frGy5WneL6_4fish.exit.i: ; preds = %._crit_edge.i.i.i.i, %bb.k, %bb.h, %bb.j, %bb.c
+  %.sroa.9.0 = phi i64 [ undef, %bb.j ], [ undef, %bb.c ], [ undef, %bb.h ], [ %i.by, %bb.k ], [ undef, %._crit_edge.i.i.i.i ] ; 5 uses
+  %.sroa.7.0 = phi i64 [ undef, %bb.j ], [ undef, %bb.c ], [ undef, %bb.h ], [ %spec.select19, %bb.k ], [ undef, %._crit_edge.i.i.i.i ] ; 2 uses
+  %.sroa.01.0 = phi ptr [ null, %bb.j ], [ null, %bb.c ], [ null, %bb.h ], [ %spec.select20, %bb.k ], [ null, %._crit_edge.i.i.i.i ] ; 2 uses
+  %.sroa.11.0 = phi i64 [ undef, %bb.j ], [ undef, %bb.c ], [ undef, %bb.h ], [ %i.cb, %bb.k ], [ undef, %._crit_edge.i.i.i.i ] ; 5 uses
   invoke void @_RNvXsp_NtCs1xwejQucwHj_5alloc3vecINtB5_3VechENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCs8frGy5WneL6_4fish(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.a)
           to label %_RNCNvMs0_NtNtNtCs8frGy5WneL6_4fish8builtins6string5matchNtB7_12RegexMatcher28populate_captures_from_match0Bd_.exit unwind label %bb.l, !noalias !871
 

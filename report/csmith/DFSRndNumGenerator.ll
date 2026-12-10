@@ -204,7 +204,7 @@ bb.l:                                             ; preds = %bb.k
   store i32 %i.ae, ptr %i.ak, align 4, !tbaa !19
   %i.am = getelementptr inbounds nuw i8, ptr %i.ak, i64 4
   store ptr %i.am, ptr %i.e, align 8, !tbaa !55
-  br label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
+  br label %bb.q
 
 bb.m:                                             ; preds = %bb.k
   %i.an = load ptr, ptr %0, align 8, !tbaa !56    ; 4 uses
@@ -258,20 +258,19 @@ _ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIP
   store ptr %i.bb, ptr %i.e, align 8, !tbaa !55
   %i.bc = getelementptr inbounds nuw [4 x i8], ptr %i.ay, i64 %i.aw
   store ptr %i.bc, ptr %i.f, align 8, !tbaa !57
-  br label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
+  br label %bb.q
 
-_ZNSt6vectorIiSaIiEE9push_backERKi.exit:          ; preds = %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i, %bb.l
-  %4 = icmp eq i64 %.1.i.i, -1
-  br i1 %4, label %bb.r, label %bb.q
-
-bb.q:                                             ; preds = %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
+bb.q:                                             ; preds = %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i, %bb.l
+  %4 = icmp eq i64 %.1.i.i, -1                    ; 3 uses
   %i.bd = add nuw i64 %.1.i.i, 1
+  %not. = xor i1 %4, true
+  %spec.select30 = select i1 %4, i64 -1, i64 %i.bd
   br label %bb.r
 
-bb.r:                                             ; preds = %_ZNSt6vectorIiSaIiEE9push_backERKi.exit, %bb.j, %bb.q
-  %cond = phi i1 [ true, %bb.q ], [ false, %bb.j ], [ false, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ]
-  %5 = phi i1 [ false, %bb.q ], [ false, %bb.j ], [ true, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ]
-  %.220 = phi i64 [ %i.bd, %bb.q ], [ %.1.i.i, %bb.j ], [ -1, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ]
+bb.r:                                             ; preds = %bb.q, %bb.j
+  %cond = phi i1 [ %not., %bb.q ], [ false, %bb.j ]
+  %5 = phi i1 [ %4, %bb.q ], [ false, %bb.j ]
+  %.220 = phi i64 [ %spec.select30, %bb.q ], [ %.1.i.i, %bb.j ]
   %i.be = load ptr, ptr %3, align 8, !tbaa !47    ; 2 uses
   %i.bf = icmp eq ptr %i.be, %i.c
   br i1 %i.bf, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit27, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i25

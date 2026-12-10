@@ -205,16 +205,15 @@ bb.ag:                                            ; preds = %bb.af
   %i.hb = ashr i32 %i.fm, %i.ha
   %i.hc = sub nsw i32 0, %i.hb
   %i.hd = icmp sle i32 %i.gv, %i.hc
-  %cond.fr450 = freeze i1 %i.hd
-  br i1 %cond.fr450, label %..split_crit_edge, label %.split
-
-..split_crit_edge:                                ; preds = %bb.ag
+  %cond.fr450 = freeze i1 %i.hd                   ; 3 uses
+  %spec.select471 = select i1 %cond.fr450, i32 %i.gq, i32 %i.fl
+  %spec.select473 = select i1 %cond.fr450, i32 %i.gv, i32 %i.fn
   br label %.split
 
-.split:                                           ; preds = %bb.ag, %..split_crit_edge, %bb.af
-  %9 = phi i32 [ %i.gq, %..split_crit_edge ], [ %i.fl, %bb.af ], [ %i.fl, %bb.ag ] ; 2 uses
-  %10 = phi i1 [ true, %..split_crit_edge ], [ false, %bb.af ], [ false, %bb.ag ]
-  %11 = phi i32 [ %i.gv, %..split_crit_edge ], [ %i.fn, %bb.af ], [ %i.fn, %bb.ag ] ; 2 uses
+.split:                                           ; preds = %bb.af, %bb.ag
+  %9 = phi i32 [ %i.fl, %bb.af ], [ %spec.select471, %bb.ag ] ; 2 uses
+  %10 = phi i1 [ false, %bb.af ], [ %cond.fr450, %bb.ag ]
+  %11 = phi i32 [ %i.fn, %bb.af ], [ %spec.select473, %bb.ag ] ; 2 uses
   %.0365.pre-phi = add i32 %9, -1                 ; 5 uses
   %.0364 = add nsw i32 %11, -1                    ; 5 uses
   %i.he = sub nsw i32 %.0365.pre-phi, %.

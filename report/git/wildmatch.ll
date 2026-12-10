@@ -30,7 +30,7 @@ bb.a:
 }
 
 ; Function Attrs: nofree nosync nounwind memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define internal fastcc range(i32 -2, 2) i32 @dowild(ptr noundef %0, ptr nofree noundef readonly %1, i32 noundef %2) unnamed_addr #0 {
+define internal fastcc i32 @dowild(ptr noundef %0, ptr nofree noundef readonly %1, i32 noundef %2) unnamed_addr #0 {
 bb.a:
   %i.a = load i8, ptr %0, align 1, !tbaa !17      ; 2 uses
   %.not535 = icmp eq i8 %i.a, 0
@@ -121,12 +121,12 @@ bb.i:                                             ; preds = %sane_iscase.exit397
 .preheader512:                                    ; preds = %bb.i, %.preheader512
   %.2268 = phi ptr [ %i.ad, %.preheader512 ], [ %i.aa, %bb.i ] ; 3 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %.2268, i64 1 ; 7 uses
-  %i.ae = load i8, ptr %i.ad, align 1, !tbaa !17  ; 8 uses
+  %i.ae = load i8, ptr %i.ad, align 1, !tbaa !17  ; 7 uses
   %i.af = icmp eq i8 %i.ae, 42
   br i1 %i.af, label %.preheader512, label %bb.j, !llvm.loop !12
 
 bb.j:                                             ; preds = %.preheader512
-  br i1 %i.d, label %bb.k, label %.thread440.thread
+  br i1 %i.d, label %bb.k, label %.thread440
 
 bb.k:                                             ; preds = %bb.j
   %i.ag = ptrtoint ptr %i.aa to i64
@@ -144,7 +144,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   switch i8 %i.ae, label %.thread440 [
     i8 92, label %bb.n
     i8 47, label %bb.o
-    i8 0, label %.thread489
+    i8 0, label %.thread479
   ]
 
 bb.n:                                             ; preds = %bb.m
@@ -160,39 +160,33 @@ bb.o:                                             ; preds = %bb.m
   %i.ar = icmp eq i32 %i.aq, 0
   br i1 %i.ar, label %.thread479, label %.preheader
 
-.thread440:                                       ; preds = %bb.i, %bb.m, %bb.l
-  %.pr = phi i8 [ %i.ab, %bb.i ], [ %i.ae, %bb.l ], [ %i.ae, %bb.m ] ; 3 uses
-  %.3269.ph = phi ptr [ %i.aa, %bb.i ], [ %i.ad, %bb.l ], [ %i.ad, %bb.m ] ; 2 uses
-  %.2239.ph = phi i32 [ %i.f, %bb.i ], [ 0, %bb.l ], [ 0, %bb.m ] ; 2 uses
-  %i.as = icmp eq i8 %.pr, 0
+.thread440:                                       ; preds = %bb.l, %bb.m, %bb.i, %bb.j
+  %3 = phi i8 [ %i.ae, %bb.j ], [ %i.ae, %bb.l ], [ %i.ab, %bb.i ], [ %i.ae, %bb.m ] ; 3 uses
+  %.3269 = phi ptr [ %i.ad, %bb.j ], [ %i.ad, %bb.l ], [ %i.aa, %bb.i ], [ %i.ad, %bb.m ] ; 2 uses
+  %.2239 = phi i32 [ 1, %bb.j ], [ 0, %bb.l ], [ %i.f, %bb.i ], [ 0, %bb.m ] ; 2 uses
+  %i.as = icmp eq i8 %3, 0
   br i1 %i.as, label %bb.p, label %.thread440.thread659
 
-.thread440.thread:                                ; preds = %bb.j
-  %3 = icmp eq i8 %i.ae, 0
-  br i1 %3, label %.thread489, label %.preheader
-
 bb.p:                                             ; preds = %.thread440
-  %.not341 = icmp eq i32 %.2239.ph, 0
-  br i1 %.not341, label %bb.q, label %.thread489
+  %.not341 = icmp eq i32 %.2239, 0
+  br i1 %.not341, label %bb.q, label %.thread479
 
 bb.q:                                             ; preds = %bb.p
   %i.at = tail call ptr @strchr(ptr noundef nonnull dereferenceable(1) %.0260537, i32 noundef 47) #3
   %.not342 = icmp eq ptr %i.at, null
-  br i1 %.not342, label %.thread489, label %.thread479
-
-.thread489:                                       ; preds = %bb.m, %.thread440.thread, %bb.q, %bb.p
+  %spec.select502 = select i1 %.not342, i32 0, i32 -2
   br label %.thread479
 
 .thread440.thread659:                             ; preds = %.thread440
-  %i.au = icmp ne i32 %.2239.ph, 0                ; 2 uses
-  %i.av = icmp ne i8 %.pr, 47
-  %or.cond349.not = or i1 %i.au, %i.av
+  %i.au = icmp ne i32 %.2239, 0                   ; 2 uses
+  %i.av = icmp ne i8 %3, 47
+  %or.cond349.not = or i1 %i.av, %i.au
   br i1 %or.cond349.not, label %.preheader, label %bb.aa
 
-.preheader:                                       ; preds = %.thread440.thread659, %bb.n, %bb.o, %.thread440.thread
-  %4 = phi i1 [ %i.ao, %bb.n ], [ true, %.thread440.thread ], [ true, %bb.o ], [ %i.au, %.thread440.thread659 ] ; 7 uses
-  %5 = phi i8 [ %i.ae, %bb.n ], [ %i.ae, %.thread440.thread ], [ %i.ae, %bb.o ], [ %.pr, %.thread440.thread659 ] ; 3 uses
-  %.3269486675 = phi ptr [ %i.ad, %bb.n ], [ %i.ad, %.thread440.thread ], [ %i.ad, %bb.o ], [ %.3269.ph, %.thread440.thread659 ] ; 3 uses
+.preheader:                                       ; preds = %.thread440.thread659, %bb.o, %bb.n
+  %4 = phi i1 [ %i.ao, %bb.n ], [ true, %bb.o ], [ %i.au, %.thread440.thread659 ] ; 7 uses
+  %.3269452679 = phi ptr [ %i.ad, %bb.n ], [ %i.ad, %bb.o ], [ %.3269, %.thread440.thread659 ] ; 3 uses
+  %5 = phi i8 [ %i.ae, %bb.n ], [ %i.ae, %bb.o ], [ %3, %.thread440.thread659 ] ; 3 uses
   %i.aw = icmp eq i8 %.0233.fr, 0
   br i1 %i.aw, label %.thread479, label %.lr.ph551
 
@@ -279,7 +273,7 @@ bb.t:                                             ; preds = %sane_iscase.exit411
 
 .critedge.us.thread:                              ; preds = %sane_iscase.exit411.thread.us559, %sane_iscase.exit411.thread.us.us, %.critedge.us
   %.3263.lcssa.us679 = phi ptr [ %.3263.lcssa.us, %.critedge.us ], [ %.3263540.us.us, %sane_iscase.exit411.thread.us.us ], [ %.3263540.us558, %sane_iscase.exit411.thread.us559 ] ; 2 uses
-  %i.ca = tail call fastcc i32 @dowild(ptr noundef nonnull %.3269486675, ptr noundef nonnull %.3263.lcssa.us679, i32 noundef %2) ; 3 uses
+  %i.ca = tail call fastcc i32 @dowild(ptr noundef nonnull %.3269452679, ptr noundef nonnull %.3263.lcssa.us679, i32 noundef %2) ; 3 uses
   %.not340.us = icmp eq i32 %i.ca, 1
   br i1 %.not340.us, label %bb.v, label %bb.u
 
@@ -303,7 +297,7 @@ bb.w:                                             ; preds = %bb.v, %bb.u
 .lr.ph551.split.split.us.split:                   ; preds = %.lr.ph551.split, %bb.y
   %.1234550.us571 = phi i8 [ %i.ci, %bb.y ], [ %.0233.fr, %.lr.ph551.split ]
   %.2262549.us572 = phi ptr [ %i.ch, %bb.y ], [ %.0260537, %.lr.ph551.split ] ; 2 uses
-  %i.cf = tail call fastcc i32 @dowild(ptr noundef nonnull %.3269486675, ptr noundef nonnull %.2262549.us572, i32 noundef %2) ; 2 uses
+  %i.cf = tail call fastcc i32 @dowild(ptr noundef nonnull %.3269452679, ptr noundef nonnull %.2262549.us572, i32 noundef %2) ; 2 uses
   %.not340.us573 = icmp eq i32 %i.cf, 1
   br i1 %.not340.us573, label %bb.x, label %.thread479
 
@@ -319,7 +313,7 @@ bb.y:                                             ; preds = %bb.x
 
 .lr.ph551.split.split.split.us:                   ; preds = %.lr.ph551.split, %bb.z
   %.2262549.us585 = phi ptr [ %i.cl, %bb.z ], [ %.0260537, %.lr.ph551.split ] ; 2 uses
-  %i.ck = tail call fastcc i32 @dowild(ptr noundef nonnull %.3269486675, ptr noundef nonnull %.2262549.us585, i32 noundef %2) ; 2 uses
+  %i.ck = tail call fastcc i32 @dowild(ptr noundef nonnull %.3269452679, ptr noundef nonnull %.2262549.us585, i32 noundef %2) ; 2 uses
   switch i32 %i.ck, label %.thread479 [
     i32 1, label %bb.z
     i32 -2, label %bb.z
@@ -719,8 +713,8 @@ bb.ch:                                            ; preds = %sane_iscase.exit418
   br i1 %or.cond599, label %.thread479, label %select.unfold
 
 select.unfold:                                    ; preds = %bb.ch, %bb.g, %bb.h, %bb.aa
-  %.10 = phi ptr [ %i.go, %bb.ch ], [ %.0266536, %bb.h ], [ %.3269.ph, %bb.aa ], [ %.1267, %bb.g ]
-  %.5265 = phi ptr [ %.0260537, %bb.ch ], [ %.0260537, %bb.h ], [ %i.co, %bb.aa ], [ %.0260537, %bb.g ]
+  %.10 = phi ptr [ %.0266536, %bb.h ], [ %i.go, %bb.ch ], [ %.3269, %bb.aa ], [ %.1267, %bb.g ]
+  %.5265 = phi ptr [ %.0260537, %bb.h ], [ %.0260537, %bb.ch ], [ %i.co, %bb.aa ], [ %.0260537, %bb.g ]
   %i.gs = getelementptr inbounds nuw i8, ptr %.5265, i64 1 ; 2 uses
   %i.gt = getelementptr inbounds nuw i8, ptr %.10, i64 1 ; 2 uses
   %i.gu = load i8, ptr %i.gt, align 1, !tbaa !17  ; 2 uses
@@ -734,8 +728,8 @@ select.unfold:                                    ; preds = %bb.ch, %bb.g, %bb.h
   %i.gw = zext i1 %.not302 to i32
   br label %.thread479
 
-.thread479:                                       ; preds = %bb.aa, %bb.h, %bb.ch, %bb.b, %bb.g, %bb.av, %bb.aw, %bb.ba, %bb.bd, %bb.bg, %bb.bj, %bb.bm, %bb.bp, %bb.bu, %bb.bx, %bb.ca, %bb.ce, %bb.cd, %bb.aj, %bb.ae, %bb.af, %bb.aq, %bb.y, %bb.x, %.lr.ph551.split.split.us.split, %bb.z, %.lr.ph551.split.split.split.us, %bb.w, %bb.v, %bb.u, %bb.o, %.preheader, %bb.q, %.split.us, %.thread489, %._crit_edge
-  %.8 = phi i32 [ %i.gw, %._crit_edge ], [ -1, %bb.w ], [ 0, %.thread489 ], [ %.355, %.split.us ], [ -1, %bb.av ], [ -2, %bb.q ], [ 0, %bb.o ], [ -1, %bb.aq ], [ -1, %bb.y ], [ -1, %.preheader ], [ -1, %bb.z ], [ -2, %bb.v ], [ %i.ca, %bb.u ], [ %i.ck, %.lr.ph551.split.split.split.us ], [ -2, %bb.x ], [ %i.cf, %.lr.ph551.split.split.us.split ], [ -1, %bb.af ], [ -1, %bb.ae ], [ -1, %bb.aj ], [ -1, %bb.cd ], [ -1, %bb.ce ], [ -1, %bb.ca ], [ -1, %bb.bx ], [ -1, %bb.bu ], [ -1, %bb.bp ], [ -1, %bb.bm ], [ -1, %bb.bj ], [ -1, %bb.bg ], [ -1, %bb.bd ], [ -1, %bb.ba ], [ -1, %bb.aw ], [ -1, %bb.aa ], [ 1, %bb.g ], [ 1, %bb.ch ], [ 1, %bb.h ], [ -1, %bb.b ]
+.thread479:                                       ; preds = %bb.m, %bb.aa, %bb.h, %bb.ch, %bb.b, %bb.g, %bb.av, %bb.aw, %bb.ba, %bb.bd, %bb.bg, %bb.bj, %bb.bm, %bb.bp, %bb.bu, %bb.bx, %bb.ca, %bb.ce, %bb.cd, %bb.aj, %bb.ae, %bb.af, %bb.aq, %bb.y, %bb.x, %.lr.ph551.split.split.us.split, %bb.z, %.lr.ph551.split.split.split.us, %bb.w, %bb.v, %bb.u, %bb.o, %.preheader, %bb.q, %bb.p, %.split.us, %._crit_edge
+  %.8 = phi i32 [ %i.gw, %._crit_edge ], [ -1, %bb.z ], [ 0, %bb.o ], [ %spec.select502, %bb.q ], [ %.355, %.split.us ], [ 0, %bb.p ], [ -1, %bb.aq ], [ -1, %bb.w ], [ -1, %bb.y ], [ -1, %.preheader ], [ -1, %bb.av ], [ -2, %bb.v ], [ %i.ca, %bb.u ], [ %i.ck, %.lr.ph551.split.split.split.us ], [ -2, %bb.x ], [ %i.cf, %.lr.ph551.split.split.us.split ], [ -1, %bb.af ], [ -1, %bb.ae ], [ -1, %bb.aj ], [ -1, %bb.cd ], [ -1, %bb.ce ], [ -1, %bb.ca ], [ -1, %bb.bx ], [ -1, %bb.bu ], [ -1, %bb.bp ], [ -1, %bb.bm ], [ -1, %bb.bj ], [ -1, %bb.bg ], [ -1, %bb.bd ], [ -1, %bb.ba ], [ -1, %bb.aw ], [ 1, %bb.ch ], [ 1, %bb.g ], [ -1, %bb.aa ], [ 1, %bb.h ], [ 0, %bb.m ], [ -1, %bb.b ]
   ret i32 %.8
 }
 

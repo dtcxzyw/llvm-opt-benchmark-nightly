@@ -205,12 +205,12 @@ bb.t:                                             ; preds = %_ZN7rocksdb11clock_
   unreachable
 
 .preheader:                                       ; preds = %.preheader.preheader, %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit142.thread293
-  %.297374 = phi i64 [ %.3301, %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit142.thread293 ], [ %.096271, %.preheader.preheader ] ; 5 uses
+  %.297374 = phi i64 [ %.3301, %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit142.thread293 ], [ %.096271, %.preheader.preheader ] ; 4 uses
   %.4373 = phi i32 [ %.6300, %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit142.thread293 ], [ %.199344, %.preheader.preheader ] ; 6 uses
   %.0102372 = phi i32 [ %i.fi, %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit142.thread293 ], [ 0, %.preheader.preheader ]
   %.6241371 = phi i64 [ %.7299, %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit142.thread293 ], [ %.6241371.ph, %.preheader.preheader ] ; 10 uses
   %.6248370 = phi i64 [ %.7249298, %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit142.thread293 ], [ %.6248370.ph, %.preheader.preheader ] ; 10 uses
-  %i.cp = icmp eq i32 %.4373, 0                   ; 11 uses
+  %i.cp = icmp eq i32 %.4373, 0                   ; 10 uses
   %i.cq = getelementptr inbounds nuw [64 x i8], ptr %i.c, i64 %.297374
   %i.cr = getelementptr inbounds nuw i8, ptr %i.cq, i64 56
   %i.cs = load atomic i64, ptr %i.cr acquire, align 8 ; 7 uses
@@ -240,7 +240,7 @@ bb.u:                                             ; preds = %.preheader
   br i1 %i.cp, label %.lr.ph.i140.us, label %.lr.ph.i140
 
 .lr.ph.i140.us:                                   ; preds = %.lr.ph.i140.preheader, %.cont168.us
-  %.10.us = phi i64 [ %i.dj, %.cont168.us ], [ %.6241371, %.lr.ph.i140.preheader ] ; 2 uses
+  %.10.us = phi i64 [ %i.dj, %.cont168.us ], [ %.6241371, %.lr.ph.i140.preheader ]
   %i.de = phi i64 [ %i.dm, %.cont168.us ], [ %i.dc, %.lr.ph.i140.preheader ] ; 2 uses
   %i.df = and i64 %i.de, 64
   %.not.i141.us = icmp eq i64 %i.df, 0
@@ -258,7 +258,7 @@ bb.u:                                             ; preds = %.preheader
   br i1 %i.dn, label %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit142, label %.lr.ph.i140.us
 
 .lr.ph.i140:                                      ; preds = %.lr.ph.i140.preheader, %.cont168
-  %.10252 = phi i64 [ %i.dt, %.cont168 ], [ %.6248370, %.lr.ph.i140.preheader ] ; 2 uses
+  %.10252 = phi i64 [ %i.dt, %.cont168 ], [ %.6248370, %.lr.ph.i140.preheader ]
   %i.do = phi i64 [ %i.dw, %.cont168 ], [ %i.dc, %.lr.ph.i140.preheader ] ; 2 uses
   %i.dp = and i64 %i.do, 64
   %.not.i141 = icmp eq i64 %i.dp, 0
@@ -267,13 +267,10 @@ bb.u:                                             ; preds = %.preheader
   br i1 %.not.i141, label %.cont168, label %.split357.us
 
 .split357.us:                                     ; preds = %.lr.ph.i140, %.lr.ph.i140.us
-  %.us-phi358 = phi i64 [ %.6248370, %.lr.ph.i140.us ], [ %.10252, %.lr.ph.i140 ]
-  %.us-phi359 = phi i64 [ %.10.us, %.lr.ph.i140.us ], [ %.6241371, %.lr.ph.i140 ]
+  %.us-phi358 = phi i64 [ -1, %.lr.ph.i140.us ], [ %.6241371, %.lr.ph.i140 ]
+  %.us-phi359 = phi i64 [ %.6248370, %.lr.ph.i140.us ], [ -1, %.lr.ph.i140 ]
   %.us-phi360 = phi ptr [ %i.dh, %.lr.ph.i140.us ], [ %i.dr, %.lr.ph.i140 ]
   store atomic i64 %.reass378.reass.reass, ptr %.us-phi360 release, align 8
-  br i1 %i.cp, label %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit142, label %.else173
-
-.else173:                                         ; preds = %.split357.us
   br label %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit142
 
 .cont168:                                         ; preds = %.lr.ph.i140
@@ -364,11 +361,11 @@ _ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClo
   %i.fh = sub nuw nsw i32 1, %.4373
   br label %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit142
 
-_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit142: ; preds = %.cont168, %.cont168.us, %.split357.us, %.else173, %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit145
-  %.7249 = phi i64 [ -1, %.else173 ], [ %.13255, %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit145 ], [ %.us-phi358, %.split357.us ], [ %.6248370, %.cont168.us ], [ %i.dt, %.cont168 ]
-  %.7 = phi i64 [ %.us-phi359, %.else173 ], [ %.13, %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit145 ], [ -1, %.split357.us ], [ %i.dj, %.cont168.us ], [ %.6241371, %.cont168 ]
-  %.6 = phi i32 [ %.4373, %.else173 ], [ %i.fh, %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit145 ], [ 0, %.split357.us ], [ 0, %.cont168.us ], [ %.4373, %.cont168 ]
-  %.3 = phi i64 [ %.297374, %.else173 ], [ %i.dy, %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit145 ], [ %.297374, %.split357.us ], [ %.297374, %.cont168.us ], [ %.297374, %.cont168 ]
+_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit142: ; preds = %.cont168, %.cont168.us, %.split357.us, %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit145
+  %.7249 = phi i64 [ %.us-phi359, %.split357.us ], [ %.13255, %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit145 ], [ %.6248370, %.cont168.us ], [ %i.dt, %.cont168 ]
+  %.7 = phi i64 [ %.us-phi358, %.split357.us ], [ %.13, %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit145 ], [ %i.dj, %.cont168.us ], [ %.6241371, %.cont168 ]
+  %.6 = phi i32 [ %.4373, %.split357.us ], [ %i.fh, %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit145 ], [ 0, %.cont168.us ], [ %.4373, %.cont168 ]
+  %.3 = phi i64 [ %.297374, %.split357.us ], [ %i.dy, %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit145 ], [ %.297374, %.cont168.us ], [ %.297374, %.cont168 ]
   br i1 %.not312, label %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit142.thread293, label %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit.thread
 
 _ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit142.thread293: ; preds = %bb.v, %_ZN7rocksdb11clock_cache12_GLOBAL__N_120UpgradeShiftsOnRangeEPNS0_19AutoHyperClockTable10HandleImplERmNS3_13NextWithShiftEii.exit142

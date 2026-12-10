@@ -187,7 +187,7 @@ bb.z:                                             ; preds = %bb.y
 
 .split.us:                                        ; preds = %.split.us.preheader, %.loopexit321.us
   %.0243.us = phi double [ %.1244.us, %.loopexit321.us ], [ %i.av, %.split.us.preheader ] ; 11 uses
-  %.0232.us = phi double [ %.1.us, %.loopexit321.us ], [ %i.au, %.split.us.preheader ] ; 8 uses
+  %.0232.us = phi double [ %.1.us, %.loopexit321.us ], [ %i.au, %.split.us.preheader ] ; 7 uses
   %i.ax = fmul double %i.as, %.0232.us            ; 3 uses
   %i.ay = fcmp oeq double %i.ax, %.0232.us
   br i1 %i.ay, label %bb.ad, label %bb.aa
@@ -208,22 +208,21 @@ bb.ab:                                            ; preds = %bb.aa
 bb.ac:                                            ; preds = %bb.ab
   %i.bf = tail call double @llvm.fabs.f64(double %i.az)
   %i.bg = tail call double @llvm.fabs.f64(double %.0232.us)
-  %i.bh = fcmp ogt double %i.bf, %i.bg
-  br i1 %i.bh, label %bb.ae, label %10
-
-10:                                               ; preds = %bb.ac
-  %11 = fdiv double %.0243.us, %.0232.us
+  %i.bh = fcmp ogt double %i.bf, %i.bg            ; 3 uses
+  %10 = fdiv double %.0243.us, %.0232.us
+  %spec.select296.us = select i1 %i.bh, double %i.az, double %.0243.us
+  %spec.select297.us = select i1 %i.bh, double %i.at, double %10
   br label %bb.ae
 
 bb.ad:                                            ; preds = %.split.us
   %i.bi = fdiv double %.0243.us, %.0232.us
   br label %bb.ae
 
-bb.ae:                                            ; preds = %bb.ad, %10, %bb.ac, %bb.ab, %bb.aa
-  %.not289.us = phi i1 [ false, %bb.ad ], [ false, %10 ], [ false, %bb.aa ], [ true, %bb.ab ], [ true, %bb.ac ]
-  %.1244.us = phi double [ %.0243.us, %bb.ad ], [ %.0243.us, %10 ], [ %.0243.us, %bb.aa ], [ %.0243.us, %bb.ab ], [ %i.az, %bb.ac ]
-  %.1.us = phi double [ %.0232.us, %bb.ad ], [ %.0232.us, %10 ], [ 1.000000e+00, %bb.aa ], [ %i.ax, %bb.ab ], [ %.0232.us, %bb.ac ]
-  %.0.us = phi double [ %i.bi, %bb.ad ], [ %11, %10 ], [ %.0243.us, %bb.aa ], [ %i.as, %bb.ab ], [ %i.at, %bb.ac ] ; 18 uses
+bb.ae:                                            ; preds = %bb.ad, %bb.ac, %bb.ab, %bb.aa
+  %.not289.us = phi i1 [ false, %bb.ad ], [ %i.bh, %bb.ac ], [ false, %bb.aa ], [ true, %bb.ab ]
+  %.1244.us = phi double [ %.0243.us, %bb.ad ], [ %spec.select296.us, %bb.ac ], [ %.0243.us, %bb.aa ], [ %.0243.us, %bb.ab ]
+  %.1.us = phi double [ %.0232.us, %bb.ad ], [ %.0232.us, %bb.ac ], [ 1.000000e+00, %bb.aa ], [ %i.ax, %bb.ab ]
+  %.0.us = phi double [ %i.bi, %bb.ad ], [ %spec.select297.us, %bb.ac ], [ %.0243.us, %bb.aa ], [ %i.as, %bb.ab ] ; 18 uses
   br i1 %i.n, label %bb.ar, label %bb.af
 
 bb.af:                                            ; preds = %bb.ae
@@ -626,7 +625,7 @@ bb.au:                                            ; preds = %.split.split.split.
 
 .split.split.split:                               ; preds = %.split.split.split.preheader, %..loopexit327_crit_edge
   %.0243 = phi double [ %.1244, %..loopexit327_crit_edge ], [ %i.av, %.split.split.split.preheader ] ; 11 uses
-  %.0232 = phi double [ %.1, %..loopexit327_crit_edge ], [ %i.au, %.split.split.split.preheader ] ; 8 uses
+  %.0232 = phi double [ %.1, %..loopexit327_crit_edge ], [ %i.au, %.split.split.split.preheader ] ; 7 uses
   %i.jx = fmul double %i.as, %.0232               ; 3 uses
   %i.jy = fcmp oeq double %i.jx, %.0232
   br i1 %i.jy, label %bb.av, label %bb.aw
@@ -651,18 +650,17 @@ bb.ax:                                            ; preds = %bb.aw
 bb.ay:                                            ; preds = %bb.ax
   %i.kg = tail call double @llvm.fabs.f64(double %i.ka)
   %i.kh = tail call double @llvm.fabs.f64(double %.0232)
-  %i.ki = fcmp ogt double %i.kg, %i.kh
-  br i1 %i.ki, label %.lr.ph334, label %12
-
-12:                                               ; preds = %bb.ay
-  %13 = fdiv double %.0243, %.0232
+  %i.ki = fcmp ogt double %i.kg, %i.kh            ; 3 uses
+  %11 = fdiv double %.0243, %.0232
+  %spec.select296 = select i1 %i.ki, double %i.ka, double %.0243
+  %spec.select297 = select i1 %i.ki, double %i.at, double %11
   br label %.lr.ph334
 
-.lr.ph334:                                        ; preds = %bb.ay, %bb.ax, %bb.aw, %12, %bb.av
-  %.not289 = phi i1 [ false, %bb.av ], [ false, %12 ], [ false, %bb.aw ], [ true, %bb.ax ], [ true, %bb.ay ]
-  %.1244 = phi double [ %.0243, %bb.av ], [ %.0243, %12 ], [ %.0243, %bb.aw ], [ %.0243, %bb.ax ], [ %i.ka, %bb.ay ]
-  %.1 = phi double [ %.0232, %bb.av ], [ %.0232, %12 ], [ 1.000000e+00, %bb.aw ], [ %i.jx, %bb.ax ], [ %.0232, %bb.ay ]
-  %.0 = phi double [ %i.jz, %bb.av ], [ %13, %12 ], [ %.0243, %bb.aw ], [ %i.as, %bb.ax ], [ %i.at, %bb.ay ] ; 3 uses
+.lr.ph334:                                        ; preds = %bb.ay, %bb.ax, %bb.aw, %bb.av
+  %.not289 = phi i1 [ false, %bb.av ], [ %i.ki, %bb.ay ], [ false, %bb.aw ], [ true, %bb.ax ]
+  %.1244 = phi double [ %.0243, %bb.av ], [ %spec.select296, %bb.ay ], [ %.0243, %bb.aw ], [ %.0243, %bb.ax ]
+  %.1 = phi double [ %.0232, %bb.av ], [ %.0232, %bb.ay ], [ 1.000000e+00, %bb.aw ], [ %i.jx, %bb.ax ]
+  %.0 = phi double [ %i.jz, %bb.av ], [ %spec.select297, %bb.ay ], [ %.0243, %bb.aw ], [ %i.as, %bb.ax ] ; 3 uses
   %broadcast.splatinsert = insertelement <4 x double> poison, double %.0, i64 0
   %broadcast.splat = shufflevector <4 x double> %broadcast.splatinsert, <4 x double> poison, <4 x i32> zeroinitializer ; 4 uses
   %broadcast.splatinsert570 = insertelement <4 x double> poison, double %.0, i64 0
