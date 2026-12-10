@@ -202,7 +202,7 @@ declare void @_ZN7testing4Test8TearDownEv(ptr noundef nonnull align 8 dereferenc
 define internal void @_ZN12_GLOBAL__N_129SLHDSATest_KeyGeneration_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 _ZeqRK5BytesS1_.exit.i.i:
   %i.a = alloca [48 x i8], align 16               ; 5 uses
-  %i.b = alloca [32 x i8], align 16               ; 10 uses
+  %i.b = alloca [32 x i8], align 16               ; 8 uses
   %i.c = alloca [64 x i8], align 16               ; 6 uses
   %i.d = alloca [32 x i8], align 16               ; 7 uses
   %i.e = alloca [64 x i8], align 16               ; 7 uses
@@ -240,15 +240,11 @@ _ZeqRK5BytesS1_.exit.i.i:
   store ptr %i.b, ptr %3, align 8
   %.sroa.2.0..sroa_idx.i17 = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i64 32, ptr %.sroa.2.0..sroa_idx.i17, align 8
-  %16 = load i128, ptr %i.d, align 16
-  %i.h = load i128, ptr %i.b, align 16
-  %17 = xor i128 %16, %i.h
-  %18 = getelementptr i8, ptr %i.d, i64 16
-  %i.i = getelementptr i8, ptr %i.b, i64 16
-  %19 = load i128, ptr %18, align 16
+  %i.h = load i128, ptr %i.d, align 16
+  %i.i = getelementptr i8, ptr %i.d, i64 16
   %i.j = load i128, ptr %i.i, align 16
-  %i.k = xor i128 %19, %i.j
-  %i.l = or i128 %17, %i.k
+  %i.k = xor i128 %i.j, 148803317514887532019068473220238109630
+  %i.l = or i128 %i.h, %i.k
   %i.m = icmp ne i128 %i.l, 0
   %i.n = zext i1 %i.m to i32
   %.not9.i.i.i.i.i.i.i.i.i.i = icmp eq i32 %i.n, 0

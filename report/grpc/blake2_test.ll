@@ -202,7 +202,7 @@ declare ptr @llvm.invariant.start.p0(i64 immarg, ptr captures(none)) #1
 ; Function Attrs: mustprogress uwtable
 define hidden void @_ZN23BLAKE2B256Test_ABC_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 _ZeqRK5BytesS1_.exit.i.i:
-  %i.a = alloca [32 x i8], align 16               ; 7 uses
+  %i.a = alloca [32 x i8], align 16               ; 5 uses
   %i.b = alloca [32 x i8], align 16               ; 7 uses
   %1 = alloca %"class.testing::AssertionResult", align 8 ; 9 uses
   %2 = alloca %struct.Bytes, align 8              ; 5 uses
@@ -222,14 +222,11 @@ _ZeqRK5BytesS1_.exit.i.i:
   store ptr %i.b, ptr %3, align 8
   %.sroa.2.0..sroa_idx.i5 = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i64 32, ptr %.sroa.2.0..sroa_idx.i5, align 8
-  %6 = load i128, ptr %i.a, align 16
   %i.c = load i128, ptr %i.b, align 16
-  %i.d = xor i128 %6, %i.c
-  %7 = getelementptr i8, ptr %i.a, i64 16
+  %i.d = xor i128 -133797195945234516281619230289943208515, %i.c
   %i.e = getelementptr i8, ptr %i.b, i64 16
-  %8 = load i128, ptr %7, align 16
   %i.f = load i128, ptr %i.e, align 16
-  %i.g = xor i128 %8, %i.f
+  %i.g = xor i128 33416758737309467028123955646969058964, %i.f
   %i.h = or i128 %i.d, %i.g
   %i.i = icmp ne i128 %i.h, 0
   %i.j = zext i1 %i.i to i32

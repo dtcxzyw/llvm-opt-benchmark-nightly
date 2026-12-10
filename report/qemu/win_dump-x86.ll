@@ -152,12 +152,11 @@ declare void @physical_memory_read(i64 noundef, ptr noundef, i64 noundef) local_
 ; Function Attrs: nounwind sspstrong uwtable
 define internal fastcc noundef zeroext i1 @check_header(ptr noundef %0, ptr nofree noundef nonnull writeonly captures(none) %1, ptr noundef nonnull %2) unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [5 x i8], align 1                 ; 5 uses
+  %i.a = alloca [5 x i8], align 1                 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %i.a, ptr noundef nonnull align 1 dereferenceable(5) @__const.check_header.Signature, i64 5, i1 false)
   %i.b = load i32, ptr %0, align 1
-  %3 = load i32, ptr %i.a, align 1
-  %i.c = icmp ne i32 %i.b, %3
+  %i.c = icmp ne i32 %i.b, 1162297680
   %i.d = zext i1 %i.c to i32
   %.not = icmp eq i32 %i.d, 0
   br i1 %.not, label %bb.c, label %bb.b

@@ -206,9 +206,9 @@ bb.a:
   %4 = alloca %"class.v8::internal::CodeReference", align 8 ; 3 uses
   %5 = alloca %"class.v8::internal::HandlerTable", align 8 ; 5 uses
   %6 = alloca %"class.v8::internal::SourcePositionTableIterator", align 8 ; 8 uses
-  %i.d = alloca [10 x i8], align 1                ; 5 uses
-  %i.e = alloca [15 x i8], align 1                ; 5 uses
-  %i.f = alloca [19 x i8], align 16               ; 5 uses
+  %i.d = alloca [10 x i8], align 1                ; 4 uses
+  %i.e = alloca [15 x i8], align 1                ; 4 uses
+  %i.f = alloca [19 x i8], align 16               ; 4 uses
   %7 = alloca %"class.v8::internal::SafepointTable", align 8 ; 4 uses
   %8 = alloca %"class.v8::internal::RelocIterator", align 8 ; 6 uses
   %.not = icmp eq ptr %1, null
@@ -508,12 +508,9 @@ _ZN2v88internal4wasm13WasmDeoptViewC2ENS_4base6VectorIKhEE.exit: ; preds = %bb.m
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(15) %i.e, ptr noundef nonnull align 1 dereferenceable(15) @__const._ZNK2v88internal4wasm8WasmCode11DisassembleEPKcRSom.source_offset, i64 15, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #31
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(19) %i.f, ptr noundef nonnull align 16 dereferenceable(19) @__const._ZNK2v88internal4wasm8WasmCode11DisassembleEPKcRSom.translation_index, i64 19, i1 false)
-  %9 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.d) #31
-  %i.gu = call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef nonnull %i.d, i64 noundef %9) #31 ; 0 uses
-  %10 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.e) #31
-  %i.gv = call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef nonnull %i.e, i64 noundef %10) #31 ; 0 uses
-  %11 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.f) #31
-  %i.gw = call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef nonnull %i.f, i64 noundef %11) #31 ; 0 uses
+  %i.gu = call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef nonnull %i.d, i64 noundef 9) #31 ; 0 uses
+  %i.gv = call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef nonnull %i.e, i64 noundef 14) #31 ; 0 uses
+  %i.gw = call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef nonnull %i.f, i64 noundef 18) #31 ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   store i8 10, ptr %i.c, align 1
   %i.gx = load ptr, ptr %2, align 8

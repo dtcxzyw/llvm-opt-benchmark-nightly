@@ -204,7 +204,7 @@ bb.t:                                             ; preds = %bb.i
 ; Function Attrs: nounwind uwtable
 define dso_local i32 @pwdbased_test() local_unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [9 x i8], align 1                 ; 6 uses
+  %i.a = alloca [9 x i8], align 1                 ; 5 uses
   %i.b = alloca [8 x i8], align 8                 ; 5 uses
   %i.c = alloca [16 x i8], align 16               ; 5 uses
   %i.d = alloca ptr, align 8                      ; 5 uses
@@ -217,9 +217,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #19
   store i64 489594237102217080, ptr %i.b, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #19
-  %0 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #20
-  %1 = trunc i64 %0 to i32
-  %i.i = call i32 @wc_PBKDF1_ex(ptr noundef nonnull %i.c, i32 noundef 16, ptr noundef null, i32 noundef 0, ptr noundef nonnull %i.a, i32 noundef %1, ptr noundef nonnull %i.b, i32 noundef 8, i32 noundef 1000, i32 noundef 4, ptr noundef null) #19 ; 2 uses
+  %i.i = call i32 @wc_PBKDF1_ex(ptr noundef nonnull %i.c, i32 noundef 16, ptr noundef null, i32 noundef 0, ptr noundef nonnull %i.a, i32 noundef 8, ptr noundef nonnull %i.b, i32 noundef 8, i32 noundef 1000, i32 noundef 4, ptr noundef null) #19 ; 2 uses
   %.not.i = icmp eq i32 %i.i, 0
   br i1 %.not.i, label %bb.b, label %pbkdf1_test.exit.thread
 
@@ -344,7 +342,7 @@ bb.a:
   %i.o = alloca i32, align 4                      ; 8 uses
   %i.p = alloca i32, align 4                      ; 9 uses
   %i.q = alloca [141 x i8], align 16              ; 7 uses
-  %i.r = alloca [26 x i8], align 16               ; 7 uses
+  %i.r = alloca [26 x i8], align 16               ; 6 uses
   %i.s = alloca [32 x i8], align 16               ; 6 uses
   %2 = alloca [1 x %struct.ecc_key], align 16     ; 24 uses
   %i.t = alloca i32, align 4                      ; 5 uses
@@ -747,8 +745,6 @@ bb.bi:                                            ; preds = %bb.bh
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(26) %i.r, ptr noundef nonnull align 16 dereferenceable(26) @__const.ecc_sig_test.in, i64 26, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s) #19
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.s, ptr noundef nonnull align 16 dereferenceable(32) @__const.ecc_sig_test.hash, i64 32, i1 false)
-  %4 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.r) #20
-  %5 = trunc i64 %4 to i32                        ; 2 uses
   %i.eq = call i32 @wc_ecc_sig_size(ptr noundef nonnull %2) #19 ; 2 uses
   %i.er = call i32 @wc_SignatureGetSize(i32 noundef 1, ptr noundef nonnull %2, i32 noundef 4208) #19
   %.not.i.i.i = icmp eq i32 %i.er, %i.eq
@@ -756,7 +752,7 @@ bb.bi:                                            ; preds = %bb.bh
 
 bb.bj:                                            ; preds = %bb.bi
   store i32 %i.eq, ptr %i.p, align 4, !tbaa !19
-  %i.es = call i32 @wc_SignatureGenerate(i32 noundef 6, i32 noundef 1, ptr noundef nonnull %i.r, i32 noundef %5, ptr noundef nonnull %i.q, ptr noundef nonnull %i.p, ptr noundef nonnull %2, i32 noundef 4208, ptr noundef nonnull %3) #19 ; 2 uses
+  %i.es = call i32 @wc_SignatureGenerate(i32 noundef 6, i32 noundef 1, ptr noundef nonnull %i.r, i32 noundef 25, ptr noundef nonnull %i.q, ptr noundef nonnull %i.p, ptr noundef nonnull %2, i32 noundef 4208, ptr noundef nonnull %3) #19 ; 2 uses
   %.not26.i.i.i = icmp eq i32 %i.es, 0
   br i1 %.not26.i.i.i, label %bb.bl, label %bb.bk
 
@@ -769,7 +765,7 @@ bb.bk:                                            ; preds = %bb.bj
 
 bb.bl:                                            ; preds = %bb.bj
   %i.ew = load i32, ptr %i.p, align 4, !tbaa !19
-  %i.ex = call i32 @wc_SignatureVerify(i32 noundef 6, i32 noundef 1, ptr noundef nonnull %i.r, i32 noundef %5, ptr noundef nonnull %i.q, i32 noundef %i.ew, ptr noundef nonnull %2, i32 noundef 4208) #19 ; 2 uses
+  %i.ex = call i32 @wc_SignatureVerify(i32 noundef 6, i32 noundef 1, ptr noundef nonnull %i.r, i32 noundef 25, ptr noundef nonnull %i.q, i32 noundef %i.ew, ptr noundef nonnull %2, i32 noundef 4208) #19 ; 2 uses
   %.not27.i.i.i = icmp eq i32 %i.ex, 0
   br i1 %.not27.i.i.i, label %bb.bn, label %bb.bm
 
@@ -1172,7 +1168,7 @@ declare i32 @wc_InitRng_ex(ptr noundef, ptr noundef, i32 noundef) local_unnamed_
 define internal fastcc range(i32 -741597786, 1) i32 @rsa_sig_test(ptr noundef nonnull %0, i32 noundef %1, ptr noundef nonnull %2) unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 19 uses
-  %i.b = alloca [26 x i8], align 16               ; 21 uses
+  %i.b = alloca [26 x i8], align 16               ; 20 uses
   %i.c = alloca [32 x i8], align 16               ; 5 uses
   %i.d = alloca [51 x i8], align 16               ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
@@ -1182,8 +1178,6 @@ bb.a:
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.c, ptr noundef nonnull align 16 dereferenceable(32) @__const.ecc_sig_test.hash, i64 32, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #19
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(51) %i.d, ptr noundef nonnull align 16 dereferenceable(51) @__const.rsa_sig_test.hashEnc, i64 51, i1 false)
-  %3 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.b) #20
-  %4 = trunc i64 %3 to i32                        ; 17 uses
   %i.e = tail call ptr @wolfSSL_Malloc(i64 noundef 512) #19 ; 24 uses
   %i.f = icmp eq ptr %i.e, null
   br i1 %i.f, label %bb.bd, label %bb.b
@@ -1214,7 +1208,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.d
   store i32 %1, ptr %i.a, align 4, !tbaa !19
-  %i.o = call i32 @wc_SignatureGenerate(i32 noundef 6, i32 noundef 2, ptr noundef null, i32 noundef %4, ptr noundef nonnull %i.e, ptr noundef nonnull %i.a, ptr noundef nonnull %0, i32 noundef 8368, ptr noundef nonnull %2) #19 ; 2 uses
+  %i.o = call i32 @wc_SignatureGenerate(i32 noundef 6, i32 noundef 2, ptr noundef null, i32 noundef 25, ptr noundef nonnull %i.e, ptr noundef nonnull %i.a, ptr noundef nonnull %0, i32 noundef 8368, ptr noundef nonnull %2) #19 ; 2 uses
   %.not205 = icmp eq i32 %i.o, -173
   br i1 %.not205, label %bb.h, label %bb.g
 
@@ -1238,7 +1232,7 @@ bb.i:                                             ; preds = %bb.h
   br label %bb.bc
 
 bb.j:                                             ; preds = %bb.h
-  %i.w = call i32 @wc_SignatureGenerate(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef %4, ptr noundef null, ptr noundef nonnull %i.a, ptr noundef nonnull %0, i32 noundef 8368, ptr noundef nonnull %2) #19 ; 2 uses
+  %i.w = call i32 @wc_SignatureGenerate(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef 25, ptr noundef null, ptr noundef nonnull %i.a, ptr noundef nonnull %0, i32 noundef 8368, ptr noundef nonnull %2) #19 ; 2 uses
   %.not207 = icmp eq i32 %i.w, -173
   br i1 %.not207, label %bb.l, label %bb.k
 
@@ -1250,7 +1244,7 @@ bb.k:                                             ; preds = %bb.j
   br label %bb.bc
 
 bb.l:                                             ; preds = %bb.j
-  %i.aa = call i32 @wc_SignatureGenerate(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef %4, ptr noundef nonnull %i.e, ptr noundef null, ptr noundef nonnull %0, i32 noundef 8368, ptr noundef nonnull %2) #19 ; 2 uses
+  %i.aa = call i32 @wc_SignatureGenerate(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef 25, ptr noundef nonnull %i.e, ptr noundef null, ptr noundef nonnull %0, i32 noundef 8368, ptr noundef nonnull %2) #19 ; 2 uses
   %.not208 = icmp eq i32 %i.aa, -173
   br i1 %.not208, label %bb.n, label %bb.m
 
@@ -1262,7 +1256,7 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.bc
 
 bb.n:                                             ; preds = %bb.l
-  %i.ae = call i32 @wc_SignatureGenerate(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef %4, ptr noundef nonnull %i.e, ptr noundef nonnull %i.a, ptr noundef null, i32 noundef 8368, ptr noundef nonnull %2) #19 ; 2 uses
+  %i.ae = call i32 @wc_SignatureGenerate(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef 25, ptr noundef nonnull %i.e, ptr noundef nonnull %i.a, ptr noundef null, i32 noundef 8368, ptr noundef nonnull %2) #19 ; 2 uses
   %.not209 = icmp eq i32 %i.ae, -173
   br i1 %.not209, label %bb.p, label %bb.o
 
@@ -1274,7 +1268,7 @@ bb.o:                                             ; preds = %bb.n
   br label %bb.bc
 
 bb.p:                                             ; preds = %bb.n
-  %i.ai = call i32 @wc_SignatureGenerate(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef %4, ptr noundef nonnull %i.e, ptr noundef nonnull %i.a, ptr noundef nonnull %0, i32 noundef 0, ptr noundef nonnull %2) #19 ; 2 uses
+  %i.ai = call i32 @wc_SignatureGenerate(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef 25, ptr noundef nonnull %i.e, ptr noundef nonnull %i.a, ptr noundef nonnull %0, i32 noundef 0, ptr noundef nonnull %2) #19 ; 2 uses
   %.not210 = icmp eq i32 %i.ai, -173
   br i1 %.not210, label %bb.r, label %bb.q
 
@@ -1286,7 +1280,7 @@ bb.q:                                             ; preds = %bb.p
   br label %bb.bc
 
 bb.r:                                             ; preds = %bb.p
-  %i.am = call i32 @wc_SignatureGenerate(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef %4, ptr noundef nonnull %i.e, ptr noundef nonnull %i.a, ptr noundef nonnull %0, i32 noundef 8368, ptr noundef null) #19 ; 2 uses
+  %i.am = call i32 @wc_SignatureGenerate(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef 25, ptr noundef nonnull %i.e, ptr noundef nonnull %i.a, ptr noundef nonnull %0, i32 noundef 8368, ptr noundef null) #19 ; 2 uses
   %.not211 = icmp eq i32 %i.am, -236
   br i1 %.not211, label %bb.t, label %bb.s
 
@@ -1299,7 +1293,7 @@ bb.s:                                             ; preds = %bb.r
 
 bb.t:                                             ; preds = %bb.r
   store i32 0, ptr %i.a, align 4, !tbaa !19
-  %i.aq = call i32 @wc_SignatureGenerate(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef %4, ptr noundef nonnull %i.e, ptr noundef nonnull %i.a, ptr noundef nonnull %0, i32 noundef 8368, ptr noundef nonnull %2) #19 ; 2 uses
+  %i.aq = call i32 @wc_SignatureGenerate(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef 25, ptr noundef nonnull %i.e, ptr noundef nonnull %i.a, ptr noundef nonnull %0, i32 noundef 8368, ptr noundef nonnull %2) #19 ; 2 uses
   %.not212 = icmp eq i32 %i.aq, -173
   br i1 %.not212, label %bb.v, label %bb.u
 
@@ -1311,7 +1305,7 @@ bb.u:                                             ; preds = %bb.t
   br label %bb.bc
 
 bb.v:                                             ; preds = %bb.t
-  %i.au = call i32 @wc_SignatureVerify(i32 noundef 6, i32 noundef 2, ptr noundef null, i32 noundef %4, ptr noundef nonnull %i.e, i32 noundef %1, ptr noundef nonnull %0, i32 noundef 8368) #19 ; 2 uses
+  %i.au = call i32 @wc_SignatureVerify(i32 noundef 6, i32 noundef 2, ptr noundef null, i32 noundef 25, ptr noundef nonnull %i.e, i32 noundef %1, ptr noundef nonnull %0, i32 noundef 8368) #19 ; 2 uses
   %.not213 = icmp eq i32 %i.au, -173
   br i1 %.not213, label %bb.x, label %bb.w
 
@@ -1335,7 +1329,7 @@ bb.y:                                             ; preds = %bb.x
   br label %bb.bc
 
 bb.z:                                             ; preds = %bb.x
-  %i.bc = call i32 @wc_SignatureVerify(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef %4, ptr noundef null, i32 noundef %1, ptr noundef nonnull %0, i32 noundef 8368) #19 ; 2 uses
+  %i.bc = call i32 @wc_SignatureVerify(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef 25, ptr noundef null, i32 noundef %1, ptr noundef nonnull %0, i32 noundef 8368) #19 ; 2 uses
   %.not215 = icmp eq i32 %i.bc, -173
   br i1 %.not215, label %bb.ab, label %bb.aa
 
@@ -1347,7 +1341,7 @@ bb.aa:                                            ; preds = %bb.z
   br label %bb.bc
 
 bb.ab:                                            ; preds = %bb.z
-  %i.bg = call i32 @wc_SignatureVerify(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef %4, ptr noundef nonnull %i.e, i32 noundef 0, ptr noundef nonnull %0, i32 noundef 8368) #19 ; 2 uses
+  %i.bg = call i32 @wc_SignatureVerify(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef 25, ptr noundef nonnull %i.e, i32 noundef 0, ptr noundef nonnull %0, i32 noundef 8368) #19 ; 2 uses
   %.not216 = icmp eq i32 %i.bg, -173
   br i1 %.not216, label %bb.ad, label %bb.ac
 
@@ -1359,7 +1353,7 @@ bb.ac:                                            ; preds = %bb.ab
   br label %bb.bc
 
 bb.ad:                                            ; preds = %bb.ab
-  %i.bk = call i32 @wc_SignatureVerify(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef %4, ptr noundef nonnull %i.e, i32 noundef %1, ptr noundef null, i32 noundef 8368) #19 ; 2 uses
+  %i.bk = call i32 @wc_SignatureVerify(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef 25, ptr noundef nonnull %i.e, i32 noundef %1, ptr noundef null, i32 noundef 8368) #19 ; 2 uses
   %.not217 = icmp eq i32 %i.bk, -173
   br i1 %.not217, label %bb.af, label %bb.ae
 
@@ -1371,7 +1365,7 @@ bb.ae:                                            ; preds = %bb.ad
   br label %bb.bc
 
 bb.af:                                            ; preds = %bb.ad
-  %i.bo = call i32 @wc_SignatureVerify(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef %4, ptr noundef nonnull %i.e, i32 noundef %1, ptr noundef nonnull %0, i32 noundef 0) #19 ; 2 uses
+  %i.bo = call i32 @wc_SignatureVerify(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef 25, ptr noundef nonnull %i.e, i32 noundef %1, ptr noundef nonnull %0, i32 noundef 0) #19 ; 2 uses
   %.not218 = icmp eq i32 %i.bo, -173
   br i1 %.not218, label %bb.ah, label %bb.ag
 
@@ -1409,7 +1403,7 @@ bb.ak:                                            ; preds = %bb.aj
 bb.al:                                            ; preds = %bb.aj
   store i32 %1, ptr %i.a, align 4, !tbaa !19
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(512) %i.e, i8 0, i64 512, i1 false)
-  %i.ca = call i32 @wc_SignatureGenerate(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef %4, ptr noundef nonnull %i.e, ptr noundef nonnull %i.a, ptr noundef nonnull %0, i32 noundef 8368, ptr noundef nonnull %2) #19 ; 2 uses
+  %i.ca = call i32 @wc_SignatureGenerate(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef 25, ptr noundef nonnull %i.e, ptr noundef nonnull %i.a, ptr noundef nonnull %0, i32 noundef 8368, ptr noundef nonnull %2) #19 ; 2 uses
   %.not221 = icmp eq i32 %i.ca, 0
   br i1 %.not221, label %bb.an, label %bb.am
 
@@ -1421,7 +1415,7 @@ bb.am:                                            ; preds = %bb.al
   br label %bb.bc
 
 bb.an:                                            ; preds = %bb.al
-  %i.ce = call i32 @wc_SignatureVerify(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef %4, ptr noundef nonnull %i.e, i32 noundef %1, ptr noundef nonnull %0, i32 noundef 8368) #19 ; 2 uses
+  %i.ce = call i32 @wc_SignatureVerify(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef 25, ptr noundef nonnull %i.e, i32 noundef %1, ptr noundef nonnull %0, i32 noundef 8368) #19 ; 2 uses
   %.not222 = icmp eq i32 %i.ce, 0
   br i1 %.not222, label %bb.ap, label %bb.ao
 
@@ -1434,7 +1428,7 @@ bb.ao:                                            ; preds = %bb.an
 
 bb.ap:                                            ; preds = %bb.an
   store i32 512, ptr %i.a, align 4, !tbaa !19
-  %i.ci = call i32 @wc_SignatureGenerate(i32 noundef 6, i32 noundef 3, ptr noundef nonnull %i.b, i32 noundef %4, ptr noundef nonnull %i.e, ptr noundef nonnull %i.a, ptr noundef nonnull %0, i32 noundef 8368, ptr noundef nonnull %2) #19 ; 2 uses
+  %i.ci = call i32 @wc_SignatureGenerate(i32 noundef 6, i32 noundef 3, ptr noundef nonnull %i.b, i32 noundef 25, ptr noundef nonnull %i.e, ptr noundef nonnull %i.a, ptr noundef nonnull %0, i32 noundef 8368, ptr noundef nonnull %2) #19 ; 2 uses
   %.not223 = icmp eq i32 %i.ci, 0
   br i1 %.not223, label %bb.ar, label %bb.aq
 
@@ -1446,7 +1440,7 @@ bb.aq:                                            ; preds = %bb.ap
   br label %bb.bc
 
 bb.ar:                                            ; preds = %bb.ap
-  %i.cm = call i32 @wc_SignatureVerify(i32 noundef 6, i32 noundef 3, ptr noundef nonnull %i.b, i32 noundef %4, ptr noundef nonnull %i.e, i32 noundef %1, ptr noundef nonnull %0, i32 noundef 8368) #19 ; 2 uses
+  %i.cm = call i32 @wc_SignatureVerify(i32 noundef 6, i32 noundef 3, ptr noundef nonnull %i.b, i32 noundef 25, ptr noundef nonnull %i.e, i32 noundef %1, ptr noundef nonnull %0, i32 noundef 8368) #19 ; 2 uses
   %.not224 = icmp eq i32 %i.cm, 0
   br i1 %.not224, label %bb.at, label %bb.as
 
@@ -1458,7 +1452,7 @@ bb.as:                                            ; preds = %bb.ar
   br label %bb.bc
 
 bb.at:                                            ; preds = %bb.ar
-  %i.cq = call i32 @wc_SignatureVerify(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef %4, ptr noundef nonnull %i.e, i32 noundef %1, ptr noundef nonnull %0, i32 noundef 8368) #19
+  %i.cq = call i32 @wc_SignatureVerify(i32 noundef 6, i32 noundef 2, ptr noundef nonnull %i.b, i32 noundef 25, ptr noundef nonnull %i.e, i32 noundef %1, ptr noundef nonnull %0, i32 noundef 8368) #19
   %i.cr = icmp eq i32 %i.cq, 0
   br i1 %i.cr, label %bb.bc, label %bb.au
 
@@ -1861,7 +1855,7 @@ declare i32 @wc_PKCS12_PBKDF_ex(ptr noundef, ptr noundef, i32 noundef, ptr nound
 ; Function Attrs: nounwind uwtable
 define dso_local range(i32 -741605510, 1) i32 @pbkdf2_test() local_unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [17 x i8], align 16               ; 7 uses
+  %i.a = alloca [17 x i8], align 16               ; 6 uses
   %i.b = alloca [8 x i8], align 8                 ; 5 uses
   %i.c = alloca [64 x i8], align 16               ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
@@ -1869,9 +1863,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #19
   store i64 489594237102217080, ptr %i.b, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #19
-  %0 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #20
-  %1 = trunc i64 %0 to i32
-  %i.d = call i32 @wc_PBKDF2_ex(ptr noundef nonnull %i.c, ptr noundef nonnull %i.a, i32 noundef %1, ptr noundef nonnull %i.b, i32 noundef 8, i32 noundef 2048, i32 noundef 24, i32 noundef 6, ptr noundef null, i32 noundef -2) #19 ; 2 uses
+  %i.d = call i32 @wc_PBKDF2_ex(ptr noundef nonnull %i.c, ptr noundef nonnull %i.a, i32 noundef 16, ptr noundef nonnull %i.b, i32 noundef 8, i32 noundef 2048, i32 noundef 24, i32 noundef 6, ptr noundef null, i32 noundef -2) #19 ; 2 uses
   %.not = icmp eq i32 %i.d, 0
   br i1 %.not, label %bb.c, label %bb.b
 
@@ -1979,7 +1971,7 @@ declare i32 @wc_PBKDF_max_iterations_get() local_unnamed_addr #2
 ; Function Attrs: nounwind uwtable
 define dso_local i32 @pbkdf1_test() local_unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [9 x i8], align 1                 ; 5 uses
+  %i.a = alloca [9 x i8], align 1                 ; 4 uses
   %i.b = alloca [8 x i8], align 8                 ; 4 uses
   %i.c = alloca [16 x i8], align 16               ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
@@ -1987,9 +1979,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #19
   store i64 489594237102217080, ptr %i.b, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #19
-  %0 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #20
-  %1 = trunc i64 %0 to i32
-  %i.d = call i32 @wc_PBKDF1_ex(ptr noundef nonnull %i.c, i32 noundef 16, ptr noundef null, i32 noundef 0, ptr noundef nonnull %i.a, i32 noundef %1, ptr noundef nonnull %i.b, i32 noundef 8, i32 noundef 1000, i32 noundef 4, ptr noundef null) #19 ; 2 uses
+  %i.d = call i32 @wc_PBKDF1_ex(ptr noundef nonnull %i.c, i32 noundef 16, ptr noundef null, i32 noundef 0, ptr noundef nonnull %i.a, i32 noundef 8, ptr noundef nonnull %i.b, i32 noundef 8, i32 noundef 1000, i32 noundef 4, ptr noundef null) #19 ; 2 uses
   %.not = icmp eq i32 %i.d, 0
   br i1 %.not, label %bb.b, label %bb.c
 

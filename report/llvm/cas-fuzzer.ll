@@ -149,12 +149,12 @@ bb.a:
   %23 = alloca %"class.llvm::Error", align 8      ; 5 uses
   %24 = alloca %class.anon.28, align 1            ; 3 uses
   %25 = alloca %"class.llvm::Expected", align 8   ; 12 uses
-  %i.b = alloca [27 x i8], align 16               ; 5 uses
+  %i.b = alloca [27 x i8], align 16               ; 4 uses
   %26 = alloca %"class.llvm::Expected.21", align 8 ; 9 uses
-  %i.c = alloca [18 x i8], align 16               ; 5 uses
+  %i.c = alloca [18 x i8], align 16               ; 4 uses
   %27 = alloca %"class.llvm::Expected.21", align 8 ; 8 uses
   %28 = alloca [1 x %"class.llvm::cas::ObjectRef"], align 8 ; 4 uses
-  %i.d = alloca [19 x i8], align 16               ; 5 uses
+  %i.d = alloca [19 x i8], align 16               ; 4 uses
   %29 = alloca %"class.llvm::Expected.21", align 8 ; 7 uses
   %30 = alloca [2 x %"class.llvm::cas::ObjectRef"], align 8 ; 5 uses
   %31 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
@@ -242,11 +242,10 @@ _ZNSt10unique_ptrIN4llvm3cas11ActionCacheESt14default_deleteIS2_EEaSEOS5_.exit.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #17
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(27) %i.b, ptr noundef nonnull align 16 dereferenceable(27) @__const._ZN12_GLOBAL__N_120createAndPopulateCASEN4llvm9StringRefERSt10unique_ptrINS0_3cas11ObjectStoreESt14default_deleteIS4_EERS2_INS3_11ActionCacheES5_IS9_EE.LeafData, i64 27, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %26) #17
-  %48 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.b) #17
   %i.ab = load ptr, ptr %i.y, align 8, !tbaa !29
   %i.ac = getelementptr inbounds nuw i8, ptr %i.ab, i64 8
   %i.ad = load ptr, ptr %i.ac, align 8
-  call void %i.ad(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.21") align 8 %26, ptr noundef nonnull align 8 dereferenceable(16) %i.y, ptr null, i64 0, ptr nonnull %i.b, i64 %48) #17, !inline_history !81
+  call void %i.ad(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.21") align 8 %26, ptr noundef nonnull align 8 dereferenceable(16) %i.y, ptr null, i64 0, ptr nonnull %i.b, i64 26) #17, !inline_history !81
   %i.ae = getelementptr inbounds nuw i8, ptr %26, i64 8 ; 2 uses
   %i.af = load i8, ptr %i.ae, align 8
   %i.ag = trunc i8 %i.af to i1
@@ -285,11 +284,10 @@ bb.f:                                             ; preds = %_ZNSt10unique_ptrIN
   call void @llvm.lifetime.start.p0(ptr nonnull %28) #17
   %i.ao = load i64, ptr %26, align 8
   store i64 %i.ao, ptr %28, align 8
-  %49 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.c) #17
   %i.ap = load ptr, ptr %i.y, align 8, !tbaa !29
   %i.aq = getelementptr inbounds nuw i8, ptr %i.ap, i64 8
   %i.ar = load ptr, ptr %i.aq, align 8
-  call void %i.ar(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.21") align 8 %27, ptr noundef nonnull align 8 dereferenceable(16) %i.y, ptr nonnull %28, i64 1, ptr nonnull %i.c, i64 %49) #17, !inline_history !81
+  call void %i.ar(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.21") align 8 %27, ptr noundef nonnull align 8 dereferenceable(16) %i.y, ptr nonnull %28, i64 1, ptr nonnull %i.c, i64 17) #17, !inline_history !81
   call void @llvm.lifetime.end.p0(ptr nonnull %28) #17
   %i.as = getelementptr inbounds nuw i8, ptr %27, i64 8 ; 2 uses
   %i.at = load i8, ptr %i.as, align 8
@@ -332,11 +330,10 @@ bb.h:                                             ; preds = %bb.f
   %i.bd = getelementptr inbounds nuw i8, ptr %30, i64 8
   %i.be = load i64, ptr %27, align 8
   store i64 %i.be, ptr %i.bd, align 8
-  %50 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.d) #17
   %i.bf = load ptr, ptr %i.y, align 8, !tbaa !29
   %i.bg = getelementptr inbounds nuw i8, ptr %i.bf, i64 8
   %i.bh = load ptr, ptr %i.bg, align 8
-  call void %i.bh(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.21") align 8 %29, ptr noundef nonnull align 8 dereferenceable(16) %i.y, ptr nonnull %30, i64 2, ptr nonnull %i.d, i64 %50) #17, !inline_history !81
+  call void %i.bh(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.21") align 8 %29, ptr noundef nonnull align 8 dereferenceable(16) %i.y, ptr nonnull %30, i64 2, ptr nonnull %i.d, i64 18) #17, !inline_history !81
   call void @llvm.lifetime.end.p0(ptr nonnull %30) #17
   %i.bi = getelementptr inbounds nuw i8, ptr %29, i64 8 ; 2 uses
   %i.bj = load i8, ptr %i.bi, align 8
@@ -739,17 +736,16 @@ bb.a:
   %4 = alloca %"class.llvm::Error", align 8       ; 3 uses
   %5 = alloca %"class.llvm::Error", align 8       ; 5 uses
   %6 = alloca %class.anon.28, align 1             ; 3 uses
-  %i.a = alloca [21 x i8], align 16               ; 5 uses
+  %i.a = alloca [21 x i8], align 16               ; 4 uses
   %7 = alloca %"class.llvm::Expected.21", align 8 ; 7 uses
   %8 = alloca %"class.llvm::Error", align 8       ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #17
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(21) %i.a, ptr noundef nonnull align 16 dereferenceable(21) @__const._ZN12_GLOBAL__N_111exerciseCASERN4llvm3cas11ObjectStoreE.NewData, i64 21, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #17
-  %9 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #17
   %i.b = load ptr, ptr %0, align 8, !tbaa !29
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %i.d = load ptr, ptr %i.c, align 8
-  call void %i.d(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.21") align 8 %7, ptr noundef nonnull align 8 dereferenceable(16) %0, ptr null, i64 0, ptr nonnull %i.a, i64 %9) #17
+  call void %i.d(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.21") align 8 %7, ptr noundef nonnull align 8 dereferenceable(16) %0, ptr null, i64 0, ptr nonnull %i.a, i64 20) #17
   %i.e = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
   %i.f = load i8, ptr %i.e, align 8
   %i.g = trunc i8 %i.f to i1

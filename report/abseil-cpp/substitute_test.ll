@@ -204,7 +204,7 @@ begin_hunk_0
 @.str.184 = private unnamed_addr constant [2 x i8] c":\00", align 1
 @.str.185 = private unnamed_addr constant [112 x i8] c"Test can not provide both TearDownTestSuite and TearDownTestCase, please make sure there is only one present at\00", align 1
 @llvm.global_ctors = appending global [1 x { i32, ptr, ptr }] [{ i32, ptr, ptr } { i32 65535, ptr @_GLOBAL__sub_I_substitute_test.cc, ptr null }]
-@str = private unnamed_addr constant [16 x i8] c"print me too\00\00\00\00", align 1
+@str = private unnamed_addr constant [16 x i8] c"print me too\00\00\00\00", align 16
 
 declare noundef ptr @_ZN7testing8internal23MakeAndRegisterTestInfoENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKcS8_S8_NS0_12CodeLocationEPKvPFvvESD_PNS0_15TestFactoryBaseE(ptr noundef align 8, ptr noundef, ptr noundef, ptr noundef, ptr noundef align 8, ptr noundef, ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #0
 
@@ -501,7 +501,7 @@ bb.a:
   %90 = alloca %"class.testing::AssertionResult", align 8 ; 9 uses
   %91 = alloca %"class.testing::Message", align 8 ; 7 uses
   %92 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
-  %i.c = alloca [16 x i8], align 16               ; 6 uses
+  %i.c = alloca [16 x i8], align 16               ; 5 uses
   %93 = alloca %"class.std::__cxx11::basic_string", align 8 ; 13 uses
   %94 = alloca %"class.testing::AssertionResult", align 8 ; 9 uses
   %95 = alloca %"class.testing::Message", align 8 ; 7 uses
@@ -904,9 +904,8 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 bb.ex:                                            ; preds = %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i734, %bb.ev
   call void @llvm.lifetime.end.p0(ptr nonnull %90) #20
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #20
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.c, ptr noundef nonnull align 1 dereferenceable(16) @str, i64 noundef 16, i1 false) #20
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.c, ptr noundef nonnull align 16 dereferenceable(16) @str, i64 noundef 16, i1 false) #20
   call void @llvm.lifetime.start.p0(ptr nonnull %93) #20
-  %169 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.c) #20
   call void @llvm.experimental.noalias.scope.decl(metadata !265)
   %i.wq = getelementptr inbounds nuw i8, ptr %93, i64 16 ; 10 uses
   store ptr %i.wq, ptr %93, align 8, !tbaa !27, !alias.scope !265
@@ -914,7 +913,7 @@ bb.ex:                                            ; preds = %_ZNKSt14default_del
   store i64 0, ptr %i.wr, align 8, !tbaa !29, !alias.scope !265
   store i8 0, ptr %i.wq, align 8, !tbaa !30, !alias.scope !265
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #20, !noalias !265
-  store i64 %169, ptr %16, align 16, !noalias !265
+  store i64 12, ptr %16, align 16, !noalias !265
   %i.ws = getelementptr inbounds nuw i8, ptr %16, i64 8
   store ptr %i.c, ptr %i.ws, align 8, !noalias !265
   invoke void @_ZN4absl12lts_2026052619substitute_internal24SubstituteAndAppendArrayEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt17basic_string_viewIcS5_EPKSA_m(ptr noundef nonnull align 8 %93, i64 2, ptr nonnull @.str.36, ptr noundef nonnull %16, i64 noundef 1)

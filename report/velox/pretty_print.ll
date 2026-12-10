@@ -204,8 +204,8 @@ bb.a:
   %129 = alloca %"struct.std::array", align 1     ; 5 uses
   %130 = alloca %"class.std::allocator", align 1  ; 4 uses
   %131 = alloca %"class.arrow::Status", align 8   ; 10 uses
-  %i.d = alloca [5 x i8], align 1                 ; 5 uses
-  %i.e = alloca [6 x i8], align 1                 ; 5 uses
+  %i.d = alloca [5 x i8], align 1                 ; 4 uses
+  %i.e = alloca [6 x i8], align 1                 ; 4 uses
   %132 = alloca %"class.std::allocator", align 1  ; 4 uses
   %133 = alloca %"class.arrow::Status", align 8   ; 10 uses
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 183 uses
@@ -608,9 +608,8 @@ _ZN5arrow12_GLOBAL__N_113PrettyPrinter18IndentAfterNewlineEv.exit47.i.i.i.i.i: ;
 bb.aa:                                            ; preds = %_ZN5arrow12_GLOBAL__N_113PrettyPrinter18IndentAfterNewlineEv.exit47.i.i.i.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #18, !noalias !893
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %i.d, ptr noundef nonnull align 1 dereferenceable(5) @__const._ZN5arrow8internal15StringFormatterINS_11BooleanTypeEvEclIRZNS_12_GLOBAL__N_112ArrayPrinter20WritePrimitiveValuesINS_12BooleanArrayES3_EENS_6StatusERKT_PT0_EUlSt17basic_string_viewIcSt11char_traitsIcEEE_EEDTclclsr3stdE7declvalISA_EEtlSI_EEEbOSA_.string, i64 5, i1 false), !noalias !893
-  %134 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.d) #18, !noalias !893
   %.val2.val.i.i.i.i.i.i.i = load ptr, ptr %i.ax, align 8, !tbaa !95, !noalias !893
-  %i.gd = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %.val2.val.i.i.i.i.i.i.i, ptr noundef nonnull %i.d, i64 noundef %134)
+  %i.gd = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %.val2.val.i.i.i.i.i.i.i, ptr noundef nonnull %i.d, i64 noundef 4)
           to label %.noexc26.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !893 ; 0 uses
 
 .noexc26.i:                                       ; preds = %bb.aa
@@ -620,9 +619,8 @@ bb.aa:                                            ; preds = %_ZN5arrow12_GLOBAL_
 bb.ab:                                            ; preds = %_ZN5arrow12_GLOBAL__N_113PrettyPrinter18IndentAfterNewlineEv.exit47.i.i.i.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #18, !noalias !893
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.e, ptr noundef nonnull align 1 dereferenceable(6) @__const._ZN5arrow8internal15StringFormatterINS_11BooleanTypeEvEclIRZNS_12_GLOBAL__N_112ArrayPrinter20WritePrimitiveValuesINS_12BooleanArrayES3_EENS_6StatusERKT_PT0_EUlSt17basic_string_viewIcSt11char_traitsIcEEE_EEDTclclsr3stdE7declvalISA_EEtlSI_EEEbOSA_.string.16, i64 6, i1 false), !noalias !893
-  %135 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.e) #18, !noalias !893
   %.val.val.i.i.i.i.i.i.i = load ptr, ptr %i.ax, align 8, !tbaa !95, !noalias !893
-  %i.ge = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %.val.val.i.i.i.i.i.i.i, ptr noundef nonnull %i.e, i64 noundef %135)
+  %i.ge = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %.val.val.i.i.i.i.i.i.i, ptr noundef nonnull %i.e, i64 noundef 5)
           to label %.noexc27.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !893 ; 0 uses
 
 .noexc27.i:                                       ; preds = %bb.ab

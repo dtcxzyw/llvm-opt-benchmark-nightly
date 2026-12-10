@@ -202,7 +202,7 @@ declare noundef i32 @_Z16getHexxagonIndexii(i32 noundef, i32 noundef) local_unna
 ; Function Attrs: mustprogress norecurse uwtable
 define dso_local noundef i32 @main(i32 noundef %0, ptr nofree noundef readnone captures(none) %1) local_unnamed_addr #6 personality ptr @__gxx_personality_v0 !guid !50 {
 bb.a:
-  %i.a = alloca [11 x i8], align 1                ; 52 uses
+  %i.a = alloca [11 x i8], align 1                ; 51 uses
   %2 = alloca %class.HexxagonMove, align 4        ; 7 uses
   %3 = alloca %class.HexxagonMove, align 4        ; 6 uses
   %puts = tail call i32 @puts(ptr nonnull dereferenceable(1) @str.51) ; 0 uses
@@ -222,44 +222,35 @@ bb.b:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 1 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #17
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(11) %i.a, ptr noundef nonnull align 1 dereferenceable(11) @__const.main.tmp, i64 11, i1 false)
-  %4 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #18 ; 2 uses
-  %5 = and i64 %4, 4294967295
-  %.not = icmp eq i64 %5, 0
-  br i1 %.not, label %.thread, label %6
-
-6:                                                ; preds = %bb.b
-  %7 = shl i64 %4, 32
-  %sext = add i64 %7, -4294967296
-  %8 = ashr exact i64 %sext, 32
-  %9 = getelementptr inbounds i8, ptr %i.a, i64 %8 ; 2 uses
-  %10 = load i8, ptr %9, align 1, !tbaa !37
-  %11 = icmp eq i8 %10, 32
-  br i1 %11, label %bb.d, label %.thread
+  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 9 ; 2 uses
+  %5 = load i8, ptr %4, align 1, !tbaa !37
+  %.not = icmp eq i8 %5, 32
+  br i1 %.not, label %bb.d, label %.thread
 
 bb.c:                                             ; preds = %bb.a
   %i.h = landingpad { ptr, i32 }
           cleanup
-  tail call void @_ZdlPvm(ptr noundef nonnull %i.b, i64 noundef 24) #19
+  tail call void @_ZdlPvm(ptr noundef nonnull %i.b, i64 noundef 24) #18
   br label %bb.cv
 
-bb.d:                                             ; preds = %6
-  store i8 0, ptr %9, align 1, !tbaa !37
+bb.d:                                             ; preds = %bb.b
+  store i8 0, ptr %4, align 1, !tbaa !37
   %.pre = load i8, ptr %i.a, align 1, !tbaa !37
   %i.i = icmp eq i8 %.pre, 0
   br i1 %i.i, label %.loopexit, label %.thread
 
-.thread:                                          ; preds = %bb.b, %6, %bb.d
-  %i.j = call i32 @strcasecmp(ptr noundef nonnull @.str.56, ptr noundef nonnull %i.a) #18
+.thread:                                          ; preds = %bb.b, %bb.d
+  %i.j = call i32 @strcasecmp(ptr noundef nonnull @.str.56, ptr noundef nonnull %i.a) #19
   %.not192 = icmp eq i32 %i.j, 0
   br i1 %.not192, label %.loopexit, label %bb.e
 
 bb.e:                                             ; preds = %.thread
-  %i.k = call i32 @strcasecmp(ptr noundef nonnull @.str.57, ptr noundef nonnull %i.a) #18
+  %i.k = call i32 @strcasecmp(ptr noundef nonnull @.str.57, ptr noundef nonnull %i.a) #19
   %.not193 = icmp eq i32 %i.k, 0
   br i1 %.not193, label %.loopexit, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.l = call i32 @strcasecmp(ptr noundef nonnull @.str.58, ptr noundef nonnull %i.a) #18
+  %i.l = call i32 @strcasecmp(ptr noundef nonnull @.str.58, ptr noundef nonnull %i.a) #19
   %.not194 = icmp eq i32 %i.l, 0
   br i1 %.not194, label %bb.g, label %bb.h
 
@@ -268,7 +259,7 @@ bb.g:                                             ; preds = %bb.f
   br label %.loopexit
 
 bb.h:                                             ; preds = %bb.f
-  %i.m = call i32 @strcasecmp(ptr noundef nonnull @.str.59, ptr noundef nonnull %i.a) #18
+  %i.m = call i32 @strcasecmp(ptr noundef nonnull @.str.59, ptr noundef nonnull %i.a) #19
   %.not195 = icmp eq i32 %i.m, 0
   br i1 %.not195, label %bb.i, label %bb.j
 
@@ -277,7 +268,7 @@ bb.i:                                             ; preds = %bb.h
   br label %.loopexit
 
 bb.j:                                             ; preds = %bb.h
-  %i.n = call i32 @strncasecmp(ptr noundef nonnull @.str.60, ptr noundef nonnull %i.a, i64 noundef 6) #18
+  %i.n = call i32 @strncasecmp(ptr noundef nonnull @.str.60, ptr noundef nonnull %i.a, i64 noundef 6) #19
   %.not196 = icmp eq i32 %i.n, 0
   br i1 %.not196, label %bb.k, label %bb.m
 
@@ -298,7 +289,7 @@ bb.l:                                             ; preds = %bb.k
   br label %.loopexit
 
 bb.m:                                             ; preds = %bb.j
-  %i.u = call i32 @strcasecmp(ptr noundef nonnull @.str.62, ptr noundef nonnull %i.a) #18
+  %i.u = call i32 @strcasecmp(ptr noundef nonnull @.str.62, ptr noundef nonnull %i.a) #19
   %.not198 = icmp eq i32 %i.u, 0
   br i1 %.not198, label %bb.n, label %bb.o
 
@@ -307,7 +298,7 @@ bb.n:                                             ; preds = %bb.m
   br label %.loopexit
 
 bb.o:                                             ; preds = %bb.m
-  %i.w = call i32 @strncasecmp(ptr noundef nonnull @.str.64, ptr noundef nonnull %i.a, i64 noundef 5) #18
+  %i.w = call i32 @strncasecmp(ptr noundef nonnull @.str.64, ptr noundef nonnull %i.a, i64 noundef 5) #19
   %.not199 = icmp eq i32 %i.w, 0
   br i1 %.not199, label %.preheader, label %bb.u
 
@@ -348,7 +339,7 @@ bb.t:                                             ; preds = %bb.q, %bb.r
   br label %.loopexit
 
 bb.u:                                             ; preds = %bb.o
-  %i.ae = call i32 @strcasecmp(ptr noundef nonnull @.str.66, ptr noundef nonnull %i.a) #18
+  %i.ae = call i32 @strcasecmp(ptr noundef nonnull @.str.66, ptr noundef nonnull %i.a) #19
   %.not205 = icmp eq i32 %i.ae, 0
   br i1 %.not205, label %bb.v, label %bb.w
 
@@ -357,7 +348,7 @@ bb.v:                                             ; preds = %bb.u
   br label %.loopexit
 
 bb.w:                                             ; preds = %bb.u
-  %i.ag = call i32 @strcasecmp(ptr noundef nonnull @.str.68, ptr noundef nonnull %i.a) #18
+  %i.ag = call i32 @strcasecmp(ptr noundef nonnull @.str.68, ptr noundef nonnull %i.a) #19
   %.not206 = icmp eq i32 %i.ag, 0
   br i1 %.not206, label %bb.x, label %bb.y
 
@@ -368,7 +359,7 @@ bb.x:                                             ; preds = %bb.w
   br label %.loopexit
 
 bb.y:                                             ; preds = %bb.w
-  %i.aj = call i32 @strcasecmp(ptr noundef nonnull @.str.69, ptr noundef nonnull %i.a) #18
+  %i.aj = call i32 @strcasecmp(ptr noundef nonnull @.str.69, ptr noundef nonnull %i.a) #19
   %.not207 = icmp eq i32 %i.aj, 0
   br i1 %.not207, label %bb.z, label %bb.ac
 
@@ -388,7 +379,7 @@ bb.ab:                                            ; preds = %bb.z
   br label %.loopexit
 
 bb.ac:                                            ; preds = %bb.y
-  %i.an = call i32 @strcasecmp(ptr noundef nonnull @.str.71, ptr noundef nonnull %i.a) #18
+  %i.an = call i32 @strcasecmp(ptr noundef nonnull @.str.71, ptr noundef nonnull %i.a) #19
   %.not210 = icmp eq i32 %i.an, 0
   br i1 %.not210, label %bb.ad, label %bb.ag
 
@@ -408,7 +399,7 @@ bb.af:                                            ; preds = %bb.ad
   br label %.loopexit
 
 bb.ag:                                            ; preds = %bb.ac
-  %i.ar = call i32 @strcasecmp(ptr noundef nonnull @.str.73, ptr noundef nonnull %i.a) #18
+  %i.ar = call i32 @strcasecmp(ptr noundef nonnull @.str.73, ptr noundef nonnull %i.a) #19
   %.not213 = icmp eq i32 %i.ar, 0
   br i1 %.not213, label %bb.ah, label %bb.ai
 
@@ -424,7 +415,7 @@ bb.ah:                                            ; preds = %bb.ag
   br label %.loopexit
 
 bb.ai:                                            ; preds = %bb.ag
-  %i.ay = call i32 @strncasecmp(ptr noundef nonnull @.str.74, ptr noundef nonnull %i.a, i64 noundef 5) #18
+  %i.ay = call i32 @strncasecmp(ptr noundef nonnull @.str.74, ptr noundef nonnull %i.a, i64 noundef 5) #19
   %.not215 = icmp eq i32 %i.ay, 0
   br i1 %.not215, label %bb.aj, label %bb.ao
 
@@ -457,7 +448,7 @@ bb.an:                                            ; preds = %bb.aj
   br label %.loopexit
 
 bb.ao:                                            ; preds = %bb.ai
-  %i.bd = call i32 @strcasecmp(ptr noundef nonnull @.str.79, ptr noundef nonnull %i.a) #18
+  %i.bd = call i32 @strcasecmp(ptr noundef nonnull @.str.79, ptr noundef nonnull %i.a) #19
   %.not220 = icmp eq i32 %i.bd, 0
   br i1 %.not220, label %bb.ap, label %bb.aq
 
@@ -466,7 +457,7 @@ bb.ap:                                            ; preds = %bb.ao
   br label %.loopexit
 
 bb.aq:                                            ; preds = %bb.ao
-  %i.be = call i32 @strncasecmp(ptr noundef nonnull @.str.81, ptr noundef nonnull %i.a, i64 noundef 5) #18
+  %i.be = call i32 @strncasecmp(ptr noundef nonnull @.str.81, ptr noundef nonnull %i.a, i64 noundef 5) #19
   %.not222 = icmp eq i32 %i.be, 0
   br i1 %.not222, label %bb.ar, label %bb.av
 
@@ -491,7 +482,7 @@ bb.au:                                            ; preds = %bb.ar
   br label %.loopexit
 
 bb.av:                                            ; preds = %bb.aq
-  %i.bh = call i32 @strcasecmp(ptr noundef nonnull @.str.85, ptr noundef nonnull %i.a) #18
+  %i.bh = call i32 @strcasecmp(ptr noundef nonnull @.str.85, ptr noundef nonnull %i.a) #19
   %.not226 = icmp eq i32 %i.bh, 0
   br i1 %.not226, label %bb.aw, label %bb.ax
 
@@ -500,7 +491,7 @@ bb.aw:                                            ; preds = %bb.av
   br label %.loopexit
 
 bb.ax:                                            ; preds = %bb.av
-  %i.bi = call i32 @strncasecmp(ptr noundef nonnull @.str.87, ptr noundef nonnull %i.a, i64 noundef 8) #18
+  %i.bi = call i32 @strncasecmp(ptr noundef nonnull @.str.87, ptr noundef nonnull %i.a, i64 noundef 8) #19
   %.not228 = icmp eq i32 %i.bi, 0
   br i1 %.not228, label %bb.ay, label %bb.bq
 
@@ -539,7 +530,7 @@ bb.bb:                                            ; preds = %bb.ba
 
 bb.bc:                                            ; preds = %bb.bb, %bb.ba
   tail call void @_ZN12HexxagonGameD2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %i.b) #17
-  tail call void @_ZdlPvm(ptr noundef nonnull %i.b, i64 noundef 24) #19
+  tail call void @_ZdlPvm(ptr noundef nonnull %i.b, i64 noundef 24) #18
   %i.bs = tail call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #16 ; 8 uses
   invoke void @_ZN12HexxagonGameC1Ev(ptr noundef nonnull align 8 dereferenceable(24) %i.bs)
           to label %bb.bd unwind label %bb.bf
@@ -567,7 +558,7 @@ bb.be:                                            ; preds = %bb.bd, %bb.bd
 bb.bf:                                            ; preds = %bb.bc
   %i.by = landingpad { ptr, i32 }
           cleanup
-  tail call void @_ZdlPvm(ptr noundef nonnull %i.bs, i64 noundef 24) #19
+  tail call void @_ZdlPvm(ptr noundef nonnull %i.bs, i64 noundef 24) #18
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #17
   br label %bb.cv
 
@@ -646,7 +637,7 @@ bb.bp:                                            ; preds = %bb.az, %bb.ba, %bb.
   br label %.loopexit
 
 bb.bq:                                            ; preds = %bb.ax
-  %i.cm = call i32 @strcasecmp(ptr noundef nonnull @.str.90, ptr noundef nonnull %i.a) #18
+  %i.cm = call i32 @strcasecmp(ptr noundef nonnull @.str.90, ptr noundef nonnull %i.a) #19
   %.not233 = icmp eq i32 %i.cm, 0
   br i1 %.not233, label %bb.br, label %bb.bs
 
@@ -655,23 +646,23 @@ bb.br:                                            ; preds = %bb.bq
   br label %.loopexit
 
 bb.bs:                                            ; preds = %bb.bq
-  %i.cn = call i32 @strncasecmp(ptr noundef nonnull @.str.91, ptr noundef nonnull %i.a, i64 noundef 5) #18
+  %i.cn = call i32 @strncasecmp(ptr noundef nonnull @.str.91, ptr noundef nonnull %i.a, i64 noundef 5) #19
   %.not235 = icmp eq i32 %i.cn, 0
   br i1 %.not235, label %bb.bu, label %bb.bt
 
 bb.bt:                                            ; preds = %bb.bs
-  %i.co = call i32 @strncasecmp(ptr noundef nonnull @.str.92, ptr noundef nonnull %i.a, i64 noundef 2) #18
+  %i.co = call i32 @strncasecmp(ptr noundef nonnull @.str.92, ptr noundef nonnull %i.a, i64 noundef 2) #19
   %.not236 = icmp eq i32 %i.co, 0
   br i1 %.not236, label %bb.bu, label %bb.ce
 
 bb.bu:                                            ; preds = %bb.bt, %bb.bs
-  %i.cp = call i32 @strncasecmp(ptr noundef nonnull @.str.92, ptr noundef nonnull %i.a, i64 noundef 2) #18
+  %i.cp = call i32 @strncasecmp(ptr noundef nonnull @.str.92, ptr noundef nonnull %i.a, i64 noundef 2) #19
   %.not237 = icmp eq i32 %i.cp, 0                 ; 4 uses
   %.sroa.gep288 = getelementptr inbounds nuw i8, ptr %i.a, i64 2
   %.sroa.gep289 = getelementptr inbounds nuw i8, ptr %i.a, i64 5 ; 2 uses
   %.0151.v.sroa.sel = select i1 %.not237, ptr %.sroa.gep288, ptr %.sroa.gep289 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #17
-  %i.cq = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0151.v.sroa.sel) #18
+  %i.cq = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0151.v.sroa.sel) #19
   %i.cr = trunc i64 %i.cq to i32
   switch i32 %i.cr, label %bb.cc [
     i32 5, label %.thread273
@@ -755,12 +746,12 @@ bb.cd:                                            ; preds = %bb.ca, %bb.bz, %bb.
   br label %.loopexit
 
 bb.ce:                                            ; preds = %bb.bt
-  %i.dp = call i32 @strcasecmp(ptr noundef nonnull @.str.96, ptr noundef nonnull %i.a) #18
+  %i.dp = call i32 @strcasecmp(ptr noundef nonnull @.str.96, ptr noundef nonnull %i.a) #19
   %.not245 = icmp eq i32 %i.dp, 0
   br i1 %.not245, label %bb.cg, label %bb.cf
 
 bb.cf:                                            ; preds = %bb.ce
-  %i.dq = call i32 @strcasecmp(ptr noundef nonnull @.str.97, ptr noundef nonnull %i.a) #18
+  %i.dq = call i32 @strcasecmp(ptr noundef nonnull @.str.97, ptr noundef nonnull %i.a) #19
   %.not246 = icmp eq i32 %i.dq, 0
   br i1 %.not246, label %bb.cg, label %bb.ch
 
@@ -769,22 +760,22 @@ bb.cg:                                            ; preds = %bb.cf, %bb.ce
   br label %.loopexit
 
 bb.ch:                                            ; preds = %bb.cf
-  %i.dr = call i32 @strncasecmp(ptr noundef nonnull @.str.98, ptr noundef nonnull %i.a, i64 noundef 6) #18
+  %i.dr = call i32 @strncasecmp(ptr noundef nonnull @.str.98, ptr noundef nonnull %i.a, i64 noundef 6) #19
   %.not248 = icmp eq i32 %i.dr, 0
   br i1 %.not248, label %bb.cj, label %bb.ci
 
 bb.ci:                                            ; preds = %bb.ch
-  %i.ds = call i32 @strncasecmp(ptr noundef nonnull @.str.99, ptr noundef nonnull %i.a, i64 noundef 2) #18
+  %i.ds = call i32 @strncasecmp(ptr noundef nonnull @.str.99, ptr noundef nonnull %i.a, i64 noundef 2) #19
   %.not249 = icmp eq i32 %i.ds, 0
   br i1 %.not249, label %bb.cj, label %bb.cr
 
 bb.cj:                                            ; preds = %bb.ci, %bb.ch
-  %i.dt = call i32 @strncasecmp(ptr noundef nonnull @.str.99, ptr noundef nonnull %i.a, i64 noundef 2) #18
+  %i.dt = call i32 @strncasecmp(ptr noundef nonnull @.str.99, ptr noundef nonnull %i.a, i64 noundef 2) #19
   %.not250 = icmp eq i32 %i.dt, 0
   %.0.v.sroa.sel.v.sroa.sel.v = select i1 %.not250, i64 2, i64 6
   %.0.v.sroa.sel.v.sroa.sel = getelementptr inbounds nuw i8, ptr %i.a, i64 %.0.v.sroa.sel.v.sroa.sel.v ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #17
-  %i.du = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0.v.sroa.sel.v.sroa.sel) #18
+  %i.du = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0.v.sroa.sel.v.sroa.sel) #19
   %i.dv = icmp eq i64 %i.du, 2
   br i1 %i.dv, label %bb.ck, label %bb.cp
 
@@ -831,12 +822,12 @@ bb.cq:                                            ; preds = %bb.co, %bb.cm, %bb.
   br label %.loopexit
 
 bb.cr:                                            ; preds = %bb.ci
-  %i.eg = call i32 @strcasecmp(ptr noundef nonnull @.str.102, ptr noundef nonnull %i.a) #18
+  %i.eg = call i32 @strcasecmp(ptr noundef nonnull @.str.102, ptr noundef nonnull %i.a) #19
   %.not258 = icmp eq i32 %i.eg, 0
   br i1 %.not258, label %bb.ct, label %bb.cs
 
 bb.cs:                                            ; preds = %bb.cr
-  %i.eh = call i32 @strcasecmp(ptr noundef nonnull @.str.103, ptr noundef nonnull %i.a) #18
+  %i.eh = call i32 @strcasecmp(ptr noundef nonnull @.str.103, ptr noundef nonnull %i.a) #19
   %.not259 = icmp eq i32 %i.eh, 0
   br i1 %.not259, label %bb.ct, label %bb.cu
 
@@ -902,7 +893,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.c, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @_ZdlPvm(ptr noundef nonnull %i.b, i64 noundef 32) #19
+  tail call void @_ZdlPvm(ptr noundef nonnull %i.b, i64 noundef 32) #18
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
@@ -966,8 +957,8 @@ attributes #14 = { cold nofree noreturn }
 attributes #15 = { nofree nounwind }
 attributes #16 = { builtin allocsize(0) }
 attributes #17 = { nounwind }
-attributes #18 = { nounwind willreturn memory(read) }
-attributes #19 = { builtin nounwind }
+attributes #18 = { builtin nounwind }
+attributes #19 = { nounwind willreturn memory(read) }
 attributes #20 = { noreturn nounwind }
 
 !llvm.module.flags = !{!0, !1, !2}

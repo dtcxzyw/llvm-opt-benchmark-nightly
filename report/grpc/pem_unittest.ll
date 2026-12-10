@@ -202,7 +202,7 @@ declare ptr @llvm.invariant.start.p0(i64 immarg, ptr captures(none)) #1
 ; Function Attrs: mustprogress uwtable
 define hidden void @_ZN4bssl34PEMTokenizerTest_BasicParsing_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = alloca [94 x i8], align 16               ; 6 uses
+  %i.a = alloca [94 x i8], align 16               ; 5 uses
   %1 = alloca %"class.std::vector", align 8       ; 11 uses
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %3 = alloca %"class.bssl::PEMTokenizer", align 8 ; 12 uses
@@ -222,7 +222,6 @@ bb.a:
   %17 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(94) %i.a, ptr noundef nonnull align 16 dereferenceable(94) @__const._ZN4bssl34PEMTokenizerTest_BasicParsing_Test8TestBodyEv.data, i64 94, i1 false)
-  %18 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false), !tbaa !28
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #16
@@ -252,7 +251,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE9push_backEOS5_.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #16
-  invoke void @_ZN4bssl12PEMTokenizerC1ESt17basic_string_viewIcSt11char_traitsIcEERKSt6vectorINSt7__cxx1112basic_stringIcS3_SaIcEEESaIS9_EE(ptr noundef nonnull align 8 dereferenceable(112) %3, i64 %18, ptr nonnull %i.a, ptr noundef nonnull align 8 dereferenceable(24) %1)
+  invoke void @_ZN4bssl12PEMTokenizerC1ESt17basic_string_viewIcSt11char_traitsIcEERKSt6vectorINSt7__cxx1112basic_stringIcS3_SaIcEEESaIS9_EE(ptr noundef nonnull align 8 dereferenceable(112) %3, i64 93, ptr nonnull %i.a, ptr noundef nonnull align 8 dereferenceable(24) %1)
           to label %bb.b unwind label %bb.e
 
 bb.b:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
@@ -655,7 +654,7 @@ _ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE
 ; Function Attrs: mustprogress uwtable
 define hidden void @_ZN4bssl45PEMTokenizerTest_CarriageReturnLineFeeds_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = alloca [97 x i8], align 16               ; 6 uses
+  %i.a = alloca [97 x i8], align 16               ; 5 uses
   %1 = alloca %"class.std::vector", align 8       ; 11 uses
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %3 = alloca %"class.bssl::PEMTokenizer", align 8 ; 12 uses
@@ -675,7 +674,6 @@ bb.a:
   %17 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(97) %i.a, ptr noundef nonnull align 16 dereferenceable(97) @__const._ZN4bssl45PEMTokenizerTest_CarriageReturnLineFeeds_Test8TestBodyEv.data, i64 97, i1 false)
-  %18 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false), !tbaa !28
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #16
@@ -705,7 +703,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE9push_backEOS5_.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #16
-  invoke void @_ZN4bssl12PEMTokenizerC1ESt17basic_string_viewIcSt11char_traitsIcEERKSt6vectorINSt7__cxx1112basic_stringIcS3_SaIcEEESaIS9_EE(ptr noundef nonnull align 8 dereferenceable(112) %3, i64 %18, ptr nonnull %i.a, ptr noundef nonnull align 8 dereferenceable(24) %1)
+  invoke void @_ZN4bssl12PEMTokenizerC1ESt17basic_string_viewIcSt11char_traitsIcEERKSt6vectorINSt7__cxx1112basic_stringIcS3_SaIcEEESaIS9_EE(ptr noundef nonnull align 8 dereferenceable(112) %3, i64 96, ptr nonnull %i.a, ptr noundef nonnull align 8 dereferenceable(24) %1)
           to label %bb.b unwind label %bb.e
 
 bb.b:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
@@ -1108,7 +1106,7 @@ bb.bl:                                            ; preds = %bb.bk, %_ZNSt7__cxx
 ; Function Attrs: mustprogress uwtable
 define hidden void @_ZN4bssl42PEMTokenizerTest_NoAcceptedBlockTypes_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = alloca [98 x i8], align 16               ; 6 uses
+  %i.a = alloca [98 x i8], align 16               ; 5 uses
   %1 = alloca %"class.std::vector", align 8       ; 11 uses
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %3 = alloca %"class.bssl::PEMTokenizer", align 8 ; 7 uses
@@ -1118,7 +1116,6 @@ bb.a:
   %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(98) %i.a, ptr noundef nonnull align 16 dereferenceable(98) @__const._ZN4bssl42PEMTokenizerTest_NoAcceptedBlockTypes_Test8TestBodyEv.data, i64 98, i1 false)
-  %8 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false), !tbaa !28
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #16
@@ -1148,7 +1145,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE9push_backEOS5_.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #16
-  invoke void @_ZN4bssl12PEMTokenizerC1ESt17basic_string_viewIcSt11char_traitsIcEERKSt6vectorINSt7__cxx1112basic_stringIcS3_SaIcEEESaIS9_EE(ptr noundef nonnull align 8 dereferenceable(112) %3, i64 %8, ptr nonnull %i.a, ptr noundef nonnull align 8 dereferenceable(24) %1)
+  invoke void @_ZN4bssl12PEMTokenizerC1ESt17basic_string_viewIcSt11char_traitsIcEERKSt6vectorINSt7__cxx1112basic_stringIcS3_SaIcEEESaIS9_EE(ptr noundef nonnull align 8 dereferenceable(112) %3, i64 97, ptr nonnull %i.a, ptr noundef nonnull align 8 dereferenceable(24) %1)
           to label %bb.b unwind label %bb.e
 
 bb.b:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
@@ -1386,7 +1383,7 @@ bb.v:                                             ; preds = %bb.u, %_ZNSt7__cxx1
 ; Function Attrs: mustprogress uwtable
 define hidden void @_ZN4bssl48PEMTokenizerTest_MultipleAcceptedBlockTypes_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = alloca [143 x i8], align 16              ; 6 uses
+  %i.a = alloca [143 x i8], align 16              ; 5 uses
   %1 = alloca %"class.std::vector", align 8       ; 12 uses
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
@@ -1417,7 +1414,6 @@ bb.a:
   %28 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(143) %i.a, ptr noundef nonnull align 16 dereferenceable(143) @__const._ZN4bssl48PEMTokenizerTest_MultipleAcceptedBlockTypes_Test8TestBodyEv.data, i64 143, i1 false)
-  %29 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false), !tbaa !28
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #16
@@ -1503,7 +1499,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i85
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit87: ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE9push_backEOS5_.exit84, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE9push_backEOS5_.exit84.thread, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i85
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #16
-  invoke void @_ZN4bssl12PEMTokenizerC1ESt17basic_string_viewIcSt11char_traitsIcEERKSt6vectorINSt7__cxx1112basic_stringIcS3_SaIcEEESaIS9_EE(ptr noundef nonnull align 8 dereferenceable(112) %4, i64 %29, ptr nonnull %i.a, ptr noundef nonnull align 8 dereferenceable(24) %1)
+  invoke void @_ZN4bssl12PEMTokenizerC1ESt17basic_string_viewIcSt11char_traitsIcEERKSt6vectorINSt7__cxx1112basic_stringIcS3_SaIcEEESaIS9_EE(ptr noundef nonnull align 8 dereferenceable(112) %4, i64 142, ptr nonnull %i.a, ptr noundef nonnull align 8 dereferenceable(24) %1)
           to label %bb.e unwind label %bb.i
 
 bb.e:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit87
@@ -1906,7 +1902,7 @@ bb.de:                                            ; preds = %bb.dd, %_ZNSt7__cxx
 ; Function Attrs: mustprogress uwtable
 define hidden void @_ZN4bssl35PEMTokenizerTest_MissingFooter_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = alloca [134 x i8], align 16              ; 6 uses
+  %i.a = alloca [134 x i8], align 16              ; 5 uses
   %1 = alloca %"class.std::vector", align 8       ; 11 uses
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %3 = alloca %"class.bssl::PEMTokenizer", align 8 ; 12 uses
@@ -1926,7 +1922,6 @@ bb.a:
   %17 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(134) %i.a, ptr noundef nonnull align 16 dereferenceable(134) @__const._ZN4bssl35PEMTokenizerTest_MissingFooter_Test8TestBodyEv.data, i64 134, i1 false)
-  %18 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false), !tbaa !28
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #16
@@ -1956,7 +1951,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE9push_backEOS5_.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #16
-  invoke void @_ZN4bssl12PEMTokenizerC1ESt17basic_string_viewIcSt11char_traitsIcEERKSt6vectorINSt7__cxx1112basic_stringIcS3_SaIcEEESaIS9_EE(ptr noundef nonnull align 8 dereferenceable(112) %3, i64 %18, ptr nonnull %i.a, ptr noundef nonnull align 8 dereferenceable(24) %1)
+  invoke void @_ZN4bssl12PEMTokenizerC1ESt17basic_string_viewIcSt11char_traitsIcEERKSt6vectorINSt7__cxx1112basic_stringIcS3_SaIcEEESaIS9_EE(ptr noundef nonnull align 8 dereferenceable(112) %3, i64 133, ptr nonnull %i.a, ptr noundef nonnull align 8 dereferenceable(24) %1)
           to label %bb.b unwind label %bb.e
 
 bb.b:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
@@ -2359,7 +2354,7 @@ bb.bl:                                            ; preds = %bb.bk, %_ZNSt7__cxx
 ; Function Attrs: mustprogress uwtable
 define hidden void @_ZN4bssl36PEMTokenizerTest_NestedEncoding_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = alloca [218 x i8], align 16              ; 6 uses
+  %i.a = alloca [218 x i8], align 16              ; 5 uses
   %1 = alloca %"class.std::vector", align 8       ; 11 uses
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %3 = alloca %"class.bssl::PEMTokenizer", align 8 ; 12 uses
@@ -2379,7 +2374,6 @@ bb.a:
   %17 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(218) %i.a, ptr noundef nonnull align 16 dereferenceable(218) @__const._ZN4bssl36PEMTokenizerTest_NestedEncoding_Test8TestBodyEv.data, i64 218, i1 false)
-  %18 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false), !tbaa !28
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #16
@@ -2409,7 +2403,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE9push_backEOS5_.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #16
-  invoke void @_ZN4bssl12PEMTokenizerC1ESt17basic_string_viewIcSt11char_traitsIcEERKSt6vectorINSt7__cxx1112basic_stringIcS3_SaIcEEESaIS9_EE(ptr noundef nonnull align 8 dereferenceable(112) %3, i64 %18, ptr nonnull %i.a, ptr noundef nonnull align 8 dereferenceable(24) %1)
+  invoke void @_ZN4bssl12PEMTokenizerC1ESt17basic_string_viewIcSt11char_traitsIcEERKSt6vectorINSt7__cxx1112basic_stringIcS3_SaIcEEESaIS9_EE(ptr noundef nonnull align 8 dereferenceable(112) %3, i64 217, ptr nonnull %i.a, ptr noundef nonnull align 8 dereferenceable(24) %1)
           to label %bb.b unwind label %bb.e
 
 bb.b:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
@@ -2812,7 +2806,7 @@ bb.bl:                                            ; preds = %bb.bk, %_ZNSt7__cxx
 ; Function Attrs: mustprogress uwtable
 define hidden void @_ZN4bssl40PEMTokenizerTest_EmptyAcceptedTypes_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = alloca [72 x i8], align 16               ; 6 uses
+  %i.a = alloca [72 x i8], align 16               ; 5 uses
   %1 = alloca %"class.std::vector", align 8       ; 10 uses
   %2 = alloca %"class.bssl::PEMTokenizer", align 8 ; 7 uses
   %3 = alloca %"class.testing::AssertionResult", align 8 ; 7 uses
@@ -2821,11 +2815,10 @@ bb.a:
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(72) %i.a, ptr noundef nonnull align 16 dereferenceable(72) @.str.43, i64 72, i1 false)
-  %7 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false), !tbaa !28
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #16
-  invoke void @_ZN4bssl12PEMTokenizerC1ESt17basic_string_viewIcSt11char_traitsIcEERKSt6vectorINSt7__cxx1112basic_stringIcS3_SaIcEEESaIS9_EE(ptr noundef nonnull align 8 dereferenceable(112) %2, i64 %7, ptr nonnull %i.a, ptr noundef nonnull align 8 dereferenceable(24) %1)
+  invoke void @_ZN4bssl12PEMTokenizerC1ESt17basic_string_viewIcSt11char_traitsIcEERKSt6vectorINSt7__cxx1112basic_stringIcS3_SaIcEEESaIS9_EE(ptr noundef nonnull align 8 dereferenceable(112) %2, i64 71, ptr nonnull %i.a, ptr noundef nonnull align 8 dereferenceable(24) %1)
           to label %bb.b unwind label %bb.d
 
 bb.b:                                             ; preds = %bb.a
@@ -3044,7 +3037,7 @@ bb.t:                                             ; preds = %bb.s, %bb.d
 ; Function Attrs: mustprogress uwtable
 define hidden void @_ZN4bssl37PEMTokenizerTest_BlockWithHeader_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = alloca [227 x i8], align 16              ; 6 uses
+  %i.a = alloca [227 x i8], align 16              ; 5 uses
   %1 = alloca %"class.std::vector", align 8       ; 11 uses
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %3 = alloca %"class.bssl::PEMTokenizer", align 8 ; 12 uses
@@ -3064,7 +3057,6 @@ bb.a:
   %17 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(227) %i.a, ptr noundef nonnull align 16 dereferenceable(227) @__const._ZN4bssl37PEMTokenizerTest_BlockWithHeader_Test8TestBodyEv.data, i64 227, i1 false)
-  %18 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false), !tbaa !28
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #16
@@ -3094,7 +3086,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE9push_backEOS5_.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #16
-  invoke void @_ZN4bssl12PEMTokenizerC1ESt17basic_string_viewIcSt11char_traitsIcEERKSt6vectorINSt7__cxx1112basic_stringIcS3_SaIcEEESaIS9_EE(ptr noundef nonnull align 8 dereferenceable(112) %3, i64 %18, ptr nonnull %i.a, ptr noundef nonnull align 8 dereferenceable(24) %1)
+  invoke void @_ZN4bssl12PEMTokenizerC1ESt17basic_string_viewIcSt11char_traitsIcEERKSt6vectorINSt7__cxx1112basic_stringIcS3_SaIcEEESaIS9_EE(ptr noundef nonnull align 8 dereferenceable(112) %3, i64 226, ptr nonnull %i.a, ptr noundef nonnull align 8 dereferenceable(24) %1)
           to label %bb.b unwind label %bb.e
 
 bb.b:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
