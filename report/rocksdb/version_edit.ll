@@ -205,7 +205,7 @@ bb.a:
   %19 = alloca %"class.rocksdb::Slice", align 8   ; 6 uses
   %20 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %21 = alloca %"class.rocksdb::Slice", align 8   ; 6 uses
-  %22 = alloca %"struct.std::array", align 8      ; 6 uses
+  %22 = alloca %"struct.std::array", align 8      ; 5 uses
   %23 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %24 = alloca %"class.rocksdb::Slice", align 8   ; 6 uses
   %25 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
@@ -608,9 +608,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit321: ; preds = %bb
 
 bb.eq:                                            ; preds = %bb.dx, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit318
   call void @llvm.lifetime.start.p0(ptr nonnull %22) #30
-  %i.rd = getelementptr inbounds nuw i8, ptr %0, i64 288
+  %i.rd = getelementptr inbounds nuw i8, ptr %0, i64 288 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %22, ptr noundef nonnull align 8 dereferenceable(16) %i.rd, i64 16, i1 false), !tbaa.struct !201
-  %i.re = load i128, ptr %22, align 8
+  %i.re = load i128, ptr %i.rd, align 8
   %i.rf = icmp ne i128 %i.re, 0
   %i.rg = zext i1 %i.rf to i32
   %.not9.i.i.i.i.i = icmp eq i32 %i.rg, 0

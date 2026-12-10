@@ -204,7 +204,7 @@ bb.a:
   %3 = alloca %"class.boost::detail::lcast::optimized_src_stream.42", align 8 ; 6 uses
   %4 = alloca %"class.boost::detail::lcast::optimized_src_stream", align 8 ; 8 uses
   %5 = alloca %"class.boost::detail::lcast::optimized_src_stream", align 8 ; 8 uses
-  %i.a = alloca [6 x i8], align 1                 ; 7 uses
+  %i.a = alloca [6 x i8], align 1                 ; 6 uses
   %i.b = alloca ptr, align 8                      ; 5 uses
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
@@ -235,8 +235,7 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %6, i64 8
   store i64 0, ptr %i.f, align 8, !tbaa !53, !alias.scope !340
   store i8 0, ptr %i.e, align 8, !tbaa !27, !alias.scope !340
-  %23 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #33
-  %i.g = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %6, i64 noundef 0, i64 noundef 0, ptr noundef nonnull %i.a, i64 noundef %23)
+  %i.g = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %6, i64 noundef 0, i64 noundef 0, ptr noundef nonnull %i.a, i64 noundef 5)
           to label %_ZN5boost12lexical_castINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPcEET_RKT0_.exit unwind label %.body.i ; 0 uses
 
 .body.i:                                          ; preds = %bb.a
@@ -639,7 +638,7 @@ bb.a:
   %3 = alloca %"class.boost::detail::lcast::optimized_src_stream.55", align 8 ; 8 uses
   %4 = alloca %"class.boost::detail::lcast_put_unsigned.86", align 8 ; 7 uses
   %5 = alloca %"class.boost::detail::lcast::optimized_src_stream.85", align 8 ; 6 uses
-  %i.b = alloca [6 x i32], align 16               ; 8 uses
+  %i.b = alloca [6 x i32], align 16               ; 7 uses
   %6 = alloca %"class.std::__cxx11::basic_string.10", align 8 ; 11 uses
   %7 = alloca %"class.std::__cxx11::basic_string.10", align 8 ; 11 uses
   %8 = alloca %"class.std::__cxx11::basic_string.10", align 8 ; 10 uses
@@ -669,8 +668,7 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
   store i64 0, ptr %i.h, align 8, !tbaa !148, !alias.scope !402
   store i32 0, ptr %i.g, align 8, !tbaa !93, !alias.scope !402
-  %23 = call noundef i64 @wcslen(ptr noundef nonnull dereferenceable(4) %i.b) #37
-  %i.i = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE10_M_replaceEmmPKwm(ptr noundef nonnull align 8 dereferenceable(32) %6, i64 noundef 0, i64 noundef 0, ptr noundef nonnull %i.b, i64 noundef %23)
+  %i.i = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE10_M_replaceEmmPKwm(ptr noundef nonnull align 8 dereferenceable(32) %6, i64 noundef 0, i64 noundef 0, ptr noundef nonnull %i.b, i64 noundef 5)
           to label %_ZN5boost12lexical_castINSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEEEPwEET_RKT0_.exit unwind label %.body.i ; 0 uses
 
 .body.i:                                          ; preds = %bb.a
@@ -1073,7 +1071,7 @@ bb.a:
   %i.c = alloca i64, align 8                      ; 6 uses
   %i.d = alloca i64, align 8                      ; 6 uses
   %i.e = alloca i64, align 8                      ; 6 uses
-  %i.f = alloca [20 x i8], align 16               ; 19 uses
+  %i.f = alloca [20 x i8], align 16               ; 18 uses
   %i.g = alloca [20 x i8], align 16               ; 10 uses
   %i.h = alloca [20 x i8], align 16               ; 10 uses
   %1 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
@@ -1082,7 +1080,7 @@ bb.a:
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
-  %i.i = alloca [20 x i32], align 16              ; 11 uses
+  %i.i = alloca [20 x i32], align 16              ; 10 uses
   %7 = alloca %"class.std::__cxx11::basic_string.10", align 8 ; 11 uses
   %8 = alloca %"class.std::__cxx11::basic_string.10", align 8 ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #33
@@ -1092,14 +1090,12 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #33
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(20) %i.h, ptr noundef nonnull align 16 dereferenceable(20) @__const._Z27test_char_types_conversionsv.sc_arr, i64 20, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #33
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !474)
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 8 uses
   store ptr %i.j, ptr %1, align 8, !tbaa !50, !alias.scope !474
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   store i64 0, ptr %i.k, align 8, !tbaa !53, !alias.scope !474
   store i8 0, ptr %i.j, align 8, !tbaa !27, !alias.scope !474
-  %9 = call noundef i64 @strlen(ptr noundef nonnull align 1 dereferenceable(20) %i.f) #33, !noalias !474
-  %i.l = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %1, i64 noundef 0, i64 noundef 0, ptr noundef nonnull align 1 dereferenceable(20) %i.f, i64 noundef %9)
+  %i.l = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %1, i64 noundef 0, i64 noundef 0, ptr noundef nonnull align 1 dereferenceable(20) %i.f, i64 noundef 19)
           to label %_ZN5boost12lexical_castINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEA20_cEET_RKT0_.exit unwind label %.body.i ; 0 uses
 
 .body.i:                                          ; preds = %bb.a
@@ -1467,14 +1463,12 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit48: ; preds = %_ZN
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #33
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(80) %i.i, ptr noundef nonnull align 16 dereferenceable(80) @__const._Z27test_char_types_conversionsv.wc_arr, i64 80, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #33
-  call void @llvm.experimental.noalias.scope.decl(metadata !477)
   %i.eq = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 8 uses
   store ptr %i.eq, ptr %7, align 8, !tbaa !146, !alias.scope !477
   %i.er = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
   store i64 0, ptr %i.er, align 8, !tbaa !148, !alias.scope !477
   store i32 0, ptr %i.eq, align 8, !tbaa !93, !alias.scope !477
-  %10 = call noundef i64 @wcslen(ptr noundef nonnull align 4 dereferenceable(80) %i.i) #37, !noalias !477
-  %i.es = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE10_M_replaceEmmPKwm(ptr noundef nonnull align 8 dereferenceable(32) %7, i64 noundef 0, i64 noundef 0, ptr noundef nonnull align 4 dereferenceable(80) %i.i, i64 noundef %10)
+  %i.es = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE10_M_replaceEmmPKwm(ptr noundef nonnull align 8 dereferenceable(32) %7, i64 noundef 0, i64 noundef 0, ptr noundef nonnull align 4 dereferenceable(80) %i.i, i64 noundef 19)
           to label %_ZN5boost12lexical_castINSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEEEA20_wEET_RKT0_.exit unwind label %.body.i49 ; 0 uses
 
 .body.i49:                                        ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit48

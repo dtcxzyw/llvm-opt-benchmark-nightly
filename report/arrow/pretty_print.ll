@@ -204,8 +204,8 @@ bb.a:
   %99 = alloca %"class.arrow::Status", align 8    ; 10 uses
   %100 = alloca %"struct.std::array", align 1     ; 5 uses
   %101 = alloca %"class.arrow::Status", align 8   ; 10 uses
-  %i.d = alloca [5 x i8], align 1                 ; 5 uses
-  %i.e = alloca [6 x i8], align 1                 ; 5 uses
+  %i.d = alloca [5 x i8], align 1                 ; 4 uses
+  %i.e = alloca [6 x i8], align 1                 ; 4 uses
   %102 = alloca %"class.arrow::Status", align 8   ; 10 uses
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 185 uses
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !118  ; 2 uses
@@ -608,19 +608,18 @@ _ZN5arrow12_GLOBAL__N_113PrettyPrinter18IndentAfterNewlineEv.exit49.i.i.i.i.i: ;
 bb.w:                                             ; preds = %_ZN5arrow12_GLOBAL__N_113PrettyPrinter18IndentAfterNewlineEv.exit49.i.i.i.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #18, !noalias !819
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %i.d, ptr noundef nonnull align 1 dereferenceable(5) @__const._ZN5arrow8internal15StringFormatterINS_11BooleanTypeEvEclIRZNS_12_GLOBAL__N_112ArrayPrinter20WritePrimitiveValuesINS_12BooleanArrayES3_EENS_6StatusERKT_PT0_EUlSt17basic_string_viewIcSt11char_traitsIcEEE_EEDTclclsr3stdE7declvalISA_EEtlSI_EEEbOSA_.string, i64 5, i1 false), !noalias !819
-  %103 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.d) #18, !noalias !819 ; 3 uses
   %i.fw = load ptr, ptr %2, align 8, !tbaa !176, !noalias !819, !nonnull !141, !align !175
   %i.fx = getelementptr inbounds nuw i8, ptr %i.fw, i64 52
-  %i.fy = load i32, ptr %i.fx, align 4, !tbaa !106, !noalias !819
+  %i.fy = load i32, ptr %i.fx, align 4, !tbaa !106, !noalias !819 ; 2 uses
   %i.fz = load ptr, ptr %i.aq, align 8, !tbaa !113, !noalias !819
-  %i.ga = sext i32 %i.fy to i64                   ; 3 uses
-  %.sroa.speculated.i.i.i.i.i.i.i.i.i.i.i = call i64 @llvm.umin.i64(i64 %103, i64 %i.ga)
+  %i.ga = sext i32 %i.fy to i64                   ; 2 uses
+  %.sroa.speculated.i.i.i.i.i.i.i.i.i.i.i = call i64 @llvm.umin.i64(i64 %i.ga, i64 4)
   %i.gb = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %i.fz, ptr noundef nonnull %i.d, i64 noundef %.sroa.speculated.i.i.i.i.i.i.i.i.i.i.i)
           to label %.noexc29.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !819 ; 0 uses
 
 .noexc29.i:                                       ; preds = %bb.w
-  %104 = icmp ugt i64 %103, %i.ga
-  br i1 %104, label %bb.x, label %_ZZN5arrow12_GLOBAL__N_112ArrayPrinter20WritePrimitiveValuesINS_12BooleanArrayENS_8internal15StringFormatterINS_11BooleanTypeEvEEEENS_6StatusERKT_PT0_ENKUlSt17basic_string_viewIcSt11char_traitsIcEEE_clESH_.exit.i.i.i.i.i.i.i
+  %103 = icmp ult i32 %i.fy, 4
+  br i1 %103, label %bb.x, label %_ZZN5arrow12_GLOBAL__N_112ArrayPrinter20WritePrimitiveValuesINS_12BooleanArrayENS_8internal15StringFormatterINS_11BooleanTypeEvEEEENS_6StatusERKT_PT0_ENKUlSt17basic_string_viewIcSt11char_traitsIcEEE_clESH_.exit.i.i.i.i.i.i.i
 
 bb.x:                                             ; preds = %.noexc29.i
   %i.gc = load ptr, ptr %i.aq, align 8, !tbaa !113, !noalias !819 ; 2 uses
@@ -628,7 +627,7 @@ bb.x:                                             ; preds = %.noexc29.i
           to label %.noexc30.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !819 ; 0 uses
 
 .noexc30.i:                                       ; preds = %bb.x
-  %i.ge = sub nuw i64 %103, %i.ga
+  %i.ge = sub nuw nsw i64 4, %i.ga
   %i.gf = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSo9_M_insertImEERSoT_(ptr noundef nonnull align 8 dereferenceable(8) %i.gc, i64 noundef %i.ge)
           to label %.noexc31.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !819
 
@@ -643,19 +642,18 @@ _ZZN5arrow12_GLOBAL__N_112ArrayPrinter20WritePrimitiveValuesINS_12BooleanArrayEN
 bb.y:                                             ; preds = %_ZN5arrow12_GLOBAL__N_113PrettyPrinter18IndentAfterNewlineEv.exit49.i.i.i.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #18, !noalias !819
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.e, ptr noundef nonnull align 1 dereferenceable(6) @__const._ZN5arrow8internal15StringFormatterINS_11BooleanTypeEvEclIRZNS_12_GLOBAL__N_112ArrayPrinter20WritePrimitiveValuesINS_12BooleanArrayES3_EENS_6StatusERKT_PT0_EUlSt17basic_string_viewIcSt11char_traitsIcEEE_EEDTclclsr3stdE7declvalISA_EEtlSI_EEEbOSA_.string.16, i64 6, i1 false), !noalias !819
-  %105 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.e) #18, !noalias !819 ; 3 uses
   %i.gh = load ptr, ptr %2, align 8, !tbaa !176, !noalias !819, !nonnull !141, !align !175
   %i.gi = getelementptr inbounds nuw i8, ptr %i.gh, i64 52
-  %i.gj = load i32, ptr %i.gi, align 4, !tbaa !106, !noalias !819
+  %i.gj = load i32, ptr %i.gi, align 4, !tbaa !106, !noalias !819 ; 2 uses
   %i.gk = load ptr, ptr %i.aq, align 8, !tbaa !113, !noalias !819
-  %i.gl = sext i32 %i.gj to i64                   ; 3 uses
-  %.sroa.speculated.i.i.i.i3.i.i.i.i.i.i.i = call i64 @llvm.umin.i64(i64 %105, i64 %i.gl)
+  %i.gl = sext i32 %i.gj to i64                   ; 2 uses
+  %.sroa.speculated.i.i.i.i3.i.i.i.i.i.i.i = call i64 @llvm.umin.i64(i64 %i.gl, i64 5)
   %i.gm = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %i.gk, ptr noundef nonnull %i.e, i64 noundef %.sroa.speculated.i.i.i.i3.i.i.i.i.i.i.i)
           to label %.noexc33.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !819 ; 0 uses
 
 .noexc33.i:                                       ; preds = %bb.y
-  %106 = icmp ugt i64 %105, %i.gl
-  br i1 %106, label %bb.z, label %_ZZN5arrow12_GLOBAL__N_112ArrayPrinter20WritePrimitiveValuesINS_12BooleanArrayENS_8internal15StringFormatterINS_11BooleanTypeEvEEEENS_6StatusERKT_PT0_ENKUlSt17basic_string_viewIcSt11char_traitsIcEEE_clESH_.exit4.i.i.i.i.i.i.i
+  %104 = icmp ult i32 %i.gj, 5
+  br i1 %104, label %bb.z, label %_ZZN5arrow12_GLOBAL__N_112ArrayPrinter20WritePrimitiveValuesINS_12BooleanArrayENS_8internal15StringFormatterINS_11BooleanTypeEvEEEENS_6StatusERKT_PT0_ENKUlSt17basic_string_viewIcSt11char_traitsIcEEE_clESH_.exit4.i.i.i.i.i.i.i
 
 bb.z:                                             ; preds = %.noexc33.i
   %i.gn = load ptr, ptr %i.aq, align 8, !tbaa !113, !noalias !819 ; 2 uses
@@ -663,7 +661,7 @@ bb.z:                                             ; preds = %.noexc33.i
           to label %.noexc34.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !819 ; 0 uses
 
 .noexc34.i:                                       ; preds = %bb.z
-  %i.gp = sub nuw i64 %105, %i.gl
+  %i.gp = sub nuw nsw i64 5, %i.gl
   %i.gq = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSo9_M_insertImEERSoT_(ptr noundef nonnull align 8 dereferenceable(8) %i.gn, i64 noundef %i.gp)
           to label %.noexc35.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !819
 

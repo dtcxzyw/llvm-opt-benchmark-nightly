@@ -204,7 +204,7 @@ bb.a:
   %23 = alloca %"class.llvm::Expected.214", align 8 ; 7 uses
   %24 = alloca %"class.std::optional", align 8    ; 5 uses
   %i.c = alloca i8, align 1                       ; 4 uses
-  %i.d = alloca [13 x i8], align 1                ; 6 uses
+  %i.d = alloca [13 x i8], align 1                ; 5 uses
   %i.e = alloca i16, align 2                      ; 11 uses
   %25 = alloca %"class.llvm::WithColor", align 8  ; 5 uses
   %26 = alloca %"class.llvm::formatv_object.248", align 8 ; 11 uses
@@ -247,7 +247,6 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #22
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(13) %i.d, ptr noundef nonnull align 1 dereferenceable(13) @__const._ZL13dumpAttributeRN4llvm11raw_ostreamERKNS_8DWARFDieERKNS_14DWARFAttributeEjNS_13DIDumpOptionsE.BaseIndent, i64 13, i1 false)
-  %51 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.d) #22 ; 5 uses
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 10 uses
   %i.p = load ptr, ptr %i.o, align 8, !tbaa !201
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 27 uses
@@ -255,25 +254,21 @@ bb.b:                                             ; preds = %bb.a
   %i.s = ptrtoint ptr %i.p to i64
   %i.t = ptrtoint ptr %i.r to i64
   %i.u = sub i64 %i.s, %i.t
-  %52 = icmp ugt i64 %51, %i.u
-  br i1 %52, label %bb.c, label %53
+  %51 = icmp ult i64 %i.u, 12
+  br i1 %51, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %i.v = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull %i.d, i64 noundef %51) #22 ; 0 uses
+  %i.v = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull %i.d, i64 noundef 12) #22 ; 0 uses
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit
 
-53:                                               ; preds = %bb.b
-  %.not.i2.i = icmp eq i64 %51, 0
-  br i1 %.not.i2.i, label %_ZN4llvm11raw_ostreamlsEPKc.exit, label %bb.d
-
-bb.d:                                             ; preds = %53
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.r, ptr nonnull align 1 %i.d, i64 %51, i1 false)
+bb.d:                                             ; preds = %bb.b
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(12) %i.r, ptr noundef nonnull align 1 dereferenceable(12) %i.d, i64 12, i1 false)
   %i.w = load ptr, ptr %i.q, align 8, !tbaa !200
-  %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 %51
+  %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 12
   store ptr %i.x, ptr %i.q, align 8, !tbaa !200
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit
 
-_ZN4llvm11raw_ostreamlsEPKc.exit:                 ; preds = %bb.c, %53, %bb.d
+_ZN4llvm11raw_ostreamlsEPKc.exit:                 ; preds = %bb.c, %bb.d
   %i.y = add i32 %3, 2
   %i.z = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream6indentEj(ptr noundef nonnull align 8 dereferenceable(48) %0, i32 noundef %i.y) #22 ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #22

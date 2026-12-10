@@ -206,7 +206,7 @@ _ZN5boost14static_strings19basic_static_stringILm10EcSt11char_traitsIcEE6assignI
 ; Function Attrs: mustprogress uwtable
 define hidden void @_ZN5boost14static_strings16testOperatorPlusEv() local_unnamed_addr #1 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %0 = alloca %"class.boost::static_strings::basic_static_string.10", align 1 ; 6 uses
+  %0 = alloca %"class.boost::static_strings::basic_static_string.10", align 1 ; 7 uses
   %1 = alloca %"class.boost::static_strings::basic_static_string.10", align 1 ; 5 uses
   %2 = alloca %"class.boost::static_strings::basic_static_string.23", align 1 ; 7 uses
   %3 = alloca %"class.boost::static_strings::basic_static_string.23", align 1 ; 5 uses
@@ -221,7 +221,7 @@ bb.a:
   %11 = alloca %"class.boost::static_strings::basic_static_string.23", align 1 ; 6 uses
   %12 = alloca %"class.boost::static_strings::basic_static_string.23", align 1 ; 6 uses
   %13 = alloca %"class.boost::static_strings::basic_static_string.10", align 1 ; 6 uses
-  %i.a = alloca [10 x i8], align 1                ; 9 uses
+  %i.a = alloca [10 x i8], align 1                ; 8 uses
   %14 = alloca %"class.boost::static_strings::basic_static_string.10", align 1 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #32
   call void @_ZN5boost14static_strings19basic_static_stringILm10EcSt11char_traitsIcEEC2EPKc(ptr noundef nonnull align 1 dereferenceable(12) %6, ptr noundef nonnull @.str.5394)
@@ -624,9 +624,9 @@ _ZN5boost6detail9test_implEPKcS2_iS2_b.exit34:    ; preds = %_ZN5boost14static_s
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(10) %i.a, ptr noundef nonnull align 1 dereferenceable(10) @__const._ZN5boost14static_strings16testOperatorPlusEv.arr.5406, i64 10, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #32
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #32, !noalias !912
-  %i.gz = getelementptr inbounds nuw i8, ptr %0, i64 1 ; 10 uses
-  %i.ha = load i8, ptr %7, align 1, !tbaa !130, !noalias !912 ; 4 uses
-  %i.hb = zext i8 %i.ha to i64                    ; 4 uses
+  %i.gz = getelementptr inbounds nuw i8, ptr %0, i64 1 ; 9 uses
+  %i.ha = load i8, ptr %7, align 1, !tbaa !130, !noalias !912 ; 5 uses
+  %i.hb = zext i8 %i.ha to i64                    ; 3 uses
   store i8 %i.ha, ptr %0, align 1, !tbaa !86, !noalias !912
   %i.hc = add nuw nsw i64 %i.hb, 1                ; 3 uses
   %i.hd = icmp ugt i8 %i.ha, 19
@@ -635,20 +635,19 @@ _ZN5boost6detail9test_implEPKcS2_iS2_b.exit34:    ; preds = %_ZN5boost14static_s
   %i.hg = getelementptr i8, ptr %i.gz, i64 %i.hc
   call void @llvm.memset.p0.i64(ptr align 1 %i.hg, i8 0, i64 %i.hf, i1 false), !tbaa !25, !noalias !912
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.gz, ptr noundef nonnull align 1 dereferenceable(1) %i.k, i64 %i.hc, i1 false), !noalias !912
-  %15 = call noundef i64 @strlen(ptr noundef nonnull align 1 dereferenceable(10) %i.a) #32, !noalias !912 ; 7 uses
-  %16 = ptrtoint ptr %i.a to i64
-  %17 = ptrtoint ptr %i.gz to i64
-  %18 = sub nsw i64 20, %i.hb
-  %19 = icmp ugt i64 %15, %18
-  br i1 %19, label %bb.ab, label %_ZNSt11char_traitsIcE4moveEPcPKcm.exit.i.i.i.i35
+  %15 = add i8 %i.ha, -16
+  %16 = icmp ult i8 %15, 5
+  br i1 %16, label %bb.ab, label %_ZNSt11char_traitsIcE4moveEPcPKcm.exit.i.i.i.i35
 
 bb.ab:                                            ; preds = %_ZN5boost6detail9test_implEPKcS2_iS2_b.exit34
   call void @_ZN5boost14static_strings6detail15throw_exceptionISt12length_errorEEvPKc(ptr noundef nonnull @.str.4) #31, !noalias !912
   unreachable
 
 _ZNSt11char_traitsIcE4moveEPcPKcm.exit.i.i.i.i35: ; preds = %_ZN5boost6detail9test_implEPKcS2_iS2_b.exit34
-  %i.hh = getelementptr inbounds nuw i8, ptr %i.a, i64 %15
-  %i.hi = getelementptr inbounds nuw i8, ptr %i.gz, i64 %15
+  %17 = ptrtoint ptr %i.gz to i64
+  %18 = ptrtoint ptr %i.a to i64
+  %i.hh = getelementptr inbounds nuw i8, ptr %i.a, i64 5
+  %i.hi = getelementptr inbounds nuw i8, ptr %0, i64 6
   call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.hi, ptr noundef nonnull align 1 dereferenceable(1) %i.gz, i64 %i.hc, i1 false), !noalias !912
   %i.hj = getelementptr inbounds nuw i8, ptr %i.gz, i64 %i.hb
   %i.hk = icmp uge ptr %i.a, %i.gz
@@ -656,37 +655,20 @@ _ZNSt11char_traitsIcE4moveEPcPKcm.exit.i.i.i.i35: ; preds = %_ZN5boost6detail9te
   %i.hm = and i1 %i.hk, %i.hl
   %.not.i.i.i.i36 = icmp ugt ptr %i.hh, %i.gz
   %or.cond.i.i.i.i37 = and i1 %i.hm, %.not.i.i.i.i36
-  %i.hn = icmp samesign eq i64 %15, 0             ; 2 uses
-  br i1 %or.cond.i.i.i.i37, label %21, label %20
-
-20:                                               ; preds = %_ZNSt11char_traitsIcE4moveEPcPKcm.exit.i.i.i.i35
-  br i1 %i.hn, label %_ZN5boost14static_stringsplILm10ELm10EcSt11char_traitsIcEEENS0_19basic_static_stringIXplT_T0_ET1_T2_EERAT__KS5_RKNS4_IXT0_ES5_S6_EE.exit, label %_ZN5boost14static_strings19basic_static_stringILm20EcSt11char_traitsIcEE6insertEmPKc.exit.sink.split.i
-
-21:                                               ; preds = %_ZNSt11char_traitsIcE4moveEPcPKcm.exit.i.i.i.i35
-  br i1 %i.hn, label %_ZN5boost14static_stringsplILm10ELm10EcSt11char_traitsIcEEENS0_19basic_static_stringIXplT_T0_ET1_T2_EERAT__KS5_RKNS4_IXT0_ES5_S6_EE.exit, label %22
-
-22:                                               ; preds = %21
-  %23 = sub i64 %16, %17
-  %24 = getelementptr i8, ptr %i.gz, i64 %23
-  %25 = getelementptr i8, ptr %24, i64 %15
-  br label %_ZN5boost14static_strings19basic_static_stringILm20EcSt11char_traitsIcEE6insertEmPKc.exit.sink.split.i
-
-_ZN5boost14static_strings19basic_static_stringILm20EcSt11char_traitsIcEE6insertEmPKc.exit.sink.split.i: ; preds = %22, %20
-  %.sink.i38 = phi ptr [ %25, %22 ], [ %i.a, %20 ]
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.gz, ptr align 1 %.sink.i38, i64 %15, i1 false), !noalias !912
-  br label %_ZN5boost14static_stringsplILm10ELm10EcSt11char_traitsIcEEENS0_19basic_static_stringIXplT_T0_ET1_T2_EERAT__KS5_RKNS4_IXT0_ES5_S6_EE.exit
-
-_ZN5boost14static_stringsplILm10ELm10EcSt11char_traitsIcEEENS0_19basic_static_stringIXplT_T0_ET1_T2_EERAT__KS5_RKNS4_IXT0_ES5_S6_EE.exit: ; preds = %20, %21, %_ZN5boost14static_strings19basic_static_stringILm20EcSt11char_traitsIcEE6insertEmPKc.exit.sink.split.i
-  %26 = trunc i64 %15 to i8
-  %27 = add i8 %i.ha, %26
-  store i8 %27, ptr %0, align 1, !tbaa !86, !noalias !912
+  %19 = sub i64 %18, %17
+  %20 = getelementptr i8, ptr %i.gz, i64 %19
+  %21 = getelementptr i8, ptr %20, i64 5
+  %.sink.i38 = select i1 %or.cond.i.i.i.i37, ptr %21, ptr %i.a
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %i.gz, ptr noundef nonnull align 1 dereferenceable(5) %.sink.i38, i64 5, i1 false), !noalias !912
+  %22 = add i8 %i.ha, 5
+  store i8 %22, ptr %0, align 1, !tbaa !86, !noalias !912
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(22) %14, ptr noundef nonnull align 1 dereferenceable(22) %0, i64 22, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %0) #32, !noalias !912
-  %28 = load i8, ptr %14, align 1, !tbaa !86
-  %or.cond.not.i39 = icmp eq i8 %28, 10
-  br i1 %or.cond.not.i39, label %bb.ac, label %_ZN5boost14static_stringseqILm20EcSt11char_traitsIcEEEbRKNS0_19basic_static_stringIXT_ET0_T1_EEPKS5_.exit42
+  %23 = load i8, ptr %14, align 1, !tbaa !86
+  %i.hn = icmp eq i8 %23, 10
+  br i1 %i.hn, label %bb.ac, label %_ZN5boost14static_stringseqILm20EcSt11char_traitsIcEEEbRKNS0_19basic_static_stringIXT_ET0_T1_EEPKS5_.exit42
 
-bb.ac:                                            ; preds = %_ZN5boost14static_stringsplILm10ELm10EcSt11char_traitsIcEEENS0_19basic_static_stringIXplT_T0_ET1_T2_EERAT__KS5_RKNS4_IXT0_ES5_S6_EE.exit
+bb.ac:                                            ; preds = %_ZNSt11char_traitsIcE4moveEPcPKcm.exit.i.i.i.i35
   %i.ho = getelementptr inbounds nuw i8, ptr %14, i64 1 ; 2 uses
   %i.hp = load i64, ptr %i.ho, align 1
   %i.hq = xor i64 %i.hp, 8245940763182785896
@@ -700,8 +682,8 @@ bb.ac:                                            ; preds = %_ZN5boost14static_s
   %i.hy = icmp eq i32 %i.hx, 0
   br label %_ZN5boost14static_stringseqILm20EcSt11char_traitsIcEEEbRKNS0_19basic_static_stringIXT_ET0_T1_EEPKS5_.exit42
 
-_ZN5boost14static_stringseqILm20EcSt11char_traitsIcEEEbRKNS0_19basic_static_stringIXT_ET0_T1_EEPKS5_.exit42: ; preds = %_ZN5boost14static_stringsplILm10ELm10EcSt11char_traitsIcEEENS0_19basic_static_stringIXplT_T0_ET1_T2_EERAT__KS5_RKNS4_IXT0_ES5_S6_EE.exit, %bb.ac
-  %.0.i.i40 = phi i1 [ false, %_ZN5boost14static_stringsplILm10ELm10EcSt11char_traitsIcEEENS0_19basic_static_stringIXplT_T0_ET1_T2_EERAT__KS5_RKNS4_IXT0_ES5_S6_EE.exit ], [ %i.hy, %bb.ac ]
+_ZN5boost14static_stringseqILm20EcSt11char_traitsIcEEEbRKNS0_19basic_static_stringIXT_ET0_T1_EEPKS5_.exit42: ; preds = %_ZNSt11char_traitsIcE4moveEPcPKcm.exit.i.i.i.i35, %bb.ac
+  %.0.i.i40 = phi i1 [ false, %_ZNSt11char_traitsIcE4moveEPcPKcm.exit.i.i.i.i35 ], [ %i.hy, %bb.ac ]
   %i.hz = call noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.5396, ptr noundef nonnull @.str.13, i32 noundef 7585, ptr noundef nonnull @__PRETTY_FUNCTION__._ZN5boost14static_strings16testOperatorPlusEv, i1 noundef zeroext %.0.i.i40) ; 0 uses
   %i.ia = load atomic i8, ptr @_ZGVZN5boost6detail12test_resultsEvE8instance acquire, align 8
   %i.ib = icmp eq i8 %i.ia, 0

@@ -1,9 +1,9 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/fmt/original/format-test?download=true
 inline.NumInlined: 17970
 inline.NumDeleted: 3492
-loop-unroll.NumCompletelyUnrolled: 39
+loop-unroll.NumCompletelyUnrolled: 40
 loop-unroll.NumRuntimeUnrolled: 46
-loop-unroll.NumUnrolled: 85
+loop-unroll.NumUnrolled: 86
 begin_hunk_0_@_ZN23util_test_bit_cast_Test8TestBodyEv:_ZN7testing8internal8EqHelper7CompareImyTnPNSt9enable_ifIXoontsr3std11is_integralIT_EE5valuentsr3std10is_pointerIT0_EE5valueEvE4typeELPv0EEENS_15AssertionResultEPKcSC_RKS4_RKS5_.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #36
   %i.n = load ptr, ptr %2, align 8, !tbaa !158    ; 3 uses
@@ -205,7 +205,7 @@ declare i64 @strlen(ptr noundef captures(none)) local_unnamed_addr #9
 ; Function Attrs: mustprogress uwtable
 define hidden void @_ZN24util_test_increment_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = alloca [10 x i8], align 1                ; 18 uses
+  %i.a = alloca [10 x i8], align 1                ; 21 uses
   %1 = alloca %"class.testing::AssertionResult", align 8 ; 8 uses
   %2 = alloca %"class.testing::Message", align 8  ; 7 uses
   %3 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
@@ -220,34 +220,36 @@ bb.a:
   %12 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #36
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(10) %i.a, ptr noundef nonnull align 1 dereferenceable(10) @__const._ZN24util_test_increment_Test8TestBodyEv.s, i64 10, i1 false)
-  %13 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #38 ; 2 uses
-  %14 = trunc i64 %13 to i32
-  %15 = icmp sgt i32 %14, 0
-  br i1 %15, label %.lr.ph.preheader.i, label %_Z9incrementPc.exit
+  %13 = getelementptr inbounds nuw i8, ptr %i.a, i64 2 ; 3 uses
+  %14 = load i8, ptr %13, align 1, !tbaa !159     ; 2 uses
+  %.not.i = icmp eq i8 %14, 57
+  br i1 %.not.i, label %.lr.ph.i, label %.lr.ph.preheader.i
 
-.lr.ph.preheader.i:                               ; preds = %bb.a
-  %16 = and i64 %13, 2147483647
-  br label %.lr.ph.i
-
-.lr.ph.i:                                         ; preds = %bb.c, %.lr.ph.preheader.i
-  %indvars.iv.i = phi i64 [ %16, %.lr.ph.preheader.i ], [ %indvars.iv.next.i, %bb.c ] ; 2 uses
-  %indvars.iv.next.i = add nsw i64 %indvars.iv.i, -1 ; 2 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 %indvars.iv.next.i ; 3 uses
-  %i.c = load i8, ptr %i.b, align 1, !tbaa !159   ; 2 uses
-  %.not.i.a = icmp eq i8 %i.c, 57
-  br i1 %.not.i.a, label %bb.c, label %bb.b
-
-bb.b:                                             ; preds = %.lr.ph.i
-  %17 = add i8 %i.c, 1
-  store i8 %17, ptr %i.b, align 1, !tbaa !159
+.lr.ph.preheader.i:                               ; preds = %bb.b, %.lr.ph.i, %bb.a
+  %.lcssa184 = phi ptr [ %13, %bb.a ], [ %i.b, %.lr.ph.i ], [ %i.a, %bb.b ]
+  %.lcssa182 = phi i8 [ %14, %bb.a ], [ %i.c, %.lr.ph.i ], [ %16, %bb.b ]
+  %15 = add i8 %.lcssa182, 1
+  store i8 %15, ptr %.lcssa184, align 1, !tbaa !159
   br label %_Z9incrementPc.exit
 
-bb.c:                                             ; preds = %.lr.ph.i
-  store i8 48, ptr %i.b, align 1, !tbaa !159
-  %18 = icmp samesign ugt i64 %indvars.iv.i, 1
-  br i1 %18, label %.lr.ph.i, label %_Z9incrementPc.exit, !llvm.loop !1
+.lr.ph.i:                                         ; preds = %bb.a
+  store i8 48, ptr %13, align 1, !tbaa !159
+  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 1 ; 3 uses
+  %i.c = load i8, ptr %i.b, align 1, !tbaa !159   ; 2 uses
+  %.not.i.a = icmp eq i8 %i.c, 57
+  br i1 %.not.i.a, label %bb.b, label %.lr.ph.preheader.i
 
-_Z9incrementPc.exit:                              ; preds = %bb.c, %bb.a, %bb.b
+bb.b:                                             ; preds = %.lr.ph.i
+  store i8 48, ptr %i.b, align 1, !tbaa !159
+  %16 = load i8, ptr %i.a, align 1, !tbaa !159    ; 2 uses
+  %.not.i.2 = icmp eq i8 %16, 57
+  br i1 %.not.i.2, label %bb.c, label %.lr.ph.preheader.i
+
+bb.c:                                             ; preds = %bb.b
+  store i8 48, ptr %i.a, align 1, !tbaa !159
+  br label %_Z9incrementPc.exit
+
+_Z9incrementPc.exit:                              ; preds = %bb.c, %.lr.ph.preheader.i
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #36
   call void @_ZN7testing8internal14CmpHelperSTREQEPKcS2_S2_S2_(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %1, ptr noundef nonnull @.str.42, ptr noundef nonnull @.str.43, ptr noundef nonnull @.str.44, ptr noundef nonnull %i.a)
   %i.d = load i8, ptr %1, align 8, !tbaa !149, !range !150, !noundef !151

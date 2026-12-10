@@ -17,9 +17,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.2 = private unnamed_addr constant [4 x i8] c"enc\00", align 1
 @camellia_test_ecb_cipher = internal unnamed_addr constant [3 x [2 x [16 x i8]]] [[2 x [16 x i8]] [[16 x i8] c"gg18T\96is\08W\06VH\EA\BEC", [16 x i8] c"8<l*\AB\EF\7F\DE%\CDG\0B\F7t\A31"], [2 x [16 x i8]] [[16 x i8] c"\B4\994\01\B3\E9\96\F8N\E5\CE\E7\D7\9B\09\B9", [16 x i8] c"\D1v?\C0\19\D7|\C90\BF\F2\A5o|\93d"], [2 x [16 x i8]] [[16 x i8] c"\9A\CC#}\FF\16\D7l \EF|\91\9E:u\09", [16 x i8] c"\05\03\FB\10\AB$\1E|\F4]\8C\DE\EEGC5"]], align 16
 @.str.6 = private unnamed_addr constant [26 x i8] c"  CAMELLIA-CBC-%3d (%s): \00", align 1
-@camellia_test_cbc_iv = internal unnamed_addr constant [16 x i8] c"\00\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F", align 16
 @camellia_test_cbc_cipher = internal unnamed_addr constant [3 x [3 x [16 x i8]]] [[3 x [16 x i8]] [[16 x i8] c"\16\07\CFIK6\BB\F0\0D\AE\B0\B5\03\C81\AB", [16 x i8] c"\A2\F2\CFg\16)\EFx@\C5\A5\DF\B5\07H\87", [16 x i8] c"\0F\06\16P\08\CF\8B\8BZcXcbT>T"], [3 x [16 x i8]] [[16 x i8] c"*H0\ABZ\C4\A1\A2@YU\FD!\95\CF\93", [16 x i8] c"]Z\86\9B\D1L\E5Bd\F8\92\A6\DD.\C3\D5", [16 x i8] c"7\D3Y\C34\986\D8\84\E3\10\AD\DFh\C4I"], [3 x [16 x i8]] [[16 x i8] c"\E6\CF\A3_\C0+\13JM,\0Bg7\AC>\DA", [16 x i8] c"6\CB\EBs\BDPK@p\B1\B7\DE+!\EBP", [16 x i8] c"\E3\1A`U)}\96\CA30\CD\F1\B1\86\0A\83"]], align 16
-@camellia_test_cbc_plain = internal unnamed_addr constant [3 x [16 x i8]] [[16 x i8] c"k\C1\BE\E2.@\9F\96\E9=~\11s\93\17*", [16 x i8] c"\AE-\8AW\1E\03\AC\9C\9E\B7o\ACE\AF\8EQ", [16 x i8] c"0\C8\1CF\A3\\\E4\11\E5\FB\C1\19\1A\0AR\EF"], align 16
 @.str.7 = private unnamed_addr constant [26 x i8] c"  CAMELLIA-CTR-128 (%s): \00", align 1
 @camellia_test_ctr_nonce_counter = internal unnamed_addr constant [3 x [16 x i8]] [[16 x i8] c"\00\00\000\00\00\00\00\00\00\00\00\00\00\00\01", [16 x i8] c"\00l\B6\DB\C0T;Y\DAH\D9\0B\00\00\00\01", [16 x i8] c"\00\E0\01{'w\7F?J\17\86\F0\00\00\00\01"], align 16
 @camellia_test_ctr_key = internal unnamed_addr constant [3 x [16 x i8]] [[16 x i8] c"\AEhR\F8\12\10g\CCK\F7\A5vUw\F3\9E", [16 x i8] c"~$\06x\17\FA\E0\D7C\D6\CE\1F2S\91c", [16 x i8] c"v\91\BE\03^P \A8\ACna\85)\F9\A0\DC"], align 16
@@ -422,22 +420,20 @@ bb.a:
   %2 = alloca %struct.mbedtls_camellia_context, align 4 ; 13 uses
   %i.a = alloca [32 x i8], align 16               ; 15 uses
   %i.b = alloca [64 x i8], align 16               ; 41 uses
-  %3 = alloca [16 x i8], align 16                 ; 25 uses
   %i.c = alloca [16 x i8], align 16               ; 7 uses
   %i.d = alloca [16 x i8], align 16               ; 6 uses
-  %4 = alloca %struct.mbedtls_camellia_context, align 4 ; 25 uses
+  %3 = alloca %struct.mbedtls_camellia_context, align 4 ; 25 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #11
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #11
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #11
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(276) %4, i8 0, i64 276, i1 false)
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #11
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(276) %3, i8 0, i64 276, i1 false)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.a, i8 0, i64 32, i1 false)
   %.not98 = icmp eq i32 %0, 0                     ; 10 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %4, i64 4 ; 3 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 4 ; 3 uses
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 196 ; 2 uses
-  %i.g = getelementptr inbounds nuw i8, ptr %4, i64 20 ; 3 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %3, i64 20 ; 3 uses
   br label %.backedge190
 
 .backedge190:                                     ; preds = %.backedge190.backedge, %bb.a
@@ -466,11 +462,10 @@ bb.b:                                             ; preds = %.backedge190
   br i1 %i.r, label %.split.us.preheader, label %.split80.preheader
 
 .split80.preheader:                               ; preds = %._crit_edge
-  %i.t = call i32 @mbedtls_camellia_setkey_enc(ptr noundef nonnull %4, ptr noundef nonnull %i.a, i32 noundef %.pre171) ; 0 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %3, ptr noundef nonnull align 16 dereferenceable(16) %i.s, i64 16, i1 false)
-  %i.u = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull %4, i32 noundef 1, ptr noundef nonnull @camellia_test_ecb_plain, ptr noundef nonnull %i.b) ; 0 uses
+  %i.t = call i32 @mbedtls_camellia_setkey_enc(ptr noundef nonnull %3, ptr noundef nonnull %i.a, i32 noundef %.pre171) ; 0 uses
+  %i.u = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull %3, i32 noundef 1, ptr noundef nonnull @camellia_test_ecb_plain, ptr noundef nonnull %i.b) ; 0 uses
   %i.v = load i128, ptr %i.b, align 16
-  %i.w = load i128, ptr %3, align 16
+  %i.w = load i128, ptr %i.s, align 1
   %i.x = icmp ne i128 %i.v, %i.w
   %i.y = zext i1 %i.x to i32
   %.not101 = icmp eq i32 %i.y, 0
@@ -494,7 +489,7 @@ bb.b:                                             ; preds = %.backedge190
 
 .prol.preheader203:                               ; preds = %.split.us.1
   %i.ac = load i32, ptr %2, align 4, !tbaa !12    ; 2 uses
-  store i32 %i.ac, ptr %4, align 4, !tbaa !12
+  store i32 %i.ac, ptr %3, align 4, !tbaa !12
   %i.ad = icmp eq i32 %i.ac, 4
   %i.ae = select i1 %i.ad, i32 8, i32 0           ; 2 uses
   %i.af = shl nuw nsw i32 %i.ae, 1
@@ -571,18 +566,16 @@ mbedtls_camellia_setkey_dec.exit.us.1:            ; preds = %.unr-lcssa209, %.sp
   call void @mbedtls_platform_zeroize(ptr noundef nonnull %2, i64 noundef 276) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #11
   %i.bh = getelementptr inbounds nuw i8, ptr %i.s, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %3, ptr noundef nonnull align 16 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @camellia_test_ecb_plain, i64 16), i64 16, i1 false)
-  %i.bi = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull %4, i32 noundef 0, ptr noundef nonnull %i.bh, ptr noundef nonnull %i.b) ; 0 uses
+  %i.bi = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull %3, i32 noundef 0, ptr noundef nonnull %i.bh, ptr noundef nonnull %i.b) ; 0 uses
   %i.bj = load i128, ptr %i.b, align 16
-  %5 = load i128, ptr %3, align 16
-  %i.bk = icmp ne i128 %i.bj, %5
+  %i.bk = icmp ne i128 %i.bj, 8589934592
   %i.bl = zext i1 %i.bk to i32
   %.not101.us.1 = icmp eq i32 %i.bl, 0
   br i1 %.not101.us.1, label %.split146.us, label %.split148.us
 
 .prol.preheader:                                  ; preds = %.split.us.preheader
   %i.bm = load i32, ptr %2, align 4, !tbaa !12    ; 2 uses
-  store i32 %i.bm, ptr %4, align 4, !tbaa !12
+  store i32 %i.bm, ptr %3, align 4, !tbaa !12
   %i.bn = icmp eq i32 %i.bm, 4
   %i.bo = select i1 %i.bn, i32 8, i32 0           ; 2 uses
   %i.bp = shl nuw nsw i32 %i.bo, 1
@@ -658,11 +651,9 @@ bb.d:                                             ; preds = %bb.d, %.prol.prehea
 mbedtls_camellia_setkey_dec.exit.us:              ; preds = %.unr-lcssa, %.split.us.preheader
   call void @mbedtls_platform_zeroize(ptr noundef nonnull %2, i64 noundef 276) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #11
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %3, ptr noundef nonnull align 16 dereferenceable(16) @camellia_test_ecb_plain, i64 16, i1 false)
-  %i.cr = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull %4, i32 noundef 0, ptr noundef nonnull %i.s, ptr noundef nonnull %i.b) ; 0 uses
+  %i.cr = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull %3, i32 noundef 0, ptr noundef nonnull %i.s, ptr noundef nonnull %i.b) ; 0 uses
   %i.cs = load i128, ptr %i.b, align 16
-  %6 = load i128, ptr %3, align 16
-  %i.ct = icmp ne i128 %i.cs, %6
+  %i.ct = icmp ne i128 %i.cs, 21528975894082904090066538856997790465
   %i.cu = zext i1 %i.ct to i32
   %.not101.us = icmp eq i32 %i.cu, 0
   br i1 %.not101.us, label %.split.us.1, label %.split148.us
@@ -670,12 +661,11 @@ mbedtls_camellia_setkey_dec.exit.us:              ; preds = %.unr-lcssa, %.split
 .split80.1:                                       ; preds = %.split80.preheader
   %i.cv = getelementptr inbounds nuw i8, ptr %i.n, i64 32
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.a, ptr noundef nonnull align 16 dereferenceable(1) %i.cv, i64 %i.q, i1 false)
-  %i.cw = call i32 @mbedtls_camellia_setkey_enc(ptr noundef nonnull %4, ptr noundef nonnull %i.a, i32 noundef %.pre171) ; 0 uses
+  %i.cw = call i32 @mbedtls_camellia_setkey_enc(ptr noundef nonnull %3, ptr noundef nonnull %i.a, i32 noundef %.pre171) ; 0 uses
   %i.cx = getelementptr inbounds nuw i8, ptr %i.s, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %3, ptr noundef nonnull align 16 dereferenceable(16) %i.cx, i64 16, i1 false)
-  %i.cy = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull %4, i32 noundef 1, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @camellia_test_ecb_plain, i64 16), ptr noundef nonnull %i.b) ; 0 uses
+  %i.cy = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull %3, i32 noundef 1, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @camellia_test_ecb_plain, i64 16), ptr noundef nonnull %i.b) ; 0 uses
   %i.cz = load i128, ptr %i.b, align 16
-  %i.da = load i128, ptr %3, align 16
+  %i.da = load i128, ptr %i.cx, align 1
   %i.db = icmp ne i128 %i.cz, %i.da
   %i.dc = zext i1 %i.db to i32
   %.not101.1 = icmp eq i32 %i.dc, 0
@@ -730,7 +720,6 @@ bb.h:                                             ; preds = %.backedge188
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %.backedge188
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %3, ptr noundef nonnull align 16 dereferenceable(16) @camellia_test_cbc_iv, i64 16, i1 false)
   %i.do = zext nneg i32 %i.dh to i64              ; 3 uses
   %i.dp = getelementptr inbounds nuw [32 x i8], ptr @camellia_test_cbc_key, i64 %i.do
   %i.dq = shl nuw nsw i32 %i.dh, 3
@@ -751,7 +740,7 @@ bb.j:                                             ; preds = %bb.i
 
 .prol.preheader210:                               ; preds = %bb.j
   %i.dx = load i32, ptr %1, align 4, !tbaa !12    ; 2 uses
-  store i32 %i.dx, ptr %4, align 4, !tbaa !12
+  store i32 %i.dx, ptr %3, align 4, !tbaa !12
   %i.dy = icmp eq i32 %i.dx, 4
   %i.dz = select i1 %i.dy, i32 8, i32 0           ; 2 uses
   %i.ea = shl nuw nsw i32 %i.dz, 1
@@ -825,14 +814,14 @@ bb.k:                                             ; preds = %bb.k, %.prol.prehea
   br label %.split82.us.preheader
 
 .split84.preheader:                               ; preds = %bb.i
-  %i.fc = call i32 @mbedtls_camellia_setkey_enc(ptr noundef nonnull %4, ptr noundef nonnull %i.a, i32 noundef %i.dv) ; 0 uses
-  %i.fd = getelementptr inbounds nuw [48 x i8], ptr @camellia_test_cbc_cipher, i64 %i.do ; 3 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %3, ptr noundef nonnull align 16 dereferenceable(16) %i.fd, i64 16, i1 false)
+  %i.fc = call i32 @mbedtls_camellia_setkey_enc(ptr noundef nonnull %3, ptr noundef nonnull %i.a, i32 noundef %i.dv) ; 0 uses
+  %i.fd = getelementptr inbounds nuw [48 x i8], ptr @camellia_test_cbc_cipher, i64 %i.do ; 4 uses
+  %.sroa.0.0.copyload218 = load <2 x i64>, ptr %i.fd, align 16
   store i64 -7955251216295083925, ptr %i.b, align 16
   store i64 2673342122562958561, ptr %i.dg, align 8
-  %i.fe = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull readonly %4, i32 noundef 1, ptr noundef nonnull %i.b, ptr noundef nonnull %i.b) ; 0 uses
+  %i.fe = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull readonly %3, i32 noundef 1, ptr noundef nonnull %i.b, ptr noundef nonnull %i.b) ; 0 uses
   %i.ff = load i128, ptr %i.b, align 16
-  %i.fg = load i128, ptr %3, align 16
+  %i.fg = load i128, ptr %i.fd, align 1
   %i.fh = icmp ne i128 %i.ff, %i.fg
   %i.fi = zext i1 %i.fh to i32
   %.not96 = icmp eq i32 %i.fi, 0
@@ -843,14 +832,12 @@ bb.k:                                             ; preds = %bb.k, %.prol.prehea
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #11
   %i.fj = getelementptr inbounds nuw [48 x i8], ptr @camellia_test_cbc_cipher, i64 %i.do ; 4 uses
   %.sroa.0.0.copyload219 = load <2 x i64>, ptr %i.fj, align 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %3, ptr noundef nonnull align 16 dereferenceable(16) @camellia_test_cbc_plain, i64 16, i1 false)
-  %i.fk = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull readonly %4, i32 noundef 0, ptr noundef nonnull %i.fj, ptr noundef nonnull %i.b) ; 0 uses
+  %i.fk = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull readonly %3, i32 noundef 0, ptr noundef nonnull %i.fj, ptr noundef nonnull %i.b) ; 0 uses
   %i.fl = load <2 x i64>, ptr %i.b, align 16
   %i.fm = xor <2 x i64> %i.fl, <i64 506097522914230528, i64 1084818905618843912>
   store <2 x i64> %i.fm, ptr %i.b, align 16
   %i.fn = load i128, ptr %i.b, align 16
-  %7 = load i128, ptr %3, align 16
-  %i.fo = icmp ne i128 %i.fn, %7
+  %i.fo = icmp ne i128 %i.fn, 55949989281577055826901839314960695659
   %i.fp = zext i1 %i.fo to i32
   %.not96.us = icmp eq i32 %i.fp, 0
   br i1 %.not96.us, label %.split82.us.1, label %.split155.us
@@ -858,41 +845,36 @@ bb.k:                                             ; preds = %bb.k, %.prol.prehea
 .split82.us.1:                                    ; preds = %.split82.us.preheader
   %i.fq = getelementptr inbounds nuw i8, ptr %i.fj, i64 16 ; 2 uses
   %.sroa.0.0.copyload223 = load <2 x i64>, ptr %i.fq, align 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %3, ptr noundef nonnull align 16 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @camellia_test_cbc_plain, i64 16), i64 16, i1 false)
-  %i.fr = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull readonly %4, i32 noundef 0, ptr noundef nonnull %i.fq, ptr noundef nonnull %i.b) ; 0 uses
+  %i.fr = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull readonly %3, i32 noundef 0, ptr noundef nonnull %i.fq, ptr noundef nonnull %i.b) ; 0 uses
   %i.fs = load <2 x i64>, ptr %i.b, align 16
   %i.ft = xor <2 x i64> %i.fs, %.sroa.0.0.copyload219
   store <2 x i64> %i.ft, ptr %i.b, align 16
   %i.fu = load i128, ptr %i.b, align 16
-  %8 = load i128, ptr %3, align 16
-  %i.fv = icmp ne i128 %i.fu, %8
+  %i.fv = icmp ne i128 %i.fu, 108408328754280463329213093329966345646
   %i.fw = zext i1 %i.fv to i32
   %.not96.us.1 = icmp eq i32 %i.fw, 0
   br i1 %.not96.us.1, label %.split82.us.2, label %.split155.us
 
 .split82.us.2:                                    ; preds = %.split82.us.1
   %i.fx = getelementptr inbounds nuw i8, ptr %i.fj, i64 32
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %3, ptr noundef nonnull align 16 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @camellia_test_cbc_plain, i64 32), i64 16, i1 false)
-  %i.fy = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull readonly %4, i32 noundef 0, ptr noundef nonnull %i.fx, ptr noundef nonnull %i.b) ; 0 uses
+  %i.fy = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull readonly %3, i32 noundef 0, ptr noundef nonnull %i.fx, ptr noundef nonnull %i.b) ; 0 uses
   %i.fz = load <2 x i64>, ptr %i.b, align 16
   %i.ga = xor <2 x i64> %i.fz, %.sroa.0.0.copyload223
   store <2 x i64> %i.ga, ptr %i.b, align 16
   %i.gb = load i128, ptr %i.b, align 16
-  %9 = load i128, ptr %3, align 16
-  %i.gc = icmp ne i128 %i.gb, %9
+  %i.gc = icmp ne i128 %i.gb, -22170902693943814617948101862179944400
   %i.gd = zext i1 %i.gc to i32
   %.not96.us.2 = icmp eq i32 %i.gd, 0
   br i1 %.not96.us.2, label %.split153.us, label %.split155.us
 
 .split84.1:                                       ; preds = %.split84.preheader
-  %i.ge = getelementptr inbounds nuw i8, ptr %i.fd, i64 16
-  %i.gf = load <2 x i64>, ptr %3, align 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %3, ptr noundef nonnull align 16 dereferenceable(16) %i.ge, i64 16, i1 false)
-  %i.gg = xor <2 x i64> %i.gf, <i64 -7157342278945985106, i64 5876827277545682846>
+  %i.ge = getelementptr inbounds nuw i8, ptr %i.fd, i64 16 ; 2 uses
+  %i.gf = load <2 x i64>, ptr %i.ge, align 16
+  %i.gg = xor <2 x i64> %.sroa.0.0.copyload218, <i64 -7157342278945985106, i64 5876827277545682846>
   store <2 x i64> %i.gg, ptr %i.b, align 16
-  %i.gh = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull readonly %4, i32 noundef 1, ptr noundef nonnull %i.b, ptr noundef nonnull %i.b) ; 0 uses
+  %i.gh = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull readonly %3, i32 noundef 1, ptr noundef nonnull %i.b, ptr noundef nonnull %i.b) ; 0 uses
   %i.gi = load i128, ptr %i.b, align 16
-  %i.gj = load i128, ptr %3, align 16
+  %i.gj = load i128, ptr %i.ge, align 1
   %i.gk = icmp ne i128 %i.gi, %i.gj
   %i.gl = zext i1 %i.gk to i32
   %.not96.1 = icmp eq i32 %i.gl, 0
@@ -900,13 +882,11 @@ bb.k:                                             ; preds = %bb.k, %.prol.prehea
 
 .split84.2:                                       ; preds = %.split84.1
   %i.gm = getelementptr inbounds nuw i8, ptr %i.fd, i64 32
-  %10 = load <2 x i64>, ptr %3, align 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %3, ptr noundef nonnull align 16 dereferenceable(16) %i.gm, i64 16, i1 false)
-  %i.gn = xor <2 x i64> %10, <i64 1289257249660520496, i64 -1201887043336930331>
+  %i.gn = xor <2 x i64> %i.gf, <i64 1289257249660520496, i64 -1201887043336930331>
   store <2 x i64> %i.gn, ptr %i.b, align 16
-  %i.go = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull readonly %4, i32 noundef 1, ptr noundef nonnull %i.b, ptr noundef nonnull %i.b) ; 0 uses
+  %i.go = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull readonly %3, i32 noundef 1, ptr noundef nonnull %i.b, ptr noundef nonnull %i.b) ; 0 uses
   %i.gp = load i128, ptr %i.b, align 16
-  %i.gq = load i128, ptr %3, align 16
+  %i.gq = load i128, ptr %i.gm, align 1
   %i.gr = icmp ne i128 %i.gp, %i.gq
   %i.gs = zext i1 %i.gr to i32
   %.not96.2 = icmp eq i32 %i.gs, 0
@@ -962,7 +942,7 @@ bb.p:                                             ; preds = %bb.o, %.loopexit187
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.c, ptr noundef nonnull align 16 dereferenceable(16) %i.hb, i64 16, i1 false)
   %i.hc = getelementptr inbounds nuw [16 x i8], ptr @camellia_test_ctr_key, i64 %i.ha
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.a, ptr noundef nonnull align 16 dereferenceable(16) %i.hc, i64 16, i1 false)
-  %i.hd = call i32 @mbedtls_camellia_setkey_enc(ptr noundef nonnull %4, ptr noundef nonnull %i.a, i32 noundef 128) ; 0 uses
+  %i.hd = call i32 @mbedtls_camellia_setkey_enc(ptr noundef nonnull %3, ptr noundef nonnull %i.a, i32 noundef 128) ; 0 uses
   %i.he = icmp eq i32 %i.gw, 0
   %i.hf = getelementptr inbounds nuw [4 x i8], ptr @camellia_test_ctr_len, i64 %i.ha
   %i.hg = load i32, ptr %i.hf, align 4, !tbaa !14
@@ -983,7 +963,7 @@ bb.p:                                             ; preds = %bb.o, %.loopexit187
   br i1 %i.hk, label %bb.q, label %.loopexit.i
 
 bb.q:                                             ; preds = %.lr.ph.i
-  %i.hl = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull readonly %4, i32 noundef 1, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d) ; 0 uses
+  %i.hl = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull readonly %3, i32 noundef 1, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d) ; 0 uses
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.r, %bb.q
@@ -1039,7 +1019,7 @@ bb.t:                                             ; preds = %bb.s
   br i1 %i.id, label %bb.u, label %.loopexit.i121
 
 bb.u:                                             ; preds = %.lr.ph.i116
-  %i.ie = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull readonly %4, i32 noundef 1, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d) ; 0 uses
+  %i.ie = call i32 @mbedtls_camellia_crypt_ecb(ptr noundef nonnull readonly %3, i32 noundef 1, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d) ; 0 uses
   br label %bb.v
 
 bb.v:                                             ; preds = %bb.v, %bb.u
@@ -1105,11 +1085,10 @@ bb.aa:                                            ; preds = %.thread184
 
 .loopexit:                                        ; preds = %bb.z, %bb.aa, %bb.w, %bb.x, %bb.s, %bb.t, %.split155.us, %bb.l, %.split148.us, %bb.e
   %.0 = phi i32 [ 1, %bb.e ], [ 1, %.split148.us ], [ 1, %bb.l ], [ 1, %.split155.us ], [ 1, %bb.t ], [ 1, %bb.s ], [ 1, %bb.x ], [ 1, %bb.w ], [ 0, %bb.aa ], [ 0, %bb.z ]
-  call void @mbedtls_platform_zeroize(ptr noundef nonnull %4, i64 noundef 276) #11
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #11
+  call void @mbedtls_platform_zeroize(ptr noundef nonnull %3, i64 noundef 276) #11
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #11
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #11
   ret i32 %.0
