@@ -204,15 +204,13 @@ bb.b:                                             ; preds = %bb.a
   %.not.i.i = icmp ne i64 %i.p, 0
   %i.s = icmp ne i64 %i.r, 0
   %.sroa.0.0.i.i = and i1 %.not.i.i, %i.s
-  br i1 %.sroa.0.0.i.i, label %2, label %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionTjjEE6filterNCNvMNtCskeugdADtBsi_12pingora_core10connectorsNtBZ_16ConnectorOptions16from_server_conf0EB11_.exit
-
-2:                                                ; preds = %bb.b
+  %spec.select8 = zext i1 %.sroa.0.0.i.i to i64
   br label %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionTjjEE6filterNCNvMNtCskeugdADtBsi_12pingora_core10connectorsNtBZ_16ConnectorOptions16from_server_conf0EB11_.exit
 
-_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionTjjEE6filterNCNvMNtCskeugdADtBsi_12pingora_core10connectorsNtBZ_16ConnectorOptions16from_server_conf0EB11_.exit: ; preds = %bb.a, %bb.b, %2
-  %.sroa.56.0 = phi i64 [ %i.r, %2 ], [ undef, %bb.b ], [ undef, %bb.a ]
-  %.sroa.4.0 = phi i64 [ %i.p, %2 ], [ undef, %bb.b ], [ undef, %bb.a ]
-  %.sink.i = phi i64 [ 1, %2 ], [ 0, %bb.b ], [ 0, %bb.a ]
+_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionTjjEE6filterNCNvMNtCskeugdADtBsi_12pingora_core10connectorsNtBZ_16ConnectorOptions16from_server_conf0EB11_.exit: ; preds = %bb.b, %bb.a
+  %.sroa.56.0 = phi i64 [ undef, %bb.a ], [ %i.r, %bb.b ]
+  %.sroa.4.0 = phi i64 [ undef, %bb.a ], [ %i.p, %bb.b ]
+  %.sink.i = phi i64 [ 0, %bb.a ], [ %spec.select8, %bb.b ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 136

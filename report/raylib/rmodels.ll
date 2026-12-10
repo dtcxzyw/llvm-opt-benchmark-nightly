@@ -205,15 +205,12 @@ bb.n:                                             ; preds = %bb.m
   %i.ac = getelementptr inbounds nuw i8, ptr %i.y, i64 4
   %.0.copyload36 = load i32, ptr %i.ac, align 1
   %.not73 = icmp eq i32 %.0.copyload36, 5130562
-  br i1 %.not73, label %5, label %.thread76
+  %5 = getelementptr inbounds nuw i8, ptr %i.y, i64 8
+  br i1 %.not73, label %bb.o, label %.thread76
 
-5:                                                ; preds = %bb.n
-  %6 = getelementptr inbounds nuw i8, ptr %i.y, i64 8
-  br label %bb.o
-
-bb.o:                                             ; preds = %5, %bb.l
-  %.158 = phi ptr [ %6, %5 ], [ null, %bb.l ]
-  %.1 = phi i64 [ %i.z, %5 ], [ 0, %bb.l ]
+bb.o:                                             ; preds = %bb.n, %bb.l
+  %.158 = phi ptr [ %5, %bb.n ], [ null, %bb.l ]
+  %.1 = phi i64 [ %i.z, %bb.n ], [ 0, %bb.l ]
   %i.ad = call fastcc i32 @cgltf_parse_json(ptr noundef %4, ptr noundef nonnull %i.v, i64 noundef %i.r, ptr noundef %3) ; 2 uses
   %.not74 = icmp eq i32 %i.ad, 0
   br i1 %.not74, label %bb.p, label %.thread76
@@ -229,8 +226,8 @@ bb.p:                                             ; preds = %bb.o
   store i64 %.1, ptr %i.ai, align 8
   br label %.thread76
 
-.thread76:                                        ; preds = %bb.d, %bb.n, %bb.m, %bb.h, %bb.i, %bb.j, %bb.k, %bb.p, %bb.o, %bb.f, %bb.e
-  %.7 = phi i32 [ %.pr, %bb.d ], [ %i.h, %bb.e ], [ 0, %bb.f ], [ %i.l, %bb.h ], [ 1, %bb.i ], [ %i.ad, %bb.o ], [ 2, %bb.k ], [ 1, %bb.j ], [ 0, %bb.p ], [ 2, %bb.n ], [ 1, %bb.m ]
+.thread76:                                        ; preds = %bb.d, %bb.m, %bb.h, %bb.i, %bb.j, %bb.k, %bb.p, %bb.o, %bb.n, %bb.f, %bb.e
+  %.7 = phi i32 [ %.pr, %bb.d ], [ %i.h, %bb.e ], [ 0, %bb.f ], [ %i.l, %bb.h ], [ 1, %bb.i ], [ %i.ad, %bb.o ], [ 2, %bb.k ], [ 1, %bb.j ], [ 2, %bb.n ], [ 0, %bb.p ], [ 1, %bb.m ]
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #53
   br label %bb.q
 

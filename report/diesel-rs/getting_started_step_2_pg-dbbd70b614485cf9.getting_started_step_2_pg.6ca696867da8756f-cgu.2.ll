@@ -202,8 +202,8 @@ bb.a:
   %i.b = alloca [32 x i8], align 8                ; 7 uses
   %i.c = alloca [1 x i8], align 1                 ; 5 uses
   %i.d = alloca [32 x i8], align 8                ; 6 uses
-  %i.e = alloca [40 x i8], align 8                ; 9 uses
-  %i.f = alloca [32 x i8], align 8                ; 7 uses
+  %i.e = alloca [40 x i8], align 8                ; 10 uses
+  %i.f = alloca [32 x i8], align 8                ; 8 uses
   %i.g = alloca [40 x i8], align 8                ; 6 uses
   %i.h = alloca [32 x i8], align 8                ; 7 uses
   %i.i = alloca [1 x i8], align 1                 ; 5 uses
@@ -389,12 +389,17 @@ bb.n:                                             ; preds = %bb.t
   %spec.select102.i = select i1 %i.ah, ptr %.sroa.68.0.copyload.i, ptr undef
   br label %bb.p
 
+.thread.i98.i:                                    ; preds = %.thread.i
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !301
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !301
+  br label %bb.p
+
 .thread1.i96.i:                                   ; preds = %.thread.i, %bb.s
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !302
   call void @_RNvXs_NtNtCsjRvGck33osM_6diesel2pg13query_builderNtB4_14PgQueryBuilderINtNtB8_13query_builder12QueryBuilderNtNtB6_7backend2PgE15push_identifier(ptr noalias noundef nonnull sret([32 x i8]) align 8 captures(none) dereferenceable(32) %i.d, ptr noalias noundef nonnull align 8 dereferenceable(32) %.sroa.4.0.copyload.i, ptr noalias noundef nonnull readonly captures(address, read_provenance) @23, i64 noundef 5), !noalias !303
   %i.ai = load i64, ptr %i.d, align 8, !range !13, !noalias !302, !noundef !5 ; 2 uses
   %.not.i.i97.i = icmp eq i64 %i.ai, -1
-  br i1 %.not.i.i97.i, label %3, label %bb.o
+  br i1 %.not.i.i97.i, label %.sink.split.i, label %bb.o
 
 bb.o:                                             ; preds = %.thread1.i96.i
   %.sroa.819.0..sroa_idx21.i = getelementptr inbounds nuw i8, ptr %i.d, i64 8
@@ -402,19 +407,13 @@ bb.o:                                             ; preds = %.thread1.i96.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !302
   br label %_RNvXsp_NtNtNtCs9klpmTjOZjv_25getting_started_step_2_pg6schema5posts7columnsNtB5_5titleINtNtCsjRvGck33osM_6diesel13query_builder13QueryFragmentNtNtNtB1r_2pg7backend2PgE8walk_astBb_.exit.i
 
-3:                                                ; preds = %.thread1.i96.i
+.sink.split.i:                                    ; preds = %.thread1.i96.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !302
   br label %bb.u
 
-.sink.split.i:                                    ; preds = %.thread84.i, %.thread.i
-  %.sroa.13.0.i88.ph.i = phi ptr [ undef, %.thread84.i ], [ %.sroa.68.0.copyload.i, %.thread.i ]
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !301
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !301
-  br label %bb.p
-
-bb.p:                                             ; preds = %.sink.split.i, %bb.n
-  %.sroa.15.0.i87.i = phi ptr [ undef, %.sink.split.i ], [ %spec.select101.i, %bb.n ]
-  %.sroa.13.0.i88.i = phi ptr [ %.sroa.13.0.i88.ph.i, %.sink.split.i ], [ %spec.select102.i, %bb.n ]
+bb.p:                                             ; preds = %.thread84.i, %.thread.i98.i, %bb.n
+  %.sroa.15.0.i87.i = phi ptr [ undef, %.thread.i98.i ], [ undef, %.thread84.i ], [ %spec.select101.i, %bb.n ]
+  %.sroa.13.0.i88.i = phi ptr [ %.sroa.68.0.copyload.i, %.thread.i98.i ], [ undef, %.thread84.i ], [ %spec.select102.i, %bb.n ]
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.4.0.copyload.i) ]
   store i64 %.sroa.07.0.copyload.i, ptr %i.e, align 8, !noalias !301
   %.sroa.8.0..sroa_idx.i91.i = getelementptr inbounds nuw i8, ptr %i.e, i64 8
@@ -464,11 +463,13 @@ bb.t:                                             ; preds = %bb.l
   call void @_RNvXs_NtNtCsjRvGck33osM_6diesel2pg13query_builderNtB4_14PgQueryBuilderINtNtB8_13query_builder12QueryBuilderNtNtB6_7backend2PgE8push_sql(ptr noalias noundef nonnull align 8 dereferenceable(32) %.sroa.4.0.copyload.i, ptr noalias noundef nonnull readonly captures(address, read_provenance) @29, i64 noundef 2), !noalias !296
   %i.al = load i8, ptr %.sroa.68.0.copyload.i, align 1, !range !16, !noalias !301, !noundef !5
   %i.am = trunc nuw i8 %i.al to i1
-  br i1 %i.am, label %.thread1.i96.i, label %.sink.split.i
+  br i1 %i.am, label %.thread1.i96.i, label %.thread.i98.i
 
 .thread84.i:                                      ; preds = %bb.t
   store i8 0, ptr %.sroa.4.0.copyload.i, align 1, !noalias !296
-  br label %.sink.split.i
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !301
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !301
+  br label %bb.p
 
 _RNvXsp_NtNtNtCs9klpmTjOZjv_25getting_started_step_2_pg6schema5posts7columnsNtB5_5titleINtNtCsjRvGck33osM_6diesel13query_builder13QueryFragmentNtNtNtB1r_2pg7backend2PgE8walk_astBb_.exit.i: ; preds = %bb.q, %bb.o
   %.sroa.016.0.i = phi i64 [ %i.ak, %bb.q ], [ %i.ai, %bb.o ]
@@ -477,7 +478,7 @@ _RNvXsp_NtNtNtCs9klpmTjOZjv_25getting_started_step_2_pg6schema5posts7columnsNtB5
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.452.0..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.819.i, i64 24, i1 false), !noalias !288
   br label %_RNvXs9n_NtNtCsjRvGck33osM_6diesel10type_impls6tuplesTNtNtNtNtCs9klpmTjOZjv_25getting_started_step_2_pg6schema5posts7columns2idNtBR_5titleNtBR_4bodyNtBR_9publishedEINtNtBa_13query_builder13QueryFragmentNtNtNtBa_2pg7backend2PgE8walk_astBX_.exit
 
-bb.u:                                             ; preds = %.thread2.i95.i, %bb.r, %3
+bb.u:                                             ; preds = %.thread2.i95.i, %bb.r, %.sink.split.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !304
   store i8 1, ptr %i.c, align 1, !noalias !304
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !305

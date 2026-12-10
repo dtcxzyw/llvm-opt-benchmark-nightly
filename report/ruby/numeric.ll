@@ -205,7 +205,7 @@ compare_indexes.exit.i:                           ; preds = %bb.p
   %i.bl = icmp eq i64 %i.bk, 4
   %i.bm = icmp sgt i32 %i.bj, -1
   %or.cond.not.i = select i1 %i.bl, i1 true, i1 %i.bm
-  br i1 %or.cond.not.i, label %3, label %bb.q
+  br i1 %or.cond.not.i, label %bb.aa, label %bb.q
 
 bb.q:                                             ; preds = %compare_indexes.exit.i
   %i.bn = load i64, ptr %i.g, align 8, !tbaa !203 ; 3 uses
@@ -326,23 +326,20 @@ rbimpl_RB_TYPE_P_fastpath.exit.thread.i37.i:      ; preds = %rbimpl_RB_TYPE_P_fa
   %i.di = call i64 @rb_int_and(i64 noundef %i.dg, i64 noundef %i.dh)
   br label %int_aref1.exit
 
-3:                                                ; preds = %compare_indexes.exit.i
-  %4 = icmp eq i32 %i.bj, 0
-  br i1 %4, label %bb.aa, label %.thread.i
+bb.aa:                                            ; preds = %compare_indexes.exit.i
+  %.not.i.a = icmp eq i32 %i.bj, 0
+  br i1 %.not.i.a, label %int_aref2.exit.i, label %.thread.i
 
-bb.aa:                                            ; preds = %3
-  %5 = load i32, ptr %i.i, align 4, !tbaa !16
-  %.not.i.a = icmp eq i32 %5, 0
-  br i1 %.not.i.a, label %int_aref2.exit.i, label %int_aref1.exit
-
-.thread.i:                                        ; preds = %3, %bb.p
+.thread.i:                                        ; preds = %bb.aa, %bb.p
   %i.dj = load i64, ptr %i.g, align 8, !tbaa !203
   %i.dk = call i64 @rb_int_rshift(i64 noundef %2, i64 noundef %i.dj)
   br label %int_aref1.exit
 
 int_aref2.exit.i:                                 ; preds = %bb.aa
-  %i.dl = load i64, ptr %i.g, align 8, !tbaa !203
-  br label %bb.ab
+  %3 = load i32, ptr %i.i, align 4, !tbaa !16
+  %.not.i = icmp eq i32 %3, 0
+  %i.dl = load i64, ptr %i.g, align 8
+  br i1 %.not.i, label %bb.ab, label %int_aref1.exit
 
 bb.ab:                                            ; preds = %int_aref2.exit.i, %bb.e
   %.1.i = phi i64 [ %i.dl, %int_aref2.exit.i ], [ %i.l, %bb.e ] ; 2 uses
@@ -410,8 +407,8 @@ bb.ak:                                            ; preds = %rbimpl_RB_TYPE_P_fa
   %i.el = call i64 @rb_big_aref(i64 noundef %2, i64 noundef %.1.i) #25
   br label %int_aref1.exit
 
-int_aref1.exit:                                   ; preds = %bb.g, %.split.i, %int_zero_p.exit.i, %bb.z, %rbimpl_RB_TYPE_P_fastpath.exit.thread.i37.i, %bb.aa, %.thread.i, %bb.ae, %bb.af, %bb.ah, %bb.ai, %bb.aj, %rbimpl_RB_TYPE_P_fastpath.exit.i8, %bb.ak
-  %.121.i = phi i64 [ 1, %int_zero_p.exit.i ], [ 1, %bb.aa ], [ 1, %.split.i ], [ %i.el, %bb.ak ], [ 1, %bb.g ], [ 4, %rbimpl_RB_TYPE_P_fastpath.exit.i8 ], [ %..i.i, %bb.ae ], [ %.18.i.i, %bb.ah ], [ 1, %bb.af ], [ %.19.i.i, %bb.ai ], [ %i.di, %rbimpl_RB_TYPE_P_fastpath.exit.thread.i37.i ], [ %i.df, %bb.z ], [ %i.dk, %.thread.i ], [ 4, %bb.aj ]
+int_aref1.exit:                                   ; preds = %bb.g, %.split.i, %int_zero_p.exit.i, %bb.z, %rbimpl_RB_TYPE_P_fastpath.exit.thread.i37.i, %.thread.i, %int_aref2.exit.i, %bb.ae, %bb.af, %bb.ah, %bb.ai, %bb.aj, %rbimpl_RB_TYPE_P_fastpath.exit.i8, %bb.ak
+  %.121.i = phi i64 [ 1, %int_zero_p.exit.i ], [ 1, %int_aref2.exit.i ], [ %i.dk, %.thread.i ], [ %i.el, %bb.ak ], [ 1, %bb.g ], [ 4, %rbimpl_RB_TYPE_P_fastpath.exit.i8 ], [ 1, %.split.i ], [ %..i.i, %bb.ae ], [ %.18.i.i, %bb.ah ], [ 1, %bb.af ], [ %.19.i.i, %bb.ai ], [ %i.di, %rbimpl_RB_TYPE_P_fastpath.exit.thread.i37.i ], [ %i.df, %bb.z ], [ 4, %bb.aj ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #25
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #25
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #25

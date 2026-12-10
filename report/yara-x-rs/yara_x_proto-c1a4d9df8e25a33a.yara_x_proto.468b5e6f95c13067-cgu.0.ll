@@ -202,15 +202,13 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d
   %i.q = sub i64 -9223372036854775808, %3
   %i.r = icmp ugt i64 %i.o, %i.q
-  br i1 %i.r, label %4, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_forCs63vnYBEjbPn_12yara_x_proto.exit
-
-4:                                                ; preds = %bb.e
+  %spec.select2 = select i1 %i.r, i64 0, i64 %3
   br label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_forCs63vnYBEjbPn_12yara_x_proto.exit
 
-_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_forCs63vnYBEjbPn_12yara_x_proto.exit: ; preds = %bb.e, %bb.d, %bb.c, %bb.b, %4
-  %.sroa.8.0 = phi i64 [ undef, %bb.d ], [ undef, %bb.b ], [ undef, %bb.c ], [ undef, %4 ], [ %i.m, %bb.e ]
-  %.sroa.6.0 = phi i64 [ undef, %bb.d ], [ undef, %bb.b ], [ undef, %bb.c ], [ undef, %4 ], [ %i.o, %bb.e ]
-  %.sroa.0.0 = phi i64 [ 0, %bb.d ], [ 0, %bb.b ], [ 0, %bb.c ], [ 0, %4 ], [ %3, %bb.e ]
+_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_forCs63vnYBEjbPn_12yara_x_proto.exit: ; preds = %bb.e, %bb.d, %bb.c, %bb.b
+  %.sroa.8.0 = phi i64 [ undef, %bb.d ], [ undef, %bb.b ], [ undef, %bb.c ], [ %i.m, %bb.e ]
+  %.sroa.6.0 = phi i64 [ undef, %bb.d ], [ undef, %bb.b ], [ undef, %bb.c ], [ %i.o, %bb.e ]
+  %.sroa.0.0 = phi i64 [ 0, %bb.d ], [ 0, %bb.b ], [ 0, %bb.c ], [ %spec.select2, %bb.e ]
   %i.s = load ptr, ptr %0, align 8
   %i.t = sub nsw i64 0, %.sroa.8.0
   %i.u = getelementptr inbounds i8, ptr %i.s, i64 %i.t
@@ -613,15 +611,13 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %i.m = icmp ugt i64 %i.k, 9223372036854775792
-  br i1 %i.m, label %1, label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_forCs63vnYBEjbPn_12yara_x_proto.exit.i
-
-1:                                                ; preds = %bb.d
+  %spec.select2.i = select i1 %i.m, i64 0, i64 16
   br label %_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_forCs63vnYBEjbPn_12yara_x_proto.exit.i
 
-_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_forCs63vnYBEjbPn_12yara_x_proto.exit.i: ; preds = %1, %bb.d, %bb.c, %bb.b
-  %.sroa.8.0.i = phi i64 [ undef, %bb.c ], [ undef, %bb.b ], [ %i.i, %bb.d ], [ undef, %1 ]
-  %.sroa.6.0.i = phi i64 [ undef, %bb.c ], [ undef, %bb.b ], [ %i.k, %bb.d ], [ undef, %1 ]
-  %.sroa.0.0.i = phi i64 [ 0, %bb.c ], [ 0, %bb.b ], [ 16, %bb.d ], [ 0, %1 ]
+_RNvMs1_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_11TableLayout20calculate_layout_forCs63vnYBEjbPn_12yara_x_proto.exit.i: ; preds = %bb.d, %bb.c, %bb.b
+  %.sroa.8.0.i = phi i64 [ undef, %bb.c ], [ undef, %bb.b ], [ %i.i, %bb.d ]
+  %.sroa.6.0.i = phi i64 [ undef, %bb.c ], [ undef, %bb.b ], [ %i.k, %bb.d ]
+  %.sroa.0.0.i = phi i64 [ 0, %bb.c ], [ 0, %bb.b ], [ %spec.select2.i, %bb.d ]
   %i.n = load ptr, ptr %0, align 8
   %i.o = sub nsw i64 0, %.sroa.8.0.i
   %i.p = getelementptr inbounds i8, ptr %i.n, i64 %i.o

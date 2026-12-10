@@ -205,13 +205,10 @@ _ZL11singlematchP10MatchStatePKcS2_S2_.exit.thread191: ; preds = %_ZL17matchbrac
 
 .preheader:                                       ; preds = %_ZL11singlematchP10MatchStatePKcS2_S2_.exit.thread191
   %i.he = getelementptr inbounds nuw i8, ptr %.018.i136, i64 1 ; 2 uses
+  %3 = getelementptr inbounds i8, ptr %.018.i136, i64 -1 ; 3 uses
   %i.hf = tail call fastcc noundef ptr @_ZL5matchP10MatchStatePKcS2_(ptr noundef nonnull %0, ptr noundef nonnull %.087.ph.ph, ptr noundef nonnull %i.he), !inline_history !81 ; 2 uses
   %.not.i144285 = icmp eq ptr %i.hf, null
-  br i1 %.not.i144285, label %.lr.ph, label %_ZL13start_captureP10MatchStatePKcS2_i.exit
-
-.lr.ph:                                           ; preds = %.preheader
-  %3 = getelementptr inbounds i8, ptr %.018.i136, i64 -1 ; 3 uses
-  br label %bb.ci
+  br i1 %.not.i144285, label %bb.ci, label %_ZL13start_captureP10MatchStatePKcS2_i.exit
 
 bb.bz:                                            ; preds = %_ZL11singlematchP10MatchStatePKcS2_S2_.exit.thread191
   %i.hg = getelementptr inbounds nuw i8, ptr %.018.i136, i64 1 ; 2 uses
@@ -369,8 +366,8 @@ _ZL11singlematchP10MatchStatePKcS2_S2_.exit161.thread: ; preds = %_ZL11singlemat
   %.not20.i = icmp eq ptr %i.ja, null
   br i1 %.not20.i, label %.critedge, label %._ZL13start_captureP10MatchStatePKcS2_i.exit.loopexit_crit_edge, !llvm.loop !83
 
-bb.ci:                                            ; preds = %.lr.ph, %_ZL11singlematchP10MatchStatePKcS2_S2_.exit175.thread198
-  %.012.i286 = phi ptr [ %.087.ph.ph, %.lr.ph ], [ %i.ka, %_ZL11singlematchP10MatchStatePKcS2_S2_.exit175.thread198 ] ; 3 uses
+bb.ci:                                            ; preds = %.preheader, %_ZL11singlematchP10MatchStatePKcS2_S2_.exit175.thread198
+  %.012.i286 = phi ptr [ %i.ka, %_ZL11singlematchP10MatchStatePKcS2_S2_.exit175.thread198 ], [ %.087.ph.ph, %.preheader ] ; 3 uses
   %.val.i147 = load ptr, ptr %i.r, align 8, !tbaa !26
   %.not.i162 = icmp ult ptr %.012.i286, %.val.i147
   br i1 %.not.i162, label %bb.cj, label %_ZL13start_captureP10MatchStatePKcS2_i.exit
@@ -455,7 +452,7 @@ _ZL17matchbracketclassiPKcS0_.exit.i166.loopexit: ; preds = %bb.cl, %bb.cp, %bb.
 _ZL11singlematchP10MatchStatePKcS2_S2_.exit175:   ; preds = %bb.ck
   br i1 %i.jj, label %_ZL11singlematchP10MatchStatePKcS2_S2_.exit175.thread198, label %_ZL13start_captureP10MatchStatePKcS2_i.exit
 
-_ZL11singlematchP10MatchStatePKcS2_S2_.exit175.thread198: ; preds = %_ZL17matchbracketclassiPKcS0_.exit.i166.loopexit, %.split450, %.split449, %bb.cj, %_ZL11singlematchP10MatchStatePKcS2_S2_.exit175
+_ZL11singlematchP10MatchStatePKcS2_S2_.exit175.thread198: ; preds = %bb.cj, %_ZL11singlematchP10MatchStatePKcS2_S2_.exit175, %.split450, %.split449, %_ZL17matchbracketclassiPKcS0_.exit.i166.loopexit
   %i.ka = getelementptr inbounds nuw i8, ptr %.012.i286, i64 1 ; 2 uses
   %i.kb = tail call fastcc noundef ptr @_ZL5matchP10MatchStatePKcS2_(ptr noundef nonnull %0, ptr noundef nonnull %i.ka, ptr noundef nonnull %i.he), !inline_history !81 ; 2 uses
   %.not.i144 = icmp eq ptr %i.kb, null
@@ -468,8 +465,8 @@ bb.cs:                                            ; preds = %_ZL11singlematchP10
 ._ZL13start_captureP10MatchStatePKcS2_i.exit.loopexit_crit_edge: ; preds = %.lr.ph593
   br label %_ZL13start_captureP10MatchStatePKcS2_i.exit, !llvm.loop !83
 
-_ZL13start_captureP10MatchStatePKcS2_i.exit:      ; preds = %_ZL11singlematchP10MatchStatePKcS2_S2_.exit.thread, %bb.bz, %bb.bg, %_ZL13check_captureP10MatchStatei.exit.i, %bb.aa, %bb.z, %bb.am, %_ZL17matchbracketclassiPKcS0_.exit128, %_ZL17matchbracketclassiPKcS0_.exit, %bb.f, %bb.ad, %_ZL11singlematchP10MatchStatePKcS2_S2_.exit175.thread198, %_ZL11singlematchP10MatchStatePKcS2_S2_.exit175, %bb.ci, %.split449, %.split450, %_ZL17matchbracketclassiPKcS0_.exit.i166.loopexit, %.critedge, %.critedge.preheader, %._ZL13start_captureP10MatchStatePKcS2_i.exit.loopexit_crit_edge, %.preheader, %bb.t, %_ZL16capture_to_closeP10MatchState.exit, %bb.p, %bb.o, %bb.l, %bb.k, %bb.v
-  %.6 = phi ptr [ null, %_ZL17matchbracketclassiPKcS0_.exit128 ], [ %i.bn, %_ZL16capture_to_closeP10MatchState.exit ], [ null, %bb.l ], [ null, %bb.p ], [ %i.br, %bb.v ], [ null, %bb.t ], [ %i.hf, %.preheader ], [ null, %_ZL17matchbracketclassiPKcS0_.exit.i166.loopexit ], [ %i.ai, %bb.k ], [ %i.ar, %bb.o ], [ null, %bb.ad ], [ null, %.critedge ], [ %i.ja, %._ZL13start_captureP10MatchStatePKcS2_i.exit.loopexit_crit_edge ], [ null, %.critedge.preheader ], [ null, %.split450 ], [ null, %.split449 ], [ null, %bb.ci ], [ %i.kb, %_ZL11singlematchP10MatchStatePKcS2_S2_.exit175.thread198 ], [ null, %_ZL11singlematchP10MatchStatePKcS2_S2_.exit175 ], [ %.087.ph.ph, %bb.f ], [ null, %bb.am ], [ null, %_ZL17matchbracketclassiPKcS0_.exit ], [ null, %_ZL11singlematchP10MatchStatePKcS2_S2_.exit.thread ], [ %i.hh, %bb.bz ], [ null, %bb.bg ], [ null, %_ZL13check_captureP10MatchStatei.exit.i ], [ null, %bb.aa ], [ null, %bb.z ]
+_ZL13start_captureP10MatchStatePKcS2_i.exit:      ; preds = %_ZL11singlematchP10MatchStatePKcS2_S2_.exit.thread, %bb.bz, %bb.bg, %_ZL13check_captureP10MatchStatei.exit.i, %bb.aa, %bb.z, %bb.am, %_ZL17matchbracketclassiPKcS0_.exit128, %_ZL17matchbracketclassiPKcS0_.exit, %bb.f, %bb.ad, %_ZL17matchbracketclassiPKcS0_.exit.i166.loopexit, %.split449, %.split450, %_ZL11singlematchP10MatchStatePKcS2_S2_.exit175, %_ZL11singlematchP10MatchStatePKcS2_S2_.exit175.thread198, %bb.ci, %.critedge, %.preheader, %.critedge.preheader, %._ZL13start_captureP10MatchStatePKcS2_i.exit.loopexit_crit_edge, %bb.t, %_ZL16capture_to_closeP10MatchState.exit, %bb.p, %bb.o, %bb.l, %bb.k, %bb.v
+  %.6 = phi ptr [ null, %_ZL17matchbracketclassiPKcS0_.exit128 ], [ %i.bn, %_ZL16capture_to_closeP10MatchState.exit ], [ null, %bb.l ], [ null, %bb.p ], [ %i.br, %bb.v ], [ null, %bb.t ], [ null, %.critedge ], [ null, %bb.ci ], [ %i.ai, %bb.k ], [ %i.ar, %bb.o ], [ %i.hf, %.preheader ], [ %i.ja, %._ZL13start_captureP10MatchStatePKcS2_i.exit.loopexit_crit_edge ], [ null, %.critedge.preheader ], [ null, %bb.ad ], [ null, %_ZL17matchbracketclassiPKcS0_.exit.i166.loopexit ], [ null, %.split449 ], [ %i.kb, %_ZL11singlematchP10MatchStatePKcS2_S2_.exit175.thread198 ], [ null, %.split450 ], [ null, %_ZL11singlematchP10MatchStatePKcS2_S2_.exit175 ], [ %.087.ph.ph, %bb.f ], [ null, %bb.am ], [ null, %_ZL17matchbracketclassiPKcS0_.exit ], [ null, %_ZL11singlematchP10MatchStatePKcS2_S2_.exit.thread ], [ %i.hh, %bb.bz ], [ null, %bb.bg ], [ null, %_ZL13check_captureP10MatchStatei.exit.i ], [ null, %bb.aa ], [ null, %bb.z ]
   %i.kd = load i32, ptr %0, align 8, !tbaa !24
   %i.ke = add nsw i32 %i.kd, 1
   store i32 %i.ke, ptr %0, align 8, !tbaa !24

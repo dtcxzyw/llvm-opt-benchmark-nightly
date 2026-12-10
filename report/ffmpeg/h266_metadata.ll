@@ -88,11 +88,11 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %.lr.ph, %bb.o
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.o ] ; 2 uses
-  %.059133 = phi ptr [ null, %.lr.ph ], [ %.4.ph, %bb.o ] ; 5 uses
-  %.064132 = phi i8 [ 0, %.lr.ph ], [ %.266.ph, %bb.o ] ; 3 uses
-  %.068131 = phi i32 [ 8, %.lr.ph ], [ %.270.ph, %bb.o ] ; 2 uses
-  %.072130 = phi i32 [ 0, %.lr.ph ], [ %.274.ph, %bb.o ] ; 4 uses
-  %.076129 = phi ptr [ null, %.lr.ph ], [ %.480.ph, %bb.o ] ; 5 uses
+  %.059133 = phi ptr [ null, %.lr.ph ], [ %.076.fr, %bb.o ] ; 5 uses
+  %.059127 = phi ptr [ null, %.lr.ph ], [ %.480.ph, %bb.o ] ; 5 uses
+  %.064126 = phi i8 [ 0, %.lr.ph ], [ %.266116, %bb.o ] ; 3 uses
+  %.072130 = phi i32 [ 8, %.lr.ph ], [ %.270.ph, %bb.o ] ; 2 uses
+  %.072124 = phi i32 [ 0, %.lr.ph ], [ %.274114, %bb.o ] ; 4 uses
   %i.s = getelementptr inbounds nuw [56 x i8], ptr %i.r, i64 %indvars.iv
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 40
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !33   ; 10 uses
@@ -104,7 +104,7 @@ bb.i:                                             ; preds = %bb.h
   %i.w = load i8, ptr %i.v, align 1, !tbaa !34
   %i.x = zext i8 %i.w to i32
   %i.y = add nsw i32 %i.x, -1
-  %spec.select = tail call i32 @llvm.smin.i32(i32 %.068131, i32 %i.y) ; 5 uses
+  %spec.select = tail call i32 @llvm.smin.i32(i32 %.072130, i32 %i.y) ; 5 uses
   %i.z = getelementptr inbounds nuw i8, ptr %i.u, i64 1
   %i.aa = load i8, ptr %i.z, align 1, !tbaa !35
   switch i8 %i.aa, label %bb.o [
@@ -128,11 +128,11 @@ bb.k:                                             ; preds = %bb.i, %bb.i, %bb.i,
   %i.ad = getelementptr inbounds nuw i8, ptr %i.u, i64 1345
   %i.ae = load i8, ptr %i.ad, align 1, !tbaa !46  ; 2 uses
   %i.af = icmp eq i8 %i.ae, 0
-  %spec.store.select = select i1 %i.af, i32 2, i32 %.072130 ; 2 uses
+  %spec.store.select = select i1 %i.af, i32 2, i32 %.072124 ; 2 uses
   %i.ag = icmp eq i8 %i.ae, 1
   %i.ah = tail call i32 @llvm.smax.i32(i32 %spec.store.select, i32 1)
   %spec.store.select5 = select i1 %i.ag, i32 %i.ah, i32 %spec.store.select ; 3 uses
-  %.not88 = icmp eq ptr %.059133, null
+  %.not88 = icmp eq ptr %.059127, null
   br i1 %.not88, label %bb.l, label %bb.o
 
 bb.l:                                             ; preds = %bb.k
@@ -146,21 +146,22 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.o
 
 bb.n:                                             ; preds = %bb.l
-  %.not90 = icmp eq ptr %.076129, null
+  %.not90 = icmp eq ptr %.059133, null
   br i1 %.not90, label %.thread114, label %bb.o
 
-bb.o:                                             ; preds = %bb.i, %bb.n, %bb.h, %bb.j, %bb.m, %bb.k
-  %.480.ph = phi ptr [ %.076129, %bb.k ], [ %i.ak, %bb.m ], [ %.076129, %bb.h ], [ %i.ab, %bb.j ], [ %.076129, %bb.i ], [ %.076129, %bb.n ] ; 3 uses
-  %.274.ph = phi i32 [ %spec.store.select5, %bb.k ], [ %spec.store.select5, %bb.m ], [ %.072130, %bb.h ], [ %.072130, %bb.j ], [ %.072130, %bb.i ], [ %spec.store.select5, %bb.n ] ; 2 uses
-  %.270.ph = phi i32 [ %spec.select, %bb.k ], [ %spec.select, %bb.m ], [ %.068131, %bb.h ], [ %spec.select, %bb.j ], [ %spec.select, %bb.i ], [ %spec.select, %bb.n ] ; 2 uses
-  %.266.ph = phi i8 [ %i.ac, %bb.k ], [ %i.ac, %bb.m ], [ %.064132, %bb.h ], [ %.064132, %bb.j ], [ %.064132, %bb.i ], [ %i.ac, %bb.n ] ; 2 uses
-  %.4.ph = phi ptr [ %.059133, %bb.k ], [ %i.u, %bb.m ], [ %.059133, %bb.h ], [ %.059133, %bb.j ], [ %.059133, %bb.i ], [ %i.u, %bb.n ]
+bb.o:                                             ; preds = %bb.i, %bb.n, %bb.k, %bb.m, %bb.j, %bb.h
+  %.480.ph = phi ptr [ %i.u, %bb.n ], [ %.059127, %bb.k ], [ %.059127, %bb.h ], [ %.059127, %bb.j ], [ %.059127, %bb.i ], [ %i.u, %bb.m ]
+  %.266116 = phi i8 [ %i.ac, %bb.n ], [ %i.ac, %bb.k ], [ %.064126, %bb.h ], [ %.064126, %bb.j ], [ %.064126, %bb.i ], [ %i.ac, %bb.m ] ; 2 uses
+  %.270.ph = phi i32 [ %spec.select, %bb.n ], [ %spec.select, %bb.k ], [ %.072130, %bb.h ], [ %spec.select, %bb.j ], [ %spec.select, %bb.i ], [ %spec.select, %bb.m ] ; 2 uses
+  %.274114 = phi i32 [ %spec.store.select5, %bb.n ], [ %spec.store.select5, %bb.k ], [ %.072124, %bb.h ], [ %.072124, %bb.j ], [ %.072124, %bb.i ], [ %spec.store.select5, %bb.m ] ; 2 uses
+  %.4.ph = phi ptr [ %.059133, %bb.n ], [ %.059133, %bb.k ], [ %.059133, %bb.h ], [ %i.ab, %bb.j ], [ %.059133, %bb.i ], [ %i.ak, %bb.m ]
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
+  %.076.fr = freeze ptr %.4.ph                    ; 3 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge, label %bb.h, !llvm.loop !9
 
 ._crit_edge:                                      ; preds = %bb.o
-  %.not91 = icmp eq ptr %.480.ph, null
+  %.not91 = icmp eq ptr %.076.fr, null
   br i1 %.not91, label %.thread114, label %bb.p
 
 .thread114:                                       ; preds = %bb.n, %bb.g, %._crit_edge
@@ -168,10 +169,10 @@ bb.o:                                             ; preds = %bb.i, %bb.n, %bb.h,
   br label %.thread121
 
 bb.p:                                             ; preds = %._crit_edge
-  %i.al = trunc nuw nsw i32 %.274.ph to i8
+  %i.al = trunc nuw nsw i32 %.274114 to i8
   %i.am = trunc nsw i32 %.270.ph to i8
   %i.an = add nsw i8 %i.am, 1
-  store i8 %.266.ph, ptr %i.o, align 8, !tbaa !49
+  store i8 %.266116, ptr %i.o, align 8, !tbaa !49
   %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 81
   store i8 20, ptr %.sroa.2.0..sroa_idx, align 1, !tbaa !49
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 82
@@ -180,10 +181,10 @@ bb.p:                                             ; preds = %._crit_edge
   store i8 0, ptr %.sroa.4.0..sroa_idx, align 1, !tbaa !49
   %i.ao = getelementptr inbounds nuw i8, ptr %i.b, i64 85
   store i8 %i.al, ptr %i.ao, align 1, !tbaa !50
-  %i.ap = load i8, ptr %.480.ph, align 2, !tbaa !51
+  %i.ap = load i8, ptr %.076.fr, align 2, !tbaa !51
   %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 84
   store i8 %i.ap, ptr %i.aq, align 4, !tbaa !52
-  %i.ar = tail call i32 @ff_cbs_insert_unit_content(ptr noundef nonnull %2, i32 noundef 0, i32 noundef 20, ptr noundef nonnull %i.o, ptr noundef null) #3 ; 2 uses
+  %i.ar = tail call i32 @ff_cbs_insert_unit_content(ptr noundef %2, i32 noundef 0, i32 noundef 20, ptr noundef nonnull %i.o, ptr noundef null) #3 ; 2 uses
   %i.as = icmp slt i32 %i.ar, 0
   br i1 %i.as, label %bb.q, label %.thread121
 

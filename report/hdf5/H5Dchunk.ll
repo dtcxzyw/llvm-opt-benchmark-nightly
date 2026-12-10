@@ -205,10 +205,9 @@ bb.bw:                                            ; preds = %.lr.ph365
 
 bb.bx:                                            ; preds = %bb.bw
   %i.ks = add i32 %.5184344362, -1                ; 2 uses
-  %.not395 = icmp eq i32 %i.ks, 0
-  br i1 %.not395, label %9, label %bb.cb
-
-9:                                                ; preds = %bb.bx
+  %.not395 = icmp eq i32 %i.ks, 0                 ; 2 uses
+  %spec.select391 = select i1 %.not395, i64 %i.je, i64 %.6217342364
+  %spec.select392 = select i1 %.not395, ptr %i.ec, ptr %.4204343363
   br label %bb.cb
 
 .split.us:                                        ; preds = %bb.bv, %bb.bs, %.lr.ph347.split, %.lr.ph347.split.us
@@ -240,10 +239,10 @@ bb.ca:                                            ; preds = %bb.bz
   %i.lc = load i64, ptr %i.eb, align 8, !tbaa !24
   br label %.loopexit
 
-bb.cb:                                            ; preds = %bb.bx, %9, %bb.bw, %.lr.ph365
-  %.8219 = phi i64 [ %.6217342364, %bb.bx ], [ %i.je, %9 ], [ %.6217342364, %.lr.ph365 ], [ %.6217342364, %bb.bw ] ; 3 uses
-  %.6206 = phi ptr [ %.4204343363, %bb.bx ], [ %i.ec, %9 ], [ %.4204343363, %.lr.ph365 ], [ %.4204343363, %bb.bw ] ; 3 uses
-  %.7186 = phi i32 [ %i.ks, %bb.bx ], [ 0, %9 ], [ %.5184344362, %.lr.ph365 ], [ %.5184344362, %bb.bw ] ; 3 uses
+bb.cb:                                            ; preds = %bb.bx, %bb.bw, %.lr.ph365
+  %.8219 = phi i64 [ %spec.select391, %bb.bx ], [ %.6217342364, %bb.bw ], [ %.6217342364, %.lr.ph365 ] ; 3 uses
+  %.6206 = phi ptr [ %spec.select392, %bb.bx ], [ %.4204343363, %bb.bw ], [ %.4204343363, %.lr.ph365 ] ; 3 uses
+  %.7186 = phi i32 [ %i.ks, %bb.bx ], [ %.5184344362, %bb.bw ], [ %.5184344362, %.lr.ph365 ] ; 3 uses
   %i.ld = icmp slt i64 %indvars.iv416, 1
   br i1 %i.ld, label %.loopexit456, label %bb.bv, !llvm.loop !341
 

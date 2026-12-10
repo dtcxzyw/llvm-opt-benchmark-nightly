@@ -204,13 +204,15 @@ bb.ar:                                            ; preds = %bb.aq
 bb.as:                                            ; preds = %bb.ar
   %i.el = load ptr, ptr %3, align 8, !tbaa !1221, !nonnull !440, !align !505
   %i.em = invoke noundef zeroext i1 @_ZNK6duckdb20ColumnDataCollection4ScanERNS_19ColumnDataScanStateERNS_9DataChunkE(ptr noundef nonnull align 8 dereferenceable(112) %i.el, ptr noundef nonnull align 8 dereferenceable(144) %i.cs, ptr noundef nonnull align 8 dereferenceable(72) %i.cr)
-          to label %bb.at unwind label %bb.au
+          to label %bb.at unwind label %bb.au     ; 3 uses
 
 bb.at:                                            ; preds = %bb.as
   %i.en = load i64, ptr %i.cv, align 8, !tbaa !1222
   %i.eo = add i64 %i.en, 1
   store i64 %i.eo, ptr %i.cv, align 8, !tbaa !1222
-  br i1 %i.em, label %20, label %bb.av
+  %spec.select91.i = select i1 %i.em, i32 0, i32 3
+  %spec.select92.i = select i1 %i.em, ptr %i.cr, ptr null
+  br label %bb.av
 
 bb.au:                                            ; preds = %bb.as, %bb.aq, %bb.ap
   %i.ep = landingpad { ptr, i32 }
@@ -220,13 +222,10 @@ bb.au:                                            ; preds = %bb.as, %bb.aq, %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #27
   br label %.loopexit.split-lp.i
 
-20:                                               ; preds = %bb.at
-  br label %bb.av
-
-bb.av:                                            ; preds = %20, %bb.at, %bb.ar
-  %cond.i = phi i1 [ true, %20 ], [ false, %bb.at ], [ false, %bb.ar ]
-  %.044.i = phi i32 [ 0, %20 ], [ 3, %bb.at ], [ 3, %bb.ar ]
-  %.043.i = phi ptr [ %i.cr, %20 ], [ null, %bb.at ], [ null, %bb.ar ]
+bb.av:                                            ; preds = %bb.at, %bb.ar
+  %cond.i = phi i1 [ false, %bb.ar ], [ %i.em, %bb.at ]
+  %.044.i = phi i32 [ 3, %bb.ar ], [ %spec.select91.i, %bb.at ]
+  %.043.i = phi ptr [ null, %bb.ar ], [ %spec.select92.i, %bb.at ]
   %i.eq = load ptr, ptr %i.ed, align 8, !tbaa !317 ; 8 uses
   %.not.i.i.i.i.i = icmp eq ptr %i.eq, null
   br i1 %.not.i.i.i.i.i, label %_ZN6duckdb15SelectionVectorD2Ev.exit.i, label %bb.aw

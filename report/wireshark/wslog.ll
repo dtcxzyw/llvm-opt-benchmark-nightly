@@ -202,16 +202,15 @@ filter_contains.exit:                             ; preds = %.lr.ph.i
   %i.o = load ptr, ptr @fatal_filter, align 8
   %i.p = getelementptr i8, ptr %i.o, i64 8
   %i.q = load i8, ptr %i.p, align 8, !range !8, !noundef !9
-  %i.r = trunc nuw i8 %i.q to i1
-  br i1 %i.r, label %9, label %filter_contains.exit.thread
-
-9:                                                ; preds = %filter_contains.exit
+  %i.r = trunc nuw i8 %i.q to i1                  ; 3 uses
+  %not. = xor i1 %i.r, true
+  %spec.select50 = select i1 %i.r, ptr @.str.64, ptr null
   br label %filter_contains.exit.thread
 
-filter_contains.exit.thread:                      ; preds = %bb.e, %bb.d, %bb.c, %bb.a, %bb.b, %9, %filter_contains.exit
-  %.042 = phi i1 [ false, %bb.b ], [ true, %9 ], [ false, %filter_contains.exit ], [ true, %bb.a ], [ false, %bb.c ], [ false, %bb.d ], [ false, %bb.e ]
-  %.not46 = phi i1 [ true, %bb.b ], [ false, %9 ], [ true, %filter_contains.exit ], [ false, %bb.a ], [ true, %bb.c ], [ true, %bb.d ], [ true, %bb.e ] ; 2 uses
-  %.0 = phi ptr [ null, %bb.b ], [ @.str.64, %9 ], [ null, %filter_contains.exit ], [ @.str.63, %bb.a ], [ null, %bb.c ], [ null, %bb.d ], [ null, %bb.e ] ; 3 uses
+filter_contains.exit.thread:                      ; preds = %bb.e, %bb.d, %bb.c, %filter_contains.exit, %bb.a, %bb.b
+  %.042 = phi i1 [ false, %bb.b ], [ true, %bb.a ], [ %i.r, %filter_contains.exit ], [ false, %bb.c ], [ false, %bb.d ], [ false, %bb.e ]
+  %.not46 = phi i1 [ true, %bb.b ], [ false, %bb.a ], [ %not., %filter_contains.exit ], [ true, %bb.c ], [ true, %bb.d ], [ true, %bb.e ] ; 2 uses
+  %.0 = phi ptr [ null, %bb.b ], [ @.str.63, %bb.a ], [ %spec.select50, %filter_contains.exit ], [ null, %bb.c ], [ null, %bb.d ], [ null, %bb.e ] ; 3 uses
   %i.s = load ptr, ptr @custom_log, align 8
   %.not45 = icmp eq ptr %i.s, null
   br i1 %.not45, label %bb.h, label %bb.f

@@ -204,16 +204,15 @@ try_len.exit53.i:                                 ; preds = %try_len.exit45.i
   %i.u = icmp ugt i64 %i.t, %1
   %spec.select29.i51.i = tail call i64 @llvm.usub.sat.i64(i64 range(i64 3, 0) %1, i64 %i.s)
   %.1.i52.i = select i1 %i.u, i64 %spec.select29.i51.i, i64 %spec.select.i50.i ; 2 uses
-  %.not.i = icmp eq i64 %.1.i52.i, 0
-  br i1 %.not.i, label %determine_len.exit, label %4
-
-4:                                                ; preds = %try_len.exit53.i
+  %.not.i = icmp ne i64 %.1.i52.i, 0              ; 2 uses
+  %spec.select.i = zext i1 %.not.i to i32
+  %spec.select71.i = select i1 %.not.i, i64 %i.s, i64 0
   br label %determine_len.exit
 
-determine_len.exit:                               ; preds = %try_len.exit45.i, %try_len.exit53.i, %4
-  %.127.i = phi i32 [ 0, %try_len.exit53.i ], [ 1, %4 ], [ 1, %try_len.exit45.i ]
-  %.125.i = phi i64 [ 0, %try_len.exit53.i ], [ %.1.i52.i, %4 ], [ 0, %try_len.exit45.i ] ; 2 uses
-  %.1.i = phi i64 [ 0, %try_len.exit53.i ], [ %i.s, %4 ], [ %i.s, %try_len.exit45.i ]
+determine_len.exit:                               ; preds = %try_len.exit45.i, %try_len.exit53.i
+  %.127.i = phi i32 [ %spec.select.i, %try_len.exit53.i ], [ 1, %try_len.exit45.i ]
+  %.125.i = phi i64 [ %.1.i52.i, %try_len.exit53.i ], [ 0, %try_len.exit45.i ] ; 2 uses
+  %.1.i = phi i64 [ %spec.select71.i, %try_len.exit53.i ], [ %i.s, %try_len.exit45.i ]
   %.not29.1.i = icmp ult i64 %.sink.i40.i, %.125.i
   %or.cond.i = select i1 %.023.i41.i, i1 true, i1 %.not29.1.i ; 3 uses
   %.125.1.i = select i1 %or.cond.i, i64 %.125.i, i64 %.sink.i40.i ; 2 uses

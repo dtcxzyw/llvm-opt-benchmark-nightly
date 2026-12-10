@@ -204,8 +204,8 @@ _RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread.thread: ; preds 
   br label %bb.r
 
 _RNvXs_NtNtNtCs8Chj7Szqq0n_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit.thread: ; preds = %bb.q, %bb.p, %_RNvXs_NtNtNtCs8Chj7Szqq0n_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit, %bb.n, %bb.m, %_RNvXs_NtNtNtCs8Chj7Szqq0n_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit.us, %._RNvXs_NtNtNtCs8Chj7Szqq0n_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit.thread.loopexit_crit_edge152, %.split.us, %.split167.us, %.split170.us, %.split173.us
-  %.sroa.011.0118 = phi i64 [ %.us-phi174, %.split173.us ], [ %.us-phi168, %.split167.us ], [ %.us-phi171, %.split170.us ], [ %.us-phi165, %.split.us ], [ %.sroa.7.0142.us, %bb.n ], [ %.sroa.7.0142, %._RNvXs_NtNtNtCs8Chj7Szqq0n_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit.thread.loopexit_crit_edge152 ], [ %.sroa.7.0142.us, %_RNvXs_NtNtNtCs8Chj7Szqq0n_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit.us ], [ %.sroa.7.0142.us, %bb.m ], [ %.sroa.7.0142, %_RNvXs_NtNtNtCs8Chj7Szqq0n_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit ], [ %.sroa.7.0142, %bb.p ], [ %.sroa.7.0142, %bb.q ] ; 7 uses
-  %i.af = phi i1 [ true, %.split173.us ], [ true, %.split167.us ], [ true, %.split170.us ], [ true, %.split.us ], [ false, %bb.n ], [ true, %._RNvXs_NtNtNtCs8Chj7Szqq0n_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit.thread.loopexit_crit_edge152 ], [ true, %bb.m ], [ true, %_RNvXs_NtNtNtCs8Chj7Szqq0n_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit.us ], [ false, %bb.q ], [ true, %bb.p ], [ true, %_RNvXs_NtNtNtCs8Chj7Szqq0n_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit ]
+  %.sroa.011.0118 = phi i64 [ %.us-phi174, %.split173.us ], [ %.us-phi168, %.split167.us ], [ %.us-phi171, %.split170.us ], [ %.us-phi165, %.split.us ], [ %.sroa.7.0142.us, %bb.n ], [ %.sroa.7.0142, %._RNvXs_NtNtNtCs8Chj7Szqq0n_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit.thread.loopexit_crit_edge152 ], [ %.sroa.7.0142.us, %_RNvXs_NtNtNtCs8Chj7Szqq0n_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit.us ], [ %.sroa.7.0142.us, %bb.m ], [ %.sroa.7.0142, %_RNvXs_NtNtNtCs8Chj7Szqq0n_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit ], [ %.sroa.7.0142, %bb.p ], [ %.sroa.7.0142, %bb.q ] ; 6 uses
+  %i.af = phi i1 [ true, %.split173.us ], [ true, %.split167.us ], [ true, %.split170.us ], [ true, %.split.us ], [ false, %bb.n ], [ true, %._RNvXs_NtNtNtCs8Chj7Szqq0n_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit.thread.loopexit_crit_edge152 ], [ true, %bb.m ], [ true, %_RNvXs_NtNtNtCs8Chj7Szqq0n_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit.us ], [ false, %bb.q ], [ true, %bb.p ], [ true, %_RNvXs_NtNtNtCs8Chj7Szqq0n_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit ] ; 3 uses
   %.sroa.019.0 = phi ptr [ @17, %.split173.us ], [ @15, %.split167.us ], [ @16, %.split170.us ], [ @13, %.split.us ], [ null, %bb.n ], [ @14, %._RNvXs_NtNtNtCs8Chj7Szqq0n_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit.thread.loopexit_crit_edge152 ], [ @11, %bb.m ], [ @12, %_RNvXs_NtNtNtCs8Chj7Szqq0n_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit.us ], [ null, %bb.q ], [ @11, %bb.p ], [ @12, %_RNvXs_NtNtNtCs8Chj7Szqq0n_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterhEENtNtNtB8_6traits8iterator8Iterator4nextCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g)
   %i.ag = icmp ugt i64 %.sroa.011.0118, %.sroa.14.0192
@@ -264,19 +264,18 @@ _RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread: ; preds = %bb.o
   store ptr %.sroa.029.0193, ptr %i.g, align 8, !captures !8
   store i64 %.sroa.011.0118, ptr %i.q, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
-  br i1 %i.af, label %bb.r, label %5
-
-5:                                                ; preds = %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread
+  %spec.select309 = select i1 %i.af, ptr %.sroa.019.0, ptr inttoptr (i64 1 to ptr)
+  %spec.select310 = select i1 %i.af, i64 2, i64 0
   br label %bb.r
 
-bb.r:                                             ; preds = %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread.thread, %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread, %5
-  %6 = phi i1 [ true, %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread ], [ false, %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread.thread ], [ false, %5 ] ; 2 uses
-  %.sroa.011.0118247254257 = phi i64 [ %.sroa.011.0118, %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread ], [ %.sroa.14.0192, %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread.thread ], [ %.sroa.011.0118, %5 ]
-  %storemerge244 = phi ptr [ %.sroa.019.0, %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread ], [ inttoptr (i64 1 to ptr), %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread.thread ], [ inttoptr (i64 1 to ptr), %5 ]
-  %storemerge = phi i64 [ 2, %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread ], [ 0, %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread.thread ], [ 0, %5 ]
+bb.r:                                             ; preds = %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread, %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread.thread
+  %5 = phi i1 [ %i.af, %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread ], [ false, %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread.thread ] ; 2 uses
+  %.sroa.011.0118247254257 = phi i64 [ %.sroa.011.0118, %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread ], [ %.sroa.14.0192, %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread.thread ]
+  %storemerge244 = phi ptr [ %spec.select309, %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread ], [ inttoptr (i64 1 to ptr), %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread.thread ]
+  %storemerge = phi i64 [ %spec.select310, %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread ], [ 0, %_RNvNtNtCs8Chj7Szqq0n_4core3str6traits11check_range.exit.thread.thread ]
   store ptr %storemerge244, ptr %i.f, align 8
   store i64 %storemerge, ptr %i.r, align 8
-  %.89 = zext i1 %6 to i64
+  %.89 = zext i1 %5 to i64
   %i.ap = add i64 %.sroa.011.0118247254257, %.89  ; 7 uses
   %i.aq = icmp eq i64 %i.ap, 0
   br i1 %i.aq, label %_RNvXs9_NtNtCs8Chj7Szqq0n_4core3str6traitsINtNtNtB9_3ops5range9RangeFromjEINtNtNtB9_5slice5index10SliceIndexeE3get.exit, label %bb.s
@@ -312,7 +311,7 @@ _RNvXs9_NtNtCs8Chj7Szqq0n_4core3str6traitsINtNtNtB9_3ops5range9RangeFromjEINtNtN
   unreachable
 
 bb.u:                                             ; preds = %_RNvXs9_NtNtCs8Chj7Szqq0n_4core3str6traitsINtNtNtB9_3ops5range9RangeFromjEINtNtNtB9_5slice5index10SliceIndexeE3get.exit
-  br i1 %6, label %bb.v, label %bb.w
+  br i1 %5, label %bb.v, label %bb.w
 
 bb.v:                                             ; preds = %.split.i93, %bb.u
   %.sroa.14.1 = phi i64 [ %i.av, %bb.u ], [ %i.bg, %.split.i93 ] ; 2 uses

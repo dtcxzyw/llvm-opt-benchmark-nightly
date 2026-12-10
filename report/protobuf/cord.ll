@@ -204,22 +204,21 @@ bb.o:                                             ; preds = %bb.a
   br label %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit
 
 _ZNK4absl12lts_202505124Cord11chunk_beginEv.exit: ; preds = %_ZN4absl12lts_2025051213cord_internal18CordRepBtreeReader4InitEPNS1_12CordRepBtreeE.exit.i.i.i, %_ZN4absl12lts_2025051213cord_internal8EdgeDataEPKNS1_7CordRepE.exit.i.i.i, %bb.o
-  %i.cd = phi i64 [ 0, %bb.o ], [ 0, %_ZN4absl12lts_2025051213cord_internal8EdgeDataEPKNS1_7CordRepE.exit.i.i.i ], [ %i.bc, %_ZN4absl12lts_2025051213cord_internal18CordRepBtreeReader4InitEPNS1_12CordRepBtreeE.exit.i.i.i ] ; 2 uses
+  %i.cd = phi i64 [ 0, %bb.o ], [ 0, %_ZN4absl12lts_2025051213cord_internal8EdgeDataEPKNS1_7CordRepE.exit.i.i.i ], [ %i.bc, %_ZN4absl12lts_2025051213cord_internal18CordRepBtreeReader4InitEPNS1_12CordRepBtreeE.exit.i.i.i ]
   %.sroa.2.0.copyload.i = phi ptr [ %spec.select.i.i.i, %bb.o ], [ %.sroa.3.0.i.i.i.i, %_ZN4absl12lts_2025051213cord_internal8EdgeDataEPKNS1_7CordRepE.exit.i.i.i ], [ %.sroa.3.0.i.i.i.i.i, %_ZN4absl12lts_2025051213cord_internal18CordRepBtreeReader4InitEPNS1_12CordRepBtreeE.exit.i.i.i ]
-  %.sroa.0.0.copyload.i = phi i64 [ %i.cb, %bb.o ], [ %i.bp, %_ZN4absl12lts_2025051213cord_internal8EdgeDataEPKNS1_7CordRepE.exit.i.i.i ], [ %i.bb, %_ZN4absl12lts_2025051213cord_internal18CordRepBtreeReader4InitEPNS1_12CordRepBtreeE.exit.i.i.i ] ; 3 uses
+  %.sroa.0.0.copyload.i = phi i64 [ %i.cb, %bb.o ], [ %i.bp, %_ZN4absl12lts_2025051213cord_internal8EdgeDataEPKNS1_7CordRepE.exit.i.i.i ], [ %i.bb, %_ZN4absl12lts_2025051213cord_internal18CordRepBtreeReader4InitEPNS1_12CordRepBtreeE.exit.i.i.i ] ; 2 uses
   %.pr = phi i64 [ %i.cb, %bb.o ], [ %i.h, %_ZN4absl12lts_2025051213cord_internal8EdgeDataEPKNS1_7CordRepE.exit.i.i.i ], [ %.pr.pre.pre, %_ZN4absl12lts_2025051213cord_internal18CordRepBtreeReader4InitEPNS1_12CordRepBtreeE.exit.i.i.i ] ; 2 uses
-  %.not = icmp eq i64 %.pr, 0
-  br i1 %.not, label %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit.thread, label %6
-
-6:                                                ; preds = %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit
+  %.not = icmp eq i64 %.pr, 0                     ; 2 uses
+  %spec.select83 = select i1 %.not, i64 0, i64 %.sroa.0.0.copyload.i
+  %spec.select84 = select i1 %.not, ptr null, ptr %.sroa.2.0.copyload.i
   br label %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit.thread
 
-_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit.thread: ; preds = %bb.b, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit, %6
-  %7 = phi i64 [ %i.cd, %6 ], [ %i.cd, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit ], [ 0, %bb.b ]
-  %8 = phi i64 [ %.pr, %6 ], [ 0, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit ], [ 0, %bb.b ]
-  %9 = phi i64 [ %.sroa.0.0.copyload.i, %6 ], [ %.sroa.0.0.copyload.i, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit ], [ 0, %bb.b ]
-  %.sroa.0.0 = phi i64 [ %.sroa.0.0.copyload.i, %6 ], [ 0, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit ], [ 0, %bb.b ]
-  %.sroa.12.0 = phi ptr [ %.sroa.2.0.copyload.i, %6 ], [ null, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit ], [ null, %bb.b ]
+_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit.thread: ; preds = %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit, %bb.b
+  %6 = phi i64 [ 0, %bb.b ], [ %i.cd, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit ]
+  %7 = phi i64 [ 0, %bb.b ], [ %.pr, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit ]
+  %8 = phi i64 [ 0, %bb.b ], [ %.sroa.0.0.copyload.i, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit ]
+  %.sroa.0.0 = phi i64 [ 0, %bb.b ], [ %spec.select83, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit ]
+  %.sroa.12.0 = phi ptr [ null, %bb.b ], [ %spec.select84, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit ]
   %i.ce = getelementptr inbounds nuw i8, ptr %.sroa.12.0, i64 %3
   %i.cf = sub i64 %.sroa.0.0, %3
   %i.cg = getelementptr inbounds nuw i8, ptr %2, i64 %3
@@ -230,9 +229,9 @@ _ZNK4absl12lts_202505124Cord11chunk_beginEv.exit.thread: ; preds = %bb.b, %_ZNK4
   br label %bb.p
 
 bb.p:                                             ; preds = %_ZN4absl12lts_2025051212_GLOBAL__N_113CompareChunksEPSt17basic_string_viewIcSt11char_traitsIcEES6_Pm.exit, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit.thread
-  %i.cl = phi i64 [ %7, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit.thread ], [ %i.ev, %_ZN4absl12lts_2025051212_GLOBAL__N_113CompareChunksEPSt17basic_string_viewIcSt11char_traitsIcEES6_Pm.exit ] ; 5 uses
-  %i.cm = phi i64 [ %8, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit.thread ], [ %i.ew, %_ZN4absl12lts_2025051212_GLOBAL__N_113CompareChunksEPSt17basic_string_viewIcSt11char_traitsIcEES6_Pm.exit ] ; 3 uses
-  %i.cn = phi i64 [ %9, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit.thread ], [ %i.ex, %_ZN4absl12lts_2025051212_GLOBAL__N_113CompareChunksEPSt17basic_string_viewIcSt11char_traitsIcEES6_Pm.exit ] ; 3 uses
+  %i.cl = phi i64 [ %6, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit.thread ], [ %i.ev, %_ZN4absl12lts_2025051212_GLOBAL__N_113CompareChunksEPSt17basic_string_viewIcSt11char_traitsIcEES6_Pm.exit ] ; 5 uses
+  %i.cm = phi i64 [ %7, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit.thread ], [ %i.ew, %_ZN4absl12lts_2025051212_GLOBAL__N_113CompareChunksEPSt17basic_string_viewIcSt11char_traitsIcEES6_Pm.exit ] ; 3 uses
+  %i.cn = phi i64 [ %8, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit.thread ], [ %i.ex, %_ZN4absl12lts_2025051212_GLOBAL__N_113CompareChunksEPSt17basic_string_viewIcSt11char_traitsIcEES6_Pm.exit ] ; 3 uses
   %.sroa.032.0 = phi i64 [ %i.ch, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit.thread ], [ %i.fe, %_ZN4absl12lts_2025051212_GLOBAL__N_113CompareChunksEPSt17basic_string_viewIcSt11char_traitsIcEES6_Pm.exit ] ; 5 uses
   %.0 = phi i64 [ %i.ci, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit.thread ], [ %i.fa, %_ZN4absl12lts_2025051212_GLOBAL__N_113CompareChunksEPSt17basic_string_viewIcSt11char_traitsIcEES6_Pm.exit ]
   %.sroa.8.0 = phi ptr [ %i.cg, %_ZNK4absl12lts_202505124Cord11chunk_beginEv.exit.thread ], [ %i.fd, %_ZN4absl12lts_2025051212_GLOBAL__N_113CompareChunksEPSt17basic_string_viewIcSt11char_traitsIcEES6_Pm.exit ] ; 2 uses

@@ -204,19 +204,18 @@ bb.b:                                             ; preds = %._crit_edge
   %i.ae = load i64, ptr %i.ad, align 8, !tbaa !63
   %i.af = icmp ne i64 %i.ae, 0
   %i.ag = icmp ne ptr %6, null
-  %spec.select60 = or i1 %i.ag, %i.af
+  %spec.select60 = or i1 %i.ag, %i.af             ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %12, i8 0, i64 128, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #24
-  br i1 %spec.select60, label %bb.c, label %14
-
-14:                                               ; preds = %bb.b
+  %spec.select = select i1 %spec.select60, ptr %12, ptr null
+  %spec.select94 = select i1 %spec.select60, i32 128, i32 0
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.b, %.thread, %14
-  %.sink93 = phi ptr [ null, %14 ], [ %12, %.thread ], [ %12, %bb.b ]
-  %.sink = phi i32 [ 0, %14 ], [ 128, %.thread ], [ 128, %bb.b ]
-  %15 = phi i1 [ false, %14 ], [ true, %.thread ], [ true, %bb.b ]
+bb.c:                                             ; preds = %bb.b, %.thread
+  %.sink93 = phi ptr [ %spec.select, %bb.b ], [ %12, %.thread ]
+  %.sink = phi i32 [ %spec.select94, %bb.b ], [ 128, %.thread ]
+  %14 = phi i1 [ %spec.select60, %bb.b ], [ true, %.thread ]
   store ptr %.sink93, ptr %13, align 8, !tbaa !92
   %i.ah = getelementptr inbounds nuw i8, ptr %13, i64 8
   store i32 %.sink, ptr %i.ah, align 8, !tbaa !93
@@ -246,7 +245,7 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d
   %i.au = trunc i64 %i.an to i32
   store i32 %i.au, ptr %7, align 4, !tbaa !34
-  br i1 %15, label %bb.f, label %bb.y
+  br i1 %14, label %bb.f, label %bb.y
 
 bb.f:                                             ; preds = %bb.e
   %i.av = load i16, ptr %12, align 8, !tbaa !97

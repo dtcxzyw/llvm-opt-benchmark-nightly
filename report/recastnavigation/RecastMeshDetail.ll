@@ -205,11 +205,11 @@ bb.cc:                                            ; preds = %.loopexit.i346, %bb
   %.0247483.i = phi i32 [ %i.aef, %bb.cb ], [ %i.ang, %.loopexit.i346 ] ; 2 uses
   %i.aek = mul nsw i32 %.0247483.i, 3
   %i.ael = sext i32 %i.aek to i64
-  %i.aem = getelementptr inbounds [4 x i8], ptr %i.av, i64 %i.ael ; 5 uses
+  %i.aem = getelementptr inbounds [4 x i8], ptr %i.av, i64 %i.ael ; 6 uses
   %.idx.i = mul nuw nsw i64 %indvars.iv589.i, 12
-  %i.aen = getelementptr inbounds nuw i8, ptr %i.av, i64 %.idx.i ; 5 uses
-  %i.aeo = load float, ptr %i.aem, align 4, !tbaa !62 ; 5 uses
-  %i.aep = load float, ptr %i.aen, align 4, !tbaa !62 ; 5 uses
+  %i.aen = getelementptr inbounds nuw i8, ptr %i.av, i64 %.idx.i ; 6 uses
+  %i.aeo = load float, ptr %i.aem, align 4, !tbaa !62 ; 6 uses
+  %i.aep = load float, ptr %i.aen, align 4, !tbaa !62 ; 6 uses
   %i.aeq = fsub float %i.aeo, %i.aep
   %i.aer = call float @llvm.fabs.f32(float %i.aeq)
   %i.aes = fcmp olt float %i.aer, f0x358637BD
@@ -217,39 +217,48 @@ bb.cc:                                            ; preds = %.loopexit.i346, %bb
 
 bb.cd:                                            ; preds = %bb.cc
   %i.aet = getelementptr inbounds nuw i8, ptr %i.aem, i64 8
-  %i.aeu = load float, ptr %i.aet, align 4, !tbaa !62
+  %i.aeu = load float, ptr %i.aet, align 4, !tbaa !62 ; 3 uses
   %i.aev = getelementptr inbounds nuw i8, ptr %i.aen, i64 8
-  %i.aew = load float, ptr %i.aev, align 4, !tbaa !62
-  %i.aex = fcmp ogt float %i.aeu, %i.aew
-  br i1 %i.aex, label %8, label %bb.cf
-
-bb.ce:                                            ; preds = %bb.cc
-  %i.aey = fcmp ogt float %i.aeo, %i.aep
-  br i1 %i.aey, label %8, label %bb.cf
-
-8:                                                ; preds = %bb.ce, %bb.cd
+  %i.aew = load float, ptr %i.aev, align 4, !tbaa !62 ; 3 uses
+  %i.aex = fcmp ogt float %i.aeu, %i.aew          ; 7 uses
+  %spec.select436.i = select i1 %i.aex, ptr %i.aen, ptr %i.aem
+  %spec.select437.i = select i1 %i.aex, ptr %i.aem, ptr %i.aen
+  %8 = select i1 %i.aex, float %i.aeo, float %i.aep
+  %9 = select i1 %i.aex, float %i.aep, float %i.aeo
+  %10 = select i1 %i.aex, float %i.aeu, float %i.aew
+  %11 = select i1 %i.aex, float %i.aew, float %i.aeu
   br label %bb.cf
 
-bb.cf:                                            ; preds = %8, %bb.ce, %bb.cd
-  %9 = phi float [ %i.aeo, %bb.ce ], [ %i.aeo, %bb.cd ], [ %i.aep, %8 ]
-  %10 = phi float [ %i.aep, %bb.ce ], [ %i.aep, %bb.cd ], [ %i.aeo, %8 ]
-  %.0435.i = phi ptr [ %i.aem, %bb.ce ], [ %i.aem, %bb.cd ], [ %i.aen, %8 ] ; 2 uses
-  %.0434.i = phi ptr [ %i.aen, %bb.ce ], [ %i.aen, %bb.cd ], [ %i.aem, %8 ] ; 2 uses
-  %.0245.i = phi i1 [ false, %bb.ce ], [ false, %bb.cd ], [ true, %8 ]
-  %11 = getelementptr inbounds nuw i8, ptr %.0434.i, i64 4
-  %12 = load float, ptr %11, align 4, !tbaa !62
-  %13 = getelementptr inbounds nuw i8, ptr %.0435.i, i64 4
-  %14 = load float, ptr %13, align 4, !tbaa !62   ; 2 uses
-  %15 = fsub float %12, %14
-  %16 = getelementptr inbounds nuw i8, ptr %.0434.i, i64 8
-  %17 = load float, ptr %16, align 4, !tbaa !62
-  %i.aez = getelementptr inbounds nuw i8, ptr %.0435.i, i64 8
-  %i.afa = load float, ptr %i.aez, align 4, !tbaa !62
-  %18 = insertelement <2 x float> poison, float %10, i64 0
-  %19 = insertelement <2 x float> %18, float %17, i64 1
-  %20 = insertelement <2 x float> poison, float %9, i64 0
-  %21 = insertelement <2 x float> %20, float %i.afa, i64 1 ; 2 uses
+bb.ce:                                            ; preds = %bb.cc
+  %i.aey = fcmp ogt float %i.aeo, %i.aep          ; 5 uses
+  %spec.select439.i = select i1 %i.aey, ptr %i.aen, ptr %i.aem ; 2 uses
+  %spec.select440.i = select i1 %i.aey, ptr %i.aem, ptr %i.aen ; 2 uses
+  %12 = select i1 %i.aey, float %i.aeo, float %i.aep
+  %13 = select i1 %i.aey, float %i.aep, float %i.aeo
+  %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %spec.select440.i, i64 8
+  %.pre.i342 = load float, ptr %.phi.trans.insert.i, align 4, !tbaa !62
+  %.phi.trans.insert613.i = getelementptr inbounds nuw i8, ptr %spec.select439.i, i64 8
+  %.pre614.i = load float, ptr %.phi.trans.insert613.i, align 4, !tbaa !62
+  br label %bb.cf
+
+bb.cf:                                            ; preds = %bb.ce, %bb.cd
+  %14 = phi float [ %11, %bb.cd ], [ %.pre614.i, %bb.ce ]
+  %15 = phi float [ %10, %bb.cd ], [ %.pre.i342, %bb.ce ]
+  %16 = phi float [ %9, %bb.cd ], [ %13, %bb.ce ]
+  %17 = phi float [ %8, %bb.cd ], [ %12, %bb.ce ]
+  %.0435.i = phi ptr [ %spec.select436.i, %bb.cd ], [ %spec.select439.i, %bb.ce ]
+  %.0434.i = phi ptr [ %spec.select437.i, %bb.cd ], [ %spec.select440.i, %bb.ce ]
+  %.0245.i = phi i1 [ %i.aex, %bb.cd ], [ %i.aey, %bb.ce ]
+  %18 = insertelement <2 x float> poison, float %17, i64 0
+  %19 = insertelement <2 x float> %18, float %15, i64 1
+  %20 = insertelement <2 x float> poison, float %16, i64 0
+  %21 = insertelement <2 x float> %20, float %14, i64 1 ; 2 uses
   %22 = fsub <2 x float> %19, %21                 ; 4 uses
+  %i.aez = getelementptr inbounds nuw i8, ptr %.0434.i, i64 4
+  %i.afa = load float, ptr %i.aez, align 4, !tbaa !62
+  %23 = getelementptr inbounds nuw i8, ptr %.0435.i, i64 4
+  %24 = load float, ptr %23, align 4, !tbaa !62   ; 2 uses
+  %25 = fsub float %i.afa, %24
   %foldExtExtBinop = fmul <2 x float> %22, %22
   %i.afb = extractelement <2 x float> %foldExtExtBinop, i64 1
   %i.afc = extractelement <2 x float> %22, i64 0  ; 2 uses
@@ -322,7 +331,7 @@ bb.cg:                                            ; preds = %_ZL9getHeightffffff
   br i1 %.not866, label %.lr.ph.i.i343, label %_ZL9getHeightffffffiRK13rcHeightPatch.exit.i
 
 .lr.ph.i.i343:                                    ; preds = %bb.cg
-  %i.agt = call float @llvm.fmuladd.f32(float %15, float %i.afq, float %14)
+  %i.agt = call float @llvm.fmuladd.f32(float %25, float %i.afq, float %24)
   %i.agu = fneg float %i.agt
   br label %bb.ch
 

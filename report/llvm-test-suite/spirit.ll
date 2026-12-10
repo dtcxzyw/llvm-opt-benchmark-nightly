@@ -202,16 +202,15 @@ bb.m:                                             ; preds = %bb.g
 bb.n:                                             ; preds = %bb.m
   %i.ae = getelementptr inbounds nuw i8, ptr %.04381.i.i.i.i, i64 16
   %i.af = load ptr, ptr %i.ae, align 8, !tbaa !395, !noalias !883 ; 2 uses
-  %.not54.i.i.i.i = icmp eq ptr %i.af, null
-  br i1 %.not54.i.i.i.i, label %bb.o, label %2
-
-2:                                                ; preds = %bb.n
+  %.not54.i.i.i.i = icmp eq ptr %i.af, null       ; 2 uses
+  %spec.select103.i.i.i.i = select i1 %.not54.i.i.i.i, ptr %.03679.i.i.i.i, ptr %i.k
+  %spec.select104.i.i.i.i = select i1 %.not54.i.i.i.i, i64 %.080.i.i.i.i, i64 %.sroa.9.076.i.i.i.i
   br label %bb.o
 
-bb.o:                                             ; preds = %2, %bb.n, %bb.m
-  %.sroa.0.2.i.i.i.i = phi ptr [ %i.af, %2 ], [ null, %bb.n ], [ %.sroa.0.077.i.i.i.i, %bb.m ]
-  %.238.i.i.i.i = phi ptr [ %i.k, %2 ], [ %.03679.i.i.i.i, %bb.n ], [ %.03679.i.i.i.i, %bb.m ]
-  %.2.i.i.i.i = phi i64 [ %.sroa.9.076.i.i.i.i, %2 ], [ %.080.i.i.i.i, %bb.n ], [ %.080.i.i.i.i, %bb.m ]
+bb.o:                                             ; preds = %bb.n, %bb.m
+  %.sroa.0.2.i.i.i.i = phi ptr [ %.sroa.0.077.i.i.i.i, %bb.m ], [ %i.af, %bb.n ]
+  %.238.i.i.i.i = phi ptr [ %.03679.i.i.i.i, %bb.m ], [ %spec.select103.i.i.i.i, %bb.n ]
+  %.2.i.i.i.i = phi i64 [ %.080.i.i.i.i, %bb.m ], [ %spec.select104.i.i.i.i, %bb.n ]
   %i.ag = getelementptr inbounds nuw i8, ptr %.04381.i.i.i.i, i64 24
   br label %bb.p
 

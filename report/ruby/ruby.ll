@@ -204,7 +204,7 @@ bb.a:
   %.036104 = phi i32 [ %i.cy, %name_match_p.exit69.thread ], [ %2, %bb.a ] ; 2 uses
   %.038103 = phi ptr [ %i.db, %name_match_p.exit69.thread ], [ %0, %bb.a ] ; 3 uses
   %i.b = add nsw i32 %.in, -1                     ; 4 uses
-  %i.c = getelementptr i8, ptr %.038103, i64 1    ; 14 uses
+  %i.c = getelementptr i8, ptr %.038103, i64 1    ; 16 uses
   %i.d = load i8, ptr %.038103, align 1, !tbaa !264
   %i.e = icmp eq i8 %i.d, 43
   br i1 %i.e, label %bb.b, label %.critedge
@@ -225,8 +225,8 @@ bb.c:                                             ; preds = %bb.b
   br label %memtermspn.exit
 
 memtermspn.exit:                                  ; preds = %bb.b, %bb.c
-  %.0.i = phi i32 [ %i.m, %bb.c ], [ 0, %bb.b ]   ; 12 uses
-  %i.n = load i8, ptr %i.c, align 1, !tbaa !264   ; 2 uses
+  %.0.i = phi i32 [ %i.m, %bb.c ], [ 0, %bb.b ]   ; 9 uses
+  %i.n = load i8, ptr %i.c, align 1, !tbaa !264   ; 3 uses
   switch i8 %i.n, label %bb.e [
     i8 45, label %bb.d
     i8 43, label %bb.d
@@ -240,7 +240,7 @@ bb.d:                                             ; preds = %memtermspn.exit, %m
 
 bb.e:                                             ; preds = %memtermspn.exit
   %i.r = icmp slt i32 %.0.i, 1
-  br i1 %i.r, label %name_match_p.exit69.thread, label %memtermspn.exit46
+  br i1 %i.r, label %memtermspn.exit48.thread, label %memtermspn.exit46
 
 memtermspn.exit46:                                ; preds = %bb.e
   %i.s = zext nneg i32 %.0.i to i64
@@ -250,20 +250,24 @@ memtermspn.exit46:                                ; preds = %bb.e
   %i.v = ptrtoint ptr %i.c to i64
   %i.w = sub i64 %i.u, %i.v
   %i.x = trunc i64 %i.w to i32
-  %i.y = select i1 %.not.i44, i32 %.0.i, i32 %i.x ; 7 uses
+  %i.y = select i1 %.not.i44, i32 %.0.i, i32 %i.x ; 9 uses
   %i.z = sext i32 %i.y to i64                     ; 3 uses
-  %i.aa = getelementptr i8, ptr %i.c, i64 %i.z    ; 3 uses
+  %i.aa = getelementptr i8, ptr %i.c, i64 %i.z    ; 5 uses
   %i.ab = load i8, ptr %i.aa, align 1, !tbaa !264
   %i.ac = icmp eq i8 %i.ab, 45
   br i1 %i.ac, label %bb.f, label %name_match_p.exit69.thread
 
+memtermspn.exit48.thread:                         ; preds = %bb.e
+  %3 = icmp eq i8 %i.n, 45
+  br i1 %3, label %name_match_p.exit69, label %name_match_p.exit69.thread
+
 bb.f:                                             ; preds = %memtermspn.exit46
   %i.ad = icmp slt i32 %i.y, 5
-  br i1 %i.ad, label %bb.g, label %name_match_p.exit.thread.a
+  br i1 %i.ad, label %bb.g, label %name_match_p.exit.thread
 
 bb.g:                                             ; preds = %bb.f
   %i.ae = icmp eq i32 %i.y, 0
-  br i1 %i.ae, label %name_match_p.exit69.thread, label %.preheader.i
+  br i1 %i.ae, label %name_match_p.exit69, label %.preheader.i
 
 .preheader.i:                                     ; preds = %bb.g, %bb.j
   %i.af = phi i8 [ %i.bj, %bb.j ], [ 119, %bb.g ]
@@ -312,7 +316,7 @@ bb.g:                                             ; preds = %bb.f
   %.116.lcssa.i = phi ptr [ %.015.i, %.preheader.i ], [ %i.as, %.lr.ph162 ]
   %.1.lcssa.i = phi i64 [ %.0.i47, %.preheader.i ], [ %i.aq, %.lr.ph162 ]
   %.lcssa.i = phi i8 [ %i.ag, %.preheader.i ], [ %i.at, %.lr.ph162 ]
-  switch i8 %.lcssa.i, label %name_match_p.exit.thread.a [
+  switch i8 %.lcssa.i, label %name_match_p.exit.thread [
     i8 45, label %.preheader167
     i8 95, label %.preheader167
   ]
@@ -334,7 +338,7 @@ bb.h:                                             ; preds = %.preheader167, %bb.
   br i1 %narrow.i.not.i, label %bb.i, label %bb.h, !llvm.loop !4
 
 bb.i:                                             ; preds = %bb.h
-  switch i8 %i.bc, label %name_match_p.exit.thread.a [
+  switch i8 %i.bc, label %name_match_p.exit.thread [
     i8 45, label %bb.j
     i8 95, label %bb.j
   ]
@@ -352,11 +356,13 @@ name_match_p.exit:                                ; preds = %bb.j, %.lr.ph.i.pre
   %i.bn = sub i32 %.0.i, %i.y
   br label %name_match_p.exit69.thread
 
-name_match_p.exit.thread.a:                       ; preds = %bb.i, %._crit_edge.i, %bb.f
-  %3 = icmp sgt i32 %i.y, 7
+name_match_p.exit.thread:                         ; preds = %bb.i, %._crit_edge.i, %bb.f
+  %4 = icmp slt i32 %i.y, 8
+  br i1 %4, label %name_match_p.exit.thread.a, label %name_match_p.exit69.thread
+
+name_match_p.exit.thread.a:                       ; preds = %name_match_p.exit.thread
   %i.bo = icmp eq i32 %i.y, 0
-  %or.cond = or i1 %3, %i.bo
-  br i1 %or.cond, label %name_match_p.exit69.thread, label %.preheader.i49
+  br i1 %i.bo, label %name_match_p.exit69, label %.preheader.i49
 
 .preheader.i49:                                   ; preds = %name_match_p.exit.thread.a, %bb.m
   %i.bp = phi i8 [ %i.ct, %bb.m ], [ 119, %name_match_p.exit.thread.a ]
@@ -405,7 +411,7 @@ name_match_p.exit.thread.a:                       ; preds = %bb.i, %._crit_edge.
   %.116.lcssa.i55 = phi ptr [ %.015.i51, %.preheader.i49 ], [ %i.cc, %.lr.ph166 ]
   %.1.lcssa.i56 = phi i64 [ %.0.i52, %.preheader.i49 ], [ %i.ca, %.lr.ph166 ]
   %.lcssa.i57 = phi i8 [ %i.bq, %.preheader.i49 ], [ %i.cd, %.lr.ph166 ]
-  switch i8 %.lcssa.i57, label %name_match_p.exit69.thread [
+  switch i8 %.lcssa.i57, label %name_match_p.exit69 [
     i8 45, label %.preheader
     i8 95, label %.preheader
   ]
@@ -427,7 +433,7 @@ bb.k:                                             ; preds = %.preheader, %bb.k
   br i1 %narrow.i.not.i60, label %bb.l, label %bb.k, !llvm.loop !4
 
 bb.l:                                             ; preds = %bb.k
-  switch i8 %i.cm, label %name_match_p.exit69.thread [
+  switch i8 %i.cm, label %name_match_p.exit69 [
     i8 45, label %bb.m
     i8 95, label %bb.m
   ]
@@ -441,14 +447,17 @@ bb.m:                                             ; preds = %bb.l, %bb.l
   %or.cond.i62 = select i1 %.not29.i61, i1 true, i1 %i.cw
   br i1 %or.cond.i62, label %name_match_p.exit69, label %.preheader.i49
 
-name_match_p.exit69:                              ; preds = %bb.m, %.lr.ph.i64.preheader, %.lr.ph.i64
-  %i.cx = sub i32 %.0.i, %i.y
+name_match_p.exit69:                              ; preds = %._crit_edge.i53, %bb.l, %bb.m, %.lr.ph.i64.preheader, %.lr.ph.i64, %memtermspn.exit48.thread, %name_match_p.exit.thread.a, %bb.g
+  %5 = phi ptr [ %i.c, %memtermspn.exit48.thread ], [ %i.aa, %.lr.ph.i64 ], [ %i.c, %bb.g ], [ %i.c, %name_match_p.exit.thread.a ], [ %i.c, %bb.l ], [ %i.aa, %bb.m ], [ %i.c, %._crit_edge.i53 ], [ %i.aa, %.lr.ph.i64.preheader ]
+  %.not43136142 = phi i1 [ true, %memtermspn.exit48.thread ], [ false, %.lr.ph.i64 ], [ true, %bb.g ], [ true, %name_match_p.exit.thread.a ], [ true, %bb.l ], [ false, %bb.m ], [ true, %._crit_edge.i53 ], [ false, %.lr.ph.i64.preheader ]
+  %6 = phi i32 [ 0, %memtermspn.exit48.thread ], [ %i.y, %.lr.ph.i64 ], [ 0, %bb.g ], [ 0, %name_match_p.exit.thread.a ], [ 0, %bb.l ], [ %i.y, %bb.m ], [ 0, %._crit_edge.i53 ], [ %i.y, %.lr.ph.i64.preheader ]
+  %i.cx = sub i32 %.0.i, %6
   br label %name_match_p.exit69.thread
 
-name_match_p.exit69.thread:                       ; preds = %bb.l, %._crit_edge.i53, %bb.e, %bb.g, %memtermspn.exit46, %name_match_p.exit.thread.a, %name_match_p.exit69, %name_match_p.exit, %bb.d
-  %.2 = phi ptr [ %i.o, %bb.d ], [ %i.aa, %name_match_p.exit ], [ %i.aa, %name_match_p.exit69 ], [ %i.c, %bb.g ], [ %i.c, %name_match_p.exit.thread.a ], [ %i.c, %memtermspn.exit46 ], [ %i.c, %bb.e ], [ %i.c, %._crit_edge.i53 ], [ %i.c, %bb.l ] ; 2 uses
-  %.135 = phi i32 [ %i.q, %bb.d ], [ %i.bn, %name_match_p.exit ], [ %i.cx, %name_match_p.exit69 ], [ %.0.i, %bb.g ], [ %.0.i, %name_match_p.exit.thread.a ], [ %.0.i, %memtermspn.exit46 ], [ %.0.i, %bb.e ], [ %.0.i, %._crit_edge.i53 ], [ %.0.i, %bb.l ] ; 3 uses
-  %.1 = phi i1 [ %i.p, %bb.d ], [ true, %name_match_p.exit ], [ false, %name_match_p.exit69 ], [ true, %bb.g ], [ true, %name_match_p.exit.thread.a ], [ true, %memtermspn.exit46 ], [ true, %bb.e ], [ true, %._crit_edge.i53 ], [ true, %bb.l ]
+name_match_p.exit69.thread:                       ; preds = %memtermspn.exit48.thread, %name_match_p.exit69, %memtermspn.exit46, %name_match_p.exit.thread, %name_match_p.exit, %bb.d
+  %.2 = phi ptr [ %i.o, %bb.d ], [ %i.aa, %name_match_p.exit ], [ %i.c, %memtermspn.exit46 ], [ %5, %name_match_p.exit69 ], [ %i.c, %name_match_p.exit.thread ], [ %i.c, %memtermspn.exit48.thread ] ; 2 uses
+  %.135 = phi i32 [ %i.q, %bb.d ], [ %i.bn, %name_match_p.exit ], [ %.0.i, %memtermspn.exit46 ], [ %i.cx, %name_match_p.exit69 ], [ %.0.i, %name_match_p.exit.thread ], [ %.0.i, %memtermspn.exit48.thread ] ; 3 uses
+  %.1 = phi i1 [ %i.p, %bb.d ], [ true, %name_match_p.exit ], [ true, %memtermspn.exit46 ], [ %.not43136142, %name_match_p.exit69 ], [ true, %name_match_p.exit.thread ], [ true, %memtermspn.exit48.thread ]
   %i.cy = tail call fastcc i32 @dump_additional_option_flag(ptr noundef %.2, i32 noundef %.135, i32 noundef %.036104, i1 noundef zeroext %.1) ; 2 uses
   %i.cz = sub i32 %i.b, %.135                     ; 2 uses
   %i.da = sext i32 %.135 to i64

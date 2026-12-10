@@ -200,12 +200,11 @@ bb.q:                                             ; preds = %.lr.ph, %bb.s
   br i1 %.not239, label %bb.s, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
-  %i.bx = trunc nuw nsw i64 %indvars.iv to i32    ; 2 uses
-  %i.by = icmp eq i64 %i.bw, %.0222306
-  br i1 %i.by, label %12, label %.loopexit268
-
-12:                                               ; preds = %bb.r
-  %13 = add nuw nsw i32 %i.bx, 1
+  %i.bx = trunc nuw nsw i64 %indvars.iv to i32
+  %i.by = icmp eq i64 %i.bw, %.0222306            ; 3 uses
+  %spec.select267 = select i1 %i.by, i64 0, i64 %.0222306
+  %12 = zext i1 %i.by to i32
+  %spec.select268 = add nuw nsw i32 %i.bx, %12
   br label %.loopexit268
 
 bb.s:                                             ; preds = %bb.q
@@ -215,10 +214,10 @@ bb.s:                                             ; preds = %bb.q
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %.loopexit268, label %bb.q, !llvm.loop !71
 
-.loopexit268:                                     ; preds = %bb.s, %.preheader267, %bb.p, %12, %bb.r
-  %.1223 = phi i64 [ %9, %bb.p ], [ 0, %12 ], [ %.0222306, %bb.r ], [ %9, %.preheader267 ], [ %i.bz, %bb.s ] ; 2 uses
-  %.1198 = phi i32 [ 0, %bb.p ], [ %13, %12 ], [ %i.bx, %bb.r ], [ 0, %.preheader267 ], [ %i.br, %bb.s ] ; 3 uses
-  %.0196 = phi i1 [ false, %bb.p ], [ true, %12 ], [ false, %bb.r ], [ false, %.preheader267 ], [ false, %bb.s ] ; 2 uses
+.loopexit268:                                     ; preds = %bb.s, %.preheader267, %bb.r, %bb.p
+  %.1223 = phi i64 [ %spec.select267, %bb.r ], [ %9, %bb.p ], [ %9, %.preheader267 ], [ %i.bz, %bb.s ] ; 2 uses
+  %.1198 = phi i32 [ %spec.select268, %bb.r ], [ 0, %bb.p ], [ 0, %.preheader267 ], [ %i.br, %bb.s ] ; 3 uses
+  %.0196 = phi i1 [ %i.by, %bb.r ], [ false, %bb.p ], [ false, %.preheader267 ], [ false, %bb.s ] ; 2 uses
   %i.ca = getelementptr inbounds nuw i8, ptr %i.h, i64 264 ; 4 uses
   %i.cb = load ptr, ptr %i.ca, align 8, !tbaa !41 ; 3 uses
   %i.cc = zext nneg i32 %.1198 to i64             ; 2 uses
@@ -230,7 +229,7 @@ bb.s:                                             ; preds = %bb.q
   br i1 %i.ch, label %.lr.ph318, label %._crit_edge
 
 .lr.ph318:                                        ; preds = %.loopexit268, %.loopexit
-  %i.ci = phi ptr [ %16, %.loopexit ], [ %i.cb, %.loopexit268 ] ; 3 uses
+  %i.ci = phi ptr [ %14, %.loopexit ], [ %i.cb, %.loopexit268 ] ; 3 uses
   %.0195317 = phi i32 [ %i.et, %.loopexit ], [ 2, %.loopexit268 ] ; 3 uses
   %.1316 = phi i1 [ %.2, %.loopexit ], [ %.0196, %.loopexit268 ]
   %.2199315 = phi i32 [ %.4, %.loopexit ], [ %.1198, %.loopexit268 ] ; 6 uses
@@ -364,7 +363,7 @@ bb.am:                                            ; preds = %._crit_edge347, %bb
 .preheader:                                       ; preds = %bb.am
   %i.el = load i16, ptr %i.s, align 8, !tbaa !52  ; 3 uses
   %.not325 = icmp eq i16 %i.el, 0
-  %.pre344 = load ptr, ptr %i.ca, align 8, !tbaa !41 ; 5 uses
+  %.pre344 = load ptr, ptr %i.ca, align 8, !tbaa !41 ; 4 uses
   br i1 %.not325, label %.loopexit, label %.lr.ph311
 
 .lr.ph311:                                        ; preds = %.preheader
@@ -382,12 +381,11 @@ bb.an:                                            ; preds = %.lr.ph311, %bb.ap
   br i1 %.not244, label %bb.ap, label %bb.ao
 
 bb.ao:                                            ; preds = %bb.an
-  %i.eq = trunc nuw nsw i64 %indvars.iv339 to i32 ; 2 uses
-  %i.er = icmp eq i64 %i.ep, %.3225309
-  br i1 %i.er, label %14, label %.loopexit
-
-14:                                               ; preds = %bb.ao
-  %15 = add nuw nsw i32 %i.eq, 1
+  %i.eq = trunc nuw nsw i64 %indvars.iv339 to i32
+  %i.er = icmp eq i64 %i.ep, %.3225309            ; 3 uses
+  %spec.select270 = select i1 %i.er, i64 0, i64 %.3225309
+  %13 = zext i1 %i.er to i32
+  %spec.select271 = add nuw nsw i32 %i.eq, %13
   br label %.loopexit
 
 bb.ap:                                            ; preds = %bb.an
@@ -397,14 +395,14 @@ bb.ap:                                            ; preds = %bb.an
   %exitcond343.not = icmp eq i64 %indvars.iv.next340, %wide.trip.count342
   br i1 %exitcond343.not, label %.loopexit, label %bb.an, !llvm.loop !72
 
-.loopexit:                                        ; preds = %bb.ap, %..loopexit_crit_edge, %.preheader, %14, %bb.ao
-  %16 = phi ptr [ %.pre, %..loopexit_crit_edge ], [ %.pre344, %14 ], [ %.pre344, %bb.ao ], [ %.pre344, %.preheader ], [ %.pre344, %bb.ap ] ; 3 uses
-  %.4226 = phi i64 [ %.2224314, %..loopexit_crit_edge ], [ 0, %14 ], [ %.3225309, %bb.ao ], [ %9, %.preheader ], [ %i.es, %bb.ap ] ; 2 uses
-  %.4 = phi i32 [ 0, %..loopexit_crit_edge ], [ %15, %14 ], [ %i.eq, %bb.ao ], [ 0, %.preheader ], [ %i.em, %bb.ap ] ; 3 uses
-  %.2 = phi i1 [ %.1316, %..loopexit_crit_edge ], [ true, %14 ], [ false, %bb.ao ], [ false, %.preheader ], [ false, %bb.ap ] ; 2 uses
+.loopexit:                                        ; preds = %bb.ap, %..loopexit_crit_edge, %.preheader, %bb.ao
+  %14 = phi ptr [ %.pre344, %bb.ao ], [ %.pre, %..loopexit_crit_edge ], [ %.pre344, %.preheader ], [ %.pre344, %bb.ap ] ; 3 uses
+  %.4226 = phi i64 [ %spec.select270, %bb.ao ], [ %.2224314, %..loopexit_crit_edge ], [ %9, %.preheader ], [ %i.es, %bb.ap ] ; 2 uses
+  %.4 = phi i32 [ %spec.select271, %bb.ao ], [ 0, %..loopexit_crit_edge ], [ 0, %.preheader ], [ %i.em, %bb.ap ] ; 3 uses
+  %.2 = phi i1 [ %i.er, %bb.ao ], [ %.1316, %..loopexit_crit_edge ], [ false, %.preheader ], [ false, %bb.ap ] ; 2 uses
   %i.et = add i32 %.0195317, -1
   %i.eu = zext nneg i32 %.4 to i64                ; 2 uses
-  %i.ev = getelementptr inbounds nuw [24 x i8], ptr %16, i64 %i.eu
+  %i.ev = getelementptr inbounds nuw [24 x i8], ptr %14, i64 %i.eu
   %i.ew = getelementptr inbounds nuw i8, ptr %i.ev, i64 8
   %i.ex = load i16, ptr %i.ew, align 8, !tbaa !50
   %i.ey = zext i16 %i.ex to i32
@@ -412,7 +410,7 @@ bb.ap:                                            ; preds = %bb.an
   br i1 %i.ez, label %.lr.ph318, label %._crit_edge, !llvm.loop !73
 
 ._crit_edge:                                      ; preds = %.loopexit, %.loopexit268
-  %i.fa = phi ptr [ %i.cb, %.loopexit268 ], [ %16, %.loopexit ]
+  %i.fa = phi ptr [ %i.cb, %.loopexit268 ], [ %14, %.loopexit ]
   %.2224.lcssa = phi i64 [ %.1223, %.loopexit268 ], [ %.4226, %.loopexit ] ; 3 uses
   %.2199.lcssa = phi i32 [ %.1198, %.loopexit268 ], [ %.4, %.loopexit ] ; 4 uses
   %.1.lcssa = phi i1 [ %.0196, %.loopexit268 ], [ %.2, %.loopexit ]

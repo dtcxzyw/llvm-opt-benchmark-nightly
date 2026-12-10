@@ -62,22 +62,20 @@ bb.e:                                             ; preds = %bb.d
   %i.g = tail call i32 @getc(ptr noundef nonnull %0) ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store i32 %i.g, ptr %i.h, align 4, !tbaa !9
-  %.not20.2 = icmp eq i32 %i.g, -1
-  br i1 %.not20.2, label %.critedge, label %1
-
-1:                                                ; preds = %bb.e
-  %2 = icmp ne i32 %i.g, 191
+  %.not20.2 = icmp eq i32 %i.g, -1                ; 2 uses
+  %1 = icmp ne i32 %i.g, 191
+  %spec.select35 = select i1 %.not20.2, i64 2, i64 3
   br label %.critedge
 
-.critedge:                                        ; preds = %1, %bb.e, %bb.d
-  %3 = phi i1 [ %2, %1 ], [ true, %bb.e ], [ undef, %bb.d ]
-  %.not20.lcssa = phi i1 [ false, %1 ], [ true, %bb.e ], [ true, %bb.d ]
-  %.0.lcssa = phi i64 [ 3, %1 ], [ 2, %bb.e ], [ 1, %bb.d ]
+.critedge:                                        ; preds = %bb.e, %bb.d
+  %2 = phi i1 [ undef, %bb.d ], [ %1, %bb.e ]
+  %.not20.lcssa = phi i1 [ true, %bb.d ], [ %.not20.2, %bb.e ]
+  %.0.lcssa = phi i64 [ 1, %bb.d ], [ %spec.select35, %bb.e ]
   %i.i = icmp ne i32 %i.d, 239
   %or.cond = or i1 %.not20.lcssa, %i.i
   %i.j = icmp ne i32 %i.e, 187
   %or.cond5 = or i1 %or.cond, %i.j
-  %or.cond8 = or i1 %or.cond5, %3
+  %or.cond8 = or i1 %or.cond5, %2
   br i1 %or.cond8, label %.lr.ph, label %.loopexit
 
 .lr.ph:                                           ; preds = %.critedge, %.lr.ph

@@ -205,10 +205,10 @@ bb.cb:                                            ; preds = %bb.ca
   %.not227 = icmp eq ptr %i.hq, null
   br i1 %.not227, label %.outer.outer1091.backedge, label %.thread356
 
-.thread356:                                       ; preds = %bb.cb, %bb.bz, %bb.ca, %bb.by, %bb.bw, %bb.bx
-  %.1171380 = phi i32 [ 3, %bb.bw ], [ 3, %bb.bx ], [ 4, %bb.bz ], [ 3, %bb.by ], [ 4, %bb.ca ], [ 4, %bb.cb ] ; 3 uses
-  %.10190379 = phi ptr [ %i.hl, %bb.bw ], [ %i.hm, %bb.bx ], [ %i.ho, %bb.bz ], [ %i.hn, %bb.by ], [ %i.hp, %bb.ca ], [ %i.hq, %bb.cb ]
-  %.not224363378 = phi i1 [ true, %bb.bw ], [ true, %bb.bx ], [ false, %bb.bz ], [ true, %bb.by ], [ false, %bb.ca ], [ false, %bb.cb ] ; 2 uses
+.thread356:                                       ; preds = %bb.bz, %bb.ca, %bb.by, %bb.bw, %bb.bx, %bb.cb
+  %.1171380 = phi i32 [ 3, %bb.bw ], [ 4, %bb.cb ], [ 3, %bb.bx ], [ 3, %bb.by ], [ 4, %bb.ca ], [ 4, %bb.bz ] ; 3 uses
+  %.10190379 = phi ptr [ %i.hl, %bb.bw ], [ %i.hq, %bb.cb ], [ %i.hm, %bb.bx ], [ %i.hn, %bb.by ], [ %i.hp, %bb.ca ], [ %i.ho, %bb.bz ]
+  %.not224363378 = phi i1 [ true, %bb.bw ], [ false, %bb.cb ], [ true, %bb.bx ], [ true, %bb.by ], [ false, %bb.ca ], [ false, %bb.bz ] ; 2 uses
   br label %bb.cc
 
 bb.cc:                                            ; preds = %bb.cd, %.thread356
@@ -459,9 +459,9 @@ bb.ct:                                            ; preds = %bb.cs
   br label %bb.cu
 
 bb.cu:                                            ; preds = %bb.ct, %_ZN8tetgenio14findnextnumberEPc.exit313
-  %i.kp = phi ptr [ %.pre751, %bb.ct ], [ %i.lc, %_ZN8tetgenio14findnextnumberEPc.exit313 ] ; 2 uses
-  %indvars.iv716 = phi i64 [ 0, %bb.ct ], [ %indvars.iv.next717, %_ZN8tetgenio14findnextnumberEPc.exit313 ] ; 2 uses
-  %.6533 = phi i32 [ %.5540, %bb.ct ], [ %spec.select232, %_ZN8tetgenio14findnextnumberEPc.exit313 ]
+  %i.kp = phi ptr [ %i.lc, %_ZN8tetgenio14findnextnumberEPc.exit313 ], [ %.pre751, %bb.ct ] ; 2 uses
+  %indvars.iv716 = phi i64 [ %indvars.iv.next717, %_ZN8tetgenio14findnextnumberEPc.exit313 ], [ 0, %bb.ct ] ; 2 uses
+  %.6533 = phi i32 [ %spec.select232, %_ZN8tetgenio14findnextnumberEPc.exit313 ], [ %.5540, %bb.ct ]
   %i.kq = load i8, ptr %i.kp, align 1, !tbaa !46
   %i.kr = icmp eq i8 %i.kq, 0
   br i1 %i.kr, label %bb.cv, label %bb.cw
@@ -864,9 +864,9 @@ bb.k:                                             ; preds = %bb.g
 define noundef range(i32 0, 2) i32 @_ZN10tetgenmesh19removevertexbyflipsEPd(ptr noundef nonnull align 8 dereferenceable(69984) %0, ptr noundef %1) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca [4 x %"class.tetgenmesh::triface"], align 16 ; 28 uses
-  %3 = alloca %"class.tetgenmesh::triface", align 8 ; 15 uses
+  %3 = alloca %"class.tetgenmesh::triface", align 8 ; 18 uses
   %4 = alloca %"class.tetgenmesh::face", align 8  ; 9 uses
-  %5 = alloca %"class.tetgenmesh::face", align 8  ; 11 uses
+  %5 = alloca %"class.tetgenmesh::face", align 8  ; 12 uses
   %6 = alloca %"class.tetgenmesh::flipconstraints", align 8 ; 14 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #41
   store ptr null, ptr %2, align 16, !tbaa !228
@@ -886,7 +886,7 @@ bb.a:
   store i32 0, ptr %i.d, align 8, !tbaa !233
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #41
   store ptr null, ptr %3, align 8, !tbaa !228
-  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 10 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 13 uses
   store i32 0, ptr %i.e, align 8, !tbaa !233
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #41
   store ptr null, ptr %4, align 8, !tbaa !221
@@ -894,7 +894,7 @@ bb.a:
   store i32 0, ptr %i.f, align 8, !tbaa !222
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #41
   store ptr null, ptr %5, align 8, !tbaa !221
-  %i.g = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 6 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 7 uses
   store i32 0, ptr %i.g, align 8, !tbaa !222
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #41
   %i.h = getelementptr inbounds nuw i8, ptr %6, i64 32
@@ -963,7 +963,7 @@ bb.d:                                             ; preds = %bb.b
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %i.ba = phi ptr [ %.pre, %bb.c ], [ %i.ag, %bb.d ] ; 3 uses
-  %.sink = phi ptr [ %i.ap, %bb.c ], [ %i.ac, %bb.d ] ; 4 uses
+  %.sink = phi ptr [ %i.ap, %bb.c ], [ %i.ac, %bb.d ] ; 2 uses
   %.sroa.0436.0 = phi ptr [ %i.ac, %bb.c ], [ %i.az, %bb.d ] ; 4 uses
   store ptr %.sink, ptr %5, align 8, !tbaa !221
   store i32 0, ptr %i.g, align 8, !tbaa !222
@@ -1049,7 +1049,6 @@ bb.o:                                             ; preds = %bb.n
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.k, %bb.j, %bb.o, %bb.n, %bb.l, %bb.m, %bb.g, %bb.h
-  %.sroa.speculate.load.false455 = phi ptr [ %.sink, %bb.h ], [ %.sink, %bb.g ], [ null, %bb.k ], [ null, %bb.j ], [ null, %bb.m ], [ null, %bb.l ], [ null, %bb.o ], [ null, %bb.n ] ; 2 uses
   %.sroa.0436.1 = phi ptr [ %.sroa.0436.0, %bb.h ], [ %.sroa.0436.0, %bb.g ], [ null, %bb.k ], [ null, %bb.j ], [ null, %bb.m ], [ null, %bb.l ], [ null, %bb.o ], [ null, %bb.n ] ; 5 uses
   %.sroa.32.0 = phi i32 [ %i.bm, %bb.h ], [ %i.bm, %bb.g ], [ 0, %bb.k ], [ 0, %bb.j ], [ 0, %bb.m ], [ 0, %bb.l ], [ 0, %bb.o ], [ 0, %bb.n ]
   %.0317 = phi ptr [ %i.be, %bb.h ], [ %i.be, %bb.g ], [ null, %bb.k ], [ null, %bb.j ], [ null, %bb.m ], [ null, %bb.l ], [ null, %bb.o ], [ null, %bb.n ] ; 7 uses
@@ -1095,7 +1094,7 @@ bb.t:                                             ; preds = %bb.s
   %i.dn = load ptr, ptr %i.dm, align 8, !tbaa !217
   %i.do = ptrtoint ptr %i.dn to i64
   %i.dp = and i64 %i.do, -16
-  %i.dq = inttoptr i64 %i.dp to ptr               ; 5 uses
+  %i.dq = inttoptr i64 %i.dp to ptr               ; 4 uses
   store ptr %i.dq, ptr %3, align 8, !tbaa !228
   %i.dr = getelementptr inbounds nuw i8, ptr %i.dq, i64 32
   %i.ds = load ptr, ptr %i.dr, align 16, !tbaa !217
@@ -1116,7 +1115,7 @@ bb.v:                                             ; preds = %bb.u
   br label %_ZN10tetgenmesh12point2tetorgEPdRNS_7trifaceE.exit
 
 _ZN10tetgenmesh12point2tetorgEPdRNS_7trifaceE.exit: ; preds = %bb.t, %bb.u, %bb.v
-  %.sink.i = phi i32 [ 11, %bb.t ], [ 3, %bb.u ], [ %..i, %bb.v ] ; 2 uses
+  %.sink.i = phi i32 [ 11, %bb.t ], [ 3, %bb.u ], [ %..i, %bb.v ]
   store i32 %.sink.i, ptr %i.e, align 8, !tbaa !233
   br label %.thread595
 
@@ -1164,7 +1163,7 @@ bb.z:                                             ; preds = %.preheader923, %bb.
   %i.eu = getelementptr inbounds [8 x i8], ptr %.sroa.0523.0, i64 %i.et
   %i.ev = load ptr, ptr %i.eu, align 8, !tbaa !217
   %i.ew = icmp eq ptr %i.ev, %.0316               ; 2 uses
-  %spec.select615 = select i1 %i.ew, ptr %.sroa.0523.0, ptr %.sroa.0493.0 ; 7 uses
+  %spec.select615 = select i1 %i.ew, ptr %.sroa.0523.0, ptr %.sroa.0493.0 ; 6 uses
   %spec.select616 = select i1 %i.ew, i32 %.sroa.51.0, i32 %.sroa.32.1 ; 2 uses
   %i.ex = getelementptr inbounds [4 x i8], ptr @_ZN10tetgenmesh10facepivot1E, i64 %i.eq
   %i.ey = load i32, ptr %i.ex, align 4, !tbaa !55
@@ -1201,7 +1200,7 @@ bb.ac:                                            ; preds = %bb.ab
   %i.ft = load i32, ptr %i.fs, align 4, !tbaa !55
   %i.fu = sext i32 %i.ft to i64
   %i.fv = getelementptr inbounds [4 x i8], ptr @_ZN10tetgenmesh8enexttblE, i64 %i.fu
-  %i.fw = load i32, ptr %i.fv, align 4, !tbaa !55 ; 4 uses
+  %i.fw = load i32, ptr %i.fv, align 4, !tbaa !55 ; 3 uses
   store i32 %i.fw, ptr %i.e, align 8, !tbaa !233
   store ptr %spec.select615, ptr %2, align 16, !tbaa !228
   store i32 %i.fw, ptr %i.a, align 8, !tbaa !233
@@ -1261,8 +1260,7 @@ bb.ae:                                            ; preds = %bb.ad
   %i.ho = load ptr, ptr %i.hn, align 8, !tbaa !217
   %i.hp = ptrtoint ptr %i.ho to i64
   %i.hq = and i64 %i.hp, -16                      ; 4 uses
-  %i.hr = inttoptr i64 %i.hq to ptr               ; 12 uses
-  store ptr %i.hr, ptr %3, align 8, !tbaa !228
+  %i.hr = inttoptr i64 %i.hq to ptr               ; 10 uses
   %i.hs = getelementptr inbounds nuw i8, ptr %i.hr, i64 32
   %i.ht = load ptr, ptr %i.hs, align 16, !tbaa !217
   %i.hu = icmp eq ptr %i.ht, %1
@@ -1282,7 +1280,7 @@ bb.ag:                                            ; preds = %bb.af
   br label %_ZN10tetgenmesh12point2tetorgEPdRNS_7trifaceE.exit389
 
 _ZN10tetgenmesh12point2tetorgEPdRNS_7trifaceE.exit389: ; preds = %bb.ae, %bb.af, %bb.ag
-  %.sink.i388 = phi i32 [ 11, %bb.ae ], [ 3, %bb.af ], [ %..i387, %bb.ag ] ; 6 uses
+  %.sink.i388 = phi i32 [ 11, %bb.ae ], [ 3, %bb.af ], [ %..i387, %bb.ag ] ; 5 uses
   store i32 %.sink.i388, ptr %i.e, align 8, !tbaa !233
   store ptr %i.hr, ptr %2, align 16, !tbaa !228
   store i32 %.sink.i388, ptr %i.a, align 8, !tbaa !233
@@ -1303,6 +1301,7 @@ _ZN10tetgenmesh12point2tetorgEPdRNS_7trifaceE.exit389: ; preds = %bb.ae, %bb.af,
   %i.im = getelementptr inbounds [4 x i8], ptr @_ZN10tetgenmesh7esymtblE, i64 %i.il
   %i.in = load i32, ptr %i.im, align 4, !tbaa !55 ; 3 uses
   store i32 %i.in, ptr %i.ii, align 8, !tbaa !233
+  store ptr null, ptr %3, align 8, !tbaa !228
   br label %bb.aj
 
 .preheader910:                                    ; preds = %bb.ak, %.preheader910
@@ -1381,7 +1380,7 @@ bb.ak:                                            ; preds = %bb.aj
   br i1 %i.kj, label %bb.al, label %.preheader910
 
 bb.al:                                            ; preds = %bb.ai, %bb.ah, %bb.ak
-  %.lcssa713 = phi i32 [ %.sink.i388, %bb.ak ], [ %i.ih, %bb.ah ], [ %i.in, %bb.ai ] ; 2 uses
+  %.lcssa713 = phi i32 [ %.sink.i388, %bb.ak ], [ %i.ih, %bb.ah ], [ %i.in, %bb.ai ]
   store ptr %i.hr, ptr %3, align 8, !tbaa !228
   store i32 %.lcssa713, ptr %i.e, align 8, !tbaa !233
   br label %.thread841
@@ -1400,12 +1399,11 @@ bb.am:                                            ; preds = %bb.s
   %.pre778 = and i64 %.pre769.a, 15
   br label %.thread585
 
-.thread585:                                       ; preds = %..thread585_crit_edge, %bb.ab, %bb.ac, %bb.aa
-  %.pre-phi779 = phi i64 [ %.pre778, %..thread585_crit_edge ], [ %i.eh, %bb.ab ], [ %i.eh, %bb.ac ], [ %i.eh, %bb.aa ] ; 2 uses
-  %.pre-phi777 = phi ptr [ %.pre776, %..thread585_crit_edge ], [ %i.eg, %bb.ab ], [ %i.eg, %bb.ac ], [ %i.eg, %bb.aa ] ; 4 uses
-  %.pre-phi775 = phi i64 [ %.pre774, %..thread585_crit_edge ], [ %i.ef, %bb.ab ], [ %i.ef, %bb.ac ], [ %i.ef, %bb.aa ]
-  %.pre-phi773 = phi i32 [ %.pre772, %..thread585_crit_edge ], [ %i.ee, %bb.ab ], [ %i.ee, %bb.ac ], [ %i.ee, %bb.aa ] ; 2 uses
-  %7 = getelementptr inbounds nuw i8, ptr %.sroa.0436.1, i64 72 ; 2 uses
+.thread585:                                       ; preds = %..thread585_crit_edge, %bb.ab, %bb.aa, %bb.ac
+  %.pre-phi779 = phi i64 [ %.pre778, %..thread585_crit_edge ], [ %i.eh, %bb.ab ], [ %i.eh, %bb.aa ], [ %i.eh, %bb.ac ] ; 2 uses
+  %.pre-phi777 = phi ptr [ %.pre776, %..thread585_crit_edge ], [ %i.eg, %bb.ab ], [ %i.eg, %bb.aa ], [ %i.eg, %bb.ac ] ; 3 uses
+  %.pre-phi775 = phi i64 [ %.pre774, %..thread585_crit_edge ], [ %i.ef, %bb.ab ], [ %i.ef, %bb.aa ], [ %i.ef, %bb.ac ]
+  %.pre-phi773 = phi i32 [ %.pre772, %..thread585_crit_edge ], [ %i.ee, %bb.ab ], [ %i.ee, %bb.aa ], [ %i.ee, %bb.ac ] ; 2 uses
   store i32 %.pre-phi773, ptr %i.e, align 8, !tbaa !233
   store ptr %.pre-phi777, ptr %3, align 8, !tbaa !228
   %i.kk = getelementptr inbounds nuw [4 x i8], ptr @_ZN10tetgenmesh8orgpivotE, i64 %.pre-phi779
@@ -1423,12 +1421,12 @@ bb.an:                                            ; preds = %.thread585
   br label %bb.ao
 
 bb.ao:                                            ; preds = %bb.an, %.thread585
-  %i.kr = phi i32 [ %i.kq, %bb.an ], [ %.pre-phi773, %.thread585 ] ; 2 uses
+  %i.kr = phi i32 [ %.pre-phi773, %.thread585 ], [ %i.kq, %bb.an ]
   br label %bb.ap
 
-bb.ap:                                            ; preds = %bb.ar, %bb.ao
-  %.sroa.0523.2 = phi ptr [ %.pre-phi777, %bb.ao ], [ %i.mk, %bb.ar ] ; 2 uses
-  %.sroa.51.2 = phi i32 [ %i.kr, %bb.ao ], [ %i.mn, %bb.ar ]
+bb.ap:                                            ; preds = %bb.ao, %bb.ar
+  %.sroa.0523.2 = phi ptr [ %i.mk, %bb.ar ], [ %.pre-phi777, %bb.ao ] ; 2 uses
+  %.sroa.51.2 = phi i32 [ %i.mn, %bb.ar ], [ %i.kr, %bb.ao ]
   %i.ks = sext i32 %.sroa.51.2 to i64             ; 3 uses
   %i.kt = getelementptr inbounds [4 x i8], ptr @_ZN10tetgenmesh8eprevtblE, i64 %i.ks
   %i.ku = load i32, ptr %i.kt, align 4, !tbaa !55
@@ -1503,6 +1501,7 @@ bb.at:                                            ; preds = %bb.as
 
 .preheader628.a:                                  ; preds = %bb.at
   %.sroa.speculate.load.false461.a = load ptr, ptr %5, align 8, !tbaa !221 ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %.sroa.0436.1, i64 72 ; 2 uses
   %i.ms = load ptr, ptr %7, align 8, !tbaa !217
   %i.mt = ptrtoint ptr %i.ms to i64               ; 2 uses
   %i.mu = trunc i64 %i.mt to i32
@@ -1696,15 +1695,12 @@ bb.bb:                                            ; preds = %_ZN10tetgenmesh8tss
   br label %.critedge
 
 .thread595:                                       ; preds = %bb.ar, %_ZN10tetgenmesh12point2tetorgEPdRNS_7trifaceE.exit
-  %8 = phi i32 [ %.sink.i, %_ZN10tetgenmesh12point2tetorgEPdRNS_7trifaceE.exit ], [ %i.kr, %bb.ar ] ; 2 uses
-  %9 = phi ptr [ %i.dq, %_ZN10tetgenmesh12point2tetorgEPdRNS_7trifaceE.exit ], [ %.pre-phi777, %bb.ar ] ; 2 uses
   %.1315594597 = phi i32 [ 2, %_ZN10tetgenmesh12point2tetorgEPdRNS_7trifaceE.exit ], [ 4, %bb.ar ] ; 2 uses
   br i1 %i.t, label %.preheader627, label %bb.bq
 
 .preheader627:                                    ; preds = %bb.ac, %.thread595
   %.1315594597836 = phi i32 [ %.1315594597, %.thread595 ], [ 3, %bb.ac ] ; 2 uses
-  %10 = phi ptr [ %9, %.thread595 ], [ %spec.select615, %bb.ac ] ; 2 uses
-  %11 = phi i32 [ %8, %.thread595 ], [ %i.fw, %bb.ac ] ; 2 uses
+  %.sroa.speculate.load.false461 = load ptr, ptr %5, align 8, !tbaa !221 ; 2 uses
   %i.rk = getelementptr inbounds nuw i8, ptr %.sroa.0436.1, i64 72 ; 2 uses
   %i.rl = load ptr, ptr %i.rk, align 8, !tbaa !217
   %i.rm = ptrtoint ptr %i.rl to i64               ; 2 uses
@@ -1748,7 +1744,7 @@ _ZN10tetgenmesh12tssdissolve1ERNS_7trifaceE.exit391: ; preds = %bb.bc, %bb.bd
 
 bb.be:                                            ; preds = %_ZN10tetgenmesh12tssdissolve1ERNS_7trifaceE.exit391
   store ptr null, ptr %i.rk, align 8, !tbaa !217
-  %i.si = getelementptr inbounds nuw i8, ptr %.sroa.speculate.load.false455, i64 72 ; 2 uses
+  %i.si = getelementptr inbounds nuw i8, ptr %.sroa.speculate.load.false461, i64 72 ; 2 uses
   %i.sj = load ptr, ptr %i.si, align 8, !tbaa !217
   %i.sk = ptrtoint ptr %i.sj to i64               ; 2 uses
   %i.sl = trunc i64 %i.sk to i32
@@ -1797,6 +1793,8 @@ bb.bh:                                            ; preds = %_ZN10tetgenmesh12ts
   br i1 %.not349, label %bb.bq, label %.preheader625
 
 .preheader625:                                    ; preds = %bb.bh
+  %.sroa.speculate.load.false = load i32, ptr %i.g, align 8, !tbaa !222
+  %8 = ashr i32 %.sroa.speculate.load.false, 1
   %i.ti = load ptr, ptr %.sroa.0436.1, align 8, !tbaa !217
   %i.tj = ptrtoint ptr %i.ti to i64               ; 2 uses
   %i.tk = and i64 %i.tj, -8                       ; 3 uses
@@ -1881,7 +1879,9 @@ _ZN10tetgenmesh10tsdissolveERNS_7trifaceE.exit395: ; preds = %_ZN10tetgenmesh10t
   br i1 %i.ve, label %.loopexit624, label %.preheader623, !llvm.loop !1108
 
 .loopexit624:                                     ; preds = %_ZN10tetgenmesh10tsdissolveERNS_7trifaceE.exit395, %.preheader625
-  %i.vf = load ptr, ptr %.sroa.speculate.load.false455, align 8, !tbaa !217
+  %9 = sext i32 %8 to i64
+  %10 = getelementptr inbounds [8 x i8], ptr %.sroa.speculate.load.false461, i64 %9
+  %i.vf = load ptr, ptr %10, align 8, !tbaa !217
   %i.vg = ptrtoint ptr %i.vf to i64               ; 2 uses
   %i.vh = trunc i64 %i.vg to i32
   %i.vi = and i32 %i.vh, 7                        ; 2 uses
@@ -1975,9 +1975,7 @@ _ZN10tetgenmesh10tsdissolveERNS_7trifaceE.exit395.1: ; preds = %_ZN10tetgenmesh1
 
 bb.bq:                                            ; preds = %.loopexit624.1, %bb.bh, %.thread595
   %.1315594597833 = phi i32 [ %.1315594597, %.thread595 ], [ %.1315594597836, %.loopexit624.1 ], [ %.1315594597836, %bb.bh ]
-  %12 = phi ptr [ %9, %.thread595 ], [ %10, %.loopexit624.1 ], [ %10, %bb.bh ] ; 12 uses
-  %13 = phi i32 [ %8, %.thread595 ], [ %11, %.loopexit624.1 ], [ %11, %bb.bh ] ; 8 uses
-  switch i32 %.1315594597833, label %.preheader908 [
+  switch i32 %.1315594597833, label %15 [
     i32 2, label %bb.br
     i32 3, label %.thread841
   ]
@@ -1990,13 +1988,15 @@ bb.br:                                            ; preds = %bb.bq
   %.ptr363.2 = getelementptr inbounds nuw i8, ptr %i.xj, i64 32
   %i.xm = getelementptr inbounds nuw i8, ptr %i.xj, i64 40
   %.ptr363.3 = getelementptr inbounds nuw i8, ptr %i.xj, i64 48
-  store ptr %12, ptr %i.xj, align 8, !tbaa !228
-  store i32 %13, ptr %i.xk, align 8, !tbaa !233
-  %i.xn = sext i32 %13 to i64                     ; 4 uses
+  %11 = load ptr, ptr %3, align 8, !tbaa !228     ; 4 uses
+  store ptr %11, ptr %i.xj, align 8, !tbaa !228
+  %12 = load i32, ptr %i.e, align 8, !tbaa !233   ; 2 uses
+  store i32 %12, ptr %i.xk, align 8, !tbaa !233
+  %i.xn = sext i32 %12 to i64                     ; 4 uses
   %i.xo = getelementptr inbounds [4 x i8], ptr @_ZN10tetgenmesh10facepivot1E, i64 %i.xn
   %i.xp = load i32, ptr %i.xo, align 4, !tbaa !55
   %i.xq = sext i32 %i.xp to i64
-  %i.xr = getelementptr inbounds [8 x i8], ptr %12, i64 %i.xq
+  %i.xr = getelementptr inbounds [8 x i8], ptr %11, i64 %i.xq
   %i.xs = load ptr, ptr %i.xr, align 8, !tbaa !217
   %i.xt = ptrtoint ptr %i.xs to i64               ; 2 uses
   %i.xu = and i64 %i.xt, -16
@@ -2029,7 +2029,7 @@ bb.br:                                            ; preds = %bb.bq
   %i.yr = getelementptr inbounds [4 x i8], ptr @_ZN10tetgenmesh10facepivot1E, i64 %i.yq
   %i.ys = load i32, ptr %i.yr, align 4, !tbaa !55
   %i.yt = sext i32 %i.ys to i64
-  %i.yu = getelementptr inbounds [8 x i8], ptr %12, i64 %i.yt
+  %i.yu = getelementptr inbounds [8 x i8], ptr %11, i64 %i.yt
   %i.yv = load ptr, ptr %i.yu, align 8, !tbaa !217
   %i.yw = ptrtoint ptr %i.yv to i64               ; 2 uses
   %i.yx = and i64 %i.yw, -16
@@ -2050,7 +2050,7 @@ bb.br:                                            ; preds = %bb.bq
   br i1 %i.zj, label %.preheader619.preheader, label %.critedge.thread
 
 .preheader619.preheader:                          ; preds = %bb.br
-  %i.zk = getelementptr inbounds nuw i8, ptr %12, i64 72
+  %i.zk = getelementptr inbounds nuw i8, ptr %11, i64 72
   %i.zl = load ptr, ptr %i.zk, align 8, !tbaa !217 ; 4 uses
   %.not375 = icmp eq ptr %i.zl, null
   br i1 %.not375, label %.preheader619.1, label %.split668
@@ -2229,8 +2229,6 @@ bb.bs:                                            ; preds = %.split668.2
   br label %bb.ca
 
 .thread841:                                       ; preds = %bb.ai, %bb.al, %bb.bq
-  %14 = phi i32 [ %13, %bb.bq ], [ %.lcssa713, %bb.al ], [ %.sink.i388, %bb.ai ] ; 2 uses
-  %15 = phi ptr [ %12, %bb.bq ], [ %i.hr, %bb.al ], [ null, %bb.ai ] ; 3 uses
   %i.adk = tail call noalias noundef nonnull dereferenceable(96) ptr @_Znam(i64 noundef 96) #42 ; 22 uses
   %i.adl = getelementptr inbounds nuw i8, ptr %i.adk, i64 8 ; 3 uses
   %.ptr352.1 = getelementptr inbounds nuw i8, ptr %i.adk, i64 16 ; 2 uses
@@ -2242,13 +2240,15 @@ bb.bs:                                            ; preds = %.split668.2
   %i.ado = getelementptr inbounds nuw i8, ptr %i.adk, i64 72
   %.ptr352.5 = getelementptr inbounds nuw i8, ptr %i.adk, i64 80 ; 2 uses
   %i.adp = getelementptr inbounds nuw i8, ptr %i.adk, i64 88
-  store ptr %15, ptr %i.adk, align 8, !tbaa !228
+  %13 = load ptr, ptr %3, align 8, !tbaa !228     ; 3 uses
+  store ptr %13, ptr %i.adk, align 8, !tbaa !228
+  %14 = load i32, ptr %i.e, align 8, !tbaa !233   ; 2 uses
   store i32 %14, ptr %i.adl, align 8, !tbaa !233
   %i.adq = sext i32 %14 to i64                    ; 3 uses
   %i.adr = getelementptr inbounds [4 x i8], ptr @_ZN10tetgenmesh10facepivot1E, i64 %i.adq
   %i.ads = load i32, ptr %i.adr, align 4, !tbaa !55
   %i.adt = sext i32 %i.ads to i64
-  %i.adu = getelementptr inbounds [8 x i8], ptr %15, i64 %i.adt
+  %i.adu = getelementptr inbounds [8 x i8], ptr %13, i64 %i.adt
   %i.adv = load ptr, ptr %i.adu, align 8, !tbaa !217
   %i.adw = ptrtoint ptr %i.adv to i64             ; 2 uses
   %i.adx = and i64 %i.adw, -16
@@ -2281,7 +2281,7 @@ bb.bs:                                            ; preds = %.split668.2
   %i.aeu = getelementptr inbounds [4 x i8], ptr @_ZN10tetgenmesh10facepivot1E, i64 %i.aet
   %i.aev = load i32, ptr %i.aeu, align 4, !tbaa !55
   %i.aew = sext i32 %i.aev to i64
-  %i.aex = getelementptr inbounds [8 x i8], ptr %15, i64 %i.aew
+  %i.aex = getelementptr inbounds [8 x i8], ptr %13, i64 %i.aew
   %i.aey = load ptr, ptr %i.aex, align 8, !tbaa !217
   %i.aez = ptrtoint ptr %i.aey to i64             ; 2 uses
   %i.afa = and i64 %i.aez, -16
@@ -2616,13 +2616,18 @@ bb.by:                                            ; preds = %.split654.2
   call void @_ZN10tetgenmesh6flip41EPNS_7trifaceEiPNS_15flipconstraintsE(ptr noundef nonnull align 8 dereferenceable(69984) %0, ptr noundef nonnull %i.adk, i32 noundef 1, ptr noundef nonnull %6)
   br label %bb.ca
 
-.preheader908:                                    ; preds = %bb.bq, %.preheader908
-  %indvar = phi i64 [ %indvar.next, %.preheader908 ], [ 0, %bb.bq ] ; 4 uses
-  %indvars.iv745 = phi i32 [ %indvars.iv.next746, %.preheader908 ], [ 1, %bb.bq ] ; 2 uses
-  %indvars.iv740 = phi i64 [ %indvars.iv.next741, %.preheader908 ], [ 1, %bb.bq ] ; 5 uses
-  %.sroa.0523.6 = phi ptr [ %i.amu, %.preheader908 ], [ %12, %bb.bq ]
-  %.sroa.51.6 = phi i32 [ %i.amx, %.preheader908 ], [ %13, %bb.bq ]
-  %.0307 = phi i32 [ %i.amk, %.preheader908 ], [ 0, %bb.bq ] ; 6 uses
+15:                                               ; preds = %bb.bq
+  %16 = load ptr, ptr %3, align 8, !tbaa !228     ; 7 uses
+  %17 = load i32, ptr %i.e, align 8, !tbaa !233   ; 5 uses
+  br label %.preheader908
+
+.preheader908:                                    ; preds = %.preheader908, %15
+  %indvar = phi i64 [ %indvar.next, %.preheader908 ], [ 0, %15 ] ; 4 uses
+  %indvars.iv745 = phi i32 [ %indvars.iv.next746, %.preheader908 ], [ 1, %15 ] ; 2 uses
+  %indvars.iv740 = phi i64 [ %indvars.iv.next741, %.preheader908 ], [ 1, %15 ] ; 5 uses
+  %.sroa.0523.6 = phi ptr [ %i.amu, %.preheader908 ], [ %16, %15 ]
+  %.sroa.51.6 = phi i32 [ %i.amx, %.preheader908 ], [ %17, %15 ]
+  %.0307 = phi i32 [ %i.amk, %.preheader908 ], [ 0, %15 ] ; 6 uses
   %i.amk = add nuw nsw i32 %.0307, 1              ; 4 uses
   %i.aml = sext i32 %.sroa.51.6 to i64            ; 2 uses
   %i.amm = getelementptr inbounds [4 x i8], ptr @_ZN10tetgenmesh10facepivot1E, i64 %i.aml
@@ -2637,7 +2642,7 @@ bb.by:                                            ; preds = %.split654.2
   %i.amv = getelementptr inbounds [48 x i8], ptr @_ZN10tetgenmesh10facepivot2E, i64 %i.aml
   %i.amw = getelementptr inbounds nuw [4 x i8], ptr %i.amv, i64 %i.ams
   %i.amx = load i32, ptr %i.amw, align 4, !tbaa !55
-  %i.amy = icmp eq ptr %12, %i.amu
+  %i.amy = icmp eq ptr %16, %i.amu
   %indvars.iv.next741 = add nuw i64 %indvars.iv740, 1
   %indvars.iv.next746 = add i32 %indvars.iv745, 2
   %indvar.next = add i64 %indvar, 1
@@ -2710,9 +2715,9 @@ bb.bz:                                            ; preds = %.preheader908
   br i1 %i.aoc, label %.unr-lcssa, label %.new
 
 .unr-lcssa:                                       ; preds = %.new, %.prol.loopexit
-  store ptr %12, ptr %i.anc, align 8, !tbaa !228
+  store ptr %16, ptr %i.anc, align 8, !tbaa !228
   %i.aod = getelementptr inbounds nuw i8, ptr %i.anc, i64 8 ; 2 uses
-  store i32 %13, ptr %i.aod, align 8, !tbaa !233
+  store i32 %17, ptr %i.aod, align 8, !tbaa !233
   %.not693 = icmp eq i32 %.0307, 0
   br i1 %.not693, label %._crit_edge, label %.lr.ph.preheader
 
@@ -2727,8 +2732,8 @@ bb.bz:                                            ; preds = %.preheader908
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph, %.lr.ph.preheader.new
-  %i.aof = phi i32 [ %13, %.lr.ph.preheader.new ], [ %i.apl, %.lr.ph ]
-  %i.aog = phi ptr [ %12, %.lr.ph.preheader.new ], [ %i.aph, %.lr.ph ]
+  %i.aof = phi i32 [ %17, %.lr.ph.preheader.new ], [ %i.apl, %.lr.ph ]
+  %i.aog = phi ptr [ %16, %.lr.ph.preheader.new ], [ %i.aph, %.lr.ph ]
   %indvars.iv = phi i64 [ 0, %.lr.ph.preheader.new ], [ %indvars.iv.next.1, %.lr.ph ] ; 2 uses
   %niter = phi i64 [ 0, %.lr.ph.preheader.new ], [ %niter.next.1, %.lr.ph ]
   %i.aoh = getelementptr inbounds nuw [16 x i8], ptr %i.anc, i64 %indvars.iv ; 2 uses
@@ -2776,8 +2781,8 @@ bb.bz:                                            ; preds = %.preheader908
   br i1 %lcmp.mod932.not, label %._crit_edge, label %.lr.ph.epil.preheader
 
 .lr.ph.epil.preheader:                            ; preds = %._crit_edge.loopexit.unr-lcssa, %.lr.ph.preheader
-  %.epil.init = phi i32 [ %13, %.lr.ph.preheader ], [ %i.apl, %._crit_edge.loopexit.unr-lcssa ]
-  %.epil.init931 = phi ptr [ %12, %.lr.ph.preheader ], [ %i.aph, %._crit_edge.loopexit.unr-lcssa ]
+  %.epil.init = phi i32 [ %17, %.lr.ph.preheader ], [ %i.apl, %._crit_edge.loopexit.unr-lcssa ]
+  %.epil.init931 = phi ptr [ %16, %.lr.ph.preheader ], [ %i.aph, %._crit_edge.loopexit.unr-lcssa ]
   %indvars.iv.epil.init = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next.1, %._crit_edge.loopexit.unr-lcssa ]
   %lcmp.mod933 = trunc i32 %.0307 to i1
   tail call void @llvm.assume(i1 %lcmp.mod933)
@@ -2804,7 +2809,7 @@ bb.bz:                                            ; preds = %.preheader908
 ._crit_edge:                                      ; preds = %.lr.ph.epil.preheader, %._crit_edge.loopexit.unr-lcssa, %.unr-lcssa
   %i.aqc = zext nneg i32 %i.amk to i64            ; 2 uses
   %i.aqd = getelementptr inbounds nuw [16 x i8], ptr %i.anc, i64 %i.aqc ; 5 uses
-  %i.aqe = sext i32 %13 to i64
+  %i.aqe = sext i32 %17 to i64
   %i.aqf = getelementptr inbounds [4 x i8], ptr @_ZN10tetgenmesh8eprevtblE, i64 %i.aqe
   %i.aqg = load i32, ptr %i.aqf, align 4, !tbaa !55
   %i.aqh = getelementptr inbounds nuw i8, ptr %i.aqd, i64 8 ; 4 uses
@@ -2812,7 +2817,7 @@ bb.bz:                                            ; preds = %.preheader908
   %i.aqj = getelementptr inbounds [4 x i8], ptr @_ZN10tetgenmesh10facepivot1E, i64 %i.aqi
   %i.aqk = load i32, ptr %i.aqj, align 4, !tbaa !55
   %i.aql = sext i32 %i.aqk to i64
-  %i.aqm = getelementptr inbounds [8 x i8], ptr %12, i64 %i.aql
+  %i.aqm = getelementptr inbounds [8 x i8], ptr %16, i64 %i.aql
   %i.aqn = load ptr, ptr %i.aqm, align 8, !tbaa !217
   %i.aqo = ptrtoint ptr %i.aqn to i64             ; 2 uses
   %i.aqp = and i64 %i.aqo, -16
@@ -2925,7 +2930,7 @@ bb.bz:                                            ; preds = %.preheader908
 ._crit_edge681:                                   ; preds = %._crit_edge681.loopexit, %._crit_edge
   %i.atc = phi i32 [ %.pre766, %._crit_edge681.loopexit ], [ %i.ara, %._crit_edge ]
   %i.atd = phi ptr [ %.pre765, %._crit_edge681.loopexit ], [ %i.aqq, %._crit_edge ]
-  store ptr %12, ptr %2, align 16, !tbaa !228
+  store ptr %16, ptr %2, align 16, !tbaa !228
   %i.ate = getelementptr inbounds [4 x i8], ptr @_ZN10tetgenmesh7esymtblE, i64 %i.aqi
   %i.atf = load i32, ptr %i.ate, align 4, !tbaa !55
   %i.atg = sext i32 %i.atf to i64
@@ -3328,8 +3333,8 @@ bb.cr:                                            ; preds = %bb.cq
   store i64 %i.bfl, ptr %i.bfi, align 8, !tbaa !344
   br label %.critedge
 
-.critedge:                                        ; preds = %bb.am, %.thread, %bb.as, %bb.at, %bb.ad, %.thread891, %.thread604, %.thread865, %.thread598, %bb.cm, %bb.cr, %bb.cq, %bb.i, %bb.f, %bb.e, %bb.bb
-  %.12331 = phi i32 [ 0, %bb.f ], [ 0, %bb.e ], [ 0, %bb.ad ], [ 1, %bb.cm ], [ 0, %.thread865 ], [ 0, %bb.i ], [ 1, %bb.bb ], [ 1, %bb.cq ], [ 1, %bb.cr ], [ 0, %.thread598 ], [ 0, %.thread604 ], [ 0, %.thread891 ], [ 0, %bb.at ], [ 0, %bb.as ], [ 0, %.thread ], [ 0, %bb.am ]
+.critedge:                                        ; preds = %.thread, %bb.as, %bb.at, %bb.am, %bb.ad, %.thread891, %.thread604, %.thread865, %.thread598, %bb.cm, %bb.cr, %bb.cq, %bb.i, %bb.f, %bb.e, %bb.bb
+  %.12331 = phi i32 [ 0, %bb.f ], [ 0, %bb.e ], [ 0, %bb.am ], [ 1, %bb.cm ], [ 0, %.thread865 ], [ 0, %bb.i ], [ 1, %bb.bb ], [ 1, %bb.cq ], [ 1, %bb.cr ], [ 0, %.thread598 ], [ 0, %.thread604 ], [ 0, %.thread891 ], [ 0, %bb.ad ], [ 0, %bb.at ], [ 0, %bb.as ], [ 0, %.thread ]
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #41
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #41
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #41

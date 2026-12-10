@@ -202,17 +202,18 @@ bb.df:                                            ; preds = %bb.dc
   %spec.select705 = select i1 %i.ou, ptr %i.od, ptr %i.ot
   br label %bb.dg
 
-bb.dg:                                            ; preds = %bb.df, %bb.de, %bb.dd
+bb.dg:                                            ; preds = %bb.dd, %bb.de, %bb.df
   %.1540 = phi ptr [ %spec.select704, %bb.de ], [ %spec.select705, %bb.df ], [ %i.ot, %bb.dd ] ; 2 uses
   %.not684 = icmp ult ptr %.1540, %i.od
-  br i1 %.not684, label %.thread747, label %.thread730
+  %cond.fr = freeze i1 %.not684
+  br i1 %cond.fr, label %.thread747, label %.thread730
 
 .thread747:                                       ; preds = %bb.dg, %bb.db, %bb.da, %bb.cy, %bb.bc
-  %.11 = phi ptr [ %.0587, %bb.bc ], [ %.10, %bb.cy ], [ %.10, %bb.da ], [ %.10, %bb.db ], [ %.10, %bb.dg ] ; 14 uses
-  %.2586 = phi ptr [ %.0584, %bb.bc ], [ %i.od, %bb.cy ], [ %i.od, %bb.da ], [ %i.od, %bb.db ], [ %i.od, %bb.dg ] ; 7 uses
-  %.5581 = phi ptr [ %.0576, %bb.bc ], [ %.0576, %bb.cy ], [ %.0576, %bb.da ], [ %.0576, %bb.db ], [ %.1540, %bb.dg ]
-  %.4573 = phi ptr [ %.0569, %bb.bc ], [ %.3572, %bb.cy ], [ %.3572, %bb.da ], [ %.3572, %bb.db ], [ %.3572, %bb.dg ]
-  %.4568 = phi ptr [ %.0564, %bb.bc ], [ %.3567, %bb.cy ], [ %.3567, %bb.da ], [ %.3567, %bb.db ], [ %.3567, %bb.dg ]
+  %.11 = phi ptr [ %.10, %bb.dg ], [ %.10, %bb.cy ], [ %.0587, %bb.bc ], [ %.10, %bb.da ], [ %.10, %bb.db ] ; 14 uses
+  %.2586 = phi ptr [ %i.od, %bb.dg ], [ %i.od, %bb.cy ], [ %.0584, %bb.bc ], [ %i.od, %bb.da ], [ %i.od, %bb.db ] ; 7 uses
+  %.5581 = phi ptr [ %.1540, %bb.dg ], [ %.0576, %bb.cy ], [ %.0576, %bb.bc ], [ %.0576, %bb.da ], [ %.0576, %bb.db ]
+  %.4573 = phi ptr [ %.3572, %bb.dg ], [ %.3572, %bb.cy ], [ %.0569, %bb.bc ], [ %.3572, %bb.da ], [ %.3572, %bb.db ]
+  %.4568 = phi ptr [ %.3567, %bb.dg ], [ %.3567, %bb.cy ], [ %.0564, %bb.bc ], [ %.3567, %bb.da ], [ %.3567, %bb.db ]
   %.2586817 = ptrtoaddr ptr %.2586 to i64
   %.11818 = ptrtoaddr ptr %.11 to i64
   %i.ox = icmp ugt ptr %.11, %.1583
@@ -401,8 +402,8 @@ bb.ed:                                            ; preds = %bb.ec
   %.0587.be = phi ptr [ %.13, %bb.ea ], [ %spec.select717, %bb.ed ], [ %.13, %bb.ec ], [ %.13, %bb.eb ]
   br label %bb.bc
 
-.thread730:                                       ; preds = %bb.br, %bb.cz, %bb.dg, %bb.bt, %.critedge37, %bb.dt, %bb.dw, %bb.dx, %.thread747, %bb.cg, %._crit_edge902, %.split860, %bb.dn, %bb.do, %bb.dp
-  %.0594 = phi i32 [ %i.pc, %bb.do ], [ %i.pc, %bb.dn ], [ %i.pc, %bb.dp ], [ -1, %.split860 ], [ -1, %._crit_edge902 ], [ -1, %bb.cg ], [ -1, %.thread747 ], [ -1, %bb.dx ], [ -1, %bb.dw ], [ -1, %bb.dt ], [ -1, %.critedge37 ], [ -1, %bb.bt ], [ -1, %bb.dg ], [ -1, %bb.cz ], [ -1, %bb.br ] ; 2 uses
+.thread730:                                       ; preds = %bb.dg, %bb.cz, %bb.br, %bb.bt, %.critedge37, %bb.dt, %bb.dw, %bb.dx, %.thread747, %bb.cg, %._crit_edge902, %.split860, %bb.dn, %bb.do, %bb.dp
+  %.0594 = phi i32 [ %i.pc, %bb.do ], [ %i.pc, %bb.dn ], [ %i.pc, %bb.dp ], [ -1, %.split860 ], [ -1, %._crit_edge902 ], [ -1, %bb.cg ], [ -1, %.thread747 ], [ -1, %bb.dx ], [ -1, %bb.dw ], [ -1, %bb.dt ], [ -1, %.critedge37 ], [ -1, %bb.bt ], [ -1, %bb.br ], [ -1, %bb.cz ], [ -1, %bb.dg ] ; 2 uses
   %i.rp = load ptr, ptr %i.a, align 16, !tbaa !15 ; 2 uses
   %.not690809 = icmp eq ptr %i.rp, null
   br i1 %.not690809, label %.thread720, label %.lr.ph810

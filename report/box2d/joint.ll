@@ -202,7 +202,7 @@ b2GetJointSim.exit:                               ; preds = %bb.b, %bb.c
   %i.ak = tail call float @b2Atan2(float noundef %i.ah, float noundef %i.aj) #11 ; 6 uses
   %i.al = getelementptr inbounds nuw i8, ptr %i.h, i64 60
   %i.am = load i32, ptr %i.al, align 4, !tbaa !117
-  switch i32 %i.am, label %3 [
+  switch i32 %i.am, label %bb.h [
     i32 7, label %bb.i
     i32 6, label %bb.d
     i32 5, label %.thread
@@ -212,7 +212,7 @@ bb.d:                                             ; preds = %b2GetJointSim.exit
   %i.an = getelementptr inbounds nuw i8, ptr %i.y, i64 210
   %i.ao = load i8, ptr %i.an, align 2, !tbaa !326, !range !90, !noundef !91
   %i.ap = trunc nuw i8 %i.ao to i1
-  br i1 %i.ap, label %bb.e, label %.thread
+  br i1 %i.ap, label %bb.e, label %bb.h
 
 bb.e:                                             ; preds = %bb.d
   %i.aq = getelementptr inbounds nuw i8, ptr %i.y, i64 136
@@ -227,11 +227,11 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.e
   %i.au = getelementptr inbounds nuw i8, ptr %i.y, i64 140
   %i.av = load float, ptr %i.au, align 4, !tbaa !328 ; 2 uses
-  %1 = fcmp olt float %i.av, %i.ak
+  %1 = fcmp uge float %i.av, %i.ak
+  %2 = fsub float %i.ak, %i.av
   br i1 %1, label %bb.h, label %.thread
 
-bb.h:                                             ; preds = %bb.g
-  %2 = fsub float %i.ak, %i.av
+bb.h:                                             ; preds = %b2GetJointSim.exit, %bb.g, %bb.d
   br label %.thread
 
 bb.i:                                             ; preds = %b2GetJointSim.exit
@@ -241,11 +241,8 @@ bb.i:                                             ; preds = %b2GetJointSim.exit
   %. = select i1 %i.ay, float %i.ak, float 0.000000e+00
   br label %.thread
 
-3:                                                ; preds = %b2GetJointSim.exit
-  br label %.thread
-
-.thread:                                          ; preds = %bb.h, %bb.f, %bb.d, %bb.g, %b2GetJointSim.exit, %3, %bb.i
-  %.3 = phi float [ 0.000000e+00, %3 ], [ 0.000000e+00, %bb.d ], [ %., %bb.i ], [ %i.ak, %b2GetJointSim.exit ], [ 0.000000e+00, %bb.g ], [ %2, %bb.h ], [ %i.at, %bb.f ]
+.thread:                                          ; preds = %bb.f, %bb.h, %bb.g, %b2GetJointSim.exit, %bb.i
+  %.3 = phi float [ %i.at, %bb.f ], [ %2, %bb.g ], [ %., %bb.i ], [ %i.ak, %b2GetJointSim.exit ], [ 0.000000e+00, %bb.h ]
   ret float %.3
 }
 

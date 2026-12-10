@@ -202,17 +202,16 @@ bb.b:                                             ; preds = %bb.a
 
 _ZN4geos9operation5valid11PolygonNode14isAngleGreaterEPKNS_4geom10CoordinateES6_S6_.exit: ; preds = %bb.b
   %i.o = tail call noundef i32 @_ZN4geos9algorithm11Orientation5indexERKNS_4geom10CoordinateES5_S5_(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(24) %2, ptr noundef nonnull align 8 dereferenceable(24) %1)
-  %i.p = icmp eq i32 %i.o, 1
-  br i1 %i.p, label %4, label %_ZN4geos9operation5valid11PolygonNode14isAngleGreaterEPKNS_4geom10CoordinateES6_S6_.exit.thread
-
-4:                                                ; preds = %_ZN4geos9operation5valid11PolygonNode14isAngleGreaterEPKNS_4geom10CoordinateES6_S6_.exit
+  %i.p = icmp eq i32 %i.o, 1                      ; 3 uses
+  %spec.select = select i1 %i.p, ptr %1, ptr %2
+  %spec.select28 = select i1 %i.p, ptr %2, ptr %1
   br label %_ZN4geos9operation5valid11PolygonNode14isAngleGreaterEPKNS_4geom10CoordinateES6_S6_.exit.thread
 
-_ZN4geos9operation5valid11PolygonNode14isAngleGreaterEPKNS_4geom10CoordinateES6_S6_.exit.thread: ; preds = %bb.b, %bb.a, %4, %_ZN4geos9operation5valid11PolygonNode14isAngleGreaterEPKNS_4geom10CoordinateES6_S6_.exit
-  %5 = phi ptr [ %2, %_ZN4geos9operation5valid11PolygonNode14isAngleGreaterEPKNS_4geom10CoordinateES6_S6_.exit ], [ %1, %bb.a ], [ %1, %4 ], [ %2, %bb.b ]
-  %.0.i2025 = phi i1 [ false, %_ZN4geos9operation5valid11PolygonNode14isAngleGreaterEPKNS_4geom10CoordinateES6_S6_.exit ], [ true, %bb.a ], [ true, %4 ], [ false, %bb.b ]
-  %6 = phi ptr [ %1, %_ZN4geos9operation5valid11PolygonNode14isAngleGreaterEPKNS_4geom10CoordinateES6_S6_.exit ], [ %2, %bb.a ], [ %2, %4 ], [ %1, %bb.b ]
-  %i.q = tail call noundef zeroext i1 @_ZN4geos9operation5valid11PolygonNode9isBetweenEPKNS_4geom10CoordinateES6_S6_S6_(ptr noundef nonnull %0, ptr noundef %3, ptr noundef nonnull %6, ptr noundef nonnull %5)
+_ZN4geos9operation5valid11PolygonNode14isAngleGreaterEPKNS_4geom10CoordinateES6_S6_.exit.thread: ; preds = %_ZN4geos9operation5valid11PolygonNode14isAngleGreaterEPKNS_4geom10CoordinateES6_S6_.exit, %bb.b, %bb.a
+  %4 = phi ptr [ %spec.select, %_ZN4geos9operation5valid11PolygonNode14isAngleGreaterEPKNS_4geom10CoordinateES6_S6_.exit ], [ %1, %bb.a ], [ %2, %bb.b ]
+  %.0.i2025 = phi i1 [ %i.p, %_ZN4geos9operation5valid11PolygonNode14isAngleGreaterEPKNS_4geom10CoordinateES6_S6_.exit ], [ true, %bb.a ], [ false, %bb.b ]
+  %5 = phi ptr [ %spec.select28, %_ZN4geos9operation5valid11PolygonNode14isAngleGreaterEPKNS_4geom10CoordinateES6_S6_.exit ], [ %2, %bb.a ], [ %1, %bb.b ]
+  %i.q = tail call noundef zeroext i1 @_ZN4geos9operation5valid11PolygonNode9isBetweenEPKNS_4geom10CoordinateES6_S6_S6_(ptr noundef nonnull %0, ptr noundef %3, ptr noundef nonnull %5, ptr noundef nonnull %4)
   %i.r = xor i1 %.0.i2025, %i.q
   ret i1 %i.r
 }

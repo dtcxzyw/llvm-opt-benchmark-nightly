@@ -205,7 +205,7 @@ bb.ao:                                            ; preds = %_ZN8rationalD2Ev.ex
 define hidden noundef range(i32 1, 6) i32 @_ZN11bv_rewriter8mk_bv_orEjPKP4exprR7obj_refIS0_11ast_managerE(ptr noundef nonnull align 8 dereferenceable(157) %0, i32 noundef %1, ptr noundef %2, ptr noundef nonnull align 8 dereferenceable(16) %3) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 23 uses
-  %4 = alloca %class.ptr_buffer, align 8          ; 13 uses
+  %4 = alloca %class.ptr_buffer, align 8          ; 14 uses
   %5 = alloca %class.ptr_buffer, align 8          ; 24 uses
   %6 = alloca %class.ast_fast_mark, align 8       ; 13 uses
   %7 = alloca %class.ast_fast_mark.43, align 8    ; 13 uses
@@ -321,11 +321,16 @@ _ZNK11bv_rewriter11get_bv_sizeEP4expr.exit:       ; preds = %bb.f
   %wide.trip.count666 = zext i32 %1 to i64
   br label %bb.h
 
-._crit_edge:                                      ; preds = %.loopexit570, %.preheader576
-  %i.ah = phi ptr [ %i.aa, %.preheader576 ], [ %.pre.i216679, %.loopexit570 ]
-  %i.ai = phi i32 [ 0, %.preheader576 ], [ %i.eg, %.loopexit570 ] ; 2 uses
-  %.not = icmp eq i32 %i.ai, %1
-  br i1 %.not, label %bb.p, label %27
+._crit_edge.loopexit:                             ; preds = %.loopexit570
+  %.pre = load ptr, ptr %4, align 8
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %.preheader576
+  %i.ah = phi ptr [ %.pre, %._crit_edge.loopexit ], [ %i.aa, %.preheader576 ]
+  %i.ai = phi i32 [ %i.eg, %._crit_edge.loopexit ], [ 0, %.preheader576 ] ; 2 uses
+  %.not = icmp ne i32 %i.ai, %1                   ; 2 uses
+  %spec.select533 = select i1 %.not, ptr %i.ah, ptr %2
+  br label %bb.p
 
 bb.h:                                             ; preds = %.lr.ph598, %.loopexit570
   %.pre.i216 = phi ptr [ %i.aa, %.lr.ph598 ], [ %.pre.i216679, %.loopexit570 ] ; 3 uses
@@ -647,22 +652,19 @@ _ZN6bufferIP4exprLb0ELj16EE9push_backERKS1_.exit: ; preds = %_ZNK14bv_recognizer
   br label %.loopexit570
 
 .loopexit570:                                     ; preds = %._crit_edge.i, %bb.j, %_ZN6bufferIP4exprLb0ELj16EE9push_backERKS1_.exit
-  %.pre.i216679 = phi ptr [ %.pre.i216680, %_ZN6bufferIP4exprLb0ELj16EE9push_backERKS1_.exit ], [ %.pre.i216, %bb.j ], [ %.pre.i216676, %._crit_edge.i ] ; 2 uses
+  %.pre.i216679 = phi ptr [ %.pre.i216680, %_ZN6bufferIP4exprLb0ELj16EE9push_backERKS1_.exit ], [ %.pre.i216, %bb.j ], [ %.pre.i216676, %._crit_edge.i ]
   %i.ee = phi i32 [ %i.dz, %_ZN6bufferIP4exprLb0ELj16EE9push_backERKS1_.exit ], [ %i.aj, %bb.j ], [ %i.cp, %._crit_edge.i ]
   %.pre.i673 = phi ptr [ %.pre.i216680, %_ZN6bufferIP4exprLb0ELj16EE9push_backERKS1_.exit ], [ %.pre.i672, %bb.j ], [ %.pre.i675.a, %._crit_edge.i ]
   %i.ef = phi i32 [ %i.dz, %_ZN6bufferIP4exprLb0ELj16EE9push_backERKS1_.exit ], [ %i.ak, %bb.j ], [ %i.cq, %._crit_edge.i ]
   %i.eg = phi i32 [ %i.ed, %_ZN6bufferIP4exprLb0ELj16EE9push_backERKS1_.exit ], [ %i.al, %bb.j ], [ %i.cu, %._crit_edge.i ] ; 2 uses
   %indvars.iv.next664 = add nuw nsw i64 %indvars.iv663, 1 ; 2 uses
   %exitcond667.not = icmp eq i64 %indvars.iv.next664, %wide.trip.count666
-  br i1 %exitcond667.not, label %._crit_edge, label %bb.h, !llvm.loop !341
+  br i1 %exitcond667.not, label %._crit_edge.loopexit, label %bb.h, !llvm.loop !341
 
-27:                                               ; preds = %._crit_edge
-  br label %bb.p
-
-bb.p:                                             ; preds = %._crit_edge, %27, %_ZNK11bv_rewriter11get_bv_sizeEP4expr.exit
-  %.0161 = phi i32 [ %i.ai, %27 ], [ %1, %._crit_edge ], [ %1, %_ZNK11bv_rewriter11get_bv_sizeEP4expr.exit ] ; 3 uses
-  %.0160 = phi ptr [ %i.ah, %27 ], [ %2, %._crit_edge ], [ %2, %_ZNK11bv_rewriter11get_bv_sizeEP4expr.exit ] ; 2 uses
-  %.0151 = phi i1 [ true, %27 ], [ false, %._crit_edge ], [ false, %_ZNK11bv_rewriter11get_bv_sizeEP4expr.exit ]
+bb.p:                                             ; preds = %._crit_edge, %_ZNK11bv_rewriter11get_bv_sizeEP4expr.exit
+  %.0161 = phi i32 [ %1, %_ZNK11bv_rewriter11get_bv_sizeEP4expr.exit ], [ %i.ai, %._crit_edge ] ; 3 uses
+  %.0160 = phi ptr [ %2, %_ZNK11bv_rewriter11get_bv_sizeEP4expr.exit ], [ %spec.select533, %._crit_edge ] ; 2 uses
+  %.0151 = phi i1 [ false, %_ZNK11bv_rewriter11get_bv_sizeEP4expr.exit ], [ %.not, %._crit_edge ]
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #21
   %i.eh = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 5 uses
   store ptr %i.eh, ptr %5, align 8, !tbaa !121
@@ -1065,7 +1067,7 @@ bb.gq:                                            ; preds = %_ZN6bufferIP4exprLb
 define hidden noundef range(i32 2, 6) i32 @_ZN11bv_rewriter9mk_bv_xorEjPKP4exprR7obj_refIS0_11ast_managerE(ptr noundef nonnull align 8 dereferenceable(157) %0, i32 noundef %1, ptr noundef %2, ptr noundef nonnull align 8 dereferenceable(16) %3) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 15 uses
-  %4 = alloca %class.ptr_buffer, align 8          ; 13 uses
+  %4 = alloca %class.ptr_buffer, align 8          ; 14 uses
   %5 = alloca %class.ast_fast_mark, align 8       ; 13 uses
   %6 = alloca %class.ast_fast_mark.43, align 8    ; 13 uses
   %7 = alloca %class.rational, align 8            ; 30 uses
@@ -1182,11 +1184,16 @@ _ZNK11bv_rewriter11get_bv_sizeEP4expr.exit:       ; preds = %bb.f
   %wide.trip.count675 = zext i32 %1 to i64
   br label %bb.h
 
-._crit_edge:                                      ; preds = %.loopexit566, %.preheader572
-  %i.ah = phi ptr [ %i.aa, %.preheader572 ], [ %.pre.i253698, %.loopexit566 ]
-  %i.ai = phi i32 [ 0, %.preheader572 ], [ %i.eg, %.loopexit566 ] ; 2 uses
-  %.not = icmp eq i32 %i.ai, %1
-  br i1 %.not, label %bb.p, label %28
+._crit_edge.loopexit:                             ; preds = %.loopexit566
+  %.pre = load ptr, ptr %4, align 8
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %.preheader572
+  %i.ah = phi ptr [ %.pre, %._crit_edge.loopexit ], [ %i.aa, %.preheader572 ]
+  %i.ai = phi i32 [ %i.eg, %._crit_edge.loopexit ], [ 0, %.preheader572 ] ; 2 uses
+  %.not = icmp ne i32 %i.ai, %1                   ; 2 uses
+  %spec.select539 = select i1 %.not, ptr %i.ah, ptr %2
+  br label %bb.p
 
 bb.h:                                             ; preds = %.lr.ph619, %.loopexit566
   %.pre.i253 = phi ptr [ %i.aa, %.lr.ph619 ], [ %.pre.i253698, %.loopexit566 ] ; 3 uses
@@ -1508,22 +1515,19 @@ _ZN6bufferIP4exprLb0ELj16EE9push_backERKS1_.exit: ; preds = %_ZNK14bv_recognizer
   br label %.loopexit566
 
 .loopexit566:                                     ; preds = %._crit_edge.i, %bb.j, %_ZN6bufferIP4exprLb0ELj16EE9push_backERKS1_.exit
-  %.pre.i253698 = phi ptr [ %.pre.i253699, %_ZN6bufferIP4exprLb0ELj16EE9push_backERKS1_.exit ], [ %.pre.i253, %bb.j ], [ %.pre.i253695, %._crit_edge.i ] ; 2 uses
+  %.pre.i253698 = phi ptr [ %.pre.i253699, %_ZN6bufferIP4exprLb0ELj16EE9push_backERKS1_.exit ], [ %.pre.i253, %bb.j ], [ %.pre.i253695, %._crit_edge.i ]
   %i.ee = phi i32 [ %i.dz, %_ZN6bufferIP4exprLb0ELj16EE9push_backERKS1_.exit ], [ %i.aj, %bb.j ], [ %i.cp, %._crit_edge.i ]
   %.pre.i692 = phi ptr [ %.pre.i253699, %_ZN6bufferIP4exprLb0ELj16EE9push_backERKS1_.exit ], [ %.pre.i691, %bb.j ], [ %.pre.i694, %._crit_edge.i ]
   %i.ef = phi i32 [ %i.dz, %_ZN6bufferIP4exprLb0ELj16EE9push_backERKS1_.exit ], [ %i.ak, %bb.j ], [ %i.cq, %._crit_edge.i ]
   %i.eg = phi i32 [ %i.ed, %_ZN6bufferIP4exprLb0ELj16EE9push_backERKS1_.exit ], [ %i.al, %bb.j ], [ %i.cu, %._crit_edge.i ] ; 2 uses
   %indvars.iv.next673 = add nuw nsw i64 %indvars.iv672, 1 ; 2 uses
   %exitcond676.not = icmp eq i64 %indvars.iv.next673, %wide.trip.count675
-  br i1 %exitcond676.not, label %._crit_edge, label %bb.h, !llvm.loop !389
+  br i1 %exitcond676.not, label %._crit_edge.loopexit, label %bb.h, !llvm.loop !389
 
-28:                                               ; preds = %._crit_edge
-  br label %bb.p
-
-bb.p:                                             ; preds = %._crit_edge, %28, %_ZNK11bv_rewriter11get_bv_sizeEP4expr.exit
-  %.0185 = phi i32 [ %i.ai, %28 ], [ %1, %._crit_edge ], [ %1, %_ZNK11bv_rewriter11get_bv_sizeEP4expr.exit ] ; 7 uses
-  %.0184 = phi ptr [ %i.ah, %28 ], [ %2, %._crit_edge ], [ %2, %_ZNK11bv_rewriter11get_bv_sizeEP4expr.exit ] ; 5 uses
-  %.0180 = phi i1 [ true, %28 ], [ false, %._crit_edge ], [ false, %_ZNK11bv_rewriter11get_bv_sizeEP4expr.exit ] ; 2 uses
+bb.p:                                             ; preds = %._crit_edge, %_ZNK11bv_rewriter11get_bv_sizeEP4expr.exit
+  %.0185 = phi i32 [ %1, %_ZNK11bv_rewriter11get_bv_sizeEP4expr.exit ], [ %i.ai, %._crit_edge ] ; 7 uses
+  %.0184 = phi ptr [ %2, %_ZNK11bv_rewriter11get_bv_sizeEP4expr.exit ], [ %spec.select539, %._crit_edge ] ; 5 uses
+  %.0180 = phi i1 [ false, %_ZNK11bv_rewriter11get_bv_sizeEP4expr.exit ], [ %.not, %._crit_edge ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #21
   %i.eh = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 3 uses
   store ptr %i.eh, ptr %5, align 8, !tbaa !133
@@ -1926,16 +1930,15 @@ _ZNK11bv_rewriter10is_numeralEP4expr.exit61:      ; preds = %bb.i, %bb.h, %_ZNK1
   %i.bj = getelementptr inbounds nuw i8, ptr %i.z, i64 4
   %i.bk = load i32, ptr %i.bj, align 4
   %i.bl = icmp eq i32 %i.bk, 0
-  %i.bm = select i1 %i.bi, i1 %i.bl, i1 false
-  br i1 %i.bm, label %10, label %_ZNK11bv_rewriter10is_numeralEP4expr.exit61.thread
-
-10:                                               ; preds = %_ZNK11bv_rewriter10is_numeralEP4expr.exit61
+  %i.bm = select i1 %i.bi, i1 %i.bl, i1 false     ; 3 uses
+  %spec.select128 = select i1 %i.bm, ptr %2, ptr %1
+  %spec.select129 = select i1 %i.bm, ptr %1, ptr %2
   br label %_ZNK11bv_rewriter10is_numeralEP4expr.exit61.thread
 
-_ZNK11bv_rewriter10is_numeralEP4expr.exit61.thread: ; preds = %bb.g, %bb.f, %10, %_ZNK11bv_rewriter10is_numeralEP4expr.exit61
-  %11 = phi i1 [ true, %10 ], [ false, %_ZNK11bv_rewriter10is_numeralEP4expr.exit61 ], [ false, %bb.f ], [ false, %bb.g ]
-  %.0117 = phi ptr [ %2, %10 ], [ %1, %_ZNK11bv_rewriter10is_numeralEP4expr.exit61 ], [ %1, %bb.f ], [ %1, %bb.g ] ; 14 uses
-  %.0116 = phi ptr [ %1, %10 ], [ %2, %_ZNK11bv_rewriter10is_numeralEP4expr.exit61 ], [ %2, %bb.f ], [ %2, %bb.g ] ; 13 uses
+_ZNK11bv_rewriter10is_numeralEP4expr.exit61.thread: ; preds = %bb.g, %_ZNK11bv_rewriter10is_numeralEP4expr.exit61, %bb.f
+  %10 = phi i1 [ false, %bb.f ], [ %i.bm, %_ZNK11bv_rewriter10is_numeralEP4expr.exit61 ], [ false, %bb.g ]
+  %.0117 = phi ptr [ %1, %bb.f ], [ %spec.select128, %_ZNK11bv_rewriter10is_numeralEP4expr.exit61 ], [ %1, %bb.g ] ; 14 uses
+  %.0116 = phi ptr [ %2, %bb.f ], [ %spec.select129, %_ZNK11bv_rewriter10is_numeralEP4expr.exit61 ], [ %2, %bb.g ] ; 13 uses
   %i.bn = getelementptr inbounds nuw i8, ptr %0, i64 147
   %i.bo = load i8, ptr %i.bn, align 1, !tbaa !59, !range !74, !noundef !35
   %i.bp = trunc nuw i8 %i.bo to i1
@@ -2338,7 +2341,7 @@ _ZNK14bv_recognizers9is_bv_mulEPK4expr.exit70.thread: ; preds = %bb.ap, %_ZNK14b
           to label %bb.be unwind label %bb.ay     ; 0 uses
 
 bb.bd:                                            ; preds = %_ZNK14bv_recognizers9is_bv_mulEPK4expr.exit70.thread
-  br i1 %11, label %.invoke152, label %bb.be
+  br i1 %10, label %.invoke152, label %bb.be
 
 .invoke152:                                       ; preds = %bb.bd, %bb.bc
   %i.hh = phi ptr [ %.1118, %bb.bc ], [ %.2119, %bb.bd ]

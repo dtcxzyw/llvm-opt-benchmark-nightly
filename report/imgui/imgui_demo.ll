@@ -205,24 +205,23 @@ bb.hq:                                            ; preds = %.backedge
 .critedge:                                        ; preds = %bb.hq
   %.pre162 = load i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE11use_clipper, align 1, !tbaa !35, !range !19
   %.pre162.fr = freeze i8 %.pre162
-  %i.xk = trunc i8 %.pre162.fr to i1
+  %i.xk = trunc i8 %.pre162.fr to i1              ; 3 uses
   %i.xl = load i32, ptr %22, align 8
   %i.xm = load i32, ptr %i.xe, align 4
-  br i1 %i.xk, label %.split, label %29
-
-29:                                               ; preds = %.critedge
-  %30 = load i32, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE5items_1, align 8
+  %29 = load i32, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE5items_1, align 8
+  %spec.select261 = select i1 %i.xk, i32 %i.xl, i32 0
+  %spec.select263 = select i1 %i.xk, i32 %i.xm, i32 %29
   br label %.split
 
-.split:                                           ; preds = %29, %.critedge, %.thread204
-  %31 = phi i32 [ 0, %.thread204 ], [ 0, %29 ], [ %i.xl, %.critedge ] ; 2 uses
-  %32 = phi i1 [ false, %.thread204 ], [ false, %29 ], [ true, %.critedge ]
-  %33 = phi i32 [ %i.xi, %.thread204 ], [ %30, %29 ], [ %i.xm, %.critedge ] ; 2 uses
-  %i.xn = icmp slt i32 %31, %33
+.split:                                           ; preds = %.critedge, %.thread204
+  %30 = phi i32 [ 0, %.thread204 ], [ %spec.select261, %.critedge ] ; 2 uses
+  %31 = phi i1 [ false, %.thread204 ], [ %i.xk, %.critedge ]
+  %32 = phi i32 [ %i.xi, %.thread204 ], [ %spec.select263, %.critedge ] ; 2 uses
+  %i.xn = icmp slt i32 %30, %32
   br i1 %i.xn, label %.lr.ph86.preheader, label %._crit_edge87
 
 .lr.ph86.preheader:                               ; preds = %.split
-  %i.xo = sext i32 %31 to i64
+  %i.xo = sext i32 %30 to i64
   br label %.lr.ph86
 
 ._crit_edge87.loopexit:                           ; preds = %bb.jv
@@ -231,7 +230,7 @@ bb.hq:                                            ; preds = %.backedge
   br i1 %.pre164, label %.backedge, label %bb.jx
 
 ._crit_edge87:                                    ; preds = %.split
-  br i1 %32, label %.backedge, label %bb.jx
+  br i1 %31, label %.backedge, label %bb.jx
 
 .lr.ph86:                                         ; preds = %.lr.ph86.preheader, %bb.jv
   %indvars.iv145 = phi i64 [ %i.xo, %.lr.ph86.preheader ], [ %indvars.iv.next146, %bb.jv ] ; 5 uses
@@ -634,7 +633,7 @@ bb.jv:                                            ; preds = %bb.ju
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #29
   %indvars.iv.next146 = add nsw i64 %indvars.iv145, 1 ; 2 uses
   %lftr.wideiv = trunc i64 %indvars.iv.next146 to i32
-  %exitcond148.not = icmp eq i32 %33, %lftr.wideiv
+  %exitcond148.not = icmp eq i32 %32, %lftr.wideiv
   br i1 %exitcond148.not, label %._crit_edge87.loopexit, label %.lr.ph86, !llvm.loop !442
 
 bb.jw:                                            ; preds = %bb.jt, %bb.jm, %bb.ji, %bb.ix, %bb.ip, %bb.ib, %bb.hw

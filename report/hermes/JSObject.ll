@@ -204,17 +204,14 @@ bb.o:                                             ; preds = %bb.n
   %i.by = inttoptr i64 %i.bx to ptr
   %i.bz = getelementptr inbounds nuw i8, ptr %i.by, i64 24
   %i.ca = load i32, ptr %i.bz, align 4, !tbaa !381 ; 2 uses
-  %.not109 = icmp eq i32 %i.ca, 0
-  br i1 %.not109, label %.thread, label %8
-
-8:                                                ; preds = %bb.o
-  %9 = zext i32 %i.ca to i64
+  %8 = zext i32 %i.ca to i64
+  %.not109 = icmp ne i32 %i.ca, 0
   br label %.thread
 
-.thread:                                          ; preds = %8, %bb.o, %bb.m
-  %.sroa.0223.1 = phi ptr [ undef, %bb.m ], [ undef, %bb.o ], [ %i.bw, %8 ]
-  %.sroa.4224.1 = phi i1 [ false, %bb.m ], [ false, %bb.o ], [ true, %8 ]
-  %.195 = phi i64 [ 0, %bb.m ], [ 0, %bb.o ], [ %9, %8 ] ; 3 uses
+.thread:                                          ; preds = %bb.o, %bb.m
+  %.sroa.0223.1 = phi ptr [ undef, %bb.m ], [ %i.bw, %bb.o ]
+  %.sroa.4224.1 = phi i1 [ false, %bb.m ], [ %.not109, %bb.o ]
+  %.195 = phi i64 [ 0, %bb.m ], [ %8, %bb.o ]     ; 3 uses
   %i.cb = load ptr, ptr %i.ba, align 8, !tbaa !86 ; 9 uses
   %i.cc = getelementptr inbounds nuw i8, ptr %i.cb, i64 192 ; 4 uses
   %i.cd = load ptr, ptr %i.cc, align 8, !tbaa !96 ; 4 uses

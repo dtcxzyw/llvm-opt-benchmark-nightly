@@ -204,7 +204,8 @@ bb.z:                                             ; preds = %bb.y
   %i.ch = load i64, ptr %i.cg, align 8, !noalias !421, !noundef !7
   %i.ci = add i64 %i.ch, %i.cf
   %i.cj = icmp ugt i64 %i.ci, %i.bz
-  br i1 %i.cj, label %bb.aa, label %bb.ab
+  %cond.fr.i = freeze i1 %i.cj
+  br i1 %cond.fr.i, label %bb.aa, label %bb.ab
 
 bb.aa:                                            ; preds = %bb.z
   store i64 -9223372036854775803, ptr %0, align 8, !alias.scope !419
@@ -607,7 +608,8 @@ bb.m:                                             ; preds = %bb.l
   %i.bf = load i64, ptr %i.be, align 8, !noundef !7
   %i.bg = add i64 %i.bf, %i.bd
   %i.bh = icmp ugt i64 %i.bg, %i.ax
-  br i1 %i.bh, label %bb.n, label %bb.o
+  %cond.fr = freeze i1 %i.bh
+  br i1 %cond.fr, label %bb.n, label %bb.o
 
 bb.n:                                             ; preds = %bb.m
   store i64 -9223372036854775803, ptr %0, align 8
@@ -616,7 +618,7 @@ bb.n:                                             ; preds = %bb.m
   store i64 0, ptr %i.y, align 8
   br label %bb.cc
 
-bb.o:                                             ; preds = %bb.m, %bb.l, %.thread
+bb.o:                                             ; preds = %.thread, %bb.l, %bb.m
   store i64 0, ptr %i.y, align 8
   %.idx = shl nuw nsw i64 %3, 3
   %i.bi = getelementptr inbounds nuw i8, ptr %2, i64 %.idx ; 3 uses

@@ -202,19 +202,16 @@ bb.u:                                             ; preds = %mbedtls_pk_get_ec_g
   %.not = icmp eq i32 %i.bf, 0
   br i1 %.not, label %.thread, label %bb.ab
 
-bb.v:                                             ; preds = %mbedtls_pk_get_ec_group_id.exit.thread, %mbedtls_pk_get_ec_group_id.exit
+bb.v:                                             ; preds = %mbedtls_pk_get_ec_group_id.exit, %mbedtls_pk_get_ec_group_id.exit.thread
   %.112.i87 = phi i32 [ 0, %mbedtls_pk_get_ec_group_id.exit.thread ], [ %.112.i, %mbedtls_pk_get_ec_group_id.exit ]
   %i.bg = call fastcc i32 @pk_write_ec_param(ptr noundef %i.a, ptr noundef %1, i32 noundef %.112.i87) ; 3 uses
-  %6 = icmp slt i32 %i.bg, 0
-  br i1 %6, label %bb.ab, label %7
+  %6 = icmp sgt i32 %i.bg, -1
+  %spec.select81 = zext nneg i32 %i.bg to i64
+  br i1 %6, label %.thread, label %bb.ab
 
-7:                                                ; preds = %bb.v
-  %8 = zext nneg i32 %i.bg to i64
-  br label %.thread
-
-.thread:                                          ; preds = %bb.u, %7, %pk_get_type_ext.exit83
-  %.256 = phi i32 [ 1, %pk_get_type_ext.exit83 ], [ 1, %7 ], [ 0, %bb.u ]
-  %.2 = phi i64 [ 0, %pk_get_type_ext.exit83 ], [ %8, %7 ], [ 0, %bb.u ]
+.thread:                                          ; preds = %bb.u, %bb.v, %pk_get_type_ext.exit83
+  %.256 = phi i32 [ 1, %bb.v ], [ 1, %pk_get_type_ext.exit83 ], [ 0, %bb.u ]
+  %.2 = phi i64 [ %spec.select81, %bb.v ], [ 0, %pk_get_type_ext.exit83 ], [ 0, %bb.u ]
   %i.bh = load i64, ptr %i.b, align 8, !tbaa !13  ; 2 uses
   %i.bi = icmp eq i64 %i.bh, 0
   br i1 %i.bi, label %bb.w, label %bb.x
@@ -253,8 +250,8 @@ bb.aa:                                            ; preds = %bb.z
   %i.bw = add i32 %i.bv, %i.bs
   br label %bb.ab
 
-bb.ab:                                            ; preds = %bb.u, %bb.v, %bb.z, %bb.y, %bb.x, %bb.w, %bb.e, %bb.d, %bb.c, %bb.b, %bb.a, %bb.aa
-  %.158 = phi i32 [ %i.bs, %bb.z ], [ -138, %bb.a ], [ %i.f, %bb.b ], [ -138, %bb.c ], [ %i.o, %bb.d ], [ %i.q, %bb.e ], [ %i.bj, %bb.w ], [ %i.bm, %bb.x ], [ %i.bq, %bb.y ], [ %i.bw, %bb.aa ], [ %i.bf, %bb.u ], [ %i.bg, %bb.v ]
+bb.ab:                                            ; preds = %bb.u, %bb.z, %bb.y, %bb.x, %bb.w, %bb.e, %bb.d, %bb.c, %bb.b, %bb.a, %bb.v, %bb.aa
+  %.158 = phi i32 [ %i.bg, %bb.v ], [ -138, %bb.a ], [ %i.f, %bb.b ], [ -138, %bb.c ], [ %i.o, %bb.d ], [ %i.q, %bb.e ], [ %i.bj, %bb.w ], [ %i.bm, %bb.x ], [ %i.bq, %bb.y ], [ %i.bw, %bb.aa ], [ %i.bs, %bb.z ], [ %i.bf, %bb.u ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #6
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #6
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6

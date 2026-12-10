@@ -204,7 +204,7 @@ bb.i:                                             ; preds = %.lr.ph.i
   br i1 %i.ae, label %bb.bo, label %bb.j
 
 bb.j:                                             ; preds = %.critedge.i
-  %i.af = call ptr @strsep(ptr noundef nonnull %i.h, ptr noundef nonnull @.str.48) #15 ; 34 uses
+  %i.af = call ptr @strsep(ptr noundef nonnull %i.h, ptr noundef nonnull @.str.48) #15 ; 41 uses
   %i.ag = load ptr, ptr %i.h, align 8             ; 5 uses
   %.not.i = icmp eq ptr %i.ag, null
   br i1 %.not.i, label %bb.bo, label %bb.k
@@ -240,12 +240,23 @@ bb.m:                                             ; preds = %bb.l
 bb.n:                                             ; preds = %bb.m
   %i.aq = load i8, ptr %i.af, align 1
   switch i8 %i.aq, label %bb.as [
-    i8 71, label %.sink.split.i
+    i8 71, label %2
     i8 80, label %bb.o
   ]
 
+2:                                                ; preds = %bb.n
+  %3 = getelementptr inbounds nuw i8, ptr %i.af, i64 1
+  %4 = load i8, ptr %3, align 1
+  %5 = icmp ne i8 %4, 69                          ; 2 uses
+  %spec.select100.i = select i1 %5, i32 32768, i32 1
+  br label %bb.as
+
 bb.o:                                             ; preds = %bb.n
-  br label %.sink.split.i
+  %6 = getelementptr inbounds nuw i8, ptr %i.af, i64 1
+  %7 = load i8, ptr %6, align 1
+  %8 = icmp ne i8 %7, 85                          ; 2 uses
+  %spec.select102.i = select i1 %8, i32 32768, i32 8
+  br label %bb.as
 
 bb.p:                                             ; preds = %bb.l
   %i.ar = load i8, ptr %i.af, align 1
@@ -264,7 +275,14 @@ bb.r:                                             ; preds = %bb.q
   %i.av = getelementptr inbounds nuw i8, ptr %i.af, i64 2
   %i.aw = load i8, ptr %i.av, align 1
   %i.ax = icmp eq i8 %i.aw, 83
-  br i1 %i.ax, label %.sink.split.i, label %bb.as
+  br i1 %i.ax, label %9, label %bb.as
+
+9:                                                ; preds = %bb.r
+  %10 = getelementptr inbounds nuw i8, ptr %i.af, i64 1
+  %11 = load i8, ptr %10, align 1
+  %12 = icmp ne i8 %11, 79                        ; 2 uses
+  %spec.select104.i = select i1 %12, i32 32768, i32 2
+  br label %bb.as
 
 bb.s:                                             ; preds = %bb.p
   %i.ay = getelementptr inbounds nuw i8, ptr %i.af, i64 3
@@ -276,7 +294,14 @@ bb.t:                                             ; preds = %bb.s
   %i.bb = getelementptr inbounds nuw i8, ptr %i.af, i64 2
   %i.bc = load i8, ptr %i.bb, align 1
   %i.bd = icmp eq i8 %i.bc, 65
-  br i1 %i.bd, label %.sink.split.i, label %bb.as
+  br i1 %i.bd, label %13, label %bb.as
+
+13:                                               ; preds = %bb.t
+  %14 = getelementptr inbounds nuw i8, ptr %i.af, i64 1
+  %15 = load i8, ptr %14, align 1
+  %16 = icmp ne i8 %15, 69                        ; 2 uses
+  %spec.select106.i = select i1 %16, i32 32768, i32 4
+  br label %bb.as
 
 bb.u:                                             ; preds = %bb.l
   %i.be = load i8, ptr %i.af, align 1
@@ -301,7 +326,14 @@ bb.x:                                             ; preds = %bb.w
   %i.bl = getelementptr inbounds nuw i8, ptr %i.af, i64 2
   %i.bm = load i8, ptr %i.bl, align 1
   %i.bn = icmp eq i8 %i.bm, 84
-  br i1 %i.bn, label %.sink.split.i, label %bb.as
+  br i1 %i.bn, label %17, label %bb.as
+
+17:                                               ; preds = %bb.x
+  %18 = getelementptr inbounds nuw i8, ptr %i.af, i64 1
+  %19 = load i8, ptr %18, align 1
+  %20 = icmp ne i8 %19, 65                        ; 2 uses
+  %spec.select108.i = select i1 %20, i32 32768, i32 256
+  br label %bb.as
 
 bb.y:                                             ; preds = %bb.u
   %i.bo = getelementptr inbounds nuw i8, ptr %i.af, i64 4
@@ -319,7 +351,14 @@ bb.aa:                                            ; preds = %bb.z
   %i.bu = getelementptr inbounds nuw i8, ptr %i.af, i64 2
   %i.bv = load i8, ptr %i.bu, align 1
   %i.bw = icmp eq i8 %i.bv, 65
-  br i1 %i.bw, label %.sink.split.i, label %bb.as
+  br i1 %i.bw, label %21, label %bb.as
+
+21:                                               ; preds = %bb.aa
+  %22 = getelementptr inbounds nuw i8, ptr %i.af, i64 1
+  %23 = load i8, ptr %22, align 1
+  %24 = icmp ne i8 %23, 82                        ; 2 uses
+  %spec.select110.i = select i1 %24, i32 32768, i32 64
+  br label %bb.as
 
 bb.ab:                                            ; preds = %bb.l
   %i.bx = load i8, ptr %i.af, align 1
@@ -348,13 +387,20 @@ bb.af:                                            ; preds = %bb.ae
   %i.ch = getelementptr inbounds nuw i8, ptr %i.af, i64 2
   %i.ci = load i8, ptr %i.ch, align 1
   %i.cj = icmp eq i8 %i.ci, 76
-  br i1 %i.cj, label %.sink.split.i, label %bb.as
+  br i1 %i.cj, label %25, label %bb.as
+
+25:                                               ; preds = %bb.af
+  %26 = getelementptr inbounds nuw i8, ptr %i.af, i64 1
+  %27 = load i8, ptr %26, align 1
+  %28 = icmp ne i8 %27, 69                        ; 2 uses
+  %spec.select112.i = select i1 %28, i32 32768, i32 16
+  br label %bb.as
 
 bb.ag:                                            ; preds = %bb.l
   %i.ck = load i8, ptr %i.af, align 1
   switch i8 %i.ck, label %bb.as [
     i8 79, label %bb.ah
-    i8 67, label %bb.am
+    i8 67, label %bb.an
   ]
 
 bb.ah:                                            ; preds = %bb.ag
@@ -385,59 +431,60 @@ bb.al:                                            ; preds = %bb.ak
   %i.cx = getelementptr inbounds nuw i8, ptr %i.af, i64 2
   %i.cy = load i8, ptr %i.cx, align 1
   %i.cz = icmp eq i8 %i.cy, 84
-  br i1 %i.cz, label %.sink.split.i, label %bb.as
+  br i1 %i.cz, label %bb.am, label %bb.as
 
-bb.am:                                            ; preds = %bb.ag
-  %i.da = getelementptr inbounds nuw i8, ptr %i.af, i64 6
+bb.am:                                            ; preds = %bb.al
+  %i.da = getelementptr inbounds nuw i8, ptr %i.af, i64 1
   %i.db = load i8, ptr %i.da, align 1
-  %2 = icmp eq i8 %i.db, 84
-  br i1 %2, label %bb.an, label %bb.as
+  %29 = icmp ne i8 %i.db, 80                      ; 2 uses
+  %spec.select114.i = select i1 %29, i32 32768, i32 32
+  br label %bb.as
 
-bb.an:                                            ; preds = %bb.am
-  %i.dc = getelementptr inbounds nuw i8, ptr %i.af, i64 5
+bb.an:                                            ; preds = %bb.ag
+  %i.dc = getelementptr inbounds nuw i8, ptr %i.af, i64 6
   %i.dd = load i8, ptr %i.dc, align 1
-  %i.de = icmp eq i8 %i.dd, 67
+  %i.de = icmp eq i8 %i.dd, 84
   br i1 %i.de, label %bb.ao, label %bb.as
 
 bb.ao:                                            ; preds = %bb.an
-  %i.df = getelementptr inbounds nuw i8, ptr %i.af, i64 4
+  %i.df = getelementptr inbounds nuw i8, ptr %i.af, i64 5
   %i.dg = load i8, ptr %i.df, align 1
-  %i.dh = icmp eq i8 %i.dg, 69
+  %i.dh = icmp eq i8 %i.dg, 67
   br i1 %i.dh, label %bb.ap, label %bb.as
 
 bb.ap:                                            ; preds = %bb.ao
-  %i.di = getelementptr inbounds nuw i8, ptr %i.af, i64 3
+  %i.di = getelementptr inbounds nuw i8, ptr %i.af, i64 4
   %i.dj = load i8, ptr %i.di, align 1
-  %i.dk = icmp eq i8 %i.dj, 78
+  %i.dk = icmp eq i8 %i.dj, 69
   br i1 %i.dk, label %bb.aq, label %bb.as
 
 bb.aq:                                            ; preds = %bb.ap
-  %i.dl = getelementptr inbounds nuw i8, ptr %i.af, i64 2
+  %i.dl = getelementptr inbounds nuw i8, ptr %i.af, i64 3
   %i.dm = load i8, ptr %i.dl, align 1
   %i.dn = icmp eq i8 %i.dm, 78
   br i1 %i.dn, label %bb.ar, label %bb.as
 
 bb.ar:                                            ; preds = %bb.aq
-  %i.do = getelementptr inbounds nuw i8, ptr %i.af, i64 1
+  %i.do = getelementptr inbounds nuw i8, ptr %i.af, i64 2
   %i.dp = load i8, ptr %i.do, align 1
-  %i.dq = icmp eq i8 %i.dp, 79
-  br i1 %i.dq, label %.thread.i, label %bb.as
+  %i.dq = icmp eq i8 %i.dp, 78
+  br i1 %i.dq, label %.sink.split.i, label %bb.as
 
-.sink.split.i:                                    ; preds = %bb.al, %bb.af, %bb.aa, %bb.x, %bb.t, %bb.r, %bb.o, %bb.n
-  %.sink139.i = phi i8 [ 69, %bb.af ], [ 82, %bb.aa ], [ 65, %bb.x ], [ 69, %bb.t ], [ 79, %bb.r ], [ 69, %bb.n ], [ 85, %bb.o ], [ 80, %bb.al ]
-  %.sink137.i = phi i32 [ 16, %bb.af ], [ 64, %bb.aa ], [ 256, %bb.x ], [ 4, %bb.t ], [ 2, %bb.r ], [ 1, %bb.n ], [ 8, %bb.o ], [ 32, %bb.al ]
+.sink.split.i:                                    ; preds = %bb.ar
   %i.dr = getelementptr inbounds nuw i8, ptr %i.af, i64 1
   %i.ds = load i8, ptr %i.dr, align 1
-  %3 = icmp ne i8 %i.ds, %.sink139.i              ; 2 uses
-  %spec.select114.i.a = select i1 %3, i32 32768, i32 %.sink137.i
+  %30 = icmp eq i8 %i.ds, 79                      ; 3 uses
+  %not..i = xor i1 %30, true
+  %spec.select114.i.a = select i1 %30, i32 128, i32 32768
   br label %bb.as
 
-bb.as:                                            ; preds = %.sink.split.i, %bb.ar, %bb.aq, %bb.ap, %bb.ao, %bb.an, %bb.am, %bb.al, %bb.ak, %bb.aj, %bb.ai, %bb.ah, %bb.ag, %bb.af, %bb.ae, %bb.ad, %bb.ac, %bb.ab, %bb.aa, %bb.z, %bb.y, %bb.x, %bb.w, %bb.v, %bb.u, %bb.t, %bb.s, %bb.r, %bb.q, %bb.p, %bb.n, %bb.m, %bb.l
-  %4 = phi i1 [ true, %bb.l ], [ true, %bb.m ], [ true, %bb.n ], [ true, %bb.am ], [ true, %bb.ah ], [ true, %bb.ad ], [ true, %bb.an ], [ true, %bb.p ], [ true, %bb.ac ], [ true, %bb.ao ], [ true, %bb.r ], [ true, %bb.q ], [ true, %bb.ag ], [ true, %bb.ap ], [ true, %bb.t ], [ true, %bb.s ], [ true, %bb.u ], [ true, %bb.ak ], [ true, %bb.aq ], [ true, %bb.x ], [ true, %bb.w ], [ true, %bb.v ], [ true, %bb.aj ], [ true, %bb.ar ], [ true, %bb.aa ], [ true, %bb.z ], [ true, %bb.y ], [ true, %bb.ab ], [ true, %bb.al ], [ true, %bb.ai ], [ true, %bb.af ], [ true, %bb.ae ], [ %3, %.sink.split.i ]
-  %.0.i = phi i32 [ 32768, %bb.l ], [ 32768, %bb.m ], [ 32768, %bb.n ], [ 32768, %bb.am ], [ 32768, %bb.ah ], [ 32768, %bb.ad ], [ 32768, %bb.an ], [ 32768, %bb.p ], [ 32768, %bb.ac ], [ 32768, %bb.ao ], [ 32768, %bb.r ], [ 32768, %bb.q ], [ 32768, %bb.ag ], [ 32768, %bb.ap ], [ 32768, %bb.t ], [ 32768, %bb.s ], [ 32768, %bb.u ], [ 32768, %bb.ak ], [ 32768, %bb.aq ], [ 32768, %bb.x ], [ 32768, %bb.w ], [ 32768, %bb.v ], [ 32768, %bb.aj ], [ 32768, %bb.ar ], [ 32768, %bb.aa ], [ 32768, %bb.z ], [ 32768, %bb.y ], [ 32768, %bb.ab ], [ 32768, %bb.al ], [ 32768, %bb.ai ], [ 32768, %bb.af ], [ 32768, %bb.ae ], [ %spec.select114.i.a, %.sink.split.i ] ; 2 uses
+bb.as:                                            ; preds = %.sink.split.i, %bb.ar, %bb.aq, %bb.ap, %bb.ao, %bb.an, %bb.am, %bb.al, %bb.ak, %bb.aj, %bb.ai, %bb.ah, %bb.ag, %25, %bb.af, %bb.ae, %bb.ad, %bb.ac, %bb.ab, %21, %bb.aa, %bb.z, %bb.y, %17, %bb.x, %bb.w, %bb.v, %bb.u, %13, %bb.t, %bb.s, %9, %bb.r, %bb.q, %bb.p, %bb.o, %2, %bb.n, %bb.m, %bb.l
+  %31 = phi i1 [ true, %bb.l ], [ true, %bb.m ], [ true, %bb.n ], [ true, %bb.an ], [ true, %bb.ai ], [ %5, %2 ], [ true, %bb.ao ], [ true, %bb.p ], [ %8, %bb.o ], [ true, %bb.ap ], [ true, %bb.r ], [ true, %bb.q ], [ %12, %9 ], [ true, %bb.aq ], [ true, %bb.t ], [ true, %bb.s ], [ true, %bb.u ], [ %16, %13 ], [ true, %bb.ar ], [ true, %bb.x ], [ true, %bb.w ], [ true, %bb.v ], [ %20, %17 ], [ %not..i, %.sink.split.i ], [ true, %bb.aa ], [ true, %bb.z ], [ true, %bb.y ], [ true, %bb.ab ], [ %24, %21 ], [ true, %bb.ah ], [ true, %bb.af ], [ true, %bb.ae ], [ true, %bb.ad ], [ true, %bb.ac ], [ true, %bb.ag ], [ %28, %25 ], [ %29, %bb.am ], [ true, %bb.al ], [ true, %bb.ak ], [ true, %bb.aj ]
+  %32 = phi i1 [ false, %bb.l ], [ false, %bb.m ], [ false, %bb.n ], [ false, %bb.an ], [ false, %bb.ai ], [ false, %2 ], [ false, %bb.ao ], [ false, %bb.p ], [ false, %bb.o ], [ false, %bb.ap ], [ false, %bb.r ], [ false, %bb.q ], [ false, %9 ], [ false, %bb.aq ], [ false, %bb.t ], [ false, %bb.s ], [ false, %bb.u ], [ false, %13 ], [ false, %bb.ar ], [ false, %bb.x ], [ false, %bb.w ], [ false, %bb.v ], [ false, %17 ], [ %30, %.sink.split.i ], [ false, %bb.aa ], [ false, %bb.z ], [ false, %bb.y ], [ false, %bb.ab ], [ false, %21 ], [ false, %bb.ah ], [ false, %bb.af ], [ false, %bb.ae ], [ false, %bb.ad ], [ false, %bb.ac ], [ false, %bb.ag ], [ false, %25 ], [ false, %bb.am ], [ false, %bb.al ], [ false, %bb.ak ], [ false, %bb.aj ]
+  %.0.i = phi i32 [ 32768, %bb.l ], [ 32768, %bb.m ], [ 32768, %bb.n ], [ 32768, %bb.an ], [ 32768, %bb.ai ], [ %spec.select100.i, %2 ], [ 32768, %bb.ao ], [ 32768, %bb.p ], [ %spec.select102.i, %bb.o ], [ 32768, %bb.ap ], [ 32768, %bb.r ], [ 32768, %bb.q ], [ %spec.select104.i, %9 ], [ 32768, %bb.aq ], [ 32768, %bb.t ], [ 32768, %bb.s ], [ 32768, %bb.u ], [ %spec.select106.i, %13 ], [ 32768, %bb.ar ], [ 32768, %bb.x ], [ 32768, %bb.w ], [ 32768, %bb.v ], [ %spec.select108.i, %17 ], [ %spec.select114.i.a, %.sink.split.i ], [ 32768, %bb.aa ], [ 32768, %bb.z ], [ 32768, %bb.y ], [ 32768, %bb.ab ], [ %spec.select110.i, %21 ], [ 32768, %bb.ah ], [ 32768, %bb.af ], [ 32768, %bb.ae ], [ 32768, %bb.ad ], [ 32768, %bb.ac ], [ 32768, %bb.ag ], [ %spec.select112.i, %25 ], [ %spec.select114.i, %bb.am ], [ 32768, %bb.al ], [ 32768, %bb.ak ], [ 32768, %bb.aj ]
   %i.dt = load i32, ptr @event_debug_logging_mask_, align 4
   %i.du = icmp ne i32 %i.dt, 0
-  %or.cond4.i = select i1 %4, i1 %i.du, i1 false
+  %or.cond4.i = select i1 %31, i1 %i.du, i1 false
   br i1 %or.cond4.i, label %bb.at, label %.thread.i
 
 bb.at:                                            ; preds = %bb.as
@@ -446,11 +493,9 @@ bb.at:                                            ; preds = %bb.as
   call void (ptr, ...) @event_debugx_(ptr noundef nonnull @.str.49, ptr noundef nonnull @__func__.evhttp_parse_request_line, ptr noundef %i.af, ptr noundef %0, ptr noundef %i.dw) #15
   br label %.thread.i
 
-.thread.i:                                        ; preds = %bb.at, %bb.as, %bb.ar
-  %.0118.i = phi i32 [ %.0.i, %bb.as ], [ %.0.i, %bb.at ], [ 128, %bb.ar ]
-  %5 = phi i1 [ false, %bb.as ], [ false, %bb.at ], [ true, %bb.ar ]
+.thread.i:                                        ; preds = %bb.at, %bb.as
   %i.dx = getelementptr inbounds nuw i8, ptr %0, i64 76
-  store i32 %.0118.i, ptr %i.dx, align 4
+  store i32 %.0.i, ptr %i.dx, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #15
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #15
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #15
@@ -505,7 +550,7 @@ bb.ay:                                            ; preds = %bb.ax
   br label %bb.bo
 
 bb.az:                                            ; preds = %bb.aw
-  br i1 %5, label %bb.ba, label %bb.bi
+  br i1 %32, label %bb.ba, label %bb.bi
 
 bb.ba:                                            ; preds = %bb.az
   %i.eo = call ptr @event_mm_calloc_(i64 noundef 1, i64 noundef 64) #15 ; 8 uses

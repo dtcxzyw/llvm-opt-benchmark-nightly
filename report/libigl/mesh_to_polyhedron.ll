@@ -204,25 +204,24 @@ bb.dp:                                            ; preds = %_ZSt4endlIcSt11char
 
 bb.dq:                                            ; preds = %_ZN4CGAL15Verbose_ostreamlsEPFRSoS1_E.exit150, %.critedge115.thread, %.split865, %bb.dp, %.critedge119
   %.13 = phi i1 [ %i.tx, %.critedge119 ], [ %i.tw, %.split865 ], [ %i.ur, %bb.dp ], [ false, %.critedge115.thread ], [ false, %_ZN4CGAL15Verbose_ostreamlsEPFRSoS1_E.exit150 ]
-  %cond.fr = freeze i1 %.13                       ; 2 uses
+  %cond.fr = freeze i1 %.13                       ; 4 uses
   br i1 %1, label %bb.dr, label %_ZN4CGAL15Verbose_ostreamlsEPFRSoS1_E.exit186
 
 bb.dr:                                            ; preds = %bb.dq
   %i.us = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull @.str.68, i64 noundef 71) ; 0 uses
-  br i1 %cond.fr, label %.split888, label %3
-
-3:                                                ; preds = %bb.dr
+  %spec.select1057 = select i1 %cond.fr, ptr @.str.42, ptr @.str.43
+  %spec.select1059 = select i1 %cond.fr, i64 6, i64 10
   br label %.split888
 
 .split888.sink.split:                             ; preds = %_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_.exit261, %_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_.exit251, %_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_.exit281, %_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_.exit291, %_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_.exit306
   %i.ut = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull @.str.68, i64 noundef 71) ; 0 uses
   br label %.split888
 
-.split888:                                        ; preds = %3, %.split888.sink.split, %bb.dr
-  %4 = phi ptr [ @.str.42, %bb.dr ], [ @.str.43, %.split888.sink.split ], [ @.str.43, %3 ]
-  %.13874882887 = phi i1 [ true, %bb.dr ], [ false, %.split888.sink.split ], [ false, %3 ]
-  %5 = phi i64 [ 6, %bb.dr ], [ 10, %.split888.sink.split ], [ 10, %3 ]
-  %i.uu = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %4, i64 noundef %5) ; 0 uses
+.split888:                                        ; preds = %bb.dr, %.split888.sink.split
+  %3 = phi ptr [ %spec.select1057, %bb.dr ], [ @.str.43, %.split888.sink.split ]
+  %.13874882887 = phi i1 [ %cond.fr, %bb.dr ], [ false, %.split888.sink.split ]
+  %4 = phi i64 [ %spec.select1059, %bb.dr ], [ 10, %.split888.sink.split ]
+  %i.uu = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %3, i64 noundef %4) ; 0 uses
   %i.uv = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !83
   %i.uw = getelementptr i8, ptr %i.uv, i64 -24
   %i.ux = load i64, ptr %i.uw, align 8

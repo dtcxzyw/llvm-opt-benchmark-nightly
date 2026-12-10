@@ -205,7 +205,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o) #23
   store ptr %15, ptr %i.o, align 8, !tbaa !25
   %i.p = icmp ne i32 %13, 1                       ; 3 uses
-  br i1 %i.p, label %20, label %bb.b
+  br i1 %i.p, label %bb.k, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.q = icmp sgt i32 %4, 0
@@ -226,7 +226,7 @@ bb.c:                                             ; preds = %bb.b
   %i.y = sext i32 %6 to i64
   %i.z = mul i64 %i.x, %i.y
   %i.aa = icmp ult i64 %i.z, 10001
-  br i1 %i.aa, label %bb.d, label %20
+  br i1 %i.aa, label %bb.d, label %bb.k
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %i.ab = getelementptr inbounds nuw i8, ptr %17, i64 4 ; 2 uses
@@ -360,33 +360,28 @@ _ZNSt14_Function_baseD2Ev.exit43:                 ; preds = %bb.h, %bb.i
   %exitcond.not = icmp eq i64 %i.bq, %0
   br i1 %exitcond.not, label %.loopexit, label %.lr.ph, !llvm.loop !226
 
-20:                                               ; preds = %bb.c, %bb.a
-  %21 = icmp eq i32 %10, 1
-  br i1 %21, label %bb.k, label %22
-
-22:                                               ; preds = %20
-  %23 = icmp eq i32 %9, 1
-  br i1 %23, label %24, label %bb.k
-
-24:                                               ; preds = %22
-  br label %bb.k
-
-bb.k:                                             ; preds = %20, %22, %24
-  %.037 = phi i1 [ false, %22 ], [ true, %24 ], [ true, %20 ]
-  %.035 = phi i1 [ false, %22 ], [ true, %24 ], [ false, %20 ]
-  %.033 = phi i32 [ 0, %22 ], [ %10, %24 ], [ %9, %20 ]
+bb.k:                                             ; preds = %bb.c, %bb.a
+  %20 = icmp eq i32 %10, 1                        ; 3 uses
+  %21 = icmp eq i32 %9, 1                         ; 3 uses
+  %spec.select43 = select i1 %21, i32 %10, i32 0
+  %.037 = or i1 %21, %20                          ; 2 uses
+  %not. = xor i1 %20, true
+  %.035 = and i1 %21, %not.
+  %.033 = select i1 %20, i32 %9, i32 %spec.select43
   br i1 %i.p, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.k
-  %i.br = icmp eq i32 %12, 1
-  br i1 %i.br, label %bb.m, label %.critedge
+  %i.br = icmp eq i32 %12, 1                      ; 2 uses
+  %spec.select44 = and i1 %.037, %i.br
+  %spec.select46 = select i1 %i.br, i32 %13, i32 0
+  br i1 %spec.select44, label %bb.n, label %.critedge
 
-bb.m:                                             ; preds = %bb.k, %bb.l
-  %.0 = phi i32 [ %13, %bb.l ], [ %12, %bb.k ]
+bb.m:                                             ; preds = %bb.k
   br i1 %.037, label %bb.n, label %.critedge
 
-bb.n:                                             ; preds = %bb.m
-  %i.bs = tail call noundef zeroext i1 @_ZN2cv3dnn14mlasSgemmBatchEmPKmS2_S2_bbiiifPKfiS4_ifPfi(i64 noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, i1 noundef zeroext %.035, i1 noundef zeroext %i.p, i32 noundef %4, i32 noundef %5, i32 noundef %6, float noundef %7, ptr noundef %8, i32 noundef %.033, ptr noundef %11, i32 noundef %.0, float noundef %14, ptr noundef %15, i32 noundef %16)
+bb.n:                                             ; preds = %bb.l, %bb.m
+  %.050 = phi i32 [ %spec.select46, %bb.l ], [ %12, %bb.m ]
+  %i.bs = tail call noundef zeroext i1 @_ZN2cv3dnn14mlasSgemmBatchEmPKmS2_S2_bbiiifPKfiS4_ifPfi(i64 noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, i1 noundef zeroext %.035, i1 noundef zeroext %i.p, i32 noundef %4, i32 noundef %5, i32 noundef %6, float noundef %7, ptr noundef %8, i32 noundef %.033, ptr noundef %11, i32 noundef %.050, float noundef %14, ptr noundef %15, i32 noundef %16)
   br i1 %i.bs, label %.loopexit, label %.critedge
 
 .critedge:                                        ; preds = %bb.l, %bb.n, %bb.m

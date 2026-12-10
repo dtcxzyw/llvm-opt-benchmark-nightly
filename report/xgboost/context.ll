@@ -205,8 +205,7 @@ _ZNSt8__detail22__from_chars_pow2_baseILb1EjEEbRPKcS2_RT0_i.exit.i.i.i: ; preds 
   br i1 %or.cond.i.i, label %_ZN7xgboost12_GLOBAL__N_18ParseIntENS_10StringViewE.exit.thread.i, label %_ZN7xgboost12_GLOBAL__N_18ParseIntENS_10StringViewE.exit.i, !prof !543
 
 _ZN7xgboost12_GLOBAL__N_18ParseIntENS_10StringViewE.exit.thread.i: ; preds = %.split.i.i.i.i, %bb.bq, %_ZNSt8__detail22__from_chars_pow2_baseILb1EjEEbRPKcS2_RT0_i.exit.i.i.i, %"_ZSt6all_ofIPKcZN7xgboost12_GLOBAL__N_18ParseIntENS2_10StringViewEE3$_0EbT_S6_T0_.exit.i.i", %bb.bd, %.thread227.i
-  %.sroa.2.1.i.ph.i = phi i64 [ 0, %"_ZSt6all_ofIPKcZN7xgboost12_GLOBAL__N_18ParseIntENS2_10StringViewEE3$_0EbT_S6_T0_.exit.i.i" ], [ 0, %.thread227.i ], [ 4294967295, %_ZNSt8__detail22__from_chars_pow2_baseILb1EjEEbRPKcS2_RT0_i.exit.i.i.i ], [ 0, %bb.bd ], [ 4294967295, %bb.bq ], [ 4294967295, %.split.i.i.i.i ]
-  store i64 %.sroa.2.1.i.ph.i, ptr %7, align 8
+  store i64 0, ptr %7, align 8
   invoke fastcc void @"_ZZN7xgboost12_GLOBAL__N_113MakeDeviceOrdERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbENK3$_0clEv"(ptr nonnull %4, ptr nonnull readonly align 8 dereferenceable(32) %i.hg)
           to label %bb.br unwind label %bb.cg
 

@@ -204,18 +204,15 @@ bb.s:                                             ; preds = %bb.r
   %i.bp = load ptr, ptr getelementptr inbounds nuw (i8, ptr @mca_pml, i64 72), align 8, !tbaa !59
   %i.bq = tail call i32 %i.bp(ptr noundef %i.bl, i64 noundef %i.bm, ptr noundef %3, i32 noundef %i.bn, i32 noundef -12, ptr noundef %5, ptr noundef null) #9 ; 2 uses
   %.not300 = icmp eq i32 %i.bq, 0
-  br i1 %.not300, label %7, label %.thread392
-
-7:                                                ; preds = %bb.s
-  %8 = ashr exact i32 %.val, 1
-  br label %bb.u
+  %7 = ashr exact i32 %.val, 1
+  br i1 %.not300, label %bb.u, label %.thread392
 
 bb.t:                                             ; preds = %ompi_datatype_copy_content_same_ddt.exit.thread
   %i.br = sub nsw i32 %.val, %i.av
   br label %bb.u
 
-bb.u:                                             ; preds = %bb.q, %7, %bb.t
-  %.2255 = phi i32 [ %i.br, %bb.t ], [ %8, %7 ], [ -1, %bb.q ] ; 3 uses
+bb.u:                                             ; preds = %bb.q, %bb.s, %bb.t
+  %.2255 = phi i32 [ %i.br, %bb.t ], [ %7, %bb.s ], [ -1, %bb.q ] ; 3 uses
   %i.bs = sext i32 %.0.i to i64                   ; 2 uses
   %i.bt = shl nsw i64 %i.bs, 2                    ; 4 uses
   %i.bu = tail call noalias ptr @malloc(i64 noundef %i.bt) #10 ; 7 uses

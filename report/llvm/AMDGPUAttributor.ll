@@ -204,7 +204,8 @@ _ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit: ; preds = %bb.d, %bb.e, %bb
   %i.ak = zext nneg i16 %i.aj to i32
   %i.al = tail call i64 @_ZNK4llvm15AMDGPUSubtarget27getDefaultFlatWorkGroupSizeEj(ptr noundef nonnull align 8 dereferenceable(48) %i.af, i32 noundef %i.ak) #26 ; 2 uses
   %.sroa.022.0.extract.trunc = trunc i64 %i.al to i32 ; 2 uses
-  %.sroa.6.0.extract.shift = lshr i64 %i.al, 32   ; 2 uses
+  %.sroa.6.0.extract.shift = lshr i64 %i.al, 32
+  %.sroa.6.0.extract.trunc = trunc nuw i64 %.sroa.6.0.extract.shift to i32 ; 2 uses
   %.val = load ptr, ptr %i.aa, align 8, !tbaa !527 ; 2 uses
   %i.am = load ptr, ptr %.val, align 8, !tbaa !21
   %i.an = getelementptr inbounds nuw i8, ptr %i.am, i64 16
@@ -222,19 +223,19 @@ bb.k:                                             ; preds = %_ZNK4llvm10IRPositi
   %.sroa.013.0.extract.trunc = trunc i64 %i.au to i32 ; 2 uses
   %i.av = icmp ne i32 %i.aq, %.sroa.013.0.extract.trunc
   %.sroa.013.4.extract.shift = lshr i64 %i.au, 32 ; 2 uses
+  %.sroa.013.4.extract.trunc = trunc nuw i64 %.sroa.013.4.extract.shift to i32
   %i.aw = icmp ne i64 %.sroa.013.4.extract.shift, 1024
-  %.not3.i = or i1 %i.av, %i.aw
-  br i1 %.not3.i, label %6, label %bb.l
-
-6:                                                ; preds = %bb.k
+  %.not3.i = or i1 %i.av, %i.aw                   ; 3 uses
+  %spec.select = select i1 %.not3.i, i32 %.sroa.013.0.extract.trunc, i32 %.sroa.022.0.extract.trunc
+  %spec.select25 = select i1 %.not3.i, i32 %.sroa.013.4.extract.trunc, i32 %.sroa.6.0.extract.trunc
   br label %bb.l
 
-bb.l:                                             ; preds = %bb.k, %6, %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit
-  %.sroa.022.0 = phi i32 [ %.sroa.013.0.extract.trunc, %6 ], [ %.sroa.022.0.extract.trunc, %bb.k ], [ %.sroa.022.0.extract.trunc, %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit ] ; 2 uses
-  %.sroa.6.0.in = phi i64 [ %.sroa.013.4.extract.shift, %6 ], [ %.sroa.6.0.extract.shift, %bb.k ], [ %.sroa.6.0.extract.shift, %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit ] ; 2 uses
-  %.0 = phi i1 [ true, %6 ], [ false, %bb.k ], [ false, %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit ]
+bb.l:                                             ; preds = %bb.k, %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit
+  %.sroa.022.0 = phi i32 [ %.sroa.022.0.extract.trunc, %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit ], [ %spec.select, %bb.k ] ; 2 uses
+  %.sroa.6.0 = phi i32 [ %.sroa.6.0.extract.trunc, %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit ], [ %spec.select25, %bb.k ] ; 2 uses
+  %.0 = phi i1 [ false, %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit ], [ %.not3.i, %bb.k ]
   %i.ax = icmp eq i32 %.sroa.022.0, %i.aq
-  %i.ay = icmp eq i64 %.sroa.6.0.in, 1024
+  %i.ay = icmp eq i32 %.sroa.6.0, 1024
   %i.az = select i1 %i.ax, i1 %i.ay, i1 false
   br i1 %i.az, label %bb.ai, label %bb.m
 
@@ -244,11 +245,11 @@ bb.m:                                             ; preds = %bb.l
   %i.bb = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   store i32 32, ptr %i.bb, align 8, !tbaa !594
   store i64 %i.ba, ptr %3, align 8, !tbaa !37
-  %7 = add nuw nsw i64 %.sroa.6.0.in, 1
-  %8 = and i64 %7, 4294967295
+  %6 = add i32 %.sroa.6.0, 1
+  %7 = zext i32 %6 to i64
   %i.bc = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
   store i32 32, ptr %i.bc, align 8, !tbaa !594
-  store i64 %8, ptr %4, align 8, !tbaa !37
+  store i64 %7, ptr %4, align 8, !tbaa !37
   call void @_ZN4llvm13ConstantRangeC1ENS_5APIntES1_(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr nofree noundef nonnull align 8 dereferenceable(16) %3, ptr nofree noundef nonnull align 8 dereferenceable(16) %4) #26
   %i.bd = load i32, ptr %i.bc, align 8, !tbaa !594
   %i.be = icmp ugt i32 %i.bd, 64

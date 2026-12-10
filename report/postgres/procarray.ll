@@ -204,7 +204,7 @@ TransactionIdOlder.exit141:                       ; preds = %TransactionIdOlder.
 bb.v:                                             ; preds = %TransactionIdOlder.exit134.thread, %TransactionIdOlder.exit141
   %i.eg = phi i32 [ %i.dy, %TransactionIdOlder.exit134.thread ], [ %i.ef, %TransactionIdOlder.exit141 ] ; 6 uses
   %.0.i140194 = phi i32 [ %i.dw, %TransactionIdOlder.exit134.thread ], [ %.0.i140, %TransactionIdOlder.exit141 ] ; 4 uses
-  %.0.i133186193 = phi i32 [ %i.do, %TransactionIdOlder.exit134.thread ], [ %.0.i133, %TransactionIdOlder.exit141 ] ; 7 uses
+  %.0.i133186193 = phi i32 [ %i.do, %TransactionIdOlder.exit134.thread ], [ %.0.i133, %TransactionIdOlder.exit141 ] ; 6 uses
   %.not11.i143 = icmp eq i32 %i.eg, 0
   br i1 %.not11.i143, label %TransactionIdOlder.exit148.thread, label %bb.w
 
@@ -230,9 +230,6 @@ TransactionIdOlder.exit148:                       ; preds = %TransactionIdOlder.
 TransactionIdOlder.exit148.thread:                ; preds = %bb.v
   store i32 %.0.i133186193, ptr %i.p, align 4
   %.not.i149226 = icmp eq i32 %.0.i140194, 0
-  br i1 %.not.i149226, label %TransactionIdOlder.exit155, label %.thread
-
-.thread:                                          ; preds = %TransactionIdOlder.exit148.thread
   br label %TransactionIdOlder.exit155
 
 bb.x:                                             ; preds = %TransactionIdOlder.exit148
@@ -250,11 +247,11 @@ bb.y:                                             ; preds = %bb.x
   %..i153 = select i1 %.0.i.i152, i32 %.0.i140195, i32 %i.em
   br label %TransactionIdOlder.exit155
 
-TransactionIdOlder.exit155:                       ; preds = %.thread, %TransactionIdOlder.exit148.thread, %TransactionIdOlder.exit148, %bb.x, %bb.y
-  %.not.i149236 = phi i1 [ false, %bb.y ], [ false, %bb.x ], [ true, %TransactionIdOlder.exit148 ], [ true, %TransactionIdOlder.exit148.thread ], [ false, %.thread ]
-  %.0.i147232 = phi i32 [ %.0.i147, %bb.y ], [ %.0.i147, %bb.x ], [ %.0.i147, %TransactionIdOlder.exit148 ], [ %.0.i133186193, %TransactionIdOlder.exit148.thread ], [ %.0.i133186193, %.thread ] ; 8 uses
-  %.0.i140195228 = phi i32 [ %.0.i140195, %bb.y ], [ %.0.i140195, %bb.x ], [ 0, %TransactionIdOlder.exit148 ], [ 0, %TransactionIdOlder.exit148.thread ], [ %.0.i140194, %.thread ] ; 6 uses
-  %.0.i154 = phi i32 [ %..i153, %bb.y ], [ %.0.i140195, %bb.x ], [ %i.em, %TransactionIdOlder.exit148 ], [ 0, %TransactionIdOlder.exit148.thread ], [ %.0.i140194, %.thread ] ; 9 uses
+TransactionIdOlder.exit155:                       ; preds = %TransactionIdOlder.exit148.thread, %TransactionIdOlder.exit148, %bb.x, %bb.y
+  %.not.i149236 = phi i1 [ false, %bb.y ], [ false, %bb.x ], [ true, %TransactionIdOlder.exit148 ], [ %.not.i149226, %TransactionIdOlder.exit148.thread ]
+  %.0.i147232 = phi i32 [ %.0.i147, %bb.y ], [ %.0.i147, %bb.x ], [ %.0.i147, %TransactionIdOlder.exit148 ], [ %.0.i133186193, %TransactionIdOlder.exit148.thread ] ; 8 uses
+  %.0.i140195228 = phi i32 [ %.0.i140195, %bb.y ], [ %.0.i140195, %bb.x ], [ 0, %TransactionIdOlder.exit148 ], [ %.0.i140194, %TransactionIdOlder.exit148.thread ] ; 6 uses
+  %.0.i154 = phi i32 [ %..i153, %bb.y ], [ %.0.i140195, %bb.x ], [ %i.em, %TransactionIdOlder.exit148 ], [ %.0.i140194, %TransactionIdOlder.exit148.thread ] ; 9 uses
   store i32 %.0.i154, ptr %i.f, align 4
   %i.es = load i32, ptr %i.o, align 8             ; 6 uses
   %.not.i156 = icmp eq i32 %i.es, 0

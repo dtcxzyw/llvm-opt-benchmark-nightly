@@ -122,14 +122,13 @@ bb.d:                                             ; preds = %.epil.preheader
   %i.z = trunc i8 %.pre.fr to i1                  ; 2 uses
   %.pre143.fr = freeze i8 %.pre143
   %i.aa = trunc i8 %.pre143.fr to i1              ; 3 uses
-  %.164.a = select i1 %i.aa, i32 3, i32 0
-  %. = select i1 %i.aa, i32 2, i32 1
-  %spec.select = select i1 %i.z, i1 true, i1 false
-  %spec.select166 = select i1 %i.z, i32 %., i32 %.164.a
+  %.164.a = select i1 %i.aa, i32 2, i32 1
+  %. = select i1 %i.aa, i32 3, i32 0
+  %spec.select166 = select i1 %i.z, i32 %.164.a, i32 %.
   br label %.thread156
 
 .thread156:                                       ; preds = %.critedge, %bb.b, %.lr.ph
-  %i.ab = phi i1 [ false, %.lr.ph ], [ false, %bb.b ], [ %spec.select, %.critedge ]
+  %i.ab = phi i1 [ false, %.lr.ph ], [ false, %bb.b ], [ %i.z, %.critedge ]
   %i.ac = phi i1 [ false, %.lr.ph ], [ false, %bb.b ], [ %i.aa, %.critedge ]
   %i.ad = phi i32 [ 0, %.lr.ph ], [ 0, %bb.b ], [ %spec.select166, %.critedge ] ; 2 uses
   %i.ae = tail call noundef ptr @palloc0(i64 noundef 240) #6 ; 11 uses

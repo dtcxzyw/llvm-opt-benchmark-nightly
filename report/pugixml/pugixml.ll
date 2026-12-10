@@ -205,15 +205,15 @@ bb.f:                                             ; preds = %bb.e
   %i.u = add i32 %i.t, %i.p
   br label %bb.g
 
-2:                                                ; preds = %bb.e
-  %3 = icmp eq i8 %.071, 59
-  br i1 %3, label %bb.h, label %.thread
-
 bb.g:                                             ; preds = %bb.f, %bb.d
   %.173 = phi i32 [ %i.o, %bb.d ], [ %i.u, %bb.f ]
   %i.v = getelementptr inbounds nuw i8, ptr %.074, i64 1 ; 2 uses
   %i.w = load i8, ptr %i.v, align 1, !tbaa !90
   br label %.preheader121, !llvm.loop !617
+
+2:                                                ; preds = %bb.e
+  %3 = icmp eq i8 %.071, 59
+  br i1 %3, label %bb.h, label %.thread
 
 .lr.ph:                                           ; preds = %.preheader, %.lr.ph
   %i.x = phi i32 [ %i.ad, %.lr.ph ], [ %i.f, %.preheader ]
@@ -507,8 +507,8 @@ bb.am:                                            ; preds = %bb.al
   store i64 %i.fj, ptr %i.fh, align 8, !tbaa !286
   br label %.thread
 
-.thread:                                          ; preds = %.thread.sink.split, %.preheader, %._crit_edge, %bb.b, %2, %bb.c, %bb.w, %bb.v, %bb.u, %bb.q, %bb.r, %bb.aa, %bb.z, %bb.ae, %bb.ad, %bb.ak, %bb.aj, %bb.ai, %bb.ah, %bb.a, %bb.p
-  %.383 = phi ptr [ %i.h, %bb.c ], [ %i.es, %bb.aj ], [ %i.ep, %bb.ai ], [ %.074, %2 ], [ %i.aa, %._crit_edge ], [ %i.c, %bb.b ], [ %i.c, %.preheader ], [ %i.em, %bb.ah ], [ %i.a, %bb.a ], [ %i.ce, %bb.r ], [ %i.cb, %bb.q ], [ %i.cw, %bb.w ], [ %i.ct, %bb.v ], [ %i.cq, %bb.u ], [ %i.bz, %bb.p ], [ %i.dl, %bb.aa ], [ %i.di, %bb.z ], [ %i.ea, %bb.ae ], [ %i.dx, %bb.ad ], [ %i.ev, %bb.ak ], [ %.383.ph, %.thread.sink.split ]
+.thread:                                          ; preds = %.thread.sink.split, %.preheader, %bb.c, %bb.b, %bb.w, %bb.v, %bb.u, %bb.q, %bb.r, %bb.aa, %bb.z, %bb.ae, %bb.ad, %bb.ak, %bb.aj, %bb.ai, %bb.ah, %bb.a, %bb.p, %._crit_edge, %2
+  %.383 = phi ptr [ %i.aa, %._crit_edge ], [ %i.es, %bb.aj ], [ %i.ep, %bb.ai ], [ %i.em, %bb.ah ], [ %i.c, %bb.b ], [ %i.h, %bb.c ], [ %i.c, %.preheader ], [ %.074, %2 ], [ %i.a, %bb.a ], [ %i.ce, %bb.r ], [ %i.cb, %bb.q ], [ %i.cw, %bb.w ], [ %i.ct, %bb.v ], [ %i.cq, %bb.u ], [ %i.bz, %bb.p ], [ %i.dl, %bb.aa ], [ %i.di, %bb.z ], [ %i.ea, %bb.ae ], [ %i.dx, %bb.ad ], [ %i.ev, %bb.ak ], [ %.383.ph, %.thread.sink.split ]
   ret ptr %.383
 }
 

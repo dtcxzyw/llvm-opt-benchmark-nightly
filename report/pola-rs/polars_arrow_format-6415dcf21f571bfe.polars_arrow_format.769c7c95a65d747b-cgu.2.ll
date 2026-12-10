@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %_RNvXNtNtCsfyRUffk9
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.028) ]
   %switch.i.i.i.i = icmp ult i64 %.sroa.01.0.copyload.i.i.i.i, 3, !dbg !376 ; 2 uses
   %.sink.i.i.i = select i1 %switch.i.i.i.i, ptr null, ptr @23, !dbg !376
-  %i.h = ashr i64 %.sroa.01.0.copyload.i.i.i.i, 63, !dbg !376
+  %i.h = ashr i64 %.sroa.01.0.copyload.i.i.i.i, 63
   %.sroa.9.0.i.i = select i1 %switch.i.i.i.i, i64 undef, i64 %.sroa.7.026, !dbg !376
   %i.i = add i64 %.sroa.5.027, -8, !dbg !377
   %i.j = getelementptr inbounds nuw i8, ptr %.sroa.0.028, i64 8, !dbg !378

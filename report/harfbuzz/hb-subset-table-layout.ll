@@ -205,21 +205,20 @@ _ZNK2OT7VarData19get_item_delta_fastEjjPKNS_7NumTypeILb1EhLj1EEEj.exit.thread: ;
   br i1 %.not146, label %._crit_edge, label %.lr.ph.split
 
 ._crit_edge:                                      ; preds = %_ZNK2OT7VarData19get_item_delta_fastEjjPKNS_7NumTypeILb1EhLj1EEEj.exit, %_ZNK2OT7VarData19get_item_delta_fastEjjPKNS_7NumTypeILb1EhLj1EEEj.exit.thread, %.lr.ph
-  %.3 = phi i1 [ %.0120360, %.lr.ph ], [ %.0120360, %_ZNK2OT7VarData19get_item_delta_fastEjjPKNS_7NumTypeILb1EhLj1EEEj.exit.thread ], [ true, %_ZNK2OT7VarData19get_item_delta_fastEjjPKNS_7NumTypeILb1EhLj1EEEj.exit ] ; 2 uses
+  %.3 = phi i1 [ %.0120360, %.lr.ph ], [ %.0120360, %_ZNK2OT7VarData19get_item_delta_fastEjjPKNS_7NumTypeILb1EhLj1EEEj.exit.thread ], [ true, %_ZNK2OT7VarData19get_item_delta_fastEjjPKNS_7NumTypeILb1EhLj1EEEj.exit ] ; 4 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %.loopexit, label %.lr.ph, !llvm.loop !1607
+  br i1 %exitcond.not, label %bb.i, label %.lr.ph, !llvm.loop !1607
 
-.loopexit:                                        ; preds = %._crit_edge
-  br i1 %.3, label %.thread, label %bb.i
-
-bb.i:                                             ; preds = %.loopexit
+bb.i:                                             ; preds = %._crit_edge
+  %spec.select = select i1 %.3, i32 -65536, i32 -128
+  %spec.select494 = select i1 %.3, i32 65535, i32 127
   br label %.thread
 
-.thread:                                          ; preds = %bb.i, %.loopexit, %_ZN11hb_vector_tIjLb0EE6resizeEi.exit, %.lr.ph361
-  %6 = phi i32 [ -128, %.lr.ph361 ], [ -128, %bb.i ], [ -128, %_ZN11hb_vector_tIjLb0EE6resizeEi.exit ], [ -65536, %.loopexit ]
-  %.4468472 = phi i1 [ false, %.lr.ph361 ], [ false, %bb.i ], [ false, %_ZN11hb_vector_tIjLb0EE6resizeEi.exit ], [ true, %.loopexit ] ; 2 uses
-  %7 = phi i32 [ 127, %.lr.ph361 ], [ 127, %bb.i ], [ 127, %_ZN11hb_vector_tIjLb0EE6resizeEi.exit ], [ 65535, %.loopexit ]
+.thread:                                          ; preds = %bb.i, %_ZN11hb_vector_tIjLb0EE6resizeEi.exit, %.lr.ph361
+  %6 = phi i32 [ -128, %.lr.ph361 ], [ %spec.select, %bb.i ], [ -128, %_ZN11hb_vector_tIjLb0EE6resizeEi.exit ]
+  %.4468472 = phi i1 [ false, %.lr.ph361 ], [ %.3, %bb.i ], [ false, %_ZN11hb_vector_tIjLb0EE6resizeEi.exit ] ; 2 uses
+  %7 = phi i32 [ 127, %.lr.ph361 ], [ %spec.select494, %bb.i ], [ 127, %_ZN11hb_vector_tIjLb0EE6resizeEi.exit ]
   br i1 %.not.i207.not, label %._crit_edge377, label %.lr.ph370
 
 .lr.ph370:                                        ; preds = %.thread

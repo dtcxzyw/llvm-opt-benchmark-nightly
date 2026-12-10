@@ -205,7 +205,7 @@ bb.o:                                             ; preds = %bb.n
 _ZN9grpc_core3MapINS_11CallFilters16MetadataExecutorISt8optionalISt10unique_ptrI19grpc_metadata_batchNS_5Arena13PooledDeleterEEES8_XadL_ZNS1_29push_server_initial_metadata_EEEXadL_ZNS_14filters_detail9StackData23server_initial_metadataEEEXadL_ZNS_9CallState31FinishPullServerInitialMetadataEvEESt16reverse_iteratorIPKNS1_10AddedStackEEEEZZZNS1_25PullServerInitialMetadataEvENKUlbE_clEbENKUlvE_clEvEUlNS_14ValueOrFailureIS9_EEE_EclEv.exit: ; preds = %bb.m, %bb.n, %bb.o
   %.sroa.8144.0 = phi i8 [ %i.bc, %bb.o ], [ undef, %bb.n ], [ undef, %bb.m ]
   %.sroa.12146.0 = phi i64 [ %i.bd, %bb.o ], [ undef, %bb.n ], [ undef, %bb.m ]
-  %.sroa.17.0 = phi i1 [ true, %bb.o ], [ false, %bb.n ], [ undef, %bb.m ]
+  %.sroa.17.0 = phi i1 [ true, %bb.o ], [ false, %bb.n ], [ undef, %bb.m ] ; 3 uses
   %i.be = load i8, ptr %1, align 8, !tbaa !618, !range !157, !noalias !1589, !noundef !79
   %i.bf = trunc nuw i8 %i.be to i1
   br i1 %i.bf, label %bb.p, label %_ZN9grpc_core2IfIbZZNS_11CallFilters25PullServerInitialMetadataEvENKUlbE_clEbEUlvE_ZZNS1_25PullServerInitialMetadataEvENKS2_clEbEUlvE0_EclEv.exit
@@ -254,18 +254,17 @@ _ZN9grpc_core2IfIbZZNS_11CallFilters25PullServerInitialMetadataEvENKUlbE_clEbEUl
 
 _ZN9grpc_core2IfIbZZNS_11CallFilters25PullServerInitialMetadataEvENKUlbE_clEbEUlvE_ZZNS1_25PullServerInitialMetadataEvENKS2_clEbEUlvE0_EclEv.exit: ; preds = %_ZN9grpc_core3MapINS_11CallFilters16MetadataExecutorISt8optionalISt10unique_ptrI19grpc_metadata_batchNS_5Arena13PooledDeleterEEES8_XadL_ZNS1_29push_server_initial_metadata_EEEXadL_ZNS_14filters_detail9StackData23server_initial_metadataEEEXadL_ZNS_9CallState31FinishPullServerInitialMetadataEvEESt16reverse_iteratorIPKNS1_10AddedStackEEEEZZZNS1_25PullServerInitialMetadataEvENKUlbE_clEbENKUlvE_clEvEUlNS_14ValueOrFailureIS9_EEE_EclEv.exit, %bb.p, %bb.q, %bb.r, %bb.s
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #40, !noalias !1596
-  br i1 %i.aw, label %4, label %bb.af
+  br i1 %i.aw, label %bb.u, label %bb.af
 
-4:                                                ; preds = %_ZN9grpc_core2IfIbZZNS_11CallFilters25PullServerInitialMetadataEvENKUlbE_clEbEUlvE_ZZNS1_25PullServerInitialMetadataEvENKS2_clEbEUlvE0_EclEv.exit
-  br i1 %.sroa.17.0, label %bb.u, label %_ZN9grpc_core2IfIbZZNS_11CallFilters25PullServerInitialMetadataEvENKUlbE_clEbEUlvE_ZZNS1_25PullServerInitialMetadataEvENKS2_clEbEUlvE0_EclEv.exit.thread
-
-bb.u:                                             ; preds = %4
+bb.u:                                             ; preds = %_ZN9grpc_core2IfIbZZNS_11CallFilters25PullServerInitialMetadataEvENKUlbE_clEbEUlvE_ZZNS1_25PullServerInitialMetadataEvENKS2_clEbEUlvE0_EclEv.exit
+  %spec.select280 = select i1 %.sroa.17.0, i8 %.sroa.8144.0, i8 undef
+  %4 = select i1 %.sroa.17.0, i64 %.sroa.12146.0, i64 undef
   br label %_ZN9grpc_core2IfIbZZNS_11CallFilters25PullServerInitialMetadataEvENKUlbE_clEbEUlvE_ZZNS1_25PullServerInitialMetadataEvENKS2_clEbEUlvE0_EclEv.exit.thread
 
-_ZN9grpc_core2IfIbZZNS_11CallFilters25PullServerInitialMetadataEvENKUlbE_clEbEUlvE_ZZNS1_25PullServerInitialMetadataEvENKS2_clEbEUlvE0_EclEv.exit.thread: ; preds = %_ZN9grpc_core2IfIbZZNS_11CallFilters25PullServerInitialMetadataEvENKUlbE_clEbEUlvE_ZZNS1_25PullServerInitialMetadataEvENKS2_clEbEUlvE0_EclEv.exit.thread.thread, %bb.t, %4, %bb.u
-  %.sroa.14.2.ph = phi i1 [ false, %4 ], [ false, %bb.t ], [ true, %_ZN9grpc_core2IfIbZZNS_11CallFilters25PullServerInitialMetadataEvENKUlbE_clEbEUlvE_ZZNS1_25PullServerInitialMetadataEvENKS2_clEbEUlvE0_EclEv.exit.thread.thread ], [ true, %bb.u ]
-  %.sroa.10137.2.ph = phi i64 [ undef, %4 ], [ undef, %bb.t ], [ %i.bw, %_ZN9grpc_core2IfIbZZNS_11CallFilters25PullServerInitialMetadataEvENKUlbE_clEbEUlvE_ZZNS1_25PullServerInitialMetadataEvENKS2_clEbEUlvE0_EclEv.exit.thread.thread ], [ %.sroa.12146.0, %bb.u ]
-  %.sroa.7135.2.ph = phi i8 [ undef, %4 ], [ undef, %bb.t ], [ %i.bu, %_ZN9grpc_core2IfIbZZNS_11CallFilters25PullServerInitialMetadataEvENKUlbE_clEbEUlvE_ZZNS1_25PullServerInitialMetadataEvENKS2_clEbEUlvE0_EclEv.exit.thread.thread ], [ %.sroa.8144.0, %bb.u ]
+_ZN9grpc_core2IfIbZZNS_11CallFilters25PullServerInitialMetadataEvENKUlbE_clEbEUlvE_ZZNS1_25PullServerInitialMetadataEvENKS2_clEbEUlvE0_EclEv.exit.thread: ; preds = %bb.u, %_ZN9grpc_core2IfIbZZNS_11CallFilters25PullServerInitialMetadataEvENKUlbE_clEbEUlvE_ZZNS1_25PullServerInitialMetadataEvENKS2_clEbEUlvE0_EclEv.exit.thread.thread, %bb.t
+  %.sroa.14.2.ph = phi i1 [ %.sroa.17.0, %bb.u ], [ false, %bb.t ], [ true, %_ZN9grpc_core2IfIbZZNS_11CallFilters25PullServerInitialMetadataEvENKUlbE_clEbEUlvE_ZZNS1_25PullServerInitialMetadataEvENKS2_clEbEUlvE0_EclEv.exit.thread.thread ]
+  %.sroa.10137.2.ph = phi i64 [ %4, %bb.u ], [ undef, %bb.t ], [ %i.bw, %_ZN9grpc_core2IfIbZZNS_11CallFilters25PullServerInitialMetadataEvENKUlbE_clEbEUlvE_ZZNS1_25PullServerInitialMetadataEvENKS2_clEbEUlvE0_EclEv.exit.thread.thread ]
+  %.sroa.7135.2.ph = phi i8 [ %spec.select280, %bb.u ], [ undef, %bb.t ], [ %i.bu, %_ZN9grpc_core2IfIbZZNS_11CallFilters25PullServerInitialMetadataEvENKUlbE_clEbEUlvE_ZZNS1_25PullServerInitialMetadataEvENKS2_clEbEUlvE0_EclEv.exit.thread.thread ]
   %i.bx = load i8, ptr %i.y, align 8, !tbaa !610, !noalias !1589
   %cond.i.i = icmp eq i8 %i.bx, 1
   br i1 %cond.i.i, label %bb.v, label %_ZN9grpc_core14promise_detail11PromiseLikeINS0_3SeqIZNS_11CallFilters25PullServerInitialMetadataEvEUlvE_JZNS3_25PullServerInitialMetadataEvEUlbE_EEEvED2Ev.exit

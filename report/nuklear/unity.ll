@@ -205,20 +205,21 @@ bb.f:                                             ; preds = %.lr.ph221.i
   %i.by = zext i8 %.val79.i.i.a to i32
   %i.bz = shl nuw nsw i32 %i.by, 8
   %i.ca = zext i8 %.val80.i.i.a to i32
-  %i.cb = or disjoint i32 %i.bz, %i.ca            ; 2 uses
-  %.not69101.i.i = icmp eq i32 %i.cb, 0
-  br i1 %.not69101.i.i, label %stbtt__GetCoverageIndex.exit.thread.i, label %.lr.ph104.i.i.a
-
-.lr.ph104.i.i.a:                                  ; preds = %bb.f
+  %i.cb = or disjoint i32 %i.bz, %i.ca
   %3 = add nsw i32 %i.cb, -1
   %4 = getelementptr inbounds nuw i8, ptr %i.bq, i64 4
-  br label %bb.g
+  br label %.lr.ph104.i.i.a
 
-bb.g:                                             ; preds = %bb.i, %.lr.ph104.i.i.a
-  %.059103.i.i = phi i32 [ %3, %.lr.ph104.i.i.a ], [ %.261.i.i, %bb.i ] ; 2 uses
-  %.062102.i.i = phi i32 [ 0, %.lr.ph104.i.i.a ], [ %.264.i.i, %bb.i ] ; 2 uses
-  %i.cc = add nsw i32 %.062102.i.i, %.059103.i.i  ; 2 uses
-  %i.cd = ashr i32 %i.cc, 1                       ; 3 uses
+.lr.ph104.i.i.a:                                  ; preds = %bb.h, %bb.f
+  %.062.ph.i.i = phi i32 [ %5, %bb.h ], [ 0, %bb.f ] ; 3 uses
+  %.059.ph.i.i = phi i32 [ %.062102.i.i, %bb.h ], [ %3, %bb.f ] ; 2 uses
+  %.not69102.i.i = icmp sgt i32 %.062.ph.i.i, %.059.ph.i.i
+  br i1 %.not69102.i.i, label %stbtt__GetCoverageIndex.exit.thread.i, label %bb.g
+
+bb.g:                                             ; preds = %.lr.ph104.i.i.a, %bb.i
+  %.062102.i.i = phi i32 [ %6, %bb.i ], [ %.059.ph.i.i, %.lr.ph104.i.i.a ] ; 2 uses
+  %i.cc = add nsw i32 %.062102.i.i, %.062.ph.i.i  ; 2 uses
+  %i.cd = ashr i32 %i.cc, 1                       ; 4 uses
   %i.ce = and i32 %i.cc, -2
   %i.cf = sext i32 %i.ce to i64
   %i.cg = getelementptr inbounds i8, ptr %4, i64 %i.cf ; 2 uses
@@ -230,25 +231,17 @@ bb.g:                                             ; preds = %bb.i, %.lr.ph104.i.
   %i.ck = zext i8 %.val78.i.i.a to i32
   %i.cl = or disjoint i32 %i.cj, %i.ck            ; 2 uses
   %i.cm = icmp slt i32 %1, %i.cl
-  br i1 %i.cm, label %5, label %bb.h
-
-5:                                                ; preds = %bb.g
-  %6 = add nsw i32 %i.cd, -1
-  br label %bb.i
+  br i1 %i.cm, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.cn = icmp samesign ugt i32 %1, %i.cl
-  br i1 %i.cn, label %7, label %stbtt__GetCoverageIndex.exit.i
+  %5 = add nsw i32 %i.cd, 1
+  br i1 %i.cn, label %.lr.ph104.i.i.a, label %stbtt__GetCoverageIndex.exit.i, !llvm.loop !820
 
-7:                                                ; preds = %bb.h
-  %8 = add nsw i32 %i.cd, 1
-  br label %bb.i
-
-bb.i:                                             ; preds = %7, %5
-  %.264.i.i = phi i32 [ %8, %7 ], [ %.062102.i.i, %5 ] ; 2 uses
-  %.261.i.i = phi i32 [ %.059103.i.i, %7 ], [ %6, %5 ] ; 2 uses
-  %.not69.i.i = icmp sgt i32 %.264.i.i, %.261.i.i
-  br i1 %.not69.i.i, label %stbtt__GetCoverageIndex.exit.thread.i, label %bb.g, !llvm.loop !820
+bb.i:                                             ; preds = %bb.g
+  %6 = add nsw i32 %i.cd, -1
+  %.not69.not.i.i = icmp slt i32 %.062.ph.i.i, %i.cd
+  br i1 %.not69.not.i.i, label %bb.g, label %stbtt__GetCoverageIndex.exit.thread.i, !llvm.loop !820
 
 bb.j:                                             ; preds = %.lr.ph221.i
   %i.co = getelementptr inbounds nuw i8, ptr %i.bq, i64 2
@@ -528,7 +521,7 @@ bb.aa:                                            ; preds = %bb.z
   %i.ie = sext i16 %i.id to i32
   br label %stbtt__GetGlyphGPOSInfoAdvance.exit
 
-stbtt__GetCoverageIndex.exit.thread.i:            ; preds = %bb.n, %bb.i, %bb.w, %bb.s, %stbtt__GetCoverageIndex.exit.i, %bb.j, %bb.f, %.lr.ph221.i
+stbtt__GetCoverageIndex.exit.thread.i:            ; preds = %bb.n, %.lr.ph104.i.i.a, %bb.w, %bb.i, %bb.s, %stbtt__GetCoverageIndex.exit.i, %bb.j, %.lr.ph221.i
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i
   br i1 %exitcond.not.i, label %.loopexit.i, label %.lr.ph221.i, !llvm.loop !823
@@ -931,6 +924,7 @@ bb.l:                                             ; preds = %bb.k
   br i1 %.not88, label %bb.m, label %.critedge
 
 bb.m:                                             ; preds = %bb.l
+  %4 = add nsw i32 %.064100, 4
   %i.bh = sext i32 %i.ae to i64
   %i.bi = getelementptr inbounds i8, ptr %0, i64 %i.bh
   %i.bj = load i8, ptr %i.bi, align 1, !tbaa !56
@@ -938,12 +932,8 @@ bb.m:                                             ; preds = %bb.l
   %i.bl = and i32 %i.ak, 63
   %i.bm = or disjoint i32 %i.bl, 128
   %.not89 = icmp eq i32 %i.bm, %i.bk
-  br i1 %.not89, label %4, label %.critedge
-
-4:                                                ; preds = %bb.m
-  %5 = add nsw i32 %.064100, 4
-  %6 = add nsw i32 %.06699, -2
-  br label %bb.r
+  %5 = add nsw i32 %.06699, -2
+  br i1 %.not89, label %bb.r, label %.critedge
 
 bb.n:                                             ; preds = %bb.h
   %or.cond6 = icmp ne i8 %i.ac, -36
@@ -983,17 +973,17 @@ bb.q:                                             ; preds = %bb.p
   %.not84 = icmp eq i32 %i.cg, %i.ce
   br i1 %.not84, label %bb.r, label %.critedge
 
-bb.r:                                             ; preds = %4, %bb.g, %bb.q, %bb.c
-  %.272 = phi ptr [ %.07098, %bb.c ], [ %.07098, %bb.g ], [ %i.ad, %4 ], [ %.07098, %bb.q ]
-  %.268 = phi i32 [ %.06699, %bb.c ], [ %.06699, %bb.g ], [ %6, %4 ], [ %.06699, %bb.q ]
-  %.2 = phi i32 [ %i.i, %bb.c ], [ %i.v, %bb.g ], [ %5, %4 ], [ %i.ca, %bb.q ] ; 2 uses
+bb.r:                                             ; preds = %bb.g, %bb.q, %bb.m, %bb.c
+  %.272 = phi ptr [ %.07098, %bb.c ], [ %.07098, %bb.g ], [ %i.ad, %bb.m ], [ %.07098, %bb.q ]
+  %.268 = phi i32 [ %.06699, %bb.c ], [ %.06699, %bb.g ], [ %5, %bb.m ], [ %.06699, %bb.q ]
+  %.2 = phi i32 [ %i.i, %bb.c ], [ %i.v, %bb.g ], [ %4, %bb.m ], [ %i.ca, %bb.q ] ; 2 uses
   %i.ch = getelementptr inbounds nuw i8, ptr %.272, i64 2
   %i.ci = add nsw i32 %.268, -2                   ; 2 uses
   %.not = icmp eq i32 %i.ci, 0
   br i1 %.not, label %.critedge, label %.lr.ph, !llvm.loop !1249
 
-.critedge:                                        ; preds = %bb.r, %bb.q, %bb.o, %bb.n, %bb.g, %bb.f, %bb.e, %bb.c, %bb.b, %bb.p, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %bb.a
-  %.4 = phi i32 [ 0, %bb.a ], [ -1, %bb.q ], [ -1, %bb.o ], [ -1, %bb.n ], [ -1, %bb.m ], [ -1, %bb.g ], [ -1, %bb.f ], [ -1, %bb.p ], [ -1, %bb.e ], [ -1, %bb.c ], [ -1, %bb.b ], [ -1, %bb.l ], [ -1, %bb.k ], [ -1, %bb.j ], [ -1, %bb.i ], [ %.2, %bb.r ]
+.critedge:                                        ; preds = %bb.r, %bb.q, %bb.o, %bb.n, %bb.g, %bb.m, %bb.f, %bb.e, %bb.c, %bb.b, %bb.p, %bb.l, %bb.k, %bb.j, %bb.i, %bb.a
+  %.4 = phi i32 [ 0, %bb.a ], [ -1, %bb.q ], [ -1, %bb.o ], [ -1, %bb.n ], [ -1, %bb.l ], [ -1, %bb.g ], [ -1, %bb.m ], [ -1, %bb.f ], [ -1, %bb.e ], [ -1, %bb.c ], [ -1, %bb.b ], [ -1, %bb.p ], [ -1, %bb.k ], [ -1, %bb.j ], [ -1, %bb.i ], [ %.2, %bb.r ]
   ret i32 %.4
 }
 

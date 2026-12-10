@@ -205,17 +205,15 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d
   %i.r = getelementptr inbounds nuw i8, ptr %i.h, i64 120
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !157
-  %3 = icmp eq ptr %0, %i.s
-  br i1 %3, label %4, label %bb.f
-
-4:                                                ; preds = %bb.e
+  %3 = icmp ne ptr %0, %i.s                       ; 3 uses
+  %spec.select96 = select i1 %3, i32 2, i32 4
   br label %bb.f
 
-bb.f:                                             ; preds = %bb.d, %bb.c, %bb.b, %bb.e, %4
-  %.not95 = phi i1 [ true, %bb.e ], [ true, %bb.b ], [ false, %bb.c ], [ true, %4 ], [ true, %bb.d ]
-  %5 = phi i1 [ true, %bb.e ], [ false, %bb.b ], [ false, %bb.c ], [ false, %4 ], [ true, %bb.d ]
-  %.not109 = phi i1 [ true, %bb.e ], [ true, %bb.b ], [ true, %bb.c ], [ false, %4 ], [ true, %bb.d ]
-  %.070 = phi i32 [ 2, %bb.e ], [ 3, %bb.b ], [ 1, %bb.c ], [ 4, %4 ], [ 2, %bb.d ] ; 2 uses
+bb.f:                                             ; preds = %bb.e, %bb.d, %bb.c, %bb.b
+  %.not97 = phi i1 [ true, %bb.e ], [ true, %bb.b ], [ false, %bb.c ], [ true, %bb.d ]
+  %4 = phi i1 [ %3, %bb.e ], [ false, %bb.b ], [ false, %bb.c ], [ true, %bb.d ]
+  %.not112 = phi i1 [ %3, %bb.e ], [ true, %bb.b ], [ true, %bb.c ], [ true, %bb.d ]
+  %.070 = phi i32 [ %spec.select96, %bb.e ], [ 3, %bb.b ], [ 1, %bb.c ], [ 2, %bb.d ] ; 2 uses
   %i.t = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 64), align 8, !tbaa !79
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 2888
   %i.v = load i32, ptr %i.u, align 8, !tbaa !106  ; 2 uses
@@ -253,11 +251,11 @@ bb.g:                                             ; preds = %rt_get_selected_sha
 
 bb.h:                                             ; preds = %bb.g
   %.not82 = icmp eq i32 %i.aj, 2
-  %or.cond = or i1 %.not95, %.not82
+  %or.cond = or i1 %.not97, %.not82
   br i1 %or.cond, label %bb.i, label %.thread98
 
 bb.i:                                             ; preds = %bb.h
-  br i1 %5, label %bb.j, label %bb.k
+  br i1 %4, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %bb.i
   %.not83 = icmp ne i32 %i.aj, 1
@@ -271,7 +269,7 @@ bb.k:                                             ; preds = %bb.i
 
 bb.l:                                             ; preds = %bb.j, %bb.k
   %.not85 = icmp eq i32 %i.aj, 3
-  %or.cond110 = or i1 %.not109, %.not85
+  %or.cond110 = or i1 %.not112, %.not85
   br i1 %or.cond110, label %rt_get_selected_shape_index.exit.thread, label %.thread98
 
 rt_get_selected_shape_index.exit.thread:          ; preds = %.loopexit.loopexit.i.i, %bb.f, %bb.l, %bb.g, %rt_get_selected_shape_index.exit

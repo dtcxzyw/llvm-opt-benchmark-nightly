@@ -202,8 +202,8 @@ int128_get64.exit:                                ; preds = %ram_discard_source_
   br label %bb.d
 
 bb.d:                                             ; preds = %.lr.ph, %.thread
-  %.04389 = phi i8 [ 0, %.lr.ph ], [ %.34671, %.thread ]
-  %.04788 = phi i64 [ 0, %.lr.ph ], [ %.24970, %.thread ] ; 6 uses
+  %.04389 = phi i8 [ 0, %.lr.ph ], [ %.34675, %.thread ]
+  %.04788 = phi i64 [ 0, %.lr.ph ], [ %.24974, %.thread ] ; 7 uses
   %.05086 = phi i64 [ %i.m, %.lr.ph ], [ %i.at, %.thread ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #9
   store i128 %i.o, ptr %5, align 16
@@ -230,10 +230,10 @@ ram_discard_source_is_populated.exit:             ; preds = %bb.d
 
 bb.f:                                             ; preds = %ram_discard_source_is_populated.exit
   %spec.select = select i1 %i.ac, i64 %.04788, i64 %.05086
-  br label %.thread
+  br label %bb.j
 
 bb.g:                                             ; preds = %ram_discard_source_is_populated.exit
-  br i1 %i.ac, label %bb.h, label %.thread
+  br i1 %i.ac, label %bb.h, label %bb.j
 
 bb.h:                                             ; preds = %bb.g
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #9
@@ -250,7 +250,11 @@ bb.h:                                             ; preds = %bb.g
   %i.am = call noundef i128 @llvm.smin.i128(i128 %i.ai, i128 %i.al) ; 2 uses
   %i.an = zext i64 %i.af to i128                  ; 2 uses
   %.not.i61 = icmp sgt i128 %i.am, %i.an
-  br i1 %.not.i61, label %bb.i, label %.thread74
+  br i1 %.not.i61, label %bb.i, label %.thread77
+
+.thread77:                                        ; preds = %bb.h
+  call void @llvm.lifetime.end.p0(ptr nonnull %6) #9
+  br label %bb.j
 
 bb.i:                                             ; preds = %bb.h
   %i.ao = sub i64 %i.af, %i.ae
@@ -262,40 +266,38 @@ bb.i:                                             ; preds = %bb.h
   store i128 %i.ar, ptr %6, align 16
   %i.as = call i32 %3(ptr noundef nonnull %6, ptr noundef nonnull %4) #9, !callees !16 ; 2 uses
   %.not = icmp eq i32 %i.as, 0
-  br i1 %.not, label %.thread74, label %bb.j
-
-.thread74:                                        ; preds = %bb.h, %bb.i
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #9
+  br i1 %.not, label %.thread, label %._crit_edge.thread
+
+bb.j:                                             ; preds = %bb.g, %bb.f, %.thread77
+  %.34675.ph = phi i8 [ 0, %.thread77 ], [ 0, %bb.g ], [ 1, %bb.f ]
+  %.24974.ph = phi i64 [ %.04788, %.thread77 ], [ %.04788, %bb.g ], [ %spec.select, %bb.f ]
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #9
   br label %.thread
 
-bb.j:                                             ; preds = %bb.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %6) #9
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #9
-  br label %._crit_edge.thread
-
-.thread:                                          ; preds = %bb.g, %bb.f, %.thread74
-  %.34671 = phi i8 [ 0, %.thread74 ], [ 0, %bb.g ], [ 1, %bb.f ] ; 2 uses
-  %.24970 = phi i64 [ %.04788, %.thread74 ], [ %.04788, %bb.g ], [ %spec.select, %bb.f ] ; 4 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #9
+.thread:                                          ; preds = %bb.j, %bb.i
+  %.34675 = phi i8 [ 0, %bb.i ], [ %.34675.ph, %bb.j ] ; 2 uses
+  %.24974 = phi i64 [ %.04788, %bb.i ], [ %.24974.ph, %bb.j ] ; 4 uses
   %i.at = add i64 %.05086, %i.e                   ; 3 uses
   %i.au = icmp ult i64 %i.at, %i.k
   br i1 %i.au, label %bb.d, label %._crit_edge, !llvm.loop !15
 
 ._crit_edge:                                      ; preds = %.thread
-  %i.av = trunc nuw i8 %.34671 to i1
+  %i.av = trunc nuw i8 %.34675 to i1
   br i1 %i.av, label %bb.k, label %._crit_edge.thread
 
 bb.k:                                             ; preds = %._crit_edge
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #9
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %7, ptr noundef nonnull align 16 dereferenceable(64) %2, i64 64, i1 false)
-  %i.aw = sub i64 %i.at, %.24970
+  %i.aw = sub i64 %i.at, %.24974
   %i.ax = getelementptr inbounds nuw i8, ptr %7, i64 32 ; 2 uses
   %i.ay = load i64, ptr %i.ax, align 16           ; 3 uses
-  %i.az = call i64 @llvm.umax.i64(i64 %i.ay, i64 %.24970) ; 3 uses
+  %i.az = call i64 @llvm.umax.i64(i64 %i.ay, i64 %.24974) ; 3 uses
   %i.ba = zext i64 %i.ay to i128
   %i.bb = load i128, ptr %7, align 16
   %i.bc = add i128 %i.bb, %i.ba
-  %i.bd = zext i64 %.24970 to i128
+  %i.bd = zext i64 %.24974 to i128
   %i.be = zext i64 %i.aw to i128
   %i.bf = add nuw nsw i128 %i.be, %i.bd
   %i.bg = call noundef i128 @llvm.smin.i128(i128 %i.bc, i128 %i.bf) ; 2 uses
@@ -320,8 +322,8 @@ memory_region_section_intersect_range.exit63:     ; preds = %bb.k, %bb.l
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #9
   br label %._crit_edge.thread
 
-._crit_edge.thread:                               ; preds = %int128_get64.exit, %bb.j, %._crit_edge, %memory_region_section_intersect_range.exit63
-  %.455 = phi i32 [ %i.as, %bb.j ], [ %.5, %memory_region_section_intersect_range.exit63 ], [ 0, %._crit_edge ], [ 0, %int128_get64.exit ]
+._crit_edge.thread:                               ; preds = %bb.i, %int128_get64.exit, %._crit_edge, %memory_region_section_intersect_range.exit63
+  %.455 = phi i32 [ 0, %._crit_edge ], [ %.5, %memory_region_section_intersect_range.exit63 ], [ 0, %int128_get64.exit ], [ %i.as, %bb.i ]
   ret i32 %.455
 }
 

@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %i.f = load double, ptr %i.e, align 8, !noundef !5 ; 6 uses
+  %i.f = load double, ptr %i.e, align 8, !noundef !5 ; 7 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   %i.g = call double @llvm.fabs.f64(double %i.f)
   %i.h = fcmp oeq double %i.g, +inf
@@ -217,7 +217,7 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.d
   %i.j = icmp eq i64 %.sroa.3.0, 3
-  br i1 %i.j, label %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit, label %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread11
+  br i1 %i.j, label %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit, label %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread
 
 bb.f:                                             ; preds = %bb.d
   call void @llvm.experimental.noalias.scope.decl(metadata !114)
@@ -235,7 +235,7 @@ bb.f:                                             ; preds = %bb.d
   %i.s = icmp ne i16 %i.r, 0
   %i.t = zext i1 %i.s to i32
   %i.u = icmp eq i32 %i.t, 0
-  br i1 %i.u, label %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread, label %.split.us.i.i.i
+  br i1 %i.u, label %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread11, label %.split.us.i.i.i
 
 .split.us.i.i.i:                                  ; preds = %.lr.ph.split.us.i.i.i, %_RNCINvNvNtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator3any5checkRShNCNvNtNtBe_3str7pattern13simd_containss_0E0CsiS54oC2UhYT_4toml.exit.backedge.us.i.i.i
   %.in.i.i24 = phi i64 [ %i.ag, %_RNCINvNvNtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator3any5checkRShNCNvNtNtBe_3str7pattern13simd_containss_0E0CsiS54oC2UhYT_4toml.exit.backedge.us.i.i.i ], [ %.sroa.3.0, %.lr.ph.split.us.i.i.i ]
@@ -251,12 +251,12 @@ bb.f:                                             ; preds = %bb.d
   %i.ad = icmp ne i16 %i.ac, 0
   %i.ae = zext i1 %i.ad to i32
   %i.af = icmp eq i32 %i.ae, 0
-  br i1 %i.af, label %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread, label %_RNCINvNvNtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator3any5checkRShNCNvNtNtBe_3str7pattern13simd_containss_0E0CsiS54oC2UhYT_4toml.exit.backedge.us.i.i.i
+  br i1 %i.af, label %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread11, label %_RNCINvNvNtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator3any5checkRShNCNvNtNtBe_3str7pattern13simd_containss_0E0CsiS54oC2UhYT_4toml.exit.backedge.us.i.i.i
 
 _RNCINvNvNtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator3any5checkRShNCNvNtNtBe_3str7pattern13simd_containss_0E0CsiS54oC2UhYT_4toml.exit.backedge.us.i.i.i: ; preds = %.split.us.i.i.i
   %i.ag = add nsw i64 %.in.i.i24, -1              ; 2 uses
   %.not27.i.i.i = icmp ugt i64 %i.ag, 3
-  br i1 %.not27.i.i.i, label %.split.us.i.i.i, label %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread11
+  br i1 %.not27.i.i.i, label %.split.us.i.i.i, label %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread
 
 bb.g:                                             ; preds = %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !115
@@ -414,8 +414,9 @@ bb.n:                                             ; preds = %.lr.ph40.i.i
 .split:                                           ; preds = %bb.o, %._crit_edge.i.i
   %.sroa.014.5.i.i = phi i8 [ %.sroa.014.3.lcssa.i.i, %._crit_edge.i.i ], [ %i.dj, %bb.o ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !115
-  %i.dg = trunc nuw i8 %.sroa.014.5.i.i to i1
-  br i1 %i.dg, label %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread, label %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread11
+  %.sroa.014.5.i.i.fr = freeze i8 %.sroa.014.5.i.i
+  %i.dg = trunc i8 %.sroa.014.5.i.i.fr to i1
+  br i1 %i.dg, label %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread11, label %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread
 
 bb.o:                                             ; preds = %._crit_edge.i.i
   %i.dh = call fastcc noundef zeroext i1 @_RNCNvNtNtCshzWfHUSfYae_4core3str7pattern13simd_containss0_0CsiS54oC2UhYT_4toml(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.a, i64 noundef %i.cl, i16 noundef %i.cr, i1 noundef zeroext %.lcssa.i.i) #16
@@ -433,15 +434,16 @@ _RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit
   %i.dq = or i16 %i.dl, %i.dp
   %i.dr = icmp ne i16 %i.dq, 0
   %i.ds = zext i1 %i.dr to i32
-  %i.dt = icmp eq i32 %i.ds, 0
-  br i1 %i.dt, label %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread, label %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread11
+  %bcmp.i.fr = freeze i32 %i.ds
+  %i.dt = icmp eq i32 %bcmp.i.fr, 0
+  br i1 %i.dt, label %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread11, label %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread
 
-_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread11: ; preds = %_RNCINvNvNtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator3any5checkRShNCNvNtNtBe_3str7pattern13simd_containss_0E0CsiS54oC2UhYT_4toml.exit.backedge.us.i.i.i, %bb.e, %.split, %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit
+_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread11: ; preds = %.split.us.i.i.i, %.lr.ph.split.us.i.i.i, %.split, %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit
   br label %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread
 
-_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread: ; preds = %.split.us.i.i.i, %.lr.ph.split.us.i.i.i, %.split, %bb.c, %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit, %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread11, %bb.b
-  %.sroa.4.0 = phi double [ undef, %bb.b ], [ undef, %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread11 ], [ %i.f, %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit ], [ %i.f, %bb.c ], [ %i.f, %.split ], [ %i.f, %.lr.ph.split.us.i.i.i ], [ %i.f, %.split.us.i.i.i ]
-  %.sroa.0.0 = phi i64 [ 0, %bb.b ], [ 0, %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread11 ], [ 1, %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit ], [ 1, %bb.c ], [ 1, %.split ], [ 1, %.lr.ph.split.us.i.i.i ], [ 1, %.split.us.i.i.i ]
+_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread: ; preds = %_RNCINvNvNtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator3any5checkRShNCNvNtNtBe_3str7pattern13simd_containss_0E0CsiS54oC2UhYT_4toml.exit.backedge.us.i.i.i, %bb.e, %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread11, %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit, %.split, %bb.c, %bb.b
+  %.sroa.4.0 = phi double [ undef, %bb.b ], [ %i.f, %bb.c ], [ %i.f, %.split ], [ %i.f, %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread11 ], [ %i.f, %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit ], [ %i.f, %bb.e ], [ %i.f, %_RNCINvNvNtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator3any5checkRShNCNvNtNtBe_3str7pattern13simd_containss_0E0CsiS54oC2UhYT_4toml.exit.backedge.us.i.i.i ]
+  %.sroa.0.0 = phi i64 [ 0, %bb.b ], [ 1, %bb.c ], [ 0, %.split ], [ 1, %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit.thread11 ], [ 0, %_RNvXst_NtNtCshzWfHUSfYae_4core3str7patternReNtB5_7Pattern15is_contained_in.exit ], [ 0, %bb.e ], [ 0, %_RNCINvNvNtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator3any5checkRShNCNvNtNtBe_3str7pattern13simd_containss_0E0CsiS54oC2UhYT_4toml.exit.backedge.us.i.i.i ]
   %i.du = insertvalue { i64, double } poison, i64 %.sroa.0.0, 0
   %i.dv = insertvalue { i64, double } %i.du, double %.sroa.4.0, 1
   ret { i64, double } %i.dv

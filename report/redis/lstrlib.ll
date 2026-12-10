@@ -202,13 +202,10 @@ singlematch.exit:                                 ; preds = %bb.ce, %bb.cd, %bb.
 
 .preheader216:                                    ; preds = %singlematch.exit
   %i.ih = getelementptr inbounds nuw i8, ptr %.015.i119, i64 1 ; 2 uses
+  %3 = getelementptr inbounds i8, ptr %.015.i119, i64 -1 ; 3 uses
   %i.ii = tail call fastcc ptr @match(ptr noundef nonnull %0, ptr noundef %.078.ph.ph, ptr noundef nonnull %i.ih), !inline_history !108 ; 2 uses
   %.not.i140265 = icmp eq ptr %i.ii, null
-  br i1 %.not.i140265, label %.lr.ph, label %start_capture.exit
-
-.lr.ph:                                           ; preds = %.preheader216
-  %3 = getelementptr inbounds i8, ptr %.015.i119, i64 -1 ; 3 uses
-  br label %bb.df
+  br i1 %.not.i140265, label %bb.df, label %start_capture.exit
 
 .preheader:                                       ; preds = %singlematch.exit
   br i1 %i.hd, label %.lr.ph275, label %.critedge.i
@@ -459,8 +456,8 @@ bb.de:                                            ; preds = %.lr.ph532
   %.not23.i135 = icmp eq ptr %i.lg, null
   br i1 %.not23.i135, label %bb.de, label %.start_capture.exit.loopexit479_crit_edge, !llvm.loop !110
 
-bb.df:                                            ; preds = %.lr.ph, %singlematch.exit185.thread
-  %.013.i266 = phi ptr [ %.078.ph.ph, %.lr.ph ], [ %i.mi, %singlematch.exit185.thread ] ; 3 uses
+bb.df:                                            ; preds = %.preheader216, %singlematch.exit185.thread
+  %.013.i266 = phi ptr [ %i.mi, %singlematch.exit185.thread ], [ %.078.ph.ph, %.preheader216 ] ; 3 uses
   %i.lh = load ptr, ptr %i.b, align 8, !tbaa !65
   %i.li = icmp ult ptr %.013.i266, %i.lh
   br i1 %i.li, label %bb.dg, label %start_capture.exit
@@ -545,7 +542,7 @@ matchbracketclass.exit.i174.loopexit:             ; preds = %bb.di, %bb.dm, %bb.
 singlematch.exit185:                              ; preds = %bb.dh
   br i1 %i.lr, label %singlematch.exit185.thread, label %start_capture.exit
 
-singlematch.exit185.thread:                       ; preds = %matchbracketclass.exit.i174.loopexit, %.split421, %.split420, %bb.dg, %singlematch.exit185
+singlematch.exit185.thread:                       ; preds = %bb.dg, %singlematch.exit185, %.split420, %.split421, %matchbracketclass.exit.i174.loopexit
   %i.mi = getelementptr inbounds nuw i8, ptr %.013.i266, i64 1 ; 2 uses
   %i.mj = tail call fastcc ptr @match(ptr noundef nonnull %0, ptr noundef nonnull %i.mi, ptr noundef nonnull %i.ih), !inline_history !108 ; 2 uses
   %.not.i140 = icmp eq ptr %i.mj, null
@@ -564,8 +561,8 @@ bb.dq:                                            ; preds = %bb.dp
 .start_capture.exit.loopexit479_crit_edge:        ; preds = %.lr.ph532
   br label %start_capture.exit, !llvm.loop !110
 
-start_capture.exit:                               ; preds = %bb.ch, %bb.dp, %bb.bh, %check_capture.exit.i, %bb.u, %bb.t, %bb.am, %matchbracketclass.exit, %matchbracketclass.exit111, %bb.b, %bb.x, %singlematch.exit185.thread, %singlematch.exit185, %bb.df, %.split420, %.split421, %matchbracketclass.exit.i174.loopexit, %bb.de, %bb.cs, %.critedge.i131, %.start_capture.exit.loopexit479_crit_edge, %.critedge.i, %.start_capture.exit.loopexit_crit_edge, %.preheader216, %bb.ct, %bb.o, %capture_to_close.exit, %bb.k, %bb.j, %bb.g, %bb.f, %bb.bk
-  %.4 = phi ptr [ null, %matchbracketclass.exit111 ], [ null, %bb.de ], [ null, %bb.g ], [ null, %bb.k ], [ null, %bb.cs ], [ %i.gi, %bb.bk ], [ %i.ii, %.preheader216 ], [ null, %bb.ct ], [ %i.t, %bb.f ], [ %i.af, %bb.j ], [ %i.bd, %capture_to_close.exit ], [ null, %bb.o ], [ null, %matchbracketclass.exit.i174.loopexit ], [ null, %bb.x ], [ null, %.critedge.i ], [ %i.ju, %.start_capture.exit.loopexit_crit_edge ], [ %i.lg, %.start_capture.exit.loopexit479_crit_edge ], [ null, %.critedge.i131 ], [ null, %.split421 ], [ null, %.split420 ], [ null, %bb.df ], [ null, %singlematch.exit185 ], [ %i.mj, %singlematch.exit185.thread ], [ %.078.ph.ph, %bb.b ], [ null, %bb.am ], [ null, %matchbracketclass.exit ], [ %i.in, %bb.ch ], [ null, %bb.dp ], [ null, %bb.bh ], [ null, %check_capture.exit.i ], [ null, %bb.u ], [ null, %bb.t ]
+start_capture.exit:                               ; preds = %bb.ch, %bb.dp, %bb.bh, %check_capture.exit.i, %bb.u, %bb.t, %bb.am, %matchbracketclass.exit, %matchbracketclass.exit111, %bb.b, %bb.x, %matchbracketclass.exit.i174.loopexit, %.split421, %.split420, %singlematch.exit185, %singlematch.exit185.thread, %bb.df, %bb.de, %bb.cs, %.preheader216, %.critedge.i131, %.start_capture.exit.loopexit479_crit_edge, %.critedge.i, %.start_capture.exit.loopexit_crit_edge, %bb.ct, %bb.o, %capture_to_close.exit, %bb.k, %bb.j, %bb.g, %bb.f, %bb.bk
+  %.4 = phi ptr [ null, %matchbracketclass.exit ], [ null, %bb.de ], [ null, %bb.g ], [ null, %bb.k ], [ null, %bb.ct ], [ %i.gi, %bb.bk ], [ null, %bb.df ], [ null, %bb.cs ], [ %i.t, %bb.f ], [ %i.af, %bb.j ], [ %i.bd, %capture_to_close.exit ], [ null, %bb.o ], [ %i.ii, %.preheader216 ], [ null, %.critedge.i ], [ %i.ju, %.start_capture.exit.loopexit_crit_edge ], [ null, %.critedge.i131 ], [ %i.lg, %.start_capture.exit.loopexit479_crit_edge ], [ null, %bb.x ], [ null, %matchbracketclass.exit.i174.loopexit ], [ null, %.split421 ], [ %i.mj, %singlematch.exit185.thread ], [ null, %.split420 ], [ null, %singlematch.exit185 ], [ %.078.ph.ph, %bb.b ], [ null, %bb.am ], [ null, %matchbracketclass.exit111 ], [ %i.in, %bb.ch ], [ null, %bb.dp ], [ null, %bb.bh ], [ null, %check_capture.exit.i ], [ null, %bb.u ], [ null, %bb.t ]
   ret ptr %.4
 }
 

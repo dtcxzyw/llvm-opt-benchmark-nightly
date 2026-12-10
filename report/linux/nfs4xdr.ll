@@ -205,7 +205,7 @@ decode_putfh.exit.thread:                         ; preds = %bb.c, %bb.f, %decod
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define internal void @nfs4_xdr_enc_delegreturn(ptr nofree readnone captures(none) %0, ptr noundef %1, ptr nofree noundef readonly captures(none) %2) #0 align 16 prefalign(16) {
 bb.a:
-  %i.a = alloca [3 x i32], align 4                ; 7 uses
+  %i.a = alloca [3 x i32], align 4                ; 8 uses
   %3 = alloca %struct.compound_hdr, align 8       ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #10
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 36
@@ -287,7 +287,7 @@ bb.e:                                             ; preds = %encode_putfh.exit
 
 bb.f:                                             ; preds = %bb.e, %encode_putfh.exit
   %i.ab = getelementptr i8, ptr %2, i64 64
-  %i.ac = load ptr, ptr %i.ab, align 8            ; 8 uses
+  %i.ac = load ptr, ptr %i.ab, align 8            ; 7 uses
   %.not22 = icmp eq ptr %i.ac, null
   br i1 %.not22, label %bb.o, label %bb.g
 
@@ -334,38 +334,42 @@ xdr_stream_encode_opaque_fixed.exit.thread.i.i.i: ; preds = %encode_op_hdr.exit.
 encode_nfs4_stateid.exit.i:                       ; preds = %xdr_stream_encode_opaque_fixed.exit.thread.i.i.i, %xdr_stream_encode_opaque_fixed.exit.i.i.i
   %i.am = getelementptr i8, ptr %i.ac, i64 32
   %i.an = load i8, ptr %i.am, align 8, !range !48, !noundef !49
-  %i.ao = trunc nuw i8 %i.an to i1
-  br i1 %i.ao, label %bb.i, label %.thread
+  %i.ao = trunc nuw i8 %i.an to i1                ; 3 uses
+  br i1 %i.ao, label %4, label %bb.i
 
-bb.i:                                             ; preds = %encode_nfs4_stateid.exit.i
-  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i32 1048576, ptr %4, align 4
+4:                                                ; preds = %encode_nfs4_stateid.exit.i
+  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  store i32 1048576, ptr %5, align 4
+  br label %bb.i
+
+bb.i:                                             ; preds = %4, %encode_nfs4_stateid.exit.i
+  %6 = phi i32 [ 1048576, %4 ], [ 0, %encode_nfs4_stateid.exit.i ] ; 2 uses
+  %.0.i27 = phi i64 [ 12, %4 ], [ 0, %encode_nfs4_stateid.exit.i ] ; 2 uses
   %i.ap = getelementptr i8, ptr %i.ac, i64 33
   %i.aq = load i8, ptr %i.ap, align 1, !range !48, !noundef !49
   %i.ar = trunc nuw i8 %i.aq to i1
-  br i1 %i.ar, label %.lr.ph.i.thread.i, label %.critedge.i.i
+  br i1 %i.ar, label %.thread, label %.lr.ph.i.thread.i
 
-.thread:                                          ; preds = %encode_nfs4_stateid.exit.i
-  %i.as = getelementptr i8, ptr %i.ac, i64 33
-  %5 = load i8, ptr %i.as, align 1, !range !48, !noundef !49
-  %6 = trunc nuw i8 %5 to i1
-  br i1 %6, label %.lr.ph.i.thread.i, label %.critedge.i.i
-
-.lr.ph.i.thread.i:                                ; preds = %.thread, %bb.i
-  %.0.i2738 = phi i64 [ 12, %.thread ], [ 24, %bb.i ]
-  %7 = phi i32 [ 2097152, %.thread ], [ 3145728, %bb.i ] ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i32 %7, ptr %8, align 4
+.thread:                                          ; preds = %bb.i
+  %i.as = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  %7 = or disjoint i32 %6, 2097152                ; 2 uses
+  store i32 %7, ptr %i.as, align 4
+  %8 = add nuw nsw i64 %.0.i27, 12
   br label %.critedge.i.i
 
-.critedge.i.i:                                    ; preds = %bb.i, %.thread, %.lr.ph.i.thread.i
-  %9 = phi i1 [ false, %.lr.ph.i.thread.i ], [ true, %.thread ], [ false, %bb.i ]
-  %.122.i = phi i64 [ %.0.i2738, %.lr.ph.i.thread.i ], [ 0, %.thread ], [ 12, %bb.i ] ; 2 uses
-  %10 = phi i32 [ %7, %.lr.ph.i.thread.i ], [ 0, %.thread ], [ 1048576, %bb.i ] ; 2 uses
-  %.014.lcssa.i.i = phi i64 [ 3, %.lr.ph.i.thread.i ], [ 0, %.thread ], [ 3, %bb.i ] ; 5 uses
+.lr.ph.i.thread.i:                                ; preds = %bb.i
+  %9 = xor i1 %i.ao, true
+  %spec.select24.i = select i1 %i.ao, i64 3, i64 0
+  br label %.critedge.i.i
+
+.critedge.i.i:                                    ; preds = %.lr.ph.i.thread.i, %.thread
+  %10 = phi i1 [ false, %.thread ], [ %9, %.lr.ph.i.thread.i ]
+  %.122.i = phi i64 [ %8, %.thread ], [ %.0.i27, %.lr.ph.i.thread.i ] ; 2 uses
+  %11 = phi i32 [ %7, %.thread ], [ %6, %.lr.ph.i.thread.i ] ; 2 uses
+  %.014.lcssa.i.i = phi i64 [ 3, %.thread ], [ %spec.select24.i, %.lr.ph.i.thread.i ] ; 7 uses
   %i.at = shl nuw nsw i64 %.014.lcssa.i.i, 2
   %i.au = add nuw nsw i64 %i.at, 4
-  %i.av = tail call ptr @xdr_reserve_space(ptr noundef %1, i64 noundef %i.au) #11 ; 3 uses
+  %i.av = tail call ptr @xdr_reserve_space(ptr noundef %1, i64 noundef %i.au) #11 ; 4 uses
   %.not.i.i.i28 = icmp eq ptr %i.av, null
   br i1 %.not.i.i.i28, label %xdr_stream_encode_uint32_array.exit.thread.i.i, label %bb.j, !prof !12
 
@@ -373,13 +377,14 @@ bb.j:                                             ; preds = %.critedge.i.i
   %i.aw = trunc nuw nsw i64 %.014.lcssa.i.i to i32
   %i.ax = shl nuw nsw i32 %i.aw, 24
   store i32 %i.ax, ptr %i.av, align 4
-  br i1 %9, label %xdr_encode_bitmap4.exit.i, label %.lr.ph.i.i.i.preheader
+  br i1 %10, label %xdr_encode_bitmap4.exit.i, label %.lr.ph.i.i.i.preheader
 
 .lr.ph.i.i.i.preheader:                           ; preds = %bb.j
   %i.ay = add nsw i64 %.014.lcssa.i.i, -1
-  br label %.lr.ph.i.i.i.prol
+  %lcmp.mod.not = icmp eq i64 %.014.lcssa.i.i, 0
+  br i1 %lcmp.mod.not, label %.lr.ph.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.prol
 
-.lr.ph.i.i.i.prol:                                ; preds = %.lr.ph.i.i.i.prol, %.lr.ph.i.i.i.preheader
+.lr.ph.i.i.i.prol:                                ; preds = %.lr.ph.i.i.i.preheader, %.lr.ph.i.i.i.prol
   %.pn20.i.i.i.prol = phi ptr [ %.0.i.i.i.prol, %.lr.ph.i.i.i.prol ], [ %i.av, %.lr.ph.i.i.i.preheader ]
   %.01319.i.i.i.prol = phi i64 [ %i.bc, %.lr.ph.i.i.i.prol ], [ %.014.lcssa.i.i, %.lr.ph.i.i.i.preheader ]
   %.01418.i.i.i.prol = phi ptr [ %i.bb, %.lr.ph.i.i.i.prol ], [ %i.a, %.lr.ph.i.i.i.preheader ] ; 2 uses
@@ -394,14 +399,17 @@ bb.j:                                             ; preds = %.critedge.i.i
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %.014.lcssa.i.i
   br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.prol, !llvm.loop !173
 
-.lr.ph.i.i.i.prol.loopexit:                       ; preds = %.lr.ph.i.i.i.prol
+.lr.ph.i.i.i.prol.loopexit:                       ; preds = %.lr.ph.i.i.i.prol, %.lr.ph.i.i.i.preheader
+  %.pn20.i.i.i.unr = phi ptr [ %i.av, %.lr.ph.i.i.i.preheader ], [ %.0.i.i.i.prol, %.lr.ph.i.i.i.prol ]
+  %.01319.i.i.i.unr = phi i64 [ %.014.lcssa.i.i, %.lr.ph.i.i.i.preheader ], [ %i.bc, %.lr.ph.i.i.i.prol ]
+  %.01418.i.i.i.unr = phi ptr [ %i.a, %.lr.ph.i.i.i.preheader ], [ %i.bb, %.lr.ph.i.i.i.prol ]
   %i.bd = icmp ult i64 %i.ay, 3
   br i1 %i.bd, label %xdr_encode_bitmap4.exit.i, label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %.lr.ph.i.i.i.prol.loopexit, %.lr.ph.i.i.i
-  %.pn20.i.i.i = phi ptr [ %.0.i.i.i.3, %.lr.ph.i.i.i ], [ %.0.i.i.i.prol, %.lr.ph.i.i.i.prol.loopexit ] ; 4 uses
-  %.01319.i.i.i = phi i64 [ %i.bq, %.lr.ph.i.i.i ], [ %i.bc, %.lr.ph.i.i.i.prol.loopexit ]
-  %.01418.i.i.i = phi ptr [ %i.bp, %.lr.ph.i.i.i ], [ %i.bb, %.lr.ph.i.i.i.prol.loopexit ] ; 5 uses
+  %.pn20.i.i.i = phi ptr [ %.0.i.i.i.3, %.lr.ph.i.i.i ], [ %.pn20.i.i.i.unr, %.lr.ph.i.i.i.prol.loopexit ] ; 4 uses
+  %.01319.i.i.i = phi i64 [ %i.bq, %.lr.ph.i.i.i ], [ %.01319.i.i.i.unr, %.lr.ph.i.i.i.prol.loopexit ]
+  %.01418.i.i.i = phi ptr [ %i.bp, %.lr.ph.i.i.i ], [ %.01418.i.i.i.unr, %.lr.ph.i.i.i.prol.loopexit ] ; 5 uses
   %.0.i.i.i = getelementptr i8, ptr %.pn20.i.i.i, i64 4
   %i.be = load i32, ptr %.01418.i.i.i, align 4
   %i.bf = tail call i32 @llvm.bswap.i32(i32 %i.be)
@@ -448,7 +456,7 @@ bb.k:                                             ; preds = %xdr_encode_bitmap4.
 
 xdr_stream_encode_opaque_inline.exit.i:           ; preds = %bb.k, %xdr_encode_bitmap4.exit.i
   %storemerge.i.i = phi ptr [ %i.bx, %bb.k ], [ null, %xdr_encode_bitmap4.exit.i ] ; 4 uses
-  %i.by = and i32 %10, 1048576
+  %i.by = and i32 %11, 1048576
   %.not.i29 = icmp eq i32 %i.by, 0
   br i1 %.not.i29, label %bb.m, label %bb.l
 
@@ -468,7 +476,7 @@ bb.l:                                             ; preds = %xdr_stream_encode_o
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.l, %xdr_stream_encode_opaque_inline.exit.i
-  %i.ci = phi i32 [ %10, %xdr_stream_encode_opaque_inline.exit.i ], [ %.pre.i, %bb.l ]
+  %i.ci = phi i32 [ %11, %xdr_stream_encode_opaque_inline.exit.i ], [ %.pre.i, %bb.l ]
   %.016.i = phi ptr [ %storemerge.i.i, %xdr_stream_encode_opaque_inline.exit.i ], [ %i.ch, %bb.l ] ; 2 uses
   %i.cj = and i32 %i.ci, 2097152
   %.not12.i = icmp eq i32 %i.cj, 0

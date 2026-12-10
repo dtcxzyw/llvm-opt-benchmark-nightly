@@ -204,19 +204,21 @@ bb.d:                                             ; preds = %bb.b
   br i1 %.not3440.i, label %.preheader35.i23, label %.lr.ph.i
 
 .preheader.i:                                     ; preds = %bb.d
-  %.pre46.i33.pre69 = load i8, ptr %i.f, align 1, !tbaa !27 ; 2 uses
+  %.pre46.i33.pre69 = load i8, ptr %i.f, align 1, !tbaa !27 ; 3 uses
   br i1 %.not3440.i, label %.preheader.i31, label %.lr.ph43.i
 
 .lr.ph43.i:                                       ; preds = %.preheader.i, %.lr.ph43.i
   %.2 = phi ptr [ %.3, %.lr.ph43.i ], [ undef, %.preheader.i ]
+  %1 = phi i8 [ %2, %.lr.ph43.i ], [ %.pre46.i33.pre69, %.preheader.i ] ; 2 uses
   %.042.i = phi i32 [ %.1.i, %.lr.ph43.i ], [ 0, %.preheader.i ] ; 2 uses
   %.02541.i = phi ptr [ %i.q, %.lr.ph43.i ], [ @phpdbg_prompt_commands, %.preheader.i ] ; 3 uses
   %i.k = getelementptr inbounds nuw i8, ptr %.02541.i, i64 32
   %i.l = load i8, ptr %i.k, align 8, !tbaa !22
-  %i.m = icmp eq i8 %i.l, %.pre46.i33.pre69       ; 2 uses
+  %i.m = icmp eq i8 %i.l, %1                      ; 2 uses
   %i.n = icmp eq i32 %.042.i, 0
-  %i.o = select i1 %i.m, i1 %i.n, i1 false
+  %i.o = select i1 %i.m, i1 %i.n, i1 false        ; 2 uses
   %.3 = select i1 %i.o, ptr %.02541.i, ptr %.2    ; 2 uses
+  %2 = select i1 %i.o, i8 %.pre46.i33.pre69, i8 %1
   %i.p = zext i1 %i.m to i32
   %.1.i = add i32 %.042.i, %i.p                   ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %.02541.i, i64 80 ; 2 uses

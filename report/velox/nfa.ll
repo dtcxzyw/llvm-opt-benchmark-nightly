@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.b, %.backedge133
   br label %.outer
 
 .outer:                                           ; preds = %.outer.backedge, %bb.c
-  %.sroa.066.0.ph = phi i32 [ %.sroa.066.0.copyload, %bb.c ], [ %.sroa.066.0.ph.be, %.outer.backedge ] ; 9 uses
+  %.sroa.066.0.ph = phi i32 [ %.sroa.066.0.copyload, %bb.c ], [ %.sroa.066.0.ph.be, %.outer.backedge ] ; 11 uses
   %.sroa.17.0.ph = phi ptr [ %.sroa.17.0.copyload, %bb.c ], [ null, %.outer.backedge ] ; 3 uses
   %.1102.ph = phi i32 [ %i.r, %bb.c ], [ %.1102.ph.be, %.outer.backedge ] ; 19 uses
   %.1.ph = phi ptr [ %.0159, %bb.c ], [ %.1.ph.be, %.outer.backedge ] ; 5 uses
@@ -321,6 +321,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   %i.bm = phi i32 [ %i.ax, %bb.i ], [ %.pre199, %bb.h ]
   %i.bn = and i32 %i.bm, 8
   %.not115.peel = icmp eq i32 %i.bn, 0
+  %9 = add nsw i32 %.sroa.066.0.ph, 1
   br i1 %.not115.peel, label %.backedge.peel, label %.backedge133
 
 bb.k:                                             ; preds = %bb.i
@@ -335,6 +336,7 @@ bb.k:                                             ; preds = %bb.i
 
 .split129.peel:                                   ; preds = %bb.k
   %i.bt = zext nneg i16 %i.br to i32
+  %10 = add nsw i32 %.sroa.066.0.ph, %i.bt
   br label %.backedge.peel
 
 .split126.peel:                                   ; preds = %_ZN3re211SparseArrayIPNS_3NFA6ThreadEE7set_newEiRKS3_.exit.peel
@@ -342,19 +344,19 @@ bb.k:                                             ; preds = %bb.i
   %i.bv = add nsw i32 %i.bu, 1
   store i32 %i.bv, ptr %.2.peel, align 8, !tbaa !123
   store ptr %.2.peel, ptr %i.as, align 8, !tbaa !126
+  %11 = add nsw i32 %.sroa.066.0.ph, 1
   br label %.backedge.peel
 
-.backedge.peel:                                   ; preds = %bb.j, %.split126.peel, %.split129.peel
-  %.sink = phi i32 [ 1, %.split126.peel ], [ %i.bt, %.split129.peel ], [ 1, %bb.j ]
-  %9 = add nsw i32 %.sroa.066.0.ph, %.sink        ; 2 uses
-  %i.bw = icmp eq i32 %9, 0
+.backedge.peel:                                   ; preds = %.split126.peel, %.split129.peel, %bb.j
+  %.sink = phi i32 [ %9, %bb.j ], [ %10, %.split129.peel ], [ %11, %.split126.peel ] ; 2 uses
+  %i.bw = icmp eq i32 %.sink, 0
   br i1 %i.bw, label %_ZN3re23NFA6DecrefEPNS0_6ThreadE.exit..backedge133.loopexit_crit_edge, label %.lr.ph, !llvm.loop !173
 
 .lr.ph:                                           ; preds = %.backedge.peel
   br label %bb.l, !llvm.loop !173
 
 bb.l:                                             ; preds = %.lr.ph, %.backedge
-  %.sroa.066.0289 = phi i32 [ %9, %.lr.ph ], [ %10, %.backedge ] ; 8 uses
+  %.sroa.066.0289 = phi i32 [ %.sink, %.lr.ph ], [ %.sroa.066.0.be, %.backedge ] ; 10 uses
   %i.bx = load ptr, ptr %i.g, align 8, !tbaa !124 ; 5 uses
   %.not.i.i = icmp ne ptr %i.bx, null
   %i.by = load i32, ptr %i.f, align 8
@@ -470,13 +472,8 @@ bb.q:                                             ; preds = %bb.p, %bb.o
   %i.dd = add nsw i32 %i.dc, 1
   store i32 %i.dd, ptr %.2.peel, align 8, !tbaa !123
   store ptr %.2.peel, ptr %i.cq, align 8, !tbaa !126
+  %12 = add nsw i32 %.sroa.066.0289, 1
   br label %.backedge
-
-.backedge:                                        ; preds = %bb.ad, %.split126, %.split129.a
-  %.sink255 = phi i32 [ 1, %.split126 ], [ %i.fs, %.split129.a ], [ 1, %bb.ad ]
-  %10 = add nsw i32 %.sroa.066.0289, %.sink255    ; 2 uses
-  %11 = icmp eq i32 %10, 0
-  br i1 %11, label %_ZN3re23NFA6DecrefEPNS0_6ThreadE.exit..backedge133.loopexit_crit_edge, label %bb.l, !llvm.loop !174
 
 .loopexit:                                        ; preds = %_ZN3re211SparseArrayIPNS_3NFA6ThreadEE7set_newEiRKS3_.exit, %_ZN3re211SparseArrayIPNS_3NFA6ThreadEE7set_newEiRKS3_.exit.peel
   %.sroa.066.0.lcssa171 = phi i32 [ %.sroa.066.0.ph, %_ZN3re211SparseArrayIPNS_3NFA6ThreadEE7set_newEiRKS3_.exit.peel ], [ %.sroa.066.0289, %_ZN3re211SparseArrayIPNS_3NFA6ThreadEE7set_newEiRKS3_.exit ]
@@ -555,17 +552,17 @@ bb.x:                                             ; preds = %bb.w
 
 bb.y:                                             ; preds = %bb.w
   call void @_ZNSt5dequeIN3re23NFA6ThreadESaIS2_EE16_M_push_back_auxIJEEEvDpOT_(ptr noundef nonnull align 8 dereferenceable(80) %i.o)
-  %.pre.i = load ptr, ptr %i.m, align 8, !tbaa !135, !noalias !182
+  %.pre.i = load ptr, ptr %i.m, align 8, !tbaa !135, !noalias !181
   br label %_ZNSt5dequeIN3re23NFA6ThreadESaIS2_EE12emplace_backIJEEERS2_DpOT_.exit.i
 
 _ZNSt5dequeIN3re23NFA6ThreadESaIS2_EE12emplace_backIJEEERS2_DpOT_.exit.i: ; preds = %bb.y, %bb.x
   %i.ec = phi ptr [ %.pre.i, %bb.y ], [ %i.eb, %bb.x ] ; 2 uses
-  %i.ed = load ptr, ptr %i.p, align 8, !tbaa !150, !noalias !183
+  %i.ed = load ptr, ptr %i.p, align 8, !tbaa !150, !noalias !182
   %i.ee = icmp eq ptr %i.ec, %i.ed
   br i1 %i.ee, label %bb.z, label %_ZNSt5dequeIN3re23NFA6ThreadESaIS2_EE4backEv.exit.i
 
 bb.z:                                             ; preds = %_ZNSt5dequeIN3re23NFA6ThreadESaIS2_EE12emplace_backIJEEERS2_DpOT_.exit.i
-  %i.ef = load ptr, ptr %i.q, align 8, !tbaa !136, !noalias !182
+  %i.ef = load ptr, ptr %i.q, align 8, !tbaa !136, !noalias !181
   %i.eg = getelementptr inbounds i8, ptr %i.ef, i64 -8
   %i.eh = load ptr, ptr %i.eg, align 8, !tbaa !126
   %i.ei = getelementptr inbounds nuw i8, ptr %i.eh, i64 512
@@ -630,6 +627,7 @@ bb.ab:                                            ; preds = %bb.aa
 
 .split129.a:                                      ; preds = %bb.ab
   %i.fs = zext nneg i16 %i.fq to i32
+  %13 = add nsw i32 %.sroa.066.0289, %i.fs
   br label %.backedge
 
 bb.ac:                                            ; preds = %_ZN3re211SparseArrayIPNS_3NFA6ThreadEE7set_newEiRKS3_.exit
@@ -644,7 +642,13 @@ bb.ad:                                            ; preds = %bb.aa, %bb.ac
   %i.fv = phi i32 [ %i.cv, %bb.aa ], [ %.pre206, %bb.ac ]
   %i.fw = and i32 %i.fv, 8
   %.not115 = icmp eq i32 %i.fw, 0
+  %14 = add nsw i32 %.sroa.066.0289, 1
   br i1 %.not115, label %.backedge, label %.backedge133
+
+.backedge:                                        ; preds = %bb.ad, %.split126, %.split129.a
+  %.sroa.066.0.be = phi i32 [ %14, %bb.ad ], [ %13, %.split129.a ], [ %12, %.split126 ] ; 2 uses
+  %15 = icmp eq i32 %.sroa.066.0.be, 0
+  br i1 %15, label %_ZN3re23NFA6DecrefEPNS0_6ThreadE.exit..backedge133.loopexit_crit_edge, label %bb.l, !llvm.loop !178
 
 .loopexit186:                                     ; preds = %_ZN3re211SparseArrayIPNS_3NFA6ThreadEE7set_newEiRKS3_.exit, %_ZN3re211SparseArrayIPNS_3NFA6ThreadEE7set_newEiRKS3_.exit.peel
   %.sroa.066.0.lcssa173 = phi i32 [ %.sroa.066.0.ph, %_ZN3re211SparseArrayIPNS_3NFA6ThreadEE7set_newEiRKS3_.exit.peel ], [ %.sroa.066.0289, %_ZN3re211SparseArrayIPNS_3NFA6ThreadEE7set_newEiRKS3_.exit ]
@@ -675,9 +679,9 @@ bb.af:                                            ; preds = %bb.ae, %.loopexit18
   br i1 %.not114, label %.outer.backedge, label %.backedge133
 
 .outer.backedge:                                  ; preds = %bb.af, %bb.t, %_ZN3re23NFA11AllocThreadEv.exit, %.loopexit, %bb.r
-  %i.gh = phi ptr [ %.lcssa166, %.loopexit ], [ %.lcssa167, %bb.t ], [ %.lcssa166, %bb.r ], [ %.lcssa167, %_ZN3re23NFA11AllocThreadEv.exit ], [ %.lcssa168, %bb.af ]
-  %.1102.ph.be = phi i32 [ %.1102.ph, %.loopexit ], [ %.3104, %bb.t ], [ %i.dg, %bb.r ], [ %i.ds, %_ZN3re23NFA11AllocThreadEv.exit ], [ %.5106, %bb.af ]
-  %.1.ph.be = phi ptr [ %.2.peel, %.loopexit ], [ %.2.peel, %bb.t ], [ %.2.peel, %bb.r ], [ %.0.i121, %_ZN3re23NFA11AllocThreadEv.exit ], [ %.2.peel, %bb.af ]
+  %i.gh = phi ptr [ %.lcssa167, %bb.t ], [ %.lcssa166, %.loopexit ], [ %.lcssa166, %bb.r ], [ %.lcssa167, %_ZN3re23NFA11AllocThreadEv.exit ], [ %.lcssa168, %bb.af ]
+  %.1102.ph.be = phi i32 [ %.3104, %bb.t ], [ %.1102.ph, %.loopexit ], [ %i.dg, %bb.r ], [ %i.ds, %_ZN3re23NFA11AllocThreadEv.exit ], [ %.5106, %bb.af ]
+  %.1.ph.be = phi ptr [ %.2.peel, %bb.t ], [ %.2.peel, %.loopexit ], [ %.2.peel, %bb.r ], [ %.0.i121, %_ZN3re23NFA11AllocThreadEv.exit ], [ %.2.peel, %bb.af ]
   %.sroa.066.0.ph.be.in = load i32, ptr %i.gh, align 4, !tbaa !145
   %.sroa.066.0.ph.be = lshr i32 %.sroa.066.0.ph.be.in, 4
   br label %.outer
@@ -686,7 +690,7 @@ _ZN3re23NFA6DecrefEPNS0_6ThreadE.exit..backedge133.loopexit_crit_edge: ; preds =
   br label %.backedge133, !llvm.loop !173
 
 .backedge133:                                     ; preds = %bb.af, %_ZN3re23NFA6DecrefEPNS0_6ThreadE.exit.peel, %_ZNK3re211SparseArrayIPNS_3NFA6ThreadEE9has_indexEi.exit.peel, %_ZN3re211SparseArrayIPNS_3NFA6ThreadEE7set_newEiRKS3_.exit.peel, %bb.j, %bb.k, %bb.ad, %bb.ab, %_ZN3re211SparseArrayIPNS_3NFA6ThreadEE7set_newEiRKS3_.exit, %_ZN3re23NFA6DecrefEPNS0_6ThreadE.exit..backedge133.loopexit_crit_edge, %_ZN4absl12lts_2024011612log_internal10LogMessagelsILi17EEERS2_RAT__Kc.exit
-  %.0101.be = phi i32 [ %.1102.ph, %_ZN4absl12lts_2024011612log_internal10LogMessagelsILi17EEERS2_RAT__Kc.exit ], [ %.1102.ph, %_ZN3re23NFA6DecrefEPNS0_6ThreadE.exit..backedge133.loopexit_crit_edge ], [ %.1102.ph, %bb.ad ], [ %.1102.ph, %_ZN3re211SparseArrayIPNS_3NFA6ThreadEE7set_newEiRKS3_.exit ], [ %.1102.ph, %bb.ab ], [ %.1102.ph, %_ZN3re211SparseArrayIPNS_3NFA6ThreadEE7set_newEiRKS3_.exit.peel ], [ %.1102.ph, %bb.j ], [ %.1102.ph, %bb.k ], [ %.5106, %bb.af ], [ %.1102.ph, %_ZN3re23NFA6DecrefEPNS0_6ThreadE.exit.peel ], [ %.1102.ph, %_ZNK3re211SparseArrayIPNS_3NFA6ThreadEE9has_indexEi.exit.peel ] ; 2 uses
+  %.0101.be = phi i32 [ %.1102.ph, %_ZN3re23NFA6DecrefEPNS0_6ThreadE.exit..backedge133.loopexit_crit_edge ], [ %.1102.ph, %_ZN4absl12lts_2024011612log_internal10LogMessagelsILi17EEERS2_RAT__Kc.exit ], [ %.1102.ph, %bb.ad ], [ %.1102.ph, %_ZN3re211SparseArrayIPNS_3NFA6ThreadEE7set_newEiRKS3_.exit ], [ %.1102.ph, %bb.ab ], [ %.1102.ph, %_ZN3re211SparseArrayIPNS_3NFA6ThreadEE7set_newEiRKS3_.exit.peel ], [ %.1102.ph, %bb.j ], [ %.1102.ph, %bb.k ], [ %.5106, %bb.af ], [ %.1102.ph, %_ZN3re23NFA6DecrefEPNS0_6ThreadE.exit.peel ], [ %.1102.ph, %_ZNK3re211SparseArrayIPNS_3NFA6ThreadEE9has_indexEi.exit.peel ] ; 2 uses
   %i.gi = icmp sgt i32 %.0101.be, 0
   br i1 %i.gi, label %bb.c, label %.loopexit132
 
@@ -1089,16 +1093,16 @@ attributes #24 = { noreturn nounwind }
 !171 = !{!167}
 !172 = !{!169}
 !173 = distinct !{!173, !132}
-!174 = distinct !{!174, !181}
-!175 = distinct !{!175, i1 true, !"_ZNSt5dequeIN3re23NFA6ThreadESaIS2_EE3endEv"}
-!176 = distinct !{!176, !175, !"_ZNSt5dequeIN3re23NFA6ThreadESaIS2_EE3endEv: argument 0"}
-!177 = distinct !{!177, i1 true, !"_ZNSt5dequeIN3re23NFA6ThreadESaIS2_EE3endEv"}
-!178 = distinct !{!178, !177, !"_ZNSt5dequeIN3re23NFA6ThreadESaIS2_EE3endEv: argument 0"}
+!174 = distinct !{!174, i1 true, !"_ZNSt5dequeIN3re23NFA6ThreadESaIS2_EE3endEv"}
+!175 = distinct !{!175, !174, !"_ZNSt5dequeIN3re23NFA6ThreadESaIS2_EE3endEv: argument 0"}
+!176 = distinct !{!176, i1 true, !"_ZNSt5dequeIN3re23NFA6ThreadESaIS2_EE3endEv"}
+!177 = distinct !{!177, !176, !"_ZNSt5dequeIN3re23NFA6ThreadESaIS2_EE3endEv: argument 0"}
+!178 = distinct !{!178, !183}
 !179 = !{i64 4509353551009848399}
 !180 = !{!141, !66, i64 8}
-!181 = !{!"llvm.loop.peeled.count", i32 1}
-!182 = !{!176}
-!183 = !{!178}
+!181 = !{!175}
+!182 = !{!177}
+!183 = !{!"llvm.loop.peeled.count", i32 1}
 !184 = !{i64 -3963030154439069363}
 !185 = !{!"p1 _ZTSN4absl12lts_2024011612log_internal10LogMessage14LogMessageDataE", !27, i64 0}
 !186 = !{!185, !185, i64 0}

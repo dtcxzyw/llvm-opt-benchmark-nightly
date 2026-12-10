@@ -204,11 +204,11 @@ bb.aa:                                            ; preds = %.thread124.i
 bb.ab:                                            ; preds = %._crit_edge.i, %.thread124.i
   %i.bo = phi i32 [ %.pre.i, %._crit_edge.i ], [ %i.bl, %.thread124.i ] ; 7 uses
   %i.bp = and i32 %i.bo, 262144
-  %.not109.i = icmp ne i32 %i.bp, 0
+  %.not109.i = icmp eq i32 %i.bp, 0               ; 2 uses
   %i.bq = and i32 %i.bo, 196608
-  %or.cond141.i = icmp ne i32 %i.bq, 0
-  %or.cond170.not.i = and i1 %.not109.i, %or.cond141.i ; 3 uses
-  %spec.select = select i1 %or.cond170.not.i, i64 2, i64 1
+  %or.cond141.i = icmp eq i32 %i.bq, 0            ; 2 uses
+  %1 = or i1 %.not109.i, %or.cond141.i            ; 2 uses
+  %spec.select = select i1 %1, i64 1, i64 2
   %i.br = and i32 %i.bo, 256
   %.not112.i = icmp eq i32 %i.br, 0
   br i1 %.not112.i, label %bb.ac, label %bb.ad
@@ -248,7 +248,7 @@ bb.ae:                                            ; preds = %.preheader145.i
   %i.bz = phi i32 [ %.pre, %.loopexit146.loopexit.i.a ], [ %i.bo, %bb.ad ], [ %i.bo, %bb.ac ] ; 3 uses
   %.pre165.i = phi i8 [ %.pre165.i.pre, %.loopexit146.loopexit.i.a ], [ 0, %bb.ad ], [ 0, %bb.ac ]
   %.pre164.i = phi i8 [ %.pre164.pre.i, %.loopexit146.loopexit.i.a ], [ 0, %bb.ad ], [ %i.bs, %bb.ac ] ; 2 uses
-  %i.ca = select i1 %or.cond170.not.i, i8 %.pre165.i, i8 %.pre164.i
+  %i.ca = select i1 %1, i8 %.pre164.i, i8 %.pre165.i
   %i.cb = tail call ptr @object_dynamic_cast_assert(ptr noundef nonnull %0, ptr noundef nonnull @.str, ptr noundef nonnull @.str.5, i32 noundef 140, ptr noundef nonnull @__func__.XILINX_SPIPS) #12
   %i.cc = getelementptr inbounds nuw i8, ptr %i.cb, i64 1400
   %i.cd = load ptr, ptr %i.cc, align 8
@@ -267,12 +267,13 @@ bb.ae:                                            ; preds = %.preheader145.i
   %i.cp = trunc i32 %i.co to i8                   ; 2 uses
   store i8 %i.cp, ptr %i.v, align 1
   %i.cq = load i32, ptr %i.b, align 4             ; 3 uses
-  %1 = icmp ugt i32 %i.cq, 1
+  %2 = icmp ult i32 %i.cq, 2
   %i.cr = and i32 %i.bz, 49152
-  %2 = icmp eq i32 %i.cr, 49152
-  %or.cond.i = select i1 %1, i1 %2, i1 false
-  %or.cond4.i = and i1 %or.cond170.not.i, %or.cond.i
-  br i1 %or.cond4.i, label %.sink.split.i, label %bb.af
+  %3 = icmp ne i32 %i.cr, 49152
+  %or.cond.i = select i1 %2, i1 true, i1 %3
+  %4 = or i1 %or.cond141.i, %or.cond.i
+  %or.cond4.not.i = or i1 %.not109.i, %4
+  br i1 %or.cond4.not.i, label %bb.af, label %.sink.split.i
 
 bb.af:                                            ; preds = %.loopexit146.i.a
   %.not114.i = icmp eq i32 %i.cq, 0

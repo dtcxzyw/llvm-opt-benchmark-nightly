@@ -205,16 +205,15 @@ bb.p:                                             ; preds = %bb.o
   %i.bo = getelementptr inbounds nuw i8, ptr %i.bg, i64 48
   %i.bp = load i64, ptr %i.bo, align 8, !noalias !244, !noundef !4
   %i.bq = icmp eq i64 %i.bn, %i.bp
-  %or.cond.i.i.i.i.i = and i1 %.lcssa.i.i.i.i.i, %i.bq
-  br i1 %or.cond.i.i.i.i.i, label %2, label %bb.q
-
-2:                                                ; preds = %bb.p
+  %or.cond.i.i.i.i.i = and i1 %.lcssa.i.i.i.i.i, %i.bq ; 3 uses
+  %spec.select.i.i.i.i = select i1 %or.cond.i.i.i.i.i, i64 %.sroa.11.0.copyload.i.i.i.i.i, i64 undef
+  %spec.select18.i.i.i.i = select i1 %or.cond.i.i.i.i.i, i64 %.sroa.8.0.copyload.i.i.i.i.i, i64 undef
   br label %bb.q
 
-bb.q:                                             ; preds = %2, %bb.p, %bb.o, %bb.l, %bb.k
-  %.sroa.8.0.i.i.i.i = phi i64 [ %.sroa.11.0.copyload.i.i.i.i.i, %2 ], [ undef, %bb.p ], [ undef, %bb.o ], [ undef, %bb.l ], [ undef, %bb.k ]
-  %.sroa.7.0.i.i.i.i = phi i64 [ %.sroa.8.0.copyload.i.i.i.i.i, %2 ], [ undef, %bb.p ], [ undef, %bb.o ], [ undef, %bb.l ], [ undef, %bb.k ]
-  %storemerge.i.i.i.i.i = phi i1 [ true, %2 ], [ false, %bb.p ], [ false, %bb.o ], [ false, %bb.l ], [ false, %bb.k ] ; 2 uses
+bb.q:                                             ; preds = %bb.p, %bb.o, %bb.l, %bb.k
+  %.sroa.8.0.i.i.i.i = phi i64 [ undef, %bb.k ], [ %spec.select.i.i.i.i, %bb.p ], [ undef, %bb.o ], [ undef, %bb.l ]
+  %.sroa.7.0.i.i.i.i = phi i64 [ undef, %bb.k ], [ %spec.select18.i.i.i.i, %bb.p ], [ undef, %bb.o ], [ undef, %bb.l ]
+  %storemerge.i.i.i.i.i = phi i1 [ false, %bb.k ], [ %or.cond.i.i.i.i.i, %bb.p ], [ false, %bb.o ], [ false, %bb.l ] ; 2 uses
   invoke void @_RNvXsp_NtCs4wP2HXfJTCR_5alloc3vecINtB5_3VechENtNtNtCsj6eKBz9Db1c_4core3ops4drop4Drop4dropCsdsTQD3x2eOp_3exr(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %i.a)
           to label %bb.s unwind label %bb.r, !noalias !241
 

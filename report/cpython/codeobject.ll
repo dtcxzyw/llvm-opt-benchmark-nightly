@@ -205,13 +205,13 @@ bb.k:                                             ; preds = %bb.g, %bb.h, %bb.i
 
 bb.l:                                             ; preds = %.thread139.i, %.lr.ph.i
   %.062191.i = phi i32 [ 0, %.lr.ph.i ], [ %i.bi, %.thread139.i ] ; 3 uses
-  %.063190.i = phi i32 [ 0, %.lr.ph.i ], [ %.6154.i, %.thread139.i ] ; 9 uses
-  %.sroa.16.0189.i = phi i32 [ 0, %.lr.ph.i ], [ %.sroa.16.3153.i, %.thread139.i ] ; 8 uses
-  %.sroa.14.0188.i = phi i32 [ 0, %.lr.ph.i ], [ %.sroa.14.4152.i, %.thread139.i ] ; 10 uses
-  %.sroa.12.0187.i = phi i32 [ 0, %.lr.ph.i ], [ %.sroa.12.4151.i, %.thread139.i ] ; 10 uses
-  %.sroa.10.0186.i = phi i32 [ 0, %.lr.ph.i ], [ %.sroa.10.4150.i, %.thread139.i ] ; 10 uses
-  %.sroa.8.0185.i = phi i32 [ 0, %.lr.ph.i ], [ %.sroa.8.3149.i, %.thread139.i ] ; 8 uses
-  %.sroa.027.0184.i = phi i32 [ 0, %.lr.ph.i ], [ %.sroa.027.4148.i, %.thread139.i ] ; 7 uses
+  %.063190.i = phi i32 [ 0, %.lr.ph.i ], [ %.6179.i, %.thread139.i ] ; 11 uses
+  %.sroa.16.0189.i = phi i32 [ 0, %.lr.ph.i ], [ %.sroa.16.3178.i, %.thread139.i ] ; 9 uses
+  %.sroa.14.0188.i = phi i32 [ 0, %.lr.ph.i ], [ %.sroa.14.4177.i, %.thread139.i ] ; 11 uses
+  %.sroa.12.0187.i = phi i32 [ 0, %.lr.ph.i ], [ %.sroa.12.4176.i, %.thread139.i ] ; 11 uses
+  %.sroa.10.0186.i = phi i32 [ 0, %.lr.ph.i ], [ %.sroa.10.4175.i, %.thread139.i ] ; 11 uses
+  %.sroa.8.0185.i = phi i32 [ 0, %.lr.ph.i ], [ %.sroa.8.3174.i, %.thread139.i ] ; 9 uses
+  %.sroa.027.0184.i = phi i32 [ 0, %.lr.ph.i ], [ %.sroa.027.4173.i, %.thread139.i ] ; 7 uses
   %i.r = tail call i16 @_Py_GetBaseCodeUnit(ptr noundef %1, i32 noundef %.062191.i) #14 ; 3 uses
   %trunc.i = trunc i16 %i.r to i8
   switch i8 %trunc.i, label %.thread139.i [
@@ -242,8 +242,8 @@ _PyErr_Occurred.exit.i:                           ; preds = %bb.n
   br i1 %.not91.i, label %.thread139.i, label %identify_unbound_names.exit.thread
 
 bb.o:                                             ; preds = %bb.m
-  %i.ab = add i32 %.sroa.027.0184.i, 1            ; 2 uses
-  %i.ac = add i32 %.sroa.16.0189.i, 1             ; 2 uses
+  %i.ab = add i32 %.sroa.027.0184.i, 1            ; 3 uses
+  %i.ac = add i32 %.sroa.16.0189.i, 1             ; 3 uses
   %i.ad = tail call i32 @PySet_Add(ptr noundef nonnull %.032, ptr noundef %i.x) #14
   %i.ae = icmp slt i32 %i.ad, 0
   br i1 %i.ae, label %identify_unbound_names.exit.thread, label %bb.p
@@ -256,17 +256,18 @@ bb.p:                                             ; preds = %bb.o
 bb.q:                                             ; preds = %bb.p
   %.val98.i = load ptr, ptr %i.q, align 8, !tbaa !373 ; 2 uses
   %i.ag = icmp eq ptr %.val98.i, null
-  br i1 %i.ag, label %_PyErr_Occurred.exit102.thread.i, label %_PyErr_Occurred.exit102.i
+  br i1 %i.ag, label %.thread131.i, label %_PyErr_Occurred.exit102.i
+
+.thread131.i:                                     ; preds = %bb.q
+  %7 = add i32 %.063190.i, 1
+  br label %.thread139.i
 
 _PyErr_Occurred.exit102.i:                        ; preds = %bb.q
   %i.ah = getelementptr i8, ptr %.val98.i, i64 8
   %.val.i100.i = load ptr, ptr %i.ah, align 8, !tbaa !235
   %.not90.i = icmp eq ptr %.val.i100.i, null
-  br i1 %.not90.i, label %_PyErr_Occurred.exit102.thread.i, label %identify_unbound_names.exit.thread
-
-_PyErr_Occurred.exit102.thread.i:                 ; preds = %_PyErr_Occurred.exit102.i, %bb.q
-  %7 = add i32 %.063190.i, 1
-  br label %.thread139.i
+  %8 = add i32 %.063190.i, 1
+  br i1 %.not90.i, label %.thread139.i, label %identify_unbound_names.exit.thread
 
 bb.r:                                             ; preds = %bb.l
   %i.ai = lshr i16 %i.r, 9
@@ -291,8 +292,8 @@ _PyErr_Occurred.exit105.i:                        ; preds = %bb.s
   br i1 %.not87.i, label %.thread139.i, label %identify_unbound_names.exit.thread
 
 bb.t:                                             ; preds = %bb.r
-  %i.ar = add i32 %.sroa.027.0184.i, 1            ; 2 uses
-  %i.as = add i32 %.sroa.8.0185.i, 1              ; 2 uses
+  %i.ar = add i32 %.sroa.027.0184.i, 1            ; 3 uses
+  %i.as = add i32 %.sroa.8.0185.i, 1              ; 3 uses
   br i1 %.not79.i, label %bb.w, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
@@ -343,9 +344,9 @@ bb.z:                                             ; preds = %bb.x, %bb.w
   br label %bb.aa
 
 bb.aa:                                            ; preds = %bb.z, %_PyErr_Occurred.exit111.thread.i, %_PyErr_Occurred.exit108.thread.i
-  %.sroa.10.1.i = phi i32 [ %i.aw, %_PyErr_Occurred.exit108.thread.i ], [ %.sroa.10.0186.i, %_PyErr_Occurred.exit111.thread.i ], [ %.sroa.10.0186.i, %bb.z ] ; 2 uses
-  %.sroa.12.1.i = phi i32 [ %.sroa.12.0187.i, %_PyErr_Occurred.exit108.thread.i ], [ %i.ba, %_PyErr_Occurred.exit111.thread.i ], [ %.sroa.12.0187.i, %bb.z ] ; 2 uses
-  %.sroa.14.1.i = phi i32 [ %.sroa.14.0188.i, %_PyErr_Occurred.exit108.thread.i ], [ %.sroa.14.0188.i, %_PyErr_Occurred.exit111.thread.i ], [ %i.bb, %bb.z ] ; 2 uses
+  %.sroa.10.1.i = phi i32 [ %i.aw, %_PyErr_Occurred.exit108.thread.i ], [ %.sroa.10.0186.i, %_PyErr_Occurred.exit111.thread.i ], [ %.sroa.10.0186.i, %bb.z ] ; 3 uses
+  %.sroa.12.1.i = phi i32 [ %.sroa.12.0187.i, %_PyErr_Occurred.exit108.thread.i ], [ %i.ba, %_PyErr_Occurred.exit111.thread.i ], [ %.sroa.12.0187.i, %bb.z ] ; 3 uses
+  %.sroa.14.1.i = phi i32 [ %.sroa.14.0188.i, %_PyErr_Occurred.exit108.thread.i ], [ %.sroa.14.0188.i, %_PyErr_Occurred.exit111.thread.i ], [ %i.bb, %bb.z ] ; 3 uses
   %i.bc = tail call i32 @PySet_Add(ptr noundef nonnull %.0, ptr noundef %i.an) #14
   %i.bd = icmp slt i32 %i.bc, 0
   br i1 %i.bd, label %identify_unbound_names.exit.thread, label %bb.ab
@@ -358,26 +359,27 @@ bb.ab:                                            ; preds = %bb.aa
 bb.ac:                                            ; preds = %bb.ab
   %.val94.i = load ptr, ptr %i.q, align 8, !tbaa !373 ; 2 uses
   %i.bf = icmp eq ptr %.val94.i, null
-  br i1 %i.bf, label %_PyErr_Occurred.exit114.thread.i, label %_PyErr_Occurred.exit114.i
+  br i1 %i.bf, label %.thread159.i, label %_PyErr_Occurred.exit114.i
+
+.thread159.i:                                     ; preds = %bb.ac
+  %9 = add i32 %.063190.i, 1
+  br label %.thread139.i
 
 _PyErr_Occurred.exit114.i:                        ; preds = %bb.ac
   %i.bg = getelementptr i8, ptr %.val94.i, i64 8
   %.val.i112.i = load ptr, ptr %i.bg, align 8, !tbaa !235
   %.not86.i = icmp eq ptr %.val.i112.i, null
-  br i1 %.not86.i, label %_PyErr_Occurred.exit114.thread.i, label %identify_unbound_names.exit.thread
+  %10 = add i32 %.063190.i, 1
+  br i1 %.not86.i, label %.thread139.i, label %identify_unbound_names.exit.thread
 
-_PyErr_Occurred.exit114.thread.i:                 ; preds = %_PyErr_Occurred.exit114.i, %bb.ac
-  %8 = add i32 %.063190.i, 1
-  br label %.thread139.i
-
-.thread139.i:                                     ; preds = %_PyErr_Occurred.exit114.thread.i, %bb.ab, %_PyErr_Occurred.exit105.i, %bb.s, %_PyErr_Occurred.exit102.thread.i, %bb.p, %_PyErr_Occurred.exit.i, %bb.n, %bb.l
-  %.6154.i = phi i32 [ %.063190.i, %bb.l ], [ %7, %_PyErr_Occurred.exit102.thread.i ], [ %8, %_PyErr_Occurred.exit114.thread.i ], [ %.063190.i, %bb.ab ], [ %.063190.i, %bb.p ], [ %.063190.i, %_PyErr_Occurred.exit.i ], [ %.063190.i, %_PyErr_Occurred.exit105.i ], [ %.063190.i, %bb.n ], [ %.063190.i, %bb.s ] ; 2 uses
-  %.sroa.16.3153.i = phi i32 [ %.sroa.16.0189.i, %bb.l ], [ %i.ac, %_PyErr_Occurred.exit102.thread.i ], [ %.sroa.16.0189.i, %_PyErr_Occurred.exit114.thread.i ], [ %.sroa.16.0189.i, %bb.ab ], [ %i.ac, %bb.p ], [ %.sroa.16.0189.i, %_PyErr_Occurred.exit.i ], [ %.sroa.16.0189.i, %_PyErr_Occurred.exit105.i ], [ %.sroa.16.0189.i, %bb.n ], [ %.sroa.16.0189.i, %bb.s ] ; 2 uses
-  %.sroa.14.4152.i = phi i32 [ %.sroa.14.0188.i, %bb.l ], [ %.sroa.14.0188.i, %_PyErr_Occurred.exit102.thread.i ], [ %.sroa.14.1.i, %_PyErr_Occurred.exit114.thread.i ], [ %.sroa.14.1.i, %bb.ab ], [ %.sroa.14.0188.i, %bb.p ], [ %.sroa.14.0188.i, %_PyErr_Occurred.exit.i ], [ %.sroa.14.0188.i, %_PyErr_Occurred.exit105.i ], [ %.sroa.14.0188.i, %bb.n ], [ %.sroa.14.0188.i, %bb.s ] ; 2 uses
-  %.sroa.12.4151.i = phi i32 [ %.sroa.12.0187.i, %bb.l ], [ %.sroa.12.0187.i, %_PyErr_Occurred.exit102.thread.i ], [ %.sroa.12.1.i, %_PyErr_Occurred.exit114.thread.i ], [ %.sroa.12.1.i, %bb.ab ], [ %.sroa.12.0187.i, %bb.p ], [ %.sroa.12.0187.i, %_PyErr_Occurred.exit.i ], [ %.sroa.12.0187.i, %_PyErr_Occurred.exit105.i ], [ %.sroa.12.0187.i, %bb.n ], [ %.sroa.12.0187.i, %bb.s ] ; 2 uses
-  %.sroa.10.4150.i = phi i32 [ %.sroa.10.0186.i, %bb.l ], [ %.sroa.10.0186.i, %_PyErr_Occurred.exit102.thread.i ], [ %.sroa.10.1.i, %_PyErr_Occurred.exit114.thread.i ], [ %.sroa.10.1.i, %bb.ab ], [ %.sroa.10.0186.i, %bb.p ], [ %.sroa.10.0186.i, %_PyErr_Occurred.exit.i ], [ %.sroa.10.0186.i, %_PyErr_Occurred.exit105.i ], [ %.sroa.10.0186.i, %bb.n ], [ %.sroa.10.0186.i, %bb.s ] ; 2 uses
-  %.sroa.8.3149.i = phi i32 [ %.sroa.8.0185.i, %bb.l ], [ %.sroa.8.0185.i, %_PyErr_Occurred.exit102.thread.i ], [ %i.as, %_PyErr_Occurred.exit114.thread.i ], [ %i.as, %bb.ab ], [ %.sroa.8.0185.i, %bb.p ], [ %.sroa.8.0185.i, %_PyErr_Occurred.exit.i ], [ %.sroa.8.0185.i, %_PyErr_Occurred.exit105.i ], [ %.sroa.8.0185.i, %bb.n ], [ %.sroa.8.0185.i, %bb.s ] ; 2 uses
-  %.sroa.027.4148.i = phi i32 [ %.sroa.027.0184.i, %bb.l ], [ %i.ab, %_PyErr_Occurred.exit102.thread.i ], [ %i.ar, %_PyErr_Occurred.exit114.thread.i ], [ %i.ar, %bb.ab ], [ %i.ab, %bb.p ], [ %.sroa.027.0184.i, %_PyErr_Occurred.exit.i ], [ %.sroa.027.0184.i, %_PyErr_Occurred.exit105.i ], [ %.sroa.027.0184.i, %bb.n ], [ %.sroa.027.0184.i, %bb.s ] ; 2 uses
+.thread139.i:                                     ; preds = %_PyErr_Occurred.exit114.i, %.thread159.i, %bb.ab, %_PyErr_Occurred.exit105.i, %bb.s, %_PyErr_Occurred.exit102.i, %.thread131.i, %bb.p, %_PyErr_Occurred.exit.i, %bb.n, %bb.l
+  %.6179.i = phi i32 [ %.063190.i, %bb.s ], [ %.063190.i, %bb.n ], [ %8, %_PyErr_Occurred.exit102.i ], [ %10, %_PyErr_Occurred.exit114.i ], [ %.063190.i, %bb.l ], [ %9, %.thread159.i ], [ %7, %.thread131.i ], [ %.063190.i, %bb.p ], [ %.063190.i, %bb.ab ], [ %.063190.i, %_PyErr_Occurred.exit105.i ], [ %.063190.i, %_PyErr_Occurred.exit.i ] ; 2 uses
+  %.sroa.16.3178.i = phi i32 [ %.sroa.16.0189.i, %bb.s ], [ %.sroa.16.0189.i, %bb.n ], [ %i.ac, %_PyErr_Occurred.exit102.i ], [ %.sroa.16.0189.i, %_PyErr_Occurred.exit114.i ], [ %.sroa.16.0189.i, %bb.l ], [ %.sroa.16.0189.i, %.thread159.i ], [ %i.ac, %.thread131.i ], [ %i.ac, %bb.p ], [ %.sroa.16.0189.i, %bb.ab ], [ %.sroa.16.0189.i, %_PyErr_Occurred.exit105.i ], [ %.sroa.16.0189.i, %_PyErr_Occurred.exit.i ] ; 2 uses
+  %.sroa.14.4177.i = phi i32 [ %.sroa.14.0188.i, %bb.s ], [ %.sroa.14.0188.i, %bb.n ], [ %.sroa.14.0188.i, %_PyErr_Occurred.exit102.i ], [ %.sroa.14.1.i, %_PyErr_Occurred.exit114.i ], [ %.sroa.14.0188.i, %bb.l ], [ %.sroa.14.1.i, %.thread159.i ], [ %.sroa.14.0188.i, %.thread131.i ], [ %.sroa.14.0188.i, %bb.p ], [ %.sroa.14.1.i, %bb.ab ], [ %.sroa.14.0188.i, %_PyErr_Occurred.exit105.i ], [ %.sroa.14.0188.i, %_PyErr_Occurred.exit.i ] ; 2 uses
+  %.sroa.12.4176.i = phi i32 [ %.sroa.12.0187.i, %bb.s ], [ %.sroa.12.0187.i, %bb.n ], [ %.sroa.12.0187.i, %_PyErr_Occurred.exit102.i ], [ %.sroa.12.1.i, %_PyErr_Occurred.exit114.i ], [ %.sroa.12.0187.i, %bb.l ], [ %.sroa.12.1.i, %.thread159.i ], [ %.sroa.12.0187.i, %.thread131.i ], [ %.sroa.12.0187.i, %bb.p ], [ %.sroa.12.1.i, %bb.ab ], [ %.sroa.12.0187.i, %_PyErr_Occurred.exit105.i ], [ %.sroa.12.0187.i, %_PyErr_Occurred.exit.i ] ; 2 uses
+  %.sroa.10.4175.i = phi i32 [ %.sroa.10.0186.i, %bb.s ], [ %.sroa.10.0186.i, %bb.n ], [ %.sroa.10.0186.i, %_PyErr_Occurred.exit102.i ], [ %.sroa.10.1.i, %_PyErr_Occurred.exit114.i ], [ %.sroa.10.0186.i, %bb.l ], [ %.sroa.10.1.i, %.thread159.i ], [ %.sroa.10.0186.i, %.thread131.i ], [ %.sroa.10.0186.i, %bb.p ], [ %.sroa.10.1.i, %bb.ab ], [ %.sroa.10.0186.i, %_PyErr_Occurred.exit105.i ], [ %.sroa.10.0186.i, %_PyErr_Occurred.exit.i ] ; 2 uses
+  %.sroa.8.3174.i = phi i32 [ %.sroa.8.0185.i, %bb.s ], [ %.sroa.8.0185.i, %bb.n ], [ %.sroa.8.0185.i, %_PyErr_Occurred.exit102.i ], [ %i.as, %_PyErr_Occurred.exit114.i ], [ %.sroa.8.0185.i, %bb.l ], [ %i.as, %.thread159.i ], [ %.sroa.8.0185.i, %.thread131.i ], [ %.sroa.8.0185.i, %bb.p ], [ %i.as, %bb.ab ], [ %.sroa.8.0185.i, %_PyErr_Occurred.exit105.i ], [ %.sroa.8.0185.i, %_PyErr_Occurred.exit.i ] ; 2 uses
+  %.sroa.027.4173.i = phi i32 [ %.sroa.027.0184.i, %bb.s ], [ %.sroa.027.0184.i, %bb.n ], [ %i.ab, %_PyErr_Occurred.exit102.i ], [ %i.ar, %_PyErr_Occurred.exit114.i ], [ %.sroa.027.0184.i, %bb.l ], [ %i.ar, %.thread159.i ], [ %i.ab, %.thread131.i ], [ %i.ab, %bb.p ], [ %i.ar, %bb.ab ], [ %.sroa.027.0184.i, %_PyErr_Occurred.exit105.i ], [ %.sroa.027.0184.i, %_PyErr_Occurred.exit.i ] ; 2 uses
   %i.bh = tail call i32 @_PyInstruction_GetLength(ptr noundef %1, i32 noundef %.062191.i) #14
   %i.bi = add i32 %i.bh, %.062191.i               ; 2 uses
   %i.bj = sext i32 %i.bi to i64
@@ -385,13 +387,13 @@ _PyErr_Occurred.exit114.thread.i:                 ; preds = %_PyErr_Occurred.exi
   br i1 %.not92.i, label %bb.l, label %identify_unbound_names.exit, !llvm.loop !371
 
 identify_unbound_names.exit:                      ; preds = %.thread139.i, %bb.k
-  %.sroa.0.0 = phi i32 [ 0, %bb.k ], [ %.sroa.027.4148.i, %.thread139.i ]
-  %.sroa.5.0 = phi i32 [ 0, %bb.k ], [ %.sroa.8.3149.i, %.thread139.i ]
-  %.sroa.6.0 = phi i32 [ 0, %bb.k ], [ %.sroa.10.4150.i, %.thread139.i ]
-  %.sroa.7.0 = phi i32 [ 0, %bb.k ], [ %.sroa.12.4151.i, %.thread139.i ]
-  %.sroa.8.0 = phi i32 [ 0, %bb.k ], [ %.sroa.14.4152.i, %.thread139.i ]
-  %.sroa.9.0 = phi i32 [ 0, %bb.k ], [ %.sroa.16.3153.i, %.thread139.i ]
-  %.052 = phi i32 [ 0, %bb.k ], [ %.6154.i, %.thread139.i ] ; 2 uses
+  %.sroa.0.0 = phi i32 [ 0, %bb.k ], [ %.sroa.027.4173.i, %.thread139.i ]
+  %.sroa.5.0 = phi i32 [ 0, %bb.k ], [ %.sroa.8.3174.i, %.thread139.i ]
+  %.sroa.6.0 = phi i32 [ 0, %bb.k ], [ %.sroa.10.4175.i, %.thread139.i ]
+  %.sroa.7.0 = phi i32 [ 0, %bb.k ], [ %.sroa.12.4176.i, %.thread139.i ]
+  %.sroa.8.0 = phi i32 [ 0, %bb.k ], [ %.sroa.14.4177.i, %.thread139.i ]
+  %.sroa.9.0 = phi i32 [ 0, %bb.k ], [ %.sroa.16.3178.i, %.thread139.i ]
+  %.052 = phi i32 [ 0, %bb.k ], [ %.6179.i, %.thread139.i ] ; 2 uses
   %i.bk = getelementptr i8, ptr %2, i64 64        ; 2 uses
   %i.bl = load i32, ptr %i.bk, align 4, !tbaa !374
   %i.bm = add i32 %i.bl, %.052                    ; 2 uses
@@ -414,9 +416,9 @@ identify_unbound_names.exit:                      ; preds = %.thread139.i, %bb.k
   store i32 %i.bp, ptr %2, align 4, !tbaa !375
   br label %identify_unbound_names.exit.thread
 
-identify_unbound_names.exit.thread:               ; preds = %_PyErr_Occurred.exit108.i, %_PyErr_Occurred.exit114.i, %_PyErr_Occurred.exit111.i, %bb.aa, %_PyErr_Occurred.exit102.i, %bb.o, %_PyErr_Occurred.exit.i, %_PyErr_Occurred.exit105.i, %bb.g, %identify_unbound_names.exit, %bb.j
-  %.031 = phi i32 [ -1, %bb.j ], [ -1, %bb.g ], [ 0, %identify_unbound_names.exit ], [ -1, %_PyErr_Occurred.exit105.i ], [ -1, %_PyErr_Occurred.exit.i ], [ -1, %bb.o ], [ -1, %_PyErr_Occurred.exit102.i ], [ -1, %bb.aa ], [ -1, %_PyErr_Occurred.exit111.i ], [ -1, %_PyErr_Occurred.exit114.i ], [ -1, %_PyErr_Occurred.exit108.i ] ; 4 uses
-  %.1 = phi ptr [ null, %bb.j ], [ null, %bb.g ], [ %.028, %identify_unbound_names.exit ], [ %.028, %_PyErr_Occurred.exit105.i ], [ %.028, %_PyErr_Occurred.exit.i ], [ %.028, %bb.o ], [ %.028, %_PyErr_Occurred.exit102.i ], [ %.028, %bb.aa ], [ %.028, %_PyErr_Occurred.exit111.i ], [ %.028, %_PyErr_Occurred.exit114.i ], [ %.028, %_PyErr_Occurred.exit108.i ] ; 4 uses
+identify_unbound_names.exit.thread:               ; preds = %_PyErr_Occurred.exit102.i, %_PyErr_Occurred.exit105.i, %_PyErr_Occurred.exit108.i, %_PyErr_Occurred.exit111.i, %bb.aa, %bb.o, %_PyErr_Occurred.exit.i, %_PyErr_Occurred.exit114.i, %bb.g, %identify_unbound_names.exit, %bb.j
+  %.031 = phi i32 [ -1, %bb.j ], [ -1, %bb.g ], [ 0, %identify_unbound_names.exit ], [ -1, %_PyErr_Occurred.exit114.i ], [ -1, %_PyErr_Occurred.exit.i ], [ -1, %bb.o ], [ -1, %bb.aa ], [ -1, %_PyErr_Occurred.exit111.i ], [ -1, %_PyErr_Occurred.exit108.i ], [ -1, %_PyErr_Occurred.exit105.i ], [ -1, %_PyErr_Occurred.exit102.i ] ; 4 uses
+  %.1 = phi ptr [ null, %bb.j ], [ null, %bb.g ], [ %.028, %identify_unbound_names.exit ], [ %.028, %_PyErr_Occurred.exit114.i ], [ %.028, %_PyErr_Occurred.exit.i ], [ %.028, %bb.o ], [ %.028, %bb.aa ], [ %.028, %_PyErr_Occurred.exit111.i ], [ %.028, %_PyErr_Occurred.exit108.i ], [ %.028, %_PyErr_Occurred.exit105.i ], [ %.028, %_PyErr_Occurred.exit102.i ] ; 4 uses
   %.not.i46 = icmp eq ptr %.029, null
   br i1 %.not.i46, label %Py_XDECREF.exit, label %bb.ad
 

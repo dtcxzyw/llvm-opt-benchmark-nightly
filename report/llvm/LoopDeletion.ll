@@ -204,11 +204,12 @@ bb.ci:                                            ; preds = %_ZNK4llvm7PHINode24
   %.not29.i.i.i = icmp eq ptr %.070.i.i.i, null
   %.not30.i.i.i = icmp eq ptr %.070.i.i.i, %i.va
   %or.cond.i.i.i30 = or i1 %.not29.i.i.i, %.not30.i.i.i
-  br i1 %or.cond.i.i.i30, label %.thread57.i.i.i, label %"_ZZL28canProveExitOnFirstIterationPN4llvm4LoopERNS_13DominatorTreeERNS_8LoopInfoEENK3$_2clERNS_7PHINodeE.exit.thread.i.i"
+  %cond.fr.i.i.i = freeze i1 %or.cond.i.i.i30
+  br i1 %cond.fr.i.i.i, label %.thread57.i.i.i, label %"_ZZL28canProveExitOnFirstIterationPN4llvm4LoopERNS_13DominatorTreeERNS_8LoopInfoEENK3$_2clERNS_7PHINodeE.exit.thread.i.i"
 
 .thread57.i.i.i:                                  ; preds = %bb.cf, %bb.ci, %_ZNK4llvm7PHINode24getIncomingValueForBlockEPKNS_10BasicBlockE.exit40.i.i.i, %bb.ce, %.lr.ph.split.i.i.i
-  %i.vd = phi ptr [ %.pre303.i.i, %_ZNK4llvm7PHINode24getIncomingValueForBlockEPKNS_10BasicBlockE.exit40.i.i.i ], [ %.pre303.i.i, %bb.ci ], [ %i.tb, %.lr.ph.split.i.i.i ], [ %.pre303.i.i, %bb.ce ], [ %.pre303.i.i, %bb.cf ]
-  %.360.i.i.i = phi ptr [ %.070.i.i.i, %_ZNK4llvm7PHINode24getIncomingValueForBlockEPKNS_10BasicBlockE.exit40.i.i.i ], [ %i.va, %bb.ci ], [ %.070.i.i.i, %.lr.ph.split.i.i.i ], [ %.070.i.i.i, %bb.ce ], [ %.070.i.i.i, %bb.cf ] ; 3 uses
+  %i.vd = phi ptr [ %.pre303.i.i, %bb.ci ], [ %.pre303.i.i, %bb.ce ], [ %i.tb, %.lr.ph.split.i.i.i ], [ %.pre303.i.i, %_ZNK4llvm7PHINode24getIncomingValueForBlockEPKNS_10BasicBlockE.exit40.i.i.i ], [ %.pre303.i.i, %bb.cf ]
+  %.360.i.i.i = phi ptr [ %i.va, %bb.ci ], [ %.070.i.i.i, %bb.ce ], [ %.070.i.i.i, %.lr.ph.split.i.i.i ], [ %.070.i.i.i, %_ZNK4llvm7PHINode24getIncomingValueForBlockEPKNS_10BasicBlockE.exit40.i.i.i ], [ %.070.i.i.i, %bb.cf ] ; 3 uses
   %i.ve = getelementptr inbounds nuw i8, ptr %.sroa.046.071.i.i.i, i64 8
   %.sroa.046.0.i.i.i = load ptr, ptr %i.ve, align 8, !tbaa !63 ; 2 uses
   %.not.i126.i.i = icmp eq ptr %.sroa.046.0.i.i.i, null

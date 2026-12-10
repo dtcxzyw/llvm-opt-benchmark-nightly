@@ -204,7 +204,8 @@ bb.l:                                             ; preds = %.loopexit.i, %"_ZN4
   br label %.body
 
 .loopexit:                                        ; preds = %.lr.ph.i.i, %.noexc29, %.noexc
-  br i1 %.not.i, label %bb.n, label %2
+  %spec.select11 = select i1 %.not.i, i64 -9223372036854775808, i64 -9223372036854775807
+  br label %bb.n
 
 bb.m:                                             ; preds = %.noexc28
   %.sroa.613.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 8
@@ -216,10 +217,10 @@ bb.m:                                             ; preds = %.noexc28
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !1008
   br label %bb.n
 
-bb.n:                                             ; preds = %2, %.loopexit, %bb.m
-  %.sroa.6.0 = phi i8 [ %.sroa.72.8.copyload, %bb.m ], [ undef, %.loopexit ], [ 1, %2 ]
-  %.sroa.43.0 = phi ptr [ %.sroa.5.8.copyload, %bb.m ], [ undef, %.loopexit ], [ @_ZN4anki4sync7request17header_and_stream16SYNC_HEADER_NAME17hf5603797f97568d7E, %2 ]
-  %.sroa.01.0 = phi i64 [ %i.u, %bb.m ], [ -9223372036854775808, %.loopexit ], [ -9223372036854775807, %2 ]
+bb.n:                                             ; preds = %.loopexit, %bb.m
+  %.sroa.6.0 = phi i8 [ %.sroa.72.8.copyload, %bb.m ], [ 1, %.loopexit ]
+  %.sroa.43.0 = phi ptr [ %.sroa.5.8.copyload, %bb.m ], [ @_ZN4anki4sync7request17header_and_stream16SYNC_HEADER_NAME17hf5603797f97568d7E, %.loopexit ]
+  %.sroa.01.0 = phi i64 [ %i.u, %bb.m ], [ %spec.select11, %.loopexit ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   store i64 %.sroa.01.0, ptr %0, align 8
   %.sroa.43.0..sroa_idx4 = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -230,9 +231,6 @@ bb.n:                                             ; preds = %2, %.loopexit, %bb.
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(63) %.sroa.7.0..sroa_idx8, ptr noundef nonnull align 1 dereferenceable(63) %.sroa.7, i64 63, i1 false)
   store i8 1, ptr %i.e, align 8
   ret void
-
-2:                                                ; preds = %.loopexit
-  br label %bb.n
 
 .body:                                            ; preds = %bb.l, %bb.k, %bb.d
   %.pn22.pn = phi { ptr, i32 } [ %i.h, %bb.d ], [ %i.ad, %bb.l ], [ %i.ac, %bb.k ]

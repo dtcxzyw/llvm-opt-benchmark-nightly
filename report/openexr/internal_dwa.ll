@@ -205,7 +205,7 @@ bb.bk:                                            ; preds = %.lr.ph602, %bb.bo
   %i.lk = getelementptr inbounds nuw i8, ptr %i.lj, i64 548
   %i.ll = load i32, ptr %i.lk, align 4, !tbaa !42
   %.not472 = icmp eq i32 %i.ll, 1
-  br i1 %.not472, label %bb.bl, label %.thread541
+  br i1 %.not472, label %bb.bl, label %.thread536
 
 bb.bl:                                            ; preds = %bb.bk
   %i.lm = getelementptr inbounds nuw i8, ptr %i.le, i64 4
@@ -215,7 +215,7 @@ bb.bl:                                            ; preds = %bb.bk
   %i.lq = getelementptr inbounds nuw i8, ptr %i.lp, i64 548
   %i.lr = load i32, ptr %i.lq, align 4, !tbaa !42
   %.not473 = icmp eq i32 %i.lr, 1
-  br i1 %.not473, label %bb.bm, label %.thread541
+  br i1 %.not473, label %bb.bm, label %.thread536
 
 bb.bm:                                            ; preds = %bb.bl
   %i.ls = sext i32 %i.lh to i64                   ; 2 uses
@@ -223,7 +223,11 @@ bb.bm:                                            ; preds = %bb.bl
   %i.lu = getelementptr inbounds nuw i8, ptr %i.lt, i64 548
   %i.lv = load i32, ptr %i.lu, align 4, !tbaa !42
   %.not474 = icmp eq i32 %i.lv, 1
-  br i1 %.not474, label %bb.bn, label %.thread541
+  br i1 %.not474, label %bb.bn, label %.thread536
+
+.thread536:                                       ; preds = %bb.bk, %bb.bm, %bb.bl
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #21
+  br label %DwaCompressor_readChannelRules.exit.thread
 
 bb.bn:                                            ; preds = %bb.bm
   %i.lw = shl i64 %.0380597, 1
@@ -261,12 +265,8 @@ bb.bn:                                            ; preds = %bb.bm
   %i.mp = getelementptr inbounds nuw i8, ptr %i.mo, i64 544
   store i32 1, ptr %i.mp, align 32, !tbaa !73
   %.not475 = icmp eq i32 %i.mg, 0
-  br i1 %.not475, label %bb.bo, label %.thread541
-
-.thread541:                                       ; preds = %bb.bn, %bb.bl, %bb.bm, %bb.bk
-  %.12410.ph = phi i32 [ %i.mg, %bb.bn ], [ 23, %bb.bl ], [ 23, %bb.bm ], [ 23, %bb.bk ]
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #21
-  br label %DwaCompressor_readChannelRules.exit.thread
+  br i1 %.not475, label %bb.bo, label %DwaCompressor_readChannelRules.exit.thread
 
 bb.bo:                                            ; preds = %bb.bn
   %i.mq = sub i64 %.0374598, %i.mi                ; 2 uses
@@ -275,7 +275,6 @@ bb.bo:                                            ; preds = %bb.bn
   %i.mt = getelementptr inbounds nuw i8, ptr %.1357600, i64 %i.ms ; 2 uses
   %i.mu = shl i64 %i.mh, 1
   %i.mv = getelementptr inbounds nuw i8, ptr %.1364599, i64 %i.mu ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #21
   %indvars.iv.next659 = add nuw nsw i64 %indvars.iv658, 1 ; 2 uses
   %i.mw = load i32, ptr %i.ju, align 4, !tbaa !78
   %i.mx = sext i32 %i.mw to i64
@@ -627,8 +626,8 @@ bb.cf:                                            ; preds = %bb.bs, %.thread548,
   %.not484 = icmp slt i64 %indvars.iv.next667, %i.sj
   br i1 %.not484, label %bb.bp, label %DwaCompressor_readChannelRules.exit.thread, !llvm.loop !189
 
-DwaCompressor_readChannelRules.exit.thread:       ; preds = %bb.j, %bb.bh, %bb.bu, %bb.bt, %bb.cf, %bb.cc, %.preheader564, %.thread53.i.i, %bb.h, %._crit_edge.thread.i, %bb.g, %._crit_edge.i, %.thread541, %.thread516, %.thread, %bb.ay, %bb.aq, %bb.ar, %bb.ao, %bb.ap, %bb.am, %bb.al, %bb.aj, %bb.ah, %bb.ai, %DwaCompressor_readChannelRules.exit, %bb.d, %bb.c, %bb.b, %bb.a, %bb.as, %bb.bd
-  %.20 = phi i32 [ 23, %bb.aq ], [ 23, %bb.a ], [ 23, %bb.b ], [ 23, %bb.c ], [ 23, %bb.d ], [ 23, %.thread516 ], [ %i.ea, %DwaCompressor_readChannelRules.exit ], [ 23, %bb.ah ], [ %.0398, %bb.as ], [ 22, %bb.aj ], [ 23, %bb.al ], [ 23, %bb.am ], [ %i.fr, %bb.ar ], [ 23, %bb.ao ], [ 23, %bb.ay ], [ 23, %bb.g ], [ %.12410.ph, %.thread541 ], [ 0, %bb.cf ], [ 23, %bb.bd ], [ %.2400.ph, %.thread ], [ 23, %bb.ai ], [ 23, %bb.ap ], [ 23, %bb.cc ], [ %.046.ph.i.i, %.thread53.i.i ], [ 23, %bb.h ], [ 1, %._crit_edge.thread.i ], [ %.147.i.ph.i, %._crit_edge.i ], [ 1, %bb.bh ], [ 0, %.preheader564 ], [ %i.nw, %bb.bu ], [ 23, %bb.bt ], [ 23, %bb.j ]
+DwaCompressor_readChannelRules.exit.thread:       ; preds = %bb.j, %bb.bh, %bb.bn, %bb.bu, %bb.bt, %bb.cf, %bb.cc, %.preheader564, %.thread536, %.thread53.i.i, %bb.h, %._crit_edge.thread.i, %bb.g, %._crit_edge.i, %.thread516, %.thread, %bb.ay, %bb.aq, %bb.ar, %bb.ao, %bb.ap, %bb.am, %bb.al, %bb.aj, %bb.ah, %bb.ai, %DwaCompressor_readChannelRules.exit, %bb.d, %bb.c, %bb.b, %bb.a, %bb.as, %bb.bd
+  %.20 = phi i32 [ 23, %bb.aq ], [ 23, %bb.a ], [ 23, %bb.b ], [ 23, %bb.c ], [ 23, %bb.d ], [ 23, %.thread516 ], [ %i.ea, %DwaCompressor_readChannelRules.exit ], [ 23, %bb.ah ], [ %.0398, %bb.as ], [ 22, %bb.aj ], [ 23, %bb.al ], [ 23, %bb.am ], [ %i.fr, %bb.ar ], [ 23, %bb.ao ], [ 23, %bb.ay ], [ 23, %.thread536 ], [ %.147.i.ph.i, %._crit_edge.i ], [ 23, %bb.cc ], [ 23, %bb.bd ], [ %.2400.ph, %.thread ], [ 23, %bb.ai ], [ 23, %bb.ap ], [ 0, %bb.cf ], [ %.046.ph.i.i, %.thread53.i.i ], [ 23, %bb.h ], [ 1, %._crit_edge.thread.i ], [ 1, %bb.bh ], [ 23, %bb.g ], [ %i.mg, %bb.bn ], [ 0, %.preheader564 ], [ %i.nw, %bb.bu ], [ 23, %bb.bt ], [ 23, %bb.j ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #21
   ret i32 %.20
 }

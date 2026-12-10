@@ -205,16 +205,15 @@ _ZN4bsslL24use_dtls13_record_headerEPK6ssl_stt.exit: ; preds = %bb.j
   %i.bs = tail call noundef zeroext i16 @_ZN4bssl20ssl_protocol_versionEPK6ssl_st(ptr noundef nonnull %0)
   %i.bt = icmp ugt i16 %i.bs, 771
   %i.bu = icmp ne i16 %8, 0
-  %spec.select.i78 = and i1 %i.bu, %i.bt
-  br i1 %spec.select.i78, label %bb.k, label %.thread
-
-.thread:                                          ; preds = %_ZN4bsslL24use_dtls13_record_headerEPK6ssl_stt.exit
+  %spec.select.i78 = and i1 %i.bu, %i.bt          ; 3 uses
+  %spec.select = select i1 %spec.select.i78, ptr %i.a, ptr null
+  %spec.select93 = zext i1 %spec.select.i78 to i64
   br label %bb.k
 
-bb.k:                                             ; preds = %bb.j, %_ZN4bsslL24use_dtls13_record_headerEPK6ssl_stt.exit, %.thread
-  %10 = phi ptr [ %i.a, %_ZN4bsslL24use_dtls13_record_headerEPK6ssl_stt.exit ], [ null, %bb.j ], [ null, %.thread ]
-  %11 = phi i1 [ true, %_ZN4bsslL24use_dtls13_record_headerEPK6ssl_stt.exit ], [ false, %bb.j ], [ false, %.thread ] ; 2 uses
-  %12 = phi i64 [ 1, %_ZN4bsslL24use_dtls13_record_headerEPK6ssl_stt.exit ], [ 0, %bb.j ], [ 0, %.thread ] ; 2 uses
+bb.k:                                             ; preds = %_ZN4bsslL24use_dtls13_record_headerEPK6ssl_stt.exit, %bb.j
+  %10 = phi ptr [ %spec.select, %_ZN4bsslL24use_dtls13_record_headerEPK6ssl_stt.exit ], [ null, %bb.j ]
+  %11 = phi i1 [ %spec.select.i78, %_ZN4bsslL24use_dtls13_record_headerEPK6ssl_stt.exit ], [ false, %bb.j ] ; 2 uses
+  %12 = phi i64 [ %spec.select93, %_ZN4bsslL24use_dtls13_record_headerEPK6ssl_stt.exit ], [ 0, %bb.j ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #17
   %i.bv = getelementptr inbounds nuw i8, ptr %.3.i, i64 8 ; 2 uses
   %i.bw = load ptr, ptr %i.bv, align 8, !tbaa !284

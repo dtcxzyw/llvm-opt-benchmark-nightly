@@ -204,11 +204,12 @@ bb.at:                                            ; preds = %bb.h
 bb.au:                                            ; preds = %bb.at
   %i.ik = getelementptr inbounds nuw i8, ptr %i.u, i64 160
   %i.il = load ptr, ptr %i.ik, align 8, !tbaa !246
-  %.not54 = icmp eq ptr %i.il, %2
+  %.fr = freeze ptr %i.il
+  %.not54 = icmp eq ptr %.fr, %2
   br i1 %.not54, label %.thread162, label %.thread167
 
-.thread162:                                       ; preds = %bb.au, %_ZN7AstNode4castI13AstNodeAssignS_EEPT_PT0_.exit, %bb.g, %_ZN7AstNode4castI9AstVarRef11AstNodeExprEEPT_PT0_.exit70
-  %.340165 = phi i8 [ %.037177, %bb.g ], [ %.037177, %_ZN7AstNode4castI9AstVarRef11AstNodeExprEEPT_PT0_.exit70 ], [ 1, %bb.au ], [ %.037177, %_ZN7AstNode4castI13AstNodeAssignS_EEPT_PT0_.exit ]
+.thread162:                                       ; preds = %_ZN7AstNode4castI9AstVarRef11AstNodeExprEEPT_PT0_.exit70, %bb.g, %bb.au, %_ZN7AstNode4castI13AstNodeAssignS_EEPT_PT0_.exit
+  %.340165 = phi i8 [ %.037177, %_ZN7AstNode4castI9AstVarRef11AstNodeExprEEPT_PT0_.exit70 ], [ %.037177, %bb.g ], [ %.037177, %_ZN7AstNode4castI13AstNodeAssignS_EEPT_PT0_.exit ], [ 1, %bb.au ]
   %i.im = getelementptr inbounds nuw i8, ptr %.036178, i64 8
   %i.in = load ptr, ptr %i.im, align 8, !tbaa !205 ; 2 uses
   %.not = icmp eq ptr %i.in, null

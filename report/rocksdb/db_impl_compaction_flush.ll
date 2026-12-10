@@ -205,22 +205,21 @@ _ZNSt14_Bit_referenceaSEb.exit.i.i.i.i.i.i.epil:  ; preds = %bb.v, %bb.u
 
 _ZNSt6vectorIbSaIbEE15_M_copy_alignedESt19_Bit_const_iteratorS2_St13_Bit_iterator.exit: ; preds = %_ZNSt6vectorIbSaIbEE15_M_copy_alignedESt19_Bit_const_iteratorS2_St13_Bit_iterator.exit.unr-lcssa, %_ZNSt14_Bit_referenceaSEb.exit.i.i.i.i.i.i.epil
   %.sroa.55.1.i.i.i.i.i.i.lcssa = phi i32 [ %.sroa.55.1.i.i.i.i.i.i.1, %_ZNSt6vectorIbSaIbEE15_M_copy_alignedESt19_Bit_const_iteratorS2_St13_Bit_iterator.exit.unr-lcssa ], [ %.sroa.55.1.i.i.i.i.i.i.epil, %_ZNSt14_Bit_referenceaSEb.exit.i.i.i.i.i.i.epil ] ; 3 uses
-  %.sroa.03.1.i.i.i.i.i.i.lcssa = phi ptr [ %.sroa.03.1.i.i.i.i.i.i.1, %_ZNSt6vectorIbSaIbEE15_M_copy_alignedESt19_Bit_const_iteratorS2_St13_Bit_iterator.exit.unr-lcssa ], [ %.sroa.03.1.i.i.i.i.i.i.epil, %_ZNSt14_Bit_referenceaSEb.exit.i.i.i.i.i.i.epil ] ; 4 uses
+  %.sroa.03.1.i.i.i.i.i.i.lcssa = phi ptr [ %.sroa.03.1.i.i.i.i.i.i.1, %_ZNSt6vectorIbSaIbEE15_M_copy_alignedESt19_Bit_const_iteratorS2_St13_Bit_iterator.exit.unr-lcssa ], [ %.sroa.03.1.i.i.i.i.i.i.epil, %_ZNSt14_Bit_referenceaSEb.exit.i.i.i.i.i.i.epil ] ; 2 uses
   %i.ev = add i32 %.sroa.55.1.i.i.i.i.i.i.lcssa, 1
-  %i.ew = icmp eq i32 %.sroa.55.1.i.i.i.i.i.i.lcssa, 63
-  br i1 %i.ew, label %4, label %_ZNSt13_Bit_iteratorppEi.exit
-
-4:                                                ; preds = %_ZNSt6vectorIbSaIbEE15_M_copy_alignedESt19_Bit_const_iteratorS2_St13_Bit_iterator.exit
-  %5 = getelementptr inbounds nuw i8, ptr %.sroa.03.1.i.i.i.i.i.i.lcssa, i64 8
+  %i.ew = icmp eq i32 %.sroa.55.1.i.i.i.i.i.i.lcssa, 63 ; 2 uses
+  %spec.select111 = select i1 %i.ew, i32 0, i32 %i.ev
+  %spec.select112.idx = select i1 %i.ew, i64 8, i64 0
+  %spec.select112 = getelementptr inbounds nuw i8, ptr %.sroa.03.1.i.i.i.i.i.i.lcssa, i64 %spec.select112.idx
+  %4 = zext nneg i32 %.sroa.55.1.i.i.i.i.i.i.lcssa to i64
   br label %_ZNSt13_Bit_iteratorppEi.exit
 
-_ZNSt13_Bit_iteratorppEi.exit:                    ; preds = %_ZSt4copyIPmS0_ET0_T_S2_S1_.exit.i, %_ZNSt6vectorIbSaIbEE15_M_copy_alignedESt19_Bit_const_iteratorS2_St13_Bit_iterator.exit, %4
-  %.sroa.03.0.lcssa.i.i.i.i.i.i110 = phi ptr [ %.sroa.03.1.i.i.i.i.i.i.lcssa, %4 ], [ %.sroa.03.1.i.i.i.i.i.i.lcssa, %_ZNSt6vectorIbSaIbEE15_M_copy_alignedESt19_Bit_const_iteratorS2_St13_Bit_iterator.exit ], [ %i.db, %_ZSt4copyIPmS0_ET0_T_S2_S1_.exit.i ] ; 3 uses
-  %.sroa.55.0.lcssa.i.i.i.i.i.i109 = phi i32 [ 63, %4 ], [ %.sroa.55.1.i.i.i.i.i.i.lcssa, %_ZNSt6vectorIbSaIbEE15_M_copy_alignedESt19_Bit_const_iteratorS2_St13_Bit_iterator.exit ], [ 0, %_ZSt4copyIPmS0_ET0_T_S2_S1_.exit.i ]
-  %.sroa.683.0 = phi i32 [ 0, %4 ], [ %i.ev, %_ZNSt6vectorIbSaIbEE15_M_copy_alignedESt19_Bit_const_iteratorS2_St13_Bit_iterator.exit ], [ 1, %_ZSt4copyIPmS0_ET0_T_S2_S1_.exit.i ] ; 5 uses
-  %.sroa.082.0 = phi ptr [ %5, %4 ], [ %.sroa.03.1.i.i.i.i.i.i.lcssa, %_ZNSt6vectorIbSaIbEE15_M_copy_alignedESt19_Bit_const_iteratorS2_St13_Bit_iterator.exit ], [ %i.db, %_ZSt4copyIPmS0_ET0_T_S2_S1_.exit.i ] ; 6 uses
-  %6 = zext nneg i32 %.sroa.55.0.lcssa.i.i.i.i.i.i109 to i64
-  %i.ex = shl nuw i64 1, %6                       ; 2 uses
+_ZNSt13_Bit_iteratorppEi.exit:                    ; preds = %_ZNSt6vectorIbSaIbEE15_M_copy_alignedESt19_Bit_const_iteratorS2_St13_Bit_iterator.exit, %_ZSt4copyIPmS0_ET0_T_S2_S1_.exit.i
+  %.sroa.03.0.lcssa.i.i.i.i.i.i110 = phi ptr [ %i.db, %_ZSt4copyIPmS0_ET0_T_S2_S1_.exit.i ], [ %.sroa.03.1.i.i.i.i.i.i.lcssa, %_ZNSt6vectorIbSaIbEE15_M_copy_alignedESt19_Bit_const_iteratorS2_St13_Bit_iterator.exit ] ; 3 uses
+  %.sroa.55.0.lcssa.i.i.i.i.i.i109 = phi i64 [ 0, %_ZSt4copyIPmS0_ET0_T_S2_S1_.exit.i ], [ %4, %_ZNSt6vectorIbSaIbEE15_M_copy_alignedESt19_Bit_const_iteratorS2_St13_Bit_iterator.exit ]
+  %.sroa.683.0 = phi i32 [ 1, %_ZSt4copyIPmS0_ET0_T_S2_S1_.exit.i ], [ %spec.select111, %_ZNSt6vectorIbSaIbEE15_M_copy_alignedESt19_Bit_const_iteratorS2_St13_Bit_iterator.exit ] ; 5 uses
+  %.sroa.082.0 = phi ptr [ %i.db, %_ZSt4copyIPmS0_ET0_T_S2_S1_.exit.i ], [ %spec.select112, %_ZNSt6vectorIbSaIbEE15_M_copy_alignedESt19_Bit_const_iteratorS2_St13_Bit_iterator.exit ] ; 6 uses
+  %i.ex = shl nuw i64 1, %.sroa.55.0.lcssa.i.i.i.i.i.i109 ; 2 uses
   br i1 %3, label %bb.w, label %bb.x
 
 bb.w:                                             ; preds = %_ZNSt13_Bit_iteratorppEi.exit

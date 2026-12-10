@@ -204,8 +204,10 @@ bb.m:                                             ; preds = %bb.h
   br i1 %.not59, label %bb.p, label %.thread91
 
 bb.n:                                             ; preds = %bb.h
-  %.not58 = icmp eq ptr %.046, null
-  br i1 %.not58, label %.thread81, label %.thread91
+  %.not58 = icmp eq ptr %.046, null               ; 2 uses
+  %not..not58 = xor i1 %.not58, true
+  %spec.select73 = zext i1 %not..not58 to i32
+  br label %.thread
 
 bb.o:                                             ; preds = %bb.h, %bb.h
   %.not57 = icmp eq ptr %.046, null
@@ -315,27 +317,27 @@ arch_set_bit.exit:                                ; preds = %find_first_bit.exit
   store i64 %i.ak, ptr %i.aj, align 8
   br label %.thread
 
-.thread:                                          ; preds = %bb.u, %bb.w, %bb.t, %bb.x, %bb.v, %mpol_new.exit, %bb.r, %bb.g, %bb.e, %bb.d, %arch_set_bit.exit
-  %.048 = phi ptr [ null, %bb.d ], [ null, %bb.g ], [ null, %bb.r ], [ %i.w, %mpol_new.exit ], [ %.0.i79, %arch_set_bit.exit ], [ inttoptr (i64 -22 to ptr), %bb.v ], [ null, %bb.e ], [ inttoptr (i64 -12 to ptr), %bb.x ], [ inttoptr (i64 -22 to ptr), %bb.u ], [ inttoptr (i64 -22 to ptr), %bb.w ], [ inttoptr (i64 -22 to ptr), %bb.t ] ; 2 uses
-  %.1 = phi ptr [ %i.d, %bb.d ], [ %.046, %bb.g ], [ %.046, %bb.r ], [ %.046, %mpol_new.exit ], [ %.046, %arch_set_bit.exit ], [ %.046, %bb.v ], [ %i.d, %bb.e ], [ %.046, %bb.x ], [ %.046, %bb.u ], [ %.046, %bb.w ], [ %.046, %bb.t ] ; 2 uses
-  %.not71 = phi i1 [ false, %bb.d ], [ false, %bb.g ], [ false, %bb.r ], [ false, %mpol_new.exit ], [ true, %arch_set_bit.exit ], [ false, %bb.v ], [ false, %bb.e ], [ false, %bb.x ], [ false, %bb.u ], [ false, %bb.w ], [ false, %bb.t ] ; 2 uses
-  %.044 = phi i32 [ 1, %bb.d ], [ 1, %bb.g ], [ 1, %bb.r ], [ 1, %mpol_new.exit ], [ 0, %arch_set_bit.exit ], [ 1, %bb.v ], [ 1, %bb.e ], [ 1, %bb.x ], [ 1, %bb.u ], [ 1, %bb.w ], [ 1, %bb.t ] ; 2 uses
+.thread:                                          ; preds = %bb.u, %bb.w, %bb.t, %bb.x, %bb.v, %bb.n, %mpol_new.exit, %bb.r, %bb.g, %bb.e, %bb.d, %arch_set_bit.exit
+  %.048 = phi ptr [ null, %bb.d ], [ null, %bb.g ], [ null, %bb.r ], [ %i.w, %mpol_new.exit ], [ %.0.i79, %arch_set_bit.exit ], [ null, %bb.e ], [ inttoptr (i64 -22 to ptr), %bb.v ], [ null, %bb.n ], [ inttoptr (i64 -12 to ptr), %bb.x ], [ inttoptr (i64 -22 to ptr), %bb.u ], [ inttoptr (i64 -22 to ptr), %bb.w ], [ inttoptr (i64 -22 to ptr), %bb.t ] ; 2 uses
+  %.1 = phi ptr [ %i.d, %bb.d ], [ %.046, %bb.g ], [ %.046, %bb.r ], [ %.046, %mpol_new.exit ], [ %.046, %arch_set_bit.exit ], [ %i.d, %bb.e ], [ %.046, %bb.v ], [ %.046, %bb.n ], [ %.046, %bb.x ], [ %.046, %bb.u ], [ %.046, %bb.w ], [ %.046, %bb.t ] ; 2 uses
+  %.not71 = phi i1 [ false, %bb.d ], [ false, %bb.g ], [ false, %bb.r ], [ false, %mpol_new.exit ], [ true, %arch_set_bit.exit ], [ false, %bb.e ], [ false, %bb.v ], [ %.not58, %bb.n ], [ false, %bb.x ], [ false, %bb.u ], [ false, %bb.w ], [ false, %bb.t ] ; 2 uses
+  %.044 = phi i32 [ 1, %bb.d ], [ 1, %bb.g ], [ 1, %bb.r ], [ 1, %mpol_new.exit ], [ 0, %arch_set_bit.exit ], [ 1, %bb.e ], [ 1, %bb.v ], [ %spec.select73, %bb.n ], [ 1, %bb.x ], [ 1, %bb.u ], [ 1, %bb.w ], [ 1, %bb.t ] ; 2 uses
   %.not69 = icmp eq ptr %.1, null
   br i1 %.not69, label %.thread81, label %.thread91
 
-.thread91:                                        ; preds = %bb.j, %bb.n, %bb.m, %.thread
-  %.044100 = phi i32 [ %.044, %.thread ], [ 1, %bb.m ], [ 1, %bb.n ], [ 1, %bb.j ]
-  %.not7199 = phi i1 [ %.not71, %.thread ], [ false, %bb.m ], [ false, %bb.n ], [ false, %bb.j ]
-  %.198 = phi ptr [ %.1, %.thread ], [ %.046, %bb.m ], [ %.046, %bb.n ], [ %.046, %bb.j ]
-  %.04897 = phi ptr [ %.048, %.thread ], [ null, %bb.m ], [ null, %bb.n ], [ null, %bb.j ]
+.thread91:                                        ; preds = %bb.j, %bb.m, %.thread
+  %.044100 = phi i32 [ %.044, %.thread ], [ 1, %bb.m ], [ 1, %bb.j ]
+  %.not7199 = phi i1 [ %.not71, %.thread ], [ false, %bb.m ], [ false, %bb.j ]
+  %.198 = phi ptr [ %.1, %.thread ], [ %.046, %bb.m ], [ %.046, %bb.j ]
+  %.04897 = phi ptr [ %.048, %.thread ], [ null, %bb.m ], [ null, %bb.j ]
   %i.al = getelementptr i8, ptr %.198, i64 -1
   store i8 58, ptr %i.al, align 1
   br label %.thread81
 
-.thread81:                                        ; preds = %bb.n, %bb.o, %.thread91, %.thread
-  %.04489 = phi i32 [ %.044, %.thread ], [ %.044100, %.thread91 ], [ 1, %bb.o ], [ 0, %bb.n ]
-  %.not7188 = phi i1 [ %.not71, %.thread ], [ %.not7199, %.thread91 ], [ false, %bb.o ], [ true, %bb.n ]
-  %.04887 = phi ptr [ %.048, %.thread ], [ %.04897, %.thread91 ], [ null, %bb.o ], [ null, %bb.n ]
+.thread81:                                        ; preds = %bb.o, %.thread91, %.thread
+  %.04490 = phi i32 [ %.044, %.thread ], [ %.044100, %.thread91 ], [ 1, %bb.o ]
+  %.not7189 = phi i1 [ %.not71, %.thread ], [ %.not7199, %.thread91 ], [ false, %bb.o ]
+  %.04888 = phi ptr [ %.048, %.thread ], [ %.04897, %.thread91 ], [ null, %bb.o ]
   %.not70 = icmp eq ptr %.045, null
   br i1 %.not70, label %bb.ae, label %bb.ad
 
@@ -345,15 +347,15 @@ bb.ad:                                            ; preds = %.thread81
   br label %bb.ae
 
 bb.ae:                                            ; preds = %bb.ad, %.thread81
-  br i1 %.not7188, label %bb.af, label %bb.ag
+  br i1 %.not7189, label %bb.af, label %bb.ag
 
 bb.af:                                            ; preds = %bb.ae
-  store ptr %.04887, ptr %1, align 8
+  store ptr %.04888, ptr %1, align 8
   br label %bb.ag
 
 bb.ag:                                            ; preds = %bb.ae, %bb.af
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #24
-  ret i32 %.04489
+  ret i32 %.04490
 }
 
 ; Function Attrs: mustprogress nocallback nofree noredzone nosync nounwind null_pointer_is_valid willreturn memory(argmem: read)

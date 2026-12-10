@@ -204,14 +204,11 @@ bb.s:                                             ; preds = %bb.n, %_ZNSt6vector
 bb.t:                                             ; preds = %bb.s
   %i.dg = call double @_ZNK7cmCTest10GetTimeOutEv(ptr noundef nonnull align 8 dereferenceable(8) %i.de) ; 2 uses
   %i.dh = fcmp ogt double %i.dg, 0.000000e+00
-  br i1 %i.dh, label %_ZNSt8optionalINSt6chrono8durationIdSt5ratioILl1ELl1EEEEEaSIRS4_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS5_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES9_ISt6__and_IJSt9is_scalarIS4_ESA_IS4_NSt5decayISD_E4typeEEEEESt16is_constructibleIS4_JSD_EESt13is_assignableIS7_SD_EEERS5_E4typeEOSD_.exit, label %bb.u
-
-_ZNSt8optionalINSt6chrono8durationIdSt5ratioILl1ELl1EEEEEaSIRS4_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS5_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES9_ISt6__and_IJSt9is_scalarIS4_ESA_IS4_NSt5decayISD_E4typeEEEEESt16is_constructibleIS4_JSD_EESt13is_assignableIS7_SD_EEERS5_E4typeEOSD_.exit: ; preds = %bb.t
   br label %bb.u
 
-bb.u:                                             ; preds = %bb.r, %bb.t, %_ZNSt8optionalINSt6chrono8durationIdSt5ratioILl1ELl1EEEEEaSIRS4_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS5_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES9_ISt6__and_IJSt9is_scalarIS4_ESA_IS4_NSt5decayISD_E4typeEEEEESt16is_constructibleIS4_JSD_EESt13is_assignableIS7_SD_EEERS5_E4typeEOSD_.exit, %.thread
-  %.sroa.0358.3 = phi double [ undef, %bb.t ], [ %i.cm, %bb.r ], [ %i.df, %.thread ], [ %i.dg, %_ZNSt8optionalINSt6chrono8durationIdSt5ratioILl1ELl1EEEEEaSIRS4_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS5_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES9_ISt6__and_IJSt9is_scalarIS4_ESA_IS4_NSt5decayISD_E4typeEEEEESt16is_constructibleIS4_JSD_EESt13is_assignableIS7_SD_EEERS5_E4typeEOSD_.exit ] ; 2 uses
-  %.sroa.13.3 = phi i1 [ false, %bb.t ], [ %i.cz, %bb.r ], [ true, %.thread ], [ true, %_ZNSt8optionalINSt6chrono8durationIdSt5ratioILl1ELl1EEEEEaSIRS4_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS5_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES9_ISt6__and_IJSt9is_scalarIS4_ESA_IS4_NSt5decayISD_E4typeEEEEESt16is_constructibleIS4_JSD_EESt13is_assignableIS7_SD_EEERS5_E4typeEOSD_.exit ]
+bb.u:                                             ; preds = %bb.t, %bb.r, %.thread
+  %.sroa.0358.3 = phi double [ %i.cm, %bb.r ], [ %i.dg, %bb.t ], [ %i.df, %.thread ] ; 2 uses
+  %.sroa.13.3.shrunk = phi i1 [ %i.cz, %bb.r ], [ %i.dh, %bb.t ], [ true, %.thread ]
   %i.di = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 5 uses
   %i.dj = load ptr, ptr %i.di, align 8, !tbaa !102
   %i.dk = call double @_ZNK7cmCTest23GetRemainingTimeAllowedEv(ptr noundef nonnull align 8 dereferenceable(8) %i.dj) ; 3 uses
@@ -247,7 +244,7 @@ _ZN9cmProcess14SetStopTimeoutENSt6chrono8durationIdSt5ratioILl1ELl1EEEE.exit: ; 
 bb.x:                                             ; preds = %_ZN9cmProcess14SetStopTimeoutENSt6chrono8durationIdSt5ratioILl1ELl1EEEE.exit, %bb.u
   %.inv = fcmp ogt double %.sroa.0347.0, 0.000000e+00
   %.sroa.0347.1 = select i1 %.inv, double %.sroa.0347.0, double 0.000000e+00 ; 3 uses
-  br i1 %.sroa.13.3, label %bb.y, label %_ZNSt8optionalINSt6chrono8durationIdSt5ratioILl1ELl1EEEEEaSIRS4_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS5_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES9_ISt6__and_IJSt9is_scalarIS4_ESA_IS4_NSt5decayISD_E4typeEEEEESt16is_constructibleIS4_JSD_EESt13is_assignableIS7_SD_EEERS5_E4typeEOSD_.exit111
+  br i1 %.sroa.13.3.shrunk, label %bb.y, label %_ZNSt8optionalINSt6chrono8durationIdSt5ratioILl1ELl1EEEEEaSIRS4_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS5_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES9_ISt6__and_IJSt9is_scalarIS4_ESA_IS4_NSt5decayISD_E4typeEEEEESt16is_constructibleIS4_JSD_EESt13is_assignableIS7_SD_EEERS5_E4typeEOSD_.exit111
 
 bb.y:                                             ; preds = %bb.x
   %i.dz = fcmp olt double %.sroa.0347.1, %.sroa.0358.3

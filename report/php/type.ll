@@ -202,7 +202,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   tail call void @zend_wrong_parameters_count_error(i32 noundef 2, i32 noundef 2) #7
-  br label %bb.d
+  br label %.critedge.critedge
 
 bb.c:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 2 uses
@@ -215,13 +215,22 @@ bb.c:                                             ; preds = %bb.a
 zend_parse_arg_str_ex.exit.thread:                ; preds = %bb.c
   %i.i = load ptr, ptr %i.e, align 8, !tbaa !12
   store ptr %i.i, ptr %i.a, align 8, !tbaa !26
-  br label %.critedge.critedge
+  br label %bb.d
 
 zend_parse_arg_str_ex.exit:                       ; preds = %bb.c
   %i.j = call zeroext i1 @zend_parse_arg_str_slow(ptr noundef nonnull %i.e, ptr noundef nonnull %i.a, i32 noundef 2) #7
-  br i1 %i.j, label %.critedge.critedge, label %bb.d, !prof !29
+  %cond.fr113 = freeze i1 %i.j
+  br i1 %cond.fr113, label %bb.d, label %.critedge.critedge, !prof !29
 
-.critedge.critedge:                               ; preds = %zend_parse_arg_str_ex.exit.thread, %zend_parse_arg_str_ex.exit
+.critedge.critedge:                               ; preds = %zend_parse_arg_str_ex.exit, %bb.b
+  %.066133 = phi i32 [ 1, %bb.b ], [ 9, %zend_parse_arg_str_ex.exit ]
+  %.067132 = phi i32 [ 0, %bb.b ], [ 4, %zend_parse_arg_str_ex.exit ]
+  %.068131 = phi ptr [ null, %bb.b ], [ %i.e, %zend_parse_arg_str_ex.exit ]
+  %.069130 = phi i32 [ 0, %bb.b ], [ 2, %zend_parse_arg_str_ex.exit ]
+  call void @zend_wrong_parameter_error(i32 noundef %.066133, i32 noundef %.069130, ptr noundef null, i32 noundef %.067132, ptr noundef %.068131) #7
+  br label %bb.au
+
+bb.d:                                             ; preds = %zend_parse_arg_str_ex.exit, %zend_parse_arg_str_ex.exit.thread
   %3 = load ptr, ptr %i.d, align 8, !tbaa !12     ; 3 uses
   %4 = getelementptr inbounds nuw i8, ptr %3, i64 24
   %5 = load ptr, ptr %4, align 8, !tbaa !12
@@ -229,15 +238,7 @@ zend_parse_arg_str_ex.exit:                       ; preds = %bb.c
   %6 = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   br i1 %.not96, label %bb.g, label %bb.e, !prof !28
 
-bb.d:                                             ; preds = %bb.b, %zend_parse_arg_str_ex.exit
-  %.069 = phi i32 [ 0, %bb.b ], [ 2, %zend_parse_arg_str_ex.exit ]
-  %.068 = phi ptr [ null, %bb.b ], [ %i.e, %zend_parse_arg_str_ex.exit ]
-  %.067 = phi i32 [ 0, %bb.b ], [ 4, %zend_parse_arg_str_ex.exit ]
-  %.066 = phi i32 [ 1, %bb.b ], [ 9, %zend_parse_arg_str_ex.exit ]
-  call void @zend_wrong_parameter_error(i32 noundef %.066, i32 noundef %.069, ptr noundef null, i32 noundef %.067, ptr noundef %.068) #7
-  br label %bb.au
-
-bb.e:                                             ; preds = %.critedge.critedge
+bb.e:                                             ; preds = %bb.d
   %i.k = load ptr, ptr %6, align 8, !tbaa !12     ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.m = load i32, ptr %i.l, align 8, !tbaa !12   ; 2 uses
@@ -254,8 +255,8 @@ bb.f:                                             ; preds = %bb.e
   store i32 %i.q, ptr %i.k, align 4, !tbaa !16
   br label %bb.g
 
-bb.g:                                             ; preds = %.critedge.critedge, %bb.e, %bb.f
-  %.070 = phi ptr [ %2, %bb.e ], [ %2, %bb.f ], [ %6, %.critedge.critedge ] ; 13 uses
+bb.g:                                             ; preds = %bb.d, %bb.e, %bb.f
+  %.070 = phi ptr [ %2, %bb.e ], [ %2, %bb.f ], [ %6, %bb.d ] ; 13 uses
   %i.r = load ptr, ptr %i.a, align 8, !tbaa !26   ; 3 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 16
   %i.t = load i64, ptr %i.s, align 8, !tbaa !20   ; 4 uses
@@ -594,7 +595,7 @@ bb.at:                                            ; preds = %bb.ar, %bb.as
   store i32 3, ptr %i.eq, align 8, !tbaa !12
   br label %bb.au
 
-bb.au:                                            ; preds = %bb.d, %bb.aq, %bb.ap, %bb.at
+bb.au:                                            ; preds = %.critedge.critedge, %bb.aq, %bb.ap, %bb.at
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #7
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
   ret void

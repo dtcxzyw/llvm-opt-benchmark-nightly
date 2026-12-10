@@ -205,18 +205,19 @@ _RNCINvMNtCs1xwejQucwHj_5alloc5sliceSNtNtCs8frGy5WneL6_4fish8complete10Completio
           to label %.noexc25.i unwind label %.loopexit.split-lp.i, !noalias !1728
 
 .noexc25.i:                                       ; preds = %_RNCINvMNtCs1xwejQucwHj_5alloc5sliceSNtNtCs8frGy5WneL6_4fish8complete10Completion7sort_byNvBA_27natural_compare_completionsE0BC_.exit.i24.i
-  %i.fw = icmp eq i8 %i.fv, -1
-  br i1 %i.fw, label %6, label %_RNCINvMNtCs1xwejQucwHj_5alloc5sliceSNtNtCs8frGy5WneL6_4fish8complete10Completion7sort_byNvBA_27natural_compare_completionsE0BC_.exit.thread3.i19.i
-
-6:                                                ; preds = %.noexc25.i
+  %i.fw = icmp eq i8 %i.fv, -1                    ; 3 uses
+  %not..i.i = xor i1 %i.fw, true
+  %spec.select7.i.i = select i1 %i.fw, ptr %.sroa.0.07.i.i, ptr %.sroa.0.0.i34
+  %6 = zext i1 %not..i.i to i64
+  %7 = zext i1 %i.fw to i64
   br label %_RNCINvMNtCs1xwejQucwHj_5alloc5sliceSNtNtCs8frGy5WneL6_4fish8complete10Completion7sort_byNvBA_27natural_compare_completionsE0BC_.exit.thread3.i19.i
 
-_RNCINvMNtCs1xwejQucwHj_5alloc5sliceSNtNtCs8frGy5WneL6_4fish8complete10Completion7sort_byNvBA_27natural_compare_completionsE0BC_.exit.thread3.i19.i: ; preds = %6, %.noexc25.i, %bb.ai, %bb.ah, %.lr.ph.i.i
-  %7 = phi i64 [ 0, %bb.ah ], [ 1, %.noexc25.i ], [ 0, %6 ], [ 1, %.lr.ph.i.i ], [ 1, %bb.ai ]
-  %.sroa.0.0.i.i.i2.i20.i = phi i64 [ 1, %bb.ah ], [ 0, %.noexc25.i ], [ 1, %6 ], [ 0, %.lr.ph.i.i ], [ 0, %bb.ai ]
-  %8 = phi ptr [ %.sroa.0.07.i.i, %bb.ah ], [ %.sroa.0.0.i34, %.noexc25.i ], [ %.sroa.0.07.i.i, %6 ], [ %.sroa.0.0.i34, %.lr.ph.i.i ], [ %.sroa.0.0.i34, %bb.ai ]
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %.sroa.13.1.i, ptr noundef nonnull align 8 dereferenceable(56) %8, i64 56, i1 false), !alias.scope !1708, !noalias !1726
-  %i.fx = getelementptr inbounds nuw [56 x i8], ptr %.sroa.0.0.i34, i64 %7 ; 3 uses
+_RNCINvMNtCs1xwejQucwHj_5alloc5sliceSNtNtCs8frGy5WneL6_4fish8complete10Completion7sort_byNvBA_27natural_compare_completionsE0BC_.exit.thread3.i19.i: ; preds = %.noexc25.i, %bb.ai, %bb.ah, %.lr.ph.i.i
+  %8 = phi i64 [ 0, %bb.ah ], [ %6, %.noexc25.i ], [ 1, %bb.ai ], [ 1, %.lr.ph.i.i ]
+  %.sroa.0.0.i.i.i2.i20.i = phi i64 [ 1, %bb.ah ], [ %7, %.noexc25.i ], [ 0, %bb.ai ], [ 0, %.lr.ph.i.i ]
+  %9 = phi ptr [ %.sroa.0.07.i.i, %bb.ah ], [ %spec.select7.i.i, %.noexc25.i ], [ %.sroa.0.0.i34, %bb.ai ], [ %.sroa.0.0.i34, %.lr.ph.i.i ]
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %.sroa.13.1.i, ptr noundef nonnull align 8 dereferenceable(56) %9, i64 56, i1 false), !alias.scope !1708, !noalias !1726
+  %i.fx = getelementptr inbounds nuw [56 x i8], ptr %.sroa.0.0.i34, i64 %8 ; 3 uses
   %i.fy = getelementptr inbounds nuw [56 x i8], ptr %.sroa.0.07.i.i, i64 %.sroa.0.0.i.i.i2.i20.i ; 2 uses
   %i.fz = getelementptr inbounds nuw i8, ptr %.sroa.13.1.i, i64 56 ; 2 uses
   %i.ga = icmp ne ptr %i.fx, %i.ed

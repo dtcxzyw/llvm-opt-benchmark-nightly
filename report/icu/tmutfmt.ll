@@ -204,16 +204,15 @@ bb.as:                                            ; preds = %bb.aq
 
 _ZN6icu_789Hashtable3putERKNS_13UnicodeStringEPvR10UErrorCode.exit: ; preds = %bb.ar
   %i.ce = load i32, ptr %4, align 4, !tbaa !16
-  %i.cf = icmp slt i32 %i.ce, 1
-  br i1 %i.cf, label %12, label %bb.at
-
-12:                                               ; preds = %_ZN6icu_789Hashtable3putERKNS_13UnicodeStringEPvR10UErrorCode.exit
+  %i.cf = icmp slt i32 %i.ce, 1                   ; 3 uses
+  %spec.select = select i1 %i.cf, ptr null, ptr %i.bu
+  %spec.select171 = select i1 %i.cf, ptr %i.bu, ptr null
   br label %bb.at
 
-bb.at:                                            ; preds = %_ZN6icu_789Hashtable3putERKNS_13UnicodeStringEPvR10UErrorCode.exit, %12, %bb.al
-  %.sroa.0.0 = phi ptr [ null, %12 ], [ %i.bu, %_ZN6icu_789Hashtable3putERKNS_13UnicodeStringEPvR10UErrorCode.exit ], [ null, %bb.al ]
-  %cond2 = phi i1 [ true, %12 ], [ false, %_ZN6icu_789Hashtable3putERKNS_13UnicodeStringEPvR10UErrorCode.exit ], [ false, %bb.al ]
-  %.0 = phi ptr [ %i.bu, %12 ], [ null, %_ZN6icu_789Hashtable3putERKNS_13UnicodeStringEPvR10UErrorCode.exit ], [ null, %bb.al ]
+bb.at:                                            ; preds = %_ZN6icu_789Hashtable3putERKNS_13UnicodeStringEPvR10UErrorCode.exit, %bb.al
+  %.sroa.0.0 = phi ptr [ null, %bb.al ], [ %spec.select, %_ZN6icu_789Hashtable3putERKNS_13UnicodeStringEPvR10UErrorCode.exit ]
+  %cond2 = phi i1 [ false, %bb.al ], [ %i.cf, %_ZN6icu_789Hashtable3putERKNS_13UnicodeStringEPvR10UErrorCode.exit ]
+  %.0 = phi ptr [ null, %bb.al ], [ %spec.select171, %_ZN6icu_789Hashtable3putERKNS_13UnicodeStringEPvR10UErrorCode.exit ]
   invoke void @uprv_free_78(ptr noundef %.sroa.0.0)
           to label %_ZN6icu_7811LocalMemoryIPNS_13MessageFormatEED2Ev.exit133 unwind label %bb.au
 

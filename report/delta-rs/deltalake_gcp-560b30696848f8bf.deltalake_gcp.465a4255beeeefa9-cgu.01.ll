@@ -204,36 +204,47 @@ define hidden void @_RNvXsh_NtCs3gpiEk3WpjL_9hashbrown3rawINtB5_8RawTableTNtNtNt
 bb.a:
   %i.a = load ptr, ptr %1, align 8, !nonnull !3, !noundef !3 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.c = load i64, ptr %i.b, align 8, !noundef !3 ; 5 uses
+  %i.c = load i64, ptr %i.b, align 8, !noundef !3 ; 3 uses
+  %2 = add i64 %i.c, 1                            ; 3 uses
   %.val3.i = load <16 x i8>, ptr %i.a, align 16, !noalias !225
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.e = load i64, ptr %i.d, align 8, !noundef !3
   %i.f = icmp eq i64 %i.c, 0
-  br i1 %i.f, label %_RNvMs6_NtCs3gpiEk3WpjL_9hashbrown3rawINtB5_8RawTableTNtNtNtCsjyY8HP3IvQ6_12object_store3gcp7builder15GoogleConfigKeyNtNtCs6Po7BT7Nknu_5alloc6string6StringEE15into_allocationCs62u4JVtZyFF_13deltalake_gcp.exit, label %_RNvMs1_NtCs3gpiEk3WpjL_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+  br i1 %i.f, label %_RNvMs6_NtCs3gpiEk3WpjL_9hashbrown3rawINtB5_8RawTableTNtNtNtCsjyY8HP3IvQ6_12object_store3gcp7builder15GoogleConfigKeyNtNtCs6Po7BT7Nknu_5alloc6string6StringEE15into_allocationCs62u4JVtZyFF_13deltalake_gcp.exit, label %3
 
-_RNvMs1_NtCs3gpiEk3WpjL_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i: ; preds = %bb.a
-  %2 = icmp slt i64 %i.c, 576460752303423487
-  tail call void @llvm.assume(i1 %2)
-  %3 = shl i64 %i.c, 5                            ; 2 uses
-  %4 = add i64 %3, 32                             ; 2 uses
-  %5 = add nsw i64 %i.c, 17
-  %6 = add i64 %5, %4                             ; 3 uses
-  %7 = icmp uge i64 %6, %4
-  tail call void @llvm.assume(i1 %7)
-  %8 = icmp ult i64 %6, 9223372036854775793
-  tail call void @llvm.assume(i1 %8)
-  %i.g = sub nuw nsw i64 -32, %3
+3:                                                ; preds = %bb.a
+  %4 = icmp ugt i64 %2, 576460752303423487
+  br i1 %4, label %_RNvMs1_NtCs3gpiEk3WpjL_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %5, !prof !4
+
+5:                                                ; preds = %3
+  %6 = shl nuw i64 %2, 5                          ; 3 uses
+  %7 = add nsw i64 %i.c, 17
+  %8 = add i64 %7, %6                             ; 3 uses
+  %9 = icmp ult i64 %8, %6
+  br i1 %9, label %_RNvMs1_NtCs3gpiEk3WpjL_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %10, !prof !4
+
+10:                                               ; preds = %5
+  %11 = icmp ugt i64 %8, 9223372036854775792
+  %spec.select4.i = select i1 %11, i64 0, i64 16
+  br label %_RNvMs1_NtCs3gpiEk3WpjL_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+
+_RNvMs1_NtCs3gpiEk3WpjL_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i: ; preds = %10, %5, %3
+  %.sroa.9.0.i = phi i64 [ %6, %10 ], [ undef, %5 ], [ undef, %3 ]
+  %.sroa.7.0.i = phi i64 [ %8, %10 ], [ undef, %5 ], [ undef, %3 ]
+  %.sroa.0.0.i = phi i64 [ %spec.select4.i, %10 ], [ 0, %5 ], [ 0, %3 ] ; 2 uses
+  %12 = icmp ne i64 %.sroa.0.0.i, 0
+  tail call void @llvm.assume(i1 %12)
+  %i.g = sub nsw i64 0, %.sroa.9.0.i
   %i.h = getelementptr inbounds i8, ptr %i.a, i64 %i.g
   br label %_RNvMs6_NtCs3gpiEk3WpjL_9hashbrown3rawINtB5_8RawTableTNtNtNtCsjyY8HP3IvQ6_12object_store3gcp7builder15GoogleConfigKeyNtNtCs6Po7BT7Nknu_5alloc6string6StringEE15into_allocationCs62u4JVtZyFF_13deltalake_gcp.exit
 
 _RNvMs6_NtCs3gpiEk3WpjL_9hashbrown3rawINtB5_8RawTableTNtNtNtCsjyY8HP3IvQ6_12object_store3gcp7builder15GoogleConfigKeyNtNtCs6Po7BT7Nknu_5alloc6string6StringEE15into_allocationCs62u4JVtZyFF_13deltalake_gcp.exit: ; preds = %_RNvMs1_NtCs3gpiEk3WpjL_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, %bb.a
-  %.sroa.48.0 = phi i64 [ undef, %bb.a ], [ %6, %_RNvMs1_NtCs3gpiEk3WpjL_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ]
-  %.sroa.59.0 = phi ptr [ undef, %bb.a ], [ %i.h, %_RNvMs1_NtCs3gpiEk3WpjL_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ]
-  %.sink.i = phi i64 [ 0, %bb.a ], [ 16, %_RNvMs1_NtCs3gpiEk3WpjL_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ]
+  %.sroa.48.0 = phi i64 [ %.sroa.0.0.i, %_RNvMs1_NtCs3gpiEk3WpjL_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ 0, %bb.a ]
+  %.sroa.58.0 = phi i64 [ %.sroa.7.0.i, %_RNvMs1_NtCs3gpiEk3WpjL_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sroa.69.0 = phi ptr [ %i.h, %_RNvMs1_NtCs3gpiEk3WpjL_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.j = icmp sgt <16 x i8> %.val3.i, splat (i8 -1)
-  %9 = getelementptr i8, ptr %i.a, i64 %i.c
-  %i.k = getelementptr i8, ptr %9, i64 1
+  %i.k = getelementptr inbounds nuw i8, ptr %i.a, i64 %2
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %i.a, ptr %i.l, align 8
   %.sroa.0.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -244,11 +255,11 @@ _RNvMs6_NtCs3gpiEk3WpjL_9hashbrown3rawINtB5_8RawTableTNtNtNtCsjyY8HP3IvQ6_12obje
   store <16 x i1> %i.j, ptr %.sroa.0.sroa.4.0..sroa_idx, align 8
   %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i64 %i.e, ptr %.sroa.2.0..sroa_idx, align 8
-  store i64 %.sink.i, ptr %0, align 8
+  store i64 %.sroa.48.0, ptr %0, align 8
   %.sroa.48.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sroa.48.0, ptr %.sroa.48.0..sroa_idx, align 8
+  store i64 %.sroa.58.0, ptr %.sroa.48.0..sroa_idx, align 8
   %.sroa.59.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sroa.59.0, ptr %.sroa.59.0..sroa_idx, align 8
+  store ptr %.sroa.69.0, ptr %.sroa.59.0..sroa_idx, align 8
   ret void
 }
 

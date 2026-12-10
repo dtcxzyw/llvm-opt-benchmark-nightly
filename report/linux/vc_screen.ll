@@ -202,11 +202,8 @@ bb.v:                                             ; preds = %bb.u
 
 bb.w:                                             ; preds = %.critedge.i142
   %.not116 = icmp eq i32 %.084209, 0
-  br i1 %.not116, label %4, label %.thread.thread249
-
-4:                                                ; preds = %bb.w
-  %5 = sext i32 %.0.i143 to i64
-  br label %.thread260
+  %4 = sext i32 %.0.i143 to i64
+  br i1 %.not116, label %.thread260, label %.thread.thread249
 
 bb.x:                                             ; preds = %.critedge.i142
   %i.bp = zext nneg i32 %.0.i143 to i64           ; 2 uses
@@ -452,8 +449,8 @@ bb.ap:                                            ; preds = %.thread.thread249, 
   call void @vcs_scr_updated(ptr noundef nonnull %.290253) #7
   br label %.thread260
 
-.thread260:                                       ; preds = %.thread.thread, %bb.s, %bb.o, %4, %.thread, %bb.ap, %bb.j, %bb.k, %.critedge.i, %bb.i, %bb.l
-  %.2262 = phi i64 [ 0, %bb.l ], [ %i.ad, %bb.i ], [ -22, %bb.k ], [ -22, %bb.j ], [ -6, %.critedge.i ], [ -14, %bb.o ], [ %5, %4 ], [ 0, %.thread ], [ -6, %bb.s ], [ %i.bb, %.thread.thread ], [ %i.ep, %bb.ap ]
+.thread260:                                       ; preds = %.thread.thread, %bb.s, %bb.w, %bb.o, %.thread, %bb.ap, %bb.j, %bb.k, %.critedge.i, %bb.i, %bb.l
+  %.2262 = phi i64 [ 0, %bb.l ], [ %i.ad, %bb.i ], [ -22, %bb.k ], [ -22, %bb.j ], [ -6, %.critedge.i ], [ %4, %bb.w ], [ -14, %bb.o ], [ 0, %.thread ], [ -6, %bb.s ], [ %i.bb, %.thread.thread ], [ %i.ep, %bb.ap ]
   call void @console_unlock() #7
   call void @free_pages(i64 noundef %i.e, i32 noundef 0) #7
   br label %__free_free_page_ptr.exit

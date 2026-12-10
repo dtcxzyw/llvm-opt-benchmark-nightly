@@ -205,17 +205,14 @@ bb.a:
   store ptr %2, ptr %i.e, align 8, !tbaa !325
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %1, ptr %i.f, align 8, !tbaa !621
-  %i.g = icmp ult ptr %1, %2
-  br i1 %i.g, label %.lr.ph197, label %.thread171
-
-.lr.ph197:                                        ; preds = %bb.a
   %3 = getelementptr inbounds nuw i8, ptr %0, i64 48
   %4 = getelementptr inbounds nuw i8, ptr %0, i64 52
   %5 = getelementptr inbounds nuw i8, ptr %0, i64 56
-  br label %bb.b
+  %i.g = icmp ult ptr %1, %2
+  br i1 %i.g, label %bb.b, label %.thread171
 
-bb.b:                                             ; preds = %.lr.ph197, %.thread166
-  %.0126196 = phi ptr [ %1, %.lr.ph197 ], [ %i.cq, %.thread166 ] ; 9 uses
+bb.b:                                             ; preds = %bb.a, %.thread166
+  %.0126196 = phi ptr [ %i.cq, %.thread166 ], [ %1, %bb.a ] ; 9 uses
   %i.h = load i8, ptr %.0126196, align 1, !tbaa !171 ; 6 uses
   %i.i = zext i8 %i.h to i32
   %i.j = icmp ne i8 %i.h, 31
@@ -491,7 +488,7 @@ bb.ad:                                            ; preds = %bb.n
   %.not147 = icmp eq i32 %.lcssa, 8
   br i1 %.not147, label %.thread166, label %.thread157
 
-.thread157:                                       ; preds = %.lr.ph230.3, %bb.w, %bb.v, %bb.u, %bb.t, %bb.s, %.loopexit
+.thread157:                                       ; preds = %.lr.ph230.3, %bb.w, %bb.s, %bb.t, %bb.u, %bb.v, %.loopexit
   %i.cp = load ptr, ptr %i.a, align 8, !tbaa !294
   store ptr %i.cp, ptr %i.c, align 8, !tbaa !296
   br label %.thread166
@@ -502,8 +499,8 @@ bb.ad:                                            ; preds = %bb.n
   %i.cr = icmp ult ptr %i.cq, %2
   br i1 %i.cr, label %bb.b, label %.thread171
 
-.thread171:                                       ; preds = %.thread166, %bb.c, %bb.ad, %._crit_edge, %bb.j, %bb.h, %.preheader.preheader, %.preheader, %bb.a
-  %.0132 = phi i32 [ 0, %bb.a ], [ 0, %.preheader ], [ 6, %._crit_edge ], [ %i.cl, %bb.ad ], [ 6, %bb.c ], [ 6, %bb.j ], [ 0, %.thread166 ], [ 6, %bb.h ], [ 0, %.preheader.preheader ]
+.thread171:                                       ; preds = %.thread166, %._crit_edge, %bb.h, %bb.j, %bb.c, %bb.ad, %.preheader.preheader, %.preheader, %bb.a
+  %.0132 = phi i32 [ 0, %bb.a ], [ 0, %.preheader ], [ 6, %bb.c ], [ 6, %bb.h ], [ 6, %._crit_edge ], [ 0, %.thread166 ], [ 6, %bb.j ], [ %i.cl, %bb.ad ], [ 0, %.preheader.preheader ]
   ret i32 %.0132
 }
 

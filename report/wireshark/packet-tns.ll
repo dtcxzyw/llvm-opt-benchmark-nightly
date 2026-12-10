@@ -202,7 +202,7 @@ bb.a:
   %i.g = alloca ptr, align 8                      ; 5 uses
   %i.h = alloca i32, align 4                      ; 7 uses
   %i.i = alloca ptr, align 8                      ; 5 uses
-  %i.j = alloca i32, align 4                      ; 11 uses
+  %i.j = alloca i32, align 4                      ; 9 uses
   %i.k = alloca i32, align 4                      ; 4 uses
   %i.l = alloca i32, align 4                      ; 4 uses
   %i.m = alloca i32, align 4                      ; 6 uses
@@ -605,23 +605,23 @@ bb.ap:                                            ; preds = %bb.ao
 
 bb.aq:                                            ; preds = %bb.ap
   %i.kh = call i64 @tvb_get_ntoh64(ptr noundef %0, i32 noundef %i.ke)
-  %i.ki = icmp eq i64 %i.kh, 52635718728          ; 2 uses
-  br i1 %i.ki, label %bb.av, label %bb.ar
+  %i.ki = icmp eq i64 %i.kh, 52635718728          ; 3 uses
+  br i1 %i.ki, label %bb.au, label %bb.ar
 
 bb.ar:                                            ; preds = %bb.aq
   %i.kj = call i64 @tvb_get_ntoh64(ptr noundef %0, i32 noundef %i.ke)
-  %4 = icmp eq i64 %i.kj, 868140662917717843      ; 2 uses
-  br i1 %4, label %bb.au, label %bb.as
+  %4 = icmp ne i64 %i.kj, 868140662917717843      ; 3 uses
+  br i1 %4, label %bb.as, label %bb.av
 
 bb.as:                                            ; preds = %bb.ar
   %i.kk = call i64 @tvb_get_ntoh64(ptr noundef %0, i32 noundef %i.ke)
   %i.kl = icmp eq i64 %i.kk, 82700489800
-  br i1 %i.kl, label %bb.av, label %bb.at
+  br i1 %i.kl, label %bb.au, label %bb.at
 
 bb.at:                                            ; preds = %bb.as
   %i.km = call i64 @tvb_get_ntoh64(ptr noundef %0, i32 noundef %i.ke)
   %i.kn = icmp eq i64 %i.km, 1374514146020187990
-  br i1 %i.kn, label %bb.au, label %bb.bk
+  br i1 %i.kn, label %bb.av, label %bb.bk
 
 ._crit_edge358.i:                                 ; preds = %bb.ao, %bb.ap
   %spec.select.i = phi i32 [ -2147483648, %bb.ap ], [ 0, %bb.ao ]
@@ -644,34 +644,37 @@ bb.at:                                            ; preds = %bb.as
   %i.ld = add nuw nsw i32 %i.la, 4
   br label %bb.bk
 
-bb.au:                                            ; preds = %bb.at, %bb.ar
+bb.au:                                            ; preds = %bb.as, %bb.aq
+  %.ph296.ph.ph.i = xor i1 %i.ki, true
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #7
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #7
-  %i.le = load i32, ptr @hf_tns_data_unused, align 4
-  %5 = call ptr @proto_tree_add_item(ptr noundef %i.gi, i32 noundef %i.le, ptr noundef %0, i32 noundef %.0255.i, i32 noundef 1, i32 noundef 0) ; 0 uses
+  %i.le = load i32, ptr @hf_tns_data_opi_num_of_params, align 4
+  %5 = call ptr @proto_tree_add_item_ret_uint(ptr noundef %i.gi, i32 noundef %i.le, ptr noundef %0, i32 noundef %.0255.i, i32 noundef 1, i32 noundef 0, ptr noundef nonnull %i.h) ; 0 uses
   %i.lf = add nuw nsw i32 %.0255.i, 1
-  %6 = load i32, ptr @hf_tns_data_opi_num_of_params, align 4
-  %7 = call ptr @proto_tree_add_item_ret_uint(ptr noundef %i.gi, i32 noundef %6, ptr noundef %0, i32 noundef %i.lf, i32 noundef 1, i32 noundef 0, ptr noundef nonnull %i.h) ; 0 uses
   %i.lg = load i32, ptr @hf_tns_data_unused, align 4
-  %i.lh = call ptr @proto_tree_add_item(ptr noundef %i.gi, i32 noundef %i.lg, ptr noundef %0, i32 noundef %i.kb, i32 noundef 2, i32 noundef 0) ; 0 uses
-  %8 = or disjoint i32 %.0255.i, 4
+  %i.lh = call ptr @proto_tree_add_item(ptr noundef %i.gi, i32 noundef %i.lg, ptr noundef %0, i32 noundef %i.lf, i32 noundef 5, i32 noundef 0) ; 0 uses
+  %6 = add nuw nsw i32 %.0255.i, 6
   br label %bb.aw
 
-bb.av:                                            ; preds = %bb.as, %bb.aq
+bb.av:                                            ; preds = %bb.at, %bb.ar
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #7
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #7
-  %i.li = load i32, ptr @hf_tns_data_opi_num_of_params, align 4
-  %9 = call ptr @proto_tree_add_item_ret_uint(ptr noundef %i.gi, i32 noundef %i.li, ptr noundef %0, i32 noundef %.0255.i, i32 noundef 1, i32 noundef 0, ptr noundef nonnull %i.h) ; 0 uses
+  %.ph298313321.i = xor i1 %4, true
+  %i.li = load i32, ptr @hf_tns_data_unused, align 4
+  %7 = call ptr @proto_tree_add_item(ptr noundef %i.gi, i32 noundef %i.li, ptr noundef %0, i32 noundef %.0255.i, i32 noundef 1, i32 noundef 0) ; 0 uses
   %i.lj = add nuw nsw i32 %.0255.i, 1
+  %8 = load i32, ptr @hf_tns_data_opi_num_of_params, align 4
+  %9 = call ptr @proto_tree_add_item_ret_uint(ptr noundef %i.gi, i32 noundef %8, ptr noundef %0, i32 noundef %i.lj, i32 noundef 1, i32 noundef 0, ptr noundef nonnull %i.h) ; 0 uses
   %i.lk = load i32, ptr @hf_tns_data_unused, align 4
-  %i.ll = call ptr @proto_tree_add_item(ptr noundef %i.gi, i32 noundef %i.lk, ptr noundef %0, i32 noundef %i.lj, i32 noundef 5, i32 noundef 0) ; 0 uses
-  %10 = add nuw nsw i32 %.0255.i, 6
+  %i.ll = call ptr @proto_tree_add_item(ptr noundef %i.gi, i32 noundef %i.lk, ptr noundef %0, i32 noundef %i.kb, i32 noundef 2, i32 noundef 0) ; 0 uses
+  %10 = or disjoint i32 %.0255.i, 4
   br label %bb.aw
 
 bb.aw:                                            ; preds = %bb.av, %bb.au
-  %.ph307326.i = phi i1 [ true, %bb.av ], [ false, %bb.au ] ; 2 uses
-  %.ph296311318.i = phi i1 [ %i.ki, %bb.av ], [ %4, %bb.au ] ; 3 uses
-  %.6.i = phi i32 [ %10, %bb.av ], [ %8, %bb.au ] ; 3 uses
+  %.ph307326.i = phi i1 [ true, %bb.au ], [ false, %bb.av ] ; 2 uses
+  %.ph297312322.i = phi i1 [ %.ph296.ph.ph.i, %bb.au ], [ %4, %bb.av ] ; 2 uses
+  %.ph296311318.i = phi i1 [ %i.ki, %bb.au ], [ %.ph298313321.i, %bb.av ] ; 3 uses
+  %.6.i = phi i32 [ %6, %bb.au ], [ %10, %bb.av ] ; 3 uses
   %i.lm = load i32, ptr @ett_tns_opi_params, align 4
   %i.ln = call ptr @proto_tree_add_subtree(ptr noundef %i.gi, ptr noundef %0, i32 noundef %.6.i, i32 noundef -1, i32 noundef %i.lm, ptr noundef nonnull %i.g, ptr noundef @.str.432)
   %i.lo = load i32, ptr %i.h, align 4
@@ -708,38 +711,41 @@ bb.ay:                                            ; preds = %bb.ax
 
 bb.az:                                            ; preds = %bb.ay, %bb.ax
   %.8.i = phi i32 [ %i.lv, %bb.ax ], [ %i.mb, %bb.ay ] ; 4 uses
-  %i.mc = add i32 %.8.i, %i.lp                    ; 5 uses
-  br i1 %.ph296311318.i, label %switch.early.test.i.a, label %bb.ba
+  %i.mc = add i32 %.8.i, %i.lp                    ; 4 uses
+  br i1 %.ph296311318.i, label %switch.early.test278.thread.i, label %bb.ba
 
 bb.ba:                                            ; preds = %bb.az
   %i.md = call zeroext i8 @tvb_get_uint8(ptr noundef %0, i32 noundef %.8.i)
   %i.me = icmp eq i8 %i.md, 0
-  br i1 %i.me, label %switch.early.test278.thread.i, label %switch.early.test278.i
+  br i1 %i.me, label %switch.early.test.i.a, label %switch.early.test278.thread.i
 
-switch.early.test278.thread.i:                    ; preds = %bb.ba
-  store i32 0, ptr %i.j, align 4
-  br label %.thread374.i
+switch.early.test278.thread.i:                    ; preds = %bb.ba, %bb.az
+  %11 = call zeroext i8 @tvb_get_uint8(ptr noundef %0, i32 noundef %i.mc)
+  br label %switch.early.test.i.a
 
-switch.early.test.i.a:                            ; preds = %bb.az
-  %11 = call zeroext i8 @tvb_get_uint8(ptr noundef %0, i32 noundef %i.mc) ; 2 uses
-  %storemerge.i = zext i8 %11 to i32              ; 4 uses
+switch.early.test.i.a:                            ; preds = %switch.early.test278.thread.i, %bb.ba
+  %storemerge.shrunk.i = phi i8 [ 0, %bb.ba ], [ %11, %switch.early.test278.thread.i ] ; 3 uses
+  %storemerge.i = zext i8 %storemerge.shrunk.i to i32 ; 2 uses
   store i32 %storemerge.i, ptr %i.j, align 4
-  switch i8 %11, label %bb.bb [
+  br i1 %.ph297312322.i, label %12, label %switch.early.test.i
+
+switch.early.test.i:                              ; preds = %switch.early.test.i.a
+  switch i8 %storemerge.shrunk.i, label %bb.bb [
+    i8 57, label %12
+    i8 9, label %12
+    i8 0, label %12
+  ]
+
+12:                                               ; preds = %switch.early.test.i, %switch.early.test.i, %switch.early.test.i, %switch.early.test.i.a
+  br i1 %.ph296311318.i, label %.thread374.i, label %switch.early.test278.i
+
+switch.early.test278.i:                           ; preds = %12
+  switch i8 %storemerge.shrunk.i, label %bb.bb [
     i8 57, label %.thread374.i
-    i8 9, label %.thread374.i
     i8 0, label %.thread374.i
   ]
 
-switch.early.test278.i:                           ; preds = %bb.ba
-  %12 = call zeroext i8 @tvb_get_uint8(ptr noundef %0, i32 noundef %i.mc) ; 2 uses
-  %storemerge370.i = zext i8 %12 to i32           ; 3 uses
-  store i32 %storemerge370.i, ptr %i.j, align 4
-  switch i8 %12, label %bb.bb [
-    i8 57, label %.thread374.i
-    i8 0, label %.thread374.i
-  ]
-
-bb.bb:                                            ; preds = %switch.early.test278.i, %switch.early.test.i.a
+bb.bb:                                            ; preds = %switch.early.test278.i, %switch.early.test.i
   %i.mf = load i32, ptr @hf_tns_data_unused, align 4
   %i.mg = call ptr @proto_tree_add_item(ptr noundef %i.lr, i32 noundef %i.mf, ptr noundef %0, i32 noundef %.8.i, i32 noundef %i.lp, i32 noundef 0) ; 0 uses
   %i.mh = load i32, ptr @hf_tns_data_opi_param_length, align 4
@@ -752,13 +758,12 @@ bb.bb:                                            ; preds = %switch.early.test27
   %i.mo = add i32 %i.mn, %i.mj                    ; 2 uses
   br label %bb.bc
 
-.thread374.i:                                     ; preds = %switch.early.test278.i, %switch.early.test278.i, %switch.early.test.i.a, %switch.early.test.i.a, %switch.early.test.i.a, %switch.early.test278.thread.i
-  %storemerge372377.i = phi i32 [ 0, %switch.early.test278.thread.i ], [ %storemerge370.i, %switch.early.test278.i ], [ %storemerge370.i, %switch.early.test278.i ], [ %storemerge.i, %switch.early.test.i.a ], [ %storemerge.i, %switch.early.test.i.a ], [ %storemerge.i, %switch.early.test.i.a ]
+.thread374.i:                                     ; preds = %switch.early.test278.i, %switch.early.test278.i, %12
   %i.mp = add i32 %i.mc, 1
   br label %bb.bc
 
 bb.bc:                                            ; preds = %.thread374.i, %bb.bb
-  %i.mq = phi i32 [ %storemerge372377.i, %.thread374.i ], [ %i.mn, %bb.bb ]
+  %i.mq = phi i32 [ %storemerge.i, %.thread374.i ], [ %i.mn, %bb.bb ]
   %.9.i = phi i32 [ %i.mp, %.thread374.i ], [ %i.mo, %bb.bb ] ; 2 uses
   %.0.i = phi i32 [ %.8.i, %.thread374.i ], [ %i.mo, %bb.bb ] ; 2 uses
   br i1 %.ph296311318.i, label %bb.bd, label %bb.be
@@ -786,7 +791,7 @@ bb.bg:                                            ; preds = %bb.bf
   %i.mz = or i1 %i.mx, %i.my
   %i.na = select i1 %i.mz, i32 4, i32 5
   %i.nb = add i32 %i.na, %.10.i                   ; 2 uses
-  br i1 %.ph296311318.i, label %bb.bi, label %bb.bh
+  br i1 %.ph297312322.i, label %bb.bh, label %bb.bi
 
 bb.bh:                                            ; preds = %bb.bg
   %i.nc = select i1 %i.mx, i32 2, i32 0
@@ -839,7 +844,7 @@ bb.bj:                                            ; preds = %bb.ai
   br label %bb.bk
 
 bb.bk:                                            ; preds = %.thread.i, %bb.bj, %._crit_edge.i, %._crit_edge358.i, %bb.at, %bb.an, %bb.am, %.loopexit.i, %bb.ai
-  %.13.i = phi i32 [ %.0255.i, %bb.ai ], [ %i.jw, %.loopexit.i ], [ %i.jz, %bb.am ], [ %.0255282.i, %.thread.i ], [ %i.nn, %bb.bj ], [ %i.ld, %._crit_edge358.i ], [ %.7.lcssa.i, %._crit_edge.i ], [ %.0255.i, %bb.an ], [ %.0255.i, %bb.at ]
+  %.13.i = phi i32 [ %.0255.i, %bb.ai ], [ %i.jw, %.loopexit.i ], [ %i.jz, %bb.am ], [ %.0255282.i, %.thread.i ], [ %i.nn, %bb.bj ], [ %i.ld, %._crit_edge358.i ], [ %.7.lcssa.i, %._crit_edge.i ], [ %.0255.i, %bb.at ], [ %.0255.i, %bb.an ]
   %i.nz = call ptr @tvb_new_subset_remaining(ptr noundef %0, i32 noundef %.13.i)
   %i.oa = call i32 @call_data_dissector(ptr noundef %i.nz, ptr noundef %1, ptr noundef %i.gi) ; 0 uses
   br label %dissect_tns_data.exit

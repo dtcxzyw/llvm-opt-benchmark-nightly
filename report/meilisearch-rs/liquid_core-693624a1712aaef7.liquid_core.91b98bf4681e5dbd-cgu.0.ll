@@ -205,18 +205,17 @@ bb.az:                                            ; preds = %.noexc7.i.i, %.noex
   %.sroa.067.0.copyload.i = load i64, ptr %i.h, align 8, !noalias !4265
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !4261
   %.sroa.067.0.copyload.fr.i = freeze i64 %.sroa.067.0.copyload.i
-  %i.gh = icmp eq i64 %.sroa.067.0.copyload.fr.i, 0
+  %i.gh = icmp eq i64 %.sroa.067.0.copyload.fr.i, 0 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !4227
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n), !noalias !4227
-  br i1 %i.gh, label %.split.i, label %3
-
-3:                                                ; preds = %bb.az
+  %spec.select = select i1 %i.gh, i64 6, i64 0
+  %spec.select18 = select i1 %i.gh, ptr @141, ptr inttoptr (i64 1 to ptr)
   br label %.split.i
 
-.split.i:                                         ; preds = %3, %bb.az, %.thread136.i
-  %4 = phi i64 [ 0, %3 ], [ 6, %.thread136.i ], [ 6, %bb.az ] ; 2 uses
-  %.sroa.067.0133139.i = phi i1 [ false, %3 ], [ true, %.thread136.i ], [ true, %bb.az ]
-  %5 = phi ptr [ inttoptr (i64 1 to ptr), %3 ], [ @141, %.thread136.i ], [ @141, %bb.az ]
+.split.i:                                         ; preds = %bb.az, %.thread136.i
+  %3 = phi i64 [ %spec.select, %bb.az ], [ 6, %.thread136.i ] ; 2 uses
+  %.sroa.067.0133139.i = phi i1 [ %i.gh, %bb.az ], [ true, %.thread136.i ]
+  %4 = phi ptr [ %spec.select18, %bb.az ], [ @141, %.thread136.i ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o), !noalias !4227
   %i.gi = icmp slt i64 %2, 0
   br i1 %i.gi, label %bb.ba, label %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$8allocate17h2c5e185936086779E.exit.i.i.i.i", !prof !19
@@ -279,8 +278,8 @@ bb.bf:                                            ; preds = %.noexc.i.i, %bb.bb
   %i.gp = icmp sgt i64 %i.go, -1
   call void @llvm.assume(i1 %i.gp)
   %i.gq = getelementptr inbounds nuw i8, ptr %i.gn, i64 %i.go
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.gq, ptr nonnull readonly align 1 %5, i64 range(i64 0, 7) %4, i1 false), !noalias !4280
-  %i.gr = add nuw i64 %i.go, %4                   ; 2 uses
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.gq, ptr nonnull readonly align 1 %4, i64 range(i64 0, 7) %3, i1 false), !noalias !4280
+  %i.gr = add nuw i64 %i.go, %3                   ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o), !noalias !4227
   %.sroa.7.0..sroa_idx3.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
   %.sroa.8.0..sroa_idx7.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 20

@@ -203,8 +203,8 @@ bb.l:                                             ; preds = %bb.i
   %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !114
   %i.ak = load double, ptr %i.aj, align 8, !tbaa !59
   %i.al = tail call double @llvm.fabs.f64(double %i.ak)
-  %3 = fcmp ogt double %i.al, 1.000000e-10
-  br i1 %3, label %bb.s, label %.thread
+  %3 = fcmp ule double %i.al, 1.000000e-10
+  br i1 %3, label %.thread, label %bb.s
 
 .thread:                                          ; preds = %.thread443
   br i1 %.not268, label %.thread.thread, label %.thread.thread450
@@ -264,7 +264,7 @@ bb.r:                                             ; preds = %bb.o, %bb.p
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #13
   br label %bb.s
 
-bb.s:                                             ; preds = %.thread443, %bb.r, %.thread.thread
+bb.s:                                             ; preds = %bb.r, %.thread.thread, %.thread443
   %.not272435 = phi i1 [ %.not272434438, %bb.r ], [ %.not272434438, %.thread.thread ], [ %.not268, %.thread443 ]
   %i.bf = phi i1 [ false, %bb.r ], [ false, %.thread.thread ], [ true, %.thread443 ]
   %.0236372 = phi i32 [ 1, %bb.r ], [ 1, %.thread.thread ], [ 0, %.thread443 ] ; 2 uses
@@ -510,7 +510,7 @@ bb.aq:                                            ; preds = %.sink.split, %bb.aj
 
 bb.ar:                                            ; preds = %.lr.ph, %bb.co
   %indvars.iv = phi i64 [ %i.ga, %.lr.ph ], [ %indvars.iv.next, %bb.co ] ; 16 uses
-  %i.gb = trunc nuw nsw i64 %indvars.iv to i32    ; 2 uses
+  %i.gb = trunc nuw i64 %indvars.iv to i32        ; 2 uses
   store i32 %i.gb, ptr %i.l, align 8, !tbaa !112
   %i.gc = load i32, ptr %i.g, align 8, !tbaa !36
   %.not295 = icmp eq i32 %i.gc, 0

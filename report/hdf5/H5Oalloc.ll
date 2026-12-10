@@ -204,16 +204,15 @@ bb.ae:                                            ; preds = %bb.ad
 bb.af:                                            ; preds = %bb.ad
   %i.eu = icmp eq i32 %i.dz, 0
   %i.ev = icmp ugt i64 %i.eo, 255
-  %or.cond250.i = select i1 %i.eu, i1 %i.ev, i1 false
-  br i1 %or.cond250.i, label %6, label %bb.ag
-
-6:                                                ; preds = %bb.af
+  %or.cond250.i = select i1 %i.eu, i1 %i.ev, i1 false ; 3 uses
+  %spec.select.i52 = zext i1 %or.cond250.i to i8
+  %spec.select252.i = zext i1 %or.cond250.i to i64
   br label %bb.ag
 
-bb.ag:                                            ; preds = %6, %bb.af, %bb.ae, %bb.ac, %bb.aa
-  %.1213.i = phi i8 [ 0, %bb.aa ], [ 3, %bb.ac ], [ 2, %bb.ae ], [ 1, %6 ], [ 0, %bb.af ]
-  %.1211.i = phi i1 [ false, %bb.aa ], [ true, %bb.ac ], [ true, %bb.ae ], [ true, %6 ], [ false, %bb.af ] ; 2 uses
-  %.1209.i = phi i64 [ 0, %bb.aa ], [ %i.eq, %bb.ac ], [ %i.et, %bb.ae ], [ 1, %6 ], [ 0, %bb.af ] ; 8 uses
+bb.ag:                                            ; preds = %bb.af, %bb.ae, %bb.ac, %bb.aa
+  %.1213.i = phi i8 [ 0, %bb.aa ], [ 3, %bb.ac ], [ 2, %bb.ae ], [ %spec.select.i52, %bb.af ]
+  %.1211.i = phi i1 [ false, %bb.aa ], [ true, %bb.ac ], [ true, %bb.ae ], [ %or.cond250.i, %bb.af ] ; 2 uses
+  %.1209.i = phi i64 [ 0, %bb.aa ], [ %i.eq, %bb.ac ], [ %i.et, %bb.ae ], [ %spec.select252.i, %bb.af ] ; 8 uses
   %i.ew = tail call ptr @H5O__chunk_protect(ptr noundef %0, ptr noundef nonnull %1, i32 noundef %.04099) #7 ; 3 uses
   %i.ex = icmp eq ptr %i.ew, null
   br i1 %i.ex, label %.thread270.i, label %bb.ah
@@ -616,28 +615,36 @@ bb.fn:                                            ; preds = %bb.fm
   %i.afo = sub i64 %.2217.i.i, %i.afn             ; 3 uses
   %i.afp = and i8 %i.afc, 3                       ; 4 uses
   %i.afq = zext nneg i8 %i.afp to i64
-  %i.afr = shl nuw nsw i64 1, %i.afq
+  %i.afr = shl nuw nsw i64 1, %i.afq              ; 3 uses
   %i.afs = icmp ne i8 %i.afp, 0
   %i.aft = icmp ult i64 %i.afo, 256
   %or.cond3.i.i = select i1 %i.afs, i1 %i.aft, i1 false
-  br i1 %or.cond3.i.i, label %bb.fq, label %bb.fo
+  br i1 %or.cond3.i.i, label %2, label %bb.fo
+
+2:                                                ; preds = %bb.fn
+  %3 = add nsw i64 %i.afr, -1
+  br label %bb.fq
 
 bb.fo:                                            ; preds = %bb.fn
   %i.afu = icmp samesign ugt i8 %i.afp, 1
   %i.afv = icmp ult i64 %i.afo, 65536
   %or.cond5.i.i = select i1 %i.afu, i1 %i.afv, i1 false
-  br i1 %or.cond5.i.i, label %bb.fq, label %bb.fp
+  br i1 %or.cond5.i.i, label %4, label %bb.fp
+
+4:                                                ; preds = %bb.fo
+  %5 = add nsw i64 %i.afr, -2
+  br label %bb.fq
 
 bb.fp:                                            ; preds = %bb.fo
   %i.afw = icmp eq i8 %i.afp, 3
   %i.afx = icmp ult i64 %i.afo, 4294967296
   %or.cond7.i.i = select i1 %i.afw, i1 %i.afx, i1 false
+  %6 = add nsw i64 %i.afr, -4
   br i1 %or.cond7.i.i, label %bb.fq, label %bb.fr
 
-bb.fq:                                            ; preds = %bb.fp, %bb.fo, %bb.fn
-  %.sink.i.i = phi i64 [ -2, %bb.fo ], [ -1, %bb.fn ], [ -4, %bb.fp ]
-  %.1214.ph.i.i = phi i8 [ 1, %bb.fo ], [ 0, %bb.fn ], [ 2, %bb.fp ]
-  %2 = add nsw i64 %.sink.i.i, %i.afr             ; 3 uses
+bb.fq:                                            ; preds = %bb.fp, %4, %2
+  %.sink.i.i = phi i64 [ %6, %bb.fp ], [ %5, %4 ], [ %3, %2 ] ; 3 uses
+  %.1214.ph.i.i = phi i8 [ 2, %bb.fp ], [ 1, %4 ], [ 0, %2 ]
   %i.afy = and i8 %i.afc, -4
   %i.afz = or disjoint i8 %.1214.ph.i.i, %i.afy   ; 2 uses
   store i8 %i.afz, ptr %i.x, align 1, !tbaa !31
@@ -656,20 +663,20 @@ bb.fq:                                            ; preds = %bb.fp, %bb.fo, %bb.
   %i.agm = getelementptr inbounds nuw i8, ptr %i.aga, i64 %i.agl
   %i.agn = getelementptr inbounds nuw i8, ptr %i.agm, i64 4
   %i.ago = getelementptr inbounds i8, ptr %i.agn, i64 %.neg.i.i ; 2 uses
-  %i.agp = getelementptr inbounds nuw i8, ptr %i.ago, i64 %2
+  %i.agp = getelementptr inbounds nuw i8, ptr %i.ago, i64 %.sink.i.i
   %i.agq = add nuw nsw i32 %i.agj, 10
   %i.agr = add nuw nsw i32 %i.agq, %i.agg
   %i.ags = add nuw nsw i32 %i.agr, %i.agd
   %i.agt = zext nneg i32 %i.ags to i64
   %i.agu = sub i64 %.2217.i.i, %i.agt
   call void @llvm.memmove.p0.p0.i64(ptr nonnull align 1 %i.ago, ptr nonnull align 1 %i.agp, i64 %i.agu, i1 false)
-  %i.agv = sub i64 %.2217.i.i, %2
+  %i.agv = sub i64 %.2217.i.i, %.sink.i.i
   br label %bb.fr
 
 bb.fr:                                            ; preds = %bb.fq, %bb.fp, %bb.fm
-  %.1210248.i.i = phi i64 [ %2, %bb.fq ], [ 0, %bb.fm ], [ 0, %bb.fp ]
-  %.1212245.i.i = phi i1 [ true, %bb.fq ], [ false, %bb.fm ], [ false, %bb.fp ] ; 2 uses
-  %.3218.i.i = phi i64 [ %i.agv, %bb.fq ], [ %.2217.i.i, %bb.fm ], [ %.2217.i.i, %bb.fp ] ; 4 uses
+  %.1210248.i.i = phi i64 [ %.sink.i.i, %bb.fq ], [ 0, %bb.fp ], [ 0, %bb.fm ]
+  %.1212245.i.i = phi i1 [ true, %bb.fq ], [ false, %bb.fp ], [ false, %bb.fm ] ; 2 uses
+  %.3218.i.i = phi i64 [ %i.agv, %bb.fq ], [ %.2217.i.i, %bb.fp ], [ %.2217.i.i, %bb.fm ] ; 4 uses
   store i64 %.3218.i.i, ptr %i.aap, align 8, !tbaa !38
   %i.agw = call ptr @H5FL_blk_realloc(ptr noundef nonnull @H5_chunk_image_blk_free_list, ptr noundef %i.aao, i64 noundef %.3218.i.i) #7 ; 4 uses
   store ptr %i.agw, ptr %i.aan, align 8, !tbaa !40

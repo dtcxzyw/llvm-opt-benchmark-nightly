@@ -204,11 +204,10 @@ bb.h:                                             ; preds = %bb.c
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %bb.c, %bb.b
-  %i.g = phi i1 [ false, %bb.b ], [ false, %bb.c ], [ false, %bb.d ], [ false, %bb.e ], [ true, %bb.f ], [ false, %bb.g ], [ false, %bb.h ]
-  %.not = phi i1 [ true, %bb.b ], [ true, %bb.c ], [ false, %bb.d ], [ false, %bb.e ], [ false, %bb.f ], [ false, %bb.g ], [ false, %bb.h ]
-  %.1 = phi i64 [ 6, %bb.b ], [ 6, %bb.c ], [ 0, %bb.d ], [ 1, %bb.e ], [ 2, %bb.f ], [ 3, %bb.g ], [ 4, %bb.h ]
+  %i.g = phi i1 [ false, %bb.b ], [ false, %bb.c ], [ false, %bb.d ], [ false, %bb.e ], [ true, %bb.f ], [ false, %bb.g ], [ false, %bb.h ] ; 3 uses
+  %.1 = phi i32 [ 6, %bb.b ], [ 6, %bb.c ], [ 0, %bb.d ], [ 1, %bb.e ], [ 2, %bb.f ], [ 3, %bb.g ], [ 4, %bb.h ] ; 15 uses
   switch i32 %2, label %.thread [
-    i32 0, label %bb.x
+    i32 0, label %5
     i32 1, label %bb.j
     i32 2, label %bb.k
     i32 3, label %bb.l
@@ -226,62 +225,82 @@ bb.i:                                             ; preds = %bb.d, %bb.e, %bb.f,
   ]
 
 bb.j:                                             ; preds = %bb.i
-  br label %bb.x
+  br label %5
 
 bb.k:                                             ; preds = %bb.i
-  br label %bb.x
+  br label %5
 
 bb.l:                                             ; preds = %bb.i
-  br label %bb.x
+  br label %5
 
 bb.m:                                             ; preds = %bb.i
-  br label %bb.x
+  br label %5
 
 bb.n:                                             ; preds = %bb.i
-  br i1 %i.g, label %.thread35, label %.thread
+  %spec.select = select i1 %i.g, i32 5, i32 %.1
+  %spec.select30 = select i1 %i.g, i32 11, i32 15
+  br label %5
 
 bb.o:                                             ; preds = %bb.i
-  br label %bb.x
+  br label %5
 
 bb.p:                                             ; preds = %bb.i
-  br label %bb.x
+  br label %5
 
 bb.q:                                             ; preds = %bb.i
-  br label %bb.x
+  br label %5
 
 bb.r:                                             ; preds = %bb.i
-  br label %bb.x
+  br label %5
 
 bb.s:                                             ; preds = %bb.i
-  br label %bb.x
+  br label %5
 
 bb.t:                                             ; preds = %bb.i
-  br label %bb.x
+  br label %5
 
 bb.u:                                             ; preds = %bb.i
-  br label %bb.x
+  br label %5
 
 bb.v:                                             ; preds = %bb.i
-  br label %bb.x
+  br label %5
 
 bb.w:                                             ; preds = %bb.i
-  br label %bb.x
+  br label %5
 
-bb.x:                                             ; preds = %bb.i, %bb.w, %bb.v, %bb.u, %bb.t, %bb.s, %bb.r, %bb.q, %bb.p, %bb.o, %bb.m, %bb.l, %bb.k, %bb.j
-  %.0 = phi i64 [ 13, %bb.v ], [ 6, %bb.u ], [ 12, %bb.j ], [ 9, %bb.k ], [ 8, %bb.l ], [ 7, %bb.m ], [ 10, %bb.i ], [ 14, %bb.w ], [ 0, %bb.o ], [ 1, %bb.p ], [ 2, %bb.q ], [ 3, %bb.r ], [ 4, %bb.s ], [ 5, %bb.t ]
-  br i1 %.not, label %.thread, label %.thread35
+5:                                                ; preds = %bb.i, %bb.n, %bb.w, %bb.v, %bb.u, %bb.t, %bb.s, %bb.r, %bb.q, %bb.p, %bb.o, %bb.m, %bb.l, %bb.k, %bb.j
+  %.2 = phi i32 [ %.1, %bb.v ], [ %.1, %bb.u ], [ %.1, %bb.j ], [ %.1, %bb.k ], [ %.1, %bb.l ], [ %.1, %bb.m ], [ %.1, %bb.w ], [ %spec.select, %bb.n ], [ %.1, %bb.o ], [ %.1, %bb.p ], [ %.1, %bb.q ], [ %.1, %bb.r ], [ %.1, %bb.s ], [ %.1, %bb.t ], [ %.1, %bb.i ] ; 3 uses
+  %6 = phi i1 [ true, %bb.v ], [ true, %bb.u ], [ true, %bb.j ], [ true, %bb.k ], [ true, %bb.l ], [ true, %bb.m ], [ true, %bb.w ], [ %i.g, %bb.n ], [ true, %bb.o ], [ true, %bb.p ], [ true, %bb.q ], [ true, %bb.r ], [ true, %bb.s ], [ true, %bb.t ], [ true, %bb.i ]
+  %.0 = phi i32 [ 13, %bb.v ], [ 6, %bb.u ], [ 12, %bb.j ], [ 9, %bb.k ], [ 8, %bb.l ], [ 7, %bb.m ], [ 14, %bb.w ], [ %spec.select30, %bb.n ], [ 0, %bb.o ], [ 1, %bb.p ], [ 2, %bb.q ], [ 3, %bb.r ], [ 4, %bb.s ], [ 5, %bb.t ], [ 10, %bb.i ] ; 3 uses
+  %7 = icmp ne i32 %.2, 6
+  %or.cond3 = and i1 %7, %6
+  br i1 %or.cond3, label %8, label %.thread
 
-.thread35:                                        ; preds = %bb.n, %bb.x
-  %.040 = phi i64 [ %.0, %bb.x ], [ 11, %bb.n ]
-  %.239 = phi i64 [ %.1, %bb.x ], [ 5, %bb.n ]
+8:                                                ; preds = %5
+  %or.cond.i = icmp eq i32 %.0, 15
+  br i1 %or.cond.i, label %11, label %bb.x
+
+bb.x:                                             ; preds = %8
+  %9 = icmp eq i32 %.0, 11
+  %10 = icmp ne i32 %.2, 5
+  %or.cond7.i = and i1 %10, %9
+  br i1 %or.cond7.i, label %11, label %.thread35
+
+11:                                               ; preds = %bb.x, %8
+  store i32 1, ptr %4, align 4, !tbaa !35
+  br label %_ZNK6icu_7825RelativeDateTimeFormatter18formatAbsoluteImplE14UDateDirection17UDateAbsoluteUnitRNS_29FormattedRelativeDateTimeDataER10UErrorCode.exit
+
+.thread35:                                        ; preds = %bb.x
   %i.h = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !69   ; 3 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.l = load i32, ptr %i.k, align 8, !tbaa !67
   %i.m = getelementptr inbounds nuw i8, ptr %i.j, i64 24
-  %invariant.gep.i.i = getelementptr [384 x i8], ptr %i.m, i64 %.040
-  %invariant.gep14.i.i = getelementptr [64 x i8], ptr %invariant.gep.i.i, i64 %.239
+  %12 = zext nneg i32 %.0 to i64
+  %invariant.gep.i.i = getelementptr [384 x i8], ptr %i.m, i64 %12
+  %13 = zext nneg i32 %.2 to i64
+  %invariant.gep14.i.i = getelementptr [64 x i8], ptr %invariant.gep.i.i, i64 %13
   %i.n = getelementptr inbounds nuw i8, ptr %i.j, i64 23128
   br label %bb.y
 
@@ -309,16 +328,19 @@ _ZNK6icu_7825RelativeDateTimeFormatter18formatAbsoluteImplE14UDateDirection17UDa
   %i.v = getelementptr inbounds nuw i8, ptr %3, i64 140
   %i.w = load i32, ptr %i.v, align 4, !tbaa !78
   %i.x = tail call noundef i32 @_ZN6icu_7822FormattedStringBuilder6insertEiRKNS_13UnicodeStringENS0_5FieldER10UErrorCode(ptr noundef nonnull align 8 dereferenceable(136) %i.h, i32 noundef %i.w, ptr noundef nonnull align 8 dereferenceable(64) %.010.i.i, i8 64, ptr noundef nonnull align 4 dereferenceable(4) %4) ; 0 uses
-  %5 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %6 = tail call noundef i32 @_ZNK6icu_7822FormattedStringBuilder6lengthEv(ptr noundef nonnull align 8 dereferenceable(136) %5)
-  %.not28 = icmp eq i32 %6, 0
+  br label %_ZNK6icu_7825RelativeDateTimeFormatter18formatAbsoluteImplE14UDateDirection17UDateAbsoluteUnitRNS_29FormattedRelativeDateTimeDataER10UErrorCode.exit
+
+_ZNK6icu_7825RelativeDateTimeFormatter18formatAbsoluteImplE14UDateDirection17UDateAbsoluteUnitRNS_29FormattedRelativeDateTimeDataER10UErrorCode.exit: ; preds = %11, %_ZNK6icu_7825RelativeDateTimeFormatter18formatAbsoluteImplE14UDateDirection17UDateAbsoluteUnitRNS_29FormattedRelativeDateTimeDataER10UErrorCode.exit.a
+  %14 = getelementptr inbounds nuw i8, ptr %3, i64 8
+  %15 = tail call noundef i32 @_ZNK6icu_7822FormattedStringBuilder6lengthEv(ptr noundef nonnull align 8 dereferenceable(136) %14)
+  %.not28 = icmp eq i32 %15, 0
   br i1 %.not28, label %.thread, label %bb.ab
 
-.thread:                                          ; preds = %bb.n, %bb.i, %_ZNK6icu_7825RelativeDateTimeFormatter18formatAbsoluteImplE14UDateDirection17UDateAbsoluteUnitRNS_29FormattedRelativeDateTimeDataER10UErrorCode.exit.a, %bb.x
+.thread:                                          ; preds = %bb.i, %_ZNK6icu_7825RelativeDateTimeFormatter18formatAbsoluteImplE14UDateDirection17UDateAbsoluteUnitRNS_29FormattedRelativeDateTimeDataER10UErrorCode.exit, %5
   tail call void @_ZNK6icu_7825RelativeDateTimeFormatter17formatNumericImplEd21URelativeDateTimeUnitRNS_29FormattedRelativeDateTimeDataER10UErrorCode(ptr noundef nonnull align 8 dereferenceable(88) %0, double noundef %1, i32 noundef %2, ptr noundef nonnull align 8 dereferenceable(300) %3, ptr noundef nonnull align 4 dereferenceable(4) %4)
   br label %bb.ab
 
-bb.ab:                                            ; preds = %.thread, %_ZNK6icu_7825RelativeDateTimeFormatter18formatAbsoluteImplE14UDateDirection17UDateAbsoluteUnitRNS_29FormattedRelativeDateTimeDataER10UErrorCode.exit.a, %bb.a
+bb.ab:                                            ; preds = %.thread, %_ZNK6icu_7825RelativeDateTimeFormatter18formatAbsoluteImplE14UDateDirection17UDateAbsoluteUnitRNS_29FormattedRelativeDateTimeDataER10UErrorCode.exit, %bb.a
   ret void
 }
 

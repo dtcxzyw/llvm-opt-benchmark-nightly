@@ -204,7 +204,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e
   %i.r = getelementptr inbounds nuw i8, ptr %3, i64 24
-  %i.s = load i32, ptr %i.r, align 8, !tbaa !76   ; 3 uses
+  %i.s = load i32, ptr %i.r, align 8, !tbaa !76   ; 5 uses
   %i.t = getelementptr inbounds nuw i8, ptr %4, i64 24
   %i.u = load i32, ptr %i.t, align 8, !tbaa !76
   %.not54 = icmp eq i32 %i.s, %i.u
@@ -237,23 +237,31 @@ bb.i:                                             ; preds = %_ZNK9func_decl12is_
 
 _ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit: ; preds = %_ZNK9func_decl12is_injectiveEv.exit, %bb.i
   %.0.i = phi i32 [ %i.ae, %bb.i ], [ 0, %_ZNK9func_decl12is_injectiveEv.exit ] ; 5 uses
-  %.not5572 = icmp eq i32 %i.s, 0
-  br i1 %.not5572, label %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit62, label %.lr.ph.a
+  %6 = getelementptr inbounds nuw i8, ptr %3, i64 32 ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 2 uses
+  br i1 %.fr, label %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.outer.us.preheader, label %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.a, !llvm.loop !140
 
-.lr.ph.a:                                         ; preds = %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit
-  %6 = add i32 %i.s, -1
-  %7 = getelementptr inbounds nuw i8, ptr %3, i64 32 ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 2 uses
-  %9 = zext i32 %6 to i64                         ; 2 uses
-  br i1 %.fr, label %.lr.ph.split.us.outer, label %.lr.ph.split
+_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.outer.us.preheader: ; preds = %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit
+  %.not55.us138144.not = icmp eq i32 %i.s, 0
+  br i1 %.not55.us138144.not, label %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit62, label %.lr.ph140.lr.ph
 
-.lr.ph.split.us.outer:                            ; preds = %.lr.ph.a, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.thread
-  %indvars.iv84.ph = phi i64 [ %indvars.iv.next85105, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.thread ], [ %9, %.lr.ph.a ]
-  %.04873.us.ph = phi i1 [ true, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.thread ], [ false, %.lr.ph.a ]
+.lr.ph140.lr.ph:                                  ; preds = %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.outer.us.preheader
+  %8 = zext i32 %i.s to i64
+  br label %.lr.ph.split.us.outer
+
+.lr.ph.a:                                         ; preds = %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit57.us
+  %9 = and i64 %indvars.iv.next97139, 4294967295  ; 2 uses
+  %.not55.us138 = icmp eq i64 %9, 0
+  br i1 %.not55.us138, label %.thread.thread, label %.lr.ph.split.us.outer, !llvm.loop !140
+
+.lr.ph.split.us.outer:                            ; preds = %.lr.ph140.lr.ph, %.lr.ph.a
+  %indvars.iv84.ph = phi i64 [ %8, %.lr.ph140.lr.ph ], [ %9, %.lr.ph.a ]
+  %.04873.us.ph = phi i1 [ false, %.lr.ph140.lr.ph ], [ true, %.lr.ph.a ]
   br label %.lr.ph.split.us
 
-.lr.ph.split.us:                                  ; preds = %.lr.ph.split.us.outer, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.a
-  %indvars.iv84 = phi i64 [ %indvars.iv.next85, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.a ], [ %indvars.iv84.ph, %.lr.ph.split.us.outer ] ; 6 uses
+.lr.ph.split.us:                                  ; preds = %.lr.ph.split.us.outer, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us
+  %indvars.iv84 = phi i64 [ %indvars.iv84.ph, %.lr.ph.split.us.outer ], [ %indvars.iv.next97139, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us ]
+  %indvars.iv.next97139 = add nsw i64 %indvars.iv84, -1 ; 4 uses
   %i.af = load ptr, ptr %5, align 8, !tbaa !65    ; 2 uses
   %i.ag = icmp eq ptr %i.af, null
   br i1 %i.ag, label %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit57.us, label %bb.j
@@ -265,28 +273,36 @@ bb.j:                                             ; preds = %.lr.ph.split.us
 
 _ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit57.us: ; preds = %bb.j, %.lr.ph.split.us
   %.0.i56.us = phi i32 [ %i.ai, %bb.j ], [ 0, %.lr.ph.split.us ]
-  %i.aj = getelementptr inbounds nuw [8 x i8], ptr %7, i64 %indvars.iv84
+  %10 = and i64 %indvars.iv.next97139, 4294967295 ; 2 uses
+  %i.aj = getelementptr inbounds nuw [8 x i8], ptr %6, i64 %10
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !72
-  %i.al = getelementptr inbounds nuw [8 x i8], ptr %8, i64 %indvars.iv84
+  %i.al = getelementptr inbounds nuw [8 x i8], ptr %7, i64 %10
   %i.am = load ptr, ptr %i.al, align 8, !tbaa !72
   %i.an = tail call noundef i32 @_ZN1q4eval7compareEjPKPN3euf5enodeEP4exprS7_R7svectorISt4pairIS3_S3_EjE(ptr noundef nonnull align 8 dereferenceable(208) %0, i32 noundef %1, ptr noundef %2, ptr noundef %i.ak, ptr noundef %i.am, ptr noundef nonnull align 8 dereferenceable(8) %5)
-  switch i32 %i.an, label %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.a [
-    i32 0, label %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.thread
+  switch i32 %i.an, label %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us [
+    i32 0, label %.lr.ph.a
     i32 -1, label %.split.us
-  ]
+  ], !llvm.loop !140
 
-_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.a: ; preds = %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit57.us
-  %.not55.us.a = icmp eq i64 %indvars.iv84, 0
-  %indvars.iv.next85 = add nsw i64 %indvars.iv84, -1
-  br i1 %.not55.us.a, label %.thread, label %.lr.ph.split.us, !llvm.loop !140
+_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us: ; preds = %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit57.us
+  %.not55.us = icmp eq i64 %indvars.iv.next97139, 0
+  br i1 %.not55.us, label %.thread, label %.lr.ph.split.us, !llvm.loop !140
 
-_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.thread: ; preds = %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit57.us
-  %.not55.us104 = icmp eq i64 %indvars.iv84, 0
-  %indvars.iv.next85105 = add nsw i64 %indvars.iv84, -1
-  br i1 %.not55.us104, label %.thread.thread, label %.lr.ph.split.us.outer, !llvm.loop !140
+_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.a: ; preds = %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit
+  %.not55.us.a = icmp eq i32 %i.s, 0
+  br i1 %.not55.us.a, label %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit62, label %.lr.ph135
 
-.lr.ph.split:                                     ; preds = %.lr.ph.a, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit
-  %indvars.iv = phi i64 [ %indvars.iv.next, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit ], [ %9, %.lr.ph.a ] ; 4 uses
+.lr.ph135:                                        ; preds = %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.a
+  %11 = zext i32 %i.s to i64
+  br label %.lr.ph.split
+
+_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.thread: ; preds = %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit57
+  %.not55.us104 = icmp eq i64 %indvars.iv.next134, 0
+  br i1 %.not55.us104, label %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit62, label %.lr.ph.split, !llvm.loop !140
+
+.lr.ph.split:                                     ; preds = %.lr.ph135, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.thread
+  %indvars.iv = phi i64 [ %11, %.lr.ph135 ], [ %indvars.iv.next134, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.thread ]
+  %indvars.iv.next134 = add nsw i64 %indvars.iv, -1 ; 3 uses
   %i.ao = load ptr, ptr %5, align 8, !tbaa !65    ; 2 uses
   %i.ap = icmp eq ptr %i.ao, null
   br i1 %i.ap, label %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit57, label %bb.k
@@ -298,15 +314,16 @@ bb.k:                                             ; preds = %.lr.ph.split
 
 _ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit57: ; preds = %.lr.ph.split, %bb.k
   %.0.i56 = phi i32 [ %i.ar, %bb.k ], [ 0, %.lr.ph.split ]
-  %i.as = getelementptr inbounds nuw [8 x i8], ptr %7, i64 %indvars.iv
+  %12 = and i64 %indvars.iv.next134, 4294967295   ; 2 uses
+  %i.as = getelementptr inbounds nuw [8 x i8], ptr %6, i64 %12
   %i.at = load ptr, ptr %i.as, align 8, !tbaa !72
-  %i.au = getelementptr inbounds nuw [8 x i8], ptr %8, i64 %indvars.iv
+  %i.au = getelementptr inbounds nuw [8 x i8], ptr %7, i64 %12
   %i.av = load ptr, ptr %i.au, align 8, !tbaa !72
-  %i.aw = tail call noundef i32 @_ZN1q4eval7compareEjPKPN3euf5enodeEP4exprS7_R7svectorISt4pairIS3_S3_EjE(ptr noundef nonnull align 8 dereferenceable(208) %0, i32 noundef %1, ptr noundef %2, ptr noundef %i.at, ptr noundef %i.av, ptr noundef nonnull align 8 dereferenceable(8) %5) ; 2 uses
-  switch i32 %i.aw, label %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit [
-    i32 0, label %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit62
+  %i.aw = tail call noundef i32 @_ZN1q4eval7compareEjPKPN3euf5enodeEP4exprS7_R7svectorISt4pairIS3_S3_EjE(ptr noundef nonnull align 8 dereferenceable(208) %0, i32 noundef %1, ptr noundef %2, ptr noundef %i.at, ptr noundef %i.av, ptr noundef nonnull align 8 dereferenceable(8) %5)
+  switch i32 %i.aw, label %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.thread [
+    i32 0, label %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit59._ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit64.loopexit_crit_edge
     i32 -1, label %.split.us
-  ]
+  ], !llvm.loop !140
 
 .split.us:                                        ; preds = %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit57, %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit57.us
   %.us-phi = phi i32 [ %.0.i56.us, %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit57.us ], [ %.0.i56, %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit57 ] ; 7 uses
@@ -391,15 +408,10 @@ _ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit59.thread: ; preds = %bb.
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
   br i1 %niter.ncmp.1, label %._crit_edge.thread.loopexit.unr-lcssa, label %.lr.ph76, !llvm.loop !141
 
-_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit: ; preds = %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit57
-  %indvars.iv.next = add nsw i64 %indvars.iv, -1
-  %.not55 = icmp eq i64 %indvars.iv, 0
-  br i1 %.not55, label %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit62, label %.lr.ph.split, !llvm.loop !140
-
-.thread:                                          ; preds = %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.a
+.thread:                                          ; preds = %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us
   br i1 %.04873.us.ph, label %.thread.thread, label %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit62
 
-.thread.thread:                                   ; preds = %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.thread, %.thread
+.thread.thread:                                   ; preds = %.lr.ph.a, %.thread
   %i.ce = load ptr, ptr %5, align 8, !tbaa !65    ; 2 uses
   %.not.i61 = icmp eq ptr %i.ce, null
   br i1 %.not.i61, label %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit62, label %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit62.sink.split
@@ -412,8 +424,11 @@ _ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit62.sink.split: ; preds =
   store i32 %.sink, ptr %i.cf, align 4, !tbaa !29
   br label %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit62
 
-_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit62: ; preds = %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit, %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit57, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit62.sink.split, %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit59, %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit, %.split.us, %.thread.thread, %.thread, %bb.f, %bb.e, %bb.c, %bb.d, %bb.b, %bb.a
-  %.4 = phi i32 [ -1, %bb.b ], [ 1, %bb.a ], [ 0, %bb.c ], [ 0, %bb.e ], [ 0, %bb.f ], [ 0, %bb.d ], [ 1, %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit ], [ 0, %.split.us ], [ 1, %.thread ], [ 0, %.thread.thread ], [ %.4.ph, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit62.sink.split ], [ -1, %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit59 ], [ %i.aw, %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit57 ], [ 1, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit ]
+_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit59._ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit64.loopexit_crit_edge: ; preds = %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit57
+  br label %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit62, !llvm.loop !140
+
+_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit62: ; preds = %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.outer.us.preheader, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.thread, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.a, %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit59._ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit64.loopexit_crit_edge, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit62.sink.split, %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit59, %.split.us, %.thread.thread, %.thread, %bb.f, %bb.e, %bb.c, %bb.d, %bb.b, %bb.a
+  %.4 = phi i32 [ -1, %bb.b ], [ 1, %bb.a ], [ 0, %bb.c ], [ 0, %bb.e ], [ 0, %bb.f ], [ 0, %bb.d ], [ -1, %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit59 ], [ %.4.ph, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit62.sink.split ], [ 1, %.thread ], [ 0, %.split.us ], [ 0, %.thread.thread ], [ 0, %_ZNK6vectorISt4pairIPN3euf5enodeES3_ELb0EjE4sizeEv.exit59._ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit64.loopexit_crit_edge ], [ 1, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.a ], [ 1, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.us.thread ], [ 1, %_ZN6vectorISt4pairIPN3euf5enodeES3_ELb0EjE6shrinkEj.exit.outer.us.preheader ]
   ret i32 %.4
 }
 

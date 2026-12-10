@@ -205,16 +205,14 @@ _ZNKSt3__114default_deleteIN3jxl19RenderPipelineStageEEclB8nn180100EPS2_.exit.i.
   br label %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit321
 
 _ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit321: ; preds = %bb.bn, %_ZNKSt3__114default_deleteIN3jxl19RenderPipelineStageEEclB8nn180100EPS2_.exit.i.i320
-  %i.pw = icmp eq i32 %i.pr, 0
-  br i1 %i.pw, label %bb.bo, label %42
-
-42:                                               ; preds = %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit321
+  %i.pw = icmp eq i32 %i.pr, 0                    ; 2 uses
+  %spec.select492 = zext i1 %i.pw to i8
   br label %bb.bo
 
-bb.bo:                                            ; preds = %bb.bj, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit321, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit318, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit315, %42
-  %.sroa.0375.26 = phi i32 [ 0, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit321 ], [ %i.pr, %42 ], [ 0, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit318 ], [ %i.pf, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit315 ], [ 1, %bb.bj ]
-  %.5197 = phi i8 [ 1, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit321 ], [ 0, %42 ], [ 1, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit318 ], [ 0, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit315 ], [ 0, %bb.bj ]
-  %cond7 = phi i1 [ true, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit321 ], [ false, %42 ], [ true, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit318 ], [ false, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit315 ], [ false, %bb.bj ]
+bb.bo:                                            ; preds = %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit321, %bb.bj, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit318, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit315
+  %.sroa.0375.26 = phi i32 [ %i.pr, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit321 ], [ 1, %bb.bj ], [ 0, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit318 ], [ %i.pf, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit315 ]
+  %.5197 = phi i8 [ %spec.select492, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit321 ], [ 0, %bb.bj ], [ 1, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit318 ], [ 0, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit315 ]
+  %cond7 = phi i1 [ %i.pw, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit321 ], [ false, %bb.bj ], [ true, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit318 ], [ false, %_ZNSt3__110unique_ptrIN3jxl19RenderPipelineStageENS_14default_deleteIS2_EEED2B8nn180100Ev.exit315 ]
   %i.px = load ptr, ptr %29, align 8, !tbaa !330  ; 3 uses
   store ptr null, ptr %29, align 8, !tbaa !330
   %.not.i.i322 = icmp eq ptr %i.px, null
