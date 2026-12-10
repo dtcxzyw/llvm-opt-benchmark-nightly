@@ -2,8 +2,8 @@ Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchm
 inline.NumInlined: 1290
 inline.NumDeleted: 513
 loop-unroll.NumCompletelyUnrolled: 6
-loop-unroll.NumRuntimeUnrolled: 13
-loop-unroll.NumUnrolled: 19
+loop-unroll.NumRuntimeUnrolled: 14
+loop-unroll.NumUnrolled: 20
 begin_hunk_0_@_ZN3gmx4Grid15setNonLocalGridEiRKNS_14GridDimensionsENS_8ArrayRefIKSt4pairIiiEEEiNS4_IKiEENS4_IKNS_11BasicVectorIfEEEEPNS_11GridSetDataEPNS_16nbnxn_atomdata_tE:bb.a
   br i1 %.not.i.i55, label %_ZNSt6vectorIiSaIiEE6resizeEm.exit, label %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i56
 
@@ -205,10 +205,10 @@ bb.e:                                             ; preds = %.lr.ph104, %.loopex
   %indvars.iv122 = phi i64 [ %i.ao, %.lr.ph104 ], [ %indvars.iv.next123, %.loopexit ] ; 7 uses
   %i.ar = phi i32 [ 0, %.lr.ph104 ], [ %i.fa, %.loopexit ]
   %i.as = load i32, ptr %i.ad, align 4, !tbaa !104
-  %i.at = trunc nsw i64 %indvars.iv122 to i32
+  %i.at = trunc i64 %indvars.iv122 to i32
   %i.au = add i32 %i.as, %i.at
   %i.av = load i32, ptr %5, align 4, !tbaa !15    ; 3 uses
-  %i.aw = mul i32 %i.au, %i.av                    ; 7 uses
+  %i.aw = mul i32 %i.au, %i.av                    ; 8 uses
   %i.ax = icmp sgt i32 %i.av, 0
   br i1 %i.ax, label %.lr.ph, label %..preheader88_crit_edge
 
@@ -226,7 +226,7 @@ bb.e:                                             ; preds = %.lr.ph104, %.loopex
   br label %bb.f
 
 .preheader88:                                     ; preds = %bb.f, %..preheader88_crit_edge
-  %.pre-phi130 = phi i64 [ %.pre129, %..preheader88_crit_edge ], [ %i.bc, %bb.f ] ; 5 uses
+  %.pre-phi130 = phi i64 [ %.pre129, %..preheader88_crit_edge ], [ %i.bc, %bb.f ] ; 7 uses
   %.pre-phi = phi i64 [ %.pre128, %..preheader88_crit_edge ], [ %i.bk, %bb.f ] ; 3 uses
   %i.bd = icmp sgt i64 %.pre-phi, %.pre-phi130
   br i1 %i.bd, label %.lr.ph145.preheader, label %.critedge
@@ -264,9 +264,9 @@ bb.g:                                             ; preds = %.lr.ph145
   br label %.critedge, !llvm.loop !296
 
 .critedge:                                        ; preds = %bb.g, %..critedge_crit_edge147, %.preheader88
-  %indvars.iv114.lcssa = phi i64 [ %.pre-phi, %.preheader88 ], [ %indvars.iv114144, %..critedge_crit_edge147 ], [ %indvars.iv.next115, %bb.g ]
+  %indvars.iv114.lcssa = phi i64 [ %.pre-phi, %.preheader88 ], [ %indvars.iv114144, %..critedge_crit_edge147 ], [ %indvars.iv.next115, %bb.g ] ; 2 uses
   %.lcssa142 = phi i1 [ false, %.preheader88 ], [ true, %..critedge_crit_edge147 ], [ false, %bb.g ] ; 2 uses
-  %i.bq = trunc nsw i64 %indvars.iv114.lcssa to i32 ; 3 uses
+  %i.bq = trunc i64 %indvars.iv114.lcssa to i32   ; 3 uses
   %i.br = load i8, ptr %2, align 8, !tbaa !74, !range !75, !noundef !76
   %i.bs = trunc nuw i8 %i.br to i1
   br i1 %i.bs, label %bb.h, label %bb.j
@@ -312,7 +312,7 @@ bb.i:                                             ; preds = %bb.h
   br label %.loopexit
 
 bb.j:                                             ; preds = %.critedge
-  %i.cs = load i32, ptr %i.ae, align 4, !tbaa !86 ; 5 uses
+  %i.cs = load i32, ptr %i.ae, align 4, !tbaa !86 ; 6 uses
   %i.ct = xor i32 %i.aw, -1
   %i.cu = add i32 %i.bq, %i.ct
   %i.cv = add i32 %i.cu, %i.cs
@@ -336,12 +336,25 @@ bb.j:                                             ; preds = %.critedge
   br i1 %i.dk, label %.lr.ph98.preheader, label %.loopexit
 
 .lr.ph98.preheader:                               ; preds = %bb.j
-  %i.dl = sext i32 %i.cs to i64
+  %i.dl = sext i32 %i.cs to i64                   ; 3 uses
+  %15 = add i32 %i.cs, %i.aw
+  %16 = sext i32 %15 to i64
+  %sext = shl i64 %indvars.iv114.lcssa, 32
+  %17 = ashr exact i64 %sext, 32
+  %.neg157 = add nsw i64 %.pre-phi130, 1
   br label %.lr.ph98
 
 .lr.ph98:                                         ; preds = %.lr.ph98.preheader, %._crit_edge
-  %indvars.iv117 = phi i64 [ %.pre-phi130, %.lr.ph98.preheader ], [ %indvars.iv.next118, %._crit_edge ] ; 2 uses
+  %indvar = phi i64 [ 0, %.lr.ph98.preheader ], [ %indvar.next, %._crit_edge ] ; 3 uses
+  %indvars.iv117 = phi i64 [ %.pre-phi130, %.lr.ph98.preheader ], [ %indvars.iv.next118, %._crit_edge ] ; 5 uses
   %.06596 = phi i32 [ 0, %.lr.ph98.preheader ], [ %i.ei, %._crit_edge ] ; 2 uses
+  %18 = mul i64 %indvar, %i.dl
+  %19 = add i64 %18, %16
+  %smin = tail call i64 @llvm.smin.i64(i64 %19, i64 %17) ; 2 uses
+  %20 = mul i64 %indvar, %i.dl                    ; 2 uses
+  %21 = add i64 %.pre-phi130, %20
+  %22 = sub i64 %smin, %21
+  %.neg = add i64 %.neg157, %20
   %i.dm = mul nsw i32 %.06596, %i.cs
   %i.dn = add nsw i32 %i.dm, %i.aw                ; 3 uses
   %i.do = add nsw i32 %i.dn, %i.cs
@@ -373,40 +386,87 @@ bb.j:                                             ; preds = %.critedge
 
 .lr.ph95:                                         ; preds = %.preheader
   %i.ee = load ptr, ptr %i.af, align 8, !tbaa !80
-  %i.ef = getelementptr inbounds nuw [8 x i8], ptr %i.ee, i64 %indvars.iv122 ; 3 uses
-  %i.eg = getelementptr inbounds nuw i8, ptr %i.ef, i64 4 ; 2 uses
+  %i.ef = getelementptr inbounds nuw [8 x i8], ptr %i.ee, i64 %indvars.iv122 ; 5 uses
+  %i.eg = getelementptr inbounds nuw i8, ptr %i.ef, i64 4 ; 4 uses
   %i.eh = sext i32 %.sroa.speculated79 to i64
-  %.pre = load float, ptr %i.ef, align 4, !tbaa !72
-  %.pre127 = load float, ptr %i.eg, align 4, !tbaa !72
-  br label %bb.k
+  %.pre = load float, ptr %i.ef, align 4, !tbaa !72 ; 3 uses
+  %.pre127 = load float, ptr %i.eg, align 4, !tbaa !72 ; 3 uses
+  %xtraiter = and i64 %22, 1
+  %lcmp.mod.not = icmp eq i64 %xtraiter, 0
+  br i1 %lcmp.mod.not, label %.prol.loopexit, label %.prol.loopexit.unr-lcssa
 
-._crit_edge:                                      ; preds = %bb.k, %.preheader
+.prol.loopexit.unr-lcssa:                         ; preds = %.lr.ph95
+  %23 = load i64, ptr %9, align 8
+  %24 = inttoptr i64 %23 to ptr
+  %25 = getelementptr inbounds [12 x i8], ptr %24, i64 %indvars.iv117
+  %26 = getelementptr inbounds nuw i8, ptr %25, i64 8
+  %27 = load float, ptr %26, align 4, !tbaa !72   ; 2 uses
+  %28 = fcmp olt float %27, %.pre
+  %.sroa.speculated75.prol = select i1 %28, float %27, float %.pre ; 2 uses
+  store float %.sroa.speculated75.prol, ptr %i.ef, align 4, !tbaa !119
+  %29 = load i64, ptr %9, align 8
+  %30 = inttoptr i64 %29 to ptr
+  %31 = getelementptr inbounds [12 x i8], ptr %30, i64 %indvars.iv117
+  %32 = getelementptr inbounds nuw i8, ptr %31, i64 8
+  %33 = load float, ptr %32, align 4, !tbaa !72   ; 2 uses
+  %34 = fcmp olt float %.pre127, %33
+  %.sroa.speculated.prol = select i1 %34, float %33, float %.pre127 ; 2 uses
+  store float %.sroa.speculated.prol, ptr %i.eg, align 4, !tbaa !120
+  %indvars.iv.next120.prol = add nsw i64 %indvars.iv117, 1
+  br label %.prol.loopexit
+
+.prol.loopexit:                                   ; preds = %.prol.loopexit.unr-lcssa, %.lr.ph95
+  %.unr = phi float [ %.pre127, %.lr.ph95 ], [ %.sroa.speculated.prol, %.prol.loopexit.unr-lcssa ]
+  %.unr156 = phi float [ %.pre, %.lr.ph95 ], [ %.sroa.speculated75.prol, %.prol.loopexit.unr-lcssa ]
+  %indvars.iv119.unr = phi i64 [ %indvars.iv117, %.lr.ph95 ], [ %indvars.iv.next120.prol, %.prol.loopexit.unr-lcssa ]
+  %35 = icmp eq i64 %smin, %.neg
+  br i1 %35, label %._crit_edge, label %bb.k
+
+._crit_edge:                                      ; preds = %.prol.loopexit, %bb.k, %.preheader
   %i.ei = add nuw nsw i32 %.06596, 1              ; 2 uses
   %indvars.iv.next118 = add nsw i64 %indvars.iv117, %i.dl
   %exitcond.not = icmp eq i32 %i.ei, %i.cw
+  %indvar.next = add i64 %indvar, 1
   br i1 %exitcond.not, label %.loopexit, label %.lr.ph98, !llvm.loop !297
 
-bb.k:                                             ; preds = %.lr.ph95, %bb.k
-  %i.ej = phi float [ %.pre127, %.lr.ph95 ], [ %.sroa.speculated.a, %bb.k ] ; 2 uses
-  %i.ek = phi float [ %.pre, %.lr.ph95 ], [ %.sroa.speculated75.a, %bb.k ] ; 2 uses
-  %indvars.iv119 = phi i64 [ %indvars.iv117, %.lr.ph95 ], [ %indvars.iv.next120.a, %bb.k ] ; 3 uses
+bb.k:                                             ; preds = %.prol.loopexit, %bb.k
+  %i.ej = phi float [ %.sroa.speculated.a, %bb.k ], [ %.unr, %.prol.loopexit ] ; 2 uses
+  %i.ek = phi float [ %.sroa.speculated75.a, %bb.k ], [ %.unr156, %.prol.loopexit ] ; 2 uses
+  %indvars.iv119 = phi i64 [ %indvars.iv.next120.a, %bb.k ], [ %indvars.iv119.unr, %.prol.loopexit ] ; 4 uses
+  %36 = load i64, ptr %9, align 8
+  %37 = inttoptr i64 %36 to ptr
+  %38 = getelementptr inbounds [12 x i8], ptr %37, i64 %indvars.iv119
+  %39 = getelementptr inbounds nuw i8, ptr %38, i64 8
+  %40 = load float, ptr %39, align 4, !tbaa !72   ; 2 uses
+  %41 = fcmp olt float %40, %i.ek
+  %.sroa.speculated75 = select i1 %41, float %40, float %i.ek ; 3 uses
+  store float %.sroa.speculated75, ptr %i.ef, align 4, !tbaa !119
+  %42 = load i64, ptr %9, align 8
+  %43 = inttoptr i64 %42 to ptr
+  %44 = getelementptr inbounds [12 x i8], ptr %43, i64 %indvars.iv119
+  %45 = getelementptr inbounds nuw i8, ptr %44, i64 8
+  %46 = load float, ptr %45, align 4, !tbaa !72   ; 2 uses
+  %47 = fcmp olt float %i.ej, %46
+  %.sroa.speculated = select i1 %47, float %46, float %i.ej ; 3 uses
+  store float %.sroa.speculated, ptr %i.eg, align 4, !tbaa !120
+  %indvars.iv.next120 = add nsw i64 %indvars.iv119, 1 ; 2 uses
   %i.el = load i64, ptr %9, align 8
   %i.em = inttoptr i64 %i.el to ptr
-  %i.en = getelementptr inbounds [12 x i8], ptr %i.em, i64 %indvars.iv119
+  %i.en = getelementptr inbounds [12 x i8], ptr %i.em, i64 %indvars.iv.next120
   %i.eo = getelementptr inbounds nuw i8, ptr %i.en, i64 8
   %i.ep = load float, ptr %i.eo, align 4, !tbaa !72 ; 2 uses
-  %i.eq = fcmp olt float %i.ep, %i.ek
-  %.sroa.speculated75.a = select i1 %i.eq, float %i.ep, float %i.ek ; 2 uses
+  %i.eq = fcmp olt float %i.ep, %.sroa.speculated75
+  %.sroa.speculated75.a = select i1 %i.eq, float %i.ep, float %.sroa.speculated75 ; 2 uses
   store float %.sroa.speculated75.a, ptr %i.ef, align 4, !tbaa !119
   %i.er = load i64, ptr %9, align 8
   %i.es = inttoptr i64 %i.er to ptr
-  %i.et = getelementptr inbounds [12 x i8], ptr %i.es, i64 %indvars.iv119
+  %i.et = getelementptr inbounds [12 x i8], ptr %i.es, i64 %indvars.iv.next120
   %i.eu = getelementptr inbounds nuw i8, ptr %i.et, i64 8
   %i.ev = load float, ptr %i.eu, align 4, !tbaa !72 ; 2 uses
-  %i.ew = fcmp olt float %i.ej, %i.ev
-  %.sroa.speculated.a = select i1 %i.ew, float %i.ev, float %i.ej ; 2 uses
+  %i.ew = fcmp olt float %.sroa.speculated, %i.ev
+  %.sroa.speculated.a = select i1 %i.ew, float %i.ev, float %.sroa.speculated ; 2 uses
   store float %.sroa.speculated.a, ptr %i.eg, align 4, !tbaa !120
-  %indvars.iv.next120.a = add nsw i64 %indvars.iv119, 1 ; 2 uses
+  %indvars.iv.next120.a = add nsw i64 %indvars.iv119, 2 ; 2 uses
   %i.ex = icmp slt i64 %indvars.iv.next120.a, %i.eh
   br i1 %i.ex, label %bb.k, label %._crit_edge, !llvm.loop !298
 
@@ -808,6 +868,9 @@ declare i32 @llvm.vector.reduce.add.v4i32(<4 x i32>) #15
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.vector.reduce.add.v4i64(<4 x i64>) #15
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.smin.i64(i64, i64) #15
 
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="skylake-avx512" "target-features"="+adx,+aes,+avx,+avx2,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512vl,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdrnd,+rdseed,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves" }
 attributes #1 = { noreturn "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="skylake-avx512" "target-features"="+adx,+aes,+avx,+avx2,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512vl,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdrnd,+rdseed,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves" }

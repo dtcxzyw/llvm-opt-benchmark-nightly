@@ -205,15 +205,17 @@ bb.l:                                             ; preds = %.loopexit174.i
 .outer.split.i:                                   ; preds = %.loopexit173.i, %.outer.backedge.i
   %i.id = phi ptr [ %storemerge258.i, %.outer.backedge.i ], [ %i.ib, %.loopexit173.i ] ; 2 uses
   %.3142.ph205.i = phi i32 [ %.3142.ph.be.i, %.outer.backedge.i ], [ %.2141.fr.i, %.loopexit173.i ] ; 2 uses
-  %.promoted202206.i = load ptr, ptr %i.d, align 8 ; 2 uses
+  %.promoted202206.i = load ptr, ptr %i.d, align 8 ; 4 uses
   %i.ie = icmp ult ptr %.promoted202206.i, %i.ae
   br i1 %i.ie, label %.lr.ph842, label %.loopexit171.split.i
 
 bb.m:                                             ; preds = %bb.n
   %i.if = icmp ult ptr %i.ih, %i.ae
+  %indvar.next = add i32 %indvar, 1
   br i1 %i.if, label %.lr.ph842, label %.loopexit171.split.i
 
 .lr.ph842:                                        ; preds = %.outer.split.i, %bb.m
+  %indvar = phi i32 [ %indvar.next, %bb.m ], [ 0, %.outer.split.i ] ; 2 uses
   %i.ig = phi ptr [ %i.ih, %bb.m ], [ %.promoted202206.i, %.outer.split.i ] ; 3 uses
   %i.ih = getelementptr inbounds nuw i8, ptr %i.ig, i64 1 ; 7 uses
   store ptr %i.ih, ptr %i.d, align 8, !tbaa !45
@@ -238,18 +240,24 @@ bb.n:                                             ; preds = %.lr.ph842
   %i.ip = and i32 %i.io, 15
   switch i32 %i.ip, label %bb.m [
     i32 2, label %.outer.backedge.i
-    i32 6, label %.loopexit172.i
+    i32 6, label %.loopexit172.i.loopexit
     i32 7, label %bb.o
   ]
 
 bb.o:                                             ; preds = %bb.n
+  %.promoted202206.i846.le = ptrtoaddr ptr %.promoted202206.i to i64
   store i32 12, ptr %1, align 4, !tbaa !29
   br label %.loopexit172.i
 
-.loopexit172.i:                                   ; preds = %bb.n, %bb.o
+.loopexit172.i.loopexit:                          ; preds = %bb.n
+  %.promoted202206.i846.le1111 = ptrtoaddr ptr %.promoted202206.i to i64
+  br label %.loopexit172.i
+
+.loopexit172.i:                                   ; preds = %.loopexit172.i.loopexit, %bb.o
+  %.promoted202206.i8461033 = phi i64 [ %.promoted202206.i846.le1111, %.loopexit172.i.loopexit ], [ %.promoted202206.i846.le, %bb.o ]
   %i.iq = load ptr, ptr %i.f, align 8, !tbaa !48  ; 4 uses
   %.not161.i = icmp ne ptr %i.iq, null
-  %i.ir = ptrtoint ptr %i.ih to i64               ; 4 uses
+  %i.ir = ptrtoint ptr %i.ih to i64               ; 3 uses
   %i.is = ptrtoint ptr %.2146.i to i64            ; 2 uses
   %i.it = sub i64 %i.ir, %i.is
   %i.iu = trunc i64 %i.it to i32                  ; 3 uses
@@ -258,14 +266,16 @@ bb.o:                                             ; preds = %bb.n
   br i1 %or.cond294.i, label %.lr.ph213.i.preheader, label %.loopexit170.i
 
 .lr.ph213.i.preheader:                            ; preds = %.loopexit172.i
-  %2 = xor i64 %i.is, -1
-  %3 = add i64 %2, %i.ir                          ; 2 uses
-  %4 = and i64 %3, 4294967295                     ; 2 uses
-  %min.iters.check = icmp samesign ult i64 %4, 8
+  %2 = trunc i64 %.promoted202206.i8461033 to i32
+  %3 = trunc i64 %i.is to i32
+  %4 = sub i32 %2, %3
+  %5 = add i32 %4, %indvar                        ; 2 uses
+  %6 = zext i32 %5 to i64                         ; 2 uses
+  %min.iters.check = icmp ult i32 %5, 8
   br i1 %min.iters.check, label %.lr.ph213.i.preheader869, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph213.i.preheader
-  %n.vec = and i64 %3, 4294967288                 ; 4 uses
+  %n.vec = and i64 %6, 4294967288                 ; 4 uses
   %i.iw = shl nuw nsw i64 %n.vec, 2
   %i.ix = getelementptr i8, ptr %i.iq, i64 %i.iw  ; 2 uses
   %i.iy = trunc nuw i64 %n.vec to i32             ; 2 uses
@@ -291,7 +301,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.jd, label %middle.block, label %vector.body, !llvm.loop !116
 
 middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %4, %n.vec
+  %cmp.n = icmp eq i64 %n.vec, %6
   br i1 %cmp.n, label %..loopexit170_crit_edge.i, label %.lr.ph213.i.preheader869
 
 .lr.ph213.i.preheader869:                         ; preds = %.lr.ph213.i.preheader, %middle.block
