@@ -206,11 +206,11 @@ bb.a:
   %i.b = alloca [32 x i8], align 8                ; 11 uses
   %.sroa.11 = alloca [7 x i8], align 1            ; 5 uses
   %i.c = alloca [24 x i8], align 8                ; 14 uses
-  %i.d = alloca [20 x i8], align 1                ; 5 uses
+  %i.d = alloca [20 x i8], align 1                ; 3 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(20) %i.d, ptr noundef nonnull readonly align 1 dereferenceable(20) %2, i64 20, i1 false), !alias.scope !42041
-  %i.e = load i128, ptr %i.d, align 1
+  %i.e = load i128, ptr %2, align 1
   %i.f = xor i128 %i.e, -158744924045115658858349068711954120117
-  %i.g = getelementptr i8, ptr %i.d, i64 16
+  %i.g = getelementptr i8, ptr %2, i64 16
   %i.h = load i32, ptr %i.g, align 1
   %i.i = zext i32 %i.h to i128
   %i.j = xor i128 %i.i, 71954171

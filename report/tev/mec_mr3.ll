@@ -204,7 +204,7 @@ bb.a:
   %4 = alloca %struct.buffer19, align 1           ; 12 uses
   %5 = alloca %struct.buffer436, align 4          ; 5 uses
   %6 = alloca %struct.buffer516, align 4          ; 5 uses
-  %7 = alloca %struct.buffer325, align 1          ; 10 uses
+  %7 = alloca %struct.buffer325, align 1          ; 9 uses
   %i.a = alloca [5 x i32], align 16               ; 10 uses
   %.not = icmp eq i32 %1, 0
   br i1 %.not, label %._crit_edge, label %.lr.ph
@@ -325,7 +325,7 @@ compute_signature.exit.i:                         ; preds = %bb.k, %bb.j
   %i.bl = load ptr, ptr %i.f, align 8, !tbaa !22
   %i.bm = load i32, ptr %3, align 8, !tbaa !21
   %i.bn = zext i32 %i.bm to i64
-  %i.bo = call ptr @realloc(ptr noundef %i.bl, i64 noundef %i.bn) #8 ; 24 uses
+  %i.bo = call ptr @realloc(ptr noundef %i.bl, i64 noundef %i.bn) #8 ; 25 uses
   store ptr %i.bo, ptr %i.f, align 8, !tbaa !22
   %i.bp = load i32, ptr %3, align 8, !tbaa !21    ; 8 uses
   %.not31.i = icmp ne i32 %i.bp, 0
@@ -521,7 +521,7 @@ clean_buffer.exit40.i:                            ; preds = %.lr.ph.preheader.i3
 bb.ab:                                            ; preds = %bb.y
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #7
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(325) %7, ptr noundef nonnull align 1 dereferenceable(325) %i.bo, i64 325, i1 false)
-  %i.dy = call i64 @strnlen(ptr noundef nonnull dereferenceable(1) %7, i64 noundef 65) #9 ; 2 uses
+  %i.dy = call i64 @strnlen(ptr noundef nonnull dereferenceable(1) %i.bo, i64 noundef 65) #9 ; 2 uses
   %.not.i41.i = icmp eq i64 %i.dy, 0
   br i1 %.not.i41.i, label %clean_buffer.exit43.i, label %.lr.ph.preheader.i42.i
 
