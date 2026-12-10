@@ -203,18 +203,14 @@ scalar.ph:                                        ; preds = %scalar.ph, %scalar.
   br i1 %exitcond.not.1, label %._crit_edge, label %scalar.ph, !llvm.loop !12
 
 bb.o:                                             ; preds = %._crit_edge
-  %i.fk = sub nsw i32 %i.ar, %i.ax                ; 3 uses
+  %i.fk = sub nsw i32 %i.ar, %i.ax                ; 2 uses
   %i.fl = zext nneg i32 %i.fk to i64              ; 6 uses
   %i.fm = getelementptr inbounds nuw [2 x i8], ptr %i.au, i64 %i.fl
   %i.fn = load i16, ptr %i.fm, align 2, !tbaa !45 ; 3 uses
-  %17 = icmp sgt i32 %i.fk, 0
-  br i1 %17, label %vector.main.loop.iter.check, label %pixel_set.exit
+  %min.iters.check290 = icmp ult i32 %i.fk, 16
+  br i1 %min.iters.check290, label %vec.epilog.ph, label %vector.ph293
 
-vector.main.loop.iter.check:                      ; preds = %bb.o
-  %min.iters.check292 = icmp ult i32 %i.fk, 16
-  br i1 %min.iters.check292, label %vec.epilog.ph, label %vector.ph293
-
-vector.ph293:                                     ; preds = %vector.main.loop.iter.check
+vector.ph293:                                     ; preds = %bb.o
   %i.fo = and i64 %i.fl, 12
   %n.vec294 = and i64 %i.fl, 2147483632           ; 4 uses
   %broadcast.splatinsert = insertelement <8 x i16> poison, i16 %i.fn, i64 0
@@ -239,8 +235,8 @@ vec.epilog.iter.check:                            ; preds = %middle.block298
   %min.epilog.iters.check = icmp eq i64 %i.fo, 0
   br i1 %min.epilog.iters.check, label %.lr.ph.i, label %vec.epilog.ph, !prof !50
 
-vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
-  %vec.epilog.resume.val = phi i64 [ %n.vec294, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
+vec.epilog.ph:                                    ; preds = %bb.o, %vec.epilog.iter.check
+  %vec.epilog.resume.val = phi i64 [ %n.vec294, %vec.epilog.iter.check ], [ 0, %bb.o ]
   %broadcast.splatinsert301 = insertelement <4 x i16> poison, i16 %i.fn, i64 0
   %broadcast.splat302 = shufflevector <4 x i16> %broadcast.splatinsert301, <4 x i16> poison, <4 x i32> zeroinitializer
   br label %vec.epilog.vector.body
@@ -332,7 +328,7 @@ vec.epilog.scalar.ph321:                          ; preds = %vec.epilog.iter.che
   %exitcond.not.i200 = icmp eq i64 %indvars.iv.next.i199, %wide.trip.count.i197
   br i1 %exitcond.not.i200, label %pixel_set.exit, label %vec.epilog.scalar.ph321, !llvm.loop !18
 
-pixel_set.exit:                                   ; preds = %.lr.ph.i, %vec.epilog.vector.body, %vec.epilog.scalar.ph321, %vec.epilog.vector.body328, %middle.block298, %middle.block317, %bb.s, %bb.o, %._crit_edge
+pixel_set.exit:                                   ; preds = %.lr.ph.i, %vec.epilog.vector.body, %vec.epilog.scalar.ph321, %vec.epilog.vector.body328, %middle.block298, %middle.block317, %bb.s, %._crit_edge
   %.not183.not = icmp eq i32 %.0167, 8
   br i1 %.not183.not, label %bb.t, label %pixel_set.exit208
 
@@ -521,16 +517,12 @@ bb.v:                                             ; preds = %._crit_edge248
   %i.lb = sext i32 %i.la to i64
   %i.lc = getelementptr inbounds [2 x i8], ptr %i.au, i64 %i.lb
   %i.ld = load i16, ptr %i.lc, align 2, !tbaa !45 ; 3 uses
-  %i.le = sub nsw i32 %i.ar, %i.gp                ; 3 uses
-  %18 = icmp sgt i32 %i.le, 0
-  br i1 %18, label %iter.check373, label %pixel_set.exit208
-
-iter.check373:                                    ; preds = %bb.v
+  %i.le = sub nsw i32 %i.ar, %i.gp                ; 2 uses
   %wide.trip.count.i204 = zext nneg i32 %i.le to i64 ; 5 uses
-  %min.iters.check363 = icmp ult i32 %i.le, 16
-  br i1 %min.iters.check363, label %vec.epilog.ph377, label %vector.ph364
+  %min.iters.check362 = icmp ult i32 %i.le, 16
+  br i1 %min.iters.check362, label %vec.epilog.ph377, label %vector.ph364
 
-vector.ph364:                                     ; preds = %iter.check373
+vector.ph364:                                     ; preds = %bb.v
   %i.lf = and i64 %wide.trip.count.i204, 12
   %n.vec365 = and i64 %wide.trip.count.i204, 2147483632 ; 4 uses
   %broadcast.splatinsert366 = insertelement <8 x i16> poison, i16 %i.ld, i64 0
@@ -555,8 +547,8 @@ vec.epilog.iter.check374:                         ; preds = %middle.block371
   %min.epilog.iters.check376 = icmp eq i64 %i.lf, 0
   br i1 %min.epilog.iters.check376, label %vec.epilog.scalar.ph375, label %vec.epilog.ph377, !prof !50
 
-vec.epilog.ph377:                                 ; preds = %iter.check373, %vec.epilog.iter.check374
-  %vec.epilog.resume.val378 = phi i64 [ %n.vec365, %vec.epilog.iter.check374 ], [ 0, %iter.check373 ]
+vec.epilog.ph377:                                 ; preds = %bb.v, %vec.epilog.iter.check374
+  %vec.epilog.resume.val378 = phi i64 [ %n.vec365, %vec.epilog.iter.check374 ], [ 0, %bb.v ]
   %broadcast.splatinsert380 = insertelement <4 x i16> poison, i16 %i.ld, i64 0
   %broadcast.splat381 = shufflevector <4 x i16> %broadcast.splatinsert380, <4 x i16> poison, <4 x i32> zeroinitializer
   br label %vec.epilog.vector.body382
@@ -636,7 +628,7 @@ vec.epilog.vector.body409:                        ; preds = %vec.epilog.vector.b
   %exitcond.not.i213 = icmp eq i64 %indvars.iv.next.i212, %i.lm
   br i1 %exitcond.not.i213, label %pixel_set.exit208, label %.lr.ph.i209, !llvm.loop !29
 
-pixel_set.exit208:                                ; preds = %vec.epilog.scalar.ph375, %vec.epilog.vector.body382, %.lr.ph.i209, %vec.epilog.vector.body409, %middle.block371, %middle.block398, %bb.w, %bb.v, %pixel_set.exit, %._crit_edge248, %._crit_edge259
+pixel_set.exit208:                                ; preds = %vec.epilog.scalar.ph375, %vec.epilog.vector.body382, %.lr.ph.i209, %vec.epilog.vector.body409, %middle.block371, %middle.block398, %bb.w, %pixel_set.exit, %._crit_edge248, %._crit_edge259
   %i.ly = and i64 %.pre260, 300
   %.not186.not = icmp eq i64 %i.ly, 0
   br i1 %.not186.not, label %bb.x, label %pixel_set.exit232
@@ -661,16 +653,12 @@ bb.z:                                             ; preds = %bb.y
   %i.mi = getelementptr [2 x i8], ptr %i.ma, i64 %i.mh ; 4 uses
   %i.mj = getelementptr i8, ptr %i.mi, i64 -2
   %i.mk = load i16, ptr %i.mj, align 2, !tbaa !45 ; 3 uses
-  %i.ml = sub nsw i32 %i.lz, %i.md                ; 3 uses
-  %19 = icmp sgt i32 %i.ml, 0
-  br i1 %19, label %iter.check427, label %pixel_set.exit220
-
-iter.check427:                                    ; preds = %bb.z
+  %i.ml = sub nsw i32 %i.lz, %i.md                ; 2 uses
   %wide.trip.count.i216 = zext nneg i32 %i.ml to i64 ; 5 uses
   %min.iters.check417 = icmp ult i32 %i.ml, 16
   br i1 %min.iters.check417, label %vec.epilog.ph431, label %vector.ph418
 
-vector.ph418:                                     ; preds = %iter.check427
+vector.ph418:                                     ; preds = %bb.z
   %i.mm = and i64 %wide.trip.count.i216, 12
   %n.vec419 = and i64 %wide.trip.count.i216, 2147483632 ; 4 uses
   %broadcast.splatinsert420 = insertelement <8 x i16> poison, i16 %i.mk, i64 0
@@ -695,8 +683,8 @@ vec.epilog.iter.check428:                         ; preds = %middle.block425
   %min.epilog.iters.check430 = icmp eq i64 %i.mm, 0
   br i1 %min.epilog.iters.check430, label %vec.epilog.scalar.ph429, label %vec.epilog.ph431, !prof !50
 
-vec.epilog.ph431:                                 ; preds = %iter.check427, %vec.epilog.iter.check428
-  %vec.epilog.resume.val432 = phi i64 [ %n.vec419, %vec.epilog.iter.check428 ], [ 0, %iter.check427 ]
+vec.epilog.ph431:                                 ; preds = %bb.z, %vec.epilog.iter.check428
+  %vec.epilog.resume.val432 = phi i64 [ %n.vec419, %vec.epilog.iter.check428 ], [ 0, %bb.z ]
   %broadcast.splatinsert434 = insertelement <4 x i16> poison, i16 %i.mk, i64 0
   %broadcast.splat435 = shufflevector <4 x i16> %broadcast.splatinsert434, <4 x i16> poison, <4 x i32> zeroinitializer
   br label %vec.epilog.vector.body436
@@ -790,7 +778,7 @@ vec.epilog.scalar.ph456:                          ; preds = %vec.epilog.iter.che
   %exitcond.not.i225 = icmp eq i64 %indvars.iv.next.i224, %wide.trip.count.i222
   br i1 %exitcond.not.i225, label %pixel_set.exit220, label %vec.epilog.scalar.ph456, !llvm.loop !35
 
-pixel_set.exit220:                                ; preds = %vec.epilog.scalar.ph429, %vec.epilog.vector.body436, %vec.epilog.scalar.ph456, %vec.epilog.vector.body463, %middle.block425, %middle.block452, %bb.ad, %bb.z, %bb.y
+pixel_set.exit220:                                ; preds = %vec.epilog.scalar.ph429, %vec.epilog.vector.body436, %vec.epilog.scalar.ph456, %vec.epilog.vector.body463, %middle.block425, %middle.block452, %bb.ad, %bb.y
   %.not188.not = icmp eq i32 %.0167, 6
   br i1 %.not188.not, label %bb.ae, label %pixel_set.exit232
 
@@ -824,16 +812,12 @@ bb.ag:                                            ; preds = %bb.af
   %i.nz = getelementptr [2 x i8], ptr %i.ma, i64 %i.ny
   %i.oa = getelementptr i8, ptr %i.nz, i64 -2
   %i.ob = load i16, ptr %i.oa, align 2, !tbaa !45 ; 3 uses
-  %i.oc = sub nsw i32 %i.lz, %i.no                ; 3 uses
-  %20 = icmp sgt i32 %i.oc, 0
-  br i1 %20, label %iter.check481, label %pixel_set.exit232
-
-iter.check481:                                    ; preds = %bb.ag
+  %i.oc = sub nsw i32 %i.lz, %i.no                ; 2 uses
   %wide.trip.count.i228 = zext nneg i32 %i.oc to i64 ; 5 uses
-  %min.iters.check471 = icmp ult i32 %i.oc, 16
-  br i1 %min.iters.check471, label %vec.epilog.ph485, label %vector.ph472
+  %min.iters.check472 = icmp ult i32 %i.oc, 16
+  br i1 %min.iters.check472, label %vec.epilog.ph485, label %vector.ph472
 
-vector.ph472:                                     ; preds = %iter.check481
+vector.ph472:                                     ; preds = %bb.ag
   %i.od = and i64 %wide.trip.count.i228, 12
   %n.vec473 = and i64 %wide.trip.count.i228, 2147483632 ; 4 uses
   %broadcast.splatinsert474 = insertelement <8 x i16> poison, i16 %i.ob, i64 0
@@ -858,8 +842,8 @@ vec.epilog.iter.check482:                         ; preds = %middle.block479
   %min.epilog.iters.check484 = icmp eq i64 %i.od, 0
   br i1 %min.epilog.iters.check484, label %vec.epilog.scalar.ph483, label %vec.epilog.ph485, !prof !50
 
-vec.epilog.ph485:                                 ; preds = %iter.check481, %vec.epilog.iter.check482
-  %vec.epilog.resume.val486 = phi i64 [ %n.vec473, %vec.epilog.iter.check482 ], [ 0, %iter.check481 ]
+vec.epilog.ph485:                                 ; preds = %bb.ag, %vec.epilog.iter.check482
+  %vec.epilog.resume.val486 = phi i64 [ %n.vec473, %vec.epilog.iter.check482 ], [ 0, %bb.ag ]
   %broadcast.splatinsert488 = insertelement <4 x i16> poison, i16 %i.ob, i64 0
   %broadcast.splat489 = shufflevector <4 x i16> %broadcast.splatinsert488, <4 x i16> poison, <4 x i32> zeroinitializer
   br label %vec.epilog.vector.body490
@@ -940,7 +924,7 @@ vec.epilog.scalar.ph510:                          ; preds = %vec.epilog.iter.che
   %exitcond.not.i237 = icmp eq i64 %indvars.iv.next.i236, %wide.trip.count.i234
   br i1 %exitcond.not.i237, label %pixel_set.exit232, label %vec.epilog.scalar.ph510, !llvm.loop !41
 
-pixel_set.exit232:                                ; preds = %vec.epilog.scalar.ph483, %vec.epilog.vector.body490, %vec.epilog.scalar.ph510, %vec.epilog.vector.body517, %middle.block479, %middle.block506, %bb.ah, %bb.ag, %pixel_set.exit220, %bb.af, %pixel_set.exit208
+pixel_set.exit232:                                ; preds = %vec.epilog.scalar.ph483, %vec.epilog.vector.body490, %vec.epilog.scalar.ph510, %vec.epilog.vector.body517, %middle.block479, %middle.block506, %bb.ah, %pixel_set.exit220, %bb.af, %pixel_set.exit208
   %i.ow = and i64 %.pre260, 3647
   %.not191.not = icmp eq i64 %i.ow, 0
   br i1 %.not191.not, label %bb.ai, label %bb.aq
