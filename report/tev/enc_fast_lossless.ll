@@ -205,13 +205,13 @@ bb.e:                                             ; preds = %bb.c
 
 bb.f:                                             ; preds = %bb.e, %bb.d
   %i.ad = phi <2 x float> [ %i.v, %bb.d ], [ %i.ac, %bb.e ] ; 2 uses
-  %shift = shufflevector <2 x float> %i.ad, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %2 = fcmp olt <2 x float> %i.ad, %shift
-  %3 = extractelement <2 x i1> %2, i64 0
+  %2 = extractelement <2 x float> %i.ad, i64 0
+  %3 = extractelement <2 x float> %i.ad, i64 1
+  %4 = fcmp olt float %2, %3
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.b, %bb.a, %bb.f
-  %.015 = phi i1 [ %3, %bb.f ], [ false, %bb.a ], [ true, %bb.b ]
+  %.015 = phi i1 [ %4, %bb.f ], [ false, %bb.a ], [ true, %bb.b ]
   ret i1 %.015
 }
 

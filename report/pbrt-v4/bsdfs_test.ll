@@ -205,10 +205,10 @@ bb.al:                                            ; preds = %bb.ah, %_ZNSt7__cxx
 
 bb.am:                                            ; preds = %bb.al
   %i.ex = call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.es) ; 2 uses
-  %shift = shufflevector <2 x float> %i.ex, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %24 = fcmp ogt <2 x float> %i.ex, %shift
-  %25 = extractelement <2 x i1> %24, i64 0
-  br i1 %25, label %bb.an, label %bb.ao
+  %24 = extractelement <2 x float> %i.ex, i64 0
+  %25 = extractelement <2 x float> %i.ex, i64 1
+  %26 = fcmp ogt float %24, %25
+  br i1 %26, label %bb.an, label %bb.ao
 
 bb.an:                                            ; preds = %bb.am
   %i.ey = fdiv float %i.ev, %i.et
@@ -611,10 +611,10 @@ bb.e:                                             ; preds = %bb.c
 
 bb.f:                                             ; preds = %bb.e
   %i.z = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.u) ; 2 uses
-  %shift = shufflevector <2 x float> %i.z, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %4 = fcmp ogt <2 x float> %i.z, %shift
-  %5 = extractelement <2 x i1> %4, i64 0
-  br i1 %5, label %bb.g, label %bb.h
+  %4 = extractelement <2 x float> %i.z, i64 0
+  %5 = extractelement <2 x float> %i.z, i64 1
+  %6 = fcmp ogt float %4, %5
+  br i1 %6, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
   %i.aa = fdiv float %i.x, %i.v
@@ -912,10 +912,10 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.d
   %i.ai = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.ad) ; 2 uses
-  %shift = shufflevector <2 x float> %i.ai, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %8 = fcmp ogt <2 x float> %i.ai, %shift
-  %9 = extractelement <2 x i1> %8, i64 0
-  br i1 %9, label %bb.f, label %bb.g
+  %8 = extractelement <2 x float> %i.ai, i64 0
+  %9 = extractelement <2 x float> %i.ai, i64 1
+  %10 = fcmp ogt float %8, %9
+  br i1 %10, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
   %i.aj = fdiv float %i.ae, %i.af
@@ -1318,10 +1318,10 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.c
   %i.i = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.d) ; 2 uses
-  %shift = shufflevector <2 x float> %i.i, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %8 = fcmp ogt <2 x float> %i.i, %shift
-  %9 = extractelement <2 x i1> %8, i64 0
-  br i1 %9, label %bb.e, label %bb.f
+  %8 = extractelement <2 x float> %i.i, i64 0
+  %9 = extractelement <2 x float> %i.i, i64 1
+  %10 = fcmp ogt float %8, %9
+  br i1 %10, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
   %i.j = fdiv float %i.g, %i.e

@@ -205,9 +205,9 @@ bb.a:
   %5 = alloca %"class.pbrt::Point2", align 8      ; 4 uses
   %6 = alloca %class.anon.96, align 8             ; 4 uses
   %.fr = freeze <2 x float> %2                    ; 3 uses
-  %shift = shufflevector <2 x float> %.fr, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %7 = fcmp uno <2 x float> %.fr, %shift
-  %or.cond.i = extractelement <2 x i1> %7, i64 0
+  %.sroa.0143.0.vec.extract = extractelement <2 x float> %.fr, i64 0
+  %.sroa.0143.4.vec.extract = extractelement <2 x float> %.fr, i64 1
+  %or.cond.i = fcmp uno float %.sroa.0143.0.vec.extract, %.sroa.0143.4.vec.extract
   %.sroa.4145.8.vec.extract = extractelement <2 x float> %3, i64 0
   %i.a = fcmp uno float %.sroa.4145.8.vec.extract, 0.000000e+00
   %or.cond14.i = select i1 %or.cond.i, i1 true, i1 %i.a
@@ -610,9 +610,9 @@ bb.a:
   %5 = alloca %"class.pbrt::Point2", align 8      ; 4 uses
   %6 = alloca %class.anon.96, align 8             ; 4 uses
   %.fr = freeze <2 x float> %2                    ; 3 uses
-  %shift = shufflevector <2 x float> %.fr, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %7 = fcmp uno <2 x float> %.fr, %shift
-  %or.cond.i = extractelement <2 x i1> %7, i64 0
+  %.sroa.0142.0.vec.extract = extractelement <2 x float> %.fr, i64 0
+  %.sroa.0142.4.vec.extract = extractelement <2 x float> %.fr, i64 1
+  %or.cond.i = fcmp uno float %.sroa.0142.0.vec.extract, %.sroa.0142.4.vec.extract
   %.sroa.4144.8.vec.extract = extractelement <2 x float> %3, i64 0
   %i.a = fcmp uno float %.sroa.4144.8.vec.extract, 0.000000e+00
   %or.cond14.i = select i1 %or.cond.i, i1 true, i1 %i.a

@@ -41,10 +41,10 @@ bb.a:
   %i.z = fcmp oeq <2 x double> %i.y, %i.w
   %i.aa = bitcast <2 x i1> %i.z to i2
   %i.ab = icmp ne i2 %i.aa, 0
-  %shift = shufflevector <2 x double> %i.w, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %1 = fcmp oeq <2 x double> %shift, %i.w
-  %2 = extractelement <2 x i1> %1, i64 0
-  %or.cond11 = or i1 %2, %i.ab
+  %1 = extractelement <2 x double> %i.w, i64 0
+  %2 = extractelement <2 x double> %i.w, i64 1
+  %3 = fcmp oeq double %2, %1
+  %or.cond11 = or i1 %3, %i.ab
   ret i1 %or.cond11
 }
 

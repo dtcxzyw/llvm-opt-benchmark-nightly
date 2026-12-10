@@ -205,12 +205,12 @@ define linkonce_odr void @_ZNK20PermutohedralLatticeILi5ELi2EE5splatEPfS1_mi(ptr
   %not.326 = xor i1 %i.fg, true
   %i.fo = zext i1 %not.326 to i32
   %.sroa.83.7 = add nuw nsw i32 %.sroa.83.8, %i.fo
-  %shift = shufflevector <2 x float> %i.fi, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %6 = fcmp olt <2 x float> %i.fi, %shift
-  %7 = extractelement <2 x i1> %6, i64 0          ; 2 uses
-  %i.fp = zext i1 %7 to i32
+  %6 = extractelement <2 x float> %i.fi, i64 0
+  %7 = extractelement <2 x float> %i.fi, i64 1
+  %8 = fcmp reassoc nsz arcp contract afn olt float %6, %7 ; 2 uses
+  %i.fp = zext i1 %8 to i32
   %.sroa.67.6 = add nuw nsw i32 %.sroa.67.4, %i.fp ; 5 uses
-  %not.327 = xor i1 %7, true
+  %not.327 = xor i1 %8, true
   %i.fq = zext i1 %not.327 to i32
   %.sroa.83.5 = add nuw nsw i32 %.sroa.83.7, %i.fq ; 5 uses
   %i.fr = extractelement <2 x i32> %i.ck, i64 0
