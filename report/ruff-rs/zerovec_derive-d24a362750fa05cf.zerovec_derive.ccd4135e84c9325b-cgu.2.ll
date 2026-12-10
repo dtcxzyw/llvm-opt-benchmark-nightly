@@ -202,7 +202,11 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 3 uses
   %i.e = load i64, ptr %i.d, align 8              ; 3 uses
   %i.f = icmp eq i64 %i.e, 0
-  br i1 %i.f, label %.thread.i.i, label %bb.b
+  br i1 %i.f, label %..thread.i.i_crit_edge, label %bb.b
+
+..thread.i.i_crit_edge:                           ; preds = %bb.a
+  %.pre = zext i8 %1 to i64
+  br label %_RNvNtNtCs4NRVxsYgnAr_4core4hash3sip9u8to64_leCshAipbVPsRtf_14zerovec_derive.exit17.i.i
 
 bb.b:                                             ; preds = %bb.a
   %i.g = sub i64 8, %i.e                          ; 2 uses
@@ -227,7 +231,7 @@ _RNvNtNtCs4NRVxsYgnAr_4core4hash3sip9u8to64_leCshAipbVPsRtf_14zerovec_derive.exi
   %.sroa.03.1.i.i.i = phi i64 [ %i.q, %bb.c ], [ %spec.select, %bb.b ] ; 2 uses
   %.sroa.0.1.i.i.i = phi i64 [ %i.p, %bb.c ], [ %spec.select3.a, %bb.b ]
   %i.r = icmp ult i64 %.sroa.03.1.i.i.i, %i.h
-  %i.s = zext i8 %1 to i64
+  %i.s = zext i8 %1 to i64                        ; 2 uses
   %i.t = shl nuw nsw i64 %.sroa.03.1.i.i.i, 3
   %i.u = shl nuw nsw i64 %i.s, %i.t
   %i.v = select i1 %i.r, i64 %i.u, i64 0
@@ -291,16 +295,14 @@ bb.d:                                             ; preds = %_RNvNtNtCs4NRVxsYgn
   %i.bm = load i64, ptr %0, align 8
   %i.bn = xor i64 %i.bm, %i.bl
   store i64 %i.bn, ptr %0, align 8
-  %.not.i.i = icmp eq i64 %i.e, 7
-  br i1 %.not.i.i, label %_RNvNtNtCs4NRVxsYgnAr_4core4hash3sip9u8to64_leCshAipbVPsRtf_14zerovec_derive.exit17.i.i, label %.thread.i.i
-
-.thread.i.i:                                      ; preds = %bb.d, %bb.a
-  %2 = zext i8 %1 to i64
+  %.not.i.i = icmp ne i64 %i.e, 7                 ; 2 uses
+  %spec.select3 = zext i1 %.not.i.i to i64
+  %spec.select4 = select i1 %.not.i.i, i64 %i.s, i64 0
   br label %_RNvNtNtCs4NRVxsYgnAr_4core4hash3sip9u8to64_leCshAipbVPsRtf_14zerovec_derive.exit17.i.i
 
-_RNvNtNtCs4NRVxsYgnAr_4core4hash3sip9u8to64_leCshAipbVPsRtf_14zerovec_derive.exit17.i.i: ; preds = %.thread.i.i, %bb.d
-  %i.bo = phi i64 [ 1, %.thread.i.i ], [ 0, %bb.d ]
-  %.sroa.0.2.i14.i.i = phi i64 [ %2, %.thread.i.i ], [ 0, %bb.d ]
+_RNvNtNtCs4NRVxsYgnAr_4core4hash3sip9u8to64_leCshAipbVPsRtf_14zerovec_derive.exit17.i.i: ; preds = %bb.d, %..thread.i.i_crit_edge
+  %i.bo = phi i64 [ %spec.select3, %bb.d ], [ 1, %..thread.i.i_crit_edge ]
+  %.sroa.0.2.i14.i.i = phi i64 [ %spec.select4, %bb.d ], [ %.pre, %..thread.i.i_crit_edge ]
   %i.bp = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i64 %.sroa.0.2.i14.i.i, ptr %i.bp, align 8
   br label %_RNvXs2_NtNtCs2AWtUsOyxgP_3std4hash6randomNtB5_13DefaultHasherNtNtCs4NRVxsYgnAr_4core4hash6Hasher5writeCshAipbVPsRtf_14zerovec_derive.exit

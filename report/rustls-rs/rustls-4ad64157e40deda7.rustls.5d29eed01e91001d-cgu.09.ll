@@ -204,12 +204,13 @@ bb.r:                                             ; preds = %bb.q
 .noexc:                                           ; preds = %bb.r
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !78
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !77
+  %.pre = load i16, ptr %i.e, align 2, !noalias !77
+  %7 = zext i16 %.pre to i32
+  %8 = shl nuw i32 %7, 16
   br label %bb.s
 
 bb.s:                                             ; preds = %.noexc, %bb.q
-  %7 = load i16, ptr %i.e, align 2, !noalias !77
-  %8 = zext i16 %7 to i32
-  %9 = shl nuw i32 %8, 16
+  %9 = phi i32 [ %8, %.noexc ], [ 1572864, %bb.q ]
   call void @llvm.experimental.noalias.scope.decl(metadata !79)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !80
   %i.bl = getelementptr inbounds nuw i8, ptr %i.b, i64 160
@@ -458,12 +459,13 @@ bb.r:                                             ; preds = %bb.q
 .noexc:                                           ; preds = %bb.r
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !99
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !98
+  %.pre = load i16, ptr %i.e, align 2, !noalias !98
+  %7 = zext i16 %.pre to i32
+  %8 = shl nuw i32 %7, 16
   br label %bb.s
 
 bb.s:                                             ; preds = %.noexc, %bb.q
-  %7 = load i16, ptr %i.e, align 2, !noalias !98
-  %8 = zext i16 %7 to i32
-  %9 = shl nuw i32 %8, 16
+  %9 = phi i32 [ %8, %.noexc ], [ 1572864, %bb.q ]
   call void @llvm.experimental.noalias.scope.decl(metadata !100)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !101
   %i.bl = getelementptr inbounds nuw i8, ptr %i.b, i64 160

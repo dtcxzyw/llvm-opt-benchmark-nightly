@@ -204,12 +204,12 @@ bb.h:                                             ; preds = %bb.e
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvYINtNtNtCsjFxWRWgRcyr_5rayon4iter10filter_map15FilterMapFolderINtNtB8_6extend13ListVecFolderTmINtNtCsgCecv3eZDcN_5alloc3vec3VecNtNtCsbzNSmZPCnTx_10tgrep_core6ondisk12PostingEntryEEENCNvMNtB29_6hybridNtB32_11HybridIndex13full_snapshot0EINtNtB8_8plumbing6FolderjE12consume_iterINtNtNtCsf3Ta7LF998c_4core3ops5range5RangejEEB29_(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) %0, ptr noalias nofree noundef align 8 captures(none) dead_on_return dereferenceable(32) %1, i64 noundef %2, i64 noundef %3) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [32 x i8], align 16               ; 6 uses
+  %i.a = alloca [32 x i8], align 8                ; 5 uses
   %i.b = alloca [40 x i8], align 8                ; 8 uses
   %i.c = alloca [24 x i8], align 8                ; 7 uses
   %i.d = alloca [32 x i8], align 8                ; 7 uses
   %i.e = alloca [24 x i8], align 8                ; 4 uses
-  %i.f = alloca [32 x i8], align 16               ; 5 uses
+  %i.f = alloca [32 x i8], align 8                ; 6 uses
   %.sroa.6.i = alloca [16 x i8], align 8          ; 4 uses
   %i.g = alloca [32 x i8], align 8                ; 5 uses
   %i.h = alloca [32 x i8], align 8                ; 6 uses
@@ -228,6 +228,7 @@ bb.a:
   %i.m = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %i.n = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 5 uses
   %i.o = getelementptr inbounds nuw i8, ptr %i.c, i64 8
+  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.f, i64 8
   %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.f, i64 16
   %i.p = getelementptr inbounds nuw i8, ptr %i.h, i64 24
   br label %bb.b
@@ -252,7 +253,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.i
           to label %.noexc.i unwind label %.body.thread14.i, !noalias !635
 
 .noexc.i:                                         ; preds = %bb.b
-  %i.v = load i32, ptr %i.d, align 8, !noalias !635, !noundef !11
+  %i.v = load i32, ptr %i.d, align 8, !noalias !635, !noundef !11 ; 2 uses
   %.sroa.0.0.copyload.i.i = load i64, ptr %i.k, align 8, !noalias !635 ; 2 uses
   %.sroa.4.0.copyload.i.i = load ptr, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !noalias !635, !nonnull !11, !noundef !11 ; 3 uses
   %.sroa.5.0.copyload.i.i = load i64, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !noalias !635 ; 2 uses
@@ -280,8 +281,9 @@ bb.b:                                             ; preds = %.lr.ph, %bb.i
   call void @llvm.assume(i1 %i.aa)
   %.not.i.i = icmp eq i64 %i.z, 0
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !635
-  store i32 %i.v, ptr %i.a, align 16, !noalias !635
+  store i32 %i.v, ptr %i.a, align 8, !noalias !635
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.n, ptr noundef nonnull align 8 dereferenceable(24) %i.c, i64 24, i1 false), !noalias !635
+  %4 = zext i32 %i.v to i64
   br i1 %.not.i.i, label %bb.c, label %bb.f
 
 bb.c:                                             ; preds = %.noexc3.i
@@ -315,8 +317,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueTmINtNtCsgCecv3eZDcN_5alloc3vec3VecNtNtC
   br label %.body.thread.i
 
 bb.f:                                             ; preds = %.noexc3.i
-  %.sroa.4.0.copyload7.i = load i64, ptr %i.n, align 8, !noalias !634
-  %4 = load <2 x i64>, ptr %i.a, align 16, !noalias !634
+  %.sroa.4.0.copyload7.i = load i64, ptr %i.n, align 8, !noalias !634 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.i, ptr noundef nonnull align 8 dereferenceable(16) %i.o, i64 16, i1 false), !noalias !634
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !635
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !635
@@ -325,8 +326,9 @@ bb.f:                                             ; preds = %.noexc3.i
 
 .noexc:                                           ; preds = %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !634
-  store <2 x i64> %4, ptr %i.f, align 16, !noalias !634
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %.sroa.6.0..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.i, i64 16, i1 false), !noalias !634
+  store i64 %4, ptr %i.f, align 8, !noalias !634
+  store i64 %.sroa.4.0.copyload7.i, ptr %.sroa.4.0..sroa_idx.i, align 8, !noalias !634
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.0..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.i, i64 16, i1 false), !noalias !634
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !634
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.e, ptr noundef nonnull align 8 dereferenceable(24) %1, i64 24, i1 false)
   call void @_RNvXs0_NtNtCsjFxWRWgRcyr_5rayon4iter6extendINtB5_13ListVecFolderTmINtNtCsgCecv3eZDcN_5alloc3vec3VecNtNtCsbzNSmZPCnTx_10tgrep_core6ondisk12PostingEntryEEEINtNtB7_8plumbing6FolderB10_E7consumeB1D_(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(32) %i.h, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(24) %i.e, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(32) %i.f), !noalias !633
@@ -475,11 +477,11 @@ bb.n:                                             ; preds = %bb.k, %bb.i
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvYINtNtNtCsjFxWRWgRcyr_5rayon4iter10filter_map15FilterMapFolderINtNtNtB8_7collect8consumer13CollectResultTmINtNtCsgCecv3eZDcN_5alloc3vec3VecNtNtCsbzNSmZPCnTx_10tgrep_core6ondisk12PostingEntryEEENCNvMNtB2l_6hybridNtB3e_11HybridIndex13full_snapshot0EINtNtB8_8plumbing6FolderjE12consume_iterINtNtNtCsf3Ta7LF998c_4core3ops5range5RangejEEB2l_(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) %0, ptr noalias nofree noundef align 8 captures(none) dead_on_return dereferenceable(32) %1, i64 noundef %2, i64 noundef %3) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [32 x i8], align 16               ; 6 uses
+  %i.a = alloca [32 x i8], align 8                ; 5 uses
   %i.b = alloca [40 x i8], align 8                ; 8 uses
   %i.c = alloca [24 x i8], align 8                ; 7 uses
   %i.d = alloca [32 x i8], align 8                ; 7 uses
-  %i.e = alloca [32 x i8], align 16               ; 6 uses
+  %i.e = alloca [32 x i8], align 8                ; 7 uses
   %.sroa.6.i = alloca [16 x i8], align 8          ; 4 uses
   %i.f = icmp ult i64 %2, %3
   br i1 %i.f, label %.lr.ph, label %._crit_edge
@@ -502,6 +504,7 @@ bb.a:
   %i.j = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %i.k = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 5 uses
   %i.l = getelementptr inbounds nuw i8, ptr %i.c, i64 8
+  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   %.sroa.10.0..sroa_idx.promoted = load i64, ptr %.sroa.10.0..sroa_idx, align 8
   br label %bb.b
@@ -520,7 +523,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.q
           to label %.noexc.i unwind label %bb.f, !noalias !662
 
 .noexc.i:                                         ; preds = %bb.b
-  %i.p = load i32, ptr %i.d, align 8, !noalias !662, !noundef !11
+  %i.p = load i32, ptr %i.d, align 8, !noalias !662, !noundef !11 ; 2 uses
   %.sroa.0.0.copyload.i.i = load i64, ptr %i.h, align 8, !noalias !662 ; 2 uses
   %.sroa.4.0.copyload.i.i = load ptr, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !noalias !662, !nonnull !11, !noundef !11 ; 3 uses
   %.sroa.5.0.copyload.i.i = load i64, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !noalias !662 ; 2 uses
@@ -548,8 +551,9 @@ bb.b:                                             ; preds = %.lr.ph, %bb.q
   call void @llvm.assume(i1 %i.u)
   %.not.i.i = icmp eq i64 %i.t, 0
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !662
-  store i32 %i.p, ptr %i.a, align 16, !noalias !662
+  store i32 %i.p, ptr %i.a, align 8, !noalias !662
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.k, ptr noundef nonnull align 8 dereferenceable(24) %i.c, i64 24, i1 false), !noalias !662
+  %4 = zext i32 %i.p to i64
   br i1 %.not.i.i, label %bb.c, label %bb.g
 
 bb.c:                                             ; preds = %.noexc5.i
@@ -583,8 +587,7 @@ bb.f:                                             ; preds = %_RINvNtCsf3Ta7LF998
   br label %bb.o
 
 bb.g:                                             ; preds = %.noexc5.i
-  %.sroa.4.0.copyload12.i = load i64, ptr %i.k, align 8, !noalias !661
-  %4 = load <2 x i64>, ptr %i.a, align 16, !noalias !661
+  %.sroa.4.0.copyload12.i = load i64, ptr %i.k, align 8, !noalias !661 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.i, ptr noundef nonnull align 8 dereferenceable(16) %i.l, i64 16, i1 false), !noalias !661
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !662
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !662
@@ -593,8 +596,9 @@ bb.g:                                             ; preds = %.noexc5.i
 
 bb.h:                                             ; preds = %bb.g
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !661
-  store <2 x i64> %4, ptr %i.e, align 16, !noalias !661
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %.sroa.6.0..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.i, i64 16, i1 false), !noalias !661
+  store i64 %4, ptr %i.e, align 8, !noalias !661
+  store i64 %.sroa.4.0.copyload12.i, ptr %.sroa.4.0..sroa_idx.i, align 8, !noalias !661
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.0..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.i, i64 16, i1 false), !noalias !661
   %i.y = icmp ult i64 %.sroa.7.038, %.sroa.8.0.copyload
   br i1 %i.y, label %bb.n, label %bb.i, !prof !22
 
@@ -623,7 +627,7 @@ bb.m:                                             ; preds = %bb.j
 
 bb.n:                                             ; preds = %bb.h
   %i.ab = getelementptr inbounds nuw [32 x i8], ptr %.sroa.516.0.copyload, i64 %.sroa.7.038
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.ab, ptr noundef nonnull align 16 dereferenceable(32) %i.e, i64 32, i1 false), !noalias !664
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.ab, ptr noundef nonnull align 8 dereferenceable(32) %i.e, i64 32, i1 false), !noalias !664
   %i.ac = add nuw i64 %.sroa.7.038, 1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !661
   br label %bb.q

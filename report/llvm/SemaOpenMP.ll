@@ -205,15 +205,16 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   call void @_ZN5clang4Stmt12addStmtClassENS0_9StmtClassE(i32 noundef 26) #36
+  %.pre = load i24, ptr %7, align 8
+  %8 = and i24 %.pre, -523777
+  %9 = or disjoint i24 %8, 512
   br label %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit
 
 _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit: ; preds = %bb.a, %bb.b
-  %8 = getelementptr inbounds nuw i8, ptr %7, i64 8
-  %9 = load i24, ptr %7, align 8
-  %10 = and i24 %9, -523777
-  %11 = or disjoint i24 %10, 512
-  store i24 %11, ptr %7, align 8
-  store i64 %3, ptr %8, align 8, !tbaa !160
+  %10 = phi i24 [ 538, %bb.a ], [ %9, %bb.b ]
+  %11 = getelementptr inbounds nuw i8, ptr %7, i64 8
+  store i24 %10, ptr %7, align 8
+  store i64 %3, ptr %11, align 8, !tbaa !160
   %i.l = getelementptr inbounds nuw i8, ptr %7, i64 16
   store ptr null, ptr %i.l, align 8, !tbaa !1904
   %i.m = load i32, ptr %7, align 8

@@ -205,14 +205,15 @@ _ZN5clang13CXXMethodDecl9getParentEv.exit302:     ; preds = %bb.bi, %bb.bj
 
 bb.bk:                                            ; preds = %.critedge195
   call void @_ZN5clang4Stmt12addStmtClassENS0_9StmtClassE(i32 noundef 56) #16
+  %.pre676 = load i24, ptr %33, align 8
+  %42 = and i24 %.pre676, -523777
   br label %_ZN5clang21ImplicitValueInitExprC2ENS_8QualTypeE.exit
 
 _ZN5clang21ImplicitValueInitExprC2ENS_8QualTypeE.exit: ; preds = %.critedge195, %bb.bk
-  %42 = getelementptr inbounds nuw i8, ptr %33, i64 8
-  %43 = load i24, ptr %33, align 8
-  %44 = and i24 %43, -523777
-  store i24 %44, ptr %33, align 8
-  store i64 %.sroa.057.0.copyload, ptr %42, align 8, !tbaa !17
+  %43 = phi i24 [ 56, %.critedge195 ], [ %42, %bb.bk ]
+  %44 = getelementptr inbounds nuw i8, ptr %33, i64 8
+  store i24 %43, ptr %33, align 8
+  store i64 %.sroa.057.0.copyload, ptr %44, align 8, !tbaa !17
   %i.qj = call noundef zeroext i8 @_ZN5clang17computeDependenceEPNS_21ImplicitValueInitExprE(ptr noundef nonnull align 8 dereferenceable(16) %33) #16
   %i.qk = load i24, ptr %33, align 8
   %i.ql = and i8 %i.qj, 31
@@ -615,14 +616,15 @@ bb.dk:                                            ; preds = %_ZNK5clang10CXXNewE
 
 bb.dl:                                            ; preds = %bb.dk
   call void @_ZN5clang4Stmt12addStmtClassENS0_9StmtClassE(i32 noundef 102) #16
+  %.pre = load i24, ptr %71, align 8
+  %84 = and i24 %.pre, -523777
   br label %_ZN5clang22CXXScalarValueInitExprC2ENS_8QualTypeEPNS_14TypeSourceInfoENS_14SourceLocationE.exit
 
 _ZN5clang22CXXScalarValueInitExprC2ENS_8QualTypeEPNS_14TypeSourceInfoENS_14SourceLocationE.exit: ; preds = %bb.dk, %bb.dl
-  %84 = getelementptr inbounds nuw i8, ptr %71, i64 8
-  %85 = load i24, ptr %71, align 8
-  %86 = and i24 %85, -523777
-  store i24 %86, ptr %71, align 8
-  store i64 %.sroa.0.0.copyload.i174, ptr %84, align 8, !tbaa !17
+  %85 = phi i24 [ 102, %bb.dk ], [ %84, %bb.dl ]
+  %86 = getelementptr inbounds nuw i8, ptr %71, i64 8
+  store i24 %85, ptr %71, align 8
+  store i64 %.sroa.0.0.copyload.i174, ptr %86, align 8, !tbaa !17
   %i.wl = getelementptr inbounds nuw i8, ptr %71, i64 16
   store ptr null, ptr %i.wl, align 8, !tbaa !1446
   %i.wm = getelementptr inbounds nuw i8, ptr %71, i64 4

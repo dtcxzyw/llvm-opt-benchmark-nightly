@@ -204,11 +204,12 @@ _ZNK5clang8QualType15getObjCLifetimeEv.exit235.thread: ; preds = %_ZNK5clang8Qua
 
 bb.bk:                                            ; preds = %_ZNK5clang8QualType15getObjCLifetimeEv.exit235.thread
   call void @_ZN5clang4Stmt12addStmtClassENS0_9StmtClassE(i32 noundef 81) #30
+  %.pre571 = load i24, ptr %36, align 8
+  %41 = and i24 %.pre571, -523777
   br label %_ZN5clang16ImplicitCastExprC2ENS0_9OnStack_tENS_8QualTypeENS_8CastKindEPNS_4ExprENS_13ExprValueKindENS_17FPOptionsOverrideE.exit
 
 _ZN5clang16ImplicitCastExprC2ENS0_9OnStack_tENS_8QualTypeENS_8CastKindEPNS_4ExprENS_13ExprValueKindENS_17FPOptionsOverrideE.exit: ; preds = %_ZNK5clang8QualType15getObjCLifetimeEv.exit235.thread, %bb.bk
-  %41 = load i24, ptr %36, align 8
-  %42 = and i24 %41, -523777
+  %42 = phi i24 [ 81, %_ZNK5clang8QualType15getObjCLifetimeEv.exit235.thread ], [ %41, %bb.bk ]
   store i24 %42, ptr %36, align 8
   store i64 %.sroa.0.0.copyload.i168, ptr %i.ke, align 8, !tbaa !49
   store ptr %34, ptr %i.kf, align 8, !tbaa !1420
